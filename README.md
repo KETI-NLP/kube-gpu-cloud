@@ -2,11 +2,12 @@
 
 **개발 인계:** [GPT-5.6-Sol High 상세 인계서](docs/handoff/sol-development/README.md)에서 전체 구조·현재 계약·구현 위치·남은 티켓·시험/환경 복구 안내를 읽는다. 기준 인계는 `bae0e6a` / v0.93 / schema053이고, 최신 구현은 status 상단과 `git log -1`을 따른다.
 
-현재 개발 v0.405/schema062: [최초 GPU 효과 전 전체 original 참조 보존](docs/design/runtime-gpu-host-references-v0405.md).
-기존 S1 이력에 원래 member/root bootstrap·키 공개 신원·inode를 효과 전에 보존하고 exact inventory closure CAS를 연결했다.
-새 store/키/회계기·발견/adoption·Unknown 해제는 없다. closure는 신규 admission만 막고 물리 반환 권위는 아니다.
-소스·새 설치본/전체 수집 수는 [검증](docs/evidence/runtime-gpu-host-references-v0405-2026-10-07.json)을 따른다.
-다음 공유 member Owned/root/parent/app 정리 → actual P1 → 같은 actual P2 → P3/RC다.
+현재 개발 v0.406/schema062: [exact original 전체 member의 공유 Owned 복구](docs/design/runtime-gpu-owned-graph-v0406.md).
+닫힌 기존 S1 목록·전체 original journal flock과 현재 중앙 Owned 권한을 사용하고 공유 root 이력은 읽기 참조한다.
+새 store/키/회계기·발견/adoption·Unknown 재실행은 없다. 기존 native/device/deadline 단계이며 전체 물리 반환은 아니다.
+고정 source·새 설치본 각각 관련1,321/1,321 통과·전체10,727은 수집만이다.
+상세 결과는 [검증](docs/evidence/runtime-gpu-owned-graph-v0406-2026-10-07.json)/[최신 status](docs/design/status.md)를 따른다.
+다음 전체 original app prerequisite·parent/root stop-detach → actual P1 → 같은 actual P2 → P3/RC다.
 실제 GPU 반환/정산·첫 배포판은 미완료이며 [최신 status](docs/design/status.md)를 따른다.
 
 아래는 이전 단계 기록이다.

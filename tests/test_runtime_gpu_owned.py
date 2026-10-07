@@ -44,7 +44,7 @@ def retained(setup, tmp_path, monkeypatch, request):
     node, receipt = f.create(s)
     h = node.handler
     journal = h.authority.journal
-    policy = DeviceBoundaryPolicy((195,), 2, 222)
+    policy = DeviceBoundaryPolicy(s.get("root_majors", (195,)), 2, 222)
     pin = ProgramPin(
         701, hashlib.sha1(policy.instructions).hexdigest()[:16], 91, 0, len(policy.instructions)
     )
@@ -52,11 +52,13 @@ def retained(setup, tmp_path, monkeypatch, request):
         profile=boundary.PROFILE,
         target_sha256=h.native.target.sha256,
         creator_sha256=s["installation"].controller.sha256,
-        daemon_sha256="d" * 64,
+        daemon_sha256=s.get("original_daemon_sha256", "d" * 64),
         host_init_sha256=s["installation"].manager.original.sha256,
         namespace_inode=os.stat("/proc/thread-self/ns/cgroup").st_ino,
         parent_group=h.installer.plan.anchor_group.rsplit("/", 1)[0],
-        policy=dict(protected_majors=[195], ancestor_level=2, ancestor_id=222),
+        policy=dict(
+            protected_majors=list(policy.protected_majors), ancestor_level=2, ancestor_id=222
+        ),
         policy_sha256=policy.sha256,
         root=dict(device=17, inode=1, owner=0, mode=0o40755),
         parent=dict(device=17, inode=222, owner=0, mode=0o40755),

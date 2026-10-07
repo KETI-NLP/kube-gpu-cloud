@@ -1,6 +1,26 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
-## v0.405 우선 진행
+## v0.406 우선 진행
+
+[현재 상태](../../design/status.md)/[설계](../../design/runtime-gpu-owned-graph-v0406.md)/[검증](../../evidence/runtime-gpu-owned-graph-v0406-2026-10-07.json).
+
+기준 `52f4b7e5c15e1c983d44c930c3b355239d2f775f`/개발 v0.406/schema062.
+닫힌 exact S1 전체 original member의 기존 Owned 복구와 원래 root journal 읽기 참조를 로컬 구현했다.
+모든 original flock·원문/creator/daemon/PID1/parent/program 핀과 전체 현재 중앙 Owned mask를 요구한다.
+원래 root 이력 복제·발견/adoption·새 store/key/회계·Unknown 재실행은 없다. 전체 반환은 아직 아니다.
+
+1. **P1-O3 전체 original app prerequisite·parent/root 정리:** 기존 app allow/anchor invocation·정리 Receipt/Unknown을
+   정확한 전체 목록과 대조해 공유 parent stop/root detach를 구현한다. creator fence와 현재 권한을 별도 요구한다.
+   unit invocation·program ID/time/owner/tag·cgroup inode·PID birth/boot의 교체/철회·cleanup 경쟁/중간 재시작을 검증한다.
+   이번 모든 member의 Owned 단계 하나 통과를 전체 physical release로 해석하지 않는다.
+2. **actual P1→같은 P2→P3:** 실제 GPU 집행/철회/race/restart/전체 반환·적격 기존 중앙 비영 정산/멀티노드 →
+   같은 actual offline API/CLI/worker 사용자 여정 → 배포/장애/복구/RPO/RTO/고정 RC·최종 전체 회귀다.
+3. **보존 부채:** v400 source 재시작·v397 publication·v396 종료의 원인 미확정 실패를 보존하고 실제 필수 여정에서 재검증한다.
+
+같은 승인 host 조합을 다시 묻지 않고 실제 효과 전 최신 환경/권한/영향을 대조한다.
+Unknown/Credit/slot 강제 해제·중복 회계·선택 기능·보존35DB 접촉 없이 필수 순서를 따른다. 첫 배포판 미완료다.
+
+## v0.405 이력
 
 [현재 상태](../../design/status.md)/[설계](../../design/runtime-gpu-host-references-v0405.md)/[검증](../../evidence/runtime-gpu-host-references-v0405-2026-10-07.json).
 

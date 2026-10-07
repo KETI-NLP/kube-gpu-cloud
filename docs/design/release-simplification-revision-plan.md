@@ -1,5 +1,17 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
+## v0.406 같은 original graph·기존 Owned 경로 재사용
+
+[설계](runtime-gpu-owned-graph-v0406.md)/[검증](../evidence/runtime-gpu-owned-graph-v0406-2026-10-07.json).
+
+새 복구 store/회계기·creator·tag 발견 없이 기존 closed S1 전체 목록과 original signed journals를 연결한다.
+root 이력을 borrower에 복제하지 않고 원래 root lease 아래 읽기 참조한다. 모든 member의 기존 중앙 Owned mask와
+native/device/deadline 멱등 경로를 사용한다. graph-wide mutex 대신 borrower→root lease 순서를 유지한다.
+원문 누락은 계속 거절하되 OS path 오류를 안전한 기존 거절로 정규화한다. 제품 권한 조건은 완화하지 않는다.
+이 단계는 모든 member의 Owned 단계 복구이며 parent/root/전체 물리 반환·정산은 아니다.
+다음 전체 original app prerequisite·parent/root 정리 → actual P1 → 같은 P2 → P3/RC·최종 회귀다.
+같은 승인 반복·선택 기능·TEST 실제 수용 승격으로 필수 완료를 미루지 않는다.
+
 ## v0.405 process-local 목록을 기존 내구 이력의 exact 참조로 대체
 
 [설계](runtime-gpu-host-references-v0405.md)/[검증](../evidence/runtime-gpu-host-references-v0405-2026-10-07.json).

@@ -1,6 +1,25 @@
 # GPT-5.6-Sol High 개발 인계서
 
-**현재 개발 v0.405 / actual 마지막 수용 image v0.350 / DB schema062:**
+**현재 개발 v0.406 / actual 마지막 수용 image v0.350 / DB schema062:**
+
+[현재 상태](../../design/status.md)/[설계](../../design/runtime-gpu-owned-graph-v0406.md)/[검증](../../evidence/runtime-gpu-owned-graph-v0406-2026-10-07.json).
+
+기준 `52f4b7e5c15e1c983d44c930c3b355239d2f775f`. 닫힌 S1 exact 목록의 전체 original member flocks와
+signed journal·현재 중앙 Owned mask를 복구한다. borrower는 원래 root journal의 Ready/program/inode를 읽기 참조한다.
+root 이력 복제·발견/adoption·새 creator/store/key/회계 없이 기존 native/device/deadline 단계와 Unknown을 유지한다.
+전체 실행 전·각 member 실행 전후 권한을 재검사하며 부분 Receipt를 보존한다. 경쟁/재시작은 원래 멱등 경로다.
+고정 source1,266·관련36파일 source1,321/1,321·808.244초·실패/오류/skip0·원래 네 Popen terminal이다.
+새 설치본 동일1,321/1,321·804.229초·실패/오류/skip0·사례 정확히 일치·원래 네 Popen terminal이다.
+신규 graph29건 양쪽 통과·소스 전후 동일·380 주 interpreter 제품 module의 새 prefix를 확인했다.
+기존 TEST peer repo import는 남고 all-child wheel-only는 아니다. fresh offline7/31/27/617payload·새 /tmp PG 재시작6/dump restore 통과다.
+Ruff/format1,097/mypy541·보호63/11/45/native62/history·private78/이전 private70 SHA 대조 통과다.
+전체425파일10,727은 수집만·전체 회귀 실행/통과0이다. 예비/소스/설치 수를 합산하지 않는다.
+TEST host/PID1/BPF·로컬 signed 원문과 actual GPU 수용을 구분한다. parent/root/반환/정산 비트는 false다.
+최신 RO pilot UID/boot/Ready/GPU·권한 대조 외 실제 변경·Secret 조회·보존35DB 접촉0이다.
+다음 전체 original app prerequisite·parent/root stop-detach → actual P1 → 같은 actual P2 → P3/RC다.
+같은 승인 host 조합을 다시 묻지 않고 actual 효과 전 최신 범위를 대조한다. 첫 배포판은 미완료다.
+
+**이력 개발 v0.405 / actual 마지막 수용 image v0.350 / DB schema062:**
 
 [현재 상태](../../design/status.md)/[설계](../../design/runtime-gpu-host-references-v0405.md)/[검증](../../evidence/runtime-gpu-host-references-v0405-2026-10-07.json).
 

@@ -1,5 +1,20 @@
 # 06 — 환경·보존·실제 시험·장애 복구 인계
 
+## v0.406 closed exact graph의 원래 journal 복구
+
+[설계](../../design/runtime-gpu-owned-graph-v0406.md)/[검증](../../evidence/runtime-gpu-owned-graph-v0406-2026-10-07.json).
+
+현재 원래 S1·signed bootstrap receipt/key·원문 directory/inode·전체 목록을 그대로 보존한다.
+`restore_owned_graph`는 원래 첫 root와 모든 member의 flock을 획득해야 제공하며 후보 자신의 contexts만 닫는다.
+다른 owner의 lock이 있거나 원문 하나가 누락되면 member를 생략하거나 새 journal/root를 발견하지 않는다.
+공유 borrower는 원래 root의 Ready/program 이력을 읽기 참조하며 원문을 자기 journal에 복제하지 않는다.
+같은 현재 중앙 Owned AND·native/device/deadline installer의 Receipt/Unknown과 멱등 replay를 사용한다.
+actor는 새 creator/shim이 아니며 신규 admission은 차단한다. root/parent는 아직 stop/detach하지 않는다.
+parent/root/물리 반환/정산 비트는 false이고 종료/PID 소실/API404/관측 누락으로 반환을 만들지 않는다.
+06:53:14Z 최신 RO pilot의 UID/boot/Ready/GPU·system Pod 생성 권한을 확인했다. 이번 실제 변경·Secret/보존35DB 접촉0이다.
+같은 승인 host 조합은 재요청하지 않고 actual 효과 직전 최신 대상/권한/영향을 대조한다.
+다음 전체 original app prerequisite·parent/root 정리 → actual P1 → 같은 P2 → P3/RC다.
+
 ## v0.405 원래 전체 참조의 내구 복구와 admission cutoff
 
 [설계](../../design/runtime-gpu-host-references-v0405.md)/[검증](../../evidence/runtime-gpu-host-references-v0405-2026-10-07.json).

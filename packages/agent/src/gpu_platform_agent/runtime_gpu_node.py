@@ -190,19 +190,27 @@ def restore(
 
 @contextmanager
 def restore_owned(
-    directory, bootstrap_sha256, *, actor, permission_remote, clock=lambda: datetime.now(UTC)
+    directory,
+    bootstrap_sha256,
+    *,
+    actor,
+    permission_remote,
+    clock=lambda: datetime.now(UTC),
+    host_graph=None,
 ):
-    """Approved separate actor; ORIGINAL root-installing member cleanup only.
+    """Approved actor; original member cleanup, optionally in exact host graph.
 
     No source, live old creator/shim, callback, OS override or new creator lease.
     Existing signed journal, central Owned AND, native/device/deadline installers
-    own all effects and Unknown behavior. Root/parent themselves are not stopped.
+    own all effects and Unknown behavior. Borrowers require the closed original
+    host graph, never a caller-selected root callback or discovery. Root/parent
+    themselves are not stopped.
     """
     from gpu_platform_agent.runtime_gpu_owned import OwnedGPUCurrent
 
     reader = None
     try:
-        reader = OwnedGPUCurrent(directory, bootstrap_sha256, actor=actor)
+        reader = OwnedGPUCurrent(directory, bootstrap_sha256, actor=actor, host_graph=host_graph)
         with restore(
             directory,
             bootstrap_sha256,

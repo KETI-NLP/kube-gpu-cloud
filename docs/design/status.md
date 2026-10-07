@@ -1,4 +1,36 @@
-# v0.405 현재 구현 — 최초 GPU 효과 전 전체 original 참조 보존
+# v0.406 현재 구현 — exact original 전체 member의 공유 Owned 복구
+
+[설계](runtime-gpu-owned-graph-v0406.md)/[검증](../evidence/runtime-gpu-owned-graph-v0406-2026-10-07.json).
+
+2026-10-07 KST, 기준 `52f4b7e5c15e1c983d44c930c3b355239d2f775f`/개발 v0.406/DB schema062.
+닫힌 기존 S1 exact inventory의 모든 원래 signed member journal을 복구하고 전체 original flocks를 획득해야 제공한다.
+borrower는 원래 root member의 journal lease 아래 서명 이력/Ready·program ID/time/owner/tag/major·inode를 읽기 참조한다.
+root 이력 복제·디렉터리/이름/tag 발견·새 creator/store/key/회계는 없다. S1 creator/daemon/PID1/parent와 대조한다.
+기존 중앙 Owned mask를 모든 member에 대해 전체 실행 전·각 실행 전후 재검사하고 기존 native/device/deadline 경로를 쓴다.
+철회·Unknown·부분 Receipt를 보존하며 actor 재시작은 기존 멱등 조회만 한다. borrower→root lease 순서로 경쟁한다.
+느린 I/O 전후 원문/전체 S1 head·actor/PID1 birth/boot·program/inode·원래 객체 pin을 대조한다.
+parent stop/root detach·전체 GPU 물리 반환·정산은 아직 아니며 결과 비트는 false다.
+현재 권한·CAS·멱등성·불변 이력·기존 중앙 usage/release/원장/Credit·원자 회계/감사를 유지한다.
+
+고정 source1,266·관련36파일 source **1,321 수집/실행/통과**·808.244초·실패/오류/skip0·원래 네 Popen terminal이다.
+fresh offline7제품/31의존성/27entrypoint/617payload·새 /tmp PG API/CLI/worker 재시작6/dump restore가 통과했다.
+새 설치본 동일36파일 **1,321 수집/실행/통과**·804.229초·실패/오류/skip0·원래 네 Popen terminal이다.
+신규 graph29건 양쪽 통과·사례 집합 정확히 일치·소스 전후 동일이다. source/offline/wheel은 겹치지 않는다.
+380 제품 module은 주 pytest/product-service interpreter의 새 prefix다. 기존 TEST peer repo import는 남는다.
+Ruff/format1,097/비증분 mypy541·보호63/11/45/native62/history·private78/이전 v405 private70 SHA 대조 통과다.
+all-child wheel-only·actual GPU 수용을 주장하지 않는다. 경고는 기존 의존성/TEST fork deprecation으로 원래 로그에 보존했다.
+전체425파일 **10,727은 수집만**·전체 회귀 묶음 실행/통과0이다. 예비/소스/설치 수를 합산하지 않는다.
+예비 원래 admission pin/major·CID fixture 오류와 원문 누락의 OS 경로 오류를 보정하고 원래 JUnit을 보존했다.
+원문 누락은 계속 거절하며 안전한 기존 GPUCurrentError로 전달한다. 제품 권한 조건 완화는 없다.
+2026-10-07T06:53:14Z 최신 RO3회에서 승인된 namespace/node UID·두 boot/Ready/GPU각1·system Pod 생성 권한을 대조했다.
+이번 cluster/host/권한/BPF/GPU/managed DB/Unknown 변경·Secret 조회·보존35DB 접촉0이다. TEST 양성은 actual 권위가 아니다.
+v400 source 재시작·v397 publication·v396 종료의 원인 미확정 실패를 새 부분 통과로 덮지 않는다.
+
+다음 P1-O3 **전체 original app 정리 prerequisite와 공유 parent/root stop-detach의 철회/경쟁/재시작**이다.
+이어 actual P1 GPU 집행/전체 반환/적격 기존 중앙 비영 정산/멀티노드 → 같은 actual P2 offline 공식 여정 →
+P3 복구/RPO/RTO/고정 RC·최종 전체 회귀다. 같은 승인 host 조합은 재요청하지 않는다. 첫 배포판은 미완료다.
+
+# v0.405 이력 — 최초 GPU 효과 전 전체 original 참조 보존
 
 [설계](runtime-gpu-host-references-v0405.md)/[검증](../evidence/runtime-gpu-host-references-v0405-2026-10-07.json).
 

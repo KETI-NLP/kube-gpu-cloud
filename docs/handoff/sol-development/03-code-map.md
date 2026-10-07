@@ -1,5 +1,17 @@
 # 03 — 코드·시험 수정 위치 지도
 
+## v0.406 전체 original member와 공유 root의 Owned 복구
+
+[설계](../../design/runtime-gpu-owned-graph-v0406.md)/[검증](../../evidence/runtime-gpu-owned-graph-v0406-2026-10-07.json).
+
+`runtime_gpu_owned_graph.OwnedGPUHostGraph`/`restore_owned_graph`: closed exact S1 inventory와 전체 원래 flock,
+S1 creator/daemon/PID1/parent 대조·root journal lease의 읽기 참조·모든 member 현재 Owned 검사다.
+`dispatch_all`은 기존 Owned 단계 하나를 전 member에 적용하며 parent/root/반환/정산을 완료하지 않는다.
+`runtime_gpu_owned.OwnedGPUCurrent`: trusted exact graph의 borrower root readback과 protected major·원래 객체 pin이다.
+`runtime_gpu_node.restore_owned`: 같은 기존 복구 adapter에 trusted host graph를 전달한다. 요청/RPC provider가 아니다.
+`test_runtime_gpu_owned_graph`/기존 Owned·reference fixture는 실제 S1/서명 journal/ELF와 TEST host/PID1/BPF를 분리한다.
+다음 전체 app prerequisite·parent/root stop-detach → actual P1 → 같은 P2 → P3/RC다.
+
 ## v0.405 기존 S1의 최초 효과 전 전체 original 참조
 
 [설계](../../design/runtime-gpu-host-references-v0405.md)/[검증](../../evidence/runtime-gpu-host-references-v0405-2026-10-07.json).

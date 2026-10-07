@@ -12,14 +12,14 @@ from test_nri_s1_review import candidate
 from test_observation_ingest import registration
 
 
-def retained(tmp_path, scope, controller):
+def retained(tmp_path, scope, controller, *, init=None):
     _, reg = registration()
     reg["registration"]["scope"] = asdict(scope)
     directory = tmp_path / "s1-reference-TEST"
     directory.mkdir(mode=0o700)
     journal = S1InstallJournal(directory, reg, candidate(reg), str(uuid4()))
     controller = replace(controller, uid=0, gid=0, boot_id=scope.boot_id)
-    init = replace(controller, pid=1, parent_pid=0, cgroup="/")
+    init = replace(controller, pid=1, parent_pid=0, cgroup="/") if init is None else init
     plan = GPUHostPlan(
         scope, journal.header["attempt_id"], journal.header["manifest_digest"], controller, init
     )
@@ -33,7 +33,9 @@ def retained(tmp_path, scope, controller):
             unit=plan.unit(role),
             invocation=str(index) * 32,
             cgroup=plan.group(role),
-            cgroup_identity=dict(device=17, inode=222 + index, owner=0, group=0, mode=0o40755),
+            cgroup_identity=dict(
+                device=17, inode=222 if role == "parent" else 333, owner=0, group=0, mode=0o40755
+            ),
         )
         if role == "creator":
             value["controller"] = json.loads(canonical(asdict(creator)))

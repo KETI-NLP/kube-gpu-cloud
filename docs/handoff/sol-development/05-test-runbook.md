@@ -1,5 +1,27 @@
 # 05 — 개발·시험·빌드·증거 기록 실행 안내
 
+## v0.406 전체 original member·공유 root Owned 복구 검증
+
+[설계](../../design/runtime-gpu-owned-graph-v0406.md)/[검증](../../evidence/runtime-gpu-owned-graph-v0406-2026-10-07.json).
+
+고정 source1,266·manifest SHA256 `3b61d697e73cd2fe9aa94c1a811b3d40b219356864481a44a07e75ab163fc5ac`.
+원래 SAN UID1000/PID1 systemd에서 `/tmp/gp406.exiy5osp/accept.py`/`shard.py`를 사용한다.
+freeze/static/protected/source/offline/wheel·관련36모듈/1,321사례·비중복 네 shard·원래 module 내부 순서다.
+source/offline/wheel은 겹치지 않는다. 원래 Popen을 terminal까지 관찰하고 timeout으로 취소/재시작하지 않는다.
+새 graph29건은 두 개의 실제 signed original journals·실제 S1 SQLite·harmless ELF·중앙 nonce wire를 사용한다.
+host/PID1/cgroup/BPF는 명시적 TEST다. 권한 철회/원문 누락/프로그램·PID 교체/경쟁/재시작/Unknown을 검증한다.
+부분 Receipt는 보존하며 root 이력은 borrower journal에 복제하지 않는다. parent/root/반환/정산 비트는 false다.
+source1,321 수집/실행/통과·808.244초·실패/오류/skip0·원래 네 Popen terminal이다.
+새 설치본 동일1,321 수집/실행/통과·804.229초·실패/오류/skip0·원래 네 Popen terminal이다.
+신규 graph29건 양쪽 통과·정확한 사례 집합/소스 전후 동일·380 제품 module의 주 interpreter 새 prefix를 확인했다.
+기존 TEST peer repo import는 남으며 all-child wheel-only는 아니다. private78/이전 v405 private70 SHA를 대조했다.
+fresh offline7제품/31의존성/27entrypoint/617payload·새 /tmp PG 공식 API/CLI/worker 재시작6/dump restore가 통과했다.
+전체425파일10,727은 수집만·전체 회귀 묶음 실행/통과0이다. 예비/소스/설치 수를 합산하지 않는다.
+Ruff/format1,097/비증분 mypy541·보호63/11/45/native62/history 검사 통과·보존35DB 접촉0이다.
+예비 TEST 원래 admission pin/major·CID 오류와 원문 누락 OS 오류 정규화를 원래 JUnit으로 별도 보존한다.
+`proof.py`/`audit.py docs/postcommit`은 fixed source/사례/private SHA·문서·커밋 부모/작업 트리를 대조한다.
+다음 전체 original app prerequisite·parent/root 정리 → actual P1 → 같은 P2 → P3/RC다.
+
 ## v0.405 원래 전체 참조·closure CAS 검증
 
 [설계](../../design/runtime-gpu-host-references-v0405.md)/[검증](../../evidence/runtime-gpu-host-references-v0405-2026-10-07.json).

@@ -1,9 +1,10 @@
-"""Owned-only cleanup of the ORIGINAL root-installing GPU member.
+"""Owned-only cleanup from ORIGINAL GPU member/root custody.
 
 An independently approved root actor is NOT a replacement creator/shim. Signed
 bootstrap and original root program/inodes stay fixed; central Owned permission
-is composed by the existing bootstrap. No root detach, parent stop, shared-member
-discovery, grant, source adoption, Unknown retry, return or accounting here.
+is composed by the existing bootstrap. A closed exact original host graph may
+lend its retained root journal read-only; never discover or copy root history.
+No root detach, parent stop, grant, source adoption, Unknown retry or accounting.
 """
 
 import hashlib
@@ -44,20 +45,26 @@ OWNED_OPERATIONS = frozenset(
 class OwnedGPUCurrent(InstalledGPUCurrent):
     """Trusted installation port, never an HTTP/CRI request-selected provider.
 
-    Only the journal which retained the ORIGINAL root installation is supported.
-    Other members need a retained cross-journal root reference; absence is rejected,
+    Other members require the closed exact retained host graph/root reference.
+    Without it only the ORIGINAL root-installing member is supported; absence is rejected,
     not repaired by finding a similarly named cgroup or matching BPF program tag.
     """
 
-    def __init__(self, directory, bootstrap_sha256, *, actor):
+    def __init__(self, directory, bootstrap_sha256, *, actor, host_graph=None):
         from gpu_platform_agent.runtime_bootstrap import load, shim_identity
 
         self.controller = self.manager = self.reader = self.authority = self.native = None
         self.original_controller = self.original_manager = self.host_init = None
         self.root = self.parent = None
+        self.host_graph = self.graph_pin = host_graph
         self.owner_pid, self.closed, self.lock = os.getpid(), False, RLock()
         try:
             body, _, native, plan = load(directory, bootstrap_sha256)
+            if host_graph is not None:
+                from gpu_platform_agent.runtime_gpu_owned_graph import OwnedGPUHostGraph
+
+                check(type(host_graph) is OwnedGPUHostGraph and host_graph.actor == actor)
+                host_graph.member(directory, bootstrap_sha256, body)
             check("gpu_native_installation" in body and "gpu_permissions" in body)
             check(type(actor) is ShimIdentity and actor.pid == self.owner_pid)
             check(actor.uid == actor.gid == 0)
@@ -82,10 +89,17 @@ class OwnedGPUCurrent(InstalledGPUCurrent):
             raise GPUCurrentError() from None
 
     def _policy(self):
-        return digest(self.installation.record()), self.original_shim, self.actor, self.owner_pid
+        return (
+            digest(self.installation.record()),
+            self.original_shim,
+            self.actor,
+            self.owner_pid,
+            self.host_graph,
+        )
 
     def _check(self):
         check(not self.closed and self.owner_pid == os.getpid() and self.pin == self._policy())
+        check(self.host_graph is self.graph_pin)
         check(self.controller is self.original_controller and self.controller is not None)
         check(self.host_init is self.original_init and self.host_init is not None)
         assert self.controller is not None and self.host_init is not None
@@ -128,9 +142,21 @@ class OwnedGPUCurrent(InstalledGPUCurrent):
             check(authority.gpu_host_admission is authority.gpu_allocation_issuer is None)
             self.os_reader(plan)
             entry = authority.journal.state().get("gpu_kernel_boundary")
+            self.borrowed_root = (
+                self.host_graph is not None and native.target.sha256 != self.host_graph.root_sha256
+            )
+            if self.borrowed_root:
+                check(entry is None)
+                entry = self.host_graph.boundary()
+                check(entry["ready"])
+            elif self.host_graph is not None:
+                self.host_graph.validate_boundary(entry)
             check(entry is not None and entry["program"] is not None)
             attempt = entry["attempt"]
-            check(attempt["target_sha256"] == native.target.sha256)
+            expected_root = (
+                native.target.sha256 if self.host_graph is None else self.host_graph.root_sha256
+            )
+            check(attempt["target_sha256"] == expected_root)
             check(attempt["creator_sha256"] == self.installation.controller.sha256)
             check(attempt["host_init_sha256"] == self.installation.manager.original.sha256)
             parent = attempt["parent_group"]
@@ -144,6 +170,17 @@ class OwnedGPUCurrent(InstalledGPUCurrent):
                 tuple(policy["protected_majors"]), policy["ancestor_level"], policy["ancestor_id"]
             )
             check(self.policy.sha256 == attempt["policy_sha256"])
+            majors = tuple(
+                sorted(
+                    {
+                        n.major
+                        for n in native.gpu_spec.mapping.nodes
+                        if n.path.startswith("/dev/nvidia")
+                    }
+                )
+            )
+            if self.host_graph is not None:
+                check(majors == self.policy.protected_majors)
             self.program = ProgramPin(**entry["program"])
             check(self.program.owner == 0)
             check(self.program.tag == hashlib.sha1(self.policy.instructions).hexdigest()[:16])
@@ -187,6 +224,12 @@ class OwnedGPUCurrent(InstalledGPUCurrent):
         assert self.authority is not None and self.root is not None and self.parent is not None
         check(self.boundary_sha256 == self.boundary_pin)
         entry = self.authority.journal.state().get("gpu_kernel_boundary")
+        if self.host_graph is not None:
+            self.host_graph.current()
+            if self.borrowed_root:
+                check(entry is None)
+                entry = self.host_graph.boundary()
+            self.host_graph.validate_boundary(entry)
         check(entry is not None and digest(entry) == self.boundary_pin)
         check(self.root_policy == self._root_policy())
         check(os.stat("/proc/thread-self/ns/cgroup").st_ino == self.namespace)
@@ -201,9 +244,13 @@ class OwnedGPUCurrent(InstalledGPUCurrent):
         self.root.inspect()
         self.parent.inspect()
         check(os.stat("/proc/thread-self/ns/cgroup").st_ino == self.namespace)
-        check(
-            digest(self.authority.journal.state().get("gpu_kernel_boundary")) == self.boundary_pin
-        )
+        final = self.authority.journal.state().get("gpu_kernel_boundary")
+        if self.host_graph is not None:
+            self.host_graph.current()
+            if self.borrowed_root:
+                check(final is None)
+                final = self.host_graph.boundary()
+        check(digest(final) == self.boundary_pin)
         self.check_binding()
 
     def __call__(self, target, operation):
