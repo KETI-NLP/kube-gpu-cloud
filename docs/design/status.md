@@ -1,4 +1,41 @@
-# v0.429 현재 — payload-addressed 설치와 실제 host 최초 기동/Owned abort
+# v0.430 현재 — metadata-only node parent 실제 종료와 닫힌 기동 진단
+
+[설계](runtime-node-parent-cleanup-v0430.md)/[검증](../evidence/runtime-node-parent-cleanup-v0430-2026-10-08.json).
+
+기준 `76821cee7696fc8d2f941410726248cac7cd4032`/개발 v0.430/schema062.
+명시 --stop-node-parent는 bootstrap v4/execution null·원래 Known/Exited0·GPU 참조 없음·현재 exact empty parent만 수용한다.
+기존 S1/CAS/hash chain·original PID1/StopUnit/JobRemoved engine을 공유하며 가짜 GPU inventory/creator stop/새 회계기는 없다.
+intent 뒤 empty/current 재검사·Unknown 보존·same listener 지연 결과·terminal negative 멱등 replay를 유지한다.
+기존 GPU parent 종료의 전체 graph/member/중앙 Owned/creator job 전제는 낮추지 않는다.
+닫힌 product 단계만 비밀/exception text 없이 stderr에 기록하고 진단 실패가 기존 Owned abort를 막지 않게 했다.
+
+고정 source1,310·관련12파일 source/새 offline7제품31의존성 prefix 각각 **372 수집/실행/통과**·신규44 양쪽 통과다.
+원래4 Popen씩 모두 terminal·실패/오류/skip0·raw 사례 ID 동일·568.347/567.351초다.
+632payload/module381·별도 -I import·Ruff/format1,146/mypy556·보호63/11/45/native62/history·v429 private304 대조 통과다.
+TEST dependency/peer bridge는 남으며 all-child wheel-only 공식 여정은 아니다.
+전체454파일 **11,550은 수집만**·전체 실행/통과0·공식 offline 사용자 여정 재실행0·DB 접촉0이다.
+예비67/68 help1 실패·76/80 TEST capture4 실패·타입 지적은 원래 process 종료 뒤 교정했고 최종 수에 합산하지 않는다.
+
+actual 같은 cluster/node UID·boot·두 Ready/helper/API350/namespace/권한·원래 pin을 대조했다.
+동일 승인 host 조합의 nonprivileged 임시 Pod로 고정 최신632 payload/27 entrypoint/원래 image를 새 leaf에 한 번 설치했다.
+hostNetwork/SA token/GPU resource·새 egress/RBAC/Secret/자격 복사·resolver/hosts 변경은 없다.
+actor의 cgroup view만 PID1 view로 진입하고 Pod mount view·host namespace 설정은 보존했다.
+**원래 v429 S1에서 exact empty parent StopUnit1·original JobRemoved done**을 기록했다. CLI exit0·새 S1 Unknown false다.
+NodeParentStopIntent/Job/Result만 추가됐고 기존 parent/creator/daemon 이력·원래 daemon log hash는 불변이다.
+새 owner/daemon/creator StopUnit/GPU/NRI/BPF/CNI/user LWS/비영 중앙 정산0이다.
+RO GetUnit `_MissingUnit`은 종료/반환 권위가 아니다. 원래 job이 metadata 종료를 증명하며 GPU 반환/fence/정산은 false다.
+Pod create1/known UID delete1·별도 dryrun1, host exec 전체 수는 추정하지 않는다.
+임시 Pod만 정리하고 prefix/S1/log/원래 mount4635/pin/history는 보존했다. API/worker/DB rollout·보존35DB 접촉0이다.
+기존 Unknown/Credit/slot/source는 변경하지 않았다. API image350·node capsule430·실제 GPU 수용은 다르다.
+v429 거절은 HostDaemonKnown 이후 owner/admission/current 중 구체 단계 미확정이며 새 진단을 소급 적용하지 않는다.
+
+다음 **P1-O3 actual fresh bootstrap의 닫힌 단계 진단·정식 host cgroup/TLS 환경 계약**이다.
+원래 known node-parent 종료/S1/history를 보존하고 죽은 owner 재실행·matching metadata 채택·가짜 GPU 참조/SQL 우회는 없다.
+이어 적격 원래 source/session/custody/user LWS → actual GPU/whole-owner/독립 fence/전체 반환/기존 중앙 비영 정산·멀티노드
+→ same P2→P3/RC·최종 전체 회귀다. 첫 배포판 미완료·동일 host 승인은 재질문하지 않으며 CNI 두 net cap은 추정하지 않는다.
+v419 최초 pre-builder 원인도 여전히 미확정이다.
+
+# v0.429 이력 — payload-addressed 설치와 실제 host 최초 기동/Owned abort
 
 [설계](runtime-pilot-content-bootstrap-v0429.md)/[검증](../evidence/runtime-pilot-content-bootstrap-v0429-2026-10-08.json).
 

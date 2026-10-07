@@ -46,6 +46,10 @@ def event(value, host, header):
 
 
 class OriginalGPUHostStop:
+    state_key = "creator_stop"
+    stop_role = "creator"
+    phase_prefix = "HostCreatorStop"
+
     def __init__(self, journal, manager):
         from gpu_platform_agent.nri_s1_install_journal import S1InstallJournal
 
@@ -118,7 +122,7 @@ class OriginalGPUHostStop:
         check(os.getpid() == self.pid and type(timeout) in {int, float} and 0 < timeout <= 60)
         with self.lock:
             self._current()
-            state = self.journal.host_status()["operations"].get("creator_stop")
+            state = self.journal.host_status()["operations"].get(self.state_key)
             if state is not None:
                 if state["response"] is not None:
                     return self._result(state["response"], invoked=False)
@@ -126,44 +130,38 @@ class OriginalGPUHostStop:
                 check(self.accepted_job is not None and state["job"] in {None, self.accepted_job})
                 return self._finish(timeout=timeout, invoked=False)
             self._owned_unit()
-            self.manager._watch_gpu_host_stop()  # Subscribe before effect/job reply.
+            self.manager._watch_gpu_host_stop(role=self.stop_role)
             self._owned_unit()
-            check(
-                self.journal.host_creator_stop_event(
-                    self.plan.original.record(),
-                    json.loads(canonical(asdict(self.plan.controller))),
-                    "HostCreatorStopIntent",
-                )
-                == "IntentDurable"
-            )
+            check(self._append(self.phase_prefix + "Intent") == "IntentDurable")
             self._owned_unit()  # Permission/identity again after durable intent.
-            self.accepted_job = self.manager._stop_gpu_host_creator()
+            self.accepted_job = self._dispatch()
             check(
-                self.journal.host_creator_stop_event(
-                    self.plan.original.record(),
-                    json.loads(canonical(asdict(self.plan.controller))),
-                    "HostCreatorStopJob",
-                    {"job": self.accepted_job},
-                )
+                self._append(self.phase_prefix + "Job", {"job": self.accepted_job})
                 == "ResponseDurable"
             )
             return self._finish(timeout=timeout, invoked=True)
 
+    def _dispatch(self):
+        return self.manager._stop_gpu_host_creator()
+
+    def _append(self, phase, answer=None):
+        return self.journal.host_creator_stop_event(
+            self.plan.original.record(),
+            json.loads(canonical(asdict(self.plan.controller))),
+            phase,
+            answer,
+        )
+
     def _finish(self, *, timeout, invoked):
-        state = self.journal.host_status()["operations"]["creator_stop"]
+        state = self.journal.host_status()["operations"][self.state_key]
         check(state["operator"] == json.loads(canonical(asdict(self.plan.controller))))
         if state["job"] is None:
             check(self.accepted_job is not None)
             check(
-                self.journal.host_creator_stop_event(
-                    self.plan.original.record(),
-                    state["operator"],
-                    "HostCreatorStopJob",
-                    {"job": self.accepted_job},
-                )
+                self._append(self.phase_prefix + "Job", {"job": self.accepted_job})
                 in {"ResponseDurable", "AlreadyRecorded"}
             )
-            state = self.journal.host_status()["operations"]["creator_stop"]
+            state = self.journal.host_status()["operations"][self.state_key]
         check(
             state["job"] == self.accepted_job
             and state["operator"] == json.loads(canonical(asdict(self.plan.controller)))
@@ -172,12 +170,7 @@ class OriginalGPUHostStop:
             self.observed = self.manager._gpu_host_stop_result(self.accepted_job, timeout=timeout)
         self._current()
         check(
-            self.journal.host_creator_stop_event(
-                self.plan.original.record(),
-                state["operator"],
-                "HostCreatorStopResult",
-                self.observed,
-            )
+            self._append(self.phase_prefix + "Result", self.observed)
             in {"ResponseDurable", "AlreadyRecorded"}
         )
         return self._result(self.observed, invoked=invoked)
@@ -217,13 +210,25 @@ def main(argv=None):
     argv = sys.argv[1:] if argv is None else argv
     if argv == ["--help"]:
         print(
-            "gpu_platform_agent.runtime_gpu_host_stop: --stop-creator PRIVATE_FILE; recorded creator only, no parent/GPU return/settlement"
+            "gpu_platform_agent.runtime_gpu_host_stop: --stop-creator PRIVATE_FILE; recorded creator only, no parent/GPU return/settlement\n--stop-node-parent PRIVATE_FILE: empty metadata-only bootstrap parent; no GPU return/settlement"
         )
         return 0
+    owner: OriginalGPUHostStop | None
     journal = manager = owner = None
     try:
-        check(type(argv) is list and len(argv) == 2 and argv[0] == "--stop-creator")
+        check(
+            type(argv) is list
+            and len(argv) == 2
+            and argv[0] in {"--stop-creator", "--stop-node-parent"}
+        )
         value = _private_json(argv[1], 131072, "original host stop")
+        node_parent = argv[0] == "--stop-node-parent"
+        if node_parent:
+            from gpu_platform_agent.runtime_gpu_host_runtime import BOOTSTRAP_STARTUP_PROFILE
+
+            check(
+                value.get("profile") == BOOTSTRAP_STARTUP_PROFILE and value.get("execution") is None
+            )
         journal, *_ = _configured(value, readonly=True)
         snapshot = journal.host_status()
         state = snapshot["operations"]["creator"]
@@ -250,10 +255,19 @@ def main(argv=None):
         manager = PrivateSystemdManager(
             plan, PrivateManagerPolicy(original=original.init, **value["manager"])
         )
-        owner = OriginalGPUHostStop(journal, manager)
+        if node_parent:
+            from gpu_platform_agent.runtime_node_parent_stop import OriginalNodeParentStop
+
+            owner = OriginalNodeParentStop(journal, manager)
+        else:
+            owner = OriginalGPUHostStop(journal, manager)
         result = owner.stop()
         print(json.dumps(result))
-        return 0 if result["creator_stop_job_done"] else 1
+        return (
+            0
+            if result["node_parent_stop_job_done" if node_parent else "creator_stop_job_done"]
+            else 1
+        )
     except Exception:
         os.write(2, b"RuntimeGPUHostStopUnavailable\n")
         return 1

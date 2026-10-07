@@ -2,7 +2,17 @@
 
 **개발 인계:** [GPT-5.6-Sol High 상세 인계서](docs/handoff/sol-development/README.md)에서 전체 구조·현재 계약·구현 위치·남은 티켓·시험/환경 복구 안내를 읽는다. 기준 인계는 `bae0e6a` / v0.93 / schema053이고, 최신 구현은 status 상단과 `git log -1`을 따른다.
 
-현재 개발 v0.429/schema062: [payload-addressed 설치와 실제 host 최초 기동/Owned abort](docs/design/runtime-pilot-content-bootstrap-v0429.md).
+현재 개발 v0.430/schema062: [metadata-only node parent 실제 종료와 닫힌 기동 진단](docs/design/runtime-node-parent-cleanup-v0430.md).
+기존 S1/원래 PID1 job 엔진으로 GPU 참조 없는 exact empty parent만 정리하며 GPU cleanup 전제는 그대로다.
+actual 원래 v429 parent StopUnit1/JobRemoved done·CLI exit0·새 S1 Unknown false, 새 daemon/GPU/정산0이다.
+최신632 payload를 새 host leaf에 설치하고 임시 Pod만 known UID로 정리했다. 원문·이력·pin은 보존했다.
+관련12파일 source/새7제품31의존성 prefix 각각372/372·신규44 양쪽 통과·전체11,550은 수집만이다.
+정적/보호/history 통과·예비 실패 별도·API350/worker/DB rollout0이다. 최초 거절 원인은 소급 확정하지 않는다.
+[검증](docs/evidence/runtime-node-parent-cleanup-v0430-2026-10-08.json)/[최신 status](docs/design/status.md)를 따른다.
+다음 actual fresh bootstrap 단계 진단/정식 환경 계약 → 원래 적격 GPU/fence/반환/중앙 정산·멀티노드 → same P2→P3/RC다.
+첫 배포판 미완료이며 동일 host 승인은 재질문하지 않는다.
+
+이력 개발 v0.429/schema062: [payload-addressed 설치와 실제 host 최초 기동/Owned abort](docs/design/runtime-pilot-content-bootstrap-v0429.md).
 capsule v4·전체 payload hash/고정128bit leaf·기존/부분 출력 거절로 현재 소스를 실제 새 host leaf에 설치했다.
 실제 parent/creator/daemon은 Known, 이후 current 거절·CLI exit1·Owned daemon Exited0·새 S1 Unknown false다.
 Ready/GPU/반환/정산은 미완료이며 원인 미확정이다. 임시 Pod/정책은 known UID로 정리하고 host S1/log/parent는 보존했다.

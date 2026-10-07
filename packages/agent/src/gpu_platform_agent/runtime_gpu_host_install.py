@@ -97,6 +97,7 @@ class OriginalGPUHostInstaller:
         self.manager._boot()
         history = self.journal.host_read()["operations"]
         check("creator_stop" not in history)
+        check("node_parent_stop" not in history)
         check(not history.get("gpu_references", {}).get("response", {}).get("closed", False))
         if hasattr(self, "root"):
             self.root.inspect()

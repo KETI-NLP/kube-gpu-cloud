@@ -1,6 +1,21 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
-## v0.429 payload-addressed 설치와 실제 node 기동 문제 분리
+## v0.430 metadata-only node parent 정리와 기동 실패 단계 구분
+
+[설계](runtime-node-parent-cleanup-v0430.md)/[검증](../evidence/runtime-node-parent-cleanup-v0430-2026-10-08.json).
+
+GPU 참조 없는 node 설치가 GPU graph/creator job 조건 때문에 정리되지 않는 결합을 명시 종료 경로로 분리했다.
+동일 S1/CAS/hash chain·원래 PID1/StopUnit/JobRemoved를 재사용하고 exact Known/Exited0/empty FD를 요구한다.
+기존 GPU parent cleanup의 member/head/중앙 Owned 전제는 유지하며 새 회계기·가짜 GPU 참조·Unknown 우회는 없다.
+진단은 닫힌 product 단계·authority false만 출력하고 Owned abort를 막지 않는다. v429 원인을 소급 확정하지 않는다.
+관련 source/새7제품31의존성 prefix 각각372/372·신규44 양쪽 통과·전체11,550은 수집만·예비 실패 별도다.
+actual 원래 v429 parent의 job done·새 S1 Unknown false를 기록했고 새 daemon/GPU/정산은0이다.
+최신 source632 payload 설치·known UID 임시 Pod 정리, 원문/이력/pin 보존·API350/DB/worker rollout0이다.
+다음 actual fresh bootstrap 단계 진단·정식 cgroup/TLS 환경 계약 → 원래 적격 GPU/fence/반환/중앙 정산·멀티노드
+→ same P2→P3/RC·최종 전체 회귀다. 첫 배포판 미완료·같은 host 승인은 재질문하지 않는다.
+CNI 두 net cap은 이 승인에 포함된 것으로 추정하지 않는다.
+
+## v0.429 이력 — payload-addressed 설치와 실제 node 기동 문제 분리
 
 [설계](runtime-pilot-content-bootstrap-v0429.md)/[검증](../evidence/runtime-pilot-content-bootstrap-v0429-2026-10-08.json).
 

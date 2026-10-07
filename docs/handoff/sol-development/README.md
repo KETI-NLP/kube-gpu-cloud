@@ -1,6 +1,23 @@
 # GPT-5.6-Sol High 개발 인계서
 
-**현재 개발 v0.429 / actual API image v0.350·새 AMD node capsule v0.429 / DB schema062:**
+**현재 개발 v0.430 / actual API image v0.350·새 AMD node capsule v0.430 / DB schema062:**
+
+[설계](../../design/runtime-node-parent-cleanup-v0430.md)/[검증](../../evidence/runtime-node-parent-cleanup-v0430-2026-10-08.json).
+
+명시 metadata-only node parent 종료는 기존 S1/CAS/hash chain·원래 PID1/job과 exact empty original cgroup FD를 사용한다.
+GPU graph/reference 없이 creator job을 가짜로 채우지 않으며 기존 GPU cleanup/중앙/native/회계 경계는 그대로다.
+닫힌 기동 단계만 비밀/exception text 없이 기록하고 진단 전송 실패가 Owned abort를 막지 않는다.
+고정 source1,310·관련12파일 source/새7제품31의존성 prefix 각각372/372·신규44 양쪽 통과·raw ID 동일이다.
+632payload/module381·정적/보호/history·v429 private304 대조 통과·전체11,550은 수집만·예비 실패 별도다.
+actual 새632 payload/27 entrypoint/image를 설치하고 원래 v429 parent StopUnit1·JobRemoved done·CLI exit0·새 S1 Unknown false다.
+원래 S1/parent/creator/daemon 이력/log·bpffs pin은 보존하며 Pod만 known UID로 정리했다.
+새 owner/daemon/GPU/CNI/user LWS/비영 정산·API/worker/DB rollout·보존35DB 접촉0이다.
+새 자격 복사/egress/RBAC/Secret은 없다. 부재 조회는 metadata 진단이고 물리 반환/fence/정산 증거가 아니다.
+다음 actual fresh bootstrap 단계 진단/정식 cgroup/TLS 환경 계약 → 적격 original source/custody/GPU/fence/반환/정산·멀티노드
+→ same P2→P3/RC·최종 전체 회귀다. 첫 배포판 미완료·동일 host 승인은 재질문하지 않는다.
+v429 post-Known 구체 단계와 v419 원인은 미확정이며 CNI 두 net cap은 이 승인에서 추정하지 않는다.
+
+**v0.429 이력 / actual API image v0.350·새 AMD node capsule v0.429 / DB schema062:**
 
 [설계](../../design/runtime-pilot-content-bootstrap-v0429.md)/[검증](../../evidence/runtime-pilot-content-bootstrap-v0429-2026-10-08.json).
 

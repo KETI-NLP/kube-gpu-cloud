@@ -29,6 +29,29 @@ from gpu_platform_agent.scoped_runc import DirectoryPin, opened, path_parts
 STARTUP_PROFILE = "gpu-platform-original-gpu-host-startup/v2"
 EXECUTION_STARTUP_PROFILE = "gpu-platform-original-gpu-host-startup/v3"
 BOOTSTRAP_STARTUP_PROFILE = "gpu-platform-original-gpu-host-startup/v4"
+STARTUP_STAGES = frozenset(
+    {
+        "configured",
+        "parent",
+        "creator",
+        "creator-handle",
+        "daemon-inputs",
+        "daemon-intent",
+        "daemon-spawn",
+        "daemon-response",
+        "owner",
+        "admission",
+        "bind-admission",
+        "current",
+        "ready",
+    }
+)
+
+
+def startup_diagnostic(stage):
+    """Closed product stage only: no exception text, traceback, credentials or rights."""
+    check(type(stage) is str and stage in STARTUP_STAGES)
+    return {"event": "RuntimeGPUHostStartupDiagnostic", "stage": stage, "authority": False}
 
 
 def _link_pin_inputs(directory, pin, *, current):
@@ -147,6 +170,7 @@ class OriginalGPUHostRuntime:
         self.admission = None
         self.request = None
         self.attempted = self.closed = False
+        self.startup_stage = "configured"
         self.process_pin = self.owner_pin = None
         self.pin = (
             host,
@@ -219,18 +243,25 @@ class OriginalGPUHostRuntime:
             self._local()
             check(not self.attempted and self._state() is None)
             self.attempted = True  # Same session cannot silently re-compose after a failure.
+            self.startup_stage = "parent"
             self.host.install("parent")
+            self.startup_stage = "creator"
             self.host.install("creator")
+            self.startup_stage = "creator-handle"
             self.creator = self.host.creator_handle()
+            self.startup_stage = "daemon-inputs"
             self.process = OriginalDaemonProcess(creator=self.creator, **inputs)
             self.request = json.loads(canonical(recorded(self.process)))
             self.process_pin = self.creator, self.process, canonical(self.request)
+            self.startup_stage = "daemon-intent"
             check(self._event("HostDaemonIntent") == "IntentDurable")
             self.host._current()  # Fresh peer/view after durable intent, before spawn.
             if self.host.bootstrap is not None:
                 self.host.bootstrap.current()
                 self.host._current()
+            self.startup_stage = "daemon-spawn"
             child = self.process.start()
+            self.startup_stage = "daemon-response"
             self.host._current()
             value = json.loads(canonical({"daemon": asdict(child.inspect())}))
             creator = self.host.journal.host_status()["operations"]["creator"]["response"][
@@ -238,13 +269,18 @@ class OriginalGPUHostRuntime:
             ]
             response(self.host.plan.record(), self.request, creator, value)
             check(self._event("HostDaemonKnown", value) == "ResponseDurable")
+            self.startup_stage = "owner"
             self.owner = OriginalDaemonCreator(self.creator, child, self.host.plan.scope)
             self.owner_pin = self.owner
             from gpu_platform_agent.runtime_gpu_host_admission import OriginalGPUHostAdmission
 
+            self.startup_stage = "admission"
             self.admission = OriginalGPUHostAdmission(self)
+            self.startup_stage = "bind-admission"
             self.owner.bind_host_admission(self.admission)
+            self.startup_stage = "current"
             self.current()
+            self.startup_stage = "ready"
             return self.owner  # SAME existing creator, never another lock/accountant.
 
     def current(self):
@@ -711,6 +747,15 @@ def main(argv=None):
         runtime.close()
         return 0
     except Exception:
+        if runtime is not None:
+            # Retain BEFORE owned abort mutates lifecycle. This is diagnostic
+            # metadata, never a release fact or a substitute for original S1.
+            stage = getattr(runtime, "startup_stage", None)
+            if type(stage) is str and stage in STARTUP_STAGES:
+                try:
+                    os.write(2, canonical(startup_diagnostic(stage)) + b"\n")
+                except OSError:
+                    pass  # Diagnostic delivery must never prevent Owned abort.
         if runtime is not None and runtime.execution is not None:
             execution = runtime.execution  # Even a rejected constructor retains partial originals.
             try:

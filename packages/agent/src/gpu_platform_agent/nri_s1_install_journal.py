@@ -276,6 +276,16 @@ class S1InstallJournal:
                 "S1InstallJournalCorrupt",
             )
             if event.get("phase") in {
+                "NodeParentStopIntent",
+                "NodeParentStopJob",
+                "NodeParentStopResult",
+            }:
+                from gpu_platform_agent.runtime_node_parent_stop import event as node_stop_event
+
+                node_stop_event(event, host, self.header)
+                previous = head
+                continue
+            if event.get("phase") in {
                 "HostGPUReference",
                 "HostGPUReferencesClosed",
             }:
@@ -581,6 +591,9 @@ class S1InstallJournal:
     def host_creator_stop_event(self, plan, operator, phase, answer=None):
         return self._host_stop_event(plan, operator, phase, answer, role="creator")
 
+    def host_node_parent_stop_event(self, plan, operator, phase, answer=None):
+        return self._host_stop_event(plan, operator, phase, answer, role="node_parent")
+
     def host_parent_stop_event(self, plan, operator, prerequisites, phase, answer=None):
         return self._host_stop_event(
             plan, operator, phase, answer, role="parent", prerequisites=prerequisites
@@ -628,6 +641,8 @@ class S1InstallJournal:
 
         if role == "creator":
             from gpu_platform_agent.runtime_gpu_host_stop import PHASES, event
+        elif role == "node_parent":
+            from gpu_platform_agent.runtime_node_parent_stop import PHASES, event
         elif role == "root_detach":
             from gpu_platform_agent.runtime_gpu_root_detach import PHASES, event
         else:

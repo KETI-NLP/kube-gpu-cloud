@@ -1,6 +1,27 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
-## v0.429 우선 진행
+## v0.430 우선 진행
+
+[설계](../../design/runtime-node-parent-cleanup-v0430.md)/[검증](../../evidence/runtime-node-parent-cleanup-v0430-2026-10-08.json).
+
+metadata-only exact empty parent 종료와 closed/redacted 기동 단계 진단을 기존 S1/job 엔진에 연결했다.
+actual 원래 v429 S1의 parent StopUnit1·JobRemoved done·CLI exit0·새 S1 Unknown false다. GPU cleanup/중앙 회계는 그대로다.
+최신632 payload/27 entrypoint/image를 새 leaf에 설치, 임시 Pod는 known UID로 정리하고 원문/이력/pin은 보존했다.
+관련12파일 source/새7제품31의존성 prefix 각각372/372·신규44 양쪽 통과·전체11,550은 수집만·예비 실패 별도다.
+새 owner/daemon/GPU/CNI/user LWS/비영 정산·DB/rollout0이다. 실제 GPU/사용자 여정 수용은 아니다.
+
+1. **P1-O3 actual fresh bootstrap 단계 진단·정식 host cgroup/TLS 환경 계약:** 원래 known parent 종료/S1/history를 보존한다.
+   새로 승인된 최초 설치 시도에서 닫힌 실제 실패 단계를 확인하고 정식 entrypoint 환경을 구현·실패/경쟁/재시작 검증한다.
+   죽은 owner 재기동·현재 metadata 채택·가짜 Known/GPU 참조·새 source로 과거 Gap 증명·tenant/project/SQL 우회는 없다.
+2. **actual P1 GPU:** 적격 original source/session·signed first/restore custody·user LWS → GPU/whole-owner 소실/
+   독립 fence/전체 반환/기존 중앙 적격 비영 정산/지원 멀티노드·진척/ETA/중지/drain.
+3. **same actual P2→P3:** 공식 offline API/CLI/worker·분리 DB 사용자 여정 → 배포/장애/복구/RPO/RTO·RC·최종 전체 회귀.
+
+첫 배포판 미완료다. node capsule430/원래 parent control 종료와 API350·실제 GPU 반환을 구분한다.
+동일 host 승인은 재질문하지 않으며 CNI NET_ADMIN/NET_RAW는 별도 승인과 대조한다.
+v429 post-Known 구체 단계와 v419 최초 원인은 미확정이다.
+
+## v0.429 이력
 
 [설계](../../design/runtime-pilot-content-bootstrap-v0429.md)/[검증](../../evidence/runtime-pilot-content-bootstrap-v0429-2026-10-08.json).
 
