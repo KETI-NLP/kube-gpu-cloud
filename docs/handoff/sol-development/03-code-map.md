@@ -1,5 +1,17 @@
 # 03 — 코드·시험 수정 위치 지도
 
+## v0.398 최초 source 실패 진단 지도
+
+[설계](../../design/runtime-source-diagnostic-v0398.md)/[검증](../../evidence/runtime-source-diagnostic-v0398-2026-10-07.json).
+
+`runtime_daemon_supply.SourceFailure`는 닫힌 12단계/6필드의 frozen local snapshot이다.
+`OriginalDaemonOwner.handle`은 원래 흐름의 최초 실패만 기존 mutex로 보존하고 `diagnostic()`으로 읽는다.
+다른 PID는 inherited mutex 전 거절한다. permission/내구 custody/회계 provider가 아니다.
+`test_runtime_daemon_supply`는 필드·단계 실패·원래 정상 흐름·경쟁·PID·malformed op 30건을 추가했다.
+`test_runtime_sandbox_service`는 동일 metadata 재시작의 source/member/record 보존 1건을 추가했다.
+`test_runtime_daemon_reply_budget`는 기존 실제 ACK backpressure/finish 시험의 최초 단계 보존을 대조한다.
+다음은 운영 native-current/driver-FD·전체 owner/Owned 복구 → actual P1 → 동일 P2 → P3/RC다.
+
 ## v0.397 최초 검증 완료 신호 지도
 
 [설계](../../design/runtime-accept-readiness-v0397.md)/[검증](../../evidence/runtime-accept-readiness-v0397-2026-10-07.json).

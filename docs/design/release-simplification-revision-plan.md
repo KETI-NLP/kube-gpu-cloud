@@ -1,5 +1,18 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
+## v0.398 원래 경로의 최초 실패 관측과 다음 필수 구현
+
+[설계](runtime-source-diagnostic-v0398.md)/[검증](../evidence/runtime-source-diagnostic-v0398-2026-10-07.json).
+
+별도 observer/권위/DB/회계기 대신 기존 source owner의 최초 실패를 제한된 로컬 snapshot으로 보존한다.
+원문 오류/비밀을 내보내지 않고 permission/fence/물리 반환/정산 판단에 사용하지 않는다.
+현재 권한·CAS·기존 제한·원래 자원/Unknown·중앙 회계는 유지한다.
+관련11파일 source287/287·새 wheel-only287/287·추가31건 양쪽 통과다. 전체10,481은 수집만이다.
+이전 실패는 미재현·원인 미확정으로 보존하며 새 통과가 과거 실패 해결을 뜻하지 않는다.
+다음은 반복 진단 부가 기능이 아니라 운영 native-current/driver-FD와 전체 owner/Owned 복구다.
+이어 actual P1 GPU/적격 중앙 정산·멀티노드 → 동일 actual P2 → P3/고정 RC·전체 회귀로 종료한다.
+같은 승인 반복/Unknown 우회/TEST의 actual 승격/선택 범위 확대는 하지 않는다.
+
 ## v0.397 시작과 검증 완료를 기존 신호로 구분
 
 [설계](runtime-accept-readiness-v0397.md)/[검증](../evidence/runtime-accept-readiness-v0397-2026-10-07.json).

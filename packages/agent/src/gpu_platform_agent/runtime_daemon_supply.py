@@ -12,6 +12,8 @@ import re
 import threading
 import time
 from contextlib import ExitStack
+from dataclasses import asdict, dataclass
+from math import isfinite
 
 from gpu_platform_evidence import canonical, digest
 from gpu_platform_evidence.runtime_allocation import INTENT
@@ -39,6 +41,47 @@ from gpu_platform_agent.scoped_runtime_guard import RuntimeTarget, aware, valida
 PROFILE = "gpu-platform-runtime-original-daemon-supply/v3"
 ROOT = "/var/lib/gpu-platform/runtime-custody/daemon-supply"
 LIMIT = 65536
+FAILURE_STAGES = frozenset(
+    {
+        "source-binding",
+        "original-peer",
+        "source-request",
+        "source-fields",
+        "peer-recheck",
+        "source-current",
+        "source-begin",
+        "source-prepare",
+        "post-current",
+        "source-finish",
+        "source-ack",
+        "post-ack-peer",
+    }
+)
+
+
+@dataclass(frozen=True)
+class SourceFailure:
+    """Bounded local diagnostic only; no raw request, exception or authority."""
+
+    stage: str
+    operation: str
+    sequence: int
+    finish_received: bool
+    elapsed_seconds: float
+    stage_elapsed_seconds: float
+
+    def __post_init__(self):
+        check(type(self.stage) is str and self.stage in FAILURE_STAGES)
+        check(
+            type(self.operation) is str
+            and self.operation in {"pending", "begin", "current", "publish", "finish"}
+        )
+        check(type(self.sequence) is int and 0 <= self.sequence < 2**63)
+        check(type(self.finish_received) is bool)
+        for value in (self.elapsed_seconds, self.stage_elapsed_seconds):
+            check(type(value) is float and isfinite(value) and value >= 0)
+        check(self.stage_elapsed_seconds <= self.elapsed_seconds)
+        check(not self.finish_received or self.operation == "finish")
 
 
 class DaemonSupplyError(ValueError):
@@ -407,6 +450,7 @@ class OriginalDaemonOwner(_ListenerOwner):
             self.creator = member.creator
             self.policy = member, daemon_handle, self.creator, member.source_role
             self.published = None
+            self.failure = None
             super().__init__(listener, path, parent_pin, socket_pin, server=self, workers=4)
         except Exception:
             raise DaemonSupplyError() from None
@@ -462,26 +506,48 @@ class OriginalDaemonOwner(_ListenerOwner):
                 creation_lease=self.member.factory["creation_lease"],
             )
 
+    def diagnostic(self):
+        """Read original local history, including after drain; None is not success.
+
+        This is not durable custody or currentness. No native cancellation,
+        replay, fence, physical return or accounting follows from any phase.
+        """
+        check(self.owner_pid == os.getpid())
+        with self.mutex:
+            check(self.failure is None or type(self.failure) is SourceFailure)
+            return {
+                "profile": "gpu-platform-runtime-daemon-source-diagnostic/v1",
+                "failure": None if self.failure is None else asdict(self.failure),
+                "native_execution_granted": False,
+                "physical_release_verified": False,
+                "settlement_authorized": False,
+            }
+
     def handle(self, channel):
+        check(self.owner_pid == os.getpid())  # Before a possibly inherited diagnostic mutex.
+        stage, operation, sequence, finish_received = "source-binding", "pending", 0, False
+        began = stage_began = time.monotonic()
         try:
-            check(self.owner_pid == os.getpid())
             channel.settimeout(5)  # Each metadata exchange, not native effect life.
+            stage, stage_began = "original-peer", time.monotonic()
             expected = self.daemon_handle.inspect()
             check(peer(channel) == (expected.pid, expected.uid, expected.gid))
             with (
                 socket_peer_handle(channel) as fd,
                 KernelProcessHandle(expected, kernel_fd=fd) as held,
             ):
-                sequence = 0
                 while True:
+                    stage, operation, stage_began = "source-request", "pending", time.monotonic()
                     with receive(channel, LIMIT) as (query, fds):
+                        stage, stage_began = "source-fields", time.monotonic()
                         check(not fds and type(query) is dict)
                         base = {"profile", "sequence", "operation", "namespace", "container_id"}
-                        operation = query.get("operation")
+                        requested_operation = query.get("operation")
                         check(
-                            type(operation) is str
-                            and operation in {"begin", "current", "publish", "finish"}
+                            type(requested_operation) is str
+                            and requested_operation in {"begin", "current", "publish", "finish"}
                         )
+                        operation = requested_operation  # Closed enum, never arbitrary input.
                         extras = (
                             {"original_container"}
                             if operation == "begin"
@@ -497,6 +563,7 @@ class OriginalDaemonOwner(_ListenerOwner):
                             query["namespace"] == self.member.namespace
                             and query["container_id"] == self.member.target.container_id
                         )
+                    stage, stage_began = "peer-recheck", time.monotonic()
                     held.inspect()
                     check(self.daemon_handle.inspect() == expected)
                     reply = {
@@ -504,9 +571,12 @@ class OriginalDaemonOwner(_ListenerOwner):
                         "request_sha256": digest(query),
                         "state": operation,
                     }
+                    stage, stage_began = "source-fields", time.monotonic()
                     if sequence == 0:
                         check(operation == "begin")
+                        stage, stage_began = "source-current", time.monotonic()
                         self._current()
+                        stage, stage_began = "source-begin", time.monotonic()
                         self.member.begin(query["original_container"])
                         reply |= {
                             "role": self.member.source_role,
@@ -518,22 +588,30 @@ class OriginalDaemonOwner(_ListenerOwner):
                         )
                         if operation == "finish":
                             check(type(query["failed"]) is bool)
+                            finish_received = True  # Valid original metadata, not a release proof.
+                            stage, stage_began = "source-finish", time.monotonic()
                             self.member.finish(query["failed"])  # Even after central revocation.
                         else:
+                            stage, stage_began = "source-current", time.monotonic()
                             self._current()
                             if operation == "publish":
+                                stage, stage_began = "source-prepare", time.monotonic()
                                 self.member.prepare(
                                     binary(query["approved_create"]), query["original_endpoint"]
                                 )
+                            stage, stage_began = "post-current", time.monotonic()
                             self._current()
+                    stage, stage_began = "peer-recheck", time.monotonic()
                     held.inspect()
                     # Idle metadata silence is not peer death, but a peer that
                     # stops reading must not retain an ACK send/drain forever.
                     # Restore the original reply IO bound ONLY after preparing
                     # the SAME consumed attempt. Timeout never cancels native
                     # work, reconnects/replays, or releases any reservation.
+                    stage, stage_began = "source-ack", time.monotonic()
                     channel.settimeout(5)
                     send(channel, reply, LIMIT)
+                    stage, stage_began = "post-ack-peer", time.monotonic()
                     held.inspect()
                     if operation == "finish":
                         return
@@ -543,4 +621,12 @@ class OriginalDaemonOwner(_ListenerOwner):
                     channel.settimeout(None)
                     sequence += 1
         except Exception:
+            # Capture only owned phase/sequence/time, never request fields or
+            # private exception text. Same owner retains the FIRST failure.
+            now = time.monotonic()
+            with self.mutex:
+                if self.failure is None:
+                    self.failure = SourceFailure(
+                        stage, operation, sequence, finish_received, now - began, now - stage_began
+                    )
             raise DaemonSupplyError() from None

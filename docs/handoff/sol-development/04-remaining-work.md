@@ -1,6 +1,29 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
-## v0.397 우선 진행
+## v0.398 우선 진행
+
+[현재 상태](../../design/status.md)/[설계](../../design/runtime-source-diagnostic-v0398.md)/[검증](../../evidence/runtime-source-diagnostic-v0398-2026-10-07.json).
+
+기준 `050f34d9de6901fc0efe754b250a9b480578aae0`/개발 v0.398/schema062.
+원래 source owner의 최초 실패 단계·순번·시간을 제한적으로 보존하는 로컬 구현과 31건 추가 시험을 묶었다.
+현재 권한·기존 제한·CAS·원래 시도/자원·중앙 회계·Unknown은 변경하지 않았다.
+관련11파일 source287/287·새 wheel-only287/287·추가31건 양쪽 통과다. 전체10,481은 수집만이다.
+이전 실패는 원인 미확정으로 보존하며 TEST 관측/새 통과로 원래 실패를 지우지 않는다.
+
+1. **P1-O3 운영 provider/전체 원래 수명:** native-current/driver-FD를 기존 issuer/kernel/journal에
+   연결하고 전체 original owner/Owned parent/root/app 복구를 실패/경쟁/재시작·설치본으로 검증한다.
+   처음 node/bootstrap 전 current binding과 원래 grant/독립 deadline/source의 provenance를 유지한다.
+   CPU/fixture 양성 fallback·새 상태 권위·회계기·foreign FD whitelist는 없다.
+2. **기존 실패의 수용 부채:** v397 publication 거절과 v396 종료 실패는 미재현·원인 미확정이다.
+   재발 시 원래 단계 snapshot과 보존 원문을 대조하며 수락한 효과를 취소/재실행하지 않는다.
+   동일 사례 반복이나 진단 부가 기능만으로 필수 운영 구현을 미루지 않는다.
+3. **actual P1:** GPU 집행/철회/race/restart/전체 반환 → 같은 적격 중앙 비영 정산/지원 멀티노드.
+4. **P2→P3:** 동일 actual 공식 offline API/CLI/worker 여정 → 장애/복구/RPO/RTO/고정 RC·최종 전체 회귀.
+
+이미 승인된 같은 host 조합은 재요청하지 않으며 실제 효과 직전 대상·현재 권한·영향을 대조한다.
+Unknown/Credit/slot 강제 해제·선택 기능·과거 fixture actual 승격 없이 첫 배포판 필수 순서를 따른다.
+
+## v0.397 이력
 
 [현재 상태](../../design/status.md)/[설계](../../design/runtime-accept-readiness-v0397.md)/[검증](../../evidence/runtime-accept-readiness-v0397-2026-10-07.json).
 

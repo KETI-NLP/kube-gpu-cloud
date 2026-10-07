@@ -1,6 +1,7 @@
 """Real Go/Python/pinned kernel IPC; original creator/current/mount/GPU fixtures."""
 
 import base64
+import json
 import os
 import socket
 import tempfile
@@ -8,7 +9,7 @@ import threading
 import time
 from concurrent.futures import ThreadPoolExecutor
 from contextlib import contextmanager
-from dataclasses import replace
+from dataclasses import FrozenInstanceError, asdict, replace
 from pathlib import Path
 
 import pytest
@@ -209,6 +210,190 @@ def test_actual_local_source_publishes_same_owner_and_post_mount_first_factory(p
 
 
 @pytest.mark.parametrize(
+    ("field", "value"),
+    [
+        ("stage", "TEST credential payload"),
+        ("stage", True),
+        ("operation", "TEST private request"),
+        ("operation", False),
+        ("sequence", -1),
+        ("sequence", 2**63),
+        ("sequence", True),
+        ("sequence", 1.0),
+        ("finish_received", 1),
+        ("finish_received", True),
+        ("elapsed_seconds", None),
+        ("elapsed_seconds", True),
+        ("elapsed_seconds", float("nan")),
+        ("elapsed_seconds", float("inf")),
+        ("stage_elapsed_seconds", -1.0),
+        ("stage_elapsed_seconds", True),
+        ("stage_elapsed_seconds", float("nan")),
+        ("stage_elapsed_seconds", float("inf")),
+        ("stage_elapsed_seconds", 2.0),
+    ],
+)
+def test_source_failure_has_closed_bounded_diagnostic_fields(field, value):
+    valid = module.SourceFailure("source-prepare", "publish", 1, False, 1.0, 0.5)
+    with pytest.raises(module.DaemonSupplyError):
+        module.SourceFailure(**(asdict(valid) | {field: value}))
+
+
+@pytest.mark.parametrize(
+    "stage", ["source-current", "source-prepare", "post-current", "source-ack", "source-finish"]
+)
+def test_source_diagnostic_retains_first_phase_without_private_exception_or_replay(
+    planned, monkeypatch, stage
+):
+    secret = "TEST private credential request payload /secret-path"
+    with supply_setup(planned) as (member, owner, _, records, _, _, _):
+        owner.publish(root=str(records))
+        requests = []
+        original_receive = module.receive
+
+        @contextmanager
+        def receive(channel, limit):
+            with original_receive(channel, limit) as packet:
+                query, _fds = packet
+                requests.append((query["operation"], query["sequence"]))
+                yield packet  # Same original fields/FD scope, observation only.
+
+        monkeypatch.setattr(module, "receive", receive)  # BEFORE the original accept/receive.
+        with serving(owner, finish=lambda: command(planned[0], "supply-finish")):
+            assert command(planned[0], "supply-begin", root=str(records), namespace="k8s.io") == {
+                "rejected": False
+            }
+            prepared = threading.Event()
+            original_current, original_prepare = owner._current, member.prepare
+            original_send, original_finish = module.send, member.finish
+
+            def current():
+                result = original_current()
+                if stage == "source-current" or stage == "post-current" and prepared.is_set():
+                    raise ValueError(secret)
+                return result
+
+            def prepare(*args):
+                result = original_prepare(*args)
+                prepared.set()
+                if stage == "source-prepare":
+                    raise OSError(secret)
+                return result
+
+            def reply(channel, value, limit):
+                if stage == "source-ack" and value["state"] == "publish":
+                    raise BrokenPipeError(secret)
+                return original_send(channel, value, limit)
+
+            def finish(failed):
+                result = original_finish(failed)
+                if stage == "source-finish":
+                    raise ValueError(secret)
+                return result
+
+            monkeypatch.setattr(owner, "_current", current)
+            monkeypatch.setattr(member, "prepare", prepare)
+            monkeypatch.setattr(module, "send", reply)
+            monkeypatch.setattr(member, "finish", finish)
+            if stage == "source-finish":
+                assert command(planned[0], "supply-publish") == {"rejected": False}
+                assert command(planned[0], "supply-finish") == {"rejected": True}
+            else:
+                assert command(planned[0], "supply-publish") == {"rejected": True}
+            value = owner.diagnostic()
+            failure = owner.failure
+            assert type(failure) is module.SourceFailure and failure.stage == stage
+            expected = (
+                "current"
+                if stage == "source-current"
+                else "finish"
+                if stage == "source-finish"
+                else "publish"
+            )
+            assert failure.operation == expected
+            assert (failure.operation, failure.sequence) == requests[-1]
+            assert failure.sequence > 0  # Actual Go Current exchanges advance the same cursor.
+            assert failure.finish_received is (stage == "source-finish")
+            assert 0 <= failure.stage_elapsed_seconds <= failure.elapsed_seconds
+            assert secret not in json.dumps(value)
+            assert not any(
+                value[name]
+                for name in (
+                    "native_execution_granted",
+                    "physical_release_verified",
+                    "settlement_authorized",
+                )
+            )
+            with pytest.raises(FrozenInstanceError):
+                failure.stage = "changed"
+            with pytest.raises(module.DaemonSupplyError):
+                owner.handle(object())
+            assert owner.failure is failure and owner.diagnostic() == value
+            assert member.control is None or member.control.first is None
+            first_f.unclaimed(planned[0])
+        assert owner.diagnostic() == value  # Original worker drained, history is local only.
+
+
+@pytest.mark.parametrize("prior_rejection", [False, True])
+def test_original_source_success_diagnostic_is_not_native_permission(planned, prior_rejection):
+    with supply_setup(planned) as (member, owner, _, records, _, _, _):
+        owner.publish(root=str(records))
+        if prior_rejection:
+            with pytest.raises(module.DaemonSupplyError):
+                owner.handle(object())
+        value = owner.diagnostic()
+        assert (value["failure"] is None) is not prior_rejection
+        with serving(owner):
+            assert command(planned[0], "supply-begin", root=str(records), namespace="k8s.io") == {
+                "rejected": False
+            }
+            assert command(planned[0], "supply-publish") == {"rejected": False}
+            assert command(planned[0], "supply-finish") == {"rejected": False}
+        assert owner.diagnostic() == value and member.control.first is None
+        assert member.begun and member.attempted and member.finished
+        first_f.unclaimed(planned[0])
+
+
+def test_original_source_first_failure_snapshot_is_atomic_under_competing_metadata(planned):
+    with supply_setup(planned) as (_, owner, _, _, _, _, _):
+
+        def rejected(_):
+            with pytest.raises(module.DaemonSupplyError):
+                owner.handle(object())
+            return owner.failure
+
+        with ThreadPoolExecutor(8) as pool:
+            failures = list(pool.map(rejected, range(32)))
+        assert all(value is owner.failure for value in failures)
+        assert owner.failure.stage == "source-binding" and owner.failure.operation == "pending"
+        assert owner.failure.sequence == 0 and not owner.failure.finish_received
+        first_f.unclaimed(planned[0])
+
+
+@pytest.mark.parametrize("operation", ["handle", "diagnostic"])
+def test_source_foreign_process_rejects_before_inherited_diagnostic_lock(
+    planned, monkeypatch, operation
+):
+    with supply_setup(planned) as (_, owner, _, _, _, _, _):
+        pid = owner.owner_pid
+
+        class Inherited:
+            def __enter__(self):
+                pytest.fail("foreign TEST process entered original diagnostic lock")
+
+        with monkeypatch.context() as m:
+            m.setattr(owner, "mutex", Inherited())
+            m.setattr(module.os, "getpid", lambda: pid + 1)
+            with pytest.raises(module.DaemonSupplyError):
+                if operation == "handle":
+                    owner.handle(object())
+                else:
+                    owner.diagnostic()
+        assert owner.failure is None
+        first_f.unclaimed(planned[0])
+
+
+@pytest.mark.parametrize(
     "bad",
     ["begin-reply", "publish-reply", "central-revoked", "endpoint", "factory", "program", "record"],
 )
@@ -272,6 +457,7 @@ def test_source_loss_preserves_original_attempt_and_no_automatic_reenrollment(
         "namespace",
         "cid",
         "profile",
+        "operation",
         "sequence",
         "extra",
         "rights",
@@ -298,6 +484,8 @@ def test_source_foreign_or_malformed_control_never_enrolls_native_authority(plan
             query["container_id"] = "b" * 64
         if bad == "profile":
             query["profile"] = "foreign"
+        if bad == "operation":
+            query["operation"] = "TEST private credential request operation"
         if bad == "sequence":
             query["sequence"] = False
         if bad == "extra":
@@ -329,6 +517,27 @@ def test_source_foreign_or_malformed_control_never_enrolls_native_authority(plan
                 with pytest.raises(module.DaemonSupplyError):
                     work.result(timeout=10)
         assert member.owner is None and member.control is None
+        value = owner.diagnostic()
+        assert type(owner.failure) is module.SourceFailure
+        assert value["failure"]["stage"] in module.FAILURE_STAGES
+        assert "TEST private credential" not in json.dumps(value)
+        assert set(value) == {
+            "profile",
+            "failure",
+            "native_execution_granted",
+            "physical_release_verified",
+            "settlement_authorized",
+        }
+        assert not any(
+            value[name]
+            for name in (
+                "native_execution_granted",
+                "physical_release_verified",
+                "settlement_authorized",
+            )
+        )
+        if bad == "operation":
+            assert owner.failure.operation == "pending"
         first_f.unclaimed(planned[0])
 
 

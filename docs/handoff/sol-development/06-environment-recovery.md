@@ -1,5 +1,20 @@
 # 06 — 환경·보존·실제 시험·장애 복구 인계
 
+## v0.398 제한된 로컬 진단과 원래 복구 경계
+
+[설계](../../design/runtime-source-diagnostic-v0398.md)/[검증](../../evidence/runtime-source-diagnostic-v0398-2026-10-07.json).
+
+최초 실패 snapshot은 같은 source 객체·같은 metadata 재시작/close에서만 보존하는 process-local 이력이다.
+새 owner는 None일 수 있으며 이것은 성공/권한/내구 이력 복원을 뜻하지 않는다.
+finish_received/ACK/idle/단계 시간은 native fence·물리 반환·정산의 증거가 아니다.
+원래 불변 record bytes/inode·소비된 attempt·자원을 보존하며 full owner 소실을 자동 채택/재생성하지 않는다.
+수락한 효과는 원래 handle로 drain하고 timeout/SQL/새 tenant로 Unknown·예약/Credit/slot을 해제하지 않는다.
+이번 actual 요청/exec/host/mount/RBAC/NET/BPF/GPU/managed DB/Unknown 변경0·보존35DB 접촉0이다.
+새 /tmp PG만 사용했고 SQL001..062/uv.lock·원본11·동결45·native62·역사 원문을 검증했다.
+이미 승인된 동일 host 조합은 재요청하지 않되 실제 효과 직전 원래 UID/boot/held resources/현재 권한/영향을 재확인한다.
+과거 FD census와 image350/payload9b8e9c8/native pair365는 이번의 새 actual 수용이 아니다.
+다음 운영 native-current/driver-FD와 전체 original owner/Owned parent/root/app 복구가 남았다.
+
 ## v0.397 최초 시작 검증과 원래 자원 보존
 
 [설계](../../design/runtime-accept-readiness-v0397.md)/[검증](../../evidence/runtime-accept-readiness-v0397-2026-10-07.json).

@@ -1,5 +1,30 @@
 # 05 — 개발·시험·빌드·증거 기록 실행 안내
 
+## v0.398 원래 source 실패 진단 검증
+
+[설계](../../design/runtime-source-diagnostic-v0398.md)/[검증](../../evidence/runtime-source-diagnostic-v0398-2026-10-07.json).
+
+고정 source1,248·manifest SHA256 `4fe0722ea4ef2005304d6b981e30361d466cec7e1d3453f8eb787205eae66751`.
+최종 관련11파일 **source287 수집/실행/통과**·290.174초, **새 wheel-only287 수집/실행/통과**·290.171초다.
+실패/오류/skip0·추가31건 양쪽 통과·제품 module347 새 prefix·개발 제품 bridge 없음이다.
+각 원래 네 Popen 모두 terminal·source 전후 동일이며 terminal/JUnit/계획을 검증 JSON과 대조한다.
+추가31건과 기존 ACK backpressure 보존 검사를 포함하며 전체417파일10,481은 수집만이다.
+원래 SAN UID1000/PID1 systemd에서 `/tmp/gp398f.vNpMWeep/accept.py`의 freeze/static/protected/offline/source/wheel을 사용한다.
+파일별 원래 순서·비중복 네 shard·GOMAXPROCS=2/TEST Go cache·원래 Popen을 유지하며 cohort를 겹치지 않는다.
+같은 private 출력/fixture를 덮거나 재사용하지 않는다. 새로운 재현은 새 /tmp root에서 실행한다.
+설치본은 새 wheel-only prefix의 모든 제품 import를 검사하고 개발 제품 bridge를 허용하지 않는다.
+
+변경 전 원래 설치본186건의 TEST 단계 관측 통과는 이전185/1 수용을 대체하지 않는다.
+첫 TEST wrapper의 내부 collection 오류4는 case body 실행0이다.
+예비28건23/5·다음6건4/2는 TEST의 operation/순번 가정·receive 관측 시점·frozen instance 주입 오류를 보정했다.
+보정된 단계/CPU 재시작/정상 흐름8건 통과는 최종 수에 합산하지 않는다.
+과거 source 종료 실패와 설치본 publication 거절 원인은 미확정이며 관측 overhead도 명시한다.
+관측 timeout은 수락한 효과의 취소/재실행/Unknown 해제 권한이 아니다. 원래 handle을 terminal까지 drain한다.
+
+fresh offline7제품/31의존성/27entrypoint/609payload·새 /tmp PG API/CLI/worker 재시작6/dump restore,
+Ruff/format1,079/비증분 mypy533·보호63/11/45/native62/history 통과다. 이번 actual 요청/exec/managed DB/Unknown 변경0이다.
+다음 운영 native-current/driver-FD와 전체 original owner/Owned 복구의 관련·설치본 실패/race/restart 시험 → actual P1/P2/P3·RC 전체 회귀다.
+
 ## v0.397 최초 검증 완료 대기 검증
 
 [설계](../../design/runtime-accept-readiness-v0397.md)/[검증](../../evidence/runtime-accept-readiness-v0397-2026-10-07.json).

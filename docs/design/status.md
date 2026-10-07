@@ -1,4 +1,33 @@
-# v0.397 현재 구현 — 최초 검증 완료 대기와 설치본 미해결 실패
+# v0.398 현재 구현 — 원래 source의 제한된 최초 실패 진단
+
+[설계](runtime-source-diagnostic-v0398.md)/[검증](../evidence/runtime-source-diagnostic-v0398-2026-10-07.json).
+
+2026-10-07 KST, 기준 `050f34d9de6901fc0efe754b250a9b480578aae0`/개발 v0.398/DB schema062.
+기존 OriginalDaemonOwner에 원자적인 최초 실패 snapshot과 읽기 전용 diagnostic을 구현했다.
+닫힌 단계·operation·순번·finish 수신·경과 시간만 남기며 비밀/원문 오류를 기록하지 않는다.
+같은 metadata owner 재시작/close 뒤 보존되지만 process-local이며 내구 custody/전체 owner 복구가 아니다.
+failure=None/finish_received/ACK/경과 시간은 실행·fence·물리 반환·정산 권한이 아니다.
+현재 권한·CAS·기존 5초·idle·소비된 시도·원래 handle drain·중앙 usage/release·원장·Credit·Unknown 유지다.
+새 DB/키/provider/회계기/추가 permission·fence·선택 기능은 없다.
+고정 source1,248·관련11파일 **287 수집/실행/통과**·실패/오류/skip0·290.174초다.
+새 wheel-only 같은11파일 **287 수집/실행/통과**·실패/오류/skip0·290.171초다.
+추가31건은 양쪽 모두 통과했고 기존 실제 AF_UNIX ACK backpressure 보존 검사도 통과했다.
+각 원래 네 Popen 모두 terminal·source 전후 동일·제품 module347 새 prefix·개발 제품 bridge 없음이다.
+전체417파일 **10,481은 수집만**이며 전체 회귀 실행/통과0이다. 수준/예비/반복 수를 합산하지 않는다.
+변경 전 기존 설치본186건의 TEST 단계 관측은 통과했지만 관측 overhead가 있다.
+v397 설치본185통과/1실패·v396 source2,307통과/1실패 원문은 보존했고 재현되지 않은 실패 원인은 미확정이다.
+첫 TEST wrapper collection 내부 오류4는 body 실행0이며 예비 시험의 순번/주입 보정도 별도 기록한다.
+fresh offline7제품/31의존성/27entrypoint/609payload·새 /tmp PG API/CLI/worker 재시작6/dump restore,
+Ruff/format1,079/비증분 mypy533·보호63/원본11/동결45/native62/history 통과다.
+이번 actual 요청/exec/host/mount/RBAC/NET/BPF/GPU/managed DB/Unknown 변경0·보존35DB 접촉0이다.
+이전 FD census와 마지막 actual image350/payload9b8e9c8/native pair365는 이번 새 수용/배포가 아니다.
+다음 **P1-O3 운영 native-current/driver-FD 연결과 전체 original owner/Owned parent/root/app 복구**다.
+간헐적 원래 실패는 수용 부채로 유지하고 재발 시 제한된 원래 단계 정보로 대조한다. 반복 진단 기능만 계속 늘리지 않는다.
+이후 actual GPU 집행/철회/race/restart/전체 반환·적격 중앙 비영 정산/지원 멀티노드 →
+동일 actual P2 공식 API/CLI/worker 여정 → P3 장애/복구/RPO/RTO/고정 RC·최종 전체 회귀다.
+첫 배포판 미완료·이미 승인된 동일 host 범위 반복 요청/Unknown timeout 해제/fixture actual 승격 없음이다.
+
+# v0.397 이력 — 최초 검증 완료 대기와 설치본 미해결 실패
 
 [설계](runtime-accept-readiness-v0397.md)/[검증](../evidence/runtime-accept-readiness-v0397-2026-10-07.json).
 

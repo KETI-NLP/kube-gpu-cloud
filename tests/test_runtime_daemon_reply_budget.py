@@ -150,9 +150,23 @@ def test_finish_backpressure_times_out_without_replay_release_or_history_loss(pl
                             work.result(timeout=10)
         assert (record.read_bytes(), record.stat().st_ino) == history
         assert member.begun and member.finished and member.owner is None
+        diagnostic, failure = owner.diagnostic(), owner.failure
+        assert type(failure) is f.module.SourceFailure
+        assert failure.stage == "source-ack" and failure.operation == "finish"
+        assert failure.sequence == 1 and failure.finish_received
+        assert 4.5 <= failure.stage_elapsed_seconds <= failure.elapsed_seconds
+        assert not any(
+            diagnostic[name]
+            for name in (
+                "native_execution_granted",
+                "physical_release_verified",
+                "settlement_authorized",
+            )
+        )
         f.first_f.unclaimed(planned[0])
         # Restart the SAME original listener/member, never reset Begin/Finish.
         owner.close()
+        assert owner.diagnostic() == diagnostic and owner.failure is failure
         restarted = f.module.OriginalDaemonOwner(
             member,
             listener,

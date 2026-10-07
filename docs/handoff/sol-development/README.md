@@ -1,6 +1,20 @@
 # GPT-5.6-Sol High 개발 인계서
 
-**현재 개발 v0.397 / actual 마지막 수용 image v0.350 / DB schema062:**
+**현재 개발 v0.398 / actual 마지막 수용 image v0.350 / DB schema062:**
+
+[현재 상태](../../design/status.md)/[설계](../../design/runtime-source-diagnostic-v0398.md)/[검증](../../evidence/runtime-source-diagnostic-v0398-2026-10-07.json).
+
+기준 `050f34d9de6901fc0efe754b250a9b480578aae0`. 기존 source owner의 최초 실패 단계·순번·시간만 원자 보존한다.
+원문 오류/비밀/새 권위·DB·회계기는 없고, 현재 권한·CAS·원래 시도/자원·중앙 회계·Unknown을 유지한다.
+같은 metadata 재시작/close 뒤 진단 보존은 전체 owner 복구·GPU 반환·정산 증거가 아니다.
+관련11파일 source287/287·새 wheel-only287/287·추가31건 양쪽 통과·제품 module347 새 prefix다.
+전체10,481은 수집만이다. 이전 v397 설치본185통과/1실패와 v396 source2,307통과/1실패는 보존했고 원인은 미확정이다.
+새 offline 로컬 API/CLI/worker 재시작6·dump restore·정적/보호 검사 통과, 이번 actual/보존35DB 접촉0이다.
+다음 P1-O3 운영 native-current/driver-FD·전체 owner/Owned 복구 → actual P1 → 동일 actual P2 → P3/RC다.
+재발한 원래 실패는 단계 snapshot으로 대조하며 진단 부가 기능 반복으로 필수 구현을 미루지 않는다.
+이미 승인된 동일 host 범위는 반복 요청하지 않는다. 첫 배포판 미완료다.
+
+**이력 개발 v0.397 / actual 마지막 수용 image v0.350 / DB schema062:**
 
 [현재 상태](../../design/status.md)/[설계](../../design/runtime-accept-readiness-v0397.md)/[검증](../../evidence/runtime-accept-readiness-v0397-2026-10-07.json).
 

@@ -173,6 +173,47 @@ def test_service_initial_validation_and_restart_keep_same_original_ports(setup, 
         launch.unclaimed(setup)
 
 
+def test_CPU_source_publication_failure_diagnostic_survives_same_metadata_restart(
+    setup, monkeypatch
+):
+    from gpu_platform_agent.runtime_daemon_supply import DaemonSupplyError, SourceFailure
+
+    secret = "TEST CPU private credential original request payload"
+    with service(setup) as (obj, root, preparation):
+        obj.start()
+        assert begin(setup, obj) == {"rejected": False}
+        source, member = obj.plan.source, obj.plan.member
+        original_serve = obj.assembly.serve
+
+        def rejected(self, value):
+            assert self is obj.assembly
+            original_serve(value)
+            raise ValueError(secret)  # After original preparation, no first native call.
+
+        with monkeypatch.context() as m:
+            m.setattr(type(obj.assembly), "serve", rejected)
+            assert launch.c.command(setup["process"], operation="supply-publish") == {
+                "rejected": True
+            }
+        value, failure = source.diagnostic(), source.failure
+        assert type(failure) is SourceFailure and failure.stage == "source-prepare"
+        assert failure.operation == "publish" and not failure.finish_received
+        assert secret not in json.dumps(value)
+        assert member.attempted and preparation.graph.attempted and member.control.first is None
+        record = root / "records/k8s.io" / (setup["source"].container_id + ".json")
+        original = record.read_bytes(), record.stat().st_ino
+        obj.stop_worker()
+        obj.start()
+        assert obj.plan.source is source and obj.plan.member is member
+        assert source.failure is failure and source.diagnostic() == value
+        assert (record.read_bytes(), record.stat().st_ino) == original
+        with pytest.raises(DaemonSupplyError):
+            source.handle(object())
+        assert source.failure is failure and source.diagnostic() == value
+        launch.unclaimed(setup)
+    assert source.diagnostic() == value  # Owned close does not erase local history.
+
+
 def test_pre_CID_service_builds_original_ports_and_natural_source_Publication(setup):
     s = setup
     before = len(os.listdir("/proc/self/fd"))
