@@ -9892,6 +9892,128 @@
         "title": "RevocationView",
         "type": "object"
       },
+      "RuntimeMemberPreparationInput": {
+        "additionalProperties": false,
+        "properties": {
+          "nonce": {
+            "title": "Nonce",
+            "type": "string"
+          },
+          "operation": {
+            "const": "create",
+            "title": "Operation",
+            "type": "string"
+          },
+          "phase": {
+            "const": "NewAdmission",
+            "title": "Phase",
+            "type": "string"
+          },
+          "profile": {
+            "enum": [
+              "gpu-platform-runtime-member-preparation/v1",
+              "gpu-platform-runtime-sandbox-preparation/v1"
+            ],
+            "title": "Profile",
+            "type": "string"
+          },
+          "reference": {
+            "additionalProperties": true,
+            "title": "Reference",
+            "type": "object"
+          }
+        },
+        "required": [
+          "profile",
+          "nonce",
+          "reference",
+          "operation",
+          "phase"
+        ],
+        "title": "RuntimeMemberPreparationInput",
+        "type": "object"
+      },
+      "RuntimePermissionInput": {
+        "additionalProperties": false,
+        "properties": {
+          "nonce": {
+            "title": "Nonce",
+            "type": "string"
+          },
+          "operation": {
+            "title": "Operation",
+            "type": "string"
+          },
+          "phase": {
+            "enum": [
+              "NewAdmission",
+              "Owned"
+            ],
+            "title": "Phase",
+            "type": "string"
+          },
+          "profile": {
+            "enum": [
+              "gpu-platform-runtime-permission-check/v1",
+              "gpu-platform-runtime-sandbox-permission-check/v1"
+            ],
+            "title": "Profile",
+            "type": "string"
+          },
+          "reference": {
+            "additionalProperties": true,
+            "title": "Reference",
+            "type": "object"
+          }
+        },
+        "required": [
+          "profile",
+          "nonce",
+          "reference",
+          "operation",
+          "phase"
+        ],
+        "title": "RuntimePermissionInput",
+        "type": "object"
+      },
+      "RuntimeProgramPreparationInput": {
+        "additionalProperties": false,
+        "properties": {
+          "nonce": {
+            "title": "Nonce",
+            "type": "string"
+          },
+          "operation": {
+            "const": "create",
+            "title": "Operation",
+            "type": "string"
+          },
+          "phase": {
+            "const": "NewAdmission",
+            "title": "Phase",
+            "type": "string"
+          },
+          "profile": {
+            "const": "gpu-platform-runtime-program-preparation/v1",
+            "title": "Profile",
+            "type": "string"
+          },
+          "reference": {
+            "additionalProperties": true,
+            "title": "Reference",
+            "type": "object"
+          }
+        },
+        "required": [
+          "profile",
+          "nonce",
+          "reference",
+          "operation",
+          "phase"
+        ],
+        "title": "RuntimeProgramPreparationInput",
+        "type": "object"
+      },
       "ScopeBind": {
         "additionalProperties": false,
         "properties": {
@@ -11619,6 +11741,32 @@
           "profile_id"
         ],
         "title": "ServingPrepareInput",
+        "type": "object"
+      },
+      "ServingRuntimeClassBinding": {
+        "additionalProperties": false,
+        "description": "CRI selector identity, never allocation, deadline or fence authority.",
+        "properties": {
+          "contract": {
+            "const": "user-serving-runtime-class-v1",
+            "title": "Contract",
+            "type": "string"
+          },
+          "handler": {
+            "pattern": "^[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?$",
+            "title": "Handler",
+            "type": "string"
+          },
+          "object": {
+            "$ref": "#/components/schemas/ObjectRef"
+          }
+        },
+        "required": [
+          "contract",
+          "object",
+          "handler"
+        ],
+        "title": "ServingRuntimeClassBinding",
         "type": "object"
       },
       "ServingScopeAction": {
@@ -14003,6 +14151,16 @@
             "minimum": 1.0,
             "title": "Run As User",
             "type": "integer"
+          },
+          "runtime_class": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/ServingRuntimeClassBinding"
+              },
+              {
+                "type": "null"
+              }
+            ]
           },
           "scope_baseline_policy": {
             "anyOf": [
@@ -31344,6 +31502,50 @@
         "summary": "Ready"
       }
     },
+    "/internal/v1/allocation-authority-registration": {
+      "get": {
+        "operationId": "get_current_allocation_authority_registration_internal_v1_allocation_authority_registration_get",
+        "parameters": [
+          {
+            "in": "header",
+            "name": "authorization",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Authorization"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Get Current Allocation Authority Registration"
+      }
+    },
     "/internal/v1/allocation-authority-sessions": {
       "get": {
         "operationId": "list_allocation_authority_sessions_internal_v1_allocation_authority_sessions_get",
@@ -31957,6 +32159,50 @@
         "summary": "Append Release Authority Evidence"
       }
     },
+    "/internal/v1/release-authority-registration": {
+      "get": {
+        "operationId": "get_current_release_authority_registration_internal_v1_release_authority_registration_get",
+        "parameters": [
+          {
+            "in": "header",
+            "name": "authorization",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Authorization"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Get Current Release Authority Registration"
+      }
+    },
     "/internal/v1/release-authority-sessions": {
       "get": {
         "operationId": "list_release_authority_sessions_internal_v1_release_authority_sessions_get",
@@ -32120,6 +32366,168 @@
           }
         },
         "summary": "Get Release Authority Receipt"
+      }
+    },
+    "/internal/v1/runtime-member:read": {
+      "post": {
+        "operationId": "prepare_member_internal_v1_runtime_member_read_post",
+        "parameters": [
+          {
+            "in": "header",
+            "name": "authorization",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Authorization"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RuntimeMemberPreparationInput"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Prepare Member"
+      }
+    },
+    "/internal/v1/runtime-permissions:check": {
+      "post": {
+        "operationId": "inspect_internal_v1_runtime_permissions_check_post",
+        "parameters": [
+          {
+            "in": "header",
+            "name": "authorization",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Authorization"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RuntimePermissionInput"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Inspect"
+      }
+    },
+    "/internal/v1/runtime-program:read": {
+      "post": {
+        "operationId": "prepare_program_internal_v1_runtime_program_read_post",
+        "parameters": [
+          {
+            "in": "header",
+            "name": "authorization",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Authorization"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RuntimeProgramPreparationInput"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Prepare Program"
       }
     }
   }

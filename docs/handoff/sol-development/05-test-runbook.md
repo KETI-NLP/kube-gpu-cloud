@@ -1,6 +1,20 @@
 # 05 — 개발·시험·빌드·증거 기록 실행 안내
 
-## v0.433 현재 — TLS 실제/로컬·고정 source/새 설치본 구분
+## v0.434 현재 — FIRST·경쟁·부분/재시작과 source/offline 구분
+
+[설계](../../design/runtime-allocation-source-install-v0434.md)/[검증](../../evidence/runtime-allocation-source-install-v0434-2026-10-08.json).
+`/tmp/gp434final.kHeQcKYL/installed_verify.py` freeze/build/source/installed/static·dependencies/protect/capsule/actual_read.py receipt다.
+고정1,319·13파일·네 disjoint shard·원래 Popen/JUnit terminal·source/새 offline prefix 각각481 수집/실행/통과다.
+신규41·143.360/127.951초·실패/오류/skip0·module371/payload636·Ruff/format1,155/mypy560·OpenAPI/보호/history 통과다.
+raw ID478 동일·기존 runtime_allocation_head의 import-time UUID3만 명시 정규화했다. 원래 차이는 evidence에 보존한다.
+전체459파일11,702는 수집만이다. TEST dependency/peer bridge는 남고 공식 all-child offline 여정은 재실행하지 않았다.
+예비 `/tmp/gp434.Kl6tuCnZ` 71/72 실패는 TEST FK 교정이며 40+CLI1과 함께 최종 수에 합산하지 않는다.
+실제 loopback TLS·새 /tmp PostgreSQL API/UoW/auth·fsync 실패·16 경쟁자·원래 process exit73→CLI 거절을 검증했다.
+실제 pilot는 current→기존 RO host helper→product UID10001 원문 hash/route 확인뿐이다. 보존35/managed DB 접촉0이다.
+재현은 새 FIRST 등록/epoch·fresh leaf에서만 한다. 부분 leaf 재시도/삭제/채택·가짜 첫 allocation은 없다.
+다음 actual API 배포/original 공급·signed custody/LWS→actual P1→same P2/P3/RC·최종 전체 회귀다.
+
+## v0.433 이력 — TLS 실제/로컬·고정 source/새 설치본 구분
 
 [설계](../../design/runtime-execution-tls-v0433.md)/[검증](../../evidence/runtime-execution-tls-v0433-2026-10-08.json).
 최종 `/tmp/gp433verified.78h5vpBs/installed_verify.py` source/build/installed/static·dependencies/protect/capsule receipt다.

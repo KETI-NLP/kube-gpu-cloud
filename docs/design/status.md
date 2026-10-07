@@ -1,4 +1,31 @@
-# v0.433 현재 — 실행 TLS 연결 보정과 실제 Rancher 조회 수용
+# v0.434 현재 — 최초 빈 source 공급과 인증 등록 조회
+
+[설계](runtime-allocation-source-install-v0434.md)/[검증](../evidence/runtime-allocation-source-install-v0434-2026-10-08.json).
+기준 `e8cd7cb7b14ffdf99602c82af3e7e22d09d5c198`/개발 v0.434/schema062.
+명시 FIRST 설치는 기존 등록/키·중앙 현재 source auth·원래 AllocationOutbox schema/engine을 재사용한다.
+원래 loader는 create=False다. 중앙 등록 digest/원문·빈 catalog를 전후 대조하고 새 leaf만 atomic mkdir 한다.
+기존/부분 root·중앙 세션·키/등록/자격/경로 교체는 거절·보존한다. 빈 source.json은 pending metadata뿐이다.
+source 전용 공개 등록 GET2는 기존 auth/revoke lock을 사용하며 token/key/tenant/project 내부 값을 반환하지 않는다.
+OpenAPI는 새 GET2와 이미 구현됐으나 snapshot에 없던 runtime 경로3/schema4를 동기화했다. 기존 경로 변경/삭제0이다.
+
+고정1,319·관련13파일 source/새 offline7제품31의존성 prefix 각각 **481 수집/실행/통과**·신규41 양쪽 통과다.
+원래4 Popen씩 terminal·143.360/127.951초·실패/오류/skip0·636payload/module371다.
+raw ID478 동일·기존 import-time random UUID3만 명시 정규화 후481 동일·원래 차이 보존이다.
+Ruff/format1,155/mypy560·OpenAPI·보호63/11/45/native62/history·직전 private147 통과다.
+전체459파일 **11,702는 수집만**·전체 실행/통과0·TEST bridge/공식 all-child 사용자 여정 미수용이다.
+예비72 중71 통과/TEST random group FK1 실패는 기존 intake guard 유지로 교정했다. 예비40+CLI1은 합산하지 않는다.
+
+actual 같은 cluster/두 node UID·boot/Ready·subject/API350·원래 host/pin/custody 부재를 RO 대조했다.
+product UID10001의 transport 원문 hash가 image350 기준과 같고 **새 등록 조회 route가 없음**을 확인했다.
+새 source/key/outbox/S1/GPU·host/resource mutation·API/worker/DB/RBAC rollout0·보존35/managed DB 접촉0이다.
+기존 Unknown/Credit/slot/source 불변·새636 capsule은 준비만·실제 source/signed custody/LWS/GPU/정산 수용은 아니다.
+
+다음 **P1-O3 같은 actual API 보정 배포·original 등록/키 공급·최초 source와 signed custody/적격 사용자 LWS 연결**이다.
+현재 권한·원래 중앙/native/RPC에서 최초 실행/응답 유실/worker 재시작/drain을 검증한다.
+이어 actual GPU/whole-owner/독립 fence/전체 반환/기존 중앙 적격 비영 정산·멀티노드 → same P2→P3/RC·최종 전체 회귀다.
+첫 배포판 미완료·동일 승인 재질문 없음·CNI NET_ADMIN/NET_RAW 확대 해석 없음이다.
+
+# v0.433 이력 — 실행 TLS 연결 보정과 실제 Rancher 조회 수용
 
 [설계](runtime-execution-tls-v0433.md)/[검증](../evidence/runtime-execution-tls-v0433-2026-10-08.json).
 기준 `9c70a5b6f16fbd4138179eb4649ddbe7e10e2927`/개발 v0.433/schema062.

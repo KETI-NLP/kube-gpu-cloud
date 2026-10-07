@@ -105,6 +105,9 @@ def register_authority_sources(app, service, run, token, key):
         def catalog(authorization: str | None = Header(None)):
             return run(lambda: manager.catalog(token(authorization)))
 
+        def current_registration(authorization: str | None = Header(None)):
+            return run(lambda: manager.current_registration(token(authorization)))
+
         def session(
             session_id: UUID,
             authorization: str | None = Header(None),
@@ -129,6 +132,10 @@ def register_authority_sources(app, service, run, token, key):
             response_model_exclude_none=True,
             name=f"append_{kind}_authority_evidence",
         )(append)
+        app.get(
+            f"/internal/v1/{kind}-authority-registration",
+            name=f"get_current_{kind}_authority_registration",
+        )(current_registration)
         app.get(
             f"/internal/v1/{kind}-authority-sessions",
             name=f"list_{kind}_authority_sessions",

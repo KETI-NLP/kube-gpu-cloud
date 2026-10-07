@@ -2,7 +2,14 @@
 
 **개발 인계:** [GPT-5.6-Sol High 상세 인계서](docs/handoff/sol-development/README.md)에서 전체 구조·현재 계약·구현 위치·남은 티켓·시험/환경 복구 안내를 읽는다. 기준 인계는 `bae0e6a` / v0.93 / schema053이고, 최신 구현은 status 상단과 `git log -1`을 따른다.
 
-현재 개발 v0.433/schema062: [실행 TLS 보정과 실제 Rancher 연결](docs/design/runtime-execution-tls-v0433.md).
+현재 개발 v0.434/schema062: [최초 source 공급과 인증 등록 조회](docs/design/runtime-allocation-source-install-v0434.md).
+FIRST CLI가 기존 등록/키·중앙 현재 auth·원래 outbox를 재사용하며 기존/부분 이력과 existing-only loader를 보존한다.
+관련 source/새 offline prefix 각각481/481·신규41·전체11,702는 수집만이다.
+actual RO는 API350 새 route/custody 부재 확인이다. 실제 source/GPU/정산·DB/rollout0이다.
+다음 같은 API 보정 배포·original 공급·signed custody/사용자 LWS→actual P1→same P2→P3/RC다.
+[최신 status](docs/design/status.md)/[검증](docs/evidence/runtime-allocation-source-install-v0434-2026-10-08.json)을 따른다.
+
+이력 개발 v0.433/schema062: [실행 TLS 보정과 실제 Rancher 연결](docs/design/runtime-execution-tls-v0433.md).
 source/운영자/Kubernetes의 선택 literal TLS·Rancher proxy 경로를 연결했고 원래 TLS/권한/회계 경계는 유지한다.
 관련 source/새 offline 설치본 각각366/366·신규54·전체11,661은 수집만이다.
 actual 새635payload의 Rancher GET5·hostname/token 부재 거절·known UID 임시 대상 정리·네 S1/log/prefix 보존이다.

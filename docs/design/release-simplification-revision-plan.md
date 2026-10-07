@@ -1,6 +1,16 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
-## v0.433 현재 — 실제 목적지 호환성 보정·권한 경계 유지
+## v0.434 현재 — 최초 source 공급과 원래 이력 복구 분리
+
+[설계](runtime-allocation-source-install-v0434.md)/[검증](../evidence/runtime-allocation-source-install-v0434-2026-10-08.json).
+기존 원문 loader를 자동 생성기로 바꾸지 않고 명시 FIRST 빈 outbox 공급을 추가했다.
+현재 중앙 등록/자격·기존 키·원래 schema/원문 엔진을 재사용하며 기존/부분/중앙 이력은 거절·보존한다.
+현재 auth/CAS·signed custody·native/usage/release/원장/Credit은 유지한다. 새 상태 권위/회계기·가짜 snapshot은 없다.
+source/새 prefix 각각481/481·신규41·전체11,702 수집만·actual RO는 API350 새 route/custody 부재 확인이다.
+다음 같은 API 보정 배포·original 공급·signed custody/사용자 LWS → actual P1 GPU/정산·멀티노드
+→ same P2→P3/RC·최종 전체 회귀다. 동일 승인 재질문·선택 기능 추가 없이 필수 범위를 진행한다.
+
+## v0.433 이력 — 실제 목적지 호환성 보정·권한 경계 유지
 
 [설계](runtime-execution-tls-v0433.md)/[검증](../evidence/runtime-execution-tls-v0433-2026-10-08.json).
 실제 승인 Rancher proxy 경로를 거절하던 root-only 실행 입력을 닫힌 proxy 문법으로 보정했다.

@@ -38,6 +38,15 @@ def check(value):
 
 def inputs(value):
     """Validate/detach all JSON fields BEFORE opening any file or connection."""
+    return _inputs(value, pinned=True)
+
+
+def initial_policy_inputs(value):
+    """Pure FIRST-install policy only; cannot open/adopt an unpinned source."""
+    return _inputs(value, pinned=False)
+
+
+def _inputs(value, *, pinned):
     try:
         check(type(value) is dict)
         raw = canonical(value)
@@ -46,8 +55,11 @@ def inputs(value):
         check(
             set(value)
             == set(
-                "profile directory directory_pin registration_file registration_sha256 "
-                "key_file session_id max_age_us transport".split()
+                (
+                    "profile directory registration_file registration_sha256 "
+                    "key_file session_id max_age_us transport"
+                    + (" directory_pin" if pinned else "")
+                ).split()
             )
         )
         check(value["profile"] == PROFILE)
@@ -56,11 +68,12 @@ def inputs(value):
         sha(value["registration_sha256"])
         uuid(value["session_id"])
         check(type(value["max_age_us"]) is int and 0 < value["max_age_us"] < 2**63)
-        pin = value["directory_pin"]
-        check(type(pin) is dict and set(pin) == {"device", "inode", "owner", "mode"})
-        check(all(type(v) is int and v >= 0 for v in pin.values()))
-        check(pin["inode"] > 0 and pin["owner"] == os.getuid())
-        check(stat.S_ISDIR(pin["mode"]) and pin["mode"] & 0o077 == 0)
+        if pinned:
+            pin = value["directory_pin"]
+            check(type(pin) is dict and set(pin) == {"device", "inode", "owner", "mode"})
+            check(all(type(v) is int and v >= 0 for v in pin.values()))
+            check(pin["inode"] > 0 and pin["owner"] == os.getuid())
+            check(stat.S_ISDIR(pin["mode"]) and pin["mode"] & 0o077 == 0)
         transport = value["transport"]
         check(
             type(transport) is dict

@@ -1,6 +1,18 @@
 # GPT-5.6-Sol High 개발 인계서
 
-**현재 개발 v0.433 / actual API image v0.350·최종 AMD node capsule v0.433 / DB schema062:**
+**현재 개발 v0.434 / actual API image v0.350·actual AMD node capsule v0.433 / DB schema062:**
+
+[설계](../../design/runtime-allocation-source-install-v0434.md)/[검증](../../evidence/runtime-allocation-source-install-v0434-2026-10-08.json).
+FIRST 빈 source CLI·인증 공개 등록 GET2를 기존 auth/등록/키/outbox에 연결했다. existing-only loader는 유지한다.
+source/새 offline7제품31의존성 prefix 각각481/481·신규41·고정1,319/module371·전체11,702는 수집만이다.
+raw ID478 동일·기존 random UUID3 명시 정규화·원래 차이 보존, 공식 all-child 여정은 미수용이다.
+actual RO에서 API350 새 route/custody 부재·원래 host/pin을 확인했다. 새636 capsule은 준비만이다.
+실제 source/signed custody/LWS/GPU/fence/전체 반환/비영 정산·공식 여정·최종 회귀는 미완료다.
+source/key/S1/host·API/worker/DB/RBAC 변경0·보존35/managed DB 접촉0·Unknown/Credit/slot 불변이다.
+다음 actual API 보정 배포·original 공급·signed custody/사용자 LWS → actual P1→same P2→P3/RC다.
+동일 승인 재질문 없음·CNI NET_ADMIN/NET_RAW 확대 해석 없음이다.
+
+**v0.433 이력 / actual API image v0.350·최종 AMD node capsule v0.433 / DB schema062:**
 
 [설계](../../design/runtime-execution-tls-v0433.md)/[검증](../../evidence/runtime-execution-tls-v0433-2026-10-08.json).
 실제 Rancher proxy 경로/literal TLS 연결을 보정했다. source/운영자 자격 분리·원래 Host/SNI/CA·중앙 회계는 유지한다.

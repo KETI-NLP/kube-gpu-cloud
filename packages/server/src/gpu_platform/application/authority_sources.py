@@ -3,6 +3,7 @@
 import hashlib
 from uuid import UUID
 
+from gpu_platform_evidence import digest
 from gpu_platform_evidence.allocation_authority import registration as allocation_registration
 from gpu_platform_evidence.release_authority import registration as release_registration
 
@@ -110,6 +111,26 @@ class AuthoritySourceService:
             repository = self._repository(unit)
             source = repository.authenticate(hashlib.sha256(credential.encode()).hexdigest())
             return repository.sessions(source)
+
+    def current_registration(self, credential):
+        """Read ONLY the authenticated source's current public registration.
+
+        Same existing auth/revocation lock, no key, token, history or grant.
+        The returned snapshot is not a distributed provisioning/launch lease.
+        """
+        with self.uow() as unit:
+            repository = self._repository(unit)
+            source = repository.authenticate(hashlib.sha256(credential.encode()).hexdigest())
+            registered = source["body"]
+            self.validate(registered)
+            return {
+                "registration": registered,
+                "registration_digest": digest(registered),
+                "current_registration": True,
+                "accounting_eligible": False,
+                "release_verified": False,
+                "execution_enabled": False,
+            }
 
     def read(self, credential, session_id, sequence=None):
         with self.uow() as unit:

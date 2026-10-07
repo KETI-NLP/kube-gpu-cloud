@@ -1,6 +1,19 @@
 # 06 — 환경·보존·실제 시험·장애 복구 인계
 
-## v0.433 현재 — same Rancher 목적지와 원문 보존
+## v0.434 현재 — FIRST와 원래 signed custody 복구 경계
+
+[설계](../../design/runtime-allocation-source-install-v0434.md)/[검증](../../evidence/runtime-allocation-source-install-v0434-2026-10-08.json).
+FIRST는 기존 등록/키·중앙 현재 인증/digest·빈 catalog·fresh root를 요구한다. 재등록/키 생성/원문 수리/복구 채택은 없다.
+원래 key/token 파일 목적지를 임의 이동하지 않는다. 실제 공급 전 same 승인 대상/목적지·현재 권한을 대조한다.
+실패/종료/경로 교체 뒤 partial leaf를 보존하고 initialize 재실행을 거절한다. 원래 loader/signed bootstrap만 기존 custody를 읽는다.
+빈 source/pin/등록 GET는 원래 GPU owner·signed first/restore receipt·fence/반환/정산을 대신하지 않는다.
+actual RO에서 두 node/API350/주체·custody 부재·원래 mount4635/pin을 확인했다. 설치된 새 GET route는 없다.
+host/resource/source/key/S1·API/worker/DB/RBAC 변경0·보존35/managed DB 접촉0·기존 Unknown/Credit/slot 불변이다.
+SQL001..062/lock·원본11/동결45/native62/history·v433 private147을 보존했다. 새636 capsule은 로컬 준비만이다.
+다음 actual API 배포/original 공급→signed custody/사용자 LWS→GPU/독립 fence/전체 반환/중앙 정산→same P2/P3/RC다.
+동일 승인 재질문 없음·CNI NET_ADMIN/NET_RAW 확대 해석 없음이다.
+
+## v0.433 이력 — same Rancher 목적지와 원문 보존
 
 [설계](../../design/runtime-execution-tls-v0433.md)/[검증](../../evidence/runtime-execution-tls-v0433-2026-10-08.json).
 같은 승인 hostPID/Unconfined/세 capability/RO host root/RW exact parent 조합을 효과 전후 현재 UID·boot·Ready·권한과 대조했다.

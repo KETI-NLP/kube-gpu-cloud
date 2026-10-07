@@ -1,6 +1,17 @@
 # 03 — 코드·시험 수정 위치 지도
 
-## v0.433 현재 — 실행 연결과 shared literal TLS
+## v0.434 현재 — FIRST source 공급과 기존 auth
+
+[설계](../../design/runtime-allocation-source-install-v0434.md)/[검증](../../evidence/runtime-allocation-source-install-v0434-2026-10-08.json).
+`runtime_allocation_source_install`: 닫힌 FIRST config·parent/source pin·등록/빈 catalog 전후 검사·atomic fresh leaf·source.json O_EXCL/fsync다.
+`runtime_allocation_source`: 공통 순수 policy validation을 공유하되 loader는 pin/create=False를 요구한다.
+`authority_relay.get_registration`: 같은 고정 origin/TLS/source 자격의 GET이다.
+server `authority_sources`: 기존 authenticate/revoke lock에서 source 자신의 공개 등록만 읽는다. 등록 CAS/감사·중앙 회계는 그대로다.
+OpenAPI 새 GET2 및 기존 runtime snapshot 누락3/schema4 동기화·기존 경로 변경/삭제0이다.
+신규41과 기존 outbox/head/ACK/publisher/signed bootstrap/provision/실행 회귀를 양쪽481 통과했다.
+actual은 RO scope/설치된 API route·custody 부재만이다. 다음 actual 배포/original 공급→signed custody/LWS→GPU→P2/P3다.
+
+## v0.433 이력 — 실행 연결과 shared literal TLS
 
 [설계](../../design/runtime-execution-tls-v0433.md)/[검증](../../evidence/runtime-execution-tls-v0433-2026-10-08.json).
 `pinned_https.literal_address`: canonical IP 순수 검증, 기존 pilot transport가 공유한다.

@@ -169,6 +169,9 @@ class AuthorityRemote:
     def list_sessions(self):
         return self.request(f"/internal/v1/{self.kind}-authority-sessions")
 
+    def get_registration(self):
+        return self.request(f"/internal/v1/{self.kind}-authority-registration")
+
     def get_session(self, session_id):
         return self.request(f"/internal/v1/{self.kind}-authority-sessions/{session_id}")
 

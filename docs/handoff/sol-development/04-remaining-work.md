@@ -1,6 +1,21 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
-## v0.433 우선 진행
+## v0.434 우선 진행
+
+[설계](../../design/runtime-allocation-source-install-v0434.md)/[검증](../../evidence/runtime-allocation-source-install-v0434-2026-10-08.json).
+FIRST 빈 source CLI·인증 공개 등록 GET을 기존 중앙 auth/키/outbox에 연결했다. loader는 existing-only다.
+source/새 offline prefix 각각481/481·신규41·전체11,702 수집만·기존/부분 root·중앙 이력은 거절·보존한다.
+actual RO는 custody 부재·API350 새 route 부재 확인이다. 새 source/GPU/정산·DB/rollout0이다.
+
+1. **P1-O3 actual 배포·original 공급·사용자 실행:** 같은 API를 보정 배포하고 원래 등록/키/session을 공식 경로로 공급한다.
+   정식 FIRST source CLI→원래 signed first/restore custody→same host/current central/native/RPC→사용자 LWS를 검증한다.
+   최초 실행/응답 유실/worker 재시작/drain을 수용한다. metadata/Known 채우기·새 source로 과거 Gap/Unknown 증명·SQL 우회는 없다.
+2. **actual P1 GPU:** whole-owner 소실·독립 fence·전체 반환·기존 중앙 적격 비영 정산·지원 멀티노드·진척/ETA·중지/drain.
+3. **same actual P2→P3:** 공식 offline 분리 DB/API/CLI/worker 여정 → 배포·장애·복구/RPO/RTO·RC·최종 전체 회귀.
+
+첫 배포판 미완료·API350/개발434/local FIRST와 actual 사용자 GPU 수용을 구분한다. 동일 승인은 재질문하지 않는다.
+
+## v0.433 이력
 
 [설계](../../design/runtime-execution-tls-v0433.md)/[검증](../../evidence/runtime-execution-tls-v0433-2026-10-08.json).
 Rancher proxy/literal TLS 연결을 보정했다. source/운영자 분리·원래 TLS/현재 권한·중앙 회계는 유지한다.
