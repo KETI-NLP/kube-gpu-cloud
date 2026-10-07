@@ -1,0 +1,223 @@
+"""Owned-only cleanup of the ORIGINAL root-installing GPU member.
+
+An independently approved root actor is NOT a replacement creator/shim. Signed
+bootstrap and original root program/inodes stay fixed; central Owned permission
+is composed by the existing bootstrap. No root detach, parent stop, shared-member
+discovery, grant, source adoption, Unknown retry, return or accounting here.
+"""
+
+import hashlib
+import os
+from threading import RLock
+
+from gpu_platform_evidence import digest
+
+from gpu_platform_agent.cgroup_device_boundary import DeviceBoundaryPolicy
+from gpu_platform_agent.cgroup_devices import BpfDeviceKernel, ProgramPin
+from gpu_platform_agent.runtime_cri_peer import KernelProcessHandle, ShimIdentity
+from gpu_platform_agent.runtime_gpu_current import (
+    GPUCurrentError,
+    GPUNativeInstallation,
+    InstalledGPUCurrent,
+    check,
+)
+from gpu_platform_agent.runtime_sandbox_current import OWNED_CAPS, capabilities
+from gpu_platform_agent.runtime_sandbox_kernel import CgroupHandle, CgroupIdentity
+from gpu_platform_agent.scoped_runtime_guard import CurrentRuntime
+from gpu_platform_agent.systemd_deadline import DeadlinePlan
+from gpu_platform_agent.systemd_private_manager import PrivateSystemdManager, thread_namespaces
+
+OWNED_OPERATIONS = frozenset({"state", "device-deny", "terminate", "kill", "delete"})
+
+
+class OwnedGPUCurrent(InstalledGPUCurrent):
+    """Trusted installation port, never an HTTP/CRI request-selected provider.
+
+    Only the journal which retained the ORIGINAL root installation is supported.
+    Other members need a retained cross-journal root reference; absence is rejected,
+    not repaired by finding a similarly named cgroup or matching BPF program tag.
+    """
+
+    def __init__(self, directory, bootstrap_sha256, *, actor):
+        from gpu_platform_agent.runtime_bootstrap import load, shim_identity
+
+        self.controller = self.manager = self.reader = self.authority = self.native = None
+        self.original_controller = self.original_manager = self.host_init = None
+        self.root = self.parent = None
+        self.owner_pid, self.closed, self.lock = os.getpid(), False, RLock()
+        try:
+            body, _, native, plan = load(directory, bootstrap_sha256)
+            check("gpu_native_installation" in body and "gpu_permissions" in body)
+            check(type(actor) is ShimIdentity and actor.pid == self.owner_pid)
+            check(actor.uid == actor.gid == 0)
+            self.installation = GPUNativeInstallation.from_record(
+                body["gpu_native_installation"]["installation"]
+            )
+            self.original_shim = shim_identity(body)
+            self.actor = actor
+            original = self.installation.manager.original
+            check(actor.boot_id == original.boot_id)
+            check(actor.namespaces[1:] == original.namespaces[1:])
+            self.pin = self._policy()
+            self.controller = self.original_controller = KernelProcessHandle(actor)
+            self.host_init = KernelProcessHandle(original)
+            self.original_init = self.host_init
+            self.kernel = BpfDeviceKernel()
+            self.kernel_pin = self.kernel
+            check(self.descriptor(native, plan) == body["gpu_native_installation"])
+            self._access(False)
+        except Exception:
+            self.close()
+            raise GPUCurrentError() from None
+
+    def _policy(self):
+        return digest(self.installation.record()), self.original_shim, self.actor, self.owner_pid
+
+    def _check(self):
+        check(not self.closed and self.owner_pid == os.getpid() and self.pin == self._policy())
+        check(self.controller is self.original_controller and self.controller is not None)
+        check(self.host_init is self.original_init and self.host_init is not None)
+        assert self.controller is not None and self.host_init is not None
+        check(self.controller.inspect() == self.actor)
+        check(self.host_init.inspect() == self.installation.manager.original)
+        check(ShimIdentity.inspect_kernel(os.getpid()) == self.actor)
+        check(thread_namespaces() == self.actor.namespaces)
+
+    def _access(self, admission):
+        check(not admission)
+        super()._access(False)
+        mask = OWNED_CAPS | (1 << 21)  # Existing approved SYS_ADMIN for BPF readback.
+        check(all(value & mask == mask for value in capabilities()))
+
+    def os_reader(self, plan):
+        with self.lock:
+            self._check()
+            check(type(plan) is DeadlinePlan and plan.gpu_managed and not plan.diagnostic)
+            self.installation.target_matches(plan.target)
+            if self.manager is None:
+                self.manager = PrivateSystemdManager(
+                    plan, self.installation.manager, controller=self.actor, worker=None
+                )
+                self.original_manager = self.manager
+                self.reader = self.manager.reader()
+                self.os_pin = self.manager, self.reader, self.reader.run, self.reader.boot
+            assert self.manager is not None and self.reader is not None
+            assert self.original_manager is not None
+            check(self.manager is self.original_manager and self.manager.plan.sha256 == plan.sha256)
+            check(self.os_pin == (self.manager, self.reader, self.reader.run, self.reader.boot))
+            self.manager._current()
+            return self.reader
+
+    def bind(self, authority, native, plan):
+        # Same journal lock serializes root readback, per-app effects and receipt.
+        with authority.lease(native.target, "state"), self.lock:
+            self._check()
+            check(self.authority is None and authority.current_reader is self)
+            check(authority.gpu_recovery_only and native.authority is authority)
+            check(authority.gpu_host_admission is authority.gpu_allocation_issuer is None)
+            self.os_reader(plan)
+            entry = authority.journal.state().get("gpu_kernel_boundary")
+            check(entry is not None and entry["program"] is not None)
+            attempt = entry["attempt"]
+            check(attempt["target_sha256"] == native.target.sha256)
+            check(attempt["creator_sha256"] == self.installation.controller.sha256)
+            check(attempt["host_init_sha256"] == self.installation.manager.original.sha256)
+            parent = attempt["parent_group"]
+            check(self.actor.cgroup != parent and not self.actor.cgroup.startswith(parent + "/"))
+            check(plan.anchor_group.startswith(parent + "/"))
+            self.boundary_sha256 = digest(entry)
+            self.boundary_pin = self.boundary_sha256
+            self.namespace = attempt["namespace_inode"]
+            policy = attempt["policy"]
+            self.policy = DeviceBoundaryPolicy(
+                tuple(policy["protected_majors"]), policy["ancestor_level"], policy["ancestor_id"]
+            )
+            check(self.policy.sha256 == attempt["policy_sha256"])
+            self.program = ProgramPin(**entry["program"])
+            check(self.program.owner == 0)
+            check(self.program.tag == hashlib.sha1(self.policy.instructions).hexdigest()[:16])
+            for name, group in (("root", "/"), ("parent", parent)):
+                # Signed group records omit gid because the original installer
+                # required uid/gid zero. Reopen exact original inode, not adopt.
+                identity = CgroupIdentity(**(attempt[name] | {"group": 0}))
+                setattr(self, name, CgroupHandle(group, identity))
+            self.root_policy = self._root_policy()
+            self.authority, self.native, self.plan = authority, native, plan
+            self.binding = authority, native, plan, digest(self.descriptor(native, plan))
+            self.head = self.head_policy = None
+            check(
+                authority.gpu_installation_reader is authority.gpu_installation_reader_pin is None
+            )
+            authority.gpu_installation_reader = authority.gpu_installation_reader_pin = self
+            self.check_binding()
+            self._root_current()
+
+    def check_binding(self):
+        super().check_binding()
+        assert self.authority is not None
+        check(self.authority.gpu_recovery_only is self.authority.gpu_mode_pin is True)
+        check(self.authority.gpu_host_admission is self.authority.gpu_allocation_issuer is None)
+        check(self.kernel is self.kernel_pin)
+
+    def _root_policy(self):
+        assert self.root is not None and self.parent is not None
+        return (
+            self.root,
+            self.root.original,
+            self.parent,
+            self.parent.original,
+            self.policy,
+            self.program,
+            self.namespace,
+        )
+
+    def _root_current(self):
+        self.check_binding()
+        assert self.authority is not None and self.root is not None and self.parent is not None
+        check(self.boundary_sha256 == self.boundary_pin)
+        entry = self.authority.journal.state().get("gpu_kernel_boundary")
+        check(entry is not None and digest(entry) == self.boundary_pin)
+        check(self.root_policy == self._root_policy())
+        check(os.stat("/proc/thread-self/ns/cgroup").st_ino == self.namespace)
+        self.root.inspect()
+        self.parent.inspect()
+        check(self.root.group == "/" and self.root.original.inode == 1)
+        check(self.parent.group == entry["attempt"]["parent_group"])
+        self.kernel.current(self.root.fd, self.program)
+        self.os_reader(self.plan)
+        self._check()  # actor/PID1 after potentially slow kernel/private-bus IO
+        check(self.root_policy == self._root_policy())
+        self.root.inspect()
+        self.parent.inspect()
+        check(os.stat("/proc/thread-self/ns/cgroup").st_ino == self.namespace)
+        check(
+            digest(self.authority.journal.state().get("gpu_kernel_boundary")) == self.boundary_pin
+        )
+        self.check_binding()
+
+    def __call__(self, target, operation):
+        try:
+            check(operation in OWNED_OPERATIONS)
+            assert self.authority is not None
+            with self.authority.lease(target, operation), self.lock:
+                self.installation.target_matches(target)
+                self._access(False)
+                self._root_current()
+                self._access(False)
+                self.check_binding()
+                return CurrentRuntime(
+                    target.sha256, target.scope, True, True, False, False, False, True
+                )
+        except Exception:
+            raise GPUCurrentError() from None
+
+    def close(self):
+        check(self.owner_pid == os.getpid())
+        with self.lock:
+            for name in ("root", "parent", "original_init"):
+                held = getattr(self, name, None)
+                if held is not None:
+                    held.close()
+                    setattr(self, name, None)
+            self.host_init = None
+            super().close()

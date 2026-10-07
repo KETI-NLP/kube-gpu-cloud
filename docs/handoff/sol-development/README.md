@@ -1,6 +1,22 @@
 # GPT-5.6-Sol High 개발 인계서
 
-**현재 개발 v0.401 / actual 마지막 수용 image v0.350 / DB schema062:**
+**현재 개발 v0.402 / actual 마지막 수용 image v0.350 / DB schema062:**
+
+[현재 상태](../../design/status.md)/[설계](../../design/runtime-gpu-owned-v0402.md)/[검증](../../evidence/runtime-gpu-owned-v0402-2026-10-07.json).
+
+기준 `cc1d870597c1af5d86f6cd84cd43fa7fceb3eb70`. 원래 root 설치 member의 signed root/native 이력을
+독립 승인 actor·현재 중앙 Owned 권한에 연결하여 기존 device-deny/native 종료를 사용한다. 새 creator/shim 채택은 없다.
+관련18파일 source775/775·새 설치본 서비스775/775·추가28건 양쪽 통과·소스 전후 동일·원래 Popen 모두 terminal이다.
+367 제품 module은 주 service/pytest interpreter의 새 prefix에서 확인했다. 일부 TEST peer의 repo transport import는 남는다.
+전체421파일10,603은 수집만이다. 새 /tmp PG offline 재시작6/dump restore·정적/보호 검사 통과다.
+첫 source771/771·mypy1실패/초기 TEST·collection 실패/예비20/20·원래 snapshot과 과거 미확정 실패를 별도 보존한다.
+Root/PID1/OS/BPF는 TEST다. 이번 actual/host/GPU/managed DB/Unknown 변경 및 보존35DB 접촉0·첫 배포판 미완료다.
+공유 root를 빌린 member와 전체 parent/root graph는 아직 복구하지 않는다. 실제 private deadline unit write가 없는 점을
+TEST 쓰기 대체와 구분했다. 이번 닫힌 복구 mode는 unit 효과를 dispatch 전 거절한다.
+다음 실제 private PID1 unit write·운영 builder 입력·내구 전체 member/root reference와 공유 graph → actual P1 → 동일 actual P2 → P3/RC다.
+동일 승인 host 조합은 재요청하지 않고 actual 효과 직전 최신 대상·권한·영향을 대조한다.
+
+**이력 개발 v0.401 / actual 마지막 수용 image v0.350 / DB schema062:**
 
 [현재 상태](../../design/status.md)/[설계](../../design/runtime-gpu-cri-recovery-v0401.md)/[검증](../../evidence/runtime-gpu-cri-recovery-v0401-2026-10-07.json).
 

@@ -186,3 +186,34 @@ def restore(
             yield node
     except Exception:
         raise GPUNodeError() from None
+
+
+@contextmanager
+def restore_owned(
+    directory, bootstrap_sha256, *, actor, permission_remote, clock=lambda: datetime.now(UTC)
+):
+    """Approved separate actor; ORIGINAL root-installing member cleanup only.
+
+    No source, live old creator/shim, callback, OS override or new creator lease.
+    Existing signed journal, central Owned AND, native/device/deadline installers
+    own all effects and Unknown behavior. Root/parent themselves are not stopped.
+    """
+    from gpu_platform_agent.runtime_gpu_owned import OwnedGPUCurrent
+
+    reader = None
+    try:
+        reader = OwnedGPUCurrent(directory, bootstrap_sha256, actor=actor)
+        with restore(
+            directory,
+            bootstrap_sha256,
+            current_reader=reader,
+            recovery_only=True,
+            permission_remote=permission_remote,
+            clock=clock,
+        ) as node:
+            yield node
+    except Exception:
+        raise GPUNodeError() from None
+    finally:
+        if reader is not None:
+            reader.close()

@@ -1,6 +1,22 @@
 # 06 — 환경·보존·실제 시험·장애 복구 인계
 
-## v0.401 같은 원래 GPU owner의 CRI 복구와 현재 pilot 대조
+## v0.402 독립 actor의 원래 root 설치 member 정리
+
+[설계](../../design/runtime-gpu-owned-v0402.md)/[검증](../../evidence/runtime-gpu-owned-v0402-2026-10-07.json).
+
+`restore_owned`는 같은 원래 signed bootstrap/key/journal/native root와 root 설치 원문을 요구한다.
+새 actor의 실제 birth/boot/root/user·PID namespace·capability와 원래 PID1을 확인하며 managed parent 밖이어야 한다.
+현재 중앙 Owned 권한은 원래 signed peer/reference를 사용한다. actor가 peer/shim/creator를 교체하지 않는다.
+새 실행·root 프로그램 발견/attach/detach·parent stop·공유 member 재구축·Unknown 완료/재시도는 없다.
+기존 per-app device-deny/native 종료만 사용하고 실제 private deadline unit write는 아직 미구현이므로 차단한다.
+close는 새 own actor/PID1/cgroup/private-manager handles만 닫고 원래 원문·key·SQLite·GPU 예약/Credit/slot은 보존한다.
+이번 검증의 root/OS/BPF는 TEST다. 실제 GPU/권한/host/managed DB 변경 및 보존35DB 접촉은 하지 않는다.
+SQL001..062·uv.lock·원본11·동결45·native62와 과거 미확정 실패를 보존한다.
+이미 승인된 hostPID/AppArmor Unconfined/SYS_CHROOT·SYS_PTRACE·SYS_ADMIN/RO host root/RW platform-parent는 재요청하지 않는다.
+actual 효과 직전 최신 대상·권한·영향을 대조한다. v401 read-only 대조는 이번 새 실제 GPU 수용이 아니다.
+다음 원래 private PID1 unit write·운영 builder 입력·내구 전체 member/root reference·공유 graph → actual P1 → P2 → P3/RC다.
+
+## v0.401 같은 원래 GPU owner의 CRI 복구와 현재 pilot 대조 이력
 
 [설계](../../design/runtime-gpu-cri-recovery-v0401.md)/[검증](../../evidence/runtime-gpu-cri-recovery-v0401-2026-10-07.json).
 

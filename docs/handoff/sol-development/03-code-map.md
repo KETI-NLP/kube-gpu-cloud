@@ -1,6 +1,20 @@
 # 03 — 코드·시험 수정 위치 지도
 
-## v0.401 원래 GPU current의 운영 CRI 복구 연결
+## v0.402 원래 root 설치 member의 Owned 정리
+
+[설계](../../design/runtime-gpu-owned-v0402.md)/[검증](../../evidence/runtime-gpu-owned-v0402-2026-10-07.json).
+
+`runtime_gpu_owned.OwnedGPUCurrent`: 같은 signed installation/root 원문과 독립 승인 actor·원래 PID1을 pin한다.
+새 creator lease/shim·source·grant 없이 원래 root program ID/load time/owner/tag·parent inode를 읽고 현재성을 검사한다.
+`runtime_dispatch_journal`: GPU Owned mode/typed reader pin·닫힌 state/device-deny/terminate/kill/delete만 허용한다.
+`runtime_bootstrap.restore`/`runtime_permission_reader`: 원래 signed central origin/peer/reference의 기존 AND를 재사용한다.
+`runtime_gpu_node.restore_owned`: 원래 GPUNode/native/device 경로를 연결하고 자체 획득 handles만 닫는다.
+`test_runtime_gpu_owned`: owner 소실·signed pin·현재 권한·경쟁·Unknown/actor 재시작·I/O 변동·자격 회전·신규/미지원 효과 차단을 검증한다.
+TEST OS/BPF와 실제 로컬 signed SQLite/harmless ELF를 구분한다. 공유 parent/root·다른 member 복구는 미완료다.
+실제 `PrivateSystemdManager.__call__`의 deadline unit write가 없다는 점을 확인했다. TEST의 OS write 대체와 구분하며
+이번 Owned mode에서는 unit 종료를 dispatch 이전 거절한다. 실제 unit write·운영 builder·공유 graph가 다음 필수 구현이다.
+
+## v0.401 원래 GPU current의 운영 CRI 복구 연결 이력
 
 [설계](../../design/runtime-gpu-cri-recovery-v0401.md)/[검증](../../evidence/runtime-gpu-cri-recovery-v0401-2026-10-07.json).
 

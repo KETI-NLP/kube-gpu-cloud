@@ -1,6 +1,31 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
-## v0.401 우선 진행
+## v0.402 우선 진행
+
+[현재 상태](../../design/status.md)/[설계](../../design/runtime-gpu-owned-v0402.md)/[검증](../../evidence/runtime-gpu-owned-v0402-2026-10-07.json).
+
+기준 `cc1d870597c1af5d86f6cd84cd43fa7fceb3eb70`/개발 v0.402/schema062.
+root 설치 원문을 보존한 original member의 Owned native/device 정리는 로컬 구현했다.
+같은 signed root/parent/native·현재 중앙 Owned AND·기존 journal/회계를 사용한다. 새 creator/Unknown 실행은 없다.
+공유 member/root/parent 전체 graph 복구와 실제 GPU 수용은 아직 완료되지 않았다.
+
+1. **P1-O3 실제 private PID1 unit write와 운영 builder:** 실제 `PrivateSystemdManager.__call__`은 deadline 조회만 받는다.
+   v399 등의 TEST OS write 대체는 실제 설치 구현이 아니다. 같은 원래 authenticated stream에서 닫힌
+   최초 anchor/timer write·Owned stop·accepted job/result와 손실/경쟁/재시작을 구현·검증한다.
+   이미 승인된 동일 host 범위를 다시 묻지 않는다. 운영 builder의 승인 final spec/native/root/bundle/manager 입력도 모두 적용한다.
+2. **P1-O3 공유 전체 original graph:** 최초 효과 전 기존 내구 이력에 전체 original member/root reference를 보존한다.
+   process-local claims/현재 디렉터리/이름 matching으로 전체 inventory를 추론하지 않는다. 현재 중앙 Owned 권한,
+   원래 프로그램 ID/시간/owner·invocation·inode·birth/boot를 I/O 전후 검사하여 공유 graph 정리를 연결한다.
+   creator 소실/PID·inode 재사용/권한 철회/다중 cleanup 경쟁/중간 재시작·새 설치본을 검증한다.
+3. **actual P1→P2→P3:** GPU 집행/철회/race/restart/전체 반환·적격 중앙 비영 정산/지원 멀티노드 →
+   동일 actual 공식 offline API/CLI/worker 사용자 여정 → 배포/장애/복구/RPO/RTO/고정 RC·최종 전체 회귀다.
+4. **보존할 수용 부채:** v400 creator/source 재시작·v397 publication·v396 종료 실패는 원인 미확정으로 남는다.
+   새 부분 통과·이번 초기 TEST/정적 실패 보정과 구분하고 원래 결과를 보존한다.
+
+actual 효과 전 현재 환경·권한·영향을 확인한다. 이번 host/권한/GPU/managed DB/Unknown 변경·보존35DB 접촉은 없다.
+중앙 usage/release·원장/Credit·CAS/불변 감사·Unknown/slot을 유지한다. 첫 배포판 미완료다.
+
+## v0.401 이력
 
 [현재 상태](../../design/status.md)/[설계](../../design/runtime-gpu-cri-recovery-v0401.md)/[검증](../../evidence/runtime-gpu-cri-recovery-v0401-2026-10-07.json).
 

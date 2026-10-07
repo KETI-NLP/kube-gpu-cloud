@@ -1,6 +1,18 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
-## v0.401 기존 GPU 중앙 mask를 운영 복구 adapter에 재사용
+## v0.402 owner 소실 뒤 원래 member의 정리와 실제 write 누락 구분
+
+[설계](runtime-gpu-owned-v0402.md)/[검증](../evidence/runtime-gpu-owned-v0402-2026-10-07.json).
+
+원래 creator/shim 생존과 Owned 정리를 분리하고 같은 signed root 프로그램/inode·현재 중앙 권한·기존 native/device 경로를 연결했다.
+새 creator/권위/store/회계기·Unknown 재시도는 없다. 닫힌 복구 mode는 신규 실행과 미지원 unit 효과를 dispatch 전 차단한다.
+기존 실제 private manager의 deadline unit write가 없고 TEST가 OS write를 대체한다는 점을 확인했다.
+이를 더 엄격한 승인 부족으로 해석하지 않는다. 실제 unit write 연결은 필수 구현이며 동일 승인 반복 없이 진행한다.
+현재 경로는 root 설치 이력을 보존한 member만 지원한다. 전체 member/root reference와 공유 parent/root 정리는 남았다.
+다음 실제 private PID1 unit write·운영 builder 입력·내구 전체 graph → actual P1 GPU/전체 반환/적격 중앙 정산·멀티노드 →
+동일 actual P2 → P3/RC·최종 전체 회귀다. 선택 기능/TEST 실제 수용 승격으로 종료를 미루지 않는다.
+
+## v0.401 기존 GPU 중앙 mask를 운영 복구 adapter에 재사용 이력
 
 [설계](runtime-gpu-cri-recovery-v0401.md)/[검증](../evidence/runtime-gpu-cri-recovery-v0401-2026-10-07.json).
 

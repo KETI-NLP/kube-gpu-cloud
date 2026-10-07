@@ -303,6 +303,7 @@ class CentralRuntimePermissions:
             )
             self.original_reader = authority.current_reader
             from gpu_platform_agent.runtime_gpu_current import InstalledGPUCurrent
+            from gpu_platform_agent.runtime_gpu_owned import OwnedGPUCurrent
 
             self.gpu_binding = (
                 gpu_permission_binding(
@@ -312,7 +313,7 @@ class CentralRuntimePermissions:
                     peer_sha256,
                     program,
                 )
-                if type(self.original_reader) is InstalledGPUCurrent
+                if type(self.original_reader) in {InstalledGPUCurrent, OwnedGPUCurrent}
                 else None
             )
             self.gpu_binding_pin = (

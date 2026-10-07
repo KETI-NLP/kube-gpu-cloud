@@ -501,16 +501,18 @@ def restore(
         body, key, native, plan = load(directory, expected_sha256)
         sandbox = type(native.target) is SandboxExecutionTarget
         from gpu_platform_agent.runtime_gpu_current import InstalledGPUCurrent
+        from gpu_platform_agent.runtime_gpu_owned import OwnedGPUCurrent
         from gpu_platform_agent.runtime_sandbox_current import InstalledSandboxCurrent
 
         installed = type(current_reader) is InstalledSandboxCurrent
         check(installed == ("sandbox_native_installation" in body))
-        installed_gpu = type(current_reader) is InstalledGPUCurrent
+        owned_gpu = type(current_reader) is OwnedGPUCurrent
+        installed_gpu = type(current_reader) in {InstalledGPUCurrent, OwnedGPUCurrent}
         check(installed_gpu == ("gpu_native_installation" in body))
         if installed_gpu:
             from gpu_platform_agent.runtime_permission_reader import gpu_permission_binding
 
-            check(not sandbox and os_reader is None and not recovery_only)
+            check(not sandbox and os_reader is None and recovery_only == owned_gpu)
             check(current_reader.descriptor(native, plan) == body["gpu_native_installation"])
             current_reader.original_view(shim_identity(body))
             os_reader = current_reader.os_reader(plan)
@@ -582,6 +584,7 @@ def restore(
             sandbox_preparation=sandbox_preparation,
             sandbox_recovery_only=sandbox and recovery_only,
             sandbox_deadline_plan=plan if sandbox else None,
+            gpu_recovery_only=owned_gpu,
             create=False,
         )
         with opened(directory, directory=True) as current:

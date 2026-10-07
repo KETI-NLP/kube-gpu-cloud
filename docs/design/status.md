@@ -1,4 +1,41 @@
-# v0.401 현재 구현 — 원래 GPU current의 운영 CRI 복구 연결
+# v0.402 현재 구현 — 원래 root 설치 member의 Owned 정리
+
+[설계](runtime-gpu-owned-v0402.md)/[검증](../evidence/runtime-gpu-owned-v0402-2026-10-07.json).
+
+2026-10-07 KST, 기준 `cc1d870597c1af5d86f6cd84cd43fa7fceb3eb70`/개발 v0.402/DB schema062.
+원래 signed bootstrap/key/journal·root 설치 원문·central origin/peer/reference를 독립 승인 cleanup actor에 연결했다.
+원래 creator/shim 생존과 source/grant 없이 원래 root 프로그램 ID/시간/owner/tag·parent inode·PID1/actor
+birth/boot/namespace·현재 중앙 Owned 권한을 검사하여 기존 per-app device-deny/native 종료를 사용한다.
+GPU Owned mode는 state/device-deny/terminate/kill/delete만 허용하며 신규 실행/미지원 unit 효과를 dispatch 전 거절한다.
+새 creator 채택/store/키/회계기·Unknown 재시도/해제 없음·현재 권한/CAS/멱등성/불변 이력·중앙 회계/감사 유지다.
+close는 자체 획득 handles만 닫고 root/parent 프로그램·원문·SQLite·예약/Credit/slot을 보존한다.
+root 설치 이력을 직접 보존한 member만 지원한다. 공유 root를 빌린 member·전체 parent/root graph 정리는 미완료다.
+
+고정 source1,256·관련18파일 **775 수집/실행/통과**·308.181초다. 추가28건 소스 통과다.
+같은 고정 소스의 새 설치본 서비스 **775 수집/실행/통과**·306.178초·추가28건 양쪽 통과다.
+실패/오류/skip0·원래 네 Popen씩 모두 terminal·source/wheel 사례 정확히 일치·소스 전후 동일이다.
+367 제품 module은 새 prefix의 네 pytest/service 주 interpreter에서 확인했다.
+기존 TEST peer 일부의 repo transport import는 남으며 모든 child까지 wheel-only라고 주장하지 않는다.
+전체421파일 **10,603은 수집만**·전체 회귀 묶음 실행/통과0이다. 예비·소스·설치 수를 합산하지 않는다.
+fresh offline7제품/31의존성/27entrypoint/613payload·새 /tmp PG API/CLI/worker 재시작6·dump restore,
+Ruff/format1,087/비증분 mypy537·보호63/원본11/동결45/native62/history 통과다.
+첫 고정 source771/771·312.182초와 정적 mypy1실패는 별도 보존했다. 원래 네 Popen 모두 종료 후
+manager non-null pin·닫힌 operation을 확정했다. 초기 TEST inode/import/진단 collection 실패와 예비20/20도 별도다.
+제품 조건을 완화하지 않았으며 v400/v397/v396 원인 미확정 실패도 새 부분 통과로 대체하지 않는다.
+Root/PID1/OS/BPF 양성은 TEST, signed SQLite/harmless ELF는 실제 로컬이다. 실제 GPU 수용이 아니다.
+최종 manifest SHA256 `e86d0173c6d4b8e7add28b2960e040a81f281694fc29fd5f5e709cecafe672f3`.
+최종 private110·이전 v401 private102 자료 해시와 최초 module snapshot을 대조했다.
+
+실제 `PrivateSystemdManager.__call__`은 deadline 조회만 받고 unit write는 없다. TEST OS write 대체를
+실제 최초 설치/Owned stop 구현으로 취급하지 않는다. 승인 부족이 아니라 **필수 구현 누락**이며 다음 작업에 포함한다.
+이번 actual cluster/host/권한/BPF/GPU/managed DB/Unknown 변경0·Secret 조회/보존35DB 접촉0이다.
+과거 actual image350/nativepair365·v401 read-only pilot 대조는 이번 새 배포/수용이 아니다. 첫 배포판 미완료다.
+다음 P1-O3 **원래 private PID1 unit write·운영 member builder 입력 적용·내구 전체 member/root reference와
+공유 graph 정리**를 실패/권한 철회/PID·inode 재사용/경쟁/재시작·설치본으로 검증한다.
+이어 actual GPU 집행/전체 반환·적격 중앙 비영 정산/지원 멀티노드 → 동일 actual P2 공식 offline 사용자 여정 →
+P3 복구/RPO/RTO/고정 RC·최종 전체 회귀다. 동일 승인 host 조합은 재요청하지 않고 actual 효과 전 최신 범위를 대조한다.
+
+# v0.401 이력 — 원래 GPU current의 운영 CRI 복구 연결
 
 [설계](runtime-gpu-cri-recovery-v0401.md)/[검증](../evidence/runtime-gpu-cri-recovery-v0401-2026-10-07.json).
 

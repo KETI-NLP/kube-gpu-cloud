@@ -1,6 +1,29 @@
 # 05 — 개발·시험·빌드·증거 기록 실행 안내
 
-## v0.401 원래 GPU/CRI 복구 연결 검증
+## v0.402 원래 root 설치 member의 Owned 정리 검증
+
+[설계](../../design/runtime-gpu-owned-v0402.md)/[검증](../../evidence/runtime-gpu-owned-v0402-2026-10-07.json).
+
+고정 source1,256·manifest SHA256 `e86d0173c6d4b8e7add28b2960e040a81f281694fc29fd5f5e709cecafe672f3`.
+원래 SAN UID1000/PID1 systemd에서 `/tmp/gp402final.DBQRVVm8/accept.py`와 `shard.py`를 사용했다.
+freeze/static/protected/source/offline/wheel·18모듈/775사례·비중복 네 shard·파일 내부 원래 순서/권한/timeout 유지다.
+직전 고정 소스 JUnit의 실제 fixture 포함 시간으로 계획만 균형 재배치했다. source/offline/wheel은 겹치지 않았다.
+related source775 수집/실행/통과·308.181초, 새 설치본 서비스775 수집/실행/통과·306.178초다.
+실패/오류/skip0·추가28건 양쪽 통과·원래 네 Popen씩 모두 terminal·사례 집합 정확히 일치·소스 전후 동일이다.
+367 제품 module의 새 prefix는 네 pytest/product-service 주 interpreter에서 확인했다.
+기존 TEST peer의 repo transport import는 남아 있고 모든 child subprocess를 wheel-only라고 주장하지 않는다.
+전체421파일10,603은 수집만·전체 회귀 묶음 실행/통과0이다. 예비/소스/설치/첫 묶음을 합산하지 않는다.
+fresh offline7제품/31의존성/27entrypoint/613payload·새 /tmp PG API/CLI/worker 재시작6/dump restore,
+Ruff/format1,087/비증분 mypy537·보호63/원본11/동결45/native62/history 통과다.
+첫 `/tmp/gp402accept.djKbyamh` source771/771·312.182초와 static mypy1실패를 보존한다.
+원래 네 Popen 모두 종료 후 original manager의 non-null pin과 닫힌 Owned operation을 확정했다.
+최초 `/tmp/gp402.OvMDPfXG`의 import/TEST app inode·진단 collection 실패·예비20/20은 최종 수에 합산하지 않는다.
+`proof.py`는 원래 source snapshot·최종 사례/소스·private110·v401 public/private102 SHA를 대조했다.
+`audit.py docs/postcommit`은 문서 link/fence/hash·최종 source·커밋 부모/깨끗한 작업 트리를 확인한다.
+root/OS/BPF는 TEST, signed SQLite/harmless ELF는 실제 로컬이다. 실제 GPU 반환/정산·whole graph 수용이 아니다.
+이번 actual/보존35DB 접촉0·기존 미확정 실패 보존이다. 다음 실제 unit write·운영 builder·공유 graph → actual P1/P2/P3/RC다.
+
+## v0.401 원래 GPU/CRI 복구 연결 검증 이력
 
 [설계](../../design/runtime-gpu-cri-recovery-v0401.md)/[검증](../../evidence/runtime-gpu-cri-recovery-v0401-2026-10-07.json).
 

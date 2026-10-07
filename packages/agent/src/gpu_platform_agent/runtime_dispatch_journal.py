@@ -69,10 +69,17 @@ class RuntimeDispatchAuthority:
         sandbox_preparation=None,
         sandbox_recovery_only=False,
         sandbox_deadline_plan=None,
+        gpu_recovery_only=False,
         create=False,
     ):
         check(callable(current_reader))
         check(type(sandbox_recovery_only) is bool)
+        check(type(gpu_recovery_only) is bool)
+        if gpu_recovery_only:
+            from gpu_platform_agent.runtime_gpu_owned import OwnedGPUCurrent
+
+            check(type(target) is guard.RuntimeTarget and type(current_reader) is OwnedGPUCurrent)
+            check(not create and allocation_head_reader is None and native_deadline_gate is None)
         if type(target) is SandboxExecutionTarget:
             from gpu_platform_agent.runtime_sandbox_member import OriginalSandboxMemberPreparation
 
@@ -134,6 +141,7 @@ class RuntimeDispatchAuthority:
         self.gpu_deadline_kernel_custody = None
         self.gpu_deadline_reader = self.gpu_deadline_reader_pin = None
         self.gpu_installation_reader = self.gpu_installation_reader_pin = None
+        self.gpu_recovery_only = self.gpu_mode_pin = gpu_recovery_only
         self.sandbox_native_reader = None
         self.sandbox_installation_reader = None
         self.sandbox_preparation = sandbox_preparation
@@ -200,6 +208,7 @@ class RuntimeDispatchAuthority:
             check(custody_sha256 == self.journal.binding["custody_sha256"])
             check(self.gpu_deadline_reader is self.gpu_deadline_reader_pin)
             check(self.gpu_installation_reader is self.gpu_installation_reader_pin)
+            check(self.gpu_recovery_only is self.gpu_mode_pin)
 
     def bind_gpu_host_admission(self, admission):
         from gpu_platform_agent.runtime_gpu_host_admission import OriginalGPUHostAdmission
@@ -270,10 +279,19 @@ class RuntimeDispatchAuthority:
             check(self.gpu_deadline_reader is self.gpu_deadline_reader_pin)
             installed_gpu = self.gpu_installation_reader
             check(installed_gpu is self.gpu_installation_reader_pin)
+            check(self.gpu_recovery_only is self.gpu_mode_pin)
+            if self.gpu_recovery_only:
+                from gpu_platform_agent.runtime_gpu_owned import OWNED_OPERATIONS
+
+                # This mode is independent of a current callback's answer and
+                # applies before any dispatch, OS install or native admission.
+                check(operation in OWNED_OPERATIONS)
             if installed_gpu is not None:
                 from gpu_platform_agent.runtime_gpu_current import InstalledGPUCurrent
+                from gpu_platform_agent.runtime_gpu_owned import OwnedGPUCurrent
 
-                check(type(installed_gpu) is InstalledGPUCurrent)
+                check(type(installed_gpu) in {InstalledGPUCurrent, OwnedGPUCurrent})
+                check(self.gpu_recovery_only == (type(installed_gpu) is OwnedGPUCurrent))
                 installed_gpu.check_binding()
             check(self.sandbox_recovery_only is self.sandbox_mode_pin)
             check(type(target) in {guard.RuntimeTarget, SandboxExecutionTarget})
@@ -352,6 +370,7 @@ class _Lease:
         check(not self.authority.closed and os.getpid() == self.authority.owner_pid)
         check(self.authority.gpu_deadline_reader is self.authority.gpu_deadline_reader_pin)
         check(self.authority.gpu_installation_reader is self.authority.gpu_installation_reader_pin)
+        check(self.authority.gpu_recovery_only is self.authority.gpu_mode_pin)
         check(self.authority.sandbox_recovery_only is self.authority.sandbox_mode_pin)
         check(self._new_admission is self._new_admission_pin)
 
@@ -426,6 +445,7 @@ class _Lease:
 
     def current_launch(self):
         self.check()
+        check(not self.authority.gpu_recovery_only)
         if type(self.target) is SandboxExecutionTarget:
             check(not self.authority.sandbox_recovery_only)
             state = self.authority.journal.state()
@@ -490,6 +510,7 @@ class _Lease:
 
     def intent(self):
         self.check()
+        check(not self.authority.gpu_recovery_only or self.operation not in guard.LAUNCH)
         journal = self.authority.journal
         check(self.operation in contract.NATIVE_OPERATIONS and self.lookup() is None)
         operations = journal.state()["operations"]
