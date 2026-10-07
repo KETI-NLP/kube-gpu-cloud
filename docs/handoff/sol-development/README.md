@@ -1,6 +1,20 @@
 # GPT-5.6-Sol High 개발 인계서
 
-**현재 개발 v0.410 / actual 마지막 수용 image v0.350 / DB schema062:**
+**현재 개발 v0.411 / actual 마지막 수용 image v0.350 / DB schema062:**
+
+[설계](../../design/runtime-gpu-root-recovery-v0411.md)/[검증](../../evidence/runtime-gpu-root-recovery-v0411-2026-10-07.json).
+
+기준 `8fcb8365cc0f1422e809d8c5cf61ff7ed5a1babd`. 전체 owner context 소실 뒤 root 정리만 원래 custody로 복구한다.
+Known parent와 fixed member heads·현재 모든 중앙 Owned·signed bootstrap/pin·동일 S1 CAS를 요구한다.
+사라진 parent 접근·native/State 양성·새 allocation/store/key/회계·Unknown 재실행은 없다.
+고정 source1,282·관련26파일 source977/977·618.216초, 새 설치본 동일977/977·636.249초·신규11 양쪽 통과다.
+fresh offline7/31/27/623payload·새 /tmp PG 공식 여정 통과·주 interpreter 제품 module385 새 prefix를 확인했다.
+TEST peer repo imports는 남고 전체10,938은 수집만이다. 예비 실패와 과거 미확정 부채를 보존한다.
+실제 RO4회·mutation/Secret/managed/보존DB 접촉0이다. actual host crash/GPU 수용은 아니다.
+다음 초기 pin 설치 실패의 제어 연결·승인된 persistent mount/actual owner 소실 검증 → actual P1 → 같은 P2 → P3/RC다.
+실제 GPU 반환/정산·첫 배포판은 미완료다. 같은 승인 범위는 재요청하지 않으며 과거 미확정 부채를 보존한다.
+
+**이력 개발 v0.410 / actual 마지막 수용 image v0.350 / DB schema062:**
 
 [설계](../../design/runtime-gpu-root-detach-v0410.md)/[검증](../../evidence/runtime-gpu-root-detach-v0410-2026-10-07.json).
 

@@ -2,7 +2,14 @@
 
 **개발 인계:** [GPT-5.6-Sol High 상세 인계서](docs/handoff/sol-development/README.md)에서 전체 구조·현재 계약·구현 위치·남은 티켓·시험/환경 복구 안내를 읽는다. 기준 인계는 `bae0e6a` / v0.93 / schema053이고, 최신 구현은 status 상단과 `git log -1`을 따른다.
 
-현재 개발 v0.410/schema062: [전체 Owned·부모 Known 뒤 원래 pin root 해제](docs/design/runtime-gpu-root-detach-v0410.md).
+현재 개발 v0.411/schema062: [부모 Known 뒤 원래 root 정리 전용 복구](docs/design/runtime-gpu-root-recovery-v0411.md).
+기존 전체 signed 원문·현재 중앙 Owned·원래 pin·S1을 재사용하며 사라진 parent 재열기와 native/State 양성을 분리한다.
+고정 소스·새 설치본 각각 관련977/977 통과·신규11 양쪽 통과다. 전체10,938은 수집만이다.
+[검증](docs/evidence/runtime-gpu-root-recovery-v0411-2026-10-07.json)/[최신 status](docs/design/status.md)를 따른다.
+다음 초기 pin 설치 실패 제어·승인된 지속 mount/실제 owner·GPU 검증 → actual P1 → 같은 P2 → P3/RC다.
+동일 승인 범위는 재요청하지 않는다. 실제 GPU 반환/정산·첫 팀 배포판은 미완료다.
+
+이력 개발 v0.410/schema062: [전체 Owned·부모 Known 뒤 원래 pin root 해제](docs/design/runtime-gpu-root-detach-v0410.md).
 기존 signed 원문·현재 모든 중앙 Owned·S1 CAS·원래 FD를 재사용하며 새 회계기/Unknown 재효과/물리 반환 승격은 없다.
 고정 소스·새 설치본 각각 관련966/966 통과·신규40 양쪽 통과다. 첫966 실행/964통과/구형 TEST mock2실패·예비 원문도 보존한다.
 전체10,927은 수집만이다. [검증](docs/evidence/runtime-gpu-root-detach-v0410-2026-10-07.json)/[최신 status](docs/design/status.md)를 따른다.

@@ -104,6 +104,70 @@ def _result(plan_sha256, response, *, invoked):
     )
 
 
+def current_control_members(g, prerequisites, *, after_io=None):
+    """Original closed flocks/heads plus central Owned; NO native current grant.
+
+    Shared by the original parent session and post-owner root cleanup. Every
+    slow central read is followed by original actor/PID1/bootstrap/head checks.
+    """
+    from gpu_platform_agent.runtime_bootstrap import load
+
+    check(not g.closed and g.pid == os.getpid() and g.pin == g._policy())
+    check(g.nodes_pin == (g.nodes, tuple(g.nodes.items())) and g.nodes_pin[0] is g.nodes)
+    check(g.root_node is g.root_node_pin and set(g.nodes) == set(g.refs))
+    if prerequisites is not None:
+        proof(prerequisites, g.inventory)
+    snapshot = g.journal.host_read()
+    for target_sha256, node in g.nodes.items():
+        h = node.handler
+        node._binding(h.target_sha256, h.custody_sha256)
+        reader = h.authority.current_reader
+        check(type(reader) is CentralRuntimePermissions)
+        check(reader.original_reader is h.authority.gpu_installation_reader)
+        reader.original_reader._check()
+        reader.check_gpu_binding()
+        check(reader.target.sha256 == target_sha256 and reader.gpu_binding is not None)
+        ref = g.refs[target_sha256]
+        check(str(h.authority.journal.directory) == ref["directory"])
+        check(h.authority.journal.binding == ref["binding"])
+        body, _, _, _ = load(ref["directory"], ref["bootstrap_sha256"])
+        check(
+            body["public_key"] == ref["public_key"]
+            and body["directory_pin"] == ref["directory_pin"]
+        )
+        value = reader._inspect("state")
+        check(value["permission_current"] and value["ownership_current"])
+        reader.original_reader._check()
+        node._binding(h.target_sha256, h.custody_sha256)
+        check(load(ref["directory"], ref["bootstrap_sha256"])[0] == body)
+        member = h.authority.journal.state()
+        if prerequisites is not None:
+            check(
+                prerequisites["member_heads"][target_sha256]
+                == dict(head=member["head"], sequence=member["sequence"])
+            )
+    if after_io is not None:
+        after_io()  # Original parent's slow PID1 check BEFORE final raw pass.
+    # Last member IO must not carry earlier raw/actor positives across IO.
+    for target_sha256, node in g.nodes.items():
+        h = node.handler
+        node._binding(h.target_sha256, h.custody_sha256)
+        h.authority.gpu_installation_reader._check()
+        ref = g.refs[target_sha256]
+        body, _, _, _ = load(ref["directory"], ref["bootstrap_sha256"])
+        check(
+            body["public_key"] == ref["public_key"]
+            and body["directory_pin"] == ref["directory_pin"]
+        )
+        member = h.authority.journal.state()
+        if prerequisites is not None:
+            check(
+                prerequisites["member_heads"][target_sha256]
+                == dict(head=member["head"], sequence=member["sequence"])
+            )
+    check(g.journal.host_read() == snapshot)
+
+
 class OriginalGPUParentStop(OriginalGPUHostStop):
     """Control-only transition while all ORIGINAL flocks and leases remain held.
 
@@ -181,55 +245,7 @@ class OriginalGPUParentStop(OriginalGPUHostStop):
         else:
             check(self.proof is not None and state["prerequisites"] == self.proof)
         check(self.proof_pin == (digest(self.proof) if self.proof is not None else None))
-        for target_sha256, node in g.nodes.items():
-            h = node.handler
-            node._binding(h.target_sha256, h.custody_sha256)
-            reader = h.authority.current_reader
-            check(type(reader) is CentralRuntimePermissions)
-            check(reader.original_reader is h.authority.gpu_installation_reader)
-            reader.original_reader._check()  # Exact actor/PID1, no parent/GPU positive.
-            reader.check_gpu_binding()
-            check(reader.target.sha256 == target_sha256 and reader.gpu_binding is not None)
-            ref = g.refs[target_sha256]
-            check(str(h.authority.journal.directory) == ref["directory"])
-            check(h.authority.journal.binding == ref["binding"])
-            from gpu_platform_agent.runtime_bootstrap import load
-
-            body, _, _, _ = load(ref["directory"], ref["bootstrap_sha256"])
-            check(
-                body["public_key"] == ref["public_key"]
-                and body["directory_pin"] == ref["directory_pin"]
-            )
-            # Every slow central IO is followed by original actor/PID1 and heads.
-            value = reader._inspect("state")
-            check(value["permission_current"] and value["ownership_current"])
-            reader.original_reader._check()
-            node._binding(h.target_sha256, h.custody_sha256)
-            check(load(ref["directory"], ref["bootstrap_sha256"])[0] == body)
-            member = h.authority.journal.state()
-            if self.proof is not None:
-                check(
-                    self.proof["member_heads"][target_sha256]
-                    == dict(head=member["head"], sequence=member["sequence"])
-                )
-        self.manager._boot()
-        # Last member's slow HTTP read must not carry an earlier member's
-        # original raw/actor/head positive across IO.
-        for target_sha256, node in g.nodes.items():
-            h = node.handler
-            node._binding(h.target_sha256, h.custody_sha256)
-            ref = g.refs[target_sha256]
-            body, _, _, _ = load(ref["directory"], ref["bootstrap_sha256"])
-            check(
-                body["public_key"] == ref["public_key"]
-                and body["directory_pin"] == ref["directory_pin"]
-            )
-            member = h.authority.journal.state()
-            if self.proof is not None:
-                check(
-                    self.proof["member_heads"][target_sha256]
-                    == dict(head=member["head"], sequence=member["sequence"])
-                )
+        current_control_members(g, self.proof, after_io=self.manager._boot)
         check(self.journal.host_read() == snapshot)
 
     def _owned_unit(self):

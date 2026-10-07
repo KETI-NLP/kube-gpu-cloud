@@ -1,6 +1,24 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
-## v0.410 우선 진행
+## v0.411 우선 진행
+
+[설계](../../design/runtime-gpu-root-recovery-v0411.md)/[검증](../../evidence/runtime-gpu-root-recovery-v0411-2026-10-07.json).
+
+기준 `8fcb8365cc0f1422e809d8c5cf61ff7ed5a1babd`/개발 v0.411/schema062.
+Known parent 뒤 전체 owner context를 닫고 원래 전체 heads/현재 중앙 Owned/pin/S1로 root 정리 전용 복구를 연결했다.
+parent 재열기·native/State 양성·새 allocation/store/key/회계·Unknown 재효과는 없다.
+고정 소스·새 설치본 각각 관련977/977 통과·신규11 양쪽 통과다. 전체10,938은 수집만이다.
+예비 TEST import/빈 borrower record 기대값 실패와 원문/XML도 보존한다. actual host crash/GPU 수용은 아니다.
+
+1. **P1-O3 설치 실패 제어·실제 설치:** Known pin 뒤 Program/Ready가 없는 더 이른 설치 실패 단계에 원래 제어를 연결한다.
+   부모 Known proof에 고정된 원문을 제거·보충하지 않는다. 승인된 host-lifetime 전용 bpffs/private0700 child를
+   platform-parent 아래 설치하고 운영 builder에 명시한다. shared bpffs·다른 FD 소유자·보존35DB는 변경하지 않는다.
+2. **actual P1→P2→P3:** 실제 owner 소실/지원 kernel·GPU 집행/전체 반환/적격 기존 중앙 비영 정산/다중 노드 →
+   같은 설치의 공식 API/CLI/worker 사용자 여정 → 배포/장애/복구/RPO/RTO·고정 RC·최종 전체 회귀다.
+3. **보존 부채:** v410/v409/v400/v397/v396 예비·실패·미확정 이력은 새 부분 통과로 해결됐다고 하지 않는다.
+   Unknown 예약/Credit/slot을 강제 해제하지 않는다. 같은 승인 host 조합은 재요청하지 않는다. 첫 배포판은 미완료다.
+
+## v0.410 이력
 
 [설계](../../design/runtime-gpu-root-detach-v0410.md)/[검증](../../evidence/runtime-gpu-root-detach-v0410-2026-10-07.json).
 

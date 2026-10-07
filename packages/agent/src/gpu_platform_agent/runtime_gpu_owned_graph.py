@@ -26,7 +26,7 @@ from gpu_platform_agent.scoped_runtime_guard import aware, validate_current
 class OwnedGPUHostGraph:
     """Trusted in-process session, never a tenant/RPC-selected current provider."""
 
-    def __init__(self, journal, plan, actor, *, link_pin_port=None):
+    def __init__(self, journal, plan, actor, *, link_pin_port=None, _root_control_only=False):
         check(type(journal) is S1InstallJournal and type(plan) is GPUHostPlan)
         from gpu_platform_agent.runtime_cri_peer import ShimIdentity
 
@@ -34,10 +34,19 @@ class OwnedGPUHostGraph:
         from gpu_platform_agent.cgroup_device_link_pin import OriginalLinkPinPort
 
         check(link_pin_port is None or type(link_pin_port) is OriginalLinkPinPort)
+        check(type(_root_control_only) is bool)
+        self.root_control_only = _root_control_only
         self.link_pin_port = link_pin_port
         self.journal, self.plan, self.actor, self.pid = journal, plan, actor, os.getpid()
         self.closed, self.root_node, self.root_node_pin = False, None, None
         self.snapshot = journal.host_read()
+        if self.root_control_only:
+            # A closed trusted cleanup graph, never a request-selected current
+            # provider. Unknown or already-detached history is metadata-only.
+            parent = self.snapshot["operations"].get("parent_stop")
+            check(link_pin_port is not None and parent is not None)
+            check(parent["response"] is not None and parent["response"]["result"] == "done")
+            check("root_detach" not in self.snapshot["operations"])
         self.inventory = verify_inventory(journal, plan)
         check(self.inventory["closed"] and self.inventory["members"])
         check(journal.host_read() == self.snapshot)
@@ -61,20 +70,33 @@ class OwnedGPUHostGraph:
             digest(dict(self.refs)),
             self.root_sha256,
             self.link_pin_port,
+            self.root_control_only,
         )
 
     def current(self):
         try:
             check(not self.closed and os.getpid() == self.pid and self.pin == self._policy())
-            check(self.journal.host_read() == self.snapshot)
+            self._snapshot_current()
             check(verify_inventory(self.journal, self.plan) == self.inventory)
-            check(self.journal.host_read() == self.snapshot)
+            self._snapshot_current()
             check(self.root_node is self.root_node_pin)
             if self.nodes_pin is not None:
                 check(self.nodes_pin[0] is self.nodes)
                 check(self.nodes_pin == (self.nodes, tuple(self.nodes.items())))
         except Exception:
             raise GPUCurrentError() from None
+
+    def _snapshot_current(self):
+        actual = self.journal.host_read()
+        if not self.root_control_only:
+            check(actual == self.snapshot)
+        else:
+            # Existing journal replay validates the only permitted subsequent
+            # transition. Nothing else (including parent proof) may change.
+            check(
+                {k: v for k, v in actual["operations"].items() if k != "root_detach"}
+                == self.snapshot["operations"]
+            )
 
     def member(self, directory, receipt, body):
         self.current()
@@ -140,6 +162,7 @@ class OwnedGPUHostGraph:
             return copy.deepcopy(entry)
 
     def _permissions(self, operation):
+        check(not self.root_control_only)
         self.current()
         check(self.nodes and set(self.nodes) == set(self.refs))
         for node in self.nodes.values():
@@ -180,12 +203,40 @@ class OwnedGPUHostGraph:
 
 @contextmanager
 def restore_owned_graph(journal, plan, *, actor, permission_remotes, clock, link_pin_port=None):
+    with _restore_graph(
+        journal,
+        plan,
+        actor=actor,
+        permission_remotes=permission_remotes,
+        clock=clock,
+        link_pin_port=link_pin_port,
+    ) as graph:
+        yield graph
+
+
+@contextmanager
+def _restore_graph(
+    journal,
+    plan,
+    *,
+    actor,
+    permission_remotes,
+    clock,
+    link_pin_port=None,
+    _root_control_only=False,
+):
     """All exact original flocks or fail; no partially acquired graph is yielded."""
     from gpu_platform_agent.runtime_gpu_node import restore_owned
 
     graph = None
     try:
-        graph = OwnedGPUHostGraph(journal, plan, actor, link_pin_port=link_pin_port)
+        graph = OwnedGPUHostGraph(
+            journal,
+            plan,
+            actor,
+            link_pin_port=link_pin_port,
+            _root_control_only=_root_control_only,
+        )
         check(type(permission_remotes) is dict and set(permission_remotes) == set(graph.refs))
         remotes = dict(permission_remotes)
         with ExitStack() as stack:
@@ -209,7 +260,8 @@ def restore_owned_graph(journal, plan, *, actor, permission_remotes, clock, link
                 graph.current()
             graph.nodes = MappingProxyType(nodes)
             graph.nodes_pin = graph.nodes, tuple(graph.nodes.items())
-            graph._permissions("state")
+            if not graph.root_control_only:
+                graph._permissions("state")
             yield graph
     except Exception:
         raise GPUCurrentError() from None

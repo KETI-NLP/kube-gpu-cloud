@@ -1,6 +1,20 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
-## v0.410 부모 생존 조건과 같은 원래 세션의 root 정리 제어를 분리
+## v0.411 신규 실행의 부모 조건을 owner 소실 뒤 root 정리 복구에서 분리
+
+[설계](runtime-gpu-root-recovery-v0411.md)/[검증](../evidence/runtime-gpu-root-recovery-v0411-2026-10-07.json).
+
+기존 bootstrap/journal/flock·현재 모든 중앙 Owned·원래 pin·S1을 재사용한다. 사라진 parent는 다시 열지 않는다.
+trusted cleanup mode는 모든 native/State 양성을 거부하고 기존 exact root detach만 허용한다.
+느린 OBJ_GET 전후 전체 raw/actor/권한을 대조한다. Known parent·fixed member heads 조건을 낮추지 않는다.
+root Unknown을 새 controller에서 재허용하지 않는다. 새 상태 권위/store/key/회계기는 없다.
+고정 소스·새 설치본 각각 관련977/977 통과·신규11 양쪽 통과다. 전체10,938은 수집만이다.
+예비 TEST import/빈 borrower record 기대값 실패와 XML·과거 미확정 부채는 별도 보존한다.
+더 이른 Known pin/Program·Ready 소실 단계는 별도로 연결하며 기존 signed proof를 제거·보충하지 않는다.
+다음 승인된 지속 mount/실제 owner·GPU 검증 → actual P1 → 같은 P2 → P3/RC·최종 회귀다.
+같은 승인 범위는 다시 묻지 않으며 첫 배포판은 미완료다.
+
+## v0.410 이력 — 부모 생존 조건과 같은 원래 세션의 root 정리 제어를 분리
 
 [설계](runtime-gpu-root-detach-v0410.md)/[검증](../evidence/runtime-gpu-root-detach-v0410-2026-10-07.json).
 

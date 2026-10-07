@@ -112,7 +112,9 @@ class OriginalGPURootDetach:
 
     def __init__(self, parent_control):
         try:
-            check(type(parent_control) is OriginalGPUParentStop)
+            from gpu_platform_agent.runtime_gpu_root_recovery import OriginalGPURecoveredRootControl
+
+            check(type(parent_control) in {OriginalGPUParentStop, OriginalGPURecoveredRootControl})
             parent_control._current()
             g = parent_control.graph
             reader = g.root_node.handler.authority.gpu_installation_reader

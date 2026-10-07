@@ -1,4 +1,33 @@
-# v0.410 현재 구현 — 전체 Owned·부모 Known 뒤 원래 pin root 해제
+# v0.411 현재 구현 — 부모 Known 뒤 전체 owner context 소실의 root 정리 복구
+
+[설계](runtime-gpu-root-recovery-v0411.md)/[검증](../evidence/runtime-gpu-root-recovery-v0411-2026-10-07.json).
+
+기준 `8fcb8365cc0f1422e809d8c5cf61ff7ed5a1babd`/개발 v0.411/schema062.
+기존 signed 전체 inventory/bootstrap/member heads·현재 모든 중앙 Owned·원래 pin·S1 CAS를 재사용한다.
+정리 전용 복구는 사라진 parent를 다시 열지 않으며 native/State/allocation 양성을 제공하지 않는다.
+Known parent와 원래 완전한 Program/Ready만 대상으로 하며 root Unknown 효과는 새 controller에서도 재실행하지 않는다.
+느린 OBJ_GET 전후 중앙 권한/원문/actor를 대조한다. 기존 parent와 전체 member 검사를 공유한다.
+고정 source1,282·관련26파일 source **977 수집/실행/통과**·618.216초,
+새 설치본 동일 **977 수집/실행/통과**·636.249초다. 실패/오류/skip0·신규11 양쪽 통과·사례 일치다.
+원래 네 Popen씩 terminal/exit/JUnit을 보존했다. source/offline/wheel은 비중복·source 전후 동일이다.
+fresh offline7제품/31의존성/27entrypoint/623payload·새 /tmp PG 공식 API/CLI/worker 재시작6/dump restore 통과다.
+주 pytest/product-service interpreter 제품 module385는 새 prefix이며 TEST peer repo imports는 남는다.
+all-child wheel-only·actual GPU/managed DB/복구 RPO/RTO/RC 수용을 주장하지 않는다.
+전체435파일 **10,938은 수집만**·전체 회귀 묶음 실행/통과0이다. 예비·이전 소스의 통과를 합산하지 않는다.
+Ruff/format1,113·비증분 mypy547·보호63/11/45/native62/history SHA 대조 통과다.
+현재 private90·이전 v410 private120 SHA 대조도 통과했다.
+예비7통과/1실패는 TEST nonexistent record_id import, 보정 예비1실패는 빈 borrower last record 기대값이다.
+유효한 signed intent로 고정 head 변경 거절을 시험해 보정했다. 예비 XML·첫 수집 hash·과거 미확정 부채를 보존한다.
+2026-10-07T11:09:06Z 실제 API read2/RO exec2로 두 helper UID·boot·host namespace/cgroup2/bpffs/승인 parent를 대조했다.
+workstation1 runtime-pilot은 기존 root0700이고 spark parent/runtime-pilot과 두 link-pins는 아직 없다.
+host/cluster/mount/pin/BPF/GPU mutation0·Secret/managed/보존35DB 접촉0이다. RO 표본은 GPU 반환 권위가 아니다.
+로컬 context 재구성을 실제 host process crash/bpffs 내구 수용으로 표시하지 않는다. 첫 팀 배포판은 미완료다.
+
+다음: 더 이른 Known pin/Program·Ready 소실 설치 단계의 제어 연결·승인된 host-lifetime mount provisioning 및
+actual owner restart/GPU/전체 반환/적격 기존 중앙 비영 정산/다중 노드 → 같은 actual P2 → P3/RC·최종 전체 회귀다.
+actual 마지막 수용 image v0.350은 이번 개발 소스와 다르다. 같은 승인 host 조합은 재요청하지 않는다.
+
+# v0.410 이력 — 전체 Owned·부모 Known 뒤 원래 pin root 해제
 
 [설계](runtime-gpu-root-detach-v0410.md)/[검증](../evidence/runtime-gpu-root-detach-v0410-2026-10-07.json).
 

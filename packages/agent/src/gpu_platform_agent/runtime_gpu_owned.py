@@ -211,7 +211,13 @@ class OwnedGPUCurrent(InstalledGPUCurrent):
             self.program = ProgramPin(**entry["program"])
             check(self.program.owner == 0)
             check(self.program.tag == hashlib.sha1(self.policy.instructions).hexdigest()[:16])
+            self.root_control_only = (
+                self.host_graph is not None and self.host_graph.root_control_only
+            )
+            check(not self.root_control_only or pinned)
             for name, group in (("root", "/"), ("parent", parent)):
+                if name == "parent" and self.root_control_only:
+                    continue  # Known stop: do NOT inspect/adopt the vanished parent.
                 # Signed group records omit gid because the original installer
                 # required uid/gid zero. Reopen exact original inode, not adopt.
                 identity = CgroupIdentity(**(attempt[name] | {"group": 0}))
@@ -226,27 +232,29 @@ class OwnedGPUCurrent(InstalledGPUCurrent):
             authority.gpu_installation_reader = authority.gpu_installation_reader_pin = self
             self.check_binding()
             if pinned and not self.borrowed_root:
-                assert self.root is not None and self.parent is not None
+                assert self.root is not None
                 assert self.link_pin_port is not None
                 self.link_file_pin = LinkFilePin(**entry["pin"]["file_pin"])
 
                 def original_current():
-                    assert self.root is not None and self.parent is not None
+                    assert self.root is not None
                     self._check()
                     self.check_binding()
                     check(authority.journal.state().get("gpu_kernel_boundary") == entry)
                     self.host_graph.validate_boundary(entry)
                     self.root.inspect()
+                    assert self.parent is not None
                     self.parent.inspect()
                     check(os.stat("/proc/thread-self/ns/cgroup").st_ino == self.namespace)
 
-                self.original_link = self.link_pin_port.restore(
-                    self.link_file_pin,
-                    self.program,
-                    LinkPin(**entry["link"]["link"]),
-                    self.root.fd,
-                    before_read=original_current,
-                )
+                if not self.root_control_only:
+                    self.original_link = self.link_pin_port.restore(
+                        self.link_file_pin,
+                        self.program,
+                        LinkPin(**entry["link"]["link"]),
+                        self.root.fd,
+                        before_read=original_current,
+                    )
             self.root_policy = self._root_policy()
             self._root_current()
 
@@ -258,23 +266,24 @@ class OwnedGPUCurrent(InstalledGPUCurrent):
         check(self.kernel is self.kernel_pin)
 
     def _root_policy(self):
-        assert self.root is not None and self.parent is not None
+        assert self.root is not None
         return (
             self.root,
             self.root.original,
             self.parent,
-            self.parent.original,
+            None if self.parent is None else self.parent.original,
             self.policy,
             self.program,
             self.namespace,
             self.link_pin_port,
             self.link_file_pin,
             self.original_link,
+            self.root_control_only,
         )
 
     def _root_current(self):
         self.check_binding()
-        assert self.authority is not None and self.root is not None and self.parent is not None
+        assert self.authority is not None and self.root is not None
         check(self.boundary_sha256 == self.boundary_pin)
         entry = self.authority.journal.state().get("gpu_kernel_boundary")
         if self.host_graph is not None:
@@ -287,9 +296,14 @@ class OwnedGPUCurrent(InstalledGPUCurrent):
         check(self.root_policy == self._root_policy())
         check(os.stat("/proc/thread-self/ns/cgroup").st_ino == self.namespace)
         self.root.inspect()
-        self.parent.inspect()
+        if self.root_control_only:
+            check(self.parent is None and self.host_graph.root_control_only)
+        else:
+            assert self.parent is not None
+            self.parent.inspect()
         check(self.root.group == "/" and self.root.original.inode == 1)
-        check(self.parent.group == entry["attempt"]["parent_group"])
+        if self.parent is not None:
+            check(self.parent.group == entry["attempt"]["parent_group"])
         self.kernel.current(self.root.fd, self.program)
         if self.original_link is not None:
             assert self.link_pin_port is not None
@@ -300,7 +314,8 @@ class OwnedGPUCurrent(InstalledGPUCurrent):
         self._check()  # actor/PID1 after potentially slow kernel/private-bus IO
         check(self.root_policy == self._root_policy())
         self.root.inspect()
-        self.parent.inspect()
+        if self.parent is not None:
+            self.parent.inspect()
         check(os.stat("/proc/thread-self/ns/cgroup").st_ino == self.namespace)
         final = self.authority.journal.state().get("gpu_kernel_boundary")
         if self.host_graph is not None:
@@ -317,6 +332,7 @@ class OwnedGPUCurrent(InstalledGPUCurrent):
 
     def __call__(self, target, operation):
         try:
+            check(not self.root_control_only)  # No native/State/deadline/allocation positive.
             check(operation in OWNED_OPERATIONS)
             assert self.authority is not None
             with self.authority.lease(target, operation), self.lock:
