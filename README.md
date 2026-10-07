@@ -2,7 +2,16 @@
 
 **개발 인계:** [GPT-5.6-Sol High 상세 인계서](docs/handoff/sol-development/README.md)에서 전체 구조·현재 계약·구현 위치·남은 티켓·시험/환경 복구 안내를 읽는다. 기준 인계는 `bae0e6a` / v0.93 / schema053이고, 최신 구현은 status 상단과 `git log -1`을 따른다.
 
-현재 개발 v0.426/schema062: [운영 설정에서 원래 allocation source를 재사용](docs/design/runtime-allocation-source-v0426.md).
+현재 개발 v0.427/schema062: [원래 GPU host 실행의 명시적 기동](docs/design/runtime-gpu-host-execution-v0427.md).
+닫힌 execution/startup 설정에서 원래 source·별도 운영자 자격·same owner/lease/service/native와 Sandbox→Create→Start RPC를 연결한다.
+기존 metadata 명령은 유지하며 단일 시도·부분 보존·동일 worker 재시작·중앙/native/CRI/mount 검사와 Owned cleanup을 유지한다.
+관련22파일 source/새 offline7제품31의존성 prefix 각각776/776·신규110 양쪽 통과·전체11,416은 수집만이다.
+630payload/module387·정적/보호/history 통과·초기 실패/진단 보존이다. 실제 pilot scope는 RO 재확인했고 mutation/host exec/rollout0이다.
+[검증](docs/evidence/runtime-gpu-host-execution-v0427-2026-10-08.json)/[최신 status](docs/design/status.md)를 따른다.
+다음 같은 pilot의 원래 source/S1/custody·운영 입력을 명시 실행 CLI로 실제 수용 → actual GPU/독립 fence/반환/정산·멀티노드 → same P2→P3/RC다.
+첫 배포판은 미완료이며 동일 host 승인은 다시 묻지 않는다. TEST 실행 연결을 actual GPU 수용으로 표시하지 않는다.
+
+이력 개발 v0.426/schema062: [운영 설정에서 원래 allocation source를 재사용](docs/design/runtime-allocation-source-v0426.md).
 기존 등록/키/pin/session/SQLite/transport를 새로 만들지 않고 같은 native head/signed bootstrap/기존 publisher에 공급한다.
 원래 원문/ACK·경로 신원·connection cap·authority lease를 유지하며 source 열기 자체는 HTTP/실행 권위가 아니다.
 관련14파일 source/새 offline7제품31의존성 prefix 각각418/418·신규62 양쪽 통과·전체11,306은 수집만이다.

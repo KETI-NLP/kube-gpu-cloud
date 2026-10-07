@@ -1,0 +1,662 @@
+"""Closed original host execution wiring, never an incoming CRI provider.
+
+Reuse original services, source, leases, native inputs and RPC clients. Retain
+returned objects before subsequent IO; existing constructors own partial setup.
+No auto retry, allocation/fence/Ready inference,
+owned cleanup, new source/key/history/accountant or user-selected callback.
+"""
+
+import base64
+import hashlib
+import json
+import os
+import stat
+import threading
+from dataclasses import asdict
+from datetime import datetime
+from urllib.parse import urlsplit
+
+from gpu_platform_contracts.workload_bindings import WorkloadBinding
+from gpu_platform_evidence import canonical
+from gpu_platform_evidence import runtime_allocation as allocation
+from gpu_platform_evidence.node_observation import sha, shape, uuid
+from gpu_platform_evidence.runtime_cri_wire import (
+    MAX_WIRE,
+    bind_create_template,
+    create_template,
+    sandbox_request,
+)
+
+from gpu_platform_agent.authority_relay import AuthorityRemote, read_token
+from gpu_platform_agent.cgroup_device_boundary import DeviceBoundaryPolicy
+from gpu_platform_agent.gpu_device_spec import GPUMap, approved_mounts
+from gpu_platform_agent.kubernetes_http import KubernetesHTTPS
+from gpu_platform_agent.runtime_allocation_source import RuntimeAllocationSource
+from gpu_platform_agent.runtime_allocation_source import inputs as source_inputs
+from gpu_platform_agent.runtime_cri import CRINativeOptions
+from gpu_platform_agent.runtime_gpu_create_rpc import OriginalGPUCreateRPC
+from gpu_platform_agent.runtime_gpu_host_inputs import OriginalGPUHostNativeInputs
+from gpu_platform_agent.runtime_permission_reader import RuntimePermissionRemote
+from gpu_platform_agent.runtime_sandbox_cni import OriginalSandboxCNI
+from gpu_platform_agent.runtime_sandbox_image import SandboxImageApproval
+from gpu_platform_agent.runtime_sandbox_installation import OriginalSandboxInstaller
+from gpu_platform_agent.runtime_sandbox_member import (
+    OriginalSandboxMemberPreparation,
+    SandboxMemberTarget,
+)
+from gpu_platform_agent.runtime_sandbox_oci import SandboxOCIApproval
+from gpu_platform_agent.runtime_sandbox_rpc import DaemonGRPCSocketPin, OriginalSandboxRPC
+from gpu_platform_agent.runtime_sandbox_service import (
+    BundleParentPin,
+    OriginalSandboxService,
+    SandboxServiceLayout,
+)
+from gpu_platform_agent.runtime_sandbox_user import SandboxUserPolicy
+from gpu_platform_agent.scoped_runc import DirectoryPin, path_parts
+from gpu_platform_agent.scoped_runtime_guard import aware
+
+PROFILE = "gpu-platform-original-gpu-host-execution/v1"
+
+
+class GPUHostExecutionError(ValueError):
+    def __init__(self):
+        super().__init__("RuntimeOriginalGPUHostExecutionRejected")
+
+
+def check(value):
+    if not value:
+        raise GPUHostExecutionError()
+
+
+def _bytes(value, maximum):
+    check(type(value) is str)
+    raw = base64.b64decode(value, validate=True)
+    check(0 < len(raw) <= maximum and base64.b64encode(raw).decode() == value)
+    return raw
+
+
+def _pin(value, *, parent=False):
+    shape(value, "device inode owner mode")
+    check(all(type(v) is int and v >= 0 for v in value.values()))
+    check(value["inode"] > 0 and value["owner"] == os.getuid())
+    check(stat.S_ISDIR(value["mode"]))
+    if parent:
+        return BundleParentPin(**value)
+    check(stat.S_IMODE(value["mode"]) == 0o700)
+    return DirectoryPin(**value)
+
+
+def _layout(value):
+    shape(
+        value,
+        "directory directory_pin source_root source_root_pin launch_root launch_root_pin bundle_root bundle_root_pin",
+    )
+    fields = {}
+    for name in ("directory", "source_root", "launch_root", "bundle_root"):
+        path_parts(value[name])
+        fields[name] = value[name]
+        fields[name + "_pin"] = _pin(value[name + "_pin"], parent=name == "bundle_root")
+    check(
+        len({fields[name] for name in ("directory", "source_root", "launch_root", "bundle_root")})
+        == 4
+    )
+    return SandboxServiceLayout(**fields)
+
+
+def _target(value):
+    plan = value["allocation_plan"]
+    return SandboxMemberTarget(
+        WorkloadBinding.model_validate(value["binding"]),
+        plan["group_id"],
+        plan["generation"],
+        plan["rank"],
+        plan["boot_id"],
+        plan["pod_uid"],
+        datetime.fromisoformat(value["start_before"]),
+    )
+
+
+def _rpc_policy(target, raw):
+    return dict(
+        sandbox_raw=raw,
+        pod_uid=target.pod_uid,
+        namespace=target.binding.namespace.name,
+        runtime_handler=target.binding.runtime_class.handler,
+        uid=target.binding.run_as_user,
+        gid=target.binding.run_as_group,
+    )
+
+
+def inputs(value):
+    """Closed complete declaration detached before ANY writable S1/host IO.
+
+    Operator-approved full wire/paths are not semantic authority merely because
+    their hash matches. Existing central/program/OCI/device/native gates remain.
+    """
+    try:
+        check(type(value) is dict)
+        raw = canonical(value)
+        check(len(raw) <= 1048576)
+        value = json.loads(raw)
+        shape(
+            value,
+            "profile binding allocation_plan start_before source permission kubernetes native sandbox gpu network caller rpc protected_majors",
+        )
+        check(value["profile"] == PROFILE)
+        binding = WorkloadBinding.model_validate(value["binding"])
+        plan = allocation.intent_plan(value["allocation_plan"])
+        check(
+            len(binding.nodes) == 2
+            and binding.queue is not None
+            and binding.runtime_class is not None
+        )
+        assert binding.runtime_class is not None
+        check(plan["attempt_id"] == str(binding.attempt_id))
+        check(plan["node_uid"] == str(binding.nodes[plan["rank"]].uid))
+        target = _target(value)
+        check(binding.issued_at <= aware(target.start_before) < binding.deadline)
+        source_inputs(value["source"])
+        permission = value["permission"]
+        source_inputs(value["source"] | {"transport": permission})
+        source_transport = value["source"]["transport"]
+        check(all(permission[n] == source_transport[n] for n in ("server", "ca_file", "ca_sha256")))
+        check(permission["token_file"] != source_transport["token_file"])
+        kube = value["kubernetes"]
+        shape(kube, "server ca_file ca_sha256 token_file cluster_uid namespace namespace_uid")
+        origin = urlsplit(kube["server"])
+        check(
+            origin.scheme == "https"
+            and origin.hostname
+            and origin.username is origin.password is None
+        )
+        check(not origin.query and not origin.fragment and origin.path in {"", "/"})
+        check(origin.port is None or 0 < origin.port <= 65535)
+        for name in ("ca_file", "token_file"):
+            path_parts(kube[name])
+        sha(kube["ca_sha256"])
+        for name in ("cluster_uid", "namespace_uid"):
+            uuid(kube[name])
+        check(kube["cluster_uid"] == str(binding.cluster_uid))
+        check(
+            kube["namespace"] == binding.namespace.name
+            and kube["namespace_uid"] == str(binding.namespace.uid)
+        )
+        native = value["native"]
+        shape(native, "binary binary_sha256 root root_pin cri anchor_sha256")
+        for name in ("binary", "root"):
+            path_parts(native[name])
+        for name in ("binary_sha256", "anchor_sha256"):
+            sha(native[name])
+        _pin(native["root_pin"])
+        CRINativeOptions.from_record(native["cri"])
+        sandbox, gpu = value["sandbox"], value["gpu"]
+        shape(
+            sandbox,
+            "archive reference cpu_milli memory_bytes user journal_directory key_file options_base64 layout",
+        )
+        shape(
+            gpu,
+            "archive runtime_environment mapping mounts journal_directory key_file options_base64 layout",
+        )
+        layouts = [_layout(sandbox["layout"]), _layout(gpu["layout"])]
+        check(
+            layouts[0].directory != layouts[1].directory
+            and layouts[0].source_root != layouts[1].source_root
+            and layouts[0].launch_root != layouts[1].launch_root
+        )
+        for member in (sandbox, gpu):
+            for name in ("archive", "journal_directory", "key_file"):
+                path_parts(member[name])
+            _bytes(member["options_base64"], 32768)
+        check(sandbox["journal_directory"] != gpu["journal_directory"])
+        check(type(sandbox["reference"]) is str and "@sha256:" in sandbox["reference"])
+        sha(sandbox["reference"].rsplit("@sha256:", 1)[1])
+        check(type(sandbox["cpu_milli"]) is int and 1 <= sandbox["cpu_milli"] <= 1000)
+        check(
+            type(sandbox["memory_bytes"]) is int
+            and 4 * 1024**2 <= sandbox["memory_bytes"] <= 256 * 1024**2
+        )
+        user = sandbox["user"]
+        shape(user, "image_user run_as_user run_as_group supplemental_groups")
+        check(type(user["supplemental_groups"]) is list)
+        SandboxUserPolicy(
+            target.sha256,
+            user["image_user"],
+            user["run_as_user"],
+            user["run_as_group"],
+            tuple(user["supplemental_groups"]),
+        )
+        mapping = GPUMap.from_record(gpu["mapping"])
+        check(mapping.scope == target.scope)
+        mapping.policy(tuple(sorted(plan["device_uuids"])))
+        check(
+            type(gpu["runtime_environment"]) is dict
+            and len(canonical(gpu["runtime_environment"])) <= 32768
+        )
+        check(
+            all(
+                type(k) is type(v) is str and "\0" not in k + v
+                for k, v in gpu["runtime_environment"].items()
+            )
+        )
+        mounts = gpu["mounts"]
+        approved_mounts(mounts, mapping, tuple(sorted(plan["device_uuids"])))
+        shape(value["network"], "directory directory_pin")
+        path_parts(value["network"]["directory"])
+        _pin(value["network"]["directory_pin"], parent=True)
+        caller = value["caller"]
+        shape(caller, "shim_executable_sha256 shim_namespaces caller_executable_sha256 argv_prefix")
+        sha(caller["shim_executable_sha256"])
+        sha(caller["caller_executable_sha256"])
+        check(type(caller["shim_namespaces"]) is list and len(caller["shim_namespaces"]) == 3)
+        check(
+            all(
+                type(pair) is list
+                and len(pair) == 2
+                and all(type(v) is int and v >= 0 for v in pair)
+                for pair in caller["shim_namespaces"]
+            )
+        )
+        check(type(caller["argv_prefix"]) is list and 0 < len(caller["argv_prefix"]) <= 8)
+        check(all(type(v) is str and v and "\0" not in v for v in caller["argv_prefix"]))
+        majors = value["protected_majors"]
+        check(
+            type(majors) is list
+            and majors
+            and all(type(v) is int and 0 < v < 2**32 for v in majors)
+        )
+        check(majors == sorted(set(majors)))
+        rpc = value["rpc"]
+        shape(
+            rpc,
+            "path parent_pin pod_name sandbox_request_base64 sandbox_request_sha256 create_template_base64 create_template_sha256 timeout",
+        )
+        path_parts(rpc["path"])
+        check(len(rpc["path"].encode()) <= 107)
+        _pin(rpc["parent_pin"])
+        check(type(rpc["timeout"]) in {int, float} and 0 < rpc["timeout"] <= 60)
+        sandbox_raw = _bytes(rpc["sandbox_request_base64"], MAX_WIRE)
+        template_raw = _bytes(rpc["create_template_base64"], MAX_WIRE)
+        for raw, name in (
+            (sandbox_raw, "sandbox_request_sha256"),
+            (template_raw, "create_template_sha256"),
+        ):
+            sha(rpc[name])
+            check(hashlib.sha256(raw).hexdigest() == rpc[name])
+        sandbox_request(
+            sandbox_raw,
+            pod_name=rpc["pod_name"],
+            pod_uid=target.pod_uid,
+            namespace=binding.namespace.name,
+            runtime_handler=binding.runtime_class.handler,
+        )
+        create_template(template_raw, **_rpc_policy(target, sandbox_raw))
+        return value
+    except Exception:
+        raise GPUHostExecutionError() from None
+
+
+class OriginalGPUHostExecution:
+    """One retained original runtime execution, not an alternate authority.
+
+    Constructor opens existing read-only inputs/connection only. start consumes
+    one installation attempt and delegates original effects to existing owners.
+    Workers may restart on those SAME owners; run/Create/Start are never replayed.
+    Whole-owner recovery uses existing signed custody, not this first path.
+    """
+
+    def __init__(self, runtime, value):
+        self.source = self.upstream = self.network = self.sandbox_image = None
+        self.sandbox_lease = self.gpu_lease = self.preparation = None
+        self.sandbox = self.gpu = self.native_inputs = None
+        self.sandbox_rpc = self.create_rpc = self.start_rpc = None
+        self.sandbox_target = self.application_target = None
+        self.pid, self.lock = os.getpid(), threading.Lock()
+        self.attempted = self.failed = self.closed = False
+        self.attempted_pin = self.failed_pin = self.closed_pin = False
+        self.resources = {}
+        self.resources_pin: tuple[tuple[str, object], ...] = ()
+        with self.lock:
+            self._initialize(runtime, value)
+
+    def _retain(self, name, value):
+        check(name not in self.resources)
+        self.resources[name] = value
+        self.resources_pin = tuple(self.resources.items())
+
+    def _resources_current(self):
+        check(tuple(self.resources) == tuple(n for n, _ in self.resources_pin))
+        for name, original in self.resources_pin:
+            check(self.resources[name] is original and getattr(self, name) is original)
+
+    def _initialize(self, runtime, value):
+        from gpu_platform_agent.runtime_gpu_host_runtime import OriginalGPUHostRuntime
+
+        try:
+            check(type(runtime) is OriginalGPUHostRuntime)
+            self.value = inputs(value)
+            self.raw = canonical(self.value)
+            self.runtime, self.target = runtime, _target(self.value)
+            check(runtime.host.plan.scope == self.target.scope)
+            runtime.bind_execution(self)  # Retain before source/image/connection IO.
+            self.source = RuntimeAllocationSource(self.value["source"])
+            self._retain("source", self.source)
+            check(self.source.box.registered["registration"]["scope"] == asdict(self.target.scope))
+            self.upstream = KubernetesHTTPS(self.value["kubernetes"])
+            self._retain("upstream", self.upstream)
+            s = self.value["sandbox"]
+            self.sandbox_image = SandboxImageApproval.from_archive(
+                s["archive"],
+                s["reference"],
+                self.target.binding.nodes[self.target.rank].architecture,
+            )
+            self._retain("sandbox_image", self.sandbox_image)
+            permission = self.value["permission"]
+            self.permission_transport = AuthorityRemote(
+                "allocation",
+                permission["server"],
+                read_token(permission["token_file"]),
+                ca_file=permission["ca_file"],
+                ca_sha256=permission["ca_sha256"],
+            )
+            self._retain("permission_transport", self.permission_transport)
+            check(self.permission_transport.token != self.source.remote.token)
+            self.remote = RuntimePermissionRemote(
+                self.permission_transport, clock=self.source.head_inputs.clock
+            )
+            self._retain("remote", self.remote)
+            self._local()
+        except Exception:
+            self.failed = self.failed_pin = True
+            raise GPUHostExecutionError() from None
+
+    def __repr__(self):
+        return "OriginalGPUHostExecution()"
+
+    def _local(self):
+        check(self.pid == os.getpid() and not self.closed)
+        check(canonical(self.value) == self.raw and self.runtime.execution is self)
+        check(self.target.record() == _target(self.value).record())
+        check(self.attempted is self.attempted_pin and self.failed is self.failed_pin)
+        check(self.closed is self.closed_pin)
+        self._resources_current()
+
+    def current(self):
+        try:
+            self._local()
+            check(not self.failed)
+            assert self.source is not None and self.sandbox_image is not None
+            self.runtime.current()
+            self.source.current()
+            self.sandbox_image.current()
+            if self.sandbox is not None:
+                self.sandbox.current()
+            if self.gpu is not None:
+                self.gpu.current()
+            for service in (self.sandbox, self.gpu):
+                if service is not None:
+                    check(not service.errors)
+                    if service.thread is not None:
+                        check(service.thread.is_alive())
+            self._local()
+        except Exception:
+            raise GPUHostExecutionError() from None
+
+    def start(self):
+        check(self.pid == os.getpid())
+        with self.lock:
+            self._local()
+            check(not self.attempted and not self.failed)
+            self.attempted = self.attempted_pin = True
+            try:
+                self.current()
+                assert self.source is not None and self.sandbox_image is not None
+                v, owner = self.value, self.runtime.owner
+                check(owner is not None)
+                rpc = v["rpc"]
+                check(self.runtime.process.execution_profile == "rootful-cni-v1")
+                check(rpc["path"] == self.runtime.process.prefix + "/state/containerd.sock")
+                check(v["network"]["directory"] == self.runtime.process.prefix + "/state/netns")
+                native, s, g, caller = v["native"], v["sandbox"], v["gpu"], v["caller"]
+                self.sandbox_lease = owner.member(self.target)
+                self._retain("sandbox_lease", self.sandbox_lease)
+                self.preparation = OriginalSandboxMemberPreparation(
+                    self.target,
+                    self.remote,
+                    self.upstream,
+                    creation_lease=self.sandbox_lease,
+                    current=self.runtime.current,
+                )
+                self._retain("preparation", self.preparation)
+                self.network = OriginalSandboxCNI(
+                    member_sha256=self.target.sha256,
+                    directory=v["network"]["directory"],
+                    directory_pin=_pin(v["network"]["directory_pin"], parent=True),
+                )
+                self._retain("network", self.network)
+                user = s["user"]
+                user_policy = SandboxUserPolicy(
+                    self.target.sha256,
+                    user["image_user"],
+                    user["run_as_user"],
+                    user["run_as_group"],
+                    tuple(user["supplemental_groups"]),
+                )
+                approval = SandboxOCIApproval(
+                    self.target.sha256,
+                    self.sandbox_image.config,
+                    self.network,
+                    s["cpu_milli"],
+                    s["memory_bytes"],
+                    True,
+                    deadline_naming="original-cid-v1",
+                    image_approval=self.sandbox_image,
+                    user_policy=user_policy,
+                )
+                installer = OriginalSandboxInstaller(
+                    owner.creator_identity,
+                    self.runtime.host.manager.policy,
+                    native["binary"],
+                    native["binary_sha256"],
+                    native["root"],
+                    _pin(native["root_pin"]),
+                )
+                common = dict(
+                    binary=native["binary"],
+                    binary_sha256=native["binary_sha256"],
+                    runtime_root=native["root"],
+                    root_pin=_pin(native["root_pin"]),
+                    cri=CRINativeOptions.from_record(native["cri"]),
+                    clock=self.source.head_inputs.clock,
+                    permission_remote=self.remote,
+                    deadline_anchor_sha256=native["anchor_sha256"],
+                )
+                self.sandbox = OriginalSandboxService(
+                    factory=common
+                    | dict(
+                        creation_lease=self.sandbox_lease,
+                        preparation=self.preparation,
+                        current_reader=installer,
+                        journal_directory=s["journal_directory"],
+                        key_file=s["key_file"],
+                    ),
+                    launch=dict(
+                        archive=s["archive"],
+                        reference=s["reference"],
+                        image_config=self.sandbox_image.config,
+                        expected_spec_sha256=approval,
+                        network_namespace=self.network,
+                        cpu_milli=s["cpu_milli"],
+                        memory_bytes=s["memory_bytes"],
+                        caller_executable_sha256=caller["caller_executable_sha256"],
+                        argv_prefix=tuple(caller["argv_prefix"]),
+                    ),
+                    layout=_layout(s["layout"]),
+                    creator=owner.creator,
+                    daemon_handle=owner.daemon_handle,
+                    options=_bytes(s["options_base64"], 32768),
+                    shim_executable_sha256=caller["shim_executable_sha256"],
+                    shim_namespaces=tuple(tuple(p) for p in caller["shim_namespaces"]),
+                )
+                self._retain("sandbox", self.sandbox)
+                self.gpu_lease = owner.application_plan(
+                    self.target.binding, v["allocation_plan"], self.target.start_before
+                )
+                self._retain("gpu_lease", self.gpu_lease)
+                policy = DeviceBoundaryPolicy(
+                    tuple(v["protected_majors"]),
+                    2,
+                    self.runtime.host.groups["parent"].inspect().inode,
+                )
+                self.native_inputs = OriginalGPUHostNativeInputs(
+                    self.runtime,
+                    self.gpu_lease,
+                    binary=native["binary"],
+                    binary_sha256=native["binary_sha256"],
+                    root=native["root"],
+                    root_pin=_pin(native["root_pin"]),
+                    manager=self.runtime.host.manager.policy,
+                    allocation_head_inputs=self.source.head_inputs,
+                )
+                self._retain("native_inputs", self.native_inputs)
+                self.gpu = self.runtime.member_service(
+                    self.target.binding,
+                    v["allocation_plan"],
+                    self.target.start_before,
+                    creation_lease=self.gpu_lease,
+                    policy=policy,
+                    native_inputs=self.native_inputs,
+                    layout=_layout(g["layout"]),
+                    member_inputs=dict(
+                        factory={k: v for k, v in common.items() if k != "deadline_anchor_sha256"}
+                        | dict(
+                            creation_lease=self.gpu_lease,
+                            current_reader=None,
+                            journal_directory=g["journal_directory"],
+                            key_file=g["key_file"],
+                        ),
+                        handoff=dict(
+                            creation_lease=self.gpu_lease,
+                            gpu_managed=True,
+                            mapping=GPUMap.from_record(g["mapping"]),
+                            mounts=g["mounts"],
+                            network_namespace=self.network,
+                            api=self.upstream,
+                            anchor_sha256=native["anchor_sha256"],
+                        ),
+                        upstream=self.upstream,
+                        options=_bytes(g["options_base64"], 32768),
+                        runtime_environment=g["runtime_environment"],
+                        archive=g["archive"],
+                        shim_executable_sha256=caller["shim_executable_sha256"],
+                        shim_namespaces=tuple(tuple(p) for p in caller["shim_namespaces"]),
+                        caller_executable_sha256=caller["caller_executable_sha256"],
+                        argv_prefix=tuple(caller["argv_prefix"]),
+                    ),
+                )
+                self._retain("gpu", self.gpu)
+                self.gpu.install()
+                self.sandbox.start()
+                self.gpu.start()
+                self.current()
+                parent = _pin(rpc["parent_pin"])
+                socket = DaemonGRPCSocketPin.capture(rpc["path"], parent)
+                raw = _bytes(rpc["sandbox_request_base64"], MAX_WIRE)
+                self.sandbox_rpc = OriginalSandboxRPC(
+                    service=self.sandbox,
+                    pod_name=rpc["pod_name"],
+                    request=raw,
+                    request_sha256=rpc["sandbox_request_sha256"],
+                    path=rpc["path"],
+                    parent_pin=parent,
+                    socket_pin=socket,
+                    timeout=rpc["timeout"],
+                )
+                self._retain("sandbox_rpc", self.sandbox_rpc)
+                self.sandbox_target = self.sandbox_rpc.run()
+                self._retain("sandbox_target", self.sandbox_target)
+                self.current()
+                request = bind_create_template(
+                    _bytes(rpc["create_template_base64"], MAX_WIRE),
+                    sandbox_id=self.sandbox_target.container_id,
+                    **_rpc_policy(self.target, raw),
+                )
+                self.create_rpc = OriginalGPUCreateRPC(
+                    owner=self.gpu.owner,
+                    sandbox_id=self.sandbox_target.container_id,
+                    sandbox_request=raw,
+                    request=request,
+                    request_sha256=hashlib.sha256(request).hexdigest(),
+                    path=rpc["path"],
+                    parent_pin=parent,
+                    socket_pin=socket,
+                    timeout=rpc["timeout"],
+                )
+                self._retain("create_rpc", self.create_rpc)
+                self.create_rpc.run()
+                self.current()
+                self.start_rpc = self.create_rpc.start(timeout=rpc["timeout"])
+                self._retain("start_rpc", self.start_rpc)
+                self.application_target = self.start_rpc.run()
+                self._retain("application_target", self.application_target)
+                self.current()
+                return self.application_target  # Routing only; not GPU/native/Ready success.
+            except Exception:
+                self.failed = self.failed_pin = True
+                raise GPUHostExecutionError() from None
+
+    def restart_workers(self):
+        """Explicit SAME-owner metadata drain/restart; never replay any RPC."""
+        check(self.pid == os.getpid())
+        with self.lock:
+            self.current()
+            check(self.application_target is not None)
+            assert self.sandbox is not None and self.gpu is not None
+            try:
+                self.gpu.stop_worker()
+                self.sandbox.stop_worker()
+                self.runtime.current()
+                assert self.source is not None and self.sandbox_image is not None
+                self.source.current()
+                self.sandbox_image.current()
+                self.sandbox.current()
+                self.gpu.current()
+                self.sandbox.start()
+                self.gpu.start()
+                self.current()
+            except Exception:
+                self.failed = self.failed_pin = True
+                raise GPUHostExecutionError() from None
+
+    def status(self):
+        self._local()
+        return dict(
+            profile=PROFILE,
+            attempted=self.attempted,
+            failed=self.failed,
+            sandbox_receipt_observed=self.sandbox_target is not None,
+            application_receipt_observed=self.application_target is not None,
+            execution_authority_verified=False,
+            physical_release_verified=False,
+            settlement_authorized=False,
+        )
+
+    def close(self):
+        """Drain same workers then close metadata only; never stop native/daemon."""
+        check(self.pid == os.getpid())
+        with self.lock:
+            check(self.closed is self.closed_pin)
+            if self.closed:
+                return
+            self._resources_current()
+            for service in (self.gpu, self.sandbox):
+                if service is not None:
+                    service.close()
+            for rpc in (self.start_rpc, self.create_rpc, self.sandbox_rpc):
+                if rpc is not None:
+                    rpc.close()
+            if self.network is not None:
+                self.network.close()
+            if self.source is not None:
+                self.source.close()
+            self.closed = self.closed_pin = True

@@ -83,14 +83,13 @@ def start_response(raw):
     decode(raw, "StartContainerResponse")
 
 
-def create_request(raw, *, sandbox_raw, sandbox_id, pod_uid, namespace, runtime_handler, uid, gid):
+def _create_config(value, *, sandbox_raw, pod_uid, namespace, runtime_handler, uid, gid):
     """Full installer-approved request AND the original approved sandbox config.
 
     This is routing/privilege validation, not approval of an image, program,
     mounts, GPU allocation or final OCI. Those existing checks remain required.
     Host observer approval does not grant privileges to the user container.
     """
-    sha(sandbox_id)
     original = decode(sandbox_raw, "RunPodSandboxRequest")
     sandbox_request(
         sandbox_raw,
@@ -99,8 +98,6 @@ def create_request(raw, *, sandbox_raw, sandbox_id, pod_uid, namespace, runtime_
         namespace=namespace,
         runtime_handler=runtime_handler,
     )
-    value = decode(raw, "CreateContainerRequest")
-    require(value.pod_sandbox_id == sandbox_id)
     require(value.HasField("sandbox_config") and value.sandbox_config == original.config)
     require(value.HasField("config") and value.config.HasField("metadata"))
     config = value.config
@@ -119,6 +116,52 @@ def create_request(raw, *, sandbox_raw, sandbox_id, pod_uid, namespace, runtime_
     require(not options.target_id)
     require(not config.stdin and not config.stdin_once and not config.tty)
     return value
+
+
+def create_request(raw, *, sandbox_raw, sandbox_id, pod_uid, namespace, runtime_handler, uid, gid):
+    sha(sandbox_id)
+    value = decode(raw, "CreateContainerRequest")
+    require(value.pod_sandbox_id == sandbox_id)
+    return _create_config(
+        value,
+        sandbox_raw=sandbox_raw,
+        pod_uid=pod_uid,
+        namespace=namespace,
+        runtime_handler=runtime_handler,
+        uid=uid,
+        gid=gid,
+    )
+
+
+def create_template(raw, *, sandbox_raw, pod_uid, namespace, runtime_handler, uid, gid):
+    """Approved complete request except the not-yet-produced original sandbox CID.
+
+    Empty routing field is not a placeholder execution target or a grant.
+    This pure validator is not a request compiler or image/program approval.
+    """
+    value = decode(raw, "CreateContainerRequest")
+    require(not value.pod_sandbox_id)
+    return _create_config(
+        value,
+        sandbox_raw=sandbox_raw,
+        pod_uid=pod_uid,
+        namespace=namespace,
+        runtime_handler=runtime_handler,
+        uid=uid,
+        gid=gid,
+    )
+
+
+def bind_create_template(raw, *, sandbox_id, **policy):
+    """Change ONLY the routing field from the same original sandbox RPC result."""
+    sha(sandbox_id)
+    value = create_template(raw, **policy)
+    value.pod_sandbox_id = sandbox_id
+    bound = value.SerializeToString(deterministic=True)
+    create_request(bound, sandbox_id=sandbox_id, **policy)
+    value.ClearField("pod_sandbox_id")
+    require(value.SerializeToString(deterministic=True) == raw)
+    return bound
 
 
 def create_response(raw):

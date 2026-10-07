@@ -27,6 +27,7 @@ from gpu_platform_agent.runtime_gpu_kernel_install import OriginalGPUKernelInsta
 from gpu_platform_agent.scoped_runc import DirectoryPin, opened, path_parts
 
 STARTUP_PROFILE = "gpu-platform-original-gpu-host-startup/v2"
+EXECUTION_STARTUP_PROFILE = "gpu-platform-original-gpu-host-startup/v3"
 
 
 def _link_pin_inputs(directory, pin, *, current):
@@ -45,7 +46,7 @@ def _link_pin_inputs(directory, pin, *, current):
 
 
 def _startup_inputs(value):
-    """Closed detached v1/v2 installation file, not an execution request.
+    """Closed detached installation file; explicit v3 wires original execution.
 
     v1 keeps its wire and metadata-only default. v2 explicitly carries the
     ORIGINAL provisioned private directory pin; it never discovers/recaptures
@@ -58,8 +59,14 @@ def _startup_inputs(value):
     # Detach before any journal/manager/filesystem I/O. A caller mutation cannot
     # silently substitute a new declaration after the first validation.
     value = json.loads(canonical(value))
+    v3 = type(value) is dict and value.get("profile") == EXECUTION_STARTUP_PROFILE
     v2 = type(value) is dict and value.get("profile") == STARTUP_PROFILE
-    shape(value, "journal manager daemon" + (" profile link_pin" if v2 else ""))
+    shape(
+        value,
+        "journal manager daemon"
+        + (" profile link_pin" if v2 or v3 else "")
+        + (" execution" if v3 else ""),
+    )
     shape(
         value["journal"],
         "directory registered items attempt_id pilot_target admission_receipt_sha256 admission_expected_subject",
@@ -67,7 +74,19 @@ def _startup_inputs(value):
     shape(value["manager"], "manager_sha256 library library_sha256")
     request(value["daemon"])
     options = {}
-    if v2:
+    if v3:
+        from gpu_platform_agent.runtime_gpu_host_execution import inputs as execution_inputs
+
+        value["execution"] = execution_inputs(value["execution"])
+        check(value["daemon"]["execution_profile"] == "rootful-cni-v1")
+        check(
+            value["execution"]["rpc"]["path"]
+            == value["daemon"]["prefix"] + "/state/containerd.sock"
+        )
+        check(
+            value["execution"]["network"]["directory"] == value["daemon"]["prefix"] + "/state/netns"
+        )
+    if v2 or v3:
         shape(value["link_pin"], "directory directory_pin")
         shape(value["link_pin"]["directory_pin"], "device inode owner mode")
         options = _link_pin_inputs(
@@ -91,6 +110,7 @@ class OriginalGPUHostRuntime:
         )
         self.host, self.pid, self.lock = host, os.getpid(), threading.RLock()
         self.creator = self.process = self.owner = self.boundary = None
+        self.execution = self.execution_pin = None
         self.admission = None
         self.request = None
         self.attempted = self.closed = False
@@ -123,6 +143,17 @@ class OriginalGPUHostRuntime:
             check(self.process_pin == (self.creator, self.process, canonical(self.request)))
         if self.owner_pin is not None:
             check(self.owner is self.owner_pin)
+        check(self.execution is self.execution_pin)
+
+    def bind_execution(self, execution):
+        """Retain same trusted frame before its source/image/connection IO."""
+        from gpu_platform_agent.runtime_gpu_host_execution import OriginalGPUHostExecution
+
+        with self._guard():
+            self._local()
+            check(type(execution) is OriginalGPUHostExecution and execution.runtime is self)
+            check(self.execution is self.execution_pin is None)
+            self.execution = self.execution_pin = execution
 
     def _state(self):
         self._local()
@@ -547,10 +578,11 @@ def _configured(value, *, readonly):
 
 
 def main(argv=None):
-    """python -m ... --inspect/--serve PRIVATE_FILE; no config imports or discovery.
+    """Explicit metadata or execution command; no config imports or discovery.
 
-    --serve supervises original daemon metadata only. An installation provider
-    must use the same session's configure_gpu for actual member/root/issuer wiring.
+    v1/v2 supervise original daemon metadata only. Explicit v3 supplies the
+    existing services/source/native inputs and original RPCs; routing responses
+    are NOT GPU execution/Ready/physical return/settlement authority.
     """
     import signal
     import sys
@@ -560,30 +592,60 @@ def main(argv=None):
     argv = sys.argv[1:] if argv is None else argv
     if argv == ["--help"]:
         print(
-            "gpu_platform_agent.runtime_gpu_host_runtime: --inspect PRIVATE_FILE | --serve PRIVATE_FILE; original S1/SELF/PID1; metadata supervision is not GPU authority"
+            "gpu_platform_agent.runtime_gpu_host_runtime: --inspect PRIVATE_FILE | --serve PRIVATE_FILE | --inspect-execution PRIVATE_FILE | --serve-execution PRIVATE_FILE; original S1/SELF/PID1; v1/v2 metadata supervision is not GPU authority; explicit v3 original services/RPC; routing is not GPU authority"
         )
         return 0
-    journal = manager = host = runtime = None
+    journal = manager = host = runtime = execution = None
     previous = {}
     try:
-        check(type(argv) is list and len(argv) == 2 and argv[0] in {"--inspect", "--serve"})
-        value, options = _startup_inputs(_private_json(argv[1], 131072, "original host startup"))
-        journal, manager, host, inputs = _configured(value, readonly=argv[0] == "--inspect")
-        if argv[0] == "--inspect":
+        check(
+            type(argv) is list
+            and len(argv) == 2
+            and argv[0] in {"--inspect", "--serve", "--inspect-execution", "--serve-execution"}
+        )
+        execution_mode = argv[0].endswith("-execution")
+        value, options = _startup_inputs(
+            _private_json(argv[1], 1048576 if execution_mode else 131072, "original host startup")
+        )
+        check((value.get("profile") == EXECUTION_STARTUP_PROFILE) is execution_mode)
+        readonly = argv[0] in {"--inspect", "--inspect-execution"}
+        journal, manager, host, inputs = _configured(value, readonly=readonly)
+        if readonly:
             print(json.dumps(journal.host_status()))
             return 0
         stop = threading.Event()
         for sig in (signal.SIGINT, signal.SIGTERM):
             previous[sig] = signal.signal(sig, lambda *_: stop.set())
         runtime = OriginalGPUHostRuntime(host, **options)
+        if value.get("profile") == EXECUTION_STARTUP_PROFILE:
+            from gpu_platform_agent.runtime_gpu_host_execution import OriginalGPUHostExecution
+
+            execution = OriginalGPUHostExecution(runtime, value["execution"])
         runtime.start(**inputs)
-        print(json.dumps(runtime.status()), flush=True)
+        if execution is not None:
+            execution.start()
+        print(
+            json.dumps(
+                runtime.status() | ({} if execution is None else {"execution": execution.status()})
+            ),
+            flush=True,
+        )
         while not stop.wait(0.2):
             runtime.current()
+            if execution is not None:
+                execution.current()
+        if execution is not None:
+            execution.close()
         runtime.stop()
         runtime.close()
         return 0
     except Exception:
+        if runtime is not None and runtime.execution is not None:
+            execution = runtime.execution  # Even a rejected constructor retains partial originals.
+            try:
+                execution.close()
+            except Exception:
+                pass  # Metadata drain failure is not cancellation or physical return.
         # Explicit owned setup abort, never a replacement child or GPU cleanup.
         if (
             runtime is not None
@@ -600,6 +662,11 @@ def main(argv=None):
     finally:
         for sig, old in previous.items():
             signal.signal(sig, old)
+        if execution is not None and not execution.closed:
+            try:
+                execution.close()
+            except Exception:
+                pass
         if host is not None:
             host.close()
         if manager is not None:

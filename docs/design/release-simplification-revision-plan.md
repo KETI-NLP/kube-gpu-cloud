@@ -1,6 +1,19 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
-## v0.426 기존 source를 새로 만들지 않고 운영 설정에 연결
+## v0.427 원래 실행 연결을 명시적 운영 CLI에 통합
+
+[설계](runtime-gpu-host-execution-v0427.md)/[검증](../evidence/runtime-gpu-host-execution-v0427-2026-10-08.json).
+
+수작업 객체 조립을 줄이기 위해 닫힌 execution/startup과 명시 실행 CLI에서 기존 source/service/native/RPC를 연결했다.
+기존 metadata CLI는 유지하며 same owner/lease/FD·원문/시도·worker 재시작·Owned cleanup을 보존한다.
+source ingest와 현재 운영자 자격을 분리하고 기존 중앙/native/CRI/mount 검사·회계/감사를 재사용한다. 새로운 권위/회계기는 없다.
+관련 source/새 offline7제품31의존성 prefix 각각776/776·신규110 양쪽 통과·전체11,416은 수집만이다.
+초기771 중770/help1 실패·타입/fixture/편집 진단은 합산하지 않으며 원래 프로세스 종료 뒤 교정본을 다시 검증했다.
+실제 scope/subject/node UID·boot/API350는 RO 재확인했고 mutation/host exec/GPU/제품 API/managed DB/rollout0이다.
+다음 실제 same pilot 입력/source/S1/custody와 명시 실행 CLI를 연결·수용 → actual GPU/독립 fence/반환/정산·멀티노드 → same P2→P3/RC다.
+첫 배포판은 미완료다. 같은 승인 조합은 재질문하지 않고 TEST Known·새 tenant/project로 조건을 대체하지 않는다.
+
+## v0.426 이력 — 기존 source를 새로 만들지 않고 운영 설정에 연결
 
 [설계](runtime-allocation-source-v0426.md)/[검증](../evidence/runtime-allocation-source-v0426-2026-10-08.json).
 

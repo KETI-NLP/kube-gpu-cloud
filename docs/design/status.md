@@ -1,4 +1,34 @@
-# v0.426 현재 — 운영 설정에서 원래 allocation source를 재사용
+# v0.427 현재 — 원래 GPU host 실행을 명시적 CLI로 연결
+
+[설계](runtime-gpu-host-execution-v0427.md)/[검증](../evidence/runtime-gpu-host-execution-v0427-2026-10-08.json).
+
+기준 `df76d39665f8587c43c69faf0e6fb69e6ebbaecc`/개발 v0.427/schema062.
+닫힌 execution v1/startup v3와 명시 --serve-execution/--inspect-execution을 추가했다. 기존 v1/v2 명령·128KiB 동작은 유지한다.
+원래 source와 별도 현재 운영자 permission transport·Kubernetes·image·same owner/lease·sandbox/CNI/GPU service/native inputs를 재사용한다.
+원래 Sandbox→Create→Start RPC에서 승인된 Create 원문의 sandbox routing CID만 late 공급하며 기존 CRI·mount·중앙/native 검사를 유지한다.
+단일 시도·부분 객체/원문을 보존하고 worker 현재성·동일 metadata drain/restart를 검사한다. RPC replay·새 권위/회계·Owned stop 우회는 없다.
+
+고정 source1,305·관련22파일 source **776 수집/실행/통과**·698.158초와 새 offline7제품31의존성 prefix
+동일 **776 수집/실행/통과**·697.590초·신규110 양쪽 통과다. 양쪽 raw 사례 ID가 같고 원래4 Popen씩 모두 terminal/JUnit·실패/오류/skip0이다.
+630payload·제품 module387 새 prefix·Ruff/format1,141/mypy554·보호63/11/45/native62/history·직전 private152 참조 항목 대조가 통과했다.
+TEST dependency-site/peer repo import는 남으며 all-child wheel-only 사용자 여정은 아니다. 별도 -I import는 bridge 없이 통과했다.
+전체451파일 **11,416은 수집만**·전체 회귀 실행/통과0·공식 offline API/CLI/worker 사용자 여정 재실행0이다.
+초기771 중770·help 호환성1 실패와 타입/fixture/편집 진단을 보존하며 최종 수에 합산하지 않는다.
+초기 원래4 Popen 모두 종료 뒤 help 문구·타입을 교정하고 worker 실패5 사례를 보강해 최종 소스/설치본을 다시 검증했다.
+
+이번 actual pilot scope/subject·같은 두 node UID/boot/Ready/helper·API350·system namespace/LWS metadata를 RO 재확인했다.
+cluster/host mutation·host exec·GPU/native·제품 API/managed DB 접촉·rollout0·보존35DB 접촉0이다.
+마지막 capsule416/v418 Unknown은 이번 fresh 실행 수용이 아니다. 기존 Unknown/Credit은 변경하지 않았다.
+새 coordinator/CLI 양성은 TEST 포트다. source/head·서명/custody·routing 응답은 allocation/fence/물리 반환/정산 권위가 아니다.
+
+다음 **P1-O3 실제 운영 입력·기동 수용**: 같은 승인 pilot에서 host/runtime/image/config·별도 운영자 자격과
+원래 live source/S1/first custody를 새 명시 CLI 선언과 대조·연결한다. source profile/현재성·부분 실패·동일 시도 복구를 실제 검증한다.
+live7→legacy8 Known 채우기·새 source/key/journal로 과거 Unknown 증명·새 tenant/project/SQL 우회는 없다.
+이어 actual GPU/whole-owner 소실/독립 fence/전체 반환/기존 중앙 적격 비영 정산/지원 멀티노드 → same P2→P3/RC·최종 전체 회귀다.
+첫 배포판은 미완료이며 동일 승인 host 조합은 재질문하지 않는다. CNI NET_ADMIN/NET_RAW는 별도 기존 승인과 대조한다.
+v419 최초 pre-builder 거절 원인은 여전히 미확정이다.
+
+# v0.426 이력 — 운영 설정에서 원래 allocation source를 재사용
 
 [설계](runtime-allocation-source-v0426.md)/[검증](../evidence/runtime-allocation-source-v0426-2026-10-08.json).
 

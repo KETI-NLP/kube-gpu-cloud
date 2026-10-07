@@ -1,6 +1,26 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
-## v0.426 우선 진행
+## v0.427 우선 진행
+
+[설계](../../design/runtime-gpu-host-execution-v0427.md)/[검증](../../evidence/runtime-gpu-host-execution-v0427-2026-10-08.json).
+
+닫힌 execution/startup/명시 CLI에서 원래 source·별도 운영자 permission transport·same owner/lease/service/native와 세 원래 RPC를 연결했다.
+Create 원문의 sandbox CID만 late 공급하며 중앙/native/CRI/mount·단일 시도·부분 보존·동일 worker restart·Owned cleanup을 유지한다.
+관련22파일 source/새7제품31의존성 prefix 각각776/776·신규110 양쪽 통과·전체11,416은 수집만이다.
+630payload/module387·정적/보호/history 통과·초기771 중770/help1 실패·타입/fixture/편집 진단은 별도 보존했다.
+actual scope/subject/node UID·boot/API350는 RO 확인했고 mutation/host exec/GPU/제품 API/managed DB/rollout0이다.
+
+1. **P1-O3 실제 운영 입력·기동 수용:** 같은 승인 pilot의 host/runtime/image/config, 별도 현재 운영자 token과
+   원래 live source/S1/first custody를 명시 --serve-execution 설정에 대조·연결한다.
+   source profile/원문·head 현재성, 실제 authority와 active original RPC, 부분 기동/응답 유실/같은 worker 재시작/drain을 검증한다.
+   live7→legacy8 fixture Known 채우기·새 source/key/journal로 과거 Unknown 증명·tenant/project/SQL 우회는 하지 않는다.
+   동일 host 조합은 재승인하지 않으며 CNI NET_ADMIN/NET_RAW를 별도 기존 승인과 대조하고 actual 효과 직전 scope/영향을 확인한다.
+2. **actual P1 GPU:** 독립 allocation/fence·whole-owner 소실·전체 반환·기존 중앙 적격 비영 정산·지원 멀티노드 결과/진척/ETA/중지/drain.
+3. **same actual P2→P3:** 공식 offline API/CLI/worker 사용자 여정·분리 DB → 배포/장애/복구/RPO/RTO·고정 RC·최종 전체 회귀.
+
+첫 배포판은 미완료다. 마지막 image350/capsule416·v418 Unknown을 개발427/fresh 실행 수용과 구분한다.
+
+## v0.426 이력
 
 [설계](../../design/runtime-allocation-source-v0426.md)/[검증](../../evidence/runtime-allocation-source-v0426-2026-10-08.json).
 

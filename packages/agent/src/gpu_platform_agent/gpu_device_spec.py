@@ -219,6 +219,57 @@ def capture_mapping(scope, binary, binary_sha256):
         raise GPUSpecError() from None
 
 
+def approved_mounts(mounts, mapping, devices):
+    """Existing pure privilege allowlist; no mount/target/native approval."""
+    check(type(mapping) is GPUMap)
+    mapping.policy(devices)
+    check(type(mounts) is list and len(mounts) <= 256 and len(canonical(mounts)) <= 65536)
+    destinations = set()
+    for m in mounts:
+        check(type(m) is dict and set(m) == {"destination", "type", "source", "options"})
+        path_parts(m["destination"])
+        check(m["destination"] not in destinations)
+        destinations.add(m["destination"])
+        check(
+            m["type"] in {"bind", "proc", "tmpfs", "devpts", "sysfs", "mqueue", "cgroup", "cgroup2"}
+        )
+        options = m["options"]
+        check(type(options) is list and all(type(o) is str and "\x00" not in o for o in options))
+        check(not set(options) & {"shared", "rshared", "slave", "rslave", "suid", "dev"})
+        check("nosuid" in options)
+        if m["type"] in {"sysfs", "cgroup", "cgroup2"} or m["destination"].startswith("/sys"):
+            check("ro" in options and "rw" not in options and "nodev" in options)
+        if m["type"] == "bind":
+            path_parts(m["source"])
+            check(m["source"] != "/" and not m["source"].startswith(("/proc", "/sys/fs/cgroup")))
+            # A trusted mount allowlist is still not permission to expose
+            # host control sockets or another Pod's credentials.
+            check(
+                m["source"] not in {"/var/run", "/var/lib/rancher", "/var/lib/containerd", "/run"}
+                and not m["source"].startswith(
+                    ("/var/run/", "/var/lib/rancher/", "/var/lib/containerd/")
+                )
+            )
+            check(
+                not m["source"].startswith("/run/")
+                or m["source"].startswith("/run/nvidia/driver/")
+                and "ro" in options
+                and "rw" not in options
+            )
+            if m["source"].startswith("/dev/") or m["source"] == "/dev":
+                paths = {"/dev/" + n for n in BASE.keys() | SHARED} | {
+                    "/dev/nvidia" + str(dict(mapping.gpus)[g]) for g in devices
+                }
+                check(m["source"] in paths)
+            check("bind" in options or "rbind" in options)
+        else:
+            check(
+                m["source"] == m["type"]
+                or m["type"] in {"cgroup", "cgroup2"}
+                and m["source"] == "cgroup"
+            )
+
+
 @dataclass(frozen=True)
 class GPUSpec:
     target_sha256: str
@@ -252,56 +303,7 @@ class GPUSpec:
             and len(mounts) <= 256
             and canonical(mounts).decode() == self.mounts_json
         )
-        destinations = set()
-        for m in mounts:
-            check(type(m) is dict and set(m) == {"destination", "type", "source", "options"})
-            path_parts(m["destination"])
-            check(m["destination"] not in destinations)
-            destinations.add(m["destination"])
-            check(
-                m["type"]
-                in {"bind", "proc", "tmpfs", "devpts", "sysfs", "mqueue", "cgroup", "cgroup2"}
-            )
-            options = m["options"]
-            check(
-                type(options) is list and all(type(o) is str and "\x00" not in o for o in options)
-            )
-            check(not set(options) & {"shared", "rshared", "slave", "rslave", "suid", "dev"})
-            check("nosuid" in options)
-            if m["type"] in {"sysfs", "cgroup", "cgroup2"} or m["destination"].startswith("/sys"):
-                check("ro" in options and "rw" not in options and "nodev" in options)
-            if m["type"] == "bind":
-                path_parts(m["source"])
-                check(
-                    m["source"] != "/" and not m["source"].startswith(("/proc", "/sys/fs/cgroup"))
-                )
-                # A trusted mount allowlist is still not permission to expose
-                # host control sockets or another Pod's credentials.
-                check(
-                    m["source"]
-                    not in {"/var/run", "/var/lib/rancher", "/var/lib/containerd", "/run"}
-                    and not m["source"].startswith(
-                        ("/var/run/", "/var/lib/rancher/", "/var/lib/containerd/")
-                    )
-                )
-                check(
-                    not m["source"].startswith("/run/")
-                    or m["source"].startswith("/run/nvidia/driver/")
-                    and "ro" in options
-                    and "rw" not in options
-                )
-                if m["source"].startswith("/dev/") or m["source"] == "/dev":
-                    paths = {"/dev/" + n for n in BASE.keys() | SHARED} | {
-                        "/dev/nvidia" + str(dict(self.mapping.gpus)[g]) for g in self.devices
-                    }
-                    check(m["source"] in paths)
-                check("bind" in options or "rbind" in options)
-            else:
-                check(
-                    m["source"] == m["type"]
-                    or m["type"] in {"cgroup", "cgroup2"}
-                    and m["source"] == "cgroup"
-                )
+        approved_mounts(mounts, self.mapping, self.devices)
         if self.network_namespace is not None:
             path_parts(self.network_namespace)
 

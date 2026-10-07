@@ -1,6 +1,19 @@
 # GPT-5.6-Sol High 개발 인계서
 
-**현재 개발 v0.426 / 마지막 actual image v0.350·node capsule v0.416 / DB schema062:**
+**현재 개발 v0.427 / 마지막 actual image v0.350·node capsule v0.416 / DB schema062:**
+
+[설계](../../design/runtime-gpu-host-execution-v0427.md)/[검증](../../evidence/runtime-gpu-host-execution-v0427-2026-10-08.json).
+
+닫힌 execution/startup과 명시 실행 CLI에서 원래 source·별도 운영자 transport·same lease/service/native·원래 세 RPC를 연결한다.
+기존 metadata CLI/128KiB는 유지하며 단일 시도·원래 부분 객체·동일 worker restart·중앙/native/mount/CRI·Owned cleanup을 보존한다.
+관련22파일 source/새7제품31의존성 prefix 각각776/776·신규110 양쪽 통과·전체11,416은 수집만이다.
+630payload/module387·Ruff/format1,141/mypy554·보호/history·직전 private152 대조 통과·초기771 중770/help1 실패와 진단 보존이다.
+actual scope/subject/node UID·boot/API350를 RO 재확인했고 mutation/host exec/GPU/제품 API/managed DB/rollout0이다.
+다음 같은 pilot에서 실제 original source/S1/custody·운영 입력을 명시 CLI로 수용 → actual GPU/독립 fence/반환/정산·멀티노드 → same P2→P3/RC다.
+첫 배포판은 미완료며 같은 host 승인은 다시 묻지 않는다. TEST coordinator를 actual 실행으로 표시하지 않는다.
+마지막 capsule416·v418 Unknown은 fresh 실행 수용이 아니고 기존 Unknown/Credit은 변경하지 않았다. v419 원인은 여전히 미확정이다.
+
+**v0.426 이력 / 마지막 actual image v0.350·node capsule v0.416 / DB schema062:**
 
 [설계](../../design/runtime-allocation-source-v0426.md)/[검증](../../evidence/runtime-allocation-source-v0426-2026-10-08.json).
 
