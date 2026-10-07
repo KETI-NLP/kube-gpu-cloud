@@ -1,5 +1,16 @@
 # 03 — 코드·시험 수정 위치 지도
 
+## v0.397 최초 검증 완료 신호 지도
+
+[설계](../../design/runtime-accept-readiness-v0397.md)/[검증](../../evidence/runtime-accept-readiness-v0397-2026-10-07.json).
+
+`runtime_cri_owner._ListenerOwner.run`의 기존 `accept_ready`는 최초 검증 뒤 설정하고 종료 시 지운다.
+`runtime_cri_control._start`, `runtime_daemon_supply.prepare`, `runtime_daemon_enrollment.install`,
+`runtime_sandbox_launch.serve`, `runtime_sandbox_service.start`가 이 신호를 기다린다.
+각 기존 시험 파일에 검증 보류/실패/조기 반환/재생/같은 자원 재시작 8건을 추가했다.
+5초 제한·후속 현재 권한·CAS·회계 경로는 그대로다. 새 positive provider가 아니다.
+다음 P1-O3 설치본 CPU source publication 거절 진단·보정 → 운영 native-current/driver-FD와 전체 original owner/Owned 복구 → actual P1 → 동일 P2 → P3/RC다.
+
 ## v0.396 원래 host 운영 member 공급 지도
 
 [설계](../../design/runtime-gpu-host-member-v0396.md)/[검증](../../evidence/runtime-gpu-host-member-v0396-2026-10-07.json).

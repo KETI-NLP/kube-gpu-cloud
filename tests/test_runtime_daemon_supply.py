@@ -469,6 +469,78 @@ def test_current_cannot_observe_half_prepared_owner_before_service_activation(pl
             first_f.unclaimed(genesis)
 
 
+def test_source_publication_waits_for_original_initial_accept_validation(planned, monkeypatch):
+    with supply_setup(planned) as (member, owner, _, records, _, _, _):
+        owner.publish(root=str(records))
+        entered, continue_, premature = threading.Event(), threading.Event(), threading.Event()
+        accept, current = module.OriginalLaunchOwner._accept_current, member.current
+
+        def paused(self):
+            if self is member.owner and not entered.is_set():
+                entered.set()
+                assert continue_.wait(10)  # TEST pause, not native permission or timeout.
+            return accept(self)
+
+        def observe():
+            if (
+                entered.is_set()
+                and member.thread is not None
+                and not member.owner.accept_ready.is_set()
+            ):
+                premature.set()
+            return current()
+
+        monkeypatch.setattr(module.OriginalLaunchOwner, "_accept_current", paused)
+        monkeypatch.setattr(member, "current", observe)
+        with serving(owner), ThreadPoolExecutor(max_workers=1) as pool:
+            assert command(planned[0], "supply-begin", root=str(records), namespace="k8s.io") == {
+                "rejected": False
+            }
+            publication = pool.submit(command, planned[0], "supply-publish")
+            try:
+                assert entered.wait(5)
+                assert member.owner.running.locked() and not member.owner.accept_ready.is_set()
+                assert not premature.wait(0.5) and not publication.done()
+            finally:
+                continue_.set()
+                # Drain the SAME original metadata even after a TEST assertion.
+                assert publication.result(timeout=15) == {"rejected": False}
+                assert command(planned[0], "supply-finish") == {"rejected": False}
+            assert member.owner.accept_ready.is_set() and not premature.is_set()
+            assert not member.control.used and member.control.first is None
+            first_f.unclaimed(planned[0])
+
+
+@pytest.mark.parametrize("failure", ["validation", "worker-return"])
+def test_source_initial_worker_failure_consumes_attempt_and_retains_originals(
+    planned, monkeypatch, failure
+):
+    with supply_setup(planned) as (member, owner, _, records, _, _, _):
+        owner.publish(root=str(records))
+        if failure == "validation":
+            accept = module.OriginalLaunchOwner._accept_current
+
+            def rejected(self):
+                if self is member.owner:
+                    raise ValueError("TEST original initial validation failed")
+                return accept(self)
+
+            monkeypatch.setattr(module.OriginalLaunchOwner, "_accept_current", rejected)
+        else:
+            monkeypatch.setattr(member, "_serve", lambda: None)
+        with serving(owner, finish=lambda: command(planned[0], "supply-finish")):
+            assert command(planned[0], "supply-begin", root=str(records), namespace="k8s.io") == {
+                "rejected": False
+            }
+            assert command(planned[0], "supply-publish") == {"rejected": True}
+            retained = member.owner, member.control, member.original
+            assert member.attempted and not member.owner.accept_ready.is_set()
+            assert command(planned[0], "supply-publish") == {"rejected": True}
+            assert (member.owner, member.control, member.original) == retained
+            assert not member.control.used and member.control.first is None
+            first_f.unclaimed(planned[0])
+
+
 def test_source_publication_takes_metadata_before_original_creator_lease(planned, monkeypatch):
     with supply_setup(planned) as (member, owner, _, records, _, _, _):
         started, entered = threading.Event(), threading.Event()

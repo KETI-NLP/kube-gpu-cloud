@@ -1,6 +1,33 @@
 # 05 — 개발·시험·빌드·증거 기록 실행 안내
 
-## v0.396 원래 host 운영 member 공급 검증
+## v0.397 최초 검증 완료 대기 검증
+
+[설계](../../design/runtime-accept-readiness-v0397.md)/[검증](../../evidence/runtime-accept-readiness-v0397-2026-10-07.json).
+
+고정 source1,248·manifest SHA256 `968fca837e7e90a3fb5a06a6f15e17ed105ea9af45633d5f583836d16ca550cc`.
+최종 source18파일472 수집/실행/통과·실패/오류/skip0·728.235초다.
+새 wheel-only7파일186 수집/실행·185통과/1실패·오류/skip0·244.161초다.
+새 시작 시험8건은 양쪽 모두 통과했다. 제품 module347은 새 prefix에서만 로드됐다.
+설치본 CPU service readonly parent[457] line367 source publication 거절 원문을 보존한다.
+원래 네 Popen 모두 terminal이며 단일 진단 통과로 실패한 묶음을 대체하지 않는다.
+전체417파일10,450은 수집만·전체 회귀 실행/통과0이다. 각 수준/예비/반복 수를 합산하지 않는다.
+
+원래 SAN UID1000/PID1 systemd 환경의 `/tmp/gp374.rfGGli80/devsafe/bin/python`으로 실행했다.
+TEST Go 의존성 `/tmp/gp313.SOURCE/go-mod`, TEST 컴파일 cache와 GOMAXPROCS=2를 사용했다.
+pytest shard는 파일별 원래 순서를 유지하고 서로 겹치지 않는다. source/wheel/offline cohort는 겹쳐 실행하지 않았다.
+`/tmp/gp397.2u41Y1fp/accept.py`의 freeze/static/protected/offline/source 및
+`wheel_accept.py wheel`·`shard.py`/`wheel_shard.py`를 검증 JSON의 SHA와 계획/JUnit/로그로 대조한다.
+단일 단계 진단의 첫 TEST Go 환경 누락은 setup 오류1이고, 환경을 맞춘 새 fixture 진단1건은 통과했다.
+제품 제한·검사·효과를 변경하지 않았고 TEST 관측 wrapper의 overhead를 명시했다.
+동일 private 출력/fixture를 재사용하거나 기존 원문을 덮어쓰지 않는다. 재현 시 새 /tmp root를 사용한다.
+관측 제한은 이미 수락한 효과의 취소·재실행·Unknown 해제 권한이 아니다. 원래 handle을 끝까지 drain한다.
+
+fresh offline7제품/31의존성/27entrypoint/609payload·새 /tmp PG 공식 API/CLI/worker 재시작6/dump restore,
+Ruff/format1,079/비증분 mypy533·보호63/11/45/native62/history 통과다.
+이는 로컬/합성 runtime 검증이며 이번 actual 요청/exec/GPU/managed DB/Unknown 변경0이다.
+다음 설치본 publication 거절의 단계 검증·보정 → 운영 provider/전체 owner 복구 → actual P1/P2/P3·고정 RC 전체 회귀다.
+
+## v0.396 원래 host 운영 member 공급 검증 이력
 
 [설계](../../design/runtime-gpu-host-member-v0396.md)/[검증](../../evidence/runtime-gpu-host-member-v0396-2026-10-07.json).
 

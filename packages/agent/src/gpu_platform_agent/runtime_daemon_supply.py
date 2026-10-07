@@ -346,7 +346,9 @@ class OriginalDaemonMember:
             self.thread = threading.Thread(target=self._serve)
             self.thread.start()
             until = time.monotonic() + 5
-            while not self.owner.running.locked():
+            # The running lock precedes initial validation. This is transport
+            # startup only, never native/current/allocation authority.
+            while not self.owner.accept_ready.is_set():
                 check(self.thread.is_alive() and not self.errors and time.monotonic() < until)
                 self.stop.wait(0.001)
             self.current()

@@ -1,5 +1,17 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
+## v0.397 시작과 검증 완료를 기존 신호로 구분
+
+[설계](runtime-accept-readiness-v0397.md)/[검증](../evidence/runtime-accept-readiness-v0397-2026-10-07.json).
+
+running lock 뒤 최초 검증이 끝나기 전에 member 준비 검사를 하는 경합을 재현하고,
+다섯 시작 경로를 이미 있는 accept_ready 신호에 연결했다. 새 단계/권위/DB/회계기 없이 기존 5초 제한을 유지한다.
+관련 source 18파일472건 통과다. 과거 종료 실패의 원인은 미확정이며 원문을 보존한다.
+새 시작 경합의 증명과 과거 종료 원인 추정을 구분하고 예비/반복/설치 수를 합산하지 않는다.
+설치본186건은185통과/1실패로 전체 수용되지 않았다. 단일 진단 통과로 source publication 거절을 덮지 않는다.
+다음은 설치본 publication 거절의 단계 진단·보정 → 운영 native-current/driver-FD·전체 owner/Owned 복구 → 실제 GPU/적격 중앙 정산·멀티노드 → 동일 P2 → P3/RC다.
+동일 승인 반복·fixture의 실제 GPU 수용 승격·선택 기능 추가 없이 첫 배포판 필수 순서를 유지한다.
+
 ## v0.396 운영 member 공급의 단일 원래 경로
 
 [설계](runtime-gpu-host-member-v0396.md)/[검증](../evidence/runtime-gpu-host-member-v0396-2026-10-07.json).

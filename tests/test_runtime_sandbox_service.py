@@ -9,6 +9,7 @@ import json
 import os
 import socket
 import tempfile
+import threading
 from concurrent.futures import ThreadPoolExecutor
 from contextlib import contextmanager
 from pathlib import Path
@@ -135,6 +136,41 @@ def begin(s, obj):
         pod_name=receipt["pod_name"],
         pod_namespace=receipt["pod_namespace"],
     )
+
+
+def test_service_initial_validation_and_restart_keep_same_original_ports(setup, monkeypatch):
+    with service(setup) as (obj, root, preparation):
+        entered, continue_ = threading.Event(), threading.Event()
+        accept = type(obj.owner)._accept_current
+
+        def paused(self):
+            if self is obj.owner and not entered.is_set():
+                entered.set()
+                assert continue_.wait(10)
+            return accept(self)
+
+        monkeypatch.setattr(type(obj.owner), "_accept_current", paused)
+        with ThreadPoolExecutor(max_workers=1) as pool:
+            startup = pool.submit(obj.start)
+            try:
+                assert entered.wait(5)
+                assert obj.owner.running.locked() and not obj.owner.accept_ready.is_set()
+                threading.Event().wait(0.5)
+                assert not startup.done()
+            finally:
+                continue_.set()
+                startup.result(timeout=15)
+        record = root / "records/enrollment/k8s.io" / (obj.plan.pod_uid + ".json")
+        original = record.read_bytes(), record.stat().st_ino
+        resources = obj.owner, obj.plan, obj.assembly, dict(obj.ports)
+        obj.stop_worker()
+        assert not obj.owner.accept_ready.is_set()
+        obj.start()
+        assert obj.owner.accept_ready.is_set()
+        assert (obj.owner, obj.plan, obj.assembly, obj.ports) == resources
+        assert (record.read_bytes(), record.stat().st_ino) == original
+        assert obj.plan.member is None and not preparation.graph.attempted
+        launch.unclaimed(setup)
 
 
 def test_pre_CID_service_builds_original_ports_and_natural_source_Publication(setup):

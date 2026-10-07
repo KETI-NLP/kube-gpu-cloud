@@ -198,7 +198,7 @@ class OriginalSandboxLaunchInputs:
         member.thread = threading.Thread(target=member._serve)
         member.thread.start()
         until = time.monotonic() + 5
-        while not member.owner.running.locked():
+        while not member.owner.accept_ready.is_set():
             check(member.thread.is_alive() and not member.errors and time.monotonic() < until)
             member.stop.wait(0.001)
         member.current()

@@ -253,12 +253,14 @@ class OriginalDaemonMemberPlan:
                     self.thread = threading.Thread(target=self._serve)
                     self.thread.start()
                     until = time.monotonic() + 5
-                    while not self.source.running.locked():
+                    while not self.source.accept_ready.is_set():
                         check(
                             self.thread.is_alive() and not self.errors and time.monotonic() < until
                         )
                         self.stop.wait(0.001)
-                check(self.thread.is_alive() and not self.errors)
+                check(
+                    self.thread.is_alive() and not self.errors and self.source.accept_ready.is_set()
+                )
                 return {
                     "state": "enrolled",
                     "namespace": "k8s.io",

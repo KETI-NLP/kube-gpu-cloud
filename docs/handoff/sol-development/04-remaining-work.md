@@ -1,6 +1,28 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
-## v0.396 우선 진행
+## v0.397 우선 진행
+
+[현재 상태](../../design/status.md)/[설계](../../design/runtime-accept-readiness-v0397.md)/[검증](../../evidence/runtime-accept-readiness-v0397-2026-10-07.json).
+
+기준 `360227c8adabdb22945283741f6f6f3f42dd8ca0`/개발 v0.397/schema062.
+최초 running 잠금과 검증 완료를 구분하는 경합 보정은 기존 accept_ready로 구현했다.
+source18파일472/472·새 시작8건 통과, 설치본7파일186건은185통과/1실패·새 시작8건 통과다.
+전체417파일10,450은 수집만이다. 로컬 offline 설치/새 /tmp PG API/CLI/worker 재시작6/dump restore와 정적/보호 검사 통과다.
+이번 실제 클러스터/host/managed DB/Unknown 변경은0이며 actual GPU/P2/P3/RC 미완료다.
+
+1. **P1-O3 설치본 CPU source publication 거절의 단계 진단·보정:** readonly parent[457] line367의
+   rejected=True 원문을 보존한다. 같은 설치본 단일 진단 통과는 묶음 실패 해결이 아니다.
+   기존 소비된 시도·원래 자원·현재 권한·5초 계약을 유지하며 실패/경쟁/재시작과 설치본 회귀로 검증한다.
+   과거 v396 종료 실패 원인은 미확정이며 이번의 시작 경합이나 publication 실패와 섞지 않는다.
+2. **P1-O3 운영 provider/전체 원래 수명:** native-current/driver-FD를 기존 issuer/kernel/journal에
+   연결하고 전체 original owner/Owned parent/root/app 복구를 시험한다. 새 회계기/권위/fixture 양성 우회는 없다.
+3. **actual P1:** GPU 집행/철회/race/restart/전체 반환 → 같은 적격 중앙 비영 정산/지원 멀티노드.
+4. **P2→P3:** 동일 actual 설치의 공식 offline API/CLI/worker 여정 → 장애/복구/RPO/RTO/고정 RC와 최종 전체 회귀.
+
+이미 승인된 같은 host 조합은 재요청하지 않는다. 실제 효과 전 원래 UID/boot/held resources/영향을 대조한다.
+Unknown/Credit/slot 강제 해제·선택 기능·과거 fixture의 actual 수용 승격 없이 첫 배포판 필수 순서를 따른다.
+
+## v0.396 이력
 
 [설계](../../design/runtime-gpu-host-member-v0396.md)/[검증](../../evidence/runtime-gpu-host-member-v0396-2026-10-07.json).
 

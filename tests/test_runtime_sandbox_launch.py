@@ -517,6 +517,45 @@ def source(s, *, client=HELD_CLIENT):
                             member.control.first.node.close()
 
 
+def test_CPU_source_publication_waits_for_original_initial_accept_validation(setup, monkeypatch):
+    s = setup
+    with source(s) as (member, owner, records, _, _, _):
+        entered, continue_, premature = threading.Event(), threading.Event(), threading.Event()
+        accept, current = OriginalLaunchOwner._accept_current, member.current
+
+        def paused(self):
+            if self is member.owner and not entered.is_set():
+                entered.set()
+                assert continue_.wait(10)
+            return accept(self)
+
+        def observe():
+            if (
+                entered.is_set()
+                and member.thread is not None
+                and not member.owner.accept_ready.is_set()
+            ):
+                premature.set()
+            return current()
+
+        monkeypatch.setattr(OriginalLaunchOwner, "_accept_current", paused)
+        monkeypatch.setattr(member, "current", observe)
+        with supply_f.serving(owner), ThreadPoolExecutor(max_workers=1) as pool:
+            assert begin(s, records) == {"rejected": False}
+            publication = pool.submit(c.command, s["process"], operation="supply-publish")
+            try:
+                assert entered.wait(5)
+                assert member.owner.running.locked() and not member.owner.accept_ready.is_set()
+                assert not premature.wait(0.5) and not publication.done()
+            finally:
+                continue_.set()
+                assert publication.result(timeout=15) == {"rejected": False}
+                assert c.command(s["process"], operation="supply-finish") == {"rejected": False}
+            assert member.owner.accept_ready.is_set() and not premature.is_set()
+            assert member.control.first is None
+            unclaimed(s)
+
+
 def begin(s, records):
     receipt = json.loads(s["original"].graph.receipt)
     return c.command(

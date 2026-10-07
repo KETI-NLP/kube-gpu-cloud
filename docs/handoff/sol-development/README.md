@@ -1,6 +1,20 @@
 # GPT-5.6-Sol High 개발 인계서
 
-**현재 개발 v0.396 / actual 마지막 수용 image v0.350 / DB schema062:**
+**현재 개발 v0.397 / actual 마지막 수용 image v0.350 / DB schema062:**
+
+[현재 상태](../../design/status.md)/[설계](../../design/runtime-accept-readiness-v0397.md)/[검증](../../evidence/runtime-accept-readiness-v0397-2026-10-07.json).
+
+기준 `360227c8adabdb22945283741f6f6f3f42dd8ca0`. 최초 검증 완료 전 준비하는 경합을 재현하고
+기존 accept_ready를 다섯 시작 경로에 연결했다. 5초 제한·현재 권한·중앙 회계·원래 자원/Unknown은 유지한다.
+source 관련472/472·새 시작8/8 통과다. 설치본186건은185통과/1실패이며 새 시작8건은 통과했다.
+CPU service readonly parent[457]의 source publication 거절 원인은 미확정이다. 단일 진단 통과로 덮지 않는다.
+과거 v396 종료 실패의 원인도 미확정이고 이번 시작 경합과 구분한다. 전체10,450은 수집만이다.
+새 offline 로컬 API/CLI/worker 재시작6·dump restore·정적/보호 검사를 통과했지만 actual GPU/P2/P3/RC 수용은 아니다.
+이번 실제 요청/exec/host/managed DB/Unknown 변경0·보존35DB 접촉0이다.
+다음 P1-O3 설치본 publication 거절 단계 진단·보정 → 운영 native-current/driver-FD·전체 owner/Owned 복구 → actual P1 → 동일 P2 → P3/RC다.
+같은 승인 조합은 반복 요청하지 않는다. 첫 배포판 미완료다.
+
+**이력 개발 v0.396 / actual 마지막 수용 image v0.350 / DB schema062:**
 
 [설계](../../design/runtime-gpu-host-member-v0396.md)/[검증](../../evidence/runtime-gpu-host-member-v0396-2026-10-07.json).
 

@@ -1,5 +1,19 @@
 # 06 — 환경·보존·실제 시험·장애 복구 인계
 
+## v0.397 최초 시작 검증과 원래 자원 보존
+
+[설계](../../design/runtime-accept-readiness-v0397.md)/[검증](../../evidence/runtime-accept-readiness-v0397-2026-10-07.json).
+
+running lock은 최초 검증 완료가 아니다. 기존 accept_ready까지 같은 원래 worker로 기다리며
+5초 제한·실패 검사·소비된 시도·원래 자원을 보존한다. thread 조기 종료/검증 실패 뒤 자동 재생성하지 않는다.
+같은 CPU service의 metadata 재시작은 기존 owner/plan/ports·record bytes/inode만 재사용한다.
+이는 전체 creator/parent/root/app/GPU 복구와 다르다. 이미 수락한 효과는 원래 handle로 drain한다.
+관측 timeout이나 준비/종료 신호로 Unknown·예약/Credit/slot을 해제하지 않는다.
+이번 actual 요청/exec/host/mount/RBAC/NET/BPF/GPU/managed DB/Unknown 변경은 0이다.
+새 /tmp DB만 사용했고 보호 SQL001..062/uv.lock·원본11·동결45·native62·역사 원문을 검증했다.
+이미 승인된 동일 host 조합은 재요청하지 않는다. 실제 효과 직전 원래 UID/boot/held resources/영향을 재확인한다.
+과거 FD census와 image350/payload9b8e9c8/native pair365를 이번의 새 actual 수용으로 표시하지 않는다.
+
 ## v0.396 원래 member 공급·metadata 재시작 경계
 
 [설계](../../design/runtime-gpu-host-member-v0396.md)/[검증](../../evidence/runtime-gpu-host-member-v0396-2026-10-07.json).

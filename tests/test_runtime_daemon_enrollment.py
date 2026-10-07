@@ -4,6 +4,7 @@ import base64
 import os
 import socket
 import tempfile
+import threading
 import time
 from concurrent.futures import ThreadPoolExecutor
 from contextlib import contextmanager
@@ -243,6 +244,40 @@ def enrollment_setup(
                             and member.control.first.node is not None
                         ):
                             member.control.first.node.handler.authority.close()
+
+
+def test_enrollment_reply_waits_for_original_source_initial_validation(planned, monkeypatch):
+    with enrollment_setup(planned) as (plan, owner, records, _, calls, _, _):
+        entered, continue_, premature = threading.Event(), threading.Event(), threading.Event()
+        accept, install = OriginalDaemonOwner._accept_current, plan.install
+
+        def paused(self):
+            if self is plan.source and self.running.locked() and not entered.is_set():
+                entered.set()
+                assert continue_.wait(10)
+            return accept(self)
+
+        def observe(receipt):
+            result = install(receipt)
+            if not plan.source.accept_ready.is_set():
+                premature.set()
+            return result
+
+        monkeypatch.setattr(OriginalDaemonOwner, "_accept_current", paused)
+        monkeypatch.setattr(plan, "install", observe)
+        owner.publish()
+        with supply_f.serving(owner), ThreadPoolExecutor(max_workers=1) as pool:
+            request = pool.submit(begin, planned, records)
+            try:
+                assert entered.wait(5)
+                assert plan.source.running.locked() and not plan.source.accept_ready.is_set()
+                assert not premature.wait(0.5) and not request.done()
+            finally:
+                continue_.set()
+                assert request.result(timeout=15) == {"rejected": False}
+                assert supply_f.command(planned[0], "supply-finish") == {"rejected": False}
+            assert plan.source.accept_ready.is_set() and len(calls) == 1
+            assert plan.member.control is None and not premature.is_set()
 
 
 def begin(planned, records):

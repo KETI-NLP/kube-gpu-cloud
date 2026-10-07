@@ -249,7 +249,9 @@ class PreCreateControl:
         self.thread = threading.Thread(target=self._serve)
         self.thread.start()
         until = time.monotonic() + SECONDS
-        while not self.owner.running.locked():
+        # A running worker has not necessarily completed its first validation.
+        # Keep the original startup bound; readiness is not native permission.
+        while not self.owner.accept_ready.is_set():
             check(self.thread.is_alive() and not self.errors and time.monotonic() < until)
             self.stop.wait(0.001)
 

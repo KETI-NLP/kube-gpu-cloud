@@ -1,4 +1,32 @@
-# v0.396 현재 구현 — 원래 host의 운영 enrollment/member 공급
+# v0.397 현재 구현 — 최초 검증 완료 대기와 설치본 미해결 실패
+
+[설계](runtime-accept-readiness-v0397.md)/[검증](../evidence/runtime-accept-readiness-v0397-2026-10-07.json).
+
+2026-10-07 KST, 기준 `360227c8adabdb22945283741f6f6f3f42dd8ca0`/개발 v0.397/DB schema062.
+running lock을 최초 검증 완료로 잘못 쓰는 경합을 제어 시험으로 재현하고,
+CRI control·GPU member 공급·enrollment·CPU launch·CPU service의 다섯 경로를 기존 accept_ready에 연결했다.
+기존 5초 제한·현재 권한·CAS·불변 이력·중앙 usage/release·원장·Credit·원래 자원/Unknown을 유지한다.
+새 DB/키/상태 권위/회계기/provider/선택 기능은 없다.
+고정 source1,248·관련18파일 **472 수집/실행/통과**·실패/오류/skip0·728.235초다.
+원래 네 Popen 모두 terminal·source 전후 동일·새 시작 시험8건 통과다.
+새 wheel-only7파일 **186 수집/실행, 185통과/1실패**·오류/skip0·244.161초다.
+새 시작 시험8건은 설치본도 통과했다. 제품 module347은 새 prefix·개발 제품 bridge 없음이다.
+설치본 관련 회귀 전체는 통과하지 않았다. 기존 CPU service의 readonly parent[457] 사례 line367에서
+source publication이 rejected=True를 반환했다. 단일 단계 진단1건은 통과했지만 정확한 묶음 실패 원인은 미확정이다.
+첫 단일 진단의 TEST Go 환경 누락/setup 오류1도 보존했다. 단일 통과로 원래 설치본 실패를 덮지 않는다.
+v0.396의 prepared 이후 metadata 종료 실패와 이번 시작 경합/설치본 publication 거절은 구분한다.
+변경 전 반복4회(unique1)와 원래 문맥4모듈122건은 과거 종료 실패를 재현하지 못했다. 원인은 미확정·이전 증거 보존이다.
+전체417파일 **10,450은 수집만**이며 전체 회귀 실행/통과0이다. 예비/반복/source/wheel 수는 합산하지 않는다.
+fresh offline7제품/31의존성/27entrypoint/609payload·새 /tmp PG API/CLI/worker 재시작6/dump restore,
+Ruff/format1,079/비증분 mypy533·보호63/원본11/동결45/native62/history 통과다.
+이번 actual 요청/exec/host/mount/RBAC/NET/BPF/GPU/managed DB/Unknown 변경0·보존35DB 접촉0이다.
+과거 FD census와 마지막 actual 수용 image350/payload9b8e9c8/native pair365는 새 검증/배포가 아니다.
+다음 **P1-O3 설치본 CPU source publication 거절의 단계별 진단·보정**이다.
+이후 운영 native-current/driver-FD·전체 original owner/Owned parent/root/app 복구 → actual GPU 집행/철회/race/restart/전체 반환 →
+적격 중앙 비영 정산/지원 멀티노드 → 동일 actual P2 사용자 여정 → P3 복구/RPO/RTO/고정 RC·최종 전체 회귀다.
+첫 배포판 미완료·이미 승인된 동일 host 조합 반복 요청/Unknown timeout 해제/fixture의 실제 GPU 수용 승격은 없다.
+
+# v0.396 이력 — 원래 host의 운영 enrollment/member 공급
 
 [설계](runtime-gpu-host-member-v0396.md)/[검증](../evidence/runtime-gpu-host-member-v0396-2026-10-07.json).
 

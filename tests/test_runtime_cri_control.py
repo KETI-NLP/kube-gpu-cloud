@@ -7,6 +7,7 @@ import select
 import socket
 import subprocess
 import tempfile
+import threading
 import time
 from concurrent.futures import ThreadPoolExecutor
 from contextlib import contextmanager
@@ -207,6 +208,75 @@ def state(p, expected):
             return result
         assert result["state"] != "error" and time.monotonic() < until, result
         select.select([], [], [], 0.005)
+
+
+def test_control_prepared_ack_waits_for_original_initial_accept_validation(genesis, monkeypatch):
+    with installed(genesis) as (server, listener, path, receipt):
+        entered, continue_, premature = threading.Event(), threading.Event(), threading.Event()
+        accept, reply = control.CRIOwner._accept_current, control.PreCreateControl._reply
+
+        def paused(self):
+            if self is server.owner and not entered.is_set():
+                entered.set()
+                assert continue_.wait(10)  # TEST pause only; same product startup bound.
+            return accept(self)
+
+        def observe(channel, query, value):
+            if value == "prepared" and not server.owner.accept_ready.is_set():
+                premature.set()
+            return reply(channel, query, value)
+
+        monkeypatch.setattr(control.CRIOwner, "_accept_current", paused)
+        monkeypatch.setattr(control.PreCreateControl, "_reply", staticmethod(observe))
+        with ThreadPoolExecutor(max_workers=1) as pool:
+            command(genesis[4], operation="control", path=path)
+            channel, _ = listener.accept()
+            with channel:
+                task = pool.submit(server.handle, channel)
+                try:
+                    assert entered.wait(5)
+                    assert server.owner.running.locked() and not server.owner.accept_ready.is_set()
+                    assert not premature.wait(0.5)
+                    continue_.set()
+                    state(genesis[4], "prepared")
+                    dispatch(genesis, receipt)
+                    until = time.monotonic() + 60  # TEST observation, never effect cancellation.
+                    while server.owner.completed < 1:
+                        assert time.monotonic() < until
+                        select.select([], [], [], 0.005)
+                finally:
+                    continue_.set()
+                    command(genesis[4], operation="finish")
+                    task.result(timeout=15)
+                state(genesis[4], "finished")
+                assert not premature.is_set() and server.owner.rejected == 1
+                assert server.first.node.handler.authority.journal.state()["sequence"] == 0
+
+
+def test_control_initial_validation_failure_is_consumed_without_prepared_ack(genesis, monkeypatch):
+    with installed(genesis) as (server, listener, path, _):
+
+        def rejected(self):
+            if self is server.owner:
+                raise ValueError("TEST initial control validation failed")
+            raise AssertionError("unexpected TEST owner")
+
+        monkeypatch.setattr(control.CRIOwner, "_accept_current", rejected)
+        with ThreadPoolExecutor(max_workers=1) as pool:
+            command(genesis[4], operation="control", path=path)
+            channel, _ = listener.accept()
+            with channel:
+                task = pool.submit(server.handle, channel)
+                with pytest.raises(control.CRIControlError):
+                    task.result(timeout=15)
+                state(genesis[4], "error")
+                assert server.used and not server.owner.accept_ready.is_set()
+                assert not server.first.started and server.first.node is None
+                failure = server.failure
+                assert failure.stage == "owner-start" and not failure.finish_received
+                with pytest.raises(control.CRIControlError):
+                    server.handle(object())
+                assert server.failure is failure
 
 
 def dispatch(genesis, receipt):
