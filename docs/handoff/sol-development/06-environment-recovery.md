@@ -1,5 +1,22 @@
 # 06 — 환경·보존·실제 시험·장애 복구 인계
 
+## v0.404 최초 native의 원래 설치 입력과 복구 한계
+
+[설계](../../design/runtime-gpu-host-inputs-v0404.md)/[검증](../../evidence/runtime-gpu-host-inputs-v0404-2026-10-07.json).
+
+member 구성 전에 같은 원래 runtime/lease/controller·승인 binary/root/pin·PID1 manager policy를 선언한다.
+final spec/shim은 original accepted handoff에서만 확보한다. 기존 concrete reader의 UID0/caps/boot/namespace/inode 검사를 거친다.
+metadata callback/TEST OS port/새 cfg/creator로 native 실패를 우회하지 않는다. pinned member factory는 사후 변경하지 않는다.
+constructor 전에 attempt를 소비한다. 손실의 원래 reader/claim/OCI bytes를 보존하고 Unknown을 재실행하지 않는다.
+constructor I/O 중 바뀐 입력을 새 pin으로 기억하지 않는다. 자체 acquired candidate handle만 닫는다.
+metadata 재시작은 같은 plan/builder/member/source/입력을 재사용한다. 전체 owner 소실/shared root 복구는 아직 없다.
+현재 중앙 Owned 권한·기존 journal/회계·예약/Credit/slot과 SQL001..062/uv.lock·원본11·동결45/native62/history를 보존한다.
+이번 실제 작업은 원래 pilot UID/boot/권한 GET과 기존 RO helper의 host GPU FD census exec2다.
+표본3/6·미독0을 보존했지만 allocation/fence/물리 반환/정산 권위는 아니다. 종료/이동/whitelist는 없다.
+host/권한/BPF/GPU/DB/Unknown 변경·Secret 조회·보존35DB 접촉0이다. TEST 양성과 실제 로컬/실제 RO 증거를 구분한다.
+승인된 hostPID/AppArmor Unconfined/SYS_CHROOT·SYS_PTRACE·SYS_ADMIN/RO host root/RW platform-parent 조합은 재요청하지 않는다.
+actual 효과 직전 최신 대상/권한/영향을 대조한다. 다음 내구 전체 original 공유 graph → actual P1 → 같은 actual P2 → P3/RC다.
+
 ## v0.403 원래 private PID1 unit write/Owned 종료
 
 [설계](../../design/systemd-deadline-private-v0403.md)/[검증](../../evidence/systemd-deadline-private-v0403-2026-10-07.json).

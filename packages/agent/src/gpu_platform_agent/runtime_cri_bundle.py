@@ -59,7 +59,7 @@ def create_cri_node(target, *, origin, handoff, factory, caller_scope=None):
         check(endpoint.boot_id == target.boot_id)
         check(type(handoff) is dict and type(factory) is dict)
         handoff, factory = dict(handoff), dict(factory)
-        host_keys = {"gpu_host_runtime", "gpu_kernel_policy"}
+        host_keys = {"gpu_host_runtime", "gpu_kernel_policy", "gpu_native_inputs"}
         managed = handoff.get("gpu_managed", False)
         check(type(managed) is bool)
         if managed or factory.keys() & host_keys:
@@ -70,8 +70,14 @@ def create_cri_node(target, *, origin, handoff, factory, caller_scope=None):
             runtime = factory["gpu_host_runtime"]
             check(type(runtime) is OriginalGPUHostRuntime)
             check(type(factory["gpu_kernel_policy"]) is DeviceBoundaryPolicy)
+            from gpu_platform_agent.runtime_gpu_host_inputs import OriginalGPUHostNativeInputs
+
+            native_inputs = factory["gpu_native_inputs"]
+            check(type(native_inputs) is OriginalGPUHostNativeInputs)
+            native_inputs.check_factory(target, factory)
             runtime.current()
             check(factory["creation_lease"].owner is runtime.owner)
+        original_factory = dict(factory)
         factory = {k: v for k, v in factory.items() if k not in host_keys}
         check(
             handoff["directory"] == endpoint.bundle
@@ -95,6 +101,12 @@ def create_cri_node(target, *, origin, handoff, factory, caller_scope=None):
                 caller_scope()
             bundle = handoff_bundle(target, **handoff)
             origin.current()
+            if managed:
+                factory["current_reader"] = native_inputs.materialize(
+                    bundle, original, original_factory
+                )
+                factory.pop("os_reader", None)
+                origin.current()
             result = create_node(
                 bundle,
                 **factory,

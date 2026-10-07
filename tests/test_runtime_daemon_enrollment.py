@@ -130,9 +130,34 @@ def enrollment_setup(
                     coordinator.bind_host_admission(runtime.admission)
                     policy = DeviceBoundaryPolicy((195,), 2, 777)
                     handoff = dict(handoff, gpu_managed=True)
-                    factory["os_reader"].plan = replace(
-                        factory["os_reader"].plan, gpu_managed=True
-                    )  # TEST reader follows the originally compiled managed OCI.
+                    from gpu_platform_agent.runtime_gpu_host_inputs import (
+                        OriginalGPUHostNativeInputs,
+                    )
+                    from gpu_platform_agent.systemd_private_manager import PrivateManagerPolicy
+
+                    # Declaration only: actual native materialization still
+                    # requires independently installed UID0/controller/OS.
+                    init = replace(
+                        coordinator.creator_identity,
+                        pid=1,
+                        parent_pid=0,
+                        uid=0,
+                        gid=0,
+                        executable_sha256="a" * 64,
+                        cgroup="/init.scope",
+                    )
+                    manager = PrivateManagerPolicy(init, "a" * 64, "/TEST/libsystemd.so", "b" * 64)
+                    host.manager = SimpleNamespace(policy=manager)
+                    factory.pop("os_reader")
+                    native_inputs = OriginalGPUHostNativeInputs(
+                        runtime,
+                        lease,
+                        binary=factory["binary"],
+                        binary_sha256=factory["binary_sha256"],
+                        root=factory["runtime_root"],
+                        root_pin=factory["root_pin"],
+                        manager=manager,
+                    )
 
                 def build(target, allocation, **host_inputs):
                     calls.append((target, allocation))
@@ -144,6 +169,7 @@ def enrollment_setup(
                             creation_lease=lease,
                             gpu_host_runtime=runtime,
                             gpu_kernel_policy=policy,
+                            gpu_native_inputs=native_inputs,
                         )
                         member_factory = dict(factory, **host_inputs)
                         if gpu_host.get("omit"):
@@ -212,6 +238,7 @@ def enrollment_setup(
                         **plan_inputs,
                     )
                 else:
+                    plan_inputs["native_inputs"] = native_inputs
                     plan = runtime.member_plan(
                         genesis[0].binding,
                         template,

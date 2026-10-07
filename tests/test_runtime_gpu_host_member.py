@@ -153,6 +153,7 @@ def test_same_lease_cannot_compose_second_plan_or_replace_original_builder(plann
                 plan.start_before,
                 creation_lease=lease,
                 policy=builder.policy,
+                native_inputs=builder.native_inputs,
                 build_member=builder.builder,
                 source_root=str(records),
             )
@@ -224,6 +225,7 @@ def test_wrong_approved_plan_does_not_reserve_another_builder(planned):
                 plan.start_before,
                 creation_lease=plan.creation_lease,
                 policy=builder.policy,
+                native_inputs=builder.native_inputs,
                 build_member=builder.builder,
                 source_root=str(records),
             )
@@ -231,7 +233,14 @@ def test_wrong_approved_plan_does_not_reserve_another_builder(planned):
 
 
 @pytest.mark.parametrize(
-    "bad", ["gpu_host_runtime", "gpu_kernel_policy", "clone_policy", "stop_after_build"]
+    "bad",
+    [
+        "gpu_host_runtime",
+        "gpu_kernel_policy",
+        "gpu_native_inputs",
+        "clone_policy",
+        "stop_after_build",
+    ],
 )
 def test_missing_substituted_or_lost_host_pair_no_rebuild_no_source_publication(planned, bad):
     controls = {"live": True}
@@ -261,7 +270,18 @@ def test_missing_substituted_or_lost_host_pair_no_rebuild_no_source_publication(
 
 
 @pytest.mark.parametrize(
-    "drift", ["policy", "equal-policy", "runtime", "builder", "fork", "parent", "host"]
+    "drift",
+    [
+        "policy",
+        "equal-policy",
+        "runtime",
+        "builder",
+        "native-inputs",
+        "native-binary",
+        "fork",
+        "parent",
+        "host",
+    ],
 )
 def test_original_builder_input_parent_or_host_drift_denied_before_builder_IO(planned, drift):
     controls = {"live": True}
@@ -283,6 +303,10 @@ def test_original_builder_input_parent_or_host_drift_denied_before_builder_IO(pl
             builder.runtime = object()
         elif drift == "builder":
             builder.builder = lambda *_args, **_kwargs: None
+        elif drift == "native-inputs":
+            builder.native_inputs = object()
+        elif drift == "native-binary":
+            builder.native_inputs.binary_sha256 = "0" * 64
         elif drift == "fork":
             builder.pid = os.getpid() + 1
         elif drift == "parent":
@@ -338,6 +362,7 @@ def test_metadata_owner_restart_reuses_original_plan_builder_host_pair_and_sourc
         with plan.creation_lease.rpc():
             assert fixture.supply_f.command(planned[0], "supply-finish") == {"rejected": False}
         member, source, builder = plan.member, plan.source, plan.builder
+        native_inputs = builder.native_inputs
         declaration = records / "enrollment/k8s.io" / (plan.pod_uid + ".json")
         original = declaration.read_bytes(), declaration.stat().st_ino
         listener = owner.channel.dup()  # SAME held listener, not endpoint discovery.
@@ -354,6 +379,8 @@ def test_metadata_owner_restart_reuses_original_plan_builder_host_pair_and_sourc
                         == "enrolled"
                     )
                 assert (plan.member, plan.source, plan.builder) == (member, source, builder)
+                assert member.factory["gpu_native_inputs"] is builder.native_inputs is native_inputs
+                assert not native_inputs.attempted
                 assert (
                     len(calls) == 1
                     and (declaration.read_bytes(), declaration.stat().st_ino) == original
@@ -405,7 +432,7 @@ def test_member_equal_policy_replacement_after_publication_rejected(planned):
         assert len(calls) == 1 and not plan.creation_lease.owner.gpu_claims
 
 
-def test_full_first_factory_routes_same_runtime_policy_before_any_GPU_native_effect(
+def test_full_first_factory_cannot_use_metadata_positive_as_missing_root_native_authority(
     planned, monkeypatch
 ):
     controls, reached = {"live": True}, []
@@ -445,8 +472,11 @@ def test_full_first_factory_routes_same_runtime_policy_before_any_GPU_native_eff
             while plan.member.control.owner.completed < 1:
                 assert time.monotonic() < until
                 plan.stop.wait(0.005)
-            assert reached == [plan.member.control.first.node]
-            assert reached[0].handler.authority.journal.state()["sequence"] == 0
+            assert reached == [] and plan.member.control.first.node is None
+            assert builder.native_inputs.attempted and builder.native_inputs.reader is None
+            assert (
+                builder.native_inputs.installation is None
+            )  # Unprivileged TEST creator, not root.
             assert not builder.runtime.owner.gpu_claims and len(calls) == 1
             fixture.supply_f.command(planned[0], "finish")
             fixture.c.state(planned[0][4], "error")

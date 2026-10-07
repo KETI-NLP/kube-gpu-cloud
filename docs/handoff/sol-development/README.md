@@ -1,6 +1,22 @@
 # GPT-5.6-Sol High 개발 인계서
 
-**현재 개발 v0.403 / actual 마지막 수용 image v0.350 / DB schema062:**
+**현재 개발 v0.404 / actual 마지막 수용 image v0.350 / DB schema062:**
+
+[현재 상태](../../design/status.md)/[설계](../../design/runtime-gpu-host-inputs-v0404.md)/[검증](../../evidence/runtime-gpu-host-inputs-v0404-2026-10-07.json).
+
+기준 `71e771377c3046488ec60e81c44ab68c6ffd4f56`. 운영 builder의 원래 typed native 설치 입력을 필수 전달한다.
+accepted handoff final spec/shim으로 최초 node 전에 기존 concrete reader를 만든다. metadata callback은 native 양성이 아니다.
+pinned factory 사후 변경·새 권위/store/회계 없이 기존 현재 중앙 mask/원장/Credit·Unknown을 유지한다.
+관련33파일 source1,250/1,250·새 설치본 동일1,250/1,250·추가 입력33/host-member 음성3건 양쪽 통과다.
+378 제품 module의 새 prefix는 주 interpreter에서 확인했다. 일부 TEST peer repo import는 남는다.
+전체423파일10,669는 수집만·전체 회귀 실행/통과0이다. 예비/소스/설치 수를 합산하지 않는다.
+fresh offline7/31/27/615payload·새 /tmp PG 재시작6/dump restore·정적/보호 통과다. TEST host/kernel과 실제 로컬 원문을 구분한다.
+RO pilot의 원래 UID/boot/Ready·GPU1씩·Pod 권한과 FD 표본3/6을 확인했다. 실제 GPU 수용은 아니다.
+host/권한/BPF/GPU/DB/Unknown 변경·Secret 조회·보존35DB 접촉0이다. 예비/과거 미확정 실패를 보존한다.
+다음 내구 original 전체 member/root reference·공유 graph → actual P1 → 같은 actual P2 → P3/RC다.
+같은 host 승인 반복/선택 기능/Unknown 강제 해제 없이 진행한다. 첫 배포판은 미완료다.
+
+**이력 개발 v0.403 / actual 마지막 수용 image v0.350 / DB schema062:**
 
 [현재 상태](../../design/status.md)/[설계](../../design/systemd-deadline-private-v0403.md)/[검증](../../evidence/systemd-deadline-private-v0403-2026-10-07.json).
 

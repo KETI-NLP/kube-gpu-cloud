@@ -1,4 +1,41 @@
-# v0.403 현재 구현 — 원래 private PID1의 GPU deadline 쓰기
+# v0.404 현재 구현 — 최초 GPU native의 원래 설치 입력 연결
+
+[설계](runtime-gpu-host-inputs-v0404.md)/[검증](../evidence/runtime-gpu-host-inputs-v0404-2026-10-07.json).
+
+2026-10-07 KST, 기준 `71e771377c3046488ec60e81c44ab68c6ffd4f56`/개발 v0.404/DB schema062.
+운영 builder는 같은 runtime/lease·원래 creator controller·승인 binary/hash·native root/pin·PID1 policy의 typed 입력을
+member 생성 전에 받는다. final spec/shim은 최초 accepted handoff에서만 확보해 최초 node/claim/bootstrap 전에
+기존 GPUNativeInstallation/InstalledGPUCurrent를 만든다. metadata callback은 native 양성이 아니며 pinned factory는 바꾸지 않는다.
+기존 single central mask·root/deadline/issuer/source/outbox·중앙 usage/release/원장/Credit·원자 회계/감사를 재사용한다.
+slow I/O 전후 원래 입력/target/factory·central transport/origin/kind/clock을 pin한다. 동일 origin 자격 회전은 허용한다.
+constructor 중 교체된 참조를 새 정상 pin으로 기억하지 않는다. 자체 candidate handle만 닫는다.
+attempt는 constructor 전에 소비하고 손실의 원문·원래 reader/claim을 보존한다. 새 creator/Unknown 재실행은 없다.
+metadata 재시작은 같은 plan/builder/member/source/typed 입력을 사용한다. 전체 owner 소실 복구는 아니다.
+현재 권한·CAS·멱등성·불변 이력·Unknown 예약/Credit/slot 유지·새 store/key/SQL/회계기/선택 기능 없음이다.
+
+고정 source1,261·관련33파일 **1,250 수집/실행/통과**·602.207초다.
+새 설치본 서비스의 동일33파일 **1,250 수집/실행/통과**·596.195초다. 실패/오류/skip0·사례 집합 정확히 일치다.
+신규 입력33건/추가 host-member 음성 parameter3개가 양쪽 통과했다. 원래 네 Popen씩 모두 terminal·소스 전후 동일이다.
+378 제품 module의 새 prefix는 주 pytest/product-service interpreter에서 확인했다. 기존 TEST peer의 repo transport import는 남는다.
+전체423파일 **10,669는 수집만**·전체 회귀 묶음 실행/통과0이다. 예비/소스/설치 수를 합산하지 않는다.
+fresh offline7제품/31의존성/27entrypoint/615payload·새 /tmp PG API/CLI/worker 재시작6/dump restore,
+Ruff/format1,092/비증분 mypy539·보호63/11/45/native62/history 통과다. private79·이전 v403 private106 해시를 대조했다.
+host/kernel/PID1/root/BPF 양성은 TEST·OCI/ELF/서명 SQLite/central wire는 실제 로컬이다. 실제 GPU 수용이 아니다.
+예비 shim/native-root 검증 시점 기대값 실패를 보정하고 원래 JUnit을 보존했다. 제품 권한 조건은 완화하지 않았다.
+v400 source 재시작·v397 publication·v396 종료의 원인 미확정 실패도 새 부분 통과로 덮지 않는다.
+2026-10-07T05:36:29Z RO pilot의 원래 namespace/node UID·두 boot/Ready·GPU 각1과 system Pod 생성 권한을 확인했다.
+05:39:19Z 기존 RO helper exec2의 GPU FD 표본 workstation1 3/spark6·미독0을 보존한다. 종료/이동/whitelist는 없다.
+이 표본은 allocation/fence/물리 반환/정산 권위가 아니다. actual/host/권한/BPF/GPU/DB/Unknown 변경0·Secret 조회0·보존35DB 접촉0이다.
+마지막 actual image350/payload9b8e9c8/nativepair365는 새 배포가 아니다. 첫 배포판 미완료다.
+
+다음 P1-O3 **기존 내구 이력의 전체 original member/root reference·공유 parent/root graph 복구**다.
+creator 소실·권한 철회·PID/inode 재사용·cleanup 경쟁/중간 재시작·원문 손실·새 설치본을 검증한다.
+process-local claims/디렉터리/이름 matching을 전체 inventory로 쓰지 않고 새 creator를 채택하지 않는다.
+이어 actual PID1/GPU 집행/철회/race/restart/전체 반환·적격 기존 중앙 비영 정산/멀티노드 →
+동일 actual P2 offline 공식 여정 → P3 복구/RPO/RTO/고정 RC·최종 전체 회귀다.
+같은 승인 host 조합은 다시 묻지 않고 실제 효과 직전 최신 대상/권한/영향을 대조한다.
+
+# v0.403 이력 — 원래 private PID1의 GPU deadline 쓰기
 
 [설계](systemd-deadline-private-v0403.md)/[검증](../evidence/systemd-deadline-private-v0403-2026-10-07.json).
 

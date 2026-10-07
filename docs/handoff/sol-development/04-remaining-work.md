@@ -1,6 +1,28 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
-## v0.403 우선 진행
+## v0.404 우선 진행
+
+[현재 상태](../../design/status.md)/[설계](../../design/runtime-gpu-host-inputs-v0404.md)/[검증](../../evidence/runtime-gpu-host-inputs-v0404-2026-10-07.json).
+
+기준 `71e771377c3046488ec60e81c44ab68c6ffd4f56`/개발 v0.404/schema062.
+운영 builder의 typed 입력과 accepted handoff final spec/shim의 concrete reader를 최초 node에 연결했다.
+metadata 준비/native 현재성을 분리하고 pinned factory 사후 변경·양성 fallback·중복 회계기를 만들지 않았다.
+같은 현재 중앙 mask·기존 root/deadline/issuer/source/journal·Unknown을 유지한다. 실제 GPU 수용은 아니다.
+
+1. **P1-O3 공유 전체 original graph:** 최초 효과 전 기존 내구 이력에 전체 original member/root reference를 보존한다.
+   process-local claims/디렉터리/이름 matching을 inventory로 쓰지 않는다. 현재 중앙 Owned 권한과 원래
+   program ID/time/owner/tag·unit invocation·cgroup inode·PID birth/boot로 공유 parent/root/app 정리를 연결한다.
+   creator 소실·누락/교체/철회·PID/inode 재사용·다중 cleanup 경쟁/중간 재시작·새 설치본을 검증한다.
+2. **actual P1→P2→P3:** 최신 환경/권한/영향 대조 뒤 실제 PID1/GPU 집행/철회/race/restart/전체 반환·
+   적격 기존 중앙 비영 정산/멀티노드 → 동일 actual 공식 offline API/CLI/worker 여정 →
+   배포/장애/복구/RPO/RTO/고정 RC·최종 회귀다. 승인된 동일 host 조합은 다시 묻지 않는다.
+3. **보존할 수용 부채:** v400 creator/source 재시작·v397 publication·v396 종료 실패는 원인 미확정으로 보존한다.
+   v404 예비 shim/native-root 검증 시점 기대값 보정과 구분한다. 제품 권한 조건은 완화하지 않았다.
+   새 부분 통과·RO pilot/FD 표본3/6을 실제 allocation/fence/물리 반환/정산 권위로 취급하지 않는다.
+
+Unknown/Credit/slot 강제 해제·중복 회계·선택 기능·보존35DB 접촉 없이 필수 순서를 따른다. 첫 배포판 미완료다.
+
+## v0.403 이력
 
 [현재 상태](../../design/status.md)/[설계](../../design/systemd-deadline-private-v0403.md)/[검증](../../evidence/systemd-deadline-private-v0403-2026-10-07.json).
 

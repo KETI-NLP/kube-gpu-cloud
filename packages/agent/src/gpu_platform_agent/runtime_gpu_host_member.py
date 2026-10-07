@@ -18,6 +18,11 @@ def validate_factory(target, handoff, factory, creator):
     from gpu_platform_agent.runtime_gpu_host_runtime import OriginalGPUHostRuntime
 
     check(type(handoff) is dict and type(factory) is dict)
+    from gpu_platform_agent.runtime_gpu_host_inputs import OriginalGPUHostNativeInputs
+
+    inputs = factory.get("gpu_native_inputs")
+    check(type(inputs) is OriginalGPUHostNativeInputs)
+    inputs.check_factory(target, factory)
     check(handoff.get("gpu_managed") is True)
     runtime, policy = factory.get("gpu_host_runtime"), factory.get("gpu_kernel_policy")
     check(type(runtime) is OriginalGPUHostRuntime and type(policy) is DeviceBoundaryPolicy)
@@ -31,6 +36,8 @@ def validate_factory(target, handoff, factory, creator):
     check(factory.get("gpu_host_runtime") is runtime and factory.get("gpu_kernel_policy") is policy)
     check(factory.get("creation_lease") is lease and handoff.get("creation_lease") is lease)
     check(handoff.get("gpu_managed") is True)  # Recheck after original provider I/O.
+    check(factory.get("gpu_native_inputs") is inputs)
+    inputs.check_factory(target, factory)
 
 
 def _current(runtime, lease):
@@ -46,12 +53,16 @@ def _current(runtime, lease):
 
 
 class OriginalGPUHostMemberBuilder:
-    def __init__(self, runtime, creation_lease, policy, build_member):
+    def __init__(self, runtime, creation_lease, policy, build_member, *, native_inputs):
+        from gpu_platform_agent.runtime_gpu_host_inputs import OriginalGPUHostNativeInputs
         from gpu_platform_agent.runtime_gpu_host_runtime import OriginalGPUHostRuntime
 
         check(type(runtime) is OriginalGPUHostRuntime)
         check(type(creation_lease) is OriginalGPUPlanCreationLease)
         check(type(policy) is DeviceBoundaryPolicy and callable(build_member))
+        check(type(native_inputs) is OriginalGPUHostNativeInputs)
+        check(native_inputs.runtime is runtime and native_inputs.lease is creation_lease)
+        self.native_inputs = native_inputs
         self.runtime, self.lease, self.policy, self.builder = (
             runtime,
             creation_lease,
@@ -59,7 +70,7 @@ class OriginalGPUHostMemberBuilder:
             build_member,
         )
         self.pid = os.getpid()
-        self.pin = runtime, creation_lease, policy, build_member, self.pid
+        self.pin = runtime, creation_lease, policy, build_member, self.pid, native_inputs
         self.attempted = False
         self.member = self.source = None
         self.current()
@@ -67,7 +78,11 @@ class OriginalGPUHostMemberBuilder:
 
     def _local(self):
         check(self.pid == os.getpid())  # Before the original, possibly inherited lock.
-        check(self.pin == (self.runtime, self.lease, self.policy, self.builder, self.pid))
+        check(
+            self.pin
+            == (self.runtime, self.lease, self.policy, self.builder, self.pid, self.native_inputs)
+        )
+        self.native_inputs.current()
         check(self.policy is self.pin[2])
 
     def current(self):
@@ -98,6 +113,7 @@ class OriginalGPUHostMemberBuilder:
                 creation_lease=self.lease,
                 gpu_host_runtime=self.runtime,
                 gpu_kernel_policy=self.policy,
+                gpu_native_inputs=self.native_inputs,
             )
             # Retain returned original resources BEFORE validation. A rejected
             # result must not trigger another builder or speculative cleanup.
@@ -111,6 +127,7 @@ class OriginalGPUHostMemberBuilder:
             check(self.member.factory.get("gpu_host_runtime") is self.runtime)
             check(self.member.factory.get("gpu_kernel_policy") is self.policy)
             check(self.member.factory.get("creation_lease") is self.lease)
+            check(self.member.factory.get("gpu_native_inputs") is self.native_inputs)
             validate_factory(target, self.member.handoff, self.member.factory, self.member.creator)
             self._local()
             return self.member, self.source

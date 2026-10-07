@@ -1,5 +1,19 @@
 # 03 — 코드·시험 수정 위치 지도
 
+## v0.404 최초 GPU native의 원래 설치 입력 연결
+
+[설계](../../design/runtime-gpu-host-inputs-v0404.md)/[검증](../../evidence/runtime-gpu-host-inputs-v0404-2026-10-07.json).
+
+`runtime_gpu_host_inputs.OriginalGPUHostNativeInputs`: 원래 runtime/lease/controller·binary/root/manager 입력 선언과 pin이다.
+`materialize`는 accepted final bundle/shim으로 기존 concrete reader를 최초 node 전에 만든다.
+attempt 소비·slow I/O 교체 거절·원래 reader/claim 보존이며 새 positive provider/회계기/store가 아니다.
+`runtime_gpu_host_runtime.member_plan`/`runtime_gpu_host_member`: 같은 typed 입력을 builder와 pinned factory 생성 전에 필수 전달한다.
+`runtime_daemon_supply`: metadata I/O 전후 입력을 대조하고 같은 metadata 재시작에 유지한다.
+`runtime_cri_bundle`: handoff 뒤 concrete reader를 최초 native factory의 로컬 복사본에만 전달한다.
+metadata callback/legacy OS reader는 native 양성을 대신하지 않는다. 기존 중앙 mask·installer/issuer/journal 경로다.
+`test_runtime_gpu_host_inputs`/기존 host member/enrollment 시험은 누락/교체·손실·경쟁·publication/restart를 검증한다.
+host/kernel 양성은 TEST다. 다음 내구 전체 original 공유 graph → actual P1/P2/P3다.
+
 ## v0.403 원래 private PID1의 닫힌 GPU deadline 쓰기
 
 [설계](../../design/systemd-deadline-private-v0403.md)/[검증](../../evidence/systemd-deadline-private-v0403-2026-10-07.json).

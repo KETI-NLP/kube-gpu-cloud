@@ -1,5 +1,25 @@
 # 05 — 개발·시험·빌드·증거 기록 실행 안내
 
+## v0.404 원래 native 설치 입력 검증
+
+[설계](../../design/runtime-gpu-host-inputs-v0404.md)/[검증](../../evidence/runtime-gpu-host-inputs-v0404-2026-10-07.json).
+
+고정 source1,261·manifest SHA256 `81ec91dcc7621ccced50ea8d7cb4f4fd76e78133da51599646f6aff6e97180f6`.
+원래 SAN UID1000/PID1 systemd에서 `/tmp/gp404.5o0HpZ8P/accept.py`/`shard.py`를 사용한다.
+freeze/static/protected/source/offline/wheel·관련33파일1,250사례·비중복4shard·파일 내부 원래 순서·현재 권한/timeout 유지다.
+source/offline/wheel은 겹치지 않고 원래 Popen을 취소/재실행하지 않았다. 원래 네 Popen씩 모두 terminal이다.
+source1,250 수집/실행/통과·602.207초, 새 설치본 동일1,250 수집/실행/통과·596.195초·실패/오류/skip0이다.
+원래 JUnit 사례 집합 정확히 일치·소스 전후 동일이다. private79·이전 v403 private106 SHA를 대조했다.
+신규 입력33건과 추가 host-member 음성 parameter3개·metadata 양성의 missing-root 사전 차단을 양쪽 검증한다.
+전체423파일10,669는 수집만·전체 회귀 묶음 실행/통과0이다. 예비/소스/설치 수는 합산하지 않는다.
+fresh offline7제품/31의존성/27entrypoint/615payload·새 /tmp PG 공식 API/CLI/worker 재시작6/dump restore,
+Ruff/format1,092/비증분 mypy539·보호63/11/45/native62/history를 대조한다. 보존35DB는 접촉하지 않는다.
+378 제품 module은 주 pytest/product-service interpreter의 새 wheel prefix다. 기존 TEST peer의 repo transport import는 남는다.
+`proof.py`는 source/설치본 사례·최종 manifest·이전 v403 private106·예비2실패 JUnit을 대조한다.
+`audit.py docs/postcommit`은 문서 link/fence/hash·커밋 부모/깨끗한 트리를 확인한다.
+actual RO pilot/FD census는 별도다. TEST root/PID1/kernel·실제 로컬 원문·합성 회계를 실제 GPU 수용으로 승격하지 않는다.
+다음 내구 전체 공유 graph → actual P1/P2/P3/RC다. 과거 미확정 실패를 새 통과로 덮지 않는다.
+
 ## v0.403 원래 private PID1 deadline write 검증
 
 [설계](../../design/systemd-deadline-private-v0403.md)/[검증](../../evidence/systemd-deadline-private-v0403-2026-10-07.json).

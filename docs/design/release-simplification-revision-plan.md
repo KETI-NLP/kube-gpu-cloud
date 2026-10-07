@@ -1,5 +1,16 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
+## v0.404 metadata 준비와 최초 native 현재성의 입력 시점 분리
+
+[설계](runtime-gpu-host-inputs-v0404.md)/[검증](../evidence/runtime-gpu-host-inputs-v0404-2026-10-07.json).
+
+zero-spec enrollment에서 아직 없는 final spec/shim을 요구하거나 metadata 양성으로 native 권한을 대신하지 않는다.
+설치 입력은 member 구성 전에 선언하고, accepted handoff 뒤 최초 node 전에 기존 concrete reader로 검증한다.
+pinned map 사후 변경·양성 callback·새 권위/store/회계기 없이 현재 권한·CAS/원자 회계·Unknown을 유지한다.
+승인 부족이 아니라 필수 운영 입력 연결 누락을 보정했다. 같은 host 승인 조합은 재요청하지 않는다.
+다음 내구 전체 original member/root reference·공유 graph → actual P1 → 동일 actual P2 → P3/RC·최종 회귀다.
+RO pilot/FD 표본과 TEST host/kernel·로컬 회계 여정을 분리한다. 첫 배포판은 미완료다.
+
 ## v0.403 승인 조건을 늘리지 않고 실제 unit write 누락 연결
 
 [설계](systemd-deadline-private-v0403.md)/[검증](../evidence/systemd-deadline-private-v0403-2026-10-07.json).

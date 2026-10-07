@@ -173,14 +173,18 @@ class OriginalDaemonMember:
             check(group_origin is None or type(group_origin) is ShimOrigin)
             check(not handoff.keys() & {"program", "image"})
             check(handoff["creation_lease"] is factory["creation_lease"])
-            if factory.keys() & {"gpu_host_runtime", "gpu_kernel_policy"}:
+            if factory.keys() & {"gpu_host_runtime", "gpu_kernel_policy", "gpu_native_inputs"}:
                 from gpu_platform_agent.runtime_gpu_host_member import validate_factory
 
                 validate_factory(target, handoff, factory, creator)
             self.namespace, self.target, self.options = namespace, target, options
             self.handoff, self.factory = dict(handoff), dict(factory)
             self.host_pair_pin = (
-                (factory["gpu_host_runtime"], factory["gpu_kernel_policy"])
+                (
+                    factory["gpu_host_runtime"],
+                    factory["gpu_kernel_policy"],
+                    factory["gpu_native_inputs"],
+                )
                 if "gpu_host_runtime" in factory
                 else None
             )
@@ -237,6 +241,8 @@ class OriginalDaemonMember:
         if self.host_pair_pin is not None:
             check(self.factory.get("gpu_host_runtime") is self.host_pair_pin[0])
             check(self.factory.get("gpu_kernel_policy") is self.host_pair_pin[1])
+            check(self.factory.get("gpu_native_inputs") is self.host_pair_pin[2])
+            self.host_pair_pin[2].check_factory(self.target, self.factory)
         check(
             self.identity
             == (
@@ -285,6 +291,8 @@ class OriginalDaemonMember:
             if self.owner is not None:
                 self.owner._current()
                 check(self.thread is not None and self.thread.is_alive() and not self.errors)
+            if self.host_pair_pin is not None:
+                self.host_pair_pin[2].check_factory(self.target, self.factory)
 
     def enroll(self, original_container):
         """Original store rendezvous, BEFORE CID routing publication/Begin.
