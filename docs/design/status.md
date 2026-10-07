@@ -1,4 +1,29 @@
-# v0.430 현재 — metadata-only node parent 실제 종료와 닫힌 기동 진단
+# v0.431 현재 — module class 중복 수정과 실제 metadata 기동 수용
+
+[설계](runtime-canonical-bootstrap-v0431.md)/[검증](../evidence/runtime-canonical-bootstrap-v0431-2026-10-08.json).
+기준 `784a87ea45c7afce712476d20b30cd892b727fb3`/개발 v0.431/schema062.
+새 actual admission.__init__ line12에서 -m의 __main__ runtime class와 canonical class 중복을 확인했다.
+canonical main 위임으로 수정했고 exact type/current/CAS·권한/중앙 회계 검사는 유지했다.
+닫힌 component/line 진단은 code object identity·context/trace/행 수 제한·비밀/locals/caller 배제를 유지한다.
+최종 고정1,312·관련9파일 source/새 offline7제품31의존성 prefix 각각 **306 수집/실행/통과**·신규15 양쪽 통과다.
+원래4 Popen씩 terminal·raw ID 동일·52.007/53.020초·실패/오류/skip0이다.
+633payload/module373·별도 -I import·Ruff/format1,148/mypy557·보호63/11/45/native62/history·v430 private134 통과다.
+TEST dependency/peer bridge는 남고 공식 all-child wheel-only 여정은 아니다.
+전체455파일 **11,565는 수집만**·전체 실행/통과0·공식 여정 재실행0·DB 접촉0이다. 예비/수정 전303씩은 합산하지 않는다.
+
+actual 같은 승인 Pod/host·TLS/자격 목적지·node/boot/API350를 재검사했다. 실패2/성공1은 서로 다른 original attempt/S1이다.
+최종633 payload 새 leaf의 -m bootstrap은 **metadata 준비 응답1·CLI exit0·원래 Owned daemon Exited0·Unknown false**다.
+동일 원래 supervisor held pidfd TERM1·각 원래 empty parent StopUnit1/JobRemoved done, 세 S1/로그/설치본·원래 pin 보존이다.
+새 host install2·Pod create1/label CAS1/policy create1/known UID delete2·dryrun2, host exec 전체 수는 추정하지 않는다.
+Pod/정책/private 자격 정리·독립 helper RO hash 대조 완료·API/worker/DB/RBAC/source/key rollout0·보존35DB 접촉0이다.
+GPU/LWS/fence/물리 반환/비영 정산·전체 플랫폼 Ready 수용은 아직 아니다. 기존 Unknown/Credit/slot은 불변이다.
+v429 opaque 거절의 구체 원인은 소급 확정하지 않는다. 이번 새 actual의 class 실패와 수정 후 성공을 구분한다.
+
+다음 **P1-O3 정식 host cgroup/TLS entrypoint 환경·적격 original source/session/custody/user LWS 연결**이다.
+이어 actual GPU/whole-owner/독립 fence/전체 반환/기존 중앙 적격 비영 정산·멀티노드 → same P2→P3/RC·최종 전체 회귀다.
+첫 배포판 미완료·동일 host 승인 재질문 없음·CNI NET_ADMIN/NET_RAW 확대 해석 없음이다.
+
+# v0.430 이력 — metadata-only node parent 실제 종료와 닫힌 기동 진단
 
 [설계](runtime-node-parent-cleanup-v0430.md)/[검증](../evidence/runtime-node-parent-cleanup-v0430-2026-10-08.json).
 

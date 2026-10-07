@@ -1,6 +1,17 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
-## v0.430 metadata-only node parent 정리와 기동 실패 단계 구분
+## v0.431 module class 중복 수정·실제 metadata 기동 수용
+
+[설계](runtime-canonical-bootstrap-v0431.md)/[검증](../evidence/runtime-canonical-bootstrap-v0431-2026-10-08.json).
+실패를 권한 부족으로 추정하지 않고 actual admission line12를 확인해 -m entry를 canonical main으로 위임했다.
+exact type/current/회계 검사를 완화하지 않고 새 bootstrap 준비 응답·CLI exit0·Owned Exited0을 수용했다.
+닫힌 검사 위치는 code object identity만 사용하고 exception text/locals/caller·무한 context를 배제한다.
+source/새 offline 설치본 각각306/306·신규15·전체11,565는 수집만, GPU/정산/공식 여정은 미완료다.
+원래 S13/job/로그/pin을 보존하고 Pod/정책은 known UID로 정리했다. API/worker/DB rollout0이다.
+다음 정식 cgroup/TLS entrypoint 환경·적격 source/session/custody/user LWS → actual GPU/정산·멀티노드
+→ same P2→P3/RC·최종 전체 회귀다. 첫 배포판 미완료·동일 승인 범위는 재질문하지 않는다.
+
+## v0.430 이력 — metadata-only node parent 정리와 기동 실패 단계 구분
 
 [설계](runtime-node-parent-cleanup-v0430.md)/[검증](../evidence/runtime-node-parent-cleanup-v0430-2026-10-08.json).
 

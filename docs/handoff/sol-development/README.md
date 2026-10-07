@@ -1,6 +1,18 @@
 # GPT-5.6-Sol High 개발 인계서
 
-**현재 개발 v0.430 / actual API image v0.350·새 AMD node capsule v0.430 / DB schema062:**
+**현재 개발 v0.431 / actual API image v0.350·최종 AMD node capsule v0.431 / DB schema062:**
+
+[설계](../../design/runtime-canonical-bootstrap-v0431.md)/[검증](../../evidence/runtime-canonical-bootstrap-v0431-2026-10-08.json).
+actual -m/__main__ runtime class와 canonical admission class의 중복을 확인하고 canonical main으로 위임했다.
+exact type/current/CAS·기존 중앙/native/회계 경계는 유지하며 닫힌 검사 위치만 비밀 없이 기록한다.
+최종 source/새 offline7제품31의존성 prefix 각각306/306·신규15·고정1,312/module373·전체11,565는 수집만이다.
+actual metadata 준비 응답1/CLI exit0·Owned daemon Exited0·Unknown false, 세 원래 parent job done이다.
+원래 S13/로그/설치 leaf/pin은 보존하고 Pod/정책은 known UID로 정리했다.
+GPU/fence/전체 반환/user LWS/비영 정산·공식 여정·전체 회귀 수용은 미완료다. API350·DB·worker rollout0이다.
+다음 정식 cgroup/TLS entrypoint 환경·적격 source/session/custody/user LWS → actual GPU/반환/정산·멀티노드 → same P2→P3/RC다.
+첫 배포판 미완료·동일 승인 재질문 없음·v429 과거 거절은 소급 확정하지 않는다.
+
+**v0.430 이력 / actual API image v0.350·새 AMD node capsule v0.430 / DB schema062:**
 
 [설계](../../design/runtime-node-parent-cleanup-v0430.md)/[검증](../../evidence/runtime-node-parent-cleanup-v0430-2026-10-08.json).
 

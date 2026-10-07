@@ -2,7 +2,14 @@
 
 **개발 인계:** [GPT-5.6-Sol High 상세 인계서](docs/handoff/sol-development/README.md)에서 전체 구조·현재 계약·구현 위치·남은 티켓·시험/환경 복구 안내를 읽는다. 기준 인계는 `bae0e6a` / v0.93 / schema053이고, 최신 구현은 status 상단과 `git log -1`을 따른다.
 
-현재 개발 v0.430/schema062: [metadata-only node parent 실제 종료와 닫힌 기동 진단](docs/design/runtime-node-parent-cleanup-v0430.md).
+현재 개발 v0.431/schema062: [canonical module entry와 실제 metadata 기동 수용](docs/design/runtime-canonical-bootstrap-v0431.md).
+실제 -m/canonical class 중복을 수정했고 exact type/권한/CAS/중앙 회계 검사는 유지했다.
+최종 source/새 offline 설치본 각각306/306·신규15·전체11,565는 수집만이다.
+actual metadata 준비 응답/CLI exit0·Owned Exited0·Unknown false, S1/로그/pin 보존·known UID Pod/정책 정리 완료다.
+GPU/LWS/fence/반환/비영 정산 수용은 미완료다. 다음 정식 entrypoint 환경과 적격 GPU 연결 → same P2→P3/RC다.
+[최신 status](docs/design/status.md)/[검증](docs/evidence/runtime-canonical-bootstrap-v0431-2026-10-08.json)을 따른다.
+
+이력 개발 v0.430/schema062: [metadata-only node parent 실제 종료와 닫힌 기동 진단](docs/design/runtime-node-parent-cleanup-v0430.md).
 기존 S1/원래 PID1 job 엔진으로 GPU 참조 없는 exact empty parent만 정리하며 GPU cleanup 전제는 그대로다.
 actual 원래 v429 parent StopUnit1/JobRemoved done·CLI exit0·새 S1 Unknown false, 새 daemon/GPU/정산0이다.
 최신632 payload를 새 host leaf에 설치하고 임시 Pod만 known UID로 정리했다. 원문·이력·pin은 보존했다.

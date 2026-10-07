@@ -1,6 +1,21 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
-## v0.430 우선 진행
+## v0.431 우선 진행
+
+[설계](../../design/runtime-canonical-bootstrap-v0431.md)/[검증](../../evidence/runtime-canonical-bootstrap-v0431-2026-10-08.json).
+새 actual admission exact class 거절을 canonical module entry로 수정했다. 검사 완화나 owner 채택은 없다.
+최종 source/새 offline 설치본 각각306/306·신규15·전체11,565는 수집만이다. 실제 metadata 준비 응답/CLI exit0·Owned Exited0이다.
+서로 다른 원래 S13/parent job done을 보존하고 Pod/정책은 known UID로 정리했다. GPU/정산 수용은 아니다.
+
+1. **P1-O3 정식 환경·적격 사용자 실행 연결:** 개인 driver 없이 host cgroup/TLS entrypoint 설치를 구현·검증한다.
+   original source/session·signed first/restore custody·user LWS를 현재 권한과 중앙 경로로 연결한다.
+   최초 기동/복구를 구분하고 Known/Unknown/Gap·tenant/Credit을 보존한다. 죽은 owner/metadata adoption·SQL 우회는 없다.
+2. **actual P1 GPU:** whole-owner·독립 fence·전체 반환·기존 중앙 적격 비영 정산·지원 멀티노드·진척/ETA·중지/drain.
+3. **same actual P2→P3:** 공식 offline 분리 DB/API/CLI/worker 여정 → 배포·장애·복구/RPO/RTO·RC·최종 전체 회귀.
+
+첫 배포판 미완료·API350/개발431/metadata 기동과 GPU 수용을 구분한다. 동일 승인 범위는 재질문하지 않는다.
+
+## v0.430 이력
 
 [설계](../../design/runtime-node-parent-cleanup-v0430.md)/[검증](../../evidence/runtime-node-parent-cleanup-v0430-2026-10-08.json).
 

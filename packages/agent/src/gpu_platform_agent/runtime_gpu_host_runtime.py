@@ -746,15 +746,21 @@ def main(argv=None):
         runtime.stop()
         runtime.close()
         return 0
-    except Exception:
+    except Exception as error:
         if runtime is not None:
             # Retain BEFORE owned abort mutates lifecycle. This is diagnostic
             # metadata, never a release fact or a substitute for original S1.
             stage = getattr(runtime, "startup_stage", None)
             if type(stage) is str and stage in STARTUP_STAGES:
                 try:
-                    os.write(2, canonical(startup_diagnostic(stage)) + b"\n")
-                except OSError:
+                    from gpu_platform_agent.runtime_startup_diagnostic import failure_locations
+
+                    diagnostic = startup_diagnostic(stage)
+                    locations = failure_locations(error)
+                    if locations:
+                        diagnostic["fault_locations"] = locations
+                    os.write(2, canonical(diagnostic) + b"\n")
+                except Exception:
                     pass  # Diagnostic delivery must never prevent Owned abort.
         if runtime is not None and runtime.execution is not None:
             execution = runtime.execution  # Even a rejected constructor retains partial originals.
@@ -792,4 +798,9 @@ def main(argv=None):
 
 
 if __name__ == "__main__":
-    raise SystemExit(main())
+    # -m defines this module as __main__. Use the canonical installed module
+    # for ALL original runtime objects: admission requires its exact class,
+    # not a second identically named class from this entry frame.
+    from gpu_platform_agent.runtime_gpu_host_runtime import main as installed_main
+
+    raise SystemExit(installed_main())
