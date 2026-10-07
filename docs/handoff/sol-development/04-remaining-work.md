@@ -1,6 +1,28 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
-## v0.411 우선 진행
+## v0.412 우선 진행
+
+[설계](../../design/runtime-link-mount-v0412.md)/[검증](../../evidence/runtime-link-mount-v0412-2026-10-07.json).
+
+기준 `d41ac390f82530534de48306d653832e0f51c23b`/개발 v0.412/schema062.
+workstation1 전용 `runtime-link-pins-v0412/original`의 실제 host-lifetime bpffs 설치와 installer Pod 소실 뒤
+같은 mount ID/inode를 수용했다. 기존 capsule/shared bpffs/Secret/DB/GPU는 변경하지 않았다.
+첫 SYS_CHROOT 누락의 exit1/Unknown/부분 경로를 보존하고 별도 새 경로에 세 승인 capability 모두를 적용했다.
+고정 소스·새 설치본 각각 관련301/301 통과·신규44 양쪽 통과·전체10,982는 수집만이다.
+첫301 실행/297통과/TEST PID1 접근4실패·예비 실패도 보존한다. mount receipt는 GPU 권위가 아니다.
+
+1. **P1-O3 초기 실패 제어·실제 runtime:** Known pin 뒤 Program/Ready가 없는 단계의 control-only 경로를
+   기존 전체 current Owned/S1에 연결한다. signed 원문을 제거·보충하지 않는다. 기존 builder에 이번
+   original private directory pin을 선언하고 실제 owner 소실/GPU 집행/전체 반환/적격 기존 중앙 비영 정산을 수용한다.
+   Spark의 platform-parent/capsule/전용 mount는 아직 미설치이며 다중 노드 수용도 남는다.
+2. **actual P2→P3:** 같은 실제 사용자 LWS의 공식 offline API/CLI/worker 여정 → 배포/장애/복구/RPO/RTO·
+   고정 RC·최종 전체 회귀다. local offline 정산/restore fixture와 mount 수용을 actual GPU/RC로 표시하지 않는다.
+3. **보존 부채:** 이번 첫 host 실패/부분 출력/Unknown 및 v411/v410/v409/v400/v397/v396 이력을 보존한다.
+   외부 FD·Unknown 예약/Credit/slot·보존35DB를 강제 변경하지 않는다. 같은 승인 조합은 재요청하지 않는다.
+
+첫 팀 배포판은 미완료이며 선택 기능을 추가하지 않는다.
+
+## v0.411 이력
 
 [설계](../../design/runtime-gpu-root-recovery-v0411.md)/[검증](../../evidence/runtime-gpu-root-recovery-v0411-2026-10-07.json).
 

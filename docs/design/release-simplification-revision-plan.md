@@ -1,6 +1,20 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
-## v0.411 신규 실행의 부모 조건을 owner 소실 뒤 root 정리 복구에서 분리
+## v0.412 실제 host mount 수용과 GPU 권위를 분리
+
+[설계](runtime-link-mount-v0412.md)/[검증](../evidence/runtime-link-mount-v0412-2026-10-07.json).
+
+승인된 세 capability로 새 전용 host bpffs/private0700을 실제 설치하고 installer Pod 소실 뒤 원래 inode를 대조했다.
+사전 namespace 진입/원복 probe와 exclusive 새 경로를 쓰며 기존 capsule/shared bpffs·새 key/journal/회계기는 건드리지 않는다.
+첫 설정의 SYS_CHROOT 누락·exit1/Unknown/부분 경로를 보존했고 다른 새 출력에서만 진행했다.
+설치 receipt는 GPU allocation/fence/물리 반환/정산 권위가 아니다. 기존 runtime builder/원래 signed custody와
+현재 모든 중앙 Owned·S1/CAS를 재사용한다. Unknown 경로/과거 원문을 채택·보충하지 않는다.
+고정 소스·새 설치본 각각 관련301/301 통과·신규44 양쪽 통과·전체10,982는 수집만이다.
+첫 source297/301/TEST PID1 접근4실패·예비·과거 미확정 부채도 보존한다.
+다음 초기 Known pin 제어·actual builder/owner/GPU/전체 반환/중앙 비영 정산·Spark/멀티노드 → 같은 P2 → P3/RC다.
+같은 승인 조합은 재요청하지 않는다. 첫 팀 배포판은 미완료이며 선택 기능을 추가하지 않는다.
+
+## v0.411 이력 — 신규 실행의 부모 조건을 owner 소실 뒤 root 정리 복구에서 분리
 
 [설계](runtime-gpu-root-recovery-v0411.md)/[검증](../evidence/runtime-gpu-root-recovery-v0411-2026-10-07.json).
 

@@ -1,4 +1,35 @@
-# v0.411 현재 구현 — 부모 Known 뒤 전체 owner context 소실의 root 정리 복구
+# v0.412 현재 구현 — 승인된 전용 host-lifetime bpffs 실제 설치
+
+[설계](runtime-link-mount-v0412.md)/[검증](../evidence/runtime-link-mount-v0412-2026-10-07.json).
+
+기준 `d41ac390f82530534de48306d653832e0f51c23b`/개발 v0.412/schema062.
+stdlib bootstrap의 exclusive 새 경로·held PID1/parent·현재 boot/namespace/caps·느린 IO 뒤 원래 inode 검사를 구현했다.
+사전 namespace 진입/원복 probe 뒤 승인된 parent의 원래 FD에만 nosuid/nodev/noexec bpffs를 mount한다.
+기존/부분 출력은 채택·제거·자동 재시도하지 않는다. 새 key/journal/schema/회계·GPU 권위는 없다.
+
+실제 workstation1의 `/var/lib/gpu-platform/runtime-link-pins-v0412/original` 설치·같은 receipt 재검사가 성공했다.
+host mount-ID4635/bpffs device3145844/root inode1/sticky0700·private inode170930924/root0700이다.
+새 임시 Pod/ConfigMap의 UID 조건부 삭제 후에도 같은 host namespace/boot·mount ID/inode가 유지됐다.
+이는 실제 설치 Pod 소실 뒤 mount 수용이며 host reboot·runtime owner crash·BPF link/pin/GPU 수용은 아니다.
+첫 Pod에서 승인된 SYS_CHROOT를 잘못 제외해 setns EPERM/exit1이 발생했다. 첫 intent/Unknown/부분 inode1868683을 보존했다.
+첫 경로를 재실행하지 않고 세 capability 모두와 사전 probe를 적용한 별도 새 경로에 설치했다.
+Pod2/ConfigMap2/known UID 삭제4·host 새 디렉터리3/bpffs1 외 기존 설치/shared bpffs/권한/Secret/DB/GPU 변경0이다.
+
+고정 source1,284·관련10파일 source **301 수집/실행/통과**·112.188초,
+새 설치본 동일 **301 수집/실행/통과**·112.150초다. 신규44 양쪽 통과·사례 정확히 일치·실패/오류/skip0이다.
+첫 고정 source301 실행/297통과/TEST root PID1 접근4실패와 예비30의20실패/10통과도 별도 보존한다.
+TEST namespace/private mode를 분리했으며 제품 bytes는 실제 수정된 설치본과 동일하다.
+fresh offline7제품/31의존성/27entrypoint/624payload·새 /tmp PG 공식 API/CLI/worker·재시작6/dump restore가 통과했다.
+주 pytest/product-service interpreter 제품 module366는 새 prefix다. TEST peer repo imports는 남고 all-child wheel-only는 아니다.
+전체436파일 **10,982는 수집만**·전체 회귀 묶음 실행/통과0이다. 예비/과거/소스/설치 수를 합산하지 않는다.
+Ruff/format1,115·비증분 mypy548·보호63/11/45/native62/history·이전 v411 private92 SHA 대조 통과다.
+
+다음 P1-O3: 더 이른 Known pin/Program·Ready 소실 제어·실제 운영 builder/owner 소실·Spark 설치,
+actual GPU 집행/전체 반환/적격 기존 중앙 비영 정산/멀티노드 → 같은 actual P2 → P3/RC·최종 전체 회귀다.
+actual 제품 image v350/기존 host capsule9b8e9c8/native pair365는 이번 wheel과 다르다. 첫 팀 배포판은 미완료다.
+과거 미확정 부채·Unknown 예약/Credit/slot·보존35DB를 유지한다. 같은 승인 host 조합은 재요청하지 않는다.
+
+# v0.411 이력 — 부모 Known 뒤 전체 owner context 소실의 root 정리 복구
 
 [설계](runtime-gpu-root-recovery-v0411.md)/[검증](../evidence/runtime-gpu-root-recovery-v0411-2026-10-07.json).
 

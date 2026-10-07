@@ -1,6 +1,21 @@
 # GPT-5.6-Sol High 개발 인계서
 
-**현재 개발 v0.411 / actual 마지막 수용 image v0.350 / DB schema062:**
+**현재 개발 v0.412 / actual 마지막 수용 image v0.350 / DB schema062:**
+
+[설계](../../design/runtime-link-mount-v0412.md)/[검증](../../evidence/runtime-link-mount-v0412-2026-10-07.json).
+
+기준 `d41ac390f82530534de48306d653832e0f51c23b`. stdlib bootstrap과 승인된 세 capability로 workstation1의
+별도 `runtime-link-pins-v0412/original` host bpffs/private0700을 실제 설치했다. installer Pod 소실 뒤에도
+같은 host namespace/boot·mount ID4635/root+private inode를 대조했다. host reboot/runtime owner crash/GPU 수용은 아니다.
+첫 SYS_CHROOT 누락의 exit1/Unknown/부분 출력은 보존하고 기존 이름을 재실행하지 않았다.
+Pod2/ConfigMap2는 알려진 UID precondition으로만 정리했다. 기존 설치/shared bpffs/Secret/DB/GPU는 변경하지 않았다.
+고정 source1,284·관련10파일 source301/301·112.188초, 새 설치본 동일301/301·112.150초·신규44 양쪽 통과다.
+fresh offline7/31/27/624payload·새 /tmp PG 공식 여정·재시작6/dump restore 통과·주 interpreter 제품 module366 새 prefix다.
+TEST peer repo imports는 남고 전체10,982는 수집만이다. 첫 source297/301·TEST PID1 접근4실패/예비·과거 부채를 보존한다.
+다음 Known pin/Program·Ready 소실 제어·실제 builder/owner/GPU 반환/중앙 정산·Spark/멀티노드 → 같은 actual P2 → P3/RC다.
+첫 팀 배포판은 미완료다. 같은 승인 범위는 재요청하지 않으며 보존35DB·Unknown 예약/Credit/slot을 유지한다.
+
+**이력 개발 v0.411 / actual 마지막 수용 image v0.350 / DB schema062:**
 
 [설계](../../design/runtime-gpu-root-recovery-v0411.md)/[검증](../../evidence/runtime-gpu-root-recovery-v0411-2026-10-07.json).
 
