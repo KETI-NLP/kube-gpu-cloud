@@ -1,5 +1,30 @@
 # 05 — 개발·시험·빌드·증거 기록 실행 안내
 
+## v0.399 원래 GPU deadline 검증
+
+[설계](../../design/runtime-gpu-deadline-kernel-v0399.md)/[검증](../../evidence/runtime-gpu-deadline-kernel-v0399-2026-10-07.json).
+
+고정 source1,251·manifest SHA256 `e716c3da71eef1a5cd5014c6fd4d7ccef9f64dddbd75bb32bc3aed1a15e232da`.
+원래 SAN UID1000/PID1 systemd에서 `/tmp/gp399f.QVUO4OdI/accept.py`의
+freeze/static/protected/offline/source/docs와 `shard.py`를 사용한다.
+설치본은 `wheel_plan.py` → `wheel_accept.py wheel`/`wheel_shard.py`를 사용한다.
+소스의 실제 JUnit 전체 시간(설정 fixture 포함)으로 wheel 묶음만 균형 재배치한다.
+두 단계는 동일21모듈732건·비중복 네 shard·파일 내부 원래 순서이며 source/offline/wheel cohort를 겹치지 않는다.
+원래 source plan/runner/JUnit은 덮지 않는다. 계획 재배치는 제품 소스·권한·timeout 변경이 아니다.
+TEST Go 의존성/컴파일 cache·GOMAXPROCS=2만 쓰고 제품 permission/current를 cache하지 않는다.
+새 wheel-only prefix의 제품 import 전부를 검사하며 개발 제품 bridge를 허용하지 않는다.
+최종 관련21파일 source732 수집/실행/통과·708.235초, 새 wheel-only732 수집/실행/통과·394.181초다.
+실패/오류/skip0·추가32건 양쪽 통과·원래 네 Popen씩 모두 terminal·소스 전후 동일이다.
+제품 module372는 새 prefix·개발 제품 bridge 없음이다. terminal/JUnit/계획/SHA를 검증 JSON과 대조한다.
+전체418파일10,513은 수집만·전체 회귀 묶음 실행/통과0이다. 소스/설치 수는 합산하지 않는다.
+fresh offline7제품/31의존성/27entrypoint/611payload·새 /tmp PG API/CLI/worker 재시작6/dump restore,
+Ruff/format1,082/비증분 mypy535·보호63/11/45/native62/history 통과다. 이번 actual/보존35DB 접촉0이다.
+예비25건13통과/12실패는 TEST parent InvocationID 누락이었다. 보정25/25·확장32/32·최종 전 점검32/32는
+최종 회귀 수에 합산하지 않는다. 원문 fixture/XML은 덮거나 재사용하지 않는다.
+host/PID1/private stream/kernel 양성은 TEST이며 실제 GPU allocation/fence/반환/정산 수용이 아니다.
+관측 timeout은 수락한 효과의 취소/재실행/Unknown 해제 권한이 아니며 원래 Popen을 terminal까지 drain한다.
+다음 concrete GPU provider/전체 owner·Owned 복구의 실패/race/restart·설치본 시험 → actual P1/P2/P3/RC 전체 회귀다.
+
 ## v0.398 원래 source 실패 진단 검증
 
 [설계](../../design/runtime-source-diagnostic-v0398.md)/[검증](../../evidence/runtime-source-diagnostic-v0398-2026-10-07.json).

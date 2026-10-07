@@ -422,17 +422,24 @@ class SystemdDeadlineReader:
             raise DeadlineError() from None
 
     def anchor_process(self, expected_service):
-        """Exact original CPU unit's PID/group read, not ownership or a grant."""
+        """Exact CPU or explicitly managed GPU PID/group read, never a grant."""
         try:
             plan = self.plan
-            check(type(plan.target) is SandboxExecutionTarget and not plan.diagnostic)
+            check(
+                (
+                    type(plan.target) is SandboxExecutionTarget
+                    or type(plan.target) is RuntimeTarget
+                    and plan.gpu_managed
+                )
+                and not plan.diagnostic
+            )
             check(self.boot() == target_boot(plan.target))
             check(self.identity(plan.service) == expected_service)
             path = self._path(plan.service)
             pid = self._get(path, "Service", "MainPID", "u")
             group = self._get(path, "Service", "ControlGroup", "s")
             check(type(pid) is int and 0 < pid < 2**31)
-            check(group == "/system.slice/" + plan.service)
+            check(group == plan.anchor_group)
             check(self._get(path, "Service", "MainPID", "u") == pid)
             check(self._get(path, "Service", "ControlGroup", "s") == group)
             check(self.identity(plan.service) == expected_service)

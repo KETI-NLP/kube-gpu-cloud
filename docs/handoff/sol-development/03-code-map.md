@@ -1,5 +1,20 @@
 # 03 — 코드·시험 수정 위치 지도
 
+## v0.399 원래 GPU deadline kernel 지도
+
+[설계](../../design/runtime-gpu-deadline-kernel-v0399.md)/[검증](../../evidence/runtime-gpu-deadline-kernel-v0399-2026-10-07.json).
+
+evidence `runtime_gpu_deadline_kernel`은 두 GPU 전용 닫힌 profile/managed service 경로를 검사한다.
+agent 동명 모듈은 GPUAnchorSnapshot/GPUKernelSnapshot과 최초 capture/동일 핸들 timer 이관을 구현한다.
+`runtime_sandbox_kernel`은 저수준 mechanics만 공유하고 target/snapshot/type policy를 pin한다.
+`runtime_gpu_host_runtime.prepare_native` → `systemd_deadline_install.require_gpu_kernel`이
+첫 효과 전 원래 host/shim/private manager를 확인한다. read/write는 같은 stream이다.
+`runtime_dispatch`는 기존 journal에 GPUDeadlineAnchor/Kernel과 필수 profile을 검사하며 CPU bytes는 유지한다.
+`runtime_dispatch_journal`은 같은 authority의 원래 reader/handles를 보존하고 `runtime_deadline_gate`는
+typed GPU custody를 검사하되 authority ceiling을 false로 유지한다.
+`test_runtime_gpu_deadline_kernel`의 새 32건과 관련 CPU/GPU installer/bootstrap/issuer 회귀가 대상이다.
+OS/PID1/kernel 양성은 명시적 TEST다. 다음 concrete GPU current/driver-FD와 전체 owner/Owned 복구다.
+
 ## v0.398 최초 source 실패 진단 지도
 
 [설계](../../design/runtime-source-diagnostic-v0398.md)/[검증](../../evidence/runtime-source-diagnostic-v0398-2026-10-07.json).

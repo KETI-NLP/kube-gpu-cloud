@@ -218,19 +218,34 @@ class _SandboxKernelCustody:
     Loss/exit/replacement closes admission, never releases Unknown or GPU holds.
     """
 
+    target_kind: type = SandboxExecutionTarget
+    anchor_kind: type = SandboxAnchorSnapshot
+    kernel_kind: type = SandboxKernelSnapshot
+
+    def _policy(self):
+        return (
+            self.reader,
+            self.original,
+            self.owner_pid,
+            type(self),
+            self.target_kind,
+            self.anchor_kind,
+            self.kernel_kind,
+        )
+
     def __init__(self, reader, original):
         self.anchor = self.group = None
         try:
             check(type(reader) is SystemdDeadlineReader)
-            check(type(original) in {SandboxKernelSnapshot, SandboxAnchorSnapshot})
-            check(type(reader.plan.target) is SandboxExecutionTarget and not reader.plan.diagnostic)
+            check(type(original) in {self.kernel_kind, self.anchor_kind})
+            check(type(reader.plan.target) is self.target_kind and not reader.plan.diagnostic)
             check(reader.plan.sha256 == original.plan_sha256)
             check(reader.plan.target.sha256 == original.target_sha256)
             check(original.anchor.boot_id == reader.plan.target.scope.boot_id)
             check(original.anchor.executable_sha256 == reader.plan.anchor_sha256)
-            check(original.anchor.cgroup == "/system.slice/" + reader.plan.service)
+            check(original.anchor.cgroup == reader.plan.anchor_group)
             self.reader, self.original, self.owner_pid = reader, original, os.getpid()
-            self.policy = reader, original, self.owner_pid
+            self.policy = self._policy()
             self.anchor = KernelProcessHandle(original.anchor)
             self.group = CgroupHandle(original.anchor.cgroup, original.cgroup)
             self.inspect(reader.plan.target)
@@ -240,12 +255,9 @@ class _SandboxKernelCustody:
 
     def inspect(self, target):
         try:
+            check(self.owner_pid == os.getpid() and self._policy() == self.policy)
             check(
-                self.owner_pid == os.getpid()
-                and (self.reader, self.original, self.owner_pid) == self.policy
-            )
-            check(
-                type(target) is SandboxExecutionTarget
+                type(target) is self.target_kind
                 and self.anchor is not None
                 and self.group is not None
             )
@@ -262,7 +274,7 @@ class _SandboxKernelCustody:
             }
             for _ in range(2):
                 check(reader.anchor_process(original.service_invocation) == expected)
-                if type(original) is SandboxKernelSnapshot:
+                if isinstance(original, SandboxKernelSnapshot):
                     check(reader.identity(reader.plan.timer) == original.timer_invocation)
                 check(self.anchor.inspect() == original.anchor)
                 check(self.group.inspect() == original.cgroup)
@@ -273,7 +285,7 @@ class _SandboxKernelCustody:
                 )
                 check(manager.namespaces == original.anchor.namespaces)
                 check(reader.anchor_process(original.service_invocation) == expected)
-                if type(original) is SandboxKernelSnapshot:
+                if isinstance(original, SandboxKernelSnapshot):
                     check(reader.identity(reader.plan.timer) == original.timer_invocation)
             check(reader.plan.sha256 == original.plan_sha256)
             return {
@@ -317,7 +329,7 @@ class SandboxDeadlineKernelCustody(_SandboxKernelCustody):
             original = held.original.with_timer(invocation)
             result = object.__new__(cls)
             result.reader, result.original, result.owner_pid = held.reader, original, held.owner_pid
-            result.policy = result.reader, original, result.owner_pid
+            result.policy = result._policy()
             result.anchor, result.group = held.anchor, held.group
             result.inspect(result.reader.plan.target)
             held.anchor = held.group = None  # Transfer only AFTER successful checks.

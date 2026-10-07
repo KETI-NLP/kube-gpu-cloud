@@ -130,6 +130,9 @@ class RuntimeDispatchAuthority:
         self.native_deadline_gate = native_deadline_gate
         self.sandbox_kernel_custody = None
         self.sandbox_anchor_custody = None
+        self.gpu_deadline_anchor_custody = None
+        self.gpu_deadline_kernel_custody = None
+        self.gpu_deadline_reader = self.gpu_deadline_reader_pin = None
         self.sandbox_native_reader = None
         self.sandbox_installation_reader = None
         self.sandbox_preparation = sandbox_preparation
@@ -163,6 +166,11 @@ class RuntimeDispatchAuthority:
     def close(self):
         with self.mutex:
             if not self.closed:
+                for name in ("gpu_deadline_kernel_custody", "gpu_deadline_anchor_custody"):
+                    held = getattr(self, name)
+                    if held is not None:
+                        held.close()
+                        setattr(self, name, None)
                 if self.sandbox_native_reader is not None:
                     self.sandbox_native_reader.close()
                 if self.sandbox_installation_reader is not None:
@@ -187,6 +195,7 @@ class RuntimeDispatchAuthority:
             check(not self.closed and os.getpid() == self.owner_pid)
             check(self.sandbox_recovery_only is self.sandbox_mode_pin)
             check(custody_sha256 == self.journal.binding["custody_sha256"])
+            check(self.gpu_deadline_reader is self.gpu_deadline_reader_pin)
 
     def bind_gpu_host_admission(self, admission):
         from gpu_platform_agent.runtime_gpu_host_admission import OriginalGPUHostAdmission
@@ -254,6 +263,7 @@ class RuntimeDispatchAuthority:
     def _lease(self, target, operation):
         with self.mutex:
             check(not self.closed and os.getpid() == self.owner_pid)
+            check(self.gpu_deadline_reader is self.gpu_deadline_reader_pin)
             check(self.sandbox_recovery_only is self.sandbox_mode_pin)
             check(type(target) in {guard.RuntimeTarget, SandboxExecutionTarget})
             check(target.sha256 == self.journal.binding["target_sha256"])
@@ -329,6 +339,7 @@ class _Lease:
     def check(self):
         check(self.active and threading.get_ident() == self.thread)
         check(not self.authority.closed and os.getpid() == self.authority.owner_pid)
+        check(self.authority.gpu_deadline_reader is self.authority.gpu_deadline_reader_pin)
         check(self.authority.sandbox_recovery_only is self.authority.sandbox_mode_pin)
         check(self._new_admission is self._new_admission_pin)
 

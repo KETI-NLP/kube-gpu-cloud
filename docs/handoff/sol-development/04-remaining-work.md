@@ -1,6 +1,34 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
-## v0.398 우선 진행
+## v0.399 우선 진행
+
+[현재 상태](../../design/status.md)/[설계](../../design/runtime-gpu-deadline-kernel-v0399.md)/[검증](../../evidence/runtime-gpu-deadline-kernel-v0399-2026-10-07.json).
+
+기준 `fa9280396fa1308a42d3f7086ed6a5eace45e60e`/개발 v0.399/schema062.
+원래 GPU deadline kernel producer를 기존 signed journal/OS installer/private manager에 연결했다.
+최초 capture·동일 pidfd/group 이관·signed original 복원이며 legacy 승격/CPU 양성 fallback 없음이다.
+현재 권한·CAS·손실 뒤 handles/Unknown·중앙 회계 유지다. full GPU current/전체 owner 복구는 미완료다.
+관련21파일 source732/732·새 wheel-only732/732·추가32건 양쪽 통과다. 원래 Popen 모두 terminal이다.
+새 offline/새 /tmp PG 재시작6/dump restore·정적/보호 검사 통과다. 계획·SHA는 검증 자료를 따른다.
+전체418파일10,513은 수집만이다. 과거 미확정 실패는 새 통과로 대체하지 않는다.
+
+1. **P1-O3 concrete GPU current 연결:** 처음 node/bootstrap 전 설치가 원래 controller/shim/view,
+   binary/root/bundle/reader provenance를 pin하고 기존 issuer/driver-FD·signed GPU kernel/deadline·
+   source head/ACK·현재 중앙 권한을 AND로 연결해야 한다. 최초 pre-CID→final target 계약을 유지한다.
+   새 positive callback/fixture/CPU fallback·별도 authority/회계기·foreign FD whitelist는 없다.
+   current I/O 도중 권한/원래 handles/plan 변동, publication 손실, race, metadata 재시작, 새 설치본을 시험한다.
+2. **전체 original owner/Owned 복구:** creator 소실 후 fresh 실행 조건과 정리를 분리하고 원래 signed
+   parent/root/app/native graph를 trusted cleanup actor가 복구해야 한다. 새 creator 채택/이름 matching/
+   Unknown 재실행은 없다. 권한 철회·parent/PID 재사용·다중 정리 경쟁·복구 중 재시작을 검증한다.
+3. **기존 수용 부채:** v397 publication/v396 종료 실패는 원인 미확정이며 원래 원문을 보존한다.
+   재발 시 최초 단계 snapshot과 대조하되 진단 부가 기능/동일 사례 반복으로 필수 운영 구현을 미루지 않는다.
+4. **actual P1→P2→P3:** 실제 GPU 집행/철회/race/restart/전체 반환·적격 중앙 비영 정산/지원 멀티노드 →
+   동일 actual 공식 offline API/CLI/worker 여정 → 장애/복구/RPO/RTO/고정 RC·최종 전체 회귀다.
+
+동일 승인 host 조합은 재요청하지 않으며 actual 효과 직전 현재 대상/권한/영향을 대조한다.
+Unknown/Credit/slot 강제 해제·선택 기능·fixture 실제 수용 승격 없이 첫 배포판 필수 순서를 따른다.
+
+## v0.398 이력
 
 [현재 상태](../../design/status.md)/[설계](../../design/runtime-source-diagnostic-v0398.md)/[검증](../../evidence/runtime-source-diagnostic-v0398-2026-10-07.json).
 

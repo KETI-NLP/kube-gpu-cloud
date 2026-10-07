@@ -1,5 +1,21 @@
 # 06 — 환경·보존·실제 시험·장애 복구 인계
 
+## v0.399 GPU deadline 원래 커널 이력 복구 경계
+
+[설계](../../design/runtime-gpu-deadline-kernel-v0399.md)/[검증](../../evidence/runtime-gpu-deadline-kernel-v0399-2026-10-07.json).
+
+새 GPU 첫 unit은 trusted 원래 host/runtime/shim/private manager와 필수 kernel marker를 요구한다.
+서명 original snapshot/원래 target/key/journal만 복구하며 pid birth/cgroup inode/namespace/invocation 손실은 deny다.
+이름/현재 metadata가 같아도 새 anchor capture/owner 채택/legacy unmarked 이력 승격은 없다.
+publication 손실·권한 철회 뒤 handles/Unresolved/Unknown을 보존한다. close는 획득한 로컬 handles만 닫는다.
+metadata journal 복원은 full creator/owner·Owned parent/root/app 복구나 GPU 물리 반환·정산이 아니다.
+전체 GPU current/driver-FD·독립 fence와 원래 trusted 정리 경로가 남았다. API404/Pod 종료/관측 누락은 반환 증거가 아니다.
+이번 actual 요청/exec/host/mount/RBAC/NET/BPF/GPU/managed DB/Unknown 변경0·보존35DB 접촉0이다.
+새 /tmp PG만 사용했고 offline API/CLI/worker 재시작6/dump restore를 통과했다.
+SQL001..062/uv.lock 63·원본11·동결45·native62·역사 원문 보존 검사를 통과했다.
+이미 승인된 동일 host 조합은 재요청하지 않으며 실제 효과 직전 최신 UID/boot/현재 권한/영향을 대조한다.
+과거 FD census와 image350/payload9b8e9c8/nativepair365를 새 actual 검증·배포로 표시하지 않는다.
+
 ## v0.398 제한된 로컬 진단과 원래 복구 경계
 
 [설계](../../design/runtime-source-diagnostic-v0398.md)/[검증](../../evidence/runtime-source-diagnostic-v0398-2026-10-07.json).

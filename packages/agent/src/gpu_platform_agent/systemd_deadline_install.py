@@ -6,6 +6,7 @@ new journal engine, source registration or central accounting is performed.
 """
 
 from datetime import UTC, datetime
+from types import SimpleNamespace
 
 from gpu_platform_evidence import digest
 from gpu_platform_evidence import runtime_dispatch as contract
@@ -50,11 +51,111 @@ class SystemdDeadlineInstaller:
             check(reader.plan.target.sha256 == authority.journal.binding["target_sha256"])
             self.authority, self.reader, self.run, self.clock = authority, reader, run, clock
             self.plan, self.plan_sha256 = reader.plan, reader.plan.sha256
+            from gpu_platform_agent.systemd_private_manager import PrivateSystemdManager
+
+            if self.plan.gpu_managed and type(reader.run) is PrivateSystemdManager:
+                check(run is bounded_command or run is reader.run)
+                self.run = reader.run
         except Exception:
             raise DeadlineInstallError() from None
 
+    def require_gpu_kernel(self, runtime, original_shim):
+        """Trusted original host installation, BEFORE the first unit effect.
+
+        No request-selected flag or legacy history upgrade. Use the SAME
+        authenticated private manager for reads AND writes, not shell busctl.
+        """
+        from gpu_platform_evidence.runtime_gpu_deadline_kernel import ANCHOR_PROFILE
+
+        from gpu_platform_agent.runtime_cri_peer import ShimIdentity
+        from gpu_platform_agent.runtime_gpu_host_runtime import OriginalGPUHostRuntime
+        from gpu_platform_agent.systemd_private_manager import PrivateSystemdManager
+
+        check(type(runtime) is OriginalGPUHostRuntime and type(original_shim) is ShimIdentity)
+        with self.authority.lease(self.plan.target, "state"):
+            runtime.current()
+            check(self.plan.gpu_managed and not self.plan.diagnostic)
+            check(self.plan.target.scope == runtime.host.plan.scope)
+            check(self.authority.gpu_host_admission is runtime.admission)
+            manager = self.reader.run
+            check(type(manager) is PrivateSystemdManager and manager.plan is self.plan)
+            check(manager.policy == runtime.host.manager.policy)
+            check(manager.controller == runtime.owner.creator_identity)
+            check(manager.worker == original_shim)
+            manager._current()
+            state = self.authority.journal.state()
+            units = [
+                entry for op, entry in state["operations"].items() if op in contract.UNIT_CREATES
+            ]
+            check(all(entry.get("kernel_identity_profile") == ANCHOR_PROFILE for entry in units))
+            check(self.authority.gpu_deadline_reader in {None, self.reader})
+            check(self.authority.gpu_deadline_reader is self.authority.gpu_deadline_reader_pin)
+            self.authority.gpu_deadline_reader = self.authority.gpu_deadline_reader_pin = (
+                self.reader
+            )
+            self.run = manager
+            runtime.current()
+            manager._current()
+
+    def _kernel_types(self):
+        """Closed typed choice; old CPU bytes and unmarked GPU history stay old."""
+        gpu = False
+        if type(self.plan.target) is not SandboxExecutionTarget:
+            from gpu_platform_evidence.runtime_gpu_deadline_kernel import ANCHOR_PROFILE
+
+            from gpu_platform_agent.systemd_private_manager import PrivateSystemdManager
+
+            check(self.authority.gpu_deadline_reader is self.authority.gpu_deadline_reader_pin)
+            entries = self.authority.journal.state()["operations"]
+            gpu = self.authority.gpu_deadline_reader is not None or any(
+                e.get("kernel_identity_profile") == ANCHOR_PROFILE
+                for op, e in entries.items()
+                if op in contract.UNIT_CREATES
+            )
+            if not gpu:
+                return None
+            check(self.plan.gpu_managed and not self.plan.diagnostic)
+            check(self.authority.gpu_deadline_reader in {None, self.reader})
+            manager = self.reader.run
+            check(type(manager) is PrivateSystemdManager and manager.plan is self.plan)
+            check(self.run is manager)
+            manager._current()
+        if gpu:
+            from gpu_platform_evidence.runtime_gpu_deadline_kernel import ANCHOR_PROFILE
+
+            from gpu_platform_agent import runtime_gpu_deadline_kernel as gpu_kernel
+
+            return SimpleNamespace(
+                anchor=gpu_kernel.GPUDeadlineAnchorCustody,
+                kernel=gpu_kernel.GPUDeadlineKernelCustody,
+                snapshot=gpu_kernel.GPUAnchorSnapshot,
+                kernel_snapshot=gpu_kernel.GPUKernelSnapshot,
+                profile=ANCHOR_PROFILE,
+                anchor_event="GPUDeadlineAnchor",
+                kernel_event="GPUDeadlineKernel",
+                anchor_slot="gpu_deadline_anchor_custody",
+                kernel_slot="gpu_deadline_kernel_custody",
+            )
+        from gpu_platform_evidence.runtime_sandbox_kernel import ANCHOR_PROFILE as CPU_PROFILE
+
+        from gpu_platform_agent import runtime_sandbox_kernel as cpu_kernel
+
+        return SimpleNamespace(
+            anchor=cpu_kernel.SandboxDeadlineAnchorCustody,
+            kernel=cpu_kernel.SandboxDeadlineKernelCustody,
+            snapshot=cpu_kernel.SandboxAnchorSnapshot,
+            kernel_snapshot=cpu_kernel.SandboxKernelSnapshot,
+            profile=CPU_PROFILE,
+            anchor_event="SandboxDeadlineAnchor",
+            kernel_event="SandboxDeadlineKernel",
+            anchor_slot="sandbox_anchor_custody",
+            kernel_slot="sandbox_kernel_custody",
+        )
+
     def _current(self, lease, *, admission, lower=None):
         check(self.reader.plan.sha256 == self.plan_sha256)
+        if self.plan.gpu_managed:
+            self._kernel_types()  # Original stream/mode after every slow effect/read.
         boot = self.reader.boot()
         if admission and type(self.plan.target) is SandboxExecutionTarget:
             check(not self.authority.sandbox_recovery_only)
@@ -89,10 +190,10 @@ class SystemdDeadlineInstaller:
 
     def _dispatch(self, operation, command):
         kernel = {}
-        if type(self.plan.target) is SandboxExecutionTarget and operation in contract.UNIT_CREATES:
-            from gpu_platform_evidence.runtime_sandbox_kernel import ANCHOR_PROFILE
-
-            kernel = {"kernel_identity_profile": ANCHOR_PROFILE}
+        if operation in contract.UNIT_CREATES:
+            types = self._kernel_types()
+            if types is not None:
+                kernel = {"kernel_identity_profile": types.profile}
         self._append(
             "Dispatch",
             operation,
@@ -131,12 +232,13 @@ class SystemdDeadlineInstaller:
                 now = self._current(lease, admission=True, lower=began)
                 commands = self.plan.commands(now)
                 command = commands[role == "timer"]
+                types = self._kernel_types()
                 # Timer must refer to this original observed anchor, not a name lookup.
                 if role == "timer":
                     owner = self._entry("deadline-anchor")
                     check(owner is not None and owner["exit_code"] == 0)
                     check(self.reader.identity(self.plan.service) == owner["invocations"]["anchor"])
-                    if type(self.plan.target) is SandboxExecutionTarget:
+                    if types is not None:
                         self._original_anchor().inspect(self.plan.target)
                 self._dispatch(operation, command)
                 ready = self._current(lease, admission=True, lower=now)
@@ -149,38 +251,30 @@ class SystemdDeadlineInstaller:
                 )
                 # Observation is durable even if permission/clock changes or Receipt is lost.
                 final = self._current(lease, admission=True, lower=ready)
-                if type(self.plan.target) is SandboxExecutionTarget:
+                if types is not None:
                     if role == "anchor":
-                        from gpu_platform_agent.runtime_sandbox_kernel import (
-                            SandboxDeadlineAnchorCustody,
-                        )
-
-                        check(self.authority.sandbox_anchor_custody is None)
-                        held = SandboxDeadlineAnchorCustody.capture(self.reader, pin)
-                        self.authority.sandbox_anchor_custody = held
+                        check(getattr(self.authority, types.anchor_slot) is None)
+                        held = types.anchor.capture(self.reader, pin)
+                        setattr(self.authority, types.anchor_slot, held)
                         self._current(lease, admission=True, lower=final)
                         raw_kernel = held.original.record()
                         self.authority.journal.append(
-                            "SandboxDeadlineAnchor",
+                            types.anchor_event,
                             contract.anchor_record_id(self.authority.journal.binding, raw_kernel),
                             raw_kernel,
                         )
                     else:
-                        from gpu_platform_agent.runtime_sandbox_kernel import (
-                            SandboxDeadlineKernelCustody,
-                        )
-
                         held = self._original_anchor()
-                        check(self.authority.sandbox_kernel_custody is None)
-                        custody = SandboxDeadlineKernelCustody.from_anchor(held, pin)
-                        self.authority.sandbox_kernel_custody = custody
+                        check(getattr(self.authority, types.kernel_slot) is None)
+                        custody = types.kernel.from_anchor(held, pin)
+                        setattr(self.authority, types.kernel_slot, custody)
                         self._current(lease, admission=True, lower=final)
                         self.reader.inspect(
                             owner["invocations"]["anchor"], pin, now=aware(self.clock())
                         )
                         raw_kernel = custody.original.record()
                         self.authority.journal.append(
-                            "SandboxDeadlineKernel",
+                            types.kernel_event,
                             contract.kernel_record_id(self.authority.journal.binding, raw_kernel),
                             raw_kernel,
                         )
@@ -192,11 +286,9 @@ class SystemdDeadlineInstaller:
                         owner["invocations"]["anchor"], pin, now=aware(self.clock())
                     )
                     self._current(lease, admission=True, lower=final)
-                if type(self.plan.target) is SandboxExecutionTarget:
-                    retained = (
-                        self.authority.sandbox_anchor_custody
-                        if role == "anchor"
-                        else self.authority.sandbox_kernel_custody
+                if types is not None:
+                    retained = getattr(
+                        self.authority, types.anchor_slot if role == "anchor" else types.kernel_slot
                     )
                     check(retained is not None)
                     retained.inspect(self.plan.target)
@@ -259,21 +351,17 @@ class SystemdDeadlineInstaller:
 
     def _original_anchor(self):
         """Restore only the signed first observation, never capture/lookup on retry."""
-        from gpu_platform_agent.runtime_sandbox_kernel import (
-            SandboxAnchorSnapshot,
-            SandboxDeadlineAnchorCustody,
-        )
-
+        types = self._kernel_types()
+        check(types is not None)
         state = self.authority.journal.state()
-        check(type(self.plan.target) is SandboxExecutionTarget)
         raw = state.get("deadline_anchor")
         check(raw is not None)
-        original = SandboxAnchorSnapshot.from_record(raw)
-        held = self.authority.sandbox_anchor_custody
+        original = types.snapshot.from_record(raw)
+        held = getattr(self.authority, types.anchor_slot)
         if held is None:
-            held = SandboxDeadlineAnchorCustody(self.reader, original)
-            self.authority.sandbox_anchor_custody = held
-        check(type(held) is SandboxDeadlineAnchorCustody and held.original == original)
+            held = types.anchor(self.reader, original)
+            setattr(self.authority, types.anchor_slot, held)
+        check(type(held) is types.anchor and held.original == original)
         held.inspect(self.plan.target)
         return held
 
@@ -348,22 +436,15 @@ class SystemdDeadlineInstaller:
                 raw = self.authority.journal.state().get("deadline_kernel")
                 if anchor.get("kernel_identity_required") is True:
                     check(raw is not None and timer.get("kernel_identity_required") is True)
-                custody = self.authority.sandbox_kernel_custody
+                types = self._kernel_types()
+                custody = None if types is None else getattr(self.authority, types.kernel_slot)
                 if raw is not None:
-                    from gpu_platform_agent.runtime_sandbox_kernel import (
-                        SandboxDeadlineKernelCustody,
-                        SandboxKernelSnapshot,
-                    )
-
-                    check(type(self.plan.target) is SandboxExecutionTarget)
-                    original = SandboxKernelSnapshot.from_record(raw)
+                    check(types is not None)
+                    original = types.kernel_snapshot.from_record(raw)
                     if custody is None:
-                        custody = SandboxDeadlineKernelCustody(self.reader, original)
-                        self.authority.sandbox_kernel_custody = custody
-                    check(
-                        type(custody) is SandboxDeadlineKernelCustody
-                        and custody.original == original
-                    )
+                        custody = types.kernel(self.reader, original)
+                        setattr(self.authority, types.kernel_slot, custody)
+                    check(type(custody) is types.kernel and custody.original == original)
                     custody.inspect(self.plan.target)
                 else:
                     check(custody is None)

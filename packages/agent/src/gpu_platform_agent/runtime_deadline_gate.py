@@ -39,9 +39,16 @@ class RuntimeDeadlineGate:
                 )
             check(service_invocation != timer_invocation)
             if kernel_custody is not None:
+                from gpu_platform_agent.runtime_gpu_deadline_kernel import GPUDeadlineKernelCustody
                 from gpu_platform_agent.runtime_sandbox_kernel import SandboxDeadlineKernelCustody
 
-                check(type(kernel_custody) is SandboxDeadlineKernelCustody)
+                check(
+                    type(kernel_custody) in {SandboxDeadlineKernelCustody, GPUDeadlineKernelCustody}
+                )
+                check(
+                    (type(kernel_custody) is GPUDeadlineKernelCustody)
+                    == (type(reader.plan.target) is RuntimeTarget)
+                )
                 check(kernel_custody.reader is reader)
                 check(kernel_custody.original.service_invocation == service_invocation)
                 check(kernel_custody.original.timer_invocation == timer_invocation)

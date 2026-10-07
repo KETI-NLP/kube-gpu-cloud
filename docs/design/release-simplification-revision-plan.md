@@ -1,5 +1,19 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
+## v0.399 필수 GPU deadline producer와 남은 운영 연결
+
+[설계](runtime-gpu-deadline-kernel-v0399.md)/[검증](../evidence/runtime-gpu-deadline-kernel-v0399-2026-10-07.json).
+
+기존 signed dispatch journal/OS installer/pidfd·cgroup mechanics에 원래 GPU deadline producer를 연결했다.
+별도 observer/권위/회계기를 만들거나 CPU/fixture 양성으로 GPU current를 대체하지 않는다.
+최초 효과 전 trusted 원래 host/runtime/shim과 같은 private stream을 확인하며 과거 unmarked 이력을 승격하지 않는다.
+현재 권한·CAS·원래 handles/Unknown·중앙 회계는 유지한다. metadata 복원은 전체 owner 복구가 아니다.
+같은 관련21파일 source732/732·새 wheel-only732/732·추가32건 양쪽 통과다. 전체10,513은 수집만이다.
+새 /tmp PG offline 재시작6/dump restore·정적/보호 검사 통과다. 이번 actual/보존35DB 접촉0이다.
+다음 concrete GPU native-current/source/deadline·기존 issuer driver-FD 연결과 전체 owner/Owned 복구다.
+이후 actual P1 집행/전체 반환/적격 중앙 정산·멀티노드 → 동일 actual P2 → P3/RC·최종 전체 회귀다.
+과거 미확정 실패는 보존한다. 같은 승인 반복·진단 부가 기능·fixture 수용 승격으로 필수 완료를 미루지 않는다.
+
 ## v0.398 원래 경로의 최초 실패 관측과 다음 필수 구현
 
 [설계](runtime-source-diagnostic-v0398.md)/[검증](../evidence/runtime-source-diagnostic-v0398-2026-10-07.json).

@@ -1,6 +1,22 @@
 # GPT-5.6-Sol High 개발 인계서
 
-**현재 개발 v0.398 / actual 마지막 수용 image v0.350 / DB schema062:**
+**현재 개발 v0.399 / actual 마지막 수용 image v0.350 / DB schema062:**
+
+[현재 상태](../../design/status.md)/[설계](../../design/runtime-gpu-deadline-kernel-v0399.md)/[검증](../../evidence/runtime-gpu-deadline-kernel-v0399-2026-10-07.json).
+
+기준 `fa9280396fa1308a42d3f7086ed6a5eace45e60e`. 원래 GPU deadline의 최초 kernel producer를
+기존 signed journal/OS installer에 연결했다. 같은 original host/runtime/shim/private stream을 사용하고
+원래 pidfd/cgroup handles와 signed snapshot만 재사용한다. legacy 승격·CPU 양성 fallback 없음이다.
+현재 권한·CAS·원래 이력/Unknown·중앙 회계 유지다. 아직 concrete GPU current/전체 owner 복구는 아니다.
+관련21파일 source732/732·새 wheel-only732/732·추가32건 양쪽 통과·제품 module372 새 prefix다.
+전체418파일10,513은 수집만이다. 새 /tmp PG offline 재시작6/dump restore·정적/보호 검사 통과다.
+최종 계획·JUnit·SHA는 현재 status/검증 자료를 따른다. 예비/소스/설치 수는 합산하지 않는다.
+이번 actual/보존35DB 접촉0·actual image350/payload9b8e9c8/nativepair365 미재배포·첫 배포판 미완료다.
+다음 P1-O3 concrete GPU native-current/source/deadline·기존 issuer driver-FD 연결/전체 owner·Owned 복구 →
+actual P1 GPU/적격 중앙 정산·멀티노드 → 동일 actual P2 → P3/RC다. 과거 미확정 실패는 보존한다.
+같은 승인 재요청 없이 actual 효과 전 현재 대상/권한/영향을 대조한다.
+
+**이력 개발 v0.398 / actual 마지막 수용 image v0.350 / DB schema062:**
 
 [현재 상태](../../design/status.md)/[설계](../../design/runtime-source-diagnostic-v0398.md)/[검증](../../evidence/runtime-source-diagnostic-v0398-2026-10-07.json).
 

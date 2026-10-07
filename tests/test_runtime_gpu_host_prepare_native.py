@@ -58,6 +58,9 @@ def native(setup, monkeypatch):
     runtime.admission = OriginalGPUHostAdmission(runtime)
     s.owner.bind_host_admission(runtime.admission)
     s.node.handler.installer.run = s.prepared[7][2].installer.run
+    monkeypatch.setattr(s.node.handler.installer, "require_gpu_kernel", lambda *_: None)
+    # Existing root/deadline/grant ordering fixture has TEST OS ports only.
+    # Real mandatory GPU kernel linkage is covered in its dedicated tests.
     s.node.device.kernel = s.kernel
     monkeypatch.setattr(
         s.kernel,

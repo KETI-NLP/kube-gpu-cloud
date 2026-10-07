@@ -45,9 +45,11 @@ oracle = launch.oracle
 base = central.setup
 
 
-def os_fixture(target):
+def os_fixture(target, *, gpu_managed=False):
     with open("/usr/bin/sleep", "rb") as stream:
-        plan = DeadlinePlan(target, hashlib.sha256(stream.read()).hexdigest())
+        plan = DeadlinePlan(
+            target, hashlib.sha256(stream.read()).hexdigest(), gpu_managed=gpu_managed
+        )
     paths = {
         plan.service: "/org/freedesktop/systemd1/unit/root",
         plan.timer: "/org/freedesktop/systemd1/unit/timer",
@@ -79,7 +81,7 @@ def os_fixture(target):
         ("Delegate", "b", True),
         ("TimeoutStopUSec", "t", 1000000),
         ("RuntimeMaxUSec", "t", 10000000),
-        ("ControlGroup", "s", "/system.slice/" + plan.service),
+        ("ControlGroup", "s", plan.anchor_group),
         ("MainPID", "u", 100),
         (
             "ExecStart",
@@ -88,6 +90,15 @@ def os_fixture(target):
         ),
     ]:
         prop(root, "Service", name, signature, value)
+    if gpu_managed:
+        parent = "/org/freedesktop/systemd1/unit/gpuparent"
+        paths[plan.parent_unit] = parent
+        prop(parent, "Unit", "Id", "s", plan.parent_unit)
+        prop(parent, "Unit", "InvocationID", "ay", [4] * 16)
+        prop(parent, "Unit", "ActiveState", "s", "active")
+        prop(parent, "Unit", "SubState", "s", "active")
+        prop(parent, "Slice", "ControlGroup", "s", plan.anchor_group.rsplit("/", 1)[0])
+        prop(root, "Service", "Slice", "s", plan.parent_unit)
     prop(timer, "Unit", "SubState", "s", "waiting")
     for name, signature, value in [
         ("Unit", "s", plan.stop_service),
@@ -118,7 +129,7 @@ def os_fixture(target):
         ("ExecMainExitTimestamp", "t", usec(target.binding.deadline)),
     ]:
         prop(helper, "Service", name, signature, value)
-    active, calls, hooks = set(), [], [lambda *_: None]
+    active, calls, hooks = ({plan.parent_unit} if gpu_managed else set()), [], [lambda *_: None]
 
     def read(args):
         if args[4] == "call":

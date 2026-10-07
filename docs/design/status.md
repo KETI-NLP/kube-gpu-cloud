@@ -1,4 +1,35 @@
-# v0.398 현재 구현 — 원래 source의 제한된 최초 실패 진단
+# v0.399 현재 구현 — 원래 GPU deadline 커널 producer
+
+[설계](runtime-gpu-deadline-kernel-v0399.md)/[검증](../evidence/runtime-gpu-deadline-kernel-v0399-2026-10-07.json).
+
+2026-10-07 KST, 기준 `fa9280396fa1308a42d3f7086ed6a5eace45e60e`/개발 v0.399/DB schema062.
+원래 host/runtime/shim의 trusted 설치가 첫 효과 전 같은 private manager/reader를 pin한다.
+GPU 전용 닫힌 anchor/kernel profile을 기존 signed journal·lease·OS installer에 연결했다.
+첫 dispatch의 original PID birth/boot/cgroup2/pidfd를 한 번 capture하고 같은 handles를 timer로 이관한다.
+GPU 이력 복원은 signed original snapshot만 쓰며 legacy unmarked 승격·CPU 양성 fallback은 없다.
+느린 I/O 뒤 현재 권한·원래 stream/mode를 재검사하고 손실/철회 뒤 원래 handles/Unknown을 보존한다.
+CPU 기존 wire/record ID/state·중앙 usage/release·원장·Credit·CAS·불변 감사·원자 회계는 유지한다.
+kernel producer는 full GPU native-current/driver-FD provider나 실행·fence·물리 반환·정산 권위가 아니다.
+고정 source1,251·관련21파일 **732 수집/실행/통과**·708.235초다.
+새 wheel-only 동일21파일 **732 수집/실행/통과**·394.181초다. 실패/오류/skip0·추가32건 양쪽 통과다.
+각 원래 네 Popen 모두 terminal·소스 전후 동일·설치본 제품 module372 새 prefix·개발 제품 bridge 없음이다.
+wheel만 같은 고정 소스 JUnit fixture 포함 시간으로 균형 재배치했다. 동일 모듈/사례·파일 내부 순서/권한/timeout 유지다.
+전체418파일 **10,513은 수집만**이며 전체 회귀 묶음 실행/통과0이다. 예비/소스/설치 수는 합산하지 않는다.
+예비25건13/12는 TEST parent InvocationID 누락이었고 원문을 보존했다. 제품 조건 완화 없이 보정했고 최종 수에 합산하지 않는다.
+fresh offline7제품/31의존성/27entrypoint/611payload·새 /tmp PG API/CLI/worker 재시작6/dump restore,
+Ruff/format1,082/비증분 mypy535·보호63/원본11/동결45/native62/history 통과다.
+OS/PID1/root/private manager/kernel 양성은 명시적 TEST다. metadata 복원은 whole owner/Owned 복구가 아니다.
+
+이번 actual 요청/exec/host/mount/RBAC/NET/BPF/GPU/managed DB/Unknown 변경0·보존35DB 접촉0이다.
+과거 FD census/image350/payload9b8e9c8/native pair365는 새 검증/배포가 아니다. 첫 배포판 미완료다.
+다음 P1-O3 **처음 node/bootstrap 전 concrete GPU native-current/source/deadline binding과 기존 issuer driver-FD 연결**,
+**전체 original owner/Owned parent/root/app 복구** 및 관련·설치본 실패/race/restart 시험이다.
+과거 v397 publication/v396 종료 실패는 원인 미확정으로 보존하고 재발 시 원래 단계 진단과 대조한다.
+이어 actual GPU 집행/철회/race/restart/전체 반환·적격 중앙 비영 정산/지원 멀티노드 →
+동일 actual P2 공식 offline API/CLI/worker 여정 → P3 복구/RPO/RTO/고정 RC·최종 전체 회귀다.
+이미 승인된 동일 host 조합은 재요청하지 않으며 actual 효과 직전 최신 대상/권한/영향을 대조한다.
+
+# v0.398 이력 — 원래 source의 제한된 최초 실패 진단
 
 [설계](runtime-source-diagnostic-v0398.md)/[검증](../evidence/runtime-source-diagnostic-v0398-2026-10-07.json).
 

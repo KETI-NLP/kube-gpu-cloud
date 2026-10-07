@@ -77,11 +77,17 @@ def allocation_record_id(binding, value):
 
 
 def kernel_record_id(binding, value):
-    return digest({"scope": binding, "kind": "SandboxDeadlineKernel", "snapshot": digest(value)})
+    from gpu_platform_evidence.runtime_gpu_deadline_kernel import PROFILE as GPU_PROFILE
+
+    kind = "GPUDeadlineKernel" if value.get("profile") == GPU_PROFILE else "SandboxDeadlineKernel"
+    return digest({"scope": binding, "kind": kind, "snapshot": digest(value)})
 
 
 def anchor_record_id(binding, value):
-    return digest({"scope": binding, "kind": "SandboxDeadlineAnchor", "snapshot": digest(value)})
+    from gpu_platform_evidence.runtime_gpu_deadline_kernel import ANCHOR_PROFILE as GPU_PROFILE
+
+    kind = "GPUDeadlineAnchor" if value.get("profile") == GPU_PROFILE else "SandboxDeadlineAnchor"
+    return digest({"scope": binding, "kind": kind, "snapshot": digest(value)})
 
 
 def process_record_id(binding, value):
@@ -185,8 +191,11 @@ def replay(bundle, binding, journal_key, expected_head=None):
             require(owner.get("process_identity_required") is True and owner["exit_code"] is None)
             require(not operations.keys() & (NATIVE_OPERATIONS - {"create"}))
             sandbox_process = payload
-        elif body["kind"] == "SandboxDeadlineAnchor":
-            anchor_snapshot(payload)
+        elif body["kind"] in {"SandboxDeadlineAnchor", "GPUDeadlineAnchor"}:
+            from gpu_platform_evidence import runtime_gpu_deadline_kernel as gpu_deadline
+
+            gpu = body["kind"] == "GPUDeadlineAnchor"
+            (gpu_deadline.anchor_snapshot if gpu else anchor_snapshot)(payload)
             require(
                 deadline_anchor is None and not operations.keys() & (NATIVE_OPERATIONS | UNIT_STOPS)
             )
@@ -195,11 +204,19 @@ def replay(bundle, binding, journal_key, expected_head=None):
             require(op == anchor_record_id(binding, payload))
             owner = operations.get("deadline-anchor", {})
             require(owner.get("kernel_identity_required") is True and owner["exit_code"] is None)
+            require(
+                owner.get("kernel_identity_profile", ANCHOR_PROFILE)
+                == (gpu_deadline.ANCHOR_PROFILE if gpu else ANCHOR_PROFILE)
+            )
             require(owner["plan_sha256"] == payload["plan_sha256"])
             require(owner["invocations"] == {"anchor": payload["service_invocation"]})
             deadline_anchor = payload
-        elif body["kind"] == "SandboxDeadlineKernel":
-            kernel_snapshot(payload)
+        elif body["kind"] in {"SandboxDeadlineKernel", "GPUDeadlineKernel"}:
+            from gpu_platform_evidence import runtime_gpu_deadline_kernel as gpu_deadline
+
+            gpu = body["kind"] == "GPUDeadlineKernel"
+            profile = gpu_deadline.ANCHOR_PROFILE if gpu else ANCHOR_PROFILE
+            (gpu_deadline.snapshot if gpu else kernel_snapshot)(payload)
             require(
                 deadline_kernel is None and not operations.keys() & (NATIVE_OPERATIONS | UNIT_STOPS)
             )
@@ -208,11 +225,12 @@ def replay(bundle, binding, journal_key, expected_head=None):
             require(op == kernel_record_id(binding, payload))
             for role in ("anchor", "timer"):
                 owner = operations.get("deadline-" + role, {})
+                require(owner.get("kernel_identity_profile", ANCHOR_PROFILE) == profile)
                 if role == "timer" and owner.get("kernel_identity_required") is True:
                     require(owner["exit_code"] is None and deadline_anchor is not None)
                     require(
                         {k: v for k, v in payload.items() if k != "timer_invocation"}
-                        | {"profile": ANCHOR_PROFILE}
+                        | {"profile": profile}
                         == deadline_anchor
                     )
                 else:
@@ -291,9 +309,13 @@ def replay(bundle, binding, journal_key, expected_head=None):
                     + (" kernel_identity_profile" if kernel_required else ""),
                 )
                 if kernel_required:
+                    from gpu_platform_evidence.runtime_gpu_deadline_kernel import (
+                        ANCHOR_PROFILE as GPU_PROFILE,
+                    )
+
                     require(
                         operation in UNIT_CREATES
-                        and payload["kernel_identity_profile"] == ANCHOR_PROFILE
+                        and payload["kernel_identity_profile"] in {ANCHOR_PROFILE, GPU_PROFILE}
                     )
                 if operation == "deadline-timer":
                     require(
@@ -302,6 +324,13 @@ def replay(bundle, binding, journal_key, expected_head=None):
                             "kernel_identity_required", False
                         )
                     )
+                    if kernel_required:
+                        require(
+                            payload["kernel_identity_profile"]
+                            == operations["deadline-anchor"].get(
+                                "kernel_identity_profile", ANCHOR_PROFILE
+                            )
+                        )
                 sha(payload["plan_sha256"])
                 sha(payload["command_sha256"])
                 require(
@@ -376,6 +405,10 @@ def replay(bundle, binding, journal_key, expected_head=None):
                 )
                 if kernel_required:
                     operations[operation]["kernel_identity_required"] = True
+                    if payload["kernel_identity_profile"] != ANCHOR_PROFILE:
+                        operations[operation]["kernel_identity_profile"] = payload[
+                            "kernel_identity_profile"
+                        ]
         elif body["kind"] == "DeadlineHelper":
             shape(payload, "plan_sha256 invocations")
             sha(payload["plan_sha256"])

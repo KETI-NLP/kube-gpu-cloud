@@ -251,6 +251,8 @@ class OriginalGPUHostRuntime:
             authority.bind_gpu_host_admission(self.admission)
             caller_scope()
             self.current()
+            node.handler.installer.require_gpu_kernel(self, node.handler.original_shim)
+            caller_scope()
             self._install_boundary(node, creation_lease, policy)
             for role in ("anchor", "timer"):
                 caller_scope()
