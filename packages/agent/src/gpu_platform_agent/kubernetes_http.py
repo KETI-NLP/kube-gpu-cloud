@@ -13,6 +13,7 @@ from pathlib import Path
 from typing import Protocol
 
 from gpu_platform_agent.journal import ProtocolError
+from gpu_platform_agent.pinned_https import PinnedHTTPSHandler, literal_address
 from gpu_platform_agent.strict_json import decode_json
 
 
@@ -113,14 +114,26 @@ class CpuConfig:
 class KubernetesHTTPS:
     def __init__(self, config: TLSConfig):
         self.config = config
+        try:
+            connect_address = config["connect_address"]
+        except KeyError:
+            connect_address = None
+        if connect_address is not None:
+            literal_address(connect_address)
+            if urllib.parse.urlsplit(config["server"]).scheme != "https":
+                raise ProtocolError("pinned Kubernetes HTTPS required")
         ca = Path(config["ca_file"])
-        if hashlib.sha256(ca.read_bytes()).hexdigest() != config["ca_sha256"]:
+        raw = ca.read_bytes()
+        if hashlib.sha256(raw).hexdigest() != config["ca_sha256"]:
             raise ProtocolError("CA bundle mismatch")
-        context = ssl.create_default_context(cafile=str(ca))
+        # Use the SAME bytes that matched the pin, not a second path open.
+        context = ssl.create_default_context(cadata=raw.decode("ascii"))
         self.http = urllib.request.build_opener(
             urllib.request.ProxyHandler({}),
             NoRedirect(),
-            urllib.request.HTTPSHandler(context=context),
+            PinnedHTTPSHandler(context, connect_address)
+            if connect_address is not None
+            else urllib.request.HTTPSHandler(context=context),
         )
 
     def logs(self, namespace, pod, container="main"):

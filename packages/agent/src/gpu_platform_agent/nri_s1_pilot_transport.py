@@ -6,7 +6,6 @@ equal, exact identity snapshots succeed through the pinned endpoint and CA.
 """
 
 import hashlib
-import ipaddress
 import os
 import re
 import ssl
@@ -19,7 +18,7 @@ from gpu_platform_agent.journal import ProtocolError
 from gpu_platform_agent.kubernetes_http import KubernetesHTTPS, NoRedirect
 from gpu_platform_agent.nri_s1_preflight import inspect_pilot_identity
 from gpu_platform_agent.nri_s1_review import pilot_scope, validate_pilot_target
-from gpu_platform_agent.pinned_https import PinnedHTTPSHandler
+from gpu_platform_agent.pinned_https import PinnedHTTPSHandler, literal_address
 
 MAX_CA_BYTES = 1024 * 1024
 
@@ -85,16 +84,7 @@ class PilotTLSConfig:
         }
         if connect_address is not None:
             try:
-                if type(connect_address) is not str:
-                    raise ValueError()
-                address = ipaddress.ip_address(connect_address)
-                if (
-                    str(address) != connect_address
-                    or "%" in connect_address
-                    or address.is_unspecified
-                    or address.is_multicast
-                ):
-                    raise ValueError()
+                literal_address(connect_address)
             except ValueError:
                 raise ProtocolError("literal pilot TLS destination required") from None
             # Independent trusted installation pin, not an incoming request.

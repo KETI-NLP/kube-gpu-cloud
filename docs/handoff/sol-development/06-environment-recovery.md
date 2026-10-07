@@ -1,6 +1,19 @@
 # 06 — 환경·보존·실제 시험·장애 복구 인계
 
-## v0.432 현재 — 정식 view 복원과 자격 부재 Owned 종료
+## v0.433 현재 — same Rancher 목적지와 원문 보존
+
+[설계](../../design/runtime-execution-tls-v0433.md)/[검증](../../evidence/runtime-execution-tls-v0433-2026-10-08.json).
+같은 승인 hostPID/Unconfined/세 capability/RO host root/RW exact parent 조합을 효과 전후 현재 UID·boot·Ready·권한과 대조했다.
+새 leaf만 공식 offline 설치했다. 자격은 same 격리 system namespace private emptyDir뿐이며 host token0이다.
+원래 Rancher URL/SNI/CA와 literal10.1.92.12:443·해당 Pod UID egress만 사용했다. DNS/hosts/setns/host namespace 설정 변경0이다.
+actual GET5·잘못된 hostname/token 경로 부재 거절·404 보존이다. 새 daemon/unit/source/S1·DB/rollout0이다.
+임시 Pod/정책/private 자격만 known UID로 정리했다. 독립 RO helper가 네 S1/log/prefix·pin과 새44files hash를 대조했다.
+SQL001..062/lock·원본11/동결45/native62/history·v432 private182를 보존했다. 보존35/managed PostgreSQL 접촉0이다.
+삭제·exit·404·ACK를 fence/물리 반환/정산으로 채택하지 않으며 기존 Unknown/Credit/slot은 불변이다.
+다음 original source/session·signed first/restore custody 공급·적격 사용자 LWS → actual GPU/반환/중앙 정산→same P2/P3/RC다.
+동일 승인 재질문 없음·CNI NET_ADMIN/NET_RAW 확대 해석 없음이다.
+
+## v0.432 이력 — 정식 view 복원과 자격 부재 Owned 종료
 
 [설계](../../design/runtime-host-environment-v0432.md)/[검증](../../evidence/runtime-host-environment-v0432-2026-10-08.json).
 same cluster/node UID·boot/Ready/subject·API350·원래 pin을 효과 전후 대조했다. 승인된 host 조합은 재질문하지 않는다.

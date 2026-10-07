@@ -1,4 +1,32 @@
-# v0.432 현재 — 정식 host 환경과 실제 기동·Owned 종료 수용
+# v0.433 현재 — 실행 TLS 연결 보정과 실제 Rancher 조회 수용
+
+[설계](runtime-execution-tls-v0433.md)/[검증](../evidence/runtime-execution-tls-v0433-2026-10-08.json).
+기준 `9c70a5b6f16fbd4138179eb4649ddbe7e10e2927`/개발 v0.433/schema062.
+실행 설정에 실제 Rancher proxy 경로와 선택 literal TLS 목적지를 연결했다.
+source/운영자 자격 분리·원래 Host/SNI/CA·redirect/proxy 거절·현재 권한/중앙/native 경계는 유지한다.
+Kubernetes CA pin과 SSL context는 같은 읽은 bytes를 사용해 경로 재열기 경쟁을 제거했다.
+새 권위/회계기·source/history 생성·Unknown 우회는 없다.
+
+고정1,317·관련13파일 source/새 offline7제품31의존성 prefix 각각 **366 수집/실행/통과**·신규54 양쪽 통과다.
+원래4 Popen씩 terminal·raw ID 동일·128.705/124.164초·635payload/module389다.
+Ruff/format1,153/mypy559·보호63/11/45/native62/history·직전 private182 통과다.
+전체458파일 **11,661은 수집만**·전체 실행/통과0·TEST bridge/공식 all-child 사용자 여정 미수용이다.
+예비216 중215 통과/TEST CA mode1 실패·교정54 통과·private 계획 파일명 오류는 별도 보존하고 합산하지 않는다.
+
+actual 같은 승인 host 조합·cluster/두 node UID·boot/Ready·subject/API350·원래 pin을 대조했다.
+새635payload leaf를 한 번 설치했고 generic KubernetesHTTPS의 실제 Rancher TLS **정상 GET5**를 확인했다.
+잘못된 hostname TLS 거절·token 경로 제거 후 요청 거절·404 보존이다. DNS/hosts/setns 변경0이다.
+Pod create1/label CAS1/policy create1/known UID delete2·dryrun2, 임시 자격 정리·독립 RO 보존 대조 완료다.
+기존 네 S1/log/prefix·pin/history는 보존됐다. 새 daemon/unit/source/S1·API/worker/DB/RBAC rollout0이다.
+보존35/managed PostgreSQL 접촉0·기존 Unknown/Credit/slot/source 변경0이다.
+실제 source/permission·GPU/NRI/BPF/CNI/user LWS·fence/전체 반환/비영 정산 수용은 아니다.
+
+다음 **P1-O3 original source/session·signed first/restore custody의 공식 공급·적격 사용자 LWS 연결**이다.
+현재 host custody 부재를 복구 Known으로 채우지 않고 원래 API/키/내구 경로로 최초 공급을 검증한다.
+이어 actual GPU/whole-owner/독립 fence/전체 반환/기존 중앙 적격 비영 정산·멀티노드 → same P2→P3/RC·최종 전체 회귀다.
+첫 배포판 미완료·동일 승인 재질문 없음·CNI NET_ADMIN/NET_RAW 확대 해석 없음이다.
+
+# v0.432 이력 — 정식 host 환경과 실제 기동·Owned 종료 수용
 
 [설계](runtime-host-environment-v0432.md)/[검증](../evidence/runtime-host-environment-v0432-2026-10-08.json).
 기준 `bf7356e25a086421b0d4924ad3a5fcde79bf289a`/개발 v0.432/schema062.

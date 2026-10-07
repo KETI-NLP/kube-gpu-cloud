@@ -16,6 +16,7 @@ from gpu_platform_evidence import canonical
 from gpu_platform_agent.allocation_outbox import AllocationOutbox
 from gpu_platform_agent.journal import ProtocolError
 from gpu_platform_agent.kubernetes_http import NoRedirect
+from gpu_platform_agent.pinned_https import PinnedHTTPSHandler, literal_address
 from gpu_platform_agent.release_outbox import ReleaseOutbox
 from gpu_platform_agent.strict_json import decode_json
 
@@ -74,7 +75,17 @@ def read_token(path):
 
 
 class AuthorityRemote:
-    def __init__(self, kind, server, token, *, ca_file=None, ca_sha256=None, opener=None):
+    def __init__(
+        self,
+        kind,
+        server,
+        token,
+        *,
+        ca_file=None,
+        ca_sha256=None,
+        connect_address=None,
+        opener=None,
+    ):
         if kind not in {"allocation", "release"}:
             raise ValueError("UnsupportedAuthorityKind")
         if not token or any(character.isspace() for character in token):
@@ -93,6 +104,10 @@ class AuthorityRemote:
             or parsed.path not in {"", "/"}
         ):
             raise ValueError("FixedAuthorityOriginRequired")
+        if connect_address is not None:
+            if parsed.scheme != "https" or ca_file is None or ca_sha256 is None:
+                raise ValueError("PinnedAuthorityTLSRequired")
+            literal_address(connect_address)
         context = None
         if parsed.scheme == "https":
             if ca_file is None or ca_sha256 is None:
@@ -109,16 +124,23 @@ class AuthorityRemote:
         self.kind = kind
         self.server = server.rstrip("/")
         self.token = token
+        self.connect_address = self._connect_address = connect_address
         if opener is not None:
             self.http = opener
         else:
             handlers = [urllib.request.ProxyHandler({}), NoRedirect()]
             if parsed.scheme == "https":
                 assert context is not None
-                handlers.append(urllib.request.HTTPSHandler(context=context))
+                handlers.append(
+                    PinnedHTTPSHandler(context, connect_address)
+                    if connect_address is not None
+                    else urllib.request.HTTPSHandler(context=context)
+                )
             self.http = urllib.request.build_opener(*handlers)
 
     def request(self, path, body=None):
+        if self.connect_address != self._connect_address:
+            raise ValueError("AuthorityDestinationChanged")
         request = urllib.request.Request(
             self.server + path,
             data=canonical(body) if body is not None else None,

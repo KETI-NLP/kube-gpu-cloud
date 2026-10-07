@@ -2,7 +2,14 @@
 
 **개발 인계:** [GPT-5.6-Sol High 상세 인계서](docs/handoff/sol-development/README.md)에서 전체 구조·현재 계약·구현 위치·남은 티켓·시험/환경 복구 안내를 읽는다. 기준 인계는 `bae0e6a` / v0.93 / schema053이고, 최신 구현은 status 상단과 `git log -1`을 따른다.
 
-현재 개발 v0.432/schema062: [정식 host cgroup/TLS 환경과 실제 metadata 수용](docs/design/runtime-host-environment-v0432.md).
+현재 개발 v0.433/schema062: [실행 TLS 보정과 실제 Rancher 연결](docs/design/runtime-execution-tls-v0433.md).
+source/운영자/Kubernetes의 선택 literal TLS·Rancher proxy 경로를 연결했고 원래 TLS/권한/회계 경계는 유지한다.
+관련 source/새 offline 설치본 각각366/366·신규54·전체11,661은 수집만이다.
+actual 새635payload의 Rancher GET5·hostname/token 부재 거절·known UID 임시 대상 정리·네 S1/log/prefix 보존이다.
+GPU/user LWS/반환/비영 정산은 미완료다. 다음 original source/session/signed custody 공급·적격 LWS→actual P1→same P2→P3/RC다.
+[최신 status](docs/design/status.md)/[검증](docs/evidence/runtime-execution-tls-v0433-2026-10-08.json)을 따른다.
+
+이력 개발 v0.432/schema062: [정식 host cgroup/TLS 환경과 실제 metadata 수용](docs/design/runtime-host-environment-v0432.md).
 정식 host CLI actual 준비 응답/exit0·view 복원·Owned Exited0·token 부재 원래 parent job done을 검증했다.
 임시 driver setns/DNS·hosts mount 없이 같은 승인 범위를 사용했고 원문/pin 보존·known UID 임시 Pod/정책 정리 완료다.
 관련 source/새 offline 설치본 각각363/363·신규42·전체11,607은 수집만이다. GPU/LWS/반환/비영 정산 수용은 미완료다.

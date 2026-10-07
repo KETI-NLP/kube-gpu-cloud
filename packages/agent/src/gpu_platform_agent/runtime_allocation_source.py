@@ -17,6 +17,7 @@ from gpu_platform_evidence.node_observation import public_key, sha, uuid
 
 from gpu_platform_agent.allocation_outbox import AllocationOutbox
 from gpu_platform_agent.authority_relay import AuthorityRemote, read_registration, read_token
+from gpu_platform_agent.pinned_https import literal_address
 from gpu_platform_agent.runtime_allocation_head import RuntimeAllocationHeadInputs
 from gpu_platform_agent.runtime_allocation_publish import RuntimeAllocationPublisher
 from gpu_platform_agent.runtime_bootstrap import key_at
@@ -63,7 +64,9 @@ def inputs(value):
         transport = value["transport"]
         check(
             type(transport) is dict
-            and set(transport) == {"server", "token_file", "ca_file", "ca_sha256"}
+            and set(transport)
+            == {"server", "token_file", "ca_file", "ca_sha256"}
+            | ({"connect_address"} if "connect_address" in transport else set())
         )
         path_parts(transport["token_file"])
         check(type(transport["server"]) is str)
@@ -84,6 +87,9 @@ def inputs(value):
         else:
             path_parts(transport["ca_file"])
             sha(transport["ca_sha256"])
+        if "connect_address" in transport:
+            check(origin.scheme == "https")
+            literal_address(transport["connect_address"])
         return value
     except Exception:
         raise AllocationSourceError() from None
@@ -117,6 +123,11 @@ class RuntimeAllocationSource:
                 read_token(transport["token_file"]),
                 ca_file=transport["ca_file"],
                 ca_sha256=transport["ca_sha256"],
+                **(
+                    {"connect_address": transport["connect_address"]}
+                    if "connect_address" in transport
+                    else {}
+                ),
             )
             self._directory()
             box = AllocationOutbox(self.directory, registered, key, threadsafe=True, create=False)

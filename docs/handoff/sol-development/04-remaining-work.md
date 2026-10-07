@@ -1,6 +1,22 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
-## v0.432 우선 진행
+## v0.433 우선 진행
+
+[설계](../../design/runtime-execution-tls-v0433.md)/[검증](../../evidence/runtime-execution-tls-v0433-2026-10-08.json).
+Rancher proxy/literal TLS 연결을 보정했다. source/운영자 분리·원래 TLS/현재 권한·중앙 회계는 유지한다.
+source/새 offline 설치본 각각366/366·신규54·전체11,661은 수집만이다.
+actual 새 설치본 Rancher 정상 GET5·잘못된 hostname/token 부재 거절, UID 정리·네 원래 S1/log/prefix 보존이다.
+실제 source/custody/사용자 LWS/GPU/정산 수용은 아니다. 보존35/managed DB·새 daemon/source/S1 변경0이다.
+
+1. **P1-O3 original 공급과 적격 사용자 실행:** 승인 범위의 원래 source 등록/키/session/내구 원문과 signed first/restore custody를 공식 경로로 준비한다.
+   host custody 부재를 matching metadata/Known으로 채우거나 새 source로 과거 Gap/Unknown을 증명하지 않는다.
+   같은 정식 host 환경·별도 운영자 자격·original RPC/native/central로 사용자 LWS 최초 실행/응답 유실/worker 재시작/drain을 검증한다.
+2. **actual P1 GPU:** whole-owner 소실·독립 fence·전체 반환·기존 중앙 적격 비영 정산·지원 멀티노드·진척/ETA·중지/drain.
+3. **same actual P2→P3:** 공식 offline 분리 DB/API/CLI/worker 여정 → 배포·장애·복구/RPO/RTO·RC·최종 전체 회귀.
+
+첫 배포판 미완료·API350/개발433/읽기 전용 실제 TLS와 GPU 수용을 구분한다. 동일 승인은 재질문하지 않는다.
+
+## v0.432 이력
 
 [설계](../../design/runtime-host-environment-v0432.md)/[검증](../../evidence/runtime-host-environment-v0432-2026-10-08.json).
 정식 host entry가 original cgroup view/TLS를 처리했다. actual 준비 응답/exit0·view 복원·Owned Exited0·새 Unknown false다.

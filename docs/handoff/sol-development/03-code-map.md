@@ -1,6 +1,18 @@
 # 03 — 코드·시험 수정 위치 지도
 
-## v0.432 현재 — 정식 host entry와 원래 TLS origin
+## v0.433 현재 — 실행 연결과 shared literal TLS
+
+[설계](../../design/runtime-execution-tls-v0433.md)/[검증](../../evidence/runtime-execution-tls-v0433-2026-10-08.json).
+`pinned_https.literal_address`: canonical IP 순수 검증, 기존 pilot transport가 공유한다.
+`authority_relay.AuthorityRemote`: 선택 HTTPS 목적지·same Host/SNI/CA·목적지 변경 거절이다.
+`runtime_allocation_source`/`runtime_gpu_host_execution`: 닫힌 optional field·별도 source/운영자 token·같은 origin/CA/dial이다.
+실행 Kubernetes는 root 또는 닫힌 Rancher proxy 경로만 허용한다. source authority origin은 root-only를 유지한다.
+`kubernetes_http`: 동일 CA bytes pin/context·선택 shared HTTPS handler·기존 projected token/REST API path 검사를 유지한다.
+`test_runtime_execution_tls`: 신규54·실제 loopback TLS/lost ACK·원래 source reopen, central/native 양성은 TEST다.
+기존 observation fixture hook만 TEST 확장했다. source/새 설치본 각각366 통과, actual Rancher 읽기 전용 GET5다.
+다음 original source/session/custody/user LWS·actual GPU/정산→same P2→P3다.
+
+## v0.432 이력 — 정식 host entry와 원래 TLS origin
 
 [설계](../../design/runtime-host-environment-v0432.md)/[검증](../../evidence/runtime-host-environment-v0432-2026-10-08.json).
 `runtime_gpu_host_environment`: closed envelope·동일 boot/manager와 original namespace pin·사전 admission/Owned 분리다.

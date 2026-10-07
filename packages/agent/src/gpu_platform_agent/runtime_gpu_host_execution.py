@@ -10,6 +10,7 @@ import base64
 import hashlib
 import json
 import os
+import re
 import stat
 import threading
 from dataclasses import asdict
@@ -31,6 +32,7 @@ from gpu_platform_agent.authority_relay import AuthorityRemote, read_token
 from gpu_platform_agent.cgroup_device_boundary import DeviceBoundaryPolicy
 from gpu_platform_agent.gpu_device_spec import GPUMap, approved_mounts
 from gpu_platform_agent.kubernetes_http import KubernetesHTTPS
+from gpu_platform_agent.pinned_https import literal_address
 from gpu_platform_agent.runtime_allocation_source import RuntimeAllocationSource
 from gpu_platform_agent.runtime_allocation_source import inputs as source_inputs
 from gpu_platform_agent.runtime_cri import CRINativeOptions
@@ -160,16 +162,30 @@ def inputs(value):
         source_inputs(value["source"] | {"transport": permission})
         source_transport = value["source"]["transport"]
         check(all(permission[n] == source_transport[n] for n in ("server", "ca_file", "ca_sha256")))
+        check(permission.get("connect_address") == source_transport.get("connect_address"))
         check(permission["token_file"] != source_transport["token_file"])
         kube = value["kubernetes"]
-        shape(kube, "server ca_file ca_sha256 token_file cluster_uid namespace namespace_uid")
+        shape(
+            kube,
+            "server ca_file ca_sha256 token_file cluster_uid namespace namespace_uid"
+            + (" connect_address" if "connect_address" in kube else ""),
+        )
         origin = urlsplit(kube["server"])
         check(
             origin.scheme == "https"
             and origin.hostname
             and origin.username is origin.password is None
         )
-        check(not origin.query and not origin.fragment and origin.path in {"", "/"})
+        check(
+            not origin.query
+            and not origin.fragment
+            and (
+                origin.path in {"", "/"}
+                or re.fullmatch(r"/k8s/clusters/[a-z0-9][a-z0-9-]{0,62}", origin.path) is not None
+            )
+        )
+        if "connect_address" in kube:
+            literal_address(kube["connect_address"])
         check(origin.port is None or 0 < origin.port <= 65535)
         for name in ("ca_file", "token_file"):
             path_parts(kube[name])
@@ -358,6 +374,11 @@ class OriginalGPUHostExecution:
                 read_token(permission["token_file"]),
                 ca_file=permission["ca_file"],
                 ca_sha256=permission["ca_sha256"],
+                **(
+                    {"connect_address": permission["connect_address"]}
+                    if "connect_address" in permission
+                    else {}
+                ),
             )
             self._retain("permission_transport", self.permission_transport)
             check(self.permission_transport.token != self.source.remote.token)

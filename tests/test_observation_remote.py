@@ -79,7 +79,18 @@ def tls_origin(tmp_path):
             assert self.headers["Authorization"] == "Bearer scoped-token"
             status = state["status"]
             body = {"items": []}
-            if self.command == "POST":
+            if "TEST_protocol" in state:
+                payload = (
+                    json.loads(self.rfile.read(int(self.headers["Content-Length"])))
+                    if self.command == "POST"
+                    else None
+                )
+                status, body = state["TEST_protocol"](self.command, self.path, payload)
+                if status == 0:  # TEST server lost ACK, never a native/fence grant.
+                    self.connection.shutdown(socket.SHUT_RDWR)
+                    self.connection.close()
+                    return
+            elif self.command == "POST":
                 envelope = json.loads(self.rfile.read(int(self.headers["Content-Length"])))
                 state["envelope"] = envelope
                 b = envelope["body"]

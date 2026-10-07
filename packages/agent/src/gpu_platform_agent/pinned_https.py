@@ -5,9 +5,23 @@ credential discovery, DNS/hosts edits or authority are supplied here.
 """
 
 import http.client
+import ipaddress
 import socket
 import urllib.request
 from functools import partial
+
+
+def literal_address(value):
+    """Pure canonical IP pin; no DNS, scope-ID, unspecified or multicast."""
+    if type(value) is not str:
+        raise ValueError("PinnedHTTPSLiteralAddressRequired")
+    try:
+        address = ipaddress.ip_address(value)
+        if str(address) != value or "%" in value or address.is_unspecified or address.is_multicast:
+            raise ValueError()
+    except ValueError:
+        raise ValueError("PinnedHTTPSLiteralAddressRequired") from None
+    return value
 
 
 class PinnedHTTPSConnection(http.client.HTTPSConnection):

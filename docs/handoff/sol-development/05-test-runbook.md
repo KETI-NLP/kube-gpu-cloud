@@ -1,6 +1,21 @@
 # 05 — 개발·시험·빌드·증거 기록 실행 안내
 
-## v0.432 현재 — host 환경·고정 source/offline·actual 분리
+## v0.433 현재 — TLS 실제/로컬·고정 source/새 설치본 구분
+
+[설계](../../design/runtime-execution-tls-v0433.md)/[검증](../../evidence/runtime-execution-tls-v0433-2026-10-08.json).
+최종 `/tmp/gp433verified.78h5vpBs/installed_verify.py` source/build/installed/static·dependencies/protect/capsule receipt다.
+전체 freeze 수집 뒤 private helper 파일명 두 오류는 원문을 보존하고 plan_recovery.py로 계획만 교정했다.
+고정1,317·13파일·네 disjoint shard·원래 Popen/JUnit/raw ID 동일·source/새 prefix 각각366 수집/실행/통과다.
+신규54·128.705/124.164초·실패/오류/skip0·module389/payload635·Ruff/format1,153/mypy559·보호/history 통과다.
+전체458파일11,661은 수집만이다. TEST dependency/peer bridge는 남고 공식 all-child offline 여정은 재실행하지 않았다.
+예비 `/tmp/gp433.aLVD24tB`, `/tmp/gp433final.jTaTQ8zb` 결과는 최종 수에 합산하지 않는다.
+pilot.py/current.py/current_after.py/post_cleanup.py는 current→preflight→dryrun/동일 승인 효과→원래 terminal→UID 정리→독립 RO다.
+실제 fresh635payload에서 Rancher GET5·hostname/자격 부재 거절·404 보존이다. actual authority/GPU/정산 양성은 아니다.
+로컬 PostgreSQL은 새 /tmp fixture만이다. 실제 pilot DB 접촉0이다.
+재현은 새 private root/fresh leaf를 사용하고 기존 prefix/S1/Known/Unknown을 덮어쓰거나 owner를 재실행하지 않는다.
+다음 original source/session·signed custody/user LWS→actual P1→same P2/P3/RC·최종 전체 회귀다.
+
+## v0.432 이력 — host 환경·고정 source/offline·actual 분리
 
 [설계](../../design/runtime-host-environment-v0432.md)/[검증](../../evidence/runtime-host-environment-v0432-2026-10-08.json).
 최종 `/tmp/gp432verified.Ci3JXTCh/verify.py`의 freeze/build/source/installed/static과 dependencies/protect/capsule receipt다.

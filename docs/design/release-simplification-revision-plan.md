@@ -1,6 +1,17 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
-## v0.432 현재 — 임시 환경 driver를 정식 경로로 통합
+## v0.433 현재 — 실제 목적지 호환성 보정·권한 경계 유지
+
+[설계](runtime-execution-tls-v0433.md)/[검증](../evidence/runtime-execution-tls-v0433-2026-10-08.json).
+실제 승인 Rancher proxy 경로를 거절하던 root-only 실행 입력을 닫힌 proxy 문법으로 보정했다.
+같은 TLS primitive의 선택 literal 목적지를 source/운영자/Kubernetes 전송에 연결하고 DNS/hosts 수작업을 없앴다.
+TLS hostname/CA·자격 분리·source 현재성·CAS/중앙 usage/release/원장/Credit은 낮추지 않는다.
+소스/새 설치본 각각366/366·신규54·전체11,661 수집만·actual Rancher GET5/hostname·자격 부재 거절이다.
+known UID 임시 대상 정리·네 S1/log/prefix/pin 보존, 새 daemon/source/S1·DB/rollout0이다.
+다음 original source/session/signed custody 공급·적격 사용자 LWS → actual P1 GPU/정산·멀티노드
+→ same P2→P3/RC·최종 전체 회귀다. 선택 기능·반복 승인으로 범위를 늘리지 않는다.
+
+## v0.432 이력 — 임시 환경 driver를 정식 경로로 통합
 
 [설계](runtime-host-environment-v0432.md)/[검증](../evidence/runtime-host-environment-v0432-2026-10-08.json).
 Pod cgroup/DNS view와 host 실행물의 결합을 닫힌 host envelope·기존 original view primitive·고정 TLS 목적지로 처리했다.

@@ -1,6 +1,17 @@
 # GPT-5.6-Sol High 개발 인계서
 
-**현재 개발 v0.432 / actual API image v0.350·최종 AMD node capsule v0.432 / DB schema062:**
+**현재 개발 v0.433 / actual API image v0.350·최종 AMD node capsule v0.433 / DB schema062:**
+
+[설계](../../design/runtime-execution-tls-v0433.md)/[검증](../../evidence/runtime-execution-tls-v0433-2026-10-08.json).
+실제 Rancher proxy 경로/literal TLS 연결을 보정했다. source/운영자 자격 분리·원래 Host/SNI/CA·중앙 회계는 유지한다.
+source/새 offline7제품31의존성 prefix 각각366/366·신규54·고정1,317/module389·전체11,661은 수집만이다.
+actual 새635payload GET5·hostname/token 부재 거절·404 보존·UID 정리·네 원래 S1/log/prefix/pin 보존이다.
+새 daemon/unit/source/S1·API/worker/DB/RBAC rollout0·보존35/managed PostgreSQL 접촉0이다.
+실제 source/permission·GPU/user LWS/fence/전체 반환/비영 정산·공식 여정·최종 전체 회귀는 미완료다.
+다음 original source/session·signed first/restore custody 공식 공급·적격 user LWS → actual P1→same P2→P3/RC다.
+동일 승인 재질문 없음·CNI NET_ADMIN/NET_RAW 확대 해석 없음이다.
+
+**v0.432 이력 / actual API image v0.350·최종 AMD node capsule v0.432 / DB schema062:**
 
 [설계](../../design/runtime-host-environment-v0432.md)/[검증](../../evidence/runtime-host-environment-v0432-2026-10-08.json).
 명시 host envelope/CLI에서 original cgroup view·고정 literal TLS를 처리하며 기존 중앙/native/S1/권한 검사는 유지한다.
