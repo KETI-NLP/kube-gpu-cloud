@@ -649,7 +649,7 @@ def live_codec_pair(lib, *, signature="s", value="active", variant=True, drop=Fa
                                     )
                                     >= 0
                                 )
-                            if error is None:
+                            if error is None and signature:
                                 append(lib, reply, signature, value)
                             if variant and error is None:
                                 assert lib.sd_bus_message_close_container(reply) >= 0

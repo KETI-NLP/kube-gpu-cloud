@@ -140,6 +140,7 @@ class RuntimeDispatchAuthority:
         self.gpu_deadline_anchor_custody = None
         self.gpu_deadline_kernel_custody = None
         self.gpu_deadline_reader = self.gpu_deadline_reader_pin = None
+        self.gpu_deadline_writer = self.gpu_deadline_writer_pin = None
         self.gpu_installation_reader = self.gpu_installation_reader_pin = None
         self.gpu_recovery_only = self.gpu_mode_pin = gpu_recovery_only
         self.sandbox_native_reader = None
@@ -207,6 +208,7 @@ class RuntimeDispatchAuthority:
             check(self.sandbox_recovery_only is self.sandbox_mode_pin)
             check(custody_sha256 == self.journal.binding["custody_sha256"])
             check(self.gpu_deadline_reader is self.gpu_deadline_reader_pin)
+            check(self.gpu_deadline_writer is self.gpu_deadline_writer_pin)
             check(self.gpu_installation_reader is self.gpu_installation_reader_pin)
             check(self.gpu_recovery_only is self.gpu_mode_pin)
 
@@ -277,6 +279,7 @@ class RuntimeDispatchAuthority:
         with self.mutex:
             check(not self.closed and os.getpid() == self.owner_pid)
             check(self.gpu_deadline_reader is self.gpu_deadline_reader_pin)
+            check(self.gpu_deadline_writer is self.gpu_deadline_writer_pin)
             installed_gpu = self.gpu_installation_reader
             check(installed_gpu is self.gpu_installation_reader_pin)
             check(self.gpu_recovery_only is self.gpu_mode_pin)
@@ -369,6 +372,7 @@ class _Lease:
         check(self.active and threading.get_ident() == self.thread)
         check(not self.authority.closed and os.getpid() == self.authority.owner_pid)
         check(self.authority.gpu_deadline_reader is self.authority.gpu_deadline_reader_pin)
+        check(self.authority.gpu_deadline_writer is self.authority.gpu_deadline_writer_pin)
         check(self.authority.gpu_installation_reader is self.authority.gpu_installation_reader_pin)
         check(self.authority.gpu_recovery_only is self.authority.gpu_mode_pin)
         check(self.authority.sandbox_recovery_only is self.authority.sandbox_mode_pin)

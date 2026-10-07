@@ -1,6 +1,30 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
-## v0.402 우선 진행
+## v0.403 우선 진행
+
+[현재 상태](../../design/status.md)/[설계](../../design/systemd-deadline-private-v0403.md)/[검증](../../evidence/systemd-deadline-private-v0403-2026-10-07.json).
+
+기준 `189203abddd9a8656e2faa5e8cc6b5f4bb77bd1b`/개발 v0.403/schema062.
+원래 private PID1 stream의 닫힌 GPU anchor/timer write·accepted job/JobRemoved와 Owned unit stop을 로컬 구현했다.
+기존 journal/중앙 권한/회계·Unknown을 재사용한다. 실제 PID1/GPU 수용은 연결된 증거 수준과 구분한다.
+
+1. **P1-O3 운영 builder의 concrete 입력:** 최종 승인 spec/native/root/bundle/manager 입력을 기존 member factory에
+   처음부터 전달한다. 원래 runtime/lease/controller/shim과 single central mask·root→deadline→기존 issuer만 사용한다.
+   누락/교체/권한 철회·느린 I/O·publication/finish 실패·경쟁/재시작·새 설치본을 검증한다.
+2. **P1-O3 공유 전체 original graph:** 최초 효과 전 기존 내구 이력에 전체 original member/root reference를 보존한다.
+   process-local claims/현재 디렉터리/이름 matching을 inventory로 해석하지 않는다. 동일 중앙 Owned 권한과
+   원래 프로그램/시간/owner·invocation/inode/birth/boot로 공유 parent/root/app 정리를 연결한다.
+   creator 소실·PID/inode 재사용·권한 철회·다중 cleanup 경쟁·중간 재시작·새 설치본을 검증한다.
+3. **actual P1→P2→P3:** 실제 PID1 unit·GPU 집행/철회/race/restart/전체 반환·적격 중앙 비영 정산/지원 멀티노드 →
+   동일 actual 공식 offline API/CLI/worker 여정 → 배포/장애/복구/RPO/RTO/고정 RC·최종 전체 회귀다.
+4. **보존할 수용 부채:** v400 creator/source 재시작·v397 publication·v396 종료 실패는 원인 미확정으로 보존한다.
+   첫 v403 source 통과 중 TEST가 미지원 Timer.Unit 쓰기를 받아준 원문과 실제 setter 검토 후 보정을 구분한다.
+   새 부분 통과를 실제 GPU/물리 반환/정산 수용 또는 과거 실패의 원인 해결로 해석하지 않는다.
+
+동일 승인 host 범위는 재요청하지 않으며 실제 효과 직전 최신 대상/권한/영향을 대조한다.
+Unknown/Credit/slot 강제 해제·중복 회계·선택 기능·보존35DB 접촉 없이 필수 순서를 따른다. 첫 배포판 미완료다.
+
+## v0.402 이력
 
 [현재 상태](../../design/status.md)/[설계](../../design/runtime-gpu-owned-v0402.md)/[검증](../../evidence/runtime-gpu-owned-v0402-2026-10-07.json).
 

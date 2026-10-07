@@ -1,4 +1,40 @@
-# v0.402 현재 구현 — 원래 root 설치 member의 Owned 정리
+# v0.403 현재 구현 — 원래 private PID1의 GPU deadline 쓰기
+
+[설계](systemd-deadline-private-v0403.md)/[검증](../evidence/systemd-deadline-private-v0403-2026-10-07.json).
+
+2026-10-07 KST, 기준 `189203abddd9a8656e2faa5e8cc6b5f4bb77bd1b`/개발 v0.403/DB schema062.
+기존 installer/journal·원래 authenticated PID1 stream에 닫힌 anchor/timer write와 auxiliary helper를 연결했다.
+고정 승인 plan만 쓰며 argv 표면은 계속 조회 전용이다. 새 bus/재연결/발견·callback/권위/store/회계기는 없다.
+효과 전에 같은 stream의 JobRemoved match/Subscribe를 설치하고 그 I/O 뒤 current/identity를 재검사한다.
+accepted job만으로 receipt를 만들지 않는다. 원래 job/unit/id의 done 뒤 기존 readback/Observation/Receipt를 사용한다.
+같은 current 중앙 mask·plan/stream/writer/watch·원래 invocation을 I/O 전후 pin하며 손실은 기존 Unknown이다.
+Owned actor의 원래 anchor/timer/helper stop과 같은 original failed invocation의 optional reset을 연결했다.
+old creator/shim 생존이나 새 allocation/source/deadline grant는 요구하지 않는다. helper 원문이 없으면 Dispatch 전 거절한다.
+device/native 앱 정리 뒤 원래 unit만 중지하며 parent/root/공유 member 발견·물리 반환은 추론하지 않는다.
+현재 권한·CAS/flock/RLock·멱등성·불변 이력·중앙 usage/release/원장/Credit·원자 회계/감사·Unknown 유지다.
+
+고정 source1,259·관련23파일 **919 수집/실행/통과**·326.236초다.
+새 설치본 서비스의 동일23파일 **919 수집/실행/통과**·334.185초다. 실패/오류/skip0·사례 집합 정확히 일치다.
+추가 private deadline30건과 Owned 양성3건이 양쪽 통과했고 기존 미지원 stop 음성 parameter3개는 실제 구현에 맞게 교체했다.
+원래 네 Popen씩 모두 terminal·소스 전후 동일이다. 376 제품 module의 새 prefix는 주 pytest/service interpreter에서 확인했다.
+기존 TEST peer 일부의 repo transport import는 남으며 모든 child를 wheel-only라고 주장하지 않는다.
+전체422파일 **10,633은 수집만**·전체 회귀 묶음 실행/통과0이다. 예비/첫 소스/소스/설치 수를 합산하지 않는다.
+fresh offline7제품/31의존성/27entrypoint/614payload·새 /tmp PG API/CLI/worker 재시작6/dump restore,
+Ruff/format1,090/비증분 mypy538·보호63/원본11/동결45/native62/history 통과다.
+첫 고정 source919/919·342.176초는 별도 보존한다. TEST가 조회 속성 Timer.Unit 쓰기를 받아줬던 원문/manifest/JUnit을
+공식 systemd setter와 대조하여 보정했다. 원래 네 Popen 모두 종료 후 동일 basename/닫힌 setter allowlist와 새 소스로 검증했다.
+실제 libsystemd socketpair codec은 검증했지만 PID1/root/BPF/unit/job 양성은 TEST다. 실제 GPU 수용이 아니다.
+이번 actual/host/GPU/managed DB/Unknown 변경·Secret 조회·보존35DB 접촉0이다. 과거 미확정 실패는 그대로 보존한다.
+마지막 actual image350/payload9b8e9c8/nativepair365는 이번 새 배포가 아니다. 첫 배포판 미완료다.
+
+다음 P1-O3 **운영 member builder의 concrete final spec/native/root/bundle/manager 입력**과
+**내구 original 전체 member/root reference·공유 graph 복구**다. 누락/교체/권한 철회·slow I/O·경쟁/재시작·
+publication/finish·PID/inode 재사용·새 설치본을 검증한다. 새 creator 채택/Unknown 재실행은 없다.
+이어 actual PID1/GPU 집행/철회/race/restart/전체 반환·적격 중앙 비영 정산/멀티노드 →
+동일 actual P2 offline 공식 사용자 여정 → P3 배포/복구/RPO/RTO/고정 RC·최종 전체 회귀다.
+이미 승인된 동일 host 조합은 다시 묻지 않으며 actual 효과 직전 최신 대상/권한/영향을 대조한다.
+
+# v0.402 이력 — 원래 root 설치 member의 Owned 정리
 
 [설계](runtime-gpu-owned-v0402.md)/[검증](../evidence/runtime-gpu-owned-v0402-2026-10-07.json).
 

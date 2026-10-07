@@ -2,11 +2,11 @@
 
 **개발 인계:** [GPT-5.6-Sol High 상세 인계서](docs/handoff/sol-development/README.md)에서 전체 구조·현재 계약·구현 위치·남은 티켓·시험/환경 복구 안내를 읽는다. 기준 인계는 `bae0e6a` / v0.93 / schema053이고, 최신 구현은 status 상단과 `git log -1`을 따른다.
 
-현재 개발 v0.402/schema062: [원래 root 설치 member의 Owned 정리](docs/design/runtime-gpu-owned-v0402.md).
-관련 source775/775·새 설치본 서비스775/775·추가28건 양쪽 통과다. 전체10,603은 수집만이다.
-원래 creator/shim 없이 기존 native/device 정리·현재 중앙 Owned 권한·signed history·기존 회계/Unknown을 유지한다.
-공유 전체 parent/root graph·실제 unit write/GPU 반환/정산·첫 배포판은 미완료다.
-다음 실제 private PID1 unit write·운영 builder·전체 original graph → actual P1 → 같은 actual P2 → P3/RC를 [최신 status](docs/design/status.md)에서 따른다.
+현재 개발 v0.403/schema062: [원래 private PID1의 GPU deadline 쓰기](docs/design/systemd-deadline-private-v0403.md).
+관련 source919/919·새 설치본 서비스919/919·private deadline30/Owned 양성3건 양쪽 통과다. 전체10,633은 수집만이다.
+원래 plan·stream·unit invocation과 기존 journal/현재 중앙 권한/회계를 재사용한다. 손실은 Unknown이며 재실행하지 않는다.
+unit 쓰기와 Owned stop은 로컬 구현했다. 공유 parent/root graph·실제 GPU 반환/정산·첫 배포판은 미완료다.
+다음 운영 builder concrete 입력·내구 original 공유 graph → actual P1 → 같은 actual P2 → P3/RC를 [최신 status](docs/design/status.md)에서 따른다.
 
 아래는 이전 단계 기록이다.
 

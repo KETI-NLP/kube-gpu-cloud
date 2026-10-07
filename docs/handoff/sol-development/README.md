@@ -1,6 +1,23 @@
 # GPT-5.6-Sol High 개발 인계서
 
-**현재 개발 v0.402 / actual 마지막 수용 image v0.350 / DB schema062:**
+**현재 개발 v0.403 / actual 마지막 수용 image v0.350 / DB schema062:**
+
+[현재 상태](../../design/status.md)/[설계](../../design/systemd-deadline-private-v0403.md)/[검증](../../evidence/systemd-deadline-private-v0403-2026-10-07.json).
+
+기준 `189203abddd9a8656e2faa5e8cc6b5f4bb77bd1b`. 같은 original PID1 stream/plan/journal의 닫힌
+GPU anchor/timer/helper 쓰기·original invocation Owned stop/reset을 연결했다. accepted job과 done/readback은 다르다.
+원래 current 권한/stream/writer/watch를 I/O 전후 재검사한다. 새 creator/회계기·Unknown 완료/재시도는 없다.
+관련23파일 source919/919·새 설치본 서비스919/919·추가 deadline30/Owned 양성3건 양쪽 통과다.
+원래 네 Popen씩 모두 terminal·소스 전후 동일·사례 집합 정확히 일치다. 376 제품 module의 새 prefix는 주 interpreter에서 확인했다.
+일부 TEST peer의 repo transport import는 남는다. 전체422파일10,633은 수집만·전체 회귀 실행/통과0이다.
+fresh offline7제품/31의존성/27entrypoint/614payload·새 /tmp PG 재시작6/dump restore·정적/보호 통과다.
+첫 고정 source919/919의 잘못된 Timer.Unit 쓰기는 실제 setter 검토로 보정했고 원래 snapshot/JUnit을 보존한다.
+예비92/54·첫 묶음·최종 소스/설치 수를 합산하지 않는다. 과거 미확정 실패도 새 부분 통과로 덮지 않는다.
+PID1/root/BPF/unit/job은 TEST, SQLite/ELF/socketpair codec은 실제 로컬이다. actual/보존35DB 접촉0·첫 배포판 미완료다.
+다음 운영 builder concrete 입력·내구 original 전체 member/root reference/공유 graph → actual P1 → 동일 actual P2 → P3/RC다.
+동일 승인 host 조합은 재요청하지 않고 actual 효과 직전 최신 대상·권한·영향을 대조한다.
+
+**이력 개발 v0.402 / actual 마지막 수용 image v0.350 / DB schema062:**
 
 [현재 상태](../../design/status.md)/[설계](../../design/runtime-gpu-owned-v0402.md)/[검증](../../evidence/runtime-gpu-owned-v0402-2026-10-07.json).
 

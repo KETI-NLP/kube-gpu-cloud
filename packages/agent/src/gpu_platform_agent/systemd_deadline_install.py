@@ -51,11 +51,14 @@ class SystemdDeadlineInstaller:
             check(reader.plan.target.sha256 == authority.journal.binding["target_sha256"])
             self.authority, self.reader, self.run, self.clock = authority, reader, run, clock
             self.plan, self.plan_sha256 = reader.plan, reader.plan.sha256
+            self.private_units = self.private_units_pin = None
             from gpu_platform_agent.systemd_private_manager import PrivateSystemdManager
 
             if self.plan.gpu_managed and type(reader.run) is PrivateSystemdManager:
                 check(run is bounded_command or run is reader.run)
                 self.run = reader.run
+                if self._kernel_types() is not None:
+                    self.require_private_units()
         except Exception:
             raise DeadlineInstallError() from None
 
@@ -96,6 +99,33 @@ class SystemdDeadlineInstaller:
             self.run = manager
             runtime.current()
             manager._current()
+            self.require_private_units()
+
+    def require_private_units(self):
+        """Marked GPU only; same installer/plan/manager/journal, no argv fallback."""
+        from gpu_platform_agent.systemd_deadline_private import PrivateDeadlineUnits
+
+        check(self.private_units is self.private_units_pin)
+        check(self.authority.gpu_deadline_writer is self.authority.gpu_deadline_writer_pin)
+        if self.private_units is None:
+            check(self.authority.gpu_deadline_writer is None)
+            writer = PrivateDeadlineUnits(self)
+            self.private_units = self.private_units_pin = writer
+            self.authority.gpu_deadline_writer = self.authority.gpu_deadline_writer_pin = writer
+        else:
+            check(type(self.private_units) is PrivateDeadlineUnits)
+            check(self.authority.gpu_deadline_writer is self.private_units)
+
+    def _run_unit(self, lease, role, command, *, commands_at=None, reset=False):
+        check(self.private_units is self.private_units_pin)
+        if self.private_units is not None:
+            return self.private_units.dispatch(
+                lease, role, command, commands_at=commands_at, reset=reset
+            )
+        # CPU/unmarked legacy behavior stays unchanged. The actual private
+        # manager's argv surface rejects writes; no GPU promotion/fallback.
+        check(not self.plan.gpu_managed or self._kernel_types() is None)
+        return self.run(command)
 
     def _kernel_types(self):
         """Closed typed choice; old CPU bytes and unmarked GPU history stay old."""
@@ -242,7 +272,7 @@ class SystemdDeadlineInstaller:
                         self._original_anchor().inspect(self.plan.target)
                 self._dispatch(operation, command)
                 ready = self._current(lease, admission=True, lower=now)
-                raw = self.run(command)
+                raw = self._run_unit(lease, role, command, commands_at=now)
                 check(type(raw) is bytes and len(raw) <= 65536)
                 name = self.plan.service if role == "anchor" else self.plan.timer
                 pin = self.reader.identity(name)
@@ -500,7 +530,7 @@ class SystemdDeadlineInstaller:
                 self._current(lease, admission=False)
                 check(self.reader.identity(name) == pin)
                 self._current(lease, admission=False)
-                raw = self.run(command)
+                raw = self._run_unit(lease, role, command)
                 check(type(raw) is bytes and len(raw) <= 65536)
                 self._current(lease, admission=False)
                 # Missing/unreadable after Stop is NOT release or adoption proof.
@@ -516,7 +546,7 @@ class SystemdDeadlineInstaller:
                         self._current(lease, admission=False)
                         check(self.reader.identity(name) == pin)
                         self._current(lease, admission=False)
-                        raw = self.run(reset)
+                        raw = self._run_unit(lease, role, reset, reset=True)
                         check(type(raw) is bytes and len(raw) <= 65536)
                         self._current(lease, admission=False)
                 self._current(lease, admission=False)

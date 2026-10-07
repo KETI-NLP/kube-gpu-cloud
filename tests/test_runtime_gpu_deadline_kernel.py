@@ -31,6 +31,7 @@ from gpu_platform_agent.systemd_private_manager import PrivateManagerPolicy, Pri
 from gpu_platform_evidence import generate
 from gpu_platform_evidence import runtime_gpu_deadline_kernel as contract
 from gpu_platform_evidence.runtime_allocation import INTENT
+from runtime_private_deadline_fixture import configure as configure_private
 from test_runtime_sandbox_deadline_install import os_fixture
 from test_workload_compiler import NOW
 
@@ -97,9 +98,11 @@ def setup(target, tmp_path, monkeypatch):
     monkeypatch.setattr(k, "opened", capture_group)
     monkeypatch.setattr(k.CgroupIdentity, "read", lambda fd: state["group"])
     manager = object.__new__(PrivateSystemdManager)
+    manager.owner_pid, manager.lock, manager.host = os.getpid(), threading.RLock(), False
     manager.plan, manager.controller, manager.worker = plan, creator, shim
     manager.policy = PrivateManagerPolicy(init, "a" * 64, "/TEST/libsystemd.so", "b" * 64)
     manager._current = lambda: None  # TEST original private PID1/stream port only.
+    configure_private(s, manager, monkeypatch)
     read = reader.run
 
     def command(self, args):

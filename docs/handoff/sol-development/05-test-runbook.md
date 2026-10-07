@@ -1,5 +1,28 @@
 # 05 — 개발·시험·빌드·증거 기록 실행 안내
 
+## v0.403 원래 private PID1 deadline write 검증
+
+[설계](../../design/systemd-deadline-private-v0403.md)/[검증](../../evidence/systemd-deadline-private-v0403-2026-10-07.json).
+
+고정 source1,259·manifest SHA256 `5502dc3df8e9c7ba97cae378f22d1591587e9caf8bcb5cff4136b4b1c91ed886`.
+원래 SAN UID1000/PID1 systemd에서 `/tmp/gp403final.znbKWT8B/accept.py`와 `shard.py`를 사용했다.
+freeze/static/protected/source/offline/wheel·23모듈/919사례·비중복 네 shard·원래 파일 순서/권한/timeout 유지다.
+첫 고정 소스의 fixture 포함 JUnit 시간으로 계획만 균형 재배치했다. source/offline/wheel은 겹치지 않았다.
+source919 수집/실행/통과·326.236초, 새 설치본 서비스919 수집/실행/통과·334.185초·실패/오류/skip0이다.
+원래 네 Popen씩 모두 terminal·사례 집합 정확히 일치·소스 전후 동일이다. private deadline30/Owned 양성3건 양쪽 통과다.
+기존 미지원 Owned stop 음성 parameter3개는 실제 구현에 맞게 교체했다. 전체 collection의 순증은30이다.
+376 제품 module의 새 prefix는 네 pytest/product-service 주 interpreter에서 확인했다. 기존 TEST peer 일부의 repo transport
+import는 남으며 모든 child를 wheel-only라고 주장하지 않는다. 전체422파일10,633은 수집만·전체 실행/통과0이다.
+fresh offline7제품/31의존성/27entrypoint/614payload·새 /tmp PG API/CLI/worker 재시작6/dump restore,
+Ruff/format1,090/비증분 mypy538·보호63/원본11/동결45/native62/history 통과다.
+첫 `/tmp/gp403.SV6WmVgE` source919/919·342.176초·정적 통과는 별도 보존했다. Timer.Unit은 transient setter가 아니었다.
+원래 모든 Popen 종료 뒤 code/test/fixture snapshot3개를 그 manifest SHA와 맞추고 실제 setter/동일 helper basename을 보정했다.
+예비92/54는 개발 중 비고정 probe이며 최신 소스 통과로 표시하지 않는다. 예비/첫 소스/최종 소스/설치 수를 합산하지 않는다.
+`proof.py`는 final/source/wheel 사례/해시·snapshot3·private106·이전 v402 public/private110을 대조했다.
+`audit.py docs/postcommit`은 문서 link/fence/hash·최종 소스·커밋 부모/깨끗한 트리를 확인한다.
+실제 OS socketpair codec과 TEST PID1/unit/BPF/job·실제 로컬 SQLite/ELF를 구분한다. actual GPU/회계 수용이 아니다.
+이번 actual/보존35DB 접촉0·기존 미확정 실패 보존이다. 다음 운영 builder·공유 graph → actual P1/P2/P3/RC다.
+
 ## v0.402 원래 root 설치 member의 Owned 정리 검증
 
 [설계](../../design/runtime-gpu-owned-v0402.md)/[검증](../../evidence/runtime-gpu-owned-v0402-2026-10-07.json).

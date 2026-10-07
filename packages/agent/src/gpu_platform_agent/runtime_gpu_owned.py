@@ -27,7 +27,18 @@ from gpu_platform_agent.scoped_runtime_guard import CurrentRuntime
 from gpu_platform_agent.systemd_deadline import DeadlinePlan
 from gpu_platform_agent.systemd_private_manager import PrivateSystemdManager, thread_namespaces
 
-OWNED_OPERATIONS = frozenset({"state", "device-deny", "terminate", "kill", "delete"})
+OWNED_OPERATIONS = frozenset(
+    {
+        "state",
+        "device-deny",
+        "terminate",
+        "kill",
+        "delete",
+        "deadline-stop-anchor",
+        "deadline-stop-timer",
+        "deadline-stop-helper",
+    }
+)
 
 
 class OwnedGPUCurrent(InstalledGPUCurrent):

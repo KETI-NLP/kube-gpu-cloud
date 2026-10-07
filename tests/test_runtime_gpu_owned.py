@@ -21,6 +21,7 @@ from gpu_platform_agent.cgroup_device_boundary import DeviceBoundaryPolicy
 from gpu_platform_agent.cgroup_devices import BpfDeviceKernel, ProgramPin
 from gpu_platform_evidence import digest
 from gpu_platform_evidence import runtime_gpu_boundary as boundary
+from runtime_private_deadline_fixture import configure as configure_private
 
 target = f.target
 elf = f.elf
@@ -170,6 +171,7 @@ def retained(setup, tmp_path, monkeypatch, request):
         assert policy == s["installation"].manager and controller == actor and worker is None
         self.plan, self.policy, self.controller, self.worker = plan, policy, controller, worker
         self.owner_pid, self.lock, self.host, self.closed = os.getpid(), RLock(), False, False
+        configure_private(s["deadline"], self, monkeypatch)
         flags["managers"].append(self)
 
     def kernel_current(self, fd, program):
@@ -269,9 +271,6 @@ def test_dead_original_owner_executes_existing_owned_native_and_deny_not_new_cre
         "deadline-timer",
         "device-allow",
         "deadline-helper",
-        "deadline-stop-anchor",
-        "deadline-stop-timer",
-        "deadline-stop-helper",
     ],
 )
 def test_owned_mode_hard_rejects_outside_closed_operations_with_positive_central_snapshot(
@@ -299,6 +298,57 @@ def test_multiple_cleanup_contenders_and_restart_keep_same_native_outcome(retain
         assert node.handler.authority.journal.bundle() == original
     assert Path(root, "calls").read_text().splitlines() == ["kill"]
     assert not s["flags"]["bpf_effects"]
+
+
+def test_dead_creator_owned_actor_stops_original_timer_anchor_not_parent_root(retained):
+    s = retained
+    with restore(s) as node:
+        assert node.dispatch(request(node, "device-deny"))["native_invoked"]
+        assert node.dispatch(request(node, "kill"))["native_invoked"]
+        manager = node.handler.installer.reader.run
+        for role in ("timer", "anchor"):
+            result = node.dispatch(request(node, "deadline-stop-" + role))
+            assert result["native_invoked"] and not result["release_verified"]
+            assert not result["accounting_eligible"]
+        stops = [args for method, args in manager.bus.calls if method == "StopUnit"]
+        assert stops == [
+            [node.handler.installer.plan.timer, "fail"],
+            [node.handler.installer.plan.service, "fail"],
+        ]
+        assert s["pin"].program_id in s["flags"]["programs"]
+        history = node.handler.authority.journal.bundle()
+    with restore(s) as node:
+        for role in ("timer", "anchor"):
+            assert not node.dispatch(request(node, "deadline-stop-" + role))["native_invoked"]
+        assert node.handler.authority.journal.bundle() == history
+        assert node.handler.installer.reader.run.bus.calls == []
+
+
+def test_owned_unit_stop_without_original_helper_invocation_does_not_dispatch(retained):
+    with restore(retained) as node:
+        history = node.handler.authority.journal.bundle()
+        with pytest.raises(node_mod.GPUNodeError):
+            node.dispatch(request(node, "deadline-stop-helper"))
+        assert node.handler.authority.journal.bundle() == history
+        assert node.handler.installer.reader.run.bus.calls == []
+
+
+def test_owned_stop_reply_loss_survives_original_actor_restart_without_retry(retained):
+    s = retained
+    with restore(s) as node:
+        node.handler.installer.reader.run.bus.loss = True
+        with pytest.raises(node_mod.GPUNodeError):
+            node.dispatch(request(node, "deadline-stop-timer"))
+        assert (
+            node.handler.authority.journal.state()["operations"]["deadline-stop-timer"]["exit_code"]
+            is None
+        )
+        history = node.handler.authority.journal.bundle()
+    with restore(s) as node:
+        with pytest.raises(node_mod.GPUNodeError):
+            node.dispatch(request(node, "deadline-stop-timer"))
+        assert node.handler.authority.journal.bundle() == history
+        assert node.handler.installer.reader.run.bus.calls == []
 
 
 def test_native_receipt_loss_survives_whole_cleanup_actor_restart_without_retry(retained):

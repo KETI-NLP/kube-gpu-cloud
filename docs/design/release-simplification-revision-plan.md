@@ -1,5 +1,17 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
+## v0.403 승인 조건을 늘리지 않고 실제 unit write 누락 연결
+
+[설계](systemd-deadline-private-v0403.md)/[검증](../evidence/systemd-deadline-private-v0403-2026-10-07.json).
+
+원래 private PID1 stream과 기존 installer/journal의 닫힌 plan write·original invocation stop을 연결했다.
+별도 callback/상태 권위/회계기/키/store·범용 argv·새 bus·Unknown 재시도는 없다.
+최초 설치와 Owned 정리를 분리하며 accepted job과 실제 done/readback을 구분한다.
+첫 TEST 통과가 Timer.Unit 쓰기의 실제 API 수용을 증명하지 못함을 원문 검토로 발견하고 보정했다.
+원래 모든 Popen 종료 뒤 새 source/설치본을 검증하고 첫 원문·manifest/JUnit을 별도 보존한다.
+다음 운영 builder concrete 입력·내구 original 공유 graph → actual P1 GPU/전체 반환/기존 중앙 정산·멀티노드 →
+동일 actual P2 → P3/RC·최종 전체 회귀다. 같은 승인 반복·선택 기능·TEST 수용 승격으로 종료를 미루지 않는다.
+
 ## v0.402 owner 소실 뒤 원래 member의 정리와 실제 write 누락 구분
 
 [설계](runtime-gpu-owned-v0402.md)/[검증](../evidence/runtime-gpu-owned-v0402-2026-10-07.json).

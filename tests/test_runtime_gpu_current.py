@@ -27,6 +27,7 @@ from gpu_platform_agent.runtime_permission_reader import CentralRuntimePermissio
 from gpu_platform_agent.runtime_program import ServingProgram
 from gpu_platform_evidence import canonical, digest
 from gpu_platform_evidence import runtime_dispatch as dispatch
+from runtime_private_deadline_fixture import configure as configure_private
 from test_runtime_allocation_intent import opened
 
 target = f.target
@@ -116,6 +117,7 @@ def setup(prepared, tmp_path, monkeypatch):
         assert controller == flags["controller"] and worker == d["shim"]
         self.plan, self.policy, self.controller, self.worker = plan, policy, controller, worker
         self.owner_pid, self.lock, self.host, self.closed = os.getpid(), RLock(), False, False
+        configure_private(d, self, monkeypatch)
         flags["managers"].append(self)
 
     def manager_current(self):

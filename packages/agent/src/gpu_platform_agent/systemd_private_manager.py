@@ -1,6 +1,7 @@
 """Closed deadline queries / pre-CID host setup on the original PID1 stream.
 
-Deadline plans remain read-only. Host plans can create only their generated
+The argv surface remains read-only. A separate typed deadline installer can
+write only its generated units through the same original stream. Host plans create only their generated
 parent slice and original SELF scope, through the trusted S1 intent owner.
 A separate recovery plan can stop only its recorded creator scope once;
 the original stream observes its accepted JobRemoved, never a parent stop.
@@ -302,8 +303,8 @@ class _Bus:
 
         return self._array(message, "(" + contents + ")", 4, row)
 
-    def _transient_arguments(self, message, name, properties):
-        """Closed host installer codec; no caller-supplied executable or PID set."""
+    def _transient_arguments(self, message, name, properties, auxiliary=()):
+        """Trusted plan codecs only; never a public property/command API."""
         lib = self.lib
 
         def basic(kind, value):
@@ -328,32 +329,64 @@ class _Bus:
 
         basic("s", name)
         basic("s", "fail")
-        begin("a", "(sv)")
-        for prop, signature, value in properties:
-            check(signature in {"s", "b", "au", "i", "t"})
-            begin("r", "sv")
-            basic("s", prop)
-            begin("v", signature)
-            if signature == "au":
-                check(
-                    type(value) is list
-                    and len(value) == 1
-                    and type(value[0]) is int
-                    and 1 < value[0] < 2**31
-                )
-                begin("a", "u")
-                basic("u", value[0])
+
+        def props(rows):
+            check(type(rows) is list and 0 < len(rows) <= 16)
+            begin("a", "(sv)")
+            for prop, signature, value in rows:
+                check(signature in {"s", "b", "au", "i", "t", "a(sasb)", "a(ss)"})
+                begin("r", "sv")
+                basic("s", prop)
+                begin("v", signature)
+                if signature == "au":
+                    check(type(value) is list and len(value) == 1)
+                    check(type(value[0]) is int and 1 < value[0] < 2**31)
+                    begin("a", "u")
+                    basic("u", value[0])
+                    end()
+                elif signature in {"a(sasb)", "a(ss)"}:
+                    check(type(value) is list and len(value) == 1)
+                    row = value[0]
+                    check(type(row) is list and len(row) == (3 if signature == "a(sasb)" else 2))
+                    check(type(row[0]) is str and "\x00" not in row[0])
+                    contents = "sasb" if signature == "a(sasb)" else "ss"
+                    begin("a", "(" + contents + ")")
+                    begin("r", contents)
+                    basic("s", row[0])
+                    if signature == "a(sasb)":
+                        check(type(row[1]) is list and 0 < len(row[1]) <= 32 and row[2] is False)
+                        begin("a", "s")
+                        for arg in row[1]:
+                            check(type(arg) is str and "\x00" not in arg and len(arg) <= 4096)
+                            basic("s", arg)
+                        end()
+                        basic("b", False)
+                    else:
+                        check(row[0] == "OnCalendar" and type(row[1]) is str)
+                        check("\x00" not in row[1] and len(row[1]) <= 4096)
+                        basic("s", row[1])
+                    end()
+                    end()
+                else:
+                    check(
+                        type(value)
+                        is (str if signature == "s" else bool if signature == "b" else int)
+                    )
+                    basic(signature, value)
                 end()
-            else:
-                check(
-                    type(value) is (str if signature == "s" else bool if signature == "b" else int)
-                )
-                basic(signature, value)
+                end()
             end()
+
+        props(properties)
+        begin("a", "(sa(sv))")
+        check(type(auxiliary) in {list, tuple} and len(auxiliary) <= 1)
+        for unit, rows in auxiliary:
+            check(type(unit) is str and unit != name)
+            begin("r", "sa(sv)")
+            basic("s", unit)
+            props(rows)
             end()
         end()
-        begin("a", "(sa(sv))")
-        end()  # No auxiliary units or command-bearing properties.
 
     def call(self, path, interface, method, arguments, signature, *, variant):
         request, reply = c.c_void_p(), c.c_void_p()
@@ -379,7 +412,7 @@ class _Bus:
                     and signature == "o"
                     and not variant
                 )
-                check(len(arguments) == 2)
+                check(len(arguments) in {2, 3})
                 self._transient_arguments(request, *arguments)
             else:
                 for arg in arguments:
@@ -407,6 +440,9 @@ class _Bus:
                 _job_path(raw)
             elif method == "Subscribe":
                 check(signature == "" and not arguments and not variant)
+            elif method == "ResetFailedUnit":
+                check(path == BASE and interface == IFACE + "Manager")
+                check(signature == "" and len(arguments) == 1 and not variant)
             else:
                 typed(raw, signature)  # Existing read-only unit consumer stays unchanged.
             return raw

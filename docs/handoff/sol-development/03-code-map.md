@@ -1,5 +1,20 @@
 # 03 — 코드·시험 수정 위치 지도
 
+## v0.403 원래 private PID1의 닫힌 GPU deadline 쓰기
+
+[설계](../../design/systemd-deadline-private-v0403.md)/[검증](../../evidence/systemd-deadline-private-v0403-2026-10-07.json).
+
+`systemd_deadline_private.PrivateDeadlineUnits`: immutable plan·signed Dispatch·same lease/manager/bus를 대조한다.
+원래 stream의 Subscribe/JobRemoved와 닫힌 StartTransientUnit/auxiliary helper·StopUnit·optional ResetFailedUnit을 연결한다.
+현재 mask/plan/policy/stream/writer/watch·original invocation을 slow I/O 전후 pin한다. Unknown/재시도 금지는 기존 journal이다.
+`systemd_private_manager._Bus`: ExecStart a(sasb)·TimersCalendar a(ss)·auxiliary unit·empty reset reply codec이다.
+Timer.Unit은 조회 전용이며, 고정 timer/helper basename으로 연결한다. argv 표면은 계속 조회 전용이다.
+`systemd_deadline_install`: trusted 최초 GPU marker와 signed GPU 이력 복원에서 같은 writer를 연결한다.
+`runtime_dispatch_journal`/`runtime_gpu_owned`: writer pin과 원래 invocation이 필요한 Owned unit stop 3개를 추가했다.
+`runtime_private_deadline_fixture`는 TEST unit/job ports다. 실제 PID1 수용·GPU 권위로 해석하지 않는다.
+`test_systemd_deadline_private`/`test_runtime_gpu_owned`: codec·손실/철회/원래 binding 변동·경쟁·재시작을 검증한다.
+다음 운영 builder concrete 입력·내구 공유 graph → actual P1/P2/P3다. 신규 creator/회계기·parent/root 정리는 추가하지 않았다.
+
 ## v0.402 원래 root 설치 member의 Owned 정리
 
 [설계](../../design/runtime-gpu-owned-v0402.md)/[검증](../../evidence/runtime-gpu-owned-v0402-2026-10-07.json).

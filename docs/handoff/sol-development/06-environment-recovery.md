@@ -1,5 +1,23 @@
 # 06 — 환경·보존·실제 시험·장애 복구 인계
 
+## v0.403 원래 private PID1 unit write/Owned 종료
+
+[설계](../../design/systemd-deadline-private-v0403.md)/[검증](../../evidence/systemd-deadline-private-v0403-2026-10-07.json).
+
+marked GPU는 같은 승인 OS libsystemd와 original authenticated PID1 stream만 사용한다.
+새 연결·범용 argv 실행·unit 발견/adoption은 없다. fixed plan의 anchor/timer/auxiliary helper만 생성한다.
+timer의 조회 속성 Unit을 쓰지 않고 original helper와 동일 basename을 검사한다.
+Owned actor는 원래 signed unit invocation과 현재 중앙 Owned 권한을 요구한다. old creator/shim 생존은 필요하지 않다.
+Subscribe 뒤 current/identity를 다시 검사하고 같은 original job의 done만 받는다. 응답/signal 손실은 기존 Unknown이다.
+같은 original failed invocation의 optional reset만 수행하며 actor 재시작으로 stop/reset을 재실행하지 않는다.
+앱 device/native 정리 뒤 원래 unit을 중지한다. helper invocation이 없으면 거절하며 parent/root/전체 반환은 추론하지 않는다.
+원래 root/parent 프로그램·원문·key·SQLite·Credit/예약/slot을 보존하고 own watcher/handles만 닫는다.
+이 경로는 original root 설치 member만 지원한다. shared member/root graph의 내구 reference와 운영 builder 입력이 다음이다.
+TEST OS/BPF/job과 실제 로컬 SQLite/ELF/socketpair codec을 구분한다. 이번 actual/보존35DB 변경은 없다.
+SQL001..062/uv.lock·원본11·동결45·native62·과거 원문/미확정 실패를 보존한다.
+승인된 hostPID/AppArmor Unconfined/SYS_CHROOT·SYS_PTRACE·SYS_ADMIN/RO host root/RW platform-parent는 재요청하지 않는다.
+실제 효과 직전 현재 대상·권한·영향을 대조한 뒤 actual P1 → 같은 actual P2 → P3/RC·최종 전체 회귀를 수행한다.
+
 ## v0.402 독립 actor의 원래 root 설치 member 정리
 
 [설계](../../design/runtime-gpu-owned-v0402.md)/[검증](../../evidence/runtime-gpu-owned-v0402-2026-10-07.json).
