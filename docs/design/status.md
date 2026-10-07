@@ -1,4 +1,35 @@
-# v0.423 현재 — 원래 source/session의 최종 GPU bundle head 연결
+# v0.424 현재 — 원래 GPU shim 수신 OCI의 hash 확정
+
+[설계](runtime-gpu-host-oci-v0424.md)/[검증](../evidence/runtime-gpu-host-oci-v0424-2026-10-08.json).
+
+기준 `4bf267fad7345caec84fba402bff42b19243835a`/개발 v0.424/schema062.
+공식 기동 공급을 대조하며 CID/OCI 이전에 최종 원문 hash를 요구하는 순환 의존을 확인했다.
+정확한 원래 managed GPU creation/plan lease에서만 사전 expected hash를 생략할 수 있다.
+같은 incoming descriptor·directory pin의 원문 hash를 최종 target에 묶고 기존 의미적/current/권한 검사를 유지한다.
+명시한 잘못된 expected hash는 fallback하지 않는다. raw mount/netns를 자동 승인하지 않는다.
+원래 active admission RPC의 typed plan bind→동일 source/session head→기존 first claim/signed custody를 재사용한다.
+부분 실패/경쟁/claim 응답 유실의 원래 bytes·reader·시도를 보존한다. 새 source/key/journal/회계기는 없다.
+
+고정 source1,296·관련11파일 source **341 수집/실행/통과**·357.121초와 새 offline7제품31의존성 prefix
+동일 **341 수집/실행/통과**·347.365초·신규21 양쪽 통과다. 각 원래4 Popen 모두 terminal/JUnit·실패/오류/skip0이다.
+양쪽341 raw 사례 ID가 같다. 제품 module374는 새 prefix·TEST dependency-site/peer repo import는 남는다.
+628payload/current source·lock export/hash31이 같다. Ruff/format1,132/mypy552·보호63/11/45/native62/history·직전 private73 참조 항목 대조가 통과했다.
+전체444파일 **11,224는 수집만**·전체 회귀 실행/통과0·공식 offline API/CLI/worker 사용자 여정 재실행0이다.
+예비20 통과·typed plan 예비4회 각1실패·교정1 통과를 보존하며 최종 수에 합산하지 않는다.
+TEST pre-mount 입력의 program/image 누락과 active RPC 계약을 수정했으며 제품 gate는 완화하지 않았다.
+초기 masked lease 오류만으로 단일 원인을 확정하지 않는다. 예비 import 정렬 지적도 보존했다.
+
+이번 actual cluster/host/GPU·pilot 제품 API/managed DB 접촉·mutation/rollout0·보존35DB 접촉0이다.
+마지막 image350/capsule416·v420 scope·v418 Unknown은 이번 fresh 수용이 아니다. 기존 Unknown/Credit은 그대로다.
+hash/head/첫 custody는 allocation/fence/물리 반환/whole-owner 복구/중앙 정산 권위가 아니다.
+
+다음 **P1-O3 공식 actual 기동 연결**: 원래 source/admission/S1·signed first/restore custody와 독립 승인된
+late mount/netns/mapping을 닫힌 운영 설정에서 기존 service·canonical CNI/native OS에 공급한다.
+GPU startup CLI는 여전히 metadata-only다. live7→legacy8 Known·gate 채우기·새 source/key/journal/tenant/project/SQL 우회는 없다.
+이어 actual GPU/daemon·whole-owner 소실/전체 반환/기존 중앙 적격 비영 정산/지원 멀티노드 → same P2→P3/RC·최종 전체 회귀다.
+첫 배포판은 미완료이며 동일 승인 host 조합은 다시 묻지 않는다. v419 최초 pre-builder 거절의 원인은 여전히 미확정이다.
+
+# v0.423 이력 — 원래 source/session의 최종 GPU bundle head 연결
 
 [설계](runtime-gpu-host-head-v0423.md)/[검증](../evidence/runtime-gpu-host-head-v0423-2026-10-08.json).
 

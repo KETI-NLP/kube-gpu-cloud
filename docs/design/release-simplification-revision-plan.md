@@ -1,6 +1,20 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
-## v0.423 원래 source 정책과 최종 head의 순환 의존 제거
+## v0.424 원래 shim 수신 시점에 최종 OCI hash를 확정
+
+[설계](runtime-gpu-host-oci-v0424.md)/[검증](../evidence/runtime-gpu-host-oci-v0424-2026-10-08.json).
+
+CID/OCI 이전의 운영 설정에 최종 raw hash를 요구하는 순환 의존을 제거했다.
+정확한 원래 managed GPU creation/plan lease에서 동일 descriptor의 hash를 확정한다.
+명시 expected hash는 그대로 비교하며 기존 의미적 승인·권한/current·active RPC plan bind/head/first claim/signed custody는 유지한다.
+raw mount/netns 자동 승인·새 source/key/journal/회계기는 없다. 경쟁/교체/응답 유실은 원래 시도와 bytes를 보존한다.
+source/새 offline7제품31의존성 prefix 각각341/341·신규21 양쪽 통과·전체11,224는 수집만이다.
+예비 plan 실패는 TEST 입력과 active RPC 계약을 바로잡았고 제품 gate는 낮추지 않았다. 실제 접촉/rollout/Unknown 변경0이다.
+다음 original source/S1·signed custody와 독립 승인된 late mount/netns/mapping의 공식 startup 공급 →
+CNI/native OS·actual GPU/반환/정산·멀티노드 → same P2→P3/RC다. GPU CLI·첫 배포판은 여전히 미완료다.
+같은 host 승인 조합은 재질문하지 않으며 fixture Known·새 tenant/project로 조건을 대체하지 않는다.
+
+## v0.423 이력 — 원래 source 정책과 최종 head의 순환 의존 제거
 
 [설계](runtime-gpu-host-head-v0423.md)/[검증](../evidence/runtime-gpu-host-head-v0423-2026-10-08.json).
 

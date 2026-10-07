@@ -2,7 +2,17 @@
 
 **개발 인계:** [GPT-5.6-Sol High 상세 인계서](docs/handoff/sol-development/README.md)에서 전체 구조·현재 계약·구현 위치·남은 티켓·시험/환경 복구 안내를 읽는다. 기준 인계는 `bae0e6a` / v0.93 / schema053이고, 최신 구현은 status 상단과 `git log -1`을 따른다.
 
-현재 개발 v0.423/schema062: [원래 source/session의 최종 GPU bundle head 연결](docs/design/runtime-gpu-host-head-v0423.md).
+현재 개발 v0.424/schema062: [원래 GPU shim 수신 OCI의 hash 확정](docs/design/runtime-gpu-host-oci-v0424.md).
+정확한 원래 managed GPU creation/plan lease 안에서 수신 원문 hash를 확정하고 기존 의미적/current/권한 검사를 유지한다.
+active RPC의 plan bind→동일 source/session head→기존 first claim/signed custody를 재사용하며 mount/netns 자동 승인은 없다.
+관련11파일 source/새 offline7제품31의존성 prefix 각각341/341·신규21 양쪽 통과·전체11,224는 수집만이다.
+628payload/module374·정적/보호/history 통과다. 예비 실패·TEST dependency/peer import를 별도 기록했다.
+이번 actual 접촉/rollout/Unknown 변경0이다. GPU/정산·첫 배포판은 미완료다.
+[검증](docs/evidence/runtime-gpu-host-oci-v0424-2026-10-08.json)/[최신 status](docs/design/status.md)를 따른다.
+다음 original source/S1·signed custody와 독립 승인된 late mount/netns/mapping을 공식 GPU startup·CNI/native OS에 공급한다.
+이어 actual GPU/반환/정산·멀티노드 → same P2→P3/RC다. GPU startup CLI는 metadata-only이며 같은 host 승인은 다시 묻지 않는다.
+
+이력 개발 v0.423/schema062: [원래 source/session의 최종 GPU bundle head 연결](docs/design/runtime-gpu-host-head-v0423.md).
 CID 이전 source 정책을 같은 원래 lease/native inputs·final OCI의 기존 head reader와 signed custody에 연결했다.
 member/factory·원문/ACK는 보존하며 새 source/키/대체 journal/회계·실행/fence/반환 권위는 만들지 않는다.
 관련13파일 source/새 offline7제품31의존성 prefix 각각468/468·신규32 양쪽 통과·전체11,203은 수집만이다.

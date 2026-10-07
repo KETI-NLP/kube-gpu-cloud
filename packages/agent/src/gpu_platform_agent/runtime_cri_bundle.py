@@ -137,14 +137,17 @@ def handoff_bundle(
     api,
     directory,
     directory_pin,
-    expected_spec_sha256,
+    expected_spec_sha256=None,
     anchor_sha256,
     gpu_managed=False,
 ):
     """Input from the installed sole creator, NOT a shim argv-selected provider.
 
-    A zero spec digest denotes first preparation; the approved incoming raw hash
-    and original directory pin must already be supplied by that creator. This
+    A zero spec digest denotes first preparation. Legacy callers supply the
+    approved incoming raw hash; the original managed GPU creation lease may
+    instead bind the hash of the SAME incoming descriptor after the shim has
+    written it. That observation is integrity, never semantic/native approval.
+    The original directory pin must already be supplied by that creator. This
     method does not manufacture exclusivity. Its original creation lease must
     cover this handoff and create_node, keyed by original allocation/container,
     not by the changing spec digest. create_node's original exclusive claim is
@@ -156,10 +159,22 @@ def handoff_bundle(
     """
     try:
         check(type(target) is RuntimeTarget and target.spec_sha256 == "0" * 64)
+        check(type(gpu_managed) is bool)
         check(target.binding.runtime_class is not None and callable(creation_lease))
         check(type(program) is ServingProgram and program.watchdog_sha256 == WATCHDOG_SHA256)
         check(type(image) is ImageRootfs and type(directory_pin) is DirectoryPin)
-        sha(expected_spec_sha256)
+        if expected_spec_sha256 is None:
+            from gpu_platform_agent.runtime_creator_lease import (
+                OriginalGPUCreationLease,
+                OriginalGPUPlanCreationLease,
+            )
+
+            check(
+                gpu_managed
+                and type(creation_lease) in {OriginalGPUCreationLease, OriginalGPUPlanCreationLease}
+            )
+        else:
+            sha(expected_spec_sha256)
         with creation_lease(target), opened(directory, directory=True) as fd:
             directory_pin.matches(fd)
             for name in ("init.pid", "initial-custody.json"):
@@ -181,8 +196,10 @@ def handoff_bundle(
                 raw = os.read(leaf, 1048577)
                 check(len(raw) == before.st_size)
                 check(file_identity(os.fstat(leaf)) == file_identity(before))
-                check(hashlib.sha256(raw).hexdigest() == expected_spec_sha256)
-                final = replace(target, spec_sha256=expected_spec_sha256)
+                observed_spec_sha256 = hashlib.sha256(raw).hexdigest()
+                if expected_spec_sha256 is not None:
+                    check(observed_spec_sha256 == expected_spec_sha256)
+                final = replace(target, spec_sha256=observed_spec_sha256)
                 body = decode_json(raw, "original shim OCI")
                 root = body["root"]["path"]
                 check(root == image.root or root == "rootfs")

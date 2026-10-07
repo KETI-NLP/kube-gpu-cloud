@@ -1,6 +1,20 @@
 # GPT-5.6-Sol High 개발 인계서
 
-**현재 개발 v0.423 / 마지막 actual image v0.350·node capsule v0.416 / DB schema062:**
+**현재 개발 v0.424 / 마지막 actual image v0.350·node capsule v0.416 / DB schema062:**
+
+[설계](../../design/runtime-gpu-host-oci-v0424.md)/[검증](../../evidence/runtime-gpu-host-oci-v0424-2026-10-08.json).
+
+정확한 원래 managed GPU creation/plan lease에서 수신 OCI hash를 확정해 사전 최종 hash 요구를 제거했다.
+같은 descriptor/target·기존 의미적/current 검사·active RPC plan bind/head/first claim/signed custody를 유지한다.
+mount/netns 자동 승인·새 source/키/journal/회계·Unknown 변경은 없다.
+고정 source1,296·관련11파일 source/새 offline7제품31의존성 prefix 각각341/341·신규21 양쪽 통과·전체11,224는 수집만이다.
+628payload/module374·Ruff/format1,132/mypy552·보호/history 통과다. TEST bridge/peer import·예비 실패를 보존한다.
+이번 actual 접촉/rollout0이다. 마지막 image350/capsule416·v418 Unknown을 fresh 수용으로 표시하지 않는다.
+다음 원래 source/admission/S1·signed custody와 독립 승인된 late mount/netns/mapping을 공식 GPU 기동에 공급한다.
+이어 CNI/native OS·actual GPU/반환/정산·멀티노드 → same P2→P3/RC다.
+GPU startup CLI·실제 GPU·첫 팀 배포판은 미완료이며 동일 승인 host 조합은 다시 묻지 않는다.
+
+**v0.423 이력 / 마지막 actual image v0.350·node capsule v0.416 / DB schema062:**
 
 [설계](../../design/runtime-gpu-host-head-v0423.md)/[검증](../../evidence/runtime-gpu-host-head-v0423-2026-10-08.json).
 

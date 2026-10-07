@@ -1,6 +1,26 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
-## v0.423 우선 진행
+## v0.424 우선 진행
+
+[설계](../../design/runtime-gpu-host-oci-v0424.md)/[검증](../../evidence/runtime-gpu-host-oci-v0424-2026-10-08.json).
+
+원래 shim 수신 전 최종 OCI hash를 요구하던 입력을 정확한 managed GPU creation/plan lease에서 지연 확정한다.
+같은 원문 descriptor/target·기존 의미적 승인·active RPC plan bind/head/first claim/signed custody를 재사용한다.
+명시 hash 불일치·권한/경로 변경·경쟁·claim 유실은 원래 시도/bytes를 보존하며 거절한다. mount/netns 자동 승인은 없다.
+관련11파일 source/새7제품31의존성 prefix 각각341/341·신규21 양쪽 통과·전체11,224는 수집만이다.
+628payload/module374·정적/보호/history 통과다. 예비20통과/plan4회 실패/교정1통과를 최종 수에 합산하지 않는다.
+이번 실제 접촉/rollout/Unknown 변경0이다. 수신 hash 연결은 공식 GPU CLI·actual GPU 수용 완료가 아니다.
+
+1. **P1-O3 공식 actual 기동 연결:** 원래 source/admission/S1·signed first/restore custody와 독립 승인된
+   late mount/netns/mapping을 닫힌 운영 설정에서 기존 service·canonical CNI/native OS에 공급한다.
+   GPU startup CLI는 metadata-only다. node 초기 metadata와 적격 user LWS 조건을 분리한다.
+   live7→legacy8 Known·gate 채우기·새 key/journal·tenant/project/SQL 우회는 하지 않는다.
+2. **actual P1 GPU:** daemon/whole-owner 소실·독립 집행·전체 반환·기존 중앙 적격 비영 정산·지원 멀티노드 결과/진척/ETA/중지/drain.
+3. **same actual P2→P3:** 공식 offline API/CLI/worker 사용자 여정·분리 DB → 배포/장애/복구/RPO/RTO·고정 RC·최종 전체 회귀.
+
+첫 배포판은 미완료다. 마지막 image350/capsule416과 개발424를 구분하며 동일 승인 host 조합은 다시 묻지 않는다.
+
+## v0.423 이력
 
 [설계](../../design/runtime-gpu-host-head-v0423.md)/[검증](../../evidence/runtime-gpu-host-head-v0423-2026-10-08.json).
 
