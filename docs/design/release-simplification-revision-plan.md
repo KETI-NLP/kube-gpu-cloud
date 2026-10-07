@@ -1,6 +1,17 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
-## v0.414 root PID1 숫자 경계 정정과 전송 실패 보존
+## v0.415 짧은 전송과 별도 출력으로 실제 설치 실패를 분리
+
+[설계](runtime-link-mount-stdin-v0415.md)/[검증](../evidence/runtime-link-mount-stdin-v0415-2026-10-07.json).
+
+v1 경로/원문과 v414 Unknown을 보존하면서 고정 v2 출력에만 새로운 환경 mount를 설치했다.
+짧은 URI1,500bytes와 bounded pinned source/input stdin으로 actual Spark install/check·installer 소실 뒤 original mount3484를 수용했다.
+새 key/journal/schema/회계·GPU 권위는 없다. profile/point/current 검사를 유지하고 -O에서도 전송 검사를 생략하지 않는다.
+관련 source/새 설치본 각각325/325·신규18/mount 전체68 양쪽 통과·전체11,024는 수집만이다.
+다음 official source/S1/최신 actual runtime/capsule/pin builder → 실제 GPU/owner 소실/전체 반환/기존 중앙 비영 정산·멀티노드 → 같은 P2 → P3/RC다.
+같은 승인 범위는 재요청하지 않는다. 실제 GPU·첫 배포판은 미완료이며 선택 기능은 추가하지 않는다.
+
+## v0.414 이력 — root PID1 숫자 경계 정정과 전송 실패 보존
 
 [설계](runtime-link-mount-arm-v0414.md)/[검증](../evidence/runtime-link-mount-arm-v0414-2026-10-07.json).
 

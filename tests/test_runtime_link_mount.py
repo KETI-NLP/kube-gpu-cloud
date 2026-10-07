@@ -67,7 +67,8 @@ def local(tmp_path, monkeypatch):
             effects["restored"] += 1
 
     def mount(fd):
-        assert test_pin(fd)["inode"] == os.stat(parent / m.LEAF).st_ino
+        leaf = m.FRESH_LEAF if value["profile"] == m.FRESH_PROFILE else m.LEAF
+        assert test_pin(fd)["inode"] == os.stat(parent / leaf).st_ino
         effects["mounts"] += 1
 
     monkeypatch.setattr(m, "_host_root", root)
@@ -77,7 +78,7 @@ def local(tmp_path, monkeypatch):
     monkeypatch.setattr(m.OriginalRuntimeLinkMount, "_alive", lambda self: None)
     monkeypatch.setattr(m, "_host_namespace", namespace)
     monkeypatch.setattr(m, "_mount", mount)
-    monkeypatch.setattr(m, "_mount_record", lambda: 123)
+    monkeypatch.setattr(m, "_mount_record", lambda point=m.POINT: 123)
     monkeypatch.setattr(m, "_filesystem", lambda fd: m.BPF_FS_MAGIC if effects["mounts"] else 0)
     return parent, value, effects
 
@@ -90,6 +91,158 @@ def test_PID1_tick0_is_exact_metadata_birth_not_missing_identity(local):
     assert m.OriginalRuntimeLinkMount(value).verify(receipt) == receipt
     assert effects == dict(mounts=1, entered=2, restored=2)
     assert receipt["allocation_authority_verified"] is receipt["physical_release_verified"] is False
+
+
+def test_fresh_profile_preserves_legacy_unknown_output_and_has_no_authority(local):
+    parent, value, effects = local
+    (parent / m.LEAF).mkdir(mode=0o700)
+    marker = parent / m.LEAF / "original-Unknown"
+    marker.write_bytes(b"TEST retained original")
+    value["profile"] = m.FRESH_PROFILE
+    receipt = m.OriginalRuntimeLinkMount(value).install()
+    assert receipt["profile"] == m.FRESH_PROFILE
+    assert m.OriginalRuntimeLinkMount(value).verify(receipt) == receipt
+    assert marker.read_bytes() == b"TEST retained original"
+    assert (parent / m.FRESH_LEAF / m.PRIVATE).stat().st_mode == 0o40700
+    assert effects["mounts"] == 1
+    assert receipt["physical_release_verified"] is receipt["settlement_authorized"] is False
+    with pytest.raises(m.LinkMountError):
+        m.OriginalRuntimeLinkMount(value).install()
+
+
+@pytest.mark.parametrize(
+    "field,bad", [("leaf", "foreign"), ("point", "/foreign"), ("profile", m.PROFILE)]
+)
+def test_fresh_output_policy_cannot_be_redirected(local, field, bad):
+    parent, value, effects = local
+    value["profile"] = m.FRESH_PROFILE
+    controller = m.OriginalRuntimeLinkMount(value)
+    if field == "profile":
+        controller.plan["profile"] = bad
+    else:
+        setattr(controller, field, bad)
+    with pytest.raises(m.LinkMountError):
+        controller.install()
+    assert effects["mounts"] == 0 and not (parent / m.FRESH_LEAF).exists()
+
+
+def test_fresh_32_competitors_one_exclusive_mount(local):
+    _, value, effects = local
+    value["profile"] = m.FRESH_PROFILE
+
+    def compete(_):
+        try:
+            return m.OriginalRuntimeLinkMount(value).install()
+        except m.LinkMountError:
+            return None
+
+    with ThreadPoolExecutor(max_workers=8) as pool:
+        receipts = list(pool.map(compete, range(32)))
+    assert len([r for r in receipts if r is not None]) == effects["mounts"] == 1
+
+
+def test_fresh_lost_mount_response_keeps_consumed_output_after_context_loss(local, monkeypatch):
+    parent, value, effects = local
+    value["profile"] = m.FRESH_PROFILE
+
+    def lost(fd):
+        effects["mounts"] += 1
+        raise OSError("TEST lost original mount response")
+
+    monkeypatch.setattr(m, "_mount", lost)
+    with pytest.raises(m.LinkMountError):
+        m.OriginalRuntimeLinkMount(value).install()
+    with pytest.raises(m.LinkMountError):
+        m.OriginalRuntimeLinkMount(value).install()
+    assert (parent / m.FRESH_LEAF).exists() and effects["mounts"] == 1
+
+
+def test_legacy_receipt_not_adopted_by_fresh_profile(local):
+    _, value, effects = local
+    receipt = m.OriginalRuntimeLinkMount(value).install()
+    value["profile"] = m.FRESH_PROFILE
+    with pytest.raises(m.LinkMountError):
+        m.OriginalRuntimeLinkMount(value).verify(receipt)
+    assert effects["mounts"] == 1
+
+
+def test_stdin_transport_short_URI_pinned_bytes_and_classic_CLI_arguments():
+    import subprocess
+    import sys
+    from urllib.parse import urlencode
+
+    # Opaque TEST program only; never root/BPF/current/actual authority.
+    module = b"import sys;assert sys.argv[1]=='check';assert sys.stdin.buffer.read()==b'{\"TEST\":true}';print('TEST metadata only')"
+    value = m.stdin_transport(
+        "check", {"TEST": True}, module=module, module_sha256=hashlib.sha256(module).hexdigest()
+    )
+    command = [
+        "chroot",
+        "/host",
+        "/usr/bin/python3",
+        "-I",
+        "-S",
+        "-B",
+        "-c",
+        value["code"],
+        *value["argv"],
+    ]
+    assert len(urlencode([("command", c) for c in command]).encode()) < 4096
+    result = subprocess.run(
+        [sys.executable, "-I", "-S", "-B", "-c", value["code"], *value["argv"]],
+        input=value["payload"],
+        capture_output=True,
+        timeout=10,
+    )
+    assert result.returncode == 0 and result.stdout == b"TEST metadata only\n"
+
+
+@pytest.mark.parametrize("mutation", ["module", "input", "operation", "extra", "duplicate", "size"])
+def test_stdin_receiver_denies_changed_bytes_before_TEST_module(mutation):
+    import base64
+    import subprocess
+    import sys
+
+    module = b"print('TEST must never run')"
+    v = m.stdin_transport(
+        "install", {"TEST": True}, module=module, module_sha256=hashlib.sha256(module).hexdigest()
+    )
+    body = json.loads(v["payload"])
+    if mutation in {"module", "input"}:
+        body[mutation] = base64.b64encode(b"changed").decode()
+    if mutation == "operation":
+        v["argv"][1] = "foreign"
+    if mutation == "extra":
+        body["foreign"] = True
+    raw = m.canonical(body)
+    if mutation == "duplicate":
+        raw = b'{"module":"","module":"","input":""}'
+    if mutation == "size":
+        raw = b" " * 131073
+    result = subprocess.run(
+        [sys.executable, "-I", "-S", "-B", "-O", "-c", v["code"], *v["argv"]],
+        input=raw,
+        capture_output=True,
+        timeout=10,
+    )
+    assert result.returncode != 0 and result.stdout == b""
+
+
+@pytest.mark.parametrize("mutation", ["hash", "operation", "module-size", "input-size"])
+def test_stdin_transport_local_rejection_not_remote_executor(mutation):
+    module = b"print('TEST only')"
+    sha = hashlib.sha256(module).hexdigest()
+    operation, value = "install", {"TEST": True}
+    if mutation == "hash":
+        sha = "a" * 64
+    if mutation == "operation":
+        operation = "arbitrary"
+    if mutation == "module-size":
+        module = b" " * 65537
+    if mutation == "input-size":
+        value = {"TEST": "a" * 16384}
+    with pytest.raises(m.LinkMountError):
+        m.stdin_transport(operation, value, module=module, module_sha256=sha)
 
 
 def test_PID1_tick0_replacement_still_rejected_before_effect(local, monkeypatch):

@@ -1,4 +1,33 @@
-# v0.414 현재 구현 — 실제 ARM PID1 birth0 호환·전송 실패 보존
+# v0.415 현재 구현 — 짧은 stdin 전송·실제 Spark host mount 수용
+
+[설계](runtime-link-mount-stdin-v0415.md)/[검증](../evidence/runtime-link-mount-stdin-v0415-2026-10-07.json).
+
+기준 `7a7a2e1a33fd314af45ea6b323e57f0ebf48c7d8`/개발 v0.415/schema062.
+v1 원문/경로는 보존하고 v2는 별도 고정 v0415 출력만 허용한다. 임의 host 경로/Unknown 재시도·채택/새 key·journal·회계는 없다.
+짧은 exec code/SHA/operation과 bounded stdin으로 정확한 source/input·크기·중복을 실행 전에 검사한다. -O에서도 거절 검사를 유지한다.
+기존 PID1 birth0/pidfd·boot/ELF/namespace/capability·원래 parent/current·exclusive output 검사는 그대로다.
+
+실제 Spark ARM64의 `runtime-link-pins-v0415/original` install/check exit0·same receipt가 수용됐다.
+exec URI1,500bytes/stdin23,316bytes·host mount-ID3484/bpf device83/root inode1/sticky0700·private inode163292026/root0700이다.
+새 CM1/Pod1/dir2/bpffs1·UID 조건부 삭제2만 수행했다. 원래 parent11010780·workstation mount4635/부분1868683·v414 Unknown을 보존했다.
+original helper RO exec2로 installer Pod 소실 뒤에도 같은 boot/namespace/mount ID/root+private inode·FS magic을 대조했다.
+이것은 kernel host-lifetime mount 수용이며 host reboot/runtime 전체 owner crash·BPF program/link/GPU/fence/반환/정산 수용은 아니다.
+GPU/runtime/CNI/RBAC/Secret/DB 변경0·보존35DB 접촉0이다. same approved host 조합은 재요청하지 않는다.
+
+고정 source1,286·관련10파일 source **325 수집/실행/통과**·80.171초,
+새 설치본 동일 **325 수집/실행/통과**·80.192초·신규18/mount 전체68 양쪽 통과·사례 일치·실패/오류/skip0이다.
+원래 네 Popen씩 terminal/exit/JUnit·source 전후 동일·source/offline/wheel은 비중복이다. 예비/과거/설치 수를 합산하지 않는다.
+fresh offline7제품/31의존성/27entrypoint/625payload·새 /tmp PG 공식 API/CLI/worker 재시작6/dump restore가 통과했다.
+주 interpreter 제품 module366는 새 prefix다. TEST peer repo imports는 남고 all-child wheel-only는 아니다.
+전체437파일 **11,024는 수집만**·전체 회귀 묶음 실행/통과0이다.
+Ruff/format1,117·비증분 mypy549·보호63/11/45/native62/history·이전 private93 SHA 대조 통과다.
+
+다음 P1-O3는 공식 등록/admission/S1/source·최신 실제 runtime/capsule와 원래 private pin builder 선언이다.
+그 뒤 실제 owner 소실/GPU 집행/전체 반환/적격 기존 중앙 비영 정산·지원 멀티노드 → 같은 actual P2 → P3 배포/장애/복구/RPO/RTO·고정 RC·최종 회귀다.
+actual 제품 image350/host capsule9b8e9c8/native pair365는 이번 wheel과 다르다. 첫 팀 배포판은 미완료다.
+과거 실패·외부 FD·Unknown 예약/Credit/slot·보존35DB를 유지한다. fixture S1/KubeKnown/source grant를 실제 권위로 만들지 않는다.
+
+# v0.414 이력 — 실제 ARM PID1 birth0 호환·전송 실패 보존
 
 [설계](runtime-link-mount-arm-v0414.md)/[검증](../evidence/runtime-link-mount-arm-v0414-2026-10-07.json).
 

@@ -1,6 +1,23 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
-## v0.414 우선 진행
+## v0.415 우선 진행
+
+[설계](../../design/runtime-link-mount-stdin-v0415.md)/[검증](../../evidence/runtime-link-mount-stdin-v0415-2026-10-07.json).
+
+짧은 stdin 전송과 별도 고정 v2 출력으로 actual Spark mount3484/private163292026을 설치·same receipt 재검사했다.
+known UID 임시 객체 정리 뒤 같은 original mount를 RO로 확인했다. v1/과거 Unknown·부분 출력·원문을 보존했다.
+고정 source/새 설치본 각각325/325·신규18/mount 전체68 양쪽 통과·전체11,024는 수집만이다. 실제 GPU/반환/정산 수용은 아니다.
+
+1. **P1-O3 실제 runtime 설치:** 공식 등록/admission/S1·현재 source credential·최신 actual runtime/capsule 설치와
+   이번 원래 private directory pin의 builder 선언을 연결한다. 기존 중앙/source/outbox/archive/head/ACK/회계를 재사용한다.
+   fake S1/KubeKnown/source grant를 만들거나 오래된 image350/capsule/native pair의 검증을 최신 소스 수용으로 표시하지 않는다.
+2. **actual P1 GPU:** 원래 owner 소실/집행/전체 반환/적격 기존 중앙 비영 정산·지원 멀티노드 학습/추론·진척/ETA/중지/drain을 수용한다.
+3. **actual P2→P3:** 같은 공식 offline API/CLI/worker 여정 → 배포/장애/복구/RPO/RTO·고정 RC·최종 전체 회귀다.
+
+외부 FD·Unknown 예약/Credit/slot·보존35DB는 강제 변경하지 않는다. 동일 승인은 재요청하지 않고 선택 기능을 추가하지 않는다.
+첫 팀 배포판은 미완료다. mount/Pod 소실/404/서명/ACK는 GPU 반환/fence/정산 권위가 아니다.
+
+## v0.414 이력
 
 [설계](../../design/runtime-link-mount-arm-v0414.md)/[검증](../../evidence/runtime-link-mount-arm-v0414-2026-10-07.json).
 

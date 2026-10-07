@@ -2,7 +2,14 @@
 
 **개발 인계:** [GPT-5.6-Sol High 상세 인계서](docs/handoff/sol-development/README.md)에서 전체 구조·현재 계약·구현 위치·남은 티켓·시험/환경 복구 안내를 읽는다. 기준 인계는 `bae0e6a` / v0.93 / schema053이고, 최신 구현은 status 상단과 `git log -1`을 따른다.
 
-현재 개발 v0.414/schema062: [실제 ARM PID1 birth0 호환·전송 실패 보존](docs/design/runtime-link-mount-arm-v0414.md).
+현재 개발 v0.415/schema062: [짧은 stdin 전송·실제 Spark host mount](docs/design/runtime-link-mount-stdin-v0415.md).
+실제 Spark install/check·임시 installer 소실 뒤 original mount3484/private163292026을 수용했다. 이전 Unknown/원문/경로는 보존했다.
+관련 source/새 설치본 각각325/325·신규18/mount 전체68 양쪽 통과·전체11,024는 수집만이다.
+[검증](docs/evidence/runtime-link-mount-stdin-v0415-2026-10-07.json)/[최신 status](docs/design/status.md)를 따른다.
+다음 official source/S1·최신 actual runtime/capsule/pin builder → 실제 GPU/owner 소실/반환/중앙 정산·멀티노드 → 같은 P2 → P3/RC다.
+mount는 GPU 권위가 아니며 첫 배포판은 미완료다. 같은 승인 범위는 재요청하지 않는다.
+
+이력 개발 v0.414/schema062: [실제 ARM PID1 birth0 호환·전송 실패 보존](docs/design/runtime-link-mount-arm-v0414.md).
 관련 source/새 설치본 각각307/307·신규6/mount 전체50 양쪽 통과·전체11,006은 수집만이다.
 실제 Spark 승인 parent는 생성했지만 mount 요청은 HTTP414/Unknown으로 보존하고 같은 출력을 재시도하지 않았다.
 [검증](docs/evidence/runtime-link-mount-arm-v0414-2026-10-07.json)/[최신 status](docs/design/status.md)를 따른다.
