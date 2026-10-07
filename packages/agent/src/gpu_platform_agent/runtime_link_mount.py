@@ -77,7 +77,11 @@ def plan(value):
     init = value["host_init"]
     shape(init, "start_ticks executable_sha256 user_namespace mount_namespace")
     check(SHA.fullmatch(init["executable_sha256"]) is not None)
-    check(all(type(init[k]) is int and init[k] > 0 for k in init if k != "executable_sha256"))
+    # Root PID1 may start in kernel tick0 (observed on the approved ARM host).
+    # This is an exact birth pin, not a missing/default identity. Namespace
+    # inode0 remains invalid; held pidfd/boot/ELF/current checks are unchanged.
+    check(type(init["start_ticks"]) is int and 0 <= init["start_ticks"] < 2**64)
+    check(all(type(init[k]) is int and init[k] > 0 for k in ("user_namespace", "mount_namespace")))
     directory_pin(value["platform_parent_pin"])
     return copy.deepcopy(value)
 

@@ -1,6 +1,20 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
-## v0.413 우선 진행
+## v0.414 우선 진행
+
+[설계](../../design/runtime-link-mount-arm-v0414.md)/[검증](../../evidence/runtime-link-mount-arm-v0414-2026-10-07.json).
+
+PID1 birth0 계약·신규6/mount 전체50·관련 source/새 설치본 각각307/307 통과·전체11,006은 수집만이다.
+실제 Spark 새 승인 parent는 생성했지만 mount 요청은 nginx HTTP414/Unknown이다. Known 임시 객체2개만 UID 조건부 정리했다.
+
+1. **P1-O3 실제 mount:** 긴 exec URI를 짧은 명령/STDIN으로 바꾸고 별도 새 exclusive 출력의 계약·실패/경쟁/재시작·새 설치본·actual Spark를 수용한다.
+   v414 Unknown 출력은 재시도·채택·삭제하지 않는다. v412 원래 mount/실패 부분 출력·모든 원문도 보존한다.
+2. **P1 실제 runtime/GPU:** 공식 등록/admission/S1/source·최신 runtime/capsule/원래 pin builder → owner 소실/GPU 집행/전체 반환/적격 기존 중앙 비영 정산·멀티노드다.
+3. **actual P2→P3:** 같은 공식 offline API/CLI/worker 사용자 여정 → 배포/장애/복구/RPO/RTO·고정 RC·최종 전체 회귀다.
+
+외부 FD·Unknown 예약/Credit/slot·보존35DB를 강제 변경하지 않는다. 같은 승인은 재요청하지 않으며 첫 배포판은 미완료다.
+
+## v0.413 이력
 
 [설계](../../design/runtime-gpu-installation-cleanup-v0413.md)/[검증](../../evidence/runtime-gpu-installation-cleanup-v0413-2026-10-07.json).
 

@@ -1,6 +1,16 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
-## v0.413 생성 Ready를 원래 초기 설치 객체의 정리 조건에서 분리
+## v0.414 root PID1 숫자 경계 정정과 전송 실패 보존
+
+[설계](runtime-link-mount-arm-v0414.md)/[검증](../evidence/runtime-link-mount-arm-v0414-2026-10-07.json).
+
+기존 root PID1 계약의 birth0을 mount에도 적용하고 다른 held/current/namespace 조건은 유지했다.
+관련 source/새 설치본 각각307/307·신규6/mount 전체50 양쪽 통과·전체11,006은 수집만이다.
+실제 Spark parent는 생성됐으나 긴 exec URI의 HTTP414/Unknown을 보존하고 same 출력은 재시도하지 않았다.
+다음은 짧은 exec/STDIN·별도 새 exclusive mount 출력의 actual 수용이다. 새 source 권위/회계기·Unknown 해제를 만들지 않는다.
+같은 승인 조합은 재요청하지 않으며 실제 GPU/정산·P2→P3/RC·첫 배포판은 미완료다.
+
+## v0.413 이력 — 생성 Ready를 원래 초기 설치 객체의 정리 조건에서 분리
 
 [설계](runtime-gpu-installation-cleanup-v0413.md)/[검증](../evidence/runtime-gpu-installation-cleanup-v0413-2026-10-07.json).
 

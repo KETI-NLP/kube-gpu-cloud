@@ -2,7 +2,14 @@
 
 **개발 인계:** [GPT-5.6-Sol High 상세 인계서](docs/handoff/sol-development/README.md)에서 전체 구조·현재 계약·구현 위치·남은 티켓·시험/환경 복구 안내를 읽는다. 기준 인계는 `bae0e6a` / v0.93 / schema053이고, 최신 구현은 status 상단과 `git log -1`을 따른다.
 
-현재 개발 v0.413/schema062: [초기 Known pin 실패의 기존 전체 정리 제어](docs/design/runtime-gpu-installation-cleanup-v0413.md).
+현재 개발 v0.414/schema062: [실제 ARM PID1 birth0 호환·전송 실패 보존](docs/design/runtime-link-mount-arm-v0414.md).
+관련 source/새 설치본 각각307/307·신규6/mount 전체50 양쪽 통과·전체11,006은 수집만이다.
+실제 Spark 승인 parent는 생성했지만 mount 요청은 HTTP414/Unknown으로 보존하고 같은 출력을 재시도하지 않았다.
+[검증](docs/evidence/runtime-link-mount-arm-v0414-2026-10-07.json)/[최신 status](docs/design/status.md)를 따른다.
+다음 짧은 exec/STDIN·별도 새 mount 출력 → actual runtime/GPU/전체 반환/중앙 정산·멀티노드 → 같은 P2 → P3/RC다.
+첫 배포판은 미완료이며 같은 승인 조합은 재요청하지 않는다.
+
+이력 개발 v0.413/schema062: [초기 Known pin 실패의 기존 전체 정리 제어](docs/design/runtime-gpu-installation-cleanup-v0413.md).
 Program/Ready를 보충하지 않고 현재 모든 중앙 Owned·원래 raw/S1로 parent→exact root detach 정리만 허용한다.
 고정 소스·새 설치본 각각 관련1,039/1,039·신규18 양쪽 통과·전체11,000은 수집만이다.
 [검증](docs/evidence/runtime-gpu-installation-cleanup-v0413-2026-10-07.json)/[최신 status](docs/design/status.md)를 따른다.

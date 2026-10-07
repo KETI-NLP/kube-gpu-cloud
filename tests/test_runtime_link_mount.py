@@ -82,6 +82,38 @@ def local(tmp_path, monkeypatch):
     return parent, value, effects
 
 
+def test_PID1_tick0_is_exact_metadata_birth_not_missing_identity(local):
+    _, value, effects = local
+    value["host_init"]["start_ticks"] = 0  # TEST original PID1, not actual authority.
+    receipt = m.OriginalRuntimeLinkMount(value).install()
+    assert receipt["plan"]["host_init"]["start_ticks"] == 0
+    assert m.OriginalRuntimeLinkMount(value).verify(receipt) == receipt
+    assert effects == dict(mounts=1, entered=2, restored=2)
+    assert receipt["allocation_authority_verified"] is receipt["physical_release_verified"] is False
+
+
+def test_PID1_tick0_replacement_still_rejected_before_effect(local, monkeypatch):
+    parent, value, effects = local
+    value["host_init"]["start_ticks"] = 0
+    controller = m.OriginalRuntimeLinkMount(value)
+    monkeypatch.setattr(m, "_pid1", lambda: dict(value["host_init"], start_ticks=1))
+    with pytest.raises(m.LinkMountError):
+        controller.install()
+    assert effects["mounts"] == 0 and not (parent / m.LEAF).exists()
+
+
+@pytest.mark.parametrize(
+    "field,bad",
+    [("start_ticks", -1), ("start_ticks", 2**64), ("user_namespace", 0), ("mount_namespace", 0)],
+)
+def test_PID1_birth_bounds_and_positive_namespace_inodes(local, field, bad):
+    _, value, effects = local
+    value["host_init"][field] = bad
+    with pytest.raises(m.LinkMountError):
+        m.OriginalRuntimeLinkMount(value)
+    assert effects["mounts"] == 0
+
+
 def test_install_check_and_context_loss_are_metadata_only(local):
     parent, value, effects = local
     controller = m.OriginalRuntimeLinkMount(value)

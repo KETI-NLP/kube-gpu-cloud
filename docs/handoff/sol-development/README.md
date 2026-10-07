@@ -1,6 +1,31 @@
 # GPT-5.6-Sol High 개발 인계서
 
-**현재 개발 v0.413 / actual 마지막 수용 image v0.350 / DB schema062:**
+**현재 개발 v0.414 / actual 마지막 수용 image v0.350 / DB schema062:**
+
+[설계](../../design/runtime-link-mount-arm-v0414.md)/[검증](../../evidence/runtime-link-mount-arm-v0414-2026-10-07.json).
+
+기준 `e7228344a32440997c47461c9d1917bd2614023d`/개발 v0.414/schema062.
+root PID1 birth0을 기존 uint64 신원 계약에 맞췄다. namespace inode0/bool/음수/overflow 거절·held pidfd/boot/ELF/parent/current 검사는 유지한다.
+고정 source1,286·관련10파일 source **307 수집/실행/통과**·80.166초,
+새 설치본 동일 **307 수집/실행/통과**·80.164초·신규6/mount 전체50 양쪽 통과·사례 일치다.
+fresh offline7/31/27entrypoint/625payload·새 /tmp PG 공식 API/CLI/worker 재시작6/dump restore 통과·주 interpreter 제품 module366 새 prefix다.
+TEST peer repo imports는 남고 all-child wheel-only는 아니다. 전체437파일 **11,006은 수집만**·전체 회귀 묶음 실행/통과0이다.
+Ruff/format1,117·비증분 mypy549·보호63/11/45/native62/history·이전 private93 SHA 대조 통과다.
+
+실제 Spark ARM64·원래 PID1 birth0/ELF/boot/helper/image·승인 조합을 대조하고 새 CM1/Pod1을 생성했다.
+DirectoryOrCreate로 승인된 platform-parent root0755/device66306/inode11010780이 생성됐다.
+첫 readback의 default-false KeyError를 같은 Known Pod의 무효과 재조회로 보완했다. CREATE는 재실행하지 않았다.
+첫 mount 요청은 긴 exec URI가 nginx HTTP414로 거절됐다. receipt 없음/Unknown을 보존하고 같은 출력 install을 재시도하지 않았다.
+임시 객체2개는 원래 UID precondition으로 정리했다. 새 parent/실패 원문은 보존했다.
+이후 실제 RO2회에서 workstation 원래 mount와 Spark parent·system Pod0/custody 부재를 대조했다.
+Spark mount 부재 표본을 Known no-effect/물리 반환으로 올리지 않는다. GPU/runtime/CNI/RBAC/Secret/DB 변경0이다.
+
+다음 P1-O3는 짧은 exec/STDIN 전송·별도 새 exclusive 출력으로 actual Spark mount를 수용하는 단계다.
+그 뒤 공식 등록/admission/S1/source·최신 실제 runtime/capsule/builder·owner 소실/GPU/전체 반환/적격 기존 중앙 비영 정산·멀티노드,
+같은 actual P2 → P3 장애/복구/RPO/RTO·고정 RC·최종 전체 회귀다. 첫 배포판은 미완료다.
+과거 Unknown/부분 출력·예약/Credit/slot·보존35DB를 유지하며 같은 승인 조합은 재요청하지 않는다.
+
+**이력 개발 v0.413 / actual 마지막 수용 image v0.350 / DB schema062:**
 
 [설계](../../design/runtime-gpu-installation-cleanup-v0413.md)/[검증](../../evidence/runtime-gpu-installation-cleanup-v0413-2026-10-07.json).
 
