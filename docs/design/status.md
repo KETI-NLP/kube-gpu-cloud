@@ -1,4 +1,36 @@
-# v0.419 현재 — 기존 GPU member/source의 운영 조립 연결
+# v0.420 현재 — 실제 설치 조건 대조·원래 입력 신원 고정
+
+[설계](runtime-gpu-host-input-identity-v0420.md)/[검증](../evidence/runtime-gpu-host-input-identity-v0420-2026-10-08.json).
+
+기준 `95e1cccc34d30258d9596df11c935f06c64f8252`/개발 v0.420/schema062.
+설치 조립의 일반 equality가 bool/int·equal pin/clock/opener 치환을 놓치는 결함을 수정 전9건 중8실패로 재현했다.
+모든 policy 입력에 exact scalar/container type·opaque original identity/reference retention을 적용한다.
+외부 __eq__를 current 권위로 호출하지 않으며 기존 lease/COMPLETE host·중앙 I/O 전후 검사는 유지한다.
+새 source/key/journal/회계기·DB schema·중앙 usage/release/원장/Credit 변경은 없다.
+
+고정 source1,289·관련10파일 source **346 수집/실행/통과**·192.759초와 새 offline7제품31의존성 prefix
+동일 **346 수집/실행/통과**·191.348초·신규14 양쪽 통과·사례 동일이다. 각 원래4 Popen terminal/JUnit·실패/오류/skip0이다.
+제품 module379는 새 prefix·TEST dependency site/peer repo import는 남는다. 626payload/source·lock export/hash가 같다.
+Ruff/format/mypy550·보호63/11/45/native62/history·직전 private157 reference가 통과했다.
+전체439파일 **11,125는 수집만**·전체 회귀 실행/통과0·공식 offline 사용자 여정은 이번 재실행0이다.
+TEST 수집 오류1/실행0·수정 전9건·예비35 통과를 보존하며 최종 수에 합산하지 않는다.
+기존 v419 최초 pre-builder 거절은 별도12회 미재현·원인 미확정이며 이번 equality 결함으로 원인 해결을 주장하지 않는다.
+
+현재 원래 두 node UID/boot/Ready/helper·namespace/subject/API350을 재검사했다.
+같은 project LWS0·system Pod0·구형 S1 동명 객체 부재를 확인했다. 원래 trial UID/객체3개와 project 표본을 구분한다.
+두 NRI socket은 존재·workstation source directory9개·Spark parent 부재·두 runtime-custody 부재다.
+host RO exec2·metadata GET만 수행했고 host/cluster mutation·GPU·managed DB/제품 API 접촉0·보존35DB 접촉0이다.
+키/원문/foreign GPU FD를 읽거나 변경하지 않았다. 부재/서명/ACK를 반환 권위로 만들지 않는다.
+관측 등록 API의 admin/project/CAS와 current user LWS용 binding/member 준비는 별개다. 이는 코드 분석이고 새 등록 수용은 아니다.
+Unknown/Credit은 마지막 v418 제품 API 기록·이번 fresh 조회/해제0이다. node capsule416도 직전 수용값·이번 manifest 재검사0이다.
+
+다음 **P1-O3 공식 actual 설치 연결**: node 초기 설치와 current user LWS 조건을 분리해 기존 source/admission/S1·
+original signed first/restore custody를 builder/service·canonical CNI/native OS에 공급한다.
+live7을 legacy8 Known으로 바꾸거나 gate만 채우는8 객체·새 key/journal·tenant/project 우회를 만들지 않는다.
+이어 actual daemon/whole-owner 소실·GPU 집행·전체 반환·기존 중앙 적격 비영 정산·지원 멀티노드 → same P2→P3/RC·최종 회귀다.
+첫 팀 배포판/actual GPU/정산은 미완료이며 같은 승인 host 조합은 재요청하지 않는다.
+
+# v0.419 이력 — 기존 GPU member/source의 운영 조립 연결
 
 [설계](runtime-gpu-host-assembly-v0419.md)/[검증](../evidence/runtime-gpu-host-assembly-v0419-2026-10-08.json).
 

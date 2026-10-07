@@ -1,6 +1,20 @@
 # GPT-5.6-Sol High 개발 인계서
 
-**현재 개발 v0.419 / 마지막 actual image v0.350·node capsule v0.416 / DB schema062:**
+**현재 개발 v0.420 / actual image v0.350·마지막 node capsule v0.416 / DB schema062:**
+
+[설계](../../design/runtime-gpu-host-input-identity-v0420.md)/[검증](../../evidence/runtime-gpu-host-input-identity-v0420-2026-10-08.json).
+
+설치 입력 equality의 bool/int·equal pin/clock/opener 치환을 수정 전9중8실패로 재현하고 exact type/original identity로 보완했다.
+reference를 보존해 ID 재사용을 막고 기존 current/중앙 I/O/lease·COMPLETE host를 유지한다. source/key/journal/회계는 새로 만들지 않는다.
+고정 source1,289·source/새 offline7제품31의존성 prefix 각각346/346·신규14 양쪽 통과·전체11,125는 수집만이다.
+626payload/module379·Ruff/format/mypy550·보호/history 통과다. TEST dependency/peer import와 실제 rollout은 별개다.
+현재 두 node/boot/helper/API350·같은 project LWS0·원래 trial/S1 부재·host source/custody metadata를 RO 확인했다.
+host RO exec2·host/cluster mutation·GPU·managed DB/제품 API 접촉0이다. node capsule manifest의 새 검증은 아니다.
+관측 등록 API와 current user LWS binding 조건을 구분하며 기존 Unknown/실패·Gap을 보존한다.
+다음 actual 원래 설치/source/admission/S1·signed custody 연결 → GPU/owner 소실/반환/기존 중앙 비영 정산·멀티노드 → same P2→P3/RC다.
+첫 팀 배포판은 미완료이고 같은 승인 host 조합은 재요청하지 않는다.
+
+**v0.419 이력 / 마지막 actual image v0.350·node capsule v0.416 / DB schema062:**
 
 [설계](../../design/runtime-gpu-host-assembly-v0419.md)/[검증](../../evidence/runtime-gpu-host-assembly-v0419-2026-10-08.json).
 

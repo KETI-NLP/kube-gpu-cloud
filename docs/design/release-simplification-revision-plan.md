@@ -1,6 +1,20 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
-## v0.419 callback 의존을 기존 concrete 조립으로 연결
+## v0.420 등록/실행 조건 분리와 원래 입력 identity 보완
+
+[설계](runtime-gpu-host-input-identity-v0420.md)/[검증](../evidence/runtime-gpu-host-input-identity-v0420-2026-10-08.json).
+
+관측 source 등록 API 자체의 admin/project/CAS와 current user LWS binding/member 준비를 구분했다.
+legacy node 초기 metadata를 새 사용자 실행/first-restore custody로 승격하거나 live7을 legacy8로 복제하지 않는다.
+실제 현재 scope·같은 project LWS0·원래 trial/구형 S1·두 host source/custody metadata를 RO 확인했다.
+같은 승인 조합은 재요청하지 않았고 추가 객체/source/key/journal/회계·host/cluster mutation0이다.
+callback 조립 입력을 일반 equality가 아닌 exact type·opaque original identity/reference retention으로 고정한다.
+수정 전9중8실패·최종 source/새7제품31의존성 prefix 각각346/346·신규14 양쪽 통과·전체11,125는 수집만이다.
+v419 최초 pre-builder 거절은12회 미재현·원인 미확정이며 이번 별도 결함으로 원인 해결을 주장하지 않는다.
+다음 actual 설치 입력/source/admission/S1/custody·builder/service → GPU/반환/기존 중앙 비영 정산·멀티노드 → same P2→P3/RC다.
+첫 배포판은 미완료이며 완료한 파일 설치·예약 거절만 반복하거나 보호 조건을 낮추지 않는다.
+
+## v0.419 이력 — callback 의존을 기존 concrete 조립으로 연결
 
 [설계](runtime-gpu-host-assembly-v0419.md)/[검증](../evidence/runtime-gpu-host-assembly-v0419-2026-10-08.json).
 

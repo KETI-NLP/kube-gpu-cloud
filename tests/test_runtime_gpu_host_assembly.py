@@ -2,14 +2,16 @@
 
 import io
 import json
+import weakref
 from concurrent.futures import ThreadPoolExecutor
 from contextlib import contextmanager
+from dataclasses import replace
 from pathlib import Path
 
 import pytest
 import test_runtime_gpu_host_member as f
 from gpu_platform_agent.authority_relay import AuthorityRemote
-from gpu_platform_agent.runtime_gpu_host_assembly import OriginalGPUHostMemberAssembly
+from gpu_platform_agent.runtime_gpu_host_assembly import OriginalGPUHostMemberAssembly, _snapshot
 from gpu_platform_agent.runtime_permission_reader import RuntimePermissionRemote
 from gpu_platform_evidence import digest
 from gpu_platform_evidence import runtime_member_preparation as contract
@@ -108,6 +110,72 @@ def test_concrete_builder_original_store_and_central_read_without_callback_or_GP
         assert len(seen["central"].calls) == 1
 
 
+@pytest.mark.parametrize("drift", ["bool", "equal-pin", "equal-clock", "equal-opener"])
+def test_equal_but_substituted_installation_input_denied_before_central_IO(planned, drift):
+    class EqualPort:
+        def __init__(self, original):
+            self.original = original
+
+        def __eq__(self, _other):
+            return True  # TEST adversarial equality, never current authority.
+
+        def __call__(self, *args, **kwargs):
+            return self.original(*args, **kwargs)
+
+        def open(self, *args, **kwargs):
+            return self.original.open(*args, **kwargs)
+
+    with setup(planned) as ((plan, _, _, _, _, _, _), _, seen):
+        assembly = seen["assembly"]
+        if drift == "bool":
+            assembly.handoff["gpu_managed"] = 1
+        elif drift == "equal-pin":
+            assembly.bundle_root_pin = replace(assembly.bundle_root_pin)
+        elif drift == "equal-clock":
+            assembly.remote.clock = EqualPort(assembly.remote.clock)
+        else:
+            assembly.remote.transport.http = EqualPort(assembly.remote.transport.http)
+        with pytest.raises(ValueError):
+            assembly.current()
+        assert not assembly.attempted and not plan.attempted
+        assert not seen["central"].calls and assembly.member is assembly.source is None
+        assert not plan.creation_lease.owner.gpu_claims
+
+
+@pytest.mark.parametrize("left,right", [(False, 0), (True, 1), (1, 1.0), ({"a": []}, [("a", [])])])
+def test_installation_snapshot_preserves_nested_types(left, right):
+    assert _snapshot({"nested": [left]}) != _snapshot({"nested": [right]})
+
+
+def test_opaque_snapshot_does_not_execute_external_equality():
+    class Port:
+        def __eq__(self, _other):
+            raise AssertionError("TEST equality must not be consulted")
+
+    first, second = Port(), Port()
+    assert _snapshot({"port": first}) == _snapshot({"port": first})
+    assert _snapshot({"port": first}) != _snapshot({"port": second})
+
+
+def test_opaque_snapshot_retains_original_object_against_identity_recycling():
+    class Port:
+        pass
+
+    original = Port()
+    reference = weakref.ref(original)
+    pin = _snapshot({"port": original})
+    del original
+    assert reference() is not None
+    del pin
+    assert reference() is None
+
+
+@pytest.mark.parametrize("key", [1, None])
+def test_snapshot_rejects_non_string_installation_keys(key):
+    with pytest.raises(ValueError):
+        _snapshot({key: "TEST invalid installation input"})
+
+
 @pytest.mark.parametrize("bad", ["nonce", "ceiling", "permission", "template", "lost"])
 def test_failed_original_central_read_consumed_no_member_no_recomposition(planned, bad):
     def hook(value):
@@ -134,7 +202,9 @@ def test_failed_original_central_read_consumed_no_member_no_recomposition(planne
         assert len(seen["central"].calls) == 1
 
 
-@pytest.mark.parametrize("bad", ["origin", "nested-handoff", "host", "port", "parent", "lease"])
+@pytest.mark.parametrize(
+    "bad", ["origin", "nested-handoff", "host", "port", "parent", "lease", "bool", "equal-pin"]
+)
 def test_drift_during_central_IO_denied_before_member_construction(planned, bad):
     holder = {}
 
@@ -150,6 +220,10 @@ def test_drift_during_central_IO_denied_before_member_construction(planned, bad)
             assembly.ports[0][0].setblocking(True)
         elif bad == "lease":
             assembly.lease._lost = True
+        elif bad == "bool":
+            assembly.handoff["gpu_managed"] = 1
+        elif bad == "equal-pin":
+            assembly.bundle_root_pin = replace(assembly.bundle_root_pin)
         else:
             path = Path(assembly.launch_root)
             path.rename(path.with_name("original-launch-retained"))

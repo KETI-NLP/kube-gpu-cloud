@@ -27,12 +27,20 @@ from gpu_platform_agent.strict_json import decode_json
 
 
 def _snapshot(value):
-    """Container snapshots keep original typed objects, not copied authority."""
+    """Type-exact values and retained original ports, never external equality.
+
+    The opaque value is retained after its identity discriminator so its id
+    cannot be recycled. Equal-but-distinct ports never get an __eq__ call.
+    This is only an input pin: each original port still checks its own current.
+    """
     if type(value) is dict:
-        return tuple(sorted((k, _snapshot(v)) for k, v in value.items()))
+        check(all(type(k) is str for k in value))
+        return dict, tuple(sorted((k, _snapshot(v)) for k, v in value.items()))
     if type(value) in {tuple, list}:
         return type(value), tuple(_snapshot(v) for v in value)
-    return value
+    if type(value) in {type(None), bool, int, float, str, bytes}:
+        return type(value), value
+    return "original", id(value), value
 
 
 class OriginalGPUHostMemberAssembly:
@@ -126,36 +134,38 @@ class OriginalGPUHostMemberAssembly:
         return "OriginalGPUHostMemberAssembly()"
 
     def _policy(self):
-        return (
-            self.runtime,
-            self.lease,
-            self.policy,
-            self.native_inputs,
-            _snapshot(self.factory),
-            _snapshot(self.handoff),
-            self.upstream,
-            self.remote,
-            _snapshot(self.upstream.config),
-            self.remote.transport,
-            self.remote.transport.http,
-            self.remote.clock,
-            self.remote.transport.server,
-            self.remote.transport.kind,
-            self.options,
-            self.environment,
-            self.archive,
-            self.bundle_root,
-            self.bundle_root_pin,
-            self.shim_sha,
-            self.shim_namespaces,
-            self.caller_sha,
-            self.argv_prefix,
-            self.ports,
-            self.launch_root,
-            self.launch_root_pin,
-            self.launch_leaf,
-            self.origin,
-            self.pid,
+        return _snapshot(
+            (
+                self.runtime,
+                self.lease,
+                self.policy,
+                self.native_inputs,
+                self.factory,
+                self.handoff,
+                self.upstream,
+                self.remote,
+                self.upstream.config,
+                self.remote.transport,
+                self.remote.transport.http,
+                self.remote.clock,
+                self.remote.transport.server,
+                self.remote.transport.kind,
+                self.options,
+                self.environment,
+                self.archive,
+                self.bundle_root,
+                self.bundle_root_pin,
+                self.shim_sha,
+                self.shim_namespaces,
+                self.caller_sha,
+                self.argv_prefix,
+                self.ports,
+                self.launch_root,
+                self.launch_root_pin,
+                self.launch_leaf,
+                self.origin,
+                self.pid,
+            )
         )
 
     def current(self):
