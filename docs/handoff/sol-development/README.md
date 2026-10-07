@@ -1,6 +1,19 @@
 # GPT-5.6-Sol High 개발 인계서
 
-**현재 개발 v0.425 / 마지막 actual image v0.350·node capsule v0.416 / DB schema062:**
+**현재 개발 v0.426 / 마지막 actual image v0.350·node capsule v0.416 / DB schema062:**
+
+[설계](../../design/runtime-allocation-source-v0426.md)/[검증](../../evidence/runtime-allocation-source-v0426-2026-10-08.json).
+
+닫힌 source 운영 설정에서 원래 등록/키/pin/session/SQLite/transport를 재사용해 같은 native head/bootstrap/publisher에 공급한다.
+누락된 source/history/schema/scope는 만들거나 수리하지 않으며 원문/ACK·경로 신원·connection cap·authority lease를 유지한다.
+고정 source1,302·관련14파일 source/새 offline7제품31의존성 prefix 각각418/418·신규62 양쪽 통과·전체11,306은 수집만이다.
+629payload/module371·Ruff/format1,138/mypy553·보호/history 통과다. UUID parameter3 raw 차이·예비 fixture/cap/편집/helper 지적을 보존한다.
+초기 양쪽417은 cap correction 전 결과로 최종 수에 합산하지 않는다. 이번 actual 접촉/rollout/Unknown 변경0이다.
+다음 원래 source loader/admission/S1·signed custody·late mount/mapping·same CNI의 전체 공식 기동 설정과 기존 service/원래 RPC 연결이다.
+이어 actual GPU/독립 fence/반환/정산·멀티노드 → same P2→P3/RC다. GPU CLI·첫 배포판은 미완료이며 같은 host 승인은 다시 묻지 않는다.
+image350/capsule416·v420 scope·v418 Unknown은 이번 fresh 수용이 아니다. v419 최초 pre-builder 거절 원인은 여전히 미확정이다.
+
+**v0.425 이력 / 마지막 actual image v0.350·node capsule v0.416 / DB schema062:**
 
 [설계](../../design/runtime-gpu-host-network-v0425.md)/[검증](../../evidence/runtime-gpu-host-network-v0425-2026-10-08.json).
 

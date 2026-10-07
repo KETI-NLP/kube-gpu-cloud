@@ -1,6 +1,21 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
-## v0.425 원래 sandbox CNI에서 GPU namespace 입력을 공급
+## v0.426 기존 source를 새로 만들지 않고 운영 설정에 연결
+
+[설계](runtime-allocation-source-v0426.md)/[검증](../evidence/runtime-allocation-source-v0426-2026-10-08.json).
+
+운영 설정이 기존 AllocationOutbox create 기본값을 이용해 유실 이력을 새로 만들 수 있는 위험을 분리했다.
+닫힌 source record를 I/O 전에 검증하고 create=False로 원래 등록/키/pin/session/SQLite/transport를 재사용한다.
+schema/scope/ACK 수리·새 source/key/journal/회계 없이 같은 native head/signed bootstrap/기존 publisher로 연결한다.
+기존 connection cap은 재열기 때 사라지는 것을 probe로 확인·교정했으며 원문/DB 바이트는 그대로다.
+관련 source/새 offline7제품31의존성 prefix 각각418/418·신규62 양쪽 통과·전체11,306은 수집만이다.
+예비 오류와 초기 양쪽417·cap probe 실패를 최종 수에 합산하지 않는다. 실제 접촉/rollout/Unknown 변경0이다.
+다음 이 source loader·original admission/S1·signed first/restore custody·late mount/mapping·same CNI를
+전체 공식 설정과 기존 sandbox/GPU service·원래 Sandbox→Create→Start RPC로 묶는다. GPU CLI는 metadata-only다.
+이어 actual GPU/독립 fence/반환/정산·멀티노드 → same P2→P3/RC다. 첫 배포판은 미완료다.
+동일 host 조합의 승인은 다시 묻지 않으며 fixture Known·새 tenant/project로 조건을 대체하지 않는다.
+
+## v0.425 이력 — 원래 sandbox CNI에서 GPU namespace 입력을 공급
 
 [설계](runtime-gpu-host-network-v0425.md)/[검증](../evidence/runtime-gpu-host-network-v0425-2026-10-08.json).
 

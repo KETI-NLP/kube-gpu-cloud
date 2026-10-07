@@ -5,6 +5,7 @@ import os
 import sqlite3
 import stat
 from pathlib import Path
+from urllib.parse import quote
 
 from gpu_platform_evidence import canonical, digest
 from gpu_platform_evidence.allocation_authority import ZERO, registration, signed, verify
@@ -46,11 +47,13 @@ def _expected_schema():
 
 
 class AllocationOutbox:
-    def __init__(self, directory, registered, private_key=None, *, threadsafe=False):
+    def __init__(self, directory, registered, private_key=None, *, threadsafe=False, create=True):
         check(type(threadsafe) is bool, "InvalidThreadSafety")
+        check(type(create) is bool, "InvalidOutboxCreationPolicy")
         registration(registered)
         self.directory = Path(directory)
-        self.directory.mkdir(mode=0o700, parents=True, exist_ok=True)
+        if create:
+            self.directory.mkdir(mode=0o700, parents=True, exist_ok=True)
         info = self.directory.lstat()
         check(
             stat.S_ISDIR(info.st_mode)
@@ -60,7 +63,7 @@ class AllocationOutbox:
         )
         path = self.directory / "allocation.sqlite"
         check(not path.is_symlink(), "OutboxSymlink")
-        if not path.exists():
+        if create and not path.exists():
             descriptor = os.open(path, os.O_CREAT | os.O_EXCL | os.O_WRONLY, 0o600)
             os.close(descriptor)
         info = path.lstat()
@@ -72,23 +75,44 @@ class AllocationOutbox:
             "PrivateOutboxRequired",
         )
         self.registered, self.private_key = registered, private_key
+        self._existing = None if create else (self.directory.lstat(), info)
         # Opt-in only under the existing runtime custody lock, not a new writer engine.
-        self.c = sqlite3.connect(path, timeout=5, check_same_thread=not threadsafe)
+        # mode=rw cannot silently create a replacement after an open-time loss.
+        destination = path if create else "file:" + quote(str(path.absolute())) + "?mode=rw"
+        self.c = sqlite3.connect(
+            destination, timeout=5, check_same_thread=not threadsafe, uri=not create
+        )
         try:
+            self.current()
             self.c.execute("PRAGMA trusted_schema=OFF")
             found = _schema(self.c)
             expected = _expected_schema()
-            check(not found or found == expected, "OutboxSchemaChanged")
-            self.c.execute("PRAGMA journal_mode=DELETE")
+            check(found == expected or create and not found, "OutboxSchemaChanged")
+            if create:
+                self.c.execute("PRAGMA journal_mode=DELETE")
+            else:
+                check(
+                    self.c.execute("PRAGMA journal_mode").fetchone() == ("delete",),
+                    "OutboxJournalModeChanged",
+                )
             self.c.execute("PRAGMA synchronous=FULL")
             self.c.execute("PRAGMA foreign_keys=ON")
-            self.c.execute("PRAGMA max_page_count=16384")
-            self.c.executescript(SCHEMA)
+            if create:
+                self.c.execute("PRAGMA max_page_count=16384")
+                self.c.executescript(SCHEMA)
+            else:
+                # Connection policy is NOT retained across SQLite reopen.
+                # Restore the original cap without changing schema/raw/header;
+                # an already oversized original must fail, never widen it.
+                check(
+                    self.c.execute("PRAGMA max_page_count=16384").fetchone() == (16384,),
+                    "OutboxCapacity",
+                )
             with self.c:
                 old = self.c.execute("SELECT body FROM scope").fetchall()
                 body = canonical(registered).decode()
-                check(not old or old == [(body,)], "OutboxRegistrationChanged")
-                if not old:
+                check(old == [(body,)] or create and not old, "OutboxRegistrationChanged")
+                if create and not old:
                     self.c.execute("INSERT INTO scope VALUES (?)", (body,))
             self.validate()
         except BaseException:
@@ -98,7 +122,34 @@ class AllocationOutbox:
     def close(self):
         self.c.close()
 
+    def current(self):
+        """Existing-mode path identity under original cooperating writer custody.
+
+        Not an OS lock against a hostile owner/root, nor an allocation grant.
+        Opening existing history never repairs its schema or registration.
+        """
+        if self._existing is None:
+            return
+        from gpu_platform_agent.scoped_runc import opened
+
+        # Existing deployment custody also rejects aliases through ancestors.
+        with opened(str(self.directory.absolute()), directory=True) as fd:
+            directory_info = os.fstat(fd)
+            file_info = os.stat("allocation.sqlite", dir_fd=fd, follow_symlinks=False)
+        for original, kind, info in (
+            (self._existing[0], stat.S_ISDIR, directory_info),
+            (self._existing[1], stat.S_ISREG, file_info),
+        ):
+            check(
+                kind(info.st_mode)
+                and (info.st_dev, info.st_ino, info.st_uid, info.st_mode)
+                == (original.st_dev, original.st_ino, original.st_uid, original.st_mode)
+                and (kind is stat.S_ISDIR or info.st_nlink == 1),
+                "OriginalOutboxChanged",
+            )
+
     def validate(self):
+        self.current()
         heads: dict[str, tuple[int, str]] = {}
         for sid, seq, raw, envelope in self.c.execute(
             "SELECT session,seq,raw,envelope FROM snapshots ORDER BY session,seq"
@@ -115,12 +166,15 @@ class AllocationOutbox:
             heads[sid] = (seq, digest(value))
         for sid, seq, receipt in self.c.execute("SELECT session,seq,receipt FROM acks"):
             self.validate_receipt(sid, seq, decode(receipt))
+        self.current()
 
     def append(self, value):
+        self.current()
         check(self.private_key is not None, "SigningKeyRequired")
         check(not self.c.execute("SELECT 1 FROM quarantine").fetchone(), "OutboxQuarantined")
         sid, seq = value["session_id"], value["sequence"]
         envelope = signed(self.private_key, self.registered, value)
+        self.current()
         self.c.execute("BEGIN IMMEDIATE")
         try:
             old = self.c.execute(
@@ -146,6 +200,7 @@ class AllocationOutbox:
                     "INSERT INTO snapshots VALUES (?,?,?,?)",
                     (sid, seq, canonical(value).decode(), canonical(envelope).decode()),
                 )
+            self.current()
             self.c.commit()
         except BaseException:
             self.c.rollback()
@@ -178,11 +233,13 @@ class AllocationOutbox:
         )
 
     def quarantine(self, reason):
+        self.current()
         with self.c:
             self.c.execute("INSERT INTO quarantine VALUES (?)", (reason,))
         raise ValueError(reason)
 
     def flush(self, remote):
+        self.current()
         check(not self.c.execute("SELECT 1 FROM quarantine").fetchone(), "OutboxQuarantined")
         self.validate()
         local_sessions = {
@@ -193,9 +250,11 @@ class AllocationOutbox:
             for row in remote.list_sessions()["items"]
         ):
             self.quarantine("CentralSessionMissingLocally")
+        self.current()
         delivered = 0
         for (sid,) in self.c.execute("SELECT DISTINCT session FROM snapshots").fetchall():
             central = remote.get_session(sid)
+            self.current()
             if central is not None:
                 r = self.registered["registration"]
                 maximum = self.c.execute(
@@ -226,6 +285,7 @@ class AllocationOutbox:
                     self.quarantine("CentralReceiptRollback")
                 if receipt is None:
                     receipt = remote.append_snapshot(decode(raw_envelope))
+                self.current()
                 try:
                     self.validate_receipt(sid, seq, receipt)
                 except ValueError:
@@ -240,6 +300,7 @@ class AllocationOutbox:
         return {"delivered": delivered, **self.status()}
 
     def status(self):
+        self.current()
         return {
             "retained": self.c.execute("SELECT count(*) FROM snapshots").fetchone()[0],
             "acknowledged": self.c.execute("SELECT count(*) FROM acks").fetchone()[0],

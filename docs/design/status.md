@@ -1,4 +1,37 @@
-# v0.425 현재 — 동일 sandbox CNI를 원래 GPU handoff에 연결
+# v0.426 현재 — 운영 설정에서 원래 allocation source를 재사용
+
+[설계](runtime-allocation-source-v0426.md)/[검증](../evidence/runtime-allocation-source-v0426-2026-10-08.json).
+
+기준 `3d3a26fb7e45222052099ae5917ef317bb670e5e`/개발 v0.426/schema062.
+닫힌 source JSON을 I/O 전에 검사하고 원래 등록/키/private directory pin/session과 기존 SQLite/transport를 재사용한다.
+명시 create=False는 누락된 directory/file/schema/scope를 만들거나 수리하지 않는다.
+기존 원문/서명/ACK·DELETE journal·16,384페이지 connection cap과 ancestor/path 신원을 검증한다.
+같은 head inputs를 기존 native final OCI/signed bootstrap에 공급하고 기존 RuntimeAllocationPublisher와 authority lease를 재사용한다.
+열기 자체는 HTTP/flush/ACK repair/native 효과나 positive head를 공급하지 않는다. 새 source/key/journal/회계기는 없다.
+
+고정 source1,302·관련14파일 source **418 수집/실행/통과**·262.033초와 새 offline7제품31의존성 prefix
+동일 **418 수집/실행/통과**·254.046초·신규62 양쪽 통과다. 원래4 Popen씩 모두 terminal/JUnit·실패/오류/skip0이다.
+기존 UUID parameter3개는 raw ID가 다르고 그 표기만 정규화한418 unique 사례가 같다. 신규62 raw ID는 같다.
+629payload/current source·제품 module371 새 prefix·Ruff/format1,138/mypy553·보호63/11/45/native62/history가 통과했다.
+직전 private76 참조 항목을 대조했다. TEST dependency-site/peer repo import는 남으며 전체 child wheel-only 여정은 아니다.
+별도 새 prefix -I import는 TEST bridge 없이 통과했다. 기존 API 시험은 새 /tmp PostgreSQL만 사용했다.
+전체449파일 **11,306은 수집만**·전체 회귀 실행/통과0·공식 offline API/CLI/worker 사용자 여정 재실행0이다.
+예비55중54/58중57/60중59·교정60 통과와 초기 양쪽417 통과를 최종 수에 합산하지 않는다.
+추가 probe1 실패로 connection cap 누락을 재현했다. 양쪽 원래 Popen 종료 뒤 cap·회귀 사례를 교정해 최종 소스를 다시 검증했다.
+TEST HTTP404/exact datetime/nofollow OSError 기대·정적/편집/helper import 지적과 모든 원문/JUnit을 보존했다.
+
+이번 actual cluster/host/GPU·pilot 제품 API/managed DB 접촉·mutation/rollout0·보존35DB 접촉0이다.
+v420 scope/image350/capsule416·v418 Unknown은 fresh 수용이 아니다. 기존 Unknown/Credit은 그대로다.
+source/head/서명 custody는 allocation/fence/물리 반환/whole-owner 복구/중앙 정산 권위가 아니다.
+
+다음 **P1-O3 공식 actual 기동 연결**: 이 loader와 원래 admission/S1·signed first/restore custody·독립 승인된
+late mount/mapping·same CNI 선언을 닫힌 전체 설정에서 기존 sandbox/GPU service와 원래 Sandbox→Create→Start RPC에 공급한다.
+GPU startup CLI는 여전히 metadata-only다. active original RPC lease를 유지하고 live7→legacy8 Known·gate 채우기·
+새 source/key/journal/tenant/project/SQL 우회는 없다. 실패/경쟁/응답 유실/재시작·같은 원래 FD/시도 보존을 함께 검증한다.
+이어 actual GPU/daemon·whole-owner 소실/독립 fence/전체 반환/기존 중앙 적격 비영 정산/지원 멀티노드 → same P2→P3/RC·최종 전체 회귀다.
+첫 배포판은 미완료이며 동일 승인 host 조합은 다시 묻지 않는다. v419 최초 pre-builder 거절 원인은 여전히 미확정이다.
+
+# v0.425 이력 — 동일 sandbox CNI를 원래 GPU handoff에 연결
 
 [설계](runtime-gpu-host-network-v0425.md)/[검증](../evidence/runtime-gpu-host-network-v0425-2026-10-08.json).
 

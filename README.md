@@ -2,7 +2,17 @@
 
 **개발 인계:** [GPT-5.6-Sol High 상세 인계서](docs/handoff/sol-development/README.md)에서 전체 구조·현재 계약·구현 위치·남은 티켓·시험/환경 복구 안내를 읽는다. 기준 인계는 `bae0e6a` / v0.93 / schema053이고, 최신 구현은 status 상단과 `git log -1`을 따른다.
 
-현재 개발 v0.425/schema062: [동일 sandbox CNI를 원래 GPU handoff에 연결](docs/design/runtime-gpu-host-network-v0425.md).
+현재 개발 v0.426/schema062: [운영 설정에서 원래 allocation source를 재사용](docs/design/runtime-allocation-source-v0426.md).
+기존 등록/키/pin/session/SQLite/transport를 새로 만들지 않고 같은 native head/signed bootstrap/기존 publisher에 공급한다.
+원래 원문/ACK·경로 신원·connection cap·authority lease를 유지하며 source 열기 자체는 HTTP/실행 권위가 아니다.
+관련14파일 source/새 offline7제품31의존성 prefix 각각418/418·신규62 양쪽 통과·전체11,306은 수집만이다.
+629payload/module371·정적/보호/history 통과·예비/UUID raw 차이/cap 교정을 별도로 보존한다.
+이번 actual 접촉/rollout/Unknown 변경0이며 첫 배포판은 미완료다.
+[검증](docs/evidence/runtime-allocation-source-v0426-2026-10-08.json)/[최신 status](docs/design/status.md)를 따른다.
+다음 전체 공식 기동 설정에서 원래 source/S1·signed custody·late mount/mapping·same CNI와 기존 service/원래 RPC를 묶는다.
+이어 actual GPU/독립 fence/반환/정산·멀티노드 → same P2→P3/RC다. GPU CLI는 metadata-only이며 같은 host 승인은 다시 묻지 않는다.
+
+이력 개발 v0.425/schema062: [동일 sandbox CNI를 원래 GPU handoff에 연결](docs/design/runtime-gpu-host-network-v0425.md).
 기존 CNI·같은 accepted application graph의 CID/Pod/store hash를 대조해 경로를 late 공급한다.
 원래 FD/준비 객체/current와 기존 native/signed custody를 유지하며 OCI path 자동 승인·새 CNI·회계기는 없다.
 관련15파일 source/새 offline7제품31의존성 prefix 각각382/382·신규20 양쪽 통과·전체11,244는 수집만이다.

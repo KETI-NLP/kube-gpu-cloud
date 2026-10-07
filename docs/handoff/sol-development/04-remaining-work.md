@@ -1,6 +1,26 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
-## v0.425 우선 진행
+## v0.426 우선 진행
+
+[설계](../../design/runtime-allocation-source-v0426.md)/[검증](../../evidence/runtime-allocation-source-v0426-2026-10-08.json).
+
+닫힌 source 설정에서 기존 등록/키/SQLite/transport/session만 열어 같은 native head/bootstrap/publisher에 공급한다.
+누락된 source/history/schema/scope를 만들거나 수리하지 않으며 원래 경로·원문/ACK·connection cap을 유지한다.
+관련14파일 source/새7제품31의존성 prefix 각각418/418·신규62 양쪽 통과·전체11,306은 수집만이다.
+629payload/module371·정적/보호/history 통과다. UUID parameter3 raw 차이·예비 fixture/cap/편집/helper 오류를 보존했다.
+초기 양쪽417은 cap correction 전 결과이며 최종 수에 합산하지 않는다. 이번 실제 접촉/rollout/Unknown 변경0이다.
+
+1. **P1-O3 전체 공식 기동 설정:** 원래 source loader/admission/S1·signed first/restore custody·독립 승인된
+   late mount/mapping·same CNI를 기존 sandbox/GPU service와 원래 SandboxRPC→GPUCreateRPC→GPUStartRPC에 공급한다.
+   GPU startup CLI는 metadata-only다. 같은 active RPC lease/원래 시도·FD·원문을 보존한다.
+   잘못된/부분 설정·변경·경쟁·기동/응답 유실·worker 재시작·drain 실패를 함께 검증하고 actual current 환경/권한/영향을 별도 대조한다.
+   fixture Known/live7→legacy8 gate 채우기·새 source/key/journal·tenant/project/SQL 우회는 하지 않는다.
+2. **actual P1 GPU:** 독립 allocation/fence·daemon/whole-owner 소실·전체 반환·기존 중앙 적격 비영 정산·지원 멀티노드 결과/진척/ETA/중지/drain.
+3. **same actual P2→P3:** 공식 offline API/CLI/worker 사용자 여정·분리 DB → 배포/장애/복구/RPO/RTO·고정 RC·최종 전체 회귀.
+
+첫 배포판은 미완료다. 마지막 image350/capsule416과 개발426을 구분하며 동일 승인 host 조합은 다시 묻지 않는다.
+
+## v0.425 이력
 
 [설계](../../design/runtime-gpu-host-network-v0425.md)/[검증](../../evidence/runtime-gpu-host-network-v0425-2026-10-08.json).
 

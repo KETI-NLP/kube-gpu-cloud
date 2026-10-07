@@ -79,6 +79,7 @@ class RuntimeAllocationHeadInputs:
 
     def current(self):
         check(os.getpid() == self._pid and self.box.c is self._connection)
+        self.box.current()  # Existing-mode history must retain its original pathname identity.
         check(self.remote.kind == "allocation" and self.remote.server == self._server)
         check(self.remote.http is self._http)
         check(digest(self.box.registered) == self.registration_sha256)
