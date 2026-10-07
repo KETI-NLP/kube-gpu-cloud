@@ -22,6 +22,7 @@ from gpu_platform_agent.runtime_cri_peer import (
 from gpu_platform_agent.runtime_gpu_host_admission import OriginalGPUHostAdmission
 from gpu_platform_agent.runtime_gpu_host_install import OriginalGPUHostInstaller
 from gpu_platform_agent.runtime_gpu_host_runtime import OriginalGPUHostRuntime
+from runtime_gpu_reference_fixture import retained
 
 target = fixture.target
 elf = fixture.elf
@@ -37,11 +38,10 @@ setup = fixture.setup
 
 
 @pytest.fixture
-def native(setup, monkeypatch):
+def native(setup, monkeypatch, tmp_path):
     s = setup
     host = object.__new__(OriginalGPUHostInstaller)
-    host.plan = SimpleNamespace(scope=s.owner.scope, sha256="d" * 64)
-    host.journal = s.node.handler.authority.journal
+    host.journal, host.plan = retained(tmp_path, s.owner.scope, s.owner.creator_identity)
     host.manager = SimpleNamespace(peer=s.installer.host_init)
     host.root, host.groups = s.root, {"parent": s.parent}
     host._current = lambda: None  # TEST PID1/S1 port, not a production provider.
@@ -85,10 +85,17 @@ def native(setup, monkeypatch):
     scope = CRICallerScope(s.owner.daemon_identity, call, caller, _seal=_CALLER_TOKEN)
     yield SimpleNamespace(s=s, runtime=runtime, controls=controls, scope=scope)
     scope.close()
+    host.journal.close()
 
 
 def invoke(n):
-    n.runtime.prepare_native(n.s.node, n.s.lease, n.s.installer.policy, caller_scope=n.scope)
+    n.runtime.prepare_native(
+        n.s.node,
+        n.s.lease,
+        n.s.installer.policy,
+        caller_scope=n.scope,
+        bootstrap_sha256=n.s.receipt,
+    )
 
 
 def test_original_root_deadline_grant_Open_before_native_same_journal_replay(native):

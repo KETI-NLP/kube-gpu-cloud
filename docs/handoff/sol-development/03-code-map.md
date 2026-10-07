@@ -1,5 +1,20 @@
 # 03 — 코드·시험 수정 위치 지도
 
+## v0.405 기존 S1의 최초 효과 전 전체 original 참조
+
+[설계](../../design/runtime-gpu-host-references-v0405.md)/[검증](../../evidence/runtime-gpu-host-references-v0405-2026-10-07.json).
+
+`runtime_gpu_host_references`: exact reference/event 계약·원래 signed bootstrap/key/lock/native pin capture·
+원래 ordered inventory의 slow I/O 전후 검증이다. 별도 권위/store/key/회계기가 아니다.
+`nri_s1_install_journal.host_gpu_reference`: 기존 events/hash chain/transaction의 reference와 closed CAS다.
+worker는 원래 pin의 기존 파일만 rw로 열고 자신의 connection만 닫는다. schema/create/migrate는 하지 않는다.
+`runtime_cri_peer`: 최초 authorizer의 원래 bootstrap receipt를 `prepare_native`에 전달한다.
+`runtime_gpu_host_runtime`: 최초 root/deadline/issuer 전에 참조를 보존하고 native root/binary·현재성을 재검사한다.
+`runtime_gpu_host_install`: closed 이력을 신규 admission gate에서 현재 검사한다.
+`test_runtime_gpu_host_references`/`runtime_gpu_reference_fixture`와 기존 host prepare/runtime 시험은
+실제 private SQLite/서명 원문·TEST host/PID1/BPF를 분리한다. 참조가 공유 Owned/물리 반환 권위를 주지 않는다.
+다음은 이 exact inventory를 기존 중앙 Owned·원래 root journal/program/invocation에 연결하는 공유 graph 정리다.
+
 ## v0.404 최초 GPU native의 원래 설치 입력 연결
 
 [설계](../../design/runtime-gpu-host-inputs-v0404.md)/[검증](../../evidence/runtime-gpu-host-inputs-v0404-2026-10-07.json).

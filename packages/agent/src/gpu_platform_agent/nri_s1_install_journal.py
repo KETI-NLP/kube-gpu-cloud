@@ -239,6 +239,15 @@ class S1InstallJournal:
                 "S1InstallJournalCorrupt",
             )
             if event.get("phase") in {
+                "HostGPUReference",
+                "HostGPUReferencesClosed",
+            }:
+                from gpu_platform_agent.runtime_gpu_host_references import event as gpu_event
+
+                gpu_event(event, host, self.header)
+                previous = head
+                continue
+            if event.get("phase") in {
                 "HostCreatorStopIntent",
                 "HostCreatorStopJob",
                 "HostCreatorStopResult",
@@ -349,6 +358,97 @@ class S1InstallJournal:
         from gpu_platform_agent.runtime_gpu_host_daemon import unknown
 
         return unknown(host)
+
+    def host_gpu_reference(self, plan, reference=None, *, expected_inventory_sha256=None):
+        """Pre-effect reference/closed cutoff in SAME store; no schema/init/key.
+
+        Native workers use their own rw connection to the already pinned file.
+        The original thread's connection is never transferred or replaced.
+        BEGIN IMMEDIATE serializes admission and closure across connections.
+        """
+        check(not self.read_only, "S1InstallJournalReadOnly")
+        check(os.getpid() == self.origin_pid, "S1InstallReadViewForked")
+        check(
+            self.read_view_pin
+            == (digest(self.read_view_args), digest(self.header), self._file_pin()),
+            "S1InstallReadViewChanged",
+        )
+        if threading.get_ident() != self.origin_thread:
+            view = object.__new__(S1InstallJournal)
+            view.__dict__ = self.__dict__.copy()
+            view.origin_thread = threading.get_ident()
+            path = (self.directory / "s1-install.sqlite").as_uri() + "?mode=rw"
+            view.c = sqlite3.connect(path, timeout=5, isolation_level=None, uri=True)
+            try:
+                view.c.execute("PRAGMA synchronous=EXTRA")
+                check(
+                    view.read_view_pin
+                    == (digest(view.read_view_args), digest(view.header), view._file_pin()),
+                    "S1InstallReadViewChanged",
+                )
+                result = view.host_gpu_reference(
+                    plan, reference, expected_inventory_sha256=expected_inventory_sha256
+                )
+            finally:
+                view.close()
+            check(
+                self.read_view_pin
+                == (digest(self.read_view_args), digest(self.header), self._file_pin()),
+                "S1InstallReadViewChanged",
+            )
+            return result
+        from gpu_platform_agent.runtime_gpu_host_references import event as gpu_event
+
+        phase = "HostGPUReference" if reference is not None else "HostGPUReferencesClosed"
+        value = json.loads(
+            canonical(
+                dict(
+                    phase=phase,
+                    plan=plan,
+                    reference=reference,
+                    inventory_sha256=expected_inventory_sha256,
+                )
+            )
+        )
+        self.c.execute("BEGIN IMMEDIATE")
+        try:
+            _, host, head = self._validate_full()
+            old = host.get("gpu_references")
+            result = None
+            if old is not None:
+                check(old["plan"] == value["plan"], "S1HostPlanChanged")
+                inventory = old["response"]
+                if reference is not None:
+                    check(not inventory["closed"], "S1GPUReferencesClosed")
+                    if reference in inventory["members"]:
+                        check(expected_inventory_sha256 is None, "S1GPUReferenceConflict")
+                        result = "AlreadyRecorded"
+                elif inventory["closed"]:
+                    check(
+                        expected_inventory_sha256 == digest(inventory | {"closed": False}),
+                        "S1GPUReferenceConflict",
+                    )
+                    result = "AlreadyRecorded"
+            if result is None:
+                gpu_event(value, host, self.header)
+                check(
+                    self.read_view_pin
+                    == (digest(self.read_view_args), digest(self.header), self._file_pin()),
+                    "S1InstallReadViewChanged",
+                )
+                self._append(value, head)
+                result = "ReferenceDurable" if reference is not None else "AdmissionClosed"
+            self._validate_full()
+            check(
+                self.read_view_pin
+                == (digest(self.read_view_args), digest(self.header), self._file_pin()),
+                "S1InstallReadViewChanged",
+            )
+            self.c.commit()
+            return result
+        except BaseException:
+            self.c.rollback()
+            raise
 
     def host_daemon_event(self, plan, request, phase, answer=None):
         """Existing private S1 CAS; accepted process identity is not GPU rights."""

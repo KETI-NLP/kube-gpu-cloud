@@ -16,6 +16,7 @@ from gpu_platform_agent import runtime_daemon_process as process_module
 from gpu_platform_agent import runtime_gpu_host_runtime as runtime
 from gpu_platform_agent.runtime_cri_peer import ShimIdentity
 from gpu_platform_agent.scoped_runc import DirectoryPin
+from gpu_platform_evidence import digest
 from test_runtime_daemon_process import sha
 from test_runtime_gpu_host_install import case as case
 from test_runtime_gpu_host_install import codec as codec
@@ -26,6 +27,25 @@ from test_runtime_gpu_host_install import target as target
 REAL_INSPECT = ShimIdentity.inspect_kernel
 REAL_FSTAT = os.fstat
 daemon_elf = daemon_fixture.elf
+
+
+def test_closed_retained_inventory_denies_original_host_admission_without_GPU_effect(startup):
+    from test_runtime_gpu_host_references import ref
+
+    s = startup
+    owner = s.session.start(**s.inputs)
+    j, plan = s.host.journal, s.host.plan
+    # TEST metadata reference only; this does not invent a signed GPU member.
+    assert j.host_gpu_reference(plan.record(), ref((j, plan))) == "ReferenceDurable"
+    state = j.host_read()["operations"]["gpu_references"]["response"]
+    assert (
+        j.host_gpu_reference(plan.record(), expected_inventory_sha256=digest(state))
+        == "AdmissionClosed"
+    )
+    with pytest.raises(ValueError):
+        s.session.current()
+    assert not owner.gpu_claims and owner.gpu_boundary_installer is None
+    assert s.session.stop() is not None  # Existing original metadata process only.
 
 
 @pytest.fixture
@@ -460,6 +480,9 @@ def test_existing_GPU_installer_issuer_composition_same_original_handles_TEST_po
 
     monkeypatch.setattr(runtime, "OriginalGPUKernelInstaller", Boundary)
     monkeypatch.setattr(runtime, "OriginalGPUAllocationIssuer", Issuer)
+    # This test's node/kernel/issuer are TEST ports. Real retained member
+    # bootstrap + S1 prereffect references are exercised by prepare_native.
+    monkeypatch.setattr(s.session, "_retain_reference", lambda *_: None)
     if loss:
         with pytest.raises(OSError):
             s.session.configure_gpu(node, lease, policy, kernel="TEST-kernel")

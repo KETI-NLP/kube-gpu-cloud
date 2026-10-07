@@ -1,5 +1,22 @@
 # 06 — 환경·보존·실제 시험·장애 복구 인계
 
+## v0.405 원래 전체 참조의 내구 복구와 admission cutoff
+
+[설계](../../design/runtime-gpu-host-references-v0405.md)/[검증](../../evidence/runtime-gpu-host-references-v0405-2026-10-07.json).
+
+운영 최초 효과 전에 같은 S1 이력에 원래 member bootstrap receipt/key 공개 신원·journal binding·inode를 보존한다.
+첫 참조가 root이며 process-local claims/디렉터리/이름/tag로 inventory를 복원하지 않는다.
+등록과 closed cutoff는 같은 기존 BEGIN IMMEDIATE/CAS·불변 hash chain에 보존한다. 새 store/schema/key는 없다.
+bootstrap load와 최초 효과 전 native root/binary 검사를 구분한다. slow I/O 뒤 원래 참조/현재성을 대조한다.
+worker의 기존 파일 rw connection은 original view/file pin을 검사하며 constructor/init/migrate를 하지 않는다.
+commit 전 rollback과 commit 응답 유실을 구분하고 원래 이력을 보존한다. GPU Unknown 재실행 권한은 없다.
+closed inventory는 신규 admission만 막는다. 기존 FD/context/DMA 종료·creator fence·root detach·물리 반환은 아니다.
+`verify_inventory`의 exact signed bootstrap/key 목록 검증 뒤에도 각 cleanup의 현재 중앙 Owned 권한이 필요하다.
+legacy 이력에 참조를 소급 채워 GPU 권위를 만들지 않는다. 원문/PVC/키/SQLite/Unknown/Credit/slot은 보존한다.
+이번 구현의 host/PID1/BPF 양성은 TEST다. 실제 cluster/host/GPU 변경과 보존35DB 접촉은 없다.
+이미 승인된 동일 host 조합은 다시 묻지 않는다. 실제 효과 전 현재 환경/권한/영향을 대조한다.
+다음 공유 member Owned/root/parent/app 정리 → actual P1 → 같은 actual P2 → P3/RC·최종 전체 회귀다.
+
 ## v0.404 최초 native의 원래 설치 입력과 복구 한계
 
 [설계](../../design/runtime-gpu-host-inputs-v0404.md)/[검증](../../evidence/runtime-gpu-host-inputs-v0404-2026-10-07.json).

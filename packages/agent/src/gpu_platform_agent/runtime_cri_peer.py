@@ -843,7 +843,11 @@ class CRIFirstCreateAuthorizer:
                                 and self.handoff.get("gpu_managed") is True
                             )
                             runtime.prepare_native(
-                                self.node, self.creation_lease, policy, caller_scope=factory_guard
+                                self.node,
+                                self.creation_lease,
+                                policy,
+                                caller_scope=factory_guard,
+                                bootstrap_sha256=self.receipt,
                             )
                         if (
                             self.original_handle is not None

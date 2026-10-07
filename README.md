@@ -2,12 +2,12 @@
 
 **개발 인계:** [GPT-5.6-Sol High 상세 인계서](docs/handoff/sol-development/README.md)에서 전체 구조·현재 계약·구현 위치·남은 티켓·시험/환경 복구 안내를 읽는다. 기준 인계는 `bae0e6a` / v0.93 / schema053이고, 최신 구현은 status 상단과 `git log -1`을 따른다.
 
-현재 개발 v0.404/schema062: [최초 GPU native의 원래 설치 입력 연결](docs/design/runtime-gpu-host-inputs-v0404.md).
-운영 builder의 typed 입력과 accepted handoff final spec/shim으로 기존 concrete reader를 최초 node 전에 만든다.
-metadata callback을 native 양성으로 쓰거나 pinned factory를 사후 변경하지 않는다. 기존 중앙 권한/회계·Unknown을 유지한다.
-최종 소스·새 설치본/전체 수집 수는 [검증](docs/evidence/runtime-gpu-host-inputs-v0404-2026-10-07.json)을 따른다.
-공유 parent/root graph·실제 GPU 반환/정산·첫 배포판은 미완료다.
-다음 내구 original 공유 graph → actual P1 → 같은 actual P2 → P3/RC를 [최신 status](docs/design/status.md)에서 따른다.
+현재 개발 v0.405/schema062: [최초 GPU 효과 전 전체 original 참조 보존](docs/design/runtime-gpu-host-references-v0405.md).
+기존 S1 이력에 원래 member/root bootstrap·키 공개 신원·inode를 효과 전에 보존하고 exact inventory closure CAS를 연결했다.
+새 store/키/회계기·발견/adoption·Unknown 해제는 없다. closure는 신규 admission만 막고 물리 반환 권위는 아니다.
+소스·새 설치본/전체 수집 수는 [검증](docs/evidence/runtime-gpu-host-references-v0405-2026-10-07.json)을 따른다.
+다음 공유 member Owned/root/parent/app 정리 → actual P1 → 같은 actual P2 → P3/RC다.
+실제 GPU 반환/정산·첫 배포판은 미완료이며 [최신 status](docs/design/status.md)를 따른다.
 
 아래는 이전 단계 기록이다.
 

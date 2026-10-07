@@ -1,6 +1,28 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
-## v0.404 우선 진행
+## v0.405 우선 진행
+
+[현재 상태](../../design/status.md)/[설계](../../design/runtime-gpu-host-references-v0405.md)/[검증](../../evidence/runtime-gpu-host-references-v0405-2026-10-07.json).
+
+기준 `fa9c976a5800be1c1c9d625282306a0e2ad90100`/개발 v0.405/schema062.
+최초 효과 전 기존 S1 내구 이력의 전체 original member/root 참조와 exact inventory closure CAS를 구현했다.
+새 schema/store/key/회계·발견/adoption·Unknown 해제는 없다. 이 목록만으로 GPU 권위/물리 반환을 주지 않는다.
+
+1. **P1-O3 공유 Owned/전체 graph 정리:** 보존된 exact 목록과 원래 signed root journal·현재 중앙 Owned 권한을 연결한다.
+   root를 빌린 member도 원래 program ID/time/owner/tag·unit invocation·cgroup inode·PID birth/boot로 정리해야 한다.
+   creator 소실·권한 철회·누락/교체·PID/inode 재사용·cleanup 경쟁·중간 재시작·새 설치본을 검증한다.
+   S1 closure를 creator/GPU fence·root detach·기존 FD/context/DMA 종료로 해석하지 않는다.
+   과거 이미 효과가 있었지만 inventory가 없는 이력을 새 목록으로 소급 수용하지 않는다.
+2. **actual P1→같은 actual P2→P3:** 최신 환경/권한/영향 대조 뒤 실제 PID1/GPU 집행·철회/race/restart/전체 반환·
+   적격 기존 중앙 비영 정산/멀티노드 → 동일 설치의 공식 offline API/CLI/worker 여정 →
+   배포/장애/복구/RPO/RTO/고정 RC·최종 전체 회귀다. 승인된 동일 host 조합은 다시 묻지 않는다.
+3. **수용 부채 보존:** v400 creator/source 재시작·v397 publication·v396 종료 실패는 원인 미확정으로 남는다.
+   v405 최초 효과 전 native root 현재성 누락 보정과 구분한다. 원래 실패/JUnit·Unknown을 보존한다.
+   TEST host/kernel·로컬 설치·RO pilot/FD 표본은 actual GPU 수용/물리 반환/정산 권위가 아니다.
+
+Unknown/Credit/slot 강제 해제·중복 회계·선택 기능·보존35DB 접촉 없이 필수 순서를 따른다. 첫 배포판 미완료다.
+
+## v0.404 이력
 
 [현재 상태](../../design/status.md)/[설계](../../design/runtime-gpu-host-inputs-v0404.md)/[검증](../../evidence/runtime-gpu-host-inputs-v0404-2026-10-07.json).
 

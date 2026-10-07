@@ -135,7 +135,7 @@ class OriginalGPUHostRuntime:
             and self.owner.daemon_handle is self.process.daemon_handle
         )
 
-    def configure_gpu(self, node, creation_lease, policy, *, kernel=None):
+    def configure_gpu(self, node, creation_lease, policy, *, kernel=None, bootstrap_sha256=None):
         """Same startup pins -> existing journal/kernel installer -> existing issuer.
 
         Does not allocate/open/start. Root installation may affect future GPU
@@ -147,6 +147,7 @@ class OriginalGPUHostRuntime:
             check(creation_lease.owner is self.owner)
             check(node.handler.native.target.scope == self.host.plan.scope)
             with self.owner.metadata:
+                self._retain_reference(node, bootstrap_sha256)
                 self._install_boundary(node, creation_lease, policy, kernel=kernel)
                 self.current()
                 issuer = node.handler.authority.gpu_allocation_issuer
@@ -231,7 +232,25 @@ class OriginalGPUHostRuntime:
                 self.boundary.install()
         self.current()
 
-    def prepare_native(self, node, creation_lease, policy, *, caller_scope):
+    def _retain_reference(self, node, bootstrap_sha256):
+        from gpu_platform_agent.nri_s1_install_journal import S1InstallJournal
+        from gpu_platform_agent.runtime_gpu_host_references import capture
+
+        check(type(self.host.journal) is S1InstallJournal)
+        ref = capture(node, bootstrap_sha256)
+        self.current()
+        check(
+            self.host.journal.host_gpu_reference(self.host.plan.record(), ref)
+            in {"ReferenceDurable", "AlreadyRecorded"}
+        )
+        self.current()
+        check(capture(node, bootstrap_sha256) == ref)
+        root = self.host.journal.host_read()["operations"]["gpu_references"]["response"]["root"]
+        check(self.boundary is not None or root == ref)
+        if self.boundary is not None:
+            check(root["binding"]["target_sha256"] == self.boundary.target.sha256)
+
+    def prepare_native(self, node, creation_lease, policy, *, caller_scope, bootstrap_sha256):
         """Official first native worker: SAME root -> deadline -> original grant.
 
         Caller/node/bootstrap were authenticated and retained BEFORE these
@@ -256,6 +275,8 @@ class OriginalGPUHostRuntime:
             self.current()
             node.handler.installer.require_gpu_kernel(self, node.handler.original_shim)
             caller_scope()
+            self._retain_reference(node, bootstrap_sha256)
+            caller_scope()
             self._install_boundary(node, creation_lease, policy)
             for role in ("anchor", "timer"):
                 caller_scope()
@@ -263,7 +284,9 @@ class OriginalGPUHostRuntime:
                 node.handler.install_deadline(role)
                 caller_scope()
             self.current()
-            issuer = self.configure_gpu(node, creation_lease, policy)
+            issuer = self.configure_gpu(
+                node, creation_lease, policy, bootstrap_sha256=bootstrap_sha256
+            )
             issuer.allocate()
             caller_scope()
             self.current()

@@ -1,5 +1,26 @@
 # 05 — 개발·시험·빌드·증거 기록 실행 안내
 
+## v0.405 원래 전체 참조·closure CAS 검증
+
+[설계](../../design/runtime-gpu-host-references-v0405.md)/[검증](../../evidence/runtime-gpu-host-references-v0405-2026-10-07.json).
+
+고정 source1,264·manifest SHA256 `0116465625a0b4fb9fc0a9459a2bf212f2dc0e259b29879babd0e61b6cbfbc51`.
+원래 SAN UID1000/PID1 systemd에서 `/tmp/gp405.FB9fWokt/accept.py`/`shard.py`를 사용한다.
+freeze/static/protected/source/offline/wheel·35모듈/1,292사례·비중복 네 shard·원래 module 내부 순서다.
+source/offline/wheel은 겹치지 않는다. 원래 Popen을 관찰하고 timeout으로 취소/재시작하거나 PID를 재채택하지 않는다.
+source1,292 수집/실행/통과·624.213초·실패/오류/skip0·원래 네 Popen terminal이다.
+새 설치본 동일1,292 수집/실행/통과·622.210초·실패/오류/skip0·사례 정확히 일치·원래 네 Popen terminal이다.
+신규 참조28건/host closed admission1건 양쪽 통과·379 제품 module의 주 interpreter 새 prefix를 확인했다.
+기존 TEST peer의 repo transport import는 남으며 all-child wheel-only라고 주장하지 않는다.
+전체424파일10,698은 수집만·전체 회귀 묶음 실행/통과0이다. 예비/소스/설치 수를 합산하지 않는다.
+fresh offline7제품/31의존성/27entrypoint/616payload·새 /tmp PG 공식 API/CLI/worker 재시작6/dump restore,
+Ruff/format1,095/비증분 mypy540·보호63/11/45/native62/history를 대조한다. 보존35DB는 접촉하지 않는다.
+예비 root 현재성1실패·원래 JUnit을 별도 보존하고 bootstrap load와 실제 native IO를 구분하여 제품 검사를 보정했다.
+`proof.py`는 manifest/정확한 source·설치 사례/private70/이전 v404 private79·예비 실패를 대조했다.
+`audit.py docs/postcommit`은 link/fence/hash·커밋 부모/깨끗한 작업 트리를 확인한다.
+host/root/PID1/BPF 양성은 TEST이며 실제 로컬 SQLite/서명 bootstrap/ELF·합성 회계와 actual GPU 수용은 다르다.
+다음 보존 exact inventory의 공유 Owned/root/parent/app 정리 → actual P1 → 같은 actual P2 → P3/RC다.
+
 ## v0.404 원래 native 설치 입력 검증
 
 [설계](../../design/runtime-gpu-host-inputs-v0404.md)/[검증](../../evidence/runtime-gpu-host-inputs-v0404-2026-10-07.json).

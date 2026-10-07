@@ -78,7 +78,9 @@ class OriginalGPUHostInstaller:
         )
         # Same authenticated stream, original PID1, view, birth, namespaces.
         self.manager._boot()
-        check("creator_stop" not in self.journal.host_read()["operations"])
+        history = self.journal.host_read()["operations"]
+        check("creator_stop" not in history)
+        check(not history.get("gpu_references", {}).get("response", {}).get("closed", False))
         if hasattr(self, "root"):
             self.root.inspect()
 

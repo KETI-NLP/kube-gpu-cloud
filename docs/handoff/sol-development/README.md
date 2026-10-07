@@ -1,6 +1,24 @@
 # GPT-5.6-Sol High 개발 인계서
 
-**현재 개발 v0.404 / actual 마지막 수용 image v0.350 / DB schema062:**
+**현재 개발 v0.405 / actual 마지막 수용 image v0.350 / DB schema062:**
+
+[현재 상태](../../design/status.md)/[설계](../../design/runtime-gpu-host-references-v0405.md)/[검증](../../evidence/runtime-gpu-host-references-v0405-2026-10-07.json).
+
+기준 `fa9c976a5800be1c1c9d625282306a0e2ad90100`. 최초 GPU 효과 전에 같은 S1 이력에 원래 전체 member/root
+bootstrap receipt/key 공개 신원·journal binding·directory inode를 보존한다. process-local claims/이름/dir scan은 목록이 아니다.
+worker의 같은 파일 rw/BEGIN IMMEDIATE·exact inventory closure CAS와 재시작 뒤 신규 admission 차단을 연결했다.
+원래 bootstrap과 native root/binary 현재성을 slow I/O 전후 대조한다. 새 schema/store/key/회계기·Unknown 해제는 없다.
+고정 source1,264·관련35파일 source1,292/1,292·624.213초, 새 설치본 동일1,292/1,292·622.210초다.
+신규 참조28/host closed admission1건 양쪽 통과·실패/오류/skip0·사례 정확히 일치·원래 Popen 모두 terminal이다.
+379 제품 module은 주 interpreter의 새 prefix다. 기존 TEST peer repo import는 남고 all-child wheel-only는 아니다.
+전체424파일10,698은 수집만·전체 회귀 실행/통과0이다. fresh offline7/31/27/616payload·새 /tmp PG 재시작6/dump restore,
+정적/보호 검사·private70/이전 private79 SHA 대조가 통과했다. TEST host/kernel·로컬 원문은 actual GPU 수용이 아니다.
+이번 실제 host/cluster/권한/GPU/managed DB/Unknown 변경·Secret 조회·보존35DB 접촉0이다. 최초 누락/과거 실패를 보존한다.
+다음은 보존 exact inventory의 공유 Owned/root/parent/app 정리 → actual P1 → 같은 actual P2 → P3/RC다.
+closure는 기존 FD/context/DMA 종료·fence·물리 반환 receipt가 아니며 첫 배포판은 미완료다.
+이미 승인된 동일 host 조합을 다시 묻지 않고 실제 효과 전 최신 대상/권한/영향을 대조한다.
+
+**이력 개발 v0.404 / actual 마지막 수용 image v0.350 / DB schema062:**
 
 [현재 상태](../../design/status.md)/[설계](../../design/runtime-gpu-host-inputs-v0404.md)/[검증](../../evidence/runtime-gpu-host-inputs-v0404-2026-10-07.json).
 

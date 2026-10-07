@@ -1,5 +1,19 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
+## v0.405 process-local 목록을 기존 내구 이력의 exact 참조로 대체
+
+[설계](runtime-gpu-host-references-v0405.md)/[검증](../evidence/runtime-gpu-host-references-v0405-2026-10-07.json).
+
+최초 GPU 효과 전 기존 S1 events에 전체 original member/root bootstrap 참조를 보존한다.
+새 회계기/store/table/key·디렉터리 발견·이름/tag matching·creator 교체는 없다.
+worker의 같은 파일 rw connection과 BEGIN IMMEDIATE로 참조 경쟁·exact inventory closure CAS를 직렬화한다.
+bootstrap의 핀 재구성만으로 native root 현재성이 검증되지 않는 누락도 최초 효과 전 검사로 보정한다.
+closed 이력은 신규 admission만 막으며 물리 반환/fence/정산 권위는 아니다. Unknown과 원문은 유지한다.
+이 단계는 공유 graph 복구의 내구 inventory 선행 부분이다. 다음은 같은 원래 signed root journal·
+현재 중앙 Owned 권한으로 공유 member/app·parent/root 정리를 연결하는 필수 구현이다.
+이어 actual P1 GPU/전체 반환/적격 중앙 정산/멀티노드 → 같은 actual P2 → P3/RC·최종 회귀다.
+승인 부족으로 같은 host 조합을 반복 요청하거나 TEST 통과를 실제 GPU 수용으로 승격하지 않는다.
+
 ## v0.404 metadata 준비와 최초 native 현재성의 입력 시점 분리
 
 [설계](runtime-gpu-host-inputs-v0404.md)/[검증](../evidence/runtime-gpu-host-inputs-v0404-2026-10-07.json).
