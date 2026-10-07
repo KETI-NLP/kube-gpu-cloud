@@ -1,5 +1,16 @@
 # 03 — 코드·시험 수정 위치 지도
 
+## v0.408 원래 root link 생성·원문·native 정리 port
+
+[설계](../../design/runtime-gpu-original-link-v0408.md)/[검증](../../evidence/runtime-gpu-original-link-v0408-2026-10-07.json).
+
+`cgroup_device_link`: 닫힌 command15/28/34·OriginalCgroupDeviceLink의 exact FD/pin/current·단일 native detach다.
+`runtime_gpu_kernel_install`: trusted opt-in link_kernel·기존 mutex/journal의 별도 original profile/Link 기록이다.
+`runtime_gpu_boundary`/`runtime_dispatch`: legacy Attempt 소급 link 추가·link 원문 없는 Program/Ready·변조/중복을 거절한다.
+`runtime_gpu_kernel_custody`: 같은 원래 FD의 전후 current 검사다. `runtime_gpu_owned`는 FD 없는 새 mode restore를 거절한다.
+신규 native/link 설치43건과 Owned downgrade 거절1·기존 kernel/custody/allocation/current/graph/parent/permission/journal 회귀다.
+내구 detach 제어·whole-owner custody·운영 builder는 아직 미완료다. 다음 actual P1→P2→P3까지 선택 기능 없이 진행한다.
+
 ## v0.407 전체 app prerequisite와 exact parent StopUnit
 
 [설계](../../design/runtime-gpu-app-parent-cleanup-v0407.md)/[검증](../../evidence/runtime-gpu-app-parent-cleanup-v0407-2026-10-07.json).

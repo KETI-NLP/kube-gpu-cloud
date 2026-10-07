@@ -135,7 +135,12 @@ def replay(bundle, binding, journal_key, expected_head=None):
         require(body["payload_sha256"] == digest(body["payload"]))
         payload, op = body["payload"], body["operation_id"]
         sha(op)
-        if body["kind"] in {"GPUKernelAttempt", "GPUKernelProgram", "GPUKernelReady"}:
+        if body["kind"] in {
+            "GPUKernelAttempt",
+            "GPUKernelLink",
+            "GPUKernelProgram",
+            "GPUKernelReady",
+        }:
             from gpu_platform_evidence import runtime_gpu_boundary as boundary_contract
 
             require(op == boundary_contract.record_id(binding, body["kind"], payload))
@@ -144,10 +149,24 @@ def replay(bundle, binding, journal_key, expected_head=None):
                 require(not allocation_snapshots)
                 boundary_contract.attempt(payload, binding, operations)
                 gpu_kernel_boundary = {"attempt": payload, "program": None, "ready": False}
+            elif body["kind"] == "GPUKernelLink":
+                require(gpu_kernel_boundary is not None)
+                assert gpu_kernel_boundary is not None
+                require(
+                    gpu_kernel_boundary["program"] is None and "link" not in gpu_kernel_boundary
+                )
+                boundary_contract.link(payload, gpu_kernel_boundary["attempt"])
+                gpu_kernel_boundary["link"] = payload
             else:
                 require(gpu_kernel_boundary is not None)
                 assert gpu_kernel_boundary is not None
                 boundary_contract.program(payload, gpu_kernel_boundary["attempt"])
+                require(
+                    gpu_kernel_boundary["attempt"]["profile"] != boundary_contract.LINK_PROFILE
+                    or "link" in gpu_kernel_boundary
+                )
+                if "link" in gpu_kernel_boundary:
+                    require(gpu_kernel_boundary["link"]["program"] == payload["program"])
                 require(not gpu_kernel_boundary["ready"])
                 if body["kind"] == "GPUKernelProgram":
                     require(gpu_kernel_boundary["program"] is None)

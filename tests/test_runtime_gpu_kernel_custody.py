@@ -219,6 +219,7 @@ def test_kernel_original_rejects_wide_or_foreign_parent_before_program_read(monk
     value.lease, value.host_init = lease, SimpleNamespace(inspect=lambda: init)
     value.init_identity, value.root, value.parent = init, root, parent
     value.policy, value.program, value.kernel = policy, program, kernel
+    value.original_link = value.link_pin = None
     value.pid, value.namespace = os.getpid(), os.stat("/proc/thread-self/ns/cgroup").st_ino
     value.pin = (
         lease,
@@ -231,6 +232,7 @@ def test_kernel_original_rejects_wide_or_foreign_parent_before_program_read(monk
         policy,
         program,
         kernel,
+        value.original_link,
         value.pid,
         value.namespace,
     )

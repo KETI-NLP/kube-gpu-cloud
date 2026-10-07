@@ -153,6 +153,12 @@ class OwnedGPUCurrent(InstalledGPUCurrent):
                 self.host_graph.validate_boundary(entry)
             check(entry is not None and entry["program"] is not None)
             attempt = entry["attempt"]
+            from gpu_platform_evidence.runtime_gpu_boundary import PROFILE
+
+            # This restore API has no retained original link FD. Program-ID
+            # readback alone cannot verify a link-created boundary (a legacy
+            # reattach could reuse that program). Never silently downgrade it.
+            check(attempt["profile"] == PROFILE)
             expected_root = (
                 native.target.sha256 if self.host_graph is None else self.host_graph.root_sha256
             )

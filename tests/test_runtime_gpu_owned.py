@@ -64,6 +64,8 @@ def retained(setup, tmp_path, monkeypatch, request):
         parent=dict(device=17, inode=222, owner=0, mode=0o40755),
     )
     history = getattr(request, "param", "ready")
+    if history == "link-ready":
+        attempt["profile"] = boundary.LINK_PROFILE
     if history != "missing":
         journal.append(
             "GPUKernelAttempt",
@@ -71,13 +73,21 @@ def retained(setup, tmp_path, monkeypatch, request):
             attempt,
         )
     payload = dict(attempt_sha256=digest(attempt), program=asdict(pin))
-    if history in {"program", "ready"}:
+    if history == "link-ready":
+        linked = {
+            **payload,
+            "link": dict(link_id=123, program_id=pin.program_id, cgroup_id=1, attach_type=6),
+        }
+        journal.append(
+            "GPUKernelLink", boundary.record_id(journal.binding, "GPUKernelLink", linked), linked
+        )
+    if history in {"program", "ready", "link-ready"}:
         journal.append(
             "GPUKernelProgram",
             boundary.record_id(journal.binding, "GPUKernelProgram", payload),
             payload,
         )
-    if history == "ready":
+    if history in {"ready", "link-ready"}:
         journal.append(
             "GPUKernelReady",
             boundary.record_id(journal.binding, "GPUKernelReady", payload),
@@ -232,6 +242,15 @@ def restore(s, **changes):
 
 def request(node, op):
     return dict(operation=op, target_sha256=node.target_sha256, custody_sha256=node.custody_sha256)
+
+
+@pytest.mark.parametrize("retained", ["link-ready"], indirect=True)
+def test_link_created_root_not_downgraded_to_legacy_program_only_restore(retained):
+    s = retained
+    with pytest.raises(node_mod.GPUNodeError):
+        with restore(s):
+            pytest.fail("Original link FD is not available to this restore API")
+    assert s["flags"]["bpf_effects"] == []
 
 
 def test_dead_original_owner_executes_existing_owned_native_and_deny_not_new_creator(retained):

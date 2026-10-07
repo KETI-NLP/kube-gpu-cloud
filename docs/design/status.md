@@ -1,4 +1,33 @@
-# v0.407 현재 구현 — 전체 original app 정리와 exact parent 종료
+# v0.408 현재 구현 — 원래 root link 설치·원문과 exact-object native 정리
+
+[설계](runtime-gpu-original-link-v0408.md)/[검증](../evidence/runtime-gpu-original-link-v0408-2026-10-07.json).
+
+2026-10-07 KST, 기준 `542145cf175f5997fbb3ee891ce9ed9e72ceff59`/개발 v0.408/schema062.
+새 root의 trusted opt-in link mode를 기존 installer/mutex와 같은 signed journal의 Attempt→Link→Program→Ready에 연결했다.
+legacy 기본 경로/원문은 보존하고 소급 변환·link 발견·legacy detach/replace·Unknown 재설치/재신호를 하지 않는다.
+같은 원래 link FD/program/root를 slow current IO 뒤 대조하며 native detach는 그 객체에 한 번만 시행한다.
+syscall/readback 유실은 Unknown이고 absence/404/close는 물리 반환·fence·정산 증거가 아니다.
+기존 allocation custody도 원래 link FD를 대조한다. FD 없는 Owned restore는 program-only downgrade로 수용하지 않는다.
+중앙 Owned/S1 내구 detach 제어·whole-owner 소실 내구 custody·기본 운영 builder 연결은 아직 미완료다.
+native primitive의 prior durable intent는 caller의 필수 책임이며 이번 primitive를 전체 root 정리로 표시하지 않는다.
+새 store/key/schema/회계·host bpffs mount/pin은 없다. 기존 중앙 usage/release·원장/Credit·Unknown/예약/slot을 유지한다.
+
+고정 source1,273·직접 관련13파일 source **681 수집/실행/통과**·375.456초, 새 설치본 동일 **681 수집/실행/통과**·390.150초다.
+실패/오류/skip0·원래 네 Popen씩 terminal·신규 module43/Owned 거절1 양쪽 통과·사례 정확히 일치·source 전후 동일이다.
+source/offline/wheel은 비중복이다. fresh offline7제품/31의존성/27entrypoint/620payload·새 /tmp PG 공식 API/CLI/worker 재시작6/dump restore 통과다.
+주 interpreter 제품 module375의 새 prefix를 확인했다. 기존 TEST peer repo import는 남고 all-child wheel-only가 아니다.
+전체429파일 **10,810은 수집만**·전체 회귀 묶음 실행/통과0이다. 예비/첫 소스/소스/설치 수를 합산하지 않는다.
+Ruff/format1,104/비증분 mypy544·보호63/11/45/native62/history·private103/이전 v407 private77 SHA 대조 통과다.
+첫 고정 source680 실행/674통과/6실패와 mypy optional3오류·모든 원래 JUnit/log를 보존했다.
+6실패는 생성자 우회 TEST custody의 새 None pin 누락이다. TEST UID/Ready 유실 기대값/기존 오류 정규화와 type narrowing을 보정했다.
+제품 admission 조건을 완화하지 않았다. 기존 의존성/TEST fork 경고와 v400/v397/v396 미확정 부채를 보존한다.
+08:28:29Z RO3회에서 기존 UID/boot·두 노드 Ready/GPU각1·system Pod 생성 권한을 대조했다.
+이번 실제 cluster/host/권한/BPF/GPU 변경0·managed DB/Secret/보존35DB 접촉0이다. 과거 FD 표본3/6은 새 반환/권위 증거가 아니다.
+
+다음 P1-O3: original link의 whole-owner 내구 custody·전체 현재 중앙 Owned/S1 parent→detach 제어·운영 builder 연결의 철회/유실/경쟁/재시작 시험 → actual P1 GPU/전체 반환/적격 기존 중앙 비영 정산/멀티노드 → 같은 actual P2 → P3 복구/RC·최종 전체 회귀다.
+같은 승인 host 조합은 재요청하지 않는다. 실제 GPU/반환/정산·첫 배포판은 미완료다.
+
+# v0.407 이력 — 전체 original app 정리와 exact parent 종료
 
 [설계](runtime-gpu-app-parent-cleanup-v0407.md)/[검증](../evidence/runtime-gpu-app-parent-cleanup-v0407-2026-10-07.json).
 

@@ -1,5 +1,15 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
+## v0.408 root 정리를 mode 조회가 아닌 original link 객체로 연결
+
+[설계](runtime-gpu-original-link-v0408.md)/[검증](../evidence/runtime-gpu-original-link-v0408-2026-10-07.json).
+
+새 typed native port와 원래 installer/journal·현재 custody를 재사용하고 legacy 소급 변환·새 상태 권위/회계기를 만들지 않는다.
+같은 FD가 남은 worker context 재시작과 whole-owner 소실을 구분한다. FD 없는 restore를 legacy 양성으로 낮추지 않는다.
+whole-owner 내구 custody·현재 전체 중앙 Owned/S1 detach 제어·운영 builder 연결은 다음 필수 구현이다.
+이번은 root 정리 선행 bundle이며 실제 GPU/전체 반환/중앙 정산이 아니다. 기본 배포 경로도 아직 legacy다.
+같은 host 승인 조합을 반복 요청하거나 선택 UI/부가 기능을 추가하지 않는다. actual P1→같은 P2→P3/RC를 유지한다.
+
 ## v0.407 기존 앱 정리와 parent 제어를 물리 반환에서 분리
 
 [설계](runtime-gpu-app-parent-cleanup-v0407.md)/[검증](../evidence/runtime-gpu-app-parent-cleanup-v0407-2026-10-07.json).

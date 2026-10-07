@@ -1,5 +1,23 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
+## v0.408 우선 진행
+
+[설계](../../design/runtime-gpu-original-link-v0408.md)/[검증](../../evidence/runtime-gpu-original-link-v0408-2026-10-07.json).
+
+기준 `542145cf175f5997fbb3ee891ce9ed9e72ceff59`/개발 v0.408/schema062.
+원래 root link의 생성 의도/원문·같은 FD current·exact-object native detach primitive는 로컬 구현했다.
+고정 source·새 설치본 각각681/681 통과·전체10,810은 수집만이다. primitive는 전체 내구 root 정리/물리 반환이 아니다.
+
+1. **P1-O3 root 제어 완결:** original link whole-owner 내구 custody와 같은 closed 전체 inventory/현재 중앙 Owned,
+   Known creator/parent job·기존 S1 intent/result를 연결한다. 운영 builder에도 연결한다.
+   유실/철회/FD·inode·namespace 교체/경쟁/원문 손실/재시작·새 설치본을 시험한다. legacy 원문은 소급 변환하지 않는다.
+2. **actual P1→P2→P3:** 실제 GPU 집행/전체 반환/적격 기존 중앙 비영 정산/멀티노드 → 동일 actual offline 공식 여정 →
+   배포/복구/RPO/RTO/고정 RC·최종 전체 회귀다. 같은 host 조합은 재승인 요청하지 않는다.
+3. **보존 부채:** v400/v397/v396 미확정 실패와 첫 v408 source674/680·6실패/원래 JUnit을 보존한다.
+   새 부분 통과로 실제 수용을 선언하지 않는다. 외부 FD 종료/이동/whitelist·Unknown/Credit/slot 강제 해제·보존35DB 접촉은 하지 않는다.
+
+첫 배포판은 미완료이며 선택 UI/부가 기능은 추가하지 않는다.
+
 ## v0.407 우선 진행
 
 [현재 상태](../../design/status.md)/[설계](../../design/runtime-gpu-app-parent-cleanup-v0407.md)/[검증](../../evidence/runtime-gpu-app-parent-cleanup-v0407-2026-10-07.json).

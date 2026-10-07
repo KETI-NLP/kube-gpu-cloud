@@ -2,7 +2,8 @@
 
 Trusted installation inputs only, not controller JSON. The original parent and
 creator MUST already be installed/placed. Existing FDs/context/DMA survive this
-hook; this is neither allocation, fence nor physical return. No detach, retry,
+hook; this is neither allocation, fence nor physical return. The opt-in original
+link mode retains its SAME object FD; no legacy retrofit, link discovery, retry,
 new ownership store/key, or replacement creator can resolve an uncertain effect.
 """
 
@@ -15,6 +16,7 @@ from gpu_platform_evidence import runtime_gpu_boundary as contract
 from gpu_platform_evidence.node_observation import public_key
 
 from gpu_platform_agent.cgroup_device_boundary import DeviceBoundaryPolicy
+from gpu_platform_agent.cgroup_device_link import BpfCgroupDeviceLink
 from gpu_platform_agent.cgroup_devices import BpfDeviceKernel, ProgramPin
 from gpu_platform_agent.runtime_creator_lease import (
     OriginalGPUCreationLease,
@@ -44,7 +46,18 @@ def check(value):
 class OriginalGPUKernelInstaller:
     """Retain this SAME owner/installer/root/parent/init through worker restarts."""
 
-    def __init__(self, node, creation_lease, host_init, root, parent, policy, *, kernel=None):
+    def __init__(
+        self,
+        node,
+        creation_lease,
+        host_init,
+        root,
+        parent,
+        policy,
+        *,
+        kernel=None,
+        link_kernel=None,
+    ):
         try:
             check(type(node) is GPUNode)
             check(type(creation_lease) in {OriginalGPUCreationLease, OriginalGPUPlanCreationLease})
@@ -57,6 +70,11 @@ class OriginalGPUKernelInstaller:
             self.host_init, self.root, self.parent, self.policy = host_init, root, parent, policy
             self.kernel = BpfDeviceKernel() if kernel is None else kernel
             check(type(self.kernel) is BpfDeviceKernel)
+            check(
+                link_kernel is None
+                or (type(link_kernel) is BpfCgroupDeviceLink and link_kernel.kernel is self.kernel)
+            )
+            self.link_kernel, self.original_link = link_kernel, None
             self.pid = os.getpid()
             self.init_identity = host_init.inspect()
             self.namespace = os.stat("/proc/thread-self/ns/cgroup").st_ino
@@ -73,6 +91,7 @@ class OriginalGPUKernelInstaller:
                 parent.original,
                 policy,
                 self.kernel,
+                self.link_kernel,
                 self.pid,
                 self.namespace,
                 self.target,
@@ -110,6 +129,7 @@ class OriginalGPUKernelInstaller:
                 self.parent.original,
                 self.policy,
                 self.kernel,
+                self.link_kernel,
                 self.pid,
                 self.namespace,
                 self.target,
@@ -167,7 +187,7 @@ class OriginalGPUKernelInstaller:
     def _attempt(self):
         owner = self.lease.owner
         return {
-            "profile": contract.PROFILE,
+            "profile": contract.PROFILE if self.link_kernel is None else contract.LINK_PROFILE,
             "target_sha256": self.target.sha256,
             "creator_sha256": owner.creator_identity.sha256,
             "daemon_sha256": owner.daemon_identity.sha256,
@@ -190,6 +210,16 @@ class OriginalGPUKernelInstaller:
     def _original_program(self, entry):
         check(entry["attempt"] == self._attempt() and entry["program"] is not None)
         pin = ProgramPin(**entry["program"])
+        if self.link_kernel is not None:
+            # SAME retained FD only. Whole-owner loss cannot discover/adopt a
+            # link ID, retrofit a legacy attach or retry an uncertain create.
+            check(self.original_link is not None and "link" in entry)
+            assert self.original_link is not None
+            check(self.original_link.port is self.link_kernel)
+            check(asdict(self.original_link.program) == entry["link"]["program"])
+            check(asdict(self.original_link.current()) == entry["link"]["link"])
+        else:
+            check("link" not in entry)
         check(pin.owner == 0 and pin.tag == hashlib.sha1(self.policy.instructions).hexdigest()[:16])
         self.kernel.current(self.root.fd, pin)
         self._identities()
@@ -231,7 +261,21 @@ class OriginalGPUKernelInstaller:
                         pin.owner == 0
                         and pin.tag == hashlib.sha1(self.policy.instructions).hexdigest()[:16]
                     )
-                    self.kernel.attach(self.root.fd, fd, before_effect=before_effect)
+                    if self.link_kernel is None:
+                        self.kernel.attach(self.root.fd, fd, before_effect=before_effect)
+                    else:
+                        check(self.original_link is None)
+                        self.original_link = self.link_kernel.create(
+                            self.root.fd, fd, before_effect=before_effect
+                        )
+                        self._append(
+                            "GPUKernelLink",
+                            {
+                                "attempt_sha256": digest(attempt),
+                                "program": asdict(pin),
+                                "link": asdict(self.original_link.current()),
+                            },
+                        )
                     payload = {"attempt_sha256": digest(attempt), "program": asdict(pin)}
                     self._append("GPUKernelProgram", payload)
                     self.kernel.current(self.root.fd, pin)
@@ -244,7 +288,7 @@ class OriginalGPUKernelInstaller:
 
     def _result(self, *, invoked):
         return {
-            "contract": contract.PROFILE,
+            "contract": contract.PROFILE if self.link_kernel is None else contract.LINK_PROFILE,
             "target_sha256": self.target.sha256,
             "native_invoked": invoked,
             "allocation_authority_verified": False,
@@ -290,6 +334,7 @@ class OriginalGPUKernelInstaller:
                     self.policy,
                     pin,
                     kernel=self.kernel,
+                    original_link=self.original_link,
                 )
         except Exception:
             raise GPUKernelInstallError() from None

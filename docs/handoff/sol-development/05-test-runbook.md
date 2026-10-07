@@ -1,5 +1,22 @@
 # 05 — 개발·시험·빌드·증거 기록 실행 안내
 
+## v0.408 고정 source와 새 설치본 link 회귀
+
+[설계](../../design/runtime-gpu-original-link-v0408.md)/[검증](../../evidence/runtime-gpu-original-link-v0408-2026-10-07.json).
+
+`/tmp/gp408final.pDvTGpAz/accept.py`/`shard.py`의 freeze/static/protected/source/offline/wheel이다.
+고정 source1,273·manifest SHA256 `f955dc032b452e0c0f55925c8c698e63d70bbba9b20966531064a42b45b956af`.
+원래 SAN UID1000/PID1 systemd·직접13파일681사례·네 disjoint shard·원래 파일 내부 순서다.
+고정 source1,273·직접 관련13파일 source **681 수집/실행/통과**·375.456초, 새 설치본 동일 **681 수집/실행/통과**·390.150초다.
+실패/오류/skip0·사례 정확히 일치·원래 모든 Popen terminal·세 단계 비중복·source 전후 동일이다.
+신규 native/kernel link43/Owned 거절1과 기존 kernel/custody/allocation/current/graph/parent/permission/journal 회귀다.
+전체429파일10,810은 수집만이다. C 헤더 ABI/실제 signed SQLite와 TEST root/link/PID1 양성을 분리한다.
+fresh offline7/31/27/620payload·새 /tmp PG 공식 재시작6/dump restore와 실제 GPU/managed DB/RC 수용을 구분한다.
+Ruff/format1,104/mypy544·보호63/11/45/native62/history·private103/이전 private77 SHA 대조 통과다.
+`/tmp/gp408.ksGLuLB5`의 예비 실패와 첫 source674/680·6실패/mypy3오류는 별도 보존한다. 수를 합산하지 않는다.
+`proof.py`/`audit-final.py docs/postcommit`으로 source/설치 사례·private/hash·문서·커밋 부모·작업 트리를 대조한다.
+다음은 original whole-owner custody/내구 detach 제어의 실패·경쟁·재시작 → actual P1→P2→P3/RC다.
+
 ## v0.407 전체 app·parent 제어 검증
 
 [설계](../../design/runtime-gpu-app-parent-cleanup-v0407.md)/[검증](../../evidence/runtime-gpu-app-parent-cleanup-v0407-2026-10-07.json)/[현재 상태](../../design/status.md).

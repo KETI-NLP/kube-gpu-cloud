@@ -12,6 +12,7 @@ import stat
 from dataclasses import asdict
 
 from gpu_platform_agent.cgroup_device_boundary import DeviceBoundaryPolicy
+from gpu_platform_agent.cgroup_device_link import OriginalCgroupDeviceLink
 from gpu_platform_agent.cgroup_devices import BpfDeviceKernel, ProgramPin
 from gpu_platform_agent.oci_deadline import bounded_read
 from gpu_platform_agent.runtime_creator_lease import (
@@ -63,7 +64,18 @@ def original_handles(
 
 
 class OriginalGPUKernelCustody:
-    def __init__(self, creation_lease, host_init, root, parent, policy, program, *, kernel=None):
+    def __init__(
+        self,
+        creation_lease,
+        host_init,
+        root,
+        parent,
+        policy,
+        program,
+        *,
+        kernel=None,
+        original_link=None,
+    ):
         try:
             check(type(creation_lease) in {OriginalGPUCreationLease, OriginalGPUPlanCreationLease})
             check(
@@ -80,6 +92,8 @@ class OriginalGPUKernelCustody:
             self.policy, self.program = policy, program
             self.kernel = BpfDeviceKernel() if kernel is None else kernel
             check(type(self.kernel) is BpfDeviceKernel)
+            check(original_link is None or type(original_link) is OriginalCgroupDeviceLink)
+            self.original_link = self.link_pin = original_link
             self.pid = os.getpid()
             self.init_identity = host_init.inspect()
             self.namespace = os.stat("/proc/thread-self/ns/cgroup").st_ino
@@ -94,6 +108,7 @@ class OriginalGPUKernelCustody:
                 policy,
                 program,
                 self.kernel,
+                self.original_link,
                 self.pid,
                 self.namespace,
             )
@@ -116,6 +131,7 @@ class OriginalGPUKernelCustody:
                 self.policy,
                 self.program,
                 self.kernel,
+                self.original_link,
                 self.pid,
                 self.namespace,
             )
@@ -133,7 +149,18 @@ class OriginalGPUKernelCustody:
         # provenance/authority; the installer supplies the original loaded pin.
         check(self.program.owner == 0)
         check(self.program.tag == hashlib.sha1(self.policy.instructions).hexdigest()[:16])
+        self._link_current()
         self.kernel.current(self.root.fd, self.program)
+        self._link_current()
+
+    def _link_current(self):
+        check(self.original_link is self.link_pin)
+        if self.original_link is not None:
+            check(type(self.original_link) is OriginalCgroupDeviceLink)
+            check(self.original_link.port.kernel is self.kernel)
+            check(self.original_link.group_fd == self.root.fd)
+            check(self.original_link.program == self.program)
+            self.original_link.current()
 
     def record(self):
         self._original()

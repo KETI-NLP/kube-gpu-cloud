@@ -2,7 +2,14 @@
 
 **개발 인계:** [GPT-5.6-Sol High 상세 인계서](docs/handoff/sol-development/README.md)에서 전체 구조·현재 계약·구현 위치·남은 티켓·시험/환경 복구 안내를 읽는다. 기준 인계는 `bae0e6a` / v0.93 / schema053이고, 최신 구현은 status 상단과 `git log -1`을 따른다.
 
-현재 개발 v0.407/schema062: [전체 original app 정리와 exact parent 종료](docs/design/runtime-gpu-app-parent-cleanup-v0407.md).
+현재 개발 v0.408/schema062: [원래 root link 설치·원문·native 정리](docs/design/runtime-gpu-original-link-v0408.md).
+기존 installer/journal·현재 custody를 재사용하며 legacy 소급 변환·새 회계/store/key·Unknown 재실행은 없다.
+고정 source·새 설치본 각각 관련681/681 통과·전체10,810은 수집만이다.
+내구 whole-owner custody·중앙 Owned/S1 detach·운영 builder 및 실제 GPU 반환/정산·첫 배포판은 미완료다.
+[검증](docs/evidence/runtime-gpu-original-link-v0408-2026-10-07.json)/[최신 status](docs/design/status.md)를 따른다.
+같은 승인 host 조합은 재요청하지 않는다. 다음 root 제어 완결 → actual P1→같은 P2→P3/RC다.
+
+이력 개발 v0.407/schema062: [전체 original app 정리와 exact parent 종료](docs/design/runtime-gpu-app-parent-cleanup-v0407.md).
 기존 closed S1 목록·전체 original flock/leases·현재 중앙 Owned와 원래 invocation/Receipt·signed heads를 재사용한다.
 parent는 같은 원래 PID1 stream/job으로 기존 S1에 기록한다. Unknown 재실행·새 store/key/current provider/회계는 없다.
 고정 source·새 설치본 각각 관련576/576 통과·전체10,766은 수집만이다.

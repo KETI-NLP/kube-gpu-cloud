@@ -1,5 +1,18 @@
 # 06 — 환경·보존·실제 시험·장애 복구 인계
 
+## v0.408 original link FD 수명과 복구 경계
+
+[설계](../../design/runtime-gpu-original-link-v0408.md)/[검증](../../evidence/runtime-gpu-original-link-v0408-2026-10-07.json).
+
+같은 원래 FD가 남은 worker context 재시작만 검증했다. whole-owner/마지막 FD 소실은 새 link 발견/adoption으로 복구하지 않는다.
+native syscall/readback 유실은 Unknown이다. close/부재/404/Pod 종료로 물리 반환·fence·정산을 만들지 않는다.
+기존 signed journal/key/bootstrap·원래 S1/reference/head·SQL001..062/lock·원본/동결/native·이전 원문을 보존한다.
+native detach primitive의 prior durable intent 및 중앙 Owned/S1 제어 연결, whole-owner 내구 custody는 다음 필수 작업이다.
+이번 bpffs mount/pin·host 변경0이며 기본 운영 builder는 legacy다. 새 실제 영향은 기존 승인 대상/경로와 대조한다.
+08:28:29Z RO에서 원래 UID/boot·Ready/GPU각1·system Pod 생성 권한을 재확인했다. 같은 host 조합 재승인은 요청하지 않는다.
+외부 GPU FD 종료/이동/whitelist·보존35DB·Unknown/Credit/slot 강제 해제는 하지 않는다.
+실제 GPU/전체 반환/기존 중앙 정산 → 같은 actual P2 → P3/RC 수용은 아직 미완료다.
+
 ## v0.407 original app 정리·parent 제어와 Unknown 보존
 
 [설계](../../design/runtime-gpu-app-parent-cleanup-v0407.md)/[검증](../../evidence/runtime-gpu-app-parent-cleanup-v0407-2026-10-07.json)/[현재 상태](../../design/status.md).

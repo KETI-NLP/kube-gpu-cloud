@@ -4,7 +4,8 @@ from gpu_platform_evidence import digest
 from gpu_platform_evidence.node_observation import require, sha, shape
 
 PROFILE = "runtime-gpu-kernel-installation/v1"
-KINDS = frozenset({"GPUKernelAttempt", "GPUKernelProgram", "GPUKernelReady"})
+LINK_PROFILE = "runtime-gpu-kernel-link-installation/v1"
+KINDS = frozenset({"GPUKernelAttempt", "GPUKernelLink", "GPUKernelProgram", "GPUKernelReady"})
 
 
 def record_id(binding, kind, value):
@@ -20,7 +21,8 @@ def attempt(value, binding, operations):
         "profile target_sha256 creator_sha256 daemon_sha256 host_init_sha256 namespace_inode"
         " parent_group policy policy_sha256 root parent",
     )
-    require(value["profile"] == PROFILE and value["target_sha256"] == binding["target_sha256"])
+    require(value["profile"] in {PROFILE, LINK_PROFILE})
+    require(value["target_sha256"] == binding["target_sha256"])
     for name in ("creator_sha256", "daemon_sha256", "host_init_sha256", "policy_sha256"):
         sha(value[name])
     require(type(value["namespace_inode"]) is int and value["namespace_inode"] > 0)
@@ -68,3 +70,16 @@ def program(value, original):
     require(value["attempt_sha256"] == digest(original))
     device_program(value["program"])
     require(value["program"]["owner"] == 0)
+
+
+def link(value, original):
+    """Original creation receipt, not adoption/detach/physical-return evidence."""
+    shape(value, "attempt_sha256 program link")
+    require(original["profile"] == LINK_PROFILE)
+    program({k: value[k] for k in ("attempt_sha256", "program")}, original)
+    pin = value["link"]
+    shape(pin, "link_id program_id cgroup_id attach_type")
+    require(all(type(pin[k]) is int and 0 < pin[k] < 2**32 for k in ("link_id", "program_id")))
+    require(pin["program_id"] == value["program"]["program_id"])
+    require(type(pin["cgroup_id"]) is int and pin["cgroup_id"] == original["root"]["inode"])
+    require(type(pin["attach_type"]) is int and pin["attach_type"] == 6)

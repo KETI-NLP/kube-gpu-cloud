@@ -1,6 +1,18 @@
 # GPT-5.6-Sol High 개발 인계서
 
-**현재 개발 v0.407 / actual 마지막 수용 image v0.350 / DB schema062:**
+**현재 개발 v0.408 / actual 마지막 수용 image v0.350 / DB schema062:**
+
+[설계](../../design/runtime-gpu-original-link-v0408.md)/[검증](../../evidence/runtime-gpu-original-link-v0408-2026-10-07.json).
+
+원래 root의 opt-in link 설치/원문·정리 native port·retained FD custody를 구현했다. legacy 경로/원문과 기존 회계를 보존한다.
+FD 없는 restore는 program-only downgrade로 복구하지 않는다. whole-owner custody/중앙 Owned-S1 내구 detach/builder는 아직 남는다.
+고정 source1,273·직접 관련13파일 source **681 수집/실행/통과**·375.456초, 새 설치본 동일 **681 수집/실행/통과**·390.150초다.
+신규43/Owned 거절1 양쪽 통과·원래 Popen terminal·fresh offline7/31/27/620payload·새 /tmp PG 여정 통과다.
+전체10,810은 수집만이고 실제 GPU/반환/정산·첫 배포판은 미완료다. 첫 실패 원문과 과거 부채도 보존한다.
+다음 P1-O3: original link의 whole-owner 내구 custody·전체 현재 중앙 Owned/S1 parent→detach 제어·운영 builder 연결의 철회/유실/경쟁/재시작 시험 → actual P1 GPU/전체 반환/적격 기존 중앙 비영 정산/멀티노드 → 같은 actual P2 → P3 복구/RC·최종 전체 회귀다.
+같은 승인 host 조합은 재요청하지 않는다.
+
+**이력 개발 v0.407 / actual 마지막 수용 image v0.350 / DB schema062:**
 
 [현재 상태](../../design/status.md)/[설계](../../design/runtime-gpu-app-parent-cleanup-v0407.md)/[검증](../../evidence/runtime-gpu-app-parent-cleanup-v0407-2026-10-07.json).
 
