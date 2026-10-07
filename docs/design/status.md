@@ -1,4 +1,36 @@
-# v0.421 현재 — 동일 GPU member의 운영 서비스 연결
+# v0.422 현재 — 원래 GPU enrollment의 중앙·Pod metadata 현재성
+
+[설계](runtime-gpu-host-metadata-v0422.md)/[검증](../evidence/runtime-gpu-host-metadata-v0422-2026-10-08.json).
+
+기준 `fc0bd76ceccc2d48aaa2e4e2231578a59e003c28`/개발 v0.422/schema062.
+pre-CID current_reader를 생략/None으로 선언하면 같은 service/lease·authenticated original plan/target/receipt에서
+concrete metadata reader를 한 번 구성한다. 기존 중앙 nonce/시각/권한/false ceiling·현재 original Pod/LWS graph를
+매번 다시 검증하며 거절/유실/변경 시 초기 positive를 cache/fallback하지 않는다.
+constructor 전 graph 조회는 receipt/attempted를 바꾸거나 CID/Ready를 발견하지 않는다. 이후 원래 enroll은 그대로 소비한다.
+metadata의 allocation/source/deadline은 항상 false·launch gate는 fenced이며 native/fence/반환/정산 권위가 아니다.
+final bundle은 기존 InstalledGPUCurrent로 대체하며 source/key/journal/회계·schema·중앙 usage/release/Credit 변경은 없다.
+
+고정 source1,293·관련15파일 source **504 수집/실행/통과**·636.911초와 새 offline7제품31의존성 prefix
+동일 **504 수집/실행/통과**·630.691초·신규27 양쪽 통과·사례 동일이다. 각 원래4 Popen terminal/JUnit·실패/오류/skip0이다.
+제품 module381는 새 prefix·TEST dependency-site/peer repo import는 남는다. 628payload/current source·lock export/hash가 같다.
+Ruff/format1,129/mypy552·보호63/11/45/native62/history·직전 private75항목 대조가 통과했다.
+전체441파일 **11,171는 수집만**이며 전체 회귀 실행/통과0·공식 offline API/CLI/worker 사용자 여정의 이번 재실행0이다.
+예비26중21통과/5fixture실패·첫 순수 재시험 setup5오류/본문 실행0·캐시 지정 후5통과/22선택 제외를 보존한다.
+첫 회귀504중499통과/5동일 fixture실패·진행 중 TEST 한 파일 수정으로 발생한 manifest 거절도 보존한다.
+그 원래4 Popen은 모두 종료했고 final fixed-source green으로 올리지 않는다. 최종 소스에서 별도 검증했으며 예비 수를 합산하지 않는다.
+기존 v419 최초 pre-builder 거절의 원인은 여전히 미확정이다.
+
+이번 actual cluster/host/GPU·pilot 제품 API/managed DB 접촉·mutation/rollout0·보존35DB 접촉0이다.
+마지막 scope/image350는 v420 실제 기록, node capsule416은 직전 설치 수용, Unknown/Credit은 v418 API 기록이다.
+이번 현재성 재검사/해제로 표시하지 않으며 fixture를 actual authority 증거로 승격하지 않는다.
+
+다음 **P1-O3 공식 actual 설치 연결**: 같은 original source/session의 final-target allocation head·signed first/restore custody를
+운영 설정에 공급하고 canonical CNI/native OS·actual startup에 연결한다. startup CLI의 자동 GPU service는 여전히 미완료다.
+live7→legacy8 Known·새 key/journal·tenant/project/SQL 우회를 만들지 않는다.
+이어 actual GPU/whole-owner 소실·전체 반환·기존 중앙 적격 비영 정산·지원 멀티노드 → same P2→P3/RC·최종 전체 회귀다.
+첫 배포판은 미완료이며 동일 승인 host 조합은 재요청하지 않는다. 완료한 파일 설치/예약 거절만 반복하지 않는다.
+
+# v0.421 이력 — 동일 GPU member의 운영 서비스 연결
 
 [설계](runtime-gpu-host-service-v0421.md)/[검증](../evidence/runtime-gpu-host-service-v0421-2026-10-08.json).
 

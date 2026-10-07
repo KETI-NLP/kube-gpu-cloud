@@ -1,6 +1,20 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
-## v0.421 동일 GPU member의 운영 수명 주기 연결
+## v0.422 원래 enrollment에서 pre-native 현재성을 연결
+
+[설계](runtime-gpu-host-metadata-v0422.md)/[검증](../evidence/runtime-gpu-host-metadata-v0422-2026-10-08.json).
+
+원래 service/plan/lease/receipt에 기존 중앙 준비 조회·actual Pod graph를 연결해 metadata callback 의존을 줄인다.
+constructor 전 graph 조회와 실제 enrollment 소비를 분리하되 현재 권한/ownership은 매번 다시 검증한다.
+중앙/Pod I/O 전후 original host 검사는 유지하고 같은 검사의 중복 poll을 줄였다. 초기 positive cache/fallback은 없다.
+metadata는 allocation/source/deadline false·launch gate fenced이며 실제 native/fence/반환/정산 권위가 아니다.
+관련 source/새 offline7제품31의존성 prefix 각각504/504·신규27 양쪽 통과·전체11,171는 수집만이다.
+예비/첫 회귀 fixture 실패·중간 source manifest 차이·setup 오류를 보존하고 최종 green에 합산하지 않는다.
+이번 actual 접촉/rollout/Unknown 변경0이며 같은 승인 조합을 다시 묻지 않았다.
+다음 동일 original source/session final-target head·signed custody의 운영 설정 연결 → CNI/native OS·actual GPU/반환/정산·멀티노드 → same P2→P3/RC다.
+CLI 자동 GPU service·첫 배포판은 미완료다. fixture Known이나 새 tenant/project로 이 조건을 대체하지 않는다.
+
+## v0.421 이력 — 동일 GPU member의 운영 수명 주기 연결
 
 [설계](runtime-gpu-host-service-v0421.md)/[검증](../evidence/runtime-gpu-host-service-v0421-2026-10-08.json).
 

@@ -1,6 +1,19 @@
 # GPT-5.6-Sol High 개발 인계서
 
-**현재 개발 v0.421 / 마지막 actual image v0.350·node capsule v0.416 / DB schema062:**
+**현재 개발 v0.422 / 마지막 actual image v0.350·node capsule v0.416 / DB schema062:**
+
+[설계](../../design/runtime-gpu-host-metadata-v0422.md)/[검증](../../evidence/runtime-gpu-host-metadata-v0422-2026-10-08.json).
+
+원래 service/plan/lease/receipt에서 매번 현재 중앙 nonce/권한/false ceiling·actual Pod/LWS graph를 검증한다.
+metadata current_reader callback 의존을 줄이되 allocation/source/deadline은 false·launch는 허용하지 않는다.
+native/fence/반환/정산 권위·source/key/journal/회계·기존 Unknown은 변경하지 않는다.
+고정 source1,293·관련15파일 source/새 offline7제품31의존성 prefix 각각504/504·신규27 양쪽 통과·전체11,171는 수집만이다.
+628payload/module381·Ruff/format/mypy552·보호/history 통과다. TEST dependency/peer import·예비 실패·manifest 차이를 별도로 보존한다.
+이번 실제 접촉/rollout/Unknown 변경0이다. 마지막 image350/capsule416·v418 Unknown을 fresh 수용으로 표시하지 않는다.
+다음 동일 original source/session final-target head·signed custody의 운영 설정 연결 → actual GPU/반환/기존 중앙 비영 정산·멀티노드 → same P2→P3/RC다.
+startup CLI 자동 GPU service·actual GPU·첫 팀 배포판은 미완료이며 같은 승인 host 조합은 재요청하지 않는다.
+
+**v0.421 이력 / 마지막 actual image v0.350·node capsule v0.416 / DB schema062:**
 
 [설계](../../design/runtime-gpu-host-service-v0421.md)/[검증](../../evidence/runtime-gpu-host-service-v0421-2026-10-08.json).
 

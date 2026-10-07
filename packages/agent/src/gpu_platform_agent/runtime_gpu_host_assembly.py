@@ -128,6 +128,7 @@ class OriginalGPUHostMemberAssembly:
         self.attempted = False
         self.attempted_pin = False
         self.prepared = self.graph = self.endpoint = self.member = self.source = None
+        self.metadata_current = self.metadata_current_pin = None
         self.current()
 
     def __repr__(self):
@@ -172,6 +173,9 @@ class OriginalGPUHostMemberAssembly:
         check(self.pid == os.getpid())  # Before an inherited original creator lock.
         check(self.pin == self._policy())
         check(self.attempted is self.attempted_pin)
+        check(self.metadata_current is self.metadata_current_pin)
+        if self.metadata_current is not None:
+            self.metadata_current._local()  # No recursive current/central polling.
         self.lease.current()  # Same COMPLETE host admission AND original lease loss latch.
         self.runtime._local()
         check(self.lease.owner is self.runtime.owner)
@@ -228,6 +232,15 @@ class OriginalGPUHostMemberAssembly:
                 namespaces=self.shim_namespaces,
             )
             native, launch, source = self.ports
+            factory = self.factory | host_inputs
+            if factory.get("current_reader") is None:
+                from gpu_platform_agent.runtime_gpu_host_metadata import (
+                    OriginalGPUHostMetadataCurrent,
+                )
+
+                self.metadata_current = OriginalGPUHostMetadataCurrent(self, target)
+                self.metadata_current_pin = self.metadata_current
+                factory["current_reader"] = self.metadata_current
             self.member = OriginalDaemonMember(
                 "k8s.io",
                 target=target,
@@ -236,7 +249,7 @@ class OriginalGPUHostMemberAssembly:
                 membership=self.graph,
                 handoff=self.handoff
                 | {"directory": bundle, "allocation": decode_json(canonical(intent), "intent")},
-                factory=self.factory | host_inputs,
+                factory=factory,
                 runtime_environment=decode_json(self.environment, "runtime environment"),
                 archive=self.archive,
                 caller_executable_sha256=self.caller_sha,

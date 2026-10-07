@@ -1,6 +1,25 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
-## v0.421 우선 진행
+## v0.422 우선 진행
+
+[설계](../../design/runtime-gpu-host-metadata-v0422.md)/[검증](../../evidence/runtime-gpu-host-metadata-v0422-2026-10-08.json).
+
+원래 service/lease·authenticated plan/receipt에서 concrete pre-native metadata reader를 구성한다.
+매번 현재 중앙 nonce/권한/false ceiling·actual original Pod graph를 검증하고 초기 positive를 cache/fallback하지 않는다.
+allocation/source/deadline은 항상 false·launch는 허용하지 않으며 native reader/회계/Unknown은 변경하지 않는다.
+관련15파일 source/새7제품31의존성 prefix 각각504/504·신규27 양쪽 통과·전체11,171는 수집만이다.
+628payload/module381·정적/보호/history 통과다. 예비/첫 회귀 실패·manifest 차이를 최종 green으로 올리지 않는다.
+이번 실제 접촉/rollout/Unknown 변경0이다. metadata 현재성을 GPU/S1/first-restore custody 수용으로 표시하지 않는다.
+
+1. **P1-O3 공식 actual 설치 연결:** 같은 original source/session의 final-target allocation head·signed first/restore custody를
+   닫힌 운영 설정에 공급하고 canonical CNI/native OS·actual startup에 연결한다. CLI 자동 GPU service 공급은 미완료다.
+   node 초기 metadata와 current user LWS 조건을 분리하고 live7/legacy8 Known·새 key/journal·tenant/project/SQL 우회를 하지 않는다.
+2. **actual P1 GPU:** daemon/whole-owner 소실·독립 집행·전체 반환·기존 중앙 적격 비영 정산·지원 멀티노드 결과/진척/ETA/중지/drain.
+3. **same actual P2→P3:** 공식 offline API/CLI/worker 사용자 여정·분리 DB → 배포/장애/복구/RPO/RTO·고정 RC·최종 전체 회귀.
+
+첫 배포판은 미완료다. 마지막 image350/capsule416과 개발422를 구분하며 같은 승인 host 조합은 재질문하지 않는다.
+
+## v0.421 이력
 
 [설계](../../design/runtime-gpu-host-service-v0421.md)/[검증](../../evidence/runtime-gpu-host-service-v0421-2026-10-08.json).
 

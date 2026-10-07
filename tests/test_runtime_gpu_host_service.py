@@ -27,13 +27,13 @@ original_go_manager = f.original_go_manager
 
 
 @contextmanager
-def setup(planned, *, defer=False):
+def setup(planned, *, defer=False, metadata=False, hook=lambda _v: None):
     controls = {"live": True, "member_service": True, "service_defer": defer}
     seen = {}
 
     def assembly(values, member):
         remote = values["factory"]["permission_remote"]
-        central = f.Central(remote, member, lambda _v: None)
+        central = f.Central(remote, member, hook)
         new_remote = f.RuntimePermissionRemote(
             f.AuthorityRemote(
                 remote.transport.kind,
@@ -44,6 +44,9 @@ def setup(planned, *, defer=False):
             clock=remote.clock,
         )
         values["factory"] = dict(values["factory"], permission_remote=new_remote)
+        if metadata:
+            values["factory"].pop("current_reader")
+        seen["upstream"] = values["upstream"]
         seen["central"] = central
 
     controls["assembly_inputs"] = assembly

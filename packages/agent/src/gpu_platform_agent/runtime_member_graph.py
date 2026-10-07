@@ -189,6 +189,25 @@ class OriginalMemberGraph:
         except Exception:
             raise RuntimeMemberError() from None
 
+    def before_enrollment(self, receipt):
+        """Check original GPU store metadata before member construction only.
+
+        Caller retains SAME authenticated enrollment receipt/lease. This does
+        not accept or discover a CID, change graph state, or grant native rights.
+        """
+        try:
+            check(type(self.target) is RuntimeTarget)
+            check(not self.attempted and self.receipt is self.receipt_pin is None)
+            validate_store_receipt(self.target, receipt)
+            raw = canonical(receipt)
+            self.current()
+            self._member_graph(receipt["pod_name"])
+            self.current()
+            check(raw == canonical(receipt))
+            check(not self.attempted and self.receipt is self.receipt_pin is None)
+        except Exception:
+            raise RuntimeMemberError() from None
+
     def _member_graph(self, pod_name):
         """One verifier for pre-store and accepted original member metadata."""
         try:
