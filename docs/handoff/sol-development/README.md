@@ -1,6 +1,25 @@
 # GPT-5.6-Sol High 개발 인계서
 
-**현재 개발 v0.406 / actual 마지막 수용 image v0.350 / DB schema062:**
+**현재 개발 v0.407 / actual 마지막 수용 image v0.350 / DB schema062:**
+
+[현재 상태](../../design/status.md)/[설계](../../design/runtime-gpu-app-parent-cleanup-v0407.md)/[검증](../../evidence/runtime-gpu-app-parent-cleanup-v0407-2026-10-07.json).
+
+기준 `6397864f80c8e5a5c6d878b0ef0e58a4add1f227`. closed exact graph의 전체 원래 app을 기존
+unit/device/native Owned 경로로 정리하고 전체 invocation/Receipt·signed heads를 parent 제어 prerequisite로 쓴다.
+현재 중앙 Owned·원래 actor/PID1·exact unit/inode와 같은 stream/job을 기존 S1 intent/job/result에 기록한다.
+worker는 같은 pin의 기존 파일에 자신의 rw 연결만 열고 새 schema/store/key/회계기를 만들지 않는다.
+whole actor restart Unknown/404를 재실행/완료로 추정하지 않는다. Known metadata 조회는 GPU/native provider가 아니다.
+고정 source1,270·직접 관련17파일 source576/576·350.170초, 새 설치본 동일576/576·350.191초·실패/오류/skip0이다.
+신규 app20/parent18/typed protocol1 양쪽 통과·사례 정확히 일치·원래 네 Popen씩 terminal·세 단계 비중복이다.
+주 interpreter 제품 module379의 새 prefix를 확인했고 all-child wheel-only는 아니다.
+fresh offline7/31/27/619payload·새 /tmp PG 재시작6/dump restore·Ruff/format1,101/mypy543·보호63/11/45/native62/history 통과다.
+private77/이전 v406 private78 SHA를 대조했다. 전체427파일10,766은 수집만·전체 회귀 실행/통과0이다.
+예비 JUnit·기존 경고·과거 미확정 실패는 보존하며 예비/소스/설치 수를 합산하지 않는다.
+TEST host/PID1/BPF/job과 실제 로컬 원문·실제 RO pilot/FD 표본3/6을 구분한다. 실제 GPU 반환/정산이 아니다.
+다음 root detach/control·지원 커널 mode 경쟁의 소유 경계 → actual P1 → 같은 P2 → P3/RC·최종 회귀다.
+같은 승인 host 조합은 재요청하지 않는다. 첫 배포판은 미완료다.
+
+**이력 개발 v0.406 / actual 마지막 수용 image v0.350 / DB schema062:**
 
 [현재 상태](../../design/status.md)/[설계](../../design/runtime-gpu-owned-graph-v0406.md)/[검증](../../evidence/runtime-gpu-owned-graph-v0406-2026-10-07.json).
 

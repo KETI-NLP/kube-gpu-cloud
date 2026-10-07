@@ -1,5 +1,18 @@
 # 03 — 코드·시험 수정 위치 지도
 
+## v0.407 전체 app prerequisite와 exact parent StopUnit
+
+[설계](../../design/runtime-gpu-app-parent-cleanup-v0407.md)/[검증](../../evidence/runtime-gpu-app-parent-cleanup-v0407-2026-10-07.json).
+
+`runtime_gpu_app_cleanup`: 원래 signed 상태의 전체 prerequisite, borrower→root 전체 lease와 기존 Owned 정리 순서다.
+`runtime_gpu_parent_stop.OriginalGPUParentStop`: current central/actor/PID1·exact parent invocation/inode와
+전체 original heads를 검사하고 같은 원래 stream/job을 기존 S1 이력에 기록한다.
+`recorded_parent_stop`은 과거 Known job metadata만 조회하고 native/GPU authority를 제공하지 않는다.
+`nri_s1_install_journal.host_parent_stop_event`: 기존 events/hash chain의 intent/job/result·CAS와 같은 파일 worker rw다.
+`systemd_private_manager`: 닫힌 creator/parent별 original watcher pin·동일 stream의 StopUnit 한 번만 허용한다.
+`test_runtime_gpu_app_cleanup`/`test_runtime_gpu_parent_stop`/기존 creator manager 시험은
+로컬 signed/S1/ELF와 TEST host/PID1/job 효과를 구분한다. 다음은 root detach/control 복구와 actual P1→P2→P3다.
+
 ## v0.406 전체 original member와 공유 root의 Owned 복구
 
 [설계](../../design/runtime-gpu-owned-graph-v0406.md)/[검증](../../evidence/runtime-gpu-owned-graph-v0406-2026-10-07.json).

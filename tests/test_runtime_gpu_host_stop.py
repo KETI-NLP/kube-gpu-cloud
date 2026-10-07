@@ -130,6 +130,35 @@ def test_whole_original_owner_loss_recorded_scope_stop_same_S1_not_GPU_authority
         fresh.close()
 
 
+def test_private_parent_stop_same_original_stream_exact_unit_no_creator_stop(recovery, monkeypatch):
+    s = recovery
+    bus = s.manager.bus
+    original = bus.call
+    calls = []
+
+    def call(path, interface, method, arguments, signature, *, variant):
+        if method == "StopUnit":
+            assert arguments == [s.host.plan.parent_unit, "fail"]
+            assert signature == "o" and not variant
+            calls.append(tuple(arguments))
+            return canonical(dict(type="o", data=[s.controls["job"]]))
+        return original(path, interface, method, arguments, signature, variant=variant)
+
+    monkeypatch.setattr(bus, "call", call)
+    s.manager._watch_gpu_host_stop(role="parent")
+    assert s.manager.host_watch.unit == s.host.plan.parent_unit
+    job = s.manager._stop_gpu_host_parent()
+    assert s.manager._gpu_host_stop_result(job, timeout=5)["unit"] == s.host.plan.parent_unit
+    assert calls == [(s.host.plan.parent_unit, "fail")]
+    with pytest.raises(ValueError):
+        s.manager._stop_gpu_host_parent()
+    with pytest.raises(ValueError):
+        s.manager._stop_gpu_host_creator()
+    with pytest.raises(ValueError):
+        s.manager._watch_gpu_host_stop(role="creator")
+    assert len(calls) == 1
+
+
 def test_host_plan_v1_historical_bytes_and_v2_TERM_policy_are_distinct(host):
     legacy = replace(host.plan, termination_profile="legacy")
     record = legacy.record()

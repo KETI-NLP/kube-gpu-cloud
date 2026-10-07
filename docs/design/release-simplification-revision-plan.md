@@ -1,5 +1,17 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
+## v0.407 기존 앱 정리와 parent 제어를 물리 반환에서 분리
+
+[설계](runtime-gpu-app-parent-cleanup-v0407.md)/[검증](../evidence/runtime-gpu-app-parent-cleanup-v0407-2026-10-07.json).
+
+원래 intent가 없는 member의 효과를 보충하지 않고 전체 app의 원래 device/native/unit Receipt만 확인한다.
+원래 전체 flocks/borrower→root leases·현재 중앙 Owned·기존 installer와 S1 CAS를 재사용한다.
+whole actor restart의 Unknown은 unit 부재로 복구하지 않으며 과거 Known job 조회는 current provider가 아니다.
+parent 종료 뒤에는 사라진 parent를 다시 열거나 신규 allocation 양성을 만들지 않는 control-only 기록을 쓴다.
+worker의 원래 SQLite thread 경계 문제는 같은 pin의 기존 파일/자신의 연결로 보정하고 새 store/schema를 만들지 않는다.
+root detach의 attachment-mode 경쟁은 지원 커널/소유 경계를 실제 검증할 필수 조건이며 query만으로 해결했다고 하지 않는다.
+같은 승인 host 조합을 다시 묻거나 선택 기능을 추가하지 않는다. 실제 GPU/전체 반환/중앙 정산 → 같은 P2 → P3/RC가 남는다.
+
 ## v0.406 같은 original graph·기존 Owned 경로 재사용
 
 [설계](runtime-gpu-owned-graph-v0406.md)/[검증](../evidence/runtime-gpu-owned-graph-v0406-2026-10-07.json).

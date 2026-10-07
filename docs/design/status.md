@@ -1,4 +1,39 @@
-# v0.406 현재 구현 — exact original 전체 member의 공유 Owned 복구
+# v0.407 현재 구현 — 전체 original app 정리와 exact parent 종료
+
+[설계](runtime-gpu-app-parent-cleanup-v0407.md)/[검증](../evidence/runtime-gpu-app-parent-cleanup-v0407-2026-10-07.json).
+
+2026-10-07 KST, 기준 `6397864f80c8e5a5c6d878b0ef0e58a4add1f227`/개발 v0.407/DB schema062.
+closed exact graph의 모든 원래 flock/authority lease를 borrower→root 순서로 유지한다.
+원래 unit/device/native dispatch가 있는 member만 기존 Owned installer의 정리 순서를 실행한다.
+원래 invocation/Receipt·전체 signed heads와 현재 모든 member 중앙 권한을 전후 검사한다.
+creation Unknown은 다른 정리가 완료돼도 보존하며 비어 있는 이력은 GPU FD/context 부재 증거가 아니다.
+전체 app prerequisite와 원래 creator job done 뒤 exact parent의 unit/invocation/inode를 검사하고,
+같은 private PID1 stream에서 미리 Subscribe한 job만 기존 S1 intent/job/result CAS·불변 이력에 기록한다.
+worker는 같은 pin의 기존 파일에 자신의 rw 연결만 열며 constructor/schema/migrate는 하지 않는다.
+같은 listener의 timeout 관찰은 재개할 수 있지만 whole actor restart의 Unknown/404는 재실행하지 않는다.
+parent 종료 뒤 같은 graph의 native 경로는 차단되고 제어 결과 기록/과거 metadata 조회만 한다.
+새 current provider/store/key/회계는 없다. 기존 중앙 usage/release·원장/Credit·Unknown/예약/slot은 유지한다.
+
+고정 source1,270·직접 관련17파일 **576 수집/실행/통과**·350.170초·실패/오류/skip0·원래 네 Popen terminal이다.
+fresh offline7제품/31의존성/27entrypoint/619payload·새 /tmp PG 공식 API/CLI/worker 재시작6/dump restore 통과다.
+새 설치본 동일17파일 **576 수집/실행/통과**·350.191초·실패/오류/skip0·원래 네 Popen terminal이다.
+신규 app20/parent18/typed parent protocol1 양쪽 통과·사례 정확히 일치·source 전후 동일·세 단계 비중복이다.
+379 제품 module은 주 pytest/product-service interpreter의 새 prefix다. 기존 TEST peer repo import는 남는다.
+all-child wheel-only·actual GPU 수용을 주장하지 않는다. 기존 의존성/TEST fork deprecation 경고는 원래 로그에 보존했다.
+전체427파일 **10,766은 수집만**·전체 회귀 묶음 실행/통과0이다. 예비/소스/설치 수를 합산하지 않는다.
+Ruff/format1,101/비증분 mypy543·보호63/11/45/native62/history·private77/이전 v406 private78 SHA 대조 통과다.
+예비 TEST query dispatcher 오류와 실제 worker SQLite thread 경계를 보정하고 원래 JUnit을 보존했다.
+v400 source 재시작·v397 publication·v396 종료의 미확정 실패는 새 부분 통과로 덮지 않는다.
+최신 pilot RO에서 기존 namespace/node UID·Ready/GPU각1·system Pod 생성 권한을 대조했다.
+07:46:33Z 기존 helper의 RO exec2 GPU FD 표본3/6·미독0·spark vanished3을 보존한다.
+이 표본은 allocation/fence/반환 권위가 아니다. 실제 변경/BPF/GPU/Secret/보존35DB 접촉0이다.
+
+root detach는 아직 없다. 다음 P1-O3는 original root의 내구 detach/control 복구·지원 커널 mode 경쟁의
+소유/직렬화 경계 검증 → actual P1 GPU 집행/전체 반환/적격 기존 중앙 비영 정산/멀티노드 →
+같은 actual P2 offline 공식 API/CLI/worker 여정 → P3 복구/RPO/RTO/고정 RC·최종 전체 회귀다.
+같은 승인 host 조합은 다시 묻지 않는다. 첫 배포판은 미완료다.
+
+# v0.406 이력 — exact original 전체 member의 공유 Owned 복구
 
 [설계](runtime-gpu-owned-graph-v0406.md)/[검증](../evidence/runtime-gpu-owned-graph-v0406-2026-10-07.json).
 

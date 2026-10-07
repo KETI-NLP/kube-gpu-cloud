@@ -1,5 +1,26 @@
 # 05 — 개발·시험·빌드·증거 기록 실행 안내
 
+## v0.407 전체 app·parent 제어 검증
+
+[설계](../../design/runtime-gpu-app-parent-cleanup-v0407.md)/[검증](../../evidence/runtime-gpu-app-parent-cleanup-v0407-2026-10-07.json)/[현재 상태](../../design/status.md).
+
+고정 source1,270·manifest SHA256 `d9a26cdde7895ee2ba9ec5b8767e964529a1191e97a7971d16e6aba290437f4a`.
+원래 SAN UID1000/PID1 systemd에서 `/tmp/gp407.HYc2wrtC/accept.py`/`shard.py`를 사용한다.
+freeze/static/protected/source/offline/wheel·직접 영향17파일/576사례·비중복 네 shard·파일 내부 원래 순서다.
+source/offline/wheel은 겹치지 않는다. 원래 Popen을 timeout으로 취소/재채택/재실행하지 않는다.
+신규 app20/parent18/typed parent protocol1과 기존 Owned/graph/current/device/journal/permission/S1/manager/unit/host 회귀다.
+source576 수집/실행/통과·350.170초, 새 설치본 동일576 수집/실행/통과·350.191초·실패/오류/skip0이다.
+사례 정확히 일치·원래 네 Popen씩 terminal·source 전후 동일·신규39사례 양쪽 통과다.
+주 interpreter 제품 module379의 새 prefix를 확인했고 기존 TEST peer repo import는 남는다. all-child wheel-only가 아니다.
+전체427파일10,766은 수집만·전체 회귀 묶음 실행/통과0이다. 예비/소스/설치 수를 합산하지 않는다.
+Ruff/format1,101/mypy543·보호63/11/45/native62/history·private77/이전 v406 private78 SHA 대조 통과다.
+fresh offline 설치물·새 /tmp PG 공식 API/CLI/worker 재시작/dump restore와 로컬 simulated runtime을 구분한다.
+TEST host/PID1/BPF/job을 실제 GPU 권위·물리 반환·정산·RC로 보고하지 않는다.
+원래 예비 TEST query dispatcher 오류/SQLite thread 실패 JUnit과 과거 미확정 실패를 보존한다.
+`proof.py`는 원래 source/설치 사례 집합·manifest·private 원문·이전 v406 private78 SHA를 대조한다.
+`audit.py docs/postcommit`은 문서 링크/fence/hash·커밋 부모·깨끗한 작업 트리를 검증한다.
+같은 승인 host 조합은 재요청하지 않는다. 다음 root detach/control·mode 경쟁 경계 → actual P1→P2→P3/RC다.
+
 ## v0.406 전체 original member·공유 root Owned 복구 검증
 
 [설계](../../design/runtime-gpu-owned-graph-v0406.md)/[검증](../../evidence/runtime-gpu-owned-graph-v0406-2026-10-07.json).

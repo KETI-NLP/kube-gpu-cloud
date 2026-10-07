@@ -2,12 +2,12 @@
 
 **개발 인계:** [GPT-5.6-Sol High 상세 인계서](docs/handoff/sol-development/README.md)에서 전체 구조·현재 계약·구현 위치·남은 티켓·시험/환경 복구 안내를 읽는다. 기준 인계는 `bae0e6a` / v0.93 / schema053이고, 최신 구현은 status 상단과 `git log -1`을 따른다.
 
-현재 개발 v0.406/schema062: [exact original 전체 member의 공유 Owned 복구](docs/design/runtime-gpu-owned-graph-v0406.md).
-닫힌 기존 S1 목록·전체 original journal flock과 현재 중앙 Owned 권한을 사용하고 공유 root 이력은 읽기 참조한다.
-새 store/키/회계기·발견/adoption·Unknown 재실행은 없다. 기존 native/device/deadline 단계이며 전체 물리 반환은 아니다.
-고정 source·새 설치본 각각 관련1,321/1,321 통과·전체10,727은 수집만이다.
-상세 결과는 [검증](docs/evidence/runtime-gpu-owned-graph-v0406-2026-10-07.json)/[최신 status](docs/design/status.md)를 따른다.
-다음 전체 original app prerequisite·parent/root stop-detach → actual P1 → 같은 actual P2 → P3/RC다.
+현재 개발 v0.407/schema062: [전체 original app 정리와 exact parent 종료](docs/design/runtime-gpu-app-parent-cleanup-v0407.md).
+기존 closed S1 목록·전체 original flock/leases·현재 중앙 Owned와 원래 invocation/Receipt·signed heads를 재사용한다.
+parent는 같은 원래 PID1 stream/job으로 기존 S1에 기록한다. Unknown 재실행·새 store/key/current provider/회계는 없다.
+고정 source·새 설치본 각각 관련576/576 통과·전체10,766은 수집만이다.
+상세 결과는 [검증](docs/evidence/runtime-gpu-app-parent-cleanup-v0407-2026-10-07.json)/[최신 status](docs/design/status.md)를 따른다.
+다음 original root detach/control 복구·지원 커널 경쟁 경계 → actual P1 → 같은 actual P2 → P3/RC다.
 실제 GPU 반환/정산·첫 배포판은 미완료이며 [최신 status](docs/design/status.md)를 따른다.
 
 아래는 이전 단계 기록이다.

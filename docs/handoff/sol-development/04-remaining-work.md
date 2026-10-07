@@ -1,6 +1,29 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
-## v0.406 우선 진행
+## v0.407 우선 진행
+
+[현재 상태](../../design/status.md)/[설계](../../design/runtime-gpu-app-parent-cleanup-v0407.md)/[검증](../../evidence/runtime-gpu-app-parent-cleanup-v0407-2026-10-07.json).
+
+기준 `6397864f80c8e5a5c6d878b0ef0e58a4add1f227`/개발 v0.407/schema062.
+전체 original app 정리와 parent의 기존 S1 intent/job/result·원래 stream 수용은 로컬 구현했다.
+Known creator job·전체 app heads/current Owned를 요구하며 Unknown/404로 재신호하거나 반환하지 않는다.
+고정 source·새 설치본 각각 직접 관련17파일576/576 통과·전체10,766은 수집만이다.
+actual GPU/물리 반환/정산·RC 수용은 아직 아니다. TEST와 실제 RO 표본을 검증 수준에 맞게 구분한다.
+
+1. **P1-O3 original root 정리:** 같은 원래 root journal·program FD/ID/time/owner/tag·root inode와
+   현재 중앙 Owned·parent Known job을 연결하는 내구 detach/control 복구를 구현/검증한다.
+   non-cooperative root의 cgroup attachment-mode 변경 경쟁을 query만으로 원자 안전이라고 하지 않는다.
+   지원 커널과 소유/직렬화 경계를 고정하고 철회/원문 손실/경쟁/응답 유실/재시작/새 설치본을 시험한다.
+2. **actual P1→P2→P3:** 최신 환경·권한·영향을 대조한 실제 PID1/GPU 집행·전체 반환·
+   적격 기존 중앙 비영 정산/멀티노드 → 같은 actual 공식 offline API/CLI/worker 여정 →
+   배포/장애/복구/RPO/RTO/고정 RC·최종 전체 회귀다. 동일 host 조합은 재승인을 요구하지 않는다.
+3. **보존할 수용 부채:** v400 source 재시작·v397 publication·v396 종료 실패는 원인 미확정이다.
+   새 부분 통과로 해결을 주장하지 않는다. 최신 RO FD 표본3/6은 물리 반환이나 권위가 아니다.
+   외부 소유자 종료/이동/whitelist·Unknown/Credit/slot 강제 해제·보존35DB 접촉은 하지 않는다.
+
+root detach/실제 GPU 수용·첫 배포판은 미완료이며 선택 UI나 기능 확대는 추가하지 않는다.
+
+## v0.406 이력
 
 [현재 상태](../../design/status.md)/[설계](../../design/runtime-gpu-owned-graph-v0406.md)/[검증](../../evidence/runtime-gpu-owned-graph-v0406-2026-10-07.json).
 

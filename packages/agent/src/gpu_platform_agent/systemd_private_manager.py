@@ -487,6 +487,7 @@ class PrivateSystemdManager:
             self.recovery = recovery
             self.host_dispatched = set()
             self.host_watch = None
+            self.host_watch_pin = None
             if host:
                 check(controller is worker is None and plan.init == policy.original)
                 check(
@@ -615,7 +616,9 @@ class PrivateSystemdManager:
         if self.host_watch is not None:
             check(self.bus is not None and self.bus.job_watch is self.host_watch)
             check(
-                self.host_watch.bus is self.bus and self.host_watch.unit == self.plan.creator_unit
+                self.host_watch.bus is self.bus
+                and self.host_watch.unit in {self.plan.creator_unit, self.plan.parent_unit}
+                and self.host_watch_pin == (self.host_watch, self.bus, self.host_watch.unit)
             )
         check(self._credentials() == (1, 0, 0))
         assert self.peer is not None
@@ -780,34 +783,46 @@ class PrivateSystemdManager:
                 self.close()
                 raise PrivateManagerError() from None
 
-    def _watch_gpu_host_stop(self):
+    def _watch_gpu_host_stop(self, *, role="creator"):
         check(self.owner_pid == os.getpid())
         with self.lock:
             self._current()
             check(self.host and self.recovery and self.bus is not None)
+            check(role in {"creator", "parent"})
             from gpu_platform_agent.systemd_host_jobs import HostJobWatch
 
             assert self.bus is not None
             if self.host_watch is not None:
+                check(self.host_watch.unit == self.plan.unit(role))
                 return  # SAME listener on SAME authenticated stream, no duplicate Subscribe.
             check(getattr(self.bus, "job_watch", None) is None)
-            self.bus.job_watch = HostJobWatch(self.bus, self.plan.creator_unit)
+            self.bus.job_watch = HostJobWatch(self.bus, self.plan.unit(role))
             self.host_watch = self.bus.job_watch
+            self.host_watch_pin = self.host_watch, self.bus, self.host_watch.unit
             self._current()
 
     def _stop_gpu_host_creator(self):
+        return self._stop_gpu_host_unit("creator")
+
+    def _stop_gpu_host_parent(self):
+        return self._stop_gpu_host_unit("parent")
+
+    def _stop_gpu_host_unit(self, role):
         check(self.owner_pid == os.getpid())
         with self.lock:
             self._current()
-            check(self.host and self.recovery and "stop" not in self.host_dispatched)
+            check(role in {"creator", "parent"})
+            dispatched = "stop" if role == "creator" else "stop-parent"
+            check(self.host and self.recovery and dispatched not in self.host_dispatched)
             check(self.bus is not None and getattr(self.bus, "job_watch", None) is not None)
             assert self.bus is not None
-            self.host_dispatched.add("stop")
+            check(self.host_watch is not None and self.host_watch.unit == self.plan.unit(role))
+            self.host_dispatched.add(dispatched)
             raw = self.bus.call(
                 BASE,
                 IFACE + "Manager",
                 "StopUnit",
-                [self.plan.creator_unit, "fail"],
+                [self.plan.unit(role), "fail"],
                 "o",
                 variant=False,
             )

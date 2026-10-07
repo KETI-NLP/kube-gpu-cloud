@@ -248,6 +248,16 @@ class S1InstallJournal:
                 previous = head
                 continue
             if event.get("phase") in {
+                "HostParentStopIntent",
+                "HostParentStopJob",
+                "HostParentStopResult",
+            }:
+                from gpu_platform_agent.runtime_gpu_parent_stop import event as parent_stop_event
+
+                parent_stop_event(event, host, self.header)
+                previous = head
+                continue
+            if event.get("phase") in {
                 "HostCreatorStopIntent",
                 "HostCreatorStopJob",
                 "HostCreatorStopResult",
@@ -507,27 +517,72 @@ class S1InstallJournal:
             raise
 
     def host_creator_stop_event(self, plan, operator, phase, answer=None):
+        return self._host_stop_event(plan, operator, phase, answer, role="creator")
+
+    def host_parent_stop_event(self, plan, operator, prerequisites, phase, answer=None):
+        return self._host_stop_event(
+            plan, operator, phase, answer, role="parent", prerequisites=prerequisites
+        )
+
+    def _host_stop_event(self, plan, operator, phase, answer, *, role, prerequisites=None):
+        check(not self.read_only, "S1InstallJournalReadOnly")
+        check(os.getpid() == self.origin_pid, "S1InstallReadViewForked")
+        check(
+            self.read_view_pin
+            == (digest(self.read_view_args), digest(self.header), self._file_pin()),
+            "S1InstallReadViewChanged",
+        )
+        if threading.get_ident() != self.origin_thread:
+            # Existing pinned file only; no constructor/schema/migrate. Same
+            # worker rw pattern as original host_gpu_reference, own connection.
+            view = object.__new__(S1InstallJournal)
+            view.__dict__ = self.__dict__.copy()
+            view.origin_thread = threading.get_ident()
+            path = (self.directory / "s1-install.sqlite").as_uri() + "?mode=rw"
+            view.c = sqlite3.connect(path, timeout=5, isolation_level=None, uri=True)
+            try:
+                view.c.execute("PRAGMA synchronous=EXTRA")
+                result = view._host_stop_event(
+                    plan, operator, phase, answer, role=role, prerequisites=prerequisites
+                )
+            finally:
+                view.close()
+            check(
+                self.read_view_pin
+                == (digest(self.read_view_args), digest(self.header), self._file_pin()),
+                "S1InstallReadViewChanged",
+            )
+            return result
         from gpu_platform_agent.runtime_gpu_host_plan import (
             GPUHostRecoveryPlan,
             from_record,
             identity,
         )
-        from gpu_platform_agent.runtime_gpu_host_stop import PHASES, event
+
+        if role == "creator":
+            from gpu_platform_agent.runtime_gpu_host_stop import PHASES, event
+        else:
+            check(role == "parent", "S1HostStopRoleInvalid")
+            from gpu_platform_agent.runtime_gpu_parent_stop import PHASES, event
 
         check(not self.read_only, "S1InstallJournalReadOnly")
         check(phase in PHASES, "S1HostStopPhaseInvalid")
         value = json.loads(
             canonical(dict(phase=phase, plan=plan, operator=operator, response=answer))
         )
+        if role == "parent":
+            value["prerequisites"] = json.loads(canonical(prerequisites))
         GPUHostRecoveryPlan(from_record(value["plan"]), identity(value["operator"]))
-        check(phase != "HostCreatorStopIntent" or answer is None, "S1HostStopResponseConflict")
+        check(not phase.endswith("Intent") or answer is None, "S1HostStopResponseConflict")
         self.c.execute("BEGIN IMMEDIATE")
         try:
             _, host, head = self._validate_full()
-            old = host.get("creator_stop")
+            old = host.get(role + "_stop")
             if old is not None:
                 check(old["plan"] == value["plan"], "S1HostStopPlanChanged")
-                if phase == "HostCreatorStopIntent":
+                if role == "parent":
+                    check(old["prerequisites"] == value["prerequisites"], "S1HostStopProofChanged")
+                if phase.endswith("Intent"):
                     result = (
                         "AlreadyRecorded"
                         if old["response"] is not None
@@ -535,12 +590,12 @@ class S1InstallJournal:
                     )
                 else:
                     check(old["operator"] == value["operator"], "S1HostStopOperatorChanged")
-                    if phase == "HostCreatorStopJob" and old["job"] is not None:
+                    if phase.endswith("Job") and old["job"] is not None:
                         check(
                             value["response"] == {"job": old["job"]}, "S1HostStopResponseConflict"
                         )
                         result = "AlreadyRecorded"
-                    elif phase == "HostCreatorStopResult" and old["response"] is not None:
+                    elif phase.endswith("Result") and old["response"] is not None:
                         check(value["response"] == old["response"], "S1HostStopResponseConflict")
                         result = "AlreadyRecorded"
                     else:

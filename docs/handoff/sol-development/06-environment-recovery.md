@@ -1,5 +1,20 @@
 # 06 — 환경·보존·실제 시험·장애 복구 인계
 
+## v0.407 original app 정리·parent 제어와 Unknown 보존
+
+[설계](../../design/runtime-gpu-app-parent-cleanup-v0407.md)/[검증](../../evidence/runtime-gpu-app-parent-cleanup-v0407-2026-10-07.json)/[현재 상태](../../design/status.md).
+
+기존 closed S1 목록·전체 signed journal/key/bootstrap/원문 flocks를 보존한다.
+모든 member의 원래 device/native/unit invocation Receipt 뒤 원래 creator job done과 exact parent를 검사한다.
+parent intent/job/result는 같은 S1에 기록하며 worker는 기존 pin 파일에 자신의 rw connection만 연다.
+다른 정리 성공으로 creation Unknown을 지우지 않는다. parent job reply/result 유실은 원래 이력에 Unknown으로 남는다.
+같은 listener의 관찰만 재개하고 whole actor restart·404·unit 부재로 StopUnit을 반복하지 않는다.
+Known parent metadata 조회는 GPU/native 양성 복구나 반환/정산 승인이 아니다. root detach는 아직 없다.
+07:46:33Z RO FD 표본3/6·미독0·spark vanished3은 유지하지만 독립 allocation/fence/반환으로 해석하지 않는다.
+같은 승인 host 조합은 재요청하지 않으며 actual 효과 직전 현재 UID/boot/권한/영향을 대조한다.
+외부 GPU FD 종료/이동/whitelist·보존35DB 접촉·Unknown/Credit/slot 강제 해제는 하지 않는다.
+다음 root detach/control·지원 커널 경쟁 경계 → actual P1 GPU/전체 반환/기존 중앙 정산 → 같은 P2 → P3/RC다.
+
 ## v0.406 closed exact graph의 원래 journal 복구
 
 [설계](../../design/runtime-gpu-owned-graph-v0406.md)/[검증](../../evidence/runtime-gpu-owned-graph-v0406-2026-10-07.json).
