@@ -1,6 +1,21 @@
 # 05 — 개발·시험·빌드·증거 기록 실행 안내
 
-## v0.434 현재 — FIRST·경쟁·부분/재시작과 source/offline 구분
+## v0.435 현재 — 실제 offline 배포와 고정 회귀
+
+[설계](../../design/runtime-source-pilot-rollout-v0435.md)/[검증](../../evidence/runtime-source-pilot-rollout-v0435-2026-10-08.json).
+source `/tmp/gp435.jhdPqAw1`·fresh prefix `/tmp/gp435tests.Cb1wq4nQ`·image `/tmp/gp435image.EiFUfYRm` receipt다.
+고정1,319·관련13파일·원래4 Popen씩 terminal/JUnit·source/새 offline7제품31의존성 prefix 각각358 수집/실행/통과다.
+신규 parametrized3·65.824/65.485초·fail/error/skip0·module346·Ruff/format1,155/mypy560·보호/history 통과다.
+raw ID354 동일·기존 random X5094만 SAN/CA/not-before/not-after로 정규화하고 원래 JUnit/parameter SHA를 보존했다.
+전체459파일11,705는 수집만·전체 실행/통과0·TEST bridge/공식 all-child 사용자 여정 미수용이다.
+actual TLS/import/ref-content/CPU smoke→known UID 정리→공식 rollout dryrun/apply/rerun→TLS/중앙 RO/host 대조다.
+예비 adapter 오류와 Running/삭제 진행중 검증은 최종 수에 합산하지 않는다. 실제 response-loss/fault 주입은 아니다.
+삭제 reply·404·ACK·CPU smoke는 GPU 반환/fence/정산 권위가 아니다. 로컬 DB는 새 /tmp PG, actual은 same gp_api read-only2다.
+재현은 fresh private root/immutable image를 사용하고 이미 적용된 rollout은 desired/UID 확인으로만 재개한다.
+임시 자격3은 삭제했다. 원래 source/S1/history·Unknown을 덮어쓰거나 새로운 tenant/project로 우회하지 않는다.
+다음 original 공급/FIRST/signed custody·적격 LWS→actual P1→same P2/P3/RC·최종 전체 회귀다.
+
+## v0.434 이력 — FIRST·경쟁·부분/재시작과 source/offline 구분
 
 [설계](../../design/runtime-allocation-source-install-v0434.md)/[검증](../../evidence/runtime-allocation-source-install-v0434-2026-10-08.json).
 `/tmp/gp434final.kHeQcKYL/installed_verify.py` freeze/build/source/installed/static·dependencies/protect/capsule/actual_read.py receipt다.

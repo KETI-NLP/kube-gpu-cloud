@@ -1,6 +1,24 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
-## v0.434 우선 진행
+## v0.435 우선 진행
+
+[설계](../../design/runtime-source-pilot-rollout-v0435.md)/[검증](../../evidence/runtime-source-pilot-rollout-v0435-2026-10-08.json).
+API350 보정 배포는 완료됐다. same 제품4개 image435/Ready/restart0·Secret non-release/PVC 보존이다.
+actual import/CPU smoke0·멱등 같은 UID·등록 GET2 미등록 자격401이다. 유효 source/custody/GPU/정산 수용은 아니다.
+source/새 offline prefix 각각358 통과·신규3·전체11,705 수집만·원래 S1/history/pin 보존이다.
+현재 중앙 allocation/release source0·runtime-custody 부재·Unknown 예약/hold1씩·eligible group0다.
+
+1. **P1-O3 original 공급과 사용자 실행:** 원래 node-bound 등록/키·지속 자격을 공식 경로로 공급하고
+   FIRST source→signed first/restore custody→same host/current central/native/RPC→적격 사용자 LWS를 검증한다.
+   새 source로 과거 Unknown/Gap을 증명하지 않는다. Unknown 원래 신원·권위 이력은 독립 조사/집행으로 검증한다.
+   최초 실행/응답 유실/worker 재시작/drain을 수용하며 SQL/timeout/새 tenant/project 우회는 없다.
+2. **actual P1 GPU:** whole-owner 소실·독립 fence·전체 반환·기존 중앙 적격 비영 정산·지원 멀티노드·진척/ETA·중지/drain.
+3. **same actual P2→P3:** 공식 offline 분리 DB/API/CLI/worker 여정→배포·장애·복구/RPO/RTO·RC·최종 전체 회귀.
+
+첫 배포판 미완료·actual 제품435와 node capsule433/로컬 FIRST를 구분한다.
+완료한 API350 보정 배포·동일 승인 질문을 반복하지 않는다. NET_ADMIN/NET_RAW 확대 해석은 없다.
+
+## v0.434 이력
 
 [설계](../../design/runtime-allocation-source-install-v0434.md)/[검증](../../evidence/runtime-allocation-source-install-v0434-2026-10-08.json).
 FIRST 빈 source CLI·인증 공개 등록 GET을 기존 중앙 auth/키/outbox에 연결했다. loader는 existing-only다.

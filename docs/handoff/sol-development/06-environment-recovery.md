@@ -1,6 +1,19 @@
 # 06 — 환경·보존·실제 시험·장애 복구 인계
 
-## v0.434 현재 — FIRST와 원래 signed custody 복구 경계
+## v0.435 현재 — 같은 실제 릴리스와 원래 이력 보존
+
+[설계](../../design/runtime-source-pilot-rollout-v0435.md)/[검증](../../evidence/runtime-source-pilot-rollout-v0435-2026-10-08.json).
+actual 제품435/schema062·AMD node capsule433다. 같은 cluster/주체/두 node UID·boot/Ready/issuer/API service를 대조했다.
+공식 CAS가 same Secret release fields와 Deployment4 이미지만 변경했다. DB/OIDC/TLS/archive/scope/DSN/PVC UID·mount는 보존했다.
+네 제품 Ready/restart0·apply/rerun 같은 Pod/ReplicaSet이다. 새 source/key/S1/host config/RBAC/GPU 변경0이다.
+gp_api native TLS/password read-only 전후 공통 aggregate 동일·Unknown 예약/hold1씩·source0·eligible0·usage/ledger0다.
+수작업 SQL write/migrate·보존35DB 접촉0이다. source 등록/custody·GPU 반환/정산 수용으로 확대하지 않는다.
+임시5 객체 known UID 삭제/부재 확인·임시 자격 복사3만 삭제/fsync, 복구/secure erasure는 보장하지 않는다.
+이미지·원본 자격·private forensic 자료·네 S1/log/prefix·node capsule433·원래 mount4635/pin/부분 root를 보존했다.
+same 승인 hostPID/Unconfined/세 capability/RO root/RW exact parent는 재질문하지 않으며 NET_ADMIN/NET_RAW 확대 해석은 없다.
+다음 original node-bound 등록/키·지속 자격/FIRST→signed custody/적격 LWS→actual GPU/fence/반환/중앙 정산→same P2/P3/RC다.
+
+## v0.434 이력 — FIRST와 원래 signed custody 복구 경계
 
 [설계](../../design/runtime-allocation-source-install-v0434.md)/[검증](../../evidence/runtime-allocation-source-install-v0434-2026-10-08.json).
 FIRST는 기존 등록/키·중앙 현재 인증/digest·빈 catalog·fresh root를 요구한다. 재등록/키 생성/원문 수리/복구 채택은 없다.

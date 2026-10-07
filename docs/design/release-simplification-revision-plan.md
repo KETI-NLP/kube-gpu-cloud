@@ -1,6 +1,17 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
-## v0.434 현재 — 최초 source 공급과 원래 이력 복구 분리
+## v0.435 현재 — 같은 실제 릴리스로 배포
+
+[설계](runtime-source-pilot-rollout-v0435.md)/[검증](../evidence/runtime-source-pilot-rollout-v0435-2026-10-08.json).
+공유 manifest의 API/worker 불일치를 피하도록 기존 공식 release-only CAS를 재사용해 same 제품4개 image435를 배포했다.
+non-release Secret·PVC·DB/OIDC/TLS/archive/scope와 현재 권한/중앙 회계는 유지했다. 별도 설치기/회계기/SQL 우회는 없다.
+source/새 offline prefix 각각358 통과·전체11,705 수집만·actual import/CPU smoke0·4 Ready/restart0·멱등 동일 UID다.
+새 GET2의 실제 미등록 자격401은 확인했으나 source 등록·custody/GPU/정산은 미수용이다.
+same central RO에서 source0·Unknown/hold1씩·eligible0을 확인하고 S1/history/pin을 보존했다.
+다음 original 공급/FIRST/signed custody·적격 사용자 LWS→actual P1→same P2/P3/RC다.
+완료된 API 보정 배포·동일 승인을 반복하거나 선택 기능을 늘리지 않는다.
+
+## v0.434 이력 — 최초 source 공급과 원래 이력 복구 분리
 
 [설계](runtime-allocation-source-install-v0434.md)/[검증](../evidence/runtime-allocation-source-install-v0434-2026-10-08.json).
 기존 원문 loader를 자동 생성기로 바꾸지 않고 명시 FIRST 빈 outbox 공급을 추가했다.

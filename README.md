@@ -2,7 +2,14 @@
 
 **개발 인계:** [GPT-5.6-Sol High 상세 인계서](docs/handoff/sol-development/README.md)에서 전체 구조·현재 계약·구현 위치·남은 티켓·시험/환경 복구 안내를 읽는다. 기준 인계는 `bae0e6a` / v0.93 / schema053이고, 최신 구현은 status 상단과 `git log -1`을 따른다.
 
-현재 개발 v0.434/schema062: [최초 source 공급과 인증 등록 조회](docs/design/runtime-allocation-source-install-v0434.md).
+현재 개발 및 actual 제품 image v0.435/schema062: [최신 source 경로의 실제 pilot 배포](docs/design/runtime-source-pilot-rollout-v0435.md).
+같은 API/worker4개를 기존 CAS/공유 release manifest로 갱신해 Ready/restart0·멱등 같은 UID를 확인했다.
+non-release 설정/PVC·S1/history/pin을 보존하고 actual import/ref-content/CPU smoke0·등록 GET2 미등록 자격401을 검증했다.
+관련 source/새 offline prefix 각각358/358·전체11,705는 수집만이다. node capsule433/source0·Unknown/hold1씩은 유지한다.
+실제 source/custody/GPU/정산과 same P2/P3/RC는 미완료다. 다음 original 공급/FIRST/signed custody·적격 LWS→actual P1→P2/P3다.
+[최신 status](docs/design/status.md)/[검증](docs/evidence/runtime-source-pilot-rollout-v0435-2026-10-08.json)을 따른다.
+
+이력 개발 v0.434/schema062: [최초 source 공급과 인증 등록 조회](docs/design/runtime-allocation-source-install-v0434.md).
 FIRST CLI가 기존 등록/키·중앙 현재 auth·원래 outbox를 재사용하며 기존/부분 이력과 existing-only loader를 보존한다.
 관련 source/새 offline prefix 각각481/481·신규41·전체11,702는 수집만이다.
 actual RO는 API350 새 route/custody 부재 확인이다. 실제 source/GPU/정산·DB/rollout0이다.

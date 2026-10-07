@@ -341,7 +341,7 @@ def rollout_fixture(tmp_path, monkeypatch):
     return args, state, runner
 
 
-@pytest.mark.parametrize("release", ["v0.242", "v0.248", "v0.254", "v0.259", "v0.350"])
+@pytest.mark.parametrize("release", ["v0.242", "v0.248", "v0.254", "v0.259", "v0.350", "v0.435"])
 def test_rollout_response_loss_restarts_without_replacing_applied_secret(
     tmp_path, monkeypatch, release
 ):
@@ -360,7 +360,7 @@ def test_rollout_response_loss_restarts_without_replacing_applied_secret(
 
 
 @pytest.mark.parametrize("dry_run", [True, False])
-@pytest.mark.parametrize("release", ["v0.248", "v0.254", "v0.259", "v0.350"])
+@pytest.mark.parametrize("release", ["v0.248", "v0.254", "v0.259", "v0.350", "v0.435"])
 def test_same_schema_release_preserves_archive_and_all_non_release_material(
     tmp_path, monkeypatch, dry_run, release
 ):

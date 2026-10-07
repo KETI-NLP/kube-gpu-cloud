@@ -1,6 +1,20 @@
 # GPT-5.6-Sol High 개발 인계서
 
-**현재 개발 v0.434 / actual API image v0.350·actual AMD node capsule v0.433 / DB schema062:**
+**현재 개발 v0.435 / actual 제품 image v0.435·actual AMD node capsule v0.433 / DB schema062:**
+
+[설계](../../design/runtime-source-pilot-rollout-v0435.md)/[검증](../../evidence/runtime-source-pilot-rollout-v0435-2026-10-08.json).
+same 공유 릴리스/기존 CAS로 API와 worker3을 실제 image435/Ready/restart0에 맞췄다.
+non-release Secret/DB/OIDC/TLS/archive/scope·PVC·원래 S1/log/pin/history를 보존했다.
+source/새 offline prefix 각각358 통과·신규3·고정1,319/module346·전체11,705는 수집만이다.
+raw ID354 동일·기존 random X5094 exact semantics 정규화·TEST bridge/공식 all-child 여정 미수용이다.
+actual TLS import/ref-content/CPU smoke0·멱등 같은 UID·최신 모듈9 SHA/TLS health200·등록 GET2 미등록 자격401이다.
+same gp_api RO는 Unknown 예약/hold1씩·source0·eligible0·usage/ledger0다. host custody 부재·보존35DB 접촉0이다.
+임시5 객체/자격 복사3 정리, 새 source/key/S1/host config/GPU/RBAC·수작업 SQL write/migrate0이다.
+실제 source/signed custody/LWS/GPU/fence/전체 반환/비영 정산·same P2/P3/RC·최종 전체 회귀는 미완료다.
+다음 original node-bound 등록/키·지속 자격/FIRST→signed custody/적격 LWS→actual P1→same P2/P3/RC다.
+완료한 API350 보정 배포·동일 승인 재질문 없음·NET_ADMIN/NET_RAW 확대 해석 없음이다.
+
+**v0.434 이력 / actual API image v0.350·actual AMD node capsule v0.433 / DB schema062:**
 
 [설계](../../design/runtime-allocation-source-install-v0434.md)/[검증](../../evidence/runtime-allocation-source-install-v0434-2026-10-08.json).
 FIRST 빈 source CLI·인증 공개 등록 GET2를 기존 auth/등록/키/outbox에 연결했다. existing-only loader는 유지한다.

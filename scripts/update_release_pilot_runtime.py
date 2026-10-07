@@ -563,7 +563,8 @@ def run(args, *, runner=subprocess.run, sleeper=time.sleep) -> dict:
         "PilotDeploymentResumeInvalid",
     )
     check(
-        args.release in {"v0.242", "v0.243", "v0.244", "v0.248", "v0.254", "v0.259", "v0.350"}
+        args.release
+        in {"v0.242", "v0.243", "v0.244", "v0.248", "v0.254", "v0.259", "v0.350", "v0.435"}
         and args.expected_current_image != args.desired_image
         and args.desired_image_id.startswith("sha256:")
         and len(args.desired_image_id) == 71

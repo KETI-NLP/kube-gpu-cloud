@@ -1,4 +1,31 @@
-# v0.434 현재 — 최초 빈 source 공급과 인증 등록 조회
+# v0.435 현재 — 최신 source 경로의 실제 pilot 배포
+
+[설계](runtime-source-pilot-rollout-v0435.md)/[검증](../evidence/runtime-source-pilot-rollout-v0435-2026-10-08.json).
+기준 `46af491b7490c566d8c0a9f18c905de3ba5b4fc9`/개발 및 actual 제품 image435/schema062·actual AMD node capsule433.
+기존 공식 닫힌 rollout에435만 추가했다. UID/RV CAS·현재 권한·foreign 거절·멱등/응답 유실 재개·중앙 회계는 그대로다.
+공유 릴리스 입력에 맞춰 same API와 worker3을 한 이미지로 실제 rolling update했다. 4개 Ready/restart0이다.
+Secret non-release 원문 digest·DB/OIDC/TLS/archive/scope/DSN·기존 mount·PVC2 UID/Bound를 보존했다.
+offline base350 불변·제품7/의존성31·636payload·27 entrypoint → 실제 TLS artifact1/import terminal0/ref-content/CPU smoke0이다.
+실제 apply/rerun 같은 Pod/ReplicaSet·product UID10001 최신 모듈9 SHA/TLS health200·등록 GET2 미등록 자격401이다.
+유효 source 양성·GPU 권위/반환/정산 수용은 아니다.
+
+고정1,319·관련13파일 source/새 offline prefix 각각 **358 수집/실행/통과**·신규 parametrized3·65.824/65.485초다.
+원래4 Popen씩 terminal·fail/error/skip0·module346·Ruff/format1,155/mypy560·보호63/11/45/native62/history/v434 private94 통과다.
+raw ID354 동일·기존 random X5094는 exact SAN/CA/lifetime으로 정규화 후358 일치·원래 차이 보존이다.
+전체459파일 **11,705는 수집만**·전체 실행/통과0·TEST bridge/공식 all-child 사용자 여정은 미수용이다.
+사설 adapter 준비/이른 Running·삭제 진행중 검증 실패는 보존하고 최종 수에 합산하지 않았다.
+
+actual gp_api TLS read-only 전후 공통 aggregate 동일·Unknown 예약/hold 각각1·exposure tenant1·eligible group0·usage/ledger0이다.
+현재 allocation source/registration/session·release source/session0·host runtime-custody 부재다. 수작업 SQL writes/migrate0·보존35DB 접촉0이다.
+임시5 객체 known UID 삭제/부재 확인·자격 복사3 삭제/fsync·listener/임시 이름 부재, node 이미지/private 증거는 보존했다.
+RO helper가 네 S1/log/prefix·node capsule433·원래 pin/mount/부분 root를 대조했다. 새 source/key/outbox/S1/host config/GPU/RBAC 변경0이다.
+
+다음 **P1-O3 original node-bound 등록/키·지속 자격 공급→FIRST source→signed first/restore custody→적격 사용자 LWS**다.
+기존 Unknown의 원래 신원·권위 이력은 독립 조사/집행으로 검증하고 SQL/timeout/새 tenant/project로 우회하지 않는다.
+이어 actual GPU/whole-owner/독립 fence/전체 반환/기존 중앙 적격 비영 정산·멀티노드 → same P2→P3/RC·최종 전체 회귀다.
+첫 배포판 미완료·완료한 API350 보정 배포 반복 없음·동일 승인 재질문/NET_ADMIN·NET_RAW 확대 해석 없음이다.
+
+# v0.434 이력 — 최초 빈 source 공급과 인증 등록 조회
 
 [설계](runtime-allocation-source-install-v0434.md)/[검증](../evidence/runtime-allocation-source-install-v0434-2026-10-08.json).
 기준 `e8cd7cb7b14ffdf99602c82af3e7e22d09d5c198`/개발 v0.434/schema062.

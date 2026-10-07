@@ -1,6 +1,15 @@
 # 03 — 코드·시험 수정 위치 지도
 
-## v0.434 현재 — FIRST source 공급과 기존 auth
+## v0.435 현재 — 기존 CAS rollout의 실제 source 경로 배포
+
+[설계](../../design/runtime-source-pilot-rollout-v0435.md)/[검증](../../evidence/runtime-source-pilot-rollout-v0435-2026-10-08.json).
+`scripts/update_release_pilot_runtime.py`: 닫힌 opt-in435·기존 UID/RV CAS/current·non-release 보존/멱등/응답 유실 재개다.
+`tests/test_update_release_pilot_runtime.py`: 새로운 release의 응답 유실/동일 schema dry-run/apply 사례3 추가다.
+제품 package/SQL/uv.lock 변경0·v434 제품636payload를 offline image435로 실제 API/worker4개에 배포했다.
+source/새 prefix 각각358 통과·전체11,705 수집만·actual 모듈9 SHA/TLS health200/등록 GET2 거절401이다.
+다음 original node-bound 등록/키·내구 자격/FIRST·signed custody·사용자 LWS→actual GPU→same P2/P3/RC다.
+
+## v0.434 이력 — FIRST source 공급과 기존 auth
 
 [설계](../../design/runtime-allocation-source-install-v0434.md)/[검증](../../evidence/runtime-allocation-source-install-v0434-2026-10-08.json).
 `runtime_allocation_source_install`: 닫힌 FIRST config·parent/source pin·등록/빈 catalog 전후 검사·atomic fresh leaf·source.json O_EXCL/fsync다.
