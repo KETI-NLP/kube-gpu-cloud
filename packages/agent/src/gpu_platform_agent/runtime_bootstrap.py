@@ -210,6 +210,33 @@ def retain(handler, *, key_file):
                 body["sandbox_native_installation"] = installed.descriptor(
                     native, handler.installer.plan
                 )
+            installed_gpu = authority.gpu_installation_reader
+            if installed_gpu is not None:
+                from gpu_platform_agent.runtime_gpu_current import InstalledGPUCurrent
+                from gpu_platform_agent.runtime_permission_reader import (
+                    CentralRuntimePermissions,
+                    gpu_permission_binding,
+                )
+
+                check(not sandbox and type(installed_gpu) is InstalledGPUCurrent)
+                installed_gpu.check_binding()
+                check(original == installed_gpu.original_shim)
+                assert original is not None
+                reader = authority.current_reader
+                check(
+                    type(reader) is CentralRuntimePermissions
+                    and reader.original_reader is installed_gpu
+                )
+                body["gpu_native_installation"] = installed_gpu.descriptor(
+                    native, handler.installer.plan
+                )
+                body["gpu_permissions"] = gpu_permission_binding(
+                    native.target,
+                    native.custody_sha256,
+                    reader.remote,
+                    original.sha256,
+                    native.gpu_spec.program,
+                )
             if original is not None:
                 from gpu_platform_agent.runtime_cri_peer import ShimIdentity
                 from gpu_platform_agent.runtime_permission_reader import CentralRuntimePermissions
@@ -265,6 +292,8 @@ def load(directory, expected_sha256):
             + (" original_shim" if "original_shim" in body else "")
             + (" sandbox_permissions" if "sandbox_permissions" in body else "")
             + (" sandbox_native_installation" if "sandbox_native_installation" in body else "")
+            + (" gpu_native_installation" if "gpu_native_installation" in body else "")
+            + (" gpu_permissions" if "gpu_permissions" in body else "")
             + (" sandbox_source_receipt" if "sandbox_source_receipt" in body else "")
             + (" gpu_managed" if "gpu_managed" in body else ""),
         )
@@ -274,6 +303,8 @@ def load(directory, expected_sha256):
         check(public_key(key) == body["public_key"])
         verify_signed(envelope, body["public_key"], DOMAIN)
         sandbox = "sandbox_spec" in body
+        check(("gpu_native_installation" in body) == ("gpu_permissions" in body))
+        check(not sandbox or "gpu_native_installation" not in body)
         if "gpu_managed" in body:
             check(body["gpu_managed"] is True and not sandbox and "gpu_spec" in body)
         if sandbox:
@@ -350,6 +381,34 @@ def load(directory, expected_sha256):
             check(descriptor["plan_sha256"] == plan.sha256)
             if "worker_sha256" in descriptor:
                 check(descriptor["worker_sha256"] == shim_identity(body).sha256)
+        if "gpu_native_installation" in body:
+            from gpu_platform_agent.runtime_gpu_current import GPUNativeInstallation
+
+            check(not sandbox and body.get("gpu_managed") is True)
+            assert plan is not None
+            check("cri" in body and "gpu_spec" in body and "original_shim" in body)
+            descriptor = body["gpu_native_installation"]
+            shape(descriptor, "installation target_sha256 custody_sha256 plan_sha256 worker_sha256")
+            installation = GPUNativeInstallation.from_record(descriptor["installation"])
+            installation.native(native)
+            check(descriptor["target_sha256"] == native.target.sha256)
+            check(descriptor["custody_sha256"] == native.custody_sha256)
+            check(descriptor["plan_sha256"] == plan.sha256)
+            check(descriptor["worker_sha256"] == shim_identity(body).sha256)
+            from gpu_platform_evidence import runtime_permissions as permissions
+
+            from gpu_platform_agent.runtime_permission_reader import permission_origin, reference
+
+            policy = body["gpu_permissions"]
+            shape(policy, "profile reference peer_sha256 origin transport_kind")
+            check(policy["profile"] == permissions.PROFILE)
+            check(
+                policy["reference"]
+                == reference(native.target, native.custody_sha256, native.gpu_spec.program)
+            )
+            check(policy["peer_sha256"] == shim_identity(body).sha256)
+            permission_origin(policy["origin"])
+            check(policy["transport_kind"] in {"allocation", "release"})
         shim_identity(body)
         if "sandbox_permissions" in body:
             from gpu_platform_evidence import runtime_permissions as permissions
@@ -441,10 +500,30 @@ def restore(
         check(type(recovery_only) is bool and callable(current_reader))
         body, key, native, plan = load(directory, expected_sha256)
         sandbox = type(native.target) is SandboxExecutionTarget
+        from gpu_platform_agent.runtime_gpu_current import InstalledGPUCurrent
         from gpu_platform_agent.runtime_sandbox_current import InstalledSandboxCurrent
 
         installed = type(current_reader) is InstalledSandboxCurrent
         check(installed == ("sandbox_native_installation" in body))
+        installed_gpu = type(current_reader) is InstalledGPUCurrent
+        check(installed_gpu == ("gpu_native_installation" in body))
+        if installed_gpu:
+            from gpu_platform_agent.runtime_permission_reader import gpu_permission_binding
+
+            check(not sandbox and os_reader is None and not recovery_only)
+            check(current_reader.descriptor(native, plan) == body["gpu_native_installation"])
+            current_reader.original_view(shim_identity(body))
+            os_reader = current_reader.os_reader(plan)
+            check(
+                body["gpu_permissions"]
+                == gpu_permission_binding(
+                    native.target,
+                    native.custody_sha256,
+                    permission_remote,
+                    shim_identity(body).sha256,
+                    native.gpu_spec.program,
+                )
+            )
         if sandbox:
             from gpu_platform_agent.runtime_sandbox_member import OriginalSandboxMemberPreparation
 
@@ -486,7 +565,7 @@ def restore(
             else:
                 check(permission_remote is None)
         else:
-            check(permission_remote is None)
+            check(installed_gpu or permission_remote is None)
             check(sandbox_preparation is None)
             check(
                 head_reader is None
@@ -509,6 +588,18 @@ def restore(
             DirectoryPin(**body["directory_pin"]).matches(current)
             lock_bound(current, authority.journal)
         native.authority = authority
+        if installed_gpu:
+            current_reader.bind(authority, native, plan)
+            from gpu_platform_agent.runtime_permission_reader import CentralRuntimePermissions
+
+            CentralRuntimePermissions(
+                authority,
+                native.target,
+                permission_remote,
+                shim_identity(body).sha256,
+                program=native.gpu_spec.program,
+            )
+            check(current_reader.descriptor(native, plan) == body["gpu_native_installation"])
         if installed:
             current_reader.bind(authority, native, plan)
             check(current_reader.descriptor(native, plan) == body["sandbox_native_installation"])

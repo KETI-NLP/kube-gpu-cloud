@@ -1,6 +1,21 @@
 # GPT-5.6-Sol High 개발 인계서
 
-**현재 개발 v0.399 / actual 마지막 수용 image v0.350 / DB schema062:**
+**현재 개발 v0.400 / actual 마지막 수용 image v0.350 / DB schema062:**
+
+[현재 상태](../../design/status.md)/[설계](../../design/runtime-gpu-current-v0400.md)/[검증](../../evidence/runtime-gpu-current-v0400-2026-10-07.json).
+
+기준 `d31eae54dff142a554241f1946e803638bd35736`. 첫 node/bootstrap 전 원래 GPU 설치를 pin하고,
+signed kernel/deadline·source head/ACK·현재 중앙 origin을 같은 journal/key/lease에 연결했다.
+concrete reader의 allocation은 false이며 기존 issuer의 grant/Open/driver-FD만 사용한다.
+느린 I/O 뒤 재검사·현재 권한·CAS·원래 이력/Unknown·중앙 회계 유지다. 새 권위/DB/회계기는 없다.
+관련26파일 source942/942·새 wheel-only942/942·추가35건 양쪽 통과·제품 module374 새 prefix다.
+전체419파일10,548은 수집만이다. 새 /tmp PG offline 재시작6/dump restore·정적/보호 검사 통과다.
+첫 source940통과/2실패 원문은 보존했다. head 오류 계약은 보정했고 creator/finish 실패 원인은 미확정이다.
+이번 actual/보존35DB 접촉0·image350/payload9b8e9c8/nativepair365 미재배포·첫 배포판 미완료다.
+다음 전체 original owner/Owned graph 복구·trusted 운영 builder 입력 적용 → actual P1 GPU/적격 중앙 정산·멀티노드 →
+동일 actual P2 → P3/RC다. 같은 승인 재요청 없이 실제 효과 전 현재 대상/권한/영향을 대조한다.
+
+**이력 개발 v0.399 / actual 마지막 수용 image v0.350 / DB schema062:**
 
 [현재 상태](../../design/status.md)/[설계](../../design/runtime-gpu-deadline-kernel-v0399.md)/[검증](../../evidence/runtime-gpu-deadline-kernel-v0399-2026-10-07.json).
 

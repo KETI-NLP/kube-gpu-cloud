@@ -235,6 +235,25 @@ class RuntimeAllocationHeadReader:
         check(result["accounting_eligible"] is False and result["release_verified"] is False)
         return result
 
+    @staticmethod
+    def retained_matches(head, rows):
+        """Pure original prefix match; each caller preserves its error contract."""
+        if not rows:
+            return True
+        last = rows[-1]
+        return (
+            head.registration_sha256 == digest(last["registered"])
+            and head.session_id == last["snapshot"]["session_id"]
+            and head.sequence == last["snapshot"]["sequence"]
+            and head.snapshot_sha256 == digest(last["snapshot"])
+        )
+
+    def inspect_retained(self, target, rows):
+        """Same original signed snapshot/ACK linkage, never an allocation grant."""
+        head = self.inspect(target)
+        check(self.retained_matches(head, rows))
+        return head
+
     def inspect(self, target):
         try:
             started = aware(self.clock())

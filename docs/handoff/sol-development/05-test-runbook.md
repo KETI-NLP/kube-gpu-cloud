@@ -1,5 +1,29 @@
 # 05 — 개발·시험·빌드·증거 기록 실행 안내
 
+## v0.400 최초 GPU current 검증
+
+[현재 상태](../../design/status.md)/[설계](../../design/runtime-gpu-current-v0400.md)/[검증](../../evidence/runtime-gpu-current-v0400-2026-10-07.json).
+
+고정 source1,253·manifest SHA256 `a8a57fe0073f84f9132bafc547f2cf5f37db3619a6d7605917aad3b2973123ca`.
+원래 SAN UID1000/PID1 systemd에서 `/tmp/gp400accept.L8H6XxX2/accept.py`의
+freeze/static/protected/offline/source/docs와 `shard.py`를 사용했다.
+설치본은 `wheel_plan.py` → `wheel_accept.py wheel`/`wheel_shard.py`다.
+같은 고정 소스 JUnit fixture 전체 시간으로 계획만 균형 재배치하며 source/offline/wheel을 겹치지 않는다.
+26모듈/942사례·비중복 네 shard·파일 내부 순서/권한/timeout을 유지한다.
+기존 head 시험의 epoch/session_id/source_id 세 random UUID node ID만 exact 함수/필드로 정규화 대조한다.
+원래 JUnit/source/fixture는 바꾸지 않는다. TEST Go 의존성·빌드 cache/GOMAXPROCS=2만 사용한다.
+관련 source942 수집/실행/통과·550.195초, 새 wheel-only942 수집/실행/통과·548.196초다.
+실패/오류/skip0·추가35건 양쪽 통과·제품 module374 새 prefix·개발 제품 bridge 없음이다.
+각 원래 네 Popen 모두 terminal·소스 전후 동일이며 계획/JUnit/terminal/SHA를 검증 JSON과 대조한다.
+전체419파일10,548은 수집만·전체 회귀 묶음 실행/통과0이다. 단계/예비/반복 수를 합산하지 않는다.
+fresh offline7제품/31의존성/27entrypoint/612payload·새 /tmp PG API/CLI/worker 재시작6/dump restore,
+Ruff/format1,084/비증분 mypy536·보호63/11/45/native62/history 통과다.
+첫 `/tmp/gp400f.1Sz6x0zm` source942건940통과/2실패·572.201초와 예비 XML/fixture는 보존한다.
+head 오류 타입은 보정됐지만 creator/finish 실패 원인은 미확정이다. 단일 대조 통과로 덮지 않는다.
+`proof.py`/`audit.py`는 첫 수정 전 두 파일 snapshot·원래 manifest·이전 public/private hash도 검증한다.
+이번 actual/보존35DB 접촉0이다. 실제 GPU authority/반환/정산·whole owner 복구는 아직 수용되지 않았다.
+다음 전체 owner/Owned graph·trusted 운영 입력의 실패/race/restart·설치본 → actual P1/P2/P3/RC 전체 회귀다.
+
 ## v0.399 원래 GPU deadline 검증
 
 [설계](../../design/runtime-gpu-deadline-kernel-v0399.md)/[검증](../../evidence/runtime-gpu-deadline-kernel-v0399-2026-10-07.json).

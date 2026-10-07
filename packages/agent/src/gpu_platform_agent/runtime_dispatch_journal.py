@@ -133,6 +133,7 @@ class RuntimeDispatchAuthority:
         self.gpu_deadline_anchor_custody = None
         self.gpu_deadline_kernel_custody = None
         self.gpu_deadline_reader = self.gpu_deadline_reader_pin = None
+        self.gpu_installation_reader = self.gpu_installation_reader_pin = None
         self.sandbox_native_reader = None
         self.sandbox_installation_reader = None
         self.sandbox_preparation = sandbox_preparation
@@ -171,6 +172,8 @@ class RuntimeDispatchAuthority:
                     if held is not None:
                         held.close()
                         setattr(self, name, None)
+                if self.gpu_installation_reader_pin is not None:
+                    self.gpu_installation_reader_pin.close()
                 if self.sandbox_native_reader is not None:
                     self.sandbox_native_reader.close()
                 if self.sandbox_installation_reader is not None:
@@ -196,6 +199,7 @@ class RuntimeDispatchAuthority:
             check(self.sandbox_recovery_only is self.sandbox_mode_pin)
             check(custody_sha256 == self.journal.binding["custody_sha256"])
             check(self.gpu_deadline_reader is self.gpu_deadline_reader_pin)
+            check(self.gpu_installation_reader is self.gpu_installation_reader_pin)
 
     def bind_gpu_host_admission(self, admission):
         from gpu_platform_agent.runtime_gpu_host_admission import OriginalGPUHostAdmission
@@ -264,6 +268,13 @@ class RuntimeDispatchAuthority:
         with self.mutex:
             check(not self.closed and os.getpid() == self.owner_pid)
             check(self.gpu_deadline_reader is self.gpu_deadline_reader_pin)
+            installed_gpu = self.gpu_installation_reader
+            check(installed_gpu is self.gpu_installation_reader_pin)
+            if installed_gpu is not None:
+                from gpu_platform_agent.runtime_gpu_current import InstalledGPUCurrent
+
+                check(type(installed_gpu) is InstalledGPUCurrent)
+                installed_gpu.check_binding()
             check(self.sandbox_recovery_only is self.sandbox_mode_pin)
             check(type(target) in {guard.RuntimeTarget, SandboxExecutionTarget})
             check(target.sha256 == self.journal.binding["target_sha256"])
@@ -340,6 +351,7 @@ class _Lease:
         check(self.active and threading.get_ident() == self.thread)
         check(not self.authority.closed and os.getpid() == self.authority.owner_pid)
         check(self.authority.gpu_deadline_reader is self.authority.gpu_deadline_reader_pin)
+        check(self.authority.gpu_installation_reader is self.authority.gpu_installation_reader_pin)
         check(self.authority.sandbox_recovery_only is self.authority.sandbox_mode_pin)
         check(self._new_admission is self._new_admission_pin)
 
@@ -458,12 +470,7 @@ class _Lease:
         check(not rows or reader is not None)
         if reader is not None:
             head = reader.inspect(self.target)
-            if rows:
-                last = rows[-1]
-                check(head.registration_sha256 == digest(last["registered"]))
-                check(head.session_id == last["snapshot"]["session_id"])
-                check(head.sequence == last["snapshot"]["sequence"])
-                check(head.snapshot_sha256 == digest(last["snapshot"]))
+            check(reader.retained_matches(head, rows))
         # Permission/ownership/allocation/deadline/fence must be read AFTER
         # potentially slow native/central I/O, not carried as a stale result.
         current = self.current()

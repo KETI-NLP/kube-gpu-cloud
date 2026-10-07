@@ -1,6 +1,32 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
-## v0.399 우선 진행
+## v0.400 우선 진행
+
+[현재 상태](../../design/status.md)/[설계](../../design/runtime-gpu-current-v0400.md)/[검증](../../evidence/runtime-gpu-current-v0400-2026-10-07.json).
+
+기준 `d31eae54dff142a554241f1946e803638bd35736`/개발 v0.400/schema062.
+concrete GPU current의 첫 node/bootstrap binding·같은 original kernel/deadline·head/ACK·중앙 origin 연결은 로컬 구현됐다.
+allocation은 기존 issuer만 공급하며 slow driver I/O 뒤 같은 current를 다시 검사한다. 새 권위/회계기는 없다.
+관련26파일 source942/942·새 wheel-only942/942·추가35건 양쪽 통과·원래 Popen 모두 terminal이다.
+fresh offline/새 /tmp PG 재시작6/dump restore·정적/보호 검사 통과다. 전체10,548은 수집만이다.
+same runtime/lease metadata 복원과 Owned reader 검증은 **전체 owner/Owned 효과 graph 복구가 아니다**.
+
+1. **P1-O3 전체 original owner/Owned 복구:** creator 소실 뒤 fresh 실행과 정리를 분리하고 원래 signed
+   parent/root/app/native graph를 trusted cleanup actor가 검증·복구해야 한다. 새 creator 채택/이름 matching/
+   Unknown 재실행은 없다. 현재 권한 철회·PID/inode 재사용·다중 cleanup 경쟁·복구 중 재시작·설치본을 시험한다.
+2. **P1-O3 trusted 운영 설치 적용/actual:** 기존 builder가 concrete 설치의 original controller/shim,
+   final spec/native path/manager 입력을 제공하도록 연결하고 현재 환경·권한·영향을 재확인한다.
+   같은 기존 issuer/driver-FD·root→deadline→grant/Open/source를 실제로 수용한다. CPU/fixture fallback,
+   foreign FD whitelist·중복 allocator/회계기 없이 집행/철회/race/restart/전체 반환을 검증한다.
+3. **수용 부채:** 첫 source940통과/2실패 중 head 오류 타입은 보정했고 creator/finish 실패는 원인 미확정이다.
+   단일 및 새 묶음 통과로 원래 실패를 덮지 않는다. v396/v397 실패도 보존하고 재발 시 원래 단계 진단을 대조한다.
+4. **actual P1→P2→P3:** 적격 중앙 비영 정산/지원 멀티노드 → 동일 actual 공식 offline API/CLI/worker 여정 →
+   장애/복구/RPO/RTO/고정 RC·최종 전체 회귀다.
+
+이번 actual/보존35DB 접촉0·첫 배포판 미완료다. 이미 승인된 동일 host 조합은 재요청하지 않는다.
+Unknown/Credit/slot 강제 해제·선택 기능·합성 actual 승격 없이 첫 배포판 필수 순서를 따른다.
+
+## v0.399 이력
 
 [현재 상태](../../design/status.md)/[설계](../../design/runtime-gpu-deadline-kernel-v0399.md)/[검증](../../evidence/runtime-gpu-deadline-kernel-v0399-2026-10-07.json).
 

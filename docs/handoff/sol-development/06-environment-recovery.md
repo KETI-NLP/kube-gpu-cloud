@@ -1,5 +1,23 @@
 # 06 — 환경·보존·실제 시험·장애 복구 인계
 
+## v0.400 원래 GPU current의 복구 경계
+
+[현재 상태](../../design/status.md)/[설계](../../design/runtime-gpu-current-v0400.md)/[검증](../../evidence/runtime-gpu-current-v0400-2026-10-07.json).
+
+signed installation/permissions 쌍을 same root/key/journal/target에 보존하고 exact original runtime/lease/shim만 복원한다.
+origin/kind/peer/ref·source 정책·native pins 교체, CPU 혼용, legacy unmarked 승격은 거절한다.
+metadata 복원은 같은 original owner를 요구하며 recovery_only로 전체 owner 복구를 가장하지 못한다.
+Owned reader는 fresh host/shim/source/deadline/bundle 없이 원래 control/root·현재 중앙 권한을 검사한다.
+이는 아직 전체 creator 소실 뒤 parent/root/app/native 효과 graph 복구나 실제 GPU 반환/정산이 아니다.
+close는 자체 획득한 handles만 닫고 원래 claims/raw/Unresolved/Unknown·예약/Credit/slot을 보존한다.
+first source940/2·예비 실패·v396/v397 원문을 보존하며 재시작 실패 원인은 미확정이다.
+관련 source/wheel942건씩·새 /tmp PG offline 재시작6/dump restore·정적/보호 검사는 통과했다.
+이번 actual/host/mount/RBAC/NET/BPF/GPU/managed DB/Unknown 변경0·보존35DB 접촉0이다.
+SQL001..062/uv.lock63·원본11·동결45·native62·역사 원문을 보존했다.
+image350/payload9b8e9c8/nativepair365와 과거 FD census는 새 수용/배포가 아니다.
+동일 승인 host 조합은 반복 요청하지 않으며 actual 효과 전 최신 UID/boot/현재 권한/영향을 대조한다.
+다음 full original owner/Owned graph·trusted 운영 builder → actual P1 → same actual P2 → P3/RC다.
+
 ## v0.399 GPU deadline 원래 커널 이력 복구 경계
 
 [설계](../../design/runtime-gpu-deadline-kernel-v0399.md)/[검증](../../evidence/runtime-gpu-deadline-kernel-v0399-2026-10-07.json).

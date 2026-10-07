@@ -136,6 +136,27 @@ def sandbox_permission_binding(target, custody_sha256, remote, peer_sha256):
     }
 
 
+def gpu_permission_binding(target, custody_sha256, remote, peer_sha256, program):
+    """Credential-free GPU origin/peer/ref retained in the SAME bootstrap."""
+    from gpu_platform_evidence.node_observation import sha
+
+    from gpu_platform_agent.runtime_program import ServingProgram
+
+    check(type(target) is RuntimeTarget and type(remote) is RuntimePermissionRemote)
+    check(type(program) is ServingProgram)
+    check(type(remote.transport) is AuthorityRemote)
+    sha(peer_sha256)
+    permission_origin(remote.transport.server)
+    check(remote.transport.kind in {"allocation", "release"})
+    return dict(
+        profile=contract.PROFILE,
+        reference=reference(target, custody_sha256, program),
+        peer_sha256=peer_sha256,
+        origin=remote.transport.server,
+        transport_kind=remote.transport.kind,
+    )
+
+
 class RuntimePermissionRemote:
     """Reuse existing pinned fixed-origin HTTP mechanics, NOT source credential.
 
@@ -281,6 +302,22 @@ class CentralRuntimePermissions:
                 and type(authority.current_reader) is not CentralRuntimePermissions
             )
             self.original_reader = authority.current_reader
+            from gpu_platform_agent.runtime_gpu_current import InstalledGPUCurrent
+
+            self.gpu_binding = (
+                gpu_permission_binding(
+                    target,
+                    authority.journal.binding["custody_sha256"],
+                    remote,
+                    peer_sha256,
+                    program,
+                )
+                if type(self.original_reader) is InstalledGPUCurrent
+                else None
+            )
+            self.gpu_binding_pin = (
+                digest(self.gpu_binding) if self.gpu_binding is not None else None
+            )
             self.ref = reference(target, authority.journal.binding["custody_sha256"], self.program)
             self.cpu_binding = (
                 sandbox_permission_binding(target, self.ref["custody_sha256"], remote, peer_sha256)
@@ -289,8 +326,26 @@ class CentralRuntimePermissions:
             )
             authority.current_reader = self
 
+    def check_gpu_binding(self):
+        check(
+            self.gpu_binding_pin
+            == (digest(self.gpu_binding) if self.gpu_binding is not None else None)
+        )
+        if self.gpu_binding is not None:
+            check(
+                self.gpu_binding
+                == gpu_permission_binding(
+                    self.target,
+                    self.authority.journal.binding["custody_sha256"],
+                    self.remote,
+                    self.peer_sha256,
+                    self.program,
+                )
+            )
+
     def _inspect(self, operation):
         check(self.authority.current_reader is self)
+        self.check_gpu_binding()
         if type(self.target) is SandboxExecutionTarget:
             check(
                 self.cpu_binding
@@ -312,7 +367,9 @@ class CentralRuntimePermissions:
             if operation in contract.ADMISSION and (old is None or old["exit_code"] is None)
             else "Owned"
         )
-        return self.remote.inspect(self.ref, operation, phase)
+        result = self.remote.inspect(self.ref, operation, phase)
+        self.check_gpu_binding()
+        return result
 
     def authorize(self, peer_sha256, target_sha256, custody_sha256, operation):
         try:
@@ -330,6 +387,7 @@ class CentralRuntimePermissions:
                 snapshot = self._inspect(operation)
                 # Original native state is read AFTER potentially slow HTTP I/O.
                 current = self.original_reader(target, operation)
+                self.check_gpu_binding()
                 check(
                     type(current)
                     is (

@@ -417,7 +417,7 @@ def create_node(
     key_file,
     current_reader,
     head_reader,
-    os_reader,
+    os_reader=None,
     clock,
     cri=None,
     permission_remote=None,
@@ -435,6 +435,10 @@ def create_node(
     result = None
     try:
         check(type(bundle) is InitialBundle and callable(creation_lease))
+        from gpu_platform_agent.runtime_gpu_current import InstalledGPUCurrent
+
+        if type(current_reader) is InstalledGPUCurrent:
+            check(current_reader.creation_lease is creation_lease)
         with creation_lease(bundle.target):
             result = _create_node(
                 bundle,
@@ -472,7 +476,7 @@ def _create_node(
     key_file,
     current_reader,
     head_reader,
-    os_reader,
+    os_reader=None,
     clock,
     cri=None,
     permission_remote=None,
@@ -494,6 +498,33 @@ def _create_node(
     authority = None
     try:
         check(type(bundle) is InitialBundle and callable(current_reader) and callable(clock))
+        from gpu_platform_agent.runtime_gpu_current import InstalledGPUCurrent
+
+        installed_gpu = type(current_reader) is InstalledGPUCurrent
+        if installed_gpu:
+            check(bundle.plan.gpu_managed and original_shim is not None)
+            check(os_reader is None)
+            check(caller_scope is not None and cri is not None)
+            approved = current_reader.installation
+            approved.target_matches(bundle.target)
+            check(
+                (
+                    binary,
+                    binary_sha256,
+                    runtime_root,
+                    root_pin,
+                    bundle.directory,
+                    bundle.directory_pin,
+                )
+                == (
+                    approved.binary,
+                    approved.binary_sha256,
+                    approved.root,
+                    approved.root_pin,
+                    approved.bundle,
+                    approved.bundle_pin,
+                )
+            )
         # New pending allocation custody cannot omit current central admission.
         # Legacy snapshot callers keep their bytes/ports; supplying either new
         # input always requires the full typed pair, never a truthy callback.
@@ -522,6 +553,9 @@ def _create_node(
             from gpu_platform_contracts.serving_command import WATCHDOG_SHA256
 
             check(bundle.gpu_spec.program.watchdog_sha256 == WATCHDOG_SHA256)
+        if installed_gpu:
+            current_reader.original_view(original_shim)
+            os_reader = current_reader.os_reader(bundle.plan)
         check(
             type(head_reader) is RuntimeAllocationHeadReader
             and head_reader.target_sha256 == bundle.target.sha256
@@ -611,6 +645,8 @@ def _create_node(
             create=True,
         )
         native.authority = authority
+        if installed_gpu:
+            current_reader.bind(authority, native, bundle.plan)
         if permission_remote is not None:
             # Ongoing NewAdmission/Owned comes from the original history, not
             # the first-call phase. Wrap only the actual original reader.

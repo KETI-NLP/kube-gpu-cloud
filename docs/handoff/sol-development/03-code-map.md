@@ -1,5 +1,18 @@
 # 03 — 코드·시험 수정 위치 지도
 
+## v0.400 원래 GPU current의 최초 binding 지도
+
+[현재 상태](../../design/status.md)/[설계](../../design/runtime-gpu-current-v0400.md)/[검증](../../evidence/runtime-gpu-current-v0400-2026-10-07.json).
+
+`runtime_gpu_current`: 닫힌 GPUNativeInstallation → original runtime/lease/shim을 받는 InstalledGPUCurrent다.
+`runtime_provision.create_node`: 첫 효과 전 승인 native 경로·caller/CRI를 검사하고 같은 private manager를 bind한다.
+`runtime_bootstrap`: 같은 signed key/root에 gpu_native_installation/gpu_permissions 쌍을 보존하고 exact restore만 허용한다.
+`runtime_permission_reader`: 같은 중앙 origin/kind/ref/peer를 pin하며 삭제/변조와 I/O 뒤 변동을 거절한다.
+`runtime_allocation_head.retained_matches`: 원래 signed prefix와 head의 순수 대조만 공유하여 기존 오류 계약을 보존한다.
+`runtime_dispatch_journal`: 같은 original reader를 보존하고 기존 issuer/driver-FD 뒤 현재 권한을 refresh한다.
+`test_runtime_gpu_current`의35건·관련26파일 source/wheel942건씩 통과다. OS/GPU 양성은 TEST다.
+전체 owner/Owned graph 및 trusted 운영 builder 입력 적용 → actual P1/P2/P3/RC가 남았다.
+
 ## v0.399 원래 GPU deadline kernel 지도
 
 [설계](../../design/runtime-gpu-deadline-kernel-v0399.md)/[검증](../../evidence/runtime-gpu-deadline-kernel-v0399-2026-10-07.json).

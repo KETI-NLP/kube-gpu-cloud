@@ -1,4 +1,39 @@
-# v0.399 현재 구현 — 원래 GPU deadline 커널 producer
+# v0.400 현재 구현 — 최초 GPU current의 원래 설치·중앙 연결
+
+[설계](runtime-gpu-current-v0400.md)/[검증](../evidence/runtime-gpu-current-v0400-2026-10-07.json).
+
+2026-10-07 KST, 기준 `d31eae54dff142a554241f1946e803638bd35736`/개발 v0.400/DB schema062.
+첫 node/bootstrap 전 exact 원래 runtime/creator lease/controller/shim·승인 manager/view·binary/root/bundle을 pin한다.
+같은 signed bootstrap/key/journal에 닫힌 GPU installation과 credential-free 중앙 origin/peer/reference를 보존한다.
+origin/kind/binding 삭제·교체, original owner/reader/worker 변동은 느린 OS/HTTP/source/driver I/O 전후 거절한다.
+원래 signed GPU kernel/invocations/armed gate와 source head/ACK·signed prefix를 연결했다.
+concrete reader는 allocation을 항상 false로 반환하고 기존 issuer만 실제 grant/Open/driver-FD를 검사한다.
+그 느린 검사 뒤 중앙 permission과 같은 original reader를 다시 읽는다. CPU 권위 fallback/legacy 승격은 없다.
+Owned reader는 fresh host/shim/source/deadline/bundle 없이 원래 control/root·현재 중앙 소유 권한을 검사한다.
+metadata 복원은 같은 원래 runtime/lease만 사용한다. 전체 owner/Owned 실행 graph 복구는 아직 아니다.
+중앙 usage/release·원장·Credit·CAS·멱등성·불변 이력·원자 회계/감사와 Unknown을 유지한다.
+고정 source1,253·관련26파일 **942 수집/실행/통과**·550.195초다.
+새 wheel-only 동일26파일 **942 수집/실행/통과**·548.196초다. 실패/오류/skip0·추가35건 양쪽 통과다.
+각 원래 네 Popen 모두 terminal·소스 전후 동일·제품 module374 새 prefix·개발 제품 bridge 없음이다.
+같은 고정 소스 JUnit fixture 시간으로 계획만 균형 재배치했다. 파일 내부 순서/권한/timeout은 유지했다.
+기존 head 시험의 epoch/session/source random UUID parameter ID 3개만 닫힌 동일 함수/필드로 대조했다.
+원래 JUnit/fixture/source는 수정하지 않았다. 전체419파일 **10,548은 수집만**·전체 회귀 묶음 실행/통과0이다.
+fresh offline7제품/31의존성/27entrypoint/612payload·새 /tmp PG API/CLI/worker 재시작6/dump restore,
+Ruff/format1,084/비증분 mypy536·보호63/원본11/동결45/native62/history 통과다.
+첫 고정 source942건의940통과/2실패·572.201초는 별도 보존했고 최종 수에 합산하지 않는다.
+head 불일치 오류 타입 회귀는 보정했다. creator/source 재시작 supply-finish RPC 실패의 정확한 원인은 미확정이다.
+단일 대조와 새 묶음 통과는 그 원인 해결의 증거가 아니다. v396/v397 원래 실패도 계속 보존한다.
+OS/PID1/root/private manager/kernel/driver 양성은 명시적 TEST다. 합성은 실제 authority/반환/정산 수용이 아니다.
+
+이번 actual 요청/exec/host/mount/RBAC/NET/BPF/GPU/managed DB/Unknown 변경0·보존35DB 접촉0이다.
+과거 FD census/image350/payload9b8e9c8/nativepair365는 새 검증/배포가 아니다. 첫 배포판 미완료다.
+다음 P1-O3 **전체 original owner/Owned parent/root/app 복구** 및 **trusted 운영 builder의 concrete 입력 적용**이다.
+creator 소실·PID/inode 재사용·권한 철회·다중 cleanup 경쟁·복구 중 재시작·설치본을 검증한다.
+이어 actual GPU 집행/철회/race/restart/전체 반환·적격 중앙 비영 정산/지원 멀티노드 →
+동일 actual P2 공식 offline API/CLI/worker 여정 → P3 복구/RPO/RTO/고정 RC·최종 전체 회귀다.
+이미 승인된 동일 host 조합은 재요청하지 않고 실제 효과 직전 최신 대상/권한/영향을 대조한다.
+
+# v0.399 이력 — 원래 GPU deadline 커널 producer
 
 [설계](runtime-gpu-deadline-kernel-v0399.md)/[검증](../evidence/runtime-gpu-deadline-kernel-v0399-2026-10-07.json).
 

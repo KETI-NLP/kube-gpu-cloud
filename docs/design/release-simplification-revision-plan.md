@@ -1,5 +1,19 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
+## v0.400 concrete GPU current의 최초 연결과 남은 원래 graph 복구
+
+[설계](runtime-gpu-current-v0400.md)/[검증](../evidence/runtime-gpu-current-v0400-2026-10-07.json).
+
+원래 runtime/lease/manager·signed bootstrap/journal과 중앙 origin/head를 재사용하는 concrete GPU current를 연결했다.
+allocation/driver-FD는 기존 issuer만 담당한다. 별도 observer/권위/DB/키/회계기나 CPU authority fallback은 없다.
+느린 I/O 뒤 current와 origin을 재검사하며 Owned reader의 fresh admission 조건과 정리 검증을 분리했다.
+현재 권한·CAS·원래 이력/Unknown·중앙 회계 유지다. 같은 metadata 복원은 전체 owner/Owned 복구가 아니다.
+관련26파일 source942/942·새 wheel-only942/942·추가35건 양쪽 통과다. 전체10,548은 수집만이다.
+새 /tmp PG offline 재시작6/dump restore·정적/보호 통과·이번 actual/보존35DB 접촉0이다.
+first source940통과/2실패에서 head 오류 계약은 보정했고 creator/finish 실패 원인은 미확정으로 보존한다.
+다음 전체 original owner/Owned graph와 trusted 운영 builder 입력 적용 → actual P1 집행/전체 반환/적격 중앙 정산·멀티노드 →
+동일 actual P2 → P3/RC·최종 전체 회귀다. 같은 승인 반복·선택 기능·fixture 수용 승격으로 종료를 미루지 않는다.
+
 ## v0.399 필수 GPU deadline producer와 남은 운영 연결
 
 [설계](runtime-gpu-deadline-kernel-v0399.md)/[검증](../evidence/runtime-gpu-deadline-kernel-v0399-2026-10-07.json).
