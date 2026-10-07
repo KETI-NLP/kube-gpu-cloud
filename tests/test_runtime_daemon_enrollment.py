@@ -90,7 +90,7 @@ def enrollment_setup(
                 template = {
                     k: v for k, v in genesis[1]["allocation"].items() if k != "container_id"
                 }
-                runtime = policy = None
+                runtime = policy = service = None
                 if coordinated or gpu_host is not None:
                     from gpu_platform_agent.runtime_creator_lease import OriginalDaemonCreator
 
@@ -285,19 +285,67 @@ def enrollment_setup(
                         gpu_host["assembly_inputs"](member_inputs, graph.prepared.record())
                         del plan_inputs["build_member"]
                         plan_inputs["member_inputs"] = member_inputs
-                    plan = runtime.member_plan(
-                        genesis[0].binding,
-                        template,
-                        genesis[0].start_before,
-                        policy=policy,
-                        **plan_inputs,
+                    if gpu_host.get("member_service"):
+                        from gpu_platform_agent.runtime_sandbox_service import SandboxServiceLayout
+
+                        service_ports = Path(directory) / "service"
+                        service_ports.mkdir(mode=0o700)
+                        layout = SandboxServiceLayout(
+                            str(service_ports),
+                            DirectoryPin.capture(str(service_ports)),
+                            str(records),
+                            DirectoryPin.capture(str(records)),
+                            str(launch_records),
+                            DirectoryPin.capture(str(launch_records)),
+                            member_inputs["bundle_root"],
+                            member_inputs["bundle_root_pin"],
+                        )
+                        service_inputs = {
+                            k: v
+                            for k, v in member_inputs.items()
+                            if k
+                            not in {
+                                "native_port",
+                                "launch_port",
+                                "source_port",
+                                "launch_root",
+                                "launch_root_pin",
+                                "bundle_root",
+                                "bundle_root_pin",
+                            }
+                        }
+                        service = runtime.member_service(
+                            genesis[0].binding,
+                            template,
+                            genesis[0].start_before,
+                            creation_lease=lease,
+                            policy=policy,
+                            native_inputs=native_inputs,
+                            member_inputs=service_inputs,
+                            layout=layout,
+                        )
+                        gpu_host["original_service"] = service
+                        if not gpu_host.get("service_defer"):
+                            service.install()
+                        plan = service.plan
+                    else:
+                        plan = runtime.member_plan(
+                            genesis[0].binding,
+                            template,
+                            genesis[0].start_before,
+                            policy=policy,
+                            **plan_inputs,
+                        )
+                owner = (
+                    service.owner
+                    if service is not None
+                    else module.OriginalDaemonEnrollmentOwner(
+                        plan,
+                        enrollment_listener,
+                        enrollment_path,
+                        DirectoryPin.capture(directory),
+                        SocketPin.capture(enrollment_path),
                     )
-                owner = module.OriginalDaemonEnrollmentOwner(
-                    plan,
-                    enrollment_listener,
-                    enrollment_path,
-                    DirectoryPin.capture(directory),
-                    SocketPin.capture(enrollment_path),
                 )
                 try:
                     yield plan, owner, records, launch_records, calls, hooks, receipt
@@ -306,11 +354,17 @@ def enrollment_setup(
                     # including assertion failure. Never timeout/cancel effects.
                     supply_f.command(genesis, "finish")
                     supply_f.command(genesis, "supply-finish")  # original fixture connection only
-                    owner.close()
-                    plan.close()
+                    if service is not None:
+                        service.stop_worker()  # Drain even after a primary TEST assertion.
+                    if owner is not None:
+                        owner.close()
+                    if plan is not None:
+                        plan.close()
+                    if service is not None:
+                        service.close()
                     if gpu_host is not None and gpu_host.get("assembly_inputs") is not None:
-                        assembly = plan.builder.builder
-                        if assembly.member is not None:
+                        assembly = service.assembly if service is not None else plan.builder.builder
+                        if assembly is not None and assembly.member is not None:
                             assembly.member.close()  # Partial original metadata only, no native cancel.
                     if coordinator is not None:
                         coordinator.close()

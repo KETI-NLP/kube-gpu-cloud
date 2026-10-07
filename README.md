@@ -2,7 +2,15 @@
 
 **개발 인계:** [GPT-5.6-Sol High 상세 인계서](docs/handoff/sol-development/README.md)에서 전체 구조·현재 계약·구현 위치·남은 티켓·시험/환경 복구 안내를 읽는다. 기준 인계는 `bae0e6a` / v0.93 / schema053이고, 최신 구현은 status 상단과 `git log -1`을 따른다.
 
-현재 개발 v0.420/schema062: [실제 설치 조건 대조·원래 입력 신원 고정](docs/design/runtime-gpu-host-input-identity-v0420.md).
+현재 개발 v0.421/schema062: [동일 GPU member의 운영 서비스](docs/design/runtime-gpu-host-service-v0421.md).
+같은 runtime/lease/member/source를 네 원래 listener·enrollment CAS·준비 확인·worker drain/재시작에 연결했다.
+관련18파일 source/새 offline7제품31의존성 prefix 각각573/573·신규19 양쪽 통과·전체11,144는 수집만이다.
+627payload/module384·정적/보호/history 통과·실제 cluster/host/제품 API/managed DB 접촉·rollout/Unknown 변경0이다.
+[검증](docs/evidence/runtime-gpu-host-service-v0421-2026-10-08.json)/[최신 status](docs/design/status.md)를 따른다.
+다음 original source/admission/S1·signed custody의 공식 설치/startup 연결 → actual GPU/반환/기존 중앙 비영 정산·멀티노드 → same P2→P3/RC다.
+startup CLI 자동 GPU service·첫 배포판은 미완료이며 동일 승인 host 조합은 재요청하지 않는다.
+
+이력 개발 v0.420/schema062: [실제 설치 조건 대조·원래 입력 신원 고정](docs/design/runtime-gpu-host-input-identity-v0420.md).
 bool/int·equal pin/clock/opener 치환 결함을 재현하고 exact type/original identity/reference retention으로 보완했다.
 source/새 offline7제품31의존성 prefix 각각346/346·신규14 양쪽 통과·전체11,125는 수집만이다.
 현재 두 node/boot/helper/API350·같은 project LWS0·원래 trial/S1·host source/custody metadata를 RO 확인했다.

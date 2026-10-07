@@ -1,4 +1,35 @@
-# v0.420 현재 — 실제 설치 조건 대조·원래 입력 신원 고정
+# v0.421 현재 — 동일 GPU member의 운영 서비스 연결
+
+[설계](runtime-gpu-host-service-v0421.md)/[검증](../evidence/runtime-gpu-host-service-v0421-2026-10-08.json).
+
+기준 `0c62c64ce9df8560af13b8890bf8eb251d384ecf`/개발 v0.421/schema062.
+기존 concrete assembly를 원래 네 private listener 생성·enrollment CAS 게시·actual local accept-ready·
+worker drain/재시작으로 묶는 trusted `OriginalGPUHostService`를 구현했다.
+같은 runtime/lease/native inputs·중앙 준비/member/source를 재사용하며 첫 I/O 전에 서비스와 설치 시도를 고정한다.
+같은 lease의 다른 service/direct builder·동시 설치·부분 실패 뒤 rebind를 거절하고 원래 FD/기록/객체를 유지한다.
+metadata close는 borrowed runtime/host를 닫거나 signed Owned cleanup을 막지 않으며 GPU/Credit 반환 권위가 아니다.
+source/key/journal/회계기·schema·중앙 usage/release/원장/Credit 변경은 없다.
+
+고정 source1,291·관련18파일 source **573 수집/실행/통과**·417.749초와 새 offline7제품31의존성 prefix
+동일 **573 수집/실행/통과**·412.604초·신규19 양쪽 통과·사례 동일이다. 각 원래4 Popen terminal/JUnit·실패/오류/skip0이다.
+제품 module384는 새 prefix·TEST dependency-site/peer repo import는 남는다. 627payload/current source·lock export/hash가 같다.
+Ruff/format1,127/mypy551·보호63/11/45/native62/history·직전 private reference88항목 대조가 통과했다.
+전체440파일 **11,144는 수집만**이며 전체 회귀 실행/통과0·공식 offline API/CLI/worker 사용자 여정의 이번 재실행0이다.
+최초 예비9중8통과/teardown1실패·재시작1실패·예비17/19 통과·Ruff2/mypy3 지적을 보존하며 최종 수에 합산하지 않는다.
+Go TEST driver의 두 번째 Begin 기대를 같은 저장 receipt 재생으로 수정했으며 제품 gate를 낮추지 않았다.
+기존 v419 최초 pre-builder 거절의 원인은 여전히 미확정이다.
+
+이번 actual cluster/host/GPU·pilot 제품 API/managed DB 접촉·mutation0·보존35DB 접촉0이다.
+image350/node capsule416·원래 scope는 마지막 v420 실제 기록, Unknown/Credit은 마지막 v418 API 기록이다.
+이번 rollout/현재성 재검사/Unknown 해제로 표시하지 않는다. 실제 양성 GPU 권위는 TEST fixture로 대체하지 않는다.
+
+다음 **P1-O3 공식 actual 설치 연결**: node 초기 설치와 current user LWS 조건을 분리하고 원래 source/admission/S1·
+signed first/restore custody를 이 서비스와 canonical CNI/native OS에 공급한다. startup CLI의 자동 GPU service는 아직 미완료다.
+live7→legacy8 Known·새 key/journal·tenant/project/SQL 우회를 만들지 않는다.
+이어 actual daemon/whole-owner 소실·GPU 집행·전체 반환·기존 중앙 적격 비영 정산·지원 멀티노드 → same P2→P3/RC·최종 전체 회귀다.
+첫 배포판은 미완료이며 동일 승인 host 조합은 재요청하지 않는다. 완료된 파일 설치/예약 거절만 반복하지 않는다.
+
+# v0.420 이력 — 실제 설치 조건 대조·원래 입력 신원 고정
 
 [설계](runtime-gpu-host-input-identity-v0420.md)/[검증](../evidence/runtime-gpu-host-input-identity-v0420-2026-10-08.json).
 

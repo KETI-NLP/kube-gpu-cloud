@@ -1,6 +1,18 @@
 # GPT-5.6-Sol High 개발 인계서
 
-**현재 개발 v0.420 / actual image v0.350·마지막 node capsule v0.416 / DB schema062:**
+**현재 개발 v0.421 / 마지막 actual image v0.350·node capsule v0.416 / DB schema062:**
+
+[설계](../../design/runtime-gpu-host-service-v0421.md)/[검증](../../evidence/runtime-gpu-host-service-v0421-2026-10-08.json).
+
+같은 original runtime/lease·concrete assembly/member/source를 네 private listener·enrollment CAS·준비 확인·worker drain/재시작에 연결했다.
+다른 service/builder·동시 설치·부분 실패 뒤 rebind를 거절하고 원래 객체/FD/기록을 보존한다. 새 회계기/권위/journal은 없다.
+고정 source1,291·관련18파일 source/새 offline7제품31의존성 prefix 각각573/573·신규19 양쪽 통과·전체11,144는 수집만이다.
+627payload/module384·Ruff/format/mypy551·보호/history 통과다. TEST dependency/peer import·예비 실패는 별도로 보존한다.
+이번 실제 접촉/rollout/Unknown 변경0이다. 마지막 image350/capsule416·v418 Unknown을 fresh 수용으로 표시하지 않는다.
+다음 original source/admission/S1·signed custody의 공식 설치/startup 연결 → actual GPU/반환/기존 중앙 비영 정산·멀티노드 → same P2→P3/RC다.
+trusted service와 CLI 자동 기동·actual GPU를 구분하며 첫 팀 배포판은 미완료다. 같은 승인 host 조합은 재요청하지 않는다.
+
+**v0.420 이력 / actual image v0.350·마지막 node capsule v0.416 / DB schema062:**
 
 [설계](../../design/runtime-gpu-host-input-identity-v0420.md)/[검증](../../evidence/runtime-gpu-host-input-identity-v0420-2026-10-08.json).
 

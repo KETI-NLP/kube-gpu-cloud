@@ -1,6 +1,19 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
-## v0.420 등록/실행 조건 분리와 원래 입력 identity 보완
+## v0.421 동일 GPU member의 운영 수명 주기 연결
+
+[설계](runtime-gpu-host-service-v0421.md)/[검증](../evidence/runtime-gpu-host-service-v0421-2026-10-08.json).
+
+기존 concrete assembly를 네 원래 listener·enrollment CAS·actual local 준비 확인·worker drain/재시작에 묶었다.
+별도 실행기/회계기/lease/source grant를 만들지 않고 기존 runtime/creator/member/source를 재사용한다.
+첫 I/O 전에 서비스/시도를 고정하며 부분 실패는 원래 FD/이력을 보존하고 재설치·rebind하지 않는다.
+metadata close와 signed Owned cleanup의 조건을 분리하되 close/ACK를 물리 반환이나 Credit 해제로 삼지 않는다.
+source/새 offline7제품31의존성 prefix 각각573/573·신규19 양쪽 통과·전체11,144는 수집만이다.
+이번 actual 접촉/rollout/Unknown 변경0이며 같은 승인 조합을 다시 묻지 않았다.
+다음 original source/admission/S1·signed custody의 공식 설치/startup 연결 → actual GPU/반환/중앙 비영 정산·멀티노드 → same P2→P3/RC다.
+startup CLI 자동 GPU service·첫 배포판은 여전히 미완료다. fixture Known이나 새 tenant/project로 이 조건을 대체하지 않는다.
+
+## v0.420 이력 — 등록/실행 조건 분리와 원래 입력 identity 보완
 
 [설계](runtime-gpu-host-input-identity-v0420.md)/[검증](../evidence/runtime-gpu-host-input-identity-v0420-2026-10-08.json).
 

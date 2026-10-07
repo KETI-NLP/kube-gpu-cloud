@@ -1,6 +1,24 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
-## v0.420 우선 진행
+## v0.421 우선 진행
+
+[설계](../../design/runtime-gpu-host-service-v0421.md)/[검증](../../evidence/runtime-gpu-host-service-v0421-2026-10-08.json).
+
+같은 original runtime/lease·concrete assembly/member/source를 네 private listener·enrollment CAS·준비 확인·worker drain/재시작에 연결했다.
+첫 I/O 전 service/attempt를 고정하며 다른 builder·동시 설치·부분 실패 뒤 rebind를 거절하고 원래 객체/이력을 보존한다.
+관련18파일 source/새7제품31의존성 prefix 각각573/573·신규19 양쪽 통과·전체11,144는 수집만이다.
+627payload/module384·정적/보호/history 통과다. 예비 실패와 v419 원인 미확정은 지우지 않는다.
+이번 실제 접촉/rollout/Unknown 변경0이다. trusted service API를 startup CLI나 actual GPU 수용 완료로 올리지 않는다.
+
+1. **P1-O3 공식 actual 설치 연결:** node 초기 metadata와 current user LWS 조건을 분리하고 원래 source/admission/S1·
+   signed first/restore custody를 이 서비스의 운영 시작 경로와 canonical CNI/native OS에 공급한다.
+   CLI 자동 GPU service 공급은 미완료다. live7/legacy8 Known 교체·새 key/journal·tenant/project/SQL 우회는 하지 않는다.
+2. **actual P1 GPU:** daemon/whole-owner 소실·독립 집행·전체 반환·기존 중앙 적격 비영 정산·지원 멀티노드 결과/진척/ETA/중지/drain.
+3. **same actual P2→P3:** 공식 offline API/CLI/worker 사용자 여정·분리 DB → 배포/장애/복구/RPO/RTO·고정 RC·최종 전체 회귀.
+
+첫 배포판은 미완료다. 마지막 image350/capsule416과 이번 개발421을 구분하며 같은 host 승인은 재질문하지 않는다.
+
+## v0.420 이력
 
 [설계](../../design/runtime-gpu-host-input-identity-v0420.md)/[검증](../../evidence/runtime-gpu-host-input-identity-v0420-2026-10-08.json).
 

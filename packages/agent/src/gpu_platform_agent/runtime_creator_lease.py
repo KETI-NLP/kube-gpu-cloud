@@ -336,6 +336,7 @@ class OriginalGPUPlanCreationLease(_OriginalCreationLease):
 
     def __init__(self, owner, target, *, _seal=None):
         self.gpu_host_member_builder = self.gpu_host_member_builder_pin = None
+        self.gpu_host_member_service = self.gpu_host_member_service_pin = None
         self._bound = self._bound_pin = None
         self._execution = self._execution_pin = None
         self._start_rpc = None
@@ -345,6 +346,13 @@ class OriginalGPUPlanCreationLease(_OriginalCreationLease):
 
     def _current(self):
         super()._current()
+        check(self.gpu_host_member_service is self.gpu_host_member_service_pin)
+        if self.gpu_host_member_service is not None:
+            from gpu_platform_agent.runtime_gpu_host_service import OriginalGPUHostService
+
+            check(type(self.gpu_host_member_service) is OriginalGPUHostService)
+            check(self.gpu_host_member_service.lease is self)
+            self.gpu_host_member_service._local()
         check(self.gpu_host_member_builder is self.gpu_host_member_builder_pin)
         if self.gpu_host_member_builder is not None:
             from gpu_platform_agent.runtime_gpu_host_member import OriginalGPUHostMemberBuilder
@@ -389,8 +397,24 @@ class OriginalGPUPlanCreationLease(_OriginalCreationLease):
             self._current()
             check(type(builder) is OriginalGPUHostMemberBuilder and builder.lease is self)
             check(self.gpu_host_member_builder is self.gpu_host_member_builder_pin is None)
+            if self.gpu_host_member_service is not None:
+                check(self.gpu_host_member_service._install_thread == threading.get_ident())
             builder._local()
             self.gpu_host_member_builder = self.gpu_host_member_builder_pin = builder
+            self._current()
+
+    def bind_host_member_service(self, service):
+        """Retain one original service before listeners; not a native grant."""
+        from gpu_platform_agent.runtime_gpu_host_service import OriginalGPUHostService
+
+        check(os.getpid() == self.owner.pid)
+        with self.owner.metadata:
+            self._current()
+            check(type(service) is OriginalGPUHostService and service.lease is self)
+            check(self.gpu_host_member_service is self.gpu_host_member_service_pin is None)
+            check(self.gpu_host_member_builder is None)
+            service._local()
+            self.gpu_host_member_service = self.gpu_host_member_service_pin = service
             self._current()
 
     def retain_start_rpc(self, client):

@@ -273,6 +273,10 @@ class OriginalGPUHostRuntime:
                 binding, allocation_plan, start_before, self.owner.creator, self.owner.daemon_handle
             )
             check((build_member is None) != (member_inputs is None))
+            service = creation_lease.gpu_host_member_service
+            if service is not None:
+                check(build_member is None and member_inputs is not None)
+                service.check_plan_inputs(member_inputs)
             if member_inputs is not None:
                 from gpu_platform_agent.runtime_gpu_host_assembly import (
                     OriginalGPUHostMemberAssembly,
@@ -295,6 +299,14 @@ class OriginalGPUHostRuntime:
                 daemon_handle=self.owner.daemon_handle,
                 source_root=source_root,
             )
+
+    def member_service(self, binding, allocation_plan, start_before, **inputs):
+        """Same installed host/lease, official listener/enrollment lifecycle."""
+        from gpu_platform_agent.runtime_gpu_host_service import OriginalGPUHostService
+
+        with self._guard():
+            self.current()
+            return OriginalGPUHostService(self, binding, allocation_plan, start_before, **inputs)
 
     def _install_boundary(self, node, creation_lease, policy, *, kernel=None):
         """Caller holds original creator/runtime locks; no member grant yet."""
