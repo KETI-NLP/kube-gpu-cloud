@@ -1,6 +1,22 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
-## v0.436 우선 진행
+## v0.437 우선 진행
+
+[설계](../../design/runtime-allocation-first-pilot-v0437.md)/[검증](../../evidence/runtime-allocation-first-pilot-v0437-2026-10-08.json).
+actual 공식 material 등록/FIRST는 완료했다. source1/등록1/멱등1/감사1·session0·retained/ACK0이다.
+관련119 통과·전체11,784 수집만·이번 새 prefix 시험0이다. native/GPU/custody/정산은 미수용이다.
+known UID 임시 Pod/정책 정리·내구 key/token/원문/CA·원래 네 S1/pin 보존·Unknown/hold1씩 유지다.
+
+1. **P1-O3 actual signed custody와 사용자 실행:** 이미 공급한 source/key/pin/원문을 그대로 사용해
+   signed first/restore custody를 원래 native/RPC/중앙에 대조하고 적격 사용자 LWS를 연결한다.
+   최초 실행·응답 유실·worker 재시작·drain을 검증한다. 중앙 source 등록 ACK/빈 outbox는 native 권위가 아니다.
+   과거 Unknown/Gap은 원래 신원/권위 이력으로 독립 조사/집행한다. SQL/timeout/새 tenant/project 우회는 없다.
+2. **actual P1 GPU:** whole-owner·독립 fence·전체 반환·기존 중앙 적격 비영 정산·지원 멀티노드·진척/ETA·중지/drain.
+3. **same P2→P3:** offline 분리 DB/API/CLI/worker 여정→배포·장애·복구/RPO/RTO·RC·최종 전체 회귀.
+
+첫 배포판 미완료·완료한 source 생성/등록/FIRST를 반복하지 않는다. 동일 승인 재질문·NET_ADMIN/NET_RAW 확대는 없다.
+
+## v0.436 이력
 
 [설계](../../design/runtime-allocation-material-v0436.md)/[검증](../../evidence/runtime-allocation-material-v0436-2026-10-08.json).
 내구 키/token/등록 원문 공급·기존 CAS/멱등 중앙 등록·FIRST 연결의 로컬 구현/시험을 완료했다.

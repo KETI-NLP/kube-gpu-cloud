@@ -2,7 +2,14 @@
 
 **개발 인계:** [GPT-5.6-Sol High 상세 인계서](docs/handoff/sol-development/README.md)에서 전체 구조·현재 계약·구현 위치·남은 티켓·시험/환경 복구 안내를 읽는다. 기준 인계는 `bae0e6a` / v0.93 / schema053이고, 최신 구현은 status 상단과 `git log -1`을 따른다.
 
-현재 개발 v0.436/actual AMD node capsule436·제품 image435/schema062: [내구 source 자격 공급](docs/design/runtime-allocation-material-v0436.md).
+현재 검증 v0.437/actual AMD node capsule436·제품 image435/schema062: [실제 source 등록·FIRST 연결](docs/design/runtime-allocation-first-pilot-v0437.md).
+기존 공식 CLI·중앙 CAS/멱등·감사로 source1/등록1/멱등1/감사1을 수용했다. 재열기·중복 초기화 거절·미등록 자격401이다.
+관련119 수집/실행/통과·전체11,784 수집만·이번 새 prefix 시험0이다. 빈 outbox와 metadata는 native 권위가 아니다.
+임시 Pod/정책은 known UID로 정리했고 내구 key/token/원문·원래 S1/pin을 보존했다. Unknown/hold1씩은 그대로다.
+다음 signed first/restore custody→적격 사용자 LWS→actual GPU/fence/전체 반환/중앙 정산·멀티노드→same P2/P3/RC다.
+[최신 status](docs/design/status.md)/[검증](docs/evidence/runtime-allocation-first-pilot-v0437-2026-10-08.json)을 따른다. 첫 배포판은 미완료다.
+
+이력 개발 v0.436/actual AMD node capsule436·제품 image435/schema062: [내구 source 자격 공급](docs/design/runtime-allocation-material-v0436.md).
 기존 중앙 CAS/멱등·감사를 재사용해 키/token/고정 등록 요청과 FIRST를 연결했다. metadata는 GPU 권위가 아니다.
 source/새 offline prefix 각각207 통과·신규79·전체11,784 수집만이다.
 같은 승인 host 조합으로 새637payload 설치·모듈SHA/격리 CLI 조회·known UID 정리·기존 이력 보존을 확인했다.

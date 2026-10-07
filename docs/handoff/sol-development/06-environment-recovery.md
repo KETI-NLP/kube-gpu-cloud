@@ -1,6 +1,22 @@
 # 06 — 환경·보존·실제 시험·장애 복구 인계
 
-## v0.436 현재 — 승인 범위의 모듈 설치와 내구 키 복구 경계
+## v0.437 현재 — 실제 내구 source 보존과 signed custody 대기
+
+[설계](../../design/runtime-allocation-first-pilot-v0437.md)/[검증](../../evidence/runtime-allocation-first-pilot-v0437-2026-10-08.json).
+actual 제품435/schema062·AMD node capsule436·같은 cluster/두 node UID/boot/Ready/주체/현재 권한이다.
+같은 승인 hostPID/Unconfined/세 capability/RO root/RW exact parent로 임시 Pod1·Pod UID의 좁은 API 정책1을 사용했다.
+기존 공식 OIDC JWKS 회전/issuer Pod 갱신·TLS key/cert/spec 보존이다. API/worker/DB/RBAC·새 S1/daemon/GPU 변경0다.
+source `01fa5edd-813f-44d4-945d-8d93169cf07b`, epoch `53115b2d-f553-46d1-8162-eeb88b7d2947`,
+session metadata `991eddcd-72a5-4aed-9267-8aa7f9eb382f`다. source/등록/멱등/감사1·중앙 session0·retained/ACK0이다.
+material/source root는 source/epoch 고정 leaf, inode2230485/1875768·owner0/0700다. pinned manifest/원문 hash는 검증 자료를 따른다.
+내구 key/token/source.json/SQLite·공개 CA·원래 네 S1/log/prefix·capsule433/436·mount4635/pin/부분 root를 보존했다.
+임시 Pod/정책 known UID 부재와 operator/config emptyDir 복사본 부재를 확인했다. secure erasure는 보장하지 않는다.
+gp_api TLS RO 등록 후/정리 후 집계 동일·Unknown/hold1씩·eligible0·usage/ledger0·보존35DB 접촉/수작업 SQL writes0이다.
+빈 outbox/중앙 등록 metadata를 native allocation·signed custody·과거 Unknown/fence 권위로 채택하지 않는다.
+이미 생성된 source/키를 다시 준비하지 말고 다음 signed first/restore custody·적격 LWS→actual P1→same P2/P3/RC를 검증한다.
+동일 승인 재질문·NET_ADMIN/NET_RAW 확대·Unknown SQL/timeout 해제·새 tenant/project 우회는 없다.
+
+## v0.436 이력 — 승인 범위의 모듈 설치와 내구 키 복구 경계
 
 [설계](../../design/runtime-allocation-material-v0436.md)/[검증](../../evidence/runtime-allocation-material-v0436-2026-10-08.json).
 actual 제품435/schema062·AMD node capsule436다. 같은 cluster/두 node UID·boot·Ready/주체/권한/API·원래 pin을 대조했다.

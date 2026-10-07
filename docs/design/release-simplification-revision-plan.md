@@ -1,6 +1,16 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
-## v0.436 현재 — 내구 공급과 원래 중앙 등록 재사용
+## v0.437 현재 — 실제 공급 수용·원래 권위와 분리
+
+[설계](runtime-allocation-first-pilot-v0437.md)/[검증](../evidence/runtime-allocation-first-pilot-v0437-2026-10-08.json).
+새 공급기/회계기를 만들지 않고 기존 공식 CLI·중앙 CAS/멱등·감사로 actual source 등록/FIRST를 수용했다.
+source1/등록1/멱등1/감사1·session0·retained/ACK0이며 metadata binding은 native 권위가 아니다.
+관련119 통과·전체11,784 수집만·이번 fresh prefix 시험0·실제 동일 POST replay와 로컬 응답 유실 시험을 구분한다.
+same 승인 임시 Pod/좁은 정책·공식 OIDC 갱신·known UID 정리, key/token/원문·S1/pin 보존을 확인했다.
+Unknown/hold1씩은 그대로다. 다음 signed first/restore custody·적격 LWS→actual P1→same P2/P3/RC다.
+완료한 source/키/FIRST 생성·동일 승인 질문을 반복하지 않는다. 권위 guard·현재 권한·회계는 완화하지 않는다.
+
+## v0.436 이력 — 내구 공급과 원래 중앙 등록 재사용
 
 [설계](runtime-allocation-material-v0436.md)/[검증](../evidence/runtime-allocation-material-v0436-2026-10-08.json).
 FIRST 키/token/고정 요청 공급을 기존 중앙 admin/CAS/멱등·감사와 연결했다. 별도 회계기/ACK journal/SQL 우회는 없다.

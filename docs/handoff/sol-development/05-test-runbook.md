@@ -1,6 +1,20 @@
 # 05 — 개발·시험·빌드·증거 기록 실행 안내
 
-## v0.436 현재 — 내구 공급/중앙 재전송과 실제 모듈 설치
+## v0.437 현재 — 실제 공식 공급·재열기와 로컬 회귀
+
+[설계](../../design/runtime-allocation-first-pilot-v0437.md)/[검증](../../evidence/runtime-allocation-first-pilot-v0437-2026-10-08.json).
+private `/tmp/gp437.UlbcoPwR`의 current/preflight/rotation/pilot/material_resume/probe_corrected/postcleanup/central receipt다.
+`test_rotate_release_pilot_oidc`·`test_runtime_allocation_material`·`test_runtime_allocation_source_install`·`test_authority_source_transport`
+4파일119 수집/실행/통과·JUnit108.213초·fail/error/skip0·원래 시험 process terminal이다. DB는 새 `/tmp` PostgreSQL만 사용했다.
+고정1,321파일·전체460파일11,784는 수집만·전체 실행/통과0·이번 fresh offline prefix 시험0다.
+직전 v436의207씩/TEST bridge 결과와 합산하지 않는다. Ruff/format1,157/mypy561·OpenAPI/링크·보호/history 대조다.
+actual 현재 UID/boot/Ready/권한→만료 OIDC 공식 갱신→좁은 API egress→정식 material 등록/동일 POST 재전송→FIRST
+→fresh process existing-only 재열기→중복 prepare/FIRST 거절·401→known UID 정리→독립 RO 내구 원문/중앙 집계다.
+실제 wire 응답 유실 주입·signed allocation/custody·GPU/반환/정산은 수행하지 않았다.
+예비 adapter auth_mode/CLI exit 예상값 오류·installer inventory 실패를 보존했고 제품 guard는 변경하지 않았다.
+재현 시 기존 key/token/material/source를 삭제·재prepare/FIRST하지 않는다. 다음 signed custody/LWS→actual P1→same P2/P3/RC다.
+
+## v0.436 이력 — 내구 공급/중앙 재전송과 실제 모듈 설치
 
 [설계](../../design/runtime-allocation-material-v0436.md)/[검증](../../evidence/runtime-allocation-material-v0436-2026-10-08.json).
 `/tmp/gp436.hyvk5FA8/verify.py` freeze/build/source/installed/static·dependencies/protect/capsule/pilot/postcleanup/central receipt다.

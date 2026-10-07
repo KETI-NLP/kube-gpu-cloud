@@ -1,6 +1,16 @@
 # 03 — 코드·시험 수정 위치 지도
 
-## v0.436 현재 — FIRST 키/token과 원래 중앙 등록 연결
+## v0.437 현재 — 기존 구현의 실제 source 등록·FIRST 수용
+
+[설계](../../design/runtime-allocation-first-pilot-v0437.md)/[검증](../../evidence/runtime-allocation-first-pilot-v0437-2026-10-08.json).
+`runtime_allocation_material --prepare/--register`·`runtime_allocation_source_install --initialize`를 actual capsule436에서 사용했다.
+제품/시험/SQL/uv.lock·native 코드 변경0이다. `rotate_release_pilot_oidc`의 기존 공식 갱신 경로도 그대로 사용했다.
+관련4파일119 통과·전체11,784 수집만·actual 동일 POST replay/재열기/중복 FIRST 거절/미등록401이다.
+중앙 source1/등록1/멱등1/감사1·session0·retained/ACK0이며 metadata/ACK는 native 권위가 아니다.
+다음 이미 생성한 source와 기존 `runtime_bootstrap`/custody/원래 native/RPC·사용자 LWS를 연결한다.
+다시 material/FIRST를 생성하거나 별도 회계기를 만들지 않는다. actual P1→same P2/P3/RC는 남아 있다.
+
+## v0.436 이력 — FIRST 키/token과 원래 중앙 등록 연결
 
 [설계](../../design/runtime-allocation-material-v0436.md)/[검증](../../evidence/runtime-allocation-material-v0436-2026-10-08.json).
 `runtime_allocation_material`: closed prepare/show/register CLI·fresh leaf/O_EXCL/fsync·manifest/파일/pin 검증·원문 고정 재전송이다.

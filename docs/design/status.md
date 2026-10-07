@@ -1,4 +1,23 @@
-# v0.436 현재 — 내구 source 자격 공급과 실제 모듈 설치
+# v0.437 현재 — 실제 source 등록·FIRST 연결
+
+[설계](runtime-allocation-first-pilot-v0437.md)/[검증](../evidence/runtime-allocation-first-pilot-v0437-2026-10-08.json).
+기준 `363ecdbfb3d02444c48aa929c81433cfa3a135b1`/실제 제품435·AMD node capsule436/schema062.
+기존 공식 CLI로 내구 key/token/고정 요청을 공급하고 중앙 CAS/멱등·감사 등록과 FIRST를 실제 연결했다.
+현재 node/device/build binding은 행정 metadata다. native allocation·custody·GPU/과거 Unknown 권위가 아니다.
+별도 process 동일 POST replay·existing-only source 재열기·중복 FIRST/prepare 거절·미등록 자격401을 확인했다.
+source1/등록1/멱등1/감사1·session0·retained/ACK0·실행/반환/회계 flag false다.
+관련4파일 **119 수집/실행/통과**·JUnit108.213초·실패/오류/skip0·새 /tmp PG다.
+고정1,321·Ruff/format1,157/mypy561·OpenAPI/문서 링크·보호63/11/45/native62/history/private140 대조다.
+전체460파일 **11,784는 수집만**·전체 실행/통과0·이번 fresh prefix 시험0·직전207씩은 이력이다.
+같은 승인 host 조합 Pod1/좁은 API 정책1·공식 만료 OIDC 자격 갱신·known UID 정리/부재 확인이다.
+key/token/원문/CA·네 S1/log/prefix·capsule433/436·pin/부분 root를 보존했다. 운영자 stage 복사본은 없어졌다.
+gp_api TLS RO 등록 후/정리 후 집계 동일·Unknown 예약/hold1씩·eligible0·usage/ledger0·보존35DB 접촉0이다.
+새 S1/daemon/GPU·API/worker/DB/RBAC rollout·수작업 SQL writes0·실제 wire 응답 유실 주입0이다.
+다음 **P1-O3 actual signed first/restore custody→적격 사용자 LWS**다. source/키/FIRST를 다시 만들지 않는다.
+이어 actual GPU/fence/전체 반환/기존 중앙 적격 비영 정산·멀티노드 → same P2→P3/RC·최종 전체 회귀다.
+첫 배포판 미완료·동일 승인 재질문/NET_ADMIN·NET_RAW 확대/Unknown·새 tenant 우회 없음이다.
+
+# v0.436 이력 — 내구 source 자격 공급과 실제 모듈 설치
 
 [설계](runtime-allocation-material-v0436.md)/[검증](../evidence/runtime-allocation-material-v0436-2026-10-08.json).
 기준 `0f42cd25a400783939927c4762f173942c74ccd6`/개발 및 AMD node capsule436·actual 제품 image435/schema062.

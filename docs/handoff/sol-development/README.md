@@ -1,6 +1,17 @@
 # GPT-5.6-Sol High 개발 인계서
 
-**현재 개발 v0.436 / actual 제품 image v0.435·actual AMD node capsule v0.436 / DB schema062:**
+**현재 검증 v0.437 / actual 제품 image v0.435·actual AMD node capsule v0.436 / DB schema062:**
+
+[설계](../../design/runtime-allocation-first-pilot-v0437.md)/[검증](../../evidence/runtime-allocation-first-pilot-v0437-2026-10-08.json).
+기존 공식 CLI·원래 중앙 CAS/멱등·감사로 actual material 등록/FIRST를 연결했다.
+source1/등록1/멱등1/감사1·session0·retained/ACK0·실행/반환/회계 flag false다. binding은 행정 metadata다.
+관련119 수집/실행/통과·고정1,321·전체11,784 수집만·이번 fresh prefix 시험0·직전207씩은 이력이다.
+same 승인 임시 Pod/좁은 API 정책·공식 만료 OIDC 자격 갱신·known UID 정리/부재·key/token/원문/CA·네 S1/pin 보존이다.
+gp_api TLS RO 등록 후/정리 후 집계 동일·Unknown/hold1씩·eligible0·usage/ledger0·보존35DB 접촉0이다.
+다음 이미 공급한 source의 signed first/restore custody→적격 LWS→actual GPU/fence/전체 반환/중앙 정산·멀티노드→same P2/P3/RC다.
+첫 배포판·공식 all-child 여정/최종 전체 회귀는 미완료다. 완료한 source/키/FIRST 생성·동일 승인 질문은 반복하지 않는다.
+
+**v0.436 이력 / actual 제품 image v0.435·actual AMD node capsule v0.436 / DB schema062:**
 
 [설계](../../design/runtime-allocation-material-v0436.md)/[검증](../../evidence/runtime-allocation-material-v0436-2026-10-08.json).
 FIRST 내구 키/token/고정 요청을 기존 중앙 admin/project/CAS/멱등·감사 등록과 연결했다. metadata는 GPU 권위가 아니다.
