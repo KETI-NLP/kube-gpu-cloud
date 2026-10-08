@@ -1,6 +1,17 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
-## v0.466 현재 — original CPU 참조 연결·정리 복구에 죽은 생성 lease 재요구 제거
+## v0.467 현재 — 원래 두 정리기를 조합·각 효과 양쪽 Owned 권한 검토
+
+[설계](runtime-host-owned-v0467.md)/[검증](../evidence/runtime-host-owned-v0467-2026-10-09.json).
+기존 S1/원래 signed refs·closed GPU graph/CPU recovery와 각 journal/lease/handler만 조합한다.
+별개 유효 실행 혼합은 거절·부분 flocks 해제·GPU 앱 prerequisites 뒤 CPU·각 효과 전후 양쪽 Owned 재검토다.
+새 source/admission/creator/provider/accountant/journal/SQL 없이 부분 실패/ACK 유실·Unknown·경쟁/재시작을 보존한다.
+관련119 수집/실행/통과(신규23 포함·단일 실행·fail/error/skip0)·확장15pass/8deselect 별도·전체13,257 수집만·actual 설치/GPU/CRI 수용 아님이다.
+새 /tmp PG 종료/임시 DB 제거·parent empty·원래 SQL/lock/문서/동결/native/history/직전 private50 보존이다.
+다음 원래 복구 운영 진입점/CRI 오류·actual Pod/member/상속 launcher/caps/NNP/effective runtime/CNI→actual GPU/비영 정산·멀티노드→same P2/P3/RC다.
+기존 pilot 보존·독립 설치457 유지·새 metadata 반복/전역 partial primary 설치·조건 우회/선택 기능/목표 축소 없음이다.
+
+## v0.466 이력 — original CPU 참조 연결·정리 복구에 죽은 생성 lease 재요구 제거
 
 [설계](runtime-sandbox-host-recovery-v0466.md)/[검증](../evidence/runtime-sandbox-host-recovery-v0466-2026-10-09.json).
 메모리의 CPU first receipt를 원래 최초 factory가 deadline/native 전에 기존 S1에 내구 기록한다.

@@ -1,4 +1,26 @@
-# v0.466 현재 — 원래 CPU 참조 내구 기록·죽은 생성 lease 없이 Owned 복구
+# v0.467 현재 — 같은 원래 CPU/GPU 공동 Owned 복구·GPU 앱 뒤 CPU 정리
+
+[설계](runtime-host-owned-v0467.md)/[검증](../evidence/runtime-host-owned-v0467-2026-10-09.json).
+기존 pilot 보존·독립 설치457·schema062·actual image/node455 미재배포다.
+같은 S1/plan/snapshot/현재 actor·원래 signed CPU 참조와 closed GPU graph·원래 binding/group/generation/rank/boot/Pod/start-before를 조합했다.
+각 원래 flocks 모두 취득하거나 session0·부분 복구 해제·borrower→GPU root→CPU 기존 reentrant lease 순서다.
+기존 GPU cleanup/CPU signed stop/native handler만 재사용·각 효과 전후 양쪽 현재 Owned 권한·GPU Known prerequisites 뒤 CPU 정리다.
+별개 유효 서명 실행/CID 혼합 거절·부분 성공/ACK 유실 Known replay·Unknown stop/Create 유지·context close native효과0이다.
+새 source/admission/creator/provider/store/key/journal/SQL/회계·parent-stop/root-detach/physical/정산 권위 없음이다.
+관련5파일 **119 수집/실행/통과**·신규23 포함·단일 최종 실행·fail/error/skip0·881.09초다.
+신규 확장15pass/8deselect·직전 초기9pass는 별도며 합산하지 않는다.
+전체491파일 **13,257 수집만/실행0**·installed product 수용0·Ruff/format4/mypy3/고정 CRI descriptor 통과다.
+새 /tmp PG/API/UoW·S1/signature/flocks/무해 ELF 실시험·Root/OS/BPF/native/현재 권한 양성은 TEST다. PG 종료/임시 DB 제거·전용 parent empty 확인이다.
+SQL/lock63·원본11/frozen45/native64/history/직전 private50 보존·보존35DB/actual 제품DB·클러스터 접촉0이다.
+초기 TEST permission profile/OS adapter 누락·foreign 오류 unwind는 보정·진단 원문 보존·최종 수 미가산이다.
+초기 기본 로컬 systemctl TEST stop 경로는 별도 계측하지 않았으므로 host command0으로 주장하지 않는다.
+**다음 P1-O3:** 공동 Owned session의 승인된 원래 복구 진입점/CRI 오류 경계·사전 Pod/member actual wire·상속 launcher/caps/NNP를 연결·시험한다.
+이번 library 복구는 실제 kubelet/whole-CRI 재시작 수용이 아니다. 두 architecture artifact/effective scoped handler/CNI·NP는 잔여다.
+부분15-method primary 설치/전역 RKE2 전환 없음·NET_ADMIN/NET_RAW 추가 미답변/적용0·동일 기존 승인 재질문 없음이다.
+같은 새 설치 actual GPU/source/raw/head-ACK/current→같은 LWS 비영 기존 중앙 정산/claim·멀티노드→same P2/P3/RC·전체 회귀다.
+첫 배포판 미완료·완료한 설치/metadata 반복·선택 기능/목표 축소·근거 없는 날짜 확정 없음이다.
+
+# v0.466 이력 — 원래 CPU 참조 내구 기록·죽은 생성 lease 없이 Owned 복구
 
 [설계](runtime-sandbox-host-recovery-v0466.md)/[검증](../evidence/runtime-sandbox-host-recovery-v0466-2026-10-09.json).
 기존 pilot 보존·독립 설치457·schema062·이번 runtime 재배포0(직전 image/node455)다.

@@ -99,6 +99,12 @@ class OwnedSandboxHost:
         self.current()
         return answer
 
+    def stop_deadline(self, role):
+        self.current()
+        answer = self.runtime.handler.stop_deadline(role)
+        self.current()
+        return answer
+
 
 @contextmanager
 def restore_owned_sandbox(journal, plan, actor, *, permission_remote, clock):

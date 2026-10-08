@@ -88,7 +88,7 @@ def app_receipts(graph):
     return result
 
 
-def cleanup_apps(graph):
+def cleanup_apps(graph, *, _owner=None):
     """One complete original-app sequence; existing Unknown lookup only.
 
     Recheck ALL central/native Owned masks before/after every existing effect.
@@ -97,8 +97,19 @@ def cleanup_apps(graph):
     not a reservation/Credit release. Partial receipts stay in original journals.
     """
     try:
+        if _owner is not None:
+            from gpu_platform_agent.runtime_host_owned import OwnedHostRecovery
+
+            check(type(_owner) is OwnedHostRecovery and _owner.gpu is graph)
+
+        def permissions(operation):
+            if _owner is None:
+                graph._permissions(operation)
+            else:
+                _owner._permissions(gpu_operation=operation)
+
         with all_member_leases(graph):
-            graph._permissions("state")
+            permissions("state")
             results = []
             for operation in STAGES:
                 for sha, node in graph.nodes.items():
@@ -106,7 +117,7 @@ def cleanup_apps(graph):
                     status = prerequisite(state)
                     if operation not in status["pending_operations"]:
                         continue
-                    graph._permissions(operation)
+                    permissions(operation)
                     value = node.dispatch(
                         dict(
                             operation=operation,
@@ -115,13 +126,13 @@ def cleanup_apps(graph):
                         )
                     )
                     results.append(dict(target_sha256=sha, result=value))
-                    graph._permissions(operation)
+                    permissions(operation)
                     # Never advance past an unresolved/failed original cleanup.
                     check(
                         node.handler.authority.journal.state()["operations"][operation]["exit_code"]
                         == 0
                     )
-            graph._permissions("state")
+            permissions("state")
             receipts = app_receipts(graph)
             return dict(
                 inventory_sha256=digest(graph.inventory),

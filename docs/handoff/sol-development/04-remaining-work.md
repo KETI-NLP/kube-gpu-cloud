@@ -1,6 +1,25 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
-## v0.466 현재 — 원래 CPU 내구 참조/Owned 복구 완료, 같은 GPU graph 조합 잔여
+## v0.467 현재 — 원래 CPU/GPU 공동 복구 구현, 운영/CRI 실제 진입점 잔여
+
+[설계](../../design/runtime-host-owned-v0467.md)/[검증](../../evidence/runtime-host-owned-v0467-2026-10-09.json).
+완료: 같은 S1·원래 signed 참조/closed GPU graph·binding/group/generation/rank/Pod/boot·공동 flocks/현재 Owned 검토·GPU 앱 뒤 CPU 정리다.
+별개 원래 실행 혼합/부분 실패·양쪽 ACK 유실/Unknown·경쟁/재시작 보존·새 accountant/journal/권위 없음이다.
+관련5파일119 수집/실행/통과(신규23 포함·단일 실행·fail/error/skip0)·확장15pass/8deselect는 별도·전체13,257는 수집만이다.
+새 /tmp PG 종료/임시 DB 제거·전용 parent empty·Ruff/format/mypy/고정 descriptor 통과다.
+actual 설치/GPU·kubelet/전체 CRI 복구 수용 아님·기존 pilot 보존·독립 설치457·actual runtime 미재배포다.
+
+1. **P1-O3 바로 다음 구현·시험:** 공동 Owned session을 승인된 원래 복구 운영 진입점/CRI 오류 경계로 연결한다.
+   사전 고정 Pod/member actual wire·상속 launcher/caps/NNP·유실/부분 실패/경쟁·재시작을 시험한다.
+   참조 없는 과거 설치 adopt/새 creator·incoming provider·Unknown 자동 retry 없음이다.
+2. **실제 연결:** 확인된 primary와 scoped handler/effective runtime·두 architecture artifact/CNI·NP를 현재 UID/boot/권한/TTL로 대조·영향/롤백을 한정한다.
+   부분15-method primary 설치/독립 namespace 승인으로 전역 RKE2 전환 추정 없음·NET_ADMIN/NET_RAW 추가 미답변/적용0·동일 기존 승인 재질문 없음이다.
+3. **같은 신규 설치 P1→P2→P3:** 실제 GPU/source/raw/head-ACK/current·철회/반환→같은 LWS 비영 기존 중앙 정산/claim·멀티노드→
+   완전 offline/API·CLI·worker 사용자/복구→RPO/RTO/운영/RC·전체 회귀다.
+
+기존 pilot/Unknown/source437/S1/PVC·보존35DB·SQL/lock/원본/동결/역사 원문 보존·선택 기능/회계 중복·목표 축소 없음이다.
+
+## v0.466 이력 — 원래 CPU 내구 참조/Owned 복구 완료, 같은 GPU graph 조합 잔여
 
 [설계](../../design/runtime-sandbox-host-recovery-v0466.md)/[검증](../../evidence/runtime-sandbox-host-recovery-v0466-2026-10-09.json).
 완료: deadline/native 전 original signed CPU 참조→기존 S1 CAS·실패/ACK 유실/legacy 비인수·원래 dispatch/installed/중앙 Owned 복구다.
