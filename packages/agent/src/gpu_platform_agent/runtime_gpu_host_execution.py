@@ -672,6 +672,8 @@ class OriginalGPUHostExecution:
             pod_name=rpc["pod_name"],
             request=raw,
             request_sha256=rpc["sandbox_request_sha256"],
+            container_template=_bytes(rpc["create_template_base64"], MAX_WIRE),
+            runtime_environment=self.value["gpu"]["runtime_environment"],
             path=rpc["path"],
             parent_pin=_pin(rpc["parent_pin"]),
             socket_pin=self.rpc_socket,

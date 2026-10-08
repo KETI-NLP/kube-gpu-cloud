@@ -9,6 +9,7 @@ import os
 import threading
 from dataclasses import dataclass
 from datetime import datetime
+from typing import cast
 
 from gpu_platform_contracts.workload_bindings import WorkloadBinding
 from gpu_platform_evidence import canonical, digest
@@ -274,8 +275,10 @@ class OriginalSandboxMemberPreparation:
                     graph = self.graph
                     if type(graph) is not OriginalMemberGraph:
                         raise SandboxPreparationError()
-                    graph.before_store(pod_name)
+                    graph = cast(OriginalMemberGraph, graph)
+                    pod = graph.before_store(pod_name)
                     self._refresh()
+                    return pod  # Exact pre-store snapshot, not a synthesized receipt.
                 except Exception:
                     self.lost = True
                     raise

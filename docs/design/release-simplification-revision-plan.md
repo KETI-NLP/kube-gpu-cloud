@@ -1,6 +1,18 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
-## v0.474 현재 — 직렬화 순서를 실행 권한 조건으로 혼동하던 결함 보정
+## v0.475 현재 — 중앙 승인 재사용·quantity 표기를 자원 변경으로 혼동하던 결함 보정
+
+[설계](runtime-member-requests-v0475.md)/[검증](../evidence/runtime-member-requests-v0475-2026-10-09.json).
+새 API/회계/첫 요청 factory 대신 기존 pre-CID 중앙 template/graph/Secret reader/원래 RPC frame을 연결했다.
+실제 server-dry-run의 cpu1000m→1을 quantity 필드만 exact value로 보정·labels/env/argv/전체 승인/native/current는 유지한다.
+last verified Pod snapshot과 중앙 resource key set을 보정·해석 뒤 같은 request metadata/spec·철회/Unknown 재검토다.
+관련550pass/신규81·단일 최종 source·전체13,565 수집만·actual 새 설치6 Ready·실제 GPU/정산 수용은 잔여다.
+node-global 변경은 당시 Pod30/42와 기존 pilot/Longhorn에 잠재 영향·namespace 분리를 host 격리로 추정하지 않는다.
+actual kubelet1.35.5와 참조1.34.1/동결 descriptor를 구분·backup/rollback 미준비·primary 변경/새 소스 재배포0이다.
+다음 current release/production full packet·실제 kubelet/FD/effective scoped route/두 architecture/CNI/NP→
+same-install GPU/비영 기존 중앙 정산·멀티노드→P2/P3/RC·전체 회귀다. 기존 pilot/목표 유지·조건 우회/선택 기능/날짜 확정 없음이다.
+
+## v0.474 이력 — 직렬화 순서를 실행 권한 조건으로 혼동하던 결함 보정
 
 [설계](runtime-cri-request-order-v0474.md)/[검증](../evidence/runtime-cri-request-order-v0474-2026-10-09.json).
 고정 Go 기본 codec은 map 순서를 보장하지 않는다. field/map 순서만 보정해 의미가 같은 원래 요청을 기존 실행기에 연결했다.

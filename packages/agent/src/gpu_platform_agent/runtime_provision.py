@@ -14,6 +14,7 @@ import os
 import stat
 from dataclasses import dataclass, field, replace
 
+from gpu_platform_contracts.workload_bindings import SecretBinding
 from gpu_platform_evidence import canonical
 from gpu_platform_evidence.runtime_allocation import INTENT
 
@@ -67,6 +68,80 @@ def object_at(api, path, kind, reference, namespace=None):
     return value
 
 
+def _resolved_secrets(api, namespace, refs):
+    """Same exact bound UID/version/key reader for OCI and pre-store CRI."""
+    values, objects = {}, {}
+    for environment_name, bound, key in refs:
+        identity = bound.object.name, str(bound.object.uid), bound.resource_version
+        if identity not in objects:
+            value = object_at(
+                api,
+                f"/api/v1/namespaces/{namespace}/secrets/{bound.object.name}",
+                "Secret",
+                bound.object,
+                namespace,
+            )
+            check(value["metadata"]["resourceVersion"] == bound.resource_version)
+            check(value.get("type") == "Opaque" and "stringData" not in value)
+            objects[identity] = value
+        data = objects[identity]["data"][key]
+        check(type(data) is str and len(data) <= 10924)
+        raw = base64.b64decode(data, validate=True)
+        check(base64.b64encode(raw).decode() == data and len(raw) <= 8192)
+        value = raw.decode("utf-8")
+        check("\x00" not in value and environment_name not in values)
+        values[environment_name] = value
+    return values
+
+
+def pod_literal(value):
+    """Undo ONLY the existing compiler's literal $$ quoting, never expansion."""
+    check(type(value) is str and "\x00" not in value)
+    result = value.replace("$$", "$")
+    check(result.replace("$", "$$") == value)
+    return result
+
+
+def resolved_member_environment(api, target, container):
+    """Existing bound Secret reader for a graph-verified pre-CID Pod only.
+
+    Callers must first verify the original central template/actual Pod graph.
+    No unbound name/key discovery, envFrom, fieldRef, shell or recursive expansion.
+    Values are comparison-only memory, not output, a record or new authority.
+    """
+    try:
+        namespace = target.binding.namespace.name
+        object_at(api, "/api/v1/namespaces/" + namespace, "Namespace", target.binding.namespace)
+        bindings: dict[str, SecretBinding] = {}
+        for bound in target.binding.secrets:
+            if bound.object.name in bindings:
+                check(bindings[bound.object.name] == bound)
+            bindings[bound.object.name] = bound
+        values, refs, names = {}, [], set()
+        check(not container.get("envFrom"))
+        for item in container.get("env", []):
+            key = item["name"]
+            check(type(key) is str and key and key not in names)
+            names.add(key)
+            if "valueFrom" not in item:
+                check(set(item) <= {"name", "value"})
+                values[key] = pod_literal(item.get("value", ""))
+            else:
+                check(set(item) == {"name", "valueFrom"})
+                check(set(item["valueFrom"]) == {"secretKeyRef"})
+                ref = item["valueFrom"]["secretKeyRef"]
+                check(set(ref) == {"name", "key", "optional"} and ref["optional"] is False)
+                refs.append((key, bindings[ref["name"]], ref["key"]))
+        values.update(_resolved_secrets(api, namespace, refs))
+        check(
+            len(values) <= 256
+            and sum(len(k) + len(v.encode()) + 1 for k, v in values.items()) <= 131072
+        )
+        return values
+    except Exception:
+        raise ProvisionError() from None
+
+
 def resolved_environment(api, target, program):
     """Read only exact bound objects/keys; pin UID AND resourceVersion.
 
@@ -82,28 +157,16 @@ def resolved_environment(api, target, program):
         values = {e.name: e.value for e in draft.spec.environment}
         values.update(decode_json(program.runtime_environment_json.encode(), "runtime env"))
         bindings = {s.secret_id: s for s in target.binding.secrets}
-        objects = {}
-        for ref in draft.spec.secret_refs:
-            bound = bindings[ref.secret_id]
-            if bound.secret_id not in objects:
-                value = object_at(
-                    api,
-                    f"/api/v1/namespaces/{namespace}/secrets/{bound.object.name}",
-                    "Secret",
-                    bound.object,
-                    namespace,
-                )
-                check(value["metadata"]["resourceVersion"] == bound.resource_version)
-                check(value.get("type") == "Opaque" and "stringData" not in value)
-                objects[bound.secret_id] = value
-            data = objects[bound.secret_id]["data"][ref.key]
-            check(type(data) is str and len(data) <= 10924)
-            raw = base64.b64decode(data, validate=True)
-            check(base64.b64encode(raw).decode() == data and len(raw) <= 8192)
-            value = raw.decode("utf-8")
-            check("\x00" not in value)
-            check(ref.environment_name not in values)
-            values[ref.environment_name] = value
+        resolved = _resolved_secrets(
+            api,
+            namespace,
+            [
+                (ref.environment_name, bindings[ref.secret_id], ref.key)
+                for ref in draft.spec.secret_refs
+            ],
+        )
+        check(not values.keys() & resolved.keys())
+        values.update(resolved)
         result = [f"{name}={values[name]}" for name in sorted(values)]
         check(len(result) <= 256 and sum(len(v.encode()) for v in result) <= 131072)
         return result

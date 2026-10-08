@@ -1,4 +1,30 @@
-# v0.474 현재 — Go CRI 순서 호환 보정·최초 수신 원문/기존 재전송 경계 유지
+# v0.475 현재 — 중앙 승인·현재 Pod/Secret→최초 전체 CRI 입력 연결
+
+[설계](runtime-member-requests-v0475.md)/[검증](../evidence/runtime-member-requests-v0475-2026-10-09.json).
+기존 pilot 보존·독립 설치457/schema062·image455/node capsule471 유지·이번 소스 미재배포다.
+기존 pre-CID 중앙 member API/graph/creator lease와 exact Secret reader를 재사용·새 API/program/source/회계 없음이다.
+공식 GPU execution은 원래 전체 template/runtime env를 반드시 전달·첫 Run 전 중앙 program/현재 Pod/CRI 의미를 비교한다.
+image/명령/인수/workdir/env/UID/security/CPU/memory/선언 mount flags·distinct sandbox/container labels 검토다.
+마지막 검증 Pod snapshot·Secret 해석 뒤 같은 전체 request metadata/spec/권한 재검토·실패/Unknown 재실행0이다.
+quantity 필드만 exact Fraction 동등 비교·labels/env/argv는 엄격 유지·추가 미승인 resource key 거절이다.
+runtime-only opaque fields/원래 full operator approval/native/current/program·서명 원문/replay·중앙 usage/release/Credit 경계 유지다.
+19:27:53 UTC actual CPU-only server-dry-run1: cpu1000m→1·memory134217728 unchanged·실제 생성/GPU0이다.
+19:58:17 UTC actual RO: 원래 두 node/boot/helper·독립 설치6 Pod Ready·primary 기존 containerd/systemd·scoped class 없음이다.
+actual kubelet1.35.5+rke2r2·참조1.34.1/동결 descriptor와 구분·actual packet/실행 수용 아님이다.
+node-global 잠재 영향 nonterminal assigned Pod workstation1 **30**/spark **42**·서비스/manifest backup·rollback 미준비/변경0이다.
+관련12파일 **550 수집/실행/통과**(신규81 포함·단일 최종 고정 source·fail/error/skip0·600.29초)다.
+전체502파일 **13,565 수집만/전수 실행0**·installed node pytest0·새 /tmp PG fixture 종료/정리·parent empty다.
+actual local Go/Unix/pidfd/RPC·fresh PG/API/UoW·K8s/creator-native 양성은 TEST·actual GPU/비영 정산 수용 아님이다.
+초기 TEST 조립3fail/보정 중1fail·검토 경계 proof3fail→수정·초기관련546pass/69unit은 원문 보존/최종 미가산이다.
+Ruff/format10/scoped mypy7/descriptor·보존 검사 통과·SQL/lock63/원본11/frozen45/native64/reader/history/직전 private31 유지다.
+보존35DB/제품DB 연결0·기존 pilot/Unknown/source437/458/S1/PVC·GPU·host·자격 변경0·새 provider/회계 없음이다.
+**다음 P1-O3 개발·시험:** current release pair/capsule·production full packet 제공·실제 원래 kubelet incarnation/상속 FD다.
+effective scoped handler/route·두 architecture/CNI/NP·필요 node-global 영향/rollback 한정·부분15-method primary 전환0이다.
+source458 old455 binding 자동 인수0·NET 추가 미답변/적용0·동일 기존 승인 재질문 없음이다.
+same-install actual GPU/source/raw/head-ACK/current→같은 LWS 비영 기존 중앙 정산/claim·멀티노드→P2 사용자/복구→P3/RC·전체 회귀다.
+첫 배포판 미완료·선택 기능/목표 축소·근거 없는 완료율/완성 날짜 확정 없음이다.
+
+# v0.474 이력 — Go CRI 순서 호환 보정·최초 수신 원문/기존 재전송 경계 유지
 
 [설계](runtime-cri-request-order-v0474.md)/[검증](../evidence/runtime-cri-request-order-v0474-2026-10-09.json).
 기존 pilot 보존·독립 설치457/schema062·제품 image455/node capsule471 유지·이번 소스 미재배포다.

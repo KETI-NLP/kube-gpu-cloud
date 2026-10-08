@@ -10,6 +10,7 @@ from gpu_platform_evidence.node_observation import sha
 
 from gpu_platform_agent.kubernetes_http import KubernetesHTTPS
 from gpu_platform_agent.runtime_member_preparation import PreparedRuntimeMember
+from gpu_platform_agent.runtime_pod_quantity import quantity, quantity_field
 from gpu_platform_agent.runtime_sandbox_member import SandboxMemberTarget
 from gpu_platform_agent.scoped_runtime_guard import RuntimeTarget
 
@@ -29,17 +30,25 @@ def name(value):
     return value
 
 
-def projected(expected, actual):
+def projected(expected, actual, path=()):
     if type(expected) is dict:
         return type(actual) is dict and all(
-            k in actual and projected(v, actual[k]) for k, v in expected.items()
+            k in actual and projected(v, actual[k], (*path, k)) for k, v in expected.items()
         )
     if type(expected) is list:
         return (
             type(actual) is list
             and len(expected) == len(actual)
-            and all(projected(a, b) for a, b in zip(expected, actual, strict=True))
+            and all(
+                projected(a, b, (*path, i))
+                for i, (a, b) in enumerate(zip(expected, actual, strict=True))
+            )
         )
+    if quantity_field(path):
+        try:
+            return quantity(expected) == quantity(actual)
+        except ValueError:
+            return False
     return type(expected) is type(actual) and expected == actual
 
 
@@ -183,9 +192,10 @@ class OriginalMemberGraph:
             check(type(self.target) is SandboxMemberTarget)
             check(not self.attempted and self.receipt is self.receipt_pin is None)
             self.current()  # Original identity/policy/transport, no receipt yet.
-            self._member_graph(name(pod_name))
+            pod = self._member_graph(name(pod_name))
             self.current()
             check(not self.attempted and self.receipt is self.receipt_pin is None)
+            return canonical(pod)  # Detached metadata only, never a native grant.
         except Exception:
             raise RuntimeMemberError() from None
 
@@ -347,5 +357,9 @@ class OriginalMemberGraph:
             )
             metadata(after_lws, "leaderworkerset.x-k8s.io/v1", "LeaderWorkerSet", ns)
             check(identity(after_lws) == identity(lws) and after_lws["spec"] == lws["spec"])
+            # Return the LAST verified read: non-platform labels/annotations
+            # are not graph authority, but the original CRI packet check needs
+            # current full maps, not the earlier request metadata.
+            return deepcopy(after)
         except Exception:
             raise RuntimeMemberError() from None

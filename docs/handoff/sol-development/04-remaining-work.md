@@ -1,6 +1,25 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
-## v0.474 현재 — Go 요청 순서 호환 완료, 실제 전체 member 입력/route·GPU 정산 잔여
+## v0.475 현재 — 중앙 승인/실제 Pod와 전체 요청 검토 완료, production 제공·route/GPU 잔여
+
+[설계](../../design/runtime-member-requests-v0475.md)/[검증](../../evidence/runtime-member-requests-v0475-2026-10-09.json).
+완료: 기존 중앙 pre-CID API/현재 graph/creator lease·bound Secret reader→최초 전체 CRI 의미 검토·공식 GPU 경로 필수 연결이다.
+마지막 Pod snapshot/해석 뒤 현재성·exact quantity 필드/승인 resource keys·CPU legacy/full operator/native 경계 유지다.
+관련550/신규81·단일 최종 source 통과(600.29초)·전체13,565 수집만·actual server-dry-run CPU1000m→1·실제 생성/GPU0이다.
+actual RO 새 설치6 Ready·scoped class 없음·primary 기존 containerd·actual kubelet1.35.5와 참조1.34.1/동결 descriptor 구분이다.
+
+1. **P1-O3 바로 다음 개발·시험:** 같은 current release pair/capsule·production full packet 제공과 실제 kubelet incarnation/상속 FD를 연결한다.
+   effective scoped handler/route·두 architecture 실제 node/CNI/NP다. 이번 deny-only 비교기는 production packet compiler/actual 실행 수용이 아니다.
+   node-global 잠재 영향은 당시 workstation1 30/spark42 Pod·백업/rollback 미준비다. 기존 pilot 보존과 대조 후 영향/롤백을 한정한다.
+   부분15-method frontend를 primary로 대체하지 않는다. namespace 분리를 node/Longhorn/DB 격리로 추정하지 않는다.
+2. same-install actual GPU/source/raw/head-ACK/current·철회/물리 반환→같은 LWS 비영 기존 중앙 usage/release·원장/Credit/claim·멀티노드다.
+   source458 old455 binding 자동 인수0·fixture/ACK/Pod/404/timeout을 권위로 승격하거나 Unknown/Credit/slot을 해제하지 않는다.
+3. same-install P2 full offline/API·CLI·worker 사용자/실패/재시작/복구→P3 운영/RPO/RTO/RC·전체 회귀다.
+
+새 /tmp PG 종료/정리·보존35DB/제품DB 연결0·SQL/lock/원본/동결/native/reader/history/직전 private31 보존이다.
+NET_ADMIN/NET_RAW 추가 미답변/적용0·동일 기존 승인 재질문/새 회계/선택 기능/목표 축소 없음·첫 배포판 미완료다.
+
+## v0.474 이력 — Go 요청 순서 호환 완료, 실제 전체 member 입력/route·GPU 정산 잔여
 
 [설계](../../design/runtime-cri-request-order-v0474.md)/[검증](../../evidence/runtime-cri-request-order-v0474-2026-10-09.json).
 완료: 고정 Go codec의 field/map 순서만 canonical copy로 보정·전체 승인 입력 비교·최초 수신 raw/기존 tuple 보존이다.

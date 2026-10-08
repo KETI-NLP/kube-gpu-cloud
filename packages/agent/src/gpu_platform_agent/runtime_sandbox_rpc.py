@@ -20,6 +20,7 @@ from gpu_platform_agent.runtime_member_graph import name
 from gpu_platform_agent.runtime_sandbox_oci import SandboxOCIApproval
 from gpu_platform_agent.runtime_sandbox_service import OriginalSandboxService
 from gpu_platform_agent.scoped_runc import DirectoryPin, opened, path_parts
+from gpu_platform_agent.strict_json import decode_json
 
 
 class SandboxRPCError(ValueError):
@@ -76,7 +77,18 @@ class OriginalSandboxRPC:
     """
 
     def __init__(
-        self, *, service, pod_name, request, request_sha256, path, parent_pin, socket_pin, timeout
+        self,
+        *,
+        service,
+        pod_name,
+        request,
+        request_sha256,
+        path,
+        parent_pin,
+        socket_pin,
+        timeout,
+        container_template=None,
+        runtime_environment=None,
     ):
         self.pid, self.closed, self.attempted = os.getpid(), False, False
         self.lock = threading.Lock()  # One attempt only, never held by source callbacks.
@@ -96,6 +108,21 @@ class OriginalSandboxRPC:
             check(len(path.encode()) <= 107)
             check(type(parent_pin) is DirectoryPin and type(socket_pin) is DaemonGRPCSocketPin)
             check(type(timeout) in {int, float} and 0 < timeout <= 60)
+            from gpu_platform_evidence import canonical
+
+            from gpu_platform_agent.runtime_program import RUNTIME_ENV
+
+            if container_template is None:
+                check(runtime_environment is None)  # Original CPU-only caller contract.
+                self.container_template = self.runtime_environment = None
+            else:
+                check(type(container_template) is bytes and 0 < len(container_template) <= MAX_WIRE)
+                check(
+                    type(runtime_environment) is dict and runtime_environment.keys() <= RUNTIME_ENV
+                )
+                self.container_template = container_template
+                self.runtime_environment = canonical(runtime_environment)
+                check(len(self.runtime_environment) <= 32768)
             self.service, self.lease, self.target = (
                 service,
                 lease,
@@ -129,6 +156,8 @@ class OriginalSandboxRPC:
             self.pod_name,
             self.request,
             self.request_sha256,
+            self.container_template,
+            self.runtime_environment,
             self.path,
             self.parent_pin,
             self.socket_pin,
@@ -152,6 +181,18 @@ class OriginalSandboxRPC:
             namespace=self.target.binding.namespace.name,
             runtime_handler=runtime.handler,
         )
+        if self.container_template is not None:
+            from gpu_platform_evidence.runtime_cri_wire import create_template
+
+            create_template(
+                self.container_template,
+                sandbox_raw=self.request,
+                pod_uid=self.target.pod_uid,
+                namespace=self.target.binding.namespace.name,
+                runtime_handler=runtime.handler,
+                uid=self.target.binding.run_as_user,
+                gid=self.target.binding.run_as_group,
+            )
         with opened(self.path.rsplit("/", 1)[0], directory=True) as fd:
             self.parent_pin.matches(fd)
             self.socket_pin.matches(fd, self.path.rsplit("/", 1)[1])
@@ -171,7 +212,31 @@ class OriginalSandboxRPC:
                 self._pristine()  # Duplicate callers rejected BEFORE entering the RPC frame.
                 with self.lease.rpc(self.target):
                     self.current()
-                    self.service.factory["preparation"].before_store(self.pod_name)
+                    preparation = self.service.factory["preparation"]
+                    before = preparation.before_store(self.pod_name)
+                    if self.container_template is not None:
+                        from gpu_platform_agent.runtime_member_requests import (
+                            pod_view,
+                            validate_requests,
+                        )
+
+                        check(type(before) is bytes and self.runtime_environment is not None)
+                        pod = decode_json(before, "original pre-store Pod")
+                        validate_requests(
+                            self.target,
+                            preparation.prepared,
+                            pod,
+                            self.request,
+                            self.container_template,
+                            decode_json(self.runtime_environment, "original runtime environment"),
+                            api=preparation.graph.upstream,
+                        )
+                        after = preparation.before_store(self.pod_name)
+                        check(type(after) is bytes)
+                        check(
+                            pod_view(pod) == pod_view(decode_json(after, "original pre-store Pod"))
+                        )
+                        self.current()  # Fresh source/owner before actual RPC, not cached metadata.
                     check(self.service.thread is not None and self.service.thread.is_alive())
                     self.attempted = True  # Before channel/RPC I/O; no retry on response loss.
                     with grpc.insecure_channel(

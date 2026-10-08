@@ -1,6 +1,15 @@
 # GPT-5.6-Sol High 개발 인계서
 
-## v0.465 현재 — Owned CRI 정리·철회/Unknown 상태 연결
+## v0.475 현재 — 승인 member/실제 Pod·Secret와 최초 전체 CRI 연결
+
+최신 작업은 [status](../../design/status.md)와 [남은 티켓](04-remaining-work.md)을 우선한다.
+[설계](../../design/runtime-member-requests-v0475.md)/[검증](../../evidence/runtime-member-requests-v0475-2026-10-09.json).
+기존 pilot 보존·독립 설치457/schema062·image455/node471 유지·이번 코드 미재배포다.
+관련550/신규81 단일 최종 통과·전체13,565 수집만·새 /tmp PG 종료/정리·actual GPU/정산 수용은 미완료다.
+다음 P1-O3 current release/production full packet·실제 kubelet/FD/route·두 architecture/CNI/NP→
+same-install GPU/비영 기존 중앙 LWS 정산·멀티노드→same P2/P3/RC·전체 회귀다. 과거 '다음' 작업을 현재 작업으로 반복하지 않는다.
+
+## v0.465 이력 — Owned CRI 정리·철회/Unknown 상태 연결
 
 [설계](../../design/runtime-kubelet-owned-v0465.md)/[검증](../../evidence/runtime-kubelet-owned-v0465-2026-10-08.json).
 same-owner Stop/Remove4개와 철회/failed/retiring 상태4개를 원래 서명 nodes·중앙 Owned/기존 native journal에 연결했다.
