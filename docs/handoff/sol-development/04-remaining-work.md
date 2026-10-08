@@ -1,6 +1,22 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
-## v0.456 현재 — P1-O3 입력 부족 판정·반복 배포 중지
+## v0.457 현재 — 승인된 독립 신규 설치에서 P1-O3 재개
+
+[설계](../../design/runtime-independent-install-v0457.md)/[검증](../../evidence/runtime-independent-install-v0457-2026-10-08.json).
+기존 pilot을 보존한 독립 신규 설치 수용 기준 변경을 사용자에게 승인받고 실제 설치 기초를 완료했다.
+새 DB/migrate-owner-bootstrap-check·API/worker3·TLS/installed SHA·운영자/사용자 gpuctl 인증 읽기까지 actual이다. 신규12/최종143 pass·전체12,908 수집만이다.
+기존 Unknown/hold1/원문/8자원 보존·새 설치 Unknown0이다. 새 tenant를 기존 DB에 추가하거나 source437을 재등록/소급 증명하지 않았다.
+
+1. **P1-O3 actual:** 새 설치의 원래 execution 신원/current 중앙 적격에 official pre-pin·독립 source 등록/원문/ACK를 연결한다. 이전 source/key/owner를 새 설치로 adopt하지 않는다.
+   actual root/member 집행·NVML 철회/재시작/VMM/DMA/부분·전체 반환→사용자 LWS 비영 중앙 정산·normal claim CAS·멀티노드/진척/ETA/중지/drain을 수용한다.
+2. **같은 새 설치 P2:** 완료한 기초 설치를 반복하지 말고 실제 API/CLI/worker의 사용자 프로그램 여정·허용 이미지/명령/자원/저장소·현재 권한/실패/경쟁/재시작을 수용한다.
+   이미지 캐시 기반 offline 설치 증거는 외부망 차단한 완전 신규 호스트/복구 수용과 다르다. issuer는 시험용이고 제공자 독립 계약을 유지한다.
+3. **같은 새 설치 P3:** 운영/장애/backup-restore/RPO/RTO/배포·고정 RC·최종 전체 회귀다. 실제 수용되지 않은 필수 범위를 TEST로 대체하지 않는다.
+
+기존 Unknown 복구는 원래 적격 입력이 있을 때만 별도 정상 경로로 처리한다. 그 입력 부족을 새 설치의 선행조건으로 반복하지 않는다.
+Unknown/Credit/slot 강제 해제·과거 복구 성공 주장·권한 경계 완화·선택 기능 추가·동일 승인 재질문 없이 첫 배포판은 미완료다.
+
+## v0.456 이력 — P1-O3 입력 부족 판정·반복 배포 중지
 
 [설계](../../design/runtime-original-unknown-gate-v0456.md)/[검증](../../evidence/runtime-original-unknown-gate-v0456-2026-10-08.json).
 현재 노드/API·worker 정상이며 host 승인 부족이 아니다. 원래 CPU Unknown의 중앙 allocation/release/usage/provenance·정산은0이다.

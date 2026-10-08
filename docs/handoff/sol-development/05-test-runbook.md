@@ -1,6 +1,19 @@
 # 05 — 개발·시험·빌드·증거 기록 실행 안내
 
-## v0.456 현재 — 실제 RO gate·기존 Unknown 회귀4
+## v0.457 현재 — 독립 설치 actual·최종 관련143
+
+[설계](../../design/runtime-independent-install-v0457.md)/[검증](../../evidence/runtime-independent-install-v0457-2026-10-08.json).
+private `/tmp/gp457.terkdhpc`: target/subject/native CA/EndpointSlice/old UID·full spec·Secret hash→official private bundle→각 create server dry-run/current 권한/immutable intent/UID readback이다.
+새 DB/issuer→원래 migration exit2/로그·부분 상태 RO 확인→projected identity 보정한 별도 migration Job exit0→DB-owner bootstrap→check exit0→archivePVC/API/worker→TLS/12 SHA/5역할/native DB TLS READ ONLY/두 installed `gpuctl whoami`다.
+route SA는20에서 준비하고 one-shot init projection만 둔다. Role/Binding grant를 만들지 않는다. actual scope worker 초기 exit1/restart1/current Ready는 별도 로그다.
+Kubernetes가 VolumeMount.readOnly=false를 생략하는 차이만 명시 default false로 대조한다. true·automount/security·신원·다른 필드는 엄격 대조한다.
+RO root 때문에 CLI 임시 토큰은 컨테이너 `/dev/shm`의0600 파일만 쓰고 finally 제거한다. argv/env/archive/host/공개 증거에 토큰을 넣지 않는다.
+최종 관련4파일 **143 수집/실행/통과**·new12·original terminal/JUnit·새 /tmp PG다. 전체482파일 **12,908 수집만**·전체/installed pytest 실행0이다.
+중간25/141/142pass와 제한 socket 예비128pass/1fail/14error는 final에 합산하지 않는다. 실제 Pod/Job/CLI 수용도 pytest 통과 수에 합산하지 않는다.
+기존8자원 hash/RO 중앙 전후 공통 집계 동일·SQL/lock63/원본11/동결45/native62/history/456 private14 보존을 대조한다.
+다음 새 설치 actual GPU/source/LWS 비영 정산·멀티노드→전체 P2/P3/고정 RC 회귀다. 설치·인증 읽기를 전체 사용자/GPU 여정으로 표시하지 않는다.
+
+## v0.456 이력 — 실제 RO gate·기존 Unknown 회귀4
 
 [설계](../../design/runtime-original-unknown-gate-v0456.md)/[검증](../../evidence/runtime-original-unknown-gate-v0456-2026-10-08.json).
 private `/tmp/gp456.gXPiQPHy`: current target/UID/boot/helper/exec→기존 API image455/TLS leaf·CA/live-ready→native product-role TLS DB repeatable-read/read-only다.

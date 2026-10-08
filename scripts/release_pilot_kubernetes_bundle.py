@@ -12,6 +12,7 @@ import base64
 import hashlib
 import json
 import os
+import re
 import secrets
 import stat
 import time
@@ -341,7 +342,8 @@ def _product_pod_spec(
     if route_identity:
         value["serviceAccountName"] = route_identity
         value["initContainers"].append(_route_token_materializer(image, sidecar=False))
-        value["containers"].append(_route_token_materializer(image, sidecar=True))
+        if restart == "Always":
+            value["containers"].append(_route_token_materializer(image, sidecar=True))
         value["volumes"].append(
             {
                 "name": "projected-route-token",
@@ -598,7 +600,71 @@ def _bootstrap_spec(
     }
 
 
+def _bind_release_labels(document: dict, release: str) -> None:
+    """Bind this new bundle's labels/selectors, without mutating legacy globals.
+
+    Secret payloads and bootstrap/accounting inputs are not label projections.
+    The default preserves the historical renderer byte contract.
+    """
+    if release == RELEASE:
+        return
+    instance = "pilot-v" + release.removeprefix("v").replace(".", "")
+
+    def visit(value):
+        if isinstance(value, dict):
+            for key, child in value.items():
+                if key in {"labels", "matchLabels", "selector"} and isinstance(child, dict):
+                    if child.get("app.kubernetes.io/instance") in {INSTANCE, DATABASE_INSTANCE}:
+                        child["app.kubernetes.io/instance"] = instance
+                    if child.get("gpu-platform.example/release") == RELEASE:
+                        child["gpu-platform.example/release"] = release
+                visit(child)
+        elif isinstance(value, list):
+            for child in value:
+                visit(child)
+
+    visit(document)
+
+
+def _prepare_check_route_identity(phases: dict, image: str) -> None:
+    """Supply administrative role checks with identity before runtime starts.
+
+    This is not a runtime RBAC grant. One-shot jobs have no perpetual sidecar.
+    """
+    runtime = phases["50-runtime.json"]["items"]
+    route = [
+        item
+        for item in runtime
+        if item["kind"] == "ServiceAccount" and item["metadata"]["name"] == "gpu-platform-route"
+    ]
+    _check(len(route) == 1, "one unissued route identity required")
+    for phase, command in (("20-migrate.json", "migrate"), ("40-check.json", "check")):
+        jobs = [item for item in phases[phase]["items"] if item["kind"] == "Job"]
+        _check(len(jobs) == 1, "one administrative job required")
+        job = jobs[0]
+        pod = job["spec"]["template"]["spec"]
+        _check("serviceAccountName" not in pod, "administrative identity already prepared")
+        _check(
+            pod["containers"][0]["command"][:2] == ["gpu-platform-server", command],
+            "administrative job required",
+        )
+        job["spec"]["template"]["spec"] = _product_pod_spec(
+            image,
+            "gpu-platform-private-inputs",
+            pod["containers"][0]["command"],
+            route_identity="gpu-platform-route",
+        )
+    runtime.remove(route[0])
+    phases["20-migrate.json"]["items"].insert(1, route[0])
+
+
 def render(args) -> dict:
+    release_version = getattr(args, "release_version", RELEASE)
+    _check(
+        type(release_version) is str
+        and re.fullmatch(r"v0\.[1-9][0-9]{0,3}", release_version) is not None,
+        "bounded canonical release version required",
+    )
     namespace = args.namespace
     _check(
         namespace
@@ -667,7 +733,7 @@ def render(args) -> dict:
         serialization.PrivateFormat.PKCS8,
         serialization.NoEncryption(),
     )
-    signing_kid = "pilot-v0244-key-1"
+    signing_kid = "pilot-v" + release_version.removeprefix("v").replace(".", "") + "-key-1"
     signing_jwk = json.loads(jwt.algorithms.RSAAlgorithm.to_jwk(signing_key.public_key()))
     signing_jwk.update({"kid": signing_kid, "alg": "RS256", "use": "sig", "key_ops": ["verify"]})
     jwks_raw = json.dumps({"keys": [signing_jwk]}, sort_keys=True, separators=(",", ":"))
@@ -1309,9 +1375,12 @@ EOSQL
     if archive_pvc is not None:
         phases["45-observation-archive.json"] = _list([archive_pvc])
     phases["50-runtime.json"] = _list([item for item in runtime if item is not runtime_secret])
+    if release_version != RELEASE:
+        _prepare_check_route_identity(phases, args.product_image)
     digests = {}
     inventory: list[dict[str, str]] = []
     for filename, document in phases.items():
+        _bind_release_labels(document, release_version)
         raw = json.dumps(document, sort_keys=True, separators=(",", ":")).encode() + b"\n"
         _write_new(output / filename, raw, 0o600)
         digests[filename] = _sha(raw)
@@ -1323,7 +1392,7 @@ EOSQL
         "contract": CONTRACT,
         "namespace": namespace,
         "schema_version": SCHEMA_VERSION,
-        "release": RELEASE,
+        "release": release_version,
         "node_name": "workstation1",
         "cluster_uid": args.cluster_uid,
         "product_image": args.product_image,
@@ -1401,6 +1470,7 @@ def main():
     parser.add_argument("--release-manifest", required=True)
     parser.add_argument("--kubernetes-ca-file", required=True)
     parser.add_argument("--namespace", required=True)
+    parser.add_argument("--release-version", default=RELEASE)
     parser.add_argument("--cluster-uid", required=True)
     parser.add_argument("--route-namespace", required=True)
     parser.add_argument("--route-namespace-uid", required=True)

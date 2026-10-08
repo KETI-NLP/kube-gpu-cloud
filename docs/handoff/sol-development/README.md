@@ -1,6 +1,15 @@
 # GPT-5.6-Sol High 개발 인계서
 
-## v0.456 현재 — 실제 Unknown 원인·다음 복구 입력
+## v0.457 현재 — 독립 신규 설치의 실제 기초 수용
+
+[설계](../../design/runtime-independent-install-v0457.md)/[검증](../../evidence/runtime-independent-install-v0457-2026-10-08.json).
+기준261f8c6/schema062·제품454/image455·설치 도구457이다. 사용자가 기존 pilot 보존·독립 신규 설치 수용 기준을 승인했다.
+새 설치 migrate→DB-owner bootstrap→5역할 check·API/worker3 Ready·TLS200·운영자/사용자 actual gpuctl whoami를 완료했다.
+신규12/최종143 pass·전체12,908 수집만이다. original migration exit2/별도 보정 성공·scope worker restart1을 기록한다.
+기존8자원/중앙 전후 RO 공통 집계 동일·Unknown/hold1 유지·SQL/lock/원문 보존이다.
+다음 새 설치 P1 actual authority/GPU/LWS 비영 정산·멀티노드→same 새 설치 전체 P2→P3/RC다. 과거 Unknown 증거 확보를 새 설치의 선행조건으로 반복하지 않는다. 첫 배포판 미완료다.
+
+## v0.456 이력 — 실제 Unknown 원인·다음 복구 입력
 
 [설계](../../design/runtime-original-unknown-gate-v0456.md)/[검증](../../evidence/runtime-original-unknown-gate-v0456-2026-10-08.json).
 기준 `0adf488`/schema062·제품454/API·worker/node455 유지다. actual RO 진단/기존 회귀/문서 증분이며 구현/재배포0이다.

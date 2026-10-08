@@ -86,6 +86,34 @@ def test_archive_phase_pins_dedicated_pvc_and_api_only_private_store(tmp_path, m
     assert all("postgres-data" not in json.dumps(item) for item in runtime)
 
 
+@pytest.mark.parametrize("phase", ["20-migrate.json", "40-check.json"])
+def test_current_administrative_job_has_projected_identity_and_no_perpetual_sidecar(
+    tmp_path, manifest, phase
+):
+    args = arguments(tmp_path, manifest)
+    args.release_version = "v0.455"
+    render(args)
+    root = tmp_path / "bundle"
+    migration = load(root / "20-migrate.json")["items"]
+    assert migration[1]["kind"] == "ServiceAccount"
+    assert migration[1]["metadata"]["name"] == "gpu-platform-route"
+    job = next(item for item in load(root / phase)["items"] if item["kind"] == "Job")
+    check = job["spec"]["template"]["spec"]
+    assert check["serviceAccountName"] == "gpu-platform-route"
+    assert check["automountServiceAccountToken"] is False
+    assert [c["name"] for c in check["containers"]] == ["product"]
+    assert check["initContainers"][-1]["name"] == "materialize-route-token"
+    assert (
+        check["volumes"][-1]["projected"]["sources"][0]["serviceAccountToken"]["expirationSeconds"]
+        == 3600
+    )
+    assert all(
+        item["metadata"]["name"] != "gpu-platform-route"
+        for item in load(root / "50-runtime.json")["items"]
+        if item["kind"] == "ServiceAccount"
+    )
+
+
 @pytest.mark.parametrize(
     "store_id", ["not-a-uuid", 123, "A" * 32, "00000000000000000000000000000001"]
 )
@@ -130,6 +158,113 @@ def arguments(tmp_path, manifest):
         volcano_version="v1.15.2",
         lws_version="v0.10.0",
     )
+
+
+def test_independent_current_release_has_bound_labels_and_separate_private_identity(
+    tmp_path, manifest
+):
+    old_args = arguments(tmp_path, manifest)
+    old_args.output_directory = str(tmp_path / "old-bundle")
+    old = render(old_args)
+    args = arguments(tmp_path, manifest)
+    args.namespace = "gpu-platform-pilot-release-v0457"
+    args.route_namespace = "gpu-platform-pilot-trial-v0457"
+    args.route_namespace_uid = str(uuid4())
+    args.release_version = "v0.455"
+    args.observation_archive_store_id = str(uuid4())
+    result = render(args)
+    assert old["release"] == "v0.244"
+    assert result["release"] == "v0.455"
+    assert result["oidc_signing_kid"] == "pilot-v0455-key-1"
+    assert result["database_ca_sha256"] != old["database_ca_sha256"]
+    assert result["operator_token_sha256"] != old["operator_token_sha256"]
+    root = tmp_path / "bundle"
+    for filename in result["phases"]:
+        document = load(root / filename)
+        for item in document["items"]:
+            if item["kind"] != "Namespace":
+                assert item["metadata"]["namespace"] == args.namespace
+            assert item["metadata"]["labels"]["gpu-platform.example/release"] == "v0.455"
+            assert item["metadata"]["labels"]["app.kubernetes.io/instance"] == "pilot-v0455"
+            assert "gpu-platform-pilot-release-v0235" not in json.dumps(item)
+    database = load(root / "10-database.json")["items"]
+    postgres = next(x for x in database if x["kind"] == "StatefulSet")
+    labels = postgres["spec"]["template"]["metadata"]["labels"]
+    assert postgres["spec"]["selector"]["matchLabels"] == labels
+    assert labels["app.kubernetes.io/instance"] == "pilot-v0455"
+    service = next(x for x in database if x["kind"] == "Service")
+    assert service["spec"]["selector"] == labels
+    secret = load(root / "20-migrate.json")["items"][0]
+    config = json.loads(base64.b64decode(secret["data"]["config.json"]))
+    assert config["schema_version"] == 62
+    assert config["release"]["manifest_sha256"] == old["release_manifest_sha256"]
+    assert args.namespace in config["oidc"]["issuer"]
+    assert config["observation_archive"]["store_id"] == args.observation_archive_store_id
+    bootstrap = json.loads(base64.b64decode(secret["data"]["bootstrap.json"]))
+    assert bootstrap["enable_credit"] is True
+    assert bootstrap["agents"][0]["namespace"] == args.route_namespace
+    assert bootstrap["agents"][0]["routing"]["namespace_uid"] == args.route_namespace_uid
+    assert (
+        config["deployment_id"]
+        != json.loads(
+            base64.b64decode(
+                load(tmp_path / "old-bundle/20-migrate.json")["items"][0]["data"]["config.json"]
+            )
+        )["deployment_id"]
+    )
+
+
+@pytest.mark.parametrize(
+    "version", [None, 455, "v0.0455", "v0.455\n", "v1.455", "v0.0", "v0.10000"]
+)
+def test_invalid_release_version_fails_before_private_bundle(tmp_path, manifest, version):
+    args = arguments(tmp_path, manifest)
+    args.release_version = version
+    with pytest.raises(ValueError, match="release version"):
+        render(args)
+    assert not (tmp_path / "bundle").exists()
+
+
+def test_release_label_binding_does_not_change_payload_or_future_legacy_render(tmp_path, manifest):
+    from scripts.release_pilot_kubernetes_bundle import _bind_release_labels
+
+    document = {
+        "metadata": {
+            "labels": {
+                "app.kubernetes.io/instance": "pilot-v0244",
+                "gpu-platform.example/release": "v0.244",
+            }
+        },
+        "data": {"private-input": "pilot-v0244 v0.244"},
+    }
+    _bind_release_labels(document, "v0.455")
+    assert document["data"] == {"private-input": "pilot-v0244 v0.244"}
+    args = arguments(tmp_path, manifest)
+    result = render(args)
+    assert result["release"] == "v0.244"
+    assert result["oidc_signing_kid"] == "pilot-v0244-key-1"
+    labels = load(tmp_path / "bundle/00-namespace.json")["items"][0]["metadata"]["labels"]
+    assert labels["gpu-platform.example/release"] == "v0.244"
+
+
+def test_parallel_independent_and_legacy_render_do_not_share_release_identity(tmp_path, manifest):
+    from concurrent.futures import ThreadPoolExecutor
+
+    def produce(version):
+        args = arguments(tmp_path, manifest)
+        args.output_directory = str(tmp_path / version)
+        args.release_version = version
+        receipt = render(args)
+        labels = load(Path(args.output_directory) / "00-namespace.json")["items"][0]["metadata"][
+            "labels"
+        ]
+        return receipt["release"], labels["gpu-platform.example/release"]
+
+    with ThreadPoolExecutor(max_workers=2) as pool:
+        assert list(pool.map(produce, ["v0.244", "v0.455"])) == [
+            ("v0.244", "v0.244"),
+            ("v0.455", "v0.455"),
+        ]
 
 
 @pytest.fixture

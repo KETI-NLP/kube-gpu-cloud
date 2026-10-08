@@ -1,4 +1,21 @@
-# v0.456 현재 — 실제 Unknown 원인 판정·권한/정산 gate 분리
+# v0.457 현재 — 기존 pilot 보존·독립 신규 설치 actual 기초 수용
+
+[설계](runtime-independent-install-v0457.md)/[검증](../evidence/runtime-independent-install-v0457-2026-10-08.json).
+기준 `261f8c6a210668e7a75e7e3956681da3c1176f8d`/schema062·제품454/image455 재사용·설치 도구457이다.
+사용자가 기존 pilot을 보존한 독립 신규 설치 수용 기준 변경을 승인했다. 아래 과거 same-target/원래 Unknown gate는 이력이며 새 설치 진행의 선행조건이 아니다.
+same-install은 새 설치 안에서 actual P1→P2→P3를 연결한다. 기존 Unknown 복구 성공·같은 tenant의 Credit 우회·목표 축소가 아니다.
+새 제품 `gpu-platform-pilot-release-v0457`/시험 `gpu-platform-pilot-trial-v0457`·fresh PG/Longhorn DB5Gi/archive1Gi·독립 TLS/OIDC를 생성했다.
+공식 migration→DB-owner bootstrap→check exit0·5역할 schema062·API/worker3 Ready·TLS live/ready200·12 installed module SHA·운영자/사용자 실제 `gpuctl whoami` exit0이다.
+최초 migration은 role catalog의 projected token 누락으로 exit2·부분 SQL62/역할5였다. 실패/원문을 보존하고 보정된 별도 Job에서 멱등 검증했다. scope worker 초기 exit1/restart1·현재 Ready도 기록했다.
+도구의 bounded release/labels/selectors·kid와 administrative projected identity/one-shot sidecar 종료를 보정했다. RBAC/host/GPU/native/source/회계 변경0이다.
+신규12·관련4파일 최종 **143 수집/실행/통과**·fail/error/skip0·새 /tmp PG다. 전체482파일 **12,908 수집만/실행0**·installed pytest0이다.
+제한환경 socket 거절 예비128pass/1fail/14error·중간25/141/142pass는 final에 합산하지 않는다. 실제 설치 검사와 pytest도 합산하지 않는다.
+기존8자원 UID/full spec·Secret data 해시/두 node·helper 보존·native TLS READ ONLY 중앙10:54:28→11:15:36 UTC 공통 집계 동일·Unknown 예약/hold1/usage·ledger0 유지다.
+SQL/lock63·원본11/동결45/native62/history·456 private14 보존·package 불변·보존35DB 접촉0이다.
+**다음 P1-O3:** 새 설치 신원/중앙 current 적격과 원래 pre-pin·독립 source를 공식 경로로 연결→actual root/member/GPU 철회·재시작/VMM/DMA/부분·전체 반환·사용자 LWS 비영 중앙 정산/claim·멀티노드다.
+그 뒤 같은 새 설치의 전체 API/CLI/worker 사용자 여정/실패·재시작→P3 복구/RPO/RTO/운영/RC·최종 전체 회귀다. 이번은 설치 기초/인증 읽기 수용이지 GPU·전체 P2/P3/첫 배포판 완료가 아니다.
+
+# v0.456 이력 — 실제 Unknown 원인 판정·권한/정산 gate 분리
 
 [설계](runtime-original-unknown-gate-v0456.md)/[검증](../evidence/runtime-original-unknown-gate-v0456-2026-10-08.json).
 기준 `0adf488`/schema062·제품454/API·worker/node455 유지다. 이번은 actual RO 진단·기존 회귀·문서 보정이며 구현/재배포0이다.

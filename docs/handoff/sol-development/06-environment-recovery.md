@@ -1,6 +1,19 @@
 # 06 — 환경·보존·실제 시험·장애 복구 인계
 
-## v0.456 현재 — 원래 Unknown 복구 입력 경계
+## v0.457 현재 — 기존 pilot 보존·신규 설치 복구 기준
+
+[설계](../../design/runtime-independent-install-v0457.md)/[검증](../../evidence/runtime-independent-install-v0457-2026-10-08.json).
+새 제품NS `gpu-platform-pilot-release-v0457` UID `d3d9de5e-9e19-42fb-97f1-72c7bd901433`, 시험NS `gpu-platform-pilot-trial-v0457` UID `69aa9e7b-89c3-406b-ac02-37d2b5ceafbe`다.
+새 DB PVC UID `bb330664-f5fd-4670-b190-2d0438810b2b`/5Gi, archive UID `f6b0fb99-1149-427b-9fb1-1523114bad11`/1Gi Longhorn·Bound이다. 둘 다 보존하며 자동 uninstall/정리하지 않는다.
+fresh TLS/DB roles/OIDC/tenant·기존 image455 캐시를 사용한다. 신규 in-cluster PG/TLS 역할 수용이지 외부 managed DB HA/backup/RPO/RTO 수용이 아니다.
+기존 product/systemNS·두 노드/helper/host parent·source437/key/token/outbox/네 S1·old DB/archive/Unknown·Credit는 그대로다. 기존8자원/중앙 RO 공통 집계 전후 동일을 확인했다.
+same-install은 새 설치의 P1→P2→P3 안에서 유지한다. 기존 Unknown 원문 부족을 신규 설치 선행조건으로 반복하지 않지만 원래 Unknown을 해제/복구 성공 처리하지 않는다.
+private `/tmp/gp457.terkdhpc`의0700 bundle/bundle-current/bundle-recovery·0600 inputs/history/로그/UID를 보존한다. 최초 exit2 migration과 수정된 별도 exit0 Job을 구분하며 timeout으로 Job을 삭제/재발행하지 않는다.
+Job TTL은 기존3600초다. live 객체의 장기 보존 보장은 없으므로 원래 terminal/log/UID 이력을 먼저 보존했다. 직접 cleanup0·DB/archive 원문 보존이다.
+initial scope worker exit1/restart1/current Ready를 기록한다. worker Ready는 실제 사용자 프로그램 처리·whole-host 재시작/복구/GPU 정산 수용과 다르다.
+다음 새 설치의 원래 authority/GPU/LWS 비영 정산→전체 사용자 여정→backup/restore/운영/RC 수용이다. 보존35DB 접촉0·첫 배포판 미완료다.
+
+## v0.456 이력 — 원래 Unknown 복구 입력 경계
 
 [설계](../../design/runtime-original-unknown-gate-v0456.md)/[검증](../../evidence/runtime-original-unknown-gate-v0456-2026-10-08.json).
 현재 두 node/API·worker 정상·actual image/node455 유지다. host 조합 승인 부족이 아니라 원래 실행의 적격 증거/current Credit gate다.

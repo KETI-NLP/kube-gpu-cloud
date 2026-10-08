@@ -1,6 +1,15 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
-## v0.456 현재 — 권한 승인과 누락 증거 구분·무익한 반복 제거
+## v0.457 현재 — 승인된 독립 설치 수용 기준을 적용
+
+[설계](runtime-independent-install-v0457.md)/[검증](../evidence/runtime-independent-install-v0457-2026-10-08.json).
+기존 pilot/DB/Unknown/원문/자원을 보존하고 새 설치의 처음 구성부터 P1→P2→P3를 수용한다는 사용자 결정을 적용한다.
+same-install은 새 설치 내부의 연속 증거이며 기존 tenant의 Credit 우회나 과거 Unknown 복구 주장이 아니다. 과거 원문 확보를 새 설치의 선행조건으로 반복하지 않는다.
+기존 official renderer/image/중앙 회계를 재사용했다. release projection·migration/check projected identity만 보정하고 RBAC/host/native·안전 조건을 낮추지 않았다.
+실제 새 DB migration/owner bootstrap/5역할 check·API/worker·TLS/두 gpuctl 인증 읽기를 완료했다. 실패한 원래 Job과 초기 restart는 별도 보존한다.
+다음 실제 새 source/원래 실행/GPU·비영 중앙 정산→같은 새 설치의 전체 P2 사용자 여정→P3/RC다. 선택 기능 추가·근거 없는 일정 약속·목표 완료 선언은 하지 않는다.
+
+## v0.456 이력 — 권한 승인과 누락 증거 구분·무익한 반복 제거
 
 [설계](runtime-original-unknown-gate-v0456.md)/[검증](../evidence/runtime-original-unknown-gate-v0456-2026-10-08.json).
 현재 실제 노드/API·worker와 권한은 정상이다. 원래 Unknown의 중앙 증거0과 기존 RO Credit guard409를 상세 판정했다.

@@ -1,6 +1,15 @@
 # GPU Platform — Python API/CLI 개발 저장소
 
-## v0.456 현재 — 실제 복구 gate 판정
+## v0.457 현재 — 승인된 독립 신규 설치의 실제 기초 수용
+
+[설계](docs/design/runtime-independent-install-v0457.md)/[검증](docs/evidence/runtime-independent-install-v0457-2026-10-08.json).
+기존 pilot/Unknown을 보존한 독립 신규 설치 수용으로 기준 변경을 승인받았다. same-install은 새 설치 안에서 P1→P2→P3를 연결한다.
+새 namespace/DB·archive PVC·OIDC·공식 migrate→DB-owner bootstrap→check·API/worker3 Ready·TLS200·실제 운영자/사용자 `gpuctl whoami`를 확인했다.
+renderer release/label 바인딩과 administrative projected identity를 보정했다. 기존 중앙 회계·권한 경계/SQL/lock/package 불변이다.
+신규12·관련4파일 **143 수집/실행/통과**·전체482파일12,908은 **수집만**이다. 최초 migration 실패/보정 Job 성공·scope worker restart1을 숨기지 않는다.
+기존 자원8개/중앙 RO 전후 집계 동일·Unknown 예약/hold1 유지다. 다음 새 설치의 실제 authority/GPU/LWS 비영 정산→전체 P2 여정→P3/RC·최종 회귀다. 첫 배포판 미완료다.
+
+## v0.456 이력 — 실제 복구 gate 판정
 
 [설계](docs/design/runtime-original-unknown-gate-v0456.md)/[검증](docs/evidence/runtime-original-unknown-gate-v0456-2026-10-08.json).
 제품454/API·worker/node455 유지·현재 두 노드/제품6Pod 정상이다. 이번은 actual RO 진단·기존 회귀·문서 증분이며 구현/재배포0이다.
