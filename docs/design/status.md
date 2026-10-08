@@ -1,4 +1,22 @@
-# v0.471 현재 — 같은 release frontend의 offline 빌드·capsule·설치 연결
+# v0.472 현재 — 기존 pilot 보존·새 frontend capsule의 실제 node 설치 수용
+
+[설계](runtime-kubelet-node-install-v0472.md)/[검증](../evidence/runtime-kubelet-node-install-v0472-2026-10-09.json).
+독립 설치457/schema062·제품 image455 유지·기존 node455 prefix 보존·새 v471 capsule prefix 실제 설치다.
+기존 공식 설치기 단일 실행·capsule v5/세 ELF/45artifact+manifest=46파일·674payload/7wheel/31dependency다.
+actual host Python3.12.3·fresh 모듈7/콘솔 도움말27·현재 frontend8모듈 SHA·host-runtime5옵션·containerd config dump exit0이다.
+실제 설치 smoke와 local 회귀를 구분·daemon/native GPU/primary 기동0·source458 old455 binding 재인수0이다.
+관련7파일 **215 수집/실행/통과**·단일 최종 실행·fail/error/skip0·51.89초·installed node pytest0이다.
+전체 **13,374 수집만/전수 실행0**·collection 도구 출력 잘림/terminal summary 기록·PG/API/UoW0·/tmp PG parent empty다.
+초기 로컬 집계/RO exec URL414/빈 mountpoint 오해는 원문 보존·수용 미가산·수정 후 actual 확인이다.
+원래 주체/node UID/boot/helper·새 제품4개 Ready·18:16:14 UTC configz2의 primary 기존 containerd/systemd·scoped class Absent다.
+같은 승인 security의 일회 installer Pod/label deny-all 정책 server dry-run/create→known UID 조건부 정리·CNI 실격리 수용 아님이다.
+새 prefix와 정확한 **빈 host stage leaf**만 추가·원래 mount/parent inventory·source437/458 35파일 SHA 보존이다.
+제품/scripts/tests·SQL/lock63·원본11/frozen45/native/history/직전 private49 보존·제품/보존35DB·GPU·source/credential 변경0이다.
+**다음 P1-O3 개발·시험:** 실제 사전 Pod/member/상속 FD·현재 source binding·effective scoped handler/route/CNI/NP·두 architecture node다.
+부분15-method primary/전역 RKE2 전환0·NET 추가 미답변/적용0·같은 새 설치 actual GPU/비영 기존 중앙 LWS 정산·멀티노드 잔여다.
+이어 same P2 offline/API·CLI·worker 사용자/복구→P3 운영/RPO/RTO/RC·전체 회귀·첫 배포판 미완료/날짜 확정 없음이다.
+
+# v0.471 이력 — 같은 release frontend의 offline 빌드·capsule·설치 연결
 
 [설계](runtime-kubelet-artifacts-v0471.md)/[검증](../evidence/runtime-kubelet-artifacts-v0471-2026-10-09.json).
 기존 pilot 보존·독립 설치457·schema062·actual image/node455 미재배포다.

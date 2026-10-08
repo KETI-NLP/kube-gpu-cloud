@@ -1,6 +1,16 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
-## v0.471 현재 — 빠진 frontend ELF를 기존 offline 설치 경로에 포함
+## v0.472 현재 — 같은 새 frontend 설치물을 실제 node에 수용
+
+[설계](runtime-kubelet-node-install-v0472.md)/[검증](../evidence/runtime-kubelet-node-install-v0472-2026-10-09.json).
+새 도구나 source/회계 대신 기존 v471 공식 capsule/설치기를 한 번 실행해 actual 새 prefix를 수용했다.
+이전 pilot/node455·source437/458 35파일·원래 mount/Unknown 보존·source binding 재인수/primary 전환0이다.
+actual host Python3.12.3·674payload/세 ELF/현재8모듈 SHA/도움말27·관련215pass·전체13,374 수집만이다.
+knownUID 임시 Pod/정책 정리·내용0의 정확한 host stage mountpoint는 보존·CNI/GPU/중앙 정산 수용은 아니다.
+다음 actual member/FD·current source binding/effective kubelet handler·두 architecture/CNI/NP→실제 GPU/비영 정산·멀티노드→same P2/P3/RC다.
+기존 pilot 보존·독립 설치457·image455 유지·선택 기능/조건 우회/목표 축소·날짜 확정 없음이다.
+
+## v0.471 이력 — 빠진 frontend ELF를 기존 offline 설치 경로에 포함
 
 [설계](runtime-kubelet-artifacts-v0471.md)/[검증](../evidence/runtime-kubelet-artifacts-v0471-2026-10-09.json).
 개발 fixture ELF를 실제 설치물로 혼동하지 않고 기존 세 도구의 pair v2/capsule v5로 연결했다.

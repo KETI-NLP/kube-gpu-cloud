@@ -1,6 +1,24 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
-## v0.471 현재 — 같은 release frontend 설치물 구현, actual member/FD·handler 수용 잔여
+## v0.472 현재 — 새 frontend capsule actual node 설치 수용, actual member/FD·handler 잔여
+
+[설계](../../design/runtime-kubelet-node-install-v0472.md)/[검증](../../evidence/runtime-kubelet-node-install-v0472-2026-10-09.json).
+완료: 기존 pilot/old455를 보존한 새 v471 content prefix 실제 offline 설치·payload674/세 ELF/current8모듈 SHA다.
+actual host Python3.12.3·7product/31dependency·fresh CLI 도움말27·actual node smoke·knownUID 임시 Pod/정책 정리다.
+관련215 수집/실행/통과(단일 실행·fail/error/skip0·51.89초)·전체13,374 수집만/전수 실행0·installed node pytest0이다.
+정확한 빈 host stage leaf는 보존·source35파일 SHA/원래 mount/parent inventory·이전 pilot과 source458 old455 binding 보존이다.
+제품 image455/primary 기존 containerd·RuntimeClass Absent·실제 GPU/정산 수용은 잔여다.
+
+1. **P1-O3 바로 다음 개발·시험:** 실제 사전 Pod/member wire·원래 inherited FD provision·현재 source/실행 binding이다.
+   effective scoped handler/route·CNI/NP·두 architecture node 실제 실행을 검증한다. 새 설치물만으로 source 인수하지 않는다.
+   부분15-method primary/전역 RKE2 전환0·node-global 영향/rollback 한정·기존 동일 승인 재질문 없음이다.
+2. same-install actual GPU/source/raw/head-ACK/current·철회/반환→같은 LWS 비영 기존 중앙 정산/claim·멀티노드다.
+   NET_ADMIN/NET_RAW 추가 미답변/적용0·artifact/Ready/Pod 삭제/404/fixture/ACK로 물리/정산 권위를 추정하지 않는다.
+3. same-install P2 full offline/API·CLI·worker 사용자/실패/복구→P3 운영/RPO/RTO/RC·전체 회귀다.
+
+제품/scripts/tests·SQL/lock/원본/동결/native/history/직전 private49·보존35DB/Unknown/source437/S1/PVC 보존·첫 배포판 미완료다.
+
+## v0.471 이력 — 같은 release frontend 설치물 구현, actual member/FD·handler 수용 잔여
 
 [설계](../../design/runtime-kubelet-artifacts-v0471.md)/[검증](../../evidence/runtime-kubelet-artifacts-v0471-2026-10-09.json).
 완료: 기존 builder/capsule/installer에 same creator overlay 세 ELF·native/Python/current wheels pin·v5/ELF architecture·불변 staging이다.
