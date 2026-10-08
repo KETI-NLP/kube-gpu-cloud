@@ -10,7 +10,7 @@ import os
 from typing import Any
 
 import grpc
-from gpu_platform_evidence.runtime_cri_queries import QueryScope, closed, prepare, result, wire
+from gpu_platform_evidence.runtime_cri_queries import QueryScope, closed, result, wire
 from gpu_platform_evidence.runtime_cri_wire import MAX_WIRE
 
 from gpu_platform_agent.runtime_bootstrap import RestoredRuntime
@@ -22,6 +22,7 @@ from gpu_platform_agent.runtime_gpu_host_execution import OriginalGPUHostExecuti
 from gpu_platform_agent.runtime_gpu_host_service import OriginalGPUHostService
 from gpu_platform_agent.runtime_gpu_node import GPUNode
 from gpu_platform_agent.runtime_handler import RuntimeHandler, SandboxRuntimeHandler
+from gpu_platform_agent.runtime_kubelet_outcome import cleanup_request, owned_review, query_request
 from gpu_platform_agent.runtime_permission_reader import CentralRuntimePermissions
 from gpu_platform_agent.runtime_sandbox_service import OriginalSandboxService
 from gpu_platform_agent.runtime_sandbox_source import (
@@ -136,7 +137,6 @@ def invoke(frame, method, raw):
             cid,
         )
         name = method.rsplit("/", 1)[1]
-        query = closed(raw, name + "Request")
         mutating = method in METHODS
         pod = name.endswith("PodSandbox") or name in {"PodSandboxStatus", "ListPodSandbox"}
         selected = (
@@ -146,19 +146,10 @@ def invoke(frame, method, raw):
         )
         operations: tuple[str, ...] = ("state",)
         if mutating:
-            identifier = query.pod_sandbox_id if pod else query.container_id
-            check(identifier == (sid if pod else cid) and bool(identifier))
-            if name == "StopContainer":
-                check(0 <= query.timeout <= 60)
-                operations = ("terminate", "kill") if query.timeout else ("kill",)
-            else:
-                operations = (
-                    ("kill", "delete") if name.startswith("Remove") else ("terminate", "kill")
-                )
-            requests = (wire(query),)
+            operations, requests = cleanup_request(scope, method, raw)
             plan = None
         else:
-            plan = prepare(scope, method, raw)
+            plan = query_request(scope, method, raw)
             requests = plan.requests
         parent = _pin(rpc["parent_pin"])
 
@@ -177,10 +168,7 @@ def invoke(frame, method, raw):
                     with h.authority.lease(h.native.target, operation):
                         h._binding()
                         snapshot = permissions._inspect(operation)  # Existing Owned phase.
-                        check(
-                            snapshot["permission_current"] is True
-                            and snapshot["ownership_current"] is True
-                        )
+                        owned_review(snapshot)
             frame._local()
             check(members(frame) == original)
 

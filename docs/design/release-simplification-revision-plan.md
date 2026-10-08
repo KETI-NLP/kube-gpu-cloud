@@ -1,6 +1,16 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
-## v0.468 현재 — 기존 공동 복구기를 공식 운영 CLI로 연결
+## v0.469 현재 — 원래 CRI 거절 의미를 구분·native 오류를 권위로 승격하지 않음
+
+[설계](runtime-kubelet-outcome-v0469.md)/[검증](../evidence/runtime-kubelet-outcome-v0469-2026-10-09.json).
+기존 원래 실행 단계/요청 계약/중앙 Owned 검토를 재사용하여 잘못된 요청과 failed/retiring/순서 오류·검증된 negative 권한을 구분한다.
+source/current/native/전송 불확실성은 그대로 unavailable·첫 실패 뒤 재발행/새 복구 권위·store/journal/회계 추가 없음이다.
+status0/1 보존·2..4 strict empty error frame·실제 현재 peer/nonce·잘못된 frame loss latch와 native lock 순서 유지다.
+관련335 pass(신규25 포함·단일 최종 실행)·Go race15최상위/20subcase 별도·전체13,305 수집만·actual 설치/whole-CRI/GPU 수용 아님이다.
+다음 actual Pod/member·상속 launcher/caps/NNP/effective scoped runtime/두 architecture/CNI→actual GPU/비영 정산·멀티노드→same P2/P3/RC다.
+기존 pilot 보존·독립 설치457 유지·전역 partial primary 설치/조건 우회/선택 기능/목표 축소 없음이다.
+
+## v0.468 이력 — 기존 공동 복구기를 공식 운영 CLI로 연결
 
 [설계](runtime-host-owned-command-v0468.md)/[검증](../evidence/runtime-host-owned-command-v0468-2026-10-09.json).
 새 fixture CLI/회계/journal/자격 발급기 대신 기존 공식 host-runtime의 Owned 전용3개 명령으로 연결했다.

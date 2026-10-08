@@ -229,7 +229,7 @@ def test_unknown_wire_rejected_before_native_read_and_no_poison(pipeline, daemon
     _, frame, query = started(pipeline)
     method = next(m for m in wire.METHODS if m.endswith("/" + kind))
     raw = query_wire(kind, scope(frame.value)) + b"\x98\x06\x01"
-    assert query(method, raw) == {"error": "UNAVAILABLE"}
+    assert query(method, raw) == {"error": "INVALID_ARGUMENT"}
     assert not daemon[1] and not frame.failed
     assert "raw" in query(method, query_wire(kind, scope(frame.value)))
 
@@ -240,7 +240,7 @@ def test_verbose_native_debug_never_exposed(pipeline, daemon, kind):
     method = next(m for m in wire.METHODS if m.endswith("/" + kind))
     q = wire.closed(query_wire(kind, scope(frame.value)), kind + "Request")
     q.verbose = True
-    assert query(method, wire.wire(q)) == {"error": "UNAVAILABLE"}
+    assert query(method, wire.wire(q)) == {"error": "INVALID_ARGUMENT"}
     assert not daemon[1] and not frame.failed
 
 
@@ -269,7 +269,7 @@ def test_foreign_query_denied_before_native_or_current_members_poison(pipeline, 
         q.image.image = "foreign"
     else:
         q.filter.image.image = "foreign"
-    assert query(method, wire.wire(q)) == {"error": "UNAVAILABLE"}
+    assert query(method, wire.wire(q)) == {"error": "INVALID_ARGUMENT"}
     assert not daemon[1] and not frame.failed
 
 

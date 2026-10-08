@@ -1,4 +1,24 @@
-# v0.468 현재 — 원래 공동 Owned 복구의 공식 조회·검사·정리 명령
+# v0.469 현재 — 원래 CRI 오류·전제조건·검증된 Owned 거절 구분
+
+[설계](runtime-kubelet-outcome-v0469.md)/[검증](../evidence/runtime-kubelet-outcome-v0469-2026-10-09.json).
+기존 pilot 보존·독립 설치457·schema062·actual image/node455 미재배포다.
+기존 ingress/Go/원래 execution stage·scoped request contract·중앙 Owned reader/native journals만 재사용한다.
+원래 요청 거절은 INVALID_ARGUMENT·failed/retiring/단계 순서는 FAILED_PRECONDITION·검증된 중앙 Owned bool false만 PERMISSION_DENIED다.
+전송/current/native 응답 유실·원문/하위 gRPC 상태·판단 불가는 UNAVAILABLE·첫 실패 뒤 생성 재발행0·새 상태/회계/권위 없음이다.
+status0/1 보존·2..4 추가·nonzero body empty·nonce/current peer/pidfd/rights/truncation/unknown-frame loss latch 보존이다.
+같은 검증 release Python/Go 쌍만 수용·혼합 버전/whole-CRI restart/물리 반환/정산 권위 없음이다.
+관련6파일 **335 수집/실행/통과**(신규25 포함·단일 최종 실행·fail/error/skip0·255.48초)다.
+Go race2패키지 최상위15(helper-only1)/하위20 별도 통과·초기25/중단90/직전 Go 결과 미가산이다.
+전체493파일 **13,305 수집만/전수 실행0**·installed 수용0·Ruff/format8/mypy4/gofmt2/고정 descriptor 통과다.
+실제 로컬 Go/HTTP2/Unix/pidfd·creator/source/native/중앙 권한 양성은 TEST·이번 PG/API/UoW 실행0·전용 PG parent empty다.
+SQL/lock63·원본11/frozen45·native64 중62/Go manifests/descriptor·중앙 reader·history/직전 private22 보존·보존35DB/제품DB/클러스터 접촉0이다.
+**다음 P1-O3:** 사전 Pod/member actual wire·상속 launcher/caps/NNP·effective scoped handler/두 architecture artifact/CNI·NP·유실/경쟁/재시작을 연결·시험한다.
+원래 signed 공동 복구 CLI/이번 오류 경계는 자동 namespace 진입/whole-CRI/kubelet 재시작 수용이 아니다.
+부분15-method primary 설치/전역 RKE2 전환0·NET_ADMIN/NET_RAW 추가 미답변/적용0·동일 기존 승인 재질문 없음이다.
+같은 새 설치 actual GPU/source/raw/head-ACK/current→같은 LWS 비영 기존 중앙 정산/claim·멀티노드→same P2/P3/RC·전체 회귀다.
+첫 배포판 미완료·완료한 설치 반복/선택 기능/목표 축소·근거 없는 날짜 확정 없음이다.
+
+# v0.468 이력 — 원래 공동 Owned 복구의 공식 조회·검사·정리 명령
 
 [설계](runtime-host-owned-command-v0468.md)/[검증](../evidence/runtime-host-owned-command-v0468-2026-10-09.json).
 기존 pilot 보존·독립 설치457·schema062·actual image/node455 미재배포다.

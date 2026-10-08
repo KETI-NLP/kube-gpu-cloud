@@ -1,10 +1,11 @@
 """Read-only same-owner CRI queries, no discovery or alternate state authority."""
 
 import grpc
-from gpu_platform_evidence.runtime_cri_queries import METHODS, QueryScope, prepare, result
+from gpu_platform_evidence.runtime_cri_queries import METHODS, QueryScope, result
 from gpu_platform_evidence.runtime_cri_wire import MAX_WIRE
 
 from gpu_platform_agent.runtime_gpu_host_execution import OriginalGPUHostExecution, _bytes, _pin
+from gpu_platform_agent.runtime_kubelet_outcome import query_request
 from gpu_platform_agent.scoped_runc import opened
 
 
@@ -14,7 +15,7 @@ def query(execution, method, raw):
     # Same stage/current/resource lock. This is ACTIVE-original read routing;
     # revoked/failed whole-owner Owned stop/recovery is a separate existing path.
     with execution.lock:
-        execution.current()
+        execution._local()
         rpc = execution.value["rpc"]
         scope = QueryScope(
             _bytes(rpc["sandbox_request_base64"], MAX_WIRE),
@@ -23,7 +24,7 @@ def query(execution, method, raw):
             None if execution.sandbox_target is None else execution.sandbox_target.container_id,
             execution.created_id,
         )
-        plan = prepare(scope, method, raw)
+        plan = query_request(scope, method, raw)
         parent = _pin(rpc["parent_pin"])
 
         def current():

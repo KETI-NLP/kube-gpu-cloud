@@ -245,7 +245,7 @@ def test_real_grpc_foreign_bytes_reject_without_effect_or_poison(pipeline, opera
     raw = requests(frame)[operation]
     bad = {"empty": b"", "unknown": raw + b"\x98\x06\x01", "foreign": b"TEST-foreign"}[change]
     before = [e for e in events if e.endswith(".run")]
-    assert query(module.METHODS[operation], bad) == {"error": "UNAVAILABLE"}
+    assert query(module.METHODS[operation], bad) == {"error": "INVALID_ARGUMENT"}
     assert not frame.failed and [e for e in events if e.endswith(".run")] == before
     assert "raw" in query(module.METHODS[operation], raw)
 
@@ -281,7 +281,7 @@ def test_streaming_extra_request_never_reaches_original_owner(pipeline):
     _, frame, events, _, _, query, *_ = pipeline
     before = list(events)
     assert query(module.METHODS[0], requests(frame)[0], stream=True, service=False) == {
-        "error": "UNAVAILABLE"
+        "error": "INVALID_ARGUMENT"
     }
     assert events == before
 
@@ -301,8 +301,8 @@ def test_original_response_uncertainty_never_retries_native_rpc(pipeline, stage)
         return result
 
     port.run = lost
-    for _ in range(2):
-        assert query(module.METHODS[stage], requests(frame)[stage]) == {"error": "UNAVAILABLE"}
+    assert query(module.METHODS[stage], requests(frame)[stage]) == {"error": "UNAVAILABLE"}
+    assert query(module.METHODS[stage], requests(frame)[stage]) == {"error": "FAILED_PRECONDITION"}
     assert frame.failed and events.count(name + ".run") == 1
 
 
@@ -379,7 +379,7 @@ def test_bad_backend_reply_latches_transport_without_dispatch_or_retry(pipeline,
     elif bad == "short":
         reply = b""
     elif bad == "status":
-        reply = prefix + b"\x02"
+        reply = prefix + b"\xff"
     elif bad == "error-body":
         reply = prefix + b"\x01not-empty"
     elif bad == "oversize":

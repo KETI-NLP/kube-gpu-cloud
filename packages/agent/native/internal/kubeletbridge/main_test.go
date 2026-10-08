@@ -2,8 +2,34 @@ package main
 
 import (
 	"golang.org/x/sys/unix"
+	"google.golang.org/grpc/codes"
+	"google.golang.org/grpc/status"
 	"testing"
 )
+
+func TestClosedOriginalRefusalCodesNoNativeStatusForwarding(t *testing.T) {
+	for _, tc := range []struct {
+		name    string
+		outcome byte
+		code    codes.Code
+		message string
+	}{
+		{"success", 0, codes.OK, ""},
+		{"legacy-unavailable", 1, codes.Unavailable, "RuntimeKubeletOutcomeUnavailable"},
+		{"request", 2, codes.InvalidArgument, "RuntimeKubeletRequestRejected"},
+		{"original-precondition", 3, codes.FailedPrecondition, "RuntimeKubeletOriginalPreconditionRequired"},
+		{"owned-denial", 4, codes.PermissionDenied, "RuntimeKubeletOwnedPermissionDenied"},
+		{"future-unknown", 5, codes.Unavailable, "RuntimeKubeletOutcomeUnavailable"},
+		{"invalid", 255, codes.Unavailable, "RuntimeKubeletOutcomeUnavailable"},
+	} {
+		t.Run(tc.name, func(t *testing.T) {
+			err := outcomeError(tc.outcome)
+			if status.Code(err) != tc.code || status.Convert(err).Message() != tc.message {
+				t.Fatal("unbounded refusal mapping", err)
+			}
+		})
+	}
+}
 
 func TestInterruptedReplyObservationDoesNotRedispatch(t *testing.T) {
 	for _, tc := range []struct {

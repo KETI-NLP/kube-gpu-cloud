@@ -1,0 +1,221 @@
+{
+  "version": "v0.469",
+  "schema": "062",
+  "base_commit": "cb6e41768903d0e8815d4a3013c0026b862c3fcc",
+  "evidence_level": "real local compiled Go/HTTP2/Unix/pidfd/peer/FD and private gRPC TEST daemon children; creator/services/source/native/current central permissions are TEST ports; no actual GPU/cluster or PostgreSQL/API/UoW run",
+  "independent_install_preserving_old_pilot": true,
+  "installed_runtime_redeploy": 0,
+  "previous_image_node": "v0.455 not revalidated by this local increment",
+  "contract": {
+    "same_original_ingress_execution_stage_and_request_contracts": true,
+    "no_native_or_error_text_based_refusal_inference": true,
+    "original_strict_request_validation_not_new_parser_or_permission_provider": true,
+    "original_confirmed_tuple_only_with_existing_fresh_rechecks": true,
+    "first_native_uncertainty_unavailable_followup_creation_precondition": true,
+    "failed_retiring_or_out_of_order_from_retained_original_metadata_only": true,
+    "original_central_Owned_nonce_binding_current_response_only_for_specific_denial": true,
+    "missing_nonbool_or_unvalidated_snapshot_never_specific_permission_denial": true,
+    "post_effect_denial_not_zero_effect_receipt": true,
+    "existing_native_signed_handlers_journals_and_outer_lease_order_unchanged": true,
+    "status_bytes": {
+      "0": "OK metadata only",
+      "1": "UNAVAILABLE uncertain/current/transport/native",
+      "2": "INVALID_ARGUMENT original request",
+      "3": "FAILED_PRECONDITION original failed/retiring/order",
+      "4": "PERMISSION_DENIED validated central Owned negative"
+    },
+    "original_MAGIC_nonce_header_25_MAX_32768_and_method_opcodes_1_to_15_preserved": true,
+    "all_nonzero_error_frames_empty": true,
+    "unknown_or_nonempty_error_packet_latches_transport_no_redispatch": true,
+    "valid_refusal_not_transport_latch": true,
+    "current_peer_parent_pidfd_after_backend_and_extra_unary_checked": true,
+    "same_release_Python_Go_pair_required_mixed_release_acceptance": false,
+    "official_signed_Owned_CLI_remains_separate_from_error_meanings": true,
+    "actual_kubelet_CRI_whole_owner_restart_accepted": false,
+    "new_SQL": 0,
+    "new_accountant": 0,
+    "new_journal_or_key": 0,
+    "new_source_or_positive_provider": 0,
+    "execution_authority_verified": false,
+    "physical_release_verified": false,
+    "settlement_authorized": false
+  },
+  "results": {
+    "related_collected": 335,
+    "related_executed": 335,
+    "related_passed": 335,
+    "related_files": 6,
+    "new_cases": 25,
+    "fail": 0,
+    "error": 0,
+    "skip": 0,
+    "one_all_green_run": true,
+    "junit_seconds": 255.429,
+    "whole_collected": 13305,
+    "whole_files": 493,
+    "whole_executed": 0,
+    "installed_executed": 0,
+    "PostgreSQL_API_UoW_executed": 0,
+    "fixture_parent_empty": true,
+    "retained35DB_contact": 0,
+    "earlier_results_not_added": true,
+    "checks": {
+      "ruff": "All checks passed!",
+      "format": "8 files already formatted",
+      "mypy": "Success: no issues found in 4 source files",
+      "gofmt": "",
+      "descriptor": "CRI upstream schema and generated descriptor: current",
+      "source_sha256": {
+        "packages/agent/src/gpu_platform_agent/runtime_kubelet_outcome.py": "b59fd331a0c0f737a1720bb0721b067187732216f66d98fd90974e2b22d8d19b",
+        "packages/agent/src/gpu_platform_agent/runtime_kubelet_ingress.py": "292fd069970de071701c580386f3e1bd56bba935be2ed1c389dc1982d07cd1a4",
+        "packages/agent/src/gpu_platform_agent/runtime_kubelet_queries.py": "530cb2ab300146f5f01daaa900106435e0ff89fcb022eef0daa48df73c58fbf3",
+        "packages/agent/src/gpu_platform_agent/runtime_kubelet_owned.py": "53c0c90bc14a58e7ac96aba8708f96e590d0044cf268751cbeaab6194f3f7b93",
+        "tests/test_runtime_kubelet_outcome.py": "e1a101deafb97b1691416f1f60f9642fb21b16e338c4a3a8231d1344e0403cf0",
+        "tests/test_runtime_kubelet_ingress.py": "31761a75bf3af736b6f53df6f2564c1e593500985035adc52fa2a0a646abb442",
+        "tests/test_runtime_kubelet_queries.py": "df65153d675a58f0048c8e4cacc6a3dd3e7b8329e11c9e406164f337e4646d3f",
+        "tests/test_runtime_kubelet_owned.py": "64c698a5a892a3353d9241c2bfd67726ca9fd9f6022a582514a94e1fec8a32eb",
+        "packages/agent/native/internal/kubeletbridge/main.go": "e0a85d55bf8841ddd0b742ff0f18f1594b92f01ee9241ada1756c718dcff46bc",
+        "packages/agent/native/internal/kubeletbridge/main_test.go": "055d720a60b277de3caf48e6e1b4b165e4f9296ffc05e97456d6e7503ecc3f73"
+      }
+    },
+    "Go_race": {
+      "packages": 2,
+      "top_level_passed": 15,
+      "subcases_passed": 20,
+      "helper_only_top_level": 1,
+      "new_top_level": 1,
+      "new_subcases": 7,
+      "fail": 0,
+      "skip": 0
+    }
+  },
+  "preservation": {
+    "SQL_and_lock": 63,
+    "original_documents": 11,
+    "frozen_files": 45,
+    "native_total": 64,
+    "native_original_unchanged": 62,
+    "native_existing_changed": 2,
+    "central_permission_reader_unchanged": true,
+    "prior_private_references": 22,
+    "historical_raw_preserved": true,
+    "retained35DB_contact": 0
+  },
+  "intermediate_results": {
+    "initial_new_25_passed": 25,
+    "initial_new_run_not_latest_final_source": true,
+    "initial_Go_race_not_added_to_final": true,
+    "explicit_interrupted_related_passed": 90,
+    "explicit_interrupted_related_accepted": false,
+    "interruption_reason": "stabilized generic original-precondition message; prior run started before final source",
+    "no_test_failure_in_initial_or_interrupted_runs": true,
+    "final_related_one_stable_all_green_run": true,
+    "all_intermediate_counts_excluded": true
+  },
+  "actual_activity": {
+    "cluster_requests": 0,
+    "cluster_resource_changes": 0,
+    "product_DB_contact": 0,
+    "retained35DB_contact": 0,
+    "PostgreSQL_API_UoW_executed": 0,
+    "runtime_host_install": 0,
+    "global_RKE2_kubelet_containerd_configuration_change": 0,
+    "actual_GPU_or_source_effects": 0,
+    "real_credentials_contact_or_output": 0,
+    "existing_pilot_Unknown_historical_signed_raw_and_prior_evidence_unchanged": true,
+    "NET_ADMIN_NET_RAW_additional_question_unanswered_and_applied": 0
+  },
+  "remaining": {
+    "P1_O3": "pre-pinned Pod/member actual wire and inherited launcher/caps/NNP; effective scoped handler/two architecture artifacts/CNI/NP; same-install actual GPU/source raw/head-ACK/current and same LWS nonzero central settlement/claim and multinode",
+    "P2": "same independent installation full offline/API/CLI/worker/user failure/restart journey",
+    "P3": "same-install recovery/operations/RPO/RTO/release-candidate and whole regression",
+    "first_release_complete": false
+  },
+  "private_references": [
+    {
+      "path": "/tmp/gp469.5OtbfShs/audit.py",
+      "sha256": "5f313a2b323e23428aef2de217214fb45c197dfd41c56a35c133095f833bf796",
+      "bytes": 7624
+    },
+    {
+      "path": "/tmp/gp469.5OtbfShs/documentation-validation.json",
+      "sha256": "26bbd35adeceef20d2047e25d7c22b4ff518485a98983350328b3082c0bd4e29",
+      "bytes": 183
+    },
+    {
+      "path": "/tmp/gp469.5OtbfShs/final-tests.log",
+      "sha256": "f851611bd5cc77a0d94b2d168d882072962cef10cc0c60896dcd98911c0783ae",
+      "bytes": 1311
+    },
+    {
+      "path": "/tmp/gp469.5OtbfShs/final-tests.xml",
+      "sha256": "41212b6fadc9c1e370075648fca3b43e6a82aa69d6b4a2cbfa87018d2fe3bd75",
+      "bytes": 87602
+    },
+    {
+      "path": "/tmp/gp469.5OtbfShs/first-related.log",
+      "sha256": "f95942777c94e201333594a7822c6960db2e2fdb0167a8a2c32119dcd4f2a0ef",
+      "bytes": 1254
+    },
+    {
+      "path": "/tmp/gp469.5OtbfShs/first-related.xml",
+      "sha256": "a271c6507f28e1de2121f713e967b549d39c5486d6786c8aa518ca35471861f6",
+      "bytes": 14496
+    },
+    {
+      "path": "/tmp/gp469.5OtbfShs/full-collection-final.log",
+      "sha256": "dfc67d55bbed444e597e5e68f89c7567a91263cce0ab80d280ffa88ff9e6d3bd",
+      "bytes": 3483982
+    },
+    {
+      "path": "/tmp/gp469.5OtbfShs/full-collection.log",
+      "sha256": "a66b8b4e9ff29dc57dc428d104b72c88d0e233e7b88a4a997519febfe8e424ab",
+      "bytes": 3483982
+    },
+    {
+      "path": "/tmp/gp469.5OtbfShs/go-race-final.jsonl",
+      "sha256": "4a015542e6653a448852394a75ea0a1ae35924bd8bc499efb88346e6eaeb31fb",
+      "bytes": 33369
+    },
+    {
+      "path": "/tmp/gp469.5OtbfShs/go-race.jsonl",
+      "sha256": "e21616c0aa3f7ab14545af3c4dcbc3d380eca84eed3a287152e425691c6ae2ed",
+      "bytes": 33345
+    },
+    {
+      "path": "/tmp/gp469.5OtbfShs/initial.log",
+      "sha256": "05457f758e65c13984ff7d4a4491ed8e3c8fc66d5cf75257691be55bcb7c4bcd",
+      "bytes": 979
+    },
+    {
+      "path": "/tmp/gp469.5OtbfShs/initial.xml",
+      "sha256": "310283f72b4108e48299fd2bf1db4e374f6f98f1e74b8891b1219f9c4311833e",
+      "bytes": 4231
+    },
+    {
+      "path": "/tmp/gp469.5OtbfShs/protection.json",
+      "sha256": "69213f1cd9c0c73fbec2983dc2804b865944656439066df04a4a165ec0257085",
+      "bytes": 310
+    },
+    {
+      "path": "/tmp/gp469.5OtbfShs/publication.py",
+      "sha256": "999d5aef4f0995b6eccbaefea34eb865fbbe823411780bdb6c44992e782181be",
+      "bytes": 4488
+    },
+    {
+      "path": "/tmp/gp469.5OtbfShs/related-collection.log",
+      "sha256": "9431f5b6ef20b6e15a3b5024c227137d23dc2a0d8a5f92e2f77c8c41c10f8cae",
+      "bytes": 74834
+    },
+    {
+      "path": "/tmp/gp469.5OtbfShs/results.json",
+      "sha256": "9f07ca288ed784b22233282b2970b0304095ff5cb8fb6d010bc998e4e25e4f45",
+      "bytes": 2220
+    },
+    {
+      "path": "/tmp/gp469.5OtbfShs/static-checks.json",
+      "sha256": "fc4d561b5773b38ce3c33bfb84fdd3239c3243b39d5c78f69245a361185d8c71",
+      "bytes": 1514
+    }
+  ]
+}

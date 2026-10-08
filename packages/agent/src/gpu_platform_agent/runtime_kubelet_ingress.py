@@ -17,6 +17,12 @@ from gpu_platform_evidence.runtime_cri_wire import MAX_WIRE, message
 from gpu_platform_agent.runtime_cri_peer import KernelProcessHandle, ShimIdentity
 from gpu_platform_agent.runtime_cri_transport import peer
 from gpu_platform_agent.runtime_gpu_host_execution import OriginalGPUHostExecution
+from gpu_platform_agent.runtime_kubelet_outcome import (
+    REFUSALS,
+    KubeletIngressError,
+    KubeletRequestError,
+    creation_request,
+)
 from gpu_platform_agent.runtime_kubelet_owned import METHODS as OWNED_METHODS
 from gpu_platform_agent.runtime_kubelet_owned import READS as OWNED_READS
 
@@ -31,11 +37,6 @@ METHODS = (
     + QUERY_METHODS
     + OWNED_METHODS
 )
-
-
-class KubeletIngressError(ValueError):
-    def __init__(self):
-        super().__init__("RuntimeKubeletOutcomeUnavailable")
 
 
 def check(value):
@@ -174,7 +175,12 @@ class OriginalKubeletIngress:
         with self.lock:
             try:
                 check(type(method) is str and method in METHODS)
-                check(type(raw) is bytes and len(raw) <= MAX_WIRE)
+                self._transport_current()
+                if type(raw) is not bytes or len(raw) > MAX_WIRE:
+                    raise KubeletRequestError()
+                if method in METHODS[:3]:
+                    with self.execution.lock:
+                        creation_request(self.execution, method, raw, self.responses.get(method))
                 owned = method in OWNED_METHODS or (
                     method in OWNED_READS and (self.execution.failed or self.execution.retiring)
                 )
@@ -215,6 +221,10 @@ class OriginalKubeletIngress:
                 # Retain confirmed metadata before a late revoke/client loss.
                 self.current()
                 return response
+            except KubeletIngressError as rejected:
+                if type(rejected) in REFUSALS:
+                    raise
+                raise KubeletIngressError() from None
             except Exception:
                 raise KubeletIngressError() from None
 
@@ -243,8 +253,9 @@ class OriginalKubeletIngress:
                 status, result = 0, b""
                 try:
                     result = self.dispatch(METHODS[raw[24] - 1], raw[HEADER:])
-                except KubeletIngressError:
-                    status = 1
+                except KubeletIngressError as rejected:
+                    check(type(rejected) is KubeletIngressError or type(rejected) in REFUSALS)
+                    status = rejected.outcome
                 reply = MAGIC + raw[8:24] + bytes([status]) + result
                 check(self.channel.sendmsg([reply]) == len(reply))
                 return status == 0

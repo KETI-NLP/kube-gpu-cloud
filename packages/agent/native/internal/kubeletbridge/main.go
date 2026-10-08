@@ -27,6 +27,23 @@ const header = 25
 var magic = []byte("GPCRI1\x00\x00")
 var unavailable = status.Error(codes.Unavailable, "RuntimeKubeletOutcomeUnavailable")
 
+// These are sanitized refusal meanings from the retained original owner, NOT
+// native outcomes or permission to free/retry/rebuild anything. Legacy 0/1 stay.
+func outcomeError(outcome byte) error {
+	switch outcome {
+	case 0:
+		return nil
+	case 2:
+		return status.Error(codes.InvalidArgument, "RuntimeKubeletRequestRejected")
+	case 3:
+		return status.Error(codes.FailedPrecondition, "RuntimeKubeletOriginalPreconditionRequired")
+	case 4:
+		return status.Error(codes.PermissionDenied, "RuntimeKubeletOwnedPermissionDenied")
+	default:
+		return unavailable
+	}
+}
+
 func live(fd int) bool {
 	for attempt := 0; attempt < 8; attempt++ {
 		ready, err := unix.Poll([]unix.PollFd{{Fd: int32(fd), Events: unix.POLLIN}}, 0)
@@ -129,8 +146,14 @@ func (b *bridge) handle(_ interface{}, stream grpc.ServerStream) error {
 		return unavailable
 	}
 	var raw, extra []byte
-	if stream.RecvMsg(&raw) != nil || stream.RecvMsg(&extra) != io.EOF {
-		return unavailable // Unary only; never dispatch an extra stream message.
+	if stream.RecvMsg(&raw) != nil {
+		return unavailable
+	}
+	if err := stream.RecvMsg(&extra); err != io.EOF {
+		if err == nil && stream.Context().Err() == nil && creatorport.Current(stream.Context()) == nil && live(b.parentFD) {
+			return outcomeError(2) // Confirmed extra unary message; no Python dispatch.
+		}
+		return unavailable // A transport error is not a validated malformed request.
 	}
 	b.mu.Lock()
 	defer b.mu.Unlock()
@@ -162,12 +185,15 @@ func (b *bridge) handle(_ interface{}, stream grpc.ServerStream) error {
 			}
 		}
 	}
-	if err != nil || count != 0 || flags&(unix.MSG_TRUNC|unix.MSG_CTRUNC) != 0 || n < header || n > maximum+header || !bytes.Equal(reply[:8], magic) || !bytes.Equal(reply[8:24], nonce) || reply[24] > 1 || (reply[24] == 1 && n != header) {
+	if err != nil || count != 0 || flags&(unix.MSG_TRUNC|unix.MSG_CTRUNC) != 0 || n < header || n > maximum+header || !bytes.Equal(reply[:8], magic) || !bytes.Equal(reply[8:24], nonce) || reply[24] > 4 || (reply[24] != 0 && n != header) {
 		b.lost = true
 		return unavailable
 	}
-	if reply[24] == 1 || stream.Context().Err() != nil || creatorport.Current(stream.Context()) != nil || !live(b.parentFD) {
+	if stream.Context().Err() != nil || creatorport.Current(stream.Context()) != nil || !live(b.parentFD) {
 		return unavailable
+	}
+	if err := outcomeError(reply[24]); err != nil {
+		return err
 	}
 	response := reply[header:n]
 	return stream.SendMsg(&response) // Client response loss never repeats dispatch.

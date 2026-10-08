@@ -136,7 +136,7 @@ def test_explicit_idempotent_rpc_repetition_checks_permissions_even_after_remove
     before = len(permissions)
     assert len(calls) == 2 and frame.retiring
     state["permission"] = False
-    assert query(method, raw) == {"error": "UNAVAILABLE"}
+    assert query(method, raw) == {"error": "PERMISSION_DENIED"}
     assert len(calls) == 2 and len(permissions) > before
 
 
@@ -167,14 +167,16 @@ def test_foreign_or_unknown_cleanup_never_retires_or_calls_native(retained, meth
     raw = (
         request(method, cid="f" * 64) if change == "foreign" else request(method) + b"\x98\x06\x01"
     )
-    assert query(method, raw) == {"error": "UNAVAILABLE"}
+    assert query(method, raw) == {"error": "INVALID_ARGUMENT"}
     assert not calls and not frame.retiring and not frame.failed
 
 
 @pytest.mark.parametrize("timeout", [-1, 61, 2**63 - 1])
 def test_stop_timeout_bound_never_retires_or_calls_native(retained, timeout):
     _, frame, query, _, calls, _, _ = retained
-    assert query(owned.METHODS[0], request(owned.METHODS[0], timeout)) == {"error": "UNAVAILABLE"}
+    assert query(owned.METHODS[0], request(owned.METHODS[0], timeout)) == {
+        "error": "INVALID_ARGUMENT"
+    }
     assert not calls and not frame.retiring
 
 
@@ -195,7 +197,7 @@ def test_original_owned_response_loss_no_automatic_retry_and_no_relaunch(retaine
     assert query(method, request(method)) == {"error": "UNAVAILABLE"}
     assert len(calls) == 1 and frame.retiring and not frame.failed
     assert query(queries.ingress_tests.module.METHODS[0], queries.requests(frame)[0]) == {
-        "error": "UNAVAILABLE"
+        "error": "FAILED_PRECONDITION"
     }
     state["fail"] = None
     assert query(method, request(method)) == {"raw": ""} and len(calls) == 2
@@ -222,7 +224,9 @@ def test_post_effect_revoke_or_replacement_preserves_uncertainty_not_success(
         return owned.wire(value)
 
     state["fail"] = revoke
-    assert query(owned.METHODS[0], request(owned.METHODS[0])) == {"error": "UNAVAILABLE"}
+    assert query(owned.METHODS[0], request(owned.METHODS[0])) == {
+        "error": "PERMISSION_DENIED" if change in {"permission", "ownership"} else "UNAVAILABLE"
+    }
     assert len(calls) == 1 and frame.retiring and not frame.failed
 
 
