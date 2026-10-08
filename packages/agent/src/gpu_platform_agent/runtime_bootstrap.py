@@ -272,8 +272,12 @@ def retain(handler, *, key_file):
         raise RuntimeBootstrapError() from None
 
 
-def load(directory, expected_sha256):
-    """Validate fixed installation receipt; never recapture changed native pins."""
+def receipt(directory, expected_sha256):
+    """Original signed metadata only; no private journal key/native OS read.
+
+    Trusted installation hash and retained directory pin still apply. This
+    cannot restore a runtime, adopt a PID or supply current authority.
+    """
     sha(expected_sha256)
     with opened(directory, directory=True) as fd:
         raw = read_at(fd)
@@ -299,9 +303,19 @@ def load(directory, expected_sha256):
         )
         check(body["profile"] == PROFILE and body["directory"] == directory)
         DirectoryPin(**body["directory_pin"]).matches(fd)
+        sha(body["public_key"])
+        verify_signed(envelope, body["public_key"], DOMAIN)
+        return body
+
+
+def load(directory, expected_sha256):
+    """Validate fixed installation receipt; never recapture changed native pins."""
+    body = receipt(directory, expected_sha256)
+    with opened(directory, directory=True) as fd:
+        DirectoryPin(**body["directory_pin"]).matches(fd)
+        check(hashlib.sha256(read_at(fd)).hexdigest() == expected_sha256)
         key = key_at(body["key_file"])
         check(public_key(key) == body["public_key"])
-        verify_signed(envelope, body["public_key"], DOMAIN)
         sandbox = "sandbox_spec" in body
         check(("gpu_native_installation" in body) == ("gpu_permissions" in body))
         check(not sandbox or "gpu_native_installation" not in body)

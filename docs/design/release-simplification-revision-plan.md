@@ -1,6 +1,26 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
-## v0.443 현재 — 종료 뒤 사라진 unit/program 재검사 강제 제거
+## v0.444 현재 — owner 유실 뒤 committed Close 원문 복구
+
+[설계](runtime-allocation-raw-recovery-v0444.md)/[검증](../evidence/runtime-allocation-raw-recovery-v0444-2026-10-08.json).
+기준 `df85abbf12935d5924393ea78abf5aaf5f672e2b`/개발444/schema062·actual 제품435/node436은 보존 이력이다.
+원래 bootstrap/public key·exclusive noncreating lock으로 native journal을 읽기 전용 검증한다.
+이미 committed된 Close 원문만 원래 source/outbox에 복사하고 기존 publisher/lookup-before-retry/ACK/중앙 회계를 재사용한다.
+미커밋 Close·owner/handle 부재·deadline으로 종료나 반환을 만들지 않는다. claim/Unknown/Credit/quota/slot 유지다.
+새 종료 사실 발행과 이미 커밋된 원문 재전송 조건을 분리했다. 재전송에 살아 있는 runtime/binary/bundle/private native key를 요구하지 않는다.
+original installation hash·public signature·기존 private lock/schema/source policy/current credential과 중앙 relay 검사는 유지한다.
+중복 회계기/임시 SQL/새 권위·owner/handle adoption 없이 기존 publisher/outbox/ACK를 공유한다.
+신규33·고정1,339·관련19파일 source/새 offline prefix 각각 **651 수집/실행/통과**·fail/error/skip0이다.
+원래4 Popen씩 terminal·699.566/690.991초·raw ID648/기존 import-time UUID3 정규화 후651 동일·원래 차이를 보존한다.
+7제품31의존성 offline wheel·제품 module374는 새 prefix다. TEST 의존성/scripts bridge이며 공식 P2 여정은 미수용이다.
+Ruff/format1,175/mypy569·전체470파일 **12,387은 수집만**·최종 전체 회귀 실행0(관련651 별도)이다.
+예비 JSON text/bytes·bootstrap inode 검사와 ACK 기대 오류를 보정했다. 원래 예비9 중8통과/1실패·보정 tail7통과는 최종 수에 합산하지 않는다.
+actual cluster/host/resource/credential/DB 연결·변경0·보존35DB 접촉0·444 actual 배포0이다.
+SQL/lock63·원본11/동결45/native62/history·v443 private72를 대조했다. 실제 GPU 반환/fence/정산 수용은 아니다.
+다음 P1-O3 독립 launch-fence/deadline/physical-release producer/원래 중앙 적격→공식 rollout/same LWS·GPU·전체 반환·비영 정산·멀티노드→P2/P3/RC다.
+첫 배포판 미완료·동일 승인 host 조합 재질문/NET 확대·SQL/timeout·새 tenant/project 우회 없음이다.
+
+## v0.443 이력 — 종료 뒤 사라진 unit/program 재검사 강제 제거
 
 [설계](runtime-gpu-allocation-retired-v0443.md)/[검증](../evidence/runtime-gpu-allocation-retired-v0443-2026-10-08.json).
 명시 retired 종료는 원래 held pidfd의 양성 exit·원래 cgroup2 inode unlink/Empty를 사용한다. pathname 부재 fallback이 아니다.

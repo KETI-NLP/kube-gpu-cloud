@@ -12,10 +12,10 @@ from datetime import datetime
 
 from gpu_platform_evidence import canonical, digest
 from gpu_platform_evidence import runtime_dispatch as contract
-from gpu_platform_evidence.allocation_authority import snapshot
 from gpu_platform_evidence.node_observation import public_key
 from gpu_platform_evidence.runtime_allocation import INTENT
 
+from gpu_platform_agent import runtime_allocation_raw as raw
 from gpu_platform_agent.allocation_outbox import decode
 from gpu_platform_agent.runtime_allocation_head import RuntimeAllocationHeadReader
 from gpu_platform_agent.runtime_dispatch_journal import RuntimeDispatchAuthority
@@ -85,42 +85,23 @@ class RuntimeAllocationPublisher:
         check(not self.box.status()["quarantined"])
 
     def _original(self, value):
-        snapshot(value, self.box.registered)
-        check(value["session_id"] == self.session_id)
-        allocation = value["allocation"]
-        check(self.target.matches_allocation(allocation))
-        if allocation["ended_at"] is not None:
-            closed = self.authority.journal.state().get("gpu_allocation_close")
-            check(closed is not None and closed["snapshot"] == value)
-        check(
-            all(
-                allocation[k] == v
-                for k, v in {
-                    "rank": self.target.rank,
-                    "allocation_id": self.target.allocation_id,
-                    "generation": self.target.generation,
-                    "group_id": self.target.group_id,
-                    "attempt_id": str(self.target.binding.attempt_id),
-                    "pod_uid": self.target.pod_uid,
-                    "container_id": self.target.container_id,
-                }.items()
-            )
+        raw.original(
+            value, self.authority.journal.state(), self.box.registered, self.target, self.session_id
         )
 
     def _prefix(self):
         self._binding()
         self.box.validate()
-        rows = self.authority.journal.state().get("allocation_snapshots", [])
-        for row in rows:
-            check(row["registered"] == self.box.registered)
-            self._original(row["snapshot"])
+        state = self.authority.journal.state()
+        rows = state.get("allocation_snapshots", [])
+        expected = raw.projected(state, self.box.registered, self.target, self.session_id)
         local = self.box.c.execute(
             "SELECT session,seq,raw FROM snapshots ORDER BY session,seq"
         ).fetchall()
-        check(len(local) <= len(rows))
-        for (sid, seq, raw), row in zip(local, rows, strict=False):
+        check(len(local) <= len(expected))
+        for (sid, seq, encoded), row in zip(local, expected, strict=False):
             check(sid == self.session_id and seq == row["snapshot"]["sequence"])
-            check(decode(raw) == row["snapshot"])
+            check(decode(encoded) == row["snapshot"])
         return rows, len(local)
 
     def _recover(self):

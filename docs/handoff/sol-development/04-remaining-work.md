@@ -1,6 +1,32 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
-## v0.443 우선 진행
+## v0.444 현재 — owner 유실 뒤 committed Close 원문 복구
+
+[설계](../../design/runtime-allocation-raw-recovery-v0444.md)/[검증](../../evidence/runtime-allocation-raw-recovery-v0444-2026-10-08.json).
+기준 `df85abbf12935d5924393ea78abf5aaf5f672e2b`/개발444/schema062·actual 제품435/node436은 보존 이력이다.
+원래 bootstrap/public key·exclusive noncreating lock으로 native journal을 읽기 전용 검증한다.
+이미 committed된 Close 원문만 원래 source/outbox에 복사하고 기존 publisher/lookup-before-retry/ACK/중앙 회계를 재사용한다.
+미커밋 Close·owner/handle 부재·deadline으로 종료나 반환을 만들지 않는다. claim/Unknown/Credit/quota/slot 유지다.
+다음 순서의 필수 티켓만 진행한다.
+
+1. **P1-O3 독립 fact producer/원래 중앙 적격:** launch-fence/deadline/physical-release 원문을 원래 source/custody와 연결한다.
+   Close 자체가 미커밋이고 handles가 유실된 경우는 별도 독립 사실이 필요하다. 이번 raw replay를 양성 종료/반환으로 보지 않는다.
+   실패·권한/owner/source 유실·race/restart·부분 반환/비영 중앙 정산 시험을 묶는다.
+2. **same 실제 사용자 수용:** 공식 최신 제품/node rollout/current UID/권한/영향을 확인한 뒤 적격 same LWS/GPU·모든 allocation 반환·비영 정산·멀티노드/진척/ETA/중지/drain을 수용한다.
+3. **same P2→P3:** offline TLS/분리 DB/migrate→owner bootstrap→check/API·CLI·worker→복구/운영/RPO/RTO/RC·최종 전체 회귀다.
+
+완료한 committed Close 원문 복구를 다시 구현하지 않는다. 과거 CPU Unknown과 새 GPU 증거를 분리한다.
+신규33·고정1,339·관련19파일 source/새 offline prefix 각각 **651 수집/실행/통과**·fail/error/skip0이다.
+원래4 Popen씩 terminal·699.566/690.991초·raw ID648/기존 import-time UUID3 정규화 후651 동일·원래 차이를 보존한다.
+7제품31의존성 offline wheel·제품 module374는 새 prefix다. TEST 의존성/scripts bridge이며 공식 P2 여정은 미수용이다.
+Ruff/format1,175/mypy569·전체470파일 **12,387은 수집만**·최종 전체 회귀 실행0(관련651 별도)이다.
+예비 JSON text/bytes·bootstrap inode 검사와 ACK 기대 오류를 보정했다. 원래 예비9 중8통과/1실패·보정 tail7통과는 최종 수에 합산하지 않는다.
+actual cluster/host/resource/credential/DB 연결·변경0·보존35DB 접촉0·444 actual 배포0이다.
+SQL/lock63·원본11/동결45/native62/history·v443 private72를 대조했다. 실제 GPU 반환/fence/정산 수용은 아니다.
+다음 P1-O3 독립 launch-fence/deadline/physical-release producer/원래 중앙 적격→공식 rollout/same LWS·GPU·전체 반환·비영 정산·멀티노드→P2/P3/RC다.
+첫 배포판 미완료·동일 승인 host 조합 재질문/NET 확대·SQL/timeout·새 tenant/project 우회 없음이다.
+
+## v0.443 이력
 
 [설계](../../design/runtime-gpu-allocation-retired-v0443.md)/[검증](../../evidence/runtime-gpu-allocation-retired-v0443-2026-10-08.json).
 같은 creator가 원래 kernel handles를 유지한 deadline 후 종료/Close 재전송을 로컬 구현했다. 신규68 포함 관련 source/새 prefix 각각693 수집/실행/통과·전체12,354 수집만이다.

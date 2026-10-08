@@ -1,8 +1,25 @@
 # GPU Platform — Python API/CLI 개발 저장소
 
+## v0.444 현재 — owner 유실 뒤 committed Close 원문 복구
+
+[설계](docs/design/runtime-allocation-raw-recovery-v0444.md)/[검증](docs/evidence/runtime-allocation-raw-recovery-v0444-2026-10-08.json).
+기준 `df85abbf12935d5924393ea78abf5aaf5f672e2b`/개발444/schema062·actual 제품435/node436은 보존 이력이다.
+원래 bootstrap/public key·exclusive noncreating lock으로 native journal을 읽기 전용 검증한다.
+이미 committed된 Close 원문만 원래 source/outbox에 복사하고 기존 publisher/lookup-before-retry/ACK/중앙 회계를 재사용한다.
+미커밋 Close·owner/handle 부재·deadline으로 종료나 반환을 만들지 않는다. claim/Unknown/Credit/quota/slot 유지다.
+신규33·고정1,339·관련19파일 source/새 offline prefix 각각 **651 수집/실행/통과**·fail/error/skip0이다.
+원래4 Popen씩 terminal·699.566/690.991초·raw ID648/기존 import-time UUID3 정규화 후651 동일·원래 차이를 보존한다.
+7제품31의존성 offline wheel·제품 module374는 새 prefix다. TEST 의존성/scripts bridge이며 공식 P2 여정은 미수용이다.
+Ruff/format1,175/mypy569·전체470파일 **12,387은 수집만**·최종 전체 회귀 실행0(관련651 별도)이다.
+예비 JSON text/bytes·bootstrap inode 검사와 ACK 기대 오류를 보정했다. 원래 예비9 중8통과/1실패·보정 tail7통과는 최종 수에 합산하지 않는다.
+actual cluster/host/resource/credential/DB 연결·변경0·보존35DB 접촉0·444 actual 배포0이다.
+SQL/lock63·원본11/동결45/native62/history·v443 private72를 대조했다. 실제 GPU 반환/fence/정산 수용은 아니다.
+다음 P1-O3 독립 launch-fence/deadline/physical-release producer/원래 중앙 적격→공식 rollout/same LWS·GPU·전체 반환·비영 정산·멀티노드→P2/P3/RC다.
+첫 배포판 미완료·동일 승인 host 조합 재질문/NET 확대·SQL/timeout·새 tenant/project 우회 없음이다.
+
 **개발 인계:** [GPT-5.6-Sol High 상세 인계서](docs/handoff/sol-development/README.md)에서 전체 구조·현재 계약·구현 위치·남은 티켓·시험/환경 복구 안내를 읽는다. 기준 인계는 `bae0e6a` / v0.93 / schema053이고, 최신 구현은 status 상단과 `git log -1`을 따른다.
 
-현재 개발 v0.443/schema062: [원래 pidfd·cgroup kernel 종료 복구](docs/design/runtime-gpu-allocation-retired-v0443.md).
+이력 개발 v0.443/schema062: [원래 pidfd·cgroup kernel 종료 복구](docs/design/runtime-gpu-allocation-retired-v0443.md).
 같은 creator의 retained pidfd exit와 kernel inode unlink/Empty를 검증하며 기존 Close/outbox/회계를 재사용한다. claim/Credit은 해제하지 않는다.
 신규68 포함 관련 source/새 offline prefix 각각693 수집/실행/통과·fail/error/skip0이다. 원래 terminal은 [검증](docs/evidence/runtime-gpu-allocation-retired-v0443-2026-10-08.json)이다.
 전체12,354 수집만·actual 연결/배포0·제품435/node436은 직전 이력이다. 실제 GPU 반환/whole-owner handle 유실 복구는 남아 있다.
