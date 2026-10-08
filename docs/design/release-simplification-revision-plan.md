@@ -1,6 +1,16 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
-## v0.463 현재 — 기존 owner를 재사용하는 인증 진입점·관측 중단 보정
+## v0.464 현재 — 원래 daemon 조회 재사용·정리 경로 분리
+
+[설계](runtime-kubelet-queries-v0464.md)/[검증](../evidence/runtime-kubelet-queries-v0464-2026-10-08.json).
+같은 creator/native socket의 조회8개를 기존 실행 lock/current에 연결했다. 별도 daemon/store/accountant/journal/SQL 없음이다.
+ID/image를 IO 전에 한정·native 응답은 fresh parsed 의미만·unknown/debug/foreign·무시된 duplicate wire 전달 없음이다.
+active 조회와 철회/Unknown의 Owned 상태/Stop/Remove를 분리한다. 생성 권한 검사로 회수를 막거나 새 조회/absence를 물리 권위로 쓰지 않는다.
+신규54/관련342 pass·race14최상위(helper1)/13subcase 별도·actual 전역 설정/cluster/host 설치 변경0이다.
+다음 필수 Owned lifecycle/복구·actual kubelet/member/런처·CNI/native→GPU 비영 중앙 정산/멀티노드→same P2/P3/RC다.
+기존 pilot 보존·독립 신규 설치457 기준 유지·metadata 반복/선택 기능 확대·부분 server primary 설치·첫 배포판 완료 선언 없음이다.
+
+## v0.463 이력 — 기존 owner를 재사용하는 인증 진입점·관측 중단 보정
 
 [설계](runtime-kubelet-ingress-v0463.md)/[검증](../evidence/runtime-kubelet-ingress-v0463-2026-10-08.json).
 원래 creator gate를 root UID로 완화하지 않고 사전 고정 kubelet pidfd/상속 listener→같은 Python owner의3단계만 연결했다.

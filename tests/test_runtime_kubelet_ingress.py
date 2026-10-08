@@ -202,7 +202,7 @@ def test_real_grpc_same_original_execution_three_stages_and_confirmed_reply_repl
 ):
     ingress, frame, events, _, _, query, *_ = pipeline
     responses = []
-    for method, raw in zip(module.METHODS, requests(frame), strict=True):
+    for method, raw in zip(module.METHODS[:3], requests(frame), strict=True):
         response = query(method, raw)
         assert "raw" in response
         responses.append(response)
@@ -222,7 +222,7 @@ def test_real_grpc_same_original_execution_three_stages_and_confirmed_reply_repl
     assert responses[2]["raw"] == ""
     before = [e for e in events if e.endswith(".run")]
     frame.restart_workers()
-    for method, raw, previous in zip(module.METHODS, requests(frame), responses, strict=True):
+    for method, raw, previous in zip(module.METHODS[:3], requests(frame), responses, strict=True):
         assert query(method, raw) == previous
     assert [e for e in events if e.endswith(".run")] == before
     assert (
@@ -263,10 +263,10 @@ def test_same_uid_foreign_process_is_denied_before_python_dispatch_listener_surv
 @pytest.mark.parametrize(
     "method",
     [
-        "/runtime.v1.RuntimeService/Version",
+        "/runtime.v1.RuntimeService/UpdateRuntimeConfig",
         "/runtime.v1.RuntimeService/StopContainer",
         "/runtime.v1.RuntimeService/RemoveContainer",
-        "/runtime.v1.RuntimeService/PodSandboxStatus",
+        "/runtime.v1.RuntimeService/ContainerStats",
         "/foreign.v1.Service/Create",
     ],
 )

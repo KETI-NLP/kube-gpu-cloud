@@ -11,6 +11,7 @@ import os
 import socket
 import threading
 
+from gpu_platform_evidence.runtime_cri_queries import METHODS as QUERY_METHODS
 from gpu_platform_evidence.runtime_cri_wire import MAX_WIRE, message
 
 from gpu_platform_agent.runtime_cri_peer import KernelProcessHandle, ShimIdentity
@@ -23,7 +24,7 @@ METHODS = (
     "/runtime.v1.RuntimeService/RunPodSandbox",
     "/runtime.v1.RuntimeService/CreateContainer",
     "/runtime.v1.RuntimeService/StartContainer",
-)
+) + QUERY_METHODS
 
 
 class KubeletIngressError(ValueError):
@@ -169,6 +170,12 @@ class OriginalKubeletIngress:
                 check(type(method) is str and method in METHODS)
                 check(type(raw) is bytes and len(raw) <= MAX_WIRE)
                 self.current()
+                if method in QUERY_METHODS:
+                    from gpu_platform_agent.runtime_kubelet_queries import query
+
+                    response = query(self.execution, method, raw)
+                    self.current()
+                    return response  # Native status/absence is NEVER cached.
                 if method in self.responses:
                     request, response = self.responses[method]
                     check(raw == request and self._response(method) == response)

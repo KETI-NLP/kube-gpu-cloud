@@ -9,5 +9,8 @@ The retained Apache-2.0 [license](../LICENSE) applies.
 `api.pb` is the locked grpcio-tools 1.84.0/protobuf 7.35.1 FileDescriptorSet.
 Reproduce/check with `python scripts/runtime_cri_proto.py [--check]`.
 The product loads it in a private pool, never the global descriptor registry.
-Only the original CPU sandbox request/response is used; the schema is not a
-generic RPC service, runtime installer, source or allocation/fence authority.
+The original Run/Create/Start wire and scoped runtime/container/sandbox/image
+read wire use this descriptor. Reads restrict the original IDs/images before IO
+and validate complete responses; CRI readiness/state/absence is not native GPU,
+fence, physical-return or settlement proof. The schema is not a runtime installer
+or an arbitrary RPC/authority provider.

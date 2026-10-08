@@ -1,6 +1,18 @@
 # 06 — 환경·보존·실제 시험·장애 복구 인계
 
-## v0.463 현재 — ingress 상속 custody·확정 응답과 Unknown 구분
+## v0.464 현재 — fresh scoped 조회와 Unknown/Owned 경계
+
+[설계](../../design/runtime-kubelet-queries-v0464.md)/[검증](../../evidence/runtime-kubelet-queries-v0464-2026-10-08.json).
+active query는 같은 original lock/current/socket/source를 IO 전후 확인·응답 캐시/자동 retry 없음이다.
+미발행 빈 metadata만 허용·원래 Run 응답 유실/failed/Unknown은 빈 목록으로 바꾸지 않는다.
+native 상태/Ready/이미지·목록 부재는 GPU 반환/fence/정산 권위가 아니다. 철회/Unknown 상태·Stop/Remove는 기존 Owned 경로 연결이 다음이다.
+close는 metadata만·borrowed handles/native/source/예약/Credit/slot 유지·whole-owner loss는 기존 signed 복구다.
+actual cluster/host 설치/DB/GPU/source/key/자격 접촉·변경0·image/node455 유지·기존 pilot/새 설치457/source458/scope459 보존이다.
+private `/tmp/gp464.LeKtPm7o` 원문/실패/JUnit/audit 보존·PG 필요 없음/보존35DB0·SQL/lock63/원본11/frozen45/history/직전44 보존이다.
+actual 전에 scope TTL/신원/권한·effective primary endpoint/두 artifact/CNI·NP를 확인·부분11-method server primary 설치 없음이다.
+전역 변경은 기존 Pod 영향/롤백 별도 한정·NET_ADMIN/NET_RAW 추가 미답변/적용0·기존 승인 재질문 없음이다.
+
+## v0.463 이력 — ingress 상속 custody·확정 응답과 Unknown 구분
 
 [설계](../../design/runtime-kubelet-ingress-v0463.md)/[검증](../../evidence/runtime-kubelet-ingress-v0463-2026-10-08.json).
 사전 고정 원래 kubelet/Go child pidfd·creator socketpair를 같은 실행에 한 번 retain한다. 재생성/re-enrollment로 failed 포트를 복구하지 않는다.

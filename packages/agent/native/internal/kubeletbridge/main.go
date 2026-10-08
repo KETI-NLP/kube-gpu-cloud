@@ -98,6 +98,22 @@ func (b *bridge) handle(_ interface{}, stream grpc.ServerStream) error {
 		operation = 2
 	case "/runtime.v1.RuntimeService/StartContainer":
 		operation = 3
+	case "/runtime.v1.RuntimeService/Version":
+		operation = 4
+	case "/runtime.v1.RuntimeService/Status":
+		operation = 5
+	case "/runtime.v1.RuntimeService/PodSandboxStatus":
+		operation = 6
+	case "/runtime.v1.RuntimeService/ListPodSandbox":
+		operation = 7
+	case "/runtime.v1.RuntimeService/ContainerStatus":
+		operation = 8
+	case "/runtime.v1.RuntimeService/ListContainers":
+		operation = 9
+	case "/runtime.v1.ImageService/ImageStatus":
+		operation = 10
+	case "/runtime.v1.ImageService/ListImages":
+		operation = 11
 	default:
 		return status.Error(codes.Unimplemented, "RuntimeKubeletMethodUnavailable")
 	}

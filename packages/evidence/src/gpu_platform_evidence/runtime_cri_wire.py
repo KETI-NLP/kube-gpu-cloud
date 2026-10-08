@@ -27,6 +27,22 @@ def message(name):
             "StartContainerResponse",
             "CreateContainerRequest",
             "CreateContainerResponse",
+            "VersionRequest",
+            "VersionResponse",
+            "StatusRequest",
+            "StatusResponse",
+            "PodSandboxStatusRequest",
+            "PodSandboxStatusResponse",
+            "ListPodSandboxRequest",
+            "ListPodSandboxResponse",
+            "ContainerStatusRequest",
+            "ContainerStatusResponse",
+            "ListContainersRequest",
+            "ListContainersResponse",
+            "ImageStatusRequest",
+            "ImageStatusResponse",
+            "ListImagesRequest",
+            "ListImagesResponse",
         }
     )
     return message_factory.GetMessageClass(_pool.FindMessageTypeByName("runtime.v1." + name))

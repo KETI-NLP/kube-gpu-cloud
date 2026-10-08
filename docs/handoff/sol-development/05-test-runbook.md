@@ -1,6 +1,19 @@
 # 05 — 개발·시험·빌드·증거 기록 실행 안내
 
-## v0.463 현재 — 실제 로컬 Unix/HTTP2/pidfd·original TEST 실행
+## v0.464 현재 — original query·실제 local Unix gRPC/Go/pidfd
+
+[설계](../../design/runtime-kubelet-queries-v0464.md)/[검증](../../evidence/runtime-kubelet-queries-v0464-2026-10-08.json).
+private `/tmp/gp464.LeKtPm7o`: `release-tests.xml/log` 관련8파일342/new54·`whole-collection.log`487파일13,123 수집만이다.
+관련 query/ingress/creator_lease/cri_wire/gpu_host_execution/stages/startup/launch_envelope 시험이다.
+`go-race-tests.jsonl/stderr`: 두 Go package14최상위(helper1)/13subcase·pytest와 합산하지 않는다.
+실제 local inherited kernel/Unix/HTTP2/고정 gRPC socket과 TEST kubelet/daemon 응답·source/native를 구분한다.
+초기/pin 진단 각각1setup error·fixture를 original prefix/state/containerd.sock에 보정·중간50/review 이전342를 final에 합산하지 않는다.
+Go offline readonly/GOPROXY·GOSUMDB off·`GPU_PLATFORM_NATIVE_GO_MODCACHE=/tmp/gp313.SOURCE/go-mod`·새 private build cache다.
+시험 umask022/기존 image0755 gate 유지·부모0700/로그·JUnit0600이다. Ruff/format6/mypy4/gofmt1/descriptor 통과다.
+이번 PG 필요 없음/보존35DB0/actual cluster·GPU/installed·whole 실행0·SQL/lock63/원본11/frozen45/history/직전 private44 보존이다.
+다음 Owned 철회/Unknown 상태·Stop/Remove/whole-owner 복구의 유실/경쟁/재시작→actual kubelet/CNI/source/GPU/LWS 비영 정산/멀티노드→same P2/P3/RC다.
+
+## v0.463 이력 — 실제 로컬 Unix/HTTP2/pidfd·original TEST 실행
 
 [설계](../../design/runtime-kubelet-ingress-v0463.md)/[검증](../../evidence/runtime-kubelet-ingress-v0463-2026-10-08.json).
 private `/tmp/gp463.csFU6lwp`: `release-tests.xml/log` 관련7파일288/new50·`verified-collection.log`486파일13,069 수집만이다.

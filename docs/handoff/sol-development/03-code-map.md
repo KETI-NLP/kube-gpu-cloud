@@ -1,6 +1,16 @@
 # 03 — 코드·시험 수정 위치 지도
 
-## v0.463 현재 — inherited kubelet ingress·같은 원래 실행
+## v0.464 현재 — 같은 원래 실행의 CRI query wire/adapter
+
+[설계](../../design/runtime-kubelet-queries-v0464.md)/[검증](../../evidence/runtime-kubelet-queries-v0464-2026-10-08.json).
+`runtime_cri_queries.py`: 순수 original QueryScope/Plan·닫힌 wire·IO 전 ID/image 한정·native 응답 검증/canonical 출력이다.
+`runtime_kubelet_queries.py`: 같은 OriginalGPUHostExecution lock/current·원래 parent/socket pin→동일 Unix gRPC 조회·캐시/자동 retry0이다.
+`runtime_cri_wire.py`: 고정 descriptor 조회 message16개 허용·기존 creation canonical 검사/descriptor bytes 불변이다.
+`runtime_kubelet_ingress.py`와 `native/internal/kubeletbridge/main.go`: 기존 생성 opcode1..3 보존/조회4..11 추가다.
+`tests/test_runtime_kubelet_queries.py` 신규54·기존 ingress method fixture 범위 갱신·관련342 pass/실제 local transport다.
+다음 기존 Owned 철회/Unknown 상태·Stop/Remove/복구·actual kubelet/member·상속 런처/CNI/native다. 중앙 회계/권한/SQL/journal 변경0이다.
+
+## v0.463 이력 — inherited kubelet ingress·같은 원래 실행
 
 [설계](../../design/runtime-kubelet-ingress-v0463.md)/[검증](../../evidence/runtime-kubelet-ingress-v0463-2026-10-08.json).
 `runtime_kubelet_ingress.py`: original handles/ELF/socket/current·정확한 bytes·확정 metadata/cache/lock·Unknown/close 경계다.

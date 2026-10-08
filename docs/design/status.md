@@ -1,4 +1,23 @@
-# v0.463 현재 — 사전 고정 kubelet ingress·원래 실행·확정 응답
+# v0.464 현재 — 같은 원래 daemon의 CRI 조회8개 연결
+
+[설계](runtime-kubelet-queries-v0464.md)/[검증](../evidence/runtime-kubelet-queries-v0464-2026-10-08.json).
+기존 pilot 보존·독립 설치457·schema062·actual image/node455 미재배포다.
+사전 고정 kubelet/원래 creator ingress에 Version/Status/sandbox·container 상태·목록/image 조회8개를 연결했다.
+원래 ID/image를 native IO 전에 한정·같은 단계 lock/current/source/권한/socket pin을 전후 재검사·캐시/자동 재전송0이다.
+native 상태는 검증된 parsed 의미만 전달·unknown/verbose/foreign 거절·미발행 빈 metadata와 failed/Unknown 구분이다.
+신규54·관련8파일 **342 수집/실행/통과**·fail/error/skip0·Go race14최상위(helper1)/13subcase 별도 통과다.
+전체487파일 **13,123 수집만/실행0**·installed0·Ruff/format6/mypy4/gofmt1/descriptor 통과다. 중간 결과를 합산하지 않는다.
+SQL/lock63·원본11/frozen45/history/직전 private44 보존·native 기존63 불변/분기1 수정·api.proto/api.pb/Go manifests 불변이다.
+실제 local Go/HTTP2/Unix/pidfd와 TEST kubelet/daemon 응답·생성/source/native를 구분한다.
+이번 actual cluster/host 설치/DB/GPU/source/key/자격 접촉·변경0·PG 필요 없음·보존35DB0·새 회계/SQL/journal 없음이다.
+**다음 P1-O3:** 기존 Owned 권한/journal으로 철회/Unknown 상태·StopContainer/RemoveContainer/StopPodSandbox/RemovePodSandbox·whole-owner 복구를 연결·시험한다.
+active 조회는 그 정리/복구가 아니다. 현재11-method 부분 server를 primary endpoint로 설치하지 않는다.
+사전 Pod/member actual wire·상속 런처/caps/NNP·현재 primary endpoint/두 node artifact/CNI·NP를 대조한다.
+전역 RKE2/containerd 변경은 별도 영향/롤백 한정·NET_ADMIN/NET_RAW 미답변/적용0·기존 승인 재질문 없음이다.
+같은 새 설치의 scope TTL/policy/image/placement/route/network→FIRST/source/native/GPU·같은 LWS 비영 중앙 정산/claim·멀티노드→same P2/P3/RC·전체 회귀다.
+첫 배포판 미완료·완료 날짜 확정 근거 없음이다.
+
+# v0.463 이력 — 사전 고정 kubelet ingress·원래 실행·확정 응답
 
 [설계](runtime-kubelet-ingress-v0463.md)/[검증](../evidence/runtime-kubelet-ingress-v0463-2026-10-08.json).
 기존 pilot 보존·독립 설치457·schema062·actual image/node455 미재배포다.

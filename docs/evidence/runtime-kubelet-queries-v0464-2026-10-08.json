@@ -1,0 +1,239 @@
+{
+  "version": "v0.464",
+  "schema": "062",
+  "base_commit": "1683a611799f80daf30f60758264108347e380f8",
+  "evidence_level": "real local kernel/Unix/Go/HTTP2/pinned gRPC socket; TEST kubelet/daemon replies/execution/source/native",
+  "independent_install_preserving_old_pilot": true,
+  "installed_image_node": "v0.455 unchanged",
+  "contract": {
+    "read_methods": [
+      "Version",
+      "Status",
+      "PodSandboxStatus",
+      "ListPodSandbox",
+      "ContainerStatus",
+      "ListContainers",
+      "ImageStatus",
+      "ListImages"
+    ],
+    "same_original_execution_and_private_daemon": true,
+    "original_creator_gate_preserved": true,
+    "current_and_socket_pins_before_and_after_IO": true,
+    "original_IDs_and_images_bound_before_IO": true,
+    "unissued_empty_metadata_only": true,
+    "failed_or_Unknown_unissued_empty_denied": true,
+    "verbose_and_unknown_wire_denied": true,
+    "native_response_canonicalized_not_state_synthesized": true,
+    "query_cache": 0,
+    "automatic_read_retry": 0,
+    "native_creation_retry": 0,
+    "new_accountant": 0,
+    "new_journal": 0,
+    "new_SQL": 0,
+    "Owned_revoked_failed_lifecycle_connected": false
+  },
+  "results": {
+    "collected": 342,
+    "executed": 342,
+    "passed": 342,
+    "new_cases": 54,
+    "files": 8,
+    "fail": 0,
+    "error": 0,
+    "skip": 0,
+    "warnings": 2,
+    "junit_seconds": 156.28,
+    "whole_collected": 13123,
+    "whole_files": 487,
+    "whole_executed": 0,
+    "installed_executed": 0,
+    "go_race": {
+      "top_level_passed": 14,
+      "subcases_passed": 13,
+      "helper_only": 1,
+      "packages_passed": 2
+    },
+    "PostgreSQL_needed": false,
+    "retained35DB_contact": 0,
+    "earlier_results_not_added": true,
+    "checks": {
+      "ruff": "All checks passed!",
+      "format": "6 files already formatted",
+      "mypy": "Success: no issues found in 4 source files",
+      "gofmt": "",
+      "descriptor": "CRI upstream schema and generated descriptor: current"
+    },
+    "source_sha256": {
+      "packages/evidence/src/gpu_platform_evidence/runtime_cri_wire.py": "5b1ed51c68c5502b4fed0f13c151f3055ed99cb62de4abe4f08fbf933f8c0ffb",
+      "packages/evidence/src/gpu_platform_evidence/runtime_cri_queries.py": "029de4b89d731d1d2e29a5a44d8a55a23af66d0a496228627e8950d31763e211",
+      "packages/agent/src/gpu_platform_agent/runtime_kubelet_queries.py": "de1810fde2495d941e816fceaa3d494c67411f0dcf2a53175580ab621c55cc7f",
+      "packages/agent/src/gpu_platform_agent/runtime_kubelet_ingress.py": "a6b6a60b26f7d8cc95a7152d05e2c80a6403216035b10309cac4a6442dad6783",
+      "tests/test_runtime_kubelet_queries.py": "4b8d4841931ed4155b9a938b055c22cfff8697baa78ce1938d155d3036dbf4a0",
+      "tests/test_runtime_kubelet_ingress.py": "2fa79533e0e520e9bd35cd4a42c45d49c0b3b4f97455d889d90e02072bb87d7a",
+      "packages/agent/native/internal/kubeletbridge/main.go": "171820725b4461d0967116e9d7a8977ef30cd1c2ec6b5965e1e725a1d5c93479"
+    }
+  },
+  "earlier_terminal_results_not_added": {
+    "initial": {
+      "tests": 1,
+      "failures": 0,
+      "errors": 1,
+      "skipped": 0,
+      "passed": 0
+    },
+    "pin": {
+      "tests": 1,
+      "failures": 0,
+      "errors": 1,
+      "skipped": 0,
+      "passed": 0
+    },
+    "layout": {
+      "tests": 50,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "passed": 50
+    },
+    "final": {
+      "tests": 342,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "passed": 342
+    },
+    "release": {
+      "tests": 342,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "passed": 342
+    }
+  },
+  "protection": {
+    "SQL_and_lock": 63,
+    "original_documents": 11,
+    "frozen_files": 45,
+    "native_unchanged": 63,
+    "native_changed": [
+      "packages/agent/native/internal/kubeletbridge/main.go"
+    ],
+    "native_added": 0,
+    "pinned_CRI_descriptor_preserved": true,
+    "previous_private_references": 44,
+    "historical_raw_preserved": true,
+    "retained35DB_contact": 0
+  },
+  "actual": {
+    "cluster_contact": 0,
+    "host_install_change": 0,
+    "DB_contact": 0,
+    "GPU_execution": 0,
+    "user_LWS_nonzero_settlement": 0,
+    "source_or_credentials_change": 0,
+    "retained35DB_contact": 0
+  },
+  "next_required": [
+    "same-owner Owned revoked/Unknown status/StopContainer/RemoveContainer/StopPodSandbox/RemovePodSandbox and signed whole-owner recovery",
+    "actual predeclared Pod/member wire/inherited launcher/caps/NNP; read-only current primary endpoint/artifacts/CNI/NP and bounded impact",
+    "same new-install actual GPU/source/LWS nonzero central settlement/multinode -> full P2 -> P3/RC/full regression"
+  ],
+  "first_release_complete": false,
+  "private_references": [
+    {
+      "path": "/tmp/gp464.LeKtPm7o/audit.py",
+      "sha256": "f3288d948eb5a17ea665f9c14373bf4227c1e92fd30df57ae7764cee802fa5cb",
+      "bytes": 6778
+    },
+    {
+      "path": "/tmp/gp464.LeKtPm7o/publication.py",
+      "sha256": "01e4f02938dd88df25837d79ac26b1613bb2918ddb398a0d115c3ca93a90503e",
+      "bytes": 3352
+    },
+    {
+      "path": "/tmp/gp464.LeKtPm7o/results.json",
+      "sha256": "e6638b39f12056f580a540a675daae6a56752e69580cd3c3477fc5b79c426c9f",
+      "bytes": 1679
+    },
+    {
+      "path": "/tmp/gp464.LeKtPm7o/protection.json",
+      "sha256": "d349cf4426cf24801376b7c49a6c61516f986aa6133ca061d27fb8582bc7076e",
+      "bytes": 353
+    },
+    {
+      "path": "/tmp/gp464.LeKtPm7o/release-tests.xml",
+      "sha256": "7f9b46285493c23a2d63088013fc783859422a5d4ed6d17c06333fcf270d1912",
+      "bytes": 118630
+    },
+    {
+      "path": "/tmp/gp464.LeKtPm7o/release-tests.log",
+      "sha256": "3683bed0c7209ec47ff1bd14a4f59fbd3be54d802010e3f243b057923cabb746",
+      "bytes": 1311
+    },
+    {
+      "path": "/tmp/gp464.LeKtPm7o/whole-collection.log",
+      "sha256": "472f8d84f32d1b612517dde71d4d6c58ef6af89f4b9328e0891c3330c44b5614",
+      "bytes": 3461826
+    },
+    {
+      "path": "/tmp/gp464.LeKtPm7o/new-collection.log",
+      "sha256": "1d85a636e4a9e88dc5eeed515d314f6d39fdbf19ca753e5381231a766bdf2c90",
+      "bytes": 39716
+    },
+    {
+      "path": "/tmp/gp464.LeKtPm7o/go-race-tests.jsonl",
+      "sha256": "2eb38adb4120527694738dd2d8b85668bf83a572890aafa20886584344de8d7a",
+      "bytes": 25299
+    },
+    {
+      "path": "/tmp/gp464.LeKtPm7o/go-race-tests.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "/tmp/gp464.LeKtPm7o/initial-tests.xml",
+      "sha256": "255cf9e65c95a272ca561ff63e223224d16997843d56870923d6f353ffbedca1",
+      "bytes": 2152
+    },
+    {
+      "path": "/tmp/gp464.LeKtPm7o/initial-tests.log",
+      "sha256": "6966f4a2cbd557eadf19e3963079492cddb8f8b5168a1350cd372cca21c1679c",
+      "bytes": 2916
+    },
+    {
+      "path": "/tmp/gp464.LeKtPm7o/pin-tests.xml",
+      "sha256": "edab47e316e9ba7fc24ebabeb60deba2f12d1d0382b54fcedbc2125d5c0d31bc",
+      "bytes": 2142
+    },
+    {
+      "path": "/tmp/gp464.LeKtPm7o/pin-tests.log",
+      "sha256": "ad0c4e932f1154aff2d231521e5868dd65310dbb7911438ab83f44caf99cfe93",
+      "bytes": 2907
+    },
+    {
+      "path": "/tmp/gp464.LeKtPm7o/layout-tests.xml",
+      "sha256": "e233fa66be2114880375cda5e624fdac222816b7179366184e0e11705d87ec16",
+      "bytes": 40731
+    },
+    {
+      "path": "/tmp/gp464.LeKtPm7o/layout-tests.log",
+      "sha256": "33dfc29096a59456946a6ccbccd082c4b62b544db16cb00ff9c985d796877d23",
+      "bytes": 979
+    },
+    {
+      "path": "/tmp/gp464.LeKtPm7o/final-tests.xml",
+      "sha256": "4a8fabeba2eb69597fdce23483f9e66e1fe92e92ec828e94fc7d8627b359334f",
+      "bytes": 118630
+    },
+    {
+      "path": "/tmp/gp464.LeKtPm7o/final-tests.log",
+      "sha256": "5cc43f75c53eb806ff95a73efc7e1372e120cb3c4840ac14a677423eefe1eda2",
+      "bytes": 1311
+    },
+    {
+      "path": "/tmp/gp464.LeKtPm7o/documentation-validation.json",
+      "sha256": "0ee01c7e6bf74e30628cd35d273d7e6b8034f552404b04b2ce4963fd0857f241",
+      "bytes": 183
+    }
+  ]
+}

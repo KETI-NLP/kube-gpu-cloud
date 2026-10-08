@@ -1,6 +1,15 @@
 # GPT-5.6-Sol High 개발 인계서
 
-## v0.463 현재 — kubelet ingress와 원래 same-owner 실행 연결
+## v0.464 현재 — 원래 실행·private daemon의 CRI 조회8개
+
+[설계](../../design/runtime-kubelet-queries-v0464.md)/[검증](../../evidence/runtime-kubelet-queries-v0464-2026-10-08.json).
+같은 inherited kubelet/creator에 원래 상태·목록·이미지 조회를 연결했다. native IO 전후 current/socket·원래 ID/image 한정·캐시/자동 재전송0이다.
+신규54/관련342 pass·Go race14최상위(helper1)/13subcase 별도·전체13,123 수집만이다.
+실제 local Go/Unix/HTTP2/pidfd와 TEST daemon/source/native를 구분·actual cluster/GPU/정산0·image/node455 미재배포다.
+다음 기존 Owned 철회/Unknown 상태·Stop/Remove/whole-owner 복구·actual kubelet/member/런처/CNI→GPU 비영 중앙 정산/멀티노드→same P2/P3/RC다.
+기존 pilot 보존·독립 신규 설치457 기준 유지·부분11-method server primary 설치 없음·첫 배포판 미완료다.
+
+## v0.463 이력 — kubelet ingress와 원래 same-owner 실행 연결
 
 [설계](../../design/runtime-kubelet-ingress-v0463.md)/[검증](../../evidence/runtime-kubelet-ingress-v0463-2026-10-08.json).
 사전 고정 원래 kubelet pidfd/상속 listener→Go/원래 Python creator→기존 세 CRI 단계·확정 응답 재조회/current를 구현했다.
