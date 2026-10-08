@@ -1,6 +1,23 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
-## v0.469 현재 — 원래 CRI 오류 경계 구현, actual member/launcher 연결 잔여
+## v0.470 현재 — 공식 상속 launcher 구현, actual member/FD provision 수용 잔여
+
+[설계](../../design/runtime-kubelet-launcher-v0470.md)/[검증](../../evidence/runtime-kubelet-launcher-v0470-2026-10-09.json).
+완료: 기존 startup/runtime/execution prepare→원래 inherited kubelet/frontend ingress·private 현재 actor/FD/pin/ELF preflight다.
+한 번의 sealed child·pidfd 먼저/EOF·caps E/P/I/A0/NNP1·기존 Owned current/IO drain·Unknown/회계 경계를 유지한다.
+관련12파일483 수집/실행/통과(신규37 포함·단일 최종 실행·fail/error/skip0·301.05초)다.
+전체495파일13,342 수집만/전수 실행0·actual 설치/GPU 수용0·PG/API/UoW 실행0·보존 및 static 통과다.
+
+1. **P1-O3 바로 다음 개발·시험:** 독립 설치 실제 사전 Pod/member wire·상속 FD provision을 연결한다.
+   effective scoped handler·같은 Python/Go 두 architecture artifact·CNI/NP를 현재 UID/boot/권한/TTL로 대조한다.
+   공식 상속 launcher가 node primary/whole-CRI restart까지 수용됐다고 표시하지 않는다.
+2. **실제 연결:** same-install actual GPU/source/raw/head-ACK/current·철회/반환→같은 LWS 비영 기존 중앙 정산/claim·멀티노드다.
+   부분15-method primary/전역 RKE2 변경0·NET_ADMIN/NET_RAW 추가 미답변/적용0·동일 기존 승인 재질문 없음이다.
+3. **같은 신규 설치 P2→P3:** 완전 offline/API·CLI·worker 사용자/실패/복구→RPO/RTO/운영/RC·전체 회귀다.
+
+기존 pilot/Unknown/source437/S1/PVC·보존35DB·SQL/lock/원본/동결/native/역사 원문 보존·선택 기능/목표 축소 없음이다.
+
+## v0.469 이력 — 원래 CRI 오류 경계 구현, actual member/launcher 연결 잔여
 
 [설계](../../design/runtime-kubelet-outcome-v0469.md)/[검증](../../evidence/runtime-kubelet-outcome-v0469-2026-10-09.json).
 완료: 같은 ingress/execution·기존 요청 계약·중앙 Owned 심사로 caller 오류/원래 전제조건/검증된 negative 권한/불확실성을 구분한다.

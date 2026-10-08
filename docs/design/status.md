@@ -1,4 +1,25 @@
-# v0.469 현재 — 원래 CRI 오류·전제조건·검증된 Owned 거절 구분
+# v0.470 현재 — 원래 상속 kubelet frontend의 공식 준비·실행·종료 연결
+
+[설계](runtime-kubelet-launcher-v0470.md)/[검증](../evidence/runtime-kubelet-launcher-v0470-2026-10-09.json).
+기존 pilot 보존·독립 설치457·schema062·actual image/node455 미재배포다.
+공식 inspect/serve-kubelet·private actor/입력 custody·원래 inherited pidfd/listener/pins/승인 ELF preflight를 연결했다.
+같은 기존 runtime/execution을 prepare만 수행·원래 kubelet 요청으로 Run/Create/Start·선행 native 실행0이다.
+sealed child 한 번·pidfd 먼저/gate EOF·E/P/I/A0·NNP1·원래 bounding 유지·원래 parent 권한 불변이다.
+부분 marker bounded·현재 child/peer/socket·Owned metadata에 vanished NewAdmission 재요구 없음이다.
+원래 metadata pidfd stop→ingress IO drain→기존 서비스/daemon 종료·borrowed 핸들/Unknown/이력/중앙 회계 보존이다.
+종료 불확실성은 원래 deny-only 참조 보존·자동 retry/respawn/new durable journal/source/provider/key/SQL/회계 없음이다.
+관련12파일 **483 수집/실행/통과**(신규37 포함·단일 최종 실행·fail/error/skip0·301.05초)다.
+전체495파일 **13,342 수집만/전수 실행0**·installed 수용0·Ruff/format5/mypy3/descriptor 통과다.
+실제 local sealed Go/HTTP2/Unix/pidfd/caps/NNP·CLI kernel preflight·source/native/중앙 권한/host orchestration 양성은 TEST다.
+PG/API/UoW 실행0·전용 /tmp PG parent empty·보존35DB/제품DB/클러스터/host 설치/GPU/source/실제 자격 접촉·변경0이다.
+SQL/lock63·원본11/frozen45/native64/중앙 reader/역사 원문/직전 private17 보존·초기 setup1error/확장33pass·3fail/보정36pass는 미가산이다.
+**다음 P1-O3 개발·시험:** 독립 설치 실제 사전 Pod/member wire·상속 FD provision·effective scoped handler/두 architecture/CNI·NP다.
+상속 launcher 구현은 node primary/whole-CRI restart 수용이 아니다. 부분15-method primary/전역 RKE2 전환0이다.
+NET_ADMIN/NET_RAW 추가 미답변/적용0·기존 동일 승인 재질문 없음이다.
+같은 새 설치 actual GPU/source/raw/head-ACK/current→같은 LWS 비영 기존 중앙 정산/claim·멀티노드→same P2/P3/RC·전체 회귀다.
+첫 배포판 미완료·완료한 설치 반복/선택 기능/목표 축소·근거 없는 날짜 확정 없음이다.
+
+# v0.469 이력 — 원래 CRI 오류·전제조건·검증된 Owned 거절 구분
 
 [설계](runtime-kubelet-outcome-v0469.md)/[검증](../evidence/runtime-kubelet-outcome-v0469-2026-10-09.json).
 기존 pilot 보존·독립 설치457·schema062·actual image/node455 미재배포다.

@@ -1,6 +1,16 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
-## v0.469 현재 — 원래 CRI 거절 의미를 구분·native 오류를 권위로 승격하지 않음
+## v0.470 현재 — fixture 조립을 기존 공식 상속 실행 경로로 연결
+
+[설계](runtime-kubelet-launcher-v0470.md)/[검증](../evidence/runtime-kubelet-launcher-v0470-2026-10-09.json).
+기존 startup/runtime/execution/ingress·private custody·상속 FD와 sealed ELF만 조합한다.
+prepare와 실제 kubelet 요청을 분리하여 GPU 작업을 선행하지 않는다. 한 번의 원래 child·caps0/NNP1·IO drain이다.
+새 source/journal/key/SQL/회계·자동 retry/Unknown 해제 없음·불확실한 종료의 원래 참조를 deny-only로 유지한다.
+관련483 pass(신규37 포함·단일 최종 실행)·전체13,342 수집만·actual 설치/whole-CRI/GPU 수용 아님이다.
+다음 actual Pod/member/상속 FD provision/effective scoped runtime/두 architecture/CNI→actual GPU/비영 정산·멀티노드→same P2/P3/RC다.
+기존 pilot 보존·독립 설치457 유지·전역 partial primary 설치/조건 우회/선택 기능/목표 축소 없음이다.
+
+## v0.469 이력 — 원래 CRI 거절 의미를 구분·native 오류를 권위로 승격하지 않음
 
 [설계](runtime-kubelet-outcome-v0469.md)/[검증](../evidence/runtime-kubelet-outcome-v0469-2026-10-09.json).
 기존 원래 실행 단계/요청 계약/중앙 Owned 검토를 재사용하여 잘못된 요청과 failed/retiring/순서 오류·검증된 negative 권한을 구분한다.

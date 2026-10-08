@@ -1,0 +1,220 @@
+{
+  "version": "v0.470",
+  "schema": "062",
+  "base_commit": "ce2ce344c64d1a5afd39cd40b68274ba31246a60",
+  "evidence_level": "actual local sealed compiled Go ELF/HTTP2/Unix/listener/pidfd/caps/NNP/custody; original source/native/current central permissions and host/runtime/service CLI orchestration are explicit TEST ports; no actual node/GPU/cluster or PostgreSQL/API/UoW acceptance",
+  "independent_install_preserving_old_pilot": true,
+  "installed_runtime_redeploy": 0,
+  "previous_image_node": "v0.455 not revalidated by this local increment",
+  "contract": {
+    "official_inspect_kubelet_and_serve_kubelet_reuse_original_v3_v4_startup": true,
+    "existing_optional_host_envelope_subject_review_entry_restore_reused": true,
+    "original_execution_prepare_only_no_eager_Run_Create_Start": true,
+    "original_explicit_Pod_member_CRI_wire_validation_and_current_gates_unchanged": true,
+    "inherited_original_kubelet_pidfd_private_listening_socket_and_pins_required": true,
+    "installer_FD_provision_actual_acceptance": false,
+    "metadata_inspect_not_inherited_descriptor_or_authority_acceptance": true,
+    "kernel_actor_pidfd_listener_and_sealed_ELF_preflight_before_first_writable_S1": true,
+    "private_strict_JSON_and_current_input_actor_custody": true,
+    "one_child_attempt_latch_no_respawn_or_numeric_PID_signal_fallback": true,
+    "original_pidfd_before_bootstrap_release_capture_failure_EOF_wait_only": true,
+    "sealed_ELF_fixed_bootstrap_no_shell_preexec_or_ambient_environment": true,
+    "frontend_child_effective_permitted_inheritable_ambient_caps": 0,
+    "frontend_child_NoNewPrivs": 1,
+    "frontend_bounding_mask_original_inherited_not_claimed_zero": true,
+    "creator_caps_unchanged": true,
+    "child_parent_boot_UID_GID_namespace_cgroup_ELF_and_transport_rechecked": true,
+    "bounded_exact_startup_marker_including_partial_marker": true,
+    "Owned_metadata_transport_does_not_require_vanished_NewAdmission": true,
+    "stop_original_metadata_child_only_with_retained_pidfd_no_SIGKILL": true,
+    "ingress_drain_before_borrowed_service_S1_manager_host_disposal": true,
+    "uncertain_drain_keeps_deny_only_originals_not_reused_as_authority_or_retry": true,
+    "borrowed_creator_kubelet_listener_remain_open_on_frontend_close": true,
+    "no_native_cleanup_or_physical_return_or_accounting_on_metadata_close": true,
+    "same_release_Python_Go_pair_and_architecture_required": true,
+    "actual_kubelet_CRI_whole_owner_restart_accepted": false,
+    "new_SQL": 0,
+    "new_accountant": 0,
+    "new_durable_journal_or_key": 0,
+    "new_source_or_positive_provider": 0,
+    "execution_authority_verified": false,
+    "physical_release_verified": false,
+    "settlement_authorized": false
+  },
+  "results": {
+    "related_collected": 483,
+    "related_executed": 483,
+    "related_passed": 483,
+    "related_files": 12,
+    "new_cases": 37,
+    "fail": 0,
+    "error": 0,
+    "skip": 0,
+    "one_all_green_run": true,
+    "junit_seconds": 301.016,
+    "per_file": {
+      "tests.test_runtime_daemon_process": 41,
+      "tests.test_runtime_gpu_host_execution": 92,
+      "tests.test_runtime_gpu_host_execution_stages": 50,
+      "tests.test_runtime_gpu_host_execution_startup": 18,
+      "tests.test_runtime_gpu_host_runtime": 22,
+      "tests.test_runtime_gpu_host_startup": 30,
+      "tests.test_runtime_kubelet_command": 21,
+      "tests.test_runtime_kubelet_frontend": 16,
+      "tests.test_runtime_kubelet_ingress": 50,
+      "tests.test_runtime_kubelet_outcome": 25,
+      "tests.test_runtime_kubelet_owned": 64,
+      "tests.test_runtime_kubelet_queries": 54
+    },
+    "whole_collected": 13342,
+    "whole_files": 495,
+    "whole_executed": 0,
+    "installed_executed": 0,
+    "PostgreSQL_API_UoW_executed": 0,
+    "fixture_parent_empty": true,
+    "retained35DB_contact": 0,
+    "earlier_results_not_added": true,
+    "checks": {
+      "ruff": "All checks passed!",
+      "format": "5 files already formatted",
+      "mypy": "Success: no issues found in 3 source files",
+      "descriptor": "CRI upstream schema and generated descriptor: current",
+      "source_sha256": {
+        "packages/agent/src/gpu_platform_agent/runtime_kubelet_frontend.py": "e876f5dd74f0b83f1431f40cb9356813587e5a4de8ef3c33799e5aaeb1a8eaaa",
+        "packages/agent/src/gpu_platform_agent/runtime_kubelet_command.py": "613e8db777f2472adf260b4f6eccea1af595029658534f20c6a46cca4b42e9bd",
+        "packages/agent/src/gpu_platform_agent/runtime_gpu_host_runtime.py": "490364e84eb265a1f3b8a43b16556b96cdef2465e2824a18b1fdf0701d1ad895",
+        "tests/test_runtime_kubelet_frontend.py": "c4c1672c921a8e90252c63880e9989433ef8f78fafae58d61c6f02ea111e7610",
+        "tests/test_runtime_kubelet_command.py": "118b4d8c8213fdca6865b7ef7f12e5460efec1ae43c1eaa5fcd959d093246c12"
+      }
+    }
+  },
+  "preservation": {
+    "SQL_and_lock": 63,
+    "original_documents": 11,
+    "frozen_files": 45,
+    "native_original_unchanged": 64,
+    "central_permission_reader_unchanged": true,
+    "prior_private_references": 17,
+    "historical_raw_preserved": true,
+    "retained35DB_contact": 0
+  },
+  "intermediate_results": {
+    "initial_frontend_setup_error": 1,
+    "initial_frontend_setup_passed": 0,
+    "initial_frontend_setup_reason": "coordinator TEST daemon capture override replaced separate frontend socket pin; fixture now retains actual socket dataclass without changing product validation",
+    "initial_frontend_only_8_passed": 8,
+    "initial_extended_36_passed": 33,
+    "initial_extended_36_failed": 3,
+    "initial_failure_reason": "TEST start_ticks field names and canonical JSON tuple/list assertion corrected; no accepted product failure inferred",
+    "corrected_extended_36_passed": 36,
+    "corrected_run_preceded_final_inflight_drain_case": true,
+    "all_intermediate_counts_excluded": true,
+    "final_related_one_stable_all_green_run": true
+  },
+  "actual_activity": {
+    "cluster_requests": 0,
+    "cluster_resource_changes": 0,
+    "product_DB_contact": 0,
+    "retained35DB_contact": 0,
+    "PostgreSQL_API_UoW_executed": 0,
+    "runtime_host_install": 0,
+    "global_RKE2_kubelet_containerd_configuration_change": 0,
+    "actual_GPU_or_source_effects": 0,
+    "real_credentials_contact_or_output": 0,
+    "existing_pilot_Unknown_historical_signed_raw_and_prior_evidence_unchanged": true,
+    "NET_ADMIN_NET_RAW_additional_question_unanswered_and_applied": 0
+  },
+  "remaining": {
+    "P1_O3": "independent-install actual pre-pinned Pod/member wire and inherited FD provision; effective scoped handler/two architecture artifacts/CNI/NP; actual same-install GPU/source raw/head-ACK/current and same LWS nonzero existing central settlement/claim and multinode",
+    "P2": "same independent installation full offline/API/CLI/worker/user failure/restart journey",
+    "P3": "same-install recovery/operations/RPO/RTO/release-candidate and whole regression",
+    "first_release_complete": false
+  },
+  "private_references": [
+    {
+      "path": "/tmp/gp470.UUv09QZ6/audit.py",
+      "sha256": "7573cc868b0a7e8cb98a7eb2f9a96bb5101716502fb7c515355d5caf312b098d",
+      "bytes": 6581
+    },
+    {
+      "path": "/tmp/gp470.UUv09QZ6/documentation-validation.json",
+      "sha256": "9d26e5eb3196e6392e0136d7c5cbaabd8a9cf2c9c41a08baf386f5320aa355a9",
+      "bytes": 183
+    },
+    {
+      "path": "/tmp/gp470.UUv09QZ6/final-tests.log",
+      "sha256": "03bd50e344a8de70ad3e8aeae8b5e201d264137d5ceddc9408d2381cb36561cf",
+      "bytes": 1471
+    },
+    {
+      "path": "/tmp/gp470.UUv09QZ6/final-tests.xml",
+      "sha256": "8e08d18d21cb65e2f0806001349f9ea037702371841756cd5ed1deb908048195",
+      "bytes": 109726
+    },
+    {
+      "path": "/tmp/gp470.UUv09QZ6/first.log",
+      "sha256": "6fb01ed79a87be8aff46cbce18c546d49dafa519b0663a6630045fb63d15de96",
+      "bytes": 6945
+    },
+    {
+      "path": "/tmp/gp470.UUv09QZ6/first.xml",
+      "sha256": "2ef74a7195101b52d0171e8d3e04eab45c391a8f9c5446466c953224a66dbbf0",
+      "bytes": 6229
+    },
+    {
+      "path": "/tmp/gp470.UUv09QZ6/full-collection-final.log",
+      "sha256": "4ada6635a329fd5671acc3948354030bf179c888a5865d8bd71fcf9abf46adb7",
+      "bytes": 3488230
+    },
+    {
+      "path": "/tmp/gp470.UUv09QZ6/new-first.log",
+      "sha256": "c879e40f2664d65ae5c444b1940797ae8300bf01cc1cb8126c1fd94d17e0510f",
+      "bytes": 7116
+    },
+    {
+      "path": "/tmp/gp470.UUv09QZ6/new-first.xml",
+      "sha256": "7cd31a4d273d8ef6915867e3dc664fca8e9b26a8b23ec49edb47608d344c866c",
+      "bytes": 12250
+    },
+    {
+      "path": "/tmp/gp470.UUv09QZ6/new-second.log",
+      "sha256": "1794cd0167caf177980b5478bce3a1a47db1542d081f003fce6771a5e58676a1",
+      "bytes": 979
+    },
+    {
+      "path": "/tmp/gp470.UUv09QZ6/new-second.xml",
+      "sha256": "d0b85699083bef74f8a70f67407ec4e3d04be6e94747a1039d0f869b4a95b2a7",
+      "bytes": 5838
+    },
+    {
+      "path": "/tmp/gp470.UUv09QZ6/protection.json",
+      "sha256": "fa152ce3ba97de1fb7eefebb580e6832bf86617be0135abc26d5e7424bdd9d45",
+      "bytes": 256
+    },
+    {
+      "path": "/tmp/gp470.UUv09QZ6/publication.py",
+      "sha256": "7b0e2fbbade973581338d25fad6b537fbd579c87ab7bdda831e2e9dd20554b21",
+      "bytes": 5137
+    },
+    {
+      "path": "/tmp/gp470.UUv09QZ6/results.json",
+      "sha256": "e366af76f0821b1f676b8478a41f64c24f19cf5511970e48b23c93beaf825304",
+      "bytes": 1968
+    },
+    {
+      "path": "/tmp/gp470.UUv09QZ6/second.log",
+      "sha256": "60055430547853ba69ba9dc0310830546012258e6e2ce208043c1125904d178b",
+      "bytes": 977
+    },
+    {
+      "path": "/tmp/gp470.UUv09QZ6/second.xml",
+      "sha256": "4fe6b8b557cdbb4d855a83e49476414538784e1a00ec5f0f450ec3404ed3e055",
+      "bytes": 1413
+    },
+    {
+      "path": "/tmp/gp470.UUv09QZ6/static-checks.json",
+      "sha256": "aee86a278163e8b711e27f37567dc5fac27710392c66ccd397b465f46607b0c7",
+      "bytes": 879
+    }
+  ]
+}
