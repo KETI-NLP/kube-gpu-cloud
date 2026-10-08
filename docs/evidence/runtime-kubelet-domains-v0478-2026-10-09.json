@@ -1,0 +1,300 @@
+{
+  "version": "v0.478",
+  "schema": "062",
+  "base_commit": "acaedf8b480e9a217c95239728dec8d284b0d01d",
+  "evidence_level": "frozen descriptor and original resolver; actual local Go/Unix/pidfd/gRPC and real OCI bytes; source/member/binding/permission/native callbacks and some frame guards are TEST; no actual kubelet/containerd/GPU/physical/fence/nonzero settlement acceptance",
+  "implementation": {
+    "whole_frozen_CRI_methods_classified": 35,
+    "route_metadata_kinds": [
+      "primary",
+      "scoped",
+      "merge"
+    ],
+    "existing_original_GPU_execution_and_Owned_signed_member_resolver_reused": true,
+    "confirmed_reply_loss_does_not_erase_original_signed_ID": true,
+    "consumed_enrollment_without_original_node_is_unresolved_not_unissued": true,
+    "same_creator_PID_frame_lock_local_guard_and_original_graph_checked_before_after": true,
+    "concurrent_original_ID_change_rejected_without_rebasing": true,
+    "original_image_approval_pin_reference_architecture_config_ID_reused": true,
+    "lost_archive_does_not_erase_routing_identity_or_grant_file_current": true,
+    "direct_short_original_ID_and_algorithmless_or_short_verified_image_ID_never_primary": true,
+    "direct_effect_ID_bytes_never_rewritten_and_original_full_ID_validator_preserved": true,
+    "first_primary_bytes_preserved_under_16MiB_and_scoped_32KiB_approval_unchanged": true,
+    "duplicate_or_invalid_identity_carriers_rejected_ordinary_nonidentity_unknown_fields_preserved": true,
+    "list_filter_AND_parent_and_labels_checked_primary_bytes_unchanged_scoped_copy_narrowed": true,
+    "list_labels_and_prefix_not_exclusive_ownership_and_global_events_metrics_explicit_merge": true,
+    "existing_authenticated_ingress_checks_original_peer_before_after_classification": true,
+    "selected_scoped_calls_reuse_original_dispatch_current_full_request_and_Owned_permission": true,
+    "existing_Owned_cleanup_does_not_require_new_source_admission": true,
+    "primary_merge_denied_and_unsupported_scoped_never_falls_back": true,
+    "original_operational_15_methods_SEQPACKET_main_startup_and_native_sources_unchanged": true,
+    "Go_IPC_primary_FD_lifecycle_and_whole_route_main_wired": false,
+    "common_status_lists_images_stats_events_production_composed": false,
+    "short_ID_cross_domain_collision_or_owner_recovery_accepted": false,
+    "new_source_provider_key_authority_registry_journal_SQL_accountant": 0,
+    "original_central_usage_release_ledger_Credit_Unknown_claim_unchanged": true,
+    "actual_GPU_physical_fence_or_nonzero_settlement_authorized": false
+  },
+  "intermediate_attempts_not_added_to_final": {
+    "initial_policy_passed": 101,
+    "initial_policy_skipped": 2,
+    "invalid_TEST_parameter_combinations_removed_not_product_gate_relaxed": true,
+    "initial_agent_and_policy_passed": 113,
+    "expanded_local_suite_passed": 123,
+    "review_regression_failed": 3,
+    "review_failures": [
+      "direct short ID selected primary",
+      "foreign parent AND filter incorrectly merged",
+      "short scoped list parent not narrowed"
+    ],
+    "corrected_policy_passed": 104,
+    "expanded_direct_methods_stats_filters_image_prefixes_original_ingress_short_ID_denial": true,
+    "separate_intermediate_full_stdout_not_saved": true
+  },
+  "results": {
+    "related_collected": 657,
+    "related_executed": 657,
+    "related_passed": 657,
+    "new_pytest_cases": 158,
+    "failed": 0,
+    "error": 0,
+    "skip": 0,
+    "one_all_green_run": true,
+    "junit_seconds": 620.897,
+    "terminal": "657 passed, 2 warnings in 621.14s (0:10:21)",
+    "per_file": {
+      "tests.test_runtime_creator_overlay": 9,
+      "tests.test_runtime_cri_domains": 135,
+      "tests.test_runtime_cri_request_order": 63,
+      "tests.test_runtime_cri_wire": 29,
+      "tests.test_runtime_gpu_host_execution_stages": 50,
+      "tests.test_runtime_kubelet_artifacts": 32,
+      "tests.test_runtime_kubelet_command": 21,
+      "tests.test_runtime_kubelet_domains": 23,
+      "tests.test_runtime_kubelet_frontend": 16,
+      "tests.test_runtime_kubelet_ingress": 50,
+      "tests.test_runtime_kubelet_outcome": 25,
+      "tests.test_runtime_kubelet_owned": 64,
+      "tests.test_runtime_kubelet_queries": 54,
+      "tests.test_runtime_kubelet_resources": 44,
+      "tests.test_runtime_member_image_request": 16,
+      "tests.test_runtime_member_image_rpc": 4,
+      "tests.test_runtime_primary_relay": 3,
+      "tests.test_runtime_sandbox_image": 19
+    },
+    "whole_collected": 13746,
+    "whole_files": 507,
+    "whole_executed": 0,
+    "installed_node_pytest_executed": 0,
+    "fixture_parent_empty": true,
+    "DB_tests_executed": 0,
+    "actual_cluster_contact": 0,
+    "actual_GPU_executions": 0,
+    "first_release_complete": false
+  },
+  "go_race": {
+    "top_level_passed": 25,
+    "helper_top_level_passed": 1,
+    "subcases_passed": 61,
+    "packages_passed": 2,
+    "race": true,
+    "not_added_to_pytest_counts": true,
+    "log": {
+      "path": "/tmp/g51.related478/test_whole_primary_go_race_and0/primary-go.jsonl",
+      "sha256": "5ec90d8d7b3c8efb845dffe2a0355b1dc61cd54585f852e7c12dc82042f77b78",
+      "bytes": 90790
+    }
+  },
+  "static_checks": {
+    "ruff": "All checks passed!",
+    "format": "6 files already formatted",
+    "mypy": "Success: no issues found in 4 source files",
+    "descriptor": "CRI upstream schema and generated descriptor: current",
+    "source_sha256": {
+      "packages/evidence/src/gpu_platform_evidence/runtime_cri_domains.py": "1a638ed3ea456971ebff105944433ba029008d1880aff0a32acdde48a21f0cd9",
+      "packages/evidence/src/gpu_platform_evidence/runtime_cri_wire.py": "4d5e9a8b884f3850fa27d7ec61d6d9329487b101d26b3df4b2c638dead87e915",
+      "packages/agent/src/gpu_platform_agent/runtime_kubelet_domains.py": "b11d898146d5a0451cedc72260e4ebe5e02cf44e4b0afff21cc5c56b407af1dd",
+      "packages/agent/src/gpu_platform_agent/runtime_kubelet_ingress.py": "5d142acff6da0791e12daa80acf2a5ed1890ed5864caadbe89552db19095677d",
+      "tests/test_runtime_cri_domains.py": "66097786ce46e04b2c14193887c1f35997f3b6fb184d0042ce3bf54c25988a9d",
+      "tests/test_runtime_kubelet_domains.py": "83583775f26fe95bb4b87e7eb24cc133c9ad18e16591d648bdadfbc786d3d592"
+    }
+  },
+  "preservation": {
+    "SQL_and_lock": 63,
+    "original_documents": 11,
+    "frozen_files": 45,
+    "native_files_unchanged": 66,
+    "all_existing_other_products_scripts_tests_unchanged": true,
+    "original_strict_wire_and_ingress_bodies_preserved": true,
+    "frontend_explicit_eight_pins_unchanged": true,
+    "signed_history_preserved": true,
+    "prior_private_references": 31,
+    "retained35DB_contact": 0
+  },
+  "cached_official_containerd_sources": [
+    {
+      "path": "/tmp/gp313.SOURCE/go-mod/github.com/containerd/containerd/v2@v2.2.3/internal/cri/server/container_list.go",
+      "sha256": "c5278ccb8db1d8b727ce65e201018e66825c7b941feef5efb6ee44d0fea97139",
+      "bytes": 3420
+    },
+    {
+      "path": "/tmp/gp313.SOURCE/go-mod/github.com/containerd/containerd/v2@v2.2.3/internal/cri/server/sandbox_list.go",
+      "sha256": "8a1a586aa39e985701c0869116ec8e32f01680ab8e52a1cedad59a6fbaea547f",
+      "bytes": 3270
+    },
+    {
+      "path": "/tmp/gp313.SOURCE/go-mod/github.com/containerd/containerd/v2@v2.2.3/internal/cri/server/container_stats_list.go",
+      "sha256": "a1d18c24c94b0c58266e5009aca4243629fafe4e7455eb22a659f6594a5a81c0",
+      "bytes": 18839
+    },
+    {
+      "path": "/tmp/gp313.SOURCE/go-mod/github.com/containerd/containerd/v2@v2.2.3/internal/cri/store/image/image.go",
+      "sha256": "afb11e15fa13d4e09074f13e356fd430e8fffebeafa19397800205380b94c96a",
+      "bytes": 9787
+    },
+    {
+      "path": "/tmp/gp313.SOURCE/go-mod/github.com/containerd/containerd/v2@v2.2.3/internal/cri/store/image/image_test.go",
+      "sha256": "2b7e2a7c3f1ad151a1348796701480dfd322be78cda8df5a0a9031af7ad35320",
+      "bytes": 8741
+    }
+  ],
+  "documentation_validation": {
+    "design": {
+      "requirement_rows": 268,
+      "handoff_hashes": 11,
+      "local_links": 4619,
+      "fences": "balanced"
+    },
+    "openapi": "OpenAPI snapshot: current",
+    "diff": ""
+  },
+  "current_actual_install_not_reverified": {
+    "independent_install_version": "v0.457",
+    "product_image_version": "v0.455",
+    "node_capsule_version": "v0.471",
+    "this_source_installed": false,
+    "cluster_host_DB_GPU_source_credentials_external_network_contact": 0,
+    "source458_old455_binding_adopted": false,
+    "node_global_changes": 0,
+    "node_global_current_impact_backup_rollback_prepared": false,
+    "past_v475_Pod_counts_not_current_inventory": true,
+    "NET_ADMIN_NET_RAW_new_permission_answered": false,
+    "NET_changes_applied": 0
+  },
+  "remaining": [
+    "P1-O3 same inherited Go transport to original Python owner domain IPC, bounded ordinary 16MiB framing without relaxing scoped gate, original primary FD lifecycle",
+    "production common Status/list/image/stats/events composition, short-ID ambiguity, denial/loss/race/restart, no fallback/replay/replacement owner adoption",
+    "current release pair/capsule/full input; actual kubelet incarnation/effective route, two architectures/CNI/NetworkPolicy; exact node-global current impact/backup/rollback before any scoped change",
+    "same independent install actual GPU and independent source/raw/head-ACK/current/revocation/physical return to same-user LWS nonzero original central usage/release/ledger/Credit/claim and multinode",
+    "same-install P2 full offline API/CLI/worker user failure/recovery journey, then P3 operations/RPO/RTO/recovery/RC/full regression"
+  ],
+  "preserved_pilot_and_goal_scope": true,
+  "first_release_complete": false,
+  "private_references": [
+    {
+      "path": "/tmp/gp478.Nwh77PBD/documentation-validation.json",
+      "sha256": "ad775b064791accc8a139277274b2572d586add3e818cdf0f68645751811c363",
+      "bytes": 183
+    },
+    {
+      "path": "/tmp/gp478.Nwh77PBD/audit.py",
+      "sha256": "5f92e67905fd2557623180768434ccd944154ecaafb56ed616ab7ed90b93beb7",
+      "bytes": 7932
+    },
+    {
+      "path": "/tmp/gp478.Nwh77PBD/collection-terminal.json",
+      "sha256": "6e9cbed2538c8a25af084c129e8c89d6b8ea2c2c45888a11f5a18538f66df709",
+      "bytes": 68
+    },
+    {
+      "path": "/tmp/gp478.Nwh77PBD/collection.log",
+      "sha256": "27aabf257a688db02a717c81317ad6bcf0bc8a9fddec7a59f3c6103d59a6b707",
+      "bytes": 20353557
+    },
+    {
+      "path": "/tmp/gp478.Nwh77PBD/containerd-source-references.json",
+      "sha256": "1149d82a987414c6c284e40a8c253ee149ec13c0de73a8eb491281818d5e4bde",
+      "bytes": 1155
+    },
+    {
+      "path": "/tmp/gp478.Nwh77PBD/corrected-policy.xml",
+      "sha256": "311ec4e741562f46a6b135078dbcec60e886b75b0f3a295b69acd1e56530c30b",
+      "bytes": 16799081
+    },
+    {
+      "path": "/tmp/gp478.Nwh77PBD/go-results.json",
+      "sha256": "9b82c443e99681758a748cf9beb141b28e8a4c1b6fa41bccc1ab0e200dfcc009",
+      "bytes": 365
+    },
+    {
+      "path": "/tmp/gp478.Nwh77PBD/initial-agent.xml",
+      "sha256": "7eca40a175d01879d11271454642a4783753cf585dd927709613ece9e3c5557a",
+      "bytes": 16800557
+    },
+    {
+      "path": "/tmp/gp478.Nwh77PBD/initial-policy.xml",
+      "sha256": "f29c3ffe28a96979a350e611b4d547518baedf5c788204c1f1cce88053063d4d",
+      "bytes": 16799401
+    },
+    {
+      "path": "/tmp/gp478.Nwh77PBD/new-tests.xml",
+      "sha256": "ae72eafba7cd873147f458f6fed7eb85b757fc53eae053689ce2aa57ddc14f57",
+      "bytes": 16802421
+    },
+    {
+      "path": "/tmp/gp478.Nwh77PBD/protection.json",
+      "sha256": "f26b74c3c7fe303a1b4e94795432f36e7705d12fb79193e02beac04726a15205",
+      "bytes": 380
+    },
+    {
+      "path": "/tmp/gp478.Nwh77PBD/publish.py",
+      "sha256": "8a156e218e0d65f78e26d661c98c5faf1f62a99c78702175a6e350d905f2bbdc",
+      "bytes": 5703
+    },
+    {
+      "path": "/tmp/gp478.Nwh77PBD/related-terminal.json",
+      "sha256": "c8e6a4a83d9ef234f366f033ce07c170d4db727372f8aca3c0d9d445907e3392",
+      "bytes": 81
+    },
+    {
+      "path": "/tmp/gp478.Nwh77PBD/related-tests.xml",
+      "sha256": "ca38727ac85d8f329b448653ac8be4f49224e2c53b6b80e7744801cb63ae0823",
+      "bytes": 16986547
+    },
+    {
+      "path": "/tmp/gp478.Nwh77PBD/related.log",
+      "sha256": "2d63e92bbb00e2f234064177e6f69b062b3472c2a6a2c2bd440702e2cd6bea26",
+      "bytes": 1711
+    },
+    {
+      "path": "/tmp/gp478.Nwh77PBD/results.json",
+      "sha256": "a44f59aa230db6d6586f47c817e91d39caa940657fab4b56654190ee7ce805d2",
+      "bytes": 1388
+    },
+    {
+      "path": "/tmp/gp478.Nwh77PBD/run.py",
+      "sha256": "9351c96806870ecdce464df655dedf170587ee6d14192db892dc2f4fee457e66",
+      "bytes": 2569
+    },
+    {
+      "path": "/tmp/gp478.Nwh77PBD/short-id-proof.xml",
+      "sha256": "8f8bbcf1b01e4d2e0a9556b3ade04e0cdc5c6b0b941df7aaba9fd289984f553a",
+      "bytes": 3420
+    },
+    {
+      "path": "/tmp/gp478.Nwh77PBD/static-checks.json",
+      "sha256": "564bec4b5fe1570ccff3a47101ab48dbf194604a995c4cdecab4561458863da8",
+      "bytes": 1013
+    },
+    {
+      "path": "/tmp/gp478.Nwh77PBD/test-source-pins.json",
+      "sha256": "6b2081f621cb3b3fd734397e35cdf12e15ba77b41bbab4779cae994aca6ed827",
+      "bytes": 774
+    },
+    {
+      "path": "/tmp/g51.related478/test_whole_primary_go_race_and0/primary-go.jsonl",
+      "sha256": "5ec90d8d7b3c8efb845dffe2a0355b1dc61cd54585f852e7c12dc82042f77b78",
+      "bytes": 90790
+    }
+  ]
+}

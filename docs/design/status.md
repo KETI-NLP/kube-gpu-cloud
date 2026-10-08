@@ -1,4 +1,25 @@
-# v0.477 현재 — whole primary 전송 구현·운영 domain 연결 잔여
+# v0.478 현재 — 원래 member domain 분류·기존 scoped 호출 연결
+
+[설계](runtime-kubelet-domains-v0478.md)/[검증](../evidence/runtime-kubelet-domains-v0478-2026-10-09.json).
+기존 pilot/독립 설치457/schema062·image455/node471 보존·이번 코드 미배포다.
+기존 원래 signed member resolver→CRI35 primary/scoped/merge 분류·응답 유실 ID/Unknown 보호·새 registry/권위/회계0이다.
+동일 owner/lock/peer 전후 재검토·최초 일반16MiB raw 보존·기존 scoped32KiB/full current 승인 유지다.
+short SID/CID·검증 config digest의 algorithm 유무/prefix 보호·AND 목록 필터/원래 scoped copy만 정규화다.
+기존 인증 ingress의 selected scoped→기존 dispatch/Owned·매번 현재 권한·source 철회 뒤 적법 정리·fallback0이다.
+관련18파일 **657 수집/실행/통과**(신규158=정책135/agent23·단일 최종 source·621.14초·fail/error/skip0)다.
+포함 Go race25(helper1)/61·2패키지·Python 수에 미가산·offline 양 arch compile만이다.
+전체507파일 **13,746 수집만/전수 실행0**·installed node pytest/DB 시험0·새 /tmp PG parent empty다.
+초기101pass/2skip TEST 보정·113/123pass·검토3fail→제품 보정104pass/시험 확장 모두 최종 미가산이다.
+Ruff/format6/scoped mypy4/descriptor·SQL/lock63·원본11/frozen45·native66/기존 본문/reader/verifier/중앙 회계/history/직전 private31 보존이다.
+cluster/host/DB/GPU/source/자격/외부 network 접촉·변경0·actual GPU/fence/비영 정산 수용 아님이다.
+**다음 P1-O3:** 기존 Go transport→동일 원래 Python owner 분류 IPC/16MiB bounded framing·primary FD lifecycle이다.
+공통 Status/list/image/stats/events·short-ID 충돌·실패/경쟁/재시작·fallback0→current release/full request/실제 route다.
+이번 Go main/IPC/startup primary 미연결·기존15/상속 계약 유지·whole-route 수용 아님이다.
+node-global 실제 현재 영향/backup/rollback 미준비·과거 v475 Pod30/42는 current inventory 아님·NET 추가 미답변/적용0이다.
+같은 신규 설치 actual GPU/독립 source/raw/head-ACK/current→같은 사용자 LWS 비영 기존 중앙 정산/claim·멀티노드→same P2/P3/RC·전체 회귀 잔여다.
+독립 신규 설치 기준 승인 적용·기존 pilot/Unknown/목표 유지·선택 기능/목표 축소/완료율·날짜 확정 없음·첫 배포판 미완료다.
+
+# v0.477 이력 — whole primary 전송 구현·운영 domain 연결 잔여
 
 [설계](runtime-primary-relay-v0477.md)/[검증](../evidence/runtime-primary-relay-v0477-2026-10-09.json).
 기존 pilot/독립 설치457/schema062·image455/node471 보존·이번 코드 미배포다.

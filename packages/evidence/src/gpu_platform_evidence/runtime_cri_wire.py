@@ -18,6 +18,19 @@ for _file in descriptor_pb2.FileDescriptorSet.FromString(_raw).file:
     _pool.Add(_file)
 
 
+def method_descriptor(path):
+    """Whole frozen service metadata only; not approval or an expanded decoder."""
+    require(type(path) is str)
+    parts = path.split("/")
+    require(len(parts) == 3 and not parts[0])
+    require(parts[1] in {"runtime.v1.RuntimeService", "runtime.v1.ImageService"})
+    require(parts[2] and "." not in parts[2])
+    try:
+        return _pool.FindMethodByName(parts[1] + "." + parts[2])
+    except KeyError:
+        raise ValueError("RuntimeCRIMethodRejected") from None
+
+
 def message(name):
     require(
         name

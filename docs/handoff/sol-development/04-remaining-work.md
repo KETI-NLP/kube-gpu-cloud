@@ -1,6 +1,24 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
-## v0.477 현재 — whole primary 전송 완료, domain/startup·actual GPU 정산 잔여
+## v0.478 현재 — 원래 domain 분류/기존 scoped 연결, 전체 경로·actual GPU 정산 잔여
+
+[설계](../../design/runtime-kubelet-domains-v0478.md)/[검증](../../evidence/runtime-kubelet-domains-v0478-2026-10-09.json).
+로컬 완료: 원래 signed member/Unknown/응답 유실 ID→CRI35 domain 분류·동일 ingress→기존 scoped dispatch/Owned current 권한이다.
+short ID/verified image prefix·AND 목록/primary 원문 보존·graph 경쟁/transport 유실·fallback0이다.
+관련657/신규158·단일 최종 source 통과·포함 Go race25(helper1)/61 미가산·전체13,746 수집만·actual GPU/정산 아님이다.
+
+1. **P1-O3 다음 개발·시험:** 기존 Go transport→같은 원래 Python owner 분류 IPC/일반16MiB bounded framing·primary FD lifecycle이다.
+   공통 Status/list/image/stats/events view와 short-ID 충돌·ownership/권한 철회·실패/경쟁/재시작·fallback/재발행0을 검증한다.
+   이번 main/IPC/startup primary 미연결·기존15 유지·새 registry/source/journal/권위/회계0·부분 primary 전환0이다.
+   이후 current release pair/capsule/full input·actual kubelet/effective route·두 architecture/CNI/NP·node-global 현재 영향/backup/rollback이다.
+2. same-install actual GPU/독립 source/raw/head-ACK/current·철회/물리 반환→같은 사용자 LWS 비영 기존 중앙 정산/claim·멀티노드다.
+   source458 old455 자동 인수0·fixture/ACK/404/Pod/timeout/ID/metadata를 실행/fence/물리 반환 권위로 쓰지 않는다.
+3. same P2 full offline/API·CLI·worker 사용자/실패/복구→P3 운영/RPO/RTO/RC·전체 회귀다.
+
+보존35DB/제품DB/cluster/host 접촉0·새 /tmp PG parent empty·SQL/lock/원본/동결/native/history/직전 private31 보존이다.
+독립 신규 설치 기준 승인 적용·기존 pilot/Unknown/목표 유지·NET 추가 미답변/적용0·동일 승인 재질문/선택 기능 없음·첫 배포판 미완료다.
+
+## v0.477 이력 — whole primary 전송 완료, domain/startup·actual GPU 정산 잔여
 
 [설계](../../design/runtime-primary-relay-v0477.md)/[검증](../../evidence/runtime-primary-relay-v0477-2026-10-09.json).
 로컬 완료: 원래 FD/pidfd·기존 custody→CRI35/events/raw/status·빈 요청 retry 차단이다.

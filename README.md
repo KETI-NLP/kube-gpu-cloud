@@ -1,6 +1,17 @@
 # GPU Platform — Python API/CLI 개발 저장소
 
-## v0.459 현재 — 새 사용자 scope 실제 생성·제한 권한·worker 재시작
+## v0.478 현재 — 원래 member domain 분류와 기존 scoped 호출 연결
+
+[상태](docs/design/status.md)/[설계](docs/design/runtime-kubelet-domains-v0478.md)/[검증](docs/evidence/runtime-kubelet-domains-v0478-2026-10-09.json).
+기존 pilot 보존·독립 설치457/schema062·image455/node471 유지·이번 코드 미배포다.
+원래 signed member/검증 image identity→CRI35 primary/scoped/merge·Unknown/응답 유실/short-ID 보호·동일 ingress→기존 current/Owned 정리다.
+새 source/registry/권위/journal/회계 없음·primary fallback0·일반 원문/기존 scoped 승인 보존이다.
+관련 **657 수집/실행/통과**(신규158·단일 최종 source·fail/error/skip0)·포함 Go race25(helper1)/61 미가산이다.
+전체507파일 **13,746 수집만/전수 실행0**·installed node pytest/DB/cluster 접촉0·actual GPU/정산 수용 아님이다.
+다음 기존 Go→같은 원래 Python owner IPC/primary FD·공통 view/충돌/실패·재시작→actual route/GPU·사용자 LWS 비영 기존 중앙 정산·멀티노드→same P2/P3/RC·전체 회귀다.
+독립 신규 설치 기준 승인 적용·기존 pilot/Unknown/목표 유지·선택 기능/완료율·날짜 확정 없음·첫 배포판 미완료다.
+
+## v0.459 이력 — 새 사용자 scope 실제 생성·제한 권한·worker 재시작
 
 [설계](docs/design/runtime-independent-scope-v0459.md)/[검증](docs/evidence/runtime-independent-scope-v0459-2026-10-08.json).
 기존 설치457에 공식 CLI/owner command로 격리 namespace·quota/default-deny·SA/RBAC·Volcano Queue11개를 생성했다. Ready revision3·각 UID/owner/spec를 actual 대조했다.

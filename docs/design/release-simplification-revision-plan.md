@@ -1,6 +1,17 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
-## v0.477 현재 — 기존 primary 유지에 필요한 whole 전송·재전송 의미 보정
+## v0.478 현재 — 별도 registry 없이 원래 member 분류·기존 정리 경로 연결
+
+[설계](runtime-kubelet-domains-v0478.md)/[검증](../evidence/runtime-kubelet-domains-v0478-2026-10-09.json).
+기존 original signed member resolver/확인된 이미지 객체·authenticated ingress/dispatch/Owned current 권한을 재사용했다.
+응답 유실/Unknown을 primary 미발행으로 해석하지 않고 short-ID·algorithm 없는 config digest의 우회와 AND 필터 오류를 보정했다.
+관련657/신규158·단일 최종 source 통과·포함 Go race25(helper1)/61 미가산·전체13,746 수집만이다.
+새 source/권위/registry/journal/회계·Go 운영 IPC/상속 profile 변경0·기존 pilot/Unknown/독립 설치 유지다.
+다음 기존 Go→원래 Python owner 분류 IPC/primary FD·공통 Status/list/image/stats/events·충돌/실패/재시작→actual release/route/GPU/정산이다.
+same-install 멀티노드→P2/P3/RC·전체 회귀가 남았다. 로컬 분류가 실제 whole-route 수용이 아니다.
+독립 신규 설치 기준 승인은 적용됐다. 목표 축소/선택 기능/부분 primary 전환/날짜 확정 없음·첫 배포판 미완료다.
+
+## v0.477 이력 — 기존 primary 유지에 필요한 whole 전송·재전송 의미 보정
 
 [설계](runtime-primary-relay-v0477.md)/[검증](../evidence/runtime-primary-relay-v0477-2026-10-09.json).
 부분15개를 primary로 바꾸지 않고 원래 FD/custody·whole CRI35/events/raw를 전달하는 코드를 구현했다.

@@ -20,6 +20,7 @@ from gpu_platform_agent.runtime_gpu_host_execution import OriginalGPUHostExecuti
 from gpu_platform_agent.runtime_kubelet_outcome import (
     REFUSALS,
     KubeletIngressError,
+    KubeletPreconditionError,
     KubeletRequestError,
     creation_request,
 )
@@ -146,6 +147,40 @@ class OriginalKubeletIngress:
             self._transport_current()
         except Exception:
             raise KubeletIngressError() from None
+
+    def classify(self, method, raw):
+        """SAME authenticated retained ingress, no backend IO or fallback.
+
+        Whole-domain transport/main wiring and global-view composition remain
+        separate. Any scoped effect MUST still use dispatch's original gates.
+        """
+        check(self.pid == os.getpid())
+        with self.lock:
+            try:
+                from gpu_platform_agent.runtime_kubelet_domains import classify
+
+                self._transport_current()
+                route = classify(self.execution, method, raw)
+                self._transport_current()
+                return route
+            except Exception:
+                raise KubeletIngressError() from None
+
+    def dispatch_selected(self, method, raw):
+        """Selected scoped calls reuse original dispatch; no default executor.
+
+        primary/merge require the separate whole transport/view composition.
+        Reject them here, never convert an unsupported/denied scoped call into
+        a primary call. Classification is not fresh effect permission.
+        """
+        check(self.pid == os.getpid())
+        with self.lock:
+            route = self.classify(method, raw)
+            if route.kind != "scoped":
+                raise KubeletPreconditionError()
+            response = self.dispatch(method, route.raw)
+            self._transport_current()
+            return response
 
     def _response(self, method):
         frame = self.execution
