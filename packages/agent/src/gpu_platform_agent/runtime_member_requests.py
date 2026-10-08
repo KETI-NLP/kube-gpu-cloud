@@ -11,6 +11,7 @@ from gpu_platform_agent.runtime_member_graph import metadata, projected
 from gpu_platform_agent.runtime_member_preparation import PreparedRuntimeMember
 from gpu_platform_agent.runtime_pod_quantity import quantity
 from gpu_platform_agent.runtime_provision import pod_literal, resolved_member_environment
+from gpu_platform_agent.runtime_sandbox_image import SandboxImageApproval
 from gpu_platform_agent.runtime_sandbox_member import SandboxMemberTarget
 
 
@@ -47,7 +48,15 @@ def pod_view(pod):
 
 
 def validate_requests(
-    target, prepared, pod, sandbox_raw, template_raw, runtime_environment, *, api
+    target,
+    prepared,
+    pod,
+    sandbox_raw,
+    template_raw,
+    runtime_environment,
+    *,
+    api,
+    application_image=None,
 ):
     """Only AFTER the SAME original graph/preparation validates this Pod.
 
@@ -110,7 +119,19 @@ def validate_requests(
         check(dict(sandbox.config.annotations) == m.get("annotations", {}))
         config = create.config
         check(dict(config.labels) == identity | {"io.kubernetes.container.name": "engine"})
-        check(config.image.image == container["image"])
+        reference = container["image"]
+        # Kubelet supplies the resolved runtime ID separately from the user's
+        # reference. Neither CRI field is image/content authority on its own.
+        check(config.image.user_specified_image in {"", reference})
+        if application_image is not None:
+            check(type(application_image) is SandboxImageApproval)
+            application_image.current()
+            check(application_image.reference == reference)
+            check(application_image.architecture == member["node"]["architecture"])
+        if config.image.image != reference:
+            check(application_image is not None)
+            check(config.image.user_specified_image == reference)
+            check(config.image.image == "sha256:" + application_image.config_sha256)
         check(list(config.command) == [pod_literal(v) for v in container["command"]])
         check(list(config.args) == [pod_literal(v) for v in container["args"]])
         check(config.working_dir == container["workingDir"])

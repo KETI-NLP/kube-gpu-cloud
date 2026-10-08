@@ -1,6 +1,16 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
-## v0.475 현재 — 중앙 승인 재사용·quantity 표기를 자원 변경으로 혼동하던 결함 보정
+## v0.476 현재 — 이미지 참조/해석 ID 구분·불필요한 schema 교체 배제
+
+[설계](runtime-member-image-v0476.md)/[검증](../evidence/runtime-member-image-v0476-2026-10-09.json).
+실제 v1.35.5 소스는 HTTPS로 수집 가능·동결 CRI schema와 byte/SHA 동일했다. cache miss/버전 차이를 불필요한 교체 조건으로 쓰지 않는다.
+원래 중앙 참조·기존 full archive verifier와 같은 application image 객체로 config ID를 바인딩·self-reported 필드 신뢰로 완화하지 않는다.
+준비/원래 RPC current·full bytes/native/rootfs/Unknown·기존 중앙 회계 유지·새 source/verifier/회계/primary 변경0이다.
+관련490/신규20·단일 최종 source 통과·전체13,585 수집만·actual GPU/정산 수용과 구분한다.
+다음 원래 primary 보존 전체 연결 계약/실패·재시작·current release/full request·실제 route/두 architecture/CNI/NP→
+same-install GPU/비영 기존 중앙 정산·멀티노드→P2/P3/RC·전체 회귀다. 첫 배포판/기존 pilot/목표 유지·선택 기능/날짜 확정 없음이다.
+
+## v0.475 이력 — 중앙 승인 재사용·quantity 표기를 자원 변경으로 혼동하던 결함 보정
 
 [설계](runtime-member-requests-v0475.md)/[검증](../evidence/runtime-member-requests-v0475-2026-10-09.json).
 새 API/회계/첫 요청 factory 대신 기존 pre-CID 중앙 template/graph/Secret reader/원래 RPC frame을 연결했다.

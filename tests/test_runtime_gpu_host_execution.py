@@ -338,7 +338,19 @@ def coordinator(declaration, monkeypatch):
         ("OriginalSandboxRPC", "sandbox-rpc"),
         ("OriginalGPUCreateRPC", "create"),
     ):
-        monkeypatch.setattr(module, attribute, lambda *a, _name=name, **kw: Port(_name, **kw))
+
+        def port(*a, _name=name, **kw):
+            result = Port(_name, **kw)
+            if _name == "preparation":
+                # Explicit TEST central template, not runtime image authority.
+                raw = base64.b64decode(declaration["rpc"]["create_template_base64"])
+                reference = message("CreateContainerRequest").FromString(raw).config.image.image
+                result.prepared = SimpleNamespace(
+                    record=lambda: {"template": {"spec": {"containers": [{"image": reference}]}}}
+                )
+            return result
+
+        monkeypatch.setattr(module, attribute, port)
     monkeypatch.setattr(module.DaemonGRPCSocketPin, "capture", lambda *_: "TEST socket pin")
     source = Port("source")
     source.box = SimpleNamespace(

@@ -1,6 +1,23 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
-## v0.475 현재 — 중앙 승인/실제 Pod와 전체 요청 검토 완료, production 제공·route/GPU 잔여
+## v0.476 현재 — 실제 버전 이미지 ID 보정, 전체 연결/actual GPU 정산 잔여
+
+[설계](../../design/runtime-member-image-v0476.md)/[검증](../../evidence/runtime-member-image-v0476-2026-10-09.json).
+완료: v1.35.5 source6 수집·CRI schema 동결 bytes 동일·중앙 참조/architecture와 검증된 archive config ID→기존 준비/원래 RPC다.
+관련490/신규20·단일 최종 고정 source 통과·전체13,585 수집만·actual GPU/정산 수용 아님·코드 미재배포다.
+
+1. **P1-O3 다음 구현·시험:** 원래 primary를 보존하는 전체 실제 연결 계약과 실패/경쟁/재시작 경로를 우선한다.
+   current release pair/capsule/full request 제공·실제 kubelet incarnation/FD/effective scoped route·두 architecture/CNI/NP다.
+   schema 교체는 필요 없음이 확인됐다. 부분15-method frontend를 primary로 대체하지 않는다.
+   v475 당시 Pod30/42·기존 pilot/Longhorn/DB에 대한 node-global 구체 영향과 backup/rollback을 한정 후 승인 범위와 대조한다.
+2. same-install actual GPU/source/raw/head-ACK/current·철회/물리 반환→같은 LWS 비영 기존 중앙 usage/release·원장/Credit/claim·멀티노드다.
+   source458 old455 자동 인수0·fixture/ACK/이미지 ID/Pod/404/timeout을 실행/fence/반환 권위로 승격하지 않는다.
+3. same-install P2 full offline/API·CLI·worker 사용자/실패/재시작/복구→P3 운영/RPO/RTO/RC·전체 회귀다.
+
+보존35DB/제품DB·클러스터·host 접촉0·새 /tmp PG 종료/정리·SQL/lock/원본/동결/native/verifier/reader/history/직전 private36 보존이다.
+NET 추가 미답변/적용0·동일 승인 재질문/새 회계/선택 기능/목표 축소 없음·첫 배포판 미완료다.
+
+## v0.475 이력 — 중앙 승인/실제 Pod와 전체 요청 검토 완료, production 제공·route/GPU 잔여
 
 [설계](../../design/runtime-member-requests-v0475.md)/[검증](../../evidence/runtime-member-requests-v0475-2026-10-09.json).
 완료: 기존 중앙 pre-CID API/현재 graph/creator lease·bound Secret reader→최초 전체 CRI 의미 검토·공식 GPU 경로 필수 연결이다.

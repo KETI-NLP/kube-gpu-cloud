@@ -1,0 +1,331 @@
+{
+  "version": "v0.476",
+  "schema": "062",
+  "base_commit": "2d86c990f26950bbec16cb4064c685edebf65488",
+  "evidence_level": "real OCI bytes and original verifier; actual local Go/Unix/pidfd/RPC and fresh /tmp PostgreSQL/API/UoW; central/Kubernetes/creator/native positive TEST ports; official source HTTPS reads, no actual cluster GPU/authority/settlement acceptance",
+  "upstream_sources": [
+    {
+      "url": "https://raw.githubusercontent.com/kubernetes/kubernetes/v1.35.5/pkg/kubelet/kuberuntime/labels.go",
+      "path": "/tmp/gp476.isXlgVgG/labels.go",
+      "bytes": 11786,
+      "sha256": "ae427de35600b0ed259d774cb0bea1a90c8171e675f889c418cdd02cc38a93e3"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/kubernetes/kubernetes/v1.35.5/pkg/kubelet/kuberuntime/kuberuntime_sandbox.go",
+      "path": "/tmp/gp476.isXlgVgG/kuberuntime_sandbox.go",
+      "bytes": 13678,
+      "sha256": "b7506299c3349d89b5a92694064cef3c6c99db6ba42ae5af820d15393d07eb0c"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/kubernetes/kubernetes/v1.35.5/pkg/kubelet/kuberuntime/kuberuntime_container.go",
+      "path": "/tmp/gp476.isXlgVgG/kuberuntime_container.go",
+      "bytes": 60955,
+      "sha256": "3bcff2834789a3286bdf4cb56f60878d59fdce6b5c96284211ba916f16e61b68"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/kubernetes/kubernetes/v1.35.5/pkg/kubelet/kubelet_pods.go",
+      "path": "/tmp/gp476.isXlgVgG/kubelet_pods.go",
+      "bytes": 117727,
+      "sha256": "a94f642e9c46f20831318dbf33976a4af567a41d140e200c6f0c0d411e135741"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/kubernetes/kubernetes/v1.35.5/pkg/kubelet/container/helpers.go",
+      "path": "/tmp/gp476.isXlgVgG/helpers.go",
+      "bytes": 18382,
+      "sha256": "7c5c2e2c4165cca4a1d29d5d1e33c494db51527f9e380f1f340ef0a6b0418ac0"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/kubernetes/kubernetes/v1.35.5/staging/src/k8s.io/cri-api/pkg/apis/runtime/v1/api.proto",
+      "path": "/tmp/gp476.isXlgVgG/api.proto",
+      "bytes": 86324,
+      "sha256": "a1ac3e1b238569cee4f5e65cbd826c6fe316fe4721d1d45a8b6c1fbe435de7aa"
+    }
+  ],
+  "upstream_findings": {
+    "prior_actual_kubelet_version": "v1.35.5+rke2r2",
+    "official_v1_35_5_sources_fetched": 6,
+    "user_reference_and_resolved_runtime_image_ID_are_distinct": true,
+    "containerd_v2_2_3_reference_uses_config_descriptor_digest_as_image_ID": true,
+    "official_v1_35_5_CRI_byte_identical_to_existing_frozen_schema": true,
+    "CRI_sha256": "a1ac3e1b238569cee4f5e65cbd826c6fe316fe4721d1d45a8b6c1fbe435de7aa",
+    "sources_not_actual_RKE2_ImageStatus_packet_GPU_execution_or_authority": true
+  },
+  "implementation": {
+    "existing_central_pre_CID_member_template_selects_reference": true,
+    "existing_SandboxImageApproval_full_archive_verifier_reused": true,
+    "same_node_architecture_and_same_original_image_object_retained": true,
+    "preparation_current_rechecked_before_and_after_verification": true,
+    "verification_before_listener_readiness_and_first_Run": true,
+    "original_RPC_policy_pins_same_image_identity_and_rechecks_current": true,
+    "resolved_ID_requires_verified_config_SHA_and_exact_central_user_reference": true,
+    "manifest_index_ID_foreign_reference_architecture_rebase_changed_archive_rejected": true,
+    "old_exact_reference_and_CPU_only_contract_preserved": true,
+    "operator_full_packet_native_rootfs_program_one_attempt_signed_history_replay_Unknown_preserved": true,
+    "new_image_verifier_source_provider_key_packet_compiler_journal_SQL_accountant": 0,
+    "actual_GPU_fence_physical_release_or_settlement_authorized": false,
+    "later_native_rootfs_checks_not_replaced": true,
+    "actual_large_image_performance_accepted": false
+  },
+  "baseline_regression_proof": {
+    "base_commit": "2d86c990f26950bbec16cb4064c685edebf65488",
+    "unchanged_baseline_rejects_real_verified_config_ID_current_accepts": true,
+    "real_OCI_bytes": true,
+    "central_Kubernetes_native_positive_ports": "TEST",
+    "actual_execution_authority": false
+  },
+  "results": {
+    "related_collected": 490,
+    "related_executed": 490,
+    "related_passed": 490,
+    "failed": 0,
+    "error": 0,
+    "skip": 0,
+    "new_cases": 20,
+    "one_all_green_run": true,
+    "junit_seconds": 438.513,
+    "terminal": "490 passed, 2 warnings in 438.55s (0:07:18)",
+    "per_file": {
+      "tests.test_runtime_cri_request_order": 63,
+      "tests.test_runtime_gpu_host_execution": 92,
+      "tests.test_runtime_gpu_host_execution_stages": 50,
+      "tests.test_runtime_image": 68,
+      "tests.test_runtime_kubelet_command": 21,
+      "tests.test_runtime_kubelet_ingress": 50,
+      "tests.test_runtime_member_image_request": 16,
+      "tests.test_runtime_member_image_rpc": 4,
+      "tests.test_runtime_member_requests": 70,
+      "tests.test_runtime_member_requests_api": 3,
+      "tests.test_runtime_sandbox_image": 19,
+      "tests.test_runtime_sandbox_rpc": 26,
+      "tests.test_runtime_sandbox_rpc_requests": 8
+    },
+    "whole_collected": 13585,
+    "whole_files": 504,
+    "whole_executed": 0,
+    "installed_node_pytest_executed": 0,
+    "fixture_parent_empty": true,
+    "actual_cluster_contact": 0,
+    "actual_GPU_executions": 0,
+    "production_DB_contact": 0,
+    "first_release_complete": false
+  },
+  "static_checks": {
+    "ruff": "All checks passed!",
+    "format": "8 files already formatted",
+    "scoped_mypy": "Success: no issues found in 3 source files",
+    "descriptor": "CRI upstream schema and generated descriptor: current",
+    "source_sha256": {
+      "packages/agent/src/gpu_platform_agent/runtime_member_requests.py": "968f2b2989964b59d96fc552dd0239a37324ffb265849d1a254ea79befc4499f",
+      "packages/agent/src/gpu_platform_agent/runtime_sandbox_rpc.py": "1df52789d7e61ab557d70b7a872885fd692e6ab41a3fa397b49d4ced0c5927cd",
+      "packages/agent/src/gpu_platform_agent/runtime_gpu_host_execution.py": "e6569d13b18e04f362d333d068cf7efd1ced388a453ac39d7478eb8189fb4870",
+      "tests/test_runtime_member_image_request.py": "adb14c047cf5aac57853cbf0ab8394ac4ad3fea962eea1a6e43b322c166429e9",
+      "tests/test_runtime_member_image_rpc.py": "ca543a3fd5e8278a41b040c1cec8ec5dc90e6bd2698141aff132914e69866f2c",
+      "tests/test_runtime_gpu_host_execution.py": "c3dbb8139d3b387c3fff10dc39ef49b5563241d850d5b27d792c244b74b62b45",
+      "tests/test_runtime_member_requests.py": "6a3f5d36698d9aa6ea78456f1d2334aa438063d4fce8ef0c8477d83cebd86701",
+      "tests/test_runtime_sandbox_rpc_requests.py": "4a0669a3b6b182b5529c6d07500929456397075db9b4341f42ba93a5f336b6e2"
+    }
+  },
+  "preservation": {
+    "SQL_and_lock": 63,
+    "original_documents": 11,
+    "frozen_files": 45,
+    "native_unchanged": 64,
+    "prior_private_references": 36,
+    "signed_history_preserved": true,
+    "existing_image_verifier_rootfs_central_reader_program_accounting_and_other_products_scripts_tests_preserved": true,
+    "old_host_execution_test_bodies_preserved": true,
+    "official_v1_35_5_CRI_source_byte_identical_to_frozen": true,
+    "retained35DB_contact": 0
+  },
+  "documentation_validation": {
+    "design": {
+      "requirement_rows": 268,
+      "handoff_hashes": 11,
+      "local_links": 4602,
+      "fences": "balanced"
+    },
+    "openapi": "OpenAPI snapshot: current",
+    "diff": ""
+  },
+  "intermediate_results": {
+    "initial_collected_executed": 228,
+    "initial_passed": 226,
+    "initial_failed": 2,
+    "initial_cause": "arm64 TEST compiler fixture incorrectly supplied amd64 node; corrected TEST architecture input, production checks unchanged",
+    "initial_full_terminal_log_saved": false,
+    "initial_JUnit_saved": true,
+    "corrected_passed": 86,
+    "new_cases_passed": 20,
+    "new_terminal": {
+      "exit_code": 0,
+      "summary": "20 passed, 2 warnings in 39.10s"
+    },
+    "intermediate_counts_not_added_to_final_490": true,
+    "final_product_and_test_hashes_match_static_checks": true
+  },
+  "actual_activity": {
+    "actual_cluster_contacts": 0,
+    "actual_resource_creations": 0,
+    "host_primary_RKE2_kubelet_containerd_changes": 0,
+    "actual_GPU_executions": 0,
+    "source_key_credential_changes": 0,
+    "new_code_installed_on_node": false,
+    "product_DB_and_retained35DB_contact": 0,
+    "independent_install457_image455_node_capsule471_prior_pilot_Unknown_source437_458_S1_PVC_preserved": true,
+    "source458_old455_binding_not_adopted": true,
+    "local_DB": "fresh /tmp/gp476.isXlgVgG/postgres-fixtures only; stopped/removed, parent empty",
+    "external_contacts": "official upstream HTTPS source reads only",
+    "NET_ADMIN_NET_RAW_unanswered_and_applied": 0,
+    "secrets_output_or_commit": false
+  },
+  "remaining": {
+    "P1_O3": "current full release pair/capsule and production packets; whole effective route preserving original primary, exact kubelet incarnation/inherited FD, failure/restart and both actual architectures/CNI/NetworkPolicy; bound original global impact/backup/rollback before node-global changes; same-install actual GPU/source raw/head-ACK/current and same LWS nonzero existing central settlement/claim and multinode",
+    "frozen_CRI_schema_replacement_not_required_by_this_result": true,
+    "P2": "same independent installation full offline/API/CLI/worker/user failure/restart journey",
+    "P3": "same installation operations/recovery/RPO/RTO/release-candidate and whole regression",
+    "first_release_complete": false,
+    "completion_percentage_or_date_asserted": false
+  },
+  "private_references": [
+    {
+      "path": "/tmp/gp476.isXlgVgG/api.proto",
+      "sha256": "a1ac3e1b238569cee4f5e65cbd826c6fe316fe4721d1d45a8b6c1fbe435de7aa",
+      "bytes": 86324
+    },
+    {
+      "path": "/tmp/gp476.isXlgVgG/audit.py",
+      "sha256": "cec807df72f21956ef4908955637c702b5137a4afc427ded4629d27274c2c6bd",
+      "bytes": 7007
+    },
+    {
+      "path": "/tmp/gp476.isXlgVgG/baseline-proof.json",
+      "sha256": "ca7c93074f1c4824d4f9a489a40cc30ecbcfdeab3bfb26a4227f8f65cad1b6f2",
+      "bytes": 261
+    },
+    {
+      "path": "/tmp/gp476.isXlgVgG/baseline.py",
+      "sha256": "49cf2396bc5cb0b4219d095fa5e217151fc286f8fc370d870e80031efafabd02",
+      "bytes": 1502
+    },
+    {
+      "path": "/tmp/gp476.isXlgVgG/collection-terminal.json",
+      "sha256": "bc7eb93acee19bf4de7945a417431748494d1cbf7758718ba2a21863d948d7c4",
+      "bytes": 68
+    },
+    {
+      "path": "/tmp/gp476.isXlgVgG/collection.log",
+      "sha256": "e66de72fb7cad63163d4b7b4d7776fdf303c9a82b28c78bb535897a1cfe6fb9e",
+      "bytes": 3550493
+    },
+    {
+      "path": "/tmp/gp476.isXlgVgG/corrected-tests.xml",
+      "sha256": "215e10ee4a360ec3cdaffb5a791ab1856f2ec165245afff78e1639610cadc1fd",
+      "bytes": 14390
+    },
+    {
+      "path": "/tmp/gp476.isXlgVgG/documentation-validation-final.json",
+      "sha256": "2a071a21358c2034b25fa34cc9046986c57f49cbec26031b808140413a3ab641",
+      "bytes": 183
+    },
+    {
+      "path": "/tmp/gp476.isXlgVgG/documentation-validation.json",
+      "sha256": "0dbcb2b3c7bb37630d34b6ba62d414b95fb14f7c3b195f5f96d6c0a42af91851",
+      "bytes": 183
+    },
+    {
+      "path": "/tmp/gp476.isXlgVgG/fetch.py",
+      "sha256": "0ee5284f2b790cc545f8f85c926a92f8f632274d2cf4985e92e3e1b4b1be02b9",
+      "bytes": 1094
+    },
+    {
+      "path": "/tmp/gp476.isXlgVgG/helpers.go",
+      "sha256": "7c5c2e2c4165cca4a1d29d5d1e33c494db51527f9e380f1f340ef0a6b0418ac0",
+      "bytes": 18382
+    },
+    {
+      "path": "/tmp/gp476.isXlgVgG/initial-tests.xml",
+      "sha256": "ba00f2d508c01d946372f4c4783f15ed3d0604dcaae11b4acc4a174ba0cf2a5b",
+      "bytes": 57091
+    },
+    {
+      "path": "/tmp/gp476.isXlgVgG/kubelet_pods.go",
+      "sha256": "a94f642e9c46f20831318dbf33976a4af567a41d140e200c6f0c0d411e135741",
+      "bytes": 117727
+    },
+    {
+      "path": "/tmp/gp476.isXlgVgG/kuberuntime_container.go",
+      "sha256": "3bcff2834789a3286bdf4cb56f60878d59fdce6b5c96284211ba916f16e61b68",
+      "bytes": 60955
+    },
+    {
+      "path": "/tmp/gp476.isXlgVgG/kuberuntime_sandbox.go",
+      "sha256": "b7506299c3349d89b5a92694064cef3c6c99db6ba42ae5af820d15393d07eb0c",
+      "bytes": 13678
+    },
+    {
+      "path": "/tmp/gp476.isXlgVgG/labels.go",
+      "sha256": "ae427de35600b0ed259d774cb0bea1a90c8171e675f889c418cdd02cc38a93e3",
+      "bytes": 11786
+    },
+    {
+      "path": "/tmp/gp476.isXlgVgG/new-terminal.json",
+      "sha256": "dc17fff795c967935ccb659e176382d94b5a85dbd73fad0ac130602170c03f97",
+      "bytes": 69
+    },
+    {
+      "path": "/tmp/gp476.isXlgVgG/new-tests.xml",
+      "sha256": "85696e016d4e337adb31d358c159154de5fec2b9eade2056730ee6028ae56583",
+      "bytes": 3836
+    },
+    {
+      "path": "/tmp/gp476.isXlgVgG/new.log",
+      "sha256": "1d65c01a54b08a796310a3a338f815e62ca68c6d3e4f1ebc341b515da43bde77",
+      "bytes": 979
+    },
+    {
+      "path": "/tmp/gp476.isXlgVgG/protection.json",
+      "sha256": "d72e1e9768f39539f2f471740d7e7b9ef9971609571cbfb1ba12a16c563fe6fe",
+      "bytes": 435
+    },
+    {
+      "path": "/tmp/gp476.isXlgVgG/publication.py",
+      "sha256": "04a2235c8da67638d34a782453f806d228d68f429fae60b703670f6af3bbde51",
+      "bytes": 4947
+    },
+    {
+      "path": "/tmp/gp476.isXlgVgG/related-terminal.json",
+      "sha256": "5472b43c190e70f5d90741491213b045980ee35168205de2a0ab10f0959082c0",
+      "bytes": 81
+    },
+    {
+      "path": "/tmp/gp476.isXlgVgG/related-tests.xml",
+      "sha256": "2564f80e3f0f915ed1ef92e933f88e9d89b0eb0824da6560371764b0dbbf3ede",
+      "bytes": 110348
+    },
+    {
+      "path": "/tmp/gp476.isXlgVgG/related.log",
+      "sha256": "59b40fcda84b1c041e71d8ecb3c7b98b791cd00c8cd0e8922e35ab94beced64e",
+      "bytes": 1471
+    },
+    {
+      "path": "/tmp/gp476.isXlgVgG/results.json",
+      "sha256": "73ae3eb39bfaf83c79907be86e65bd94bf808ab946bcee002b61ef627713c27b",
+      "bytes": 1161
+    },
+    {
+      "path": "/tmp/gp476.isXlgVgG/run.py",
+      "sha256": "cd82faaf8de64854a6910d4f54baa2c41f45df5f7bd68e57e00ee33d865291b9",
+      "bytes": 1701
+    },
+    {
+      "path": "/tmp/gp476.isXlgVgG/static-checks.json",
+      "sha256": "8780608a4d107ebcdc61590cae2017be1e9de937f291f7600cadc31c67e61ab5",
+      "bytes": 1235
+    },
+    {
+      "path": "/tmp/gp476.isXlgVgG/upstream.json",
+      "sha256": "93965e1778f379d4735b8889e9cfd7eefadac816295722b8aea13b6cc1d3b9e6",
+      "bytes": 1685
+    }
+  ]
+}

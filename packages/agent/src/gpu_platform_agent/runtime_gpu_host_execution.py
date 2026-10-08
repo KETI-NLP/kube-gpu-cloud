@@ -352,6 +352,7 @@ class OriginalGPUHostExecution:
 
     def __init__(self, runtime, value):
         self.source = self.upstream = self.network = self.sandbox_image = None
+        self.application_image = None
         self.sandbox_lease = self.gpu_lease = self.preparation = None
         self.sandbox_reference = None
         self.sandbox = self.gpu = self.native_inputs = None
@@ -448,6 +449,8 @@ class OriginalGPUHostExecution:
             self.runtime.current()
             self.source.current()
             self.sandbox_image.current()
+            if self.application_image is not None:
+                self.application_image.current()
             if self.sandbox is not None:
                 self.sandbox.current()
             if self.gpu is not None:
@@ -502,6 +505,16 @@ class OriginalGPUHostExecution:
             current=self.runtime.current,
         )
         self._retain("preparation", self.preparation)
+        # Use the original central template, never a request-selected archive
+        # reference or a config digest claimed by CRI. Verify before listener
+        # readiness/first Run, retaining the SAME image for later RPC checks.
+        self.preparation.current()
+        reference = self.preparation.prepared.record()["template"]["spec"]["containers"][0]["image"]
+        self.application_image = SandboxImageApproval.from_archive(
+            g["archive"], reference, self.target.binding.nodes[self.target.rank].architecture
+        )
+        self._retain("application_image", self.application_image)
+        self.preparation.current()
         self.network = OriginalSandboxCNI(
             member_sha256=self.target.sha256,
             directory=v["network"]["directory"],
@@ -674,6 +687,7 @@ class OriginalGPUHostExecution:
             request_sha256=rpc["sandbox_request_sha256"],
             container_template=_bytes(rpc["create_template_base64"], MAX_WIRE),
             runtime_environment=self.value["gpu"]["runtime_environment"],
+            application_image=self.application_image,
             path=rpc["path"],
             parent_pin=_pin(rpc["parent_pin"]),
             socket_pin=self.rpc_socket,

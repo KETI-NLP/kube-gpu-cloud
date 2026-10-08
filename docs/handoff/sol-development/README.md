@@ -1,6 +1,14 @@
 # GPT-5.6-Sol High 개발 인계서
 
-## v0.475 현재 — 승인 member/실제 Pod·Secret와 최초 전체 CRI 연결
+## v0.476 현재 — 실제 kubelet 이미지 ID와 원래 검증 archive 연결
+
+최신 작업은 [status](../../design/status.md)와 [남은 티켓](04-remaining-work.md)을 우선한다.
+[설계](../../design/runtime-member-image-v0476.md)/[검증](../../evidence/runtime-member-image-v0476-2026-10-09.json).
+관련490/신규20 최종 통과·전체13,585 수집만·v1.35.5 공식 CRI bytes=동결 source·기존 schema 보존이다.
+독립 설치457/image455/node471·기존 pilot 유지·코드 미재배포/actual GPU·정산 미완료다.
+다음 원래 primary 보존 전체 연결/실패·재시작·current release/실제 route→같은 GPU·LWS 비영 정산·멀티노드→P2/P3/RC다.
+
+## v0.475 이력 — 승인 member/실제 Pod·Secret와 최초 전체 CRI 연결
 
 최신 작업은 [status](../../design/status.md)와 [남은 티켓](04-remaining-work.md)을 우선한다.
 [설계](../../design/runtime-member-requests-v0475.md)/[검증](../../evidence/runtime-member-requests-v0475-2026-10-09.json).

@@ -89,6 +89,7 @@ class OriginalSandboxRPC:
         timeout,
         container_template=None,
         runtime_environment=None,
+        application_image=None,
     ):
         self.pid, self.closed, self.attempted = os.getpid(), False, False
         self.lock = threading.Lock()  # One attempt only, never held by source callbacks.
@@ -113,7 +114,7 @@ class OriginalSandboxRPC:
             from gpu_platform_agent.runtime_program import RUNTIME_ENV
 
             if container_template is None:
-                check(runtime_environment is None)  # Original CPU-only caller contract.
+                check(runtime_environment is application_image is None)  # Original CPU-only caller.
                 self.container_template = self.runtime_environment = None
             else:
                 check(type(container_template) is bytes and 0 < len(container_template) <= MAX_WIRE)
@@ -123,6 +124,13 @@ class OriginalSandboxRPC:
                 self.container_template = container_template
                 self.runtime_environment = canonical(runtime_environment)
                 check(len(self.runtime_environment) <= 32768)
+            from gpu_platform_agent.runtime_sandbox_image import SandboxImageApproval
+
+            check(application_image is None or type(application_image) is SandboxImageApproval)
+            self.application_image = application_image
+            self.application_image_pin = (
+                application_image.identity() if application_image is not None else None
+            )
             self.service, self.lease, self.target = (
                 service,
                 lease,
@@ -158,6 +166,8 @@ class OriginalSandboxRPC:
             self.request_sha256,
             self.container_template,
             self.runtime_environment,
+            self.application_image,
+            self.application_image_pin,
             self.path,
             self.parent_pin,
             self.socket_pin,
@@ -193,6 +203,9 @@ class OriginalSandboxRPC:
                 uid=self.target.binding.run_as_user,
                 gid=self.target.binding.run_as_group,
             )
+        if self.application_image is not None:
+            self.application_image.current()
+            check(self.application_image.identity() == self.application_image_pin)
         with opened(self.path.rsplit("/", 1)[0], directory=True) as fd:
             self.parent_pin.matches(fd)
             self.socket_pin.matches(fd, self.path.rsplit("/", 1)[1])
@@ -230,6 +243,7 @@ class OriginalSandboxRPC:
                             self.container_template,
                             decode_json(self.runtime_environment, "original runtime environment"),
                             api=preparation.graph.upstream,
+                            application_image=self.application_image,
                         )
                         after = preparation.before_store(self.pod_name)
                         check(type(after) is bytes)

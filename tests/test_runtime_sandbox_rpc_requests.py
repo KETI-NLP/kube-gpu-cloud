@@ -19,7 +19,7 @@ original_go_manager = rpc.original_go_manager
 setup = rpc.setup
 
 
-def enrich(s):
+def enrich(s, *, application_image=None):
     """Explicit TEST central/template/API ports; never production policy rebasing."""
     old = s["original"]
     record = old.prepared.record()
@@ -30,12 +30,21 @@ def enrich(s):
     security["runAsUser"] = old.target.binding.run_as_user
     security["runAsGroup"] = old.target.binding.run_as_group
     container = template["spec"]["containers"][0]
+    if application_image is not None:
+        container["image"] = application_image.reference  # Explicit TEST central image selection.
     # These tests exercise CPU request transport only. Keep explicit TEST
     # no-Secret template; real bound Secret semantics have separate API tests.
     container["env"] = [v for v in container["env"] if "valueFrom" not in v]
     record.update(template=template, template_sha256=digest(template))
     prepared = PreparedRuntimeMember(old.target.sha256, canonical(record).decode())
     c = packets.build(old.target, prepared)
+    if application_image is not None:
+        from gpu_platform_evidence.runtime_cri_wire import message
+
+        value = message("CreateContainerRequest").FromString(c["pair"][1])
+        value.config.image.user_specified_image = application_image.reference
+        value.config.image.image = "sha256:" + application_image.config_sha256
+        c["pair"] = c["pair"][0], value.SerializeToString(deterministic=True)
     old.remote.prepare_member = lambda *_a, **_k: prepared
     old.graph.upstream.request = c["graph"].upstream.request
     return c

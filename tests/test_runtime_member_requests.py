@@ -123,8 +123,11 @@ def build(target, prepared, env=None):
     )
 
 
-def case(rank=0):
+def case(rank=0, *, architecture=None):
     g, d, p, b = compiler.example()
+    if architecture is not None:  # TEST mixed-architecture compiler input.
+        b["nodes"][rank]["architecture"] = architecture
+        g["binding"]["ranks"][rank]["architecture"] = architecture
     b["runtime_class"] = dict(
         contract="user-serving-runtime-class-v1",
         object=dict(name="gpu-platform-scoped", uid=str(uuid4())),
@@ -431,6 +434,7 @@ def test_official_GPU_execution_always_passes_original_template_and_environment(
     tmp_path.chmod(0o700)
     frame = object.__new__(host.OriginalGPUHostExecution)
     frame.sandbox, frame.rpc_socket = object(), object()
+    frame.application_image = object()  # TEST constructor composition only.
     frame.value = dict(
         rpc=dict(
             pod_name="original-pod",
@@ -460,6 +464,7 @@ def test_official_GPU_execution_always_passes_original_template_and_environment(
     values = frame.sandbox_rpc.kwargs
     assert values["container_template"] == c["pair"][1]
     assert values["runtime_environment"] is frame.value["gpu"]["runtime_environment"]
+    assert values["application_image"] is frame.application_image
     assert values["service"] is frame.sandbox and values["socket_pin"] is frame.rpc_socket
     assert retained == [("sandbox_rpc", frame.sandbox_rpc), ("sandbox_target", result)]
     assert stages == ["sandbox"]

@@ -1,4 +1,27 @@
-# v0.475 현재 — 중앙 승인·현재 Pod/Secret→최초 전체 CRI 입력 연결
+# v0.476 현재 — kubelet 이미지 참조/ID 호환 보정·기존 검증 archive 연결
+
+[설계](runtime-member-image-v0476.md)/[검증](../evidence/runtime-member-image-v0476-2026-10-09.json).
+기존 pilot 보존·독립 설치457/schema062·image455/node471 유지·이번 코드 미재배포다.
+실제 버전 v1.35.5 공식 소스6개 HTTPS 수집·동결 api.proto와 byte/SHA 동일·schema/descriptor 교체0이다.
+kubelet의 user reference/해석된 imageRef 차이를 확인·직전 함수의 config ID 거절을 real OCI bytes로 재현했다.
+기존 중앙 pre-CID template/architecture와 full offline archive verifier로 application image를 준비 전에 검증한다.
+같은 객체/identity를 원래 resources/RPC policy에 보존·IO 전 current·원래 full bytes/Pod/Secret/native 경계 유지다.
+config SHA와 manifest/index SHA를 구분·ref/architecture 위조·미검증/재기준화/검사 뒤 archive 변경 거절이다.
+legacy reference/CPU-only 계약 보존·새 verifier/source/provider/key/journal/SQL/회계0·Unknown/중앙 회계 불변이다.
+관련13파일 **490 수집/실행/통과**(신규20·단일 최종 고정 source·fail/error/skip0·438.55초)다.
+전체504파일 **13,585 수집만/전수 실행0**·installed node pytest0·fresh /tmp PG 종료/정리·parent empty다.
+real OCI single/multiarch bytes·actual local Go/Unix/pidfd/RPC·PG/API/UoW·중앙/K8s/native 양성은 TEST다.
+초기226pass/arm64 TEST node 입력2fail→정확한 architecture 보정·중간86/20pass 최종 미가산·기존host92본문 보존이다.
+Ruff/format8/scoped mypy3/descriptor·보존 통과·SQL/lock63/원본11/frozen45/native64/verifier/reader/history/직전 private36 유지다.
+이번 클러스터/host/제품·보존35DB/GPU/source/자격 접촉·변경0·실제 GPU/비영 정산 수용 아님이다.
+**다음 P1-O3 개발·시험:** 원래 primary를 보존하는 전체 실제 연결 계약/실패·재시작과 current release/full request 제공이다.
+실제 kubelet incarnation/FD·effective scoped route·두 architecture/CNI/NP·부분15-method primary 전환0·schema 교체 반복0이다.
+v475 RO의 node-global 잠재 영향 Pod30/42·기존 pilot/Longhorn/DB·backup/rollback은 아직 미준비·새 current 조회 아님이다.
+source458 old455 자동 인수0·NET 추가 미답변/적용0·동일 기존 승인 재질문 없음이다.
+same-install actual GPU/source/raw/head-ACK/current→같은 LWS 비영 기존 중앙 정산/claim·멀티노드→P2 사용자/복구→P3/RC·전체 회귀다.
+첫 배포판 미완료·선택 기능/목표 축소·완료율/날짜 확정 없음이다.
+
+# v0.475 이력 — 중앙 승인·현재 Pod/Secret→최초 전체 CRI 입력 연결
 
 [설계](runtime-member-requests-v0475.md)/[검증](../evidence/runtime-member-requests-v0475-2026-10-09.json).
 기존 pilot 보존·독립 설치457/schema062·image455/node capsule471 유지·이번 소스 미재배포다.
