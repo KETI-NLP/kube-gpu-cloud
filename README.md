@@ -1,6 +1,14 @@
 # GPU Platform — Python API/CLI 개발 저장소
 
-## v0.457 현재 — 승인된 독립 신규 설치의 실제 기초 수용
+## v0.458 현재 — 새 설치의 네 독립 출처 실제 공급·등록
+
+[설계](docs/design/runtime-independent-sources-v0458.md)/[검증](docs/evidence/runtime-independent-sources-v0458-2026-10-08.json).
+새 설치에 allocation/fence/deadline/physical 네 출처를 기존 installed CLI로 공급·등록하고 동일 요청 재전송·FIRST·current reopen을 actual 검증했다.
+독립 키/토큰/신원4·중앙 등록/불변 이력/감사/멱등 각4·중복0·원문/ACK0이다. 등록은 실제 GPU 권위나 반환 증거가 아니다.
+기존 pilot/source437/Unknown 예약·hold1 보존·임시 Pod/정책 UID 정리 완료·source/key/outbox 보존이다. 구현/시험 변경0·기존 관련 **348 수집/실행/통과**다.
+이번 전체 수집/실행0·직전12,908은 수집만이다. 다음 새 사용자 LWS/current scope·원래 pre-pin/native→actual GPU/비영 중앙 정산·멀티노드→같은 설치 P2/P3/RC다. 첫 배포판 미완료다.
+
+## v0.457 이력 — 승인된 독립 신규 설치의 실제 기초 수용
 
 [설계](docs/design/runtime-independent-install-v0457.md)/[검증](docs/evidence/runtime-independent-install-v0457-2026-10-08.json).
 기존 pilot/Unknown을 보존한 독립 신규 설치 수용으로 기준 변경을 승인받았다. same-install은 새 설치 안에서 P1→P2→P3를 연결한다.

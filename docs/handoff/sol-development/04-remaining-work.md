@@ -1,6 +1,21 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
-## v0.457 현재 — 승인된 독립 신규 설치에서 P1-O3 재개
+## v0.458 현재 — 독립 source4 actual 완료·다음은 새 원래 실행 연결
+
+[설계](../../design/runtime-independent-sources-v0458.md)/[검증](../../evidence/runtime-independent-sources-v0458-2026-10-08.json).
+완료: 새 설치의 네 독립 material/register/exact replay/FIRST/current existing reopen·중앙 audit/멱등4·빈 outbox/원문0·UID 임시 자원 정리다.
+기존 source437/Unknown/8자원 보존·관련348 수집/실행/통과·이번 제품/시험 변경0·전체/installed 실행0이다. 키 공급은 실제 authority/GPU/정산 수용과 다르다.
+
+1. **P1-O3 바로 다음 개발·시험:** 새 설치의 실제 사용자 LWS와 허용 이미지/명령/자원/저장소·scope/policy/current 적격을 공식 admin/worker 경로로 구성한다.
+   signed first bootstrap/pre-pin/원래 execution custody/native v3와 이번 독립 source를 연결한다. live old S1/source437을 adopt하지 않는다.
+   실제 원문/head-ACK/재전송/current 검증→root/member/GPU 철회·재시작/VMM/DMA/부분·전체 반환→같은 LWS 비영 기존 중앙 정산/normal claim CAS다.
+2. **P1 잔여:** 두 번째 노드 current 지원 profile/installed bytes·실제 다중 노드 학습/추론/결과·진척/ETA·중지/drain. TITAN RTX/Spark 지원을 검증하며 H200만을 요구하지 않는다.
+3. **같은 설치 P2→P3:** 전체 공식 API/CLI/worker 사용자·실패/경쟁/재시작 여정→offline 신규 host/복구·backup/restore/RPO/RTO/운영/RC·고정 전체 회귀다.
+
+완료한 설치/키 공급/빈 source 확인을 반복하지 않는다. 기존 Unknown 입력 부족은 새 설치 선행조건이 아니며 과거 예약·hold1은 보존한다.
+새 native 양성 입력을 합성하거나 ACK/Pod 부재로 실제 반환을 추정하지 않는다. 첫 배포판 미완료·현재 날짜 확정 근거 없음이다.
+
+## v0.457 이력 — 승인된 독립 신규 설치에서 P1-O3 재개
 
 [설계](../../design/runtime-independent-install-v0457.md)/[검증](../../evidence/runtime-independent-install-v0457-2026-10-08.json).
 기존 pilot을 보존한 독립 신규 설치 수용 기준 변경을 사용자에게 승인받고 실제 설치 기초를 완료했다.

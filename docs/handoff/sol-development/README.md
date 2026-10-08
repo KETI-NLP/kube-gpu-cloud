@@ -1,6 +1,15 @@
 # GPT-5.6-Sol High 개발 인계서
 
-## v0.457 현재 — 독립 신규 설치의 실제 기초 수용
+## v0.458 현재 — 신규 설치 독립 source4 실제 공급·등록·빈 reopen
+
+[설계](../../design/runtime-independent-sources-v0458.md)/[검증](../../evidence/runtime-independent-sources-v0458-2026-10-08.json).
+기준f086fd0/schema062·제품454/image/node455·새 설치457이다. 이번 제품/시험 구현 변경0이며 actual 운영·기존 회귀·증거 증분이다.
+네 독립 material 공급→공식 admin CAS0 등록→same key/body replay→FIRST→current existing-mode reopen을 installed CLI로 완료했다.
+중앙 source/불변 registration/audit/멱등 각4·중복0·원문/ACK/실행·usage/ledger0이다. 등록/키/ACK는 native GPU 권위가 아니다.
+기존8자원/source4377파일/Unknown 예약·hold1 보존·UID 임시 Pod/정책 정리·emptyDir 자격 부재/host 빈 mountpoint 보존을 확인했다.
+관련 **348 수집/실행/통과**·신규0·전체/installed 실행0·직전12,908은 수집만이다. 다음 새 사용자 LWS/current scope·signed bootstrap/pre-pin/native→actual GPU·비영 중앙 정산/claim·멀티노드→same P2/P3/RC다. 첫 배포판 미완료다.
+
+## v0.457 이력 — 독립 신규 설치의 실제 기초 수용
 
 [설계](../../design/runtime-independent-install-v0457.md)/[검증](../../evidence/runtime-independent-install-v0457-2026-10-08.json).
 기준261f8c6/schema062·제품454/image455·설치 도구457이다. 사용자가 기존 pilot 보존·독립 신규 설치 수용 기준을 승인했다.

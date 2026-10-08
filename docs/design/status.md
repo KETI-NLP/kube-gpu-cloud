@@ -1,4 +1,21 @@
-# v0.457 현재 — 기존 pilot 보존·독립 신규 설치 actual 기초 수용
+# v0.458 현재 — 신규 설치의 독립 출처4 actual 공급·현재성·멱등 수용
+
+[설계](runtime-independent-sources-v0458.md)/[검증](../evidence/runtime-independent-sources-v0458-2026-10-08.json).
+기준 `f086fd04ed6ca88bacde97c06c582a3a4d1f2e0a`/schema062·제품454/API·worker/node455·새 설치457 유지다. 이번은 실제 운영·기존 회귀·증거 증분이며 제품/시험 구현 변경0이다.
+승인된 기존 host 조합/정확한 systemNS·workstation1 parent로 최신 installed material/source CLI를 재사용했다. 새 설치 allocation/launch_fence/independent_deadline/physical_release 독립 키·토큰·principal4를 별도0700/0600 leaf에 공급했다.
+현재 운영자 TLS/OIDC·기존 admin/CAS0/멱등 API로 등록4→동일 key/body/material 재전송4→FIRST4→existing-mode reopen/current 등록/catalog을 확인했다.
+중앙 native TLS READ ONLY에서 source/불변 registration/audit/멱등 row 각4·재전송 중복0·session/snapshot/release fact/workload/usage/ledger0이다. 네 outbox retained/ACK0·quarantine false·native grant false다.
+공유 device binding은 새 설치/node/boot/TITAN RTX 메타데이터 선언이다. 서명 권한 공급·등록/ACK가 allocation/fence/deadline/물리 반환·실제 root/member/GPU 실행 수용은 아니다.
+임시 Pod `9b798504-c594-44f3-94e1-a795440f24d1`/NetworkPolicy `06697c93-937c-4424-9bdd-3908d1136ff5`를 UID 조건부 정리했다. emptyDir 운영자 복사본 부재·새 material/source8개·public CA 보존이다.
+host stage는 Kubernetes가 남긴 빈/unmounted mountpoint 하나를 보존한다. 최초0755 parent에0700 DirectoryPin 적용 거절과 stage 부재 가정 후검사 실패를 각각 terminal/log로 보존하고 기존 BundleParentPin/실제 빈 mountpoint 대조로 보정했다.
+관련5파일 **348 수집/실행/통과**·fail/error/skip0·신규 case0·새 /tmp PG다. native/GPU 양성은 TEST이며 actual installed CLI/중앙 검증과 pytest를 합산하지 않는다.
+이번 전체 수집/실행·installed pytest0이다. 직전482파일12,908은 이전 전체 수집만/실행0이다. 최종 고정 RC의 전체 회귀는 남아 있다.
+기존8자원 UID/full spec·Secret data/두 노드/helper·source4377파일 hash 보존·중앙11:31:17→11:40:55 UTC 공통 집계 동일·Unknown 예약/hold1/usage·ledger0이다.
+SQL/lock63·원본11/동결45/native62/history·457 private46 보존·고정 source1,369/package 불변·보존35DB 접촉0이다. old S1/daemon/kernel/NET/RBAC/GPU/Unknown 변경0이다.
+**다음 P1-O3:** 새 사용자 LWS의 current scope/policy·실행 신원과 signed bootstrap/pre-pin/native v3를 연결→독립 실제 원문/head-ACK/현재성→root/member/GPU 철회·재시작/VMM/DMA/부분·전체 반환·같은 LWS 비영 중앙 정산/normal claim·멀티노드다.
+그 뒤 같은 새 설치 전체 API/CLI/worker P2 여정/실패·재시작→P3 backup/restore/RPO/RTO/운영/RC·최종 전체 회귀다. 완료한 설치·키 공급·빈 outbox를 반복하지 않는다. 첫 배포판 미완료·일정 확정 근거 없음이다.
+
+# v0.457 이력 — 기존 pilot 보존·독립 신규 설치 actual 기초 수용
 
 [설계](runtime-independent-install-v0457.md)/[검증](../evidence/runtime-independent-install-v0457-2026-10-08.json).
 기준 `261f8c6a210668e7a75e7e3956681da3c1176f8d`/schema062·제품454/image455 재사용·설치 도구457이다.

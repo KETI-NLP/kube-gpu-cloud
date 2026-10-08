@@ -1,6 +1,18 @@
 # 05 — 개발·시험·빌드·증거 기록 실행 안내
 
-## v0.457 현재 — 독립 설치 actual·최종 관련143
+## v0.458 현재 — installed source4 actual·관련348 회귀
+
+[설계](../../design/runtime-independent-sources-v0458.md)/[검증](../../evidence/runtime-independent-sources-v0458-2026-10-08.json).
+private `/tmp/gp458.fcvS3ygb`: current cluster/node/boot/helper/newAPI/parent/manifest/GPU metadata→old file hashes→승인 Pod/고정 API-egress policy→temporary operator TLS/OIDC/공용 CA다.
+기존 installed allocation/release material --prepare/--register→same key/body --register replay→source_install --initialize→current existing loader reopen/catalog→native TLS READ ONLY registration/audit/멱등 집계다.
+첫 공급만 신규 leaf에 O_EXCL/nofollow/fsync·0700/0600이다. stage/자격은 emptyDir·영구 source token/key는 별도 private leaf이며 운영자 토큰은 host에 영구 공급하지 않는다.
+원래 Pod/정책 UID delete→원래 helper RO 파일 hash→자격 부재·stage 빈/unmounted→old8자원/중앙 전후 집계 동일·보호 hash 확인이다.
+0755 parent에0700 DirectoryPin 적용 거절·stage 완전 부재 가정 후검사 실패는 original terminal/log로 보존한다. 기존 BundleParentPin/실제 빈 mountpoint 조건으로 읽기 검사를 보정했다.
+관련5파일 **348 수집/실행/통과**·new0·fail/error/skip0·JUnit273.088초·새 /tmp PG다. material identity/응답 유실/fsync/철회/경쟁/reopen·source transport를 시험했다.
+native/GPU 양성은 TEST다. actual source 공급·installed CLI·중앙 SQL 읽기 검증은 pytest 수에 합산하지 않는다. 이번 전체 수집/실행/installed pytest0·직전12,908은 전체 수집만이다.
+다음 actual 새 사용자 LWS/signed pre-pin/native/current source의 실제 원문→GPU 철회/재시작/부분·전체 반환/비영 기존 정산·멀티노드→same P2/P3/RC·최종 고정 회귀다.
+
+## v0.457 이력 — 독립 설치 actual·최종 관련143
 
 [설계](../../design/runtime-independent-install-v0457.md)/[검증](../../evidence/runtime-independent-install-v0457-2026-10-08.json).
 private `/tmp/gp457.terkdhpc`: target/subject/native CA/EndpointSlice/old UID·full spec·Secret hash→official private bundle→각 create server dry-run/current 권한/immutable intent/UID readback이다.

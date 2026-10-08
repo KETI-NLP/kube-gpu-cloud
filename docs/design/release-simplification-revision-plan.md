@@ -1,6 +1,15 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
-## v0.457 현재 — 승인된 독립 설치 수용 기준을 적용
+## v0.458 현재 — 공식 출처 공급 재사용·과거 Unknown과 신규 실행 분리
+
+[설계](runtime-independent-sources-v0458.md)/[검증](../evidence/runtime-independent-sources-v0458-2026-10-08.json).
+승인된 새 설치 안에서 기존 installed material/register/source-FIRST/current 경로만 사용했다. 별도 native driver·회계기·SQL·observer/권한 확대0이다.
+네 독립 키/토큰/principal·같은 요청 replay·빈 outbox reopen과 중앙 audit/멱등4를 actual 검증했다. 과거 source437/Unknown을 adopt·회수·소급 증명하지 않는다.
+임시 자격은 emptyDir만 사용하고 known UID 정리 뒤 부재를 확인했다. 독립 키/outbox와 빈 host mountpoint는 보존했다.
+기존348 회귀 통과·이번 구현 변경0이다. 다음 새 사용자 scope/LWS·원래 pre-pin/native/GPU/비영 정산→멀티노드→같은 P2/P3/RC다.
+완료한 키 공급·빈 source 검사를 반복하거나 등록을 실제 물리 권위로 승격하지 않는다. 첫 배포판 미완료·근거 없는 날짜 약속 없음이다.
+
+## v0.457 이력 — 승인된 독립 설치 수용 기준을 적용
 
 [설계](runtime-independent-install-v0457.md)/[검증](../evidence/runtime-independent-install-v0457-2026-10-08.json).
 기존 pilot/DB/Unknown/원문/자원을 보존하고 새 설치의 처음 구성부터 P1→P2→P3를 수용한다는 사용자 결정을 적용한다.

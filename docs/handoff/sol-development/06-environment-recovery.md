@@ -1,6 +1,17 @@
 # 06 — 환경·보존·실제 시험·장애 복구 인계
 
-## v0.457 현재 — 기존 pilot 보존·신규 설치 복구 기준
+## v0.458 현재 — 새 출처 보존·임시 자격 정리·기존 pilot 그대로
+
+[설계](../../design/runtime-independent-sources-v0458.md)/[검증](../../evidence/runtime-independent-sources-v0458-2026-10-08.json).
+새 설치NS/DB·archive/API/worker는457/image455다. 기존 product/systemNS/두 node/boot/helper/host parent/S1/source437/Unknown 예약·hold1은 보존한다.
+workstation1에 새 allocation material/source1쌍·세 release material/source3쌍·새 설치 public CA를 보존했다. 네 키/토큰은0600 host private leaf뿐이며 raw/fact/outbox0이다.
+임시 Pod UID `9b798504-c594-44f3-94e1-a795440f24d1`/정책 UID `06697c93-937c-4424-9bdd-3908d1136ff5`만 조건부 삭제했다. emptyDir operator copy 부재·source/CA/hash 보존을 actual 확인했다.
+`/var/lib/gpu-platform/runtime-source-stage-v0458`는 비어 있고 unmounted인 host mountpoint로 남았다. 비밀/원문 없음이며 자동 recursive 삭제·secure erasure 보장을 하지 않는다.
+private `/tmp/gp458.fcvS3ygb`의0700/0600 coordination history/원래 실패·성공 terminal/로그/JUnit/UID·104 refs를 보존한다. 같은 material/key/body 등록 replay만 수용했고 실제 응답 유실 복구는 별도 미검증이다.
+원래 source437 키/token/outbox7파일·8자원 UID/full spec·Secret hash·중앙 RO 전후 공통 집계 동일이다. 기존 Unknown의 과거 복구나 native 반환 완료로 해석하지 않는다.
+이번 old resource/DB·S1/unit/daemon/kernel/GPU/NET/RBAC 변경0·보존35DB 접촉0·관련348 pass다. 다음 새 원래 사용자 실행·실제 authority/GPU/LWS 정산/멀티노드→same P2/P3/RC다. 첫 배포판 미완료다.
+
+## v0.457 이력 — 기존 pilot 보존·신규 설치 복구 기준
 
 [설계](../../design/runtime-independent-install-v0457.md)/[검증](../../evidence/runtime-independent-install-v0457-2026-10-08.json).
 새 제품NS `gpu-platform-pilot-release-v0457` UID `d3d9de5e-9e19-42fb-97f1-72c7bd901433`, 시험NS `gpu-platform-pilot-trial-v0457` UID `69aa9e7b-89c3-406b-ac02-37d2b5ceafbe`다.
