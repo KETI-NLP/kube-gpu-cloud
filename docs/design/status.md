@@ -1,4 +1,25 @@
-# v0.479 현재 — 같은 Python owner 분류 IPC·원래 primary FD 연결
+# v0.480 현재 — 같은 owner의 공통 unary 목록·충돌/현재성 통합
+
+[설계](runtime-kubelet-views-v0480.md)/[검증](../evidence/runtime-kubelet-views-v0480-2026-10-09.json).
+기존 pilot/독립 설치457/schema062·image455/node471 보존·이번 코드 미배포다.
+ListPodSandbox/ListContainers/ListImages를 원래 Go primary FD→같은 Python owner→기존 query/Owned로 연결했다.
+GPCRID03/same nonce 두 단계·original primary raw/metadata 보류·scoped32KiB/ordinary16MiB 유지다.
+원래 ID/Pod/filter/config SHA 대응·중복/충돌/short-ID 모호성·양쪽 실패/최종 철회·partial primary-only/fallback0이다.
+original non-reentrant lock 중첩 교착을 보정·짧은 snapshot과 기존 query/Owned lock·발행 직전 기존 state 심사를 재사용한다.
+관련23파일 **759 수집/실행/통과**(신규56=정책36/연결16/Owned4·단일 최종 source·567.46초·fail/error/skip0)다.
+포함 Go race31(helper1)/77·신규2/4·2패키지·Python 수에 미가산·양 arch offline compile만이다.
+전체512파일 **13,848 수집만/전수 실행0**·installed node pytest/DB 시험0·새 /tmp PG parent empty다.
+초기54pass/6fail TEST 보정·교착 집중 중단/partial 원문 보존·보정68pass·protocol 전758pass 모두 최종 미가산이다.
+Ruff/format8/mypy4/gofmt2/vet2/descriptor·SQL/lock63·원본11/frozen45·old native66/기존 primary/legacy/회계/history/직전 private20 보존이다.
+cluster/host/DB/GPU/source/자격/외부 network 접촉·변경0·whole-route/actual GPU/fence/비영 정산 수용 아님이다.
+**다음 P1-O3:** 공통 Status health·stats/metrics/events·stream 순서/취소/양쪽 종료/철회·unary Stop과 경쟁/재시작·fallback0이다.
+unsupported merge는 명시 거절·현재 primary Status metadata는 scoped health 아님·실제 primary 활성화0이다.
+모든 helper current release inventory/pair/capsule/tamper→actual kubelet/effective route·두 arch/CNI/NP다.
+node-global fresh 영향/backup/rollback 미준비·NET 추가 미답변/적용0·source458 old455 자동 인수0·동일 승인 재질문 없음이다.
+same-install GPU/독립 source/raw/head-ACK/current→같은 사용자 LWS 비영 기존 중앙 정산/claim·멀티노드→same P2/P3/RC·전체 회귀 잔여다.
+기존 pilot/Unknown/목표 유지·선택 기능/근거 없는 완료율·날짜 확정 없음·첫 배포판 미완료다.
+
+# v0.479 이력 — 같은 Python owner 분류 IPC·원래 primary FD 연결
 
 [설계](runtime-kubelet-routed-v0479.md)/[검증](../evidence/runtime-kubelet-routed-v0479-2026-10-09.json).
 기존 pilot/독립 설치457/schema062·image455/node471 보존·이번 코드 미배포다.

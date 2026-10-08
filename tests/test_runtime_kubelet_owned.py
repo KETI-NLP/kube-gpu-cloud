@@ -10,6 +10,7 @@ import grpc
 import pytest
 import test_runtime_kubelet_queries as queries
 from gpu_platform_agent import runtime_kubelet_owned as owned
+from gpu_platform_agent.runtime_kubelet_outcome import KubeletOwnedPermissionDenied
 from gpu_platform_evidence.runtime_cri_wire import message
 
 target = queries.target
@@ -184,6 +185,18 @@ def test_grace_stop_reviews_terminate_and_kill_not_new_admission(retained):
     _, _, query, _, _, permissions, _ = retained
     assert query(owned.METHODS[0], request(owned.METHODS[0], 60)) == {"raw": ""}
     assert {p[1] for p in permissions} == {"terminate", "kill"}
+
+
+@pytest.mark.parametrize("method", owned.READS)
+def test_final_read_review_checks_existing_owned_permissions_without_native_IO(retained, method):
+    _, frame, _, state, calls, permissions, _ = retained
+    frame.source.current = lambda: (_ for _ in ()).throw(ValueError("TEST-source-gone"))
+    owned.review_read(frame, method)
+    assert permissions and not calls and not frame.retiring
+    state["permission"] = False
+    with pytest.raises(KubeletOwnedPermissionDenied):
+        owned.review_read(frame, method)
+    assert not calls
 
 
 @pytest.mark.parametrize("method", owned.METHODS)

@@ -311,7 +311,9 @@ class OriginalKubeletIngress:
         Merge is not silently primary. Native primary FD remains Go's guard.
         """
         from gpu_platform_evidence import runtime_cri_packets as wire
+        from gpu_platform_evidence import runtime_cri_views as views
 
+        from gpu_platform_agent.runtime_kubelet_domains import snapshot
         from gpu_platform_agent.runtime_kubelet_packet import receive, send
 
         check(self.pid == os.getpid())
@@ -323,21 +325,80 @@ class OriginalKubeletIngress:
                 nonce, operation, raw = receive(self.channel, time.monotonic() + 70)
                 self._transport_current()
                 check(1 <= operation <= len(wire.METHODS))
+                deadline = time.monotonic() + 70
                 outcome, result = 0, b""
                 try:
                     route = self.classify(wire.METHODS[operation - 1], raw)
                     if route.kind == "primary":
                         outcome = wire.PRIMARY
                     elif route.kind == "merge":
-                        outcome = wire.MERGE
+                        if route.method not in views.METHODS:
+                            raise KubeletPreconditionError()
+
+                        # Classification is not a grant: snapshot and the same
+                        # dispatch below preserve original current/Owned checks.
+                        def retained():
+                            # Execution's lock is non-reentrant. Snapshot only;
+                            # dispatch/query/Owned acquire that SAME lock themselves.
+                            with self.execution.lock:
+                                return snapshot(
+                                    self.execution,
+                                    image_service=route.method.startswith(
+                                        "/runtime.v1.ImageService/"
+                                    ),
+                                )
+
+                        original = retained()
+                        self._transport_current()
+                        try:
+                            send(self.channel, nonce, wire.MERGE, b"", deadline)
+                            reply_nonce, phase, primary = receive(self.channel, deadline)
+                        except Exception:
+                            raise ValueError("RuntimeKubeletViewTransportLost") from None
+                        if (
+                            reply_nonce != nonce
+                            or phase not in (wire.PRIMARY_REPLY, wire.PRIMARY_ABORT)
+                            or (phase == wire.PRIMARY_ABORT and primary)
+                        ):
+                            raise ValueError("RuntimeKubeletViewPhaseRejected")
+                        self._transport_current()
+                        check(original == retained())
+                        if phase == wire.PRIMARY_ABORT:
+                            raise KubeletIngressError()
+                        scoped = self.dispatch(route.method, route.scoped_raw)
+                        check(original == retained())
+                        try:
+                            result = views.compose(
+                                original[0], route.method, route.raw, primary, scoped
+                            )
+                        except Exception:
+                            raise KubeletIngressError() from None
+                        # Pure merge can take time. Recheck permission before
+                        # publishing without repeating any native query.
+                        try:
+                            self.current()
+                        except KubeletIngressError:
+                            check(route.method in OWNED_READS)
+                            from gpu_platform_agent.runtime_kubelet_owned import review_read
+
+                            try:
+                                review_read(self.execution, route.method)
+                            except KubeletIngressError:
+                                raise
+                            except Exception:
+                                raise KubeletIngressError() from None
+                        check(original == retained())
+                        outcome = wire.COMPOSED
                     else:
                         result = self.dispatch_selected(route.method, route.raw)
                 except KubeletIngressError as rejected:
                     check(type(rejected) is KubeletIngressError or type(rejected) in REFUSALS)
                     outcome = rejected.outcome
-                check(type(result) is bytes and len(result) <= MAX_WIRE)
+                    result = b""  # Late current denial cannot carry a partial successful view.
+                limit = wire.MAX_PRIMARY_WIRE if outcome == wire.COMPOSED else MAX_WIRE
+                check(type(result) is bytes and len(result) <= limit)
                 self._transport_current()
-                send(self.channel, nonce, outcome, result, time.monotonic() + 70)
+                send(self.channel, nonce, outcome, result, deadline)
                 return outcome  # Route/refusal metadata, never release/physical proof.
             except Exception:
                 self.whole_lost = self.whole_lost_pin = True

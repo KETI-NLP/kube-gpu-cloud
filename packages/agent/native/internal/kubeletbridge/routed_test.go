@@ -13,7 +13,50 @@ import (
 
 	"golang.org/x/sys/unix"
 	"google.golang.org/grpc"
+	"google.golang.org/grpc/metadata"
 )
+
+func TestRoutedUnaryViewWithholdsBodyHeadersTrailersAndOriginalDeadline(t *testing.T) {
+	base := &primaryTestStream{ctx: context.Background()}
+	ctx, cancel := context.WithTimeout(base.Context(), time.Second)
+	defer cancel()
+	s := &unaryView{preparedRequest: preparedRequest{ServerStream: base, raw: []byte("TEST-original")}, ctx: ctx}
+	if s.SetHeader(metadata.Pairs("x-test", "first")) != nil || s.SendHeader(metadata.Pairs("x-test", "second")) != nil {
+		t.Fatal("header")
+	}
+	s.SetTrailer(metadata.Pairs("x-test-trailer", "original"))
+	raw := []byte("TEST-native-body")
+	if s.SendMsg(&raw) != nil {
+		t.Fatal("body")
+	}
+	raw[0] = 'X'
+	if base.received || string(s.response) != "TEST-native-body" || len(s.header.Get("x-test")) != 2 || len(s.trailer.Get("x-test-trailer")) != 1 {
+		t.Fatal("exposed/aliased")
+	}
+	if _, ok := s.Context().Deadline(); !ok {
+		t.Fatal("no deadline")
+	}
+	for _, failure := range []string{"duplicate", "type", "nil", "oversize"} {
+		t.Run(failure, func(t *testing.T) {
+			view := &unaryView{}
+			var value interface{} = &raw
+			switch failure {
+			case "duplicate":
+				view.sent = true
+			case "type":
+				value = raw
+			case "nil":
+				value = (*[]byte)(nil)
+			case "oversize":
+				large := make([]byte, primaryMaximum+1)
+				value = &large
+			}
+			if view.SendMsg(value) == nil {
+				t.Fatal("accepted")
+			}
+		})
+	}
+}
 
 func routedPair(t *testing.T) [2]int {
 	t.Helper()
@@ -25,8 +68,24 @@ func routedPair(t *testing.T) [2]int {
 	return fds
 }
 
+func TestRoutedPreviousSinglePhaseProtocolRejectedBeforeReturningRequest(t *testing.T) {
+	fds := routedPair(t)
+	nonce := []byte("TEST-correlation")
+	raw, err := packet(nonce, 7, 0, 0, nil)
+	if err != nil {
+		t.Fatal(err)
+	}
+	copy(raw[:8], []byte("GPCRID02"))
+	if _, err := unix.SendmsgN(fds[0], raw, nil, nil, 0); err != nil {
+		t.Fatal(err)
+	}
+	if _, _, err := packetReceive(fds[1], nonce, time.Now().Add(time.Second), primaryMaximum); err == nil {
+		t.Fatal("adopted old phase")
+	}
+}
+
 func TestRoutedPacketsBoundariesOriginalBytesAndSortedFrozenMethods(t *testing.T) {
-	if !bytes.Equal([]byte("GPCRID02"), packetMagic) || len(routedMethods) != 35 {
+	if !bytes.Equal([]byte("GPCRID03"), packetMagic) || len(routedMethods) != 35 {
 		t.Fatal("surface")
 	}
 	if len(allPrimaryMethods()) != len(routedMethods) {

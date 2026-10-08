@@ -1,6 +1,6 @@
 """Bounded whole-CRI metadata framing, not effect/permission/replay authority.
 
-Separate version from legacy GPCRI1. Exact offsets/chunks/nonce; zero-sized
+Separate version from legacy GPCRI1 and single-phase GPCRID02. Exact offsets/chunks/nonce; zero-sized
 protobuf still has one frame. No IDs, journal, recovery or accounting here.
 """
 
@@ -10,7 +10,7 @@ from gpu_platform_evidence.node_observation import require
 from gpu_platform_evidence.runtime_cri_domains import MAX_PRIMARY_WIRE
 from gpu_platform_evidence.runtime_cri_wire import _pool
 
-MAGIC = b"GPCRID02"
+MAGIC = b"GPCRID03"
 HEADER = 33
 CHUNK = 16384
 METHODS = tuple(
@@ -22,6 +22,9 @@ METHODS = tuple(
 )
 PRIMARY = 5
 MERGE = 6
+PRIMARY_REPLY = 7
+PRIMARY_ABORT = 8
+COMPOSED = 9
 
 
 def encode(nonce, code, total, offset, data):

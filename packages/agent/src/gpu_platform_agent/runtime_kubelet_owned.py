@@ -116,6 +116,45 @@ def members(frame):
     return tuple(found)
 
 
+def _current(frame, original, selected, operations):
+    """Existing Owned check, shared with final common-view publication. No IO grant cache."""
+    rpc = frame.value["rpc"]
+    parent = _pin(rpc["parent_pin"])
+    frame._local()
+    frame.runtime._local()
+    frame.runtime.owner.creator.inspect()
+    frame.runtime.owner.daemon_handle.inspect()
+    check(members(frame) == original)
+    with opened(rpc["path"].rsplit("/", 1)[0], directory=True) as fd:
+        parent.matches(fd)
+        frame.rpc_socket.matches(fd, rpc["path"].rsplit("/", 1)[1])
+    for item in selected:
+        h, permissions = item[6:]
+        for operation in operations:
+            with h.authority.lease(h.native.target, operation):
+                h._binding()
+                snapshot = permissions._inspect(operation)
+                owned_review(snapshot)
+    frame._local()
+    check(members(frame) == original)
+
+
+def review_read(frame, method):
+    """Fresh ORIGINAL Owned state review only; does not repeat any native query."""
+    check(type(frame) is OriginalGPUHostExecution and method in READS)
+    check(frame.pid == os.getpid())
+    with frame.lock:
+        frame._local()
+        original = members(frame)
+        pod = method.rsplit("/", 1)[1] in {"PodSandboxStatus", "ListPodSandbox"}
+        selected = (
+            tuple(v for v in original if v is not None)
+            if pod
+            else (() if original[1] is None else (original[1],))
+        )
+        _current(frame, original, selected, ("state",))
+
+
 def invoke(frame, method, raw):
     check(type(frame) is OriginalGPUHostExecution and method in METHODS + READS)
     check(frame.pid == os.getpid())  # Before any potentially inherited lock.
@@ -151,26 +190,9 @@ def invoke(frame, method, raw):
         else:
             plan = query_request(scope, method, raw)
             requests = plan.requests
-        parent = _pin(rpc["parent_pin"])
 
         def current():
-            frame._local()
-            frame.runtime._local()
-            frame.runtime.owner.creator.inspect()
-            frame.runtime.owner.daemon_handle.inspect()
-            check(members(frame) == original)
-            with opened(rpc["path"].rsplit("/", 1)[0], directory=True) as fd:
-                parent.matches(fd)
-                frame.rpc_socket.matches(fd, rpc["path"].rsplit("/", 1)[1])
-            for item in selected:
-                h, permissions = item[6:]
-                for operation in operations:
-                    with h.authority.lease(h.native.target, operation):
-                        h._binding()
-                        snapshot = permissions._inspect(operation)  # Existing Owned phase.
-                        owned_review(snapshot)
-            frame._local()
-            check(members(frame) == original)
+            _current(frame, original, selected, operations)
 
         current()
         replies = []

@@ -43,6 +43,8 @@ def routed(prepared, monkeypatch, tmp_path):
         def service(self, details):
             def invoke(raw, context):
                 calls.append((details.method, raw))
+                if "primary_reply" in s:
+                    return s["primary_reply"](details.method, raw, context)
                 return b"TEST-primary-response"
 
             return grpc.unary_unary_rpc_method_handler(
@@ -68,6 +70,7 @@ def routed(prepared, monkeypatch, tmp_path):
     # Explicit TEST original snapshot; actual bound member resolver independently
     # covered in original domain tests. Never installed as a production provider.
     snapshot = domains.DomainScope(queries.scope(s["frame"].value))
+    s["view_scope"] = snapshot
     monkeypatch.setattr(domains, "snapshot", lambda *a, **kw: (snapshot, ("TEST-original-graph",)))
     try:
         ingress = owner.start()
@@ -127,7 +130,7 @@ def test_original_primary_actual_FD_flow_first_raw_and_borrowed_handles_preserve
 @pytest.mark.parametrize(
     "method,raw,expected",
     [
-        (R + "ListContainers", b"", "FAILED_PRECONDITION"),
+        (R + "ListContainerStats", b"", "FAILED_PRECONDITION"),
         (R + "Exec", b"\x0a\x40" + b"2" * 64, "UNAVAILABLE"),
         (R + "StartContainer", b"\x0a\x08" + b"2" * 8, "FAILED_PRECONDITION"),
     ],

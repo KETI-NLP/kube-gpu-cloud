@@ -1,6 +1,26 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
-## v0.479 현재 — 같은 owner 분할 IPC·primary FD 연결, 공통 view/actual 수용 잔여
+## v0.480 현재 — 공통 unary 목록 연결, Status/stats/events·actual 수용 잔여
+
+[설계](../../design/runtime-kubelet-views-v0480.md)/[검증](../../evidence/runtime-kubelet-views-v0480-2026-10-09.json).
+로컬 완료: ListPodSandbox/ListContainers/ListImages→원래 Go primary/same Python owner·기존 query/Owned·GPCRID03/same nonce다.
+metadata 보류·ID/Pod/필터/이미지 충돌·late current/Owned review·교착/phase 유실 보정·partial/fallback/재연결0이다.
+관련759/신규56·단일 최종 source 통과·포함 Go race31(helper1)/77·신규2/4 미가산·전체13,848 수집만이다.
+
+1. **P1-O3 다음 개발·시험:** 공통 Status health·stats/metrics·장기 events의 원래 scope/current와 연결한다.
+   protected image config-ID 필터/ImageStatus·shared-image 정책도 검증한다. 이번 이미지는 unfiltered 공통 ListImages 범위다.
+   stream 순서/취소·양쪽 종료/철회·unary Stop과 경쟁/재시작·장기 lock 점유/fallback0을 시험한다.
+   현재 unsupported merge는 FailedPrecondition·primary Status metadata는 scoped health 아님·actual primary 활성화0이다.
+   모든 helper current release inventory/pair/capsule/tamper→actual kubelet/effective route·두 arch/CNI/NP다.
+   node-global fresh 영향/backup/rollback·역사8-module contract 조용한 확장0·기존 pilot 보존이다.
+2. same-install actual GPU/독립 source/raw/head-ACK/current·철회/물리 반환→같은 사용자 LWS 비영 기존 중앙 정산/claim·멀티노드다.
+   source458 old455 자동 인수0·fixture/ACK/404/Pod/timeout/metadata/latch를 실행/fence/반환/Unknown 해제 권위로 쓰지 않는다.
+3. same P2 full offline/API·CLI·worker 사용자/실패/복구→P3 운영/RPO/RTO/RC·전체 회귀다.
+
+cluster/host/제품·보존35DB/GPU/source/자격 접촉0·새 /tmp PG parent empty·DB 시험0·SQL/lock/원본/동결/history/직전 private20 보존이다.
+NET 추가 미답변/적용0·동일 승인 재질문/새 source/회계/선택 기능/목표 축소 없음·첫 배포판 미완료다.
+
+## v0.479 이력 — 같은 owner 분할 IPC·primary FD 연결, 공통 view/actual 수용 잔여
 
 [설계](../../design/runtime-kubelet-routed-v0479.md)/[검증](../../evidence/runtime-kubelet-routed-v0479-2026-10-09.json).
 로컬 완료: Go 명시 whole mode/CLI v3·same Python owner→기존 scoped dispatch/원래 primary FD·16MiB framing이다.

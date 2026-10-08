@@ -1,6 +1,19 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
-## v0.479 현재 — 별도 executor 없이 같은 owner와 원래 primary 전송 연결
+## v0.480 현재 — 원래 query/Owned 공유·공통 목록·잠금/혼합 프로토콜 보정
+
+[설계](runtime-kubelet-views-v0480.md)/[검증](../evidence/runtime-kubelet-views-v0480-2026-10-09.json).
+공통 sandbox/container/image 목록을 기존 original owner/dispatch/query/Owned와 primary relay로 연결했다.
+별도 registry/provider/회계0·full original scope/권한 유지·ID/이미지 충돌과 late current는 거절·partial/fallback0이다.
+non-reentrant execution lock을 중첩하던 교착은 snapshot만 짧게 잡도록 보정했다. 기존 Owned 심사는 같은 본문을 공유한다.
+단일 단계 GPCRID02와 두 단계 GPCRID03을 명시 분리·old/new phase를 다른 method request로 읽지 않는다.
+관련759/신규56·단일 최종 source 통과·Go race31(helper1)/77 미가산·전체13,848 수집만이다.
+이번 실제 primary/노드 변경0·whole-route/actual GPU/정산 수용 아님·기존 pilot/독립 설치/Unknown 보존이다.
+다음 common Status health·stats/metrics/events·실패/취소/철회/경쟁·장기 lock0→current inventory/pair/capsule/tamper→
+actual route/GPU/같은 사용자 LWS 비영 기존 중앙 정산·멀티노드→same P2/P3/RC·전체 회귀다.
+동일 승인 재질문/역사 profile 조용한 확장/목표 축소/선택 기능/완료율·날짜 확정 없음·첫 배포판 미완료다.
+
+## v0.479 이력 — 별도 executor 없이 같은 owner와 원래 primary 전송 연결
 
 [설계](runtime-kubelet-routed-v0479.md)/[검증](../evidence/runtime-kubelet-routed-v0479-2026-10-09.json).
 Go whole mode/CLI v3·같은 Python owner로 원래 분류/dispatch/primary FD를 재사용·새 source/authority/journal/회계0이다.

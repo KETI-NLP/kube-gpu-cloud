@@ -5,6 +5,7 @@ package main
 // scoped IO still uses original Python dispatch. No default/fallback/journal.
 import (
 	"bytes"
+	"context"
 	"crypto/rand"
 	"encoding/binary"
 	"io"
@@ -14,6 +15,7 @@ import (
 	"golang.org/x/sys/unix"
 	"google.golang.org/grpc"
 	"google.golang.org/grpc/codes"
+	"google.golang.org/grpc/metadata"
 	"google.golang.org/grpc/status"
 	"gpu-platform-runtime-native/creatorport"
 )
@@ -22,8 +24,11 @@ const packetHeader = 33
 const packetChunk = 16384
 const routePrimary = 5
 const routeMerge = 6
+const routePrimaryReply = 7
+const routePrimaryAbort = 8
+const routeComposed = 9
 
-var packetMagic = []byte("GPCRID02")
+var packetMagic = []byte("GPCRID03")
 var routedMethods = func() []string {
 	var result []string
 	for name := range primaryMethods {
@@ -134,7 +139,7 @@ type routedBridge struct {
 func (b *routedBridge) exchange(stream grpc.ServerStream, operation byte, raw []byte) (byte, []byte, error) {
 	b.mu.Lock()
 	defer b.mu.Unlock()
-	if b.lost || stream.Context().Err() != nil || creatorport.Current(stream.Context()) != nil || !live(b.parentFD) {
+	if operation == 0 || int(operation) > len(routedMethods) || b.lost || stream.Context().Err() != nil || creatorport.Current(stream.Context()) != nil || !live(b.parentFD) {
 		return 0, nil, unavailable
 	}
 	nonce := make([]byte, 16)
@@ -151,10 +156,76 @@ func (b *routedBridge) exchange(stream grpc.ServerStream, operation byte, raw []
 		b.lost = true
 		return 0, nil, unavailable
 	}
+	if code == routeMerge {
+		method := routedMethods[int(operation)-1]
+		if method != "/runtime.v1.RuntimeService/ListPodSandbox" && method != "/runtime.v1.RuntimeService/ListContainers" && method != "/runtime.v1.ImageService/ListImages" {
+			b.lost = true
+			return 0, nil, unavailable
+		}
+		ctx, cancel := context.WithDeadline(stream.Context(), deadline)
+		defer cancel()
+		captured := &unaryView{preparedRequest: preparedRequest{ServerStream: stream, raw: raw}, ctx: ctx}
+		nativeErr := b.primary.forwardRetained(captured, method, b.parentFD)
+		phase := byte(routePrimaryReply)
+		if nativeErr != nil {
+			phase = routePrimaryAbort
+			captured.response = nil // No partial view is ever forwarded.
+		}
+		if packetSend(b.fd, nonce, phase, captured.response, deadline) != nil {
+			b.lost = true
+			return 0, nil, unavailable
+		}
+		code, reply, err = packetReceive(b.fd, nonce, deadline, primaryMaximum)
+		if err != nil || (code != routeComposed && (code < 1 || code > 4 || len(reply) != 0)) || (nativeErr != nil && code != 1) {
+			b.lost = true
+			return 0, nil, unavailable
+		}
+		if stream.Context().Err() != nil || creatorport.Current(stream.Context()) != nil || !live(b.parentFD) {
+			return 0, nil, unavailable
+		}
+		if nativeErr != nil || code == routeComposed {
+			if len(captured.header) != 0 {
+				if err := stream.SendHeader(captured.header); err != nil {
+					return 0, nil, err
+				}
+			}
+			stream.SetTrailer(captured.trailer)
+		}
+		if nativeErr != nil {
+			return 0, nil, nativeErr
+		}
+	}
 	if stream.Context().Err() != nil || creatorport.Current(stream.Context()) != nil || !live(b.parentFD) {
 		return 0, nil, unavailable // Completed reply is not permission to redispatch.
 	}
 	return code, reply, nil
+}
+
+// Buffer one ordinary unary reply until the SAME owner verifies and composes
+// the original scoped result. Never expose a successful primary-only prefix.
+type unaryView struct {
+	preparedRequest
+	ctx             context.Context
+	header, trailer metadata.MD
+	response        []byte
+	sent            bool
+}
+
+func (s *unaryView) Context() context.Context { return s.ctx }
+func (s *unaryView) SetHeader(md metadata.MD) error {
+	s.header = metadata.Join(s.header, md)
+	return nil
+}
+func (s *unaryView) SendHeader(md metadata.MD) error { return s.SetHeader(md) }
+func (s *unaryView) SetTrailer(md metadata.MD)       { s.trailer = metadata.Join(s.trailer, md) }
+func (s *unaryView) SendMsg(value interface{}) error {
+	raw, ok := value.(*[]byte)
+	if !ok || raw == nil || s.sent || len(*raw) > primaryMaximum {
+		return unavailable
+	}
+	s.sent = true
+	s.response = append([]byte(nil), (*raw)...)
+	return nil
 }
 
 // Original raw already consumed once for classification; reuse the original
@@ -207,11 +278,7 @@ func (b *routedBridge) handle(_ interface{}, stream grpc.ServerStream) error {
 	switch code {
 	case routePrimary:
 		return b.primary.forwardRetained(&preparedRequest{ServerStream: stream, raw: raw}, method, b.parentFD)
-	case routeMerge:
-		// Required global composition is not implemented yet. Never hide scoped
-		// state as a primary-only view or fall back after a scoped refusal.
-		return outcomeError(3)
-	case 0:
+	case 0, routeComposed:
 		return stream.SendMsg(&response)
 	default:
 		return outcomeError(code)
