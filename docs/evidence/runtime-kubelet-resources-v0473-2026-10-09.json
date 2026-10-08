@@ -1,0 +1,295 @@
+{
+  "version": "v0.473",
+  "schema": "062",
+  "base_commit": "ac62fc855457f0b4c95c931e9af07e75a63fcf8c",
+  "evidence_level": "actual approved original cluster/node/helper metadata and sanitized readonly effective runtime config/explicit kubelet binary path readback; local real pidfd/private Unix/Go HTTP2 first-listener and actual harmless node-sized ELF process with explicit TEST execution/source/native/central positive ports; no new-source node install or actual native/GPU/settlement acceptance",
+  "implementation": {
+    "existing_official_kubelet_CLI_and_v1_original_execution_reused": true,
+    "explicit_fdless_startup_v2_first_listener_and_exact_declared_kernel_incarnation": true,
+    "original_v1_descriptor_shape_unchanged": true,
+    "actual_kernel_pidfd_private_parent_and_sealed_ELF_checked_before_bind": true,
+    "one_first_bind_accepts_no_existing_inode": true,
+    "private_parent_mode": "0700",
+    "socket_mode": "0600",
+    "CLOEXEC": true,
+    "actual_O_NONBLOCK_not_only_Python_cached_flag_verified": true,
+    "original_v1_envelope_built_in_memory_with_owned_original_FDs": true,
+    "current_input_actor_kernel_parent_path_socket_descriptor_and_local_pins_not_rebased": true,
+    "existing_prepare_then_original_kubelet_requests_preserved": true,
+    "eager_Run_Create_Start": false,
+    "close_only_owned_FDs_preserve_socket_leaf_on_success_failure_and_partial": true,
+    "original_uncertain_IO_deny_only_ExitStack_retention_preserved": true,
+    "process_discovery_existing_inode_adoption_unlink_rebind_or_auto_retry": false,
+    "new_source_positive_provider_key_journal_SQL_or_accountant": 0,
+    "execution_authority_verified": false,
+    "physical_release_verified": false,
+    "settlement_authorized": false
+  },
+  "kernel_identity_compatibility": {
+    "actual_node_kubelet_bytes": 84279520,
+    "previous_kernel_transport_maximum_bytes": 67108864,
+    "fixed_kernel_transport_maximum_bytes": 134217728,
+    "source_inspect_and_ProcessHandle_default_maximum_bytes": 67108864,
+    "caller_cannot_select_boot_reader_size_or_provider": true,
+    "same_full_SHA_kernel_boot_pidfd_and_all_incarnation_fields_preserved": true,
+    "actual_padded_Python_ELF_same_observed_node_byte_count_tested": true,
+    "padded_ELF_not_actual_kubelet_role_code_provenance_or_GPU_authority": true,
+    "source_path_still_rejects_node_sized_ELF": true,
+    "kernel_also_rejects_128MiB_plus_one": true
+  },
+  "results": {
+    "related_collected": 368,
+    "related_executed": 368,
+    "related_passed": 368,
+    "related_files": 11,
+    "new_cases": 47,
+    "fail": 0,
+    "error": 0,
+    "skip": 0,
+    "one_all_green_run": true,
+    "junit_seconds": 146.942,
+    "pytest_terminal": "368 passed, 2 warnings in 146.97s (0:02:26)",
+    "per_file": {
+      "tests.test_runtime_cri_kernel_size": 3,
+      "tests.test_runtime_cri_peer": 56,
+      "tests.test_runtime_daemon_overlay": 30,
+      "tests.test_runtime_kubelet_artifacts": 32,
+      "tests.test_runtime_kubelet_command": 21,
+      "tests.test_runtime_kubelet_frontend": 16,
+      "tests.test_runtime_kubelet_ingress": 50,
+      "tests.test_runtime_kubelet_resources": 44,
+      "tests.test_runtime_pilot_content_install": 26,
+      "tests.test_runtime_pilot_inputs": 31,
+      "tests.test_runtime_pilot_install": 59
+    },
+    "whole_collected": 13421,
+    "whole_files": 498,
+    "whole_executed": 0,
+    "installed_node_pytest_executed": 0,
+    "PostgreSQL_API_UoW_executed": 0,
+    "fixture_parent_empty": true,
+    "actual_node_kubelet_binary_bytes": 84279520,
+    "actual_node_64MiB_metadata_bound_incompatibility_found": true,
+    "fixed_kernel_transport_bound_bytes": 134217728,
+    "source_bound_bytes": 67108864,
+    "actual_node_process_or_listener_or_CRI_execution_accepted": false,
+    "first_release_complete": false
+  },
+  "current_actual_readonly": {
+    "checked_at_utc": "2026-10-08T18:31:25.599990+00:00",
+    "original_cluster_subject_two_nodes_boot_helpers_current": true,
+    "sanitized_effective_runtime_readback": {
+      "effective_config_sha256": "7861bf26af42bff617defe33c8586847fa07698317c9bab46611ee8bcecb03fe",
+      "default_runtime_name": null,
+      "handlers": [
+        {
+          "name": "nvidia",
+          "runtime_type": "io.containerd.runc.v2",
+          "BinaryName_present": true,
+          "BinaryName": "/usr/local/nvidia/toolkit/nvidia-container-runtime"
+        },
+        {
+          "name": "nvidia-cdi",
+          "runtime_type": "io.containerd.runc.v2",
+          "BinaryName_present": true,
+          "BinaryName": "/usr/local/nvidia/toolkit/nvidia-container-runtime.cdi"
+        },
+        {
+          "name": "runc",
+          "runtime_type": "io.containerd.runc.v2",
+          "BinaryName_present": false
+        },
+        {
+          "name": "runhcs-wcow-process",
+          "runtime_type": "io.containerd.runhcs.v1",
+          "BinaryName_present": false
+        }
+      ],
+      "explicit_program_paths": [
+        {
+          "path": "/var/lib/rancher/rke2/bin/kubelet",
+          "bytes": 84279520,
+          "sha256": "dcd72efc19585edaaa71a3c5da30002a327f4c08c00c15decbd8a22488649056",
+          "within_default_kernel_identity_64MiB_bound": false
+        },
+        {
+          "path": "/var/lib/rancher/rke2/data/current/bin/kubelet",
+          "absent": true
+        },
+        {
+          "path": "/usr/local/bin/rke2",
+          "bytes": 124720448,
+          "sha256": "da549071f3e88f3d216f7db1d8dff522306a3d8fc3340afa04379a49bd285aef",
+          "within_default_kernel_identity_64MiB_bound": false
+        }
+      ],
+      "config_credentials_copied_or_output": false,
+      "host_mutations": 0,
+      "process_incarnation_or_permission_granted": false
+    },
+    "scoped_handler_present": false,
+    "default_runtime_not_inferred_from_null": true,
+    "explicit_binary_path_absence_not_node_or_GPU_absence": true,
+    "file_size_hash_not_process_incarnation_permission_or_native_GPU_authority": true,
+    "before_after_original_helper_UID_containerID_unchanged": true,
+    "Pod_exec": 1,
+    "raw_config_or_registry_credentials_copied_or_output": false,
+    "host_or_resource_changes": 0,
+    "DB_connections": 0,
+    "GPU_requests": 0,
+    "source_credential_changes": 0,
+    "original_product_image455_and_node_capsule471_preserved_new_source_not_redeployed": true
+  },
+  "preservation": {
+    "SQL_and_lock": 63,
+    "original_documents": 11,
+    "frozen_files": 45,
+    "native_unchanged": 64,
+    "central_permission_reader_and_all_other_products_scripts_tests_preserved": true,
+    "source_default_executable_bound_bytes": 67108864,
+    "prior_private_references": 71,
+    "historical_raw_preserved": true,
+    "retained35DB_contact": 0
+  },
+  "intermediate_results": {
+    "first_resource_cases_passed": 39,
+    "pre_size_correction_related_passed": 309,
+    "initial_mypy_optional_attribute_diagnostics": 8,
+    "initial_Ruff_unused_import_and_untyped_exception_diagnostics_corrected": true,
+    "all_initial_counts_excluded_from_final_one_all_green_run": true,
+    "initial_results_and_metadata_failure_diagnostics_retained": true
+  },
+  "actual_activity": {
+    "retained35DB_contact": 0,
+    "product_DB_contact": 0,
+    "new_host_level_observer_or_key_or_source": 0,
+    "actual_node_process_discovery_or_new_socket_or_listener_or_service": 0,
+    "global_RKE2_kubelet_containerd_config_endpoint_or_restart_changes": 0,
+    "NET_ADMIN_NET_RAW_additional_question_unanswered_and_applied": 0,
+    "secrets_output_or_commit": false,
+    "existing_pilot_Unknown_source437_S1_PVC_and_historical_raw_preserved": true
+  },
+  "remaining": {
+    "P1_O3": "current release and actual pre-pinned Pod/member wire/explicit original node kubelet incarnation and FD provisioning; effective scoped kubelet handler/route with bounded node-global impact/rollback; both architecture actual nodes/CNI/NetworkPolicy; same-install actual GPU/source raw/head-ACK/current and same LWS nonzero existing central settlement/claim and multinode; no automatic source458 old455 binding adoption",
+    "P2": "same independent installation full offline/API/CLI/worker/user failure/restart journey",
+    "P3": "same installation operational/recovery/RPO/RTO/release-candidate and whole regression",
+    "first_release_complete": false
+  },
+  "private_references": [
+    {
+      "path": "/tmp/gp473.9ZDrEOI5/audit.py",
+      "sha256": "77ae658132f2cec106d26e6de7107bccfe5e78c9726087dd48983163524fa80c",
+      "bytes": 7200
+    },
+    {
+      "path": "/tmp/gp473.9ZDrEOI5/collection-terminal.json",
+      "sha256": "70b5e16313f76f472c08763d7fa6a3fb4a31632e3dd912f62332ac106bd3eee0",
+      "bytes": 115
+    },
+    {
+      "path": "/tmp/gp473.9ZDrEOI5/collection.log",
+      "sha256": "3825adc83dbc083476fb73b0660a053495f663a7d3fed29dca710de963745021",
+      "bytes": 3497566
+    },
+    {
+      "path": "/tmp/gp473.9ZDrEOI5/current.json",
+      "sha256": "ef35e39debb69eca3ec530bcf71ca34e5a80ea00b2cbd6b652aaaac2c3dc2d51",
+      "bytes": 7857
+    },
+    {
+      "path": "/tmp/gp473.9ZDrEOI5/current.py",
+      "sha256": "21e9d0bf9f2bfa0c88fcb4ea0c30a040053cde11b4ceaae49b176548524c8bcd",
+      "bytes": 4673
+    },
+    {
+      "path": "/tmp/gp473.9ZDrEOI5/documentation-validation.json",
+      "sha256": "e6e2b1c5b522ad451542cba6cf522ec26ba4c1c706118998983f4ded6e315408",
+      "bytes": 183
+    },
+    {
+      "path": "/tmp/gp473.9ZDrEOI5/final-terminal.json",
+      "sha256": "1a6aa2f08391d51d10b0b0b2be1b518da36785ce220af1b99bbe9f787b2a6583",
+      "bytes": 128
+    },
+    {
+      "path": "/tmp/gp473.9ZDrEOI5/final-tests.xml",
+      "sha256": "f847339dde825ff3f9e5ecf0f96f13deaef433a0723ba19c3bdec334cc416d8c",
+      "bytes": 55639
+    },
+    {
+      "path": "/tmp/gp473.9ZDrEOI5/final.log",
+      "sha256": "7dde5e1791e2315d90a560e0b244dce0fdef28a220e67b2d43b1752f2e644184",
+      "bytes": 1391
+    },
+    {
+      "path": "/tmp/gp473.9ZDrEOI5/host-runtime-readback-terminal.json",
+      "sha256": "837065275b1e91703d1eb8a66131e1b20e73dd6b8d3bba9b2b7bee65c9e8e4e6",
+      "bytes": 195
+    },
+    {
+      "path": "/tmp/gp473.9ZDrEOI5/host-runtime-readback.log",
+      "sha256": "31d476605b6d827f282ffba404cff315f8127356a8ed38f662b2e9a7a76aef14",
+      "bytes": 1259
+    },
+    {
+      "path": "/tmp/gp473.9ZDrEOI5/initial-static-diagnostics.json",
+      "sha256": "b67da6b2a72d9643ea6603fbefeb736cc663c27fc7f31f2d89345f5bbcd128ed",
+      "bytes": 875
+    },
+    {
+      "path": "/tmp/gp473.9ZDrEOI5/initial-tests.xml",
+      "sha256": "7b8dd2565b1f06062f5775d66c75a0b9c4bf5587ecf52e246088695e91ae45fa",
+      "bytes": 6431
+    },
+    {
+      "path": "/tmp/gp473.9ZDrEOI5/pre-boundary-collection-terminal.json",
+      "sha256": "6d0877a0ae98dfbfab395f25c6ad46089f16af6e573664bf599cc985183a279e",
+      "bytes": 115
+    },
+    {
+      "path": "/tmp/gp473.9ZDrEOI5/pre-boundary-collection.log",
+      "sha256": "a3ddb501d3d65d2e18278a12e2d4c3976e9d4481d5b4e19169854c03d0a4cd9d",
+      "bytes": 3497193
+    },
+    {
+      "path": "/tmp/gp473.9ZDrEOI5/pre-boundary-terminal.json",
+      "sha256": "fe80c480afe7ddc53c6661eab4fd3b3a1f1b663d0cd9ce7e6b398c7ac5a108ae",
+      "bytes": 128
+    },
+    {
+      "path": "/tmp/gp473.9ZDrEOI5/pre-boundary-tests.log",
+      "sha256": "60c866fd22ac4bc28f8464fd623972b51e4640a20d47c042e5b2434e80298ae7",
+      "bytes": 1311
+    },
+    {
+      "path": "/tmp/gp473.9ZDrEOI5/pre-boundary-tests.xml",
+      "sha256": "1da2e335c1faf6777d6272f86526257e63045ec124ccf8a316710b6cf8f90ef5",
+      "bytes": 47479
+    },
+    {
+      "path": "/tmp/gp473.9ZDrEOI5/protection.json",
+      "sha256": "03444b600b7a6b6d2e4f12dcc48b2a9eeadbc59e56e776fa2bda6619e484cd17",
+      "bytes": 337
+    },
+    {
+      "path": "/tmp/gp473.9ZDrEOI5/publication.py",
+      "sha256": "ed6d65555c9f570b8346de377929e4c7583a31d84896fe24f63f1cad4bab8a35",
+      "bytes": 5105
+    },
+    {
+      "path": "/tmp/gp473.9ZDrEOI5/results.json",
+      "sha256": "1ab00928681d24a671c67d7417f91ce6cd2efa6ffcd7d778c069043eccfaa3ad",
+      "bytes": 1297
+    },
+    {
+      "path": "/tmp/gp473.9ZDrEOI5/run.py",
+      "sha256": "34ec78e739cd565a3e15f423a0639022139ac182d945b9146281d228126e2654",
+      "bytes": 1921
+    },
+    {
+      "path": "/tmp/gp473.9ZDrEOI5/static-checks.json",
+      "sha256": "6f2b89b5b96e524d9b2ad1880a56520fc4dde290db23dfbfe89fe6b202d15b67",
+      "bytes": 937
+    }
+  ]
+}

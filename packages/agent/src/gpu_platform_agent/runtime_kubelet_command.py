@@ -8,8 +8,10 @@ import json
 import os
 import signal
 import socket
+import stat
 import threading
 from contextlib import ExitStack
+from dataclasses import asdict
 
 from gpu_platform_evidence import canonical, digest
 from gpu_platform_evidence.node_observation import sha, shape
@@ -30,10 +32,11 @@ from gpu_platform_agent.runtime_gpu_host_runtime import (
 from gpu_platform_agent.runtime_host_owned_command import _Custody
 from gpu_platform_agent.runtime_kubelet_frontend import OriginalKubeletFrontend
 from gpu_platform_agent.runtime_sandbox_rpc import DaemonGRPCSocketPin
-from gpu_platform_agent.scoped_runc import DirectoryPin, path_parts
+from gpu_platform_agent.scoped_runc import DirectoryPin, opened, path_parts, sealed_binary
 from gpu_platform_agent.strict_json import decode_json
 
 PROFILE = "gpu-platform-original-kubelet-startup/v1"
+BOUND_PROFILE = "gpu-platform-original-kubelet-startup/v2"
 COMMANDS = frozenset({"--inspect-kubelet", "--serve-kubelet"})
 # Deny-only retention if original metadata/service drain cannot be confirmed.
 # Never reused for startup, retry, native cleanup or accounting. Keep custody
@@ -44,7 +47,8 @@ _uncertain_originals = []
 def inputs(value):
     value = json.loads(canonical(value))
     shape(value, "profile startup actor kubelet listener frontend")
-    check(value["profile"] == PROFILE)
+    check(value["profile"] in {PROFILE, BOUND_PROFILE})
+    provision = value["profile"] == BOUND_PROFILE
     raw = value["startup"]
     if raw.get("profile") == HOST_PROFILE:
         startup, options, view = host_inputs(raw)
@@ -55,25 +59,29 @@ def inputs(value):
     check(startup["execution"] is not None)
     actor = identity(value["actor"])
     p = value["kubelet"]
-    shape(p, "fd identity")
+    shape(p, "identity" if provision else "fd identity")
     kubelet = identity(p["identity"])
     check(kubelet.pid != actor.pid and kubelet.boot_id == actor.boot_id)
     check((kubelet.uid, kubelet.gid) == (actor.uid, actor.gid))
     listener = value["listener"]
-    shape(listener, "fd descriptor_pin path parent_pin socket_pin")
-    check(all(type(d) is int and d > 2 for d in (p["fd"], listener["fd"])))
-    check(p["fd"] != listener["fd"])
-    pin = listener["descriptor_pin"]
-    shape(pin, "device inode mode")
-    check(all(type(v) is int and v >= 0 for v in pin.values()) and pin["inode"] > 0)
+    shape(
+        listener, "path parent_pin" if provision else "fd descriptor_pin path parent_pin socket_pin"
+    )
+    if not provision:
+        check(all(type(d) is int and d > 2 for d in (p["fd"], listener["fd"])))
+        check(p["fd"] != listener["fd"])
+        pin = listener["descriptor_pin"]
+        shape(pin, "device inode mode")
+        check(all(type(v) is int and v >= 0 for v in pin.values()) and pin["inode"] > 0)
     path_parts(listener["path"])
     check(len(listener["path"].encode()) <= 107)
     shape(listener["parent_pin"], "device inode owner mode")
-    shape(listener["socket_pin"], "device inode owner group mode")
+    if not provision:
+        shape(listener["socket_pin"], "device inode owner group mode")
     check(
         all(
             type(v) is int and v >= 0
-            for name in ("parent_pin", "socket_pin")
+            for name in (("parent_pin",) if provision else ("parent_pin", "socket_pin"))
             for v in listener[name].values()
         )
     )
@@ -82,7 +90,152 @@ def inputs(value):
     path_parts(frontend["binary"])
     sha(frontend["binary_sha256"])
     check(type(frontend["timeout"]) in {int, float} and 0 < frontend["timeout"] <= 30)
+    if provision:
+        parent = listener["parent_pin"]
+        check(parent["inode"] > 0 and parent["owner"] == actor.uid and parent["mode"] == 0o40700)
+        # A new ingress is never the original native daemon RPC endpoint.
+        check(listener["path"] != startup["execution"]["rpc"]["path"])
     return value, startup, options, view
+
+
+class OriginalKubeletResources:
+    """First private listener + held EXACT declared kernel incarnation only.
+
+    No process discovery, new source/current authority, restart or inode adoption.
+    Preserve the socket leaf on every outcome, including normal close: only the
+    original held v1 descriptors may be handed over while still alive. A new v2
+    attempt at any existing inode rejects rather than unlink/rebind it.
+    """
+
+    def __init__(self, value, custody):
+        self.stack, self.listener, self.kubelet = ExitStack(), None, None
+        self.pid, self.closed = os.getpid(), False
+        try:
+            value = inputs(value)[0]
+            check(value["profile"] == BOUND_PROFILE and type(custody) is _Custody)
+            self.value, self.custody = value, custody
+            custody.current()
+            check(custody.actor == identity(value["actor"]))
+            self.parent = DirectoryPin(**value["listener"]["parent_pin"])
+            self.path = value["listener"]["path"]
+            directory, self.leaf = self.path.rsplit("/", 1)
+            self.directory_fd = self.stack.enter_context(opened(directory, directory=True))
+            self.parent.matches(self.directory_fd)
+            self.kubelet = self.stack.enter_context(
+                KernelProcessHandle(identity(value["kubelet"]["identity"]))
+            )
+            self.kubelet.inspect()
+            # ELF and custody errors before creating even the metadata socket.
+            with sealed_binary(value["frontend"]["binary"], value["frontend"]["binary_sha256"]):
+                pass
+            custody.current()
+            self.parent.matches(self.directory_fd)
+            with opened(directory, directory=True) as current:
+                self.parent.matches(current)
+            self.listener = self.stack.enter_context(
+                socket.socket(socket.AF_UNIX, socket.SOCK_STREAM)
+            )
+            self.listener.bind(self.path)  # Atomic existing inode rejection; no unlink.
+            before = os.stat(self.leaf, dir_fd=self.directory_fd, follow_symlinks=False)
+            check(
+                stat.S_ISSOCK(before.st_mode)
+                and (before.st_uid, before.st_gid) == (os.getuid(), os.getgid())
+            )
+            os.chmod(self.leaf, 0o600, dir_fd=self.directory_fd, follow_symlinks=False)
+            after = os.stat(self.leaf, dir_fd=self.directory_fd, follow_symlinks=False)
+            check((before.st_dev, before.st_ino) == (after.st_dev, after.st_ino))
+            self.socket_pin = DaemonGRPCSocketPin.capture(self.path, self.parent)
+            self.listener.listen(8)
+            self.listener.setblocking(False)
+            info = os.fstat(self.listener.fileno())
+            self.descriptor_pin = dict(device=info.st_dev, inode=info.st_ino, mode=info.st_mode)
+            self.recorded = canonical(value)
+            self.pin = (
+                self.stack,
+                self.custody,
+                self.parent,
+                self.path,
+                self.leaf,
+                self.directory_fd,
+                self.kubelet,
+                self.listener,
+                self.socket_pin,
+                canonical(self.descriptor_pin),
+                self.pid,
+                self.recorded,
+            )
+            self.current()
+        except BaseException:
+            self.close()  # Own new descriptors only; never touch the original PID/path.
+            raise
+
+    def current(self):
+        check(
+            not self.closed and self.pid == os.getpid() and canonical(self.value) == self.recorded
+        )
+        check(
+            type(self.custody) is _Custody
+            and type(self.kubelet) is KernelProcessHandle
+            and type(self.listener) is socket.socket
+        )
+        assert self.kubelet is not None and self.listener is not None
+        check(
+            self.pin
+            == (
+                self.stack,
+                self.custody,
+                self.parent,
+                self.path,
+                self.leaf,
+                self.directory_fd,
+                self.kubelet,
+                self.listener,
+                self.socket_pin,
+                canonical(self.descriptor_pin),
+                self.pid,
+                self.recorded,
+            )
+        )
+        self.custody.current()
+        check(self.custody.actor == identity(self.value["actor"]))
+        check(self.kubelet.inspect() == identity(self.value["kubelet"]["identity"]))
+        self.parent.matches(self.directory_fd)
+        with opened(self.path.rsplit("/", 1)[0], directory=True) as fd:
+            self.parent.matches(fd)
+            self.socket_pin.matches(fd, self.leaf)
+        info = os.fstat(self.listener.fileno())
+        check(dict(device=info.st_dev, inode=info.st_ino, mode=info.st_mode) == self.descriptor_pin)
+        check(
+            self.listener.getsockname() == self.path
+            and not self.listener.getblocking()
+            and not os.get_blocking(self.listener.fileno())
+        )
+        check(self.listener.getsockopt(socket.SOL_SOCKET, socket.SO_TYPE) == socket.SOCK_STREAM)
+        check(self.listener.getsockopt(socket.SOL_SOCKET, socket.SO_ACCEPTCONN) == 1)
+
+    def inherited(self):
+        self.current()
+        assert self.kubelet is not None and self.listener is not None
+        value = json.loads(self.recorded)
+        value["profile"] = PROFILE
+        value["kubelet"]["fd"] = self.kubelet.fd
+        value["listener"].update(
+            fd=self.listener.fileno(),
+            descriptor_pin=dict(self.descriptor_pin),
+            socket_pin=asdict(self.socket_pin),
+        )
+        return inputs(value)[0]
+
+    def close(self):
+        self.closed = True
+        self.stack.close()
+
+    def __enter__(self):
+        self.current()
+        return self
+
+    def __exit__(self, *_):
+        self.close()
 
 
 def run(command, path):
@@ -96,11 +249,12 @@ def run(command, path):
             custody = _Custody(stack)
             raw = decode_json(custody.retain(path, 2 * 1024**2), PROFILE)
             value, startup, options, policy = inputs(raw)
+            declared_profile = value["profile"]
             if command == "--inspect-kubelet":
                 print(
                     canonical(
                         dict(
-                            profile=PROFILE,
+                            profile=value["profile"],
                             configuration_sha256=digest(value),
                             original_execution_declared=True,
                             inherited_descriptors_validated=False,
@@ -118,6 +272,10 @@ def run(command, path):
                 view = enter(startup, policy, admission=True)
                 stack.callback(view.__exit__, None, None, None)
             custody.approve(identity(value["actor"]))
+            resources = None
+            if value["profile"] == BOUND_PROFILE:
+                resources = stack.enter_context(OriginalKubeletResources(value, custody))
+                value = resources.inherited()
             p, bound_listener = value["kubelet"], value["listener"]
             kubelet = stack.enter_context(
                 KernelProcessHandle(identity(p["identity"]), kernel_fd=p["fd"])
@@ -138,14 +296,14 @@ def run(command, path):
             check(listener.getsockopt(socket.SOL_SOCKET, socket.SO_TYPE) == socket.SOCK_STREAM)
             check(listener.getsockopt(socket.SOL_SOCKET, socket.SO_ACCEPTCONN) == 1)
             # All predictable descriptor errors BEFORE FIRST writable S1.
-            from gpu_platform_agent.scoped_runc import opened, sealed_binary
-
             with opened(bound_listener["path"].rsplit("/", 1)[0], directory=True) as fd:
                 parent.matches(fd)
                 socket_pin.matches(fd, bound_listener["path"].rsplit("/", 1)[1])
             with sealed_binary(value["frontend"]["binary"], value["frontend"]["binary_sha256"]):
                 pass
             custody.current()
+            if resources is not None:
+                resources.current()
             journal, manager, host, daemon = _configured(startup, readonly=False)
             for obj in (journal, manager, host):
                 stack.callback(obj.close)
@@ -189,7 +347,7 @@ def run(command, path):
                 print(
                     canonical(
                         dict(
-                            profile=PROFILE,
+                            profile=declared_profile,
                             frontend_connected=True,
                             prepared_original_execution=True,
                             execution_authority_verified=False,
@@ -201,6 +359,8 @@ def run(command, path):
                 )
                 while not stop.wait(0.2):
                     custody.current()
+                    if resources is not None:
+                        resources.current()
                     owner.current()
                     if view is not None:
                         view.current()

@@ -1,6 +1,16 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
-## v0.472 현재 — 같은 새 frontend 설치물을 실제 node에 수용
+## v0.473 현재 — FD 수작업 조립 제거·실제 kubelet 크기 호환 보정
+
+[설계](runtime-kubelet-resources-v0473.md)/[검증](../evidence/runtime-kubelet-resources-v0473-2026-10-09.json).
+기존 CLI에서 명시 원래 process/private parent를 받아 first pidfd/listener를 기존 실행기로 연결했다.
+discovery/기존 inode 인수·자동 retry/새 source/current provider/회계 없이 custody와 기존 불확실 참조를 유지한다.
+actual RO에서 kubelet84,279,520 bytes와 scoped handler 부재를 확인·kernel metadata128MiB만 보정·source64MiB 보존이다.
+관련368pass/신규47·전체13,421 수집만·node471/image455 유지·새 소스 actual GPU/정산 수용은 아니다.
+다음 current release와 actual member/실제 원래 kubelet·effective scoped route/두 architecture/CNI/NP→GPU/비영 정산·멀티노드→same P2/P3/RC다.
+기존 pilot 보존·독립 설치457·조건 우회/primary 전환/선택 기능/목표 축소·날짜 확정 없음이다.
+
+## v0.472 이력 — 같은 새 frontend 설치물을 실제 node에 수용
 
 [설계](runtime-kubelet-node-install-v0472.md)/[검증](../evidence/runtime-kubelet-node-install-v0472-2026-10-09.json).
 새 도구나 source/회계 대신 기존 v471 공식 capsule/설치기를 한 번 실행해 actual 새 prefix를 수용했다.

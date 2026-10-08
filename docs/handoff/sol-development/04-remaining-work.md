@@ -1,6 +1,23 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
-## v0.472 현재 — 새 frontend capsule actual node 설치 수용, actual member/FD·handler 잔여
+## v0.473 현재 — FD 마련 경로와 actual kubelet 크기 보정 완료, actual member/route 잔여
+
+[설계](../../design/runtime-kubelet-resources-v0473.md)/[검증](../../evidence/runtime-kubelet-resources-v0473-2026-10-09.json).
+완료: 기존 CLI startup v2의 명시 원래 incarnation/private listener FD→기존 v1 실행기·현재 custody/경쟁/부분/재시작 거절이다.
+actual kubelet84,279,520-byte ELF의64MiB metadata 불호환 발견·고정 kernel128MiB·source64MiB 보존이다.
+관련368 수집/실행/통과(신규47 포함·단일 실행·fail/error/skip0·146.97초)·전체13,421 수집만/전수 실행0이다.
+native/source/permission 양성은 TEST·실제 host RO exec1/handler scoped 없음·새 소스 미재배포/actual native GPU 수용 아님이다.
+
+1. **P1-O3 바로 다음 개발·시험:** current release/actual 사전 Pod/member wire·명시 실제 kubelet incarnation/FD를 연결한다.
+   effective scoped handler/route·두 architecture 실제 node·CNI/NP·부분15-method primary/전역 RKE2 변경의 영향/rollback 한정이다.
+   새 socket/path/size SHA/Ready/fixture가 실제 current/source/native/physical/fence 권위가 되지 않는다.
+2. source458 기존455 binding 자동 인수0·same-install actual GPU/source/raw/head-ACK/current→같은 LWS 비영 기존 중앙 정산/claim·멀티노드다.
+   NET_ADMIN/NET_RAW 추가 미답변/적용0·Unknown/예약/Credit/slot 강제 해제 없음이다.
+3. same-install P2 full offline/API·CLI·worker 사용자/실패/복구→P3 운영/RPO/RTO/RC·전체 회귀다.
+
+기존 pilot/Unknown/source437/S1/PVC·보존35DB·SQL/lock/원본/동결/native/history/직전 private71 보존·첫 배포판 미완료다.
+
+## v0.472 이력 — 새 frontend capsule actual node 설치 수용, actual member/FD·handler 잔여
 
 [설계](../../design/runtime-kubelet-node-install-v0472.md)/[검증](../../evidence/runtime-kubelet-node-install-v0472-2026-10-09.json).
 완료: 기존 pilot/old455를 보존한 새 v471 content prefix 실제 offline 설치·payload674/세 ELF/current8모듈 SHA다.

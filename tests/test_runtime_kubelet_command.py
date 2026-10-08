@@ -243,6 +243,7 @@ def test_official_supervision_prepares_never_eagerly_executes_and_drains_origina
     assert "private diagnostic" not in output.err + output.out
     if failure is None:
         result = json.loads(output.out)
+        assert result["profile"] == value["profile"]
         assert not result["execution_authority_verified"] and not result["settlement_authorized"]
         assert events.index("prepare") < events.index("frontend.start")
         assert (

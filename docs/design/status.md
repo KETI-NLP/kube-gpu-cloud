@@ -1,4 +1,24 @@
-# v0.472 현재 — 기존 pilot 보존·새 frontend capsule의 실제 node 설치 수용
+# v0.473 현재 — 공식 first-listener FD 연결·실제 kubelet 크기 호환 보정
+
+[설계](runtime-kubelet-resources-v0473.md)/[검증](../evidence/runtime-kubelet-resources-v0473-2026-10-09.json).
+기존 pilot/독립 설치457/schema062·image455·node capsule471 설치 수용472 유지·이번 소스 미재배포다.
+기존 CLI의 명시 startup v2가 actor/private parent/실제 원래 incarnation→pidfd·한 번 STREAM listener→기존 v1 실행기로 전달한다.
+기존 inode 인수/unlink/rebind·process discovery·선행 native 실행·새 source/provider/key/journal/SQL/회계 없음이다.
+현재 custody·원래 kernel/path/socket/FD/O_NONBLOCK 검토·close는 own FD만·부분/Unknown의 원래 참조와 leaf 보존이다.
+18:31:25 UTC actual RO: 원래 두 node/boot/helper·effective handler4개중 scoped 없음·config 자격 원문 복사/출력0이다.
+실제 kubelet ELF84,279,520 bytes의 기존64MiB 불호환을 발견·고정 kernel metadata128MiB로 보정·source 기본64MiB 보존이다.
+같은 크기의 실제 local padded ELF/kernel·source 거절/128MiB+1 거절·실제 Go/Unix/pidfd 전송·native/permission 양성은 TEST다.
+관련11파일 **368 수집/실행/통과**(신규47 포함·단일 최종 실행·fail/error/skip0·146.97초)다.
+전체498파일 **13,421 수집만/전수 실행0**·installed node pytest0·PG/API/UoW0·새 /tmp PG parent empty다.
+Ruff/format5/scoped mypy2/descriptor·보존 검사 통과·초기39/크기 보정 전309pass·mypy8진단은 원문 보존/미가산이다.
+SQL/lock63·원본11/frozen45/native64/reader/기타 제품/scripts/tests/history/직전 private71 보존이다.
+실제 RO exec1·host/resource/제품·보존35DB/GPU/source/credential 변경0·새 코드의 actual kubelet/GPU/정산 수용 아님이다.
+**다음 P1-O3:** current release와 actual Pod/member·명시 실제 kubelet identity/FD·effective scoped handler/route·두 architecture/CNI/NP다.
+source458 기존 binding 자동 인수0·전역 partial primary/RKE2 전환0·NET 추가 미답변/적용0이다.
+같은 신규 설치 actual GPU/source/raw/head-ACK/current→같은 LWS 비영 기존 중앙 정산/claim·멀티노드→same P2/P3/RC·전체 회귀다.
+첫 배포판 미완료·선택 기능/목표 축소·근거 없는 날짜 확정 없음이다.
+
+# v0.472 이력 — 기존 pilot 보존·새 frontend capsule의 실제 node 설치 수용
 
 [설계](runtime-kubelet-node-install-v0472.md)/[검증](../evidence/runtime-kubelet-node-install-v0472-2026-10-09.json).
 독립 설치457/schema062·제품 image455 유지·기존 node455 prefix 보존·새 v471 capsule prefix 실제 설치다.

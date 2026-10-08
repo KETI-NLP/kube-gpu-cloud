@@ -135,11 +135,15 @@ class ShimIdentity:
     def inspect_kernel(cls, pid):
         """Transport installer always uses actual kernel boot, not source policy.
 
-        Same incarnation checks; no boot reader/provider selected by the caller.
+        Fixed 128MiB transport bound admits the actual node kubelet ELF; the
+        source-policy inspect() retains its separate 64MiB bound. Same exact
+        incarnation checks; no boot reader/size/provider selected by the caller.
         This is listener custody, not source membership/allocation authority.
         """
         return cls._inspect(
-            pid, lambda: bounded_read("/proc/sys/kernel/random/boot_id").decode("ascii").strip()
+            pid,
+            lambda: bounded_read("/proc/sys/kernel/random/boot_id").decode("ascii").strip(),
+            maximum_executable=128 * 1024 * 1024,
         )
 
     @classmethod
