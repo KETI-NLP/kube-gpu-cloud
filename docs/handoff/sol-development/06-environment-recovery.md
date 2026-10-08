@@ -1,6 +1,20 @@
 # 06 — 환경·보존·실제 시험·장애 복구 인계
 
-## v0.437 현재 — 실제 내구 source 보존과 signed custody 대기
+## v0.438 현재 — 적격 실행 조건·독립 자격 공급과 원래 원문 보존
+
+[설계](../../design/runtime-release-material-v0438.md)/[검증](../../evidence/runtime-release-material-v0438-2026-10-08.json).
+actual 제품435/schema062·AMD capsule436·현재 같은 cluster/두 node UID/boot/Ready/API UID를 RO 대조했다.
+gp_api native TLS/password RO에서 Credit 집행1/같은 tenant Unknown 노출1·eligible group0을 확인했다.
+allocation source1/session0·release source/session0·usage/ledger0이다. 새 admission·host/resource/키/rollout 변경0이다.
+v437 내구 material/key/token/request/source.json/SQLite/CA·네 S1/log/prefix·capsule433/436·mount4635/pin/부분 root는 보존했다.
+임시437 Pod/정책 부재·operator stage 파일 부재·runtime-custody 부재를 유지한다. 보존35DB 접촉/수작업 SQL writes0이다.
+로컬 release material은 새 explicit leaf만 허용한다. 부분/완료 root·원문은 삭제/재생성하지 않는다.
+allocation CLI/기존 원문은 release profile로 채택하지 않는다. 서로 다른 출처의 키/자격은 별개다.
+등록 metadata·계획·빈 outbox·404/Pod 종료를 독립 fence/반환으로 해석하지 않는다.
+다음 원래 independent issuer/custody와 existing-only/FIRST 공급·중앙 심사→같은 tenant 적격 LWS/signed custody→P1/P2/P3다.
+새 tenant/project/SQL/timeout 우회·동일 승인 재질문·NET_ADMIN/NET_RAW 확대는 없다.
+
+## v0.437 이력 — 실제 내구 source 보존과 signed custody 대기
 
 [설계](../../design/runtime-allocation-first-pilot-v0437.md)/[검증](../../evidence/runtime-allocation-first-pilot-v0437-2026-10-08.json).
 actual 제품435/schema062·AMD node capsule436·같은 cluster/두 node UID/boot/Ready/주체/현재 권한이다.

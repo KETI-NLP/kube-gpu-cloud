@@ -1,6 +1,25 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
-## v0.437 우선 진행
+## v0.438 우선 진행
+
+[설계](../../design/runtime-release-material-v0438.md)/[검증](../../evidence/runtime-release-material-v0438-2026-10-08.json).
+release 키/token/고정 등록 요청 공급을 동일 material 엔진·원래 중앙 CAS/멱등·감사에 연결했다. metadata는 권위가 아니다.
+신규135·관련 source/새 offline prefix 각각369 수집/실행/통과다. 전체11,919는 수집만이다.
+actual Credit 집행1/tenant Unknown 노출1·시간/상태 eligible group0·release source0·custody 부재다.
+새 admission·키/source/host/DB 변경 없이 원래 allocation FIRST와 S1/pin을 보존했다.
+
+1. **P1-O3 독립 출처·원문 공급:** release의 existing-only loader/FIRST를 기존 ReleaseOutbox/relay/중앙 심사에 연결한다.
+   실제 독립 issuer/key/binding·custody/집행을 확인한다. 등록 metadata·404/Pod 종료·빈 outbox는 fence/반환 권위가 아니다.
+   과거 Unknown/Gap의 원래 이력을 독립 조사/집행한다. 새 source로 과거 allocation을 소급 생성하지 않는다.
+2. **P1-O3 same 사용자 실행:** 적격 원래 증거와 중앙 심사·동일 tenant 실행 적격을 확인한 뒤
+   보존된 allocation source/key/FIRST로 signed first/restore custody→LWS 최초 실행·응답 유실·worker 재시작·drain을 수용한다.
+   Unknown/hold의 SQL/timeout 해제·새 tenant/project 우회는 없다. 현재 blocker를 해결했다고 주장하지 않는다.
+3. **actual P1 GPU→same P2/P3:** whole-owner·독립 fence·전체 반환·기존 중앙 적격 비영 정산·지원 멀티노드·진척/ETA
+   → offline 분리 DB/API/CLI/worker 여정→배포·장애·복구/RPO/RTO·RC·최종 전체 회귀.
+
+첫 배포판 미완료·완료한 allocation source/키/FIRST 생성은 반복하지 않는다. 동일 승인 재질문·NET_ADMIN/NET_RAW 확대는 없다.
+
+## v0.437 이력
 
 [설계](../../design/runtime-allocation-first-pilot-v0437.md)/[검증](../../evidence/runtime-allocation-first-pilot-v0437-2026-10-08.json).
 actual 공식 material 등록/FIRST는 완료했다. source1/등록1/멱등1/감사1·session0·retained/ACK0이다.

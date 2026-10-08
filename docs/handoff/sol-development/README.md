@@ -1,6 +1,18 @@
 # GPT-5.6-Sol High 개발 인계서
 
-**현재 검증 v0.437 / actual 제품 image v0.435·actual AMD node capsule v0.436 / DB schema062:**
+**현재 개발 v0.438 / actual 제품 image v0.435·actual AMD node capsule v0.436 / DB schema062:**
+
+[설계](../../design/runtime-release-material-v0438.md)/[검증](../../evidence/runtime-release-material-v0438-2026-10-08.json).
+release-only CLI가 같은 material 엔진·원래 중앙 CAS/멱등·감사를 재사용한다. 세 capability의 key/token/등록 원문은 분리한다.
+allocation profile/bytes·키/원문을 보존한다. 등록 metadata·pending first fact는 GPU/fence/반환 권위가 아니다.
+고정1,323·관련 source/새 offline prefix 각각369 수집/실행/통과·신규135·raw ID369 동일다. 전체11,919는 수집만이다.
+actual RO는 Credit 집행1/tenant Unknown 노출1·eligible0·allocation source1·release source0·사용량/원장0이다.
+원래 key/token/source·네 S1/log/prefix·capsule433/436·pin을 보존했다. 새 actual mutation·보존35DB 접촉0이다.
+다음 release existing-only/FIRST·원래 독립 issuer/custody/집행·중앙 심사→동일 tenant 적격 LWS/signed custody
+→actual GPU/전체 반환/비영 정산·멀티노드→same P2/P3/RC다. 첫 배포판·공식 all-child/최종 회귀는 미완료다.
+새 tenant/project·SQL/timeout 우회·동일 승인 재질문·NET_ADMIN/NET_RAW 확대는 없다.
+
+**v0.437 이력 / actual 제품 image v0.435·actual AMD node capsule v0.436 / DB schema062:**
 
 [설계](../../design/runtime-allocation-first-pilot-v0437.md)/[검증](../../evidence/runtime-allocation-first-pilot-v0437-2026-10-08.json).
 기존 공식 CLI·원래 중앙 CAS/멱등·감사로 actual material 등록/FIRST를 연결했다.

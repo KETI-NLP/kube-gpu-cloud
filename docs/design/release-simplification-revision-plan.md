@@ -1,6 +1,16 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
-## v0.437 현재 — 실제 공급 수용·원래 권위와 분리
+## v0.438 현재 — 공급 엔진 재사용·원래 적격 조건 확인
+
+[설계](runtime-release-material-v0438.md)/[검증](../evidence/runtime-release-material-v0438-2026-10-08.json).
+별도 키 저장기/회계기 대신 같은 material 엔진에 닫힌 release profile·wrapper를 연결했다.
+allocation bytes/default는 그대로다. 독립 capability의 key/token/CAS 요청을 분리하고 metadata/등록 ACK를 권위로 채택하지 않는다.
+신규135·관련 source/새 offline prefix 각각369 수집/실행/통과·전체11,919 수집만이다.
+actual RO는 Credit 집행1/tenant Unknown 노출1·eligible0·release source0·원래 key/S1/pin 보존이다.
+적격 group 없이 가짜 custody를 생성하지 않는다. 다음 release existing-only/FIRST·원래 독립 집행/중앙 심사
+→ same tenant 적격 signed custody/LWS→actual P1→same P2/P3/RC다. 새 tenant/project·SQL·권한 확대 우회는 없다.
+
+## v0.437 이력 — 실제 공급 수용·원래 권위와 분리
 
 [설계](runtime-allocation-first-pilot-v0437.md)/[검증](../evidence/runtime-allocation-first-pilot-v0437-2026-10-08.json).
 새 공급기/회계기를 만들지 않고 기존 공식 CLI·중앙 CAS/멱등·감사로 actual source 등록/FIRST를 수용했다.

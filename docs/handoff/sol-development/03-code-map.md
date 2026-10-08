@@ -1,6 +1,16 @@
 # 03 — 코드·시험 수정 위치 지도
 
-## v0.437 현재 — 기존 구현의 실제 source 등록·FIRST 수용
+## v0.438 현재 — 같은 material 엔진과 release 전용 진입점
+
+[설계](../../design/runtime-release-material-v0438.md)/[검증](../../evidence/runtime-release-material-v0438-2026-10-08.json).
+`runtime_allocation_material`의 내부 kind 분기만 공유한다. allocation 공개 함수/CLI의 profile/bytes는 그대로다.
+`runtime_release_material`의 prepare/show/register CLI는 release profile만 수용하며 네 false flag를 반환한다.
+`test_runtime_release_material`135: 세 capability의 경쟁/fsync/process loss·domain/key 분리·중앙 CAS/replay/revoke·TLS다.
+`test_observation_remote` TEST 서버만 경로별 exact admin/source credential opt-in을 추가했고 기존22 기본 사례도 회귀한다.
+관련 source/새 offline prefix 각각369 수집/실행/통과다. 새 API/schema/원장/Credit/native/uv.lock 변경0이다.
+다음 release existing-only/FIRST·원래 독립 issuer/custody/중앙 심사→actual signed custody/LWS→P1/P2/P3다.
+
+## v0.437 이력 — 기존 구현의 실제 source 등록·FIRST 수용
 
 [설계](../../design/runtime-allocation-first-pilot-v0437.md)/[검증](../../evidence/runtime-allocation-first-pilot-v0437-2026-10-08.json).
 `runtime_allocation_material --prepare/--register`·`runtime_allocation_source_install --initialize`를 actual capsule436에서 사용했다.

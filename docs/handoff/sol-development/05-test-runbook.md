@@ -1,6 +1,20 @@
 # 05 — 개발·시험·빌드·증거 기록 실행 안내
 
-## v0.437 현재 — 실제 공식 공급·재열기와 로컬 회귀
+## v0.438 현재 — 공유 공급 engine의 고정 source/offline 회귀
+
+[설계](../../design/runtime-release-material-v0438.md)/[검증](../../evidence/runtime-release-material-v0438-2026-10-08.json).
+actual/예비 root `/tmp/gp438.oUdfuxFI`와 보정 후 최종 `/tmp/gp438final.7BAKx35m`를 구분한다.
+고정1,323·관련12파일369·네 disjoint shard·원래 Popen/JUnit와 새7제품31의존성 prefix를 대조한다.
+source/새 offline prefix 각각369 수집/실행/통과·raw ID369 동일·134.680/136.504초·fail/error/skip0이다.
+신규135·Ruff/format1,159/mypy562·보호/history 대조·전체461파일11,919는 수집만이다.
+예비183 통과와 source/installed 각각347 중344통과/TEST TLS3 실패·교정TLS3 통과는 보존하고 최종 수에 합산하지 않는다.
+TEST 서버의 경로별 자격만 보정했다. 기존 단일token22회귀·제품 guard/키 분리·현재 권한/CAS는 유지한다.
+실제 local 파일·16 creator·fsync/실제 process exit91·새 /tmp PG/API replay/admin/revoke·loopback TLS/redirect 시험이다.
+fresh prefix의 TEST dependency/peer bridge를 명시한다. 공식 all-child 여정·actual native/GPU 권위/정산은 미수용이다.
+actual은 same gp_api TLS RO/원래 RO helper의 key/source/S1/pin 보존만이다. 승인 검토 timeout 전 process 미생성·동일 RO 재시도1 성공이다.
+다음 release existing-only/FIRST·원래 독립 집행/심사→same 적격 signed custody/LWS→actual P1→same P2/P3/RC·전체 회귀다.
+
+## v0.437 이력 — 실제 공식 공급·재열기와 로컬 회귀
 
 [설계](../../design/runtime-allocation-first-pilot-v0437.md)/[검증](../../evidence/runtime-allocation-first-pilot-v0437-2026-10-08.json).
 private `/tmp/gp437.UlbcoPwR`의 current/preflight/rotation/pilot/material_resume/probe_corrected/postcleanup/central receipt다.

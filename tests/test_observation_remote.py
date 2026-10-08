@@ -76,7 +76,12 @@ def tls_origin(tmp_path):
 
         def handle_request(self):
             state["requests"].append((self.command, self.path, self.headers.get("Host")))
-            assert self.headers["Authorization"] == "Bearer scoped-token"
+            # TEST-only exact per-route credentials for admin/source separation.
+            # Historical observation tests keep their original single token.
+            expected_token = state.get("TEST_credentials", {}).get(
+                (self.command, self.path), "scoped-token"
+            )
+            assert self.headers["Authorization"] == "Bearer " + expected_token
             status = state["status"]
             body = {"items": []}
             if "TEST_protocol" in state:

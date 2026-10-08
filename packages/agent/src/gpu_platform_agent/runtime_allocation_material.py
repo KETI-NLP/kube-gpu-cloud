@@ -4,6 +4,8 @@ Prepare once, then register/replay using the existing admin CAS/idempotency API.
 Declared node/device/build binding is metadata, NOT proof of an allocation.
 Operator credentials never enter the material directory. Partial roots survive.
 The existing FIRST source installer separately creates the empty outbox.
+The release-only wrapper shares this sealed engine; allocation entrypoints
+keep their original profile, paths, bytes and false flags.
 """
 
 import argparse
@@ -18,6 +20,7 @@ from uuid import UUID, uuid4
 from gpu_platform_evidence import canonical, digest, generate
 from gpu_platform_evidence.allocation_authority import registration
 from gpu_platform_evidence.node_observation import public_key, sha, shape, uuid
+from gpu_platform_evidence.release_authority import registration as release_registration
 
 from gpu_platform_agent.authority_relay import AuthorityRemote
 from gpu_platform_agent.runtime_allocation_source_install import _fresh
@@ -26,6 +29,7 @@ from gpu_platform_agent.scoped_runc import DirectoryPin, file_bytes, opened, pat
 from gpu_platform_agent.strict_json import decode_json
 
 PROFILE = "gpu-platform-runtime-allocation-material/v1"
+RELEASE_PROFILE = "gpu-platform-runtime-release-material/v1"
 NAME = "material.json"
 FILES = ("private.key", "source.token", "registration.json", "request.json")
 MAX = 32768
@@ -84,18 +88,33 @@ def _write(fd, name, raw):
     os.fsync(fd)
 
 
-def _leaf(registered):
+def _profile(kind):
+    check(kind in {"allocation", "release"})
+    return PROFILE if kind == "allocation" else RELEASE_PROFILE
+
+
+def _registration(registered, kind):
+    _profile(kind)
+    (registration if kind == "allocation" else release_registration)(registered)
+
+
+def _leaf(registered, kind="allocation"):
     r = registered["registration"]
-    return "allocation-material-" + UUID(r["source_id"]).hex + "-" + UUID(r["epoch"]).hex
+    return kind + "-material-" + UUID(r["source_id"]).hex + "-" + UUID(r["epoch"]).hex
 
 
 def prepare(value):
+    return _prepare(value, "allocation")
+
+
+def _prepare(value, kind):
     """Atomic fresh leaf only. Never regenerate/adopt existing or partial keys."""
     try:
         check(len(canonical(value)) <= MAX)
         value = json.loads(canonical(value))
         shape(value, "profile parent parent_pin registration project_id reason")
-        check(value["profile"] == PROFILE)
+        profile = _profile(kind)
+        check(value["profile"] == profile)
         parent = _parent(value)
         uuid(value["project_id"])
         check(type(value["reason"]) is str and 1 <= len(value["reason"]) <= 500)
@@ -104,14 +123,14 @@ def prepare(value):
         check(type(template) is dict and "public_key" not in template)
         # Validate BEFORE creating a leaf or generating/persisting secrets.
         registered = {"registration": template | {"public_key": "0" * 64}}
-        registration(registered)
+        _registration(registered, kind)
         check(type(template["revision"]) is int and template["revision"] == 1)
-        value["directory"] = value["parent"] + "/" + _leaf(registered)
+        value["directory"] = value["parent"] + "/" + _leaf(registered, kind)
         with opened(value["parent"], directory=True) as parent_fd:
             parent.matches(parent_fd)
             with opened(value["parent"], directory=True) as now:
                 parent.matches(now)
-            os.mkdir(_leaf(registered), 0o700, dir_fd=parent_fd)
+            os.mkdir(_leaf(registered, kind), 0o700, dir_fd=parent_fd)
             os.fsync(parent_fd)
             directory = DirectoryPin.capture(value["directory"])
             with opened(value["directory"], directory=True) as fd:
@@ -119,10 +138,10 @@ def prepare(value):
                 private, public = generate()
                 token = secrets.token_hex(32).encode("ascii")
                 registered["registration"]["public_key"] = public
-                registration(registered)
+                _registration(registered, kind)
                 request = {
                     "revision": 0,
-                    "idempotency_key": "allocation-material-" + str(uuid4()),
+                    "idempotency_key": kind + "-material-" + str(uuid4()),
                     "values": {
                         "project_id": value["project_id"],
                         "reason": value["reason"],
@@ -135,7 +154,7 @@ def prepare(value):
                     _current(value, parent, parent_fd, directory, fd)
                     _write(fd, name, raw)
                 manifest = {
-                    "profile": PROFILE,
+                    "profile": profile,
                     "parent": value["parent"],
                     "parent_pin": value["parent_pin"],
                     "directory": value["directory"],
@@ -148,17 +167,17 @@ def prepare(value):
                 _write(fd, NAME, canonical(manifest))
                 pinned = {k: v for k, v in manifest.items() if k != "files"}
                 pinned["manifest_sha256"] = digest(manifest)
-                _load(pinned)
+                _load(pinned, kind)
                 _current(value, parent, parent_fd, directory, fd)
-                return _result(pinned, registered, False)
+                return _result(pinned, registered, False, kind)
     except Exception:
         raise AllocationMaterialError() from None
 
 
-def _load(value):
+def _load(value, kind="allocation"):
     check(len(canonical(value)) <= MAX)
     shape(value, "profile parent parent_pin directory directory_pin manifest_sha256")
-    check(value["profile"] == PROFILE)
+    check(value["profile"] == _profile(kind))
     parent = _parent(value)
     path_parts(value["directory"])
     check(value["directory"].rsplit("/", 1)[0] == value["parent"])
@@ -184,7 +203,7 @@ def _load(value):
                 blobs[name] = _read(value["directory"] + "/" + name)
                 check(hashlib.sha256(blobs[name]).hexdigest() == manifest["files"][name])
             registered, request = _json(blobs["registration.json"]), _json(blobs["request.json"])
-            registration(registered)
+            _registration(registered, kind)
             check(registered["registration"]["revision"] == 1)
             check(len(blobs["private.key"]) == 32)
             check(
@@ -196,9 +215,9 @@ def _load(value):
             check(type(request["revision"]) is int and request["revision"] == 0)
             check(
                 type(request["idempotency_key"]) is str
-                and request["idempotency_key"].startswith("allocation-material-")
+                and request["idempotency_key"].startswith(kind + "-material-")
             )
-            uuid(request["idempotency_key"].removeprefix("allocation-material-"))
+            uuid(request["idempotency_key"].removeprefix(kind + "-material-"))
             shape(request["values"], "project_id reason registration token_hash")
             uuid(request["values"]["project_id"])
             check(
@@ -209,12 +228,12 @@ def _load(value):
             check(
                 request["values"]["token_hash"] == hashlib.sha256(blobs["source.token"]).hexdigest()
             )
-            check(value["directory"] == value["parent"] + "/" + _leaf(registered))
+            check(value["directory"] == value["parent"] + "/" + _leaf(registered, kind))
             _current(value, parent, parent_fd, directory, fd)
             return registered, request, token
 
 
-def _result(value, registered, central):
+def _result(value, registered, central, kind="allocation"):
     r = registered["registration"]
     return {
         "material": value,
@@ -222,7 +241,11 @@ def _result(value, registered, central):
         "epoch": r["epoch"],
         "registration_digest": digest(registered),
         "current_registration_verified": central,
-        "pending_first_allocation": True,
+        **(
+            {"pending_first_allocation": True}
+            if kind == "allocation"
+            else {"pending_first_fact": True, "settlement_authorized": False}
+        ),
         "accounting_eligible": False,
         "release_verified": False,
         "execution_enabled": False,
@@ -230,15 +253,23 @@ def _result(value, registered, central):
 
 
 def show(value):
+    return _show(value, "allocation")
+
+
+def _show(value, kind):
     try:
         value = json.loads(canonical(value))
-        registered, _, _ = _load(value)
-        return _result(value, registered, False)
+        registered, _, _ = _load(value, kind)
+        return _result(value, registered, False, kind)
     except Exception:
         raise AllocationMaterialError() from None
 
 
 def register(value):
+    return _register(value, "allocation")
+
+
+def _register(value, kind):
     """Replay the SAME immutable request; existing central API rechecks admin/CAS.
 
     No local ACK/journal/accountant. A lost reply uses central immutable operation
@@ -248,7 +279,7 @@ def register(value):
         check(len(canonical(value)) <= MAX)
         value = json.loads(canonical(value))
         shape(value, "material transport")
-        registered, request, token = _load(value["material"])
+        registered, request, token = _load(value["material"], kind)
         transport = value["transport"]
         shape(
             transport,
@@ -262,7 +293,7 @@ def register(value):
         operator = operator_raw.decode("ascii").strip()
         check(operator != token)
         options = {k: v for k, v in transport.items() if k != "token_file"}
-        remote = AuthorityRemote("allocation", token=operator, **options)
+        remote = AuthorityRemote(kind, token=operator, **options)
         response = remote.register_source(
             request["values"], request["revision"], request["idempotency_key"]
         )
@@ -278,15 +309,23 @@ def register(value):
                     "revoked": False,
                     "accounting_eligible": False,
                     "release_verified": False,
+                    **(
+                        {
+                            "capability": r["capabilities"][0],
+                            "settlement_authorized": False,
+                        }
+                        if kind == "release"
+                        else {}
+                    ),
                 }
             )
         )
         check(_read(transport["token_file"], 16384) == operator_raw)
-        check(_load(value["material"]) == (registered, request, token))
-        source = AuthorityRemote("allocation", token=token, **options)
+        check(_load(value["material"], kind) == (registered, request, token))
+        source = AuthorityRemote(kind, token=token, **options)
         _fresh(source, registered)
-        check(_load(value["material"]) == (registered, request, token))
-        return _result(value["material"], registered, True)
+        check(_load(value["material"], kind) == (registered, request, token))
+        return _result(value["material"], registered, True, kind)
     except Exception:
         raise AllocationMaterialError() from None
 

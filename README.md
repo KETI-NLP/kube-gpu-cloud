@@ -2,7 +2,14 @@
 
 **개발 인계:** [GPT-5.6-Sol High 상세 인계서](docs/handoff/sol-development/README.md)에서 전체 구조·현재 계약·구현 위치·남은 티켓·시험/환경 복구 안내를 읽는다. 기준 인계는 `bae0e6a` / v0.93 / schema053이고, 최신 구현은 status 상단과 `git log -1`을 따른다.
 
-현재 검증 v0.437/actual AMD node capsule436·제품 image435/schema062: [실제 source 등록·FIRST 연결](docs/design/runtime-allocation-first-pilot-v0437.md).
+현재 개발 v0.438/actual AMD node capsule436·제품 image435/schema062: [독립 release source 자격 공급](docs/design/runtime-release-material-v0438.md).
+같은 밀봉 material 엔진·기존 중앙 CAS/멱등·감사로 release 키/token/고정 요청을 공급한다. metadata는 native 권위가 아니다.
+관련 source/새 offline prefix 각각369 수집/실행/통과·신규135다. 전체11,919 수집만·첫 배포판 미완료다.
+actual RO에서 같은 tenant Unknown Credit 노출1/eligible group0·release source0·원래 source/S1/pin 보존을 확인했다.
+다음 release existing-only/FIRST·원래 독립 집행/중앙 심사→적격 signed custody/LWS→actual P1→same P2/P3/RC다.
+[최신 status](docs/design/status.md)/[검증](docs/evidence/runtime-release-material-v0438-2026-10-08.json)을 따른다.
+
+이력 검증 v0.437/actual AMD node capsule436·제품 image435/schema062: [실제 source 등록·FIRST 연결](docs/design/runtime-allocation-first-pilot-v0437.md).
 기존 공식 CLI·중앙 CAS/멱등·감사로 source1/등록1/멱등1/감사1을 수용했다. 재열기·중복 초기화 거절·미등록 자격401이다.
 관련119 수집/실행/통과·전체11,784 수집만·이번 새 prefix 시험0이다. 빈 outbox와 metadata는 native 권위가 아니다.
 임시 Pod/정책은 known UID로 정리했고 내구 key/token/원문·원래 S1/pin을 보존했다. Unknown/hold1씩은 그대로다.

@@ -1,4 +1,21 @@
-# v0.437 현재 — 실제 source 등록·FIRST 연결
+# v0.438 현재 — 독립 release 자격 공급·실행 적격 조건 확인
+
+[설계](runtime-release-material-v0438.md)/[검증](../evidence/runtime-release-material-v0438-2026-10-08.json).
+기준 `f567f7ba9a241251649aa5cf210f2b255d9e3d3e`/개발438·actual 제품435/AMD capsule436/schema062.
+release-only CLI가 같은 material 엔진·기존 중앙 CAS/멱등·감사로 세 독립 capability의 키/token/고정 요청을 공급한다.
+allocation profile/원문·경로/응답을 보존하고 두 domain의 키를 재사용하지 않는다. metadata는 native 권위가 아니다.
+관련12파일·고정1,323·신규135·source/새 offline prefix 각각 **369 수집/실행/통과**·raw ID369 동일다.
+원래4 Popen씩 terminal·134.680/136.504초·fail/error/skip0·Ruff/format1,159/mypy562·보호63/11/45/native62/history/private98 대조다.
+전체461파일 **11,919는 수집만**·전체 회귀 실행/통과0·공식 all-child offline 여정 미수용이다.
+actual은 same gp_api native TLS RO·원래 RO helper 보존 대조만이다. 새 host/resource/source/키/rollout 변경0이다.
+allocation source1/session0·release source/session0·Credit 집행1/같은 tenant Unknown 노출1·eligible group0·usage/ledger0다.
+Unknown 예약/hold1씩·내구 key/token/source 원문·네 S1/pin·capsule433/436를 보존했다. 보존35DB 접촉0이다.
+실제 새 admission/응답 유실/GPU/fence/반환/정산 수용은 아니다. 원문 없는 metadata custody·새 tenant/SQL 우회는 없다.
+다음 **P1-O3 release 원문 existing-only/FIRST·원래 독립 issuer/custody 연결·중앙 적격 심사**다.
+같은 tenant의 적격 실행 조건과 원래 증거를 확인한 뒤 signed custody/사용자 LWS→actual GPU/전체 반환/기존 중앙 비영 정산·멀티노드
+→ same P2→P3/RC·최종 전체 회귀다. 첫 배포판 미완료·동일 승인 재질문/NET_ADMIN·NET_RAW 확대 없음이다.
+
+# v0.437 이력 — 실제 source 등록·FIRST 연결
 
 [설계](runtime-allocation-first-pilot-v0437.md)/[검증](../evidence/runtime-allocation-first-pilot-v0437-2026-10-08.json).
 기준 `363ecdbfb3d02444c48aa929c81433cfa3a135b1`/실제 제품435·AMD node capsule436/schema062.
