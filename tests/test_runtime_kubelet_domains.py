@@ -116,7 +116,7 @@ def test_immutable_verified_image_ID_reserved_after_archive_disappears_without_n
     q.image.image = "sha256:" + image.config_sha256
     raw = q.SerializeToString(deterministic=True)
     Path(image.archive).unlink()  # TEST-only archive; metadata does not recreate content/authority.
-    assert domains.classify(frame, IMAGE + "ImageStatus", raw).kind == "scoped"
+    assert domains.classify(frame, IMAGE + "ImageStatus", raw).kind == "merge"
     with pytest.raises(ValueError):
         image.current()
 

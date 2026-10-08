@@ -12,6 +12,8 @@ import socket
 import threading
 import time
 
+from gpu_platform_evidence.runtime_cri_queries import ADDITIONAL_METHODS
+from gpu_platform_evidence.runtime_cri_queries import ALL_METHODS as ALL_QUERY_METHODS
 from gpu_platform_evidence.runtime_cri_queries import METHODS as QUERY_METHODS
 from gpu_platform_evidence.runtime_cri_wire import MAX_WIRE, message
 
@@ -27,6 +29,7 @@ from gpu_platform_agent.runtime_kubelet_outcome import (
 )
 from gpu_platform_agent.runtime_kubelet_owned import METHODS as OWNED_METHODS
 from gpu_platform_agent.runtime_kubelet_owned import READS as OWNED_READS
+from gpu_platform_agent.runtime_kubelet_owned import WHOLE_READS
 
 MAGIC = b"GPCRI1\0\0"
 HEADER = 25
@@ -212,7 +215,7 @@ class OriginalKubeletIngress:
         check(self.pid == os.getpid())
         with self.lock:
             try:
-                check(type(method) is str and method in METHODS)
+                check(type(method) is str and method in METHODS + ADDITIONAL_METHODS)
                 self._transport_current()
                 if type(raw) is not bytes or len(raw) > MAX_WIRE:
                     raise KubeletRequestError()
@@ -222,13 +225,14 @@ class OriginalKubeletIngress:
                             self.execution, method, raw, self.responses.get(method)
                         )
                 owned = method in OWNED_METHODS or (
-                    method in OWNED_READS and (self.execution.failed or self.execution.retiring)
+                    method in OWNED_READS + WHOLE_READS
+                    and (self.execution.failed or self.execution.retiring)
                 )
                 if not owned:
                     try:
                         self.current()
                     except KubeletIngressError:
-                        check(method in OWNED_READS)
+                        check(method in OWNED_READS + WHOLE_READS)
                         owned = True  # Fresh ORIGINAL Owned review, never default grant.
                 if owned:
                     from gpu_platform_agent.runtime_kubelet_owned import invoke
@@ -237,7 +241,7 @@ class OriginalKubeletIngress:
                     response = invoke(self.execution, method, raw)
                     self._transport_current()
                     return response
-                if method in QUERY_METHODS:
+                if method in ALL_QUERY_METHODS:
                     from gpu_platform_agent.runtime_kubelet_queries import query
 
                     response = query(self.execution, method, raw)
@@ -332,7 +336,7 @@ class OriginalKubeletIngress:
                     if route.kind == "primary":
                         outcome = wire.PRIMARY
                     elif route.kind == "merge":
-                        if route.method not in views.METHODS:
+                        if route.method not in views.COMMON_METHODS:
                             raise KubeletPreconditionError()
 
                         # Classification is not a grant: snapshot and the same
@@ -378,7 +382,7 @@ class OriginalKubeletIngress:
                         try:
                             self.current()
                         except KubeletIngressError:
-                            check(route.method in OWNED_READS)
+                            check(route.method in OWNED_READS + WHOLE_READS)
                             from gpu_platform_agent.runtime_kubelet_owned import review_read
 
                             try:

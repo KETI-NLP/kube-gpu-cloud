@@ -1,6 +1,21 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
-## v0.480 현재 — 원래 query/Owned 공유·공통 목록·잠금/혼합 프로토콜 보정
+## v0.481 현재 — 기존 query/Owned 재사용·상태/샘플 의미와 이미지 선검사 보정
+
+[설계](runtime-kubelet-unary-v0481.md)/[검증](../evidence/runtime-kubelet-unary-v0481-2026-10-09.json).
+별도 executor/provider/cache/registry/회계 없이 기존 original owner/query/Owned·primary FD와 공통 unary9를 연결했다.
+건강은 양쪽 AND·stats 샘플 시각 차이는 신원 충돌과 구분·live metric0은 정상 의미·cached 모순은 거절한다.
+이미지 alias는 기존 검증 config ID→원래 ref로 IO 전에 좁히며 foreign 이름/spec은 snapshot 전에 caller 오류로 거절한다.
+metrics는 같은 현재 소켓의 descriptor를 기존 단일 timeout 안에서 확인·새 장기 캐시/불필요한 schema 교체0이다.
+GPCRID04로 old03 primary-only health와 혼합 거절·8/15 인덱스/strict 생성 wire·원래 primary/custody/retry 유지다.
+관련25파일 **853 수집/실행/통과**(신규94=정책65/연결29·단일 최종 source·638.79초·fail/error/skip0)다.
+포함 Go race32(helper1)/86·신규1/9·2패키지·Python 수에 미가산·amd64/arm64 offline compile만이다.
+전체514파일 **13,942 수집만/전수 실행0**·installed node pytest/DB 시험0·새 /tmp PG parent empty다.
+초기294/15·보정320·첫 관련851/2는 보정 전 결과라 최종 미가산이다. 실제 노드/primary 변경0·기존 pilot/Unknown/독립 설치 보존이다.
+다음 장기 events·동시 Stop/취소/철회/재시작·장기 lock0→current inventory/pair/capsule/tamper→actual route/GPU/같은 사용자 LWS 비영 중앙 정산·멀티노드→same P2/P3/RC·전체 회귀다.
+동일 승인 재질문/역사 계약 조용한 확장/목표 축소/선택 기능/완료율·날짜 확정 없음·첫 배포판 미완료다.
+
+## v0.480 이력 — 원래 query/Owned 공유·공통 목록·잠금/혼합 프로토콜 보정
 
 [설계](runtime-kubelet-views-v0480.md)/[검증](../evidence/runtime-kubelet-views-v0480-2026-10-09.json).
 공통 sandbox/container/image 목록을 기존 original owner/dispatch/query/Owned와 primary relay로 연결했다.

@@ -130,7 +130,7 @@ def test_original_primary_actual_FD_flow_first_raw_and_borrowed_handles_preserve
 @pytest.mark.parametrize(
     "method,raw,expected",
     [
-        (R + "ListContainerStats", b"", "FAILED_PRECONDITION"),
+        (R + "GetContainerEvents", b"", "FAILED_PRECONDITION"),
         (R + "Exec", b"\x0a\x40" + b"2" * 64, "UNAVAILABLE"),
         (R + "StartContainer", b"\x0a\x08" + b"2" * 8, "FAILED_PRECONDITION"),
     ],

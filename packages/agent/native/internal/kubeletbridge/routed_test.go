@@ -68,6 +68,20 @@ func routedPair(t *testing.T) [2]int {
 	return fds
 }
 
+func TestRoutedCommonUnarySurfaceDoesNotOpenLongEventsOrEffects(t *testing.T) {
+	if len(commonMethods) != 9 || commonMethods["/runtime.v1.RuntimeService/GetContainerEvents"] || commonMethods["/runtime.v1.ImageService/PullImage"] {
+		t.Fatal("surface")
+	}
+	for method := range commonMethods {
+		t.Run(method, func(t *testing.T) {
+			streaming, ok := primaryMethod(method)
+			if !ok || streaming {
+				t.Fatal("not frozen unary")
+			}
+		})
+	}
+}
+
 func TestRoutedPreviousSinglePhaseProtocolRejectedBeforeReturningRequest(t *testing.T) {
 	fds := routedPair(t)
 	nonce := []byte("TEST-correlation")
@@ -85,7 +99,7 @@ func TestRoutedPreviousSinglePhaseProtocolRejectedBeforeReturningRequest(t *test
 }
 
 func TestRoutedPacketsBoundariesOriginalBytesAndSortedFrozenMethods(t *testing.T) {
-	if !bytes.Equal([]byte("GPCRID03"), packetMagic) || len(routedMethods) != 35 {
+	if !bytes.Equal([]byte("GPCRID04"), packetMagic) || len(routedMethods) != 35 {
 		t.Fatal("surface")
 	}
 	if len(allPrimaryMethods()) != len(routedMethods) {

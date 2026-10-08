@@ -25,6 +25,7 @@ METHODS = tuple(R + n for n in RUNTIME) + tuple(
     IMAGE + n for n in "ListImages ImageStatus PullImage RemoveImage ImageFsInfo".split()
 )
 MERGED = {
+    "Status",
     "ListPodSandbox",
     "ListContainers",
     "ListImages",
@@ -143,7 +144,9 @@ def test_original_image_refs_and_verified_config_ID_never_default_to_primary(sco
     }[which]
     q = query(IMAGE + name)
     (q.filter.image if name == "ListImages" else q.image).image = ref
-    assert policy.select(scope, IMAGE + name, raw(q)).kind == "scoped"
+    assert policy.select(scope, IMAGE + name, raw(q)).kind == (
+        "merge" if name in {"ImageStatus", "ListImages"} else "scoped"
+    )
 
 
 @pytest.mark.parametrize(
@@ -272,4 +275,6 @@ def test_short_original_sandbox_list_constraint_only_narrows_scoped_read(scope, 
 def test_verified_config_ID_short_and_algorithmless_forms_never_default_primary(scope, name, token):
     q = query(IMAGE + name)
     (q.filter.image if name == "ListImages" else q.image).image = token
-    assert policy.select(scope, IMAGE + name, raw(q)).kind == "scoped"
+    assert policy.select(scope, IMAGE + name, raw(q)).kind == (
+        "merge" if name in {"ImageStatus", "ListImages"} else "scoped"
+    )

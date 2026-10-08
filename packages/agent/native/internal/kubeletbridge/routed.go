@@ -28,7 +28,18 @@ const routePrimaryReply = 7
 const routePrimaryAbort = 8
 const routeComposed = 9
 
-var packetMagic = []byte("GPCRID03")
+var packetMagic = []byte("GPCRID04")
+var commonMethods = map[string]bool{
+	"/runtime.v1.RuntimeService/ListPodSandbox":        true,
+	"/runtime.v1.RuntimeService/ListContainers":        true,
+	"/runtime.v1.RuntimeService/Status":                true,
+	"/runtime.v1.RuntimeService/ListContainerStats":    true,
+	"/runtime.v1.RuntimeService/ListPodSandboxStats":   true,
+	"/runtime.v1.RuntimeService/ListMetricDescriptors": true,
+	"/runtime.v1.RuntimeService/ListPodSandboxMetrics": true,
+	"/runtime.v1.ImageService/ListImages":              true,
+	"/runtime.v1.ImageService/ImageStatus":             true,
+}
 var routedMethods = func() []string {
 	var result []string
 	for name := range primaryMethods {
@@ -158,7 +169,7 @@ func (b *routedBridge) exchange(stream grpc.ServerStream, operation byte, raw []
 	}
 	if code == routeMerge {
 		method := routedMethods[int(operation)-1]
-		if method != "/runtime.v1.RuntimeService/ListPodSandbox" && method != "/runtime.v1.RuntimeService/ListContainers" && method != "/runtime.v1.ImageService/ListImages" {
+		if !commonMethods[method] {
 			b.lost = true
 			return 0, nil, unavailable
 		}

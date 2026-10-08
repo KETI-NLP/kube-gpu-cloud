@@ -1,6 +1,19 @@
 # GPU Platform — Python API/CLI 개발 저장소
 
-## v0.480 현재 — 원래 primary와 같은 owner의 공통 목록·현재성 통합
+## v0.481 현재 — 공통 상태·통계·metrics·이미지 조회 연결
+
+[상태](docs/design/status.md)/[설계](docs/design/runtime-kubelet-unary-v0481.md)/[검증](docs/evidence/runtime-kubelet-unary-v0481-2026-10-09.json).
+기존 원래 primary/same Python owner/query/Owned로 공통 unary9·exact stats2를 연결했다.
+health AND·원래 attributes/샘플/descriptor·config-ID→검증 ref·공통 이미지 충돌/late 권한 심사·fallback0이다.
+GPCRID04·기존 인덱스/strict 생성/descriptor 유지·새 권위/회계0·기존 pilot/독립 설치/Unknown 보존이다.
+관련25파일 **853 수집/실행/통과**(신규94=정책65/연결29·단일 최종 source·638.79초·fail/error/skip0)다.
+포함 Go race32(helper1)/86·신규1/9·2패키지·Python 수에 미가산·amd64/arm64 offline compile만이다.
+전체514파일 **13,942 수집만/전수 실행0**·installed node pytest/DB 시험0·새 /tmp PG parent empty다.
+이번 소스 미배포·cluster/GPU/DB 접촉0·whole-route/actual GPU/비영 정산 수용은 잔여다.
+다음 장기 이벤트·취소/철회/동시 Stop→current inventory/pair/capsule→actual route/GPU·LWS 정산·멀티노드→same P2/P3/RC·전체 회귀다.
+선택 기능/목표 축소/근거 없는 완료율·날짜 확정 없음·첫 배포판 미완료다.
+
+## v0.480 이력 — 원래 primary와 같은 owner의 공통 목록·현재성 통합
 
 [상태](docs/design/status.md)/[설계](docs/design/runtime-kubelet-views-v0480.md)/[검증](docs/evidence/runtime-kubelet-views-v0480-2026-10-09.json).
 sandbox/container/image 공통 목록을 기존 query/Owned·same Python owner·원래 primary FD에 연결했다.

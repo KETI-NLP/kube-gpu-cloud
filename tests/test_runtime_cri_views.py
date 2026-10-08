@@ -171,6 +171,6 @@ def test_original_pause_and_application_config_aliases_cannot_be_swapped(scope):
 
 def test_old_single_phase_packet_cannot_be_interpreted_as_a_new_request_or_reply():
     raw = packet.encode(b"TEST-correlation", packet.PRIMARY_REPLY, 0, 0, b"")
-    assert raw[:8] == b"GPCRID03"
+    assert raw[:8] == b"GPCRID04"
     with pytest.raises(ValueError):
         packet.decode(b"GPCRID02" + raw[8:])

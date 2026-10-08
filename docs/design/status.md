@@ -1,4 +1,25 @@
-# v0.480 현재 — 같은 owner의 공통 unary 목록·충돌/현재성 통합
+# v0.481 현재 — 공통 상태·통계·metrics·config-ID 이미지 조회
+
+[설계](runtime-kubelet-unary-v0481.md)/[검증](../evidence/runtime-kubelet-unary-v0481-2026-10-09.json).
+기존 pilot/독립 설치457/schema062·image455/node471 보존·이번 소스 미배포다.
+원래 Go primary FD·same Python owner·기존 dispatch/query/Owned의 공통 unary9를 연결했다.
+Status 양쪽 health AND·stats 원래 attributes/샘플 현재성·metrics 원래 SID/CID/동일 소켓 descriptor 검증이다.
+config-ID/유일 prefix→기존 검증 archive의 원래 ref를 IO 전 대응·shared-image 충돌/late current·primary fallback0이다.
+GPCRID04로 이전 primary-only Status 정책03과 혼합 거절·기존8/15 인덱스·strict 생성 decoder/descriptor 유지다.
+관련25파일 **853 수집/실행/통과**(신규94=정책65/연결29·단일 최종 source·638.79초·fail/error/skip0)다.
+포함 Go race32(helper1)/86·신규1/9·2패키지·Python 수에 미가산·amd64/arm64 offline compile만이다.
+전체514파일 **13,942 수집만/전수 실행0**·installed node pytest/DB 시험0·새 /tmp PG parent empty다.
+Ruff/format15/mypy9/gofmt2/vet2/descriptor·SQL/lock63·원본11/frozen45·old native66/기존 primary/중앙 회계/history/직전 private36 보존이다.
+초기294pass/15fail→TEST/filter 보정320pass·첫 관련851pass/2fail→이미지 이름/spec 선검사 보정 모두 최종 미가산이다.
+cluster/실행 host/제품·보존35DB/GPU/source/자격/외부 network 접촉·변경0·actual primary 활성화0이다.
+**다음 P1-O3:** 장기 GetContainerEvents 두 원래 feed·scope/current·순서/취소/EOF/철회/재시작·unary Stop과 경쟁·장기 lock0/fallback0이다.
+이번 long events/current release inventory/pair/capsule 미연결·whole-route/actual GPU/비영 정산 수용 아님이다.
+이후 current helper inventory/pair/capsule/tamper→actual original kubelet/effective route·두 arch/CNI/NP·fresh node-global 영향/backup/rollback이다.
+same-install GPU/독립 source/raw/head-ACK/current→같은 사용자 LWS 비영 기존 중앙 정산/claim·멀티노드→same P2/P3/RC·최종 전체 회귀 잔여다.
+NET 추가 미답변/적용0·source458 old455 자동 인수0·기존 승인 반복 질문/목표 축소/선택 기능/근거 없는 완료율·날짜 확정 없음이다.
+첫 배포판 미완료·health/stats/metric/ACK/Pod/404/timeout을 물리 반환·fence/Unknown 해제 권위로 해석하지 않는다.
+
+# v0.480 이력 — 같은 owner의 공통 unary 목록·충돌/현재성 통합
 
 [설계](runtime-kubelet-views-v0480.md)/[검증](../evidence/runtime-kubelet-views-v0480-2026-10-09.json).
 기존 pilot/독립 설치457/schema062·image455/node471 보존·이번 코드 미배포다.

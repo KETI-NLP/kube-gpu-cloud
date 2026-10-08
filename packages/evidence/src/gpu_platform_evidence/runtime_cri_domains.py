@@ -156,10 +156,10 @@ def select(scope, method, raw):
     elif descriptor.containing_service.name == "ImageService":
         if name in {"ImageStatus", "PullImage", "RemoveImage"}:
             if protected_image(query.image.image):
-                kind = "scoped"
+                kind = "merge" if name == "ImageStatus" else "scoped"
         elif name == "ListImages":
             if protected_image(query.filter.image.image):
-                kind = "scoped"
+                kind = "merge"
             elif not query.filter.image.image:
                 kind = "merge"
     elif name in {"ListPodSandbox", "ListContainers", "ListContainerStats", "ListPodSandboxStats"}:
@@ -193,7 +193,7 @@ def select(scope, method, raw):
                 if parent:
                     filt.pod_sandbox_id = scope.original.sandbox_id
                 scoped_raw = query.SerializeToString(deterministic=True)
-    elif name in {"GetContainerEvents", "ListMetricDescriptors", "ListPodSandboxMetrics"}:
+    elif name in {"Status", "GetContainerEvents", "ListMetricDescriptors", "ListPodSandboxMetrics"}:
         kind = "merge"  # Do not silently hide the scoped runtime's global view.
     else:
         # Direct operations, including currently unsupported scoped Exec/stats/

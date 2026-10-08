@@ -7,10 +7,17 @@ the same lease. Outer checks are fresh central Owned reviews, not native grants.
 """
 
 import os
+import time
 from typing import Any
 
 import grpc
-from gpu_platform_evidence.runtime_cri_queries import QueryScope, closed, result, wire
+from gpu_platform_evidence.runtime_cri_queries import (
+    QueryScope,
+    closed,
+    metric_definitions,
+    result,
+    wire,
+)
 from gpu_platform_evidence.runtime_cri_wire import MAX_WIRE
 
 from gpu_platform_agent.runtime_bootstrap import RestoredRuntime
@@ -38,6 +45,30 @@ METHODS = tuple(
 READS = tuple(
     RUNTIME + n for n in ("PodSandboxStatus", "ListPodSandbox", "ContainerStatus", "ListContainers")
 )
+WHOLE_READS = tuple(
+    RUNTIME + n
+    for n in (
+        "Status",
+        "ContainerStats",
+        "PodSandboxStats",
+        "ListContainerStats",
+        "ListPodSandboxStats",
+        "ListMetricDescriptors",
+        "ListPodSandboxMetrics",
+    )
+)
+
+
+def _pod_read(name):
+    return name in {
+        "PodSandboxStatus",
+        "ListPodSandbox",
+        "PodSandboxStats",
+        "ListPodSandboxStats",
+        "Status",
+        "ListMetricDescriptors",
+        "ListPodSandboxMetrics",
+    }
 
 
 def check(value):
@@ -141,12 +172,12 @@ def _current(frame, original, selected, operations):
 
 def review_read(frame, method):
     """Fresh ORIGINAL Owned state review only; does not repeat any native query."""
-    check(type(frame) is OriginalGPUHostExecution and method in READS)
+    check(type(frame) is OriginalGPUHostExecution and method in READS + WHOLE_READS)
     check(frame.pid == os.getpid())
     with frame.lock:
         frame._local()
         original = members(frame)
-        pod = method.rsplit("/", 1)[1] in {"PodSandboxStatus", "ListPodSandbox"}
+        pod = _pod_read(method.rsplit("/", 1)[1])
         selected = (
             tuple(v for v in original if v is not None)
             if pod
@@ -156,7 +187,7 @@ def review_read(frame, method):
 
 
 def invoke(frame, method, raw):
-    check(type(frame) is OriginalGPUHostExecution and method in METHODS + READS)
+    check(type(frame) is OriginalGPUHostExecution and method in METHODS + READS + WHOLE_READS)
     check(frame.pid == os.getpid())  # Before any potentially inherited lock.
     with frame.lock:
         frame._local()  # Failed/retiring allowed; no vanished source/image/admission.
@@ -177,7 +208,7 @@ def invoke(frame, method, raw):
         )
         name = method.rsplit("/", 1)[1]
         mutating = method in METHODS
-        pod = name.endswith("PodSandbox") or name in {"PodSandboxStatus", "ListPodSandbox"}
+        pod = name.endswith("PodSandbox") or _pod_read(name)
         selected = (
             tuple(v for v in original if v is not None)
             if pod
@@ -196,6 +227,17 @@ def invoke(frame, method, raw):
 
         current()
         replies = []
+        descriptor_raw = None
+        deadline = (
+            time.monotonic() + rpc["timeout"] if method.endswith("/ListPodSandboxMetrics") else None
+        )
+
+        def timeout():
+            remaining = rpc["timeout"] if deadline is None else deadline - time.monotonic()
+            if remaining <= 0:
+                raise ValueError("RuntimeKubeletOwnedUnavailable")
+            return remaining
+
         if requests:
             if mutating:
                 # Metadata safety latch only. Durable native outcomes stay in
@@ -211,9 +253,15 @@ def invoke(frame, method, raw):
                 ],
             ) as channel:
                 call = channel.unary_unary(method)
+                if method.endswith("/ListPodSandboxMetrics"):
+                    current()
+                    descriptor_raw = channel.unary_unary(RUNTIME + "ListMetricDescriptors")(
+                        b"", timeout=timeout(), wait_for_ready=False
+                    )
+                    current()
                 for request in requests:
                     current()
-                    replies.append(call(request, timeout=rpc["timeout"], wait_for_ready=False))
+                    replies.append(call(request, timeout=timeout(), wait_for_ready=False))
                     current()
         if mutating:
             check(len(replies) == 1)
@@ -222,5 +270,7 @@ def invoke(frame, method, raw):
             output = b""  # CRI acknowledgment, never native/physical/settlement proof.
         else:
             output = result(plan, tuple(replies))
+            if descriptor_raw is not None:
+                metric_definitions(output, descriptor_raw)
         current()
         return output  # No cache. Explicit repetition still performs Owned review.

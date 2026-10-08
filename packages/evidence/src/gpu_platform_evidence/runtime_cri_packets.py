@@ -10,7 +10,7 @@ from gpu_platform_evidence.node_observation import require
 from gpu_platform_evidence.runtime_cri_domains import MAX_PRIMARY_WIRE
 from gpu_platform_evidence.runtime_cri_wire import _pool
 
-MAGIC = b"GPCRID03"
+MAGIC = b"GPCRID04"
 HEADER = 33
 CHUNK = 16384
 METHODS = tuple(

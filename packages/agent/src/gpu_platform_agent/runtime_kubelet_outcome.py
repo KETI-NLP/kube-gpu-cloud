@@ -88,10 +88,10 @@ def creation_request(frame, method, raw, confirmed):
     return canonical
 
 
-def query_request(scope, method, raw):
+def query_request(scope, method, raw, *, image_aliases=()):
     scope.original()  # Bad original metadata is unavailable, never a caller fault.
     try:
-        return prepare(scope, method, raw)  # SAME full scoped contract, no new parser.
+        return prepare(scope, method, raw, image_aliases=image_aliases)
     except Exception:
         raise KubeletRequestError() from None
 

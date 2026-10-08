@@ -1,6 +1,28 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
-## v0.480 현재 — 공통 unary 목록 연결, Status/stats/events·actual 수용 잔여
+## v0.481 현재 — 공통 unary 연결, 장기 이벤트·실제 수용 잔여
+
+[설계](../../design/runtime-kubelet-unary-v0481.md)/[검증](../../evidence/runtime-kubelet-unary-v0481-2026-10-09.json).
+로컬 완료: 공통 unary9·exact stats2→원래 Go primary/same owner/query/Owned·GPCRID04다.
+Status 양쪽 health AND·원래 stats/metrics/동일 소켓 descriptor·이미지 config-ID/유일 prefix·현재 권한/Owned·fallback0이다.
+관련25파일 **853 수집/실행/통과**(신규94=정책65/연결29·단일 최종 source·638.79초·fail/error/skip0)다.
+포함 Go race32(helper1)/86·신규1/9·2패키지·Python 수에 미가산·amd64/arm64 offline compile만이다.
+전체514파일 **13,942 수집만/전수 실행0**·installed node pytest/DB 시험0·새 /tmp PG parent empty다.
+
+1. **P1-O3 다음 개발·시험:** 장기 GetContainerEvents의 두 원래 feed·scoped scope/current다.
+   순서/취소/EOF/양쪽 종료·철회/재시작·동시 unary Stop·장기 IPC/execution lock 점유0/fallback0을 시험한다.
+   현재 events merge는 명시 거절·actual primary 활성화0·새 registry/source/회계0이다.
+   모든 current helper inventory/pair/capsule/tamper→actual original kubelet/effective route·두 arch/CNI/NP다.
+   node-global fresh exact 영향/backup/rollback·역사 계약 조용한 확장0·기존 pilot 보존을 대조한다.
+2. same-install actual GPU/독립 source/raw/head-ACK/current·철회/물리 반환→같은 사용자 LWS 비영 기존 중앙 정산/claim·멀티노드다.
+   source458 old455 자동 인수0·fixture/health/stats/metrics/ACK/404/Pod/timeout을 GPU/fence/Unknown 해제 권위로 쓰지 않는다.
+3. same P2 완전 offline/API·CLI·worker 사용자/실패/복구→P3 운영/RPO/RTO/RC·최종 전체 회귀다.
+
+이번 cluster/실행 host/제품·보존35DB/GPU/source/자격 접촉·변경0·새 /tmp PG parent empty·DB 시험0이다.
+SQL/lock63·원본11/frozen45·old native66/원래 primary/중앙 회계/history/직전 private36 보존이다.
+NET 추가 미답변/적용0·동일 승인 재질문/선택 기능/목표 축소 없음·첫 배포판 미완료다.
+
+## v0.480 이력 — 공통 unary 목록 연결, Status/stats/events·actual 수용 잔여
 
 [설계](../../design/runtime-kubelet-views-v0480.md)/[검증](../../evidence/runtime-kubelet-views-v0480-2026-10-09.json).
 로컬 완료: ListPodSandbox/ListContainers/ListImages→원래 Go primary/same Python owner·기존 query/Owned·GPCRID03/same nonce다.

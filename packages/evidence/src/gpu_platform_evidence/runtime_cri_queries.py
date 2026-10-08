@@ -26,6 +26,18 @@ METHODS = tuple(
         "ListContainers",
     )
 ) + tuple(IMAGE + n for n in ("ImageStatus", "ListImages"))
+ADDITIONAL_METHODS = tuple(
+    RUNTIME + n
+    for n in (
+        "ContainerStats",
+        "PodSandboxStats",
+        "ListContainerStats",
+        "ListPodSandboxStats",
+        "ListMetricDescriptors",
+        "ListPodSandboxMetrics",
+    )
+)
+ALL_METHODS = METHODS + ADDITIONAL_METHODS  # Legacy eight/15-method indexes are unchanged.
 
 
 def wire(value):
@@ -74,10 +86,11 @@ class QueryPlan:
     name: str
     requests: tuple[bytes, ...]
     images: tuple[str, ...] = ()
+    image_ids: tuple[str, ...] = ()
 
 
-def prepare(scope, method, raw):
-    require(type(scope) is QueryScope and type(method) is str and method in METHODS)
+def prepare(scope, method, raw, *, image_aliases=()):
+    require(type(scope) is QueryScope and type(method) is str and method in ALL_METHODS)
     sandbox, create = scope.original()
     name = method.rsplit("/", 1)[1]
     q = closed(raw, name + "Request")
@@ -85,20 +98,20 @@ def prepare(scope, method, raw):
         require(not q.verbose)  # No native debug info/config/env/path disclosure.
     if name == "Version":
         require(re.fullmatch(r"[A-Za-z0-9_.+-]{1,64}", q.version) is not None)
-    elif name == "PodSandboxStatus":
+    elif name in {"PodSandboxStatus", "PodSandboxStats"}:
         require(scope.sandbox_id is not None and q.pod_sandbox_id == scope.sandbox_id)
-    elif name == "ContainerStatus":
+    elif name in {"ContainerStatus", "ContainerStats"}:
         require(scope.container_id is not None and q.container_id == scope.container_id)
-    elif name in {"ListPodSandbox", "ListContainers"}:
+    elif name in {"ListPodSandbox", "ListContainers", "ListPodSandboxStats", "ListContainerStats"}:
         f = q.filter
-        sandbox_query = name == "ListPodSandbox"
+        sandbox_query = name in {"ListPodSandbox", "ListPodSandboxStats"}
         own = scope.sandbox_id if sandbox_query else scope.container_id
         require(not f.id or (own is not None and f.id == own))
         if not sandbox_query:
             require(not f.pod_sandbox_id or f.pod_sandbox_id == scope.sandbox_id)
         original = sandbox.config if sandbox_query else create.config
         require(all(original.labels.get(k) == v for k, v in f.label_selector.items()))
-        if f.HasField("state"):
+        if "state" in f.DESCRIPTOR.fields_by_name and f.HasField("state"):
             require(f.state.state in (range(2) if sandbox_query else range(4)))
         if own is None:
             return QueryPlan(scope, name, ())  # Locally unissued ONLY; not daemon absence proof.
@@ -110,9 +123,33 @@ def prepare(scope, method, raw):
         specs = (message("ImageStatusRequest")().image, create.config.image)
         specs[0].image = scope.sandbox_image
         approved = {s.image: s for s in specs}
+        if image_aliases:
+            require(type(image_aliases) is tuple and len(image_aliases) == 2)
+            for alias in image_aliases:
+                require(type(alias) is str and alias.startswith("sha256:"))
+                sha(alias[7:])
+            require(specs[0].image != specs[1].image or image_aliases[0] == image_aliases[1])
         if image.image:
-            require(image.image in approved and image == approved[image.image])
-            refs = (image.image,)
+            if image.image in approved:
+                require(image == approved[image.image])
+                refs = (image.image,)
+            else:
+                require(type(image_aliases) is tuple and len(image_aliases) == 2)
+                for alias in image_aliases:
+                    require(alias.startswith("sha256:"))
+                    sha(alias[7:])
+                matches = tuple(
+                    (r, a)
+                    for r, a in zip(
+                        (scope.sandbox_image, create.config.image.image), image_aliases, strict=True
+                    )
+                    if a.startswith(image.image) or a[7:].startswith(image.image)
+                )
+                require(matches and len({a for _, a in matches}) == 1)
+                plain = message("ImageStatusRequest")().image
+                plain.image = image.image
+                require(image == plain)  # No annotations/spec can be adopted from alias input.
+                refs = tuple(dict.fromkeys(r for r, _ in matches))
         else:
             require(name == "ListImages" and not wire(image))
             refs = tuple(approved)
@@ -122,7 +159,16 @@ def prepare(scope, method, raw):
             selected = bound.image if name == "ImageStatus" else bound.filter.image
             selected.CopyFrom(approved[reference])
             queries.append(wire(bound))
-        return QueryPlan(scope, name, tuple(queries), refs)
+        ids = ()
+        if image_aliases:
+            require(type(image_aliases) is tuple and len(image_aliases) == 2)
+            mapping = dict(
+                zip((scope.sandbox_image, create.config.image.image), image_aliases, strict=True)
+            )
+            ids = tuple(mapping[r] for r in refs)
+        return QueryPlan(scope, name, tuple(queries), refs, ids)
+    elif name == "ListPodSandboxMetrics" and scope.sandbox_id is None:
+        return QueryPlan(scope, name, ())  # Locally unissued, not native absence/return proof.
     return QueryPlan(scope, name, (wire(q),))
 
 
@@ -153,6 +199,92 @@ def image_record(record, reference):
     require(reference in record.repo_digests)
 
 
+def stats_record(record, scope, *, pod):
+    require(record.HasField("attributes"))
+    a = record.attributes
+    sandbox, create = scope.original()
+    original = sandbox.config if pod else create.config
+    require(a.id == (scope.sandbox_id if pod else scope.container_id))
+    require(a.HasField("metadata") and a.metadata == original.metadata)
+    require(
+        dict(a.labels) == dict(original.labels)
+        and dict(a.annotations) == dict(original.annotations)
+    )
+    if pod:
+        require(not (record.HasField("linux") and record.HasField("windows")))
+        for platform in ("linux", "windows"):
+            if record.HasField(platform):
+                values = getattr(record, platform)
+                require(len(values.containers) <= 1)
+                for child in values.containers:
+                    require(scope.container_id is not None)
+                    stats_record(child, scope, pod=False)
+
+    # Native samples are informational only. Frozen CRI requires >0 sample
+    # timestamps (Metric below separately permits live timestamp=0).
+    def samples(value):
+        if "timestamp" in value.DESCRIPTOR.fields_by_name:
+            require(value.timestamp > 0)
+        for field, child in value.ListFields():
+            if field.message_type is not None:
+                if field.is_repeated and field.message_type.GetOptions().map_entry:
+                    continue
+                for item in child if field.is_repeated else (child,):
+                    samples(item)
+
+    samples(record)
+
+
+def descriptors(value):
+    seen = set()
+    for record in value.descriptors:
+        require(0 < len(record.name) <= 256 and record.name not in seen)
+        require(len(record.help) <= 4096 and len(record.label_keys) <= 64)
+        require(len(set(record.label_keys)) == len(record.label_keys))
+        require(all(0 < len(k) <= 256 for k in record.label_keys))
+        seen.add(record.name)
+
+
+def metrics(record, scope):
+    require(record.pod_sandbox_id == scope.sandbox_id and scope.sandbox_id is not None)
+    require(len(record.container_metrics) <= 1)
+    for child in record.container_metrics:
+        require(child.container_id == scope.container_id and scope.container_id is not None)
+    for entries in (record.metrics, *(c.metrics for c in record.container_metrics)):
+        seen = set()
+        for metric in entries:
+            require(0 < len(metric.name) <= 256 and metric.timestamp >= 0)
+            require(metric.metric_type in (0, 1) and metric.HasField("value"))
+            require(
+                len(metric.label_values) <= 64 and all(len(v) <= 4096 for v in metric.label_values)
+            )
+            key = (metric.name, tuple(metric.label_values))
+            require(key not in seen)
+            seen.add(key)
+
+
+def health(value):
+    require(not value.info and value.HasField("status"))
+    types = [c.type for c in value.status.conditions]
+    require(2 <= len(types) <= 64 and len(types) == len(set(types)))
+    require({"RuntimeReady", "NetworkReady"} <= set(types))
+    require(all(0 < len(t) <= 128 for t in types))
+    names = [h.name for h in value.runtime_handlers]
+    require(len(names) <= 64 and len(set(names)) == len(names))
+
+
+def metric_definitions(raw, descriptor_raw):
+    """Same live scoped read's definitions; no cache/registry or accounting."""
+    value = closed(raw, "ListPodSandboxMetricsResponse")
+    definitions = closed(descriptor_raw, "ListMetricDescriptorsResponse")
+    descriptors(definitions)
+    keys = {d.name: len(d.label_keys) for d in definitions.descriptors}
+    for pod in value.pod_metrics:
+        for entries in (pod.metrics, *(c.metrics for c in pod.container_metrics)):
+            for metric in entries:
+                require(metric.name in keys and len(metric.label_values) == keys[metric.name])
+
+
 def verify(plan, index, raw):
     """Complete scoped reply; CRI state/absence is never physical authority."""
     require(type(plan) is QueryPlan and type(index) is int and 0 <= index < len(plan.requests))
@@ -164,11 +296,7 @@ def verify(plan, index, raw):
         require(value.version == query.version and value.runtime_api_version == "v1")
         require(0 < len(value.runtime_name) <= 128 and 0 < len(value.runtime_version) <= 128)
     elif plan.name == "Status":
-        require(value.HasField("status"))
-        types = [c.type for c in value.status.conditions]
-        require(2 <= len(types) <= 64 and len(types) == len(set(types)))
-        require({"RuntimeReady", "NetworkReady"} <= set(types))
-        require(all(0 < len(t) <= 128 for t in types))
+        health(value)
     elif plan.name == "PodSandboxStatus":
         require(value.HasField("status"))
         sandbox_record(value.status, plan.scope)
@@ -191,10 +319,37 @@ def verify(plan, index, raw):
     elif plan.name == "ImageStatus":
         if value.HasField("image"):
             image_record(value.image, plan.images[index])
+            if plan.image_ids:
+                require(value.image.id == plan.image_ids[index])
     elif plan.name == "ListImages":
         require(len(value.images) <= 1)
         for record in value.images:
             image_record(record, plan.images[index])
+            if plan.image_ids:
+                require(record.id == plan.image_ids[index])
+    elif plan.name in {"ContainerStats", "PodSandboxStats"}:
+        require(value.HasField("stats"))
+        stats_record(value.stats, plan.scope, pod=plan.name == "PodSandboxStats")
+    elif plan.name in {"ListContainerStats", "ListPodSandboxStats"}:
+        require(len(value.stats) <= 1)
+        pod = plan.name == "ListPodSandboxStats"
+        criteria = closed(plan.requests[index], plan.name + "Request").filter
+        for record in value.stats:
+            stats_record(record, plan.scope, pod=pod)
+            require(
+                all(
+                    record.attributes.labels.get(k) == v for k, v in criteria.label_selector.items()
+                )
+            )
+    elif plan.name == "ListMetricDescriptors":
+        descriptors(value)
+    elif plan.name == "ListPodSandboxMetrics":
+        selected = [r for r in value.pod_metrics if r.pod_sandbox_id == plan.scope.sandbox_id]
+        require(len(selected) <= 1)
+        for record in selected:
+            metrics(record, plan.scope)
+        del value.pod_metrics[:]
+        value.pod_metrics.extend(selected)  # Never disclose foreign unfiltered store records.
     return value
 
 
@@ -220,8 +375,20 @@ def result(plan, replies):
                     value.images.add().CopyFrom(record)
         return wire(value)
     if not replies:
-        require(plan.name in {"ListPodSandbox", "ListContainers"})
+        require(
+            plan.name
+            in {
+                "ListPodSandbox",
+                "ListContainers",
+                "ListPodSandboxStats",
+                "ListContainerStats",
+                "ListPodSandboxMetrics",
+            }
+        )
         return b""
+    if plan.name == "ImageStatus" and len(parsed) > 1:
+        require(all(wire(value) == wire(parsed[0]) for value in parsed))
+        return wire(parsed[0])
     require(len(replies) == 1)
     # Preserve verified daemon semantics, not ignored duplicate wire fields or
     # a serializer's map order. Never add/synthesize Ready/Running/Exited.

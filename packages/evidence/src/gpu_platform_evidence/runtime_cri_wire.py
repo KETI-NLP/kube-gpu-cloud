@@ -65,6 +65,18 @@ def message(name):
             "StopPodSandboxResponse",
             "RemovePodSandboxRequest",
             "RemovePodSandboxResponse",
+            "ContainerStatsRequest",
+            "ContainerStatsResponse",
+            "PodSandboxStatsRequest",
+            "PodSandboxStatsResponse",
+            "ListContainerStatsRequest",
+            "ListContainerStatsResponse",
+            "ListPodSandboxStatsRequest",
+            "ListPodSandboxStatsResponse",
+            "ListMetricDescriptorsRequest",
+            "ListMetricDescriptorsResponse",
+            "ListPodSandboxMetricsRequest",
+            "ListPodSandboxMetricsResponse",
         }
     )
     return message_factory.GetMessageClass(_pool.FindMessageTypeByName("runtime.v1." + name))
