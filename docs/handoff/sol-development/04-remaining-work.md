@@ -1,6 +1,23 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
-## v0.455 현재 — 최신 same-target 배포 완료·actual P1-O3 다음
+## v0.456 현재 — P1-O3 입력 부족 판정·반복 배포 중지
+
+[설계](../../design/runtime-original-unknown-gate-v0456.md)/[검증](../../evidence/runtime-original-unknown-gate-v0456-2026-10-08.json).
+현재 노드/API·worker 정상이며 host 승인 부족이 아니다. 원래 CPU Unknown의 중앙 allocation/release/usage/provenance·정산은0이다.
+Create Done/ApiAbsent/Cancel/deadline 경과라 batch recovery·미발행 환불·NewAdmission을 적용하지 않는다. current Credit RO guard409다.
+기존 관련4 수집/실행/통과·새 /tmp PG/합성 LWS다. 코드/재배포0·전체/installed 실행0이며 직전12,896은 이전 전체 수집만이다.
+
+1. **P1-O3 다음 입력:** 원래 실행의 보존 native/custody·signed 원문/provenance 확보 및 기존 중앙 검증/심사/정산의 실제 복구 시험.
+   현재 중앙 입력만으로 정상 복구를 완료할 수 없다. 외부 원문이 전역적으로 없다고 단정하지도 않는다.
+2. **입력 확보 뒤 actual P1:** current 적격→설치한 v3 pre-pin/독립 source/root-member·GPU 철회/재시작/VMM/DMA/부분·전체 반환→same LWS 비영 정산·claim·멀티노드/진척·ETA/중지/drain.
+3. **same P2→P3:** 공식 offline TLS/분리 DB/migrate-owner-bootstrap-check/API·CLI·worker→운영/장애/복구/RC·최종 고정 회귀.
+
+입력 없이 같은 배포/권한/부재 진단을 반복하지 않는다. 새 source의 소급 증명·Unknown/새 tenant/project 우회 없음이다.
+대상/안전 경계/배포 수용 경로 변경은 별도 결정이 필요하다. 첫 배포판 미완료·동일 host 승인 재질문 없음이다.
+별도 결정의 대안은 기존 pilot/Unknown을 보존한 독립 신규 설치의 최초 구성부터 실제 수용이다.
+현재 실행 권한이나 기존 Credit 우회가 아니며, same-install 목표/새 DB·자격 목적지/영향 대조를 먼저 결정해야 한다.
+
+## v0.455 이력 — 최신 same-target 배포 완료·actual P1-O3 다음
 
 [설계](../../design/runtime-current-pilot-rollout-v0455.md)/[검증](../../evidence/runtime-current-pilot-rollout-v0455-2026-10-08.json).
 actual API/worker image455·node455 제품454/663 payload/27 CLI를 공식 배포·CAS/멱등·TLS/해시·CPU smoke·UID 정리로 확인했다.

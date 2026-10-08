@@ -1,6 +1,17 @@
 # 06 — 환경·보존·실제 시험·장애 복구 인계
 
-## v0.455 현재 — actual 최신 prefix·원래 이력 보존
+## v0.456 현재 — 원래 Unknown 복구 입력 경계
+
+[설계](../../design/runtime-original-unknown-gate-v0456.md)/[검증](../../evidence/runtime-original-unknown-gate-v0456-2026-10-08.json).
+현재 두 node/API·worker 정상·actual image/node455 유지다. host 조합 승인 부족이 아니라 원래 실행의 적격 증거/current Credit gate다.
+원래 Create Done/ApiAbsent/Cancel·Unknown 예약/hold1이며 중앙 allocation/release/usage/provenance/정산0이다.
+기존 batch recovery·미발행 환불·Owned→새 admission 전환을 적용하지 않는다. native TLS RO Credit guard409다.
+현재 중앙 원문 부재는 모든 외부 보존 원문 부재의 증명이 아니다. 원래 실행에 연결된 native/custody·signed 원문/provenance를 복구 입력으로 확보해야 한다.
+새 source/key/epoch로 과거 Gap을 소급 증명하거나 SQL/timeout·새 tenant/project로 해제하지 않는다.
+관련 기존4 pass·새 /tmp PG/합성 LWS·문서/증거 증분이며 실제 host/GPU/정산 복구는 미완료다. 보존35DB 접촉0이다.
+입력이 없으면 같은 배포/권한/부재 확인을 반복하지 않는다. 대상/수용 경로 변경은 별도 결정이고 동일 host 승인 재질문은 없다.
+
+## v0.455 이력 — actual 최신 prefix·원래 이력 보존
 
 [설계](../../design/runtime-current-pilot-rollout-v0455.md)/[검증](../../evidence/runtime-current-pilot-rollout-v0455-2026-10-08.json).
 actual API/worker image455/제품454·새 prefix `/var/lib/gpu-platform/runtime-pilot-ad9467ce714293ed08e9f559a3d12e86`/663 payload를 공식 설치했다.

@@ -1,6 +1,15 @@
 # GPT-5.6-Sol High 개발 인계서
 
-## v0.455 현재 — 최신 same pilot 배포·중앙 actual 연결
+## v0.456 현재 — 실제 Unknown 원인·다음 복구 입력
+
+[설계](../../design/runtime-original-unknown-gate-v0456.md)/[검증](../../evidence/runtime-original-unknown-gate-v0456-2026-10-08.json).
+기준 `0adf488`/schema062·제품454/API·worker/node455 유지다. actual RO 진단/기존 회귀/문서 증분이며 구현/재배포0이다.
+두 노드/제품6Pod 정상·TLS200·원래 CPU Create Done/ApiAbsent/Cancel·Unknown 예약/hold1·중앙 allocation/release/usage/정산0이다.
+기존 Credit RO guard409·관련 기존4 수집/실행/통과·새 /tmp PG/합성 LWS다. 전체/installed 실행0·직전12,896은 이전 전체 수집만이다.
+다음 원래 native/custody·signed 원문/provenance 확보→기존 정상 복구/current 적격→actual P1 GPU/LWS→same P2→P3/RC다.
+입력 없이 배포/권한 진단 반복·같은 host 재승인·Unknown/새 source 소급 증명/tenant 우회 없음이다. 첫 배포판 미완료다.
+
+## v0.455 이력 — 최신 same pilot 배포·중앙 actual 연결
 
 [설계](../../design/runtime-current-pilot-rollout-v0455.md)/[검증](../../evidence/runtime-current-pilot-rollout-v0455-2026-10-08.json).
 기준 `19378c2`/제품454/schema062. actual API/worker image455·node455의663 payload/27 CLI를 공식 절차로 설치·검증·UID 정리했다.

@@ -1,6 +1,14 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
-## v0.455 현재 — 공식 최신 배포·같은 도구/설치물 재사용
+## v0.456 현재 — 권한 승인과 누락 증거 구분·무익한 반복 제거
+
+[설계](runtime-original-unknown-gate-v0456.md)/[검증](../evidence/runtime-original-unknown-gate-v0456-2026-10-08.json).
+현재 실제 노드/API·worker와 권한은 정상이다. 원래 Unknown의 중앙 증거0과 기존 RO Credit guard409를 상세 판정했다.
+기존 batch recovery/미발행 환불/Owned cleanup을 새 LWS 허가로 바꾸지 않는다. 추가 host 승인으로 과거 원문을 대체하지 않는다.
+기존 회귀4 pass·제품/도구 구현 변경0·문서 보정이다. 원래 적격 원문/provenance 입력 없이는 같은 배포/권한/부재 확인을 반복하지 않는다.
+다음 입력 확보 뒤 기존 정상 복구/actual GPU·LWS 정산→same P2→P3/RC다. 안전 경계/목표 축소·Unknown/새 tenant 우회 없음이다.
+
+## v0.455 이력 — 공식 최신 배포·같은 도구/설치물 재사용
 
 [설계](runtime-current-pilot-rollout-v0455.md)/[검증](../evidence/runtime-current-pilot-rollout-v0455-2026-10-08.json).
 이미 승인한 같은 scope에 공식 TLS import·CPU smoke·rollout/CAS/멱등·offline installer를 재사용해 제품454를 image/node455에 actual 배포했다.

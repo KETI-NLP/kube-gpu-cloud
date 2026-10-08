@@ -1,0 +1,412 @@
+{
+  "version": "v0.456",
+  "documentation_validation": {
+    "path": "/tmp/gp456.gXPiQPHy/documentation-validation-final.json",
+    "sha256": "6d8974f53420755620baea626bdead5fb3ce08b7e0e3b270409fa1cfc91ee60f",
+    "bytes": 1761
+  },
+  "documentation_audit_script": {
+    "path": "/tmp/gp456.gXPiQPHy/closure-final.py",
+    "sha256": "eea805cd2b4126c5fa7cdf23c6bb435f3f6daeda67152137517b35e83a6aaa2d",
+    "bytes": 9506
+  },
+  "direction_required": {
+    "proposal_only_not_authorized": "Preserve the existing pilot DB/Unknown/evidence/resources; consider independently installed first-release acceptance from bootstrap through actual GPU/settlement/P2/P3, not old-tenant Credit bypass or retroactive recovery.",
+    "requires": "Explicit decision on same-install goal/acceptance target and new DB/credential destination/impact, unless admissible retained original execution evidence is available."
+  },
+  "increment": "actual read-only original LWS Unknown gate diagnosis, existing regression and runbook correction; no implementation or redeployment",
+  "baseline_commit": "0adf488dabd9722ef069019c6f9588bbbfe8b44c",
+  "schema": 62,
+  "product_source_revision": "19378c27490623209cc2e61471878a159c526418",
+  "product_source_version": "v0.454",
+  "actual_image_and_node_version": "v0.455",
+  "actual_pilot": {
+    "checked_at_utc": "2026-10-08T07:54:51.994208+00:00",
+    "actual_level": "read-only current product TLS/central diagnostic, NOT admission or authority",
+    "api_pod_uid": "76be8d9c-fd61-4535-9c05-c46ed2f8a09c",
+    "installed_source_revision": "19378c27490623209cc2e61471878a159c526418",
+    "API_product_image455": true,
+    "two_nodes_ready": true,
+    "running_ready_product_namespace_Pods": 6,
+    "central": {
+      "reservations": [
+        [
+          "Released",
+          4
+        ],
+        [
+          "Unknown",
+          1
+        ]
+      ],
+      "credit_enforcement": [
+        [
+          1
+        ]
+      ],
+      "Unknown_workload_identity": [
+        [
+          "8138e6bd-e15d-4788-ac65-5a17bfbfd222",
+          "e16e4f2b-fe8b-492a-8641-679385b22c36",
+          "b0b537c8-2e5b-445c-b051-f6dd41923bf6",
+          "46748e5e-85ce-4574-a7ae-9c6bd62c90ad"
+        ]
+      ],
+      "credit_holds": [
+        [
+          "Released",
+          4
+        ],
+        [
+          "Unknown",
+          1
+        ]
+      ],
+      "credit_exposure_tenants": [
+        [
+          1
+        ]
+      ],
+      "allocation_source_audit": [
+        [
+          1
+        ]
+      ],
+      "allocation_source_idempotency": [
+        [
+          1
+        ]
+      ],
+      "allocation_sources": [
+        [
+          1,
+          0
+        ]
+      ],
+      "allocation_registrations": [
+        [
+          1
+        ]
+      ],
+      "allocation_sessions": [
+        [
+          0
+        ]
+      ],
+      "release_sources": [
+        [
+          0,
+          0
+        ]
+      ],
+      "release_sessions": [
+        [
+          0
+        ]
+      ],
+      "usage_intervals": [
+        [
+          0
+        ]
+      ],
+      "ledger": [
+        [
+          0
+        ]
+      ],
+      "schema": [
+        [
+          62
+        ]
+      ],
+      "serving_groups": [
+        [
+          "ApiAbsent",
+          1,
+          1,
+          1
+        ],
+        [
+          "Stopped",
+          1,
+          1,
+          1
+        ]
+      ],
+      "LWS_workload_desired": [
+        [
+          "Cancel",
+          2
+        ]
+      ],
+      "eligible_group_time_and_run_only": [
+        [
+          0
+        ]
+      ],
+      "original_lws_gate": {
+        "identity": [
+          [
+            "f97632d5-87c0-469b-a023-6c3edef910ca",
+            "e16e4f2b-fe8b-492a-8641-679385b22c36",
+            "b0b537c8-2e5b-445c-b051-f6dd41923bf6",
+            "8138e6bd-e15d-4788-ac65-5a17bfbfd222",
+            "46748e5e-85ce-4574-a7ae-9c6bd62c90ad"
+          ]
+        ],
+        "state": [
+          [
+            "ApiAbsent",
+            "Cancel",
+            "serving-lws",
+            true,
+            true,
+            true,
+            true
+          ]
+        ],
+        "commands": [
+          [
+            "Create",
+            "Done",
+            1
+          ],
+          [
+            "Delete",
+            "Done",
+            3
+          ]
+        ],
+        "events": [
+          [
+            "CommandIssued",
+            3
+          ],
+          [
+            "CommandReceipt",
+            2
+          ],
+          [
+            "CommandUnknown",
+            1
+          ],
+          [
+            "Prepared",
+            1
+          ],
+          [
+            "StopRequested",
+            1
+          ],
+          [
+            "UidGraphObserved",
+            13
+          ],
+          [
+            "UserHealthObserved",
+            13
+          ]
+        ],
+        "uid_graph": [
+          [
+            "Pending",
+            13,
+            0,
+            0
+          ]
+        ],
+        "serving_observation_links": 0,
+        "allocation_authority_snapshots": 0,
+        "release_authority_facts": 0,
+        "serving_meter_sources": 0,
+        "serving_usage_reports": 0,
+        "serving_usage_candidate_provenance": 0,
+        "serving_settlements": 0,
+        "serving_release_candidate_provenance": 0,
+        "settlement_decisions": 0,
+        "reservations": [
+          [
+            "Unknown",
+            1
+          ]
+        ],
+        "credit_holds": [
+          [
+            "Unknown",
+            1
+          ]
+        ],
+        "usage_intervals": 0,
+        "ledger": 0,
+        "read_only_current_credit_guard": {
+          "code": "CreditExposureUncertain",
+          "status": 409,
+          "diagnostic_actor_is_not_authentication": true,
+          "pre_DML_rejection": true
+        }
+      }
+    },
+    "TLS_health": [
+      {
+        "path": "/health/live",
+        "status": 200
+      },
+      {
+        "path": "/health/ready",
+        "status": 200
+      }
+    ],
+    "native_database_TLS_password_used": true,
+    "transaction_read_only": true,
+    "database_writes": 0,
+    "new_admission_authorized": false,
+    "resource_mutations": 0,
+    "node_exec": 0,
+    "credential_rotation": false,
+    "retained35DB_start_migrate": 0,
+    "Unknown_Credit_slot_changed": false,
+    "physical_return_or_fence": false
+  },
+  "results": {
+    "original_Popen_terminal": true,
+    "pid": 281391,
+    "exit_code": 0,
+    "source_revision": "0adf488dabd9722ef069019c6f9588bbbfe8b44c",
+    "new_cases": 0,
+    "collected": 4,
+    "executed": 4,
+    "passed": 4,
+    "failed": 0,
+    "errors": 0,
+    "skipped": 0,
+    "elapsed_seconds": 19.843,
+    "fresh_tmp_PostgreSQL": true,
+    "fixture_runtime": "synthetic LWS; local PG/API; NOT actual GPU or physical return",
+    "whole_latest_executed": 0
+  },
+  "source": {
+    "fixed_files": 1369,
+    "changed_files": 0,
+    "inspected_contract_SHA256": {
+      "packages/server/src/gpu_platform/application/recovery.py": "20c2e8e030d6a059f7e7c1f351047433bfcd37f6a4ee05e80d69d0c65d6d74bf",
+      "packages/server/src/gpu_platform/application/serving_reservations.py": "5d87a47c8cc571feaf2b5a820e133e6c4dce34384340025539148f9686a953f4",
+      "packages/server/src/gpu_platform/application/runtime_permissions.py": "3abd311f54ee268e89b0d3708a520fd62b2662442908171d3243c53ed1817d03",
+      "packages/server/src/gpu_platform/adapters/postgres/credit_execution.py": "cd337122031a100bcfcb499df51f77cc0e727fb5b3b1dccbef3f1a82d25cbbd4",
+      "packages/server/src/gpu_platform/adapters/postgres/serving_metering.py": "6a0352221767c3da24bd34ec80ff49cfc88a977912972cbc60703b67cc53880c",
+      "tests/test_user_serving_unknown_recovery_audit.py": "b64124d936d1a43a3bbf0fe30d0c504661f3b1299d601e5a36ed77d7ce791dc1"
+    }
+  },
+  "protection": {
+    "SQL_and_lock_preserved": 63,
+    "baseline_SQL": 53,
+    "original_documents": 11,
+    "frozen_files": 45,
+    "native_source_preserved": 62,
+    "historical_raw_preserved": true,
+    "prior_v0455_private_references_verified": 281,
+    "retained35DB_contact": 0,
+    "Unknown_Credit_quota_slot_mutations": 0
+  },
+  "whole": {
+    "this_increment_collected": 0,
+    "this_increment_executed": 0,
+    "this_increment_passed": 0,
+    "prior_v0455_collected_only": 12896,
+    "prior_v0455_test_files": 482
+  },
+  "installed_prefix_tests_this_increment": 0,
+  "limitations": {
+    "all_external_original_raw_absent_not_proven": true,
+    "whole_database_rows_unchanged_not_proven": true,
+    "diagnostic_actor_not_authentication": true,
+    "actual_new_admission": false,
+    "actual_native_GPU_return_or_fence": false,
+    "actual_normal_original_LWS_recovery": false,
+    "actual_nonzero_settlement": false,
+    "actual_multinode_training_inference": false,
+    "same_P2_full_journey": false,
+    "P3_RC_final_whole_regression": false,
+    "first_release_complete": false
+  },
+  "boundaries": {
+    "host_security_scope_approved_without_repeat_question": true,
+    "host_or_kernel_changes": 0,
+    "resource_mutations": 0,
+    "credential_rotation": false,
+    "database_writes": 0,
+    "new_source_or_key_or_epoch": false,
+    "new_accountant": false,
+    "Unknown_Credit_quota_slot_forced_release": false,
+    "new_tenant_or_project_bypass": false,
+    "new_source_retroactive_proof": false,
+    "retained35DB_contact": 0
+  },
+  "next_required": [
+    "sufficient retained original execution native/custody and signed raw/provenance as input; current central has none and existing safe paths cannot settle from Pending/API absence alone",
+    "if original input is available: reuse existing verification/head/ACK/current independent settlement review and CAS recovery; actual failure/race/restart acceptance",
+    "then current eligible original v3 root/member/GPU independent authority, partial/full return, same user LWS nonzero settlement/claim and multinode -> same P2 -> P3/RC/final fixed regression"
+  ],
+  "stop_condition": "Do not repeat deployment/permission/absence probes when original admissible input remains missing; changed target/safety/acceptance route needs separate direction, not implied by host approval.",
+  "private_references": [
+    {
+      "path": "/tmp/gp456.gXPiQPHy/current_gate.py",
+      "sha256": "424fde2daa37b0e58957880e67cba7af5000293d1c3753de046e7023afa35863",
+      "bytes": 5154
+    },
+    {
+      "path": "/tmp/gp456.gXPiQPHy/regression.py",
+      "sha256": "15620d2314b7de714042cecb96625e8924de8f21ff66523af77cd035e518cf18",
+      "bytes": 2836
+    },
+    {
+      "path": "/tmp/gp456.gXPiQPHy/regression.json",
+      "sha256": "13f81a365acaf9a578f47f5c9e72648902408c3402ccad932281ed6a0b7f9cb1",
+      "bytes": 430
+    },
+    {
+      "path": "/tmp/gp456.gXPiQPHy/collection.log",
+      "sha256": "beeea3761a58e7c3d540c608c4fcf16c3d91c85c0a3725fc00a18eba402f722f",
+      "bytes": 1409
+    },
+    {
+      "path": "/tmp/gp456.gXPiQPHy/regression.log",
+      "sha256": "7470ce0ff3be32bf3beb0260b446416257800cb02ca248d389499701c866231f",
+      "bytes": 978
+    },
+    {
+      "path": "/tmp/gp456.gXPiQPHy/regression.xml",
+      "sha256": "af8becfb89aa3ef99285b698230267285b481edffcc69c808de333436759b9ce",
+      "bytes": 935
+    },
+    {
+      "path": "/tmp/gp456.gXPiQPHy/protect.py",
+      "sha256": "18dee2eb45a29a0d5f9e19afe83a8ebcb1e761130a300ee9893c6f43717b273f",
+      "bytes": 785
+    },
+    {
+      "path": "/tmp/gp456.gXPiQPHy/protection.json",
+      "sha256": "f95b276542122cd48f59c7c187687f76b72103fd4715899591b5701f0b1fa98e",
+      "bytes": 299
+    },
+    {
+      "path": "/tmp/gp456.gXPiQPHy/closure.py",
+      "sha256": "07ab18ac6b153775b9d549073e51fffa8ae62593fbdcaefffdbd6bf7cbb3c4f7",
+      "bytes": 9470
+    },
+    {
+      "path": "/tmp/gp456.gXPiQPHy/central/central.json",
+      "sha256": "8639ee248c0d090dd82efd52dbfb50974bd67a488c8d981284f35876b4c8295d",
+      "bytes": 4468
+    },
+    {
+      "path": "/tmp/gp456.gXPiQPHy/central/central-scope.json",
+      "sha256": "2d0f242648db27ec8cf01d990c142c3ba2fd6b90c011c03deceee2c835e30e88",
+      "bytes": 6090
+    },
+    {
+      "path": "/tmp/gp456.gXPiQPHy/central/central.private.log",
+      "sha256": "9d07b847ce743bfeb90b53acdc42fe420b714abbda84c34930047488f4381b18",
+      "bytes": 2181
+    }
+  ]
+}

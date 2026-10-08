@@ -1,6 +1,17 @@
 # 05 — 개발·시험·빌드·증거 기록 실행 안내
 
-## v0.455 현재 — actual 공식 배포·고정384 final 회귀
+## v0.456 현재 — 실제 RO gate·기존 Unknown 회귀4
+
+[설계](../../design/runtime-original-unknown-gate-v0456.md)/[검증](../../evidence/runtime-original-unknown-gate-v0456-2026-10-08.json).
+private `/tmp/gp456.gXPiQPHy`: current target/UID/boot/helper/exec→기존 API image455/TLS leaf·CA/live-ready→native product-role TLS DB repeatable-read/read-only다.
+원래 group/tenant/workload/attempt/project를 고정하고 명령/관측/원문/정산 집계·기존 Credit pre-DML 거절409를 확인한다.
+diagnostic Actor는 인증/새 실행 허가가 아니다. SQL/resource/host 변경0이며 전체 DB 행 불변 증명은 주장하지 않는다.
+기존 `test_user_serving_unknown_recovery_audit.py` **4 수집/실행/통과**·새 /tmp PG/합성 LWS·original collection/run terminal0/JUnit다.
+동일/서로 다른 key32경쟁·service/worker 재생성·RO guard·LWS batch 복구 거절이다. actual GPU/whole-host recovery 수용은 아니다.
+신규 case/installed/전체 실행0·직전482파일12,896은 이전 전체 수집만이다. 코드/SQL/lock/원문/455 private281을 보존한다.
+다음은 원래 적격 입력 확보 뒤 기존 정상 복구와 실제 GPU/LWS/중앙 정산 수용이다. 입력 없이 같은 진단/배포를 반복하지 않는다.
+
+## v0.455 이력 — actual 공식 배포·고정384 final 회귀
 
 [설계](../../design/runtime-current-pilot-rollout-v0455.md)/[검증](../../evidence/runtime-current-pilot-rollout-v0455-2026-10-08.json).
 private actual `/tmp/gp455.iV37aa6j`/image `/tmp/gp455image.vxH1xJ9Q`/final `/tmp/gp455final.9iU3q7ef`다.

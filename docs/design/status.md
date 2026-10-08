@@ -1,4 +1,19 @@
-# v0.455 현재 — 최신 same-target API/worker·node 실제 갱신
+# v0.456 현재 — 실제 Unknown 원인 판정·권한/정산 gate 분리
+
+[설계](runtime-original-unknown-gate-v0456.md)/[검증](../evidence/runtime-original-unknown-gate-v0456-2026-10-08.json).
+기준 `0adf488`/schema062·제품454/API·worker/node455 유지다. 이번은 actual RO 진단·기존 회귀·문서 보정이며 구현/재배포0이다.
+07:54:51 UTC 현재 두 노드/제품6Pod 정상·TLS live/ready200·원래 UID/권한을 확인했다. 승인 host 조합은 재질문하지 않는다.
+원래 CPU group ApiAbsent/Cancel·Create Done·deadline 경과·Unknown 예약/hold1이다. Pending UID graph13·2-member graph/endpoint-ready0이다.
+원래 allocation/release 원문·observation link·usage/report/candidate·settlement/decision·usage/ledger는 중앙0이다. 모든 외부 원문 부재를 주장하지 않는다.
+native DB TLS의 repeatable-read/read-only에서 기존 Credit guard가 pre-DML `CreditExposureUncertain`409를 반환했다. diagnostic Actor는 인증/새 admission이 아니다.
+기존 batch recovery와 미발행 예약 환불은 이 LWS에 적용되지 않는다. Owned 정리를 NewAdmission으로 승격하지 않는다.
+기존 Unknown 경쟁·service/worker 재생성·RO 거절 회귀 **4 수집/실행/통과**·새 /tmp PG/합성 LWS다. 신규 case0·전체/installed 실행0이다.
+직전12,896은 전체 수집만인 이전 기록이다. source1,369·SQL/lock63·원본11/동결45/native62/history·455 private281 보존·보존35DB0이다.
+**다음 P1-O3 입력:** 원래 실행과 연결된 보존 native/custody·signed 원문/provenance 확보→기존 검증/정상 정산·current 적격이다.
+현재 중앙 입력만으로 안전한 복구를 완료할 수 없다. 입력 없이 같은 배포/권한/부재 확인을 반복하거나 새 source·tenant/project·SQL로 우회하지 않는다.
+입력 확보 후 actual v3/root/member/GPU 반환·LWS 비영 정산/claim/멀티노드→same P2→P3/RC·최종 회귀다. 첫 배포판 미완료다.
+
+# v0.455 이력 — 최신 same-target API/worker·node 실제 갱신
 
 [설계](runtime-current-pilot-rollout-v0455.md)/[검증](../evidence/runtime-current-pilot-rollout-v0455-2026-10-08.json).
 기준 `19378c27490623209cc2e61471878a159c526418`/제품454/schema062·운영도구455 등록/신규10 case다. package/SQL/lock 변경0이다.

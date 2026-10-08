@@ -1,6 +1,14 @@
 # GPU Platform — Python API/CLI 개발 저장소
 
-## v0.455 현재 — 최신 API/worker·노드의 같은 pilot 실제 배포
+## v0.456 현재 — 실제 복구 gate 판정
+
+[설계](docs/design/runtime-original-unknown-gate-v0456.md)/[검증](docs/evidence/runtime-original-unknown-gate-v0456-2026-10-08.json).
+제품454/API·worker/node455 유지·현재 두 노드/제품6Pod 정상이다. 이번은 actual RO 진단·기존 회귀·문서 증분이며 구현/재배포0이다.
+원래 CPU Unknown의 중앙 allocation/release/usage·정산 입력0·Credit guard409다. 추가 host 승인이나 Pending/API 부재로 해제하지 않는다.
+기존 관련4 수집/실행/통과·새 /tmp PG/합성 LWS·전체/installed 실행0이다. 직전12,896은 이전 전체 수집만이다.
+다음 원래 적격 원문/provenance 확보→기존 정상 복구/actual GPU·LWS 정산→same P2→P3/RC다. 입력 없이 배포/권한 확인을 반복하지 않는다. 첫 배포판 미완료다.
+
+## v0.455 이력 — 최신 API/worker·노드의 같은 pilot 실제 배포
 
 [설계](docs/design/runtime-current-pilot-rollout-v0455.md)/[검증](docs/evidence/runtime-current-pilot-rollout-v0455-2026-10-08.json).
 기준 `19378c2`/제품454/schema062. 실제 API·worker3개 image455 Ready·정상 CAS/멱등 검증·노드663 payload/27 CLI 설치와 UID 정리를 완료했다.
