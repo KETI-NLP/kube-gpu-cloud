@@ -294,6 +294,12 @@ class S1InstallJournal:
                 gpu_event(event, host, self.header)
                 previous = head
                 continue
+            if event.get("phase") == "HostSandboxReference":
+                from gpu_platform_agent.runtime_sandbox_host_reference import event as sandbox_event
+
+                sandbox_event(event, host, self.header)
+                previous = head
+                continue
             if event.get("phase") in {
                 "HostRootDetachIntent",
                 "HostRootDetachResult",
@@ -520,6 +526,72 @@ class S1InstallJournal:
                 )
                 self._append(value, head)
                 result = "ReferenceDurable" if reference is not None else "AdmissionClosed"
+            self._validate_full()
+            check(
+                self.read_view_pin
+                == (digest(self.read_view_args), digest(self.header), self._file_pin()),
+                "S1InstallReadViewChanged",
+            )
+            self.c.commit()
+            return result
+        except BaseException:
+            self.c.rollback()
+            raise
+
+    def host_sandbox_reference(self, plan, reference):
+        """Original CPU bootstrap reference in SAME pinned store, pre-effect.
+
+        Exact replay is metadata only. Conflicting/rebound/late new references
+        fail; a lost acknowledgement never creates another native attempt.
+        """
+        check(not self.read_only, "S1InstallJournalReadOnly")
+        check(os.getpid() == self.origin_pid, "S1InstallReadViewForked")
+        check(
+            self.read_view_pin
+            == (digest(self.read_view_args), digest(self.header), self._file_pin()),
+            "S1InstallReadViewChanged",
+        )
+        if threading.get_ident() != self.origin_thread:
+            view = object.__new__(S1InstallJournal)
+            view.__dict__ = self.__dict__.copy()
+            view.origin_thread = threading.get_ident()
+            path = (self.directory / "s1-install.sqlite").as_uri() + "?mode=rw"
+            view.c = sqlite3.connect(path, timeout=5, isolation_level=None, uri=True)
+            try:
+                view.c.execute("PRAGMA synchronous=EXTRA")
+                result = view.host_sandbox_reference(plan, reference)
+            finally:
+                view.close()
+            check(
+                self.read_view_pin
+                == (digest(self.read_view_args), digest(self.header), self._file_pin()),
+                "S1InstallReadViewChanged",
+            )
+            return result
+        from gpu_platform_agent.runtime_sandbox_host_reference import event as sandbox_event
+
+        value = json.loads(
+            canonical(dict(phase="HostSandboxReference", plan=plan, reference=reference))
+        )
+        self.c.execute("BEGIN IMMEDIATE")
+        try:
+            _, host, head = self._validate_full()
+            old = host.get("sandbox_reference")
+            if old is not None:
+                check(
+                    old == {"plan": value["plan"], "response": value["reference"]},
+                    "S1SandboxReferenceConflict",
+                )
+                result = "AlreadyRecorded"
+            else:
+                sandbox_event(value, host, self.header)
+                check(
+                    self.read_view_pin
+                    == (digest(self.read_view_args), digest(self.header), self._file_pin()),
+                    "S1InstallReadViewChanged",
+                )
+                self._append(value, head)
+                result = "ReferenceDurable"
             self._validate_full()
             check(
                 self.read_view_pin

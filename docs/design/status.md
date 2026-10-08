@@ -1,4 +1,27 @@
-# v0.465 현재 — same-owner Owned CRI 종료·정리·철회 상태 연결
+# v0.466 현재 — 원래 CPU 참조 내구 기록·죽은 생성 lease 없이 Owned 복구
+
+[설계](runtime-sandbox-host-recovery-v0466.md)/[검증](../evidence/runtime-sandbox-host-recovery-v0466-2026-10-09.json).
+기존 pilot 보존·독립 설치457·schema062·이번 runtime 재배포0(직전 image/node455)다.
+최초 signed CPU bootstrap을 deadline/native 전에 기존 S1에 CAS로 기록·원래 creator/서명 receipt/키·journal binding/pin을 고정했다.
+commit 전 실패 rollback·후 ACK 유실/원래 claim 보존·충돌/late 거절·새 해시 recapture/legacy adoption0이다.
+정리 전용 signed recovery는 원래 dispatch flock/mutex·installed current/중앙 Owned 권한·불변 이력을 재사용한다.
+죽은 first creator 생성 lease 재요구만 분리·새 긍정 lease/생성/시작/native retry·Unknown 해결/회계0이다.
+신규2파일 **47 수집/실행/통과**(CPU28/journal19)·검토 후 영향 범위 별도 재검증이며 관련 고유 수에 중복 합산하지 않는다.
+관련15파일 **557 고유 수집/실행/수용**: 주 실행475pass/82 Go fixture setup error→정확한82개 짧은 경로/offline cache 재실행82pass다.
+단일557-all-green 실행은 아니다. 중간 cache 보정82 AF_UNIX 오류·초기118 중22fail/96pass·중단155 중3fail/152pass는 별도 보존한다.
+전체490파일 **13,234 수집만/실행0**·installed product 수용0·Ruff/format10/mypy7/descriptor/설계/OpenAPI/diff 통과다.
+새 /tmp PG/API/UoW/S1/signature/flock/TEST ELF·Root/OS/native/host positive는 TEST다. PG 종료/임시 DB 제거·전용 parent empty 확인이다.
+SQL/lock63·원본11/frozen45/history/직전 private19/native64 전부 보존·새 SQL/key/journal/accountant 없음·보존35DB0이다.
+15:25:44 UTC actual RO node-proxy configz: 두 원래 node UID/boot/Ready·helper 전후 현재·primary는 같은
+`unix:///run/k3s/containerd/containerd.sock`·cgroupDriver=systemd다. host view flag0과 parser 실패는 별도·노드 장애/GPU 부재 추정 없음이다.
+RO node-proxy GET2·읽기 Pod exec 진단만·resource/host/config/DB/GPU/source/자격 변경0이다. endpoint는 scoped/native/GPU 권위가 아니다.
+**다음 P1-O3:** CPU 복구+기존 closed Owned GPU graph의 같은 원래 Pod/binding/group/generation/rank·공동 종료/부분 실패/경쟁/재시작을 연결한다.
+whole-owner/CRI 오류·사전 Pod/member actual wire·상속 런처/caps/NNP·두 architecture artifact/effective runtime/CNI·NP는 잔여다.
+부분15-method server primary 설치 없음·전역 영향/롤백 별도 한정·NET_ADMIN/NET_RAW 미답변/적용0·동일 기존 승인 재질문 없음이다.
+같은 새 설치 actual GPU/source/raw/head-ACK/current→같은 LWS 비영 중앙 정산/claim·멀티노드→same P2/P3/RC·전체 회귀다.
+첫 배포판 미완료·완료 날짜 확정 근거 없음·선택 기능/완료한 설치·빈 metadata 반복/목표 축소 없음이다.
+
+# v0.465 이력 — same-owner Owned CRI 종료·정리·철회 상태 연결
 
 [설계](runtime-kubelet-owned-v0465.md)/[검증](../evidence/runtime-kubelet-owned-v0465-2026-10-08.json).
 기존 pilot 보존·독립 설치457·schema062·actual image/node455 미재배포다.

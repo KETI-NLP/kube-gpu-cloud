@@ -1,6 +1,25 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
-## v0.465 현재 — same-owner Owned 정리/상태 완료, whole-owner/actual 잔여
+## v0.466 현재 — 원래 CPU 내구 참조/Owned 복구 완료, 같은 GPU graph 조합 잔여
+
+[설계](../../design/runtime-sandbox-host-recovery-v0466.md)/[검증](../../evidence/runtime-sandbox-host-recovery-v0466-2026-10-09.json).
+완료: deadline/native 전 original signed CPU 참조→기존 S1 CAS·실패/ACK 유실/legacy 비인수·원래 dispatch/installed/중앙 Owned 복구다.
+죽은 생성 lease 재요구만 signed recovery-only에서 분리·현재 권한/불변 이력/Unknown 보존이다. CPU 복구를 전체 GPU owner 수용으로 표시하지 않는다.
+신규47 pass·관련 고유557 수용(475pass+setup 오류82개의 정확한 재실행82pass; 단일557-green 아님)·전체13,234 수집만이다.
+actual configz RO로 두 원래 Ready node primary `unix:///run/k3s/containerd/containerd.sock`/systemd를 확인·host/config/DB/GPU 변경0·재배포0이다.
+
+1. **P1-O3 바로 다음 구현·시험:** 같은 S1의 CPU 원래 참조 복구와 기존 closed Owned GPU graph를 조합·
+   원래 Pod/binding/group/generation/rank·공동 종료 순서·부분 실패/현재 권한 철회·경쟁/재시작을 시험한다.
+   whole-owner·CRI 오류 응답·사전 Pod/member actual wire·상속 런처/caps/NNP를 연결한다. 참조 없는 과거 설치를 adopt하지 않는다.
+2. **실제 연결:** 확인된 primary와 지원 scoped handler/effective containerd 설정·두 architecture artifact/CNI·NP를 대조한다.
+   scope TTL/UID/boot/현재 권한·전역 영향/롤백을 한정·부분15-method 서버 primary 설치 없음이다.
+   NET_ADMIN/NET_RAW 추가 미답변/적용0·이미 승인된 동일 hostPID/RO 범위는 재질문하지 않는다.
+3. **같은 신규 설치 P1→P2→P3:** 실제 image/policy/placement/route/network→FIRST/native/독립 source→GPU raw/head-ACK/current·
+   철회/반환→같은 LWS 비영 기존 중앙 정산/claim·멀티노드→완전 offline/전체 API·CLI·worker 사용자/복구→P3/RPO/RTO/RC·전체 회귀다.
+
+기존 pilot/Unknown/source437/S1/PVC·보존35DB·SQL/lock/원본/동결/역사 원문 보존·회계 중복/timeout·SQL 우회/선택 기능/목표 축소 없음이다.
+
+## v0.465 이력 — same-owner Owned 정리/상태 완료, whole-owner/actual 잔여
 
 [설계](../../design/runtime-kubelet-owned-v0465.md)/[검증](../../evidence/runtime-kubelet-owned-v0465-2026-10-08.json).
 완료: same-owner Stop/Remove4개·철회/failed/retiring 상태4개→original signed nodes/fresh 중앙 Owned·기존 native journals·retiring/new creation 차단이다.

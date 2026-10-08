@@ -55,8 +55,15 @@ def validate_factory(factory):
     """
     from gpu_platform_agent.runtime_permission_reader import RuntimePermissionRemote
 
-    optional = {"permission_remote", "deadline_anchor_sha256", "os_reader"}
+    optional = {"permission_remote", "deadline_anchor_sha256", "os_reader", "host_reference"}
     check(type(factory) is dict and FACTORY <= set(factory) <= FACTORY | optional)
+    if "host_reference" in factory:
+        from gpu_platform_agent.runtime_sandbox_host_reference import (
+            OriginalSandboxHostReferenceCapture,
+        )
+
+        check(type(factory["host_reference"]) is OriginalSandboxHostReferenceCapture)
+        factory["host_reference"].current(factory["preparation"])
     from gpu_platform_agent.runtime_sandbox_current import InstalledSandboxCurrent
     from gpu_platform_agent.runtime_sandbox_installation import OriginalSandboxInstaller
 

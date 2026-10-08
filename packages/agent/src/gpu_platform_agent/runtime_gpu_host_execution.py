@@ -43,6 +43,7 @@ from gpu_platform_agent.runtime_gpu_host_inputs import OriginalGPUHostNativeInpu
 from gpu_platform_agent.runtime_gpu_infrastructure import OriginalGPUInfrastructure
 from gpu_platform_agent.runtime_permission_reader import RuntimePermissionRemote
 from gpu_platform_agent.runtime_sandbox_cni import OriginalSandboxCNI
+from gpu_platform_agent.runtime_sandbox_host_reference import OriginalSandboxHostReferenceCapture
 from gpu_platform_agent.runtime_sandbox_image import SandboxImageApproval
 from gpu_platform_agent.runtime_sandbox_installation import OriginalSandboxInstaller
 from gpu_platform_agent.runtime_sandbox_member import (
@@ -352,6 +353,7 @@ class OriginalGPUHostExecution:
     def __init__(self, runtime, value):
         self.source = self.upstream = self.network = self.sandbox_image = None
         self.sandbox_lease = self.gpu_lease = self.preparation = None
+        self.sandbox_reference = None
         self.sandbox = self.gpu = self.native_inputs = None
         self.infrastructure = None
         self.driver = self.release_sources = None
@@ -543,6 +545,8 @@ class OriginalGPUHostExecution:
             permission_remote=self.remote,
             deadline_anchor_sha256=native["anchor_sha256"],
         )
+        self.sandbox_reference = OriginalSandboxHostReferenceCapture(self.runtime, self.preparation)
+        self._retain("sandbox_reference", self.sandbox_reference)
         self.sandbox = OriginalSandboxService(
             factory=common
             | dict(
@@ -551,6 +555,7 @@ class OriginalGPUHostExecution:
                 current_reader=installer,
                 journal_directory=s["journal_directory"],
                 key_file=s["key_file"],
+                host_reference=self.sandbox_reference,
             ),
             launch=dict(
                 archive=s["archive"],

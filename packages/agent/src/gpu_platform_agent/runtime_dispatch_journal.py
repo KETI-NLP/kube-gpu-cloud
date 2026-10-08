@@ -350,7 +350,15 @@ class RuntimeDispatchAuthority:
                         == (preparation, preparation.creation_lease, preparation.policy)
                     )
                     check(preparation.target.sha256 == target.member.sha256)
-                    stack.enter_context(preparation.creation_lease(preparation.target))
+                    if preparation.recovery_only:
+                        # Signed retained owner, not a surviving first creator.
+                        # SAME dispatch flock/mutex still spans all reads,
+                        # intent/native/result; original installed and central
+                        # readers supply current Owned rights. Never call or
+                        # replace a dead creator's NewAdmission lease here.
+                        check(self.sandbox_recovery_only)
+                    else:
+                        stack.enter_context(preparation.creation_lease(preparation.target))
                 lease = _Lease(self, target, operation)
                 try:
                     yield lease

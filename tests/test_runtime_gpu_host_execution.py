@@ -332,6 +332,7 @@ def coordinator(declaration, monkeypatch):
         ("OriginalSandboxCNI", "network"),
         ("SandboxOCIApproval", "approval"),
         ("OriginalSandboxInstaller", "installer"),
+        ("OriginalSandboxHostReferenceCapture", "sandbox-reference"),
         ("OriginalSandboxService", "sandbox"),
         ("OriginalGPUHostNativeInputs", "native-inputs"),
         ("OriginalSandboxRPC", "sandbox-rpc"),
@@ -393,6 +394,8 @@ def test_same_source_network_owner_head_rpc_objects_and_explicit_worker_restart(
     assert frame.native_inputs.kwargs["allocation_head_inputs"] is frame.source.head_inputs
     assert frame.gpu.kwargs["member_inputs"]["handoff"]["network_namespace"] is frame.network
     assert frame.sandbox.kwargs["factory"]["permission_remote"] is frame.remote
+    assert frame.sandbox.kwargs["factory"]["host_reference"] is frame.sandbox_reference
+    assert "host_reference" not in frame.gpu.kwargs["member_inputs"]["factory"]
     assert "deadline_anchor_sha256" not in frame.gpu.kwargs["member_inputs"]["factory"]
     assert frame.gpu.kwargs["member_inputs"]["factory"]["current_reader"] is None
     assert frame.sandbox_rpc.kwargs["service"] is frame.sandbox

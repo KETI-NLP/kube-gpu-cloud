@@ -1,6 +1,16 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
-## v0.465 현재 — 생성 조건 없이 original Owned 정리·native 잠금 분리
+## v0.466 현재 — original CPU 참조 연결·정리 복구에 죽은 생성 lease 재요구 제거
+
+[설계](runtime-sandbox-host-recovery-v0466.md)/[검증](../evidence/runtime-sandbox-host-recovery-v0466-2026-10-09.json).
+메모리의 CPU first receipt를 원래 최초 factory가 deadline/native 전에 기존 S1에 내구 기록한다.
+새 store/key/journal/회계 없이 원래 signed bootstrap/receipt·CAS/claim/불변 이력을 재사용·검색/소급 인수/자동 retry 없음이다.
+signed recovery-only에서 죽은 생성 lease만 분리·원래 dispatch flock/mutex/installed actor/native access/중앙 Owned mask는 유지한다.
+신규47 pass·관련 고유557 수용(475+정확한82 재실행; 단일557-green 아님)·실제 configz RO primary/systemd 확인·변경0이다.
+다음 CPU+기존 closed GPU graph 공동 복구·original actual wire/상속 런처/caps/NNP/effective runtime·CNI→actual GPU/비영 정산·멀티노드→same P2/P3/RC다.
+기존 pilot 보존·독립 설치457 유지·과거 Unknown 소급 복구/전역 partial primary 변경·조건 우회/선택 기능/목표 축소 없음이다.
+
+## v0.465 이력 — 생성 조건 없이 original Owned 정리·native 잠금 분리
 
 [설계](runtime-kubelet-owned-v0465.md)/[검증](../evidence/runtime-kubelet-owned-v0465-2026-10-08.json).
 기존 중앙 Owned/원래 signed nodes·native journals를 재사용해 same-owner Stop/Remove·철회/Unknown 상태를 연결했다.

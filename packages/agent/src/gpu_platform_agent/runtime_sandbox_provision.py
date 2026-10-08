@@ -64,6 +64,7 @@ def create_sandbox(
     permission_remote=None,
     deadline_anchor_sha256=None,
     os_reader=None,
+    host_reference=None,
 ):
     """Retain first custody only, using the SAME original creator lease.
 
@@ -79,6 +80,13 @@ def create_sandbox(
         check(type(target) is SandboxExecutionTarget and type(policy) is SandboxSpec)
         check(type(preparation) is OriginalSandboxMemberPreparation)
         check(preparation.pid == os.getpid())  # Before inherited thread-owned locks.
+        if host_reference is not None:
+            from gpu_platform_agent.runtime_sandbox_host_reference import (
+                OriginalSandboxHostReferenceCapture,
+            )
+
+            check(type(host_reference) is OriginalSandboxHostReferenceCapture)
+            check(host_reference.preparation is preparation)
         check(type(original_shim) is ShimIdentity and type(caller_scope) is CRICallerScope)
         check(type(cri) is CRINativeOptions and callable(current_reader) and callable(clock))
         plan = (
@@ -125,6 +133,8 @@ def create_sandbox(
             check((view.st_dev, view.st_ino) == original_shim.namespaces[0])
 
         caller_current()
+        if host_reference is not None:
+            host_reference.current(preparation)  # Only AFTER original caller authentication.
         if installed:
             current_reader.original_view(original_shim)
             os_reader = current_reader.os_reader(plan)  # Actual OS I/O only AFTER caller auth.
@@ -262,6 +272,10 @@ def create_sandbox(
             with authority.lease(target, "state"):
                 current()
             receipt = bootstrap.retain(handler, key_file=key_file)
+            if host_reference is not None:
+                # SAME original receipt and S1 store, before returning the
+                # first handler to deadline installation or native dispatch.
+                host_reference.retain(handler, receipt)
             with authority.lease(target, "state"):
                 current()
             return handler, receipt
