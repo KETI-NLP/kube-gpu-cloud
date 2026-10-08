@@ -237,6 +237,15 @@ func (c *Credentials) ServerHandshake(raw net.Conn) (net.Conn, credentials.AuthI
 	}
 	return conn, &auth{conn}, nil
 }
+
+// ClientConnection guards an ALREADY connected original Unix socket against
+// the SAME independently inherited process. It never dials, discovers or
+// grants application/native authority. The caller owns raw, including on error.
+// Rechecking an existing held connection neither duplicates nor recaptures it.
+func (c *Credentials) ClientConnection(raw net.Conn) (net.Conn, error) {
+	return c.pin(raw)
+}
+
 func (*Credentials) ClientHandshake(context.Context, string, net.Conn) (net.Conn, credentials.AuthInfo, error) {
 	return nil, nil, Rejected
 }

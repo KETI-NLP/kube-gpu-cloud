@@ -1,0 +1,319 @@
+{
+  "version": "v0.477",
+  "schema": "062",
+  "base_commit": "b98c580805347bffe68788117334d29fe52c7ede",
+  "evidence_level": "actual local Unix/HTTP2/pidfd and Go race; original primary and domain selection are TEST ports; offline amd64/arm64 compile only; no actual kubelet/containerd/GPU/authority/settlement acceptance",
+  "implementation": {
+    "whole_frozen_CRI_methods": 35,
+    "runtime_methods": 30,
+    "image_methods": 5,
+    "GetContainerEvents_server_stream": true,
+    "raw_protobuf_headers_trailers_binary_metadata_original_status_codes_details_preserved": true,
+    "generic_primary_16MiB_does_not_relax_scoped_32KiB_approval": true,
+    "independently_inherited_original_connected_nonblocking_Unix_STREAM_and_peer_pidfd": true,
+    "existing_creatorport_exact_process_UID_GID_SO_PEERPIDFD_and_IO_guard_reused": true,
+    "existing_custody_implementation_and_server_authentication_preserved": true,
+    "own_CLOEXEC_duplicates_only_borrowed_FDs_flags_and_process_preserved": true,
+    "blocking_FD_rejected_before_shared_flag_mutation": true,
+    "one_original_connected_transport_no_path_discovery_reconnect_or_fallback": true,
+    "original_attempt_committed_before_even_empty_request_bytes": true,
+    "zero_retry_buffer_and_DisableRetry": true,
+    "unary_extra_message_unknown_method_or_non_CRI_service_rejected_before_effect": true,
+    "cancellation_loss_native_refusal_does_not_reissue": true,
+    "concurrent_requests_tested": 32,
+    "new_source_provider_key_authority_journal_SQL_accountant": 0,
+    "existing_central_usage_release_ledger_Credit_Python_products_and_tests_unchanged": true,
+    "operator_entrypoint_and_main_and_domain_dispatch_wired": false,
+    "existing_operational_scoped_15_methods_and_startup_contract_unchanged": true,
+    "actual_primary_or_scoped_route_GPU_physical_fence_settlement_authorized": false
+  },
+  "retry_regression_proof": {
+    "without_attempt_commit_and_zero_retry_buffer_test_failed": true,
+    "exactly_two_changes_from_final_product_verified": true,
+    "empty_request_native_DATA_and_HEADERS": 2,
+    "repo_product_and_test_sources_not_modified": true,
+    "real_local_HTTP2": true,
+    "actual_primary_GPU_fence_authority": false
+  },
+  "results": {
+    "related_collected": 175,
+    "related_executed": 175,
+    "related_passed": 175,
+    "new_pytest_cases": 3,
+    "failed": 0,
+    "error": 0,
+    "skip": 0,
+    "one_all_green_run": true,
+    "junit_seconds": 132.842,
+    "terminal": "175 passed, 2 warnings in 132.88s (0:02:12)",
+    "per_file": {
+      "tests.test_runtime_creator_overlay": 9,
+      "tests.test_runtime_kubelet_artifacts": 32,
+      "tests.test_runtime_kubelet_command": 21,
+      "tests.test_runtime_kubelet_frontend": 16,
+      "tests.test_runtime_kubelet_ingress": 50,
+      "tests.test_runtime_kubelet_resources": 44,
+      "tests.test_runtime_primary_relay": 3
+    },
+    "whole_collected": 13588,
+    "whole_files": 505,
+    "whole_executed": 0,
+    "installed_node_pytest_executed": 0,
+    "fixture_parent_empty": true,
+    "DB_tests_executed": 0,
+    "actual_cluster_contact": 0,
+    "actual_GPU_executions": 0,
+    "first_release_complete": false
+  },
+  "go_race": {
+    "top_level_passed": 25,
+    "helper_top_level_passed": 1,
+    "subcases_passed": 61,
+    "new_top_level_passed": 10,
+    "new_subcases_passed": 41,
+    "packages_passed": 2,
+    "race": true,
+    "not_added_to_pytest_counts": true,
+    "log": {
+      "path": "/tmp/g51.related477/test_whole_primary_go_race_and0/primary-go.jsonl",
+      "sha256": "a151645b9a89648cc62f0a41cf9210b0cba9fecf138e55e1694584032530cbef",
+      "bytes": 90825
+    }
+  },
+  "static_checks": {
+    "ruff": "All checks passed!",
+    "format": "1 file already formatted",
+    "gofmt": "",
+    "descriptor": "CRI upstream schema and generated descriptor: current",
+    "source_sha256": {
+      "packages/agent/native/creatorport/custody_linux.go": "71fbd436016f9699ea3dc90629b321b3a2c9def50270ec3e1048c9832966a3eb",
+      "packages/agent/native/internal/kubeletbridge/primary_relay.go": "658af57d38b7c09d8bc5ce7a51b3b6cacd2a87d0122218a213386a5edca7fc72",
+      "packages/agent/native/internal/kubeletbridge/primary_relay_test.go": "2907eeafab59dd430b56e5e52907a247cd7087e352e626c3c609b571609b8f9a",
+      "tests/test_runtime_primary_relay.py": "56f48051f0f20e4cd6c8361f9f7d34913db49faff632ccbc8ed168301a5196ad"
+    }
+  },
+  "vet": {
+    "exit_code": 0,
+    "output": "",
+    "packages": 2
+  },
+  "preservation": {
+    "SQL_and_lock": 63,
+    "original_documents": 11,
+    "frozen_files": 45,
+    "old_native_files": 64,
+    "old_native_files_unchanged": 63,
+    "existing_custody_body_preserved": true,
+    "native_go_manifests_unchanged": true,
+    "all_existing_Python_product_script_test_sources_unchanged": true,
+    "signed_history_preserved": true,
+    "prior_private_references": 28,
+    "retained35DB_contact": 0
+  },
+  "documentation_validation": {
+    "design": {
+      "requirement_rows": 268,
+      "handoff_hashes": 11,
+      "local_links": 4609,
+      "fences": "balanced"
+    },
+    "openapi": "OpenAPI snapshot: current",
+    "diff": ""
+  },
+  "intermediate_results": {
+    "first_direct_Go_test_terminal_exit": 1,
+    "first_test_source_changed_during_run": true,
+    "initial_output_partly_truncated": true,
+    "exact_verified_local_TEST_pid_726813_SIGQUIT_stack_and_terminal_saved": true,
+    "initial_problem": "TEST-owned borrowed duplicates closed after server.Stop caused idle handshake drain delay; TEST cleanup order corrected",
+    "initial_Python_passed": 3,
+    "initial_Python_was_before_nonblocking_FD_review": true,
+    "subsequent_new_Python_passed": 2,
+    "subsequent_new_Python_failed": 1,
+    "subsequent_cause": "long TMPDIR plus Go TEST function names exceeded Unix socket path bound; only Go TEST TMPDIR shortened to /tmp",
+    "corrected_Python_passed": 3,
+    "Context_only_removed_but_zero_retry_buffer_retained_control_passed": true,
+    "final_retry_control_removes_exactly_two_final_product_guards_and_fails_with_two_dispatches": true,
+    "intermediates_not_added_to_final_175": true,
+    "Go_counts_not_added_to_Python_175": true
+  },
+  "actual_activity": {
+    "cluster_host_primary_RKE2_kubelet_containerd_changes": 0,
+    "actual_cluster_contacts": 0,
+    "actual_GPU_executions": 0,
+    "product_and_retained35DB_contact": 0,
+    "DB_tests_executed": 0,
+    "external_network": 0,
+    "source_key_credential_changes": 0,
+    "new_code_installed_on_node": false,
+    "independent_install457_image455_node471_prior_pilot_Unknown_sources437_458_S1_PVC_preserved": true,
+    "source458_old455_binding_not_adopted": true,
+    "NET_ADMIN_NET_RAW_unanswered_and_applied": 0,
+    "fixture_DB_parent": "fresh /tmp/gp477.peKX0hAI/postgres-fixtures, empty; no PostgreSQL started",
+    "secrets_output_or_commit": false
+  },
+  "remaining": {
+    "P1_O3": "same official authenticated frontend/startup original primary FD and explicit domain dispatch; current central handler/member/original IDs/Unknown/Owned/common list-status-image-events isolation and fail/revoke/loss/restart no-primary-bypass tests; current release/full packets and actual kubelet/effective route/both architectures/CNI/NP; bound current original global impact/backup/rollback before node-global mutation; same-install actual GPU/independent raw-head-ACK-current and same LWS nonzero existing central settlement/claim and multinode",
+    "P2": "same independent full offline/API/CLI/worker/user failure and recovery journey",
+    "P3": "same installation operations/recovery/RPO/RTO/release-candidate and whole regression",
+    "first_release_complete": false,
+    "completion_percentage_or_date_asserted": false
+  },
+  "private_references": [
+    {
+      "path": "/tmp/gp477.peKX0hAI/audit.py",
+      "sha256": "30dadc1bca16c0bcb77dba18928d02ae60260b39f367c61f8df062b1369d4c61",
+      "bytes": 7544
+    },
+    {
+      "path": "/tmp/gp477.peKX0hAI/collection-terminal.json",
+      "sha256": "b5efd940e82511c8ff06fda7a6f99eaa04951794b6c84e6167bcbbeb33774c29",
+      "bytes": 68
+    },
+    {
+      "path": "/tmp/gp477.peKX0hAI/collection.log",
+      "sha256": "91e3eb1e9ba2966662a0c5c3aa4a98af9c86bf335157c3ad5b3efb5e16cf202f",
+      "bytes": 3550808
+    },
+    {
+      "path": "/tmp/gp477.peKX0hAI/corrected-terminal.json",
+      "sha256": "502c0669e0206946622066abeedfabde087396d54595997862380a2c54a952cb",
+      "bytes": 67
+    },
+    {
+      "path": "/tmp/gp477.peKX0hAI/corrected-tests.xml",
+      "sha256": "a8736c7aeaf4808bead6bc1103633317e1cc6d2ac3f36d85df95e4c530edf266",
+      "bytes": 695
+    },
+    {
+      "path": "/tmp/gp477.peKX0hAI/corrected.log",
+      "sha256": "72daf8b827f180621d6faaef017718f1875b66f9a895ee639dbb896b8249f177",
+      "bytes": 977
+    },
+    {
+      "path": "/tmp/gp477.peKX0hAI/documentation-validation.json",
+      "sha256": "8b8ee95a776f3abb9d33096dceb21ce2c9ecaaf00f6524bf45e41841483210e0",
+      "bytes": 183
+    },
+    {
+      "path": "/tmp/gp477.peKX0hAI/go-results.json",
+      "sha256": "245e26e55541391c3682629a72c2c487e24b0e5f20119066058a97eca0145531",
+      "bytes": 424
+    },
+    {
+      "path": "/tmp/gp477.peKX0hAI/initial-observation.json",
+      "sha256": "5efc225da7f2508f31f52b0112ca6895ba22691ecb0b218977e14825e78c2ca4",
+      "bytes": 74173
+    },
+    {
+      "path": "/tmp/gp477.peKX0hAI/initial-python-tests.xml",
+      "sha256": "8aec0823864ab2a9b00d5501805b18d38b361201b4bed90f1ecb5a656a690231",
+      "bytes": 698
+    },
+    {
+      "path": "/tmp/gp477.peKX0hAI/new-terminal.json",
+      "sha256": "ae089adaa3596d3abecb29db67de926149de4a973c0fc209b678fa62f5fccfb7",
+      "bytes": 77
+    },
+    {
+      "path": "/tmp/gp477.peKX0hAI/new-tests.xml",
+      "sha256": "949b77af3325dc9fa4cec3b9fa87a00ed43ed6ccb9ef2a8cd40ca9f1d2db98ea",
+      "bytes": 133707
+    },
+    {
+      "path": "/tmp/gp477.peKX0hAI/new.log",
+      "sha256": "628e19d99d504b6d658e29c78d17dbc0249381555bf326e3c27697a92e7dd07b",
+      "bytes": 58367
+    },
+    {
+      "path": "/tmp/gp477.peKX0hAI/no-commit-overlay.json",
+      "sha256": "d14da70297eff03dbcf1b21436e03c67070a1ecf101a47119986dc5f759c2483",
+      "bytes": 162
+    },
+    {
+      "path": "/tmp/gp477.peKX0hAI/protection.json",
+      "sha256": "519dd44501ec6a8703a1d139cd84d1139e707a743ada4cb280fb789bf3a23051",
+      "bytes": 389
+    },
+    {
+      "path": "/tmp/gp477.peKX0hAI/publication.py",
+      "sha256": "d80a1c1277dde530aecfe622eb294369e743742c3c245525dd3335babfadb26f",
+      "bytes": 4881
+    },
+    {
+      "path": "/tmp/gp477.peKX0hAI/related-terminal.json",
+      "sha256": "ba423511451b9ac937d4a3be81e677c6f0ff43bbb0844de79bc0f78c750e142d",
+      "bytes": 81
+    },
+    {
+      "path": "/tmp/gp477.peKX0hAI/related-tests.xml",
+      "sha256": "9af18c5f3049da2175c49091b0c5fc376041f618efbfef3a2d0f6a20dac47625",
+      "bytes": 27370
+    },
+    {
+      "path": "/tmp/gp477.peKX0hAI/related.log",
+      "sha256": "eab78e6f415b1e5bd3d8e6c12fc16ab4a4410fd7d82e655ab41be6dfd4cc0b9c",
+      "bytes": 1151
+    },
+    {
+      "path": "/tmp/gp477.peKX0hAI/results.json",
+      "sha256": "a151c0f21ab62e01a6cd575254435f9ab246d3341b45a192893b4e3301f2a1d0",
+      "bytes": 877
+    },
+    {
+      "path": "/tmp/gp477.peKX0hAI/retry-proof-final.jsonl",
+      "sha256": "660e578e97c1262cfc25be8518d1d968f73fe2cc7afb412f83e432a86ffe23f6",
+      "bytes": 2011
+    },
+    {
+      "path": "/tmp/gp477.peKX0hAI/retry-proof-stable.json",
+      "sha256": "371adc4655f5ad0f32f7ec361a03c06cae19aff26fb016c34d11de4259e5c5aa",
+      "bytes": 305
+    },
+    {
+      "path": "/tmp/gp477.peKX0hAI/retry-proof-stable.jsonl",
+      "sha256": "b5af202deb7a051430bd77fcd6b7bf58505d7e656f7a83e689ff2d304e020e6c",
+      "bytes": 2013
+    },
+    {
+      "path": "/tmp/gp477.peKX0hAI/retry-proof.json",
+      "sha256": "241b8f4f94ffe9fbe99fd303a216930ea466365436e3666f80a166d2e4c07586",
+      "bytes": 246
+    },
+    {
+      "path": "/tmp/gp477.peKX0hAI/retry-proof.jsonl",
+      "sha256": "41d397d76ec1b014b315cd48a46b78e0a7c59e0e59db4887066c220850835c17",
+      "bytes": 1633
+    },
+    {
+      "path": "/tmp/gp477.peKX0hAI/retry-proof.py",
+      "sha256": "7d996e2b1384cce83ebc22035253ab9bd7b5cfbfe173e487b9e3c30a5667cdd8",
+      "bytes": 1871
+    },
+    {
+      "path": "/tmp/gp477.peKX0hAI/run.py",
+      "sha256": "b8205eb73c882785e59b72a9eb79ad63ebde005a5020f12a973c8a99af1748c8",
+      "bytes": 1661
+    },
+    {
+      "path": "/tmp/gp477.peKX0hAI/static-checks.json",
+      "sha256": "69738971ca464da0714c723b531909caf511a556e045707ab45a3a5cebac878e",
+      "bytes": 704
+    },
+    {
+      "path": "/tmp/gp477.peKX0hAI/uncommitted-primary.go",
+      "sha256": "c5af273af75a1262722d07e12d024fc73c581d3e8d42a6276cb56cc134465f9f",
+      "bytes": 8559
+    },
+    {
+      "path": "/tmp/gp477.peKX0hAI/vet.json",
+      "sha256": "afd70dc633713e81e2f1187a6f72791ad454a16a1d394cae70a055a987147167",
+      "bytes": 54
+    },
+    {
+      "path": "/tmp/g51.related477/test_whole_primary_go_race_and0/primary-go.jsonl",
+      "sha256": "a151645b9a89648cc62f0a41cf9210b0cba9fecf138e55e1694584032530cbef",
+      "bytes": 90825
+    }
+  ]
+}

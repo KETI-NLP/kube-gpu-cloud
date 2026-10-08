@@ -1,6 +1,23 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
-## v0.476 현재 — 실제 버전 이미지 ID 보정, 전체 연결/actual GPU 정산 잔여
+## v0.477 현재 — whole primary 전송 완료, domain/startup·actual GPU 정산 잔여
+
+[설계](../../design/runtime-primary-relay-v0477.md)/[검증](../../evidence/runtime-primary-relay-v0477-2026-10-09.json).
+로컬 완료: 원래 FD/pidfd·기존 custody→CRI35/events/raw/status·빈 요청 retry 차단이다.
+관련175/신규 Python3·포함 Go race25(helper1)/61·신규 Go10/41 미가산·전체13,588 수집만·actual route/GPU/정산 수용 아님이다.
+
+1. **P1-O3 다음 개발·시험:** 공식 인증 frontend/startup의 primary FD custody/domain 선택→기존 scoped15/whole35다.
+   현재 중앙 member/handler·원래 ID·Unknown/Owned·공통 조회/image/events를 분리·거절/철회/유실/owner loss의 primary 우회0을 시험한다.
+   이번 main/startup/domain 미연결·새 authority/journal/회계0·기존15 유지·부분 primary 대체0이다.
+   이후 current release/full request·실제 kubelet/effective route·두 architecture/CNI/NP·node-global 현재 영향/backup/rollback이다.
+2. same-install actual GPU/독립 source/raw/head-ACK/current·철회/반환→같은 LWS 비영 기존 중앙 정산/claim·멀티노드다.
+   source458 old455 자동 인수0·fixture/ACK/NotFound/Pod/timeout/metadata를 실행/fence/물리 권위로 쓰지 않는다.
+3. same P2 full offline/API·CLI·worker 사용자/실패/복구→P3 운영/RPO/RTO/RC·전체 회귀다.
+
+기존 pilot/DB/Unknown/source/PVC 보존·클러스터/host/DB/외부 network 접촉0·SQL/lock/원본/동결/history 보존이다.
+NET 추가 미답변/적용0·동일 승인 재질문/목표 축소/선택 기능 없음·첫 배포판 미완료다.
+
+## v0.476 이력 — 실제 버전 이미지 ID 보정, 전체 연결/actual GPU 정산 잔여
 
 [설계](../../design/runtime-member-image-v0476.md)/[검증](../../evidence/runtime-member-image-v0476-2026-10-09.json).
 완료: v1.35.5 source6 수집·CRI schema 동결 bytes 동일·중앙 참조/architecture와 검증된 archive config ID→기존 준비/원래 RPC다.

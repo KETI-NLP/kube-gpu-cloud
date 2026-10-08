@@ -1,6 +1,13 @@
 # GPT-5.6-Sol High 개발 인계서
 
-## v0.476 현재 — 실제 kubelet 이미지 ID와 원래 검증 archive 연결
+## v0.477 현재 — 기존 primary 전체 전송, startup/domain 연결 잔여
+
+[최신 상태](../../design/status.md)/[남은 티켓](04-remaining-work.md)/
+[설계](../../design/runtime-primary-relay-v0477.md)/[검증](../../evidence/runtime-primary-relay-v0477-2026-10-09.json).
+관련175·포함 Go race25(helper1)/61 미가산·전체13,588 수집만이다.
+기존 pilot/독립 설치457·image455/node471 보존·미배포·startup/domain/actual GPU·정산 수용 잔여다.
+
+## v0.476 이력 — 실제 kubelet 이미지 ID와 원래 검증 archive 연결
 
 최신 작업은 [status](../../design/status.md)와 [남은 티켓](04-remaining-work.md)을 우선한다.
 [설계](../../design/runtime-member-image-v0476.md)/[검증](../../evidence/runtime-member-image-v0476-2026-10-09.json).

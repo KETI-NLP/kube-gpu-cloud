@@ -1,6 +1,17 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
-## v0.476 현재 — 이미지 참조/해석 ID 구분·불필요한 schema 교체 배제
+## v0.477 현재 — 기존 primary 유지에 필요한 whole 전송·재전송 의미 보정
+
+[설계](runtime-primary-relay-v0477.md)/[검증](../evidence/runtime-primary-relay-v0477-2026-10-09.json).
+부분15개를 primary로 바꾸지 않고 원래 FD/custody·whole CRI35/events/raw를 전달하는 코드를 구현했다.
+일반16MiB/scoped32KiB 분리·DisableRetry만으로 자동 replay가 꺼졌다고 추정하지 않는다.
+local HTTP2 빈 요청 대조군2회/제품1회·관련175/Go race25(helper1)/61·전체13,588 수집만이다.
+새 source/권위/journal/회계 없이 original peer/borrowed FD flags/중앙 회계 보존이다.
+main/공식 startup/domain 미연결·actual whole-route/복구/GPU 수용 아님이다.
+다음 domain/Unknown/Owned·기존15+whole35 연결 실패·재시작→actual release/route/GPU/정산·멀티노드→P2/P3/RC다.
+기존 pilot/목표 유지·node-global 영향/rollback 미준비·부분 primary 전환/선택 기능/날짜 확정 없음이다.
+
+## v0.476 이력 — 이미지 참조/해석 ID 구분·불필요한 schema 교체 배제
 
 [설계](runtime-member-image-v0476.md)/[검증](../evidence/runtime-member-image-v0476-2026-10-09.json).
 실제 v1.35.5 소스는 HTTPS로 수집 가능·동결 CRI schema와 byte/SHA 동일했다. cache miss/버전 차이를 불필요한 교체 조건으로 쓰지 않는다.

@@ -1,4 +1,24 @@
-# v0.476 현재 — kubelet 이미지 참조/ID 호환 보정·기존 검증 archive 연결
+# v0.477 현재 — whole primary 전송 구현·운영 domain 연결 잔여
+
+[설계](runtime-primary-relay-v0477.md)/[검증](../evidence/runtime-primary-relay-v0477-2026-10-09.json).
+기존 pilot/독립 설치457/schema062·image455/node471 보존·이번 코드 미배포다.
+기존 exact process/UID/GID/SO_PEERPIDFD custody guard→original connected FD·whole CRI35/events/raw/header/trailer/status다.
+일반16MiB/scoped32KiB 분리·borrowed flags/FD 보존·path 재연결/automatic retry/새 authority·journal·회계0이다.
+실제 local HTTP2 빈 요청 대조군2회/제품1회·DisableRetry만 믿지 않는다.
+관련7파일 **175 수집/실행/통과**(신규 Python3·단일 최종 source·132.88초·fail/error/skip0)다.
+포함 Go race 최상위25(helper1)/하위61·신규10/41·Python 수에 미가산이다.
+전체505파일 **13,588 수집만/전수 실행0**·offline 양 arch compile만·installed node pytest/DB 시험0·fresh /tmp PG parent empty다.
+초기 TEST 정리 지연/정확한 SIGQUIT 스택·초기3pass·긴 Go TMPDIR1fail/2pass→보정3pass 최종 미가산이다.
+Ruff/format/gofmt/vet/descriptor·SQL/lock63·원본11/frozen45·기존 native63/custody본문/manifests/Python/중앙 회계/history/직전 private28 보존이다.
+클러스터/host/제품·보존35DB/GPU/source/자격/외부 network 접촉·변경0·actual GPU/정산 수용 아님이다.
+**다음 P1-O3:** 공식 인증 frontend/startup의 primary FD/domain 선택→기존 scoped15/whole35 연결 실패·재시작이다.
+이번 main/startup/domain 미연결·기존15 유지·scoped 거절의 primary fallback0·실제 whole-route 수용 아님이다.
+현재 member/원래 ID·Unknown/Owned·공통 조회/image/events·current release/full request·실제 route/두 arch/CNI/NP가 필요하다.
+node-global 실제 현재 영향/backup/rollback 미준비·v475 Pod30/42는 과거 조회·NET 추가 미답변/적용0이다.
+same-install actual GPU/독립 source/raw/head-ACK/current→같은 LWS 비영 기존 중앙 정산·멀티노드→P2/P3/RC·전체 회귀 잔여다.
+첫 배포판 미완료·선택 기능/목표 축소·완료율/날짜 확정 없음이다.
+
+# v0.476 이력 — kubelet 이미지 참조/ID 호환 보정·기존 검증 archive 연결
 
 [설계](runtime-member-image-v0476.md)/[검증](../evidence/runtime-member-image-v0476-2026-10-09.json).
 기존 pilot 보존·독립 설치457/schema062·image455/node471 유지·이번 코드 미재배포다.
