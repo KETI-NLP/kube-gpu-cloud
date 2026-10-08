@@ -1,6 +1,14 @@
 # 03 — 코드·시험 수정 위치 지도
 
-## v0.461 현재 — route named RuntimeClass renderer/원래 cleanup
+## v0.462 현재 — 원래 owner의 단계별 CRI 실행 연결
+
+[설계](../../design/runtime-kubelet-stages-v0462.md)/[검증](../../evidence/runtime-kubelet-stages-v0462-2026-10-08.json).
+기존 `runtime_gpu_host_execution.py`: prepare/run_sandbox/create_container/start_container·원래 일괄 start 공통 내부 단계·socket/CID 보존이다.
+`tests/test_runtime_gpu_host_execution_stages.py` 신규50·기존 coordinator fixture Create 반환을 실제 CID 계약에 맞췄다.
+관련10파일359 pass·제품 구현1/기존 시험1/신규 시험1이다. 원래 Go62/SQL/uv.lock/중앙 회계·권한은 변경하지 않았다.
+단계별 연결은 실제 CRI server나 kubelet 배포가 아니다. 다음 인증 진입점/상태·종료·Owned 복구/CNI/native·실제 사용자 여정이다.
+
+## v0.461 이력 — route named RuntimeClass renderer/원래 cleanup
 
 [설계](../../design/runtime-route-class-read-v0461.md)/[검증](../../evidence/runtime-route-class-read-v0461-2026-10-08.json).
 `scripts/render_release_pilot_route_rbac.py`: 선택 class NAME=UID/v2·named get·별도10객체 이름·v1 golden bytes다.

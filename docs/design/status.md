@@ -1,4 +1,20 @@
-# v0.461 현재 — LWS named RuntimeClass 읽기 도구·원래 RBAC 정리
+# v0.462 현재 — 원래 owner의 단계별 CRI 실행 연결
+
+[설계](runtime-kubelet-stages-v0462.md)/[검증](../evidence/runtime-kubelet-stages-v0462-2026-10-08.json).
+기존 pilot 보존·독립 설치457 기준·schema062·actual image/node455 유지다.
+기존 실행 조정기를 prepare→Run→Create→Start로 분리하고 일괄 start도 SAME-owner 단계들을 사용한다.
+원래 creator pidfd ingress·lease/socket/native/source/current·중앙 회계는 유지한다. 새 CRI server/allocator/journal/권한/SQL 없음이다.
+foreign/순서/중복은 실행 전 거절·각 단계 응답 유실/부분 실패는 failed latch·자동 재전송0·close/worker/Owned 경계 유지다.
+신규50·관련10파일 **359 수집/실행/통과**·fail/error/skip0·local TEST 조정기와 실제 Unix/gRPC/Go/pidfd 회귀다. actual kubelet/GPU/LWS 정산 수용은 아니다.
+전체485파일 **13,019 수집만/실행0**·installed0·Ruff/format3/mypy1 통과다. 예비 fixture44/setup116 오류·중간 통과 수는 final에 합산하지 않는다.
+SQL/lock63/원본11/frozen45/native62/history/461 private14 보존·보존35DB0·이번 DB/cluster/host/GPU/자격 접촉·변경0이다.
+구조적 누락: private daemon은 원래 creator만 허용한다. RuntimeClass 생성/UID0 허용으로 kubelet 경로를 대신하지 않는다.
+**다음 P1-O3:** 실제 kubelet 인증·사전 승인 Pod/member→same creator 단계 연결·CRI 상태/종료/Owned 복구·유실/확정 응답 처리를 구현한다.
+현재 primary endpoint/두 node artifact·cluster CNI/NetworkPolicy를 좁게 대조하고 기존 Pod에도 영향 있는 전역 전환은 별도 한정한다.
+새 scope actual policy/image/placement/route/group-network→FIRST/source/native/GPU/비영 중앙 LWS 정산·멀티노드→same P2/P3/RC·최종 전체 회귀다.
+NET_ADMIN/NET_RAW 추가 답변 미수신·적용0·기존 승인 재질문 없음이다. 첫 배포판 미완료·완성 날짜 확정 근거 없음이다.
+
+# v0.461 이력 — LWS named RuntimeClass 읽기 도구·원래 RBAC 정리
 
 [설계](runtime-route-class-read-v0461.md)/[검증](../evidence/runtime-route-class-read-v0461-2026-10-08.json).
 기준16cbebc/schema062·새 설치457·actual image/node455 유지다. 이번 도구2파일/기존 fixture1/새 시험1 변경·product runtime460 미재배포다.

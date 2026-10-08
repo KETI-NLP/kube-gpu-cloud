@@ -1,0 +1,171 @@
+{
+  "version": "v0.462",
+  "baseline_commit": "5b5a43da7a73af5a8882b8199d33549ff1ea87bb",
+  "schema": 62,
+  "increment": "원래 실행 조정기의 same-owner prepare/Run/Create/Start 연결; 기존 일괄 start 재사용",
+  "actual_installation": "v0.457",
+  "actual_image_and_node": "v0.455",
+  "latest_runtime_code": "local v0.462; not redeployed",
+  "implementation": {
+    "product_files": 1,
+    "existing_fixture_files": 1,
+    "new_test_files": 1,
+    "stages": [
+      "new",
+      "prepared",
+      "sandbox",
+      "created",
+      "started"
+    ],
+    "original_owner_creator_pidfd_gate_leases_socket_source_current_retained": true,
+    "exact_predeclared_requests_only": true,
+    "unknown_response_no_RPC_replay": true,
+    "central_accounting_reused": true,
+    "new_server_allocator_journal_source_key_SQL_native_overlay": false
+  },
+  "tests": {
+    "collected": 359,
+    "executed": 359,
+    "passed": 359,
+    "new_cases": 50,
+    "files": 10,
+    "fail": 0,
+    "error": 0,
+    "skip": 0,
+    "warnings": 2,
+    "junit_seconds": 498.795,
+    "whole_collected": 13019,
+    "whole_files": 485,
+    "whole_executed": 0,
+    "installed_executed": 0,
+    "PostgreSQL_needed": false,
+    "retained35DB_contact": 0,
+    "stages": "TEST ports; real original Unix/gRPC/Go/pidfd regressions separate from actual GPU",
+    "earlier_results_not_added": true,
+    "checks": {
+      "ruff": "All checks passed!",
+      "format": "3 files already formatted",
+      "mypy": "Success: no issues found in 1 source file"
+    },
+    "source_sha256": {
+      "packages/agent/src/gpu_platform_agent/runtime_gpu_host_execution.py": "258d255b7f24e26e042d4bc284ac5e74f367b9f9c8eeedaaf0b7020e98329de0",
+      "tests/test_runtime_gpu_host_execution.py": "95a9d932624f12a164ec409d899b2ab9b6da51acbe2dba4db6ad5b344731a9c9",
+      "tests/test_runtime_gpu_host_execution_stages.py": "24bad5f1ce7496ed74ac34e2dc773624e9435279f2315dcce6c1e8cd54b26d67"
+    }
+  },
+  "protection": {
+    "SQL_and_lock": 63,
+    "original_documents": 11,
+    "frozen_files": 45,
+    "native_files": 62,
+    "previous_private_references": 14,
+    "historical_raw_preserved": true,
+    "retained35DB_contact": 0
+  },
+  "earlier_failures": {
+    "initial": "110 passed/44 fixture errors; target fixture import corrected",
+    "first_extended": "234 passed/116 setup errors; offline default Go module cache lacked locked dependencies",
+    "corrected_offline_cache": "/tmp/gp313.SOURCE/go-mod; new private build cache",
+    "intermediate_151_160_not_added": true,
+    "preterminal_audit_XML_missing_not_test_failure": true,
+    "preservation_audit_repeat_O_EXCL_refused_no_overwrite": true
+  },
+  "boundaries": {
+    "cluster_host_DB_GPU_credentials_contacts_and_changes": 0,
+    "retained35DB_contact": 0,
+    "actual_kubelet_CRI_server_network_GPU_LWS_settlement_verified": false,
+    "whole_and_installed_execution": 0,
+    "original_pilot_Unknown_source437_S1_PVC_unchanged": true,
+    "NET_ADMIN_NET_RAW_additional_answer_received": false,
+    "global_node_change_not_inferred_from_private_prefix_approval": true,
+    "first_release_complete": false
+  },
+  "remaining_required": [
+    "P1-O3 kubelet identity/preapproved member -> same original creator; CRI status/Owned lifecycle/recovery/confirmed vs unknown responses",
+    "Current primary endpoint/two-architecture runtime artifacts/cluster CNI and NetworkPolicy; exact effect/rollback before global node change",
+    "Actual user images/policy/placement/route/group network -> original source/native GPU return/nonzero SAME LWS central settlement/claim/multinode training and inference",
+    "SAME installation P2 official offline user failure/restart journey -> P3 recovery/RPO/RTO/operations/RC/final full regression"
+  ],
+  "private_references": [
+    {
+      "path": "/tmp/gp462.xoBSXPyd/audit.py",
+      "sha256": "bb85bdc770e8298d97030ba5c9ebfdd7dc7a5867d7f0b55afa488452d74807a8",
+      "bytes": 5743
+    },
+    {
+      "path": "/tmp/gp462.xoBSXPyd/protection.json",
+      "sha256": "a90a12218924021cfe5410e93c2b56e95471f60801a8d4fec9fce9cd10501cb0",
+      "bytes": 199
+    },
+    {
+      "path": "/tmp/gp462.xoBSXPyd/results.json",
+      "sha256": "d141a2c2f5e2a70d0818eb2b1bde40f1e2bd45caab1e90c9f3e1fc5e9555b4da",
+      "bytes": 1030
+    },
+    {
+      "path": "/tmp/gp462.xoBSXPyd/initial-tests.log",
+      "sha256": "3f6be785cbd1f648bab9bad33885e566aa635100bd139aa7e89fde30ae0f1f2a",
+      "bytes": 66476
+    },
+    {
+      "path": "/tmp/gp462.xoBSXPyd/initial-tests.xml",
+      "sha256": "4636774b09be13a2bcfe2f71d27b4d9380b5d51f8e17cfb6541a7eb10739b56f",
+      "bytes": 144483
+    },
+    {
+      "path": "/tmp/gp462.xoBSXPyd/stages-tests.log",
+      "sha256": "bd99e431fcdb2cd6158a60a60c0c961076ecfc5b790903da7b8feeda784bac18",
+      "bytes": 1139
+    },
+    {
+      "path": "/tmp/gp462.xoBSXPyd/stages-tests.xml",
+      "sha256": "489b91add5f0dd6cecb7070448d6c559d4aef0a9559a6b70c3a1e82470bd69e4",
+      "bytes": 25045
+    },
+    {
+      "path": "/tmp/gp462.xoBSXPyd/complete-tests.log",
+      "sha256": "72a6dea0eb275ea07b77aa40cc9a15c672e3f969385bb4efa09567c580a8e1f6",
+      "bytes": 721741
+    },
+    {
+      "path": "/tmp/gp462.xoBSXPyd/complete-tests.xml",
+      "sha256": "43d48643791bd0ae26dc7252420f9f25195fa9864be5a15edbf409caa11173f9",
+      "bytes": 826340
+    },
+    {
+      "path": "/tmp/gp462.xoBSXPyd/final-stages.log",
+      "sha256": "c1d216b182ec8b461d358f89846c5ef2c54b501254d31ea070a58a741ffe6ece",
+      "bytes": 1139
+    },
+    {
+      "path": "/tmp/gp462.xoBSXPyd/final-stages.xml",
+      "sha256": "4a2d670c9c69503b561ff2caedb3fa01dcc7eee38dcd80f7a92bc6d58dbb75f8",
+      "bytes": 26406
+    },
+    {
+      "path": "/tmp/gp462.xoBSXPyd/whole-collection.log",
+      "sha256": "3681c6630f328c0ffcee379debee3b9db4a402ce4e3a80d77e855f9c1f3aea61",
+      "bytes": 3416211
+    },
+    {
+      "path": "/tmp/gp462.xoBSXPyd/final-collection.log",
+      "sha256": "deb0d38470a19620d276cae28da7bb522c6d7ea5ee359774b078074d888ef17b",
+      "bytes": 3417212
+    },
+    {
+      "path": "/tmp/gp462.xoBSXPyd/final-complete-tests.log",
+      "sha256": "b44c3667f492965e1c9023660360d82a837def8345485657ff760f642989c401",
+      "bytes": 1311
+    },
+    {
+      "path": "/tmp/gp462.xoBSXPyd/final-complete-tests.xml",
+      "sha256": "39e60e669f3725f6d14090fd3beb4db18cd6e1a5d1dd743bf9f0e8d998d92df6",
+      "bytes": 87285
+    },
+    {
+      "path": "/tmp/gp462.xoBSXPyd/documentation-validation.json",
+      "sha256": "b48c3fc0ef093ea80cc0bcc60feb45a65b0ca2379dfe6a1f5d726d84b8faba16",
+      "bytes": 183
+    }
+  ]
+}

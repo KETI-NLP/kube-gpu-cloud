@@ -1,6 +1,14 @@
 # GPT-5.6-Sol High 개발 인계서
 
-## v0.461 현재 — LWS named RuntimeClass 읽기 RBAC·관련99
+## v0.462 현재 — 원래 owner의 단계별 CRI 실행 연결
+
+[설계](../../design/runtime-kubelet-stages-v0462.md)/[검증](../../evidence/runtime-kubelet-stages-v0462-2026-10-08.json).
+기존 pilot 보존·독립 설치457 기준을 유지한다. 기존 조정기에 prepare/Run/Create/Start same-owner 연결 지점을 구현했다.
+신규50/관련359 pass·전체13,019 수집만·actual kubelet/GPU/LWS 정산0·image/node455 미재배포다.
+별도 CRI server/새 회계/SQL/source/key 없음·원래 creator ingress/lease/current/Unknown/감사 유지다.
+다음 실제 kubelet 인증/사전 binding·상태/종료/Owned 복구와 실제 CNI/native 연결→같은 LWS GPU·비영 정산/멀티노드→same P2/P3/RC다. 첫 배포판 미완료다.
+
+## v0.461 이력 — LWS named RuntimeClass 읽기 RBAC·관련99
 
 [설계](../../design/runtime-route-class-read-v0461.md)/[검증](../../evidence/runtime-route-class-read-v0461-2026-10-08.json).
 기존 route renderer v2 `--runtime-class NAME=UID`·get 한정·별도 이름/v1 bytes 보존·원래 UID cleanup/restart를 구현했다.

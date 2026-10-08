@@ -1,6 +1,17 @@
 # 05 — 개발·시험·빌드·증거 기록 실행 안내
 
-## v0.461 현재 — named RuntimeClass route·관련99/전체 수집12,969
+## v0.462 현재 — 원래 owner의 단계별 CRI 실행 연결
+
+[설계](../../design/runtime-kubelet-stages-v0462.md)/[검증](../../evidence/runtime-kubelet-stages-v0462-2026-10-08.json).
+private `/tmp/gp462.xoBSXPyd`: `final-complete-tests.xml/log` 관련10파일359/new50·`final-collection.log` 485파일13,019 수집만이다.
+신규 coordinator는 TEST ports이며 기존 RPC/lease는 실제 local Unix/gRPC/Go/pidfd 회귀다. actual kubelet/GPU/LWS 정산 수용과 구분한다.
+원래 첫44 fixture error/첫 확장234pass·116setup error/중간151·160을 final에 합산하지 않는다.
+offline Go는 `GPU_PLATFORM_NATIVE_GO_MODCACHE=/tmp/gp313.SOURCE/go-mod`와 새 private build cache를 명시한다.
+잠금 source/Go manifests 수정·네트워크 module fetch 없음·이번 PG 필요 없음·보존35DB 접촉0이다.
+Ruff/format3/mypy1·SQL/lock63/원본11/frozen45/native62/history/461 private14 보존이다. 전체/installed 실행0이다.
+다음 실제 kubelet 인증/CRI lifecycle·CNI/native/source·사용자 GPU/비영 중앙 정산/멀티노드→same P2/P3/RC를 시험한다.
+
+## v0.461 이력 — named RuntimeClass route·관련99/전체 수집12,969
 
 [설계](../../design/runtime-route-class-read-v0461.md)/[검증](../../evidence/runtime-route-class-read-v0461-2026-10-08.json).
 private `/tmp/gp461.FKLBwPHO`: `complete-tests.xml/log` final99/new31·`whole-collection.log`는484파일12,969 수집만이다.

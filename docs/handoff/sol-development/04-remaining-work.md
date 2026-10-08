@@ -1,6 +1,23 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
-## v0.461 현재 — named RuntimeClass route RBAC·실제 class Absent
+## v0.462 현재 — 원래 owner의 단계별 CRI 실행 연결
+
+[설계](../../design/runtime-kubelet-stages-v0462.md)/[검증](../../evidence/runtime-kubelet-stages-v0462-2026-10-08.json).
+완료: 기존 원래 조정기의 same-owner prepare→Run→Create→Start 연결·일괄 경로 재사용·신규50/관련359 pass다.
+실제 kubelet CRI 진입점/전체 lifecycle/CNI·LWS GPU 수용은 미완료·전체13,019는 수집만이다.
+
+1. **P1-O3 바로 다음 구현·시험:** 현재 kubelet 신원/사전 승인 Pod/member와 same-original creator 단계들을 연결한다.
+   CRI 상태/조회·종료/Owned 복구·확정 응답 재조회와 유실 응답 Unknown을 처리한다. 첫 요청 enrollment/원래 pidfd gate 완화 없음이다.
+2. **실제 설치 연결:** 좁은 RO 범위에서 primary endpoint/현재 설정/두 architecture artifact·클러스터 CNI/NP를 대조한다.
+   전역 kubelet/runtime 전환은 기존 Pod에도 영향을 줄 수 있어 private prefix/독립 namespace 승인과 구분한다.
+   NET_ADMIN/NET_RAW 추가 답변 미수신·적용0·기존 승인 재질문 없음이다.
+3. **같은 신규 설치 actual P1→P2→P3:** current policy/실제 image/argv/placement/route/group-network·TTL 재검사→
+   FIRST/pre-pin/source/native/GPU raw/head-ACK/current·철회/반환→같은 LWS 비영 중앙 정산/claim·멀티노드→
+   전체 사용자/실패·재시작/offline→복구/RPO/RTO/운영/RC·최종 전체 회귀다.
+
+기존 Unknown/source437/S1/PVC 보존·SQL/timeout 우회·완료한 설치/metadata 반복·선택 기능 추가 없음이다. 첫 배포판 미완료다.
+
+## v0.461 이력 — named RuntimeClass route RBAC·실제 class Absent
 
 [설계](../../design/runtime-route-class-read-v0461.md)/[검증](../../evidence/runtime-route-class-read-v0461-2026-10-08.json).
 완료: 기존 renderer v2 class NAME=UID/get 한정·v1 바이트/별도 custody 이름·original cleanup/history/restart·신규31/관련99 pass다.

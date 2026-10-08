@@ -321,6 +321,8 @@ def coordinator(declaration, monkeypatch):
 
         def run(self):
             events.append(self.name + ".run")
+            if self.name == "create":
+                return "2" * 64
             return (
                 SimpleNamespace(container_id="1" * 64) if self.name == "sandbox-rpc" else object()
             )

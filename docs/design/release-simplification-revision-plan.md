@@ -1,6 +1,14 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
-## v0.461 현재 — 기존 route/cleanup 재사용·metadata와 actual handler 구분
+## v0.462 현재 — 원래 owner의 단계별 CRI 실행 연결
+
+[설계](runtime-kubelet-stages-v0462.md)/[검증](../evidence/runtime-kubelet-stages-v0462-2026-10-08.json).
+원래 실행 조정기의 단계들을 재사용해 kubelet 연결 지점을 구현했다. 새 incoming allocator/회계/원문 엔진/Go overlay를 만들지 않았다.
+원래 creator pidfd ingress는 보존한다. RuntimeClass 생성/권한 확대를 실제 kubelet/CNI/GPU 연결로 대체하지 않는다.
+신규50/관련359 pass·actual 전역 설정/클러스터 변경0이다. 다음 인증 진입점/CRI 상태·종료·Owned 복구와 실제 설치/CNI 연결이 필수다.
+기존 pilot 보존·독립 신규 설치 수용→같은 사용자 GPU 비영 중앙 정산/멀티노드→same P2/P3/RC를 유지한다. 첫 배포판 미완료다.
+
+## v0.461 이력 — 기존 route/cleanup 재사용·metadata와 actual handler 구분
 
 [설계](runtime-route-class-read-v0461.md)/[검증](../evidence/runtime-route-class-read-v0461-2026-10-08.json).
 기존 route RBAC renderer/원래 UID cleanup에 특정 RuntimeClass/get 입력만 연결했다. 새 RBAC 엔진/observer/회계 없음·v1 bytes/legacy custody 보존이다.

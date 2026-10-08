@@ -1,6 +1,15 @@
 # 06 — 환경·보존·실제 시험·장애 복구 인계
 
-## v0.459 현재 — 새 scope/권한 보존·worker 원래 설정 복구
+## v0.462 현재 — 단계별 실행은 같은 원래 custody에 한정
+
+[설계](../../design/runtime-kubelet-stages-v0462.md)/[검증](../../evidence/runtime-kubelet-stages-v0462-2026-10-08.json).
+새 조정기 prepare/Run/Create/Start는 같은 owner/lease/source/socket을 보존한다. 응답 유실에 새 객체/프로세스로 RPC를 재발행하지 않는다.
+부분 단계 worker restart는 확장하지 않았고 whole-owner 복구는 기존 signed custody/Owned 경로다. close는 metadata만 정리하며 native/GPU/Unknown을 해제하지 않는다.
+이번 cluster/host/DB/source/key/자격 변경·접촉0·actual image/node455 유지다. 기존 pilot/PVC/source437/S1과 새 설치457/source458/scope459는 그대로다.
+private `/tmp/gp462.xoBSXPyd`의 실패/최종 terminal·JUnit/수집·audit를 보존한다. DB 시험 필요 없음·보존35DB0·SQL/lock63/원본11/frozen45/native62/history 보존이다.
+다음 실제 kubelet/CRI lifecycle·클러스터 CNI/NP/원래 native 연결이다. 노드 endpoint 전환은 기존 Pod에도 영향을 줄 수 있으므로 private prefix/독립 namespace 승인과 구분한다.
+
+## v0.459 이력 — 새 scope/권한 보존·worker 원래 설정 복구
 
 [설계](../../design/runtime-independent-scope-v0459.md)/[검증](../../evidence/runtime-independent-scope-v0459-2026-10-08.json).
 새 설치457에 scope `64f17ede-d18e-42d5-9ec4-382f2f68e2fd`·namespace `gpu-platform-p-e120bd32-64f17eded18e` UID `6d8c4626-4500-4604-a9e7-3f9e8c0c2d8a`·Queue `gp-serve-64f17eded18e` UID `56659bf1-4e7c-4498-95af-2312f8863f6e`를 만든 상태로 보존한다.
