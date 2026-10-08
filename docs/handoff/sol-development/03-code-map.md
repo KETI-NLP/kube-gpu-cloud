@@ -1,6 +1,14 @@
 # 03 — 코드·시험 수정 위치 지도
 
-## v0.451 현재 — 기존 observer 배치·SELF FD/VMA/latch
+## v0.452 현재 — 공식 최신 byte 설치·코드 변경 없음
+
+[설계](../../design/runtime-offline-node-current-v0452.md)/[검증](../../evidence/runtime-offline-node-current-v0452-2026-10-08.json).
+기존 [prepare](../../../scripts/prepare_runtime_pilot_inputs.py)/[installer](../../../scripts/install_runtime_pilot_inputs.py)와 직전 검증 wheel을 재사용했다.
+1,361 source hash 불변·node659 payload/27 CLI·driver/admission/mappings SHA와 host execution v3 profile을 actual 확인했다.
+제품 구현·API/worker435·SQL/lock·native·source/key/outbox·회계 경로 변경 없음이다. 이번 저장소 변경은 실제 배포 증거/인계 문서다.
+다음 원래 Unknown 정상 증거 복구/current 중앙 적격·v3 original 실제 집행·GPU 전체 반환/비영 정산·receipt/CAS lifecycle은 별도 필수다.
+
+## v0.451 이력 — 기존 observer 배치·SELF FD/VMA/latch
 
 [설계](../../design/runtime-gpu-observer-boundary-v0451.md)/[검증](../../evidence/runtime-gpu-observer-boundary-v0451-2026-10-08.json).
 [admission](../../../packages/agent/src/gpu_platform_agent/runtime_gpu_host_admission.py)의 observer_current는 기존 pre-pin SELF placement·같은 host/runtime/owner/handles/current를 검사한다.

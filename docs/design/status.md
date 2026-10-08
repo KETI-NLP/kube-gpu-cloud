@@ -1,4 +1,20 @@
-# v0.451 현재 — 기존 pre-pin observer 배치·FD/VMA session 종료 경계
+# v0.452 현재 — 최신 node bytes 실제 설치·중앙 gate 재확인
+
+[설계](runtime-offline-node-current-v0452.md)/[검증](../evidence/runtime-offline-node-current-v0452-2026-10-08.json).
+기준 `8790cd654c16a70b38842ff724a7fb3c612ba0a2`/제품451/schema062·이번 실제 배포/증거/문서 증분이다.
+현재1,361 source hash는 직전 최종 시험과 같다. 공식 7제품31잠금 의존성 capsule을 새 content prefix에 단 한 번 설치했다.
+659 payload/27 CLI·manifest44파일·세 최신 observer SHA/v3 profile 검증 성공이다. capsule45파일은 manifest 자체를 포함한다.
+같은 승인 hostPID/Unconfined/3 capabilities/RO host root/RW platform-parent를 사용했다. NET/RBAC/Secret/API·worker/DB/source/key/daemon 변경0이다.
+known UID 임시 Pod를 정리한 뒤 기존 네 S1/log/prefix·source437 키/token/outbox·capsule433/436·새 설치물 보존을 확인했다.
+중앙05:53:36→05:59:24 UTC의 동일 RO 집계: Unknown 예약/hold1씩·exposed tenant1·적격 group0·allocation source1/session0·release0·usage/ledger0이다.
+두 노드/제품6Pod Ready·TLS live/ready200이다. 노드/권한 고장이 아니라 같은 tenant의 unresolved exposure와 실제 권위 증거가 다음 gate다.
+신규 관련/전체 pytest 실행0이다. 직전 같은 고정 코드 source/새 prefix 각각1,064 통과·전체478파일12,769 수집만은 이전 회차다.
+SQL/lock63·원본11/동결45/native62/history·451 private166 보존·보존35DB 접촉0이다.
+**다음 P1-O3:** 원래 CPU Unknown custody/native 이력·정상 복구 계약→현재 중앙 적격과 설치한 v3의 original pre-pin/current source/실제 root/member·NVML 철회/재시작/VMM/DMA/부분·전체 반환이다.
+이어 same LWS 비영 중앙 정산·receipt/CAS claim lifecycle·멀티노드→same P2→P3/RC·최종 전체 회귀다.
+byte 설치는 실제 authority/반환/정산·P2 전체 수용이 아니다. Unknown/새 tenant·project 우회·동일 승인 재질문 없이 첫 배포판 미완료다.
+
+# v0.451 이력 — 기존 pre-pin observer 배치·FD/VMA session 종료 경계
 
 [설계](runtime-gpu-observer-boundary-v0451.md)/[검증](../evidence/runtime-gpu-observer-boundary-v0451-2026-10-08.json).
 기준 `c43c93b4faa2d588f544a08e585e7796ed55a46a`/개발451/schema062.

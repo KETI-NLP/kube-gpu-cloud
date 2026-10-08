@@ -1,0 +1,874 @@
+{
+  "documentation_validation": {
+    "path": "/tmp/gp452.zPHqT1S5/documentation-validation.json",
+    "sha256": "5b91d4f359d5c76fd78607beb71bbd10e34272ff9f4a486d89210ab2ed7cc992",
+    "bytes": 1721
+  },
+  "documentation_audit_script": {
+    "path": "/tmp/gp452.zPHqT1S5/audit.py",
+    "sha256": "9308583467019c5d29b66f0ea80de0d1c023be341a28fde7dda5e628d1a22d41",
+    "bytes": 4967
+  },
+  "version": "v0.452",
+  "schema": 62,
+  "baseline_commit": "8790cd654c16a70b38842ff724a7fb3c612ba0a2",
+  "product_source_version": "v0.451",
+  "increment": "actual approved offline node byte installation and current READ ONLY central evidence; documentation only repository changes",
+  "source_hashes_fixed": 1361,
+  "actual_offline_install": {
+    "actual_node_byte_installation_succeeded": true,
+    "capsule_fields_are_preparation_snapshot_not_installation_receipt": true,
+    "capsule": {
+      "contract": "gpu-platform-runtime-pilot-offline-input-capsule/v4",
+      "architecture": "amd64",
+      "capsule_sha256": "743202c4cc35c2a4a69d8a0168ca2f0f546f078795f1c653b7f0271eb068354d",
+      "capsule_bytes": 132823040,
+      "manifest_sha256": "3d78b03f7a091e21a38bef4adfc712bcccc518ae23608062b954ed8897571718",
+      "regular_files": 45,
+      "product_wheels": 7,
+      "dependency_wheels": 31,
+      "current_source_wheel_payload_files": 659,
+      "credentials_keys_included": 0,
+      "actual_host_installation": false,
+      "execution_allocation_fence_GPU_authority": false,
+      "installation_prefix": "/var/lib/gpu-platform/runtime-pilot-ecb79f9b9cc6d42c63b9fa2dcf2ae146",
+      "source_payload_sha256": "ecb79f9b9cc6d42c63b9fa2dcf2ae14611eefe13c3bcc7d77228d6b40461ba68",
+      "native_source_files_unchanged": 67,
+      "original_pair_verified": true,
+      "installer_sha256": "87304e8e1286ea02dbca7582b023bf68082c777fd3d8df18210abb159dc9c77f",
+      "first_empty_allocation_source_install_prepared": true,
+      "durable_allocation_material_module_prepared": true,
+      "actual_node_installation": false
+    },
+    "installation": {
+      "console_entry_points": 27,
+      "daemon_started": false,
+      "fresh_wheel_only_original_image_verified": true,
+      "payload_files": 659,
+      "source_native_allocation_fence_rights_created": false
+    },
+    "isolated_check": {
+      "prefix": "/var/lib/gpu-platform/runtime-pilot-ecb79f9b9cc6d42c63b9fa2dcf2ae146/python",
+      "manifest_sha256": "3d78b03f7a091e21a38bef4adfc712bcccc518ae23608062b954ed8897571718",
+      "module_sha256": "153d2cd84b41f2cac482f3ca8406f41b5ba16e09031ffd0197825a1db7ba0119",
+      "regular_files": 44,
+      "payload_files": 659,
+      "isolated_CLI_help_exit": 0,
+      "source_key_token_registration_outbox_created": false,
+      "daemon_started": false,
+      "allocation_or_release_authority": false
+    },
+    "manifest_regular_files_without_manifest_itself": 44,
+    "capsule_regular_files_including_manifest_itself": 45,
+    "known_UID": "14659f22-ca57-4aa8-93ee-a6e81f288baf",
+    "security_same_approved_hostPID_AppArmor_capabilities_RO_host_RW_parent": true,
+    "hostNetwork_privileged_NET_ADMIN_NET_RAW_SA_token_GPU_requested": false,
+    "once_only_install": true,
+    "staged_files_O_EXCL_NOFOLLOW_private_hash_fsync": true,
+    "host_exec_commands": 9,
+    "original_command_terminals": [
+      {
+        "artifact": {
+          "path": "/tmp/gp452.zPHqT1S5/actual-module-check-terminal.json",
+          "sha256": "7a6ffd68ce87b4b3cd8aeb5615bdd398ab3e9c4f7ce1752f8de6c362fa2365b6",
+          "bytes": 195
+        },
+        "exit_code": 0,
+        "stdout_sha256": "52e952e18f238cef89ce82023dd8122d657c0725e91b725fd56ac054ddfab7af",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "artifact": {
+          "path": "/tmp/gp452.zPHqT1S5/deploy-host-terminal.json",
+          "sha256": "45bf1f54c7b0678351a7f4e2971ffe87cdb5689cc5eea59ba7f4dd207fe2f51d",
+          "bytes": 195
+        },
+        "exit_code": 0,
+        "stdout_sha256": "23568dbc10c4afde346438d0eff69f8bdc58674aa8662330a5ebcd94a870f8bb",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "artifact": {
+          "path": "/tmp/gp452.zPHqT1S5/install-preflight-terminal.json",
+          "sha256": "907c63c4da041976a1a4027878d8530380dcb6b01623856a2e865162d9467701",
+          "bytes": 195
+        },
+        "exit_code": 0,
+        "stdout_sha256": "ba71a2129ab2c8bc2cdfa594df4874f15fdf0af7adbe5fd923af10efd48eb4d8",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "artifact": {
+          "path": "/tmp/gp452.zPHqT1S5/install-terminal.json",
+          "sha256": "0cc9ba876852acabf714d815fbc20ec11f8e8aef805ae1e079704d6cca2e2c68",
+          "bytes": 195
+        },
+        "exit_code": 0,
+        "stdout_sha256": "77173db8ae837943523d02022c477619c3378ab2ed517cc4a3fd11f8a52f97e6",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "artifact": {
+          "path": "/tmp/gp452.zPHqT1S5/pod-create-terminal.json",
+          "sha256": "86aa301bbe4a39e695a85909e2b4efcf16cb2b76ae605db3dbe48222588556ad",
+          "bytes": 195
+        },
+        "exit_code": 0,
+        "stdout_sha256": "e76828a78bfa6aa3ab3ba0c893f67546ecd3596b61e868f6f9d0c9674ae2be5a",
+        "stderr_sha256": "3268ed4d5dcdb9330d97cffa8df76d874de8b3df0187fa2c07ba850eddc751b7"
+      },
+      {
+        "artifact": {
+          "path": "/tmp/gp452.zPHqT1S5/pod-delete-terminal.json",
+          "sha256": "e3a1b17c8927aed3fdf755d46dc34b408febee1ebac854c4b41701d5eae1ddfd",
+          "bytes": 195
+        },
+        "exit_code": 0,
+        "stdout_sha256": "11bc9ea5ecaf800f95833cc1ab06e680ccbaa2a782932eda08ff9f62c00479ab",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "artifact": {
+          "path": "/tmp/gp452.zPHqT1S5/pod-dryrun-terminal.json",
+          "sha256": "c7174d479fe0290b0e65fa036f3ebc253df41ef2d97f4c53edd81b35175dadee",
+          "bytes": 195
+        },
+        "exit_code": 0,
+        "stdout_sha256": "d2b3a8907e3fd48244505cd4214662919a15bd74e465e0a0c553e7e41e1a0e0b",
+        "stderr_sha256": "3268ed4d5dcdb9330d97cffa8df76d874de8b3df0187fa2c07ba850eddc751b7"
+      },
+      {
+        "artifact": {
+          "path": "/tmp/gp452.zPHqT1S5/postcleanup-original-pin-terminal.json",
+          "sha256": "7cf056c78b5279a9f5bdf51e09c79ed6c5c5c8780837221132668a2d82aa66e9",
+          "bytes": 195
+        },
+        "exit_code": 0,
+        "stdout_sha256": "31e40a780ec2f35acb2459eb60f7b6de2bb3b14e5399f08da9f053d20135c9f3",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "artifact": {
+          "path": "/tmp/gp452.zPHqT1S5/postcleanup-retained-terminal.json",
+          "sha256": "4abde33f0c2cc64004750711d37a045dc4ca231a18941f1dd1f0f4dc0b63cbe4",
+          "bytes": 195
+        },
+        "exit_code": 0,
+        "stdout_sha256": "6612d062d38b798eff9c924027c74722c5c975b7ef80486bfd2ce57776bdda49",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "artifact": {
+          "path": "/tmp/gp452.zPHqT1S5/preflight-host-terminal.json",
+          "sha256": "1b43335cd68a0ed562208e4779c7c11a566bbabdaf3aee4db427e33ff88065e9",
+          "bytes": 195
+        },
+        "exit_code": 0,
+        "stdout_sha256": "b37fe548f6b0271c920160600052ca0df6a562b05753ed66a368ecd9148c529a",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "artifact": {
+          "path": "/tmp/gp452.zPHqT1S5/upload-inputs.tar-terminal.json",
+          "sha256": "55ec776cf08ad09d39a724d44b687263d19829a8dabab17df2d7a30272b160ee",
+          "bytes": 195
+        },
+        "exit_code": 0,
+        "stdout_sha256": "9787cf41335edb3fd3596549de04f966dd5549a1873245bfde1699e1074d6816",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "artifact": {
+          "path": "/tmp/gp452.zPHqT1S5/upload-installer.py-terminal.json",
+          "sha256": "41f13186c690707d392016eeedc290b1159c525697ff0316995786dae38dd9ee",
+          "bytes": 195
+        },
+        "exit_code": 0,
+        "stdout_sha256": "5140f259e9e201d4104433e1b80a377089d603ebc57b691ac574c1eee01a803f",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    ],
+    "known_UID_cleanup": true,
+    "independent_postcleanup": {
+      "original_four_S1_logs_prefixes_preserved": true,
+      "node_capsule433_preserved": true,
+      "new659_payload_preserved": true,
+      "existing_source_keys_outbox_preserved": true,
+      "payload_counts": [
+        635,
+        637,
+        659
+      ],
+      "stage_files_absent": true,
+      "new_S1_absent": true,
+      "runtime_custody_absent": true,
+      "host_write_calls": 0,
+      "allocation_or_release_authority": false
+    },
+    "original_four_S1_logs_prefixes_and_source437_keys_token_outbox_preserved": true,
+    "API_worker435_rollout": false,
+    "new_source_key_token_registration_outbox_S1_custody_daemon": false
+  },
+  "current_central": {
+    "before": {
+      "checked_at_utc": "2026-10-08T05:53:36.685188+00:00",
+      "actual_level": "read-only current product TLS/central diagnostic, NOT admission or authority",
+      "api_pod_uid": "6304f161-53a3-43e7-9ce8-f9ba7ac55949",
+      "installed_source_revision": "46af491b7490c566d8c0a9f18c905de3ba5b4fc9",
+      "API_product_image435": true,
+      "two_nodes_ready": true,
+      "running_ready_product_namespace_Pods": 6,
+      "central": {
+        "reservations": [
+          [
+            "Released",
+            4
+          ],
+          [
+            "Unknown",
+            1
+          ]
+        ],
+        "credit_enforcement": [
+          [
+            1
+          ]
+        ],
+        "Unknown_workload_identity": [
+          [
+            "8138e6bd-e15d-4788-ac65-5a17bfbfd222",
+            "e16e4f2b-fe8b-492a-8641-679385b22c36",
+            "b0b537c8-2e5b-445c-b051-f6dd41923bf6",
+            "46748e5e-85ce-4574-a7ae-9c6bd62c90ad"
+          ]
+        ],
+        "credit_holds": [
+          [
+            "Released",
+            4
+          ],
+          [
+            "Unknown",
+            1
+          ]
+        ],
+        "credit_exposure_tenants": [
+          [
+            1
+          ]
+        ],
+        "allocation_source_audit": [
+          [
+            1
+          ]
+        ],
+        "allocation_source_idempotency": [
+          [
+            1
+          ]
+        ],
+        "allocation_sources": [
+          [
+            1,
+            0
+          ]
+        ],
+        "allocation_registrations": [
+          [
+            1
+          ]
+        ],
+        "allocation_sessions": [
+          [
+            0
+          ]
+        ],
+        "release_sources": [
+          [
+            0,
+            0
+          ]
+        ],
+        "release_sessions": [
+          [
+            0
+          ]
+        ],
+        "usage_intervals": [
+          [
+            0
+          ]
+        ],
+        "ledger": [
+          [
+            0
+          ]
+        ],
+        "schema": [
+          [
+            62
+          ]
+        ],
+        "serving_groups": [
+          [
+            "ApiAbsent",
+            1,
+            1,
+            1
+          ],
+          [
+            "Stopped",
+            1,
+            1,
+            1
+          ]
+        ],
+        "LWS_workload_desired": [
+          [
+            "Cancel",
+            2
+          ]
+        ],
+        "eligible_group_time_and_run_only": [
+          [
+            0
+          ]
+        ]
+      },
+      "TLS_health": [
+        {
+          "path": "/health/live",
+          "status": 200
+        },
+        {
+          "path": "/health/ready",
+          "status": 200
+        }
+      ],
+      "native_database_TLS_password_used": true,
+      "transaction_read_only": true,
+      "database_writes": 0,
+      "new_admission_authorized": false,
+      "resource_mutations": 0,
+      "node_exec": 0,
+      "credential_rotation": false,
+      "retained35DB_start_migrate": 0,
+      "Unknown_Credit_slot_changed": false,
+      "physical_return_or_fence": false
+    },
+    "after": {
+      "checked_at_utc": "2026-10-08T05:59:24.282463+00:00",
+      "actual_level": "read-only current product TLS/central diagnostic, NOT admission or authority",
+      "api_pod_uid": "6304f161-53a3-43e7-9ce8-f9ba7ac55949",
+      "installed_source_revision": "46af491b7490c566d8c0a9f18c905de3ba5b4fc9",
+      "API_product_image435": true,
+      "two_nodes_ready": true,
+      "running_ready_product_namespace_Pods": 6,
+      "central": {
+        "reservations": [
+          [
+            "Released",
+            4
+          ],
+          [
+            "Unknown",
+            1
+          ]
+        ],
+        "credit_enforcement": [
+          [
+            1
+          ]
+        ],
+        "Unknown_workload_identity": [
+          [
+            "8138e6bd-e15d-4788-ac65-5a17bfbfd222",
+            "e16e4f2b-fe8b-492a-8641-679385b22c36",
+            "b0b537c8-2e5b-445c-b051-f6dd41923bf6",
+            "46748e5e-85ce-4574-a7ae-9c6bd62c90ad"
+          ]
+        ],
+        "credit_holds": [
+          [
+            "Released",
+            4
+          ],
+          [
+            "Unknown",
+            1
+          ]
+        ],
+        "credit_exposure_tenants": [
+          [
+            1
+          ]
+        ],
+        "allocation_source_audit": [
+          [
+            1
+          ]
+        ],
+        "allocation_source_idempotency": [
+          [
+            1
+          ]
+        ],
+        "allocation_sources": [
+          [
+            1,
+            0
+          ]
+        ],
+        "allocation_registrations": [
+          [
+            1
+          ]
+        ],
+        "allocation_sessions": [
+          [
+            0
+          ]
+        ],
+        "release_sources": [
+          [
+            0,
+            0
+          ]
+        ],
+        "release_sessions": [
+          [
+            0
+          ]
+        ],
+        "usage_intervals": [
+          [
+            0
+          ]
+        ],
+        "ledger": [
+          [
+            0
+          ]
+        ],
+        "schema": [
+          [
+            62
+          ]
+        ],
+        "serving_groups": [
+          [
+            "ApiAbsent",
+            1,
+            1,
+            1
+          ],
+          [
+            "Stopped",
+            1,
+            1,
+            1
+          ]
+        ],
+        "LWS_workload_desired": [
+          [
+            "Cancel",
+            2
+          ]
+        ],
+        "eligible_group_time_and_run_only": [
+          [
+            0
+          ]
+        ]
+      },
+      "TLS_health": [
+        {
+          "path": "/health/live",
+          "status": 200
+        },
+        {
+          "path": "/health/ready",
+          "status": 200
+        }
+      ],
+      "native_database_TLS_password_used": true,
+      "transaction_read_only": true,
+      "database_writes": 0,
+      "new_admission_authorized": false,
+      "resource_mutations": 0,
+      "node_exec": 0,
+      "credential_rotation": false,
+      "retained35DB_start_migrate": 0,
+      "Unknown_Credit_slot_changed": false,
+      "physical_return_or_fence": false
+    },
+    "aggregate_before_after_equal": true,
+    "whole_database_rows_atomic_snapshot_or_immutability_claim": false,
+    "known_unknown_blocks_same_tenant_credit_prepare": true,
+    "budget_increase_or_new_tenant_project_bypass": false
+  },
+  "current_turn_pytest": {
+    "collected": 0,
+    "executed": 0,
+    "passed": 0,
+    "product_code_unchanged": true
+  },
+  "prior_same_fixed_source_tests_not_current_execution": {
+    "source": {
+      "mode": "source",
+      "collected": 1064,
+      "executed": 1064,
+      "passed": 1064,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "wall_seconds": 568.0031106648967,
+      "all_original_six_Popen_terminal": true,
+      "source_fixed_before_after": true,
+      "success": true,
+      "actual_GPU_or_RC_acceptance": false
+    },
+    "fresh_offline_prefix": {
+      "mode": "installed",
+      "collected": 1064,
+      "executed": 1064,
+      "passed": 1064,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "wall_seconds": 554.7636174997315,
+      "all_original_six_Popen_terminal": true,
+      "source_fixed_before_after": true,
+      "success": true,
+      "actual_GPU_or_RC_acceptance": false
+    },
+    "whole_suite_collection_only": {
+      "test_files": 478,
+      "collected": 12769,
+      "executed": 0,
+      "passed": 0,
+      "collection_only": true
+    },
+    "fresh_prefix_TEST_bridge_not_official_P2": true
+  },
+  "failed_diagnostic": {
+    "UUID_serialization_TypeError_exit": 1,
+    "only_SELECT_UUID_text_corrected": true,
+    "product_guard_or_DB_writes": false
+  },
+  "preservation": {
+    "SQL_and_lock_preserved": 63,
+    "baseline_SQL": 53,
+    "original_documents": 11,
+    "frozen_files": 45,
+    "native_source_preserved": 62,
+    "historical_raw_preserved": true,
+    "prior_v0451_private_references_verified": 166,
+    "retained35DB_contact": 0,
+    "Unknown_Credit_quota_slot_mutations": 0
+  },
+  "acceptance_limits": {
+    "original_v3_pre_pin_placement_root_member_device_access": false,
+    "independent_actual_allocation_fence_deadline_physical_authority": false,
+    "GPU_VMM_DMA_partial_full_return": false,
+    "same_user_LWS_nonzero_central_settlement": false,
+    "central_receipt_CAS_normal_claim_lifecycle": false,
+    "multinode": false,
+    "official_P2_API_CLI_worker_user_journey": false,
+    "P3_recovery_RC_and_final_whole_regression": false,
+    "first_team_release_complete": false
+  },
+  "next_required": [
+    "Original CPU Unknown custody/native signed history and existing normal recovery/current central eligibility; no SQL/timeout/new tenant or project bypass",
+    "Installed v3 original pre-pin/current independent source/root-member/NVML revocation-restart/contextless VMM/queued DMA/partial-full return actual acceptance",
+    "Same user LWS full return/nonzero central settlement/receipt-CAS normal claim lifecycle/multinode",
+    "Same official offline P2 split DB migrate-owner-bootstrap-check/API-CLI-worker journey then P3 operations/recovery/RC/final whole regression"
+  ],
+  "private_references": [
+    {
+      "path": "/tmp/gp452.zPHqT1S5/capsule.py",
+      "sha256": "1b9d46872c7f5452e62b75abb75f316d29555d2c1163b3d6f310c301f5c35a91",
+      "bytes": 1122
+    },
+    {
+      "path": "/tmp/gp452.zPHqT1S5/pilot.py",
+      "sha256": "0a4d05befb68849cd196126e321a042a08b3b744f1c722c841b08e0c1dd56b9a",
+      "bytes": 2326
+    },
+    {
+      "path": "/tmp/gp452.zPHqT1S5/postcleanup.py",
+      "sha256": "c73f93b33a58a80d9324924288db3a4850560efee35c2a6646c65a46e72d0539",
+      "bytes": 2330
+    },
+    {
+      "path": "/tmp/gp452.zPHqT1S5/current_central.py",
+      "sha256": "d30f4bc7155e73905862a1df0bfdfa550584c5651cdb8227516d63235f505985",
+      "bytes": 1651
+    },
+    {
+      "path": "/tmp/gp452.zPHqT1S5/current_central_corrected.py",
+      "sha256": "c2eeaf6d0bb224e3969815676d19c21b983b0b1f71b96417da1e822da08a158b",
+      "bytes": 551
+    },
+    {
+      "path": "/tmp/gp452.zPHqT1S5/central_end.py",
+      "sha256": "ef9c3d23d12a0b19606d4e5210adda952980ccb384d641c5d42e29b5af4a1c39",
+      "bytes": 442
+    },
+    {
+      "path": "/tmp/gp452.zPHqT1S5/protect.py",
+      "sha256": "434f92a41557c0464d984d2d5023bc68a49be5c31a59132f3bafa1c94b8e96d5",
+      "bytes": 579
+    },
+    {
+      "path": "/tmp/gp452.zPHqT1S5/publish.py",
+      "sha256": "efb810be38c7bdad44faa70893da6ed17c3e560639e0b7c5077afc13d434d884",
+      "bytes": 5704
+    },
+    {
+      "path": "/tmp/gp452.zPHqT1S5/capsule.json",
+      "sha256": "518fcd3317e48021a52f1f62ff720979a678c52660ffddf0aca5519b4d1d3196",
+      "bytes": 1053
+    },
+    {
+      "path": "/tmp/gp452.zPHqT1S5/official/inputs.tar",
+      "sha256": "743202c4cc35c2a4a69d8a0168ca2f0f546f078795f1c653b7f0271eb068354d",
+      "bytes": 132823040
+    },
+    {
+      "path": "/tmp/gp452.zPHqT1S5/official/manifest.json",
+      "sha256": "3d78b03f7a091e21a38bef4adfc712bcccc518ae23608062b954ed8897571718",
+      "bytes": 88702
+    },
+    {
+      "path": "/tmp/gp452.zPHqT1S5/preflight.json",
+      "sha256": "ed76d7909c8b7249d65bc007e80ac3c3d896ab98b99a6142d9fab5ca70ab437e",
+      "bytes": 2236
+    },
+    {
+      "path": "/tmp/gp452.zPHqT1S5/deployment-intent.json",
+      "sha256": "101b7d4435b8c8f4ee30357a924793cb4e9450cf418ee3b9bd147d90521e9c7b",
+      "bytes": 2948
+    },
+    {
+      "path": "/tmp/gp452.zPHqT1S5/created.json",
+      "sha256": "46ac985c75e5852cddd908a2fdccb744f308ae9304fc2db6b61e24de71604e49",
+      "bytes": 94
+    },
+    {
+      "path": "/tmp/gp452.zPHqT1S5/running.json",
+      "sha256": "f4341cf39ea693b44b04a27dbd62425e1b4e460afb2fa4c7691c35c23198d684",
+      "bytes": 141
+    },
+    {
+      "path": "/tmp/gp452.zPHqT1S5/uploaded-inputs.tar.json",
+      "sha256": "1cc79d68586e3a79ede81d00da004d74e15f4bb812ecd286607437dcfb1e008a",
+      "bytes": 137
+    },
+    {
+      "path": "/tmp/gp452.zPHqT1S5/uploaded-installer.py.json",
+      "sha256": "71ddd2d2e8a9228105bbf0128470ec1350cb8a218223e81431520b79c38765d0",
+      "bytes": 133
+    },
+    {
+      "path": "/tmp/gp452.zPHqT1S5/install-intent.json",
+      "sha256": "26184e394c0622b7a56507532f73d7038063b2dc47d424b4c86f540cdc724a92",
+      "bytes": 223
+    },
+    {
+      "path": "/tmp/gp452.zPHqT1S5/actual-install.json",
+      "sha256": "0a632a7ff0105786e9a0bdc2fef3530b5b639cf828cacc44da52a7829237e2fc",
+      "bytes": 194
+    },
+    {
+      "path": "/tmp/gp452.zPHqT1S5/actual-module-check.json",
+      "sha256": "9890c89dcce554fc1717a1a546bb607163a067116a29bd9d2ac106334582b212",
+      "bytes": 476
+    },
+    {
+      "path": "/tmp/gp452.zPHqT1S5/cleanup.json",
+      "sha256": "49bae93cb77249fe45c3045fc1c8ce8ce5059400c9862a994003ecf743a3edf0",
+      "bytes": 166
+    },
+    {
+      "path": "/tmp/gp452.zPHqT1S5/postcleanup.json",
+      "sha256": "d692aa8ebbc3290f484453faac9e74c3dfe84e2b32f2abba6237df6085083817",
+      "bytes": 3446
+    },
+    {
+      "path": "/tmp/gp452.zPHqT1S5/protection.json",
+      "sha256": "4ac81b55279f52f551eb3d75db5fc786f18df0c3c0b055a8c2e7424e8042511d",
+      "bytes": 299
+    },
+    {
+      "path": "/tmp/gp452.zPHqT1S5/central.private.log",
+      "sha256": "cdf54009608d5d9a31fb5c24a23d87156991c65428f6a93f413e86bf86dfdc46",
+      "bytes": 118
+    },
+    {
+      "path": "/tmp/gp452.zPHqT1S5/central-corrected/central.json",
+      "sha256": "be21245330453e9e8da3988494fcc4f01d6b41d81ebcfba24a6cdf96b87a2bca",
+      "bytes": 2455
+    },
+    {
+      "path": "/tmp/gp452.zPHqT1S5/central-corrected/central.private.log",
+      "sha256": "07e49f56953b2df8782edb2a19a7a4c818883b938cda617b912da30b1d147fb6",
+      "bytes": 1040
+    },
+    {
+      "path": "/tmp/gp452.zPHqT1S5/central-corrected/central-scope.json",
+      "sha256": "e94ea0bed409841c30b30e8d3fa60c295cb2df603eb8c9cba64b818a48f00582",
+      "bytes": 6090
+    },
+    {
+      "path": "/tmp/gp452.zPHqT1S5/central-end/central.json",
+      "sha256": "a4d937eee00d82af431b2aa4174575a7c799377fd3697a9786b63b234fcb7b13",
+      "bytes": 2455
+    },
+    {
+      "path": "/tmp/gp452.zPHqT1S5/central-end/central.private.log",
+      "sha256": "07e49f56953b2df8782edb2a19a7a4c818883b938cda617b912da30b1d147fb6",
+      "bytes": 1040
+    },
+    {
+      "path": "/tmp/gp452.zPHqT1S5/central-end/central-scope.json",
+      "sha256": "2418dc0129dd7cd2d9782fe93bbc9e30668ab080e28f5c71abf41235257adb02",
+      "bytes": 6090
+    },
+    {
+      "path": "/tmp/gp452.zPHqT1S5/actual-module-check-terminal.json",
+      "sha256": "7a6ffd68ce87b4b3cd8aeb5615bdd398ab3e9c4f7ce1752f8de6c362fa2365b6",
+      "bytes": 195
+    },
+    {
+      "path": "/tmp/gp452.zPHqT1S5/deploy-host-terminal.json",
+      "sha256": "45bf1f54c7b0678351a7f4e2971ffe87cdb5689cc5eea59ba7f4dd207fe2f51d",
+      "bytes": 195
+    },
+    {
+      "path": "/tmp/gp452.zPHqT1S5/install-preflight-terminal.json",
+      "sha256": "907c63c4da041976a1a4027878d8530380dcb6b01623856a2e865162d9467701",
+      "bytes": 195
+    },
+    {
+      "path": "/tmp/gp452.zPHqT1S5/install-terminal.json",
+      "sha256": "0cc9ba876852acabf714d815fbc20ec11f8e8aef805ae1e079704d6cca2e2c68",
+      "bytes": 195
+    },
+    {
+      "path": "/tmp/gp452.zPHqT1S5/pod-create-terminal.json",
+      "sha256": "86aa301bbe4a39e695a85909e2b4efcf16cb2b76ae605db3dbe48222588556ad",
+      "bytes": 195
+    },
+    {
+      "path": "/tmp/gp452.zPHqT1S5/pod-delete-terminal.json",
+      "sha256": "e3a1b17c8927aed3fdf755d46dc34b408febee1ebac854c4b41701d5eae1ddfd",
+      "bytes": 195
+    },
+    {
+      "path": "/tmp/gp452.zPHqT1S5/pod-dryrun-terminal.json",
+      "sha256": "c7174d479fe0290b0e65fa036f3ebc253df41ef2d97f4c53edd81b35175dadee",
+      "bytes": 195
+    },
+    {
+      "path": "/tmp/gp452.zPHqT1S5/postcleanup-original-pin-terminal.json",
+      "sha256": "7cf056c78b5279a9f5bdf51e09c79ed6c5c5c8780837221132668a2d82aa66e9",
+      "bytes": 195
+    },
+    {
+      "path": "/tmp/gp452.zPHqT1S5/postcleanup-retained-terminal.json",
+      "sha256": "4abde33f0c2cc64004750711d37a045dc4ca231a18941f1dd1f0f4dc0b63cbe4",
+      "bytes": 195
+    },
+    {
+      "path": "/tmp/gp452.zPHqT1S5/preflight-host-terminal.json",
+      "sha256": "1b43335cd68a0ed562208e4779c7c11a566bbabdaf3aee4db427e33ff88065e9",
+      "bytes": 195
+    },
+    {
+      "path": "/tmp/gp452.zPHqT1S5/upload-inputs.tar-terminal.json",
+      "sha256": "55ec776cf08ad09d39a724d44b687263d19829a8dabab17df2d7a30272b160ee",
+      "bytes": 195
+    },
+    {
+      "path": "/tmp/gp452.zPHqT1S5/upload-installer.py-terminal.json",
+      "sha256": "41f13186c690707d392016eeedc290b1159c525697ff0316995786dae38dd9ee",
+      "bytes": 195
+    },
+    {
+      "path": "/tmp/gp452.zPHqT1S5/actual-module-check.log",
+      "sha256": "52e952e18f238cef89ce82023dd8122d657c0725e91b725fd56ac054ddfab7af",
+      "bytes": 456
+    },
+    {
+      "path": "/tmp/gp452.zPHqT1S5/deploy-host.log",
+      "sha256": "23568dbc10c4afde346438d0eff69f8bdc58674aa8662330a5ebcd94a870f8bb",
+      "bytes": 847
+    },
+    {
+      "path": "/tmp/gp452.zPHqT1S5/install-preflight.log",
+      "sha256": "ba71a2129ab2c8bc2cdfa594df4874f15fdf0af7adbe5fd923af10efd48eb4d8",
+      "bytes": 905
+    },
+    {
+      "path": "/tmp/gp452.zPHqT1S5/install.log",
+      "sha256": "77173db8ae837943523d02022c477619c3378ab2ed517cc4a3fd11f8a52f97e6",
+      "bytes": 182
+    },
+    {
+      "path": "/tmp/gp452.zPHqT1S5/pod-create.log",
+      "sha256": "ff6bbb46145bce03803ef038563737d5200e17c074be8e18677df433de276fb1",
+      "bytes": 5028
+    },
+    {
+      "path": "/tmp/gp452.zPHqT1S5/pod-delete.log",
+      "sha256": "11bc9ea5ecaf800f95833cc1ab06e680ccbaa2a782932eda08ff9f62c00479ab",
+      "bytes": 7188
+    },
+    {
+      "path": "/tmp/gp452.zPHqT1S5/pod-dryrun.log",
+      "sha256": "6f5c944dc8f5b02bfd2569c88c11e4dc70f03bcba69e9e6514140931f19e838f",
+      "bytes": 4989
+    },
+    {
+      "path": "/tmp/gp452.zPHqT1S5/postcleanup-original-pin.log",
+      "sha256": "31e40a780ec2f35acb2459eb60f7b6de2bb3b14e5399f08da9f053d20135c9f3",
+      "bytes": 905
+    },
+    {
+      "path": "/tmp/gp452.zPHqT1S5/postcleanup-retained.log",
+      "sha256": "6612d062d38b798eff9c924027c74722c5c975b7ef80486bfd2ce57776bdda49",
+      "bytes": 350
+    },
+    {
+      "path": "/tmp/gp452.zPHqT1S5/preflight-host.log",
+      "sha256": "b37fe548f6b0271c920160600052ca0df6a562b05753ed66a368ecd9148c529a",
+      "bytes": 893
+    },
+    {
+      "path": "/tmp/gp452.zPHqT1S5/upload-inputs.tar.log",
+      "sha256": "9787cf41335edb3fd3596549de04f966dd5549a1873245bfde1699e1074d6816",
+      "bytes": 129
+    },
+    {
+      "path": "/tmp/gp452.zPHqT1S5/upload-installer.py.log",
+      "sha256": "5140f259e9e201d4104433e1b80a377089d603ebc57b691ac574c1eee01a803f",
+      "bytes": 125
+    },
+    {
+      "path": "/tmp/gp451final.uzyzk9Dn/source-manifest.json",
+      "sha256": "7f49d55035026c6616012be6f32f7cc304478c76243844a3e6855c1e9d040758",
+      "bytes": 168916
+    },
+    {
+      "path": "/tmp/gp451final.uzyzk9Dn/source-cohort/terminal.json",
+      "sha256": "609d21a413edddba5bd9cb4657735be2ec5a1b9557fe12186d35af39ec495bd1",
+      "bytes": 306
+    },
+    {
+      "path": "/tmp/gp451final.uzyzk9Dn/installed-cohort/terminal.json",
+      "sha256": "89e6e5176e90985d14273111bc43e519ea6ddd965e814123c130d2330864256d",
+      "bytes": 309
+    }
+  ]
+}

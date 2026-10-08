@@ -1,6 +1,15 @@
 # GPU Platform — Python API/CLI 개발 저장소
 
-## v0.451 현재 — original observer의 기존 배치·session 종료 검사
+## v0.452 현재 — 최신 offline node 설치·현재 중앙 적격
+
+[설계](docs/design/runtime-offline-node-current-v0452.md)/[검증](docs/evidence/runtime-offline-node-current-v0452-2026-10-08.json).
+최신 고정 소스의 공식 capsule을 같은 pilot 노드에 설치하고 659 payload/27 CLI·세 observer 모듈 해시를 확인했다.
+임시 Pod는 UID 조건부 정리했고 기존 source/key/outbox/S1·새 설치물은 보존했다. API/worker435는 변경하지 않았다.
+현재 두 노드·API는 정상이며 Unknown 예약/hold1씩·적격 group0·usage/ledger0이다. 권한 고장이나 GPU 반환 수용으로 해석하지 않는다.
+신규 pytest 실행0·직전 동일 소스 source/새 prefix 각각1,064 통과/전체12,769 수집만은 이전 증거다.
+다음 원래 Unknown 증거/정상 복구·현재 중앙 적격→v3 실제 집행/GPU 전체 반환·비영 정산→same P2/P3다. 첫 배포판 미완료다.
+
+## v0.451 이력 — original observer의 기존 배치·session 종료 검사
 
 [현재 상태](docs/design/status.md)/[설계](docs/design/runtime-gpu-observer-boundary-v0451.md)/[검증](docs/evidence/runtime-gpu-observer-boundary-v0451-2026-10-08.json).
 새 observer/root 예외 없이 기존 pre-pin SELF 배치를 driver에 연결했다. session 외부의 private FD/VMA·불확실 종료를 deny한다.

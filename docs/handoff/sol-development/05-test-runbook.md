@@ -1,6 +1,16 @@
 # 05 — 개발·시험·빌드·증거 기록 실행 안내
 
-## v0.451 현재 — final SELF scanner 보정 뒤 source/새 prefix
+## v0.452 현재 — 실제 offline 설치·중앙 전후 검증
+
+[설계](../../design/runtime-offline-node-current-v0452.md)/[검증](../../evidence/runtime-offline-node-current-v0452-2026-10-08.json).
+private `/tmp/gp452.zPHqT1S5`: source1,361 해시 대조→official capsule→current scope/server dry-run→known UID create→O_EXCL 전송→once install→isolated CLI/hash→UID cleanup→independent RO 보존 확인이다.
+659 payload/27 CLI·44 manifest 파일/세 observer SHA·v3 profile 성공, 기존 S1/log/key/token/outbox hash 동일이다. 실제 GPU/NVML/daemon 실행은 하지 않았다.
+중앙 gp_api TLS verify-full/native password READ ONLY 전후 공통 집계 동일: Unknown 예약/hold1·적격0·usage/ledger0. 전체 DB 행 불변은 주장하지 않는다.
+최초 진단 UUID 직렬화 TypeError/exit1도 보존했다. UUID SELECT text 보정 후 같은 RO 대상 재조회 성공이다.
+신규 pytest 수집/실행/통과0이다. 같은1,361소스의 직전 source/새 prefix 각1,064 통과·전체12,769 수집만은 이전 회차 참조다.
+이번 문서/링크/OpenAPI/hash/비밀 미노출 검증과 actual 검증은 pytest·P2/RC 수용과 별도다. 보존35DB 접촉0이다.
+
+## v0.451 이력 — final SELF scanner 보정 뒤 source/새 prefix
 
 [설계](../../design/runtime-gpu-observer-boundary-v0451.md)/[검증](../../evidence/runtime-gpu-observer-boundary-v0451-2026-10-08.json).
 최종 private `/tmp/gp451final.uzyzk9Dn`: 고정1,361·관련28파일/1,064 case·original6 Popen씩·7제품31잠금 의존성 offline wheel이다.

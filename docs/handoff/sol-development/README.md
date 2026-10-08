@@ -1,6 +1,15 @@
 # GPT-5.6-Sol High 개발 인계서
 
-## v0.451 현재 — pre-pin original observer·session 종료 경계
+## v0.452 현재 — 최신 node 설치 완료·actual P1 진행
+
+[설계](../../design/runtime-offline-node-current-v0452.md)/[검증](../../evidence/runtime-offline-node-current-v0452-2026-10-08.json).
+기준 `8790cd6`/제품451/schema062. 승인된 같은 scope에 최신 official offline capsule 설치/659 payload/27 CLI/해시 검증을 완료했다.
+임시 Pod만 UID 조건부 정리하고 기존 S1/key/source/outbox·새 prefix를 보존했다. 제품 API/worker435는 그대로다.
+Unknown 예약/hold1씩·적격 group0·usage/ledger0·두 노드/API 정상이다. byte 설치는 actual GPU/정산 수용이 아니다.
+다음 원래 Unknown 증거/정상 복구·current 중앙 적격→actual v3 원래 배치/root/member/GPU 전체 반환·정산→same P2/P3다.
+신규 pytest 실행0·직전 같은 소스 각1,064 통과/전체12,769 수집만은 이전 증거다. 첫 배포판 미완료·같은 승인 재질문/Unknown 우회 없음이다.
+
+## v0.451 이력 — pre-pin original observer·session 종료 경계
 
 [최신 상태](../../design/status.md)/[설계](../../design/runtime-gpu-observer-boundary-v0451.md)/[검증](../../evidence/runtime-gpu-observer-boundary-v0451-2026-10-08.json).
 기준 `c43c93b4faa2d588f544a08e585e7796ed55a46a`/개발451/schema062. 기존 placement/admission을 driver에 연결하고 자기 protected FD/VMA와 uncertain session을 검사한다.

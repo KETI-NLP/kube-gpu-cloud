@@ -1,6 +1,13 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
-## v0.451 현재 — 기존 pre-pin 배치 재사용·SELF 검사 자체 결함 보정
+## v0.452 현재 — 승인 재질문 없이 기존 offline 도구로 실제 설치
+
+[설계](runtime-offline-node-current-v0452.md)/[검증](../evidence/runtime-offline-node-current-v0452-2026-10-08.json).
+같은 승인 보안 사양/namespace/노드/host parent에서 기존 공식 prepare/install만 재사용했다. 새로운 observer/회계기/SQL/key/NET 권한은 없다.
+최신 소스의 byte 설치와 root/member/GPU 실제 권위·반환·정산을 구분한다. Unknown 정상 증거 복구/current 중앙 적격 gate는 예산 증액/새 tenant로 우회하지 않는다.
+완료한 byte 설치/O1/O2/local observer를 반복하거나 선택 기능으로 범위를 늘리지 않는다. same actual P1→P2→P3/RC의 첫 배포판 종료 조건을 유지한다.
+
+## v0.451 이력 — 기존 pre-pin 배치 재사용·SELF 검사 자체 결함 보정
 
 [설계](runtime-gpu-observer-boundary-v0451.md)/[검증](../evidence/runtime-gpu-observer-boundary-v0451-2026-10-08.json).
 원래 SELF는 기존 PID1/S1 경로에서 managed parent 아래로 배치한 뒤 pin한다. driver에 이 전제를 강제해 별도 observer/root 예외 확대를 피했다.

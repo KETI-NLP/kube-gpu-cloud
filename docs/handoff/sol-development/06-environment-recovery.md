@@ -1,6 +1,16 @@
 # 06 — 환경·보존·실제 시험·장애 복구 인계
 
-## v0.451 현재 — original placement/idle·불확실 session 복구 경계
+## v0.452 현재 — 새 immutable node prefix·기존 source 원문 보존
+
+[설계](../../design/runtime-offline-node-current-v0452.md)/[검증](../../evidence/runtime-offline-node-current-v0452-2026-10-08.json).
+최신 node prefix `/var/lib/gpu-platform/runtime-pilot-ecb79f9b9cc6d42c63b9fa2dcf2ae146`/659 payload를 공식 once-only 설치했다.
+install intent/terminal/receipt를 보존한다. timeout이나 응답 유실로 미설치를 추정해 재실행하지 않는다. 기존 node436/source437를 adoption/덮어쓰기하지 않았다.
+임시 Pod14659f22-ca57-4aa8-93ee-a6e81f288baf만 UID 조건부 삭제했고 stage files/system Pod 부재를 확인했다.
+네 원래 S1/log/prefix·433/436 capsule·source437 material/key/token/outbox·새 설치물은 보존했다. 새 S1/custody/daemon·Unknown 해제 없음이다.
+actual 중앙05:53:36/05:59:24 UTC Unknown 예약/hold1씩·적격0/usage·ledger0 동일이다. 정상 두 노드/API와 실행 적격/물리 반환을 구분한다.
+다음 원래 Unknown custody/native 이력의 정상 복구/current 중앙 적격·설치한 v3 actual 집행/반환이다. SQL/lock63·원본11/동결45/native62/history·451 private166/보존35DB 접촉0을 유지한다.
+
+## v0.451 이력 — original placement/idle·불확실 session 복구 경계
 
 [설계](../../design/runtime-gpu-observer-boundary-v0451.md)/[검증](../../evidence/runtime-gpu-observer-boundary-v0451-2026-10-08.json).
 driver는 기존 새 SELF의 pre-pin managed creator placement를 요구한다. 이미 pin한 owner를 이동/adopt하거나 root 예외를 추가하지 않는다.

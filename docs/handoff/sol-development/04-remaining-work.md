@@ -1,6 +1,20 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
-## v0.451 현재 — local original observer 경계 완료·actual 공식 설치부터
+## v0.452 현재 — 최신 byte 설치 완료·원래 Unknown/actual v3 gate
+
+[설계](../../design/runtime-offline-node-current-v0452.md)/[검증](../../evidence/runtime-offline-node-current-v0452-2026-10-08.json).
+최신 공식 capsule의 실제 node 설치/659 payload/27 CLI/해시·기존 원문 보존/known UID 정리를 완료했다. GPU authority·반환/정산 수용은 아니다.
+현재 같은 tenant의 Unknown 예약/hold1씩·적격 group0·usage/ledger0이며 두 노드/API는 정상이다.
+
+1. **P1-O3 actual:** 원래 CPU Unknown custody/native 서명 이력·정상 복구 계약과 현재 중앙 적격 경로를 처리한다. SQL/timeout/새 tenant·project로 우회하지 않는다.
+   설치한 v3의 원래 pre-pin 배치/독립 source provenance·root/member 집행·NVML 철회/재시작/VMM/DMA/부분/전체 반환을 수용한다.
+2. **same 사용자 P1:** LWS 전체 allocation 반환·비영 중앙 정산·수용 receipt/CAS 정상 claim lifecycle·멀티노드/진척/ETA/중지/drain.
+3. **same P2→P3:** offline TLS/분리 DB/migrate→DB-owner bootstrap→check/API·CLI·worker 여정→운영/장애/복구/RPO/RTO/RC·최종 전체 회귀.
+
+이번 pytest 실행0·직전 같은 소스 각1,064 통과/전체12,769 수집만은 이전 회차다. 완료한 byte 설치/local observer/O1/O2를 반복하지 않는다.
+동일 승인 재질문/NET 확대·보존35DB/Unknown 해제 우회 없음이다. 첫 배포판 미완료다.
+
+## v0.451 이력 — local original observer 경계 완료·actual 공식 설치부터
 
 [설계](../../design/runtime-gpu-observer-boundary-v0451.md)/[검증](../../evidence/runtime-gpu-observer-boundary-v0451-2026-10-08.json).
 기존 공식 시작의 pre-pin SELF placement를 driver에 강제하고 session 외부 private FD/VMA·불확실 종료를 deny한다. 새 root 예외/observer/회계기 없음이다.
