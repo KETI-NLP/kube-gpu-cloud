@@ -1,6 +1,23 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
-## v0.470 현재 — 공식 상속 launcher 구현, actual member/FD provision 수용 잔여
+## v0.471 현재 — 같은 release frontend 설치물 구현, actual member/FD·handler 수용 잔여
+
+[설계](../../design/runtime-kubelet-artifacts-v0471.md)/[검증](../../evidence/runtime-kubelet-artifacts-v0471-2026-10-09.json).
+완료: 기존 builder/capsule/installer에 same creator overlay 세 ELF·native/Python/current wheels pin·v5/ELF architecture·불변 staging이다.
+amd64/arm64 총6 ELF 실제 offline 빌드·실제 amd64 pair launcher 시험·current payload674/7wheel·31dependency·fresh CLI 도움말27이다.
+관련215 수집/실행/통과(신규32 포함·단일 최종 실행·fail/error/skip0·50.23초)·전체13,374는 수집만/전수 실행0이다.
+actual RO의 새 API/worker4 Ready·primary는 기존 containerd·정확한 scoped class Absent·host/GPU 수용 아님이다.
+
+1. **P1-O3 바로 다음 개발·시험:** 실제 사전 Pod/member wire·원래 inherited FD provision을 연결한다.
+   effective scoped kubelet handler/route·CNI/NP·두 architecture 실제 node 실행을 현재 UID/boot/권한/TTL로 대조한다.
+   부분15-method primary 설치/전역 RKE2 전환0·정확한 node-global 영향/rollback 한정·기존 동일 승인 재질문 없음이다.
+2. **실제 연결:** same-install GPU/source/raw/head-ACK/current·철회/반환→같은 LWS 비영 기존 중앙 정산/claim·멀티노드다.
+   NET_ADMIN/NET_RAW 추가 미답변/적용0·artifact SHA/Ready/Pod 종료/404/fixture/ACK로 물리/정산 권위를 추정하지 않는다.
+3. **같은 신규 설치 P2→P3:** 완전 offline/API·CLI·worker 사용자/실패/복구→RPO/RTO/운영/RC·전체 회귀다.
+
+기존 pilot/Unknown/source437/S1/PVC·보존35DB·SQL/lock/원본/동결/native/역사 원문 보존·선택 기능/목표 축소 없음이다.
+
+## v0.470 이력 — 공식 상속 launcher 구현, actual member/FD provision 수용 잔여
 
 [설계](../../design/runtime-kubelet-launcher-v0470.md)/[검증](../../evidence/runtime-kubelet-launcher-v0470-2026-10-09.json).
 완료: 기존 startup/runtime/execution prepare→원래 inherited kubelet/frontend ingress·private 현재 actor/FD/pin/ELF preflight다.

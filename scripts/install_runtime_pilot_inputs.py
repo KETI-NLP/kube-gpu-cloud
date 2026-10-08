@@ -14,6 +14,7 @@ import os
 import platform
 import re
 import stat
+import struct
 import subprocess
 import sys
 import tarfile
@@ -28,6 +29,21 @@ FRESH_PREFIX = Path("/var/lib/gpu-platform/runtime-pilot-v0416")
 READY_PROFILE = "gpu-platform-runtime-pilot-offline-input-capsule/v3"
 READY_PREFIX = Path("/var/lib/gpu-platform/runtime-pilot-v0416-ready")
 CONTENT_PROFILE = "gpu-platform-runtime-pilot-offline-input-capsule/v4"
+FRONTEND_PROFILE = "gpu-platform-runtime-pilot-offline-input-capsule/v5"
+FRONTEND_MODULES = tuple(
+    "gpu_platform_agent/" + name + ".py"
+    for name in (
+        "runtime_kubelet_frontend",
+        "runtime_kubelet_command",
+        "runtime_kubelet_ingress",
+        "runtime_kubelet_queries",
+        "runtime_kubelet_owned",
+        "runtime_kubelet_outcome",
+        "runtime_gpu_host_execution",
+        "runtime_gpu_host_runtime",
+    )
+)
+FRONTEND_BINARY = "gpu-platform-kubelet-frontend"
 RUNTIME = "io.containerd.gpu-platform.v1"
 LIMIT = 1024 * 1024 * 1024
 SHA = re.compile(r"[a-f0-9]{64}\Z")
@@ -43,6 +59,15 @@ def check(value):
         raise InstallationError()
 
 
+def frontend_elf(raw, architecture):
+    """ELF64 little-endian target check, never semantic/execution authority."""
+    check(type(raw) is bytes and len(raw) >= 64)
+    check(raw[:7] == b"\x7fELF\x02\x01\x01")
+    check(architecture in {"amd64", "arm64"})
+    kind, machine, version = struct.unpack_from("<HHI", raw, 16)
+    check(kind in {2, 3} and machine == {"amd64": 62, "arm64": 183}[architecture] and version == 1)
+
+
 def unique(pairs):
     value = {}
     for name, item in pairs:
@@ -56,7 +81,7 @@ def installation_prefix(manifest):
     if manifest["contract"] == PROFILE:
         check("installation_prefix" not in manifest)
         return PREFIX
-    if manifest["contract"] == CONTENT_PROFILE:
+    if manifest["contract"] in {CONTENT_PROFILE, FRONTEND_PROFILE}:
         payload = manifest["package_payload"]
         check(type(payload) is dict and bool(payload))
         for name, value in payload.items():
@@ -275,6 +300,17 @@ def read_manifest(archive):
         "images/original-pause.tar",
         "requirements.txt",
     }
+    if value["contract"] == FRONTEND_PROFILE:
+        fixed.add("bin/" + FRONTEND_BINARY)
+        frontend = value["kubelet_frontend"]
+        check(type(frontend) is dict and set(frontend) == {"python_sha256", "source_sha256"})
+        check(type(frontend["source_sha256"]) is str and SHA.fullmatch(frontend["source_sha256"]))
+        python = frontend["python_sha256"]
+        check(type(python) is dict and set(python) == set(FRONTEND_MODULES))
+        check(python == {name: value["package_payload"].get(name) for name in FRONTEND_MODULES})
+        check(all(type(h) is str and SHA.fullmatch(h) for h in python.values()))
+    else:
+        check("kubelet_frontend" not in value)
     product = {
         n
         for n in files
@@ -288,6 +324,10 @@ def read_manifest(archive):
         and len(n.split("/")) == 3
     }
     check(len(product) == 7 and deps and set(files) == fixed | product | deps)
+    if value["contract"] == FRONTEND_PROFILE:
+        for name in ("containerd", "containerd-shim-gpu-platform-v1", FRONTEND_BINARY):
+            with archive.extractfile("bin/" + name) as stream:
+                frontend_elf(stream.read(64), value["architecture"])
     for name, item in files.items():
         member = archive.getmember(name)
         check(type(item) is dict and set(item) == {"bytes", "sha256", "mode"})

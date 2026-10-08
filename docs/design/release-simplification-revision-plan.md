@@ -1,6 +1,16 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
-## v0.470 현재 — fixture 조립을 기존 공식 상속 실행 경로로 연결
+## v0.471 현재 — 빠진 frontend ELF를 기존 offline 설치 경로에 포함
+
+[설계](runtime-kubelet-artifacts-v0471.md)/[검증](../evidence/runtime-kubelet-artifacts-v0471-2026-10-09.json).
+개발 fixture ELF를 실제 설치물로 혼동하지 않고 기존 세 도구의 pair v2/capsule v5로 연결했다.
+같은 creator overlay·native/Python/wheel pin·architecture ELF·불변 output·기존 content prefix만 사용한다.
+실제 offline6 ELF/674 payload/7 wheel/31 dependency/새 capsule staging·fresh CLI 도움말27·관련215pass·전체13,374 수집만이다.
+actual primary 기존 containerd/scoped class Absent·scoped native/GPU 수용은 잔여·actual image/node455 유지다.
+다음 actual Pod/member/FD provision/effective kubelet route/CNI/NP·두 architecture node→actual GPU/비영 정산·멀티노드→same P2/P3/RC다.
+기존 pilot 보존·독립 설치457 유지·전역 partial primary 설치/조건 우회/선택 기능/목표 축소 없음이다.
+
+## v0.470 이력 — fixture 조립을 기존 공식 상속 실행 경로로 연결
 
 [설계](runtime-kubelet-launcher-v0470.md)/[검증](../evidence/runtime-kubelet-launcher-v0470-2026-10-09.json).
 기존 startup/runtime/execution/ingress·private custody·상속 FD와 sealed ELF만 조합한다.

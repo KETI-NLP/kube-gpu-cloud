@@ -1,4 +1,25 @@
-# v0.470 현재 — 원래 상속 kubelet frontend의 공식 준비·실행·종료 연결
+# v0.471 현재 — 같은 release frontend의 offline 빌드·capsule·설치 연결
+
+[설계](runtime-kubelet-artifacts-v0471.md)/[검증](../evidence/runtime-kubelet-artifacts-v0471-2026-10-09.json).
+기존 pilot 보존·독립 설치457·schema062·actual image/node455 미재배포다.
+기존 builder/renderer/installer에서 same creator overlay의 세 ELF pair v2·명시 capsule v5를 연결했다.
+legacy pair/capsule shape 유지·current native/Python8 pin·wheel/source 일치·architecture ELF·O_EXCL 경쟁/partial 보존이다.
+amd64/arm64 **총6 ELF 실제 offline 컴파일**·실제 pair의 amd64 frontend를 local product launcher로 시험했다.
+current payload674/7 product wheel/31 dependency·실제 capsule143,134,720bytes/46files/secret0·기존 설치기의 새 /tmp 불변 staging이다.
+공식 fresh wheel-only smoke 모듈7/콘솔 도움말27·로컬 Python3.12.3·pilot Python3.12.14/native/RC 수용은 아니다.
+관련7파일 **215 수집/실행/통과**(신규32 포함·단일 최종 실행·fail/error/skip0·50.23초)다.
+전체496파일 **13,374 수집만/전수 실행0**·installed node pytest0·PG/API/UoW0·전용 /tmp PG parent empty다.
+Ruff/format4/scoped mypy3/descriptor·보존 검사 통과·기본 mypy의 imported 기존 journey24진단은 전체 static 성공으로 숨기지 않는다.
+초기 setup18error/5pass·보정23pass·cache 내부 overlay 최초 실패는 미수용/미가산·분리 사본/새 output으로 실제 빌드 완료다.
+17:46:47 UTC actual RO: 원래 두 node/boot/helper·새 제품/scope/Queue UID 현재·API/worker4 ready1·scope Pod0이다.
+configz GET2의 primary는 기존 containerd/systemd·정확한 scoped RuntimeClass Absent·node/GPU 장애 추정 없음이다.
+Pod exec/제품DB/보존35DB·resource/host/GPU/source/credential 변경0·SQL/lock63/원본11/frozen45/native64/history/직전 private17 보존이다.
+**다음 P1-O3:** 실제 사전 Pod/member wire·inherited FD provision·effective scoped kubelet handler/route/CNI·NP·두 architecture node 실행이다.
+이번 artifact/staging은 primary 설치/whole-CRI restart/actual GPU 수용 아님·전역 RKE2 전환0·NET 추가 미답변/적용0이다.
+같은 새 설치 actual GPU/source/raw/head-ACK/current→같은 LWS 비영 기존 중앙 정산/claim·멀티노드→same P2/P3/RC·전체 회귀다.
+첫 배포판 미완료·선택 기능/목표 축소·완료한 설치 반복·동일 승인 재질문·근거 없는 날짜 확정 없음이다.
+
+# v0.470 이력 — 원래 상속 kubelet frontend의 공식 준비·실행·종료 연결
 
 [설계](runtime-kubelet-launcher-v0470.md)/[검증](../evidence/runtime-kubelet-launcher-v0470-2026-10-09.json).
 기존 pilot 보존·독립 설치457·schema062·actual image/node455 미재배포다.
