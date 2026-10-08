@@ -1,4 +1,23 @@
-# v0.441 현재 — bounded LWS 컴파일·중앙 정산의 자원 계약 통일
+# v0.442 현재 — original GPU allocator 정상 종료·불변 재전송
+
+[설계](runtime-gpu-allocation-close-v0442.md)/[검증](../evidence/runtime-gpu-allocation-close-v0442-2026-10-08.json).
+기준 `9c67a4275b8bc111f8b165d72885fc47c6722a7f`/개발442/schema062·actual 제품435/AMD capsule436은 직전 확인 이력이다.
+같은 original creator가 root BPF/member deny·live anchor pidfd/cgroup/invocation과 bounded task/thread/FD를 두 번 읽고 Close를 발행한다.
+원래 Open/resources/시작 시각·claim을 유지하며 기존 journal→AllocationSnapshot/outbox/head/ACK를 재사용한다.
+현재 권한/CAS/멱등/불변 이력·기존 중앙 usage/release/원장/Credit·원자 감사는 그대로다. Close는 driver/물리 반환/fence 권위가 아니다.
+committed raw의 응답 유실·재시작 재전송은 새 native effect 없이 복구한다. 임의 Closed/시각·reopen·foreign PID는 거절한다.
+신규79·고정1,333·관련16파일 source/새 offline prefix 각각 **593 수집/실행/통과**다.
+원래4 Popen씩 terminal·541.592/523.725초·fail/error/skip0·raw ID590/기존 UUID3 정규화 후593 동일다.
+Ruff/format1,169/mypy566·전체467파일 **12,286은 수집만**·최종 전체 회귀 실행0이다.
+TEST GPU/root/BPF/anchor/proc는 actual 권위가 아니다. 예비 fixture unpack/cgroup 문법 및 sandbox identity 거절 원문은 별도 보존한다.
+실제 cluster/host/resource/credential/DB 연결·변경0·보존35DB 접촉0·Unknown/Credit/quota/slot 변경0이다.
+SQL/lock63·원본11/동결45/native62/history·v441 private76을 대조했다. 442를 actual 제품/node에 배포하지 않았다.
+**live anchor 정상 종료만** 구현했다. deadline 중지 후/whole-owner loss 복구와 독립 release fact producer는 아직 미완료다.
+다음 **P1-O3 original deadline/owner 종료 recovery·독립 launch-fence/deadline/physical-release producer**다.
+이어 공식 최신 묶음 rollout/current 적격→same LWS/GPU/전체 반환/비영 중앙 정산·멀티노드→same P2/P3/RC·최종 전체 회귀다.
+첫 배포판 미완료·동일 승인 재질문/NET 확대·Unknown SQL/timeout·새 tenant/project 우회 없음이다.
+
+# v0.441 이력 — bounded LWS 컴파일·중앙 정산의 자원 계약 통일
 
 [설계](bounded-serving-metering-v0441.md)/[검증](../evidence/bounded-serving-metering-v0441-2026-10-08.json).
 기준 `c44967c6ca4abd053d29321e621960b2f13e9c80`/개발441·actual 제품435/AMD capsule436/schema062.

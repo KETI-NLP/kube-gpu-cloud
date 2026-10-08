@@ -1,6 +1,16 @@
 # GPT-5.6-Sol High 개발 인계서
 
-**현재 개발 v0.441 / actual 제품 image v0.435·actual AMD node capsule v0.436 / DB schema062:**
+**현재 개발 v0.442 / DB schema062 / actual 제품435·AMD node capsule436은 직전 이력:**
+
+[설계](../../design/runtime-gpu-allocation-close-v0442.md)/[검증](../../evidence/runtime-gpu-allocation-close-v0442-2026-10-08.json).
+원래 live creator/anchor·root BPF/member deny와 host task/thread/FD를 재검증해 불변 Close를 기존 journal/outbox에 연결했다.
+Open/resources/시작 시각·GPU claim·기존 중앙 회계/현재 권한/CAS/멱등/원자 감사 유지다. 물리 반환/fence 승인이 아니다.
+신규79·고정1,333·관련16파일 source/새 prefix 각각593 수집/실행/통과·전체12,286은 수집만이다.
+actual 연결/배포·DB/Unknown/Credit 변경0이다. live anchor 정상 종료만 수용하고 deadline 후/whole-owner 복구는 미완료다.
+다음 original 종료 recovery/독립 release producer→공식 최신 rollout/same LWS/GPU/전체 반환/비영 정산·멀티노드→P2/P3/RC다.
+첫 배포판 미완료·동일 승인 재질문/NET 확대·SQL/timeout·새 tenant 우회 없음이다.
+
+**이력 개발 v0.441 / actual 제품 image v0.435·actual AMD node capsule v0.436 / DB schema062:**
 
 [설계](../../design/bounded-serving-metering-v0441.md)/[검증](../../evidence/bounded-serving-metering-v0441-2026-10-08.json).
 현재 정상 bounded CPU/GPU도 중앙 자원 검사409가 되는 결함을 수정했다. compiler/정산의 순수 수량 계약을 공유한다.

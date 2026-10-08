@@ -11,9 +11,11 @@ import os
 import stat
 from dataclasses import asdict
 
+from gpu_platform_evidence import digest
+
 from gpu_platform_agent.cgroup_device_boundary import DeviceBoundaryPolicy
 from gpu_platform_agent.cgroup_device_link import OriginalCgroupDeviceLink
-from gpu_platform_agent.cgroup_devices import BpfDeviceKernel, ProgramPin
+from gpu_platform_agent.cgroup_devices import BpfDeviceKernel, DevicePolicy, ProgramPin
 from gpu_platform_agent.oci_deadline import bounded_read
 from gpu_platform_agent.runtime_creator_lease import (
     OriginalGPUCreationLease,
@@ -249,5 +251,91 @@ class OriginalGPUKernelCustody:
             self._foreign_fds(set(self.policy.protected_majors), None if before_grant else group)
             self._original()  # same controller/root after driver/host reads
             return self.record()
+        except Exception:
+            raise GPUKernelCustodyError() from None
+
+    def inspect_end(self, node):
+        """Original deny+anchor+host census, never driver/physical-return fact.
+
+        Requires the SAME live original creator and original anchor kernel
+        custody; no whole-owner adoption, disappeared group, monitor whitelist
+        or default-positive reader. This method mutates no OS resource.
+        """
+        from gpu_platform_agent.runtime_gpu_allocation_end import census
+        from gpu_platform_agent.runtime_gpu_deadline_kernel import (
+            GPUAnchorSnapshot,
+            GPUDeadlineAnchorCustody,
+            GPUDeadlineKernelCustody,
+            GPUKernelSnapshot,
+        )
+
+        try:
+            self._original()
+            target, authority = node.handler.native.target, node.handler.authority
+            self.lease._target(target)
+            state = authority.journal.state()
+            deny = state["operations"]["device-deny"]
+            check(deny["exit_code"] == 0 and deny["policy_sha256"] == DevicePolicy(()).sha256)
+            check(deny["program"]["owner"] == 0)
+            check(
+                deny["program"]["tag"]
+                == hashlib.sha1(DevicePolicy(()).instructions).hexdigest()[:16]
+            )
+            check(deny["plan_sha256"] == node.device.plan_sha256)
+            check(deny["cgroup"] == state["gpu_allocation_open"]["cgroup"])
+            held = authority.gpu_deadline_kernel_custody or authority.gpu_deadline_anchor_custody
+            check(type(held) in {GPUDeadlineKernelCustody, GPUDeadlineAnchorCustody})
+            check(held.owner_pid == os.getpid() and held.reader is node.device.reader)
+            key = "deadline_kernel" if type(held) is GPUDeadlineKernelCustody else "deadline_anchor"
+            check(held.original.record() == state[key])
+            original = held.original
+            check(
+                type(original)
+                is (GPUKernelSnapshot if key == "deadline_kernel" else GPUAnchorSnapshot)
+            )
+            check(original.target_sha256 == target.sha256)
+            check(original.plan_sha256 == node.device.plan_sha256)
+            check(original.anchor.cgroup == node.handler.installer.plan.anchor_group)
+            check("deadline-stop-anchor" not in state["operations"])
+
+            def current():
+                self._original()
+                check(
+                    held
+                    is (
+                        authority.gpu_deadline_kernel_custody
+                        or authority.gpu_deadline_anchor_custody
+                    )
+                )
+                check(held._policy() == held.policy)
+                check(type(held.anchor) is KernelProcessHandle and type(held.group) is CgroupHandle)
+                check(held.original.record() == state[key])
+                check(held.anchor.inspect() == original.anchor)
+                check(held.group.inspect() == original.cgroup)
+                check(
+                    held.reader.anchor_process(original.service_invocation)
+                    == {
+                        "pid": original.anchor.pid,
+                        "cgroup": original.anchor.cgroup,
+                        "boot_id": original.anchor.boot_id,
+                    }
+                )
+                node.device._owned()
+                with opened(node.device.path, directory=True) as fd:
+                    check(node.device._group(fd) == deny["cgroup"])
+                    self.kernel.current_effective(self.root.fd, fd, self.program)
+                    node.device.kernel.current(fd, ProgramPin(**deny["program"]))
+
+            current()
+            result = census(
+                set(self.policy.protected_majors), original.anchor.cgroup, original.anchor.pid
+            )
+            current()  # Original anchor/root/deny after slow whole-host reads.
+            return result | {
+                "boundary": self.record(),
+                "deny_program": deny["program"],
+                "anchor_invocation": original.service_invocation,
+                "anchor_sha256": digest(original.record()),
+            }
         except Exception:
             raise GPUKernelCustodyError() from None

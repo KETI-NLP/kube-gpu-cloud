@@ -1,6 +1,17 @@
 # 03 — 코드·시험 수정 위치 지도
 
-## v0.441 현재 — canonical bounded Pod 수량과 중앙 metering
+## v0.442 현재 — original Close·native end readback
+
+[설계](../../design/runtime-gpu-allocation-close-v0442.md)/[검증](../../evidence/runtime-gpu-allocation-close-v0442-2026-10-08.json).
+`runtime_gpu_allocation.OriginalGPUAllocationIssuer.close_allocation`: original lock/current/claim·두 native readback·불변 Close다.
+`runtime_gpu_kernel_custody.inspect_end`/신규 `runtime_gpu_allocation_end.census`: same live anchor/root/deny·bounded thread-private cgroup/FD다.
+`evidence.runtime_gpu_allocation`/`runtime_dispatch`: Close codec/prerequisite/불변 sequence/hash·caller Closed/reopen 거절이다.
+`runtime_allocation_publish`: committed Close만 기존 Snapshot/outbox 복구·`runtime_gpu_node`/`runtime_control_transport`: 명시 mTLS close다.
+신규 `test_runtime_gpu_allocation_close`47/`test_runtime_gpu_allocation_end`32·관련16파일 source/새 prefix 각각593 수집/실행/통과다.
+API/schema/native/uv.lock/회계 변경0·claim 유지·actual 변경0·deadline 후/whole-owner 종료 recovery 미완료다.
+다음 original 종료 recovery/독립 release producer→actual P1→same P2/P3/RC다.
+
+## v0.441 이력 — canonical bounded Pod 수량과 중앙 metering
 
 [설계](../../design/bounded-serving-metering-v0441.md)/[검증](../../evidence/bounded-serving-metering-v0441-2026-10-08.json).
 `contracts.serving_resources.pod_quantities`: strict plan 수량/validated binding·기존 aggregate budget·ephemeral/NVIDIA0다.

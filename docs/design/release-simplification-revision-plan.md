@@ -1,6 +1,16 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
-## v0.441 현재 — 중복 수량 계산 제거·정확 검증 유지
+## v0.442 현재 — 정상 종료와 복구·물리 반환 분리
+
+[설계](runtime-gpu-allocation-close-v0442.md)/[검증](../evidence/runtime-gpu-allocation-close-v0442-2026-10-08.json).
+같은 original issuer의 Close를 기존 journal/outbox로 연결했다. 새 원문 발행은 실제 native readback/현재 권한을 요구한다.
+committed Close 복구·재전송은 원문 그대로이며 새 effect/current 권위로 승격하지 않는다. GPU claim/Credit을 해제하지 않는다.
+live anchor 정상 종료만 구현했다. deadline 중지 후/whole-owner recovery와 독립 physical-return/fence는 필수 미완료다.
+신규79 포함 관련 source/새 prefix 각각593 수집/실행/통과·전체12,286 수집만·actual 연결/변경0이다.
+다음 original 종료 recovery/독립 release producer→공식 최신 rollout/current 중앙 적격/same GPU·LWS·전체 반환·정산·멀티노드→P2/P3/RC다.
+같은 승인 host 조합 재질문·NET 확대·SQL/timeout·새 tenant 우회 없음·첫 배포판 미완료다.
+
+## v0.441 이력 — 중복 수량 계산 제거·정확 검증 유지
 
 [설계](bounded-serving-metering-v0441.md)/[검증](../evidence/bounded-serving-metering-v0441-2026-10-08.json).
 완료한 v243 namespace 자원 계약 제안을 반복하지 않고, 현재 bounded compiler와 중앙 metering 사이의 새 확인된 불일치를 수정했다.

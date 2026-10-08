@@ -2,7 +2,15 @@
 
 **개발 인계:** [GPT-5.6-Sol High 상세 인계서](docs/handoff/sol-development/README.md)에서 전체 구조·현재 계약·구현 위치·남은 티켓·시험/환경 복구 안내를 읽는다. 기준 인계는 `bae0e6a` / v0.93 / schema053이고, 최신 구현은 status 상단과 `git log -1`을 따른다.
 
-현재 개발 v0.441/actual AMD node capsule436·제품 image435/schema062: [bounded LWS 중앙 정산 보정](docs/design/bounded-serving-metering-v0441.md).
+현재 개발 v0.442/schema062: [원래 GPU allocator 정상 종료](docs/design/runtime-gpu-allocation-close-v0442.md).
+원래 live anchor/root BPF/member deny와 task/thread/FD를 현재 재검증하고 불변 Close를 기존 journal/outbox/head/ACK에 연결한다.
+claim과 기존 중앙 회계를 유지하며 physical-return/fence/Credit 해제 권위는 만들지 않는다. 관련 source/새 prefix 각각593 수집/실행/통과·신규79는 포함이다.
+원래 terminal·실패/오류/skip0·TEST 증거의 한계는 [검증](docs/evidence/runtime-gpu-allocation-close-v0442-2026-10-08.json)을 따른다.
+전체12,286 수집만·actual 연결/배포0·제품435/node436은 직전 이력이다. deadline 이후/whole-owner 종료 recovery와 독립 release producer는 남아 있다.
+다음 그 필수 P1-O3→공식 최신 rollout/same LWS/GPU/전체 반환/비영 정산·멀티노드→same P2/P3/RC·전체 회귀다.
+[최신 status](docs/design/status.md)를 따른다. 첫 배포판 미완료·동일 승인 host 범위 재질문 없음이다.
+
+이력 개발 v0.441/actual AMD node capsule436·제품 image435/schema062: [bounded LWS 중앙 정산 보정](docs/design/bounded-serving-metering-v0441.md).
 현재 compiler의 임시 저장소·GPU0 표기를 기존 중앙 metering과 동일 자원 계약으로 검증한다. 정확 비교·기존 3 meter/원장/Credit은 유지한다.
 신규71의 소스/새 offline prefix 시험이 통과했다. 관련 회귀 최종 결과는 [검증](docs/evidence/bounded-serving-metering-v0441-2026-10-08.json)을 따른다.
 전체12,207은 수집만이다. actual GET/LIST와 원래 CPU 자료 대조만 수행했고441 실제 배포/권위/정산 수용은 아니다.

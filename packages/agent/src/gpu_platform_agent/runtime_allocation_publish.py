@@ -88,7 +88,10 @@ class RuntimeAllocationPublisher:
         snapshot(value, self.box.registered)
         check(value["session_id"] == self.session_id)
         allocation = value["allocation"]
-        check(self.target.matches_allocation(allocation) and allocation["ended_at"] is None)
+        check(self.target.matches_allocation(allocation))
+        if allocation["ended_at"] is not None:
+            closed = self.authority.journal.state().get("gpu_allocation_close")
+            check(closed is not None and closed["snapshot"] == value)
         check(
             all(
                 allocation[k] == v
@@ -140,6 +143,21 @@ class RuntimeAllocationPublisher:
                 },
             )
             rows, retained = self._prefix()
+        closed = self.authority.journal.state().get("gpu_allocation_close")
+        if closed is not None and len(rows) < closed["snapshot"]["sequence"]:
+            value = closed["snapshot"]
+            check(closed["registered"] == self.box.registered)
+            self._original(value)
+            self.authority.journal.append(
+                "AllocationSnapshot",
+                contract.allocation_record_id(self.authority.journal.binding, value),
+                {
+                    "target_sha256": self.target.sha256,
+                    "registered": self.box.registered,
+                    "snapshot": value,
+                },
+            )
+            rows, retained = self._prefix()
         for row in rows[retained:]:
             self._binding()
             self.box.append(row["snapshot"])
@@ -173,6 +191,8 @@ class RuntimeAllocationPublisher:
                 if sequence <= len(rows):
                     check(value == rows[sequence - 1]["snapshot"])
                     return self._recover()
+                if value["allocation"]["ended_at"] is not None:
+                    return self._recover()  # Only the original issuer's committed Close.
                 check(sequence == len(rows) + 1)
                 before = aware(self.reader.clock())
                 current = lease.current()

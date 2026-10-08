@@ -110,6 +110,7 @@ def replay(bundle, binding, journal_key, expected_head=None):
     operations: dict = {}
     allocation_snapshots: list = []
     gpu_allocation_open = None
+    gpu_allocation_close = None
     gpu_allocation_attempt = None
     gpu_kernel_boundary = None
     deadline_kernel = None
@@ -227,6 +228,21 @@ def replay(bundle, binding, journal_key, expected_head=None):
             validate(payload, binding, operations)
             require(op == record_id(binding, payload))
             gpu_allocation_open = payload
+        elif body["kind"] == "GPUAllocationClose":
+            from gpu_platform_evidence.runtime_gpu_allocation import close_record_id, validate_close
+
+            require(gpu_allocation_open is not None and gpu_allocation_close is None)
+            require(bool(allocation_snapshots))
+            assert gpu_allocation_open is not None
+            validate_close(
+                payload,
+                binding,
+                operations,
+                gpu_allocation_open,
+                allocation_snapshots[-1]["snapshot"],
+            )
+            require(op == close_record_id(binding, payload))
+            gpu_allocation_close = payload
         elif body["kind"] == "SandboxProcess":
             process_snapshot(payload)
             require(sandbox_process is None)
@@ -299,17 +315,34 @@ def replay(bundle, binding, journal_key, expected_head=None):
                 == {key: binding[key] for key in ("cluster_uid", "node_uid", "boot_id")}
             )
             require(op == allocation_record_id(binding, value))
-            require(value["allocation"]["ended_at"] is None)
+            closed = value["allocation"]["ended_at"] is not None
+            require(
+                not closed
+                or gpu_allocation_close is not None
+                and value == gpu_allocation_close["snapshot"]
+            )
+            require(gpu_allocation_close is None or closed)
             if gpu_allocation_open is not None:
                 require(registered == gpu_allocation_open["registered"])
-                require(value["allocation"] == gpu_allocation_open["snapshot"]["allocation"])
+                require(
+                    {k: v for k, v in value["allocation"].items() if k != "ended_at"}
+                    == {
+                        k: v
+                        for k, v in gpu_allocation_open["snapshot"]["allocation"].items()
+                        if k != "ended_at"
+                    }
+                )
                 if not allocation_snapshots:
                     require(value == gpu_allocation_open["snapshot"])
             if allocation_snapshots:
                 old = allocation_snapshots[-1]
                 require(registered == old["registered"])
                 require(value["session_id"] == old["snapshot"]["session_id"])
-                require(value["allocation"] == old["snapshot"]["allocation"])
+                require(old["snapshot"]["allocation"]["ended_at"] is None)
+                require(
+                    {k: v for k, v in value["allocation"].items() if k != "ended_at"}
+                    == {k: v for k, v in old["snapshot"]["allocation"].items() if k != "ended_at"}
+                )
                 require(value["sequence"] == old["snapshot"]["sequence"] + 1)
                 require(value["previous_hash"] == digest(old["snapshot"]))
                 # These are already supplied source timestamps, not journal
@@ -575,6 +608,8 @@ def replay(bundle, binding, journal_key, expected_head=None):
         result["allocation_snapshots"] = allocation_snapshots
     if gpu_allocation_open is not None:
         result["gpu_allocation_open"] = gpu_allocation_open
+    if gpu_allocation_close is not None:
+        result["gpu_allocation_close"] = gpu_allocation_close
     if gpu_allocation_attempt is not None:
         result["gpu_allocation_attempt"] = gpu_allocation_attempt
     if gpu_kernel_boundary is not None:

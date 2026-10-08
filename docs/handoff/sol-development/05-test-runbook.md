@@ -1,6 +1,19 @@
 # 05 — 개발·시험·빌드·증거 기록 실행 안내
 
-## v0.441 현재 — bounded 중앙 정산 회귀·원래 CPU 자료 대조
+## v0.442 현재 — Close 원문·native reader 회귀
+
+[설계](../../design/runtime-gpu-allocation-close-v0442.md)/[검증](../../evidence/runtime-gpu-allocation-close-v0442-2026-10-08.json).
+private `/tmp/gp442.0FouKHD0`: verify/installed_shard/dependencies/protect/publish/audit·원래 Popen/JUnit이다.
+고정1,333·관련16파일·신규79·source/새 offline7제품31의존성 prefix 각각593 수집/실행/통과다.
+원래4 Popen씩 terminal·541.592/523.725초·fail/error/skip0·raw ID590/기존 UUID3 정규화 후593 동일다.
+32경쟁/원문·복사·outbox 전후 응답 유실/metadata restart/revoked raw replay/fork/current drift를 시험한다.
+native reader는 root/BPF/anchor/proc TEST fixture다. thread-private FD/cgroup·unreadable·protect-device FD를 거절한다.
+예비 unpack/anchor cgroup fixture 교정·sandbox proc identity 거절 원문은 별도 보존하며 최종 수에 합산하지 않는다.
+Ruff/format1,169/mypy566·전체467파일12,286 수집만·전체 실행0·새 /tmp PG만이다.
+actual 연결/변경·보존35DB 접촉0·claim/Unknown/Credit 유지·실제 driver/fence/정산 수용0이다.
+다음 deadline/owner 종료 recovery/독립 release 실패·경쟁·재시작→actual same P1→P2/P3/RC·최종 전체 회귀다.
+
+## v0.441 이력 — bounded 중앙 정산 회귀·원래 CPU 자료 대조
 
 [설계](../../design/bounded-serving-metering-v0441.md)/[검증](../../evidence/bounded-serving-metering-v0441-2026-10-08.json).
 private `/tmp/gp441.pDsnJ3CY`: original_history/verify/installed_shard/dependencies/protect/publish/audit·원래 Popen/JUnit이다.

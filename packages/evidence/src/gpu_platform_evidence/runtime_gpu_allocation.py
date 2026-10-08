@@ -6,6 +6,7 @@ from gpu_platform_evidence.node_observation import require, sha, shape
 from gpu_platform_evidence.runtime_allocation import intent_sha256, snapshot_intent
 
 PROFILE = "runtime-gpu-allocation-open/v1"
+CLOSE_PROFILE = "runtime-gpu-allocation-close/v1"
 
 
 def attempt_id(binding, value):
@@ -95,4 +96,58 @@ def validate(value, binding, operations):
             "deadline-stop-timer",
             "deadline-stop-helper",
         }
+    )
+
+
+def close_record_id(binding, value):
+    return digest({"scope": binding, "kind": "GPUAllocationClose", "close": digest(value)})
+
+
+def close_prerequisites(operations):
+    """Recorded outcomes are prerequisites, not kernel/end or return authority."""
+    require(all(entry["exit_code"] is not None for entry in operations.values()))
+    require(operations.get("device-deny", {}).get("exit_code") == 0)
+    require("deadline-stop-anchor" not in operations)
+    if operations.keys() & {"create", "start", "terminate", "kill", "delete"}:
+        require(all(operations.get(op, {}).get("exit_code") == 0 for op in ("kill", "delete")))
+
+
+def validate_close(value, binding, operations, opened, previous):
+    from datetime import datetime
+
+    from gpu_platform_evidence.runtime_dispatch import device_program
+
+    shape(value, "profile target_sha256 open_sha256 proof registered snapshot")
+    require(value["profile"] == CLOSE_PROFILE)
+    require(value["target_sha256"] == binding["target_sha256"])
+    require(value["open_sha256"] == digest(opened))
+    close_prerequisites(operations)
+    proof = value["proof"]
+    shape(
+        proof,
+        "boundary deny_program anchor_invocation anchor_sha256 census_sha256 tasks_examined fds_examined",
+    )
+    require(proof["boundary"] == opened["boundary"])
+    device_program(proof["deny_program"])
+    require(proof["deny_program"] == operations["device-deny"]["program"])
+    require(proof["anchor_invocation"] == operations["deadline-anchor"]["invocations"]["anchor"])
+    sha(proof["anchor_sha256"])
+    sha(proof["census_sha256"])
+    require(type(proof["tasks_examined"]) is int and 1 <= proof["tasks_examined"] <= 65536)
+    require(type(proof["fds_examined"]) is int and 0 <= proof["fds_examined"] <= 1048576)
+    require(value["registered"] == opened["registered"])
+    snapshot(value["snapshot"], value["registered"])
+    raw = value["snapshot"]
+    require(raw["session_id"] == previous["session_id"])
+    require(raw["sequence"] == previous["sequence"] + 1)
+    require(raw["previous_hash"] == digest(previous))
+    require(raw["allocation"]["ended_at"] == raw["observed_at"])
+    require(
+        datetime.fromisoformat(raw["observed_at"])
+        >= datetime.fromisoformat(previous["observed_at"])
+    )
+    require(previous["allocation"] == opened["snapshot"]["allocation"])
+    require(
+        {k: v for k, v in raw["allocation"].items() if k != "ended_at"}
+        == {k: v for k, v in previous["allocation"].items() if k != "ended_at"}
     )

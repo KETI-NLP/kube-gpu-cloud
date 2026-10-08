@@ -331,6 +331,76 @@ class OriginalGPUAllocationIssuer:
         check(self.target.matches_allocation(raw["snapshot"]["allocation"]))
         return True
 
+    def close_allocation(self):
+        """End this ORIGINAL allocator lease after concrete native readback.
+
+        No implicit stop/deny, supplied raw/time, driver-return assertion or
+        claim/credit release. Original claim remains held for independent return
+        review. A retained Close is replayed verbatim after lost response.
+        """
+        try:
+            check(os.getpid() == self.pid)
+            with (
+                self.creation_lease.owner.metadata,
+                self.authority.lease(self.target, "state") as lease,
+            ):
+                self._binding()
+                publisher = RuntimeAllocationPublisher(self.authority, self.target)
+                state = self.authority.journal.state()
+                if state.get("gpu_allocation_close") is not None:
+                    return publisher._recover()
+                opened = state.get("gpu_allocation_open")
+                check(opened is not None)
+                rows, retained = publisher._prefix()
+                if not rows or retained < len(rows):
+                    return publisher._recover()  # Restore pending Open, not a guessed end.
+                self.creation_lease.current()
+                self._claimed()
+                contract.close_prerequisites(state["operations"])
+                before = aware(self.node.handler.clock())
+                validate_current(lease.current(), self.target, launch=False, now=before)
+                proof = self.custody.inspect_end(self.node)
+                current = lease.current()  # Permissions again after whole-host reads.
+                now = aware(self.node.handler.clock())
+                check(now >= before)
+                validate_current(current, self.target, launch=False, now=now)
+                self._binding()
+                self.creation_lease.current()
+                self._claimed()
+                # Do not let slow permission I/O carry a cached census positive.
+                proof = self.custody.inspect_end(self.node)
+                current = lease.current()
+                now = aware(self.node.handler.clock())
+                check(now >= before)
+                validate_current(current, self.target, launch=False, now=now)
+                self._binding()
+                self._claimed()
+                previous = rows[-1]["snapshot"]
+                check(previous["allocation"] == opened["snapshot"]["allocation"])
+                check(now >= datetime.fromisoformat(previous["observed_at"]))
+                value = previous | {
+                    "sequence": previous["sequence"] + 1,
+                    "previous_hash": digest(previous),
+                    "observed_at": now.isoformat(),
+                    "allocation": previous["allocation"] | {"ended_at": now.isoformat()},
+                }
+                payload = {
+                    "profile": contract.CLOSE_PROFILE,
+                    "target_sha256": self.target.sha256,
+                    "open_sha256": digest(opened),
+                    "proof": proof,
+                    "registered": self.reader.box.registered,
+                    "snapshot": value,
+                }
+                self.authority.journal.append(
+                    "GPUAllocationClose",
+                    contract.close_record_id(self.authority.journal.binding, payload),
+                    payload,
+                )
+                return publisher._recover()
+        except Exception:
+            raise GPUAllocationError() from None
+
     def _device_live(self):
         # No DeviceInstaller.inspect/current recursion: this reader owns the
         # allocation bit, while permission is independently masked centrally.

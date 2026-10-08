@@ -1,6 +1,19 @@
 # 06 — 환경·보존·실제 시험·장애 복구 인계
 
-## v0.441 현재 — 정산 자원 계약 보정과 원래 Unknown 경계
+## v0.442 현재 — normal Close와 종료 복구의 경계
+
+[설계](../../design/runtime-gpu-allocation-close-v0442.md)/[검증](../../evidence/runtime-gpu-allocation-close-v0442-2026-10-08.json).
+개발442/schema062·actual 제품435/node436은 직전 확인 이력이다. 이번 cluster/host/DB 연결·변경0·442 actual 배포0이다.
+관련 source/새 prefix 각각593 수집/실행/통과·전체12,286 수집만이며 양성 native fixture를 실제 권위로 표시하지 않는다.
+Close는 같은 live original anchor/cgroup/pidfd/invocation·root BPF/deny·현재 owner/claim/권한을 요구한다.
+committed Close는 원문 그대로 재전송하고 새 fact/effect를 만들지 않는다. raw 유실/whole-owner loss를 source 재생성으로 수리하지 않는다.
+기존 timer/RuntimeMaxSec가 anchor를 중지한 뒤의 복구는 아직 미완료다. 부재/404를 end/물리 반환으로 바꾸지 않는다.
+claim/Unknown/Credit/quota/slot 유지·보존35DB 접촉0·새 /tmp PG만·SQL/lock63/원본11/동결45/native62/history/private76 보존이다.
+같은 승인 hostPID/Unconfined/SYS_CHROOT·SYS_PTRACE·SYS_ADMIN/RO root/RW exact parent는 재질문하지 않는다.
+NET_ADMIN/NET_RAW 확대·privileged helper 우회·SQL/timeout·새 tenant/project 우회 없음이다.
+다음 original deadline/owner 종료 recovery/독립 release producer→공식 최신 rollout/current same LWS/GPU/전체 반환/정산·멀티노드→P2/P3/RC다.
+
+## v0.441 이력 — 정산 자원 계약 보정과 원래 Unknown 경계
 
 [설계](../../design/bounded-serving-metering-v0441.md)/[검증](../../evidence/bounded-serving-metering-v0441-2026-10-08.json).
 개발441/schema062와 actual 제품435/AMD capsule436를 구분한다. 실제441 rollout/source/host/resource 변경0이다.
