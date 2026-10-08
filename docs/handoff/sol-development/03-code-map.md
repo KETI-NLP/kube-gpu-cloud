@@ -1,6 +1,15 @@
 # 03 — 코드·시험 수정 위치 지도
 
-## v0.449 현재 — 기존 GPU admission/end의 file-backed VMA gate
+## v0.450 현재 — original driver·physical fact·trusted 세 source 구성
+
+[설계](../../design/runtime-gpu-physical-fact-v0450.md)/[검증](../../evidence/runtime-gpu-physical-fact-v0450-2026-10-08.json).
+[driver](../../../packages/agent/src/gpu_platform_agent/runtime_gpu_driver.py)는 root ELF/full hash/실제 C function mapping·device inode·ALL mode3를 확인한다.
+[physical issuer](../../../packages/agent/src/gpu_platform_agent/runtime_gpu_physical_fact.py)/[codec](../../../packages/evidence/src/gpu_platform_evidence/runtime_gpu_physical_fact.py)는 원래 claim/Closed/end·FD/VMA와 독립 source/current 권한을 묶는다.
+[공식 sources](../../../packages/agent/src/gpu_platform_agent/runtime_gpu_release_sources.py)는 host execution v3/prepare_native의 original Open 뒤 기존 세 concrete issuer를 설치한다.
+기존 private release 엔진·dispatch replay·mTLS/outbox/중앙 usage/release를 확장했다. 새 SQL/key/회계기 없음이다.
+신규 driver39/physical38/source13 TEST다. 다음은 root 정책에서 original observer 접근/수명·실제 집행/반환 수용이다. 현재 fixture는 actual authority가 아니다.
+
+## v0.449 이력 — 기존 GPU admission/end의 file-backed VMA gate
 
 [설계](../../design/runtime-gpu-mappings-v0449.md)/[검증](../../evidence/runtime-gpu-mappings-v0449-2026-10-08.json).
 새 [bounded VMA reader](../../../packages/agent/src/gpu_platform_agent/runtime_gpu_mappings.py)는 `/proc/TID/map_files` 실제 rdev와 전체 budget을 검사한다.

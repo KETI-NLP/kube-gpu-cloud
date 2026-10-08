@@ -1,6 +1,14 @@
 # GPU Platform — Python API/CLI 개발 저장소
 
-## v0.449 현재 — GPU FD close 뒤 VMA 검사
+## v0.450 현재 — original ALL driver·독립 physical 원문·세 source 배선
+
+[현재 상태](docs/design/status.md)/[설계](docs/design/runtime-gpu-physical-fact-v0450.md)/[검증](docs/evidence/runtime-gpu-physical-fact-v0450-2026-10-08.json).
+기존 original creator·kernel end·독립 source를 signed journal/outbox/head/ACK·중앙 경로에 연결했다. v3 시작은 원래 Open 뒤 세 issuer를 묶는다.
+신규90·관련27파일 source/새 offline prefix 각각 **1,035 수집/실행/통과**·fail/error/skip0이다. 전체12,740은 수집만이다.
+실제 현재 pilot 신원/API/exec 권한은 읽기 전용 재확인했지만 실제 반환·정산·P2/P3/RC/첫 배포판은 미수용이다.
+다음은 original observer의 root device 접근·수명 경계 구현/시험→공식 실제 집행·GPU 반환/중앙 정산이다. 동일 승인 재질문/Unknown 우회 없음이다.
+
+## v0.449 이력 — GPU FD close 뒤 VMA 검사
 
 [현재 상태](docs/design/status.md)/[설계](docs/design/runtime-gpu-mappings-v0449.md)/[검증](docs/evidence/runtime-gpu-mappings-v0449-2026-10-08.json).
 기존 GPU admission/end에 모든 task의 실제 file-backed mapping rdev 검사를 연결했다. unreadable/경쟁/누락은 반환이 아니다.

@@ -1,6 +1,18 @@
 # 05 — 개발·시험·빌드·증거 기록 실행 안내
 
-## v0.449 현재 — fixed VMA source/새 offline prefix 검증
+## v0.450 현재 — 고정 driver/physical/source 코드의 source·새 prefix 시험
+
+[설계](../../design/runtime-gpu-physical-fact-v0450.md)/[검증](../../evidence/runtime-gpu-physical-fact-v0450-2026-10-08.json).
+최종 private `/tmp/gp450.agTTqhNU`: 고정1,360·관련27파일·각 original6 Popen terminal/JUnit·7제품31잠금 의존성 offline wheel이다.
+source/새 prefix 각각 **1,035 수집/실행/통과**·fail/error/skip0·raw case ID1,035 동일·제품 module408은 새 prefix다.
+신규90(driver39/physical38/source13). 실제 local TEST ELF/ctypes mapping/locks·original pidfd/fork/SQLite/outbox/mTLS·새 /tmp PG 기존 API ACK/철회 회귀다.
+GPU/root/PID1/kernel 양성은 TEST다. retired decoder와 기존 custody 회귀는 actual retired physical producer end-to-end 수용이 아니다.
+Ruff/format1,196/mypy583 통과다. 전체477파일 **12,740 수집만**·최신 전체 회귀 실행0이다.
+예비 `/tmp/gp450.dg2PzDtp`는 두 mode 각각1,033 수집/938실행/851pass/87error다. 기존 offline Go cache 선언 누락을 진단하고 남은 exact TEST4 process를 SIGINT/fixture 정리했다.
+예비 각 original6 Popen은 terminal이며 미실행95/부분 JUnit을 final에 합산하지 않는다. network를 켜지 않고 기존 잠금 TEST cache로 보정했다.
+실제 driver/kernel 반환·root 정책의 observer 접근·LWS 비영 정산·공식 P2/P3/RC는 별도 미완료다. 보존35DB/Unknown 변경0이다.
+
+## v0.449 이력 — fixed VMA source/새 offline prefix 검증
 
 [설계](../../design/runtime-gpu-mappings-v0449.md)/[검증](../../evidence/runtime-gpu-mappings-v0449-2026-10-08.json).
 private `/tmp/gp449.YjguRvlE`: fixed1,352·관련17파일667 case·원래4 Popen씩 source/installed cohort·7제품31의존성 offline wheel이다.

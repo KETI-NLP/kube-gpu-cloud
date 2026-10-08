@@ -1,6 +1,15 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
-## v0.449 현재 — 불완전한 FD-only 종료 검사 보완
+## v0.450 현재 — 기존 원문 엔진·공식 시작 경로 재사용
+
+[설계](runtime-gpu-physical-fact-v0450.md)/[검증](../evidence/runtime-gpu-physical-fact-v0450-2026-10-08.json).
+original ALL driver/end/independent physical source를 기존 journal/outbox/head/ACK·중앙 경로에 연결하고 v3 시작에서 Open 뒤 세 issuer를 묶었다.
+새 회계기/DB/schema/key·일반 observer 사업·선택 기능을 만들지 않았다. source/새 prefix 각각1,035 통과·전체12,740 수집만이다.
+global framebuffer used/free0이나 whole-host census freeze를 요구하지 않는다. incomplete/unsupported/신원 교체는 성공으로 바꾸지 않는다.
+실제 root 정책 아래 original observer 접근/수명은 아직 미수용이다. 이 필수 실행 경계를 구현·시험하며 wildcard/creator adoption/Unknown 우회로 단순화하지 않는다.
+다음 최소 original observer 접근→실제 공식 GPU 집행/반환·중앙 정산→same P2→P3/RC다. 동일 승인 범위는 재질문하지 않고 종료 조건은 유지한다.
+
+## v0.449 이력 — 불완전한 FD-only 종료 검사 보완
 
 [설계](runtime-gpu-mappings-v0449.md)/[검증](../evidence/runtime-gpu-mappings-v0449-2026-10-08.json).
 기존 경로의 필수 VMA 검사를 연결했다. 새로운 회계기·권위·일반 observer 사업·권한 확대가 아니다.

@@ -61,6 +61,7 @@ from gpu_platform_agent.scoped_runtime_guard import aware
 
 PROFILE = "gpu-platform-original-gpu-host-execution/v1"
 INFRASTRUCTURE_PROFILE = "gpu-platform-original-gpu-host-execution/v2"
+RELEASE_PROFILE = "gpu-platform-original-gpu-host-execution/v3"
 
 
 class GPUHostExecutionError(ValueError):
@@ -143,13 +144,16 @@ def inputs(value):
         raw = canonical(value)
         check(len(raw) <= 1048576)
         value = json.loads(raw)
-        infrastructure = value.get("profile") == INFRASTRUCTURE_PROFILE
+        infrastructure = value.get("profile") in {INFRASTRUCTURE_PROFILE, RELEASE_PROFILE}
+        releases = value.get("profile") == RELEASE_PROFILE
         shape(
             value,
             "profile binding allocation_plan start_before source permission kubernetes native sandbox gpu network caller rpc protected_majors"
-            + (" infrastructure" if infrastructure else ""),
+            + (" infrastructure" if infrastructure else "")
+            + (" driver release_sources" if releases else ""),
+            # Driver and source identities are trusted startup inputs, never RPC facts.
         )
-        check(value["profile"] in {PROFILE, INFRASTRUCTURE_PROFILE})
+        check(value["profile"] in {PROFILE, INFRASTRUCTURE_PROFILE, RELEASE_PROFILE})
         binding = WorkloadBinding.model_validate(value["binding"])
         plan = allocation.intent_plan(value["allocation_plan"])
         check(
@@ -161,6 +165,14 @@ def inputs(value):
         check(plan["attempt_id"] == str(binding.attempt_id))
         check(plan["node_uid"] == str(binding.nodes[plan["rank"]].uid))
         target = _target(value)
+        if releases:
+            from gpu_platform_evidence import runtime_gpu_driver as driver_contract
+
+            from gpu_platform_agent.runtime_gpu_release_sources import inputs as release_inputs
+
+            driver_contract.declaration(value["driver"])
+            check(value["driver"]["scope"] == asdict(target.scope))
+            release_inputs(value["release_sources"])
         if infrastructure:
             infrastructure_contract.declaration(value["infrastructure"])
             check(value["infrastructure"]["scope"] == asdict(target.scope))
@@ -341,6 +353,7 @@ class OriginalGPUHostExecution:
         self.sandbox_lease = self.gpu_lease = self.preparation = None
         self.sandbox = self.gpu = self.native_inputs = None
         self.infrastructure = None
+        self.driver = self.release_sources = None
         self.sandbox_rpc = self.create_rpc = self.start_rpc = None
         self.sandbox_target = self.application_target = None
         self.pid, self.lock = os.getpid(), threading.Lock()
@@ -432,6 +445,10 @@ class OriginalGPUHostExecution:
                 self.gpu.current()
             if self.infrastructure is not None:
                 self.infrastructure.current()
+            if self.driver is not None:
+                self.driver.current()
+            if self.release_sources is not None:
+                self.release_sources.current()
             for service in (self.sandbox, self.gpu):
                 if service is not None:
                     check(not service.errors)
@@ -543,7 +560,7 @@ class OriginalGPUHostExecution:
                 )
                 self._retain("gpu_lease", self.gpu_lease)
                 ancestor = self.runtime.host.groups["parent"].inspect().inode
-                if v["profile"] == INFRASTRUCTURE_PROFILE:
+                if v["profile"] in {INFRASTRUCTURE_PROFILE, RELEASE_PROFILE}:
                     self.infrastructure = OriginalGPUInfrastructure(
                         owner,
                         v["infrastructure"],
@@ -556,6 +573,20 @@ class OriginalGPUHostExecution:
                 else:
                     check(owner.gpu_infrastructure is None)
                     policy = DeviceBoundaryPolicy(tuple(v["protected_majors"]), 2, ancestor)
+                if v["profile"] == RELEASE_PROFILE:
+                    from gpu_platform_agent.runtime_gpu_driver import OriginalGPUDriverInventory
+                    from gpu_platform_agent.runtime_gpu_release_sources import (
+                        OriginalGPUReleaseSources,
+                    )
+
+                    self.driver = OriginalGPUDriverInventory(
+                        owner, GPUMap.from_record(g["mapping"]), v["driver"]
+                    )
+                    self._retain("driver", self.driver)
+                    self.release_sources = OriginalGPUReleaseSources(
+                        owner, self.driver, v["release_sources"]
+                    )
+                    self._retain("release_sources", self.release_sources)
                 self.native_inputs = OriginalGPUHostNativeInputs(
                     self.runtime,
                     self.gpu_lease,
@@ -707,6 +738,10 @@ class OriginalGPUHostExecution:
                 self.network.close()
             if self.infrastructure is not None:
                 self.infrastructure.close()
+            if self.release_sources is not None:
+                self.release_sources.close()
+            if self.driver is not None:
+                self.driver.close()
             if self.source is not None:
                 self.source.close()
             self.closed = self.closed_pin = True

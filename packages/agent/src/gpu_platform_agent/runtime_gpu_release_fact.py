@@ -39,6 +39,7 @@ def _mode(issuer):
     from gpu_platform_evidence import (
         runtime_gpu_fence_fact as fence,
     )
+    from gpu_platform_evidence import runtime_gpu_physical_fact as physical
 
     from gpu_platform_agent.runtime_gpu_deadline_fact import (
         GPUDeadlineFactError,
@@ -47,6 +48,10 @@ def _mode(issuer):
     from gpu_platform_agent.runtime_gpu_fence_fact import (
         GPUFenceFactError,
         OriginalGPULaunchFenceFactIssuer,
+    )
+    from gpu_platform_agent.runtime_gpu_physical_fact import (
+        GPUPhysicalFactError,
+        OriginalGPUPhysicalReleaseFactIssuer,
     )
 
     modes = {
@@ -65,6 +70,14 @@ def _mode(issuer):
             "gpu_fence_facts",
             "launch_fence",
             GPUFenceFactError,
+        ),
+        OriginalGPUPhysicalReleaseFactIssuer: (
+            physical,
+            "GPUPhysicalReleaseFact",
+            "gpu_physical_fact_issuer",
+            "gpu_physical_facts",
+            "physical_release",
+            GPUPhysicalFactError,
         ),
     }
     check(type(issuer) in modes)
@@ -246,6 +259,18 @@ class _OriginalGPUReleaseFactIssuer:
     def _same(self, first, second):
         if self.capability == "independent_deadline":
             return first == second
+        if self.capability == "physical_release":
+
+            def stable(value):
+                return value | {
+                    "end": {
+                        k: v
+                        for k, v in value["end"].items()
+                        if k not in {"census_sha256", "tasks_examined", "fds_examined"}
+                    }
+                }
+
+            return stable(first) == stable(second)
         return first["readback"] == second["readback"] and {
             k: v
             for k, v in first["fence"].items()
@@ -257,6 +282,15 @@ class _OriginalGPUReleaseFactIssuer:
         }
 
     def _evidence(self, readback, now, state):
+        if self.capability == "physical_release":
+            return {
+                "released_at": state["gpu_allocation_close"]["snapshot"]["allocation"]["ended_at"],
+                "checked_at": now.isoformat(),
+                "allocation_absent": True,
+                "process_absent": True,
+                "all_allocations_enumerated": True,
+                "witness_accepted": True,
+            }
         if self.capability == "independent_deadline":
             return {
                 "deadline_at": self.target.binding.deadline.isoformat(),
@@ -353,10 +387,13 @@ class _OriginalGPUReleaseFactIssuer:
                     "source": self.policy,
                     "fact": raw,
                     "kernel_sha256": digest(state["deadline_kernel"]),
-                    "readback": last
-                    if self.capability == "independent_deadline"
-                    else last["readback"],
                 }
+                if self.capability == "physical_release":
+                    payload.update(last)
+                else:
+                    payload["readback"] = (
+                        last if self.capability == "independent_deadline" else last["readback"]
+                    )
                 if self.capability == "launch_fence":
                     payload["fence"] = last["fence"]
                 self.contract.validate(

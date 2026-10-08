@@ -511,6 +511,12 @@ class OriginalGPUHostRuntime:
                 node, creation_lease, policy, bootstrap_sha256=bootstrap_sha256
             )
             issuer.allocate()
+            sources = self.owner.gpu_release_sources
+            if sources is not None:
+                from gpu_platform_agent.runtime_gpu_release_sources import OriginalGPUReleaseSources
+
+                check(type(sources) is OriginalGPUReleaseSources and sources.owner is self.owner)
+                sources.bind(node, bootstrap_sha256)
             caller_scope()
             self.current()
 

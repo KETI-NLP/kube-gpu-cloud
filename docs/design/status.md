@@ -1,4 +1,26 @@
-# v0.449 현재 — 닫힌 GPU FD 뒤 남는 VMA 검사·actual ALL capability
+# v0.450 현재 — original ALL driver·독립 physical 원문·공식 세 source 배선
+
+[설계](runtime-gpu-physical-fact-v0450.md)/[검증](../evidence/runtime-gpu-physical-fact-v0450-2026-10-08.json).
+기준 `275fc4e449c5d0bf9a23613269797ba755325de5`/개발450/schema062. 원래 driver/end/claim·독립 current source를 기존 signed journal/outbox/head/ACK·중앙 경로에 연결했다.
+root ELF/full hash/held FD·실제 C function executable mapping inode·원래 device node·GPU UUID/minor/count·ALL mode3를 고정한다.
+partial/unsupported/unavailable/MIG/변경/초과는 deny하며 init 직후 신원 소실에도 원래 shutdown을 사용한다. 새 observer/reset/회계기/SQL/key 없음이다.
+live/명시 retired end·protected FD/VMA·원래 root/member/PID1/current 권한을 remote/native I/O 뒤 재검사한다. safe census churn은 허용한다.
+원래 driver를 닫아도 committed raw만 복구하며 fresh fact를 재구성하지 않는다. current/CAS/멱등/불변 이력/원자 회계·감사를 유지한다.
+trusted host execution v3가 원래 Open 뒤 deadline/fence/physical 세 source를 묶는다. 부분 설치를 먼저 보존하고 설치·ACK로 claim/Unknown/Credit/quota/slot을 해제하지 않는다.
+신규90·고정1,360·관련27파일 source/새 offline prefix 각각 **1,035 수집/실행/통과**·fail/error/skip0이다.
+각 original6 Popen terminal/JUnit·raw case ID1,035 동일·7제품31잠금 의존성 offline wheel·제품 module408은 새 prefix다. TEST bridge이며 공식 P2 여정은 아니다.
+Ruff/format1,196/mypy583 통과다. 전체477파일 **12,740은 수집만**·최신 전체 회귀 실행0이다.
+실제 local TEST C ABI/ctypes mapping·original pidfd/SQLite/outbox/경쟁/fork/mTLS·새 /tmp PG 기존 API raw ACK/철회를 시험했다. GPU/root/PID1/kernel 긍정은 TEST다.
+retired decoder/기존 custody 회귀는 actual retired physical producer end-to-end 수용이 아니다. 실제 물리 반환/비영 정산/멀티노드는 미수용이다.
+예비 두 mode는 각1,033수집/938실행/851pass/87error다. offline Go TEST cache 선언 누락을 보정하고 exact TEST4 process를 SIGINT/fixture 정리했다. 각6 Popen terminal/부분 JUnit을 보존하며 final에 합산하지 않는다.
+실제 같은 pilot cluster/system namespace/node/boot/helper·기존 API Pod/Service·exec 권한을 읽기 전용 재확인했다. node exec·host/resource/credential/DB/Unknown 변경0이다.
+현재 중앙 source/allocation authority는 미검증이고 제품435/node436은 보존 이력이다. SQL/lock63·원본11/동결45/native62/history·449 private91/보존35DB 접촉0을 유지한다.
+**다음 필수 P1-O3는 original observer의 root device 접근/수명 구현·실패/재시작 시험**이다. 현재 root policy는 managed parent/명시 세 infrastructure만 허용하므로 경계 밖 creator의 NVML init/query는 거절될 수 있다.
+helper exec/SYS_ADMIN/TEST ELF를 device 접근 권위로 취급하지 않는다. pin 뒤 creator 이동/adoption·root/name wildcard·foreign kill 없이 최소 원래 신원/수명을 root 정책/current FD/VMA 계약에 연결한다.
+이어 공식 v3/current 중앙 적격·독립 provenance·실제 root/member 집행·GPU 부분/종료/DMA/재시작→same LWS 전체 반환/비영 정산·정상 receipt/CAS claim lifecycle/멀티노드→same P2→P3/RC·최종 전체 회귀다.
+첫 배포판 미완료·완료한 ALL capability probe/로컬 배선을 반복하지 않는다. 동일 승인 재질문/NET 확대/Unknown·새 tenant/project 우회 없음이다.
+
+# v0.449 이력 — 닫힌 GPU FD 뒤 남는 VMA 검사·actual ALL capability
 
 [설계](runtime-gpu-mappings-v0449.md)/[검증](../evidence/runtime-gpu-mappings-v0449-2026-10-08.json).
 기준 `0f069271695daf0d15c0e7120488f7ab0b2226fb`/개발449/schema062.

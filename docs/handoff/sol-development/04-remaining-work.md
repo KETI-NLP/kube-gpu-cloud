@@ -1,6 +1,21 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
-## v0.449 현재 — P1-O3 VMA 검사 연결·actual ALL capability
+## v0.450 현재 — P1-O3 local driver/physical 원문·v3 배선
+
+[설계](../../design/runtime-gpu-physical-fact-v0450.md)/[검증](../../evidence/runtime-gpu-physical-fact-v0450-2026-10-08.json).
+기준 `275fc4e449c5d0bf9a23613269797ba755325de5`/개발450/schema062. original ALL/end/independent source→기존 journal/outbox/head/ACK/중앙 경로를 구현했다.
+신규90·관련27파일 source/새 prefix 각각1,035 수집/실행/통과·fail/error/skip0이다. 전체12,740은 수집만이다.
+실제 current pilot UID/boot/helper/API/exec metadata만 확인했다. 최신 actual rollout/physical authority/비영 정산은 미수용이다.
+
+1. **다음 필수 P1-O3:** original observer의 root device 접근/수명을 kernel 정책과 current FD/VMA 계약에 연결한다. 현재 root program은 managed parent/명시 세 infrastructure만 허용하므로 경계 밖 creator의 NVML init/query는 거절될 수 있다.
+   pin 후 creator 이동/adoption·root/name wildcard·임의 observer whitelist를 쓰지 않는다. 최소 원래 신원/권한·철회/PID·cgroup 재사용/재시작/부분·실패를 시험하고 승인된 범위와 영향 대조를 기록한다.
+2. **actual P1:** 공식 v3 설치/current 중앙 적격·독립 source provenance→실제 root/member 집행·supported GPU contextless VMM/DMA/부분/종료/재시작→same 사용자 LWS 전체 반환·기존 비영 중앙 정산.
+   중앙 수용 receipt/CAS/불변 이력에 따른 정상 claim lifecycle·멀티노드/진척/ETA/중지/drain까지 수용한다. source ACK로 claim/Unknown을 해제하지 않는다.
+3. **same P2→P3:** offline TLS/분리 DB/migrate→DB-owner bootstrap→check/실제 API·CLI·worker 여정→운영/복구/RPO/RTO/RC·최종 전체 회귀다.
+
+완료한 ALL capability probe·로컬 세 source 배선·O1/O2를 다시 구현하지 않는다. 첫 배포판 미완료·동일 승인 재질문/NET 확대/보존35DB·Unknown/새 tenant·project 우회 없음이다.
+
+## v0.449 이력 — P1-O3 VMA 검사 연결·actual ALL capability
 
 [설계](../../design/runtime-gpu-mappings-v0449.md)/[검증](../../evidence/runtime-gpu-mappings-v0449-2026-10-08.json).
 기준 `0f069271695daf0d15c0e7120488f7ab0b2226fb`/개발449/schema062.

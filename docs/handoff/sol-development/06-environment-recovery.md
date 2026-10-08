@@ -1,6 +1,17 @@
 # 06 — 환경·보존·실제 시험·장애 복구 인계
 
-## v0.449 현재 — 같은 pilot의 VMA/NVML read capability
+## v0.450 현재 — original driver/원문 복구와 실제 scope 재확인
+
+[설계](../../design/runtime-gpu-physical-fact-v0450.md)/[검증](../../evidence/runtime-gpu-physical-fact-v0450-2026-10-08.json).
+실제 원래 cluster/system namespace/node/boot/helper·기존 API Pod/Service와 system namespace exec 권한을 읽기 전용 재확인했다.
+node exec/서비스·자원·자격·DB·Unknown 변경0이다. 중앙 source/allocation authority는 재검증하지 않았고 제품435/node436은 보존 이력이다.
+원래 creator/library/function mapping/device inode가 바뀌거나 ALL query가 실패하면 fresh physical 원문을 발행하지 않는다.
+닫힌 원래 driver에서도 committed raw만 기존 source/current 파일/claim/prefix로 복구한다. 새 key/epoch/owner로 과거 missing proof를 만들지 않는다.
+v3 설치의 부분 original source는 creator slot에 먼저 보존한다. 설치/ACK로 claim·예약·Credit/quota/slot을 해제하지 않는다.
+root 정책 아래 original observer의 device 접근은 아직 미수용이다. helper exec/SYS_ADMIN/TEST C ABI로 실제 접근·반환을 주장하지 않는다.
+SQL/lock63·원본11/동결45/native62/history·449 private91 보존/보존35DB 접촉0이다. 다음 최소 observer 접근/수명→actual P1→same P2/P3다.
+
+## v0.449 이력 — 같은 pilot의 VMA/NVML read capability
 
 [설계](../../design/runtime-gpu-mappings-v0449.md)/[검증](../../evidence/runtime-gpu-mappings-v0449-2026-10-08.json).
 기존 same workstation1/helper/boot/system namespace·pods/exec 권한을 전후 재검사했다. 새 host observer/서비스/정책/NET 권한은 만들지 않았다.

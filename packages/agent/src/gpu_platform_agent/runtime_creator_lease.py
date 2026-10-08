@@ -97,6 +97,8 @@ class OriginalDaemonCreator:
             # Never clear this deny-only reference on metadata restart/close.
             self.gpu_boundary_installer = None
             self.gpu_infrastructure = None
+            self.gpu_driver_inventory = None
+            self.gpu_release_sources = None
             self.gpu_host_admission = self.gpu_host_admission_pin = None
             self.policy = self._policy()
             self.current()

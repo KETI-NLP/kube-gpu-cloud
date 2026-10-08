@@ -1,6 +1,14 @@
 # GPT-5.6-Sol High 개발 인계서
 
-## v0.449 현재 — VMA gate·actual driver ALL capability
+## v0.450 현재 — 독립 physical 원문·공식 v3 세 source 연결
+
+[최신 상태](../../design/status.md)/[설계](../../design/runtime-gpu-physical-fact-v0450.md)/[검증](../../evidence/runtime-gpu-physical-fact-v0450-2026-10-08.json).
+기준 `275fc4e449c5d0bf9a23613269797ba755325de5`/개발450/schema062. original ALL driver/end/source→기존 원문·중앙 경로의 로컬 구현이다.
+신규90·고정1,360·관련 source/새 prefix 각각1,035 수집/실행/통과다. 전체12,740은 수집만이며 실제 GPU/정산 수용이 아니다.
+실제 같은 pilot UID/boot/helper/API/exec를 읽기 전용 확인했다. actor의 root device 접근은 별도 필수 gate이며 SYS_ADMIN/TEST ELF로 대체하지 않는다.
+다음 original observer 최소 device 접근/수명·실패/재시작→공식 actual P1→same P2→P3다. 원래 claim/Unknown/중앙 회계/보존 자료·동일 승인 범위를 유지한다.
+
+## v0.449 이력 — VMA gate·actual driver ALL capability
 
 [최신 상태](../../design/status.md)/[설계](../../design/runtime-gpu-mappings-v0449.md)/[검증](../../evidence/runtime-gpu-mappings-v0449-2026-10-08.json).
 기준 `0f069271695daf0d15c0e7120488f7ab0b2226fb`/개발449/schema062.

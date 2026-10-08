@@ -34,6 +34,8 @@ OPERATIONS = frozenset(
         "release-deadline-recover",
         "release-fence",
         "release-fence-recover",
+        "release-physical",
+        "release-physical-recover",
         "create",
         "start",
         "terminate",
