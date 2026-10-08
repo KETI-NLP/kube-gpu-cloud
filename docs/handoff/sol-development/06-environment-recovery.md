@@ -1,6 +1,16 @@
 # 06 — 환경·보존·실제 시험·장애 복구 인계
 
-## v0.450 현재 — original driver/원문 복구와 실제 scope 재확인
+## v0.451 현재 — original placement/idle·불확실 session 복구 경계
+
+[설계](../../design/runtime-gpu-observer-boundary-v0451.md)/[검증](../../evidence/runtime-gpu-observer-boundary-v0451-2026-10-08.json).
+driver는 기존 새 SELF의 pre-pin managed creator placement를 요구한다. 이미 pin한 owner를 이동/adopt하거나 root 예외를 추가하지 않는다.
+unknown shutdown/종료 후 protected FD/VMA·incomplete idle은 latch하며 같은 driver 새 init은 불가다. claim을 해제하지 않는다.
+committed raw만 기존 원래 source/current custody로 복구한다. 새 owner/key/epoch/session로 누락/반환을 만들지 않는다.
+같은 actual UID/boot/helper/API·exec를 재확인한 뒤 latest SELF reader 성공이다. exec1/driver0/attach0/host·자격·DB·Unknown 변경0이다.
+기존 node436 의존성 standalone reader를 공식451 배포/root device 접근·GPU 반환으로 표시하지 않는다. 다음은 공식 v3/current 중앙 적격·actual 집행이다.
+SQL/lock63·원본11/동결45/native62/history·450 private162/보존35DB 접촉0을 유지한다. 같은 승인 범위는 재질문하지 않는다.
+
+## v0.450 이력 — original driver/원문 복구와 실제 scope 재확인
 
 [설계](../../design/runtime-gpu-physical-fact-v0450.md)/[검증](../../evidence/runtime-gpu-physical-fact-v0450-2026-10-08.json).
 실제 원래 cluster/system namespace/node/boot/helper·기존 API Pod/Service와 system namespace exec 권한을 읽기 전용 재확인했다.

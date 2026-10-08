@@ -1,6 +1,17 @@
 # 05 — 개발·시험·빌드·증거 기록 실행 안내
 
-## v0.450 현재 — 고정 driver/physical/source 코드의 source·새 prefix 시험
+## v0.451 현재 — final SELF scanner 보정 뒤 source/새 prefix
+
+[설계](../../design/runtime-gpu-observer-boundary-v0451.md)/[검증](../../evidence/runtime-gpu-observer-boundary-v0451-2026-10-08.json).
+최종 private `/tmp/gp451final.uzyzk9Dn`: 고정1,361·관련28파일/1,064 case·original6 Popen씩·7제품31잠금 의존성 offline wheel이다.
+source/새 offline prefix 각각 **1,064 수집/실행/통과**·fail/error/skip0·원래 Popen terminal/JUnit·case ID를 대조했다. Ruff/format1,197/mypy583 통과다.
+신규29(observer23/기존 driver6). 기존 real pidfd/S1/child·real SELF listing FD와 TEST placement/GPU/driver ABI를 구분한다.
+전체478파일 **12,769은 수집만**이다. TEST dependency/scripts bridge이며 공식 P2 여정/actual 배포가 아니다.
+예비 `/tmp/gp451.p0OWEgbk`는 SELF listdir 문제 발견 뒤 exact original TEST10만 SIGINT했다. source699/installed622 실행·각 original6 terminal이며 부분 JUnit을 최종 수에 합산하지 않는다.
+actual same helper 최신 SELF FD/VMA reader 성공·exec1/driver0/attach0/변경0이다. 공식 placement/root device 접근·GPU 반환/정산은 별도 다음 시험이다.
+보존35DB를 접촉하지 않고 기존 API 관련 회귀는 새 /tmp PostgreSQL을 쓴다. 최종 통과 수는 아래 검증 JSON과 최신 status에서 확인한다.
+
+## v0.450 이력 — 고정 driver/physical/source 코드의 source·새 prefix 시험
 
 [설계](../../design/runtime-gpu-physical-fact-v0450.md)/[검증](../../evidence/runtime-gpu-physical-fact-v0450-2026-10-08.json).
 최종 private `/tmp/gp450.agTTqhNU`: 고정1,360·관련27파일·각 original6 Popen terminal/JUnit·7제품31잠금 의존성 offline wheel이다.

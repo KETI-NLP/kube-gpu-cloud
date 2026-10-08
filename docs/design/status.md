@@ -1,4 +1,24 @@
-# v0.450 현재 — original ALL driver·독립 physical 원문·공식 세 source 배선
+# v0.451 현재 — 기존 pre-pin observer 배치·FD/VMA session 종료 경계
+
+[설계](runtime-gpu-observer-boundary-v0451.md)/[검증](../evidence/runtime-gpu-observer-boundary-v0451-2026-10-08.json).
+기준 `c43c93b4faa2d588f544a08e585e7796ed55a46a`/개발451/schema062.
+기존 parent→SELF creator 배치→원래 handles→daemon→owner 순서를 driver의 exact original admission/current gate에 연결했다.
+root BPF 예외·새 observer·권한·SQL/key/회계기 없음이다. 이미 pin한 creator를 이동/adopt하지 않는다.
+NVML session 전/후 SELF의 모든 task protected FD/VMA·birth/cgroup을 검사한다. unknown shutdown/종료 후 불완전 검사에는 원래 driver uncertainty latch/새 init deny다.
+SELF listdir가 자신의 닫힌 listing FD를 포함하는 실제 결함을 확인하고 held scandir로 보정했다. 실제 소실/읽기 실패/경쟁은 skip하지 않는다.
+원래 claim/committed raw·source/current 권한·중앙 usage/release/원장/Credit/CAS/멱등/불변 이력/원자 회계·감사를 유지한다.
+신규29·고정1,361·관련28파일 최종 source/새 offline prefix 각각 **1,064 수집/실행/통과**·fail/error/skip0이다.
+각 original6 Popen terminal/JUnit·case ID를 대조했다. 7제품31잠금 의존성 offline wheel·TEST bridge이며 공식 P2 여정은 아니다.
+Ruff/format1,197/mypy583 통과다. 전체478파일 **12,769은 수집만**·최신 전체 회귀 실행0이다.
+예비 original6 Popen씩은 terminal이다. exact TEST10개만 SIGINT했고 실제 workload 신호0·예비 partial 결과를 최종 수에 합산하지 않는다.
+actual 같은 cluster/system namespace/node/boot/helper/API/exec 권한을 재확인하고 최신 SELF FD/VMA 함수가 성공했다.
+node exec1·NVML/driver0·root/member attach0·host/resource/credential/DB/Unknown 변경0이다. 기존 node436 의존성 standalone reader이며 공식451 배포/placement/root device 접근 수용은 아니다.
+SQL/lock63·원본11/동결45/native62/history·450 private162 보존/보존35DB 접촉0이다. 제품435/node436은 보존 이력이다.
+**다음 필수 P1-O3:** 공식 v3 pre-pin original 배치/current 중앙 적격·독립 source 출처→actual root/member 집행·NVML 종료/철회/재시작·GPU VMM/DMA/부분/전체 반환을 수용한다.
+이어 same LWS 비영 중앙 정산·수용 receipt/CAS claim lifecycle·멀티노드→same P2 공식 사용자 여정→P3 운영/장애/복구/RC·최종 전체 회귀다.
+첫 팀 배포판 미완료다. 완료한 local observer/ALL capability를 반복하지 않고 동일 승인 재질문/NET 확대·Unknown/새 tenant·project 우회를 하지 않는다.
+
+# v0.450 이력 — original ALL driver·독립 physical 원문·공식 세 source 배선
 
 [설계](runtime-gpu-physical-fact-v0450.md)/[검증](../evidence/runtime-gpu-physical-fact-v0450-2026-10-08.json).
 기준 `275fc4e449c5d0bf9a23613269797ba755325de5`/개발450/schema062. 원래 driver/end/claim·독립 current source를 기존 signed journal/outbox/head/ACK·중앙 경로에 연결했다.

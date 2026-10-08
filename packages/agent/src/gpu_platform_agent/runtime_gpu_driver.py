@@ -18,7 +18,9 @@ from gpu_platform_evidence import runtime_gpu_driver as contract
 
 from gpu_platform_agent.gpu_device_spec import DeviceNode, GPUMap
 from gpu_platform_agent.runtime_creator_lease import OriginalDaemonCreator
+from gpu_platform_agent.runtime_gpu_host_admission import OriginalGPUHostAdmission
 from gpu_platform_agent.runtime_gpu_infrastructure import OriginalGPUInfrastructure
+from gpu_platform_agent.runtime_gpu_mappings import observer_idle
 from gpu_platform_agent.scoped_runc import file_identity, opened
 from gpu_platform_agent.systemd_private_manager import thread_namespaces
 
@@ -76,6 +78,7 @@ class OriginalGPUDriverInventory:
     def __init__(self, owner, mapping, declaration):
         self.fd = None
         self.closed = self.bound = False
+        self.session_uncertain = False
         try:
             check(type(owner) is OriginalDaemonCreator and type(mapping) is GPUMap)
             contract.declaration(declaration)
@@ -87,6 +90,11 @@ class OriginalGPUDriverInventory:
                 and ctypes.sizeof(_Detail) == 24
             )
             self.owner, self.mapping, self.pid = owner, mapping, os.getpid()
+            self.admission = owner.gpu_host_admission
+            check(
+                type(self.admission) is OriginalGPUHostAdmission and self.admission.owner is owner
+            )
+            self.admission.observer_current()
             self.raw = canonical(declaration)
             self.mapping_raw = canonical(mapping.record())
             self.infrastructure = owner.gpu_infrastructure
@@ -148,6 +156,7 @@ class OriginalGPUDriverInventory:
             self.raw,
             self.pid,
             self.infrastructure,
+            self.admission,
             self.fd,
             self.identity,
             self.library,
@@ -164,11 +173,12 @@ class OriginalGPUDriverInventory:
             else self.owner.gpu_driver_inventory is None
         )
         check(self.owner.gpu_infrastructure is self.infrastructure)
+        check(self.owner.gpu_host_admission is self.admission and not self.session_uncertain)
+        self.admission.observer_current()
         check(canonical(self.mapping.record()) == self.mapping_raw)
         original_nodes = tuple(n for n in self.mapping.nodes if n.path.startswith("/dev/nvidia"))
         check(tuple(DeviceNode.capture(n.path) for n in original_nodes) == original_nodes)
         check(thread_namespaces() == self.owner.creator_identity.namespaces)
-        self.owner._current()
         check(file_identity(os.fstat(self.fd)) == self.identity)
         with opened(json.loads(self.raw)["library"], directory=False) as fd:
             check(file_identity(os.fstat(fd)) == self.identity)
@@ -199,7 +209,14 @@ class OriginalGPUDriverInventory:
     def current(self):
         self._local()
         self.infrastructure.current()
+        self._idle()
         self._local()
+
+    def _idle(self):
+        observer_idle(
+            self.owner.creator_identity,
+            {n.major for n in self.mapping.nodes if n.path.startswith("/dev/nvidia")},
+        )
 
     def _call(self, name, *args):
         self._local()
@@ -273,8 +290,15 @@ class OriginalGPUDriverInventory:
                 result = shutdown()
                 if result == 0:
                     initialized = False
+                else:
+                    self.session_uncertain = True
                 self._local()
                 check(result == 0)
+                try:
+                    self._idle()
+                except Exception:
+                    self.session_uncertain = True
+                    raise
                 self.current()  # Complete source/Pod/PID1 current checks after device I/O.
                 return record
             except Exception:
@@ -287,8 +311,11 @@ class OriginalGPUDriverInventory:
                     # identity was lost. Never reconnect, reset or regrant.
                     if shutdown is not None:
                         try:
-                            shutdown()
+                            if shutdown() != 0:
+                                self.session_uncertain = True
+                            self._idle()
                         except Exception:
+                            self.session_uncertain = True
                             raise GPUDriverError() from None
 
     def _processes(self, handle):

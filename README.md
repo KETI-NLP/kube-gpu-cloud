@@ -1,6 +1,14 @@
 # GPU Platform — Python API/CLI 개발 저장소
 
-## v0.450 현재 — original ALL driver·독립 physical 원문·세 source 배선
+## v0.451 현재 — original observer의 기존 배치·session 종료 검사
+
+[현재 상태](docs/design/status.md)/[설계](docs/design/runtime-gpu-observer-boundary-v0451.md)/[검증](docs/evidence/runtime-gpu-observer-boundary-v0451-2026-10-08.json).
+새 observer/root 예외 없이 기존 pre-pin SELF 배치를 driver에 연결했다. session 외부의 private FD/VMA·불확실 종료를 deny한다.
+신규29·관련28파일 source/새 offline prefix 각각 **1,064 수집/실행/통과**다. 전체12,769은 수집만이다.
+같은 실제 pilot의 최신 SELF FD/VMA reader가 성공했다. 실제 root device 접근/GPU 반환·정산·P2/P3/첫 배포판 수용은 아니다.
+다음 공식 v3 배치/현재 중앙 적격·독립 source·actual root/member 집행→GPU 전체 반환·비영 중앙 정산이다. 동일 승인 재질문/Unknown 우회 없음이다.
+
+## v0.450 이력 — original ALL driver·독립 physical 원문·세 source 배선
 
 [현재 상태](docs/design/status.md)/[설계](docs/design/runtime-gpu-physical-fact-v0450.md)/[검증](docs/evidence/runtime-gpu-physical-fact-v0450-2026-10-08.json).
 기존 original creator·kernel end·독립 source를 signed journal/outbox/head/ACK·중앙 경로에 연결했다. v3 시작은 원래 Open 뒤 세 issuer를 묶는다.

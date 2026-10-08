@@ -1,6 +1,15 @@
 # 03 — 코드·시험 수정 위치 지도
 
-## v0.450 현재 — original driver·physical fact·trusted 세 source 구성
+## v0.451 현재 — 기존 observer 배치·SELF FD/VMA/latch
+
+[설계](../../design/runtime-gpu-observer-boundary-v0451.md)/[검증](../../evidence/runtime-gpu-observer-boundary-v0451-2026-10-08.json).
+[admission](../../../packages/agent/src/gpu_platform_agent/runtime_gpu_host_admission.py)의 observer_current는 기존 pre-pin SELF placement·같은 host/runtime/owner/handles/current를 검사한다.
+[driver](../../../packages/agent/src/gpu_platform_agent/runtime_gpu_driver.py)는 이를 native I/O에 연결하고 unknown shutdown/idle 실패를 latch한다.
+[reader](../../../packages/agent/src/gpu_platform_agent/runtime_gpu_mappings.py)의 observer_idle은 held scandir·모든 task protected FD/VMA·birth/cgroup을 검사한다.
+[observer23 시험](../../../tests/test_runtime_gpu_observer.py)과 기존 driver 신규6을 추가했다. root compiler/native/회계/SQL/key는 바꾸지 않았다.
+다음은 기존 공식 v3 original 배치와 current source/중앙 적격·root/member/device 접근의 actual 수용이다.
+
+## v0.450 이력 — original driver·physical fact·trusted 세 source 구성
 
 [설계](../../design/runtime-gpu-physical-fact-v0450.md)/[검증](../../evidence/runtime-gpu-physical-fact-v0450-2026-10-08.json).
 [driver](../../../packages/agent/src/gpu_platform_agent/runtime_gpu_driver.py)는 root ELF/full hash/실제 C function mapping·device inode·ALL mode3를 확인한다.

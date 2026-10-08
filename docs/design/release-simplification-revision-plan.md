@@ -1,6 +1,14 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
-## v0.450 현재 — 기존 원문 엔진·공식 시작 경로 재사용
+## v0.451 현재 — 기존 pre-pin 배치 재사용·SELF 검사 자체 결함 보정
+
+[설계](runtime-gpu-observer-boundary-v0451.md)/[검증](../evidence/runtime-gpu-observer-boundary-v0451-2026-10-08.json).
+원래 SELF는 기존 PID1/S1 경로에서 managed parent 아래로 배치한 뒤 pin한다. driver에 이 전제를 강제해 별도 observer/root 예외 확대를 피했다.
+SELF listdir의 자기 closed FD 문제는 held scandir로 고쳤다. 실제 소실을 무조건 skip하거나 실패를 정상 반환으로 바꾸지 않았다.
+session 외부의 private FD/VMA/identity·unknown shutdown latch는 기존 중앙 경로를 보호하는 필수 실행 경계다. 새 회계/SQL/key/선택 기능 없음이다.
+actual standalone SELF reader와 공식 placement/root device 접근·GPU 반환/정산은 구분한다. 다음 actual P1→same P2→P3/RC의 종료 조건은 유지한다.
+
+## v0.450 이력 — 기존 원문 엔진·공식 시작 경로 재사용
 
 [설계](runtime-gpu-physical-fact-v0450.md)/[검증](../evidence/runtime-gpu-physical-fact-v0450-2026-10-08.json).
 original ALL driver/end/independent physical source를 기존 journal/outbox/head/ACK·중앙 경로에 연결하고 v3 시작에서 Open 뒤 세 issuer를 묶었다.

@@ -1,6 +1,14 @@
 # GPT-5.6-Sol High 개발 인계서
 
-## v0.450 현재 — 독립 physical 원문·공식 v3 세 source 연결
+## v0.451 현재 — pre-pin original observer·session 종료 경계
+
+[최신 상태](../../design/status.md)/[설계](../../design/runtime-gpu-observer-boundary-v0451.md)/[검증](../../evidence/runtime-gpu-observer-boundary-v0451-2026-10-08.json).
+기준 `c43c93b4faa2d588f544a08e585e7796ed55a46a`/개발451/schema062. 기존 placement/admission을 driver에 연결하고 자기 protected FD/VMA와 uncertain session을 검사한다.
+신규29·고정1,361·관련 source/새 prefix 각각1,064 수집/실행/통과다. 전체12,769은 수집만이다.
+actual same helper에서 최신 SELF reader 성공·exec1/driver0/attach0/DB·Unknown 변경0이다. 공식 v3 실제 root device 접근/반환·정산 수용은 아니다.
+다음은 그 공식 actual P1과 중앙 정산/멀티노드→same P2→P3다. 승인된 동일 범위와 원래 claim/중앙 회계/보존 경계를 유지한다.
+
+## v0.450 이력 — 독립 physical 원문·공식 v3 세 source 연결
 
 [최신 상태](../../design/status.md)/[설계](../../design/runtime-gpu-physical-fact-v0450.md)/[검증](../../evidence/runtime-gpu-physical-fact-v0450-2026-10-08.json).
 기준 `275fc4e449c5d0bf9a23613269797ba755325de5`/개발450/schema062. original ALL driver/end/source→기존 원문·중앙 경로의 로컬 구현이다.

@@ -1,6 +1,20 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
-## v0.450 현재 — P1-O3 local driver/physical 원문·v3 배선
+## v0.451 현재 — local original observer 경계 완료·actual 공식 설치부터
+
+[설계](../../design/runtime-gpu-observer-boundary-v0451.md)/[검증](../../evidence/runtime-gpu-observer-boundary-v0451-2026-10-08.json).
+기존 공식 시작의 pre-pin SELF placement를 driver에 강제하고 session 외부 private FD/VMA·불확실 종료를 deny한다. 새 root 예외/observer/회계기 없음이다.
+신규29·관련 source/새 prefix 각각1,064 수집/실행/통과·fail/error/skip0이다. 전체12,769은 수집만이다.
+actual standalone SELF reader 성공은 공식 v3 root device 접근·독립 source 권위·GPU 반환 수용이 아니다.
+
+1. **다음 필수 P1-O3 actual:** 공식 v3 pre-pin original 배치/current 중앙 적격·독립 source provenance·원래 root/member 집행을 실제로 수용한다.
+   실제 NVML init/query/shutdown·철회/재시작/부분/종료 후 GPU contextless VMM/queued DMA/full-return을 검사한다. old root/부재/TEST/ACK를 새 권위로 adopt하지 않는다.
+2. **same 사용자 P1:** LWS 모든 allocation 반환·기존 비영 중앙 정산·수용 receipt/CAS·불변 이력에 따른 정상 claim lifecycle·멀티노드/진척/ETA/중지/drain을 수용한다.
+3. **same P2→P3:** 공식 offline TLS/분리 DB/migrate→DB-owner bootstrap→check/API·CLI·worker 사용자 여정→운영/장애/복구/RPO/RTO/RC·고정 RC 최종 전체 회귀다.
+
+완료한 local observer/ALL capability·O1/O2를 반복하지 않는다. 동일 승인 재질문/NET 확대·보존35DB/Unknown 해제·새 tenant/project 우회 없음이다. 첫 팀 배포판 미완료다.
+
+## v0.450 이력 — P1-O3 local driver/physical 원문·v3 배선
 
 [설계](../../design/runtime-gpu-physical-fact-v0450.md)/[검증](../../evidence/runtime-gpu-physical-fact-v0450-2026-10-08.json).
 기준 `275fc4e449c5d0bf9a23613269797ba755325de5`/개발450/schema062. original ALL/end/independent source→기존 journal/outbox/head/ACK/중앙 경로를 구현했다.

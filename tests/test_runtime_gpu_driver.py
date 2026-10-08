@@ -21,6 +21,7 @@ import pytest
 from gpu_platform_agent import runtime_gpu_driver as module
 from gpu_platform_agent.gpu_device_spec import DeviceNode
 from gpu_platform_agent.runtime_creator_lease import OriginalDaemonCreator
+from gpu_platform_agent.runtime_gpu_host_admission import OriginalGPUHostAdmission
 from gpu_platform_agent.runtime_gpu_infrastructure import OriginalGPUInfrastructure
 from gpu_platform_evidence import runtime_gpu_driver as contract
 from gpu_platform_evidence.allocation_lifecycle import NodeScope
@@ -39,7 +40,7 @@ void TEST_set(unsigned value,unsigned pid){fault=value;observer=pid;}
 unsigned TEST_starts(void){return starts;}
 unsigned TEST_stops(void){return stops;}
 int nvmlInit_v2(void){starts++;return fault==1?1:0;}
-int nvmlShutdown(void){stops++;return 0;}
+int nvmlShutdown(void){stops++;return fault==17?1:0;}
 int nvmlSystemGetDriverVersion(char *b,unsigned n){strncpy(b,fault==2?"999.99":"610.43.02",n);return 0;}
 int nvmlDeviceGetCount_v2(unsigned *n){*n=fault==3?2:1;return 0;}
 int nvmlDeviceGetHandleByIndex_v2(unsigned n,void **h){(void)n;*h=(void *)(uintptr_t)(fault==4?0:1);return 0;}
@@ -90,6 +91,13 @@ def backend(tmp_path, monkeypatch):
             raise OSError("TEST original permission lost")
 
     owner.current = owner._current = TEST_current
+    admission = object.__new__(OriginalGPUHostAdmission)
+    admission.owner = owner
+    owner.gpu_host_admission = admission
+    # Explicit TEST pre-pin host-placement/current and protected-FD/VMA ports.
+    # Dedicated observer tests exercise the real gates separately.
+    monkeypatch.setattr(OriginalGPUHostAdmission, "observer_current", lambda _: TEST_current())
+    monkeypatch.setattr(module, "observer_idle", lambda *_: None)
     infra = object.__new__(OriginalGPUInfrastructure)
     infra.owner = owner
     infra.TEST_declaration = declared()
@@ -282,6 +290,56 @@ def test_original_device_node_drift_denies_without_driver_io(backend, monkeypatc
     with pytest.raises(module.GPUDriverError):
         driver.inventory()
     assert native.TEST_starts() == native.TEST_stops() == 0
+
+
+@pytest.mark.parametrize("change", ["admission", "uncertain"])
+def test_original_observer_placement_slot_and_uncertain_session_deny(backend, change):
+    driver, native, _, _, owner = backend
+    if change == "admission":
+        owner.gpu_host_admission = object()
+    else:
+        driver.session_uncertain = True
+    with pytest.raises(module.GPUDriverError):
+        driver.inventory()
+    assert native.TEST_starts() == native.TEST_stops() == 0
+
+
+def test_unknown_shutdown_is_latched_no_new_session_or_claim_release(backend):
+    driver, native, _, _, owner = backend
+    native.TEST_set(17, os.getpid())
+    with pytest.raises(module.GPUDriverError):
+        driver.inventory()
+    assert driver.session_uncertain and native.TEST_starts() == 1
+    assert native.TEST_stops() == 2  # One original cleanup attempt, no re-init.
+    native.TEST_set(0, os.getpid())
+    with pytest.raises(module.GPUDriverError):
+        driver.inventory()
+    assert native.TEST_starts() == 1 and owner.gpu_driver_inventory is driver
+
+
+@pytest.mark.parametrize("when", ["before", "after", "failure-cleanup"])
+def test_retained_or_unreadable_observer_FD_VMA_denies_and_cleanup_latches(
+    backend, monkeypatch, when
+):
+    driver, native, *_ = backend
+
+    def TEST_retained(*_):
+        if when == "before" or native.TEST_starts():
+            raise OSError("TEST retained GPU FD/VMA, no device contents")
+
+    monkeypatch.setattr(module, "observer_idle", TEST_retained)
+    if when == "failure-cleanup":
+        native.TEST_set(2, os.getpid())
+    with pytest.raises(module.GPUDriverError):
+        driver.inventory()
+    if when == "before":
+        assert not driver.session_uncertain and native.TEST_starts() == native.TEST_stops() == 0
+    else:
+        assert driver.session_uncertain and native.TEST_starts() == native.TEST_stops() == 1
+        monkeypatch.setattr(module, "observer_idle", lambda *_: None)
+        with pytest.raises(module.GPUDriverError):
+            driver.inventory()
+        assert native.TEST_starts() == 1
 
 
 @pytest.mark.parametrize(
