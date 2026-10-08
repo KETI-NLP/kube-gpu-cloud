@@ -319,136 +319,141 @@ def _snapshot(dsn, spec, authority):
         connection.execute("SET LOCAL statement_timeout='20s'")
         readonly = connection.execute("SHOW transaction_read_only").fetchone()
         _require(readonly and readonly["transaction_read_only"] == "on", "ReadOnlyDatabaseRequired")
-        snapshot_at = _one(
-            connection, "SELECT clock_timestamp() AS now", (), "DatabaseClockUnavailable"
-        )["now"]
-        migrations = verify_schema_connection(connection)
-        group = _one(
-            connection,
-            "SELECT * FROM control.serving_groups WHERE id=%s",
-            (spec["group_id"],),
-            "ServingGroupMismatch",
-        )
-        _require(
-            str(group["tenant_id"]) == spec["tenant_id"]
-            and str(group["project_id"]) == spec["project_id"]
-            and str(group["attempt_id"]) == spec["attempt_id"]
-            and group["state"] == "Settled"
-            and group["lws_uid"] is not None
-            and group["binding"].get("cluster_uid") == authority["cluster_uid"],
-            "ServingGroupMismatch",
-        )
-        settlement = _one(
-            connection,
-            ServingMetering.SELECT + " WHERE s.group_id=%s AND s.id=%s",
-            (group["id"], spec["settlement_id"]),
-            "ServingSettlementMismatch",
-        )
-        _require(settlement["state"] == "Approved", "ServingSettlementMismatch")
-        repository = ServingMetering(connection)
-        latest = _one(
-            connection,
-            "SELECT sequence FROM control.serving_usage_candidate_provenance WHERE group_id=%s ORDER BY sequence DESC LIMIT 1",
-            (group["id"],),
-            "ServingUsageCandidateMissing",
-        )
-        usage_candidate = repository.candidate(group["id"], latest["sequence"])
-        release_candidate = repository.release_candidate(settlement["id"])
-        if usage_candidate is None:
-            raise ValueError("ServingUsageCandidateMissing")
-        if release_candidate is None:
-            raise ValueError("ServingReleaseCandidateMissing")
-        release_snapshot = release_candidate["snapshot"]
-        usage_snapshot = usage_candidate["snapshot"]
-        _require(
-            release_snapshot["provenance"][:4] == usage_snapshot["provenance"]
-            and release_snapshot["release_projection"]["body"]["challenge_hash"]
-            == settlement["body_hash"]
-            and usage_candidate["body_hash"] == settlement["body"]["report_hash"],
-            "ServingCandidateChainChanged",
-        )
-        authority_rows = _authority_provenance(authority, release_snapshot)
-        for source in authority["sources"]:
-            _source_current(connection, source, spec, authority)
-        runtime = ServingObservations(connection).release_candidate_sources_current(
-            group, release_snapshot, lock=False
-        )
-        _require(not runtime["reasons"] and len(runtime["sources"]) == 2, "RuntimeSourceNotCurrent")
-        sources = connection.execute(
-            "SELECT * FROM control.serving_meter_sources WHERE group_id=%s ORDER BY kind",
-            (group["id"],),
+        return snapshot_connection(connection, spec, authority)
+
+
+def snapshot_connection(connection, spec, authority):
+    """Same existing reconciliation on a caller-owned snapshot; never commits."""
+    snapshot_at = _one(
+        connection, "SELECT clock_timestamp() AS now", (), "DatabaseClockUnavailable"
+    )["now"]
+    migrations = verify_schema_connection(connection)
+    group = _one(
+        connection,
+        "SELECT * FROM control.serving_groups WHERE id=%s",
+        (spec["group_id"],),
+        "ServingGroupMismatch",
+    )
+    _require(
+        str(group["tenant_id"]) == spec["tenant_id"]
+        and str(group["project_id"]) == spec["project_id"]
+        and str(group["attempt_id"]) == spec["attempt_id"]
+        and group["state"] == "Settled"
+        and group["lws_uid"] is not None
+        and group["binding"].get("cluster_uid") == authority["cluster_uid"],
+        "ServingGroupMismatch",
+    )
+    settlement = _one(
+        connection,
+        ServingMetering.SELECT + " WHERE s.group_id=%s AND s.id=%s",
+        (group["id"], spec["settlement_id"]),
+        "ServingSettlementMismatch",
+    )
+    _require(settlement["state"] == "Approved", "ServingSettlementMismatch")
+    repository = ServingMetering(connection)
+    latest = _one(
+        connection,
+        "SELECT sequence FROM control.serving_usage_candidate_provenance WHERE group_id=%s ORDER BY sequence DESC LIMIT 1",
+        (group["id"],),
+        "ServingUsageCandidateMissing",
+    )
+    usage_candidate = repository.candidate(group["id"], latest["sequence"])
+    release_candidate = repository.release_candidate(settlement["id"])
+    if usage_candidate is None:
+        raise ValueError("ServingUsageCandidateMissing")
+    if release_candidate is None:
+        raise ValueError("ServingReleaseCandidateMissing")
+    release_snapshot = release_candidate["snapshot"]
+    usage_snapshot = usage_candidate["snapshot"]
+    _require(
+        release_snapshot["provenance"][:4] == usage_snapshot["provenance"]
+        and release_snapshot["release_projection"]["body"]["challenge_hash"]
+        == settlement["body_hash"]
+        and usage_candidate["body_hash"] == settlement["body"]["report_hash"],
+        "ServingCandidateChainChanged",
+    )
+    authority_rows = _authority_provenance(authority, release_snapshot)
+    for source in authority["sources"]:
+        _source_current(connection, source, spec, authority)
+    runtime = ServingObservations(connection).release_candidate_sources_current(
+        group, release_snapshot, lock=False
+    )
+    _require(not runtime["reasons"] and len(runtime["sources"]) == 2, "RuntimeSourceNotCurrent")
+    sources = connection.execute(
+        "SELECT * FROM control.serving_meter_sources WHERE group_id=%s ORDER BY kind",
+        (group["id"],),
+    ).fetchall()
+    _require(
+        len(sources) == 2
+        and {row["kind"] for row in sources} == {"usage", "release"}
+        and all(not row["disabled"] for row in sources),
+        "ServingMeterSourceRevoked",
+    )
+    _identity_current(connection, group, settlement, sources)
+    execution = _one(
+        connection,
+        """SELECT a.phase,a.health,a.release_state,w.desired,w.coordinator,w.credit_enforced,
+        r.state AS reservation_state FROM control.attempts a
+        JOIN control.workloads w ON w.id=a.workload_id
+        JOIN control.reservations r ON r.attempt_id=a.id WHERE a.id=%s""",
+        (group["attempt_id"],),
+        "ServingExecutionStateMismatch",
+    )
+    _require(
+        execution["phase"] == "Finished"
+        and execution["health"] == "Healthy"
+        and execution["release_state"] == "ReleaseVerified"
+        and execution["desired"] == "Cancel"
+        and execution["coordinator"] == "serving-lws"
+        and execution["credit_enforced"] is True
+        and execution["reservation_state"] == "Released",
+        "ServingExecutionStateMismatch",
+    )
+    accounting = _accounting(connection, group["attempt_id"])
+    ledger_check = _ledger(connection)
+    credit_check = _credit(connection)
+    _require(
+        ledger_check["ledger_recomputed"] and credit_check["credit_recomputed"],
+        "CentralAccountingReconciliationFailed",
+    )
+    audits = {
+        row["action"]
+        for row in connection.execute(
+            "SELECT action FROM control.audit WHERE project_id=%s AND detail->>'group_id'=%s",
+            (group["project_id"], str(group["id"])),
         ).fetchall()
-        _require(
-            len(sources) == 2
-            and {row["kind"] for row in sources} == {"usage", "release"}
-            and all(not row["disabled"] for row in sources),
-            "ServingMeterSourceRevoked",
-        )
-        _identity_current(connection, group, settlement, sources)
-        execution = _one(
-            connection,
-            """SELECT a.phase,a.health,a.release_state,w.desired,w.coordinator,w.credit_enforced,
-            r.state AS reservation_state FROM control.attempts a
-            JOIN control.workloads w ON w.id=a.workload_id
-            JOIN control.reservations r ON r.attempt_id=a.id WHERE a.id=%s""",
-            (group["attempt_id"],),
-            "ServingExecutionStateMismatch",
-        )
-        _require(
-            execution["phase"] == "Finished"
-            and execution["health"] == "Healthy"
-            and execution["release_state"] == "ReleaseVerified"
-            and execution["desired"] == "Cancel"
-            and execution["coordinator"] == "serving-lws"
-            and execution["credit_enforced"] is True
-            and execution["reservation_state"] == "Released",
-            "ServingExecutionStateMismatch",
-        )
-        accounting = _accounting(connection, group["attempt_id"])
-        ledger_check = _ledger(connection)
-        credit_check = _credit(connection)
-        _require(
-            ledger_check["ledger_recomputed"] and credit_check["credit_recomputed"],
-            "CentralAccountingReconciliationFailed",
-        )
-        audits = {
-            row["action"]
-            for row in connection.execute(
-                "SELECT action FROM control.audit WHERE project_id=%s AND detail->>'group_id'=%s",
-                (group["project_id"], str(group["id"])),
-            ).fetchall()
+    }
+    _require(
+        {
+            "serving-metering.report",
+            "serving-metering.challenge",
+            "serving-metering.attest",
+            "serving-metering.decide",
         }
-        _require(
-            {
-                "serving-metering.report",
-                "serving-metering.challenge",
-                "serving-metering.attest",
-                "serving-metering.decide",
-            }
-            <= audits,
-            "ServingSettlementAuditMissing",
-        )
-        return {
-            "schema_version": SCHEMA_VERSION,
-            "migration_count": migrations,
-            "database_snapshot_at": snapshot_at.isoformat(),
-            "tenant_id": spec["tenant_id"],
-            "project_id": spec["project_id"],
-            "group_id": spec["group_id"],
-            "attempt_id": spec["attempt_id"],
-            "settlement_id": spec["settlement_id"],
-            "lws_uid": str(group["lws_uid"]),
-            "usage_candidate_digest": usage_candidate["candidate_digest"],
-            "release_candidate_digest": release_candidate["candidate_digest"],
-            "authority_provenance_digest": digest(authority_rows),
-            **accounting,
-            "central_ledger_recomputed": True,
-            "central_credit_recomputed": True,
-            "current_runtime_sources_verified": True,
-            "current_authority_sources_verified": True,
-            "current_reviewer_authority_verified": True,
-            "audit_chain_present": True,
-        }
+        <= audits,
+        "ServingSettlementAuditMissing",
+    )
+    return {
+        "schema_version": SCHEMA_VERSION,
+        "migration_count": migrations,
+        "database_snapshot_at": snapshot_at.isoformat(),
+        "tenant_id": spec["tenant_id"],
+        "project_id": spec["project_id"],
+        "group_id": spec["group_id"],
+        "attempt_id": spec["attempt_id"],
+        "settlement_id": spec["settlement_id"],
+        "lws_uid": str(group["lws_uid"]),
+        "usage_candidate_digest": usage_candidate["candidate_digest"],
+        "release_candidate_digest": release_candidate["candidate_digest"],
+        "authority_provenance_digest": digest(authority_rows),
+        **accounting,
+        "central_ledger_recomputed": True,
+        "central_credit_recomputed": True,
+        "current_runtime_sources_verified": True,
+        "current_authority_sources_verified": True,
+        "current_reviewer_authority_verified": True,
+        "audit_chain_present": True,
+    }
 
 
 def _write_receipt(path, value):

@@ -1,6 +1,14 @@
 # 03 — 코드·시험 수정 위치 지도
 
-## v0.452 현재 — 공식 최신 byte 설치·코드 변경 없음
+## v0.453 현재 — 중앙 receipt contract·기존 bridge 검증 재사용
+
+[설계](../../design/runtime-settlement-receipt-v0453.md)/[검증](../../evidence/runtime-settlement-receipt-v0453-2026-10-08.json).
+[닫힌 계약](../../../packages/evidence/src/gpu_platform_evidence/runtime_settlement_receipt.py)/[동일 UoW adapter](../../../packages/server/src/gpu_platform/adapters/postgres/runtime_settlement_receipt.py)는 원래 allocation·current source와 snapshot을 묶는다.
+[기존 runtime policy service](../../../packages/server/src/gpu_platform/application/runtime_permissions.py)/[API](../../../packages/server/src/gpu_platform/transport/runtime_permissions.py)/[reader](../../../packages/agent/src/gpu_platform_agent/runtime_permission_reader.py)를 확장했다.
+[bridge](../../../packages/server/src/gpu_platform/entrypoints/serving_settlement_bridge.py)의 같은 snapshot_connection 본문을 재사용한다. 새 accounting 경로·SQL/source/key는 없다.
+신규83+Credit numeric 경계3·관련21파일이다. 다음 original S1/journal·claim CAS 정상 lifecycle이며 reader 성공만으로 제거하는 코드는 없다.
+
+## v0.452 이력 — 공식 최신 byte 설치·코드 변경 없음
 
 [설계](../../design/runtime-offline-node-current-v0452.md)/[검증](../../evidence/runtime-offline-node-current-v0452-2026-10-08.json).
 기존 [prepare](../../../scripts/prepare_runtime_pilot_inputs.py)/[installer](../../../scripts/install_runtime_pilot_inputs.py)와 직전 검증 wheel을 재사용했다.

@@ -1,6 +1,14 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
-## v0.452 현재 — 승인 재질문 없이 기존 offline 도구로 실제 설치
+## v0.453 현재 — 기존 검증 함수 재사용·금액과 native 신원 경계 분리
+
+[설계](runtime-settlement-receipt-v0453.md)/[검증](../evidence/runtime-settlement-receipt-v0453-2026-10-08.json).
+중앙 receipt는 기존 bridge/회계 검증의 동일 함수를 재사용한다. 새 원장·회계기·상태 권위·DB/source/key를 만들지 않는다.
+금액 decoder는 기존 Credit numeric(38)을 보존한다. native machine-word 상한으로 이미 유효한 금액의 복구를 막는 조건은 제거했다.
+Approved projection은 native grant가 아니다. 여섯 native bit false·원래 claim 유지·현재 권한/원문/반환 증거 경계를 낮추지 않는다.
+다음 기존 S1/journal 정상 claim CAS·실패/경쟁/재시작→same actual P1→P2→P3/RC다. 선택 기능·완료한 byte 설치/observer 반복·동일 승인 재질문 없음이다.
+
+## v0.452 이력 — 승인 재질문 없이 기존 offline 도구로 실제 설치
 
 [설계](runtime-offline-node-current-v0452.md)/[검증](../evidence/runtime-offline-node-current-v0452-2026-10-08.json).
 같은 승인 보안 사양/namespace/노드/host parent에서 기존 공식 prepare/install만 재사용했다. 새로운 observer/회계기/SQL/key/NET 권한은 없다.

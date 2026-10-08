@@ -1,6 +1,14 @@
 # GPU Platform — Python API/CLI 개발 저장소
 
-## v0.452 현재 — 최신 offline node 설치·현재 중앙 적격
+## v0.453 현재 — 중앙 정산 수용 receipt·원래 실행 바인딩
+
+[설계](docs/design/runtime-settlement-receipt-v0453.md)/[검증](docs/evidence/runtime-settlement-receipt-v0453-2026-10-08.json).
+기존 bridge 검증·원장/Credit을 재사용한 operator-only 읽기 API와 agent reader를 구현했다. 새 회계/SQL/source/key 없음이다.
+원래 allocation/현재 source·head·reviewer·nonce와 닫힌 응답을 대조하며 native CEILING 여섯 bit는 모두 false다. receipt만으로 claim을 해제하지 않는다.
+신규86·고정1,366·관련21파일516 case의 최종 source/새 prefix 결과는 검증 JSON을 따른다. 전체12,855는 수집만이다.
+다음 S1/journal intent/result·원래 claim CAS·실패/경쟁/재시작 복구→actual GPU/LWS 비영 정산·멀티노드→same P2/P3다. 첫 배포판 미완료다.
+
+## v0.452 이력 — 최신 offline node 설치·현재 중앙 적격
 
 [설계](docs/design/runtime-offline-node-current-v0452.md)/[검증](docs/evidence/runtime-offline-node-current-v0452-2026-10-08.json).
 최신 고정 소스의 공식 capsule을 같은 pilot 노드에 설치하고 659 payload/27 CLI·세 observer 모듈 해시를 확인했다.

@@ -1,6 +1,17 @@
 # 05 — 개발·시험·빌드·증거 기록 실행 안내
 
-## v0.452 현재 — 실제 offline 설치·중앙 전후 검증
+## v0.453 현재 — 최종 중앙 receipt·기존 Credit 숫자 도메인 시험
+
+[설계](../../design/runtime-settlement-receipt-v0453.md)/[검증](../../evidence/runtime-settlement-receipt-v0453-2026-10-08.json).
+final private `/tmp/gp453final.M7rZpXSx`: 고정1,366·관련21파일516 case·source/새 prefix 각 original6 Popen이다.
+신규86(API39/contract43/Pending·legacy4)·기존 source/release/central/unknown/native 회귀를 함께 실행한다. 최종 terminal/JUnit/case ID/실제 수는 검증 JSON을 따른다.
+실제 새 /tmp PG/API/UoW·signed raw와 TEST GPU/root/kernel 양성을 구분한다. 32경쟁·service object 재생성은 실제 host 재시작 수용이 아니다.
+Credit numeric(38)/2**63/최대값을 보존하며 bool/불일치/범위 밖·nonce/shape/head/current/응답 유실을 검사한다.
+예비 `/tmp/gp453.cT50h3zn`의 각513·분할/실패는 최종에 합산하지 않는다. 원래 각6 Popen terminal 뒤 금액 도메인만 보정했다.
+Ruff/format1,202/mypy585·전체481파일12,855 수집만/전체 실행0이다. TEST scripts/dependencies bridge이지 공식 P2·실제 GPU/정산이 아니다.
+actual 접촉0·보존35DB 접촉0·SQL/lock63/원본11/동결45/native62/history·452 private59 유지다.
+
+## v0.452 이력 — 실제 offline 설치·중앙 전후 검증
 
 [설계](../../design/runtime-offline-node-current-v0452.md)/[검증](../../evidence/runtime-offline-node-current-v0452-2026-10-08.json).
 private `/tmp/gp452.zPHqT1S5`: source1,361 해시 대조→official capsule→current scope/server dry-run→known UID create→O_EXCL 전송→once install→isolated CLI/hash→UID cleanup→independent RO 보존 확인이다.

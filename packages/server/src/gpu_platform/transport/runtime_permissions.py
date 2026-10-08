@@ -38,8 +38,23 @@ class RuntimeMemberPreparationInput(Input):
     phase: Literal["NewAdmission"]
 
 
+class RuntimeSettlementReceiptInput(Input):
+    profile: Literal["gpu-platform-runtime-settlement-receipt/v1"]
+    nonce: str
+    reference: dict
+    settlement_id: str
+
+
 def register_runtime_permissions(app, service, run, token):
     manager = RuntimePermissionService(service.uow)
+
+    @app.post("/internal/v1/runtime-settlement:read")
+    def settlement_receipt(
+        body: RuntimeSettlementReceiptInput, authorization: str | None = Header(default=None)
+    ):
+        return run(
+            lambda: manager.settlement_receipt(token(authorization), body.model_dump(mode="json"))
+        )
 
     @app.post("/internal/v1/runtime-member:read")
     def prepare_member(

@@ -1,6 +1,18 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
-## v0.452 현재 — 최신 byte 설치 완료·원래 Unknown/actual v3 gate
+## v0.453 현재 — 중앙 receipt reader 완료·정상 claim CAS 다음
+
+[설계](../../design/runtime-settlement-receipt-v0453.md)/[검증](../../evidence/runtime-settlement-receipt-v0453-2026-10-08.json).
+기존 bridge/회계 검증으로 원래 Approved/current source/두 allocation을 읽는 API·agent reader를 구현했다. receipt로 physical/native 권한을 승격하지 않는다.
+신규86·관련21파일516 case의 최종 양쪽 결과는 검증 JSON이다. 전체12,855는 수집만이며 실제 pilot GPU/정산 수용이 아니다.
+
+1. **다음 필수 P1-O3 local:** 같은 original Closed/retained fact/current custody·중앙 receipt→기존 S1/journal의 immutable intent/result·원래 claim CAS·멱등/응답 유실/경쟁/재시작 정상 lifecycle을 구현한다. 현재 claim 제거/이력은 미구현이다.
+2. **actual P1:** 원래 CPU Unknown custody/native 증거·정상 복구/current 중앙 적격→v3 pre-pin/source provenance/root-member/NVML 철회·재시작/VMM/DMA/전체 반환·same LWS 비영 정산·멀티노드/진척/ETA/중지/drain.
+3. **same P2→P3:** 공식 offline TLS/split DB/migrate→owner bootstrap→check/API·CLI·worker 여정→운영/장애/복구/RPO/RTO/RC·고정 전체 회귀.
+
+이전 actual API/worker435·node452 제품451과 local453을 구분한다. 동일 승인 재질문·Unknown/새 tenant/project 우회·완료한 O1/O2/observer/byte 설치 반복 없음이다. 첫 팀 배포판 미완료다.
+
+## v0.452 이력 — 최신 byte 설치 완료·원래 Unknown/actual v3 gate
 
 [설계](../../design/runtime-offline-node-current-v0452.md)/[검증](../../evidence/runtime-offline-node-current-v0452-2026-10-08.json).
 최신 공식 capsule의 실제 node 설치/659 payload/27 CLI/해시·기존 원문 보존/known UID 정리를 완료했다. GPU authority·반환/정산 수용은 아니다.

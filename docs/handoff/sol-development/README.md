@@ -1,6 +1,14 @@
 # GPT-5.6-Sol High 개발 인계서
 
-## v0.452 현재 — 최신 node 설치 완료·actual P1 진행
+## v0.453 현재 — 원래 중앙 수용 receipt·다음 S1 claim lifecycle
+
+[설계](../../design/runtime-settlement-receipt-v0453.md)/[검증](../../evidence/runtime-settlement-receipt-v0453-2026-10-08.json).
+기준 `00402a1`/개발453/schema062. 기존 operator/Owned/current binding·bridge/원장/Credit 검증으로 read-only API/agent reader를 연결했다.
+신규86·고정1,366·관련21파일516 case의 최종 양쪽 결과는 검증 JSON·전체12,855는 수집만이다. native 여섯 bit false·claim 제거0이다.
+다음 기존 S1/journal intent/result·원래 claim CAS·응답 유실/경쟁/재시작 정상 복구→actual GPU/LWS·비영 정산·멀티노드→same P2/P3다.
+이번 actual 접촉0·제품435/node452 제품451은 이전 이력이다. 첫 배포판 미완료·같은 승인 재질문/Unknown 우회 없음이다.
+
+## v0.452 이력 — 최신 node 설치 완료·actual P1 진행
 
 [설계](../../design/runtime-offline-node-current-v0452.md)/[검증](../../evidence/runtime-offline-node-current-v0452-2026-10-08.json).
 기준 `8790cd6`/제품451/schema062. 승인된 같은 scope에 최신 official offline capsule 설치/659 payload/27 CLI/해시 검증을 완료했다.

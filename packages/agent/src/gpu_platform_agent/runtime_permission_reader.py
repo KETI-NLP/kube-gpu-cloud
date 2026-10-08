@@ -10,6 +10,7 @@ from gpu_platform_evidence import runtime_member_preparation as member_preparati
 from gpu_platform_evidence import runtime_permissions as contract
 from gpu_platform_evidence import runtime_program_preparation as preparation
 from gpu_platform_evidence import runtime_sandbox_preparation as sandbox_preparation
+from gpu_platform_evidence import runtime_settlement_receipt as settlement_receipt
 
 from gpu_platform_agent.authority_relay import AuthorityRemote
 from gpu_platform_agent.runtime_dispatch_journal import RuntimeDispatchAuthority
@@ -186,6 +187,32 @@ class RuntimePermissionRemote:
             contract.response(result, query)
             after = self.clock()
             self._timely(before, after, result)
+            return result
+        except Exception:
+            raise RuntimePermissionError() from None
+
+    def settlement_receipt(self, ref, settlement_id, *, current):
+        """Fresh original central review, NOT claim release or a native fact.
+
+        Keep the same original custody around this I/O; no cache/retry, new
+        nonce, strict response binding and existing bounded clock checks.
+        """
+        try:
+            check(callable(current))
+            query = {
+                "profile": settlement_receipt.PROFILE,
+                "nonce": str(uuid4()),
+                "reference": ref,
+                "settlement_id": settlement_id,
+            }
+            settlement_receipt.request(query)
+            current()
+            before = self.clock()
+            result = self.transport.request(settlement_receipt.PATH, query)
+            after = self.clock()
+            settlement_receipt.response(result, query)
+            self._timely(before, after, result)
+            current()
             return result
         except Exception:
             raise RuntimePermissionError() from None

@@ -10014,6 +10014,37 @@
         "title": "RuntimeProgramPreparationInput",
         "type": "object"
       },
+      "RuntimeSettlementReceiptInput": {
+        "additionalProperties": false,
+        "properties": {
+          "nonce": {
+            "title": "Nonce",
+            "type": "string"
+          },
+          "profile": {
+            "const": "gpu-platform-runtime-settlement-receipt/v1",
+            "title": "Profile",
+            "type": "string"
+          },
+          "reference": {
+            "additionalProperties": true,
+            "title": "Reference",
+            "type": "object"
+          },
+          "settlement_id": {
+            "title": "Settlement Id",
+            "type": "string"
+          }
+        },
+        "required": [
+          "profile",
+          "nonce",
+          "reference",
+          "settlement_id"
+        ],
+        "title": "RuntimeSettlementReceiptInput",
+        "type": "object"
+      },
       "ScopeBind": {
         "additionalProperties": false,
         "properties": {
@@ -32528,6 +32559,60 @@
           }
         },
         "summary": "Prepare Program"
+      }
+    },
+    "/internal/v1/runtime-settlement:read": {
+      "post": {
+        "operationId": "settlement_receipt_internal_v1_runtime_settlement_read_post",
+        "parameters": [
+          {
+            "in": "header",
+            "name": "authorization",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Authorization"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RuntimeSettlementReceiptInput"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Settlement Receipt"
       }
     }
   }

@@ -1,6 +1,17 @@
 # 06 — 환경·보존·실제 시험·장애 복구 인계
 
-## v0.452 현재 — 새 immutable node prefix·기존 source 원문 보존
+## v0.453 현재 — fresh 중앙 receipt와 원래 claim 유지
+
+[설계](../../design/runtime-settlement-receipt-v0453.md)/[검증](../../evidence/runtime-settlement-receipt-v0453-2026-10-08.json).
+새 reader는 nonce/current/native-custody 전후/clock을 검사한다. 응답 유실이나 receipt 파일만으로 original claim/Unknown·Credit/quota/slot을 해제하지 않는다.
+이 API는 같은 잠금 snapshot UoW의 비변경 읽기다. 기존 bridge CLI의 SERIALIZABLE SQL READ ONLY 및 파일 O_EXCL은 보존했다.
+현재 source/head/reviewer 변화·원문/shape/binding 불일치는 deny다. 이미 내구 수용된 사실과 현재 native 실행 권한을 구분한다.
+Credit는 native int64가 아니며 기존 numeric(38) 도메인을 유지한다. legacy Approved/metadata custody SHA를 실제 native 증명으로 adopt하지 않는다.
+S1/journal intent/result·원래 claim CAS·durable 재시작/응답 유실 복구는 다음 구현이다. 이번 service object 재생성을 whole-owner 복구라고 보고하지 않는다.
+이번 actual 접촉/변경0이다. API/worker435·node452 제품451·old source/key/outbox/S1을 보존한 v452 actual 기록과 local453을 구분한다.
+SQL/lock63·원본11/동결45/native62/history·452 private59·보존35DB 접촉0·같은 승인 재질문/Unknown 우회 없음이다.
+
+## v0.452 이력 — 새 immutable node prefix·기존 source 원문 보존
 
 [설계](../../design/runtime-offline-node-current-v0452.md)/[검증](../../evidence/runtime-offline-node-current-v0452-2026-10-08.json).
 최신 node prefix `/var/lib/gpu-platform/runtime-pilot-ecb79f9b9cc6d42c63b9fa2dcf2ae146`/659 payload를 공식 once-only 설치했다.

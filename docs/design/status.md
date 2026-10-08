@@ -1,4 +1,23 @@
-# v0.452 현재 — 최신 node bytes 실제 설치·중앙 gate 재확인
+# v0.453 현재 — 중앙 Approved receipt의 current/원래 allocation 연결
+
+[설계](runtime-settlement-receipt-v0453.md)/[검증](../evidence/runtime-settlement-receipt-v0453-2026-10-08.json).
+기준 `00402a1a92f7635bbd80c4aaba088b46f539c6a4`/개발453/schema062. 기존 current operator/Owned binding·같은 snapshot/잠금 UoW에 중앙 정산 수용 읽기를 연결했다.
+기존 serving bridge의 동일 검증 함수를 재사용해 source/epoch/head/provenance·reviewer·terminal usage/release·원장/Credit·감사를 대조한다. 새 회계/SQL/key/source 없음이다.
+두 원래 signed allocation과 선택 rank의 ID/generation/node/boot/Pod/container/device/resource/intent SHA를 고정하고 nonce·DB clock·닫힌 snapshot으로 응답한다.
+agent는 동일 fixed-origin transport·전후 local current·기존 10초/clock 경계·no cache/자동 retry를 사용한다. no-store/no-cache를 적용했다.
+Pending/EvidenceReady/Rejected/독립 candidate 없는 legacy Approved는 deny다. custody SHA는 echo/binding이지 server의 native 증명은 아니다.
+central_settlement_approved는 기존 결정의 projection이다. native allocation/deadline/physical/settlement/accounting/execution 여섯 bit는 false·claim 제거0이다.
+Credit 숫자는 기존 numeric(38) 범위를 보존했다. machine-word 상한으로 유효한 큰 금액의 복구를 막지 않는다.
+신규86(API39/contract43/Pending·legacy4)·고정1,366·관련21파일 최종 source/새 offline prefix 각각 **516 수집/실행/통과**·fail/error/skip0이다. 각 original6 Popen terminal/JUnit·동일516 case ID를 대조했다.
+7제품31잠금 의존성 offline wheel·TEST bridge이며 공식 P2 여정은 아니다. 전체481파일12,855는 수집만·최신 전체 회귀 실행0이다.
+Ruff/format1,202/mypy585 통과다. 예비 각513·분할 결과/실패는 final에 합산하지 않는다. service object 재생성은 host 전체 재시작 수용이 아니다.
+이번 actual cluster/node/자격/DB/Unknown 변경·exec/재조회0이다. 마지막 actual은 v452: 두 노드/API 정상·Unknown 예약/hold1씩·적격0/usage·ledger0이다.
+제품 API/worker435·node452 제품451과 최신 local453을 구분한다. SQL/lock63·원본11/동결45/native62/history·452 private59/보존35DB 접촉0을 유지한다.
+**다음 P1-O3:** original Closed/retained fact/current custody·이 receipt를 기존 S1/journal intent/result·원래 claim CAS·멱등 응답 유실/경쟁/재시작 정상 복구에 연결한다. 아직 미구현이다.
+이어 원래 CPU Unknown 정상 증거/current 중앙 적격·actual v3/root/member·GPU VMM/DMA/부분/전체 반환·same LWS 비영 정산·멀티노드→same P2→P3/RC·최종 전체 회귀다.
+첫 팀 배포판 미완료·완료한 observer/byte 설치/O1/O2 반복·새 tenant/project 우회·동일 승인 재질문 없음이다.
+
+# v0.452 이력 — 최신 node bytes 실제 설치·중앙 gate 재확인
 
 [설계](runtime-offline-node-current-v0452.md)/[검증](../evidence/runtime-offline-node-current-v0452-2026-10-08.json).
 기준 `8790cd654c16a70b38842ff724a7fb3c612ba0a2`/제품451/schema062·이번 실제 배포/증거/문서 증분이다.

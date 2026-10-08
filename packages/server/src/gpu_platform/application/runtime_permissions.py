@@ -10,6 +10,7 @@ from gpu_platform_evidence import runtime_member_preparation as member_preparati
 from gpu_platform_evidence import runtime_permissions as contract
 from gpu_platform_evidence import runtime_program_preparation as preparation
 from gpu_platform_evidence import runtime_sandbox_preparation as sandbox_preparation
+from gpu_platform_evidence import runtime_settlement_receipt as settlement_receipt
 
 from gpu_platform.application.user_serving import current_intent
 from gpu_platform.application.user_workloads import UserWorkloadService
@@ -34,7 +35,27 @@ class RuntimePermissionService:
     def prepare_member(self, credential, values):
         return self._inspect(credential, values, program_read=False, member_read=True)
 
-    def _inspect(self, credential, values, *, program_read, member_read=False):
+    def settlement_receipt(self, credential, values):
+        return self._inspect(credential, values, program_read=False, settlement_read=True)
+
+    def _inspect(
+        self, credential, values, *, program_read, member_read=False, settlement_read=False
+    ):
+        receipt_query = values if settlement_read else None
+        if settlement_read:
+            try:
+                settlement_receipt.request(values)
+            except (ValueError, TypeError, KeyError):
+                raise Problem(
+                    "RuntimeSettlementReceiptInvalid", 422, "정산 수용 조회 계약과 다릅니다."
+                ) from None
+            values = {
+                "profile": contract.PROFILE,
+                "nonce": values["nonce"],
+                "reference": values["reference"],
+                "operation": "state",
+                "phase": "Owned",
+            }
         sandbox_execution = (
             not member_read
             and not program_read
@@ -54,6 +75,8 @@ class RuntimePermissionService:
             ) from None
         ref = values["reference"]
         with self.uow() as u:
+            if settlement_read:
+                u.credit_management.read_snapshot()
             actor = UserWorkloadService.actor(u, credential, exclusive=True)
             u.identity.require_admin(actor)
             original = u.serving_groups.by_id(UUID(ref["group_id"]))
@@ -163,6 +186,38 @@ class RuntimePermissionService:
                     == program_intent_sha256(intent["draft"], b, ref["rank"])
                 )
                 check(ref["program_options_sha256"] == deployment["plan"]["options_sha256"])
+            if settlement_read:
+                from gpu_platform.adapters.postgres.runtime_settlement_receipt import (
+                    current_receipt,
+                )
+
+                assert receipt_query is not None
+                try:
+                    snapshot, allocation = current_receipt(
+                        u.conn, group, UUID(receipt_query["settlement_id"]), ref
+                    )
+                    result = {
+                        "profile": settlement_receipt.PROFILE,
+                        "request_sha256": digest(receipt_query),
+                        "target_sha256": ref["target_sha256"],
+                        "custody_sha256": ref["custody_sha256"],
+                        "observed_at": snapshot["database_snapshot_at"],
+                        "permission_current": True,
+                        "ownership_current": True,
+                        "central_settlement_approved": True,
+                        "snapshot": snapshot,
+                        "snapshot_sha256": digest(snapshot),
+                        "allocation": allocation,
+                        **contract.CEILING,
+                    }
+                    settlement_receipt.response(result, receipt_query)
+                except (ValueError, TypeError, KeyError, StopIteration):
+                    raise Problem(
+                        "RuntimeSettlementReceiptUnavailable",
+                        409,
+                        "현재 원래 정산 수용을 검증할 수 없습니다.",
+                    ) from None
+                return result  # No commit, history, accounting or native claim write.
             if values["phase"] == "NewAdmission":
                 check(w["desired"] == "Run" and ref["generation"] == w["generation"])
                 check(group["state"] == "Submitted" and group["lws_uid"] is not None)
