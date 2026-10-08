@@ -475,12 +475,18 @@ class OriginalGPUHostRuntime:
         Every uncertain effect remains in its original signed member history.
         """
         from gpu_platform_agent.cgroup_device_boundary import DeviceBoundaryPolicy
+        from gpu_platform_agent.cgroup_device_infrastructure import (
+            InfrastructureDeviceBoundaryPolicy,
+        )
         from gpu_platform_agent.runtime_cri_peer import CRICallerScope
         from gpu_platform_agent.runtime_gpu_node import GPUNode
 
         with self._guard():
             check(type(node) is GPUNode and type(caller_scope) is CRICallerScope)
-            check(type(policy) is DeviceBoundaryPolicy and node.handler.installer.plan.gpu_managed)
+            check(
+                type(policy) in {DeviceBoundaryPolicy, InfrastructureDeviceBoundaryPolicy}
+                and node.handler.installer.plan.gpu_managed
+            )
             check(caller_scope.call.operation == "create")
             check(caller_scope.call.container_id == node.handler.native.target.container_id)
             check(self.owner is not None and self.admission is not None)

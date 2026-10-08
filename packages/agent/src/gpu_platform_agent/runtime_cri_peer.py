@@ -143,7 +143,9 @@ class ShimIdentity:
         )
 
     @classmethod
-    def _inspect(cls, pid, boot_reader):
+    def _inspect(
+        cls, pid, boot_reader, *, maximum_executable=64 * 1024 * 1024, executable_pin=None
+    ):
         try:
             check(type(pid) is int and 0 < pid < 2**31)
             boot = boot_reader()
@@ -169,7 +171,16 @@ class ShimIdentity:
             # Intentional kernel magic link, never a user-selected executable path.
             fd = os.open(f"/proc/{pid}/exe", os.O_RDONLY | os.O_CLOEXEC)
             try:
-                executable = executable_sha256(fd, 64 * 1024 * 1024)
+                check(maximum_executable in {64 * 1024 * 1024, 128 * 1024 * 1024})
+                if executable_pin is None:
+                    executable = executable_sha256(fd, maximum_executable)
+                else:
+                    from gpu_platform_agent.runtime_gpu_infrastructure import (
+                        _InfrastructureExecutable,
+                    )
+
+                    check(type(executable_pin) is _InfrastructureExecutable)
+                    executable = executable_pin.current(fd, pid)
             finally:
                 os.close(fd)
             check(start_ticks(bounded_read(f"/proc/{pid}/stat"), pid) == ticks)
@@ -827,6 +838,9 @@ class CRIFirstCreateAuthorizer:
                             from gpu_platform_agent.cgroup_device_boundary import (
                                 DeviceBoundaryPolicy,
                             )
+                            from gpu_platform_agent.cgroup_device_infrastructure import (
+                                InfrastructureDeviceBoundaryPolicy,
+                            )
                             from gpu_platform_agent.runtime_gpu_host_runtime import (
                                 OriginalGPUHostRuntime,
                             )
@@ -835,7 +849,8 @@ class CRIFirstCreateAuthorizer:
                             policy = self.factory.get("gpu_kernel_policy")
                             check(
                                 type(runtime) is OriginalGPUHostRuntime
-                                and type(policy) is DeviceBoundaryPolicy
+                                and type(policy)
+                                in {DeviceBoundaryPolicy, InfrastructureDeviceBoundaryPolicy}
                             )
                             assert runtime is not None
                             check(

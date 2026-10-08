@@ -96,6 +96,7 @@ class OriginalDaemonCreator:
             # Same original creator owns the single node-root installer slot.
             # Never clear this deny-only reference on metadata restart/close.
             self.gpu_boundary_installer = None
+            self.gpu_infrastructure = None
             self.gpu_host_admission = self.gpu_host_admission_pin = None
             self.policy = self._policy()
             self.current()

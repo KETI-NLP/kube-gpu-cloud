@@ -64,12 +64,18 @@ def create_cri_node(target, *, origin, handoff, factory, caller_scope=None):
         check(type(managed) is bool)
         if managed or factory.keys() & host_keys:
             from gpu_platform_agent.cgroup_device_boundary import DeviceBoundaryPolicy
+            from gpu_platform_agent.cgroup_device_infrastructure import (
+                InfrastructureDeviceBoundaryPolicy,
+            )
             from gpu_platform_agent.runtime_gpu_host_runtime import OriginalGPUHostRuntime
 
             check(managed and host_keys <= factory.keys())
             runtime = factory["gpu_host_runtime"]
             check(type(runtime) is OriginalGPUHostRuntime)
-            check(type(factory["gpu_kernel_policy"]) is DeviceBoundaryPolicy)
+            check(
+                type(factory["gpu_kernel_policy"])
+                in {DeviceBoundaryPolicy, InfrastructureDeviceBoundaryPolicy}
+            )
             from gpu_platform_agent.runtime_gpu_host_inputs import OriginalGPUHostNativeInputs
 
             native_inputs = factory["gpu_native_inputs"]

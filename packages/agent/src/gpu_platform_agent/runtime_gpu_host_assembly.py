@@ -71,12 +71,15 @@ class OriginalGPUHostMemberAssembly:
         group_origin=None,
     ):
         from gpu_platform_agent.cgroup_device_boundary import DeviceBoundaryPolicy
+        from gpu_platform_agent.cgroup_device_infrastructure import (
+            InfrastructureDeviceBoundaryPolicy,
+        )
         from gpu_platform_agent.runtime_creator_lease import OriginalGPUPlanCreationLease
         from gpu_platform_agent.runtime_gpu_host_runtime import OriginalGPUHostRuntime
 
         check(type(runtime) is OriginalGPUHostRuntime)
         check(type(creation_lease) is OriginalGPUPlanCreationLease)
-        check(type(policy) is DeviceBoundaryPolicy)
+        check(type(policy) in {DeviceBoundaryPolicy, InfrastructureDeviceBoundaryPolicy})
         check(type(native_inputs) is OriginalGPUHostNativeInputs)
         check(native_inputs.runtime is runtime and native_inputs.lease is creation_lease)
         check(type(factory) is type(handoff) is dict)

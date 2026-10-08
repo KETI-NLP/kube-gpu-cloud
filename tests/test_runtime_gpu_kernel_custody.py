@@ -68,10 +68,14 @@ def census(monkeypatch):
     custody = object.__new__(custody_mod.OriginalGPUKernelCustody)
     custody.lease = SimpleNamespace(
         owner=SimpleNamespace(
+            gpu_infrastructure=None,
             creator_identity=SimpleNamespace(pid=700001),
             daemon_identity=SimpleNamespace(pid=700002),
         )
     )
+    from gpu_platform_agent.cgroup_device_boundary import DeviceBoundaryPolicy
+
+    custody.policy = DeviceBoundaryPolicy((195, 235, 500), 2, 222)
     data = {
         "pid": 700003,
         "group": "/foreign",
@@ -87,23 +91,25 @@ def census(monkeypatch):
     def ls(path):
         if path == "/proc":
             return [str(data["pid"]), "self", "thread-self"]
-        if path == f"/proc/{data['pid']}/fd":
+        if path == f"/proc/{data['pid']}/task":
+            return [str(data["pid"])]
+        if path == f"/proc/{data['pid']}/task/{data['pid']}/fd":
             if data["error"] is not None:
                 raise data["error"]
             return ["4"]
         return listdir(path)
 
     def info(path, *args, **kwargs):
-        if path == f"/proc/{data['pid']}/fd/4":
+        if path == f"/proc/{data['pid']}/task/{data['pid']}/fd/4":
             if data["closed"]:
                 raise FileNotFoundError()
             return SimpleNamespace(st_mode=data["mode"], st_rdev=os.makedev(data["major"], 255))
         return os_stat(path, *args, **kwargs)
 
     def raw(path, *args, **kwargs):
-        if path == f"/proc/{data['pid']}/cgroup":
+        if path == f"/proc/{data['pid']}/task/{data['pid']}/cgroup":
             return ("0::" + data["group"] + "\n").encode()
-        if path == f"/proc/{data['pid']}/stat":
+        if path == f"/proc/{data['pid']}/task/{data['pid']}/stat":
             reads.append(path)
             birth = "2" if data["birth"] and len(reads) > 1 else "1"
             return (f"{data['pid']} (synthetic TEST) " + " ".join(["0"] * 19 + [birth])).encode()
@@ -203,7 +209,9 @@ def test_kernel_original_rejects_wide_or_foreign_parent_before_program_read(monk
     creator = SimpleNamespace(
         uid=0, gid=0, namespaces=namespaces, cgroup=group + "/controller.service"
     )
-    owner = SimpleNamespace(scope=scope, creator=SimpleNamespace(inspect=lambda: creator))
+    owner = SimpleNamespace(
+        scope=scope, creator=SimpleNamespace(inspect=lambda: creator), gpu_infrastructure=None
+    )
     lease = SimpleNamespace(owner=owner, current=lambda: None)
     root_identity, parent_identity = SimpleNamespace(inode=1), SimpleNamespace(inode=2)
     root = SimpleNamespace(group="/", original=root_identity, inspect=lambda: root_identity, fd=4)

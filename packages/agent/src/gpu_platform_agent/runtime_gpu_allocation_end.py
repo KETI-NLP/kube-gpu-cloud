@@ -19,7 +19,7 @@ def check(value):
         raise ValueError("RuntimeGPUAllocationEndCensusRejected")
 
 
-def census(protected, group, anchor_pid):
+def census(protected, group, anchor_pid, *, infrastructure=None):
     """Full original host /proc, including thread-private FD tables/cgroups.
 
     No root monitor whitelist: even creator/daemon protected-device FDs deny
@@ -30,6 +30,14 @@ def census(protected, group, anchor_pid):
     check(type(protected) is set and protected and all(type(v) is int for v in protected))
     check(type(group) is str and group.startswith("/") and group != "/")
     check(anchor_pid is None or type(anchor_pid) is int and 1 < anchor_pid < 2**31)
+    if infrastructure is not None:
+        from gpu_platform_agent.runtime_gpu_infrastructure import OriginalGPUInfrastructure
+
+        check(type(infrastructure) is OriginalGPUInfrastructure)
+        declaration = infrastructure.current()
+        check(
+            all(pair[0] in protected for m in declaration["participants"] for pair in m["devices"])
+        )
     pids = sorted(int(v) for v in os.listdir("/proc") if v.isdecimal())
     check(len(pids) <= 65536)
     rows, tasks, fds, anchor_seen = [], 0, 0, False
@@ -62,7 +70,18 @@ def census(protected, group, anchor_pid):
                         info = os.stat(base + "/fd/" + name)
                     except FileNotFoundError:
                         continue
-                    check(not (stat.S_ISCHR(info.st_mode) and os.major(info.st_rdev) in protected))
+                    if stat.S_ISCHR(info.st_mode) and os.major(info.st_rdev) in protected:
+                        check(
+                            not member
+                            and infrastructure is not None
+                            and infrastructure.permits_FD(
+                                pid,
+                                tid,
+                                current_group,
+                                os.major(info.st_rdev),
+                                os.minor(info.st_rdev),
+                            )
+                        )
                 check(start_ticks(bounded_read(base + "/stat"), tid) == birth)
                 check(bounded_read(base + "/cgroup") == raw_group)
                 rows.append((pid, tid, birth, current_group))
@@ -71,6 +90,8 @@ def census(protected, group, anchor_pid):
                 # released allocation or a fallback for unreadable host data.
                 continue
     check(anchor_pid is None or anchor_seen)
+    if infrastructure is not None:
+        infrastructure.current()
     return {
         "census_sha256": digest(rows),
         "tasks_examined": tasks,

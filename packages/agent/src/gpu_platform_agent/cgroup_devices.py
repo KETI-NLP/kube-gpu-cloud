@@ -163,8 +163,13 @@ class BpfDeviceKernel:
     @contextmanager
     def loaded(self, policy):
         from gpu_platform_agent.cgroup_device_boundary import DeviceBoundaryPolicy
+        from gpu_platform_agent.cgroup_device_infrastructure import (
+            InfrastructureDeviceBoundaryPolicy,
+        )
 
-        check(type(policy) in {DevicePolicy, DeviceBoundaryPolicy})
+        check(
+            type(policy) in {DevicePolicy, DeviceBoundaryPolicy, InfrastructureDeviceBoundaryPolicy}
+        )
         instructions = ctypes.create_string_buffer(policy.instructions)
         license = ctypes.create_string_buffer(b"GPL\x00")
         raw = struct.pack(

@@ -16,6 +16,10 @@ from gpu_platform_evidence import runtime_gpu_boundary as contract
 from gpu_platform_evidence.node_observation import public_key
 
 from gpu_platform_agent.cgroup_device_boundary import DeviceBoundaryPolicy
+from gpu_platform_agent.cgroup_device_infrastructure import (
+    InfrastructureDeviceBoundaryPolicy,
+    boundary_record,
+)
 from gpu_platform_agent.cgroup_device_link import BpfCgroupDeviceLink, LinkPin
 from gpu_platform_agent.cgroup_device_link_pin import LinkFilePin, OriginalLinkPinPort
 from gpu_platform_agent.cgroup_devices import BpfDeviceKernel, ProgramPin
@@ -130,7 +134,7 @@ class OriginalGPUKernelInstaller:
                 type(host_init) is KernelProcessHandle
                 and type(root) is type(parent) is CgroupHandle
             )
-            check(type(policy) is DeviceBoundaryPolicy)
+            check(type(policy) in {DeviceBoundaryPolicy, InfrastructureDeviceBoundaryPolicy})
             self.node, self.lease = node, creation_lease
             self.host_init, self.root, self.parent, self.policy = host_init, root, parent, policy
             self.kernel = BpfDeviceKernel() if kernel is None else kernel
@@ -271,10 +275,7 @@ class OriginalGPUKernelInstaller:
             "host_init_sha256": self.init_identity.sha256,
             "namespace_inode": self.namespace,
             "parent_group": self.parent.group,
-            "policy": {
-                **asdict(self.policy),
-                "protected_majors": list(self.policy.protected_majors),
-            },
+            "policy": boundary_record(self.policy),
             "policy_sha256": self.policy.sha256,
             "root": group_record(self.root.original),
             "parent": group_record(self.parent.original),

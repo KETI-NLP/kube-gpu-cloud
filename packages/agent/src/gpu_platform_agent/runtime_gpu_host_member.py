@@ -8,6 +8,7 @@ Retain the builder after any uncertain call; never re-compose its resources.
 import os
 
 from gpu_platform_agent.cgroup_device_boundary import DeviceBoundaryPolicy
+from gpu_platform_agent.cgroup_device_infrastructure import InfrastructureDeviceBoundaryPolicy
 from gpu_platform_agent.runtime_creator_lease import OriginalGPUPlanCreationLease
 from gpu_platform_agent.runtime_gpu_host_admission import OriginalGPUHostAdmission
 from gpu_platform_agent.runtime_gpu_host_plan import check
@@ -25,7 +26,10 @@ def validate_factory(target, handoff, factory, creator):
     inputs.check_factory(target, factory)
     check(handoff.get("gpu_managed") is True)
     runtime, policy = factory.get("gpu_host_runtime"), factory.get("gpu_kernel_policy")
-    check(type(runtime) is OriginalGPUHostRuntime and type(policy) is DeviceBoundaryPolicy)
+    check(
+        type(runtime) is OriginalGPUHostRuntime
+        and type(policy) in {DeviceBoundaryPolicy, InfrastructureDeviceBoundaryPolicy}
+    )
     lease = factory.get("creation_lease")
     check(type(lease) is OriginalGPUPlanCreationLease)
     check(handoff.get("creation_lease") is lease and lease.owner is runtime.owner)
@@ -59,7 +63,10 @@ class OriginalGPUHostMemberBuilder:
 
         check(type(runtime) is OriginalGPUHostRuntime)
         check(type(creation_lease) is OriginalGPUPlanCreationLease)
-        check(type(policy) is DeviceBoundaryPolicy and callable(build_member))
+        check(
+            type(policy) in {DeviceBoundaryPolicy, InfrastructureDeviceBoundaryPolicy}
+            and callable(build_member)
+        )
         check(type(native_inputs) is OriginalGPUHostNativeInputs)
         check(native_inputs.runtime is runtime and native_inputs.lease is creation_lease)
         self.native_inputs = native_inputs

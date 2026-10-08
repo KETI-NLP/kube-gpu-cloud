@@ -672,6 +672,53 @@ class PrivateSystemdManager:
                 self.close()
                 raise PrivateManagerError() from None
 
+    def gpu_infrastructure_unit(self):
+        """Fixed persistence service READ ONLY, on this SAME original PID1 stream.
+
+        No arbitrary unit/argv, adoption, execution, stop or positive authority.
+        Explicit original infrastructure custody must compare returned identity.
+        """
+        check(self.owner_pid == os.getpid())
+        with self.lock:
+            try:
+                self._current()
+                view = thread_namespaces()
+                check(self.bus is not None)
+                assert self.bus is not None
+                name = "nvidia-persistenced.service"
+                raw = self.bus.call(BASE, IFACE + "Manager", "GetUnit", [name], "o", variant=False)
+                self._current()
+                check(thread_namespaces() == view)
+                path = typed(raw, "o")[0]
+                check(re.fullmatch(r"/org/freedesktop/systemd1/unit/[a-zA-Z0-9_]+", path))
+                check(name not in self.paths or self.paths[name] == path)
+                self.paths[name] = path
+                result = {}
+                for interface, fields in (
+                    ("Unit", UNIT),
+                    ("Service", {"MainPID": "u", "ControlGroup": "s"}),
+                ):
+                    for prop, signature in fields.items():
+                        raw = self.bus.call(
+                            path,
+                            "org.freedesktop.DBus.Properties",
+                            "Get",
+                            [IFACE + interface, prop],
+                            signature,
+                            variant=True,
+                        )
+                        result[prop] = typed(raw, signature)
+                        self._current()
+                        check(thread_namespaces() == view)
+                result["InvocationID"] = bytes(result["InvocationID"]).hex()
+                check(result["Id"] == name)
+                self._current()
+                check(thread_namespaces() == view)
+                return result
+            except Exception:
+                self.close()
+                raise PrivateManagerError() from None
+
     def __call__(self, argv):
         check(self.owner_pid == os.getpid())
         with self.lock:

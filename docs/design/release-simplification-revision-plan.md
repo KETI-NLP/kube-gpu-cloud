@@ -1,6 +1,30 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
-## v0.447 현재 — actual GPU 인프라 FD 출처·필수 호환성 보정
+## v0.448 현재 — original GPU 인프라·kernel/FD 호환성 연결
+
+[설계](runtime-gpu-infrastructure-v0448.md)/[검증](../evidence/runtime-gpu-infrastructure-v0448-2026-10-08.json).
+기준 `75e242ef5c9d8df7033934f7dd366e0a2e7f00f7`/개발448/schema062.
+명시 original GPU 인프라를 trusted host 실행·kernel policy·admission/end FD census·기존 signed journal에 연결했다.
+device plugin/DCGM/persistence의 같은 pidfd·cgroup/ELF FD, Pod/container/image/DaemonSet UID 또는 PID1 invocation을 대조한다.
+원래 creator metadata slot CAS·I/O 전후 current 권한/신원·서비스 교체/철회/FD 이동/재시작 실패를 유지한다.
+root/name/PID wildcard·자식/descendant·추가 minor·인프라 mknod 허용은 없다. generic shim64MiB/legacy policy는 보존했다.
+kernel TGID/cgroup/rdev branch만으로 완전한 process 수명·driver 반환을 증명하지 않는다. 더 강한 신원 검사는 원래 held custody가 담당한다.
+신규126(새 infrastructure113+기존 journal13)·고정1,350·관련41파일 source/새 prefix 각각 **1,984 수집/실행/통과**·fail/error/skip0이다.
+원래7 Popen씩 terminal과 비중복 case ID를 대조했다. 7제품31의존성 offline wheel·TEST bridge이며 공식 P2 여정은 미수용이다.
+Ruff/format1,186/mypy577·전체473파일 **12,588은 수집만**·최종 전체 회귀 실행0이다. 예비 실패/format 전 cohort는 합산하지 않는다.
+실제 같은 workstation1/helper/boot/exec 권한과 세 관리 process·Pod/서비스 원래 신원을 재확인했다.
+Linux6.8에서66 instructions 미부착 BPF load 성공→FD close다. managed parent 부재로 verifier 전용 TEST ancestor를 썼다.
+actual kernel 임시 load1이며 완전한 read-only/커널 작업0은 아니다. root/member attach0·노드/서비스/자격/DB 변경0이다.
+actual allocation/fence/deadline/물리 반환·LWS 비영 정산·공식 최신 배포는 미수용이다. 제품435/node436은 보존 이력이다.
+SQL/lock63·원본11/동결45/native62/history·직전447 private31 보존·보존35DB 접촉0·Unknown/Credit/quota/slot 변경0이다.
+다음 P1-O3는 공식 trusted installation/current 중앙 적격·실제 root/member enforcement와 독립 driver 모든 context/VMA·부분/종료 후 반환 생산자다.
+이어 같은 actual LWS/GPU 전체 반환·비영 중앙 정산·멀티노드→같은 P2 offline TLS/split DB/migrate-owner-bootstrap-check/API·CLI·worker→P3 운영/복구/RC·최종 전체 회귀다.
+완료한 compatibility/FD 출처/로컬 deadline·fence·committed raw 복구를 반복하지 않는다. 첫 배포판 미완료·같은 승인 재질문/NET 확대/SQL·timeout 해제/새 tenant 우회 없음이다.
+
+정상 세 인프라의 보호 FD까지 0이어야 한다던 조건을 원래 typed custody에서 명시 분류했다. 이름/PID/root 발견 신뢰와 전역 wildcard는 도입하지 않았다.
+새 관측 사업이나 권한 확대가 아니라 기존 첫 배포판 root/member 정책·census의 필수 호환성 보정이다. independent driver 반환과 실제 수용을 여전히 분리한다.
+
+## v0.447 이력 — actual GPU 인프라 FD 출처·필수 호환성 보정
 
 [설계](runtime-gpu-system-holder-provenance-v0447.md)/[검증](../evidence/runtime-gpu-system-holder-provenance-v0447-2026-10-08.json).
 기준/제품 소스 `78035b655151ba7fc86ef82e82fee89ca235a029`/개발447/schema062·actual 제품435/node436은 보존 이력이다.

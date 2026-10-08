@@ -5,9 +5,10 @@ import os
 from concurrent.futures import ThreadPoolExecutor
 from contextlib import contextmanager
 from copy import deepcopy
-from dataclasses import replace
+from dataclasses import asdict, replace
 from datetime import timedelta
 from types import SimpleNamespace
+from uuid import uuid4
 
 import pytest
 import test_runtime_gpu_slice as slice_fixture
@@ -39,7 +40,7 @@ prepared = slice_fixture.prepared
 
 
 @pytest.fixture
-def setup(prepared, tmp_path, monkeypatch):
+def setup(prepared, tmp_path, monkeypatch, request):
     bundle, factory, *_ = prepared
     with original(member_for(bundle.target)) as (owner, _, _):
         lease = owner.application(bundle.target)
@@ -57,6 +58,18 @@ def setup(prepared, tmp_path, monkeypatch):
             )
         )
         policy = DeviceBoundaryPolicy(majors, 2, 222)
+        infrastructure = getattr(request, "param", "legacy") == "infrastructure"
+        if infrastructure:
+            from gpu_platform_agent.cgroup_device_infrastructure import (
+                InfrastructureDeviceBoundaryPolicy,
+            )
+            from test_runtime_gpu_infrastructure import declared
+
+            declared_policy = declared()
+            declared_policy["scope"] = asdict(owner.scope)
+            for participant in declared_policy["participants"]:
+                participant["process"]["boot_id"] = owner.scope.boot_id
+            policy = InfrastructureDeviceBoundaryPolicy(majors, 2, 222, canonical(declared_policy))
         root, parent = object.__new__(CgroupHandle), object.__new__(CgroupHandle)
         for handle, group, inode in (
             (root, "/", 1),
@@ -159,6 +172,7 @@ def history(s):
     return s.node.handler.authority.journal.bundle()
 
 
+@pytest.mark.parametrize("setup", ["legacy", "infrastructure"], indirect=True)
 def test_attempt_program_ready_same_journal_and_32_competitors(setup):
     s = setup
     before = history(s)
@@ -298,6 +312,7 @@ def test_known_root_is_not_a_new_grant_after_first_member_loss_or_expiry(setup):
 
 
 @pytest.mark.parametrize("retained", ["ready", "program", "attempt"])
+@pytest.mark.parametrize("setup", ["legacy", "infrastructure"], indirect=True)
 def test_restore_same_retained_installer_and_handles_no_kernel_effect(setup, retained):
     s = setup
     journal = s.node.handler.authority.journal
@@ -340,6 +355,45 @@ def test_restore_same_retained_installer_and_handles_no_kernel_effect(setup, ret
                 == before["records"]
             )
         assert len(s.calls) == 2
+
+
+@pytest.mark.parametrize("setup", ["infrastructure"], indirect=True)
+@pytest.mark.parametrize(
+    "field", ["PID", "birth", "boot", "group", "minor", "image", "invocation", "scope", "callback"]
+)
+def test_existing_signed_journal_rejects_infrastructure_change_before_effect(setup, field):
+    s = setup
+    payload = deepcopy(s.installer._attempt())
+    declaration = payload["policy"]["infrastructure"]
+    participant = declaration["participants"][0]
+    if field == "PID":
+        participant["process"]["pid"] += 1
+    elif field == "birth":
+        participant["process"]["start_ticks"] += 1
+    elif field == "boot":
+        participant["process"]["boot_id"] = str(uuid4())
+    elif field == "group":
+        participant["cgroup"]["inode"] += 1
+    elif field == "minor":
+        participant["devices"][0][1] += 1
+    elif field == "image":
+        participant["binding"]["image_id"] = "TEST@sha256:" + "f" * 64
+    elif field == "invocation":
+        declaration["participants"][-1]["binding"]["invocation"] = "f" * 32
+    elif field == "scope":
+        declaration["scope"]["node_uid"] = str(uuid4())
+    else:
+        declaration["callback"] = "module.provider"
+    before = history(s)
+    with pytest.raises((ValueError, TypeError)):
+        s.node.handler.authority.journal.append(
+            "GPUKernelAttempt",
+            contract.record_id(
+                s.node.handler.authority.journal.binding, "GPUKernelAttempt", payload
+            ),
+            payload,
+        )
+    assert history(s) == before and not s.calls
 
 
 def test_no_request_installer_or_broad_parent_fallback(setup):

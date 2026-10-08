@@ -188,7 +188,8 @@ def kernel_end(tmp_path, monkeypatch):
     custody = object.__new__(custody_mod.OriginalGPUKernelCustody)
     custody._original = lambda: calls.append("original")
     custody.record = lambda: deepcopy(boundary)
-    custody.lease = SimpleNamespace(_target=lambda _: None)
+    custody.lease = SimpleNamespace(_target=lambda _: None, owner=SimpleNamespace())
+    monkeypatch.setattr(custody_mod, "original_infrastructure", lambda *_: None)  # TEST root
     custody.root = SimpleNamespace(fd=0)
     custody.program = pin
     custody.kernel = kernel
@@ -196,7 +197,11 @@ def kernel_end(tmp_path, monkeypatch):
     monkeypatch.setattr(
         end,
         "census",
-        lambda *_: {"census_sha256": digest("TEST census"), "tasks_examined": 1, "fds_examined": 0},
+        lambda *_, **_kw: {
+            "census_sha256": digest("TEST census"),
+            "tasks_examined": 1,
+            "fds_examined": 0,
+        },
     )
     return custody, node, state, held, calls
 

@@ -48,7 +48,12 @@ def attempt(value, binding, operations):
         require(value[name]["owner"] == 0)
     require(value["root"]["inode"] == 1 and value["parent"]["inode"] > 1)
     policy = value["policy"]
-    shape(policy, "protected_majors ancestor_level ancestor_id")
+    infrastructure = "infrastructure" in policy
+    shape(
+        policy,
+        "protected_majors ancestor_level ancestor_id"
+        + (" infrastructure" if infrastructure else ""),
+    )
     majors = policy["protected_majors"]
     require(type(majors) is list and 0 < len(majors) <= 16)
     require(all(type(v) is int and 1 < v < 2**31 and v != 5 for v in majors))
@@ -57,9 +62,21 @@ def attempt(value, binding, operations):
     require(
         type(policy["ancestor_id"]) is int and policy["ancestor_id"] == value["parent"]["inode"]
     )
-    require(
-        value["policy_sha256"] == digest({"profile": "cgroup-managed-device-boundary/v1", **policy})
-    )
+    if infrastructure:
+        from gpu_platform_evidence.runtime_gpu_infrastructure import boundary
+
+        expected = boundary(policy)
+        require(policy["infrastructure"]["scope"] == scope)
+        require(
+            all(
+                not m["process"]["cgroup"].startswith(value["parent_group"] + "/")
+                and m["process"]["cgroup"] != value["parent_group"]
+                for m in policy["infrastructure"]["participants"]
+            )
+        )
+    else:
+        expected = digest({"profile": "cgroup-managed-device-boundary/v1", **policy})
+    require(value["policy_sha256"] == expected)
     require(
         not operations.keys()
         & {

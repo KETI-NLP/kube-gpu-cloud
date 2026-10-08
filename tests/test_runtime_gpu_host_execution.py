@@ -364,6 +364,7 @@ def coordinator(declaration, monkeypatch):
     runtime.process = SimpleNamespace(execution_profile="rootful-cni-v1", prefix="/TEST/runtime")
     sandbox_lease, gpu_lease = Port("sandbox-lease"), Port("gpu-lease")
     runtime.owner = SimpleNamespace(
+        gpu_infrastructure=None,
         member=lambda _: sandbox_lease,
         application_plan=lambda *_: gpu_lease,
         creator_identity=object(),

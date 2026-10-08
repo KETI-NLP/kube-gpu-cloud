@@ -20,6 +20,7 @@ from urllib.parse import urlsplit
 from gpu_platform_contracts.workload_bindings import WorkloadBinding
 from gpu_platform_evidence import canonical
 from gpu_platform_evidence import runtime_allocation as allocation
+from gpu_platform_evidence import runtime_gpu_infrastructure as infrastructure_contract
 from gpu_platform_evidence.node_observation import sha, shape, uuid
 from gpu_platform_evidence.runtime_cri_wire import (
     MAX_WIRE,
@@ -38,6 +39,7 @@ from gpu_platform_agent.runtime_allocation_source import inputs as source_inputs
 from gpu_platform_agent.runtime_cri import CRINativeOptions
 from gpu_platform_agent.runtime_gpu_create_rpc import OriginalGPUCreateRPC
 from gpu_platform_agent.runtime_gpu_host_inputs import OriginalGPUHostNativeInputs
+from gpu_platform_agent.runtime_gpu_infrastructure import OriginalGPUInfrastructure
 from gpu_platform_agent.runtime_permission_reader import RuntimePermissionRemote
 from gpu_platform_agent.runtime_sandbox_cni import OriginalSandboxCNI
 from gpu_platform_agent.runtime_sandbox_image import SandboxImageApproval
@@ -58,6 +60,7 @@ from gpu_platform_agent.scoped_runc import DirectoryPin, path_parts
 from gpu_platform_agent.scoped_runtime_guard import aware
 
 PROFILE = "gpu-platform-original-gpu-host-execution/v1"
+INFRASTRUCTURE_PROFILE = "gpu-platform-original-gpu-host-execution/v2"
 
 
 class GPUHostExecutionError(ValueError):
@@ -140,11 +143,13 @@ def inputs(value):
         raw = canonical(value)
         check(len(raw) <= 1048576)
         value = json.loads(raw)
+        infrastructure = value.get("profile") == INFRASTRUCTURE_PROFILE
         shape(
             value,
-            "profile binding allocation_plan start_before source permission kubernetes native sandbox gpu network caller rpc protected_majors",
+            "profile binding allocation_plan start_before source permission kubernetes native sandbox gpu network caller rpc protected_majors"
+            + (" infrastructure" if infrastructure else ""),
         )
-        check(value["profile"] == PROFILE)
+        check(value["profile"] in {PROFILE, INFRASTRUCTURE_PROFILE})
         binding = WorkloadBinding.model_validate(value["binding"])
         plan = allocation.intent_plan(value["allocation_plan"])
         check(
@@ -156,6 +161,16 @@ def inputs(value):
         check(plan["attempt_id"] == str(binding.attempt_id))
         check(plan["node_uid"] == str(binding.nodes[plan["rank"]].uid))
         target = _target(value)
+        if infrastructure:
+            infrastructure_contract.declaration(value["infrastructure"])
+            check(value["infrastructure"]["scope"] == asdict(target.scope))
+            check(
+                all(
+                    pair[0] in value["protected_majors"]
+                    for m in value["infrastructure"]["participants"]
+                    for pair in m["devices"]
+                )
+            )
         check(binding.issued_at <= aware(target.start_before) < binding.deadline)
         source_inputs(value["source"])
         permission = value["permission"]
@@ -325,6 +340,7 @@ class OriginalGPUHostExecution:
         self.source = self.upstream = self.network = self.sandbox_image = None
         self.sandbox_lease = self.gpu_lease = self.preparation = None
         self.sandbox = self.gpu = self.native_inputs = None
+        self.infrastructure = None
         self.sandbox_rpc = self.create_rpc = self.start_rpc = None
         self.sandbox_target = self.application_target = None
         self.pid, self.lock = os.getpid(), threading.Lock()
@@ -414,6 +430,8 @@ class OriginalGPUHostExecution:
                 self.sandbox.current()
             if self.gpu is not None:
                 self.gpu.current()
+            if self.infrastructure is not None:
+                self.infrastructure.current()
             for service in (self.sandbox, self.gpu):
                 if service is not None:
                     check(not service.errors)
@@ -524,11 +542,20 @@ class OriginalGPUHostExecution:
                     self.target.binding, v["allocation_plan"], self.target.start_before
                 )
                 self._retain("gpu_lease", self.gpu_lease)
-                policy = DeviceBoundaryPolicy(
-                    tuple(v["protected_majors"]),
-                    2,
-                    self.runtime.host.groups["parent"].inspect().inode,
-                )
+                ancestor = self.runtime.host.groups["parent"].inspect().inode
+                if v["profile"] == INFRASTRUCTURE_PROFILE:
+                    self.infrastructure = OriginalGPUInfrastructure(
+                        owner,
+                        v["infrastructure"],
+                        kubernetes=self.upstream,
+                        manager=self.runtime.host.manager,
+                        node_name=self.target.binding.nodes[self.target.rank].name,
+                    )
+                    self._retain("infrastructure", self.infrastructure)
+                    policy = self.infrastructure.policy(tuple(v["protected_majors"]), ancestor)
+                else:
+                    check(owner.gpu_infrastructure is None)
+                    policy = DeviceBoundaryPolicy(tuple(v["protected_majors"]), 2, ancestor)
                 self.native_inputs = OriginalGPUHostNativeInputs(
                     self.runtime,
                     self.gpu_lease,
@@ -678,6 +705,8 @@ class OriginalGPUHostExecution:
                     rpc.close()
             if self.network is not None:
                 self.network.close()
+            if self.infrastructure is not None:
+                self.infrastructure.close()
             if self.source is not None:
                 self.source.close()
             self.closed = self.closed_pin = True

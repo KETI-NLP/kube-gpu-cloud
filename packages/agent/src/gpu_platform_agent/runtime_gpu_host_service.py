@@ -15,6 +15,7 @@ from dataclasses import asdict
 from gpu_platform_evidence import canonical
 
 from gpu_platform_agent.cgroup_device_boundary import DeviceBoundaryPolicy
+from gpu_platform_agent.cgroup_device_infrastructure import InfrastructureDeviceBoundaryPolicy
 from gpu_platform_agent.runtime_creator_lease import OriginalGPUPlanCreationLease
 from gpu_platform_agent.runtime_cri_transport import PROFILE, SocketPin
 from gpu_platform_agent.runtime_daemon_enrollment import (
@@ -44,7 +45,7 @@ class OriginalGPUHostService:
         layout,
     ):
         check(type(runtime) is OriginalGPUHostRuntime)
-        check(type(policy) is DeviceBoundaryPolicy)
+        check(type(policy) in {DeviceBoundaryPolicy, InfrastructureDeviceBoundaryPolicy})
         check(type(creation_lease) is OriginalGPUPlanCreationLease)
         check(type(native_inputs) is OriginalGPUHostNativeInputs)
         check(native_inputs.runtime is runtime and native_inputs.lease is creation_lease)

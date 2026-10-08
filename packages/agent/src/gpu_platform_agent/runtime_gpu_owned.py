@@ -14,7 +14,7 @@ from threading import RLock
 
 from gpu_platform_evidence import digest
 
-from gpu_platform_agent.cgroup_device_boundary import DeviceBoundaryPolicy
+from gpu_platform_agent.cgroup_device_infrastructure import boundary_from_record
 from gpu_platform_agent.cgroup_device_link import LinkPin
 from gpu_platform_agent.cgroup_device_link_pin import LinkFilePin
 from gpu_platform_agent.cgroup_devices import BpfDeviceKernel, ProgramPin
@@ -198,9 +198,7 @@ class OwnedGPUCurrent(InstalledGPUCurrent):
             self.boundary_pin = self.boundary_sha256
             self.namespace = attempt["namespace_inode"]
             policy = attempt["policy"]
-            self.policy = DeviceBoundaryPolicy(
-                tuple(policy["protected_majors"]), policy["ancestor_level"], policy["ancestor_id"]
-            )
+            self.policy = boundary_from_record(policy)
             check(self.policy.sha256 == attempt["policy_sha256"])
             majors = tuple(
                 sorted(

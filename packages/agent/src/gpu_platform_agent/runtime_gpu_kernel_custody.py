@@ -3,7 +3,8 @@
 Requires independently approved ORIGINAL host init, root/parent cgroup handles,
 root program pin/policy and same creator lease. Never discovers an installation
 from an incoming request, attaches a program or treats an absent FD as release.
-Foreign GPU FDs fail admission even for host monitors: no implicit root whitelist.
+Foreign GPU FDs fail admission. Explicit original infrastructure is not a root
+whitelist, allocation, driver-context absence or physical-return witness.
 """
 
 import hashlib
@@ -14,6 +15,7 @@ from dataclasses import asdict
 from gpu_platform_evidence import digest
 
 from gpu_platform_agent.cgroup_device_boundary import DeviceBoundaryPolicy
+from gpu_platform_agent.cgroup_device_infrastructure import InfrastructureDeviceBoundaryPolicy
 from gpu_platform_agent.cgroup_device_link import OriginalCgroupDeviceLink
 from gpu_platform_agent.cgroup_devices import BpfDeviceKernel, DevicePolicy, ProgramPin
 from gpu_platform_agent.oci_deadline import bounded_read
@@ -23,6 +25,7 @@ from gpu_platform_agent.runtime_creator_lease import (
 )
 from gpu_platform_agent.runtime_cri_peer import KernelProcessHandle
 from gpu_platform_agent.runtime_gpu_fd_policy import inspect as inspect_fd_policy
+from gpu_platform_agent.runtime_gpu_infrastructure import original_infrastructure
 from gpu_platform_agent.runtime_gpu_slice import managed_parent
 from gpu_platform_agent.runtime_sandbox_kernel import CgroupHandle
 from gpu_platform_agent.scoped_runc import file_bytes, opened
@@ -50,6 +53,7 @@ def original_handles(
     check(os.getuid() == os.getgid() == 0)
     owner = lease.owner
     owner.current() if owner_only else lease.current()
+    original_infrastructure(owner, policy)
     init = host_init.inspect()
     check(init == init_identity and init.pid == 1 and init.parent_pid == 0)
     check(init.uid == init.gid == 0 and init.boot_id == owner.scope.boot_id)
@@ -63,6 +67,7 @@ def original_handles(
     controller = owner.creator.inspect()
     check(controller.uid == controller.gid == 0)
     check(controller.cgroup == parent.group or controller.cgroup.startswith(parent.group + "/"))
+    original_infrastructure(owner, policy)
 
 
 class OriginalGPUKernelCustody:
@@ -84,7 +89,10 @@ class OriginalGPUKernelCustody:
                 type(host_init) is KernelProcessHandle
                 and type(root) is type(parent) is CgroupHandle
             )
-            check(type(policy) is DeviceBoundaryPolicy and type(program) is ProgramPin)
+            check(
+                type(policy) in {DeviceBoundaryPolicy, InfrastructureDeviceBoundaryPolicy}
+                and type(program) is ProgramPin
+            )
             self.lease, self.host_init, self.root, self.parent = (
                 creation_lease,
                 host_init,
@@ -178,46 +186,62 @@ class OriginalGPUKernelCustody:
     def _foreign_fds(self, protected, owned_group):
         # Full ORIGINAL host PID namespace is mandatory above. No PID/cgroup
         # reconstruction is returned as an allocation or historical release.
+        infrastructure = original_infrastructure(self.lease.owner, self.policy)
         entries = os.listdir("/proc")
         pids = [int(v) for v in entries if v.isdecimal()]
         check(len(pids) <= 65536)
         trusted = {self.lease.owner.creator_identity.pid, self.lease.owner.daemon_identity.pid}
-        examined = 0
+        examined, tasks = 0, 0
         for pid in pids:
             try:
-                base = f"/proc/{pid}"
-                before = bounded_read(base + "/stat")
-                names = os.listdir(base + "/fd")
-                for name in names:
-                    check(name.isdecimal())
-                    examined += 1
-                    check(examined <= 1048576)
-                    try:
-                        info = os.stat(base + "/fd/" + name)  # deliberate kernel FD magic link
-                    except FileNotFoundError:
-                        continue  # closed FD, never a physical-return assertion
-                    if not stat.S_ISCHR(info.st_mode) or os.major(info.st_rdev) not in protected:
-                        continue
-                    group = bounded_read(base + "/cgroup").decode("ascii")
+                tids = [int(v) for v in os.listdir(f"/proc/{pid}/task") if v.isdecimal()]
+            except FileNotFoundError:
+                continue
+            for tid in tids:
+                tasks += 1
+                check(tasks <= 65536)
+                try:
+                    base = f"/proc/{pid}/task/{tid}"
+                    before = bounded_read(base + "/stat")
+                    raw_group = bounded_read(base + "/cgroup")
                     check(
-                        group.startswith("0::/") and group.count("\n") == 1 and group.endswith("\n")
+                        raw_group.startswith(b"0::/")
+                        and raw_group.count(b"\n") == 1
+                        and raw_group.endswith(b"\n")
                     )
-                    group = group[3:-1]
-                    check(
-                        pid in trusted
-                        or owned_group is not None
-                        and (group == owned_group or group.startswith(owned_group + "/"))
-                    )
-                    # Birth cannot change while a GPU FD is classified.
+                    group = raw_group[3:-1].decode("ascii")
+                    for name in os.listdir(base + "/fd"):
+                        check(name.isdecimal())
+                        examined += 1
+                        check(examined <= 1048576)
+                        try:
+                            info = os.stat(base + "/fd/" + name)
+                        except FileNotFoundError:
+                            continue
+                        if (
+                            not stat.S_ISCHR(info.st_mode)
+                            or os.major(info.st_rdev) not in protected
+                        ):
+                            continue
+                        check(
+                            pid in trusted
+                            or owned_group is not None
+                            and (group == owned_group or group.startswith(owned_group + "/"))
+                            or infrastructure is not None
+                            and infrastructure.permits_FD(
+                                pid, tid, group, os.major(info.st_rdev), os.minor(info.st_rdev)
+                            )
+                        )
                     after = bounded_read(base + "/stat")
                     check(
                         before.rpartition(b") ")[2].split()[19]
                         == after.rpartition(b") ")[2].split()[19]
                     )
-            except FileNotFoundError:
-                # A vanished process cannot acquire another GPU FD; new opens
-                # outside approved parent are already denied by the ROOT gate.
-                continue
+                    check(bounded_read(base + "/cgroup") == raw_group)
+                except FileNotFoundError:
+                    # Exit is NOT return; root gate denies new foreign opens.
+                    continue
+        original_infrastructure(self.lease.owner, self.policy)
 
     def inspect(self, node, *, before_grant=False):
         try:
@@ -328,7 +352,10 @@ class OriginalGPUKernelCustody:
 
             current()
             result = census(
-                set(self.policy.protected_majors), original.anchor.cgroup, original.anchor.pid
+                set(self.policy.protected_majors),
+                original.anchor.cgroup,
+                original.anchor.pid,
+                infrastructure=original_infrastructure(self.lease.owner, self.policy),
             )
             current()  # Original anchor/root/deny after slow whole-host reads.
             return result | {
@@ -414,7 +441,12 @@ class OriginalGPUKernelCustody:
                 return exited, member, deny_program
 
             before = current()
-            result = census(set(self.policy.protected_majors), original.anchor.cgroup, None)
+            result = census(
+                set(self.policy.protected_majors),
+                original.anchor.cgroup,
+                None,
+                infrastructure=original_infrastructure(self.lease.owner, self.policy),
+            )
             check(current() == before)
             exited, member, deny_program = before
             return result | {
