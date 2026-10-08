@@ -30,6 +30,8 @@ OPERATIONS = frozenset(
         "allocation-observe",
         "allocation-close",
         "allocation-close-retired",
+        "release-deadline",
+        "release-deadline-recover",
         "create",
         "start",
         "terminate",

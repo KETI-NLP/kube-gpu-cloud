@@ -96,9 +96,10 @@ def _inputs(value, *, pinned):
 
 
 class RuntimeReleaseSource:
-    def __init__(self, value):
+    def __init__(self, value, *, threadsafe=False):
         box = None
         try:
+            check(type(threadsafe) is bool)
             self._value = inputs(value)
             self._policy = canonical(self._value)
             self.pid, self.closed = os.getpid(), False
@@ -120,7 +121,13 @@ class RuntimeReleaseSource:
             )
             self._token = self.remote.token
             self._destination = (self.remote.kind, self.remote.server, self.remote.connect_address)
-            box = ReleaseOutbox(self._value["directory"], self._registered, self._key, create=False)
+            box = ReleaseOutbox(
+                self._value["directory"],
+                self._registered,
+                self._key,
+                create=False,
+                threadsafe=threadsafe,
+            )
             self.box = self._box = box
             self.current()
         except Exception:

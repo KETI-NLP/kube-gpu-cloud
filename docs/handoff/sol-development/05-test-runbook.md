@@ -1,6 +1,30 @@
 # 05 — 개발·시험·빌드·증거 기록 실행 안내
 
-## v0.444 현재 — owner 유실 뒤 committed Close 원문 복구
+## v0.445 현재 — original GPU deadline 사실·기존 독립 source
+
+[설계](../../design/runtime-gpu-deadline-fact-v0445.md)/[검증](../../evidence/runtime-gpu-deadline-fact-v0445-2026-10-08.json).
+기준 `bb65ab87c32c21a4a5cd7eb28f9dd21ad7d73dbb`/개발445/schema062·actual 제품435/node436은 보존 이력이다.
+다른 source ID/principal/key의 기존 release source로 original root PID1/held GPU timer의 현재 deadline 사실을 발행한다.
+현재 권한·등록·original boot/creator/claim/kernel/OS readback을 native/HTTP 뒤 다시 확인한다. 새 launch window와 구분하고 절대 deadline은 유지한다.
+signed journal→기존 release outbox/lookup-before-retry/ACK다. committed raw 복구와 same creator source 재시작에는 새 deadline sample/시각이 없다.
+fresh positive는 deadline 전의 원래 armed kernel만 지원한다. 종료된 kernel/whole-owner 유실·부재를 긍정 사실로 만들지 않는다.
+신규39·고정1,342·관련20파일 source/새 offline prefix 각각 **875 수집/실행/통과**·fail/error/skip0이다.
+원래4 Popen씩 terminal·460.227/472.124초·raw ID872/기존 import-time UUID3 정규화 후875 동일·원래 차이 보존이다.
+7제품31의존성 offline wheel·제품 module382는 새 prefix다. TEST 의존성/scripts bridge이며 공식 P2 여정은 미수용이다.
+Ruff/format1,178/mypy571·전체471파일 **12,426은 수집만**·최종 전체 회귀 실행0(관련875 별도)이다.
+로컬 signed SQLite/outbox/경쟁/fork/mTLS와 새 /tmp PG의 실제 API ACK·등록 철회를 시험했다. root PID1/GPU/kernel/BPF 양성은 TEST다.
+예비 fixture cleanup/API group FK/mTLS 호출을 교정했다. 원래 예비와 예비 source 고정 기록은 보존하고 최종 수에 합산하지 않는다.
+actual cluster/host/resource/credential/DB 연결·변경0·Unknown/Credit/quota/slot 변경0·보존35DB 접촉0·445 actual 배포0이다.
+SQL/lock63·원본11/동결45/native62/history·v444 private72를 대조했다. deadline ACK는 실제 fence/물리 반환/정산 수용이 아니다.
+다음 P1-O3 original launch-fence/physical-release producer·종료 후 독립 사실·공식 설치 연결/중앙 적격→actual same LWS/GPU/전체 반환/비영 정산·멀티노드→P2/P3/RC다.
+첫 배포판 미완료·기존 중앙 usage/release/원장/Credit 재사용·동일 host 승인 재질문/NET 확대·SQL/timeout·새 tenant/project 우회 없음이다.
+
+private `/tmp/gp445.2d5faWIe`: verify/installed_shard/dependencies/protect/publish/audit·원래 Popen/JUnit·고정 source/collection/plan이다.
+각 cohort는 서로 겹치지 않는 4 shard다. 39 신규 포함875의 case ID와 모든 original Popen terminal을 대조한다.
+32경쟁/fork·journal/outbox 전후 유실·same creator source 재열기·native/HTTP 뒤 권한 상실·closed codec·실제 mTLS를 시험한다.
+실제 API/새 /tmp DB는 ACK·등록 철회와 회계 증가 없음만 수용한다. 독립 양성 fixture를 실제 GPU 반환이나 정산으로 승격하지 않는다.
+
+## v0.444 이력 — owner 유실 뒤 committed Close 원문 복구
 
 [설계](../../design/runtime-allocation-raw-recovery-v0444.md)/[검증](../../evidence/runtime-allocation-raw-recovery-v0444-2026-10-08.json).
 기준 `df85abbf12935d5924393ea78abf5aaf5f672e2b`/개발444/schema062·actual 제품435/node436은 보존 이력이다.

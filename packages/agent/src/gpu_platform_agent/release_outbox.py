@@ -47,7 +47,8 @@ def _expected_schema():
 
 
 class ReleaseOutbox:
-    def __init__(self, directory, registered, private_key=None, *, create=True):
+    def __init__(self, directory, registered, private_key=None, *, create=True, threadsafe=False):
+        check(type(threadsafe) is bool, "InvalidThreadSafety")
         check(type(create) is bool, "InvalidOutboxCreationPolicy")
         registration(registered)
         self.directory = Path(directory)
@@ -78,7 +79,9 @@ class ReleaseOutbox:
         # The original cooperating issuer/relay serializes access. mode=rw
         # cannot silently recreate lost history during an open-time race.
         destination = path if create else "file:" + quote(str(path.absolute())) + "?mode=rw"
-        self.c = sqlite3.connect(destination, timeout=5, uri=not create)
+        self.c = sqlite3.connect(
+            destination, timeout=5, uri=not create, check_same_thread=not threadsafe
+        )
         try:
             self.current()
             self.c.execute("PRAGMA trusted_schema=OFF")
