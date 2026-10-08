@@ -1,6 +1,20 @@
 # 05 — 개발·시험·빌드·증거 기록 실행 안내
 
-## v0.464 현재 — original query·실제 local Unix gRPC/Go/pidfd
+## v0.465 현재 — original Owned 정리/상태·fresh PG 중앙 회귀
+
+[설계](../../design/runtime-kubelet-owned-v0465.md)/[검증](../../evidence/runtime-kubelet-owned-v0465-2026-10-08.json).
+private `/tmp/gp465.vUqsGydb`: `release-tests.xml/log` 관련9파일406/new64·`release-collection.log`488파일13,187 수집만이다.
+관련 owned/query/ingress/creator_lease/cri_wire/gpu_host_execution/stages/startup/launch_envelope다.
+`central-tests.xml/log`: 기존 permission_reader/cri_recovery/gpu_owned3파일 **72 수집/실행/통과**·새 `/tmp/gp465.vUqsGydb/postgres-fixtures` PG/API/UoW다.
+양쪽 fail/error/skip0·native/Go와 합산하지 않는다. temporary PG 종료/fixture directory 제거·전용 parent empty를 확인했다.
+기존 conftest의 TemporaryDirectory/LocalPostgres만 사용·제품/보존35DB 접촉0·native/OS/current/GPU 양성은 TEST다.
+`go-race-tests.jsonl/stderr`: 두 package14최상위(helper1)/13subcase 별도·pytest와 합산하지 않는다.
+초기1fail/중간42pass/확장402pass·2fail·이전13,185 수집은 보존하고 최신 최종에 합산하지 않는다.
+offline readonly Go·고정 MODCACHE/새 build cache·시험 umask022/image0755 유지·private 부모0700/로그·JUnit0600이다.
+Ruff/format7/mypy4/gofmt1/descriptor·보호63/11/45/native63+1/history/직전19 보존·actual GPU/installed/whole 실행0이다.
+다음 whole-owner signed 복구/오류 응답·actual kubelet/member/상속 런처/CNI/native/GPU·같은 LWS 비영 정산/멀티노드→same P2/P3/RC다.
+
+## v0.464 이력 — original query·실제 local Unix gRPC/Go/pidfd
 
 [설계](../../design/runtime-kubelet-queries-v0464.md)/[검증](../../evidence/runtime-kubelet-queries-v0464-2026-10-08.json).
 private `/tmp/gp464.LeKtPm7o`: `release-tests.xml/log` 관련8파일342/new54·`whole-collection.log`487파일13,123 수집만이다.

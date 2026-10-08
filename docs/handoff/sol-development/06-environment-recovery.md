@@ -1,6 +1,18 @@
 # 06 — 환경·보존·실제 시험·장애 복구 인계
 
-## v0.464 현재 — fresh scoped 조회와 Unknown/Owned 경계
+## v0.465 현재 — 생성과 Owned 정리 분리·whole-owner 보존
+
+[설계](../../design/runtime-kubelet-owned-v0465.md)/[검증](../../evidence/runtime-kubelet-owned-v0465-2026-10-08.json).
+same-owner Owned는 생성 source 없이 원래 signed node/central permission/socket·creator를 재검사한다. missing consumed node는 미발행 빈 metadata가 아니다.
+retiring은 새 생성/시작을 차단하는 process-local latch·durable native history는 기존 journals만이다. Unknown/유실 뒤 latch 재설정/new owner 생성 없음이다.
+정리/상태는 fresh Owned 심사·cache/자동 retry0·outer lease는 native daemon IO 전에 해제·ACK는 물리 반환/정산이 아니다.
+close는 metadata만·borrowed handles/native/source/예약/Credit/slot 유지·whole-owner signed 복구 연결은 다음 필수다.
+actual cluster/host 설치/제품DB/GPU/source/key/자격 접촉·변경0·image/node455 유지·기존 pilot/새 설치457/source458/scope459 보존이다.
+private `/tmp/gp465.vUqsGydb` 실패/원문/JUnit/audit 보존·추가 중앙 시험 DB는 새 /tmp PG만·보존35DB0·SQL/lock63/원본11/frozen45/history/직전19 보존이다.
+actual 전 scope TTL/UID/boot/권한·primary endpoint/두 artifact/CNI·NP 대조·부분15-method server primary 설치 없음이다.
+전역 영향/롤백 별도 한정·NET_ADMIN/NET_RAW 미답변/적용0·동일 기존 승인 재질문 없음이다.
+
+## v0.464 이력 — fresh scoped 조회와 Unknown/Owned 경계
 
 [설계](../../design/runtime-kubelet-queries-v0464.md)/[검증](../../evidence/runtime-kubelet-queries-v0464-2026-10-08.json).
 active query는 같은 original lock/current/socket/source를 IO 전후 확인·응답 캐시/자동 retry 없음이다.

@@ -362,6 +362,7 @@ class OriginalGPUHostExecution:
         self.kubelet_ingress = None
         self.pid, self.lock = os.getpid(), threading.Lock()
         self.attempted = self.failed = self.closed = False
+        self.retiring = self.retiring_pin = False
         self.attempted_pin = self.failed_pin = self.closed_pin = False
         self.resources = {}
         self.resources_pin: tuple[tuple[str, object], ...] = ()
@@ -433,13 +434,14 @@ class OriginalGPUHostExecution:
         check(self.target.record() == _target(self.value).record())
         check(self.attempted is self.attempted_pin and self.failed is self.failed_pin)
         check(self.closed is self.closed_pin)
+        check(self.retiring is self.retiring_pin)
         check(self.stage == self.stage_pin)
         self._resources_current()
 
     def current(self):
         try:
             self._local()
-            check(not self.failed)
+            check(not self.failed and not self.retiring)
             assert self.source is not None and self.sandbox_image is not None
             self.runtime.current()
             self.source.current()
@@ -829,6 +831,7 @@ class OriginalGPUHostExecution:
             attempted=self.attempted,
             stage=self.stage,
             failed=self.failed,
+            retiring=self.retiring,
             sandbox_receipt_observed=self.sandbox_target is not None,
             application_receipt_observed=self.application_target is not None,
             execution_authority_verified=False,

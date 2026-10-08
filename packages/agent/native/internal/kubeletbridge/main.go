@@ -114,6 +114,14 @@ func (b *bridge) handle(_ interface{}, stream grpc.ServerStream) error {
 		operation = 10
 	case "/runtime.v1.ImageService/ListImages":
 		operation = 11
+	case "/runtime.v1.RuntimeService/StopContainer":
+		operation = 12
+	case "/runtime.v1.RuntimeService/RemoveContainer":
+		operation = 13
+	case "/runtime.v1.RuntimeService/StopPodSandbox":
+		operation = 14
+	case "/runtime.v1.RuntimeService/RemovePodSandbox":
+		operation = 15
 	default:
 		return status.Error(codes.Unimplemented, "RuntimeKubeletMethodUnavailable")
 	}

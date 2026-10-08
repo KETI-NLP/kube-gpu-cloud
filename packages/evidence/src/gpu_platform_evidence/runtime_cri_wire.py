@@ -43,6 +43,14 @@ def message(name):
             "ImageStatusResponse",
             "ListImagesRequest",
             "ListImagesResponse",
+            "StopContainerRequest",
+            "StopContainerResponse",
+            "RemoveContainerRequest",
+            "RemoveContainerResponse",
+            "StopPodSandboxRequest",
+            "StopPodSandboxResponse",
+            "RemovePodSandboxRequest",
+            "RemovePodSandboxResponse",
         }
     )
     return message_factory.GetMessageClass(_pool.FindMessageTypeByName("runtime.v1." + name))

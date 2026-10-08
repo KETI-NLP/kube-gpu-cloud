@@ -264,8 +264,8 @@ def test_same_uid_foreign_process_is_denied_before_python_dispatch_listener_surv
     "method",
     [
         "/runtime.v1.RuntimeService/UpdateRuntimeConfig",
-        "/runtime.v1.RuntimeService/StopContainer",
-        "/runtime.v1.RuntimeService/RemoveContainer",
+        "/runtime.v1.RuntimeService/ExecSync",
+        "/runtime.v1.RuntimeService/ReopenContainerLog",
         "/runtime.v1.RuntimeService/ContainerStats",
         "/foreign.v1.Service/Create",
     ],

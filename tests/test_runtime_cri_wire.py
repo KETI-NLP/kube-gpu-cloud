@@ -101,7 +101,7 @@ def test_response_ID_is_only_metadata_and_pool_is_private():
     value = message("RunPodSandboxResponse")(pod_sandbox_id="a" * 64)
     assert sandbox_response(value.SerializeToString(deterministic=True)) == "a" * 64
     with pytest.raises(ValueError):
-        message("StopPodSandboxRequest")
+        message("ExecSyncRequest")
 
 
 def test_request_unknown_and_duplicate_field_rejected():

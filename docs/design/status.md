@@ -1,4 +1,23 @@
-# v0.464 현재 — 같은 원래 daemon의 CRI 조회8개 연결
+# v0.465 현재 — same-owner Owned CRI 종료·정리·철회 상태 연결
+
+[설계](runtime-kubelet-owned-v0465.md)/[검증](../evidence/runtime-kubelet-owned-v0465-2026-10-08.json).
+기존 pilot 보존·독립 설치457·schema062·actual image/node455 미재배포다.
+StopContainer/RemoveContainer/StopPodSandbox/RemovePodSandbox4개·failed/retiring/철회 상태·목록4개를 원래 서명 node/중앙 Owned 경로에 연결했다.
+정리에 생성 source/admission 재요구 없음·IO 전후 permission/ownership·원래 workload binding/group/generation/rank/creator/socket 재검사다.
+native IO 동안 outer journal lease 보유0·기존 native handler/journal이 현재 권한/멱등/effect/history를 담당한다.
+retiring latch→같은 실행 새 생성/시작/worker 재기동 차단·정리 cache/자동 retry0·응답 유실/Unknown 보존이다.
+신규64·관련9파일 **406 수집/실행/통과**·추가 중앙/CRI 복구/Owned3파일 **72 수집/실행/통과**·각 fail/error/skip0이다.
+Go race14최상위(helper1)/13subcase 별도·전체488파일 **13,187 수집만/실행0**·installed0·Ruff/format7/mypy4/gofmt1/descriptor 통과다.
+초기1fail/중간42pass/확장402pass·2fail은 최종에 합산하지 않는다. 실제 local Go/Unix/pidfd·TEST node/daemon/native/central ports 구분이다.
+추가 중앙 회귀는 새 /tmp PG/API/UoW·TEST native/OS/GPU다. actual cluster/host 설치/제품DB/GPU/source/key/자격 접촉·변경0·보존35DB0이다.
+SQL/lock63·원본11/frozen45/history/직전 private19 보존·native 기존63 불변/분기1 수정·고정 CRI schema/descriptor/Go manifests 불변·새 회계/SQL/journal 없음이다.
+**다음 P1-O3:** whole-owner signed 복구·오류 응답 구분·사전 Pod/member actual wire·상속 런처/caps/NNP·유실/경쟁/재시작을 연결·시험한다.
+same-owner 정리는 whole-owner 복구가 아니다. 현재15-method 부분 server primary 설치 없음이다.
+실제 전 scope TTL/UID/boot/권한·현재 endpoint/두 node artifact/CNI·NP 대조·전역 영향/롤백 한정·NET_ADMIN/NET_RAW 미답변/적용0이다.
+같은 새 설치 policy/image/placement/route/network→FIRST/source/native/GPU·같은 LWS 비영 중앙 정산/claim·멀티노드→same P2/P3/RC·전체 회귀다.
+첫 배포판 미완료·완료 날짜 확정 근거 없음·동일 기존 승인 재질문 없음이다.
+
+# v0.464 이력 — 같은 원래 daemon의 CRI 조회8개 연결
 
 [설계](runtime-kubelet-queries-v0464.md)/[검증](../evidence/runtime-kubelet-queries-v0464-2026-10-08.json).
 기존 pilot 보존·독립 설치457·schema062·actual image/node455 미재배포다.

@@ -1,6 +1,16 @@
 # GPT-5.6-Sol High 개발 인계서
 
-## v0.464 현재 — 원래 실행·private daemon의 CRI 조회8개
+## v0.465 현재 — Owned CRI 정리·철회/Unknown 상태 연결
+
+[설계](../../design/runtime-kubelet-owned-v0465.md)/[검증](../../evidence/runtime-kubelet-owned-v0465-2026-10-08.json).
+same-owner Stop/Remove4개와 철회/failed/retiring 상태4개를 원래 서명 nodes·중앙 Owned/기존 native journal에 연결했다.
+생성 source 재요구/outer native IO lease/cache/자동 retry0·retiring 새 생성 차단·원래 current/Unknown/중앙 회계 불변이다.
+신규64/관련406 pass·추가 중앙/복구/Owned3파일72 pass 별도·Go race14최상위(helper1)/13subcase·전체13,187 수집만이다.
+실제 local Go/Unix/pidfd와 TEST native/central·추가 fresh /tmp PG를 구분·actual GPU/정산0·image/node455 유지다.
+다음 whole-owner signed 복구/오류 응답·actual kubelet/member/런처/CNI→GPU 비영 중앙 정산/멀티노드→same P2/P3/RC다.
+기존 pilot 보존·독립 신규 설치457 유지·부분15-method server primary 설치 없음·첫 배포판 미완료다.
+
+## v0.464 이력 — 원래 실행·private daemon의 CRI 조회8개
 
 [설계](../../design/runtime-kubelet-queries-v0464.md)/[검증](../../evidence/runtime-kubelet-queries-v0464-2026-10-08.json).
 같은 inherited kubelet/creator에 원래 상태·목록·이미지 조회를 연결했다. native IO 전후 current/socket·원래 ID/image 한정·캐시/자동 재전송0이다.

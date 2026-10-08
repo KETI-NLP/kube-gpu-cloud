@@ -1,6 +1,16 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
-## v0.464 현재 — 원래 daemon 조회 재사용·정리 경로 분리
+## v0.465 현재 — 생성 조건 없이 original Owned 정리·native 잠금 분리
+
+[설계](runtime-kubelet-owned-v0465.md)/[검증](../evidence/runtime-kubelet-owned-v0465-2026-10-08.json).
+기존 중앙 Owned/원래 signed nodes·native journals를 재사용해 same-owner Stop/Remove·철회/Unknown 상태를 연결했다.
+새 생성 source를 정리에 요구하지 않고 원래 current/ownership을 IO 전후 검사·outer native lease는 daemon IO 전에 해제해 BinaryName lock inversion을 피한다.
+retiring은 새 생성만 차단·정리 권한/상태 권위가 아니다. cache/자동 retry·새 observer/accountant/journal/SQL 없음이다.
+신규64/관련406 pass·추가 중앙/복구/Owned3파일72 pass 별도·Go race14최상위(helper1)/13subcase·actual 전역/cluster/host 설치 변경0이다.
+다음 whole-owner signed 복구/오류 응답·actual kubelet/member/런처/CNI→GPU 비영 중앙 정산/멀티노드→same P2/P3/RC다.
+기존 pilot 보존·독립 설치457 유지·metadata 반복/선택 기능 확대/부분 primary 설치·첫 배포판 완료 선언 없음이다.
+
+## v0.464 이력 — 원래 daemon 조회 재사용·정리 경로 분리
 
 [설계](runtime-kubelet-queries-v0464.md)/[검증](../evidence/runtime-kubelet-queries-v0464-2026-10-08.json).
 같은 creator/native socket의 조회8개를 기존 실행 lock/current에 연결했다. 별도 daemon/store/accountant/journal/SQL 없음이다.

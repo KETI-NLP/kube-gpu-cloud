@@ -1,6 +1,16 @@
 # 03 — 코드·시험 수정 위치 지도
 
-## v0.464 현재 — 같은 원래 실행의 CRI query wire/adapter
+## v0.465 현재 — 원래 nodes/중앙 Owned CRI adapter
+
+[설계](../../design/runtime-kubelet-owned-v0465.md)/[검증](../../evidence/runtime-kubelet-owned-v0465-2026-10-08.json).
+`runtime_kubelet_owned.py`: retained service/plan/member/first/node/handler·서명 binding·같은 remote·원래 IDs/workload identity→fresh 중앙 Owned→같은 daemon IO다.
+`runtime_kubelet_ingress.py`: 정리4개와 failed/retiring/철회된 상태4개 분기·original transport/current 유지다.
+`runtime_gpu_host_execution.py`: retiring/pin·new current 거절·status retiring이다. native/중앙 accounting engine 변경0이다.
+`runtime_cri_wire.py` 고정 descriptor cleanup8message 허용·Go main opcode12..15 추가·기존1..11 불변이다.
+`tests/test_runtime_kubelet_owned.py` 신규64·기존 ingress/cri_wire의 미지원 기대만 갱신·관련406 pass다.
+기존 permission_reader/cri_recovery/gpu_owned3파일 추가72 pass·다음 whole-owner signed 복구/오류 mapping/actual wire·런처·CNI다.
+
+## v0.464 이력 — 같은 원래 실행의 CRI query wire/adapter
 
 [설계](../../design/runtime-kubelet-queries-v0464.md)/[검증](../../evidence/runtime-kubelet-queries-v0464-2026-10-08.json).
 `runtime_cri_queries.py`: 순수 original QueryScope/Plan·닫힌 wire·IO 전 ID/image 한정·native 응답 검증/canonical 출력이다.

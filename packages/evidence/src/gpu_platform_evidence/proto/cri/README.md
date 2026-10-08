@@ -10,7 +10,8 @@ The retained Apache-2.0 [license](../LICENSE) applies.
 Reproduce/check with `python scripts/runtime_cri_proto.py [--check]`.
 The product loads it in a private pool, never the global descriptor registry.
 The original Run/Create/Start wire and scoped runtime/container/sandbox/image
-read wire use this descriptor. Reads restrict the original IDs/images before IO
+read and Owned Stop/Remove wire use this descriptor. Reads restrict original IDs/images before IO
 and validate complete responses; CRI readiness/state/absence is not native GPU,
 fence, physical-return or settlement proof. The schema is not a runtime installer
-or an arbitrary RPC/authority provider.
+or an arbitrary RPC/authority provider. Owned cleanup reuses the original signed
+nodes, current central permissions and native journals; a CRI ACK is not release.

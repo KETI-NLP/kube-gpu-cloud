@@ -1,0 +1,247 @@
+{
+  "version": "v0.465",
+  "schema": "062",
+  "base_commit": "5672d5118692b258ea18408b3916b7d1cbec9e5d",
+  "evidence_level": "real local inherited Go/Unix/HTTP2/pidfd; TEST kubelet/daemon/native/signed-node/central permission ports",
+  "independent_install_preserving_old_pilot": true,
+  "installed_image_node": "v0.455 unchanged",
+  "contract": {
+    "cleanup_methods": [
+      "StopContainer",
+      "RemoveContainer",
+      "StopPodSandbox",
+      "RemovePodSandbox"
+    ],
+    "Owned_read_methods": [
+      "PodSandboxStatus",
+      "ListPodSandbox",
+      "ContainerStatus",
+      "ListContainers"
+    ],
+    "original_retained_nodes_and_private_daemon": true,
+    "fresh_original_central_Owned_review": true,
+    "creation_source_not_required_for_Owned": true,
+    "original_native_journals_reused": true,
+    "outer_native_lease_held_during_daemon_IO": false,
+    "retirement_blocks_new_creation": true,
+    "original_consumed_missing_node_never_empty": true,
+    "confirmed_cleanup_cache": 0,
+    "automatic_RPC_retry": 0,
+    "new_accountant": 0,
+    "new_journal": 0,
+    "new_SQL": 0,
+    "whole_owner_signed_recovery_connected": false
+  },
+  "results": {
+    "collected": 406,
+    "executed": 406,
+    "passed": 406,
+    "new_cases": 64,
+    "files": 9,
+    "fail": 0,
+    "error": 0,
+    "skip": 0,
+    "warnings": 2,
+    "junit_seconds": 237.415,
+    "supplemental": {
+      "collected": 72,
+      "executed": 72,
+      "passed": 72,
+      "files": 3,
+      "new_cases": 0,
+      "fail": 0,
+      "error": 0,
+      "skip": 0,
+      "junit_seconds": 229.891,
+      "fresh_tmp_PostgreSQL_only": true,
+      "fixture_parent": "/tmp/gp465.vUqsGydb/postgres-fixtures",
+      "temporary_instance_stopped_and_directory_removed": true
+    },
+    "whole_collected": 13187,
+    "whole_files": 488,
+    "whole_executed": 0,
+    "installed_executed": 0,
+    "go_race": {
+      "top_level_passed": 14,
+      "subcases_passed": 13,
+      "helper_only": 1,
+      "packages_passed": 2
+    },
+    "primary_PostgreSQL_needed": false,
+    "retained35DB_contact": 0,
+    "earlier_results_not_added": true,
+    "checks": {
+      "ruff": "All checks passed!",
+      "format": "7 files already formatted",
+      "mypy": "Success: no issues found in 4 source files",
+      "gofmt": "",
+      "descriptor": "CRI upstream schema and generated descriptor: current"
+    },
+    "source_sha256": {
+      "packages/agent/src/gpu_platform_agent/runtime_kubelet_owned.py": "4839230850e2347383c75a565e0263618e2a4371c8d76b9930b46d6fd4daf0ff",
+      "packages/agent/src/gpu_platform_agent/runtime_kubelet_ingress.py": "54d9e7a6a4ff9331df1ad55a1a9a59e342bb01630c17a915706b50c35bb3d386",
+      "packages/agent/src/gpu_platform_agent/runtime_gpu_host_execution.py": "0c06b479ebb31835e4b85ad4fb3f23c1f346370a284b02ecdde15ab89a628111",
+      "packages/evidence/src/gpu_platform_evidence/runtime_cri_wire.py": "6f5a9c8ce89dd808cc76c497f5b774d7e615cc017983432afbd48a3457080185",
+      "tests/test_runtime_kubelet_owned.py": "b296daa5073663ecc5e640ec2c18db29837c6d32d7a79d58b9bcb706a21bbb87",
+      "tests/test_runtime_kubelet_ingress.py": "9e543f325793a78c52e73991830440e33edbe3699051c004be1dad6574dbeb92",
+      "tests/test_runtime_cri_wire.py": "c3e7d7be90c54c45ac3ba4fd2854be2e323c0acaa07c1015284dc9b4b6c51d3e",
+      "packages/agent/native/internal/kubeletbridge/main.go": "9dd0fdc9efdf8301cd515557660a503feedc891caedee6d8d564beacfe2096f6"
+    }
+  },
+  "earlier_terminal_results_not_added": {
+    "initial": {
+      "tests": 1,
+      "failures": 1,
+      "errors": 0,
+      "skipped": 0,
+      "passed": 0
+    },
+    "second": {
+      "tests": 42,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "passed": 42
+    },
+    "final": {
+      "tests": 404,
+      "failures": 2,
+      "errors": 0,
+      "skipped": 0,
+      "passed": 402
+    },
+    "release": {
+      "tests": 406,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "passed": 406
+    }
+  },
+  "protection": {
+    "SQL_and_lock": 63,
+    "original_documents": 11,
+    "frozen_files": 45,
+    "native_unchanged": 63,
+    "native_changed": [
+      "packages/agent/native/internal/kubeletbridge/main.go"
+    ],
+    "native_added": 0,
+    "pinned_CRI_descriptor_preserved": true,
+    "previous_private_references": 19,
+    "historical_raw_preserved": true,
+    "retained35DB_contact": 0
+  },
+  "actual": {
+    "cluster_contact": 0,
+    "host_install_change": 0,
+    "DB_contact": 0,
+    "GPU_execution": 0,
+    "user_LWS_nonzero_settlement": 0,
+    "source_or_credentials_change": 0,
+    "retained35DB_contact": 0
+  },
+  "next_required": [
+    "whole-owner signed recovery and CRI error mapping; original predeclared wire/inherited launcher/caps/NNP",
+    "read-only current primary endpoint/architecture artifacts/CNI/NP; bounded impact/rollback before global change",
+    "same new-install actual GPU/source/LWS nonzero central settlement/multinode -> full P2 -> P3/RC/full regression"
+  ],
+  "first_release_complete": false,
+  "private_references": [
+    {
+      "path": "/tmp/gp465.vUqsGydb/audit.py",
+      "sha256": "f9e824aa7678caf7808dde115b3576be2d46126e9f631b211d1d7a5e13195c3e",
+      "bytes": 7226
+    },
+    {
+      "path": "/tmp/gp465.vUqsGydb/publication.py",
+      "sha256": "13cc58b679e05ef6736f96616946af15783e3e6f69daca83d39ef08c1a374b3f",
+      "bytes": 3232
+    },
+    {
+      "path": "/tmp/gp465.vUqsGydb/results.json",
+      "sha256": "9a21090ae3648872fd011cd9b38754eb8ced5d739a75b7b67979450b2ecd2703",
+      "bytes": 2150
+    },
+    {
+      "path": "/tmp/gp465.vUqsGydb/protection.json",
+      "sha256": "6ca652ee0669377a43f91df3e9b7461ba2feef47b28d3df287c8deef5740a38c",
+      "bytes": 353
+    },
+    {
+      "path": "/tmp/gp465.vUqsGydb/release-tests.xml",
+      "sha256": "2c025418b62b45645113d1877c34c2e27c8dfb8681e5ea23459e29a62c72147d",
+      "bytes": 129852
+    },
+    {
+      "path": "/tmp/gp465.vUqsGydb/release-tests.log",
+      "sha256": "632cc67e25808f1ec3f7b18ac9db1aaa72d3f168fd96b42ea4b9ea379f1d13c1",
+      "bytes": 1391
+    },
+    {
+      "path": "/tmp/gp465.vUqsGydb/whole-collection.log",
+      "sha256": "252459474ebc8399b20b4edc653d34bdff0c2a6c6c8a219bc9646b40caddc2b8",
+      "bytes": 3470272
+    },
+    {
+      "path": "/tmp/gp465.vUqsGydb/release-collection.log",
+      "sha256": "c3838810b471794c48fd260ce76e57b14f7682b7488c95ad01d98678815e381d",
+      "bytes": 3470488
+    },
+    {
+      "path": "/tmp/gp465.vUqsGydb/go-race-tests.jsonl",
+      "sha256": "eaafd59e64b903510f1a000aa65c14aedff5dc2981f9e4491065ff88d3cdc013",
+      "bytes": 25299
+    },
+    {
+      "path": "/tmp/gp465.vUqsGydb/go-race-tests.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "/tmp/gp465.vUqsGydb/initial-tests.xml",
+      "sha256": "30ee15e412fcd700bbb854bc0433fd3dbecfdd61c5596b37cb6458772ba0c829",
+      "bytes": 1743
+    },
+    {
+      "path": "/tmp/gp465.vUqsGydb/initial-tests.log",
+      "sha256": "844689f481128c269c9abbcac9a38cbdd3688efef4e8f43d5299d0cc0978533b",
+      "bytes": 2455
+    },
+    {
+      "path": "/tmp/gp465.vUqsGydb/second-tests.xml",
+      "sha256": "5bca595b7fa7a1b8c420267141b63ba7646df419cb145ffefadf4d1654425086",
+      "bytes": 8146
+    },
+    {
+      "path": "/tmp/gp465.vUqsGydb/second-tests.log",
+      "sha256": "952401d559cdc255c2a45b961d35c1275c83337b9288eac8e86b41726549cf11",
+      "bytes": 989
+    },
+    {
+      "path": "/tmp/gp465.vUqsGydb/final-tests.xml",
+      "sha256": "985d7ac71b9e933cf3acd4f49e6b421d6fd8346c850c495e0088effc7604fe36",
+      "bytes": 133435
+    },
+    {
+      "path": "/tmp/gp465.vUqsGydb/final-tests.log",
+      "sha256": "cafb0fdbb0c946277f570f78d69b5da462a0302c9a259531e3e51627a77290fe",
+      "bytes": 5562
+    },
+    {
+      "path": "/tmp/gp465.vUqsGydb/central-tests.xml",
+      "sha256": "88c509a7cac973c7db65aa6ffd4ea86a0916f68279ab7f3214f821061f681574",
+      "bytes": 11392
+    },
+    {
+      "path": "/tmp/gp465.vUqsGydb/central-tests.log",
+      "sha256": "7804cd57567470139c51d757f41f5ab13dac48e2a89613f91f5ecf8f51535bdb",
+      "bytes": 990
+    },
+    {
+      "path": "/tmp/gp465.vUqsGydb/documentation-validation.json",
+      "sha256": "54f181fc500efe930806f03a9ff760e614a64b6e1252677ca1d3b14cdd9d49f5",
+      "bytes": 183
+    }
+  ]
+}

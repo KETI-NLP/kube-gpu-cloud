@@ -1,6 +1,22 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
-## v0.464 현재 — active original CRI 조회 완료, Owned/actual 잔여
+## v0.465 현재 — same-owner Owned 정리/상태 완료, whole-owner/actual 잔여
+
+[설계](../../design/runtime-kubelet-owned-v0465.md)/[검증](../../evidence/runtime-kubelet-owned-v0465-2026-10-08.json).
+완료: same-owner Stop/Remove4개·철회/failed/retiring 상태4개→original signed nodes/fresh 중앙 Owned·기존 native journals·retiring/new creation 차단이다.
+신규64/관련406 pass·추가 중앙/복구/Owned3파일72 pass 별도·Go race14최상위(helper1)/13subcase·전체13,187 수집만·actual image/node455 미재배포다.
+
+1. **P1-O3 바로 다음 구현·시험:** whole-owner signed 복구를 기존 Owned graph/handler로 연결·오류 응답 구분·사전 Pod/member actual wire와
+   상속 런처/caps/NNP·유실/멱등/경쟁/재시작이다. 이번 same-owner cleanup으로 전체 owner 복구를 수용하지 않는다.
+   완료한 생성/active 조회/Owned 정리를 다시 구현하거나 부분15-method server를 primary endpoint로 설치하지 않는다.
+2. **실제 연결:** scope TTL/UID/boot/권한·현재 primary endpoint/effective 설정·두 architecture artifact/CNI·NP를 RO 대조·전역 영향/롤백을 한정한다.
+   NET_ADMIN/NET_RAW 추가 미답변/적용0·동일 기존 승인 재질문 없음이다. 독립 namespace 승인을 전역 RKE2/runtime 전환으로 확대하지 않는다.
+3. **같은 신규 설치 P1→P2→P3:** 실제 policy/image/argv/placement/route/network→FIRST/native/독립 source→GPU raw/head-ACK/current·철회/반환→
+   같은 LWS 비영 중앙 정산/claim·멀티노드→완전 offline/전체 API·CLI·worker 사용자/실패·재시작→복구/RPO/RTO/운영/RC·전체 회귀다.
+
+기존 pilot/Unknown/source437/S1/PVC 보존·SQL/timeout 우회·metadata 반복·선택 기능·목표 축소 없음이다. 첫 배포판 미완료다.
+
+## v0.464 이력 — active original CRI 조회 완료, Owned/actual 잔여
 
 [설계](../../design/runtime-kubelet-queries-v0464.md)/[검증](../../evidence/runtime-kubelet-queries-v0464-2026-10-08.json).
 완료: 동일 owner/private daemon Version/Status/sandbox·container status/list/image8개·전후 current/socket pin·원래 ID/image 한정·캐시/자동 재전송0이다.

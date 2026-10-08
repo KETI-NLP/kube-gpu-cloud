@@ -17,14 +17,20 @@ from gpu_platform_evidence.runtime_cri_wire import MAX_WIRE, message
 from gpu_platform_agent.runtime_cri_peer import KernelProcessHandle, ShimIdentity
 from gpu_platform_agent.runtime_cri_transport import peer
 from gpu_platform_agent.runtime_gpu_host_execution import OriginalGPUHostExecution
+from gpu_platform_agent.runtime_kubelet_owned import METHODS as OWNED_METHODS
+from gpu_platform_agent.runtime_kubelet_owned import READS as OWNED_READS
 
 MAGIC = b"GPCRI1\0\0"
 HEADER = 25
 METHODS = (
-    "/runtime.v1.RuntimeService/RunPodSandbox",
-    "/runtime.v1.RuntimeService/CreateContainer",
-    "/runtime.v1.RuntimeService/StartContainer",
-) + QUERY_METHODS
+    (
+        "/runtime.v1.RuntimeService/RunPodSandbox",
+        "/runtime.v1.RuntimeService/CreateContainer",
+        "/runtime.v1.RuntimeService/StartContainer",
+    )
+    + QUERY_METHODS
+    + OWNED_METHODS
+)
 
 
 class KubeletIngressError(ValueError):
@@ -169,7 +175,22 @@ class OriginalKubeletIngress:
             try:
                 check(type(method) is str and method in METHODS)
                 check(type(raw) is bytes and len(raw) <= MAX_WIRE)
-                self.current()
+                owned = method in OWNED_METHODS or (
+                    method in OWNED_READS and (self.execution.failed or self.execution.retiring)
+                )
+                if not owned:
+                    try:
+                        self.current()
+                    except KubeletIngressError:
+                        check(method in OWNED_READS)
+                        owned = True  # Fresh ORIGINAL Owned review, never default grant.
+                if owned:
+                    from gpu_platform_agent.runtime_kubelet_owned import invoke
+
+                    self._transport_current()
+                    response = invoke(self.execution, method, raw)
+                    self._transport_current()
+                    return response
                 if method in QUERY_METHODS:
                     from gpu_platform_agent.runtime_kubelet_queries import query
 
