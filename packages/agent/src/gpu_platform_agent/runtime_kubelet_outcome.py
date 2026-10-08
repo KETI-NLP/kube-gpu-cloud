@@ -6,7 +6,12 @@ current or transport errors stay unavailable. No retry, journal or new grants.
 """
 
 from gpu_platform_evidence.runtime_cri_queries import closed, prepare, wire
-from gpu_platform_evidence.runtime_cri_wire import MAX_WIRE, bind_create_template, message
+from gpu_platform_evidence.runtime_cri_wire import (
+    MAX_WIRE,
+    bind_create_template,
+    incoming_request,
+    message,
+)
 
 from gpu_platform_agent.runtime_gpu_host_execution import _bytes, _rpc_policy
 
@@ -41,13 +46,18 @@ REFUSALS = (KubeletRequestError, KubeletPreconditionError, KubeletOwnedPermissio
 
 
 def creation_request(frame, method, raw, confirmed):
-    """Before source/current/native IO, never reconstruct a confirmed reply."""
+    """Full approved fields before IO; return only an order-normalized copy.
+
+    The existing confirmed tuple keeps the FIRST raw bytes and reply. Never
+    reconstruct it or infer effects from an equivalent protobuf encoding.
+    """
     frame._local()
     if frame.failed or frame.retiring:
         raise KubeletPreconditionError()
     name = method.rsplit("/", 1)[1]
     if confirmed is not None:
-        expected = confirmed[0]  # Existing ingress pinned original response tuple.
+        # The pinned tuple retains FIRST received bytes, not a rewritten history.
+        expected = incoming_request(confirmed[0], name + "Request")
     else:
         stages = {
             "RunPodSandbox": "prepared",
@@ -69,8 +79,13 @@ def creation_request(frame, method, raw, confirmed):
             )
         else:
             expected = wire(message("StartContainerRequest")(container_id=frame.created_id))
-    if type(raw) is not bytes or raw != expected:
+    try:
+        canonical = incoming_request(raw, name + "Request")
+    except Exception:
+        raise KubeletRequestError() from None
+    if canonical != expected:
         raise KubeletRequestError()
+    return canonical
 
 
 def query_request(scope, method, raw):

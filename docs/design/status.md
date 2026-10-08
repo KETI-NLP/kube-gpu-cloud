@@ -1,4 +1,26 @@
-# v0.473 현재 — 공식 first-listener FD 연결·실제 kubelet 크기 호환 보정
+# v0.474 현재 — Go CRI 순서 호환 보정·최초 수신 원문/기존 재전송 경계 유지
+
+[설계](runtime-cri-request-order-v0474.md)/[검증](../evidence/runtime-cri-request-order-v0474-2026-10-09.json).
+기존 pilot 보존·독립 설치457/schema062·제품 image455/node capsule471 유지·이번 소스 미재배포다.
+고정 Go 기본 gRPC codec의 비결정 map 순서와 Python byte 비교의 불일치를 실제 local codec으로 재현·보정했다.
+known Request32KiB/depth16의 field/map 순서만 보정·중복/unknown/nonminimal/overflow/default 병합 거절이다.
+전체 승인 sandbox/template/원래 CID·이미지/명령/env/mount/자원/UID·기존 strict decode/source/current/권한 유지다.
+기존 생성3단계에 canonical copy만 전달·responses/pin에 최초 수신 raw/응답 보존·동등 replay의 native 재호출0이다.
+새 source/provider/key/journal/SQL/회계·Unknown 강제 해제 없음·기존 query/Owned 계약 unchanged다.
+관련13파일 **581 고유 수집/실행/통과 수용**(신규63 포함)다. main **580pass/1fail**(615.43초)→정확한1시험 **1pass**(1.42초)다.
+기존 stale Stop/Remove type 거절 가정을 baseline wire/원래 pure body로 재현·metadata-only/creator 정리 인터페이스 없음으로 보정했다.
+제품/신규 시험 source 동일·다른580시험 보존·attempts582·**단일581-all-green 실행 아님**·초기46/55 미가산이다.
+전체499파일 **13,484 수집만/전수 실행0**·installed node pytest0·클러스터 접촉0·새 /tmp DB parent empty다.
+실제 local Go1.25/고정 protobuf·동결 descriptor dynamic TEST message/HTTP2/Unix/pidfd·creator/source/native/권한 양성은 TEST다.
+실제 kubelet/GPU/physical/fence/비영 중앙 정산 수용 아님·제품DB/보존35DB/host/resource/GPU/source/credential 변경0이다.
+Ruff/format5/scoped mypy3/descriptor·보존 통과·SQL/lock63·원본11/frozen45/native64/reader/history/직전 private23 유지다.
+**다음 P1-O3 개발·시험:** actual Pod/member·기존 중앙 program/자원→전체 CRI 입력·current release/실제 kubelet incarnation/FD다.
+effective scoped handler/route·두 architecture/CNI/NP·필요 node-global 변경의 구체 영향/rollback·부분15-method primary 전환0이다.
+source458 old455 binding 자동 인수0·NET 추가 미답변/적용0·동일 승인 재질문 없음이다.
+같은 독립 설치 actual GPU/source/raw/head-ACK/current→같은 LWS 비영 기존 중앙 정산/claim·멀티노드→same P2/P3/RC·전체 회귀다.
+첫 배포판 미완료·선택 기능/목표 축소·근거 없는 완료율/날짜 확정 없음이다.
+
+# v0.473 이력 — 공식 first-listener FD 연결·실제 kubelet 크기 호환 보정
 
 [설계](runtime-kubelet-resources-v0473.md)/[검증](../evidence/runtime-kubelet-resources-v0473-2026-10-09.json).
 기존 pilot/독립 설치457/schema062·image455·node capsule471 설치 수용472 유지·이번 소스 미재배포다.

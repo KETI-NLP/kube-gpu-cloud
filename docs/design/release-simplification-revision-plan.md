@@ -1,6 +1,17 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
-## v0.473 현재 — FD 수작업 조립 제거·실제 kubelet 크기 호환 보정
+## v0.474 현재 — 직렬화 순서를 실행 권한 조건으로 혼동하던 결함 보정
+
+[설계](runtime-cri-request-order-v0474.md)/[검증](../evidence/runtime-cri-request-order-v0474-2026-10-09.json).
+고정 Go 기본 codec은 map 순서를 보장하지 않는다. field/map 순서만 보정해 의미가 같은 원래 요청을 기존 실행기에 연결했다.
+전체 승인 field/값·strict signed/template decode·fresh 권한/Unknown 경계는 유지·최초 raw/기존 replay tuple을 덮어쓰지 않는다.
+CID metadata/descriptor 타입을 정리 권한으로 혼동한 기존 시험1개도 baseline 재현 후 현재 Owned 계약에 맞게 바로잡았다.
+관련581 고유 수용(main580pass/1fail→정확한1pass·단일581-green 아님)/신규63·전체13,484 수집만이다.
+기존 pilot 보존·독립 설치457·node471/image455 유지·클러스터 접촉0·actual GPU/정산 수용은 잔여다.
+다음 actual member/중앙 program·자원→전체 CRI 입력·current release/실제 kubelet/FD·effective scoped route/두 architecture/CNI/NP→
+same-install GPU/비영 기존 중앙 정산·멀티노드→P2/P3/RC·전체 회귀다. 조건 우회/새 권위/회계/선택 기능/날짜 확정 없음이다.
+
+## v0.473 이력 — FD 수작업 조립 제거·실제 kubelet 크기 호환 보정
 
 [설계](runtime-kubelet-resources-v0473.md)/[검증](../evidence/runtime-kubelet-resources-v0473-2026-10-09.json).
 기존 CLI에서 명시 원래 process/private parent를 받아 first pidfd/listener를 기존 실행기로 연결했다.

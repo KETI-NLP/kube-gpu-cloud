@@ -533,8 +533,17 @@ def test_response_metadata_only_private_pool_does_not_open_Stop_or_Remove():
     raw = wire(message("CreateContainerResponse")(container_id="a" * 64))
     assert create_response(raw) == "a" * 64
     for method in ("StopContainerRequest", "RemoveContainerRequest"):
-        with pytest.raises(ValueError):
-            message(method)
+        # The shared descriptor already supports existing Owned cleanup. Its
+        # CID-only encoding even overlaps a response: bytes/types are metadata,
+        # NOT an original owner/session or a current central cleanup grant.
+        request = message(method)(container_id="a" * 64)
+        assert wire(request) == raw and create_response(wire(request)) == "a" * 64
+    assert not hasattr(module.OriginalGPUCreateRPC, "stop")
+    assert not hasattr(module.OriginalGPUCreateRPC, "remove")
+    assert not hasattr(module.OriginalGPUCreateRPC, "StopContainer")
+    assert not hasattr(module.OriginalGPUCreateRPC, "RemoveContainer")
+    with pytest.raises(ValueError):
+        message("ExecSyncRequest")  # Shared parser is still closed, not whole CRI.
 
 
 def test_running_lock_before_initial_checks_is_not_transport_ready_or_GPU_admission(

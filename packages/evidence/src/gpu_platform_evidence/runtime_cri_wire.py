@@ -1,9 +1,10 @@
-"""Pinned CRI v1 installation wire only; no RPC, ownership or native authority."""
+"""Pinned CRI v1 wire; no RPC, ownership or native authority."""
 
 import hashlib
 from importlib.resources import files
 
 from google.protobuf import descriptor_pb2, descriptor_pool, message_factory
+from google.protobuf.descriptor import FieldDescriptor
 from google.protobuf.message import DecodeError
 
 from gpu_platform_evidence.node_observation import require, sha
@@ -67,6 +68,108 @@ def decode(raw, name):
     value.DiscardUnknownFields()
     require(value.SerializeToString(deterministic=True) == full == raw)
     return value
+
+
+def _varint(raw, offset):
+    start, value = offset, 0
+    for shift in range(0, 70, 7):
+        require(offset < len(raw))
+        byte = raw[offset]
+        offset += 1
+        require(shift != 63 or byte <= 1)
+        value |= (byte & 127) << shift
+        if byte < 128:
+            require(offset - start == max(1, (value.bit_length() + 6) // 7))
+            return value, offset
+    raise ValueError("Invalid original CRI wire")
+
+
+def _ordered_fields(raw, descriptor, depth=0):
+    """Closed encoded-field tree; only field/map ordering is insignificant.
+
+    Keep repeated non-map order, encoded defaults and message presence. A
+    protobuf parser alone would silently merge duplicate fields/map keys or
+    discard representations; comparing to its canonical tree prevents that.
+    """
+    require(depth <= 16)
+    fields: dict[int, list] = {}
+    maps: dict[int, set] = {}
+    oneofs = set()
+    offset = 0
+    while offset < len(raw):
+        tag, offset = _varint(raw, offset)
+        number, kind = tag >> 3, tag & 7
+        field = descriptor.fields_by_number.get(number)
+        require(field is not None)
+        if field.containing_oneof is not None:
+            require(field.containing_oneof.name not in oneofs)
+            oneofs.add(field.containing_oneof.name)
+        require(field.is_repeated or number not in fields)
+        length_delimited = (
+            field.type
+            in {
+                FieldDescriptor.TYPE_STRING,
+                FieldDescriptor.TYPE_BYTES,
+                FieldDescriptor.TYPE_MESSAGE,
+            }
+            or field.is_packed
+        )
+        fixed64 = field.type in {
+            FieldDescriptor.TYPE_DOUBLE,
+            FieldDescriptor.TYPE_FIXED64,
+            FieldDescriptor.TYPE_SFIXED64,
+        }
+        fixed32 = field.type in {
+            FieldDescriptor.TYPE_FLOAT,
+            FieldDescriptor.TYPE_FIXED32,
+            FieldDescriptor.TYPE_SFIXED32,
+        }
+        require(field.type != FieldDescriptor.TYPE_GROUP)
+        require(kind == (2 if length_delimited else 1 if fixed64 else 5 if fixed32 else 0))
+        start = offset
+        if kind == 0:
+            _, offset = _varint(raw, offset)
+            value = raw[start:offset]
+        else:
+            if kind == 2:
+                size, start = _varint(raw, offset)
+            else:
+                size = 8 if kind == 1 else 4
+            offset = start + size
+            require(offset <= len(raw))
+            payload = raw[start:offset]
+            if field.type == FieldDescriptor.TYPE_MESSAGE:
+                value = _ordered_fields(payload, field.message_type, depth + 1)
+                if field.message_type.GetOptions().map_entry:
+                    entry = message_factory.GetMessageClass(field.message_type).FromString(payload)
+                    keys = maps.setdefault(number, set())
+                    require(entry.key not in keys)
+                    keys.add(entry.key)
+            else:
+                value = payload
+        fields.setdefault(number, []).append(value)
+    return tuple(
+        (number, tuple(sorted(values) if number in maps else values))
+        for number, values in sorted(fields.items())
+    )
+
+
+def incoming_request(raw, name):
+    """Pinned caller wire -> canonical copy, accepting ONLY field/map order.
+
+    This is no semantic approval. Keep the received bytes separately; signed
+    originals and execution templates still use strict canonical ``decode``.
+    """
+    require(type(raw) is bytes and len(raw) <= MAX_WIRE)
+    require(type(name) is str and name.endswith("Request"))
+    cls = message(name)
+    try:
+        received = _ordered_fields(raw, cls.DESCRIPTOR)
+        canonical = cls.FromString(raw).SerializeToString(deterministic=True)
+        require(received == _ordered_fields(canonical, cls.DESCRIPTOR))
+    except DecodeError:
+        raise ValueError("Invalid original CRI wire") from None
+    return canonical
 
 
 def sandbox_request(raw, *, pod_name, pod_uid, namespace, runtime_handler):

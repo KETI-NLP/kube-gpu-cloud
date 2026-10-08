@@ -1,6 +1,24 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
-## v0.473 현재 — FD 마련 경로와 actual kubelet 크기 보정 완료, actual member/route 잔여
+## v0.474 현재 — Go 요청 순서 호환 완료, 실제 전체 member 입력/route·GPU 정산 잔여
+
+[설계](../../design/runtime-cri-request-order-v0474.md)/[검증](../../evidence/runtime-cri-request-order-v0474-2026-10-09.json).
+완료: 고정 Go codec의 field/map 순서만 canonical copy로 보정·전체 승인 입력 비교·최초 수신 raw/기존 tuple 보존이다.
+중복/unknown/nonminimal·repeated 순서 변경/의미 변조 거절·경쟁32/같은 owner worker 재시작/철회/유실 재실행0이다.
+관련581 고유 수용=main580pass/기존 stale시험1fail→baseline pure body 재현/정확한1시험1pass·**단일581-green 아님**이다.
+제품/신규63시험 동일·전체13,484 수집만/전수 실행0·클러스터 접촉0·새 소스 미재배포·actual GPU/정산 수용 아님이다.
+
+1. **P1-O3 바로 다음 개발·시험:** actual 사전 Pod/member를 기존 graph/중앙 program·자원과 전체 CRI 입력에 연결한다.
+   current release pair/capsule·실제 명시 kubelet incarnation/FD·effective scoped handler/route·두 architecture/CNI/NP다.
+   부분15-method frontend를 primary로 설치하지 않고 필요 node-global 변경의 영향/rollback을 한정한다.
+2. source458 old455 binding 자동 인수0·same-install actual GPU/source/raw/head-ACK/current·철회/반환→
+   같은 LWS 비영 기존 중앙 usage/release·원장/Credit/claim·멀티노드다. fixture/ACK/Pod/404를 권위로 쓰지 않는다.
+3. same-install P2 full offline/API·CLI·worker 사용자/실패/복구→P3 운영/RPO/RTO/RC·전체 회귀다.
+
+NET_ADMIN/NET_RAW 추가 미답변/적용0·동일 승인 재질문 없음·기존 pilot/Unknown/source437/458/S1/PVC·보존35DB·SQL/lock/
+원본/동결/native/reader/history/직전 private23 보존·새 provider/회계/선택 기능/목표 축소 없음·첫 배포판 미완료다.
+
+## v0.473 이력 — FD 마련 경로와 actual kubelet 크기 보정 완료, actual member/route 잔여
 
 [설계](../../design/runtime-kubelet-resources-v0473.md)/[검증](../../evidence/runtime-kubelet-resources-v0473-2026-10-09.json).
 완료: 기존 CLI startup v2의 명시 원래 incarnation/private listener FD→기존 v1 실행기·현재 custody/경쟁/부분/재시작 거절이다.

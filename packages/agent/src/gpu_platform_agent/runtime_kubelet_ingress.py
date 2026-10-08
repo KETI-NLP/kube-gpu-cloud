@@ -180,7 +180,9 @@ class OriginalKubeletIngress:
                     raise KubeletRequestError()
                 if method in METHODS[:3]:
                     with self.execution.lock:
-                        creation_request(self.execution, method, raw, self.responses.get(method))
+                        canonical = creation_request(
+                            self.execution, method, raw, self.responses.get(method)
+                        )
                 owned = method in OWNED_METHODS or (
                     method in OWNED_READS and (self.execution.failed or self.execution.retiring)
                 )
@@ -204,17 +206,17 @@ class OriginalKubeletIngress:
                     self.current()
                     return response  # Native status/absence is NEVER cached.
                 if method in self.responses:
-                    request, response = self.responses[method]
-                    check(raw == request and self._response(method) == response)
+                    _, response = self.responses[method]
+                    check(self._response(method) == response)
                     self.current()
                     return response
                 frame = self.execution
                 if method == METHODS[0]:
-                    frame.run_sandbox(raw)
+                    frame.run_sandbox(canonical)
                 elif method == METHODS[1]:
-                    frame.create_container(raw)
+                    frame.create_container(canonical)
                 else:
-                    frame.start_container(raw)
+                    frame.start_container(canonical)
                 response = self._response(method)
                 self.responses[method] = (raw, response)
                 self.responses_pin = tuple(self.responses.items())
