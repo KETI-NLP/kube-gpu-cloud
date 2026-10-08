@@ -186,11 +186,21 @@ func primaryMetadata(in metadata.MD) metadata.MD {
 }
 
 func (p *originalPrimaryRelay) forward(stream grpc.ServerStream, method string) error {
+	return p.forwardRetained(stream, method, -1)
+}
+
+func (p *originalPrimaryRelay) forwardRetained(stream grpc.ServerStream, method string, parentFD int) error {
+	current := func() error {
+		if parentFD >= 0 && (!live(parentFD) || stream.Context().Err() != nil || creatorport.Current(stream.Context()) != nil) {
+			return unavailable
+		}
+		return p.current() // Same original daemon custody; parent is transport only.
+	}
 	streaming, ok := primaryMethod(method)
 	if !ok {
 		return status.Error(codes.Unimplemented, "RuntimeOriginalPrimaryMethodRejected")
 	}
-	if p.current() != nil || stream.Context().Err() != nil {
+	if current() != nil || stream.Context().Err() != nil {
 		return unavailable
 	}
 	var raw, extra []byte
@@ -209,7 +219,7 @@ func (p *originalPrimaryRelay) forward(stream grpc.ServerStream, method string) 
 	in, _ := metadata.FromIncomingContext(stream.Context())
 	ctx, cancel := context.WithCancel(metadata.NewOutgoingContext(stream.Context(), primaryMetadata(in)))
 	defer cancel()
-	if p.current() != nil {
+	if current() != nil {
 		return unavailable
 	}
 	native, err := p.client.NewStream(ctx, &grpc.StreamDesc{ServerStreams: streaming}, method)
@@ -220,7 +230,7 @@ func (p *originalPrimaryRelay) forward(stream grpc.ServerStream, method string) 
 	// retries. Context commits this ORIGINAL attempt before any request bytes,
 	// even for an empty protobuf message; no native dispatch is ever replayed.
 	_ = native.Context()
-	if p.current() != nil {
+	if current() != nil {
 		return unavailable
 	}
 	if err = native.SendMsg(&raw); err != nil {
@@ -234,7 +244,7 @@ func (p *originalPrimaryRelay) forward(stream grpc.ServerStream, method string) 
 		stream.SetTrailer(native.Trailer())
 		return err
 	}
-	if p.current() != nil {
+	if current() != nil {
 		return unavailable
 	}
 	if err = stream.SendHeader(headers); err != nil {
@@ -245,7 +255,7 @@ func (p *originalPrimaryRelay) forward(stream grpc.ServerStream, method string) 
 		err = native.RecvMsg(&response)
 		if err != nil {
 			stream.SetTrailer(native.Trailer())
-			if p.current() != nil {
+			if current() != nil {
 				return unavailable
 			}
 			if err == io.EOF {
@@ -256,7 +266,7 @@ func (p *originalPrimaryRelay) forward(stream grpc.ServerStream, method string) 
 			}
 			return err // Preserve original code/details, never infer physical state.
 		}
-		if p.current() != nil {
+		if current() != nil {
 			return unavailable
 		}
 		if !streaming && count != 0 {

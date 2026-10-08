@@ -5,10 +5,12 @@ clients. Only a sealed approved ELF is spawned once, with E/P/I/A=0, NNP=1.
 No bind/discovery/shell/ambient env/preexec/restart/new journal or accountant.
 """
 
+import fcntl
 import os
 import select
 import signal
 import socket
+import struct
 import subprocess
 import threading
 import time
@@ -58,10 +60,30 @@ if lib.prctl(38,1,0,0,0)!=0: raise RuntimeError('OriginalKubeletBootstrapRejecte
 if lib.prctl(47,4,0,0,0)!=0: raise RuntimeError('OriginalKubeletBootstrapRejected')
 h=H(0x20080522,0);d=(D*2)()
 if lib.capset(ctypes.byref(h),d)!=0: raise RuntimeError('OriginalKubeletBootstrapRejected')
-binary,kubelet,channel,listener=map(int,sys.argv[1:])
+binary,kubelet,channel,listener=map(int,sys.argv[1:5])
+primary=list(map(int,sys.argv[5:]))
+if len(primary) not in (0,2): raise RuntimeError('OriginalKubeletBootstrapRejected')
 os.set_inheritable(binary,False)
-os.execve('/proc/self/fd/'+str(binary),['kubeletbridge',str(kubelet),str(channel),str(listener)],os.environ)
+extra=['--whole-original',*map(str,primary)] if primary else []
+os.execve('/proc/self/fd/'+str(binary),['kubeletbridge',str(kubelet),str(channel),str(listener),*extra],os.environ)
 """
+
+
+def primary_pin(primary):
+    """Borrowed connected nonblocking fd + original kernel peer, no connect/PID search."""
+    check(type(primary) is tuple and len(primary) == 2)
+    channel, handle = primary
+    check(type(channel) is socket.socket and type(handle) is KernelProcessHandle)
+    check(channel.family == socket.AF_UNIX)
+    check(channel.getsockopt(socket.SOL_SOCKET, socket.SO_TYPE) == socket.SOCK_STREAM)
+    check(channel.getsockopt(socket.SOL_SOCKET, socket.SO_ACCEPTCONN) == 0)
+    check(fcntl.fcntl(channel.fileno(), fcntl.F_GETFL) & os.O_NONBLOCK)
+    channel.getpeername()  # Connected only; never bind/connect/adopt here.
+    identity = handle.inspect()
+    peer = struct.unpack("3i", channel.getsockopt(socket.SOL_SOCKET, socket.SO_PEERCRED, 12))
+    check(peer == (identity.pid, identity.uid, identity.gid))
+    info = os.fstat(channel.fileno())
+    return channel.fileno(), info.st_dev, info.st_ino, info.st_mode, identity
 
 
 class OriginalKubeletFrontend:
@@ -84,6 +106,7 @@ class OriginalKubeletFrontend:
         parent_pin,
         socket_pin,
         timeout=10,
+        primary=None,
     ):
         self.pid, self.closed, self.attempted = os.getpid(), False, False
         self.lock = threading.RLock()
@@ -113,6 +136,8 @@ class OriginalKubeletFrontend:
             )
             self.timeout = timeout
             self.original, self.kubelet_identity = creator.inspect(), kubelet.inspect()
+            self.primary = primary
+            self.primary_pin = None if primary is None else primary_pin(primary)
             check(self.original == execution.runtime.owner.creator_identity)
             check(self.original.pid == self.pid and self.kubelet_identity.pid != self.pid)
             check(self.kubelet_identity.boot_id == self.original.boot_id)
@@ -120,6 +145,12 @@ class OriginalKubeletFrontend:
                 (self.kubelet_identity.uid, self.kubelet_identity.gid)
                 == (self.original.uid, self.original.gid)
             )
+            if self.primary_pin is not None:
+                identity = self.primary_pin[-1]
+                check(identity.boot_id == self.original.boot_id)
+                check((identity.uid, identity.gid) == (self.original.uid, self.original.gid))
+                check(identity.pid != self.kubelet_identity.pid)
+                check(len({primary[0].fileno(), primary[1].fd, kubelet.fd, listener.fileno()}) == 4)
             info = os.fstat(listener.fileno())
             self.listener_pin = listener.fileno(), info.st_dev, info.st_ino, info.st_mode
             self.policy = self._policy()
@@ -147,6 +178,8 @@ class OriginalKubeletFrontend:
             self.listener_pin,
             self.pid,
             self.lock,
+            self.primary,
+            self.primary_pin,
         )
 
     def _inputs(self):
@@ -155,6 +188,7 @@ class OriginalKubeletFrontend:
             self.creator.inspect() == self.original
             and self.kubelet.inspect() == self.kubelet_identity
         )
+        check(self.primary_pin == (None if self.primary is None else primary_pin(self.primary)))
         check(thread_namespaces() == self.original.namespaces)
         check(
             bounded_read("/proc/thread-self/cgroup")
@@ -196,6 +230,11 @@ class OriginalKubeletFrontend:
                             str(self.kubelet.fd),
                             str(self.child_channel.fileno()),
                             str(self.listener.fileno()),
+                            *(
+                                []
+                                if self.primary is None
+                                else [str(self.primary[0].fileno()), str(self.primary[1].fd)]
+                            ),
                         ],
                         stdin=subprocess.PIPE,
                         stdout=subprocess.PIPE,
@@ -206,6 +245,11 @@ class OriginalKubeletFrontend:
                             self.kubelet.fd,
                             self.child_channel.fileno(),
                             self.listener.fileno(),
+                            *(
+                                ()
+                                if self.primary is None
+                                else (self.primary[0].fileno(), self.primary[1].fd)
+                            ),
                         ),
                         close_fds=True,
                     )
@@ -237,6 +281,8 @@ class OriginalKubeletFrontend:
                         self._child_current()
                         assert self.child.stdout is not None
                         marker = b"original-kubelet-ingress-started\n"
+                        if self.primary is not None:
+                            marker = b"original-kubelet-whole-ingress-started\n"
                         received = b""
                         while received != marker:
                             ready = select.select(

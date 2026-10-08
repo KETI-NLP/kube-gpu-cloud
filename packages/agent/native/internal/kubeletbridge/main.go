@@ -17,6 +17,7 @@ import (
 	"golang.org/x/sys/unix"
 	"google.golang.org/grpc"
 	"google.golang.org/grpc/codes"
+	"google.golang.org/grpc/encoding"
 	"google.golang.org/grpc/status"
 	"gpu-platform-runtime-native/creatorport"
 )
@@ -208,11 +209,12 @@ func inherited(raw string) (int, error) {
 }
 
 func run() error {
-	if len(os.Args) != 4 {
+	whole := len(os.Args) == 7 && os.Args[4] == "--whole-original"
+	if len(os.Args) != 4 && !whole {
 		return unavailable
 	}
 	fds := make([]int, 3)
-	for i, raw := range os.Args[1:] {
+	for i, raw := range os.Args[1:4] {
 		fd, err := inherited(raw)
 		if err != nil {
 			return unavailable
@@ -268,9 +270,37 @@ func run() error {
 		return unavailable
 	}
 	b := &bridge{fd: fd, parentFD: parentFD}
-	server := grpc.NewServer(grpc.Creds(credentials), grpc.StreamInterceptor(creatorport.Stream), grpc.ForceServerCodec(rawCodec{}), grpc.UnknownServiceHandler(b.handle), grpc.MaxRecvMsgSize(maximum), grpc.MaxSendMsgSize(maximum), grpc.MaxHeaderListSize(8192), grpc.MaxConcurrentStreams(16))
+	handler, codec, bound := grpc.StreamHandler(b.handle), encoding.Codec(rawCodec{}), maximum
+	marker := "original-kubelet-ingress-started"
+	if whole {
+		inputs := make([]int, 2)
+		for i, raw := range os.Args[5:] {
+			parsed, e := inherited(raw)
+			if e != nil {
+				return unavailable
+			}
+			for _, previous := range append(fds, inputs[:i]...) {
+				if previous == parsed {
+					return unavailable
+				}
+			}
+			inputs[i] = parsed
+		}
+		primary, e := newOriginalPrimaryRelay(inputs[0], inputs[1])
+		if e != nil {
+			return unavailable
+		}
+		defer primary.close()
+		// Inherited copies are this child only. The caller's originals survive.
+		defer unix.Close(inputs[0])
+		defer unix.Close(inputs[1])
+		router := &routedBridge{bridge: b, primary: primary}
+		handler, codec, bound = router.handle, primaryCodec{}, primaryMaximum
+		marker = "original-kubelet-whole-ingress-started"
+	}
+	server := grpc.NewServer(grpc.Creds(credentials), grpc.StreamInterceptor(creatorport.Stream), grpc.ForceServerCodec(codec), grpc.UnknownServiceHandler(handler), grpc.MaxRecvMsgSize(bound), grpc.MaxSendMsgSize(bound), grpc.MaxHeaderListSize(8192), grpc.MaxConcurrentStreams(16))
 	defer server.Stop()
-	if _, err = fmt.Fprintln(os.Stdout, "original-kubelet-ingress-started"); err != nil {
+	if _, err = fmt.Fprintln(os.Stdout, marker); err != nil {
 		return unavailable
 	}
 	return server.Serve(guarded)

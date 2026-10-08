@@ -10,6 +10,7 @@ import array
 import os
 import socket
 import threading
+import time
 
 from gpu_platform_evidence.runtime_cri_queries import METHODS as QUERY_METHODS
 from gpu_platform_evidence.runtime_cri_wire import MAX_WIRE, message
@@ -68,6 +69,7 @@ class OriginalKubeletIngress:
         self.lock = threading.RLock()
         self.responses = {}
         self.responses_pin: tuple = ()
+        self.whole_lost = self.whole_lost_pin = False
         try:
             check(type(execution) is OriginalGPUHostExecution)
             check(execution.stage == "prepared" and execution.kubelet_ingress is None)
@@ -119,6 +121,7 @@ class OriginalKubeletIngress:
             )
             check(self.execution.kubelet_ingress is self)
             check(tuple(self.responses.items()) == self.responses_pin)
+            check(self.whole_lost is self.whole_lost_pin)
             check(self.kubelet.inspect() == self.kubelet_identity)
             child = self.frontend.inspect()
             check(child == self.frontend_identity and child.parent_pid == self.pid)
@@ -299,6 +302,51 @@ class OriginalKubeletIngress:
             except Exception:
                 # A transport error never closes/clears the original native owner.
                 raise KubeletIngressError() from None
+
+    def handle_whole_once(self):
+        """Same original owner, full request then classification/existing effect.
+
+        No partial dispatch, metadata registry or new journal. The loss latch
+        only stops this uncertain transport; original native journals survive.
+        Merge is not silently primary. Native primary FD remains Go's guard.
+        """
+        from gpu_platform_evidence import runtime_cri_packets as wire
+
+        from gpu_platform_agent.runtime_kubelet_packet import receive, send
+
+        check(self.pid == os.getpid())
+        with self.lock:
+            previous = self.channel.gettimeout()
+            try:
+                check(not self.whole_lost)
+                self._transport_current()
+                nonce, operation, raw = receive(self.channel, time.monotonic() + 70)
+                self._transport_current()
+                check(1 <= operation <= len(wire.METHODS))
+                outcome, result = 0, b""
+                try:
+                    route = self.classify(wire.METHODS[operation - 1], raw)
+                    if route.kind == "primary":
+                        outcome = wire.PRIMARY
+                    elif route.kind == "merge":
+                        outcome = wire.MERGE
+                    else:
+                        result = self.dispatch_selected(route.method, route.raw)
+                except KubeletIngressError as rejected:
+                    check(type(rejected) is KubeletIngressError or type(rejected) in REFUSALS)
+                    outcome = rejected.outcome
+                check(type(result) is bytes and len(result) <= MAX_WIRE)
+                self._transport_current()
+                send(self.channel, nonce, outcome, result, time.monotonic() + 70)
+                return outcome  # Route/refusal metadata, never release/physical proof.
+            except Exception:
+                self.whole_lost = self.whole_lost_pin = True
+                raise KubeletIngressError() from None
+            finally:
+                try:
+                    self.channel.settimeout(previous)
+                except OSError:
+                    pass  # Original channel loss already latched; no replacement.
 
     def close(self):
         """Explicit metadata drain only. Borrowed process handles/native stay open."""

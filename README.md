@@ -1,6 +1,17 @@
 # GPU Platform — Python API/CLI 개발 저장소
 
-## v0.478 현재 — 원래 member domain 분류와 기존 scoped 호출 연결
+## v0.479 현재 — 같은 owner의 whole CRI 전송과 원래 primary FD 연결
+
+[상태](docs/design/status.md)/[설계](docs/design/runtime-kubelet-routed-v0479.md)/[검증](docs/evidence/runtime-kubelet-routed-v0479-2026-10-09.json).
+명시 Go mode/CLI v3·sealed frontend→같은 Python owner 분류·기존 scoped/current/Owned 또는 원래 primary FD를 연결했다.
+일반16MiB 분할/최초 원문·scoped32KiB 승인 유지·유실/거절의 fallback·재연결·새 회계0이다.
+관련 **703 수집/실행/통과**(신규46·단일 최종 source·fail/error/skip0)·포함 Go race29(helper1)/73 미가산이다.
+전체510파일 **13,792 수집만/전수 실행0**·installed node pytest/DB/cluster 접촉0·이번 코드 미배포다.
+현재 merge는 명시 거절·whole-route/actual GPU·비영 정산 수용 아님·기존 pilot/독립 설치/Unknown 보존이다.
+다음 공통 view/충돌/실패·재시작→current release inventory/pair/capsule→actual route/GPU·사용자 LWS 정산·멀티노드→same P2/P3/RC·전체 회귀다.
+목표 축소/선택 기능/완료율·날짜 확정 없음·첫 배포판 미완료다.
+
+## v0.478 이력 — 원래 member domain 분류와 기존 scoped 호출 연결
 
 [상태](docs/design/status.md)/[설계](docs/design/runtime-kubelet-domains-v0478.md)/[검증](docs/evidence/runtime-kubelet-domains-v0478-2026-10-09.json).
 기존 pilot 보존·독립 설치457/schema062·image455/node471 유지·이번 코드 미배포다.

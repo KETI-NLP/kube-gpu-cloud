@@ -1,6 +1,17 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
-## v0.478 현재 — 별도 registry 없이 원래 member 분류·기존 정리 경로 연결
+## v0.479 현재 — 별도 executor 없이 같은 owner와 원래 primary 전송 연결
+
+[설계](runtime-kubelet-routed-v0479.md)/[검증](../evidence/runtime-kubelet-routed-v0479-2026-10-09.json).
+Go whole mode/CLI v3·같은 Python owner로 원래 분류/dispatch/primary FD를 재사용·새 source/authority/journal/회계0이다.
+일반16MiB를 작은 단일 packet으로 보내던 경계를 bounded framing으로 연결·scoped32KiB 승인과 native gate는 그대로다.
+원문·same nonce/offset·부모/peer IO current·유실 latch/재발행0·borrowed FD 보존이다.
+관련703/신규46·단일 최종 source 통과·Go race29(helper1)/73 미가산·전체13,792 수집만이다.
+현재 merge 거절·common view/production whole-route 미수용·실제 primary 전환0·기존 모드/설치 보존이다.
+다음 공통 Status/list/image/stats/events·충돌/실패/철회/재시작→current release inventory/pair/capsule/tamper→actual route/GPU/정산·멀티노드→P2/P3/RC·전체 회귀다.
+역사8-module contract 조용한 확장/목표 축소/선택 기능/완료율·날짜 확정 없음·첫 배포판 미완료다.
+
+## v0.478 이력 — 별도 registry 없이 원래 member 분류·기존 정리 경로 연결
 
 [설계](runtime-kubelet-domains-v0478.md)/[검증](../evidence/runtime-kubelet-domains-v0478-2026-10-09.json).
 기존 original signed member resolver/확인된 이미지 객체·authenticated ingress/dispatch/Owned current 권한을 재사용했다.

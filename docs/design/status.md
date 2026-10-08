@@ -1,4 +1,25 @@
-# v0.478 현재 — 원래 member domain 분류·기존 scoped 호출 연결
+# v0.479 현재 — 같은 Python owner 분류 IPC·원래 primary FD 연결
+
+[설계](runtime-kubelet-routed-v0479.md)/[검증](../evidence/runtime-kubelet-routed-v0479-2026-10-09.json).
+기존 pilot/독립 설치457/schema062·image455/node471 보존·이번 코드 미배포다.
+명시 Go whole mode·Python sealed frontend·CLI startup v3로 원래 connected primary FD/peer pidfd→같은 원래 owner를 연결했다.
+GPCRID02/35-method 인덱스·33-byte header/16KiB chunk·일반16MiB와 scoped32KiB 승인 분리·최초 원문 보존이다.
+complete receive 뒤 분류→기존 scoped full/current/Owned 또는 원래 primary·parent/kubelet/daemon IO guard·fallback/reconnect0이다.
+부분/nonce/순서/rights/EOF·absolute 관측 한계·reply 유실은 같은 채널 latch만·원래 실행/이력 보존이다.
+관련21파일 **703 수집/실행/통과**(신규46·단일 최종 source·518.14초·fail/error/skip0)다.
+포함 Go race29(helper1)/73·신규4/12·2패키지·Python 수에 미가산·양 arch offline compile만이다.
+전체510파일 **13,792 수집만/전수 실행0**·installed node pytest/DB 시험0·새 /tmp PG parent empty다.
+초기 TEST19pass/4fail→가정/기존 refusal 보정23pass·확장44/경계31pass 모두 최종 미가산이다.
+Ruff/format8/scoped mypy5/gofmt4/vet2/descriptor·SQL/lock63·원본11/frozen45·old native64/legacy 본문/회계/history/직전 private21 보존이다.
+cluster/host/DB/GPU/source/자격/외부 network 접촉·변경0·actual GPU/fence/비영 정산 수용 아님이다.
+**다음 P1-O3:** 공통 Status/list/image/stats/events·short-ID/공통 이미지 충돌·양쪽 실패/철회·순서/취소/경쟁/재시작·fallback0이다.
+merge는 현재 FailedPrecondition·새 mode 로컬 연결이지 whole-route production 수용 아님·부분 primary actual 활성화0이다.
+새 helper 모두 current release inventory/pair/capsule 검증·tamper 시험→actual kubelet/effective route·두 architecture/CNI/NP다.
+기존8-module contract 조용한 확장0·node-global 현재 영향/backup/rollback 미준비·NET 추가 미답변/적용0·source458 자동 인수0이다.
+same-install actual GPU/독립 source/raw/head-ACK/current→같은 사용자 LWS 비영 기존 중앙 정산/claim·멀티노드→same P2/P3/RC·전체 회귀 잔여다.
+기존 pilot/Unknown/목표 유지·선택 기능/완료율·날짜 확정 없음·첫 배포판 미완료다.
+
+# v0.478 이력 — 원래 member domain 분류·기존 scoped 호출 연결
 
 [설계](runtime-kubelet-domains-v0478.md)/[검증](../evidence/runtime-kubelet-domains-v0478-2026-10-09.json).
 기존 pilot/독립 설치457/schema062·image455/node471 보존·이번 코드 미배포다.

@@ -30,13 +30,14 @@ from gpu_platform_agent.runtime_gpu_host_runtime import (
     _startup_inputs,
 )
 from gpu_platform_agent.runtime_host_owned_command import _Custody
-from gpu_platform_agent.runtime_kubelet_frontend import OriginalKubeletFrontend
+from gpu_platform_agent.runtime_kubelet_frontend import OriginalKubeletFrontend, primary_pin
 from gpu_platform_agent.runtime_sandbox_rpc import DaemonGRPCSocketPin
 from gpu_platform_agent.scoped_runc import DirectoryPin, opened, path_parts, sealed_binary
 from gpu_platform_agent.strict_json import decode_json
 
 PROFILE = "gpu-platform-original-kubelet-startup/v1"
 BOUND_PROFILE = "gpu-platform-original-kubelet-startup/v2"
+WHOLE_PROFILE = "gpu-platform-original-kubelet-startup/v3"
 COMMANDS = frozenset({"--inspect-kubelet", "--serve-kubelet"})
 # Deny-only retention if original metadata/service drain cannot be confirmed.
 # Never reused for startup, retry, native cleanup or accounting. Keep custody
@@ -46,8 +47,12 @@ _uncertain_originals = []
 
 def inputs(value):
     value = json.loads(canonical(value))
-    shape(value, "profile startup actor kubelet listener frontend")
-    check(value["profile"] in {PROFILE, BOUND_PROFILE})
+    shape(
+        value,
+        "profile startup actor kubelet listener frontend"
+        + (" primary" if value.get("profile") == WHOLE_PROFILE else ""),
+    )
+    check(value["profile"] in {PROFILE, BOUND_PROFILE, WHOLE_PROFILE})
     provision = value["profile"] == BOUND_PROFILE
     raw = value["startup"]
     if raw.get("profile") == HOST_PROFILE:
@@ -58,6 +63,15 @@ def inputs(value):
     check(startup.get("profile") in {EXECUTION_STARTUP_PROFILE, BOOTSTRAP_STARTUP_PROFILE})
     check(startup["execution"] is not None)
     actor = identity(value["actor"])
+    if value["profile"] == WHOLE_PROFILE:
+        p = value["primary"]
+        shape(p, "fd peer_fd identity descriptor_pin")
+        peer = identity(p["identity"])
+        check(peer.boot_id == actor.boot_id and (peer.uid, peer.gid) == (actor.uid, actor.gid))
+        shape(p["descriptor_pin"], "device inode mode")
+        check(all(type(v) is int and v >= 0 for v in p["descriptor_pin"].values()))
+        check(p["descriptor_pin"]["inode"] > 0 and stat.S_ISSOCK(p["descriptor_pin"]["mode"]))
+        check(all(type(v) is int and v > 2 for v in (p["fd"], p["peer_fd"])))
     p = value["kubelet"]
     shape(p, "identity" if provision else "fd identity")
     kubelet = identity(p["identity"])
@@ -86,6 +100,10 @@ def inputs(value):
         )
     )
     frontend = value["frontend"]
+    if value["profile"] == WHOLE_PROFILE:
+        primary = value["primary"]
+        check(len({primary["fd"], primary["peer_fd"], p["fd"], listener["fd"]}) == 4)
+        check(identity(primary["identity"]).pid != kubelet.pid)
     shape(frontend, "binary binary_sha256 timeout")
     path_parts(frontend["binary"])
     sha(frontend["binary_sha256"])
@@ -277,6 +295,20 @@ def run(command, path):
                 resources = stack.enter_context(OriginalKubeletResources(value, custody))
                 value = resources.inherited()
             p, bound_listener = value["kubelet"], value["listener"]
+            primary = None
+            if value["profile"] == WHOLE_PROFILE:
+                raw_primary = value["primary"]
+                handle = stack.enter_context(
+                    KernelProcessHandle(
+                        identity(raw_primary["identity"]), kernel_fd=raw_primary["peer_fd"]
+                    )
+                )
+                channel = stack.enter_context(socket.socket(fileno=os.dup(raw_primary["fd"])))
+                primary = channel, handle
+                pin = primary_pin(primary)
+                check(
+                    dict(device=pin[1], inode=pin[2], mode=pin[3]) == raw_primary["descriptor_pin"]
+                )
             kubelet = stack.enter_context(
                 KernelProcessHandle(identity(p["identity"]), kernel_fd=p["fd"])
             )
@@ -317,6 +349,7 @@ def run(command, path):
                 if view is not None:
                     view.current()
                 execution.prepare()  # NEVER eagerly Run/Create/Start on behalf of kubelet.
+                assert runtime.owner is not None
                 owner = OriginalKubeletFrontend(
                     execution,
                     creator=runtime.owner.creator,
@@ -326,6 +359,7 @@ def run(command, path):
                     parent_pin=parent,
                     socket_pin=socket_pin,
                     **value["frontend"],
+                    **({} if primary is None else {"primary": primary}),
                 )
                 ingress = owner.start()
                 custody.current()
@@ -334,7 +368,10 @@ def run(command, path):
                     try:
                         while not stop.is_set():
                             owner.current()
-                            ingress.handle_once()  # One request; no source/permission/RPC retry.
+                            if primary is None:
+                                ingress.handle_once()
+                            else:
+                                ingress.handle_whole_once()  # Same owner; never fallback/retry.
                     except Exception:
                         if not stop.is_set():
                             errors.append("RuntimeOriginalKubeletFrontendUnavailable")
