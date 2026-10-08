@@ -1,6 +1,14 @@
 # GPU Platform — Python API/CLI 개발 저장소
 
-## v0.458 현재 — 새 설치의 네 독립 출처 실제 공급·등록
+## v0.459 현재 — 새 사용자 scope 실제 생성·제한 권한·worker 재시작
+
+[설계](docs/design/runtime-independent-scope-v0459.md)/[검증](docs/evidence/runtime-independent-scope-v0459-2026-10-08.json).
+기존 설치457에 공식 CLI/owner command로 격리 namespace·quota/default-deny·SA/RBAC·Volcano Queue11개를 생성했다. Ready revision3·각 UID/owner/spec를 actual 대조했다.
+일반 사용자 관리자403·stale CAS412·same key plan/apply replay와 실제 scope-worker 재시작 뒤 current Ready를 확인했다. 실제 제한 SA2/native SSR·SSAR15개도 수용했다.
+제품 SA에 광역 create를 주거나 kubeconfig를 Pod에 복사하지 않았다. 기존 pilot/source437/Unknown/원문 보존·임시 relay/proxy 종료다.
+구현/시험 변경0·관련 **65 수집/실행/통과**·전체/installed 실행0이다. 다음 signed first host bootstrap/pre-pin/native v3와 이 scope/출처 연결→사용자 LWS 실제 GPU·비영 중앙 정산/멀티노드→same P2/P3/RC다. 첫 배포판 미완료다.
+
+## v0.458 이력 — 새 설치의 네 독립 출처 실제 공급·등록
 
 [설계](docs/design/runtime-independent-sources-v0458.md)/[검증](docs/evidence/runtime-independent-sources-v0458-2026-10-08.json).
 새 설치에 allocation/fence/deadline/physical 네 출처를 기존 installed CLI로 공급·등록하고 동일 요청 재전송·FIRST·current reopen을 actual 검증했다.

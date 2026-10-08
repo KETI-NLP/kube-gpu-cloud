@@ -1,4 +1,26 @@
-# v0.458 현재 — 신규 설치의 독립 출처4 actual 공급·현재성·멱등 수용
+# v0.459 현재 — 신규 사용자 scope11개 actual·제한 SA 권한·worker 재시작
+
+[설계](runtime-independent-scope-v0459.md)/[검증](../evidence/runtime-independent-scope-v0459-2026-10-08.json).
+기준 `935f19f402bb7ba765d038d2f98c879ddc59c06b`/schema062·제품454/image/node455·새 설치457 유지다. 이번 제품/시험 구현 변경0·기존 공식 CLI/owner/worker 경로의 actual 운영 수용이다.
+새 scope `64f17ede-d18e-42d5-9ec4-382f2f68e2fd`·namespace `gpu-platform-p-e120bd32-64f17eded18e` UID `6d8c4626-4500-4604-a9e7-3f9e8c0c2d8a`·Queue `gp-serve-64f17eded18e`다.
+v2 aggregate4CPU/8Gi/2GPU/2Gi scratch·Pod8/group1·bounded defaults·12시간 TTL·두 기존 노드/참조Secret·PVC0이다. 새 scope Pod/사용자 프로그램·실제 GPU 요청0이다.
+실제 installed gpuctl/OIDC의 일반 사용자 plan403·stale revision412·운영자 plan/replay/apply/replay를 확인했다. 새 scope-worker1개만 UID/RV/full spec CAS pause했다.
+기존 gp_serving_scope_worker 역할의 native DB TLS/password를 loopback→현재 신규 API exec→고정 신규 DB Service byte 전달로 확인했다. localhost trust·TLS terminator/SQL 재전송/HBA 변경이 아니다.
+공식 owner prepare→단일 command `f2a327b9-e59a-4022-ad4a-5e4dc767d2fa` exact11 POST/12 GET/DELETE0→receipt verify가 accepted/Done/Ready revision3이다. independent GET·공식 render/digest·11 UID/owner/spec를 대조했다.
+scope-worker 원래 full spec/replica1 복구·새 Pod `8d6b1fad-3953-4b52-a7c9-f72a585e11fd` Ready/restart0·나머지3제품 Pod UID 불변이다. worker 재시작 뒤 동일 plan/apply key가 현재 Ready3을 반환했다.
+Rancher impersonation 기대 차이는 actual credential 양성으로 쓰지 않았다. 새 executor/workload SA의600초 TokenRequest를 native CA/실제 SSR로 인증하고 허용/거절15개를 확인했다.
+executor는 이 namespace의 LWS create/delete·read와 지정 두 node/Queue read만 가진다. Pod create/exec·Secret read/namespace list·foreign node/Queue는 deny·workload 실행 API 권한0이다. 토큰은 진단 전용이며 사용자/worker 설정에 발급하지 않았다.
+최초 native client 인자 차이 전 TokenRequest2·보정 후 검증용2를 구분한다. 토큰은 메모리/stdin/임시0600 devshm만 사용하고 복사본 제거·명시 철회나 물리 반환을 주장하지 않는다.
+중앙 READ ONLY scope1/object11/Apply Done1·scope audit/멱등 각2·replay 중복0·source1+3 유지·workload/group/hold/reservation/raw/fact/usage/ledger0이다. 실제 allocation/fence/GPU·정산 수용이 아니다.
+관련4파일 **65 수집/실행/통과**·신규0·fail/error/skip0·새 /tmp PG/Fake Kubernetes다. actual15권한/11객체/CLI와 pytest를 합산하지 않는다. 이번 전체 수집/실행·installed0·직전12,908은 전체 수집만이다.
+private helper preflight None/import/descriptor·impersonation·constructor/제한 socket 실패를 숨기지 않고 final과 구분한다. 원래 relay terminal0/process/listener 부재·owner proxy/dir0을 확인했다.
+기존8자원·두 node/helper·source4377파일/새source28파일 보존·old 중앙 직전11:40:55→이번11:58:50 UTC 공통 집계 동일·Unknown 예약/hold1 유지다.
+SQL/lock63·원본11/frozen45/native62/history·458 private106·고정source1,369/package 불변·보존35DB0이다. 기존 pilot/host/S1/daemon/kernel/GPU/CNI 변경0·새 accountant/observer0이다.
+**다음 P1-O3:** signed first host bootstrap/pre-CID 원래 creator/native pre-pin·v3와 이번 scope/독립 source custody를 연결한다. old live S1/source437을 adopt하지 않는다.
+같은 scope의 실제 허용 multiarch 이미지/argv/자원/저장소·current policy/placement/route/group-network→실제 root/member/GPU·원문/head-ACK/현재성·철회/재시작/부분·전체 반환→비영 기존 중앙 LWS 정산/claim·멀티노드다.
+그 뒤 same P2 전체 사용자/실패·재시작→P3 backup/restore/RPO/RTO/운영/RC·고정 전체 회귀다. 설치/키 공급/scope 생성 반복·첫 배포판 완료 선언 없음이다.
+
+# v0.458 이력 — 신규 설치의 독립 출처4 actual 공급·현재성·멱등 수용
 
 [설계](runtime-independent-sources-v0458.md)/[검증](../evidence/runtime-independent-sources-v0458-2026-10-08.json).
 기준 `f086fd04ed6ca88bacde97c06c582a3a4d1f2e0a`/schema062·제품454/API·worker/node455·새 설치457 유지다. 이번은 실제 운영·기존 회귀·증거 증분이며 제품/시험 구현 변경0이다.

@@ -1,6 +1,15 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
-## v0.458 현재 — 공식 출처 공급 재사용·과거 Unknown과 신규 실행 분리
+## v0.459 현재 — owner의 단일 command·native 제한 권한 증거 재사용
+
+[설계](runtime-independent-scope-v0459.md)/[검증](../evidence/runtime-independent-scope-v0459-2026-10-08.json).
+새 사용자 scope를 기존 CLI→불변 plan/현재 admin/CAS→공식 owner 단일 command/11객체→worker 복구/current replay로 actual 수용했다.
+제품 SA에 cluster-wide create를 위임하거나 kubeconfig를 Pod로 보내지 않았다. 기존 scope-worker 역할과 native TLS/password DB 경로만 사용했다.
+Rancher impersonation은 제한 SA의 실제 인증 증거로 바꾸지 않는다.600초 SA TokenRequest의 native SSR/SSAR15개를 별도 실제 증거로 검증했다.
+기존65회귀·제품/시험 변경0·별도 native driver/accountant/observer0이다. scope Ready/SA 권한은 GPU 권위나 원문·정산이 아니다.
+다음 같은 새 scope의 signed first host bootstrap/pre-pin/native v3·실제 사용자 실행/비영 정산→멀티노드→same P2/P3/RC다. 완료한 설치/키/scope를 반복하지 않는다.
+
+## v0.458 이력 — 공식 출처 공급 재사용·과거 Unknown과 신규 실행 분리
 
 [설계](runtime-independent-sources-v0458.md)/[검증](../evidence/runtime-independent-sources-v0458-2026-10-08.json).
 승인된 새 설치 안에서 기존 installed material/register/source-FIRST/current 경로만 사용했다. 별도 native driver·회계기·SQL·observer/권한 확대0이다.

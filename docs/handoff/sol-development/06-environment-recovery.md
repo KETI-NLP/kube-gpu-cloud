@@ -1,6 +1,19 @@
 # 06 — 환경·보존·실제 시험·장애 복구 인계
 
-## v0.458 현재 — 새 출처 보존·임시 자격 정리·기존 pilot 그대로
+## v0.459 현재 — 새 scope/권한 보존·worker 원래 설정 복구
+
+[설계](../../design/runtime-independent-scope-v0459.md)/[검증](../../evidence/runtime-independent-scope-v0459-2026-10-08.json).
+새 설치457에 scope `64f17ede-d18e-42d5-9ec4-382f2f68e2fd`·namespace `gpu-platform-p-e120bd32-64f17eded18e` UID `6d8c4626-4500-4604-a9e7-3f9e8c0c2d8a`·Queue `gp-serve-64f17eded18e` UID `56659bf1-4e7c-4498-95af-2312f8863f6e`를 만든 상태로 보존한다.
+11개 제품 소유 객체/Ready3·TTL12시간·Pod0이다. namespace/default-deny/권한 spec은 확인했지만 실제 packet enforcement/user GPU 실행 수용은 아니다.
+새 scope worker만 CAS pause→official owner11객체→원래 full spec/replica1 복구·새 Pod `8d6b1fad-3953-4b52-a7c9-f72a585e11fd` Ready/restart0이다. API/나머지2worker 원래 Pod UID는 같다.
+Rancher owner kubeconfig는 개발 호스트 FD에만 둔다. 제품 SA 광역 create·원격 listener·DB HBA 변경0·기존 scope-worker 역할 native TLS/password를 재사용했다.
+진단용600초 SA 토큰은 최초 미검증2/최종 native 검증2다. 메모리/stdin·임시 devshm0600에서만 사용하고 제거했다. 실제 사용자/worker 자격·원문 권위로 재사용하지 않는다.
+원래 임시 DB relay PID379962만 SIGTERM·original session29681 terminal0/부재/listener 종료·owner proxy/dir0이다. SQL 재전송·unknown spawn 재발행·host/GPU/user workload 신호0이다.
+private `/tmp/gp459.yhodGmnr`의 owner plan/receipt·history·각 terminal/예비 실패/현재성/JUnit·100 refs와0600 DSN/토큰을 보존한다. 기존 issuer token 갱신만 있고 signing key·DB/source key rotation0이다.
+기존8자원·source4377파일/신규 source28파일·두 node/helper·old Unknown 예약/hold1·중앙 공통 집계 보존·SQL/lock63/원본11/frozen45/native62/history/458 private106/보존35DB0이다.
+다음 이 scope의 signed first host bootstrap/원래 native/source 연결·actual GPU/비영 LWS 정산/멀티노드→same P2/P3/RC다. 완료한 scope/키 공급을 반복하지 않는다. 첫 배포판 미완료다.
+
+## v0.458 이력 — 새 출처 보존·임시 자격 정리·기존 pilot 그대로
 
 [설계](../../design/runtime-independent-sources-v0458.md)/[검증](../../evidence/runtime-independent-sources-v0458-2026-10-08.json).
 새 설치NS/DB·archive/API/worker는457/image455다. 기존 product/systemNS/두 node/boot/helper/host parent/S1/source437/Unknown 예약·hold1은 보존한다.

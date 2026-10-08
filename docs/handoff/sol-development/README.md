@@ -1,6 +1,14 @@
 # GPT-5.6-Sol High 개발 인계서
 
-## v0.458 현재 — 신규 설치 독립 source4 실제 공급·등록·빈 reopen
+## v0.459 현재 — 실제 신규 사용자 scope·제한 권한·worker 복구
+
+[설계](../../design/runtime-independent-scope-v0459.md)/[검증](../../evidence/runtime-independent-scope-v0459-2026-10-08.json).
+기준935f19f/schema062·제품454/image/node455·새 설치457 유지다. 공식 CLI/owner exact11객체·Ready3/UID-owner/spec/native 제한SA15권한·scope-worker actual 재시작/current replay를 완료했다.
+일반 사용자 관리자403/stale CAS412·audit/멱등 각2/중복0·new scope Pod/그룹/원문/GPU/usage·ledger0이다. 제품 SA 광역create/kubeconfig Pod복사0이다.
+기존 pilot/Unknown/8자원/source437·새 source4 보존·임시 relay/proxy 종료다. 관련 **65 수집/실행/통과**·제품/시험 변경0·전체/installed 실행0이다.
+다음 signed first host bootstrap/pre-CID creator/pre-pin/native v3와 이 scope/source 연결→실제 사용자 LWS GPU·비영 중앙 정산/claim·멀티노드→same P2/P3/RC다. 첫 배포판 미완료다.
+
+## v0.458 이력 — 신규 설치 독립 source4 실제 공급·등록·빈 reopen
 
 [설계](../../design/runtime-independent-sources-v0458.md)/[검증](../../evidence/runtime-independent-sources-v0458-2026-10-08.json).
 기준f086fd0/schema062·제품454/image/node455·새 설치457이다. 이번 제품/시험 구현 변경0이며 actual 운영·기존 회귀·증거 증분이다.

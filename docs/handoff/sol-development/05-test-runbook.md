@@ -1,6 +1,20 @@
 # 05 — 개발·시험·빌드·증거 기록 실행 안내
 
-## v0.458 현재 — installed source4 actual·관련348 회귀
+## v0.459 현재 — actual 공식 scope11객체·native15권한·관련65
+
+[설계](../../design/runtime-independent-scope-v0459.md)/[검증](../../evidence/runtime-independent-scope-v0459-2026-10-08.json).
+private `/tmp/gp459.yhodGmnr`: 현재 target/node/API/DB/권한→기존 issuer/key 신원의 새1h 토큰→installed gpuctl 사용자 admin403/plan/replay/stale CAS412다.
+새 scope-worker1개 UID/RV/full spec CAS0·원래 Pod 부재→Apply/current replay→native TLS/password gp_serving_scope_worker byte relay→official owner prepare/execute/verify이다.
+단일 command/exact11 POST·12 GET/DELETE0·immutable receipt→worker 원래 spec/replica1 복구/새PodReady→같은 plan/apply key의 현재 Ready3을 확인했다.
+독립 GET은 기존 render/plan_digest·desired projection/owner·원래 UID를 사용한다. descriptor에 desired_body가 없는 차이만 보정하며 제품 plan/SQL을 수정하지 않는다.
+Rancher --as 기대 차이는 실제 권한 성공으로 쓰지 않는다. 제한 SA2의600초 TokenRequest→private stdin/devshm0600→native CA SSR/SSAR 허용·거절15개→임시 파일 제거다.
+첫 constructor 실패 전에 token2가 발급됐고 보정 후 별도 token2를 검증했다. 토큰을 무기한·명시 철회·GPU grant로 표시하지 않는다.
+중앙 READ ONLY scope/object/command/audit·멱등·raw/usage0→old8자원/source35파일/중앙 직전 snapshot과 동등→원래 relay terminal0/정확한PID 부재/listener 거절/owner proxy·dir0을 확인했다.
+관련4파일 **65 수집/실행/통과**·new0/fail-error-skip0·새 /tmp PG/Fake Kubernetes다. actual CLI/11객체/15권한은 pytest 수에 합산하지 않는다.
+이번 전체 수집/실행/installed0·직전12,908은 전체 수집만이다. private helper의 None/import/descriptor/impersonation/constructor/제한socket 예비 실패는 별도 terminal이다.
+다음 signed first bootstrap/pre-pin/native·실제 user LWS 원문/GPU/비영 중앙 정산/멀티노드→same P2/P3/RC·고정 전체 회귀다.
+
+## v0.458 이력 — installed source4 actual·관련348 회귀
 
 [설계](../../design/runtime-independent-sources-v0458.md)/[검증](../../evidence/runtime-independent-sources-v0458-2026-10-08.json).
 private `/tmp/gp458.fcvS3ygb`: current cluster/node/boot/helper/newAPI/parent/manifest/GPU metadata→old file hashes→승인 Pod/고정 API-egress policy→temporary operator TLS/OIDC/공용 CA다.

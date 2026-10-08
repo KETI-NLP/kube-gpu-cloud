@@ -1,6 +1,21 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
-## v0.458 현재 — 독립 source4 actual 완료·다음은 새 원래 실행 연결
+## v0.459 현재 — 새 scope 실제 수용·다음은 원래 native 실행 연결
+
+[설계](../../design/runtime-independent-scope-v0459.md)/[검증](../../evidence/runtime-independent-scope-v0459-2026-10-08.json).
+완료: 공식 scope plan/CAS/apply/owner11객체·Ready3/current replay·scopeworker pause/복구·실제 native 제한SA SSR/SSAR15개다. 관련65 pass·이번 제품/시험 변경0이다.
+원래 source4 등록/빈 outbox와 이번 scope는 실제 GPU allocation/fence/물리 반환/비영 정산이 아니다. 기존 pilot/source437/Unknown 예약·hold1은 보존한다.
+
+1. **P1-O3 바로 다음 개발·시험:** signed first host bootstrap/pre-CID 원래 creator/native pre-pin·v3를 신규 scope `64f17ede-d18e-42d5-9ec4-382f2f68e2fd`와 독립 source custody에 연결한다.
+   최초 공급과 장애/Owned 복구를 분리하고 이전 S1/source437/owner를 adopt하지 않는다. actual source authority/원문/head-ACK/current·kernel/root/member failure/restart를 수용한다.
+2. **같은 scope 사용자 P1:** 실제 multiarch 이미지/argv·허용 자원/저장소/current policy·placement/route/group network를 공식 API/CLI/worker로 구성한다.
+   이번 private 진단 SA 토큰을 사용자 자격이나 worker transport에 재사용하지 않는다. actual GPU 철회·재시작/VMM/DMA/부분·전체 반환→같은 LWS 비영 기존 중앙 정산/normal claim CAS·두 노드 학습/추론/진척·ETA/중지/drain이다.
+3. **same P2→P3:** 전체 사용자/거절·철회·실패/경쟁/재시작·offline 신규 host/복구→backup/restore/RPO/RTO/운영/RC·고정 전체 회귀다.
+
+scope TTL은12시간이다. 현재 권한/TTL·원래 UID를 다시 확인하고 만료/Unknown을 새 ID나 임의 SQL로 우회하지 않는다.
+완료한 설치·키 공급·scope 생성 반복/선택 기능 추가·과거 Unknown 복구를 새 설치 선행조건으로 회귀·근거 없는 날짜 약속 없음이다. 첫 배포판 미완료다.
+
+## v0.458 이력 — 독립 source4 actual 완료·다음은 새 원래 실행 연결
 
 [설계](../../design/runtime-independent-sources-v0458.md)/[검증](../../evidence/runtime-independent-sources-v0458-2026-10-08.json).
 완료: 새 설치의 네 독립 material/register/exact replay/FIRST/current existing reopen·중앙 audit/멱등4·빈 outbox/원문0·UID 임시 자원 정리다.
