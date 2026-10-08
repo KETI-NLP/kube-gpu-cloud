@@ -1,6 +1,14 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
-## v0.453 현재 — 기존 검증 함수 재사용·금액과 native 신원 경계 분리
+## v0.454 현재 — 정상 정산 후 claim 정리·동일 journal 재사용
+
+[설계](runtime-gpu-claim-release-v0454.md)/[검증](../evidence/runtime-gpu-claim-release-v0454-2026-10-08.json).
+이미 수용된 동일 실행의 정상 claim 해제를 기존 central reader·S1/creator index로 처리한다. 새 allocator/회계기·Unknown bypass 없음이다.
+생성과 정상 정리/history replay를 분리한다. 완료 result를 읽기 위해 stopped driver를 재기동하지 않으며 current 중앙/binding은 재검사한다.
+미완료 intent의 missing은 fresh native/central 증거로만 batch repair한다. 로컬 signed raw/absence·timeout을 실제 반환으로 바꾸지 않는다.
+다음 same actual P1 GPU/LWS/claim→same P2→P3/RC다. 완료한 local lifecycle 반복·선택 기능·동일 승인 재질문 없음이다.
+
+## v0.453 이력 — 기존 검증 함수 재사용·금액과 native 신원 경계 분리
 
 [설계](runtime-settlement-receipt-v0453.md)/[검증](../evidence/runtime-settlement-receipt-v0453-2026-10-08.json).
 중앙 receipt는 기존 bridge/회계 검증의 동일 함수를 재사용한다. 새 원장·회계기·상태 권위·DB/source/key를 만들지 않는다.

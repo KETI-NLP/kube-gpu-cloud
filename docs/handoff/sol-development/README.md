@@ -1,6 +1,15 @@
 # GPT-5.6-Sol High 개발 인계서
 
-## v0.453 현재 — 원래 중앙 수용 receipt·다음 S1 claim lifecycle
+## v0.454 현재 — 정상 claim CAS·원래 S1 intent/result
+
+[설계](../../design/runtime-gpu-claim-release-v0454.md)/[검증](../../evidence/runtime-gpu-claim-release-v0454-2026-10-08.json).
+기준 `32a3f2c`/개발454/schema062. original native/current·중앙 receipt를 기존 journal과 claim index에 연결했다. 새 회계/Unknown 해제 없음이다.
+신규31·고정1,369·관련27파일776의 최종 source/새 prefix 실제 수는 검증 JSON이며 전체12,886은 수집만이다.
+실제 로컬 pidfd/SQLite reopen/mTLS·PG/API와 새 consumer 중앙/GPU/root TEST를 구분한다. 전체 host 교체·actual claim/GPU/LWS 수용은 미완료다.
+다음 same-target 공식 배포/current 적격·actual P1 root/member/GPU/비영 정산·claim/멀티노드→same P2→P3/RC다.
+이번 actual 접촉0·API/worker435/node452 제품451은 이전 이력·첫 배포판 미완료·동일 승인 재질문/Unknown 우회 없음이다.
+
+## v0.453 이력 — 원래 중앙 수용 receipt·다음 S1 claim lifecycle
 
 [설계](../../design/runtime-settlement-receipt-v0453.md)/[검증](../../evidence/runtime-settlement-receipt-v0453-2026-10-08.json).
 기준 `00402a1`/개발453/schema062. 기존 operator/Owned/current binding·bridge/원장/Credit 검증으로 read-only API/agent reader를 연결했다.

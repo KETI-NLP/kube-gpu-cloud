@@ -1,6 +1,16 @@
 # 05 — 개발·시험·빌드·증거 기록 실행 안내
 
-## v0.453 현재 — 최종 중앙 receipt·기존 Credit 숫자 도메인 시험
+## v0.454 현재 — 고정 claim lifecycle·실패/경쟁/SQLite 재열기
+
+[설계](../../design/runtime-gpu-claim-release-v0454.md)/[검증](../../evidence/runtime-gpu-claim-release-v0454-2026-10-08.json).
+private `/tmp/gp454.X022XgZg`: 고정1,369·신규31·관련27파일776·source/새 prefix 각각 original6 Popen·최종 실제 수는 검증 JSON이다.
+실제 로컬 S1/pidfd/mTLS·fresh /tmp PG/API 회귀와 새 consumer 중앙/GPU/root/driver TEST를 구분한다.
+32 경쟁·intent/result 유실·같은 owner SQLite reopen·current 철회/최종 census/source/lease 소실·slow final callback·fork·foreign/new claim·두 device index를 검사한다.
+SQLite reopen을 전체 host 재시작으로, 두 device index 시험을 실제 두 GPU 반환으로 표시하지 않는다.
+예비20 및 추가10은 중간 소스·최종에 합산하지 않는다. 전체482파일12,886은 수집만·전체 실행0이다.
+Ruff/format1,205/mypy587·7제품31잠금 의존성 offline·TEST bridge다. actual 접촉/보존35DB0·SQL/lock/동결 원문 보존이다.
+
+## v0.453 이력 — 최종 중앙 receipt·기존 Credit 숫자 도메인 시험
 
 [설계](../../design/runtime-settlement-receipt-v0453.md)/[검증](../../evidence/runtime-settlement-receipt-v0453-2026-10-08.json).
 final private `/tmp/gp453final.M7rZpXSx`: 고정1,366·관련21파일516 case·source/새 prefix 각 original6 Popen이다.

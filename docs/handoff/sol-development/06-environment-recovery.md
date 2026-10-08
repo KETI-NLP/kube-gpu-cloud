@@ -1,6 +1,16 @@
 # 06 — 환경·보존·실제 시험·장애 복구 인계
 
-## v0.453 현재 — fresh 중앙 receipt와 원래 claim 유지
+## v0.454 현재 — original claim CAS의 내구 복구·history 경계
+
+[설계](../../design/runtime-gpu-claim-release-v0454.md)/[검증](../../evidence/runtime-gpu-claim-release-v0454-2026-10-08.json).
+원래 owner/lease/native handles·같은 metadata→S1 잠금 아래 immutable intent/result를 보존한다. 새 owner의 빈 index를 adopt하지 않는다.
+intent 전 소실은 claim 유지·intent 뒤 소실은 fresh native/중앙을 재검사한다. CAS 뒤 result 유실은 같은 original index의 interrupted batch만 복구한다.
+missing 자체가 physical 반환은 아니다. foreign claim 하나라도 있으면 지우지 않는다. 완료 replay는 새 claim을 보존하며 stopped driver를 재기동하지 않는다.
+최종 native readback에 지연이 있으면 central receipt 시간 경계를 다시 검사한다. 현재 권한·source·root/end/ALL driver 없이 미완료 CAS를 진행하지 않는다.
+SQLite reopen은 same live owner 시험이며 whole-host 교체/actual 복구 수용은 다음이다. Unknown·Credit/quota/slot SQL/timeout 변경은 없다.
+이번 actual 접촉/변경0·API/worker435·node452 제품451은 이전 v452 증거다. 보존35DB0·SQL/lock63·원본11/동결45/native62/history·453 private102 유지다.
+
+## v0.453 이력 — fresh 중앙 receipt와 원래 claim 유지
 
 [설계](../../design/runtime-settlement-receipt-v0453.md)/[검증](../../evidence/runtime-settlement-receipt-v0453-2026-10-08.json).
 새 reader는 nonce/current/native-custody 전후/clock을 검사한다. 응답 유실이나 receipt 파일만으로 original claim/Unknown·Credit/quota/slot을 해제하지 않는다.

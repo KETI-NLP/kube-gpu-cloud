@@ -1,6 +1,15 @@
 # 03 — 코드·시험 수정 위치 지도
 
-## v0.453 현재 — 중앙 receipt contract·기존 bridge 검증 재사용
+## v0.454 현재 — S1 claim intent/result·original CAS consumer
+
+[설계](../../design/runtime-gpu-claim-release-v0454.md)/[검증](../../evidence/runtime-gpu-claim-release-v0454-2026-10-08.json).
+[계약](../../../packages/evidence/src/gpu_platform_evidence/runtime_gpu_claim_release.py)/[기존 replay](../../../packages/evidence/src/gpu_platform_evidence/runtime_dispatch.py)에 immutable intent/result를 추가했다.
+[consumer](../../../packages/agent/src/gpu_platform_agent/runtime_gpu_claim_release.py)/[original issuer](../../../packages/agent/src/gpu_platform_agent/runtime_gpu_allocation.py)는 기존 central reader와 physical producer·creator lock/index를 재사용한다.
+[node](../../../packages/agent/src/gpu_platform_agent/runtime_gpu_node.py)/[mTLS](../../../packages/agent/src/gpu_platform_agent/runtime_control_transport.py)는 settlement UUID만 받는 claim-release를 제공한다.
+[reader](../../../packages/agent/src/gpu_platform_agent/runtime_permission_reader.py)는 final current 검사의 시간 경계를 적용한다. 신규31·관련27파일·새 DB/원장/key 없음이다.
+다음 actual GPU/LWS/claim 수용→same P2/P3다. local reader/claim 구현을 반복하지 않는다.
+
+## v0.453 이력 — 중앙 receipt contract·기존 bridge 검증 재사용
 
 [설계](../../design/runtime-settlement-receipt-v0453.md)/[검증](../../evidence/runtime-settlement-receipt-v0453-2026-10-08.json).
 [닫힌 계약](../../../packages/evidence/src/gpu_platform_evidence/runtime_settlement_receipt.py)/[동일 UoW adapter](../../../packages/server/src/gpu_platform/adapters/postgres/runtime_settlement_receipt.py)는 원래 allocation·current source와 snapshot을 묶는다.

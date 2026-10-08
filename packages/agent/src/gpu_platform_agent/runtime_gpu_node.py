@@ -87,10 +87,9 @@ class GPUNode:
         try:
             check(type(request) is dict)
             request = dict(request)  # detach the controller's mutable JSON object
-            check(
-                type(request) is dict
-                and set(request) == {"operation", "target_sha256", "custody_sha256"}
-            )
+            from gpu_platform_agent.runtime_control_transport import request_valid
+
+            request_valid(request)
             op = request["operation"]
             check(
                 type(op) is str
@@ -103,6 +102,7 @@ class GPUNode:
                     "allocation-observe",
                     "allocation-close",
                     "allocation-close-retired",
+                    "claim-release",
                     "release-deadline",
                     "release-deadline-recover",
                     "release-fence",
@@ -124,6 +124,14 @@ class GPUNode:
             h = self.handler
             with h.authority.lease(h.native.target, "state"):
                 self._binding(request["target_sha256"], request["custody_sha256"])
+                if op == "claim-release":
+                    from gpu_platform_agent.runtime_gpu_allocation import (
+                        OriginalGPUAllocationIssuer,
+                    )
+
+                    issuer = h.authority.gpu_allocation_issuer
+                    check(type(issuer) is OriginalGPUAllocationIssuer and issuer.node is self)
+                    return issuer.release_claim(request["settlement_id"]) | {"operation": op}
                 if op in {"release-physical", "release-physical-recover"}:
                     from gpu_platform_agent.runtime_gpu_physical_fact import (
                         OriginalGPUPhysicalReleaseFactIssuer,

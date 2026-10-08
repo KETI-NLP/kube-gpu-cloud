@@ -1,6 +1,18 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
-## v0.453 현재 — 중앙 receipt reader 완료·정상 claim CAS 다음
+## v0.454 현재 — local 정상 claim lifecycle 완료·actual P1 다음
+
+[설계](../../design/runtime-gpu-claim-release-v0454.md)/[검증](../../evidence/runtime-gpu-claim-release-v0454-2026-10-08.json).
+original Closed/독립 원문/current native·중앙 receipt를 기존 S1 intent/result·creator claim CAS에 연결했다. local 실패/경쟁/SQLite reopen·mTLS 시험이다.
+새 consumer 양성은 TEST이며 actual authority/GPU/LWS/claim 수용은 아니다. 신규31·관련776의 양쪽 최종 실제 수는 검증 JSON·전체12,886은 수집만이다.
+
+1. **다음 필수 actual P1-O3:** 공식 최신 same-target 배포/중앙 연결·원래 CPU Unknown의 충분한 native/custody 증거·정상 복구/current 적격→v3 original pre-pin/root/member·독립 source·NVML 철회/재시작/VMM/DMA/부분·전체 반환.
+2. **same 사용자 P1:** LWS 비영 중앙 정산·이 정상 claim의 실제 수용·멀티노드 학습/추론/진척·ETA/중지/drain.
+3. **same P2→P3:** 공식 offline TLS/split DB/migrate→owner bootstrap→check/API·CLI·worker 여정→운영/장애/upgrade/backup·restore/RPO-RTO/RC·고정 전체 회귀.
+
+local453/454를 actual435/node452 제품451과 구분한다. local claim/reader/O1/O2 반복·새 tenant/project·임의 SQL/timeout Unknown 우회·동일 승인 재질문 없음이다. 첫 팀 배포판 미완료다.
+
+## v0.453 이력 — 중앙 receipt reader 완료·정상 claim CAS 다음
 
 [설계](../../design/runtime-settlement-receipt-v0453.md)/[검증](../../evidence/runtime-settlement-receipt-v0453-2026-10-08.json).
 기존 bridge/회계 검증으로 원래 Approved/current source/두 allocation을 읽는 API·agent reader를 구현했다. receipt로 physical/native 권한을 승격하지 않는다.

@@ -1,4 +1,21 @@
-# v0.453 현재 — 중앙 Approved receipt의 current/원래 allocation 연결
+# v0.454 현재 — original claim 정상 CAS·S1 intent/result 연결
+
+[설계](runtime-gpu-claim-release-v0454.md)/[검증](../evidence/runtime-gpu-claim-release-v0454-2026-10-08.json).
+기준 `32a3f2c`/개발454/schema062. 기존 v453 중앙 정산 읽기와 original Closed·독립 원문·root/end/ALL driver를 기존 S1/creator claim index에 연결했다.
+authenticated mTLS claim-release는 원래 target/custody·settlement UUID만 받는다. 기존 current Owned/peer/operator·program/binding을 재검사한다.
+동일 metadata→journal 잠금 아래 immutable intent→fresh 중앙/native 재검사→전체 original device claim CAS→immutable result다.
+intent/result 유실에는 새 nonce/현재 증거를 재검사한다. missing index는 반환 증거가 아니며 durable intent 없는 missing/foreign는 deny다.
+완료 replay는 current 중앙/binding을 확인하고 새 claim을 지우거나 driver를 다시 시작하지 않는다. 원래 raw·Unknown·중앙 회계 불변·여섯 native bit false다.
+새 회계/SQL/source/key/kernel mutation 없음이다. native 검사를 포함한 최종 reader 시간 경계를 적용했다.
+신규31·고정1,369·관련27파일 최종 source/새 offline prefix 각각 **776 수집/실행/통과**·fail/error/skip0이다. 각 original6 Popen terminal/JUnit·동일776 case ID를 대조했다. 전체482파일12,886은 수집만·최신 전체 회귀 실행0이다.
+Ruff/format1,205/mypy587 통과·7제품31잠금 의존성 TEST bridge다. SQLite reopen은 같은 살아있는 owner이며 whole-host restart 수용이 아니다.
+신규 consumer 중앙/GPU/root/driver 양성은 TEST이고 관련 fresh PG/API 중앙 검증은 실제 로컬이다. actual E2E claim/GPU/LWS 수용과 구분한다.
+이번 actual 접촉/변경0·API/worker435·node452 제품451은 v452 이전 actual 기록이다. SQL/lock63/원본11/동결45/native62/history·453 private102/보존35DB 접촉0 유지다.
+**다음 필수 actual P1-O3:** 공식 최신 same-target 배포/원래 Unknown 충분한 native 증거·정상 복구/current 적격→v3 root/member/독립 source·NVML 철회/재시작/VMM/DMA/부분·전체 반환.
+이어 same LWS 비영 중앙 정산·정상 claim 실제 수용·멀티노드/진척/ETA/중지/drain→same P2 공식 여정→P3 운영/장애/복구/RC·최종 전체 회귀다.
+첫 팀 배포판 미완료·동일 승인 재질문/Unknown·새 tenant/project 우회·완료한 local claim/observer/reader 반복 없음이다.
+
+# v0.453 이력 — 중앙 Approved receipt의 current/원래 allocation 연결
 
 [설계](runtime-settlement-receipt-v0453.md)/[검증](../evidence/runtime-settlement-receipt-v0453-2026-10-08.json).
 기준 `00402a1a92f7635bbd80c4aaba088b46f539c6a4`/개발453/schema062. 기존 current operator/Owned binding·같은 snapshot/잠금 UoW에 중앙 정산 수용 읽기를 연결했다.

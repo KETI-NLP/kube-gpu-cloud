@@ -111,6 +111,8 @@ def replay(bundle, binding, journal_key, expected_head=None):
     allocation_snapshots: list = []
     gpu_allocation_open = None
     gpu_allocation_close = None
+    gpu_claim_release_intent = None
+    gpu_claim_release_result = None
     gpu_deadline_facts: list = []
     gpu_fence_facts: list = []
     gpu_physical_facts: list = []
@@ -352,6 +354,28 @@ def replay(bundle, binding, journal_key, expected_head=None):
             )
             require(op == physical_fact.record_id(binding, payload))
             gpu_physical_facts.append(payload)
+        elif body["kind"] == "GPUClaimReleaseIntent":
+            from gpu_platform_evidence import runtime_gpu_claim_release as claim
+
+            require(gpu_claim_release_intent is None)
+            claim.validate_intent(
+                payload,
+                binding,
+                gpu_allocation_open,
+                gpu_allocation_close,
+                gpu_deadline_facts,
+                gpu_fence_facts,
+                gpu_physical_facts,
+            )
+            require(op == claim.record_id(binding, body["kind"], payload))
+            gpu_claim_release_intent = payload
+        elif body["kind"] == "GPUClaimReleaseResult":
+            from gpu_platform_evidence import runtime_gpu_claim_release as claim
+
+            require(gpu_claim_release_result is None)
+            claim.validate_result(payload, gpu_claim_release_intent)
+            require(op == claim.record_id(binding, body["kind"], payload))
+            gpu_claim_release_result = payload
         elif body["kind"] == "AllocationSnapshot":
             shape(payload, "target_sha256 registered snapshot")
             registered, value = payload["registered"], payload["snapshot"]
@@ -658,6 +682,10 @@ def replay(bundle, binding, journal_key, expected_head=None):
         result["gpu_allocation_open"] = gpu_allocation_open
     if gpu_allocation_close is not None:
         result["gpu_allocation_close"] = gpu_allocation_close
+    if gpu_claim_release_intent is not None:
+        result["gpu_claim_release_intent"] = gpu_claim_release_intent
+    if gpu_claim_release_result is not None:
+        result["gpu_claim_release_result"] = gpu_claim_release_result
     if gpu_deadline_facts:
         result["gpu_deadline_facts"] = gpu_deadline_facts
     if gpu_fence_facts:

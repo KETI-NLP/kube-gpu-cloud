@@ -191,7 +191,7 @@ class RuntimePermissionRemote:
         except Exception:
             raise RuntimePermissionError() from None
 
-    def settlement_receipt(self, ref, settlement_id, *, current):
+    def settlement_receipt(self, ref, settlement_id, *, current, with_request=False):
         """Fresh original central review, NOT claim release or a native fact.
 
         Keep the same original custody around this I/O; no cache/retry, new
@@ -213,7 +213,8 @@ class RuntimePermissionRemote:
             settlement_receipt.response(result, query)
             self._timely(before, after, result)
             current()
-            return result
+            self._timely(before, self.clock(), result)  # Include slow final native readback.
+            return (query, result) if with_request else result
         except Exception:
             raise RuntimePermissionError() from None
 
@@ -404,7 +405,7 @@ class CentralRuntimePermissions:
             with self.authority.lease(self.target, "state"):
                 check(peer_sha256 == self.peer_sha256 and target_sha256 == self.target.sha256)
                 check(custody_sha256 == self.ref["custody_sha256"])
-                self._inspect(operation)
+                self._inspect("state" if operation == "claim-release" else operation)
         except Exception:
             raise RuntimePermissionError() from None
 

@@ -12,7 +12,7 @@ import struct
 import time
 
 from gpu_platform_evidence import canonical, digest
-from gpu_platform_evidence.node_observation import sha
+from gpu_platform_evidence.node_observation import sha, uuid
 
 from gpu_platform_agent.runtime_gpu_node import GPUNode
 from gpu_platform_agent.strict_json import decode_json
@@ -30,6 +30,7 @@ OPERATIONS = frozenset(
         "allocation-observe",
         "allocation-close",
         "allocation-close-retired",
+        "claim-release",
         "release-deadline",
         "release-deadline-recover",
         "release-fence",
@@ -72,9 +73,11 @@ def context_valid(context, *, server):
 
 
 def request_valid(request):
-    check(
-        type(request) is dict and set(request) == {"operation", "target_sha256", "custody_sha256"}
-    )
+    fields = {"operation", "target_sha256", "custody_sha256"}
+    if type(request) is dict and request.get("operation") == "claim-release":
+        fields.add("settlement_id")
+        uuid(request.get("settlement_id"))
+    check(type(request) is dict and set(request) == fields)
     check(type(request["operation"]) is str and request["operation"] in OPERATIONS)
     sha(request["target_sha256"])
     sha(request["custody_sha256"])
@@ -85,6 +88,11 @@ def result_valid(result, request):
     check(result.get("target_sha256") == request["target_sha256"])
     check(result.get("operation") == request["operation"])
     check(type(result.get("native_invoked")) is bool)
+    if request["operation"] == "claim-release":
+        check(result.get("profile") == "runtime-gpu-claim-release/v1")
+        check(result.get("settlement_id") == request["settlement_id"])
+        check(result.get("claim_release_recorded") is True and result["native_invoked"] is False)
+        sha(result.get("intent_sha256"))
     for field in (
         "allocation_authority_verified",
         "independent_deadline_verified",

@@ -1,6 +1,13 @@
 # GPU Platform — Python API/CLI 개발 저장소
 
-## v0.453 현재 — 중앙 정산 수용 receipt·원래 실행 바인딩
+## v0.454 현재 — 기존 S1·원래 claim 정상 lifecycle
+
+[설계](docs/design/runtime-gpu-claim-release-v0454.md)/[검증](docs/evidence/runtime-gpu-claim-release-v0454-2026-10-08.json).
+기존 중앙 수용 읽기·original native/독립 원문을 S1 intent→현재성 재검사→claim CAS→result에 연결했다. 새 회계·Unknown 해제·GPU 물리 반환 추정 없음이다.
+신규31·관련27파일776의 최종 양쪽 실제 결과는 검증 JSON이다. 전체12,886은 수집만이다. 실제 GPU/중앙 E2E와 TEST를 구분한다.
+다음 same-target actual P1/root/GPU/LWS 비영 정산·claim 수용·멀티노드→same P2 공식 여정→P3/RC다. 첫 배포판 미완료다.
+
+## v0.453 이력 — 중앙 정산 수용 receipt·원래 실행 바인딩
 
 [설계](docs/design/runtime-settlement-receipt-v0453.md)/[검증](docs/evidence/runtime-settlement-receipt-v0453-2026-10-08.json).
 기존 bridge 검증·원장/Credit을 재사용한 operator-only 읽기 API와 agent reader를 구현했다. 새 회계/SQL/source/key 없음이다.

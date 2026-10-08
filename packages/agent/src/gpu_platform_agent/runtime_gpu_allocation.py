@@ -79,6 +79,7 @@ class OriginalGPUAllocationIssuer:
             )
             self.attempted = False
             self.thread = None
+            self.claim_release_thread = None
             with self.creation_lease.owner.metadata, self.authority.lease(self.target, "state"):
                 check(self.authority.gpu_allocation_issuer is None)
                 self.authority.gpu_allocation_issuer = self
@@ -125,7 +126,21 @@ class OriginalGPUAllocationIssuer:
             )
             for g in devices:
                 owner.gpu_claims[g] = self.claim
-        check(all(owner.gpu_claims.get(g) == self.claim for g in devices))
+        if self.claim_release_thread == threading.get_ident():
+            # Only repair of this original, durable intent under SAME locks.
+            # Missing index entries are NOT a physical-return proof. Native and
+            # central checks must still run before repairing an interrupted CAS.
+            check(self.authority.journal.state().get("gpu_claim_release_intent") is not None)
+            check(
+                all(g not in owner.gpu_claims or owner.gpu_claims[g] == self.claim for g in devices)
+            )
+        else:
+            check(all(owner.gpu_claims.get(g) == self.claim for g in devices))
+
+    def release_claim(self, settlement_id):
+        from gpu_platform_agent.runtime_gpu_claim_release import release
+
+        return release(self, settlement_id)
 
     def _before_effect(self):
         check(self.attempted and self.thread == threading.get_ident())
