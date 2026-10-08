@@ -1,4 +1,18 @@
-# v0.460 현재 — CNI launch 조건을 FIRST custody 이전에 검사
+# v0.461 현재 — LWS named RuntimeClass 읽기 도구·원래 RBAC 정리
+
+[설계](runtime-route-class-read-v0461.md)/[검증](../evidence/runtime-route-class-read-v0461-2026-10-08.json).
+기준16cbebc/schema062·새 설치457·actual image/node455 유지다. 이번 도구2파일/기존 fixture1/새 시험1 변경·product runtime460 미재배포다.
+기존 route RBAC에 `--runtime-class NAME=UID`→v2 정확한 class/get 하나를 연결했다. 목록/변경/foreign 권한 없음·v1 golden 바이트 보존·10객체/고정 subject 유지다.
+v2 전체 RBAC 별도 이름은 기존 legacy/recreated class custody를 덮지 않는다. 기존 cleanup renderer 재구성·UID/RV/current/불변 history를 재사용한다.
+class UID는 RBAC 권한 조건이 아니라 custody pin이다. 기존 placement/runtime의 실제 UID/handler 재검사는 유지한다. Owned 정리에 새 class/admission 조건·GPU 반환 해석 없음이다.
+신규31·관련5파일 **99 수집/실행/통과**·fail/error/skip0·fresh /tmp PG/local CLI/Fake Kubernetes다. 전체484파일 **12,969 수집만/실행0**·installed0·Ruff/format4/mypy2 통과다.
+예비51/중간99·mypy 매핑/추론 진단은 final에 합산하지 않는다. SQL/lock63/원본11/frozen45/native62/history·460 private13 보존·보존35DB0이다.
+12:39:56 UTC actual RO 두 node/boot/Ready/helper 현재·정확한 `gpu-platform-scoped` class Absent다. node handler 자체 부재/노드 장애/GPU 부재를 추정하지 않는다.
+actual exec/DB/host/resource/RBAC/GPU 변경0·class 생성/SA named 권한/native/GPU/정산 수용0이다. NET_ADMIN/NET_RAW 추가 질문 답변 미수신·적용0·동일 기존 승인 재질문 없음이다.
+**다음 P1-O3:** 실제 지원 class·두 노드 kubelet→original scoped native handler 설치/현재 artifact를 대조하고 구체 host 영향/승인 범위를 한정한다. private CLI routing을 LWS 실행 증명으로 바꾸지 않는다.
+새 scope의 실제 image/argv/current policy/placement/route/group-network·class UID/named SA→FIRST/pre-pin/native v3/독립 source→GPU 반환·같은 LWS 비영 중앙 정산/claim·멀티노드→same P2/P3/RC·최종 전체 회귀다. 첫 배포판 미완료다.
+
+# v0.460 이력 — CNI launch 조건을 FIRST custody 이전에 검사
 
 [설계](runtime-launch-envelope-v0460.md)/[검증](../evidence/runtime-launch-envelope-v0460-2026-10-08.json).
 기준d7dd801/schema062·독립 신규 설치457 기준 유지·actual image/node455 유지다. 제품2파일/신규 시험1파일 변경·재배포0이다.

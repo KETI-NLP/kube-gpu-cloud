@@ -1,6 +1,14 @@
 # 03 — 코드·시험 수정 위치 지도
 
-## v0.460 현재 — FIRST 전 동일 CNI envelope predicate
+## v0.461 현재 — route named RuntimeClass renderer/원래 cleanup
+
+[설계](../../design/runtime-route-class-read-v0461.md)/[검증](../../evidence/runtime-route-class-read-v0461-2026-10-08.json).
+`scripts/render_release_pilot_route_rbac.py`: 선택 class NAME=UID/v2·named get·별도10객체 이름·v1 golden bytes다.
+`scripts/cleanup_release_pilot_route_rbac.py`: 같은 receipt/manifest 재구성·original UID/RV history를 재사용하고 새 class 존재/handler를 Owned gate로 요구하지 않는다.
+`tests/test_release_pilot_route_runtime_class.py` 신규31·기존 cleanup fixture 확장1이다. 기존 RuntimeClass dependency/placement/native/회계 구현은 변경하지 않았다.
+관련99 pass·actual class Absent·도구 offline 출력/클러스터 apply0·actual image/node455·schema062 유지다. 다음 actual kubelet/native 설치·사용자 경로 연결은 미완료다.
+
+## v0.460 이력 — FIRST 전 동일 CNI envelope predicate
 
 [설계](../../design/runtime-launch-envelope-v0460.md)/[검증](../../evidence/runtime-launch-envelope-v0460-2026-10-08.json).
 `packages/agent/src/gpu_platform_agent/runtime_daemon_process.py`의 `validate_execution_envelope`를 원래 `_creator`와

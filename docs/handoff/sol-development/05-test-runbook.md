@@ -1,6 +1,16 @@
 # 05 — 개발·시험·빌드·증거 기록 실행 안내
 
-## v0.460 현재 — deny-only FIRST envelope·관련278/전체 수집12,938
+## v0.461 현재 — named RuntimeClass route·관련99/전체 수집12,969
+
+[설계](../../design/runtime-route-class-read-v0461.md)/[검증](../../evidence/runtime-route-class-read-v0461-2026-10-08.json).
+private `/tmp/gp461.FKLBwPHO`: `complete-tests.xml/log` final99/new31·`whole-collection.log`는484파일12,969 수집만이다.
+관련 `test_release_pilot_route_runtime_class`, `test_release_pilot_route_rbac`, `test_cleanup_release_pilot_route_rbac`, `test_user_lws_runtime_class`, `test_user_serving_placement_resolver` 다섯 파일이다.
+fresh /tmp PG·real local output/별도 CLI·Fake Kubernetes/current class를 구분한다. actual GPU/handler/SA RBAC 검증이 아니다·보존35DB0·installed/whole 실행0이다.
+예비51/중간99는 final에 합산하지 않는다. mypy는 explicit-package-bases·ClusterRole dict annotation을 보정한 최종2파일 성공이다. Ruff/format4 통과다.
+actual `current.json`은 원래 target/node/helper 전후와 class 하나 GET→Absent이며 exec/host/resource/RBAC/DB/GPU 변경0이다. 부재로 node handler 전역 부재나 GPU 반환을 추정하지 않는다.
+SQL/lock63/원본11/frozen45/native62/history/460 private13 보존·원래 tool handles 모두 terminal이다. 다음 실제 kubelet/native 설치·class/current policy/route와 source/LWS/GPU/중앙 정산을 연결한다.
+
+## v0.460 이력 — deny-only FIRST envelope·관련278/전체 수집12,938
 
 [설계](../../design/runtime-launch-envelope-v0460.md)/[검증](../../evidence/runtime-launch-envelope-v0460-2026-10-08.json).
 private `/tmp/gp460.mRj7MUZO`: `complete-related-tests.xml/log` final278/new30·전체483파일12,938은 `whole-collection.log` 수집만이다.

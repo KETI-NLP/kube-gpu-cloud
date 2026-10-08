@@ -1,0 +1,176 @@
+{
+  "version": "v0.461",
+  "baseline_commit": "16cbebc77055e3d24a337f6edefa45ca547cf6f5",
+  "schema": 62,
+  "increment": "Existing official route renderer named RuntimeClass GET/v2; disjoint original RBAC custody and original UID cleanup; current exact class Absent",
+  "actual_installation": "v0.457",
+  "actual_image_and_node": "v0.455",
+  "latest_runtime_code": "local v0.460; not redeployed",
+  "latest_tool_code": "v0.461",
+  "implementation": {
+    "operator_tool_files": 2,
+    "existing_fixture_files": 1,
+    "new_test_files": 1,
+    "RuntimeClass_get_only_exact_name": true,
+    "legacy_v1_manifest_bindings_receipt_golden_bytes_preserved": true,
+    "all_ten_RBAC_names_separate_for_explicit_class": true,
+    "original_current_UID_RV_immutable_history_cleanup_reused": true,
+    "Owned_cleanup_requires_RuntimeClass_or_new_admission": false,
+    "new_accountant_observer_allocator_SQL_key_or_native_changes": false,
+    "RuntimeClass_UID_not_RBAC_permission_predicate": true,
+    "current_binding_handler_UID_checks_not_replaced": true
+  },
+  "actual": {
+    "checked_at_utc": "2026-10-08T12:39:56.776019+00:00",
+    "runtime_class": {
+      "name": "gpu-platform-scoped",
+      "absent": true,
+      "node_handler_verified": false
+    },
+    "two_original_nodes_helpers_current": true,
+    "resource_Pod_exec_DB_host_GPU_changes": 0
+  },
+  "tests": {
+    "collected": 99,
+    "executed": 99,
+    "passed": 99,
+    "files": 5,
+    "new_cases": 31,
+    "fail": 0,
+    "error": 0,
+    "skip": 0,
+    "warnings": 2,
+    "junit_seconds": 22.17,
+    "whole_collected": 12969,
+    "whole_files": 484,
+    "whole_executed": 0,
+    "installed_executed": 0,
+    "positive_Kubernetes_and_RuntimeClass": "TEST; not GPU allocation/fence authority",
+    "fresh_tmp_PostgreSQL": true,
+    "retained35DB_contact": 0,
+    "intermediate_51_and_99_pass_not_added_to_final": true,
+    "mypy_initial_diagnostics": [
+      "namespace package mapping; used explicit package bases",
+      "inferred ClusterRole dict collection not appendable; explicit dict annotation added"
+    ],
+    "checks": {
+      "ruff": "All checks passed!",
+      "format": "4 files already formatted",
+      "mypy": "Success: no issues found in 2 source files"
+    },
+    "source_sha256": {
+      "scripts/render_release_pilot_route_rbac.py": "6a16f4df0779f0caed2ba49284b420ad92569ebb79c0b760309c18339cca6295",
+      "scripts/cleanup_release_pilot_route_rbac.py": "04dfdd7640b3d0a8f3ce16687b0c808ef979161ec74878b0f5ee25c4f6b305d6",
+      "tests/test_release_pilot_route_runtime_class.py": "a6501848e21726d54f01255d387b3b80d564fbbbb2b3842ee0a7e24337f3f1a3",
+      "tests/test_cleanup_release_pilot_route_rbac.py": "6c305e7c3f283405ea76c057ac943b445952f63eeddf0d4d68644ad3580fc83a"
+    }
+  },
+  "protection": {
+    "SQL_and_lock": 63,
+    "baseline_SQL": 53,
+    "original_documents": 11,
+    "frozen_files": 45,
+    "native_files": 62,
+    "prior_private_refs": 13,
+    "historical_raw_preserved": true,
+    "retained35DB_contact": 0
+  },
+  "boundaries": {
+    "actual_class_create_or_route_RBAC_apply": 0,
+    "host_RKE2_network_source_S1_or_GPU_changes": 0,
+    "old_pilot_DB_writes_or_Unknown_Credit_slot_release": 0,
+    "retained35DB_contact": 0,
+    "additional_NET_ADMIN_NET_RAW_answer_received": false,
+    "additional_NET_capabilities_applied": false,
+    "existing_three_capability_approval_not_reasked": true,
+    "secrets_output_or_commit": false,
+    "absent_class_not_node_failure_GPU_absence_or_native_release_authority": true
+  },
+  "limitations": {
+    "actual_two_node_kubelet_scoped_handler_install": false,
+    "actual_user_image_policy_placement_route_group_network_connection": false,
+    "signed_original_FIRST_native_source_LWS_execution": false,
+    "actual_GPU_revoke_restart_partial_full_return": false,
+    "actual_nonzero_LWS_central_settlement_and_claim": false,
+    "actual_multinode_learning_inference": false,
+    "complete_P2_P3_RC_whole_regression": false,
+    "first_release_complete": false
+  },
+  "next_required": [
+    "match actual supported RuntimeClass and both node kubelet -> original scoped native handler to current installation/artifact; quantify exact host changes versus existing approvals; private CRI routing alone is not LWS execution",
+    "same new scope current allowed image/argv/policy/placement/route/group-network and actual RuntimeClass UID/named-SA auth -> signed FIRST/pre-pin/v3/original independent sources; never adopt historical S1/source437",
+    "actual GPU/raw/head-ACK/current/revoke-restart/full return -> nonzero existing central LWS settlement/claim/multinode -> same P2/P3/RC/final whole regression"
+  ],
+  "private_references": [
+    {
+      "path": "/tmp/gp461.FKLBwPHO/documentation-validation.json",
+      "sha256": "e596716355d7f83af4c878c65ab3446f8a61a84033de92d90d513bf85723de59",
+      "bytes": 189
+    },
+    {
+      "path": "/tmp/gp461.FKLBwPHO/audit.py",
+      "sha256": "e45acd2f1736bf473a937b9930b09c5a790df27d0f7a05f335320af11852665d",
+      "bytes": 5822
+    },
+    {
+      "path": "/tmp/gp461.FKLBwPHO/complete-tests.log",
+      "sha256": "c95d8c5a49ff47ef3ed39b54506a5785eb21aabe80f040c5942ec2e750ce8684",
+      "bytes": 1059
+    },
+    {
+      "path": "/tmp/gp461.FKLBwPHO/complete-tests.xml",
+      "sha256": "5ef37cc729e87f6d653e8367dfc9855dba6a33f638af7e9afc6cdedcf0d4d574",
+      "bytes": 15029
+    },
+    {
+      "path": "/tmp/gp461.FKLBwPHO/current.json",
+      "sha256": "04c79dd9248171f8a31ce56d4d3184c442ce34a8860054de7e39c26628e09f8f",
+      "bytes": 6377
+    },
+    {
+      "path": "/tmp/gp461.FKLBwPHO/current.log",
+      "sha256": "e72f49b1c1b2843876610cddd6d0aad546c29861be19216421ea19f08c740259",
+      "bytes": 218
+    },
+    {
+      "path": "/tmp/gp461.FKLBwPHO/current.py",
+      "sha256": "a7b6ffb7e38c1f0e28c677236a5a6686f1178bc967c2ab8539bf39e280def4bc",
+      "bytes": 2252
+    },
+    {
+      "path": "/tmp/gp461.FKLBwPHO/final-tests.log",
+      "sha256": "ddc39a02d5056802a1f8fe94038d39f3a864a6f1cc374a5b9d3cc38feab9da6b",
+      "bytes": 1059
+    },
+    {
+      "path": "/tmp/gp461.FKLBwPHO/final-tests.xml",
+      "sha256": "41a131e167e71d772d37c6a01760cf2f1b20465452b2d1c580e89ca80a47d2f6",
+      "bytes": 15029
+    },
+    {
+      "path": "/tmp/gp461.FKLBwPHO/preliminary.log",
+      "sha256": "2c8e2bb2232805be5935c1d55569e05c1188c01911664ad0fa72c4727e705fe8",
+      "bytes": 978
+    },
+    {
+      "path": "/tmp/gp461.FKLBwPHO/preliminary.xml",
+      "sha256": "fef4ce6edfd61502a1b19266520ea080251bae511c883ad3580123c119144f99",
+      "bytes": 8110
+    },
+    {
+      "path": "/tmp/gp461.FKLBwPHO/protection.json",
+      "sha256": "4fc2311a8c731f781705b46a18180d0d7e0d28e00cfccacc3907a9d2b87f900c",
+      "bytes": 212
+    },
+    {
+      "path": "/tmp/gp461.FKLBwPHO/results.json",
+      "sha256": "0d86c6812dbbe6bec4daddd1dfd971eeba048a579bbd7c02fd8331a8f6f3e189",
+      "bytes": 1326
+    },
+    {
+      "path": "/tmp/gp461.FKLBwPHO/whole-collection.log",
+      "sha256": "abbb8dcc3bb439be9b5cdb26e399caaee62db4cb22cdacefeb3fca7886208123",
+      "bytes": 3411229
+    }
+  ]
+}

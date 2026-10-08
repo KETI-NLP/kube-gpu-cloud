@@ -1,6 +1,13 @@
 # GPT-5.6-Sol High 개발 인계서
 
-## v0.460 현재 — FIRST S1 이전 CNI launch envelope 검사
+## v0.461 현재 — LWS named RuntimeClass 읽기 RBAC·관련99
+
+[설계](../../design/runtime-route-class-read-v0461.md)/[검증](../../evidence/runtime-route-class-read-v0461-2026-10-08.json).
+기존 route renderer v2 `--runtime-class NAME=UID`·get 한정·별도 이름/v1 bytes 보존·원래 UID cleanup/restart를 구현했다.
+신규31/관련99 pass·전체12,969 수집만·actual class Absent/두 node 정상·resource/host/GPU/DB 변경0이다. image/node455 미재배포·schema062/보존35DB 불변이다.
+다음 실제 class·두 노드 kubelet/native 설치 연결/영향 대조→새 scope actual policy/image/placement/route/group-network·FIRST/source/GPU·LWS 비영 정산·멀티노드→same P2/P3/RC다. 첫 배포판 미완료다.
+
+## v0.460 이력 — FIRST S1 이전 CNI launch envelope 검사
 
 [설계](../../design/runtime-launch-envelope-v0460.md)/[검증](../../evidence/runtime-launch-envelope-v0460-2026-10-08.json).
 기준d7dd801/schema062·독립 설치457·actual image/node455 유지다. 원래 CNI capability 검사를 writable S1 전에 재사용·기동 직전 재검사/Owned 경계 유지다.

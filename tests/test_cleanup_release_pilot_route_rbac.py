@@ -11,9 +11,11 @@ from scripts import cleanup_release_pilot_route_rbac as cleanup
 from scripts.render_release_pilot_route_rbac import render
 
 
-def fixture(tmp_path, monkeypatch, resource_budget_reads=False):
+def fixture(tmp_path, monkeypatch, resource_budget_reads=False, runtime_class=None):
     values = render_args(tmp_path)
     values.resource_budget_reads = resource_budget_reads
+    if runtime_class is not None:
+        values.runtime_class = runtime_class
     receipt = render(values)
     bodies = json.loads((tmp_path / "rbac/route-rbac.json").read_text())["items"]
     objects = {

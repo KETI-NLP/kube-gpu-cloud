@@ -90,6 +90,13 @@ def render(args) -> dict:
     nodes = pinned(args.node)
     controllers = pinned(args.controller, pair=True)
     webhooks = pinned(args.webhook)
+    runtime_input = getattr(args, "runtime_class", None)
+    runtime_class = None
+    if runtime_input is not None:
+        check(type(runtime_input) is str, "one exact RuntimeClass pin required")
+        runtime_class = pinned([runtime_input])[0]
+        check("." not in runtime_class["name"], "scoped runtime class name required")
+        runtime_class["uid"] = str(UUID(runtime_class["uid"]))
     check(
         bool(nodes)
         and len(controllers) == 4
@@ -97,10 +104,13 @@ def render(args) -> dict:
         and len(webhooks) == 2,
         "complete dependency pins required",
     )
-    suffix = hashlib.sha256(
-        f"{cluster_uid}\0{execution_namespace}\0{execution_namespace_uid}".encode()
-    ).hexdigest()[:12]
-    role_name = "gpu-platform-user-lws-route"
+    seed = f"{cluster_uid}\0{execution_namespace}\0{execution_namespace_uid}"
+    if runtime_class is not None:
+        # Explicit GPU route owns separate objects, never overwrites a retained
+        # legacy route in the SAME namespace or adopts another RuntimeClass UID.
+        seed += f"\0runtime-class-v2\0{runtime_class['name']}\0{runtime_class['uid']}"
+    suffix = hashlib.sha256(seed.encode()).hexdigest()[:12]
+    role_name = "gpu-platform-user-lws-route" + ("-" + suffix if runtime_class is not None else "")
     identity_name = "gpu-platform-user-lws-read-" + suffix
     labels = {
         "app.kubernetes.io/name": "gpu-platform",
@@ -152,7 +162,8 @@ def render(args) -> dict:
                 "verbs": ["get"],
             }
         )
-    dns_role_name = "gpu-platform-route-dns-read" + ("-" + suffix if resource_reads else "")
+    isolated_names = resource_reads or runtime_class is not None
+    dns_role_name = "gpu-platform-route-dns-read" + ("-" + suffix if isolated_names else "")
     binding = {
         "apiVersion": "rbac.authorization.k8s.io/v1",
         "kind": "RoleBinding",
@@ -202,7 +213,7 @@ def render(args) -> dict:
     controller_objects = []
     for controller_namespace, controller_names in sorted(controllers_by_namespace.items()):
         controller_role_name = "gpu-platform-route-controller-read" + (
-            "-" + suffix if resource_reads else ""
+            "-" + suffix if isolated_names else ""
         )
         controller_objects.extend(
             [
@@ -240,7 +251,7 @@ def render(args) -> dict:
                 },
             ]
         )
-    cluster_role = {
+    cluster_role: dict = {
         "apiVersion": "rbac.authorization.k8s.io/v1",
         "kind": "ClusterRole",
         "metadata": {"name": identity_name, "labels": labels},
@@ -276,6 +287,15 @@ def render(args) -> dict:
             },
         ],
     }
+    if runtime_class is not None:
+        cluster_role["rules"].append(
+            {
+                "apiGroups": ["node.k8s.io"],
+                "resources": ["runtimeclasses"],
+                "resourceNames": [runtime_class["name"]],
+                "verbs": ["get"],
+            }
+        )
     cluster_binding = {
         "apiVersion": "rbac.authorization.k8s.io/v1",
         "kind": "ClusterRoleBinding",
@@ -314,7 +334,8 @@ def render(args) -> dict:
     write_new(output / "route-rbac.json", raw)
     write_new(output / "route-bindings.json", binding_raw)
     receipt = {
-        "contract": "gpu-platform-release-pilot-route-rbac/v1",
+        "contract": "gpu-platform-release-pilot-route-rbac/"
+        + ("v2" if runtime_class is not None else "v1"),
         "cluster_uid": cluster_uid,
         "product_namespace": product_namespace,
         "product_namespace_uid": product_namespace_uid,
@@ -344,10 +365,12 @@ def render(args) -> dict:
         "lws_create_delete_scope": execution_namespace,
         "actual_apply_performed": False,
     }
-    receipt_raw = json.dumps(receipt, sort_keys=True, separators=(",", ":")).encode() + b"\n"
     if resource_reads:
         receipt["resource_budget_reads"] = True
-        receipt_raw = json.dumps(receipt, sort_keys=True, separators=(",", ":")).encode() + b"\n"
+    if runtime_class is not None:
+        receipt["runtime_class"] = runtime_class
+        receipt["runtime_class_get_only"] = True
+    receipt_raw = json.dumps(receipt, sort_keys=True, separators=(",", ":")).encode() + b"\n"
     write_new(output / "receipt.json", receipt_raw)
     return {**receipt, "receipt_sha256": hashlib.sha256(receipt_raw).hexdigest()}
 
@@ -364,6 +387,7 @@ def main() -> None:
     parser.add_argument("--execution-namespace-uid", required=True)
     parser.add_argument("--queue", required=True)
     parser.add_argument("--resource-budget-reads", action="store_true")
+    parser.add_argument("--runtime-class", metavar="NAME=UID")
     parser.add_argument("--node", action="append", required=True, metavar="NAME=UID")
     parser.add_argument("--dns-service", required=True, metavar="NAMESPACE/NAME=UID")
     parser.add_argument(

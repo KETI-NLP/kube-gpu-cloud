@@ -1,6 +1,20 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
-## v0.460 현재 — FIRST 이전 CNI envelope 거절 구현·관련278
+## v0.461 현재 — named RuntimeClass route RBAC·실제 class Absent
+
+[설계](../../design/runtime-route-class-read-v0461.md)/[검증](../../evidence/runtime-route-class-read-v0461-2026-10-08.json).
+완료: 기존 renderer v2 class NAME=UID/get 한정·v1 바이트/별도 custody 이름·original cleanup/history/restart·신규31/관련99 pass다.
+actual 두 node/helper 정상·정확한 class Absent·변경0이다. actual native/image/node455 유지·전체12,969는 수집만이다.
+
+1. **P1-O3 바로 다음:** 실제 지원 class·두 노드 kubelet→원래 scoped native handler 경로와 installed artifact를 대조하고 구체 host 영향·기존 승인 범위를 한정한다.
+   RuntimeClass 객체를 만들거나 private CRI routing을 성공시킨 것만으로 LWS/native/GPU를 수용하지 않는다. RKE2/global runtime/host network 변경 권한을 추정하지 않는다.
+2. **사용자 연결·actual:** 새 scope의 actual image/argv/current policy/placement/route/group-network·실제 class UID/named SA GET을 공식 경로에 연결한다.
+   추가 NET_ADMIN/NET_RAW는 답변 미수신·적용0이다. FIRST/pre-pin/v3/독립 source→GPU/raw/head-ACK/current/철회·부분/전체 반환→같은 LWS 비영 중앙 정산/claim·멀티노드다.
+3. **same P2→P3:** 전체 사용자·거절/철회/경쟁·재시작·offline/복구→backup/restore/RPO/RTO/운영/RC·최종 전체 회귀다.
+
+scope TTL/현재 권한을 다시 확인한다. 기존 Unknown/source437/S1 보존·새 source/SQL/timeout 우회·완료한 설치/metadata/빈 outbox 반복·선택 기능 추가 없음이다. 첫 배포판 미완료다.
+
+## v0.460 이력 — FIRST 이전 CNI envelope 거절 구현·관련278
 
 [설계](../../design/runtime-launch-envelope-v0460.md)/[검증](../../evidence/runtime-launch-envelope-v0460-2026-10-08.json).
 완료: 기존 root/capability predicate→writable S1 이전 deny·original launch 재검사 유지·readonly/Owned/Unknown 경계 시험이다.

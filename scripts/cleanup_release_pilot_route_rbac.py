@@ -89,8 +89,14 @@ def _rendered(directory):
         values.controller = [pin(x, True) for x in receipt["controllers"]]
         values.webhook = [pin(x) for x in receipt["webhooks"]]
         values.dns_service = pin(receipt["dns_service"], True)
+        if "runtime_class" in receipt:
+            values.runtime_class = pin(receipt["runtime_class"])
         expected = render(values)
         _check(expected["manifest_sha256"] == receipt["manifest_sha256"], "RouteManifestChanged")
+        _check(
+            {k: v for k, v in expected.items() if k != "receipt_sha256"} == receipt,
+            "RouteReceiptChanged",
+        )
     document = _unique_json(raw, "RouteManifestChanged")
     return receipt, document["items"]
 

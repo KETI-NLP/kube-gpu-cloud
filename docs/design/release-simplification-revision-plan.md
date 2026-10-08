@@ -1,6 +1,14 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
-## v0.459 현재 — owner의 단일 command·native 제한 권한 증거 재사용
+## v0.461 현재 — 기존 route/cleanup 재사용·metadata와 actual handler 구분
+
+[설계](runtime-route-class-read-v0461.md)/[검증](../evidence/runtime-route-class-read-v0461-2026-10-08.json).
+기존 route RBAC renderer/원래 UID cleanup에 특정 RuntimeClass/get 입력만 연결했다. 새 RBAC 엔진/observer/회계 없음·v1 bytes/legacy custody 보존이다.
+class가 없어도 Owned RBAC 정리는 가능하고 새 admission/handler 검사로 회수를 막지 않는다. class GET/UID/handler와 실제 kubelet/native 집행은 구분한다.
+actual class Absent·두 노드 정상·local 신규31/관련99 pass·resource/host/GPU 변경0이다. 완료한 metadata/bootstrap나 단독 routing을 실제 LWS/GPU로 바꾸지 않는다.
+다음 실제 지원 handler 설치/host 영향 대조·같은 새 scope의 policy/image/placement/route/source/LWS 비영 정산→same P2/P3/RC다. 첫 배포판 미완료다.
+
+## v0.459 이력 — owner의 단일 command·native 제한 권한 증거 재사용
 
 [설계](runtime-independent-scope-v0459.md)/[검증](../evidence/runtime-independent-scope-v0459-2026-10-08.json).
 새 사용자 scope를 기존 CLI→불변 plan/현재 admin/CAS→공식 owner 단일 command/11객체→worker 복구/current replay로 actual 수용했다.
