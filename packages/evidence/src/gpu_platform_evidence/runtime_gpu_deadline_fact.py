@@ -17,14 +17,15 @@ def record_id(binding, value):
     return digest({"scope": binding, "kind": "GPUDeadlineFact", "payload": value})
 
 
-def source_policy(source, binding, opened):
+def source_policy(source, binding, opened, *, capability="independent_deadline"):
     shape(source, "registered session_id bootstrap_sha256 native_installation_sha256")
     registration(source["registered"])
     uuid(source["session_id"])
     for k in ("bootstrap_sha256", "native_installation_sha256"):
         sha(source[k])
     r = source["registered"]["registration"]
-    require(r["capabilities"] == ["independent_deadline"])
+    require(capability in {"independent_deadline", "launch_fence"})
+    require(r["capabilities"] == [capability])
     require(r["scope"] == {k: binding[k] for k in ("cluster_uid", "node_uid", "boot_id")})
     require(opened is not None)
     a = opened["registered"]["registration"]
@@ -50,6 +51,19 @@ def validate(value, binding, operations, opened, closed, kernel, previous):
             datetime.fromisoformat(raw["observed_at"])
             > datetime.fromisoformat(previous["fact"]["observed_at"])
         )
+    deadline = armed_readback(value, binding, operations, kernel)
+    require(
+        raw["evidence"]
+        == {
+            "deadline_at": deadline.isoformat(),
+            "verified_at": raw["observed_at"],
+            "deadline_verified": True,
+        }
+    )
+    require(datetime.fromisoformat(raw["observed_at"]) < deadline)
+
+
+def armed_readback(value, binding, operations, kernel):
     require(value["kernel_sha256"] == digest(kernel))
     require(kernel["target_sha256"] == binding["target_sha256"])
     require(
@@ -88,12 +102,4 @@ def validate(value, binding, operations, opened, closed, kernel, previous):
     )
     require(type(readback["deadline_us"]) is int and 0 < readback["deadline_us"] < 2**63)
     deadline = datetime(1970, 1, 1, tzinfo=UTC) + timedelta(microseconds=readback["deadline_us"])
-    require(
-        raw["evidence"]
-        == {
-            "deadline_at": deadline.isoformat(),
-            "verified_at": raw["observed_at"],
-            "deadline_verified": True,
-        }
-    )
-    require(datetime.fromisoformat(raw["observed_at"]) < deadline)
+    return deadline

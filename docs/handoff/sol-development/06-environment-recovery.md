@@ -1,6 +1,34 @@
 # 06 — 환경·보존·실제 시험·장애 복구 인계
 
-## v0.445 현재 — original GPU deadline 사실·기존 독립 source
+## v0.446 현재 — original live launch-fence 사실·actual 읽기 전용 출처 점검
+
+[설계](../../design/runtime-gpu-fence-fact-v0446.md)/[검증](../../evidence/runtime-gpu-fence-fact-v0446-2026-10-08.json).
+기준 `eacbd75a436ca857852d91154a57d208b08c2429`/개발446/schema062·actual 제품435/node436은 보존 이력이다.
+원래 Closed allocation·retained claim·root/member deny·PID1 deadline과 현재 protected FD census를 독립 source 원문에 연결했다.
+deadline/fence 두 concrete class만 공유 private journal→기존 outbox/lookup-before-retry/ACK를 사용한다. generic provider/새 회계기 없음이다.
+현재 권한/등록/ownership/descriptor/kernel을 native·remote I/O 뒤 다시 확인한다. safe census churn은 허용하고 마지막 새 census를 기록한다.
+fence ID는 원래 allocation/generation/kernel의 안정적 digest이며 시각은 현재 관측이다. live 정상 Close·deadline 전만 fresh 발행한다.
+committed raw 복구·same creator source 재열기는 새 census/시각/regrant 없이 동일 원문만 재전송한다. deadline 기존 계약은 유지한다.
+신규36·고정1,346·관련23파일 source/새 offline prefix 각각 **1,000 수집/실행/통과**·fail/error/skip0이다.
+원래4 Popen씩 terminal·551.208/516.378초·raw ID997/기존 import-time UUID3 정규화 후1,000 동일·차이 원문 보존이다.
+7제품31의존성 offline wheel·제품 module385는 새 prefix다. TEST 의존성/scripts bridge이며 공식 P2 여정은 미수용이다.
+Ruff/format1,182/mypy574·전체472파일 **12,462는 수집만**·최종 전체 회귀 실행0(관련1,000 별도)이다.
+실제 로컬 signed SQLite/outbox/경쟁/fork/mTLS와 새 /tmp PG API ACK/철회를 시험했다. root PID1/GPU/kernel/BPF 양성은 TEST다.
+actual scope/현재 두 노드·helper 신원/exec 권한을 읽기 전용 확인하고 기존 workstation1 helper에서 host 명령2개를 실행했다.
+task2,308·FD stat50,427·보호 FD 참조386(195:286/238:100)이 선언 parent 밖에 있다. 스레드별 shared FD 중복이므로 작업/프로세스386개가 아니다.
+race1·unreadable0·FD 내용/args/environ/Secret 미열람·driver context/VMA/holder 출처·서비스 수명은 미검증이다.
+host/resource/credential/DB/Unknown/Credit/quota/slot 변경0·DB 접속/보존35DB 접촉0·actual 배포/authority/물리 반환/정산 수용0이다.
+SQL/lock63·원본11/동결45/native62/history·v445 private82를 대조했다. actual 원래44/root mount/partial 자료도 보존한다.
+다음 P1-O3 **실제 FD holder 출처·소유권/명시 trusted 서비스 수명**→physical-release 모든 context/VMA·부분 반환/종료 후 독립 사실·공식 설치/중앙 적격이다.
+이어 공식 최신 rollout→same LWS/GPU/전체 반환/비영 중앙 정산·멀티노드→same P2/P3/RC·최종 전체 회귀다.
+첫 배포판 미완료·현재 권한/CAS/멱등/불변 이력/원자 감사 유지·동일 host 승인 재질문/NET 확대·임의 whitelist/foreign kill·SQL/timeout·새 tenant 우회 없음이다.
+
+동일 승인된 기존 toolkit helper/RO host 경로만 읽었다. 새로운 observer/권한/mount/RBAC/source/Secret/Pod/DB 변경은 하지 않았다.
+현재 exec 가능/노드 Ready는 native authority가 이미 설치됐다는 뜻이 아니다. old custody absent·원래44/mount/partial 보존을 다시 확인했다.
+내부 명시 `release-fence`/`release-fence-recover`는 same original node/existing-only source 연결이 필요하다. owner/kernel 유실·retired/expired positive fallback 없음이다.
+FD holder의 executable/cgroup/Pod UID 등 비밀 없는 provenance와 driver context/VMA를 확인한 뒤 trusted 참여/수명을 판단한다. 임의 PID whitelist나 기존 작업 중지는 하지 않는다.
+
+## v0.445 이력 — original GPU deadline 사실·기존 독립 source
 
 [설계](../../design/runtime-gpu-deadline-fact-v0445.md)/[검증](../../evidence/runtime-gpu-deadline-fact-v0445-2026-10-08.json).
 기준 `bb65ab87c32c21a4a5cd7eb28f9dd21ad7d73dbb`/개발445/schema062·actual 제품435/node436은 보존 이력이다.

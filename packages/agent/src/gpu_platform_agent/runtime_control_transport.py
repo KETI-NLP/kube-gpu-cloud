@@ -32,6 +32,8 @@ OPERATIONS = frozenset(
         "allocation-close-retired",
         "release-deadline",
         "release-deadline-recover",
+        "release-fence",
+        "release-fence-recover",
         "create",
         "start",
         "terminate",

@@ -105,6 +105,8 @@ class GPUNode:
                     "allocation-close-retired",
                     "release-deadline",
                     "release-deadline-recover",
+                    "release-fence",
+                    "release-fence-recover",
                     "create",
                     "start",
                     "terminate",
@@ -120,6 +122,15 @@ class GPUNode:
             h = self.handler
             with h.authority.lease(h.native.target, "state"):
                 self._binding(request["target_sha256"], request["custody_sha256"])
+                if op in {"release-fence", "release-fence-recover"}:
+                    from gpu_platform_agent.runtime_gpu_fence_fact import (
+                        OriginalGPULaunchFenceFactIssuer,
+                    )
+
+                    issuer = h.authority.gpu_fence_fact_issuer
+                    check(type(issuer) is OriginalGPULaunchFenceFactIssuer and issuer.node is self)
+                    result = issuer.observe() if op == "release-fence" else issuer.recover()
+                    return result | {"operation": op, "native_invoked": False}
                 if op in {"release-deadline", "release-deadline-recover"}:
                     from gpu_platform_agent.runtime_gpu_deadline_fact import (
                         OriginalGPUDeadlineFactIssuer,
