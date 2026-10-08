@@ -1,6 +1,13 @@
 # GPT-5.6-Sol High 개발 인계서
 
-## v0.459 현재 — 실제 신규 사용자 scope·제한 권한·worker 복구
+## v0.460 현재 — FIRST S1 이전 CNI launch envelope 검사
+
+[설계](../../design/runtime-launch-envelope-v0460.md)/[검증](../../evidence/runtime-launch-envelope-v0460-2026-10-08.json).
+기준d7dd801/schema062·독립 설치457·actual image/node455 유지다. 원래 CNI capability 검사를 writable S1 전에 재사용·기동 직전 재검사/Owned 경계 유지다.
+신규30/관련278 수집·실행·통과·전체12,938 수집만·재배포/actual GPU0이다. RO actual 신원 일치·보호63/11/45/native62/직전104 참조 보존이다.
+추가 NET_ADMIN/NET_RAW 질문 답변 미수신·적용0·기존 승인 재질문 없음이다. 다음 실제 사용자 policy/placement/route/group-network·signed first/native/독립 source→GPU/LWS 비영 정산/멀티노드→same P2/P3/RC다. 첫 배포판 미완료다.
+
+## v0.459 이력 — 실제 신규 사용자 scope·제한 권한·worker 복구
 
 [설계](../../design/runtime-independent-scope-v0459.md)/[검증](../../evidence/runtime-independent-scope-v0459-2026-10-08.json).
 기준935f19f/schema062·제품454/image/node455·새 설치457 유지다. 공식 CLI/owner exact11객체·Ready3/UID-owner/spec/native 제한SA15권한·scope-worker actual 재시작/current replay를 완료했다.

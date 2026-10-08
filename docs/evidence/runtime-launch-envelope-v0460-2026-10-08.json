@@ -1,0 +1,181 @@
+{
+  "version": "v0.460",
+  "baseline_commit": "d7dd80117d24de502c9bfd13cdeb489bebc5f857",
+  "schema": 62,
+  "increment": "Existing CNI envelope predicate moved before FIRST writable S1; original launch rechecks and readonly/Owned preserved",
+  "actual_installation": "v0.457",
+  "actual_product_image_and_node": "v0.455",
+  "latest_code_redeployed": false,
+  "implementation": {
+    "product_files": 2,
+    "new_test_file": 1,
+    "new_accountant_observer_SQL_native_mask_or_child_bootstrap": false,
+    "closed_startup_decoder_before_deny": true,
+    "writable_S1_pin_Kube_after_envelope": true,
+    "original_launch_rechecks_retained": true,
+    "readonly_and_Owned_new_gate": false,
+    "positive_authority_flags_added": 0
+  },
+  "actual": {
+    "checked_at_utc": "2026-10-08T12:27:09.305599+00:00",
+    "identity_read_only": true,
+    "two_original_nodes_helpers_and_new_install_scope_queue_API_UIDs_current": true,
+    "exec_resource_DB_host_GPU_changes": 0
+  },
+  "tests": {
+    "related_collected": 278,
+    "related_executed": 278,
+    "related_passed": 278,
+    "new_cases": 30,
+    "files": 6,
+    "fail": 0,
+    "error": 0,
+    "skip": 0,
+    "warnings": 2,
+    "junit_seconds": 11.464,
+    "whole_collected": 12938,
+    "whole_files": 483,
+    "whole_executed": 0,
+    "installed_executed": 0,
+    "all_original_tool_sessions_terminal": true,
+    "initial_restricted": {
+      "collected": 276,
+      "passed": 240,
+      "failed": 2,
+      "setup_errors": 34,
+      "terminal_exit": 1,
+      "causes": [
+        "new pin mock rejected pure decode; corrected",
+        "restricted PID view denies original-process identity; rerun original host view"
+      ]
+    },
+    "intermediate": {
+      "collected": 276,
+      "executed": 276,
+      "passed": 276,
+      "terminal_exit": 0,
+      "not_added_to_final": true
+    },
+    "protection_initial_path_typo": {
+      "terminal_exit": 1,
+      "corrected_exact_evidence_path": true,
+      "no_effects": true
+    },
+    "checks": {
+      "ruff": "All checks passed!",
+      "format": "3 files already formatted",
+      "mypy": "Success: no issues found in 2 source files"
+    },
+    "source_sha256": {
+      "packages/agent/src/gpu_platform_agent/runtime_daemon_process.py": "195b85a4348bb18c1eb80563e3c2f621a2ae13b9722ff2a74283b947f0bedd68",
+      "packages/agent/src/gpu_platform_agent/runtime_gpu_host_runtime.py": "13b395404e5349d86782d039c4560dbf562bd82f5596c54004ae16c5625f2b0e",
+      "tests/test_runtime_launch_envelope.py": "d310e7e86782773089f5cce38c546f8a85b45e536185e216e8d2852ff06ee1bd"
+    }
+  },
+  "protection": {
+    "SQL_and_lock": 63,
+    "baseline_SQL": 53,
+    "original_documents": 11,
+    "frozen_files": 45,
+    "native_files": 62,
+    "historical_raw_preserved": true,
+    "prior_private_refs": 102,
+    "supplemental_refs": 2,
+    "retained35DB_contact": 0
+  },
+  "authorization": {
+    "existing_three_host_capabilities_not_reasked": true,
+    "new_NET_ADMIN_NET_RAW_private_Pod_netns_question": "pending answer; no capabilities or host changes applied",
+    "hostNetwork": false,
+    "existing_default_SETPCAP_bootstrap_only": true
+  },
+  "boundaries": {
+    "retained35DB_contact": 0,
+    "Unknown_Credit_or_slot_release": 0,
+    "old_pilot_resource_or_DB_writes": 0,
+    "new_sources_keys_S1_daemon_or_user_LWS_created": 0,
+    "secrets_output_or_commit": false,
+    "local_root_capability_positives": "TEST only; not actual CNI/GPU authority",
+    "readonly_identity_not_API_user_auth_or_native_execution": true
+  },
+  "limitations": {
+    "signed_first_native_source_LWS_wiring": false,
+    "actual_CNI_GPU_revoke_restart_partial_full_return": false,
+    "actual_nonzero_LWS_settlement_and_claim": false,
+    "actual_multinode_learning_inference": false,
+    "complete_P2_P3_RC_and_whole_regression": false,
+    "first_release_complete": false
+  },
+  "next_required": [
+    "same scope actual allowed image/argv/current policy/placement/route/group-network and original Pod/member -> signed FIRST/pre-CID creator/native pre-pin/v3/independent sources; do not adopt historical source437/S1",
+    "verify installed current bytes and exact private network scope before actual CNI bootstrap; separate standalone routing from genuine user LWS/GPU acceptance",
+    "actual GPU/raw/head-ACK/current/revoke/restart/full release -> nonzero existing central LWS settlement/claim/multinode -> same P2/P3/RC/final whole regression"
+  ],
+  "private_references": [
+    {
+      "path": "/tmp/gp460.mRj7MUZO/documentation-validation.json",
+      "sha256": "a63b4d23cafcce0dce6aec71ccdd13293b0c7545dea60586536ebd5f87817a34",
+      "bytes": 189
+    },
+    {
+      "path": "/tmp/gp460.mRj7MUZO/audit.py",
+      "sha256": "4189a7cfef7bb6d2755f5d16d645f81c994216e02bb47378d613f7ed92556a8d",
+      "bytes": 5526
+    },
+    {
+      "path": "/tmp/gp460.mRj7MUZO/close.py",
+      "sha256": "b41c980cd0a5ae1473b8a17074ba1f132e7f1c29dbb7baf8ca93de5d32bf95a7",
+      "bytes": 3924
+    },
+    {
+      "path": "/tmp/gp460.mRj7MUZO/complete-related-tests.log",
+      "sha256": "846bce431ac0fd4100e592458090f2bc60bc6c9fb9745466847e3dc332610908",
+      "bytes": 1220
+    },
+    {
+      "path": "/tmp/gp460.mRj7MUZO/complete-related-tests.xml",
+      "sha256": "45be5f38d2c831d1bec412c0ac4b617231f5fae6af945956cb6e4a745a12e138",
+      "bytes": 43059
+    },
+    {
+      "path": "/tmp/gp460.mRj7MUZO/current-read-only.json",
+      "sha256": "7cd0c91dae088d48debe8d69f06151ba94804f4dc810175530eb27e05f4bcd43",
+      "bytes": 6737
+    },
+    {
+      "path": "/tmp/gp460.mRj7MUZO/current-read-only.log",
+      "sha256": "40d6b218367e7a9e1ccd677518bf3c2daf7019087e3e351ddffc9ee7925b00d5",
+      "bytes": 183
+    },
+    {
+      "path": "/tmp/gp460.mRj7MUZO/final-related-tests.log",
+      "sha256": "57172ce07f39a53c6e914ca4c8abfa0688c3c3d84f9081047141c95f4b044c87",
+      "bytes": 1220
+    },
+    {
+      "path": "/tmp/gp460.mRj7MUZO/final-related-tests.xml",
+      "sha256": "ac97ddcbc1c0d128b06df112c8fd5930108d47b6323ea06c5fc9e1f3dda50942",
+      "bytes": 42775
+    },
+    {
+      "path": "/tmp/gp460.mRj7MUZO/protection.json",
+      "sha256": "a345ed7467f7ae9dfb6ab36dd22567f820914e5194d48424e3c36746b1328f7c",
+      "bytes": 239
+    },
+    {
+      "path": "/tmp/gp460.mRj7MUZO/related-tests.xml",
+      "sha256": "2f7209045535f55070502618cf46f6e9fe1ff6f94a94f999689f4302f19f1588",
+      "bytes": 193052
+    },
+    {
+      "path": "/tmp/gp460.mRj7MUZO/results.json",
+      "sha256": "526d425b1b7c7c3c33e8530128c8a900b878908c3ea2ba72256cb9b1020d556a",
+      "bytes": 1491
+    },
+    {
+      "path": "/tmp/gp460.mRj7MUZO/whole-collection.log",
+      "sha256": "765e028960d1c1d6b65c5ccbd001fe3d34da8936e5e243e53add58f5ed4d72b0",
+      "bytes": 3407565
+    }
+  ]
+}

@@ -1,4 +1,18 @@
-# v0.459 현재 — 신규 사용자 scope11개 actual·제한 SA 권한·worker 재시작
+# v0.460 현재 — CNI launch 조건을 FIRST custody 이전에 검사
+
+[설계](runtime-launch-envelope-v0460.md)/[검증](../evidence/runtime-launch-envelope-v0460-2026-10-08.json).
+기준d7dd801/schema062·독립 신규 설치457 기준 유지·actual image/node455 유지다. 제품2파일/신규 시험1파일 변경·재배포0이다.
+기존 CNI root/capability predicate를 재사용해 writable S1 이전에 deny한다. metadata-only/readonly/Owned에는 새 launch gate 없음·기동 직전 original 재검사 유지다.
+이 검사로 allocation/fence/물리 반환/정산 권한을 만들지 않는다. 기존 Unknown·중앙 회계·native mask/child envelope 불변이다.
+신규30·관련6파일 **278 수집/실행/통과**·fail/error/skip0·local SQLite/ELF와 TEST capability/root다. 앞선 commentary 신규31은 오기이며 JUnit 신규30이 정확하다.
+전체483파일 **12,938 수집만/실행0**·installed0·Ruff/format3/mypy2 통과다. 예비240pass/2fail/34setup error·276pass·보호 파일명 오기는 final에 합산하지 않는다.
+12:27:09 UTC actual RO 두 node/boot/Ready/helper·신규 namespace/scope/Queue/API UID·Ready 일치·exec/DB/자원/host/GPU 변경0이다. API auth/native 양성 검증이 아니다.
+SQL/lock63/원본11/동결45/native62/history·459 private102+supplemental2 보존·보존35DB0이다. 새 source나 S1/키 생성0이다.
+NET_ADMIN/NET_RAW는 기존 세 capability 승인에서 추정하지 않았다. hostNetwork 없이 임시 Pod private netns·고정 egress/신규 prefix만 쓰는 추가 범위 질문은 답변 미수신·적용0이다.
+**다음 P1-O3:** 실제 사용자 current policy/허용 이미지/placement/route/group-network·Pod/member→signed first/pre-pin/native v3/독립 source를 연결한다. 완료한 설치·scope·빈 outbox/metadata bootstrap 반복 없음이다.
+추가 범위 승인 후 원래 private CNI 실제 기동/실패·재시작→GPU 원문/head-ACK/current·철회/반환·같은 LWS 비영 중앙 정산/claim·멀티노드→same P2/P3/RC·최종 전체 회귀다. 첫 배포판 미완료·완성 날짜 확정 근거 없음이다.
+
+# v0.459 이력 — 신규 사용자 scope11개 actual·제한 SA 권한·worker 재시작
 
 [설계](runtime-independent-scope-v0459.md)/[검증](../evidence/runtime-independent-scope-v0459-2026-10-08.json).
 기준 `935f19f402bb7ba765d038d2f98c879ddc59c06b`/schema062·제품454/image/node455·새 설치457 유지다. 이번 제품/시험 구현 변경0·기존 공식 CLI/owner/worker 경로의 actual 운영 수용이다.

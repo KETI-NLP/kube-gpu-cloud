@@ -51,6 +51,23 @@ CNI_CAPS = (1 << 21) | (1 << 12) | (1 << 13)
 _SETPCAP = 1 << 8  # Bootstrap bounding-set reduction only, NOT daemon authority.
 
 
+def validate_execution_envelope(profile):
+    """Read-only invoking-thread check, before FIRST writable host custody.
+
+    This is a necessary launch condition, never permission, admission or a
+    native positive. Repeat it on the original creator immediately before
+    launch; the early check must not become a cached capability grant.
+    Metadata inspection and Owned cleanup must not call this preflight.
+    """
+    check(type(profile) is str and profile in {METADATA_ONLY, ROOTFUL_CNI})
+    if profile == ROOTFUL_CNI:
+        from gpu_platform_agent.runtime_sandbox_current import capabilities
+
+        check(os.getuid() == os.getgid() == 0)
+        required = CNI_CAPS | _SETPCAP
+        check(all(value & required == required for value in capabilities()))
+
+
 # Executed in a NEW interpreter, never in the parent's post-fork Python state.
 # No preexec_fn deadlock with source/gRPC threads. These bytes are product code,
 # not an incoming argv/program. Three inherited FDs and the closed installer
@@ -188,12 +205,7 @@ class OriginalDaemonProcess:
             bounded_read("/proc/thread-self/cgroup")
             == b"0::" + self.original.cgroup.encode() + b"\n"
         )
-        if self.execution_profile == ROOTFUL_CNI:
-            from gpu_platform_agent.runtime_sandbox_current import capabilities
-
-            check(self.original.uid == self.original.gid == 0)
-            required = CNI_CAPS | _SETPCAP
-            check(all(value & required == required for value in capabilities()))
+        validate_execution_envelope(self.execution_profile)
 
     def _inputs(self):
         self._creator()

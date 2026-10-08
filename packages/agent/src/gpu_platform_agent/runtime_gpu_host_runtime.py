@@ -18,7 +18,10 @@ from gpu_platform_agent.cgroup_device_link import BpfCgroupDeviceLink
 from gpu_platform_agent.cgroup_device_link_pin import OriginalLinkPinPort
 from gpu_platform_agent.cgroup_devices import BpfDeviceKernel
 from gpu_platform_agent.runtime_creator_lease import OriginalDaemonCreator
-from gpu_platform_agent.runtime_daemon_process import OriginalDaemonProcess
+from gpu_platform_agent.runtime_daemon_process import (
+    OriginalDaemonProcess,
+    validate_execution_envelope,
+)
 from gpu_platform_agent.runtime_gpu_allocation import OriginalGPUAllocationIssuer
 from gpu_platform_agent.runtime_gpu_host_daemon import recorded, response
 from gpu_platform_agent.runtime_gpu_host_install import OriginalGPUHostInstaller
@@ -633,6 +636,11 @@ def _configured(value, *, readonly):
     )
 
     value, options = _startup_inputs(value)
+    # A predictable missing launch capability must not create an S1/header or
+    # consume FIRST custody. This is deny-only and the original process still
+    # rechecks at launch. Read-only/Owned paths need no NEW launch envelope.
+    if not readonly:
+        validate_execution_envelope(value["daemon"]["execution_profile"])
     # Bad/replaced provisioned input must not consume/create a writable S1.
     # Inspection and recorded cleanup deliberately do not require a live pin.
     if not readonly and options:

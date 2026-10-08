@@ -1,6 +1,14 @@
 # 03 — 코드·시험 수정 위치 지도
 
-## v0.455 현재 — 공식 rollout의 승인 버전·same node installer
+## v0.460 현재 — FIRST 전 동일 CNI envelope predicate
+
+[설계](../../design/runtime-launch-envelope-v0460.md)/[검증](../../evidence/runtime-launch-envelope-v0460-2026-10-08.json).
+`packages/agent/src/gpu_platform_agent/runtime_daemon_process.py`의 `validate_execution_envelope`를 원래 `_creator`와
+`runtime_gpu_host_runtime.py`의 writable `_configured`가 함께 사용한다. closed decoder 다음·pin/bootstrap/S1 이전이며 readonly/Owned에는 gate 없다.
+`tests/test_runtime_launch_envelope.py` 신규30은 capability별 deny·FIRST/retained/Unknown·경쟁/restart·원래 spawn 전 revoke를 검증한다.
+기존 central/source/native/회계·SQL/lock/schema062 변경0·actual image/node455 미재배포다. 다음 native/LWS 실제 배선은 미완료다.
+
+## v0.455 이력 — 공식 rollout의 승인 버전·same node installer
 
 [설계](../../design/runtime-current-pilot-rollout-v0455.md)/[검증](../../evidence/runtime-current-pilot-rollout-v0455-2026-10-08.json).
 [기존 rollout](../../../scripts/update_release_pilot_runtime.py)에 승인455 추가·[기존 시험](../../../tests/test_update_release_pilot_runtime.py)에10 case 추가다.

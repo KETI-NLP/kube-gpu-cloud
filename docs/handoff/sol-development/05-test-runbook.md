@@ -1,6 +1,17 @@
 # 05 — 개발·시험·빌드·증거 기록 실행 안내
 
-## v0.459 현재 — actual 공식 scope11객체·native15권한·관련65
+## v0.460 현재 — deny-only FIRST envelope·관련278/전체 수집12,938
+
+[설계](../../design/runtime-launch-envelope-v0460.md)/[검증](../../evidence/runtime-launch-envelope-v0460-2026-10-08.json).
+private `/tmp/gp460.mRj7MUZO`: `complete-related-tests.xml/log` final278/new30·전체483파일12,938은 `whole-collection.log` 수집만이다.
+관련 `test_runtime_launch_envelope`, `test_runtime_daemon_process`, `test_runtime_gpu_host_bootstrap`, `test_runtime_gpu_host_environment`, `test_runtime_gpu_host_startup`, `test_runtime_gpu_host_execution` 여섯 파일이다.
+실제 /tmp S1/SQLite·ELF/pidfd와 TEST capability/root를 구분한다. 새 PostgreSQL 필요 없음·보존35DB0·installed/whole 실행0이다.
+초기 restricted240pass/2fail/34setup error는 `related-tests.xml` 보존·pin mock 보정과 original 개발 호스트 view 재실행이다. 중간276pass는 final에 합산하지 않는다.
+actual `current-read-only.json`은 GET/self-review 신원 조회뿐이며 exec/자원/host/GPU/DB 접촉0이다. launch/NRI/GPU/정산 양성이 아니다.
+Ruff/format3·mypy2·SQL/lock63/original11/frozen45/native62/history/459 private102+supplemental2 보존을 확인한다.
+다음 current 사용자 실행 신원/정책·FIRST/native/source·추가 범위 승인 후 실제 private CNI/GPU/실패·재시작·중앙 비영 정산이다. 완료한 metadata/bootstrap/scope 반복이나 Unknown 초기화로 대체하지 않는다.
+
+## v0.459 이력 — actual 공식 scope11객체·native15권한·관련65
 
 [설계](../../design/runtime-independent-scope-v0459.md)/[검증](../../evidence/runtime-independent-scope-v0459-2026-10-08.json).
 private `/tmp/gp459.yhodGmnr`: 현재 target/node/API/DB/권한→기존 issuer/key 신원의 새1h 토큰→installed gpuctl 사용자 admin403/plan/replay/stale CAS412다.

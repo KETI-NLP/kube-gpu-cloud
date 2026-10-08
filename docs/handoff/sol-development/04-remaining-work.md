@@ -1,6 +1,20 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
-## v0.459 현재 — 새 scope 실제 수용·다음은 원래 native 실행 연결
+## v0.460 현재 — FIRST 이전 CNI envelope 거절 구현·관련278
+
+[설계](../../design/runtime-launch-envelope-v0460.md)/[검증](../../evidence/runtime-launch-envelope-v0460-2026-10-08.json).
+완료: 기존 root/capability predicate→writable S1 이전 deny·original launch 재검사 유지·readonly/Owned/Unknown 경계 시험이다.
+신규30/관련278 pass·전체12,938은 수집만·actual RO 신원 일치·image/node455 미재배포다. 실제 GPU/LWS 정산 수용은 아니다.
+
+1. **다음 P1-O3 연결:** 새 scope의 실제 허용 image/argv/current policy/placement/route/group-network·Pod/member와 signed first/pre-CID creator/pre-pin/native v3·독립 source4를 연결한다.
+   이전 source437/S1 adoption·단독 CRI routing을 LWS 실행/GPU 양성으로 표시하지 않는다. 이번460 installed bytes 검증도 필요하다.
+2. **CNI 실제 수용:** 임시 Pod private netns의 NET_ADMIN/NET_RAW 추가 범위는 질문했으나 답변 미수신·적용0이다. 기존 세 capability 승인은 재질문하지 않는다.
+   추가 범위 승인 시 current UID/boot/artifact/policy/egress를 확인하고 원래 daemon/CNI 기동·실패/재시작→actual GPU/원문/head-ACK/current·철회/부분·전체 반환을 시험한다.
+3. **P1 종료→P2/P3:** 같은 사용자 LWS 비영 기존 중앙 정산/claim·두 노드 학습/추론/진척·ETA/중지/drain→같은 설치 전체 사용자/실패·복구→backup/restore/RPO/RTO/운영/RC·최종 전체 회귀다.
+
+scope TTL12시간과 현재 권한을 재검사한다. Unknown/SQL/timeout 우회·완료한 설치/키/scope 반복·선택 기능 추가 없음이다. 첫 배포판 미완료다.
+
+## v0.459 이력 — 새 scope 실제 수용·다음은 원래 native 실행 연결
 
 [설계](../../design/runtime-independent-scope-v0459.md)/[검증](../../evidence/runtime-independent-scope-v0459-2026-10-08.json).
 완료: 공식 scope plan/CAS/apply/owner11객체·Ready3/current replay·scopeworker pause/복구·실제 native 제한SA SSR/SSAR15개다. 관련65 pass·이번 제품/시험 변경0이다.
