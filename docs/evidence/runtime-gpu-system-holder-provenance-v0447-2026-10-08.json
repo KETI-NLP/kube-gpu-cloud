@@ -1,0 +1,554 @@
+{
+  "version": "v0.447",
+  "schema": 62,
+  "baseline_commit": "78035b655151ba7fc86ef82e82fee89ca235a029",
+  "implementation_commit_unchanged": "78035b655151ba7fc86ef82e82fee89ca235a029",
+  "product_source_files_fixed": 1346,
+  "actual_pilot": {
+    "level": "actual read-only original node/helper/process/executable/cgroup/Pod/container/image/DaemonSet/systemd provenance; NOT trust or GPU-return authority",
+    "scope": {
+      "cluster_uid": "6ed4093c-ef08-4bab-947c-d60283ac91d1",
+      "namespace_uid": "1d01e9a3-f032-4b42-bdb7-26fa31961818",
+      "node_uid": "cc37d04e-4cc6-4613-b278-7b1f5ee6bea2",
+      "boot": "b75565e4-29cf-4559-a17b-90371d0f177d",
+      "helper": "nvidia-container-toolkit-daemonset-rthgb",
+      "helper_uid": "96d9acc1-4813-4108-8875-46c7c01d40a1",
+      "namespace_labels": {
+        "gpu-platform.dev/pilot": "v0201",
+        "kubernetes.io/metadata.name": "gpu-platform-pilot-system-v0201",
+        "pod-security.kubernetes.io/audit": "restricted",
+        "pod-security.kubernetes.io/audit-version": "v1.35",
+        "pod-security.kubernetes.io/enforce": "privileged",
+        "pod-security.kubernetes.io/enforce-version": "v1.35",
+        "pod-security.kubernetes.io/warn": "restricted",
+        "pod-security.kubernetes.io/warn-version": "v1.35"
+      }
+    },
+    "scope_before_after_unchanged": true,
+    "node_exec_commands": 2,
+    "cluster_Pod_DaemonSet_selected_metadata_read_only": true,
+    "holders": [
+      {
+        "pid": 7299,
+        "start_ticks": 9404,
+        "comm": "nvidia-device-p",
+        "executable": "/usr/bin/nvidia-device-plugin",
+        "executable_stat": {
+          "device": 150,
+          "inode": 1984381,
+          "owner": 0,
+          "mode": 33261,
+          "size": 20233624
+        },
+        "known_system_binary_sha256": "b70d6f4dfe7eccc5172a5706d421738e9828a80276ff4bf6a88921a2b09dec87",
+        "status": {
+          "Uid": "0\t0\t0\t0",
+          "Gid": "0\t0\t0\t0",
+          "Threads": "20",
+          "CapEff": "000001ffffffffff",
+          "NoNewPrivs": "0",
+          "Seccomp": "0"
+        },
+        "namespaces": {
+          "mnt": 4026533503,
+          "pid": 4026533504,
+          "user": 4026531837
+        },
+        "cgroups": [
+          "/kubepods.slice/kubepods-besteffort.slice/kubepods-besteffort-podf86e872d_60c4_49a6_bc64_720a4d100197.slice/cri-containerd-1592c12fd6495249e22abe480e8eba619d816ac7fb1d2e23382dfcef3829a4dd.scope"
+        ],
+        "thread_FD_reference_counts_by_device": {
+          "195:255": 20,
+          "195:0": 80,
+          "238:1": 20,
+          "238:2": 20
+        },
+        "protected_device_VMA_metadata": [],
+        "protected_device_VMA_metadata_count": 0,
+        "kernel_FD_VMA_metadata_NOT_driver_allocation_authority": true,
+        "current_executable_SHA_and_service_or_Pod_identity": {
+          "pid": 7299,
+          "start_ticks": 9404,
+          "executable": "/usr/bin/nvidia-device-plugin",
+          "executable_sha256": "b70d6f4dfe7eccc5172a5706d421738e9828a80276ff4bf6a88921a2b09dec87",
+          "cgroup": "/kubepods.slice/kubepods-besteffort.slice/kubepods-besteffort-podf86e872d_60c4_49a6_bc64_720a4d100197.slice/cri-containerd-1592c12fd6495249e22abe480e8eba619d816ac7fb1d2e23382dfcef3829a4dd.scope",
+          "owner_mode_size_checked": true
+        }
+      },
+      {
+        "pid": 7355,
+        "start_ticks": 9452,
+        "comm": "dcgm-exporter",
+        "executable": "/usr/bin/dcgm-exporter",
+        "executable_stat": {
+          "device": 1048778,
+          "inode": 1986615,
+          "owner": 0,
+          "mode": 33261,
+          "size": 76755936
+        },
+        "known_system_binary_sha256": null,
+        "status": {
+          "Uid": "0\t0\t0\t0",
+          "Gid": "0\t0\t0\t0",
+          "Threads": "30",
+          "CapEff": "000001ffffffffff",
+          "NoNewPrivs": "0",
+          "Seccomp": "0"
+        },
+        "namespaces": {
+          "mnt": 4026533507,
+          "pid": 4026533508,
+          "user": 4026531837
+        },
+        "cgroups": [
+          "/kubepods.slice/kubepods-besteffort.slice/kubepods-besteffort-pod987928c0_74ee_4d55_9893_e13b35db8115.slice/cri-containerd-d37309e0225ecff24c1f2255411504622ddae4b286796910c46d0ab1e59234cb.scope"
+        ],
+        "thread_FD_reference_counts_by_device": {
+          "195:255": 60,
+          "238:1": 30,
+          "238:2": 30,
+          "195:0": 120
+        },
+        "protected_device_VMA_metadata": [],
+        "protected_device_VMA_metadata_count": 0,
+        "kernel_FD_VMA_metadata_NOT_driver_allocation_authority": true,
+        "current_executable_SHA_and_service_or_Pod_identity": {
+          "pid": 7355,
+          "start_ticks": 9452,
+          "executable": "/usr/bin/dcgm-exporter",
+          "executable_sha256": "de53599b043d66e99af788447a88010a4ce1df337792a8f6f82de3961f9ff6ae",
+          "cgroup": "/kubepods.slice/kubepods-besteffort.slice/kubepods-besteffort-pod987928c0_74ee_4d55_9893_e13b35db8115.slice/cri-containerd-d37309e0225ecff24c1f2255411504622ddae4b286796910c46d0ab1e59234cb.scope",
+          "owner_mode_size_checked": true
+        }
+      },
+      {
+        "pid": 1366813,
+        "start_ticks": 6388881,
+        "comm": "nvidia-persiste",
+        "executable": "/usr/bin/nvidia-persistenced",
+        "executable_stat": {
+          "device": 64512,
+          "inode": 2528848,
+          "owner": 0,
+          "mode": 33261,
+          "size": 51440
+        },
+        "known_system_binary_sha256": "98323cc4babdf643bfa96dae284ff65381d1aadfa79e49e18df3d641bb3fe9e6",
+        "status": {
+          "Uid": "110\t110\t110\t110",
+          "Gid": "110\t110\t110\t110",
+          "Threads": "1",
+          "CapEff": "0000000000000000",
+          "NoNewPrivs": "0",
+          "Seccomp": "0"
+        },
+        "namespaces": {
+          "mnt": 4026531841,
+          "pid": 4026531836,
+          "user": 4026531837
+        },
+        "cgroups": [
+          "/system.slice/nvidia-persistenced.service"
+        ],
+        "thread_FD_reference_counts_by_device": {
+          "195:255": 1,
+          "195:0": 4,
+          "195:254": 1
+        },
+        "protected_device_VMA_metadata": [],
+        "protected_device_VMA_metadata_count": 0,
+        "kernel_FD_VMA_metadata_NOT_driver_allocation_authority": true,
+        "current_executable_SHA_and_service_or_Pod_identity": {
+          "pid": 1366813,
+          "start_ticks": 6388881,
+          "executable": "/usr/bin/nvidia-persistenced",
+          "executable_sha256": "98323cc4babdf643bfa96dae284ff65381d1aadfa79e49e18df3d641bb3fe9e6",
+          "cgroup": "/system.slice/nvidia-persistenced.service",
+          "owner_mode_size_checked": true
+        }
+      }
+    ],
+    "current_Pod_container_image_DaemonSet_UID_links": [
+      {
+        "holder_pid": 7299,
+        "pod_uid": "f86e872d-60c4-49a6-bc64-720a4d100197",
+        "namespace": "gpu-operator",
+        "pod_name": "nvidia-device-plugin-daemonset-74rxm",
+        "node": "workstation1",
+        "original_DaemonSet": {
+          "apiVersion": "apps/v1",
+          "blockOwnerDeletion": true,
+          "controller": true,
+          "kind": "DaemonSet",
+          "name": "nvidia-device-plugin-daemonset",
+          "uid": "3fe1783d-db95-4413-8a86-8160d7d14b73"
+        },
+        "container": {
+          "name": "nvidia-device-plugin",
+          "image": "nvcr.io/nvidia/k8s-device-plugin:v0.19.2",
+          "image_id": "nvcr.io/nvidia/k8s-device-plugin@sha256:32e1bdf5b45f6ccf7389d9e3ff98f569fa7063c562f5376f478bd4b1fe1a4aa6",
+          "container_id": "containerd://1592c12fd6495249e22abe480e8eba619d816ac7fb1d2e23382dfcef3829a4dd",
+          "ready": "true",
+          "restart_count": "1"
+        },
+        "current_kernel_cgroup_container_and_Pod_UID_linked": true,
+        "trust_or_cgroup_whitelist_installed": false
+      },
+      {
+        "holder_pid": 7355,
+        "pod_uid": "987928c0-74ee-4d55-9893-e13b35db8115",
+        "namespace": "gpu-operator",
+        "pod_name": "nvidia-dcgm-exporter-mdnwt",
+        "node": "workstation1",
+        "original_DaemonSet": {
+          "apiVersion": "apps/v1",
+          "blockOwnerDeletion": true,
+          "controller": true,
+          "kind": "DaemonSet",
+          "name": "nvidia-dcgm-exporter",
+          "uid": "f69bb329-d235-45a4-9c24-5e5d31ea1a4c"
+        },
+        "container": {
+          "name": "nvidia-dcgm-exporter",
+          "image": "nvcr.io/nvidia/k8s/dcgm-exporter:4.5.3-4.8.2-distroless",
+          "image_id": "nvcr.io/nvidia/k8s/dcgm-exporter@sha256:60d3b00ac80b4ae77f94dae2f943685605585ad9e92fdccda3154d009ae317cc",
+          "container_id": "containerd://d37309e0225ecff24c1f2255411504622ddae4b286796910c46d0ab1e59234cb",
+          "ready": "true",
+          "restart_count": "1"
+        },
+        "current_kernel_cgroup_container_and_Pod_UID_linked": true,
+        "trust_or_cgroup_whitelist_installed": false
+      }
+    ],
+    "current_systemd_service": {
+      "Type": "forking",
+      "Restart": "no",
+      "MainPID": "1366813",
+      "ControlGroup": "/system.slice/nvidia-persistenced.service",
+      "User": "",
+      "Group": "",
+      "Id": "nvidia-persistenced.service",
+      "ActiveState": "active",
+      "SubState": "running",
+      "FragmentPath": "/usr/lib/systemd/system/nvidia-persistenced.service",
+      "UnitFileState": "enabled",
+      "InvocationID": "5701677c1aa347acb4c8e182b394ef52",
+      "fragment_stat": {
+        "device": 64512,
+        "inode": 2528849,
+        "owner": 0,
+        "mode": 33188
+      }
+    },
+    "tasks_examined": 2306,
+    "FDs_stat_examined": 50085,
+    "thread_FD_references_by_device": {
+      "195:255": 81,
+      "195:0": 204,
+      "238:1": 50,
+      "238:2": 50,
+      "195:254": 1
+    },
+    "thread_FD_references_total": 386,
+    "actual_holder_process_rows": 3,
+    "thread_shared_table_duplicates_NOT_unique_FDs_or_jobs": true,
+    "observation_races": 1,
+    "unreadable_by_error": {},
+    "protected_device_VMA_metadata_rows": 0,
+    "zero_VMA_metadata_NOT_driver_or_physical_return_proof": true,
+    "driver_contexts_enumerated": false,
+    "known_system_path_executable_hash_NOT_implicit_root_trust": true,
+    "all_three_executable_hashes_rechecked": true,
+    "Secret_DB_contacts": 0,
+    "host_resource_credential_policy_mutations": 0,
+    "Unknown_Credit_quota_slot_mutations": 0,
+    "actual_rollout": false,
+    "automatic_monitor_trust_or_PID_whitelist": false,
+    "foreign_workload_or_infrastructure_service_stop": false
+  },
+  "analysis": {
+    "current_nodes_and_exec_permissions_valid": true,
+    "not_386_user_jobs": true,
+    "current_global_all_protected_FDs_zero_gate_incompatible_with_observed_system_services": true,
+    "existing_root_major_gate_also_affects_infrastructure_future_opens": true,
+    "positive_current_ID_is_NOT_future_lifetime_or_driver_context_provenance": true,
+    "needs_explicit_trusted_system_service_participation_and_lifetime_contract": true,
+    "root_member_policy_NOT_relaxed": true,
+    "physical_producer_and_current_central_UoW_still_required": true
+  },
+  "retained_v0446_tests": {
+    "source": {
+      "mode": "source",
+      "collected": 1000,
+      "executed": 1000,
+      "passed": 1000,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "wall_seconds": 551.2084113359451,
+      "all_original_Popen_terminal": true,
+      "source_fixed_before_after": true,
+      "success": true,
+      "actual_pilot_or_RC_acceptance": false,
+      "TEST_third_party_dependency_site_bridge": false
+    },
+    "fresh_offline_prefix": {
+      "mode": "installed",
+      "collected": 1000,
+      "executed": 1000,
+      "passed": 1000,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "wall_seconds": 516.3776440657675,
+      "all_original_Popen_terminal": true,
+      "source_fixed_before_after": true,
+      "success": true,
+      "actual_pilot_or_RC_acceptance": false,
+      "TEST_third_party_dependency_site_bridge": true
+    },
+    "case_comparison": {
+      "raw_identical": 997,
+      "normalized_identical": 1000,
+      "only_legacy_import_time_UUID_parameters_normalized": 3,
+      "source_only": [
+        [
+          "tests.test_runtime_allocation_head",
+          "test_central_session_identity_gap_conflict_rotation_and_flags_rejected[epoch-254fe153-bd0f-439f-a807-89a1d232279a]"
+        ],
+        [
+          "tests.test_runtime_allocation_head",
+          "test_central_session_identity_gap_conflict_rotation_and_flags_rejected[session_id-579d8b8c-8aed-420f-8e39-06298e2e0ec9]"
+        ],
+        [
+          "tests.test_runtime_allocation_head",
+          "test_central_session_identity_gap_conflict_rotation_and_flags_rejected[source_id-e7b52a40-ee6f-4326-8bf1-0c8f7accf978]"
+        ]
+      ],
+      "prefix_only": [
+        [
+          "tests.test_runtime_allocation_head",
+          "test_central_session_identity_gap_conflict_rotation_and_flags_rejected[epoch-40b92f28-4bee-4b5f-ae0c-33dda2369133]"
+        ],
+        [
+          "tests.test_runtime_allocation_head",
+          "test_central_session_identity_gap_conflict_rotation_and_flags_rejected[session_id-8b2352e1-7529-4fea-bcd5-57f4fe7308ee]"
+        ],
+        [
+          "tests.test_runtime_allocation_head",
+          "test_central_session_identity_gap_conflict_rotation_and_flags_rejected[source_id-f49fccd1-96da-4fc3-ba82-d68bc7b8826a]"
+        ]
+      ],
+      "raw_originals_preserved": true
+    },
+    "files": 23,
+    "new_cases": 36,
+    "source_files_fixed": 1346,
+    "product_modules_from_fresh_prefix": 385,
+    "real_local_signed_SQLite_outbox_threads_fork_mTLS": true,
+    "real_existing_API_receipt_and_source_revocation": true,
+    "central_usage_ledger_unchanged_by_release_fact": true,
+    "TEST_original_GPU_root_PID1_manager_kernel_BPF_installation": true,
+    "fresh_tmp_PostgreSQL": true,
+    "actual_GPU_authority_or_physical_return_accepted": false
+  },
+  "retained_v0446_static": {
+    "ruff_passed": true,
+    "format_files": 1182,
+    "mypy_source_files": 574
+  },
+  "retained_v0446_whole_collection_only": {
+    "test_files": 472,
+    "collected": 12462,
+    "executed": 0,
+    "passed": 0,
+    "collection_only": true
+  },
+  "new_source_or_prefix_related_tests_executed": 0,
+  "whole_suite_tests_executed_this_increment": 0,
+  "product_source_unchanged_hashes_verified": true,
+  "preserved": {
+    "SQL_and_lock_preserved": 63,
+    "baseline_SQL": 53,
+    "original_documents": 11,
+    "frozen_files": 45,
+    "native_source_preserved": 62,
+    "historical_raw_preserved": true,
+    "prior_v0446_private_references_verified": 83,
+    "retained35DB_contact": 0,
+    "cluster_or_host_mutations": 0
+  },
+  "acceptance_limits": {
+    "first_release_complete": false,
+    "actual_original_allocation_fence_deadline_or_physical_return_accepted": false,
+    "actual_user_LWS_nonzero_settlement_multinode": false,
+    "official_P2_P3_RC_final_whole_regression": false,
+    "monitor_or_PID_whitelist_authorized_by_identity_only": false,
+    "Unknown_forced_release": false,
+    "new_tenant_project_bypass": false
+  },
+  "next_ticket": "P1-O3 required GPU infrastructure compatibility: explicit original system-service participation/current authority/lifetime/restart-revocation-failure tests, exact root/member kernel boundary and real driver all-context/VMA/partial-return producer; trusted official installation/current central eligibility -> same actual LWS/GPU/full return/nonzero settlement/multinode -> same P2/P3/RC/final whole regression; do not repeat completed readonly holder classification or local deadline/fence/raw recovery",
+  "official_reference_links": [
+    "https://docs.nvidia.com/deploy/driver-persistence/persistence-daemon.html",
+    "https://github.com/NVIDIA/k8s-device-plugin",
+    "https://github.com/NVIDIA/dcgm-exporter"
+  ],
+  "private_references": [
+    {
+      "path": "/tmp/gp266.tvye9S/preflight.py",
+      "sha256": "41e783477286f622ea2a312abf3878562b27a0431316f45e3d042054987732e9",
+      "bytes": 6517
+    },
+    {
+      "path": "/tmp/gp430.iOJWu92I/pilot.py",
+      "sha256": "e0950536eeffad79f534e05f68d920908e2022e58f971cfe13148e9e585e9c32",
+      "bytes": 15312
+    },
+    {
+      "path": "/tmp/gp436.hyvk5FA8/capsule.json",
+      "sha256": "c9e22f5fe4da90c40094abc1ea34445fda9c276536700abde00ea391352faa8f",
+      "bytes": 1053
+    },
+    {
+      "path": "/tmp/gp437.UlbcoPwR/pilot.py",
+      "sha256": "db3686cd602d1a855e4d0bf13370e047d9c11daaf86dead1469a836e4f5eef19",
+      "bytes": 15202
+    },
+    {
+      "path": "/tmp/gp446.NDph3WhJ/postcommit-audit.json",
+      "sha256": "24ee6c8874c0099cf7b57e44ff5c1fbb59db14bd40752a1255e181409e9ac60c",
+      "bytes": 568
+    },
+    {
+      "path": "/tmp/gp446.NDph3WhJ/source-manifest.json",
+      "sha256": "3df5d1e47658ce724974b75393b2f049788d25626179d35cbf97e9e8761dc15c",
+      "bytes": 166986
+    },
+    {
+      "path": "/tmp/gp447.ge6kh0P6/actual-provenance.json",
+      "sha256": "64003c448c6156d11a37e0397d4d0867033ac2f90eea1fa509a4afaf4c87a76d",
+      "bytes": 54821
+    },
+    {
+      "path": "/tmp/gp447.ge6kh0P6/actual-service-identity.json",
+      "sha256": "a3d0e3a0a82fc432277bfa3e04c43e5e6c8ffbdab4b67bc131d12686f38c7f4d",
+      "bytes": 6182
+    },
+    {
+      "path": "/tmp/gp447.ge6kh0P6/audit.py",
+      "sha256": "a99b81cb14ace6cf12d20c9a94c2ebb19d23d7d0ab5cc1b1a8d5987d7f5e059a",
+      "bytes": 5335
+    },
+    {
+      "path": "/tmp/gp447.ge6kh0P6/protect.py",
+      "sha256": "4f60f6024b26b8ade7967d5a62f75d1a3bda182d7348cae2fd1e3bf7dac32f45",
+      "bytes": 2408
+    },
+    {
+      "path": "/tmp/gp447.ge6kh0P6/protection.json",
+      "sha256": "0619da1d36449e331d4dbd02f124036ce8a75333affdf25e29c4bde1c25ee199",
+      "bytes": 288
+    },
+    {
+      "path": "/tmp/gp447.ge6kh0P6/provenance.py",
+      "sha256": "eae1f3d4f769d524c4b29df36f8626326821cee82bdd50d5667b2c217568dc2c",
+      "bytes": 7598
+    },
+    {
+      "path": "/tmp/gp447.ge6kh0P6/publish.py",
+      "sha256": "41969e5d4f2cfa2dd34ec6e3ea784f48e34672ed766ef2343f9169e3af60d47d",
+      "bytes": 6450
+    },
+    {
+      "path": "/tmp/gp447.ge6kh0P6/service_identity.py",
+      "sha256": "bc0fbef0a459207018229fe78b759f98174a050d8951aead1adbf3a23e262bdb",
+      "bytes": 6254
+    },
+    {
+      "path": "/tmp/gp447.ge6kh0P6/v447-DS-7299-terminal.json",
+      "sha256": "5206a1616685b1d91e86f58da9d596749ecdad9917b093464c7729acb0c2f76b",
+      "bytes": 195
+    },
+    {
+      "path": "/tmp/gp447.ge6kh0P6/v447-DS-7299.log",
+      "sha256": "15e27aa1baab4c660ef2ee791e07a0d90b35cf216e2dd5277bcc2abd5a8bab77",
+      "bytes": 36
+    },
+    {
+      "path": "/tmp/gp447.ge6kh0P6/v447-DS-7355-terminal.json",
+      "sha256": "70a525626c87c5a6d899db7927cbdf1b996ef236d21ca2bd60862ee2c02c97bd",
+      "bytes": 195
+    },
+    {
+      "path": "/tmp/gp447.ge6kh0P6/v447-DS-7355.log",
+      "sha256": "6846a2cd35de061c8c439d7bd316adef7a47fa21fea070c3fea24371dae71323",
+      "bytes": 36
+    },
+    {
+      "path": "/tmp/gp447.ge6kh0P6/v447-holder-provenance-terminal.json",
+      "sha256": "35b09159f068b2bc52da982f41ac99b1c3468e7c658a72d029e164fa9a11a677",
+      "bytes": 195
+    },
+    {
+      "path": "/tmp/gp447.ge6kh0P6/v447-holder-provenance.log",
+      "sha256": "0b350b9e83e57bdc6903441f99a3a44e396ad3229cdbf78edb0d8cb342abcc2e",
+      "bytes": 23157
+    },
+    {
+      "path": "/tmp/gp447.ge6kh0P6/v447-pod-7299-terminal.json",
+      "sha256": "fc75c2d1bc02338a7c3a15bf34b372a0212add651e299aedd2fa51eae1c4cb9b",
+      "bytes": 195
+    },
+    {
+      "path": "/tmp/gp447.ge6kh0P6/v447-pod-7299.log",
+      "sha256": "35bd63ddbee75925ba901879e0067a0f10d1c85163d7fd373c542b1c1bd3b56e",
+      "bytes": 477
+    },
+    {
+      "path": "/tmp/gp447.ge6kh0P6/v447-pod-7355-terminal.json",
+      "sha256": "609c38f86b133ed2347b613fd9f1ecb81e24676702cd22b26424463a862d1f33",
+      "bytes": 195
+    },
+    {
+      "path": "/tmp/gp447.ge6kh0P6/v447-pod-7355.log",
+      "sha256": "d368d9b8983d82b3762ef3e0af7ff7d1f0ac7fb43c0162e0e536ce78f9eaf400",
+      "bytes": 482
+    },
+    {
+      "path": "/tmp/gp447.ge6kh0P6/v447-pod-metadata-terminal.json",
+      "sha256": "a1be236d94ed1386f6a9e1e122771ea9975fef5ead081f08b812b03a70c67e6e",
+      "bytes": 195
+    },
+    {
+      "path": "/tmp/gp447.ge6kh0P6/v447-pod-metadata.log",
+      "sha256": "c9bfb4bbd620acb88587cfa20d71ec19b5731c2bc632d77b23dc2447f3c63ac6",
+      "bytes": 13133
+    },
+    {
+      "path": "/tmp/gp447.ge6kh0P6/v447-service-identity-terminal.json",
+      "sha256": "047f449b3e7f1ccff8f7c92418f04649ee4e8f9a2b16521b3cdb51d1a351c590",
+      "bytes": 195
+    },
+    {
+      "path": "/tmp/gp447.ge6kh0P6/v447-service-identity.log",
+      "sha256": "75d859492c0395d7bef5e8e9bcc724c790b009424a4d5cd67fa84beb7c062a4e",
+      "bytes": 1734
+    },
+    {
+      "path": "/tmp/gpu-platform-v0241.208z9K/target.json",
+      "sha256": "5d9165a6570298d2ed8fb32c70bb1ee2a99f50761158ed35e8807dd9a7507561",
+      "bytes": 664
+    }
+  ],
+  "documentation_validation": {
+    "path": "/tmp/gp447.ge6kh0P6/documentation-validation.json",
+    "sha256": "13f3836ef6d55dc4cff52297657b71980616a4a093b801e13b518df2e93c0040",
+    "bytes": 1740
+  },
+  "documentation_audit_script": {
+    "path": "/tmp/gp447.ge6kh0P6/audit.py",
+    "sha256": "a99b81cb14ace6cf12d20c9a94c2ebb19d23d7d0ab5cc1b1a8d5987d7f5e059a",
+    "bytes": 5335
+  }
+}

@@ -1,6 +1,28 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
-## v0.446 현재 — original live launch-fence 사실·actual 읽기 전용 출처 점검
+## v0.447 현재 — actual GPU 인프라 FD 출처·필수 호환성 보정
+
+[설계](runtime-gpu-system-holder-provenance-v0447.md)/[검증](../evidence/runtime-gpu-system-holder-provenance-v0447-2026-10-08.json).
+기준/제품 소스 `78035b655151ba7fc86ef82e82fee89ca235a029`/개발447/schema062·actual 제품435/node436은 보존 이력이다.
+446 구현 뒤 같은 승인된 기존 workstation1/helper/RO host와 Kubernetes 선택 메타데이터를 읽었다. 신규 node exec2·서비스/정책/DB 변경0이다.
+보호 FD 보유자3: NVIDIA device plugin·DCGM exporter·host `nvidia-persistenced`다. executable SHA/원래 start ticks/cgroup을 재대조했다.
+앞2개는 current Pod UID→container ID/image digest→original DaemonSet UID, 뒤1개는 systemd MainPID/InvocationID/cgroup/active와 연결됐다.
+task2,306·FD stat50,085·thread FD 참조386·race1·unreadable0이다. shared FD 중복이며 unique FD/GPU 작업386개가 아니다.
+선별 NVIDIA VMA metadata0도 driver context/allocation/물리 반환 증명은 아니다. args/environ/FD 내용/Secret/DB는 열지 않았다.
+현재 권한/노드 문제가 아니라 **정상 GPU 인프라와 전역 protected FD=0/root deny 계약의 호환성**을 실제로 식별했다.
+현재 신원은 미래 trust/lifetime 권위가 아니다. PID/root/name whitelist·서비스 정지·root/member policy 완화·Unknown 변경은 하지 않았다.
+필수 다음 P1-O3는 exact original 인프라 참여/현재 권한/lifetime·재시작/철회 실패 계약의 구현·시험, driver 모든 context/VMA·부분 반환 생산자다.
+완료한 FD 출처 점검·deadline/fence 로컬 생산자·committed raw 복구를 반복하지 않는다. 공식 설치/중앙 적격→actual same LWS/GPU/전체 반환/비영 정산·멀티노드→P2/P3/RC다.
+제품1,346 source hash 불변·447 신규 관련/전체 시험 실행0이다. 직전446 source/새 prefix 각각1,000 통과·전체12,462 수집만은 보존한 이전 시험이다.
+447은 actual 증거/문서 증분이며 문서·OpenAPI·링크·원문 hash·비밀 미노출을 검증한다. SQL/lock63·원본11/동결45/native62/history·v446 private83 유지다.
+host/resource/credential/권한/Unknown/Credit/quota/slot 변경·DB 접속/보존35DB 접촉·actual 배포/authority/물리 반환/정산 수용0·첫 배포판 미완료다.
+동일 승인 범위 재질문/NET 확대·임의 whitelist/foreign kill·SQL/timeout·새 tenant/project 우회 없이 기존 중앙 회계/CAS/멱등/불변 이력/원자 감사 유지다.
+
+수정 대상은 필수 실제 호환성을 막는 전역 FD=0 gate다. 정상 시스템 client와 사용자 allocation 반환을 구분해야 한다.
+current provenance 확인을 automatic trust로 바꾸지 않는다. 명시 TCB 참여·원래 cgroup/pidfd·Pod/service 수명/권한 철회와 새 driver 사실을 함께 검증한다.
+기존 root/member kernel 조건과 중앙 회계를 동시에 수정·시험해야 하며, collector에서 PID/name만 skip하거나 무조건 정상 반환으로 처리하지 않는다.
+
+## v0.446 이력 — original live launch-fence 사실·actual 읽기 전용 출처 점검
 
 [설계](runtime-gpu-fence-fact-v0446.md)/[검증](../evidence/runtime-gpu-fence-fact-v0446-2026-10-08.json).
 기준 `eacbd75a436ca857852d91154a57d208b08c2429`/개발446/schema062·actual 제품435/node436은 보존 이력이다.
