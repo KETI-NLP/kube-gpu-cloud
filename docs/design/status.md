@@ -1,4 +1,26 @@
-# v0.440 현재 — 원래 allocation의 현재 관측·CPU Unknown 이력 분리
+# v0.441 현재 — bounded LWS 컴파일·중앙 정산의 자원 계약 통일
+
+[설계](bounded-serving-metering-v0441.md)/[검증](../evidence/bounded-serving-metering-v0441-2026-10-08.json).
+기준 `c44967c6ca4abd053d29321e621960b2f13e9c80`/개발441·actual 제품435/AMD capsule436/schema062.
+현재 정상 bounded CPU/GPU manifest도 중앙 resources 검사에서409가 되는 결함을 원래 코드2실패로 재현했다.
+순수 canonical Pod quantities를 compiler와 중앙이 공유하며 pinned ephemeral/NVIDIA0 및 두 rank requests/limits 전체 정확 비교를 유지한다.
+기존 immutable plan/validated binding·aggregate budget/strict bounds·GPU/CPU/memory usage/release·원장/Credit/CAS/원자 감사 그대로다.
+신규71: 정상2·수량불일치40·binding/plan/sidecar/init13·새 /tmp PG 중앙 비영 정산/경쟁/재시작/감사 rollback/Unknown16이다.
+고정1,330·관련13파일 source/새 offline prefix 각각 **427 수집/실행/통과**·raw ID427 동일다.
+원래4 Popen씩 terminal·446.186/448.320초·fail/error/skip0·Ruff/format1,166/mypy565다.
+전체465파일 **12,207은 수집만**·전체 회귀 실행0이다. TEST Kubernetes/독립 서명 fixture는 actual GPU/반환 권위가 아니다.
+예비55통과/fixture import 오류16·후속69통과/존재하지 않는 시험 column 기대2는 시험을 교정하고 최종 수에 합산하지 않는다.
+actual 현재 Kubernetes GET/LIST와 원래 v243 private6의 UID/hash·positions3..36/34 event만 대조했다.
+graph13/health13·동일 Pod Pending·node/container 신원 없음이다. unissued 취소와 batch-only recovery는 원래 CreateDone LWS Unknown에 부적격이다.
+apiserver workstation2의 Pod args audit flag 없음은 과거 audit 부재 증명이 아니다. 이 노드의 host/config/audit 접근은 수행하지 않았다.
+actual host/resource/source/키/rollout·DB 접속/write/migrate·Unknown/Credit/quota/slot 변경·보존35DB 접촉0이다.
+SQL/lock63·원본11/동결45/native62/history·v440 private86/원래 v243 자료6 보존이다.441을 실제 제품/node에 배포하지 않았다.
+다음 **P1-O3 original GPU allocation Close·독립 release fact producer**와 실제 기존 중앙 적격 수용이다.
+수용 전 최신 묶음을 기존 공유 release/CAS/공식 설치로 배포해 same 사용자 LWS/GPU/전체 반환/비영 정산·멀티노드
+→same P2/P3/RC·최종 전체 회귀를 수행한다. 과거 CPU Unknown 조사와 새 GPU 사실을 분리한다.
+첫 배포판 미완료·모든 과거 Unknown 강제 해제/SQL·timeout·새 tenant/project 우회·NET 권한 확대 없음·동일 host 승인 재질문 없음이다.
+
+# v0.440 이력 — 원래 allocation의 현재 관측·CPU Unknown 이력 분리
 
 [설계](runtime-gpu-allocation-observe-v0440.md)/[검증](../evidence/runtime-gpu-allocation-observe-v0440-2026-10-08.json).
 기준 `97e3f11612d6320246001afa7ce07eafa0d0f039`/개발440·actual 제품435/AMD capsule436/schema062.

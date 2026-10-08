@@ -1,6 +1,23 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
-## v0.440 우선 진행
+## v0.441 우선 진행
+
+[설계](../../design/bounded-serving-metering-v0441.md)/[검증](../../evidence/bounded-serving-metering-v0441-2026-10-08.json).
+현재 bounded compiler/중앙 metering의 자원 불일치를 재현·수정했다. 신규71 source/새 offline prefix 통과·관련 최종 원문은 검증이다.
+전체12,207 수집만·441 실제 배포/권위/정산 수용0이다. 완료한 namespace 자원 계약 제안이나 이번 중앙 보정을 반복하지 않는다.
+
+1. **P1-O3 original allocation Close/독립 release producer:** 원래 live custody·실제 grant의 종료 fact와 각 독립 launch-fence/deadline/physical-release 사실을 연결한다.
+   device deny/Pod 종료/404/metadata/ACK는 Close/반환이 아니다. 응답 유실·재시작·current 권한/ownership·부분 반환 실패와 기존 중앙 심사를 시험한다.
+2. **same 실제 사용자 수용:** 필요한 최신 제품/node 묶음을 기존 공유 release/CAS/공식 설치로 배포하고 current UID/권한/영향을 확인한다.
+   적격 same 사용자 LWS/GPU·전체 allocation 반환·기존 중앙 비영 정산·멀티노드·진척/ETA·중지/drain을 실제로 수용한다.
+3. **same P2→P3:** offline 분리 DB/migrate→owner bootstrap→check·실제 API/CLI/worker 사용자 여정→배포/복구/RPO/RTO/RC·최종 전체 회귀다.
+
+원래 CPU Unknown의 보존6자료/34events는 node/container 신원이 없다. unissued/batch-only 복구에 부적격이다.
+현재 apiserver args audit flag 없음은 과거 audit 부재 증명이 아니다. 원래 증거 조사는 별도이며 새 GPU 사실로 소급 수리하지 않는다.
+모든 과거 Unknown 강제 해제를 종료 조건으로 삼지 않는다. Unknown/Credit/slot·SQL/timeout·새 tenant 우회 없음이다.
+같은 승인 host 조합은 재질문하지 않는다. NET_ADMIN/NET_RAW 확대·선택 기능 추가 없이 첫 배포판 종료 조건을 따른다.
+
+## v0.440 이력
 
 [설계](../../design/runtime-gpu-allocation-observe-v0440.md)/[검증](../../evidence/runtime-gpu-allocation-observe-v0440-2026-10-08.json).
 원래 GPU issuer의 live continuation·같은 mTLS/journal/outbox/head/ACK 연결과 관련 시험을 완료했다.

@@ -5,6 +5,7 @@ import hashlib
 from gpu_platform_contracts.planning import DraftError, canonical
 from gpu_platform_contracts.serving_command import watchdog_argv
 from gpu_platform_contracts.serving_gateway import TLS_ROOT, serving_gateway_binding
+from gpu_platform_contracts.serving_resources import pod_quantities
 from gpu_platform_contracts.user_serving import UserServingDraft, serving_plan
 from gpu_platform_contracts.workload_bindings import SecretBinding, StorageBinding, WorkloadBinding
 from gpu_platform_contracts.workloads import PolicySnapshot
@@ -26,23 +27,12 @@ def literal(value):
 
 
 def pod_resources(spec, binding):
-    resources = {
-        "cpu": f"{spec.resources.cpu_millicores_per_node}m",
-        "memory": str(spec.resources.memory_bytes_per_node),
-    }
-    if binding.gpu_resource:
-        resources[binding.gpu_resource] = str(spec.resources.gpu_per_node)
-    budget = binding.scope_resource_budget
-    if budget is not None:
-        resources["ephemeral-storage"] = str(budget.pod_defaults.ephemeral_storage_bytes)
-        resources["nvidia.com/gpu"] = str(spec.resources.gpu_per_node)
-        require(
-            2 * spec.resources.cpu_millicores_per_node <= budget.resources.cpu_millicores
-            and 2 * spec.resources.memory_bytes_per_node <= budget.resources.memory_bytes
-            and 2 * spec.resources.gpu_per_node <= budget.resources.gpu,
-            "ServingScopeResourceBudgetExceeded",
-        )
-    return resources
+    return pod_quantities(
+        binding,
+        cpu=spec.resources.cpu_millicores_per_node,
+        memory=spec.resources.memory_bytes_per_node,
+        gpu=spec.resources.gpu_per_node,
+    )
 
 
 def compile_user_group(group, draft, policy, runtime, *, now, gateway=None):

@@ -1,6 +1,21 @@
 # 06 — 환경·보존·실제 시험·장애 복구 인계
 
-## v0.440 현재 — original 관측 재개·CPU Unknown의 복구 경계
+## v0.441 현재 — 정산 자원 계약 보정과 원래 Unknown 경계
+
+[설계](../../design/bounded-serving-metering-v0441.md)/[검증](../../evidence/bounded-serving-metering-v0441-2026-10-08.json).
+개발441/schema062와 actual 제품435/AMD capsule436를 구분한다. 실제441 rollout/source/host/resource 변경0이다.
+같은 cluster/두 node UID·boot/Ready/helper/권한을 대조한 뒤 API GET/LIST와 원래 v243 보존6파일만 읽었다.
+원래34events·Pending Pod1·node/container binding 없음은 never-executed/반환 증명이 아니다.
+CreateDone LWS Unknown은 unissued 취소나 batch-only 일반 recovery로 해제하지 않는다. SQL/timeout/새 tenant 우회 없음이다.
+apiserver는 workstation2다. Pod metadata args audit flag 없음만 확인했고 이 노드 host/config/audit에는 접근하지 않았다.
+과거 audit/외부 로그 부재를 확정하지 않는다. node 분류 보정은 host exec target 확대가 아니다.
+actual DB 접속/write/migrate·Unknown/Credit/quota/slot 변경·보존35DB 접촉0이다. 로컬 DB 시험은 새 /tmp fixture만 사용한다.
+bounded 중앙 보정은 기존 immutable plan/3 meter/원장/Credit/원자 감사 그대로이며 CPU/GPU0의 무상/자동 반환을 만들지 않는다.
+승인 hostPID/Unconfined/SYS_CHROOT·SYS_PTRACE·SYS_ADMIN/RO root/RW exact parent는 같은 격리 pilot에서 재질문하지 않는다.
+NET_ADMIN/NET_RAW 확대나 privileged helper 우회는 없다. 실제 수용 전 최신 묶음을 기존 공유 release/CAS/공식 설치로 배포한다.
+다음 original GPU Close·독립 release producer→현재 중앙 적격/same LWS/GPU/전체 반환/정산·멀티노드→same P2/P3/RC다.
+
+## v0.440 이력 — original 관측 재개·CPU Unknown의 복구 경계
 
 [설계](../../design/runtime-gpu-allocation-observe-v0440.md)/[검증](../../evidence/runtime-gpu-allocation-observe-v0440-2026-10-08.json).
 개발440과 actual 제품435/schema062·AMD capsule436를 구분한다. actual440 rollout/새 source/키/host/resource mutation0이다.

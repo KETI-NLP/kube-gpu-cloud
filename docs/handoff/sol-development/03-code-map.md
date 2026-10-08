@@ -1,6 +1,16 @@
 # 03 — 코드·시험 수정 위치 지도
 
-## v0.440 현재 — original allocation issuer의 연속 관측
+## v0.441 현재 — canonical bounded Pod 수량과 중앙 metering
+
+[설계](../../design/bounded-serving-metering-v0441.md)/[검증](../../evidence/bounded-serving-metering-v0441-2026-10-08.json).
+`contracts.serving_resources.pod_quantities`: strict plan 수량/validated binding·기존 aggregate budget·ephemeral/NVIDIA0다.
+`adapters.user_lws.pod_resources`/`domain.serving_metering.resources`: 같은 pure helper·두 rank requests/limits 정확 비교·malformed binding409다.
+`test_bounded_serving_metering`71: pure 수량/구조55·prepare 이전 bounded fixture/새 /tmp PG 중앙 회계16이다.
+기존 사용/반환/원장/Credit/현재 auth·CAS·원자 감사는 재사용한다. API/schema/native/uv.lock 변경0이다.
+신규71 source/새 offline prefix 통과·관련 최종 원문은 검증·전체12,207 수집만·actual 제품435/node436 유지다.
+다음 original GPU Close·독립 release producer→same 중앙 적격/실제 LWS/GPU/정산·멀티노드→P1/P2/P3다.
+
+## v0.440 이력 — original allocation issuer의 연속 관측
 
 [설계](../../design/runtime-gpu-allocation-observe-v0440.md)/[검증](../../evidence/runtime-gpu-allocation-observe-v0440-2026-10-08.json).
 `runtime_gpu_allocation.OriginalGPUAllocationIssuer.observe`: 같은 creator→journal/current·원래 Open 그대로·fresh observed_at/연속 hash다.

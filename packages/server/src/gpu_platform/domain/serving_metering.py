@@ -4,6 +4,8 @@ import re
 from datetime import datetime, timedelta
 from uuid import UUID
 
+from gpu_platform_contracts.serving_resources import pod_quantities
+from gpu_platform_contracts.workload_bindings import WorkloadBinding
 from gpu_platform_evidence import canonical, digest
 
 from gpu_platform.domain.models import AllocationEvidence, Problem
@@ -83,11 +85,8 @@ def resources(group, deployment):
     if deployment["profile"] == "user-lws-v1":
         # This is our canonical compiler output, not arbitrary Kubernetes quantities.
         try:
-            gpu_resource = group["binding"]["user_runtime"]["gpu_resource"]
-            require(bool(gpu_resource) == bool(expected["gpu"]), "ServingResourcePlanMismatch")
-            quantities = {"cpu": f"{expected['cpu']}m", "memory": str(expected["memory"])}
-            if gpu_resource:
-                quantities[gpu_resource] = str(expected["gpu"])
+            binding = WorkloadBinding.model_validate(group["binding"]["user_runtime"])
+            quantities = pod_quantities(binding, **expected)
             template = group["compiled_manifest"]["spec"]["leaderWorkerTemplate"]
             for name in ("leaderTemplate", "workerTemplate"):
                 pod = template[name]["spec"]
@@ -99,7 +98,7 @@ def resources(group, deployment):
                     == {"requests": quantities, "limits": quantities},
                     "ServingResourcePlanMismatch",
                 )
-        except (KeyError, TypeError, IndexError):
+        except (KeyError, TypeError, IndexError, ValueError):
             raise Problem(
                 "ServingResourcePlanMismatch", 409, "승인 자원과 실행 명세가 다릅니다."
             ) from None

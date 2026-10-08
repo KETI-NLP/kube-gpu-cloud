@@ -1,6 +1,17 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
-## v0.440 현재 — 원래 issuer 관측·과거 CPU 실행의 복구 분리
+## v0.441 현재 — 중복 수량 계산 제거·정확 검증 유지
+
+[설계](bounded-serving-metering-v0441.md)/[검증](../evidence/bounded-serving-metering-v0441-2026-10-08.json).
+완료한 v243 namespace 자원 계약 제안을 반복하지 않고, 현재 bounded compiler와 중앙 metering 사이의 새 확인된 불일치를 수정했다.
+같은 pure contract를 공유해 임시 저장소/GPU0를 검증한다. extra resource를 무시하거나 새 임시 저장소 회계기를 만들지 않는다.
+immutable admitted 3 meter·원장/Credit·현재 권한/CAS/멱등/원자 감사와 legacy 정상 출력은 유지한다.
+신규71 source/새 offline prefix 통과·관련 최종 결과는 연결 원문·전체12,207 수집만이다.
+actual metadata/원래 CPU 자료는 node/container 신원 복구나 반환 증거가 아니다. Unknown/hold·host/resource/DB 변경0이다.
+다음 original GPU allocation Close·독립 release producer→same 기존 중앙 적격/사용자 LWS/GPU/비영 정산·멀티노드→P2/P3/RC다.
+실제 수용 전 최신 묶음을 기존 공유 release/CAS/공식 설치로 배포한다. 첫 배포판 미완료·동일 승인 재질문/SQL·새 tenant 우회 없음이다.
+
+## v0.440 이력 — 원래 issuer 관측·과거 CPU 실행의 복구 분리
 
 [설계](runtime-gpu-allocation-observe-v0440.md)/[검증](../evidence/runtime-gpu-allocation-observe-v0440-2026-10-08.json).
 head max_age를 늘리거나 ACK를 allocation으로 삼지 않고 같은 original issuer의 실제 current 재검사로 연속 관측을 발행한다.

@@ -1,6 +1,19 @@
 # 05 — 개발·시험·빌드·증거 기록 실행 안내
 
-## v0.440 현재 — original live allocation 관측 회귀·RO 역사 대조
+## v0.441 현재 — bounded 중앙 정산 회귀·원래 CPU 자료 대조
+
+[설계](../../design/bounded-serving-metering-v0441.md)/[검증](../../evidence/bounded-serving-metering-v0441-2026-10-08.json).
+private `/tmp/gp441.pDsnJ3CY`: original_history/verify/installed_shard/dependencies/protect/publish/audit·원래 Popen/JUnit이다.
+고정1,330·관련13파일/4 disjoint shard·신규71 포함 source/새7제품31의존성 prefix 각각427 수집/실행/통과다.
+원래4 Popen씩 terminal·446.186/448.320초·fail/error/skip0·raw ID427 동일·Ruff/format1,166/mypy565다.
+실제 로컬 API/worker·새 /tmp PostgreSQL에서 bounded 비영 3 meter·Credit/원장·8경쟁 승인/재시작·원자 감사 rollback을 시험한다.
+TEST Kubernetes/서명 release를 actual GPU/fence/반환으로 승격하지 않는다. TEST dependency site bridge와 공식 offline 여정을 구분한다.
+전체465파일12,207은 수집만·전체 회귀 실행0이다. 예비55통과/fixture import16오류·후속69통과/시험 column2실패는 보존·최종 수 합산0이다.
+SQL/lock63·원본11/동결45/native62/history·v440 private86·원래 v243 자료6 보존·보존35DB 접촉0이다.
+actual GET/LIST/현재 scope 및 원래34 event만 대조했다. host exec/resource/credential/rollout/DB 접속·Unknown 변경0이다.
+다음 original Close/독립 release 실패·경쟁·재시작/actual 중앙 심사→same GPU/LWS/비영 정산·멀티노드→P2/P3/RC·최종 전체 회귀다.
+
+## v0.440 이력 — original live allocation 관측 회귀·RO 역사 대조
 
 [설계](../../design/runtime-gpu-allocation-observe-v0440.md)/[검증](../../evidence/runtime-gpu-allocation-observe-v0440-2026-10-08.json).
 private `/tmp/gp440.wN0MJcx5`: verify/installed_shard/dependencies/protect/central_original_history/central_final_history/actual_retention/publish/audit다.

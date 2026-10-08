@@ -1,6 +1,16 @@
 # GPT-5.6-Sol High 개발 인계서
 
-**현재 개발 v0.440 / actual 제품 image v0.435·actual AMD node capsule v0.436 / DB schema062:**
+**현재 개발 v0.441 / actual 제품 image v0.435·actual AMD node capsule v0.436 / DB schema062:**
+
+[설계](../../design/bounded-serving-metering-v0441.md)/[검증](../../evidence/bounded-serving-metering-v0441-2026-10-08.json).
+현재 정상 bounded CPU/GPU도 중앙 자원 검사409가 되는 결함을 수정했다. compiler/정산의 순수 수량 계약을 공유한다.
+임시 저장소·명시 GPU0와 두 rank requests/limits 전체 정확 비교·기존 3 meter/원장/Credit을 유지한다.
+신규71 source/새 offline prefix 통과·고정1,330/관련13파일 최종 회귀는 연결 원문·전체12,207 수집만이다.
+실제 GET/LIST/원래 CPU 자료6 대조는 권위 수용이 아니다. host/resource/DB/Unknown/Credit 변경0·441 실제 배포0이다.
+다음 original GPU allocation Close·독립 release producer→현재 중앙 적격/same LWS/GPU/전체 반환/비영 정산·멀티노드→P2/P3/RC다.
+첫 배포판 미완료·same host 승인 재질문/NET 확대·과거 Unknown 강제 해제/SQL·새 tenant 우회 없음이다.
+
+**이력 개발 v0.440 / actual 제품 image v0.435·actual AMD node capsule v0.436 / DB schema062:**
 
 [설계](../../design/runtime-gpu-allocation-observe-v0440.md)/[검증](../../evidence/runtime-gpu-allocation-observe-v0440-2026-10-08.json).
 원래 issuer의 live continuation·닫힌 mTLS allocation-observe가 기존 journal/outbox/head/ACK을 재사용한다.

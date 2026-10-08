@@ -2,7 +2,14 @@
 
 **개발 인계:** [GPT-5.6-Sol High 상세 인계서](docs/handoff/sol-development/README.md)에서 전체 구조·현재 계약·구현 위치·남은 티켓·시험/환경 복구 안내를 읽는다. 기준 인계는 `bae0e6a` / v0.93 / schema053이고, 최신 구현은 status 상단과 `git log -1`을 따른다.
 
-현재 개발 v0.440/actual AMD node capsule436·제품 image435/schema062: [원래 allocation의 현재 관측](docs/design/runtime-gpu-allocation-observe-v0440.md).
+현재 개발 v0.441/actual AMD node capsule436·제품 image435/schema062: [bounded LWS 중앙 정산 보정](docs/design/bounded-serving-metering-v0441.md).
+현재 compiler의 임시 저장소·GPU0 표기를 기존 중앙 metering과 동일 자원 계약으로 검증한다. 정확 비교·기존 3 meter/원장/Credit은 유지한다.
+신규71의 소스/새 offline prefix 시험이 통과했다. 관련 회귀 최종 결과는 [검증](docs/evidence/bounded-serving-metering-v0441-2026-10-08.json)을 따른다.
+전체12,207은 수집만이다. actual GET/LIST와 원래 CPU 자료 대조만 수행했고441 실제 배포/권위/정산 수용은 아니다.
+다음 원래 GPU allocation Close·독립 release producer→현재 중앙 적격/same 사용자 LWS/GPU/비영 정산·멀티노드→same P2/P3/RC다.
+[최신 status](docs/design/status.md)를 따른다. 첫 배포판 미완료·기존 Unknown/hold 유지·동일 host 승인 재질문 없음이다.
+
+이력 개발 v0.440/actual AMD node capsule436·제품 image435/schema062: [원래 allocation의 현재 관측](docs/design/runtime-gpu-allocation-observe-v0440.md).
 같은 원래 GPU issuer의 live continuation·mTLS allocation-observe를 기존 journal/outbox/head/ACK에 연결했다. 새 할당/Close/반환/회계는 없다.
 관련 source/새 offline prefix 각각398 수집/실행/통과·신규31·전체12,136은 수집만이다. 첫 배포판 미완료다.
 actual RO에서 과거 Unknown은 GPU0 CPU pilot·동일 Pod1 Pending·권위 원문 없음임을 대조했다. 미실행/반환 증명은 아니다.
