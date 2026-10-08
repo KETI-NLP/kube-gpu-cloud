@@ -1,6 +1,15 @@
 # GPT-5.6-Sol High 개발 인계서
 
-## v0.448 현재 — original GPU 인프라·kernel/FD 호환성 연결
+## v0.449 현재 — VMA gate·actual driver ALL capability
+
+[최신 상태](../../design/status.md)/[설계](../../design/runtime-gpu-mappings-v0449.md)/[검증](../../evidence/runtime-gpu-mappings-v0449-2026-10-08.json).
+기준 `0f069271695daf0d15c0e7120488f7ab0b2226fb`/개발449/schema062.
+닫힌 GPU FD 뒤 file-backed mapping 검사를 기존 admission/end에 연결했다. 실제 같은 TITAN 드라이버 ALL 조회도 성공했다.
+신규62·관련 source/새 prefix 각각667 수집/실행/통과다. 전체12,650은 수집만이며 실제 반환/정산/첫 배포판 완료가 아니다.
+다음은 original driver ALL inventory·독립 physical-release issuer의 실패/부분/재시작 시험·기존 중앙 연결→실제 P1→same P2→P3다.
+동일 승인 재질문/NET 확대·Unknown/새 tenant 우회 없이 원래 custody·중앙 회계·보존 자료를 유지한다.
+
+## v0.448 이력 — original GPU 인프라·kernel/FD 호환성 연결
 
 [설계](../../design/runtime-gpu-infrastructure-v0448.md)/[검증](../../evidence/runtime-gpu-infrastructure-v0448-2026-10-08.json).
 기준 `75e242ef5c9d8df7033934f7dd366e0a2e7f00f7`/개발448/schema062.

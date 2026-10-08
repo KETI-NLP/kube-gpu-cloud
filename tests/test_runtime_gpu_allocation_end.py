@@ -39,9 +39,12 @@ def proc(monkeypatch):
             return sorted({str(pid) for pid, tid in tasks}) + ["self"]
         parts = path.split("/")
         pid = int(parts[2])
+        if path.endswith("/map_files"):
+            return list(next(t for (p, tid), t in tasks.items() if tid == pid).get("maps", {}))
         if path.endswith("/task"):
             return [str(tid) for p, tid in tasks if p == pid]
-        return list(tasks[(pid, int(parts[4]))]["fds"])
+        key = "maps" if "/map_files" in path else "fds"
+        return list(tasks[(pid, int(parts[4]))].get(key, {}))
 
     def read(path):
         parts = path.split("/")
@@ -64,12 +67,24 @@ def proc(monkeypatch):
         if not str(path).startswith("/proc/"):
             return original_stat(path, *args, **kwargs)
         parts = path.split("/")
-        value = tasks[(int(parts[2]), int(parts[4]))]["fds"][parts[-1]]
+        if "/map_files/" in path:
+            task = next(t for (p, tid), t in tasks.items() if tid == int(parts[2]))
+            value = task["maps"][parts[-1]]
+            return SimpleNamespace(
+                st_mode=stat.S_IFREG if value is None else stat.S_IFCHR,
+                st_rdev=os.makedev(value or 0, 0),
+                st_dev=1,
+                st_ino=2,
+            )
+        key = "maps" if "/map_files/" in path else "fds"
+        value = tasks[(int(parts[2]), int(parts[4]))][key][parts[-1]]
         if value == "closed":
             raise FileNotFoundError()
         return SimpleNamespace(
             st_mode=stat.S_IFREG if value is None else stat.S_IFCHR,
             st_rdev=os.makedev(value or 0, 0),
+            st_dev=1,
+            st_ino=2,
         )
 
     monkeypatch.setattr(end.os, "listdir", ls)

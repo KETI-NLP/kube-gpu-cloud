@@ -1,6 +1,15 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
-## v0.448 현재 — original GPU 인프라·kernel/FD 호환성 연결
+## v0.449 현재 — 불완전한 FD-only 종료 검사 보완
+
+[설계](runtime-gpu-mappings-v0449.md)/[검증](../evidence/runtime-gpu-mappings-v0449-2026-10-08.json).
+기존 경로의 필수 VMA 검사를 연결했다. 새로운 회계기·권위·일반 observer 사업·권한 확대가 아니다.
+closed FD 뒤 mapping/권한/경쟁 실패를 기존 현재 custody에서 처리한다. 원래 claim/CAS/불변 이력/중앙 경로는 유지한다.
+TITAN RTX/driver610.43.02에서 ALL mode3의 실제 지원을 확인했으므로 H200을 불필요한 전제 조건으로 두지 않는다.
+이 확인을 전체 반환으로 과장하지 않고 concrete original driver ALL inventory·독립 physical-release issuer에 이어 쓴다.
+완료한 호환성/FD 출처/VMA 경로/probe는 반복하지 않는다. same actual P1→same P2→P3/RC·최종 회귀 종료 조건은 유지한다.
+
+## v0.448 이력 — original GPU 인프라·kernel/FD 호환성 연결
 
 [설계](runtime-gpu-infrastructure-v0448.md)/[검증](../evidence/runtime-gpu-infrastructure-v0448-2026-10-08.json).
 기준 `75e242ef5c9d8df7033934f7dd366e0a2e7f00f7`/개발448/schema062.

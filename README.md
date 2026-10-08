@@ -1,6 +1,15 @@
 # GPU Platform — Python API/CLI 개발 저장소
 
-## v0.448 현재 — original GPU 인프라·kernel/FD 호환성 연결
+## v0.449 현재 — GPU FD close 뒤 VMA 검사
+
+[현재 상태](docs/design/status.md)/[설계](docs/design/runtime-gpu-mappings-v0449.md)/[검증](docs/evidence/runtime-gpu-mappings-v0449-2026-10-08.json).
+기존 GPU admission/end에 모든 task의 실제 file-backed mapping rdev 검사를 연결했다. unreadable/경쟁/누락은 반환이 아니다.
+같은 TITAN RTX/driver610.43.02의 ALL 조회와 VMA metadata 검사를 실제 확인했다. H200 없이 해당 경로를 진행할 수 있다.
+신규62·관련 source/새 offline prefix 각각667 수집/실행/통과다. 전체12,650은 수집만이다.
+실제 물리 반환·LWS 비영 정산·공식 최신 배포·P2/P3/RC는 미수용이며 첫 배포판은 미완료다.
+다음은 original driver ALL inventory·독립 physical-release issuer→공식 설치/실제 GPU와 중앙 정산 수용이다.
+
+## v0.448 이력 — original GPU 인프라·kernel/FD 호환성 연결
 
 [설계](docs/design/runtime-gpu-infrastructure-v0448.md)/[검증](docs/evidence/runtime-gpu-infrastructure-v0448-2026-10-08.json).
 기준 `75e242ef5c9d8df7033934f7dd366e0a2e7f00f7`/개발448/schema062.

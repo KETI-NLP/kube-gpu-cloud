@@ -26,6 +26,7 @@ from gpu_platform_agent.runtime_creator_lease import (
 from gpu_platform_agent.runtime_cri_peer import KernelProcessHandle
 from gpu_platform_agent.runtime_gpu_fd_policy import inspect as inspect_fd_policy
 from gpu_platform_agent.runtime_gpu_infrastructure import original_infrastructure
+from gpu_platform_agent.runtime_gpu_mappings import device_mappings
 from gpu_platform_agent.runtime_gpu_slice import managed_parent
 from gpu_platform_agent.runtime_sandbox_kernel import CgroupHandle
 from gpu_platform_agent.scoped_runc import file_bytes, opened
@@ -191,7 +192,7 @@ class OriginalGPUKernelCustody:
         pids = [int(v) for v in entries if v.isdecimal()]
         check(len(pids) <= 65536)
         trusted = {self.lease.owner.creator_identity.pid, self.lease.owner.daemon_identity.pid}
-        examined, tasks = 0, 0
+        examined, tasks, mappings = 0, 0, 0
         for pid in pids:
             try:
                 tids = [int(v) for v in os.listdir(f"/proc/{pid}/task") if v.isdecimal()]
@@ -231,6 +232,18 @@ class OriginalGPUKernelCustody:
                             and infrastructure.permits_FD(
                                 pid, tid, group, os.major(info.st_rdev), os.minor(info.st_rdev)
                             )
+                        )
+                    mapped, count = device_mappings(
+                        pid, tid, protected, remaining=1048576 - mappings
+                    )
+                    mappings += count
+                    for _name, _device, _inode, major, minor in mapped:
+                        check(
+                            pid in trusted
+                            or owned_group is not None
+                            and (group == owned_group or group.startswith(owned_group + "/"))
+                            or infrastructure is not None
+                            and infrastructure.permits_FD(pid, tid, group, major, minor)
                         )
                     after = bounded_read(base + "/stat")
                     check(

@@ -93,6 +93,8 @@ def census(monkeypatch):
             return [str(data["pid"]), "self", "thread-self"]
         if path == f"/proc/{data['pid']}/task":
             return [str(data["pid"])]
+        if path == f"/proc/{data['pid']}/map_files":
+            return []  # Explicit synthetic empty VMA table, not host authority.
         if path == f"/proc/{data['pid']}/task/{data['pid']}/fd":
             if data["error"] is not None:
                 raise data["error"]

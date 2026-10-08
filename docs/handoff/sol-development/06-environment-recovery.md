@@ -1,6 +1,17 @@
 # 06 — 환경·보존·실제 시험·장애 복구 인계
 
-## v0.448 현재 — original GPU 인프라·kernel/FD 호환성 연결
+## v0.449 현재 — 같은 pilot의 VMA/NVML read capability
+
+[설계](../../design/runtime-gpu-mappings-v0449.md)/[검증](../../evidence/runtime-gpu-mappings-v0449-2026-10-08.json).
+기존 same workstation1/helper/boot/system namespace·pods/exec 권한을 전후 재검사했다. 새 host observer/서비스/정책/NET 권한은 만들지 않았다.
+TITAN RTX/driver610.43.02의 ALL 조회와 `/proc/TID/map_files`가 동작했다. final2,308tasks/82,844entries/incomplete0은 physical return 권위가 아니다.
+NVML 조회자 원래 PID/birth/cgroup을 확인하고 shutdown 후 보호 FD0이다. driver read I/O가 있어 kernel 동작0으로 과장하지 않는다.
+exec URI414는 remote 미기동이다. 같은 권한의 짧은 launcher/stdin으로 보정했으며 proxy/클러스터 설정을 변경하지 않았다.
+원래44/mount4635/partial/source 원문/PVC·제품435/node436과448 private180을 보존했다. DB·Unknown·Credit/quota/slot 변경0이다.
+공식 최신 설치·current source/allocation authority·root/member attach·GPU 반환/정산은 미수용이다. 관측자가 끝났다는 이유로 재시작 adoption/Unknown 해제하지 않는다.
+다음 original driver ALL inventory·독립 physical-release issuer를 기존 signed journal/중앙 경로에 연결하고 실제 P1→same P2→P3/RC를 수용한다.
+
+## v0.448 이력 — original GPU 인프라·kernel/FD 호환성 연결
 
 [설계](../../design/runtime-gpu-infrastructure-v0448.md)/[검증](../../evidence/runtime-gpu-infrastructure-v0448-2026-10-08.json).
 기준 `75e242ef5c9d8df7033934f7dd366e0a2e7f00f7`/개발448/schema062.

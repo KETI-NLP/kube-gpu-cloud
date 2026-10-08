@@ -1,6 +1,19 @@
 # 05 — 개발·시험·빌드·증거 기록 실행 안내
 
-## v0.448 현재 — original GPU 인프라·kernel/FD 호환성 연결
+## v0.449 현재 — fixed VMA source/새 offline prefix 검증
+
+[설계](../../design/runtime-gpu-mappings-v0449.md)/[검증](../../evidence/runtime-gpu-mappings-v0449-2026-10-08.json).
+private `/tmp/gp449.YjguRvlE`: fixed1,352·관련17파일667 case·원래4 Popen씩 source/installed cohort·7제품31의존성 offline wheel이다.
+최종 원래4 Popen씩 terminal/JUnit/비중복 case ID를 확인했다. source/새 prefix 각각667 수집/실행/통과·fail/error/skip0이다.
+source554.506초/새 prefix544.336초·raw case ID667 동일·제품 module386은 새 prefix다. TEST dependency/scripts bridge다.
+전체474파일12,650은 수집만이며 최신 전체 회귀 실행0이다.
+Ruff/format1,188/mypy578 통과다. 실제 local closed/unlinked regular mmap·nonleader view와 TEST GPU/privileged custody를 구분한다.
+새 /tmp PostgreSQL의 기존 API/회계 회귀를 실행하며 보존35DB는 접촉하지 않는다. dependency/scripts bridge는 공식 P2 여정이 아니다.
+예비261 중255pass/2fail/4error·교정261pass는 최종 소스의667에 합산하지 않는다.
+actual 최초 잘못된 task path/교정 sweep·proxy414/최종 stdin probe를 각각 보존한다. 최종 actual VMA82,844와 ALL 성공은 실제 반환/정산 시험이 아니다.
+다음은 독립 physical-release producer의 partial/unsupported/current 철회·종료·재시작·committed raw 재전송 시험과 actual P1/P2/P3다.
+
+## v0.448 이력 — original GPU 인프라·kernel/FD 호환성 연결
 
 [설계](../../design/runtime-gpu-infrastructure-v0448.md)/[검증](../../evidence/runtime-gpu-infrastructure-v0448-2026-10-08.json).
 기준 `75e242ef5c9d8df7033934f7dd366e0a2e7f00f7`/개발448/schema062.

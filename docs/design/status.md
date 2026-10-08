@@ -1,4 +1,26 @@
-# v0.448 현재 — original GPU 인프라·kernel/FD 호환성 연결
+# v0.449 현재 — 닫힌 GPU FD 뒤 남는 VMA 검사·actual ALL capability
+
+[설계](runtime-gpu-mappings-v0449.md)/[검증](../evidence/runtime-gpu-mappings-v0449-2026-10-08.json).
+기준 `0f069271695daf0d15c0e7120488f7ab0b2226fb`/개발449/schema062.
+기존 신규 admission과 Close/retired end에 원래 host의 모든 task file-backed VMA rdev 검사를 연결했다.
+닫힌 FD·device 별칭/unlink·thread private map을 처리하며 unreadable/ENOENT/경쟁/초과를 빈 관측으로 바꾸지 않는다.
+현재 권한/원래 custody·GPU claim·세 필드 census·signed journal/outbox/head/ACK·중앙 회계를 유지한다. 새 회계기/권위/SQL/key 없음이다.
+신규62·고정1,352·관련17파일 source/새 offline prefix 각각 **667 수집/실행/통과**·fail/error/skip0이다.
+원래4 Popen씩 terminal/JUnit과 비중복 case ID를 대조했다. 7제품31의존성 offline wheel·TEST bridge이며 공식 P2 여정은 미수용이다.
+Ruff/format1,188/mypy578 통과·전체474파일 **12,650은 수집만**·최신 전체 회귀 실행0이다.
+실제 같은 workstation1/TITAN RTX/boot/helper/exec 권한에서 최종2,308 tasks·82,844 mapping entry·incomplete/exit race0을 확인했다.
+공유 mapping 중복을 포함한 metadata 검사 수이며 GPU allocation 수가 아니다. 보호 VMA0도 물리 반환 권위가 아니다.
+driver610.43.02에서 NVML ALL mode3 조회가 실제 성공했다. 기존3 인프라와 원래 조회자 PID를 구분하고 shutdown 후 조회자 보호 FD0을 확인했다.
+해당 TITAN 드라이버 경로는 H200 불필요다. anonymous/driver 전체 자원 반환·현재 source 등록/실제 allocation authority는 미수용이다.
+처음 잘못된 task path·예비 fixture 실패와 proxy URI414는 보존하고 최종 수에 합산하지 않는다. 같은 권한의 stdin 전송으로 보정했다.
+actual exec 요청8/host 실행7·NVML read init/shutdown3이다. device I/O가 있으므로 kernel 동작0으로 표시하지 않는다.
+root/member attach·서비스/driver 설정/자격/DB/Unknown/Credit/quota/slot 변경0·제품435/node436은 보존 이력이다.
+SQL/lock63·원본11/동결45/native62/history·직전448 private180 보존·보존35DB 접촉0이다.
+다음 P1-O3는 **concrete original driver ALL inventory·독립 physical-release issuer**의 부분/종료/재시작/철회 시험과 기존 중앙 연결이다.
+공식 trusted 설치/current 중앙 적격·실제 root/member enforcement→same LWS/GPU 전체 반환/비영 정산·멀티노드→same P2→P3/RC·최종 전체 회귀다.
+첫 배포판 미완료·완료한 호환성/FD 출처/VMA 경로/probe를 다음 티켓으로 반복하지 않는다. 동일 승인 재질문/NET 확대/Unknown 우회 없음이다.
+
+# v0.448 이력 — original GPU 인프라·kernel/FD 호환성 연결
 
 [설계](runtime-gpu-infrastructure-v0448.md)/[검증](../evidence/runtime-gpu-infrastructure-v0448-2026-10-08.json).
 기준 `75e242ef5c9d8df7033934f7dd366e0a2e7f00f7`/개발448/schema062.

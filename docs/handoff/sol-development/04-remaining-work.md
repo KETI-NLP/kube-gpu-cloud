@@ -1,6 +1,19 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
-## v0.448 현재 — original GPU 인프라·kernel/FD 호환성 연결
+## v0.449 현재 — P1-O3 VMA 검사 연결·actual ALL capability
+
+[설계](../../design/runtime-gpu-mappings-v0449.md)/[검증](../../evidence/runtime-gpu-mappings-v0449-2026-10-08.json).
+기준 `0f069271695daf0d15c0e7120488f7ab0b2226fb`/개발449/schema062.
+닫힌 GPU FD 뒤 VMA를 원래 admission/end에 연결했다. Linux `/proc/TID/map_files`의 rdev를 검사하고 실패/경쟁/초과는 deny한다.
+실제 같은 TITAN RTX/driver610.43.02의 ALL mode3 조회가 동작했다. 최종 VMA82,844/incomplete0은 물리 반환이나 정산 수용이 아니다.
+62 신규 case·고정1,352·관련17파일 source/새 prefix 각각667 수집/실행/통과·fail/error/skip0이다. 전체12,650은 수집만이며 최신 전체 회귀 실행0이다.
+필수 다음은 concrete original library/boot/GPU UUID의 **ALL inventory→독립 physical-release issuer**다.
+부분/unsupported/unreadable/driver 교체·원래 claim/종료 후 custody·현재 권한/경쟁/재시작·committed raw 재전송을 검증한다.
+기존 signed journal/outbox/head/ACK와 중앙 usage/release·원장·Credit을 재사용한다. NVML 빈 목록/VMA 부재/관측자 종료로 positive를 만들지 않는다.
+그다음 공식 trusted 설치/current 적격·실제 root/member enforcement→same LWS/GPU 반환/비영 정산·멀티노드→same P2→P3/RC다.
+보존35DB·Unknown 해제/새 tenant 우회·NET 확대·동일 승인 재질문 없음이다. 완료한 FD 출처/인프라 호환성/VMA 경로/probe는 반복하지 않는다.
+
+## v0.448 이력 — original GPU 인프라·kernel/FD 호환성 연결
 
 [설계](../../design/runtime-gpu-infrastructure-v0448.md)/[검증](../../evidence/runtime-gpu-infrastructure-v0448-2026-10-08.json).
 기준 `75e242ef5c9d8df7033934f7dd366e0a2e7f00f7`/개발448/schema062.

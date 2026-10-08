@@ -12,6 +12,7 @@ import stat
 from gpu_platform_evidence import digest
 
 from gpu_platform_agent.oci_deadline import bounded_read, start_ticks
+from gpu_platform_agent.runtime_gpu_mappings import device_mappings
 
 
 def check(value):
@@ -40,7 +41,7 @@ def census(protected, group, anchor_pid, *, infrastructure=None):
         )
     pids = sorted(int(v) for v in os.listdir("/proc") if v.isdecimal())
     check(len(pids) <= 65536)
-    rows, tasks, fds, anchor_seen = [], 0, 0, False
+    rows, tasks, fds, mappings, anchor_seen = [], 0, 0, 0, False
     for pid in pids:
         try:
             tids = sorted(int(v) for v in os.listdir(f"/proc/{pid}/task") if v.isdecimal())
@@ -82,9 +83,17 @@ def census(protected, group, anchor_pid, *, infrastructure=None):
                                 os.minor(info.st_rdev),
                             )
                         )
+                mapped, count = device_mappings(pid, tid, protected, remaining=1048576 - mappings)
+                mappings += count
+                for _name, _device, _inode, major, minor in mapped:
+                    check(
+                        not member
+                        and infrastructure is not None
+                        and infrastructure.permits_FD(pid, tid, current_group, major, minor)
+                    )
                 check(start_ticks(bounded_read(base + "/stat"), tid) == birth)
                 check(bounded_read(base + "/cgroup") == raw_group)
-                rows.append((pid, tid, birth, current_group))
+                rows.append((pid, tid, birth, current_group, mapped))
             except FileNotFoundError:
                 # Exit under the independently held root/member gate, NOT a
                 # released allocation or a fallback for unreadable host data.

@@ -1,6 +1,15 @@
 # 03 — 코드·시험 수정 위치 지도
 
-## v0.448 현재 — original GPU 인프라·kernel/FD 호환성 연결
+## v0.449 현재 — 기존 GPU admission/end의 file-backed VMA gate
+
+[설계](../../design/runtime-gpu-mappings-v0449.md)/[검증](../../evidence/runtime-gpu-mappings-v0449-2026-10-08.json).
+새 [bounded VMA reader](../../../packages/agent/src/gpu_platform_agent/runtime_gpu_mappings.py)는 `/proc/TID/map_files` 실제 rdev와 전체 budget을 검사한다.
+[admission](../../../packages/agent/src/gpu_platform_agent/runtime_gpu_kernel_custody.py)/[end](../../../packages/agent/src/gpu_platform_agent/runtime_gpu_allocation_end.py)는 같은 held infrastructure/current 신원 분류를 재사용한다.
+[새62 시험](../../../tests/test_runtime_gpu_mappings.py)과 기존 두 synthetic proc fixture를 변경했다. 새 evidence/DB schema/회계 API는 없다.
+다음 concrete original driver ALL inventory·독립 physical-release issuer는 기존 release fact/journal/outbox/provider 경로에 연결한다.
+actual probe는 현재 driver 지원 검증이며 공식 설치/물리 반환 authority가 아니다.
+
+## v0.448 이력 — original GPU 인프라·kernel/FD 호환성 연결
 
 [설계](../../design/runtime-gpu-infrastructure-v0448.md)/[검증](../../evidence/runtime-gpu-infrastructure-v0448-2026-10-08.json).
 기준 `75e242ef5c9d8df7033934f7dd366e0a2e7f00f7`/개발448/schema062.
