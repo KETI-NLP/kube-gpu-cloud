@@ -42,17 +42,51 @@ def check(value):
 
 
 def inputs(value):
+    return _inputs(value, "allocation")
+
+
+def _domain(kind):
+    check(kind in {"allocation", "release"})
+    if kind == "allocation":
+        return (
+            PROFILE,
+            initial_policy_inputs,
+            registration,
+            AllocationOutbox,
+            RuntimeAllocationSource,
+        )
+    from gpu_platform_evidence.release_authority import registration as release_registration
+
+    from gpu_platform_agent.release_outbox import ReleaseOutbox
+    from gpu_platform_agent.runtime_release_source import (
+        RuntimeReleaseSource,
+    )
+    from gpu_platform_agent.runtime_release_source import (
+        initial_policy_inputs as release_policy,
+    )
+
+    return (
+        "gpu-platform-runtime-release-source-initialize/v1",
+        release_policy,
+        release_registration,
+        ReleaseOutbox,
+        RuntimeReleaseSource,
+    )
+
+
+def _inputs(value, kind):
     try:
         raw = canonical(value)
         check(len(raw) <= 32768)
         value = json.loads(raw)
         shape(value, "profile parent parent_pin source")
-        check(value["profile"] == PROFILE)
+        profile, policy, *_ = _domain(kind)
+        check(value["profile"] == profile)
         path_parts(value["parent"])
         shape(value["parent_pin"], "device inode owner mode")
         parent = BundleParentPin(**value["parent_pin"])
         check(parent.owner == os.getuid() and parent.inode > 0)
-        source = initial_policy_inputs(value["source"])
+        source = policy(value["source"])
         check(source["directory"].rsplit("/", 1)[0] == value["parent"])
         value["source"] = source
         return value
@@ -60,9 +94,10 @@ def inputs(value):
         raise AllocationSourceInstallError() from None
 
 
-def _remote(value):
+def _remote(value, kind="allocation"):
+    _domain(kind)
     return AuthorityRemote(
-        "allocation",
+        kind,
         value["server"],
         read_token(value["token_file"]),
         ca_file=value["ca_file"],
@@ -71,7 +106,7 @@ def _remote(value):
     )
 
 
-def _fresh(remote, registered):
+def _registered(remote, registered):
     current = remote.get_registration()
     check(
         canonical(current)
@@ -86,6 +121,10 @@ def _fresh(remote, registered):
             }
         )
     )
+
+
+def _fresh(remote, registered):
+    _registered(remote, registered)
     # A lost source root must never be reconstructed from central metadata.
     check(remote.list_sessions() == {"items": []})
 
@@ -101,20 +140,29 @@ def _current(value, parent, parent_fd, directory, fd):
 
 
 def initialize(value):
+    return _initialize(value, "allocation")
+
+
+def _initialize(value, kind):
     box = None
     try:
-        value = inputs(value)
+        value = _inputs(value, kind)
+        _, _, validate_registration, outbox, loader = _domain(kind)
         source = value["source"]
         parent = BundleParentPin(**value["parent_pin"])
         registered = read_registration(source["registration_file"])
-        registration(registered)
+        validate_registration(registered)
         check(digest(registered) == source["registration_sha256"])
         key = key_at(source["key_file"])
         r = registered["registration"]
         check(public_key(key) == r["public_key"])
-        leaf = "allocation-source-" + UUID(r["source_id"]).hex + "-" + UUID(r["epoch"]).hex
+        leaf = kind + "-source-" + UUID(r["source_id"]).hex + "-" + UUID(r["epoch"]).hex
         check(source["directory"] == value["parent"] + "/" + leaf)
-        remote = _remote(source["transport"])
+        remote = (
+            _remote(source["transport"])
+            if kind == "allocation"
+            else _remote(source["transport"], kind)
+        )
         with opened(value["parent"], directory=True) as parent_fd:
             parent.matches(parent_fd)
             with opened(value["parent"], directory=True) as now:
@@ -132,7 +180,7 @@ def initialize(value):
                 check(
                     os.stat(leaf, dir_fd=parent_fd, follow_symlinks=False).st_ino == directory.inode
                 )
-                box = AllocationOutbox(source["directory"], registered, key, create=True)
+                box = outbox(source["directory"], registered, key, create=True)
                 check(box.status()["retained"] == box.status()["acknowledged"] == 0)
                 box.close()
                 box = None
@@ -145,7 +193,7 @@ def initialize(value):
                 _current(value, parent, parent_fd, directory, fd)
                 declaration = source | {"directory_pin": asdict(directory)}
                 # Verify with the unchanged EXISTING-mode loader before publish.
-                opened_source = RuntimeAllocationSource(declaration)
+                opened_source = loader(declaration)
                 try:
                     opened_source.current()
                     check(opened_source.box.status()["retained"] == 0)
@@ -170,13 +218,16 @@ def initialize(value):
                     "directory_pin": asdict(directory),
                     "source_id": r["source_id"],
                     "epoch": r["epoch"],
-                    "session_id": source["session_id"],
+                    **({"session_id": source["session_id"]} if kind == "allocation" else {}),
                     "retained": 0,
                     "acknowledged": 0,
-                    "pending_first_allocation": True,
+                    (
+                        "pending_first_allocation" if kind == "allocation" else "pending_first_fact"
+                    ): True,
                     "accounting_eligible": False,
                     "release_verified": False,
                     "execution_enabled": False,
+                    **({"settlement_authorized": False} if kind == "release" else {}),
                 }
     except Exception:
         raise AllocationSourceInstallError() from None

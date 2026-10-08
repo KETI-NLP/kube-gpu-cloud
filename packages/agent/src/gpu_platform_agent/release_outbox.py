@@ -5,6 +5,7 @@ import os
 import sqlite3
 import stat
 from pathlib import Path
+from urllib.parse import quote
 
 from gpu_platform_evidence import canonical, digest
 from gpu_platform_evidence.release_authority import ZERO, registration, signed, verify
@@ -46,10 +47,12 @@ def _expected_schema():
 
 
 class ReleaseOutbox:
-    def __init__(self, directory, registered, private_key=None):
+    def __init__(self, directory, registered, private_key=None, *, create=True):
+        check(type(create) is bool, "InvalidOutboxCreationPolicy")
         registration(registered)
         self.directory = Path(directory)
-        self.directory.mkdir(mode=0o700, parents=True, exist_ok=True)
+        if create:
+            self.directory.mkdir(mode=0o700, parents=True, exist_ok=True)
         info = self.directory.lstat()
         check(
             stat.S_ISDIR(info.st_mode)
@@ -59,7 +62,7 @@ class ReleaseOutbox:
         )
         path = self.directory / "release.sqlite"
         check(not path.is_symlink(), "OutboxSymlink")
-        if not path.exists():
+        if create and not path.exists():
             descriptor = os.open(path, os.O_CREAT | os.O_EXCL | os.O_WRONLY, 0o600)
             os.close(descriptor)
         info = path.lstat()
@@ -71,21 +74,36 @@ class ReleaseOutbox:
             "PrivateOutboxRequired",
         )
         self.registered, self.private_key = registered, private_key
-        self.c = sqlite3.connect(path, timeout=5)
+        self._existing = None if create else (self.directory.lstat(), info)
+        # The original cooperating issuer/relay serializes access. mode=rw
+        # cannot silently recreate lost history during an open-time race.
+        destination = path if create else "file:" + quote(str(path.absolute())) + "?mode=rw"
+        self.c = sqlite3.connect(destination, timeout=5, uri=not create)
         try:
+            self.current()
             self.c.execute("PRAGMA trusted_schema=OFF")
             found = _schema(self.c)
-            check(not found or found == _expected_schema(), "OutboxSchemaChanged")
-            self.c.execute("PRAGMA journal_mode=DELETE")
+            check(found == _expected_schema() or create and not found, "OutboxSchemaChanged")
+            if create:
+                self.c.execute("PRAGMA journal_mode=DELETE")
+            else:
+                check(
+                    self.c.execute("PRAGMA journal_mode").fetchone() == ("delete",),
+                    "OutboxJournalModeChanged",
+                )
             self.c.execute("PRAGMA synchronous=FULL")
             self.c.execute("PRAGMA foreign_keys=ON")
-            self.c.execute("PRAGMA max_page_count=16384")
-            self.c.executescript(SCHEMA)
+            check(
+                self.c.execute("PRAGMA max_page_count=16384").fetchone() == (16384,),
+                "OutboxCapacity",
+            )
+            if create:
+                self.c.executescript(SCHEMA)
             with self.c:
                 old = self.c.execute("SELECT body FROM scope").fetchall()
                 body = canonical(registered).decode()
-                check(not old or old == [(body,)], "OutboxRegistrationChanged")
-                if not old:
+                check(old == [(body,)] or create and not old, "OutboxRegistrationChanged")
+                if create and not old:
                     self.c.execute("INSERT INTO scope VALUES (?)", (body,))
             self.validate()
         except BaseException:
@@ -95,7 +113,29 @@ class ReleaseOutbox:
     def close(self):
         self.c.close()
 
+    def current(self):
+        """Existing original path, not an OS lock or fence/return authority."""
+        if self._existing is None:
+            return
+        from gpu_platform_agent.scoped_runc import opened
+
+        with opened(str(self.directory.absolute()), directory=True) as fd:
+            directory_info = os.fstat(fd)
+            file_info = os.stat("release.sqlite", dir_fd=fd, follow_symlinks=False)
+        for original, kind, info in (
+            (self._existing[0], stat.S_ISDIR, directory_info),
+            (self._existing[1], stat.S_ISREG, file_info),
+        ):
+            check(
+                kind(info.st_mode)
+                and (info.st_dev, info.st_ino, info.st_uid, info.st_mode)
+                == (original.st_dev, original.st_ino, original.st_uid, original.st_mode)
+                and (kind is stat.S_ISDIR or info.st_nlink == 1),
+                "OriginalOutboxChanged",
+            )
+
     def validate(self):
+        self.current()
         heads: dict[str, tuple[int, str]] = {}
         for sid, seq, raw, envelope in self.c.execute(
             "SELECT session,seq,raw,envelope FROM facts ORDER BY session,seq"
@@ -112,12 +152,15 @@ class ReleaseOutbox:
             heads[sid] = (seq, digest(value))
         for sid, seq, receipt in self.c.execute("SELECT session,seq,receipt FROM acks"):
             self.validate_receipt(sid, seq, decode(receipt))
+        self.current()
 
     def append(self, value):
+        self.current()
         check(self.private_key is not None, "SigningKeyRequired")
         check(not self.c.execute("SELECT 1 FROM quarantine").fetchone(), "OutboxQuarantined")
         sid, seq = value["session_id"], value["sequence"]
         envelope = signed(self.private_key, self.registered, value)
+        self.current()
         self.c.execute("BEGIN IMMEDIATE")
         try:
             old = self.c.execute(
@@ -142,6 +185,7 @@ class ReleaseOutbox:
                     "INSERT INTO facts VALUES (?,?,?,?)",
                     (sid, seq, canonical(value).decode(), canonical(envelope).decode()),
                 )
+            self.current()
             self.c.commit()
         except BaseException:
             self.c.rollback()
@@ -175,11 +219,14 @@ class ReleaseOutbox:
         )
 
     def quarantine(self, reason):
+        self.current()
         with self.c:
             self.c.execute("INSERT INTO quarantine VALUES (?)", (reason,))
+            self.current()
         raise ValueError(reason)
 
     def flush(self, remote):
+        self.current()
         check(not self.c.execute("SELECT 1 FROM quarantine").fetchone(), "OutboxQuarantined")
         self.validate()
         local_sessions = {row[0] for row in self.c.execute("SELECT DISTINCT session FROM facts")}
@@ -188,9 +235,11 @@ class ReleaseOutbox:
             for row in remote.list_sessions()["items"]
         ):
             self.quarantine("CentralSessionMissingLocally")
+        self.current()
         delivered = 0
         for (sid,) in self.c.execute("SELECT DISTINCT session FROM facts").fetchall():
             central = remote.get_session(sid)
+            self.current()
             if central is not None:
                 r = self.registered["registration"]
                 maximum = self.c.execute(
@@ -221,6 +270,7 @@ class ReleaseOutbox:
                     self.quarantine("CentralReceiptRollback")
                 if receipt is None:
                     receipt = remote.append_fact(decode(raw_envelope))
+                self.current()
                 try:
                     self.validate_receipt(sid, seq, receipt)
                 except ValueError:
@@ -231,10 +281,12 @@ class ReleaseOutbox:
                             "INSERT INTO acks VALUES (?,?,?)",
                             (sid, seq, canonical(receipt).decode()),
                         )
+                        self.current()
                     delivered += 1
         return {"delivered": delivered, **self.status()}
 
     def status(self):
+        self.current()
         return {
             "retained": self.c.execute("SELECT count(*) FROM facts").fetchone()[0],
             "acknowledged": self.c.execute("SELECT count(*) FROM acks").fetchone()[0],
@@ -269,4 +321,5 @@ class ReleaseOutbox:
                     "fully_acknowledged": acknowledged == len(rows),
                 }
             )
+        self.current()
         return result

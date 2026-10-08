@@ -1,6 +1,21 @@
 # 05 — 개발·시험·빌드·증거 기록 실행 안내
 
-## v0.438 현재 — 공유 공급 engine의 고정 source/offline 회귀
+## v0.439 현재 — release 원문 재개/FIRST 고정 source/offline 회귀
+
+[설계](../../design/runtime-release-source-v0439.md)/[검증](../../evidence/runtime-release-source-v0439-2026-10-08.json).
+private `/tmp/gp439.fQHazHsh`의 verify/installed_shard/dependencies/protect/central_end/actual_retention/publish/audit 원문이다.
+고정1,327·관련14파일·4개 disjoint shard·원래 Popen/JUnit에서 source/새7제품31의존성 prefix 각각581 수집/실행/통과다.
+raw ID581 동일·190.943/174.579초·실패/오류/skip0·신규186·제품module367·Ruff/format1,163/mypy564다.
+전체463파일12,105는 수집만이다. TEST dependency/peer bridge·공식 all-child 여정/최종 전체 회귀는 미수용이다.
+초기165 중123통과/42실패·별도 최초 실패 진단·공개 NAME alias 교정90통과는 보존하고 최종 수에 합산하지 않는다.
+wrapper alias를 명시 공개하고 TEST 원장명을 기존 ledger로 대조했다. 원문/현재 권한/키/회계 guard를 낮추지 않았다.
+최종 신규 시험은 추가 current/중앙 conflict21까지 포함한다. 실제 process exit91·다음 process CLI 재열기·12 creator·fresh /tmp PG/API/TLS다.
+actual은 same 승인 RO TLS/중앙 집계와 원래 source/key/S1/capsule/pin 보존 대조뿐이다. 새 실제 등록/host effect/GPU 수용0이다.
+SQL/lock63·원본11/동결45/native62/history·v438 private167 보존이다. 새 fixture만 사용하며 보존35DB 접촉0이다.
+재현은 새 private root에서 한다. 기존 material/key/source 원문을 지우거나 initialize로 복구하지 않는다.
+다음 원래 독립 issuer/custody/집행의 공식 연결/중앙 심사→actual P1→same P2/P3/RC·최종 전체 회귀다.
+
+## v0.438 이력 — 공유 공급 engine의 고정 source/offline 회귀
 
 [설계](../../design/runtime-release-material-v0438.md)/[검증](../../evidence/runtime-release-material-v0438-2026-10-08.json).
 actual/예비 root `/tmp/gp438.oUdfuxFI`와 보정 후 최종 `/tmp/gp438final.7BAKx35m`를 구분한다.

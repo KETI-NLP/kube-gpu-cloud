@@ -1,6 +1,25 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
-## v0.438 우선 진행
+## v0.439 우선 진행
+
+[설계](../../design/runtime-release-source-v0439.md)/[검증](../../evidence/runtime-release-source-v0439-2026-10-08.json).
+release existing-only/pin/current·공유 FIRST 엔진·운영 재열기/flush CLI 구현과 관련 시험을 완료했다.
+신규186·source/새 offline prefix 각각581 수집/실행/통과·전체12,105는 수집만이다.
+actual RO는 같은 tenant Unknown 노출1/eligible0·release source0·원래 key/source/S1/pin을 확인했다.
+개발439는 actual 제품435/AMD capsule436에 배포하지 않았다. 독립 native/GPU/반환/정산 수용은 아직 없다.
+
+1. **P1-O3 실제 독립 출처 연결:** 원래 issuer/key/binding·custody/집행과 해당 allocation의 사실을 공식 경로에 연결한다.
+   source 등록/빈 FIRST/ACK를 독립 권위로 채택하지 않는다. 과거 Unknown/Gap은 원래 이력으로 조사/집행한다.
+   실제 공급 시 현재 scope/권한/영향을 대조하고 기존 release material/FIRST 경로를 사용한다. SQL/timeout/새 tenant 우회는 없다.
+2. **P1-O3 same 사용자 실행:** 원래 증거의 기존 중앙 심사와 같은 tenant 실행 적격을 확인한 뒤
+   보존된 allocation source/key/FIRST로 signed first/restore custody→LWS 최초 실행·응답 유실·worker 재시작·drain을 수용한다.
+3. **actual P1→same P2/P3:** GPU/whole-owner·독립 fence/전체 반환/중앙 비영 정산·지원 멀티노드·진척/ETA
+   → 동일 offline 분리 DB/API·CLI·worker 공식 여정→배포·장애·복구/RPO/RTO·RC·최종 전체 회귀.
+
+첫 배포판 미완료다. 완료한 existing-only/FIRST 구현·actual allocation 키 생성은 반복하지 않는다.
+같은 승인 재질문·NET_ADMIN/NET_RAW 확대·선택 기능 추가는 없다.
+
+## v0.438 이력
 
 [설계](../../design/runtime-release-material-v0438.md)/[검증](../../evidence/runtime-release-material-v0438-2026-10-08.json).
 release 키/token/고정 등록 요청 공급을 동일 material 엔진·원래 중앙 CAS/멱등·감사에 연결했다. metadata는 권위가 아니다.

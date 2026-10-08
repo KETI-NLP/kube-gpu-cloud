@@ -1,6 +1,19 @@
 # GPT-5.6-Sol High 개발 인계서
 
-**현재 개발 v0.438 / actual 제품 image v0.435·actual AMD node capsule v0.436 / DB schema062:**
+**현재 개발 v0.439 / actual 제품 image v0.435·actual AMD node capsule v0.436 / DB schema062:**
+
+[설계](../../design/runtime-release-source-v0439.md)/[검증](../../evidence/runtime-release-source-v0439-2026-10-08.json).
+기존 ReleaseOutbox 원문/ACK/relay와 같은 FIRST 엔진을 재사용해 release existing-only/current·명시 initialize·운영 CLI를 연결했다.
+부분/유실·교체·중앙 receipt rollback은 수리/재생성하지 않는다. metadata/빈 outbox/ACK는 native 권위가 아니다.
+고정1,327·관련14파일 source/새 offline prefix 각각581 수집/실행/통과·신규186·raw ID581 동일다.
+전체12,105는 수집만·TEST bridge/공식 all-child 여정/전체 회귀는 미수용이다.
+actual RO는 두 node Ready/제품435·같은 tenant Unknown 노출1/eligible0·release source0·원래 key/source/S1/pin 보존이다.
+새 host/resource/source/키/rollout·GPU/반환/정산 수용0·보존35DB 접촉0이다. 제품435/node436에439를 배포하지 않았다.
+다음 원래 독립 issuer/custody/집행·해당 실행 증거의 공식 연결/현재 중앙 심사→same 적격 signed custody/LWS
+→actual GPU/전체 반환/비영 정산·멀티노드→same P2/P3/RC다. 첫 배포판은 미완료다.
+완료한 FIRST/material을 반복하거나 같은 승인 재질문·NET_ADMIN/NET_RAW 확대·새 tenant/project/SQL 우회를 하지 않는다.
+
+**이력 개발 v0.438 / actual 제품 image v0.435·actual AMD node capsule v0.436 / DB schema062:**
 
 [설계](../../design/runtime-release-material-v0438.md)/[검증](../../evidence/runtime-release-material-v0438-2026-10-08.json).
 release-only CLI가 같은 material 엔진·원래 중앙 CAS/멱등·감사를 재사용한다. 세 capability의 key/token/등록 원문은 분리한다.

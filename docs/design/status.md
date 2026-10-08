@@ -1,4 +1,24 @@
-# v0.438 현재 — 독립 release 자격 공급·실행 적격 조건 확인
+# v0.439 현재 — 독립 release 원문 FIRST·기존 이력 재개
+
+[설계](runtime-release-source-v0439.md)/[검증](../evidence/runtime-release-source-v0439-2026-10-08.json).
+기준 `34f906673bff676736e2d1d3eabc43dfd4774f3c`/개발439·actual 제품435/AMD capsule436/schema062.
+기존 ReleaseOutbox에 existing-only/pin/current를 추가하고 같은 FIRST 엔진의 닫힌 release 경로와 운영 CLI를 연결했다.
+schema/raw/ACK/quarantine·allocation 공개 profile/leaf/응답·현재 중앙 권한/relay·usage/release/원장/Credit은 유지한다.
+원문 유실·교체/alias·부분 생성·중앙 이력/receipt rollback은 재생성/수리하지 않는다. metadata/ACK는 native 권위가 아니다.
+고정1,327·관련14파일·신규186·source/새 offline prefix 각각 **581 수집/실행/통과**·raw ID581 동일다.
+원래4 Popen씩 terminal·190.943/174.579초·fail/error/skip0·제품 module367·Ruff/format1,163/mypy564다.
+SQL/lock63·원본11/동결45/native62/history·직전438 private167을 대조했다.
+전체463파일 **12,105는 수집만**·전체 회귀 실행/통과0·TEST bridge/공식 all-child 사용자 여정 미수용이다.
+초기165 중123통과/42실패는 wrapper NAME 공개 누락을 보정했다. 교정90 및 진단 결과는 최종 수에 합산하지 않는다.
+actual same gp_api native TLS/password RO·두 node Ready/API435·원래 key/source/S1/pin/capsule 보존 대조다.
+Credit 집행1/같은 tenant Unknown 노출1·eligible group0·allocation source1/session0·release source/session0·usage/ledger0이다.
+새 actual source/키/원문/host/resource/rollout·GPU/fence/정산 수용0·보존35DB 접촉0·Unknown 예약/hold1씩을 유지했다.
+다음 **P1-O3 원래 독립 issuer/custody/집행·해당 실행 증거의 공식 연결·현재 중앙 적격 심사**다.
+이어 same tenant 적격 signed custody/사용자 LWS→actual GPU/전체 반환/기존 중앙 비영 정산·멀티노드
+→ same P2→P3/RC·최종 전체 회귀다. 완료한 material/FIRST를 반복하지 않는다.
+첫 배포판 미완료·동일 승인 재질문/NET_ADMIN·NET_RAW 확대/SQL·timeout·새 tenant/project 우회 없음이다.
+
+# v0.438 이력 — 독립 release 자격 공급·실행 적격 조건 확인
 
 [설계](runtime-release-material-v0438.md)/[검증](../evidence/runtime-release-material-v0438-2026-10-08.json).
 기준 `f567f7ba9a241251649aa5cf210f2b255d9e3d3e`/개발438·actual 제품435/AMD capsule436/schema062.

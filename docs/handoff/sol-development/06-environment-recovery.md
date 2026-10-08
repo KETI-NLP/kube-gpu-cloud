@@ -1,6 +1,21 @@
 # 06 — 환경·보존·실제 시험·장애 복구 인계
 
-## v0.438 현재 — 적격 실행 조건·독립 자격 공급과 원래 원문 보존
+## v0.439 현재 — FIRST와 기존 release 원문 재개의 복구 경계
+
+[설계](../../design/runtime-release-source-v0439.md)/[검증](../../evidence/runtime-release-source-v0439-2026-10-08.json).
+개발439와 actual 제품435/schema062·AMD capsule436를 구분한다. actual 새439 배포·release source/키 생성0이다.
+같은 cluster/두 node UID·boot/Ready/API UID/current 권한을 확인하고 gp_api native TLS/password RO를 사용했다.
+Unknown 예약/hold1씩·같은 tenant Credit 집행1/노출1·eligible0·allocation source1/session0·release source/session0·usage/ledger0이다.
+원래 내구 key/token/material/source.json/SQLite/CA·네 S1/log/prefix·capsule433/436·mount/pin/부분 root를 보존했다.
+임시437 Pod/정책·operator stage 파일은 부재이고 runtime-custody도 부재다. 부재를 fence/물리 반환으로 해석하지 않는다.
+새 host/resource/rollout·DB writes/migrate·보존35DB 접촉0이다. 기존 승인 범위와 비교했고 같은 승인을 다시 묻지 않았다.
+release FIRST는 새 empty root만 명시 생성하며 실패/응답 유실/process death 뒤 partial root를 보존·거절한다.
+복구는 원래 source.json/pin/등록/key/token/SQLite를 existing-only로 연다. schema/scope/raw/ACK를 수리하지 않는다.
+원래 협력 issuer/relay가 접근을 직렬화해야 한다. path pin은 hostile root를 막는 OS lock이나 독립 반환 증거가 아니다.
+다음 원래 독립 issuer/custody/집행·해당 실행 증거와 기존 중앙 심사→same 적격 LWS/GPU/반환/정산→P1/P2/P3다.
+Unknown SQL/timeout 해제·새 tenant/project 우회·NET_ADMIN/NET_RAW 확대는 없다.
+
+## v0.438 이력 — 적격 실행 조건·독립 자격 공급과 원래 원문 보존
 
 [설계](../../design/runtime-release-material-v0438.md)/[검증](../../evidence/runtime-release-material-v0438-2026-10-08.json).
 actual 제품435/schema062·AMD capsule436·현재 같은 cluster/두 node UID/boot/Ready/API UID를 RO 대조했다.

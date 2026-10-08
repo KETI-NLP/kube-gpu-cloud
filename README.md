@@ -2,7 +2,14 @@
 
 **개발 인계:** [GPT-5.6-Sol High 상세 인계서](docs/handoff/sol-development/README.md)에서 전체 구조·현재 계약·구현 위치·남은 티켓·시험/환경 복구 안내를 읽는다. 기준 인계는 `bae0e6a` / v0.93 / schema053이고, 최신 구현은 status 상단과 `git log -1`을 따른다.
 
-현재 개발 v0.438/actual AMD node capsule436·제품 image435/schema062: [독립 release source 자격 공급](docs/design/runtime-release-material-v0438.md).
+현재 개발 v0.439/actual AMD node capsule436·제품 image435/schema062: [독립 release 원문의 FIRST·기존 이력 재개](docs/design/runtime-release-source-v0439.md).
+기존 ReleaseOutbox/relay·공유 FIRST 엔진으로 existing-only/current·운영 status/flush CLI를 연결했다. metadata/ACK는 native 권위가 아니다.
+관련 source/새 offline prefix 각각581 수집/실행/통과·신규186다. 전체12,105 수집만·첫 배포판 미완료다.
+actual RO는 같은 tenant Unknown 노출1/eligible0·release source0·원래 key/source/S1/pin 보존이다. 새 실제 배포/권위/정산 수용0이다.
+다음 원래 독립 issuer/custody/집행과 실행 증거의 공식 연결·중앙 심사→적격 signed custody/LWS→actual P1→same P2/P3/RC다.
+[최신 status](docs/design/status.md)/[검증](docs/evidence/runtime-release-source-v0439-2026-10-08.json)을 따른다.
+
+이력 개발 v0.438/actual AMD node capsule436·제품 image435/schema062: [독립 release source 자격 공급](docs/design/runtime-release-material-v0438.md).
 같은 밀봉 material 엔진·기존 중앙 CAS/멱등·감사로 release 키/token/고정 요청을 공급한다. metadata는 native 권위가 아니다.
 관련 source/새 offline prefix 각각369 수집/실행/통과·신규135다. 전체11,919 수집만·첫 배포판 미완료다.
 actual RO에서 같은 tenant Unknown Credit 노출1/eligible group0·release source0·원래 source/S1/pin 보존을 확인했다.

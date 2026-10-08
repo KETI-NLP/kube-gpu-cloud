@@ -1,6 +1,18 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
-## v0.438 현재 — 공급 엔진 재사용·원래 적격 조건 확인
+## v0.439 현재 — 공유 FIRST와 원문 재개의 분리
+
+[설계](runtime-release-source-v0439.md)/[검증](../evidence/runtime-release-source-v0439-2026-10-08.json).
+별도 설치기/회계기 대신 같은 FIRST 엔진과 ReleaseOutbox/relay를 재사용한다.
+자동 생성 default를 운영 복구로 사용하지 않고 명시 FIRST와 create=False 기존 원문 재개를 분리했다.
+키/등록/원문/pin/ACK·현재 중앙 심사를 유지하고 부분/유실 이력을 metadata로 수리하지 않는다.
+release FIRST에 아직 없는 실행 session이나 임의 freshness 입력을 추가하지 않았다. 실제 fact/head의 시간·적격성은 기존 중앙 책임이다.
+source/새 offline prefix 각각581 통과·신규186·전체12,105는 수집만이다.
+actual same RO에서 Unknown Credit 노출1/eligible0·원래 source/S1/pin 보존·release source0을 확인했다.
+다음 원래 독립 issuer/custody/집행과 해당 실행 증거의 공식 연결/현재 중앙 심사
+→same 적격 signed custody/LWS→actual P1→same P2/P3/RC다. guard 완화·새 tenant/project·SQL 우회는 없다.
+
+## v0.438 이력 — 공급 엔진 재사용·원래 적격 조건 확인
 
 [설계](runtime-release-material-v0438.md)/[검증](../evidence/runtime-release-material-v0438-2026-10-08.json).
 별도 키 저장기/회계기 대신 같은 material 엔진에 닫힌 release profile·wrapper를 연결했다.

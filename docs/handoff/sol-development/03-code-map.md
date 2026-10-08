@@ -1,6 +1,17 @@
 # 03 — 코드·시험 수정 위치 지도
 
-## v0.438 현재 — 같은 material 엔진과 release 전용 진입점
+## v0.439 현재 — 기존 release 원문/relay와 공유 FIRST
+
+[설계](../../design/runtime-release-source-v0439.md)/[검증](../../evidence/runtime-release-source-v0439-2026-10-08.json).
+`release_outbox`: create=False/current·원래 dev/inode/owner/mode·schema/등록/DELETE journal/서명/ACK·I/O 후 재검사다.
+`runtime_allocation_source_install`: 닫힌 kind별 profile/loader만 공유한다. allocation 공개 profile/leaf/응답은 유지한다.
+`runtime_release_source_install`: 명시 FIRST CLI·원래 등록/key/current auth/빈 catalog·atomic private root·부분 보존이다.
+`runtime_release_source`: existing-only 운영 source/로컬 current·인증 등록 전후 대조·기존 flush·status/flush CLI다.
+`test_release_outbox_existing`87/`test_runtime_release_source`99: 원문/ACK 유실·재시작·교체/alias·quarantine·FIRST 경쟁/process death·TLS/중앙 auth/revoke다.
+관련14파일 source/새 prefix 각각581 통과·전체12,105 수집만이다. 새 API/schema/uv.lock/원장/Credit/native 변경0이다.
+다음 원래 독립 issuer/custody/집행과 실제 실행 증거의 공식 연결/중앙 심사→actual P1/P2/P3다.
+
+## v0.438 이력 — 같은 material 엔진과 release 전용 진입점
 
 [설계](../../design/runtime-release-material-v0438.md)/[검증](../../evidence/runtime-release-material-v0438-2026-10-08.json).
 `runtime_allocation_material`의 내부 kind 분기만 공유한다. allocation 공개 함수/CLI의 profile/bytes는 그대로다.
