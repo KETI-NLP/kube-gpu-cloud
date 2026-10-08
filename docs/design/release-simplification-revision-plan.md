@@ -1,6 +1,18 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
-## v0.467 현재 — 원래 두 정리기를 조합·각 효과 양쪽 Owned 권한 검토
+## v0.468 현재 — 기존 공동 복구기를 공식 운영 CLI로 연결
+
+[설계](runtime-host-owned-command-v0468.md)/[검증](../evidence/runtime-host-owned-command-v0468-2026-10-09.json).
+새 fixture CLI/회계/journal/자격 발급기 대신 기존 공식 host-runtime의 Owned 전용3개 명령으로 연결했다.
+원래 read-only S1/signed refs/closed graph·원래 중앙 permission origin/kind와 기대 snapshot을 고정하고,
+private 입력/token/CA·명시 승인 actor의 identity를 deny-only current guard로 검토한다.
+inspect는 metadata-only·check는 현재 Owned·cleanup은 기존 GPU 뒤 CPU 정리만·Unknown/물리/정산 경계 유지다.
+관련162 수집/실행/통과(신규23 포함·단일 최종 실행·fail/error/skip0·539.95초)·중간 수 미가산이다.
+전체13,280 수집만/전수 실행0·실제 설치/whole-CRI/GPU 수용 아님·PG/API/UoW 실행0이다.
+다음 CRI 복구/오류·actual Pod/member·상속 launcher/caps/NNP/effective scoped runtime/CNI→actual GPU/비영 정산·멀티노드→same P2/P3/RC다.
+기존 pilot 보존·독립 설치457 유지·전역 partial primary 설치/조건 우회/선택 기능/목표 축소 없음이다.
+
+## v0.467 이력 — 원래 두 정리기를 조합·각 효과 양쪽 Owned 권한 검토
 
 [설계](runtime-host-owned-v0467.md)/[검증](../evidence/runtime-host-owned-v0467-2026-10-09.json).
 기존 S1/원래 signed refs·closed GPU graph/CPU recovery와 각 journal/lease/handler만 조합한다.

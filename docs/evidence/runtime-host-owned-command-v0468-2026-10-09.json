@@ -1,0 +1,232 @@
+{
+  "version": "v0.468",
+  "schema": "062",
+  "base_commit": "d1e3affa925dbc89f7ea003ca35fdeb868f762c6",
+  "evidence_level": "real local original signed CPU/GPU bootstraps, S1 SQLite/hash history, original flocks and harmless ELF; root/OS/BPF/native/current central permissions TEST; no PostgreSQL/API/UoW run",
+  "independent_install_preserving_old_pilot": true,
+  "installed_runtime_redeploy": 0,
+  "previous_image_node": "v0.455 not revalidated by this local increment",
+  "contract": {
+    "official_entrypoint": "gpu_platform_agent.runtime_gpu_host_runtime",
+    "commands": [
+      "--inspect-owned",
+      "--check-owned",
+      "--cleanup-owned"
+    ],
+    "private_closed_operator_input_pinned_files_and_exact_approved_current_actor": true,
+    "original_S1_readonly_no_new_startup_creator_or_source": true,
+    "all_original_signed_permission_origins_and_kinds_before_token_read": true,
+    "HTTPS_pinned_CA_and_existing_connect_address_no_redirect_contract": true,
+    "expected_original_snapshot_CAS_no_automatic_recapture": true,
+    "original_closed_CPU_GPU_joint_recovery_and_Owned_current_rights_reused": true,
+    "original_PIN_destination_only_no_scan_new_pin_or_legacy_conversion": true,
+    "retained_input_token_CA_identity_SHA_and_actor_pidfd_birth_deny_guard": true,
+    "deny_guard_not_positive_permission_provider": true,
+    "existing_GPU_cleanup_then_CPU_signed_handlers_journals_only": true,
+    "Known_output_loss_reopen_no_native_reissue": true,
+    "Unknown_stop_Create_not_resolved_by_timeout_SQL_or_command_success": true,
+    "sanitized_metadata_only_no_secret_path_or_exception_output": true,
+    "exit_codes": {
+      "0": "command contract satisfied",
+      "1": "closed rejection",
+      "2": "recorded cleanup incomplete/Unknown"
+    },
+    "actual_launcher_namespace_entry_or_kubelet_CRI_restart_accepted": false,
+    "new_SQL": 0,
+    "new_accountant": 0,
+    "new_journal_or_key": 0,
+    "new_positive_provider": 0,
+    "execution_enabled": false,
+    "parent_stopped": false,
+    "root_detached": false,
+    "physical_release_verified": false,
+    "settlement_authorized": false
+  },
+  "results": {
+    "related_collected": 162,
+    "related_executed": 162,
+    "related_passed": 162,
+    "related_files": 5,
+    "new_cases": 23,
+    "fail": 0,
+    "error": 0,
+    "skip": 0,
+    "one_all_green_run": true,
+    "junit_seconds": 539.92,
+    "whole_collected": 13280,
+    "whole_files": 492,
+    "whole_executed": 0,
+    "installed_executed": 0,
+    "PostgreSQL_API_UoW_executed": 0,
+    "fixture_parent_empty": true,
+    "retained35DB_contact": 0,
+    "earlier_results_not_added": true,
+    "checks": {
+      "ruff": "All checks passed!",
+      "format": "3 files already formatted",
+      "mypy": "Success: no issues found in 2 source files",
+      "descriptor": "CRI upstream schema and generated descriptor: current",
+      "source_sha256": {
+        "packages/agent/src/gpu_platform_agent/runtime_host_owned_command.py": "c697482083ac8952fa4db5efc5cd5415ed79d9418012431db4e5d7a6ae104efe",
+        "packages/agent/src/gpu_platform_agent/runtime_gpu_host_runtime.py": "8dd130cfbdb95058ad4ff0e462dab42185192fa3cd2e9b8dd18acc93b76d4c16",
+        "tests/test_runtime_host_owned_command.py": "74d2f7f07dc3e71868aba7dcab7aaf569d69091453fade585a3516f665c8b807"
+      }
+    }
+  },
+  "preservation": {
+    "SQL_and_lock": 63,
+    "original_documents": 11,
+    "frozen_files": 45,
+    "native_unchanged": 64,
+    "prior_private_references": 21,
+    "historical_raw_preserved": true,
+    "retained35DB_contact": 0
+  },
+  "intermediate_results": {
+    "initial_stderr_capture_passed": 2,
+    "initial_stderr_capture_failed": 1,
+    "corrected_20_case_run_passed": 20,
+    "extra_3_case_pre_audit_run_passed": 3,
+    "extra_3_case_pre_audit_accepted": false,
+    "pre_audit_actor_case": "missing TEST replace import gave general closed exception instead of actual actor mutation",
+    "correction": "import repaired and actual actor mutation/different identity asserted",
+    "interrupted_initial_related_run_passed": 1,
+    "interrupted_initial_related_run_accepted": false,
+    "strengthened_actor_recheck_passed": 1,
+    "strengthened_actor_recheck_deselected": 22,
+    "original_PIN_constructor_test_is_explicit_BPF_emulation_not_actual_current_or_fence": true,
+    "all_intermediate_counts_excluded_from_final": true,
+    "final_CPU_and_GPU_OS_adapters_are_explicit_TEST": true
+  },
+  "actual_activity": {
+    "cluster_requests": 0,
+    "cluster_resource_changes": 0,
+    "product_DB_contact": 0,
+    "retained35DB_contact": 0,
+    "PostgreSQL_API_UoW_executed": 0,
+    "runtime_host_install": 0,
+    "global_RKE2_kubelet_containerd_configuration_change": 0,
+    "actual_GPU_or_source_effects": 0,
+    "real_credentials_contact_or_output": 0,
+    "existing_pilot_Unknown_and_historical_signed_raw_unchanged": true,
+    "NET_ADMIN_NET_RAW_additional_question_unanswered_and_applied": 0
+  },
+  "remaining": {
+    "P1_O3": "CRI recovery/error boundary; pre-pinned Pod/member actual wire; inherited launcher/caps/NNP; effective scoped handler/two architecture artifacts/CNI/NP; same-install actual GPU/source raw/head-ACK/current and same LWS nonzero central settlement/claim and multinode",
+    "P2": "same independent installation full offline/API/CLI/worker/user failure/restart journey",
+    "P3": "same-install recovery/operations/RPO/RTO/release-candidate and whole regression",
+    "first_release_complete": false
+  },
+  "private_references": [
+    {
+      "path": "/tmp/gp468.tWhqlweN/accepted-collection.log",
+      "sha256": "29faa6e0bd9fd706c61a3e4f04d667a5292ce51075ffea06502db3b231a8e7f6",
+      "bytes": 18957
+    },
+    {
+      "path": "/tmp/gp468.tWhqlweN/accepted-tests.log",
+      "sha256": "73cff24ad95d1f0ef3a5f7efb66fa5605b02438885729e2d10d9c2d2dbcbe9ba",
+      "bytes": 1151
+    },
+    {
+      "path": "/tmp/gp468.tWhqlweN/accepted-tests.xml",
+      "sha256": "10bc8b25f3c54c70c8c99d059edf0f8aa20b8f5568d000da667e784b23ef397f",
+      "bytes": 24819
+    },
+    {
+      "path": "/tmp/gp468.tWhqlweN/audit.py",
+      "sha256": "5d21ee2e1f76f1274f200bcadb2aac28c0e5bf94ef923eb6d5c226e5f29e707a",
+      "bytes": 5970
+    },
+    {
+      "path": "/tmp/gp468.tWhqlweN/birth.log",
+      "sha256": "c4b2fb7610c37000d4c461569bb08d3a623f3ff0b3a7d1f20519998e2c48252e",
+      "bytes": 992
+    },
+    {
+      "path": "/tmp/gp468.tWhqlweN/birth.xml",
+      "sha256": "5f39a316f7e1b31610fa06c370fb56c85a41789045b2e2d65013c62ca4ca7113",
+      "bytes": 408
+    },
+    {
+      "path": "/tmp/gp468.tWhqlweN/documentation-validation.json",
+      "sha256": "bd1016217f4fd1ae962e81f792cf9f4879d611a27f6d783bcb5362188347a6ff",
+      "bytes": 183
+    },
+    {
+      "path": "/tmp/gp468.tWhqlweN/entrypoint-help.log",
+      "sha256": "0a18222094946d53d7b7f9cd7806e07fca1c2d90d59ca1722383dc25be90c7c9",
+      "bytes": 628
+    },
+    {
+      "path": "/tmp/gp468.tWhqlweN/extra.log",
+      "sha256": "6427e57f5da70c57ebddb7a74953876a39e0e28a111222f6f1e115730a33afce",
+      "bytes": 993
+    },
+    {
+      "path": "/tmp/gp468.tWhqlweN/extra.xml",
+      "sha256": "8fbf8d4e9205f28ab9ad3e087e822d2d30063285af04b7d385e4b80c24265001",
+      "bytes": 730
+    },
+    {
+      "path": "/tmp/gp468.tWhqlweN/final-tests.log",
+      "sha256": "dbc2b7c8c7d4e1d951cd26997efd6ca6e5c527e3f0c957253355b79c3158a8ad",
+      "bytes": 1097
+    },
+    {
+      "path": "/tmp/gp468.tWhqlweN/final-tests.xml",
+      "sha256": "751b1f4c3012bf55322aeac63c44acb70b0f5971845039551f8b73da0626b39c",
+      "bytes": 433
+    },
+    {
+      "path": "/tmp/gp468.tWhqlweN/full-collection.log",
+      "sha256": "16d297cfa73c08027e4dcb5ceee187397780eed776206f9ff6ea0070577d8cce",
+      "bytes": 3481014
+    },
+    {
+      "path": "/tmp/gp468.tWhqlweN/initial.log",
+      "sha256": "8957eb18a302f5a1b8437b1e3bdbe217efbe346e3b6670da4bc4a59c57f97cad",
+      "bytes": 2828
+    },
+    {
+      "path": "/tmp/gp468.tWhqlweN/initial.xml",
+      "sha256": "780af15feba9f8588d6082e52927cbc967abb6d10202952b3bc12449492211d0",
+      "bytes": 2283
+    },
+    {
+      "path": "/tmp/gp468.tWhqlweN/protection.json",
+      "sha256": "d0aa937278705e6071c752ee5af23a9b221350636a7a2e06763d6f12ee455e24",
+      "bytes": 200
+    },
+    {
+      "path": "/tmp/gp468.tWhqlweN/publication.py",
+      "sha256": "8d9e79325549650860a8965165b9c637708a17eb8cf983940d28ec4b7ddfb2d7",
+      "bytes": 4540
+    },
+    {
+      "path": "/tmp/gp468.tWhqlweN/related-collection.log",
+      "sha256": "c38e35c120c17523ac993ef63932987c1d614a70234149aa0ea744b275a162d2",
+      "bytes": 18608
+    },
+    {
+      "path": "/tmp/gp468.tWhqlweN/results.json",
+      "sha256": "1cb4e9c3b2809cc7c615d1e5b70b5b8f389d163708c680508b5cef6c670efae3",
+      "bytes": 1117
+    },
+    {
+      "path": "/tmp/gp468.tWhqlweN/static-checks.json",
+      "sha256": "a1584d5533f770676f196e34bb4bde0f88153f267b6db811cf631117d0db52d0",
+      "bytes": 630
+    },
+    {
+      "path": "/tmp/gp468.tWhqlweN/target2.log",
+      "sha256": "938e5788511b36c2e27c0f1ed84753b2999e3f9e40ea8ef4b867f22297e7b74f",
+      "bytes": 990
+    },
+    {
+      "path": "/tmp/gp468.tWhqlweN/target2.xml",
+      "sha256": "52360146c9984461803c30e966b7c6c08e89a3611b979bc3cdf905bbd7ce9f3b",
+      "bytes": 3269
+    }
+  ]
+}

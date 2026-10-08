@@ -1,0 +1,254 @@
+"""Official ORIGINAL Owned inspection/check/cleanup, never startup or adoption.
+
+Private operator declaration + original readonly S1/signatures + approved
+current actor. Existing joint recovery/central/native journals own all effects.
+No daemon/source/creator, input repair, Unknown retry, new journal or accountant.
+"""
+
+import hashlib
+import json
+import os
+from contextlib import ExitStack
+from datetime import UTC, datetime
+
+from gpu_platform_evidence import canonical, digest
+from gpu_platform_evidence.node_observation import sha, shape
+
+from gpu_platform_agent import runtime_bootstrap as bootstrap
+from gpu_platform_agent.authority_relay import AuthorityRemote, _read
+from gpu_platform_agent.cgroup_device_link import BpfCgroupDeviceLink
+from gpu_platform_agent.cgroup_device_link_pin import OriginalLinkPinPort
+from gpu_platform_agent.cgroup_devices import BpfDeviceKernel
+from gpu_platform_agent.runtime_cri_peer import KernelProcessHandle, ShimIdentity
+from gpu_platform_agent.runtime_gpu_host_plan import (
+    GPUHostRecoveryPlan,
+    check,
+    from_record,
+    identity,
+)
+from gpu_platform_agent.runtime_gpu_host_references import verify_inventory
+from gpu_platform_agent.runtime_gpu_host_runtime import _configured, _startup_inputs
+from gpu_platform_agent.runtime_host_owned import restore_owned_host
+from gpu_platform_agent.runtime_permission_reader import RuntimePermissionRemote, permission_origin
+from gpu_platform_agent.runtime_sandbox_host_reference import verify_reference
+from gpu_platform_agent.scoped_runc import DirectoryPin, file_identity, opened, path_parts
+from gpu_platform_agent.strict_json import decode_json
+
+PROFILE = "gpu-platform-original-host-owned-command/v1"
+COMMANDS = frozenset({"--inspect-owned", "--check-owned", "--cleanup-owned"})
+
+
+def now():
+    return datetime.now(UTC)
+
+
+class _Custody:
+    """Deny-only input/credential/actor guard in the existing checked clock.
+
+    This supplies no current permission/native/source facts. Every existing
+    central/native check still runs; metadata replacement interrupts progress.
+    """
+
+    def __init__(self, stack):
+        self.stack, self.files, self.actor, self.handle = stack, [], None, None
+        self.pid = os.getpid()
+
+    def retain(self, path, limit, *, private=True):
+        path_parts(path)
+        fd = self.stack.enter_context(opened(path, directory=False))
+        pin = file_identity(os.fstat(fd))
+        raw = _read(path, limit, private=private)
+        self.files.append((path, fd, pin, limit, private, hashlib.sha256(raw).hexdigest()))
+        self.current()
+        return raw
+
+    def approve(self, actor):
+        check(type(actor) is ShimIdentity and actor.pid == self.pid)
+        check(ShimIdentity.inspect_kernel(self.pid) == actor)
+        self.actor = actor
+        self.handle = KernelProcessHandle(actor)
+        self.stack.callback(self.handle.close)
+        self.current()
+
+    def current(self):
+        check(os.getpid() == self.pid)
+        for path, fd, pin, limit, private, expected in self.files:
+            check(file_identity(os.fstat(fd)) == pin)
+            with opened(path, directory=False) as current:
+                check(file_identity(os.fstat(current)) == pin)
+                raw = _read(path, limit, private=private)
+                check(hashlib.sha256(raw).hexdigest() == expected)
+                check(file_identity(os.fstat(current)) == pin)
+            check(file_identity(os.fstat(fd)) == pin)
+        if self.actor is not None:
+            check(self.handle is not None and self.handle.inspect() == self.actor)
+            check(ShimIdentity.inspect_kernel(self.pid) == self.actor)
+
+    def clock(self):
+        self.current()
+        return now()
+
+
+def inputs(value):
+    value = json.loads(canonical(value))
+    shape(value, "profile startup actor expected_snapshot_sha256 permissions")
+    check(value["profile"] == PROFILE)
+    value["startup"] = _startup_inputs(value["startup"])[0]
+    identity(value["actor"])
+    sha(value["expected_snapshot_sha256"])
+    p = value["permissions"]
+    shape(p, "origin kind token_file ca_file ca_sha256 connect_address")
+    permission_origin(p["origin"])
+    check(p["origin"] == p["origin"].rstrip("/"))
+    check(p["kind"] in {"allocation", "release"})
+    path_parts(p["token_file"])
+    check((p["ca_file"] is None) == (p["ca_sha256"] is None))
+    if p["ca_file"] is not None:
+        path_parts(p["ca_file"])
+        sha(p["ca_sha256"])
+    if p["origin"].startswith("https://"):
+        check(p["ca_file"] is not None)
+    else:
+        check(p["ca_file"] is p["connect_address"] is None)
+    if p["connect_address"] is not None:
+        from gpu_platform_agent.pinned_https import literal_address
+
+        literal_address(p["connect_address"])
+    return value
+
+
+def _originals(journal, value):
+    before = journal.host_read()
+    record = before["operations"].get("creator", {}).get("plan")
+    check(record is not None)
+    plan = from_record(record)
+    inventory = verify_inventory(journal, plan)
+    check(inventory["closed"] and inventory["members"])
+    cpu = verify_reference(journal, plan)
+    origins = []
+    for ref, field in [
+        (cpu, "sandbox_permissions"),
+        *[(r, "gpu_permissions") for r in inventory["members"]],
+    ]:
+        body = bootstrap.load(ref["directory"], ref["bootstrap_sha256"])[0]
+        p = body[field]
+        origins.append((p["origin"], p["transport_kind"]))
+    check(
+        all(
+            origin == (value["permissions"]["origin"], value["permissions"]["kind"])
+            for origin in origins
+        )
+    )
+    check(journal.host_read() == before)
+    return plan, inventory, cpu, before
+
+
+def _link_port(inventory):
+    """Only the ORIGINAL signed root destination; no scan/capture/mount/pin."""
+    root = inventory["root"]
+    body, key, native, _ = bootstrap.load(root["directory"], root["bootstrap_sha256"])
+    from gpu_platform_evidence import runtime_dispatch
+
+    from gpu_platform_agent.boundary_journal import SignedDispatchJournal
+
+    with SignedDispatchJournal(
+        root["directory"], root["binding"], key, contract=runtime_dispatch, create=False
+    ) as journal:
+        boundary = journal.state().get("gpu_kernel_boundary")
+        check(boundary is not None)
+        from gpu_platform_evidence.runtime_gpu_boundary import PIN_PROFILE
+
+        if boundary["attempt"]["profile"] != PIN_PROFILE:
+            return None  # Existing legacy graph contract; never convert a link.
+        destination = boundary["attempt"]["pin_destination"]
+        return OriginalLinkPinPort(
+            BpfCgroupDeviceLink(BpfDeviceKernel()),
+            destination["directory"],
+            DirectoryPin(**destination["directory_pin"]),
+            digest(root["binding"]),
+        )
+
+
+def execute(command, path):
+    check(command in COMMANDS)
+    with ExitStack() as stack:
+        custody = _Custody(stack)
+        value = inputs(decode_json(custody.retain(path, 2 * 1024**2), PROFILE))
+        actor = identity(value["actor"])
+        inspect = command == "--inspect-owned"
+        if not inspect:
+            custody.approve(actor)  # Before S1, native or credentials I/O.
+        journal, _, _, _ = _configured(value["startup"], readonly=True)
+        stack.callback(journal.close)
+        plan, inventory, cpu, snapshot = _originals(journal, value)
+        custody.current()
+        summary = dict(
+            profile=PROFILE,
+            command=command,
+            snapshot_sha256=digest(snapshot),
+            original_gpu_members=len(inventory["members"]),
+            sandbox_reference_sha256=digest(cpu),
+            inventory_sha256=digest(inventory),
+            current_owned_verified=False,
+            original_app_cleanup_recorded=False,
+            execution_enabled=False,
+            physical_release_verified=False,
+            settlement_authorized=False,
+            parent_stopped=False,
+            root_detached=False,
+        )
+        if inspect:
+            return summary
+        check(digest(snapshot) == value["expected_snapshot_sha256"])
+        GPUHostRecoveryPlan(plan, actor)
+        link = _link_port(inventory)
+        p = value["permissions"]
+        token = custody.retain(p["token_file"], 16384).decode().strip()
+        check(token and not any(c.isspace() for c in token))
+        if p["ca_file"] is not None:
+            ca = custody.retain(p["ca_file"], 1048576, private=False)
+            check(hashlib.sha256(ca).hexdigest() == p["ca_sha256"])
+        remote = RuntimePermissionRemote(
+            AuthorityRemote(
+                p["kind"],
+                p["origin"],
+                token,
+                ca_file=p["ca_file"],
+                ca_sha256=p["ca_sha256"],
+                connect_address=p["connect_address"],
+            ),
+            clock=custody.clock,
+        )
+        custody.current()
+        with restore_owned_host(
+            journal,
+            plan,
+            actor=actor,
+            permission_remotes={
+                r["binding"]["target_sha256"]: remote for r in inventory["members"]
+            },
+            sandbox_permission_remote=remote,
+            clock=custody.clock,
+            link_pin_port=link,
+        ) as owner:
+            custody.current()
+            summary["current_owned_verified"] = True
+            if command == "--cleanup-owned":
+                result = owner.cleanup()
+                summary["original_app_cleanup_recorded"] = result["original_app_cleanup_recorded"]
+                summary["cleanup"] = result
+            custody.current()
+        check(journal.host_read() == snapshot)
+        return summary
+
+
+def run(command, path):
+    try:
+        result = execute(command, path)
+        print(canonical(result).decode(), flush=True)
+        return (
+            2 if command == "--cleanup-owned" and not result["original_app_cleanup_recorded"] else 0
+        )
+    except Exception:
+        os.write(2, b"RuntimeHostOwnedCommandRejected\n")
+        return 1

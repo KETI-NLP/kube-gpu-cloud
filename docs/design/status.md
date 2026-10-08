@@ -1,4 +1,24 @@
-# v0.467 현재 — 같은 원래 CPU/GPU 공동 Owned 복구·GPU 앱 뒤 CPU 정리
+# v0.468 현재 — 원래 공동 Owned 복구의 공식 조회·검사·정리 명령
+
+[설계](runtime-host-owned-command-v0468.md)/[검증](../evidence/runtime-host-owned-command-v0468-2026-10-09.json).
+기존 pilot 보존·독립 설치457·schema062·actual image/node455 미재배포다.
+공식 host-runtime CLI에 inspect/check/cleanup-owned를 연결·같은 read-only S1/signed refs/closed graph·기존 공동 정리기를 재사용한다.
+private 운영 입력·기대 snapshot CAS·승인 actor/kernel/pidfd·원래 모든 permission origin/kind를 token IO 전에 검토한다.
+입력/token/CA identity/SHA·actor birth를 기존 checked clock의 deny-only guard로 고정·새 긍정 provider 없음이다.
+원래 signed PIN destination만 구성·Known 출력 유실 replay/Unknown exit2·경쟁 flock/부분 실패 보존이다.
+새 startup/source/creator/admission/key/journal/SQL/회계·parent-stop/root-detach/물리 반환/정산 권위 없음이다.
+관련5파일 **162 수집/실행/통과**(신규23 포함·단일 최종 실행·fail/error/skip0·539.95초)다.
+전체492파일 **13,280 수집만/전수 실행0**·installed 수용0·중간 결과 최종 수 미가산이다.
+Ruff/format3/mypy2/고정 CRI descriptor 통과·SQL/lock63/원본11/frozen45/native64/history/직전 private21 보존이다.
+실제 로컬 S1/signature/flocks/무해 ELF·root/OS/BPF/native/현재 권한 양성은 TEST·이번 PG/API/UoW 실행0·보존35DB/제품DB/클러스터 접촉0이다.
+초기 stderr 수집/TEST actor import 오류를 보정·actor 실제 변경 assertion 추가·보정 전 extra3과 중단1pass는 미수용/미가산이다.
+**다음 P1-O3:** CRI 복구/오류 경계·사전 Pod/member actual wire·상속 launcher/caps/NNP·유실/경쟁/재시작을 연결·시험한다.
+이 명령은 자동 host namespace 진입/whole-CRI/kubelet 재시작 수용이 아니다. effective scoped handler/두 architecture artifact/CNI·NP는 잔여다.
+부분15-method primary 설치/전역 RKE2 전환0·NET_ADMIN/NET_RAW 추가 미답변/적용0·동일 기존 승인 재질문 없음이다.
+같은 새 설치 actual GPU/source/raw/head-ACK/current→같은 LWS 비영 기존 중앙 정산/claim·멀티노드→same P2/P3/RC·전체 회귀다.
+첫 배포판 미완료·완료한 설치 반복/선택 기능/목표 축소·근거 없는 날짜 확정 없음이다.
+
+# v0.467 이력 — 같은 원래 CPU/GPU 공동 Owned 복구·GPU 앱 뒤 CPU 정리
 
 [설계](runtime-host-owned-v0467.md)/[검증](../evidence/runtime-host-owned-v0467-2026-10-09.json).
 기존 pilot 보존·독립 설치457·schema062·actual image/node455 미재배포다.

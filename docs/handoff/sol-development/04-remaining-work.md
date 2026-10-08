@@ -1,6 +1,24 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
-## v0.467 현재 — 원래 CPU/GPU 공동 복구 구현, 운영/CRI 실제 진입점 잔여
+## v0.468 현재 — 공식 원래 복구 명령 구현, CRI/실제 launcher 연결 잔여
+
+[설계](../../design/runtime-host-owned-command-v0468.md)/[검증](../../evidence/runtime-host-owned-command-v0468-2026-10-09.json).
+완료: 공식 inspect/check/cleanup-owned·private 입력/current actor/pidfd/credential custody·원래 signed origin/CAS·기존 공동 Owned 정리 재사용이다.
+원래 PIN 목적지/경쟁 owner/출력 유실 Known replay·Unknown 미완료·새 admission/회계/journal/권위 없음이다.
+관련5파일162 수집/실행/통과(신규23 포함·단일 최종 실행·fail/error/skip0·539.95초)·중간 결과 미가산이다.
+전체492파일13,280은 수집만/전수 실행0·Ruff/format3/mypy2/descriptor 및 보존 검사 통과다.
+실제 S1/signature/flocks/무해 ELF·Root/OS/BPF/현재 권한은 TEST·이번 PG/API/UoW 실행0·actual 재배포/클러스터/DB/GPU 수용0이다.
+
+1. **P1-O3 바로 다음 구현·시험:** CRI 복구/오류 경계·사전 Pod/member actual wire·상속 launcher/caps/NNP를 연결한다.
+   유실/부분 실패/경쟁/재시작을 시험·자동 host namespace 진입/전체 kubelet 복구를 이미 수용했다고 표시하지 않는다.
+2. **실제 연결:** 현재 primary/effective scoped handler·두 architecture artifact/CNI·NP를 UID/boot/권한/TTL로 대조·영향/롤백을 한정한다.
+   부분15-method primary/전역 RKE2 변경0·NET_ADMIN/NET_RAW 추가 미답변/적용0·기존 동일 승인 재질문 없음이다.
+3. **같은 신규 설치 P1→P2→P3:** 실제 GPU/source/raw/head-ACK/current·철회/반환→같은 LWS 비영 기존 중앙 정산/claim·멀티노드→
+   완전 offline/API·CLI·worker 사용자/실패/복구→RPO/RTO/운영/RC·전체 회귀다.
+
+기존 pilot/Unknown/source437/S1/PVC·보존35DB·SQL/lock/원본/동결/native/역사 원문 보존·선택 기능/목표 축소 없음이다.
+
+## v0.467 이력 — 원래 CPU/GPU 공동 복구 구현, 운영/CRI 실제 진입점 잔여
 
 [설계](../../design/runtime-host-owned-v0467.md)/[검증](../../evidence/runtime-host-owned-v0467-2026-10-09.json).
 완료: 같은 S1·원래 signed 참조/closed GPU graph·binding/group/generation/rank/Pod/boot·공동 flocks/현재 Owned 검토·GPU 앱 뒤 CPU 정리다.

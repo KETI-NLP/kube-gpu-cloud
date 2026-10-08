@@ -701,9 +701,17 @@ def main(argv=None):
     from gpu_platform_agent.nri_s1_pilot_admission import _private_json
 
     argv = sys.argv[1:] if argv is None else argv
+    if (
+        type(argv) is list
+        and len(argv) == 2
+        and argv[0] in {"--inspect-owned", "--check-owned", "--cleanup-owned"}
+    ):
+        from gpu_platform_agent.runtime_host_owned_command import run
+
+        return run(argv[0], argv[1])
     if argv == ["--help"]:
         print(
-            "gpu_platform_agent.runtime_gpu_host_runtime: --inspect PRIVATE_FILE | --serve PRIVATE_FILE | --inspect-execution PRIVATE_FILE | --serve-execution PRIVATE_FILE | --inspect-bootstrap PRIVATE_FILE | --serve-bootstrap PRIVATE_FILE | --inspect-bootstrap-host PRIVATE_ENVELOPE | --serve-bootstrap-host PRIVATE_ENVELOPE; original S1/SELF/PID1; v1/v2 metadata supervision is not GPU authority; explicit v3/v4 original services/RPC; node bootstrap/routing/host environment is not GPU authority"
+            "gpu_platform_agent.runtime_gpu_host_runtime: --inspect PRIVATE_FILE | --serve PRIVATE_FILE | --inspect-execution PRIVATE_FILE | --serve-execution PRIVATE_FILE | --inspect-bootstrap PRIVATE_FILE | --serve-bootstrap PRIVATE_FILE | --inspect-bootstrap-host PRIVATE_ENVELOPE | --serve-bootstrap-host PRIVATE_ENVELOPE | --inspect-owned PRIVATE_RECOVERY | --check-owned PRIVATE_RECOVERY | --cleanup-owned PRIVATE_RECOVERY; original S1/SELF/PID1; v1/v2 metadata supervision is not GPU authority; explicit v3/v4 original services/RPC; node bootstrap/routing/host environment is not GPU authority; Owned never creates or releases Credit"
         )
         return 0
     journal = manager = host = runtime = execution = None
