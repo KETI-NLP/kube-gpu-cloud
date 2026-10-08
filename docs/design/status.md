@@ -1,4 +1,23 @@
-# v0.454 현재 — original claim 정상 CAS·S1 intent/result 연결
+# v0.455 현재 — 최신 same-target API/worker·node 실제 갱신
+
+[설계](runtime-current-pilot-rollout-v0455.md)/[검증](../evidence/runtime-current-pilot-rollout-v0455-2026-10-08.json).
+기준 `19378c27490623209cc2e61471878a159c526418`/제품454/schema062·운영도구455 등록/신규10 case다. package/SQL/lock 변경0이다.
+exact 검증 wheel→offline image455→승인 TLS 반입→원래 Pod exit0/node ref-content→CPU smoke exit0/known UID 정리→공식 rollout dry-run/apply/rerun을 actual 완료했다.
+같은 API/worker3개 Ready·apply/rerun의 Pod/ReplicaSet/Deployment 신원이 같다. Secret 비release/DB·역할/OIDC/TLS/archive·PVC 보존이다.
+API TLS live/ready200·12 module SHA·receipt POST 무자격401/불완전422·두 source 무등록401이다. actual 권위 양성 입력0이다.
+승인 hostPID/Unconfined/세 capabilities/RO root/RW exact platform-parent로 새 node prefix에 once 설치했다. 663 payload/27 CLI·44 manifest 파일·최신 observer/claim/reader SHA·v3를 확인했다.
+Pod7863f446-30ac-430a-b4d9-f80161f8c9a0만 UID 정리했다. 기존 네 S1/log/prefix·433/436/452 capsule·source437 key/token/outbox·새 prefix actual 보존·system Pod/stage 부재다.
+신규10·고정1,369 중 운영도구/시험2만 변경·관련13파일 **source/새 complete prefix 각각384 수집/실행/통과**·fail/error/skip0·각 original4 Popen terminal이다.
+Ruff/format1,205/mypy587 통과·7제품31잠금 의존성/TEST bridge다. 전체482파일12,896은 수집만·최신 전체 실행0이다.
+예비 source384/installed381pass·3fail은 CLI child의 TEST dependency 누락이며 새 prefix frozen31 후 final 성공이다. 예비73/75/실패는 합산하지 않는다.
+최초 -f 미지정 build/반입 중 installer preflight/455 whitelist/제한환경 PID1-UID 거절도 terminal 실패로 보존한다. timeout을 재실행 권위로 해석하지 않는다.
+actual 중앙07:26:27→07:36:41 UTC RO 공통 집계 동일: Unknown 예약/hold1·exposed tenant1·적격0·allocation source1/session0·release0·usage/ledger0이다.
+두 노드/제품6Pod Ready·SQL/lock63·원본11/동결45/native62/history·454 private89/보존35DB0 유지다. 임시 반입 자격 복사본3만 삭제·원본/증거 보존이다.
+**다음 필수 P1-O3:** original CPU Unknown 충분한 native/custody 증거·정상 복구/current 중앙 적격→설치한 v3 pre-pin/독립 source·actual root/member/NVML 철회·재시작/VMM/DMA/부분·전체 반환.
+이어 same LWS 비영 기존 중앙 정산·normal claim actual E2E·멀티노드/진척·ETA/중지/drain→same P2 공식 여정→P3/RC·최종 전체 회귀다.
+배포/byte 설치는 allocation/fence/physical/claim/정산 수용이 아니다. 첫 배포판 미완료·same 승인 재질문/Unknown·새 tenant/project 우회·완료한 배포/local claim 반복 없음이다.
+
+# v0.454 이력 — original claim 정상 CAS·S1 intent/result 연결
 
 [설계](runtime-gpu-claim-release-v0454.md)/[검증](../evidence/runtime-gpu-claim-release-v0454-2026-10-08.json).
 기준 `32a3f2c`/개발454/schema062. 기존 v453 중앙 정산 읽기와 original Closed·독립 원문·root/end/ALL driver를 기존 S1/creator claim index에 연결했다.

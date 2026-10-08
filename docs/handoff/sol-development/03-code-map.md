@@ -1,6 +1,14 @@
 # 03 — 코드·시험 수정 위치 지도
 
-## v0.454 현재 — S1 claim intent/result·original CAS consumer
+## v0.455 현재 — 공식 rollout의 승인 버전·same node installer
+
+[설계](../../design/runtime-current-pilot-rollout-v0455.md)/[검증](../../evidence/runtime-current-pilot-rollout-v0455-2026-10-08.json).
+[기존 rollout](../../../scripts/update_release_pilot_runtime.py)에 승인455 추가·[기존 시험](../../../tests/test_update_release_pilot_runtime.py)에10 case 추가다.
+제품454 package는 동일하며 기존 TLS import/CPU smoke/installer·journal/CAS/멱등·현재 권한·중앙 usage/release·원장/Credit을 재사용한다.
+actual image/node455·663 payload/27 CLI·API12 module SHA·정상 배포를 확인했다. 새로운 source/key/daemon·회계/SQL/native 구현은 없다.
+관련13파일 양쪽384 final pass·전체12,896 수집만이다. 다음 actual original 증거/current 적격·v3/root/GPU/정산/claim→same P2/P3다.
+
+## v0.454 이력 — S1 claim intent/result·original CAS consumer
 
 [설계](../../design/runtime-gpu-claim-release-v0454.md)/[검증](../../evidence/runtime-gpu-claim-release-v0454-2026-10-08.json).
 [계약](../../../packages/evidence/src/gpu_platform_evidence/runtime_gpu_claim_release.py)/[기존 replay](../../../packages/evidence/src/gpu_platform_evidence/runtime_dispatch.py)에 immutable intent/result를 추가했다.

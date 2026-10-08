@@ -1,6 +1,18 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
-## v0.454 현재 — local 정상 claim lifecycle 완료·actual P1 다음
+## v0.455 현재 — 최신 same-target 배포 완료·actual P1-O3 다음
+
+[설계](../../design/runtime-current-pilot-rollout-v0455.md)/[검증](../../evidence/runtime-current-pilot-rollout-v0455-2026-10-08.json).
+actual API/worker image455·node455 제품454/663 payload/27 CLI를 공식 배포·CAS/멱등·TLS/해시·CPU smoke·UID 정리로 확인했다.
+관련13파일 양쪽384 final pass·신규10·전체12,896 수집만이다. Unknown 예약/hold1·적격0·usage/ledger0 유지다.
+
+1. **다음 필수 actual P1-O3:** 원래 CPU Unknown의 충분한 native/custody 증거·정상 복구/current 중앙 적격→설치한 v3 original pre-pin/독립 source·actual root/member/NVML 철회·재시작/VMM/DMA/부분·전체 반환.
+2. **same 사용자 P1:** LWS 비영 기존 중앙 정산·normal claim actual E2E·멀티노드 학습/추론/진척·ETA/중지/drain.
+3. **same P2→P3:** 공식 offline TLS/분리 DB/migrate→owner bootstrap→check/API·CLI·worker 여정→운영/장애/upgrade/backup-restore/RPO-RTO/RC·최종 고정 전체 회귀.
+
+완료한 최신 배포/byte 설치/local claim·reader/O1/O2 반복·same 승인 재질문·Unknown/새 tenant/project 우회 없음이다. 첫 팀 배포판 미완료다.
+
+## v0.454 이력 — local 정상 claim lifecycle 완료·actual P1 다음
 
 [설계](../../design/runtime-gpu-claim-release-v0454.md)/[검증](../../evidence/runtime-gpu-claim-release-v0454-2026-10-08.json).
 original Closed/독립 원문/current native·중앙 receipt를 기존 S1 intent/result·creator claim CAS에 연결했다. local 실패/경쟁/SQLite reopen·mTLS 시험이다.

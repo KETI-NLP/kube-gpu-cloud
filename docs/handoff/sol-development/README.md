@@ -1,6 +1,15 @@
 # GPT-5.6-Sol High 개발 인계서
 
-## v0.454 현재 — 정상 claim CAS·원래 S1 intent/result
+## v0.455 현재 — 최신 same pilot 배포·중앙 actual 연결
+
+[설계](../../design/runtime-current-pilot-rollout-v0455.md)/[검증](../../evidence/runtime-current-pilot-rollout-v0455-2026-10-08.json).
+기준 `19378c2`/제품454/schema062. actual API/worker image455·node455의663 payload/27 CLI를 공식 절차로 설치·검증·UID 정리했다.
+운영도구455 등록/신규10·고정1,369 중2만 변경·관련 source/새 prefix 각각384 수집/실행/통과·전체12,896 수집만이다.
+TLS200·receipt route 거절·원문/키 보존과 중앙 Unknown/hold1·적격0·usage/ledger0를 확인했다. GPU/비영 정산 수용과 구분한다.
+다음 original 증거/정상 복구/current 적격·v3/root/GPU/LWS 정산·claim/멀티노드→same P2→P3/RC다.
+첫 배포판 미완료·동일 승인 재질문·완료한 배포/byte/local claim 반복·Unknown/새 tenant 우회 없음이다.
+
+## v0.454 이력 — 정상 claim CAS·원래 S1 intent/result
 
 [설계](../../design/runtime-gpu-claim-release-v0454.md)/[검증](../../evidence/runtime-gpu-claim-release-v0454-2026-10-08.json).
 기준 `32a3f2c`/개발454/schema062. original native/current·중앙 receipt를 기존 journal과 claim index에 연결했다. 새 회계/Unknown 해제 없음이다.

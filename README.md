@@ -1,6 +1,14 @@
 # GPU Platform — Python API/CLI 개발 저장소
 
-## v0.454 현재 — 기존 S1·원래 claim 정상 lifecycle
+## v0.455 현재 — 최신 API/worker·노드의 같은 pilot 실제 배포
+
+[설계](docs/design/runtime-current-pilot-rollout-v0455.md)/[검증](docs/evidence/runtime-current-pilot-rollout-v0455-2026-10-08.json).
+기준 `19378c2`/제품454/schema062. 실제 API·worker3개 image455 Ready·정상 CAS/멱등 검증·노드663 payload/27 CLI 설치와 UID 정리를 완료했다.
+최신 중앙 receipt endpoint 무자격401/불완전422·TLS200·원문/키/outbox 보존을 확인했다. byte/CPU smoke는 GPU 권위나 비영 정산 수용이 아니다.
+신규10·관련13파일 source/새 prefix 각각384 수집/실행/통과다. 전체12,896은 수집만이다. Unknown 예약/hold1·적격0·usage/ledger0 유지다.
+다음 original 증거/정상 복구/current 적격→actual v3/root/GPU/LWS 정산·claim/멀티노드→same P2→P3/RC다. 첫 배포판 미완료다.
+
+## v0.454 이력 — 기존 S1·원래 claim 정상 lifecycle
 
 [설계](docs/design/runtime-gpu-claim-release-v0454.md)/[검증](docs/evidence/runtime-gpu-claim-release-v0454-2026-10-08.json).
 기존 중앙 수용 읽기·original native/독립 원문을 S1 intent→현재성 재검사→claim CAS→result에 연결했다. 새 회계·Unknown 해제·GPU 물리 반환 추정 없음이다.

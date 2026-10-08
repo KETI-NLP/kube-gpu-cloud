@@ -1,6 +1,15 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
-## v0.454 현재 — 정상 정산 후 claim 정리·동일 journal 재사용
+## v0.455 현재 — 공식 최신 배포·같은 도구/설치물 재사용
+
+[설계](runtime-current-pilot-rollout-v0455.md)/[검증](../evidence/runtime-current-pilot-rollout-v0455-2026-10-08.json).
+이미 승인한 같은 scope에 공식 TLS import·CPU smoke·rollout/CAS/멱등·offline installer를 재사용해 제품454를 image/node455에 actual 배포했다.
+운영도구 승인455 등록과 실패/응답 유실/철회/보존10 case만 추가했다. 권한·회계·Unknown 경계 완화/새 도구 없음이다.
+반입 객체와 installer는 같은 namespace에서 순서대로 다루고 original terminal/known UID를 사용한다. build는 Containerfile을 명시한다.
+actual 중앙 Unknown/hold1·적격0 유지·관련 양쪽384 final pass·전체12,896 수집만이다.
+다음은 완료한 배포 반복이 아니라 original 증거/current 적격·actual GPU/root/member/중앙 정산·claim→same P2→P3/RC다. 첫 배포판 미완료다.
+
+## v0.454 이력 — 정상 정산 후 claim 정리·동일 journal 재사용
 
 [설계](runtime-gpu-claim-release-v0454.md)/[검증](../evidence/runtime-gpu-claim-release-v0454-2026-10-08.json).
 이미 수용된 동일 실행의 정상 claim 해제를 기존 central reader·S1/creator index로 처리한다. 새 allocator/회계기·Unknown bypass 없음이다.

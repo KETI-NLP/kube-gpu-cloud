@@ -1,6 +1,18 @@
 # 06 — 환경·보존·실제 시험·장애 복구 인계
 
-## v0.454 현재 — original claim CAS의 내구 복구·history 경계
+## v0.455 현재 — actual 최신 prefix·원래 이력 보존
+
+[설계](../../design/runtime-current-pilot-rollout-v0455.md)/[검증](../../evidence/runtime-current-pilot-rollout-v0455-2026-10-08.json).
+actual API/worker image455/제품454·새 prefix `/var/lib/gpu-platform/runtime-pilot-ad9467ce714293ed08e9f559a3d12e86`/663 payload를 공식 설치했다.
+installer Pod7863f446-30ac-430a-b4d9-f80161f8c9a0만 UID 정리했다. 네 original S1/log/prefix·433/436/452 capsule·source437 material/key/token/outbox·새 설치물 hash를 actual 대조했다.
+system Pod/임시 stage 부재·새 S1/custody/daemon 없음이다. 원래 allocation/claim·GPU/fence/physical authority를 adoption/재구성하지 않았다.
+Secret nonrelease/DB·역할/TLS/OIDC/archive·두 PVC 보존·rollout apply/rerun Pod/ReplicaSet/Deployment 동일·current TLS200이다.
+actual gp_api TLS READ ONLY 전후 Unknown/hold1·적격0·usage/ledger0 동일이다. SQL/timeout·새 tenant/project 우회는 없다.
+temporary 반입 자격 copies3만 삭제·원본/비공개 증거 유지·secure erasure/recovery 보장 없음이다. installed TEST dependency 실패381/3와 성공final384를 각각 보존한다.
+관련 양쪽384 final pass·전체12,896 수집만·SQL/lock63·원본11/동결45/native62/history·454 private89·보존35DB0 유지다.
+다음 original 충분한 native 증거/정상 복구/current 적격→v3 actual 집행/GPU 반환/비영 정산·claim 수용이다. byte 설치를 전체 host 복구/GPU 권위로 취급하지 않는다.
+
+## v0.454 이력 — original claim CAS의 내구 복구·history 경계
 
 [설계](../../design/runtime-gpu-claim-release-v0454.md)/[검증](../../evidence/runtime-gpu-claim-release-v0454-2026-10-08.json).
 원래 owner/lease/native handles·같은 metadata→S1 잠금 아래 immutable intent/result를 보존한다. 새 owner의 빈 index를 adopt하지 않는다.

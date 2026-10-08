@@ -1,6 +1,18 @@
 # 05 — 개발·시험·빌드·증거 기록 실행 안내
 
-## v0.454 현재 — 고정 claim lifecycle·실패/경쟁/SQLite 재열기
+## v0.455 현재 — actual 공식 배포·고정384 final 회귀
+
+[설계](../../design/runtime-current-pilot-rollout-v0455.md)/[검증](../../evidence/runtime-current-pilot-rollout-v0455-2026-10-08.json).
+private actual `/tmp/gp455.iV37aa6j`/image `/tmp/gp455image.vxH1xJ9Q`/final `/tmp/gp455final.9iU3q7ef`다.
+현재 scope→offline image663 payload/31잠금 의존성/27 CLI→TLS 반입/원래 Pod exit0→node ref-content→CPU smoke/UID 정리→공식 rollout dry-run/apply/rerun→API TLS/12 module/receipt deny 확인이다.
+같은 승인 host 조합의 once-only node 설치→663 payload/27 CLI/해시/v3→UID 정리→기존 S1/log/key/outbox·새 prefix 보존/임시 stage 부재→중앙 RO 전후 집계 대조다.
+관련13파일 final source/새 complete prefix **각각384 수집/실행/통과**·각 original4 Popen terminal/JUnit·제품 prefix·TEST bridge를 확인한다.
+raw ID380 동일·기존 random X5094개만 원래 SAN IP/CA/유효기간으로 대조해 semantic384 동일·raw/JUnit 보존이다.
+예비 source384/installed381pass·3fail은 dependency 없는 TEST CLI child이며 새 final frozen31 설치 후 성공이다. 예비73/75와 실패를 final에 합산하지 않는다.
+최초 build -f 누락·반입 중 preflight·승인455 미등록·제한환경 PID1/UID 실패도 terminal로 보존한다. original handle 종료 전 재실행하지 않는다.
+Ruff/format1,205/mypy587 통과·전체482파일12,896 **수집만/전체 실행0**이다. 이번 GPU/native 양성/비영 정산/멀티노드/P2/P3/RC 수용0·보존35DB0이다.
+
+## v0.454 이력 — 고정 claim lifecycle·실패/경쟁/SQLite 재열기
 
 [설계](../../design/runtime-gpu-claim-release-v0454.md)/[검증](../../evidence/runtime-gpu-claim-release-v0454-2026-10-08.json).
 private `/tmp/gp454.X022XgZg`: 고정1,369·신규31·관련27파일776·source/새 prefix 각각 original6 Popen·최종 실제 수는 검증 JSON이다.
