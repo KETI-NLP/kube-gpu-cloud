@@ -1,6 +1,17 @@
 # 06 — 환경·보존·실제 시험·장애 복구 인계
 
-## v0.462 현재 — 단계별 실행은 같은 원래 custody에 한정
+## v0.463 현재 — ingress 상속 custody·확정 응답과 Unknown 구분
+
+[설계](../../design/runtime-kubelet-ingress-v0463.md)/[검증](../../evidence/runtime-kubelet-ingress-v0463-2026-10-08.json).
+사전 고정 원래 kubelet/Go child pidfd·creator socketpair를 같은 실행에 한 번 retain한다. 재생성/re-enrollment로 failed 포트를 복구하지 않는다.
+client 응답 유실은 원래 확정 metadata/current로만 재조회한다. 원래 native RPC 유실/whole-owner loss는 기존 Unknown/signed Owned 복구 경계다.
+close는 채널만·borrowed pidfds/native/source/예약/Credit/slot은 보존한다. 신호 중단은 같은 FD의 읽기 관측만 bounded 재검사하며 native/Send 재발행0이다.
+이번 actual cluster/host 설치/DB/GPU/source/key/자격 접촉·변경0·image/node455 미재배포다. 기존 pilot/새 설치457/source458/scope459 보존이다.
+private `/tmp/gp463.csFU6lwp` 실패/JUnit/stack/trace/최종 audit는 보존한다. PostgreSQL 필요 없음·보존35DB0·SQL/lock63/원본11/frozen45/history/직전16 보존이다.
+다음 실제 전환 전 scope TTL/신원/권한·effective primary endpoint/두 node artifact/CNI·NP를 대조한다. 현재3-method ingress를 primary로 설치하지 않는다.
+전역 RKE2/containerd 변경은 기존 Pod 영향과 롤백을 별도로 한정한다. NET_ADMIN/NET_RAW 추가 미답변·적용0·기존 승인 재질문 없음이다.
+
+## v0.462 이력 — 단계별 실행은 같은 원래 custody에 한정
 
 [설계](../../design/runtime-kubelet-stages-v0462.md)/[검증](../../evidence/runtime-kubelet-stages-v0462-2026-10-08.json).
 새 조정기 prepare/Run/Create/Start는 같은 owner/lease/source/socket을 보존한다. 응답 유실에 새 객체/프로세스로 RPC를 재발행하지 않는다.

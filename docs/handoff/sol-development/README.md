@@ -1,6 +1,15 @@
 # GPT-5.6-Sol High 개발 인계서
 
-## v0.462 현재 — 원래 owner의 단계별 CRI 실행 연결
+## v0.463 현재 — kubelet ingress와 원래 same-owner 실행 연결
+
+[설계](../../design/runtime-kubelet-ingress-v0463.md)/[검증](../../evidence/runtime-kubelet-ingress-v0463-2026-10-08.json).
+사전 고정 원래 kubelet pidfd/상속 listener→Go/원래 Python creator→기존 세 CRI 단계·확정 응답 재조회/current를 구현했다.
+신규50/관련288 pass·Go race14최상위(helper1)/13subcase 별도·전체13,069 수집만이다.
+원래 RPC 유실/Unknown/native 재발행0·중앙 회계/SQL/권한 불변·SIGURG 읽기 관측만 bounded 보정이다.
+actual image/node455 미재배포·실제 kubelet/GPU/LWS 정산0·기존 pilot/새 설치457 보존이다.
+다음 같은 owner CRI lifecycle/Owned 복구·실제 kubelet/member/런처·CNI/native→GPU 비영 정산/멀티노드→same P2/P3/RC다. 첫 배포판 미완료다.
+
+## v0.462 이력 — 원래 owner의 단계별 CRI 실행 연결
 
 [설계](../../design/runtime-kubelet-stages-v0462.md)/[검증](../../evidence/runtime-kubelet-stages-v0462-2026-10-08.json).
 기존 pilot 보존·독립 설치457 기준을 유지한다. 기존 조정기에 prepare/Run/Create/Start same-owner 연결 지점을 구현했다.

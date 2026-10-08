@@ -1,0 +1,233 @@
+// An inherited-listener CRI ingress. Python retains the original execution.
+// No enrollment, runtime factory, source, journal, native effect, or accounting.
+package main
+
+import (
+	"bytes"
+	"crypto/rand"
+	"errors"
+	"fmt"
+	"io"
+	"net"
+	"os"
+	"strconv"
+	"sync"
+	"time"
+
+	"golang.org/x/sys/unix"
+	"google.golang.org/grpc"
+	"google.golang.org/grpc/codes"
+	"google.golang.org/grpc/status"
+	"gpu-platform-runtime-native/creatorport"
+)
+
+const maximum = 32768
+const header = 25
+
+var magic = []byte("GPCRI1\x00\x00")
+var unavailable = status.Error(codes.Unavailable, "RuntimeKubeletOutcomeUnavailable")
+
+func live(fd int) bool {
+	for attempt := 0; attempt < 8; attempt++ {
+		ready, err := unix.Poll([]unix.PollFd{{Fd: int32(fd), Events: unix.POLLIN}}, 0)
+		if err == unix.EINTR {
+			continue
+		}
+		return err == nil && ready == 0 && unix.PidfdSendSignal(fd, 0, nil, 0) == nil
+	}
+	return false
+}
+
+// Preserve the actual CRI protobuf bytes. Python validates complete approved
+// requests, not just hashes or a partial image/member field projection.
+type rawCodec struct{}
+
+func (rawCodec) Name() string { return "proto" }
+func (rawCodec) Marshal(v interface{}) ([]byte, error) {
+	p, ok := v.(*[]byte)
+	if !ok || p == nil || len(*p) > maximum {
+		return nil, errors.New("RuntimeKubeletWireRejected")
+	}
+	return append([]byte(nil), (*p)...), nil
+}
+func (rawCodec) Unmarshal(raw []byte, v interface{}) error {
+	p, ok := v.(*[]byte)
+	if !ok || p == nil || len(raw) > maximum {
+		return errors.New("RuntimeKubeletWireRejected")
+	}
+	*p = append([]byte(nil), raw...)
+	return nil
+}
+
+type bridge struct {
+	mu           sync.Mutex
+	fd, parentFD int
+	lost         bool
+}
+
+// EINTR before a seqpacket is received consumed no reply. Continue observing
+// the SAME pending nonce/FD, never re-send the dispatched request. The original
+// absolute observation deadline and an eight-attempt limit both stay bounded.
+func observeReply(fd int, reply, oob []byte, recv func(int, []byte, []byte, int) (int, int, int, unix.Sockaddr, error)) (int, int, int, error) {
+	deadline := time.Now().Add(70 * time.Second)
+	for attempt := 0; attempt < 8; attempt++ {
+		remaining := time.Until(deadline)
+		if remaining <= 0 {
+			return 0, 0, 0, unix.EAGAIN
+		}
+		timeout := unix.NsecToTimeval(remaining.Nanoseconds())
+		if err := unix.SetsockoptTimeval(fd, unix.SOL_SOCKET, unix.SO_RCVTIMEO, &timeout); err != nil {
+			return 0, 0, 0, err
+		}
+		n, count, flags, _, err := recv(fd, reply, oob, unix.MSG_CMSG_CLOEXEC)
+		if err == unix.EINTR && n <= 0 && count == 0 {
+			continue
+		}
+		return n, count, flags, err
+	}
+	return 0, 0, 0, unix.EINTR
+}
+
+func (b *bridge) handle(_ interface{}, stream grpc.ServerStream) error {
+	method, ok := grpc.MethodFromServerStream(stream)
+	var operation byte
+	switch method {
+	case "/runtime.v1.RuntimeService/RunPodSandbox":
+		operation = 1
+	case "/runtime.v1.RuntimeService/CreateContainer":
+		operation = 2
+	case "/runtime.v1.RuntimeService/StartContainer":
+		operation = 3
+	default:
+		return status.Error(codes.Unimplemented, "RuntimeKubeletMethodUnavailable")
+	}
+	if !ok || creatorport.Current(stream.Context()) != nil {
+		return unavailable
+	}
+	var raw, extra []byte
+	if stream.RecvMsg(&raw) != nil || stream.RecvMsg(&extra) != io.EOF {
+		return unavailable // Unary only; never dispatch an extra stream message.
+	}
+	b.mu.Lock()
+	defer b.mu.Unlock()
+	if b.lost || stream.Context().Err() != nil || creatorport.Current(stream.Context()) != nil || !live(b.parentFD) {
+		return unavailable
+	}
+	nonce := make([]byte, 16)
+	if _, err := rand.Read(nonce); err != nil {
+		return unavailable
+	}
+	request := append(append(append([]byte(nil), magic...), nonce...), operation)
+	request = append(request, raw...)
+	n, err := unix.SendmsgN(b.fd, request, nil, nil, 0)
+	if err != nil || n != len(request) {
+		b.lost = true // Unknown dispatch, not permission to retry/restart/free.
+		return unavailable
+	}
+	reply := make([]byte, maximum+header+1)
+	oob := make([]byte, 128)
+	n, count, flags, err := observeReply(b.fd, reply, oob, unix.Recvmsg)
+	if count > 0 {
+		messages, _ := unix.ParseSocketControlMessage(oob[:count])
+		for _, m := range messages {
+			if m.Header.Level == unix.SOL_SOCKET && m.Header.Type == unix.SCM_RIGHTS {
+				fds, _ := unix.ParseUnixRights(&m)
+				for _, fd := range fds {
+					unix.Close(fd)
+				}
+			}
+		}
+	}
+	if err != nil || count != 0 || flags&(unix.MSG_TRUNC|unix.MSG_CTRUNC) != 0 || n < header || n > maximum+header || !bytes.Equal(reply[:8], magic) || !bytes.Equal(reply[8:24], nonce) || reply[24] > 1 || (reply[24] == 1 && n != header) {
+		b.lost = true
+		return unavailable
+	}
+	if reply[24] == 1 || stream.Context().Err() != nil || creatorport.Current(stream.Context()) != nil || !live(b.parentFD) {
+		return unavailable
+	}
+	response := reply[header:n]
+	return stream.SendMsg(&response) // Client response loss never repeats dispatch.
+}
+
+func inherited(raw string) (int, error) {
+	fd, err := strconv.Atoi(raw)
+	if err != nil || strconv.Itoa(fd) != raw || fd <= 2 || int64(fd) > 1<<31-1 {
+		return 0, errors.New("RuntimeKubeletInheritedFDRejected")
+	}
+	return fd, nil
+}
+
+func run() error {
+	if len(os.Args) != 4 {
+		return unavailable
+	}
+	fds := make([]int, 3)
+	for i, raw := range os.Args[1:] {
+		fd, err := inherited(raw)
+		if err != nil {
+			return unavailable
+		}
+		fds[i] = fd
+		for j := 0; j < i; j++ {
+			if fds[j] == fd {
+				return unavailable
+			}
+		}
+	}
+	// The installer passes the ORIGINAL kubelet pidfd before any client arrives.
+	// Reuse the immutable exact-process credentials, not UID-root enrollment.
+	credentials, err := creatorport.FromInherited(fds[0])
+	if err != nil {
+		return unavailable
+	}
+	defer credentials.Close()
+	unix.Close(fds[0])
+	fd := fds[1]
+	domain, err := unix.GetsockoptInt(fd, unix.SOL_SOCKET, unix.SO_DOMAIN)
+	if err != nil || domain != unix.AF_UNIX {
+		return unavailable
+	}
+	kind, err := unix.GetsockoptInt(fd, unix.SOL_SOCKET, unix.SO_TYPE)
+	if err != nil || kind != unix.SOCK_SEQPACKET {
+		return unavailable
+	}
+	peer, err := unix.GetsockoptUcred(fd, unix.SOL_SOCKET, unix.SO_PEERCRED)
+	if err != nil || int(peer.Pid) != os.Getppid() || peer.Uid != uint32(os.Geteuid()) || peer.Gid != uint32(os.Getegid()) {
+		return unavailable
+	}
+	parentFD, err := unix.GetsockoptInt(fd, unix.SOL_SOCKET, 77)
+	if err != nil || !live(parentFD) {
+		return unavailable
+	}
+	defer unix.Close(parentFD)
+	defer unix.Close(fd)
+	// This bounds transport observation only, never the native execution deadline.
+	timeout := unix.NsecToTimeval(70 * 1e9)
+	if unix.SetsockoptTimeval(fd, unix.SOL_SOCKET, unix.SO_RCVTIMEO, &timeout) != nil || unix.SetsockoptTimeval(fd, unix.SOL_SOCKET, unix.SO_SNDTIMEO, &timeout) != nil {
+		return unavailable
+	}
+	file := os.NewFile(uintptr(fds[2]), "original-kubelet-listener")
+	listener, err := net.FileListener(file)
+	file.Close()
+	if err != nil {
+		return unavailable
+	}
+	defer listener.Close()
+	guarded, err := credentials.Listener(listener)
+	if err != nil {
+		return unavailable
+	}
+	b := &bridge{fd: fd, parentFD: parentFD}
+	server := grpc.NewServer(grpc.Creds(credentials), grpc.StreamInterceptor(creatorport.Stream), grpc.ForceServerCodec(rawCodec{}), grpc.UnknownServiceHandler(b.handle), grpc.MaxRecvMsgSize(maximum), grpc.MaxSendMsgSize(maximum), grpc.MaxHeaderListSize(8192), grpc.MaxConcurrentStreams(16))
+	defer server.Stop()
+	if _, err = fmt.Fprintln(os.Stdout, "original-kubelet-ingress-started"); err != nil {
+		return unavailable
+	}
+	return server.Serve(guarded)
+}
+
+func main() {
+	if run() != nil {
+		os.Exit(2)
+	} // No inherited inputs, peers, raw or secrets printed.
+}

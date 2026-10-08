@@ -1,0 +1,233 @@
+"""Inherited authenticated CRI ingress to ONE original prepared execution.
+
+Go owns HTTP/2 and the exact preinstalled kubelet pidfd gate. This Python
+owner alone issues the existing original creator RPCs. Confirmed replies are
+metadata, never GPU/Ready/release/settlement proof. No enrollment, factory,
+journal, automatic restart/retry, cleanup, grants or new accounting.
+"""
+
+import array
+import os
+import socket
+import threading
+
+from gpu_platform_evidence.runtime_cri_wire import MAX_WIRE, message
+
+from gpu_platform_agent.runtime_cri_peer import KernelProcessHandle, ShimIdentity
+from gpu_platform_agent.runtime_cri_transport import peer
+from gpu_platform_agent.runtime_gpu_host_execution import OriginalGPUHostExecution
+
+MAGIC = b"GPCRI1\0\0"
+HEADER = 25
+METHODS = (
+    "/runtime.v1.RuntimeService/RunPodSandbox",
+    "/runtime.v1.RuntimeService/CreateContainer",
+    "/runtime.v1.RuntimeService/StartContainer",
+)
+
+
+class KubeletIngressError(ValueError):
+    def __init__(self):
+        super().__init__("RuntimeKubeletOutcomeUnavailable")
+
+
+def check(value):
+    if not value:
+        raise KubeletIngressError()
+
+
+def _socket_pin(channel):
+    check(type(channel) is socket.socket and channel.family == socket.AF_UNIX)
+    check(channel.getsockopt(socket.SOL_SOCKET, socket.SO_TYPE) == socket.SOCK_SEQPACKET)
+    info = os.fstat(channel.fileno())
+    return channel.fileno(), info.st_dev, info.st_ino, info.st_mode
+
+
+class OriginalKubeletIngress:
+    """A retained port, not a first-request allocator or a kubelet discovery tool.
+
+    Deployment supplies the original kubelet handle, the exact Go child handle,
+    and one end of the creator's inherited socketpair. The same object/channel/
+    process handles survive metadata worker restart. Whole-owner loss remains
+    original signed Owned recovery; never rebuild response authority from IDs.
+    """
+
+    def __init__(self, execution, *, kubelet, frontend, frontend_sha256, channel):
+        self.execution, self.kubelet, self.frontend = execution, kubelet, frontend
+        self.frontend_sha256, self.channel = frontend_sha256, channel
+        self.pid, self.closed = os.getpid(), False
+        self.lock = threading.RLock()
+        self.responses = {}
+        self.responses_pin: tuple = ()
+        try:
+            check(type(execution) is OriginalGPUHostExecution)
+            check(execution.stage == "prepared" and execution.kubelet_ingress is None)
+            # Retain before more IO, including partial constructor failure.
+            execution.bind_kubelet_ingress(self)
+            check(type(kubelet) is type(frontend) is KernelProcessHandle)
+            self.creator = execution.runtime.owner.creator_identity
+            check(type(self.creator) is ShimIdentity and self.creator.pid == self.pid)
+            self.kubelet_identity = kubelet.inspect()
+            self.frontend_identity = frontend.inspect()
+            self.channel_pin = _socket_pin(channel)
+            channel.settimeout(70)  # Observation bound, never native cancel/release.
+            self.policy = (
+                execution,
+                kubelet,
+                frontend,
+                frontend_sha256,
+                channel,
+                self.creator,
+                self.kubelet_identity,
+                self.frontend_identity,
+                self.channel_pin,
+                self.pid,
+            )
+            self.current()
+        except Exception:
+            raise KubeletIngressError() from None
+
+    def __repr__(self):
+        return "OriginalKubeletIngress()"
+
+    def _transport_current(self):
+        try:
+            check(self.pid == os.getpid() and not self.closed)
+            check(
+                (
+                    self.execution,
+                    self.kubelet,
+                    self.frontend,
+                    self.frontend_sha256,
+                    self.channel,
+                    self.creator,
+                    self.kubelet_identity,
+                    self.frontend_identity,
+                    self.channel_pin,
+                    self.pid,
+                )
+                == self.policy
+            )
+            check(self.execution.kubelet_ingress is self)
+            check(tuple(self.responses.items()) == self.responses_pin)
+            check(self.kubelet.inspect() == self.kubelet_identity)
+            child = self.frontend.inspect()
+            check(child == self.frontend_identity and child.parent_pid == self.pid)
+            check(child.executable_sha256 == self.frontend_sha256)
+            check(
+                child.cgroup == self.creator.cgroup and child.namespaces == self.creator.namespaces
+            )
+            check(child.boot_id == self.kubelet_identity.boot_id == self.creator.boot_id)
+            check(self.execution.target.boot_id == self.creator.boot_id)
+            check(self.kubelet_identity.pid not in {self.pid, child.pid})
+            check(
+                (child.uid, child.gid)
+                == (self.creator.uid, self.creator.gid)
+                == (self.kubelet_identity.uid, self.kubelet_identity.gid)
+            )
+            check(_socket_pin(self.channel) == self.channel_pin)
+            check(peer(self.channel) == (self.pid, self.creator.uid, self.creator.gid))
+            self.execution._local()
+        except Exception:
+            raise KubeletIngressError() from None
+
+    def current(self):
+        self._transport_current()
+        try:
+            self.execution.current()  # Fresh original source/permission/native; no cached grant.
+            self._transport_current()
+        except Exception:
+            raise KubeletIngressError() from None
+
+    def _response(self, method):
+        frame = self.execution
+        rpc = (frame.sandbox_rpc, frame.create_rpc, frame.start_rpc)[METHODS.index(method)]
+        check(rpc is not None)
+        rpc.current()
+        if method == METHODS[0]:
+            check(frame.sandbox_target is not None)
+            result = message("RunPodSandboxResponse")(
+                pod_sandbox_id=frame.sandbox_target.container_id
+            )
+        elif method == METHODS[1]:
+            result = message("CreateContainerResponse")(container_id=frame.created_id)
+        else:
+            check(frame.application_target is not None)
+            result = message("StartContainerResponse")()
+        return result.SerializeToString(deterministic=True)
+
+    def dispatch(self, method, raw):
+        """Only predeclared methods/bytes. Replay a confirmed reply, never an RPC.
+
+        A native RPC that did not return/validate remains the original failed
+        execution. A lost client send AFTER a confirmed reply is different:
+        the same retained owner may return that metadata after fresh checks.
+        """
+        check(self.pid == os.getpid())
+        with self.lock:
+            try:
+                check(type(method) is str and method in METHODS)
+                check(type(raw) is bytes and len(raw) <= MAX_WIRE)
+                self.current()
+                if method in self.responses:
+                    request, response = self.responses[method]
+                    check(raw == request and self._response(method) == response)
+                    self.current()
+                    return response
+                frame = self.execution
+                if method == METHODS[0]:
+                    frame.run_sandbox(raw)
+                elif method == METHODS[1]:
+                    frame.create_container(raw)
+                else:
+                    frame.start_container(raw)
+                response = self._response(method)
+                self.responses[method] = (raw, response)
+                self.responses_pin = tuple(self.responses.items())
+                # Retain confirmed metadata before a late revoke/client loss.
+                self.current()
+                return response
+            except Exception:
+                raise KubeletIngressError() from None
+
+    def handle_once(self):
+        """One inherited binary seqpacket exchange; no listener/credential creation."""
+        check(self.pid == os.getpid())
+        with self.lock:
+            try:
+                self._transport_current()
+                raw, ancillary, flags, _ = self.channel.recvmsg(
+                    HEADER + MAX_WIRE + 1,
+                    socket.CMSG_SPACE(16 * array.array("i").itemsize),
+                    socket.MSG_CMSG_CLOEXEC,
+                )
+                # Dispose of ALL supplied rights, even on a rejected/truncated packet.
+                for level, kind, data in ancillary:
+                    if (level, kind) == (socket.SOL_SOCKET, socket.SCM_RIGHTS):
+                        fds = array.array("i")
+                        fds.frombytes(data[: len(data) // fds.itemsize * fds.itemsize])
+                        for fd in fds:
+                            os.close(fd)
+                check(not ancillary and not flags & (socket.MSG_TRUNC | socket.MSG_CTRUNC))
+                check(HEADER <= len(raw) <= HEADER + MAX_WIRE and raw[:8] == MAGIC)
+                check(1 <= raw[24] <= len(METHODS))
+                self._transport_current()  # Recheck the original peer after blocking IO.
+                status, result = 0, b""
+                try:
+                    result = self.dispatch(METHODS[raw[24] - 1], raw[HEADER:])
+                except KubeletIngressError:
+                    status = 1
+                reply = MAGIC + raw[8:24] + bytes([status]) + result
+                check(self.channel.sendmsg([reply]) == len(reply))
+                return status == 0
+            except Exception:
+                # A transport error never closes/clears the original native owner.
+                raise KubeletIngressError() from None
+
+    def close(self):
+        """Explicit metadata drain only. Borrowed process handles/native stay open."""
+        check(self.pid == os.getpid())
+        with self.lock:
+            if not self.closed:
+                self.channel.close()
+                self.closed = True

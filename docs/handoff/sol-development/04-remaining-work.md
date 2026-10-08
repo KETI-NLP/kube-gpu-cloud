@@ -1,6 +1,22 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
-## v0.462 현재 — 원래 owner의 단계별 CRI 실행 연결
+## v0.463 현재 — 인증 ingress·확정 metadata 완료, 전체 CRI/actual 잔여
+
+[설계](../../design/runtime-kubelet-ingress-v0463.md)/[검증](../../evidence/runtime-kubelet-ingress-v0463-2026-10-08.json).
+완료: 사전 고정 original kubelet pidfd/상속 listener→same creator3단계·확정 응답/current/Unknown·신호 관측 보정·신규50/관련288 pass다.
+Go race14최상위(helper1)/13subcase 별도·전체13,069 수집만·actual image/node455 미재배포다.
+
+1. **P1-O3 바로 다음 구현·시험:** same-owner CRI Version/Status/List/image/status·Owned Stop/Remove/복구·사전 Pod/member 실제 wire·상속 런처/caps/NNP다.
+   실제 kubelet 신원 공급/재시작과 실행 source/native 권위는 분리한다. 첫 요청 enrollment/UID0 허용/미확정 RPC 재전송 없음이다.
+   현재3-method server를 kubelet primary endpoint로 사용하지 않는다. 이미 완료한 stages/ingress를 다시 구현하지 않는다.
+2. **실제 설치 연결:** 현재 primary endpoint/effective 설정·두 architecture artifact/CNI·NetworkPolicy를 RO 대조하고 영향/롤백을 한정한다.
+   전역 RKE2/containerd/기존 Pod 영향 변경을 private prefix/독립 namespace 승인에서 추정하지 않는다. NET_ADMIN/NET_RAW 미답변·적용0이다.
+3. **같은 신규 설치 P1→P2→P3:** scope TTL/current policy/이미지/argv/placement/route/network→FIRST/native/독립 source→GPU raw/head-ACK/current·철회/반환→
+   같은 LWS 비영 중앙 정산/claim·멀티노드→전체 API/CLI/worker·offline 사용자/실패·재시작→복구/RPO/RTO/운영/RC·전체 회귀다.
+
+기존 Unknown/source437/S1/PVC 보존·SQL/timeout 우회·완료한 설치/빈 metadata 반복·선택 기능 확대 없음이다. 첫 배포판 미완료다.
+
+## v0.462 이력 — 원래 owner의 단계별 CRI 실행 연결
 
 [설계](../../design/runtime-kubelet-stages-v0462.md)/[검증](../../evidence/runtime-kubelet-stages-v0462-2026-10-08.json).
 완료: 기존 원래 조정기의 same-owner prepare→Run→Create→Start 연결·일괄 경로 재사용·신규50/관련359 pass다.

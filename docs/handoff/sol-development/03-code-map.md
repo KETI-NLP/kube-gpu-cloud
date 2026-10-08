@@ -1,6 +1,16 @@
 # 03 — 코드·시험 수정 위치 지도
 
-## v0.462 현재 — 원래 owner의 단계별 CRI 실행 연결
+## v0.463 현재 — inherited kubelet ingress·같은 원래 실행
+
+[설계](../../design/runtime-kubelet-ingress-v0463.md)/[검증](../../evidence/runtime-kubelet-ingress-v0463-2026-10-08.json).
+`runtime_kubelet_ingress.py`: original handles/ELF/socket/current·정확한 bytes·확정 metadata/cache/lock·Unknown/close 경계다.
+기존 `runtime_gpu_host_execution.py`: prepared 단계 one-shot bind/retain만 추가했다.
+`native/internal/kubeletbridge/main.go`: inherited listener/pidfd→HTTP2/raw codec→original seqpacket·nonce/한계/lost·실행 재발행0이다.
+기존 `native/creatorport/custody_linux.go`의 동일 pidfd poll EINTR 관측만 최대8회로 보정했다. 기존 native60/Go manifests는 불변이다.
+`tests/test_runtime_kubelet_ingress.py` 신규50·기존 custody Go 시험6subcase/새 ingress Go 시험7subcase·관련288/별도 race14최상위 통과다.
+다음 Version/Status/List/image/Owned Stop/Remove/복구·실제 kubelet binding/런처/CNI/native다. 이 ingress는 실제 배포/전체 CRI 수용이 아니다.
+
+## v0.462 이력 — 원래 owner의 단계별 CRI 실행 연결
 
 [설계](../../design/runtime-kubelet-stages-v0462.md)/[검증](../../evidence/runtime-kubelet-stages-v0462-2026-10-08.json).
 기존 `runtime_gpu_host_execution.py`: prepare/run_sandbox/create_container/start_container·원래 일괄 start 공통 내부 단계·socket/CID 보존이다.

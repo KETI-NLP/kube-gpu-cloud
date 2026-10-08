@@ -1,6 +1,16 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
-## v0.462 현재 — 원래 owner의 단계별 CRI 실행 연결
+## v0.463 현재 — 기존 owner를 재사용하는 인증 진입점·관측 중단 보정
+
+[설계](runtime-kubelet-ingress-v0463.md)/[검증](../evidence/runtime-kubelet-ingress-v0463-2026-10-08.json).
+원래 creator gate를 root UID로 완화하지 않고 사전 고정 kubelet pidfd/상속 listener→같은 Python owner의3단계만 연결했다.
+새 allocator/accountant/source/journal/SQL/provider 없음이다. 확정 응답만 fresh current로 재조회하고 원래 native 유실은 Unknown/native 재발행0이다.
+SIGURG 관측 중단을 신원 상실로 처리하던 결함을 보정했다. 같은 FD의 poll/미수신 reply만 최대8회·원래 절대70초 관측·native/Send 재시도 없음이다.
+신규50/관련288 pass·race14최상위(helper1)/13subcase 별도·actual 전역 설정/cluster/host 설치 변경0이다.
+다음 필수 same-owner CRI lifecycle/Owned 복구·실제 kubelet/member/상속 런처·CNI/native→GPU 비영 중앙 정산/멀티노드→same P2/P3/RC다.
+기존 pilot 보존·독립 신규 설치 기준 유지·완료한 설치/metadata 반복·선택 기능 확대·첫 배포판 완료 선언 없음이다.
+
+## v0.462 이력 — 원래 owner의 단계별 CRI 실행 연결
 
 [설계](runtime-kubelet-stages-v0462.md)/[검증](../evidence/runtime-kubelet-stages-v0462-2026-10-08.json).
 원래 실행 조정기의 단계들을 재사용해 kubelet 연결 지점을 구현했다. 새 incoming allocator/회계/원문 엔진/Go overlay를 만들지 않았다.

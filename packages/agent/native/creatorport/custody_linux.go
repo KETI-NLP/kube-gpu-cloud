@@ -56,12 +56,29 @@ func FromInherited(fd int) (*Credentials, error) {
 	return &Credentials{fd: owned, pid: pid, uid: uint32(os.Geteuid()), gid: uint32(os.Getegid())}, nil
 }
 
+// A signal (including Go's SIGURG preemption) interrupts Linux ppoll even
+// with a zero timeout. Retry ONLY this side-effect-free observation, on the
+// SAME descriptor. Never retry native requests or interpret interruption as
+// process death. Persistent interruption still fails closed, bounded at eight.
+func pollLive(fd int, poll func([]unix.PollFd, int) (int, error)) error {
+	for attempt := 0; attempt < 8; attempt++ {
+		ready, err := poll([]unix.PollFd{{Fd: int32(fd), Events: unix.POLLIN}}, 0)
+		if err == unix.EINTR {
+			continue
+		}
+		if err != nil || ready != 0 {
+			return Rejected
+		}
+		return nil
+	}
+	return Rejected
+}
+
 func livePID(fd int) (int, error) {
 	if fd < 0 {
 		return 0, Rejected
 	}
-	ready, err := unix.Poll([]unix.PollFd{{Fd: int32(fd), Events: unix.POLLIN}}, 0)
-	if err != nil || ready != 0 {
+	if pollLive(fd, unix.Poll) != nil {
 		return 0, Rejected
 	}
 	f, err := os.Open(fmt.Sprintf("/proc/self/fdinfo/%d", fd))

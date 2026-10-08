@@ -359,6 +359,7 @@ class OriginalGPUHostExecution:
         self.sandbox_target = self.application_target = None
         self.rpc_socket = self.created_id = None
         self.stage = self.stage_pin = "new"
+        self.kubelet_ingress = None
         self.pid, self.lock = os.getpid(), threading.Lock()
         self.attempted = self.failed = self.closed = False
         self.attempted_pin = self.failed_pin = self.closed_pin = False
@@ -464,6 +465,18 @@ class OriginalGPUHostExecution:
 
     def _stage(self, stage):
         self.stage = self.stage_pin = stage
+
+    def bind_kubelet_ingress(self, ingress):
+        """Bind once before ingress IO; concurrent constructors cannot replace it."""
+        from gpu_platform_agent.runtime_kubelet_ingress import OriginalKubeletIngress
+
+        check(self.pid == os.getpid())
+        with self.lock:
+            self._local()
+            check(type(ingress) is OriginalKubeletIngress and ingress.execution is self)
+            check(self.stage == "prepared" and not self.failed and self.kubelet_ingress is None)
+            self.kubelet_ingress = ingress
+            self._retain("kubelet_ingress", ingress)
 
     def _prepare(self):
         self.current()

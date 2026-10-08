@@ -37,6 +37,39 @@ func own(t *testing.T) (*Credentials, int) {
 	return c, fd
 }
 
+func TestPollObservationSignalInterruptionSameDescriptorBounded(t *testing.T) {
+	for _, tc := range []struct {
+		name              string
+		interrupts, ready int
+		err               error
+		accept            bool
+	}{
+		{"uninterrupted", 0, 0, nil, true},
+		{"one-signal", 1, 0, nil, true},
+		{"seven-signals", 7, 0, nil, true},
+		{"persistent-signals", 8, 0, nil, false},
+		{"signal-then-dead", 1, 1, nil, false},
+		{"signal-then-bad-fd", 1, 0, unix.EBADF, false},
+	} {
+		t.Run(tc.name, func(t *testing.T) {
+			calls := 0
+			err := pollLive(123, func(fds []unix.PollFd, timeout int) (int, error) {
+				calls++
+				if len(fds) != 1 || fds[0].Fd != 123 || fds[0].Events != unix.POLLIN || timeout != 0 {
+					t.Fatal("changed descriptor/observation")
+				}
+				if calls <= tc.interrupts {
+					return 0, unix.EINTR
+				}
+				return tc.ready, tc.err
+			})
+			if (err == nil) != tc.accept || calls > 8 || calls != min(tc.interrupts+1, 8) {
+				t.Fatal("wrong observation result/bound", err, calls)
+			}
+		})
+	}
+}
+
 func listenerFor(t *testing.T) (*net.UnixListener, string) {
 	t.Helper()
 	path := filepath.Join(t.TempDir(), "original.sock")

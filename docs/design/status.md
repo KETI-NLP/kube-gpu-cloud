@@ -1,4 +1,22 @@
-# v0.462 현재 — 원래 owner의 단계별 CRI 실행 연결
+# v0.463 현재 — 사전 고정 kubelet ingress·원래 실행·확정 응답
+
+[설계](runtime-kubelet-ingress-v0463.md)/[검증](../evidence/runtime-kubelet-ingress-v0463-2026-10-08.json).
+기존 pilot 보존·독립 설치457·schema062·actual image/node455 미재배포다.
+상속 kubelet pidfd/Unix listener→Go HTTP/2→원래 creator socketpair→same-owner Run/Create/Start를 연결했다.
+같은 UID foreign 거절·사전 요청/current·확정 metadata 재조회만 허용·원래 RPC 유실은 failed/Unknown·native 재발행0이다.
+SIGURG/ppoll 중단 결함과 미수신 reply 관측을 보정했다. 같은 FD의 읽기 관측만 최대8회·응답은 원래 절대70초 한계·실행/Send 재시도 없음이다.
+신규50·관련7파일 **288 수집/실행/통과**·fail/error/skip0·Go race 최상위14(helper-only1)/subcase13 별도 통과다.
+전체486파일 **13,069 수집만/실행0**·installed0·Ruff/format3/mypy2/gofmt4 통과다. 중간 실패/통과를 final에 합산하지 않는다.
+SQL/lock63/원본11/frozen45/history/직전 private16 보존·native 기존60 불변/기존 custody 구현·시험2 수정/새2·Go manifests 불변이다.
+이번 actual cluster/host 설치/DB/GPU/source/key/자격 접촉·변경0·보존35DB0·새 회계/SQL/journal/권한 없음이다.
+실제 개발 호스트 TEST kubelet/Go/Unix/pidfd와 실행/source/native TEST ports다. actual kubelet/GPU/LWS 정산·전체 CRI 수용은 아니다.
+**다음 P1-O3:** same-owner CRI Version/Status/List/image/status·Owned Stop/Remove/복구·사전 Pod/member 실제 wire·상속 런처/caps/NNP를 구현·시험한다.
+현재 primary endpoint/두 node artifact/CNI·NP를 RO 대조한다. 이3-method server를 primary로 설치하거나 전역 RKE2/containerd 변경을 독립 namespace 승인에서 추정하지 않는다.
+NET_ADMIN/NET_RAW 질문 미답변·적용0·기존 승인 재질문 없음이다.
+새 scope TTL/policy/image/placement/route/network→FIRST/source/native/GPU·같은 LWS 비영 중앙 정산/claim·멀티노드→same P2/P3/RC·전체 회귀다.
+첫 배포판 미완료·완성 날짜 확정 근거 없음이다.
+
+# v0.462 이력 — 원래 owner의 단계별 CRI 실행 연결
 
 [설계](runtime-kubelet-stages-v0462.md)/[검증](../evidence/runtime-kubelet-stages-v0462-2026-10-08.json).
 기존 pilot 보존·독립 설치457 기준·schema062·actual image/node455 유지다.

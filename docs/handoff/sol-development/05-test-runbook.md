@@ -1,6 +1,19 @@
 # 05 — 개발·시험·빌드·증거 기록 실행 안내
 
-## v0.462 현재 — 원래 owner의 단계별 CRI 실행 연결
+## v0.463 현재 — 실제 로컬 Unix/HTTP2/pidfd·original TEST 실행
+
+[설계](../../design/runtime-kubelet-ingress-v0463.md)/[검증](../../evidence/runtime-kubelet-ingress-v0463-2026-10-08.json).
+private `/tmp/gp463.csFU6lwp`: `release-tests.xml/log` 관련7파일288/new50·`verified-collection.log`486파일13,069 수집만이다.
+관련 kubelet_ingress/creator_lease/cri_wire/gpu_host_execution/gpu_host_execution_stages/gpu_host_execution_startup/launch_envelope 시험이다.
+`current-go-race-tests.jsonl/stderr`: 두 Go package14최상위(helper-only1)/13subcase·pytest에 합산하지 않는다.
+모든 Go build/test는 GOPROXY/GOSUMDB off·readonly·고정 `/tmp/gp313.SOURCE/go-mod`와 새 private cache다.
+기존 시험에도 `GPU_PLATFORM_NATIVE_GO_MODCACHE`를 명시한다. 미지정19setup error/동시1fail·중간283pass/1fail·신호 stack/strace를 보존하고 최종에 합산하지 않는다.
+image fixture는 정확한0755 rootfs를 기대하므로 시험 프로세스 umask022를 사용한다. 전체077 실행의286pass/2setup error는 보존한다. private 부모0700/로그0600·JUnit은 종료 후0600이다.
+실제 kernel peer/HTTP2와 TEST kubelet/source/native를 구분한다. actual kubelet/GPU/LWS/installed/전체 실행0·PG 필요 없음·보존35DB0이다.
+Ruff/format3/mypy2/gofmt4·SQL/lock63/원본11/frozen45/history/직전 private16 보존이다.
+다음 CRI 전체 lifecycle/Owned 복구·원래 런처/실제 kubelet·CNI/native/source/GPU·같은 LWS 비영 정산/멀티노드→same P2/P3/RC다.
+
+## v0.462 이력 — 원래 owner의 단계별 CRI 실행 연결
 
 [설계](../../design/runtime-kubelet-stages-v0462.md)/[검증](../../evidence/runtime-kubelet-stages-v0462-2026-10-08.json).
 private `/tmp/gp462.xoBSXPyd`: `final-complete-tests.xml/log` 관련10파일359/new50·`final-collection.log` 485파일13,019 수집만이다.
