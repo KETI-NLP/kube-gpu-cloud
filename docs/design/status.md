@@ -1,4 +1,24 @@
-# v0.442 현재 — original GPU allocator 정상 종료·불변 재전송
+# v0.443 현재 — original pidfd·cgroup kernel 종료 복구
+
+[설계](runtime-gpu-allocation-retired-v0443.md)/[검증](../evidence/runtime-gpu-allocation-retired-v0443-2026-10-08.json).
+기준 `e1f737061dfec53d7716838e7b771e8a586caf8e`/개발443/schema062·actual 제품435/AMD capsule436은 직전 이력이다.
+명시 allocation-close-retired는 같은 creator가 retained original pidfd POLLIN·cgroup2 원래 inode unlink/Empty를 검증한다.
+원래 root/parent/BPF link·boot/owner/claim·signed native anchor snapshot을 대조하고 두 native read 후 current 권한을 다시 확인한다.
+Empty는 exact deny BPF·Retired는 positive held inode unlink와 root gate가 필요하다. path/PID/unit 부재나 timeout fallback은 없다.
+같은 Close journal/outbox/head/ACK·Open/resources/시작 시각·GPU claim·기존 중앙 회계/권한/CAS/멱등/원자 감사 유지다.
+Closed 뒤 current allocation을 명시 false로 유지한다. caller raw/PID/시각·새 regrant/whole-owner adoption은 없다.
+신규68·고정1,336·관련19파일 source/새 prefix 각각 **693 수집/실행/통과**다.
+원래4 Popen씩 terminal·552.003/509.208초·fail/error/skip0·raw ID690/기존 UUID3 정규화 후693 동일다.
+fresh local child pidfd 종료는 실제 로컬 시험·GPU/root/BPF/cgroup/proc는 TEST다. 실제 driver/반환/fence 수용이 아니다.
+Ruff/format1,172/mypy567·전체469파일 **12,354는 수집만**·최종 전체 회귀 실행0이다. 예비62+추가6은 합산하지 않는다.
+actual cluster/host/credential/resource/DB 연결·변경0·Unknown/Credit/quota/slot 변경0·보존35DB 접촉0·443 actual 배포0이다.
+SQL/lock63·원본11/동결45/native62/history·v442 private75를 대조했다. 실제 retired cgroup FD readback 호환성은 미수용이다.
+same creator가 원래 handles를 보유한 deadline 후 종료만 구현했다. whole-owner/handle 유실 복구·독립 release producer는 남아 있다.
+다음 **P1-O3 original whole-owner/retained custody 종료 recovery·독립 launch-fence/deadline/physical-release producer**다.
+이어 공식 최신 rollout/current 적격→same LWS/GPU/전체 반환/비영 중앙 정산·멀티노드→same P2/P3/RC·최종 전체 회귀다.
+첫 배포판 미완료·동일 승인 재질문/NET 확대·Unknown SQL/timeout·새 tenant/project 우회 없음이다.
+
+# v0.442 이력 — original GPU allocator 정상 종료·불변 재전송
 
 [설계](runtime-gpu-allocation-close-v0442.md)/[검증](../evidence/runtime-gpu-allocation-close-v0442-2026-10-08.json).
 기준 `9c67a4275b8bc111f8b165d72885fc47c6722a7f`/개발442/schema062·actual 제품435/AMD capsule436은 직전 확인 이력이다.

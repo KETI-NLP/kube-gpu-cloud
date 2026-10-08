@@ -29,7 +29,7 @@ def census(protected, group, anchor_pid):
     """
     check(type(protected) is set and protected and all(type(v) is int for v in protected))
     check(type(group) is str and group.startswith("/") and group != "/")
-    check(type(anchor_pid) is int and 1 < anchor_pid < 2**31)
+    check(anchor_pid is None or type(anchor_pid) is int and 1 < anchor_pid < 2**31)
     pids = sorted(int(v) for v in os.listdir("/proc") if v.isdecimal())
     check(len(pids) <= 65536)
     rows, tasks, fds, anchor_seen = [], 0, 0, False
@@ -70,7 +70,7 @@ def census(protected, group, anchor_pid):
                 # Exit under the independently held root/member gate, NOT a
                 # released allocation or a fallback for unreadable host data.
                 continue
-    check(anchor_seen)
+    check(anchor_pid is None or anchor_seen)
     return {
         "census_sha256": digest(rows),
         "tasks_examined": tasks,

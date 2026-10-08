@@ -1,6 +1,22 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
-## v0.442 우선 진행
+## v0.443 우선 진행
+
+[설계](../../design/runtime-gpu-allocation-retired-v0443.md)/[검증](../../evidence/runtime-gpu-allocation-retired-v0443-2026-10-08.json).
+같은 creator가 원래 kernel handles를 유지한 deadline 후 종료/Close 재전송을 로컬 구현했다. 신규68 포함 관련 source/새 prefix 각각693 수집/실행/통과·전체12,354 수집만이다.
+actual 연결/배포0·claim/Unknown/Credit 유지·실제 cgroup FD 호환성/driver 반환/fence 수용0이다. 완료한 retained pidfd 경로를 반복하지 않는다.
+
+1. **P1-O3 original retained custody/독립 release producer:** whole-owner·handle 유실 뒤의 원래 signed custody/원문 복구를 분리하고
+   lost kernel handle 재발견/adoption·부재를 positive로 삼지 않는다. 독립 launch-fence/deadline/physical-release 사실과 기존 중앙 심사를 연결한다.
+   실패·경쟁·재시작·부분 반환·현재 권한/owner/source 상실을 시험한다. claim 해제/정산은 적격 독립 사실과 기존 중앙 원자 경로만 허용한다.
+2. **same 실제 사용자 수용:** 최신 제품/node를 기존 공유 release/CAS/공식 설치로 배포하고 current UID/권한/영향을 확인한다.
+   same 적격 LWS/GPU·모든 allocation 반환·기존 비영 정산·멀티노드 학습/추론·진척/ETA·중지/drain을 실제 수용한다.
+3. **same P2→P3:** offline 분리 DB/migrate→owner bootstrap→check/API·CLI·worker→배포·복구/RPO/RTO/RC·최종 전체 회귀다.
+
+과거 CPU Unknown 조사와 새 GPU 권위를 분리한다. 동일 승인 host 조합 재질문/NET 확대·SQL/timeout·새 tenant/project 우회 없음이다.
+모든 과거 Unknown 강제 해제·선택 기능 추가로 첫 배포판 종료 조건을 바꾸지 않는다. 첫 배포판 미완료다.
+
+## v0.442 이력
 
 [설계](../../design/runtime-gpu-allocation-close-v0442.md)/[검증](../../evidence/runtime-gpu-allocation-close-v0442-2026-10-08.json).
 original **live anchor 정상 종료** Close/재전송을 로컬 구현했다. 신규79 포함 관련 source/새 prefix 각각593 수집/실행/통과·전체12,286 수집만이다.

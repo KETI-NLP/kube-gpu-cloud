@@ -1,6 +1,18 @@
 # 05 — 개발·시험·빌드·증거 기록 실행 안내
 
-## v0.442 현재 — Close 원문·native reader 회귀
+## v0.443 현재 — original kernel exit·retired Close 회귀
+
+[설계](../../design/runtime-gpu-allocation-retired-v0443.md)/[검증](../../evidence/runtime-gpu-allocation-retired-v0443-2026-10-08.json).
+private `/tmp/gp443.uZFLVkDT`: verify/installed_shard/dependencies/protect/publish/audit·원래 Popen/JUnit이다.
+고정1,336·관련19파일·신규68·source/새 offline7제품31의존성 prefix 각각693 수집/실행/통과다.
+원래4 Popen씩 terminal·552.003/509.208초·fail/error/skip0·raw ID690/기존 UUID3 정규화 후693 동일다.
+actual fresh local child13 pidfd exit/reap·변경/오류 mask 거절을 실행한다. cgroup/GPU/root/BPF/proc 양성은 TEST다.
+32경쟁·Close/snapshot/outbox 전후 응답 유실·metadata restart/revoked raw replay·두 read 뒤 권한 상실·original proof 변조·peer/extra field를 시험한다.
+예비62+추가 empty/deny6 통과는 최종 수에 합산하지 않는다. Ruff/format1,172/mypy567·전체469파일12,354 수집만·전체 실행0이다.
+새 /tmp PG만·actual cluster/host/DB 변경·보존35DB 접촉0·claim/Unknown/Credit 유지·실제 GPU 반환 수용0이다.
+다음 original retained custody/독립 release 실패·경쟁·재시작→actual same P1→P2/P3/RC·최종 전체 회귀다.
+
+## v0.442 이력 — Close 원문·native reader 회귀
 
 [설계](../../design/runtime-gpu-allocation-close-v0442.md)/[검증](../../evidence/runtime-gpu-allocation-close-v0442-2026-10-08.json).
 private `/tmp/gp442.0FouKHD0`: verify/installed_shard/dependencies/protect/publish/audit·원래 Popen/JUnit이다.

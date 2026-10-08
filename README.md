@@ -2,7 +2,14 @@
 
 **개발 인계:** [GPT-5.6-Sol High 상세 인계서](docs/handoff/sol-development/README.md)에서 전체 구조·현재 계약·구현 위치·남은 티켓·시험/환경 복구 안내를 읽는다. 기준 인계는 `bae0e6a` / v0.93 / schema053이고, 최신 구현은 status 상단과 `git log -1`을 따른다.
 
-현재 개발 v0.442/schema062: [원래 GPU allocator 정상 종료](docs/design/runtime-gpu-allocation-close-v0442.md).
+현재 개발 v0.443/schema062: [원래 pidfd·cgroup kernel 종료 복구](docs/design/runtime-gpu-allocation-retired-v0443.md).
+같은 creator의 retained pidfd exit와 kernel inode unlink/Empty를 검증하며 기존 Close/outbox/회계를 재사용한다. claim/Credit은 해제하지 않는다.
+신규68 포함 관련 source/새 offline prefix 각각693 수집/실행/통과·fail/error/skip0이다. 원래 terminal은 [검증](docs/evidence/runtime-gpu-allocation-retired-v0443-2026-10-08.json)이다.
+전체12,354 수집만·actual 연결/배포0·제품435/node436은 직전 이력이다. 실제 GPU 반환/whole-owner handle 유실 복구는 남아 있다.
+다음 original retained custody/독립 release→공식 최신 rollout/same LWS/GPU/전체 반환/비영 정산·멀티노드→P2/P3/RC다.
+[최신 status](docs/design/status.md)를 따른다. 첫 배포판 미완료·동일 승인 범위 재질문 없음이다.
+
+이력 개발 v0.442/schema062: [원래 GPU allocator 정상 종료](docs/design/runtime-gpu-allocation-close-v0442.md).
 원래 live anchor/root BPF/member deny와 task/thread/FD를 현재 재검증하고 불변 Close를 기존 journal/outbox/head/ACK에 연결한다.
 claim과 기존 중앙 회계를 유지하며 physical-return/fence/Credit 해제 권위는 만들지 않는다. 관련 source/새 prefix 각각593 수집/실행/통과·신규79는 포함이다.
 원래 terminal·실패/오류/skip0·TEST 증거의 한계는 [검증](docs/evidence/runtime-gpu-allocation-close-v0442-2026-10-08.json)을 따른다.

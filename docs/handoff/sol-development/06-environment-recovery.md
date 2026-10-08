@@ -1,6 +1,19 @@
 # 06 — 환경·보존·실제 시험·장애 복구 인계
 
-## v0.442 현재 — normal Close와 종료 복구의 경계
+## v0.443 현재 — same owner retained kernel 종료와 handle 유실 분리
+
+[설계](../../design/runtime-gpu-allocation-retired-v0443.md)/[검증](../../evidence/runtime-gpu-allocation-retired-v0443-2026-10-08.json).
+개발443/schema062·actual 제품435/node436은 직전 이력이다. 이번 cluster/host/DB 연결·변경0·443 actual 배포0이다.
+관련 source/새 prefix 각각693 수집/실행/통과·전체12,354 수집만이며 실제 로컬 child와 TEST GPU/root/cgroup 증거를 구분한다.
+원래 retained pidfd POLLIN/cgroup2 inode unlink·Empty와 original root/creator/current 권한으로 deadline 후 Close를 연결한다.
+실제 retired FD readback 호환성은 미수용이다. ENODEV/읽기 거절·lost owner/handle·PID/path 부재를 positive로 바꾸지 않는다.
+Open/resources/claim 유지·committed Close raw 재전송은 새 native effect 없음·Unknown/Credit/quota/slot 변경0이다.
+보존35DB 접촉0·새 /tmp PG만·SQL/lock63/원본11/동결45/native62/history/v442 private75 보존이다.
+같은 승인 hostPID/Unconfined/SYS_CHROOT·SYS_PTRACE·SYS_ADMIN/RO root/RW exact parent는 재질문하지 않는다.
+NET_ADMIN/NET_RAW 확대·privileged helper 우회·SQL/timeout·새 tenant/project 우회 없음이다.
+다음 original retained custody/독립 release→공식 최신 rollout/current same LWS/GPU/전체 반환/정산·멀티노드→P2/P3/RC다.
+
+## v0.442 이력 — normal Close와 종료 복구의 경계
 
 [설계](../../design/runtime-gpu-allocation-close-v0442.md)/[검증](../../evidence/runtime-gpu-allocation-close-v0442-2026-10-08.json).
 개발442/schema062·actual 제품435/node436은 직전 확인 이력이다. 이번 cluster/host/DB 연결·변경0·442 actual 배포0이다.

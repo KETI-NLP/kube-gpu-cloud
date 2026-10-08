@@ -1,6 +1,16 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
-## v0.442 현재 — 정상 종료와 복구·물리 반환 분리
+## v0.443 현재 — 종료 뒤 사라진 unit/program 재검사 강제 제거
+
+[설계](runtime-gpu-allocation-retired-v0443.md)/[검증](../evidence/runtime-gpu-allocation-retired-v0443-2026-10-08.json).
+명시 retired 종료는 원래 held pidfd의 양성 exit·원래 cgroup2 inode unlink/Empty를 사용한다. pathname 부재 fallback이 아니다.
+실제 native signed capture/root/creator/current 권한은 유지한다. Empty는 여전히 exact deny·Retired는 원래 unlink와 root gate다.
+같은 engine이 Open/resources/claim·Close journal/outbox/head/ACK·기존 중앙 회계를 보존한다. 새 source/회계기/claim 해제 없음이다.
+신규68 포함 관련 source/새 prefix 각각693 수집/실행/통과·전체12,354 수집만·actual 연결/변경0이다.
+다음 original whole-owner/retained custody recovery·독립 release→공식 최신 rollout/current 적격/same GPU·LWS·전체 반환·정산·멀티노드→P2/P3/RC다.
+실제 retired FD 호환성·driver 반환은 미수용이며 첫 배포판 미완료·동일 승인 재질문/NET 확대·SQL·새 tenant 우회 없음이다.
+
+## v0.442 이력 — 정상 종료와 복구·물리 반환 분리
 
 [설계](runtime-gpu-allocation-close-v0442.md)/[검증](../evidence/runtime-gpu-allocation-close-v0442-2026-10-08.json).
 같은 original issuer의 Close를 기존 journal/outbox로 연결했다. 새 원문 발행은 실제 native readback/현재 권한을 요구한다.

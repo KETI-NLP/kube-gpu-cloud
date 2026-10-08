@@ -1,6 +1,17 @@
 # 03 — 코드·시험 수정 위치 지도
 
-## v0.442 현재 — original Close·native end readback
+## v0.443 현재 — positive original kernel exit·retired Close
+
+[설계](../../design/runtime-gpu-allocation-retired-v0443.md)/[검증](../../evidence/runtime-gpu-allocation-retired-v0443-2026-10-08.json).
+신규 `runtime_kernel_end.pidfd_exit/cgroup_end`: retained pidfd POLLIN·cgroup2 original inode unlink/recursive Empty다.
+`runtime_gpu_kernel_custody.inspect_retired_end`: original signed anchor/root/claim·positive kernel end/census·Empty exact deny다.
+`runtime_gpu_allocation.close_retired_allocation/_close`: same engine/two reads/current 권한·Closed current allocation false다.
+`runtime_gpu_node`/`runtime_control_transport`: explicit mTLS retired operation·`evidence.runtime_gpu_allocation/runtime_dispatch`: retired profile/original snapshot codec다.
+신규 `test_runtime_kernel_end`28/`test_runtime_gpu_allocation_retired`40·관련19파일 source/새 prefix 각각693 수집/실행/통과다.
+schema/native/uv.lock/회계 변경0·claim 유지·actual 변경0·whole-owner/handle 유실 복구·독립 release 미완료다.
+다음 original retained custody/독립 release→actual P1→same P2/P3/RC다.
+
+## v0.442 이력 — original Close·native end readback
 
 [설계](../../design/runtime-gpu-allocation-close-v0442.md)/[검증](../../evidence/runtime-gpu-allocation-close-v0442-2026-10-08.json).
 `runtime_gpu_allocation.OriginalGPUAllocationIssuer.close_allocation`: original lock/current/claim·두 native readback·불변 Close다.

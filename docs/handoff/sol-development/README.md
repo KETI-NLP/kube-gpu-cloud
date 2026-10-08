@@ -1,6 +1,16 @@
 # GPT-5.6-Sol High 개발 인계서
 
-**현재 개발 v0.442 / DB schema062 / actual 제품435·AMD node capsule436은 직전 이력:**
+**현재 개발 v0.443 / DB schema062 / actual 제품435·AMD node capsule436은 직전 이력:**
+
+[설계](../../design/runtime-gpu-allocation-retired-v0443.md)/[검증](../../evidence/runtime-gpu-allocation-retired-v0443-2026-10-08.json).
+same original creator의 held pidfd exit·cgroup2 inode unlink/Empty로 deadline 뒤 Close를 발행한다. 부재/timeout fallback 없음이다.
+현재 signed native capture/root/owner/boot/claim/권한·기존 Close/outbox/중앙 회계를 유지하며 physical-return/fence 권위는 만들지 않는다.
+신규68·고정1,336·관련19파일 source/새 prefix 각각693 수집/실행/통과·전체12,354 수집만이다.
+actual 연결/변경0·보존35DB/Unknown/Credit 변경0이다. original handle 유실/whole-owner adoption은 허용하지 않는다.
+다음 original retained custody 종료 recovery·독립 release→공식 최신 rollout/same LWS/GPU/전체 반환/비영 정산·멀티노드→P2/P3/RC다.
+첫 배포판 미완료·동일 승인 재질문/NET 확대·SQL/timeout·새 tenant 우회 없음이다.
+
+**이력 개발 v0.442 / DB schema062 / actual 제품435·AMD node capsule436은 직전 이력:**
 
 [설계](../../design/runtime-gpu-allocation-close-v0442.md)/[검증](../../evidence/runtime-gpu-allocation-close-v0442-2026-10-08.json).
 원래 live creator/anchor·root BPF/member deny와 host task/thread/FD를 재검증해 불변 Close를 기존 journal/outbox에 연결했다.

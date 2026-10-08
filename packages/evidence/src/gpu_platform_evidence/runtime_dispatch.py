@@ -241,6 +241,9 @@ def replay(bundle, binding, journal_key, expected_head=None):
                 gpu_allocation_open,
                 allocation_snapshots[-1]["snapshot"],
             )
+            original_end = payload["proof"].get("original_anchor")
+            if original_end is not None and (deadline_kernel or deadline_anchor) is not None:
+                require(original_end == (deadline_kernel or deadline_anchor))
             require(op == close_record_id(binding, payload))
             gpu_allocation_close = payload
         elif body["kind"] == "SandboxProcess":

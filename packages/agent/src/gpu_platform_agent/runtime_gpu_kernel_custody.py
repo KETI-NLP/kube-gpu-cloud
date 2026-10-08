@@ -339,3 +339,92 @@ class OriginalGPUKernelCustody:
             }
         except Exception:
             raise GPUKernelCustodyError() from None
+
+    def inspect_retired_end(self, node):
+        """Positive original pidfd exit + retained kernel cgroup end, not return.
+
+        Explicit recovery operation, never fallback from failed live readback.
+        Original owner/root/link/claim remain held. Missing/replaced handles or
+        caller-supplied successful bits cannot reconstruct this custody.
+        """
+        from gpu_platform_agent.runtime_gpu_allocation_end import census
+        from gpu_platform_agent.runtime_gpu_deadline_kernel import (
+            GPUAnchorSnapshot,
+            GPUDeadlineAnchorCustody,
+            GPUDeadlineKernelCustody,
+            GPUKernelSnapshot,
+        )
+        from gpu_platform_agent.runtime_kernel_end import cgroup_end, pidfd_exit
+
+        try:
+            self._original()
+            target, authority = node.handler.native.target, node.handler.authority
+            self.lease._target(target)
+            state = authority.journal.state()
+            held = authority.gpu_deadline_kernel_custody or authority.gpu_deadline_anchor_custody
+            check(type(held) in {GPUDeadlineKernelCustody, GPUDeadlineAnchorCustody})
+            key = "deadline_kernel" if type(held) is GPUDeadlineKernelCustody else "deadline_anchor"
+            original = held.original
+            check(
+                type(original)
+                is (GPUKernelSnapshot if key == "deadline_kernel" else GPUAnchorSnapshot)
+            )
+            check(original.record() == state[key])
+            check(
+                original.target_sha256 == target.sha256
+                and original.plan_sha256 == node.device.plan_sha256
+            )
+            check(original.anchor.cgroup == node.handler.installer.plan.anchor_group)
+
+            def current():
+                self._original()
+                check(
+                    held
+                    is (
+                        authority.gpu_deadline_kernel_custody
+                        or authority.gpu_deadline_anchor_custody
+                    )
+                )
+                check(held.owner_pid == os.getpid() and held.reader is node.device.reader)
+                check(held._policy() == held.policy and held.original.record() == state[key])
+                check(type(held.anchor) is KernelProcessHandle and type(held.group) is CgroupHandle)
+                check(
+                    held.anchor.original == original.anchor
+                    and held.group.original == original.cgroup
+                )
+                exited, member = pidfd_exit(held.anchor), cgroup_end(held.group)
+                check(group_record(original.cgroup) == state["gpu_allocation_open"]["cgroup"])
+                deny_program = None
+                if member["state"] == "Empty":
+                    deny = state["operations"]["device-deny"]
+                    check(
+                        deny["exit_code"] == 0 and deny["policy_sha256"] == DevicePolicy(()).sha256
+                    )
+                    check(deny["plan_sha256"] == original.plan_sha256)
+                    check(deny["cgroup"] == state["gpu_allocation_open"]["cgroup"])
+                    deny_program = deny["program"]
+                    check(deny_program["owner"] == 0)
+                    check(
+                        deny_program["tag"]
+                        == hashlib.sha1(DevicePolicy(()).instructions).hexdigest()[:16]
+                    )
+                    self.kernel.current_effective(self.root.fd, held.group.fd, self.program)
+                    node.device.kernel.current(held.group.fd, ProgramPin(**deny_program))
+                self._original()
+                return exited, member, deny_program
+
+            before = current()
+            result = census(set(self.policy.protected_majors), original.anchor.cgroup, None)
+            check(current() == before)
+            exited, member, deny_program = before
+            return result | {
+                "boundary": self.record(),
+                "deny_program": deny_program,
+                "anchor_invocation": original.service_invocation,
+                "anchor_sha256": digest(original.record()),
+                "original_anchor": original.record(),
+                "anchor_exit": exited,
+                "member_end": member,
+            }
+        except Exception:
+            raise GPUKernelCustodyError() from None

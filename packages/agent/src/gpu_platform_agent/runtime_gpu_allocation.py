@@ -320,8 +320,13 @@ class OriginalGPUAllocationIssuer:
 
     def _current(self):
         self._binding()
-        raw = self.authority.journal.state().get("gpu_allocation_open")
-        if raw is None or "device-deny" in self.authority.journal.state()["operations"]:
+        state = self.authority.journal.state()
+        raw = state.get("gpu_allocation_open")
+        if (
+            raw is None
+            or state.get("gpu_allocation_close") is not None
+            or "device-deny" in state["operations"]
+        ):
             return False
         self._claimed()
         check(raw["boundary"] == self.custody.inspect(self.node))
@@ -338,6 +343,13 @@ class OriginalGPUAllocationIssuer:
         claim/credit release. Original claim remains held for independent return
         review. A retained Close is replayed verbatim after lost response.
         """
+        return self._close(retired=False)
+
+    def close_retired_allocation(self):
+        """Explicit original pidfd-exit recovery; never live-read failure fallback."""
+        return self._close(retired=True)
+
+    def _close(self, *, retired):
         try:
             check(os.getpid() == self.pid)
             with (
@@ -356,10 +368,11 @@ class OriginalGPUAllocationIssuer:
                     return publisher._recover()  # Restore pending Open, not a guessed end.
                 self.creation_lease.current()
                 self._claimed()
-                contract.close_prerequisites(state["operations"])
+                contract.close_prerequisites(state["operations"], retired=retired)
                 before = aware(self.node.handler.clock())
                 validate_current(lease.current(), self.target, launch=False, now=before)
-                proof = self.custody.inspect_end(self.node)
+                inspect = self.custody.inspect_retired_end if retired else self.custody.inspect_end
+                proof = inspect(self.node)
                 current = lease.current()  # Permissions again after whole-host reads.
                 now = aware(self.node.handler.clock())
                 check(now >= before)
@@ -368,7 +381,7 @@ class OriginalGPUAllocationIssuer:
                 self.creation_lease.current()
                 self._claimed()
                 # Do not let slow permission I/O carry a cached census positive.
-                proof = self.custody.inspect_end(self.node)
+                proof = inspect(self.node)
                 current = lease.current()
                 now = aware(self.node.handler.clock())
                 check(now >= before)
@@ -385,7 +398,7 @@ class OriginalGPUAllocationIssuer:
                     "allocation": previous["allocation"] | {"ended_at": now.isoformat()},
                 }
                 payload = {
-                    "profile": contract.CLOSE_PROFILE,
+                    "profile": contract.RETIRED_PROFILE if retired else contract.CLOSE_PROFILE,
                     "target_sha256": self.target.sha256,
                     "open_sha256": digest(opened),
                     "proof": proof,

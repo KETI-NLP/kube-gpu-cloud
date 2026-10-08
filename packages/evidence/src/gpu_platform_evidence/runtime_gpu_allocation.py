@@ -7,6 +7,7 @@ from gpu_platform_evidence.runtime_allocation import intent_sha256, snapshot_int
 
 PROFILE = "runtime-gpu-allocation-open/v1"
 CLOSE_PROFILE = "runtime-gpu-allocation-close/v1"
+RETIRED_PROFILE = "runtime-gpu-allocation-retired/v1"
 
 
 def attempt_id(binding, value):
@@ -103,11 +104,13 @@ def close_record_id(binding, value):
     return digest({"scope": binding, "kind": "GPUAllocationClose", "close": digest(value)})
 
 
-def close_prerequisites(operations):
+def close_prerequisites(operations, *, retired=False):
     """Recorded outcomes are prerequisites, not kernel/end or return authority."""
     require(all(entry["exit_code"] is not None for entry in operations.values()))
-    require(operations.get("device-deny", {}).get("exit_code") == 0)
-    require("deadline-stop-anchor" not in operations)
+    require(type(retired) is bool)
+    if not retired:
+        require(operations.get("device-deny", {}).get("exit_code") == 0)
+        require("deadline-stop-anchor" not in operations)
     if operations.keys() & {"create", "start", "terminate", "kill", "delete"}:
         require(all(operations.get(op, {}).get("exit_code") == 0 for op in ("kill", "delete")))
 
@@ -118,18 +121,23 @@ def validate_close(value, binding, operations, opened, previous):
     from gpu_platform_evidence.runtime_dispatch import device_program
 
     shape(value, "profile target_sha256 open_sha256 proof registered snapshot")
-    require(value["profile"] == CLOSE_PROFILE)
+    require(value["profile"] in {CLOSE_PROFILE, RETIRED_PROFILE})
+    retired = value["profile"] == RETIRED_PROFILE
     require(value["target_sha256"] == binding["target_sha256"])
     require(value["open_sha256"] == digest(opened))
-    close_prerequisites(operations)
+    close_prerequisites(operations, retired=retired)
     proof = value["proof"]
     shape(
         proof,
-        "boundary deny_program anchor_invocation anchor_sha256 census_sha256 tasks_examined fds_examined",
+        "boundary deny_program anchor_invocation anchor_sha256 census_sha256 tasks_examined fds_examined"
+        + (" original_anchor anchor_exit member_end" if retired else ""),
     )
     require(proof["boundary"] == opened["boundary"])
-    device_program(proof["deny_program"])
-    require(proof["deny_program"] == operations["device-deny"]["program"])
+    if retired:
+        retired_proof(proof, binding, operations, opened)
+    else:
+        device_program(proof["deny_program"])
+        require(proof["deny_program"] == operations["device-deny"]["program"])
     require(proof["anchor_invocation"] == operations["deadline-anchor"]["invocations"]["anchor"])
     sha(proof["anchor_sha256"])
     sha(proof["census_sha256"])
@@ -151,3 +159,38 @@ def validate_close(value, binding, operations, opened, previous):
         {k: v for k, v in raw["allocation"].items() if k != "ended_at"}
         == {k: v for k, v in previous["allocation"].items() if k != "ended_at"}
     )
+
+
+def retired_proof(proof, binding, operations, opened):
+    from gpu_platform_evidence import runtime_gpu_deadline_kernel as kernel
+    from gpu_platform_evidence.allocation_authority import number
+    from gpu_platform_evidence.runtime_dispatch import device_program
+
+    original = proof["original_anchor"]
+    (kernel.snapshot if original.get("profile") == kernel.PROFILE else kernel.anchor_snapshot)(
+        original
+    )
+    require(original["target_sha256"] == binding["target_sha256"])
+    require(original["anchor"]["boot_id"] == binding["boot_id"])
+    require(original["plan_sha256"] == operations["deadline-anchor"]["plan_sha256"])
+    require(original["service_invocation"] == proof["anchor_invocation"])
+    require(digest(original) == proof["anchor_sha256"])
+    end = proof["member_end"]
+    shape(end, "state identity")
+    require(end["state"] in {"Retired", "Empty"} and end["identity"] == original["cgroup"])
+    require({k: v for k, v in end["identity"].items() if k != "group"} == opened["cgroup"])
+    exited = proof["anchor_exit"]
+    shape(exited, "profile original_sha256 device inode mode exited")
+    require(exited["profile"] == "original-pidfd-exit/v1" and exited["exited"] is True)
+    require(
+        exited["original_sha256"]
+        == digest({"profile": "runtime-cri-shim-incarnation/v1", **original["anchor"]})
+    )
+    for k in ("device", "inode", "mode"):
+        number(exited[k], 1 if k == "inode" else 0, 2**64 - 1)
+    if end["state"] == "Retired":
+        require(proof["deny_program"] is None)
+    else:
+        require(operations.get("device-deny", {}).get("exit_code") == 0)
+        device_program(proof["deny_program"])
+        require(proof["deny_program"] == operations["device-deny"]["program"])

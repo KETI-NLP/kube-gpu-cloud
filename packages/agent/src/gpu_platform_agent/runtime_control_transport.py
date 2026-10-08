@@ -29,6 +29,7 @@ OPERATIONS = frozenset(
         "device-deny",
         "allocation-observe",
         "allocation-close",
+        "allocation-close-retired",
         "create",
         "start",
         "terminate",
