@@ -27,6 +27,7 @@ OPERATIONS = frozenset(
         "deadline-timer",
         "device-allow",
         "device-deny",
+        "allocation-observe",
         "create",
         "start",
         "terminate",

@@ -6,6 +6,7 @@ default-positive provider, separate journal/key/allocator DB or physical return.
 
 import os
 import threading
+from datetime import datetime
 
 from gpu_platform_evidence import digest
 from gpu_platform_evidence import runtime_gpu_allocation as contract
@@ -263,6 +264,57 @@ class OriginalGPUAllocationIssuer:
         """Only actual retained Open + same live kernel/creator can supply this bit."""
         try:
             return self._current()
+        except Exception:
+            raise GPUAllocationError() from None
+
+    def observe(self):
+        """Fresh original live-allocation continuation, never a new grant/Close.
+
+        Only this retained issuer can obtain the timestamp and immutable Open.
+        No caller raw, ACK, receipt, source bit or absence becomes authority.
+        Pending publication is copied unchanged before making another fact;
+        replay at the same source timestamp preserves the original sequence.
+        """
+        try:
+            check(os.getpid() == self.pid)  # Reject a fork before touching inherited locks.
+            # Same creator metadata -> original journal lock order as allocate.
+            # Observation has no native effect and must not consume/recreate a
+            # creation lease on outbox or transport response loss.
+            with (
+                self.creation_lease.owner.metadata,
+                self.authority.lease(self.target, "state") as lease,
+            ):
+                self._binding()
+                self.creation_lease.current()
+                publisher = RuntimeAllocationPublisher(self.authority, self.target)
+                opened = self.authority.journal.state().get("gpu_allocation_open")
+                check(opened is not None)
+                rows, retained = publisher._prefix()
+                if not rows or retained < len(rows):
+                    return publisher._recover()  # Only immutable raw, no clock/current promotion.
+                before = aware(self.node.handler.clock())
+                # Genuine issuer.current + fresh permissions after slow I/O.
+                current = lease.current()
+                now = aware(self.node.handler.clock())
+                check(now >= before)
+                validate_current(current, self.target, launch=False, now=now)
+                check(current.scope == self.target.scope and current.allocation_current)
+                self._binding()
+                self.creation_lease.current()
+                previous = rows[-1]["snapshot"]
+                check(previous["allocation"] == opened["snapshot"]["allocation"])
+                observed = datetime.fromisoformat(previous["observed_at"])
+                check(now >= observed)
+                if now == observed:
+                    return publisher._status()
+                value = previous | {
+                    "sequence": previous["sequence"] + 1,
+                    "previous_hash": digest(previous),
+                    "observed_at": now.isoformat(),
+                }
+                # Existing publication rechecks original current again before
+                # committing; original Open/resources/flags remain unchanged.
+                return publisher.retain(value)
         except Exception:
             raise GPUAllocationError() from None
 

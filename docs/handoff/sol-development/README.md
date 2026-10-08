@@ -1,6 +1,19 @@
 # GPT-5.6-Sol High 개발 인계서
 
-**현재 개발 v0.439 / actual 제품 image v0.435·actual AMD node capsule v0.436 / DB schema062:**
+**현재 개발 v0.440 / actual 제품 image v0.435·actual AMD node capsule v0.436 / DB schema062:**
+
+[설계](../../design/runtime-gpu-allocation-observe-v0440.md)/[검증](../../evidence/runtime-gpu-allocation-observe-v0440-2026-10-08.json).
+원래 issuer의 live continuation·닫힌 mTLS allocation-observe가 기존 journal/outbox/head/ACK을 재사용한다.
+원래 Open/시작 시각·creator/claim/kernel/current 권한을 유지한다. 새 grant/Close/반환 권위는 없다.
+관련12파일·신규31·고정1,328·source/새 offline prefix 각각398 수집/실행/통과다.
+raw ID395 동일·기존 UUID3 정규화 후398·전체12,136은 수집만·TEST GPU/root/BPF/의존성 bridge·공식 여정 미수용이다.
+actual RO는 과거 Unknown이 GPU0 CPU pilot·Create/Delete Done·동일 Pod1 Pending·권위 원문 없음임을 원래 v243 자료와 대조했다.
+미실행/반환을 확정하지 않는다. Unknown/hold1씩·eligible0·원래 source/key/S1/pin 보존·새 실제 배포/GPU/정산 수용0이다.
+다음 원래 CPU Unknown member/집행 이력과 중앙 복구 적격 조건, 별도 GPU custody/관측/독립 release
+→same 적격 LWS/GPU/전체 반환/중앙 비영 정산·멀티노드→same P2/P3/RC다. 첫 배포판 미완료다.
+동일 승인 재질문·NET_ADMIN/NET_RAW 확대·SQL/timeout·새 tenant/project 우회는 없다.
+
+**이력 개발 v0.439 / actual 제품 image v0.435·actual AMD node capsule v0.436 / DB schema062:**
 
 [설계](../../design/runtime-release-source-v0439.md)/[검증](../../evidence/runtime-release-source-v0439-2026-10-08.json).
 기존 ReleaseOutbox 원문/ACK/relay와 같은 FIRST 엔진을 재사용해 release existing-only/current·명시 initialize·운영 CLI를 연결했다.

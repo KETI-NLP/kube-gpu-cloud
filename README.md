@@ -2,7 +2,14 @@
 
 **개발 인계:** [GPT-5.6-Sol High 상세 인계서](docs/handoff/sol-development/README.md)에서 전체 구조·현재 계약·구현 위치·남은 티켓·시험/환경 복구 안내를 읽는다. 기준 인계는 `bae0e6a` / v0.93 / schema053이고, 최신 구현은 status 상단과 `git log -1`을 따른다.
 
-현재 개발 v0.439/actual AMD node capsule436·제품 image435/schema062: [독립 release 원문의 FIRST·기존 이력 재개](docs/design/runtime-release-source-v0439.md).
+현재 개발 v0.440/actual AMD node capsule436·제품 image435/schema062: [원래 allocation의 현재 관측](docs/design/runtime-gpu-allocation-observe-v0440.md).
+같은 원래 GPU issuer의 live continuation·mTLS allocation-observe를 기존 journal/outbox/head/ACK에 연결했다. 새 할당/Close/반환/회계는 없다.
+관련 source/새 offline prefix 각각398 수집/실행/통과·신규31·전체12,136은 수집만이다. 첫 배포판 미완료다.
+actual RO에서 과거 Unknown은 GPU0 CPU pilot·동일 Pod1 Pending·권위 원문 없음임을 대조했다. 미실행/반환 증명은 아니다.
+다음 원래 CPU Unknown의 member/집행 이력과 중앙 복구 적격 조건·별도 original GPU custody/독립 release→actual P1→same P2/P3/RC다.
+[최신 status](docs/design/status.md)/[검증](docs/evidence/runtime-gpu-allocation-observe-v0440-2026-10-08.json)을 따른다.
+
+이력 개발 v0.439/actual AMD node capsule436·제품 image435/schema062: [독립 release 원문의 FIRST·기존 이력 재개](docs/design/runtime-release-source-v0439.md).
 기존 ReleaseOutbox/relay·공유 FIRST 엔진으로 existing-only/current·운영 status/flush CLI를 연결했다. metadata/ACK는 native 권위가 아니다.
 관련 source/새 offline prefix 각각581 수집/실행/통과·신규186다. 전체12,105 수집만·첫 배포판 미완료다.
 actual RO는 같은 tenant Unknown 노출1/eligible0·release source0·원래 key/source/S1/pin 보존이다. 새 실제 배포/권위/정산 수용0이다.

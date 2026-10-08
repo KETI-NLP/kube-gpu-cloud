@@ -1,6 +1,18 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
-## v0.439 현재 — 공유 FIRST와 원문 재개의 분리
+## v0.440 현재 — 원래 issuer 관측·과거 CPU 실행의 복구 분리
+
+[설계](runtime-gpu-allocation-observe-v0440.md)/[검증](../evidence/runtime-gpu-allocation-observe-v0440-2026-10-08.json).
+head max_age를 늘리거나 ACK를 allocation으로 삼지 않고 같은 original issuer의 실제 current 재검사로 연속 관측을 발행한다.
+기존 creator/journal/outbox/head/ACK를 재사용하며 원래 Open·resources·시작 시각을 바꾸지 않는다. 별도 회계기/키/daemon은 없다.
+같은-time replay·pending 원문 복구·metadata restart를 분리하고, fresh 관측에는 원래 kernel/claim/현재 권한이 다시 필요하다.
+source/새 offline prefix 각각398 통과·신규31·전체12,136 수집만이다. TEST GPU/root/BPF와 actual 수용은 분리한다.
+actual same RO에서 원래 Unknown은 GPU0 CPU pilot임을 역사 자료와 대조했다. 기존 GPU source로 과거 CPU 누락을 채우지 않는다.
+Pending/GPU0/빈 원문·Create/Delete Done을 미실행/반환으로 해석하지 않는다. Unknown/hold1씩·원래 source/S1/pin 보존이다.
+다음 CPU original member/집행 증거와 기존 중앙 복구 조건, 별도 GPU custody/독립 Close-release→actual P1→same P2/P3/RC다.
+과거 완료한 자원 계약 수정·material/FIRST·동일 승인 질문을 반복하지 않는다. guard 완화·새 tenant/project·SQL 우회는 없다.
+
+## v0.439 이력 — 공유 FIRST와 원문 재개의 분리
 
 [설계](runtime-release-source-v0439.md)/[검증](../evidence/runtime-release-source-v0439-2026-10-08.json).
 별도 설치기/회계기 대신 같은 FIRST 엔진과 ReleaseOutbox/relay를 재사용한다.

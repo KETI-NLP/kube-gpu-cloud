@@ -1,6 +1,22 @@
 # 06 — 환경·보존·실제 시험·장애 복구 인계
 
-## v0.439 현재 — FIRST와 기존 release 원문 재개의 복구 경계
+## v0.440 현재 — original 관측 재개·CPU Unknown의 복구 경계
+
+[설계](../../design/runtime-gpu-allocation-observe-v0440.md)/[검증](../../evidence/runtime-gpu-allocation-observe-v0440-2026-10-08.json).
+개발440과 actual 제품435/schema062·AMD capsule436를 구분한다. actual440 rollout/새 source/키/host/resource mutation0이다.
+동일 cluster/두 node UID·boot/Ready·현재 권한/API UID/TLS를 확인하고 gp_api password/native TLS READ ONLY로 조사했다.
+원래 Unknown CPU group은 GPU0·2 nodes·Create/Delete Done·동일 Pod1 Pending·권위/publisher/usage raw 없음이다.
+미실행/반환을 확정하지 않는다. tenant Unknown 노출1·Unknown 예약/hold1씩·eligible0·source1/session0·release source/session0·usage/ledger0 유지다.
+원래 내구 key/token/material/source/SQLite/CA·네 S1/log/prefix·capsule433/436·pin/부분 root를 RO로 대조·보존했다.
+기존 임시437 Pod/정책·operator stage·runtime-custody 부재는 반환/fence 증거가 아니다. DB writes/migrate·보존35 접촉0이다.
+observed_at을 ACK/새 clock으로 덮어쓰지 않는다. pending journal 원문은 먼저 그대로 복구한다.
+fresh 관측에는 같은 원래 creator/claim/kernel/현재 권한이 필요하다. metadata 재시작과 whole-owner 상실을 구분한다.
+다른 PID나 device-deny 뒤 관측은 거절하며 Close/물리 반환·새 grant를 추정하지 않는다.
+같은 승인 hostPID/Unconfined/세 capability/RO root/RW exact parent는 재질문하지 않는다. NET_ADMIN/NET_RAW 확대는 없다.
+다음 original CPU member/집행 증거·중앙 복구 조건과 별도 original GPU custody/독립 release→same P1/P2/P3다.
+Unknown SQL/timeout 해제·새 tenant/project 우회는 없다.
+
+## v0.439 이력 — FIRST와 기존 release 원문 재개의 복구 경계
 
 [설계](../../design/runtime-release-source-v0439.md)/[검증](../../evidence/runtime-release-source-v0439-2026-10-08.json).
 개발439와 actual 제품435/schema062·AMD capsule436를 구분한다. actual 새439 배포·release source/키 생성0이다.

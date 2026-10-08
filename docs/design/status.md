@@ -1,4 +1,26 @@
-# v0.439 현재 — 독립 release 원문 FIRST·기존 이력 재개
+# v0.440 현재 — 원래 allocation의 현재 관측·CPU Unknown 이력 분리
+
+[설계](runtime-gpu-allocation-observe-v0440.md)/[검증](../evidence/runtime-gpu-allocation-observe-v0440-2026-10-08.json).
+기준 `97e3f11612d6320246001afa7ce07eafa0d0f039`/개발440·actual 제품435/AMD capsule436/schema062.
+원래 GPU issuer의 live continuation과 닫힌 mTLS allocation-observe를 기존 journal/outbox/head/ACK에 연결했다.
+같은 creator/claim/kernel/current permission·ownership/boot를 재검사하고 원래 Open/resources/시작 시각을 보존한다.
+pending raw 복구·같은 관측 시각 replay·다른 PID/시각 역행/권한·커널 상실 거절이다. 새 grant/Close/fence/회계는 없다.
+고정1,328·관련12파일·신규31·source/새 offline prefix 각각 **398 수집/실행/통과**다.
+원래4 Popen씩 terminal·275.352/253.577초·fail/error/skip0·제품module361·Ruff/format1,164/mypy564다.
+raw ID395 동일·기존 import-time UUID3만 명시 정규화 후398 동일·원래 차이를 보존했다.
+전체464파일 **12,136은 수집만**·전체 회귀 실행0(관련398은 별도)·TEST GPU/root/BPF/의존성 bridge·공식 여정 미수용이다.
+예비29 중28통과/만료 launch 기대 오류1은 기존 만료 거절을 보존하도록 시험을 교정했다. 교정31은 최종 수에 합산하지 않는다.
+actual same gp_api native TLS/password RO에서 원래 Unknown은 **2노드 GPU0 CPU pilot**임을 이력과 대조했다.
+Create/Delete Done·graph/health 각13·동일 Pod1 Pending·publisher/usage/candidate/settlement/allocation/release raw 없음이다.
+이는 미실행/반환 증명이 아니다. 같은 tenant Unknown 노출1·예약/hold1씩·eligible0·source1/session0·release source/session0·usage/ledger0 유지다.
+두 node Ready/API435·원래 key/source/S1/pin/capsule 보존·SQL/lock63/원본11/동결45/native62/history·v439 private82 대조다.
+새 actual host/resource/source/키/rollout·DB writes/migrate·보존35DB 접촉0이다. 440을 실제 제품/node에 배포하지 않았다.
+다음 **P1-O3 원래 CPU Unknown member/authority 이력과 기존 중앙 복구 적격 조건**을 확인한다.
+별도로 원래 live GPU custody/관측/head·독립 Close/release issuer→same 적격 LWS/GPU/전체 반환/중앙 비영 정산·멀티노드
+→same P2/P3/RC·최종 전체 회귀다. 과거 v243의 완료한 자원 계약 제안이나 material/FIRST를 반복하지 않는다.
+첫 배포판 미완료·동일 승인 재질문/NET_ADMIN·NET_RAW 확대·SQL/timeout·새 tenant/project 우회 없음이다.
+
+# v0.439 이력 — 독립 release 원문 FIRST·기존 이력 재개
 
 [설계](runtime-release-source-v0439.md)/[검증](../evidence/runtime-release-source-v0439-2026-10-08.json).
 기준 `34f906673bff676736e2d1d3eabc43dfd4774f3c`/개발439·actual 제품435/AMD capsule436/schema062.

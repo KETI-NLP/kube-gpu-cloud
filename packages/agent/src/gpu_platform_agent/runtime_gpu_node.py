@@ -100,6 +100,7 @@ class GPUNode:
                     "deadline-timer",
                     "device-allow",
                     "device-deny",
+                    "allocation-observe",
                     "create",
                     "start",
                     "terminate",
@@ -115,6 +116,18 @@ class GPUNode:
             h = self.handler
             with h.authority.lease(h.native.target, "state"):
                 self._binding(request["target_sha256"], request["custody_sha256"])
+                if op == "allocation-observe":
+                    from gpu_platform_agent.runtime_gpu_allocation import (
+                        OriginalGPUAllocationIssuer,
+                    )
+
+                    issuer = h.authority.gpu_allocation_issuer
+                    check(type(issuer) is OriginalGPUAllocationIssuer and issuer.node is self)
+                    return issuer.observe() | {
+                        "operation": op,
+                        "native_invoked": False,
+                        "independent_deadline_verified": False,
+                    }
                 if (
                     op in {"create", "start"}
                     and op not in h.authority.journal.state()["operations"]

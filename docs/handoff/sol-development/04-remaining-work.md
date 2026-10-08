@@ -1,6 +1,26 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
-## v0.439 우선 진행
+## v0.440 우선 진행
+
+[설계](../../design/runtime-gpu-allocation-observe-v0440.md)/[검증](../../evidence/runtime-gpu-allocation-observe-v0440-2026-10-08.json).
+원래 GPU issuer의 live continuation·같은 mTLS/journal/outbox/head/ACK 연결과 관련 시험을 완료했다.
+신규31·source/새 offline prefix 각각398 수집/실행/통과·전체12,136 수집만이다. actual GPU/반환/정산 수용은 아니다.
+actual RO로 같은 tenant Unknown이 과거 **GPU0 CPU pilot**임을 원래 v243 이력과 대조했다.
+동일 Pod1 Pending·Create/Delete Done·원래 권위 raw 없음은 미실행/반환 증거가 아니다. Unknown/Credit/slot을 유지한다.
+
+1. **P1-O3 original CPU Unknown 복구 적격:** 원래 group/Pod UID·controller/dispatch 이력과 원래 node/container member·집행 증거를 대조한다.
+   v243 보존 자료와 현재 중앙 심사를 연결해 가능한 공식 복구 조건을 확정한다. 새 GPU source/원문으로 과거 CPU를 소급 증명하지 않는다.
+   현재 host/권한/영향은 실제 조사 전 확인한다. 관측 누락/404/Pending·SQL/timeout·새 tenant/project로 반환하거나 실행을 우회하지 않는다.
+2. **P1-O3 original GPU 실행/독립 release:** 적격 same 실행의 원래 first/restore custody·관측/head/ACK를 연결하고,
+   actual allocator Close·독립 launch-fence/deadline/physical-release issuer와 기존 중앙 심사를 검증한다.
+   Close는 device-deny/Pod 종료로 자동 생성하지 않는다. 사용자 LWS 최초 실행·응답 유실·worker 재시작·drain을 수용한다.
+3. **actual P1→same P2/P3:** 실제 GPU/전체 반환/기존 중앙 비영 정산·지원 멀티노드·진척/ETA
+   →같은 offline 분리 DB/API·CLI·worker 공식 여정→배포·장애·복구/RPO/RTO·RC·최종 전체 회귀.
+
+첫 배포판 미완료다. 완료한 material/FIRST·과거 자원 계약 수정 제안·같은 승인 질문을 반복하지 않는다.
+NET_ADMIN/NET_RAW 확대·선택 기능 추가·Unknown 강제 해제는 없다. 과거 제안과 현재 미완료 티켓을 구분한다.
+
+## v0.439 이력
 
 [설계](../../design/runtime-release-source-v0439.md)/[검증](../../evidence/runtime-release-source-v0439-2026-10-08.json).
 release existing-only/pin/current·공유 FIRST 엔진·운영 재열기/flush CLI 구현과 관련 시험을 완료했다.

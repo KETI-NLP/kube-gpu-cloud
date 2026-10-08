@@ -1,6 +1,21 @@
 # 05 — 개발·시험·빌드·증거 기록 실행 안내
 
-## v0.439 현재 — release 원문 재개/FIRST 고정 source/offline 회귀
+## v0.440 현재 — original live allocation 관측 회귀·RO 역사 대조
+
+[설계](../../design/runtime-gpu-allocation-observe-v0440.md)/[검증](../../evidence/runtime-gpu-allocation-observe-v0440-2026-10-08.json).
+private `/tmp/gp440.wN0MJcx5`: verify/installed_shard/dependencies/protect/central_original_history/central_final_history/actual_retention/publish/audit다.
+고정1,328·관련12파일·네 disjoint shard·원래 Popen/JUnit에서 source/새7제품31의존성 prefix 각각398 수집/실행/통과다.
+275.352/253.577초·원래4 Popen씩 terminal·fail/error/skip0·신규31·제품module361·Ruff/format1,164/mypy564다.
+raw ID395 동일·기존 head 시험의 import-time UUID3만 명시 정규화 후398 동일·원래 차이 보존이다.
+전체464파일12,136은 수집만·전체 회귀 실행0(관련398 별도)·TEST GPU/root/BPF·의존성/peer bridge·공식 여정 미수용이다.
+예비29 중28통과/만료 launch 기대 오류1은 제품 guard 변경 없이 시험 기대만 교정했다. 교정31은 최종 수에 합산하지 않는다.
+head stale→실제 로컬 원문 관측→별도 ACK→fresh head·만료 admission 거절·32 같은-time 경쟁·원문/relay/mTLS 응답 유실
+·same creator metadata restart·fork PID73 종료·current 권한/커널/claim/clock 상실을 검증했다. GPU/root 양성은 fixture다.
+actual은 same gp_api native TLS RO의 CPU Unknown 식별자/26 graph-health 이벤트·GPU0 자원·원문 inventory와 원래 host 보존 대조뿐이다.
+SQL/lock63·원본11/동결45/native62/history·v439 private82를 보존했다. DB fixture는 새 /tmp PostgreSQL·보존35 접촉0이다.
+다음 original CPU member/집행 복구 조건·별도 original GPU/독립 release→actual P1→same P2/P3/RC·최종 전체 회귀다.
+
+## v0.439 이력 — release 원문 재개/FIRST 고정 source/offline 회귀
 
 [설계](../../design/runtime-release-source-v0439.md)/[검증](../../evidence/runtime-release-source-v0439-2026-10-08.json).
 private `/tmp/gp439.fQHazHsh`의 verify/installed_shard/dependencies/protect/central_end/actual_retention/publish/audit 원문이다.

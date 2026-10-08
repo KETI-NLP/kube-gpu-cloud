@@ -1,6 +1,17 @@
 # 03 — 코드·시험 수정 위치 지도
 
-## v0.439 현재 — 기존 release 원문/relay와 공유 FIRST
+## v0.440 현재 — original allocation issuer의 연속 관측
+
+[설계](../../design/runtime-gpu-allocation-observe-v0440.md)/[검증](../../evidence/runtime-gpu-allocation-observe-v0440-2026-10-08.json).
+`runtime_gpu_allocation.OriginalGPUAllocationIssuer.observe`: 같은 creator→journal/current·원래 Open 그대로·fresh observed_at/연속 hash다.
+pending raw는 기존 publisher로 복구만 한다. 다른 PID·시각 역행·원래 kernel/claim/권한 상실은 새 원문 없이 거절한다.
+`runtime_gpu_node`/`runtime_control_transport`: 닫힌 allocation-observe·같은 peer/operation 권한·native_invoked/권위 flag false다.
+`test_runtime_gpu_allocation_observe`31: head stale/fresh·ACK 분리·만료 admission 보존·원문/전송/mTLS 응답 유실·32 경쟁·metadata restart·다른 PID 거절이다.
+관련12파일 source/새 offline prefix 각각398 통과·전체12,136 수집만·TEST GPU/root/BPF 양성은 actual 권위가 아니다.
+새 API/schema/native/uv.lock/원장/Credit 변경0·actual 제품435/node436에440 미배포다.
+다음 CPU Unknown original member/집행 이력·중앙 복구 조건과 별도 GPU custody/독립 Close-release→actual P1/P2/P3다.
+
+## v0.439 이력 — 기존 release 원문/relay와 공유 FIRST
 
 [설계](../../design/runtime-release-source-v0439.md)/[검증](../../evidence/runtime-release-source-v0439-2026-10-08.json).
 `release_outbox`: create=False/current·원래 dev/inode/owner/mode·schema/등록/DELETE journal/서명/ACK·I/O 후 재검사다.
