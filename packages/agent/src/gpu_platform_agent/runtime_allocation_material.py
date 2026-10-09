@@ -1,11 +1,12 @@
-"""FIRST durable allocation credentials, not native authority or history repair.
+"""Durable allocation credentials, not native authority or history repair.
 
 Prepare once, then register/replay using the existing admin CAS/idempotency API.
 Declared node/device/build binding is metadata, NOT proof of an allocation.
 Operator credentials never enter the material directory. Partial roots survive.
 The existing FIRST source installer separately creates the empty outbox.
-The release-only wrapper shares this sealed engine; allocation entrypoints
-keep their original profile, paths, bytes and false flags.
+Explicit v2 prepares a new epoch for the same source through existing CAS.
+The release-only wrapper shares this sealed engine; v1 retains its FIRST
+profile, paths, bytes and false flags.
 """
 
 import argparse
@@ -30,6 +31,8 @@ from gpu_platform_agent.strict_json import decode_json
 
 PROFILE = "gpu-platform-runtime-allocation-material/v1"
 RELEASE_PROFILE = "gpu-platform-runtime-release-material/v1"
+ROTATION_PROFILE = "gpu-platform-runtime-allocation-material/v2"
+RELEASE_ROTATION_PROFILE = "gpu-platform-runtime-release-material/v2"
 NAME = "material.json"
 FILES = ("private.key", "source.token", "registration.json", "request.json")
 MAX = 32768
@@ -93,6 +96,35 @@ def _profile(kind):
     return PROFILE if kind == "allocation" else RELEASE_PROFILE
 
 
+def _rotation_profile(kind):
+    _profile(kind)
+    return ROTATION_PROFILE if kind == "allocation" else RELEASE_ROTATION_PROFILE
+
+
+def _revision(registered, profile, kind, previous=None):
+    """Prior public bytes are a declaration, never a current CAS/launch grant."""
+    _registration(registered, kind)
+    r = registered["registration"]
+    if profile == _profile(kind):
+        check(previous is None and type(r["revision"]) is int and r["revision"] == 1)
+        return 0
+    check(profile == _rotation_profile(kind) and previous is not None)
+    _registration(previous, kind)
+    before = previous["registration"]
+    check(type(r["revision"]) is int and r["revision"] >= 2)
+    check(
+        before["revision"] < r["revision"]
+        and before["source_id"] == r["source_id"]
+        and before["epoch"] != r["epoch"]
+        and before["public_key"] != r["public_key"]
+        and before["profile"] == r["profile"]
+        and before["capabilities"] == r["capabilities"]
+    )
+    # Revocation may have advanced central revision beyond the public body.
+    # The existing admin API remains authoritative for expected=current CAS.
+    return r["revision"] - 1
+
+
 def _registration(registered, kind):
     _profile(kind)
     (registration if kind == "allocation" else release_registration)(registered)
@@ -112,9 +144,14 @@ def _prepare(value, kind):
     try:
         check(len(canonical(value)) <= MAX)
         value = json.loads(canonical(value))
-        shape(value, "profile parent parent_pin registration project_id reason")
-        profile = _profile(kind)
-        check(value["profile"] == profile)
+        profile = value["profile"]
+        rotating = profile == _rotation_profile(kind)
+        shape(
+            value,
+            "profile parent parent_pin registration project_id reason"
+            + (" previous_registration" if rotating else ""),
+        )
+        check(profile in {_profile(kind), _rotation_profile(kind)})
         parent = _parent(value)
         uuid(value["project_id"])
         check(type(value["reason"]) is str and 1 <= len(value["reason"]) <= 500)
@@ -123,8 +160,8 @@ def _prepare(value, kind):
         check(type(template) is dict and "public_key" not in template)
         # Validate BEFORE creating a leaf or generating/persisting secrets.
         registered = {"registration": template | {"public_key": "0" * 64}}
-        _registration(registered, kind)
-        check(type(template["revision"]) is int and template["revision"] == 1)
+        previous = value.get("previous_registration")
+        expected = _revision(registered, profile, kind, previous)
         value["directory"] = value["parent"] + "/" + _leaf(registered, kind)
         with opened(value["parent"], directory=True) as parent_fd:
             parent.matches(parent_fd)
@@ -138,9 +175,9 @@ def _prepare(value, kind):
                 private, public = generate()
                 token = secrets.token_hex(32).encode("ascii")
                 registered["registration"]["public_key"] = public
-                _registration(registered, kind)
+                check(_revision(registered, profile, kind, previous) == expected)
                 request = {
-                    "revision": 0,
+                    "revision": expected,
                     "idempotency_key": kind + "-material-" + str(uuid4()),
                     "values": {
                         "project_id": value["project_id"],
@@ -163,6 +200,8 @@ def _prepare(value, kind):
                         n: hashlib.sha256(b).hexdigest() for n, b in zip(FILES, blobs, strict=True)
                     },
                 }
+                if rotating:
+                    manifest["previous_registration"] = previous
                 _current(value, parent, parent_fd, directory, fd)
                 _write(fd, NAME, canonical(manifest))
                 pinned = {k: v for k, v in manifest.items() if k != "files"}
@@ -176,8 +215,14 @@ def _prepare(value, kind):
 
 def _load(value, kind="allocation"):
     check(len(canonical(value)) <= MAX)
-    shape(value, "profile parent parent_pin directory directory_pin manifest_sha256")
-    check(value["profile"] == _profile(kind))
+    profile = value["profile"]
+    rotating = profile == _rotation_profile(kind)
+    shape(
+        value,
+        "profile parent parent_pin directory directory_pin manifest_sha256"
+        + (" previous_registration" if rotating else ""),
+    )
+    check(profile in {_profile(kind), _rotation_profile(kind)})
     parent = _parent(value)
     path_parts(value["directory"])
     check(value["directory"].rsplit("/", 1)[0] == value["parent"])
@@ -192,7 +237,11 @@ def _load(value, kind="allocation"):
             raw = _read(value["directory"] + "/" + NAME)
             check(hashlib.sha256(raw).hexdigest() == value["manifest_sha256"])
             manifest = _json(raw)
-            shape(manifest, "profile parent parent_pin directory directory_pin files")
+            shape(
+                manifest,
+                "profile parent parent_pin directory directory_pin files"
+                + (" previous_registration" if rotating else ""),
+            )
             check(
                 {k: v for k, v in manifest.items() if k != "files"}
                 == {k: v for k, v in value.items() if k != "manifest_sha256"}
@@ -203,8 +252,7 @@ def _load(value, kind="allocation"):
                 blobs[name] = _read(value["directory"] + "/" + name)
                 check(hashlib.sha256(blobs[name]).hexdigest() == manifest["files"][name])
             registered, request = _json(blobs["registration.json"]), _json(blobs["request.json"])
-            _registration(registered, kind)
-            check(registered["registration"]["revision"] == 1)
+            expected = _revision(registered, profile, kind, manifest.get("previous_registration"))
             check(len(blobs["private.key"]) == 32)
             check(
                 public_key(blobs["private.key"].hex()) == registered["registration"]["public_key"]
@@ -212,7 +260,7 @@ def _load(value, kind="allocation"):
             token = blobs["source.token"].decode("ascii")
             sha(token)
             shape(request, "revision idempotency_key values")
-            check(type(request["revision"]) is int and request["revision"] == 0)
+            check(type(request["revision"]) is int and request["revision"] == expected)
             check(
                 type(request["idempotency_key"]) is str
                 and request["idempotency_key"].startswith(kind + "-material-")
@@ -304,7 +352,7 @@ def _register(value, kind):
                 {
                     "source_id": r["source_id"],
                     "epoch": r["epoch"],
-                    "revision": 1,
+                    "revision": r["revision"],
                     "registration_digest": digest(registered),
                     "revoked": False,
                     "accounting_eligible": False,

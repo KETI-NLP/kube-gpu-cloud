@@ -1,8 +1,9 @@
-"""FIRST release-source credentials through the SAME sealed material engine.
+"""Release-source credentials through the SAME sealed material engine.
 
 Explicit release-only profile; never allocation key reuse, fact construction,
 native fence/deadline/physical return, signed custody, or accounting authority.
 Each independently declared capability owns a fresh source/epoch/key/token.
+Explicit v2 changes epoch/key/token for the same source through existing CAS.
 No outbox/session/history is created here. Partial roots are retained.
 """
 
@@ -15,6 +16,7 @@ from gpu_platform_agent import runtime_allocation_material as core
 from gpu_platform_agent.strict_json import decode_json
 
 PROFILE = core.RELEASE_PROFILE
+ROTATION_PROFILE = core.RELEASE_ROTATION_PROFILE
 FILES, NAME = core.FILES, core.NAME
 
 

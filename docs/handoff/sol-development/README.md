@@ -1,6 +1,15 @@
 # GPT-5.6-Sol High 개발 인계서
 
-## v0.488 현재 — 만료 scope 공식 owner 회수·실제 이력/복원 수용
+## v0.489 현재 — 명시 same-source epoch material v2·기존 CAS/current 재사용
+
+[최신 상태](../../design/status.md)/[남은 티켓](04-remaining-work.md)/
+[설계](../../design/runtime-material-rotation-v0489.md)/[검증](../../evidence/runtime-material-rotation-v0489-2026-10-09.json).
+FIRST-only 공백을 v2 새 epoch/key/token으로 연결·기존 source/파일/이력/회계·v1 엄격 유지·actual source 교체0이다.
+관련404/신규56 통과·전체14,177 수집만·fresh PG/실제 local 파일·process loss·TEST 외부/native 권위 구분이다.
+현재 cluster GET-only 원래 UID/boot/primary/제품4 spec·Ready1 유지·v487 설치/image455/source458 그대로다.
+다음 이번 source의 공식 whole 공급/설치/manifest→v2 actual CAS/current binding→same project scope·actual whole/CNI/GPU/LWS 정산·멀티노드→P2/P3/RC다.
+
+## v0.488 이력 — 만료 scope 공식 owner 회수·실제 이력/복원 수용
 
 [최신 상태](../../design/status.md)/[남은 티켓](04-remaining-work.md)/
 [설계](../../design/scope-expired-owner-recovery-v0488.md)/[검증](../../evidence/scope-expired-owner-recovery-v0488-2026-10-09.json).

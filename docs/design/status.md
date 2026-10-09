@@ -1,4 +1,25 @@
-# v0.488 현재 — 같은 만료 scope 공식 owner 회수·과거 Unknown 이력 보존
+# v0.489 현재 — 동일 source의 명시적 새 epoch material·기존 중앙 CAS 재사용
+
+[설계](runtime-material-rotation-v0489.md)/[검증](../evidence/runtime-material-rotation-v0489-2026-10-09.json).
+schema062·기존 pilot/독립 설치457/image455/source458·v487 node 설치/v488 scope Absent58 유지·이번 실제 source 교체0이다.
+중앙 API는 rotation CAS를 지원하지만 기존 material FIRST만 가능했던 공백에 명시 allocation/release material v2를 추가했다.
+v1 FIRST shape/revision1/expected0/원문 계약 유지·v2 같은 source ID/profile/capability/새 epoch·key·token/새 revision/expected=n−1이다.
+이전 public 선언을 manifest에 고정·metadata는 현재 CAS/launch 권위 아님·철회로 생긴 public/current revision 차이 허용이다.
+같은 sealed engine/O_EXCL/fsync/partial 보존/current pin·기존 관리자/tenant/project/중앙 CAS/멱등/불변 등록/감사 재사용이다.
+유실 후 동일 request replay·새 source token의 현재 public 조회·revoked/superseded 성공 재활용 거절·새 source/provider/회계0이다.
+관련6파일 **404 수집/실행/통과**(신규56·302.44초·fail/error/skip0·경고2)·actual private 파일/프로세스 종료·fresh /tmp PG다.
+네 도메인의 shape/키 보존/동시 creator/pin 변조/process loss·중앙 유실/stale CAS/철회/revision-gap 복구·old token401/이력1·2·4 유지/회계0이다.
+전체520파일 **14,177 수집만/전수 실행0**·이번 Go race/actual installed v2/source rotation/GPU/비영 정산0·PG parent empty다.
+초기 잘못된 test filename CLI exit4/실행0 원문 보존·명령만 교정/새 output 최종·첫 Ruff unused test import 보정·미가산이다.
+실제 cluster GET-only 확인: 원래 node UID/boot/helper/primary·제품4 UID/spec/Ready1 유지·Pod exec/DB/source/host 변경0이다.
+제품2파일/신규 시험1·다른 source/scripts/tests/native70/SQL·lock63/원본11/frozen45/history/직전 private91 SHA 보존·보존35DB0이다.
+**다음 P1-O3 개발·시험:** 이번 source 변경을 반영한 공식 whole pair/wheel/capsule·target 설치/manifest→같은 source v2 실제 CAS epoch/material 바인딩.
+옛 v487 supply/installed v1에 v2 자동 인수·수동 주입0·같은 project의 현재 scope는 공식 API/owner로 준비·v488 회수 반복0이다.
+fresh original FD/official startup/full packet·whole route/RuntimeClass handler·두 arch CNI/NP·추가 launch 승인 범위/현재 host 영향/backup/rollback 대조다.
+same GPU/독립 raw/head-ACK/current/철회·반환→LWS 비영 기존 중앙 정산/Credit/claim·멀티노드→same P2/P3/RC·최종 전체 회귀다.
+SETPCAP/NET 추가 적용0·기존 승인 재질문/선택 기능/목표 축소/근거 없는 날짜 없음·첫 배포판 미완료다.
+
+# v0.488 이력 — 같은 만료 scope 공식 owner 회수·과거 Unknown 이력 보존
 
 [설계](scope-expired-owner-recovery-v0488.md)/[검증](../evidence/scope-expired-owner-recovery-v0488-2026-10-09.json).
 schema062·기존 pilot/독립 설치457/image455/source458·v487 양 node 설치 유지·제품 source 불변이다.

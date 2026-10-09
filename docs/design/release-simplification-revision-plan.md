@@ -1,6 +1,17 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
-## v0.488 현재 — 기존 공식 owner 경로로 실제 만료 Unknown scope 회수
+## v0.489 현재 — 수동 source 교체 대신 기존 material engine의 명시 v2
+
+[설계](runtime-material-rotation-v0489.md)/[검증](../evidence/runtime-material-rotation-v0489-2026-10-09.json).
+중앙 CAS rotation은 있으나 FIRST-only 준비기 때문에 current manifest binding을 못 바꾸던 공백을 명시 v2로 연결했다.
+v1을 소급 확장/새 source로 우회하지 않고 같은 source/new epoch/key/token·기존 sealed custody/중앙 현재 권한/CAS/replay/current를 재사용한다.
+public 이전 선언은 metadata만·철회로 늘어난 current revision은 중앙 CAS 심사·기존 파일/원문/Gap/Unknown·회계 보존이다.
+관련404/신규56 통과·전체14,177 수집만·fresh /tmp PG·actual local 파일/process loss·TEST 외부 권위 구분이다.
+현재 node/primary/제품 spec/Ready1·v487 설치 유지·actual source 교체0·기존 native/SQL/lock/history/직전 private91 보존이다.
+다음 이번 새 source의 공식 공급/target 설치/manifest→v2 actual CAS/current binding·same project scope→actual whole/CNI/GPU/LWS 정산·멀티노드→P2/P3/RC다.
+v488 scope 회수/옛 source 설치 완료 반복0·기존 승인 재질문/선택 기능/목표 축소/근거 없는 날짜 없음·첫 배포판 미완료다.
+
+## v0.488 이력 — 기존 공식 owner 경로로 실제 만료 Unknown scope 회수
 
 [설계](scope-expired-owner-recovery-v0488.md)/[검증](../evidence/scope-expired-owner-recovery-v0488-2026-10-09.json).
 새 상태 권위/회계/광범위 worker grant 없이 정상 현재 API Delete→기존 exact owner prepare/execute/verify를 실행했다.

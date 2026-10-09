@@ -1,6 +1,24 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
-## v0.488 현재 — 기존 만료 scope 회수 완료, 현재 실행 준비·GPU 수용 잔여
+## v0.489 현재 — same-source 새 epoch material 구현, 현재 actual binding/실행 수용 잔여
+
+[설계](../../design/runtime-material-rotation-v0489.md)/[검증](../../evidence/runtime-material-rotation-v0489-2026-10-09.json).
+기존 FIRST-only material에 명시 v2 추가·same source/new epoch/key/token/current CAS·v1 불변·중앙 API/회계/이력 경로 불변이다.
+관련6파일 **404 수집/실행/통과**·신규56/302.44초·전체520파일 **14,177 수집만/전수 실행0**이다.
+실제 cluster GET-only·원래 UID/boot/primary/제품4 spec/Ready1 유지·v2 host 배포/source 교체0·fresh PG 종료/parent empty다.
+
+1. **P1-O3 다음 개발·시험:** 이번 제품 source 변경을 반영한 공식 whole pair/wheel/capsule·target 설치·현재 manifest binding.
+   같은 source의 v2 material 새 epoch를 실제 중앙 CAS/current로 등록·old455/source458 키/token/registration/Gap/outbox 보존.
+   옛 v487 설치물을 새 source 수용으로 표시하거나 v1 loader에 v2 수동 주입0. 공급은 새 source에 필요한 단계이지 옛 완료 작업 반복이 아니다.
+   같은 기존 project의 현재 scope를 공식 API/owner로 준비·v488 Absent58 회수 반복/Unknown 우회/옛 불변 scope ID·TTL 수정0.
+   추가 SETPCAP/NET_ADMIN/NET_RAW 미답변/적용0·기존 SYS/mount 재질문0·fresh original held FD/공식 same-owner actual startup/full packet.
+   실제 whole route/RuntimeClass handler·두 arch CNI/NP·필요한 현재 host 영향/backup/rollback/authority 대조.
+2. same-install 실제 GPU/독립 source/raw/archive/head-ACK/재전송/current/철회·물리 반환→같은 사용자 LWS 비영 기존 usage/release·원장/Credit/claim·지원 멀티노드.
+3. same P2 full offline/API·CLI·worker 사용자/권한/거절/철회/실패·복구→P3 지원/운영/장애/upgrade/backup/restore/RPO/RTO/RC·최종 전체 회귀.
+
+material/현재 등록/ACK/metadata를 실제 allocation/fence/반환 또는 Unknown/Credit/slot 해제 권위로 사용0·첫 배포판 미완료다.
+
+## v0.488 이력 — 기존 만료 scope 회수 완료, 현재 실행 준비·GPU 수용 잔여
 
 [설계](../../design/scope-expired-owner-recovery-v0488.md)/[검증](../../evidence/scope-expired-owner-recovery-v0488-2026-10-09.json).
 기존 scope Unknown13/TTL 만료를 정상 관리자/CAS API Delete와 공식 exact owner로 실제 Absent58까지 회수했다.

@@ -1,6 +1,19 @@
 # 05 — 개발·시험·빌드·증거 기록 실행 안내
 
-## v0.488 현재 — 실제 expired scope 회수·fresh PG 정상 복구 회귀
+## v0.489 현재 — material v2 same-source epoch·fresh PG/current CAS 회귀
+
+[설계](../../design/runtime-material-rotation-v0489.md)/[검증](../../evidence/runtime-material-rotation-v0489-2026-10-09.json).
+private `/tmp/gp489.OxowMqJv`: final-related XML/log **404 통과/6파일/신규56/302.44초**·fail/error/skip0·경고2다.
+collection520파일14,177 수집만·stable source pin은 신규 untracked test도 포함·새 /tmp PG 종료/parent empty다.
+관련 runtime_material_rotation/allocation_material/release_material/authority_source_transport/allocation_source_install/release_source다.
+allocation/launch-fence/deadline/physical 네 도메인·closed v2/legacy·동시 creator·pin 변조·actual process loss·response loss/stale CAS/revoke/revision-gap 복구를 검증한다.
+실제 local 파일/PG·TEST node/device/native/HTTP opener를 구분·actual source epoch/credential/host/GPU 변경0이다.
+초기 존재하지 않는 release test filename CLI exit4/실행0은 별도 원문 보존·명령 교정 새 output 최종·통과 합산0이다.
+Ruff/format3/mypy2·design/OpenAPI/descriptor/diff·다른 source/native70/SQL·lock63/원본11/frozen45/history/private91 SHA 보존이다.
+현재 cluster는 GET-only 원래 UID/boot/primary/제품4 spec/Ready1 유지·이미 닫힌 FD/metadata를 execution 권위로 쓰지 않는다.
+다음 새 source 공식 공급/target manifest→v2 actual CAS/current binding·같은 project scope→fresh FD/actual whole/CNI/GPU/LWS 정산·멀티노드→P2/P3/RC·전체 회귀다.
+
+## v0.488 이력 — 실제 expired scope 회수·fresh PG 정상 복구 회귀
 
 [설계](../../design/scope-expired-owner-recovery-v0488.md)/[검증](../../evidence/scope-expired-owner-recovery-v0488-2026-10-09.json).
 private `/tmp/gp488.C4fzUMCw`: official API Delete/current identity/CAS/idempotent·owner plan/receipt·API events100+14·exact paths11 GET 부재다.
