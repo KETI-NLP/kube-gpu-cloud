@@ -1,4 +1,25 @@
-# v0.491 현재 — 동일 source 네 개의 실제 CAS 새 epoch·현재 manifest 연결
+# v0.492 현재 — owner 최초 구성·worker 이름 한정 관측/정리 CLI
+
+[설계](scope-worker-named-access-v0492.md)/[검증](../evidence/scope-worker-named-access-v0492-2026-10-09.json).
+schema062·기존 pilot 보존·독립 신규 설치 수용 기준 유지·server/agent/native/SQL/uv.lock/중앙 회계 불변이다.
+공식 scope operator `worker-access`를 구현했다. 기존 owner Apply/Ready 완료 이후 현재 승인자/TTL/불변 계획,
+cluster·scope 11 UID/projection·제품 namespace/SA/Deployment의 명시 UID·subject/spec·마지막 DB 재검사다.
+private O_EXCL/fsync로 정확한 이름 GET/DELETE Role/Binding4를 생성·kube-system GET-only·CREATE/bind/escalate/Secret/Pod/실행 권한0이다.
+최초 구성은 기존 owner 경로·생성 파일은 RBAC 적용/lease가 아니다. 실제 worker 권한 설치/자동 수용은 아직 미완료다.
+관련5파일 **93 수집/실행/통과**(신규26·187.65초·fail/error/skip0·경고2)·새 /tmp PG 종료/parent empty다.
+정책 경계/현재 철회·만료·UID/body·검사 중 subject/spec/승인 변경·동시 발행/부분 원문 보존·기존 worker UID DELETE 유실/재시작을 시험했다.
+전체521파일 **14,203 수집만/전수 실행0**·TEST RBAC 모델을 실제 Kubernetes/GPU 권위로 표시0이다.
+실제 GET-only: 원래 node/helper/cluster·제품4 UID/spec/Ready1·worker SA 신원·기존 pilot8 full hash 확인·RBAC/Pod/DB/host 변경0이다.
+첫 조회의 timestamp 포함 전체 snapshot 비교 오류는 원래 driver를 보존하고 안정 UID/boot/spec/full hash 대조로 교정했다.
+초기 개발 명령 환경/파일명 오류·첫 mypy annotation2 보정은 기록·초기91 통과를 최종93에 중복 가산0이다.
+공식 script1/신규 test1만 변경·다른 source1431/native70/SQL·lock63/원본11/frozen45/history/직전 private160 SHA 보존이다.
+**다음 P1-O3 개발·시험:** 같은 project 정상 scope의 공식 owner 최초 구성→현재 명시 UID 이름 한정 RBAC 적용·실제 worker TLS 관측/UID 정리 수용이다.
+fresh held original FD·공식 native startup/whole route/RuntimeClass·양 arch CNI/NP·당시 영향/backup/rollback/승인 범위를 대조한다.
+추가 SETPCAP/NET 이 증분 적용0·기존 v487 요청 범위/현재 환경 대조 필요·기존 SYS/mount 승인 재질문0이다.
+실제 GPU/독립 source 원문/archive/head-ACK/재전송/current/철회·반환→동일 사용자 LWS 비영 기존 정산/Credit/claim·멀티노드→P2/P3/RC·최종 전체 회귀다.
+이미 완료한 source CAS/양 node 설치/만료 scope 회수 반복0·Unknown/예약/Credit/slot 해제0·첫 배포판 미완료·완성 날짜 확정 없음이다.
+
+# v0.491 이력 — 동일 source 네 개의 실제 CAS 새 epoch·현재 manifest 연결
 
 [설계](runtime-source-rotation-v0491.md)/[검증](../evidence/runtime-source-rotation-v0491-2026-10-09.json).
 schema062·제품 source v489 불변·기존 pilot/독립 설치457/image455/v490 node 설치 보존이다.

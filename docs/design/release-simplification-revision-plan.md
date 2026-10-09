@@ -1,6 +1,15 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
-## v0.491 현재 — 기존 중앙·sealed material 경로로 실제 source manifest 연결
+## v0.492 현재 — 최초 구성과 worker lifetime 권한 분리·기존 CLI 재사용
+
+[설계](scope-worker-named-access-v0492.md)/[검증](../evidence/scope-worker-named-access-v0492-2026-10-09.json).
+독립 신규 설치 수용/기존 pilot 보존 기준 유지·공식 scope owner CLI에 현재성 재검사 후 이름 한정 GET/DELETE 권한 생성 경로를 추가했다.
+최초 구성은 기존 owner·이후 worker 관측/UID 정리·광범위 CREATE/bind/escalate나 새 회계기를 만들지 않는다.
+관련93/5파일 통과·전체14,203 수집만·실제 GET-only 보존 확인·이번 RBAC/host/DB/Pod 변경0이다.
+파일/TEST 정책은 실제 권한 설치나 lease/GPU 수용 아님·다음 실제 worker TLS 수용→native/GPU/LWS 정산·멀티노드→P2/P3/RC다.
+이번 CLI/기존 공급·설치·회수·source CAS 완료 반복0·기존 승인 재질문/선택 기능/목표 축소·근거 없는 날짜0·첫 배포판 미완료다.
+
+## v0.491 이력 — 기존 중앙·sealed material 경로로 실제 source manifest 연결
 
 [설계](runtime-source-rotation-v0491.md)/[검증](../evidence/runtime-source-rotation-v0491-2026-10-09.json).
 same source4 ID·기존 공식 material v2/initializer·실제 관리자/current CAS1→2로 현재 v490 manifest에 연결했다.

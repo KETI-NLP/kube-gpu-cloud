@@ -42,6 +42,9 @@ MAX_RESPONSE_BYTES = 1024 * 1024
 CLUSTER_PATH = "/api/v1/namespaces/kube-system"
 PLAN_FILE = "plan.json"
 RECEIPT_FILE = "receipt.json"
+WORKER_ACCESS_FILE = "worker-access.json"
+WORKER_ACCESS_CONTRACT = "gpu-platform-serving-scope-worker-access/v1"
+WORKER_SERVICE_ACCOUNT = "gpu-platform-scope-provisioner"
 PLAN_KEYS = IMMUTABLE_DESCRIPTOR_KEYS | {
     "expected_subject",
     "prepared_at",
@@ -429,6 +432,303 @@ def proxy_check(args):
         api.close()
 
 
+def worker_access_objects(descriptor, worker_namespace):
+    """Exact GET/DELETE only; never namespace CREATE, bind, escalation or a lease."""
+    _check(set(descriptor) == IMMUTABLE_DESCRIPTOR_KEYS, "ScopeWorkerDescriptorInvalid")
+    scope = UUID(descriptor["scope_id"])
+    project = UUID(descriptor["project_id"])
+    namespace = f"gpu-platform-p-{project.hex[:8]}-{scope.hex[:12]}"
+    queue, identity = f"gp-serve-{scope.hex[:12]}", f"gp-serve-id-{scope.hex[:12]}"
+    _check(
+        descriptor["namespace"] == namespace and descriptor["queue"] == queue,
+        "ScopeWorkerDescriptorInvalid",
+    )
+    _check(
+        type(worker_namespace) is str
+        and re.fullmatch(r"[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?", worker_namespace)
+        and worker_namespace
+        not in {namespace, "default", "kube-system", "kube-public", "kube-node-lease"},
+        "ScopeWorkerNamespaceInvalid",
+    )
+    # Reconstruct all allowed paths, never derive a privilege from an arbitrary path.
+    kinds = [
+        ("namespace", "Namespace", "", "namespaces", namespace, False),
+        ("resource-quota", "ResourceQuota", "", "resourcequotas", "user-serving", True),
+        ("limit-range", "LimitRange", "", "limitranges", "user-serving", True),
+        (
+            "default-deny",
+            "NetworkPolicy",
+            "networking.k8s.io/v1",
+            "networkpolicies",
+            "default-deny",
+            True,
+        ),
+        (
+            "executor-service-account",
+            "ServiceAccount",
+            "",
+            "serviceaccounts",
+            "agent-execution",
+            True,
+        ),
+        ("workload-service-account", "ServiceAccount", "", "serviceaccounts", "workload", True),
+        (
+            "execution-role",
+            "Role",
+            "rbac.authorization.k8s.io/v1",
+            "roles",
+            "user-serving-execution",
+            True,
+        ),
+        (
+            "execution-role-binding",
+            "RoleBinding",
+            "rbac.authorization.k8s.io/v1",
+            "rolebindings",
+            "user-serving-execution",
+            True,
+        ),
+        ("volcano-queue", "Queue", "scheduling.volcano.sh/v1beta1", "queues", queue, False),
+        (
+            "identity-role",
+            "ClusterRole",
+            "rbac.authorization.k8s.io/v1",
+            "clusterroles",
+            identity,
+            False,
+        ),
+        (
+            "identity-role-binding",
+            "ClusterRoleBinding",
+            "rbac.authorization.k8s.io/v1",
+            "clusterrolebindings",
+            identity,
+            False,
+        ),
+    ]
+    objects = descriptor["objects"]
+    _check(type(objects) is list and len(objects) == len(kinds), "ScopeWorkerDescriptorInvalid")
+    rules: dict[bool, list[dict[str, list[str]]]] = {False: [], True: []}
+    for ordinal, (item, expected) in enumerate(zip(objects, kinds, strict=True)):
+        logical, kind, version, plural, name, namespaced = expected
+        collection = "/apis/" + version if version else "/api/v1"
+        if namespaced:
+            collection += "/namespaces/" + namespace
+        collection += "/" + plural
+        _check(
+            type(item) is dict
+            and set(item)
+            == {
+                "logical_key",
+                "ordinal",
+                "kind",
+                "collection_path",
+                "object_path",
+                "desired_sha256",
+            }
+            and type(item["ordinal"]) is int
+            and item["ordinal"] == ordinal
+            and item["logical_key"] == logical
+            and item["kind"] == kind
+            and item["collection_path"] == collection
+            and item["object_path"] == collection + "/" + name
+            and type(item["desired_sha256"]) is str
+            and re.fullmatch(r"[a-f0-9]{64}", item["desired_sha256"]),
+            "ScopeWorkerDescriptorInvalid",
+        )
+        rules[namespaced].append(
+            {
+                "apiGroups": [version.split("/")[0] if version else ""],
+                "resources": [plural],
+                "resourceNames": [name],
+                "verbs": ["get", "delete"],
+            }
+        )
+    # Cluster identity is GET-only. Never combine kube-system with DELETE names.
+    rules[False].insert(
+        0,
+        {
+            "apiGroups": [""],
+            "resources": ["namespaces"],
+            "resourceNames": ["kube-system"],
+            "verbs": ["get"],
+        },
+    )
+    name = "gp-scope-reconcile-" + scope.hex
+    subject = {
+        "kind": "ServiceAccount",
+        "name": WORKER_SERVICE_ACCOUNT,
+        "namespace": worker_namespace,
+    }
+    output: list[dict] = []
+    for namespaced, role_kind, binding_kind in (
+        (False, "ClusterRole", "ClusterRoleBinding"),
+        (True, "Role", "RoleBinding"),
+    ):
+        metadata = {"name": name, "labels": {"gpu-platform.dev/serving-scope": str(scope)}}
+        if namespaced:
+            metadata["namespace"] = namespace
+        output.append(
+            {
+                "apiVersion": "rbac.authorization.k8s.io/v1",
+                "kind": role_kind,
+                "metadata": metadata,
+                "rules": rules[namespaced],
+            }
+        )
+        output.append(
+            {
+                "apiVersion": "rbac.authorization.k8s.io/v1",
+                "kind": binding_kind,
+                "metadata": dict(metadata),
+                "roleRef": {
+                    "apiGroup": "rbac.authorization.k8s.io",
+                    "kind": role_kind,
+                    "name": name,
+                },
+                "subjects": [dict(subject)],
+            }
+        )
+    return output
+
+
+def _worker_access_snapshot(db, core):
+    operator = ServingScopeOneShotOperator(db.uow, None)
+    scope, command, current = operator._snapshot(UUID(core["scope_id"]), UUID(core["command_id"]))
+    operator._require_descriptor(current, core)
+    _check(
+        scope["state"] == "Ready" and command["goal"] == "Apply" and command["state"] == "Done",
+        "ScopeWorkerInitialOwnerIncomplete",
+    )
+    with db.uow() as unit:
+        row = unit.serving_scopes.any(scope["id"])
+        _check(row["revision"] == scope["revision"], "ScopeWorkerStateChanged")
+        _check(unit.serving_scopes.current_approver(row), "ScopeWorkerApprovalChanged")
+        _check(unit.credit_management.now() < row["expires_at"], "ScopeWorkerExpired")
+        objects = unit.serving_scopes.objects(scope["id"])
+        _check(
+            len(objects) == 11
+            and all(v["state"] == "Ready" and v["observed_uid"] for v in objects),
+            "ScopeWorkerOwnershipMissing",
+        )
+        pins = [
+            {"path": v["object_path"], "uid": str(v["observed_uid"]), "body": v["desired_body"]}
+            for v in objects
+        ]
+    return current, pins
+
+
+def worker_access(args):
+    """Render only after fresh owner/DB/cluster/object/worker identity checks."""
+    from gpu_platform.domain.serving_scopes import projected
+
+    directory = _existing_directory(args.directory)
+    _check(not os.path.lexists(directory / WORKER_ACCESS_FILE), "ScopeWorkerAccessExists")
+    value = _plan(directory / PLAN_FILE)
+    _check(verify(args).get("accepted") is True, "ScopeWorkerInitialOwnerIncomplete")
+    core = {key: value[key] for key in IMMUTABLE_DESCRIPTOR_KEYS}
+    objects = worker_access_objects(core, args.worker_namespace)
+    namespace_path = "/api/v1/namespaces/" + args.worker_namespace
+    account_path = namespace_path + "/serviceaccounts/" + WORKER_SERVICE_ACCOUNT
+    deployment_path = (
+        "/apis/apps/v1/namespaces/"
+        + args.worker_namespace
+        + "/deployments/gpu-platform-serving-scope-worker"
+    )
+    allowed = {
+        CLUSTER_PATH: {"GET"},
+        namespace_path: {"GET"},
+        account_path: {"GET"},
+        deployment_path: {"GET"},
+    }
+    allowed.update({v["object_path"]: {"GET"} for v in core["objects"]})
+    db = Database(_database_url(args.database_url_file), max_size=2)
+    api = None
+    try:
+        before = _worker_access_snapshot(db, core)
+        api = KubectlProxyAPI(args.kubeconfig, value["expected_subject"], allowed)
+        runtime = KubernetesServingScopeProvisioner(api, core["cluster_uid"])
+        runtime.assert_cluster({"cluster_uid": core["cluster_uid"]})
+        identities = []
+        for path, uid, kind in (
+            (namespace_path, args.worker_namespace_uid, "Namespace"),
+            (account_path, args.worker_service_account_uid, "ServiceAccount"),
+            (deployment_path, args.worker_deployment_uid, "Deployment"),
+        ):
+            status, row = api.request("GET", path)
+            _check(
+                status == 200
+                and row.get("kind") == kind
+                and row["metadata"].get("uid") == str(uid)
+                and not row["metadata"].get("deletionTimestamp"),
+                "ScopeWorkerIdentityChanged",
+            )
+            if kind == "Deployment":
+                _check(
+                    row["spec"]["template"]["spec"]["serviceAccountName"] == WORKER_SERVICE_ACCOUNT,
+                    "ScopeWorkerIdentityChanged",
+                )
+            identities.append(
+                {
+                    "path": path,
+                    "uid": str(uid),
+                    "kind": kind,
+                    "spec_sha256": digest(row.get("spec", {})),
+                }
+            )
+        for pin in before[1]:
+            status, row = api.request("GET", pin["path"])
+            _check(
+                status == 200
+                and row["metadata"].get("uid") == pin["uid"]
+                and not row["metadata"].get("deletionTimestamp")
+                and projected(pin["body"], row),
+                "ScopeWorkerObjectChanged",
+            )
+        _check(before == _worker_access_snapshot(db, core), "ScopeWorkerStateChanged")
+        # Recheck the exact subject/worker targets; rendering is still not a grant lease.
+        _check(
+            _whoami(api.kubeconfig_fd, value["expected_subject"]) == value["expected_subject"],
+            "ScopeWorkerIdentityChanged",
+        )
+        for identity in identities:
+            status, row = api.request("GET", identity["path"])
+            _check(
+                status == 200
+                and row.get("kind") == identity["kind"]
+                and row["metadata"].get("uid") == identity["uid"]
+                and not row["metadata"].get("deletionTimestamp")
+                and digest(row.get("spec", {})) == identity["spec_sha256"],
+                "ScopeWorkerIdentityChanged",
+            )
+        _check(before == _worker_access_snapshot(db, core), "ScopeWorkerStateChanged")
+        access = {"apiVersion": "v1", "kind": "List", "items": objects}
+        _write_new(directory / WORKER_ACCESS_FILE, access)
+        fd = os.open(directory, os.O_RDONLY | os.O_DIRECTORY | os.O_CLOEXEC)
+        try:
+            os.fsync(fd)
+        finally:
+            os.close(fd)
+        return {
+            "contract": WORKER_ACCESS_CONTRACT,
+            "scope_id": core["scope_id"],
+            "cluster_uid": core["cluster_uid"],
+            "descriptor_sha256": value["descriptor_sha256"],
+            "access_sha256": digest(access),
+            "objects": 4,
+            "worker_identities": identities,
+            "scope_object_UIDs": [{"path": v["path"], "uid": v["uid"]} for v in before[1]],
+            "cluster_mutation_performed": False,
+            "rbac_installed": False,
+            "create_granted": False,
+            "execution_or_release_or_accounting_authority": False,
+        }
+    finally:
+        if api is not None:
+            api.close()
+        db.close()
+
+
 def execute(args):
     directory = _existing_directory(args.directory)
     value = _plan(directory / PLAN_FILE)
@@ -533,6 +833,14 @@ def main():
     proxy_parser.add_argument("--expected-subject", required=True)
     verify_parser = sub.add_parser("verify")
     verify_parser.add_argument("--directory", type=Path, required=True)
+    access_parser = sub.add_parser("worker-access")
+    access_parser.add_argument("--directory", type=Path, required=True)
+    access_parser.add_argument("--kubeconfig", type=Path, required=True)
+    access_parser.add_argument("--database-url-file", type=Path, required=True)
+    access_parser.add_argument("--worker-namespace", required=True)
+    access_parser.add_argument("--worker-namespace-uid", type=UUID, required=True)
+    access_parser.add_argument("--worker-service-account-uid", type=UUID, required=True)
+    access_parser.add_argument("--worker-deployment-uid", type=UUID, required=True)
     args = parser.parse_args()
     try:
         actions = {
@@ -540,6 +848,7 @@ def main():
             "execute": execute,
             "proxy-check": proxy_check,
             "verify": verify,
+            "worker-access": worker_access,
         }
         result = actions[args.action](args)
     except Exception as error:

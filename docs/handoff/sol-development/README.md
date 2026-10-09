@@ -1,6 +1,17 @@
 # GPT-5.6-Sol High 개발 인계서
 
-## v0.491 현재 — 기존 source 네 개의 실제 CAS epoch 회전·현재 manifest 연결
+## v0.492 현재 — 공식 owner 완료 후 worker 이름 한정 관측·정리 권한 생성
+
+[최신 상태](../../design/status.md)/[남은 티켓](04-remaining-work.md)/
+[설계](../../design/scope-worker-named-access-v0492.md)/[검증](../../evidence/scope-worker-named-access-v0492-2026-10-09.json).
+schema062·독립 신규 설치 수용/기존 pilot 보존 유지·공식 CLI `worker-access` 구현·server/agent/native/회계 불변이다.
+owner 최초 구성 이후 현재 승인/TTL/불변 계획·scope UID/body·worker UID/spec/subject를 재검사하고 정확 이름 GET/DELETE만 생성한다.
+파일 생성은 실제 RBAC 적용이나 실행 lease가 아니다. 최초 CREATE는 기존 owner 경로를 유지한다.
+관련93/5파일 실제 통과(신규26)·전체14,203/521파일 수집만·fresh PG 종료다.
+실제 GET-only 제품4 Ready1/원래 UID/spec·worker SA·기존 pilot8 full hash 유지·외부 변경0이다.
+다음 현재 scope/실제 named RBAC·worker TLS 수용→native/whole/CNI/GPU/독립 증거/LWS 정산·멀티노드→P2/P3/RC다.
+
+## v0.491 이력 — 기존 source 네 개의 실제 CAS epoch 회전·현재 manifest 연결
 
 [최신 상태](../../design/status.md)/[남은 티켓](04-remaining-work.md)/
 [설계](../../design/runtime-source-rotation-v0491.md)/[검증](../../evidence/runtime-source-rotation-v0491-2026-10-09.json).

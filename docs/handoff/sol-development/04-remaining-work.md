@@ -1,6 +1,23 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
-## v0.491 현재 — 실제 same-source CAS/current 연결 완료·native 실행/GPU 수용 잔여
+## v0.492 현재 — bounded worker 권한 CLI 완료·실제 worker/native/GPU 수용 잔여
+
+[설계](../../design/scope-worker-named-access-v0492.md)/[검증](../../evidence/scope-worker-named-access-v0492-2026-10-09.json).
+공식 owner 완료 후 current 승인/TTL/plan/cluster/scope UID/body/worker UID/spec/subject를 재검사해 이름 한정 GET/DELETE만 생성한다.
+관련5파일 **93 수집/실행/통과**·신규26·전체521파일 **14,203 수집만/전수 실행0**·새 /tmp PG 종료다.
+실제 GET-only original/product4/worker SA/기존 pilot8 full hash 보존·이번 RBAC/새 scope/host/DB 변경0이다.
+
+1. **P1-O3 다음 개발·시험:** 같은 project 정상 scope 공식 owner 최초 구성→현재 UID와 영향 범위 대조→named RBAC 실제 설치/UID 기록/철회·worker TLS 관측/원래 UID 정리 수용.
+   CREATE는 이름 한정 불가하므로 기존 owner 경로·광범위 scope-worker CREATE/bind/escalate 우회0이다.
+   native startup/fresh held FD/whole route/RuntimeClass·양 arch CNI/NP·당시 host 영향/backup/rollback·추가 SETPCAP/NET 범위를 대조한다.
+   이번 CLI/기존 source CAS/양 node 설치/회수 완료를 다음 작업으로 반복하지 않는다.
+2. 지원 실제 GPU·current source native custody/독립 원문/archive/head-ACK/재전송/current/철회·반환→같은 사용자 LWS 비영 기존 usage/release/원장/Credit/claim·지원 멀티노드.
+3. 같은 설치 P2 offline/API·CLI·worker 사용자/권한/거절/철회/중지/복구→P3 runbook/upgrade/backup/restore/RPO/RTO/RC·최종 전체 회귀.
+
+생성 파일·TEST RBAC·현재 등록·ACK·Pod/404/timeout을 actual allocation/fence/반환이나 Unknown/Credit/slot 해제 권위로 표시하지 않는다.
+첫 배포판 미완료이며 선택 기능/목표 축소·근거 없는 완료율/날짜를 추가하지 않는다.
+
+## v0.491 이력 — 실제 same-source CAS/current 연결 완료·native 실행/GPU 수용 잔여
 
 [설계](../../design/runtime-source-rotation-v0491.md)/[검증](../../evidence/runtime-source-rotation-v0491-2026-10-09.json).
 기존 source4 공식 v2 새 epoch/key/token·현재 v490 manifest binding·실제 CAS1→2/정확 replay·old token401/stale CAS412 수용이다.

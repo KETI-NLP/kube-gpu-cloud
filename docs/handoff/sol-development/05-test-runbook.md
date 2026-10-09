@@ -1,6 +1,19 @@
 # 05 — 개발·시험·빌드·증거 기록 실행 안내
 
-## v0.491 현재 — 실제 CAS/current source 연결·TLS/보존/거절 수용
+## v0.492 현재 — named worker access·현재성/경쟁/부분 원문·기존 worker 재시작
+
+[설계/명령](../../design/scope-worker-named-access-v0492.md)/[검증](../../evidence/scope-worker-named-access-v0492-2026-10-09.json).
+private `/tmp/gp492.jphadsM2`: 최종 source pins/pytest JUnit/log/전체 collection·GET-only worker/product/보존 pilot 메타데이터·보존 검사다.
+관련5파일 **93 실제 통과/187.65초**·신규26·fail/error/skip0·경고2·전체521파일 **14,203 수집만**·전수 실행0이다.
+새 /tmp PG 종료/parent empty·TEST Kubernetes/RBAC 모델이며 실제 GPU·RBAC 수용 아님이다.
+기존 owner prepare/execute/verify→worker-access·철회/만료/UID/body/subject·late spec/승인·동시 발행/부분 원문 유지·UID DELETE 유실/worker 재시작을 검증한다.
+실제 GET-only 제품4 Ready1/원래 UID/spec·worker SA·원래 node/helper·pilot8 full hash 유지·RBAC/Pod/DB/host 변경0이다.
+초기 formatter 경로/일반 Python jwt/없는 test 파일명 오류는 전 실행/외부 변경0·초기 pytest CLI exit4/통과 가산0이다.
+첫 mypy annotation2는 보정·초기91 실제 통과는 최종93에 중복 가산하지 않는다.
+첫 metadata driver는 관측 시각 포함 snapshot 전체 비교로 거절·원래 driver 보존·별도 stable UID/boot/spec/full hash 검증·보안 guard 완화0이다.
+다음 같은 project 정상 scope·실제 이름 한정 RBAC 적용/UID 기록/철회·worker TLS 관측/UID 정리→native/whole/CNI/GPU/LWS 정산·멀티노드→P2/P3/RC·전체 회귀다.
+
+## v0.491 이력 — 실제 CAS/current source 연결·TLS/보존/거절 수용
 
 [설계](../../design/runtime-source-rotation-v0491.md)/[검증](../../evidence/runtime-source-rotation-v0491-2026-10-09.json).
 private `/tmp/gp491.vHR7Xcb6`: 공식 v2 prepare/register/replay/initializer·operation journal·intent/terminal·current/reopen·전/후 gp_api RO native TLS 원문이다.
