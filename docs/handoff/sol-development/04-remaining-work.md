@@ -1,6 +1,22 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
-## v0.490 현재 — rotation 코드 양 node 설치 완료·실제 source CAS/current 연결 잔여
+## v0.491 현재 — 실제 same-source CAS/current 연결 완료·native 실행/GPU 수용 잔여
+
+[설계](../../design/runtime-source-rotation-v0491.md)/[검증](../../evidence/runtime-source-rotation-v0491-2026-10-09.json).
+기존 source4 공식 v2 새 epoch/key/token·현재 v490 manifest binding·실제 CAS1→2/정확 replay·old token401/stale CAS412 수용이다.
+기존35 원문/키/Gap·옛 등록4 불변·신규 등록4/감사·멱등 합8·새 빈 outbox4·Pod/정책 UID 정리·기존 pilot 보존이다.
+관련6파일 **404 수집/실행/통과**·전체520파일 **14,177 수집만/전수 실행0**·새 /tmp PG 종료다.
+
+1. **P1-O3 다음 개발·시험:** 같은 project의 정상 현재 실행 scope·fresh held original kubelet/primary FD·공식 actual startup/full packet을 준비한다.
+   effective whole route/RuntimeClass handler·양 arch CNI/NP·당시 exact host 영향/backup/rollback/authority를 대조한다.
+   같은 current source의 실제 native initial/restore custody·allocation/fence/deadline/physical raw/archive/head-ACK/재전송/current/철회·물리 반환이다.
+   이번 source CAS·이미 완료된 양 node 설치/v488 scope 회수를 다음 작업으로 반복0·추가 SETPCAP/NET 이 증분 적용0·기존 SYS/mount 재질문0이다.
+2. same-install 지원 GPU 실행→같은 사용자 LWS 비영 기존 usage/release·원장/Credit/claim·지원 멀티노드.
+3. 같은 설치 P2 offline/API·CLI·worker 사용자/권한/거절/철회/중지/실패·재시작 복구→P3 지원/운영/장애/upgrade/backup/restore/RPO/RTO/RC·최종 전체 회귀.
+
+현재 등록/빈 outbox/ACK/서명/metadata/Pod/404/timeout을 native allocation/fence/반환 또는 Unknown/Credit/slot 해제 권위로 사용0·첫 배포판 미완료다.
+
+## v0.490 이력 — rotation 코드 양 node 설치 완료·실제 source CAS/current 연결 잔여
 
 [설계](../../design/runtime-rotation-node-supply-v0490.md)/[검증](../../evidence/runtime-rotation-node-supply-v0490-2026-10-09.json).
 현재 공식 ELF6/wheel7/양 capsule·실제 두 node 설치·fresh v4/v2/CLI27/payload683·정리 후 같은 readback이다.

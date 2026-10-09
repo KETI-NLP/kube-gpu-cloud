@@ -1,6 +1,19 @@
 # 05 — 개발·시험·빌드·증거 기록 실행 안내
 
-## v0.490 현재 — rotation 공급·실제 양 node 설치·통합 관련 회귀
+## v0.491 현재 — 실제 CAS/current source 연결·TLS/보존/거절 수용
+
+[설계](../../design/runtime-source-rotation-v0491.md)/[검증](../../evidence/runtime-source-rotation-v0491-2026-10-09.json).
+private `/tmp/gp491.vHR7Xcb6`: 공식 v2 prepare/register/replay/initializer·operation journal·intent/terminal·current/reopen·전/후 gp_api RO native TLS 원문이다.
+관련 JUnit/log **404 통과/6파일/299.76초**·material56 포함/신규0·fail/error/skip0·경고2·전체520파일14,177 수집만이다.
+새 /tmp PG 종료·actual local 파일/process/CAS TEST와 actual source4 등록/current·old token401·stale CAS412를 구분한다.
+같은 ID/new epoch·CAS1→2·정확 replay4·existing outbox4 retained/ACK0·옛 등록4 보존/합8·세션/fact/회계0이다.
+Pod/정책1 UID 정리·operator emptyDir 보관 Pod 부재·새28파일/옛35/capsule8/mount 보존·비밀 커밋0이다.
+노드 emptyDir 물리 삭제·단기 token 조기 철회는 별도 미검증이며 Pod 부재로 추정하지 않는다.
+초기 local NameError2는 Pod exec/DB 전 종료·첫 stale CAS 실제412/예상409 AssertionError는 원래 거절 log 리뷰/미실행 release3만 exact412 확인이다.
+제품 guard/HTTP 계약 완화·외부 mutation 재실행·통과 가산0·Go race/installed node pytest0이다.
+다음 same-project scope/fresh original held FD·actual startup/whole/CNI·native custody/GPU/독립 증거/LWS 정산·멀티노드→P2/P3/RC·전체 회귀다.
+
+## v0.490 이력 — rotation 공급·실제 양 node 설치·통합 관련 회귀
 
 [설계](../../design/runtime-rotation-node-supply-v0490.md)/[검증](../../evidence/runtime-rotation-node-supply-v0490-2026-10-09.json).
 private `/tmp/gp490.RAGhJKxv`: official build/wheels/capsule/pilot·각 arch intent/terminal/readback/UID 정리 원문을 보존한다.

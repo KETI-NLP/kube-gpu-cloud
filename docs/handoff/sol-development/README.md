@@ -1,6 +1,16 @@
 # GPT-5.6-Sol High 개발 인계서
 
-## v0.490 현재 — rotation 코드의 실제 양 node offline 설치
+## v0.491 현재 — 기존 source 네 개의 실제 CAS epoch 회전·현재 manifest 연결
+
+[최신 상태](../../design/status.md)/[남은 티켓](04-remaining-work.md)/
+[설계](../../design/runtime-source-rotation-v0491.md)/[검증](../../evidence/runtime-source-rotation-v0491-2026-10-09.json).
+같은 source4 ID/profile/capability/scope 유지·공식 v2 새 epoch/key/token·현재 설치 binding·실제 CAS1→2/replay/current 수용이다.
+old token401/stale CAS412 각4·불변 옛 등록4/신규4·감사/멱등8·새 빈 outbox4·옛35 원문/키/Gap 유지다.
+Pod1/정책1 UID 정리·기존 pilot/capsule/source/mount 보존·제품4 Ready1·actual fact/GPU/비영 정산0이다.
+관련404/6파일 통과·전체14,177/520파일 수집만·fresh PG 종료·현재 등록을 native 실행 권위로 표시0이다.
+다음 same-project scope/fresh held FD·actual startup/whole/CNI·native custody/GPU/독립 증거/LWS 정산·멀티노드→P2/P3/RC다.
+
+## v0.490 이력 — rotation 코드의 실제 양 node offline 설치
 
 [최신 상태](../../design/status.md)/[남은 티켓](04-remaining-work.md)/
 [설계](../../design/runtime-rotation-node-supply-v0490.md)/[검증](../../evidence/runtime-rotation-node-supply-v0490-2026-10-09.json).

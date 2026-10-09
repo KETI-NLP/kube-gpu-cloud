@@ -1,4 +1,26 @@
-# v0.490 현재 — rotation 코드 실제 양 node offline 설치·다음 actual CAS/current 연결
+# v0.491 현재 — 동일 source 네 개의 실제 CAS 새 epoch·현재 manifest 연결
+
+[설계](runtime-source-rotation-v0491.md)/[검증](../evidence/runtime-source-rotation-v0491-2026-10-09.json).
+schema062·제품 source v489 불변·기존 pilot/독립 설치457/image455/v490 node 설치 보존이다.
+기존 source458 네 ID를 공식 material v2로 현재 AMD manifest/build/binding에 실제 CAS revision1→2 연결했다.
+기존 ID/profile/capability/principal/device/node scope 유지·새 epoch/key/token/새 material4/outbox4·기존35 원문/키/Gap 불변이다.
+실제 pinned TLS 관리자/current·정확 replay4·새 token 현재 등록·old token401 네 개·stale CAS412 네 개 거절이다.
+existing source loader4 current/reopen·retained/ACK/중앙 session0·accounting/release/execution/settlement false다.
+native TLS 분리 gp_api READ ONLY 전/후: source4/revision2·불변 등록8/감사8/멱등8·옛 등록4 epoch/revision/body 동일·replay 중복0이다.
+fact/session/사용량/원장/예약/hold0·수동 SQL DML/보존35DB0·실제 allocation/fence/물리 반환/GPU/비영 정산 수용 아님이다.
+같은 승인 system hostPID/SYS_*/Unconfined/RO root/RW exact parent·operator token emptyDir만·기존 public CA 재사용/overwrite0다.
+Pod1/정책1 known UID 정리·최종 system Pod0·새 leaf8/파일28·기존 capsule8/364파일/source35·원래 mount/pin/parent 보존이다.
+최종 UID/boot/primary/helper·제품4 UID/spec/Ready1·기존 pilot8 full hash 유지·node-global/daemon/GPU 변경0이다.
+관련6파일 **404 수집/실행/통과**(299.76초·material56 포함/신규0·fail/error/skip0·경고2)·새 /tmp PG 종료다.
+전체520파일 **14,177 수집만/전수 실행0**·이번 Go race/installed node pytest0·TEST 권위와 actual source 등록 구분이다.
+조회 driver 로컬 NameError2/외부 exec·DB 전 종료와 최초 stale 예상409/실제412 검토 실패 원문 보존·제품 guard 완화/외부 재실행0이다.
+제품/scripts/tests1432/native70/SQL·lock63/원본11/frozen45/history/직전 private134 SHA 보존이다.
+**다음 P1-O3 개발·시험:** same-project 정상 현재 scope·fresh held original kubelet/primary FD·공식 actual startup/full packet·whole route/RuntimeClass handler·양 arch CNI/NP다.
+이번 source의 native initial/restore custody·actual GPU/독립 raw/archive/head-ACK/재전송/current/철회·반환·당시 exact host 영향/backup/rollback 대조다.
+같은 사용자 LWS 비영 기존 usage/release·원장/Credit/claim·지원 멀티노드→same P2/P3/RC·최종 전체 회귀다.
+완료 설치/scope 회수/이번 source CAS 반복0·SETPCAP/NET 추가 적용0·기존 승인 재질문/선택 기능/목표 축소/근거 없는 날짜 없음·첫 배포판 미완료다.
+
+# v0.490 이력 — rotation 코드 실제 양 node offline 설치·다음 actual CAS/current 연결
 
 [설계](runtime-rotation-node-supply-v0490.md)/[검증](../evidence/runtime-rotation-node-supply-v0490-2026-10-09.json).
 schema062·제품 source955bb7e/v489 불변·기존 pilot 보존/독립 설치457 수용 기준이다.

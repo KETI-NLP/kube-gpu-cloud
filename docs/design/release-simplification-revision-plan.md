@@ -1,6 +1,16 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
-## v0.490 현재 — 새 builder 없이 기존 공식 경로로 v2를 양 node에 설치
+## v0.491 현재 — 기존 중앙·sealed material 경로로 실제 source manifest 연결
+
+[설계](runtime-source-rotation-v0491.md)/[검증](../evidence/runtime-source-rotation-v0491-2026-10-09.json).
+same source4 ID·기존 공식 material v2/initializer·실제 관리자/current CAS1→2로 현재 v490 manifest에 연결했다.
+옛 source/key/outbox/raw/Gap·등록4는 보존하고 새 epoch/key/token·빈 outbox4·불변 등록4만 추가했다.
+정확 replay/old token401/stale CAS412·READ ONLY 전후 감사/멱등8·회계0·UID 정리/원래 pilot 보존이다.
+관련404/6파일 통과·전체14,177 수집만·제품/native/SQL/lock 불변·actual allocation/fence/GPU/정산 수용은 아니다.
+다음 same-project 정상 scope/fresh held FD·actual startup/whole/CNI·native custody/독립 증거/GPU/LWS 정산·멀티노드→P2/P3/RC다.
+이미 완료한 공급/설치/회수/source CAS 반복·기존 승인 재질문·선택 기능·목표 축소·근거 없는 날짜0·첫 배포판 미완료다.
+
+## v0.490 이력 — 새 builder 없이 기존 공식 경로로 v2를 양 node에 설치
 
 [설계](runtime-rotation-node-supply-v0490.md)/[검증](../evidence/runtime-rotation-node-supply-v0490-2026-10-09.json).
 v489 구현 변경을 공식 whole pair/wheel/capsule/installer로 실제 두 node 새 prefix에 공급했다.
