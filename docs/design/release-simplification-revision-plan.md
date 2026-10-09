@@ -1,6 +1,16 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
-## v0.498 현재 — 단일 파일 발행/철회 구현·actual 전환과 분리
+## v0.499 현재 — 별도 설치 프로필 없이 existing full payload 공급 경로 재사용
+
+[설계](runtime-route-node-supply-v0499.md)/[검증](../evidence/runtime-route-node-supply-v0499-2026-10-09.json).
+새 route module의 전체 payload 차이를 기존 whole builder/wheel/v6 capsule/installer로 수용·프로필/회계/제품 변경0이다.
+actual AMD/ARM 새 immutable prefix once-only·route import/help/full readback·knownUID 임시 Pod/정책 정리·source63/old 설치물 유지다.
+관련857 실제 통과·전체14,300 수집만·신규0·새 /tmp PG 종료·기존 승인 SYS/mount/설치 재질문0이다.
+새 공급을 기존 source 권위의 자동 인수로 간주하지 않는다·current epoch old manifest/99 leaf 부재·kubelet/GPU/정산 변경0이다.
+다음 새 manifest와 동일 source ID4 official current CAS 결속→operator actual 전환/실패 원복/fresh FD/whole다.
+이번 공급/설치 재반복0·GPU/LWS 정산/멀티노드/같은 P2/P3/RC 목표 유지·첫 배포판 미완료다.
+
+## v0.498 이력 — 단일 파일 발행/철회 구현·actual 전환과 분리
 
 [설계](runtime-kubelet-route-v0498.md)/[검증](../evidence/runtime-kubelet-route-v0498-2026-10-09.json).
 원래 defaults/containerd/NVIDIA 수정 대신 고정99 완전 body 최초 노출/원래 inode·bytes 철회를 구현했다.

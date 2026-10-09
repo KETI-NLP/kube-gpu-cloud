@@ -1,6 +1,17 @@
 # GPT-5.6-Sol High 개발 인계서
 
-## v0.498 현재 — 단일 kubelet 파일 발행/철회 공식 CLI·로컬 회귀 완료
+## v0.499 현재 — 새 route 모듈의 실제 양 node offline 설치 수용
+
+[최신 상태](../../design/status.md)/[남은 티켓](04-remaining-work.md)/
+[설계](../../design/runtime-route-node-supply-v0499.md)/[검증](../../evidence/runtime-route-node-supply-v0499-2026-10-09.json).
+새 payload684의 ELF6/wheel7/v6 capsule·actual AMD/ARM 새 prefix 각 once-only 설치·CLI27/route module help 검증이다.
+임시 Pod2/정책2 knownUID 정리 뒤 같은 full readback·old capsule/source63/원래 제품4·node/boot/helper/endpoint 유지다.
+관련857/18파일 실제 통과·신규0(route41 포함)·전체14,300/524파일 수집만·fresh PG 종료·actual GPU/정산0이다.
+새 설치 프로필/제품 코드/SQL/lock/회계/epoch 변경0·기존 승인 SYS/mount/설치 재질문0·실제99 leaf/daemon 변경0이다.
+다음 기존 source ID4를 새 manifest에 official material v2/current CAS 연결→operator actual 전환/원복/fresh FD/whole→GPU/LWS 정산·멀티노드→같은 P2/P3/RC다.
+이번 새 공급/설치 반복0·첫 배포판 미완료·installed metadata/도움말은 실행/반환 권위가 아니다.
+
+## v0.498 이력 — 단일 kubelet 파일 발행/철회 공식 CLI·로컬 회귀 완료
 
 [최신 상태](../../design/status.md)/[남은 티켓](04-remaining-work.md)/
 [설계](../../design/runtime-kubelet-route-v0498.md)/[검증](../../evidence/runtime-kubelet-route-v0498-2026-10-09.json).

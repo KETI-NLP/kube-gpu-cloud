@@ -1,4 +1,24 @@
-# v0.498 현재 — 단일 kubelet drop-in 발행·파일 철회 로컬 구현 완료
+# v0.499 현재 — 새 route 파일 CLI의 실제 양 node offline 공급 수용
+
+[설계](runtime-route-node-supply-v0499.md)/[검증](../evidence/runtime-route-node-supply-v0499-2026-10-09.json).
+schema062·제품/scripts/tests1439/native70/SQL·lock/중앙 회계 불변·별도 설치 프로필 추가0이다.
+새 module 때문에 바뀐 full payload684를 기존 whole builder/wheel/v6 capsule/installer로 공급했다.
+offline ELF6/wheel7·dependency31/arch·원래 pause/lock export·실제 AMD/ARM 신규 prefix 각 once-only 설치다.
+새 prefix `runtime-pilot-76bcb2e42d3cebc65bad99a238132b06`·actual fresh Python CLI27/payload684/artifact46·route import/help0이다.
+installed route help/import≠current owner/held FD/실행/GPU authority·99 leaf 생성0·daemon/kubelet 변경0이다.
+known UID 임시 Pod2/정책2 정리 뒤 같은 full readback·AMD old capsule8/364파일/source63·ARM old4/183파일·원래 pin/parent 보존이다.
+새 prefix2/빈 stage2 보존·system Pod0·제품4 원래 UID/spec/Ready1/node/boot/helper/기존 kubelet endpoint 유지다.
+관련18파일 **857 수집/실행/통과**·신규0(route41 포함)·JUnit359.996초·fail/error/skip0·경고2·새 /tmp PG 종료/parent empty다.
+전체524파일 **14,300 수집만/전수 실행0**·installed pytest0/actual GPU·비영 정산0·보존35DB/actual DB0이다.
+Go cache RO 최초 실패/옛 payload683 기대값 readback 실패 원문 보존·새 output/cache/읽기 교정만·installer 재진입0이다.
+source1439/native70/SQL·lock63/원본11/frozen45/history/직전 private48 SHA 유지·이미 승인된 SYS/mount/설치 범위 재질문0이다.
+**다음 P1-O3 개발·시험:** 이 새 installed manifest를 기존 같은 source ID4에 official material v2/current 중앙 CAS로 연결·epoch/replay/current/old token/stale CAS/원문 보존 수용.
+이번 공급/설치 완료를 반복0·기존 source epoch는 아직 v490 manifest 결속·자동 인수/epoch 변화0이다.
+그 다음 operator 전환/실패 원복·한 node actual/fresh original FD/v4 최초 whole listener·새 kubelet.conf.d RW/추가3caps/공유 Pod30/42 영향은 아직 적용하지 않았다.
+이후 RuntimeClass/full packet/양 arch CNI·NP→GPU/독립 raw/archive/headACK/재전송/current/철회·반환→same-user LWS 비영 기존 정산·멀티노드→같은 P2/P3/RC·최종 전체 회귀다.
+404/Pod/fixture/help/manifest로 GPU/Unknown 예약·Credit·slot 해제0·첫 배포판 미완료다.
+
+# v0.498 이력 — 단일 kubelet drop-in 발행·파일 철회 로컬 구현 완료
 
 [설계](runtime-kubelet-route-v0498.md)/[검증](../evidence/runtime-kubelet-route-v0498-2026-10-09.json).
 schema062·installer-only prepare/publish/retire/verify CLI·고정99 leaf/실제 root·원래 defaults/parent/boot 대조다.

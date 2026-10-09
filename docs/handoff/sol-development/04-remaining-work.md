@@ -1,6 +1,23 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
-## v0.498 현재 — 단일 drop-in 파일 custody 완료·actual operator 연결 잔여
+## v0.499 현재 — actual 새 payload 공급 완료·현재 source binding 연결 잔여
+
+[설계](../../design/runtime-route-node-supply-v0499.md)/[검증](../../evidence/runtime-route-node-supply-v0499-2026-10-09.json).
+current payload684/ELF6/wheel7/v6 capsule actual AMD/ARM 새 prefix 설치·route 모듈/전체 readback 수용이다.
+관련857/18파일 통과·신규0·전체14,300/524파일 수집만·fresh PG 종료·Pod2/정책2 UID 정리/원래 source63/제품/node 유지다.
+
+1. **P1-O3 다음 개발·시험:** 기존 같은 source ID4에 새 installed manifest를 official material v2/current 중앙 CAS로 연결.
+   기존 current epoch는 v490 manifest에 묶여 있어 새 설치물만으로 자동 인수하지 않는다.
+   새 epoch/key/token·정확 replay/current reopen·old token 거절/stale CAS·불변 등록/감사·원래 outbox/raw/Gap 보존을 수용한다.
+   이번 새 공급/설치는 완료됐다·다시 빌드/재설치하거나 완료 identity/named worker/옛 CAS 시험을 반복하지 않는다.
+2. operator 전환/실패 운영 원복 통합·한 node actual/fresh original kubelet/connected primary hold→같은 creator의 기존 v4 최초 whole listener.
+   새 kubelet.conf.d RW/추가 SETPCAP·NET_ADMIN·NET_RAW/kubelet 재기동·공유 Pod30/42 영향은 아직 적용하지 않았다.
+   기존 SYS/mount/설치/RBAC 승인 재질문0·원래 defaults/containerd/NVIDIA/DB/PVC/pilot 보존·옛 listener/PID adoption/whole RKE2 재시작 추론0이다.
+3. RuntimeClass/full packet/양 arch CNI·NP→지원 GPU/독립 raw/archive/headACK/재전송/current/철회·반환→same-user LWS 비영 기존 정산·멀티노드→같은 P2/P3/RC·최종 전체 회귀.
+
+fixture/help/Pod/404/설치물은 allocation/fence/반환/Unknown 예약·Credit·slot 해제 권위가 아니다·첫 배포판 미완료다.
+
+## v0.498 이력 — 단일 drop-in 파일 custody 완료·actual operator 연결 잔여
 
 [설계](../../design/runtime-kubelet-route-v0498.md)/[검증](../../evidence/runtime-kubelet-route-v0498-2026-10-09.json).
 고정99 leaf 내구 발행/원래 inode·bytes 철회·유실/경쟁/프로세스 종료 재개 구현/로컬 시험 완료다.

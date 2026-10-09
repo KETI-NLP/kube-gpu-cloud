@@ -1,6 +1,19 @@
 # 05 — 개발·시험·빌드·증거 기록 실행 안내
 
-## v0.498 현재 — 단일 drop-in 파일 발행/철회·유실/경쟁/재시작
+## v0.499 현재 — 새 route 모듈 actual 양 arch offline 설치/정리/readback
+
+[설계/운영 경계](../../design/runtime-route-node-supply-v0499.md)/[검증](../../evidence/runtime-route-node-supply-v0499-2026-10-09.json).
+private `/tmp/gp499.i1lCd5OQ`: current GET·wheel/build/pair/capsule·source1439 pins·actual preflight/intent/terminal/upload/install/readback/UID 정리·JUnit·보존 기록이다.
+관련 **857 수집/실행/통과**·18파일·신규0(route41 포함)·JUnit359.996초·fail/error/skip0·경고2·fresh /tmp PG 종료/parent empty다.
+전체524파일 **14,300 수집만/전수 실행0**·installed node pytest0·Go race0·actual GPU/정산0·보존35DB/actual DB0이다.
+새 current ELF6/wheel7/payload684/native38·dependency31/arch·실제 두 node CLI27/artifact46/route import/help·정리 후 같은 full readback이다.
+첫 Go 기본 cache RO 실패는 원문/partial 보존→새 overlay/private GOCACHE/offline cache·첫 readback683 기대값은 원문/driver 보존→새 읽기-only684 교정이다.
+원래 installer 각1회·host writes 재진입0·새 prefix/빈 stage 보존·known UID 임시 Pod2/정책2 정리·source63/old capsule/node/제품/endpoint 보존이다.
+source1439/native70/SQL·lock63/원본11/frozen45/history/직전 private48 SHA 유지·비밀 공개0·원래 image455/epoch/중앙 회계 불변이다.
+다음 현재 source ID4의 새 manifest binding CAS/replay/current/old token/원문 보존→operator 전환/원복/fresh FD→whole/GPU/LWS 정산→같은 P2/P3/RC다.
+이번 새 공급/설치 완료는 반복0·help/metadata/404/Pod를 GPU/Unknown 반환으로 표시0이다.
+
+## v0.498 이력 — 단일 drop-in 파일 발행/철회·유실/경쟁/재시작
 
 [설계/운영 경계](../../design/runtime-kubelet-route-v0498.md)/[검증](../../evidence/runtime-kubelet-route-v0498-2026-10-09.json).
 private `/tmp/gp498.3yThEvaC`: final source pins1439/JUnit/7파일 회귀·전체 collection·후속 실패 로그/JUnit·보존/문서 검증이다.
