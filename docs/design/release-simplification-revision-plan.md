@@ -1,6 +1,17 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
-## v0.497 현재 — 노드 전체 재구성 대신 정확 kubelet drop-in 전환 대상 규명
+## v0.498 현재 — 단일 파일 발행/철회 구현·actual 전환과 분리
+
+[설계](runtime-kubelet-route-v0498.md)/[검증](../evidence/runtime-kubelet-route-v0498-2026-10-09.json).
+원래 defaults/containerd/NVIDIA 수정 대신 고정99 완전 body 최초 노출/원래 inode·bytes 철회를 구현했다.
+정리는 원래 pin/intent를 유지하면서 새 실행 조건/daemon/DB 가용성과 분리·유실/프로세스 종료 후 원래 기록만 재개다.
+기존 nofollow/DirectoryPin/strict JSON 재사용·filesystem custody 기록을 source/실행/중앙 회계 권위로 만들지 않는다.
+비협조 privileged writer 보상/양 bytes 보존을 원자 inode CAS로 과장0·부재 재생성/철회 후 되살림0이다.
+관련210 실제 통과·전체14,300 수집만·신규41·actual host/DB/클러스터 변경0·installed capsule/image 변경0이다.
+다음 공급/source binding·operator 전환/실패 원복→새 writable/capability/공유 영향 대조·한 node actual/fresh FD/whole다.
+동일 승인 재질문0·완료 identity/worker lifetime/과거 설치/source CAS 반복0·GPU/LWS 정산/멀티노드/P2/P3/RC 목표 유지·첫 배포판 미완료다.
+
+## v0.497 이력 — 노드 전체 재구성 대신 정확 kubelet drop-in 전환 대상 규명
 
 [설계](runtime-live-route-preflight-v0497.md)/[검증](../evidence/runtime-live-route-preflight-v0497-2026-10-09.json).
 actual main/import dump/live CRI와 kubelet config-dir를 대조해 다음 변화가 필요한 위치를 확인했다.

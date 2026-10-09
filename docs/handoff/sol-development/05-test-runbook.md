@@ -1,6 +1,19 @@
 # 05 — 개발·시험·빌드·증거 기록 실행 안내
 
-## v0.497 현재 — 두 actual live CRI·kubelet/drop-in read-only 진단
+## v0.498 현재 — 단일 drop-in 파일 발행/철회·유실/경쟁/재시작
+
+[설계/운영 경계](../../design/runtime-kubelet-route-v0498.md)/[검증](../../evidence/runtime-kubelet-route-v0498-2026-10-09.json).
+private `/tmp/gp498.3yThEvaC`: final source pins1439/JUnit/7파일 회귀·전체 collection·후속 실패 로그/JUnit·보존/문서 검증이다.
+관련 **210 수집/실행/통과**·신규41·JUnit90.628초·fail/error/skip0·경고2·전체524파일 **14,300 수집만/전수 실행0**이다.
+최종 정상 개발 호스트 kernel/FD 문맥·기존 host/lifecycle ports는 TEST·actual cluster/host writes/GPU/DB0이다.
+첫 parser label 15fail/10pass 전체 terminal 로그 미보존·후속1fail/153pass/55error 로그/JUnit 보존·최종 통과에 합산0이다.
+read-induced atime만 제외·mtime/ctime/size/nlink/원래 identity 유지·sandbox original process 검사는 정상 host 문맥으로 구분했다.
+hardlink 완전 body/inode·no-replace rename·32경쟁·foreign 교체·기록 변조·실제 os._exit79/80 뒤 원래 plan 재개 시험이다.
+stage/retained bytes 삭제0·파일 철회≠kubelet 운영 원복/GPU 반환/정산 권위다.
+원래 source1437/native70/SQL·lock63/원본11/frozen45/history/직전 private45 SHA 유지·보존35DB0·비밀 공개0이다.
+다음 공급/source binding·operator 연결→새 host 범위 대조/한 node 전환/실패 원복/fresh FD→whole/GPU/LWS 정산→같은 P2/P3/RC다.
+
+## v0.497 이력 — 두 actual live CRI·kubelet/drop-in read-only 진단
 
 [설계/순서](../../design/runtime-live-route-preflight-v0497.md)/[검증](../../evidence/runtime-live-route-preflight-v0497-2026-10-09.json).
 private `/tmp/gp497.C6tZKQ80`: GET/configz/current·메인 TOML·effective dump·live CRI 최소 필드/digest·kubelet argv/drop-in inode/hash·원본 드라이버/실패 로그·보존/문서 검증이다.

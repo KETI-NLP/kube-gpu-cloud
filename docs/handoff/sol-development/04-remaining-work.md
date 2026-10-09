@@ -1,6 +1,22 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
-## v0.497 현재 — live route/drop-in 대상 확인·공식 전환/원복 연결 잔여
+## v0.498 현재 — 단일 drop-in 파일 custody 완료·actual operator 연결 잔여
+
+[설계](../../design/runtime-kubelet-route-v0498.md)/[검증](../../evidence/runtime-kubelet-route-v0498-2026-10-09.json).
+고정99 leaf 내구 발행/원래 inode·bytes 철회·유실/경쟁/프로세스 종료 재개 구현/로컬 시험 완료다.
+관련210/7파일 실제 통과·신규41·전체14,300/524파일 수집만·actual node/DB/서비스 변경0·installed v490/source binding 갱신0이다.
+
+1. **P1-O3 다음 개발·시험:** 새 module의 공식 공급/source binding·operator 전환/실패 원복 통합.
+   실제 적용 전 current owner/node UID/boot/config 원본/공유 workload 영향·기존 승인을 대조한다.
+   새 kubelet.conf.d RW·추가 SETPCAP/NET_ADMIN/NET_RAW·한 node kubelet 재기동은 아직 적용하지 않았다·기존 SYS/mount/RBAC 재질문0이다.
+   전환 뒤 fresh original kubelet/connected primary hold→동일 creator의 기존 v4 최초 whole listener·공백/pass-through/실패 원복 실제 시험이다.
+   원래 defaults/containerd/NVIDIA/DB/PVC/pilot 보존·옛 listener/진단 PID adoption/whole RKE2·containerd 재시작 추론0이다.
+2. RuntimeClass/native full packet/양 arch CNI·NP→지원 GPU/독립 raw/archive/headACK/재전송/current/철회·반환→same-user LWS 비영 기존 정산/Credit/claim·멀티노드.
+3. 같은 설치 P2 offline/API·CLI·worker 사용자/권한/복구→P3 배포/장애/upgrade/backup/restore/RPO/RTO/RC·최종 고정 전체 회귀.
+
+파일 철회≠노드 운영 원복/현재 route/GPU 권위·완료 identity/worker lifetime/과거 설치/source CAS 반복0·Unknown 예약/Credit/slot 강제 해제0·첫 배포판 미완료다.
+
+## v0.497 이력 — live route/drop-in 대상 확인·공식 전환/원복 연결 잔여
 
 [설계](../../design/runtime-live-route-preflight-v0497.md)/[검증](../../evidence/runtime-live-route-preflight-v0497-2026-10-09.json).
 양 노드 actual dump/live CRI runtime·CNI 일치/Ready true·원래 kubelet config-dir/defaults hash·계획99 부재 확인이다.

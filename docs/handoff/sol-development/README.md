@@ -1,6 +1,16 @@
 # GPT-5.6-Sol High 개발 인계서
 
-## v0.497 현재 — live CRI·kubelet 설정 전환 대상/원복 조건 확인
+## v0.498 현재 — 단일 kubelet 파일 발행/철회 공식 CLI·로컬 회귀 완료
+
+[최신 상태](../../design/status.md)/[남은 티켓](04-remaining-work.md)/
+[설계](../../design/runtime-kubelet-route-v0498.md)/[검증](../../evidence/runtime-kubelet-route-v0498-2026-10-09.json).
+schema062·고정99 leaf/원래 defaults 보존·내구 원래 FD inode 발행/철회·유실/child 종료/32경쟁/foreign bytes 보존이다.
+관련210/7파일 실제 통과·신규41·전체14,300/524파일 수집만·실제 DB/host/클러스터 mutation0이다.
+기존 source1437/native70/SQL·lock63/원본11/frozen45/history/private45 유지·신규 module/test2·installed v490/image455 변경0이다.
+다음 P1-O3 공식 공급/source binding·operator 전환/실패 원복 통합→새 host 범위 대조/한 node actual/fresh FD/whole→GPU/LWS 정산·멀티노드→같은 P2/P3/RC다.
+동일 승인 재질문0·파일 철회≠운영 원복/GPU 권위·완료 identity/worker lifetime/과거 설치/source CAS 반복0·첫 배포판 미완료다.
+
+## v0.497 이력 — live CRI·kubelet 설정 전환 대상/원복 조건 확인
 
 [최신 상태](../../design/status.md)/[남은 티켓](04-remaining-work.md)/
 [설계](../../design/runtime-live-route-preflight-v0497.md)/[검증](../../evidence/runtime-live-route-preflight-v0497-2026-10-09.json).

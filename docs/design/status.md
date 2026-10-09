@@ -1,4 +1,22 @@
-# v0.497 현재 — 실제 live CRI·kubelet 전환 대상 확인/공식 설치 연결 잔여
+# v0.498 현재 — 단일 kubelet drop-in 발행·파일 철회 로컬 구현 완료
+
+[설계](runtime-kubelet-route-v0498.md)/[검증](../evidence/runtime-kubelet-route-v0498-2026-10-09.json).
+schema062·installer-only prepare/publish/retire/verify CLI·고정99 leaf/실제 root·원래 defaults/parent/boot 대조다.
+기존 nofollow/DirectoryPin/strict JSON 재사용·private O_EXCL/fsync body/plan/intent/receipt·열린 원래 FD inode 최초 발행이다.
+flock cooperating 경쟁 직렬화·원래 inode/bytes만 재개·intent 후 부재 자동 재생성0·철회 후 되살림0이다.
+renameat2 no-replace 철회/bytes 보존·유실/실제 child 종료 재개·foreign 교체 보상/양 bytes 보존·성공 receipt0이다.
+비협조 privileged writer까지 원자 inode CAS라고 표시0·파일 철회≠kubelet 운영 원복/Ready·과거 verify≠current route/권한이다.
+관련7파일 **210 수집/실행/통과**·신규41·JUnit90.628초·fail/error/skip0·경고2다.
+전체524파일 **14,300 수집만/전수 실행0**·실제 DB/보존35DB/클러스터/host/서비스/권한/GPU 변경0이다.
+최초 parser label/후속 atime 오판·sandbox original-process 검사 오류는 최종 통과와 분리·guard 완화0이다.
+기존 source1437/native70/SQL·lock63/원본11/frozen45/history/직전 private45 SHA 보존·신규 module/test2·중앙 회계 불변이다.
+installed v490 capsule/image455/source binding 갱신0·개발 source1439를 실제 rollout/authority로 표시0이다.
+**다음 P1-O3 개발·시험:** 공식 공급/source binding·operator 전환/실패 원복 통합→한 node 실제 전환/fresh original FD/기존 v4 최초 whole listener.
+새 kubelet.conf.d RW/추가 SETPCAP·NET_ADMIN·NET_RAW/공유 경로 영향은 아직 적용하지 않았다·기존 승인 SYS/mount/RBAC 반복 질문0이다.
+이후 RuntimeClass/full packet/양 arch CNI·NP→GPU/독립 raw/archive/headACK/재전송/current/철회·반환→same-user LWS 비영 기존 정산·멀티노드→같은 P2/P3/RC·최종 전체 회귀다.
+완료 identity/named worker/과거 설치/source CAS 반복0·Unknown 예약/Credit/slot 임의 해제0·첫 배포판 미완료다.
+
+# v0.497 이력 — 실제 live CRI·kubelet 전환 대상 확인/공식 설치 연결 잔여
 
 [설계](runtime-live-route-preflight-v0497.md)/[검증](../evidence/runtime-live-route-preflight-v0497-2026-10-09.json).
 직전 named worker 실제 관측/UID 정리 수용은 완료·이번은 실제 read-only 진단/다음 설치 입력 확인이다.

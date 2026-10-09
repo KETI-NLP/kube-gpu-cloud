@@ -1,0 +1,366 @@
+{
+  "version": "v0.498",
+  "schema": "062",
+  "base_commit": "e6892b8ac05e58e880c38b20789f6739ecf5553a",
+  "evidence_level": "local real Linux filesystem exact inode publication/retention, cooperative flock, no-replace hardlink and renameat2, fsync and response loss, real process os._exit recovery; related original kernel/FD regressions; existing host/lifecycle fixtures remain TEST. Not actual host root/node/kubelet transition, new privilege deployment, current Kubernetes owner authority, source/native allocation/fence/GPU physical return/nonzero central settlement/multinode/RC/first release.",
+  "implementation": {
+    "module": "packages/agent/src/gpu_platform_agent/runtime_kubelet_route.py",
+    "tests": "tests/test_runtime_kubelet_route.py",
+    "actions": [
+      "prepare",
+      "publish",
+      "retire",
+      "verify"
+    ],
+    "fixed_host": "/var/lib/rancher/rke2/agent/etc/kubelet.conf.d",
+    "fixed_leaf": "99-gpu-platform-pilot.conf",
+    "original_defaults_unchanged": true,
+    "same_filesystem_private_staged_complete_body": true,
+    "opened_original_FD_inode_first_publication": true,
+    "no_adopt_foreign_identical_bytes": true,
+    "no_recreate_after_intent_missing_original": true,
+    "no_resurrection_after_retirement": true,
+    "all_stage_and_retained_bytes_preserved": true,
+    "retirement_independent_of_changed_defaults_boot_or_daemon_DB": true,
+    "cooperative_writer_serialization": true,
+    "noncooperating_privileged_writer_compensated_or_both_bytes_preserved": true,
+    "noncooperating_race_is_not_atomic_inode_CAS": true,
+    "historical_verification_is_not_current_route_authority": true,
+    "file_withdrawal_is_not_operational_kubelet_recovery": true,
+    "current_Kubernetes_permission_or_host_approval_not_granted_by_plan": true,
+    "root_fixed_host_CLI_not_invoked_on_actual_nodes": true
+  },
+  "pytest": {
+    "files": 7,
+    "collected": 210,
+    "executed": 210,
+    "passed": 210,
+    "failures": 0,
+    "errors": 0,
+    "skips": 0,
+    "new_cases": 41,
+    "seconds": 90.628,
+    "warnings": 2,
+    "level": "local real filesystem/link/rename/fsync/cooperative concurrency/process exit and existing kernel/FD tests; host/lifecycle ports remain TEST; no actual node activation or GPU authority",
+    "DB_contacts": 0,
+    "earlier_210_pass_not_added": true,
+    "review_refinement": "Canonical exact receipt comparison rejects JSON false/0 and true/1 substitutions."
+  },
+  "full_regression": {
+    "collected": 14300,
+    "files": 524,
+    "executed": 0,
+    "passed": 0,
+    "not_full_regression": true
+  },
+  "preservation": {
+    "source_files": 1439,
+    "existing_1437_sources_unchanged": true,
+    "new_source_test_files": 2,
+    "native_files_unchanged": 70,
+    "SQL_and_lock_preserved": 63,
+    "original_documents_preserved": 11,
+    "frozen_preserved": 45,
+    "prior_v0497_private_references_preserved": 45,
+    "historical_signed_history_preserved": true,
+    "DB_contacts": 0,
+    "retained35DB_contacts": 0,
+    "actual_cluster_operations": 0,
+    "actual_node_activation": 0,
+    "actual_installed_capsule_updated": false,
+    "central_usage_release_ledger_Credit_unchanged": true,
+    "first_release_complete": false
+  },
+  "diagnostics": [
+    {
+      "initial_pytest_collected": 25,
+      "initial_pytest_passed": 10,
+      "initial_pytest_failed": 15,
+      "cause": "Missing strict JSON parser label; corrected call sites before final regression.",
+      "initial_terminal_full_log_retained": false,
+      "second_pytest_passed": 25,
+      "second_warnings": 2,
+      "prior_runs_not_added_to_final_counts": true
+    },
+    {
+      "collected": 209,
+      "passed": 153,
+      "failures": 1,
+      "errors": 55,
+      "seconds": 64.53,
+      "not_final_stable_source": true,
+      "product_failure": "Whole fstat comparison rejected read-induced atime; mtime/ctime/size/nlink/device/inode/mode/owner checks retained.",
+      "existing_fixture_errors": "Original process inspection rejected in restricted execution; final related kernel/FD tests run in normal host context with unchanged guards.",
+      "full_log_retained": true
+    }
+  ],
+  "private_references": [
+    {
+      "path": "/tmp/gp498.3yThEvaC/check.py",
+      "sha256": "980767e4906c77add929fe629f29a682812429f2029927e4eafb9b406cd4feec",
+      "bytes": 2723
+    },
+    {
+      "path": "/tmp/gp498.3yThEvaC/descriptor.log",
+      "sha256": "66658a836e6d89616df149533ca6b700704e6e22abf6adda0b620df63cd50fcd",
+      "bytes": 54
+    },
+    {
+      "path": "/tmp/gp498.3yThEvaC/design.log",
+      "sha256": "98901e66d4d1dc3ccc5d620b3d1b4f374eec585261160e439b34c85967963e25",
+      "bytes": 91
+    },
+    {
+      "path": "/tmp/gp498.3yThEvaC/diff.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "/tmp/gp498.3yThEvaC/documentation-validation.json",
+      "sha256": "bc27a2e0458067d694df53962c7f6da89e044f8d1b45e97796090b55b3831ed0",
+      "bytes": 256
+    },
+    {
+      "path": "/tmp/gp498.3yThEvaC/emit.py",
+      "sha256": "5a55495ce0ae48e4fc3f959606ad5bc6099be39cdfb3fe88c40a2d913dfdc2a6",
+      "bytes": 4642
+    },
+    {
+      "path": "/tmp/gp498.3yThEvaC/final-fixture.json",
+      "sha256": "057743389b8e890a7c13b7f61cfd53415623a4d31150db10c02159e2c58de1bb",
+      "bytes": 78
+    },
+    {
+      "path": "/tmp/gp498.3yThEvaC/final-format.log",
+      "sha256": "3bc53bf3e981a98a34a852e175bf9b77af841edea74fca595d9aedcbaf9a4938",
+      "bytes": 26
+    },
+    {
+      "path": "/tmp/gp498.3yThEvaC/final-full-collection.json",
+      "sha256": "226e16f134538bac62099dbb980423cc1b882ee7a19032be4a61621e8c862924",
+      "bytes": 104
+    },
+    {
+      "path": "/tmp/gp498.3yThEvaC/final-full-collection.log",
+      "sha256": "372ac0930a5a1cd5c15f893afdea39284d99dbfb17c81e542dbcf5117369c8d4",
+      "bytes": 20418752
+    },
+    {
+      "path": "/tmp/gp498.3yThEvaC/final-mypy.log",
+      "sha256": "5d4b6d285b77932e3d08212c3b4974d0a803f98ec60408ac6ccf6a063fa6c19e",
+      "bytes": 42
+    },
+    {
+      "path": "/tmp/gp498.3yThEvaC/final-preservation-review.json",
+      "sha256": "21099b52d3264bf42a4b34424e2bfe25c8e20fd0eb81a78dad13fdb26b196719",
+      "bytes": 576
+    },
+    {
+      "path": "/tmp/gp498.3yThEvaC/final-related-pytest.log",
+      "sha256": "49f0a7d23c47ffe60b3fedaabd05fb88e39177f20c124c2057966c6f29301a98",
+      "bytes": 1150
+    },
+    {
+      "path": "/tmp/gp498.3yThEvaC/final-related-result.json",
+      "sha256": "45f43f2bef1577e0433112817477ed7ec20f1f0979f64ff77f86f0db6098ecbf",
+      "bytes": 393
+    },
+    {
+      "path": "/tmp/gp498.3yThEvaC/final-related.xml",
+      "sha256": "d4eaf272b0f6f139e6142a00984fa33088691fb2b4b4aa816c841c77222c1e2c",
+      "bytes": 29973
+    },
+    {
+      "path": "/tmp/gp498.3yThEvaC/final-ruff.log",
+      "sha256": "82b3e6a6c090a57601d22943bd23fca9218d1031dbe5a7b754092f9a156b4f18",
+      "bytes": 19
+    },
+    {
+      "path": "/tmp/gp498.3yThEvaC/final-source-pins.json",
+      "sha256": "58e677f287024cd5515a46f5fa0332227fb8e80a39b8366266c1cfceeda09941",
+      "bytes": 178598
+    },
+    {
+      "path": "/tmp/gp498.3yThEvaC/format.log",
+      "sha256": "3bc53bf3e981a98a34a852e175bf9b77af841edea74fca595d9aedcbaf9a4938",
+      "bytes": 26
+    },
+    {
+      "path": "/tmp/gp498.3yThEvaC/full-collection.json",
+      "sha256": "e94ec77b6d43c209b84fcb4558a0b8deda9e2be255b475b730e1328ce857712a",
+      "bytes": 104
+    },
+    {
+      "path": "/tmp/gp498.3yThEvaC/full-collection.log",
+      "sha256": "d9384fd0afb675551bee682dee211431c29464424541013378c6f5bea9ea71bf",
+      "bytes": 20418671
+    },
+    {
+      "path": "/tmp/gp498.3yThEvaC/initial-diagnostics.json",
+      "sha256": "404e0c5bd50e5456a84285f690ca15d4fa09ef74fa8920693c578420b169071a",
+      "bytes": 342
+    },
+    {
+      "path": "/tmp/gp498.3yThEvaC/initial-related-review.json",
+      "sha256": "e762a4fb27a27886431c05e7671af045d4fefd1caae44cc80faa860174a16b91",
+      "bytes": 471
+    },
+    {
+      "path": "/tmp/gp498.3yThEvaC/mypy.log",
+      "sha256": "5d4b6d285b77932e3d08212c3b4974d0a803f98ec60408ac6ccf6a063fa6c19e",
+      "bytes": 42
+    },
+    {
+      "path": "/tmp/gp498.3yThEvaC/openapi.log",
+      "sha256": "a86d57dc7bcba437e158462495a7bc9a47619d8b157469c5b1c1174f27b27e51",
+      "bytes": 26
+    },
+    {
+      "path": "/tmp/gp498.3yThEvaC/preservation-review.json",
+      "sha256": "21099b52d3264bf42a4b34424e2bfe25c8e20fd0eb81a78dad13fdb26b196719",
+      "bytes": 576
+    },
+    {
+      "path": "/tmp/gp498.3yThEvaC/related-pytest.log",
+      "sha256": "d5692a95705c0979e36f7c57192dd781f726916b1dcb860721b1176e4935cec8",
+      "bytes": 234152
+    },
+    {
+      "path": "/tmp/gp498.3yThEvaC/related.xml",
+      "sha256": "e056f23e618fe58e3452bd6625eb8288e50d7154d4c2812dccdd5ceb01b2ca74",
+      "bytes": 260922
+    },
+    {
+      "path": "/tmp/gp498.3yThEvaC/review.py",
+      "sha256": "8d697c307698ed14aec07ffdce12e3da0c5a25a924fa4501b24a7c160b83dd8e",
+      "bytes": 2631
+    },
+    {
+      "path": "/tmp/gp498.3yThEvaC/ruff.log",
+      "sha256": "82b3e6a6c090a57601d22943bd23fca9218d1031dbe5a7b754092f9a156b4f18",
+      "bytes": 19
+    },
+    {
+      "path": "/tmp/gp498.3yThEvaC/run.py",
+      "sha256": "71902d3c247200b76f4a52596eb8cd675eb56d0f9eb8bfe8de5114f991ce7c2d",
+      "bytes": 6240
+    },
+    {
+      "path": "/tmp/gp498.3yThEvaC/source-pins.json",
+      "sha256": "f4334cc2fabfde912133c00165cb7bb679443522597a5a21ea327dcb7e1fffe4",
+      "bytes": 178598
+    },
+    {
+      "path": "/tmp/gp498.3yThEvaC/stable-descriptor.log",
+      "sha256": "66658a836e6d89616df149533ca6b700704e6e22abf6adda0b620df63cd50fcd",
+      "bytes": 54
+    },
+    {
+      "path": "/tmp/gp498.3yThEvaC/stable-design.log",
+      "sha256": "98901e66d4d1dc3ccc5d620b3d1b4f374eec585261160e439b34c85967963e25",
+      "bytes": 91
+    },
+    {
+      "path": "/tmp/gp498.3yThEvaC/stable-diff.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "/tmp/gp498.3yThEvaC/stable-documentation-validation.json",
+      "sha256": "bc27a2e0458067d694df53962c7f6da89e044f8d1b45e97796090b55b3831ed0",
+      "bytes": 256
+    },
+    {
+      "path": "/tmp/gp498.3yThEvaC/stable-fixture.json",
+      "sha256": "05f92132f0002b54ca20c878e99175b9a6e264aea59bb721701cb41c13e02575",
+      "bytes": 78
+    },
+    {
+      "path": "/tmp/gp498.3yThEvaC/stable-format.log",
+      "sha256": "3bc53bf3e981a98a34a852e175bf9b77af841edea74fca595d9aedcbaf9a4938",
+      "bytes": 26
+    },
+    {
+      "path": "/tmp/gp498.3yThEvaC/stable-full-collection.json",
+      "sha256": "226e16f134538bac62099dbb980423cc1b882ee7a19032be4a61621e8c862924",
+      "bytes": 104
+    },
+    {
+      "path": "/tmp/gp498.3yThEvaC/stable-full-collection.log",
+      "sha256": "bbe5567a07853811bccc664bda1a56a50c0a55afcd4b1d3a234b1624a8668196",
+      "bytes": 20418752
+    },
+    {
+      "path": "/tmp/gp498.3yThEvaC/stable-mypy.log",
+      "sha256": "5d4b6d285b77932e3d08212c3b4974d0a803f98ec60408ac6ccf6a063fa6c19e",
+      "bytes": 42
+    },
+    {
+      "path": "/tmp/gp498.3yThEvaC/stable-openapi.log",
+      "sha256": "a86d57dc7bcba437e158462495a7bc9a47619d8b157469c5b1c1174f27b27e51",
+      "bytes": 26
+    },
+    {
+      "path": "/tmp/gp498.3yThEvaC/stable-preservation-review.json",
+      "sha256": "21099b52d3264bf42a4b34424e2bfe25c8e20fd0eb81a78dad13fdb26b196719",
+      "bytes": 576
+    },
+    {
+      "path": "/tmp/gp498.3yThEvaC/stable-related-pytest.log",
+      "sha256": "0c3e76607d3f6fa27eba0a7e853df2a925b1552a5a3964f2419beb2a6981c157",
+      "bytes": 1150
+    },
+    {
+      "path": "/tmp/gp498.3yThEvaC/stable-related-result.json",
+      "sha256": "aa3f89ee5cdfc40fd6c66672783d7bc621cdac9a49d8a5f80b27774ef4711aa4",
+      "bytes": 540
+    },
+    {
+      "path": "/tmp/gp498.3yThEvaC/stable-related.xml",
+      "sha256": "a44d5503a39f28e6ca11e95f518e1a0dc9f4bae1e4da31c45485cfc7f4e828b9",
+      "bytes": 29973
+    },
+    {
+      "path": "/tmp/gp498.3yThEvaC/stable-ruff.log",
+      "sha256": "82b3e6a6c090a57601d22943bd23fca9218d1031dbe5a7b754092f9a156b4f18",
+      "bytes": 19
+    },
+    {
+      "path": "/tmp/gp498.3yThEvaC/stable-source-pins.json",
+      "sha256": "17b611f2683fa158d004868a14ea166ebb727be1bf8398abb64debdaebfdf81e",
+      "bytes": 178598
+    },
+    {
+      "path": "/tmp/gp498.3yThEvaC/stable.py",
+      "sha256": "ee2c57e792e30284b1b89e99bce42ae577c14cde962170b07f77145e2c4a2fc1",
+      "bytes": 2789
+    }
+  ],
+  "actual_cluster_operations": 0,
+  "actual_host_configuration_privilege_changes": 0,
+  "actual_DB_GPU_requests": 0,
+  "actual_installed_v0490_capsule_image455_changed": false,
+  "new_source_test_files": 2,
+  "existing_central_usage_release_ledger_Credit_reused_unchanged": true,
+  "no_new_accounting_or_execution_authority": true,
+  "Unknown_credit_reservation_call_slot_forced_release": 0,
+  "next_required": [
+    "P1-O3 official supply/current source-binding integration of new installer file module and operator transition/failure rollback orchestration, without repeating completed identity/named worker/old source CAS work.",
+    "Before actual changes resolve exact new kubelet.conf.d RW, SETPCAP/NET_ADMIN/NET_RAW, per-node kubelet restart/shared workload impact against current authority. Existing approved SYS/mount/RBAC scope is not re-requested. No actual new scope applied here.",
+    "One node actual route activation/fresh post-restart original kubelet and connected primary hold/same-creator existing v4 first whole listener; gap/unowned pass-through/failure operational rollback; preserve defaults/containerd/NVIDIA/DB/PVC/old pilot; no diagnostic PID/old listener adoption or broad RKE2/containerd restart inferred.",
+    "RuntimeClass/full native packet/both-arch actual CNI-NP -> supported GPU independent raw/archive/headACK/retransmit/current/revocation/physical return -> same-user LWS nonzero existing central usage/release/ledger/Credit/claim and supported multinode.",
+    "Same-install P2 complete offline official API/CLI/worker user/permissions/recovery -> P3 deployment/fault/upgrade/backup/restore/RPO/RTO/RC/final fixed full regression."
+  ],
+  "first_release_complete": false,
+  "documentation_validation": {
+    "design": {
+      "requirement_rows": 268,
+      "handoff_hashes": 11,
+      "local_links": 4768,
+      "fences": "balanced"
+    },
+    "openapi": "OpenAPI snapshot: current",
+    "descriptor": "CRI upstream schema and generated descriptor: current",
+    "diff": ""
+  }
+}
