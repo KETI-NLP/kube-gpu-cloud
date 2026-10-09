@@ -1,6 +1,17 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
-## v0.489 현재 — 수동 source 교체 대신 기존 material engine의 명시 v2
+## v0.490 현재 — 새 builder 없이 기존 공식 경로로 v2를 양 node에 설치
+
+[설계](runtime-rotation-node-supply-v0490.md)/[검증](../evidence/runtime-rotation-node-supply-v0490-2026-10-09.json).
+v489 구현 변경을 공식 whole pair/wheel/capsule/installer로 실제 두 node 새 prefix에 공급했다.
+기존 pilot/source/raw/history·primary 유지·fresh v4/v2/CLI27/payload683·UID 정리 후 readback 동일이다.
+관련816/17파일 통과·전체14,177 수집만·actual source rotation/daemon/GPU/비영 정산 수용0이다.
+다음 같은 source의 기존 공식 v2 prepare/register·중앙 CAS/current를 현재 manifest에 연결한다.
+수동 SQL/old binding 자동 인수/새 source·project로 우회0·기존 완료 설치 반복0이다.
+같은 project 실행 범위/actual whole/CNI/GPU/LWS 정산·멀티노드→P2/P3/RC·최종 전체 회귀가 남았다.
+기존 승인 재질문/선택 기능/목표 축소/근거 없는 완료율·날짜 없음·첫 배포판 미완료다.
+
+## v0.489 이력 — 수동 source 교체 대신 기존 material engine의 명시 v2
 
 [설계](runtime-material-rotation-v0489.md)/[검증](../evidence/runtime-material-rotation-v0489-2026-10-09.json).
 중앙 CAS rotation은 있으나 FIRST-only 준비기 때문에 current manifest binding을 못 바꾸던 공백을 명시 v2로 연결했다.

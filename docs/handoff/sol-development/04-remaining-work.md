@@ -1,6 +1,23 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
-## v0.489 현재 — same-source 새 epoch material 구현, 현재 actual binding/실행 수용 잔여
+## v0.490 현재 — rotation 코드 양 node 설치 완료·실제 source CAS/current 연결 잔여
+
+[설계](../../design/runtime-rotation-node-supply-v0490.md)/[검증](../../evidence/runtime-rotation-node-supply-v0490-2026-10-09.json).
+현재 공식 ELF6/wheel7/양 capsule·실제 두 node 설치·fresh v4/v2/CLI27/payload683·정리 후 같은 readback이다.
+기존 pilot/capsule/source/mount 보존·Pod2/정책2 UID 정리·제품4 Ready1·source epoch/daemon/GPU 변경0이다.
+관련17파일 **816 수집/실행/통과**·전체520파일 **14,177 수집만/전수 실행0**·새 /tmp PG 종료다.
+
+1. **P1-O3 다음 개발·시험:** 같은 source ID 네 개의 공식 v2 새 epoch/key/token을 현재 설치 manifest에 실제 중앙 CAS/current로 등록한다.
+   기존 source458 선언/키/token/outbox/원문/Gap 보존·old token 거절/replay/현재 public/불변 등록 이력 검증이다.
+   이번 whole 공급/양 node 설치·v488 scope 회수 완료를 다시 다음 작업으로 반복하지 않는다.
+   같은 project의 정상 현재 scope·fresh held original FD/공식 actual startup/full packet·whole route/RuntimeClass handler·양 arch CNI/NP다.
+   추가 SETPCAP/NET 이 증분 적용0·당시 정확한 host 영향/backup/rollback/authority 대조·기존 SYS/mount 재질문0이다.
+2. same-install 실제 GPU/독립 raw/archive/head-ACK/재전송/current/철회·물리 반환→같은 사용자 LWS 비영 기존 usage/release·원장/Credit/claim·지원 멀티노드.
+3. 같은 설치 P2 offline/API·CLI·worker 사용자/권한/거절/철회/복구→P3 지원/운영/장애/upgrade/backup/restore/RPO/RTO/RC·최종 전체 회귀.
+
+node 설치/material/현재 등록/ACK/404를 실제 allocation/fence/반환·Unknown/Credit/slot 해제 권위로 사용0·첫 배포판 미완료다.
+
+## v0.489 이력 — same-source 새 epoch material 구현, 현재 actual binding/실행 수용 잔여
 
 [설계](../../design/runtime-material-rotation-v0489.md)/[검증](../../evidence/runtime-material-rotation-v0489-2026-10-09.json).
 기존 FIRST-only material에 명시 v2 추가·same source/new epoch/key/token/current CAS·v1 불변·중앙 API/회계/이력 경로 불변이다.

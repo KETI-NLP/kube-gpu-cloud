@@ -1,4 +1,24 @@
-# v0.489 현재 — 동일 source의 명시적 새 epoch material·기존 중앙 CAS 재사용
+# v0.490 현재 — rotation 코드 실제 양 node offline 설치·다음 actual CAS/current 연결
+
+[설계](runtime-rotation-node-supply-v0490.md)/[검증](../evidence/runtime-rotation-node-supply-v0490-2026-10-09.json).
+schema062·제품 source955bb7e/v489 불변·기존 pilot 보존/독립 설치457 수용 기준이다.
+현재 ELF6/wheel7·양 arch capsule를 offline 재빌드하고 두 실제 node 새 immutable prefix에 공식 installer를 한 번씩 적용했다.
+각 artifact46/dependency31/payload683·fresh Python startup v4/두 material v2·CLI27·native/config exit0·FD 없는 frontend 거절2다.
+기존 AMD capsule7/318파일/source35·ARM capsule3/137파일·원래 mount/pin/partial/parent 보존이다.
+같은 승인 SYS_*/hostPID/Unconfined/RO root/RW exact parent·privileged/hostNetwork/SA token/GPU0이다.
+Pod2/정책2 알려진 UID 조건부 정리·최종 실제 부재/system Pod0·정리 전후 readback 동일·새 prefix2/빈 stage leaf2 보존이다.
+최종 GET-only 원래 UID/boot/primary/helper·제품4 UID/spec/Ready1 유지·API/worker image455/source458 그대로다.
+관련17파일 **816 수집/실행/통과**(379.22초·fail/error/skip0·경고2)·material56/v4 startup42/Go TEST IO3 포함·신규0다.
+실제 local 파일/process/Unix·새 /tmp PG와 TEST source/native ports 구분·PG 종료/parent empty다.
+전체520파일 **14,177 수집만/전수 실행0**·Go race/installed node pytest/daemon/actual source rotation/GPU/비영 정산0이다.
+제품/scripts/tests1432/native70/SQL·lock63/원본11/frozen45/history/직전 private20 SHA 보존·보존35DB0이다.
+**다음 P1-O3 개발·시험:** 같은 source ID 네 개의 v2 새 epoch/key/token을 현재 설치 manifest에 공식 중앙 CAS/current로 연결한다.
+old455/source458 선언/키/token/outbox/원문/Gap 보존·old token 거절/replay/불변 등록/current 검증·이번 설치/옛 scope 회수 반복0이다.
+same-project 정상 scope→fresh held original FD/actual startup/full packet·whole route/RuntimeClass handler·양 arch CNI/NP·당시 host 영향/backup/rollback이다.
+same GPU/독립 raw/archive/head-ACK/재전송/current/철회·반환→같은 사용자 LWS 비영 기존 중앙 정산/Credit/claim·멀티노드→same P2/P3/RC·최종 전체 회귀다.
+SETPCAP/NET 추가 적용0·기존 승인 재질문/선택 기능/목표 축소/근거 없는 날짜 없음·첫 배포판 미완료다.
+
+# v0.489 이력 — 동일 source의 명시적 새 epoch material·기존 중앙 CAS 재사용
 
 [설계](runtime-material-rotation-v0489.md)/[검증](../evidence/runtime-material-rotation-v0489-2026-10-09.json).
 schema062·기존 pilot/독립 설치457/image455/source458·v487 node 설치/v488 scope Absent58 유지·이번 실제 source 교체0이다.

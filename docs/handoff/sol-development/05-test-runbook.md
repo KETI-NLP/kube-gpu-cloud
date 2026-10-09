@@ -1,6 +1,17 @@
 # 05 — 개발·시험·빌드·증거 기록 실행 안내
 
-## v0.489 현재 — material v2 same-source epoch·fresh PG/current CAS 회귀
+## v0.490 현재 — rotation 공급·실제 양 node 설치·통합 관련 회귀
+
+[설계](../../design/runtime-rotation-node-supply-v0490.md)/[검증](../../evidence/runtime-rotation-node-supply-v0490-2026-10-09.json).
+private `/tmp/gp490.RAGhJKxv`: official build/wheels/capsule/pilot·각 arch intent/terminal/readback/UID 정리 원문을 보존한다.
+관련 JUnit/log **816 통과/17파일/379.22초**·신규0·fail/error/skip0·경고2·전체520파일14,177 수집만이다.
+material rotation56/v4 startup42/bundled Go TEST IO3 포함·새 /tmp PG 종료/parent empty·TEST 외부 ports 구분이다.
+실제 node artifact46/payload683/CLI27·fresh v4/material v2·hash/mode/owner/native/config·FD 없는 frontend 거절2다.
+Pod2/정책2 known UID 정리·최종 system Pod0·정리 전후 같은 SHA/inode·원래 capsule/source/mount 유지다.
+프로필 확인/CPU 설치가 actual source CAS/whole route/GPU/비영 정산 수용은 아니다·installed node pytest/Go race0이다.
+다음 공식 v2 실제 current/CAS epoch binding·old key/outbox 보존/replay/거절→fresh FD/whole/CNI/GPU/LWS 정산·멀티노드→P2/P3/RC·전체 회귀다.
+
+## v0.489 이력 — material v2 same-source epoch·fresh PG/current CAS 회귀
 
 [설계](../../design/runtime-material-rotation-v0489.md)/[검증](../../evidence/runtime-material-rotation-v0489-2026-10-09.json).
 private `/tmp/gp489.OxowMqJv`: final-related XML/log **404 통과/6파일/신규56/302.44초**·fail/error/skip0·경고2다.

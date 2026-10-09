@@ -1,6 +1,16 @@
 # GPT-5.6-Sol High 개발 인계서
 
-## v0.489 현재 — 명시 same-source epoch material v2·기존 CAS/current 재사용
+## v0.490 현재 — rotation 코드의 실제 양 node offline 설치
+
+[최신 상태](../../design/status.md)/[남은 티켓](04-remaining-work.md)/
+[설계](../../design/runtime-rotation-node-supply-v0490.md)/[검증](../../evidence/runtime-rotation-node-supply-v0490-2026-10-09.json).
+v489 source를 공식 offline 재빌드/두 node 새 prefix에 설치·fresh v4/v2/CLI27/payload683 확인·기존 pilot/source 보존이다.
+Pod2/정책2 UID 정리 후 readback 동일·제품4 Ready1·daemon/source CAS/GPU/비영 정산0이다.
+관련816/17파일 통과·전체14,177/520파일 수집만·fresh PG 종료·TEST 권위와 actual node 설치 구분이다.
+다음 같은 source v2 실제 CAS/current manifest 연결→same project scope·actual whole/CNI/GPU/LWS 정산·멀티노드→P2/P3/RC다.
+이번 설치 완료를 반복하거나 첫 배포판/GPU 수용으로 표시하지 않는다.
+
+## v0.489 이력 — 명시 same-source epoch material v2·기존 CAS/current 재사용
 
 [최신 상태](../../design/status.md)/[남은 티켓](04-remaining-work.md)/
 [설계](../../design/runtime-material-rotation-v0489.md)/[검증](../../evidence/runtime-material-rotation-v0489-2026-10-09.json).
