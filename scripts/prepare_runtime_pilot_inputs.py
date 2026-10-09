@@ -34,6 +34,7 @@ from scripts.install_runtime_pilot_inputs import (
     WHOLE_FRONTEND_PROFILE,
     WHOLE_PAIR_PROFILE,
     content_prefix,
+    dependency_target,
     frontend_elf,
     installation_prefix,
     runtime_config_policy,
@@ -225,6 +226,11 @@ def prepare_runtime_pilot_inputs(
             paths["dependency_wheelhouse"],
             input_bytes(paths["dependency_requirements"], maximum=4 * 1048576),
         )
+        if whole:
+            dependency_target(dependency_manifest, pair["architecture"])
+            frontend_elf(
+                input_bytes(paths["uv_binary"], maximum=64 * 1024**2), pair["architecture"]
+            )
         payload = _runtime_payload(paths["wheel_dir"], paths["project_root"])
         if whole:
             check(frontend_inputs["package_payload_sha256"] == payload)

@@ -1,6 +1,18 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
-## v0.483 현재 — 기존 전체 source walk 재사용·현재 공급과 역사 계약 분리
+## v0.484 현재 — 기존 설치기 target 검사·두 CPU 고정 재료 재사용
+
+[설계](runtime-dependency-target-v0484.md)/[검증](../evidence/runtime-dependency-target-v0484-2026-10-09.json).
+기존 v6/v3·wheel manifest·ELF 검사로 target CPU/CP312/ABI/glibc/uv·entry 바인딩을 연결했다.
+새 provider/registry/source/회계·legacy 소급 변경0·현재 권한/Unknown/원래 immutable 설치 유지다.
+실제 두 arch offline capsule/stage·잠금 arm wheel·동일 image digest·기존 SHA 고정 uv 재사용이다.
+초기 arm capsule의 amd64 uv를 배포 전에 발견·거절/원문 보존·새 output으로 재검증했다.
+관련10파일 **370 수집/실행/통과**·신규53·전체14,077 수집만·amd64 fresh wheel CLI27이다.
+실제 RO host Python3.12.3/glibc2.39·새 prefix 부재·AMD 기존 capsule/source35 SHA 보존·새 설치/primary 변경0이다.
+다음 fresh arm old runtime/source/path 대조·두 target 공식 설치/readback→actual route/GPU/LWS 비영 기존 중앙 정산·멀티노드→same P2/P3/RC·전체 회귀다.
+동일 승인 재질문/선택 기능/목표 축소/근거 없는 날짜·완료율 없음·첫 배포판 미완료다.
+
+## v0.483 이력 — 기존 전체 source walk 재사용·현재 공급과 역사 계약 분리
 
 [설계](runtime-whole-artifacts-v0483.md)/[검증](../evidence/runtime-whole-artifacts-v0483-2026-10-09.json).
 별도 discovery/provider/registry/회계 없이 기존 wheel/source walk를 공유해 전체 package helper/data를 같은 pair에 묶었다.

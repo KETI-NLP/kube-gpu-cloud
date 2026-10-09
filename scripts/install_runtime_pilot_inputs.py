@@ -181,6 +181,69 @@ def whole_frontend_inputs(inputs):
     return hashlib.sha256(raw).hexdigest()
 
 
+def dependency_target(manifest, architecture):
+    """CPython3.12 Linux GNU wheel tags, not host execution or a second issuer.
+
+    Read the existing hash-pinned wheel manifest. Return the minimum glibc
+    needed by a compatible tag for every file; native host checks follow.
+    No development packaging dependency in the standalone bootstrap.
+    """
+    check(architecture in {"amd64", "arm64"})
+    machine = {"amd64": "x86_64", "arm64": "aarch64"}[architecture]
+    check(type(manifest) is dict and set(manifest) == {"contract", "packages"})
+    check(manifest["contract"] == "gpu-platform-dependency-wheel-set/v1")
+    packages = manifest["packages"]
+    check(type(packages) is dict and bool(packages))
+    minimum = (2, 0)
+    for item in packages.values():
+        check(type(item) is dict and set(item) == {"version", "filename", "sha256"})
+        check(type(item["version"]) is str and bool(item["version"]))
+        check(type(item["sha256"]) is str and SHA.fullmatch(item["sha256"]))
+        name = item["filename"]
+        check(type(name) is str and name.endswith(".whl") and "/" not in name)
+        parts = name[:-4].rsplit("-", 3)
+        check(len(parts) == 4 and all(parts))
+        _distribution, python, abi, platforms = parts
+        compatible = []
+        for py in python.split("."):
+            for tag in abi.split("."):
+                pure = tag == "none" and (
+                    py == "cp312" or re.fullmatch(r"py3(?:[0-9]|1[0-2])?", py)
+                )
+                native = (py == "cp312" and tag in {"cp312", "none"}) or (
+                    tag == "abi3" and re.fullmatch(r"cp3(?:[2-9]|1[0-2])", py)
+                )
+                for platform_tag in platforms.split("."):
+                    if platform_tag == "any" and pure:
+                        compatible.append((2, 0))
+                    elif pure or native:
+                        match = re.fullmatch(
+                            r"manylinux_([0-9]+)_([0-9]+)_" + machine, platform_tag
+                        )
+                        if match and match[1] == "2":
+                            compatible.append((2, int(match[2])))
+                        aliases = {"manylinux2014": (2, 17)}
+                        if architecture == "amd64":
+                            aliases.update({"manylinux1": (2, 5), "manylinux2010": (2, 12)})
+                        for alias, floor in aliases.items():
+                            if platform_tag == alias + "_" + machine:
+                                compatible.append(floor)
+        check(bool(compatible))
+        minimum = max(minimum, min(compatible))
+    return minimum
+
+
+def host_manifest_compatible(manifest):
+    host_compatible(manifest["architecture"])
+    if manifest["contract"] == WHOLE_FRONTEND_PROFILE:
+        floor = dependency_target(manifest["dependency_wheel_manifest"], manifest["architecture"])
+        libc, version = platform.libc_ver()
+        match = re.fullmatch(r"([0-9]+)\.([0-9]+)(?:\.[0-9]+)*", version)
+        check(libc == "glibc" and match is not None)
+        assert match is not None
+        check((int(match[1]), int(match[2])) >= floor)
+
+
 def frontend_elf(raw, architecture):
     """ELF64 little-endian target check, never semantic/execution authority."""
     check(type(raw) is bytes and len(raw) >= 64)
@@ -433,6 +496,7 @@ def read_manifest(archive):
             check(frontend["protocol"] == "GPCRID05")
             check(whole_frontend_inputs(frontend["inputs_sha256"]) == frontend["source_sha256"])
             check(frontend["inputs_sha256"]["package_payload_sha256"] == value["package_payload"])
+            dependency_target(value["dependency_wheel_manifest"], value["architecture"])
         else:
             check(type(frontend) is dict and set(frontend) == {"python_sha256", "source_sha256"})
             check(
@@ -457,8 +521,17 @@ def read_manifest(archive):
         and len(n.split("/")) == 3
     }
     check(len(product) == 7 and deps and set(files) == fixed | product | deps)
+    if value["contract"] == WHOLE_FRONTEND_PROFILE:
+        packages = value["dependency_wheel_manifest"]["packages"]
+        check(len(packages) == len(deps))
+        check({"wheelhouse/dependencies/" + p["filename"] for p in packages.values()} == deps)
+        for item in packages.values():
+            check(files["wheelhouse/dependencies/" + item["filename"]]["sha256"] == item["sha256"])
     if value["contract"] in {FRONTEND_PROFILE, WHOLE_FRONTEND_PROFILE}:
-        for name in ("containerd", "containerd-shim-gpu-platform-v1", FRONTEND_BINARY):
+        binaries = ["containerd", "containerd-shim-gpu-platform-v1", FRONTEND_BINARY]
+        if value["contract"] == WHOLE_FRONTEND_PROFILE:
+            binaries.append("uv")
+        for name in binaries:
             with archive.extractfile("bin/" + name) as stream:
                 frontend_elf(stream.read(64), value["architecture"])
     for name, item in files.items():
@@ -492,7 +565,7 @@ def install_files(capsule, capsule_sha256, destination=None):
             ):
                 raw, manifest = read_manifest(archive)
                 if host_install:
-                    host_compatible(manifest["architecture"])
+                    host_manifest_compatible(manifest)
                 prefix = installation_prefix(manifest)
                 destination = prefix if host_install else Path(destination)
                 # Validate every entry before consuming the destination name.
@@ -559,7 +632,7 @@ def install_python(destination, manifest, *, python, python_sha256):
     """Trusted installer operation; reuse existing checks in a fresh environment."""
     try:
         check(Path(destination) == installation_prefix(manifest) and os.geteuid() == 0)
-        host_compatible(manifest["architecture"])
+        host_manifest_compatible(manifest)
         root = Path(destination)
         with regular(root / "manifest.json") as fd:
             raw = os.read(fd, 1048577)

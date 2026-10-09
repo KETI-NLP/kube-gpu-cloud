@@ -1,6 +1,14 @@
 # GPT-5.6-Sol High 개발 인계서
 
-## v0.477 현재 — 기존 primary 전체 전송, startup/domain 연결 잔여
+## v0.484 현재 — 두 CPU offline 재료·실제 RO host 호환 검증
+
+[최신 상태](../../design/status.md)/[남은 티켓](04-remaining-work.md)/
+[설계](../../design/runtime-dependency-target-v0484.md)/[검증](../../evidence/runtime-dependency-target-v0484-2026-10-09.json).
+관련370/신규53 통과·전체14,077 수집만·두 arch capsule/stage·amd64 fresh CLI27이다.
+실제 양 host Python3.12.3/glibc2.39·새 prefix 부재·AMD old455/471/source35 SHA 보존·새 node 설치0이다.
+기존 pilot/독립 설치457/schema062·image455/node471 보존·다음 두 target 설치/readback→actual route/GPU·LWS 비영 정산·멀티노드→same P2/P3/RC다.
+
+## v0.477 이력 — 기존 primary 전체 전송, startup/domain 연결 잔여
 
 [최신 상태](../../design/status.md)/[남은 티켓](04-remaining-work.md)/
 [설계](../../design/runtime-primary-relay-v0477.md)/[검증](../../evidence/runtime-primary-relay-v0477-2026-10-09.json).

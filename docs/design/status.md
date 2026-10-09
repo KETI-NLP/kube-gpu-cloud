@@ -1,4 +1,28 @@
-# v0.483 현재 — 전체 구현 신규 v6/v3 공급·실제 offline 빌드/로컬 staging
+# v0.484 현재 — 두 CPU offline capsule·wheel/ABI/libc/uv 검증·실제 RO host 대조
+
+[설계](runtime-dependency-target-v0484.md)/[검증](../evidence/runtime-dependency-target-v0484-2026-10-09.json).
+기존 pilot/독립 설치457/schema062·image455/node471 보존·이번 새 node 설치/primary 활성화0이다.
+기존 v6/v3/원래 wheel manifest 재사용·legacy v1..v5 유지·target CPU/CP312/ABI/GNU libc/uv ELF 선검사다.
+dependency entry filename/count/SHA 바인딩·host CPU/Python/glibc·불일치 leaf 미소비·새 source/회계0이다.
+관련10파일 **370 수집/실행/통과**(신규53·최종 고정 source·28.34초·fail/error/skip0·기존 경고2)다.
+전체518파일 **14,077 수집만/전수 실행0**·이번 Go race/DB 시험0·새 /tmp PG parent empty다.
+실제 두 arch v6 capsule46파일·각 wheel7/dependency31·payload683/native38·불변 로컬 stage·amd64 fresh CLI27이다.
+v483 native pair 전 입력 동일 검증 재사용·이번 새 ELF 빌드0·arm64 release native/wheel 실행0이다.
+arm64 locked wheel31=기존 universal25+공개 고정 native6·동일 root digest pause 원문·v417 고정 uv0.12.15를 사용했다.
+공개 준비 network 사용·설치물 offline 검증을 구분·lock/version/기존 환경 변경0이다.
+실제 RO 조회: 두 node Ready/UID·boot 유지·제품4 Ready1·scoped RuntimeClass Absent·원래 primary/systemd·Pod30/42다.
+기존 정확한 RO helper exec2에서 양 host Python3.12.3/glibc2.39·새 prefix 부재·AMD old455/47145/46파일/source35 SHA 보존이다.
+arm64 old runtime은 parent metadata만·byte hash 수용 아님·새 Pod/권한/host/DB/GPU/source/자격 변경0이다.
+초기 arm capsule의 amd64 uv 혼입을 배포 전 발견·최종 v6 거절·원문 보존·새 arm review capsule로 재검증했다.
+초기 focused47/관련364·이전 capsule/CLI·최초 metadata assertion 실패는 최종 미가산·원인 미확정이다.
+Ruff/format4/scoped mypy2/descriptor·SQL/lock63·원본11/frozen45·native70/제품/중앙 회계/history/직전 private276 보존이다.
+**다음 P1-O3 개발·시험:** fresh exact arm64 기존 runtime/source/path SHA·설치 영향/승인 대조→두 target 공식 설치/whole readback이다.
+actual original kubelet/effective whole route·두 arch/CNI/NP·node-global fresh 영향/backup/rollback/authority는 잔여다.
+same-install GPU/독립 source/raw/archive/head-ACK/current·철회/반환→같은 사용자 LWS 비영 기존 중앙 정산/Credit/claim·멀티노드→same P2/P3/RC·전체 회귀다.
+NET 추가 미답변/적용0·source458 old455 자동 인수0·동일 승인 재질문/선택 기능/목표 축소/날짜·완료율 확정 없음·첫 배포판 미완료다.
+artifact/metadata/event/ACK/404/Pod/timeout을 fence·GPU 반환·Unknown/예약/Credit/slot 해제 권위로 쓰지 않는다.
+
+# v0.483 이력 — 전체 구현 신규 v6/v3 공급·실제 offline 빌드/로컬 staging
 
 [설계](runtime-whole-artifacts-v0483.md)/[검증](../evidence/runtime-whole-artifacts-v0483-2026-10-09.json).
 기존 pilot/독립 설치457/schema062·image455/node471 보존·새 capsule host 미설치·primary 활성화0이다.

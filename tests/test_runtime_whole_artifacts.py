@@ -69,6 +69,8 @@ def source(tmp_path):
     value["pair"]["kubelet_frontend_inputs_sha256"] = builder.frontend_inventory(root, whole=True)
     value["save_pair"]()
     value["kwargs"]["profile"] = installer.WHOLE_FRONTEND_PROFILE
+    # Explicit TEST ELF header, not a runnable or native authority substitute.
+    value["kwargs"]["uv_binary"].write_bytes(legacy.elf("amd64"))
     return value
 
 

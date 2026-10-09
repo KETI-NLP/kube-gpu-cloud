@@ -1,6 +1,28 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
-## v0.483 현재 — 현재 구현 공급 검증, arm64 capsule·실제 target/전체 수용 잔여
+## v0.484 현재 — 두 CPU 설치 재료 완료, 실제 target·전체 수용 잔여
+
+[설계](../../design/runtime-dependency-target-v0484.md)/[검증](../../evidence/runtime-dependency-target-v0484-2026-10-09.json).
+기존 v6/v3/wheel manifest·target CPU/CP312/ABI/libc/uv ELF·entry filename/count/SHA·host 사전 검사다.
+관련10파일 **370 수집/실행/통과**(신규53·최종 source·28.34초·fail/error/skip0·기존 경고2)다.
+실제 두 arch capsule46파일·각 wheel7/dependency31·payload683/native38·불변 stage·amd64 fresh CLI27이다.
+v483 pair 전 입력 검증 재사용·이번 ELF 빌드0/arm64 release 실행0·초기 혼입 amd64 uv capsule 보존/최종 거절이다.
+전체518파일 **14,077 수집만/전수 실행0**·이번 Go race/DB 시험0·새 /tmp PG parent empty다.
+실제 두 node 정상/UID·boot·제품4 Ready1·Pod30/42·원래 primary/systemd·RuntimeClass Absent다.
+RO helper exec2·양 host Python3.12.3/glibc2.39·새 prefix 부재·AMD old455/47145/46파일/source35 SHA 보존이다.
+arm old runtime은 parent metadata만·byte hash 미수용·새 Pod/권한/host/DB/GPU/source/자격 변경0이다.
+
+1. **P1-O3 다음 개발·시험:** fresh exact arm64 기존 runtime/source/path SHA와 설치 영향/승인 범위를 대조한다.
+   두 target의 기존 공식 installer·whole release readback→actual original kubelet/effective whole route·두 arch/CNI/NP다.
+   기존 pilot/node leaf/부분 출력 보존·node-global fresh exact 영향/backup/rollback/authority 후 필요한 변경이다.
+2. same-install GPU/독립 source/raw/archive/head-ACK/current·철회/반환→같은 사용자 LWS 비영 기존 중앙 usage/release·원장/Credit/claim·멀티노드다.
+   source458 old455 자동 인수0·fixture/metadata/ACK/event/404/Pod/timeout을 fence/반환/Unknown 해제 권위로 쓰지 않는다.
+3. same P2 offline/API·CLI·worker 사용자/권한/실패/복구→P3 지원/운영/장애/upgrade/restore/RPO/RTO/RC·최종 전체 회귀다.
+
+SQL/lock63·원본11/frozen45·native70/제품 runtime/중앙 회계/history/직전 private276 보존이다.
+공개 준비 network 사용·lock/version 불변·NET 추가 미답변/적용0·동일 승인 재질문/선택 기능/목표 축소 없음·첫 배포판 미완료다.
+
+## v0.483 이력 — 현재 구현 공급 검증, arm64 capsule·실제 target/전체 수용 잔여
 
 [설계](../../design/runtime-whole-artifacts-v0483.md)/[검증](../../evidence/runtime-whole-artifacts-v0483-2026-10-09.json).
 로컬 완료: 신규 capsule v6/pair v3·기존 source/wheel verifier 공유·전체683 payload/native38·기존8-module 계약 유지다.
