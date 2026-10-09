@@ -1,6 +1,16 @@
 # GPT-5.6-Sol High 개발 인계서
 
-## v0.503 현재 — 원래 S1 Known SELF/actor FD 연결·공급 다음
+## v0.504 현재 — 안정 조합 실제 공급/source 결속·한 node 전환 다음
+
+[최신 상태](../../design/status.md)/[남은 티켓](04-remaining-work.md)/
+[설계](../../design/runtime-stable-supply-binding-v0504.md)/[검증](../../evidence/runtime-stable-supply-binding-v0504-2026-10-09.json).
+기존 whole/wheel/v6·actual AMD/ARM 각 once/payload685/CLI27/artifact46·동일 source4 공식 CAS3→4/replay/current/401/412 수용이다.
+옛 capsule/source91/Gap·과거 등록12/신규4·source 감사/멱등16·새 file28 보존·UID 임시 Pod3/정책3 정리·GPU/정산0이다.
+관련985/21파일 실제 통과·신규0·전체14,429/527파일 수집만·fresh /tmp PG 종료·제품4/node/endpoint/image455 유지다.
+다음 한 node actual 전환/실패 원복/fresh FD/whole→RuntimeClass/CNI·NP/GPU/독립 원문/반환/LWS 정산·멀티노드→같은 P2/P3/RC다.
+기존 SYS/mount/RBAC 재질문/완료 공급/CAS 반복/Unknown 강제 해제0·새 host 범위는 기존 승인과 대조·첫 배포판 미완료다.
+
+## v0.503 이력 — 원래 S1 Known SELF/actor FD 연결·공급 다음
 
 [최신 상태](../../design/status.md)/[남은 티켓](04-remaining-work.md)/
 [설계](../../design/runtime-actor-self-custody-v0503.md)/[검증](../../evidence/runtime-actor-self-custody-v0503-2026-10-09.json).

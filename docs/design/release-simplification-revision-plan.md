@@ -1,6 +1,16 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
-## v0.503 현재 — 기존 Known SELF 응답 재사용·원래 actor 선언 보존
+## v0.504 현재 — 안정 조합 한 번 공급·기존 source4/CAS 재사용
+
+[설계](runtime-stable-supply-binding-v0504.md)/[검증](../evidence/runtime-stable-supply-binding-v0504-2026-10-09.json).
+transition/handoff/SELF의 실제 설치 차이를 기존 whole/wheel/v6 capsule/installer로 한 번 묶어 AMD/ARM 새 prefix에 공급했다.
+같은 source4 공식 material v2/CAS3→4/FIRST/loader·replay/current/401/412·과거 등록12 보존/신규4·회계0이다.
+제품/scripts/tests/native/SQL/lock/profile/회계 불변·기존 capsule/source91/Gap·새 file28 보존·UID 임시 Pod/정책 정리다.
+관련21파일985 실제 통과·전체14,429 수집만·old pilot/제품4/node/endpoint 유지·actual GPU/정산 미수용이다.
+같은 SYS/mount/RBAC 재질문/중간 helper 공급/완료 CAS 반복0·다음 새 host 변경분 대조→한 node actual/fresh FD/whole/실패 원복이다.
+지원 GPU/독립 원문/물리 반환/LWS 비영 정산·멀티노드→같은 P2/P3/RC 목표 유지·Unknown 강제 해제/선택 기능0·첫 배포판 미완료다.
+
+## v0.503 이력 — 기존 Known SELF 응답 재사용·원래 actor 선언 보존
 
 [설계](runtime-actor-self-custody-v0503.md)/[검증](../evidence/runtime-actor-self-custody-v0503-2026-10-09.json).
 SELF로 cgroup이 바뀌어 정상 기동이 거절되는 결함을 기존 plan.response/S1 Known creator/SAME pidfd로 한 번 연결했다.

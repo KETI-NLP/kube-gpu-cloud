@@ -1,6 +1,22 @@
 # 05 — 개발·시험·빌드·증거 기록 실행 안내
 
-## v0.503 현재 — Known SELF/원래 actor custody·유실/경쟁/current 로컬 회귀
+## v0.504 현재 — 실제 안정 조합 양 arch 공급/같은 source CAS·고정 회귀
+
+[설계/운영 경계](../../design/runtime-stable-supply-binding-v0504.md)/[검증](../../evidence/runtime-stable-supply-binding-v0504-2026-10-09.json).
+private `/tmp/gp504.T5gT2UFj`: wheel/build/pair/capsule·actual node intent/terminal/readback/UID cleanup·binding/central readonly·source1443 pins/JUnit/보존 기록이다.
+관련21파일 **985 수집/실행/통과**·신규0(SELF44/transition35/handoff49 포함)·JUnit478.407초·fail/error/skip0·경고2다.
+전체527파일 **14,429 수집만/전수 실행0**·fresh /tmp PG 종료/parent empty·보존35DB 접촉/시작/migrate0이다.
+actual AMD/ARM once-only 새 prefix·full payload685/CLI27/artifact46·same source4 CAS3→4/replay/current/old token401/stale412를 구분 기록한다.
+actual DB gp_api verify-full READ ONLY·이력12 불변/신규4·등록/등록 감사/등록 멱등16·회계0·old capsule/source91/new files28 보존이다.
+source 정리 후 최초 read-only 기록은 parent O_EXCL terminal 파일명 충돌로 tool exit1·원래 script/partial log 보존·원래 child terminal은 기록 전 충돌하여 미확인이다.
+원래 traceback은 도구 출력이며 별도 private terminal 원문이 아니다. observation JSON으로 구분·새 reviewed driver/output의 READ ONLY 재조회 성공·설치/CAS 재실행0이다.
+첫 emitter는 private wheel0644를 거절·도구 원문/관찰 기록 보존→이번 wheel의 mode만600 교정·bytes/hash 불변·guard 완화/actual 재실행0이다.
+최종 known UID 임시 Pod3/정책3 부재/system Pod0·제품4 UID/spec/Ready1/node/helper/endpoint/image455 유지다.
+offline 공급/help/current/빈 outbox는 실제 SELF/GPU/fence/반환/비영 정산 수용이 아니다·TEST root/native/HTTP와 actual metadata/TLS를 구분한다.
+SQL·lock63/원본11/frozen45/history/native70/직전 private32 SHA 유지·현재 필수 공급/CAS 완료를 반복하지 않는다.
+다음 한 node actual 전환/공백/실패 원복/fresh FD/whole→GPU/LWS 정산·멀티노드→같은 P2/P3/RC·최종 전체 회귀다.
+
+## v0.503 이력 — Known SELF/원래 actor custody·유실/경쟁/current 로컬 회귀
 
 [설계/운영 경계](../../design/runtime-actor-self-custody-v0503.md)/[검증](../../evidence/runtime-actor-self-custody-v0503-2026-10-09.json).
 private `/tmp/gp503.TenFPZ4o`: 고정 source1443 pins/JUnit/관련 회귀·전체 collection·GET/configz/GET-only2 원래 UID/정책·보존/문서 검증이다.

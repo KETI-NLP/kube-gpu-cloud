@@ -1,6 +1,23 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
-## v0.503 현재 — 원래 Known SELF/pidfd custody 연결·공급/binding 다음
+## v0.504 현재 — 안정 조합 공급/동일 source CAS 완료·한 node 실제 전환 다음
+
+[설계](../../design/runtime-stable-supply-binding-v0504.md)/[검증](../../evidence/runtime-stable-supply-binding-v0504-2026-10-09.json).
+실제 AMD/ARM 새 prefix each once/full payload685/CLI27/artifact46·동일 source4 CAS3→4/replay/current/401/412·이력12 보존/등록·감사·멱등16이다.
+원래 capsule/source91/Gap·새 file28 보존·known UID Pod3/정책3 정리·제품/node/endpoint 유지·actual GPU/정산0이다.
+관련21파일985 실제 통과·신규0·전체14,429/527파일 수집만·fresh /tmp PG 종료·보존35DB0이다.
+
+1. **P1-O3 다음 개발·시험:** 한 node actual 전환/공백/비소유 pass-through/실패 운영 원복·fresh original kubelet/connected primary FD→최초 whole listener를 수용한다.
+   새 kubelet.conf.d RW/SETPCAP·NET_ADMIN·NET_RAW/한 node 재기동·공유 Pod30/42 영향은 아직 미적용·원래 backup/rollback/현재 권한과 기존 승인을 대조한다.
+   기존 SYS/mount/RBAC 재질문0·이번 안정 조합 공급/CAS와 완료 GET-only/identity/named worker 반복0이다.
+   원래 defaults/containerd/NVIDIA/DB/PVC/old pilot·원래 FD/Unknown 보존·listener/PID adoption/전체 RKE2 재시작 추론0이다.
+2. RuntimeClass/full native packet/양 arch CNI·실제 NP 격리→지원 GPU/독립 raw/archive/headACK/재전송/current/철회·물리 반환.
+3. same-user LWS 비영 기존 usage/release·원장·Credit/claim·지원 멀티노드/진척·ETA/중지/drain/정산.
+4. 같은 설치 P2 공식 offline/API·CLI·worker 사용자/권한/재시작 복구→P3 지원 범위/장애/upgrade/backup/restore/RPO/RTO/RC·최종 전체 회귀.
+
+metadata/help/current/CAS/빈 outbox/Pod를 native/GPU 권위로 승격0·Unknown/Credit/slot 강제 해제0·첫 배포판 미완료다.
+
+## v0.503 이력 — 원래 Known SELF/pidfd custody 연결·공급/binding 다음
 
 [설계](../../design/runtime-actor-self-custody-v0503.md)/[검증](../../evidence/runtime-actor-self-custody-v0503-2026-10-09.json).
 기존 S1 Known parent/creator/plan.response·SAME actor pidfd로 확정 SELF만 한 번 연결·원래 wire/actor/history 불변이다.

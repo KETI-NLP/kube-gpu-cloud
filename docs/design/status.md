@@ -1,4 +1,24 @@
-# v0.503 현재 — 기존 Known SELF 응답·원래 pidfd actor custody 연결
+# v0.504 현재 — 안정 조합 실제 양 node 공급·같은 source4 CAS 결속 수용
+
+[설계](runtime-stable-supply-binding-v0504.md)/[검증](../evidence/runtime-stable-supply-binding-v0504-2026-10-09.json).
+schema062·제품/scripts/tests1443/native70 불변·기존 whole builder/wheel/v6 installer/material v2/중앙 CAS/FIRST/loader 재사용이다.
+transition/handoff/SELF의 full payload685·ELF6/wheel7/dependency31/arch·원래 lock/pause를 새 immutable prefix에 실제 AMD/ARM 각 한 번 공급했다.
+새 prefix `runtime-pilot-b6bf4b6da7386e819dcaf6bd689bb139`·actual installed CLI27/payload685/artifact46/route·transition help/SELF 메서드 검증·정리 후 같은 readback이다.
+동일 source ID4/principal/scope/device·새 manifest/current CAS3→4·epoch/key/token·exact replay4/current reopen4/old token401×4/stale CAS412×4다.
+gp_api verify-full/READ ONLY 전후/정리 후 조회·옛 불변 등록12 보존/신규4·source 등록/등록 감사/등록 멱등 각16·session/fact/usage/ledger/예약/hold0이다.
+기존 AMD capsule9/source91·ARM capsule5·원래 mount/pin/parent·새 설치물/leaf8/파일28 보존·임시 Pod3/정책3 known UID 정리/system Pod0이다.
+operator 자격 Pod 부재≠node emptyDir 물리 삭제·metadata/help/빈 outbox/current/CAS≠actual SELF/native/GPU/fence/물리 반환/비영 정산이다.
+관련21파일 **985 수집/실행/통과**·신규0(SELF44/transition35/handoff49 포함)·JUnit478.407초·fail/error/skip0·경고2다.
+전체527파일 **14,429 수집만/전수 실행0**·fresh /tmp PG 종료/parent empty·보존35DB 접촉/시작/migrate0·actual GPU/정산0이다.
+제품4 UID/spec/Ready1/node/boot/helper/기존 endpoint/image455 유지·kubelet/defaults/서비스/추가 caps/RBAC/GPU 변경0이다.
+SQL·lock63/원본11/frozen45/history/직전 private32 SHA 유지·정리 후 readonly 기록의 파일명 충돌 원문 보존→새 output/읽기 검토만·설치/CAS 재진입0이다.
+첫 증거 emitter의 wheel0644 거절 기록 보존·새 private wheel mode600 교정만/bytes·hash 불변·제품 guard 완화0이다.
+**다음 P1-O3 개발·시험:** 한 node actual 전환/공백/비소유 pass-through/실패 운영 원복·fresh original kubelet/connected primary FD→최초 whole listener.
+새 kubelet.conf.d RW/SETPCAP·NET_ADMIN·NET_RAW/한 node 재기동·공유 Pod30/42 변경분은 아직 미적용·원래 backup/rollback/현재 권한과 기존 승인 대조다.
+이미 승인된 SYS/mount/RBAC 재질문/완료 공급/source CAS/identity/worker 반복0·Unknown/Credit/slot 강제 해제0이다.
+이후 RuntimeClass/full packet/양 arch CNI·실제 NP→GPU/독립 원문/반환→same-user LWS 비영 기존 정산·멀티노드→같은 P2/P3/RC·최종 전체 회귀·첫 배포판 미완료다.
+
+# v0.503 이력 — 기존 Known SELF 응답·원래 pidfd actor custody 연결
 
 [설계](runtime-actor-self-custody-v0503.md)/[검증](../evidence/runtime-actor-self-custody-v0503-2026-10-09.json).
 schema062·기존 S1/HostInstaller/plan.response/private custody/first whole/Owned 재사용·새 profile/source/journal/회계/SQL0이다.
