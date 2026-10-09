@@ -1,6 +1,16 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
-## v0.494 현재 — 승인 범위 반복 질문 없이 기존 공식 신원 경로 실제 수용
+## v0.495 현재 — 수동 named RBAC 대신 기존 정책/내구 UID 경로 재사용
+
+[설계](scope-worker-reconcile-access-v0495.md)/[검증](../evidence/scope-worker-reconcile-access-v0495-2026-10-09.json).
+worker-access의 파일 생성만으로 실제 설치/복구가 완결되지 않던 공백을 공식 prepare/execute/verify/revoke로 연결했다.
+기존 정책/내구 pin/UID·중앙 current scope 심사를 재사용·새 command/상태/회계/worker CREATE0이다.
+생성과 정리 조건을 분리: 설치는 current 승인/TTL/Ready/11개 UID/worker 신원, 철회는 current Kube owner/원래 UID만·DB/만료/worker 부재가 정리를 막지 않는다.
+관련149/7파일 실제 통과·신규32·전체14,259 수집만·actual GET-only 보존 확인·새 외부 변경0이다.
+다음 launch-ready 같은 project scope/이번 공식 CLI actual worker lifetime·fresh FD/native/whole/CNI/host 영향·추가 승인 대조→GPU/독립 증거/LWS 정산·멀티노드→같은 설치 P2/P3/RC다.
+GET-only2 승인으로 새 DELETE/NET/SETPCAP 확대0·기존 승인 재질문0·완료 CLI/설치/source CAS/회수 반복0·첫 배포판 미완료다.
+
+## v0.494 이력 — 승인 범위 반복 질문 없이 기존 공식 신원 경로 실제 수용
 
 [설계](scope-worker-identity-pilot-v0494.md)/[검증](../evidence/scope-worker-identity-pilot-v0494-2026-10-09.json).
 구체적 GET-only2 생성/원래 UID 철회/재설치/보존 승인을 받아 기존 공식 CLI로 실제 TLS403→200→403→200/금지5를 수용했다.

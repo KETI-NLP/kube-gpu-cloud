@@ -1,6 +1,19 @@
 # 05 — 개발·시험·빌드·증거 기록 실행 안내
 
-## v0.494 현재 — 실제 GET-only 설치/원래 UID 철회/재설치·멱등 재개
+## v0.495 현재 — 공식 named 설치/원래 UID 정리·유실/경쟁/재시작
+
+[설계/명령](../../design/scope-worker-reconcile-access-v0495.md)/[검증](../../evidence/scope-worker-reconcile-access-v0495-2026-10-09.json).
+private `/tmp/gp495.t7v9CjUG`: 고정 최종 source pins/JUnit/log·collection·초기28 원문·RO driver/교정 metadata·보존 SHA다.
+관련7파일 **149 실제 통과/289.66초**·신규32·fail/error/skip0·경고2·전체523파일 **14,259 수집만/전수 실행0**이다.
+새 /tmp PG 종료/parent empty·보존35DB0·TEST Kubernetes/private 실제 파일/중앙 승인·TTL·scope/worker 신원 회귀다.
+생성4 응답 유실/삭제4 유실/동시 생성·publish·원래 UID 교체/재생성·nonce/policy/namespace/labels·partial 보존/receipt read-only/pin 누락·만료/DB 부재 철회를 검증했다.
+subject 검사 중 worker 변경·grant GET 중 중앙 철회·unpinned foreign nonce 삭제 거절·receipt invalid UUID 추가4개를 포함한다.
+초기28pass/103.03초는 최종149에 미가산·초기 Ruff unused import 보정·첫 RO driver pin shadowing AssertionError 원본 보존/교정이다.
+최종 actual GET-only 제품4 Ready1/pilot8 full hash/원래 node UID·boot·helper/v494 GET-only2 UID·policy 유지다.
+이번 actual scope/RBAC/DB/Pod/host/GPU 변경0·실제 worker lifetime 수용/장애 주입/GPU/비영 정산 아님이다.
+다음 launch-ready scope/공식 CLI 실제 worker 관측·UID 정리/철회→native/whole/CNI/추가 권한 대조→GPU/독립 원문/LWS 비영 정산·멀티노드→P2/P3/RC·최종 전체 회귀다.
+
+## v0.494 이력 — 실제 GET-only 설치/원래 UID 철회/재설치·멱등 재개
 
 [설계/명령](../../design/scope-worker-identity-pilot-v0494.md)/[검증](../../evidence/scope-worker-identity-pilot-v0494-2026-10-09.json).
 private `/tmp/gp494.1eLgrKJ4`: official execute/reopen/revoke/prepare/verify terminal·원래 worker TLS/SSAR·전후 metadata·actual review·JUnit/collection/source SHA다.

@@ -1,6 +1,17 @@
 # GPT-5.6-Sol High 개발 인계서
 
-## v0.494 현재 — 원래 worker 최소 신원 실제 설치/UID 철회/재설치 수용
+## v0.495 현재 — worker 이름 한정 권한의 공식 내구 설치·원래 UID 철회
+
+[최신 상태](../../design/status.md)/[남은 티켓](04-remaining-work.md)/
+[설계](../../design/scope-worker-reconcile-access-v0495.md)/[검증](../../evidence/scope-worker-reconcile-access-v0495-2026-10-09.json).
+기존 v492 정책·v493 pin/fsync/UID 처리를 재사용한 공식 prepare/execute/verify/revoke·current 승인/TTL/11개 object/worker 신원 재검사다.
+철회는 current Kube owner/cluster·원래 UID만이며 만료/DB 장애/worker 부재에 의해 정리가 막히지 않는다.
+관련149/7파일 실제 통과·신규32·전체14,259/523파일 수집만·fresh PG 종료·TEST와 actual 권위 구분이다.
+실제 GET-only 제품4/pilot8/원래 node/helper/v494 GET-only2 유지·새 scope/RBAC/host/DB/GPU 변경0이다.
+다음 launch-ready 같은 project scope/공식 named CLI 실제 worker lifetime·fresh FD/native/whole/CNI/승인 대조→GPU/독립 증거/LWS 정산·멀티노드→같은 설치 P2/P3/RC다.
+완료 identity/설치/source CAS/회수/이번 로컬 구현 반복0·첫 배포판 미완료다.
+
+## v0.494 이력 — 원래 worker 최소 신원 실제 설치/UID 철회/재설치 수용
 
 [최신 상태](../../design/status.md)/[남은 티켓](04-remaining-work.md)/
 [설계](../../design/scope-worker-identity-pilot-v0494.md)/[검증](../../evidence/scope-worker-identity-pilot-v0494-2026-10-09.json).

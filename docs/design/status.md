@@ -1,4 +1,24 @@
-# v0.494 현재 — worker 신원 실제 GET200·원래 UID 철회403·재설치 보존 수용
+# v0.495 현재 — 이름 한정 worker 권한 공식 설치/유실 복구/UID 철회 CLI
+
+[설계](scope-worker-reconcile-access-v0495.md)/[검증](../evidence/scope-worker-reconcile-access-v0495-2026-10-09.json).
+schema062·독립 신규 설치/기존 pilot 보존 유지·제품 server/agent/native/SQL/uv.lock/중앙 회계 불변이다.
+기존 v492 정책 생성과 v493 내구 pin/원래 UID 처리를 재사용한 공식 `scope_worker_reconcile_access.py prepare/execute/verify/revoke`다.
+현재 owner/cluster·DB 승인/TTL/Ready/Done/불변 계획·11개 UID/projection·worker3 UID/spec를 재검사·정확 GET/DELETE 정책4만 설치한다.
+O_EXCL/file·directory fsync plan/pin/receipt·원래 nonce/정책 유실 생성 복구·UID 교체/재생성 거절·완료 재개 GET-only·receipt lease0이다.
+철회는 현재 Kubernetes owner/cluster·원래 UID만·DB/TTL/worker 존재에 묶지 않아 만료/DB 장애/namespace 제거 후에도 최소 RBAC 정리 가능하다.
+새 command/worker CREATE/bind/escalate/source/회계0·RBAC 부재를 GPU/Unknown/Credit/slot 해제 권위로 사용0이다.
+관련7파일 **149 수집/실행/통과**(신규32·289.66초·fail/error/skip0·경고2)·새 /tmp PG 종료/parent empty다.
+전체523파일 **14,259 수집만/전수 실행0**·TEST Kubernetes/현재 DB/경쟁·유실·재시작이며 실제 새 RBAC/worker lifetime/GPU 수용 아님이다.
+실제 GET-only 원래 node UID/boot/helper·제품4 UID/spec/Ready1·pilot8 full hash·v494 GET-only2 UID/policy 유지·새 scope/DB/Pod/host/GPU 변경0이다.
+초기28 통과는 최종 미가산·후속4개 경쟁/foreign nonce/UID 시험·첫 unused import/RO driver pin shadowing 보정·원문 보존·제품 guard 완화0이다.
+신규 script/test2·다른 source1435/native70·SQL/lock63·원본11/frozen45/history/직전 private59 SHA 보존·보존35DB0이다.
+**다음 P1-O3 개발·시험:** launch-ready 같은 project 정상 scope owner 최초 구성/worker-access→이번 공식 CLI 실제 이름 한정 설치·worker 관측/UID 정리·철회 수용.
+fresh held original FD/native startup/whole/RuntimeClass·양 arch CNI/NP·현재 host 영향/backup/rollback/추가 SETPCAP/NET 승인 대조·scope TTL 선소모0이다.
+GET-only2 승인으로 새 DELETE/host 권한 확대0·기존 SYS/mount 재질문0·완료 identity/설치/source CAS/옛 scope 회수/로컬 CLI 반복0이다.
+지원 GPU/독립 원문/archive/head-ACK/재전송/current/철회·물리 반환→같은 사용자 LWS 비영 기존 정산/Credit/claim·멀티노드→같은 설치 P2/P3/RC·최종 전체 회귀다.
+첫 배포판 미완료·Unknown/예약/Credit/slot 강제 해제0·선택 기능/목표 축소/근거 없는 날짜 없음이다.
+
+# v0.494 이력 — worker 신원 실제 GET200·원래 UID 철회403·재설치 보존 수용
 
 [설계](scope-worker-identity-pilot-v0494.md)/[검증](../evidence/scope-worker-identity-pilot-v0494-2026-10-09.json).
 사용자의 GET-only2 생성·known UID 철회·동일 최소 권한 재설치·최종 보존 명시 승인으로 v493의 해당 차단을 해소했다.
