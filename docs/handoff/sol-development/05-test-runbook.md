@@ -1,6 +1,22 @@
 # 05 — 개발·시험·빌드·증거 기록 실행 안내
 
-## v0.504 현재 — 실제 안정 조합 양 arch 공급/같은 source CAS·고정 회귀
+## v0.505 현재 — 사전 검사·복제 FD 정리의 고정 로컬 회귀
+
+[설계/경계](../../design/runtime-kubelet-preflight-v0505.md)/[검증](../../evidence/runtime-kubelet-preflight-v0505-2026-10-09.json).
+private `/tmp/gp505.BMcYA6lb`: source1444 pins/JUnit/terminal·GET/configz/GET-only2 UID/rule·보존/static/문서 검증이다.
+최종 related-revised15파일 **475 수집/실행/통과**·신규34·JUnit447.608초·fail/error/skip0·경고2다.
+전체528파일 **14,463 수집만/전수 실행0**·PostgreSQL 시험/접속0·로컬 S1 SQLite 사용·보존35DB 접촉/시작/migrate0이다.
+초기 집중26·FD 보완 전469 통과와 related-final474pass/1fail은 최종 통과 수에 합산하지 않는다.
+새 TEST는 Python socket timeout 캐시와 kernel nonblocking 상태를 혼동했다·actual F_GETFL/원래 FD flags 동등 비교로 교정·제품 코드/flags 변경0이다.
+실제 로컬 pidfd/Unix/sealed ELF/Go/SQLite·bootstrap/root/native/SELF 긍정은 TEST·actual allocation/fence/GPU/정산 권위가 아니다.
+GET role driver의 잘못된 public key는 GET 전에 거절·원래 파일/관찰 보존→새 reviewed GET2만 수행·재생성/철회0이다.
+ps 읽기 진단은 자동 검토 timeout/실제 조회 결과 없음·기존 terminal 조회로 대체·안전성 거절로 추정/추가 승인 질문0이다.
+actual GET 전후 제품4/node/boot/helper/기존 endpoint 유지·원래 GET-only2 UID·rule·SA 유지·actual Pod/host/권한/source/DB 변경0이다.
+SQL/lock63/원본11/frozen45/history/native70/직전 private336 SHA 보존·설치 v504/image455 그대로·새 CLI 실제 공급0이다.
+다음 한 node 실제 전환/공백/pass-through/원복·same-process held FD→최초 whole을 같은 현재 설치/결속/입력 묶음으로 검증한다.
+새 host RW/caps/재기동·공유 Pod30/42 변경분은 미적용/응답 대기·동일 승인/완료 공급/CAS/RBAC 작업 반복0·첫 배포판 미완료다.
+
+## v0.504 이력 — 실제 안정 조합 양 arch 공급/같은 source CAS·고정 회귀
 
 [설계/운영 경계](../../design/runtime-stable-supply-binding-v0504.md)/[검증](../../evidence/runtime-stable-supply-binding-v0504-2026-10-09.json).
 private `/tmp/gp504.T5gT2UFj`: wheel/build/pair/capsule·actual node intent/terminal/readback/UID cleanup·binding/central readonly·source1443 pins/JUnit/보존 기록이다.

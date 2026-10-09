@@ -1,4 +1,25 @@
-# v0.504 현재 — 안정 조합 실제 양 node 공급·같은 source4 CAS 결속 수용
+# v0.505 현재 — 최초 whole 사전 검사/복제 FD 정리·실제 GET-only2 보존
+
+[설계](runtime-kubelet-preflight-v0505.md)/[검증](../evidence/runtime-kubelet-preflight-v0505-2026-10-09.json).
+schema062·기존 first-start v4/bootstrap/private custody/current Ready/host view/whole·Owned 재사용·새 profile/source/journal/회계/SQL0이다.
+정식 --check-kubelet은 현재 actor/kubelet/이미 연결된 primary/parent/sealed ELF/leaf 부재만 검사·S1/manager/listener/native 시작0이다.
+실제 시작과 같은 검사를 공유·두 번 부재 관측≠미래 lease·기존 inode/adoption/route transport 예외 거절·정상 Ready=True 유지다.
+원래 primary flags/연결은 유지·constructor 실패/interrupt의 duplicate만 정리·다른 inode replacement는 닫지 않는다·uncertain stack 유지다.
+최종 관련15파일 **475 수집/실행/통과**·신규34·JUnit447.608초·fail/error/skip0·경고2다.
+전체528파일 **14,463 수집만/전수 실행0**·PostgreSQL 시험/접속0·로컬 S1 SQLite 사용·보존35DB 접촉/시작/migrate0이다.
+root/HTTP/권한/native/SELF 양성은 TEST·actual GET만·기존 GET-only 두 UID/rule/SA 유지·RBAC 재생성/철회 반복0이다.
+실제 제품4 UID/spec/Ready1/node/boot/helper/기존 CRI endpoint/image455 유지·RuntimeClass 부재·Pod/host/권한/source/DB/GPU 변경0이다.
+설치 prefix는 v504 조합·새 check CLI 실제 설치/기동0·실제 node 전환/GPU/반환/LWS 비영 정산 미수용이다.
+source1444·모듈2 수정/신규 test1·나머지1441/native70·SQL/lock63·원본11/frozen45/history/직전 private336 SHA 보존이다.
+초기26/469 통과와 474pass/1fail(새 TEST timeout cache 기대 오류)은 최종 수에 미가산·kernel F_GETFL 비교 교정/제품 guard 완화0이다.
+GET driver KeyError는 GET 전·원래 파일 보존/새 reviewed GET2 성공·진단 ps 자동검토 timeout은 결과 없음/기존 terminal 조회로 대체했다.
+**다음 P1-O3 개발·실제 시험:** 한 node actual 전환/공백/비소유 pass-through/실패 운영 원복·같은 과정의 original/fresh held FD→최초 whole listener.
+설치/개발 bytes 차이·현재 source 결속/입력 준비/사전 검사/실제 전환을 한 묶음으로 검증·단독 helper 공급/CAS·완료 identity/worker/RBAC 반복0이다.
+새 kubelet.conf.d RW/SETPCAP·NET_ADMIN·NET_RAW/한 node 재기동·공유 Pod30/42 변경분은 미적용/요청 응답 대기·기존 SYS/mount/RBAC 재질문0이다.
+이후 RuntimeClass/full packet/양 arch CNI·실제 NP→GPU/독립 원문/물리 반환→same-user LWS 비영 기존 정산·멀티노드→같은 P2/P3/RC·최종 전체 회귀다.
+Unknown/Credit/slot 강제 해제0·첫 배포판 미완료다.
+
+# v0.504 이력 — 안정 조합 실제 양 node 공급·같은 source4 CAS 결속 수용
 
 [설계](runtime-stable-supply-binding-v0504.md)/[검증](../evidence/runtime-stable-supply-binding-v0504-2026-10-09.json).
 schema062·제품/scripts/tests1443/native70 불변·기존 whole builder/wheel/v6 installer/material v2/중앙 CAS/FIRST/loader 재사용이다.

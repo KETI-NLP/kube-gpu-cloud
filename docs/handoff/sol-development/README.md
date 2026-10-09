@@ -1,6 +1,17 @@
 # GPT-5.6-Sol High 개발 인계서
 
-## v0.504 현재 — 안정 조합 실제 공급/source 결속·한 node 전환 다음
+## v0.505 현재 — 최초 whole 사전 검사·실제 GET-only2 보존 확인
+
+[최신 상태](../../design/status.md)/[남은 티켓](04-remaining-work.md)/
+[설계](../../design/runtime-kubelet-preflight-v0505.md)/[검증](../../evidence/runtime-kubelet-preflight-v0505-2026-10-09.json).
+정식 check·기존 v4/first-start/current Ready/actor·primary/parent/ELF 재사용·쓰기/lease/새 profile/회계0이다.
+복제 FD 실패/interrupt 정리·foreign inode 보존·실제 시작과 같은 검사·기존 원자 bind/uncertain stack 유지다.
+관련475/15파일 실제 통과·신규34·전체14,463/528파일 수집만·PostgreSQL0/보존35DB0·actual GPU/정산0이다.
+actual GET만/GET-only2 원래 UID·정책 유지·제품4/node/endpoint 보존·host/권한/source 변경0·새 CLI 실제 공급0이다.
+설치 v504/image455와 개발 v505 구분·다음 한 node 전환/공백/pass-through/원복/fresh FD/whole을 같은 실제 수용 묶음으로 진행한다.
+새 RW/caps/재기동·공유 영향 변경분만 응답 대기·기존 동일 승인 재질문/완료 작업 반복/Unknown 강제 해제0·첫 배포판 미완료다.
+
+## v0.504 이력 — 안정 조합 실제 공급/source 결속·한 node 전환 다음
 
 [최신 상태](../../design/status.md)/[남은 티켓](04-remaining-work.md)/
 [설계](../../design/runtime-stable-supply-binding-v0504.md)/[검증](../../evidence/runtime-stable-supply-binding-v0504-2026-10-09.json).

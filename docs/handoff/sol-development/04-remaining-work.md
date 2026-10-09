@@ -1,6 +1,23 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
-## v0.504 현재 — 안정 조합 공급/동일 source CAS 완료·한 node 실제 전환 다음
+## v0.505 현재 — 최초 whole 입력 사전 검사/FD 정리 완료·한 node actual 다음
+
+[설계](../../design/runtime-kubelet-preflight-v0505.md)/[검증](../../evidence/runtime-kubelet-preflight-v0505-2026-10-09.json).
+기존 v4/bootstrap/current/first-start 검사 공유·정식 check·실패/interrupt duplicate 정리·원래 연결/flags/foreign inode 보존이다.
+관련15파일475 실제 통과·신규34·전체14,463/528파일 수집만·PostgreSQL/보존35DB0·actual GET-only2 원래 UID/정책 유지다.
+설치 v504/image455 보존·새 check 실제 공급/기동/전환/GPU/정산0·권한/source/host 변경0이다.
+
+1. **P1-O3 다음 개발·실제 시험:** 한 node 전환/공백/비소유 pass-through/실패 운영 원복·same-process original→fresh held kubelet/connected primary→최초 whole listener.
+   설치/개발 bytes 차이·현재 source 결속·operator 입력/FD/사전 검사/실제 전환을 한 수용 묶음으로 처리한다.
+   새 kubelet.conf.d RW/추가 SETPCAP·NET_ADMIN·NET_RAW/한 node 재기동·공유 Pod30/42 변경분은 미적용·현재 요청 응답 대기다.
+   기존 SYS/mount/RBAC 재질문/단독 helper 공급/CAS/완료 GET-only·identity·worker 반복0·원래 defaults/containerd/NVIDIA/DB/PVC/old pilot·FD 보존이다.
+2. RuntimeClass/full packet/양 arch CNI·실제 NP→지원 GPU/독립 raw/archive/headACK/재전송/current/철회/물리 반환.
+3. same-user LWS 비영 기존 usage/release·원장·Credit/claim·지원 멀티노드/진척·ETA/중지/drain/정산.
+4. 같은 P2 offline/API·CLI·worker 사용자/권한/복구→P3 지원/장애/upgrade/backup/restore/RPO/RTO/RC·최종 전체 회귀.
+
+snapshot/ACK/Pod/404/fixture를 fence·반환 권위로 승격0·Unknown/Credit/slot 강제 해제0·첫 배포판 미완료다.
+
+## v0.504 이력 — 안정 조합 공급/동일 source CAS 완료·한 node 실제 전환 다음
 
 [설계](../../design/runtime-stable-supply-binding-v0504.md)/[검증](../../evidence/runtime-stable-supply-binding-v0504-2026-10-09.json).
 실제 AMD/ARM 새 prefix each once/full payload685/CLI27/artifact46·동일 source4 CAS3→4/replay/current/401/412·이력12 보존/등록·감사·멱등16이다.

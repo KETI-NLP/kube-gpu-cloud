@@ -10,7 +10,7 @@ import signal
 import socket
 import stat
 import threading
-from contextlib import ExitStack
+from contextlib import ExitStack, contextmanager
 from dataclasses import asdict
 
 from gpu_platform_evidence import canonical, digest
@@ -39,7 +39,7 @@ PROFILE = "gpu-platform-original-kubelet-startup/v1"
 BOUND_PROFILE = "gpu-platform-original-kubelet-startup/v2"
 WHOLE_PROFILE = "gpu-platform-original-kubelet-startup/v3"
 WHOLE_BOUND_PROFILE = "gpu-platform-original-kubelet-startup/v4"
-COMMANDS = frozenset({"--inspect-kubelet", "--serve-kubelet"})
+COMMANDS = frozenset({"--inspect-kubelet", "--check-kubelet", "--serve-kubelet"})
 # Deny-only retention if original metadata/service drain cannot be confirmed.
 # Never reused for startup, retry, native cleanup or accounting. Keep custody
 # alive rather than closing S1/manager/host behind an uncertain in-flight IO.
@@ -120,6 +120,95 @@ def inputs(value):
     return value, startup, options, view
 
 
+@contextmanager
+def _first_resources(value, custody, primary, kubelet_handle=None):
+    """Read-only SAME first-start checks, with no listener/S1 or readiness lease.
+
+    Both preflight and atomic provisioning use this frame. Own only duplicates;
+    never connect a primary, change its flags or close a borrowed descriptor.
+    """
+    value = inputs(value)[0]
+    check(value["profile"] in {BOUND_PROFILE, WHOLE_BOUND_PROFILE})
+    check(type(custody) is _Custody)
+    custody.current()
+    check(custody.actor == identity(value["actor"]))
+    pin = None if primary is None else primary_pin(primary)
+    if value["profile"] == WHOLE_BOUND_PROFILE:
+        check(pin is not None and pin[-1] == identity(value["primary"]["identity"]))
+        assert pin is not None
+        check(dict(device=pin[1], inode=pin[2], mode=pin[3]) == value["primary"]["descriptor_pin"])
+    else:
+        check(primary is None)
+    parent = DirectoryPin(**value["listener"]["parent_pin"])
+    path = value["listener"]["path"]
+    directory = path.rsplit("/", 1)[0]
+    with ExitStack() as stack:
+        fd = stack.enter_context(opened(directory, directory=True))
+        parent.matches(fd)
+        declared = identity(value["kubelet"]["identity"])
+        if kubelet_handle is not None:
+            check(type(kubelet_handle) is KernelProcessHandle)
+            check(kubelet_handle.inspect() == declared)
+        held = stack.enter_context(
+            KernelProcessHandle(
+                declared, **({"kernel_fd": kubelet_handle.fd} if kubelet_handle is not None else {})
+            )
+        )
+        with sealed_binary(value["frontend"]["binary"], value["frontend"]["binary_sha256"]):
+            pass
+
+        def current():
+            custody.current()
+            check(custody.actor == identity(value["actor"]))
+            check(held.inspect() == declared)
+            if kubelet_handle is not None:
+                check(kubelet_handle.inspect() == held.inspect())
+            check(pin == (None if primary is None else primary_pin(primary)))
+            parent.matches(fd)
+            with opened(directory, directory=True) as fresh:
+                parent.matches(fresh)
+
+        current()
+        yield value, parent, fd, held, pin, current
+
+
+def check_first_inputs(value, custody, *, primary=None):
+    """Snapshot only: absent leaf is rechecked by atomic bind at actual startup."""
+    with _first_resources(value, custody, primary) as (value, _, fd, _, _, current):
+        leaf = value["listener"]["path"].rsplit("/", 1)[1]
+        for _ in range(2):
+            current()
+            try:
+                os.stat(leaf, dir_fd=fd, follow_symlinks=False)
+            except FileNotFoundError:
+                pass
+            else:
+                check(False)  # Includes dangling symlinks; never unlink/adopt.
+
+
+@contextmanager
+def _primary_channel(raw):
+    """Own the duplicate BEFORE socket construction can fail or be interrupted."""
+    fd, channel, pin = os.dup(raw["fd"]), None, None
+    try:
+        info = os.fstat(fd)
+        pin = info.st_dev, info.st_ino, info.st_mode
+        check(dict(device=pin[0], inode=pin[1], mode=pin[2]) == raw["descriptor_pin"])
+        check(stat.S_ISSOCK(pin[2]))
+        channel = socket.socket(fileno=fd)
+        yield channel
+    finally:
+        if channel is not None:
+            channel.detach()  # Never let socket destruction close a substituted FD.
+        try:
+            info = os.fstat(fd)
+        except OSError:
+            pass
+        else:
+            if pin is not None and (info.st_dev, info.st_ino, info.st_mode) == pin:
+                os.close(fd)  # Own duplicate only; a foreign replacement stays open.
+
+
 class OriginalKubeletResources:
     """First private listener + held EXACT declared kernel incarnation only.
 
@@ -136,47 +225,12 @@ class OriginalKubeletResources:
         self.primary, self.primary_pin = primary, None
         self.pid, self.closed = os.getpid(), False
         try:
-            value = inputs(value)[0]
-            check(
-                value["profile"] in {BOUND_PROFILE, WHOLE_BOUND_PROFILE}
-                and type(custody) is _Custody
+            value, self.parent, self.directory_fd, self.kubelet, self.primary_pin, _ = (
+                self.stack.enter_context(_first_resources(value, custody, primary, kubelet_handle))
             )
             self.value, self.custody = value, custody
-            custody.current()
-            check(custody.actor == identity(value["actor"]))
-            if value["profile"] == WHOLE_BOUND_PROFILE:
-                self.primary_pin = primary_pin(primary)
-                check(self.primary_pin[-1] == identity(value["primary"]["identity"]))
-                check(
-                    dict(
-                        device=self.primary_pin[1],
-                        inode=self.primary_pin[2],
-                        mode=self.primary_pin[3],
-                    )
-                    == value["primary"]["descriptor_pin"]
-                )
-            else:
-                check(primary is None)
-            self.parent = DirectoryPin(**value["listener"]["parent_pin"])
             self.path = value["listener"]["path"]
             directory, self.leaf = self.path.rsplit("/", 1)
-            self.directory_fd = self.stack.enter_context(opened(directory, directory=True))
-            self.parent.matches(self.directory_fd)
-            if kubelet_handle is not None:
-                check(type(kubelet_handle) is KernelProcessHandle)
-                check(kubelet_handle.inspect() == identity(value["kubelet"]["identity"]))
-            self.kubelet = self.stack.enter_context(
-                KernelProcessHandle(
-                    identity(value["kubelet"]["identity"]),
-                    **({"kernel_fd": kubelet_handle.fd} if kubelet_handle is not None else {}),
-                )
-            )
-            if kubelet_handle is not None:
-                check(kubelet_handle.inspect() == self.kubelet.inspect())
-            self.kubelet.inspect()
-            # ELF and custody errors before creating even the metadata socket.
-            with sealed_binary(value["frontend"]["binary"], value["frontend"]["binary_sha256"]):
-                pass
             custody.current()
             self.parent.matches(self.directory_fd)
             with opened(directory, directory=True) as current:
@@ -334,6 +388,11 @@ def run(command, path, *, route_directory=None, kubelet_fd=None, kubelet_identit
                     flush=True,
                 )
                 return 0
+            if command == "--check-kubelet":
+                # Pre-activation only; do not treat a post-transition handoff
+                # or an inherited listener as a first-start readiness lease.
+                check(value["profile"] == WHOLE_BOUND_PROFILE)
+                check(startup["profile"] == BOOTSTRAP_STARTUP_PROFILE)
             # Approved host entry reuses subject/scope/access check BEFORE
             # namespace effects. No discovery or new view/credential provider.
             if policy is not None:
@@ -353,12 +412,40 @@ def run(command, path, *, route_directory=None, kubelet_fd=None, kubelet_identit
                         identity(raw_primary["identity"]), kernel_fd=raw_primary["peer_fd"]
                     )
                 )
-                channel = stack.enter_context(socket.socket(fileno=os.dup(raw_primary["fd"])))
+                channel = stack.enter_context(_primary_channel(raw_primary))
                 primary = channel, handle
                 pin = primary_pin(primary)
                 check(
                     dict(device=pin[1], inode=pin[2], mode=pin[3]) == raw_primary["descriptor_pin"]
                 )
+            if command == "--check-kubelet":
+                from gpu_platform_agent.runtime_gpu_host_bootstrap import OriginalGPUNodeBootstrap
+
+                bootstrap = OriginalGPUNodeBootstrap(
+                    startup["journal"]["host_bootstrap"], startup["bootstrap_credentials"]
+                )  # Normal current Ready=True; no transport-only exception.
+                check_first_inputs(value, custody, primary=primary)
+                bootstrap.current()
+                custody.current()
+                if view is not None:
+                    view.current()
+                print(
+                    canonical(
+                        dict(
+                            profile=declared_profile,
+                            configuration_sha256=digest(value),
+                            first_start_inputs_checked=True,
+                            current_bootstrap_checked=True,
+                            listener_created=False,
+                            readiness_lease=False,
+                            execution_authority_verified=False,
+                            physical_release_verified=False,
+                            settlement_authorized=False,
+                        )
+                    ).decode(),
+                    flush=True,
+                )
+                return 0
             if handoff is not None:
                 fresh = stack.enter_context(
                     KernelProcessHandle(

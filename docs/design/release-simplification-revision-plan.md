@@ -1,6 +1,17 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
-## v0.504 현재 — 안정 조합 한 번 공급·기존 source4/CAS 재사용
+## v0.505 현재 — 실제 전환 전의 예방 가능한 입력 실패 분리
+
+[설계](runtime-kubelet-preflight-v0505.md)/[검증](../evidence/runtime-kubelet-preflight-v0505-2026-10-09.json).
+기존 first-start v4/bootstrap/current/actor·primary/parent/ELF 검사를 사전 check와 실제 시작이 공유한다.
+새 profile/source/회계/lease 없이 잘못된 입력을 재기동 전 거절·검사 성공을 미래 native/GPU 권한으로 쓰지 않는다.
+복제 FD constructor 실패/interrupt 정리를 기존 serve에도 적용·borrowed 연결/flags/foreign inode/uncertain frame 보존이다.
+관련15파일475 실제 통과·신규34·전체14,463 수집만·actual GET-only2 UID·정책 유지·host/source/DB/GPU 변경0이다.
+설치 v504와 개발 v505를 구분·다음 입력/현재 결속/사전 검사/한 node 전환/실패 원복/first whole을 하나의 실제 수용 묶음으로 한다.
+새 RW/caps/한 node 재기동/공유 영향 변경분만 응답 대기·기존 동일 SYS/mount/RBAC 재질문·완료 작업/단독 helper 공급/CAS 반복0이다.
+지원 GPU/독립 원문/반환/LWS 비영 정산·멀티노드→같은 P2/P3/RC 목표 유지·Unknown 강제 해제/선택 기능0·첫 배포판 미완료다.
+
+## v0.504 이력 — 안정 조합 한 번 공급·기존 source4/CAS 재사용
 
 [설계](runtime-stable-supply-binding-v0504.md)/[검증](../evidence/runtime-stable-supply-binding-v0504-2026-10-09.json).
 transition/handoff/SELF의 실제 설치 차이를 기존 whole/wheel/v6 capsule/installer로 한 번 묶어 AMD/ARM 새 prefix에 공급했다.
