@@ -1,6 +1,19 @@
 # 05 — 개발·시험·빌드·증거 기록 실행 안내
 
-## v0.499 현재 — 새 route 모듈 actual 양 arch offline 설치/정리/readback
+## v0.500 현재 — actual source CAS/replay/current/구 자격·stale 거부/이력 대조
+
+[설계/운영 경계](../../design/runtime-route-source-binding-v0500.md)/[검증](../../evidence/runtime-route-source-binding-v0500-2026-10-09.json).
+private `/tmp/gp500.wEiA74ga`: preflight/원래 intent/request/terminal/journal·same source4 CAS2→3/replay/current reopen·구 토큰401/stale CAS412·READ ONLY 전후/정리 후·UID 정리·JUnit/pins/보존 기록이다.
+관련 **404 수집/실행/통과**·6파일·신규0(rotation56 포함)·JUnit284.852초·fail/error/skip0·경고2·fresh /tmp PG 종료/parent empty다.
+전체524파일 **14,300 수집만/전수 실행0**·installed node pytest/Go race/actual 장애 주입/GPU/비영 정산0이다.
+옛 불변 등록8의 epoch/revision/body 동일·신규4·최종 등록/감사/멱등 각12·session/fact/usage/ledger/예약/hold0이다.
+same-source official material/FIRST/loader만·빈 outbox4≠actual raw/archive/headACK/재전송 수용·old source63/capsule9/Gap·새 leaf8/파일28 보존이다.
+known UID Pod1/정책1 정리·operator 자격 Pod 부재≠node emptyDir 물리 삭제 검증·system Pod0·제품/node/helper/기존 endpoint 유지다.
+제품1439/native70/SQL·lock63/원본11/frozen45/history/직전 private187 SHA 보존·비밀 공개/보존35DB0이다.
+다음 operator 전환/실패 운영 원복/경쟁·재시작→새 host 영향 대조/actual fresh FD/whole→GPU/LWS 비영 정산→같은 P2/P3/RC다.
+동일 승인 반복 질문/완료 공급/source CAS 반복0·metadata/ACK/404/Pod를 GPU/fence/Unknown 반환으로 표시0이다.
+
+## v0.499 이력 — 새 route 모듈 actual 양 arch offline 설치/정리/readback
 
 [설계/운영 경계](../../design/runtime-route-node-supply-v0499.md)/[검증](../../evidence/runtime-route-node-supply-v0499-2026-10-09.json).
 private `/tmp/gp499.i1lCd5OQ`: current GET·wheel/build/pair/capsule·source1439 pins·actual preflight/intent/terminal/upload/install/readback/UID 정리·JUnit·보존 기록이다.

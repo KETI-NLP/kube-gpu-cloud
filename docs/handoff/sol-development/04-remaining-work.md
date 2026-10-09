@@ -1,6 +1,22 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
-## v0.499 현재 — actual 새 payload 공급 완료·현재 source binding 연결 잔여
+## v0.500 현재 — 같은 source4 새 manifest 결속 수용·operator 전환 잔여
+
+[설계](../../design/runtime-route-source-binding-v0500.md)/[검증](../../evidence/runtime-route-source-binding-v0500-2026-10-09.json).
+실제 공식 v2/current CAS2→3·replay4/current reopen4·old token401×4/stale CAS412×4·옛 등록8/원문/Gap 보존·새 등록4다.
+등록/감사/멱등 각12·회계0·known UID Pod/정책 정리·제품/node/source 유지·관련404/6파일 통과·전체14,300/524파일 수집만이다.
+
+1. **P1-O3 다음 개발·시험:** operator 전환/실패 운영 원복 통합·실패/경쟁/재시작 시험.
+   실제 적용 전 새 kubelet.conf.d RW·추가 SETPCAP/NET_ADMIN/NET_RAW·한 node kubelet 재기동/공유 workload 영향을 대조한다.
+   새 범위 적용0·기존 SYS/mount/설치/RBAC 승인 재질문0·원래 defaults/containerd/NVIDIA/DB/PVC/pilot 보존이다.
+   fresh original kubelet/connected primary hold→같은 creator의 기존 v4 최초 whole listener·공백/pass-through/실패 운영 원복이다.
+   파일 철회≠kubelet Ready/운영 원복·옛 listener/진단 PID adoption·whole RKE2/containerd 재시작 추론0이다.
+2. RuntimeClass/full native packet/양 arch CNI·NP→지원 GPU/독립 raw/archive/headACK/재전송/current/철회·반환→same-user LWS 비영 기존 정산·멀티노드다.
+3. 같은 설치 P2 offline/API·CLI·worker 사용자/권한/복구→P3 배포/장애/upgrade/backup/restore/RPO/RTO/RC·최종 전체 회귀다.
+
+완료 공급/source CAS/identity/named worker lifetime 반복0·빈 outbox/current/ACK는 실제 GPU 권위 아님·Unknown/Credit/slot 강제 해제0·첫 배포판 미완료다.
+
+## v0.499 이력 — actual 새 payload 공급 완료·현재 source binding 연결 잔여
 
 [설계](../../design/runtime-route-node-supply-v0499.md)/[검증](../../evidence/runtime-route-node-supply-v0499-2026-10-09.json).
 current payload684/ELF6/wheel7/v6 capsule actual AMD/ARM 새 prefix 설치·route 모듈/전체 readback 수용이다.

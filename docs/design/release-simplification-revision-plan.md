@@ -1,6 +1,16 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
-## v0.499 현재 — 별도 설치 프로필 없이 existing full payload 공급 경로 재사용
+## v0.500 현재 — 기존 source material/중앙 CAS 재사용·새 설치 차이만 연결
+
+[설계](runtime-route-source-binding-v0500.md)/[검증](../evidence/runtime-route-source-binding-v0500-2026-10-09.json).
+same source4 ID/principal/scope/device·공식 v2/CAS2→3·새 epoch/key/token·replay/current/401/412·원래 등록8/원문/Gap 보존이다.
+별도 observer/회계/SQL/제품 코드0·등록/감사/멱등 각12·회계0·UID 임시 Pod/정책 정리·제품/node 유지다.
+관련404 실제 통과·전체14,300 수집만·new pytest0·fresh /tmp PG 종료·동일 승인 SYS/mount/RBAC 재질문0이다.
+이번 새 manifest 결속이 native/GPU 권위를 자동 인수하지 않는다·빈 outbox/current≠실제 raw/반환/정산 수용이다.
+다음 operator 전환/실패 운영 원복 통합·로컬 실패/경쟁/재시작→새 host 범위 대조/actual fresh FD/whole다.
+완료 공급/source CAS/identity/named worker 반복0·GPU/LWS 정산·멀티노드/같은 P2/P3/RC 목표 유지·첫 배포판 미완료다.
+
+## v0.499 이력 — 별도 설치 프로필 없이 existing full payload 공급 경로 재사용
 
 [설계](runtime-route-node-supply-v0499.md)/[검증](../evidence/runtime-route-node-supply-v0499-2026-10-09.json).
 새 route module의 전체 payload 차이를 기존 whole builder/wheel/v6 capsule/installer로 수용·프로필/회계/제품 변경0이다.

@@ -1,6 +1,17 @@
 # GPT-5.6-Sol High 개발 인계서
 
-## v0.499 현재 — 새 route 모듈의 실제 양 node offline 설치 수용
+## v0.500 현재 — 새 installed manifest와 같은 source4의 실제 현재성 수용
+
+[최신 상태](../../design/status.md)/[남은 티켓](04-remaining-work.md)/
+[설계](../../design/runtime-route-source-binding-v0500.md)/[검증](../../evidence/runtime-route-source-binding-v0500-2026-10-09.json).
+공식 material v2/current CAS2→3·same source/principal/scope/device·새 epoch/key/token·replay/current reopen·401/412 거부 수용이다.
+옛 등록8 보존/신규4·등록/감사/멱등 각12·old source63/capsule9/raw/Gap·새 파일28 보존·UID Pod/정책 정리·system Pod0이다.
+관련404/6파일 실제 통과·신규0(rotation56 포함)·전체14,300/524파일 수집만·fresh /tmp PG 종료·보존35DB0이다.
+제품/native/SQL/lock/회계 불변·제품4/node/helper/endpoint 유지·실제 native/GPU/비영 정산 수용 아님이다.
+다음 P1-O3 operator 전환/실패 운영 원복/로컬 실패·경쟁·재시작→새 host 범위 대조/한 node actual/fresh FD/whole→GPU/LWS 정산·멀티노드→같은 P2/P3/RC다.
+이미 승인된 동일 SYS/mount/RBAC 범위 재질문0·완료 공급/source CAS/identity/worker 반복0·첫 배포판 미완료다.
+
+## v0.499 이력 — 새 route 모듈의 실제 양 node offline 설치 수용
 
 [최신 상태](../../design/status.md)/[남은 티켓](04-remaining-work.md)/
 [설계](../../design/runtime-route-node-supply-v0499.md)/[검증](../../evidence/runtime-route-node-supply-v0499-2026-10-09.json).

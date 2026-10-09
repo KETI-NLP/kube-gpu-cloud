@@ -1,4 +1,21 @@
-# v0.499 현재 — 새 route 파일 CLI의 실제 양 node offline 공급 수용
+# v0.500 현재 — 새 설치물 source4 실제 CAS·현재성·이력 보존 수용
+
+[설계](runtime-route-source-binding-v0500.md)/[검증](../evidence/runtime-route-source-binding-v0500-2026-10-09.json).
+schema062·기존 official material v2/FIRST/loader/중앙 CAS 재사용·제품/scripts/tests1439/native70/SQL·lock/회계 불변이다.
+v499 installed manifest에 동일 source ID4/principal/capability/scope/device를 새 epoch/key/token으로 revision2→3 연결했다.
+정확 replay4·old token401×4·stale CAS412×4·current/reopen4·빈 내구 outbox4·native 실행/반환/회계 권한 false다.
+실제 gp_api verify-full/READ ONLY 전후/정리 후 조회·옛 불변 등록8 동일/신규4·등록/감사/멱등 각12·session/fact/usage/ledger/예약/hold0이다.
+old source63/capsule9/원문/키/outbox/Gap·새 leaf8/파일28 보존·known UID Pod1/정책1 정리·system Pod0이다.
+제품4 원래 UID/spec/Ready1·node/boot/helper/기존 endpoint/image455 유지·daemon/kubelet/defaults/추가 caps·새 kubelet RW0이다.
+관련6파일 **404 수집/실행/통과**·신규0(rotation56 포함)·JUnit284.852초·fail/error/skip0·경고2·fresh /tmp PG 종료/parent empty다.
+전체524파일 **14,300 수집만/전수 실행0**·actual GPU/비영 정산/장애 주입0·보존35DB0이다.
+source1439/native70/SQL·lock63/원본11/frozen45/history/직전 private187 SHA 보존·같은 승인 범위 재질문0이다.
+**다음 P1-O3 개발·시험:** operator 전환/실패 운영 원복 통합·실패/경쟁/재시작→한 node actual/fresh original FD/v4 최초 whole listener.
+새 kubelet.conf.d RW/추가 SETPCAP·NET_ADMIN·NET_RAW/kubelet 재기동·공유 workload 영향은 아직 적용하지 않았다·기존 승인 SYS/mount/RBAC 재질문0이다.
+이후 RuntimeClass/full packet/양 arch CNI·NP→GPU/독립 raw/archive/headACK/재전송/current/철회·반환→same-user LWS 비영 기존 정산·멀티노드→같은 P2/P3/RC·최종 전체 회귀다.
+완료 공급/source CAS/identity/named worker 반복0·metadata/빈 outbox/ACK/404/Pod는 GPU/fence 권위 아님·Unknown/Credit/slot 강제 해제0·첫 배포판 미완료다.
+
+# v0.499 이력 — 새 route 파일 CLI의 실제 양 node offline 공급 수용
 
 [설계](runtime-route-node-supply-v0499.md)/[검증](../evidence/runtime-route-node-supply-v0499-2026-10-09.json).
 schema062·제품/scripts/tests1439/native70/SQL·lock/중앙 회계 불변·별도 설치 프로필 추가0이다.
