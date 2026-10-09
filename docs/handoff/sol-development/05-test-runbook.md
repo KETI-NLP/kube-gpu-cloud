@@ -1,6 +1,20 @@
 # 05 — 개발·시험·빌드·증거 기록 실행 안내
 
-## v0.500 현재 — actual source CAS/replay/current/구 자격·stale 거부/이력 대조
+## v0.501 현재 — local route/pidfd 전환·원복·유실/경쟁/controller 종료
+
+[설계/운영 경계](../../design/runtime-kubelet-transition-v0501.md)/[검증](../../evidence/runtime-kubelet-transition-v0501-2026-10-09.json).
+private `/tmp/gp501.TFAbnwcf`: 고정 source1441 pins/JUnit/9파일 회귀·전체 collection·공식 RKE2 원문3/version RO exec2·GET/configz·보존/문서 검증이다.
+관련 **387 수집/실행/통과**·신규35 포함·JUnit135.673초·fail/error/skip0·경고2·초기26 미가산이다.
+전체525파일 **14,335 수집만/전수 실행0**·DB 시험/접속0·fixture parent empty·보존35DB0·actual GPU/정산0이다.
+실제 local child SIGTERM/pidfd·controller os._exit79/80·16동시 운영·유실 intent 재전송0·late 권한/FD/foreign/defaults/CLI 거절이다.
+root/HTTPS 권한·Ready·endpoint는 TEST·actual kubelet/RKE2 restart/whole route/native 권위 아님이다.
+첫 private 검토는 collection마다 바뀌는 UUID/certificate parameter ID를 정확 비교해 실패·원문/script 보존→새 읽기 검토의 원래 SHA/함수별 case 수/신규35 대조다.
+pytest/제품 실패·guard 완화·실제 mutation 재실행0·실제 GET/ROversion만·제품/node/source/서비스/권한/DB/GPU 무변경이다.
+원래1439/native70/SQL·lock63/원본11/frozen45/history/직전 private151 SHA 유지·신규 module/test2·비밀 공개0이다.
+다음 fresh original kubelet/connected primary FD/v4 whole 시작 연결·조합 안정 후 official 공급/binding→한 node actual 전환/공백/실패 원복/packet→GPU/LWS 정산→같은 P2/P3/RC다.
+이미 승인된 SYS/mount/RBAC 반복 질문0·중간 helper마다 설치/CAS 반복0·metadata/exit/404/Pod를 GPU 반환으로 표시0이다.
+
+## v0.500 이력 — actual source CAS/replay/current/구 자격·stale 거부/이력 대조
 
 [설계/운영 경계](../../design/runtime-route-source-binding-v0500.md)/[검증](../../evidence/runtime-route-source-binding-v0500-2026-10-09.json).
 private `/tmp/gp500.wEiA74ga`: preflight/원래 intent/request/terminal/journal·same source4 CAS2→3/replay/current reopen·구 토큰401/stale CAS412·READ ONLY 전후/정리 후·UID 정리·JUnit/pins/보존 기록이다.

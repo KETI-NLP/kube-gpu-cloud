@@ -1,0 +1,403 @@
+{
+  "version": "v0.501",
+  "schema": "062",
+  "base_commit": "3da2abb06d8e9ff64f148448a5dd0260a91e51d8",
+  "evidence_timestamp_basis": "UTC 2026-10-09; Korean local work spans October9/10",
+  "evidence_level": "Local actual /tmp filesystem and exact child kernel pidfd/SIGTERM/real controller exit79/80 with TEST root and Kubernetes permission/Ready/configz positives; original route custody/bootstrap/whole startup/peer regression. Actual metadata GET and two RO helper RKE2 version reads matched fixed official upstream commit. Whole collection only. Not actual kubelet route mutation/signal/restart/fresh held FD/whole native/CNI enforcement/GPU/fence/return/nonzero LWS settlement/multinode/P2/P3/RC/first release.",
+  "results": {
+    "related_collected": 387,
+    "related_executed": 387,
+    "related_passed": 387,
+    "related_files": 9,
+    "new_cases": 35,
+    "initial_focused_26_not_added_to_final": true,
+    "failures": 0,
+    "errors": 0,
+    "skips": 0,
+    "warnings": 2,
+    "junit_seconds": 135.673,
+    "summary": "387 passed, 2 warnings in 135.78s (0:02:15)",
+    "whole_collected": 14335,
+    "whole_files": 525,
+    "whole_executed": 0,
+    "DB_tests_or_connections": 0,
+    "fixture_parent_empty": true,
+    "real_local_child_pidfd_SIGTERM_and_controller_exit_79_80": true,
+    "root_and_Kubernetes_permission_Ready_endpoint_positives_are_TEST": true,
+    "actual_reported_RKE2_versions": 2,
+    "actual_RO_helper_exec": 2,
+    "actual_service_signals_or_host_config_changes": 0,
+    "actual_native_GPU_CNI_or_settlement_accepted": false,
+    "first_release_complete": false
+  },
+  "preservation": {
+    "source_files": 1441,
+    "existing_source_files_preserved": 1439,
+    "new_module_and_test": 2,
+    "native_unchanged": 70,
+    "SQL_and_lock": 63,
+    "original_documents": 11,
+    "frozen_files": 45,
+    "previous_private_references": 151,
+    "signed_history_preserved": true,
+    "retained35DB_contact": 0,
+    "central_accounting_code_unchanged": true
+  },
+  "actual_read_only_supervisor_versions": {
+    "rows": [
+      {
+        "node": "workstation1",
+        "node_uid": "cc37d04e-4cc6-4613-b278-7b1f5ee6bea2",
+        "boot_id": "b75565e4-29cf-4559-a17b-90371d0f177d",
+        "helper_uid": "96d9acc1-4813-4108-8875-46c7c01d40a1",
+        "reported_version": "v1.35.5+rke2r2",
+        "reported_commit": "a779b949d9a7987fc51e7c71c146db4160d0e3bf",
+        "official_tag_commit": "a779b949d9a7987fc51e7c71c146db4160d0e3bf",
+        "version_output_sha256": "2e09126340350605b4398bf7ce4998e510167a1bd18c62c3194841f8b0f17409",
+        "reported_version_not_authenticated_binary_provenance": true
+      },
+      {
+        "node": "spark-6bd6",
+        "node_uid": "3b7cf6ae-2634-45f6-9296-55f72f24035e",
+        "boot_id": "9758d236-4d56-4166-a689-39c9b4e8f1f4",
+        "helper_uid": "5a209c69-1b17-49fe-bf2c-6e3d564e8750",
+        "reported_version": "v1.35.5+rke2r2",
+        "reported_commit": "a779b949d9a7987fc51e7c71c146db4160d0e3bf",
+        "official_tag_commit": "a779b949d9a7987fc51e7c71c146db4160d0e3bf",
+        "version_output_sha256": "2e09126340350605b4398bf7ce4998e510167a1bd18c62c3194841f8b0f17409",
+        "reported_version_not_authenticated_binary_provenance": true
+      }
+    ],
+    "read_only_exec": 2,
+    "host_or_service_changes": 0,
+    "supervisor_restart_verified": false
+  },
+  "fresh_final_metadata": {
+    "products": [
+      {
+        "name": "gpu-platform-api",
+        "uid": "1fbe0dcc-b99e-4363-953b-d1fd7e7dd890",
+        "ready": 1,
+        "replicas": 1,
+        "spec_sha256": "16027385b8e5b6f3d99d37eec87f4cda3f49fe90b85754ca97f3fd7728ba6d7d"
+      },
+      {
+        "name": "gpu-platform-worker",
+        "uid": "05004d5d-b0ba-4989-a3d3-8b5959517317",
+        "ready": 1,
+        "replicas": 1,
+        "spec_sha256": "1880b1fa9485fbf7a3bb9c2d8356a3a6006dd74c35aa75df79a95ab2ff9a9f7f"
+      },
+      {
+        "name": "gpu-platform-user-serving-worker",
+        "uid": "0e7584ae-3265-4fdf-a848-43d53cf960f1",
+        "ready": 1,
+        "replicas": 1,
+        "spec_sha256": "b7c843eb8c3a0b2a1c759baf9a6add1ca98985be3dbb9f872c088b237d2d6103"
+      },
+      {
+        "name": "gpu-platform-serving-scope-worker",
+        "uid": "213424d5-f9c9-4441-80c8-e3aaadc5324f",
+        "ready": 1,
+        "replicas": 1,
+        "spec_sha256": "3c57480d05fae959e3a6f19d7ecaf37452c1752d8cb204e4f69a96629a9430e0"
+      }
+    ],
+    "nodes": [
+      {
+        "node": "workstation1",
+        "node_uid": "cc37d04e-4cc6-4613-b278-7b1f5ee6bea2",
+        "boot_id": "b75565e4-29cf-4559-a17b-90371d0f177d",
+        "architecture": "amd64",
+        "os_image": "Ubuntu 24.04.4 LTS",
+        "kernel": "6.8.0-134-generic",
+        "kubelet": "v1.35.5+rke2r2",
+        "runtime": "containerd://2.2.3-k3s1",
+        "public_config": {
+          "containerRuntimeEndpoint": "unix:///run/k3s/containerd/containerd.sock",
+          "cgroupDriver": "systemd"
+        },
+        "nonterminal_Pods": 30,
+        "namespace_counts": {
+          "gpu-operator": 6,
+          "gpu-platform-pilot-release-v0235": 6,
+          "gpu-platform-pilot-release-v0457": 6,
+          "kube-system": 4,
+          "longhorn-system": 4,
+          "lws-system": 1,
+          "volcano-system": 3
+        }
+      },
+      {
+        "node": "spark-6bd6",
+        "node_uid": "3b7cf6ae-2634-45f6-9296-55f72f24035e",
+        "boot_id": "9758d236-4d56-4166-a689-39c9b4e8f1f4",
+        "architecture": "arm64",
+        "os_image": "Ubuntu 24.04.3 LTS",
+        "kernel": "6.11.0-1016-nvidia",
+        "kubelet": "v1.35.5+rke2r2",
+        "runtime": "containerd://2.2.3-k3s1",
+        "public_config": {
+          "containerRuntimeEndpoint": "unix:///run/k3s/containerd/containerd.sock",
+          "cgroupDriver": "systemd"
+        },
+        "nonterminal_Pods": 42,
+        "namespace_counts": {
+          "cattle-capi-system": 1,
+          "cattle-fleet-system": 3,
+          "cattle-system": 3,
+          "cattle-turtles-system": 1,
+          "cert-manager": 3,
+          "gpu-operator": 9,
+          "kube-system": 3,
+          "longhorn-system": 19
+        }
+      }
+    ],
+    "runtime_class": {
+      "present": false,
+      "node_handler_verified": false
+    }
+  },
+  "implementation": {
+    "module": "packages/agent/src/gpu_platform_agent/runtime_kubelet_transition.py",
+    "tests": "tests/test_runtime_kubelet_transition.py",
+    "commands": [
+      "activate",
+      "observe",
+      "restore",
+      "check"
+    ],
+    "same_route_private_directory_O_EXCL_fsync_canonical_pins_and_concrete_bootstrap_kernel_pidfd": true,
+    "new_journal_observer_source_accounting_SQL_lock_native": false,
+    "current_permission_before_and_after_durable_signal_intent": true,
+    "one_exact_SIGTERM_via_original_held_pidfd_no_PID_kill_or_service_restart": true,
+    "ambiguous_signal_intent_never_resends": true,
+    "rollback_independent_of_DB_creator_new_admission_Ready": true,
+    "rollback_original_bytes_retained_changed_defaults_reload_denied": true,
+    "fresh_incarnation_endpoint_Ready_queries_are_metadata_only_not_cached_lease": true,
+    "borrowed_FD_native_Owned_custody_not_closed_or_adopted": true,
+    "new_module_actual_installed": false,
+    "current_actual_v0499_payload_remains_684": true,
+    "current_v0500_source_epoch_changes": 0
+  },
+  "authority_boundary": {
+    "root_OS_and_HTTP_positives_in_local_tests_are_TEST": true,
+    "held_child_death_not_supervisor_restart_or_GPUReturn": true,
+    "parent_PID_metadata_not_supervisor_incarnation": true,
+    "reported_version_not_authenticated_binary_provenance": true,
+    "current_metadata_Ready_not_full_packet_or_native_authority": true,
+    "noncooperating_privileged_writer_atomicity_not_claimed": true,
+    "new_host_config_writes_service_signals_capabilities_mounts_Pods_RBAC": 0,
+    "Unknown_reservation_Credit_call_slots_forced_release": 0,
+    "actual_GPU_or_nonzero_settlement": false
+  },
+  "upstream": {
+    "official_commit": "a779b949d9a7987fc51e7c71c146db4160d0e3bf",
+    "sources": [
+      {
+        "url": "https://github.com/rancher/rke2/blob/a779b949d9a7987fc51e7c71c146db4160d0e3bf/pkg/executor/staticpod/staticpod.go",
+        "path": "/tmp/gp501.TFAbnwcf/rke2-staticpod.go",
+        "sha256": "ec2c639b2c99ef7afa0b11f958e2c13e579f8981fe0644f532914936d10284af",
+        "bytes": 21918
+      },
+      {
+        "url": "https://github.com/rancher/rke2/blob/a779b949d9a7987fc51e7c71c146db4160d0e3bf/pkg/executor/staticpod/command_linux.go",
+        "path": "/tmp/gp501.TFAbnwcf/rke2-command-linux.go",
+        "sha256": "1f67eeaaf72092e2d352187cd31329a71ddcceb61aebc3c39e464b46e3931c01",
+        "bytes": 226
+      },
+      {
+        "url": "https://github.com/rancher/rke2/blob/a779b949d9a7987fc51e7c71c146db4160d0e3bf/go.mod",
+        "path": "/tmp/gp501.TFAbnwcf/rke2-go.mod",
+        "sha256": "4bd8236ceb47791a6f0113e086a37dc97762faf087d7e0d3fbc212d3c3cbc567",
+        "bytes": 25591
+      }
+    ],
+    "full_response_SHA_compared_to_retained_bytes": true,
+    "independent_supervision_loop_is_source_review_not_actual_restart_test": true,
+    "not_product_native_build_inputs": true
+  },
+  "diagnostics": [
+    "Initial focused26 passed; added nine tests and final related387 includes new35. Initial count not added to final.",
+    "First private results review failed exact collection nodeid subset assertion because existing random UUID/certificate parameter IDs regenerate. Original script/failed assertion preserved; new read-only review compared original1439 sourceSHA, per-function case counts and exactly35 new cases. No pytest/product failure, guard relaxation or external mutation retry."
+  ],
+  "next_required": [
+    "P1-O3 fresh original kubelet/connected primary FD to same approved creator existing v4 first whole startup integration. Stabilize combined change before one official supply/source binding bundle; no supply/CAS repetition per helper.",
+    "Compare new kubelet.conf.d RW, SETPCAP/NET_ADMIN/NET_RAW, per-node kubelet restart/shared30/42 workload impact and backup/rollback before actual application. Already approved SYS/mount/RBAC not re-requested. One-node actual gap/pass-through/failed operational rollback/full packet; no whole RKE2/containerd restart, old listener/PID adoption.",
+    "RuntimeClass/both-arch CNI-NP -> supported GPU independent raw/archive/headACK/retransmit/current/revocation/physical return -> same-user LWS nonzero original central usage/release/ledger/Credit/claim and supported multinode.",
+    "Same-install P2 official offline API/CLI/worker user/permissions/recovery -> P3 deployment/fault/upgrade/backup/restore/RPO/RTO/RC/final fixed full regression."
+  ],
+  "first_release_complete": false,
+  "documentation_validation": {
+    "design": {
+      "requirement_rows": 268,
+      "handoff_hashes": 11,
+      "local_links": 4790,
+      "fences": "balanced"
+    },
+    "openapi": "OpenAPI snapshot: current",
+    "descriptor": "CRI upstream schema and generated descriptor: current",
+    "ruff": "All checks passed!",
+    "format": "2 files already formatted",
+    "mypy": "Success: no issues found in 1 source file",
+    "diff": ""
+  },
+  "private_references": [
+    {
+      "path": "/tmp/gp501.TFAbnwcf/documentation-validation.json",
+      "sha256": "9505c54e0cea5ad02937f7cb4e7cea7860d5e834c5c7a16eb320abf0aca17f22",
+      "bytes": 384
+    },
+    {
+      "path": "/tmp/gp501.TFAbnwcf/audit-final.py",
+      "sha256": "c74370939ecfa1fa919e490383f5fa06f7dd34d5750a6650d7d27a4e03e4d6e1",
+      "bytes": 7241
+    },
+    {
+      "path": "/tmp/gp501.TFAbnwcf/audit.py",
+      "sha256": "64c0430148543147846777740c3c6b63483dcfe42af9e1092a9a5dae6a71b7da",
+      "bytes": 6862
+    },
+    {
+      "path": "/tmp/gp501.TFAbnwcf/collection-source-pins.json",
+      "sha256": "1ccf5953a31c4f64be152541716ded8b4713a3b980c00c8cc03f11eb89a7537c",
+      "bytes": 178853
+    },
+    {
+      "path": "/tmp/gp501.TFAbnwcf/collection-terminal.json",
+      "sha256": "efa1fb7eaa887d70babe7438b42a4493d63b867e33c7d62c96272fc5462b6dae",
+      "bytes": 68
+    },
+    {
+      "path": "/tmp/gp501.TFAbnwcf/collection.log",
+      "sha256": "e6ab1e33605d387159a1a96a94362d8a07b4823e3ceffd62b72b9a22ffa67642",
+      "bytes": 20422764
+    },
+    {
+      "path": "/tmp/gp501.TFAbnwcf/current-final.json",
+      "sha256": "21d5e7285a6a9eb42616fbd992d2f6448d22eb5c12749eb4eb878bbd1603a06c",
+      "bytes": 9002
+    },
+    {
+      "path": "/tmp/gp501.TFAbnwcf/current-final.py",
+      "sha256": "491705e10dd3ab8ba2ba2c1d2baeb1393f1beb347d75734252dbde0e1002826c",
+      "bytes": 4523
+    },
+    {
+      "path": "/tmp/gp501.TFAbnwcf/emit.py",
+      "sha256": "ad15158eb717156ca533a4b9a17c475e16db2c72003727306cc5b45fb7638336",
+      "bytes": 6018
+    },
+    {
+      "path": "/tmp/gp501.TFAbnwcf/focused-source-pins.json",
+      "sha256": "f95d936204438871a983cbb9883f53e151f846cd34169e359154f8a2d4a71e2d",
+      "bytes": 178853
+    },
+    {
+      "path": "/tmp/gp501.TFAbnwcf/focused-terminal.json",
+      "sha256": "230403d0c8af093683fbcda8e50dcb0fa719c1af2d83a702edbeb623a7f5664e",
+      "bytes": 68
+    },
+    {
+      "path": "/tmp/gp501.TFAbnwcf/focused-tests.xml",
+      "sha256": "0842f97ea70e1b1a0ce9e2759fa692340009c5d7a2a8a0ba62867e0735c75a80",
+      "bytes": 4283
+    },
+    {
+      "path": "/tmp/gp501.TFAbnwcf/focused.log",
+      "sha256": "df5ba0569b2a5485f5400d142ed38148021705c8ba9e8f3fdeb3d03fd0056760",
+      "bytes": 978
+    },
+    {
+      "path": "/tmp/gp501.TFAbnwcf/preservation.json",
+      "sha256": "dfc42d81a1861363eec25060746d63d49cac43de3d1a1e94cc4ac39b06fc378a",
+      "bytes": 344
+    },
+    {
+      "path": "/tmp/gp501.TFAbnwcf/related-source-pins.json",
+      "sha256": "1ccf5953a31c4f64be152541716ded8b4713a3b980c00c8cc03f11eb89a7537c",
+      "bytes": 178853
+    },
+    {
+      "path": "/tmp/gp501.TFAbnwcf/related-terminal.json",
+      "sha256": "0b80087aa13b8d904173606049019ac2c8d80240b5151116552fc1a897e5a02a",
+      "bytes": 81
+    },
+    {
+      "path": "/tmp/gp501.TFAbnwcf/related-tests.xml",
+      "sha256": "8a3d546208f1e9551d64106c2ec25c7b329645dbab13281cf9e0aeea7f4990f7",
+      "bytes": 57122
+    },
+    {
+      "path": "/tmp/gp501.TFAbnwcf/related.log",
+      "sha256": "c7d6710de7ece7724f9f8cb61fea36d60a01a94cc01f122b9923be92905d6690",
+      "bytes": 1391
+    },
+    {
+      "path": "/tmp/gp501.TFAbnwcf/results-review-original-terminal.json",
+      "sha256": "8a639995d92beb63a36a3d66b4df0f71dbcbad70244292ba5a72283556163015",
+      "bytes": 412
+    },
+    {
+      "path": "/tmp/gp501.TFAbnwcf/results-review-original.log",
+      "sha256": "01cb5c38249db3a8d1d897aedc6b3c0857fe867ec965e8ed5ce3cd2eddfe9867",
+      "bytes": 329
+    },
+    {
+      "path": "/tmp/gp501.TFAbnwcf/results.json",
+      "sha256": "d8b03514806ab63ee49f8e59b3336a676b7cf8f2efd8c561fde90b500174ad37",
+      "bytes": 819
+    },
+    {
+      "path": "/tmp/gp501.TFAbnwcf/rke2-command-linux.go",
+      "sha256": "1f67eeaaf72092e2d352187cd31329a71ddcceb61aebc3c39e464b46e3931c01",
+      "bytes": 226
+    },
+    {
+      "path": "/tmp/gp501.TFAbnwcf/rke2-go.mod",
+      "sha256": "4bd8236ceb47791a6f0113e086a37dc97762faf087d7e0d3fbc212d3c3cbc567",
+      "bytes": 25591
+    },
+    {
+      "path": "/tmp/gp501.TFAbnwcf/rke2-staticpod.go",
+      "sha256": "ec2c639b2c99ef7afa0b11f958e2c13e579f8981fe0644f532914936d10284af",
+      "bytes": 21918
+    },
+    {
+      "path": "/tmp/gp501.TFAbnwcf/run.py",
+      "sha256": "e7b12fd4ad8fe742ca9f60b0f5b8de7c66c01bfe79b66d7219aa7eeb7abfcf1f",
+      "bytes": 2082
+    },
+    {
+      "path": "/tmp/gp501.TFAbnwcf/spark-6bd6-supervisor-version-terminal.json",
+      "sha256": "e89df0eae5ec7db81135aed16463968955c578bcc4f2ec43172eff351f080c17",
+      "bytes": 17
+    },
+    {
+      "path": "/tmp/gp501.TFAbnwcf/spark-6bd6-supervisor-version.private.log",
+      "sha256": "2e09126340350605b4398bf7ce4998e510167a1bd18c62c3194841f8b0f17409",
+      "bytes": 106
+    },
+    {
+      "path": "/tmp/gp501.TFAbnwcf/supervisor-version.json",
+      "sha256": "4ee50a8d5ef5d9dee02c73e52a1e9ba61261f52059eccf4c220256d3c2a838c7",
+      "bytes": 1252
+    },
+    {
+      "path": "/tmp/gp501.TFAbnwcf/supervisor.py",
+      "sha256": "77072268c1f951ebe9aa4ffd6e665035cc1eaeb23ab3fb272612eee90ef86e43",
+      "bytes": 2535
+    },
+    {
+      "path": "/tmp/gp501.TFAbnwcf/workstation1-supervisor-version-terminal.json",
+      "sha256": "e89df0eae5ec7db81135aed16463968955c578bcc4f2ec43172eff351f080c17",
+      "bytes": 17
+    },
+    {
+      "path": "/tmp/gp501.TFAbnwcf/workstation1-supervisor-version.private.log",
+      "sha256": "2e09126340350605b4398bf7ce4998e510167a1bd18c62c3194841f8b0f17409",
+      "bytes": 106
+    }
+  ]
+}

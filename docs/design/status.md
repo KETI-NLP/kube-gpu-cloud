@@ -1,4 +1,22 @@
-# v0.500 현재 — 새 설치물 source4 실제 CAS·현재성·이력 보존 수용
+# v0.501 현재 — 원래 pidfd 전환/운영 원복 CLI·로컬 회귀 완료
+
+[설계](runtime-kubelet-transition-v0501.md)/[검증](../evidence/runtime-kubelet-transition-v0501-2026-10-09.json).
+schema062·기존 route 파일 custody/operation 기록·concrete bootstrap/current 권한·held kernel pidfd 재사용·별도 회계/journal/SQL/lock/native 변경0이다.
+공식 activate/observe/restore/check·현재 권한을 intent 전후 재검사·원래 FD SIGTERM1회/모호한 intent 재전송0·기존 bytes retire/보존이다.
+restore는 DB/creator/새 admission/Ready와 분리·defaults 변경 시 reload 거절·fresh incarnation/configz/Ready 두 번 현재 조회·성공 lease 저장0이다.
+exit/파일 철회/metadata Ready≠supervisor 재시작/full packet/native/GPU/반환·Owned/custody/Unknown/중앙 회계 변경0이다.
+관련9파일 **387 수집/실행/통과**·신규35 포함·JUnit135.673초·fail/error/skip0·경고2·초기26 미가산이다.
+전체525파일 **14,335 수집만/전수 실행0**·DB 시험/접속0·fixture parent empty·실제 GPU/정산0·보존35DB0이다.
+실제 RO helper version exec2·RKE2 reported1.35.5+rke2r2/공식 tag source 대조·reported version≠binary provenance/실제 restart 수용이다.
+제품4 원래 UID/spec/Ready1·node/boot/helper/기존 endpoint/RuntimeClass 부재 유지·host/권한/Pod/source/epoch 변경0이다.
+source1441(신규2)·원래1439/native70/SQL·lock63/원본11/frozen45/history/직전 private151 SHA 보존·새 모듈 actual 설치0이다.
+collection random parameter ID의 첫 private 비교 실패는 원문 보존/새 읽기 검토·기존 파일 SHA/함수별 수 대조·pytest 실패/guard 완화/실제 재실행0이다.
+**다음 P1-O3 개발·시험:** fresh original kubelet/connected primary FD→같은 creator의 기존 v4 최초 whole 시작 연결·조합 안정 뒤 official 공급/source binding 묶음.
+새 kubelet.conf.d RW/추가 SETPCAP·NET_ADMIN·NET_RAW/한 node 재기동·공유 Pod30/42 범위는 아직 적용하지 않았다·기존 SYS/mount/RBAC 재질문0이다.
+이후 한 node actual 전환/공백/pass-through/실패 원복·RuntimeClass/full packet/양 arch CNI·NP→GPU/독립 원문/반환→same-user LWS 비영 기존 정산·멀티노드→같은 P2/P3/RC·최종 전체 회귀다.
+완료 identity/named worker/source CAS 반복0·중간 helper마다 설치/CAS 반복0·Unknown/Credit/slot 강제 해제0·첫 배포판 미완료다.
+
+# v0.500 이력 — 새 설치물 source4 실제 CAS·현재성·이력 보존 수용
 
 [설계](runtime-route-source-binding-v0500.md)/[검증](../evidence/runtime-route-source-binding-v0500-2026-10-09.json).
 schema062·기존 official material v2/FIRST/loader/중앙 CAS 재사용·제품/scripts/tests1439/native70/SQL·lock/회계 불변이다.

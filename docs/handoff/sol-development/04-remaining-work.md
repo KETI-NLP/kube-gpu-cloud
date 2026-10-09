@@ -1,6 +1,22 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
-## v0.500 현재 — 같은 source4 새 manifest 결속 수용·operator 전환 잔여
+## v0.501 현재 — 파일·종료 요청·운영 원복 연결 완료·fresh whole 시작 잔여
+
+[설계](../../design/runtime-kubelet-transition-v0501.md)/[검증](../../evidence/runtime-kubelet-transition-v0501-2026-10-09.json).
+기존 route/concrete bootstrap/held pidfd로 activate/observe/restore/check·원래 SIGTERM1회/유실 재전송0·최소 root rollback·fresh endpoint/Ready 재검사를 구현했다.
+관련387/9파일 통과·신규35·전체14,335/525파일 수집만·actual version RO exec2/host writes0·제품/node/회계 유지다.
+
+1. **P1-O3 다음 개발·시험:** fresh original kubelet/connected primary FD를 같은 승인 creator의 기존 v4 최초 whole 시작에 연결한다.
+   조합을 안정시킨 뒤 기존 official 공급/source binding을 묶어서 갱신한다. 중간 helper마다 설치/CAS 반복0이다.
+   새 kubelet.conf.d RW/추가 SETPCAP/NET_ADMIN/NET_RAW/한 node 재기동·공유 Pod30/42 영향은 아직 적용하지 않았다.
+   기존 SYS/mount/RBAC 승인 재질문0·실제 적용 전 변경 범위/backup/rollback 대조·한 node씩 공백/pass-through/실패 운영 원복 검증이다.
+   원래 defaults/containerd/NVIDIA/DB/PVC/pilot 보존·옛 listener/PID adoption·전체 RKE2/containerd 재시작 추론0이다.
+2. RuntimeClass/full native packet/양 arch CNI·NP→지원 GPU/독립 raw/archive/headACK/재전송/current/철회·반환→same-user LWS 비영 기존 정산·멀티노드다.
+3. 같은 설치 P2 offline/API·CLI·worker 사용자/권한/복구→P3 배포/장애/upgrade/backup/restore/RPO/RTO/RC·최종 전체 회귀다.
+
+local child/pidfd/root·HTTP TEST를 actual kubelet/native/GPU 수용으로 표시0·완료 identity/worker/source CAS 반복0·Unknown/Credit/slot 강제 해제0·첫 배포판 미완료다.
+
+## v0.500 이력 — 같은 source4 새 manifest 결속 수용·operator 전환 잔여
 
 [설계](../../design/runtime-route-source-binding-v0500.md)/[검증](../../evidence/runtime-route-source-binding-v0500-2026-10-09.json).
 실제 공식 v2/current CAS2→3·replay4/current reopen4·old token401×4/stale CAS412×4·옛 등록8/원문/Gap 보존·새 등록4다.

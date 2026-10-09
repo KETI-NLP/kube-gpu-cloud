@@ -1,6 +1,17 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
-## v0.500 현재 — 기존 source material/중앙 CAS 재사용·새 설치 차이만 연결
+## v0.501 현재 — 새 실행 승인과 최소 운영 원복 분리·기존 file/FD 계약 재사용
+
+[설계](runtime-kubelet-transition-v0501.md)/[검증](../evidence/runtime-kubelet-transition-v0501-2026-10-09.json).
+기존 route operation/immutable 기록·concrete bootstrap/현재 권한·원래 held pidfd로 전환/원복을 연결·별도 journal/source/회계0이다.
+새 실행은 intent 전후 권한 재검사·최소 rollback은 DB/creator/새 admission/Ready와 분리·defaults 변경 시 unsafe reload 거절이다.
+SIGTERM1회/유실 자동 재전송0·원래 bytes 보존·fresh endpoint/Ready 현재 조회·metadata/exit를 native/GPU 권위로 올리지 않는다.
+관련387 통과·신규35·전체14,335 수집만·RO 실제 version2/공식 source 대조·host writes0·제품/node/회계 유지다.
+다음 fresh original kubelet/connected primary FD→기존 same-creator v4 최초 whole 연결·안정된 조합 official 공급/source binding 묶음이다.
+중간 helper마다 공급/CAS 반복0·같은 승인 SYS/mount/RBAC 재질문0·새 host 범위/공유 영향은 실제 적용 전 대조한다.
+GPU/LWS 정산·멀티노드/같은 P2/P3/RC 목표 유지·첫 배포판 미완료·선택 기능/Unknown 강제 해제0이다.
+
+## v0.500 이력 — 기존 source material/중앙 CAS 재사용·새 설치 차이만 연결
 
 [설계](runtime-route-source-binding-v0500.md)/[검증](../evidence/runtime-route-source-binding-v0500-2026-10-09.json).
 same source4 ID/principal/scope/device·공식 v2/CAS2→3·새 epoch/key/token·replay/current/401/412·원래 등록8/원문/Gap 보존이다.

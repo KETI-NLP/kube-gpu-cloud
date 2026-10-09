@@ -1,6 +1,17 @@
 # GPT-5.6-Sol High 개발 인계서
 
-## v0.500 현재 — 새 installed manifest와 같은 source4의 실제 현재성 수용
+## v0.501 현재 — 원래 FD 종료 요청·파일/운영 원복·현재 route metadata 검사
+
+[최신 상태](../../design/status.md)/[남은 티켓](04-remaining-work.md)/
+[설계](../../design/runtime-kubelet-transition-v0501.md)/[검증](../../evidence/runtime-kubelet-transition-v0501-2026-10-09.json).
+공식 activate/observe/restore/check·기존 route/bootstrap/current/held pidfd 재사용·원래 signal1회·유실/실제 controller 종료 뒤 재전송0이다.
+restore는 새 admission/DB/Ready와 분리·기존 bytes 보존·fresh actual endpoint/Ready 두 번 확인·native/GPU 권위 false다.
+관련387/9파일 통과·신규35·전체14,335/525파일 수집만·초기26 미가산·DB 시험0·보존35DB0이다.
+actual reported RKE2 version RO exec2/공식 source 대조·host writes0·원래 제품/node/endpoint/source/회계 유지·새 module actual 설치0이다.
+다음 fresh original kubelet/connected primary FD→같은 creator의 기존 v4 최초 whole 시작 연결·안정된 조합 official 공급/source binding→새 host 범위 대조/한 node actual→GPU/LWS 정산·멀티노드→같은 P2/P3/RC다.
+동일 승인 SYS/mount/RBAC 재질문0·완료 identity/worker/CAS·중간 helper별 공급 반복0·첫 배포판 미완료다.
+
+## v0.500 이력 — 새 installed manifest와 같은 source4의 실제 현재성 수용
 
 [최신 상태](../../design/status.md)/[남은 티켓](04-remaining-work.md)/
 [설계](../../design/runtime-route-source-binding-v0500.md)/[검증](../../evidence/runtime-route-source-binding-v0500-2026-10-09.json).
