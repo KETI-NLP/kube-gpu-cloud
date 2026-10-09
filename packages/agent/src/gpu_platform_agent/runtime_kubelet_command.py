@@ -422,7 +422,7 @@ def run(command, path, *, route_directory=None, kubelet_fd=None, kubelet_identit
             runtime = OriginalGPUHostRuntime(host, **options)
             try:
                 execution = OriginalGPUHostExecution(runtime, startup["execution"])
-                runtime.start(**daemon)
+                runtime.start(self_custody=custody, **daemon)
                 custody.current()
                 if handoff is not None:
                     handoff.current()

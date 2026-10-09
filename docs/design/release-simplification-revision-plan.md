@@ -1,6 +1,17 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
-## v0.502 현재 — transport Ready 순환 분리·새 profile 없이 기존 v4/FD 재사용
+## v0.503 현재 — 기존 Known SELF 응답 재사용·원래 actor 선언 보존
+
+[설계](runtime-actor-self-custody-v0503.md)/[검증](../evidence/runtime-actor-self-custody-v0503-2026-10-09.json).
+SELF로 cgroup이 바뀌어 정상 기동이 거절되는 결함을 기존 plan.response/S1 Known creator/SAME pidfd로 한 번 연결했다.
+cgroup 검사 생략·actor/wire 재작성·Unknown/새 PID 인수 없이 정확 incarnation/현재 권한을 유지·별도 profile/journal/회계0이다.
+current와 host callback의 역순 mutex 대기를 피하고 기존 uncertain stack을 유지·최초 기동과 Owned 검사 경계 유지다.
+local SELF/root/systemd 긍정은 TEST·actual GET만·GET-only2 원래 UID·정책 유지·실제 서비스/권한/source/GPU 변경0이다.
+관련18파일657 실제 통과·신규 SELF44/stage parameter1·전체14,429 수집만·보존35DB 접속/시작/migrate0이다.
+다음 안정된 조합만 whole/wheel/v6 공급/동일 source4 current CAS·중간 helper별 반복 공급/완료 GET-only 재설치0이다.
+같은 승인 SYS/mount/RBAC 재질문0·새 host 영향 대조→한 node actual→GPU/LWS 정산·멀티노드→같은 P2/P3/RC 목표 유지·첫 배포판 미완료다.
+
+## v0.502 이력 — transport Ready 순환 분리·새 profile 없이 기존 v4/FD 재사용
 
 [설계](runtime-kubelet-handoff-v0502.md)/[검증](../evidence/runtime-kubelet-handoff-v0502-2026-10-09.json).
 현재 original route/exited 기록/held fresh FD·private actor/connected primary guard로 기존 v4 first whole 경로를 연결했다.

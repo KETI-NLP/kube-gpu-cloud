@@ -8,8 +8,10 @@ No daemon/source/creator, input repair, Unknown retry, new journal or accountant
 import hashlib
 import json
 import os
+import select
 from contextlib import ExitStack
 from datetime import UTC, datetime
+from threading import RLock
 
 from gpu_platform_evidence import canonical, digest
 from gpu_platform_evidence.node_observation import sha, shape
@@ -19,7 +21,7 @@ from gpu_platform_agent.authority_relay import AuthorityRemote, _read
 from gpu_platform_agent.cgroup_device_link import BpfCgroupDeviceLink
 from gpu_platform_agent.cgroup_device_link_pin import OriginalLinkPinPort
 from gpu_platform_agent.cgroup_devices import BpfDeviceKernel
-from gpu_platform_agent.runtime_cri_peer import KernelProcessHandle, ShimIdentity
+from gpu_platform_agent.runtime_cri_peer import KernelProcessHandle, ShimIdentity, bounded_read
 from gpu_platform_agent.runtime_gpu_host_plan import (
     GPUHostRecoveryPlan,
     check,
@@ -52,6 +54,9 @@ class _Custody:
     def __init__(self, stack):
         self.stack, self.files, self.actor, self.handle = stack, [], None, None
         self.pid = os.getpid()
+        self.actor_pin = None
+        self.self_placement = self.self_pin = None
+        self.self_lock = RLock()
 
     def retain(self, path, limit, *, private=True):
         path_parts(path)
@@ -63,14 +68,21 @@ class _Custody:
         return raw
 
     def approve(self, actor):
+        check(self.actor is None and self.self_placement is None)
         check(type(actor) is ShimIdentity and actor.pid == self.pid)
         check(ShimIdentity.inspect_kernel(self.pid) == actor)
         self.actor = actor
         self.handle = KernelProcessHandle(actor)
+        self.actor_pin = (
+            actor,
+            self.handle,
+            getattr(self.handle, "fd", None),
+            getattr(self.handle, "fd_identity", None),
+        )
         self.stack.callback(self.handle.close)
         self.current()
 
-    def current(self):
+    def _files_current(self):
         check(os.getpid() == self.pid)
         for path, fd, pin, limit, private, expected in self.files:
             check(file_identity(os.fstat(fd)) == pin)
@@ -80,6 +92,96 @@ class _Custody:
                 check(hashlib.sha256(raw).hexdigest() == expected)
                 check(file_identity(os.fstat(current)) == pin)
             check(file_identity(os.fstat(fd)) == pin)
+
+    def _original_self_fd(self):
+        """Same still-held PID object, without accepting its changed cgroup."""
+        check(type(self.handle) is KernelProcessHandle and self.actor_pin is not None)
+        assert self.actor_pin is not None
+        actor, handle, fd, pin = self.actor_pin
+        check(self.actor is actor and self.handle is handle)
+        check(handle.original == actor and handle.owner_pid == self.pid)
+        check(type(fd) is int and fd > 2 and handle.fd == fd and handle.fd_identity == pin)
+        check(os.readlink(f"/proc/self/fd/{fd}") == "anon_inode:[pidfd]")
+        info = os.fstat(fd)
+        check((info.st_dev, info.st_ino, info.st_mode) == pin)
+        rows = bounded_read(f"/proc/self/fdinfo/{fd}").splitlines()
+        pids = [row.split(b":", 1)[1].strip() for row in rows if row.startswith(b"Pid:")]
+        check(pids == [str(actor.pid).encode()])
+        poll = select.poll()
+        poll.register(fd, select.POLLIN)
+        check(not poll.poll(0))
+        return fd
+
+    def place_self(self, host):
+        """One same-process Known SELF handoff, NEVER Unknown adoption.
+
+        Called ONLY after the original installer returned creator Known. This
+        is metadata custody, not current permission or a new execution grant.
+        Borrow the original actor pidfd, never pidfd_open/discover a new owner.
+        The original actor declaration/file and S1 history remain unchanged.
+        """
+        from gpu_platform_agent.runtime_gpu_host_install import OriginalGPUHostInstaller
+
+        check(self.pid == os.getpid())  # Before a possibly inherited mutex.
+        with self.self_lock:
+            check(self.self_placement is None and self.self_pin is None)
+            check(type(host) is OriginalGPUHostInstaller)
+            self._files_current()
+            fd = self._original_self_fd()
+            host._current()
+            check(host.plan.controller == self.actor)
+            parent = host.inspect_known("parent")["original_unit"]
+            creator = host.inspect_known("creator")["original_unit"]
+            after = identity(creator["controller"])
+            # Existing response contract checks ALL incarnation fields and
+            # permits only the original plan's exact SELF cgroup transition.
+            from gpu_platform_agent.runtime_gpu_host_plan import response
+
+            response(host.plan.record(), "creator", creator)
+            held = KernelProcessHandle(after, kernel_fd=fd)
+            try:
+                check(host.inspect_known("parent")["original_unit"] == parent)
+                check(host.inspect_known("creator")["original_unit"] == creator)
+                self._files_current()
+                self._original_self_fd()
+                held.inspect()
+                placement = host, held, digest(parent), digest(creator), host.plan.sha256
+                self.self_placement = self.self_pin = placement
+                self.stack.callback(held.close)  # SAME uncertain stack retains it.
+                self.current()
+            except BaseException:
+                # A published binding is deny-only even after response loss;
+                # never clear it to authorize a second transition or replay.
+                if self.self_placement is None:
+                    held.close()
+                raise
+
+    def current(self):
+        self._files_current()
+        if self.self_placement is not None:
+            check(self.pid == os.getpid())
+            # Immutable one-time binding: do NOT hold custody mutex across
+            # host/manager reads. Bootstrap callbacks may already own host.lock.
+            placement = self.self_placement
+            check(placement is self.self_pin)
+            host, held, parent, creator, plan = placement
+            from gpu_platform_agent.runtime_gpu_host_install import OriginalGPUHostInstaller
+
+            check(type(host) is OriginalGPUHostInstaller and type(held) is KernelProcessHandle)
+            self._original_self_fd()
+            host._current()
+            check(host.plan.sha256 == plan and host.plan.controller == self.actor)
+            check(digest(host.inspect_known("parent")["original_unit"]) == parent)
+            check(digest(host.inspect_known("creator")["original_unit"]) == creator)
+            check(
+                held.inspect()
+                == identity(
+                    host.journal.host_read()["operations"]["creator"]["response"]["controller"]
+                )
+            )
+            self._files_current()
+            check(self.self_placement is self.self_pin is placement)
+            return
         if self.actor is not None:
             check(self.handle is not None and self.handle.inspect() == self.actor)
             check(ShimIdentity.inspect_kernel(self.pid) == self.actor)

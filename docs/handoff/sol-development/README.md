@@ -1,6 +1,17 @@
 # GPT-5.6-Sol High 개발 인계서
 
-## v0.502 현재 — 원래 fresh FD/v4 whole transport 연결·SELF 실제 기동 경계 잔여
+## v0.503 현재 — 원래 S1 Known SELF/actor FD 연결·공급 다음
+
+[최신 상태](../../design/status.md)/[남은 티켓](04-remaining-work.md)/
+[설계](../../design/runtime-actor-self-custody-v0503.md)/[검증](../../evidence/runtime-actor-self-custody-v0503-2026-10-09.json).
+기존 plan.response/S1 Known creator·SAME pidfd·private custody로 SELF cgroup만 확정 연결·원래 actor/wire/history 불변이다.
+현재 권한/정확 incarnation/Unknown 거절·16경쟁/current·유실/파일 변경/불확실 drain·기존 Owned/whole 회귀다.
+실제 local pidfd/S1/daemon child·SELF/root/systemd/HTTP 긍정은 TEST·actual GET만/GET-only2 유지·host/권한/source/GPU 변경0이다.
+관련657/18파일 실제 통과·신규 SELF44/stage parameter1·전체14,429/527파일 수집만·PostgreSQL 시험/접속0·보존35DB0이다.
+다음 안정 조합 whole/wheel/v6 공급/동일 source4 CAS→한 node actual→GPU/LWS 정산·멀티노드→같은 P2/P3/RC다.
+이미 승인된 동일 SYS/mount/RBAC 재질문/완료 GET-only 재설치 반복/Unknown 강제 해제0·첫 배포판 미완료다.
+
+## v0.502 이력 — 원래 fresh FD/v4 whole transport 연결·SELF 실제 기동 경계 잔여
 
 [최신 상태](../../design/status.md)/[남은 티켓](04-remaining-work.md)/
 [설계](../../design/runtime-kubelet-handoff-v0502.md)/[검증](../../evidence/runtime-kubelet-handoff-v0502-2026-10-09.json).

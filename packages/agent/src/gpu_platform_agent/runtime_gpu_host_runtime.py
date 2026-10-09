@@ -37,6 +37,7 @@ STARTUP_STAGES = frozenset(
         "configured",
         "parent",
         "creator",
+        "self-custody",
         "creator-handle",
         "daemon-inputs",
         "daemon-intent",
@@ -240,29 +241,48 @@ class OriginalGPUHostRuntime:
             self.host.plan.record(), self.request, phase, value
         )
 
-    def start(self, **inputs):
+    def start(self, *, self_custody=None, **inputs):
         check(self.pid == os.getpid())  # Before a possibly inherited lock.
         with self.lock:
             self._local()
+            if self_custody is not None:
+                from gpu_platform_agent.runtime_host_owned_command import _Custody
+
+                check(type(self_custody) is _Custody)
+                self_custody.current()
+                check(self_custody.actor == self.host.plan.controller)
             check(not self.attempted and self._state() is None)
             self.attempted = True  # Same session cannot silently re-compose after a failure.
             self.startup_stage = "parent"
             self.host.install("parent")
             self.startup_stage = "creator"
             self.host.install("creator")
+            if self_custody is not None:
+                self.startup_stage = "self-custody"
+                self_custody.place_self(self.host)
             self.startup_stage = "creator-handle"
-            self.creator = self.host.creator_handle()
+            self.creator = self.host.creator_handle(
+                **(
+                    {"kernel_handle": self_custody.self_placement[1]}
+                    if self_custody is not None
+                    else {}
+                )
+            )
             self.startup_stage = "daemon-inputs"
             self.process = OriginalDaemonProcess(creator=self.creator, **inputs)
             self.request = json.loads(canonical(recorded(self.process)))
             self.process_pin = self.creator, self.process, canonical(self.request)
             self.startup_stage = "daemon-intent"
+            if self_custody is not None:
+                self_custody.current()
             check(self._event("HostDaemonIntent") == "IntentDurable")
             self.host._current()  # Fresh peer/view after durable intent, before spawn.
             if self.host.bootstrap is not None:
                 self.host.bootstrap.current()
                 self.host._current()
             self.startup_stage = "daemon-spawn"
+            if self_custody is not None:
+                self_custody.current()
             child = self.process.start()
             self.startup_stage = "daemon-response"
             self.host._current()

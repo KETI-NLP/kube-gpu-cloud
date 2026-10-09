@@ -1,4 +1,23 @@
-# v0.502 현재 — 원래 route/fresh FD→기존 v4 whole transport 연결·SELF 경계 잔여
+# v0.503 현재 — 기존 Known SELF 응답·원래 pidfd actor custody 연결
+
+[설계](runtime-actor-self-custody-v0503.md)/[검증](../evidence/runtime-actor-self-custody-v0503-2026-10-09.json).
+schema062·기존 S1/HostInstaller/plan.response/private custody/first whole/Owned 재사용·새 profile/source/journal/회계/SQL0이다.
+parent/creator 설치 정상 반환 후 한 번만 SAME actor pidfd를 duplicate·기존 확정 SELF cgroup만 허용·다른 incarnation 필드는 정확히 유지한다.
+원래 actor/wire/파일/S1 이력 불변·현재 original FD/fdinfo/pin/parent·creator metadata/held full kernel 신원 재검사다.
+Unknown/matching unit/새 guard 인수/자동 재시도 거절·현재 권한 뒤 daemon spawn 전 input 재검사·uncertain original stack 보존이다.
+current는 custody mutex를 잡은 채 host callback을 기다리지 않는다·16연결 경쟁 하나만 승리/16현재 조회·기존 closed diagnostic에 단계1 추가다.
+실제 /tmp pidfd/S1 SQLite/daemon child·SELF/root/PID1/systemd/HTTP/lifecycle 긍정은 TEST·actual SELF/GPU/정산 수용 아님이다.
+실제 GET/configz 및 기존 GET-only2 UID/정책 읽기만·제품4 UID/spec/Ready1/node/boot/helper/endpoint 보존·host/Pod exec/권한/source/epoch/DB 변경0이다.
+최종 관련18파일 **657 수집/실행/통과**·신규 SELF44/기존 stage parameter1·JUnit482.224초·fail/error/skip0·경고2다.
+전체527파일 **14,429 수집만/전수 실행0**·로컬 PostgreSQL 시험/접속0·fixture parent empty·S1 SQLite는 실제 사용·보존35DB 접속/시작/migrate0이다.
+source1443·기존1438/native70/SQL·lock63/원본11/frozen45/history/직전 private57 SHA 유지·4모듈 수정/신규 test1·actual 공급0이다.
+**다음 P1-O3 개발·시험:** 안정된 transition/handoff/SELF 조합을 기존 whole builder/wheel/v6 capsule로 공급·동일 source4 official material/current CAS 결속.
+중간 helper별 공급/CAS·완료 GET-only/identity/named worker 반복0·이미 승인된 SYS/mount/RBAC 재질문0이다.
+새 kubelet.conf.d RW/SETPCAP·NET_ADMIN·NET_RAW/한 node 재기동·공유 Pod30/42 영향은 아직 미적용·원래 backup/rollback/current 권한과 대조한다.
+이후 한 node actual/실패 원복·RuntimeClass/full packet/양 arch CNI·NP→GPU/독립 원문/반환→same-user LWS 비영 기존 정산·멀티노드→같은 P2/P3/RC·최종 전체 회귀다.
+Unknown/Credit/slot 강제 해제0·첫 배포판 미완료다.
+
+# v0.502 이력 — 원래 route/fresh FD→기존 v4 whole transport 연결·SELF 경계 잔여
 
 [설계](runtime-kubelet-handoff-v0502.md)/[검증](../evidence/runtime-kubelet-handoff-v0502-2026-10-09.json).
 schema062·기존 transition serve/v4/private custody/first listener/host/execution/Owned 재사용·새 profile/source/journal/회계/SQL0이다.

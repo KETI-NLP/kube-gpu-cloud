@@ -1,6 +1,21 @@
 # 05 — 개발·시험·빌드·증거 기록 실행 안내
 
-## v0.502 현재 — original route/fresh FD/primary·guarded Ready transport 로컬 회귀
+## v0.503 현재 — Known SELF/원래 actor custody·유실/경쟁/current 로컬 회귀
+
+[설계/운영 경계](../../design/runtime-actor-self-custody-v0503.md)/[검증](../../evidence/runtime-actor-self-custody-v0503-2026-10-09.json).
+private `/tmp/gp503.TenFPZ4o`: 고정 source1443 pins/JUnit/관련 회귀·전체 collection·GET/configz/GET-only2 원래 UID/정책·보존/문서 검증이다.
+최종 관련18파일 **657 수집/실행/통과**·JUnit482.224초·fail/error/skip0·경고2다.
+전체527파일 **14,429 수집만/전수 실행0**·PostgreSQL 시험/접속0·fixture parent empty·로컬 S1 SQLite는 실제 사용했다.
+새 SELF 사례44·기존 closed diagnostic 단계 추가로 parent-stop parameter1·초기 통과는 최종 통과에 미가산이다.
+초기3fail/32pass: wrapper 예외 유형/유효 namespace fixture 오류·그 다음2fail/39pass: namespace 값이 원래 fixture와 동일했다.
+그 다음44pass/teardown error1: 모의 getpid를 fixture 정리 전 복구하지 않음·원문 로그/XML/scripts 보존·제품 guard 완화/actual mutation 재실행0이다.
+실제 local pidfd/S1 SQLite/daemon child/16경쟁/current·SELF/root/PID1/systemd/HTTP/lifecycle 양성은 TEST다.
+현재 신원/FD/파일 변경·확정 응답 유실/Unknown·새 guard 인수 거절·duplicate cleanup/uncertain stack·host callback lock 순서 검증이다.
+actual GET만/제품4 UID/spec/Ready1/node/helper/endpoint 보존·GET-only2 재설치0·host/권한/source/DB/GPU 변경0·보존35DB0이다.
+SQL·lock63/원본11/frozen45/history/native70/직전 private57 SHA 유지·첫 배포판 미완료다.
+다음 안정된 whole/wheel/v6 공급/CAS→한 node actual/실패 원복→GPU/LWS 정산·멀티노드→같은 P2/P3/RC·최종 전체 회귀다.
+
+## v0.502 이력 — original route/fresh FD/primary·guarded Ready transport 로컬 회귀
 
 [설계/운영 경계](../../design/runtime-kubelet-handoff-v0502.md)/[검증](../../evidence/runtime-kubelet-handoff-v0502-2026-10-09.json).
 private `/tmp/gp502.b2l3pxh5`: final reviewed source1442 pins/JUnit/14파일 회귀·전체 collection·GET/configz·보존/문서 검증이다.

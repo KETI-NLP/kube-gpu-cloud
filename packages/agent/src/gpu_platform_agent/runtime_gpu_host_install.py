@@ -238,7 +238,7 @@ class OriginalGPUHostInstaller:
             "settlement_authorized": False,
         }
 
-    def creator_handle(self):
+    def creator_handle(self, *, kernel_handle=None):
         """Original SELF after durable placement; capture BEFORE starting daemon.
 
         Caller owns only this new handle. No discovery of a replacement owner.
@@ -251,7 +251,15 @@ class OriginalGPUHostInstaller:
             check(parent.get("response") is not None and creator.get("response") is not None)
             self._metadata("parent", retained=parent["response"])
             current = self._metadata("creator", retained=creator["response"])
-            return KernelProcessHandle(identity(current["controller"]))
+            declared = identity(current["controller"])
+            if kernel_handle is not None:
+                check(
+                    type(kernel_handle) is KernelProcessHandle
+                    and kernel_handle.inspect() == declared
+                )
+            return KernelProcessHandle(
+                declared, **({"kernel_fd": kernel_handle.fd} if kernel_handle is not None else {})
+            )
 
     def close(self):
         check(self.pid == os.getpid())
