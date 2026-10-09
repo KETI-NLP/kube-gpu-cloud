@@ -1,6 +1,11 @@
 # v0.493 현재 — scope 전 최소 worker 신원 CLI·실제 RBAC 생성 승인 대기
 
 [설계](scope-worker-identity-v0493.md)/[검증](../evidence/scope-worker-identity-v0493-2026-10-09.json).
+2026-10-09 자동진행 차단 감사: 최초 실제 실행 전 auto-review 거절과 이어진 두 자동 목표 턴에서
+동일한 구체적 영속 RBAC 승인 미확인 조건을 재확인했다(연속3턴). 마지막 GET도 두 이름404·원래 worker UID/spec 일치·실행 프로세스0이다.
+현재 단계의 독립 CLI/실패·경쟁·재시작 시험은 완료됐고, 다음 실제 권한 부여/철회 수용에는 승인 응답이 필요하다.
+승인 없이 우회하거나 fixture/문서 기능을 늘려 필수 실제 수용을 대체하지 않는다. 자동 목표 차단 임계가 충족됐다.
+이번 후속은 상태/남은 작업 기록만 변경·제품 소스와 v493 원문 불변·pytest 재실행0·문서 검증만 수행한다.
 schema062·독립 신규 설치/기존 pilot 보존 유지·server/agent/native/SQL/uv.lock/중앙 회계 불변이다.
 공식 `scope_worker_identity.py prepare→execute→verify/revoke`·원래 cluster/namespace/SA/Deployment UID/spec/current subject 검사를 구현했다.
 namespace UID로 이름을 구분한 Role/Binding2·기존 scope-worker SA의 `namespaces/kube-system/get` 하나만이다.

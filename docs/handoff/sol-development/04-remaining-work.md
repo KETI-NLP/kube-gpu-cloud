@@ -3,6 +3,9 @@
 ## v0.493 현재 — 최소 신원 설치/철회 CLI 완료·실제 부여 승인/수용 잔여
 
 [설계](../../design/scope-worker-identity-v0493.md)/[검증](../../evidence/scope-worker-identity-v0493-2026-10-09.json).
+2026-10-09 차단 감사: 최초 거절 및 두 자동 연속 턴에서 동일 승인 미확인/Role·Binding404/실행0을 재확인했다(3턴).
+독립 구현·관련 회귀는 완료됐으며 현재 실제 단계를 승인 없이 진행할 수 없어 자동 목표 차단 임계가 충족됐다.
+승인 응답 후 원래 private plan/현재 UID를 다시 검증하고 아래1번을 재개한다. P1/P2/P3 전체 목표는 축소하거나 완료로 표시하지 않는다.
 공식 owner 최소 GET-only2·current cluster/worker UID/spec/subject·내구 plan/pin/receipt·create/delete 유실·원래 UID 철회/재생성 거절을 구현했다.
 관련6파일 **117 수집/실행/통과**·신규24·전체522파일 **14,227 수집만/전수 실행0**·새 /tmp PG 종료다.
 실제 worker native TLS403/거절5·owner prepare/server dry-run 수용·RBAC 생성은 구체적 승인 미확인으로 실행 전 자동 거절·GET404/생성0·우회0이다.
