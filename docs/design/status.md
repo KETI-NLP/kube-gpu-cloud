@@ -1,4 +1,29 @@
-# v0.486 현재 — 공식 최초 whole listener 시작·기존 owner 연결 회귀
+# v0.487 현재 — whole startup v4 공급·두 실제 node 설치·현재 입력 진단
+
+[설계](runtime-v4-node-supply-v0487.md)/[검증](../evidence/runtime-v4-node-supply-v0487-2026-10-09.json).
+schema062·기존 pilot/독립 설치457 image455/source458 보존·제품 source는 v486 불변이다.
+현재 offline ELF6/wheel7·양 arch v6 capsule 각46파일/dependency31/payload683/native38를 새로 공급했다.
+두 실제 node 새 immutable prefix에 기존 공식 installer를 한 번씩 실행·startup v4/CLI27/전체 payload/hash/mode/owner 확인이다.
+native version/config dump0·FD 없는 frontend 거절2·daemon/primary/RKE2/kubelet/containerd/GPU 변경0이다.
+같은 승인 SYS_*/hostPID/Unconfined/RO root/RW exact parent만 사용·hostNetwork/privileged/SA token0이다.
+AMD old capsule6/272파일/source35·ARM capsule2/91파일·원래 mount/pin/partial 보존이다.
+Pod2/정책2 UID 조건부 정리·최종 실제 부재/system Pod0·정리 후 두 설치 readback 동일·새 prefix/빈 stage leaf2 보존이다.
+관련11파일 **412 수집/실행/통과**(77.86초·신규0/v4 기존42 포함·fail/error/skip0·경고2)다.
+전체519파일 **14,119 수집만/전수 실행0**·installed node pytest/이번 Go race/DB 시험0·새 /tmp PG parent empty다.
+실제 local bundled Go TEST IO3 포함·actual whole-route/GPU/fence/물리 반환/비영 중앙 정산 수용 아님이다.
+실제 source458 선언4는 old455 build/binding·현재 manifest 불일치다. host metadata만이며 fresh central authority 아님·자동 인수/epoch 변경0이다.
+실제 rootful-CNI 선검사는 SETPCAP/NET_ADMIN/NET_RAW 부재로 첫 writable S1 전에 거절했다. 전용 private runtime Pod 추가 범위 질문·적용0이다.
+현재 API/CLI scope는 **Unknown/revision13·TTL 만료**·36이벤트 Ready→ExpiredCleanupRequested→ObjectUnknown9→ReconcileExhausted다.
+실제 설치 scope-worker 원래 TLS client의 cluster identity kube-system GET는 **403**이다. 개발 owner와 worker SA 권한은 별개다.
+scope 재생성/TTL 연장/Unknown 변경/광범위 RBAC/비밀 출력0·과거 Ready3을 현재 작업 입력으로 쓰지 않는다.
+source reader 첫 진단의 free disk16KiB 차이 원문 보존·독립 RO review·제품 guard 완화/외부 재실행0이다.
+제품/scripts/tests1431/native70/SQL·lock63/원본11/frozen45/history/직전 private22 SHA 보존·보존35DB0이다.
+**다음 P1-O3 개발·시험:** 정상 bounded scope-worker identity403/만료 Unknown 복구→현재 manifest에 공식 CAS source epoch/material binding.
+승인된 추가 launch 권한/당시 환경 대조→fresh held original FD·공식 actual startup/full packet·whole route/RuntimeClass handler·양 arch CNI/NP다.
+필요 node-global 현재 영향/backup/rollback/authority 대조→same GPU/독립 source/raw/head-ACK/current/철회·반환→LWS 비영 기존 정산/Credit/claim·멀티노드다.
+same P2/P3/RC·최종 전체 회귀 잔여·공급/v4 두 node 설치를 다음 작업으로 반복0·목표 축소/선택 기능/날짜 확정 없음·첫 배포판 미완료다.
+
+# v0.486 이력 — 공식 최초 whole listener 시작·기존 owner 연결 회귀
 
 [설계](runtime-kubelet-whole-resources-v0486.md)/[검증](../evidence/runtime-kubelet-whole-resources-v0486-2026-10-09.json).
 schema062·기존 pilot 보존/독립 설치457 기준·actual API/worker image455/source458·두 node v485 설치본 유지다.

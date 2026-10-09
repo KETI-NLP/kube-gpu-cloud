@@ -1,6 +1,15 @@
 # GPT-5.6-Sol High 개발 인계서
 
-## v0.486 현재 — 원래 whole owner의 공식 최초 listener 연결
+## v0.487 현재 — v4 실제 양 node 설치·현재 scope/source/launch 입력 진단
+
+[최신 상태](../../design/status.md)/[남은 티켓](04-remaining-work.md)/
+[설계](../../design/runtime-v4-node-supply-v0487.md)/[검증](../../evidence/runtime-v4-node-supply-v0487-2026-10-09.json).
+현재 ELF6/wheel7·양 capsule 공급/실제 공식 설치·CLI27/payload683·UID 정리 후 같은 readback·기존 pilot 보존이다.
+관련412 통과/신규0·전체14,119 수집만·actual daemon/GPU/비영 정산 수용0이다.
+현재 source old binding4 불일치·launch SETPCAP/NET 부재·scope Unknown13/만료36이벤트·worker identity GET403이다.
+다음 정상 bounded scope 권한/복구→공식 current CAS source epoch binding→fresh FD/actual startup/route/CNI/NP→same GPU/LWS 정산·멀티노드→P2/P3/RC다.
+
+## v0.486 이력 — 원래 whole owner의 공식 최초 listener 연결
 
 [최신 상태](../../design/status.md)/[남은 티켓](04-remaining-work.md)/
 [설계](../../design/runtime-kubelet-whole-resources-v0486.md)/[검증](../../evidence/runtime-kubelet-whole-resources-v0486-2026-10-09.json).

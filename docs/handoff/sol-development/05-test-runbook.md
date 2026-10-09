@@ -1,6 +1,19 @@
 # 05 — 개발·시험·빌드·증거 기록 실행 안내
 
-## v0.486 현재 — 공식 최초 whole listener·original FD/current/drain 회귀
+## v0.487 현재 — 실제 v4 공급/양 node 설치·현재 입력 RO 진단
+
+[설계](../../design/runtime-v4-node-supply-v0487.md)/[검증](../../evidence/runtime-v4-node-supply-v0487-2026-10-09.json).
+private `/tmp/gp487.9cUkgDrA`: build/wheels/capsule/pilot 단일 official 실행·각 arch intent/terminal/readback/UID cleanup 보존이다.
+관련 JUnit/log **412 통과/11파일/77.86초**·신규0/v4 기존42 포함·local bundled Go TEST IO3 포함/미가산·전체519파일14,119 수집만이다.
+source/read-review·scope/events·원래 worker TLS GET403·final metadata/cleanup 원문은 private600/부모700에 보존한다.
+source 진단 초기 free disk 차이 AssertionError/terminal3개와 독립 local RO review를 구분·제품 guard 완화/외부 재실행0이다.
+실제 node CLI27/arch·683 payload/46 artifact/native38/v4 확인·정리 전후 같은 SHA/inode·기존 AMD272/ARM91/source35 보존이다.
+Pod2/정책2 알려진 UID 정리·system Pod0·새 prefix/빈 stage leaf2 보존·DB/Go race/installed node pytest0·PG parent empty다.
+capsule/installer 출력 intent 존재 시 설치/삭제를 재실행하지 않는다. 관측 timeout은 기존 session으로 terminal까지 확인한다.
+현재 scope Unknown13/만료36이벤트·worker identity403·old source binding4·미승인 추가 launch 권한을 별도 정상 입력 작업으로 처리한다.
+actual daemon/route/CNI/GPU/nonzero settlement 미수용·전체 최종 회귀 미실행·보존35DB0·SQL/lock/원본문서/이력 유지다.
+
+## v0.486 이력 — 공식 최초 whole listener·original FD/current/drain 회귀
 
 [설계](../../design/runtime-kubelet-whole-resources-v0486.md)/[검증](../../evidence/runtime-kubelet-whole-resources-v0486-2026-10-09.json).
 private `/tmp/gp486.INSZedEC`: `related-tests.xml/log` 12파일386/신규42·397.02초·fail/error/skip0·경고2다.

@@ -1,6 +1,24 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
-## v0.486 현재 — 공식 whole 최초 listener 연결, 실제 활성화/GPU·전체 수용 잔여
+## v0.487 현재 — v4 공급·양 node 설치 완료, 현재 정상 입력 복구/실행 수용 잔여
+
+[설계](../../design/runtime-v4-node-supply-v0487.md)/[검증](../../evidence/runtime-v4-node-supply-v0487-2026-10-09.json).
+현재 ELF6/wheel7/양 capsule·실제 공식 v4 설치/CLI27/payload683·UID 정리 후 readback 동일을 수용했다.
+기존 pilot/capsule/source/mount 보존·primary/daemon/GPU/Unknown 변경0이다.
+관련11파일 **412 수집/실행/통과**·신규0/77.86초·전체519파일 **14,119 수집만/전수 실행0**이다.
+actual source4 old455 binding 불일치·SETPCAP/NET launch 부재·scope Unknown13/TTL 만료/36이벤트·worker identity GET403을 확인했다.
+
+1. **P1-O3 다음 개발·시험:** 기존 정상 bounded owner/operator 경로의 scope-worker cluster identity 권한/만료 Unknown lifecycle 복구.
+   알려진 UID·현재 권한/CAS/멱등·불변 감사·실패/경쟁/재시작 검증. scope 재생성/새 tenant/임의 SQL/광범위 RBAC 우회0.
+   같은 source의 공식 CAS 새 epoch/material을 현재 manifest에 연결·old455/source458 원문 보존/자동 인수0.
+   별도 질문한 SETPCAP/NET_ADMIN/NET_RAW 추가 적용0·기존 SYS/mount 재질문0·node-global 권한으로 확대0.
+   fresh held original FD/공식 same-owner actual startup/full packet·whole route/RuntimeClass handler·양 arch CNI/NP·필요 node-global 현재 영향/backup/rollback/authority 대조.
+2. same-install actual GPU/독립 source/raw/archive/head-ACK/재전송/current/철회·반환→같은 사용자 LWS 비영 기존 usage/release·원장/Credit/claim·지원 멀티노드.
+3. same P2 full offline/API·CLI·worker 사용자/권한/거절/철회/실패·복구→P3 지원/운영/장애/upgrade/backup/restore/RPO/RTO/RC·최종 전체 회귀.
+
+공급/v4 양 node 설치를 다시 다음 티켓으로 반복0·scope Unknown으로 GPU Unknown/반환 추정0·첫 배포판 미완료다.
+
+## v0.486 이력 — 공식 whole 최초 listener 연결, 실제 활성화/GPU·전체 수용 잔여
 
 [설계](../../design/runtime-kubelet-whole-resources-v0486.md)/[검증](../../evidence/runtime-kubelet-whole-resources-v0486-2026-10-09.json).
 명시 startup v4→기존 whole v3 FD·원래 connected primary/peer pidfd/current/custody·최초 listener atomic bind다.

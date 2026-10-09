@@ -1,6 +1,17 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
-## v0.486 현재 — 수동 whole listener FD 준비를 기존 공식 시작 경로에 연결
+## v0.487 현재 — 현재 공식 공급/설치 완료, 실제 입력 실패부터 정상 복구
+
+[설계](runtime-v4-node-supply-v0487.md)/[검증](../evidence/runtime-v4-node-supply-v0487-2026-10-09.json).
+별도 builder/installer/provider/회계 없이 기존 공식 경로로 현재 ELF6/wheel7·양 capsule·실제 v4 양 node 설치를 수용했다.
+기존 pilot/source/manifest/mount 보존·임시 Pod/정책 UID 정리·daemon/primary/Unknown 변경0이다.
+관련412 통과/신규0·전체14,119 수집만·actual GPU/비영 정산/첫 배포판 미완료다.
+실제 입력은 source old binding4 불일치·SETPCAP/NET 부재·scope Unknown13/만료·worker identity GET403이다.
+공급/설치를 반복하거나 scope 재생성/새 tenant/임의 SQL/광범위 RBAC로 우회하지 않는다.
+다음 기존 bounded 정상 scope identity/lifecycle 복구와 공식 current CAS source epoch binding→fresh FD/실제 whole/CNI→same GPU/LWS 정산/멀티노드→P2/P3/RC다.
+기존 SYS/mount 승인 재질문0·추가 SETPCAP/NET 질문 적용0·node-global 변경으로 확대0·선택 기능/목표 축소/근거 없는 날짜 없음이다.
+
+## v0.486 이력 — 수동 whole listener FD 준비를 기존 공식 시작 경로에 연결
 
 [설계](runtime-kubelet-whole-resources-v0486.md)/[검증](../evidence/runtime-kubelet-whole-resources-v0486-2026-10-09.json).
 첫 listener v2가 scoped v1만 내보내던 공백을 명시 whole startup v4→기존 v3로 연결했다.
