@@ -1,6 +1,27 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
-## v0.484 현재 — 두 CPU 설치 재료 완료, 실제 target·전체 수용 잔여
+## v0.485 현재 — 두 실제 node 설치 수용, actual route/GPU·전체 수용 잔여
+
+[설계](../../design/runtime-whole-node-install-v0485.md)/[검증](../../evidence/runtime-whole-node-install-v0485-2026-10-09.json).
+현재 v484 source1430 불변·v6 whole release를 두 node 새 prefix에 공식 offline installer로 각각 한 번 설치했다.
+양 node CLI27/payload683/image·46 artifact SHA/mode/owner·native version/config dump·FD 미제공 frontend 거절을 수용했다.
+Pod2/정책2 UID 조건부 정리·최종 actual 이름/UID 부재/system Pod0·정리 전후 installed readback 동일이다.
+AMD old capsule5/source35·ARM old45파일·mount/pin/partial/기존 leaf 보존·새 prefix/빈 stage leaf2만 persistent 영향이다.
+original kubelet/primary connected peer pidfd/start/ELF/socket 현재성 RO 확인·RPC0·descriptor는 닫힘·실행/source 권위 아님이다.
+관련10파일 **370 수집/실행/통과**·29.91초·fail/error/skip0·경고2·전체518파일 **14,077 수집만/전수 실행0**이다.
+installed node pytest/신규 pytest/Go race/DB 시험0·새 /tmp PG parent empty·기존 pilot/독립 제품 image455/source458 유지다.
+
+1. **P1-O3 다음 개발·시험:** fresh original held kubelet/connected primary FD·same-owner 공식 startup/full packet·현재 source-execution-manifest binding이다.
+   effective whole route/RuntimeClass handler·실제 두 arch/CNI/NP를 수용한다. snapshot FD를 재사용하거나 old source binding을 자동 인수하지 않는다.
+   node-global activation이 필요하면 당시 정확한 영향/backup/rollback과 기존 authority를 대조한 뒤 변경한다.
+2. same-install actual GPU/독립 source/raw/archive/head-ACK/current/철회·반환→같은 사용자 LWS 비영 기존 중앙 usage/release·원장/Credit/claim·지원 멀티노드다.
+   fixture/ELF/CLI/metadata/ACK/Pod/404/timeout을 fence/물리 반환/Unknown 해제 권위로 쓰지 않는다.
+3. same P2 공식 offline/API·CLI·worker 사용자/권한/거절/철회/실패/재시작 복구→P3 지원/운영/장애/upgrade/backup/restore/RPO/RTO/RC·최종 전체 회귀다.
+
+SQL/lock63·원본11/frozen45·native70/제품/runtime/중앙 회계/history/직전 private287 보존·보존35DB 접촉0이다.
+NET 추가 미답변/적용0·node-global 변경/재시작0·같은 승인 반복 질문/선택 기능/목표 축소 없음·첫 배포판 미완료다.
+
+## v0.484 이력 — 두 CPU 설치 재료 완료, 실제 target·전체 수용 잔여
 
 [설계](../../design/runtime-dependency-target-v0484.md)/[검증](../../evidence/runtime-dependency-target-v0484-2026-10-09.json).
 기존 v6/v3/wheel manifest·target CPU/CP312/ABI/libc/uv ELF·entry filename/count/SHA·host 사전 검사다.

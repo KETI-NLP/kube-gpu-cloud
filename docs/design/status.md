@@ -1,4 +1,30 @@
-# v0.484 현재 — 두 CPU offline capsule·wheel/ABI/libc/uv 검증·실제 RO host 대조
+# v0.485 현재 — 두 실제 노드 whole release offline 설치·정리 후 보존
+
+[설계](runtime-whole-node-install-v0485.md)/[검증](../evidence/runtime-whole-node-install-v0485-2026-10-09.json).
+제품 source52137a7/v484/schema062·packages/scripts/tests1430 불변·기존 pilot/독립 설치457 image455/source458 보존이다.
+두 원래 node에 v6 현재 whole release를 기존 공식 installer로 한 번씩 새 prefix에 설치했다.
+각46파일/wheel7/dependency31·payload683/native38/GPCRID05·host/installed Python3.12.3/glibc2.39다.
+실제 양 node fresh wheel/image/CLI27·전체 hash/mode/owner/payload·native version/config dump exit0·frontend FD 미제공 거절 exit2다.
+daemon/actual whole-route/CRI/GPU/독립 source/fence/반환/비영 중앙 정산 수용 아님·primary/자격/source binding 변경0이다.
+현재 권한/cluster/namespace/node UID·boot/helper UID·container·제품4 UID/spec SHA/Ready1을 단계별 재검사했다.
+동일 승인 hostPID/Unconfined/SYS_CHROOT·SYS_PTRACE·SYS_ADMIN/RO root/RW exact parent·privileged/hostNetwork/SA token/GPU0다.
+cached Never-pull toolkit·256Mi emptyDir·전용 label deny-all metadata·offline/no-index/hash 경로다.
+기존 AMD5 capsule226파일/source35·ARM old45파일·원래 mount/pin/partial·기존 leaf를 전/후/정리 후 대조했다.
+Pod2/정책2 UID 조건부 정리·Pod 부재 전 정책 유지·최종 실제 이름/UID 부재/system Pod0·양 installed readback 동일이다.
+새 영구 prefix2·빈 root0755 stage leaf2 보존·복구용 원문 local 보존·기존 journal/Unknown/DB/GPU 변경0이다.
+실제 original kubelet PID/pidfd/start/ELF SHA·live configz primary connected peer SO_PEERPIDFD/socket 현재성 RO 조회·RPC0다.
+FD는 조회 후 닫힘·raw argv/비밀 미출력·새 observer0·metadata를 실행/source 권위로 쓰지 않는다.
+초기 RO endpoint CLI 가정·namespace List/UID 진단 실패 원문 보존·새 독립 조회만 보정·설치/삭제 재진입0이다.
+관련10파일 **370 수집/실행/통과**(동일 고정 source·29.91초·fail/error/skip0·기존 경고2)다.
+전체518파일 **14,077 수집만/전수 실행0**·installed node pytest/신규 pytest/이번 Go race/DB 시험0·새 /tmp PG parent empty다.
+SQL/lock63·원본11/frozen45·native70/제품/중앙 회계/history/직전 private287 보존·새 ELF/wheel 빌드/외부 download0이다.
+실제 post metadata 두 node 정상/제품4 Ready1·원래 primary/systemd·scoped class Absent·nonterminal Pod30/42다.
+**다음 P1-O3 개발·시험:** fresh held original kubelet/primary FD·공식 same-owner startup/full packet·현재 source/실행/manifest binding이다.
+effective whole route/RuntimeClass handler·두 arch/CNI/NP·필요한 node-global fresh 영향/backup/rollback/authority 대조 후 실제 활성화다.
+same-install GPU/독립 source/raw/archive/head-ACK/current/철회·반환→같은 사용자 LWS 비영 기존 중앙 정산/Credit/claim·멀티노드→same P2/P3/RC·최종 전체 회귀다.
+NET 추가 미답변/적용0·source458 old455 자동 인수0·동일 승인 재질문/선택 기능/목표 축소/날짜·완료율 확정 없음·첫 배포판 미완료다.
+
+# v0.484 이력 — 두 CPU offline capsule·wheel/ABI/libc/uv 검증·실제 RO host 대조
 
 [설계](runtime-dependency-target-v0484.md)/[검증](../evidence/runtime-dependency-target-v0484-2026-10-09.json).
 기존 pilot/독립 설치457/schema062·image455/node471 보존·이번 새 node 설치/primary 활성화0이다.

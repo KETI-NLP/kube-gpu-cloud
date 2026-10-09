@@ -1,6 +1,14 @@
 # GPT-5.6-Sol High 개발 인계서
 
-## v0.484 현재 — 두 CPU offline 재료·실제 RO host 호환 검증
+## v0.485 현재 — 두 실제 node whole release 설치·정리 후 보존
+
+[최신 상태](../../design/status.md)/[남은 티켓](04-remaining-work.md)/
+[설계](../../design/runtime-whole-node-install-v0485.md)/[검증](../../evidence/runtime-whole-node-install-v0485-2026-10-09.json).
+양 node 공식 offline 설치/CLI27/payload683·전체 SHA·UID 정리 후 readback 동일·기존 capsule/source/mount 보존이다.
+관련370 통과·전체14,077 수집만·제품 source1430 불변·image455/source458/primary 유지·실제 GPU/정산 아님이다.
+다음 fresh held original FD·official startup/full packet·현재 binding·actual whole route/CNI/NP→same GPU/LWS 비영 정산·멀티노드→same P2/P3/RC다.
+
+## v0.484 이력 — 두 CPU offline 재료·실제 RO host 호환 검증
 
 [최신 상태](../../design/status.md)/[남은 티켓](04-remaining-work.md)/
 [설계](../../design/runtime-dependency-target-v0484.md)/[검증](../../evidence/runtime-dependency-target-v0484-2026-10-09.json).

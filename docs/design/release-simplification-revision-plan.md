@@ -1,6 +1,18 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
-## v0.484 현재 — 기존 설치기 target 검사·두 CPU 고정 재료 재사용
+## v0.485 현재 — 같은 공식 installer·두 node 실제 설치/UID 정리 수용
+
+[설계](runtime-whole-node-install-v0485.md)/[검증](../evidence/runtime-whole-node-install-v0485-2026-10-09.json).
+새 installer/provider/회계 없이 두 node의 새 immutable prefix에 기존 공식 offline installer를 한 번씩 실행했다.
+기존 AMD5/ARM1 capsule/source35/mount/partial 보존·양 installed CLI27/payload683·정리 전후 전체 SHA/readback 동일이다.
+Pod2/정책2 actual UID 정리·실제 부재 확인 뒤 empty mountpoint만 보존·지속 prefix와 Unknown/source binding은 건드리지 않았다.
+RO 연결 준비에서 endpoint CLI 명시와 namespace List/UID를 혼동한 private 진단만 보정·원문 보존·설치/삭제 반복0이다.
+실제 original kubelet/primary connected peer pidfd 지원·RPC0/current metadata·닫힌 FD는 다음 실행 권위가 아니다.
+관련370 통과/전체14,077 수집만·제품 source1430 불변·동일 승인 반복 질문/primary 변경0이다.
+다음 official same-owner startup/full packet·fresh held FD/현재 binding·actual route/CNI/NP·fresh node-global 영향/backup/rollback/authority→
+same GPU/LWS 비영 기존 중앙 정산·지원 멀티노드→same P2/P3/RC·최종 전체 회귀다. 첫 배포판/목표 유지·선택 기능/날짜 확정 없음이다.
+
+## v0.484 이력 — 기존 설치기 target 검사·두 CPU 고정 재료 재사용
 
 [설계](runtime-dependency-target-v0484.md)/[검증](../evidence/runtime-dependency-target-v0484-2026-10-09.json).
 기존 v6/v3·wheel manifest·ELF 검사로 target CPU/CP312/ABI/glibc/uv·entry 바인딩을 연결했다.
