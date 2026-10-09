@@ -1,6 +1,21 @@
 # 05 — 개발·시험·빌드·증거 기록 실행 안내
 
-## v0.501 현재 — local route/pidfd 전환·원복·유실/경쟁/controller 종료
+## v0.502 현재 — original route/fresh FD/primary·guarded Ready transport 로컬 회귀
+
+[설계/운영 경계](../../design/runtime-kubelet-handoff-v0502.md)/[검증](../../evidence/runtime-kubelet-handoff-v0502-2026-10-09.json).
+private `/tmp/gp502.b2l3pxh5`: final reviewed source1442 pins/JUnit/14파일 회귀·전체 collection·GET/configz·보존/문서 검증이다.
+관련 **530 수집/실행/통과**·신규49 포함·JUnit229.457초·fail/error/skip0·경고2다.
+전체526파일 **14,384 수집만/전수 실행0**·DB 시험/접속0·fixture parent empty·보존35DB0·actual GPU/정산0이다.
+실제 /tmp child SIGTERM/pidfd·clean interpreter os._exit79/80·16현재 조회·sealed Go/Unix CRI primary/scoped/restart 로컬 검증이다.
+root/고정 host·endpoint의 /tmp 매핑·HTTPS/Ready·namespace·domain/source/native/lifecycle 양성은 TEST·실제 kubelet/SELF/GPU 권위 아님이다.
+초기39 fixture error·32fail/11pass tuple·CLI TEST 비교·4fail/42pass custody/head/fork 오류 로그/XML/script 보존·후속46/528/529 통과 미가산이다.
+첫 runner source-pin assert stderr는 도구 출력이었으며 별도 private terminal 원문이 아님을 observation JSON에 기록했다.
+최종 constructor 누수 예방/운영 Ready에 transport 예외 전용 거절과49신규까지 같은 source 회귀·제품 guard 완화/actual mutation 재실행0이다.
+SQL·lock63/원본11/frozen45/history/native70/직전 private31 SHA 유지·actual GET 원래 제품4/node/boot/helper/endpoint 유지다.
+다음 실제 SELF cgroup 이동과 pre-placement actor custody를 기존 S1 Known 응답/held SAME SELF로 연결·실패/모호함/경쟁/재시작/uncertain drain.
+그 뒤 안정 조합 공급/CAS→한 node actual→GPU/LWS 정산→같은 P2/P3/RC·중간 helper 공급 반복/동일 승인 재질문0이다.
+
+## v0.501 이력 — local route/pidfd 전환·원복·유실/경쟁/controller 종료
 
 [설계/운영 경계](../../design/runtime-kubelet-transition-v0501.md)/[검증](../../evidence/runtime-kubelet-transition-v0501-2026-10-09.json).
 private `/tmp/gp501.TFAbnwcf`: 고정 source1441 pins/JUnit/9파일 회귀·전체 collection·공식 RKE2 원문3/version RO exec2·GET/configz·보존/문서 검증이다.

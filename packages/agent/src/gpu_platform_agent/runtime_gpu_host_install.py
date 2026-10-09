@@ -40,6 +40,7 @@ class OriginalGPUHostInstaller:
 
         if "host_bootstrap" in journal.header:
             check(type(bootstrap) is OriginalGPUNodeBootstrap)
+            check(not getattr(bootstrap, "transport_entry_only", False))
             check(bootstrap.declared == journal.header["host_bootstrap"])
             check(manager.policy.manager_sha256 == bootstrap.declared["manager"]["manager_sha256"])
             check(manager.policy.library == bootstrap.declared["manager"]["library"])

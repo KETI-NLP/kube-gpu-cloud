@@ -65,8 +65,14 @@ class OriginalGPUNodeBootstrap:
     Read-only journal inspection never constructs this port or needs its token.
     """
 
-    def __init__(self, declared, credentials):
+    def __init__(
+        self, declared, credentials, *, transport_handoff=None, transport_entry_only=False
+    ):
         self.declared = declaration(declared)
+        check(type(transport_entry_only) is bool)
+        check(not transport_entry_only or transport_handoff is not None)
+        self.transport_handoff = transport_handoff
+        self.transport_entry_only = transport_entry_only
         credentials = transport_inputs(credentials, self.declared)
         config = PilotTLSConfig(self.declared["target"], **credentials)
         self.transport = PilotKubernetesHTTPS(config)
@@ -82,6 +88,8 @@ class OriginalGPUNodeBootstrap:
             digest(config.target),
             digest(config.values),
             self.transport.http,
+            transport_handoff,
+            transport_entry_only,
         )
         self.current()
 
@@ -94,6 +102,8 @@ class OriginalGPUNodeBootstrap:
             and self.transport is self.pin[3]
             and config is self.pin[4]
             and self.transport.http is self.pin[7]
+            and self.transport_handoff is self.pin[8]
+            and self.transport_entry_only is self.pin[9]
         )  # Opaque ports cannot satisfy an original pin through overloaded equality.
         check(
             self.pin
@@ -106,9 +116,16 @@ class OriginalGPUNodeBootstrap:
                 digest(config.target),
                 digest(config.values),
                 self.transport.http,
+                self.transport_handoff,
+                self.transport_entry_only,
             )
         )
         check(config.target == self.declared["target"] == self.transport.target)
+        if self.transport_handoff is not None:
+            from gpu_platform_agent.runtime_kubelet_transition import OriginalKubeletRouteHandoff
+
+            check(type(self.transport_handoff) is OriginalKubeletRouteHandoff)
+            self.transport_handoff.current(self.declared, entry_only=self.transport_entry_only)
         if self.credential_pin is not None:
             fd, pin = self.credential_pin
             check(file_identity(os.fstat(fd)) == pin)
@@ -184,7 +201,13 @@ class OriginalGPUNodeBootstrap:
         check(node["status"]["nodeInfo"]["bootID"] == target["boot_id"])
         check(node["spec"].get("unschedulable", False) is False)
         ready = [c["status"] for c in node["status"]["conditions"] if c["type"] == "Ready"]
-        check(ready == ["True"])
+        # Health of the endpoint being bootstrapped cannot grant or deny its
+        # own initial transport. Only the original route/held-FD guard enables
+        # this branch; normal bootstrap and EVERY user/native gate are intact.
+        check(
+            ready == ["True"]
+            or (self.transport_handoff is not None and ready in (["False"], ["Unknown"]))
+        )
         self._local()
         return identities, target["node_uid"], target["boot_id"]
 

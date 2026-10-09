@@ -131,7 +131,7 @@ class OriginalKubeletResources:
     it never connects, discovers a peer, changes flags or closes either original.
     """
 
-    def __init__(self, value, custody, *, primary=None):
+    def __init__(self, value, custody, *, primary=None, kubelet_handle=None):
         self.stack, self.listener, self.kubelet = ExitStack(), None, None
         self.primary, self.primary_pin = primary, None
         self.pid, self.closed = os.getpid(), False
@@ -162,9 +162,17 @@ class OriginalKubeletResources:
             directory, self.leaf = self.path.rsplit("/", 1)
             self.directory_fd = self.stack.enter_context(opened(directory, directory=True))
             self.parent.matches(self.directory_fd)
+            if kubelet_handle is not None:
+                check(type(kubelet_handle) is KernelProcessHandle)
+                check(kubelet_handle.inspect() == identity(value["kubelet"]["identity"]))
             self.kubelet = self.stack.enter_context(
-                KernelProcessHandle(identity(value["kubelet"]["identity"]))
+                KernelProcessHandle(
+                    identity(value["kubelet"]["identity"]),
+                    **({"kernel_fd": kubelet_handle.fd} if kubelet_handle is not None else {}),
+                )
             )
+            if kubelet_handle is not None:
+                check(kubelet_handle.inspect() == self.kubelet.inspect())
             self.kubelet.inspect()
             # ELF and custody errors before creating even the metadata socket.
             with sealed_binary(value["frontend"]["binary"], value["frontend"]["binary_sha256"]):
@@ -286,18 +294,30 @@ class OriginalKubeletResources:
         self.close()
 
 
-def run(command, path):
+def run(command, path, *, route_directory=None, kubelet_fd=None, kubelet_identity=None):
     runtime = execution = owner = thread = view = None
     previous = {}
     errors = []
     stop = threading.Event()
     try:
         check(command in COMMANDS)
+        handoff_args = (route_directory, kubelet_fd, kubelet_identity)
+        check(all(v is None for v in handoff_args) or all(v is not None for v in handoff_args))
         with ExitStack() as stack:
             custody = _Custody(stack)
             raw = decode_json(custody.retain(path, 2 * 1024**2), PROFILE)
             value, startup, options, policy = inputs(raw)
             declared_profile = value["profile"]
+            handoff = fresh = None
+            if route_directory is not None:
+                from gpu_platform_agent.runtime_kubelet_transition import (
+                    OriginalKubeletRouteHandoff,
+                )
+
+                check(command == "--serve-kubelet")
+                check(identity(kubelet_identity) == identity(value["kubelet"]["identity"]))
+                handoff = OriginalKubeletRouteHandoff(route_directory, value, startup, kubelet_fd)
+                stack.callback(handoff.close)
             if command == "--inspect-kubelet":
                 print(
                     canonical(
@@ -317,7 +337,12 @@ def run(command, path):
             # Approved host entry reuses subject/scope/access check BEFORE
             # namespace effects. No discovery or new view/credential provider.
             if policy is not None:
-                view = enter(startup, policy, admission=True)
+                view = enter(
+                    startup,
+                    policy,
+                    admission=True,
+                    **({"transport_handoff": handoff} if handoff is not None else {}),
+                )
                 stack.callback(view.__exit__, None, None, None)
             custody.approve(identity(value["actor"]))
             primary = None
@@ -334,13 +359,25 @@ def run(command, path):
                 check(
                     dict(device=pin[1], inode=pin[2], mode=pin[3]) == raw_primary["descriptor_pin"]
                 )
+            if handoff is not None:
+                fresh = stack.enter_context(
+                    KernelProcessHandle(
+                        identity(value["kubelet"]["identity"]), kernel_fd=handoff.fd
+                    )
+                )
+                handoff.bind(custody, fresh, primary)
             resources = None
             if value["profile"] == BOUND_PROFILE:
                 resources = stack.enter_context(OriginalKubeletResources(value, custody))
                 value = resources.inherited()
             elif value["profile"] == WHOLE_BOUND_PROFILE:
                 resources = stack.enter_context(
-                    OriginalKubeletResources(value, custody, primary=primary)
+                    OriginalKubeletResources(
+                        value,
+                        custody,
+                        primary=primary,
+                        **({"kubelet_handle": fresh} if handoff is not None else {}),
+                    )
                 )
                 value = resources.inherited()
             p, bound_listener = value["kubelet"], value["listener"]
@@ -371,7 +408,13 @@ def run(command, path):
             custody.current()
             if resources is not None:
                 resources.current()
-            journal, manager, host, daemon = _configured(startup, readonly=False)
+            if handoff is not None:
+                handoff.current()
+            journal, manager, host, daemon = _configured(
+                startup,
+                readonly=False,
+                **({"transport_handoff": handoff} if handoff is not None else {}),
+            )
             for obj in (journal, manager, host):
                 stack.callback(obj.close)
             for sig in (signal.SIGINT, signal.SIGTERM):
@@ -381,9 +424,13 @@ def run(command, path):
                 execution = OriginalGPUHostExecution(runtime, startup["execution"])
                 runtime.start(**daemon)
                 custody.current()
+                if handoff is not None:
+                    handoff.current()
                 if view is not None:
                     view.current()
                 execution.prepare()  # NEVER eagerly Run/Create/Start on behalf of kubelet.
+                if handoff is not None:
+                    handoff.current()
                 assert runtime.owner is not None
                 owner = OriginalKubeletFrontend(
                     execution,
@@ -398,10 +445,14 @@ def run(command, path):
                 )
                 ingress = owner.start()
                 custody.current()
+                if handoff is not None:
+                    handoff.current()
 
                 def serve():
                     try:
                         while not stop.is_set():
+                            if handoff is not None:
+                                handoff.current()
                             owner.current()
                             if primary is None:
                                 ingress.handle_once()
@@ -431,6 +482,8 @@ def run(command, path):
                 )
                 while not stop.wait(0.2):
                     custody.current()
+                    if handoff is not None:
+                        handoff.current()
                     if resources is not None:
                         resources.current()
                     owner.current()

@@ -622,7 +622,7 @@ def _journal_inputs(value):
     return args
 
 
-def _configured(value, *, readonly):
+def _configured(value, *, readonly, transport_handoff=None):
     """Closed independently supplied installation file, never HTTP/tenant input."""
     from gpu_platform_evidence.allocation_lifecycle import NodeScope
 
@@ -636,6 +636,10 @@ def _configured(value, *, readonly):
     )
 
     value, options = _startup_inputs(value)
+    check(
+        transport_handoff is None
+        or (not readonly and value.get("profile") == BOOTSTRAP_STARTUP_PROFILE)
+    )
     # A predictable missing launch capability must not create an S1/header or
     # consume FIRST custody. This is deny-only and the original process still
     # rechecks at launch. Read-only/Owned paths need no NEW launch envelope.
@@ -655,7 +659,13 @@ def _configured(value, *, readonly):
 
             # Scope/subject/access before even opening the writable host store.
             bootstrap = OriginalGPUNodeBootstrap(
-                args["host_bootstrap"], value["bootstrap_credentials"]
+                args["host_bootstrap"],
+                value["bootstrap_credentials"],
+                **(
+                    {"transport_handoff": transport_handoff}
+                    if transport_handoff is not None
+                    else {}
+                ),
             )
     journal = S1InstallJournal(**args, read_only=readonly)
     manager = host = None
@@ -706,9 +716,9 @@ def main(argv=None):
         and len(argv) == 2
         and argv[0] in {"--inspect-kubelet", "--serve-kubelet"}
     ):
-        from gpu_platform_agent.runtime_kubelet_command import run
+        from gpu_platform_agent.runtime_kubelet_command import run as run_kubelet
 
-        return run(argv[0], argv[1])
+        return run_kubelet(argv[0], argv[1])
     if (
         type(argv) is list
         and len(argv) == 2

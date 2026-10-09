@@ -38,16 +38,22 @@ def inputs(value):
     return startup, options, policy
 
 
-def enter(startup, policy, *, admission):
+def enter(startup, policy, *, admission, transport_handoff=None):
     """Before any writable S1/manager/workers; Owned cleanup needs no token."""
     check(type(policy) is OriginalCgroupViewPolicy and type(admission) is bool)
+    check(admission or transport_handoff is None)
     if admission:
         from gpu_platform_agent.runtime_gpu_host_bootstrap import OriginalGPUNodeBootstrap
 
         # Fresh subject/access/UID/boot BEFORE the namespace effect. Startup
         # constructs its own retained concrete port and rechecks AFTER entry.
+        kwargs = (
+            dict(transport_handoff=transport_handoff, transport_entry_only=True)
+            if transport_handoff is not None
+            else {}
+        )
         OriginalGPUNodeBootstrap(
-            startup["journal"]["host_bootstrap"], startup["bootstrap_credentials"]
+            startup["journal"]["host_bootstrap"], startup["bootstrap_credentials"], **kwargs
         )
     view = OriginalCgroupView(policy)
     view.__enter__()

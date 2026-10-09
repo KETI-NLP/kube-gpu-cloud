@@ -1,6 +1,18 @@
 # GPT-5.6-Sol High 개발 인계서
 
-## v0.501 현재 — 원래 FD 종료 요청·파일/운영 원복·현재 route metadata 검사
+## v0.502 현재 — 원래 fresh FD/v4 whole transport 연결·SELF 실제 기동 경계 잔여
+
+[최신 상태](../../design/status.md)/[남은 티켓](04-remaining-work.md)/
+[설계](../../design/runtime-kubelet-handoff-v0502.md)/[검증](../../evidence/runtime-kubelet-handoff-v0502-2026-10-09.json).
+기존 transition serve/v4/private custody/first listener/host·Owned 재사용·새 profile/source/journal/회계/SQL0이다.
+원래 route/exited 기록/defaults/current scope·held fresh pidfd·full actor/connected primary 대조·원래 FD와 uncertain stack 보존이다.
+정상 Ready/현재 권한/user/native 심사 유지·guarded transport에만 NotReady/Unknown 순환 분리·entry-only host 거절이다.
+관련530/14파일 통과·신규49·전체14,384/526파일 수집만·DB0·실제 GET만/host·권한·source 변경0이다.
+root/path/HTTPS/namespace/native/lifecycle 양성은 TEST·현재 SELF cgroup 이동 이후 actor custody는 미연결·실제 최초 기동/GPU 완료 아님이다.
+다음 SAME SELF/기존 S1 Known creator 응답/custody 연결·실패/경쟁/재시작→안정 조합 official 공급/binding→한 node actual→GPU/LWS 정산·멀티노드→같은 P2/P3/RC다.
+기존 SYS/mount/RBAC 재질문0·중간 helper별 공급/CAS 반복0·Unknown 강제 해제0·첫 배포판 미완료다.
+
+## v0.501 이력 — 원래 FD 종료 요청·파일/운영 원복·현재 route metadata 검사
 
 [최신 상태](../../design/status.md)/[남은 티켓](04-remaining-work.md)/
 [설계](../../design/runtime-kubelet-transition-v0501.md)/[검증](../../evidence/runtime-kubelet-transition-v0501-2026-10-09.json).

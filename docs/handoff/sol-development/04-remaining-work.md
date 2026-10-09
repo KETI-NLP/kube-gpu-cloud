@@ -1,6 +1,26 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
-## v0.501 현재 — 파일·종료 요청·운영 원복 연결 완료·fresh whole 시작 잔여
+## v0.502 현재 — fresh FD/v4 transport 연결 완료·같은 SELF custody 먼저 교정
+
+[설계](../../design/runtime-kubelet-handoff-v0502.md)/[검증](../../evidence/runtime-kubelet-handoff-v0502-2026-10-09.json).
+원래 route/exited 기록·fresh held pidfd·실제 actor custody/이미 연결된 primary→기존 v4 first whole 경로를 연결했다.
+정상 Ready/권한/user/native 심사 유지·guarded transport의 Ready 순환만 분리·entry-only host 거절/uncertain FD 보존이다.
+관련530/14파일 통과·신규49·전체14,384/526파일 수집만·actual GET만/host writes0·DB/보존35DB0이다.
+
+1. **P1-O3 다음 개발·시험:** 기존 S1의 원래 Known creator 응답/held kernel SAME SELF 배치와 actor custody 연결.
+   runtime.start의 parent/creator는 같은 실행자를 SELF cgroup으로 이동한다. 현재 pre-placement full actor 검사는 그 후 거절될 수 있다.
+   lifecycle 긍정은 TEST·이 실제 이동/최초 기동 완료를 증명하지 않는다. 정확 PID/start/UID/GID/boot/ELF/namespaces·plan/확정 응답·현재 권한을 유지한다.
+   실패/모호한 응답/foreign cgroup/경쟁/재시작/불확실 drain·old identity/PID adoption 거절 시험·별도 journal/상태 권위0이다.
+2. 이를 교정한 안정 조합을 기존 whole builder/wheel/v6 capsule 공급·동일 source4 official material/current CAS로 한 번 결속한다.
+   중간 helper별 설치/CAS 반복0·옛 listener 인수/전체 RKE2/containerd 재시작 추론0·원래 defaults/containerd/NVIDIA/DB/PVC/pilot 보존이다.
+   새 kubelet.conf.d RW/SETPCAP·NET_ADMIN·NET_RAW/한 node 재기동·공유 Pod30/42는 아직 미적용·기존 SYS/mount/RBAC 재질문0이다.
+   새 변경분/current 권한/backup/rollback 대조 뒤 한 node actual 전환/공백/pass-through/실패 원복을 수용한다.
+3. RuntimeClass/full native packet/양 arch CNI·NP→GPU/독립 raw/archive/headACK/재전송/current/철회·반환→same-user LWS 비영 기존 정산·멀티노드.
+4. 같은 설치 P2 offline/API·CLI·worker 사용자/권한/복구→P3 배포/장애/upgrade/backup/restore/RPO/RTO/RC·최종 전체 회귀.
+
+로컬 kernel/Go/HTTP·lifecycle TEST를 actual GPU 권위로 승격0·완료 identity/worker/옛 CAS 반복0·Unknown/Credit/slot 강제 해제0·첫 배포판 미완료다.
+
+## v0.501 이력 — 파일·종료 요청·운영 원복 연결 완료·fresh whole 시작 잔여
 
 [설계](../../design/runtime-kubelet-transition-v0501.md)/[검증](../../evidence/runtime-kubelet-transition-v0501-2026-10-09.json).
 기존 route/concrete bootstrap/held pidfd로 activate/observe/restore/check·원래 SIGTERM1회/유실 재전송0·최소 root rollback·fresh endpoint/Ready 재검사를 구현했다.

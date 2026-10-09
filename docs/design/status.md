@@ -1,4 +1,27 @@
-# v0.501 현재 — 원래 pidfd 전환/운영 원복 CLI·로컬 회귀 완료
+# v0.502 현재 — 원래 route/fresh FD→기존 v4 whole transport 연결·SELF 경계 잔여
+
+[설계](runtime-kubelet-handoff-v0502.md)/[검증](../evidence/runtime-kubelet-handoff-v0502-2026-10-09.json).
+schema062·기존 transition serve/v4/private custody/first listener/host/execution/Owned 재사용·새 profile/source/journal/회계/SQL0이다.
+원래 activate exited 기록/published bytes/defaults/scope·explicit fresh held pidfd duplicate·full kernel actor/connected primary를 listener/S1 전 대조한다.
+정상 bootstrap Ready=True 유지·concrete original guard의 transport에만 False/Unknown 분리·현재 subject/access/UID/boot 및 user/native 심사 불변이다.
+운영 activate/check의 Ready 검증에는 transport-only/entry-only port를 거절·transport 허용을 Ready 복구 완료로 표시0이다.
+host namespace 전 entry-only와 후 bound port 분리·entry-only host installer 거절·불확실 drain은 원래 guard/FD/custody/primary 보존이다.
+관련14파일 **530 수집/실행/통과**·신규49 포함·JUnit229.457초·fail/error/skip0·경고2·초기46/중간528·529 미가산이다.
+전체526파일 **14,384 수집만/전수 실행0**·DB 시험/접속0·fixture parent empty·보존35DB0·actual GPU/정산0이다.
+실제 /tmp child pidfd/SIGTERM·clean interpreter os._exit79/80·16현재 조회·sealed Go/Unix CRI primary/scoped/restart는 로컬이다.
+root/고정 path 매핑·HTTPS/Ready·namespace·source/native/domain/lifecycle 양성은 TEST·actual kubelet/whole GPU 수용으로 표시0이다.
+실제 GET/configz만·제품4 원래 UID/spec/Ready1/node/boot/helper/기존 endpoint 유지·host/Pod exec/권한/source/epoch/DB 변경0이다.
+source1442·기존1435/native70/SQL·lock63/원본11/frozen45/history/직전 private31 SHA 유지·6모듈 수정/신규 test1·실제 공급0이다.
+초기 fixture 경계/tuple-JSON 비교/TEST custody·head·fork 실패 및 source-pin 검토 오류 원문 보존·제품 guard 완화/actual mutation 재실행0이다.
+최종 검토의 constructor 입력 검증→duplicate 순서/실패 FD 누수 예방까지 최종 회귀에 포함했다.
+**현재 잔여:** 기존 host.start의 확정 SELF cgroup 배치와 pre-placement full actor custody가 아직 연결되지 않아 실제 최초 기동이 거절될 수 있다.
+**다음 P1-O3 개발·시험:** 기존 S1 원래 Known creator 응답/held kernel SAME SELF→actor custody 연결·정확 incarnation/현재 권한·실패/모호함/foreign cgroup/경쟁/재시작/불확실 drain.
+이를 교정한 안정 조합만 기존 whole builder/wheel/v6 공급·동일 source4 official CAS로 묶는다·중간 helper별 공급/CAS 반복0이다.
+새 kubelet.conf.d RW/SETPCAP·NET_ADMIN·NET_RAW/한 node 재기동·공유 Pod30/42 영향은 적용하지 않았다·기존 승인 SYS/mount/RBAC 재질문0이다.
+이후 한 node actual 전환/공백/pass-through/실패 원복·RuntimeClass/full packet/양 arch CNI·NP→GPU/독립 원문/반환→same-user LWS 비영 기존 정산·멀티노드→같은 P2/P3/RC·최종 전체 회귀다.
+완료 identity/named worker/옛 CAS 반복0·Unknown/Credit/slot 강제 해제0·첫 배포판 미완료다.
+
+# v0.501 이력 — 원래 pidfd 전환/운영 원복 CLI·로컬 회귀 완료
 
 [설계](runtime-kubelet-transition-v0501.md)/[검증](../evidence/runtime-kubelet-transition-v0501-2026-10-09.json).
 schema062·기존 route 파일 custody/operation 기록·concrete bootstrap/current 권한·held kernel pidfd 재사용·별도 회계/journal/SQL/lock/native 변경0이다.

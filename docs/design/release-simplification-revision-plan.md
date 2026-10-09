@@ -1,6 +1,18 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
-## v0.501 현재 — 새 실행 승인과 최소 운영 원복 분리·기존 file/FD 계약 재사용
+## v0.502 현재 — transport Ready 순환 분리·새 profile 없이 기존 v4/FD 재사용
+
+[설계](runtime-kubelet-handoff-v0502.md)/[검증](../evidence/runtime-kubelet-handoff-v0502-2026-10-09.json).
+현재 original route/exited 기록/held fresh FD·private actor/connected primary guard로 기존 v4 first whole 경로를 연결했다.
+일반 bootstrap Ready=True/현재 권한/native 심사 유지·concrete guarded transport만 False/Unknown 허용·namespace entry-only를 host에서 거절한다.
+새 source/profile/journal/회계/SQL0·uncertain original stack/FD 보존·listener/PID 인수/primary reconnect0이다.
+관련530/14파일 통과·신규49·전체14,384 수집만·실제 GET만·host/권한/source/DB/GPU 변경0이다.
+추가 검토: 실제 SELF 배치로 cgroup이 바뀌면 현재 pre-placement actor custody가 거절될 수 있다·TEST lifecycle 성공을 실제 기동으로 표시0이다.
+다음 필수 수정은 기존 S1 Known creator 응답/held SAME SELF와 custody의 한 번뿐인 연결·모호함/foreign/경쟁/재시작 시험이다.
+이후 안정 조합만 official 공급/current source CAS·중간 helper별 반복 설치0·같은 SYS/mount/RBAC 승인 재질문0이다.
+새 host 경로/caps/공유 영향 대조→한 node actual→GPU/LWS 정산·멀티노드→같은 P2/P3/RC 목표 유지·첫 배포판 미완료·선택 기능/Unknown 강제 해제0이다.
+
+## v0.501 이력 — 새 실행 승인과 최소 운영 원복 분리·기존 file/FD 계약 재사용
 
 [설계](runtime-kubelet-transition-v0501.md)/[검증](../evidence/runtime-kubelet-transition-v0501-2026-10-09.json).
 기존 route operation/immutable 기록·concrete bootstrap/현재 권한·원래 held pidfd로 전환/원복을 연결·별도 journal/source/회계0이다.

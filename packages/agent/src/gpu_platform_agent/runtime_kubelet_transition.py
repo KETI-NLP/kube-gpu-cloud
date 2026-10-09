@@ -68,11 +68,17 @@ def compatible(original, retained):
     # No supervisor/path discovery. Expected parent PID metadata is NOT proof
     # of the supervisor's incarnation. The explicit fresh process is checked.
     keys = ("parent_pid", "boot_id", "uid", "gid", "executable_sha256", "cgroup", "namespaces")
-    check(all(original[k] == retained[k] for k in keys))
+    # Kernel dataclasses use tuples; immutable JSON records use arrays. Compare
+    # their SAME canonical values, not Python container representation.
+    check(canonical({k: original[k] for k in keys}) == canonical({k: retained[k] for k in keys}))
 
 
 def bootstrap_current(bootstrap, value):
     check(type(bootstrap) is OriginalGPUNodeBootstrap)
+    # Operational Ready/configz verification must NEVER reuse the guarded
+    # transport-only health exception, even from a trusted direct caller.
+    check(getattr(bootstrap, "transport_handoff", None) is None)
+    check(not getattr(bootstrap, "transport_entry_only", False))
     target = bootstrap.declared["target"]
     check(all(target[k] == value[k] for k in ("cluster_uid", "node_uid", "boot_id")))
     bootstrap.current()  # Existing current subject/access/node UID/boot/Ready.
@@ -335,9 +341,148 @@ def check_ready(directory, direction, bootstrap, handle):
         return result
 
 
+class OriginalKubeletRouteHandoff:
+    """Deny-only transport handoff, not user/native execution admission.
+
+    Own a duplicate of the caller's already held fresh pidfd. Before the
+    approved cgroup-view entry only fdinfo/incarnation declaration is checked;
+    bind MUST check the full kernel identity, private actor custody and the
+    already connected primary AFTER entry and BEFORE listener/S1 effects.
+    An entry-only bootstrap cannot be installed as a host bootstrap.
+    """
+
+    def __init__(self, directory, value, startup, fd):
+        from gpu_platform_agent.runtime_gpu_host_runtime import BOOTSTRAP_STARTUP_PROFILE
+        from gpu_platform_agent.runtime_kubelet_command import WHOLE_BOUND_PROFILE
+
+        root()
+        check(value["profile"] == WHOLE_BOUND_PROFILE)
+        check(startup["profile"] == BOOTSTRAP_STARTUP_PROFILE)
+        check(fd not in {value["primary"]["fd"], value["primary"]["peer_fd"]})
+        fd_pin(fd)
+        self.closed = False
+        self.pid = os.getpid()
+        self.directory = str(directory)
+        self.directory_pin = DirectoryPin.capture(self.directory)
+        self.value = json.loads(canonical(value))
+        self.declared = json.loads(canonical(startup["journal"]["host_bootstrap"]))
+        self.bound = None
+        self.bound_pin = None
+        # Validate/copy the read-only inputs BEFORE owning a new descriptor.
+        # Every operation after a successful dup is inside the cleanup guard.
+        self.fd = os.dup(fd)
+        try:
+            with locked(self.directory) as (own, plan):
+                self.directory_pin.matches(own)
+                check(plan["host"] == str(route.HOST))
+                self.plan_sha256 = plan["sha256"]
+                event = intent_record(own, plan, "activate")
+                check(route.exists(own, "activate-signal-exited.json"))
+                fresh = identity(self.value["kubelet"]["identity"])
+                compatible(asdict(fresh), event["original"])
+                check(fresh.pid not in {1, self.pid})
+                check(
+                    (fresh.pid, fresh.start_ticks)
+                    != (event["original"]["pid"], event["original"]["start_ticks"])
+                )
+                self.fd_identity = fd_pin(self.fd)
+                check(self.fd_identity != event["pidfd_pin"])
+                check(plan["endpoint"] == "unix://" + self.value["listener"]["path"])
+            self.pin = (
+                self.pid,
+                self.fd,
+                self.directory,
+                self.directory_pin,
+                self.plan_sha256,
+                canonical(self.value),
+                canonical(self.declared),
+                canonical(self.fd_identity),
+            )
+            self.current(entry_only=True)
+        except BaseException:
+            self.close()
+            raise
+
+    def current(self, declared=None, *, entry_only=False):
+        root()
+        check(not self.closed and self.pid == os.getpid() and type(entry_only) is bool)
+        check(
+            self.pin
+            == (
+                os.getpid(),
+                self.fd,
+                self.directory,
+                self.directory_pin,
+                self.plan_sha256,
+                canonical(self.value),
+                canonical(self.declared),
+                canonical(self.fd_identity),
+            )
+        )
+        if declared is not None:
+            check(canonical(declared) == canonical(self.declared))
+        fresh = identity(self.value["kubelet"]["identity"])
+        check(fd_pin(self.fd) == self.fd_identity)
+        poll = select.poll()
+        poll.register(self.fd, select.POLLIN)
+        check(not poll.poll(0))
+        info = Path(f"/proc/self/fdinfo/{self.fd}").read_text().splitlines()
+        check([s.split()[1] for s in info if s.startswith("Pid:")] == [str(fresh.pid)])
+        with locked(self.directory) as (own, plan):
+            self.directory_pin.matches(own)
+            check(plan["sha256"] == self.plan_sha256)
+            target = self.declared["target"]
+            check(all(target[k] == plan[k] for k in ("cluster_uid", "node_uid", "boot_id")))
+            check(plan["boot_id"] == Path("/proc/sys/kernel/random/boot_id").read_text().strip())
+            check(route.snapshot(Path(plan["host"])) == plan["expected"])
+            event = intent_record(own, plan, "activate")
+            check(route.exists(own, "activate-signal-exited.json"))
+            compatible(asdict(fresh), event["original"])
+            with route.operation(self.directory) as (_, destination, _):
+                route_current(own, destination, plan, "activate")
+        check(entry_only or self.bound is not None)
+        if self.bound is not None:
+            from gpu_platform_agent.runtime_host_owned_command import _Custody
+            from gpu_platform_agent.runtime_kubelet_frontend import primary_pin
+
+            check(self.bound is self.bound_pin)
+            custody, handle, primary, pin = self.bound
+            check(type(custody) is _Custody and type(handle) is KernelProcessHandle)
+            custody.current()
+            check(custody.actor == identity(self.value["actor"]))
+            check(handle.inspect() == fresh and fd_pin(handle.fd) == self.fd_identity)
+            check(primary_pin(primary) == pin)
+
+    def bind(self, custody, handle, primary):
+        from gpu_platform_agent.runtime_host_owned_command import _Custody
+        from gpu_platform_agent.runtime_kubelet_frontend import primary_pin
+
+        self.current(entry_only=True)
+        check(self.bound is None and type(custody) is _Custody)
+        check(type(handle) is KernelProcessHandle)
+        custody.current()
+        check(custody.actor == identity(self.value["actor"]))
+        check(handle.inspect() == identity(self.value["kubelet"]["identity"]))
+        check(fd_pin(handle.fd) == self.fd_identity)
+        pin = primary_pin(primary)
+        check(pin[-1] == identity(self.value["primary"]["identity"]))
+        check(
+            dict(device=pin[1], inode=pin[2], mode=pin[3])
+            == self.value["primary"]["descriptor_pin"]
+        )
+        self.bound = custody, handle, primary, pin
+        self.bound_pin = self.bound
+        self.current()
+
+    def close(self):
+        if not self.closed:
+            self.closed = True
+            os.close(self.fd)  # Never close the caller's borrowed original FD.
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("action", choices=("activate", "restore", "observe", "check"))
+    parser.add_argument("action", choices=("activate", "restore", "observe", "check", "serve"))
     parser.add_argument("--directory", type=Path, required=True)
     parser.add_argument("--inputs", type=Path, required=True)
     parser.add_argument("--direction", choices=sorted(DIRECTIONS))
@@ -351,7 +496,9 @@ def main():
         check(
             type(raw) is dict
             and set(raw)
-            == {"profile", "kubelet"} | ({"bootstrap", "credentials"} if needs_bootstrap else set())
+            == {"profile", "kubelet"}
+            | ({"bootstrap", "credentials"} if needs_bootstrap else set())
+            | ({"startup_file"} if args.action == "serve" else set())
         )
         check(raw["profile"] == PROFILE)
         check((args.direction is not None) == (args.action in {"observe", "check"}))
@@ -360,7 +507,21 @@ def main():
         p = raw["kubelet"]
         check(type(p) is dict and set(p) == {"fd", "identity"})
         fd_pin(p["fd"])
-        if args.action == "observe":
+        if args.action == "serve":
+            from gpu_platform_agent.runtime_kubelet_command import run
+
+            path_parts(raw["startup_file"])
+            # The existing command retains the original private file itself.
+            # No outer context closes resources retained by uncertain drain.
+            result = run(
+                "--serve-kubelet",
+                raw["startup_file"],
+                route_directory=args.directory,
+                kubelet_fd=p["fd"],
+                kubelet_identity=p["identity"],
+            )
+            raise SystemExit(result)
+        elif args.action == "observe":
             with locked(args.directory) as (own, value):
                 check(
                     canonical(asdict(identity(p["identity"])))
