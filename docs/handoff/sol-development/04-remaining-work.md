@@ -1,6 +1,27 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
-## v0.481 현재 — 공통 unary 연결, 장기 이벤트·실제 수용 잔여
+## v0.482 현재 — 장기 두 feed 로컬 연결, current 배포·실제 GPU 수용 잔여
+
+[설계](../../design/runtime-kubelet-events-v0482.md)/[검증](../../evidence/runtime-kubelet-events-v0482-2026-10-09.json).
+로컬 완료: GetContainerEvents→원래 Go primary/same Python owner/scoped read·기존 current/Owned `state`다.
+GPCRID05·짧은 IPC·capacity1 queue·primary 첫 bytes 동일성/phase·current/원래 ID·취소/EOF/거절·동시 Stop/restart·fallback0이다.
+관련27파일 **897 수집/실행/통과**(신규44=정책28/연결15/Owned1·단일 최종 source·696.32초·fail/error/skip0·기존 deprecation 경고2)다.
+포함 Go race35(helper1)/101·신규3/15·2패키지·Python 수에 미가산·amd64/arm64 offline compile만이다.
+전체516파일 **13,986 수집만/전수 실행0**·installed node pytest/DB 시험0·새 /tmp PG parent empty다.
+
+1. **P1-O3 다음 개발·시험:** 모든 current helper inventory/pair/capsule/tamper 수용을 연결한다.
+   역사 profile을 조용히 확장하지 않고 exact 새 설치/소스·helper pair를 검증한다.
+   actual original kubelet/effective route·두 architecture/CNI/NP·node-global fresh exact 영향/backup/rollback을 기존 pilot 보존과 대조한다.
+   이번은 actual primary 활성화0·whole-route/실제 GPU/fence/반환/중앙 정산 수용 아님이다.
+2. same-install actual GPU/독립 source/raw/head-ACK/current·철회/물리 반환→같은 사용자 LWS 비영 기존 중앙 usage/release·원장/Credit/claim·멀티노드다.
+   source458 old455 자동 인수0·fixture/event/ACK/EOF/404/Pod/timeout을 fence/물리 반환/Unknown 해제 권위로 쓰지 않는다.
+3. same P2 완전 offline/API·CLI·worker 사용자/권한/실패/복구→P3 지원 범위·운영/장애/restore/RPO/RTO/RC·최종 전체 회귀다.
+
+이번 cluster/실행 host/제품·보존35DB/GPU/source/자격 접촉·변경0·새 /tmp PG parent empty·DB 시험0이다.
+SQL/lock63·원본11/frozen45·old native66/원래 primary/중앙 회계/history/직전 private30 보존이다.
+NET 추가 미답변/적용0·동일 승인 재질문/선택 기능/목표 축소 없음·첫 배포판 미완료다.
+
+## v0.481 이력 — 공통 unary 연결, 장기 이벤트·실제 수용 잔여
 
 [설계](../../design/runtime-kubelet-unary-v0481.md)/[검증](../../evidence/runtime-kubelet-unary-v0481-2026-10-09.json).
 로컬 완료: 공통 unary9·exact stats2→원래 Go primary/same owner/query/Owned·GPCRID04다.

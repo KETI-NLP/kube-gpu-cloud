@@ -57,6 +57,7 @@ WHOLE_READS = tuple(
         "ListPodSandboxMetrics",
     )
 )
+STREAM_READS = (RUNTIME + "GetContainerEvents",)
 
 
 def _pod_read(name):
@@ -68,6 +69,7 @@ def _pod_read(name):
         "Status",
         "ListMetricDescriptors",
         "ListPodSandboxMetrics",
+        "GetContainerEvents",
     }
 
 
@@ -172,7 +174,7 @@ def _current(frame, original, selected, operations):
 
 def review_read(frame, method):
     """Fresh ORIGINAL Owned state review only; does not repeat any native query."""
-    check(type(frame) is OriginalGPUHostExecution and method in READS + WHOLE_READS)
+    check(type(frame) is OriginalGPUHostExecution and method in READS + WHOLE_READS + STREAM_READS)
     check(frame.pid == os.getpid())
     with frame.lock:
         frame._local()

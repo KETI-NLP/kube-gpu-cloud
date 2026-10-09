@@ -113,6 +113,20 @@ def request(method, timeout=0, cid=None):
     return owned.wire(q)
 
 
+def test_original_stream_state_review_after_revoke_never_issues_or_releases_native(retained):
+    ingress, frame, _, state, calls, permissions, _ = retained
+    method = "/runtime.v1.RuntimeService/GetContainerEvents"
+    frame.source.current = lambda: (_ for _ in ()).throw(ValueError("TEST-revoked"))
+    before = ingress.responses_pin
+    owned.review_read(frame, method)
+    assert {cid for cid, _, _ in permissions} == {"1" * 64, "2" * 64}
+    assert all(operation == "state" for _, operation, _ in permissions)
+    state["permission"] = False
+    with pytest.raises(KubeletOwnedPermissionDenied):
+        owned.review_read(frame, method)
+    assert not calls and before == ingress.responses_pin and not frame.retiring
+
+
 @pytest.mark.parametrize("method", owned.METHODS)
 def test_owned_cleanup_after_source_revoke_uses_original_transport_and_fresh_permissions(
     retained, method

@@ -262,6 +262,6 @@ def test_metric_values_must_match_live_native_descriptor_definitions(scope, chan
 @pytest.mark.parametrize("old_magic", [b"GPCRID02", b"GPCRID03"])
 def test_old_whole_policy_cannot_return_primary_only_health_in_new_mode(old_magic):
     raw = packet.encode(b"TEST-correlation", 1, 0, 0, b"")
-    assert raw[:8] == b"GPCRID04"
+    assert raw[:8] == b"GPCRID05"
     with pytest.raises(ValueError):
         packet.decode(old_magic + raw[8:])

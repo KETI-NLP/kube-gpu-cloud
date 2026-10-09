@@ -77,6 +77,8 @@ def message(name):
             "ListMetricDescriptorsResponse",
             "ListPodSandboxMetricsRequest",
             "ListPodSandboxMetricsResponse",
+            "GetEventsRequest",
+            "ContainerEventResponse",
         }
     )
     return message_factory.GetMessageClass(_pool.FindMessageTypeByName("runtime.v1." + name))

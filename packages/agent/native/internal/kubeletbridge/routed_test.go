@@ -99,7 +99,7 @@ func TestRoutedPreviousSinglePhaseProtocolRejectedBeforeReturningRequest(t *test
 }
 
 func TestRoutedPacketsBoundariesOriginalBytesAndSortedFrozenMethods(t *testing.T) {
-	if !bytes.Equal([]byte("GPCRID04"), packetMagic) || len(routedMethods) != 35 {
+	if !bytes.Equal([]byte("GPCRID05"), packetMagic) || len(routedMethods) != 35 {
 		t.Fatal("surface")
 	}
 	if len(allPrimaryMethods()) != len(routedMethods) {

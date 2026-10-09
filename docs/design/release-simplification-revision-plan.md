@@ -1,6 +1,22 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
-## v0.481 현재 — 기존 query/Owned 재사용·상태/샘플 의미와 이미지 선검사 보정
+## v0.482 현재 — 같은 owner/current/Owned 재사용·장기 조회와 effect 조건 분리
+
+[설계](runtime-kubelet-events-v0482.md)/[검증](../evidence/runtime-kubelet-events-v0482-2026-10-09.json).
+GetContainerEvents 두 feed를 기존 original owner/primary FD/scoped socket으로 연결·새 source/provider/journal/회계0이다.
+native 수신/대기를 shared owner lock에서 분리하고 capacity1 queue·짧은 IPC로 동시 Stop/worker 재시작을 허용한다.
+조회 종료/취소와 native 정리·GPU 반환·Unknown/Credit/slot 해제는 구분한다. 같은 원래 read-close만 멱등 ACK다.
+constructor의 원래 불확실성은 sanitized refusal로 보내며 transport 유실과 혼동해 정상 unary까지 막지 않는다.
+GPCRID05·primary control/입력/원래 bytes·poll/close phase 검사·legacy8/15/35/strict 생성/동결 descriptor·원래 primary/custody 유지다.
+관련27파일 **897 수집/실행/통과**(신규44=정책28/연결15/Owned1·단일 최종 source·696.32초·fail/error/skip0·기존 deprecation 경고2)다.
+포함 Go race35(helper1)/101·신규3/15·2패키지·Python 수에 미가산·amd64/arm64 offline compile만이다.
+전체516파일 **13,986 수집만/전수 실행0**·installed node pytest/DB 시험0·새 /tmp PG parent empty다.
+26/8·단일 재현3·35/2·36/1·37/42/43·phase 보강 전 관련 실행은 최종 미가산이다.
+실제 primary/노드 변경0·기존 pilot/Unknown/독립 설치 보존·whole-route/GPU/정산 수용과 구분한다.
+다음 current inventory/pair/capsule/tamper→actual route/두 arch/CNI/NP·fresh 영향/backup/rollback→GPU·같은 사용자 LWS 비영 중앙 정산·멀티노드→same P2/P3/RC·전체 회귀다.
+반복 승인 질문/역사 계약 조용한 확장/선택 기능/목표 축소/완료율·날짜 확정 없음·첫 배포판 미완료다.
+
+## v0.481 이력 — 기존 query/Owned 재사용·상태/샘플 의미와 이미지 선검사 보정
 
 [설계](runtime-kubelet-unary-v0481.md)/[검증](../evidence/runtime-kubelet-unary-v0481-2026-10-09.json).
 별도 executor/provider/cache/registry/회계 없이 기존 original owner/query/Owned·primary FD와 공통 unary9를 연결했다.

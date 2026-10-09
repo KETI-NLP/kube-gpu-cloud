@@ -1,4 +1,27 @@
-# v0.481 현재 — 공통 상태·통계·metrics·config-ID 이미지 조회
+# v0.482 현재 — 두 원래 runtime 이벤트 feed·짧은 IPC·동시 unary 연결
+
+[설계](runtime-kubelet-events-v0482.md)/[검증](../evidence/runtime-kubelet-events-v0482-2026-10-09.json).
+기존 pilot/독립 설치457/schema062·image455/node471 보존·이번 소스 미배포다.
+GetContainerEvents를 원래 primary FD·같은 Python owner·원래 scoped 소켓과 기존 current/Owned `state` 심사에 연결했다.
+GPCRID05·단일 volatile read token·turn별 nonce/입력 phase13·primary 첫 bytes 동일성·poll/close별 phase 검사다.
+양 feed queue capacity1·native 수신/대기/backpressure 동안 ingress/execution/IPC lock 점유0·동시 Stop/restart다.
+원래 SID/CID/Pod/nested status·late 권한/소켓 교체·양쪽 EOF/거절·조회 취소/명시 재열기·fallback/자동 replay0이다.
+ordinary16MiB/scoped32KiB·8/15/35 인덱스/strict 생성/동결 descriptor·원래 primary/custody/retry/중앙 회계 유지다.
+관련27파일 **897 수집/실행/통과**(신규44=정책28/연결15/Owned1·단일 최종 source·696.32초·fail/error/skip0·기존 deprecation 경고2)다.
+포함 Go race35(helper1)/101·신규3/15·2패키지·Python 수에 미가산·amd64/arm64 offline compile만이다.
+전체516파일 **13,986 수집만/전수 실행0**·installed node pytest/DB 시험0·새 /tmp PG parent empty다.
+Ruff/format12/mypy6/gofmt4/vet2/descriptor·SQL/lock63·원본11/frozen45·old native66·signed history·직전 private30 보존이다.
+초기26pass/8fail·단일 재현3회→TEST snapshot/불확실성 refusal 보정35/2·36/1→TEST current/effect·취소 subscriber 보정37→확장42/43 모두 최종 미가산이다.
+관련 중간896pass/1fail 두 번(746.03/700.82초)·기존 TEST magic04→05 기대값 보정은 별도 보존·최종 미가산이다.
+actual cluster/실행 host/제품·보존35DB/GPU/source/자격/외부 network 접촉·변경0·actual primary 활성화0이다.
+**다음 P1-O3 개발·시험:** 현재 모든 helper inventory/pair/capsule/tamper→actual original kubelet/effective route·두 arch/CNI/NP다.
+역사 profile 조용한 확장0·node-global fresh exact 영향/backup/rollback·기존 pilot 보존을 대조한다.
+long feed의 로컬 연결이지 whole-route/실제 GPU·fence/물리 반환/비영 중앙 정산 수용은 아니다.
+same-install actual GPU/독립 source/raw/head-ACK/current→같은 사용자 LWS 비영 기존 중앙 정산/claim·멀티노드→same P2/P3/RC·최종 전체 회귀 잔여다.
+NET 추가 미답변/적용0·source458 old455 자동 인수0·동일 승인 재질문/목표 축소/선택 기능/완료율·날짜 확정 없음이다.
+이벤트/ACK/EOF/취소/timeout을 source 연속성·물리 반환·fence·Unknown/예약/Credit/slot 해제 권위로 쓰지 않는다. 첫 배포판 미완료다.
+
+# v0.481 이력 — 공통 상태·통계·metrics·config-ID 이미지 조회
 
 [설계](runtime-kubelet-unary-v0481.md)/[검증](../evidence/runtime-kubelet-unary-v0481-2026-10-09.json).
 기존 pilot/독립 설치457/schema062·image455/node471 보존·이번 소스 미배포다.

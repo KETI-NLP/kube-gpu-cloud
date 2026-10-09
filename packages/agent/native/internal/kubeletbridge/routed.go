@@ -28,7 +28,7 @@ const routePrimaryReply = 7
 const routePrimaryAbort = 8
 const routeComposed = 9
 
-var packetMagic = []byte("GPCRID04")
+var packetMagic = []byte("GPCRID05")
 var commonMethods = map[string]bool{
 	"/runtime.v1.RuntimeService/ListPodSandbox":        true,
 	"/runtime.v1.RuntimeService/ListContainers":        true,
@@ -163,6 +163,9 @@ func (b *routedBridge) exchange(stream grpc.ServerStream, operation byte, raw []
 		return 0, nil, unavailable
 	}
 	code, reply, err := packetReceive(b.fd, nonce, deadline, maximum)
+	if err == nil && code == routeEventOpen && routedMethods[int(operation)-1] == eventMethod && bytes.Equal(reply, nonce) {
+		return code, reply, nil
+	}
 	if err != nil || code > routeMerge || (code != 0 && len(reply) != 0) {
 		b.lost = true
 		return 0, nil, unavailable
@@ -287,6 +290,8 @@ func (b *routedBridge) handle(_ interface{}, stream grpc.ServerStream) error {
 		return err
 	}
 	switch code {
+	case routeEventOpen:
+		return b.events(stream, response)
 	case routePrimary:
 		return b.primary.forwardRetained(&preparedRequest{ServerStream: stream, raw: raw}, method, b.parentFD)
 	case 0, routeComposed:

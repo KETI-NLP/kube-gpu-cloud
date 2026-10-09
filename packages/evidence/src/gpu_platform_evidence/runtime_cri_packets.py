@@ -10,7 +10,7 @@ from gpu_platform_evidence.node_observation import require
 from gpu_platform_evidence.runtime_cri_domains import MAX_PRIMARY_WIRE
 from gpu_platform_evidence.runtime_cri_wire import _pool
 
-MAGIC = b"GPCRID04"
+MAGIC = b"GPCRID05"
 HEADER = 33
 CHUNK = 16384
 METHODS = tuple(
@@ -25,6 +25,14 @@ MERGE = 6
 PRIMARY_REPLY = 7
 PRIMARY_ABORT = 8
 COMPOSED = 9
+EVENT_OPEN = 10
+EVENT_PENDING = 11
+EVENT_REPLY = 12
+EVENT_INPUT = 13
+EVENT_OPERATION = 255  # Direction-specific control, never a frozen CRI method index.
+EVENT_POLL = 0
+EVENT_PRIMARY = 1
+EVENT_CLOSE = 2
 
 
 def encode(nonce, code, total, offset, data):

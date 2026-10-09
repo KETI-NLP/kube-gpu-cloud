@@ -1,6 +1,19 @@
 # GPU Platform — Python API/CLI 개발 저장소
 
-## v0.481 현재 — 공통 상태·통계·metrics·이미지 조회 연결
+## v0.482 현재 — 원래 두 runtime 이벤트 feed·현재성·동시 Stop 연결
+
+[상태](docs/design/status.md)/[설계](docs/design/runtime-kubelet-events-v0482.md)/[검증](docs/evidence/runtime-kubelet-events-v0482-2026-10-09.json).
+GetContainerEvents→원래 primary/same owner/scoped socket·기존 current/Owned read·GPCRID05다.
+짧은 IPC·bounded queue·원래 bytes/신원/late 권한·양쪽 종료/취소/재시작·동시 Stop·fallback/새 회계0이다.
+ordinary16MiB/scoped32KiB·legacy 계약/원래 primary·기존 pilot/독립 설치/Unknown 보존이다.
+관련27파일 **897 수집/실행/통과**(신규44=정책28/연결15/Owned1·단일 최종 source·696.32초·fail/error/skip0·기존 deprecation 경고2)다.
+포함 Go race35(helper1)/101·신규3/15·2패키지·Python 수에 미가산·amd64/arm64 offline compile만이다.
+전체516파일 **13,986 수집만/전수 실행0**·installed node pytest/DB 시험0·새 /tmp PG parent empty다.
+이번 소스 미배포·실제 cluster/GPU/DB 접촉0·whole-route/actual GPU/비영 정산 수용은 잔여다.
+다음 current inventory/pair/capsule/tamper→actual route/GPU·LWS 정산·멀티노드→same P2 설치/사용자/복구·P3/RC·전체 회귀다.
+선택 기능/목표 축소/근거 없는 완료율·완성 날짜 확정 없음·첫 배포판 미완료다.
+
+## v0.481 이력 — 공통 상태·통계·metrics·이미지 조회 연결
 
 [상태](docs/design/status.md)/[설계](docs/design/runtime-kubelet-unary-v0481.md)/[검증](docs/evidence/runtime-kubelet-unary-v0481-2026-10-09.json).
 기존 원래 primary/same Python owner/query/Owned로 공통 unary9·exact stats2를 연결했다.
