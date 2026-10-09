@@ -1,6 +1,24 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
-## v0.495 현재 — named worker 설치/복구/철회 공식 CLI 완료·실제 lifetime 잔여
+## v0.496 현재 — named worker 실제 관측/정리 완료·native/GPU 필수 잔여
+
+[설계](../../design/scope-worker-lifetime-pilot-v0496.md)/[검증](../../evidence/scope-worker-lifetime-pilot-v0496-2026-10-09.json).
+같은 project GPU0 단기 control-plane scope를 정상 API/owner로 구성·현재 UID/TTL/승인 named 설치4·원래 SA TLS 조회/거절 수용이다.
+정상 Delete→자동 원래 worker Absent148·고유11 UID/삭제72·이력253 정확 대조·임시 권한4 철회·GET-only2 보존이다.
+관련7파일 **149 수집/실행/통과**·신규0·전체523파일 **14,259 수집만/전수 실행0**·fresh PG 종료다.
+제품4 UID/spec/Ready1/pilot8/node/helper·과거 Absent58/원문114/source/native/SQL/lock/회계 유지다.
+실제 control-plane 수용이며 GPU 실행·비영 정산 수용은 아니다.
+
+1. **P1-O3 다음 개발·시험:** 현재 설치/source binding의 fresh held original FD·공식 native startup/whole route/RuntimeClass·양 arch CNI/NP.
+   현재 정확 host 영향/backup/rollback·추가 SETPCAP/NET 범위를 대조한다. 이미 승인된 SYS/mount/GET-only 범위는 반복 질문하지 않는다.
+   이번 control-plane 수용은 GPU launch와 분리돼 완료됐으므로 같은 시험/CLI를 반복하지 않는다. launch scope TTL은 실제 준비 후 시작한다.
+2. 지원 GPU·독립 raw/archive/head-ACK/재전송/current/철회·물리 반환→same-user LWS 비영 기존 usage/release/원장/Credit/claim·지원 멀티노드.
+3. 같은 설치 P2 full offline/API·CLI·worker 사용자/권한/복구→P3 runbook/upgrade/backup/restore/RPO/RTO/RC·최종 전체 회귀.
+
+404/Pod/SSAR/fixture를 GPU 반환/fence/Unknown 예약·Credit·slot 해제 권위로 표시하지 않는다.
+완료 identity/정책 CLI/이번 lifetime/공급·설치/source CAS/옛 scope 회수 반복0·목표 축소/선택 기능/완성 날짜 추정0·첫 배포판 미완료다.
+
+## v0.495 이력 — named worker 설치/복구/철회 공식 CLI 완료·실제 lifetime 잔여
 
 [설계](../../design/scope-worker-reconcile-access-v0495.md)/[검증](../../evidence/scope-worker-reconcile-access-v0495-2026-10-09.json).
 기존 이름 한정 정책/내구 pin/UID 처리를 재사용·current 승인/TTL/scope11/worker3/subject를 생성 전후 재검사하는 공식 CLI를 구현했다.

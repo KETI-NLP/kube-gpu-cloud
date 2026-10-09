@@ -1,4 +1,27 @@
-# v0.495 현재 — 이름 한정 worker 권한 공식 설치/유실 복구/UID 철회 CLI
+# v0.496 현재 — 실제 named worker 관측·원래 UID 정리 수용
+
+[설계](scope-worker-lifetime-pilot-v0496.md)/[검증](../evidence/scope-worker-lifetime-pilot-v0496-2026-10-09.json).
+schema062·독립 신규 설치/기존 pilot 보존·제품 source1437/native70/SQL/lock/중앙 회계 불변이다.
+GPU/native launch와 독립적인 실제 control-plane 검증으로 기존 project에 GPU0 단기 scope 하나를 정상 API/owner로 구성했다.
+worker1개 CAS pause/원래 spec 복구·Ready1→공식 worker-access/named 설치 POST4·완료 재개 POST/DELETE0이다.
+원래 image455 SA/native TLS kube-system200/원래 UID11 GET200·이름 GET/DELETE SSAR22 허용/다른6 거절이다.
+일반 사용자 Forbidden·stale revision RevisionMismatch·정상 Delete Deleting4→원래 자동 worker **Absent148**이다.
+owner 최초 POST11/DELETE0 이후 수동 owner 실행/worker.once0·command2 Done·객체11 원래 UID/create_attempts1 유지다.
+DeleteIssued72건/고유11 UID·비동기 대기 ObjectUnknown143건을 보존·API3페이지 이력253건/DB 정확 대조다.
+delete replay는 기존 계약의 현재 view/추가 command0·옛 Absent58/원문114건 그대로다.
+임시 권한4 철회/정확 scope11 path404·v494 GET-only2 원래 UID/정책 보존·제품4 원래 spec/Ready1/pilot8 hash/node/boot/helper 유지다.
+원래 relay pidfd 종료/exec terminal0/port closed·수동 SQL DML/보존35DB/추가 NET·SETPCAP/source/host/GPU 변경0이다.
+관련7파일 **149 수집/실행/통과**(신규0·282.79초·fail/error/skip0·경고2)·fresh /tmp PG 종료/parent empty다.
+전체523파일 **14,259 수집만/전수 실행0**·실제 장애 주입/GPU/비영 정산/RC 수용은 아니다.
+임시 조회/검토 드라이버 오류4는 원문 보존/읽기 검증 교정·제품 guard 완화/완료 mutation 재실행0이다.
+SQL/lock63·원본11/frozen45/history·v495 private21 SHA 보존·private0700/600·비밀 출력/커밋0이다.
+**다음 P1-O3 개발·시험:** fresh held original FD/native startup/whole route/RuntimeClass·양 arch CNI/NP·정확 host 영향/backup/rollback/추가 capability 범위 대조.
+launch-ready 이후 같은 project GPU scope→지원 GPU/독립 raw/archive/head-ACK/재전송/current/철회·물리 반환→same-user LWS 비영 기존 정산/Credit/claim·멀티노드다.
+같은 설치 P2 사용자/권한/복구→P3 배포/복구/RC·최종 전체 회귀·첫 배포판 미완료다.
+완료 identity/정책 CLI/이번 lifetime/공급·설치/source CAS/옛 scope 회수 반복0·404/Pod/SSAR/fixture를 GPU 권위로 표시0이다.
+같은 승인 범위 반복 질문0·다른 대상/권한 확대는 현재 환경·영향과 대조·Unknown 예약/Credit/slot 임의 해제/선택 기능/목표 축소/근거 없는 날짜0이다.
+
+# v0.495 이력 — 이름 한정 worker 권한 공식 설치/유실 복구/UID 철회 CLI
 
 [설계](scope-worker-reconcile-access-v0495.md)/[검증](../evidence/scope-worker-reconcile-access-v0495-2026-10-09.json).
 schema062·독립 신규 설치/기존 pilot 보존 유지·제품 server/agent/native/SQL/uv.lock/중앙 회계 불변이다.

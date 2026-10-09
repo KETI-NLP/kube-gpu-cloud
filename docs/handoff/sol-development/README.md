@@ -1,6 +1,18 @@
 # GPT-5.6-Sol High 개발 인계서
 
-## v0.495 현재 — worker 이름 한정 권한의 공식 내구 설치·원래 UID 철회
+## v0.496 현재 — 원래 worker의 실제 이름 한정 관측/정리 수용
+
+[최신 상태](../../design/status.md)/[남은 티켓](04-remaining-work.md)/
+[설계](../../design/scope-worker-lifetime-pilot-v0496.md)/[검증](../../evidence/scope-worker-lifetime-pilot-v0496-2026-10-09.json).
+같은 project GPU0 단기 scope/정상 owner 최초 구성→공식 named 설치4→원래 image455 SA TLS11 조회/SSAR22 허용·6 거절이다.
+worker 원래 spec/Ready1 복구·정상 Delete→자동 worker Absent148·고유 UID11/삭제72·이력253/API3페이지/DB 정확 일치다.
+임시 권한4 철회·GET-only2 보존·과거 scope Absent58/원문114·제품4/pilot8/node/helper 유지다.
+관련149/7파일 실제 통과·전체14,259/523파일 수집만·fresh PG 종료·제품 source/SQL/lock/native/중앙 회계 변경0이다.
+동일 승인 범위 재질문0·추가 host/SETPCAP/NET/GPU/source 적용0·scope 부재는 GPU/Unknown/Credit/slot 해제 권위 아님이다.
+다음 fresh FD/native/whole/RuntimeClass·양 arch CNI/NP/영향·권한 대조→실제 GPU/독립 증거/LWS 정산·멀티노드→같은 설치 P2/P3/RC다.
+완료 identity/정책 CLI/이번 lifetime/설치/source CAS/옛 회수 반복0·첫 배포판 미완료다.
+
+## v0.495 이력 — worker 이름 한정 권한의 공식 내구 설치·원래 UID 철회
 
 [최신 상태](../../design/status.md)/[남은 티켓](04-remaining-work.md)/
 [설계](../../design/scope-worker-reconcile-access-v0495.md)/[검증](../../evidence/scope-worker-reconcile-access-v0495-2026-10-09.json).

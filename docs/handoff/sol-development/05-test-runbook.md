@@ -1,6 +1,21 @@
 # 05 — 개발·시험·빌드·증거 기록 실행 안내
 
-## v0.495 현재 — 공식 named 설치/원래 UID 정리·유실/경쟁/재시작
+## v0.496 현재 — 실제 scope worker lifetime·권한/CAS/멱등/원래 UID 정리
+
+[설계/순서](../../design/scope-worker-lifetime-pilot-v0496.md)/[검증](../../evidence/scope-worker-lifetime-pilot-v0496-2026-10-09.json).
+private `/tmp/gp496.GCoP8Ins`: 최초 intent/terminal·owner/named plan/pin/receipt/revoked·TLS/SSAR·API3페이지/DB 원문·최종 GET·relay 종료·source pins/JUnit/collection/보존 검사다.
+관련7파일 **149 실제 통과/282.79초**·신규0·fail/error/skip0·경고2·전체523파일 **14,259 수집만/전수 실행0**이다.
+새 /tmp PG 종료/parent empty·보존35DB0·source1437/native70/SQL/lock63/원본11/frozen45/history/v495 private21 SHA 보존이다.
+실제 GPU0 control-plane: 원래 worker 한 개 CAS pause/원본 Ready1 복구·정상 API plan/apply/owner POST11→named POST4/재개 POST·DELETE0.
+원래 SA/native TLS GET11/SSAR22 허용·다른6 거절·사용자 Forbidden/stale RevisionMismatch→정상 Delete/정확 replay·자동 worker Absent148이다.
+commands2 Done/create_attempts1/고유11 원래 UID·DeleteIssued72/ObjectUnknown 대기143·전체253/API3페이지·과거 원문114 정확 대조다.
+임시 권한4 철회/정확 path 부재·기존 identity2 UID/정책 보존·원래 product4/oldpilot8/node/helper 유지·relay pidfd terminal0/port closed다.
+첫 제한 sandbox 조회 ValueError/probe cluster path 파싱/old Unknown13 의미 기대값/미지원 proxy context manager 오류는 보존·read-only 교정·완료 mutation 반복0이다.
+실제 장애 주입0·유실/경쟁/재시작은 TEST 회귀·GET404/Pod 종료/SSAR/receipt를 GPU/fence/Unknown 예약·Credit·slot 해제 권위로 사용0이다.
+추가 host/NET/SETPCAP/source/GPU 변경0·수동 SQL DML0·첫 배포판/GPU/비영 정산/RC 미완료다.
+다음 fresh held FD/native startup/whole/RuntimeClass·양 arch CNI/NP/현재 영향·권한 대조→GPU/독립 원문/LWS 비영 정산·멀티노드→P2/P3/RC·최종 전체 회귀다.
+
+## v0.495 이력 — 공식 named 설치/원래 UID 정리·유실/경쟁/재시작
 
 [설계/명령](../../design/scope-worker-reconcile-access-v0495.md)/[검증](../../evidence/scope-worker-reconcile-access-v0495-2026-10-09.json).
 private `/tmp/gp495.t7v9CjUG`: 고정 최종 source pins/JUnit/log·collection·초기28 원문·RO driver/교정 metadata·보존 SHA다.

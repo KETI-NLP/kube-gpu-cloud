@@ -1,6 +1,17 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
-## v0.495 현재 — 수동 named RBAC 대신 기존 정책/내구 UID 경로 재사용
+## v0.496 현재 — GPU launch와 독립적인 control-plane worker 실제 수용
+
+[설계](scope-worker-lifetime-pilot-v0496.md)/[검증](../evidence/scope-worker-lifetime-pilot-v0496-2026-10-09.json).
+native/GPU 준비가 필요한 작업과 독립적인 worker 정책 관측/정리 시험을 분리해 같은 project GPU0 단기 scope로 실제 수용했다.
+정상 API/owner/named 내구 설치→원래 worker SA TLS→정상 Delete/자동 UID 정리→임시 권한 철회·새 제품 코드/회계/CREATE 우회0이다.
+동일 승인 범위 반복 질문0·다른 대상/권한 확대는 현재 환경·영향과 기존 승인을 대조한다. 추가 NET/SETPCAP/host 적용0이다.
+관련149/7파일 통과·전체14,259 수집만·고유 UID11/삭제72·새 이력253/옛114 exact·원래 제품4/oldpilot8/GET-only2 보존이다.
+실제 control-plane 완료를 GPU/독립 증거/비영 정산·첫 배포판 완료로 확대하지 않는다. launch TTL 선소모0이다.
+다음 fresh FD/native/whole/RuntimeClass·양 arch CNI/NP/정확 host 영향·backup/rollback·추가 capability 범위 대조→GPU/독립 증거/LWS 정산·멀티노드→같은 설치 P2/P3/RC다.
+완료 identity/정책 CLI/이번 lifetime/설치/source CAS/옛 회수 반복0·Unknown 예약/Credit/slot 임의 해제/목표 축소/선택 기능/근거 없는 날짜0이다.
+
+## v0.495 이력 — 수동 named RBAC 대신 기존 정책/내구 UID 경로 재사용
 
 [설계](scope-worker-reconcile-access-v0495.md)/[검증](../evidence/scope-worker-reconcile-access-v0495-2026-10-09.json).
 worker-access의 파일 생성만으로 실제 설치/복구가 완결되지 않던 공백을 공식 prepare/execute/verify/revoke로 연결했다.
