@@ -1,6 +1,18 @@
 # 05 — 개발·시험·빌드·증거 기록 실행 안내
 
-## v0.492 현재 — named worker access·현재성/경쟁/부분 원문·기존 worker 재시작
+## v0.493 현재 — GET-only identity·내구 원문/유실/철회·실제 거절/dry-run
+
+[설계/명령](../../design/scope-worker-identity-v0493.md)/[검증](../../evidence/scope-worker-identity-v0493-2026-10-09.json).
+private `/tmp/gp493.6aG2DEN7`: source pins/최종 JUnit/log·original worker TLS/권한 거절5·owner private plan·server dry-run 원문/로컬 review·생성 차단 후 GET404·최종 metadata/보존 검사다.
+관련6파일 **117 실제 통과/186.84초**·신규24·fail/error/skip0·경고2·전체522파일 **14,227 수집만**·전수 실행0·새 /tmp PG 종료다.
+create/delete 응답 유실·원래 nonce/body/UID·receipt read-only/pin 누락·policy 변조 철회·재생성/되살림 차단·동시 prepare는 TEST Kubernetes/private 파일 수준이다.
+초기 신규 시험1실패/23통과는 reader의 실제 ValueError 대신 FileNotFoundError를 예상한 오류·기대값만 교정·제품 guard 완화0이다.
+kubectl server dry-run exit0은 JSON 두 객체 stream·최초 List parser Extra data는 저장된 원문 로컬 대조·외부 dry-run 반복0이다.
+실제 영속 Role/Binding 생성은 auto-review가 구체적 승인 미확인으로 프로세스 전에 거절·우회/재시도0·two exact names GET404/생성0이다.
+원래 image455 worker TLS403/SSAR 거절5·DB/worker.once0·제품4 Ready1/기존 pilot8 full hash 보존·host/Pod/Deployment 변경0이다.
+다음 승인 응답 이후 공식 CLI GET200/권한 경계·known UID 철회403/재설치 수용→launch-ready scope/worker lifetime·native/GPU/LWS 정산/멀티노드→P2/P3/RC·전체 회귀다.
+
+## v0.492 이력 — named worker access·현재성/경쟁/부분 원문·기존 worker 재시작
 
 [설계/명령](../../design/scope-worker-named-access-v0492.md)/[검증](../../evidence/scope-worker-named-access-v0492-2026-10-09.json).
 private `/tmp/gp492.jphadsM2`: 최종 source pins/pytest JUnit/log/전체 collection·GET-only worker/product/보존 pilot 메타데이터·보존 검사다.

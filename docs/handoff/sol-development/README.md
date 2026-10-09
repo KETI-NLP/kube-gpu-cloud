@@ -1,6 +1,17 @@
 # GPT-5.6-Sol High 개발 인계서
 
-## v0.492 현재 — 공식 owner 완료 후 worker 이름 한정 관측·정리 권한 생성
+## v0.493 현재 — scope 전 worker GET-only 신원 CLI·실제 부여 승인 대기
+
+[최신 상태](../../design/status.md)/[남은 티켓](04-remaining-work.md)/
+[설계](../../design/scope-worker-identity-v0493.md)/[검증](../../evidence/scope-worker-identity-v0493-2026-10-09.json).
+공식 최소 identity prepare/execute/verify/revoke·current UID/spec/subject·내구 plan/pin/receipt·유실 복구/원래 UID 철회를 구현했다.
+기존 SA의 kube-system Namespace GET만·Role/Binding2이며 scope/Secret/GPU/host 권한을 추가하지 않는다.
+관련117/6파일 통과(신규24)·전체14,227/522파일 수집만·fresh PG 종료다.
+실제 original worker TLS GET403/거절5·owner prepare/server dry-run 수용·execute는 구체적 영속 권한 승인 미확인으로 실행 전 차단·생성0이다.
+최종 제품4 Ready1/원래 UID/spec·pilot8 full hash 유지·역할 두 이름 GET404·우회0·승인 질문 후 응답 대기다.
+다음 정확한 승인 응답/GET200·원래 UID 철회403/재설치→launch-ready scope/named reconcile·native/GPU/LWS 정산·멀티노드→P2/P3/RC다.
+
+## v0.492 이력 — 공식 owner 완료 후 worker 이름 한정 관측·정리 권한 생성
 
 [최신 상태](../../design/status.md)/[남은 티켓](04-remaining-work.md)/
 [설계](../../design/scope-worker-named-access-v0492.md)/[검증](../../evidence/scope-worker-named-access-v0492-2026-10-09.json).

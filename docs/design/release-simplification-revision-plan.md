@@ -1,6 +1,16 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
-## v0.492 현재 — 최초 구성과 worker lifetime 권한 분리·기존 CLI 재사용
+## v0.493 현재 — scope와 초기 신원 준비 분리·공식 UID 철회/복구 CLI
+
+[설계](scope-worker-identity-v0493.md)/[검증](../evidence/scope-worker-identity-v0493-2026-10-09.json).
+launch 준비 전 scope TTL을 먼저 소모하지 않고 original worker의 cluster GET 신원만 준비한다.
+공식 CLI/기존 private reader·owner proxy 재사용·current UID/spec/subject·내구 plan/pin/receipt·원래 UID 철회/유실 복구·새 권위/회계0이다.
+관련117/6파일 통과·전체14,227 수집만·실제 worker TLS403/거절5·owner prepare/dry-run exact policy 수용이다.
+실제 영속 RBAC 생성은 자동 검토가 구체적 승인 미확인으로 차단·Role/Binding404·생성0·우회0·해당 GET-only2 범위 질문 후 응답 대기다.
+다음 정확한 승인 응답/실제 identity 수용→launch-ready same project scope/named reconcile·native/GPU/LWS 정산·멀티노드→P2/P3/RC다.
+기존 pilot 보존·이미 완료한 CLI/설치/source CAS/회수 반복0·목표 축소/선택 기능/근거 없는 날짜0·첫 배포판 미완료다.
+
+## v0.492 이력 — 최초 구성과 worker lifetime 권한 분리·기존 CLI 재사용
 
 [설계](scope-worker-named-access-v0492.md)/[검증](../evidence/scope-worker-named-access-v0492-2026-10-09.json).
 독립 신규 설치 수용/기존 pilot 보존 기준 유지·공식 scope owner CLI에 현재성 재검사 후 이름 한정 GET/DELETE 권한 생성 경로를 추가했다.

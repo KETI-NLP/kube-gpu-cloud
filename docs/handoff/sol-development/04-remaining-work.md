@@ -1,6 +1,22 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
-## v0.492 현재 — bounded worker 권한 CLI 완료·실제 worker/native/GPU 수용 잔여
+## v0.493 현재 — 최소 신원 설치/철회 CLI 완료·실제 부여 승인/수용 잔여
+
+[설계](../../design/scope-worker-identity-v0493.md)/[검증](../../evidence/scope-worker-identity-v0493-2026-10-09.json).
+공식 owner 최소 GET-only2·current cluster/worker UID/spec/subject·내구 plan/pin/receipt·create/delete 유실·원래 UID 철회/재생성 거절을 구현했다.
+관련6파일 **117 수집/실행/통과**·신규24·전체522파일 **14,227 수집만/전수 실행0**·새 /tmp PG 종료다.
+실제 worker native TLS403/거절5·owner prepare/server dry-run 수용·RBAC 생성은 구체적 승인 미확인으로 실행 전 자동 거절·GET404/생성0·우회0이다.
+
+1. **P1-O3 다음 개발·시험:** pending 질문의 정확한 Role/Binding2 GET-only 범위 승인 응답 이후 공식 execute→worker original TLS200/거절 유지→known UID revoke/403→동일 최소 권한 재설치/최종2보존.
+   새 scope 없이 신원만 수용·launch-ready 같은 project 정상 scope owner 최초 구성→v492 named reconcile 설치/UID 기록/철회·worker lifetime 수용이다.
+   native/fresh held original FD/whole route/RuntimeClass·양 arch CNI/NP·SETPCAP/NET 추가 범위/당시 host 영향/backup/rollback 대조.
+   이미 완료된 source CAS/양 node 설치/만료 scope 회수/로컬 CLI 반복0·광범위 CREATE/bind/escalate 우회0이다.
+2. 지원 GPU·current source native custody/독립 원문/archive/head-ACK/재전송/current/철회·반환→같은 사용자 LWS 비영 기존 usage/release/원장/Credit/claim·지원 멀티노드.
+3. 같은 설치 P2 offline/API·CLI·worker 사용자·권한/거절/철회/중지/복구→P3 runbook/upgrade/backup/restore/RPO/RTO/RC·최종 전체 회귀.
+
+TEST 정책/receipt/GET404/Pod 종료를 GPU 물리 반환·fence·Unknown/Credit/slot 해제 권한으로 쓰지 않는다. 첫 배포판 미완료다.
+
+## v0.492 이력 — bounded worker 권한 CLI 완료·실제 worker/native/GPU 수용 잔여
 
 [설계](../../design/scope-worker-named-access-v0492.md)/[검증](../../evidence/scope-worker-named-access-v0492-2026-10-09.json).
 공식 owner 완료 후 current 승인/TTL/plan/cluster/scope UID/body/worker UID/spec/subject를 재검사해 이름 한정 GET/DELETE만 생성한다.

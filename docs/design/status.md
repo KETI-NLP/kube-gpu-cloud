@@ -1,4 +1,25 @@
-# v0.492 현재 — owner 최초 구성·worker 이름 한정 관측/정리 CLI
+# v0.493 현재 — scope 전 최소 worker 신원 CLI·실제 RBAC 생성 승인 대기
+
+[설계](scope-worker-identity-v0493.md)/[검증](../evidence/scope-worker-identity-v0493-2026-10-09.json).
+schema062·독립 신규 설치/기존 pilot 보존 유지·server/agent/native/SQL/uv.lock/중앙 회계 불변이다.
+공식 `scope_worker_identity.py prepare→execute→verify/revoke`·원래 cluster/namespace/SA/Deployment UID/spec/current subject 검사를 구현했다.
+namespace UID로 이름을 구분한 Role/Binding2·기존 scope-worker SA의 `namespaces/kube-system/get` 하나만이다.
+private O_EXCL/file·directory fsync plan/UID/receipt·같은 nonce/정확 policy 응답 유실 복구·UID 교체/재생성 거절·원래 UID 철회·철회 후 되살림 차단이다.
+관련6파일 **117 수집/실행/통과**(신규24·186.84초·fail/error/skip0·경고2)·새 /tmp PG 종료/parent empty다.
+전체522파일 **14,227 수집만/전수 실행0**·TEST 정책/복구를 실제 RBAC·GPU 수용으로 표시0이다.
+실제 native image455 worker TLS GET403·SelfSubjectAccessReview 권한 거절5·공식 owner prepare/두 객체 server dry-run exact policy 수용이다.
+실제 execute는 자동 안전검토가 영속 권한 부여의 구체적 승인 미확인으로 프로세스 전 차단했다. 우회/재시도0·Role/Binding GET404/실제 생성0이다.
+해당 SA/이름/GET-only2·known UID 철회·동일 최소 권한 재설치/최종2보존을 별도 질문했다. 실제403 해결/철회/재설치 수용은 승인 응답 이후다.
+최종 GET-only 제품4 UID/spec/Ready1·worker SA·node UID/boot/helper·기존 pilot8 full hash 유지·scope/DB/Pod/host/GPU 변경0이다.
+초기 missing pin 시험의 기대 예외만 기존 reader ValueError에 맞췄다. dry-run 다중 JSON parser 오류는 원래 exit0 stream 로컬 재검토·외부 재실행0이다.
+신규 script1/test1·다른 source1433/native70/SQL·lock63/원본11/frozen45/history/직전 private26 SHA 보존·보존35DB0이다.
+**다음 P1-O3 개발·시험:** 구체적 승인 응답→공식 execute→original TLS GET200/거절 유지→known UID revoke/403→동일 최소 권한 재설치다.
+launch 준비가 된 같은 project 정상 scope owner 최초 구성/v492 named reconcile 실제 worker lifetime 수용·fresh held FD/native startup/whole/RuntimeClass/양 arch CNI/NP다.
+SETPCAP/NET 추가 적용0·당시 영향/backup/rollback/권한 대조 필요·이미 승인된 SYS/mount 반복 질문0이다.
+지원 GPU/독립 raw/archive/head-ACK/재전송/current/철회·반환→같은 사용자 LWS 비영 기존 정산/Credit/claim·멀티노드→같은 설치 P2/P3/RC·최종 전체 회귀다.
+완료된 공급/설치/source CAS/만료 scope 회수/로컬 CLI 반복0·Unknown/예약/Credit/slot 해제0·첫 배포판 미완료·근거 없는 날짜 없음이다.
+
+# v0.492 이력 — owner 최초 구성·worker 이름 한정 관측/정리 CLI
 
 [설계](scope-worker-named-access-v0492.md)/[검증](../evidence/scope-worker-named-access-v0492-2026-10-09.json).
 schema062·기존 pilot 보존·독립 신규 설치 수용 기준 유지·server/agent/native/SQL/uv.lock/중앙 회계 불변이다.
