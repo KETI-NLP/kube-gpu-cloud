@@ -1,6 +1,22 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
-## v0.496 현재 — named worker 실제 관측/정리 완료·native/GPU 필수 잔여
+## v0.497 현재 — live route/drop-in 대상 확인·공식 전환/원복 연결 잔여
+
+[설계](../../design/runtime-live-route-preflight-v0497.md)/[검증](../../evidence/runtime-live-route-preflight-v0497-2026-10-09.json).
+양 노드 actual dump/live CRI runtime·CNI 일치/Ready true·원래 kubelet config-dir/defaults hash·계획99 부재 확인이다.
+scoped RuntimeClass/whole endpoint 전환은 아직 없음·원래 primary에 scoped runc 추가는 기존 whole routing 계약에 맞지 않는다.
+이번 pytest 수집/실행/통과0·문서 검증·host/서비스/권한/DB/GPU 변경0·source/보존 입력 유지다.
+
+1. **P1-O3 다음 구현·시험:** 공식 단일 kubelet drop-in의 내구 발행/원래 inode·bytes 원복·유실/실패/경쟁/재시작 로컬 시험.
+   실제 kubelet 재기동 뒤 fresh original kubelet/connected primary hold→기존 v4 최초 listener/whole frontend 순서를 연결한다.
+   새 RW kubelet.conf.d·추가 SETPCAP/NET_ADMIN/NET_RAW·노드 공유 경로(현재 Pod30/42) 영향은 실제 적용 전 해소한다.
+   한 노드씩/current·원본 defaults/containerd/NVIDIA/DB/PVC/기존 pilot 보존·whole RKE2/containerd 재시작을 추론하지 않는다.
+2. native full packet/whole route/RuntimeClass·양 arch CNI/NP→지원 GPU/독립 raw/archive/head-ACK/재전송/current/철회·반환→same-user LWS 비영 기존 정산/Credit/claim·멀티노드.
+3. 같은 설치 P2 공식 offline/사용자/권한/복구→P3 배포/장애/upgrade/backup/restore/RPO/RTO/RC·최종 전체 회귀.
+
+완료 identity/worker lifetime/설치/source CAS/옛 회수 반복0·Status/metadata/PID/fixture로 GPU 권위·Unknown 예약/Credit/slot 해제0·첫 배포판 미완료다.
+
+## v0.496 이력 — named worker 실제 관측/정리 완료·native/GPU 필수 잔여
 
 [설계](../../design/scope-worker-lifetime-pilot-v0496.md)/[검증](../../evidence/scope-worker-lifetime-pilot-v0496-2026-10-09.json).
 같은 project GPU0 단기 control-plane scope를 정상 API/owner로 구성·현재 UID/TTL/승인 named 설치4·원래 SA TLS 조회/거절 수용이다.

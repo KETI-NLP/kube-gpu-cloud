@@ -1,4 +1,23 @@
-# v0.496 현재 — 실제 named worker 관측·원래 UID 정리 수용
+# v0.497 현재 — 실제 live CRI·kubelet 전환 대상 확인/공식 설치 연결 잔여
+
+[설계](runtime-live-route-preflight-v0497.md)/[검증](../evidence/runtime-live-route-preflight-v0497-2026-10-09.json).
+직전 named worker 실제 관측/UID 정리 수용은 완료·이번은 실제 read-only 진단/다음 설치 입력 확인이다.
+원래 두 node/helper/boot·제품4 UID/spec/Ready1 유지·kubelet은 기존 containerd endpoint·scoped RuntimeClass 없음이다.
+main TOML만 추정하지 않고 import2/default 반영 dump와 live CRI Status 대조·RuntimeReady/NetworkReady true다.
+live handlers runc/nvidia/nvidia-cdi/runhcs·default runc·CNI /opt/cni/bin 및 /etc/cni/net.d·NetworkPolicy 실제 격리 수용 아님이다.
+whole frontend가 scoped 처리/비소유 primary pass-through하므로 원래 containerd에 scoped runc를 추가하는 계획 없음이다.
+실제 kubelet --config-dir와 원래00 defaults root0600/inode/hash·root0700 parent·계획99 drop-in 부재를 확인했다.
+재기동은 원래 kubelet pidfd를 종료하므로 전환 후 fresh original kubelet/connected primary hold→기존 v4 최초 whole listener 순서가 필요하다.
+비종료 Pod 표본30/42·기존 관리/스토리지/pilot 포함·새 RW kubelet.conf.d/추가3caps는 기존 platform-parent 범위와 별도 대조 필요·적용0이다.
+**다음 P1-O3 구현·시험:** 공식 단일 drop-in 내구 발행/원래 inode·bytes 조건부 원복·유실/실패/경쟁/재시작 로컬 시험.
+실제 한 노드씩 전환/공백·비소유 pass-through/원복은 새 host 대상·권한·공유 경로 영향을 해소한 뒤 진행·containerd/NVIDIA/defaults/DB/PVC/old pilot 보존이다.
+그 후 native/full packet/whole route/RuntimeClass·양 arch CNI/NP→GPU/독립 증거/LWS 비영 기존 정산·멀티노드→같은 설치 P2/P3/RC·전체 회귀다.
+이번 pytest **수집/실행/통과0**·문서 검증·직전149/전체14,259 기록은 v496에 속하며 이번 수에 합산0이다.
+read-only exec12/메타데이터 파서 오류2 원문 보존·서비스/host/DB/GPU/권한/새 Pod 변경0·보존35DB0이다.
+source1437/native70/SQL·lock63/원본11/frozen45/history/v496 private134 SHA 보존·비밀 공개0·첫 배포판 미완료다.
+완료 identity/worker lifetime/설치/source CAS/옛 회수 반복0·Status/NetworkReady/PID를 GPU/fence/정산 권위로 표시0·Unknown 예약/Credit/slot 임의 해제0이다.
+
+# v0.496 이력 — 실제 named worker 관측·원래 UID 정리 수용
 
 [설계](scope-worker-lifetime-pilot-v0496.md)/[검증](../evidence/scope-worker-lifetime-pilot-v0496-2026-10-09.json).
 schema062·독립 신규 설치/기존 pilot 보존·제품 source1437/native70/SQL/lock/중앙 회계 불변이다.

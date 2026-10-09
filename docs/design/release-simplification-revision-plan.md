@@ -1,6 +1,17 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
-## v0.496 현재 — GPU launch와 독립적인 control-plane worker 실제 수용
+## v0.497 현재 — 노드 전체 재구성 대신 정확 kubelet drop-in 전환 대상 규명
+
+[설계](runtime-live-route-preflight-v0497.md)/[검증](../evidence/runtime-live-route-preflight-v0497-2026-10-09.json).
+actual main/import dump/live CRI와 kubelet config-dir를 대조해 다음 변화가 필요한 위치를 확인했다.
+whole frontend가 scoped 요청을 처리하므로 원래 containerd/NVIDIA handler를 수정할 필요를 새 조건으로 만들지 않는다.
+원래00 defaults 보존·단일99 drop-in 최초 내구 발행/조건부 원복·재기동 후 fresh original FD로 공식 v4 연결을 다음 구현으로 좁혔다.
+actual host writable 대상은 기존 platform-parent 밖의 kubelet.conf.d이며 Pod30/42 공유 경로·추가3caps 범위는 적용 전 해소한다.
+기존 승인 범위 반복 질문0·새 범위를 조용히 적용0·whole RKE2/containerd 재시작/자동 listener adoption0이다.
+이번은 실제 RO 진단/문서 검증·pytest0·제품/회계/host/서비스/권한/GPU 변경0이다.
+완료 identity/worker lifetime/설치/source CAS/옛 회수 반복0·GPU/독립 증거/LWS 정산·멀티노드/P2/P3/RC 목표 유지·첫 배포판 미완료다.
+
+## v0.496 이력 — GPU launch와 독립적인 control-plane worker 실제 수용
 
 [설계](scope-worker-lifetime-pilot-v0496.md)/[검증](../evidence/scope-worker-lifetime-pilot-v0496-2026-10-09.json).
 native/GPU 준비가 필요한 작업과 독립적인 worker 정책 관측/정리 시험을 분리해 같은 project GPU0 단기 scope로 실제 수용했다.

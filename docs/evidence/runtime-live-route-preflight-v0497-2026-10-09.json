@@ -1,0 +1,929 @@
+{
+  "version": "v0.497",
+  "schema": "062",
+  "base_commit": "c08af4b30588f15fd18842665f48adbfcb4fd518",
+  "evidence_level": "actual same-target GET/configz and exact existing read-only GPU toolkit helper diagnostics: main containerd configuration hash/inode, current exact ELF config dump resolving imports/defaults, actual endpoint CRI Status sanitized fields/digest, live runtime/CNI comparison, current kubelet config-dir argv and original .conf nofollow metadata/hash/endpoint; not node route activation, new privileges, original held FD provisioning, native allocation/fence/GPU/physical return/nonzero settlement/NP packet acceptance/RC/first release. Product implementation unchanged; documentation verification only.",
+  "review": {
+    "source_files": 1437,
+    "source_changes": 0,
+    "native_unchanged": 70,
+    "SQL_and_lock": 63,
+    "original_documents": 11,
+    "frozen_files": 45,
+    "previous_private_references": 134,
+    "historical_signed_history_preserved": true,
+    "retained35DB_contact": 0,
+    "actual_two_live_CRI_Status": true,
+    "RuntimeReady_NetworkReady": true,
+    "main_config_is_not_effective_config": true,
+    "effective_dump_live_runtime_CNI_match": true,
+    "scoped_RuntimeClass_present": false,
+    "original_primary_handler_not_to_be_replaced_by_scoped_runc": true,
+    "whole_frontend_route_activation_missing": true,
+    "diagnostic_processes_are_not_original_FD_or_execution_authority": true,
+    "observed_nonterminal_Pods": {
+      "workstation1": 30,
+      "spark-6bd6": 42
+    },
+    "host_mutations": 0,
+    "resource_mutations": 0,
+    "privileges_added": 0,
+    "DB_connections": 0,
+    "GPU_requests": 0,
+    "pytest_collected": 0,
+    "pytest_executed": 0,
+    "pytest_passed": 0,
+    "whole_regression_executed": 0,
+    "first_release_complete": false
+  },
+  "routing_input_review": {
+    "actual_config_dir": "/var/lib/rancher/rke2/agent/etc/kubelet.conf.d",
+    "original_defaults_hash_inode_mode_preserved_in_RO_evidence": true,
+    "additional_planned_leaf": "99-gpu-platform-pilot.conf",
+    "planned_leaf_not_created": true,
+    "kubelet_endpoint_is_config_dropin_not_argv_override": true,
+    "no_primary_containerd_or_nvidia_handler_edit_required_by_whole_frontend_contract": true,
+    "restart_retires_original_kubelet_PIDFD": true,
+    "fresh_original_kubelet_and_connected_primary_hold_required_after_target_restart": true,
+    "old_diagnostic_PID_must_not_be_adopted_as_new_execution_authority": true,
+    "new_RW_target_outside_previously_approved_platform_parent": true,
+    "new_SETPCAP_NET_ADMIN_NET_RAW_not_applied": true,
+    "old_whole_listener_must_not_be_rebound_or_adopted": true,
+    "official_node_route_publication_CAS_rollback_local_implementation_next": true,
+    "actual_node_transition_authority_delta_must_be_resolved": true,
+    "first_release_complete": false
+  },
+  "current_metadata": {
+    "before": {
+      "at": "2026-10-09T13:07:45.516441+00:00",
+      "cluster": {
+        "name": "kube-system",
+        "uid": "6ed4093c-ef08-4bab-947c-d60283ac91d1",
+        "resourceVersion": "758218"
+      },
+      "product_namespace": {
+        "name": "gpu-platform-pilot-release-v0235",
+        "uid": "d663cd00-d4c0-4dec-8502-311aeafd33e9",
+        "resourceVersion": "30671223"
+      },
+      "gpu_operator_namespace": {
+        "name": "gpu-operator",
+        "uid": "72abb969-81de-4e9d-b391-31a040ffe5b5",
+        "resourceVersion": "860602"
+      },
+      "nodes": [
+        {
+          "metadata": {
+            "name": "workstation1",
+            "uid": "cc37d04e-4cc6-4613-b278-7b1f5ee6bea2",
+            "resourceVersion": "39429914"
+          },
+          "boot_id": "b75565e4-29cf-4559-a17b-90371d0f177d",
+          "runtime": "containerd://2.2.3-k3s1"
+        },
+        {
+          "metadata": {
+            "name": "spark-6bd6",
+            "uid": "3b7cf6ae-2634-45f6-9296-55f72f24035e",
+            "resourceVersion": "39430637"
+          },
+          "boot_id": "9758d236-4d56-4166-a689-39c9b4e8f1f4",
+          "runtime": "containerd://2.2.3-k3s1"
+        }
+      ],
+      "daemonset": {
+        "name": "nvidia-container-toolkit-daemonset",
+        "namespace": "gpu-operator",
+        "uid": "319f3aa3-49a3-4afc-8047-4cd65c1928f7",
+        "resourceVersion": "21557320"
+      },
+      "helpers": [
+        {
+          "metadata": {
+            "name": "nvidia-container-toolkit-daemonset-rthgb",
+            "namespace": "gpu-operator",
+            "uid": "96d9acc1-4813-4108-8875-46c7c01d40a1",
+            "resourceVersion": "21557319"
+          },
+          "node": "workstation1",
+          "controller_uid": "319f3aa3-49a3-4afc-8047-4cd65c1928f7",
+          "container": "nvidia-container-toolkit-ctr",
+          "image": "nvcr.io/nvidia/k8s/container-toolkit:v1.19.1",
+          "image_id": "nvcr.io/nvidia/k8s/container-toolkit@sha256:c927adbc9b7755c5cb90022fdcc5c1295f5fe5fe1f38200a2dc65e85632b029c",
+          "container_id": "containerd://ab6b8a8a0fbb27e9eb6c86b55ff2bc8e8c296b36a568d6522c7f2d26d0de64da",
+          "privileged": true,
+          "restart_count": 1,
+          "host_root_mount": "/host",
+          "host_root_mount_read_only": true
+        },
+        {
+          "metadata": {
+            "name": "nvidia-container-toolkit-daemonset-jg55w",
+            "namespace": "gpu-operator",
+            "uid": "5a209c69-1b17-49fe-bf2c-6e3d564e8750",
+            "resourceVersion": "21522919"
+          },
+          "node": "spark-6bd6",
+          "controller_uid": "319f3aa3-49a3-4afc-8047-4cd65c1928f7",
+          "container": "nvidia-container-toolkit-ctr",
+          "image": "nvcr.io/nvidia/k8s/container-toolkit:v1.19.1",
+          "image_id": "nvcr.io/nvidia/k8s/container-toolkit@sha256:c927adbc9b7755c5cb90022fdcc5c1295f5fe5fe1f38200a2dc65e85632b029c",
+          "container_id": "containerd://97f0df77b5f82d6419cd0120c4ac00c45874ee4b6a4e30832f49c61d99e51266",
+          "privileged": true,
+          "restart_count": 1,
+          "host_root_mount": "/host",
+          "host_root_mount_read_only": true
+        }
+      ],
+      "subject": "user-25cp2"
+    },
+    "after": {
+      "at": "2026-10-09T13:07:47.816163+00:00",
+      "cluster": {
+        "name": "kube-system",
+        "uid": "6ed4093c-ef08-4bab-947c-d60283ac91d1",
+        "resourceVersion": "758218"
+      },
+      "product_namespace": {
+        "name": "gpu-platform-pilot-release-v0235",
+        "uid": "d663cd00-d4c0-4dec-8502-311aeafd33e9",
+        "resourceVersion": "30671223"
+      },
+      "gpu_operator_namespace": {
+        "name": "gpu-operator",
+        "uid": "72abb969-81de-4e9d-b391-31a040ffe5b5",
+        "resourceVersion": "860602"
+      },
+      "nodes": [
+        {
+          "metadata": {
+            "name": "workstation1",
+            "uid": "cc37d04e-4cc6-4613-b278-7b1f5ee6bea2",
+            "resourceVersion": "39429914"
+          },
+          "boot_id": "b75565e4-29cf-4559-a17b-90371d0f177d",
+          "runtime": "containerd://2.2.3-k3s1"
+        },
+        {
+          "metadata": {
+            "name": "spark-6bd6",
+            "uid": "3b7cf6ae-2634-45f6-9296-55f72f24035e",
+            "resourceVersion": "39430637"
+          },
+          "boot_id": "9758d236-4d56-4166-a689-39c9b4e8f1f4",
+          "runtime": "containerd://2.2.3-k3s1"
+        }
+      ],
+      "daemonset": {
+        "name": "nvidia-container-toolkit-daemonset",
+        "namespace": "gpu-operator",
+        "uid": "319f3aa3-49a3-4afc-8047-4cd65c1928f7",
+        "resourceVersion": "21557320"
+      },
+      "helpers": [
+        {
+          "metadata": {
+            "name": "nvidia-container-toolkit-daemonset-rthgb",
+            "namespace": "gpu-operator",
+            "uid": "96d9acc1-4813-4108-8875-46c7c01d40a1",
+            "resourceVersion": "21557319"
+          },
+          "node": "workstation1",
+          "controller_uid": "319f3aa3-49a3-4afc-8047-4cd65c1928f7",
+          "container": "nvidia-container-toolkit-ctr",
+          "image": "nvcr.io/nvidia/k8s/container-toolkit:v1.19.1",
+          "image_id": "nvcr.io/nvidia/k8s/container-toolkit@sha256:c927adbc9b7755c5cb90022fdcc5c1295f5fe5fe1f38200a2dc65e85632b029c",
+          "container_id": "containerd://ab6b8a8a0fbb27e9eb6c86b55ff2bc8e8c296b36a568d6522c7f2d26d0de64da",
+          "privileged": true,
+          "restart_count": 1,
+          "host_root_mount": "/host",
+          "host_root_mount_read_only": true
+        },
+        {
+          "metadata": {
+            "name": "nvidia-container-toolkit-daemonset-jg55w",
+            "namespace": "gpu-operator",
+            "uid": "5a209c69-1b17-49fe-bf2c-6e3d564e8750",
+            "resourceVersion": "21522919"
+          },
+          "node": "spark-6bd6",
+          "controller_uid": "319f3aa3-49a3-4afc-8047-4cd65c1928f7",
+          "container": "nvidia-container-toolkit-ctr",
+          "image": "nvcr.io/nvidia/k8s/container-toolkit:v1.19.1",
+          "image_id": "nvcr.io/nvidia/k8s/container-toolkit@sha256:c927adbc9b7755c5cb90022fdcc5c1295f5fe5fe1f38200a2dc65e85632b029c",
+          "container_id": "containerd://97f0df77b5f82d6419cd0120c4ac00c45874ee4b6a4e30832f49c61d99e51266",
+          "privileged": true,
+          "restart_count": 1,
+          "host_root_mount": "/host",
+          "host_root_mount_read_only": true
+        }
+      ],
+      "subject": "user-25cp2"
+    },
+    "products": [
+      {
+        "name": "gpu-platform-api",
+        "uid": "1fbe0dcc-b99e-4363-953b-d1fd7e7dd890",
+        "ready": 1,
+        "replicas": 1,
+        "spec_sha256": "16027385b8e5b6f3d99d37eec87f4cda3f49fe90b85754ca97f3fd7728ba6d7d"
+      },
+      {
+        "name": "gpu-platform-worker",
+        "uid": "05004d5d-b0ba-4989-a3d3-8b5959517317",
+        "ready": 1,
+        "replicas": 1,
+        "spec_sha256": "1880b1fa9485fbf7a3bb9c2d8356a3a6006dd74c35aa75df79a95ab2ff9a9f7f"
+      },
+      {
+        "name": "gpu-platform-user-serving-worker",
+        "uid": "0e7584ae-3265-4fdf-a848-43d53cf960f1",
+        "ready": 1,
+        "replicas": 1,
+        "spec_sha256": "b7c843eb8c3a0b2a1c759baf9a6add1ca98985be3dbb9f872c088b237d2d6103"
+      },
+      {
+        "name": "gpu-platform-serving-scope-worker",
+        "uid": "213424d5-f9c9-4441-80c8-e3aaadc5324f",
+        "ready": 1,
+        "replicas": 1,
+        "spec_sha256": "3c57480d05fae959e3a6f19d7ecaf37452c1752d8cb204e4f69a96629a9430e0"
+      }
+    ],
+    "nodes": [
+      {
+        "node": "workstation1",
+        "node_uid": "cc37d04e-4cc6-4613-b278-7b1f5ee6bea2",
+        "boot_id": "b75565e4-29cf-4559-a17b-90371d0f177d",
+        "architecture": "amd64",
+        "os_image": "Ubuntu 24.04.4 LTS",
+        "kernel": "6.8.0-134-generic",
+        "kubelet": "v1.35.5+rke2r2",
+        "runtime": "containerd://2.2.3-k3s1",
+        "public_config": {
+          "containerRuntimeEndpoint": "unix:///run/k3s/containerd/containerd.sock",
+          "cgroupDriver": "systemd"
+        },
+        "nonterminal_Pods": 30,
+        "namespace_counts": {
+          "gpu-operator": 6,
+          "gpu-platform-pilot-release-v0235": 6,
+          "gpu-platform-pilot-release-v0457": 6,
+          "kube-system": 4,
+          "longhorn-system": 4,
+          "lws-system": 1,
+          "volcano-system": 3
+        }
+      },
+      {
+        "node": "spark-6bd6",
+        "node_uid": "3b7cf6ae-2634-45f6-9296-55f72f24035e",
+        "boot_id": "9758d236-4d56-4166-a689-39c9b4e8f1f4",
+        "architecture": "arm64",
+        "os_image": "Ubuntu 24.04.3 LTS",
+        "kernel": "6.11.0-1016-nvidia",
+        "kubelet": "v1.35.5+rke2r2",
+        "runtime": "containerd://2.2.3-k3s1",
+        "public_config": {
+          "containerRuntimeEndpoint": "unix:///run/k3s/containerd/containerd.sock",
+          "cgroupDriver": "systemd"
+        },
+        "nonterminal_Pods": 42,
+        "namespace_counts": {
+          "cattle-capi-system": 1,
+          "cattle-fleet-system": 3,
+          "cattle-system": 3,
+          "cattle-turtles-system": 1,
+          "cert-manager": 3,
+          "gpu-operator": 9,
+          "kube-system": 3,
+          "longhorn-system": 19
+        }
+      }
+    ],
+    "runtime_class": {
+      "present": false,
+      "node_handler_verified": false
+    },
+    "independent_namespace_uid": "d3d9de5e-9e19-42fb-97f1-72c7bd901433",
+    "resource_changes": 0,
+    "Pod_exec": 0,
+    "DB_connections": 0,
+    "host_changes": 0,
+    "GPU_requests": 0,
+    "source_or_credential_changes": 0,
+    "metadata_not_native_authority": true
+  },
+  "actual_live_hosts": [
+    {
+      "helper_uid": "96d9acc1-4813-4108-8875-46c7c01d40a1",
+      "helper_container_id": "containerd://ab6b8a8a0fbb27e9eb6c86b55ff2bc8e8c296b36a568d6522c7f2d26d0de64da",
+      "node": "workstation1",
+      "boot_id": "b75565e4-29cf-4559-a17b-90371d0f177d",
+      "primary": {
+        "diagnostic_PID": 1172976,
+        "start_ticks": "196196465",
+        "config_path": "/var/lib/rancher/rke2/agent/etc/containerd/config.toml",
+        "config_sha256": "7861bf26af42bff617defe33c8586847fa07698317c9bab46611ee8bcecb03fe",
+        "effective_config_dump_sha256": "f2f7a7fd19bd32ff78d41d9b2536a76856decbb337b308aedaf33252f04f1f46",
+        "effective_config_dump_exit_code": 0,
+        "config_metadata": {
+          "device": 64512,
+          "inode": 1835196,
+          "owner": 0,
+          "mode": 420
+        },
+        "grpc_address": "/run/k3s/containerd/containerd.sock",
+        "runtime": [
+          {
+            "plugin": "io.containerd.cri.v1.runtime",
+            "default_runtime": "runc",
+            "handlers": [
+              {
+                "name": "nvidia",
+                "runtime_type": "io.containerd.runc.v2",
+                "binary_name": "/usr/bin/nvidia-container-runtime",
+                "systemd_cgroup": true
+              },
+              {
+                "name": "nvidia-cdi",
+                "runtime_type": "io.containerd.runc.v2",
+                "binary_name": "/usr/local/nvidia/toolkit/nvidia-container-runtime.cdi",
+                "systemd_cgroup": true
+              },
+              {
+                "name": "runc",
+                "runtime_type": "io.containerd.runc.v2",
+                "binary_name": "",
+                "systemd_cgroup": true
+              },
+              {
+                "name": "runhcs-wcow-process",
+                "runtime_type": "io.containerd.runhcs.v1",
+                "binary_name": null,
+                "systemd_cgroup": null
+              }
+            ]
+          }
+        ],
+        "cni": [
+          {
+            "plugin": "io.containerd.cri.v1.runtime",
+            "bin_dir": "",
+            "bin_dirs": [
+              "/opt/cni/bin"
+            ],
+            "conf_dir": "/etc/cni/net.d"
+          }
+        ],
+        "imports": 2,
+        "configuration_dump_is_not_live_server_config_proof": true,
+        "actual_live_CRI": {
+          "status_conditions": [
+            {
+              "type": "RuntimeReady",
+              "status": true
+            },
+            {
+              "type": "NetworkReady",
+              "status": true
+            },
+            {
+              "type": "ContainerdHasNoDeprecationWarnings",
+              "status": true
+            }
+          ],
+          "default_runtime": "runc",
+          "handlers": [
+            {
+              "name": "nvidia",
+              "runtime_type": "io.containerd.runc.v2",
+              "binary_name": "/usr/bin/nvidia-container-runtime",
+              "systemd_cgroup": true
+            },
+            {
+              "name": "nvidia-cdi",
+              "runtime_type": "io.containerd.runc.v2",
+              "binary_name": "/usr/local/nvidia/toolkit/nvidia-container-runtime.cdi",
+              "systemd_cgroup": true
+            },
+            {
+              "name": "runc",
+              "runtime_type": "io.containerd.runc.v2",
+              "binary_name": "",
+              "systemd_cgroup": true
+            },
+            {
+              "name": "runhcs-wcow-process",
+              "runtime_type": "io.containerd.runhcs.v1",
+              "binary_name": null,
+              "systemd_cgroup": null
+            }
+          ],
+          "cni": {
+            "binDir": "",
+            "binDirs": [
+              "/opt/cni/bin"
+            ],
+            "confDir": "/etc/cni/net.d",
+            "maxConfNum": 1
+          },
+          "response_sha256": "b3a448423d88109646450944cd1868874b84e36dc004a74ce3f558c456e4bf6d",
+          "read_only_CRI_Status": true
+        }
+      },
+      "scoped_handler_present": false,
+      "process_discovery_is_diagnostic_only": true,
+      "held_original_PIDFD_or_socket_provisioned": false,
+      "host_writes": 0,
+      "daemon_restarted": false,
+      "source_or_GPU_or_accounting_authority": false
+    },
+    {
+      "helper_uid": "5a209c69-1b17-49fe-bf2c-6e3d564e8750",
+      "helper_container_id": "containerd://97f0df77b5f82d6419cd0120c4ac00c45874ee4b6a4e30832f49c61d99e51266",
+      "node": "spark-6bd6",
+      "boot_id": "9758d236-4d56-4166-a689-39c9b4e8f1f4",
+      "primary": {
+        "diagnostic_PID": 305731,
+        "start_ticks": "598063537",
+        "config_path": "/var/lib/rancher/rke2/agent/etc/containerd/config.toml",
+        "config_sha256": "7861bf26af42bff617defe33c8586847fa07698317c9bab46611ee8bcecb03fe",
+        "effective_config_dump_sha256": "b4f1e7c7f3ba73980eeb239557e1fcaad12fe3d51655cdfb3c2c8c4b5dc3af69",
+        "effective_config_dump_exit_code": 0,
+        "config_metadata": {
+          "device": 66306,
+          "inode": 3413118,
+          "owner": 0,
+          "mode": 420
+        },
+        "grpc_address": "/run/k3s/containerd/containerd.sock",
+        "runtime": [
+          {
+            "plugin": "io.containerd.cri.v1.runtime",
+            "default_runtime": "runc",
+            "handlers": [
+              {
+                "name": "nvidia",
+                "runtime_type": "io.containerd.runc.v2",
+                "binary_name": "/usr/bin/nvidia-container-runtime",
+                "systemd_cgroup": true
+              },
+              {
+                "name": "nvidia-cdi",
+                "runtime_type": "io.containerd.runc.v2",
+                "binary_name": "/usr/local/nvidia/toolkit/nvidia-container-runtime.cdi",
+                "systemd_cgroup": true
+              },
+              {
+                "name": "runc",
+                "runtime_type": "io.containerd.runc.v2",
+                "binary_name": "",
+                "systemd_cgroup": true
+              },
+              {
+                "name": "runhcs-wcow-process",
+                "runtime_type": "io.containerd.runhcs.v1",
+                "binary_name": null,
+                "systemd_cgroup": null
+              }
+            ]
+          }
+        ],
+        "cni": [
+          {
+            "plugin": "io.containerd.cri.v1.runtime",
+            "bin_dir": "",
+            "bin_dirs": [
+              "/opt/cni/bin"
+            ],
+            "conf_dir": "/etc/cni/net.d"
+          }
+        ],
+        "imports": 2,
+        "configuration_dump_is_not_live_server_config_proof": true,
+        "actual_live_CRI": {
+          "status_conditions": [
+            {
+              "type": "RuntimeReady",
+              "status": true
+            },
+            {
+              "type": "NetworkReady",
+              "status": true
+            },
+            {
+              "type": "ContainerdHasNoDeprecationWarnings",
+              "status": true
+            }
+          ],
+          "default_runtime": "runc",
+          "handlers": [
+            {
+              "name": "nvidia",
+              "runtime_type": "io.containerd.runc.v2",
+              "binary_name": "/usr/bin/nvidia-container-runtime",
+              "systemd_cgroup": true
+            },
+            {
+              "name": "nvidia-cdi",
+              "runtime_type": "io.containerd.runc.v2",
+              "binary_name": "/usr/local/nvidia/toolkit/nvidia-container-runtime.cdi",
+              "systemd_cgroup": true
+            },
+            {
+              "name": "runc",
+              "runtime_type": "io.containerd.runc.v2",
+              "binary_name": "",
+              "systemd_cgroup": true
+            },
+            {
+              "name": "runhcs-wcow-process",
+              "runtime_type": "io.containerd.runhcs.v1",
+              "binary_name": null,
+              "systemd_cgroup": null
+            }
+          ],
+          "cni": {
+            "binDir": "",
+            "binDirs": [
+              "/opt/cni/bin"
+            ],
+            "confDir": "/etc/cni/net.d",
+            "maxConfNum": 1
+          },
+          "response_sha256": "c7e43546179893ea0f39f267ad48e5ff079c5aafccfa46f72053eb248435d301",
+          "read_only_CRI_Status": true
+        }
+      },
+      "scoped_handler_present": false,
+      "process_discovery_is_diagnostic_only": true,
+      "held_original_PIDFD_or_socket_provisioned": false,
+      "host_writes": 0,
+      "daemon_restarted": false,
+      "source_or_GPU_or_accounting_authority": false
+    }
+  ],
+  "actual_kubelet_config_hosts": [
+    {
+      "helper_uid": "96d9acc1-4813-4108-8875-46c7c01d40a1",
+      "helper_container_id": "containerd://ab6b8a8a0fbb27e9eb6c86b55ff2bc8e8c296b36a568d6522c7f2d26d0de64da",
+      "node": "workstation1",
+      "boot_id": "b75565e4-29cf-4559-a17b-90371d0f177d",
+      "kubelet": {
+        "diagnostic_PID": 1173563,
+        "start_ticks": "196196618",
+        "parent_PID": 1172934,
+        "relevant_routing_flags": [
+          {
+            "flag": "--config-dir",
+            "value": "/var/lib/rancher/rke2/agent/etc/kubelet.conf.d"
+          }
+        ],
+        "argv_sha256": "0b0aba8e49a96b9241e15ea5b418247b455896e90c25e13de138e3c42a7111fd",
+        "PID_is_not_execution_authority": true,
+        "config_directory": {
+          "path": "/var/lib/rancher/rke2/agent/etc/kubelet.conf.d",
+          "device": 64512,
+          "inode": 1835178,
+          "owner": 0,
+          "mode": 448,
+          "existing_conf": [
+            {
+              "name": "00-rke2-defaults.conf",
+              "sha256": "e444cce7e36c24301c4aa0ceeb49c0474096fcbc28e6bb6679fff952df6476e9",
+              "device": 64512,
+              "inode": 1840287,
+              "owner": 0,
+              "mode": 384,
+              "containerRuntimeEndpoint": [
+                "unix:///run/k3s/containerd/containerd.sock"
+              ]
+            }
+          ],
+          "proposed_99_gpu_platform_pilot_conf_absent": true
+        }
+      },
+      "host_changes": 0
+    },
+    {
+      "helper_uid": "5a209c69-1b17-49fe-bf2c-6e3d564e8750",
+      "helper_container_id": "containerd://97f0df77b5f82d6419cd0120c4ac00c45874ee4b6a4e30832f49c61d99e51266",
+      "node": "spark-6bd6",
+      "boot_id": "9758d236-4d56-4166-a689-39c9b4e8f1f4",
+      "kubelet": {
+        "diagnostic_PID": 305823,
+        "start_ticks": "598063689",
+        "parent_PID": 2014,
+        "relevant_routing_flags": [
+          {
+            "flag": "--config-dir",
+            "value": "/var/lib/rancher/rke2/agent/etc/kubelet.conf.d"
+          }
+        ],
+        "argv_sha256": "9cee2de39922426467242908e52fc735285341e5f28d6d4e14a9fef61da2c3ec",
+        "PID_is_not_execution_authority": true,
+        "config_directory": {
+          "path": "/var/lib/rancher/rke2/agent/etc/kubelet.conf.d",
+          "device": 66306,
+          "inode": 3413100,
+          "owner": 0,
+          "mode": 448,
+          "existing_conf": [
+            {
+              "name": "00-rke2-defaults.conf",
+              "sha256": "14a6e022534d86e8fea69d204800e141ebf23ab89e41236e3d983a130515aa8b",
+              "device": 66306,
+              "inode": 3418188,
+              "owner": 0,
+              "mode": 384,
+              "containerRuntimeEndpoint": [
+                "unix:///run/k3s/containerd/containerd.sock"
+              ]
+            }
+          ],
+          "proposed_99_gpu_platform_pilot_conf_absent": true
+        }
+      },
+      "host_changes": 0
+    }
+  ],
+  "actual_readonly_host_exec_count": 12,
+  "actual_resource_host_privilege_DB_GPU_mutations": 0,
+  "pytest": {
+    "collected": 0,
+    "executed": 0,
+    "passed": 0,
+    "whole_collected": 0,
+    "whole_executed": 0,
+    "prior_v0496_test_counts_not_added": true
+  },
+  "authority_delta": {
+    "proposed_new_host_RW_directory": "/var/lib/rancher/rke2/agent/etc/kubelet.conf.d",
+    "existing_platform_parent_RW_does_not_cover_new_directory": true,
+    "proposed_new_leaf": "99-gpu-platform-pilot.conf",
+    "leaf_created": false,
+    "private_runtime_additional_capabilities": [
+      "SETPCAP",
+      "NET_ADMIN",
+      "NET_RAW"
+    ],
+    "capabilities_applied": false,
+    "proposed_node_transition_is_not_GET_only_RBAC_scope": true,
+    "observed_nonterminal_Pods": {
+      "workstation1": 30,
+      "spark-6bd6": 42
+    },
+    "whole_RKE2_containerd_restart_or_original_defaults_NVIDIA_modification_authorized_by_this_report": false
+  },
+  "diagnostics": [
+    "Main file read is not effective configuration; imports/defaults resolved and then live Status inspected separately.",
+    "First private live CLI wrapper returned nonzero/AssertionError before JSON parsing; original driver/log retained, duration argument changed to explicit10s.",
+    "Next live Status succeeded but private runtime options null triggered AttributeError; original driver/log retained, nullable metadata parser corrected. No product guard or service mutation."
+  ],
+  "private_references": [
+    {
+      "path": "/tmp/gp497.C6tZKQ80/audit.py",
+      "sha256": "200f0d94758bc8f540f44b9bc312d7d73aba258b5cf82ab4f371176d8a6dd605",
+      "bytes": 7103
+    },
+    {
+      "path": "/tmp/gp497.C6tZKQ80/current.json",
+      "sha256": "21344591f049b671112be91f081da81d573dc0a6895bf14e2df443fd3edf56d1",
+      "bytes": 9002
+    },
+    {
+      "path": "/tmp/gp497.C6tZKQ80/current.py",
+      "sha256": "4687ccaee7f961de93840003093a6eb00565a9b901625d4472a99624729f0860",
+      "bytes": 4511
+    },
+    {
+      "path": "/tmp/gp497.C6tZKQ80/documentation-validation.json",
+      "sha256": "44dfcf81a68518cdd1292aeb16c7a7e1cdb6001fa79b1d2a63760def38653977",
+      "bytes": 256
+    },
+    {
+      "path": "/tmp/gp497.C6tZKQ80/effective-host-spark-6bd6-terminal.json",
+      "sha256": "81868a6e94ffc0178bf833deb1c9013d9fab4ee95ddb876a5e8ec4f1d26376d2",
+      "bytes": 21
+    },
+    {
+      "path": "/tmp/gp497.C6tZKQ80/effective-host-spark-6bd6.private.log",
+      "sha256": "7b1898a7c6787fdd988d75a52b74624a9bfadd49fac9cd1f45cc555de833200a",
+      "bytes": 1619
+    },
+    {
+      "path": "/tmp/gp497.C6tZKQ80/effective-host-workstation1-terminal.json",
+      "sha256": "81868a6e94ffc0178bf833deb1c9013d9fab4ee95ddb876a5e8ec4f1d26376d2",
+      "bytes": 21
+    },
+    {
+      "path": "/tmp/gp497.C6tZKQ80/effective-host-workstation1.private.log",
+      "sha256": "c6dca407f58c4d591360a49d09dea28ba70dce38cfd1543c97d7a4646cf26f87",
+      "bytes": 1622
+    },
+    {
+      "path": "/tmp/gp497.C6tZKQ80/emit.py",
+      "sha256": "ed029c8395e648144d08ee8fdc4d12275681889368fe77f3b70571dd84b76cfb",
+      "bytes": 3939
+    },
+    {
+      "path": "/tmp/gp497.C6tZKQ80/host-kubelet-config.json",
+      "sha256": "55d68f0783210602c2098d64554155ec67a87e2cee0cd75a859cc151281758ca",
+      "bytes": 9143
+    },
+    {
+      "path": "/tmp/gp497.C6tZKQ80/host-kubelet-initial-driver.py",
+      "sha256": "8011125475bfa6c5f93a155d14927670945b99a40ecbf225233c3e215d843602",
+      "bytes": 3347
+    },
+    {
+      "path": "/tmp/gp497.C6tZKQ80/host-kubelet.json",
+      "sha256": "ecee888f1885f33385735696b9a155f92d92defd1b064fe99d713bbb9035b95d",
+      "bytes": 7711
+    },
+    {
+      "path": "/tmp/gp497.C6tZKQ80/host-kubelet.py",
+      "sha256": "5129250b3a55dc917aaf44b309387f89233d4e249d94811238c847595d41dab4",
+      "bytes": 4516
+    },
+    {
+      "path": "/tmp/gp497.C6tZKQ80/host-route-effective-driver.py",
+      "sha256": "a33df414061b8000fc66bb33df61e6fbc3e7da5a785652c47041ba368064fe14",
+      "bytes": 5381
+    },
+    {
+      "path": "/tmp/gp497.C6tZKQ80/host-route-effective.json",
+      "sha256": "c8f1167ef366cc3d3cea04a21789ab2b29c9a66d292a16d1d0612bd8960e554d",
+      "bytes": 11390
+    },
+    {
+      "path": "/tmp/gp497.C6tZKQ80/host-route-initial-driver.py",
+      "sha256": "4a039fb56e44ceb496633ed9472a802963f154c9051d4125467f8ae4b5337e83",
+      "bytes": 4820
+    },
+    {
+      "path": "/tmp/gp497.C6tZKQ80/host-route-live-failure.json",
+      "sha256": "540688f4a15805569818e6403a01bce92f131626b6c47ba5f9b0c535a136cc87",
+      "bytes": 59
+    },
+    {
+      "path": "/tmp/gp497.C6tZKQ80/host-route-live-final-failure.json",
+      "sha256": "540688f4a15805569818e6403a01bce92f131626b6c47ba5f9b0c535a136cc87",
+      "bytes": 59
+    },
+    {
+      "path": "/tmp/gp497.C6tZKQ80/host-route-live-first-driver.py",
+      "sha256": "298c9a7a2fe3a275782c6d2d8cd3c438a298b18160526bdf02c8a274b5c840c1",
+      "bytes": 6532
+    },
+    {
+      "path": "/tmp/gp497.C6tZKQ80/host-route-live-reviewed.json",
+      "sha256": "ad5b06df33bde39bc7cdd70924ebd8a38796a84a4bc2a60b597239a76cb8a3cc",
+      "bytes": 14690
+    },
+    {
+      "path": "/tmp/gp497.C6tZKQ80/host-route-live-second-driver.py",
+      "sha256": "1ef2ce0a141a649f83d363e831c072d88f33af64d427a4a7ac11eaefb06b0c57",
+      "bytes": 6796
+    },
+    {
+      "path": "/tmp/gp497.C6tZKQ80/host-route.json",
+      "sha256": "b46f7c95734fbc59c53d863c6f31c59884fd683d95f9507b7991aa2219a440e1",
+      "bytes": 10486
+    },
+    {
+      "path": "/tmp/gp497.C6tZKQ80/host-route.py",
+      "sha256": "e173a2f10ab055db063d40dd6c0a6ec950c9e5078ea1640e842cfc6d48b43bb8",
+      "bytes": 6815
+    },
+    {
+      "path": "/tmp/gp497.C6tZKQ80/host-spark-6bd6-terminal.json",
+      "sha256": "81868a6e94ffc0178bf833deb1c9013d9fab4ee95ddb876a5e8ec4f1d26376d2",
+      "bytes": 21
+    },
+    {
+      "path": "/tmp/gp497.C6tZKQ80/host-spark-6bd6.private.log",
+      "sha256": "faa6f7485d81ff97fcd724d80e8f0d81c6a15d5573453753067dc1f2a6e11cd7",
+      "bytes": 1307
+    },
+    {
+      "path": "/tmp/gp497.C6tZKQ80/host-workstation1-terminal.json",
+      "sha256": "81868a6e94ffc0178bf833deb1c9013d9fab4ee95ddb876a5e8ec4f1d26376d2",
+      "bytes": 21
+    },
+    {
+      "path": "/tmp/gp497.C6tZKQ80/host-workstation1.private.log",
+      "sha256": "92c3a2e48bc1725b23755446d1c08dd3ddf0d344f21d7b5ab761fa3592155581",
+      "bytes": 1310
+    },
+    {
+      "path": "/tmp/gp497.C6tZKQ80/kubelet-config-host-spark-6bd6-terminal.json",
+      "sha256": "81868a6e94ffc0178bf833deb1c9013d9fab4ee95ddb876a5e8ec4f1d26376d2",
+      "bytes": 21
+    },
+    {
+      "path": "/tmp/gp497.C6tZKQ80/kubelet-config-host-spark-6bd6.private.log",
+      "sha256": "78f58b04a902d8a110af242eefb657cf58c755f51b224af729d14d5ba88b25d7",
+      "bytes": 876
+    },
+    {
+      "path": "/tmp/gp497.C6tZKQ80/kubelet-config-host-workstation1-terminal.json",
+      "sha256": "81868a6e94ffc0178bf833deb1c9013d9fab4ee95ddb876a5e8ec4f1d26376d2",
+      "bytes": 21
+    },
+    {
+      "path": "/tmp/gp497.C6tZKQ80/kubelet-config-host-workstation1.private.log",
+      "sha256": "a59e16eda5cc2a822b42662a344b77c21c7091bd392958c5fd024d24df70303b",
+      "bytes": 882
+    },
+    {
+      "path": "/tmp/gp497.C6tZKQ80/kubelet-host-spark-6bd6-terminal.json",
+      "sha256": "81868a6e94ffc0178bf833deb1c9013d9fab4ee95ddb876a5e8ec4f1d26376d2",
+      "bytes": 21
+    },
+    {
+      "path": "/tmp/gp497.C6tZKQ80/kubelet-host-spark-6bd6.private.log",
+      "sha256": "78fcf30f43649d4fcbde781c565a7486d423b2c16f0d2a6daaaf9ebcdc6b6cf6",
+      "bytes": 416
+    },
+    {
+      "path": "/tmp/gp497.C6tZKQ80/kubelet-host-workstation1-terminal.json",
+      "sha256": "81868a6e94ffc0178bf833deb1c9013d9fab4ee95ddb876a5e8ec4f1d26376d2",
+      "bytes": 21
+    },
+    {
+      "path": "/tmp/gp497.C6tZKQ80/kubelet-host-workstation1.private.log",
+      "sha256": "2908b1f5310448c876f16f37c1605122f06355e208268f1f9418dc4c3e4f7da7",
+      "bytes": 422
+    },
+    {
+      "path": "/tmp/gp497.C6tZKQ80/live-final-host-workstation1-terminal.json",
+      "sha256": "56296949d3a02e635b050fd6b4762f0f0b52c23d05b925203095f7daf8e19027",
+      "bytes": 21
+    },
+    {
+      "path": "/tmp/gp497.C6tZKQ80/live-final-host-workstation1.private.log",
+      "sha256": "d818e1cc07edc6ea4b87911e7dd53eccc5de012fd52e8c7b64369189efcc0b7f",
+      "bytes": 168
+    },
+    {
+      "path": "/tmp/gp497.C6tZKQ80/live-host-workstation1-terminal.json",
+      "sha256": "56296949d3a02e635b050fd6b4762f0f0b52c23d05b925203095f7daf8e19027",
+      "bytes": 21
+    },
+    {
+      "path": "/tmp/gp497.C6tZKQ80/live-host-workstation1.private.log",
+      "sha256": "232e1d425d7f96237b53bf24e3b51c172dcc365d91783957a001d5f092d371cc",
+      "bytes": 126
+    },
+    {
+      "path": "/tmp/gp497.C6tZKQ80/live-reviewed-host-spark-6bd6-terminal.json",
+      "sha256": "81868a6e94ffc0178bf833deb1c9013d9fab4ee95ddb876a5e8ec4f1d26376d2",
+      "bytes": 21
+    },
+    {
+      "path": "/tmp/gp497.C6tZKQ80/live-reviewed-host-spark-6bd6.private.log",
+      "sha256": "16beff0b8b9a8cfdbaa14b3c5c4f6dd99831bde647e7543f7b1f1d90373b29d3",
+      "bytes": 2589
+    },
+    {
+      "path": "/tmp/gp497.C6tZKQ80/live-reviewed-host-workstation1-terminal.json",
+      "sha256": "81868a6e94ffc0178bf833deb1c9013d9fab4ee95ddb876a5e8ec4f1d26376d2",
+      "bytes": 21
+    },
+    {
+      "path": "/tmp/gp497.C6tZKQ80/live-reviewed-host-workstation1.private.log",
+      "sha256": "23e7a42fdd6821291cc429c24555ecf1f8817b0b8de6a6f17a702b149639e1b0",
+      "bytes": 2592
+    },
+    {
+      "path": "/tmp/gp497.C6tZKQ80/review.json",
+      "sha256": "bd7477b22252225e8d97b0d2f1b8c9812990a2daeb9e3a3142190f05c329c077",
+      "bytes": 1011
+    },
+    {
+      "path": "/tmp/gp497.C6tZKQ80/routing-input-review.json",
+      "sha256": "1ffdf6b5a8ee5a7bbf682bd9f919d5bc6654d3ddd474f731b147d8f2adf0da83",
+      "bytes": 981
+    }
+  ],
+  "next_required": [
+    "P1-O3 official single kubelet drop-in durable publication/exact original inode-bytes cleanup and failure/loss/race/restart local tests; separate current owner/host-authority delta from metadata.",
+    "Resolve exact new host RW/capability/node shared-route impact; one-node activation/rollback first, original containerd/NVIDIA/defaults/old pilot/DB/PVC preserved; no broad RKE2/containerd restart inferred. Capture fresh original kubelet and connected primary after target restart, then same-creator existing v4 first whole listener; no old listener/diagnostic PID adoption.",
+    "Native full packet/effective whole route/RuntimeClass/both arch actual CNI-NP -> supported GPU independent source raw/archive/headACK/retransmit/current/revocation/physical return -> same-user LWS nonzero original usage/release/ledger/Credit/claim and supported multinode.",
+    "Same-install P2 complete offline official API/CLI/worker user/permissions/recovery -> P3 deployment/fault/upgrade/backup/restore/RPO/RTO/RC and final fixed full regression. Completed identity/named worker lifetime/source CAS/supply/old scope recovery are not next tickets."
+  ],
+  "first_release_complete": false,
+  "documentation_validation": {
+    "design": {
+      "requirement_rows": 268,
+      "handoff_hashes": 11,
+      "local_links": 4760,
+      "fences": "balanced"
+    },
+    "openapi": "OpenAPI snapshot: current",
+    "descriptor": "CRI upstream schema and generated descriptor: current",
+    "diff": ""
+  }
+}

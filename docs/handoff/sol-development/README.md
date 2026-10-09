@@ -1,6 +1,16 @@
 # GPT-5.6-Sol High 개발 인계서
 
-## v0.496 현재 — 원래 worker의 실제 이름 한정 관측/정리 수용
+## v0.497 현재 — live CRI·kubelet 설정 전환 대상/원복 조건 확인
+
+[최신 상태](../../design/status.md)/[남은 티켓](04-remaining-work.md)/
+[설계](../../design/runtime-live-route-preflight-v0497.md)/[검증](../../evidence/runtime-live-route-preflight-v0497-2026-10-09.json).
+실제 양 node main/import dump/live CRI·kubelet config-dir/원래 defaults hash·계획99 부재를 확인했다.
+scoped RuntimeClass/whole 경로 전환 미완료·기존 primary에 scoped runc를 추가하는 우회는 하지 않는다.
+다음 공식 단일 drop-in 내구 발행/조건부 원복·로컬 실패/경쟁/재시작→새 host 대상/권한 영향 해소→한 node 실제 전환/fresh original FD/whole/native다.
+현재 Pod 표본30/42·원래 제품4 Ready1·host/서비스/DB/권한/GPU 변경0·이번 pytest0/문서 검증·v496 기록 중복 가산0이다.
+이후 GPU/독립 증거/LWS 비영 정산·멀티노드→같은 P2/P3/RC·첫 배포판 미완료·완료 lifetime/설치/source CAS 반복0이다.
+
+## v0.496 이력 — 원래 worker의 실제 이름 한정 관측/정리 수용
 
 [최신 상태](../../design/status.md)/[남은 티켓](04-remaining-work.md)/
 [설계](../../design/scope-worker-lifetime-pilot-v0496.md)/[검증](../../evidence/scope-worker-lifetime-pilot-v0496-2026-10-09.json).

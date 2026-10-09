@@ -1,6 +1,18 @@
 # 05 — 개발·시험·빌드·증거 기록 실행 안내
 
-## v0.496 현재 — 실제 scope worker lifetime·권한/CAS/멱등/원래 UID 정리
+## v0.497 현재 — 두 actual live CRI·kubelet/drop-in read-only 진단
+
+[설계/순서](../../design/runtime-live-route-preflight-v0497.md)/[검증](../../evidence/runtime-live-route-preflight-v0497-2026-10-09.json).
+private `/tmp/gp497.C6tZKQ80`: GET/configz/current·메인 TOML·effective dump·live CRI 최소 필드/digest·kubelet argv/drop-in inode/hash·원본 드라이버/실패 로그·보존/문서 검증이다.
+read-only exec12·리소스/host/서비스/권한/DB/GPU 변경0·원래 node/helper·제품4 UID/spec/Ready1이다.
+메인 TOML은 imports/defaults가 빠져 있어 단독을 live 증거로 쓰지 않는다. 최종 dump/live runtime/CNI 필드 일치·RuntimeReady/NetworkReady true다.
+NetworkReady를 실제 NP 격리로 올리지 않는다. 진단 PID/CLI/hash를 held original FD 또는 native 실행 권위로 올리지 않는다.
+첫 CRI wrapper 거절/그 다음 runtime options=null parser 오류 원문·driver 보존·읽기 파서만 교정·제품 guard 완화0이다.
+이번 pytest **수집/실행/통과0**·전체 수집0·문서 검증만·이전149/14,259는 v496 기록이며 이번에 미가산이다.
+source1437/native70·SQL/lock63·원본11/frozen45/history·직전 private134 SHA 유지·보존35DB0·비밀 출력/커밋0이다.
+다음 공식 단일 drop-in 발행/원래 inode·bytes 원복의 유실/실패/경쟁/재시작 로컬 시험→host/권한 범위 해소/한 노드 실제 전환→fresh FD/native/whole/CNI/GPU/LWS 정산→P2/P3/RC다.
+
+## v0.496 이력 — 실제 scope worker lifetime·권한/CAS/멱등/원래 UID 정리
 
 [설계/순서](../../design/scope-worker-lifetime-pilot-v0496.md)/[검증](../../evidence/scope-worker-lifetime-pilot-v0496-2026-10-09.json).
 private `/tmp/gp496.GCoP8Ins`: 최초 intent/terminal·owner/named plan/pin/receipt/revoked·TLS/SSAR·API3페이지/DB 원문·최종 GET·relay 종료·source pins/JUnit/collection/보존 검사다.
