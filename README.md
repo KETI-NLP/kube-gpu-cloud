@@ -1,6 +1,17 @@
 # GPU Platform — Python API/CLI 개발 저장소
 
-## v0.482 현재 — 원래 두 runtime 이벤트 feed·현재성·동시 Stop 연결
+## v0.483 현재 — 전체 runtime 신규 offline 공급·기존 pilot 보존
+
+[상태](docs/design/status.md)/[설계](docs/design/runtime-whole-artifacts-v0483.md)/[검증](docs/evidence/runtime-whole-artifacts-v0483-2026-10-09.json).
+신규 capsule v6/pair v3로 전체 package 원문/data와 native 입력을 빌드·공급 전후 대조·과거8-module 계약 유지다.
+관련9파일 **317 수집/실행/통과**(신규38·최종 고정 source·28.02초·fail/error/skip0·기존 경고2)다.
+실제 offline amd64/arm64 ELF6·현재 wheel7·amd64 v6 capsule46파일·payload683/native38·dependency31·불변 로컬 stage·새 wheel-only CLI27을 검증했다.
+전체517파일 **14,024 수집만/전수 실행0**·이번 Go race/installed node pytest/DB 시험0·새 /tmp PG parent empty다.
+실제 node 설치/whole route/GPU/정산 수용 아님·기존 pilot/독립 설치/Unknown·중앙 회계 보존이다.
+다음 arm64 capsule→fresh target/승인 대조·설치/readback→actual route/GPU/LWS 정산·멀티노드→same P2/P3/RC·전체 회귀다.
+선택 기능/목표 축소/근거 없는 완료율·완성 날짜 확정 없음·첫 배포판 미완료다.
+
+## v0.482 이력 — 원래 두 runtime 이벤트 feed·현재성·동시 Stop 연결
 
 [상태](docs/design/status.md)/[설계](docs/design/runtime-kubelet-events-v0482.md)/[검증](docs/evidence/runtime-kubelet-events-v0482-2026-10-09.json).
 GetContainerEvents→원래 primary/same owner/scoped socket·기존 current/Owned read·GPCRID05다.

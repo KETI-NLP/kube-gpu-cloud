@@ -21,7 +21,10 @@ if __package__ in (None, ""):
 from scripts.install_runtime_pilot_inputs import (  # noqa: E402
     FRONTEND_BINARY,
     FRONTEND_MODULES,
+    WHOLE_PAIR_PROFILE,
     frontend_elf,
+    source_payload,
+    whole_frontend_inputs,
 )
 
 PIN = "487e2f78b4ae51b0163f35e48d006e7a889b4a6d3ea86e1bcf8530b5a25a3f35"
@@ -546,7 +549,7 @@ func originalRuntimeGrouping(runtimeName, id string, annotations map[string]stri
     ).encode()
 
 
-def frontend_inventory(repo):
+def frontend_inventory(repo, *, whole=False):
     """Fixed current Python/Go inputs for the SAME release, not approval/grants."""
     repo = Path(repo)
     native_root = repo / "packages/agent/native"
@@ -560,6 +563,14 @@ def frontend_inventory(repo):
         check(path.is_file() and not path.is_symlink() and path.resolve() == path)
         native[path.relative_to(repo).as_posix()] = sha(path.read_bytes())
     check("packages/agent/native/internal/kubeletbridge/main.go" in native)
+    check(type(whole) is bool)
+    if whole:
+        try:
+            inputs = {"native_sha256": native, "package_payload_sha256": source_payload(repo)}
+            whole_frontend_inputs(inputs)
+        except ValueError:
+            raise OverlayError() from None
+        return inputs
     agents = list((repo / "packages").glob("*/src/gpu_platform_agent"))
     check(len(agents) == 1 and not agents[0].is_symlink())
     python = {}
@@ -570,7 +581,7 @@ def frontend_inventory(repo):
     return {"native_sha256": native, "python_sha256": python}
 
 
-def build_pair(root, go, architecture, *, kubelet_frontend=False):
+def build_pair(root, go, architecture, *, kubelet_frontend=False, whole_frontend=False):
     """Build an immutable offline daemon/shim PAIR from the same generated view.
 
     Compilation artifact metadata, NOT node install, serve, runtime permission,
@@ -581,6 +592,7 @@ def build_pair(root, go, architecture, *, kubelet_frontend=False):
     check(root.is_absolute() and root.resolve() == root and go.is_absolute())
     check(architecture in {"amd64", "arm64"})
     check(type(kubelet_frontend) is bool)
+    check(type(whole_frontend) is bool and (not whole_frontend or kubelet_frontend))
     check(root.stat().st_uid == os.getuid() and stat.S_IMODE(root.stat().st_mode) == 0o700)
     manifest = json.loads((root / "manifest.json").read_bytes())
     check(
@@ -617,7 +629,9 @@ def build_pair(root, go, architecture, *, kubelet_frontend=False):
     frontend_inputs = None
     if kubelet_frontend:
         check(manifest["profile"] == CREATOR_PROFILE)
-        frontend_inputs = frontend_inventory(repo)
+        frontend_inputs = (
+            frontend_inventory(repo, whole=True) if whole_frontend else frontend_inventory(repo)
+        )
         outputs[FRONTEND_BINARY] = "./internal/kubeletbridge"
     report = root / ("pair-linux-" + architecture + ".json")
     artifacts = {name: root / (name + "-linux-" + architecture) for name in outputs}
@@ -651,7 +665,10 @@ def build_pair(root, go, architecture, *, kubelet_frontend=False):
         check((root / "manifest.json").read_bytes() == manifest_raw)
         check(all(sha((root / n).read_bytes()) == h for n, h in inputs.items()))
         if frontend_inputs is not None:
-            check(frontend_inventory(repo) == frontend_inputs)
+            current = (
+                frontend_inventory(repo, whole=True) if whole_frontend else frontend_inventory(repo)
+            )
+            check(current == frontend_inputs)
         if manifest["profile"] == CREATOR_PROFILE:
             check(
                 sha((repo / "packages/agent/native/creatorport/custody_linux.go").read_bytes())
@@ -697,7 +714,9 @@ def build_pair(root, go, architecture, *, kubelet_frontend=False):
         )
     fixed()
     value = {
-        "profile": "gpu-platform-original-runtime-build-pair/v2"
+        "profile": WHOLE_PAIR_PROFILE
+        if whole_frontend
+        else "gpu-platform-original-runtime-build-pair/v2"
         if kubelet_frontend
         else "gpu-platform-original-runtime-build-pair/v1",
         "os": "linux",
@@ -724,8 +743,10 @@ def main():
     parser.add_argument("--original-sandbox-producer", action="store_true")
     parser.add_argument("--original-creator-custody", action="store_true")
     parser.add_argument("--kubelet-frontend", action="store_true")
+    parser.add_argument("--whole-frontend", action="store_true")
     args = parser.parse_args()
     try:
+        check(not args.whole_frontend or args.kubelet_frontend)
         check(
             not args.kubelet_frontend or (args.build_architecture and args.original_creator_custody)
         )
@@ -741,7 +762,11 @@ def main():
         if args.build_architecture:
             for architecture in args.build_architecture:
                 build_pair(
-                    args.output, args.go, architecture, kubelet_frontend=args.kubelet_frontend
+                    args.output,
+                    args.go,
+                    architecture,
+                    kubelet_frontend=args.kubelet_frontend,
+                    whole_frontend=args.whole_frontend,
                 )
     except Exception:
         raise SystemExit("RuntimeDaemonOverlayRejected") from None

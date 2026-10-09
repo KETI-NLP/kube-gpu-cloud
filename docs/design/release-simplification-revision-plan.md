@@ -1,6 +1,21 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
-## v0.482 현재 — 같은 owner/current/Owned 재사용·장기 조회와 effect 조건 분리
+## v0.483 현재 — 기존 전체 source walk 재사용·현재 공급과 역사 계약 분리
+
+[설계](runtime-whole-artifacts-v0483.md)/[검증](../evidence/runtime-whole-artifacts-v0483-2026-10-09.json).
+별도 discovery/provider/registry/회계 없이 기존 wheel/source walk를 공유해 전체 package helper/data를 같은 pair에 묶었다.
+신규 capsule v6/pair v3·명시 whole flag·legacy8-module 목록 유지·source/hash 전후 재검토다.
+기존 오류 메시지 계약 보정·exclusive lock/실패 partial 보존·현재성/정산·Unknown 경계 유지다.
+관련9파일 **317 수집/실행/통과**(신규38·최종 고정 source·28.02초·fail/error/skip0·기존 경고2)다.
+실제 offline amd64/arm64 ELF6·현재 wheel7·amd64 v6 capsule46파일·payload683/native38·dependency31·불변 로컬 stage·새 wheel-only CLI27을 검증했다.
+전체517파일 **14,024 수집만/전수 실행0**·이번 Go race/installed node pytest/DB 시험0·새 /tmp PG parent empty다.
+초기 집중37·관련315/1·최초 actual build/capsule/CLI는 최종 source 통과로 가산하지 않는다.
+316pass 뒤 독립 직접 실행 결함도 보정·회귀1 추가·새 review output/source317 통과만 최종 수용이다.
+이번 actual node/primary 변경0·기존 pilot/독립 설치 보존·arm64 compile만·actual GPU/정산 수용 잔여다.
+다음 arm64 capsule·fresh target/승인 대조·설치/readback→actual route/두 arch/CNI/NP·fresh 영향/backup/rollback→GPU/LWS 비영 기존 중앙 정산·멀티노드→same P2/P3/RC·전체 회귀다.
+동일 승인 재질문/역사 계약 조용한 확장/목표 축소/선택 기능/완료율·날짜 확정 없음·첫 배포판 미완료다.
+
+## v0.482 이력 — 같은 owner/current/Owned 재사용·장기 조회와 effect 조건 분리
 
 [설계](runtime-kubelet-events-v0482.md)/[검증](../evidence/runtime-kubelet-events-v0482-2026-10-09.json).
 GetContainerEvents 두 feed를 기존 original owner/primary FD/scoped socket으로 연결·새 source/provider/journal/회계0이다.

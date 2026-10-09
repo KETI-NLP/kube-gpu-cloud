@@ -322,9 +322,17 @@ def bridge_binary(tmp_path_factory):
     raw = path.read_bytes()
     assert sha(raw) == os.environ["GPU_PLATFORM_KUBELET_PAIR_SHA256"]
     pair = json.loads(raw)
-    assert pair["profile"] == "gpu-platform-original-runtime-build-pair/v2"
+    assert pair["profile"] in {
+        "gpu-platform-original-runtime-build-pair/v2",
+        install_module.WHOLE_PAIR_PROFILE,
+    }
     repo = Path(build_module.__file__).resolve().parents[1]
-    assert pair["kubelet_frontend_inputs_sha256"] == build_module.frontend_inventory(repo)
+    whole = pair["profile"] == install_module.WHOLE_PAIR_PROFILE
+    assert pair["kubelet_frontend_inputs_sha256"] == (
+        build_module.frontend_inventory(repo, whole=True)
+        if whole
+        else build_module.frontend_inventory(repo)
+    )
     artifact = next(a for a in pair["artifacts"] if a["name"] == install_module.FRONTEND_BINARY)
     path = path.parent / (artifact["name"] + "-linux-" + pair["architecture"])
     assert path.is_file() and not path.is_symlink()

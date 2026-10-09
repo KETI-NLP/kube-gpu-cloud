@@ -1,6 +1,25 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
-## v0.482 현재 — 장기 두 feed 로컬 연결, current 배포·실제 GPU 수용 잔여
+## v0.483 현재 — 현재 구현 공급 검증, arm64 capsule·실제 target/전체 수용 잔여
+
+[설계](../../design/runtime-whole-artifacts-v0483.md)/[검증](../../evidence/runtime-whole-artifacts-v0483-2026-10-09.json).
+로컬 완료: 신규 capsule v6/pair v3·기존 source/wheel verifier 공유·전체683 payload/native38·기존8-module 계약 유지다.
+관련9파일 **317 수집/실행/통과**(신규38·최종 고정 source·28.02초·fail/error/skip0·기존 경고2)다.
+실제 offline amd64/arm64 ELF6·현재 wheel7·amd64 v6 capsule46파일·payload683/native38·dependency31·불변 로컬 stage·새 wheel-only CLI27을 검증했다.
+전체517파일 **14,024 수집만/전수 실행0**·이번 Go race/installed node pytest/DB 시험0·새 /tmp PG parent empty다.
+
+1. **P1-O3 다음 개발·시험:** arm64 완전 offline capsule·불변 stage→fresh exact node/helper/설치물/승인 범위 대조다.
+   기존 pilot/기존 node leaf 보존·새 target 설치/readback→actual original kubelet/effective whole route·두 arch/CNI/NP다.
+   arm64 compile만·실제 primary 활성화0·node-global fresh exact 영향/backup/rollback 잔여다.
+2. same-install actual GPU/독립 source/raw/head-ACK/current·철회/물리 반환→같은 사용자 LWS 비영 기존 중앙 usage/release·원장/Credit/claim·멀티노드다.
+   source458 old455 자동 인수0·fixture/metadata/event/ACK/EOF/404/Pod/timeout을 fence/반환/Unknown 해제 권위로 쓰지 않는다.
+3. same P2 완전 offline/API·CLI·worker 사용자/권한/실패/복구→P3 지원 범위·운영/장애/upgrade/restore/RPO/RTO/RC·최종 전체 회귀다.
+
+SQL/lock63·원본11/frozen45·native70/제품 runtime/중앙 회계/history/직전 private66 보존이다.
+이번 cluster/실행 host/제품·보존35DB/GPU/source/자격 접촉·변경0·NET 추가 미답변/적용0이다.
+동일 승인 재질문/역사 계약 조용한 확장/선택 기능/목표 축소 없음·첫 배포판 미완료다.
+
+## v0.482 이력 — 장기 두 feed 로컬 연결, current 배포·실제 GPU 수용 잔여
 
 [설계](../../design/runtime-kubelet-events-v0482.md)/[검증](../../evidence/runtime-kubelet-events-v0482-2026-10-09.json).
 로컬 완료: GetContainerEvents→원래 Go primary/same Python owner/scoped read·기존 current/Owned `state`다.

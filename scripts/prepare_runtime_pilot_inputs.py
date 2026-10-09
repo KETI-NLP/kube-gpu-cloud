@@ -31,10 +31,13 @@ from scripts.install_runtime_pilot_inputs import (
     FRONTEND_BINARY,
     FRONTEND_PROFILE,
     READY_PROFILE,
+    WHOLE_FRONTEND_PROFILE,
+    WHOLE_PAIR_PROFILE,
     content_prefix,
     frontend_elf,
     installation_prefix,
     runtime_config_policy,
+    whole_frontend_inputs,
 )
 from scripts.install_runtime_pilot_inputs import (  # noqa: E402
     FRESH_PREFIX as INSTALL_FRESH_PREFIX,
@@ -130,7 +133,7 @@ def config_policy(raw, image_reference, profile=PROFILE, *, payload=None):
         binding["installation_prefix"] = FRESH_PREFIX
     elif profile == READY_PROFILE:
         binding["installation_prefix"] = READY_PREFIX
-    elif profile in {CONTENT_PROFILE, FRONTEND_PROFILE}:
+    elif profile in {CONTENT_PROFILE, FRONTEND_PROFILE, WHOLE_FRONTEND_PROFILE}:
         binding["package_payload"] = payload
         binding["source_payload_sha256"] = hashlib.sha256(canonical(payload)).hexdigest()
         binding["installation_prefix"] = str(content_prefix(binding["source_payload_sha256"]))
@@ -173,11 +176,14 @@ def prepare_runtime_pilot_inputs(
         pair_pin, _ = input_hash(paths["pair_manifest"])
         check(pair_pin == pair_sha256 == hashlib.sha256(raw).hexdigest())
         pair = decode_json(raw, PROFILE)
-        frontend = profile == FRONTEND_PROFILE
+        whole = profile == WHOLE_FRONTEND_PROFILE
+        frontend = profile in {FRONTEND_PROFILE, WHOLE_FRONTEND_PROFILE}
         check(
             pair["profile"]
             == (
-                "gpu-platform-original-runtime-build-pair/v2"
+                WHOLE_PAIR_PROFILE
+                if whole
+                else "gpu-platform-original-runtime-build-pair/v2"
                 if frontend
                 else "gpu-platform-original-runtime-build-pair/v1"
             )
@@ -190,7 +196,12 @@ def prepare_runtime_pilot_inputs(
             names.add(FRONTEND_BINARY)
             from scripts.build_runtime_daemon_overlay import frontend_inventory
 
-            frontend_inputs = frontend_inventory(paths["project_root"])
+            def current_frontend():
+                if whole:
+                    return frontend_inventory(paths["project_root"], whole=True)
+                return frontend_inventory(paths["project_root"])
+
+            frontend_inputs = current_frontend()
             check(pair["kubelet_frontend_inputs_sha256"] == frontend_inputs)
         check(type(artifacts) is list and len(artifacts) == len(names))
         check({a["name"] for a in artifacts} == names)
@@ -215,7 +226,9 @@ def prepare_runtime_pilot_inputs(
             input_bytes(paths["dependency_requirements"], maximum=4 * 1048576),
         )
         payload = _runtime_payload(paths["wheel_dir"], paths["project_root"])
-        if frontend:
+        if whole:
+            check(frontend_inputs["package_payload_sha256"] == payload)
+        elif frontend:
             check(
                 all(payload.get(name) == h for name, h in frontend_inputs["python_sha256"].items())
             )
@@ -245,7 +258,7 @@ def prepare_runtime_pilot_inputs(
         # Recheck parsed policy inputs before consuming the output directory.
         check(input_hash(paths["pair_manifest"])[0] == pair_sha256)
         if frontend:
-            check(frontend_inventory(paths["project_root"]) == frontend_inputs)
+            check(current_frontend() == frontend_inputs)
         config_policy(
             input_bytes(paths["runtime_config"]), image_reference, profile, payload=payload
         )
@@ -273,10 +286,16 @@ def prepare_runtime_pilot_inputs(
             manifest["installation_prefix"] = FRESH_PREFIX
         elif profile == READY_PROFILE:
             manifest["installation_prefix"] = READY_PREFIX
-        elif profile in {CONTENT_PROFILE, FRONTEND_PROFILE}:
+        elif profile in {CONTENT_PROFILE, FRONTEND_PROFILE, WHOLE_FRONTEND_PROFILE}:
             manifest["source_payload_sha256"] = hashlib.sha256(canonical(payload)).hexdigest()
             manifest["installation_prefix"] = str(content_prefix(manifest["source_payload_sha256"]))
-        if frontend:
+        if whole:
+            manifest["kubelet_frontend"] = dict(
+                inputs_sha256=frontend_inputs,
+                source_sha256=whole_frontend_inputs(frontend_inputs),
+                protocol="GPCRID05",
+            )
+        elif frontend:
             manifest["kubelet_frontend"] = dict(
                 python_sha256=frontend_inputs["python_sha256"],
                 source_sha256=hashlib.sha256(canonical(frontend_inputs)).hexdigest(),
@@ -309,7 +328,7 @@ def prepare_runtime_pilot_inputs(
         check(_runtime_payload(paths["wheel_dir"], paths["project_root"]) == payload)
         check(input_hash(paths["pair_manifest"])[0] == pair_sha256)
         if frontend:
-            check(frontend_inventory(paths["project_root"]) == frontend_inputs)
+            check(current_frontend() == frontend_inputs)
         check(all(input_hash(p)[0] == entries[n]["sha256"] for n, (p, _) in files.items()))
         archive_sha, archive_pin = input_hash(directory / "inputs.tar")
         return {
@@ -334,7 +353,14 @@ def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument(
         "--profile",
-        choices=[PROFILE, FRESH_PROFILE, READY_PROFILE, CONTENT_PROFILE, FRONTEND_PROFILE],
+        choices=[
+            PROFILE,
+            FRESH_PROFILE,
+            READY_PROFILE,
+            CONTENT_PROFILE,
+            FRONTEND_PROFILE,
+            WHOLE_FRONTEND_PROFILE,
+        ],
         default=PROFILE,
     )
     for name in (

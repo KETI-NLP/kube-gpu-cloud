@@ -30,6 +30,87 @@ READY_PROFILE = "gpu-platform-runtime-pilot-offline-input-capsule/v3"
 READY_PREFIX = Path("/var/lib/gpu-platform/runtime-pilot-v0416-ready")
 CONTENT_PROFILE = "gpu-platform-runtime-pilot-offline-input-capsule/v4"
 FRONTEND_PROFILE = "gpu-platform-runtime-pilot-offline-input-capsule/v5"
+WHOLE_FRONTEND_PROFILE = "gpu-platform-runtime-pilot-offline-input-capsule/v6"
+WHOLE_PAIR_PROFILE = "gpu-platform-original-runtime-build-pair/v3"
+PACKAGE_MODULES = (
+    "gpu_platform_agent",
+    "gpu_platform_cli",
+    "gpu_platform_client",
+    "gpu_platform_contracts",
+    "gpu_platform_evidence",
+    "gpu_platform",
+    "gpu_platform_sdk",
+)
+WHOLE_NATIVE_INPUTS = tuple(
+    "packages/agent/native/" + name
+    for name in (
+        "internal/kubeletbridge/main.go",
+        "internal/kubeletbridge/routed.go",
+        "internal/kubeletbridge/events.go",
+        "internal/kubeletbridge/primary_relay.go",
+        "internal/controlfixture/main.go",
+        "cmd/containerd-shim-gpu-platform-v1/main.go",
+        "go.mod",
+        "go.sum",
+        "daemonport/local_linux.go",
+        "daemonport/member.go",
+        "daemonport/build.sum",
+        "daemonport/build.mod",
+        "daemonport/sandbox_member.go",
+        "daemonport/source.go",
+        "daemonport/original_member.go",
+        "daemonport/endpoint.go",
+        "scopedshim/group.go",
+        "scopedshim/plugin.go",
+        "installed/transport_linux.go",
+        "installed/client_linux.go",
+        "installed/record_linux.go",
+        "creatorport/custody_linux.go",
+        "ociproducer/original_user.go",
+        "ociproducer/original_network.go",
+        "ociproducer/installed.go",
+        "ociproducer/transport.go",
+        "ociproducer/build.sum",
+        "ociproducer/build.mod",
+        "ociproducer/sandbox.go",
+        "ociproducer/original_image.go",
+        "ociproducer/internal/transportfixture/main.go",
+        "crihook/native.go",
+        "crihook/group.go",
+        "crihook/launch.go",
+        "crihook/precreate.go",
+        "crihook/control.go",
+        "crihook/original_create.go",
+        "crihook/message.go",
+    )
+)
+WHOLE_REQUIRED_PAYLOAD = tuple(
+    "gpu_platform_agent/" + name + ".py"
+    for name in (
+        "runtime_kubelet_frontend",
+        "runtime_kubelet_command",
+        "runtime_kubelet_ingress",
+        "runtime_kubelet_queries",
+        "runtime_kubelet_owned",
+        "runtime_kubelet_outcome",
+        "runtime_kubelet_domains",
+        "runtime_kubelet_packet",
+        "runtime_kubelet_events",
+        "runtime_gpu_host_execution",
+        "runtime_gpu_host_runtime",
+    )
+) + tuple(
+    "gpu_platform_evidence/" + name
+    for name in (
+        "runtime_cri_wire.py",
+        "runtime_cri_queries.py",
+        "runtime_cri_domains.py",
+        "runtime_cri_packets.py",
+        "runtime_cri_views.py",
+        "runtime_cri_events.py",
+        "proto/cri/api.pb",
+    )
+)
 FRONTEND_MODULES = tuple(
     "gpu_platform_agent/" + name + ".py"
     for name in (
@@ -59,6 +140,47 @@ def check(value):
         raise InstallationError()
 
 
+def source_payload(project_root):
+    """The existing seven-package source walk, shared by wheel and pair checks.
+
+    All package data, not an import-discovery authority or a new verifier.
+    Build cache bytecode is excluded exactly as in the original release check.
+    """
+    source = {}
+    for module in PACKAGE_MODULES:
+        matches = list((Path(project_root) / "packages").glob("*/src/" + module))
+        if len(matches) != 1 or matches[0].is_symlink():
+            raise ValueError("release runtime source is unavailable")
+        for path in sorted(matches[0].rglob("*")):
+            if "__pycache__" in path.parts or path.suffix == ".pyc":
+                continue
+            if path.is_symlink():
+                raise ValueError("release runtime source is not regular")
+            if path.is_dir():
+                continue
+            if not path.is_file():
+                raise ValueError("release runtime source is not regular")
+            source[path.relative_to(matches[0].parent).as_posix()] = hashlib.sha256(
+                path.read_bytes()
+            ).hexdigest()
+    return source
+
+
+def whole_frontend_inputs(inputs):
+    """Closed v6 same-release inputs; metadata only, never runtime permission."""
+    check(type(inputs) is dict and set(inputs) == {"native_sha256", "package_payload_sha256"})
+    native, payload = inputs["native_sha256"], inputs["package_payload_sha256"]
+    check(type(native) is dict and set(native) == set(WHOLE_NATIVE_INPUTS))
+    check(type(payload) is dict and set(WHOLE_REQUIRED_PAYLOAD) <= set(payload))
+    check({n.split("/", 1)[0] for n in payload} == set(PACKAGE_MODULES))
+    for mapping in (native, payload):
+        for name, digest in mapping.items():
+            check(type(name) is str and all(p not in {"", ".", ".."} for p in name.split("/")))
+            check(type(digest) is str and SHA.fullmatch(digest))
+    raw = json.dumps(inputs, sort_keys=True, separators=(",", ":"), ensure_ascii=True).encode()
+    return hashlib.sha256(raw).hexdigest()
+
+
 def frontend_elf(raw, architecture):
     """ELF64 little-endian target check, never semantic/execution authority."""
     check(type(raw) is bytes and len(raw) >= 64)
@@ -81,7 +203,7 @@ def installation_prefix(manifest):
     if manifest["contract"] == PROFILE:
         check("installation_prefix" not in manifest)
         return PREFIX
-    if manifest["contract"] in {CONTENT_PROFILE, FRONTEND_PROFILE}:
+    if manifest["contract"] in {CONTENT_PROFILE, FRONTEND_PROFILE, WHOLE_FRONTEND_PROFILE}:
         payload = manifest["package_payload"]
         check(type(payload) is dict and bool(payload))
         for name, value in payload.items():
@@ -300,15 +422,26 @@ def read_manifest(archive):
         "images/original-pause.tar",
         "requirements.txt",
     }
-    if value["contract"] == FRONTEND_PROFILE:
+    if value["contract"] in {FRONTEND_PROFILE, WHOLE_FRONTEND_PROFILE}:
         fixed.add("bin/" + FRONTEND_BINARY)
         frontend = value["kubelet_frontend"]
-        check(type(frontend) is dict and set(frontend) == {"python_sha256", "source_sha256"})
-        check(type(frontend["source_sha256"]) is str and SHA.fullmatch(frontend["source_sha256"]))
-        python = frontend["python_sha256"]
-        check(type(python) is dict and set(python) == set(FRONTEND_MODULES))
-        check(python == {name: value["package_payload"].get(name) for name in FRONTEND_MODULES})
-        check(all(type(h) is str and SHA.fullmatch(h) for h in python.values()))
+        if value["contract"] == WHOLE_FRONTEND_PROFILE:
+            check(
+                type(frontend) is dict
+                and set(frontend) == {"inputs_sha256", "source_sha256", "protocol"}
+            )
+            check(frontend["protocol"] == "GPCRID05")
+            check(whole_frontend_inputs(frontend["inputs_sha256"]) == frontend["source_sha256"])
+            check(frontend["inputs_sha256"]["package_payload_sha256"] == value["package_payload"])
+        else:
+            check(type(frontend) is dict and set(frontend) == {"python_sha256", "source_sha256"})
+            check(
+                type(frontend["source_sha256"]) is str and SHA.fullmatch(frontend["source_sha256"])
+            )
+            python = frontend["python_sha256"]
+            check(type(python) is dict and set(python) == set(FRONTEND_MODULES))
+            check(python == {name: value["package_payload"].get(name) for name in FRONTEND_MODULES})
+            check(all(type(h) is str and SHA.fullmatch(h) for h in python.values()))
     else:
         check("kubelet_frontend" not in value)
     product = {
@@ -324,7 +457,7 @@ def read_manifest(archive):
         and len(n.split("/")) == 3
     }
     check(len(product) == 7 and deps and set(files) == fixed | product | deps)
-    if value["contract"] == FRONTEND_PROFILE:
+    if value["contract"] in {FRONTEND_PROFILE, WHOLE_FRONTEND_PROFILE}:
         for name in ("containerd", "containerd-shim-gpu-platform-v1", FRONTEND_BINARY):
             with archive.extractfile("bin/" + name) as stream:
                 frontend_elf(stream.read(64), value["architecture"])

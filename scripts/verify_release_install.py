@@ -14,6 +14,7 @@ import platform
 import re
 import stat
 import subprocess
+import sys
 import tempfile
 import zipfile
 from pathlib import Path
@@ -33,6 +34,11 @@ from gpu_platform.entrypoints.release_install_probe import (
 )
 from packaging.requirements import Requirement
 from packaging.utils import canonicalize_name, parse_wheel_filename
+
+if __package__ in (None, ""):
+    sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+
+from scripts.install_runtime_pilot_inputs import source_payload  # noqa: E402
 
 CONTRACT = "gpu-platform-release-install-smoke/v2"
 MAX_OUTPUT = 1024 * 1024
@@ -71,23 +77,7 @@ def _runtime_payload(wheel_dir, project_root):
                 ):
                     raise ValueError("release runtime wheel payload is invalid")
                 payload[name] = hashlib.sha256(archive.read(item)).hexdigest()
-    source = {}
-    for module in MODULES.values():
-        matches = list((Path(project_root) / "packages").glob("*/src/" + module))
-        if len(matches) != 1 or matches[0].is_symlink():
-            raise ValueError("release runtime source is unavailable")
-        for path in sorted(matches[0].rglob("*")):
-            if "__pycache__" in path.parts or path.suffix == ".pyc":
-                continue
-            if path.is_symlink():
-                raise ValueError("release runtime source is not regular")
-            if path.is_dir():
-                continue
-            if not path.is_file():
-                raise ValueError("release runtime source is not regular")
-            source[path.relative_to(matches[0].parent).as_posix()] = hashlib.sha256(
-                path.read_bytes()
-            ).hexdigest()
+    source = source_payload(project_root)
     if not payload or payload != source:
         raise ValueError("release runtime wheels differ from current source")
     return payload

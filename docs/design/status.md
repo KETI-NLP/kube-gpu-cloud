@@ -1,4 +1,25 @@
-# v0.482 현재 — 두 원래 runtime 이벤트 feed·짧은 IPC·동시 unary 연결
+# v0.483 현재 — 전체 구현 신규 v6/v3 공급·실제 offline 빌드/로컬 staging
+
+[설계](runtime-whole-artifacts-v0483.md)/[검증](../evidence/runtime-whole-artifacts-v0483-2026-10-09.json).
+기존 pilot/독립 설치457/schema062·image455/node471 보존·새 capsule host 미설치·primary 활성화0이다.
+신규 capsule v6/pair v3·명시 `--kubelet-frontend --whole-frontend`·GPCRID05·역사8-module/v1..v5/v1..v2 유지다.
+기존 wheel/source 전체 walk를 공유·native38/7 package 전체683 원문·data/descriptor·compile/copy 전후 검증이다.
+source SHA 재계산·전체 payload 일치·혼합/누락/변조/경쟁·실패 leaf/ELF 보존·새 source/provider/회계0이다.
+관련9파일 **317 수집/실행/통과**(신규38·최종 고정 source·28.02초·fail/error/skip0·기존 경고2)다.
+실제 offline amd64/arm64 ELF6·현재 wheel7·amd64 v6 capsule46파일·payload683/native38·dependency31·불변 로컬 stage·새 wheel-only CLI27을 검증했다.
+전체517파일 **14,024 수집만/전수 실행0**·이번 Go race/installed node pytest/DB 시험0·새 /tmp PG parent empty다.
+Ruff/format6/scoped mypy4/descriptor·SQL/lock63·원본11/frozen45·native70/제품 runtime/중앙 회계/history/직전 private66 보존이다.
+초기37pass·첫 관련315pass/1fail은 최종 미가산·기존 release 오류 메시지 계약을 보정하고 새 output으로 재빌드/수용했다.
+초기 wheel cache read-only/hatchling 누락 보존·기존 읽기 전용 declared backend·제품 dependency/lock 변경0이다.
+최종 검토에서 repo 밖 직접 실행의 helper import 실패를 보정·시험1 추가·이전316pass/공급 출력 미가산·새 review 빌드/수용이다.
+이번 cluster/실행 host/제품·보존35DB/GPU/source/자격 접촉0·actual GPU/fence/물리 반환/비영 정산 수용 아님이다.
+**다음 P1-O3 개발·시험:** arm64 완전 offline capsule/stage→fresh exact node/helper/설치물/승인 대조·기존 pilot/node leaf 보존·target 설치/readback이다.
+arm64는 ELF compile만·actual original kubelet/effective whole route·두 arch/CNI/NP·node-global fresh 영향/backup/rollback은 잔여다.
+same-install actual GPU/독립 source/raw/head-ACK/current/철회·반환→같은 사용자 LWS 비영 기존 중앙 정산/Credit/claim·멀티노드→same P2/P3/RC·전체 회귀다.
+NET 추가 미답변/적용0·source458 old455 자동 인수0·동일 승인 재질문/목표 축소/선택 기능/완료율·날짜 확정 없음이다.
+artifact/event/ACK/EOF/404/Pod/timeout을 fence·물리 반환·Unknown/예약/Credit/slot 해제 권위로 쓰지 않는다. 첫 배포판 미완료다.
+
+# v0.482 이력 — 두 원래 runtime 이벤트 feed·짧은 IPC·동시 unary 연결
 
 [설계](runtime-kubelet-events-v0482.md)/[검증](../evidence/runtime-kubelet-events-v0482-2026-10-09.json).
 기존 pilot/독립 설치457/schema062·image455/node471 보존·이번 소스 미배포다.
