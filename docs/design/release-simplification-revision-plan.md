@@ -1,6 +1,17 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
-## v0.493 현재 — scope와 초기 신원 준비 분리·공식 UID 철회/복구 CLI
+## v0.494 현재 — 승인 범위 반복 질문 없이 기존 공식 신원 경로 실제 수용
+
+[설계](scope-worker-identity-pilot-v0494.md)/[검증](../evidence/scope-worker-identity-pilot-v0494-2026-10-09.json).
+구체적 GET-only2 생성/원래 UID 철회/재설치/보존 승인을 받아 기존 공식 CLI로 실제 TLS403→200→403→200/금지5를 수용했다.
+완료 receipt 재개 POST/DELETE0·첫 원문/새 plan/새 UID·최종2보존·제품4/pilot8/node/helper 보존이다.
+관련117/6파일 실제 통과·전체14,227 수집만·제품/native/SQL/lock/회계 변경0·실제 DB/host/GPU 변경0이다.
+동일 승인 대상·권한·영향 범위는 반복 질문하지 않는다. 다른 대상/권한 확대는 현재 환경과 기존 승인 범위를 대조한다.
+scope TTL 선소모/광범위 CREATE/bind/escalate/새 회계/목표 축소0·추가 NET/SETPCAP는 이번 적용0이다.
+다음 launch-ready 같은 project scope/named worker lifetime·fresh FD/native/whole/CNI/host 영향 대조→GPU/독립 증거/LWS 정산·멀티노드→같은 설치 P2/P3/RC다.
+완료 identity/설치/source CAS/옛 scope 회수 반복0·선택 기능/근거 없는 날짜0·첫 배포판 미완료다.
+
+## v0.493 이력 — scope와 초기 신원 준비 분리·공식 UID 철회/복구 CLI
 
 [설계](scope-worker-identity-v0493.md)/[검증](../evidence/scope-worker-identity-v0493-2026-10-09.json).
 launch 준비 전 scope TTL을 먼저 소모하지 않고 original worker의 cluster GET 신원만 준비한다.

@@ -1,6 +1,22 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
-## v0.493 현재 — 최소 신원 설치/철회 CLI 완료·실제 부여 승인/수용 잔여
+## v0.494 현재 — 최소 worker 신원 실제 수용 완료·scope/native/GPU 잔여
+
+[설계](../../design/scope-worker-identity-pilot-v0494.md)/[검증](../../evidence/scope-worker-identity-pilot-v0494-2026-10-09.json).
+GET-only2 생성/원래 UID 철회/재설치/최종보존 명시 승인·공식 CLI 실제403→200→403→200·각 금지5 유지·두 완료 재개 POST/DELETE0이다.
+원래 worker Pod/제품4/node/helper·기존 pilot8 hash 보존·최종 최소권한2보존·scope/DB/host/GPU 변경0이다.
+관련6파일 **117 수집/실행/통과**·신규0·전체522파일 **14,227 수집만/전수 실행0**·새 /tmp PG 종료다.
+동일 승인 범위 재질문 없이 진행·이 신원 설치/철회 수용을 다음 작업으로 반복하지 않는다.
+
+1. **P1-O3 다음 개발·시험:** launch-ready 같은 project 정상 scope의 공식 owner 최초 구성→v492 named reconcile 실제 worker 관측/원래 UID 정리 수용.
+   fresh held original FD/native startup/whole route/RuntimeClass·양 arch CNI/NP·현재 host 영향/backup/rollback/추가 SETPCAP/NET 승인 대조.
+   GET-only 승인으로 추가 capability/node-global 권한을 확대하지 않는다. 기존 SYS/mount 재질문0·scope TTL 선소모0이다.
+2. 지원 GPU·독립 원문/archive/head-ACK/재전송/current/철회·물리 반환→같은 사용자 LWS 비영 기존 usage/release/원장/Credit/claim·지원 멀티노드.
+3. 같은 설치 P2 offline/API·CLI·worker 사용자/권한/복구→P3 runbook/upgrade/backup/restore/RPO/RTO/RC·최종 전체 회귀.
+
+실제 identity/SSAR·TEST 유실/경쟁·GPU 권위를 구분한다. Unknown/예약/Credit/slot 해제0·첫 배포판 미완료·선택 기능/목표 축소0이다.
+
+## v0.493 이력 — 최소 신원 설치/철회 CLI 완료·실제 부여 승인/수용 잔여
 
 [설계](../../design/scope-worker-identity-v0493.md)/[검증](../../evidence/scope-worker-identity-v0493-2026-10-09.json).
 2026-10-09 차단 감사: 최초 거절 및 두 자동 연속 턴에서 동일 승인 미확인/Role·Binding404/실행0을 재확인했다(3턴).

@@ -1,6 +1,17 @@
 # GPT-5.6-Sol High 개발 인계서
 
-## v0.493 현재 — scope 전 worker GET-only 신원 CLI·실제 부여 승인 대기
+## v0.494 현재 — 원래 worker 최소 신원 실제 설치/UID 철회/재설치 수용
+
+[최신 상태](../../design/status.md)/[남은 티켓](04-remaining-work.md)/
+[설계](../../design/scope-worker-identity-pilot-v0494.md)/[검증](../../evidence/scope-worker-identity-pilot-v0494-2026-10-09.json).
+명시 승인된 GET-only2를 기존 공식 CLI로 설치→원래 UID 철회→새 명시 plan 재설치·최종2보존했다.
+원래 worker TLS403→200→403→200/각 금지5 유지·두 완료 receipt 재개 POST/DELETE0·첫 원문 보존이다.
+관련117/6파일 실제 통과·전체14,227/522파일 수집만·fresh PG 종료·제품4/기존 pilot8/원래 node/helper 유지다.
+제품/SQL/lock/native/회계 변경0·실제 scope/DB/host/GPU 변경0·동일 승인 범위 반복 질문0이다.
+다음 launch-ready 같은 project scope/named worker 관측·UID 정리·native/whole/CNI/권한 대조→GPU/독립 증거/LWS 정산·멀티노드→같은 설치 P2/P3/RC다.
+완료한 신원 수용 반복0·GET-only 승인으로 추가 NET capability 확대0·첫 배포판 미완료다.
+
+## v0.493 이력 — scope 전 worker GET-only 신원 CLI·실제 부여 승인 대기
 
 [최신 상태](../../design/status.md)/[남은 티켓](04-remaining-work.md)/
 [설계](../../design/scope-worker-identity-v0493.md)/[검증](../../evidence/scope-worker-identity-v0493-2026-10-09.json).

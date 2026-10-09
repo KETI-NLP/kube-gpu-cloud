@@ -1,6 +1,19 @@
 # 05 — 개발·시험·빌드·증거 기록 실행 안내
 
-## v0.493 현재 — GET-only identity·내구 원문/유실/철회·실제 거절/dry-run
+## v0.494 현재 — 실제 GET-only 설치/원래 UID 철회/재설치·멱등 재개
+
+[설계/명령](../../design/scope-worker-identity-pilot-v0494.md)/[검증](../../evidence/scope-worker-identity-pilot-v0494-2026-10-09.json).
+private `/tmp/gp494.1eLgrKJ4`: official execute/reopen/revoke/prepare/verify terminal·원래 worker TLS/SSAR·전후 metadata·actual review·JUnit/collection/source SHA다.
+첫 `/tmp/gp493.6aG2DEN7/identity-first`의 기존 plan bytes와 새 pin/receipt/revoked를 보존했다. 새 final directory는 명시 새 plan/nonce다.
+관련6파일 **117 실제 통과/186.03초**·기존 identity24 포함·신규0·fail/error/skip0·경고2다.
+전체522파일 **14,227 수집만/전수 실행0**·새 /tmp PG 종료/parent empty·보존35DB 접촉0이다.
+실제 원래 worker TLS403→200→403→200·각 SSAR 금지5·원래 Pod UID 동일·공식 create POST4/UID conditioned 원래2철회·최종2보존이다.
+완료 receipt 첫/최종 재개 POST0/DELETE0·현재 exact policy/새 UID2·이전 공개/private33 SHA/기존 pilot8 hash 유지다.
+실제 장애 주입0·유실/경쟁/UID 교체/되살림 차단은 TEST 회귀 수준·receipt/404는 GPU/Credit 해제 증거 아님이다.
+실제 DB/worker.once·scope/source/host/GPU 변경0·제품 코드/시험 불변이다.
+다음 launch-ready scope/named worker lifetime·native/whole/CNI/추가 권한 대조→GPU/독립 원문/LWS 비영 정산·멀티노드→P2/P3/RC·최종 전체 회귀다.
+
+## v0.493 이력 — GET-only identity·내구 원문/유실/철회·실제 거절/dry-run
 
 [설계/명령](../../design/scope-worker-identity-v0493.md)/[검증](../../evidence/scope-worker-identity-v0493-2026-10-09.json).
 private `/tmp/gp493.6aG2DEN7`: source pins/최종 JUnit/log·original worker TLS/권한 거절5·owner private plan·server dry-run 원문/로컬 review·생성 차단 후 GET404·최종 metadata/보존 검사다.

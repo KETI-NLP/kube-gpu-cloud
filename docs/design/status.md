@@ -1,4 +1,24 @@
-# v0.493 현재 — scope 전 최소 worker 신원 CLI·실제 RBAC 생성 승인 대기
+# v0.494 현재 — worker 신원 실제 GET200·원래 UID 철회403·재설치 보존 수용
+
+[설계](scope-worker-identity-pilot-v0494.md)/[검증](../evidence/scope-worker-identity-pilot-v0494-2026-10-09.json).
+사용자의 GET-only2 생성·known UID 철회·동일 최소 권한 재설치·최종 보존 명시 승인으로 v493의 해당 차단을 해소했다.
+동일 승인 대상·권한·영향 범위의 단계별 재질문0·다른 대상/권한 확대는 기존 승인과 현재 영향을 대조한다.
+schema062·제품 코드/시험/SQL/uv.lock/native/중앙 회계 불변·기존 pilot 보존·독립 신규 설치 수용 기준 유지다.
+원래 내구 첫 plan→공식 execute POST2→원래 image455 worker native TLS GET200/금지5 유지→원래 두 UID 철회/GET403이다.
+새 명시 plan/nonce→동일 정책 재설치 POST2/새 UID2→TLS GET200/금지5 유지→최종2보존이다.
+두 완료 receipt 재개 POST0/DELETE0·첫 plan/pin/receipt/revoked 보존·원래 worker Pod UID 동일이다.
+SSAR 금지5는 자기 권한 조회이며 금지 리소스 mutation 시험 아님·receipt/RBAC 부재는 GPU/정산 권위 아님이다.
+관련6파일 **117 수집/실행/통과**(기존 identity24·신규0·186.03초·fail/error/skip0·경고2)·새 /tmp PG 종료/parent empty다.
+전체522파일 **14,227 수집만/전수 실행0**·실제 GPU/LWS 비영 정산/RC 수용 아님이다.
+제품4 UID/spec/Ready1·원래 node UID/boot/helper·기존 pilot8 full hash·source1435/native70·SQL/lock63·원본11/frozen45/history/v493 private33 SHA 보존이다.
+실제 DB/worker.once·scope/source/host/GPU 변경0·보존35DB0·Unknown/예약/Credit/slot 해제0이다.
+**다음 P1-O3 개발·시험:** launch-ready 같은 project 정상 scope의 owner 최초 구성→v492 named reconcile 실제 worker 관측/UID 정리 수용.
+fresh held original FD/공식 native startup/whole/RuntimeClass·양 arch CNI/NP·현재 host 영향/backup/rollback·추가 SETPCAP/NET 승인 대조다.
+이번 GET-only 승인으로 추가 capability/node-global을 확대하지 않았다·기존 SYS/mount 재질문0이다.
+지원 GPU/독립 원문/archive/head-ACK/재전송/current/철회·물리 반환→same-user LWS 비영 기존 정산/Credit/claim·멀티노드→같은 설치 P2/P3/RC·최종 전체 회귀다.
+완료 identity/설치/source CAS/옛 scope 회수 반복0·첫 배포판 미완료·목표 축소/선택 기능/근거 없는 날짜 없음이다.
+
+# v0.493 이력 — scope 전 최소 worker 신원 CLI·실제 RBAC 생성 승인 대기
 
 [설계](scope-worker-identity-v0493.md)/[검증](../evidence/scope-worker-identity-v0493-2026-10-09.json).
 2026-10-09 자동진행 차단 감사: 최초 실제 실행 전 auto-review 거절과 이어진 두 자동 목표 턴에서
