@@ -8,7 +8,15 @@ from gpu_platform.application.serving_scope_operator import ServingScopeOneShotO
 from gpu_platform.application.serving_scopes import ServingScopeService, ServingScopeWorker
 from gpu_platform.domain.models import Problem
 from test_quota_accounting import query
-from test_serving_scope_provisioning import FakeKubernetes, apply, change, plan, request
+from test_serving_scope_provisioning import (
+    FakeKubernetes,
+    apply,
+    change,
+    drain,
+    expired_scope,
+    plan,
+    request,
+)
 
 
 def operator(h, runtime):
@@ -175,3 +183,75 @@ def test_old_descriptor_cannot_cross_new_command_and_delete_uid_drift_is_retaine
     assert result["accepted"] is False
     assert result["command_state"] == "Failed"
     assert last["object_path"] in runtime.objects
+
+
+@pytest.mark.parametrize("lose_delete_response", [False, True])
+def test_expired_unknown_recovers_by_current_delete_and_same_owner_descriptor(
+    h, lose_delete_response
+):
+    """Synthetic objects/authority, fresh PG; never evidence of physical return."""
+    from copy import deepcopy
+
+    scope_id, values = expired_scope(h)
+
+    class Denied(FakeKubernetes):
+        def assert_cluster(self, scope):
+            raise PermissionError("TEST cluster identity denied; no external request")
+
+    denied = Denied(values["cluster_uid"])
+    assert drain(ServingScopeWorker(h.db.uow, denied)) == 9
+    service = ServingScopeService(h.db.uow)
+    unknown = service.get(h.operator, PROJECT, scope_id)
+    assert unknown["state"] == "Unknown"
+    history = query(
+        h,
+        "SELECT position,kind,body FROM control.user_serving_scope_events "
+        "WHERE scope_id=%s ORDER BY position",
+        (scope_id,),
+    )
+    assert history[-1]["kind"] == "ReconcileExhausted"
+    assert not ServingScopeWorker(h.db.uow, denied).once(scope_id=scope_id)
+    with pytest.raises(Problem, match="Forbidden"):
+        service.action(h.bob, PROJECT, scope_id, unknown["revision"], "deny", "Delete", "TEST")
+    with pytest.raises(Problem, match="RevisionMismatch"):
+        change(h, scope_id, unknown["revision"] - 1, "Delete", key="stale-delete")
+    assert service.get(h.operator, PROJECT, scope_id) == unknown
+
+    # Explicit TEST pre-existing Kubernetes objects. Normal GET establishes
+    # exact ownership/UID before DELETE; no automatic retry of failed TTL work.
+    runtime = FakeKubernetes(values["cluster_uid"])
+    with h.db.uow() as u:
+        test_objects = u.serving_scopes.objects(scope_id)
+    for item in test_objects:
+        body = deepcopy(item["desired_body"])
+        body["metadata"]["uid"] = str(uuid4())
+        runtime.objects[item["object_path"]] = body
+    if lose_delete_response:
+        runtime.lose_delete = {item["object_path"] for item in unknown["objects"][::3]}
+    deleting = change(h, scope_id, unknown["revision"], "Delete", key="recover-delete")
+    replay = change(h, scope_id, unknown["revision"], "Delete", key="recover-delete")
+    assert replay == deleting
+    descriptor = prepare(h, runtime, scope_id, deleting)
+    with pytest.raises(Problem, match="ServingScopeOperatorTurnLimit"):
+        operator(h, runtime).execute(descriptor, max_turns=1)
+    result = operator(h, runtime).execute(descriptor)
+    assert result["accepted"] and result["scope_state"] == "Absent"
+    assert not [call for call in runtime.calls if call[0] == "POST"]
+    deletes = [call for call in runtime.calls if call[0] == "DELETE"]
+    assert len(deletes) == len({call[1] for call in deletes}) == 11
+    assert all(len(call[2]) == 36 for call in deletes)
+    after_history = query(
+        h,
+        "SELECT position,kind,body FROM control.user_serving_scope_events "
+        "WHERE scope_id=%s ORDER BY position",
+        (scope_id,),
+    )
+    assert after_history[: len(history)] == history
+    assert query(
+        h,
+        "SELECT state,uncertain_attempts FROM control.user_serving_scope_commands "
+        "WHERE scope_id=%s AND automatic",
+        (scope_id,),
+    ) == [{"state": "Failed", "uncertain_attempts": 9}]
+    assert not query(h, "SELECT * FROM control.ledger")
+    assert not query(h, "SELECT * FROM control.reservations")

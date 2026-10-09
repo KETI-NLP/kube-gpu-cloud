@@ -1,6 +1,15 @@
 # GPT-5.6-Sol High 개발 인계서
 
-## v0.487 현재 — v4 실제 양 node 설치·현재 scope/source/launch 입력 진단
+## v0.488 현재 — 만료 scope 공식 owner 회수·실제 이력/복원 수용
+
+[최신 상태](../../design/status.md)/[남은 티켓](04-remaining-work.md)/
+[설계](../../design/scope-expired-owner-recovery-v0488.md)/[검증](../../evidence/scope-expired-owner-recovery-v0488-2026-10-09.json).
+동일 scope Unknown13→정상 현재 API Delete/owner operator→Absent58·11 path 부재·과거36/전체114 이벤트 보존이다.
+worker 원래 spec 복원/제품4 Ready1/기존 pilot8 SHA 보존·실제 worker403은 유지·광범위 grant0이다.
+관련67/신규2 통과·전체14,121 수집만·fresh PG 종료·actual GPU/비영 정산 미완료다.
+다음 같은 project 정상 현재 scope 준비→공식 current source CAS binding→fresh FD/actual startup/route/CNI/NP→GPU/LWS 정산·멀티노드→P2/P3/RC다.
+
+## v0.487 이력 — v4 실제 양 node 설치·현재 scope/source/launch 입력 진단
 
 [최신 상태](../../design/status.md)/[남은 티켓](04-remaining-work.md)/
 [설계](../../design/runtime-v4-node-supply-v0487.md)/[검증](../../evidence/runtime-v4-node-supply-v0487-2026-10-09.json).

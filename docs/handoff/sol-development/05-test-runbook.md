@@ -1,6 +1,20 @@
 # 05 — 개발·시험·빌드·증거 기록 실행 안내
 
-## v0.487 현재 — 실제 v4 공급/양 node 설치·현재 입력 RO 진단
+## v0.488 현재 — 실제 expired scope 회수·fresh PG 정상 복구 회귀
+
+[설계](../../design/scope-expired-owner-recovery-v0488.md)/[검증](../../evidence/scope-expired-owner-recovery-v0488-2026-10-09.json).
+private `/tmp/gp488.C4fzUMCw`: official API Delete/current identity/CAS/idempotent·owner plan/receipt·API events100+14·exact paths11 GET 부재다.
+동일 scope Unknown13→Absent58·55turn/GET87/DELETE22/POST0·원래11 UID·namespace 비동기DELETE12/다른10 각1이다.
+관련 JUnit/log **67 통과/4파일/신규2/130.17초**·전체519파일14,121 수집만·새 /tmp PG 종료/parent empty다.
+scope_operator/provisioning/release_pilot_scope_operator/resource_contract·TEST pre-existing UID/response loss/같은 descriptor 재시작/TTL budget/현재 권한/CAS/이력/회계 경계를 시험했다.
+실제 owner 회수는 정상 authority·로컬 Fake는 TEST authority·둘 다 GPU/물리 반환/비영 중앙 정산 수용 아님이다.
+worker UID/resourceVersion/replica CAS 원래 spec 복원·제품4 Ready1·기존 pilot8 SHA·복원된 worker native TLS GET403 별도 기록이다.
+private native TLS relay는 live pidfd 정확 command 검증 후 종료·원래 session terminal0/PID 부재/loopback port 닫힘이다.
+완료 이력 review의 최초 동일2DELETE/path 가정 오류 원문·최종 실제counts 대조를 보존·외부 재실행/제품 guard 완화0이다.
+운영자는 공식 scope-delete→operator prepare/execute/verify와 현재 descriptor를 사용·scope Unknown을 SQL/새 project로 우회하지 않는다.
+다음 현재 same-project scope 준비/current source CAS→fresh FD/actual whole/CNI/GPU/LWS 비영 정산·멀티노드→P2/P3/RC·최종 전체 회귀다.
+
+## v0.487 이력 — 실제 v4 공급/양 node 설치·현재 입력 RO 진단
 
 [설계](../../design/runtime-v4-node-supply-v0487.md)/[검증](../../evidence/runtime-v4-node-supply-v0487-2026-10-09.json).
 private `/tmp/gp487.9cUkgDrA`: build/wheels/capsule/pilot 단일 official 실행·각 arch intent/terminal/readback/UID cleanup 보존이다.

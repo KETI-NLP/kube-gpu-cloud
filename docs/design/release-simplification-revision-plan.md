@@ -1,6 +1,17 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
-## v0.487 현재 — 현재 공식 공급/설치 완료, 실제 입력 실패부터 정상 복구
+## v0.488 현재 — 기존 공식 owner 경로로 실제 만료 Unknown scope 회수
+
+[설계](scope-expired-owner-recovery-v0488.md)/[검증](../evidence/scope-expired-owner-recovery-v0488-2026-10-09.json).
+새 상태 권위/회계/광범위 worker grant 없이 정상 현재 API Delete→기존 exact owner prepare/execute/verify를 실행했다.
+동일 scope Unknown13→Absent58·11 path 부재·과거36/전체114 이력 보존·worker 원래 spec 복원·제품4 Ready1이다.
+worker native403은 유지하므로 owner 정상 회수를 자동 worker 권한 수용으로 표시하지 않는다.
+기존 pilot8 SHA/제품/native/SQL/lock/역사/직전 private156 보존·관련67/신규2 통과·전체14,121 수집만이다.
+scope 재생성/TTL 연장/새 project 우회/수동 SQL DML/GPU·예약·Credit 해제0·이미 완료한 정리 반복0이다.
+다음 Absent 수용 후 같은 project의 정상 현재 scope 준비→공식 current source CAS→fresh FD/actual whole/CNI/GPU/LWS 정산·멀티노드→P2/P3/RC다.
+기존 SYS/mount 재질문0·추가 SETPCAP/NET 미답변/적용0·목표 축소/선택 기능/근거 없는 날짜 없음·첫 배포판 미완료다.
+
+## v0.487 이력 — 현재 공식 공급/설치 완료, 실제 입력 실패부터 정상 복구
 
 [설계](runtime-v4-node-supply-v0487.md)/[검증](../evidence/runtime-v4-node-supply-v0487-2026-10-09.json).
 별도 builder/installer/provider/회계 없이 기존 공식 경로로 현재 ELF6/wheel7·양 capsule·실제 v4 양 node 설치를 수용했다.

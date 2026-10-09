@@ -1,4 +1,25 @@
-# v0.487 현재 — whole startup v4 공급·두 실제 node 설치·현재 입력 진단
+# v0.488 현재 — 같은 만료 scope 공식 owner 회수·과거 Unknown 이력 보존
+
+[설계](scope-expired-owner-recovery-v0488.md)/[검증](../evidence/scope-expired-owner-recovery-v0488-2026-10-09.json).
+schema062·기존 pilot/독립 설치457/image455/source458·v487 양 node 설치 유지·제품 source 불변이다.
+기존 scope Unknown13/만료를 공식 API Delete/기존 exact owner prepare→execute→verify로 **Absent58**까지 실제 회수했다.
+실제 일반 사용자 Forbidden·stale CAS RevisionMismatch·관리자 현재 revision/active-group 심사·동일 key replay 수용이다.
+command 하나55turn·GET87/DELETE22/POST0·11개 고정 path/원래 UID·namespace 비동기12DELETE와 나머지10개 각1DELETE다.
+독립 GET-only11 path 부재·API scope Absent58·이력 두 페이지114개/과거36 동일 보존·최종 Absent다.
+worker 하나만 현재 CAS1→0→1/원래 spec 복원·제품4 Ready1·기존 pilot8개 UID/spec/Secret-data SHA 보존이다.
+같은 private native TLS DB 역할/정상 worker UoW·relay live pidfd 종료/session terminal0/PID 부재/port 닫힘 확인이다.
+복원된 worker 원래 TLS cluster identity GET는 여전히403·광범위 RBAC grant0이다. owner-mediated 회수이지 worker 자동 권한 수용 아님이다.
+새 scope/tenant/project/TTL 연장/수동 SQL DML/GPU·node-global·source epoch/Unknown 예약·Credit·slot 변경0·보존35DB0이다.
+관련4파일 **67 수집/실행/통과**(신규2·130.17초·fail/error/skip0·경고2)·새 /tmp PG 종료/parent empty다.
+전체519파일 **14,121 수집만/전수 실행0**·Go race/actual whole/GPU/비영 정산0이다. TEST authority와 실제 owner 회수를 구분한다.
+초기 로컬 event review의 동일2회 DELETE 가정 오류는 별도 보존·완료 원문 재대조·외부 실행 반복/제품 guard 완화0이다.
+제품/scripts/native70/SQL·lock63/원본11/frozen45/history/직전 private156 SHA 보존·시험1파일 확장이다.
+**다음 P1-O3 개발·시험:** Absent가 수용된 같은 project의 현재 실행 범위를 공식 API/owner로 준비→현재 manifest의 공식 CAS source epoch/material binding.
+fresh FD/공식 actual startup/full packet·whole route/RuntimeClass handler·두 arch CNI/NP·추가 launch 승인 범위/현재 host 영향/backup/rollback 대조다.
+same GPU/독립 source/raw/head-ACK/current/철회·반환→LWS 비영 기존 정산/Credit/claim·멀티노드→same P2/P3/RC·최종 전체 회귀다.
+회수된 scope를 다음 정리 티켓으로 반복0·SETPCAP/NET 추가 적용0·기존 승인 재질문/선택 기능/목표 축소/날짜 확정 없음·첫 배포판 미완료다.
+
+# v0.487 이력 — whole startup v4 공급·두 실제 node 설치·현재 입력 진단
 
 [설계](runtime-v4-node-supply-v0487.md)/[검증](../evidence/runtime-v4-node-supply-v0487-2026-10-09.json).
 schema062·기존 pilot/독립 설치457 image455/source458 보존·제품 source는 v486 불변이다.

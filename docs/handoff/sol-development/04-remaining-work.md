@@ -1,6 +1,24 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
-## v0.487 현재 — v4 공급·양 node 설치 완료, 현재 정상 입력 복구/실행 수용 잔여
+## v0.488 현재 — 기존 만료 scope 회수 완료, 현재 실행 준비·GPU 수용 잔여
+
+[설계](../../design/scope-expired-owner-recovery-v0488.md)/[검증](../../evidence/scope-expired-owner-recovery-v0488-2026-10-09.json).
+기존 scope Unknown13/TTL 만료를 정상 관리자/CAS API Delete와 공식 exact owner로 실제 Absent58까지 회수했다.
+이력114개/과거36 동일·11 path GET 부재·worker 원래 spec 복원/제품4 Ready1·기존 pilot8 SHA 보존이다.
+관련4파일 **67 수집/실행/통과**·신규2/130.17초·전체519파일 **14,121 수집만/전수 실행0**이다.
+광범위 worker grant0·현재 native worker403은 유지한다. owner-mediated 회수/자동 worker 권한/GPU 반환을 구분한다.
+
+1. **P1-O3 다음 개발·시험:** 실제 Absent가 수용된 동일 기존 project의 현재 실행 범위를 공식 API/owner 경로로 준비.
+   옛 scope ID 불변 계획/TTL 변경0·새 project로 Unknown 우회0·이미 회수한 scope 정리 반복0.
+   현재 v487 manifest에 같은 source의 공식 CAS 새 epoch/material binding·old455/source458 원문/Gap 유지·자동 인수0.
+   미답변 SETPCAP/NET_ADMIN/NET_RAW 추가 적용0·기존 SYS/mount 재질문0·fresh held original FD/공식 actual startup/full packet.
+   실제 whole route/RuntimeClass handler·두 arch CNI/NP·필요한 현재 node-global 영향/backup/rollback/authority 대조.
+2. same-install 실제 GPU/독립 source/raw/archive/head-ACK/재전송/current/철회·반환→같은 사용자 LWS 비영 기존 usage/release·원장/Credit/claim·지원 멀티노드.
+3. same P2 full offline/API·CLI·worker 사용자/권한/거절/철회/실패·복구→P3 지원/운영/장애/upgrade/backup/restore/RPO/RTO/RC·최종 전체 회귀.
+
+scope Absent/404를 GPU·fence·Unknown 예약/Credit/slot 해제 권위로 사용0·첫 배포판 미완료다.
+
+## v0.487 이력 — v4 공급·양 node 설치 완료, 현재 정상 입력 복구/실행 수용 잔여
 
 [설계](../../design/runtime-v4-node-supply-v0487.md)/[검증](../../evidence/runtime-v4-node-supply-v0487-2026-10-09.json).
 현재 ELF6/wheel7/양 capsule·실제 공식 v4 설치/CLI27/payload683·UID 정리 후 readback 동일을 수용했다.
