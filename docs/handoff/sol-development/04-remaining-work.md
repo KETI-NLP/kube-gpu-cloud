@@ -1,6 +1,25 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
-## v0.485 현재 — 두 실제 node 설치 수용, actual route/GPU·전체 수용 잔여
+## v0.486 현재 — 공식 whole 최초 listener 연결, 실제 활성화/GPU·전체 수용 잔여
+
+[설계](../../design/runtime-kubelet-whole-resources-v0486.md)/[검증](../../evidence/runtime-kubelet-whole-resources-v0486-2026-10-09.json).
+명시 startup v4→기존 whole v3 FD·원래 connected primary/peer pidfd/current/custody·최초 listener atomic bind다.
+기존 source/provider/회계 추가0·original borrowed FD·기존 leaf·실패/drain/Unknown 보존·v1..v3 유지다.
+관련12파일 **386 수집/실행/통과**(신규42·397.02초·fail/error/skip0·경고2)·전체519파일 **14,119 수집만/전수 실행0**이다.
+실제 local Unix/pidfd/sealed Go full packet·TEST source/native/중앙/lifecycle ports다. actual node v485에는 이번 v4 미배포다.
+schema062·기존 pilot/독립 설치457/image455/source458·node prefix·SQL/lock63/원본11/frozen45/native70/history/private130 보존이다.
+
+1. **P1-O3 다음 개발·시험:** 현재 전체 source pair/wheel/capsule·manifest/source-execution binding을 검증한다.
+   fresh held original kubelet/connected primary FD로 공식 actual startup/full packet·effective whole route/RuntimeClass handler·두 arch/CNI/NP다.
+   필요한 node-global 현재 영향/backup/rollback/authority를 대조한다. 기존 pilot 보존·source458 old455 자동 인수0이다.
+2. same-install actual GPU/독립 allocation/fence/physical-return source·raw/archive/head-ACK/재전송/current/철회,
+   같은 사용자 LWS 비영 기존 중앙 usage/release·원장/Credit/claim·지원 멀티노드를 수용한다.
+3. same P2 full offline/API·CLI·worker 사용자/권한/거절/철회/실패·복구→P3 지원/운영/장애/upgrade/backup/restore/RPO/RTO/RC·최종 전체 회귀다.
+
+이번 external/DB/GPU 접촉0·PG parent empty·NET 추가 적용0·fixture/ACK/Pod/404/timeout으로 fence/반환/Unknown 해제0이다.
+동일 승인 재질문/선택 기능/목표 축소/완료율·날짜 확정 없음·첫 배포판 미완료다.
+
+## v0.485 이력 — 두 실제 node 설치 수용, actual route/GPU·전체 수용 잔여
 
 [설계](../../design/runtime-whole-node-install-v0485.md)/[검증](../../evidence/runtime-whole-node-install-v0485-2026-10-09.json).
 현재 v484 source1430 불변·v6 whole release를 두 node 새 prefix에 공식 offline installer로 각각 한 번 설치했다.

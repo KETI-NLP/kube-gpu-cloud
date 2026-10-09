@@ -1,0 +1,205 @@
+{
+  "version": "v0.486",
+  "schema": "062",
+  "base_commit": "706399f4c3fc2184d914c1745301dfd56f2544a7",
+  "evidence_level": "local official v4 first whole listener, real Unix/pidfd/sealed Go/primary raw and scoped full packet/same retained worker restart, TEST source/native/central/supervisor lifecycle ports; not actual cluster whole-route/GPU/allocation/fence/physical return/nonzero central settlement or first-release acceptance",
+  "implementation": {
+    "profile": "gpu-platform-original-kubelet-startup/v4",
+    "explicit_first_whole_listener": true,
+    "exports_existing_whole_profile_v3": true,
+    "legacy_v1_v2_v3_preserved": true,
+    "original_connected_primary_and_peer_pidfd_borrowed_only": true,
+    "primary_kernel_peer_nonblocking_descriptor_pin_before_bind_and_current": true,
+    "exclusive_bind_preserves_all_existing_inodes": true,
+    "custody_and_sealed_ELF_and_original_supervisor_reused": true,
+    "no_process_discovery_connect_reconnect_flags_change_or_original_close": true,
+    "uncertain_drain_original_retention_reused": true,
+    "new_source_provider_registry_key_epoch_journal_or_accountant": 0,
+    "central_usage_release_ledger_Credit_and_current_CAS_idempotence_immutable_history_atomic_audit_reused": true
+  },
+  "results": {
+    "related_collected": 386,
+    "related_executed": 386,
+    "related_passed": 386,
+    "related_files": 12,
+    "new_pytest_cases": 42,
+    "failures": 0,
+    "errors": 0,
+    "skips": 0,
+    "one_all_green_run": true,
+    "terminal": "386 passed, 2 warnings in 397.02s (0:06:37)",
+    "junit_seconds": 396.905,
+    "whole_collected": 14119,
+    "whole_files": 519,
+    "whole_executed": 0,
+    "real_local_Unix_pidfd_Go_full_packets": true,
+    "source_native_accounting_ports_TEST_only": true,
+    "cluster_node_contacts": 0,
+    "actual_GPU_or_nonzero_settlement_accepted": false,
+    "new_ELF_release_builds": 0,
+    "new_product_wheel_builds": 0,
+    "Go_race_this_increment": 0,
+    "DB_tests": 0,
+    "fixture_parent_empty": true,
+    "first_release_complete": false
+  },
+  "preservation": {
+    "product_scripts_tests_pinned": 1431,
+    "product_files_changed": 1,
+    "new_test_files": 1,
+    "native_unchanged": 70,
+    "SQL_and_lock": 63,
+    "original_documents": 11,
+    "frozen_files": 45,
+    "prior_private_references": 130,
+    "signed_history_preserved": true,
+    "central_accounting_and_current_CAS_idempotence_immutable_history_audit_Unknown_unchanged": true,
+    "retained35DB_contact": 0
+  },
+  "lint": {
+    "ruff": "All checks passed!",
+    "format": "2 files already formatted",
+    "mypy": "Success: no issues found in 1 source file"
+  },
+  "initial_failure_not_final_acceptance": {
+    "terminal": {
+      "exit_code": 1,
+      "summary": "1 failed, 36 passed, 2 warnings in 45.72s"
+    },
+    "cause": "TEST tuple namespace versus canonical JSON list comparison; canonical equivalence correction only, product guards unchanged",
+    "not_added_to_final_pass_count": true
+  },
+  "external_scope": {
+    "cluster_or_node_contacts": 0,
+    "node_global_primary_RKE2_kubelet_containerd_changes": 0,
+    "GPU_or_DB_contacts": 0,
+    "old_pilot_and_independent_installation457_preserved": true,
+    "API_workers_image455_source458_binding_not_changed": true,
+    "node_v485_capsules_contain_previous_product_bytes": true,
+    "new_v4_not_deployed_or_adopted": true,
+    "NET_ADMIN_NET_RAW_applied": 0
+  },
+  "remaining": {
+    "P1_O3": "current full-source pair/wheel/capsule and source-execution-manifest binding, fresh held original kubelet/connected primary FDs, official same-owner actual startup/full packets, effective whole route RuntimeClass handler and both architecture CNI/NetworkPolicy; fresh bounded node-global impact/backup/rollback/authority before activation; same-install GPU independent source raw/archive/head-ACK/current/revocation/physical return, same-user nonzero original central LWS usage/release/ledger/Credit/claim and supported multinode",
+    "P2": "same-install complete offline official API/CLI/worker user permissions reject/revoke stop/settle failure/restart recovery",
+    "P3": "support scope operating faults upgrade backup restore RPO/RTO RC and final full regression",
+    "first_release_complete": false,
+    "source458_old455_automatic_rebind": 0,
+    "same_approved_scope_reapproval_requested": false,
+    "goal_reduced": false,
+    "optional_features_added": false,
+    "deadline_or_percent_inferred": false
+  },
+  "private_references": [
+    {
+      "path": "/tmp/gp486.INSZedEC/audit-final.py",
+      "sha256": "8ea4c853edf5e07147506631bf06303cbf5fa8fbc15ca4d95582bc41556344ef",
+      "bytes": 5903
+    },
+    {
+      "path": "/tmp/gp486.INSZedEC/audit.py",
+      "sha256": "734b02dd24fd8abd3444443f41282e2239532b573636ef4946c49c9f47370574",
+      "bytes": 5890
+    },
+    {
+      "path": "/tmp/gp486.INSZedEC/collection-source-pins.json",
+      "sha256": "4df59c8bbeb3a96053740f89b19592c81b026db0594df1eab2d0f99703abed0d",
+      "bytes": 177687
+    },
+    {
+      "path": "/tmp/gp486.INSZedEC/collection-terminal.json",
+      "sha256": "2ca2fc156c0927a19a75a251b0cbe58945c684b21c35c5ea4212e031af315ca0",
+      "bytes": 68
+    },
+    {
+      "path": "/tmp/gp486.INSZedEC/collection.log",
+      "sha256": "6c4b67270797d1b53402e9797fed7d7490459906d8c0db0d094548df50c3b7b3",
+      "bytes": 20399393
+    },
+    {
+      "path": "/tmp/gp486.INSZedEC/documentation-final-validation.json",
+      "sha256": "cb48c01368d5d563dead368cf01e3276952654e89034fd1f852b2475781738d6",
+      "bytes": 256
+    },
+    {
+      "path": "/tmp/gp486.INSZedEC/documentation-validation.json",
+      "sha256": "cb48c01368d5d563dead368cf01e3276952654e89034fd1f852b2475781738d6",
+      "bytes": 256
+    },
+    {
+      "path": "/tmp/gp486.INSZedEC/focused-source-pins.json",
+      "sha256": "d691a8e4eac7afecff8c65b41ea4bedacb53e1a27b7aee07933f2077b332d512",
+      "bytes": 177687
+    },
+    {
+      "path": "/tmp/gp486.INSZedEC/focused-terminal.json",
+      "sha256": "b5aad750cb54d60cdfda2a02a1031aa12c31399a00284cb1596bb25aa7abe1a0",
+      "bytes": 79
+    },
+    {
+      "path": "/tmp/gp486.INSZedEC/focused-tests.xml",
+      "sha256": "388c7c20ac6fe3fe1fbe4c371441ef68935b5955f90eec70214f0c7b38acdbb6",
+      "bytes": 8615
+    },
+    {
+      "path": "/tmp/gp486.INSZedEC/focused.log",
+      "sha256": "0d25bc46276cace574e6ca810bb096e6c997b99ce12ead1bd1104d7d2d47ed29",
+      "bytes": 3115
+    },
+    {
+      "path": "/tmp/gp486.INSZedEC/lint.json",
+      "sha256": "bc0a9f324192b4046a8141ec17e2fbae2743d4607d1e7d949eefb5edf0501079",
+      "bytes": 131
+    },
+    {
+      "path": "/tmp/gp486.INSZedEC/preservation-output-diagnostic.json",
+      "sha256": "2d15e20ebf940f5106f722d0f792fdf1b612cee69d140c6ae7bd8794cb1ef15b",
+      "bytes": 403
+    },
+    {
+      "path": "/tmp/gp486.INSZedEC/preservation-review.json",
+      "sha256": "d4726813454ae85199c5bc7b604d9f0ffb67e7616147d89c1ed172d2e4476e96",
+      "bytes": 394
+    },
+    {
+      "path": "/tmp/gp486.INSZedEC/preservation.json",
+      "sha256": "d4726813454ae85199c5bc7b604d9f0ffb67e7616147d89c1ed172d2e4476e96",
+      "bytes": 394
+    },
+    {
+      "path": "/tmp/gp486.INSZedEC/publish.py",
+      "sha256": "695ab7fcd2f1d95eb918856c7f8662bfb5d843152ffc36a04c537de5ed21e094",
+      "bytes": 3292
+    },
+    {
+      "path": "/tmp/gp486.INSZedEC/related-source-pins.json",
+      "sha256": "4df59c8bbeb3a96053740f89b19592c81b026db0594df1eab2d0f99703abed0d",
+      "bytes": 177687
+    },
+    {
+      "path": "/tmp/gp486.INSZedEC/related-terminal.json",
+      "sha256": "c1a03312e78768399e0f461707c00bfb3622b0755faa96c038a0306ab5969d39",
+      "bytes": 81
+    },
+    {
+      "path": "/tmp/gp486.INSZedEC/related-tests.xml",
+      "sha256": "04465819cd8aefe1d731057d4dfbc5e46d21d43ff480ff022e8ab9aa261d79a9",
+      "bytes": 95271
+    },
+    {
+      "path": "/tmp/gp486.INSZedEC/related.log",
+      "sha256": "31af7442a83dc80b40c8b97143116990f8c543520b5ff3a67fa11e3226d919bb",
+      "bytes": 1391
+    },
+    {
+      "path": "/tmp/gp486.INSZedEC/results.json",
+      "sha256": "4b80f3833092c21716a112212e626faea1c60687308b0ed34d083680952b8a69",
+      "bytes": 733
+    },
+    {
+      "path": "/tmp/gp486.INSZedEC/run.py",
+      "sha256": "5f34266fd884d27631dd76052ca3fc52b6061550009169faf7e70ed327913b75",
+      "bytes": 2114
+    }
+  ]
+}

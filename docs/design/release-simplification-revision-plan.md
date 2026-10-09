@@ -1,6 +1,17 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
-## v0.485 현재 — 같은 공식 installer·두 node 실제 설치/UID 정리 수용
+## v0.486 현재 — 수동 whole listener FD 준비를 기존 공식 시작 경로에 연결
+
+[설계](runtime-kubelet-whole-resources-v0486.md)/[검증](../evidence/runtime-kubelet-whole-resources-v0486-2026-10-09.json).
+첫 listener v2가 scoped v1만 내보내던 공백을 명시 whole startup v4→기존 v3로 연결했다.
+별도 launcher/provider/source/회계 없이 기존 custody/kernel handle/primary pin/bind/owner/supervisor/Owned 재사용이다.
+이미 connected primary/peer pidfd를 빌리며 기존 inode 인수/삭제·reconnect·flag 변경·원래 FD close0이다.
+관련386/신규42 통과·전체14,119 수집만·실제 local Unix/pidfd/Go·TEST source/native/중앙 구분이다.
+기존 pilot/독립 설치457·두 node v485·actual primary 유지·이번 v4 미배포·동일 승인 재질문0이다.
+다음 현재 source supply/manifest/binding→fresh FD·actual whole route/CNI/NP·fresh 영향/rollback/authority→
+same GPU/LWS 비영 기존 정산·멀티노드→same P2/P3/RC·최종 전체 회귀다. 목표 축소/선택 기능/날짜 확정 없음·첫 배포판 미완료다.
+
+## v0.485 이력 — 같은 공식 installer·두 node 실제 설치/UID 정리 수용
 
 [설계](runtime-whole-node-install-v0485.md)/[검증](../evidence/runtime-whole-node-install-v0485-2026-10-09.json).
 새 installer/provider/회계 없이 두 node의 새 immutable prefix에 기존 공식 offline installer를 한 번씩 실행했다.

@@ -1,6 +1,20 @@
 # 05 — 개발·시험·빌드·증거 기록 실행 안내
 
-## v0.465 현재 — original Owned 정리/상태·fresh PG 중앙 회귀
+## v0.486 현재 — 공식 최초 whole listener·original FD/current/drain 회귀
+
+[설계](../../design/runtime-kubelet-whole-resources-v0486.md)/[검증](../../evidence/runtime-kubelet-whole-resources-v0486-2026-10-09.json).
+private `/tmp/gp486.INSZedEC`: `related-tests.xml/log` 12파일386/신규42·397.02초·fail/error/skip0·경고2다.
+`collection.log` 519파일14,119 수집만·전체/installed node 실행0·이번 Go race/DB 시험0다.
+실제 local Unix/pidfd/sealed Go full packet과 TEST source/native/중앙/supervisor ports를 구분한다.
+기존 resources/command/whole_command/frontend/routed/domains/ingress/queries/Owned/startup/creator lease와 신규 whole_resources다.
+초기 focused36pass/1fail의 canonical TEST 기대값 보정·원문/source pin을 보존하며 최종에 합산하지 않는다.
+offline Go/GOPROXY·GOSUMDB off/readonly·기존 MODCACHE와 새 private build cache·원래 fixture umask/image mode다.
+변경된 package source에는 옛 full-source pair 환경 변수를 재사용하지 않는다. 현재 source 기반 TEST Go build를 사용했다.
+새 /tmp PG parent empty·보존35DB/actual cluster/node/GPU 접촉0·SQL/lock63/원본11/frozen45/native70/history/private130 보존이다.
+Ruff/format2/scoped mypy1·설계/OpenAPI/descriptor/diff 검증·현재 source pin·로그/JUnit600/private 부모700이다.
+다음 현재 공급/manifest/source-execution binding→fresh held FD·actual startup/full packet/whole route/두 arch/CNI/NP→GPU/LWS 정산·멀티노드→P2/P3/RC다.
+
+## v0.465 이력 — original Owned 정리/상태·fresh PG 중앙 회귀
 
 [설계](../../design/runtime-kubelet-owned-v0465.md)/[검증](../../evidence/runtime-kubelet-owned-v0465-2026-10-08.json).
 private `/tmp/gp465.vUqsGydb`: `release-tests.xml/log` 관련9파일406/new64·`release-collection.log`488파일13,187 수집만이다.

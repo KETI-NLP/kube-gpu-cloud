@@ -38,6 +38,7 @@ from gpu_platform_agent.strict_json import decode_json
 PROFILE = "gpu-platform-original-kubelet-startup/v1"
 BOUND_PROFILE = "gpu-platform-original-kubelet-startup/v2"
 WHOLE_PROFILE = "gpu-platform-original-kubelet-startup/v3"
+WHOLE_BOUND_PROFILE = "gpu-platform-original-kubelet-startup/v4"
 COMMANDS = frozenset({"--inspect-kubelet", "--serve-kubelet"})
 # Deny-only retention if original metadata/service drain cannot be confirmed.
 # Never reused for startup, retry, native cleanup or accounting. Keep custody
@@ -47,13 +48,13 @@ _uncertain_originals = []
 
 def inputs(value):
     value = json.loads(canonical(value))
+    whole = value.get("profile") in {WHOLE_PROFILE, WHOLE_BOUND_PROFILE}
     shape(
         value,
-        "profile startup actor kubelet listener frontend"
-        + (" primary" if value.get("profile") == WHOLE_PROFILE else ""),
+        "profile startup actor kubelet listener frontend" + (" primary" if whole else ""),
     )
-    check(value["profile"] in {PROFILE, BOUND_PROFILE, WHOLE_PROFILE})
-    provision = value["profile"] == BOUND_PROFILE
+    check(value["profile"] in {PROFILE, BOUND_PROFILE, WHOLE_PROFILE, WHOLE_BOUND_PROFILE})
+    provision = value["profile"] in {BOUND_PROFILE, WHOLE_BOUND_PROFILE}
     raw = value["startup"]
     if raw.get("profile") == HOST_PROFILE:
         startup, options, view = host_inputs(raw)
@@ -63,7 +64,7 @@ def inputs(value):
     check(startup.get("profile") in {EXECUTION_STARTUP_PROFILE, BOOTSTRAP_STARTUP_PROFILE})
     check(startup["execution"] is not None)
     actor = identity(value["actor"])
-    if value["profile"] == WHOLE_PROFILE:
+    if whole:
         p = value["primary"]
         shape(p, "fd peer_fd identity descriptor_pin")
         peer = identity(p["identity"])
@@ -100,9 +101,12 @@ def inputs(value):
         )
     )
     frontend = value["frontend"]
-    if value["profile"] == WHOLE_PROFILE:
+    if whole:
         primary = value["primary"]
-        check(len({primary["fd"], primary["peer_fd"], p["fd"], listener["fd"]}) == 4)
+        descriptors = {primary["fd"], primary["peer_fd"]}
+        check(len(descriptors) == 2)
+        if not provision:
+            check(len(descriptors | {p["fd"], listener["fd"]}) == 4)
         check(identity(primary["identity"]).pid != kubelet.pid)
     shape(frontend, "binary binary_sha256 timeout")
     path_parts(frontend["binary"])
@@ -121,19 +125,38 @@ class OriginalKubeletResources:
 
     No process discovery, new source/current authority, restart or inode adoption.
     Preserve the socket leaf on every outcome, including normal close: only the
-    original held v1 descriptors may be handed over while still alive. A new v2
-    attempt at any existing inode rejects rather than unlink/rebind it.
+    original held v1/v3 descriptors may be handed over while still alive. A new
+    v2/v4 attempt at any existing inode rejects rather than unlink/rebind it.
+    v4 only borrows the already connected primary and its original peer pidfd;
+    it never connects, discovers a peer, changes flags or closes either original.
     """
 
-    def __init__(self, value, custody):
+    def __init__(self, value, custody, *, primary=None):
         self.stack, self.listener, self.kubelet = ExitStack(), None, None
+        self.primary, self.primary_pin = primary, None
         self.pid, self.closed = os.getpid(), False
         try:
             value = inputs(value)[0]
-            check(value["profile"] == BOUND_PROFILE and type(custody) is _Custody)
+            check(
+                value["profile"] in {BOUND_PROFILE, WHOLE_BOUND_PROFILE}
+                and type(custody) is _Custody
+            )
             self.value, self.custody = value, custody
             custody.current()
             check(custody.actor == identity(value["actor"]))
+            if value["profile"] == WHOLE_BOUND_PROFILE:
+                self.primary_pin = primary_pin(primary)
+                check(self.primary_pin[-1] == identity(value["primary"]["identity"]))
+                check(
+                    dict(
+                        device=self.primary_pin[1],
+                        inode=self.primary_pin[2],
+                        mode=self.primary_pin[3],
+                    )
+                    == value["primary"]["descriptor_pin"]
+                )
+            else:
+                check(primary is None)
             self.parent = DirectoryPin(**value["listener"]["parent_pin"])
             self.path = value["listener"]["path"]
             directory, self.leaf = self.path.rsplit("/", 1)
@@ -181,6 +204,8 @@ class OriginalKubeletResources:
                 canonical(self.descriptor_pin),
                 self.pid,
                 self.recorded,
+                self.primary,
+                self.primary_pin,
             )
             self.current()
         except BaseException:
@@ -212,11 +237,14 @@ class OriginalKubeletResources:
                 canonical(self.descriptor_pin),
                 self.pid,
                 self.recorded,
+                self.primary,
+                self.primary_pin,
             )
         )
         self.custody.current()
         check(self.custody.actor == identity(self.value["actor"]))
         check(self.kubelet.inspect() == identity(self.value["kubelet"]["identity"]))
+        check(self.primary_pin == (None if self.primary is None else primary_pin(self.primary)))
         self.parent.matches(self.directory_fd)
         with opened(self.path.rsplit("/", 1)[0], directory=True) as fd:
             self.parent.matches(fd)
@@ -235,7 +263,9 @@ class OriginalKubeletResources:
         self.current()
         assert self.kubelet is not None and self.listener is not None
         value = json.loads(self.recorded)
-        value["profile"] = PROFILE
+        value["profile"] = WHOLE_PROFILE if self.primary is not None else PROFILE
+        if self.primary is not None:
+            value["primary"].update(fd=self.primary[0].fileno(), peer_fd=self.primary[1].fd)
         value["kubelet"]["fd"] = self.kubelet.fd
         value["listener"].update(
             fd=self.listener.fileno(),
@@ -290,13 +320,8 @@ def run(command, path):
                 view = enter(startup, policy, admission=True)
                 stack.callback(view.__exit__, None, None, None)
             custody.approve(identity(value["actor"]))
-            resources = None
-            if value["profile"] == BOUND_PROFILE:
-                resources = stack.enter_context(OriginalKubeletResources(value, custody))
-                value = resources.inherited()
-            p, bound_listener = value["kubelet"], value["listener"]
             primary = None
-            if value["profile"] == WHOLE_PROFILE:
+            if value["profile"] in {WHOLE_PROFILE, WHOLE_BOUND_PROFILE}:
                 raw_primary = value["primary"]
                 handle = stack.enter_context(
                     KernelProcessHandle(
@@ -309,6 +334,16 @@ def run(command, path):
                 check(
                     dict(device=pin[1], inode=pin[2], mode=pin[3]) == raw_primary["descriptor_pin"]
                 )
+            resources = None
+            if value["profile"] == BOUND_PROFILE:
+                resources = stack.enter_context(OriginalKubeletResources(value, custody))
+                value = resources.inherited()
+            elif value["profile"] == WHOLE_BOUND_PROFILE:
+                resources = stack.enter_context(
+                    OriginalKubeletResources(value, custody, primary=primary)
+                )
+                value = resources.inherited()
+            p, bound_listener = value["kubelet"], value["listener"]
             kubelet = stack.enter_context(
                 KernelProcessHandle(identity(p["identity"]), kernel_fd=p["fd"])
             )

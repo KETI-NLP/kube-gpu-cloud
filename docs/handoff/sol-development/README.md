@@ -1,6 +1,14 @@
 # GPT-5.6-Sol High 개발 인계서
 
-## v0.485 현재 — 두 실제 node whole release 설치·정리 후 보존
+## v0.486 현재 — 원래 whole owner의 공식 최초 listener 연결
+
+[최신 상태](../../design/status.md)/[남은 티켓](04-remaining-work.md)/
+[설계](../../design/runtime-kubelet-whole-resources-v0486.md)/[검증](../../evidence/runtime-kubelet-whole-resources-v0486-2026-10-09.json).
+관련386/신규42 통과·전체14,119 수집만·실제 local Unix/pidfd/Go·TEST source/native/중앙 구분이다.
+startup v4→기존 v3·borrowed primary/current/atomic bind·기존 회계/Unknown 유지·실제 node v485 설치본 미교체다.
+다음 current supply/manifest/source-execution binding·fresh FD/actual startup/whole route/CNI/NP→same GPU/LWS 비영 정산·멀티노드→same P2/P3/RC다.
+
+## v0.485 이력 — 두 실제 node whole release 설치·정리 후 보존
 
 [최신 상태](../../design/status.md)/[남은 티켓](04-remaining-work.md)/
 [설계](../../design/runtime-whole-node-install-v0485.md)/[검증](../../evidence/runtime-whole-node-install-v0485-2026-10-09.json).

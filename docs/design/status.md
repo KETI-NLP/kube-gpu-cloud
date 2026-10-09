@@ -1,4 +1,22 @@
-# v0.485 현재 — 두 실제 노드 whole release offline 설치·정리 후 보존
+# v0.486 현재 — 공식 최초 whole listener 시작·기존 owner 연결 회귀
+
+[설계](runtime-kubelet-whole-resources-v0486.md)/[검증](../evidence/runtime-kubelet-whole-resources-v0486-2026-10-09.json).
+schema062·기존 pilot 보존/독립 설치457 기준·actual API/worker image455/source458·두 node v485 설치본 유지다.
+명시 startup v4에서 기존 connected primary/peer pidfd를 빌려 첫 private listener를 준비하고 기존 whole v3 FD를 내보낸다.
+기존 custody/kernel pin/atomic bind/sealed ELF/supervisor/current/Owned/중앙 회계 재사용·v1..v3/native/SQL/lock 불변이다.
+신원/FD/shape/peer exit/late 변경·경쟁 bind·기존 inode·실패/drain·같은 owner worker 재시작/fallback0을 시험했다.
+관련12파일 **386 수집/실행/통과**(신규42·고정 source·397.02초·fail/error/skip0·기존 경고2)다.
+전체519파일 **14,119 수집만/전수 실행0**·Go race/DB/installed node 시험0·새 /tmp PG parent empty다.
+실제 local Unix/pidfd/sealed Go full packet·TEST source/native/중앙/lifecycle ports이며 actual whole-route/GPU/정산 수용이 아니다.
+초기37개36pass/1fail은 TEST tuple/list canonical 비교 보정·원문 보존·최종 미가산·제품 guard 완화0이다.
+제품 변경1/신규 시험1·native70/SQL·lock63/원본11/frozen45/history/직전 private130 SHA 보존이다.
+이번 cluster/node/자격/DB/GPU 접촉·새 source/provider/회계·node-global 변경0·기존 설치본에 v4 미배포다.
+**다음 P1-O3 개발·시험:** 현재 전체 source pair/wheel/capsule·manifest/source-execution binding→fresh held original FD·공식 actual startup/full packet이다.
+actual effective whole route/RuntimeClass handler·두 arch/CNI/NP·필요 node-global 현재 영향/backup/rollback/authority 대조 후 활성화다.
+same-install GPU/독립 source/raw/archive/head-ACK/current/철회·반환→같은 사용자 LWS 비영 기존 정산/Credit/claim·멀티노드→same P2/P3/RC·최종 전체 회귀다.
+source458 old455 자동 인수0·Unknown/예약/Credit/slot 해제0·NET 추가 적용0·기존 승인 재질문/선택 기능/목표 축소/날짜 확정 없음·첫 배포판 미완료다.
+
+# v0.485 이력 — 두 실제 노드 whole release offline 설치·정리 후 보존
 
 [설계](runtime-whole-node-install-v0485.md)/[검증](../evidence/runtime-whole-node-install-v0485-2026-10-09.json).
 제품 source52137a7/v484/schema062·packages/scripts/tests1430 불변·기존 pilot/독립 설치457 image455/source458 보존이다.
