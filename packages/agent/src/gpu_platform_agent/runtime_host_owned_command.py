@@ -12,6 +12,7 @@ import os
 import select
 import signal
 import socket
+import threading
 from contextlib import ExitStack
 from datetime import UTC, datetime
 from threading import Event, RLock
@@ -47,6 +48,7 @@ COMMANDS = frozenset(
         "--cleanup-owned",
         "--invoke-owned-cri",
         "--serve-owned-native-cri",
+        "--serve-owned-kubelet",
     }
 )
 
@@ -209,10 +211,16 @@ def inputs(value):
         "profile startup actor expected_snapshot_sha256 permissions"
         + (" cri_execution_sha256" if "cri_execution_sha256" in value else "")
         + (" cri_rpc" if "cri_rpc" in value else "")
-        + (" native_cri" if "native_cri" in value else ""),
+        + (" native_cri" if "native_cri" in value else "")
+        + (" owned_frontend" if "owned_frontend" in value else ""),
     )
     if "cri_execution_sha256" in value:
         sha(value["cri_execution_sha256"])
+    if "owned_frontend" in value:
+        from gpu_platform_agent.runtime_kubelet_recovery import recovery_inputs
+
+        check("cri_execution_sha256" in value)
+        recovery_inputs(value["owned_frontend"])
     if "cri_rpc" in value:
         from gpu_platform_agent.runtime_host_cri_custody import decoded
         from gpu_platform_agent.runtime_host_owned_cri import rpc_inputs
@@ -321,6 +329,87 @@ def _link_port(inventory):
         )
 
 
+def _serve_owned_frontend(stack, custody, journal, plan, recovery, value, summary):
+    from gpu_platform_agent.runtime_kubelet_command import _uncertain_originals
+    from gpu_platform_agent.runtime_kubelet_recovery import (
+        OriginalOwnedCRIPort,
+        OriginalOwnedKubeletFrontend,
+        inherited_values,
+    )
+
+    options = value["owned_frontend"]
+    resources = inherited_values(stack, options)
+    port = OriginalOwnedCRIPort(
+        journal,
+        plan,
+        **recovery,
+        execution_sha256=value["cri_execution_sha256"],
+        rpc=options["rpc"],
+        expected_snapshot_sha256=value["expected_snapshot_sha256"],
+    )
+    stack.callback(port.close)
+    owner = OriginalOwnedKubeletFrontend(port, creator=custody.handle, **resources)
+    stop = Event()
+    errors: list[bool] = []
+    thread = None
+    previous = {s: signal.getsignal(s) for s in (signal.SIGTERM, signal.SIGINT)}
+
+    def stopped(_signal, _frame):
+        stop.set()
+
+    def serve():
+        try:
+            while not stop.is_set():
+                assert owner.ingress is not None
+                owner.ingress.handle_whole_once()
+        except Exception:
+            if not stop.is_set():
+                errors.append(True)  # No private wire/credential in public error.
+                stop.set()
+
+    try:
+        for s in previous:
+            signal.signal(s, stopped)
+        custody.current()
+        owner.start()  # Sealed unprivileged metadata helper ONLY; no native startup.
+        thread = threading.Thread(target=serve, name="original-owned-kubelet", daemon=True)
+        thread.start()
+        while not stop.wait(0.1):
+            custody.current()
+            owner.current()
+        check(not errors)
+    finally:
+        stop.set()
+        try:
+            if owner.child is not None:
+                if owner.child.poll() is None:
+                    owner.stop()  # Only own metadata pidfd; never kubelet/native daemon.
+                if thread is not None:
+                    thread.join(timeout=30)  # Observation, never cancels accepted effects.
+                    check(not thread.is_alive())
+            owner.close()  # Also release own metadata channels if spawn never occurred.
+        except BaseException:
+            # Existing deny-only uncertain custody list: preserve all originals
+            # behind in-flight IO. No retry/service adoption on observation loss.
+            _uncertain_originals.append((owner, port, thread, custody, stack.pop_all()))
+            raise
+        finally:
+            for s, old in previous.items():
+                signal.signal(s, old)
+    custody.current()
+    port.current()  # Fresh signed joint/central review after accepted drain.
+    summary["current_owned_verified"] = True
+    summary["owned_frontend"] = dict(
+        original_fds_preserved=True,
+        metadata_child_stopped=True,
+        native_startup=False,
+        creation_replay=False,
+        whole_unary=True,
+        evented_PLEG_supported=False,
+    )
+    return summary
+
+
 def execute(command, path):
     check(command in COMMANDS)
     with ExitStack() as stack:
@@ -328,6 +417,7 @@ def execute(command, path):
         value = inputs(decode_json(custody.retain(path, 2 * 1024**2), PROFILE))
         check((command == "--invoke-owned-cri") == ("cri_rpc" in value))
         check((command == "--serve-owned-native-cri") == ("native_cri" in value))
+        check((command == "--serve-owned-kubelet") == ("owned_frontend" in value))
         actor = identity(value["actor"])
         inspect = command == "--inspect-owned"
         if not inspect:
@@ -383,6 +473,8 @@ def execute(command, path):
             clock=custody.clock,
             link_pin_port=link,
         )
+        if command == "--serve-owned-kubelet":
+            return _serve_owned_frontend(stack, custody, journal, plan, recovery, value, summary)
         if command == "--serve-owned-native-cri":
             from gpu_platform_agent.runtime_cri_peer import ProcessHandle
             from gpu_platform_agent.runtime_cri_transport import SocketPin

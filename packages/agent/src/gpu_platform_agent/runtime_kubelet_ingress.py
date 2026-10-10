@@ -378,15 +378,13 @@ class OriginalKubeletIngress:
         from gpu_platform_evidence import runtime_cri_packets as wire
         from gpu_platform_evidence import runtime_cri_views as views
 
-        from gpu_platform_agent.runtime_kubelet_domains import snapshot
         from gpu_platform_agent.runtime_kubelet_packet import receive, send
 
         # Same v480/v481 unary body; no dispatch while holding execution.lock.
         def retained():
             with self.execution.lock:
-                return snapshot(
-                    self.execution,
-                    image_service=route.method.startswith("/runtime.v1.ImageService/"),
+                return self._domain_snapshot(
+                    image_service=route.method.startswith("/runtime.v1.ImageService/")
                 )
 
         original = retained()
@@ -426,6 +424,11 @@ class OriginalKubeletIngress:
                 raise KubeletIngressError() from None
         check(original == retained())
         return wire.COMPOSED, result
+
+    def _domain_snapshot(self, *, image_service=False):
+        from gpu_platform_agent.runtime_kubelet_domains import snapshot
+
+        return snapshot(self.execution, image_service=image_service)
 
     def _close_events(self):
         if self.event_feed is not None:

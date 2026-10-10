@@ -294,19 +294,22 @@ class OriginalKubeletFrontend:
                             received += part
                             check(marker.startswith(received))
                         self._inputs()
-                        self.ingress = OriginalKubeletIngress(
-                            self.execution,
-                            kubelet=self.kubelet,
-                            frontend=self.frontend,
-                            frontend_sha256=self.binary_sha256,
-                            channel=self.channel,
-                        )
+                        self.ingress = self._make_ingress()
                         self.current()
                         return self.ingress
                     check(identity.executable_sha256 == self.original.executable_sha256)
                     time.sleep(0.01)  # Bounded exec observation only, no dispatch/retry.
         except Exception:
             raise KubeletFrontendError() from None
+
+    def _make_ingress(self):
+        return OriginalKubeletIngress(
+            self.execution,
+            kubelet=self.kubelet,
+            frontend=self.frontend,
+            frontend_sha256=self.binary_sha256,
+            channel=self.channel,
+        )
 
     def _same_child(self):
         check(self.child is not None and self.raw_pidfd is not None)

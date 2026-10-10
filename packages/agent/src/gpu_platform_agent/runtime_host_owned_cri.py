@@ -10,18 +10,28 @@ import json
 import os
 import socket
 import struct
+import time
 from contextlib import ExitStack
 from dataclasses import replace
 
 import grpc
 from gpu_platform_evidence import canonical, digest
 from gpu_platform_evidence.node_observation import sha, shape
-from gpu_platform_evidence.runtime_cri_queries import QueryScope, closed, result, wire
+from gpu_platform_evidence.runtime_cri_domains import DomainScope
+from gpu_platform_evidence.runtime_cri_queries import (
+    ALL_METHODS,
+    QueryScope,
+    closed,
+    metric_definitions,
+    result,
+    wire,
+)
 from gpu_platform_evidence.runtime_cri_wire import MAX_WIRE, decode
 
 from gpu_platform_agent.runtime_cri_peer import KernelProcessHandle, ShimIdentity
 from gpu_platform_agent.runtime_gpu_host_plan import check, identity
 from gpu_platform_agent.runtime_host_owned import restore_owned_host
+from gpu_platform_agent.runtime_image import ImageRootfs
 from gpu_platform_agent.runtime_kubelet_outcome import cleanup_request, query_request
 from gpu_platform_agent.runtime_kubelet_owned import METHODS, READS
 from gpu_platform_agent.runtime_sandbox_rpc import DaemonGRPCSocketPin
@@ -103,13 +113,93 @@ def invoke(
     raw,
     link_pin_port=None,
 ):
+    check(method in METHODS + READS)
+    return _invoke(
+        journal,
+        plan,
+        actor=actor,
+        permission_remotes=permission_remotes,
+        sandbox_permission_remote=sandbox_permission_remote,
+        clock=clock,
+        expected_snapshot_sha256=expected_snapshot_sha256,
+        execution_sha256=execution_sha256,
+        rpc=rpc,
+        method=method,
+        raw=raw,
+        link_pin_port=link_pin_port,
+        whole=False,
+    )
+
+
+def _scope(owner, execution_sha256, rpc, *, whole):
+    view = owner.cri_view(execution_sha256, allow_unconfirmed_start=True)
+    create = decode(view.create_raw, "CreateContainerRequest")
+    create.ClearField("pod_sandbox_id")  # Projection only; original wire never changes.
+    query = QueryScope(
+        view.sandbox_raw, wire(create), rpc["sandbox_image"], view.sandbox_id, view.container_id
+    )
+    aliases = ()
+    if whole:
+        cpu = owner.sandbox.runtime.handler.native
+        gpu = owner.gpu.root_node.handler.native
+        check(cpu.sandbox_spec is not None and gpu.gpu_spec is not None)
+        images = (cpu.sandbox_spec.image, gpu.gpu_spec.image)
+        refs = (query.sandbox_image, query.application_image().image)
+        for image, ref in zip(images, refs, strict=True):
+            check(type(image) is ImageRootfs and image.reference == ref)
+            check(image.architecture == gpu.target.binding.nodes[gpu.target.rank].architecture)
+        aliases = tuple("sha256:" + image.config_sha256 for image in images)
+        # Signed original metadata, never recheck vanished rootfs as admission.
+    domain = DomainScope(query, aliases)
+    domain.inspect()
+    return view, domain
+
+
+def domain_scope(journal, plan, *, execution_sha256, rpc, expected_snapshot_sha256, **recovery):
+    """Fresh original signed domain, no lifetime flock or cached permission bit."""
+    rpc = json.loads(canonical(rpc))
+    rpc_inputs(rpc)
+    sha(execution_sha256)
+    snapshot = journal.host_read()
+    check(digest(snapshot) == expected_snapshot_sha256)
+    recovery["clock"]()
+    with restore_owned_host(journal, plan, **recovery) as owner:
+        _, domain = _scope(owner, execution_sha256, rpc, whole=True)
+        owner._permissions()
+    check(journal.host_read() == snapshot)
+    recovery["clock"]()
+    return domain
+
+
+def invoke_whole(journal, plan, **kwargs):
+    """Same recovery engine, existing closed unary query/cleanup contracts only."""
+    check(kwargs["method"] in METHODS + ALL_METHODS)
+    return _invoke(journal, plan, **kwargs, whole=True)
+
+
+def _invoke(
+    journal,
+    plan,
+    *,
+    actor,
+    permission_remotes,
+    sandbox_permission_remote,
+    clock,
+    expected_snapshot_sha256,
+    execution_sha256,
+    rpc,
+    method,
+    raw,
+    link_pin_port=None,
+    whole,
+):
     """Return existing validated scoped protobuf; no raw template publication.
 
     No retry on response loss. Explicit subsequent read/stop is a NEW Owned
     review, not evidence the previous native operation completed. Dispatch
     receipts remain solely in the original native journals.
     """
-    check(method in METHODS + READS)
+    check(method in METHODS + (ALL_METHODS if whole else READS))
     rpc = json.loads(canonical(rpc))  # Detach immutable declaration from caller mutations.
     sha(expected_snapshot_sha256)
     sha(execution_sha256)
@@ -118,11 +208,12 @@ def invoke(
     check(digest(snapshot) == expected_snapshot_sha256)
     pid = os.getpid()
     original = None
+    domain = None
     operations = ("state",)
     pod = method.rsplit("/", 1)[1].endswith("PodSandbox")
 
     def review():
-        nonlocal original
+        nonlocal original, domain
         check(os.getpid() == pid)
         clock()  # Existing private files/approved actor custody, not a grant.
         check(journal.host_read() == snapshot)
@@ -135,11 +226,12 @@ def invoke(
             clock=clock,
             link_pin_port=link_pin_port,
         ) as owner:
-            view = owner.cri_view(execution_sha256, allow_unconfirmed_start=True)
+            view, latest = _scope(owner, execution_sha256, rpc, whole=whole)
             if original is None:
                 original = view
+                domain = latest
             else:
-                check(view == original)
+                check(view == original and latest == domain)
             for op in operations:
                 owner._permissions(gpu_operation=op, sandbox_operation=op if pod else "state")
         # The context MUST end before RPC; even its lifetime holds native flocks.
@@ -148,26 +240,27 @@ def invoke(
 
     review()
     assert original is not None
-    create = decode(original.create_raw, "CreateContainerRequest")
-    # Detached query-only projection. The first received Create wire/history
-    # is NEVER changed, used as a creation template or retransmitted.
-    create.ClearField("pod_sandbox_id")
-    scope = QueryScope(
-        original.sandbox_raw,
-        wire(create),
-        rpc["sandbox_image"],
-        original.sandbox_id,
-        original.container_id,
-    )
+    assert domain is not None
+    scope = domain.original
     mutating = method in METHODS
     if mutating:
         operations, requests = cleanup_request(scope, method, raw)
         query = None
     else:
-        query = query_request(scope, method, raw)
+        query = query_request(scope, method, raw, image_aliases=domain.image_aliases)
         requests = query.requests
     review()  # Requested operation rights, not just initial state rights.
     replies = []
+    descriptors = None
+    deadline = (
+        time.monotonic() + rpc["timeout"] if method.endswith("/ListPodSandboxMetrics") else None
+    )
+
+    def timeout():
+        remaining = rpc["timeout"] if deadline is None else deadline - time.monotonic()
+        check(remaining > 0)
+        return remaining
+
     with ExitStack() as stack:
         transport = _Transport(stack, snapshot, plan, rpc)
         with grpc.insecure_channel(
@@ -180,10 +273,18 @@ def invoke(
             ],
         ) as channel:
             call = channel.unary_unary(method)
+            if method.endswith("/ListPodSandboxMetrics"):
+                review()
+                transport.current()
+                descriptors = channel.unary_unary(
+                    "/runtime.v1.RuntimeService/ListMetricDescriptors"
+                )(b"", timeout=timeout(), wait_for_ready=False)
+                transport.current()
+                review()
             for request in requests:
                 review()
                 transport.current()
-                replies.append(call(request, timeout=rpc["timeout"], wait_for_ready=False))
+                replies.append(call(request, timeout=timeout(), wait_for_ready=False))
                 transport.current()
                 review()
         transport.current()
@@ -193,5 +294,7 @@ def invoke(
         output = b""  # Acknowledgment ONLY, not native completion/return/settlement.
     else:
         output = result(query, tuple(replies))
+        if descriptors is not None:
+            metric_definitions(output, descriptors)
     review()
     return output
