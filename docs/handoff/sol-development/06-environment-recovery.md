@@ -1,6 +1,17 @@
 # 06 — 환경·보존·실제 시험·장애 복구 인계
 
-## v0.516 현재 — 최초 Run 분리·기존 내구 원문/Unknown 경계 유지
+## v0.517 현재 — 현재 중앙 member 해석·효과 전 공식 기동 연결
+
+[설계·계약](../../design/runtime-current-member-resolution-v0517.md)/[검증](../../evidence/runtime-current-member-resolution-v0517-2026-10-11.json).
+새 최초 기동의 중앙 resolution은 **NewAdmission 읽기**다. stopped/철회된 원래 실행의 Owned 복구에 새 current binding을 발급하는 데 사용하지 않는다.
+그 경우 기존 원래 signed CPU/GPU/S1/ref·최초 wire/CID·현재 actor/중앙 Owned를 재검사한다. 새 source/key/상태 권위로 원래 이력이나 누락을 대체하지 않는다.
+승인 host cgroup-view 앞에서는 실제 현재 SELF pidfd와 cgroup 이외 신원을 확인·entry 뒤 기존 전체 actor 검사는 그대로 필수다.
+private 입력·operator/Kubernetes credential/CA 교체, Pod/owner/runtime/404·central-after 변경은 효과 전에 중단·timeout/404로 Unknown을 해제하지 않는다.
+private `/tmp/gp517.KbrZzABb` 원문/JUnit/hash 보존·관련 fixture PG 종료/제거·보존35DB/기존 pilot DB/실제 cluster/host/GPU 접촉0이다.
+다음 전체 endpoint 프로세스 signed Owned 조회/중지 복구는 아직 미완료다. dispatch flock 보유 상태에서 외부 worker에 같은 lock을 재요구하지 않는다.
+같은 승인 범위는 재질문하지 않고 actual 전 현재 UID/boot/권한·coherent artifact·영향/조건부 원복을 대조한다.
+
+## v0.516 이력 — 최초 Run 분리·기존 내구 원문/Unknown 경계 유지
 
 [계약](../../design/runtime-deferred-run-v0516.md)/[검증](../../evidence/runtime-deferred-run-v0516-2026-10-11.json).
 first Run은 인증된 원래 ingress/current Pod·독립 opaque 뒤 기존 S1에 최초 bytes를 보존한다. 재시도·새 store/키·Unknown 해제는 없다.

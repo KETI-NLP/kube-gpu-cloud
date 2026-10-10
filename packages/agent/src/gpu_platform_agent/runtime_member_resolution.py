@@ -1,0 +1,170 @@
+"""Resolve current admitted values before the official first host startup.
+
+No discovery, journal, source enrollment, native grant or accounting mutation.
+Pod/node/boot selectors remain independently checked by the existing owners.
+"""
+
+import json
+import os
+from dataclasses import asdict
+
+from gpu_platform_evidence import canonical
+from gpu_platform_evidence import runtime_member_resolution as contract
+from gpu_platform_evidence.node_observation import sha, shape, uuid
+
+from gpu_platform_agent.kubernetes_http import KubernetesHTTPS
+from gpu_platform_agent.runtime_cri_peer import KernelProcessHandle, ShimIdentity
+from gpu_platform_agent.runtime_gpu_host_execution import (
+    DEFERRED_CREATE,
+    DEFERRED_RUN,
+    INFRASTRUCTURE_PROFILE,
+    RELEASE_PROFILE,
+    check,
+    inputs,
+)
+from gpu_platform_agent.runtime_gpu_host_execution import (
+    PROFILE as EXECUTION_PROFILE,
+)
+from gpu_platform_agent.runtime_member_graph import OriginalMemberGraph
+from gpu_platform_agent.runtime_permission_reader import RuntimePermissionRemote, permission_origin
+
+PROFILE = "gpu-platform-current-member-host-execution/v1"
+PLAN_FIELDS = "allocation_id device_uuids gpu cpu memory"
+
+
+def declaration(value):
+    value = json.loads(canonical(value))
+    check(type(value) is dict and len(canonical(value)) <= 1048576)
+    check(value.get("profile") == PROFILE)
+    bound = value["bound_profile"]
+    check(bound in {EXECUTION_PROFILE, INFRASTRUCTURE_PROFILE, RELEASE_PROFILE})
+    shape(
+        value,
+        "profile bound_profile member_selector allocation_plan source permission kubernetes native sandbox gpu network caller rpc protected_majors"
+        + (" infrastructure" if bound in {INFRASTRUCTURE_PROFILE, RELEASE_PROFILE} else "")
+        + (" driver release_sources" if bound == RELEASE_PROFILE else ""),
+    )
+    contract.selector(value["member_selector"])
+    shape(value["allocation_plan"], PLAN_FIELDS)
+    uuid(value["allocation_plan"]["allocation_id"])
+    rpc = value["rpc"]
+    check(rpc.get("sandbox_mode") == DEFERRED_RUN and rpc.get("create_mode") == DEFERRED_CREATE)
+    from gpu_platform_agent.runtime_host_cri_custody import PROFILE as CUSTODY_PROFILE
+
+    check(rpc.get("request_custody") == CUSTODY_PROFILE)
+    permission = value["permission"]
+    shape(
+        permission,
+        "server token_file ca_file ca_sha256"
+        + (" connect_address" if "connect_address" in permission else ""),
+    )
+    permission_origin(permission["server"])
+    check(permission["server"].startswith("https://"))
+    sha(permission["ca_sha256"])
+    source = value["source"]["transport"]
+    check(all(permission[key] == source[key] for key in ("server", "ca_file", "ca_sha256")))
+    check(permission.get("connect_address") == source.get("connect_address"))
+    check(permission["token_file"] != source["token_file"])
+    return value
+
+
+def bind_execution(value, remote, *, current):
+    """Compose existing closed execution; never mutate independently approved policy."""
+    value = declaration(value)
+    check(type(remote) is RuntimePermissionRemote and callable(current))
+    target, prepared = remote.resolve_member(value["member_selector"], current=current)
+    bound = {
+        key: item
+        for key, item in value.items()
+        if key not in {"profile", "bound_profile", "member_selector", "allocation_plan"}
+    }
+    bound.update(
+        profile=value["bound_profile"],
+        binding=target.binding.model_dump(mode="json"),
+        start_before=target.start_before.isoformat(),
+        allocation_plan={
+            **value["allocation_plan"],
+            "group_id": target.group_id,
+            "attempt_id": str(target.binding.attempt_id),
+            "generation": target.generation,
+            "rank": target.rank,
+            "node_uid": target.scope.node_uid,
+            "boot_id": target.boot_id,
+            "pod_uid": target.pod_uid,
+        },
+    )
+    result = inputs(bound)
+    current()
+    # Point-in-time identity review before host effects, not a creation lease.
+    # Original execution preparation repeats central/graph/native checks under
+    # its actual creator lease later. No synthetic receipt or CID is accepted.
+    upstream = KubernetesHTTPS(result["kubernetes"])
+    graph = OriginalMemberGraph(target, prepared, upstream)
+    graph.before_store(result["rpc"]["pod_name"])
+    current()
+    fresh = remote.prepare_member(target, current=current)
+    check(fresh == prepared)
+    graph.before_store(result["rpc"]["pod_name"])
+    current()
+    return result
+
+
+def resolve_startup(raw, custody, command):
+    """Official whole command prelude. All resolution precedes writable host I/O.
+
+    Legacy inspection/startup is unchanged. Unresolved inspection is denied:
+    offline metadata inspection never silently sends operator credentials.
+    """
+    from gpu_platform_agent.authority_relay import AuthorityRemote, read_token
+    from gpu_platform_agent.runtime_gpu_host_environment import PROFILE as HOST_PROFILE
+    from gpu_platform_agent.runtime_gpu_host_plan import identity
+    from gpu_platform_agent.runtime_host_owned_command import _Custody
+
+    check(type(custody) is _Custody)
+    value = json.loads(canonical(raw))
+    startup = value.get("startup", {})
+    host_view = startup.get("profile") == HOST_PROFILE
+    if host_view:
+        startup = startup.get("startup", {})
+    execution = startup.get("execution")
+    if type(execution) is not dict or execution.get("profile") != PROFILE:
+        return value
+    check(command in {"--serve-kubelet", "--check-kubelet", "activate-checked"})
+    execution = declaration(execution)
+    # Hold the actual pre-entry SELF incarnation. Host cgroup-view entry may
+    # legitimately change its visible cgroup path; the official command still
+    # requires the FULL declared actor after that approved entry, before S1.
+    original = ShimIdentity.inspect_kernel(os.getpid())
+    declared = identity(value["actor"])
+    keys = set(asdict(original)) - ({"cgroup"} if host_view else set())
+    check(all(getattr(original, k) == getattr(declared, k) for k in keys))
+    check(execution["member_selector"]["boot_id"] == original.boot_id)
+    with KernelProcessHandle(original) as handle:
+
+        def current():
+            custody.current()
+            check(handle.inspect() == original)
+
+        permission = execution["permission"]
+        kube = execution["kubernetes"]
+        for config in (permission, kube):
+            custody.retain(config["token_file"], 16384)
+            custody.retain(config["ca_file"], 1048576, private=False)
+        current()
+        remote = RuntimePermissionRemote(
+            AuthorityRemote(
+                "allocation",
+                permission["server"],
+                read_token(permission["token_file"]),
+                ca_file=permission["ca_file"],
+                ca_sha256=permission["ca_sha256"],
+                **(
+                    {"connect_address": permission["connect_address"]}
+                    if "connect_address" in permission
+                    else {}
+                ),
+            )
+        )
+        startup["execution"] = bind_execution(execution, remote, current=current)
+        current()
+    return value

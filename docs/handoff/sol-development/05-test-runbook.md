@@ -1,6 +1,20 @@
 # 05 — 개발·시험·빌드·증거 기록 실행 안내
 
-## v0.516 현재 — 미래 full Run 선요구 제거·현재 member와 첫 원문 결속
+## v0.517 현재 — 현재 중앙 member 해석·효과 전 공식 기동 연결
+
+[설계·계약](../../design/runtime-current-member-resolution-v0517.md)/[검증](../../evidence/runtime-current-member-resolution-v0517-2026-10-11.json).
+최종 관련39파일 1,573 수집/실행/통과·신규68·세 disjoint batch/동일 source SHA·fail/error/skip0다.
+698 passed, 2 warnings in 640.48s (0:10:40)다.
+350 passed, 2 warnings in 702.50s (0:11:42)다.
+525 passed, 2 warnings in 642.36s (0:10:42)다.
+전체541파일 14,858 **수집만**, 전수 실행0이다. 초기 실패/보강 중 다른 source 실행과 중복 통과를 합산하지 않는다.
+최종 file 목록·JUnit/source 앞뒤 hash·실패 원문은 연결된 증거/private `/tmp/gp517.KbrZzABb`에 보존한다.
+새 /tmp PostgreSQL만 사용·시험별 짧은 owner-only TMPDIR/--basetemp로 Unix 경로 길이를 제한·최종 fixture PG 종료/제거다.
+빠른 관련 진입: `python -m pytest tests/test_runtime_member_resolution.py tests/test_runtime_member_resolution_startup.py`다. 보존 DB/기존 pilot DB는 사용하지 않는다.
+API/auth/UoW/로컬 파일/pidfd·Go/Unix/gRPC/S1은 real local이며 Pod/host/native/중앙 긍정 port는 각 TEST fixture 표기를 따른다.
+다음 실제 group/Pod 첫 기동·whole endpoint 복구의 실패/철회/경쟁/재시작, 이어 coherent actual GPU/독립 반환/기존 정산 수용이다.
+
+## v0.516 이력 — 미래 full Run 선요구 제거·현재 member와 첫 원문 결속
 
 [설계·계약](../../design/runtime-deferred-run-v0516.md)/[검증](../../evidence/runtime-deferred-run-v0516-2026-10-11.json).
 명시적 opt-in으로 미래 Run protobuf 없이 인증된 첫 실제 Run을 현재 member/Pod·중앙 프로그램·독립 opaque와 대조한다.

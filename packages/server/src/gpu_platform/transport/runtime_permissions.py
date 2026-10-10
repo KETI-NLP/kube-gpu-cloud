@@ -31,6 +31,7 @@ class RuntimeMemberPreparationInput(Input):
     profile: Literal[
         "gpu-platform-runtime-member-preparation/v1",
         "gpu-platform-runtime-sandbox-preparation/v1",
+        "gpu-platform-runtime-member-resolution/v1",
     ]
     nonce: str
     reference: dict

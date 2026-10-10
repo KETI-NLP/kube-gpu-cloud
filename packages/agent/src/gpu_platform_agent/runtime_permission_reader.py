@@ -7,6 +7,7 @@ from uuid import uuid4
 
 from gpu_platform_evidence import digest
 from gpu_platform_evidence import runtime_member_preparation as member_preparation
+from gpu_platform_evidence import runtime_member_resolution as resolution
 from gpu_platform_evidence import runtime_permissions as contract
 from gpu_platform_evidence import runtime_program_preparation as preparation
 from gpu_platform_evidence import runtime_sandbox_preparation as sandbox_preparation
@@ -297,6 +298,39 @@ class RuntimePermissionRemote:
             current()
             check(target.sha256 == prepared.target_sha256 == query["reference"]["target_sha256"])
             return prepared
+        except Exception:
+            raise RuntimePermissionError() from None
+
+    def resolve_member(self, selector, *, current):
+        """Fresh actual central binding, without caller-invented attempt/times.
+
+        No cache/retry or Pod/boot/allocation grant. The existing current member
+        graph and native gates must independently verify the supplied selectors.
+        """
+        from gpu_platform_agent.runtime_member_preparation import PreparedRuntimeMember
+        from gpu_platform_agent.runtime_sandbox_member import SandboxMemberTarget
+
+        try:
+            check(callable(current))
+            query = {
+                "profile": resolution.PROFILE,
+                "nonce": str(uuid4()),
+                "reference": dict(selector),
+                "operation": "create",
+                "phase": "NewAdmission",
+            }
+            resolution.request(query)
+            current()
+            before = self.clock()
+            result = self.transport.request(resolution.PATH, query)
+            after = self.clock()
+            resolution.response(result, query)
+            self._timely(before, after, result)
+            target = SandboxMemberTarget.from_record(result["target"])
+            prepared = PreparedRuntimeMember.from_response(target, result)
+            current()
+            self._timely(before, self.clock(), result)
+            return target, prepared
         except Exception:
             raise RuntimePermissionError() from None
 

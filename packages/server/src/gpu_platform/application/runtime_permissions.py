@@ -7,6 +7,7 @@ from gpu_platform_contracts.runtime_program import program_intent_sha256
 from gpu_platform_contracts.workload_bindings import WorkloadBinding
 from gpu_platform_evidence import digest
 from gpu_platform_evidence import runtime_member_preparation as member_preparation
+from gpu_platform_evidence import runtime_member_resolution as resolution
 from gpu_platform_evidence import runtime_permissions as contract
 from gpu_platform_evidence import runtime_program_preparation as preparation
 from gpu_platform_evidence import runtime_sandbox_preparation as sandbox_preparation
@@ -56,19 +57,29 @@ class RuntimePermissionService:
                 "operation": "state",
                 "phase": "Owned",
             }
+        resolve_query = (
+            values if member_read and values.get("profile") == resolution.PROFILE else None
+        )
         sandbox_execution = (
             not member_read
             and not program_read
             and values.get("profile") == contract.SANDBOX_PROFILE
         )
         sandbox_read = (
-            member_read and values.get("profile") == sandbox_preparation.PROFILE
+            member_read
+            and values.get("profile") in {sandbox_preparation.PROFILE, resolution.PROFILE}
         ) or sandbox_execution
         member_contract = sandbox_preparation if sandbox_read else member_preparation
         try:
-            (member_contract if member_read else preparation if program_read else contract).request(
-                values
-            )
+            (
+                resolution
+                if resolve_query
+                else member_contract
+                if member_read
+                else preparation
+                if program_read
+                else contract
+            ).request(values)
         except (ValueError, TypeError, KeyError):
             raise Problem(
                 "RuntimePermissionInvalid", 422, "실행 권한 조회 계약과 다릅니다."
@@ -99,6 +110,24 @@ class RuntimePermissionService:
                 b = WorkloadBinding.model_validate(group["binding"]["user_runtime"])
                 check(len(b.nodes) == 2 and b.queue is not None)
                 assert b.queue is not None  # narrowed after the explicit runtime check above
+                if resolve_query is not None:
+                    # Read actual admitted values under the SAME current group,
+                    # workload, Credit and reservation locks. Caller supplies
+                    # observed Pod/boot selectors, NOT their authority proof.
+                    target = {
+                        "profile": sandbox_preparation.TARGET_PROFILE,
+                        "binding": b.model_dump(mode="json"),
+                        "group_id": str(group["id"]),
+                        "generation": w["generation"],
+                        "rank": ref["rank"],
+                        "boot_id": ref["boot_id"],
+                        "pod_uid": ref["pod_uid"],
+                        "start_before": contract.timestamp(
+                            group["start_before"].isoformat()
+                        ).isoformat(),
+                    }
+                    values = resolution.bound_query(resolve_query, target)
+                    ref = values["reference"]
                 check(ref["binding_sha256"] == digest(b.model_dump(mode="json")))
                 check(ref["attempt_id"] == str(group["attempt_id"]) == str(b.attempt_id))
                 check(ref["cluster_uid"] == str(b.cluster_uid) == group["binding"]["cluster_uid"])
@@ -275,6 +304,13 @@ class RuntimePermissionService:
                     **contract.CEILING,
                 }
                 member_contract.response(result, values)
+                if resolve_query is not None:
+                    result.update(
+                        profile=resolution.PROFILE,
+                        request_sha256=digest(resolve_query),
+                        target=target,
+                    )
+                    resolution.response(result, resolve_query)
                 return result  # No enrollment, commit/audit/history/accounting write.
             if program_read:
                 # SAME actor, group locks, original user admission/plan/policy,

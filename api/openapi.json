@@ -10143,7 +10143,8 @@
           "profile": {
             "enum": [
               "gpu-platform-runtime-member-preparation/v1",
-              "gpu-platform-runtime-sandbox-preparation/v1"
+              "gpu-platform-runtime-sandbox-preparation/v1",
+              "gpu-platform-runtime-member-resolution/v1"
             ],
             "title": "Profile",
             "type": "string"

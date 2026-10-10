@@ -1,6 +1,23 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
-## v0.516 현재 — 미래 full Run 선요구 제거·현재 member와 첫 원문 결속
+## v0.517 현재 — 현재 중앙 member 해석·효과 전 공식 기동 연결
+
+[설계·계약](../../design/runtime-current-member-resolution-v0517.md)/[검증](../../evidence/runtime-current-member-resolution-v0517-2026-10-11.json).
+기존 operator-only member 조회·같은 잠금/권한/예약/Credit 검사로 실제 binding/attempt/generation/시간을 읽어 수작업 중복 입력을 제거했다.
+공식 opt-in whole 기동은 private 입력/credential·실제 pre-entry SELF pidfd/boot→현재 중앙 member→기존 실제 Namespace/Node/RuntimeClass/LWS/Pod graph 앞뒤 대조를 host/S1 효과 전에 수행한다.
+기존 deferred Run/Create·독립 opaque·S1 내구 원문·효과 직전 creator/native 검사 유지·중앙 결과는 Pod/boot/allocation grant가 아니다.
+두 rank·철회·exact 시간 경계/Stop·응답 변조·32 경쟁/새 reader 재시작·graph/404/central-after·설정/token/CA 교체·유실·SELF 실패를 시험했다.
+관련39파일 **1,573 수집/실행/통과**·신규68·최종 fail/error/skip0·세 batch 같은 source SHA/고유 case 중복0·각 경고2·fresh /tmp PG 종료/제거다.
+전체541파일 **14,858 수집만/전수 실행0**·source1464/기존1456 unchanged/native70·SQL/lock63/원본11/frozen45/history/직전private73 SHA 보존이다.
+초기 TEST import/기대 실패와 중앙 UTC 변환 결함·검토 중 source 변경 실행은 보존·최종 통과 수에 합산0이다.
+**실제 group/Pod UID selector·독립 runtime opaque·전체 endpoint 프로세스 Owned 복구·coherent offline 실제 공급은 남음**·개발 v517 미설치다.
+이번 실제 cluster/host/GPU/source CAS/제품DB mutation0·v513 마지막 실제 image512 기록과 구분·첫 배포판 미완료다.
+**다음 P1-O3 개발·시험:** 같은 Draft의 실제 group/Pod 관측/첫 기동 순서와 기존 signed S1/raw의 whole endpoint scoped 조회·중지 복구를 연결한다.
+coherent offline whole/current source→승인 workstation1 checked 전환/first whole/조건부 원복→양 arch CNI-NP/GPU·독립 raw/headACK/current/물리 반환·기존 중앙 비영 정산/멀티노드다.
+그 뒤 같은 P2 공식 offline/API·CLI·worker 사용자/장애·재시작→P3 배포/복구/runbook/RC/최종 전수 회귀다.
+동일 승인 재질문·완료 catalog 반복·보존35DB/기존 pilot DB 접속·Unknown 강제 해제·추가 회계기·목표 축소0다.
+
+## v0.516 이력 — 미래 full Run 선요구 제거·현재 member와 첫 원문 결속
 
 [설계·계약](../../design/runtime-deferred-run-v0516.md)/[검증](../../evidence/runtime-deferred-run-v0516-2026-10-11.json).
 명시적 opt-in으로 미래 Run protobuf 없이 인증된 첫 실제 Run을 현재 member/Pod·중앙 프로그램·독립 opaque와 대조한다.

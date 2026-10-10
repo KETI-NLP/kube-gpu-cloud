@@ -1,6 +1,16 @@
 # 03 — 코드·시험 수정 위치 지도
 
-## v0.516 현재 — 최초 실제 Run·pending 조회 결속
+## v0.517 현재 — 현재 중앙 member 해석·효과 전 공식 기동 연결
+
+[설계·계약](../../design/runtime-current-member-resolution-v0517.md)/[검증](../../evidence/runtime-current-member-resolution-v0517-2026-10-11.json).
+`evidence/runtime_member_resolution.py`: closed selector·canonical target/nonce response·기존 sandbox preparation 재사용이다.
+`application/runtime_permissions.py`/`transport/runtime_permissions.py`: 기존 member route의 현재 read-only resolution·동일 current/잠금 경로다.
+`agent/runtime_permission_reader.py`: 무캐시/무재시도·current 앞뒤/최종 시간 검사·기존 target/prepared 반환이다.
+`agent/runtime_member_resolution.py`/`runtime_kubelet_command.py`: 기존 closed execution 결속·원래 private file/pidfd·기존 graph/중앙 앞뒤 검사를 S1 전에 연결한다.
+`tests/test_runtime_member_resolution.py` 42·`tests/test_runtime_member_resolution_startup.py` 26 신규 사례·OpenAPI 기존 enum에 profile1 추가다.
+다음 전체 endpoint signed Owned 조회/중지 복구·coherent 공급/실제 GPU 정산 수용이며 native/SQL/회계기 변경0다.
+
+## v0.516 이력 — 최초 실제 Run·pending 조회 결속
 
 [계약](../../design/runtime-deferred-run-v0516.md)/[검증](../../evidence/runtime-deferred-run-v0516-2026-10-11.json).
 `runtime_gpu_host_execution.py`의 deferred Run/현재 Pod materialization과 `runtime_kubelet_outcome.py`의 caller gate를 수정했다.

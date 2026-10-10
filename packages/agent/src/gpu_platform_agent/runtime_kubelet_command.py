@@ -369,6 +369,9 @@ def run(command, path, *, route_directory=None, kubelet_fd=None, kubelet_identit
         with ExitStack() as stack:
             custody = _Custody(stack)
             raw = decode_json(custody.retain(path, 2 * 1024**2), PROFILE)
+            from gpu_platform_agent.runtime_member_resolution import resolve_startup
+
+            raw = resolve_startup(raw, custody, command)
             value, startup, options, policy = inputs(raw)
             declared_profile = value["profile"]
             handoff = fresh = None
