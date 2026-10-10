@@ -2,6 +2,9 @@
 
 **현재 개발을 이어갈 때:** 이 파일의 아래 버전 설명은 이력이다. [최신 상태](status.md)와 [상세 인계서](../handoff/sol-development/README.md)를 먼저 읽는다. 인계 기준은 `bae0e6a` / v0.93 / schema053이고, 최신 구현은 status 상단과 `git log -1`을 따른다.
 
+v0.521: [원래 frontend 자원의 manager 전달](runtime-kubelet-fd-custody-v0521.md).
+관련529 수집/실행/통과·신규38·전체15,013 수집만·실제 launcher/FD 전달 설치·GPU/반환/정산은 남는다.
+
 v0.520: [원래 signed Owned의 whole unary endpoint 복구](runtime-kubelet-recovery-v0520.md).
 관련873 수집/실행/통과·신규58·전체14,975 수집만·실제 manager FD 전달/endpoint/GPU/반환/정산은 남는다.
 

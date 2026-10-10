@@ -52,7 +52,9 @@ def inputs(value):
     whole = value.get("profile") in {WHOLE_PROFILE, WHOLE_BOUND_PROFILE}
     shape(
         value,
-        "profile startup actor kubelet listener frontend" + (" primary" if whole else ""),
+        "profile startup actor kubelet listener frontend"
+        + (" primary" if whole else "")
+        + (" resource_publication" if "resource_publication" in value else ""),
     )
     check(value["profile"] in {PROFILE, BOUND_PROFILE, WHOLE_PROFILE, WHOLE_BOUND_PROFILE})
     provision = value["profile"] in {BOUND_PROFILE, WHOLE_BOUND_PROFILE}
@@ -65,6 +67,15 @@ def inputs(value):
     check(startup.get("profile") in {EXECUTION_STARTUP_PROFILE, BOOTSTRAP_STARTUP_PROFILE})
     check(startup["execution"] is not None)
     actor = identity(value["actor"])
+    if "resource_publication" in value:
+        publication = value["resource_publication"]
+        shape(publication, "fd manager_fd manager_identity")
+        manager = identity(publication["manager_identity"])
+        check(value["profile"] == WHOLE_BOUND_PROFILE)
+        check(manager.pid != actor.pid and manager.boot_id == actor.boot_id)
+        check((manager.uid, manager.gid) == (actor.uid, actor.gid))
+        check(all(type(publication[n]) is int and publication[n] > 2 for n in ("fd", "manager_fd")))
+        check(publication["fd"] != publication["manager_fd"])
     if whole:
         p = value["primary"]
         shape(p, "fd peer_fd identity descriptor_pin")
@@ -333,6 +344,7 @@ class OriginalKubeletResources:
         self.current()
         assert self.kubelet is not None and self.listener is not None
         value = json.loads(self.recorded)
+        value.pop("resource_publication", None)  # First-start hook, not an inherited recovery mode.
         value["profile"] = WHOLE_PROFILE if self.primary is not None else PROFILE
         if self.primary is not None:
             value["primary"].update(fd=self.primary[0].fileno(), peer_fd=self.primary[1].fd)
@@ -492,6 +504,7 @@ def run(command, path, *, route_directory=None, kubelet_fd=None, kubelet_identit
                 )
                 handoff.bind(custody, fresh, primary)
             resources = None
+            publication = value.get("resource_publication")
             if value["profile"] == BOUND_PROFILE:
                 resources = stack.enter_context(OriginalKubeletResources(value, custody))
                 value = resources.inherited()
@@ -535,6 +548,21 @@ def run(command, path, *, route_directory=None, kubelet_fd=None, kubelet_identit
                 resources.current()
             if handoff is not None:
                 handoff.current()
+            if publication is not None:
+                # SAME original manager, before first writable S1/native startup.
+                # ACK means retained metadata copies only, never readiness/grant.
+                from gpu_platform_agent.runtime_kubelet_fd_custody import (
+                    publication_channel,
+                    publish_resources,
+                )
+
+                check(resources is not None)
+                with publication_channel(publication["fd"]) as channel:
+                    with KernelProcessHandle(
+                        identity(publication["manager_identity"]),
+                        kernel_fd=publication["manager_fd"],
+                    ) as held_manager:
+                        publish_resources(resources, custody, channel, held_manager)
             journal, manager, host, daemon = _configured(
                 startup,
                 readonly=False,
