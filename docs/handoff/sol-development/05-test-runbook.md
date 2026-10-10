@@ -1,6 +1,20 @@
 # 05 — 개발·시험·빌드·증거 기록 실행 안내
 
-## v0.507 현재 — 오프라인 사용자 이미지·실제 정책/Draft 정상 경로
+## v0.508 현재 — 무예약 배치 검사·기존 실제 사용자/장치 read-only 확인
+
+[설계/명령/경계](../../design/serving-placement-check-v0508.md)/[검증](../../evidence/serving-placement-check-v0508-2026-10-11.json).
+private `/tmp/gp508.HXGhho6h`: 전체 source pins/JUnit/terminal·실제 gpuctl GET/DB verify-full READ ONLY·NVIDIA query2·보호/static/문서 검증이다.
+관련7파일 **130 수집/실행/통과**·신규22·pytest344.77초·fail/error/skip0·경고2·fresh /tmp PG 종료/제거다.
+전체531파일 **14,546 수집만/전체 실행0**·ruff/format/mypy·OpenAPI/CRI descriptor 검증 통과다.
+초기 집중20pass/2fail(다른 Draft 키 재사용/불변 정책 UPDATE)·중단 관련46pass/2fail/exit2(별도 fixture 예약의 quota 소비)는 최종에 미가산이다.
+초기 원문 보존·정확한 자기 pytest SIGINT/정상 fixture 정리·새 driver는 검증된 미전송 예약의 정상 stop만 수행·guard/SQL/Unknown 강제 해제0이다.
+초기 suffix-only source1426 목록 거절→새 tracked/untracked1448 전후 pins·old private76/SQL·lock/native/원본·동결/history 보존이다.
+실제 Draft1/정책2/placement0/scope2 Absent·source4 revision4/불변 등록16·회계0·제품4/node/원래 endpoint 유지다.
+기존 RO helper에서 TITAN RTX/610.43.02/7.5·GB10/580.95.05/12.1 조회·GPU program/호환/native 반환 권위 아님이다.
+신규 endpoint는 실제 pilot에 공급/실행0·실제 Pod/GPU/비영 정산 미완료·보존35DB 접촉/시작/migrate0이다.
+다음 same-user fresh scope/현재 placement/실제 Pod UID/full wire/startup→official whole/current source/승인 한 node checked 전환·원복→GPU/독립 원문/기존 정산이다.
+
+## v0.507 이력 — 오프라인 사용자 이미지·실제 정책/Draft 정상 경로
 
 [설계/경계](../../design/user-serving-offline-inputs-v0507.md)/[검증](../../evidence/user-serving-offline-inputs-v0507-2026-10-11.json).
 private `/tmp/gp507.XAxHELcu`: original/copy OCI 원문·정책/사용자 명세·실제 API CAS/replay/403/412/409·READ ONLY 중앙 감사·고정 source/JUnit/terminal·보호/static/문서 검증이다.

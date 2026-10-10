@@ -1,6 +1,26 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
-## v0.507 현재 — 실제 사용자 이미지/정책/Draft 연결·완전한 startup/한 node actual 잔여
+## v0.508 현재 — 예약 없는 공식 배치 검사·fresh 실행 범위 연결 잔여
+
+[설계](../../design/serving-placement-check-v0508.md)/[검증](../../evidence/serving-placement-check-v0508-2026-10-11.json).
+기존 registry/resolver·현재 권한/정책·API/CLI/client로 예약 없는 placement-check를 구현·새 권위/회계/필수 gate0이다.
+조회 뒤 재검사·16경쟁/변경/철회/재시작·검사 성공 후 실제 prepare 재거절·기존 hold 보존 시험을 포함한다.
+실제 같은 Draft1/정책2/placement0·과거 scope2 Absent·READ ONLY 중앙/회계0·source4 이력 보존이다.
+RO NVIDIA metadata2는 TITAN RTX/610.43.02와 GB10/580.95.05·GPU 실행/native 반환 권위가 아니다.
+관련7파일 **130 수집/실행/통과**·신규22·fail/error/skip0·fresh /tmp PG 종료/제거·전체14,546/531파일 수집만이다.
+보존35DB0·제품4/node/원래 endpoint 유지·신규 check 실제 공급/실행0·설치 v504/image455·RuntimeClass 부재다.
+
+1. **P1-O3 다음 개발·실제 시험:** 같은 사용자/프로젝트/Draft·실제 이미지로 startup 준비 시점의 fresh TTL scope plan/apply·공식 owner/worker를 연결한다.
+   현재 scope UID/자원/자격·placement generation/RuntimeClass·정상 reserve/prepare/route/start·실제 attempt/group/Pod UID/full CRI wire를 결속한다.
+   완전한 native/permission/driver/infrastructure/source 입력→whole 공식 조합 공급/같은 source current CAS→승인 workstation1 한 node checked 전환/first whole·조건부 원복이다.
+   과거 Absent UID 인수/실제 입력 대신 fixture/검사 metadata 사용/미완전 입력 signal/만료한 준비 반복0이다.
+2. 양 arch CNI/실제 NP·지원 GPU·독립 raw/archive/headACK/재전송/current/철회/물리 반환.
+3. same-user LWS 기존 비영 usage/release·원장·Credit 정산/claim·다중 노드 학습/추론/진척·ETA/중지·drain.
+4. 같은 P2 offline/API·CLI·worker 사용자/장애·재시작→P3 운영/upgrade/backup·restore/RPO·RTO/RC·최종 전체 회귀.
+
+동일 승인 재질문/중복 회계/Unknown 강제 해제/새 프로젝트 우회/목표 축소/선택 기능0·첫 배포판 미완료다.
+
+## v0.507 이력 — 실제 사용자 이미지/정책/Draft 연결·완전한 startup/한 node actual 잔여
 
 [설계](../../design/user-serving-offline-inputs-v0507.md)/[검증](../../evidence/user-serving-offline-inputs-v0507-2026-10-11.json).
 기존 OCI/planner/정상 API·CLI·현재 권한/CAS/멱등/감사 재사용·실제 양 arch 원문과 정상 사용자 Draft를 연결했다.

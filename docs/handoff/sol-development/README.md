@@ -1,6 +1,18 @@
 # GPT-5.6-Sol High 개발 인계서
 
-## v0.506 현재 — 실제 승인 envelope/원래 FD 준비·checked activation 연결
+## v0.508 현재 — 공식 무예약 배치 검사·실제 입력 현재성 확인
+
+[최신 상태](../../design/status.md)/[남은 티켓](04-remaining-work.md)/
+[설계](../../design/serving-placement-check-v0508.md)/[검증](../../evidence/serving-placement-check-v0508-2026-10-11.json).
+기존 registry/resolver·현재 권한/정책·API/CLI/client 재사용·새 권위/회계/필수 gate0이다.
+같은 Draft1/정책2/placement0·과거 scope2 Absent·READ ONLY 중앙/source/회계 보존·실제 NVIDIA metadata2 조회다.
+관련7파일130 수집/실행/통과·신규22·fresh /tmp PG 종료/제거·전체14,546/531파일 수집만·보존35DB0이다.
+신규 check 실제 공급/실행0·설치 v504/image455·RuntimeClass/완전한 startup·actual GPU/정산/첫 배포판 미완료다.
+다음 같은 사용자/원문으로 actual startup 준비와 fresh scope·정상 placement/실제 Pod UID/full wire를 묶는다.
+공식 whole 공급/current source/승인 한 node checked 전환·원복→실제 GPU/독립 반환/기존 비영 정산·멀티노드→같은 P2/P3/RC다.
+동일 승인 반복/단독 helper 공급 반복/Unknown 강제 해제/목표 축소0이다.
+
+## v0.506 이력 — 실제 승인 envelope/원래 FD 준비·checked activation 연결
 
 [최신 상태](../../design/status.md)/[남은 티켓](04-remaining-work.md)/
 [설계](../../design/runtime-kubelet-checked-activation-v0506.md)/[검증](../../evidence/runtime-kubelet-checked-activation-v0506-2026-10-10.json).

@@ -935,6 +935,16 @@ class Client:
             params={"after_generation": after_generation, "limit": limit},
         )
 
+    def check_user_serving_placement(self, deployment_id, profile_id, revision, generation):
+        from uuid import UUID
+
+        return self.request(
+            "GET",
+            f"/api/v1/user-serving-deployments/{UUID(str(deployment_id))}/placements/{UUID(str(profile_id))}/check",
+            params={"generation": generation},
+            headers={"If-Match": f'"{revision}"'},
+        )
+
     def publish_user_serving_placement(self, deployment_id, profile_id, values, revision, key):
         from uuid import UUID
 

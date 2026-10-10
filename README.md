@@ -1,6 +1,15 @@
 # GPU Platform — Python API/CLI 개발 저장소
 
-## v0.507 현재 — 실제 사용자 이미지·정책·Draft 입력 연결
+## v0.508 현재 — 예약 없는 공식 사용자 배치 검사
+
+[상태](docs/design/status.md)/[설계·명령](docs/design/serving-placement-check-v0508.md)/[검증](docs/evidence/serving-placement-check-v0508-2026-10-11.json).
+placement-check API/CLI/client는 기존 승인·권한·참조를 예약 없이 검사·새 권위/회계/필수 gate0이다.
+실제 동일 Draft1/정책2·과거 scope2 Absent·중앙 READ ONLY/회계0·NVIDIA 장치 metadata2 확인·actual GPU/정산 수용 아님이다.
+관련7파일130 실제 통과·신규22·fresh /tmp PG 종료/제거·전체14,546/531파일 수집만·보존35DB0이다.
+다음 동일 사용자/원문과 fresh 실제 scope/placement/Pod UID/full wire→완전한 startup/whole/current source/승인 한 node checked 전환·원복이다.
+같은 P1 실제 GPU/독립 반환/기존 비영 정산·멀티노드→P2/P3/RC·첫 배포판 미완료·Unknown 강제 해제0이다.
+
+## v0.507 이력 — 실제 사용자 이미지·정책·Draft 입력 연결
 
 [상태](docs/design/status.md)/[설계](docs/design/user-serving-offline-inputs-v0507.md)/[검증](docs/evidence/user-serving-offline-inputs-v0507-2026-10-11.json).
 기존 전체 OCI/planner/정상 API·CLI·CAS/멱등/감사로 실제 amd64/arm64 이미지 원문·같은 사용자 Draft를 연결했다.

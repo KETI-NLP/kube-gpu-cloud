@@ -50,6 +50,24 @@ def register_serving_placements(app, service, run, token, key, catalog):
             )
         )
 
+    @app.get(path + "/check")
+    def check(
+        deployment_id: UUID,
+        profile_id: UUID,
+        generation: int = Query(ge=1, le=2**63 - 1),
+        authorization: str | None = Header(default=None),
+        if_match: str | None = Header(default=None),
+    ):
+        return run(
+            lambda: manager.check(
+                token(authorization),
+                deployment_id,
+                profile_id,
+                revision_header(if_match),
+                generation,
+            )
+        )
+
     @app.put(path)
     def publish(
         deployment_id: UUID,

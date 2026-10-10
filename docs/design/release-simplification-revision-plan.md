@@ -1,6 +1,17 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
-## v0.507 현재 — fixture 입력 대신 실제 사용자 이미지·정책·Draft 연결
+## v0.508 현재 — 예약 창 밖의 공식 입력 검사·수작업 조사 감소
+
+[설계](serving-placement-check-v0508.md)/[검증](../evidence/serving-placement-check-v0508-2026-10-11.json).
+기존 registry/resolver/권한·정책을 예약 없는 API/CLI placement-check에 연결했다.
+30초 예약을 만든 뒤 오류를 수작업으로 조사하는 의존을 줄임·새 필수 gate/receipt/cache/권위/회계0·원래 prepare/worker/native 재검사 유지다.
+실제 같은 Draft1/정책2/placement0·과거 scope2 Absent·중앙 READ ONLY/회계0/source 보존·NVIDIA metadata2 확인이다.
+과거 Ready를 현재 scope/실행 권한으로 쓰지 않음·다음 actual startup 입력과 함께 fresh TTL scope를 생성·TTL 만료 준비 반복을 줄인다.
+관련7파일130 수집/실행/통과·신규22·fresh /tmp PG 종료/제거·전체14,546 수집만·보존35DB0이다.
+같은 source/원문/current/whole 공급·승인 한 node 전환/원복·실제 GPU/독립 반환/LWS 비영 정산→같은 P2/P3/RC를 유지한다.
+검사 metadata만으로 목표 완료/안전 경계 완화/선택 기능/Unknown 강제 해제/동일 승인 반복0·첫 배포판 미완료다.
+
+## v0.507 이력 — fixture 입력 대신 실제 사용자 이미지·정책·Draft 연결
 
 [설계](user-serving-offline-inputs-v0507.md)/[검증](../evidence/user-serving-offline-inputs-v0507-2026-10-11.json).
 기존 planner/전체 OCI verifier/정상 API·CLI·현재 권한/CAS/멱등/감사로 실제 양 arch 원문·같은 사용자 Draft를 연결했다.

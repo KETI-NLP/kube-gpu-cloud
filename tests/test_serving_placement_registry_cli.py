@@ -77,6 +77,10 @@ def test_registry_cli_publish_prepare_revoke_and_python_history(h, registry_case
             assert two["generation"] == 2
         assert cli("placements", dep)["items"][0]["generation"] == 2
         assert len(cli("placement-history", dep, pid)["items"]) == 2
+        checked = cli("placement-check", dep, pid, "--revision", "2", "--generation", "2")
+        assert checked["placement_dependencies_observed"] and not checked["admission_authorized"]
+        with Client(url, h.operator) as client:
+            assert client.check_user_serving_placement(dep, pid, 2, 2) == checked
         prepared = cli("prepare-user", dep, pid, "--revision", "2", "--key", "prepare-cli")
         assert prepared["deployment"]["state"] == "ExecutionPending"
         assert (

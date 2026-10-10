@@ -1,4 +1,26 @@
-# v0.507 현재 — 실제 양 arch 사용자 이미지·정책 CAS·정상 사용자 Draft 연결
+# v0.508 현재 — 예약 없는 공식 배치 검사·현재 scope/실제 NVIDIA 입력 확인
+
+[설계](serving-placement-check-v0508.md)/[검증](../evidence/serving-placement-check-v0508-2026-10-11.json).
+schema062·기존 placement registry/current-intent/catalog/resolver·API/CLI/client 재사용·새 권위/회계/SQL0이다.
+placement-check는 예약 전 현재 revision/승인 세대/운영자·소유자 권한·정책·참조/자원을 읽고 GET 뒤 재검사한다.
+DB transaction을 외부 조회 동안 보유하지 않고 DB 쓰기/예약/hold/기한 연장/receipt0·미래 admission authority false다.
+기존 prepare/worker/native 심사는 유지·새 필수 gate0·무조건 예약 뒤 조사하는 수작업/30초 창 소비를 줄인다.
+실제 동일 Draft `047288f2-3937-420f-b2e5-b38bdb317454`/revision1·정책2·placement0·과거 scope2 Absent를 설치 gpuctl/TLS로 확인했다.
+gp_api verify-full READ ONLY에서 정책1·2/source4 revision4/등록16/감사·멱등 each1·예약/group/hold/usage/ledger0 유지다.
+기존 RO host-root helper의 NVIDIA query2로 TITAN RTX/610.43.02/7.5·GB10/580.95.05/12.1을 읽었다.
+H200 전용 조건 없음·장치 metadata≠CUDA 호환/GPU 실행/독립 allocation/fence/반환 수용이다.
+제품4 UID/spec/Ready1·node UID/boot/원래 endpoint/helper 보존·host/RBAC/source CAS/DB 쓰기/GPU allocation0이다.
+개발 v508과 설치 v504/image455를 구분·신규 check endpoint 실제 공급/실행0·RuntimeClass 부재·첫 배포판 미완료다.
+관련7파일 **130 수집/실행/통과**·신규22·pytest344.77초·fail/error/skip0·경고2·fresh /tmp PG 종료/제거·보존35DB0이다.
+전체531파일 **14,546 수집만/전체 실행0**·ruff/format/mypy·OpenAPI/CRI descriptor 검증 통과다.
+source1448 전후 pins/기존1442 불변/native70/SQL·lock63/원본11/frozen45/서명 이력/직전 private76 SHA 보존이다.
+초기20pass/2fail·중단46pass/2fail/exit2는 최종에 미가산·시험 구성만 교정·제품 guard/tenant quota·Credit 완화0이다.
+**다음 P1-O3 개발·실제 시험:** 같은 사용자/프로젝트/Draft/원문으로 실제 startup 준비 시점에 fresh TTL scope의 정상 plan/apply·공식 owner/worker·현재 placement/RuntimeClass를 연결한다.
+과거 Absent UID 인수/살아 있는 Unknown 우회0·정상 reserve/prepare/route/start·실제 group/attempt/Pod UID/full wire/native 입력→완전한 startup/whole 공급/같은 source current CAS/승인 한 node checked 전환·조건부 원복이다.
+이후 양 arch CNI/실제 NP·GPU/독립 raw/headACK/current/철회/물리 반환·same-user LWS 기존 비영 정산/claim·멀티노드→같은 P2/P3/RC·최종 전체 회귀다.
+기존 승인 반복/단독 helper 공급 반복/Unknown 강제 해제/목표 축소/선택 기능0이다.
+
+# v0.507 이력 — 실제 양 arch 사용자 이미지·정책 CAS·정상 사용자 Draft 연결
 
 [설계](user-serving-offline-inputs-v0507.md)/[검증](../evidence/user-serving-offline-inputs-v0507-2026-10-11.json).
 schema062·기존 planner/전체 OCI verifier/정상 API·CLI/현재 권한/CAS/멱등/감사 재사용·새 회계/SQL/runtime 권한 profile0이다.

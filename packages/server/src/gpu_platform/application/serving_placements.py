@@ -68,6 +68,83 @@ class ServingPlacementService:
                 else None,
             }
 
+    def check(self, credential, deployment_id, profile_id, revision, generation):
+        """Observe dependencies BEFORE reserve, without starting the 30s window.
+
+        This optional operator tool is not an admission receipt, cache or lease.
+        The existing prepare/worker/native paths still repeat their own gates.
+        No DB transaction is held during cluster GETs, and no state is written.
+        """
+
+        def snapshot(u):
+            actor, deployment = self.access(u, credential, deployment_id)
+            if deployment["revision"] != revision:
+                raise Problem("RevisionMismatch", 412, "배포 revision이 변경되었습니다.")
+            if deployment["state"] not in {"Draft", "Reserved"}:
+                raise Problem(
+                    "UserServingAlreadyPrepared", 409, "준비 전 배포만 검사할 수 있습니다."
+                )
+            record = u.serving_placements.latest(actor.tenant_id, deployment_id, profile_id)
+            if record is None:
+                raise Problem("NotFound", 404, "등록된 실행 위치가 없습니다.")
+            if record["generation"] != generation:
+                raise Problem("RevisionMismatch", 412, "실행 위치 승인 세대가 변경되었습니다.")
+            u.serving_placements.active(record, u.credit_management.now())
+            owner = u.identity.for_admission(actor.tenant_id, deployment["owner_id"])
+            u.identity.authorize(owner, deployment["project_id"], "submit")
+            draft, policy = current_intent(u, owner, deployment)
+            # Publication already targets the next Reserved revision for a Draft.
+            # Only that expected revision is used for resolution; no row/ID is made.
+            prospective = {
+                **deployment,
+                "revision": deployment["revision"] + (deployment["state"] == "Draft"),
+            }
+            return actor, prospective, record, draft, policy
+
+        with self.uow() as u:
+            actor, prospective, record, draft, policy = snapshot(u)
+        if self.catalog is None:
+            raise Problem(
+                "UserServingCatalogUnavailable", 503, "고정 transport catalog가 필요합니다."
+            )
+        catalog = self.catalog
+        stamp = catalog.placement_stamp(record["profile"])
+        if stamp != record["catalog_sha256"]:
+            raise Problem(
+                "UserServingPlacementCatalogChanged", 409, "승인한 transport catalog와 다릅니다."
+            )
+        catalog.registered_placement(record, prospective, draft, policy)
+        with self.uow() as u:
+            current_actor, current, latest, current_draft, current_policy = snapshot(u)
+            if latest["id"] != record["id"]:
+                raise Problem(
+                    "UserServingPlacementChanged", 409, "조회 중 실행 위치가 변경되었습니다."
+                )
+            if (
+                current_actor != actor
+                or current != prospective
+                or current_draft != draft
+                or current_policy != policy
+            ):
+                raise Problem(
+                    "UserServingPlacementStale", 409, "조회 중 명세/권한/정책이 변경되었습니다."
+                )
+            if self.catalog is not catalog or catalog.placement_stamp(latest["profile"]) != stamp:
+                raise Problem(
+                    "UserServingPlacementCatalogChanged", 409, "조회 중 transport가 변경되었습니다."
+                )
+        return {
+            "deployment_id": str(deployment_id),
+            "deployment_revision": revision,
+            "expected_reserved_revision": prospective["revision"],
+            "profile_id": str(profile_id),
+            "placement_generation": generation,
+            "placement_dependencies_observed": True,
+            "reservation_created": False,
+            "execution_enabled": False,
+            "admission_authorized": False,
+        }
+
     def publish(self, credential, deployment_id, profile_id, values, revision, key):
         body = ServingPlacementPublication.model_validate(values)
         profile = body.profile.model_dump(mode="json")

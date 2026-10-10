@@ -34,6 +34,20 @@ def register_placement_cli(serving, connection, emit):
                 )
             )
 
+    @serving.command("placement-check")
+    def check(
+        ctx: typer.Context,
+        deployment_id: str,
+        profile_id: str,
+        revision: int = typer.Option(...),
+        generation: int = typer.Option(...),
+    ):
+        """GET current dependencies before reserve; no execution/admission receipt."""
+        with connection(ctx) as client:
+            emit(
+                client.check_user_serving_placement(deployment_id, profile_id, revision, generation)
+            )
+
     @serving.command("placement-publish")
     def publish(
         ctx: typer.Context,
