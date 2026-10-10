@@ -1,6 +1,22 @@
 # 05 — 개발·시험·빌드·증거 기록 실행 안내
 
-## v0.512 현재 — 새 계약 실제 공급·동일 사용자 배치 게시·catalog 자격 잔여
+## v0.513 현재 — 같은 scope catalog 권한·실제 철회/재설치 수용
+
+[설계·명령](../../design/serving-catalog-scope-access-v0513.md)/[검증](../../evidence/serving-catalog-scope-access-v0513-2026-10-11.json).
+기존 canonical v2 route 정책·owner Ready snapshot·exact transport·내구 intent/UID pin/조건부 cleanup을 재사용한 공식 설치기를 추가했다.
+실제 동일 Ready5/제품 route SA/API·user-worker에 RBAC10 설치→original UID 철회→새 journal/UID 재설치·최종 보존을 수용했다.
+각 단계 두 consumer GET20/SSAR20·200→403→200·같은 placement-check 성공→ServingScopeUnavailable→성공이다.
+완료 reopen POST0/DELETE0·실제 경쟁 한쪽 flock 거절·Secret/owner 자격 제품 전달/범용 권한0이다.
+동일 Draft1/정책2/scope5/placement1/Credit·제품4 image512 UID/full spec/Ready1·Secret hash·node boot/helper·기존 worker 권한 유지다.
+중앙 gp_api verify-full/READ ONLY·source4 revision4/등록16·예약/group/workload/hold/session/fact/usage/ledger0·relay 원래 pidfd 종료다.
+관련10파일 **256 수집/실행/통과**·신규31·439.45초·fail/error/skip0·경고2·fresh /tmp PG 종료/제거다.
+전체534파일 **14,629 수집만/전수 실행0**·source1453/기존1451/native70·SQL/lock63/원본11/frozen45/history/직전private258 SHA 보존이다.
+**다음 P1-O3 개발·시험:** 같은 Draft의 actual group/attempt/Pod UID와 authenticated full Run/Create 최초 효과 순서·opaque 필드/중앙 프로그램 승인·실패/경쟁/재시작을 연결한다.
+완전 입력/coherent whole/current source→승인 workstation1 checked 전환/first whole/조건부 원복·양 arch CNI-NP/GPU·독립 raw/headACK/current/물리 반환·기존 비영 정산/멀티노드다.
+그 뒤 같은 P2 공식 offline/API·CLI·worker 사용자·장애·재시작→P3 배포/복구/RC/최종 전수 회귀다.
+이번 reserve/start/GPU/host/kubelet signal/source CAS/DB DML0·보존35DB/기존 pilot DB0·완료 공급/게시/catalog 반복·Unknown 강제 해제·종료 조건 축소0·첫 배포판 미완료다.
+
+## v0.512 이력 — 새 계약 실제 공급·동일 사용자 배치 게시·catalog 자격 잔여
 
 [설계·절차](../../design/runtime-product-offline-delivery-v0512.md)/[검증](../../evidence/runtime-product-offline-delivery-v0512-2026-10-11.json).
 오프라인 wheel7/image512·whole ELF6/capsule2/각 dependency31·현재 payload685를 검증했다. whole은 로컬 준비만·node 신규 설치/source CAS0이다.

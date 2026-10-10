@@ -2,6 +2,11 @@
 
 **현재 개발을 이어갈 때:** 이 파일의 아래 버전 설명은 이력이다. [최신 상태](status.md)와 [상세 인계서](../handoff/sol-development/README.md)를 먼저 읽는다. 인계 기준은 `bae0e6a` / v0.93 / schema053이고, 최신 구현은 status 상단과 `git log -1`을 따른다.
 
+v0.513: [동일 scope catalog 권한·원래 UID 철회·재설치 실제 수용](serving-catalog-scope-access-v0513.md).
+기존 route 정책/owner/current 중앙 경로를 재사용한 공식 설치기·관련256 실제 통과·전체14,629 수집만이다.
+API/user-worker GET20/SSAR20·200→403→200·같은 placement-check 성공/철회 거절/재설치 성공이다.
+제품은 image512 그대로·실제 GPU/반환/정산·첫 배포판 미완료이며 다음 actual Pod/full CRI 최초 효과 순서다.
+
 v0.512: [새 계약 실제 오프라인 공급·같은 사용자 배치·현재 catalog 자격 진단](runtime-product-offline-delivery-v0512.md).
 제품4/image512 수용·관련472 실제 통과·전체14,598 수집만이다. 배치 승인 게시/replay/거절은 수용했지만,
 product-route 자격의 dependency GET10은403이며 현재성 검사 실패를 보존했다. 다음 같은 scope 정상 catalog 자격 결속과 first whole 순서다.
