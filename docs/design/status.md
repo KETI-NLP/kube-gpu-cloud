@@ -1,4 +1,27 @@
-# v0.506 현재 — 승인된 실제 envelope/원래 FD 준비·checked activation 연결
+# v0.507 현재 — 실제 양 arch 사용자 이미지·정책 CAS·정상 사용자 Draft 연결
+
+[설계](user-serving-offline-inputs-v0507.md)/[검증](../evidence/user-serving-offline-inputs-v0507-2026-10-11.json).
+schema062·기존 planner/전체 OCI verifier/정상 API·CLI/현재 권한/CAS/멱등/감사 재사용·새 회계/SQL/runtime 권한 profile0이다.
+새 오프라인 준비기는 원래 private 명세/정책/선언 image/ref/arch·전체 layer/tree와 copy를 대조·새 출력만 O_EXCL/fsync한다.
+raw argv/env 보존·중복 JSON/불일치/파일 변경/16경쟁/실패·재시작 거절·partial 보존·비밀 없는 CLI다.
+실제 공개 Python amd64/arm64 OCI 원문을 SHA 고정해 수집·검증했고, 설치/추출/실행/GPU 호환 수용은 아니다.
+실제 node metadata는 TITAN RTX/AMD와 GB10/ARM 각 GPU1·H200 전용 조건 없음·metadata≠GPU authority다.
+기존 정책의 시험용 registry/AMD-only를 정상 API CAS1→2로 실제 registry/양 arch에 연결·원래 자원·60초 상한 유지·만료3일이다.
+기존 사용자/프로젝트의 실제 Draft `047288f2-3937-420f-b2e5-b38bdb317454`/revision1을 보존·프로그램은 CUDA probe이지 inference 수용이 아니다.
+실제 policy/draft exact replay·사용자 policy403/stale CAS412/다른 내용 같은 키409·서버 plan/policy SHA 일치다.
+gp_api verify-full TLS/READ ONLY에서 old policy1/source4 revision4/불변 등록16 보존·새 감사/멱등 각1·Draft/원문 각1을 확인했다.
+reservation/group/workload/hold/authority session/fact/usage/ledger0·reserve/start/dispatch/Pod/host/RBAC/source CAS/GPU 요청0이다.
+관련7파일 **230 수집/실행/통과**·신규35·pytest451.54초·fail/error/skip0·경고2·fresh /tmp PG 종료/제거·보존35DB 접촉0이다.
+전체530파일 **14,524 수집만/전수 실행0**·source1447/기존1445/native70/SQL·lock63/원본11/frozen45/history/직전 private72 SHA 보존이다.
+첫 집중32pass/1fail·sandbox 관련121pass/1fail/108error·집중35pass는 최종에 미가산·제품 guard 완화0이다.
+제품4 UID/spec/Ready1/node/boot/helper/endpoint 유지·설치 v504/image455·RuntimeClass/placement/engine 입력 미완료다.
+**다음 P1-O3 개발·실제 시험:** 이 동일 Draft/실제 이미지를 정상 scope/placement/RuntimeClass/LWS·실제 Pod UID/full CRI wire에 결속한다.
+source/native/permission/driver/infrastructure의 완전한 startup→whole/wheel/v6 공급/동일 source current CAS→승인된 한 node checked 전환/first whole/비소유 packet/조건부 원복이다.
+같은 승인 반복 질문/단독 helper 공급/완료 identity·worker·RBAC 반복0·미완전한 입력으로 node signal0이다.
+이후 양 arch CNI/실제 NP→GPU/독립 raw/headACK/current/철회/물리 반환→same-user LWS 비영 기존 정산/claim·멀티노드→같은 P2/P3/RC·최종 전체 회귀다.
+Unknown 예약/Credit/slot 강제 해제0·실제 node/GPU/정산·첫 배포판 미완료다.
+
+# v0.506 이력 — 승인된 실제 envelope/원래 FD 준비·checked activation 연결
 
 [설계](runtime-kubelet-checked-activation-v0506.md)/[검증](../evidence/runtime-kubelet-checked-activation-v0506-2026-10-10.json).
 schema062·기존 v4/bootstrap/route/pidfd/current/중앙 회계 재사용·새 profile/source/journal/SQL0이다.

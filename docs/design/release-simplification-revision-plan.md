@@ -1,6 +1,16 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
-## v0.506 현재 — 별도 검사 결과 전달 대신 같은 과정의 checked activation
+## v0.507 현재 — fixture 입력 대신 실제 사용자 이미지·정책·Draft 연결
+
+[설계](user-serving-offline-inputs-v0507.md)/[검증](../evidence/user-serving-offline-inputs-v0507-2026-10-11.json).
+기존 planner/전체 OCI verifier/정상 API·CLI·현재 권한/CAS/멱등/감사로 실제 양 arch 원문·같은 사용자 Draft를 연결했다.
+새 실행 권한 profile/source/회계0·원래 argv/정책 상한 보존·partial/경쟁/재시작 거절·artifact≠native authority다.
+관련7파일230 통과·전체14,524 수집만·fresh /tmp PG 종료/제거·보존35DB0·원본/동결/source/history 보존이다.
+실제 정책 CAS1→2/Draft1/정확 replay·403/412/409/감사 each1·예약/GPU0·node 전환은 아직 아니다.
+다음 동일 사용자 입력→정상 scope/placement/실제 Pod UID/full wire/native startup→공식 공급/동일 source CAS/승인된 한 node checked 전환을 함께 수용한다.
+승인 반복/메타데이터-only 최종 대체/단독 helper 공급/목표 축소/선택 기능/Unknown 강제 해제0·같은 P1→P2→P3/RC·첫 배포판 미완료다.
+
+## v0.506 이력 — 별도 검사 결과 전달 대신 같은 과정의 checked activation
 
 [설계](runtime-kubelet-checked-activation-v0506.md)/[검증](../evidence/runtime-kubelet-checked-activation-v0506-2026-10-10.json).
 기존 profile/route/private custody/current/held pidfd로 whole 입력 검사→원래 activate를 같은 과정에서 연결·새 lease/profile/journal/회계0이다.

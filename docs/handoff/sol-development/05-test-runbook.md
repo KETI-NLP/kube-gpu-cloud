@@ -1,6 +1,22 @@
 # 05 — 개발·시험·빌드·증거 기록 실행 안내
 
-## v0.506 현재 — 실제 승인 envelope/FD 준비·checked activation 고정 회귀
+## v0.507 현재 — 오프라인 사용자 이미지·실제 정책/Draft 정상 경로
+
+[설계/경계](../../design/user-serving-offline-inputs-v0507.md)/[검증](../../evidence/user-serving-offline-inputs-v0507-2026-10-11.json).
+private `/tmp/gp507.XAxHELcu`: original/copy OCI 원문·정책/사용자 명세·실제 API CAS/replay/403/412/409·READ ONLY 중앙 감사·고정 source/JUnit/terminal·보호/static/문서 검증이다.
+신규35·관련7파일 **230 수집/실행/통과**·pytest451.54초·fail/error/skip0·경고2다.
+전체530파일 **14,524 수집만/전수 실행0**·새 /tmp PG session 종료/제거·보존35DB 접촉/시작/migrate0이다.
+초기32pass/1fail은 TEST의 duplicate JSON 예외 기대 오류·기존 ProtocolError/guard 유지다.
+sandbox 관련121pass/1fail/108error는 PG startup/원래 kernel peer 실패·원문 보존/새 native process fixture 재실행·최종에 미가산이다.
+두 실제 Python archive의 전체 manifest/config/layer/diffID/tree/copy를 검증했으며 실행/driver/GPU 호환 수용은 아니다.
+actual same-user Draft/정책 SHA·동일 키 exact replay·감사/멱등 each1·old policy1/source4 revision4/등록16·예약/회계0 보존이다.
+scope/placement/RuntimeClass/LWS Pod/full CRI/native startup·실제 node signal/GPU/물리 반환/비영 정산은 미완료다.
+관련 테스트에는 raw보존/정책 거절/OCI ref·arch/경로·mode/late 변경/partial 실패/16경쟁/재시작/CLI 비밀과 기존 실제 로컬 PG의 준비·CAS·정책철회·원자 회계/감사 실패 회귀를 포함한다.
+source1447/기존1445/native70/SQL·lock63/원본11/frozen45/history/직전 private72 SHA 보존·첫 배포판 미완료다.
+다음 동일 Draft/원문→정상 실제 scope/placement/Pod UID/full wire→완전한 startup/공식 공급/current 결속/checked 한 node/first whole/조건부 원복이다.
+기존 승인 재질문/Unknown 강제 해제/fixture를 actual authority로 승격0이다.
+
+## v0.506 이력 — 실제 승인 envelope/FD 준비·checked activation 고정 회귀
 
 [설계/경계](../../design/runtime-kubelet-checked-activation-v0506.md)/[검증](../../evidence/runtime-kubelet-checked-activation-v0506-2026-10-10.json).
 private `/tmp/gp506.uzMTGJNo`: source1445 pins/JUnit/terminal·actual approved Pod intent/known UID/원래 live FD probe·UID 정리/RO 보존·static/문서 검증이다.

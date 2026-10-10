@@ -1,6 +1,25 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
-## v0.506 현재 — 실제 승인 envelope/FD 준비 완료·user startup/한 node actual 잔여
+## v0.507 현재 — 실제 사용자 이미지/정책/Draft 연결·완전한 startup/한 node actual 잔여
+
+[설계](../../design/user-serving-offline-inputs-v0507.md)/[검증](../../evidence/user-serving-offline-inputs-v0507-2026-10-11.json).
+기존 OCI/planner/정상 API·CLI·현재 권한/CAS/멱등/감사 재사용·실제 양 arch 원문과 정상 사용자 Draft를 연결했다.
+같은 프로젝트 정책 CAS1→2·상한/60초 유지·actual Draft `047288f2-3937-420f-b2e5-b38bdb317454`/revision1·예약/dispatch/GPU0이다.
+actual exact replay/403/412/409·READ ONLY 중앙 감사·old policy/source 불변 이력·회계0 보존이다.
+관련7파일230 실제 통과·신규35·전체14,524/530파일 수집만·fresh /tmp PG 종료/제거·보존35DB0이다.
+제품4/node/endpoint 유지·설치 v504/image455·RuntimeClass 부재·node 전환/실제 사용자 LWS·GPU/비영 정산 수용은 아니다.
+
+1. **P1-O3 다음 개발·실제 시험:** 보존한 동일 사용자 Draft/실제 이미지로 정상 scope/placement/RuntimeClass/LWS를 연결한다.
+   정상 API의 실제 group/attempt·실제 Pod UID/boot/full CRI wire·원래 source/native/permission/driver/infrastructure를 결속한다.
+   완전한 정식 startup→whole/wheel/v6/동일 source current CAS→승인된 workstation1 한 node original/fresh FD·checked 전환/first whole/비소유 packet·조건부 원복.
+   같은 config-dir RW/6caps/원래 pidfd 범위 재질문·단독 helper 공급·완료 identity/worker/RBAC 반복0·미완전 입력 signal0이다.
+2. 양 arch CNI/실제 NP→지원 GPU/독립 raw/archive/headACK/재전송/current/철회/물리 반환.
+3. same-user LWS 기존 usage/release·원장·Credit 비영 정산/claim·멀티노드/진척·ETA/중지/drain.
+4. 같은 P2 offline/API·CLI·worker 사용자·복구→P3 배포/운영/backup/restore/RPO/RTO/RC·최종 전체 회귀.
+
+artifact/registry/정책/Draft/metadata≠native 실행/반환/fence 수용·Unknown 강제 해제/임의 SQL/중복 회계0·첫 배포판 미완료다.
+
+## v0.506 이력 — 실제 승인 envelope/FD 준비 완료·user startup/한 node actual 잔여
 
 [설계](../../design/runtime-kubelet-checked-activation-v0506.md)/[검증](../../evidence/runtime-kubelet-checked-activation-v0506-2026-10-10.json).
 같은 과정의 whole 입력 check→원래 held kubelet FD→기존 activate 연결·readonly check 불변·원래 exit race는 실제 pidfd event만 최대50ms 관측이다.

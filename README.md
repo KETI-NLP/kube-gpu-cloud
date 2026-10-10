@@ -1,6 +1,15 @@
 # GPU Platform — Python API/CLI 개발 저장소
 
-## v0.483 현재 — 전체 runtime 신규 offline 공급·기존 pilot 보존
+## v0.507 현재 — 실제 사용자 이미지·정책·Draft 입력 연결
+
+[상태](docs/design/status.md)/[설계](docs/design/user-serving-offline-inputs-v0507.md)/[검증](docs/evidence/user-serving-offline-inputs-v0507-2026-10-11.json).
+기존 전체 OCI/planner/정상 API·CLI·CAS/멱등/감사로 실제 amd64/arm64 이미지 원문·같은 사용자 Draft를 연결했다.
+관련7파일230 실제 통과·신규35·전체14,524/530파일 수집만·fresh /tmp PG 종료/제거·보존35DB0이다.
+실제 정책 CAS1→2/Draft revision1·예약/dispatch/GPU/정산0·node 전환/완전한 native startup는 미완료다.
+다음 동일 Draft/이미지→정상 scope/placement/LWS·실제 Pod UID/full wire→완전한 startup/공식 공급/current source/승인된 한 node checked 전환·조건부 원복이다.
+이후 실제 GPU/반환/LWS 비영 정산·멀티노드→같은 P2/P3/RC·최종 전체 회귀·첫 배포판 미완료다.
+
+## v0.483 이력 — 전체 runtime 신규 offline 공급·기존 pilot 보존
 
 [상태](docs/design/status.md)/[설계](docs/design/runtime-whole-artifacts-v0483.md)/[검증](docs/evidence/runtime-whole-artifacts-v0483-2026-10-09.json).
 신규 capsule v6/pair v3로 전체 package 원문/data와 native 입력을 빌드·공급 전후 대조·과거8-module 계약 유지다.
