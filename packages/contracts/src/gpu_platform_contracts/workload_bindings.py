@@ -68,11 +68,12 @@ class ScopeResourceBinding(Contract):
         return self
 
 
-class WorkloadBinding(Contract):
+class WorkloadReferences(Contract):
+    """Resolved references shared by approval and execution; no attempt authority."""
+
     contract: Literal["user-workload-binding-v1"]
     revision_sha256: Digest
     policy_sha256: Digest
-    attempt_id: UUID
     cluster_uid: UUID
     namespace: ObjectRef
     scope_id: UUID
@@ -108,9 +109,6 @@ class WorkloadBinding(Contract):
     report_profile: Literal["user-training-report-v1"] | None = None
     run_as_user: int = Field(strict=True, ge=1, le=2**31 - 1, default=65532)
     run_as_group: int = Field(strict=True, ge=1, le=2**31 - 1, default=65532)
-    issued_at: AwareDatetime
-    deadline: AwareDatetime
-    expires_at: AwareDatetime
 
     @model_validator(mode="after")
     def consistent(self):
@@ -141,10 +139,46 @@ class WorkloadBinding(Contract):
             raise ValueError("duplicate rank storage binding")
         if len({s.secret_id for s in self.secrets}) != len(self.secrets):
             raise ValueError("duplicate secret binding")
-        if not self.issued_at < self.expires_at <= self.deadline:
-            raise ValueError("invalid binding lifetime")
         if (self.gpu_class is None) != (self.gpu_resource is None):
             raise ValueError("GPU class and extended resource must be paired")
         if self.gpu_resource and self.gpu_resource.startswith(("kubernetes.io/", "k8s.io/")):
             raise ValueError("reserved resource domain")
+        return self
+
+
+class WorkloadBinding(WorkloadReferences):
+    """An actual execution: attempt and deadline remain mandatory everywhere."""
+
+    attempt_id: UUID
+    issued_at: AwareDatetime
+    deadline: AwareDatetime
+    expires_at: AwareDatetime
+
+    @model_validator(mode="after")
+    def lifetime(self):
+        if not self.issued_at < self.expires_at <= self.deadline:
+            raise ValueError("invalid binding lifetime")
+        return self
+
+
+class PlacementBinding(WorkloadReferences):
+    """Location approval, not an execution. Legacy fields are inert history.
+
+    Admission supplies the real attempt/deadline atomically, and caps execution
+    expiration by both approval expiration and the real execution deadline.
+    Do not subclass WorkloadBinding: native/compiler validation must reject an
+    approval instance, even when a caller filled its legacy fields.
+    """
+
+    issued_at: AwareDatetime
+    expires_at: AwareDatetime
+    attempt_id: UUID | None = Field(default=None, exclude_if=lambda value: value is None)
+    deadline: AwareDatetime | None = Field(default=None, exclude_if=lambda value: value is None)
+
+    @model_validator(mode="after")
+    def lifetime(self):
+        if not self.issued_at < self.expires_at:
+            raise ValueError("invalid placement approval lifetime")
+        if self.deadline is not None and self.expires_at > self.deadline:
+            raise ValueError("invalid legacy placement lifetime")
         return self

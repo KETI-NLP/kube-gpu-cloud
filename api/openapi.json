@@ -7962,6 +7962,237 @@
         "title": "PeriodView",
         "type": "object"
       },
+      "PlacementBinding": {
+        "additionalProperties": false,
+        "description": "Location approval, not an execution. Legacy fields are inert history.\n\nAdmission supplies the real attempt/deadline atomically, and caps execution\nexpiration by both approval expiration and the real execution deadline.\nDo not subclass WorkloadBinding: native/compiler validation must reject an\napproval instance, even when a caller filled its legacy fields.",
+        "properties": {
+          "attempt_id": {
+            "anyOf": [
+              {
+                "format": "uuid",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Attempt Id"
+          },
+          "checkpoint_profile": {
+            "anyOf": [
+              {
+                "const": "user-checkpoint-v1",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Checkpoint Profile"
+          },
+          "checkpoint_restore": {
+            "anyOf": [
+              {
+                "additionalProperties": true,
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Checkpoint Restore"
+          },
+          "cluster_uid": {
+            "format": "uuid",
+            "title": "Cluster Uid",
+            "type": "string"
+          },
+          "contract": {
+            "const": "user-workload-binding-v1",
+            "title": "Contract",
+            "type": "string"
+          },
+          "deadline": {
+            "anyOf": [
+              {
+                "format": "date-time",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Deadline"
+          },
+          "expires_at": {
+            "format": "date-time",
+            "title": "Expires At",
+            "type": "string"
+          },
+          "gpu_class": {
+            "anyOf": [
+              {
+                "pattern": "^[a-z][a-z0-9-]{0,62}$",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Gpu Class"
+          },
+          "gpu_resource": {
+            "anyOf": [
+              {
+                "maxLength": 128,
+                "pattern": "^[a-z0-9]+(?:[.-][a-z0-9]+)+/[a-zA-Z0-9][a-zA-Z0-9_.-]*$",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Gpu Resource"
+          },
+          "issued_at": {
+            "format": "date-time",
+            "title": "Issued At",
+            "type": "string"
+          },
+          "namespace": {
+            "$ref": "#/components/schemas/ObjectRef"
+          },
+          "network": {
+            "$ref": "#/components/schemas/NetworkBinding"
+          },
+          "nodes": {
+            "items": {
+              "$ref": "#/components/schemas/NodeBinding"
+            },
+            "maxItems": 1024,
+            "minItems": 1,
+            "title": "Nodes",
+            "type": "array"
+          },
+          "policy_sha256": {
+            "pattern": "^[a-f0-9]{64}$",
+            "title": "Policy Sha256",
+            "type": "string"
+          },
+          "queue": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/ObjectRef"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "report_profile": {
+            "anyOf": [
+              {
+                "const": "user-training-report-v1",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Report Profile"
+          },
+          "revision_sha256": {
+            "pattern": "^[a-f0-9]{64}$",
+            "title": "Revision Sha256",
+            "type": "string"
+          },
+          "run_as_group": {
+            "default": 65532,
+            "maximum": 2147483647.0,
+            "minimum": 1.0,
+            "title": "Run As Group",
+            "type": "integer"
+          },
+          "run_as_user": {
+            "default": 65532,
+            "maximum": 2147483647.0,
+            "minimum": 1.0,
+            "title": "Run As User",
+            "type": "integer"
+          },
+          "runtime_class": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/ServingRuntimeClassBinding"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "scope_baseline_policy": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/ObjectRef"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "scope_id": {
+            "format": "uuid",
+            "title": "Scope Id",
+            "type": "string"
+          },
+          "scope_resource_budget": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/ScopeResourceBinding"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "secrets": {
+            "default": [],
+            "items": {
+              "$ref": "#/components/schemas/SecretBinding"
+            },
+            "maxItems": 64,
+            "title": "Secrets",
+            "type": "array"
+          },
+          "service_account": {
+            "$ref": "#/components/schemas/ObjectRef"
+          },
+          "storage": {
+            "default": [],
+            "items": {
+              "$ref": "#/components/schemas/StorageBinding"
+            },
+            "maxItems": 65536,
+            "title": "Storage",
+            "type": "array"
+          }
+        },
+        "required": [
+          "contract",
+          "revision_sha256",
+          "policy_sha256",
+          "cluster_uid",
+          "namespace",
+          "scope_id",
+          "service_account",
+          "nodes",
+          "network",
+          "issued_at",
+          "expires_at"
+        ],
+        "title": "PlacementBinding",
+        "type": "object"
+      },
       "PolicySnapshot": {
         "additionalProperties": false,
         "description": "Untrusted offline preview input; authoritative admission must reload current policy.",
@@ -11594,7 +11825,7 @@
             "type": "integer"
           },
           "runtime": {
-            "$ref": "#/components/schemas/WorkloadBinding"
+            "$ref": "#/components/schemas/PlacementBinding"
           },
           "tenant_id": {
             "format": "uuid",
@@ -14038,224 +14269,6 @@
           "webhooks_sha256"
         ],
         "title": "WebhookPin",
-        "type": "object"
-      },
-      "WorkloadBinding": {
-        "additionalProperties": false,
-        "properties": {
-          "attempt_id": {
-            "format": "uuid",
-            "title": "Attempt Id",
-            "type": "string"
-          },
-          "checkpoint_profile": {
-            "anyOf": [
-              {
-                "const": "user-checkpoint-v1",
-                "type": "string"
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "title": "Checkpoint Profile"
-          },
-          "checkpoint_restore": {
-            "anyOf": [
-              {
-                "additionalProperties": true,
-                "type": "object"
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "title": "Checkpoint Restore"
-          },
-          "cluster_uid": {
-            "format": "uuid",
-            "title": "Cluster Uid",
-            "type": "string"
-          },
-          "contract": {
-            "const": "user-workload-binding-v1",
-            "title": "Contract",
-            "type": "string"
-          },
-          "deadline": {
-            "format": "date-time",
-            "title": "Deadline",
-            "type": "string"
-          },
-          "expires_at": {
-            "format": "date-time",
-            "title": "Expires At",
-            "type": "string"
-          },
-          "gpu_class": {
-            "anyOf": [
-              {
-                "pattern": "^[a-z][a-z0-9-]{0,62}$",
-                "type": "string"
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "title": "Gpu Class"
-          },
-          "gpu_resource": {
-            "anyOf": [
-              {
-                "maxLength": 128,
-                "pattern": "^[a-z0-9]+(?:[.-][a-z0-9]+)+/[a-zA-Z0-9][a-zA-Z0-9_.-]*$",
-                "type": "string"
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "title": "Gpu Resource"
-          },
-          "issued_at": {
-            "format": "date-time",
-            "title": "Issued At",
-            "type": "string"
-          },
-          "namespace": {
-            "$ref": "#/components/schemas/ObjectRef"
-          },
-          "network": {
-            "$ref": "#/components/schemas/NetworkBinding"
-          },
-          "nodes": {
-            "items": {
-              "$ref": "#/components/schemas/NodeBinding"
-            },
-            "maxItems": 1024,
-            "minItems": 1,
-            "title": "Nodes",
-            "type": "array"
-          },
-          "policy_sha256": {
-            "pattern": "^[a-f0-9]{64}$",
-            "title": "Policy Sha256",
-            "type": "string"
-          },
-          "queue": {
-            "anyOf": [
-              {
-                "$ref": "#/components/schemas/ObjectRef"
-              },
-              {
-                "type": "null"
-              }
-            ]
-          },
-          "report_profile": {
-            "anyOf": [
-              {
-                "const": "user-training-report-v1",
-                "type": "string"
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "title": "Report Profile"
-          },
-          "revision_sha256": {
-            "pattern": "^[a-f0-9]{64}$",
-            "title": "Revision Sha256",
-            "type": "string"
-          },
-          "run_as_group": {
-            "default": 65532,
-            "maximum": 2147483647.0,
-            "minimum": 1.0,
-            "title": "Run As Group",
-            "type": "integer"
-          },
-          "run_as_user": {
-            "default": 65532,
-            "maximum": 2147483647.0,
-            "minimum": 1.0,
-            "title": "Run As User",
-            "type": "integer"
-          },
-          "runtime_class": {
-            "anyOf": [
-              {
-                "$ref": "#/components/schemas/ServingRuntimeClassBinding"
-              },
-              {
-                "type": "null"
-              }
-            ]
-          },
-          "scope_baseline_policy": {
-            "anyOf": [
-              {
-                "$ref": "#/components/schemas/ObjectRef"
-              },
-              {
-                "type": "null"
-              }
-            ]
-          },
-          "scope_id": {
-            "format": "uuid",
-            "title": "Scope Id",
-            "type": "string"
-          },
-          "scope_resource_budget": {
-            "anyOf": [
-              {
-                "$ref": "#/components/schemas/ScopeResourceBinding"
-              },
-              {
-                "type": "null"
-              }
-            ]
-          },
-          "secrets": {
-            "default": [],
-            "items": {
-              "$ref": "#/components/schemas/SecretBinding"
-            },
-            "maxItems": 64,
-            "title": "Secrets",
-            "type": "array"
-          },
-          "service_account": {
-            "$ref": "#/components/schemas/ObjectRef"
-          },
-          "storage": {
-            "default": [],
-            "items": {
-              "$ref": "#/components/schemas/StorageBinding"
-            },
-            "maxItems": 65536,
-            "title": "Storage",
-            "type": "array"
-          }
-        },
-        "required": [
-          "contract",
-          "revision_sha256",
-          "policy_sha256",
-          "attempt_id",
-          "cluster_uid",
-          "namespace",
-          "scope_id",
-          "service_account",
-          "nodes",
-          "network",
-          "issued_at",
-          "deadline",
-          "expires_at"
-        ],
-        "title": "WorkloadBinding",
         "type": "object"
       },
       "WorkloadPage": {

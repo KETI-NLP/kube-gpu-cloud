@@ -25,16 +25,21 @@ class ServingGroups:
                 )
             compiled = manifest({"id": group_id, "binding": binding, "deadline": deadline})
         else:
-            from gpu_platform_contracts.workload_bindings import WorkloadBinding
+            from gpu_platform_contracts.workload_bindings import PlacementBinding, WorkloadBinding
 
             from gpu_platform.adapters.user_lws import compile_user_group
 
             now = self.c.execute("SELECT clock_timestamp() AS now").fetchone()["now"]
-            supplied = WorkloadBinding.model_validate(execution["runtime"])
+            supplied = PlacementBinding.model_validate(execution["runtime"])
             if not supplied.issued_at <= now < supplied.expires_at:
                 raise Problem("UserServingPlacementExpired", 409, "실행 바인딩이 만료되었습니다.")
             runtime = supplied.model_dump(mode="json")
-            runtime.update(attempt_id=str(workload["attempt_id"]), deadline=deadline.isoformat())
+            runtime.update(
+                attempt_id=str(workload["attempt_id"]),
+                deadline=deadline.isoformat(),
+                expires_at=min(supplied.expires_at, deadline).isoformat(),
+            )
+            runtime = WorkloadBinding.model_validate(runtime).model_dump(mode="json")
             group = {
                 "id": group_id,
                 "attempt_id": workload["attempt_id"],

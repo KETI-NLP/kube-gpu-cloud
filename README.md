@@ -1,6 +1,21 @@
 # GPU Platform — Python API/CLI 개발 저장소
 
-## v0.510 현재 — 실제 RuntimeClass 선택자 설치
+## v0.511 현재 — 배치 승인·실제 실행 신원과 수명 분리
+
+[설계·계약](docs/design/serving-placement-lifetime-v0511.md)/[검증](docs/evidence/serving-placement-lifetime-v0511-2026-10-11.json).
+배치 승인에서 아직 없는 attempt/deadline 필수 입력을 분리했다. legacy 값은 불변 이력/호환일 뿐 실행 권위가 아니다.
+기존 원자 admission의 실제 attempt/deadline만 사용·실행 만료는 min(원래 승인 만료, 실제 deadline)·사용자60초/tenant 보호 유지다.
+실제 native/compiler WorkloadBinding은 attempt/deadline 필수·approval 타입 거절·새 authority/source/회계/SQL0이다.
+관련8파일 **299 수집/실행/통과**·신규9·314.91초·fail/error/skip0·경고2·fresh /tmp PG 종료/제거·보존35DB0이다.
+전체533파일 **14,588 수집만/전체 실행0**·source1451/변경4/신규1/기존1446/native70·SQL/lock63/원본11/frozen45/history/직전private78 SHA 보존이다.
+실제 installed gpuctl/TLS·schema 조회에서 Draft1/정책2/scope Ready5/placement0·구 API의 attempt/deadline 필수 요구를 확인했다.
+**개발 v511 계약은 아직 미설치**·제품4 UID/spec/Ready1·node boot/helper/endpoint/RuntimeClass UID 유지·직접 DB 접속/cluster·host/GPU mutation0이다.
+**다음 P1-O3 개발·시험:** 새 approval/checked native를 coherent offline 제품·whole로 공급하고 같은 현재 Draft/scope placement/engine·실제 group/attempt/Pod UID를 연결한다.
+full Run/Create 원문 선요구와 actual authenticated kubelet/중앙 프로그램/opaque 필드·native 효과 순서를 해결·실패/경쟁/재시작·승인 workstation1 전환/first whole/원복 수용이다.
+양 arch CNI/NP·지원 GPU/독립 raw/headACK/current/물리 반환·same-user 기존 비영 정산/멀티노드→같은 P2/P3/RC/최종 전체 회귀를 유지한다.
+승인 반복/미래 UID·wire fixture 대체/Unknown 강제 해제/선택 기능/목표 축소0·첫 배포판 미완료다.
+
+## v0.510 이력 — 실제 RuntimeClass 선택자 설치
 
 [설계·명령](docs/design/runtime-class-install-v0510.md)/[실제 검증](docs/evidence/runtime-class-install-v0510-2026-10-11.json).
 공식 owner 설치기로 `gpu-platform-scoped` RuntimeClass1을 생성·원래 UID `9aba8580-3e6b-4b5c-aa3f-4c5c77996a4f`를 보존했다.

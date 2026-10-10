@@ -1,0 +1,239 @@
+{
+  "version": "v0.511",
+  "schema": "062",
+  "base_commit": "238985e4781fb58c6e9170fe7829634c466dc48f",
+  "evidence_level": "fresh local PostgreSQL atomic normal admission and TEST cluster regressions; actual installed pilot TLS CLI/contract metadata GET-only; new contract not installed, no actual GPU/native/settlement",
+  "implementation": {
+    "location_approval_requires_no_future_attempt_or_deadline": true,
+    "legacy_fields_preserved_but_not_authority": true,
+    "actual_attempt_and_deadline_from_existing_atomic_admission": true,
+    "execution_expiration_minimum_of_original_approval_and_real_deadline": true,
+    "strict_native_WorkloadBinding_unchanged_required_fields": true,
+    "new_accountant_or_source_or_SQL": false
+  },
+  "contract_validation": {
+    "OpenAPI_sha256": "b10a751a316a53bdfd3d7b30851932d2c04b3652c81ab291c9d93406b96bfbfb",
+    "strict_actual_WorkloadBinding_requires_attempt_and_deadline": true,
+    "approval_requires_no_future_attempt_or_deadline": true,
+    "model_types_separate": true
+  },
+  "results": {
+    "related_files": 8,
+    "collected": 299,
+    "executed": 299,
+    "passed": 299,
+    "failed": 0,
+    "errors": 0,
+    "skipped": 0,
+    "new_cases": 9,
+    "junit_seconds": 314.791,
+    "summary": "299 passed, 2 warnings in 314.91s (0:05:14)",
+    "fresh_tmp_PostgreSQL_removed": true,
+    "retained35DB_contact": 0,
+    "whole_collected": 14588,
+    "whole_executed": 0,
+    "whole_files": 533,
+    "collection_summary": "14588 tests collected in 4.24s",
+    "initial_focus_failed": 2,
+    "initial_focus_passed": 7,
+    "reviewed_focus_passed_not_added": 9,
+    "installed_pytest": 0
+  },
+  "actual": {
+    "checked_at_utc": "2026-10-10T16:53:09.868833+00:00",
+    "API_pod_UID": "72258054-9025-4a3a-9d4d-3be92347dd84",
+    "installed_placement_runtime_required": [
+      "contract",
+      "revision_sha256",
+      "policy_sha256",
+      "attempt_id",
+      "cluster_uid",
+      "namespace",
+      "scope_id",
+      "service_account",
+      "nodes",
+      "network",
+      "issued_at",
+      "deadline",
+      "expires_at"
+    ],
+    "new_contract_installed": false,
+    "current_Draft_revision": 1,
+    "current_policy_revision": 2,
+    "current_scope": {
+      "scope_id": "1827ef49-bbf0-4665-8826-0bd7a05005b4",
+      "state": "Ready",
+      "revision": 5,
+      "expires_at": "2026-10-11T15:08:20.940314+00:00",
+      "namespace": "gpu-platform-p-e120bd32-1827ef49bbf0"
+    },
+    "placement_count": 0,
+    "current_credit_balance_read": true,
+    "products4_UID_spec_Ready_and_nodes_boot_endpoint_RuntimeClass_preserved": true,
+    "direct_DB_connections": 0,
+    "API_DB_writes": 0,
+    "reserve_start_dispatch": 0,
+    "GPU_requests": 0,
+    "temporary_private_credentials_removed": true
+  },
+  "preservation": {
+    "source": 1451,
+    "source_unchanged": 1446,
+    "changed_source": [
+      "packages/contracts/src/gpu_platform_contracts/workload_bindings.py",
+      "packages/contracts/src/gpu_platform_contracts/serving_placements.py",
+      "packages/contracts/src/gpu_platform_contracts/dependencies.py",
+      "packages/server/src/gpu_platform/adapters/postgres/serving_groups.py"
+    ],
+    "new_source": [
+      "tests/test_serving_placement_lifetime.py"
+    ],
+    "native_unchanged": 70,
+    "SQL_and_lock_unchanged": 63,
+    "original_documents": 11,
+    "frozen_files": 45,
+    "previous_private_refs": 78,
+    "signed_history_preserved": true,
+    "retained35DB_contact": 0,
+    "new_accountant": false
+  },
+  "private_references": [
+    {
+      "path": "/tmp/gp511.pmJjioF4/actual-current.json",
+      "sha256": "70a129350a5e4a877c7f6b7b0da58f980181fc9f4aee705db7579b18f0e6a2d9",
+      "bytes": 1026
+    },
+    {
+      "path": "/tmp/gp511.pmJjioF4/audit.py",
+      "sha256": "8d920c66e6b5c7551d6ad038f5146c4aa925fbb66f07308292ba5551ddb11a1b",
+      "bytes": 9677
+    },
+    {
+      "path": "/tmp/gp511.pmJjioF4/closure-review.json",
+      "sha256": "7cea60b5bac3255c8e44b51887b047ec3129cc9cde850f0c876ef2d649a2f6f2",
+      "bytes": 1135
+    },
+    {
+      "path": "/tmp/gp511.pmJjioF4/collection-source-pins.json",
+      "sha256": "326c096bc05972e4d37798b9de06b2c66887c5e1f8a0b9148434f2c267f17bcc",
+      "bytes": 179991
+    },
+    {
+      "path": "/tmp/gp511.pmJjioF4/collection-terminal.json",
+      "sha256": "d8daa349501a7e4600d1352cd9b90876336e2897225cb8bd3d64fc689904ca60",
+      "bytes": 92
+    },
+    {
+      "path": "/tmp/gp511.pmJjioF4/collection.private.log",
+      "sha256": "157edc5edb6ea32e208cfab76e28cf0a73ab3e9007d91707c8b1b3029ea88dc6",
+      "bytes": 20451062
+    },
+    {
+      "path": "/tmp/gp511.pmJjioF4/contract-validation.json",
+      "sha256": "350ac01c962f263f411cb053c4b092c72afa38c4fcbeddb6a3bea1a9d11da2d6",
+      "bytes": 253
+    },
+    {
+      "path": "/tmp/gp511.pmJjioF4/current-runtime.json",
+      "sha256": "fed9656123740b32b2790b19448effe84699badf70518231263b739719b2324c",
+      "bytes": 9142
+    },
+    {
+      "path": "/tmp/gp511.pmJjioF4/current-runtime.py",
+      "sha256": "36588fa74e34d6d7510a373c3967827e66e06b7ca80fdd271d2c0665ed11abb3",
+      "bytes": 4527
+    },
+    {
+      "path": "/tmp/gp511.pmJjioF4/focused-reviewed.xml",
+      "sha256": "d745cbe1988f7898906ce69aff7d28a2bb6c2c621e27a0a1e4b767625a177a75",
+      "bytes": 1668
+    },
+    {
+      "path": "/tmp/gp511.pmJjioF4/focused.xml",
+      "sha256": "c1be79b09c6fb9e49c2027a1fd920497d9d1c3aae10f91d01ee9645eee9f163a",
+      "bytes": 6365
+    },
+    {
+      "path": "/tmp/gp511.pmJjioF4/preservation.json",
+      "sha256": "ed9aec8987656f057694df500e5dcad9832a920778b77b652b583aed79814ee3",
+      "bytes": 670
+    },
+    {
+      "path": "/tmp/gp511.pmJjioF4/related-source-pins.json",
+      "sha256": "326c096bc05972e4d37798b9de06b2c66887c5e1f8a0b9148434f2c267f17bcc",
+      "bytes": 179991
+    },
+    {
+      "path": "/tmp/gp511.pmJjioF4/related-terminal.json",
+      "sha256": "bac49e9b242989730a1f7fcb1d09600bc571b11ba7172c78309eb56dc6bf7ac8",
+      "bytes": 105
+    },
+    {
+      "path": "/tmp/gp511.pmJjioF4/related-tests.xml",
+      "sha256": "6c9e54a31cd60051f51fefad0200029ae4dbf632ccb30e1fc65c3a131e670772",
+      "bytes": 43013
+    },
+    {
+      "path": "/tmp/gp511.pmJjioF4/related.private.log",
+      "sha256": "d9b30935713ec4b46b1a0ceebb59743cadb22795d9abdc260b946a7e03e4048d",
+      "bytes": 1311
+    },
+    {
+      "path": "/tmp/gp511.pmJjioF4/results.json",
+      "sha256": "03c2f9d2bc8ce1e9aa485a486ce0837a402b647e950aba23e5b3a55abd28931f",
+      "bytes": 556
+    },
+    {
+      "path": "/tmp/gp511.pmJjioF4/review.py",
+      "sha256": "10bd498ad40ea8b5dc11fc050b634c0f039b2fe3fb2abf5fa40433099b6d5f07",
+      "bytes": 2156
+    },
+    {
+      "path": "/tmp/gp511.pmJjioF4/run-tests.py",
+      "sha256": "e50292dd1a5f1a0b15b641f2de39a98db48136877e1393facbb81738aa0107c5",
+      "bytes": 2111
+    },
+    {
+      "path": "/tmp/gp511.pmJjioF4/source-after.json",
+      "sha256": "326c096bc05972e4d37798b9de06b2c66887c5e1f8a0b9148434f2c267f17bcc",
+      "bytes": 179991
+    },
+    {
+      "path": "/tmp/gp511.pmJjioF4/user-after-terminal.json",
+      "sha256": "81868a6e94ffc0178bf833deb1c9013d9fab4ee95ddb876a5e8ec4f1d26376d2",
+      "bytes": 21
+    },
+    {
+      "path": "/tmp/gp511.pmJjioF4/user-after.json",
+      "sha256": "9c2b71a4feaecc01ee3eb777e962a0221143202db3102ac863a00f867a027215",
+      "bytes": 38727
+    },
+    {
+      "path": "/tmp/gp511.pmJjioF4/user-after.private.log",
+      "sha256": "0a6fda5a311b16e6e722af49ab90beb3325e759ef8e9c94a06e8e48775e603e5",
+      "bytes": 27662
+    },
+    {
+      "path": "/tmp/gp511.pmJjioF4/user-current.py",
+      "sha256": "a36f9754de404c41496287f103cf837949a06b83a87c33fdf47c09c26bd8567b",
+      "bytes": 4830
+    },
+    {
+      "path": "/tmp/gp511.pmJjioF4/validation.json",
+      "sha256": "b30775f351becab53ee72c97921025cadeb25836e0903af215e954a861675535",
+      "bytes": 391
+    }
+  ],
+  "boundaries": {
+    "pilot_mutations": 0,
+    "node_signals": 0,
+    "GPU_requests": 0,
+    "Unknown_force_release": 0,
+    "first_release_complete": false
+  },
+  "next_required": [
+    "P1-O3 coherent offline product/whole delivery: new placement approval contract and checked native startup; same actual Draft/scope current refs; actual group/attempt/Pod UID and Run/Create wire order, one approved node activation/rollback",
+    "actual supported GPU/multinode; independent raw/archive/headACK/current/revoke/physical return and same-user existing nonzero accounting",
+    "same-install P2 user/recovery and P3 operations/RC/final whole regression"
+  ]
+}

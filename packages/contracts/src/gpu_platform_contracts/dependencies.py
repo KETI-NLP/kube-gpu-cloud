@@ -43,8 +43,16 @@ def check_runtime_class(binding, obj):
     )
 
 
+def _dependency_binding(binding):
+    # Only the explicit approval model may omit execution fields in these pure
+    # reference checks. Raw execution dicts and all native consumers stay strict.
+    from gpu_platform_contracts.workload_bindings import PlacementBinding
+
+    return binding if type(binding) is PlacementBinding else WorkloadBinding.model_validate(binding)
+
+
 def check_dependencies(spec, binding, objects, *, scope_annotation=SCOPE):
-    s, b = WorkloadSpec.model_validate(spec), WorkloadBinding.model_validate(binding)
+    s, b = WorkloadSpec.model_validate(spec), _dependency_binding(binding)
     require(len(b.nodes) == s.resources.nodes, "NodeCountMismatch")
     require(
         {(r.rank, r.storage_id) for r in b.storage}
@@ -63,7 +71,7 @@ def check_dependencies(spec, binding, objects, *, scope_annotation=SCOPE):
 
 def check_binding_dependencies(binding, objects, keys, *, scope_annotation=SCOPE):
     """Validate resolved dependencies; callers separately validate spec/binding completeness."""
-    b = WorkloadBinding.model_validate(binding)
+    b = _dependency_binding(binding)
     require(isinstance(objects, list) and len(objects) <= 140000, "DependencyListRequired")
     index = {}
     for obj in objects:
