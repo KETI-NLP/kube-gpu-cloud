@@ -1,4 +1,28 @@
-# v0.505 현재 — 최초 whole 사전 검사/복제 FD 정리·실제 GET-only2 보존
+# v0.506 현재 — 승인된 실제 envelope/원래 FD 준비·checked activation 연결
+
+[설계](runtime-kubelet-checked-activation-v0506.md)/[검증](../evidence/runtime-kubelet-checked-activation-v0506-2026-10-10.json).
+schema062·기존 v4/bootstrap/route/pidfd/current/중앙 회계 재사용·새 profile/source/journal/SQL0이다.
+새 activate-checked는 private whole 입력·actor/primary/parent/ELF/leaf와 원래 held kubelet FD를 같은 과정에서 검사한 뒤 기존 activate로 연결한다.
+검사/전환 endpoint 정확 결속·normal Ready=True·현재 권한/원래 defaults/내구 intent/SIGTERM1회 유지·readonly check는 전환하지 않는다.
+원래 identity 조회의 exit 경쟁은 같은 pidfd 실제 POLLIN을 최대50ms 한 번 관측·timeout만의 종료/신호 재전송0이다.
+최종 관련16파일 **501 수집/실행/통과**·신규26·pytest470.50초·fail/error/skip0·경고2다.
+전체529파일 **14,489 수집만/전수 실행0**·PostgreSQL 시험/접속0·로컬 S1 SQLite 사용·보존35DB 접촉/시작/migrate0이다.
+현재 사용자가 pending workstation1 config-dir RW/추가3caps/원래 pidfd 전환·조건부 원복 범위를 승인·동일 범위 재질문0이다.
+실제 임시 Pod/deny-all 정책 각1개에서 6caps/NNP/seccomp·원래 cgroup view 진입/복원·live kubelet pidfd·primary SO_PEERPIDFD 검사를 통과했다.
+이는 설치 v504에서 수행한 FD 준비 probe·새 checked CLI 실제 설치/실행이나 완전한 user/native startup 사전 검사 수용이 아니다.
+임시 Pod/정책 원래 UID 정리·제품4 UID/spec/Ready1/node/boot/helper/원래 endpoint 유지·RuntimeClass 부재다.
+원래 capsule10/source 원문·key·outbox119 SHA/parent/mount/pin/defaults inode·bytes 보존·고정99 leaf 부재·빈 stage mountpoint 보존이다.
+host configuration write/실제 kubelet signal/source CAS/DB/GPU 요청0·emptyDir/Pod 부재≠물리 삭제/반환이다.
+source1445·모듈2 수정/신규 test1·기존 다른1442/native70·SQL/lock63·원본11/frozen45/history/직전 private60 SHA 보존이다.
+예비20pass/1fail·22pass/1fail·진단1fail·집중23pass는 최종 수에 미가산·원래 exit event만 사용/guard 완화0이다.
+RO driver 로그 이름 충돌 원문/실패 보존→새 reviewed 출력의 읽기만 성공·실제 Pod/정책 각각 once-only 생성/정리다.
+**다음 P1-O3 개발·실제 시험:** 실제 사용자 LWS/binding/source/native/permission/driver/infrastructure의 완전한 정식 startup 입력 준비.
+개발/설치 bytes 차이를 whole/wheel/v6 공급·같은 source current CAS·same-process original FD/activate-checked/fresh held FD/first whole/비소유 packet/실패 원복과 한 묶음으로 수용한다.
+**승인 대기는 해소·입력 준비와 실제 node 수용은 미완료**·단독 helper 공급/CAS·완료 identity/worker/RBAC 반복0이다.
+이후 양 arch CNI·실제 NP→GPU/독립 원문/물리 반환→same-user LWS 비영 기존 정산·멀티노드→같은 P2/P3/RC·최종 전체 회귀다.
+Unknown 예약/Credit/slot 강제 해제0·첫 배포판 미완료다.
+
+# v0.505 이력 — 최초 whole 사전 검사/복제 FD 정리·실제 GET-only2 보존
 
 [설계](runtime-kubelet-preflight-v0505.md)/[검증](../evidence/runtime-kubelet-preflight-v0505-2026-10-09.json).
 schema062·기존 first-start v4/bootstrap/private custody/current Ready/host view/whole·Owned 재사용·새 profile/source/journal/회계/SQL0이다.

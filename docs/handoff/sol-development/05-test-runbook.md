@@ -1,6 +1,23 @@
 # 05 — 개발·시험·빌드·증거 기록 실행 안내
 
-## v0.505 현재 — 사전 검사·복제 FD 정리의 고정 로컬 회귀
+## v0.506 현재 — 실제 승인 envelope/FD 준비·checked activation 고정 회귀
+
+[설계/경계](../../design/runtime-kubelet-checked-activation-v0506.md)/[검증](../../evidence/runtime-kubelet-checked-activation-v0506-2026-10-10.json).
+private `/tmp/gp506.uzMTGJNo`: source1445 pins/JUnit/terminal·actual approved Pod intent/known UID/원래 live FD probe·UID 정리/RO 보존·static/문서 검증이다.
+최종 related-verified16파일 **501 수집/실행/통과**·신규26·pytest470.50초·fail/error/skip0·경고2다.
+전체529파일 **14,489 수집만/전수 실행0**·PostgreSQL 시험/접속0·로컬 S1 SQLite 사용·보존35DB 접촉/시작/migrate0이다.
+예비focused20pass/1fail·focused-final22pass/1fail·trace1fail·집중focused-verified23pass는 최종 수에 합산하지 않는다.
+실제 local child exit의 X/Z→pidfd POLLIN 경쟁·같은 original FD event만 최대50ms 한 번 관측·event 없는 오류/timeout은 계속 거절·signal retry0이다.
+root/HTTP/current/native 양성은 TEST·actual signed authority/GPU/반환/정산 수용 아님·최종 회귀에 16 checked callers/한 intent 및 실제 종료/비종료 오류를 포함한다.
+실제6caps/NNP/seccomp/cgroup namespace 진입/원래 view 복원·live original kubelet/primary SO_PEERPIDFD 검사는 설치 v504에서 수행했다.
+실제 원래 defaults inode/bytes/99 부재·capsule10/source119/parent/mount/pin 유지·임시 Pod/정책 원래 UID 정리·빈 stage mountpoint 보존이다.
+실제 새 CLI 공급/완전한 user startup check/전환 signal/GPU/DB/source CAS0·Pod 부재≠emptyDir 물리 삭제나 GPU 반환이다.
+RO kernel script 첫 로그 이름 충돌/원문 보존→새 reviewed 결과의 읽기만 재수행·Pod/정책 생성·정리 each once-only다.
+SQL/lock63/원본11/frozen45/history/native70/직전 private60 SHA 대조 통과·첫 배포판 미완료다.
+다음 actual user/native startup 준비→한 묶음 official 공급/current binding/checked node 전환/first whole/비소유 packet/실패 원복이다.
+사용자 host delta 승인 해소·같은 범위 재질문/완료 작업 반복0·Unknown 강제 해제0이다.
+
+## v0.505 이력 — 사전 검사·복제 FD 정리의 고정 로컬 회귀
 
 [설계/경계](../../design/runtime-kubelet-preflight-v0505.md)/[검증](../../evidence/runtime-kubelet-preflight-v0505-2026-10-09.json).
 private `/tmp/gp505.BMcYA6lb`: source1444 pins/JUnit/terminal·GET/configz/GET-only2 UID/rule·보존/static/문서 검증이다.

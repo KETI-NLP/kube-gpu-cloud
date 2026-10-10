@@ -159,16 +159,39 @@ def observe_at(own, value, direction, fd):
     check(fd_pin(fd) == event["pidfd_pin"])
     poll = select.poll()
     poll.register(fd, select.POLLIN)
-    ready = poll.poll(0)
-    check(
-        not ready
-        or (
-            len(ready) == 1
-            and ready[0][0] == fd
-            and ready[0][1] & select.POLLIN
-            and not ready[0][1] & ~(select.POLLIN | select.POLLHUP)
+
+    def exited(timeout=0):
+        check(fd_pin(fd) == event["pidfd_pin"])
+        ready = poll.poll(timeout)
+        check(fd_pin(fd) == event["pidfd_pin"])
+        check(
+            not ready
+            or (
+                len(ready) == 1
+                and ready[0][0] == fd
+                and ready[0][1] & select.POLLIN
+                and not ready[0][1] & ~(select.POLLIN | select.POLLHUP)
+            )
         )
-    )
+        return bool(ready)
+
+    ready = exited()
+    if not ready:
+        check(not route.exists(own, direction + "-signal-exited.json"))
+        try:
+            with KernelProcessHandle(identity(event["original"]), kernel_fd=fd) as held:
+                check(fd_pin(held.fd) == event["pidfd_pin"])
+                held.inspect()
+        except Exception:
+            # Exit can race the first poll and the full live identity read.
+            # Only the STILL HELD original PID object's actual readiness can
+            # establish exit; permission/identity/fd errors alone never do.
+            # The process can be in the kernel's exit path (X/Z) before its
+            # pidfd becomes readable. One bounded wait for THAT original FD,
+            # not a signal retry, process lookup or timeout-as-exit inference.
+            ready = exited(50)
+            if not ready:
+                raise
     if ready:
         # The STILL HELD original PID object, never a replacement process/PID.
         route.record(
@@ -179,11 +202,6 @@ def observe_at(own, value, direction, fd):
                 "signal_exited": True,
             },
         )
-    else:
-        check(not route.exists(own, direction + "-signal-exited.json"))
-        with KernelProcessHandle(identity(event["original"]), kernel_fd=fd) as held:
-            check(fd_pin(held.fd) == event["pidfd_pin"])
-            held.inspect()
     return answer(
         value,
         direction,
@@ -482,7 +500,9 @@ class OriginalKubeletRouteHandoff:
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("action", choices=("activate", "restore", "observe", "check", "serve"))
+    parser.add_argument(
+        "action", choices=("activate", "activate-checked", "restore", "observe", "check", "serve")
+    )
     parser.add_argument("--directory", type=Path, required=True)
     parser.add_argument("--inputs", type=Path, required=True)
     parser.add_argument("--direction", choices=sorted(DIRECTIONS))
@@ -498,7 +518,7 @@ def main():
             and set(raw)
             == {"profile", "kubelet"}
             | ({"bootstrap", "credentials"} if needs_bootstrap else set())
-            | ({"startup_file"} if args.action == "serve" else set())
+            | ({"startup_file"} if args.action in {"serve", "activate-checked"} else set())
         )
         check(raw["profile"] == PROFILE)
         check((args.direction is not None) == (args.action in {"observe", "check"}))
@@ -507,14 +527,14 @@ def main():
         p = raw["kubelet"]
         check(type(p) is dict and set(p) == {"fd", "identity"})
         fd_pin(p["fd"])
-        if args.action == "serve":
-            from gpu_platform_agent.runtime_kubelet_command import run
+        if args.action in {"serve", "activate-checked"}:
+            from gpu_platform_agent.runtime_kubelet_command import ACTIVATE_CHECKED, run
 
             path_parts(raw["startup_file"])
             # The existing command retains the original private file itself.
             # No outer context closes resources retained by uncertain drain.
             result = run(
-                "--serve-kubelet",
+                "--serve-kubelet" if args.action == "serve" else ACTIVATE_CHECKED,
                 raw["startup_file"],
                 route_directory=args.directory,
                 kubelet_fd=p["fd"],

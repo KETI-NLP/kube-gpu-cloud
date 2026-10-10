@@ -40,6 +40,7 @@ BOUND_PROFILE = "gpu-platform-original-kubelet-startup/v2"
 WHOLE_PROFILE = "gpu-platform-original-kubelet-startup/v3"
 WHOLE_BOUND_PROFILE = "gpu-platform-original-kubelet-startup/v4"
 COMMANDS = frozenset({"--inspect-kubelet", "--check-kubelet", "--serve-kubelet"})
+ACTIVATE_CHECKED = "activate-checked"  # Internal same-process transition entry, not a check alias.
 # Deny-only retention if original metadata/service drain cannot be confirmed.
 # Never reused for startup, retry, native cleanup or accounting. Keep custody
 # alive rather than closing S1/manager/host behind an uncertain in-flight IO.
@@ -172,9 +173,16 @@ def _first_resources(value, custody, primary, kubelet_handle=None):
         yield value, parent, fd, held, pin, current
 
 
-def check_first_inputs(value, custody, *, primary=None):
+def check_first_inputs(value, custody, *, primary=None, kubelet_handle=None):
     """Snapshot only: absent leaf is rechecked by atomic bind at actual startup."""
-    with _first_resources(value, custody, primary) as (value, _, fd, _, _, current):
+    with _first_resources(value, custody, primary, kubelet_handle) as (
+        value,
+        _,
+        fd,
+        _,
+        _,
+        current,
+    ):
         leaf = value["listener"]["path"].rsplit("/", 1)[1]
         for _ in range(2):
             current()
@@ -354,9 +362,10 @@ def run(command, path, *, route_directory=None, kubelet_fd=None, kubelet_identit
     errors = []
     stop = threading.Event()
     try:
-        check(command in COMMANDS)
+        check(command in COMMANDS or command == ACTIVATE_CHECKED)
         handoff_args = (route_directory, kubelet_fd, kubelet_identity)
         check(all(v is None for v in handoff_args) or all(v is not None for v in handoff_args))
+        check(command != ACTIVATE_CHECKED or route_directory is not None)
         with ExitStack() as stack:
             custody = _Custody(stack)
             raw = decode_json(custody.retain(path, 2 * 1024**2), PROFILE)
@@ -368,10 +377,13 @@ def run(command, path, *, route_directory=None, kubelet_fd=None, kubelet_identit
                     OriginalKubeletRouteHandoff,
                 )
 
-                check(command == "--serve-kubelet")
+                check(command in {"--serve-kubelet", ACTIVATE_CHECKED})
                 check(identity(kubelet_identity) == identity(value["kubelet"]["identity"]))
-                handoff = OriginalKubeletRouteHandoff(route_directory, value, startup, kubelet_fd)
-                stack.callback(handoff.close)
+                if command == "--serve-kubelet":
+                    handoff = OriginalKubeletRouteHandoff(
+                        route_directory, value, startup, kubelet_fd
+                    )
+                    stack.callback(handoff.close)
             if command == "--inspect-kubelet":
                 print(
                     canonical(
@@ -388,7 +400,7 @@ def run(command, path, *, route_directory=None, kubelet_fd=None, kubelet_identit
                     flush=True,
                 )
                 return 0
-            if command == "--check-kubelet":
+            if command in {"--check-kubelet", ACTIVATE_CHECKED}:
                 # Pre-activation only; do not treat a post-transition handoff
                 # or an inherited listener as a first-start readiness lease.
                 check(value["profile"] == WHOLE_BOUND_PROFILE)
@@ -418,17 +430,40 @@ def run(command, path, *, route_directory=None, kubelet_fd=None, kubelet_identit
                 check(
                     dict(device=pin[1], inode=pin[2], mode=pin[3]) == raw_primary["descriptor_pin"]
                 )
-            if command == "--check-kubelet":
+            if command in {"--check-kubelet", ACTIVATE_CHECKED}:
                 from gpu_platform_agent.runtime_gpu_host_bootstrap import OriginalGPUNodeBootstrap
 
+                if command == ACTIVATE_CHECKED:
+                    fresh = stack.enter_context(
+                        KernelProcessHandle(
+                            identity(value["kubelet"]["identity"]), kernel_fd=kubelet_fd
+                        )
+                    )  # Duplicate the original held PID object; no PID reopen.
                 bootstrap = OriginalGPUNodeBootstrap(
                     startup["journal"]["host_bootstrap"], startup["bootstrap_credentials"]
                 )  # Normal current Ready=True; no transport-only exception.
-                check_first_inputs(value, custody, primary=primary)
+                check_first_inputs(value, custody, primary=primary, kubelet_handle=fresh)
                 bootstrap.current()
                 custody.current()
                 if view is not None:
                     view.current()
+                if command == ACTIVATE_CHECKED:
+                    from gpu_platform_agent import runtime_kubelet_route as route
+                    from gpu_platform_agent.runtime_kubelet_transition import activate, locked
+
+                    with locked(route_directory) as (_, plan):
+                        check(plan["host"] == str(route.HOST))
+                        check(plan["endpoint"] == "unix://" + value["listener"]["path"])
+                    # The preflight is a snapshot, never a lease. Original
+                    # activation still performs its current authority/process/
+                    # defaults checks around publish and durable signal intent.
+                    check_first_inputs(value, custody, primary=primary, kubelet_handle=fresh)
+                    custody.current()
+                    if view is not None:
+                        view.current()
+                    result = activate(route_directory, bootstrap, fresh)
+                    print(canonical(result).decode(), flush=True)
+                    return 0
                 print(
                     canonical(
                         dict(

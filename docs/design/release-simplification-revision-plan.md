@@ -1,6 +1,17 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
-## v0.505 현재 — 실제 전환 전의 예방 가능한 입력 실패 분리
+## v0.506 현재 — 별도 검사 결과 전달 대신 같은 과정의 checked activation
+
+[설계](runtime-kubelet-checked-activation-v0506.md)/[검증](../evidence/runtime-kubelet-checked-activation-v0506-2026-10-10.json).
+기존 profile/route/private custody/current/held pidfd로 whole 입력 검사→원래 activate를 같은 과정에서 연결·새 lease/profile/journal/회계0이다.
+원래 exit/live inspection 경쟁은 same held FD의 실제 event만 최대50ms 관측·timeout/권한 오류만으로 종료 권위 생성0이다.
+pending host delta 승인 해소·실제 workstation1의6caps/NNP/seccomp/cgroup view 복원/kernel FD/SO_PEERPIDFD 준비 검사를 수용했다.
+임시 Pod/정책 원래 UID 정리·제품/defaults/pin/capsule10/source119 보존·실제 새 CLI 공급/전환/GPU/정산0이다.
+관련16파일501 실제 통과·신규26·전체14,489 수집만·source1445/보호/history 보존·PostgreSQL/보존35DB0이다.
+다음은 approval 반복이 아니라 완전한 actual user/native startup 준비와 공식 조합 공급/current CAS/한 node checked 전환/first whole/실패 원복 수용이다.
+단독 helper 공급·완료 identity/worker/RBAC/CAS 반복0·같은 P1→P2→P3/RC 목표 유지·선택 기능/Unknown 강제 해제0·첫 배포판 미완료다.
+
+## v0.505 이력 — 실제 전환 전의 예방 가능한 입력 실패 분리
 
 [설계](runtime-kubelet-preflight-v0505.md)/[검증](../evidence/runtime-kubelet-preflight-v0505-2026-10-09.json).
 기존 first-start v4/bootstrap/current/actor·primary/parent/ELF 검사를 사전 check와 실제 시작이 공유한다.

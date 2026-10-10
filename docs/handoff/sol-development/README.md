@@ -1,6 +1,18 @@
 # GPT-5.6-Sol High 개발 인계서
 
-## v0.505 현재 — 최초 whole 사전 검사·실제 GET-only2 보존 확인
+## v0.506 현재 — 실제 승인 envelope/원래 FD 준비·checked activation 연결
+
+[최신 상태](../../design/status.md)/[남은 티켓](04-remaining-work.md)/
+[설계](../../design/runtime-kubelet-checked-activation-v0506.md)/[검증](../../evidence/runtime-kubelet-checked-activation-v0506-2026-10-10.json).
+activate-checked·same-process private whole check/held original FD/기존 current/route/intent 연결·readonly check/기존 원복 유지·새 profile/회계0이다.
+관련501/16파일 실제 통과·신규26·전체14,489/529파일 수집만·PostgreSQL/보존35DB0·source1445/native70/보호·history 유지다.
+사용자 pending host delta 승인 해소·workstation1 실제6caps/NNP/seccomp/cgroup view 복원/원래 kernel FD/SO_PEERPIDFD 준비 검사 통과다.
+임시 Pod/정책 each1 원래 UID 정리·제품4/node/endpoint/defaults/pin/capsule10/source119 보존·빈 stage mountpoint 보존이다.
+설치 v504/image455 그대로·새 CLI 실제 공급/whole user startup 검사/99 발행/실제 signal/GPU/정산0이다.
+다음 실제 user LWS/binding/source/native 입력→공식 조합 공급/current CAS와 한 node checked 전환/fresh FD/first whole/full packet/실패 원복을 한 묶음으로 수용한다.
+승인 대기 아님·같은 범위 재질문/완료 작업 반복/Unknown 강제 해제0·같은 P2/P3/RC·첫 배포판 미완료다.
+
+## v0.505 이력 — 최초 whole 사전 검사·실제 GET-only2 보존 확인
 
 [최신 상태](../../design/status.md)/[남은 티켓](04-remaining-work.md)/
 [설계](../../design/runtime-kubelet-preflight-v0505.md)/[검증](../../evidence/runtime-kubelet-preflight-v0505-2026-10-09.json).

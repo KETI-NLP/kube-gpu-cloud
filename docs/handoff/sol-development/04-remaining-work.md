@@ -1,6 +1,26 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
-## v0.505 현재 — 최초 whole 입력 사전 검사/FD 정리 완료·한 node actual 다음
+## v0.506 현재 — 실제 승인 envelope/FD 준비 완료·user startup/한 node actual 잔여
+
+[설계](../../design/runtime-kubelet-checked-activation-v0506.md)/[검증](../../evidence/runtime-kubelet-checked-activation-v0506-2026-10-10.json).
+같은 과정의 whole 입력 check→원래 held kubelet FD→기존 activate 연결·readonly check 불변·원래 exit race는 실제 pidfd event만 최대50ms 관측이다.
+관련16파일501 실제 통과·신규26·전체14,489/529파일 수집만·PostgreSQL/보존35DB0이다.
+pending workstation1 RW/추가3caps/전환·원복 승인 해소·실제 임시 Pod에서6caps/NNP/seccomp/cgroup view 복원/live pidfds/SO_PEERPIDFD 검사 수용이다.
+원래 UID Pod/정책 정리·제품/node/endpoint 유지·old capsule10/source119/defaults/pin 보존·새 CLI 공급/99 발행/실제 signal/GPU/정산0이다.
+
+1. **P1-O3 다음 개발·실제 시험:** 실제 사용자 LWS/binding/source/native/permission/driver/infrastructure/원문에 결속된 완전한 정식 startup 입력을 준비한다.
+   기존 whole/wheel/v6·동일 source current CAS로 개발/설치 bytes 차이와 실제 전환을 한 번 묶는다.
+   same-process original FD/activate-checked→원래 exit→독립 fresh held kubelet→first whole/비소유 full packet·공백/실패 운영 원복.
+   승인 대기는 해소됐다·같은 config-dir RW/6caps/원래 pidfd 범위를 재질문하지 않는다. probe나 legacy PID 숫자를 실행 authority로 쓰지 않는다.
+   defaults/containerd/NVIDIA/DB/PVC/old pilot/원문/Unknown 보존·단독 helper 설치/CAS·완료 GET-only/identity/worker 반복0이다.
+2. RuntimeClass/양 arch CNI·실제 NP→지원 GPU/독립 raw/archive/headACK/재전송/current/철회/물리 반환.
+3. same-user LWS 비영 기존 usage/release·원장·Credit/claim·멀티노드/진척·ETA/중지/drain/정산.
+4. 같은 P2 offline/API·CLI·worker 사용자·권한·복구→P3 runbook/upgrade/backup/restore/RPO/RTO/RC·최종 전체 회귀.
+
+이번 probe≠완전한 user/native 첫 시작 사전 검사·actual node/GPU 수용·snapshot/ACK/404/Pod/timeout≠fence/반환 권위다.
+Unknown 예약/Credit/slot 강제 해제0·첫 배포판 미완료다.
+
+## v0.505 이력 — 최초 whole 입력 사전 검사/FD 정리 완료·한 node actual 다음
 
 [설계](../../design/runtime-kubelet-preflight-v0505.md)/[검증](../../evidence/runtime-kubelet-preflight-v0505-2026-10-09.json).
 기존 v4/bootstrap/current/first-start 검사 공유·정식 check·실패/interrupt duplicate 정리·원래 연결/flags/foreign inode 보존이다.
