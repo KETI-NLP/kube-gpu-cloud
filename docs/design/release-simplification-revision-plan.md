@@ -1,6 +1,18 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
-## v0.508 현재 — 예약 창 밖의 공식 입력 검사·수작업 조사 감소
+## v0.509 현재 — 실제 사용자 scope 연결·정상 같은-scope 실패 복구
+
+[설계](user-execution-scope-pilot-v0509.md)/[검증](../evidence/user-execution-scope-pilot-v0509-2026-10-11.json).
+기존 정상 API/CLI/owner/named worker 경로를 같은 Draft/정책에 연결·새 실행 authority/profile/회계0이다.
+운영 scope는 API 상한 안의 TTL23시간으로 고정·사용자 프로그램60초 상한 유지·짧은 준비 만료 반복/자동 연장0이다.
+pause 부재 확인 전 Apply 접수 순서 오류/Failed 원문 보존→정상 같은-scope Reconcile/공식 owner Ready5 수용이다.
+새 scope나 수동 SQL로 실패를 숨기지 않음·원래 worker full spec/Ready1·same-key replay/reopen·actual 최소 권한·현재 UID 검사 유지다.
+관련99 실제 통과·fresh /tmp PG 종료/제거·이번 전체 수집/실행0·제품source1448/원본·동결/history/기존pilot 보존이다.
+다음은 이번 Ready scope 반복 생성/삭제가 아니라 같은 Draft placement/RuntimeClass·실제 Pod UID/full wire와 최초 startup 의존 순서 연결이다.
+완전한 입력/공식 whole/current source·승인 한 node checked 전환/원복·실제 GPU/독립 반환/기존 비영 정산→P1 멀티노드/P2/P3/RC를 유지한다.
+승인 반복/미래UID·wire fixture 대체/Unknown 강제 해제/목표 축소/선택 기능0·첫 배포판 미완료다.
+
+## v0.508 이력 — 예약 창 밖의 공식 입력 검사·수작업 조사 감소
 
 [설계](serving-placement-check-v0508.md)/[검증](../evidence/serving-placement-check-v0508-2026-10-11.json).
 기존 registry/resolver/권한·정책을 예약 없는 API/CLI placement-check에 연결했다.

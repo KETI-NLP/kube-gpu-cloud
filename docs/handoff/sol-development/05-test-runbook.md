@@ -1,6 +1,21 @@
 # 05 — 개발·시험·빌드·증거 기록 실행 안내
 
-## v0.508 현재 — 무예약 배치 검사·기존 실제 사용자/장치 read-only 확인
+## v0.509 현재 — 동일 사용자 실제 scope/worker 권한·실패 복구 수용
+
+[설계/절차/경계](../../design/user-execution-scope-pilot-v0509.md)/[검증](../../evidence/user-execution-scope-pilot-v0509-2026-10-11.json).
+private `/tmp/gp509.ZmllSmGh`: 최초 Failed와 정상 같은-scope Reconcile·owner11/named4 원래 plan/pin/receipt·현재11UID·native SSR/SSAR·gp_api READ ONLY·relay pidfd 종료·고정source/JUnit/보존 자료다.
+관련5파일 **99 수집/실행/통과**·244.93초·신규0·fail/error/skip0·경고2·fresh /tmp PG 종료/제거·보존35DB0이다.
+이번 전체 수집/실행0·직전14,546/531파일은 수집만·installed pytest0·실제 API/객체/권한 검증과 pytest 수를 합산하지 않는다.
+시험 파일은 scope provisioning/operator/release owner/resource contract/named reconcile access다.
+pause 첫GET은 종료중 Pod 때문에 거절·부재 전 Apply 경합 Failed 이력 유지→정상 revision3 Reconcile/공식 owner Ready5다.
+첫 owner prepare Problem·resume lock 거절은 mutation 재전송/SQL로 우회하지 않음·원래 full spec CAS 복구/Ready1 확인이다.
+suffix source1426은 부분 목록·canonical tracked1448 checkpoint/최종과 직전1448을 대조했다.
+evidence 첫 recursive scan은 pytest negative fixture symlink/mode를 거절·fixture 원문 보존/실제 root·owner/named tree만 명시 참조다.
+원래 relay original terminal0/port closed·기존 pilot8 UID/spec/Secret hash·GET-only2/제품4/node/endpoint/SQL·lock/원본·동결/history 보존이다.
+실제 제한 SA15·원래 worker GET11/SSAR28은 권한 조회이며 CNI/GPU/native 반환/정산 수용이 아니다.
+다음 이번 Ready scope와 same Draft/current placement/RuntimeClass/실제 Pod UID/full wire/startup→한 node checked 전환/원복→GPU/독립 원문/기존 정산이다.
+
+## v0.508 이력 — 무예약 배치 검사·기존 실제 사용자/장치 read-only 확인
 
 [설계/명령/경계](../../design/serving-placement-check-v0508.md)/[검증](../../evidence/serving-placement-check-v0508-2026-10-11.json).
 private `/tmp/gp508.HXGhho6h`: 전체 source pins/JUnit/terminal·실제 gpuctl GET/DB verify-full READ ONLY·NVIDIA query2·보호/static/문서 검증이다.

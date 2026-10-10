@@ -1,4 +1,26 @@
-# v0.508 현재 — 예약 없는 공식 배치 검사·현재 scope/실제 NVIDIA 입력 확인
+# v0.509 현재 — 같은 사용자 실행 scope·공식 owner/원래 worker 실제 연결
+
+[설계](user-execution-scope-pilot-v0509.md)/[검증](../evidence/user-execution-scope-pilot-v0509-2026-10-11.json).
+schema062·제품 source1448 불변·기존 정상 API/CLI/owner/named worker·중앙 회계 재사용·새 source/profile/회계/SQL0이다.
+같은 project/user/Draft1/정책2에 scope `1827ef49-bbf0-4665-8826-0bd7a05005b4` Ready5·제품 소유11객체/actual UID·owner/projection 수용이다.
+CPU4/8Gi/GPU2/2Gi/Pod8/group1·두 node 한정·Secret/PVC/PV0·TTL23시간/만료2026-10-11T15:08:20.940314Z·사용자60초 상한 유지다.
+중지 Pod 부재 확인 전 Apply 접수 순서 오류로 namespace CreateRejected/초기 command Failed를 보존했다.
+부재 확인 후 같은 scope 정상 revision3 Reconcile→Unknown4→공식 owner Done/Ready5·GET14/POST11/DELETE0·새 scope/임의 SQL 우회0이다.
+원래 scope-worker UID/RV/full-spec replica1→0→1·Ready1 복구·나머지3제품 Pod UID 유지·원래 Apply replay 현재Ready5/중복0이다.
+named GET/DELETE4 설치/UID 보존·receipt reopen POST0/DELETE0·기존 kube-system GET-only2 UID/정책 유지다.
+actual 제한 SA2 native SSR/SSAR15·원래 worker SSR/GET11/GET·DELETE SSAR22 허용/다른6 거절·금지 resource write/CNI packet/GPU 검증 아님이다.
+native gp_api verify-full READ ONLY에서 원래 Failed+복구Done2·scope 감사3·plan/apply 멱등2·source4 revision4/등록16·예약/group/hold/usage/ledger0 보존이다.
+scope3/object33은 과거Absent2와 이번Ready1·새 프로젝트/Unknown 예약·Credit·slot 해제0이다.
+관련5파일 **99 수집/실행/통과**·신규0·244.93초·fail/error/skip0·경고2·fresh /tmp PG 종료/제거·보존35DB0이다.
+이번 전체 수집/실행0·직전531파일14,546은 수집만·installed pytest0·source1448/native70/SQL·lock63/원본11/frozen45/history/직전private50 SHA 보존이다.
+기존 pilot8 UID/full spec·Secret hash/두 node boot/helper/원래endpoint 유지·임시relay 원래pidfd 종료/original terminal0·권한4와 원문은 다음 실행/정상정리 위해 보존이다.
+개발v509/설치v504/image455 구분·RuntimeClass/placement/engine/완전한 native startup·actual GPU/반환/비영 정산·첫 배포판 미완료다.
+**다음 P1-O3 개발·실제 시험:** 이번 scope를 반복 생성/삭제하지 않고 동일 Draft의 현재 placement/engine/RuntimeClass·실제 group/attempt/Pod UID/full wire와 최초 startup 순서를 연결한다.
+완전한 원래 source/native/permission/driver 입력→공식 whole/current 결속→승인 workstation1 checked 전환/first whole/조건부 원복이다.
+양 arch CNI/실제 NP·지원 GPU/독립 raw/archive/headACK/current/철회/물리 반환·same-user 기존 비영 정산/claim·멀티노드→같은 P2/P3/RC·최종 전체 회귀다.
+동일 승인 반복/미래UID·wire fixture 대체/미완전 입력 node signal/Unknown 강제 해제/목표 축소/선택 기능0이다.
+
+# v0.508 이력 — 예약 없는 공식 배치 검사·현재 scope/실제 NVIDIA 입력 확인
 
 [설계](serving-placement-check-v0508.md)/[검증](../evidence/serving-placement-check-v0508-2026-10-11.json).
 schema062·기존 placement registry/current-intent/catalog/resolver·API/CLI/client 재사용·새 권위/회계/SQL0이다.

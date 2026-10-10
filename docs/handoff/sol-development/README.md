@@ -1,6 +1,17 @@
 # GPT-5.6-Sol High 개발 인계서
 
-## v0.508 현재 — 공식 무예약 배치 검사·실제 입력 현재성 확인
+## v0.509 현재 — 같은 사용자 실제 scope·공식 원래 worker 연결
+
+[최신 상태](../../design/status.md)/[남은 티켓](04-remaining-work.md)/
+[설계](../../design/user-execution-scope-pilot-v0509.md)/[검증](../../evidence/user-execution-scope-pilot-v0509-2026-10-11.json).
+같은 Draft1/정책2의 scope Ready5·공식 owner11/named worker4·실제 UID/권한 수용·제품 source1448 불변이다.
+중지 경합 Failed 보존→같은 scope 정상 Reconcile 복구·worker 원래 full spec/Ready1/다른3제품·기존pilot/node 보존이다.
+관련5파일 **99 수집/실행/통과**·신규0·이번 전체 수집/실행0·fresh /tmp PG 종료/제거·보존35DB0이다.
+이번 Ready scope와 같은 Draft/current placement/RuntimeClass/실제 Pod UID/full wire/완전한 startup를 연결하는 P1-O3가 다음이다.
+공식 whole/current source·승인 한 node checked 전환/원복→GPU/독립 반환/기존 비영 정산·멀티노드→같은 P2/P3/RC·최종 전체 회귀다.
+GPU/정산/첫 배포판 미완료·scope/identity/worker 삭제시험 반복/동일 승인 재질문/Unknown 강제 해제0이다.
+
+## v0.508 이력 — 공식 무예약 배치 검사·실제 입력 현재성 확인
 
 [최신 상태](../../design/status.md)/[남은 티켓](04-remaining-work.md)/
 [설계](../../design/serving-placement-check-v0508.md)/[검증](../../evidence/serving-placement-check-v0508-2026-10-11.json).

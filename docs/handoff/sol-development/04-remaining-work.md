@@ -1,6 +1,25 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
-## v0.508 현재 — 예약 없는 공식 배치 검사·fresh 실행 범위 연결 잔여
+## v0.509 현재 — 실제 사용자 scope/원래 worker 연결 수용·GPU startup 잔여
+
+[설계](../../design/user-execution-scope-pilot-v0509.md)/[검증](../../evidence/user-execution-scope-pilot-v0509-2026-10-11.json).
+같은 Draft1/정책2의 scope `1827ef49-bbf0-4665-8826-0bd7a05005b4` Ready5·원래 owner11/worker named4/UID·권한 수용이다.
+초기 pause 순서 경합/CreateRejected/Failed 보존→같은 scope 정상 Reconcile로 복구·새 scope/프로젝트/SQL 우회0이다.
+actual SA SSR/SSAR15·원래 worker GET11/SSAR28·reopen POST0/DELETE0·scope-worker full spec/Ready1/나머지3제품 보존이다.
+관련5파일 **99 수집/실행/통과**·신규0·전체 이번 수집/실행0(직전14,546은 수집만)·fresh /tmp PG 종료/제거·보존35DB0이다.
+source1448·SQL/lock/native/원본·동결/history/private 보존·실제 node/사용자 GPU/비영 정산 미완료다.
+
+1. **P1-O3 다음 개발·실제 시험:** 이번 Ready scope/원래 worker를 보존하고 같은 Draft에 현재 placement/engine/RuntimeClass를 연결한다.
+   scope 만료는 2026-10-11T15:08:20.940314Z·사용자60초 제한 유지·TTL 자동 연장/과거 UID 인수0이다.
+   실제 group/attempt/Pod UID/full CRI wire와 최초 whole/native startup 의존 순서를 대조·미래 입력을 fixture로 채우지 않는다.
+   완전한 입력의 공식 whole/current source 결속→승인 workstation1 한 node checked 전환/first whole/비소유 packet/조건부 원복.
+2. 양 arch CNI/실제 NP·지원 GPU·독립 raw/archive/headACK/재전송/current/철회·물리 반환.
+3. 동일 사용자 LWS 기존 비영 usage/release·원장·Credit 정산/normal claim·멀티노드/진척·ETA/중지·drain.
+4. 같은 P2 offline/API·CLI·worker 사용자·장애·재시작→P3 배포/운영/복구/RPO·RTO/RC·최종 전체 회귀.
+
+새 scope/owner/named 설치·이미 완료 identity·GET-only2·worker 삭제시험 반복0·승인 반복/Unknown 강제 해제/목표 축소0이다.
+
+## v0.508 이력 — 예약 없는 공식 배치 검사·fresh 실행 범위 연결 잔여
 
 [설계](../../design/serving-placement-check-v0508.md)/[검증](../../evidence/serving-placement-check-v0508-2026-10-11.json).
 기존 registry/resolver·현재 권한/정책·API/CLI/client로 예약 없는 placement-check를 구현·새 권위/회계/필수 gate0이다.

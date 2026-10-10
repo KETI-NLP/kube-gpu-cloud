@@ -1,6 +1,16 @@
 # GPU Platform — Python API/CLI 개발 저장소
 
-## v0.508 현재 — 예약 없는 공식 사용자 배치 검사
+## v0.509 현재 — 실제 사용자 실행 scope·원래 worker 연결
+
+[상태](docs/design/status.md)/[설계](docs/design/user-execution-scope-pilot-v0509.md)/[검증](docs/evidence/user-execution-scope-pilot-v0509-2026-10-11.json).
+같은 사용자 Draft1/정책2에 정상 scope Ready5·공식 owner11객체·원래 worker 이름 한정 권한4/actual UID를 연결했다.
+초기 중지 경합 Failed 이력은 같은 scope 정상 Reconcile로 복구·새 프로젝트/SQL/Unknown 해제0이다.
+actual 제한 SA 권한15·원래 worker GET11/권한28·제품4/기존pilot/node 보존·관련 **99 수집/실행/통과**다.
+이번 전체 수집/실행0·fresh /tmp PG 종료/제거·보존35DB0·source1448/SQL·lock/native/원본·동결/history 유지다.
+다음 이번 scope/같은 Draft의 placement/RuntimeClass/실제 Pod UID/full wire/startup→승인 한 node checked 전환·원복→GPU/독립 반환/기존 비영 정산이다.
+같은 P1 멀티노드→P2/P3/RC·첫 배포판 미완료·같은 승인 반복0이다.
+
+## v0.508 이력 — 예약 없는 공식 사용자 배치 검사
 
 [상태](docs/design/status.md)/[설계·명령](docs/design/serving-placement-check-v0508.md)/[검증](docs/evidence/serving-placement-check-v0508-2026-10-11.json).
 placement-check API/CLI/client는 기존 승인·권한·참조를 예약 없이 검사·새 권위/회계/필수 gate0이다.
