@@ -140,7 +140,7 @@ class OriginalCRIView:
     container_id: str
 
 
-def owned_view(owner, execution_sha256):
+def owned_view(owner, execution_sha256, *, allow_unconfirmed_start=False):
     """Reopen actual Create view via existing signed joint Owned recovery.
 
     No source admission, new frame, pending-intent completion or native IO.
@@ -150,6 +150,7 @@ def owned_view(owner, execution_sha256):
     from gpu_platform_agent.runtime_host_owned import OwnedHostRecovery
 
     check(type(owner) is OwnedHostRecovery)
+    check(type(allow_unconfirmed_start) is bool)
     sha(execution_sha256)
     with owner._leases():
         owner._permissions()
@@ -167,7 +168,11 @@ def owned_view(owner, execution_sha256):
         check(gpu.container_id != cpu.container_id)
         requests = state["requests"]
         check(set(requests) == set(METHODS))
-        check(all(r["response_sha256"] is not None for r in requests.values()))
+        # A missing Start ACK cannot invalidate independently signed original
+        # CID ownership for read/stop. It remains Unknown in the SAME store;
+        # never invent a result or replay Start. Ordinary inspection stays strict.
+        checked = METHODS[:2] if allow_unconfirmed_start else METHODS
+        check(all(requests[m]["response_sha256"] is not None for m in checked))
         check(requests[METHODS[0]]["id"] == cpu.container_id)
         check(requests[METHODS[1]]["id"] == gpu.container_id)
         raw = tuple(

@@ -742,14 +742,14 @@ def main(argv=None):
     if (
         type(argv) is list
         and len(argv) == 2
-        and argv[0] in {"--inspect-owned", "--check-owned", "--cleanup-owned"}
+        and argv[0] in {"--inspect-owned", "--check-owned", "--cleanup-owned", "--invoke-owned-cri"}
     ):
         from gpu_platform_agent.runtime_host_owned_command import run
 
         return run(argv[0], argv[1])
     if argv == ["--help"]:
         print(
-            "gpu_platform_agent.runtime_gpu_host_runtime: --inspect PRIVATE_FILE | --serve PRIVATE_FILE | --inspect-execution PRIVATE_FILE | --serve-execution PRIVATE_FILE | --inspect-bootstrap PRIVATE_FILE | --serve-bootstrap PRIVATE_FILE | --inspect-bootstrap-host PRIVATE_ENVELOPE | --serve-bootstrap-host PRIVATE_ENVELOPE | --inspect-owned PRIVATE_RECOVERY | --check-owned PRIVATE_RECOVERY | --cleanup-owned PRIVATE_RECOVERY | --inspect-kubelet PRIVATE_INHERITED | --check-kubelet PRIVATE_FIRST_START | --serve-kubelet PRIVATE_INHERITED; original S1/SELF/PID1; v1/v2 metadata supervision is not GPU authority; explicit v3/v4 original services/RPC; node bootstrap/routing/host environment is not GPU authority; Owned never creates or releases Credit; inherited kubelet startup is not primary installation"
+            "gpu_platform_agent.runtime_gpu_host_runtime: --inspect PRIVATE_FILE | --serve PRIVATE_FILE | --inspect-execution PRIVATE_FILE | --serve-execution PRIVATE_FILE | --inspect-bootstrap PRIVATE_FILE | --serve-bootstrap PRIVATE_FILE | --inspect-bootstrap-host PRIVATE_ENVELOPE | --serve-bootstrap-host PRIVATE_ENVELOPE | --inspect-owned PRIVATE_RECOVERY | --check-owned PRIVATE_RECOVERY | --cleanup-owned PRIVATE_RECOVERY | --invoke-owned-cri PRIVATE_RECOVERY | --inspect-kubelet PRIVATE_INHERITED | --check-kubelet PRIVATE_FIRST_START | --serve-kubelet PRIVATE_INHERITED; original S1/SELF/PID1; v1/v2 metadata supervision is not GPU authority; explicit v3/v4 original services/RPC; node bootstrap/routing/host environment is not GPU authority; Owned never creates or releases Credit; inherited kubelet startup is not primary installation"
         )
         return 0
     journal = manager = host = runtime = execution = None

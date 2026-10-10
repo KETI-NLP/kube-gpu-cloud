@@ -37,7 +37,7 @@ from gpu_platform_agent.scoped_runc import DirectoryPin, file_identity, opened, 
 from gpu_platform_agent.strict_json import decode_json
 
 PROFILE = "gpu-platform-original-host-owned-command/v1"
-COMMANDS = frozenset({"--inspect-owned", "--check-owned", "--cleanup-owned"})
+COMMANDS = frozenset({"--inspect-owned", "--check-owned", "--cleanup-owned", "--invoke-owned-cri"})
 
 
 def now():
@@ -196,10 +196,21 @@ def inputs(value):
     shape(
         value,
         "profile startup actor expected_snapshot_sha256 permissions"
-        + (" cri_execution_sha256" if "cri_execution_sha256" in value else ""),
+        + (" cri_execution_sha256" if "cri_execution_sha256" in value else "")
+        + (" cri_rpc" if "cri_rpc" in value else ""),
     )
     if "cri_execution_sha256" in value:
         sha(value["cri_execution_sha256"])
+    if "cri_rpc" in value:
+        from gpu_platform_agent.runtime_host_cri_custody import decoded
+        from gpu_platform_agent.runtime_host_owned_cri import rpc_inputs
+        from gpu_platform_agent.runtime_kubelet_owned import METHODS, READS
+
+        check("cri_execution_sha256" in value)
+        shape(value["cri_rpc"], "method request_base64 transport")
+        check(value["cri_rpc"]["method"] in METHODS + READS)
+        decoded(value["cri_rpc"]["request_base64"])
+        rpc_inputs(value["cri_rpc"]["transport"])
     check(value["profile"] == PROFILE)
     value["startup"] = _startup_inputs(value["startup"])[0]
     identity(value["actor"])
@@ -282,6 +293,7 @@ def execute(command, path):
     with ExitStack() as stack:
         custody = _Custody(stack)
         value = inputs(decode_json(custody.retain(path, 2 * 1024**2), PROFILE))
+        check((command == "--invoke-owned-cri") == ("cri_rpc" in value))
         actor = identity(value["actor"])
         inspect = command == "--inspect-owned"
         if not inspect:
@@ -328,9 +340,7 @@ def execute(command, path):
             clock=custody.clock,
         )
         custody.current()
-        with restore_owned_host(
-            journal,
-            plan,
+        recovery = dict(
             actor=actor,
             permission_remotes={
                 r["binding"]["target_sha256"]: remote for r in inventory["members"]
@@ -338,7 +348,38 @@ def execute(command, path):
             sandbox_permission_remote=remote,
             clock=custody.clock,
             link_pin_port=link,
-        ) as owner:
+        )
+        if command == "--invoke-owned-cri":
+            from gpu_platform_agent.runtime_host_cri_custody import decoded
+            from gpu_platform_agent.runtime_host_owned_cri import invoke
+            from gpu_platform_agent.runtime_kubelet_owned import METHODS
+
+            declaration = value["cri_rpc"]
+            raw = decoded(declaration["request_base64"])
+            reply = invoke(
+                journal,
+                plan,
+                **recovery,
+                expected_snapshot_sha256=value["expected_snapshot_sha256"],
+                execution_sha256=value["cri_execution_sha256"],
+                rpc=declaration["transport"],
+                method=declaration["method"],
+                raw=raw,
+            )
+            custody.current()
+            check(journal.host_read() == snapshot)
+            summary["current_owned_verified"] = True
+            summary["scoped_cri"] = dict(
+                method=declaration["method"],
+                request_sha256=hashlib.sha256(raw).hexdigest(),
+                response_sha256=hashlib.sha256(reply).hexdigest(),
+                response_bytes=len(reply),
+                acknowledgment_only=declaration["method"] in METHODS,
+                physical_release_verified=False,
+                settlement_authorized=False,
+            )
+            return summary
+        with restore_owned_host(journal, plan, **recovery) as owner:
             custody.current()
             summary["current_owned_verified"] = True
             if "cri_execution_sha256" in value:
