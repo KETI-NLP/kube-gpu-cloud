@@ -434,6 +434,7 @@ def test_official_GPU_execution_always_passes_original_template_and_environment(
     tmp_path.chmod(0o700)
     frame = object.__new__(host.OriginalGPUHostExecution)
     frame.sandbox, frame.rpc_socket = object(), object()
+    frame.cri_capture = None  # TEST bypasses __init__; retain explicit legacy no-custody state.
     frame.application_image = object()  # TEST constructor composition only.
     frame.value = dict(
         rpc=dict(

@@ -3,7 +3,7 @@
 Reuse original services, source, leases, native inputs and RPC clients. Retain
 returned objects before subsequent IO; existing constructors own partial setup.
 No auto retry, allocation/fence/Ready inference,
-owned cleanup, new source/key/history/accountant or user-selected callback.
+owned cleanup, new source/key/store/accountant or user-selected callback.
 """
 
 import base64
@@ -332,8 +332,13 @@ def inputs(value):
                 "create_mode create_opaque_base64"
                 if deferred
                 else "create_template_base64 create_template_sha256"
-            ),
+            )
+            + (" request_custody" if "request_custody" in rpc else ""),
         )
+        if "request_custody" in rpc:
+            from gpu_platform_agent.runtime_host_cri_custody import PROFILE as CRI_CUSTODY
+
+            check(rpc["request_custody"] == CRI_CUSTODY)
         path_parts(rpc["path"])
         check(len(rpc["path"].encode()) <= 107)
         _pin(rpc["parent_pin"])
@@ -384,6 +389,7 @@ class OriginalGPUHostExecution:
         self.sandbox_target = self.application_target = None
         self.rpc_socket = self.created_id = None
         self.materialized_request = self.materialized_template = None
+        self.cri_capture = None
         self.stage = self.stage_pin = "new"
         self.kubelet_ingress = None
         self.pid, self.lock = os.getpid(), threading.Lock()
@@ -590,6 +596,11 @@ class OriginalGPUHostExecution:
         v, owner = self.value, self.runtime.owner
         check(owner is not None)
         rpc = v["rpc"]
+        if "request_custody" in rpc:
+            from gpu_platform_agent.runtime_host_cri_custody import OriginalHostCRICapture
+
+            self.cri_capture = OriginalHostCRICapture(self)
+            self._retain("cri_capture", self.cri_capture)
         check(self.runtime.process.execution_profile == "rootful-cni-v1")
         check(rpc["path"] == self.runtime.process.prefix + "/state/containerd.sock")
         check(v["network"]["directory"] == self.runtime.process.prefix + "/state/netns")
@@ -776,7 +787,7 @@ class OriginalGPUHostExecution:
         self._retain("rpc_socket", self.rpc_socket)
         self._stage("prepared")
 
-    def _run_sandbox(self):
+    def _run_sandbox(self, received_request=None):
         rpc = self.value["rpc"]
         raw = _bytes(rpc["sandbox_request_base64"], MAX_WIRE)
         self.sandbox_rpc = OriginalSandboxRPC(
@@ -788,6 +799,11 @@ class OriginalGPUHostExecution:
             **({"deferred_create": True} if self.deferred_create() else {}),
             runtime_environment=self.value["gpu"]["runtime_environment"],
             application_image=self.application_image,
+            **(
+                {"cri_capture": self.cri_capture, "received_request": received_request}
+                if self.cri_capture is not None
+                else {}
+            ),
             path=rpc["path"],
             parent_pin=_pin(rpc["parent_pin"]),
             socket_pin=self.rpc_socket,
@@ -800,7 +816,7 @@ class OriginalGPUHostExecution:
         self._stage("sandbox")
         return self.sandbox_target
 
-    def _create_container(self):
+    def _create_container(self, received_request=None):
         assert self.sandbox_target is not None and self.gpu is not None
         rpc = self.value["rpc"]
         raw = _bytes(rpc["sandbox_request_base64"], MAX_WIRE)
@@ -824,6 +840,11 @@ class OriginalGPUHostExecution:
             parent_pin=_pin(rpc["parent_pin"]),
             socket_pin=self.rpc_socket,
             timeout=rpc["timeout"],
+            **(
+                {"cri_capture": self.cri_capture, "received_request": received_request}
+                if self.cri_capture is not None
+                else {}
+            ),
         )
         self._retain("create_rpc", self.create_rpc)
         self.created_id = self.create_rpc.run()
@@ -833,10 +854,13 @@ class OriginalGPUHostExecution:
         self._stage("created")
         return self.created_id
 
-    def _start_container(self):
+    def _start_container(self, received_request=None):
         assert self.create_rpc is not None
         rpc = self.value["rpc"]
-        self.start_rpc = self.create_rpc.start(timeout=rpc["timeout"])
+        self.start_rpc = self.create_rpc.start(
+            timeout=rpc["timeout"],
+            **({"received_request": received_request} if self.cri_capture is not None else {}),
+        )
         self._retain("start_rpc", self.start_rpc)
         self.application_target = self.start_rpc.run()
         self._retain("application_target", self.application_target)
@@ -857,9 +881,10 @@ class OriginalGPUHostExecution:
                 self.failed = self.failed_pin = True
                 raise GPUHostExecutionError() from None
 
-    def run_sandbox(self, request):
+    def run_sandbox(self, request, *, received_request=None):
         """Predeclared exact bytes only; no incoming enrollment or retry."""
         check(self.pid == os.getpid())
+        check(self.cri_capture is not None or received_request is None)
         with self.lock:
             self._local()
             check(not self.failed and self.stage == "prepared")
@@ -867,14 +892,15 @@ class OriginalGPUHostExecution:
             check(request == _bytes(self.value["rpc"]["sandbox_request_base64"], MAX_WIRE))
             try:
                 self.current()
-                return self._run_sandbox()
+                return self._run_sandbox(received_request)
             except Exception:
                 self.failed = self.failed_pin = True
                 raise GPUHostExecutionError() from None
 
-    def create_container(self, request):
+    def create_container(self, request, *, received_request=None):
         """Legacy exact template or current program + approved opaque actual Create."""
         check(self.pid == os.getpid())
+        check(self.cri_capture is not None or received_request is None)
         with self.lock:
             self._local()
             check(not self.failed and self.stage == "sandbox")
@@ -894,14 +920,15 @@ class OriginalGPUHostExecution:
                 self.current()
                 if self.deferred_create():
                     self._materialize_create(request, template)
-                return self._create_container()
+                return self._create_container(received_request)
             except Exception:
                 self.failed = self.failed_pin = True
                 raise GPUHostExecutionError() from None
 
-    def start_container(self, request):
+    def start_container(self, request, *, received_request=None):
         """Use the SAME observed Create CID; no new Start policy or receipt."""
         check(self.pid == os.getpid())
+        check(self.cri_capture is not None or received_request is None)
         with self.lock:
             self._local()
             check(not self.failed and self.stage == "created")
@@ -911,7 +938,7 @@ class OriginalGPUHostExecution:
             )
             try:
                 self.current()
-                return self._start_container()
+                return self._start_container(received_request)
             except Exception:
                 self.failed = self.failed_pin = True
                 raise GPUHostExecutionError() from None

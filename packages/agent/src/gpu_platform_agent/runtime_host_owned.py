@@ -157,6 +157,15 @@ class OwnedHostRecovery:
         except Exception:
             raise HostOwnedRecoveryError() from None
 
+    def cri_view(self, execution_sha256):
+        """Private read-only first wire, never recreate/resend after restart."""
+        from gpu_platform_agent.runtime_host_cri_custody import owned_view
+
+        try:
+            return owned_view(self, execution_sha256)
+        except Exception:
+            raise HostOwnedRecoveryError() from None
+
 
 @contextmanager
 def restore_owned_host(

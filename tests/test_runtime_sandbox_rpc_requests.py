@@ -205,3 +205,75 @@ def test_deferred_Run_current_Pod_race_denied_before_original_effect(
             with pytest.raises(rpc.module.SandboxRPCError):
                 call.run()
             assert not effects and not obj.plan.attempted and obj.plan.target is None
+
+
+@pytest.mark.parametrize("failure", [None, "intent", "reply", "late-source", "post-intent-revoke"])
+def test_original_RPC_first_wire_durable_before_effect_and_lost_response(
+    setup, tmp_path, monkeypatch, failure
+):
+    import os
+
+    import grpc
+    from gpu_platform_agent.runtime_cri_peer import ShimIdentity
+    from gpu_platform_evidence.runtime_cri_wire import message
+    from runtime_gpu_reference_fixture import retained
+    from test_runtime_cri_request_order import reordered
+    from test_runtime_host_cri_custody import capture_for
+
+    c = enrich(setup)
+    target = setup["original"].target
+    j, plan = retained(tmp_path, target.scope, ShimIdentity.inspect_kernel(os.getpid()))
+    effects = []
+    try:
+        with rpc.original(setup) as (obj, root, _):
+            cap = capture_for(j, plan, target, sandbox=obj)
+            if failure == "post-intent-revoke":
+                original_begin = cap.begin
+
+                def revoke(*a, **kw):
+                    original_begin(*a, **kw)
+                    obj.closed = True  # Explicit TEST revocation after commit, before channel.
+
+                monkeypatch.setattr(cap, "begin", revoke)
+            first = reordered(c["pair"][0], message("RunPodSandboxRequest").DESCRIPTOR)
+
+            def handler(_raw, ctx):
+                assert j.host_cri_wire(cap.execution, "RunPodSandbox", "HostCRIIntent") == first
+                assert j.host_read()["unknown_request_outcome"]
+                effects.append("TEST-native-Run")
+                if failure == "reply":
+                    ctx.abort(grpc.StatusCode.UNAVAILABLE, "TEST reply lost")
+                answer = rpc.source(setup, obj)
+                if failure == "late-source":
+                    # A well-formed response is not independent source proof.
+                    obj.plan.target = None
+                return answer
+
+            def config(v):
+                values_for(v, c)
+                v.update(cri_capture=cap, received_request=first)
+
+            if failure == "intent":
+
+                def reject(*_a, **_k):
+                    raise OSError("TEST durable store unavailable")
+
+                monkeypatch.setattr(j, "host_cri_event", reject)
+            with rpc.server(obj, root, handler, change=config) as (values, _):
+                call = rpc.caller(values)
+                if failure is None:
+                    assert call.run() is obj.plan.target
+                else:
+                    with pytest.raises(rpc.module.SandboxRPCError):
+                        call.run()
+                with pytest.raises(rpc.module.SandboxRPCError):
+                    call.run()
+                assert len(effects) == (failure not in {"intent", "post-intent-revoke"})
+                assert j.host_read()["unknown_request_outcome"] == (
+                    failure in {"reply", "post-intent-revoke"}
+                )
+                if failure != "intent":
+                    assert j.host_cri_wire(cap.execution, "RunPodSandbox", "HostCRIIntent") == first
+                call.close()
+    finally:
+        j.close()

@@ -193,7 +193,13 @@ class _Custody:
 
 def inputs(value):
     value = json.loads(canonical(value))
-    shape(value, "profile startup actor expected_snapshot_sha256 permissions")
+    shape(
+        value,
+        "profile startup actor expected_snapshot_sha256 permissions"
+        + (" cri_execution_sha256" if "cri_execution_sha256" in value else ""),
+    )
+    if "cri_execution_sha256" in value:
+        sha(value["cri_execution_sha256"])
     check(value["profile"] == PROFILE)
     value["startup"] = _startup_inputs(value["startup"])[0]
     identity(value["actor"])
@@ -335,6 +341,19 @@ def execute(command, path):
         ) as owner:
             custody.current()
             summary["current_owned_verified"] = True
+            if "cri_execution_sha256" in value:
+                view = owner.cri_view(value["cri_execution_sha256"])
+                summary["original_cri_view"] = dict(
+                    execution_sha256=value["cri_execution_sha256"],
+                    request_sha256=[
+                        hashlib.sha256(raw).hexdigest()
+                        for raw in (view.sandbox_raw, view.create_raw, view.start_raw)
+                    ],
+                    signed_original_members_verified=True,
+                    execution_enabled=False,
+                    physical_release_verified=False,
+                    settlement_authorized=False,
+                )
             if command == "--cleanup-owned":
                 result = owner.cleanup()
                 summary["original_app_cleanup_recorded"] = result["original_app_cleanup_recorded"]

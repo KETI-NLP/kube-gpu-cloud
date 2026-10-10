@@ -57,6 +57,7 @@ class OriginalGPUStartRPC:
         socket_pin,
         timeout,
         creation=None,
+        received_request=None,
     ):
         self.pid, self.closed, self.attempted = os.getpid(), False, False
         self.lock = threading.Lock()  # One client attempt; callbacks never acquire it.
@@ -77,6 +78,15 @@ class OriginalGPUStartRPC:
             check(type(timeout) in {int, float} and 0 < timeout <= 60)
             self.owner, self.plan, self.lease = owner, plan, lease
             self.creation = creation
+            self.received_request = received_request
+            self.cri_capture = None if creation is None else creation.cri_capture
+            from gpu_platform_evidence.runtime_cri_wire import incoming_request
+
+            check(self.cri_capture is not None or received_request is None)
+            check(
+                received_request is None
+                or incoming_request(received_request, "StartContainerRequest") == request
+            )
             self.container_id, self.request, self.request_sha256 = (
                 container_id,
                 request,
@@ -102,6 +112,8 @@ class OriginalGPUStartRPC:
             self.owner,
             self.plan,
             self.lease,
+            self.cri_capture,
+            self.received_request,
             self.container_id,
             self.request,
             self.request_sha256,
@@ -166,6 +178,11 @@ class OriginalGPUStartRPC:
                     self.current()
                     check(self.lease._start_rpc is self)
                     check(self.owner.running.locked() and self.owner.accept_ready.is_set())
+                    if self.cri_capture is not None:
+                        self.cri_capture.begin(
+                            "StartContainer", self.request, self.received_request
+                        )
+                        self.current()
                     with grpc.insecure_channel(
                         "unix:" + self.path,
                         options=[
@@ -181,6 +198,8 @@ class OriginalGPUStartRPC:
                             wait_for_ready=False,
                         )
                     start_response(raw)
+                    if self.cri_capture is not None:
+                        self.cri_capture.result("StartContainer", raw)
                     self.current()
                     plan = self.plan
                     check(

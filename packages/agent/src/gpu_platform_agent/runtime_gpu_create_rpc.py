@@ -54,6 +54,8 @@ class OriginalGPUCreateRPC:
         parent_pin,
         socket_pin,
         timeout,
+        cri_capture=None,
+        received_request=None,
     ):
         self.pid, self.closed, self.attempted = os.getpid(), False, False
         self.lock = threading.Lock()
@@ -72,6 +74,17 @@ class OriginalGPUCreateRPC:
             self.owner, self.plan, self.lease = owner, plan, plan.creation_lease
             self.sandbox_id, self.sandbox_request = sandbox_id, sandbox_request
             self.request, self.request_sha256 = request, request_sha256
+            from gpu_platform_evidence.runtime_cri_wire import incoming_request
+
+            from gpu_platform_agent.runtime_host_cri_custody import OriginalHostCRICapture
+
+            check(cri_capture is None or type(cri_capture) is OriginalHostCRICapture)
+            check(cri_capture is not None or received_request is None)
+            check(
+                received_request is None
+                or incoming_request(received_request, "CreateContainerRequest") == request
+            )
+            self.cri_capture, self.received_request = cri_capture, received_request
             self.path, self.parent_pin, self.socket_pin, self.timeout = (
                 path,
                 parent_pin,
@@ -96,6 +109,8 @@ class OriginalGPUCreateRPC:
             self.sandbox_request,
             self.request,
             self.request_sha256,
+            self.cri_capture,
+            self.received_request,
             self.path,
             self.parent_pin,
             self.socket_pin,
@@ -112,6 +127,9 @@ class OriginalGPUCreateRPC:
 
     def current(self):
         check(self.pid == os.getpid() and not self.closed and self.policy == self._policy())
+        if self.cri_capture is not None:
+            self.cri_capture.current()
+            check(self.cri_capture.frame.gpu.owner is self.owner)
         self.owner._current()
         check(self.owner.plan is self.plan and self.plan.creation_lease is self.lease)
         check(self.owner.published is not None)
@@ -162,6 +180,11 @@ class OriginalGPUCreateRPC:
                         and self.owner.running.locked()
                         and self.owner.accept_ready.is_set()
                     )
+                    if self.cri_capture is not None:
+                        self.cri_capture.begin(
+                            "CreateContainer", self.request, self.received_request
+                        )
+                        self.current()
                     with grpc.insecure_channel(
                         "unix:" + self.path,
                         options=[
@@ -179,16 +202,19 @@ class OriginalGPUCreateRPC:
                     self.current()
                     check(not self.plan.attempted and self.lease._bound is None)
                     self.lease.retain_create_response(self, raw)
+                    if self.cri_capture is not None:
+                        self.cri_capture.result("CreateContainer", raw)
                     return self.lease._created[1]
         except Exception:
             raise GPUCreateRPCError() from None
 
-    def start(self, *, timeout):
+    def start(self, *, timeout, received_request=None):
         """Same destination/lease; derive only the routing CID, never a policy."""
         from gpu_platform_agent.runtime_gpu_rpc import OriginalGPUStartRPC
 
         check(self.pid == os.getpid())
         try:
+            check(self.cri_capture is not None or received_request is None)
             self.current()
             check(self.lease._create_rpc is self and self.lease._created is not None)
             cid = self.lease._created[1]
@@ -205,6 +231,7 @@ class OriginalGPUCreateRPC:
                 socket_pin=self.socket_pin,
                 timeout=timeout,
                 creation=self,
+                **({"received_request": received_request} if self.cri_capture is not None else {}),
             )
         except Exception:
             raise GPUCreateRPCError() from None

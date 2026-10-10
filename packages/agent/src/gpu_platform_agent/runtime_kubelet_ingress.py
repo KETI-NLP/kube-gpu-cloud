@@ -254,12 +254,13 @@ class OriginalKubeletIngress:
                     self.current()
                     return response
                 frame = self.execution
+                received = {"received_request": raw} if frame.cri_capture is not None else {}
                 if method == METHODS[0]:
-                    frame.run_sandbox(canonical)
+                    frame.run_sandbox(canonical, **received)
                 elif method == METHODS[1]:
-                    frame.create_container(canonical)
+                    frame.create_container(canonical, **received)
                 else:
-                    frame.start_container(canonical)
+                    frame.start_container(canonical, **received)
                 response = self._response(method)
                 self.responses[method] = (raw, response)
                 self.responses_pin = tuple(self.responses.items())

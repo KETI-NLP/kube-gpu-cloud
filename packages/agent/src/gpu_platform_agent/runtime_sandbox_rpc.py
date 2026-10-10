@@ -91,6 +91,8 @@ class OriginalSandboxRPC:
         runtime_environment=None,
         application_image=None,
         deferred_create=False,
+        cri_capture=None,
+        received_request=None,
     ):
         self.pid, self.closed, self.attempted = os.getpid(), False, False
         self.lock = threading.Lock()  # One attempt only, never held by source callbacks.
@@ -116,6 +118,17 @@ class OriginalSandboxRPC:
 
             check(type(deferred_create) is bool)
             self.deferred_create = deferred_create
+            from gpu_platform_evidence.runtime_cri_wire import incoming_request
+
+            from gpu_platform_agent.runtime_host_cri_custody import OriginalHostCRICapture
+
+            check(cri_capture is None or type(cri_capture) is OriginalHostCRICapture)
+            check(cri_capture is not None or received_request is None)
+            check(
+                received_request is None
+                or incoming_request(received_request, "RunPodSandboxRequest") == request
+            )
+            self.cri_capture, self.received_request = cri_capture, received_request
             if deferred_create:
                 check(container_template is None and application_image is not None)
                 check(
@@ -180,6 +193,8 @@ class OriginalSandboxRPC:
             self.application_image,
             self.application_image_pin,
             self.deferred_create,
+            self.cri_capture,
+            self.received_request,
             self.path,
             self.parent_pin,
             self.socket_pin,
@@ -190,6 +205,12 @@ class OriginalSandboxRPC:
 
     def current(self):
         check(self.pid == os.getpid() and not self.closed and self.policy == self._policy())
+        if self.cri_capture is not None:
+            self.cri_capture.current()
+            check(
+                self.cri_capture.frame.sandbox is self.service
+                and self.cri_capture.target == self.target
+            )
         self.service.current()
         self.lease.check_service(self.service.creator, self.service.daemon_handle, self.target)
         check(self.service.factory["creation_lease"] is self.lease)
@@ -279,6 +300,9 @@ class OriginalSandboxRPC:
                         self.current()  # Fresh source/owner before actual RPC, not cached metadata.
                     check(self.service.thread is not None and self.service.thread.is_alive())
                     self.attempted = True  # Before channel/RPC I/O; no retry on response loss.
+                    if self.cri_capture is not None:
+                        self.cri_capture.begin("RunPodSandbox", self.request, self.received_request)
+                        self.current()  # Durable write is not a cached permission grant.
                     with grpc.insecure_channel(
                         "unix:" + self.path,
                         options=[
@@ -292,6 +316,8 @@ class OriginalSandboxRPC:
                             self.request, timeout=self.timeout, wait_for_ready=False
                         )
                     cid = sandbox_response(raw)
+                    if self.cri_capture is not None:
+                        self.cri_capture.result("RunPodSandbox", raw)
                     self.current()
                     plan = self.service.plan
                     check(

@@ -1,4 +1,23 @@
-# v0.514 현재 — 미래 Create 선요구 제거·현재 프로그램과 opaque 검증
+# v0.515 현재 — 첫 CRI 원문 내구 보존·기존 signed Owned 대조
+
+[설계·계약](runtime-host-cri-custody-v0515.md)/[검증](../evidence/runtime-host-cri-custody-v0515-2026-10-11.json).
+명시적 opt-in으로 최초 Run/Create/Start wire·응답을 **기존 S1 SQLite**에 원자 보존한다.
+원래 intent commit→현재 RPC 권한 재검사→한 번 전달·field-order 최초 bytes 유지·응답/ACK 유실 Unknown 무재전송이다.
+별도 프로세스 raw reopen·fork/파일 교체/불변 chain·32 worker 경쟁과 실제 로컬 Go/gRPC/pidfd·concrete lease/source를 시험했다.
+기존 signed CPU/GPU 공동 Owned 복구에서 actual member/CID·양쪽 현재 중앙 권한을 재검사하고 공식 CLI는 SHA만 출력한다.
+host/native/Pod/권한 긍정은 TEST이며 actual cluster/host/GPU/물리 반환/정산·전체 CRI endpoint 복구 수용은 아니다.
+관련31파일 **1,169개 고유 사례 검증**·신규56다. 최초1,169 실행은1,168 통과/1 실패였고 TEST fixture1줄 보정 후 영향70 수집/실행/통과다.
+제품 코드/다른 시험 불변 SHA·AST와 case ID를 대조했다. 실제1,239 실행/1,238 통과·초기 실패1 보존·중복 통과 합산0·각 실행 경고2·fresh /tmp PG 종료/제거다.
+전체538파일 **14,726 수집만/전수 실행0**·source1458/기존1443 unchanged/native70·SQL/lock63/원본11/frozen45/history/직전private38 SHA 보존이다.
+초기 TEST import/fixture parameter/tuple-list 오류와 누락 no-custody 필드 실패를 보존한다. fixture 보정 뒤31파일 전체 재실행은 하지 않았다.
+**full Run 및 actual group/attempt/Pod UID 선요구는 남음·개발 v515는 아직 미설치**·이번 실제 cluster/host/source CAS/DB/GPU mutation0이다.
+**다음 P1-O3 개발·시험:** 인증된 최초 Run/actual member의 효과 전 결속·full Run 선요구 제거·실패/경쟁/재시작과 독립 runtime opaque 검증이다.
+이번 내구 원문/Owned view를 전체 endpoint scoped 조회·중지 복구로 연결하고 coherent offline whole/current source를 공급한다.
+승인 workstation1 checked 전환/first whole/조건부 원복→양 arch CNI-NP/GPU·독립 raw/headACK/current/물리 반환·기존 비영 정산/멀티노드다.
+그 뒤 같은 P2 공식 offline/API·CLI·worker 사용자·장애·재시작→P3 배포/복구/RC/최종 전수 회귀다.
+승인 범위 재질문·완료 catalog/설치 반복0·보존35DB/기존 pilot DB 접속0·Unknown 강제 해제·추가 회계기·목표 축소0·첫 배포판 미완료다.
+
+# v0.514 이력 — 미래 Create 선요구 제거·현재 프로그램과 opaque 검증
 
 [설계·계약](runtime-deferred-create-v0514.md)/[검증](../evidence/runtime-deferred-create-v0514-2026-10-11.json).
 명시적 deferred 모드로 미래 full Create 대신 독립 승인 opaque residue와 기존 중앙 프로그램·현재 Pod 검사를 연결했다.

@@ -275,6 +275,12 @@ class S1InstallJournal:
                 and head == digest({"previous_hash": before, "body": event}),
                 "S1InstallJournalCorrupt",
             )
+            if event.get("phase") in {"HostCRIIntent", "HostCRIResult"}:
+                from gpu_platform_agent.runtime_host_cri_custody import event as cri_event
+
+                cri_event(event, host, self.header)
+                previous = head
+                continue
             if event.get("phase") in {
                 "NodeParentStopIntent",
                 "NodeParentStopJob",
@@ -444,8 +450,143 @@ class S1InstallJournal:
     @staticmethod
     def _host_unknown(host):
         from gpu_platform_agent.runtime_gpu_host_daemon import unknown
+        from gpu_platform_agent.runtime_host_cri_custody import unknown as cri_unknown
 
-        return unknown(host)
+        return unknown(host) or cri_unknown(host)
+
+    def host_cri_event(self, plan, execution_sha256, member, method, phase, raw):
+        """Private first wire before RPC, same immutable SQLite/atomic writer.
+
+        Exact duplicate is historical only, not a permission to resend. New
+        events are validated against the complete original history in the same
+        transaction. Worker views never create/rebase a database or key.
+        """
+        check(not self.read_only, "S1InstallJournalReadOnly")
+        check(os.getpid() == self.origin_pid, "S1InstallReadViewForked")
+        check(
+            self.read_view_pin
+            == (digest(self.read_view_args), digest(self.header), self._file_pin()),
+            "S1InstallReadViewChanged",
+        )
+        if threading.get_ident() != self.origin_thread:
+            view = object.__new__(S1InstallJournal)
+            view.__dict__ = self.__dict__.copy()
+            view.origin_thread = threading.get_ident()
+            view.c = sqlite3.connect(
+                (self.directory / "s1-install.sqlite").as_uri() + "?mode=rw",
+                timeout=5,
+                isolation_level=None,
+                uri=True,
+            )
+            try:
+                view.c.execute("PRAGMA synchronous=EXTRA")
+                result = view.host_cri_event(plan, execution_sha256, member, method, phase, raw)
+            finally:
+                view.close()
+            check(
+                self.read_view_pin
+                == (digest(self.read_view_args), digest(self.header), self._file_pin()),
+                "S1InstallReadViewChanged",
+            )
+            return result
+        from gpu_platform_agent.runtime_host_cri_custody import PHASES, encoded, event
+
+        check(phase in PHASES and type(raw) is bytes, "S1HostCRIInvalid")
+        value = json.loads(
+            canonical(
+                dict(
+                    phase=phase,
+                    plan=plan,
+                    execution_sha256=execution_sha256,
+                    member=member,
+                    method=method,
+                    wire_base64=encoded(raw),
+                )
+            )
+        )
+        self.c.execute("BEGIN IMMEDIATE")
+        try:
+            _, host, head = self._validate_full()
+            old = [
+                json.loads(row[0])
+                for row in self.c.execute("SELECT body FROM events ORDER BY seq")
+                if json.loads(row[0]).get("phase") == phase
+                and json.loads(row[0]).get("execution_sha256") == execution_sha256
+                and json.loads(row[0]).get("method") == method
+            ]
+            if old:
+                check(old == [value], "S1HostCRIConflict")
+                result = "AlreadyRecorded"
+            else:
+                event(value, host, self.header)
+                self._append(value, head)
+                result = "Recorded"
+            self._validate_full()
+            check(
+                self.read_view_pin
+                == (digest(self.read_view_args), digest(self.header), self._file_pin()),
+                "S1InstallReadViewChanged",
+            )
+            self.c.commit()
+            return result
+        except BaseException:
+            self.c.rollback()
+            raise
+
+    def host_cri_wire(self, execution_sha256, method, phase):
+        """Explicit PRIVATE raw lookup only; status/read never expose env/wire.
+
+        No intent completion, discovery or native/current permission. Validate
+        the original entire chain and store identity before and after reading.
+        """
+        from gpu_platform_evidence.node_observation import sha
+
+        from gpu_platform_agent.runtime_host_cri_custody import METHODS, PHASES, decoded
+
+        sha(execution_sha256)
+        check(method in METHODS and phase in PHASES, "S1HostCRIInvalid")
+        check(os.getpid() == self.origin_pid, "S1InstallReadViewForked")
+        check(
+            self.read_view_pin
+            == (digest(self.read_view_args), digest(self.header), self._file_pin()),
+            "S1InstallReadViewChanged",
+        )
+        if threading.get_ident() != self.origin_thread:
+            reader = S1InstallJournal(**self.read_view_args, read_only=True)
+            try:
+                check(reader.read_view_pin == self.read_view_pin, "S1InstallReadViewChanged")
+                result = reader.host_cri_wire(execution_sha256, method, phase)
+            finally:
+                reader.close()
+            check(
+                self.read_view_pin
+                == (digest(self.read_view_args), digest(self.header), self._file_pin()),
+                "S1InstallReadViewChanged",
+            )
+            return result
+        self.c.execute("BEGIN")
+        try:
+            self._validate_full()
+            values = [
+                json.loads(row[0])
+                for row in self.c.execute("SELECT body FROM events ORDER BY seq")
+                if json.loads(row[0]).get("phase") == phase
+                and json.loads(row[0]).get("execution_sha256") == execution_sha256
+                and json.loads(row[0]).get("method") == method
+            ]
+            check(len(values) <= 1, "S1HostCRIConflict")
+            raw = None if not values else decoded(values[0]["wire_base64"])
+            self._validate_full()
+            check(
+                self.read_view_pin
+                == (digest(self.read_view_args), digest(self.header), self._file_pin()),
+                "S1InstallReadViewChanged",
+            )
+            self.c.commit()
+            return raw
+        except BaseException:
+            self.c.rollback()
+            raise
 
     def host_gpu_reference(self, plan, reference=None, *, expected_inventory_sha256=None):
         """Pre-effect reference/closed cutoff in SAME store; no schema/init/key.

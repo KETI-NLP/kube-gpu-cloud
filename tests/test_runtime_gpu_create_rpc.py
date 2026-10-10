@@ -145,6 +145,101 @@ def test_original_Create_then_Start_same_custody_and_metadata_restart(planned):
         assert effects == [values["request"]]
 
 
+@pytest.mark.parametrize("lost", [None, "CreateContainer", "StartContainer", "intent"])
+def test_concrete_Create_Start_same_private_first_wire_custody(
+    planned, tmp_path, monkeypatch, lost
+):
+    import os
+
+    from gpu_platform_agent.runtime_cri_peer import ShimIdentity
+    from runtime_gpu_reference_fixture import retained
+    from test_runtime_cri_request_order import reordered
+    from test_runtime_host_cri_custody import capture_for
+
+    effects = []
+    from gpu_platform_agent.runtime_sandbox_member import SandboxMemberTarget
+
+    native = planned[0][0]
+    target = SandboxMemberTarget(
+        native.binding,
+        native.group_id,
+        native.generation,
+        native.rank,
+        native.boot_id,
+        native.pod_uid,
+        native.start_before,
+    )
+    j, host_plan = retained(tmp_path, target.scope, ShimIdentity.inspect_kernel(os.getpid()))
+    try:
+        with enrollment.enrollment_setup(planned, coordinated=True) as (plan, owner, records, *_):
+            owner.publish()
+            cap = capture_for(j, host_plan, target, gpu=SimpleNamespace(owner=owner))
+
+            def create(raw, ctx):
+                assert (
+                    j.host_cri_wire(cap.execution, "CreateContainer", "HostCRIIntent") is not None
+                )
+                effects.append("CreateContainer")
+                if lost == "CreateContainer":
+                    ctx.abort(grpc.StatusCode.UNAVAILABLE, "TEST lost Create")
+                return response(planned)
+
+            def begin(raw, ctx):
+                assert j.host_cri_wire(cap.execution, "StartContainer", "HostCRIIntent") == raw
+                effects.append("StartContainer")
+                if lost == "StartContainer":
+                    ctx.abort(grpc.StatusCode.UNAVAILABLE, "TEST lost Start")
+                return start.source(planned, records)
+
+            with server(owner, planned, create, start_handler=begin) as (values, receipt, _):
+                cap.begin("RunPodSandbox", values["sandbox_request"])
+                cap.result(
+                    "RunPodSandbox",
+                    wire(message("RunPodSandboxResponse")(pod_sandbox_id=receipt["sandbox_id"])),
+                )
+                first = reordered(values["request"], message("CreateContainerRequest").DESCRIPTOR)
+                values.update(cri_capture=cap, received_request=first)
+                if lost == "intent":
+                    monkeypatch.setattr(
+                        j,
+                        "host_cri_event",
+                        lambda *_a, **_k: (_ for _ in ()).throw(OSError("TEST no store")),
+                    )
+                with enrollment.supply_f.serving(owner):
+                    rpc = module.OriginalGPUCreateRPC(**values)
+                    if lost in {"CreateContainer", "intent"}:
+                        with pytest.raises(module.GPUCreateRPCError):
+                            rpc.run()
+                    else:
+                        assert rpc.run() == native.container_id
+                        sender = rpc.start(
+                            timeout=30,
+                            received_request=wire(
+                                message("StartContainerRequest")(container_id=native.container_id)
+                            ),
+                        )
+                        if lost == "StartContainer":
+                            with pytest.raises(GPUStartRPCError):
+                                sender.run()
+                        else:
+                            assert sender.run() is plan.target
+                    with pytest.raises(module.GPUCreateRPCError):
+                        rpc.run()
+                    assert effects == (
+                        []
+                        if lost == "intent"
+                        else ["CreateContainer"]
+                        if lost == "CreateContainer"
+                        else ["CreateContainer", "StartContainer"]
+                    )
+                    assert j.host_read()["unknown_request_outcome"] == (
+                        lost in {"CreateContainer", "StartContainer"}
+                    )
+                    rpc.close()
+    finally:
+        j.close()
+
+
 def test_32_Create_calls_two_clients_one_IO_no_coordinator_poison(planned):
     effects = []
     with enrollment.enrollment_setup(planned, coordinated=True) as (plan, owner, *_):
