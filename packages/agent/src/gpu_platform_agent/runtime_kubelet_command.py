@@ -368,7 +368,15 @@ class OriginalKubeletResources:
         self.close()
 
 
-def run(command, path, *, route_directory=None, kubelet_fd=None, kubelet_identity=None):
+def run(
+    command,
+    path,
+    *,
+    route_directory=None,
+    kubelet_fd=None,
+    kubelet_identity=None,
+    original_kubelet=None,
+):
     runtime = execution = owner = thread = view = None
     previous = {}
     errors = []
@@ -378,6 +386,14 @@ def run(command, path, *, route_directory=None, kubelet_fd=None, kubelet_identit
         handoff_args = (route_directory, kubelet_fd, kubelet_identity)
         check(all(v is None for v in handoff_args) or all(v is not None for v in handoff_args))
         check(command != ACTIVATE_CHECKED or route_directory is not None)
+        check(
+            original_kubelet is None
+            or (
+                command == "--serve-kubelet"
+                and route_directory is None
+                and type(original_kubelet) is KernelProcessHandle
+            )
+        )
         with ExitStack() as stack:
             custody = _Custody(stack)
             raw = decode_json(custody.retain(path, 2 * 1024**2), PROFILE)
@@ -386,6 +402,7 @@ def run(command, path, *, route_directory=None, kubelet_fd=None, kubelet_identit
             raw = resolve_startup(raw, custody, command)
             value, startup, options, policy = inputs(raw)
             declared_profile = value["profile"]
+            check(original_kubelet is None or declared_profile == WHOLE_BOUND_PROFILE)
             handoff = fresh = None
             if route_directory is not None:
                 from gpu_platform_agent.runtime_kubelet_transition import (
@@ -514,7 +531,13 @@ def run(command, path, *, route_directory=None, kubelet_fd=None, kubelet_identit
                         value,
                         custody,
                         primary=primary,
-                        **({"kubelet_handle": fresh} if handoff is not None else {}),
+                        **(
+                            {"kubelet_handle": fresh}
+                            if handoff is not None
+                            else {"kubelet_handle": original_kubelet}
+                            if original_kubelet is not None
+                            else {}
+                        ),
                     )
                 )
                 value = resources.inherited()

@@ -1,0 +1,381 @@
+"""Trusted installer parent for ONE original first frontend producer.
+
+No PID1 FDstore, arbitrary process runner, auto restart or native authority.
+Original independent kubelet/primary handles and approved private custody stay
+in the parent. Existing signed Owned recovery consumes retained copies only.
+"""
+
+import json
+import os
+import select
+import signal
+import socket
+import subprocess
+import sys
+import threading
+from contextlib import ExitStack
+from dataclasses import asdict
+
+from gpu_platform_evidence import canonical
+
+from gpu_platform_agent.runtime_cri_peer import KernelProcessHandle, ShimIdentity
+from gpu_platform_agent.runtime_gpu_host_plan import identity
+from gpu_platform_agent.runtime_host_owned_command import _Custody
+from gpu_platform_agent.runtime_kubelet_command import (
+    WHOLE_BOUND_PROFILE,
+    check_first_inputs,
+    inputs,
+)
+from gpu_platform_agent.runtime_kubelet_fd_custody import OriginalFrontendCustodian, check
+from gpu_platform_agent.runtime_kubelet_frontend import envelope, primary_pin
+from gpu_platform_agent.runtime_sandbox_rpc import DaemonGRPCSocketPin
+from gpu_platform_agent.scoped_runc import DirectoryPin, file_identity, opened, path_parts
+
+_BOOTSTRAP = """import ctypes,os,sys
+lib=ctypes.CDLL(None,use_errno=True)
+if lib.prctl(38,1,0,0,0)!=0: raise RuntimeError('OriginalFrontendManagerRejected')
+if os.read(0,1)!=b'1': raise RuntimeError('OriginalFrontendManagerRejected')
+os.close(0)
+from gpu_platform_agent.runtime_kubelet_manager import serve_original_child
+raise SystemExit(serve_original_child(*sys.argv[1:]))
+"""
+
+
+def serve_original_child(path, control_path, control_pin, kubelet_fd, route_directory):
+    """Product entry only; fixed argv/data, never a caller selected callable."""
+    from gpu_platform_agent.runtime_kubelet_command import run
+    from gpu_platform_agent.runtime_kubelet_fd_custody import authenticated
+    from gpu_platform_agent.strict_json import decode_json
+
+    with ExitStack() as stack:
+        custody = _Custody(stack)
+        value = inputs(decode_json(custody.retain(path, 2 * 1024**2), WHOLE_BOUND_PROFILE))[0]
+        custody.approve(identity(value["actor"]))
+        publication = value["resource_publication"]
+        manager = stack.enter_context(
+            KernelProcessHandle(
+                identity(publication["manager_identity"]), kernel_fd=publication["manager_fd"]
+            )
+        )
+        kubelet = stack.enter_context(
+            KernelProcessHandle(identity(value["kubelet"]["identity"]), kernel_fd=int(kubelet_fd))
+        )
+        channel = stack.enter_context(socket.socket(fileno=publication["fd"]))
+        parent = DirectoryPin(**value["listener"]["parent_pin"])
+        leaf = DaemonGRPCSocketPin(**decode_json(control_pin.encode(), "control socket pin"))
+
+        def current():
+            custody.current()
+            manager.inspect()
+            kubelet.inspect()
+            with opened(control_path.rsplit("/", 1)[0], directory=True) as fd:
+                parent.matches(fd)
+                leaf.matches(fd, control_path.rsplit("/", 1)[1])
+
+        current()
+        channel.settimeout(5)  # Own exclusively inherited unconnected endpoint.
+        channel.connect(control_path)
+        authenticated(channel, manager)
+        current()
+        if route_directory:
+            return run(
+                "--serve-kubelet",
+                path,
+                route_directory=route_directory,
+                kubelet_fd=kubelet.fd,
+                kubelet_identity=value["kubelet"]["identity"],
+            )
+        return run("--serve-kubelet", path, original_kubelet=kubelet)
+
+
+class OriginalKubeletManager:
+    """Already approved installer SELF; first attempt never becomes a restart.
+
+    start() returns retained metadata, NOT native readiness. Parent-created
+    gated child is independently pinned before it connects. Child receives
+    only fixed original inputs, then uses the official first serve/current/S1
+    path. Parent retains copies even after publication ACK loss/producer death.
+    """
+
+    def __init__(
+        self,
+        value,
+        custody,
+        *,
+        kubelet,
+        primary,
+        publication_path,
+        child_inputs_file,
+        route_directory=None,
+    ):
+        check(type(custody) is _Custody and type(kubelet) is KernelProcessHandle)
+        value = inputs(value)[0]
+        check(value["profile"] == WHOLE_BOUND_PROFILE and "resource_publication" not in value)
+        check(custody.actor == identity(value["actor"]))
+        check(kubelet.inspect() == identity(value["kubelet"]["identity"]))
+        check(primary_pin(primary)[-1] == identity(value["primary"]["identity"]))
+        check_first_inputs(value, custody, primary=primary, kubelet_handle=kubelet)
+        self.directory = value["listener"]["path"].rsplit("/", 1)[0]
+        self.parent = DirectoryPin(**value["listener"]["parent_pin"])
+        for path in (publication_path, child_inputs_file):
+            path_parts(path)
+            check(path.rsplit("/", 1)[0] == self.directory)
+        check(len(publication_path.encode()) <= 107)
+        check(len({publication_path, child_inputs_file, value["listener"]["path"]}) == 3)
+        if route_directory is not None:
+            path_parts(str(route_directory))
+        self.route_directory = None if route_directory is None else str(route_directory)
+        self.value, self.custody, self.kubelet, self.primary = value, custody, kubelet, primary
+        self.publication_path, self.child_inputs_file = publication_path, child_inputs_file
+        self.pid, self.lock, self.stack = os.getpid(), threading.RLock(), ExitStack()
+        self.record = canonical(value)
+        self.attempted = self.closed = self.stop_attempted = False
+        self.child = self.raw_pidfd = self.publisher = self.receiver = self.control = None
+        self.control_pin = None
+        self.origin = primary_pin(primary)
+        self.policy = self._policy()
+        self.current()
+
+    def _policy(self):
+        return (
+            self.record,
+            self.custody,
+            self.kubelet,
+            self.primary,
+            self.origin,
+            self.parent,
+            self.directory,
+            self.publication_path,
+            self.child_inputs_file,
+            self.route_directory,
+            self.pid,
+            self.lock,
+            self.stack,
+        )
+
+    @property
+    def resources(self):
+        return None if self.receiver is None else self.receiver.resources
+
+    def current(self):
+        check(not self.closed and self.pid == os.getpid())
+        check(self.policy == self._policy() and canonical(self.value) == self.record)
+        self.custody.current()
+        check(self.kubelet.inspect() == identity(self.value["kubelet"]["identity"]))
+        check(primary_pin(self.primary) == self.origin)
+        with opened(self.directory, directory=True) as fd:
+            self.parent.matches(fd)
+            if self.control_pin is not None:
+                self.control_pin.matches(fd, self.publication_path.rsplit("/", 1)[1])
+        if self.resources is not None:
+            self.resources.current()  # Never require live producer after publication.
+
+    def _private_inputs(self, value):
+        raw = canonical(value)
+        with opened(self.directory, directory=True) as directory:
+            self.parent.matches(directory)
+            fd = os.open(
+                self.child_inputs_file.rsplit("/", 1)[1],
+                os.O_WRONLY | os.O_CREAT | os.O_EXCL | os.O_NOFOLLOW | os.O_CLOEXEC,
+                0o600,
+                dir_fd=directory,
+            )
+            try:
+                data = memoryview(raw)
+                while data:
+                    count = os.write(fd, data)
+                    check(count > 0)
+                    data = data[count:]
+                os.fsync(fd)
+                pin = file_identity(os.fstat(fd))
+                self.parent.matches(directory)
+                check(file_identity(os.stat(self.child_inputs_file, follow_symlinks=False)) == pin)
+                os.fsync(directory)
+            finally:
+                os.close(fd)
+        check(self.custody.retain(self.child_inputs_file, 2 * 1024**2) == raw)
+
+    def start(self):
+        check(self.pid == os.getpid())
+        try:
+            return self._start()
+        finally:
+            # EOF is a deny-only pre-entry gate on EVERY failure, including
+            # pidfd/identity/private-input failure before publication. Never
+            # leave an untracked newly spawned installer waiting for permission.
+            if self.child is not None and self.child.stdin is not None:
+                self.child.stdin.close()
+
+    def _start(self):
+        check(self.pid == os.getpid())  # Before inherited lock.
+        with self.lock:
+            self.current()
+            check(not self.attempted)
+            self.attempted = True  # BEFORE first metadata bind/spawn; no retries.
+            self.control = self.stack.enter_context(
+                socket.socket(socket.AF_UNIX, socket.SOCK_SEQPACKET)
+            )
+            self.control.bind(self.publication_path)  # Existing inode rejects, never unlink.
+            os.chmod(self.publication_path, 0o600, follow_symlinks=False)
+            self.control_pin = DaemonGRPCSocketPin.capture(self.publication_path, self.parent)
+            self.control.listen(1)
+            self.control.settimeout(5)
+            self.bounding = envelope(self.pid)
+            check(self.bounding[b"CapInh"] == self.bounding[b"CapAmb"] == 0)
+            with socket.socket(socket.AF_UNIX, socket.SOCK_SEQPACKET) as endpoint:
+                self.current()
+                self.child = subprocess.Popen(
+                    [
+                        sys.executable,
+                        "-I",
+                        "-B",
+                        "-c",
+                        _BOOTSTRAP,
+                        self.child_inputs_file,
+                        self.publication_path,
+                        canonical(asdict(self.control_pin)).decode(),
+                        str(self.kubelet.fd),
+                        self.route_directory or "",
+                    ],
+                    stdin=subprocess.PIPE,
+                    stdout=subprocess.DEVNULL,
+                    stderr=subprocess.DEVNULL,
+                    env={"LANG": "C", "GOMAXPROCS": "2"},
+                    pass_fds=(
+                        endpoint.fileno(),
+                        self.custody.handle.fd,
+                        self.kubelet.fd,
+                        self.primary[0].fileno(),
+                        self.primary[1].fd,
+                    ),
+                    close_fds=True,
+                )
+                self.spawned_child = self.child
+                # Explicit own Popen child only; never identify the first client.
+                self.raw_pidfd = os.pidfd_open(self.child.pid, 0)
+                info = os.fstat(self.raw_pidfd)
+                self.child_pin = self.child, self.raw_pidfd, file_identity(info)
+                original = ShimIdentity.inspect_kernel(self.child.pid)
+                manager = self.custody.actor
+                check(original.parent_pid == self.pid)
+                check(
+                    all(
+                        getattr(original, k) == getattr(manager, k)
+                        for k in (
+                            "boot_id",
+                            "uid",
+                            "gid",
+                            "executable_sha256",
+                            "cgroup",
+                            "namespaces",
+                        )
+                    )
+                )
+                self.publisher = self.stack.enter_context(
+                    KernelProcessHandle(original, kernel_fd=self.raw_pidfd)
+                )
+                self.receiver = OriginalFrontendCustodian(
+                    self.custody,
+                    self.publisher,
+                    kubelet=self.kubelet,
+                    primary=self.primary,
+                    path=self.value["listener"]["path"],
+                    parent_pin=self.parent,
+                )
+                value = json.loads(self.record)
+                value["actor"] = asdict(
+                    original
+                )  # FIRST child declaration only, not signed history.
+                value["resource_publication"] = dict(
+                    fd=endpoint.fileno(),
+                    manager_fd=self.custody.handle.fd,
+                    manager_identity=asdict(manager),
+                )
+                self._private_inputs(inputs(value)[0])
+                self.current()
+                assert self.child.stdin is not None
+                self.child.stdin.write(b"1")
+                self.child.stdin.flush()
+                self.child.stdin.close()
+            channel, _ = self.control.accept()
+            with channel:
+                self.publisher.inspect()
+                fields = envelope(self.child.pid)
+                check(fields[b"NoNewPrivs"] == 1)
+                check(
+                    all(
+                        fields[k] == self.bounding[k]
+                        for k in (
+                            b"CapEff",
+                            b"CapPrm",
+                            b"CapInh",
+                            b"CapBnd",
+                            b"CapAmb",
+                        )
+                    )
+                )
+                self.current()
+                held = self.receiver.accept(channel)
+            self.current()
+            return held  # Metadata copies only; child may still fail before S1/native.
+
+    def observe(self, *, milliseconds=0):
+        check(self.pid == os.getpid() and not self.closed)
+        check(type(milliseconds) is int and 0 <= milliseconds <= 5000)
+        check(self.child is not None and self.child is self.spawned_child)
+        assert self.child is not None
+        if self.raw_pidfd is None:
+            # Only our known Popen waitpid after denied bootstrap EOF, never
+            # native/kernel incarnation adoption or a numeric PID signal.
+            return self.child.poll() is not None
+        assert self.raw_pidfd is not None
+        check(
+            (self.child, self.raw_pidfd, file_identity(os.fstat(self.raw_pidfd))) == self.child_pin
+        )
+        check(os.readlink(f"/proc/self/fd/{self.raw_pidfd}") == "anon_inode:[pidfd]")
+        with open(f"/proc/self/fdinfo/{self.raw_pidfd}", "rb") as stream:
+            rows = stream.read(65537).splitlines()
+        pids = [row.split(b":", 1)[1].strip() for row in rows if row.startswith(b"Pid:")]
+        check(pids in ([str(self.child.pid).encode()], [b"-1"]))
+        poll = select.poll()
+        poll.register(self.raw_pidfd, select.POLLIN)
+        ready = poll.poll(milliseconds)
+        check(file_identity(os.fstat(self.raw_pidfd)) == self.child_pin[2])
+        check(
+            not ready
+            or (
+                len(ready) == 1
+                and ready[0][0] == self.raw_pidfd
+                and ready[0][1] & select.POLLIN
+                and not ready[0][1] & ~(select.POLLIN | select.POLLHUP)
+            )
+        )
+        if ready:
+            self.child.wait(timeout=1)
+        return bool(ready)  # Same kernel exit only, NOT native/GPU return.
+
+    def stop(self):
+        check(self.pid == os.getpid())
+        with self.lock:
+            check(not self.closed and self.child is not None)
+            if self.observe() or self.stop_attempted:
+                return self.observe()
+            self.stop_attempted = True  # Before syscall; unknown signal is not retried.
+            check(self.raw_pidfd is not None)
+            assert self.raw_pidfd is not None
+            signal.pidfd_send_signal(self.raw_pidfd, signal.SIGTERM)
+            return self.observe()
+
+    def close(self):
+        check(self.pid == os.getpid())
+        if self.closed:
+            return
+        check(self.child is None or self.observe())  # Never discard live/uncertain child custody.
+        if self.child is not None:
+            self.child.stdin.close()
+        if self.resources is not None:
+            self.resources.close()
+        self.stack.close()
+        if self.raw_pidfd is not None:
+            os.close(self.raw_pidfd)
+        self.closed = True  # Metadata leaves intentionally preserved, no borrowed FD close.

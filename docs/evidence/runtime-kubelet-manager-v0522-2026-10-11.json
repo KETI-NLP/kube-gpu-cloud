@@ -1,0 +1,461 @@
+{
+  "evidence_type": "real-local-parent-managed-isolated-product-first-serve-resource-publication-native-denied-not-actual-pilot-authority",
+  "version": "v0.522",
+  "date": "2026-10-11",
+  "DB_schema": "062",
+  "baseline_commit": "7048a1c48cec81096cf97e6d847a0dfdf360e497",
+  "baseline_version": "v0.521",
+  "evidence_levels": {
+    "real_local": [
+      "own gated Popen product child, isolated Python, actual pidfd/parent/boot/uid/gid/executable SHA/cgroup/namespaces and capability envelope",
+      "unconnected SEQPACKET inherited endpoint connected by actual child, authenticated kernel peer, official first serve and original three-rights SCM_RIGHTS publication",
+      "actual unprivileged rootful native preflight rejection before first writable S1; no positive native/current port injected in cold child",
+      "32 concurrent start attempts, ACK loss, original leaves, gate EOF/pidfd capture failure, original custody mutations, raw pidfd substitution rejection",
+      "one attempted own producer signal, unknown signal not retried, live/uncertain custody close rejected",
+      "related existing whole/transition/member/recovery/frontend/ingress/kernel/transport/command regressions"
+    ],
+    "TEST_only": [
+      "bootstrap/native declarations and primary backend, not actual allocation/fence authority",
+      "disposable sleeping child bootstrap in stop failure test, not actual node kubelet",
+      "existing related native/current positive fixture seams"
+    ],
+    "actual_cluster_preflight": false,
+    "actual_installer_manager_handoff": false,
+    "actual_GPU": false,
+    "physical_return": false,
+    "central_nonzero_settlement": false,
+    "full_production_subprocess_E2E": false
+  },
+  "implementation": [
+    "trusted Python manager API with independently retained original kubelet/primary/private custody, not new CLI/service/PID1 FDstore or generic runner",
+    "single start latch before bind/spawn; fixed isolated interpreter/product entry and NoNewPrivs plus gated stdin; own known child pidfd before gate",
+    "original same-parent private O_EXCL/NOFOLLOW/CLOEXEC 0600 input file with file/parent inode checks and file/dir fsync; first actor declaration only, no signed history rewrite",
+    "child connects inherited unconnected endpoint; parent verifies exact original child kernel peer and envelope before v521 custodian accept",
+    "original listener/kubelet/primary server FD copies retained before metadata ACK, preserved after ACK loss/producer exit",
+    "internal typed original_kubelet only v4 first serve, route handoff mixed-mode rejection, existing native/current/S1 guards unchanged",
+    "own original raw pidfd inode/type/fdinfo/poll for metadata exit; one SIGTERM attempt, no unknown retry/SIGKILL/numeric signal",
+    "terminal close own copies only, live/uncertain close denied, original metadata leaves and borrowed objects preserved"
+  ],
+  "tests": {
+    "related_files": 16,
+    "collected": 544,
+    "executed": 544,
+    "passed": 544,
+    "failed": 0,
+    "errors": 0,
+    "skipped": 0,
+    "new_cases": 15,
+    "three_batches_same_final_source": true,
+    "unique_case_ids": true,
+    "summaries": [
+      "173 passed, 2 warnings in 220.82s (0:03:40)",
+      "185 passed, 2 warnings in 245.48s (0:04:05)",
+      "186 passed, 2 warnings in 220.55s (0:03:40)"
+    ],
+    "junit_seconds": 686.403,
+    "whole_collected": 15028,
+    "whole_files": 547,
+    "whole_executed": 0,
+    "collection_summary": "15028 tests collected in 4.79s",
+    "fresh_tmp_PostgreSQL_removed": true,
+    "retained35DB_contact": 0,
+    "old_pilot_DB_contact": 0
+  },
+  "static": {
+    "source_files": 3,
+    "ruff": "All checks passed!\n",
+    "format": "3 files already formatted\n",
+    "mypy": "Success: no issues found in 2 source files\n",
+    "openapi": "OpenAPI snapshot: current\n",
+    "CRI_descriptor": "CRI upstream schema and generated descriptor: current\n",
+    "diff": ""
+  },
+  "preservation": {
+    "source_files": 1475,
+    "changed_existing_source_files": [
+      "packages/agent/src/gpu_platform_agent/runtime_kubelet_command.py"
+    ],
+    "new_source_files": [
+      "packages/agent/src/gpu_platform_agent/runtime_kubelet_manager.py",
+      "tests/test_runtime_kubelet_manager.py"
+    ],
+    "existing_source_files_unchanged": 1472,
+    "native_files_unchanged": 70,
+    "SQL_and_lock_unchanged": 63,
+    "original_documents": 11,
+    "frozen_files": 45,
+    "prior_private_refs_preserved": 99,
+    "signed_history_preserved": true,
+    "retained35DB_contact": 0,
+    "old_pilot_DB_contact": 0
+  },
+  "fixture_dependency_review": {
+    "related_files": 16,
+    "setup_plan_only": true,
+    "tests_executed_in_plan": 0,
+    "PostgreSQL_fixture_planned": false,
+    "local_PostgreSQL_started": 0,
+    "local_PostgreSQL_connections": 0,
+    "tmp_PostgreSQL_leftovers": 0,
+    "source_unchanged": true
+  },
+  "early_runs": {
+    "manager-fixed-terminal.json": {
+      "exit_code": 0,
+      "source_unchanged": true,
+      "summary": "14 passed, 2 warnings in 34.74s",
+      "fixture_root": "/tmp/gp522.XB0PkweD/t-svblgi27",
+      "fresh_tmp_PostgreSQL_removed": true,
+      "case_selectors": 1
+    },
+    "manager-preflight-terminal.json": {
+      "exit_code": 1,
+      "source_unchanged": true,
+      "summary": "14 passed, 2 warnings, 2 errors in 34.82s",
+      "fixture_root": "/tmp/gp522.XB0PkweD/t-748kqn6l",
+      "fresh_tmp_PostgreSQL_removed": true,
+      "case_selectors": 1
+    }
+  },
+  "early_failures_and_corrections": [
+    "initial14 pass plus two teardown errors: fixture re-observed an already explicitly closed manager; fixture skips closed state, production guard unchanged",
+    "focused14 passed before final fdinfo/substitution case; not counted again in final544",
+    "preservation audit initially compared to old pre-review source snapshot; corrected to prior approved source snapshot, existing product/native/history unchanged"
+  ],
+  "boundaries": {
+    "retained35DB_contact": 0,
+    "old_pilot_DB_contact": 0,
+    "local_PostgreSQL_started": 0,
+    "local_PostgreSQL_connections": 0,
+    "cluster_reads": 0,
+    "cluster_mutations": 0,
+    "product_DB_connections": 0,
+    "GPU_requests": 0,
+    "host_exec": 0,
+    "host_changes": 0,
+    "kubelet_signals": 0,
+    "source_CAS": 0,
+    "product_DB_mutations": 0,
+    "Unknown_force_release": 0,
+    "additional_accountant": 0,
+    "new_journals": 0,
+    "creation_replay": 0,
+    "metadata_publication_not_readiness_or_native_authority": true,
+    "producer_exit_not_physical_return": true,
+    "synthetic_fixture_not_native_authority": true,
+    "interpreter_kernel_identity_not_Python_code_provenance": true
+  },
+  "remaining": [
+    "coherent offline wheel/capsule supply, actual group/Pod selector and independently authorized opaque plus actual installed manager/original FD lifetime",
+    "effect-time approved scope/UID/boot/current authority/primary feature/impact check then workstation1 checked first whole and conditional rollback",
+    "actual CNI/NP/GPU/independent allocation/fence/raw/headACK/current/physical return and existing central nonzero settlement/multinode",
+    "same P2 offline/API/CLI/worker user/failure/recovery then P3 operations/release/runbook/RC/full executed regression"
+  ],
+  "evented_PLEG_supported": false,
+  "last_actual_installed_evidence": "docs/evidence/serving-catalog-scope-access-v0513-2026-10-11.json",
+  "last_actual_installed_image_version": "v0.512",
+  "current_development_mode_installed": false,
+  "local_original_manager_product_child_publication_accepted": true,
+  "actual_manager_launcher_handoff_accepted": false,
+  "actual_full_endpoint_restart_accepted": false,
+  "first_release_complete": false,
+  "private_root": "/tmp/gp522.XB0PkweD",
+  "private_references": [
+    {
+      "path": "/tmp/gp522.XB0PkweD/audit.py",
+      "bytes": 10303,
+      "sha256": "c4022230c421dbfd676ee844d389f176c5151d354175169c310a3a1573a3f25d"
+    },
+    {
+      "path": "/tmp/gp522.XB0PkweD/batch.py",
+      "bytes": 272,
+      "sha256": "7c8c62aad118f785c53d8f05cfaef9fa791e7865c6be24789f4140cae6bd73d4"
+    },
+    {
+      "path": "/tmp/gp522.XB0PkweD/buckets-approved.json",
+      "bytes": 66107,
+      "sha256": "b8bf6c6ebdd5c046ee4578f2478e428bb7fb91e75d2904b79b823ab5b785bab8"
+    },
+    {
+      "path": "/tmp/gp522.XB0PkweD/buckets.py",
+      "bytes": 1603,
+      "sha256": "d060ac52d3f545aee706cacdde77bc09a0fc9a9af40560f5e5afe630c2c00bd9"
+    },
+    {
+      "path": "/tmp/gp522.XB0PkweD/closure-review-final.json",
+      "bytes": 1776,
+      "sha256": "b412e9edc21a0b7d2933eef80b492168a586a9c0ebcd0de58bdffc48502c810f"
+    },
+    {
+      "path": "/tmp/gp522.XB0PkweD/collection-final-source-after.json",
+      "bytes": 182951,
+      "sha256": "07a57d7a144c4f84e3a108dbcaae834cd6429b8749dea1c98d2198c41944e451"
+    },
+    {
+      "path": "/tmp/gp522.XB0PkweD/collection-final-source-before.json",
+      "bytes": 182951,
+      "sha256": "07a57d7a144c4f84e3a108dbcaae834cd6429b8749dea1c98d2198c41944e451"
+    },
+    {
+      "path": "/tmp/gp522.XB0PkweD/collection-final-terminal.json",
+      "bytes": 203,
+      "sha256": "5de5096d5e45f62f7d4b747ffe489b03ca3021e590bcd233832b91beaabce5cb"
+    },
+    {
+      "path": "/tmp/gp522.XB0PkweD/collection-final.private.log",
+      "bytes": 20729991,
+      "sha256": "3482fe39ec740969c2b96217db519e1c8628fe745f052349b68b570753155cdd"
+    },
+    {
+      "path": "/tmp/gp522.XB0PkweD/docs-patch.py",
+      "bytes": 4593,
+      "sha256": "b680eaffa275ea6764668fd302be42f46f8192f1e6d5f1ff380c7ef30571d152"
+    },
+    {
+      "path": "/tmp/gp522.XB0PkweD/documentation-validation-final.json",
+      "bytes": 260,
+      "sha256": "b276fb8d53878b9608e5d94c685fdcd1c6edf99433d956e50704f3268959b4d8"
+    },
+    {
+      "path": "/tmp/gp522.XB0PkweD/evidence-patch.py",
+      "bytes": 6002,
+      "sha256": "8217d5ed2242dce0d4e9ed784f2a123bfe4dc6a08ab958a761c91e3d052b8d6e"
+    },
+    {
+      "path": "/tmp/gp522.XB0PkweD/fixture-dependency-review.json",
+      "bytes": 254,
+      "sha256": "04e2d9b8830a3047cd00606641d8823efc5dcc837e1aea6dda533b660f194601"
+    },
+    {
+      "path": "/tmp/gp522.XB0PkweD/fixture-plan-source-after.json",
+      "bytes": 182951,
+      "sha256": "07a57d7a144c4f84e3a108dbcaae834cd6429b8749dea1c98d2198c41944e451"
+    },
+    {
+      "path": "/tmp/gp522.XB0PkweD/fixture-plan-source-before.json",
+      "bytes": 182951,
+      "sha256": "07a57d7a144c4f84e3a108dbcaae834cd6429b8749dea1c98d2198c41944e451"
+    },
+    {
+      "path": "/tmp/gp522.XB0PkweD/fixture-plan-terminal.json",
+      "bytes": 983,
+      "sha256": "faeb7b94952de285db7b7660c2a92ff200c9426eed4f627ae40df28200fc4ea3"
+    },
+    {
+      "path": "/tmp/gp522.XB0PkweD/fixture-plan-tests.xml",
+      "bytes": 84250,
+      "sha256": "364513bc90870f85ba0ee38889a2ca54556eabd0c3fad113da3027a6c1d647d4"
+    },
+    {
+      "path": "/tmp/gp522.XB0PkweD/fixture-plan.private.log",
+      "bytes": 542974,
+      "sha256": "23a09a2c719865878283787f9b381b91ca4dcdfbdf18999fd4570efb40b8b669"
+    },
+    {
+      "path": "/tmp/gp522.XB0PkweD/manager-fixed-source-after.json",
+      "bytes": 182951,
+      "sha256": "6fff56dad0e0fe5bbe31e9f3e9f6cabf3632cb14dced8c5982aab8496bd6c47b"
+    },
+    {
+      "path": "/tmp/gp522.XB0PkweD/manager-fixed-source-before.json",
+      "bytes": 182951,
+      "sha256": "6fff56dad0e0fe5bbe31e9f3e9f6cabf3632cb14dced8c5982aab8496bd6c47b"
+    },
+    {
+      "path": "/tmp/gp522.XB0PkweD/manager-fixed-terminal.json",
+      "bytes": 251,
+      "sha256": "cc1853b37a54a29cce4aa2b0294797fd647aa343870beec8e04a6c58dbc78248"
+    },
+    {
+      "path": "/tmp/gp522.XB0PkweD/manager-fixed-tests.xml",
+      "bytes": 2337,
+      "sha256": "e60a90b169878bf9f70a58c4a35ea6a8e6fe1ff77b82d3cf1ae6d1b1c62c3b48"
+    },
+    {
+      "path": "/tmp/gp522.XB0PkweD/manager-fixed.private.log",
+      "bytes": 979,
+      "sha256": "539c86324ca65f3951e1685943d12fc716a72d8eaf97aff23b4a80d8ec8accb7"
+    },
+    {
+      "path": "/tmp/gp522.XB0PkweD/manager-preflight-source-after.json",
+      "bytes": 182951,
+      "sha256": "2d4353adf0f3f3da4cd87b98f571a4657698449af97082b5f701d28b71ee51ce"
+    },
+    {
+      "path": "/tmp/gp522.XB0PkweD/manager-preflight-source-before.json",
+      "bytes": 182951,
+      "sha256": "2d4353adf0f3f3da4cd87b98f571a4657698449af97082b5f701d28b71ee51ce"
+    },
+    {
+      "path": "/tmp/gp522.XB0PkweD/manager-preflight-terminal.json",
+      "bytes": 261,
+      "sha256": "657c3d5c5dfe2163877a4b8450acfc2b4c4083309f621163577b98dc8352c547"
+    },
+    {
+      "path": "/tmp/gp522.XB0PkweD/manager-preflight-tests.xml",
+      "bytes": 7377,
+      "sha256": "4beeff0633d224bf37d64ae6565886cc2f6098eedb906798e0c1bbcc2ec2f12f"
+    },
+    {
+      "path": "/tmp/gp522.XB0PkweD/manager-preflight.private.log",
+      "bytes": 6303,
+      "sha256": "99f0a63ccefbc909d5491529a4b4ea43b69155b6bc4c3a2e67b6d82822758138"
+    },
+    {
+      "path": "/tmp/gp522.XB0PkweD/preservation-final.json",
+      "bytes": 574,
+      "sha256": "94a14218816fe0f29104a71a31ab6f2642804d25645d01517bbe5fe921ff92b5"
+    },
+    {
+      "path": "/tmp/gp522.XB0PkweD/results.json",
+      "bytes": 648,
+      "sha256": "63d4c5455e15c57cbc68a0c26f43c1d2d3ab85df206ce9f29ec8bff6dc354c91"
+    },
+    {
+      "path": "/tmp/gp522.XB0PkweD/run.py",
+      "bytes": 1950,
+      "sha256": "47fe6e94d7cfd75eb38018166b97499f5ae73f430771bebb021d4418ddeef570"
+    },
+    {
+      "path": "/tmp/gp522.XB0PkweD/socket-origin.py",
+      "bytes": 1460,
+      "sha256": "502d2c60c6ba1819d6f65abc69e04d8881918312992de6bad3d2f497015e30d2"
+    },
+    {
+      "path": "/tmp/gp522.XB0PkweD/static-final.json",
+      "bytes": 296,
+      "sha256": "c560db3ce46b43b86e50c99222dd3d02ee66ccc3189410795e3cf1da47580226"
+    },
+    {
+      "path": "/tmp/gp522.XB0PkweD/verified-a-source-after.json",
+      "bytes": 182951,
+      "sha256": "07a57d7a144c4f84e3a108dbcaae834cd6429b8749dea1c98d2198c41944e451"
+    },
+    {
+      "path": "/tmp/gp522.XB0PkweD/verified-a-source-before.json",
+      "bytes": 182951,
+      "sha256": "07a57d7a144c4f84e3a108dbcaae834cd6429b8749dea1c98d2198c41944e451"
+    },
+    {
+      "path": "/tmp/gp522.XB0PkweD/verified-a-terminal.json",
+      "bytes": 21397,
+      "sha256": "d6e23c97717d5c73ab8f3f20a2671c1d374ab0df47d86e79f44baae1e89e1f71"
+    },
+    {
+      "path": "/tmp/gp522.XB0PkweD/verified-a-tests.xml",
+      "bytes": 27152,
+      "sha256": "47fa70882a32f2b1ac32eaa200e71446a2fd26469c7490e3bcdd776d1d79c2da"
+    },
+    {
+      "path": "/tmp/gp522.XB0PkweD/verified-a.private.log",
+      "bytes": 1151,
+      "sha256": "5bf3b6c46f4c59e5c33da581c38afc1177d15bedcaa381b22c978dff458004f6"
+    },
+    {
+      "path": "/tmp/gp522.XB0PkweD/verified-b-source-after.json",
+      "bytes": 182951,
+      "sha256": "07a57d7a144c4f84e3a108dbcaae834cd6429b8749dea1c98d2198c41944e451"
+    },
+    {
+      "path": "/tmp/gp522.XB0PkweD/verified-b-source-before.json",
+      "bytes": 182951,
+      "sha256": "07a57d7a144c4f84e3a108dbcaae834cd6429b8749dea1c98d2198c41944e451"
+    },
+    {
+      "path": "/tmp/gp522.XB0PkweD/verified-b-terminal.json",
+      "bytes": 22646,
+      "sha256": "ff1bb51b5ec43a9018f63e2505d9fd481b579561bcc0de6cfd4c0418f853ec86"
+    },
+    {
+      "path": "/tmp/gp522.XB0PkweD/verified-b-tests.xml",
+      "bytes": 28801,
+      "sha256": "394795f91e86909e319a7609460a4399776fd22dc2be65dd362de96c287d89b3"
+    },
+    {
+      "path": "/tmp/gp522.XB0PkweD/verified-b.private.log",
+      "bytes": 1151,
+      "sha256": "2109e3c5018fc1feb564ac2439ee832fc354c4c5fcfd6a644e91bd79cfd17bba"
+    },
+    {
+      "path": "/tmp/gp522.XB0PkweD/verified-c-source-after.json",
+      "bytes": 182951,
+      "sha256": "07a57d7a144c4f84e3a108dbcaae834cd6429b8749dea1c98d2198c41944e451"
+    },
+    {
+      "path": "/tmp/gp522.XB0PkweD/verified-c-source-before.json",
+      "bytes": 182951,
+      "sha256": "07a57d7a144c4f84e3a108dbcaae834cd6429b8749dea1c98d2198c41944e451"
+    },
+    {
+      "path": "/tmp/gp522.XB0PkweD/verified-c-terminal.json",
+      "bytes": 22649,
+      "sha256": "bf08eae671d650b51d594ac3dd10d99249c7c29775d117fb4981e5faf0c65a90"
+    },
+    {
+      "path": "/tmp/gp522.XB0PkweD/verified-c-tests.xml",
+      "bytes": 28834,
+      "sha256": "db2a5ed6e12b015f153649a808837497d17d1731487b7481cd366e0b239b9847"
+    },
+    {
+      "path": "/tmp/gp522.XB0PkweD/verified-c.private.log",
+      "bytes": 1151,
+      "sha256": "d9bd536cb09f0a7e20447618d139b9b671cae3b8bd363614e489a29edb292fe7"
+    }
+  ],
+  "documentation_validation": {
+    "design": {
+      "requirement_rows": 268,
+      "handoff_hashes": 11,
+      "local_links": 4974,
+      "fences": "balanced"
+    },
+    "openapi": "OpenAPI snapshot: current",
+    "CRI_descriptor": "CRI upstream schema and generated descriptor: current",
+    "diff": ""
+  },
+  "closure_review": {
+    "changed_files": [
+      "README.md",
+      "docs/design/README.md",
+      "docs/design/release-simplification-revision-plan.md",
+      "docs/design/runtime-kubelet-manager-v0522.md",
+      "docs/design/status.md",
+      "docs/evidence/runtime-kubelet-manager-v0522-2026-10-11.json",
+      "docs/handoff/sol-development/03-code-map.md",
+      "docs/handoff/sol-development/04-remaining-work.md",
+      "docs/handoff/sol-development/05-test-runbook.md",
+      "docs/handoff/sol-development/06-environment-recovery.md",
+      "docs/handoff/sol-development/README.md",
+      "packages/agent/src/gpu_platform_agent/runtime_kubelet_command.py",
+      "packages/agent/src/gpu_platform_agent/runtime_kubelet_manager.py",
+      "tests/test_runtime_kubelet_manager.py"
+    ],
+    "reviewed": true,
+    "credential_leak": false,
+    "existing_usage_release_ledger_Credit_only": true,
+    "original_kernel_objects_SCM_RIGHTS_metadata_only": true,
+    "independently_known_producer_manager_kubelet_primary_required": true,
+    "original_listener_copies_retained_before_ACK": true,
+    "ACK_loss_not_retried": true,
+    "publication_before_first_writable_S1": true,
+    "producer_death_not_native_release": true,
+    "new_journals": false,
+    "new_native_admission": false,
+    "creation_replay": false,
+    "current_mode_installed": false,
+    "actual_cluster_readonly_preflight": false,
+    "cluster_mutations": 0,
+    "GPU_requests": 0,
+    "host_changes": 0,
+    "kubelet_signals": 0,
+    "DB_connections": 0,
+    "source_CAS": 0,
+    "Unknown_force_release": 0,
+    "local_original_manager_product_child_publication_accepted": true,
+    "actual_manager_launcher_handoff_accepted": false,
+    "full_actual_endpoint_restart_accepted": false,
+    "actual_GPU_settlement_accepted": false,
+    "whole_regression_executed": false,
+    "first_release_complete": false
+  }
+}
