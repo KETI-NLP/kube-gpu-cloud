@@ -1,4 +1,20 @@
-# v0.511 현재 — 배치 승인과 실제 실행 attempt·수명 분리
+# v0.512 현재 — 새 계약 실제 공급·동일 사용자 배치 게시·catalog 자격 잔여
+
+[설계·절차](runtime-product-offline-delivery-v0512.md)/[검증](../evidence/runtime-product-offline-delivery-v0512-2026-10-11.json).
+오프라인 wheel7/image512·whole ELF6/capsule2/각 dependency31·현재 payload685를 검증했다. whole은 로컬 준비만·node 신규 설치/source CAS0이다.
+실제 TLS/native import·CPU smoke·original UID 정리·독립 제품4/release-only Secret CAS·same UID/desired-spec/Ready1/reopen을 수용했다.
+첫 import 조기 정리 오류는 성공으로 세지 않음·실패 원문 보존·현재 native blob/config 검증 뒤 같은 SHA 비GPU 멱등 import 별도 시도 성공이다.
+새 installed API/CLI의 미래 attempt/deadline 없는 계약·same Draft1/정책2/scope Ready5·placement generation1 게시/replay·권한/CAS/멱등 충돌 거절이다.
+**placement-check는 실패**: 실제 catalog subject product-route SA의 정확한 GET10 모두403·ServingScopeUnavailable·scope/executor/worker 권한을 빌리지 않았다.
+Draft/scope/정책/Credit 금액 유지·reserve/start/GPU/정산0·새 RBAC/host 설정/kubelet signal0·기존 pilot/보존35DB 접속·시작·migrate0이다.
+관련11파일 **472 수집/실행/통과**·신규10·321.33초·fail/error/skip0·경고2·fresh /tmp PG 종료/제거다.
+전체533파일 **14,598 수집만/전수 실행0**·source1451/변경2/기존1449/native70·SQL/lock63/원본11/frozen45/서명 이력/직전private25 SHA 보존이다.
+**다음 P1-O3 개발·시험:** 동일 Ready scope의 정상 제한 catalog/API/user-worker 자격 결속·현재 subject/UID/권한·CAS/회전/철회/실패/경쟁/재시작·위 GET10/placement-check 실제 수용.
+그 뒤 actual Pod UID/full Run/Create 최초 순서→완전한 입력의 coherent node/current source 결속→승인 workstation1 checked 전환/first whole/조건부 원복이다.
+실제 GPU/양 arch CNI-NP·독립 raw/headACK/current/물리 반환·same-user 기존 비영 정산/멀티노드→같은 P2/P3/RC/최종 전체 회귀다.
+이미 완료 공급/게시/승인 반복0·owner 자격/범용 권한/미래 wire fixture/Unknown 강제 해제/종료 조건 축소0·첫 배포판 미완료다.
+
+# v0.511 이력 — 배치 승인과 실제 실행 attempt·수명 분리
 
 [설계·계약](serving-placement-lifetime-v0511.md)/[검증](../evidence/serving-placement-lifetime-v0511-2026-10-11.json).
 배치 승인에서 아직 없는 attempt/deadline 필수 입력을 분리했다. legacy 값은 불변 이력/호환일 뿐 실행 권위가 아니다.

@@ -2,6 +2,11 @@
 
 **현재 개발을 이어갈 때:** 이 파일의 아래 버전 설명은 이력이다. [최신 상태](status.md)와 [상세 인계서](../handoff/sol-development/README.md)를 먼저 읽는다. 인계 기준은 `bae0e6a` / v0.93 / schema053이고, 최신 구현은 status 상단과 `git log -1`을 따른다.
 
+v0.512: [새 계약 실제 오프라인 공급·같은 사용자 배치·현재 catalog 자격 진단](runtime-product-offline-delivery-v0512.md).
+제품4/image512 수용·관련472 실제 통과·전체14,598 수집만이다. 배치 승인 게시/replay/거절은 수용했지만,
+product-route 자격의 dependency GET10은403이며 현재성 검사 실패를 보존했다. 다음 같은 scope 정상 catalog 자격 결속과 first whole 순서다.
+whole ELF6/capsule2는 로컬 준비만·실제 GPU/반환/정산·첫 배포판 미완료다.
+
 v0.237: **[route API 전송과 최소권한 수명주기](release-pilot-route-authority-v0237.md)를 구현·실측했다.**
 in-cluster CA projection과 Kubernetes API egress를 보정하고 실제 projected token의29항목 SSAR를 부여→UID 조건부 회수→
 새 UID 복원→조건부 정리했다. exact16개만 허용되고 위험13개는 계속 거부됐으며 임시 실행 객체와 최종 authority는0이다.
