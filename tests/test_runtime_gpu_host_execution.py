@@ -301,6 +301,9 @@ def coordinator(declaration, monkeypatch):
         def current(self):
             events.append(self.name + ".current")
 
+        def before_store(self, _pod_name):
+            events.append(self.name + ".before_store")
+
         def close(self):
             self.closed = True
             events.append(self.name + ".close")
@@ -343,8 +346,11 @@ def coordinator(declaration, monkeypatch):
             result = Port(_name, **kw)
             if _name == "preparation":
                 # Explicit TEST central template, not runtime image authority.
-                raw = base64.b64decode(declaration["rpc"]["create_template_base64"])
-                reference = message("CreateContainerRequest").FromString(raw).config.image.image
+                if declaration["rpc"].get("create_mode") == module.DEFERRED_CREATE:
+                    reference = "TEST/image@sha256:" + "a" * 64
+                else:
+                    raw = base64.b64decode(declaration["rpc"]["create_template_base64"])
+                    reference = message("CreateContainerRequest").FromString(raw).config.image.image
                 result.prepared = SimpleNamespace(
                     record=lambda: {"template": {"spec": {"containers": [{"image": reference}]}}}
                 )

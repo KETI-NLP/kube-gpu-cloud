@@ -136,3 +136,72 @@ def test_Pod_change_across_resolution_never_rebases_original_packet(setup, monke
             with pytest.raises(rpc.module.SandboxRPCError):
                 call.run()
             assert not effects and not obj.plan.attempted and obj.plan.target is None
+
+
+def test_deferred_Run_without_future_Create_uses_real_original_lease_and_receipt(setup, tmp_path):
+    from test_runtime_sandbox_image import approved
+
+    image = approved(tmp_path)
+    c = enrich(setup, application_image=image)
+    effects = []
+
+    def change(values):
+        values_for(values, c)
+        values.update(container_template=None, application_image=image, deferred_create=True)
+
+    with rpc.original(setup) as (obj, root, owner):
+
+        def handler(_raw, _ctx):
+            effects.append("TEST-native-Run")
+            return rpc.source(setup, obj)
+
+        with rpc.server(obj, root, handler, change=change) as (values, _):
+            call = rpc.caller(values)
+            assert call.container_template is None and call.deferred_create is True
+            assert call.run() is obj.plan.target
+            prep = obj.factory["preparation"]
+            receipt = prep.graph.receipt
+            assert prep.observed_pod("original-pod")
+            assert prep.graph.receipt == receipt and effects == ["TEST-native-Run"]
+            with pytest.raises(rpc.module.SandboxRPCError):
+                call.run()
+            assert effects == ["TEST-native-Run"] and not owner._lost
+
+
+@pytest.mark.parametrize("change", ["label", "annotation", "spec"])
+def test_deferred_Run_current_Pod_race_denied_before_original_effect(
+    setup, tmp_path, monkeypatch, change
+):
+    from gpu_platform_agent import runtime_member_requests as contract
+    from test_runtime_sandbox_image import approved
+
+    image = approved(tmp_path)
+    c = enrich(setup, application_image=image)
+    original = contract.validate_sandbox_request
+
+    def validate(*args, **kw):
+        result = original(*args, **kw)
+        if change == "spec":
+            c["pod"]["spec"]["containers"][0]["image"] = "foreign"
+        else:
+            c["pod"]["metadata"].setdefault("labels" if change == "label" else "annotations", {})[
+                "raced"
+            ] = "changed"
+        return result
+
+    monkeypatch.setattr(contract, "validate_sandbox_request", validate)
+    effects = []
+
+    def values(values):
+        values_for(values, c)
+        values.update(container_template=None, application_image=image, deferred_create=True)
+
+    with rpc.original(setup) as (obj, root, _):
+        with rpc.server(obj, root, lambda *_: effects.append("forbidden"), change=values) as (
+            config,
+            _,
+        ):
+            call = rpc.caller(config)
+            with pytest.raises(rpc.module.SandboxRPCError):
+                call.run()
+            assert not effects and not obj.plan.attempted and obj.plan.target is None

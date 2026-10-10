@@ -1,6 +1,24 @@
 # GPU Platform — Python API/CLI 개발 저장소
 
-## v0.512 현재 — 새 계약 실제 공급·동일 사용자 배치 게시·catalog 자격 잔여
+## v0.514 현재 — 미래 Create 선요구 제거·현재 프로그램과 opaque 검증
+
+[설계·계약](docs/design/runtime-deferred-create-v0514.md)/[검증](docs/evidence/runtime-deferred-create-v0514-2026-10-11.json).
+명시적 deferred 모드로 미래 full Create 대신 독립 승인 opaque residue와 기존 중앙 프로그램·현재 Pod 검사를 연결했다.
+원래 Run CID 뒤 실제 canonical Create를 보관·pin하고 기존 native RPC를 한 번 전달한다. legacy full-wire 경로는 유지다.
+준비 단계는 receipt 전 before_store·Create 단계는 기존 accepted Run receipt/current graph로 분리했다.
+Create 이전 조회는 가짜 config/CID 없이 기존 verified image로 수행·응답 유실/경쟁/worker 재시작·Unknown 보호 유지다.
+실제 로컬 Go/gRPC/Unix/pidfd 및 기존 concrete lease/source 경로·fresh /tmp PG 중앙 재검사 시험이다. native/Pod/authority 긍정은 TEST다.
+관련21파일 **927 수집/실행/통과**·신규41·927 passed, 2 warnings in 846.81s (0:14:06)·fail/error/skip0·경고2·fresh /tmp PG 종료/제거다.
+전체535파일 **14,670 수집만/전수 실행0**·source1454/기존1438 unchanged/native70·SQL/lock63/원본11/frozen45/history/직전private163 SHA 보존이다.
+초기 fixture 비교/포트 연결/인자 오류·Go cache build 실패를 보존·초기 통과는 최종 수에 합산하지 않는다.
+**actual group/attempt/Pod UID와 full Run 선요구는 남음·개발 v514는 아직 미설치**·이번 cluster/host/GPU/DB mutation0이다.
+**다음 P1-O3 개발·시험:** 인증된 최초 Run 원문·actual member/Pod UID의 효과 전 결속과 실패/경쟁/재시작/원문 보존을 연결한다.
+기존 custody/journal을 통한 실제 Create view·전체 프로세스 재시작/Owned 복원과 실제 runtime opaque 독립 승인은 아직 미완료다.
+완전 입력/coherent offline whole/current source→승인 workstation1 checked 전환/first whole/조건부 원복→양 arch CNI-NP/GPU·독립 raw/headACK/current/물리 반환·기존 비영 정산/멀티노드다.
+그 뒤 같은 P2 공식 offline/API·CLI·worker 사용자·장애·재시작→P3 배포/복구/RC/최종 전수 회귀다.
+보존35DB/기존 pilot DB 접속0·완료 catalog/승인 반복0·Unknown 강제 해제·추가 회계기·목표 축소0·첫 배포판 미완료다.
+
+## v0.512 이력 — 새 계약 실제 공급·동일 사용자 배치 게시·catalog 자격 잔여
 
 [설계·절차](docs/design/runtime-product-offline-delivery-v0512.md)/[검증](docs/evidence/runtime-product-offline-delivery-v0512-2026-10-11.json).
 오프라인 wheel7/image512·whole ELF6/capsule2/각 dependency31·현재 payload685를 검증했다. whole은 로컬 준비만·node 신규 설치/source CAS0이다.

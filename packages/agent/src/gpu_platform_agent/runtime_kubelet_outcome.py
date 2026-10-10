@@ -55,6 +55,10 @@ def creation_request(frame, method, raw, confirmed):
     if frame.failed or frame.retiring:
         raise KubeletPreconditionError()
     name = method.rsplit("/", 1)[1]
+    try:
+        canonical = incoming_request(raw, name + "Request")
+    except Exception:
+        raise KubeletRequestError() from None
     if confirmed is not None:
         # The pinned tuple retains FIRST received bytes, not a rewritten history.
         expected = incoming_request(confirmed[0], name + "Request")
@@ -72,6 +76,12 @@ def creation_request(frame, method, raw, confirmed):
             expected = sandbox
         elif name == "CreateContainer":
             assert frame.sandbox_target is not None  # Original invariant, not caller wire.
+            if frame.deferred_create():
+                try:
+                    frame.check_deferred_create(canonical)
+                except Exception:
+                    raise KubeletRequestError() from None
+                return canonical  # Program/current Pod approval still precedes native IO.
             expected = bind_create_template(
                 _bytes(rpc["create_template_base64"], MAX_WIRE),
                 sandbox_id=frame.sandbox_target.container_id,

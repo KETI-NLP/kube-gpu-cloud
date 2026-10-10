@@ -47,21 +47,11 @@ def pod_view(pod):
     )
 
 
-def validate_requests(
-    target,
-    prepared,
-    pod,
-    sandbox_raw,
-    template_raw,
-    runtime_environment,
-    *,
-    api,
-    application_image=None,
-):
-    """Only AFTER the SAME original graph/preparation validates this Pod.
+def validate_sandbox_request(target, prepared, pod, sandbox_raw):
+    """Same central/current Pod projection BEFORE CPU Run; no future Create.
 
-    Runtime-only opaque fields remain independently operator-approved exact
-    full wire; this does not derive them, rewrite requests, or grant native IO.
+    Caller holds the original graph/creation lease and independently validates
+    the application image. This is not program approval for a later GPU Create.
     """
     try:
         check(type(target) is SandboxMemberTarget and type(prepared) is PreparedRuntimeMember)
@@ -101,6 +91,38 @@ def validate_requests(
             namespace=target.binding.namespace.name,
             runtime_handler=runtime.handler,
         )
+        identity = {
+            "io.kubernetes.pod.name": m["name"],
+            "io.kubernetes.pod.namespace": m["namespace"],
+            "io.kubernetes.pod.uid": m["uid"],
+        }
+        check(dict(sandbox.config.labels) == m.get("labels", {}) | identity)
+        check(dict(sandbox.config.annotations) == m.get("annotations", {}))
+        return member, m, spec, expected, container, approved, runtime, sandbox, identity
+    except Exception:
+        raise RuntimeMemberRequestError() from None
+
+
+def validate_requests(
+    target,
+    prepared,
+    pod,
+    sandbox_raw,
+    template_raw,
+    runtime_environment,
+    *,
+    api,
+    application_image=None,
+):
+    """Only AFTER the SAME original graph/preparation validates this Pod.
+
+    Runtime-only opaque fields remain independently operator-approved exact
+    full wire; this does not derive them, rewrite requests, or grant native IO.
+    """
+    try:
+        member, m, spec, expected, container, approved, runtime, sandbox, identity = (
+            validate_sandbox_request(target, prepared, pod, sandbox_raw)
+        )
         create = create_template(
             template_raw,
             sandbox_raw=sandbox_raw,
@@ -110,13 +132,6 @@ def validate_requests(
             uid=target.binding.run_as_user,
             gid=target.binding.run_as_group,
         )
-        identity = {
-            "io.kubernetes.pod.name": m["name"],
-            "io.kubernetes.pod.namespace": m["namespace"],
-            "io.kubernetes.pod.uid": m["uid"],
-        }
-        check(dict(sandbox.config.labels) == m.get("labels", {}) | identity)
-        check(dict(sandbox.config.annotations) == m.get("annotations", {}))
         config = create.config
         check(dict(config.labels) == identity | {"io.kubernetes.container.name": "engine"})
         reference = container["image"]

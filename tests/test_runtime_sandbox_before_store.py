@@ -3,6 +3,7 @@
 No actual CRI/native/CNI/GPU authority, physical return or central settlement.
 """
 
+import json
 import threading
 from concurrent.futures import ThreadPoolExecutor
 from contextlib import contextmanager
@@ -172,7 +173,9 @@ def test_32_pre_store_queries_share_original_lease_without_a_store_binding(fresh
     before = len(central)
     with ThreadPoolExecutor(max_workers=32) as workers:
         result = list(workers.map(lambda _: p.before_store(receipt["pod_name"]), range(32)))
-    assert result == [None] * 32 and len(central) == before + 64
+    assert len(result) == 32 and all(type(raw) is bytes for raw in result)
+    assert all(json.loads(raw)["metadata"]["uid"] == p.target.pod_uid for raw in result)
+    assert len(set(result)) == 1 and len(central) == before + 64
     assert not p.lost
     unchanged(p)
 

@@ -301,3 +301,27 @@ class OriginalSandboxMemberPreparation:
             with self.mutex:
                 self.lost = True
             raise SandboxPreparationError() from None
+
+    def observed_pod(self, pod_name):
+        """Fresh SAME signed Run member, not pre-store re-admission or discovery."""
+        from gpu_platform_agent.runtime_member_graph import OriginalMemberGraph
+        from gpu_platform_agent.strict_json import decode_json
+
+        check(os.getpid() == self.pid)
+        try:
+            with self.creation_lease(self.target), self.mutex:
+                self._refresh()
+                check(type(self.graph) is OriginalMemberGraph)
+                graph = cast(OriginalMemberGraph, self.graph)
+                check(graph.attempted and graph.receipt is not None)
+                assert graph.receipt is not None
+                receipt = decode_json(graph.receipt, "original sandbox member")
+                check(receipt["pod_name"] == pod_name and receipt["pod_uid"] == self.target.pod_uid)
+                pod = graph._member_graph(pod_name)
+                self._refresh()
+                graph.current()
+                return canonical(pod)
+        except Exception:
+            with self.mutex:
+                self.lost = True
+            raise SandboxPreparationError() from None

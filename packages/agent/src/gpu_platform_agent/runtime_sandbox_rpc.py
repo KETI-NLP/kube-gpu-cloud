@@ -90,6 +90,7 @@ class OriginalSandboxRPC:
         container_template=None,
         runtime_environment=None,
         application_image=None,
+        deferred_create=False,
     ):
         self.pid, self.closed, self.attempted = os.getpid(), False, False
         self.lock = threading.Lock()  # One attempt only, never held by source callbacks.
@@ -113,7 +114,17 @@ class OriginalSandboxRPC:
 
             from gpu_platform_agent.runtime_program import RUNTIME_ENV
 
-            if container_template is None:
+            check(type(deferred_create) is bool)
+            self.deferred_create = deferred_create
+            if deferred_create:
+                check(container_template is None and application_image is not None)
+                check(
+                    type(runtime_environment) is dict and runtime_environment.keys() <= RUNTIME_ENV
+                )
+                self.container_template = None
+                self.runtime_environment = canonical(runtime_environment)
+                check(len(self.runtime_environment) <= 32768)
+            elif container_template is None:
                 check(runtime_environment is application_image is None)  # Original CPU-only caller.
                 self.container_template = self.runtime_environment = None
             else:
@@ -168,6 +179,7 @@ class OriginalSandboxRPC:
             self.runtime_environment,
             self.application_image,
             self.application_image_pin,
+            self.deferred_create,
             self.path,
             self.parent_pin,
             self.socket_pin,
@@ -227,24 +239,38 @@ class OriginalSandboxRPC:
                     self.current()
                     preparation = self.service.factory["preparation"]
                     before = preparation.before_store(self.pod_name)
-                    if self.container_template is not None:
+                    if self.container_template is not None or self.deferred_create:
                         from gpu_platform_agent.runtime_member_requests import (
                             pod_view,
                             validate_requests,
+                            validate_sandbox_request,
                         )
 
                         check(type(before) is bytes and self.runtime_environment is not None)
                         pod = decode_json(before, "original pre-store Pod")
-                        validate_requests(
-                            self.target,
-                            preparation.prepared,
-                            pod,
-                            self.request,
-                            self.container_template,
-                            decode_json(self.runtime_environment, "original runtime environment"),
-                            api=preparation.graph.upstream,
-                            application_image=self.application_image,
-                        )
+                        if self.deferred_create:
+                            validate_sandbox_request(
+                                self.target, preparation.prepared, pod, self.request
+                            )
+                            check(self.application_image is not None)
+                            self.application_image.current()
+                            check(
+                                self.application_image.reference
+                                == pod["spec"]["containers"][0]["image"]
+                            )
+                        else:
+                            validate_requests(
+                                self.target,
+                                preparation.prepared,
+                                pod,
+                                self.request,
+                                self.container_template,
+                                decode_json(
+                                    self.runtime_environment, "original runtime environment"
+                                ),
+                                api=preparation.graph.upstream,
+                                application_image=self.application_image,
+                            )
                         after = preparation.before_store(self.pod_name)
                         check(type(after) is bytes)
                         check(

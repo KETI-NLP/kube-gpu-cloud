@@ -92,7 +92,8 @@ class DomainScope:
             require(type(alias) is str and alias.startswith("sha256:"))
             sha(alias.removeprefix("sha256:"))
         images = frozenset(
-            (self.original.sandbox_image, create.config.image.image) + self.image_aliases
+            (self.original.sandbox_image, self.original.application_image().image)
+            + self.image_aliases
         )
         return sandbox, create, ids, images
 
@@ -181,7 +182,8 @@ def select(scope, method, raw):
                 )
             )
             and all(
-                (sandbox.config.labels if pod else create.config.labels).get(key) == value
+                (sandbox.config.labels if pod else scope.original.container_labels()).get(key)
+                == value
                 for key, value in filt.label_selector.items()
             )
         ):

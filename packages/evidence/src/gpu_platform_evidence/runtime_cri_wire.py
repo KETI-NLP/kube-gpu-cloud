@@ -322,3 +322,41 @@ def create_response(raw):
     value = decode(raw, "CreateContainerResponse")
     sha(value.container_id)
     return value.container_id  # Routing metadata only, not original store/native authority.
+
+
+def create_opaque(raw):
+    """Exact remaining runtime fields, NOT a future Create or a native grant.
+
+    Remove ONLY fields independently checked by current-member program checks
+    and the original Run/CID routing check. Keep every other encoded field,
+    message presence, security setting, host mount/device and runtime annotation.
+    The installer approves this residue independently of future caller bytes.
+    """
+    require(type(raw) is bytes and len(raw) <= MAX_WIRE)
+    require(incoming_request(raw, "CreateContainerRequest") == raw)
+    value = message("CreateContainerRequest").FromString(raw)
+    value.ClearField("pod_sandbox_id")
+    value.ClearField("sandbox_config")
+    config = value.config
+    for field in ("metadata", "command", "args", "working_dir", "envs", "labels"):
+        config.ClearField(field)
+    for field in ("image", "user_specified_image"):
+        config.image.ClearField(field)
+    if not config.image.ListFields():
+        config.ClearField("image")
+    resources = config.linux.resources
+    for field in ("cpu_period", "cpu_quota", "memory_limit_in_bytes"):
+        resources.ClearField(field)
+    if not resources.ListFields():
+        config.linux.ClearField("resources")
+    if not config.linux.ListFields():
+        config.ClearField("linux")
+    if not config.ListFields():
+        value.ClearField("config")
+    return value.SerializeToString(deterministic=True)
+
+
+def create_opaque_policy(raw):
+    """Closed canonical residue only; no CID/sandbox/program placeholders."""
+    require(create_opaque(raw) == raw)
+    return raw

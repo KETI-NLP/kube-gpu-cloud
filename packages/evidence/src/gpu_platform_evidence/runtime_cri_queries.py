@@ -61,23 +61,62 @@ def closed(raw, name):
 @dataclass(frozen=True)
 class QueryScope:
     sandbox_raw: bytes
-    create_raw: bytes
+    create_raw: bytes | None
     sandbox_image: str
     sandbox_id: str | None
     container_id: str | None
+    pending_image_raw: bytes | None = None
 
     def original(self):
         sandbox = decode(self.sandbox_raw, "RunPodSandboxRequest")
-        create = decode(self.create_raw, "CreateContainerRequest")
         require(sandbox.HasField("config") and sandbox.config.HasField("metadata"))
-        require(create.HasField("config") and create.config.HasField("metadata"))
-        require(create.sandbox_config == sandbox.config and not create.pod_sandbox_id)
+        image = None
+        if self.pending_image_raw is not None:
+            image = decode(self.pending_image_raw, "ImageStatusRequest")
+            require(image.HasField("image") and bool(image.image.image) and not image.verbose)
+        if self.create_raw is None:
+            require(self.container_id is None and image is not None)
+            create = None  # An unissued Create has no invented request/config/CID.
+        else:
+            create = decode(self.create_raw, "CreateContainerRequest")
+            require(create.HasField("config") and create.config.HasField("metadata"))
+            require(create.sandbox_config == sandbox.config and not create.pod_sandbox_id)
+            if image is not None:
+                actual = create.config.image
+                require(actual.user_specified_image in {"", image.image.image})
+                require(
+                    actual.image == image.image.image
+                    or (
+                        actual.user_specified_image == image.image.image
+                        and re.fullmatch(r"sha256:[0-9a-f]{64}", actual.image) is not None
+                    )
+                )
         require(type(self.sandbox_image) is str and bool(self.sandbox_image))
         for value in (self.sandbox_id, self.container_id):
             if value is not None:
                 sha(value)
         require(self.container_id is None or self.sandbox_id is not None)
         return sandbox, create
+
+    def container_labels(self):
+        sandbox, create = self.original()
+        if create is not None:
+            return dict(create.config.labels)
+        m = sandbox.config.metadata
+        return {
+            "io.kubernetes.pod.name": m.name,
+            "io.kubernetes.pod.namespace": m.namespace,
+            "io.kubernetes.pod.uid": m.uid,
+            "io.kubernetes.container.name": "engine",
+        }
+
+    def application_image(self):
+        _, create = self.original()
+        if self.pending_image_raw is not None:
+            return decode(self.pending_image_raw, "ImageStatusRequest").image
+        if create is not None:
+            return create.config.image
+        raise ValueError("RuntimeCRIQueryRejected")
 
 
 @dataclass(frozen=True)
@@ -109,8 +148,8 @@ def prepare(scope, method, raw, *, image_aliases=()):
         require(not f.id or (own is not None and f.id == own))
         if not sandbox_query:
             require(not f.pod_sandbox_id or f.pod_sandbox_id == scope.sandbox_id)
-        original = sandbox.config if sandbox_query else create.config
-        require(all(original.labels.get(k) == v for k, v in f.label_selector.items()))
+        labels = dict(sandbox.config.labels) if sandbox_query else scope.container_labels()
+        require(all(labels.get(k) == v for k, v in f.label_selector.items()))
         if "state" in f.DESCRIPTOR.fields_by_name and f.HasField("state"):
             require(f.state.state in (range(2) if sandbox_query else range(4)))
         if own is None:
@@ -120,7 +159,7 @@ def prepare(scope, method, raw, *, image_aliases=()):
             f.pod_sandbox_id = scope.sandbox_id
     elif name in {"ImageStatus", "ListImages"}:
         image = q.image if name == "ImageStatus" else q.filter.image
-        specs = (message("ImageStatusRequest")().image, create.config.image)
+        specs = (message("ImageStatusRequest")().image, scope.application_image())
         specs[0].image = scope.sandbox_image
         approved = {s.image: s for s in specs}
         if image_aliases:
@@ -141,7 +180,9 @@ def prepare(scope, method, raw, *, image_aliases=()):
                 matches = tuple(
                     (r, a)
                     for r, a in zip(
-                        (scope.sandbox_image, create.config.image.image), image_aliases, strict=True
+                        (scope.sandbox_image, scope.application_image().image),
+                        image_aliases,
+                        strict=True,
                     )
                     if a.startswith(image.image) or a[7:].startswith(image.image)
                 )
@@ -163,7 +204,11 @@ def prepare(scope, method, raw, *, image_aliases=()):
         if image_aliases:
             require(type(image_aliases) is tuple and len(image_aliases) == 2)
             mapping = dict(
-                zip((scope.sandbox_image, create.config.image.image), image_aliases, strict=True)
+                zip(
+                    (scope.sandbox_image, scope.application_image().image),
+                    image_aliases,
+                    strict=True,
+                )
             )
             ids = tuple(mapping[r] for r in refs)
         return QueryPlan(scope, name, tuple(queries), refs, ids)
@@ -184,6 +229,7 @@ def sandbox_record(record, scope):
 
 def container_record(record, scope):
     _, original = scope.original()
+    require(original is not None)
     require(scope.container_id is not None and record.id == scope.container_id)
     require(record.HasField("metadata") and record.metadata == original.config.metadata)
     require(record.state in range(4) and record.created_at > 0)
@@ -203,6 +249,7 @@ def stats_record(record, scope, *, pod):
     require(record.HasField("attributes"))
     a = record.attributes
     sandbox, create = scope.original()
+    require(pod or create is not None)
     original = sandbox.config if pod else create.config
     require(a.id == (scope.sandbox_id if pod else scope.container_id))
     require(a.HasField("metadata") and a.metadata == original.metadata)

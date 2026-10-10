@@ -6,14 +6,13 @@ import time
 import grpc
 from gpu_platform_evidence.runtime_cri_queries import (
     ALL_METHODS,
-    QueryScope,
     closed,
     metric_definitions,
     result,
 )
 from gpu_platform_evidence.runtime_cri_wire import MAX_WIRE, message
 
-from gpu_platform_agent.runtime_gpu_host_execution import OriginalGPUHostExecution, _bytes, _pin
+from gpu_platform_agent.runtime_gpu_host_execution import OriginalGPUHostExecution, _pin
 from gpu_platform_agent.runtime_kubelet_outcome import KubeletRequestError, query_request
 from gpu_platform_agent.scoped_runc import opened
 
@@ -26,10 +25,7 @@ def query(execution, method, raw):
     with execution.lock:
         execution._local()
         rpc = execution.value["rpc"]
-        scope = QueryScope(
-            _bytes(rpc["sandbox_request_base64"], MAX_WIRE),
-            _bytes(rpc["create_template_base64"], MAX_WIRE),
-            execution.value["sandbox"]["reference"],
+        scope = execution.query_scope(
             None if execution.sandbox_target is None else execution.sandbox_target.container_id,
             execution.created_id,
         )
@@ -41,8 +37,10 @@ def query(execution, method, raw):
             except Exception:
                 raise KubeletRequestError() from None
             image = request.image if name == "ImageStatus" else request.filter.image
-            _, create = scope.original()
-            if image.image and image.image not in {scope.sandbox_image, create.config.image.image}:
+            if image.image and image.image not in {
+                scope.sandbox_image,
+                scope.application_image().image,
+            }:
                 plain = message("ImageStatusRequest")().image
                 plain.image = image.image
                 if (

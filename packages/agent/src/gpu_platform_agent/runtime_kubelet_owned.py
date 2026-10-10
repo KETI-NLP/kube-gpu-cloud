@@ -12,7 +12,6 @@ from typing import Any
 
 import grpc
 from gpu_platform_evidence.runtime_cri_queries import (
-    QueryScope,
     closed,
     metric_definitions,
     result,
@@ -25,7 +24,7 @@ from gpu_platform_agent.runtime_cri_control import PreCreateControl
 from gpu_platform_agent.runtime_cri_peer import CRIFirstCreateAuthorizer
 from gpu_platform_agent.runtime_daemon_enrollment import OriginalDaemonMemberPlan
 from gpu_platform_agent.runtime_daemon_supply import OriginalDaemonMember
-from gpu_platform_agent.runtime_gpu_host_execution import OriginalGPUHostExecution, _bytes, _pin
+from gpu_platform_agent.runtime_gpu_host_execution import OriginalGPUHostExecution, _pin
 from gpu_platform_agent.runtime_gpu_host_service import OriginalGPUHostService
 from gpu_platform_agent.runtime_gpu_node import GPUNode
 from gpu_platform_agent.runtime_handler import RuntimeHandler, SandboxRuntimeHandler
@@ -201,13 +200,7 @@ def invoke(frame, method, raw):
         check(frame.sandbox_target is None or frame.sandbox_target.container_id == sid)
         check(frame.created_id is None or frame.created_id == cid)
         rpc = frame.value["rpc"]
-        scope = QueryScope(
-            _bytes(rpc["sandbox_request_base64"], MAX_WIRE),
-            _bytes(rpc["create_template_base64"], MAX_WIRE),
-            frame.value["sandbox"]["reference"],
-            sid,
-            cid,
-        )
+        scope = frame.query_scope(sid, cid)
         name = method.rsplit("/", 1)[1]
         mutating = method in METHODS
         pod = name.endswith("PodSandbox") or _pod_read(name)

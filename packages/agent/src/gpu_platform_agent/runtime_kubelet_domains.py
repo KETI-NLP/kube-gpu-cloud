@@ -3,10 +3,8 @@
 import os
 
 from gpu_platform_evidence.runtime_cri_domains import DomainScope, select
-from gpu_platform_evidence.runtime_cri_queries import QueryScope
-from gpu_platform_evidence.runtime_cri_wire import MAX_WIRE
 
-from gpu_platform_agent.runtime_gpu_host_execution import OriginalGPUHostExecution, _bytes
+from gpu_platform_agent.runtime_gpu_host_execution import OriginalGPUHostExecution
 from gpu_platform_agent.runtime_kubelet_owned import members
 from gpu_platform_agent.runtime_sandbox_image import SandboxImageApproval
 
@@ -27,18 +25,10 @@ def snapshot(frame, *, image_service=False):
         raise ValueError("RuntimeKubeletDomainUnavailable")
     if frame.created_id is not None and frame.created_id != cid:
         raise ValueError("RuntimeKubeletDomainUnavailable")
-    rpc = frame.value["rpc"]
-    queries = QueryScope(
-        _bytes(rpc["sandbox_request_base64"], MAX_WIRE),
-        _bytes(rpc["create_template_base64"], MAX_WIRE),
-        frame.value["sandbox"]["reference"],
-        sid,
-        cid,
-    )
+    queries = frame.query_scope(sid, cid)
     aliases = []
     if image_service:
-        _, create = queries.original()
-        references = (queries.sandbox_image, create.config.image.image)
+        references = (queries.sandbox_image, queries.application_image().image)
         for image, reference in zip(
             (frame.sandbox_image, frame.application_image), references, strict=True
         ):

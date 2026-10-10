@@ -2,6 +2,10 @@
 
 **현재 개발을 이어갈 때:** 이 파일의 아래 버전 설명은 이력이다. [최신 상태](status.md)와 [상세 인계서](../handoff/sol-development/README.md)를 먼저 읽는다. 인계 기준은 `bae0e6a` / v0.93 / schema053이고, 최신 구현은 status 상단과 `git log -1`을 따른다.
 
+v0.514: [미래 Create 원문 선요구 제거·현재 프로그램/opaque 실제 요청 검증](runtime-deferred-create-v0514.md).
+관련927 실제 로컬 통과·신규41·전체14,670 수집만이다. 첫 Run 선언과 actual member 결속은 아직 남는다.
+제품 미설치·실제 GPU/반환/정산 미수용이며 다음 인증된 최초 Run 효과 순서→coherent whole/승인 전환이다.
+
 v0.513: [동일 scope catalog 권한·원래 UID 철회·재설치 실제 수용](serving-catalog-scope-access-v0513.md).
 기존 route 정책/owner/current 중앙 경로를 재사용한 공식 설치기·관련256 실제 통과·전체14,629 수집만이다.
 API/user-worker GET20/SSAR20·200→403→200·같은 placement-check 성공/철회 거절/재설치 성공이다.

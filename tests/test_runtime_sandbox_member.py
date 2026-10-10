@@ -221,6 +221,45 @@ def test_original_pause_receipt_repeated_current_is_same_lease_without_GPU_targe
     assert owner.graph.receipt == pin and not owner.lost and counts(h) == before
 
 
+def test_observed_Pod_requires_original_Run_receipt_no_re_admission(h, original):
+    owner, _, _, _, _ = original
+    before = counts(h)
+    with pytest.raises(SandboxPreparationError):
+        owner.observed_pod("original-pod")
+    assert owner.lost and not owner.graph.attempted and owner.graph.receipt is None
+    assert counts(h) == before
+
+
+@pytest.mark.parametrize("change", [None, "name", "uid", "deleted", "revoked"])
+def test_observed_Pod_rechecks_signed_Run_graph_and_current_central_no_accounting(
+    h, original, change
+):
+    owner, receipt, objects, calls, _ = original
+    owner.accept(receipt)
+    pin = owner.graph.receipt
+    before = counts(h)
+    pod = next(v for v in objects.values() if v["kind"] == "Pod")
+    name = "original-pod"
+    if change == "name":
+        name = "foreign"
+    elif change == "uid":
+        pod["metadata"]["uid"] = str(uuid4())
+    elif change == "deleted":
+        pod["metadata"]["deletionTimestamp"] = "2026-10-11T00:00:00Z"
+    elif change == "revoked":
+        assert membership(h).status_code == 200
+        before = counts(h)  # Authorized revocation has its own required audit.
+    prior = len(calls)
+    if change is None:
+        assert json.loads(owner.observed_pod(name))["metadata"]["uid"] == owner.target.pod_uid
+        assert len(calls) > prior and not owner.lost
+    else:
+        with pytest.raises(SandboxPreparationError):
+            owner.observed_pod(name)
+        assert owner.lost
+    assert owner.graph.receipt == pin and counts(h) == before
+
+
 @pytest.mark.parametrize(
     "bad", ["kind", "CID", "pod", "runtime", "parent", "engine", "GPU", "hash", "missing"]
 )
