@@ -5,13 +5,16 @@ current actor. Existing joint recovery/central/native journals own all effects.
 No daemon/source/creator, input repair, Unknown retry, new journal or accountant.
 """
 
+import fcntl
 import hashlib
 import json
 import os
 import select
+import signal
+import socket
 from contextlib import ExitStack
 from datetime import UTC, datetime
-from threading import RLock
+from threading import Event, RLock
 
 from gpu_platform_evidence import canonical, digest
 from gpu_platform_evidence.node_observation import sha, shape
@@ -37,7 +40,15 @@ from gpu_platform_agent.scoped_runc import DirectoryPin, file_identity, opened, 
 from gpu_platform_agent.strict_json import decode_json
 
 PROFILE = "gpu-platform-original-host-owned-command/v1"
-COMMANDS = frozenset({"--inspect-owned", "--check-owned", "--cleanup-owned", "--invoke-owned-cri"})
+COMMANDS = frozenset(
+    {
+        "--inspect-owned",
+        "--check-owned",
+        "--cleanup-owned",
+        "--invoke-owned-cri",
+        "--serve-owned-native-cri",
+    }
+)
 
 
 def now():
@@ -197,7 +208,8 @@ def inputs(value):
         value,
         "profile startup actor expected_snapshot_sha256 permissions"
         + (" cri_execution_sha256" if "cri_execution_sha256" in value else "")
-        + (" cri_rpc" if "cri_rpc" in value else ""),
+        + (" cri_rpc" if "cri_rpc" in value else "")
+        + (" native_cri" if "native_cri" in value else ""),
     )
     if "cri_execution_sha256" in value:
         sha(value["cri_execution_sha256"])
@@ -211,6 +223,27 @@ def inputs(value):
         check(value["cri_rpc"]["method"] in METHODS + READS)
         decoded(value["cri_rpc"]["request_base64"])
         rpc_inputs(value["cri_rpc"]["transport"])
+    if "native_cri" in value:
+        from gpu_platform_agent.runtime_cri_peer import _caller_policy
+        from gpu_platform_agent.runtime_cri_transport import SocketPin
+
+        n = value["native_cri"]
+        shape(
+            n,
+            "container_id original_shim original_shim_fd caller_executable_sha256 argv_prefix listener_fd path parent_pin socket_pin workers",
+        )
+        sha(n["container_id"])
+        identity(n["original_shim"])
+        _caller_policy(n["caller_executable_sha256"], tuple(n["argv_prefix"]))
+        check(type(n["argv_prefix"]) is list)
+        check(all(type(n[k]) is int and n[k] > 2 for k in ("original_shim_fd", "listener_fd")))
+        check(n["original_shim_fd"] != n["listener_fd"])
+        path_parts(n["path"])
+        shape(n["parent_pin"], "device inode owner mode")
+        shape(n["socket_pin"], "device inode owner group mode")
+        DirectoryPin(**n["parent_pin"])
+        SocketPin(**n["socket_pin"]).validate()
+        check(type(n["workers"]) is int and 1 <= n["workers"] <= 32)
     check(value["profile"] == PROFILE)
     value["startup"] = _startup_inputs(value["startup"])[0]
     identity(value["actor"])
@@ -294,6 +327,7 @@ def execute(command, path):
         custody = _Custody(stack)
         value = inputs(decode_json(custody.retain(path, 2 * 1024**2), PROFILE))
         check((command == "--invoke-owned-cri") == ("cri_rpc" in value))
+        check((command == "--serve-owned-native-cri") == ("native_cri" in value))
         actor = identity(value["actor"])
         inspect = command == "--inspect-owned"
         if not inspect:
@@ -349,6 +383,82 @@ def execute(command, path):
             clock=custody.clock,
             link_pin_port=link,
         )
+        if command == "--serve-owned-native-cri":
+            from gpu_platform_agent.runtime_cri_peer import ProcessHandle
+            from gpu_platform_agent.runtime_cri_transport import SocketPin
+            from gpu_platform_agent.runtime_host_owned_cri_worker import (
+                JointOwnedCRIOwner,
+                JointOwnedCRIShimAuthorizer,
+            )
+
+            n = value["native_cri"]
+            held = ProcessHandle(identity(n["original_shim"]), kernel_fd=n["original_shim_fd"])
+            stack.callback(held.close)  # Only duplicate, never manager fd/target process.
+            flags = fcntl.fcntl(n["listener_fd"], fcntl.F_GETFL)
+            check(flags & os.O_NONBLOCK)
+            fd = os.dup(n["listener_fd"])
+            try:
+                listener = socket.socket(fileno=fd)
+            except BaseException:
+                os.close(fd)
+                raise
+            stack.callback(listener.close)
+            check(fcntl.fcntl(fd, fcntl.F_GETFL) == flags)
+            # Reconstruct Python's timeout metadata for the ALREADY
+            # nonblocking inherited socket. Otherwise dup() copies its
+            # default timeout=None and changes the SHARED OFD to blocking.
+            listener.setblocking(False)
+            check(fcntl.fcntl(fd, fcntl.F_GETFL) == flags)
+            auth = JointOwnedCRIShimAuthorizer(
+                journal,
+                plan,
+                **recovery,
+                expected_snapshot_sha256=value["expected_snapshot_sha256"],
+                container_id=n["container_id"],
+                original_handle=held,
+                caller_executable_sha256=n["caller_executable_sha256"],
+                argv_prefix=tuple(n["argv_prefix"]),
+            )
+            stack.callback(auth.close)
+            service = JointOwnedCRIOwner(
+                listener,
+                n["path"],
+                DirectoryPin(**n["parent_pin"]),
+                SocketPin(**n["socket_pin"]),
+                authorizer=auth,
+                workers=n["workers"],
+            )
+            stack.callback(service.close)  # Drain service before closing authorizer.
+            stop = Event()
+            previous = {s: signal.getsignal(s) for s in (signal.SIGTERM, signal.SIGINT)}
+
+            def stopped(_signal, _frame):
+                stop.set()  # Stops accepts, NEVER native cancel/kill/return.
+
+            try:
+                for s in previous:
+                    signal.signal(s, stopped)
+                custody.current()
+                service.run(stop)
+                custody.current()
+                # No idle cached positive grant in the final metadata summary.
+                # run() has drained accepted requests; fresh original custody
+                # can now acquire the same native journals without an ACK race.
+                with restore_owned_host(journal, plan, **recovery) as final_owner:
+                    final_owner.current()
+                    final_owner._permissions()
+            finally:
+                for s, old in previous.items():
+                    signal.signal(s, old)
+            check(journal.host_read() == snapshot)
+            summary["current_owned_verified"] = True
+            summary["native_cri_worker"] = dict(
+                completed=service.completed,
+                rejected=service.rejected,
+                original_fds_preserved=True,
+                new_admission_enabled=False,
+            )
+            return summary
         if command == "--invoke-owned-cri":
             from gpu_platform_agent.runtime_host_cri_custody import decoded
             from gpu_platform_agent.runtime_host_owned_cri import invoke

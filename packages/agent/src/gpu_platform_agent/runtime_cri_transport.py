@@ -192,11 +192,13 @@ class CRIServer:
             SandboxCRIShimAuthorizer,
             socket_peer_handle,
         )
+        from gpu_platform_agent.runtime_host_owned_cri_worker import JointOwnedCRIShimAuthorizer
 
         if type(self.authorize) in {
             CRIShimAuthorizer,
             CRIFirstCreateAuthorizer,
             SandboxCRIShimAuthorizer,
+            JointOwnedCRIShimAuthorizer,
         }:
             with (
                 socket_peer_handle(connection) as fd,
@@ -227,6 +229,8 @@ class CRIServer:
                 yield handler, recheck
 
     def handle(self, connection):
+        from gpu_platform_agent.runtime_host_owned_cri_worker import JointOwnedCRIShimAuthorizer
+
         try:
             with connection:
                 check(os.getpid() == self.owner_pid)
@@ -252,8 +256,21 @@ class CRIServer:
                         }
                         response(reply, query)
                         # A send timeout does NOT cancel/retry the native effect.
-                        connection.settimeout(IO_SECONDS)
-                        send(connection, reply, RESPONSE_LIMIT)
+                        if type(self.authorize) is not JointOwnedCRIShimAuthorizer:
+                            connection.settimeout(IO_SECONDS)
+                            send(connection, reply, RESPONSE_LIMIT)
+                    if type(self.authorize) is JointOwnedCRIShimAuthorizer:
+                        # Close request-scoped native flocks BEFORE sending ACK.
+                        # The endpoint's post-RPC review needs those same flocks.
+                        # Exact typed publication retains fresh kernel/current
+                        # checks; never select this path for callbacks/legacy.
+                        from gpu_platform_agent.runtime_cri_peer import socket_peer_handle
+
+                        with socket_peer_handle(connection) as fd:
+                            with self.authorize.publication_scope(identity, call, peer_fd=fd):
+                                check(peer(connection) == identity)
+                                connection.settimeout(IO_SECONDS)
+                                send(connection, reply, RESPONSE_LIMIT)
                 return result
         except Exception:
             connection.close()
