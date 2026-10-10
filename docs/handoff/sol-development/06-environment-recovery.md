@@ -1,6 +1,14 @@
 # 06 — 환경·보존·실제 시험·장애 복구 인계
 
-## v0.465 현재 — 생성과 Owned 정리 분리·whole-owner 보존
+## v0.516 현재 — 최초 Run 분리·기존 내구 원문/Unknown 경계 유지
+
+[계약](../../design/runtime-deferred-run-v0516.md)/[검증](../../evidence/runtime-deferred-run-v0516-2026-10-11.json).
+first Run은 인증된 원래 ingress/current Pod·독립 opaque 뒤 기존 S1에 최초 bytes를 보존한다. 재시도·새 store/키·Unknown 해제는 없다.
+worker 재시작·v515 별도 프로세스 raw reopen과 전체 endpoint 프로세스 복구는 구분한다. 후자는 아직 미완료다.
+private `/tmp/gp516.VZIQHO1R` 최종 원문/실패/receipt/JUnit/hash 보존·보존35DB/기존 pilot DB·actual cluster/host/GPU 접촉0이다.
+같은 승인 범위는 재질문하지 않고 actual 전 현재 UID/boot/권한·전체 입력/coherent artifact·영향/조건부 원복을 확인한다.
+
+## v0.465 이력 — 생성과 Owned 정리 분리·whole-owner 보존
 
 [설계](../../design/runtime-kubelet-owned-v0465.md)/[검증](../../evidence/runtime-kubelet-owned-v0465-2026-10-08.json).
 same-owner Owned는 생성 source 없이 원래 signed node/central permission/socket·creator를 재검사한다. missing consumed node는 미발행 빈 metadata가 아니다.

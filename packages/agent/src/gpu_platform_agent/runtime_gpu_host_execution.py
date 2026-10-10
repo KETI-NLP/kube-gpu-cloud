@@ -30,6 +30,8 @@ from gpu_platform_evidence.runtime_cri_wire import (
     create_request,
     create_template,
     message,
+    sandbox_opaque,
+    sandbox_opaque_policy,
     sandbox_request,
 )
 
@@ -69,6 +71,7 @@ PROFILE = "gpu-platform-original-gpu-host-execution/v1"
 INFRASTRUCTURE_PROFILE = "gpu-platform-original-gpu-host-execution/v2"
 RELEASE_PROFILE = "gpu-platform-original-gpu-host-execution/v3"
 DEFERRED_CREATE = "current-member-and-approved-opaque-v1"
+DEFERRED_RUN = "current-member-and-approved-sandbox-opaque-v1"
 
 
 class GPUHostExecutionError(ValueError):
@@ -93,6 +96,13 @@ def _opaque(value):
     raw = base64.b64decode(value, validate=True)
     check(len(raw) <= MAX_WIRE and base64.b64encode(raw).decode() == value)
     return create_opaque_policy(raw)
+
+
+def _sandbox_opaque(value):
+    check(type(value) is str)
+    raw = base64.b64decode(value, validate=True)
+    check(len(raw) <= MAX_WIRE and base64.b64encode(raw).decode() == value)
+    return sandbox_opaque_policy(raw)
 
 
 def _pin(value, *, parent=False):
@@ -325,9 +335,15 @@ def inputs(value):
         check(majors == sorted(set(majors)))
         rpc = value["rpc"]
         deferred = "create_mode" in rpc
+        deferred_run = "sandbox_mode" in rpc
         shape(
             rpc,
-            "path parent_pin pod_name sandbox_request_base64 sandbox_request_sha256 timeout "
+            "path parent_pin pod_name timeout "
+            + (
+                "sandbox_mode sandbox_opaque_base64 "
+                if deferred_run
+                else "sandbox_request_base64 sandbox_request_sha256 "
+            )
             + (
                 "create_mode create_opaque_base64"
                 if deferred
@@ -339,12 +355,18 @@ def inputs(value):
             from gpu_platform_agent.runtime_host_cri_custody import PROFILE as CRI_CUSTODY
 
             check(rpc["request_custody"] == CRI_CUSTODY)
+        if deferred_run:
+            from gpu_platform_agent.runtime_host_cri_custody import PROFILE as CRI_CUSTODY
+
+            check(rpc["sandbox_mode"] == DEFERRED_RUN and deferred)
+            check(rpc.get("request_custody") == CRI_CUSTODY)
+            _sandbox_opaque(rpc["sandbox_opaque_base64"])
         path_parts(rpc["path"])
         check(len(rpc["path"].encode()) <= 107)
         _pin(rpc["parent_pin"])
         check(type(rpc["timeout"]) in {int, float} and 0 < rpc["timeout"] <= 60)
-        sandbox_raw = _bytes(rpc["sandbox_request_base64"], MAX_WIRE)
-        wires = [(sandbox_raw, "sandbox_request_sha256")]
+        sandbox_raw = None if deferred_run else _bytes(rpc["sandbox_request_base64"], MAX_WIRE)
+        wires = [] if deferred_run else [(sandbox_raw, "sandbox_request_sha256")]
         if deferred:
             check(rpc["create_mode"] == DEFERRED_CREATE)
             _opaque(rpc["create_opaque_base64"])
@@ -352,15 +374,21 @@ def inputs(value):
             template_raw = _bytes(rpc["create_template_base64"], MAX_WIRE)
             wires.append((template_raw, "create_template_sha256"))
         for raw, name in wires:
+            assert raw is not None
             sha(rpc[name])
             check(hashlib.sha256(raw).hexdigest() == rpc[name])
-        sandbox_request(
-            sandbox_raw,
-            pod_name=rpc["pod_name"],
-            pod_uid=target.pod_uid,
-            namespace=binding.namespace.name,
-            runtime_handler=binding.runtime_class.handler,
-        )
+        if not deferred_run:
+            sandbox_request(
+                sandbox_raw,
+                pod_name=rpc["pod_name"],
+                pod_uid=target.pod_uid,
+                namespace=binding.namespace.name,
+                runtime_handler=binding.runtime_class.handler,
+            )
+        else:
+            from gpu_platform_agent.runtime_member_graph import name as pod_name
+
+            pod_name(rpc["pod_name"])
         if not deferred:
             create_template(template_raw, **_rpc_policy(target, sandbox_raw))
         return value
@@ -389,6 +417,7 @@ class OriginalGPUHostExecution:
         self.sandbox_target = self.application_target = None
         self.rpc_socket = self.created_id = None
         self.materialized_request = self.materialized_template = None
+        self.materialized_sandbox = self.pending_sandbox = None
         self.cri_capture = None
         self.stage = self.stage_pin = "new"
         self.kubelet_ingress = None
@@ -505,6 +534,85 @@ class OriginalGPUHostExecution:
     def deferred_create(self):
         return self.value["rpc"].get("create_mode") == DEFERRED_CREATE
 
+    def deferred_run(self):
+        return self.value["rpc"].get("sandbox_mode") == DEFERRED_RUN
+
+    def sandbox_wire(self):
+        if self.deferred_run():
+            return self.materialized_sandbox
+        return _bytes(self.value["rpc"]["sandbox_request_base64"], MAX_WIRE)
+
+    def check_deferred_run(self, request):
+        """Pure exact member/privilege/residue gate, no incoming policy adoption."""
+        check(self.deferred_run())
+        runtime = self.target.binding.runtime_class
+        check(runtime is not None)
+        sandbox_request(
+            request,
+            pod_name=self.value["rpc"]["pod_name"],
+            pod_uid=self.target.pod_uid,
+            namespace=self.target.binding.namespace.name,
+            runtime_handler=runtime.handler,
+        )
+        check(
+            sandbox_opaque(request) == _sandbox_opaque(self.value["rpc"]["sandbox_opaque_base64"])
+        )
+
+    def _pending_identity(self, raw):
+        from gpu_platform_evidence.runtime_cri_pending import (
+            PendingPodConfig,
+            PendingPodMetadata,
+            PendingSandboxIdentity,
+        )
+
+        from gpu_platform_agent.runtime_member_graph import metadata
+
+        check(type(raw) is bytes and self.pending_sandbox is None)
+        pod = decode_json(raw, "original pre-Run Pod")
+        m = metadata(pod, "v1", "Pod", self.target.binding.namespace.name)
+        check(
+            m["uid"] == self.target.pod_uid
+            and m["name"] == self.value["rpc"]["pod_name"]
+            and not m.get("deletionTimestamp")
+        )
+        labels = m.get("labels", {}) | {
+            "io.kubernetes.pod.name": m["name"],
+            "io.kubernetes.pod.namespace": m["namespace"],
+            "io.kubernetes.pod.uid": m["uid"],
+        }
+        runtime = self.target.binding.runtime_class
+        check(runtime is not None)
+        identity = PendingSandboxIdentity(
+            PendingPodConfig(
+                PendingPodMetadata(m["name"], m["uid"], m["namespace"]),
+                tuple(sorted(labels.items())),
+                tuple(sorted(m.get("annotations", {}).items())),
+            ),
+            runtime.handler,
+        )
+        identity.validate()
+        self.pending_sandbox = identity
+        self._retain("pending_sandbox", identity)
+
+    def _materialize_sandbox(self, request):
+        from gpu_platform_agent.runtime_kubelet_ingress import OriginalKubeletIngress
+        from gpu_platform_agent.runtime_member_requests import pod_view, validate_sandbox_request
+
+        check(self.materialized_sandbox is None and self.preparation is not None)
+        check(type(self.kubelet_ingress) is OriginalKubeletIngress)
+        assert self.preparation is not None and self.kubelet_ingress is not None
+        self.kubelet_ingress.current()  # SAME authenticated original transport, before actual effect.
+        self.check_deferred_run(request)
+        before = self.preparation.before_store(self.value["rpc"]["pod_name"])
+        pod = decode_json(before, "original current pre-Run Pod")
+        validate_sandbox_request(self.target, self.preparation.prepared, pod, request)
+        after = self.preparation.before_store(self.value["rpc"]["pod_name"])
+        check(pod_view(pod) == pod_view(decode_json(after, "original current pre-Run Pod")))
+        self.kubelet_ingress.current()
+        self.current()
+        self.materialized_sandbox = request
+        self._retain("materialized_sandbox", request)
+
     def create_template(self):
         if self.deferred_create():
             return self.materialized_template
@@ -528,19 +636,21 @@ class OriginalGPUHostExecution:
             request.image.image = self.application_image.reference
             pending = request.SerializeToString(deterministic=True)
         return QueryScope(
-            _bytes(rpc["sandbox_request_base64"], MAX_WIRE),
+            self.sandbox_wire(),
             template,
             self.value["sandbox"]["reference"],
             sandbox_id,
             container_id,
             pending,
+            self.pending_sandbox if self.sandbox_wire() is None else None,
         )
 
     def check_deferred_create(self, request):
         """Pure routing/opaque comparison only; current program is checked later."""
         check(self.deferred_create() and self.sandbox_target is not None)
         assert self.sandbox_target is not None
-        raw = _bytes(self.value["rpc"]["sandbox_request_base64"], MAX_WIRE)
+        raw = self.sandbox_wire()
+        check(type(raw) is bytes)
         try:
             parsed = create_request(
                 request,
@@ -565,7 +675,7 @@ class OriginalGPUHostExecution:
             self.target,
             self.preparation.prepared,
             before,
-            _bytes(rpc["sandbox_request_base64"], MAX_WIRE),
+            self.sandbox_wire(),
             template,
             self.value["gpu"]["runtime_environment"],
             api=self.preparation.graph.upstream,
@@ -618,7 +728,9 @@ class OriginalGPUHostExecution:
         # Use the original central template, never a request-selected archive
         # reference or a config digest claimed by CRI. Verify before listener
         # readiness/first Run, retaining the SAME image for later RPC checks.
-        self.preparation.before_store(rpc["pod_name"])
+        initial_pod = self.preparation.before_store(rpc["pod_name"])
+        if self.deferred_run():
+            self._pending_identity(initial_pod)
         reference = self.preparation.prepared.record()["template"]["spec"]["containers"][0]["image"]
         self.application_image = SandboxImageApproval.from_archive(
             g["archive"], reference, self.target.binding.nodes[self.target.rank].architecture
@@ -789,12 +901,13 @@ class OriginalGPUHostExecution:
 
     def _run_sandbox(self, received_request=None):
         rpc = self.value["rpc"]
-        raw = _bytes(rpc["sandbox_request_base64"], MAX_WIRE)
+        raw = self.sandbox_wire()
+        check(type(raw) is bytes)
         self.sandbox_rpc = OriginalSandboxRPC(
             service=self.sandbox,
             pod_name=rpc["pod_name"],
             request=raw,
-            request_sha256=rpc["sandbox_request_sha256"],
+            request_sha256=hashlib.sha256(raw).hexdigest(),
             container_template=self.create_template(),
             **({"deferred_create": True} if self.deferred_create() else {}),
             runtime_environment=self.value["gpu"]["runtime_environment"],
@@ -819,7 +932,8 @@ class OriginalGPUHostExecution:
     def _create_container(self, received_request=None):
         assert self.sandbox_target is not None and self.gpu is not None
         rpc = self.value["rpc"]
-        raw = _bytes(rpc["sandbox_request_base64"], MAX_WIRE)
+        raw = self.sandbox_wire()
+        check(type(raw) is bytes)
         if self.deferred_create():
             request = self.materialized_request
             check(type(request) is bytes)
@@ -882,16 +996,21 @@ class OriginalGPUHostExecution:
                 raise GPUHostExecutionError() from None
 
     def run_sandbox(self, request, *, received_request=None):
-        """Predeclared exact bytes only; no incoming enrollment or retry."""
+        """Original full declaration OR authenticated current member + approved residue."""
         check(self.pid == os.getpid())
         check(self.cri_capture is not None or received_request is None)
         with self.lock:
             self._local()
             check(not self.failed and self.stage == "prepared")
             check(type(request) is bytes)
-            check(request == _bytes(self.value["rpc"]["sandbox_request_base64"], MAX_WIRE))
+            if self.deferred_run():
+                self.check_deferred_run(request)
+            else:
+                check(request == self.sandbox_wire())
             try:
                 self.current()
+                if self.deferred_run():
+                    self._materialize_sandbox(request)
                 return self._run_sandbox(received_request)
             except Exception:
                 self.failed = self.failed_pin = True
@@ -906,7 +1025,8 @@ class OriginalGPUHostExecution:
             check(not self.failed and self.stage == "sandbox")
             assert self.sandbox_target is not None
             rpc = self.value["rpc"]
-            raw = _bytes(rpc["sandbox_request_base64"], MAX_WIRE)
+            raw = self.sandbox_wire()
+            check(type(raw) is bytes)
             if self.deferred_create():
                 template = self.check_deferred_create(request)
             else:

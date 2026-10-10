@@ -1,6 +1,14 @@
 # 03 — 코드·시험 수정 위치 지도
 
-## v0.465 현재 — 원래 nodes/중앙 Owned CRI adapter
+## v0.516 현재 — 최초 실제 Run·pending 조회 결속
+
+[계약](../../design/runtime-deferred-run-v0516.md)/[검증](../../evidence/runtime-deferred-run-v0516-2026-10-11.json).
+`runtime_gpu_host_execution.py`의 deferred Run/현재 Pod materialization과 `runtime_kubelet_outcome.py`의 caller gate를 수정했다.
+`runtime_cri_wire.py`의 sandbox opaque와 신규 `runtime_cri_pending.py`의 비protobuf 읽기 전용 신원을 사용한다.
+`runtime_cri_queries.py`·`runtime_cri_views.py`는 Run/Create 미발행 조회·이미지 병합을 지원한다.
+신규 `tests/test_runtime_deferred_run.py` 64사례와 연결된 관련 회귀를 따른다. 실제 GPU/전체 endpoint 복구 완료가 아니다.
+
+## v0.465 이력 — 원래 nodes/중앙 Owned CRI adapter
 
 [설계](../../design/runtime-kubelet-owned-v0465.md)/[검증](../../evidence/runtime-kubelet-owned-v0465-2026-10-08.json).
 `runtime_kubelet_owned.py`: retained service/plan/member/first/node/handler·서명 binding·같은 remote·원래 IDs/workload identity→fresh 중앙 Owned→같은 daemon IO다.

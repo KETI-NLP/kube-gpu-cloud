@@ -1,6 +1,24 @@
 # GPT-5.6-Sol High 개발 인계서
 
-## v0.515 현재 — 첫 CRI 원문 내구 보존·기존 signed Owned 대조
+## v0.516 현재 — 미래 full Run 선요구 제거·현재 member와 첫 원문 결속
+
+[설계·계약](../../design/runtime-deferred-run-v0516.md)/[검증](../../evidence/runtime-deferred-run-v0516-2026-10-11.json).
+명시적 opt-in으로 미래 Run protobuf 없이 인증된 첫 실제 Run을 현재 member/Pod·중앙 프로그램·독립 opaque와 대조한다.
+Run 이전 Status/이미지/domain 조회는 불변 Python 신원만 사용·가짜 Run/config/CID/native 권위는 없다.
+현재 Pod 앞뒤 검사→actual canonical Run pin→기존 RPC·S1 intent/current 재검사·최초 field-order 원문/Unknown 무재전송을 재사용한다.
+실제 로컬 Go/Unix/gRPC/pidfd·S1·새 /tmp PG·실패/철회/32 경쟁/worker 재시작 시험이며 host/native/권한/Pod 긍정은 TEST다.
+관련29파일 **1,231 수집/실행/통과**·신규64·최종 fail/error/skip0·세 batch 같은 source SHA/중복 case ID0·각 경고2다.
+최종 분할 회귀: 599 passed, 2 warnings in 431.89s (0:07:11) / 358 passed, 2 warnings in 439.06s (0:07:19) / 274 passed, 2 warnings in 447.37s (0:07:27)·fresh /tmp PG 최종 종료/제거다.
+전체539파일 **14,790 수집만/전수 실행0**·source1460/기존1453 unchanged/native70·SQL/lock63/원본11/frozen45/history/직전private61 SHA 보존이다.
+초기 기대 실패3·harness 긴 Unix 경로 setup error19·검토 보강 중 이전 회귀 source 변경은 보존·최종 수에 합산0이다.
+**actual group/attempt/Pod UID 선요구·전체 endpoint 프로세스 Owned 복구는 남음·개발 v516 미설치**·실제 cluster/host/GPU/source CAS/DB mutation0이다.
+v513 마지막 실제 image512 기록과 이번 로컬 검증을 구분한다. 실제 GPU/물리 반환/정산·첫 배포판 완료는 아니다.
+**다음 P1-O3 개발·시험:** 실제 member/Pod UID의 효과 전 결속·whole 첫 기동 순서·독립 runtime opaque와 기존 내구 원문/signed Owned의 endpoint 조회·중지 복구를 연결한다.
+coherent offline whole/current source→승인 workstation1 checked 전환/first whole/조건부 원복→양 arch CNI-NP/GPU·독립 raw/headACK/current/물리 반환·기존 비영 정산/멀티노드다.
+그 뒤 같은 P2 공식 offline/API·CLI·worker 사용자·장애·재시작→P3 배포/복구/runbook/RC/최종 전수 회귀다.
+동일 승인 재질문·완료 catalog 반복0·보존35DB/기존 pilot DB 접속0·Unknown 강제 해제·추가 회계기·목표 축소0다.
+
+## v0.515 이력 — 첫 CRI 원문 내구 보존·기존 signed Owned 대조
 
 [설계·계약](../../design/runtime-host-cri-custody-v0515.md)/[검증](../../evidence/runtime-host-cri-custody-v0515-2026-10-11.json).
 명시적 opt-in으로 최초 Run/Create/Start wire·응답을 **기존 S1 SQLite**에 원자 보존한다.

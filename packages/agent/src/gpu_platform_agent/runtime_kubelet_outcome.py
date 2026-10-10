@@ -71,8 +71,14 @@ def creation_request(frame, method, raw, confirmed):
         if frame.stage != stages[name]:
             raise KubeletPreconditionError()
         rpc = frame.value["rpc"]
-        sandbox = _bytes(rpc["sandbox_request_base64"], MAX_WIRE)
+        sandbox = frame.sandbox_wire()
         if name == "RunPodSandbox":
+            if frame.deferred_run():
+                try:
+                    frame.check_deferred_run(canonical)
+                except Exception:
+                    raise KubeletRequestError() from None
+                return canonical
             expected = sandbox
         elif name == "CreateContainer":
             assert frame.sandbox_target is not None  # Original invariant, not caller wire.

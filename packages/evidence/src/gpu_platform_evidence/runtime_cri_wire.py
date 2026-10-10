@@ -360,3 +360,26 @@ def create_opaque_policy(raw):
     """Closed canonical residue only; no CID/sandbox/program placeholders."""
     require(create_opaque(raw) == raw)
     return raw
+
+
+def sandbox_opaque(raw):
+    """Independently approved runtime residue, never an invented future Run.
+
+    Drop ONLY exact member metadata/runtime handler checked before the original
+    RPC. Preserve labels/annotations/hostname/log/DNS/resources/security etc.
+    Incoming residue cannot approve itself; no host privilege is inferred.
+    """
+    require(type(raw) is bytes and len(raw) <= MAX_WIRE)
+    require(incoming_request(raw, "RunPodSandboxRequest") == raw)
+    value = message("RunPodSandboxRequest").FromString(raw)
+    value.ClearField("runtime_handler")
+    value.config.ClearField("metadata")
+    if not value.config.ListFields():
+        value.ClearField("config")
+    return value.SerializeToString(deterministic=True)
+
+
+def sandbox_opaque_policy(raw):
+    """Closed original residue; no Run identity/current-Pod placeholders."""
+    require(sandbox_opaque(raw) == raw)
+    return raw

@@ -100,7 +100,9 @@ def compose(scope, method, raw, primary, scoped):
     if scope.image_aliases:
         require(len(scope.image_aliases) == 2)
         for reference, alias in zip(
-            (original.sandbox_image, create.config.image.image), scope.image_aliases, strict=True
+            (original.sandbox_image, original.application_image().image),
+            scope.image_aliases,
+            strict=True,
         ):
             require(reference not in expected_images or expected_images[reference] == alias)
             expected_images[reference] = alias

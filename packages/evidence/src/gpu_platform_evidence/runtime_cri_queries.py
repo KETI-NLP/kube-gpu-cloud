@@ -11,6 +11,7 @@ from dataclasses import dataclass
 from google.protobuf.message import DecodeError
 
 from gpu_platform_evidence.node_observation import require, sha
+from gpu_platform_evidence.runtime_cri_pending import PendingSandboxIdentity
 from gpu_platform_evidence.runtime_cri_wire import MAX_WIRE, decode, message
 
 RUNTIME = "/runtime.v1.RuntimeService/"
@@ -60,16 +61,25 @@ def closed(raw, name):
 
 @dataclass(frozen=True)
 class QueryScope:
-    sandbox_raw: bytes
+    sandbox_raw: bytes | None
     create_raw: bytes | None
     sandbox_image: str
     sandbox_id: str | None
     container_id: str | None
     pending_image_raw: bytes | None = None
+    pending_sandbox: PendingSandboxIdentity | None = None
 
     def original(self):
-        sandbox = decode(self.sandbox_raw, "RunPodSandboxRequest")
-        require(sandbox.HasField("config") and sandbox.config.HasField("metadata"))
+        if self.sandbox_raw is None:
+            require(type(self.pending_sandbox) is PendingSandboxIdentity)
+            assert self.pending_sandbox is not None
+            require(self.sandbox_id is self.container_id is self.create_raw is None)
+            sandbox = self.pending_sandbox
+            sandbox.validate()
+        else:
+            require(self.pending_sandbox is None)
+            sandbox = decode(self.sandbox_raw, "RunPodSandboxRequest")
+            require(sandbox.HasField("config") and sandbox.config.HasField("metadata"))
         image = None
         if self.pending_image_raw is not None:
             image = decode(self.pending_image_raw, "ImageStatusRequest")
