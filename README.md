@@ -1,6 +1,21 @@
 # GPU Platform — Python API/CLI 개발 저장소
 
-## v0.509 현재 — 실제 사용자 실행 scope·원래 worker 연결
+## v0.510 현재 — 실제 RuntimeClass 선택자 설치
+
+[설계·명령](docs/design/runtime-class-install-v0510.md)/[실제 검증](docs/evidence/runtime-class-install-v0510-2026-10-11.json).
+공식 owner 설치기로 `gpu-platform-scoped` RuntimeClass1을 생성·원래 UID `9aba8580-3e6b-4b5c-aa3f-4c5c77996a4f`를 보존했다.
+POST1/DELETE0·완료 reopen POST0/DELETE0·선택자 metadata만 수용하며 node handler/GPU/fence/정산 권위는 아니다.
+관련7파일 **172 수집/실행/통과**·신규33·289.90초·fail/error/skip0·경고2·fresh /tmp PG 종료/제거·보존35DB0이다.
+전체532파일 **14,579 수집만/전체 실행0**·source1450/기존1448/native70/SQL·lock63/원본11/frozen45/history/직전private143 SHA 보존이다.
+제품4 UID/full-spec/Ready1·두 node boot/helper/원래 endpoint 유지·RBAC/host/kubelet signal/DB 접속/source CAS/GPU 요청0이다.
+같은 Draft1/정책2/Ready scope·만료2026-10-11T15:08:20.940314Z/사용자60초 유지·scope 반복 생성/삭제0이다.
+현재 whole은 실제 Pod UID/full Run/Create 입력과 원래 prepared execution을 요구한다. 최초 LWS 생성 순서와의 연결은 미완료다.
+**다음 P1-O3 개발·시험:** 같은 Draft의 현재 placement/engine·실제 group/attempt/Pod UID/full CRI wire와 first startup 순서를 구현·실패/경쟁/재시작 시험으로 연결한다.
+완전한 원래 source/native 입력→공식 whole/current 결속→승인 workstation1 checked 전환/first whole/조건부 원복이다.
+양 arch CNI/NP·지원 GPU/독립 raw/headACK/current/물리 반환·same-user 기존 비영 정산/멀티노드→같은 P2/P3/RC/최종 전체 회귀를 유지한다.
+동일 승인 반복/fixture 미래 UID·wire 대체/Unknown 강제 해제/선택 기능/목표 축소0·첫 배포판 미완료다.
+
+## v0.509 이력 — 실제 사용자 실행 scope·원래 worker 연결
 
 [상태](docs/design/status.md)/[설계](docs/design/user-execution-scope-pilot-v0509.md)/[검증](docs/evidence/user-execution-scope-pilot-v0509-2026-10-11.json).
 같은 사용자 Draft1/정책2에 정상 scope Ready5·공식 owner11객체·원래 worker 이름 한정 권한4/actual UID를 연결했다.
