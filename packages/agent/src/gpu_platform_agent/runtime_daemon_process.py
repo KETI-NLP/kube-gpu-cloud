@@ -9,6 +9,7 @@ loss still uses existing signed Owned recovery, never this fresh launch path.
 import ctypes
 import fcntl
 import hashlib
+import json
 import os
 import select
 import signal
@@ -40,6 +41,44 @@ class DaemonProcessError(ValueError):
 def check(value):
     if not value:
         raise DaemonProcessError()
+
+
+def runtime_handler_config(raw, prefix, handler):
+    """Deny-only FIRST startup check; not a config rewrite or native grant.
+
+    The actual current member selects its independently approved handler.
+    Preserve legacy capsule decoding, but never dispatch its full original Run
+    to a missing handler or a different backend/options. Owned/read/cleanup do
+    not depend on a new creation config or current Pod.
+    """
+    try:
+        check(type(raw) is bytes and 0 < len(raw) <= 1048576)
+        path_parts(prefix)
+        check(type(handler) is str and bool(handler))
+        table = tomllib.loads(raw.decode())["plugins"]["io.containerd.cri.v1.runtime"]["containerd"]
+        check(table["default_runtime_name"] == "gpu-platform")
+        expected = dict(
+            runtime_type="io.containerd.gpu-platform.v1",
+            runtime_path=prefix + "/bin/containerd-shim-gpu-platform-v1",
+            sandboxer="podsandbox",
+            snapshotter="native",
+            options=dict(
+                BinaryName=prefix + "/python/bin/gpu-platform-runtime-cri",
+                Root=prefix + "/native",
+                SystemdCgroup=False,
+                NoNewKeyring=True,
+                NoPivotRoot=True,
+                IoUid=0,
+                IoGid=0,
+            ),
+        )
+        want = json.dumps(expected, sort_keys=True, separators=(",", ":"))
+        for name in ("gpu-platform", handler):
+            check(
+                json.dumps(table["runtimes"][name], sort_keys=True, separators=(",", ":")) == want
+            )
+    except Exception:
+        raise DaemonProcessError() from None
 
 
 # Installer-selected execution envelope, never a member/allocation grant.

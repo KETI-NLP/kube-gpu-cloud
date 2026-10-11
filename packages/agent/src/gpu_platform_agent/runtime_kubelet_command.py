@@ -4,6 +4,7 @@ One private approved original startup/Pod/member wire + actor and inherited
 kubelet/listener descriptors. Reuse original host/execution/ingress/Owned paths.
 """
 
+import hashlib
 import json
 import os
 import signal
@@ -17,6 +18,7 @@ from gpu_platform_evidence import canonical, digest
 from gpu_platform_evidence.node_observation import sha, shape
 
 from gpu_platform_agent.runtime_cri_peer import KernelProcessHandle
+from gpu_platform_agent.runtime_daemon_process import runtime_handler_config
 from gpu_platform_agent.runtime_gpu_host_environment import PROFILE as HOST_PROFILE
 from gpu_platform_agent.runtime_gpu_host_environment import enter
 from gpu_platform_agent.runtime_gpu_host_environment import inputs as host_inputs
@@ -139,7 +141,7 @@ def _first_resources(value, custody, primary, kubelet_handle=None):
     Both preflight and atomic provisioning use this frame. Own only duplicates;
     never connect a primary, change its flags or close a borrowed descriptor.
     """
-    value = inputs(value)[0]
+    value, startup, _, _ = inputs(value)
     check(value["profile"] in {BOUND_PROFILE, WHOLE_BOUND_PROFILE})
     check(type(custody) is _Custody)
     custody.current()
@@ -181,6 +183,13 @@ def _first_resources(value, custody, primary, kubelet_handle=None):
                 parent.matches(fresh)
 
         current()
+        runtime_class = startup["execution"]["binding"].get("runtime_class")
+        if runtime_class is not None:
+            daemon = startup["daemon"]
+            raw = custody.retain(daemon["config"], 1048576)
+            check(hashlib.sha256(raw).hexdigest() == daemon["config_sha256"])
+            runtime_handler_config(raw, daemon["prefix"], runtime_class["handler"])
+            current()
         yield value, parent, fd, held, pin, current
 
 

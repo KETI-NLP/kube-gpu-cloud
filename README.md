@@ -1,6 +1,22 @@
 # GPU Platform — Python API/CLI 개발 저장소
 
-## v0.526 현재 — 최신 host 설치와 기존 source의 실제 CAS 연결
+## v0.527 현재 — 실제 serving handler 결함 보정과 첫 기동 사전 검증
+
+[최신 상태](docs/design/status.md)/[설계](docs/design/runtime-serving-handler-current-v0527.md)/[검증](docs/evidence/runtime-serving-handler-current-v0527-2026-10-11.json). 기준 `9f2be2c` / schema062·제품 image523 유지다.
+실제 승인 RuntimeClass handler `gpu-platform-scoped`와 기존 전용 containerd의 `gpu-platform`/`runc` 두 handler가 맞지 않는 원인을 확인했다. 원래 Run handler 전달·고정 upstream lookup을 대조했다.
+같은 backend/path/제한 options의 고정 alias만 installer에 추가하고, 공식 FIRST 경로가 원래 private config의 FD/inode/bytes SHA와 현재 member handler를 listener/S1/native 전에 검사하도록 보정했다. legacy 해독·Owned/read/cleanup 경계는 유지한다.
+신규36 포함 관련15파일 **531 수집/실행/통과**·fail/error/skip0·동일 source/고유 nodeid/collection-JUnit exact·317.52초·경고2다. 전체549파일 **15,153 수집만/전수 실행0**이다.
+보정 wheel7/dependency31/arch/whole ELF6/capsule2/payload695를 offline 빌드·양 node에 실제 설치했다. 새 prefix는 `runtime-pilot-ca632d9a3a1521010abe57a6206b9fe0`이다.
+installed CLI27/artifact46/현재 handler 정책/native config dump·원래 FD 없는 frontend exit2/정리 전후 readback을 검증했다. 동일 source4 공식 CAS5→6/replay4/FIRST4/current reopen4/old-token401×4/stale-CAS412×4가 통과했다.
+workstation1 기존 원문147/새28·capsule12와 ARM capsule8·원래 parent/mount/link pin/defaults inode·bytes/99 부재를 보존했다. 임시 Pod3/정책3은 원래 UID 조건 정리·system Pod0·emptyDir 물리 삭제나 GPU 반환으로 해석0이다.
+actual device-plugin은 CDI annotations/CRI·UUID·PASS_DEVICE_SPECS=true다. 추측한 NVIDIA 환경변수 allowance는 추가하지 않았다. 실제 사용자 private user-spec은 공식 TLS CLI로 비공개 읽기만 했다.
+같은 Draft1/placement1/Ready scope5/policy2/Credit 유지·제품 image523 유지·scope 만료 `2026-10-11T15:08:20.940314Z` 연장0이다. source 등록/빈 retained·ACK0/session0은 actual allocation/fence 증거가 아니다.
+source1478 중 기존4 변경/신규 test1·native70·SQL/lock63·원본11/frozen45·signed history·직전private358 보존이다. 보존35DB/기존 pilot DB/수동 SQL·kubelet 설정/신호·새 예약/group/GPU0이다.
+**first whole/Owned endpoint/GPU/독립 물리 반환/기존 비영 중앙 정산·첫 배포판은 미완료**다. 이번 공급은 실제 handler 결함 수정이며 완료 공급/rollout을 대체 작업으로 반복하는 것이 아니다.
+**다음 P1-O3 개발·시험:** 이 prefix/source revision6를 사용해 독립 나머지 opaque/native·실제 group/Pod selector·원래 manager FD 수명→효과 직전 current scope/UID/boot/권한/primary feature/공유 Pod 영향→workstation1 checked first whole/조건부 원복·Owned 복구다.
+static 준비 없이 새 Unknown을 만들거나 incoming packet/fixture를 자기 승인하지 않는다. 이어 양 arch CNI-NP/GPU·독립 allocation/fence/raw/headACK/current/물리 반환·기존 usage/release·원장·Credit 비영 정산/멀티노드→같은 P2 사용자/복구→P3 운영/runbook/RC/최종 전수 실행이다. 동일 범위 재승인·Unknown 강제 해제·새 회계기·선택 기능·종료 조건 축소0이다.
+
+## v0.526 이력 — 최신 host 설치와 기존 source의 실제 CAS 연결
 
 [최신 상태](docs/design/status.md)/[설계](docs/design/runtime-current-host-source-supply-v0526.md)/[검증](docs/evidence/runtime-current-host-source-supply-v0526-2026-10-11.json).
 개발525 manager/termination 조합을 양 node에 실제 offline 설치하고 기존 source4를 같은 manifest로 공식 CAS4→5 결속했다. CLI/readback·replay/current reopen·old-token/stale-CAS 거절·original UID 정리가 통과했다.

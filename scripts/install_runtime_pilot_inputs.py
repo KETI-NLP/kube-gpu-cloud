@@ -326,7 +326,16 @@ def runtime_config_policy(raw, image_reference, prefix):
     check(runtime["cni"]["bin_dirs"] == [prefix + "/cni/bin"])
     table = runtime["containerd"]
     check(table["default_runtime_name"] == "gpu-platform")
-    check(set(table["runtimes"]) == {"gpu-platform", "runc"})
+    handlers = set(table["runtimes"])
+    check(handlers in ({"gpu-platform", "runc"}, {"gpu-platform", "runc", "gpu-platform-scoped"}))
+    if "gpu-platform-scoped" in handlers:
+        # Fixed alias only, never another native backend or option envelope.
+        check(
+            json.dumps(
+                table["runtimes"]["gpu-platform-scoped"], sort_keys=True, separators=(",", ":")
+            )
+            == json.dumps(table["runtimes"]["gpu-platform"], sort_keys=True, separators=(",", ":"))
+        )
     expected = {
         "BinaryName": prefix + "/python/bin/gpu-platform-runtime-cri",
         "Root": prefix + "/native",

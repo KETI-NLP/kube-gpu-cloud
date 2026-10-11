@@ -1,8 +1,10 @@
 """Private CLI custody/kernel preflight real; host/lifecycle ports explicit TEST."""
 
+import hashlib
 import json
 import os
 from dataclasses import asdict
+from pathlib import Path
 from types import SimpleNamespace
 
 import pytest
@@ -44,6 +46,38 @@ def envelope(prepared, declaration, tmp_path):
         ),
         frontend={k: values[k] for k in ("binary", "binary_sha256", "timeout")},
     )
+    # Independent TEST daemon config, not a positive native/backend provider.
+    # Private config bytes and custody are real; root/startup ports stay TEST.
+    prefix = str(tmp_path / "runtime")
+    Path(prefix).mkdir(mode=0o700)
+    daemon, execution = value["startup"]["daemon"], value["startup"]["execution"]
+    daemon.update(prefix=prefix, binary=prefix + "/bin/containerd", config=prefix + "/runtime.toml")
+    execution["rpc"]["path"] = prefix + "/state/containerd.sock"
+    execution["network"]["directory"] = prefix + "/state/netns"
+    handler = execution["binding"]["runtime_class"]["handler"]
+    body = (
+        '[plugins."io.containerd.cri.v1.runtime".containerd]\ndefault_runtime_name="gpu-platform"\n'
+    )
+    for name in ("gpu-platform", "runc", handler):
+        table = 'plugins."io.containerd.cri.v1.runtime".containerd.runtimes.' + name
+        body += f'''[{table}]
+runtime_type="io.containerd.gpu-platform.v1"
+runtime_path="{prefix}/bin/containerd-shim-gpu-platform-v1"
+sandboxer="podsandbox"
+snapshotter="native"
+[{table}.options]
+BinaryName="{prefix}/python/bin/gpu-platform-runtime-cri"
+Root="{prefix}/native"
+SystemdCgroup=false
+NoNewKeyring=true
+NoPivotRoot=true
+IoUid=0
+IoGid=0
+'''
+    config = Path(daemon["config"])
+    config.write_text(body)
+    config.chmod(0o600)
+    daemon["config_sha256"] = hashlib.sha256(config.read_bytes()).hexdigest()
     path = tmp_path / "kubelet.json"
 
     def write(value):
