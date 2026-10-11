@@ -1,6 +1,16 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
-## v0.541 현재 — P1-O3 실제 member 정책 연결, first whole 미완료
+## v0.542 현재 — P1-O3 Create 경로 연결, first whole 미완료
+
+[최신 상태](../../design/status.md)/[구현·경계](../../design/runtime-member-create-policy-v0542.md)/[증거](../../evidence/runtime-member-create-policy-v0542-2026-10-11.json). 닫힌 recipe로 실제 중앙/같은 Pod graph의 scratch·hosts host path 두 개만 작성한다. 독립 runtime/기존 종료 파일·S1/native/중앙 usage/release·원장·Credit 유지·새 profile/journal/권위/회계기0이다. 신규53·전체15,751 수집만·최종 관련21파일은 증거를 따른다. 실제 RO 제품/node/runtime/root pin 전후 보존·source/사용자/Credit 이번 TLS API 재검사0·image523/host536/source8 유지다.
+
+다음 **P1-O3**는 두 member recipe/공급 원문/static pin 재사용·나머지 독립 Create fixed policy/native/journal/caller/anchor·원래 infrastructure PID1/FD lease→필요한 coherent offline/source current 연결→공식 actual group/Pod selector·한 retained original manager/primary/kubelet FD·조건부 원복→checked first whole/Owned다. 효과 직전 current 권한/source/scope/UID/boot/primary feature·host/CNI credential/IPAM/log/cache/route/NP 영향과 기존 승인 대조·같은 승인 재질의/완료 공급·회전 반복/준비 전 SELF probe·Unknown0·scope 만료 `2026-10-11T15:08:20.940314Z` 연장0이다.
+
+이어 ARM CNI·실제 GPU·독립 allocation/fence/raw/headACK/current·적격 물리 반환·기존 중앙 비영 정산/다중 노드→동일 설치 P2 공식 사용자/복구→P3 운영/RC/전수 실행이다. **첫 배포판 미완료**·fixture/GET/ACK/Pod 종료의 권위 해석·Unknown/Credit/slot 강제 해제/새 프로젝트 우회/선택 기능/종료 조건 축소0이다.
+
+최종 관련21파일 **1,110 실행/통과**·신규53·경고2·430.42초·전체15,751 수집만이다. 수정 전 회귀1109 통과는 source drift로 별도 보존·최종 합산0이다.
+
+## v0.541 이력 — P1-O3 실제 member 정책 연결, first whole 미완료
 
 [최신 상태](../../design/status.md)/[계약·구현](../../design/runtime-member-sandbox-policy-v0541.md)/[증거](../../evidence/runtime-member-sandbox-policy-v0541-2026-10-11.json). 기존 unbound 선언의 닫힌 recipe로 실제 중앙/같은 Pod graph에서 member 종속 필드만 작성하고 독립 운영자 runtime 정책을 보존한다. recipe 제거/full inputs 재검사·incoming/다른 Pod 정책 채택0·새 profile/journal/권위/회계기0이다. 신규55 포함 관련924 수집/실행/통과·전체15,698 수집만이다. 실제 RO node configz/source4/revision8/CNI·공식 TLS 사용자 전후 보존이다. base 후보는 완전한 선언·실제 user Run/first whole/Owned/GPU/반환/비영 정산 수용이 아니다. image523/host536/source8 유지·coherent code539/540/541 설치 미완료다.
 

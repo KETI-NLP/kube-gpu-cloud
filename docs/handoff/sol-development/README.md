@@ -1,6 +1,12 @@
 # GPT-5.6-Sol High 개발 인계서
 
-## v0.541 현재 — 실제 member 값으로 sandbox 정책 연결
+## v0.542 현재 — 실제 member의 Create 경로 연결
+
+[최신 상태](../../design/status.md)/[계약·구현](../../design/runtime-member-create-policy-v0542.md)/[증거](../../evidence/runtime-member-create-policy-v0542-2026-10-11.json). 기준 `d365d5a` / schema062. 실제 중앙/같은 Pod graph에서 scratch·hosts host path 두 개만 작성·독립 runtime policy/기존 termination class/full bound/current/native/S1/중앙 회계 유지·새 profile/journal/권위/회계기0이다. 신규53·전체15,751 수집만·관련21파일 최종 실행은 증거를 따른다. 실제 RO 제품/node/root pin 전후 보존·source/사용자/Credit TLS API 이번 재검사0이다. 다음은 나머지 fixed/native/원래 infrastructure FD·coherent 연결→actual selector·retained FD/조건부 복구·first whole/Owned다. 실제 GPU/반환/비영 정산·P2/P3/첫 배포판 미완료·같은 승인 재질의0이다.
+
+최종 관련21파일 **1,110 실행/통과**·신규53·경고2·430.42초·전체15,751 수집만이다. source1491/기존1 변경·신규2·다른1488/native70/SQL·lock63/원본11·동결45/서명 이력·직전 private1218 보존·새 /tmp DB 종료/자체 잔존0이다.
+
+## v0.541 이력 — 실제 member 값으로 sandbox 정책 연결
 
 [최신 상태](../../design/status.md)/[계약·구현](../../design/runtime-member-sandbox-policy-v0541.md)/[검증](../../evidence/runtime-member-sandbox-policy-v0541-2026-10-11.json). 기준 `3e8bbce` / schema062. 닫힌 recipe는 실제 중앙/같은 Pod graph 전후 확인으로 member 종속 필드만 작성·독립 운영자 runtime bytes를 유지·bound 전에 제거한다. incoming CRI/다른 Pod 정책 채택·새 profile/journal/권위/회계기0이다. 신규55/관련924 통과·전체15,698 수집만·직전 private1165 보존이다. 실제 RO configz/source8/CNI/공식 TLS 사용자 전후 보존을 확인·image523/host536/source8 유지다. 다음은 남은 Create/native/원래 infrastructure FD·coherent code539/540/541 연결→actual selector·retained FD/조건부 복구·first whole/Owned다. GPU/반환/기존 비영 정산·P2/P3/첫 배포판 미완료·같은 승인 재질의0이다.
 

@@ -1,6 +1,14 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
-## v0.541 현재 — 미래 값 발명 없이 실제 member 정책 연결
+## v0.542 현재 — 미래 Pod 경로 수작업 제거
+
+[현재 상태](status.md)/[계약·구현](runtime-member-create-policy-v0542.md)/[검증](../evidence/runtime-member-create-policy-v0542-2026-10-11.json). 같은 실제 중앙/Pod graph로 scratch·hosts path 두 개만 연결해 미래 UID 발명/다른 Pod 경로 복사를 제거한다. 독립 runtime bytes·기존 termination class/full bound/current/lease/S1/native/중앙 usage/release·원장·Credit 유지·새 profile/journal/권위/회계기0이다. 신규53·전체15,751 수집만·관련21파일 최종은 증거를 따른다. 실제 RO 환경 pin 전후 보존·실제 user Create/GPU 수용은 아니다.
+
+다음은 두 recipe·공급 원문/static pin 재사용·나머지 fixed policy/native/journal/caller/anchor·원래 infrastructure FD lease→필요한 coherent/source current 연결→actual selector·한 retained manager/primary/kubelet FD·조건부 원복→first whole/Owned다. current/host/CNI 영향과 기존 승인 대조·같은 승인 재질의/완료 공급·회전 반복/준비 전 SELF probe·Unknown0이다. P1 실제 GPU/독립 반환/비영 정산·P2 같은 설치 공식 사용자/복구·P3/RC/전수와 첫 배포판 종료 조건 유지·미완료·선택 기능/종료 조건 축소0이다.
+
+최종 관련21파일 **1,110 실행/통과**·신규53·경고2·430.42초·전체15,751 수집만이다. 기존 정확한 수량 비교를 재사용·source drift 중간 결과는 최종에 합산0이다.
+
+## v0.541 이력 — 미래 값 발명 없이 실제 member 정책 연결
 
 [현재 상태](status.md)/[구현·실제 경계](runtime-member-sandbox-policy-v0541.md)/[증거](../evidence/runtime-member-sandbox-policy-v0541-2026-10-11.json). 기존 unbound 작성 과정의 미래 Pod/group/UID/deadline 수작업 의존을 닫힌 recipe로 제거한다. 실제 중앙/같은 Pod graph를 전후 검사해 member 종속 필드만 작성하고 독립 DNS/security/resources/mount·기존 current/native/lease/S1/CAS/usage/release·원장·Credit를 유지한다. incoming/다른 Pod 정책 채택·새 profile/journal/권위/회계기0이다. 신규55/관련924 통과·전체15,698 수집만이며 실제 RO 설정/source8/CNI/공식 TLS 사용자 전후를 보존했다. base 후보와 실제 user Run 수용은 구분한다.
 

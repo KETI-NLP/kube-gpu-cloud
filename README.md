@@ -1,6 +1,12 @@
 # GPU Platform — Python API/CLI 개발 저장소
 
-## v0.541 현재 — 실제 member와 독립 sandbox 정책 연결
+## v0.542 현재 — 실제 member의 Create 경로 연결
+
+[현재 상태](docs/design/status.md)/[구현·경계](docs/design/runtime-member-create-policy-v0542.md)/[검증](docs/evidence/runtime-member-create-policy-v0542-2026-10-11.json). 실제 중앙/Pod graph로 scratch·hosts 경로 두 개만 연결·독립 runtime policy/기존 종료 파일 검증/중앙 회계 경로는 유지한다. 신규53·전체15,751 수집만·관련21파일 최종 실행은 증거를 따른다. 실제 RO 제품/node/runtime pin 전후 보존이다. first whole/GPU/반환/정산과 첫 배포판은 미완료·다음은 남은 fixed/native/원래 FD 입력→coherent 연결·actual selector/조건부 복구의 최초 실행이다. 같은 승인 범위는 재질의하지 않는다.
+
+최종 관련21파일 **1,110 실행/통과**·신규53·경고2·430.42초·전체15,751 수집만이다.
+
+## v0.541 이력 — 실제 member와 독립 sandbox 정책 연결
 
 [현재 상태](docs/design/status.md)/[구현·경계](docs/design/runtime-member-sandbox-policy-v0541.md)/[검증](docs/evidence/runtime-member-sandbox-policy-v0541-2026-10-11.json). 실제 중앙/Pod graph의 member 종속 값만 닫힌 recipe로 연결하고 독립 runtime 정책·기존 권한/회계 경로를 유지한다. 신규55 포함 관련924 실행/통과·전체15,698 수집만이다. 실제 RO 양 노드 설정/source8/CNI·공식 TLS 사용자 전후를 대조했다. image523/host536/source8 유지·first whole/GPU/정산과 첫 배포판은 미완료다. 다음은 남은 Create/native/원래 FD 입력과 coherent 연결→actual selector·조건부 복구의 checked first whole/Owned다. 같은 승인 범위는 재질의하지 않는다.
 

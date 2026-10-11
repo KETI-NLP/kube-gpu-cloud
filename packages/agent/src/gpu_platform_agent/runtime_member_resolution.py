@@ -46,7 +46,8 @@ def declaration(value):
         "profile bound_profile member_selector allocation_plan source permission kubernetes native sandbox gpu network caller rpc protected_majors"
         + (" infrastructure" if bound in {INFRASTRUCTURE_PROFILE, RELEASE_PROFILE} else "")
         + (" driver release_sources" if bound == RELEASE_PROFILE else "")
-        + (" sandbox_member_fields" if "sandbox_member_fields" in value else ""),
+        + (" sandbox_member_fields" if "sandbox_member_fields" in value else "")
+        + (" create_member_fields" if "create_member_fields" in value else ""),
         # The only optional authoring recipe resolves before writable startup.
         # Full bound execution never accepts this field.
     )
@@ -66,6 +67,14 @@ def declaration(value):
 
         annotation_policy(rpc.get("kubelet_annotations"))
         recipe(value["sandbox_member_fields"], base64.b64decode(rpc["sandbox_opaque_base64"]))
+    if "create_member_fields" in value:
+        from gpu_platform_agent.runtime_member_create_policy import recipe as create_recipe
+
+        create_recipe(
+            value["create_member_fields"],
+            base64.b64decode(rpc["create_opaque_base64"]),
+            rpc.get("termination_mount"),
+        )
     selector = value["member_selector"]
     scope = asdict(mapping.scope)
     check(scope == {key: selector[key] for key in scope})
@@ -125,6 +134,7 @@ def bind_execution(value, remote, *, current):
             "member_selector",
             "allocation_plan",
             "sandbox_member_fields",
+            "create_member_fields",
         }
     }
     bound.update(
@@ -155,21 +165,35 @@ def bind_execution(value, remote, *, current):
     check(fresh == prepared)
     after = graph.before_store(result["rpc"]["pod_name"])
     current()
-    if "sandbox_member_fields" in value:
+    if "sandbox_member_fields" in value or "create_member_fields" in value:
         from gpu_platform_agent.runtime_member_requests import pod_view
-        from gpu_platform_agent.runtime_member_sandbox_policy import compile_opaque
 
         pod = json.loads(before)
         check(pod_view(pod) == pod_view(json.loads(after)))
-        raw = compile_opaque(
-            value["sandbox_member_fields"],
-            base64.b64decode(result["rpc"]["sandbox_opaque_base64"]),
-            target=target,
-            prepared=fresh,
-            pod=pod,
-            pod_name=result["rpc"]["pod_name"],
+        member_fields = dict(
+            target=target, prepared=fresh, pod=pod, pod_name=result["rpc"]["pod_name"]
         )
-        result["rpc"]["sandbox_opaque_base64"] = base64.b64encode(raw).decode()
+        if "sandbox_member_fields" in value:
+            from gpu_platform_agent.runtime_member_sandbox_policy import compile_opaque
+
+            raw = compile_opaque(
+                value["sandbox_member_fields"],
+                base64.b64decode(result["rpc"]["sandbox_opaque_base64"]),
+                **member_fields,
+            )
+            result["rpc"]["sandbox_opaque_base64"] = base64.b64encode(raw).decode()
+        if "create_member_fields" in value:
+            from gpu_platform_agent.runtime_member_create_policy import (
+                compile_opaque as create_opaque,
+            )
+
+            raw = create_opaque(
+                value["create_member_fields"],
+                base64.b64decode(result["rpc"]["create_opaque_base64"]),
+                result["rpc"]["termination_mount"],
+                **member_fields,
+            )
+            result["rpc"]["create_opaque_base64"] = base64.b64encode(raw).decode()
         current()
         result = inputs(result)
     return result

@@ -1,4 +1,15 @@
-# v0.541 현재 — 실제 member 값으로 독립 sandbox 정책 연결
+# v0.542 현재 — 실제 member의 Create 경로 연결
+
+[계약·구현](runtime-member-create-policy-v0542.md)/[최종 증거](../evidence/runtime-member-create-policy-v0542-2026-10-11.json). 기준 `d365d5a` / schema062다. 기존 unbound 선언의 닫힌 recipe로 같은 실제 중앙/Pod graph에서 scratch·hosts host path 두 개만 작성한다. 독립 security/device/log/annotation/다른 mount bytes·기존 termination random-file class·full bound/current/lease/S1/CAS/native·중앙 usage/release/원장/Credit를 유지한다. sandbox/Create recipe를 같은 graph로 연결·bound 전에 제거·incoming/다른 Pod 정책 채택0·새 profile/journal/권위/회계기0이다.
+
+신규53 포함 관련21파일 **1,110 수집/실행/통과**·fail/error/skip0·경고2·430.42초·최종 source/고유 case/collection-JUnit exact다. 32 순수 경쟁/두 새 프로세스·중앙/graph drift·받은 TEST Create 변조 거절·공식 prelude kernel/private input/token/CA custody·기존 정확한 scratch quantity 비교를 시험했다. 전체558파일 **15,751 수집만/전수 실행0**이다. 초기 기존 SELF 거절8/79 통과·집중132·fixture 주석 누락1 실패/132 통과·보정133/수량53·잘못된 시험 경로 수집 exit4/실행0·수정 전 시작한 회귀1109 통과(source drift)는 보존·최종 합산0·제품 guard 완화0이다. source1491 중 기존1/신규2·다른 기존1488/native70·SQL/lock63·원본11/frozen45/서명 이력·직전 private1218 보존·새 /tmp DB 종료/자체 잔존0이다.
+
+실제 동일 승인 RO helper/원래 Rancher 자격으로 제품4 UID/spec/Ready1·Secret hash/API·DB Pod/두 node UID·boot/helper 전후와 AMD host536 파일46/payload metadata697·device mapping1/CDI3/binary·driver pin·양 노드 configz·pods root pin을 대조했다. 진단 API sandbox는 사용자 정책/native 권위가 아니다. 이번 source/사용자/Credit 공식 TLS API 재검사0·이전 source8 증거 소급 표시0이다. host write/새 자원/source CAS/CNI 실행/group·예약/GPU/kubelet 신호/BPF/새 자격/수동 DB·보존35DB·old pilot 접촉0이다. image523/host536/source8 유지·coherent code539..542 설치/실제 first whole/Owned/GPU/반환/기존 비영 정산은 미완료다.
+
+**다음 P1-O3 개발·시험:** 두 member recipe/공급 원문/static pin을 재사용·남은 독립 Create fixed policy/native/journal/caller/anchor·원래 infrastructure PID1/FD lease→필요한 coherent offline/source current 연결→공식 actual group/Pod selector·한 retained original manager/primary/kubelet FD·조건부 원복→checked first whole/Owned다. 효과 직전 current 권한/source/scope/UID/boot/primary feature·host/CNI credential/IPAM/log/cache/route/NP 영향과 기존 승인을 대조·같은 승인 재질의/완료 공급·회전 반복/준비 전 SELF probe·Unknown0이다. scope 만료 `2026-10-11T15:08:20.940314Z` 연장0이다.
+이어 ARM CNI·실제 GPU·독립 allocation/fence/raw/headACK/current·적격 물리 반환·중앙 비영 정산/다중 노드→동일 설치 P2 공식 사용자/복구→P3 운영/RC/전수 실행이다. **첫 배포판 미완료**·fixture/GET/ACK/Pod 종료의 권위/반환/정산 해석·Unknown/Credit/slot 강제 해제·새 프로젝트 우회·선택 기능/종료 조건 축소0이다.
+
+# v0.541 이력 — 실제 member 값으로 독립 sandbox 정책 연결
 
 [계약·구현](runtime-member-sandbox-policy-v0541.md)/[최종 증거](../evidence/runtime-member-sandbox-policy-v0541-2026-10-11.json). 기준 `3e8bbce` / schema062다. 기존 미해석 선언에 닫힌 member 작성 recipe를 연결했다. 독립 운영자 opaque의 DNS/security/resources/mount는 유지하고 실제 중앙 preparation과 같은 Pod graph를 전후 재검사해 labels/hostname/log directory/Guaranteed systemd cgroup과 중앙 revision/deadline만 작성한다. 미래 UID/group/시간·다른 API Pod·받은 CRI를 정책으로 채택0이다. recipe는 bound startup 전에 제거하고 기존 full inputs/current/graph/lease/effect-time/S1/CAS와 중앙 usage/release·원장·Credit 경로를 유지한다. 새 profile/journal/권위/회계기0이다.
 

@@ -1,6 +1,12 @@
 # 03 — 코드·시험 수정 위치 지도
 
-## v0.541 현재 — 닫힌 member 작성 recipe
+## v0.542 현재 — Create member 경로 recipe
+
+기존 `packages/agent/src/gpu_platform_agent/runtime_member_resolution.py`와 신규 `runtime_member_create_policy.py`, `tests/test_runtime_member_create_policy.py`다. 같은 central/Pod graph에서 독립 승인 opaque의 `/tmp`·`/etc/hosts` host path만 작성하고 두 recipe를 제거/full inputs/current를 재검사한다. 다른 bytes/termination class/S1/native/회계 경로는 유지·incoming 정책 채택/새 profile/journal/권위/회계기0이다. [최신 상태](../../design/status.md)/[계약·검증](../../design/runtime-member-create-policy-v0542.md). 신규53·전체15,751 수집만·최종 관련21파일은 증거를 따른다. image523/host536/source8 유지·code542 미설치다.
+
+최종 관련21파일 **1,110 실행/통과**·신규53·경고2·430.42초·전체15,751 수집만이다. scratch 수량은 기존 정확한 quantity projection의 path 문맥을 유지해 비교한다.
+
+## v0.541 이력 — 닫힌 member 작성 recipe
 
 기존 `packages/agent/src/gpu_platform_agent/runtime_member_resolution.py`와 신규 `runtime_member_sandbox_policy.py`, `tests/test_runtime_member_sandbox_policy.py`다. declaration에서 recipe/base 충돌을 조회 전 거절·bind_execution에서 같은 중앙 preparation/Pod graph 전후 확인·member 종속 opaque만 작성·recipe 제거/full inputs 재검사한다. 원래 runtime policy/current/native/lease/S1/CAS·usage/release/원장/Credit 경로는 유지한다. [최신 상태](../../design/status.md)/[계약·검증](../../design/runtime-member-sandbox-policy-v0541.md). 신규55/관련924 통과·새 profile/journal/권위/회계기0이다. 실제 RO 설정 확인은 user Run 수용이 아니며 image523/host536/source8 유지·code541 미설치다.
 

@@ -1,6 +1,14 @@
 # 05 — 개발·시험·빌드·증거 기록 실행 안내
 
-## v0.541 현재 — member 정책과 원래 실행 회귀
+## v0.542 현재 — Create 경로·받은 원문과 기존 종료 파일 회귀
+
+[계약·실제 경계](../../design/runtime-member-create-policy-v0542.md)/[최종 증거](../../evidence/runtime-member-create-policy-v0542-2026-10-11.json). 신규53는 base/recipe 보존·조회 전 실패·중앙/Pod/volume/graph 변경·sandbox+Create recipe 통합·받은 TEST Create 변조 거절·32 순수 경쟁·두 새 프로세스·공식 prelude kernel/private input/token/CA custody다. 최종 관련21파일은 기존 member/sandbox/host execution/startup/native/release/CRI와 termination mount/current requests를 포함한다. 새 /tmp PostgreSQL만 사용·초기 SELF 거절8/79 통과·집중132·fixture 주석 누락1 실패/132 통과·보정133·잘못된 파일명 수집 exit4/실행0은 최종 합산0·제품 guard 완화0이다. 전체558파일15,751은 **수집만/전수 실행0**·RC 고정 후 전수 필수다.
+
+실제 동일 승인 RO helper/원래 Rancher로 제품/node/runtime/root pin 전후를 확인했다. 실제 user Create/first whole/Owned/GPU/반환/비영 정산 검증은 아직 없다. 다음 시험은 남은 fixed policy/native/원래 FD·coherent 연결·actual selector/조건부 원복→최초 실행·GPU·독립 반환·중앙 정산이다. 이번 source/사용자/Credit TLS API를 새로 시험한 것으로 표시하지 않는다.
+
+최종 관련21파일 **1,110 수집/실행/통과**·fail/error/skip0·신규53·경고2·430.42초·source/고유 case/collection-JUnit exact다. 수정 전 시작한1109 통과는 source drift·최종 합산0이다. 전체15,751은 수집만이며 실제 전수 실행0이다. 새 /tmp DB 종료/자체 잔존0이다.
+
+## v0.541 이력 — member 정책과 원래 실행 회귀
 
 [구현·실제 경계](../../design/runtime-member-sandbox-policy-v0541.md)/[증거](../../evidence/runtime-member-sandbox-policy-v0541-2026-10-11.json). 최종 관련18파일924 수집/실행/통과·fail/error/skip0·경고2·399.51초·신규55다. member recipe/preflight/resolution/startup/graph, GPU execution/startup/stages/host-startup, sandbox user, release/infrastructure/driver, kubelet command/whole, CRI policy/annotations/custody를 같은 source로 실행했다. 32 경쟁·두 새 프로세스·graph/중앙 철회·received Run 거절·공식 prelude 실제 kernel/private-FD custody와 input/token/CA 교체를 시험했다.
 

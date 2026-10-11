@@ -1,6 +1,14 @@
 # 06 — 환경·보존·실제 시험·장애 복구 인계
 
-## v0.541 현재 — 같은 설치·현재 설정과 원래 FD 경계
+## v0.542 현재 — 같은 설치와 kubelet pods root pin 보존
+
+[최신 상태](../../design/status.md)/[계약·검증](../../design/runtime-member-create-policy-v0542.md)/[증거](../../evidence/runtime-member-create-policy-v0542-2026-10-11.json). 기존 Rancher/승인 RO helper만 사용·새 fixture token/자격/범위 연장0이다. 제품4 UID/spec/Ready1·Secret hash/API·DB Pod/두 node UID·boot/helper 전후와 AMD host536 파일46/payload metadata697/device mapping1/CDI3/binary·driver pin·양 노드 configz/원래 pods root pin을 확인했다. 진단 Pod/native RPC는 사용자 정책/권위가 아니다. 이번 source/사용자/Credit TLS API 재검사0·host write/새 자원/source CAS/CNI 실행/group·예약/GPU/kubelet 신호/BPF/수동 DB·보존35DB·old pilot 접촉0이다.
+
+image523/host536/source8 유지·code539..542 coherent 설치 미완료다. 다음은 fixed policy/native/journal/caller/anchor·원래 infrastructure PID1/FD lease→필요한 coherent/source current 연결→actual selector·한 retained original manager/primary/kubelet FD/조건부 원복→checked first whole/Owned다. current/host/CNI 영향을 기존 승인과 대조·같은 승인 재질의/완료 공급·회전 반복/준비 전 SELF probe·Unknown0·만료 `2026-10-11T15:08:20.940314Z` 연장0이다. partial/Unknown 자동 채택·재전송·해제0·GPU/반환/기존 비영 정산·P2/P3/첫 배포판 미완료다.
+
+최종 관련1110 통과·전체15751 수집만이다. source1491 중 기존1/신규2·다른1488/native70·SQL/lock63·원본11/동결45/서명 이력·직전 private1218 보존·새 /tmp DB 종료/자체 잔존0이다.
+
+## v0.541 이력 — 같은 설치·현재 설정과 원래 FD 경계
 
 [최신 상태](../../design/status.md)/[계약·구현](../../design/runtime-member-sandbox-policy-v0541.md)/[증거](../../evidence/runtime-member-sandbox-policy-v0541-2026-10-11.json). 기존 Rancher/v539 fixture 읽기 token2 재사용·새 자격/범위 연장0이다. 같은 승인 RO helper에서 AMD host536 파일46/payload metadata697·원래 device/driver pin·양 노드 configz와 source4/revision8 공식 TLS GET/CNI6/원본 Calico 자격/layout29를 대조했다. 제품4/Secret/API·DB Pod/두 node UID·boot/helper·공식 TLS 사용자 전후 보존이다. host write/새 자원/source CAS/CNI 실행/group·예약/GPU/kubelet 신호/BPF/수동 DB/보존35DB/old pilot 접촉0이다. SQL001..062/lock/native70/원본11/동결45/서명 이력/직전 private1165 보존·새 /tmp fixture 종료/자체 잔존0이다.
 
