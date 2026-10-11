@@ -1,6 +1,10 @@
 # 03 — 코드·시험 수정 위치 지도
 
-## v0.539 현재 — 기존 verifier의 임시 디스크 의존성 제거
+## v0.540 현재 — 기존 bound 검사 공유
+
+`packages/agent/src/gpu_platform_agent/runtime_gpu_host_execution.py`의 `_independent_inputs`/`inputs`, `runtime_member_resolution.py`의 `declaration`, `runtime_sandbox_user.py`의 `validate_fields`와 `tests/test_runtime_member_input_preflight.py`를 변경했다. 기존 source/CRI/layout/device/user/driver/release 계약을 재사용·순수 정적 검사만 조회 전 수행한다. 실제 Binding/target/시간·중앙 graph/current·lease/native/effect-time/S1/CAS·기존 usage/release/원장/Credit 경로는 유지한다. [최신 상태](../../design/status.md)/[계약·검증](../../design/runtime-independent-input-preflight-v0540.md). 새 source/profile/journal/회계기·가짜 target/SHA0, 신규109/관련705 통과다. 실제 RO/current 읽기와 설치/native 수용은 구분·image523/host536/source8 유지·code540 미설치다.
+
+## v0.539 이력 — 기존 verifier의 임시 디스크 의존성 제거
 
 기존 `packages/agent/src/gpu_platform_agent/runtime_image.py`의 `BoundedReads.seekable`과 `_archive_tree`, `tests/test_runtime_image.py`만 변경했다. 원래 archive FD의 full diffID/gzip footer 읽기→같은 stream rewind/tree 대조·전후 identity를 사용하고 tempfile 쓰기를 제거한다. 기존 SandboxImageApproval/ImageRootfs·native/중앙 권한/회계 경로를 재사용한다. 신규19/32 reader/새 프로세스·관련435 통과다. [최신 상태](../../design/status.md)/[실제·구현](../../design/runtime-readonly-image-inputs-v0539.md). 두 host의 공급 원문과 메모리 verifier539는 실제며 image523/host package536/source8은 미변경·coherent 설치/native 수용은 미완료다.
 

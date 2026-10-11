@@ -1,6 +1,10 @@
 # GPT-5.6-Sol High 개발 인계서
 
-## v0.539 현재 — read-only 이미지 검증과 실제 원문 공급
+## v0.540 현재 — 독립 실행 입력의 중앙 조회 전 검증
+
+[최신 상태](../../design/status.md)/[계약·구현](../../design/runtime-independent-input-preflight-v0540.md)/[검증](../../evidence/runtime-independent-input-preflight-v0540-2026-10-11.json). 기준 `f26321c` / schema062. 기존 bound 정적 검사를 공유하고 잘못된 native/source/layout/GPU/Kubernetes 및 V2/V3 infrastructure/driver/release 입력을 중앙 조회 전에 거절한다. 새 profile/journal/권위/회계기·미래 target/SHA0이다. 신규109/관련705 통과·전체15,643 수집만·직전 private1110 보존이다. 실제 RO AMD host536/node runtime·source8/CNI/공식 TLS 사용자 전후를 대조했고 image523/host536/source8 유지다. 준비한 static 입력은 불완전 선언이며 기존 API Pod 진단은 미래 사용자 opaque 승인이 아니다. 다음은 남은 독립 입력·verifier539/preflight540 coherent 연결→공식 actual selector·retained FD/조건부 복구·first whole/Owned다. GPU/반환/기존 비영 정산·P2/P3/첫 배포판 미완료·같은 승인 재질의0이다.
+
+## v0.539 이력 — read-only 이미지 검증과 실제 원문 공급
 
 [최신 상태](../../design/status.md)/[계약·구현](../../design/runtime-readonly-image-inputs-v0539.md)/[검증](../../evidence/runtime-readonly-image-inputs-v0539-2026-10-11.json). 기준 `85dad0a` / schema062. 기존 verifier의 TemporaryFile/seekable 결함을 보정하고 두 실제 노드에 v507 승인 사용자 원문을 처음 공급했다. 관련435 통과·전체15,534 수집만이다. 원래 UID 자원4 정리·독립 RO full readback·source8/CNI/제품/원문 보존이다. 현재 code539의 operator-side 검증과 설치 host536/native 수용은 다르다. 다음은 원문 재사용·보정 verifier/독립 입력의 coherent 연결→actual selector·retained FD/조건부 복구·first whole/Owned다. GPU/반환/기존 비영 정산·P2/P3/첫 배포판은 미완료이며 같은 승인 범위는 재질의하지 않는다.
 

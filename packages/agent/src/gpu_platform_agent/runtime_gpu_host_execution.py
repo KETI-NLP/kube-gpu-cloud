@@ -236,6 +236,128 @@ def _rpc_inputs(rpc, *, pod_uid):
         raise GPUHostExecutionError() from None
 
 
+def _independent_inputs(value, *, pod_uid):
+    """Same static checks before member resolution, without a fabricated target.
+
+    Caller supplies a detached, shape-checked declaration/resource plan. This
+    opens no file/socket or member/native provider and returns no authority.
+    Binding, current graph, lease and effect-time checks remain in inputs/start.
+    """
+    source_inputs(value["source"])
+    permission = value["permission"]
+    source_inputs(value["source"] | {"transport": permission})
+    source_transport = value["source"]["transport"]
+    check(all(permission[n] == source_transport[n] for n in ("server", "ca_file", "ca_sha256")))
+    check(permission.get("connect_address") == source_transport.get("connect_address"))
+    check(permission["token_file"] != source_transport["token_file"])
+    kube = value["kubernetes"]
+    shape(
+        kube,
+        "server ca_file ca_sha256 token_file cluster_uid namespace namespace_uid"
+        + (" connect_address" if "connect_address" in kube else ""),
+    )
+    origin = urlsplit(kube["server"])
+    check(
+        origin.scheme == "https" and origin.hostname and origin.username is origin.password is None
+    )
+    check(
+        not origin.query
+        and not origin.fragment
+        and (
+            origin.path in {"", "/"}
+            or re.fullmatch(r"/k8s/clusters/[a-z0-9][a-z0-9-]{0,62}", origin.path) is not None
+        )
+    )
+    if "connect_address" in kube:
+        literal_address(kube["connect_address"])
+    check(origin.port is None or 0 < origin.port <= 65535)
+    for name in ("ca_file", "token_file"):
+        path_parts(kube[name])
+    sha(kube["ca_sha256"])
+    for name in ("cluster_uid", "namespace_uid"):
+        uuid(kube[name])
+    native = value["native"]
+    shape(native, "binary binary_sha256 root root_pin cri anchor_sha256")
+    for name in ("binary", "root"):
+        path_parts(native[name])
+    for name in ("binary_sha256", "anchor_sha256"):
+        sha(native[name])
+    _pin(native["root_pin"])
+    CRINativeOptions.from_record(native["cri"])
+    sandbox, gpu = value["sandbox"], value["gpu"]
+    shape(
+        sandbox,
+        "archive reference cpu_milli memory_bytes user journal_directory key_file options_base64 layout",
+    )
+    shape(
+        gpu,
+        "archive runtime_environment mapping mounts journal_directory key_file options_base64 layout",
+    )
+    layouts = [_layout(sandbox["layout"]), _layout(gpu["layout"])]
+    check(
+        layouts[0].directory != layouts[1].directory
+        and layouts[0].source_root != layouts[1].source_root
+        and layouts[0].launch_root != layouts[1].launch_root
+    )
+    for member in (sandbox, gpu):
+        for name in ("archive", "journal_directory", "key_file"):
+            path_parts(member[name])
+        _bytes(member["options_base64"], 32768)
+    check(sandbox["journal_directory"] != gpu["journal_directory"])
+    check(type(sandbox["reference"]) is str and "@sha256:" in sandbox["reference"])
+    sha(sandbox["reference"].rsplit("@sha256:", 1)[1])
+    check(type(sandbox["cpu_milli"]) is int and 1 <= sandbox["cpu_milli"] <= 1000)
+    check(
+        type(sandbox["memory_bytes"]) is int
+        and 4 * 1024**2 <= sandbox["memory_bytes"] <= 256 * 1024**2
+    )
+    user = sandbox["user"]
+    shape(user, "image_user run_as_user run_as_group supplemental_groups")
+    check(type(user["supplemental_groups"]) is list)
+    SandboxUserPolicy.validate_fields(
+        user["image_user"],
+        user["run_as_user"],
+        user["run_as_group"],
+        tuple(user["supplemental_groups"]),
+    )
+    mapping = GPUMap.from_record(gpu["mapping"])
+    mapping.policy(tuple(sorted(value["allocation_plan"]["device_uuids"])))
+    check(
+        type(gpu["runtime_environment"]) is dict
+        and len(canonical(gpu["runtime_environment"])) <= 32768
+    )
+    check(
+        all(
+            type(k) is type(v) is str and "\0" not in k + v
+            for k, v in gpu["runtime_environment"].items()
+        )
+    )
+    mounts = gpu["mounts"]
+    approved_mounts(mounts, mapping, tuple(sorted(value["allocation_plan"]["device_uuids"])))
+    shape(value["network"], "directory directory_pin")
+    path_parts(value["network"]["directory"])
+    _pin(value["network"]["directory_pin"], parent=True)
+    caller = value["caller"]
+    shape(caller, "shim_executable_sha256 shim_namespaces caller_executable_sha256 argv_prefix")
+    sha(caller["shim_executable_sha256"])
+    sha(caller["caller_executable_sha256"])
+    check(type(caller["shim_namespaces"]) is list and len(caller["shim_namespaces"]) == 3)
+    check(
+        all(
+            type(pair) is list and len(pair) == 2 and all(type(v) is int and v >= 0 for v in pair)
+            for pair in caller["shim_namespaces"]
+        )
+    )
+    check(type(caller["argv_prefix"]) is list and 0 < len(caller["argv_prefix"]) <= 8)
+    check(all(type(v) is str and v and "\0" not in v for v in caller["argv_prefix"]))
+    majors = value["protected_majors"]
+    check(type(majors) is list and majors and all(type(v) is int and 0 < v < 2**32 for v in majors))
+    check(majors == sorted(set(majors)))
+    rpc = value["rpc"]
+    sandbox_raw, template_raw, deferred_run, deferred = _rpc_inputs(rpc, pod_uid=pod_uid)
+    return mapping, sandbox_raw, template_raw, deferred_run, deferred
+
+
 def inputs(value):
     """Closed complete declaration detached before ANY writable S1/host IO.
 
@@ -287,84 +409,17 @@ def inputs(value):
                 )
             )
         check(binding.issued_at <= aware(target.start_before) < binding.deadline)
-        source_inputs(value["source"])
-        permission = value["permission"]
-        source_inputs(value["source"] | {"transport": permission})
-        source_transport = value["source"]["transport"]
-        check(all(permission[n] == source_transport[n] for n in ("server", "ca_file", "ca_sha256")))
-        check(permission.get("connect_address") == source_transport.get("connect_address"))
-        check(permission["token_file"] != source_transport["token_file"])
+        mapping, sandbox_raw, template_raw, deferred_run, deferred = _independent_inputs(
+            value, pod_uid=target.pod_uid
+        )
         kube = value["kubernetes"]
-        shape(
-            kube,
-            "server ca_file ca_sha256 token_file cluster_uid namespace namespace_uid"
-            + (" connect_address" if "connect_address" in kube else ""),
-        )
-        origin = urlsplit(kube["server"])
-        check(
-            origin.scheme == "https"
-            and origin.hostname
-            and origin.username is origin.password is None
-        )
-        check(
-            not origin.query
-            and not origin.fragment
-            and (
-                origin.path in {"", "/"}
-                or re.fullmatch(r"/k8s/clusters/[a-z0-9][a-z0-9-]{0,62}", origin.path) is not None
-            )
-        )
-        if "connect_address" in kube:
-            literal_address(kube["connect_address"])
-        check(origin.port is None or 0 < origin.port <= 65535)
-        for name in ("ca_file", "token_file"):
-            path_parts(kube[name])
-        sha(kube["ca_sha256"])
-        for name in ("cluster_uid", "namespace_uid"):
-            uuid(kube[name])
         check(kube["cluster_uid"] == str(binding.cluster_uid))
         check(
             kube["namespace"] == binding.namespace.name
             and kube["namespace_uid"] == str(binding.namespace.uid)
         )
-        native = value["native"]
-        shape(native, "binary binary_sha256 root root_pin cri anchor_sha256")
-        for name in ("binary", "root"):
-            path_parts(native[name])
-        for name in ("binary_sha256", "anchor_sha256"):
-            sha(native[name])
-        _pin(native["root_pin"])
-        CRINativeOptions.from_record(native["cri"])
-        sandbox, gpu = value["sandbox"], value["gpu"]
-        shape(
-            sandbox,
-            "archive reference cpu_milli memory_bytes user journal_directory key_file options_base64 layout",
-        )
-        shape(
-            gpu,
-            "archive runtime_environment mapping mounts journal_directory key_file options_base64 layout",
-        )
-        layouts = [_layout(sandbox["layout"]), _layout(gpu["layout"])]
-        check(
-            layouts[0].directory != layouts[1].directory
-            and layouts[0].source_root != layouts[1].source_root
-            and layouts[0].launch_root != layouts[1].launch_root
-        )
-        for member in (sandbox, gpu):
-            for name in ("archive", "journal_directory", "key_file"):
-                path_parts(member[name])
-            _bytes(member["options_base64"], 32768)
-        check(sandbox["journal_directory"] != gpu["journal_directory"])
-        check(type(sandbox["reference"]) is str and "@sha256:" in sandbox["reference"])
-        sha(sandbox["reference"].rsplit("@sha256:", 1)[1])
-        check(type(sandbox["cpu_milli"]) is int and 1 <= sandbox["cpu_milli"] <= 1000)
-        check(
-            type(sandbox["memory_bytes"]) is int
-            and 4 * 1024**2 <= sandbox["memory_bytes"] <= 256 * 1024**2
-        )
-        user = sandbox["user"]
-        shape(user, "image_user run_as_user run_as_group supplemental_groups")
-        check(type(user["supplemental_groups"]) is list)
+        check(mapping.scope == target.scope)
+        user = value["sandbox"]["user"]
         SandboxUserPolicy(
             target.sha256,
             user["image_user"],
@@ -372,48 +427,7 @@ def inputs(value):
             user["run_as_group"],
             tuple(user["supplemental_groups"]),
         )
-        mapping = GPUMap.from_record(gpu["mapping"])
-        check(mapping.scope == target.scope)
-        mapping.policy(tuple(sorted(plan["device_uuids"])))
-        check(
-            type(gpu["runtime_environment"]) is dict
-            and len(canonical(gpu["runtime_environment"])) <= 32768
-        )
-        check(
-            all(
-                type(k) is type(v) is str and "\0" not in k + v
-                for k, v in gpu["runtime_environment"].items()
-            )
-        )
-        mounts = gpu["mounts"]
-        approved_mounts(mounts, mapping, tuple(sorted(plan["device_uuids"])))
-        shape(value["network"], "directory directory_pin")
-        path_parts(value["network"]["directory"])
-        _pin(value["network"]["directory_pin"], parent=True)
-        caller = value["caller"]
-        shape(caller, "shim_executable_sha256 shim_namespaces caller_executable_sha256 argv_prefix")
-        sha(caller["shim_executable_sha256"])
-        sha(caller["caller_executable_sha256"])
-        check(type(caller["shim_namespaces"]) is list and len(caller["shim_namespaces"]) == 3)
-        check(
-            all(
-                type(pair) is list
-                and len(pair) == 2
-                and all(type(v) is int and v >= 0 for v in pair)
-                for pair in caller["shim_namespaces"]
-            )
-        )
-        check(type(caller["argv_prefix"]) is list and 0 < len(caller["argv_prefix"]) <= 8)
-        check(all(type(v) is str and v and "\0" not in v for v in caller["argv_prefix"]))
-        majors = value["protected_majors"]
-        check(
-            type(majors) is list
-            and majors
-            and all(type(v) is int and 0 < v < 2**32 for v in majors)
-        )
-        check(majors == sorted(set(majors)))
         rpc = value["rpc"]
-        sandbox_raw, template_raw, deferred_run, deferred = _rpc_inputs(rpc, pod_uid=target.pod_uid)
         if not deferred_run:
             sandbox_request(
                 sandbox_raw,

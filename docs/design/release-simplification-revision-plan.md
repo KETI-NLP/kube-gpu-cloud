@@ -1,6 +1,12 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
-## v0.539 현재 — 숨은 scratch 조건 제거·기존 원문 재사용
+## v0.540 현재 — 정적 검사 공유로 늦은 실패 제거
+
+[현재 상태](status.md)/[구현·실제 검증](runtime-independent-input-preflight-v0540.md)/[증거](../evidence/runtime-independent-input-preflight-v0540-2026-10-11.json). 기존 bound 정적 검사를 공유해 미해석 native/source/layout/GPU/Kubernetes/V2-V3 오류를 중앙 조회 전에 거절한다. 새로운 조건 체계/profile/journal/authority/accountant·가짜 target/SHA는 만들지 않는다. 신규109/관련705 통과·전체15,643 수집만이다. 실제 RO node/runtime/source8/CNI·공식 TLS 사용자 보존을 대조했고 같은 설치·원문·자격을 유지한다. 기존 API Pod 진단은 미래 user opaque 정책으로 채택하지 않는다. code539/540 coherent host 설치·실제 first whole/GPU/독립 반환·비영 정산 수용은 미완료다.
+
+다음은 이번 private static 입력 재사용·나머지 독립 opaque/native/infrastructure FD 협력→필요한 coherent code539/540/source current 연결→공식 actual selector·한 retained manager/primary/kubelet FD와 조건부 복구→first whole/Owned다. 준비 전 SELF probe/Unknown이나 완료 공급/회전 반복0·같은 승인 재질의0이다. 효과 직전 현재성/실제 host·CNI 영향 검사와 P1 실제 GPU/정산·P2 동일 설치 공식 사용자/복구·P3/RC/최종 전수/첫 배포판 종료 조건을 유지한다. 선택 기능·종료 조건 축소0이다.
+
+## v0.539 이력 — 숨은 scratch 조건 제거·기존 원문 재사용
 
 [현재 상태](status.md)/[구현·실제 검증](runtime-readonly-image-inputs-v0539.md)/[증거](../evidence/runtime-readonly-image-inputs-v0539-2026-10-11.json). 실제 RO 실패를 확인하고 기존 verifier의 임시 디스크 의존성을 제거했다. 새 scratch mount/권한/profile/journal/회계기나 선택 기능은 추가하지 않았다. cache 이름이 없다는 이유로 새 pull/import를 하지 않고 v507 사용자 원문을 양 노드에 처음 공급·원래 UID 정리/독립 RO 검증했다. 관련435 통과·전체15,534 수집만이다. code539 operator 검증과 host536/source8의 installed/native 수용은 구분한다.
 

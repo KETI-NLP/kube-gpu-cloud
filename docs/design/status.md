@@ -1,4 +1,15 @@
-# v0.539 현재 — read-only 검증 결함 보정·양 노드 사용자 원문 공급
+# v0.540 현재 — 독립 실행 입력의 중앙 조회 전 검증
+
+[계약·구현](runtime-independent-input-preflight-v0540.md)/[로컬·실제 읽기 증거](../evidence/runtime-independent-input-preflight-v0540-2026-10-11.json). 기준 `f26321c` / schema062다. 기존 미해석 선언이 native/source/layout/GPU/Kubernetes/infrastructure/driver/release 오류를 중앙 조회 뒤에 거절하던 결함을 보정했다. 기존 bound 정적 검사를 공유하고 selector/scope 연관을 미리 대조한다. 기존 user 검사를 실제 member SHA 없이 순수 함수로 공유하며 미래 Binding/target/Pod/time/SHA를 만들지 않는다. 현재 중앙 권한/graph·lease·effect-time/S1/CAS·기존 usage/release·원장·Credit 검사는 유지·새 profile/journal/권위/회계기0이다.
+
+신규109 포함 관련14파일 **705 수집/실행/통과**·fail/error/skip0·경고2·335.50초·최종 source/고유 case/관련 collection-JUnit exact다. 전체556파일 **15,643 수집만/전수 실행0**이다. 초기46fail/185pass와 fixture1fail/245pass·집중246pass는 보존·최종에 합산0이다. 32 경쟁·새 프로세스·JSON 재읽기·기준 모듈 query1→수정 query0을 시험했다. Ruff/format4·mypy3·설계/OpenAPI/CRI descriptor/diff·문서/비밀 검토 통과다. source1487 중 제품3/test1 변경·다른1483/native70·SQL/lock63·원본11/frozen45/서명 이력·직전 private1110 보존·새 /tmp PostgreSQL 종료/자체 잔존0이다.
+
+기존 Rancher/fixture 읽기 token을 재사용해 실제 제품4 UID/spec/Ready1·API/DB Pod/Secret hash·두 node UID/boot/helper·공식 TLS CLI Draft1/placement1/Ready scope5/policy2/Credit을 전후 대조했다. 기존 승인 RO helper로 AMD host536 파일46/payload697·GPU mapping1/CDI metadata3·driver/binary pin, 두 node의 kubelet configz와 알려진 기존 API sandbox 진단을 읽었다. source4/revision8의 공식 TLS GET·CNI6 pin/SHA·원본 Calico 자격·layout29/빈 구조 유지다. 실제 static 입력을 private 보존했고 완전한 실행 선언으로 표시0이다. 기존 API Pod의 opaque/name/UID를 미래 사용자 정책으로 채택0·host write/새 resource/source CAS·CNI 실행/새 group/예약/GPU·kubelet 신호/BPF·수동 DB/보존35DB/old pilot 접촉0이다. image523/host536/source8 유지·code539/540의 coherent host 설치는 미완료다. v539 양 노드 원문 검증을 이번 새 양 노드 전체 검증이라고 소급 표시하지 않는다.
+
+**다음 P1-O3 개발·시험:** 공급 원문과 current source/CNI를 재사용한다. 남은 독립 sandbox/create opaque·journal/caller/native anchor와 원래 infrastructure PID1/FD lease 준비→verifier539/preflight540의 필요한 coherent offline/source current 연결→공식 actual group/Pod selector·한 retained original manager FD·원래 kubelet/primary FD·조건부 복구→checked first whole/Owned다. 효과 직전 current 권한/source/scope/UID/boot/primary feature·Canal credential/IPAM/log/cache/route/NP 영향을 기존 승인과 대조한다. 같은 승인 재질의·공급/회전만 반복·준비 전 SELF probe/Unknown0이다. scope 만료 `2026-10-11T15:08:20.940314Z` 연장0이다.
+이어 ARM CNI·실제 GPU·독립 allocation/fence/raw/headACK/current·적격 물리 반환·기존 중앙 비영 정산/다중 노드→동일 설치 P2 공식 사용자/복구→P3 운영/RC/최종 전수 실행이다. **첫 배포판 미완료**다. fixture/GET/ACK/Pod 종료를 native/fence/반환/정산 수용으로 해석·Unknown/Credit/slot 강제 해제·새 프로젝트 우회·선택 기능/종료 조건 축소0이다.
+
+# v0.539 이력 — read-only 검증 결함 보정·양 노드 사용자 원문 공급
 
 [계약·구현](runtime-readonly-image-inputs-v0539.md)/[실제·로컬 증거](../evidence/runtime-readonly-image-inputs-v0539-2026-10-11.json). 기준 `85dad0a` / schema062다.
 실제 RO helper에서 기존 이미지 검증의 숨은 TemporaryFile 의존성/EROFS를 확인했다. 기존 verifier를 같은 원래 archive FD의 전체 diffID 읽기→rewind/tree 읽기로 보정하고 실제 seekable 능력을 전달했다. gzip footer·trailing bytes·크기/extension read 상한·원문 current/기존 profile·중앙 회계/권한 계약은 유지한다. 새 scratch mount·profile·journal·권위·회계기0이다.

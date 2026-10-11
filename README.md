@@ -1,6 +1,10 @@
 # GPU Platform — Python API/CLI 개발 저장소
 
-## v0.539 현재 — read-only 검증 보정·양 노드 사용자 원문 공급
+## v0.540 현재 — 독립 실행 입력의 조회 전 검증
+
+[현재 상태](docs/design/status.md)/[구현·경계](docs/design/runtime-independent-input-preflight-v0540.md)/[검증](docs/evidence/runtime-independent-input-preflight-v0540-2026-10-11.json). 기존 bound 정적 검사를 미해석 선언에도 재사용해 잘못된 native/source/layout/device/driver/release 입력을 중앙 조회 전에 거절한다. 신규109 포함 관련705 실행/통과·전체15,643 수집만이다. 실제 RO node/runtime/source8/CNI·공식 TLS 사용자 읽기 보존을 확인했고 미래 사용자 정책·실행 권위로 채택하지 않았다. image523/host536/source8 유지·first whole/GPU/정산과 첫 배포판은 미완료다. 다음은 남은 독립 입력·verifier539/preflight540의 coherent 연결→실제 selector·원래 FD/조건부 복구의 checked first whole/Owned다. 같은 승인 범위는 재질의하지 않는다.
+
+## v0.539 이력 — read-only 검증 보정·양 노드 사용자 원문 공급
 
 [현재 상태](docs/design/status.md)/[구현·경계](docs/design/runtime-readonly-image-inputs-v0539.md)/[검증](docs/evidence/runtime-readonly-image-inputs-v0539-2026-10-11.json). 숨은 임시 디스크 의존성을 제거하고 두 실제 노드에 기존 승인 사용자 OCI 원문을 공급·독립 RO helper로 대조했다. 관련435 실제 통과·전체15,534 수집만이다. image523/host536/source8 유지·새 verifier의 coherent host 설치/first whole/GPU/정산과 첫 배포판은 미완료다. 다음은 공급 원문 재사용·나머지 독립 실행 입력→실제 selector·원래 FD/조건부 복구의 checked first whole/Owned다.
 

@@ -1,6 +1,14 @@
 # 05 — 개발·시험·빌드·증거 기록 실행 안내
 
-## v0.539 현재 — read-only 이미지 회귀와 실제 공급 검증
+## v0.540 현재 — 독립 입력 조회 전 거절과 원래 실행 회귀
+
+[구현·실제 경계](../../design/runtime-independent-input-preflight-v0540.md)/[증거](../../evidence/runtime-independent-input-preflight-v0540-2026-10-11.json). 관련14파일705 수집/실행/통과·fail/error/skip0·경고2·335.50초다. member preflight/resolution/startup/graph, GPU execution/stages/startup/host-startup, sandbox user, release/infrastructure/driver, kubelet command/whole를 같은 최종 source에서 실행했다. 신규109·32 경쟁·새 프로세스·IO/가짜 target 금지·기준 query1→수정0·45 입력 재읽기·scope/alias/driver/release 거절이다.
+
+새 private `/tmp` PostgreSQL만 사용·host process view·fixture 종료/자체 잔존0·source/고유 case/관련 collection-JUnit exact다. 초기46fail/185pass·fixture1fail/245pass·집중246pass는 최종에 합산0이며 제품 guard 완화0이다. 전체556파일15,643은 **수집만/전수 실행0**·RC 고정 후 전수 필수다. Ruff/format4·mypy3·설계/OpenAPI/CRI descriptor/diff·문서/비밀 검토 통과다.
+
+실제 RO helper의 AMD prefix536 파일46/payload697·device metadata1/CDI3·driver/binary pin·양 노드 configz·기존 API sandbox 진단, source4/revision8 공식 TLS GET/CNI6/layout29/원본 credential과 공식 TLS 사용자 전후 보존을 확인했다. 이번 code540 host 설치/native/GPU/정산 검증0·image523/host536/source8 유지다. 다음 시험은 남은 독립 runtime 입력·coherent code539/540 연결·실제 selector/원래 FD/조건부 복구→first whole/Owned·GPU·독립 반환·기존 중앙 비영 정산이다. 읽은 다른 Pod config나 문서 예시는 실행 권한 확대·미래 정책 승인이 아니다.
+
+## v0.539 이력 — read-only 이미지 회귀와 실제 공급 검증
 
 [구현·실제 영향](../../design/runtime-readonly-image-inputs-v0539.md)/[증거](../../evidence/runtime-readonly-image-inputs-v0539-2026-10-11.json). 관련12파일435 수집/실행/통과·fail/error/skip0·경고2·555.32초다. image/native/release/sandbox/member/host execution/startup을 함께 실행했다. 신규19는 두 arch·single/multi·gzip/plain의 임시 파일 금지, 원문 재읽기 drift, padding/trailing/full limit/footer, 실제 seek/read 능력, 32 reader·새 격리 프로세스다.
 

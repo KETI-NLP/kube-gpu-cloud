@@ -40,26 +40,28 @@ class SandboxUserPolicy:
 
     def validate(self):
         sha(self.member_sha256)
-        check(type(self.image_user) is str and len(self.image_user.encode()) <= 256)
-        check("\x00" not in self.image_user)
-        check((self.run_as_user is None) == (self.run_as_group is None))
-        if self.run_as_user is not None:
-            numeric(self.run_as_user)
-            numeric(self.run_as_group)
+        self.validate_fields(
+            self.image_user, self.run_as_user, self.run_as_group, self.supplemental_groups
+        )
+
+    @staticmethod
+    def validate_fields(image_user, run_as_user, run_as_group, supplemental_groups):
+        """Same numeric policy checks without fabricating a member identity."""
+        check(type(image_user) is str and len(image_user.encode()) <= 256)
+        check("\x00" not in image_user)
+        check((run_as_user is None) == (run_as_group is None))
+        if run_as_user is not None:
+            numeric(run_as_user)
+            numeric(run_as_group)
         else:
-            self.image_ids()  # No UID-only/name -> arbitrary passwd/group lookup.
-        check(type(self.supplemental_groups) is tuple and len(self.supplemental_groups) <= 32)
-        check(len(set(self.supplemental_groups)) == len(self.supplemental_groups))
-        for group in self.supplemental_groups:
+            _image_ids(image_user)  # No UID-only/name -> arbitrary passwd/group lookup.
+        check(type(supplemental_groups) is tuple and len(supplemental_groups) <= 32)
+        check(len(set(supplemental_groups)) == len(supplemental_groups))
+        for group in supplemental_groups:
             numeric(group)
 
     def image_ids(self):
-        if self.image_user in {"", "0", "0:0"}:
-            return 0, 0
-        match = re.fullmatch(r"(0|[1-9][0-9]{0,9}):(0|[1-9][0-9]{0,9})", self.image_user)
-        check(match is not None)
-        assert match is not None
-        return numeric(int(match[1])), numeric(int(match[2]))
+        return _image_ids(self.image_user)
 
     def image(self, user):
         self.validate()
@@ -117,3 +119,12 @@ class SandboxUserPolicy:
             return result
         except Exception:
             raise SandboxUserError() from None
+
+
+def _image_ids(image_user):
+    if image_user in {"", "0", "0:0"}:
+        return 0, 0
+    match = re.fullmatch(r"(0|[1-9][0-9]{0,9}):(0|[1-9][0-9]{0,9})", image_user)
+    check(match is not None)
+    assert match is not None
+    return numeric(int(match[1])), numeric(int(match[2]))

@@ -20,7 +20,7 @@ from gpu_platform_agent.runtime_gpu_host_execution import (
     DEFERRED_RUN,
     INFRASTRUCTURE_PROFILE,
     RELEASE_PROFILE,
-    _rpc_inputs,
+    _independent_inputs,
     check,
     inputs,
 )
@@ -54,7 +54,31 @@ def declaration(value):
     from gpu_platform_agent.runtime_host_cri_custody import PROFILE as CUSTODY_PROFILE
 
     check(rpc.get("request_custody") == CUSTODY_PROFILE)
-    _rpc_inputs(rpc, pod_uid=value["member_selector"]["pod_uid"])
+    mapping, *_ = _independent_inputs(value, pod_uid=value["member_selector"]["pod_uid"])
+    selector = value["member_selector"]
+    scope = asdict(mapping.scope)
+    check(scope == {key: selector[key] for key in scope})
+    check(value["kubernetes"]["cluster_uid"] == selector["cluster_uid"])
+    if bound in {INFRASTRUCTURE_PROFILE, RELEASE_PROFILE}:
+        from gpu_platform_evidence.runtime_gpu_infrastructure import declaration as participants
+
+        participants(value["infrastructure"])
+        check(value["infrastructure"]["scope"] == scope)
+        check(
+            all(
+                pair[0] in value["protected_majors"]
+                for member in value["infrastructure"]["participants"]
+                for pair in member["devices"]
+            )
+        )
+    if bound == RELEASE_PROFILE:
+        from gpu_platform_evidence.runtime_gpu_driver import declaration as driver
+
+        from gpu_platform_agent.runtime_gpu_release_sources import inputs as release_inputs
+
+        driver(value["driver"])
+        check(value["driver"]["scope"] == scope)
+        release_inputs(value["release_sources"])
     permission = value["permission"]
     shape(
         permission,

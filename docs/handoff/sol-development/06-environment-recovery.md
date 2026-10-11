@@ -1,6 +1,12 @@
 # 06 — 환경·보존·실제 시험·장애 복구 인계
 
-## v0.539 현재 — 보존 사용자 원문과 원래 UID 정리
+## v0.540 현재 — 같은 설치·source와 읽기 증거 보존
+
+[최신 상태](../../design/status.md)/[계약·구현](../../design/runtime-independent-input-preflight-v0540.md)/[증거](../../evidence/runtime-independent-input-preflight-v0540-2026-10-11.json). 원래 Rancher와 v539 fixture 읽기 token2를 재사용·새 자격/범위 연장0이다. 같은 승인 RO helper에서 AMD host536/current node-runtime metadata와 source4/revision8의 공식 TLS GET/CNI6·원본 Calico 자격/layout29/빈 구조를 대조·host write/새 자원·source CAS/CNI 실행·GPU/kubelet 신호/BPF0이다. 제품4 UID/spec/Ready1/API·DB Pod/Secret hash/두 node UID·boot/helper·Draft1/placement1/scope5/policy2/Credit은 전후 보존이다. SQL001..062/uv.lock/원본11/동결45/native70/서명 이력/직전 private1110 보존·보존35DB/old pilot/수동 DB 접촉0·새 /tmp fixture 종료/자체 잔존0이다.
+
+현재 product image523/host package536/source8을 보존한다. code539/540은 아직 coherent host 설치되지 않았다. 준비한 private actual static 입력은 불완전하고 원문/pause 공급539는 과거 실제 검증으로 재사용한다. 기존 API sandbox/name/UID는 미래 LWS 정책/실행 권위가 아니다. partial·Unknown을 자동 채택/재전송/해제하지 않는다. 다음은 남은 독립 opaque/native·원래 infrastructure PID1/FD 협력·actual selector→retained original manager/primary/kubelet FD/조건부 복구의 checked first whole/Owned다. current와 host/CNI 영향을 기존 승인과 대조하고 같은 범위는 재질의하지 않는다. scope 만료 `2026-10-11T15:08:20.940314Z` 연장0이다. 실제 GPU/독립 반환/기존 비영 정산·P2/P3·첫 배포판 미완료다.
+
+## v0.539 이력 — 보존 사용자 원문과 원래 UID 정리
 
 [최신 상태](../../design/status.md)/[현재 원문·검증](../../design/runtime-readonly-image-inputs-v0539.md)/[증거](../../evidence/runtime-readonly-image-inputs-v0539-2026-10-11.json). 실제 양 노드의 기존 prefix `/var/lib/gpu-platform/runtime-pilot-cdb7d5ee61934db68708d5eb723487de/images/`에 `approved-user-amd64.tar` 또는 `approved-user-arm64.tar`를600/root·O_EXCL·fsync 공급했다. 기존 v507 원문·pause·source8/CNI와 archive의 실제 inode/hash를 보존한다. 재전송/덮어쓰기·partial 채택/자동 재시도하지 않는다. 임시 Pod2/정책2는 원래 UID 조건으로 정리했고 independent RO full readback을 완료했다. 부재는 물리 반환 권위가 아니다.
 

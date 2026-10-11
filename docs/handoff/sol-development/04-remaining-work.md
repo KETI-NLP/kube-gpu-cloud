@@ -1,6 +1,14 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
-## v0.539 현재 — P1-O3 사용자 이미지 입력 공급, first whole 미완료
+## v0.540 현재 — P1-O3 독립 입력의 조회 전 검증, first whole 미완료
+
+[최신 상태](../../design/status.md)/[계약·구현](../../design/runtime-independent-input-preflight-v0540.md)/[실제·로컬 증거](../../evidence/runtime-independent-input-preflight-v0540-2026-10-11.json). 기존 native/source/layout/GPU/Kubernetes/V2-V3 오류 검사를 미해석 선언에도 공유·중앙 조회 전 거절한다. 새로운 profile/journal/authority/accountant·가짜 Binding/time/member SHA0이다. 관련705 수집/실행/통과·신규109·전체15,643 수집만이다. 실제 RO host536/runtime metadata·source4/revision8/CNI·동일 공식 TLS 사용자 전후 보존이다. 완전한 실행 선언·first whole/Owned/GPU/반환/기존 비영 정산 수용은 미완료다. 기존 API Pod opaque는 미래 사용자 정책이 아니며 새로운 권위를 제공하지 않는다. image523/host536/source8 유지·code539/540 coherent host 설치 미완료다.
+
+다음은 **P1-O3**이다. 이번 private static 입력과 공급된 사용자/pause/CNI 원문을 재사용한다. 남은 독립 sandbox/create opaque·journal/caller/native anchor와 infrastructure 원래 PID1/FD 협력→필요한 coherent verifier539/preflight540 설치/source current 연결→공식 actual group/Pod selector→retained original manager/primary/kubelet FD·조건부 복구→checked first whole/Owned를 진행한다. current scope/권한/source/UID/boot/primary feature 및 Canal credential/IPAM/log/cache/route/NP 영향을 효과 직전 기존 승인과 대조·같은 승인 재질의0이다. 완료 공급/회전만 반복하거나 준비 전 SELF probe/Unknown을 만들지 않는다.
+
+이어 ARM CNI·실제 GPU·독립 allocation/fence/raw/headACK/current·적격 물리 반환·기존 중앙 usage/release·원장·Credit 비영 정산/다중 노드→동일 설치 P2 공식 사용자/복구→P3 운영/RC/최종 전수 실행이다. scope 만료 `2026-10-11T15:08:20.940314Z` 연장0이다. Unknown/Credit/slot 강제 해제·새 프로젝트 우회·선택 기능/종료 조건 축소0·**첫 배포판 미완료**다. 과거 검사/fixture/ACK/GET/Pod 부재를 실제 native/fence/반환·정산 권위로 취급하지 않는다.
+
+## v0.539 이력 — P1-O3 사용자 이미지 입력 공급, first whole 미완료
 
 [최신 상태](../../design/status.md)/[계약·구현](../../design/runtime-readonly-image-inputs-v0539.md)/[검증](../../evidence/runtime-readonly-image-inputs-v0539-2026-10-11.json). 숨은 임시 디스크 의존성을 보정·실제 양 노드에 동일 v507 사용자 원문을 공급하고 원래 UID 정리 뒤 독립 RO 검증했다. 관련435 통과·전체15,534 수집만이다. image523/host536/source8 유지·verifier539는 operator-side이며 새 coherent host 설치는 미완료다.
 
