@@ -240,6 +240,27 @@ def register_serving_cli(app, connection, emit):
         with connection(ctx) as client:
             emit(client.start_user_serving(deployment_id, revision, key))
 
+    @serving.command("recover-object")
+    def recover_object(
+        ctx: typer.Context,
+        deployment_id: str,
+        command_id: str = typer.Option(...),
+        lease_epoch: int = typer.Option(...),
+        revision: int = typer.Option(...),
+        reason: str = typer.Option(...),
+        key: str = typer.Option(...),
+    ):
+        """Recover only an original cancelled Unknown object's UID for cleanup, not refund."""
+        with connection(ctx) as client:
+            emit(
+                client.recover_user_serving_object(
+                    deployment_id,
+                    dict(command_id=command_id, lease_epoch=lease_epoch, reason=reason),
+                    revision,
+                    key,
+                )
+            )
+
     @serving.command("user-backend")
     def user_backend(ctx: typer.Context, deployment_id: str):
         with connection(ctx) as client:

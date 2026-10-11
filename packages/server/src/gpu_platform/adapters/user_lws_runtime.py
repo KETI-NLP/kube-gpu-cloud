@@ -412,3 +412,50 @@ class UserLwsRuntime(LwsRuntime):
         self.owned(group, obj)
         require(projected_lws(body, obj), "ServingManifestChanged")
         return {"lws_uid": obj["metadata"]["uid"]}
+
+    def recover_object(self, group):
+        """Two current GETs of the original manifest; logical UID for cleanup only.
+
+        No POST/DELETE, deadline extension, new admission, Ready or physical
+        inference. The service separately requires cancelled Unknown history.
+        """
+        try:
+            return self._recover_object(group)
+        except (DraftError, ValidationError, KeyError, TypeError, ValueError, AttributeError):
+            raise Problem(
+                "UserServingRecoveryObjectInvalid",
+                409,
+                "정리할 현재 객체의 계약/신원을 확인하지 못했습니다.",
+            ) from None
+
+    def _recover_object(self, group):
+        from gpu_platform.adapters.serving_graph import metadata
+
+        self.scope(group, launch=False)
+        path = self.path(group) + "/" + group_name(group["id"])
+        previous = None
+        for _ in range(2):
+            obj = self.get(path)
+            meta = metadata(
+                obj, "leaderworkerset.x-k8s.io/v1", "LeaderWorkerSet", group["binding"]["namespace"]
+            )
+            require(
+                type(meta.get("generation")) is int and meta["generation"] >= 1,
+                "UserServingRecoveryObjectInvalid",
+            )
+            self.owned(group, obj)
+            require(projected_lws(group["compiled_manifest"], obj), "ServingManifestChanged")
+            current = {
+                "uid": meta["uid"],
+                "generation": meta["generation"],
+                "spec": obj["spec"],
+                "labels": meta.get("labels", {}),
+                "annotations": meta.get("annotations", {}),
+                "owners": meta.get("ownerReferences", []),
+            }
+            require(previous is None or current == previous, "UserServingRecoveryObjectChanged")
+            previous = current
+        # Repeat current namespace/cluster ownership after I/O. No launch gates.
+        self.scope(group, launch=False)
+        assert previous is not None
+        return {"lws_uid": previous["uid"], "object_sha256": digest(previous)}

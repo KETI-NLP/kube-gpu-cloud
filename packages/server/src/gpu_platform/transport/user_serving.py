@@ -4,11 +4,16 @@ from fastapi import Header
 from gpu_platform_contracts.serving_drain import ServingDrainInput
 from gpu_platform_contracts.serving_gateway import ServingRoute
 from gpu_platform_contracts.serving_placements import ServingPrepareInput
+from gpu_platform_contracts.serving_recovery import (
+    ServingObjectRecoveryInput,
+    ServingObjectRecoveryView,
+)
 from gpu_platform_contracts.user_invocations import UserInvocationInput
 
 from gpu_platform.application.serving_drains import ServingDrainService
 from gpu_platform.application.user_invocations import UserBackendService, UserInvocationService
 from gpu_platform.application.user_serving_prepare import UserServingPrepareService
+from gpu_platform.application.user_serving_recovery import UserServingRecoveryService
 from gpu_platform.application.user_serving_routes import UserServingRouteService
 from gpu_platform.transport.serving_backends import BackendRegistrationInput
 from gpu_platform.transport.user_workloads import revision_header
@@ -17,6 +22,24 @@ from gpu_platform.transport.user_workloads import revision_header
 def register_user_serving(app, service, run, token, key, catalog):
     manager = UserServingRouteService(service.uow, catalog)
     path = "/api/v1/user-serving-deployments/{deployment_id}"
+
+    @app.post(path + ":recover-object", response_model=ServingObjectRecoveryView)
+    def recover_object(
+        deployment_id: UUID,
+        body: ServingObjectRecoveryInput,
+        authorization: str | None = Header(default=None),
+        idempotency_key: str | None = Header(default=None),
+        if_match: str | None = Header(default=None),
+    ):
+        return run(
+            lambda: UserServingRecoveryService(service.uow, catalog).recover(
+                token(authorization),
+                deployment_id,
+                body.model_dump(mode="json"),
+                revision_header(if_match),
+                key(idempotency_key),
+            )
+        )
 
     @app.get(path + "/drain")
     def drain_status(deployment_id: UUID, authorization: str | None = Header(default=None)):

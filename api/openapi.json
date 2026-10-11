@@ -11358,6 +11358,109 @@
         "title": "ServingInvocationView",
         "type": "object"
       },
+      "ServingObjectRecoveryInput": {
+        "additionalProperties": false,
+        "properties": {
+          "command_id": {
+            "format": "uuid",
+            "title": "Command Id",
+            "type": "string"
+          },
+          "lease_epoch": {
+            "maximum": 9.223372036854776e+18,
+            "minimum": 1.0,
+            "title": "Lease Epoch",
+            "type": "integer"
+          },
+          "reason": {
+            "maxLength": 500,
+            "minLength": 1,
+            "pattern": "\\S",
+            "title": "Reason",
+            "type": "string"
+          }
+        },
+        "required": [
+          "command_id",
+          "lease_epoch",
+          "reason"
+        ],
+        "title": "ServingObjectRecoveryInput",
+        "type": "object"
+      },
+      "ServingObjectRecoveryView": {
+        "additionalProperties": false,
+        "properties": {
+          "command_id": {
+            "format": "uuid",
+            "title": "Command Id",
+            "type": "string"
+          },
+          "create_outcome": {
+            "const": "Unknown",
+            "title": "Create Outcome",
+            "type": "string"
+          },
+          "deployment_id": {
+            "format": "uuid",
+            "title": "Deployment Id",
+            "type": "string"
+          },
+          "execution_enabled": {
+            "const": false,
+            "title": "Execution Enabled",
+            "type": "boolean"
+          },
+          "group_id": {
+            "format": "uuid",
+            "title": "Group Id",
+            "type": "string"
+          },
+          "lease_epoch": {
+            "title": "Lease Epoch",
+            "type": "integer"
+          },
+          "lws_uid": {
+            "format": "uuid",
+            "title": "Lws Uid",
+            "type": "string"
+          },
+          "physical_return_verified": {
+            "const": false,
+            "title": "Physical Return Verified",
+            "type": "boolean"
+          },
+          "purpose": {
+            "const": "cleanup-only",
+            "title": "Purpose",
+            "type": "string"
+          },
+          "reservation_released": {
+            "const": false,
+            "title": "Reservation Released",
+            "type": "boolean"
+          },
+          "revision": {
+            "title": "Revision",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "deployment_id",
+          "group_id",
+          "command_id",
+          "lease_epoch",
+          "lws_uid",
+          "revision",
+          "purpose",
+          "create_outcome",
+          "execution_enabled",
+          "physical_return_verified",
+          "reservation_released"
+        ],
+        "title": "ServingObjectRecoveryView",
+        "type": "object"
+      },
       "ServingObservationAssessment": {
         "additionalProperties": false,
         "properties": {
@@ -29038,6 +29141,104 @@
           }
         },
         "summary": "Prepare"
+      }
+    },
+    "/api/v1/user-serving-deployments/{deployment_id}:recover-object": {
+      "post": {
+        "operationId": "recover_object_api_v1_user_serving_deployments__deployment_id__recover_object_post",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "deployment_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Deployment Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "header",
+            "name": "authorization",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Authorization"
+            }
+          },
+          {
+            "in": "header",
+            "name": "idempotency-key",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Idempotency-Key"
+            }
+          },
+          {
+            "in": "header",
+            "name": "if-match",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "If-Match"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ServingObjectRecoveryInput"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ServingObjectRecoveryView"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Recover Object"
       }
     },
     "/api/v1/user-serving-deployments/{deployment_id}:reserve": {

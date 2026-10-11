@@ -1,6 +1,10 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
-## v0.571 현재 — 정리·원본 수명 보정의 양 노드 실제 공급
+## v0.576 현재 적용 — cleanup와 새 기동 분리
+
+현재 구현/실제 상태는 [status](status.md)와 [공식 Unknown 객체 UID 복구](user-serving-cleanup-object-recovery-v0576.md)를 우선한다. 취소된 Unknown의 cleanup UID와 기존 조건부 Delete를 연결하되 Create Unknown/물리 반환/회계는 별도로 유지한다. 만료 launch 조건을 cleanup에 요구하지 않고, 현재 관리자·명령 lease·원래 manifest/namespace·두 GET·네트워크 뒤 CAS·멱등 감사는 보존한다. 실제 API/worker 공급과 해당 원래 실행 수용 후 독립 적격 반환/정산을 검증한다. 아래 과거 다음 작업/공급 완료를 반복하거나 새 Draft/source로 우회하지 않는다.
+
+## v0.571 이력 — 정리·원본 수명 보정의 양 노드 실제 공급
 
 [실제 계약·다음 실행](runtime-current-retention-host-supply-v0571.md)/[검증](../evidence/runtime-current-retention-host-supply-v0571-2026-10-12.json). 기준 `17bfe26` / schema062. v568 빈 parent 정리와 v570 불확실 drain의 원본 프로세스 보존을 같은 source570의 offline v6 wheel7·payload706·source-bound whole ELF6으로 양 노드의 새 불변 prefix `runtime-pilot-461732e457f0954641bb39256a3313f8`에 공급했다. 실제 CLI27/arch·전체 payload/layout/CNI/archive·옛 설치18/14·원문343/84·원래 키를 검증했다. 같은 source ID/principal/scope/device의 material v2 CAS AMD12→13·ARM3→4 각4, exact replay·FIRST/current·old token401/stale CAS412 각8과 원래 UID 정리 후 독립 current8을 수용했다. 빈 source/ACK는 allocation/fence/물리 반환 권위가 아니다.
 

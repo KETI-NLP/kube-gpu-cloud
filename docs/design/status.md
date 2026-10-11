@@ -1,4 +1,14 @@
-# v0.575 현재 — 실제 LWS Create·CPU 수량 대응과 Unknown 보존
+# v0.576 현재 — 취소 Unknown의 공식 cleanup 객체 UID 복구
+
+[계약·현재성 경계](user-serving-cleanup-object-recovery-v0576.md)/[검증](../evidence/user-serving-cleanup-object-recovery-v0576-2026-10-12.json). 기준 `056f2ee` / schema062. 공식 API/Client/CLI recover-object는 현재 관리자·revision/key·원래 Unknown Create/lease·취소된 실행을 재심사하고, 고정 catalog/원래 manifest의 두 GET과 네트워크 뒤 CAS로 **cleanup용 UID만** 기존 bind_uid/stop_group/Delete journal에 연결한다. Create Unknown/예약·Credit와 불변 이력을 유지한다. Running Unknown 재기동·caller 선택 URL/UID·새 권위/회계기/SQL migration·timeout 환불0이다. 만료 launch/owner submit 조건과 원래 UID 정리를 분리하되 현재 관리자·transport 권한을 replay까지 재검사한다.
+
+최종 관련12파일 **379 수집/실행/통과**(신규29·JUnit601.460초·동일 source/collection-JUnit exact·fail/error/skip0·경고2), 전체581파일 **16,702 수집만/전수 실행0**이다. 초기20의18/TEST2 실패·예비26의25/TEST import1 실패·오류 파일명 exit4/실행0·source drift 관련379 통과는 보존하며 최종 합산0이다. 자체 새 /tmp PG 종료·직전44증거/private7,662·source1,536/native70/SQL·lock63/원본11/frozen45/서명 이력을 보존했다. 고정 source의 wheel7/payload708·새 venv 제품module7/CLI27 bridge 검증은 완전 wheelhouse/실제 pilot 수용이 아니다. 정적·설계/OpenAPI/CRI/diff7 검사를 통과했다.
+
+실제 pilot은 이번 GET/API/events/native DB TLS READ ONLY만 수행했다. 기존 ExecutionUnknown4/group Unknown/LWS UID null·Create Unknown1/Cancelled1·reservation/hold 각 Unknown1/Released3·authority/usage/ledger0·제품4/Secret/API·DB Pod/node/helper를 확인했다. 실제 제품 image523·host570/source13·4를 유지했고 새 recovery는 **미설치/actual 실행0**이다. API404·객체 UID/삭제·fixture를 GPU 반환/fence/정산으로 쓰지 않는다.
+
+**다음 개발·시험:** 고정 source의 같은 설치 offline API/worker 보정 공급→이 실제 Unknown의 공식 recover-object·원래 UID 조건부 Delete/관측·replay/권한 철회 거절과 Unknown 회계 보존→독립 allocation/fence/raw/headACK/재전송/current·적격 반환/기존 비영 정산이다. 현재 권위 충족 뒤 actual member/checked/fresh/whole/GPU·다중 노드→같은 설치 P2 사용자/자격/복구→P3 운영/RC/최종 전수다. 새 Draft/project/source 우회·같은 승인 재질의/선택 확대0·**첫 배포판과 실제 GPU/반환/정산 미완료**다.
+
+# v0.575 이력 — 실제 LWS Create·CPU 수량 대응과 Unknown 보존
 
 [구현·실제 영향](user-serving-actual-create-cpu-projection-v0575.md)/[검증](../evidence/user-serving-actual-create-cpu-projection-v0575-2026-10-12.json). 기준 `a9bd3e5` / schema062. 같은 사용자·프로젝트·Ready scope3에 새 공식 Draft/배포별 placement1을 구성하고 dependency-check를 수용했다. 양 노드 fresh original FD/manager/primary·native TLS SSR/SSAR22·GET5·current를 예약 전에 유지하고 실제 reserve→prepare→정책 UID/RV/spec CAS→route→사용자 start까지 수용했다. worker Create Unknown1·중앙 ExecutionUnknown4/group Unknown/LWS UID null이다. current GET의 실제 LWS UID와 양 노드 scheduled Pending Pod2를 확인했지만 actual member bind/checked/fresh/whole/SELF/GPU0이다.
 

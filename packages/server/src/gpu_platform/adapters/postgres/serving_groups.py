@@ -125,6 +125,12 @@ class ServingGroups:
             (group_id,),
         ).fetchone()
 
+    def unknown_create(self, group_id):
+        return self.c.execute(
+            "SELECT * FROM control.serving_commands WHERE group_id=%s AND action='Create' AND state='Unknown' FOR UPDATE",
+            (group_id,),
+        ).fetchone()
+
     def issue(self, command):
         return self.c.execute(
             """UPDATE control.serving_commands SET state='Issued',lease_epoch=lease_epoch+1,
