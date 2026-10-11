@@ -1,4 +1,22 @@
-# v0.530 현재 — 승인13의 실제 전달과 원래 FD 준비 검증
+# v0.531 현재 — 실제 GPU device 거절 원인과 SELF 기동 순서 검증
+
+[계약·실제 원인](runtime-device-policy-cause-v0531.md)/[실제·로컬 검증](../evidence/runtime-device-policy-cause-v0531-2026-10-11.json).
+기준 `b0c397e` / schema062다. 기존 승인13을 같은 workstation1 전용 Pod에 적용·동일 권한 재승인0이다. privileged=false/hostPID/RO host root/RW exact parent/hostNetwork=false 경계다.
+실제 root→SELF cgroup5의 원래 FD·identity·direct/effective IDs를 전후 대조했다. 상위4에는 program0·container leaf에는9581/9585 두 개가 있고 원문55/64 instructions를 보존했다.
+BPF13/15/16 읽기만·load/attach/detach/test-run0·원래 cgroup view 복원이다. 실제 /dev/null 읽기 성공·NVIDIA3 open EPERM과 offline12 contexts/24 evaluations가 일치한다. write/mknod syscall0이다.
+두 leaf device 정책은 GPU 거절의 충분한 원인·추가 capability는 device 허가가 아니다. 다른 LSM/driver 배제나 배치 뒤 접근 성공·root/ancestor의 미래 허가를 증명하지 않는다. 임의 filter 변경/privileged 우회0이다.
+기존 제품 순서는 parent Known→creator Known→원래 SELF custody→원래 handle→daemon/owner→GPU driver다. unplaced Pod의 진단 실패와 실제 전체 경로의 성공/실패를 구분한다.
+정상·parent/creator 응답 유실·SELF/handle 실패의 신규5는 원래 local pidfd/S1/child를 사용·PID1/배치는 TEST다. 실패 후 daemon intent/spawn·같은 session 재시도0·S1 pending 보존이다.
+관련5파일 **349 수집/실행/통과**·fail/error/skip0·경고2·64.88초·같은 source/고유 case/collection-JUnit exact다. 전체551파일 **15,238 수집만/전수 실행0**·집중5 중복 합산0이다.
+초기 offline context 집계 AssertionError와 잘못된 시험 경로 exit4/실행0을 보존·제품 guard 완화0이다. source1480 중 시험1만 변경·제품/native70·SQL/lock63·원본11/frozen45/history·직전 private71+77+94 보존이다.
+Pod1/정책1 original UID 정리·제품4 UID/spec/Ready1·Secret hash·API/DB Pod/node/helper 전후 보존이다. 현재 공식 TLS Draft1/placement1/Ready scope5/policy2/Credit은 직전530 종료 snapshot과 대조·이번 시험 전 snapshot으로 표시0이다.
+DB fixture 기동/잔존0·수동 DB/보존35DB/old pilot DB·host 파일 쓰기/process 이동/kubelet 신호/S1/새 예약/GPU/source CAS0이다. API 부재/Pod 종료/ACK를 반환으로 해석0이다.
+installed image523/host527/source6 유지·개발529 미설치다. **first whole/Owned/실제 GPU/독립 물리 반환/기존 비영 중앙 정산·첫 배포판 미완료**다.
+**다음 P1-O3 개발·시험:** 확인한 leaf 원인 진단·완료 제품 rollout 반복 대신 개발529 coherent 설치 조합과 독립 opaque/native/source·실제 group/Pod selector·원래 manager FD/조건부 복구를 준비한다. 일회성 SELF probe로 parent/S1을 소비하지 않는다.
+한 retained whole owner에서 효과 직전 current scope/권한/UID/boot/primary feature/공유 Pod 영향을 재확인→checked first/조건부 원복·Owned→실제 GPU/독립 allocation·fence/raw/headACK/current/물리 반환·기존 usage/release·원장·Credit 비영 정산/멀티노드다.
+이어 같은 P2 공식 사용자/복구→P3 운영/RC/최종 전수 실행이다. 동일 승인 반복 질의·Unknown/Credit/slot 강제 해제·중복 회계기·선택 기능·종료 조건 축소0이다.
+
+# v0.530 이력 — 승인13의 실제 전달과 원래 FD 준비 검증
 
 [계약·실제 영향](runtime-native-parent-envelope-acceptance-v0530.md)/[검증](../evidence/runtime-native-parent-envelope-acceptance-v0530-2026-10-11.json).
 기준 `0974883` / schema062·제품 source1480 변경0이다. 이번 실제 사용자 응답으로 workstation1 전용 Pod의 추가7을 승인받아 부여·검증했다. 같은 변경분을 다시 묻지 않는다.

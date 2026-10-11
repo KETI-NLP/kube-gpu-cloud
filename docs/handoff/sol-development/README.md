@@ -1,6 +1,14 @@
 # GPT-5.6-Sol High 개발 인계서
 
-## v0.530 현재 — 승인13의 실제 전달과 원래 FD 준비 검증
+## v0.531 현재 — 실제 GPU device 거절 원인과 SELF 기동 순서 검증
+
+[계약·실제 원인](../../design/runtime-device-policy-cause-v0531.md)/[검증](../../evidence/runtime-device-policy-cause-v0531-2026-10-11.json).
+기존 승인13의 workstation1 전용 Pod에서 실제 device BPF를 읽었다. 상위4에는 program0·container leaf에는2가 있고 두 원문 모두 NVIDIA read/write를 거부한다. 실제 GPU open3 EPERM과 일치·충분한 원인이며 다른 LSM/driver 배제 증명은 아니다.
+원래 view 복원·Pod1/정책1 original UID 정리·제품/Secret/DB·scope/Credit 보존·device filter/host/S1/kubelet/GPU/새 예약/source 변경0이다.
+정식 parent→creator→원래 SELF→daemon/owner 순서와 실패 시 재기동 거부의 신규5 포함 관련349 수집/실행/통과·전체15,238 수집만이다. 실제 SELF 배치/GPU 접근·first whole/Owned/물리 반환/비영 중앙 정산·첫 배포판은 미완료다.
+다음 P1-O3는 개발529 coherent 설치 조합/독립 opaque·native/source·실제 group/Pod selector·원래 manager FD 준비→한 retained whole owner의 checked first/조건부 원복·Owned→실제 GPU/기존 정산·멀티노드→같은 P2 사용자/복구→P3 RC/최종 전수 실행이다. 같은 승인 반복 질의·일회성 SELF probe·장치 필터 우회0이다.
+
+## v0.530 이력 — 승인13의 실제 전달과 원래 FD 준비 검증
 
 [최신 상태](../../design/status.md)/[계약·실제 영향](../../design/runtime-native-parent-envelope-acceptance-v0530.md)/[검증](../../evidence/runtime-native-parent-envelope-acceptance-v0530-2026-10-11.json).
 추가7 변경분 승인·workstation1 실제13-cap 전달과 원래 kubelet/primary FD 준비·원복을 검증했다. GPU 장치 open EPERM·실제 first whole/GPU/반환/비영 정산은 미완료다.

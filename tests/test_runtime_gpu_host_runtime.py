@@ -7,6 +7,7 @@ import json
 import os
 import signal
 from concurrent.futures import ThreadPoolExecutor
+from contextlib import ExitStack
 from dataclasses import replace
 from types import SimpleNamespace
 
@@ -27,6 +28,78 @@ from test_runtime_gpu_host_install import target as target
 REAL_INSPECT = ShimIdentity.inspect_kernel
 REAL_FSTAT = os.fstat
 daemon_elf = daemon_fixture.elf
+
+
+@pytest.mark.parametrize("failure", [None, "parent", "creator", "self-custody", "creator-handle"])
+def test_original_SELF_custody_before_daemon_and_failed_placement_never_retries(
+    startup, monkeypatch, failure
+):
+    """Real original pidfd/S1/child; systemd and cgroup movement remain TEST.
+
+    An operator Pod's leaf device policy is not a GPU preflight grant. Retain
+    the existing parent -> creator -> original SELF -> daemon order instead
+    of opening GPU devices or modifying that Pod's device filters here.
+    """
+    from gpu_platform_agent.runtime_host_owned_command import _Custody
+
+    s, events = startup, []
+    original_install = s.host.owner.install
+    original_place = _Custody.place_self
+    original_handle = s.host.owner.creator_handle
+    original_process = runtime.OriginalDaemonProcess
+
+    def install(role):
+        events.append(role)
+        if failure == role:
+            s.host.controls["loss"] = role
+        return original_install(role)
+
+    def place(custody, host):
+        events.append("self-custody")
+        assert events == ["parent", "creator", "self-custody"]
+        if failure == "self-custody":
+            raise OSError("TEST custody response unavailable")
+        original_place(custody, host)
+        assert custody.self_placement[1].inspect().cgroup == host.plan.group("creator")
+
+    def handle(**kwargs):
+        events.append("creator-handle")
+        assert kwargs["kernel_handle"] is custody.self_placement[1]
+        if failure == "creator-handle":
+            raise OSError("TEST original handle unavailable")
+        return original_handle(**kwargs)
+
+    def process(**kwargs):
+        events.append("daemon")
+        assert events == ["parent", "creator", "self-custody", "creator-handle", "daemon"]
+        return original_process(**kwargs)
+
+    monkeypatch.setattr(s.host.owner, "install", install)
+    monkeypatch.setattr(_Custody, "place_self", place)
+    monkeypatch.setattr(s.host.owner, "creator_handle", handle)
+    monkeypatch.setattr(runtime, "OriginalDaemonProcess", process)
+    with ExitStack() as stack:
+        custody = _Custody(stack)
+        custody.approve(s.host.plan.controller)
+        original_fd = custody.handle.fd
+        if failure is None:
+            owner = s.session.start(self_custody=custody, **s.inputs)
+            assert owner is s.session.owner
+            assert custody.handle.fd == original_fd
+            assert custody.self_placement[1].original.pid == os.getpid()
+            assert owner.gpu_claims == {} and owner.gpu_boundary_installer is None
+            assert s.session.stop() == 0
+        else:
+            with pytest.raises((OSError, ValueError)):
+                s.session.start(self_custody=custody, **s.inputs)
+            assert s.session.startup_stage == failure
+            assert s.session.process is s.session.owner is None
+            assert "daemon" not in s.host.journal.host_read()["operations"]
+        before, head = list(events), s.host.journal.host_status()["event_head"]
+        with pytest.raises(ValueError):
+            s.session.start(self_custody=custody, **s.inputs)
+        assert events == before and s.host.journal.host_status()["event_head"] == head
+        assert s.host.journal.durable_status()["host_installation_pending"]
 
 
 def test_closed_retained_inventory_denies_original_host_admission_without_GPU_effect(startup):
