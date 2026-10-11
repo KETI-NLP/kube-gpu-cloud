@@ -1,6 +1,14 @@
 # 05 — 개발·시험·빌드·증거 기록 실행 안내
 
-## v0.524 현재 — 부모 manager와 현재 member 해석 연결
+## v0.525 현재 — termination 파일 회귀
+
+[설계](../../design/runtime-termination-mount-v0525.md)/[실행 증거](../../evidence/runtime-termination-mount-v0525-2026-10-11.json).
+관련22파일 **859 수집/실행/통과**·신규63·fail/error/skip0·세 묶음 같은 final source/고유 nodeid·fresh /tmp PG 종료/제거다. 전체548파일 **15,117 수집만/전수 실행0**이다.
+초기54는43 통과/11 TEST 디렉터리 mode 실패·명시적0700 보정·생성 guard 완화0이다. 집중57/62/63은 최종 수에 중복 합산하지 않는다.
+실제 local O_PATH/inode/Go/Unix/pidfd/S1/new process와 TEST 중앙/Pod/native를 구분한다. 실제 pilot은 기존 제품/권한·scope·Credit/host 입력 읽기·보존 확인만이며 host 설정/kubelet signal/새 group/GPU0이다.
+다음 실제 시험은 같은 승인 범위에서 효과 직전 current/UID/boot/feature/영향→first whole/조건부 원복·Owned 복구→GPU/독립 증거/기존 비영 정산이다.
+
+## v0.524 이력 — 부모 manager와 현재 member 해석 연결
 
 [설계·계약](../../design/runtime-manager-member-resolution-v0524.md)/[검증](../../evidence/runtime-manager-member-resolution-v0524-2026-10-11.json). 기준 `240ba3a` / schema062·actual 제품 image523 유지다.
 manager가 승인된 완전 SELF·원래 kubelet/primary FD를 먼저 확인하고 기존 공식 현재 member 해석을 직접 호출한다. caller의 binding/attempt/generation/시간 재조립·새 권위/회계기0이다.

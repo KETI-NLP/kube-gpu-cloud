@@ -11,6 +11,7 @@ import hashlib
 import os
 from dataclasses import dataclass
 
+from gpu_platform_evidence import canonical as canonical_json
 from gpu_platform_evidence import digest
 from gpu_platform_evidence.node_observation import sha, shape
 from gpu_platform_evidence.runtime_cri_wire import MAX_WIRE, decode, incoming_request, message
@@ -245,10 +246,27 @@ class OriginalHostCRICapture:
         self.frame._local()
         self.journal.host_read()
 
+    def creation_mount_current(self, method):
+        """Creation-only gate; NEVER a condition of Owned/result/read/close."""
+        self.current()
+        if method not in {"CreateContainer", "StartContainer"}:
+            return
+        policy = self.frame.value.get("rpc", {}).get("termination_mount")
+        if policy is None:
+            return  # Legacy exact opaque policy is unchanged.
+        from gpu_platform_agent.runtime_termination_mount import OriginalTerminationMount
+
+        original = self.frame.termination_mount
+        check(type(original) is OriginalTerminationMount)
+        check(canonical_json(original.policy) == canonical_json(policy))
+        check(original.pod_uid == self.target.pod_uid)
+        original.current()
+
     def begin(self, method, canonical, received=None):
         self.current()
         received = canonical if received is None else received
         check(incoming_request(received, method + "Request") == canonical)
+        self.creation_mount_current(method)
         result = self.journal.host_cri_event(
             self.plan.record(),
             self.execution,

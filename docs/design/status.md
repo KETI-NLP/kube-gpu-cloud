@@ -1,4 +1,21 @@
-# v0.524 현재 — 부모 manager와 현재 member 해석 연결
+# v0.525 현재 — 현재 kubelet termination 파일의 제한적 late binding
+
+[설계·계약](runtime-termination-mount-v0525.md)/[검증](../evidence/runtime-termination-mount-v0525-2026-10-11.json). 기준 `4501fa5` / schema062·실제 제품 image523 유지다.
+P1-O3 Create 직전 임의 termination-log leaf를 사전 exact 값으로 요구하는 순환 조건을 수정했다.
+닫힌 `rpc.termination_mount` opt-in은 현재 실제 Pod/engine·독립 승인 pods root pin·원본 O_PATH/inode/owner/mode/nlink만 검증한다. 다른 opaque/native/source 권위는 그대로다.
+Create/Start 전·S1 intent 및 native RPC 직전 재검사·기존 S1 첫 전체 원문 보존·32 경쟁/Unknown 무재전송이다. Pod/log 부재 후 Owned/read/result/자기 FD 정리에는 새 생성 조건을 요구하지 않는다.
+신규63·관련22파일 **859 수집/실행/통과**·fail/error/skip0·세 묶음 동일 final source/고유 case/collection-JUnit exact다. fresh /tmp PG 종료/제거·잔존0이다.
+전체548파일 **15,117 수집만/전수 실행0**·집중63 등 이전 실행은 중복 합산0이다. 초기54는43 통과/11 TEST 중간 디렉터리 group-writable 실패·fixture0700 보정·생성 guard 완화0이다.
+source1477 중 기존4 변경/신규2·기존1471/native70·SQL/lock63·원본11/frozen45/history/직전private49 보존이다. Ruff6/mypy5/OpenAPI/CRI descriptor/diff 검사 통과다.
+실제 양 노드 kubelet v1.35.5+rke2r2·알려진 product Pod의8hex log leaf/root-owned0750 부모를 RO 확인했다. upstream 공식 구현과 실제 RKE2 fork attestation을 구분·log 내용 읽기0·새 Pod/native 권위 채택0이다.
+현재 owner/cluster/노드 UID·boot/helper·제품4 Ready/Secret·API/DB Pod UID·Draft1/placement1/Ready scope5/policy2/Credit 금액 유지·만료 `2026-10-11T15:08:20.940314Z` 연장0이다.
+기존 capsule10/source119·parent/link-pin mount/defaults inode·bytes/99 부재·빈 stage 보존이다. host 설정 변경/kubelet signal/source CAS/새 group·예약·dispatch/GPU/수동 DB·보존35DB/기존 pilot DB 접촉0이다.
+**개발525 미설치·실제 첫 whole/Owned endpoint/GPU/독립 물리 반환/중앙 비영 정산·첫 배포판 미완료**다. 이번은 실제 기동 입력 결함의 구현/로컬 회귀이며 실제 native/GPU 수용 성공이 아니다.
+**다음 P1-O3 개발·시험:** 나머지 독립 opaque/native 입력과 같은 capsule/source/actual group·Pod selector/원래 manager FD 수명 연결→효과 직전 현재 scope/UID/boot/권한/feature/영향→승인 workstation1 checked first whole/조건부 원복·Owned 복구다.
+이미 완료된 제품 image import/rollout·standalone helper를 대체 작업으로 반복하지 않는다. 이어 양 arch CNI-NP/GPU·독립 allocation/fence/raw/headACK/current/물리 반환·기존 중앙 비영 정산/멀티노드→같은 P2 설치·사용자·복구→P3 운영/runbook/RC/전수 실행이다.
+동일 범위 재승인/Unknown 강제 해제/새 회계기/선택 기능/첫 배포판 종료 조건 축소0이다.
+
+# v0.524 이력 — 부모 manager와 현재 member 해석 연결
 
 [설계·계약](runtime-manager-member-resolution-v0524.md)/[검증](../evidence/runtime-manager-member-resolution-v0524-2026-10-11.json). 기준 `240ba3a` / schema062·actual 제품 image523 유지다.
 manager가 승인된 완전 SELF·원래 kubelet/primary FD를 먼저 확인하고 기존 공식 현재 member 해석을 직접 호출한다. caller의 binding/attempt/generation/시간 재조립·새 권위/회계기0이다.

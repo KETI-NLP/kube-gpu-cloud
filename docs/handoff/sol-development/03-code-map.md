@@ -1,6 +1,14 @@
 # 03 — 코드·시험 수정 위치 지도
 
-## v0.524 현재 — 부모 manager와 현재 member 해석 연결
+## v0.525 현재 — termination mount 연결
+
+[계약·검증 경계](../../design/runtime-termination-mount-v0525.md).
+`runtime_termination_mount.py`: 닫힌 opt-in·한 host_path residue·원래 parent/O_PATH 파일 pin·creation vs metadata close.
+`runtime_gpu_host_execution.py`: current Pod/program/original ingress 확인 후 capture·Create 전후/Start 전 게이트·동일 frame 보존.
+`runtime_host_cri_custody.py`·`runtime_gpu_create_rpc.py`·`runtime_gpu_rpc.py`: 같은 S1 intent/native 호출 직전 creation-only 재검사·원문과 Unknown 유지.
+`tests/test_runtime_termination_mount.py`: 실제 local 파일/Unix/pidfd/S1/새 process·TEST 중앙/native·신규63. 새 회계기·API·SQL/native 파일 변경0이다.
+
+## v0.524 이력 — 부모 manager와 현재 member 해석 연결
 
 [설계·계약](../../design/runtime-manager-member-resolution-v0524.md)/[검증](../../evidence/runtime-manager-member-resolution-v0524-2026-10-11.json). 기준 `240ba3a` / schema062·actual 제품 image523 유지다.
 manager가 승인된 완전 SELF·원래 kubelet/primary FD를 먼저 확인하고 기존 공식 현재 member 해석을 직접 호출한다. caller의 binding/attempt/generation/시간 재조립·새 권위/회계기0이다.

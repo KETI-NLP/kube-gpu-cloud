@@ -1,6 +1,13 @@
 # GPU Platform — Python API/CLI 개발 저장소
 
-## v0.524 현재 — 부모 manager와 현재 member 해석 연결
+## v0.525 현재 — 현재 kubelet termination 파일의 제한적 late binding
+
+[최신 상태](docs/design/status.md)/[설계](docs/design/runtime-termination-mount-v0525.md)/[검증](docs/evidence/runtime-termination-mount-v0525-2026-10-11.json).
+P1-O3 첫 기동의 임의 termination-log 경로를 제한적 opt-in·현재 Pod/원본 inode로 검증한다. 나머지 opaque/current/native·기존 S1/Unknown/회계 경계는 유지한다.
+관련 **859 실행/통과**·신규63·전체 **15,117 수집만**이다. 실제 image523 유지·개발525/첫 whole/GPU/중앙 비영 정산은 미완료다.
+다음은 coherent capsule/source·actual selector/원래 manager FD→승인 workstation1 first whole/조건부 원복·Owned 복구→GPU·독립 증거·중앙 정산이다. 동일 범위 재승인은 반복하지 않는다.
+
+## v0.524 이력 — 부모 manager와 현재 member 해석 연결
 
 [설계·계약](docs/design/runtime-manager-member-resolution-v0524.md)/[검증](docs/evidence/runtime-manager-member-resolution-v0524-2026-10-11.json). 기준 `240ba3a` / schema062·actual 제품 image523 유지다.
 manager가 승인된 완전 SELF·원래 kubelet/primary FD를 먼저 확인하고 기존 공식 현재 member 해석을 직접 호출한다. caller의 binding/attempt/generation/시간 재조립·새 권위/회계기0이다.

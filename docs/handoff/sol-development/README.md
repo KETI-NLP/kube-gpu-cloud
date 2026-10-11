@@ -1,6 +1,12 @@
 # GPT-5.6-Sol High 개발 인계서
 
-## v0.524 현재 — 부모 manager와 현재 member 해석 연결
+## v0.525 현재 — 현재 kubelet termination 파일의 제한적 late binding
+
+[최신 상태](../../design/status.md)/[설계](../../design/runtime-termination-mount-v0525.md)/[검증](../../evidence/runtime-termination-mount-v0525-2026-10-11.json). 기준 `4501fa5` / schema062다.
+기존 중앙/S1/current/native 경계를 유지한 첫 Create 입력 보정·관련859 실행/통과·신규63·전체15,117 수집만이다. 실제 image523·개발525/첫 whole/GPU/반환/정산 미완료다.
+다음 P1-O3는 독립 나머지 opaque/native/coherent capsule/source/actual selector/원래 manager FD→승인 workstation1 checked first whole/조건부 원복·Owned 복구다. 그 뒤 P1 실제 GPU·기존 중앙 정산/멀티노드→같은 P2 사용자/복구→P3 RC/전수 실행이다. 동일 범위 재승인·Unknown 강제 해제0이다.
+
+## v0.524 이력 — 부모 manager와 현재 member 해석 연결
 
 [설계·계약](../../design/runtime-manager-member-resolution-v0524.md)/[검증](../../evidence/runtime-manager-member-resolution-v0524-2026-10-11.json). 기준 `240ba3a` / schema062·actual 제품 image523 유지다.
 manager가 승인된 완전 SELF·원래 kubelet/primary FD를 먼저 확인하고 기존 공식 현재 member 해석을 직접 호출한다. caller의 binding/attempt/generation/시간 재조립·새 권위/회계기0이다.

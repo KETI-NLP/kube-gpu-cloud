@@ -185,6 +185,7 @@ class OriginalGPUCreateRPC:
                             "CreateContainer", self.request, self.received_request
                         )
                         self.current()
+                        self.cri_capture.creation_mount_current("CreateContainer")
                     with grpc.insecure_channel(
                         "unix:" + self.path,
                         options=[

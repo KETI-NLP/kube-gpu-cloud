@@ -349,7 +349,8 @@ def inputs(value):
                 if deferred
                 else "create_template_base64 create_template_sha256"
             )
-            + (" request_custody" if "request_custody" in rpc else ""),
+            + (" request_custody" if "request_custody" in rpc else "")
+            + (" termination_mount" if "termination_mount" in rpc else ""),
         )
         if "request_custody" in rpc:
             from gpu_platform_agent.runtime_host_cri_custody import PROFILE as CRI_CUSTODY
@@ -373,6 +374,16 @@ def inputs(value):
         else:
             template_raw = _bytes(rpc["create_template_base64"], MAX_WIRE)
             wires.append((template_raw, "create_template_sha256"))
+        if "termination_mount" in rpc:
+            from gpu_platform_agent.runtime_host_cri_custody import PROFILE as CRI_CUSTODY
+            from gpu_platform_agent.runtime_termination_mount import residue
+
+            check(deferred and rpc.get("request_custody") == CRI_CUSTODY)
+            approved = _opaque(rpc["create_opaque_base64"])
+            check(
+                residue(approved, rpc["termination_mount"], target.pod_uid, approved=True)
+                == approved
+            )
         for raw, name in wires:
             assert raw is not None
             sha(rpc[name])
@@ -419,6 +430,7 @@ class OriginalGPUHostExecution:
         self.materialized_request = self.materialized_template = None
         self.materialized_sandbox = self.pending_sandbox = None
         self.cri_capture = None
+        self.termination_mount = None
         self.stage = self.stage_pin = "new"
         self.kubelet_ingress = None
         self.pid, self.lock = os.getpid(), threading.Lock()
@@ -657,7 +669,13 @@ class OriginalGPUHostExecution:
                 sandbox_id=self.sandbox_target.container_id,
                 **_rpc_policy(self.target, raw),
             )
-            check(create_opaque(request) == _opaque(self.value["rpc"]["create_opaque_base64"]))
+            rpc = self.value["rpc"]
+            actual = create_opaque(request)
+            if "termination_mount" in rpc:
+                from gpu_platform_agent.runtime_termination_mount import residue
+
+                actual = residue(request, rpc["termination_mount"], self.target.pod_uid)
+            check(actual == _opaque(rpc["create_opaque_base64"]))
             parsed.ClearField("pod_sandbox_id")
             return parsed.SerializeToString(deterministic=True)
         except Exception:
@@ -684,6 +702,18 @@ class OriginalGPUHostExecution:
         after = decode_json(self.preparation.observed_pod(rpc["pod_name"]), "original Run Pod")
         check(pod_view(before) == pod_view(after))
         self.current()
+        if "termination_mount" in rpc:
+            from gpu_platform_agent.runtime_kubelet_ingress import OriginalKubeletIngress
+            from gpu_platform_agent.runtime_termination_mount import OriginalTerminationMount
+
+            check(type(self.kubelet_ingress) is OriginalKubeletIngress)
+            assert self.kubelet_ingress is not None
+            check(self.cri_capture is not None)
+            self.kubelet_ingress.current()
+            self.termination_mount = OriginalTerminationMount(
+                rpc["termination_mount"], self.target.pod_uid, request
+            )
+            self._retain("termination_mount", self.termination_mount)
         self.materialized_request, self.materialized_template = request, template
         self._retain("materialized_request", request)
         self._retain("materialized_template", template)
@@ -1040,7 +1070,12 @@ class OriginalGPUHostExecution:
                 self.current()
                 if self.deferred_create():
                     self._materialize_create(request, template)
-                return self._create_container(received_request)
+                if self.termination_mount is not None:
+                    self.termination_mount.current()
+                result = self._create_container(received_request)
+                if self.termination_mount is not None:
+                    self.termination_mount.current()
+                return result
             except Exception:
                 self.failed = self.failed_pin = True
                 raise GPUHostExecutionError() from None
@@ -1058,6 +1093,8 @@ class OriginalGPUHostExecution:
             )
             try:
                 self.current()
+                if self.termination_mount is not None:
+                    self.termination_mount.current()
                 return self._start_container(received_request)
             except Exception:
                 self.failed = self.failed_pin = True
@@ -1134,6 +1171,8 @@ class OriginalGPUHostExecution:
             for rpc in (self.start_rpc, self.create_rpc, self.sandbox_rpc):
                 if rpc is not None:
                     rpc.close()
+            if self.termination_mount is not None:
+                self.termination_mount.close()
             if self.network is not None:
                 self.network.close()
             if self.infrastructure is not None:

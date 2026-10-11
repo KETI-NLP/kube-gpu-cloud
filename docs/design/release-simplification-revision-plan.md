@@ -1,6 +1,13 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
-## v0.524 현재 — 부모 manager와 현재 member 해석 연결
+## v0.525 현재 — 현재 kubelet termination 파일의 제한적 late binding
+
+[설계](runtime-termination-mount-v0525.md)/[검증](../evidence/runtime-termination-mount-v0525-2026-10-11.json).
+불가능한 미래 임의 파일명 사전 승인을 한 필드의 닫힌 class로 교체했다. current Pod/원래 ingress·독립 root pin/O_PATH를 재사용하고 다른 opaque/native는 exact 유지다.
+같은 S1 원문·Unknown/무재전송·중앙 회계 유지·생성 검사와 metadata close/Owned/read/result 분리다. 신규63·관련859 실행/통과·전체15,117 수집만이다.
+실제 제품 image523 유지·host 변경/새 예약/GPU0·개발525 미설치·첫 배포판 미완료다. 다음은 이미 승인된 coherent host first whole/Owned 복구·GPU/독립 반환/기존 비영 정산이다. 완료 supply/standalone probe를 대체 작업으로 반복하지 않는다.
+
+## v0.524 이력 — 부모 manager와 현재 member 해석 연결
 
 [설계·계약](runtime-manager-member-resolution-v0524.md)/[검증](../evidence/runtime-manager-member-resolution-v0524-2026-10-11.json). 기준 `240ba3a` / schema062·actual 제품 image523 유지다.
 manager가 승인된 완전 SELF·원래 kubelet/primary FD를 먼저 확인하고 기존 공식 현재 member 해석을 직접 호출한다. caller의 binding/attempt/generation/시간 재조립·새 권위/회계기0이다.

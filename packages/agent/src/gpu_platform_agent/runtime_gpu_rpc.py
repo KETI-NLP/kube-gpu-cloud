@@ -183,6 +183,7 @@ class OriginalGPUStartRPC:
                             "StartContainer", self.request, self.received_request
                         )
                         self.current()
+                        self.cri_capture.creation_mount_current("StartContainer")
                     with grpc.insecure_channel(
                         "unix:" + self.path,
                         options=[

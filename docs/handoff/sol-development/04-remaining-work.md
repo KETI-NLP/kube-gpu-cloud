@@ -1,6 +1,16 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
-## v0.524 현재 — 부모 manager와 현재 member 해석 연결
+## v0.525 현재 — 현재 kubelet termination 파일의 제한적 late binding
+
+[설계](../../design/runtime-termination-mount-v0525.md)/[검증](../../evidence/runtime-termination-mount-v0525-2026-10-11.json).
+P1-O3 첫 기동의 미래 임의 termination-log 경로 선행 조건을 구현·관련859 실행/통과로 보정했다. 다른 opaque/current/native 승인·첫 원문 S1/Unknown은 그대로다.
+실제 제품 image523 유지·개발525 미설치·새 host prefix/first whole/Owned endpoint/GPU/독립 반환/기존 중앙 비영 정산은 **미완료**다. 현재성 읽기/합성 native를 실제 수용으로 세지 않는다.
+**즉시 다음:** 독립 나머지 opaque/native 입력·coherent capsule/source·actual group/Pod selector/원래 manager FD 수명→승인 workstation1 checked first whole/조건부 원복·Owned 복구다.
+static 입력 준비 없이 새 group/Unknown을 만들지 않고 이미 완료된 제품 image import/rollout·standalone helper 반복으로 대체하지 않는다.
+이어 양 arch CNI-NP/GPU·allocation/fence/raw/headACK/current/물리 반환·기존 중앙 usage/release·원장·Credit 비영 정산/멀티노드→같은 P2 설치·사용자·장애/복구→P3 운영/runbook/RC/최종 전수 실행이다.
+동일 승인 범위 재질문/Unknown timeout·임의 SQL 해제/선택 기능/종료 조건 축소0이다.
+
+## v0.524 이력 — 부모 manager와 현재 member 해석 연결
 
 [설계·계약](../../design/runtime-manager-member-resolution-v0524.md)/[검증](../../evidence/runtime-manager-member-resolution-v0524-2026-10-11.json). 기준 `240ba3a` / schema062·actual 제품 image523 유지다.
 manager가 승인된 완전 SELF·원래 kubelet/primary FD를 먼저 확인하고 기존 공식 현재 member 해석을 직접 호출한다. caller의 binding/attempt/generation/시간 재조립·새 권위/회계기0이다.

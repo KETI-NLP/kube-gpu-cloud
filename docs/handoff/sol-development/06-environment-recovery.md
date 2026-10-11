@@ -1,6 +1,13 @@
 # 06 — 환경·보존·실제 시험·장애 복구 인계
 
-## v0.524 현재 — 부모 manager와 현재 member 해석 연결
+## v0.525 현재 — 생성 파일 pin과 metadata 복구 분리
+
+[설계·계약](../../design/runtime-termination-mount-v0525.md)/[검증](../../evidence/runtime-termination-mount-v0525-2026-10-11.json).
+Create/Start는 원래 FD·현재 Pod/log path 신원을 재검사한다. Pod/log 부재 후 Owned/result/read/worker 재시작·자기 FD close에는 새 생성 permission을 요구하지 않는다.
+whole owner 손실은 기존 signed S1/Owned 심사로 복구·원문/Unknown 보존·Create/Start 재전송/새 file authority 재포획0이다. unlink/chmod 후 metadata close는 물리 반환·예약/Credit 해제 증거가 아니다.
+실제 image523/기존 capsule10/source119/defaults·99 부재·빈 stage 보존·개발525 미설치다. 다음은 승인 workstation1 coherent first whole/조건부 original UID/inode/bytes 원복·Owned endpoint 수용이며 전체 RKE2/containerd/GPU 재시작·보존35DB/기존 pilot DB 접촉0이다.
+
+## v0.524 이력 — 부모 manager와 현재 member 해석 연결
 
 [설계·계약](../../design/runtime-manager-member-resolution-v0524.md)/[검증](../../evidence/runtime-manager-member-resolution-v0524-2026-10-11.json). 기준 `240ba3a` / schema062·actual 제품 image523 유지다.
 manager가 승인된 완전 SELF·원래 kubelet/primary FD를 먼저 확인하고 기존 공식 현재 member 해석을 직접 호출한다. caller의 binding/attempt/generation/시간 재조립·새 권위/회계기0이다.
