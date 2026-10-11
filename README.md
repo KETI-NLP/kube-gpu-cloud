@@ -1,6 +1,10 @@
 # GPU Platform — Python API/CLI 개발 저장소
 
-## v0.544 현재 — 최신 실행 코드의 양 노드 실제 설치
+## v0.545 현재 — 실제 source current 연결
+
+[현재 상태](docs/design/status.md)/[실제 검증](docs/design/runtime-coherent-source-current-v0545.md)/[증거](docs/evidence/runtime-coherent-source-current-v0545-2026-10-11.json). same-ID CAS8→9/exact replay/FIRST/current reopen4·old-token401×4/stale-CAS412×4·정리 후 독립 원문259/기존 pin 검증·같은 PID1 authenticated typed stream unit 조회를 실제 확인했다. 관련839 수집/실행/통과·전체15,779 수집만·image523/host shadow544/source9다. native lifetime lease/first whole/GPU/반환/비영 정산은 미완료다. P1-O3: source9/host544와 이미 공급한 원문·CNI·layout·키를 재사용한다. 남은 독립 Create fixed policy/native CRI·원래 caller incarnation·한 retained original manager/primary/kubelet FD lifetime 및 조건부 원복을 연결하고, 공식 actual group/Pod selector→checked first whole/Owned를 검증한다. ARM 원래 CNI·키/source 준비와 실제 GPU·독립 allocation/fence/raw/headACK/current·적격 물리 반환·기존 중앙 usage/release·원장·Credit 비영 정산/다중 노드는 필수다. 이어 동일 설치 P2 공식 사용자·재시작/복구→P3 운영/runbook·RC·최종 전수 실행이다. first whole/GPU/반환/정산·첫 배포판 미완료다. 같은 승인 재질의·완료 공급/회전 반복·fixture/GET/ACK/Pod 종료를 권위로 해석·Unknown/Credit/slot 강제 해제·새 프로젝트 우회·선택 기능/종료 조건 축소0이다.
+
+## v0.544 이력 — 최신 실행 코드의 양 노드 실제 설치
 
 [현재 상태](docs/design/status.md)/[실제 설치·경계](docs/design/runtime-coherent-host-supply-v0544.md)/[검증](docs/evidence/runtime-coherent-host-supply-v0544-2026-10-11.json). 기존 공식 offline 경로로 AMD64·ARM64에 payload699/CLI27·layout29를 공급·원래 UID 임시 자원 정리/독립 RO 검증했다. 기존 사용자 원문·native 키 재사용·중앙 회계 유지다. 관련1,573 실행/통과·전체15,779 수집만·image523/host shadow544/source8(old536 binding)다. 다음은 same-ID source8→9/원래 FD 연결→first whole/GPU·독립 반환·비영 정산이며 P2/P3/첫 배포판은 미완료다. 같은 승인 범위를 재질의하지 않는다.
 

@@ -1,6 +1,10 @@
 # 05 — 개발·시험·빌드·증거 기록 실행 안내
 
-## v0.544 현재 — coherent 실제 공급·관련35파일 회귀
+## v0.545 현재 — source CAS/current 실제 수용·관련15파일 회귀
+
+[계약·결과](../../design/runtime-coherent-source-current-v0545.md)/[증거](../../evidence/runtime-coherent-source-current-v0545-2026-10-11.json). 관련15파일839 수집/실행/통과·fail/error/skip0·경고2/7·두 실행 361.56초/8.05초·동일 source/고유 case/collection-JUnit exact·신규0다. 같은 source의 13파일630과 manager/infrastructure2파일209는 고유 case가 겹치지 않는 최종 실행이다. 추가 manager 시험의 제한 sandbox 실행209는13실패/196통과·SO_PEERCRED EPERM 등 커널 검사가 거절됐으며 실패 원문을 보존했다. 정상 개발 호스트의 새 fixture에서 같은 두 파일 전체209가 통과·제품 guard/코드 변경0·실패/중복 통과 합산0이다. 전체559파일15,779 수집만/전수 실행0·새 /tmp DB 종료/자체 잔존0이다. 실제 current9/old-token/stale-CAS/replay와 정리 후 원문259·기존 pin/PID1 typed query를 검증했다. URI414 실행 전 실패·private metadata 감사 오류 보존/guard 완화0다. P1-O3: source9/host544와 이미 공급한 원문·CNI·layout·키를 재사용한다. 남은 독립 Create fixed policy/native CRI·원래 caller incarnation·한 retained original manager/primary/kubelet FD lifetime 및 조건부 원복을 연결하고, 공식 actual group/Pod selector→checked first whole/Owned를 검증한다. ARM 원래 CNI·키/source 준비와 실제 GPU·독립 allocation/fence/raw/headACK/current·적격 물리 반환·기존 중앙 usage/release·원장·Credit 비영 정산/다중 노드는 필수다. 이어 동일 설치 P2 공식 사용자·재시작/복구→P3 운영/runbook·RC·최종 전수 실행이다. first whole/GPU/반환/정산·첫 배포판 미완료다. 같은 승인 재질의·완료 공급/회전 반복·fixture/GET/ACK/Pod 종료를 권위로 해석·Unknown/Credit/slot 강제 해제·새 프로젝트 우회·선택 기능/종료 조건 축소0이다.
+
+## v0.544 이력 — coherent 실제 공급·관련35파일 회귀
 
 [실제 설치·경계](../../design/runtime-coherent-host-supply-v0544.md)/[증거](../../evidence/runtime-coherent-host-supply-v0544-2026-10-11.json). 관련35파일1,573 수집/실행/통과·fail/error/skip0·same source/unique case/collection-JUnit exact·신규 테스트0다. 전체559파일15,779 수집만/전수 실행0·최종 RC 고정 후 전수 필수다. 새 /tmp DB 종료/자체 잔존0·잘못된 시험명 수집 exit4/실행0 및 build cache 두 실패/private CNI RO-only 분기 시도는 별도 보존·guard 완화/통과 합산0이다.
 

@@ -1,6 +1,10 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
-## v0.544 현재 — 준비된 기능을 기존 offline 설치로 함께 공급
+## v0.545 현재 — 준비된 host에 source 현재성 연결
+
+[현재 상태](status.md)/[실제 검증](runtime-coherent-source-current-v0545.md)/[증거](../evidence/runtime-coherent-source-current-v0545-2026-10-11.json). same-ID CAS8→9/exact replay/FIRST/current reopen4·old-token401×4/stale-CAS412×4·정리 후 독립 원문259/기존 pin 검증·같은 PID1 authenticated typed stream unit 조회를 실제 확인했다. 관련839 수집/실행/통과·전체15,779 수집만·image523/host shadow544/source9다. native lifetime lease/first whole/GPU/반환/비영 정산은 미완료다. 기존 공식 CAS/current·manager만 사용·제품 변경/새 profile/journal/권위/회계기0·same source/device/scope 유지/새 manifest binding digest 변경이다. 완료 공급/회전 반복·같은 승인 재질의0이다. P1-O3: source9/host544와 이미 공급한 원문·CNI·layout·키를 재사용한다. 남은 독립 Create fixed policy/native CRI·원래 caller incarnation·한 retained original manager/primary/kubelet FD lifetime 및 조건부 원복을 연결하고, 공식 actual group/Pod selector→checked first whole/Owned를 검증한다. ARM 원래 CNI·키/source 준비와 실제 GPU·독립 allocation/fence/raw/headACK/current·적격 물리 반환·기존 중앙 usage/release·원장·Credit 비영 정산/다중 노드는 필수다. 이어 동일 설치 P2 공식 사용자·재시작/복구→P3 운영/runbook·RC·최종 전수 실행이다. first whole/GPU/반환/정산·첫 배포판 미완료다. 같은 승인 재질의·완료 공급/회전 반복·fixture/GET/ACK/Pod 종료를 권위로 해석·Unknown/Credit/slot 강제 해제·새 프로젝트 우회·선택 기능/종료 조건 축소0이다.
+
+## v0.544 이력 — 준비된 기능을 기존 offline 설치로 함께 공급
 
 [현재 상태](status.md)/[실제 설치·경계](runtime-coherent-host-supply-v0544.md)/[증거](../evidence/runtime-coherent-host-supply-v0544-2026-10-11.json). host536의 구 코드로 first whole을 시도하지 않고 image539/preflight540/member541·542/native installer543을 기존 v6 공급으로 한 번 연결했다. 제품 소스 변경/새 profile·journal·권위·회계기0·중앙 경계 유지·양 노드699 payload/CLI27·원래 UID 정리/RO 원문·키 검증·관련1,573 통과·전체15,779 수집만이다. image523/host shadow544/source8 old536 binding이다.
 

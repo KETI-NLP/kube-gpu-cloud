@@ -1,6 +1,10 @@
 # 06 — 환경·보존·실제 시험·장애 복구 인계
 
-## v0.544 현재 — 양 노드 불변 새 prefix 보존
+## v0.545 현재 — source9 원문 보존·진단 FD의 경계
+
+[현재 상태](../../design/status.md)/[실제 검증](../../design/runtime-coherent-source-current-v0545.md)/[증거](../../evidence/runtime-coherent-source-current-v0545-2026-10-11.json). source9 새 leaf8/원문28과 old231·host544/capsule15/layout29/CNI6/원래 host536 key2/user archive inode·SHA를 보존했다. 임시 Pod1/NetworkPolicy1은 원래 UID 조건 정리·stage 빈 상태·actual current9 독립 읽기 완료다. source8 old 원문은 여전히 loadable지만 옛 token은401이다. PID1 persistence unit은 같은 original private stream typed 조회·FD 종료/원래 native lifetime lease는 아니다. 새 capsule/CNI/native key 공급0·수동DB/보존35DB/old product API·DB 접촉0·legacy old namespace UID GET-only는 구분한다. image523/host shadow544/source9·scope 만료 `2026-10-11T15:08:20.940314Z` 연장0이다. P1-O3: source9/host544와 이미 공급한 원문·CNI·layout·키를 재사용한다. 남은 독립 Create fixed policy/native CRI·원래 caller incarnation·한 retained original manager/primary/kubelet FD lifetime 및 조건부 원복을 연결하고, 공식 actual group/Pod selector→checked first whole/Owned를 검증한다. ARM 원래 CNI·키/source 준비와 실제 GPU·독립 allocation/fence/raw/headACK/current·적격 물리 반환·기존 중앙 usage/release·원장·Credit 비영 정산/다중 노드는 필수다. 이어 동일 설치 P2 공식 사용자·재시작/복구→P3 운영/runbook·RC·최종 전수 실행이다. first whole/GPU/반환/정산·첫 배포판 미완료다. 같은 승인 재질의·완료 공급/회전 반복·fixture/GET/ACK/Pod 종료를 권위로 해석·Unknown/Credit/slot 강제 해제·새 프로젝트 우회·선택 기능/종료 조건 축소0이다.
+
+## v0.544 이력 — 양 노드 불변 새 prefix 보존
 
 [현재 상태](../../design/status.md)/[실제 설치·경계](../../design/runtime-coherent-host-supply-v0544.md)/[검증](../../evidence/runtime-coherent-host-supply-v0544-2026-10-11.json). 양 노드 새 prefix `/var/lib/gpu-platform/runtime-pilot-bea9163d28b56364c13a7fce785b2fc7`·payload699/CLI27/layout29와 AMD CNI6을 보존한다. 기존 user archive/native key2는 host536 prefix 그대로 재사용·새 키 생성/자격 복사0이다. 승인3-cap/hostPID/Unconfined/RO host root/RW exact parent·CPU Pod2/deny-all 정책2만 원래 UID 조건으로 정리·stage 빈 상태·원래 source231/layout29/키2/capsule14·10/parent/link/mount 독립 재검증했다. raw 비밀 출력/전송·보존35DB/old pilot/수동 DB 접촉0이다.
 

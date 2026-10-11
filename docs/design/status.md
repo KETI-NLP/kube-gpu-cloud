@@ -1,4 +1,18 @@
-# v0.544 현재 — 최신 실행 코드의 양 노드 오프라인 설치
+# v0.545 현재 — 최신 host manifest에 실제 source 현재성 연결
+
+[실제 source·PID1 검증](runtime-coherent-source-current-v0545.md)/[최종 증거](../evidence/runtime-coherent-source-current-v0545-2026-10-11.json). 기준 `1001e2a` / schema062. 기존 네 source ID·principal/device/scope를 유지하고 공식 material v2 CAS8→9로 host544 manifest/payload699에 연결했다. exact replay/FIRST/current reopen4·old-token401×4/stale-CAS412×4가 실제 통과했다. 새 manifest의 metadata authority-binding digest는 변경됐으며 과거 Gap/원래 이력/원문231은 보존한다. 새 원문28/leaf8·빈 retained/ACK0·central session0은 allocation/fence/반환 권위가 아니다.
+
+승인3-cap/hostPID/Unconfined/RO host root/RW exact parent 임시 CPU Pod1·label ingress-deny/API-IP8443-only 정책1을 원래 UID로 정리했다. 독립 helper로 정리 후 실제 TLS source9·원문259·capsule15/layout29/CNI6/원래 키2/archive inode·full SHA·parent의 기존 pin과 기록된 새 leaf/stage 빈 상태를 대조했다. 새 capsule/layout/CNI/키/user archive 공급0이다. 제품4 UID/spec/Ready1·API/DB Pod/Secret hash·양 node UID/boot/helper·공식 TLS API/CLI Draft1/placement1/Ready scope5/policy2/Credit 유지다. balance.as_of만 읽기 시각 전진이다.
+
+새 설치544의 기존 PrivateSystemdManager가 PID1 kernel peer/pidfd·원래 library/manager SHA·같은 original channel/peer/bus에서 persistence unit 고정 property6을 실제 조회했다. 원래 infrastructure process3/binding2를 전후 확인·unit/S1/native 효과0·diagnostic FD는 닫았다. 이 임시 RO query plan은 native owner/caller 또는 한 retained original manager/primary/kubelet lifetime lease가 아니다. source8 old536 binding 미완료는 이번 same-ID source9 연결로 해소됐지만 first whole/GPU 수용은 아직 없다.
+
+관련15파일 **839 수집/실행/통과**·fail/error/skip0·경고2/7·두 실행 361.56초/8.05초·동일 source/고유 case/collection-JUnit exact·신규 테스트0다. 같은 source의 13파일630과 manager/infrastructure2파일209는 고유 case가 겹치지 않는 최종 실행이다. 추가 manager 시험의 제한 sandbox 실행209는13실패/196통과·SO_PEERCRED EPERM 등 커널 검사가 거절됐으며 실패 원문을 보존했다. 정상 개발 호스트의 새 fixture에서 같은 두 파일 전체209가 통과·제품 guard/코드 변경0·실패/중복 통과 합산0이다. 전체559파일 **15,779 수집만/전수 실행0**이다. 새 /tmp DB 종료/자체 잔존0·source1492 변경0/native70/SQL·lock63/원본11/동결45/서명 이력/직전 private1593 보존이다. 최초 독립 RO exec는 URI414로 실행 전 거절·같은 code를 stdin/새 label로 전달해 검증했고 private 감사의 CLI 응답 schema 추정 오류도 기록·제품 guard 완화0이다. 새 profile/journal/권위/회계기0·기존 중앙 usage/release·원장·Credit 경계 유지다.
+
+수동 DB/보존35DB/old product API·DB 접촉0이다. 기존 scope snapshot의 old namespace UID metadata GET만 유지했으며 old namespace 접근까지0이라고 표시하지 않는다. same-issuer/key/subject 1시간 fixture token2만 발급·제품/Rancher/CNI 자격 회전/RBAC/rollout0·scope 만료 `2026-10-11T15:08:20.940314Z` 연장0이다.
+
+**다음 개발·시험:** P1-O3: source9/host544와 이미 공급한 원문·CNI·layout·키를 재사용한다. 남은 독립 Create fixed policy/native CRI·원래 caller incarnation·한 retained original manager/primary/kubelet FD lifetime 및 조건부 원복을 연결하고, 공식 actual group/Pod selector→checked first whole/Owned를 검증한다. ARM 원래 CNI·키/source 준비와 실제 GPU·독립 allocation/fence/raw/headACK/current·적격 물리 반환·기존 중앙 usage/release·원장·Credit 비영 정산/다중 노드는 필수다. 효과 직전 current 권한/source/scope/UID/boot/feature·CNI credential/IPAM/log/cache/route/NP 영향을 기존 승인과 대조한다. 이어 동일 설치 P2 공식 사용자·재시작/복구→P3 운영/runbook·RC·최종 전수 실행이다. first whole/GPU/반환/정산·첫 배포판 미완료다. 같은 승인 재질의·완료 공급/회전 반복·fixture/GET/ACK/Pod 종료를 권위로 해석·Unknown/Credit/slot 강제 해제·새 프로젝트 우회·선택 기능/종료 조건 축소0이다.
+
+# v0.544 이력 — 최신 실행 코드의 양 노드 오프라인 설치
 
 [실제 설치·경계](runtime-coherent-host-supply-v0544.md)/[최종 검증](../evidence/runtime-coherent-host-supply-v0544-2026-10-11.json). 기준 `16b1a94` / schema062. host536에 없던 image539/preflight540/member541·542를 기존 v6 capsule/공식 installer로 양 노드의 새 불변 prefix에 실제 공급했다. source1492 변경0·기존 native70/SQL·lock63/원본11/동결45/서명 이력·직전 private1373 보존이다. 새 프로필/journal/권위/회계기0·현재 권한/CAS/멱등성/불변 이력/원자 회계·감사와 중앙 usage/release·원장·Credit 경계를 유지한다.
 

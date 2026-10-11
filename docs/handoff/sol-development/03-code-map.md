@@ -1,6 +1,10 @@
 # 03 — 코드·시험 수정 위치 지도
 
-## v0.544 현재 — 기존 wheel/capsule/installer 재사용
+## v0.545 현재 — 기존 material/source/manager 재사용
+
+[현재 상태](../../design/status.md)/[실제 검증](../../design/runtime-coherent-source-current-v0545.md). 기존 runtime_allocation_material/runtime_release_material·source_install/RuntimeAllocationSource/RuntimeReleaseSource·AuthorityRemote·PrivateSystemdManager를 설치된 host544에서 사용·제품 source1492 변경0·새 profile/journal/권위/회계기0이다. same-ID CAS8→9/exact replay/FIRST/current reopen4·old-token401×4/stale-CAS412×4·정리 후 독립 원문259/기존 pin 검증·같은 PID1 authenticated typed stream unit 조회를 실제 확인했다. 관련839 수집/실행/통과·전체15,779 수집만·image523/host shadow544/source9다. native lifetime lease/first whole/GPU/반환/비영 정산은 미완료다. P1-O3: source9/host544와 이미 공급한 원문·CNI·layout·키를 재사용한다. 남은 독립 Create fixed policy/native CRI·원래 caller incarnation·한 retained original manager/primary/kubelet FD lifetime 및 조건부 원복을 연결하고, 공식 actual group/Pod selector→checked first whole/Owned를 검증한다. ARM 원래 CNI·키/source 준비와 실제 GPU·독립 allocation/fence/raw/headACK/current·적격 물리 반환·기존 중앙 usage/release·원장·Credit 비영 정산/다중 노드는 필수다.
+
+## v0.544 이력 — 기존 wheel/capsule/installer 재사용
 
 기존 scripts의 build_runtime_daemon_overlay/build_release_wheels/build_runtime_pilot_capsule/install_runtime_pilot_inputs와 fresh release-install probe를 재사용·제품 소스1492 변경0/새 profile·회계기0이다. host536 대비 payload delta는 runtime_image/runtime_gpu_host_execution/runtime_member_resolution/runtime_sandbox_user와 member sandbox/Create recipe 두 모듈이다. 양 노드699 payload actual SHA/CLI27·RO 원래 image 검증·AMD CNI6·layout29·원래 UID 정리를 수용했다. [현재 상태](../../design/status.md)/[계약·검증](../../design/runtime-coherent-host-supply-v0544.md). 관련1,573 통과·전체15,779 수집만·image523/host shadow544/source8 old536 binding·first whole/GPU/정산 미완료다.
 
