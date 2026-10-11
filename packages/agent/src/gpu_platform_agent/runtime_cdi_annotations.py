@@ -5,6 +5,10 @@ bytes. They MUST equal the independently declared allocation devices. Only
 one default NVIDIA annotation key's random UUID may vary; its device value
 and every other opaque byte remain exact. Original full wire stays in S1.
 No CDI spec lookup/injection, discovery, IO, packet synthesis or new journal.
+
+The original one-key contract retains nvidia.com/gpu. The operator may opt
+into the device-plugin's exact k8s.device-plugin.nvidia.com/gpu qualifier;
+never infer either from a received request or accept arbitrary CDI vendors.
 """
 
 import re
@@ -14,6 +18,7 @@ from gpu_platform_evidence.runtime_cri_wire import create_opaque, create_opaque_
 
 PREFIX = "cdi.k8s.io/nvidia-device-plugin_"
 QUALIFIED = "nvidia.com/gpu="
+DEVICE_PLUGIN_QUALIFIED = "k8s.device-plugin.nvidia.com/gpu="
 REQUEST_ID = r"[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}"
 
 
@@ -24,8 +29,11 @@ def check(value):
 
 def declaration(value, approved_raw, device_uuids):
     """Closed opt-in and independent full-GPU names, before any member/host IO."""
-    shape(value, "key_prefix")
-    check(value == {"key_prefix": PREFIX})
+    check(type(value) is dict)
+    shape(value, "key_prefix" + (" qualified_prefix" if "qualified_prefix" in value else ""))
+    check(value["key_prefix"] == PREFIX)
+    qualified = value.get("qualified_prefix", QUALIFIED)
+    check(type(qualified) is str and qualified in {QUALIFIED, DEVICE_PLUGIN_QUALIFIED})
     check(type(device_uuids) is list and 0 < len(device_uuids) <= 64)
     check(all(type(device) is str for device in device_uuids))
     check(len(set(device_uuids)) == len(device_uuids))
@@ -38,7 +46,7 @@ def declaration(value, approved_raw, device_uuids):
     check(not any(k.startswith("cdi.k8s.io/") for k in request.config.annotations))
     names = tuple(d.name for d in request.config.CDI_devices)
     check(len(names) == len(set(names)) == len(device_uuids))
-    check(set(names) == {QUALIFIED + device for device in device_uuids})
+    check(set(names) == {qualified + device for device in device_uuids})
     return names  # Keep the independently authored order, not incoming order.
 
 
