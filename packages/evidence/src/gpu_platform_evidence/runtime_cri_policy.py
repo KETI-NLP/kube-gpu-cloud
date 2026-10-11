@@ -6,12 +6,13 @@ still decide admission. No RPC, I/O, source/profile, journal or accounting.
 """
 
 import base64
+import re
 
 from google.protobuf.descriptor import FieldDescriptor as FD
 from google.protobuf.json_format import ParseDict
 
 from gpu_platform_evidence import canonical
-from gpu_platform_evidence.node_observation import require
+from gpu_platform_evidence.node_observation import require, shape
 from gpu_platform_evidence.runtime_cri_wire import (
     MAX_WIRE,
     create_opaque_policy,
@@ -97,3 +98,73 @@ def sandbox_policy(config):
 def create_policy(config):
     """Independent ContainerConfig residue only, with no CID/sandbox/program."""
     return _encode(config, create=True)
+
+
+def guaranteed_resources(cpu_milli, memory_bytes, kubelet):
+    """Pure v1.35.5 Guaranteed/single-container resource authoring, not admission.
+
+    The operator independently supplies effective kubelet/host inputs. Never
+    obtain these from a received CRI config or current Pod. Only the existing
+    100ms quota, CPU-manager-none, cgroup-v2 contract is supported. No overhead,
+    sidecars, pod-level resources or hugepage requests belong to this contract.
+    Preserve independently supplied hugepage order (protobuf repeated field).
+    Missing facts are errors, not discovered/defaulted permissions.
+    """
+    try:
+        shape(
+            kubelet,
+            "version cgroup_version cpu_manager_policy cpu_cfs_quota "
+            "cpu_period_us memory_qos single_process_oom_kill "
+            "swap_controller_available hugepage_sizes",
+        )
+        require(kubelet["version"] == "v1.35.5+rke2r2")
+        require(type(kubelet["cgroup_version"]) is int and kubelet["cgroup_version"] == 2)
+        require(kubelet["cpu_manager_policy"] == "none")
+        require(kubelet["cpu_cfs_quota"] is True)
+        require(type(kubelet["cpu_period_us"]) is int and kubelet["cpu_period_us"] == 100000)
+        require(kubelet["memory_qos"] is False)
+        single = kubelet["single_process_oom_kill"]
+        require(single is None or type(single) is bool)
+        require(type(kubelet["swap_controller_available"]) is bool)
+        # Below 10m kubelet clamps quota to 1ms, unlike the existing member
+        # contract's exact cpu_milli*100; fail before reserve, do not weaken it.
+        # Bound both Go int64 intermediate products (shares and quota).
+        require(type(cpu_milli) is int and 10 <= cpu_milli <= (2**63 - 1) // 1024)
+        require(type(memory_bytes) is int and 1 <= memory_bytes < 2**63)
+        pages = kubelet["hugepage_sizes"]
+        require(type(pages) is list and len(pages) <= 32)
+        seen = set()
+        limits = []
+        for size in pages:
+            require(type(size) is str)
+            match = re.fullmatch(r"([1-9][0-9]{0,9})(KB|MB|GB)", size)
+            if match is None:
+                raise ValueError("invalid hugepage size")
+            count, unit = match.groups()
+            require(unit == "GB" or int(count) < 1024)
+            number = int(count) * 1024 ** (1 + ["KB", "MB", "GB"].index(unit))
+            require(65536 <= number <= 1024**4 and number & (number - 1) == 0)
+            require(number not in seen)
+            seen.add(number)
+            limits.append(dict(page_size=size, limit=0))
+        shares = max(2, min(262144, cpu_milli * 1024 // 1000))
+        sandbox = dict(
+            cpu_period=100000,
+            cpu_quota=cpu_milli * 100,
+            cpu_shares=shares,
+            memory_limit_in_bytes=memory_bytes,
+        )
+        create = dict(cpu_shares=shares, oom_score_adj=-997, hugepage_limits=limits)
+        # Kubelet calculateLinuxResources dereferences nil to true. Do not
+        # confuse omitted configz singleProcessOOMKill with false/group kill.
+        if single is False:
+            sandbox["unified"] = {"memory.oom.group": "1"}
+            create["unified"] = {"memory.oom.group": "1"}
+        # Guaranteed memory request==limit always selects NoSwap; the gate
+        # cannot enable LimitedSwap for this contract. Controller availability
+        # is still an independently required actual host fact.
+        if kubelet["swap_controller_available"]:
+            create.setdefault("unified", {})["memory.swap.max"] = "0"
+        return dict(sandbox=sandbox, create=create)
+    except Exception:
+        raise ValueError("RuntimeIndependentGuaranteedResourcesRejected") from None

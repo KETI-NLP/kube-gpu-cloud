@@ -13,7 +13,11 @@ from contextlib import ExitStack
 
 from gpu_platform_evidence import canonical
 from gpu_platform_evidence.node_observation import shape
-from gpu_platform_evidence.runtime_cri_policy import create_policy, sandbox_policy
+from gpu_platform_evidence.runtime_cri_policy import (
+    create_policy,
+    guaranteed_resources,
+    sandbox_policy,
+)
 
 from gpu_platform_agent.runtime_application_namespaces import check_application_namespace_abi
 from gpu_platform_agent.runtime_cri import CRINativeOptions
@@ -94,6 +98,25 @@ def prepare_template(document):
     return document
 
 
+def prepare_resource_template(document, kubelet):
+    """Explicitly fill empty resource dictionaries, then the original preflight.
+
+    Original six-key template/empty slots remain. Never overwrite independent
+    policy, adopt a member/CRI config, persist validation or relax any gate.
+    """
+    document, _ = _template(document)
+    execution = document["execution"]
+    check("member_selector" not in execution and "pod_name" not in execution["rpc"])
+    for name in ("sandbox_config", "create_config"):
+        resources = document[name]["linux"]["resources"]
+        check(type(resources) is dict and resources == {})
+    plan = execution["allocation_plan"]
+    resources = guaranteed_resources(plan["cpu"], plan["memory"], kubelet)
+    document["sandbox_config"]["linux"]["resources"] = resources["sandbox"]
+    document["create_config"]["linux"]["resources"] = resources["create"]
+    return prepare_template(document)
+
+
 def complete_template(document, member):
     """Attach only the actual selector/name, then recompile/recheck everything.
 
@@ -109,7 +132,7 @@ def complete_template(document, member):
     return compile_member(document["execution"], **args)
 
 
-def publish(template, output, *, prepare=False, member=None):
+def publish(template, output, *, prepare=False, member=None, kubelet_resources=None):
     """Original private FD custody and existing atomic export; never overwrite.
 
     This writes an unbound operator artifact only, not a journal or authority.
@@ -122,6 +145,7 @@ def publish(template, output, *, prepare=False, member=None):
     from gpu_platform_agent.strict_json import decode_json
 
     check(type(prepare) is bool and not (prepare and member is not None))
+    check(kubelet_resources is None or prepare)
     path_parts(output)
     parent, leaf = output.rsplit("/", 1)
     with ExitStack() as stack:
@@ -130,7 +154,13 @@ def publish(template, output, *, prepare=False, member=None):
             custody.retain(template, 16 * 1048576), "independent member template"
         )
         if prepare:
-            result = prepare_template(document)
+            if kubelet_resources is None:
+                result = prepare_template(document)
+            else:
+                facts = decode_json(
+                    custody.retain(kubelet_resources, 32768), "independent kubelet resources"
+                )
+                result = prepare_resource_template(document, facts)
         elif member is not None:
             selected = decode_json(custody.retain(member, 32768), "actual member selector")
             result = complete_template(document, selected)
@@ -168,9 +198,16 @@ def main(argv=None):
     stage = parser.add_mutually_exclusive_group()
     stage.add_argument("--prepare", action="store_true")
     stage.add_argument("--member", help="Private actual member_selector/pod_name file")
+    parser.add_argument("--kubelet-resources", help="Private independent facts; --prepare only")
     args = parser.parse_args(argv)
     try:
-        result = publish(args.template, args.output, prepare=args.prepare, member=args.member)
+        result = publish(
+            args.template,
+            args.output,
+            prepare=args.prepare,
+            member=args.member,
+            kubelet_resources=args.kubelet_resources,
+        )
     except Exception:
         # Do not echo private declarations/config/env/paths or partial bytes.
         print(json.dumps(dict(error="RuntimeIndependentMemberCompilationFailed")))
