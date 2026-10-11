@@ -6,6 +6,7 @@ The installation's builder MUST retain its original listeners/resources and
 provide the same existing current/factory inputs. No default builder or grant.
 """
 
+import base64
 import hashlib
 import os
 import threading
@@ -69,6 +70,7 @@ class OriginalDaemonMemberPlan:
         creator,
         daemon_handle,
         source_root=ROOT,
+        producer=None,
     ):
         try:
             check(type(binding) is WorkloadBinding and binding.runtime_class is not None)
@@ -88,6 +90,16 @@ class OriginalDaemonMemberPlan:
             if type(creation_lease) is OriginalGPUPlanCreationLease:
                 creation_lease.check_plan(binding, value, start_before, creator, daemon_handle)
             path_parts(source_root)
+            from gpu_platform_agent.runtime_gpu_oci import OriginalGPUOCIApproval
+
+            check(producer is None or type(producer) is OriginalGPUOCIApproval)
+            if producer is not None:
+                producer.current()
+                check(producer.execution.gpu_lease is creation_lease)
+            self.producer = producer
+            self.original_request = self.original_inputs = self.original_bytes = None
+            self.original_attempted = False
+            self.original_pin = (None, None, None, False)
             self.binding, self.allocation_json = binding, canonical(value)
             self.start_before = aware(start_before)
             self.builder, self.creation_lease = build_member, creation_lease
@@ -105,7 +117,7 @@ class OriginalDaemonMemberPlan:
         return "OriginalDaemonMemberPlan()"
 
     def _policy(self):
-        return (
+        value = (
             digest(self.binding.model_dump(mode="json")),
             self.allocation_json,
             self.start_before,
@@ -116,6 +128,7 @@ class OriginalDaemonMemberPlan:
             self.source_root,
             self.pid,
         )
+        return value if self.producer is None else value + (self.producer, self.producer.identity())
 
     @property
     def pod_uid(self):
@@ -123,6 +136,18 @@ class OriginalDaemonMemberPlan:
 
     def current(self):
         check(self.pid == os.getpid() and not self.closed and self.policy == self._policy())
+        if self.producer is not None:
+            check(type(self.original_attempted) is bool)
+            check(
+                self.original_pin
+                == (
+                    self.original_request,
+                    self.original_inputs,
+                    self.original_bytes,
+                    self.original_attempted,
+                )
+            )
+            self.producer.current()
         from gpu_platform_agent.runtime_gpu_host_member import OriginalGPUHostMemberBuilder
 
         if type(self.builder) is OriginalGPUHostMemberBuilder:
@@ -197,6 +222,92 @@ class OriginalDaemonMemberPlan:
     def _build(self, intent):
         return self.builder(self.target, decode_json(canonical(intent), "original intent"))
 
+    def original_oci(
+        self, container_id, original_network, original_image, original_user, original_create
+    ):
+        """Same original pre-CID plan: one CID consumed before any producer IO.
+
+        No builder, bound native target, store receipt, source publication or
+        execution authority. Reply loss may replay only identical inputs/bytes
+        while the SAME original Create RPC and creator lease remain current.
+        """
+        check(self.pid == os.getpid())  # Before inherited lock.
+        try:
+            with self.mutex:
+                self.current()
+                check(self.producer is not None and not self.attempted)
+                sha(container_id)
+                check(
+                    all(
+                        type(v) is dict
+                        for v in (original_network, original_image, original_user, original_create)
+                    )
+                )
+                inputs = canonical(
+                    [original_network, original_image, original_user, original_create]
+                )
+                if self.original_request is None:
+                    self.original_request, self.original_inputs = container_id, inputs
+                    self.original_pin = (
+                        self.original_request,
+                        self.original_inputs,
+                        self.original_bytes,
+                        self.original_attempted,
+                    )
+                check(self.original_request == container_id and self.original_inputs == inputs)
+                target, intent = self._derive({"container_id": container_id})
+                with self.creation_lease(self.creation_lease.target):
+                    if self.original_bytes is None:
+                        # A failed first producer must NOT get a fresh renderer
+                        # attempt. Consume its metadata latch before IO.
+                        check(not self.original_attempted)
+                        self.original_attempted = True
+                        self.original_pin = (
+                            self.original_request,
+                            self.original_inputs,
+                            self.original_bytes,
+                            self.original_attempted,
+                        )
+                        raw = self.producer.original(
+                            self,
+                            target,
+                            intent,
+                            original_network,
+                            original_image,
+                            original_user,
+                            original_create,
+                        )
+                        check(type(raw) is bytes and 0 < len(raw) <= 32768)
+                        self.original_bytes = raw
+                        self.original_pin = (
+                            self.original_request,
+                            self.original_inputs,
+                            self.original_bytes,
+                            self.original_attempted,
+                        )
+                    else:
+                        raw = self.producer.original(
+                            self,
+                            target,
+                            intent,
+                            original_network,
+                            original_image,
+                            original_user,
+                            original_create,
+                        )
+                        check(raw == self.original_bytes)
+                    self.current()
+                return dict(
+                    state="original-oci",
+                    namespace="k8s.io",
+                    container_id=container_id,
+                    member_sha256=self.producer.member_sha256,
+                    spec_sha256=hashlib.sha256(raw).hexdigest(),
+                    original_oci=base64.b64encode(raw).decode("ascii"),
+                )
+        except Exception:
+            raise EnrollmentError() from None
+
     def _member_binding(self, intent):
         check(type(self.member) is OriginalDaemonMember)
         assert self.member is not None
@@ -208,6 +319,11 @@ class OriginalDaemonMemberPlan:
             with self.mutex:
                 self.current()
                 self._validate_receipt(receipt)
+                if self.producer is not None:
+                    check(
+                        self.original_request == receipt["container_id"]
+                        and self.original_bytes is not None
+                    )
                 raw = canonical(receipt)
                 if not self.attempted:
                     self.attempted = True  # BEFORE builder/I/O; never a fresh composition on loss
@@ -337,6 +453,9 @@ class OriginalDaemonEnrollmentOwner(_ListenerOwner):
         if type(self.plan) is OriginalSandboxSourcePlan and self.plan.producer is not None:
             record["profile"] = PRODUCER_RECORD_PROFILE
             record["member_sha256"] = self.plan.preparation.target.sha256
+        elif type(self.plan) is OriginalDaemonMemberPlan and self.plan.producer is not None:
+            record["profile"] = PRODUCER_RECORD_PROFILE
+            record["member_sha256"] = self.plan.producer.member_sha256
         return record
 
     def publish(self):
@@ -370,16 +489,42 @@ class OriginalDaemonEnrollmentOwner(_ListenerOwner):
                             OriginalSandboxSourcePlan,
                         )
 
-                        check(type(self.plan) is OriginalSandboxSourcePlan)
+                        check(
+                            type(self.plan) is OriginalSandboxSourcePlan
+                            or (
+                                type(self.plan) is OriginalDaemonMemberPlan
+                                and self.plan.producer is not None
+                            )
+                        )
                         fields = {"profile", "operation", "namespace", "container_id", "pod_uid"}
                         check(
                             fields
                             <= set(query)
-                            <= fields | {"original_network", "original_image", "original_user"}
+                            <= fields
+                            | {
+                                "original_network",
+                                "original_image",
+                                "original_user",
+                                "original_create",
+                            }
                         )
                         for optional in ("original_network", "original_image", "original_user"):
                             if optional in query:
                                 check(type(query[optional]) is dict)
+                        if type(self.plan) is OriginalSandboxSourcePlan:
+                            check("original_create" not in query)
+                        else:
+                            check(
+                                set(query)
+                                == fields
+                                | {
+                                    "original_network",
+                                    "original_image",
+                                    "original_user",
+                                    "original_create",
+                                }
+                            )
+                            check(type(query["original_create"]) is dict)
                         check(query["pod_uid"] == self.plan.pod_uid)
                     else:
                         check(query["operation"] == "enroll")
@@ -402,6 +547,11 @@ class OriginalDaemonEnrollmentOwner(_ListenerOwner):
                         query.get("original_network"),
                         query.get("original_image"),
                         query.get("original_user"),
+                        **(
+                            {"original_create": query["original_create"]}
+                            if "original_create" in query
+                            else {}
+                        ),
                     )
                 else:
                     result = self.plan.install(query["original_container"])

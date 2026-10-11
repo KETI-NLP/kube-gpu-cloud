@@ -69,6 +69,7 @@ class OriginalGPUHostMemberAssembly:
         launch_root,
         launch_root_pin,
         group_origin=None,
+        producer=None,
     ):
         from gpu_platform_agent.cgroup_device_boundary import DeviceBoundaryPolicy
         from gpu_platform_agent.cgroup_device_infrastructure import (
@@ -78,6 +79,13 @@ class OriginalGPUHostMemberAssembly:
         from gpu_platform_agent.runtime_gpu_host_runtime import OriginalGPUHostRuntime
 
         check(type(runtime) is OriginalGPUHostRuntime)
+        from gpu_platform_agent.runtime_gpu_oci import OriginalGPUOCIApproval
+
+        check(producer is None or type(producer) is OriginalGPUOCIApproval)
+        if producer is not None:
+            producer.current()
+            check(producer.execution.gpu_lease is creation_lease)
+        self.producer = producer
         check(type(creation_lease) is OriginalGPUPlanCreationLease)
         check(type(policy) in {DeviceBoundaryPolicy, InfrastructureDeviceBoundaryPolicy})
         check(type(native_inputs) is OriginalGPUHostNativeInputs)
@@ -139,7 +147,7 @@ class OriginalGPUHostMemberAssembly:
         return "OriginalGPUHostMemberAssembly()"
 
     def _policy(self):
-        return _snapshot(
+        value = _snapshot(
             (
                 self.runtime,
                 self.lease,
@@ -172,6 +180,7 @@ class OriginalGPUHostMemberAssembly:
                 self.pid,
             )
         )
+        return value if self.producer is None else (value, self.producer, self.producer.identity())
 
     def current(self):
         check(self.pid == os.getpid())  # Before an inherited original creator lock.
@@ -229,6 +238,13 @@ class OriginalGPUHostMemberAssembly:
             from gpu_platform_agent.runtime_sandbox_cni import OriginalSandboxCNI
 
             handoff = self.handoff
+            if self.producer is not None:
+                plan = self.lease.gpu_host_member_service.plan
+                handoff = handoff | {
+                    "expected_spec_sha256": self.producer.expected_spec(
+                        plan, target, handoff.get("expected_spec_sha256")
+                    )
+                }
             if type(handoff.get("network_namespace")) is OriginalSandboxCNI:
                 handoff = handoff | {"network_membership": self.graph}
             bundle = self.bundle_root + "/" + target.container_id

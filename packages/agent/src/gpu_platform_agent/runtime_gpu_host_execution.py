@@ -464,6 +464,7 @@ class OriginalGPUHostExecution:
     def __init__(self, runtime, value):
         self.source = self.upstream = self.network = self.sandbox_image = None
         self.application_image = None
+        self.gpu_producer = None
         self.sandbox_lease = self.gpu_lease = self.preparation = None
         self.sandbox_reference = None
         self.sandbox = self.gpu = self.native_inputs = None
@@ -949,6 +950,10 @@ class OriginalGPUHostExecution:
             allocation_head_inputs=self.source.head_inputs,
         )
         self._retain("native_inputs", self.native_inputs)
+        from gpu_platform_agent.runtime_gpu_oci import OriginalGPUOCIApproval
+
+        self.gpu_producer = OriginalGPUOCIApproval(self)
+        self._retain("gpu_producer", self.gpu_producer)
         self.gpu = self.runtime.member_service(
             self.target.binding,
             v["allocation_plan"],
@@ -958,6 +963,7 @@ class OriginalGPUHostExecution:
             native_inputs=self.native_inputs,
             layout=_layout(g["layout"]),
             member_inputs=dict(
+                producer=self.gpu_producer,
                 factory={k: v for k, v in common.items() if k != "deadline_anchor_sha256"}
                 | dict(
                     creation_lease=self.gpu_lease,

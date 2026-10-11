@@ -424,6 +424,7 @@ class OriginalGPUHostRuntime:
                 creator=self.owner.creator,
                 daemon_handle=self.owner.daemon_handle,
                 source_root=source_root,
+                producer=getattr(build_member, "producer", None),
             )
 
     def member_service(self, binding, allocation_plan, start_before, **inputs):

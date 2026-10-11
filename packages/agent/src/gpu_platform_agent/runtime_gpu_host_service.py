@@ -62,7 +62,13 @@ class OriginalGPUHostService:
             "caller_executable_sha256",
             "argv_prefix",
         }
-        check(required <= member_inputs.keys() <= required | {"group_origin"})
+        check(required <= member_inputs.keys() <= required | {"group_origin", "producer"})
+        if "producer" in member_inputs:
+            from gpu_platform_agent.runtime_gpu_oci import OriginalGPUOCIApproval
+
+            check(type(member_inputs["producer"]) is OriginalGPUOCIApproval)
+            member_inputs["producer"].current()
+            check(member_inputs["producer"].execution.gpu_lease is creation_lease)
         check(member_inputs["factory"]["creation_lease"] is creation_lease)
         check(member_inputs["handoff"]["creation_lease"] is creation_lease)
         check(member_inputs["handoff"].get("gpu_managed") is True)

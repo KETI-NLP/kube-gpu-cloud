@@ -372,6 +372,12 @@ def coordinator(declaration, monkeypatch):
     monkeypatch.setattr(module, "KubernetesHTTPS", lambda _: Port("upstream"))
     monkeypatch.setattr(module.SandboxImageApproval, "from_archive", lambda *_: image)
     monkeypatch.setattr(module, "RuntimePermissionRemote", lambda *_, **kw: Port("remote", **kw))
+    from gpu_platform_agent import runtime_gpu_oci
+
+    def original_producer(execution):
+        return Port("gpu-producer", execution=execution)
+
+    monkeypatch.setattr(runtime_gpu_oci, "OriginalGPUOCIApproval", original_producer)
     runtime = object.__new__(runtime_module.OriginalGPUHostRuntime)
     runtime.execution = runtime.execution_pin = None
     runtime.host = SimpleNamespace(
@@ -410,6 +416,8 @@ def test_same_source_network_owner_head_rpc_objects_and_explicit_worker_restart(
     result = frame.start()
     assert result is frame.application_target and runtime.execution is frame
     assert frame.native_inputs.kwargs["allocation_head_inputs"] is frame.source.head_inputs
+    assert frame.gpu.kwargs["member_inputs"]["producer"] is frame.gpu_producer
+    assert frame.gpu_producer.kwargs["execution"] is frame
     assert frame.gpu.kwargs["member_inputs"]["handoff"]["network_namespace"] is frame.network
     assert frame.sandbox.kwargs["factory"]["permission_remote"] is frame.remote
     assert frame.sandbox.kwargs["factory"]["host_reference"] is frame.sandbox_reference
