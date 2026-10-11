@@ -1,10 +1,13 @@
 """One NVIDIA CDI request UUID class, never device/native/source authority.
 
 The installer supplies the complete ordered CDI_devices in approved opaque
-bytes. They MUST equal the independently declared allocation devices. Only
+bytes. The GPU names MUST equal the independent allocation devices; the
+optional exact MOFED name is metadata only, never an allocated device. Only
 one default NVIDIA annotation key's random UUID may vary; its device value
 and every other opaque byte remain exact. Original full wire stays in S1.
 No CDI spec lookup/injection, discovery, IO, packet synthesis or new journal.
+An explicit MOFED metadata-only opt-in compares its request name without
+adding any device/mount/hook/environment/OCI or RDMA authority.
 
 The original one-key contract retains nvidia.com/gpu. The operator may opt
 into the device-plugin's exact k8s.device-plugin.nvidia.com/gpu qualifier;
@@ -19,6 +22,7 @@ from gpu_platform_evidence.runtime_cri_wire import create_opaque, create_opaque_
 PREFIX = "cdi.k8s.io/nvidia-device-plugin_"
 QUALIFIED = "nvidia.com/gpu="
 DEVICE_PLUGIN_QUALIFIED = "k8s.device-plugin.nvidia.com/gpu="
+MOFED_METADATA = "k8s.device-plugin.nvidia.com/mofed=all"
 REQUEST_ID = r"[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}"
 
 
@@ -30,10 +34,19 @@ def check(value):
 def declaration(value, approved_raw, device_uuids):
     """Closed opt-in and independent full-GPU names, before any member/host IO."""
     check(type(value) is dict)
-    shape(value, "key_prefix" + (" qualified_prefix" if "qualified_prefix" in value else ""))
+    shape(
+        value,
+        "key_prefix"
+        + (" qualified_prefix" if "qualified_prefix" in value else "")
+        + (" mofed_metadata_only" if "mofed_metadata_only" in value else ""),
+    )
     check(value["key_prefix"] == PREFIX)
     qualified = value.get("qualified_prefix", QUALIFIED)
     check(type(qualified) is str and qualified in {QUALIFIED, DEVICE_PLUGIN_QUALIFIED})
+    extra = set()
+    if "mofed_metadata_only" in value:
+        check(value["mofed_metadata_only"] is True and qualified == DEVICE_PLUGIN_QUALIFIED)
+        extra = {MOFED_METADATA}
     check(type(device_uuids) is list and 0 < len(device_uuids) <= 64)
     check(all(type(device) is str for device in device_uuids))
     check(len(set(device_uuids)) == len(device_uuids))
@@ -42,11 +55,12 @@ def declaration(value, approved_raw, device_uuids):
         uuid(device[4:])
     request = message("CreateContainerRequest").FromString(create_opaque_policy(approved_raw))
     # An independently authored annotation cannot be silently shadowed by
-    # this class. Custom vendor/prefix and additional CDI requests stay denied.
+    # this class. Additional requests stay denied except explicitly authored
+    # MOFED request metadata. It is never looked up or injected into an OCI spec.
     check(not any(k.startswith("cdi.k8s.io/") for k in request.config.annotations))
     names = tuple(d.name for d in request.config.CDI_devices)
-    check(len(names) == len(set(names)) == len(device_uuids))
-    check(set(names) == {qualified + device for device in device_uuids})
+    check(len(names) == len(set(names)) == len(device_uuids) + len(extra))
+    check(set(names) == {qualified + device for device in device_uuids} | extra)
     return names  # Keep the independently authored order, not incoming order.
 
 

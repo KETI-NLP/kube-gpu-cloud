@@ -59,6 +59,9 @@ def objects(target, bodies, token):
 
 
 def dependency_pins(target):
+    if target.get("member_graph_only") is True:
+        pin = target["runtime_class"]
+        return [{"path": "/apis/node.k8s.io/v1/runtimeclasses/" + pin["name"], "uid": pin["uid"]}]
     result = []
     dns = target["dns_service"]
     result.append((f"/api/v1/namespaces/{dns['namespace']}/services/{dns['name']}", dns["uid"]))
@@ -101,8 +104,11 @@ def read_plan(directory):
         "CatalogPlanChanged",
     )
     namespace = target["product_namespace"]
-    owner._check(len(value["consumers"]) == 2, "CatalogConsumerChanged")
-    for pin, name in zip(value["consumers"], CONSUMERS, strict=True):
+    member = target.get("member_graph_only") is True
+    owner._check(len(value["consumers"]) == (0 if member else 2), "CatalogConsumerChanged")
+    if member:
+        owner._check(value["consumers"] == [], "CatalogConsumerChanged")
+    for pin, name in zip(value["consumers"], () if member else CONSUMERS, strict=True):
         owner._check(
             set(pin) == {"path", "uid", "spec_sha256"}
             and pin["path"] == f"/apis/apps/v1/namespaces/{namespace}/deployments/{name}"
@@ -139,6 +145,18 @@ def api_for(args, value, *, write=False, revoke=False):
 def current(db, api, value):
     snapshot = owner._worker_access_snapshot(db, value["core"])
     owner._check(digest(snapshot) == digest(value["scope_snapshot"]), "CatalogScopeChanged")
+    if value["target"].get("member_graph_only") is True:
+        target = value["target"]
+        path = (
+            "/api/v1/namespaces/" + value["core"]["namespace"] + "/serviceaccounts/agent-execution"
+        )
+        pins = [pin for pin in snapshot[1] if pin["path"] == path]
+        owner._check(
+            len(pins) == 1
+            and pins[0]["uid"] == target["route_service_account_uid"]
+            and target["product_namespace"] == value["core"]["namespace"],
+            "CatalogExecutorChanged",
+        )
     route._target(api, value["target"], value["subject"])
     for pin in snapshot[1]:
         status, row = api.request("GET", pin["path"])
@@ -178,9 +196,11 @@ def prepare(args):
     )
     target, bodies = route._rendered(args.route_directory)
     owner._check(
-        target.get("resource_budget_reads") is True
-        and target.get("runtime_class_get_only") is True
-        and target["contract"].endswith("/v2"),
+        target.get("runtime_class_get_only") is True
+        and (
+            (target.get("member_graph_only") is True and target["contract"].endswith("/v3"))
+            or (target.get("resource_budget_reads") is True and target["contract"].endswith("/v2"))
+        ),
         "CatalogBoundedRouteRequired",
     )
     core = {k: full[k] for k in owner.IMMUTABLE_DESCRIPTOR_KEYS}
@@ -200,6 +220,11 @@ def prepare(args):
         dependencies=dependency_pins(target),
     )
     value["objects"] = objects(target, bodies, value["token"])
+    owner._check(
+        target.get("member_graph_only") is True
+        or (args.api_deployment_uid is not None and args.user_worker_deployment_uid is not None),
+        "CatalogConsumerChanged",
+    )
     value["consumers"] = [
         {
             "path": f"/apis/apps/v1/namespaces/{target['product_namespace']}/deployments/{name}",
@@ -207,7 +232,11 @@ def prepare(args):
             "spec_sha256": "0" * 64,
         }
         for name, uid in zip(
-            CONSUMERS, (args.api_deployment_uid, args.user_worker_deployment_uid), strict=True
+            () if target.get("member_graph_only") is True else CONSUMERS,
+            ()
+            if target.get("member_graph_only") is True
+            else (args.api_deployment_uid, args.user_worker_deployment_uid),
+            strict=True,
         )
     ]
     db = owner.Database(owner._database_url(args.database_url_file), max_size=2)
@@ -507,8 +536,8 @@ def main():
         if action == "prepare":
             command.add_argument("--owner-directory", type=Path, required=True)
             command.add_argument("--route-directory", type=Path, required=True)
-            command.add_argument("--api-deployment-uid", type=UUID, required=True)
-            command.add_argument("--user-worker-deployment-uid", type=UUID, required=True)
+            command.add_argument("--api-deployment-uid", type=UUID)
+            command.add_argument("--user-worker-deployment-uid", type=UUID)
     args = parser.parse_args()
     try:
         result = {"prepare": prepare, "execute": execute, "verify": verify, "revoke": revoke}[

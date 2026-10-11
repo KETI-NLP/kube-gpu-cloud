@@ -77,7 +77,143 @@ def pinned(values: list[str], *, pair=False) -> list[dict[str, str]]:
     return result
 
 
+def _member_reads(args) -> dict:
+    """Only the missing member-graph GETs; never route/execution authority."""
+    namespace = name(args.execution_namespace)
+    namespace_uid = str(UUID(args.execution_namespace_uid))
+    account_uid = str(UUID(args.route_service_account_uid))
+    cluster_uid = str(UUID(args.cluster_uid))
+    check(
+        args.product_namespace == namespace
+        and str(UUID(args.product_namespace_uid)) == namespace_uid
+        and args.route_service_account == "agent-execution"
+        and getattr(args, "resource_budget_reads", False) is False
+        and not getattr(args, "node", [])
+        and not getattr(args, "controller", [])
+        and not getattr(args, "webhook", [])
+        and getattr(args, "dns_service", None) is None,
+        "member reads require the original execution account and no route privileges",
+    )
+    check(type(args.runtime_class) is str, "one scoped RuntimeClass required")
+    runtime = pinned([args.runtime_class])[0]
+    runtime["uid"] = str(UUID(runtime["uid"]))
+    check(runtime["name"] == "gpu-platform-scoped", "one scoped RuntimeClass required")
+    seed = "\0".join((cluster_uid, namespace, namespace_uid, account_uid, runtime["uid"]))
+    suffix = hashlib.sha256(seed.encode()).hexdigest()[:12]
+    labels = {
+        "app.kubernetes.io/name": "gpu-platform",
+        "app.kubernetes.io/component": "member-read-rbac",
+        "gpu-platform.example/execution-namespace-uid": namespace_uid,
+    }
+    subject = {"kind": "ServiceAccount", "name": "agent-execution", "namespace": namespace}
+    items: list[dict] = []
+    for kind, role_name, rules in (
+        (
+            "Role",
+            "gp-member-graph-" + suffix,
+            [{"apiGroups": ["apps"], "resources": ["statefulsets"], "verbs": ["get"]}],
+        ),
+        (
+            "ClusterRole",
+            "gp-member-runtime-" + suffix,
+            [
+                {
+                    "apiGroups": ["node.k8s.io"],
+                    "resources": ["runtimeclasses"],
+                    "resourceNames": [runtime["name"]],
+                    "verbs": ["get"],
+                }
+            ],
+        ),
+    ):
+        metadata = {"name": role_name, "labels": dict(labels)}
+        if kind == "Role":
+            metadata["namespace"] = namespace
+        items.extend(
+            [
+                {
+                    "apiVersion": "rbac.authorization.k8s.io/v1",
+                    "kind": kind,
+                    "metadata": metadata,
+                    "rules": rules,
+                },
+                {
+                    "apiVersion": "rbac.authorization.k8s.io/v1",
+                    "kind": kind + "Binding",
+                    "metadata": dict(metadata),
+                    "subjects": [dict(subject)],
+                    "roleRef": {
+                        "apiGroup": "rbac.authorization.k8s.io",
+                        "kind": kind,
+                        "name": role_name,
+                    },
+                },
+            ]
+        )
+    raw = (
+        json.dumps(
+            {"apiVersion": "v1", "kind": "List", "items": items},
+            sort_keys=True,
+            separators=(",", ":"),
+        ).encode()
+        + b"\n"
+    )
+    bindings = (
+        json.dumps(
+            {"apiVersion": "v1", "kind": "List", "items": items[1::2]},
+            sort_keys=True,
+            separators=(",", ":"),
+        ).encode()
+        + b"\n"
+    )
+    receipt = dict(
+        contract="gpu-platform-release-pilot-route-rbac/v3",
+        member_graph_only=True,
+        cluster_uid=cluster_uid,
+        product_namespace=namespace,
+        product_namespace_uid=namespace_uid,
+        route_service_account="agent-execution",
+        route_service_account_uid=account_uid,
+        execution_namespace=namespace,
+        execution_namespace_uid=namespace_uid,
+        queue=name(args.queue),
+        nodes=[],
+        dns_service=None,
+        controllers=[],
+        webhooks=[],
+        runtime_class=runtime,
+        runtime_class_get_only=True,
+        objects=[
+            dict(
+                kind=i["kind"], namespace=i["metadata"].get("namespace"), name=i["metadata"]["name"]
+            )
+            for i in items
+        ],
+        manifest_sha256=hashlib.sha256(raw).hexdigest(),
+        binding_manifest_sha256=hashlib.sha256(bindings).hexdigest(),
+        secret_read=False,
+        pod_exec=False,
+        pod_create_delete=False,
+        namespace_or_rbac_write=False,
+        lws_create_delete_scope=None,
+        actual_apply_performed=False,
+    )
+    receipt_raw = json.dumps(receipt, sort_keys=True, separators=(",", ":")).encode() + b"\n"
+    output = private_directory(Path(args.output_directory))
+    for filename, value in [
+        ("route-rbac.json", raw),
+        ("route-bindings.json", bindings),
+        ("receipt.json", receipt_raw),
+    ]:
+        write_new(output / filename, value)
+    return {**receipt, "receipt_sha256": hashlib.sha256(receipt_raw).hexdigest()}
+
+
 def render(args) -> dict:
+    member_reads = getattr(args, "member_graph_only", False)
+    check(type(member_reads) is bool, "explicit member read selection required")
+    if member_reads:
+        return _member_reads(args)
     cluster_uid = str(UUID(args.cluster_uid))
     product_namespace_uid = str(UUID(args.product_namespace_uid))
     route_service_account_uid = str(UUID(args.route_service_account_uid))
@@ -388,13 +524,17 @@ def main() -> None:
     parser.add_argument("--queue", required=True)
     parser.add_argument("--resource-budget-reads", action="store_true")
     parser.add_argument("--runtime-class", metavar="NAME=UID")
-    parser.add_argument("--node", action="append", required=True, metavar="NAME=UID")
-    parser.add_argument("--dns-service", required=True, metavar="NAMESPACE/NAME=UID")
-    parser.add_argument(
-        "--controller", action="append", required=True, metavar="NAMESPACE/NAME=UID"
-    )
-    parser.add_argument("--webhook", action="append", required=True, metavar="NAME=UID")
-    print(json.dumps(render(parser.parse_args()), sort_keys=True))
+    parser.add_argument("--member-graph-only", action="store_true")
+    parser.add_argument("--node", action="append", default=[], metavar="NAME=UID")
+    parser.add_argument("--dns-service", metavar="NAMESPACE/NAME=UID")
+    parser.add_argument("--controller", action="append", default=[], metavar="NAMESPACE/NAME=UID")
+    parser.add_argument("--webhook", action="append", default=[], metavar="NAME=UID")
+    args = parser.parse_args()
+    if not args.member_graph_only and not (
+        args.node and args.dns_service and args.controller and args.webhook
+    ):
+        parser.error("legacy route requires --node, --dns-service, --controller and --webhook")
+    print(json.dumps(render(args), sort_keys=True))
 
 
 if __name__ == "__main__":

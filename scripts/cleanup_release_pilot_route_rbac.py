@@ -85,10 +85,11 @@ def _rendered(directory):
         )
         values.output_directory = str(Path(root) / "render")
         values.resource_budget_reads = receipt.get("resource_budget_reads", False)
+        values.member_graph_only = receipt.get("member_graph_only", False)
         values.node = [pin(x) for x in receipt["nodes"]]
         values.controller = [pin(x, True) for x in receipt["controllers"]]
         values.webhook = [pin(x) for x in receipt["webhooks"]]
-        values.dns_service = pin(receipt["dns_service"], True)
+        values.dns_service = pin(receipt["dns_service"], True) if receipt["dns_service"] else None
         if "runtime_class" in receipt:
             values.runtime_class = pin(receipt["runtime_class"])
         expected = render(values)
