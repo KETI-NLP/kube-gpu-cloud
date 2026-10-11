@@ -1,6 +1,16 @@
 # 05 — 개발·시험·빌드·증거 기록 실행 안내
 
-## v0.572 현재 — 사용자 LWS 최초 admission 자동화
+## v0.573 현재 — 최초 checked 전환·원래 manager·최소 원복 연결
+
+[구현·운영 계약](../../design/runtime-first-kubelet-driver-v0573.md)/[검증](../../evidence/runtime-first-kubelet-driver-v0573-2026-10-12.json). 기준 `b0ee803` / schema062. 신뢰된 같은 live installer의 원래 custody/primary/kubelet을 빌려 기존 checked activation→fresh pidfd handoff→원래 whole manager→최소 원복·별도 정상 Ready 확인을 연결했다. dirfd 독점/fsync 원문과 같은 private FD를 보유하며, 응답 유실 후 재시작·metadata 채택0이다. 옛 FD 소실은 새 기동을 막지만 같은 frame의 원래 frontend 종료/최소 원복을 막지 않는다. 기존 중앙 current/CAS/멱등성/불변 이력/원자 usage·release/원장/Credit는 변경0이다.
+
+최종 관련12파일 **428 수집/실행/통과**(신규25·JUnit 465.17초·동일 source/collection-JUnit exact·fail/error/skip0·경고2), 전체578파일 **16,587 수집만/전수 실행0**이다. 초기12·예비14의12 통과/2 TEST 응답 필드 오류·보정14·중간21/25·source drift 관련424 통과는 보존하며 최종에 합산0이다. 자체 /tmp PostgreSQL 종료·기존source1529/native70·SQL/lock63·원본11/frozen45·서명 이력·직전41증거/private6704를 보존했다. library/TEST2개를 추가한 현재source1531이며 양 노드 설치570/payload706·whole ELF·image523 재공급0이다.
+
+실제 pilot은 공식 API/CLI TLS·native DB TLS READ ONLY 전후 조회만 수행했다. 같은 제품/Secret/API·DB Pod/node boot/helper·Ready3/placement2/Draft1/policy2/Credit·중앙0을 유지했다. 이번 실제 live installer/예약/start/worker Create·Pod/RBAC/host/kubelet signal/GPU/source CAS·새 키/DB 쓰기0이다. 로컬 실제 /tmp route·자기 disposable child의 pidfd TERM/exit/handoff/원복과 TEST bootstrap/root/Ready/manager 양성을 구분한다. 이 결과는 allocation/fence/물리 반환/실제 GPU 수용 권위가 아니다. 보존35DB·Unknown/Credit/slot 강제 해제0이다.
+
+**다음 개발·시험:** P1-O3 이 driver를 **예약 전 fresh original live installer에 연결**해 원래 actor/view/PID1 manager/primary/credential 전 수명을 유지한다. 같은 admission→공식 actual Submitted LWS/scheduled Pod UID completion→checked 전환/원래 실패 원복→양 노드 first whole/SELF/GPU→독립 allocation/fence/raw/headACK/재전송/current·적격 반환·기존 비영 정산/실제 다중 노드 학습·추론→같은 설치 P2 공식 사용자/복구→P3 운영/RC/최종 전수다. 닫힌569 owner 채택·완료 공급/metadata-only 준비 반복·같은 승인 재질의0이다. **실제 GPU/반환/정산과 첫 배포판은 미완료**다.
+
+## v0.572 이력 — 사용자 LWS 최초 admission 자동화
 
 [구현·운영 순서](../../design/user-serving-first-admission-v0572.md)/[검증](../../evidence/user-serving-first-admission-v0572-2026-10-12.json). 기준 `f953ac8` / schema062. 새 운영 스크립트는 기존 사용자 reserve→운영자 prepare→실제 group/binding compiler→원래 policy UID/spec hash·현재 namespace와 UID/RV CAS→route→start를 연속 호출한다. 미래 group/attempt/Pod UID·binding·deadline을 만들지 않고 반환 revision을 사용한다. 새 권위/profile/source/회계기·timeout 연장·자동 retry/refund0이며 중앙 current/CAS/멱등성/원자 quota·Credit/감사/불변 이력은 그대로다. start 의향은 dispatch/실제 GPU 완료가 아니다. private output 독점 생성·ancestor symlink/.. 거절·실패/유실 후 기존 history 조회를 사용한다.
 
