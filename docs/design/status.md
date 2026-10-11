@@ -1,4 +1,12 @@
-# v0.547 현재 — CDI 독립 정책 구현 완료, 실제 GPU 실행 미완료
+# v0.548 현재 — 독립 native 옵션 작성 완료, 실제 첫 실행 미완료
+
+[구현·경계](runtime-native-options-authoring-v0548.md)/[검증](../evidence/runtime-native-options-authoring-v0548-2026-10-11.json). 기준 `b6773c4` / schema062. 기존 CRINativeOptions/BinaryName의 네 필드만 표준 protobuf로 작성하고 기존 exact installer handler/backend 검사를 재사용한다. 원래 daemon-supply/Go compiler/native hook/fullwire·S1/current/lease/CAS와 usage/release·원장·Credit는 변경하지 않는다. 새 profile/journal/source/권위/회계기0이다.
+
+신규36 포함 관련10파일 **600 수집/실행/통과**·실패/오류/skip0·경고2·481.99초·동일 최종 source/고유 case/collection-JUnit exact다. 전체561파일 **15,873 수집만/전수 실행0**·초기26 중복 합산0이다. 양 노드의 기존 설치 config에서 독립 Options2개를 로컬 작성하고 원래 upstream bytes 전체/CPU·GPU validator4회가 수용했다. 이것은 실제 입력 custody/오프라인 검증이며 native Task/Create나 GPU 수용이 아니다.
+
+**다음 개발·시험:** P1-O3 남은 Create fixed opaque·ARM source/infrastructure·원래 caller incarnation·한 retained original manager/primary/kubelet FD lifetime 및 조건부 원복을 연결한다. 새547/548 구현을 포함한 coherent 설치/source current를 실제 효과 전에 확인→공식 actual group/Pod selector와 checked first whole/Owned→실제 GPU·독립 allocation/fence/raw/headACK/current·적격 반환·기존 중앙 비영 정산/다중 노드다. 이어 같은 설치 P2 공식 사용자/복구→P3 운영/runbook·RC/최종 전수 실행이다. image523/host544 payload699 유지·새 코드 미설치·source9의 최신 실제 current는 직전547 증거·이번 공식 사용자 CLI/source TLS 읽기0이다. 이미 공급한 CNI/키/archive는 재사용하며 동일 승인 재질의·Unknown/Credit/slot 강제 해제0다. 효과 직전 현재 환경·권한·source/scope/UID/boot와 영향을 기존 승인과 재대조한다. 첫 배포판은 미완료다.
+
+# v0.547 이력 — CDI 독립 정책 구현 완료, 실제 GPU 실행 미완료
 
 [구현·경계](runtime-cdi-create-policy-v0547.md)/[검증](../evidence/runtime-cdi-create-policy-v0547-2026-10-11.json). 기준 `45bca34` / schema062. 기존 bound/unbound 입력과 deferred Create에 닫힌 CDI 정책을 연결했다. 독립 allocation_plan 전체 device·승인 opaque 순서·단일 NVIDIA UUIDv4 key/value만 허용하며 다른 opaque bytes와 원래 S1 전체 wire는 exact 보존한다. 별도 profile/journal/권위/회계기를 만들지 않았다.
 

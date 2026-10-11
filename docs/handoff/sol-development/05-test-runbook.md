@@ -1,6 +1,14 @@
 # 05 — 개발·시험·빌드·증거 기록 실행 안내
 
-## v0.547 현재 — CDI 관련28파일1,405 통과·전체는 수집만
+## v0.548 현재 — native 옵션·기존 실행 경로 회귀
+
+[구현·경계](../../design/runtime-native-options-authoring-v0548.md)/[검증](../../evidence/runtime-native-options-authoring-v0548-2026-10-11.json). malformed path/flag/type/size/config/backend 거절·32 경쟁·새 프로세스2 재작성·원본 보존·routing 분리와 4 flag 조합의 upstream exact bytes/기존 CPU-GPU validator를 시험했다. 초기26 집중은 보강 전 source이며 최종 회귀에 중복 합산하지 않는다. 재현 run.py/JUnit/terminal/source snapshot은 증거의 private_references를 따른다.
+
+신규36 포함 관련10파일 **600 수집/실행/통과**·실패/오류/skip0·경고2·481.99초·동일 최종 source/고유 case/collection-JUnit exact다. 전체561파일 **15,873 수집만/전수 실행0**·초기26 중복 합산0이다. 양 노드의 기존 설치 config에서 독립 Options2개를 로컬 작성하고 원래 upstream bytes 전체/CPU·GPU validator4회가 수용했다. 이것은 실제 입력 custody/오프라인 검증이며 native Task/Create나 GPU 수용이 아니다.
+
+**다음 개발·시험:** P1-O3 남은 Create fixed opaque·ARM source/infrastructure·원래 caller incarnation·한 retained original manager/primary/kubelet FD lifetime 및 조건부 원복을 연결한다. 새547/548 구현을 포함한 coherent 설치/source current를 실제 효과 전에 확인→공식 actual group/Pod selector와 checked first whole/Owned→실제 GPU·독립 allocation/fence/raw/headACK/current·적격 반환·기존 중앙 비영 정산/다중 노드다. 이어 같은 설치 P2 공식 사용자/복구→P3 운영/runbook·RC/최종 전수 실행이다. image523/host544 payload699 유지·새 코드 미설치·source9의 최신 실제 current는 직전547 증거·이번 공식 사용자 CLI/source TLS 읽기0이다. 이미 공급한 CNI/키/archive는 재사용하며 동일 승인 재질의·Unknown/Credit/slot 강제 해제0다. 효과 직전 현재 환경·권한·source/scope/UID/boot와 영향을 기존 승인과 재대조한다. 첫 배포판은 미완료다.
+
+## v0.547 이력 — CDI 관련28파일1,405 통과·전체는 수집만
 
 [구현·경계](../../design/runtime-cdi-create-policy-v0547.md)/[검증](../../evidence/runtime-cdi-create-policy-v0547-2026-10-11.json). 원래 private S1의 32 UUID 경쟁/첫 원문 보존·Unknown·ACK 유실·새 프로세스2 재시작과 TEST member/native 경계, 독립 입력/current/opaque 변조를 시험했다. 처음 fixture 계보2실패/53통과와 legacy signature1실패/1,401통과를 보존했다. signature 호환성 보정 뒤 집중212는 중복 합산하지 않는다. 재현 파일은 증거 private_references의 run.py/JUnit/terminal/source snapshot이다.
 

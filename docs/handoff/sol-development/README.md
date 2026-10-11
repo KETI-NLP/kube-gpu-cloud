@@ -1,6 +1,14 @@
 # GPT-5.6-Sol High 개발 인계서
 
-## v0.547 현재 — CDI 검증 구현과 다음 실제 실행 조건
+## v0.548 현재 — native 옵션 작성과 실제 설정 대조
+
+[구현·경계](../../design/runtime-native-options-authoring-v0548.md)/[검증](../../evidence/runtime-native-options-authoring-v0548-2026-10-11.json). 최신 증분은 기존 sandbox/gpu.options_base64의 독립 작성 경로다. v547 CDI 구현과 함께 아직 설치되지 않았으며, 원래 host544의 양 노드 설정에서 옵션을 로컬 작성·대조했다. 실제 GPU 수용과 구분한다.
+
+신규36 포함 관련10파일 **600 수집/실행/통과**·실패/오류/skip0·경고2·481.99초·동일 최종 source/고유 case/collection-JUnit exact다. 전체561파일 **15,873 수집만/전수 실행0**·초기26 중복 합산0이다. 양 노드의 기존 설치 config에서 독립 Options2개를 로컬 작성하고 원래 upstream bytes 전체/CPU·GPU validator4회가 수용했다. 이것은 실제 입력 custody/오프라인 검증이며 native Task/Create나 GPU 수용이 아니다.
+
+**다음 개발·시험:** P1-O3 남은 Create fixed opaque·ARM source/infrastructure·원래 caller incarnation·한 retained original manager/primary/kubelet FD lifetime 및 조건부 원복을 연결한다. 새547/548 구현을 포함한 coherent 설치/source current를 실제 효과 전에 확인→공식 actual group/Pod selector와 checked first whole/Owned→실제 GPU·독립 allocation/fence/raw/headACK/current·적격 반환·기존 중앙 비영 정산/다중 노드다. 이어 같은 설치 P2 공식 사용자/복구→P3 운영/runbook·RC/최종 전수 실행이다. image523/host544 payload699 유지·새 코드 미설치·source9의 최신 실제 current는 직전547 증거·이번 공식 사용자 CLI/source TLS 읽기0이다. 이미 공급한 CNI/키/archive는 재사용하며 동일 승인 재질의·Unknown/Credit/slot 강제 해제0다. 효과 직전 현재 환경·권한·source/scope/UID/boot와 영향을 기존 승인과 재대조한다. 첫 배포판은 미완료다.
+
+## v0.547 이력 — CDI 검증 구현과 다음 실제 실행 조건
 
 [구현·경계](../../design/runtime-cdi-create-policy-v0547.md)/[검증](../../evidence/runtime-cdi-create-policy-v0547-2026-10-11.json). 최신 기준은 `45bca34` 다음의 CDI 구현 증분이다. P1-O1/O2 완료 구현을 다시 시작하지 않는다. 기존 device/NRI/usage 경로에 독립 승인 CDI metadata 비교를 연결했고 실제 source9 current/제품 보존 읽기만 했다. 호스트의 새 코드 설치나 실제 GPU 수용과 구분한다.
 

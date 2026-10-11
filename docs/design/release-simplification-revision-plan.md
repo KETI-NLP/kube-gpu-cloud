@@ -1,6 +1,14 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
-## v0.547 현재 — 무작위 metadata만 분리하고 실행 권위는 유지
+## v0.548 현재 — 수작업 native 옵션 준비 제거
+
+[구현·경계](runtime-native-options-authoring-v0548.md)/[검증](../evidence/runtime-native-options-authoring-v0548-2026-10-11.json). 독립 설치 입력을 protobuf로 직접 작성하는 수작업을 기존 config 검사+순수 writer로 대체했다. incoming request를 스스로 승인하거나 독립 native 효과를 우회하지 않는다. 종료 조건 축소/선택 기능 확장/같은 승인 재질의0이다.
+
+신규36 포함 관련10파일 **600 수집/실행/통과**·실패/오류/skip0·경고2·481.99초·동일 최종 source/고유 case/collection-JUnit exact다. 전체561파일 **15,873 수집만/전수 실행0**·초기26 중복 합산0이다. 양 노드의 기존 설치 config에서 독립 Options2개를 로컬 작성하고 원래 upstream bytes 전체/CPU·GPU validator4회가 수용했다. 이것은 실제 입력 custody/오프라인 검증이며 native Task/Create나 GPU 수용이 아니다.
+
+**다음 개발·시험:** P1-O3 남은 Create fixed opaque·ARM source/infrastructure·원래 caller incarnation·한 retained original manager/primary/kubelet FD lifetime 및 조건부 원복을 연결한다. 새547/548 구현을 포함한 coherent 설치/source current를 실제 효과 전에 확인→공식 actual group/Pod selector와 checked first whole/Owned→실제 GPU·독립 allocation/fence/raw/headACK/current·적격 반환·기존 중앙 비영 정산/다중 노드다. 이어 같은 설치 P2 공식 사용자/복구→P3 운영/runbook·RC/최종 전수 실행이다. image523/host544 payload699 유지·새 코드 미설치·source9의 최신 실제 current는 직전547 증거·이번 공식 사용자 CLI/source TLS 읽기0이다. 이미 공급한 CNI/키/archive는 재사용하며 동일 승인 재질의·Unknown/Credit/slot 강제 해제0다. 효과 직전 현재 환경·권한·source/scope/UID/boot와 영향을 기존 승인과 재대조한다. 첫 배포판은 미완료다.
+
+## v0.547 이력 — 무작위 metadata만 분리하고 실행 권위는 유지
 
 [구현·경계](runtime-cdi-create-policy-v0547.md)/[검증](../evidence/runtime-cdi-create-policy-v0547-2026-10-11.json). 실제 plugin의 무작위 request UUID 때문에 독립 고정 bytes 비교가 정상 요청까지 거절할 수 있는 결함을 보정했다. 받는 요청을 스스로 승인하거나 plugin 전역 설정을 바꾸지 않고 기존 rpc의 닫힌 opt-in만 사용한다. 같은 승인 재질의·선택 기능 확장·완료 기준 축소 없이 진행한다.
 

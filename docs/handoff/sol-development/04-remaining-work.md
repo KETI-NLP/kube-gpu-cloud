@@ -1,6 +1,14 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
-## v0.547 현재 — P1-O3 CDI 독립 비교 완료·실제 실행 미완료
+## v0.548 현재 — P1-O3 독립 native 옵션 준비 완료
+
+[구현·경계](../../design/runtime-native-options-authoring-v0548.md)/[검증](../../evidence/runtime-native-options-authoring-v0548-2026-10-11.json). 직전 남은 native 입력 중 옵션 작성 경로를 구현·실제 설치 설정으로 검증했다. 완전한 첫 실행 선언/retained native lifetime을 완료했다고 표시하지 않는다. P1-O1/O2나 과거 다음 작업을 반복하지 않는다.
+
+신규36 포함 관련10파일 **600 수집/실행/통과**·실패/오류/skip0·경고2·481.99초·동일 최종 source/고유 case/collection-JUnit exact다. 전체561파일 **15,873 수집만/전수 실행0**·초기26 중복 합산0이다. 양 노드의 기존 설치 config에서 독립 Options2개를 로컬 작성하고 원래 upstream bytes 전체/CPU·GPU validator4회가 수용했다. 이것은 실제 입력 custody/오프라인 검증이며 native Task/Create나 GPU 수용이 아니다.
+
+**다음 개발·시험:** P1-O3 남은 Create fixed opaque·ARM source/infrastructure·원래 caller incarnation·한 retained original manager/primary/kubelet FD lifetime 및 조건부 원복을 연결한다. 새547/548 구현을 포함한 coherent 설치/source current를 실제 효과 전에 확인→공식 actual group/Pod selector와 checked first whole/Owned→실제 GPU·독립 allocation/fence/raw/headACK/current·적격 반환·기존 중앙 비영 정산/다중 노드다. 이어 같은 설치 P2 공식 사용자/복구→P3 운영/runbook·RC/최종 전수 실행이다. image523/host544 payload699 유지·새 코드 미설치·source9의 최신 실제 current는 직전547 증거·이번 공식 사용자 CLI/source TLS 읽기0이다. 이미 공급한 CNI/키/archive는 재사용하며 동일 승인 재질의·Unknown/Credit/slot 강제 해제0다. 효과 직전 현재 환경·권한·source/scope/UID/boot와 영향을 기존 승인과 재대조한다. 첫 배포판은 미완료다.
+
+## v0.547 이력 — P1-O3 CDI 독립 비교 완료·실제 실행 미완료
 
 [구현·경계](../../design/runtime-cdi-create-policy-v0547.md)/[검증](../../evidence/runtime-cdi-create-policy-v0547-2026-10-11.json). 직전 다음 작업이었던 독립 CDI Create 연결은 구현·경쟁/ACK 유실/재시작/거절 회귀까지 완료했다. 실제 plugin GET는 호환성 입력이며 allocation/fence/물리 반환 권위가 아니다. 아래 과거 버전의 다음 작업을 그대로 반복하지 않는다. P1 전체 및 첫 배포판 완료로 표시하지 않는다.
 

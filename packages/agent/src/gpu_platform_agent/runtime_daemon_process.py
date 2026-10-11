@@ -43,6 +43,22 @@ def check(value):
         raise DaemonProcessError()
 
 
+def runtime_handler_options(raw, prefix, handler):
+    """Author independent Options from the SAME validated installer config.
+
+    Read no host file and inspect no incoming request. Exact handler/backend
+    checks remain in runtime_handler_config; this is not native readiness.
+    """
+    from gpu_platform_agent.runtime_cri import CRINativeOptions
+    from gpu_platform_agent.runtime_cri_options import native_options
+
+    runtime_handler_config(raw, prefix, handler)
+    return native_options(
+        prefix + "/python/bin/gpu-platform-runtime-cri",
+        CRINativeOptions(prefix + "/native", no_new_keyring=True, no_pivot=True),
+    )
+
+
 def runtime_handler_config(raw, prefix, handler):
     """Deny-only FIRST startup check; not a config rewrite or native grant.
 
