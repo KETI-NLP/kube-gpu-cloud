@@ -4,7 +4,9 @@ Bootstrap uses only the standard library. The existing release/image verifiers
 run in the freshly installed environment, never the old image/developer site.
 Existing or partial installations are retained and never adopted or overwritten.
 CLI writes only the dedicated prefix; no daemon spawn, host configuration,
-credentials, journal, keys, allocation/fence or accounting effects.
+credentials, journal, allocation/fence or accounting effects. The explicit
+prepare-native-keys command creates only two original private native journal
+signing inputs, never a source/credential rotation or execution authority.
 """
 
 import argparse
@@ -880,6 +882,135 @@ def prepare_layout(prefix, manifest_sha256, prefix_pin, *, destination=None):
         raise InstallationError() from None
 
 
+def prepare_native_keys(prefix, manifest_sha256, prefix_pin, *, destination=None):
+    """Two new independent journal seeds only; no S1/source/native authority.
+
+    Exclusive keys directory is the one-attempt name. Existing/partial files
+    are preserved and never adopted, overwritten or retried. Raw seeds never
+    leave the original directory; outputs contain paths/pins/hashes only.
+    """
+    try:
+        check(type(manifest_sha256) is str and SHA.fullmatch(manifest_sha256))
+        check(type(prefix_pin) is dict and set(prefix_pin) == {"device", "inode", "owner", "mode"})
+        check(all(type(v) is int and v >= 0 for v in prefix_pin.values()))
+        check(prefix_pin["inode"] > 0 and prefix_pin["owner"] == os.geteuid())
+        check(prefix_pin["mode"] == stat.S_IFDIR | 0o700)
+        prefix_pin = dict(prefix_pin)
+        host = destination is None
+        if host:
+            check(os.getuid() == os.geteuid() == 0)
+        root = Path(prefix if host else destination)
+
+        def pin(fd):
+            info = os.fstat(fd)
+            check(info.st_uid == os.geteuid() and info.st_mode == stat.S_IFDIR | 0o700)
+            return dict(device=info.st_dev, inode=info.st_ino, owner=info.st_uid, mode=info.st_mode)
+
+        with directory(root) as parent, regular(root / "manifest.json") as manifest_fd:
+            check(pin(parent) == prefix_pin)
+            check(
+                os.fstat(manifest_fd).st_size <= 1048576 and digest(manifest_fd) == manifest_sha256
+            )
+            manifest_pin = identity(os.fstat(manifest_fd))
+            value = json.loads(os.read(manifest_fd, 1048577), object_pairs_hook=unique)
+            check(value["contract"] in {CONTENT_PROFILE, FRONTEND_PROFILE, WHOLE_FRONTEND_PROFILE})
+            check(Path(prefix) == installation_prefix(value))
+            if host:
+                host_manifest_compatible(value)
+            capsule_pins = {}
+            for name, item in value["files"].items():
+                check(type(name) is str and not name.startswith("/"))
+                check(all(p not in {"", ".", ".."} for p in name.split("/")))
+                with regular(root / name) as fd:
+                    info = os.fstat(fd)
+                    check(
+                        info.st_uid == os.geteuid() and stat.S_IMODE(info.st_mode) == item["mode"]
+                    )
+                    check(info.st_size == item["bytes"] and digest(fd) == item["sha256"])
+                    capsule_pins[name] = identity(info)
+
+            def current():
+                with directory(root) as fresh:
+                    check(pin(fresh) == prefix_pin == pin(parent))
+                with regular(root / "manifest.json") as fresh:
+                    check(
+                        identity(os.fstat(fresh)) == manifest_pin == identity(os.fstat(manifest_fd))
+                    )
+                    check(digest(fresh) == manifest_sha256)
+                for name, item in value["files"].items():
+                    with regular(root / name) as fresh:
+                        check(identity(os.fstat(fresh)) == capsule_pins[name])
+                        check(digest(fresh) == item["sha256"])
+
+            current()
+            os.mkdir("keys", 0o700, dir_fd=parent)
+            os.fsync(parent)
+            with directory(root / "keys") as keys:
+                keys_pin = pin(keys)
+                result = {}
+
+                def keys_current():
+                    current()
+                    with directory(root / "keys") as fresh:
+                        check(pin(fresh) == keys_pin == pin(keys))
+
+                keys_current()
+                for role in ("sandbox", "gpu"):
+                    keys_current()
+                    raw = os.urandom(32)
+                    check(type(raw) is bytes and len(raw) == 32)
+                    name = role + ".key"
+                    write(keys, name, raw, 0o600)
+                    os.fsync(keys)
+                    keys_current()
+                    with regular(root / "keys" / name) as fd:
+                        info = os.fstat(fd)
+                        check(info.st_uid == os.geteuid() and info.st_gid == os.getegid())
+                        check(info.st_mode == stat.S_IFREG | 0o600 and info.st_size == 32)
+                        check(digest(fd) == hashlib.sha256(raw).hexdigest())
+                        result[role] = dict(
+                            path=str(Path(prefix) / "keys" / name),
+                            device=info.st_dev,
+                            inode=info.st_ino,
+                            owner=info.st_uid,
+                            mode=info.st_mode,
+                            bytes=32,
+                            sha256=hashlib.sha256(raw).hexdigest(),
+                        )
+                    del raw
+                check(result["sandbox"]["sha256"] != result["gpu"]["sha256"])
+                keys_current()
+                for role, expected in result.items():
+                    with regular(root / "keys" / (role + ".key")) as fresh:
+                        info = os.fstat(fresh)
+                        check(
+                            dict(
+                                device=info.st_dev,
+                                inode=info.st_ino,
+                                owner=info.st_uid,
+                                mode=info.st_mode,
+                                bytes=info.st_size,
+                            )
+                            == {
+                                k: expected[k]
+                                for k in ("device", "inode", "owner", "mode", "bytes")
+                            }
+                        )
+                        check(digest(fresh) == expected["sha256"])
+                keys_current()
+                return dict(
+                    native_journal_keys_created=2,
+                    keys=result,
+                    directory=str(Path(prefix) / "keys"),
+                    directory_pin=keys_pin,
+                    manifest_sha256=manifest_sha256,
+                    journals_or_source_credentials_created=0,
+                    native_allocation_fence_or_accounting_authority=False,
+                )
+    except Exception:
+        raise InstallationError() from None
+
+
 def prepare_cni(
     prefix,
     manifest_sha256,
@@ -1047,6 +1178,23 @@ def prepare_cni(
 
 def main(argv=None):
     argv = list(sys.argv[1:] if argv is None else argv)
+    if argv[:1] == ["prepare-native-keys"]:
+        parser = argparse.ArgumentParser(
+            description="Create two original native journal keys only."
+        )
+        for name in ("prefix", "manifest-sha256", "prefix-pin-json"):
+            parser.add_argument("--" + name, required=True)
+        try:
+            args = parser.parse_args(argv[1:])
+            result = prepare_native_keys(
+                args.prefix,
+                args.manifest_sha256,
+                json.loads(args.prefix_pin_json, object_pairs_hook=unique),
+            )
+            print(json.dumps(result, sort_keys=True))
+        except (InstallationError, ValueError):
+            parser.exit(1, "RuntimePilotInstallationRejected\n")
+        return
     if argv[:1] == ["prepare-cni"]:
         parser = argparse.ArgumentParser(
             description="Copy exact original Canal inputs; no CNI execution or credential copy."

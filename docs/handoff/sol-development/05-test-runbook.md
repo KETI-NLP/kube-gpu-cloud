@@ -1,6 +1,12 @@
 # 05 — 개발·시험·빌드·증거 기록 실행 안내
 
-## v0.542 현재 — Create 경로·받은 원문과 기존 종료 파일 회귀
+## v0.543 현재 — native 키 실패·경쟁·재시작/실제 생성
+
+[계약·실제 경계](../../design/runtime-native-journal-key-preparation-v0543.md)/[검증](../../evidence/runtime-native-journal-key-preparation-v0543-2026-10-11.json). 최종 관련11파일348 수집/실행/통과·fail/error/skip0·경고2·139.11초·신규28·source/고유 case/collection-JUnit exact다. installer/content/layout/CNI/bootstrap/kubelet command/CRI origin·launch·provision/원래 자격을 함께 시험했다. 신규 시험은 독립 raw32/mode/loader/비밀 없는 출력·32 경쟁·새 프로세스 재시작·entropy/write/fsync/current drift 거절·부분 보존이다. 새 /tmp DB만 사용·종료/자체 잔존0이다. 집중24/28 중복 합산0·잘못된 경로 수집 exit4/실행0 보존·제품 guard 완화0이다. 전체559파일15,779 **수집만/전수 실행0**·RC 고정 후 전수 필수다.
+
+실제 승인 CPU installer로 AMD 키2 생성·독립 RO loader/inode/SHA·원래 UID 정리 후 보존·source8 공식 TLS GET/CNI/제품/node 전후를 검증했다. 첫 deny-all dry-run은 empty-list 생략 대조 실패·자원 생성 전이며 의미 보정 후 통과다. native/S1/GPU/반환/정산 검증이 아니다. 다음 시험은 남은 fixed/native/원래 infrastructure·caller FD·coherent 연결→actual selector/조건부 원복/first whole·GPU·독립 반환·기존 중앙 정산이다.
+
+## v0.542 이력 — Create 경로·받은 원문과 기존 종료 파일 회귀
 
 [계약·실제 경계](../../design/runtime-member-create-policy-v0542.md)/[최종 증거](../../evidence/runtime-member-create-policy-v0542-2026-10-11.json). 신규53는 base/recipe 보존·조회 전 실패·중앙/Pod/volume/graph 변경·sandbox+Create recipe 통합·받은 TEST Create 변조 거절·32 순수 경쟁·두 새 프로세스·공식 prelude kernel/private input/token/CA custody다. 최종 관련21파일은 기존 member/sandbox/host execution/startup/native/release/CRI와 termination mount/current requests를 포함한다. 새 /tmp PostgreSQL만 사용·초기 SELF 거절8/79 통과·집중132·fixture 주석 누락1 실패/132 통과·보정133·잘못된 파일명 수집 exit4/실행0은 최종 합산0·제품 guard 완화0이다. 전체558파일15,751은 **수집만/전수 실행0**·RC 고정 후 전수 필수다.
 

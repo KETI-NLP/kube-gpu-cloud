@@ -1,4 +1,16 @@
-# v0.542 현재 — 실제 member의 Create 경로 연결
+# v0.543 현재 — native journal 키 공식 준비·실제 AMD 생성
+
+[계약·구현](runtime-native-journal-key-preparation-v0543.md)/[검증](../evidence/runtime-native-journal-key-preparation-v0543-2026-10-11.json). 기준 `d2e718f` / schema062. 기존 installer의 명시적 prepare-native-keys는 원래 prefix/manifest/capsule current를 재검사하고 keys0700·독립 raw32 파일2개0600만 exclusive/full write/fsync로 생성한다. 기존/부분 원문 보존·자동 채택/덮어쓰기/재시도0·metadata만 출력·새 profile/journal/권위/회계기0·기존 중앙 usage/release·원장·Credit/current/CAS/native 경계 유지다.
+
+신규28 포함 관련11파일 **348 수집/실행/통과**·fail/error/skip0·경고2·139.11초·source/고유 case/collection-JUnit exact다. 전체559파일 **15,779 수집만/전수 실행0**이다. 32 경쟁·새 프로세스 재시작·entropy/write/fsync 부분 실패·원래 prefix/manifest/keys/capsule 및 첫 키 drift를 시험했다. 초기24/보강28은 중복 합산0·잘못된 시험 파일명 수집 exit4/실행0과 실제 deny-all 첫 dry-run 실패(자원 생성 전)를 보존·제품 guard 완화0이다.
+
+실제 동일 승인 AMD prefix에 native journal 키2를 처음 생성했다. 승인3-cap/hostPID/Unconfined/RO host root/RW exact parent 임시 CPU Pod1/deny-all 정책1·원래 UID 정리·독립 RO loader/inode/SHA 정리 전후 검증·키 원문 host 보존/개발 호스트 전송0이다. source4/revision8 공식 TLS GET·source231/CNI6/원본 Calico 자격/layout29/capsule45+manifest1·anchor/interpreter/native CLI/shim pin을 대조했다. caller incarnation/namespace 추정0·static pin은 native 권위가 아니다. 제품4/Secret/API·DB Pod/두 node UID·boot/helper 전후 유지·configz2·AMD payload metadata697/device1/CDI3다. 이번 사용자/Credit TLS API 검사0·새 token/source 회전/RBAC/제품 rollout/CNI 실행/daemon/GPU/kubelet 신호/BPF/수동 DB·보존35DB·old pilot 접촉0이다.
+
+source1492 중 기존 installer1 변경/신규 test1·다른 기존1490/native70·SQL/lock63·원본11/frozen45/서명 이력·직전 private1288 보존·새 /tmp DB 종료/자체 잔존0이다. image523/host536/source8 유지·code539..543 coherent 설치·first whole/Owned/GPU/반환/기존 비영 정산/첫 배포판 미완료다.
+
+**다음 P1-O3 개발·시험:** 이미 만든 원문/CNI/layout/키 재사용·남은 독립 Create fixed policy/native CRI/원래 infrastructure PID1·FD lease/caller incarnation→필요한 coherent offline/source current 연결→공식 actual group/Pod selector·한 retained original manager/primary/kubelet FD·조건부 원복→checked first whole/Owned다. 효과 직전 current 권한/source/scope/UID/boot/feature·CNI/IPAM/log/cache/route/NP 영향을 기존 승인과 대조·같은 승인 재질의/완료 공급·회전 반복/준비 전 SELF probe·Unknown0·scope 만료 `2026-10-11T15:08:20.940314Z` 연장0이다. 이어 ARM CNI·실제 GPU·독립 allocation/fence/raw/headACK/current·물리 반환·중앙 비영 정산/다중 노드→동일 P2 사용자/복구→P3 운영/RC/전수 실행이다. fixture/GET/ACK/Pod 종료의 권위 해석·Unknown/Credit/slot 강제 해제/새 프로젝트 우회/선택 기능/종료 조건 축소0이다.
+
+# v0.542 이력 — 실제 member의 Create 경로 연결
 
 [계약·구현](runtime-member-create-policy-v0542.md)/[최종 증거](../evidence/runtime-member-create-policy-v0542-2026-10-11.json). 기준 `d365d5a` / schema062다. 기존 unbound 선언의 닫힌 recipe로 같은 실제 중앙/Pod graph에서 scratch·hosts host path 두 개만 작성한다. 독립 security/device/log/annotation/다른 mount bytes·기존 termination random-file class·full bound/current/lease/S1/CAS/native·중앙 usage/release/원장/Credit를 유지한다. sandbox/Create recipe를 같은 graph로 연결·bound 전에 제거·incoming/다른 Pod 정책 채택0·새 profile/journal/권위/회계기0이다.
 

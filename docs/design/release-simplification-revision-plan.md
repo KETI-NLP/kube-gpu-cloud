@@ -1,6 +1,10 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
-## v0.542 현재 — 미래 Pod 경로 수작업 제거
+## v0.543 현재 — native 키 수작업을 기존 installer로 연결
+
+[현재 상태](status.md)/[계약·구현](runtime-native-journal-key-preparation-v0543.md)/[검증](../evidence/runtime-native-journal-key-preparation-v0543-2026-10-11.json). 기존 설치 계약/원래 FD/current·exclusive write를 재사용해 native journal 키2 준비를 공식화한다. source/OIDC/Rancher 키 재사용·새 profile/journal/권위/회계기0이다. 실제 AMD 생성·독립 readback/원래 UID 정리·관련348 통과/신규28·전체15,779 수집만이다. 기존/부분 원문은 보존·자동 재생성하지 않는다. 남은 fixed/native·원래 infrastructure/caller FD→필요한 coherent/source current 연결→actual selector·retained manager/primary/kubelet FD/조건부 원복·first whole→GPU/독립 반환/중앙 비영 정산·다중 노드→동일 P2→P3다. 이미 준비한 키·원문 공급/회전 반복·같은 승인 재질의·선택 기능/종료 조건 축소0·첫 배포판 미완료다.
+
+## v0.542 이력 — 미래 Pod 경로 수작업 제거
 
 [현재 상태](status.md)/[계약·구현](runtime-member-create-policy-v0542.md)/[검증](../evidence/runtime-member-create-policy-v0542-2026-10-11.json). 같은 실제 중앙/Pod graph로 scratch·hosts path 두 개만 연결해 미래 UID 발명/다른 Pod 경로 복사를 제거한다. 독립 runtime bytes·기존 termination class/full bound/current/lease/S1/native/중앙 usage/release·원장·Credit 유지·새 profile/journal/권위/회계기0이다. 신규53·전체15,751 수집만·관련21파일 최종은 증거를 따른다. 실제 RO 환경 pin 전후 보존·실제 user Create/GPU 수용은 아니다.
 

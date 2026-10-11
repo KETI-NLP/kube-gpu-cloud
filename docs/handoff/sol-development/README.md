@@ -1,6 +1,10 @@
 # GPT-5.6-Sol High 개발 인계서
 
-## v0.542 현재 — 실제 member의 Create 경로 연결
+## v0.543 현재 — native journal 키 공식 준비
+
+[최신 상태](../../design/status.md)/[계약·구현](../../design/runtime-native-journal-key-preparation-v0543.md)/[검증](../../evidence/runtime-native-journal-key-preparation-v0543-2026-10-11.json). 기준 `d2e718f` / schema062. 기존 installer 명시적 명령으로 실제 AMD prefix에 native journal 키2를 새로 만들고 독립 RO 검사/원래 UID 임시 자원 정리를 완료했다. source8/CNI·제품/node 유지·source 키/권위/중앙 회계 경로 변경0이다. 관련348 실행/통과·신규28·전체15,779 수집만·source1492/native70/SQL·lock63/원본11/동결45/서명 이력·직전 private1288 보존이다. 다음은 남은 fixed/native/원래 FD·coherent 연결→actual selector·조건부 원복/first whole이며 GPU/반환/비영 정산/P2/P3/첫 배포판 미완료다. 같은 승인 재질의·완료 공급 반복0이다.
+
+## v0.542 이력 — 실제 member의 Create 경로 연결
 
 [최신 상태](../../design/status.md)/[계약·구현](../../design/runtime-member-create-policy-v0542.md)/[증거](../../evidence/runtime-member-create-policy-v0542-2026-10-11.json). 기준 `d365d5a` / schema062. 실제 중앙/같은 Pod graph에서 scratch·hosts host path 두 개만 작성·독립 runtime policy/기존 termination class/full bound/current/native/S1/중앙 회계 유지·새 profile/journal/권위/회계기0이다. 신규53·전체15,751 수집만·관련21파일 최종 실행은 증거를 따른다. 실제 RO 제품/node/root pin 전후 보존·source/사용자/Credit TLS API 이번 재검사0이다. 다음은 나머지 fixed/native/원래 infrastructure FD·coherent 연결→actual selector·retained FD/조건부 복구·first whole/Owned다. 실제 GPU/반환/비영 정산·P2/P3/첫 배포판 미완료·같은 승인 재질의0이다.
 

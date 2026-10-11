@@ -1,6 +1,10 @@
 # GPU Platform — Python API/CLI 개발 저장소
 
-## v0.542 현재 — 실제 member의 Create 경로 연결
+## v0.543 현재 — native journal 키 공식 준비·실제 생성
+
+[현재 상태](docs/design/status.md)/[구현·경계](docs/design/runtime-native-journal-key-preparation-v0543.md)/[검증](docs/evidence/runtime-native-journal-key-preparation-v0543-2026-10-11.json). 기존 installer에서 원래 설치 신원을 재검사해 독립 native journal 키2만 새로 생성·기존/부분 원문 보존·권위/회계 경계 유지다. 실제 AMD 생성/독립 RO 검증·임시 자원 원래 UID 정리·source8/CNI/제품/node 보존이다. 관련348 실행/통과·신규28·전체15,779 수집만이다. 다음은 남은 native/fixed policy/원래 FD·coherent 연결→actual selector·조건부 원복/first whole다. GPU/반환/비영 정산/P2/P3·첫 배포판 미완료·같은 승인 범위는 재질의하지 않는다.
+
+## v0.542 이력 — 실제 member의 Create 경로 연결
 
 [현재 상태](docs/design/status.md)/[구현·경계](docs/design/runtime-member-create-policy-v0542.md)/[검증](docs/evidence/runtime-member-create-policy-v0542-2026-10-11.json). 실제 중앙/Pod graph로 scratch·hosts 경로 두 개만 연결·독립 runtime policy/기존 종료 파일 검증/중앙 회계 경로는 유지한다. 신규53·전체15,751 수집만·관련21파일 최종 실행은 증거를 따른다. 실제 RO 제품/node/runtime pin 전후 보존이다. first whole/GPU/반환/정산과 첫 배포판은 미완료·다음은 남은 fixed/native/원래 FD 입력→coherent 연결·actual selector/조건부 복구의 최초 실행이다. 같은 승인 범위는 재질의하지 않는다.
 

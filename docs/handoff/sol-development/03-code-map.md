@@ -1,6 +1,10 @@
 # 03 — 코드·시험 수정 위치 지도
 
-## v0.542 현재 — Create member 경로 recipe
+## v0.543 현재 — 기존 installer native 키 명령
+
+기존 `scripts/install_runtime_pilot_inputs.py`의 `prepare_native_keys`/명시적 CLI와 신규 `tests/test_runtime_pilot_native_keys.py`다. 원래 prefix/manifest FD·capsule current/독립 raw32·exclusive write/fsync/반환 전 양 파일 재검사를 구현했다. 기존 `runtime_bootstrap.key_at` 형식만 연결·source 키/프로필/journal/권위/회계 경로 변경0이다. [최신 상태](../../design/status.md)/[계약·검증](../../design/runtime-native-journal-key-preparation-v0543.md). 관련348 실행/통과·신규28·전체15,779 수집만·실제 AMD 키2 생성·독립 RO/원래 UID 정리·image523/host536/source8 유지·coherent code539..543 미설치다.
+
+## v0.542 이력 — Create member 경로 recipe
 
 기존 `packages/agent/src/gpu_platform_agent/runtime_member_resolution.py`와 신규 `runtime_member_create_policy.py`, `tests/test_runtime_member_create_policy.py`다. 같은 central/Pod graph에서 독립 승인 opaque의 `/tmp`·`/etc/hosts` host path만 작성하고 두 recipe를 제거/full inputs/current를 재검사한다. 다른 bytes/termination class/S1/native/회계 경로는 유지·incoming 정책 채택/새 profile/journal/권위/회계기0이다. [최신 상태](../../design/status.md)/[계약·검증](../../design/runtime-member-create-policy-v0542.md). 신규53·전체15,751 수집만·최종 관련21파일은 증거를 따른다. image523/host536/source8 유지·code542 미설치다.
 

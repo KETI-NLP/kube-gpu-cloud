@@ -1,6 +1,14 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
-## v0.542 현재 — P1-O3 Create 경로 연결, first whole 미완료
+## v0.543 현재 — P1-O3 native journal 키 준비, first whole 미완료
+
+[최신 상태](../../design/status.md)/[계약·구현](../../design/runtime-native-journal-key-preparation-v0543.md)/[검증](../../evidence/runtime-native-journal-key-preparation-v0543-2026-10-11.json). 기존 installer 명시적 native 키 준비·실제 AMD 새 파일2·독립 RO 검증·임시 CPU Pod/deny-all 정책 원래 UID 정리·source8/CNI/제품/node 보존을 완료했다. 관련348 실행/통과·신규28·전체15,779 수집만이다. 키 생성은 native/allocation/fence/반환/정산 권위가 아니다.
+
+다음 **P1-O3 개발·시험:** 이미 만든 원문/CNI/layout/키를 재사용하고 남은 독립 Create fixed policy/native CRI·원래 infrastructure PID1/FD lease/caller incarnation을 완성한다. 필요한 coherent code539..543/source current 연결→공식 actual group/Pod selector·한 retained original manager/primary/kubelet FD·조건부 원복→checked first whole/Owned다. 효과 직전 current 권한/source/scope/UID/boot/feature·CNI credential/IPAM/log/cache/route/NP 영향과 기존 승인 대조·동일 승인 재질의/완료 공급·회전 반복/준비 전 SELF probe·Unknown0이다. scope 만료 `2026-10-11T15:08:20.940314Z` 연장0이다.
+
+이어 ARM CNI·실제 GPU·독립 allocation/fence/raw/headACK/current·물리 반환·기존 중앙 비영 정산/다중 노드→동일 설치 P2 공식 사용자/복구→P3 운영/RC/전수 실행이다. image523/host536/source8 유지·첫 배포판 미완료·Unknown/Credit/slot 강제 해제/새 프로젝트 우회/선택 기능/종료 조건 축소0이다.
+
+## v0.542 이력 — P1-O3 Create 경로 연결, first whole 미완료
 
 [최신 상태](../../design/status.md)/[구현·경계](../../design/runtime-member-create-policy-v0542.md)/[증거](../../evidence/runtime-member-create-policy-v0542-2026-10-11.json). 닫힌 recipe로 실제 중앙/같은 Pod graph의 scratch·hosts host path 두 개만 작성한다. 독립 runtime/기존 종료 파일·S1/native/중앙 usage/release·원장·Credit 유지·새 profile/journal/권위/회계기0이다. 신규53·전체15,751 수집만·최종 관련21파일은 증거를 따른다. 실제 RO 제품/node/runtime/root pin 전후 보존·source/사용자/Credit 이번 TLS API 재검사0·image523/host536/source8 유지다.
 

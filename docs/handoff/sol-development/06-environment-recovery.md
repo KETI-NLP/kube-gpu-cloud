@@ -1,6 +1,14 @@
 # 06 — 환경·보존·실제 시험·장애 복구 인계
 
-## v0.542 현재 — 같은 설치와 kubelet pods root pin 보존
+## v0.543 현재 — 실제 native 키 보존·원래 UID 정리
+
+[최신 상태](../../design/status.md)/[계약·검증](../../design/runtime-native-journal-key-preparation-v0543.md)/[증거](../../evidence/runtime-native-journal-key-preparation-v0543-2026-10-11.json). AMD 기존 prefix `/var/lib/gpu-platform/runtime-pilot-cdb7d5ee61934db68708d5eb723487de/keys/`에 sandbox.key/gpu.key를 root0600/raw32·디렉터리0700로 생성했다. 원문은 host에만 보존·개발 호스트 전송/출력0·기존/부분 디렉터리 자동 재생성/채택/삭제0이다. 독립 RO helper로 원래 UID Pod/정책 정리 전후 같은 inode/SHA와 기존 loader 호환을 확인했다. 키 생성/Pod 부재는 GPU 권위/반환이 아니다.
+
+기존 Rancher·동일 승인3-cap/hostPID/Unconfined/RO host root/RW exact parent CPU Pod1/deny-all 정책1 범위·원래 UID 정리·RBAC/privileged/hostNetwork/제품 rollout/원래 source 자격 변경0이다. source4/revision8 공식 TLS GET/CNI6/원본 Calico 자격/layout29/source231/capsule45+manifest1·실제 anchor/interpreter/CLI/shim static pin·제품4/Secret/API·DB Pod/두 node UID·boot/helper 전후 유지다. 실제 caller incarnation/namespace 채택·GPU/CNI 실행/daemon/kubelet 신호/BPF·수동 DB/보존35DB/old pilot 접촉0이다. 사용자/Credit TLS API 이번 검사0·scope 만료 `2026-10-11T15:08:20.940314Z` 연장0이다.
+
+source1492 중 기존1/신규1·다른 기존1490/native70·SQL/lock63·원본11/frozen45/서명 이력·직전 private1288 보존·새 /tmp DB 종료/자체 잔존0이다. image523/host536/source8 유지·code539..543 coherent 설치 미완료다. 다음은 남은 fixed/native/원래 infrastructure/caller FD→coherent/source current 연결→actual selector·한 retained manager/primary/kubelet FD/조건부 원복→first whole/Owned이며 P1 GPU/반환/비영 정산/P2/P3/첫 배포판 미완료다. 같은 승인 재질의·완료 공급/회전 반복·Unknown 강제 해제0이다.
+
+## v0.542 이력 — 같은 설치와 kubelet pods root pin 보존
 
 [최신 상태](../../design/status.md)/[계약·검증](../../design/runtime-member-create-policy-v0542.md)/[증거](../../evidence/runtime-member-create-policy-v0542-2026-10-11.json). 기존 Rancher/승인 RO helper만 사용·새 fixture token/자격/범위 연장0이다. 제품4 UID/spec/Ready1·Secret hash/API·DB Pod/두 node UID·boot/helper 전후와 AMD host536 파일46/payload metadata697/device mapping1/CDI3/binary·driver pin·양 노드 configz/원래 pods root pin을 확인했다. 진단 Pod/native RPC는 사용자 정책/권위가 아니다. 이번 source/사용자/Credit TLS API 재검사0·host write/새 자원/source CAS/CNI 실행/group·예약/GPU/kubelet 신호/BPF/수동 DB·보존35DB·old pilot 접촉0이다.
 
