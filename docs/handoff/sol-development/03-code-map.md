@@ -1,6 +1,10 @@
 # 03 — 코드·시험 수정 위치 지도
 
-## v0.537 현재 — 원래 Canal 입력 공급과 source8 실제 연결
+## v0.538 현재 — 기동 자격의 원래 FD/출력 directory FD
+
+기존 `scripts/materialize_nri_s1_pilot_credentials.py`의 `_original_input`, guarded runner, `dir_fd` 상대 exclusive write와 `tests/test_materialize_nri_s1_pilot_credentials.py`를 변경했다. 새 profile·API·journal·회계기·host package는 없다. [최신 상태](../../design/status.md)/[구현·검증](../../design/runtime-startup-credentials-current-v0538.md). 실제 bootstrap/current-source/CNI 대조는 기존 제품 클래스를 재사용했고 host536/source8을 유지한다. 실제 whole/GPU 수용은 미완료다.
+
+## v0.537 이력 — 원래 Canal 입력 공급과 source8 실제 연결
 
 [계약·구현](../../design/runtime-canal-inputs-source-binding-v0537.md)/[실제 source/CNI·최종 회귀](../../evidence/runtime-canal-inputs-source-binding-v0537-2026-10-11.json). 기준 `29ba490` / v0.536 / schema062다.
 P1-O3 준비된 전용 경로에 기존 공식 installer의 `prepare-cni`를 구현했다. 원래 current prefix/manifest·CNI 디렉터리 inode와 보호된 original Canal 설정/ELF5/자격 메타데이터를 검사해 exact bytes6만 exclusive copy/fsync한다. 원래 Calico kubeconfig 경로는 유지·자격 복사/위임0·CNI ADD/DEL/daemon/native/host network 효과0이다. 기존/부분 생성은 보존·재시작/채택/자동 복구 거절·Owned/read/cleanup의 새 조건/새 journal/회계기0이다.

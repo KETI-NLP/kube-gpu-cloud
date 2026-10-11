@@ -9,6 +9,7 @@ import os
 import stat
 import subprocess
 import sys
+from contextlib import contextmanager
 from pathlib import Path
 
 if __package__ in (None, ""):
@@ -30,6 +31,7 @@ CONTRACT = "gpu-platform-nri-s1-pilot-credential/v1"
 SUMMARY_CONTRACT = "gpu-platform-nri-s1-pilot-credential-summary/v1"
 MAX_CA_BYTES = 1024 * 1024
 MAX_TOKEN_BYTES = 16384
+MAX_KUBECONFIG_BYTES = 4 * 1024 * 1024
 FILES = ("cluster-ca.pem", "token", "receipt.json")
 RECEIPT_KEYS = {
     "contract",
@@ -80,11 +82,12 @@ def _new_directory(path):
     return path
 
 
-def _write_new(path, raw):
+def _write_new(path, raw, *, directory_fd=None):
     descriptor = os.open(
-        path,
+        path if directory_fd is None else Path(path).name,
         os.O_WRONLY | os.O_CREAT | os.O_EXCL | os.O_NOFOLLOW | os.O_CLOEXEC,
         0o600,
+        dir_fd=directory_fd,
     )
     try:
         offset = 0
@@ -95,6 +98,67 @@ def _write_new(path, raw):
         os.fsync(descriptor)
     finally:
         os.close(descriptor)
+
+
+def _file_pin(info):
+    # Reading may update atime; it is not a credential incarnation change.
+    return tuple(
+        getattr(info, key)
+        for key in (
+            "st_dev",
+            "st_ino",
+            "st_mode",
+            "st_uid",
+            "st_gid",
+            "st_nlink",
+            "st_size",
+            "st_mtime_ns",
+            "st_ctime_ns",
+        )
+    )
+
+
+@contextmanager
+def _original_input(kubeconfig, target_file, target):
+    """One held input through all reviews and writes, never cached authority."""
+    descriptor = _private_regular(kubeconfig)
+    try:
+        pin = _file_pin(os.fstat(descriptor))
+        raw = os.pread(descriptor, MAX_KUBECONFIG_BYTES + 1, 0)
+        check(0 < len(raw) == pin[6] <= MAX_KUBECONFIG_BYTES, "PilotCredentialInputInvalid")
+        expected = hashlib.sha256(raw).digest()
+        del raw
+
+        def current():
+            check(_target(target_file) == target, "PilotCredentialTargetChanged")
+            check(_file_pin(os.fstat(descriptor)) == pin, "PilotCredentialInputChanged")
+            fresh = _private_regular(kubeconfig)
+            try:
+                check(_file_pin(os.fstat(fresh)) == pin, "PilotCredentialInputChanged")
+                for fd in (descriptor, fresh):
+                    value = os.pread(fd, MAX_KUBECONFIG_BYTES + 1, 0)
+                    check(hashlib.sha256(value).digest() == expected, "PilotCredentialInputChanged")
+                    check(_file_pin(os.fstat(fd)) == pin, "PilotCredentialInputChanged")
+            finally:
+                os.close(fresh)
+
+        current()
+        yield descriptor, current
+        current()
+    finally:
+        os.close(descriptor)
+
+
+def _output_current(output, descriptor):
+    held, path = os.fstat(descriptor), os.lstat(output)
+    check(
+        stat.S_ISDIR(path.st_mode)
+        and (path.st_dev, path.st_ino, path.st_uid, path.st_gid, path.st_mode)
+        == (held.st_dev, held.st_ino, held.st_uid, held.st_gid, held.st_mode)
+        and held.st_uid == os.geteuid()
+        and stat.S_IMODE(held.st_mode) == 0o700,
+        "PilotCredentialOutputChanged",
+    )
 
 
 def _selected(config, target):
@@ -145,13 +209,18 @@ def materialize(kubeconfig, target_file, output_directory, *, runner=subprocess.
         pass
     else:
         raise ValueError("PilotCredentialOutputExists")
-    before = _target(target_file)
-    identity = probe(kubeconfig, target_file, runner=runner)
     target = _target(target_file)
-    check(before == target, "PilotCredentialTargetChanged")
+    with _original_input(kubeconfig, target_file, target) as (descriptor, current):
 
-    descriptor = _private_regular(kubeconfig)
-    try:
+        def guarded_runner(*args, **kwargs):
+            current()
+            try:
+                return runner(*args, **kwargs)
+            finally:
+                current()
+
+        identity = probe(kubeconfig, target_file, runner=guarded_runner)
+        current()
         config = _json_command(
             [
                 "kubectl",
@@ -163,7 +232,7 @@ def materialize(kubeconfig, target_file, output_directory, *, runner=subprocess.
                 "-o",
                 "json",
             ],
-            runner,
+            guarded_runner,
             descriptor,
         )
         _config_match(config, target)
@@ -180,38 +249,43 @@ def materialize(kubeconfig, target_file, output_directory, *, runner=subprocess.
             and not any(character.isspace() for character in token_value),
             "PilotCredentialMaterialInvalid",
         )
-        expected_subject = _subject(descriptor, target, runner)
-    finally:
-        os.close(descriptor)
-
-    output = _new_directory(output)
-    _write_new(output / FILES[0], ca)
-    _write_new(output / FILES[1], token + b"\n")
-    receipt = {
-        "contract": CONTRACT,
-        "target_digest": digest(target),
-        "cluster_uid": target["cluster_uid"],
-        "system_namespace_uid": target["system_namespace_uid"],
-        "trial_namespace_uid": target["trial_namespace_uid"],
-        "node_uid": target["node_uid"],
-        "boot_id": target["boot_id"],
-        "ca_sha256": target["ca_sha256"],
-        "ca_bytes": len(ca),
-        "token_bytes": len(token) + 1,
-        "token_sha256": hashlib.sha256(token + b"\n").hexdigest(),
-        "expected_subject": expected_subject,
-        "identity_snapshot_digest": digest(identity),
-        "two_round_target_identity_verified": True,
-        "credential_subject_verified": True,
-        "credential_expiry_verified": False,
-        "cluster_mutation_performed": False,
-    }
-    _write_new(output / FILES[2], canonical(receipt) + b"\n")
-    parent = os.open(output, os.O_RDONLY | os.O_DIRECTORY | os.O_CLOEXEC)
-    try:
-        os.fsync(parent)
-    finally:
-        os.close(parent)
+        expected_subject = _subject(descriptor, target, guarded_runner)
+        current()
+        output = _new_directory(output)
+        parent = os.open(output, os.O_RDONLY | os.O_DIRECTORY | os.O_CLOEXEC | os.O_NOFOLLOW)
+        try:
+            receipt = {
+                "contract": CONTRACT,
+                "target_digest": digest(target),
+                "cluster_uid": target["cluster_uid"],
+                "system_namespace_uid": target["system_namespace_uid"],
+                "trial_namespace_uid": target["trial_namespace_uid"],
+                "node_uid": target["node_uid"],
+                "boot_id": target["boot_id"],
+                "ca_sha256": target["ca_sha256"],
+                "ca_bytes": len(ca),
+                "token_bytes": len(token) + 1,
+                "token_sha256": hashlib.sha256(token + b"\n").hexdigest(),
+                "expected_subject": expected_subject,
+                "identity_snapshot_digest": digest(identity),
+                "two_round_target_identity_verified": True,
+                "credential_subject_verified": True,
+                "credential_expiry_verified": False,
+                "cluster_mutation_performed": False,
+            }
+            for name, raw in zip(
+                FILES, (ca, token + b"\n", canonical(receipt) + b"\n"), strict=True
+            ):
+                current()
+                _output_current(output, parent)
+                _write_new(output / name, raw, directory_fd=parent)
+                current()
+                _output_current(output, parent)
+            os.fsync(parent)
+            current()
+            _output_current(output, parent)
+        finally:
+            os.close(parent)
     return _summary(receipt)
 
 

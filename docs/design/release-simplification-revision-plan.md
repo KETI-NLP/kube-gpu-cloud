@@ -1,6 +1,12 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
-## v0.537 현재 — 원래 Canal 입력 공급과 source8 실제 연결
+## v0.538 현재 — 기존 기동 자격 경로 재사용
+
+[현재 상태](status.md)/[구현·실제 검증](runtime-startup-credentials-current-v0538.md)/[증거](../evidence/runtime-startup-credentials-current-v0538-2026-10-11.json). 기존 materializer의 입력 교체 경쟁만 보정하고 기존 bootstrap의 실제 TLS 현재성을 확인했다. 새 profile/자격 서비스/회계기나 배포 조건을 만들지 않는다. materializer의 한 추출 중 현재성 검사는 기존 poll 사이 자격 회전을 제한하지 않는다. 관련349 통과·전체15,515 수집만이며 host536/source8/CNI 공급은 반복하지 않았다.
+
+다음은 남은 독립 실행 입력→actual group/Pod selector→retained original manager FD·조건부 복구→first whole/Owned/GPU·독립 반환·기존 중앙 비영 정산/멀티노드다. 효과 직전 현재 검사와 승인 영향 대조는 유지하고 같은 범위를 재질의하지 않는다. P2 동일 설치의 공식 사용자/복구와 P3 수용/RC/최종 회귀를 축소하거나 선택 기능으로 미루지 않는다. 첫 배포판은 미완료다.
+
+## v0.537 이력 — 원래 Canal 입력 공급과 source8 실제 연결
 
 [계약·구현](runtime-canal-inputs-source-binding-v0537.md)/[실제 source/CNI·최종 회귀](../evidence/runtime-canal-inputs-source-binding-v0537-2026-10-11.json). 기준 `29ba490` / v0.536 / schema062다.
 P1-O3 준비된 전용 경로에 기존 공식 installer의 `prepare-cni`를 구현했다. 원래 current prefix/manifest·CNI 디렉터리 inode와 보호된 original Canal 설정/ELF5/자격 메타데이터를 검사해 exact bytes6만 exclusive copy/fsync한다. 원래 Calico kubeconfig 경로는 유지·자격 복사/위임0·CNI ADD/DEL/daemon/native/host network 효과0이다. 기존/부분 생성은 보존·재시작/채택/자동 복구 거절·Owned/read/cleanup의 새 조건/새 journal/회계기0이다.

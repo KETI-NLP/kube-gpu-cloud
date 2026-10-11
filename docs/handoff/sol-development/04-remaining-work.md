@@ -1,6 +1,14 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
-## v0.537 현재 — 원래 Canal 입력 공급과 source8 실제 연결
+## v0.538 현재 — P1-O3 기동 자격 준비 완료, 실제 실행 미완료
+
+[최신 상태](../../design/status.md)/[계약·결과](../../design/runtime-startup-credentials-current-v0538.md)/[검증](../../evidence/runtime-startup-credentials-current-v0538-2026-10-11.json). 기존 Rancher 자격의 private 추출과 실제 TLS bootstrap current, source4/revision8·원문231·CNI6 보존을 확인했다. 관련349 통과·전체15,515 수집만이다. image523/host536/source8을 유지하며 추출 자격의 host staging·host entry/S1/first whole/Owned는 아직 수행하지 않았다.
+
+다음 **P1-O3 개발·시험**은 남은 독립 opaque/native 정적 입력 완성→공식 사용자 start의 actual group/Pod selector 연결→한 retained original manager의 FD 수명/조건부 원복→checked first whole/Owned다. 현재 자격/source/scope/권한/UID/boot/primary feature와 실제 CNI credential/IPAM/log/cache/route/NP 영향을 효과 직전에 확인한다. 완료한 capsule/dir/CNI/source 공급을 반복하거나 정적 준비 없이 Unknown을 만들지 않는다. 같은 승인 범위는 재질의하지 않는다.
+
+그 뒤 ARM CNI·실제 CNI/NP·GPU·독립 allocation/fence/raw/headACK/current·물리 반환·기존 중앙 비영 정산/멀티노드→같은 P2 공식 사용자/복구→P3 운영/RC/최종 전수 회귀가 필수다. 아직 첫 배포판 수용 조건을 충족하지 않았다.
+
+## v0.537 이력 — 원래 Canal 입력 공급과 source8 실제 연결
 
 [계약·구현](../../design/runtime-canal-inputs-source-binding-v0537.md)/[실제 source/CNI·최종 회귀](../../evidence/runtime-canal-inputs-source-binding-v0537-2026-10-11.json). 기준 `29ba490` / v0.536 / schema062다.
 P1-O3 준비된 전용 경로에 기존 공식 installer의 `prepare-cni`를 구현했다. 원래 current prefix/manifest·CNI 디렉터리 inode와 보호된 original Canal 설정/ELF5/자격 메타데이터를 검사해 exact bytes6만 exclusive copy/fsync한다. 원래 Calico kubeconfig 경로는 유지·자격 복사/위임0·CNI ADD/DEL/daemon/native/host network 효과0이다. 기존/부분 생성은 보존·재시작/채택/자동 복구 거절·Owned/read/cleanup의 새 조건/새 journal/회계기0이다.

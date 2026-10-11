@@ -1,6 +1,12 @@
 # 06 — 환경·보존·실제 시험·장애 복구 인계
 
-## v0.537 현재 — 원래 Canal 입력 공급과 source8 실제 연결
+## v0.538 현재 — private 기동 자격과 재시작 경계
+
+[최신 상태](../../design/status.md)/[현재 입력·검증](../../design/runtime-startup-credentials-current-v0538.md). 기존 Rancher 자격은 새 `/tmp/gp538.162Wssdf/bootstrap-credentials`의 private0700/파일0600에 원래 bytes로 추출했다. 새 자격 발급·회전·host staging은 없다. 비밀을 출력/커밋하지 말고 효과 직전 현재 subject/access/scope를 기존 bootstrap으로 확인한다. materializer의 부분 출력은 보존·재시작/채택 거절이며 artifact `--verify` 성공을 새로운 권위/lease로 취급하지 않는다.
+
+제품4·API/DB Pod/Secret·두 node/boot/helper·host536/source8/CNI6와 원문231·bpffs mount/pin을 보존했다. host write/S1/daemon/kubelet 신호/BPF/GPU/Unknown release0·보존35DB/old pilot DB 접촉0이다. 같은 승인 범위의 다음 작업은 반복 승인 없이 진행한다. scope 만료 `2026-10-11T15:08:20.940314Z`는 연장하지 않았다. 다음은 완전한 정적 실행 입력과 actual selector를 준비한 retained manager의 first whole/조건부 복구·Owned다.
+
+## v0.537 이력 — 원래 Canal 입력 공급과 source8 실제 연결
 
 [계약·구현](../../design/runtime-canal-inputs-source-binding-v0537.md)/[실제 source/CNI·최종 회귀](../../evidence/runtime-canal-inputs-source-binding-v0537-2026-10-11.json). 기준 `29ba490` / v0.536 / schema062다.
 P1-O3 준비된 전용 경로에 기존 공식 installer의 `prepare-cni`를 구현했다. 원래 current prefix/manifest·CNI 디렉터리 inode와 보호된 original Canal 설정/ELF5/자격 메타데이터를 검사해 exact bytes6만 exclusive copy/fsync한다. 원래 Calico kubeconfig 경로는 유지·자격 복사/위임0·CNI ADD/DEL/daemon/native/host network 효과0이다. 기존/부분 생성은 보존·재시작/채택/자동 복구 거절·Owned/read/cleanup의 새 조건/새 journal/회계기0이다.

@@ -1,4 +1,14 @@
-# v0.537 현재 — 원래 Canal 입력 공급과 source8 실제 연결
+# v0.538 현재 — 원래 기동 자격의 현재성과 실제 TLS 사전검사
+
+[계약·구현](runtime-startup-credentials-current-v0538.md)/[실제·로컬 검증](../evidence/runtime-startup-credentials-current-v0538-2026-10-11.json). 기준 `a16132a` / schema062다.
+기존 자격 materializer의 probe→추출→whoami 교체 경쟁을 보정했다. 원래 kubeconfig FD/bytes/metadata와 target을 전체 추출 중 대조하고 원래 출력 directory FD에만 exclusive write/fsync한다. 기존 receipt/profile·bootstrap poll 사이 회전·중앙 권한·회계 계약은 변경하지 않는다. 합성 경쟁에서 기준 코드의 잘못된 성공 보고와 수정 후 출력 전 거절을 재현했다. 부분 생성·기존 출력은 보존/재시작 거절이며 새 journal·권위·회계기0이다.
+기존 Rancher 자격을 새 private `/tmp`에 추출하고 **개발 호스트에서 실제 cluster API로** 기존 bootstrap의 두 차례 TLS/subject/access/target current 검사를 통과했다. host entry/S1/checked first whole/Owned/native/Ready lease 수용은 아니다. RO helper로 원래 host536 파일46/directory29/bpffs mount·source231·실제 manager/library/daemon 입력을 확인했다. source ID4/revision8의 공식 TLS GET·AMD CNI6 pin/SHA·원본 CNI/자격·빈 구조를 보존했다. 실제 host write/CNI ADD_DEL/재설치/source CAS0이다.
+신규45 포함 관련10파일 **349 수집/실행/통과**·fail/error/skip0·경고2·481.75초·최종 source/고유 case/collection-JUnit exact다. 전체556파일 **15,515 수집만/전수 실행0**이다. 집중8/53은 합산0이다. Ruff/format2·mypy1·설계/OpenAPI/CRI descriptor/diff 검사 통과다. source1487 중 script/test2 변경·다른1485/native70·SQL/lock63·원본11/frozen45/서명 이력·직전 private917 보존·새 /tmp PostgreSQL 종료/자체 잔존0이다.
+공식 TLS CLI 전후 제품4 UID/spec/Ready1·API/DB Pod/Secret hash·두 node/boot/helper·Draft1/placement1/Ready scope5/policy2/Credit 유지다. 기존 fixture read token2 재사용·새 token/Rancher/product/CNI 자격·권한/자원 변경0·scope 만료 `2026-10-11T15:08:20.940314Z` 연장0이다. image523/host536/payload697/source8 유지·개발 자격 도구538이며 build/rollout0이다. 새 group/예약/GPU·kubelet 신호/device BPF·수동 DB/보존35DB/old pilot DB 접촉0이다.
+**남은 P1-O3:** 이번 자격/선언·기존 prefix/source8/CNI pin을 유지하고 독립 opaque/native 정적 입력 완성→실제 공식 group/Pod selector→한 retained original manager FD·조건부 복구→checked first whole/Owned→GPU·독립 allocation/fence/raw/headACK/current·물리 반환·기존 중앙 usage/release·원장·Credit 비영 정산/멀티노드다. 효과 직전 현재 권한/scope/UID/boot/primary feature와 실제 Canal credential/IPAM/log/cache/route/NP 영향을 승인 범위와 대조한다. 공급·회전 반복/준비 전 Unknown/일회성 SELF probe0이다.
+이어 같은 설치의 P2 공식 사용자·복구→P3 운영/RC/최종 전수 실행이다. **첫 배포판 미완료**이며 과거 검사/빈 session/ACK/Pod 부재를 native/fence/반환/회계 권위로 해석하지 않는다. 같은 범위 재승인 요청·Unknown 강제 해제·선택 기능/종료 조건 축소0이다.
+
+# v0.537 이력 — 원래 Canal 입력 공급과 source8 실제 연결
 
 [계약·구현](runtime-canal-inputs-source-binding-v0537.md)/[실제 source/CNI·최종 회귀](../evidence/runtime-canal-inputs-source-binding-v0537-2026-10-11.json). 기준 `29ba490` / v0.536 / schema062다.
 P1-O3 준비된 전용 경로에 기존 공식 installer의 `prepare-cni`를 구현했다. 원래 current prefix/manifest·CNI 디렉터리 inode와 보호된 original Canal 설정/ELF5/자격 메타데이터를 검사해 exact bytes6만 exclusive copy/fsync한다. 원래 Calico kubeconfig 경로는 유지·자격 복사/위임0·CNI ADD/DEL/daemon/native/host network 효과0이다. 기존/부분 생성은 보존·재시작/채택/자동 복구 거절·Owned/read/cleanup의 새 조건/새 journal/회계기0이다.

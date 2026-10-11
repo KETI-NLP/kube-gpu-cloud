@@ -1,6 +1,10 @@
 # GPU Platform — Python API/CLI 개발 저장소
 
-## v0.537 현재 — 원래 Canal 입력 공급과 source8 실제 연결
+## v0.538 현재 — 원래 기동 자격·실제 TLS 사전검사
+
+[현재 상태](docs/design/status.md)/[구현·경계](docs/design/runtime-startup-credentials-current-v0538.md)/[검증](docs/evidence/runtime-startup-credentials-current-v0538-2026-10-11.json). 기존 자격 추출의 교체 경쟁을 보정하고 실제 cluster API의 bootstrap 현재성을 확인했다. 관련349 실행/통과·전체15,515 수집만이다. image523/host536/source8과 이미 공급한 CNI를 유지하며 실제 first whole/GPU/정산과 첫 배포판은 아직 미완료다. 다음은 남은 독립 실행 입력→실제 group/Pod selector→원래 FD·조건부 복구의 checked first whole/Owned다.
+
+## v0.537 이력 — 원래 Canal 입력 공급과 source8 실제 연결
 
 [계약·구현](docs/design/runtime-canal-inputs-source-binding-v0537.md)/[실제 source/CNI·최종 회귀](docs/evidence/runtime-canal-inputs-source-binding-v0537-2026-10-11.json). 기준 `29ba490` / v0.536 / schema062다.
 P1-O3 준비된 전용 경로에 기존 공식 installer의 `prepare-cni`를 구현했다. 원래 current prefix/manifest·CNI 디렉터리 inode와 보호된 original Canal 설정/ELF5/자격 메타데이터를 검사해 exact bytes6만 exclusive copy/fsync한다. 원래 Calico kubeconfig 경로는 유지·자격 복사/위임0·CNI ADD/DEL/daemon/native/host network 효과0이다. 기존/부분 생성은 보존·재시작/채택/자동 복구 거절·Owned/read/cleanup의 새 조건/새 journal/회계기0이다.

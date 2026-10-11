@@ -3,7 +3,11 @@
 import copy
 import hashlib
 import json
+import os
 import stat
+import subprocess
+import sys
+from concurrent.futures import ThreadPoolExecutor
 
 import pytest
 from test_probe_nri_s1_pilot_target import Runner, s1_scope_scenario
@@ -113,3 +117,157 @@ def test_tamper_and_unprivate_directory_are_rejected(tmp_path, name):
     output.chmod(0o750)
     with pytest.raises(ValueError, match="DirectoryInvalid"):
         credentials.verify_directory(output, target_file)
+
+
+@pytest.mark.parametrize("step", range(1, 12))
+@pytest.mark.parametrize("change", ["bytes", "inode", "mode"])
+def test_original_kubeconfig_change_during_each_review_denies_before_output(tmp_path, step, change):
+    kubeconfig, target_file, _target, responses = inputs(tmp_path)
+    base = Runner(responses)
+    original = kubeconfig.read_bytes()
+
+    def runner(*args, **kwargs):
+        result = base(*args, **kwargs)
+        if len(base.calls) == step:
+            if change == "bytes":
+                kubeconfig.write_bytes(original + b"changed")
+            elif change == "inode":
+                replacement = tmp_path / "replacement"
+                replacement.write_bytes(original)
+                replacement.chmod(0o600)
+                os.replace(replacement, kubeconfig)
+            else:
+                kubeconfig.chmod(0o400)
+        return result
+
+    output = tmp_path / "credential"
+    with pytest.raises(ValueError, match="PilotCredentialInputChanged"):
+        credentials.materialize(kubeconfig, target_file, output, runner=runner)
+    assert not output.exists() and len(base.calls) == step
+
+
+def test_same_descriptor_reads_do_not_reject_read_atime(tmp_path):
+    kubeconfig, target_file, target, _responses = inputs(tmp_path)
+    with credentials._original_input(kubeconfig, target_file, target) as (fd, current):
+        for _ in range(32):
+            assert os.pread(fd, 1024, 0) == kubeconfig.read_bytes()
+            current()
+
+
+@pytest.mark.parametrize("step", [1, 9, 10, 11])
+def test_target_drift_during_review_denies_before_output(tmp_path, step):
+    kubeconfig, target_file, target, responses = inputs(tmp_path)
+    base = Runner(responses)
+
+    def runner(*args, **kwargs):
+        result = base(*args, **kwargs)
+        if len(base.calls) == step:
+            target["boot_id"] = "changed-boot"
+            target_file.write_text(json.dumps(target))
+        return result
+
+    output = tmp_path / "credential"
+    with pytest.raises(ValueError, match="TargetChanged"):
+        credentials.materialize(kubeconfig, target_file, output, runner=runner)
+    assert not output.exists()
+
+
+@pytest.mark.parametrize("step", [1, 2, 3])
+def test_source_drift_during_write_preserves_partial_and_denies_new_process_restart(
+    tmp_path, monkeypatch, step
+):
+    kubeconfig, target_file, _target, responses = inputs(tmp_path)
+    original = credentials._write_new
+    output = tmp_path / "credential"
+    writes = []
+
+    def changed(path, raw, **kwargs):
+        original(path, raw, **kwargs)
+        writes.append(path.name)
+        if len(writes) == step:
+            kubeconfig.write_bytes(kubeconfig.read_bytes() + b"changed")
+
+    monkeypatch.setattr(credentials, "_write_new", changed)
+    with pytest.raises(ValueError, match="InputChanged"):
+        credentials.materialize(kubeconfig, target_file, output, runner=Runner(responses))
+    preserved = {p.name: p.read_bytes() for p in output.iterdir()}
+    assert sorted(preserved) == sorted(credentials.FILES[:step])
+    code = """import sys
+from scripts.materialize_nri_s1_pilot_credentials import materialize
+try:
+    materialize(*sys.argv[1:], runner=lambda *_a, **_k: (_ for _ in ()).throw(AssertionError('network')))
+except ValueError as error:
+    assert str(error) == 'PilotCredentialOutputExists'
+else:
+    raise AssertionError('adopted partial')
+"""
+    result = subprocess.run(
+        [sys.executable, "-B", "-c", code, str(kubeconfig), str(target_file), str(output)],
+        capture_output=True,
+        timeout=15,
+    )
+    assert result.returncode == 0, result.stderr
+    assert preserved == {p.name: p.read_bytes() for p in output.iterdir()}
+
+
+@pytest.mark.parametrize("step", [1, 2])
+def test_output_directory_replacement_does_not_redirect_credentials(tmp_path, monkeypatch, step):
+    kubeconfig, target_file, _target, responses = inputs(tmp_path)
+    original = credentials._write_new
+    output, preserved = tmp_path / "credential", tmp_path / "preserved"
+    writes = []
+
+    def replaced(path, raw, **kwargs):
+        original(path, raw, **kwargs)
+        writes.append(path.name)
+        if len(writes) == step:
+            output.rename(preserved)
+            output.mkdir(mode=0o700)
+
+    monkeypatch.setattr(credentials, "_write_new", replaced)
+    with pytest.raises(ValueError, match="OutputChanged"):
+        credentials.materialize(kubeconfig, target_file, output, runner=Runner(responses))
+    assert not list(output.iterdir())
+    assert sorted(p.name for p in preserved.iterdir()) == sorted(credentials.FILES[:step])
+
+
+def test_32_concurrent_materializations_have_one_exclusive_winner(tmp_path):
+    kubeconfig, target_file, _target, responses = inputs(tmp_path)
+    output = tmp_path / "credential"
+
+    def attempt(_):
+        try:
+            return credentials.materialize(
+                kubeconfig, target_file, output, runner=Runner(copy.deepcopy(responses))
+            )
+        except ValueError:
+            return None
+
+    with ThreadPoolExecutor(max_workers=32) as pool:
+        results = list(pool.map(attempt, range(32)))
+    winners = [value for value in results if value is not None]
+    assert len(winners) == 1
+    assert credentials.verify_directory(output, target_file) == winners[0]
+
+
+def test_runner_exception_closes_original_descriptor_without_output(tmp_path, monkeypatch):
+    kubeconfig, target_file, _target, _responses = inputs(tmp_path)
+    original = credentials._private_regular
+    descriptors = []
+
+    def opened(path):
+        fd = original(path)
+        descriptors.append(fd)
+        return fd
+
+    monkeypatch.setattr(credentials, "_private_regular", opened)
+
+    def runner(*_args, **_kwargs):
+        raise subprocess.TimeoutExpired("synthetic-command", 15)
+
+    with pytest.raises(ValueError, match="ReadOnlyRequestFailed"):
+        credentials.materialize(kubeconfig, target_file, tmp_path / "credential", runner=runner)
+    for fd in descriptors:
+        with pytest.raises(OSError):
+            os.fstat(fd)
+    assert not (tmp_path / "credential").exists()

@@ -1,6 +1,14 @@
 # 05 — 개발·시험·빌드·증거 기록 실행 안내
 
-## v0.537 현재 — 원래 Canal 입력 공급과 source8 실제 연결
+## v0.538 현재 — 자격 추출 경쟁과 기동 현재성
+
+[구현·재현·실제 영향](../../design/runtime-startup-credentials-current-v0538.md)/[시험 증거](../../evidence/runtime-startup-credentials-current-v0538-2026-10-11.json). 기존 `scripts/materialize_nri_s1_pilot_credentials.py --materialize/--verify`를 사용한다. 현재 승인 kubeconfig/target과 **새** private 출력만 명시한다. 실패한 부분 디렉터리는 보존하며 재사용·채택하지 않는다. `--verify`는 artifact 대조일 뿐 현재 권한·만료·Ready lease가 아니다. 실제 시작은 기존 bootstrap/current/native 검사로 재확인한다.
+
+최종 관련10파일349 수집/실행/통과·fail/error/skip0·경고2·481.75초다. 자격 시험53 중 신규45는 11 review 단계의 bytes/inode/mode drift, target drift, 32 경쟁, 부분 실패/새 프로세스 재시작, 출력 교체, FD 종료를 포함한다. 나머지는 target/bootstrap/host environment/member resolution/startup/kubelet command/manager/preflight/Owned command 회귀다. 새 `/tmp` PostgreSQL fixture만 사용·종료/자체 잔존0을 실행 호스트에서 확인했다. 전체556파일15,515는 **수집만**이고 전수 실행0이다. 집중8/53을 중복 합산하지 않는다.
+
+실제 개발 호스트→cluster API의 TLS/bootstrap current와 RO helper의 host536/source8/CNI 보존 검사는 host native 실행·GPU·정산 수용이 아니다. 다음 검증은 독립 실행 입력/실제 selector/원래 manager FD·조건부 복구→first whole/Owned→GPU·독립 반환·기존 중앙 비영 정산이다. RC 소스 고정 후 최종 전수 회귀를 실행한다.
+
+## v0.537 이력 — 원래 Canal 입력 공급과 source8 실제 연결
 
 [계약·구현](../../design/runtime-canal-inputs-source-binding-v0537.md)/[실제 source/CNI·최종 회귀](../../evidence/runtime-canal-inputs-source-binding-v0537-2026-10-11.json). 기준 `29ba490` / v0.536 / schema062다.
 P1-O3 준비된 전용 경로에 기존 공식 installer의 `prepare-cni`를 구현했다. 원래 current prefix/manifest·CNI 디렉터리 inode와 보호된 original Canal 설정/ELF5/자격 메타데이터를 검사해 exact bytes6만 exclusive copy/fsync한다. 원래 Calico kubeconfig 경로는 유지·자격 복사/위임0·CNI ADD/DEL/daemon/native/host network 효과0이다. 기존/부분 생성은 보존·재시작/채택/자동 복구 거절·Owned/read/cleanup의 새 조건/새 journal/회계기0이다.
