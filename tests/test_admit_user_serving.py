@@ -1,0 +1,602 @@
+"""Real fresh PostgreSQL/API/worker; synthetic Kubernetes, never GPU authority."""
+
+import copy
+import errno
+import hashlib
+import json
+from datetime import UTC, datetime, timedelta
+from uuid import uuid4
+
+import httpx
+import pytest
+from fastapi.testclient import TestClient
+from gpu_platform.adapters.lws_runtime import DIGEST
+from gpu_platform.adapters.postgres.bootstrap import ALICE
+from gpu_platform.adapters.user_serving_catalog import RegisteredUserLwsRuntime, UserServingCatalog
+from gpu_platform.application.user_serving_routes import RegisteredUserServingWorker
+from gpu_platform.transport.api import create_app
+from gpu_platform_client.client import ApiError, Client
+from gpu_platform_contracts.planning import canonical
+from test_quota_accounting import query
+from test_serving_groups import bound, group_row
+from test_user_lws_runtime import configured
+from test_user_serving import create, draft
+from test_user_submissions import configure_credit, installed, policy
+from test_workload_compiler import fixture, policy_digest
+
+from scripts.admit_user_serving import (
+    LATE,
+    admit,
+    bind_route,
+    main,
+    pins,
+    prepare_network,
+    private_bytes,
+)
+
+
+@pytest.fixture
+def admission_case(h):
+    installed(h)
+    configure_credit(h, kind="user-lws")
+    row = create(h).json()
+    b = bound(h)
+    b["ranks"][1]["architecture"] = "amd64"
+    now = datetime.now(UTC)
+    _, _, runtime = fixture(training=True, now=now)
+    runtime.update(
+        revision_sha256=row["plan"]["revision_sha256"],
+        policy_sha256=policy_digest(policy(h)["policy"]),
+        cluster_uid=b["cluster_uid"],
+        namespace={"name": b["namespace"], "uid": b["namespace_uid"]},
+        scope_id=b["scope_id"],
+        queue={"name": b["queue"], "uid": b["queue_uid"]},
+        nodes=[
+            {
+                "rank": i,
+                "name": r["node_name"],
+                "uid": r["node_uid"],
+                "architecture": r["architecture"],
+            }
+            for i, r in enumerate(b["ranks"])
+        ],
+        storage=[],
+        secrets=[],
+    )
+    provisional = {
+        "id": uuid4(),
+        "attempt_id": runtime["attempt_id"],
+        "tenant_id": b["tenant_id"],
+        "project_id": b["project_id"],
+        "binding": {**b, "user_runtime": runtime},
+        "deadline": now + timedelta(seconds=90),
+        "compiled_manifest": {"metadata": {"annotations": {DIGEST: "a" * 64}}},
+    }
+    api, route = configured(provisional, draft(h)["spec"], now)
+    api.objects["/api/v1/namespaces/" + b["namespace"]]["status"] = {"phase": "Active"}
+    policy_list = api.objects[
+        "/apis/networking.k8s.io/v1/namespaces/" + b["namespace"] + "/networkpolicies"
+    ]
+    policy_list["items"][0]["metadata"]["resourceVersion"] = "1"
+    profile = {
+        "contract": "user-serving-placement-v1",
+        "profile_id": str(uuid4()),
+        **{k: b[k] for k in ("tenant_id", "project_id", "pool_id")},
+        "deployment_id": row["id"],
+        "revision": 2,
+        "runtime": runtime,
+    }
+    catalog = UserServingCatalog({b["cluster_uid"]: api}, placements=[profile], uow=h.db.uow)
+    engine = RegisteredUserLwsRuntime(h.db.uow, catalog)
+    worker = RegisteredUserServingWorker(h.db.uow, engine, authority=engine)
+    app = create_app(
+        h.service, h.db.run, "admission-test-secret-more-than-32", user_serving_catalog=catalog
+    )
+    return row, profile, api, route, worker, app, catalog
+
+
+class Journey:
+    def __init__(self, h, case, tmp_path, *, lose=None, before=None):
+        self.h, self.case = h, case
+        self.output = tmp_path / "transcript"
+        self.calls = []
+        self.lose, self.before = lose, before
+        self.network_calls = []
+        self.network_fault = None
+        self.web = TestClient(case[5])
+        self.owner = Client(
+            "https://fixture.invalid",
+            h.token,
+            transport=httpx.MockTransport(self.request),
+            strict_response_limit=1_048_576,
+        )
+        self.operator = Client(
+            "https://fixture.invalid",
+            h.operator,
+            transport=httpx.MockTransport(self.request),
+            strict_response_limit=1_048_576,
+        )
+        self.network = Client(
+            "https://kubernetes.fixture.invalid",
+            "test-network-operator",
+            transport=httpx.MockTransport(self.network_request),
+            strict_response_limit=1_048_576,
+        )
+
+    def network_request(self, request):
+        self.network_calls.append((request.method, request.url.path))
+        api = self.case[2]
+        path = request.url.path
+        if request.method == "GET" and "/networkpolicies/" not in path:
+            code, value = api.request("GET", path)
+            if (
+                self.network_fault == "namespace"
+                and value.get("metadata", {}).get("name") == "gp-serving-fixture"
+            ):
+                value["metadata"]["uid"] = str(uuid4())
+            return httpx.Response(code, json=value)
+        value = api.objects[path.rsplit("/", 1)[0]]["items"][0]
+        if request.method == "GET":
+            reply = copy.deepcopy(value)
+            if self.network_fault == "uid":
+                reply["metadata"]["uid"] = str(uuid4())
+            return httpx.Response(200, json=reply)
+        assert request.method == "PATCH"
+        patch = json.loads(request.content)
+        assert request.headers["Content-Type"] == "application/json-patch+json"
+        if self.network_fault == "race":
+            value["metadata"]["resourceVersion"] = "2"
+        if (
+            patch[0]["value"] != value["metadata"]["uid"]
+            or patch[1]["value"] != value["metadata"]["resourceVersion"]
+        ):
+            return httpx.Response(409, json={"error": {"code": "Conflict"}})
+        value["spec"] = patch[2]["value"]
+        value["metadata"]["resourceVersion"] = "3"
+        if self.network_fault == "lost":
+            raise httpx.ReadError("synthetic PATCH response loss", request=request)
+        return httpx.Response(200, json=value)
+
+    def request(self, request):
+        self.calls.append((request.method, request.url.path))
+        if self.before:
+            self.before(request)
+        reply = self.web.request(
+            request.method, request.url.path, headers=dict(request.headers), content=request.content
+        )
+        if request.method == "POST" and self.lose and request.url.path.endswith(self.lose):
+            raise httpx.ReadError("synthetic lost response after server commit", request=request)
+        return httpx.Response(reply.status_code, content=reply.content, headers=dict(reply.headers))
+
+    def run(self, **changes):
+        row, profile, _, route, _, _, _ = self.case
+        args = dict(
+            deployment_id=row["id"],
+            profile_id=profile["profile_id"],
+            revision=row["revision"],
+            keys={k: "first-" + k for k in ("reserve", "prepare", "route", "start")},
+            draft=draft(self.h),
+            policy=policy(self.h)["policy"],
+            route_pins={k: v for k, v in route.items() if k not in LATE},
+            output=self.output,
+            network=self.network,
+            policy_hashes={
+                "network_policy": hashlib.sha256(
+                    canonical(
+                        self.case[2].objects[
+                            "/apis/networking.k8s.io/v1/namespaces/gp-serving-fixture/networkpolicies"
+                        ]["items"][0]["spec"]
+                    )
+                ).hexdigest()
+            },
+        )
+        args.update(changes)
+        return admit(self.owner, self.operator, **args)
+
+    def close(self):
+        self.owner.close()
+        self.operator.close()
+        self.network.close()
+        self.web.close()
+
+
+@pytest.fixture
+def journey(h, admission_case, tmp_path):
+    value = Journey(h, admission_case, tmp_path)
+    try:
+        yield value
+    finally:
+        value.close()
+
+
+def posts(journey):
+    return [path for method, path in journey.calls if method == "POST"]
+
+
+def test_actual_response_binding_and_worker_at_most_once(h, journey):
+    result = journey.run()
+    group = group_row(h, journey.case[0])
+    route = json.loads((journey.output / "bound-route.json").read_bytes())
+    assert result["group_id"] == str(group["id"])
+    assert result["start_requested"] and not result["dispatch_confirmed"]
+    assert route["manifest_sha256"] == group["compiled_manifest"]["metadata"]["annotations"][DIGEST]
+    assert route["attempt_id"] == str(group["attempt_id"])
+    assert 0 < (group["start_before"] - datetime.now(UTC)).total_seconds() <= 30
+    assert group["state"] == "Pending" and group["lws_uid"] is None
+    worker = journey.case[4]
+    assert worker.once() and not worker.once()
+    assert group_row(h, journey.case[0])["state"] == "Submitted"
+    assert len([c for c in journey.case[2].calls if c[0] == "POST"]) == 1
+    assert len(posts(journey)) == 4
+    assert all(p.stat().st_mode & 0o777 == 0o600 for p in journey.output.iterdir())
+    assert journey.output.stat().st_mode & 0o777 == 0o700
+    assert h.token.encode() not in b"".join(p.read_bytes() for p in journey.output.iterdir())
+    assert h.operator.encode() not in b"".join(p.read_bytes() for p in journey.output.iterdir())
+    assert not query(h, "SELECT * FROM control.usage_intervals")
+
+
+@pytest.mark.parametrize("stage", [":reserve", ":prepare", "/route", ":start"])
+def test_response_loss_stops_same_keys_and_restart_never_resends(h, journey, stage, tmp_path):
+    journey.lose = stage
+    with pytest.raises(httpx.ReadError):
+        journey.run()
+    count = len(posts(journey))
+    assert count == [":reserve", ":prepare", "/route", ":start"].index(stage) + 1
+    with pytest.raises(FileExistsError):
+        journey.run()
+    assert len(posts(journey)) == count
+    # A new output cannot make the existing non-Draft lifecycle a fresh start.
+    with pytest.raises(ValueError):
+        journey.run(output=tmp_path / "do-not-adopt")
+    assert len(posts(journey)) == count
+    assert query(h, "SELECT * FROM control.credit_holds WHERE state='Held'")
+    assert not query(h, "SELECT * FROM control.usage_intervals")
+    if stage == ":start":
+        # Independent worker can observe the committed intent. Coordinator never
+        # infers failure = no dispatch and does not issue a second Create.
+        api, worker = journey.case[2], journey.case[4]
+        api.lose_create = True
+        assert worker.once() and not worker.once()
+        assert group_row(h, journey.case[0])["state"] == "Unknown"
+        assert query(h, "SELECT * FROM control.credit_holds WHERE state='Unknown'")
+
+
+@pytest.mark.parametrize(
+    "change",
+    [
+        "revision",
+        "profile",
+        "draft",
+        "late",
+        "extra",
+        "duplicate-controller",
+        "duplicate-webhook",
+        "keys",
+    ],
+)
+def test_preflight_rejects_without_mutation(h, journey, change):
+    args = {}
+    raw = {k: v for k, v in journey.case[3].items() if k not in LATE}
+    if change == "revision":
+        args["revision"] = 4
+    elif change == "profile":
+        original = journey.owner.serving_deployment
+        journey.owner.serving_deployment = lambda identity: {
+            **original(identity),
+            "profile": "qwen25-05b-lws-v1",
+        }
+    elif change == "draft":
+        args["draft"] = {**draft(h), "name": "different intent"}
+    elif change == "keys":
+        args["keys"] = {k: "same" for k in ("reserve", "prepare", "route", "start")}
+    else:
+        raw = copy.deepcopy(raw)
+        if change == "late":
+            raw["group_id"] = str(uuid4())
+        elif change == "extra":
+            raw["trust_me"] = True
+        elif change == "duplicate-controller":
+            raw["controllers"][1] = raw["controllers"][0]
+        else:
+            raw["lws_webhooks"][1] = raw["lws_webhooks"][0]
+        args["route_pins"] = raw
+    with pytest.raises(ValueError):
+        journey.run(**args)
+    assert not posts(journey)
+    assert not query(h, "SELECT * FROM control.credit_holds")
+
+
+@pytest.mark.parametrize("stage", [":prepare", "/route", ":start"])
+def test_current_owner_revocation_is_not_bypassed(h, journey, stage):
+    def revoke(request):
+        if request.method == "POST" and request.url.path.endswith(stage):
+            query(h, "UPDATE control.memberships SET active=false WHERE principal_id=%s", (ALICE,))
+
+    journey.before = revoke
+    with pytest.raises(ApiError):
+        journey.run()
+    assert posts(journey)[-1].endswith(stage)
+    assert not journey.case[4].once()
+    assert not query(h, "SELECT * FROM control.usage_intervals")
+    assert query(h, "SELECT * FROM control.credit_holds WHERE state='Held'")
+
+
+def test_local_deadline_never_extends_or_releases(h, journey):
+    ticks = iter((0, 0, 0, 31))
+    with pytest.raises(ValueError):
+        journey.run(clock=lambda: datetime.now(UTC) + timedelta(seconds=next(ticks)))
+    assert len(posts(journey)) == 3
+    assert not journey.case[4].once()
+    assert query(h, "SELECT * FROM control.credit_holds WHERE state='Held'")
+
+
+def test_registration_race_keeps_server_cas(h, journey):
+    def race(request):
+        if request.method == "POST" and request.url.path.endswith("/route"):
+            from gpu_platform.application.user_serving_routes import UserServingRouteService
+
+            catalog = journey.case[6]
+            UserServingRouteService(h.db.uow, catalog).register(
+                h.operator, journey.case[0]["id"], json.loads(request.content), 0, "competing-route"
+            )
+
+    journey.before = race
+    with pytest.raises(ApiError, match="RevisionMismatch"):
+        journey.run()
+    assert len(posts(journey)) == 3
+    assert len(query(h, "SELECT * FROM control.user_serving_routes")) == 1
+    assert not query(h, "SELECT * FROM control.user_serving_starts")
+
+
+@pytest.mark.parametrize("fault", ["uid", "namespace", "hash", "race", "lost"])
+def test_network_policy_scope_cas_and_uncertainty(h, journey, fault):
+    journey.network_fault = fault
+    changes = {"policy_hashes": {"network_policy": "f" * 64}} if fault == "hash" else {}
+    with pytest.raises((ValueError, ApiError, httpx.ReadError)):
+        journey.run(**changes)
+    assert len(posts(journey)) == 2
+    patches = [p for m, p in journey.network_calls if m == "PATCH"]
+    assert len(patches) == (1 if fault in {"race", "lost"} else 0)
+    assert query(h, "SELECT * FROM control.credit_holds WHERE state='Held'")
+    assert not query(h, "SELECT * FROM control.user_serving_starts")
+    assert not query(h, "SELECT * FROM control.usage_intervals")
+
+
+@pytest.mark.parametrize("kind", ["gateway", "control"])
+def test_all_existing_route_variants_use_same_fields(journey, kind):
+    raw = {k: v for k, v in journey.case[3].items() if k not in LATE}
+    raw["contract"] = f"user-serving-{kind}-route-v1"
+    raw.update(gateway_policy=raw["network_policy"], client_policy=raw["dns_service"])
+    assert pins(raw) == raw
+
+
+def test_actual_group_mismatch_cannot_be_bound(journey):
+    # Pure fixture; no API admission, Pod UID or allocation authority.
+    from test_user_lws_runtime import sample
+
+    group, _, route = sample()
+    group = {
+        **group,
+        "state": "Pending",
+        "deadline": group["deadline"].isoformat(),
+        "start_before": group["start_before"].isoformat(),
+    }
+    raw = {k: v for k, v in route.items() if k not in LATE}
+    raw["project_id"] = str(uuid4())
+    from test_user_lws_compiler import example
+
+    _, draft_value, policy_value, _ = example()
+    with pytest.raises(ValueError):
+        bind_route(
+            group, draft_value, policy_value, raw, now=datetime.fromisoformat(route["issued_at"])
+        )
+
+
+@pytest.mark.parametrize("variant", ["gateway", "control"])
+def test_prepared_network_variants_use_current_original_pins(variant):
+    """Pure synthetic policy state, no API/DB/host/GPU authority."""
+    from test_serving_control_network import control_case
+    from test_serving_gateway_network import gateway_case
+    from test_workload_compiler import NOW
+
+    group, cluster, route = (control_case if variant == "control" else gateway_case)()
+    group["start_before"] = group["start_before"].isoformat()
+    cluster.objects["/api/v1/namespaces/" + group["binding"]["namespace"]]["status"] = {
+        "phase": "Active"
+    }
+    objects, hashes = {}, {}
+    for key in ("network_policy", "gateway_policy", "client_policy"):
+        namespace = (
+            group["binding"]["user_gateway"]["namespace"]["name"]
+            if key == "client_policy"
+            else group["binding"]["namespace"]
+        )
+        path = "/apis/networking.k8s.io/v1/namespaces/" + namespace + "/networkpolicies"
+        value = next(
+            p for p in cluster.objects[path]["items"] if p["metadata"]["uid"] == route[key]["uid"]
+        )
+        value["metadata"]["resourceVersion"] = "1"
+        objects[path + "/" + value["metadata"]["name"]] = value
+        hashes[key] = hashlib.sha256(canonical(value["spec"])).hexdigest()
+    patches = []
+
+    class Network:
+        def request(self, method, path, **kwargs):
+            if method == "GET":
+                return copy.deepcopy(objects[path] if path in objects else cluster.objects[path])
+            patch = kwargs["json"]
+            assert method == "PATCH"
+            assert patch[0]["value"] == objects[path]["metadata"]["uid"]
+            assert patch[1]["value"] == objects[path]["metadata"]["resourceVersion"]
+            objects[path]["spec"] = patch[2]["value"]
+            patches.append(path)
+            return copy.deepcopy(objects[path])
+
+    prepare_network(
+        Network(),
+        group,
+        pins({k: v for k, v in route.items() if k not in LATE}),
+        hashes,
+        lambda *args: None,
+        lambda: NOW,
+    )
+    assert len(patches) == len(set(patches)) == 3
+
+
+@pytest.mark.parametrize("mode", [0o644, 0o640, 0o620])
+def test_cli_private_inputs_reject_public_or_writable(tmp_path, mode):
+    path = tmp_path / "input"
+    path.write_bytes(b"local-fixture-not-a-credential")
+    path.chmod(mode)
+    with pytest.raises(ValueError):
+        private_bytes(path)
+
+
+def test_cli_private_inputs_reject_symlink_and_oversize(tmp_path):
+    path = tmp_path / "input"
+    path.write_bytes(b"fixture")
+    path.chmod(0o600)
+    alias = tmp_path / "alias"
+    alias.symlink_to(path)
+    with pytest.raises(OSError) as rejected:
+        private_bytes(alias)
+    assert rejected.value.errno == errno.ELOOP
+    path.write_bytes(b"x" * 1_048_577)
+    with pytest.raises(ValueError):
+        private_bytes(path)
+
+
+@pytest.mark.parametrize("kind", ["symlink", "dotdot"])
+def test_output_parent_escape_rejected_before_any_http(journey, tmp_path, kind):
+    target = tmp_path / "target"
+    target.mkdir(mode=0o700)
+    if kind == "symlink":
+        alias = tmp_path / "alias-directory"
+        alias.symlink_to(target, target_is_directory=True)
+        output = alias / "transcript"
+    else:
+        unused = tmp_path / "unused"
+        unused.mkdir(mode=0o700)
+        output = unused / ".." / "target" / "transcript"
+    with pytest.raises((ValueError, OSError)):
+        journey.run(output=output)
+    assert not journey.calls and not journey.network_calls
+    assert not (target / "transcript").exists()
+
+
+@pytest.mark.parametrize(
+    "url",
+    [
+        "http://fixture.invalid",
+        "https://owner:secret@fixture.invalid",
+        "https://fixture.invalid?token=secret",
+        "https://fixture.invalid#secret",
+        "https://fixture.invalid/path",
+    ],
+)
+def test_cli_url_failure_redacts_and_has_no_network(tmp_path, capsys, url):
+    argv = [
+        "--url",
+        url,
+        "--kubernetes-url",
+        "https://kubernetes.fixture.invalid",
+        "--deployment-id",
+        str(uuid4()),
+        "--profile-id",
+        str(uuid4()),
+        "--revision",
+        "1",
+    ]
+    for name in (
+        "ca",
+        "owner-token",
+        "operator-token",
+        "draft",
+        "policy",
+        "route-pins",
+        "keys",
+        "policy-hashes",
+        "kubernetes-ca",
+        "kubernetes-token",
+        "output",
+    ):
+        argv.extend(("--" + name, str(tmp_path / name)))
+    assert main(argv) == 2
+    captured = capsys.readouterr()
+    assert not captured.out and "secret" not in captured.err
+    assert not (tmp_path / "output").exists()
+
+
+def test_cli_calls_same_existing_clients_with_separate_tls(journey, tmp_path, monkeypatch, capsys):
+    import ssl
+
+    from cryptography.hazmat.primitives import serialization
+
+    from scripts import admit_user_serving as module
+    from scripts.release_pilot_kubernetes_bundle import _certificate
+
+    _, certificate = _certificate("fixture.invalid", ["fixture.invalid"], ca=True)
+    ca = certificate.public_bytes(serialization.Encoding.PEM)
+    row, profile, _, route, _, _, _ = journey.case
+    contents = {
+        "ca": ca,
+        "kubernetes-ca": ca,
+        "owner-token": journey.h.token.encode(),
+        "operator-token": journey.h.operator.encode(),
+        "kubernetes-token": b"test-network-operator",
+        "draft": canonical(draft(journey.h)),
+        "policy": canonical(policy(journey.h)["policy"]),
+        "route-pins": canonical({k: v for k, v in route.items() if k not in LATE}),
+        "keys": canonical({k: "cli-" + k for k in ("reserve", "prepare", "route", "start")}),
+        "policy-hashes": canonical(
+            {
+                "network_policy": hashlib.sha256(
+                    canonical(
+                        journey.case[2].objects[
+                            "/apis/networking.k8s.io/v1/namespaces/gp-serving-fixture/networkpolicies"
+                        ]["items"][0]["spec"]
+                    )
+                ).hexdigest()
+            }
+        ),
+    }
+    argv = [
+        "--url",
+        "https://fixture.invalid",
+        "--kubernetes-url",
+        "https://kubernetes.fixture.invalid/k8s/clusters/local",
+        "--deployment-id",
+        row["id"],
+        "--profile-id",
+        profile["profile_id"],
+        "--revision",
+        "1",
+        "--output",
+        str(journey.output),
+    ]
+    for name, raw in contents.items():
+        path = tmp_path / name
+        path.write_bytes(raw)
+        path.chmod(0o600)
+        argv.extend(("--" + name, str(path)))
+    contexts = []
+
+    def client(url, token, **kwargs):
+        context = kwargs["verify"]
+        assert isinstance(context, ssl.SSLContext) and context.check_hostname
+        assert context.verify_mode == ssl.CERT_REQUIRED
+        assert context.minimum_version == ssl.TLSVersion.TLSv1_2
+        assert kwargs["strict_response_limit"] == 1_048_576
+        contexts.append(context)
+        return {
+            journey.h.token: journey.owner,
+            journey.h.operator: journey.operator,
+            "test-network-operator": journey.network,
+        }[token]
+
+    monkeypatch.setattr(module, "Client", client)
+    assert main(argv) == 0
+    assert contexts[0] is contexts[1] and contexts[0] is not contexts[2]
+    text = capsys.readouterr().out
+    assert journey.h.token not in text and journey.h.operator not in text
+    assert json.loads(text)["start_requested"] and not json.loads(text)["dispatch_confirmed"]

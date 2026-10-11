@@ -1,6 +1,16 @@
 # GPU Platform — Python API/CLI 개발 저장소
 
-## v0.571 현재 — 정리·원본 수명 보정의 양 노드 실제 공급
+## v0.572 현재 — 사용자 LWS 최초 admission 자동화
+
+[구현·운영 순서](docs/design/user-serving-first-admission-v0572.md)/[검증](docs/evidence/user-serving-first-admission-v0572-2026-10-12.json). 기준 `f953ac8` / schema062. 새 운영 스크립트는 기존 사용자 reserve→운영자 prepare→실제 group/binding compiler→원래 policy UID/spec hash·현재 namespace와 UID/RV CAS→route→start를 연속 호출한다. 미래 group/attempt/Pod UID·binding·deadline을 만들지 않고 반환 revision을 사용한다. 새 권위/profile/source/회계기·timeout 연장·자동 retry/refund0이며 중앙 current/CAS/멱등성/원자 quota·Credit/감사/불변 이력은 그대로다. start 의향은 dispatch/실제 GPU 완료가 아니다. private output 독점 생성·ancestor symlink/.. 거절·실패/유실 후 기존 history 조회를 사용한다.
+
+최종 관련9파일 **236 수집/실행/통과**(신규40·JUnit 290.786초·동일 source/collection-JUnit exact·fail/error/skip0·경고2), 전체577파일 **16,562 수집만/전수 실행0**이다. 초기21의14 통과/7 실패·보정26 통과·예비234의233 통과/1 TEST 기대 오류·중간234 통과는 보존하며 최종 합산0이다. 새 /tmp PostgreSQL 종료·기존source1527/native70·SQL/lock63·원본11/frozen45·서명 이력·직전40증거/private6598을 보존했다. 운영 script/TEST2개만 추가해 현재source1529이고 양 노드 설치570/payload706·whole ELF·image523은 재공급0이다.
+
+실제 pilot은 공식 API/CLI TLS·native DB TLS READ ONLY 조회만 수행해 같은 제품/Secret/API·DB Pod/node boot/helper·Ready3/placement2/Draft1/policy2/Credit·중앙0을 전후 대조했다. 이번 실제 policy PATCH/예약/start/worker Create·Pod/RBAC/host/GPU·kubelet signal·source CAS/키/DB 쓰기0이다. 양성 Kubernetes/정책 CAS/Submitted/Unknown은 합성이며 allocation/fence/물리 반환 권위가 아니다. 보존35DB·Unknown/Credit/slot 강제 해제0이다.
+
+**다음 개발·시험:** P1-O3 같은 설치570/source13·4/현재 scope3·placement2에서 fresh original actor의 manager/primary/kubelet/credential 전 수명과 checked 전환·exact 실패 원복 driver를 **예약 전에** 준비한다. 이 admission 자동화 뒤 공식 worker의 actual Submitted LWS/scheduled Pod UID member wire→양 노드 first whole/SELF/GPU→독립 allocation/fence/raw/headACK/current·적격 반환·기존 비영 정산/실제 다중 노드 학습·추론→같은 설치 P2 사용자/복구→P3 운영/RC/최종 전수다. 닫힌569 owner 채택·완료 공급/metadata 준비 반복·같은 승인 재질의0이다. **실제 GPU/반환/정산과 첫 배포판은 미완료**다.
+
+## v0.571 이력 — 정리·원본 수명 보정의 양 노드 실제 공급
 
 [실제 계약·다음 실행](docs/design/runtime-current-retention-host-supply-v0571.md)/[검증](docs/evidence/runtime-current-retention-host-supply-v0571-2026-10-12.json). 기준 `17bfe26` / schema062. v568 빈 parent 정리와 v570 불확실 drain의 원본 프로세스 보존을 같은 source570의 offline v6 wheel7·payload706·source-bound whole ELF6으로 양 노드의 새 불변 prefix `runtime-pilot-461732e457f0954641bb39256a3313f8`에 공급했다. 실제 CLI27/arch·전체 payload/layout/CNI/archive·옛 설치18/14·원문343/84·원래 키를 검증했다. 같은 source ID/principal/scope/device의 material v2 CAS AMD12→13·ARM3→4 각4, exact replay·FIRST/current·old token401/stale CAS412 각8과 원래 UID 정리 후 독립 current8을 수용했다. 빈 source/ACK는 allocation/fence/물리 반환 권위가 아니다.
 
