@@ -1,6 +1,12 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
-## v0.543 현재 — native 키 수작업을 기존 installer로 연결
+## v0.544 현재 — 준비된 기능을 기존 offline 설치로 함께 공급
+
+[현재 상태](status.md)/[실제 설치·경계](runtime-coherent-host-supply-v0544.md)/[증거](../evidence/runtime-coherent-host-supply-v0544-2026-10-11.json). host536의 구 코드로 first whole을 시도하지 않고 image539/preflight540/member541·542/native installer543을 기존 v6 공급으로 한 번 연결했다. 제품 소스 변경/새 profile·journal·권위·회계기0·중앙 경계 유지·양 노드699 payload/CLI27·원래 UID 정리/RO 원문·키 검증·관련1,573 통과·전체15,779 수집만이다. image523/host shadow544/source8 old536 binding이다.
+
+같은 source ID4를 이번 manifest/prefix에 공식 CAS8→9로 연결·exact replay/FIRST/current reopen·old-token/stale-CAS 거절을 시험한다. 새 source/프로젝트로 우회하거나 source 등록을 native 권위로 취급하지 않는다. 남은 독립 Create fixed policy/native CRI·원래 caller incarnation·한 retained original manager/primary/kubelet FD 및 조건부 원복→공식 actual group/Pod selector→checked first whole/Owned다. 완료 공급 반복·같은 승인 재질의0이다. 효과 직전 current/영향 대조와 P1 actual GPU/정산·P2 같은 설치 공식 사용자/복구·P3 RC/전수·첫 배포판 종료 조건을 유지·선택 기능/종료 조건 축소0이다.
+
+## v0.543 이력 — native 키 수작업을 기존 installer로 연결
 
 [현재 상태](status.md)/[계약·구현](runtime-native-journal-key-preparation-v0543.md)/[검증](../evidence/runtime-native-journal-key-preparation-v0543-2026-10-11.json). 기존 설치 계약/원래 FD/current·exclusive write를 재사용해 native journal 키2 준비를 공식화한다. source/OIDC/Rancher 키 재사용·새 profile/journal/권위/회계기0이다. 실제 AMD 생성·독립 readback/원래 UID 정리·관련348 통과/신규28·전체15,779 수집만이다. 기존/부분 원문은 보존·자동 재생성하지 않는다. 남은 fixed/native·원래 infrastructure/caller FD→필요한 coherent/source current 연결→actual selector·retained manager/primary/kubelet FD/조건부 원복·first whole→GPU/독립 반환/중앙 비영 정산·다중 노드→동일 P2→P3다. 이미 준비한 키·원문 공급/회전 반복·같은 승인 재질의·선택 기능/종료 조건 축소0·첫 배포판 미완료다.
 

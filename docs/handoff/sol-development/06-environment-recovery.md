@@ -1,6 +1,12 @@
 # 06 — 환경·보존·실제 시험·장애 복구 인계
 
-## v0.543 현재 — 실제 native 키 보존·원래 UID 정리
+## v0.544 현재 — 양 노드 불변 새 prefix 보존
+
+[현재 상태](../../design/status.md)/[실제 설치·경계](../../design/runtime-coherent-host-supply-v0544.md)/[검증](../../evidence/runtime-coherent-host-supply-v0544-2026-10-11.json). 양 노드 새 prefix `/var/lib/gpu-platform/runtime-pilot-bea9163d28b56364c13a7fce785b2fc7`·payload699/CLI27/layout29와 AMD CNI6을 보존한다. 기존 user archive/native key2는 host536 prefix 그대로 재사용·새 키 생성/자격 복사0이다. 승인3-cap/hostPID/Unconfined/RO host root/RW exact parent·CPU Pod2/deny-all 정책2만 원래 UID 조건으로 정리·stage 빈 상태·원래 source231/layout29/키2/capsule14·10/parent/link/mount 독립 재검증했다. raw 비밀 출력/전송·보존35DB/old pilot/수동 DB 접촉0이다.
+
+PID1 private socket의 kernel peer/pidfd 및 원래 infrastructure3/binding2는 진단 읽기다. 진단 FD는 닫혔고 persistence unit은 별도 연결·원래 native lifetime lease/caller namespace로 채택0이다. image523/host shadow544/source8 old536 binding·source CAS0다. same-issuer fixture read token2만 1시간·scope 만료 `2026-10-11T15:08:20.940314Z` 연장0이다. 제품/Secret/node/helper·공식 TLS 사용자/Credit 전후 유지·관련1,573 통과·전체15,779 수집만이다. 다음은 same-ID source8→9/retained original FD·조건부 원복/actual selector→first whole/GPU/반환/중앙 비영 정산→동일 P2→P3이며 첫 배포판 미완료다. 완료 공급 반복/같은 승인 재질의/Unknown 강제 해제0이다.
+
+## v0.543 이력 — 실제 native 키 보존·원래 UID 정리
 
 [최신 상태](../../design/status.md)/[계약·검증](../../design/runtime-native-journal-key-preparation-v0543.md)/[증거](../../evidence/runtime-native-journal-key-preparation-v0543-2026-10-11.json). AMD 기존 prefix `/var/lib/gpu-platform/runtime-pilot-cdb7d5ee61934db68708d5eb723487de/keys/`에 sandbox.key/gpu.key를 root0600/raw32·디렉터리0700로 생성했다. 원문은 host에만 보존·개발 호스트 전송/출력0·기존/부분 디렉터리 자동 재생성/채택/삭제0이다. 독립 RO helper로 원래 UID Pod/정책 정리 전후 같은 inode/SHA와 기존 loader 호환을 확인했다. 키 생성/Pod 부재는 GPU 권위/반환이 아니다.
 

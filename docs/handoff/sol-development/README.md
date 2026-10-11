@@ -1,6 +1,10 @@
 # GPT-5.6-Sol High 개발 인계서
 
-## v0.543 현재 — native journal 키 공식 준비
+## v0.544 현재 — 기존 계약의 coherent host 공급
+
+[최신 상태](../../design/status.md)/[실제 설치·경계](../../design/runtime-coherent-host-supply-v0544.md)/[검증](../../evidence/runtime-coherent-host-supply-v0544-2026-10-11.json). 기준 `16b1a94` / schema062. 양 노드 payload699/CLI27·layout29/AMD CNI6·원래 UID 정리·독립 RO old 원문/키/설치물 검증을 완료했다. 관련1,573 실행/통과·전체15,779 수집만·source1492 변경0/private1373 보존이다. image523/host shadow544/source8 old536 binding이다. 다음은 same-ID CAS8→9·원래 retained FD/current 연결→first whole/GPU/반환/비영 정산→동일 P2→P3다. 첫 배포판 미완료·같은 승인 재질의/완료 공급 반복0이다.
+
+## v0.543 이력 — native journal 키 공식 준비
 
 [최신 상태](../../design/status.md)/[계약·구현](../../design/runtime-native-journal-key-preparation-v0543.md)/[검증](../../evidence/runtime-native-journal-key-preparation-v0543-2026-10-11.json). 기준 `d2e718f` / schema062. 기존 installer 명시적 명령으로 실제 AMD prefix에 native journal 키2를 새로 만들고 독립 RO 검사/원래 UID 임시 자원 정리를 완료했다. source8/CNI·제품/node 유지·source 키/권위/중앙 회계 경로 변경0이다. 관련348 실행/통과·신규28·전체15,779 수집만·source1492/native70/SQL·lock63/원본11/동결45/서명 이력·직전 private1288 보존이다. 다음은 남은 fixed/native/원래 FD·coherent 연결→actual selector·조건부 원복/first whole이며 GPU/반환/비영 정산/P2/P3/첫 배포판 미완료다. 같은 승인 재질의·완료 공급 반복0이다.
 

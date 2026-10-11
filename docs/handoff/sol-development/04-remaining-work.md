@@ -1,6 +1,14 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
-## v0.543 현재 — P1-O3 native journal 키 준비, first whole 미완료
+## v0.544 현재 — P1-O3 최신 host 코드 공급, 실제 실행 미완료
+
+[최신 상태](../../design/status.md)/[실제 설치·경계](../../design/runtime-coherent-host-supply-v0544.md)/[검증](../../evidence/runtime-coherent-host-supply-v0544-2026-10-11.json). host536에 없던 image/preflight/member 코드를 기존 offline v6로 양 노드에 공급했다. payload699/CLI27·layout29/AMD CNI6·installed RO user/pause·원래 UID 정리/독립 재검증·관련1,573 통과·전체15,779 수집만이다. 같은 제품/사용자/Credit/source4 revision8 전후 유지·CAS0·새 manifest/source current 연결은 미완료다. image523/host shadow544/source8 old536 binding이다.
+
+**다음 P1-O3 개발·시험:** 같은 source ID4를 이번 manifest/prefix에 공식 CAS8→9로 연결·exact replay/FIRST/current reopen·old-token/stale-CAS 거절을 시험한다. 새 source/프로젝트로 우회하거나 source 등록을 native 권위로 취급하지 않는다. 남은 독립 Create fixed policy/native CRI·원래 caller incarnation·한 retained original manager/primary/kubelet FD 및 조건부 원복→공식 actual group/Pod selector→checked first whole/Owned다. effects 직전 current 권한/source/scope/UID/boot/feature·CNI/IPAM/log/cache/route/NP 영향을 승인과 대조·scope 만료 `2026-10-11T15:08:20.940314Z` 연장0이다.
+
+이어 ARM 원래 CNI·실제 GPU·독립 allocation/fence/raw/headACK/current·적격 물리 반환·기존 중앙 usage/release·원장·Credit 비영 정산/다중 노드→동일 설치 P2 공식 사용자/복구→P3 운영/RC/최종 전수 실행이다. first whole/GPU/반환/정산·첫 배포판 미완료다. 같은 승인 재질의·완료 공급 반복·fixture/GET/ACK/Pod 종료의 권위 해석·Unknown/Credit/slot 강제 해제·선택 기능/종료 조건 축소0이다.
+
+## v0.543 이력 — P1-O3 native journal 키 준비, first whole 미완료
 
 [최신 상태](../../design/status.md)/[계약·구현](../../design/runtime-native-journal-key-preparation-v0543.md)/[검증](../../evidence/runtime-native-journal-key-preparation-v0543-2026-10-11.json). 기존 installer 명시적 native 키 준비·실제 AMD 새 파일2·독립 RO 검증·임시 CPU Pod/deny-all 정책 원래 UID 정리·source8/CNI/제품/node 보존을 완료했다. 관련348 실행/통과·신규28·전체15,779 수집만이다. 키 생성은 native/allocation/fence/반환/정산 권위가 아니다.
 

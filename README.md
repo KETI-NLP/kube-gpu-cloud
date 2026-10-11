@@ -1,6 +1,10 @@
 # GPU Platform — Python API/CLI 개발 저장소
 
-## v0.543 현재 — native journal 키 공식 준비·실제 생성
+## v0.544 현재 — 최신 실행 코드의 양 노드 실제 설치
+
+[현재 상태](docs/design/status.md)/[실제 설치·경계](docs/design/runtime-coherent-host-supply-v0544.md)/[검증](docs/evidence/runtime-coherent-host-supply-v0544-2026-10-11.json). 기존 공식 offline 경로로 AMD64·ARM64에 payload699/CLI27·layout29를 공급·원래 UID 임시 자원 정리/독립 RO 검증했다. 기존 사용자 원문·native 키 재사용·중앙 회계 유지다. 관련1,573 실행/통과·전체15,779 수집만·image523/host shadow544/source8(old536 binding)다. 다음은 same-ID source8→9/원래 FD 연결→first whole/GPU·독립 반환·비영 정산이며 P2/P3/첫 배포판은 미완료다. 같은 승인 범위를 재질의하지 않는다.
+
+## v0.543 이력 — native journal 키 공식 준비·실제 생성
 
 [현재 상태](docs/design/status.md)/[구현·경계](docs/design/runtime-native-journal-key-preparation-v0543.md)/[검증](docs/evidence/runtime-native-journal-key-preparation-v0543-2026-10-11.json). 기존 installer에서 원래 설치 신원을 재검사해 독립 native journal 키2만 새로 생성·기존/부분 원문 보존·권위/회계 경계 유지다. 실제 AMD 생성/독립 RO 검증·임시 자원 원래 UID 정리·source8/CNI/제품/node 보존이다. 관련348 실행/통과·신규28·전체15,779 수집만이다. 다음은 남은 native/fixed policy/원래 FD·coherent 연결→actual selector·조건부 원복/first whole다. GPU/반환/비영 정산/P2/P3·첫 배포판 미완료·같은 승인 범위는 재질의하지 않는다.
 

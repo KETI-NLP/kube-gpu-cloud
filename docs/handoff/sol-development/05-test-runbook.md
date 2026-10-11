@@ -1,6 +1,12 @@
 # 05 — 개발·시험·빌드·증거 기록 실행 안내
 
-## v0.543 현재 — native 키 실패·경쟁·재시작/실제 생성
+## v0.544 현재 — coherent 실제 공급·관련35파일 회귀
+
+[실제 설치·경계](../../design/runtime-coherent-host-supply-v0544.md)/[증거](../../evidence/runtime-coherent-host-supply-v0544-2026-10-11.json). 관련35파일1,573 수집/실행/통과·fail/error/skip0·same source/unique case/collection-JUnit exact·신규 테스트0다. 전체559파일15,779 수집만/전수 실행0·최종 RC 고정 후 전수 필수다. 새 /tmp DB 종료/자체 잔존0·잘못된 시험명 수집 exit4/실행0 및 build cache 두 실패/private CNI RO-only 분기 시도는 별도 보존·guard 완화/통과 합산0이다.
+
+실제 양 노드699 payload/CLI27·native version/config dump/FD 없는 frontend exit2·layout29·AMD CNI6/원래 자격·키2·installed user/pause RO verifier·original UID 정리 전후 검증을 완료했다. source8 old binding/TLS·사용자/Credit/제품/node 전후는 유지·first whole/native/GPU/정산 수용은 아니다. 다음은 source8→9 replay/old-token/stale-CAS/current와 원래 FD/actual selector/조건부 원복→first whole/GPU·독립 반환/중앙 정산이다.
+
+## v0.543 이력 — native 키 실패·경쟁·재시작/실제 생성
 
 [계약·실제 경계](../../design/runtime-native-journal-key-preparation-v0543.md)/[검증](../../evidence/runtime-native-journal-key-preparation-v0543-2026-10-11.json). 최종 관련11파일348 수집/실행/통과·fail/error/skip0·경고2·139.11초·신규28·source/고유 case/collection-JUnit exact다. installer/content/layout/CNI/bootstrap/kubelet command/CRI origin·launch·provision/원래 자격을 함께 시험했다. 신규 시험은 독립 raw32/mode/loader/비밀 없는 출력·32 경쟁·새 프로세스 재시작·entropy/write/fsync/current drift 거절·부분 보존이다. 새 /tmp DB만 사용·종료/자체 잔존0이다. 집중24/28 중복 합산0·잘못된 경로 수집 exit4/실행0 보존·제품 guard 완화0이다. 전체559파일15,779 **수집만/전수 실행0**·RC 고정 후 전수 필수다.
 

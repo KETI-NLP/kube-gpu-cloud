@@ -1,4 +1,16 @@
-# v0.543 현재 — native journal 키 공식 준비·실제 AMD 생성
+# v0.544 현재 — 최신 실행 코드의 양 노드 오프라인 설치
+
+[실제 설치·경계](runtime-coherent-host-supply-v0544.md)/[최종 검증](../evidence/runtime-coherent-host-supply-v0544-2026-10-11.json). 기준 `16b1a94` / schema062. host536에 없던 image539/preflight540/member541·542를 기존 v6 capsule/공식 installer로 양 노드의 새 불변 prefix에 실제 공급했다. source1492 변경0·기존 native70/SQL·lock63/원본11/동결45/서명 이력·직전 private1373 보존이다. 새 프로필/journal/권위/회계기0·현재 권한/CAS/멱등성/불변 이력/원자 회계·감사와 중앙 usage/release·원장·Credit 경계를 유지한다.
+
+AMD64·ARM64 실제 설치 각각 제품 wheel7/의존31/payload699/CLI27·파일45+manifest1·원래 FD 없는 frontend exit2/config dump/version 검증·디렉터리29를 완료했다. AMD 새 CNI6 최초 공급·원본 Calico 자격 복사0/ADD·DEL0·원래 native 키2는 old prefix에서 재사용/새 생성0이다. 양 노드의 설치된 verifier로 기존 사용자 원문·pause를 RO 검증·operator module overlay/tempfile/재복사/pull/import/이미지 실행0이다. 임시 CPU Pod2/deny-all 정책2 원래 UID 정리·독립 RO 정리 후 동일 payload/inode/SHA와 기존 capsule14/10·AMD source231/old layout29·키2·parent/link/mount·stage 빈 상태를 대조했다.
+
+source4/revision8 공식 TLS GET 및 공식 API/CLI 사용자 Draft1/placement1/Ready scope5/policy2/Credit·제품4 UID/spec/Ready1·Secret hash/API·DB Pod/양 node UID·boot/helper 전후 유지다. same-issuer/key/subject 1시간 fixture 읽기 token2만 발급·제품/Rancher/CNI 자격 회전/RBAC/rollout0이다. 실제 원래 GPU infrastructure process3/Kubernetes binding2·PID1 private socket kernel peer/pidfd를 읽었다. 이 진단 FD는 닫았으며 persistence unit 조회는 같은 authenticated stream이 아니고 원래 native FD lifetime/caller namespace 확보가 아니다. CNI 실행·native daemon/kubelet 신호/BPF·새 group/예약/GPU·수동 DB/보존35DB/old pilot 접촉0이다.
+
+관련35파일 **1,573 수집/실행/통과**·fail/error/skip0·source/고유 case/collection-JUnit exact·새 /tmp DB 종료/자체 잔존0이다. 전체559파일 **15,779 수집만/전수 실행0**이다. 두 빌드 cache 실패·잘못된 시험명 수집 exit4/실행0·private CNI 분기의 첫 RO-only 시도를 보존·통과 합산/guard 완화0이다. 제품 image523/host shadow544/**source8은 old host536에 여전히 bound**·이번 CAS0/새 manifest current 연결 미완료다. 설치 성공을 실제 first whole/GPU/정산 수용으로 해석하지 않는다.
+
+**다음 P1-O3 개발·시험:** 같은 source ID4를 이번 manifest/prefix에 공식 CAS8→9로 연결·exact replay/FIRST/current reopen·old-token/stale-CAS 거절을 시험한다. 새 source/프로젝트로 우회하거나 source 등록을 native 권위로 취급하지 않는다. 남은 독립 Create fixed policy/native CRI·원래 caller incarnation·한 retained original manager/primary/kubelet FD 및 조건부 원복→공식 actual group/Pod selector→checked first whole/Owned다. 효과 직전 current 권한/source/scope/UID/boot/feature·CNI credential/IPAM/log/cache/route/NP 영향을 기존 승인과 대조한다. scope 만료 `2026-10-11T15:08:20.940314Z` 연장0이다. 이어 ARM 원래 CNI·실제 GPU·독립 allocation/fence/raw/headACK/current·적격 물리 반환·기존 중앙 usage/release·원장·Credit 비영 정산/다중 노드→동일 설치 P2 공식 사용자/복구→P3 운영/RC/최종 전수 실행이다. first whole/GPU/반환/정산·첫 배포판 미완료다. 같은 승인 재질의·완료 공급 반복·fixture/GET/ACK/Pod 종료의 권위 해석·Unknown/Credit/slot 강제 해제·선택 기능/종료 조건 축소0이다.
+
+# v0.543 이력 — native journal 키 공식 준비·실제 AMD 생성
 
 [계약·구현](runtime-native-journal-key-preparation-v0543.md)/[검증](../evidence/runtime-native-journal-key-preparation-v0543-2026-10-11.json). 기준 `d2e718f` / schema062. 기존 installer의 명시적 prepare-native-keys는 원래 prefix/manifest/capsule current를 재검사하고 keys0700·독립 raw32 파일2개0600만 exclusive/full write/fsync로 생성한다. 기존/부분 원문 보존·자동 채택/덮어쓰기/재시도0·metadata만 출력·새 profile/journal/권위/회계기0·기존 중앙 usage/release·원장·Credit/current/CAS/native 경계 유지다.
 

@@ -1,6 +1,10 @@
 # 03 — 코드·시험 수정 위치 지도
 
-## v0.543 현재 — 기존 installer native 키 명령
+## v0.544 현재 — 기존 wheel/capsule/installer 재사용
+
+기존 scripts의 build_runtime_daemon_overlay/build_release_wheels/build_runtime_pilot_capsule/install_runtime_pilot_inputs와 fresh release-install probe를 재사용·제품 소스1492 변경0/새 profile·회계기0이다. host536 대비 payload delta는 runtime_image/runtime_gpu_host_execution/runtime_member_resolution/runtime_sandbox_user와 member sandbox/Create recipe 두 모듈이다. 양 노드699 payload actual SHA/CLI27·RO 원래 image 검증·AMD CNI6·layout29·원래 UID 정리를 수용했다. [현재 상태](../../design/status.md)/[계약·검증](../../design/runtime-coherent-host-supply-v0544.md). 관련1,573 통과·전체15,779 수집만·image523/host shadow544/source8 old536 binding·first whole/GPU/정산 미완료다.
+
+## v0.543 이력 — 기존 installer native 키 명령
 
 기존 `scripts/install_runtime_pilot_inputs.py`의 `prepare_native_keys`/명시적 CLI와 신규 `tests/test_runtime_pilot_native_keys.py`다. 원래 prefix/manifest FD·capsule current/독립 raw32·exclusive write/fsync/반환 전 양 파일 재검사를 구현했다. 기존 `runtime_bootstrap.key_at` 형식만 연결·source 키/프로필/journal/권위/회계 경로 변경0이다. [최신 상태](../../design/status.md)/[계약·검증](../../design/runtime-native-journal-key-preparation-v0543.md). 관련348 실행/통과·신규28·전체15,779 수집만·실제 AMD 키2 생성·독립 RO/원래 UID 정리·image523/host536/source8 유지·coherent code539..543 미설치다.
 
