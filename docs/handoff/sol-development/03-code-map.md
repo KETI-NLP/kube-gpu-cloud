@@ -1,6 +1,14 @@
 # 03 — 코드·시험 수정 위치 지도
 
-## v0.546 현재 — 기존 installer만 재사용
+## v0.547 현재 — 기존 실행 코드의 CDI 비교 연결
+
+[구현·경계](../../design/runtime-cdi-create-policy-v0547.md)/[검증](../../evidence/runtime-cdi-create-policy-v0547-2026-10-11.json). 신규 packages/agent/src/gpu_platform_agent/runtime_cdi_annotations.py는 순수 declaration/residue만 제공한다. 기존 runtime_gpu_host_execution._rpc_inputs/_independent_inputs/check_deferred_create에 연결하며 tests/test_runtime_cdi_annotations.py 신규58개가 있다. device_uuids=None 기존 signature는 유지하되 CDI-no-plan은 거절한다. source1494 중 기존 실행1 변경·신규2·기존1491 보존이다.
+
+최종 관련28파일 **1,405 수집/실행/통과**·신규58 포함·실패/오류/skip0·동일 최종 source/고유 case/collection-JUnit exact다. 겹치지 않는 두 실행은 507통과(578.00초·경고2)와 898통과(595.72초·경고2)다. 전체560파일 **15,837 수집만/전수 실행0**·이전 실패/중복 통과 합산0이다. SQL001..062/uv.lock63/native70/원본11/동결45/서명 이력·직전 private1895를 보존했다.
+
+**다음 개발·시험:** P1-O3 남은 독립 Create fixed/native 입력·ARM source/infrastructure·원래 caller incarnation·한 retained original manager/primary/kubelet FD lifetime 및 조건부 원복을 연결한다. 새 CDI 구현을 포함한 coherent 설치/source current를 실제 효과 전에 확인→공식 actual group/Pod selector와 checked first whole/Owned→실제 GPU·독립 allocation/fence/raw/headACK/current·적격 물리 반환·기존 중앙 비영 정산/다중 노드다. 이어 같은 설치 P2 사용자·복구→P3 운영/runbook·RC/최종 전수 실행이다. image523/host544 payload699/source9 유지·새547 코드 미설치·첫 whole/GPU/반환/정산/첫 배포판 미완료다. 이미 공급한 CNI/키/archive 반복·같은 승인 재질의·Unknown/Credit/slot 강제 해제0이다. 효과 직전 현재 환경·권한·scope·UID/boot/source와 영향 범위를 기존 승인과 재대조한다.
+
+## v0.546 이력 — 기존 installer만 재사용
 
 [실제 준비](../../design/runtime-arm-native-input-preparation-v0546.md)/[증거](../../evidence/runtime-arm-native-input-preparation-v0546-2026-10-11.json). 제품 source1492 변경0·기존 `scripts/install_runtime_pilot_inputs.py`의 prepare-cni/prepare-native-keys·원래 loader/CLI/AuthorityRemote를 그대로 사용했다. ARM CNI6/키2 실제 생성·독립 RO 검증·원래 UID 정리 완료·새 profile/journal/권위/회계기0다. `runtime_cri_wire.create_opaque`는 기존 frozen proto의 `CDI_devices`와 annotation을 보존한다. 실제 CDI dual 방식의 request UUID 비교 연결은 다음 구현이며 수신 packet을 독립 정책으로 채택하지 않는다. 다음 P1-O3 개발·시험은 실제 CDI-only(annotations+CRI) 설정에 맞는 독립 Create 검증 연결이다. 독립 승인 device 목록과 일치하는 UUID annotation만 비교하고 원래 전체 wire/S1/current/native·중앙 usage/release·원장·Credit를 유지한다. 이어 ARM source/infrastructure·원래 caller incarnation·한 retained original manager/primary/kubelet FD와 조건부 원복→공식 actual group/Pod selector→checked first whole/Owned→실제 GPU·독립 allocation/fence/raw/headACK/current·적격 반환·비영 정산/다중 노드다. 동일 설치 P2 사용자·복구→P3 운영/RC/최종 전수 실행 순서와 첫 배포판 종료 조건을 유지한다.
 

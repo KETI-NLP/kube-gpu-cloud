@@ -1,6 +1,14 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
-## v0.546 현재 — P1-O3 ARM CNI·키 준비 완료
+## v0.547 현재 — P1-O3 CDI 독립 비교 완료·실제 실행 미완료
+
+[구현·경계](../../design/runtime-cdi-create-policy-v0547.md)/[검증](../../evidence/runtime-cdi-create-policy-v0547-2026-10-11.json). 직전 다음 작업이었던 독립 CDI Create 연결은 구현·경쟁/ACK 유실/재시작/거절 회귀까지 완료했다. 실제 plugin GET는 호환성 입력이며 allocation/fence/물리 반환 권위가 아니다. 아래 과거 버전의 다음 작업을 그대로 반복하지 않는다. P1 전체 및 첫 배포판 완료로 표시하지 않는다.
+
+최종 관련28파일 **1,405 수집/실행/통과**·신규58 포함·실패/오류/skip0·동일 최종 source/고유 case/collection-JUnit exact다. 겹치지 않는 두 실행은 507통과(578.00초·경고2)와 898통과(595.72초·경고2)다. 전체560파일 **15,837 수집만/전수 실행0**·이전 실패/중복 통과 합산0이다. SQL001..062/uv.lock63/native70/원본11/동결45/서명 이력·직전 private1895를 보존했다.
+
+**다음 개발·시험:** P1-O3 남은 독립 Create fixed/native 입력·ARM source/infrastructure·원래 caller incarnation·한 retained original manager/primary/kubelet FD lifetime 및 조건부 원복을 연결한다. 새 CDI 구현을 포함한 coherent 설치/source current를 실제 효과 전에 확인→공식 actual group/Pod selector와 checked first whole/Owned→실제 GPU·독립 allocation/fence/raw/headACK/current·적격 물리 반환·기존 중앙 비영 정산/다중 노드다. 이어 같은 설치 P2 사용자·복구→P3 운영/runbook·RC/최종 전수 실행이다. image523/host544 payload699/source9 유지·새547 코드 미설치·첫 whole/GPU/반환/정산/첫 배포판 미완료다. 이미 공급한 CNI/키/archive 반복·같은 승인 재질의·Unknown/Credit/slot 강제 해제0이다. 효과 직전 현재 환경·권한·scope·UID/boot/source와 영향 범위를 기존 승인과 재대조한다.
+
+## v0.546 이력 — P1-O3 ARM CNI·키 준비 완료
 
 [실제 준비·경계](../../design/runtime-arm-native-input-preparation-v0546.md)/[검증](../../evidence/runtime-arm-native-input-preparation-v0546-2026-10-11.json). 기준 `3393465` / schema062. 기존 host544 ARM prefix에 공식 installer로 CNI ELF5/config1·native journal 키2를 최초 공급했다. 원본 CNI 자격 복사/ADD·DEL/native daemon/GPU0·키 원문 export0·새 source/CAS0다. 원래 UID 임시 CPU Pod1/deny-all 정책1 정리·실제 부재·독립 RO inode/full SHA·capsule11/layout29/old layout29/user archive/parent·link pin 보존을 확인했다. AMD source9 네 개의 공식 TLS current·제품4/Secret/API·DB Pod/양 node·helper·기존 공식 사용자 Draft1/placement1/Ready scope5/policy2/Credit 유지다. 사용자 읽기는 공급 후와 직전545 읽기의 대조이며 이번 공급 전 사용자 읽기라고 표시하지 않는다.
 

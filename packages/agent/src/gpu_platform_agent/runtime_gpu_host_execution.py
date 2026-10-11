@@ -157,7 +157,7 @@ def _rpc_policy(target, raw):
     )
 
 
-def _rpc_inputs(rpc, *, pod_uid):
+def _rpc_inputs(rpc, *, pod_uid, device_uuids=None):
     """Pure original RPC policy checks; no member lookup, file or native I/O.
 
     A caller-selected Pod UID is only a deny-only declaration here. Actual
@@ -181,6 +181,7 @@ def _rpc_inputs(rpc, *, pod_uid):
             )
             + (" request_custody" if "request_custody" in rpc else "")
             + (" termination_mount" if "termination_mount" in rpc else "")
+            + (" cdi_annotations" if "cdi_annotations" in rpc else "")
             + (" kubelet_annotations" if "kubelet_annotations" in rpc else ""),
         )
         if "request_custody" in rpc:
@@ -223,6 +224,12 @@ def _rpc_inputs(rpc, *, pod_uid):
             check(deferred and rpc.get("request_custody") == CRI_CUSTODY)
             approved = _opaque(rpc["create_opaque_base64"])
             check(residue(approved, rpc["termination_mount"], pod_uid, approved=True) == approved)
+        if "cdi_annotations" in rpc:
+            from gpu_platform_agent.runtime_cdi_annotations import declaration as cdi_policy
+            from gpu_platform_agent.runtime_host_cri_custody import PROFILE as CRI_CUSTODY
+
+            check(deferred and rpc.get("request_custody") == CRI_CUSTODY)
+            cdi_policy(rpc["cdi_annotations"], _opaque(rpc["create_opaque_base64"]), device_uuids)
         for raw, name in wires:
             assert raw is not None
             sha(rpc[name])
@@ -354,7 +361,9 @@ def _independent_inputs(value, *, pod_uid):
     check(type(majors) is list and majors and all(type(v) is int and 0 < v < 2**32 for v in majors))
     check(majors == sorted(set(majors)))
     rpc = value["rpc"]
-    sandbox_raw, template_raw, deferred_run, deferred = _rpc_inputs(rpc, pod_uid=pod_uid)
+    sandbox_raw, template_raw, deferred_run, deferred = _rpc_inputs(
+        rpc, pod_uid=pod_uid, device_uuids=value["allocation_plan"]["device_uuids"]
+    )
     return mapping, sandbox_raw, template_raw, deferred_run, deferred
 
 
@@ -721,6 +730,15 @@ class OriginalGPUHostExecution:
                 from gpu_platform_agent.runtime_termination_mount import residue
 
                 actual = residue(request, rpc["termination_mount"], self.target.pod_uid)
+            if "cdi_annotations" in rpc:
+                from gpu_platform_agent.runtime_cdi_annotations import residue as cdi_residue
+
+                actual = cdi_residue(
+                    actual,
+                    rpc["cdi_annotations"],
+                    _opaque(rpc["create_opaque_base64"]),
+                    self.value["allocation_plan"]["device_uuids"],
+                )
             check(actual == _opaque(rpc["create_opaque_base64"]))
             parsed.ClearField("pod_sandbox_id")
             return parsed.SerializeToString(deterministic=True)
