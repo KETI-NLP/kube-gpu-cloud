@@ -6,6 +6,8 @@ still decide admission. No RPC, I/O, source/profile, journal or accounting.
 """
 
 import base64
+import ipaddress
+import json
 import re
 
 from google.protobuf.descriptor import FieldDescriptor as FD
@@ -98,6 +100,108 @@ def sandbox_policy(config):
 def create_policy(config):
     """Independent ContainerConfig residue only, with no CID/sandbox/program."""
     return _encode(config, create=True)
+
+
+def user_kubelet_fields(facts):
+    """Independent v1.35.5 inputs for the existing single engine compiler.
+
+    No Pod/CRI discovery or permission. The operator supplies namespace,
+    centrally approved UID/GID, effective DNS and original kubelet-root CPU
+    observations. Original full-wire/current/central/native checks still apply.
+    Only the compiler's existing fsGroup==GID, absent AppArmor declaration,
+    RuntimeDefault seccomp, private namespaces and first scratch mount fit.
+    DNS configurations requiring kubelet limit truncation fail, not broaden.
+    """
+    try:
+        shape(
+            facts,
+            "version run_as_user run_as_group namespace thermal_throttle_cpus "
+            "cluster_dns cluster_domain host_searches selinux_enabled",
+        )
+        require(facts["version"] == "v1.35.5+rke2r2")
+        uid, gid = facts["run_as_user"], facts["run_as_group"]
+        require(all(type(v) is int and 1 <= v < 2**32 - 1 for v in (uid, gid)))
+        namespace, domain = facts["namespace"], facts["cluster_domain"]
+        require(type(namespace) is str and len(namespace) <= 63)
+        require(re.fullmatch(r"[a-z0-9](?:[-a-z0-9]*[a-z0-9])?", namespace) is not None)
+        require(type(domain) is str and 1 <= len(domain) <= 253)
+
+        def search_name(value):
+            require(type(value) is str and 1 <= len(value) <= 253)
+            if value == ".":
+                return
+            for label in (value[:-1] if value.endswith(".") else value).split("."):
+                require(1 <= len(label) <= 63)
+                require(re.fullmatch(r"[a-zA-Z0-9](?:[-a-zA-Z0-9]*[a-zA-Z0-9])?", label))
+
+        search_name(domain)
+        require(domain != "." and not domain.endswith("."))
+        servers, host = facts["cluster_dns"], facts["host_searches"]
+        require(type(servers) is list and 1 <= len(servers) <= 3)
+        for server in servers:
+            require(type(server) is str and "%" not in server)
+            require(str(ipaddress.ip_address(server)) == server)
+        require(type(host) is list and len(host) <= 32)
+        searches = []
+        for value in [namespace + ".svc." + domain, "svc." + domain, domain, *host]:
+            search_name(value)
+            if value not in searches:
+                searches.append(value)
+        require(len(searches) <= 32 and len(" ".join(searches)) <= 2048)
+        cpus = facts["thermal_throttle_cpus"]
+        require(type(cpus) is list and len(cpus) <= 4096)
+        require(all(type(cpu) is int and 0 <= cpu < 4096 for cpu in cpus))
+        require(cpus == sorted(set(cpus)))
+        require(type(facts["selinux_enabled"]) is bool)
+        common = dict(
+            run_as_user=dict(value=uid),
+            run_as_group=dict(value=gid),
+            supplemental_groups=[gid],
+            namespace_options=dict(pid=1),
+            seccomp=dict(profile_type=0),
+        )
+        # Absence is not Unconfined: kubelet GetProfile(nil) emits no AppArmor
+        # fields; the original managed OCI renderer retains its security gate.
+        create = common | dict(
+            capabilities=dict(drop_capabilities=["ALL"]),
+            no_new_privs=True,
+            readonly_rootfs=True,
+            masked_paths=[
+                "/proc/asound",
+                "/proc/acpi",
+                "/proc/interrupts",
+                "/proc/kcore",
+                "/proc/keys",
+                "/proc/latency_stats",
+                "/proc/timer_list",
+                "/proc/timer_stats",
+                "/proc/sched_debug",
+                "/proc/scsi",
+                "/sys/firmware",
+                "/sys/devices/virtual/powercap",
+            ]
+            + [f"/sys/devices/system/cpu/cpu{cpu}/thermal_throttle" for cpu in cpus],
+            readonly_paths=[
+                "/proc/bus",
+                "/proc/fs",
+                "/proc/irq",
+                "/proc/sys",
+                "/proc/sysrq-trigger",
+            ],
+        )
+        result = dict(
+            sandbox_security=common,
+            create_security=create,
+            dns_config=dict(servers=list(servers), searches=searches, options=["ndots:5"]),
+            mounts=[
+                dict(container_path=p, selinux_relabel=facts["selinux_enabled"])
+                for p in ["/tmp", "/etc/hosts", "/dev/termination-log"]
+            ],
+        )
+        # Return independently detached policy dictionaries, never shared state.
+        return json.loads(canonical(result))
+    except Exception:
+        raise ValueError("RuntimeIndependentUserKubeletFieldsRejected") from None
 
 
 def guaranteed_resources(cpu_milli, memory_bytes, kubelet):

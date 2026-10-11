@@ -17,6 +17,7 @@ from gpu_platform_evidence.runtime_cri_policy import (
     create_policy,
     guaranteed_resources,
     sandbox_policy,
+    user_kubelet_fields,
 )
 
 from gpu_platform_agent.runtime_application_namespaces import check_application_namespace_abi
@@ -117,6 +118,29 @@ def prepare_resource_template(document, kubelet):
     return prepare_template(document)
 
 
+def prepare_kubelet_template(document, facts):
+    """Fill explicitly empty security/DNS/mount slots, not existing policy.
+
+    Only independently authored inputs enter the original compiler. Namespace
+    must match the operator's original execution declaration; actual central
+    UID/GID/template/graph and full CRI gates remain subsequent admission.
+    """
+    document, _ = _template(document)
+    execution = document["execution"]
+    check("member_selector" not in execution and "pod_name" not in execution["rpc"])
+    fields = user_kubelet_fields(facts)
+    check(facts["namespace"] == execution["kubernetes"]["namespace"])
+    for name in ("sandbox_config", "create_config"):
+        check(document[name]["linux"]["security_context"] == {})
+    check(document["sandbox_config"]["dns_config"] == {})
+    check(document["create_config"]["mounts"] == [])
+    document["sandbox_config"]["linux"]["security_context"] = fields["sandbox_security"]
+    document["create_config"]["linux"]["security_context"] = fields["create_security"]
+    document["sandbox_config"]["dns_config"] = fields["dns_config"]
+    document["create_config"]["mounts"] = fields["mounts"]
+    return prepare_template(document)
+
+
 def complete_template(document, member):
     """Attach only the actual selector/name, then recompile/recheck everything.
 
@@ -132,7 +156,9 @@ def complete_template(document, member):
     return compile_member(document["execution"], **args)
 
 
-def publish(template, output, *, prepare=False, member=None, kubelet_resources=None):
+def publish(
+    template, output, *, prepare=False, member=None, kubelet_resources=None, kubelet_inputs=None
+):
     """Original private FD custody and existing atomic export; never overwrite.
 
     This writes an unbound operator artifact only, not a journal or authority.
@@ -146,6 +172,7 @@ def publish(template, output, *, prepare=False, member=None, kubelet_resources=N
 
     check(type(prepare) is bool and not (prepare and member is not None))
     check(kubelet_resources is None or prepare)
+    check(kubelet_inputs is None or (prepare and kubelet_resources is None))
     path_parts(output)
     parent, leaf = output.rsplit("/", 1)
     with ExitStack() as stack:
@@ -154,7 +181,12 @@ def publish(template, output, *, prepare=False, member=None, kubelet_resources=N
             custody.retain(template, 16 * 1048576), "independent member template"
         )
         if prepare:
-            if kubelet_resources is None:
+            if kubelet_inputs is not None:
+                facts = decode_json(
+                    custody.retain(kubelet_inputs, 65536), "independent kubelet fields"
+                )
+                result = prepare_kubelet_template(document, facts)
+            elif kubelet_resources is None:
                 result = prepare_template(document)
             else:
                 facts = decode_json(
@@ -198,7 +230,9 @@ def main(argv=None):
     stage = parser.add_mutually_exclusive_group()
     stage.add_argument("--prepare", action="store_true")
     stage.add_argument("--member", help="Private actual member_selector/pod_name file")
-    parser.add_argument("--kubelet-resources", help="Private independent facts; --prepare only")
+    inputs = parser.add_mutually_exclusive_group()
+    inputs.add_argument("--kubelet-resources", help="Private independent facts; --prepare only")
+    inputs.add_argument("--kubelet-inputs", help="Private security/DNS/mount facts; --prepare only")
     args = parser.parse_args(argv)
     try:
         result = publish(
@@ -207,6 +241,7 @@ def main(argv=None):
             prepare=args.prepare,
             member=args.member,
             kubelet_resources=args.kubelet_resources,
+            kubelet_inputs=args.kubelet_inputs,
         )
     except Exception:
         # Do not echo private declarations/config/env/paths or partial bytes.
