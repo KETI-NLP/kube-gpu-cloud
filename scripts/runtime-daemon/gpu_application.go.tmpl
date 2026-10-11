@@ -1,0 +1,147 @@
+// Original application serialization glue, compiled as an overlay extension.
+// The frozen native sources are unchanged. No allocation/fence/accounting grant.
+package ociproducer
+
+import (
+ "bytes"
+ "context"
+ "crypto/sha256"
+ "encoding/hex"
+ "encoding/json"
+ "reflect"
+ goruntime "runtime"
+
+ "github.com/containerd/containerd/api/types/runc/options"
+ containerd "github.com/containerd/containerd/v2/client"
+ "github.com/containerd/containerd/v2/core/containers"
+ "github.com/containerd/containerd/v2/pkg/namespaces"
+ "github.com/containerd/typeurl/v2"
+ imagespec "github.com/opencontainers/image-spec/specs-go/v1"
+ "github.com/opencontainers/runtime-spec/specs-go"
+ "google.golang.org/protobuf/proto"
+ "google.golang.org/protobuf/types/known/anypb"
+ "gpu-platform-runtime-native/crihook"
+ "gpu-platform-runtime-native/installed"
+)
+
+// GPUApplicationOCI holds the ORIGINAL reply bytes, not a default/CDI spec.
+// It remains pre-store metadata; the existing full post-store handoff is required.
+type GPUApplicationOCI struct {
+ raw []byte
+ cid, sandboxID, url string
+ options *options.Options
+ current func() error
+ close func()
+ closed bool
+}
+
+// Match the existing pinned transport's canonical JSON (no HTML escaping).
+// Do not hash json.Marshal's different spelling of otherwise identical input.
+func originalGPUQueryBytes(query map[string]interface{}) ([]byte,error) {
+ var out bytes.Buffer
+ encoder:=json.NewEncoder(&out);encoder.SetEscapeHTML(false)
+ if encoder.Encode(query)!=nil{return nil,rejected}
+ return bytes.TrimSuffix(out.Bytes(),[]byte{'\n'}),nil
+}
+
+// Only the bounded metadata connection is closed; not original store/native
+// resources, nor a release/rollback. Original source latches remain preserved.
+func (o *GPUApplicationOCI) Close() { if o!=nil && !o.closed {o.closed=true;if o.close!=nil{o.close()}} }
+
+func (o *GPUApplicationOCI) Spec() (*specs.Spec, error) {
+ if o == nil || len(o.raw)==0 { return nil,rejected }
+ var s specs.Spec
+ if json.Unmarshal(o.raw,&s)!=nil || s.Process==nil || s.Linux==nil || s.Root==nil || !s.Root.Readonly { return nil,rejected }
+ return &s,nil // Detached status view; NEVER used to marshal the store input.
+}
+
+func (o *GPUApplicationOCI) check(ctx context.Context,c *containers.Container,stored bool) (err error) {
+ defer func(){if recover()!=nil {err=rejected}}()
+ if o==nil || o.closed || ctx==nil || ctx.Err()!=nil || c==nil || c.ID!=o.cid || c.SandboxID!=o.sandboxID || c.Runtime.Name!=crihook.OriginalRuntime || c.Labels["io.cri-containerd.kind"]!="container" {return rejected}
+ ns,err:=namespaces.NamespaceRequired(ctx)
+ if err!=nil || ns!="k8s.io" {return rejected}
+ decoded:=new(options.Options)
+ if c.Runtime.Options==nil || len(c.Runtime.Options.GetValue())>32768 || typeurl.UnmarshalTo(c.Runtime.Options,decoded)!=nil || !proto.Equal(decoded,o.options) {return rejected}
+ if stored {
+  if c.Spec==nil || c.Spec.GetTypeUrl()!=o.url || !bytes.Equal(c.Spec.GetValue(),o.raw) {return rejected}
+ } else if c.Spec!=nil {return rejected}
+ if o.current==nil || o.current()!=nil || ctx.Err()!=nil {return rejected}
+ return nil
+}
+
+// Before NRI, install exact original bytes. No re-encoding or foreign replacement.
+func (o *GPUApplicationOCI) Install() containerd.NewContainerOpts {
+ return func(ctx context.Context,_ *containerd.Client,c *containers.Container) error {
+  if err:=o.check(ctx,c,false);err!=nil{return err}
+  c.Spec=&anypb.Any{TypeUrl:o.url,Value:append([]byte(nil),o.raw...)}
+  return nil
+ }
+}
+
+// After NRI and before snapshot/store: drift is rejected, NEVER repaired.
+func (o *GPUApplicationOCI) Verify() containerd.NewContainerOpts {
+ return func(ctx context.Context,_ *containerd.Client,c *containers.Container) error {return o.check(ctx,c,true)}
+}
+
+func originalGPUBytes(raw []byte,cid,sandboxID string,policy crihook.OriginalCreatePolicy,current func() error) (*GPUApplicationOCI,error) {
+ if !containerPattern.MatchString(cid) || !containerPattern.MatchString(sandboxID) || cid==sandboxID || policy.Role!=crihook.GPUApplication || crihook.ValidateOriginalPolicy(policy)!=nil || len(raw)==0 || len(raw)>32768 || !json.Valid(raw) || current==nil {return nil,rejected}
+ url,err:=typeurl.TypeURL(&specs.Spec{})
+ if err!=nil{return nil,rejected}
+ o:=&GPUApplicationOCI{raw:append([]byte(nil),raw...),cid:cid,sandboxID:sandboxID,url:url,options:proto.Clone(policy.Options).(*options.Options),current:current}
+ if _,err=o.Spec();err!=nil{return nil,rejected}
+ return o,nil
+}
+
+// Same original SandboxStore/CNI, image descriptor/config, full Create SHA and
+// existing installer-pinned peer. No CPU program/source fallback or CDI input.
+func FetchOriginalGPUApplication(ctx context.Context,root,cid,sandboxID,podUID,createSHA string,policy crihook.OriginalCreatePolicy,store OriginalSandboxPreparationStore,image imagespec.Image,networkNamespace string,target imagespec.Descriptor,configDigest string,security json.RawMessage) (*GPUApplicationOCI,error) {
+ if ctx==nil || ctx.Err()!=nil || policy.Role!=crihook.GPUApplication || crihook.ValidateOriginalPolicy(policy)!=nil || !containerPattern.MatchString(cid) || !containerPattern.MatchString(createSHA) || image.OS!="linux" || image.Architecture!=goruntime.GOARCH || len(image.Config.Volumes)!=0 {return nil,rejected}
+ identity,err:=originalImageIdentity(image,target,configDigest)
+ if err!=nil{return nil,rejected}
+ user,processUser,err:=originalUserIdentity(image.Config.User,security)
+ // GPU execution has explicit binding UID/GID; never adopt legacy CPU UID0.
+ if err!=nil || user==nil || processUser==nil || user["run_as_user"]==nil || user["run_as_group"]==nil || len(user["supplemental_groups"].([]int64))!=0 {return nil,rejected}
+ state:=&originalNetworkState{store:store,cid:sandboxID,podUID:podUID,network:networkNamespace,policy:policy}
+ receipt,err:=state.read(ctx)
+ if err!=nil{return nil,rejected}
+ current:=func() error {
+  next,err:=state.read(ctx)
+  if err!=nil || !reflect.DeepEqual(next,receipt) {return rejected}
+  return nil
+ }
+ conn,err:=installed.OpenEnrollmentPinned(ctx,root+"/enrollment","k8s.io",podUID)
+ if err!=nil{return nil,rejected}
+ retained:=false
+ defer func(){if !retained {conn.Close()}}()
+ member,err:=conn.SandboxMemberReference()
+ if err!=nil || current()!=nil{return nil,rejected}
+ query:=map[string]interface{}{"profile":enrollmentProfile,"operation":"original-oci","namespace":"k8s.io","container_id":cid,"pod_uid":podUID,"original_network":receipt,"original_image":identity,"original_user":user,"original_create":map[string]interface{}{"request_sha256":createSHA}}
+ encoded,err:=originalGPUQueryBytes(query)
+ if err!=nil{return nil,rejected}
+ hash:=sha256.Sum256(encoded)
+ reply,err:=conn.Exchange(ctx,query,65536)
+ if err!=nil || ctx.Err()!=nil{return nil,rejected}
+ raw,err:=originalSandboxReplyBytes(reply,hex.EncodeToString(hash[:]),cid,member)
+ if err!=nil || current()!=nil{return nil,rejected}
+ o,err:=originalGPUBytes(raw,cid,sandboxID,policy,current)
+ if err!=nil{return nil,rejected}
+ s,err:=o.Spec()
+ if err!=nil || s.Process.User.UID!=processUser.UID || s.Process.User.GID!=processUser.GID || len(s.Process.User.AdditionalGids)!=0 || s.Process.User.Username!="" {return nil,rejected}
+ count:=0
+ for _,ns:=range s.Linux.Namespaces {if ns.Type==specs.NetworkNamespace {count++;if ns.Path!=networkNamespace{return nil,rejected}}}
+ if count!=1{return nil,rejected}
+ // Retain the SAME pinned connection through every store option. Each exact
+ // replay also rechecks Python's current Create/central/program/environment,
+ // not just the local sandbox metadata. No record reopen/adoption or retry.
+ o.current=func() error {
+  if current()!=nil{return rejected}
+  reply,err:=conn.Exchange(ctx,query,65536)
+  if err!=nil{return rejected}
+  next,err:=originalSandboxReplyBytes(reply,hex.EncodeToString(hash[:]),cid,member)
+  if err!=nil || !bytes.Equal(next,raw) || current()!=nil{return rejected}
+  return nil
+ }
+ o.close=conn.Close
+ retained=true
+ return o,nil
+}

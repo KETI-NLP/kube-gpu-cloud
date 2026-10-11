@@ -1,0 +1,63 @@
+// TEST driver: original store/image/central/native rights are fixture inputs.
+// Real Go/Python pinned kernel transport and real NewContainerOpts only.
+package main
+
+import (
+ "bufio"
+ "context"
+ "crypto/sha256"
+ "encoding/hex"
+ "encoding/json"
+ "os"
+
+ "github.com/containerd/containerd/api/types/runc/options"
+ "github.com/containerd/containerd/v2/core/containers"
+ "github.com/containerd/containerd/v2/core/sandbox"
+ "github.com/containerd/containerd/v2/pkg/namespaces"
+ "github.com/containerd/typeurl/v2"
+ imagespec "github.com/opencontainers/image-spec/specs-go/v1"
+ "gpu-platform-runtime-native/crihook"
+ "gpu-platform-runtime-native/ociproducer"
+)
+
+type testAny struct{raw []byte}
+func (a testAny)GetTypeUrl()string{return "github.com/containerd/cri/pkg/store/sandbox/Metadata"}
+func (a testAny)GetValue()[]byte{return a.raw}
+type testStore struct{value sandbox.Sandbox}
+func (s *testStore)Get(context.Context,string)(sandbox.Sandbox,error){return s.value,nil}
+func identity(a typeurl.Any)interface{}{if a==nil{return nil};h:=sha256.Sum256(a.GetValue());return map[string]interface{}{"type":a.GetTypeUrl(),"sha256":hex.EncodeToString(h[:])}}
+
+func main(){
+ out:=json.NewEncoder(os.Stdout);out.Encode(map[string]interface{}{"ready":true})
+ scanner:=bufio.NewScanner(os.Stdin);scanner.Buffer(make([]byte,4096),1048576)
+ var store testStore;var q map[string]string;var image imagespec.Image;var target imagespec.Descriptor
+ policy:=crihook.OriginalCreatePolicy{Role:crihook.GPUApplication,Options:&options.Options{BinaryName:"/usr/bin/gpu-platform-runtime-cri",Root:"/run/gp-fixture"}}
+ encoded,_:=typeurl.MarshalAny(policy.Options)
+ for scanner.Scan(){
+  var next map[string]string
+  if json.Unmarshal(scanner.Bytes(),&next)!=nil{out.Encode(map[string]bool{"rejected":true});continue}
+  if next["operation"]=="prepare"{
+   q=next
+   if json.Unmarshal([]byte(q["image"]),&image)!=nil || json.Unmarshal([]byte(q["target"]),&target)!=nil{out.Encode(map[string]bool{"rejected":true});continue}
+   metadata:=[]byte(q["metadata"])
+   store.value=sandbox.Sandbox{ID:q["sandbox_id"],Runtime:sandbox.RuntimeOpts{Name:crihook.OriginalRuntime,Options:encoded},Sandboxer:"podsandbox",Extensions:map[string]typeurl.Any{"io.cri-containerd.sandbox.metadata":testAny{metadata}}}
+   b:=store.value
+   raw,_:=json.Marshal(map[string]interface{}{"id":b.ID,"runtime":b.Runtime.Name,"runtime_options":identity(b.Runtime.Options),"spec":nil,"labels":b.Labels,"sandboxer":b.Sandboxer,"created_at":b.CreatedAt,"updated_at":b.UpdatedAt,"extensions":map[string]interface{}{"io.cri-containerd.sandbox.metadata":identity(b.Extensions["io.cri-containerd.sandbox.metadata"])}})
+   h:=sha256.Sum256(raw)
+   out.Encode(map[string]interface{}{"network":map[string]interface{}{"profile":"gpu-platform-original-sandbox-network/v1","namespace":"k8s.io","container_id":q["sandbox_id"],"runtime":b.Runtime.Name,"pod_namespace":q["pod_namespace"],"pod_name":q["pod_name"],"pod_uid":q["pod_uid"],"network_namespace":q["network"],"sandbox_record_sha256":hex.EncodeToString(h[:])}})
+   continue
+  }
+  ctx,cancel:=context.WithCancel(namespaces.WithNamespace(context.Background(),"k8s.io"))
+  o,err:=ociproducer.FetchOriginalGPUApplication(ctx,q["root"],q["cid"],q["sandbox_id"],q["pod_uid"],q["request_sha256"],policy,&store,image,q["network"],target,q["config_digest"],json.RawMessage(q["security"]))
+  if err!=nil{cancel();out.Encode(map[string]bool{"rejected":true});continue}
+  c:=&containers.Container{ID:q["cid"],SandboxID:q["sandbox_id"],Runtime:containers.RuntimeInfo{Name:crihook.OriginalRuntime,Options:encoded},Labels:map[string]string{"io.cri-containerd.kind":"container"}}
+  err=o.Install()(ctx,nil,c)
+  if next["drift"]=="store"{store.value.Labels=map[string]string{"TEST":"drift"}}
+  if next["drift"]=="spec"{c.Spec=testAny{[]byte("{}")}}
+  if err==nil{err=o.Verify()(ctx,nil,c)}
+  if err==nil{err=o.Verify()(ctx,nil,c)}
+  digest:="";if c.Spec!=nil{h:=sha256.Sum256(c.Spec.GetValue());digest=hex.EncodeToString(h[:])}
+  o.Close();cancel()
+  out.Encode(map[string]interface{}{"rejected":err!=nil,"spec_sha256":digest})
+ }
+}

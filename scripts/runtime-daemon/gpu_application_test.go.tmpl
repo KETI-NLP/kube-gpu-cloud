@@ -1,0 +1,123 @@
+// TEST original store/current ports only; actual NewContainerOpts and protobuf.
+package ociproducer
+
+import (
+ "bytes"
+ "context"
+ "encoding/json"
+ "errors"
+ "strings"
+ "sync"
+ "testing"
+
+ "github.com/containerd/containerd/api/types/runc/options"
+ containerd "github.com/containerd/containerd/v2/client"
+ "github.com/containerd/containerd/v2/core/containers"
+ "github.com/containerd/containerd/v2/core/leases"
+ "github.com/containerd/containerd/v2/pkg/namespaces"
+ "github.com/containerd/typeurl/v2"
+ "google.golang.org/protobuf/types/known/anypb"
+ "gpu-platform-runtime-native/crihook"
+)
+
+func gpuFixture(t *testing.T) (*GPUApplicationOCI,context.Context,*containers.Container,[]byte) {
+ t.Helper()
+ raw:=[]byte(`{ "ociVersion":"1.0.2","root":{"path":"rootfs","readonly":true},"process":{"user":{"uid":10001,"gid":10001}},"linux":{} }`)
+ p:=crihook.OriginalCreatePolicy{Role:crihook.GPUApplication,Options:&options.Options{BinaryName:"/usr/bin/gpu-platform-runtime-cri",Root:"/run/gp-fixture"}}
+ cid,sandbox:=strings.Repeat("a",64),strings.Repeat("b",64)
+ o,err:=originalGPUBytes(raw,cid,sandbox,p,func()error{return nil});if err!=nil{t.Fatal(err)}
+ encoded,_:=typeurl.MarshalAny(p.Options)
+ c:=&containers.Container{ID:cid,SandboxID:sandbox,Runtime:containers.RuntimeInfo{Name:crihook.OriginalRuntime,Options:encoded},Labels:map[string]string{"io.cri-containerd.kind":"container"}}
+ return o,namespaces.WithNamespace(context.Background(),"k8s.io"),c,raw
+}
+
+func TestOriginalGPUQueryHashUsesSamePinnedCanonicalSpelling(t *testing.T){
+ raw,err:=originalGPUQueryBytes(map[string]interface{}{"image_user":"<test>&","profile":"original"})
+ if err!=nil || string(raw)!=`{"image_user":"<test>&","profile":"original"}`{t.Fatal("query hash differs from actual pinned canonical wire")}
+}
+
+func TestOriginalGPUInstallsExactRawBeforeNRIAndNeverRepairsDrift(t *testing.T) {
+ for _,bad:=range []string{"valid","semantic-remarshal","raw","type","nil","ID","sandbox","runtime","options","kind","namespace","cancelled","current","closed"} {
+  t.Run(bad,func(t *testing.T){
+   o,ctx,c,raw:=gpuFixture(t)
+   if err:=o.Install()(ctx,nil,c);err!=nil{t.Fatal(err)}
+   if !bytes.Equal(c.Spec.GetValue(),raw){t.Fatal("original bytes rewritten")}
+   switch bad {
+   case "semantic-remarshal":s,_:=o.Spec();next,_:=json.Marshal(s);c.Spec=&anypb.Any{TypeUrl:o.url,Value:next}
+   case "raw":c.Spec=&anypb.Any{TypeUrl:o.url,Value:[]byte("{}")}
+   case "type":c.Spec=&anypb.Any{TypeUrl:"foreign",Value:raw}
+   case "nil":c.Spec=nil
+   case "ID":c.ID=strings.Repeat("c",64)
+   case "sandbox":c.SandboxID=""
+   case "runtime":c.Runtime.Name="io.containerd.runc.v2"
+   case "options":c.Runtime.Options=nil
+   case "kind":c.Labels["io.cri-containerd.kind"]="sandbox"
+   case "namespace":ctx=namespaces.WithNamespace(context.Background(),"foreign")
+   case "cancelled":next,cancel:=context.WithCancel(ctx);cancel();ctx=next
+   case "current":o.current=func()error{return errors.New("TEST lost source")}
+   case "closed":o.Close()
+   }
+   before:=c.Spec
+   err:=o.Verify()(ctx,nil,c)
+   if (err==nil)!=(bad=="valid") || c.Spec!=before {t.Fatal("drift repaired/adopted or original rejected")}
+  })
+ }
+}
+
+func TestOriginalGPURejectsForeignPrestoreWithoutIOOrExistingSpecReplacement(t *testing.T) {
+ for _,bad:=range []string{"nilctx","nilcontainer","existing","sandbox","ID","kind","runtime","options","source"} {
+  t.Run(bad,func(t *testing.T){o,ctx,c,raw:=gpuFixture(t);calls:=0;o.current=func()error{calls++;return nil}
+   switch bad {case "nilctx":ctx=nil;case "nilcontainer":c=nil;case "existing":c.Spec=&anypb.Any{TypeUrl:o.url,Value:raw};case "sandbox":c.SandboxID="";case "ID":c.ID="foreign";case "kind":c.Labels=nil;case "runtime":c.Runtime.Name="foreign";case "options":c.Runtime.Options=nil;case "source":o.current=func()error{calls++;return errors.New("TEST current loss")}}
+   if o.Install()(ctx,nil,c)==nil{t.Fatal("foreign target adopted")}
+   if bad!="source" && calls!=0{t.Fatal("unexpected source IO")}
+  })
+ }
+}
+
+func TestOriginalGPUDetachedBytesOptionsStatusAndConcurrentExactChecks(t *testing.T) {
+ o,ctx,c,raw:=gpuFixture(t)
+ raw[0]='x'
+ view,_:=o.Spec();view.Root.Readonly=false
+ if err:=o.Install()(ctx,nil,c);err!=nil{t.Fatal(err)}
+ if c.Spec.GetValue()[0]=='x'{t.Fatal("raw alias")}
+ view2,_:=o.Spec();if !view2.Root.Readonly{t.Fatal("status alias")}
+ var wg sync.WaitGroup
+ for i:=0;i<32;i++{wg.Add(1);go func(){defer wg.Done();if err:=o.Verify()(ctx,nil,c);err!=nil{t.Error(err)}}()};wg.Wait()
+ closes:=0;o.close=func(){closes++};o.Close();o.Close();if closes!=1{t.Fatal("metadata FD ownership")}
+ if o.Verify()(ctx,nil,c)==nil{t.Fatal("closed producer adopted")}
+}
+
+func TestOriginalGPUByteCompilerRejectsCPUOrUnboundedInvalidMetadata(t *testing.T) {
+ for _,bad:=range []string{"CPU","CID","sandbox","same","json","oversize","root","process","linux","current","options"} {
+  t.Run(bad,func(t *testing.T){o,_,_,raw:=gpuFixture(t);p:=crihook.OriginalCreatePolicy{Role:crihook.GPUApplication,Options:o.options};cid,sandbox:=o.cid,o.sandboxID;current:=func()error{return nil}
+   switch bad{case "CPU":p.Role=crihook.CPUSandbox;case "CID":cid="foreign";case "sandbox":sandbox="";case "same":sandbox=cid;case "json":raw=[]byte("{");case "oversize":raw=[]byte(strings.Repeat(" ",32769));case "root":raw=[]byte(`{"root":{"readonly":false},"process":{},"linux":{}}`);case "process":raw=[]byte(`{"root":{"readonly":true},"linux":{}}`);case "linux":raw=[]byte(`{"root":{"readonly":true},"process":{}}`);case "current":current=nil;case "options":p.Options=nil}
+   result,err:=originalGPUBytes(raw,cid,sandbox,p,current);if err==nil || result!=nil{t.Fatal("CPU/default/invalid original adopted")}
+  })
+ }
+}
+
+type gpuTestContainerStore struct{containers.Store;creates int;uncertain bool;record containers.Container}
+func(s *gpuTestContainerStore)Create(ctx context.Context,c containers.Container)(containers.Container,error){s.creates++;s.record=c;if s.uncertain{return c,errors.New("TEST ambiguous store")};return c,nil}
+type gpuTestGCLeases struct{leases.Manager;value leases.Lease;creates,deletes int}
+func(s *gpuTestGCLeases)Create(ctx context.Context,opts ...leases.Opt)(leases.Lease,error){s.creates++;for _,o:=range opts{if err:=o(&s.value);err!=nil{return s.value,err}};return s.value,nil}
+func(s *gpuTestGCLeases)Delete(context.Context,leases.Lease,...leases.DeleteOpt)error{s.deletes++;return nil}
+
+func TestOriginalGPUActualClientOptionBarriersBeforeSnapshotStoreAndRetainedUncertainty(t *testing.T){
+ for _,bad:=range []string{"valid","NRI","source-before","source-after","snapshot-failure","store-uncertain"}{
+  t.Run(bad,func(t *testing.T){
+   o,ctx,c,raw:=gpuFixture(t);backend:=&gpuTestContainerStore{uncertain:bad=="store-uncertain"};manager:=&gpuTestGCLeases{}
+   client,err:=containerd.New("",containerd.WithDefaultRuntime(crihook.OriginalRuntime),containerd.WithServices(containerd.WithContainerStore(backend),containerd.WithLeasesService(manager)));if err!=nil{t.Fatal(err)};defer client.Close()
+   ctx,release,err:=client.WithLease(ctx,leases.WithID("gp-oci-"+o.cid));if err!=nil{t.Fatal(err)}
+   checks,snapshots:=0,0
+   o.current=func()error{checks++;if (bad=="source-before" && checks==2)||(bad=="source-after" && checks==3){return errors.New("TEST source current loss")};return nil}
+   nri:=func(ctx context.Context,_ *containerd.Client,c *containers.Container)error{if bad=="NRI"{c.Spec=&anypb.Any{TypeUrl:o.url,Value:[]byte("{}")}};return nil}
+   snapshot:=func(context.Context,*containerd.Client,*containers.Container)error{snapshots++;if bad=="snapshot-failure"{return errors.New("TEST partial snapshot")};return nil}
+   _,err=client.NewContainer(ctx,c.ID,containerd.WithRuntime(crihook.OriginalRuntime,o.options),containerd.WithContainerLabels(c.Labels),containerd.WithSandbox(c.SandboxID),o.Install(),nri,o.Verify(),snapshot,o.Verify())
+   if (err==nil)!=(bad=="valid"){t.Fatal("actual client barrier")}
+   if bad=="NRI" || bad=="source-before"{if snapshots!=0 || backend.creates!=0{t.Fatal("effect before original checks")}}else if snapshots!=1{t.Fatal("snapshot sequence")}
+   if bad=="valid" || bad=="store-uncertain"{if backend.creates!=1 || !bytes.Equal(backend.record.Spec.GetValue(),raw){t.Fatal("store bytes rewritten")}}else if backend.creates!=0{t.Fatal("store reached after rejected/partial option")}
+   if manager.creates!=1 || manager.deletes!=0 || manager.value.Labels["containerd.io/gc.expire"]!=""{t.Fatal("failed/ambiguous original resources released or expired")}
+   if bad=="valid"{if release(ctx)!=nil || manager.deletes!=1{t.Fatal("explicit successful store reference")}}
+  })
+ }
+}

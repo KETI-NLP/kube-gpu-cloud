@@ -470,7 +470,30 @@ class OriginalDaemonEnrollmentOwner(_ListenerOwner):
                 name=self.plan.pod_uid + ".json",
             )
 
-    def handle(self, channel):
+    def _handle(self, channel, available):
+        # Original GPU consumer needs four bounded checks on the SAME pinned
+        # connection: fetch, install, pre-snapshot NRI check, pre-store check.
+        # Ordinary/CPU traffic retains the original one-packet dispatcher.
+        if type(self.plan) is not OriginalDaemonMemberPlan or self.plan.producer is None:
+            return super()._handle(channel, available)
+        try:
+            expected = None
+            for _ in range(4):
+                actual = self.handle(channel, expected_request=expected)
+                if actual is None:
+                    break
+                expected = actual
+        except Exception:
+            with self.mutex:
+                self.rejected += 1
+        finally:
+            channel.close()
+            with self.mutex:
+                self.active -= 1
+                self.completed += 1
+            available.release()
+
+    def handle(self, channel, *, expected_request=None):
         try:
             self._current()
             channel.settimeout(5)  # bounded enrollment metadata, not native effect life
@@ -484,6 +507,7 @@ class OriginalDaemonEnrollmentOwner(_ListenerOwner):
                     check(not fds and type(query) is dict)
                     check(query["profile"] == PROFILE)
                     check(query["namespace"] == "k8s.io")
+                    check(expected_request is None or digest(query) == expected_request)
                     if query["operation"] == "original-oci":
                         from gpu_platform_agent.runtime_sandbox_source import (
                             OriginalSandboxSourcePlan,
@@ -561,5 +585,11 @@ class OriginalDaemonEnrollmentOwner(_ListenerOwner):
                     channel, {"profile": PROFILE, "request_sha256": digest(query), **result}, LIMIT
                 )
                 held.inspect()
+                if (
+                    type(self.plan) is OriginalDaemonMemberPlan
+                    and self.plan.producer is not None
+                    and query["operation"] == "original-oci"
+                ):
+                    return digest(query)
         except Exception:
             raise EnrollmentError() from None

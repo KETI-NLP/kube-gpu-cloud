@@ -201,13 +201,21 @@ def transform_creator_server(raw):
 
 
 def generate(
-    upstream, output, go, *, project_root=None, sandbox_producer=False, creator_custody=False
+    upstream,
+    output,
+    go,
+    *,
+    project_root=None,
+    sandbox_producer=False,
+    creator_custody=False,
+    gpu_producer=False,
 ):
     repo = Path(project_root) if project_root else Path(__file__).resolve().parents[1]
     upstream, output, go = Path(upstream), Path(output), Path(go)
     check(all(p.is_absolute() for p in (upstream, output, go)))
     check(type(sandbox_producer) is bool and type(creator_custody) is bool)
     check(not creator_custody or sandbox_producer)
+    check(type(gpu_producer) is bool and (not gpu_producer or creator_custody))
     sandbox_files = {}
     if creator_custody:
         server = upstream / "cmd/containerd/server/server.go"
@@ -219,7 +227,9 @@ def generate(
             {
                 "container_create.go": (
                     application,
-                    transform_application_namespaces(application.read_bytes()),
+                    transform_gpu_application(application.read_bytes())
+                    if gpu_producer
+                    else transform_application_namespaces(application.read_bytes()),
                 ),
                 "original_application_namespaces.go": (
                     application_helper,
@@ -227,6 +237,24 @@ def generate(
                 ),
             }
         )
+        if gpu_producer:
+            for name, original, template_name in [
+                (
+                    "original_application_producer.go",
+                    application.parent / "original_application_producer.go",
+                    "application_producer.go.tmpl",
+                ),
+                (
+                    "original_gpu_application.go",
+                    repo / "packages/agent/native/ociproducer/original_gpu_application.go",
+                    "gpu_application.go.tmpl",
+                ),
+            ]:
+                check(not original.exists() and not original.is_symlink())
+                sandbox_files[name] = (
+                    original,
+                    (repo / "scripts/runtime-daemon" / template_name).read_bytes(),
+                )
     if sandbox_producer:
         controller = upstream / "internal/cri/server/podsandbox/sandbox_run.go"
         run = upstream / "internal/cri/server/sandbox_run.go"
@@ -405,8 +433,148 @@ def generate(
             creator_exit_is_physical_release_or_fence=False,
             new_journal_key_or_accountant=False,
         )
+    if gpu_producer:
+        manifest.update(
+            application_producer_sha256=sha(
+                (output / "original_application_producer.go").read_bytes()
+            ),
+            gpu_application_sha256=sha((output / "original_gpu_application.go").read_bytes()),
+            original_application_producer_template_sha256=sha(
+                sandbox_files["original_application_producer.go"][1]
+            ),
+            original_gpu_application_template_sha256=sha(
+                sandbox_files["original_gpu_application.go"][1]
+            ),
+            original_GPU_pre_store_consumer=True,
+        )
     (output / "manifest.json").write_text(json.dumps(manifest, indent=2) + "\n")
     return manifest
+
+
+def transform_gpu_application(raw):
+    """Exact original Create wire -> pinned producer -> NRI check -> snapshot/store.
+
+    Ordinary runtimes and prior immutable v5 builds keep their old path. Failed
+    dedicated attempts retain original names, IO, directories, stores and GC
+    lease; no expiry, retry, default CDI generation or spec repair is added.
+    """
+    source = transform_application_namespaces(raw).decode()
+
+    def replace(old, new):
+        nonlocal source
+        check(source.count(old) == 1)
+        source = source.replace(old, new)
+
+    replace('\tlog.G(ctx).Debugf("Container config %+v", config)\n', "")
+    marker = "\t// Generate unique id and name for the container and reserve the name."
+    replace(
+        marker,
+        """\toriginalRuntime, err := c.getPodSandboxRuntime(sandboxID)
+\tif err != nil { return nil, err }
+\toriginalGPUAttempt := originalRuntime.Type == "io.containerd.gpu-platform.v1"
+\toriginalGPUWire, err := originalGPUCreateWire(originalGPUAttempt, r)
+\tif err != nil { return nil, err }
+\tif !originalGPUAttempt { log.G(ctx).Debugf("Container config %+v", config) }
+"""
+        + marker,
+    )
+    replace(
+        "if checkpointImage {",
+        "if checkpointImage && originalGPUAttempt { return nil, originalGPUApplicationRetained }\n\tif checkpointImage {",
+    )
+    replace(
+        "\t\t\tcontainerID:           id,",
+        "\t\t\toriginalGPUWire: originalGPUWire,\n\t\t\toriginalGPUImage: &image.ImageSpec,\n\t\t\tcontainerID:           id,",
+    )
+    replace(
+        "type createContainerRequest struct {",
+        "type createContainerRequest struct {\n\toriginalGPUWire []byte\n\toriginalGPUImage *imagespec.Image",
+    )
+    # Retain the same reserved name on dedicated uncertainty, including an
+    # enrollment failure before the application callback has returned.
+    replace(
+        "// Release the name if the function returns with an error.\n\t\tif retErr != nil {",
+        "// Release ordinary-runtime names only.\n\t\tif retErr != nil && !originalGPUAttempt {",
+    )
+    marker = "\t// Create container root directory."
+    replace(
+        marker,
+        """\toriginalRuntimeName, originalRuntimeOptions, originalErr := c.runtimeInfo(r.ctx, r.sandboxID)
+\tif originalErr != nil { return "", originalErr }
+\toriginalGPUOCI, originalErr := c.originalGPUApplication(r.ctx, r, originalRuntimeName, originalRuntimeOptions)
+\tif originalErr != nil { return "", originalErr }
+\tif originalGPUOCI != nil {
+\t\tdefer originalGPUOCI.Close() // Metadata FD only, never resources/return.
+\t\tleaseCtx, releaseLease, err := originalGPUStoreLease(r.ctx, c.client, r.containerID)
+\t\tif err != nil { return "", err }
+\t\tr.ctx = leaseCtx
+\t\tdefer func() {
+\t\t\tif retErr == nil {
+\t\t\t\tctx, cancel := util.DeferContext(); defer cancel()
+\t\t\t\tif err := releaseLease(ctx); err != nil { retErr = errors.Join(originalGPUApplicationRetained, err) }
+\t\t\t} else { retErr = errors.Join(originalGPUApplicationRetained, retErr) }
+\t\t}()
+\t}
+"""
+        + marker,
+    )
+    begin = source.index("func (c *criService) createContainer(")
+    end = source.index("// volumeMounts sets up", begin)
+    body = source[begin:end]
+    check(body.count("if retErr != nil {") == 7)
+    body = body.replace("if retErr != nil {", "if retErr != nil && originalGPUOCI == nil {")
+    source = source[:begin] + body + source[end:]
+    replace(
+        "err = c.mutateMounts(r.ctx, r.containerConfig.GetMounts(), c.RuntimeSnapshotter(r.ctx, ociRuntime), r.sandboxID, platform)",
+        "if originalGPUOCI == nil {\n\terr = c.mutateMounts(r.ctx, r.containerConfig.GetMounts(), c.RuntimeSnapshotter(r.ctx, ociRuntime), r.sandboxID, platform)\n\t}",
+    )
+    replace(
+        "if !c.config.IgnoreImageDefinedVolumes {",
+        "if originalGPUOCI == nil && !c.config.IgnoreImageDefinedVolumes {",
+    )
+    start = source.index("\tspec, err := c.buildContainerSpec(")
+    end = source.index("\n\tr.meta.ProcessLabel", start)
+    old = source[start:end]
+    replace(
+        old,
+        "\tvar spec *runtimespec.Spec\n\tif originalGPUOCI != nil { spec, err = originalGPUOCI.Spec() } else {\n"
+        + old.replace("spec, err :=", "spec, err =")
+        + '\n\t}\n\tif err != nil { return "", err }\n',
+    )
+    replace(
+        'if err := modifyProcessLabel(ociRuntime.Type, spec); err != nil {\n\t\treturn "", err\n\t}',
+        'if originalGPUOCI == nil {\n\t\tif err := modifyProcessLabel(ociRuntime.Type, spec); err != nil { return "", err }\n\t}',
+    )
+    # Dedicated input is already independently authored; platform defaults/CDI
+    # must not be applied to it, nor logged with resolved Secret values.
+    replace(
+        'log.G(r.ctx).Debugf("Container %q spec: %#+v", r.containerID, spew.NewFormatter(spec))',
+        'if originalGPUOCI == nil { log.G(r.ctx).Debugf("Container %q spec: %#+v", r.containerID, spew.NewFormatter(spec)) }',
+    )
+    replace(
+        "specOpts, err := c.platformSpecOpts(platform, r.containerConfig, r.imageConfig)",
+        "var specOpts []oci.SpecOpts\n\tif originalGPUOCI == nil { specOpts, err = c.platformSpecOpts(platform, r.containerConfig, r.imageConfig) }",
+    )
+    replace("\t\tcontainerd.WithSpec(spec, specOpts...),\n", "")
+    replace(
+        "\topts = append(opts,\n\t\tcontainerd.WithRuntime(runtimeName, runtimeOption),",
+        "\tif originalGPUOCI == nil { opts = append(opts, containerd.WithSpec(spec, specOpts...)) }\n\topts = append(opts,\n\t\tcontainerd.WithRuntime(runtimeName, runtimeOption),",
+    )
+    marker = "\topts = append(opts, c.nri.WithContainerAdjustment())"
+    replace(
+        marker,
+        """\tif originalGPUOCI != nil {
+\t\t// Move snapshot/volume effects AFTER the original spec and NRI/current
+\t\t// checks, not merely before ContainerService.Create.
+\t\tsnapshotOpts := append([]containerd.NewContainerOpts(nil), opts[:1]...)
+\t\tsnapshotOpts = append(snapshotOpts, opts[1])
+\t\topts = opts[2:]
+\t\topts = append(opts, originalGPUOCI.Install(), c.nri.WithContainerAdjustment(), originalGPUOCI.Verify())
+\t\topts = append(opts, snapshotOpts...)
+\t}
+\tif originalGPUOCI == nil { opts = append(opts, c.nri.WithContainerAdjustment()) } else { opts = append(opts, originalGPUOCI.Verify()) }""",
+    )
+    return source.encode()
 
 
 def transform_application_namespaces(raw):
@@ -680,6 +848,25 @@ def build_pair(root, go, architecture, *, kubelet_frontend=False, whole_frontend
             fields.update(application_fields)
         else:
             check(not any((root / name).exists() for name in application_fields))
+        gpu_fields = {
+            "original_application_producer.go": "application_producer_sha256",
+            "original_gpu_application.go": "gpu_application_sha256",
+        }
+        gpu_extension = {
+            *gpu_fields.values(),
+            "original_application_producer_template_sha256",
+            "original_gpu_application_template_sha256",
+            "original_GPU_pre_store_consumer",
+        }
+        gpu_present = [key in manifest for key in gpu_extension]
+        check(all(gpu_present) or not any(gpu_present))
+        if all(gpu_present):
+            check(all(present) and manifest["original_GPU_pre_store_consumer"] is True)
+            fields.update(gpu_fields)
+        else:
+            check(not any((root / name).exists() for name in gpu_fields))
+            if (root / "container_create.go").exists():
+                check(b"originalGPUApplication(" not in (root / "container_create.go").read_bytes())
     inputs = {name: sha((root / name).read_bytes()) for name in fields}
     check(all(inputs[name] == manifest[key] for name, key in fields.items()))
     manifest_raw = (root / "manifest.json").read_bytes()
@@ -804,6 +991,7 @@ def main():
     parser.add_argument("--build-architecture", choices=["amd64", "arm64"], nargs="+")
     parser.add_argument("--original-sandbox-producer", action="store_true")
     parser.add_argument("--original-creator-custody", action="store_true")
+    parser.add_argument("--original-gpu-producer", action="store_true")
     parser.add_argument("--kubelet-frontend", action="store_true")
     parser.add_argument("--whole-frontend", action="store_true")
     args = parser.parse_args()
@@ -820,6 +1008,7 @@ def main():
             args.go,
             sandbox_producer=args.original_sandbox_producer,
             creator_custody=args.original_creator_custody,
+            gpu_producer=args.original_gpu_producer,
         )
         if args.build_architecture:
             for architecture in args.build_architecture:

@@ -1,0 +1,62 @@
+// TEST storage/GC ports; real generated CRI protobuf and containerd lease API.
+package server
+
+import (
+ "bytes"
+ "context"
+ "errors"
+ "strings"
+ "testing"
+
+ containerd "github.com/containerd/containerd/v2/client"
+ "github.com/containerd/containerd/v2/core/leases"
+ "github.com/containerd/containerd/v2/pkg/namespaces"
+ "github.com/containerd/containerd/v2/pkg/identifiers"
+ "google.golang.org/protobuf/proto"
+ runtime "k8s.io/cri-api/pkg/apis/runtime/v1"
+)
+
+func TestOriginalGPUFullCreateWireIncludesUnknownAndDeterministicMaps(t *testing.T){
+ r:=&runtime.CreateContainerRequest{PodSandboxId:strings.Repeat("a",64),Config:&runtime.ContainerConfig{Labels:map[string]string{"b":"2","a":"1"}}}
+ r.ProtoReflect().SetUnknown([]byte{0xa0,0x06,0x01})
+ raw,err:=originalGPUCreateWire(true,r);if err!=nil{t.Fatal(err)}
+ expected,err:=(proto.MarshalOptions{Deterministic:true}).Marshal(r);if err!=nil || !bytes.Equal(raw,expected){t.Fatal("full original wire reconstructed")}
+ clone:=proto.Clone(r).(*runtime.CreateContainerRequest);clone.ProtoReflect().SetUnknown(nil)
+ without,_:=originalGPUCreateWire(true,clone);if bytes.Equal(raw,without){t.Fatal("unknown fields discarded")}
+ r.Config.Labels=map[string]string{"a":"1","b":"2"};again,_:=originalGPUCreateWire(true,r);if !bytes.Equal(raw,again){t.Fatal("map ordering")}
+ r.Config.Labels["a"]="3";next,_:=originalGPUCreateWire(true,r);if bytes.Equal(raw,next){t.Fatal("mutation not in full Create wire")}
+ ordinary,err:=originalGPUCreateWire(false,r);if err!=nil || ordinary!=nil{t.Fatal("ordinary runtime changed")}
+}
+
+func TestOriginalGPUFullCreateWireRejectsNilEmptyAndOversize(t *testing.T){
+ for _,r:=range []*runtime.CreateContainerRequest{nil,{}, {PodSandboxId:strings.Repeat("x",2097153)}}{
+  if raw,err:=originalGPUCreateWire(true,r);err==nil || raw!=nil{t.Fatal("invalid original wire")}
+ }
+}
+
+type testGPUResourceLeases struct{leases.Manager; value leases.Lease;creates,deletes int;fail bool}
+func(s *testGPUResourceLeases)Create(ctx context.Context,opts ...leases.Opt)(leases.Lease,error){
+ s.creates++;l:=leases.Lease{};for _,o:=range opts{if err:=o(&l);err!=nil{return l,err}}
+ if s.value.ID!="" || s.fail{return l,errors.New("TEST original lease failure")};s.value=l;return l,nil
+}
+func(s *testGPUResourceLeases)Delete(context.Context,leases.Lease,...leases.DeleteOpt)error{s.deletes++;return nil}
+
+func TestOriginalGPUUsesNonExpiringOriginalGCLeaseNotForeignOrDefaultTTL(t *testing.T){
+ for _,bad:=range []string{"valid","nilctx","namespace","cancelled","existing","CID","uppercase","backend"}{
+  t.Run(bad,func(t *testing.T){
+   manager:=&testGPUResourceLeases{}
+   client,err:=containerd.New("",containerd.WithServices(containerd.WithLeasesService(manager)));if err!=nil{t.Fatal(err)};defer client.Close()
+   ctx:=namespaces.WithNamespace(context.Background(),"k8s.io");cid:=strings.Repeat("a",64)
+   switch bad{case "nilctx":ctx=nil;case "namespace":ctx=namespaces.WithNamespace(context.Background(),"other");case "cancelled":next,cancel:=context.WithCancel(ctx);cancel();ctx=next;case "existing":ctx=leases.WithLease(ctx,"foreign");case "CID":cid="foreign";case "uppercase":cid=strings.Repeat("A",64);case "backend":manager.fail=true}
+   next,release,err:=originalGPUStoreLease(ctx,client,cid)
+   if bad!="valid" {if err==nil || next!=nil || release!=nil{t.Fatal("foreign lease/default adopted")};if bad!="backend" && manager.creates!=0{t.Fatal("IO before metadata rejection")};return}
+   if err!=nil{t.Fatal(err)};id,ok:=leases.FromContext(next)
+   if !ok || id!=manager.value.ID || identifiers.Validate(id)!=nil || manager.value.Labels["containerd.io/gc.expire"]!="" || manager.deletes!=0{t.Fatal("invalid original lease ID/default expiry/premature release")}
+   // Original uncertainty retains the created lease. Duplicate ID creation
+   // fails instead of adopting an existing resource/whole-owner restart.
+   if _,_,err:=originalGPUStoreLease(ctx,client,cid);err==nil{t.Fatal("original lease adopted after restart")}
+   if manager.deletes!=0{t.Fatal("failure/timeout inferred release")}
+   if release(next)!=nil || manager.deletes!=1{t.Fatal("explicit successful reference release")}
+  })
+ }
+}

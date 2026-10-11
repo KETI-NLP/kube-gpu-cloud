@@ -1,0 +1,60 @@
+// Original GPU pre-store call site. Not native/allocation/fence authority.
+package server
+
+import (
+ "context"
+ "crypto/sha256"
+ "encoding/hex"
+ "encoding/json"
+ "errors"
+
+ "github.com/containerd/containerd/api/types/runc/options"
+ containerd "github.com/containerd/containerd/v2/client"
+ "github.com/containerd/containerd/v2/core/leases"
+ "github.com/containerd/containerd/v2/pkg/namespaces"
+ "github.com/containerd/typeurl/v2"
+ "google.golang.org/protobuf/proto"
+ "gpu-platform-runtime-native/crihook"
+ "gpu-platform-runtime-native/daemonport"
+ "gpu-platform-runtime-native/ociproducer"
+ runtime "k8s.io/cri-api/pkg/apis/runtime/v1"
+)
+
+func originalGPUCreateWire(dedicated bool,r *runtime.CreateContainerRequest) ([]byte,error) {
+ if !dedicated{return nil,nil}
+ if r==nil || proto.Size(r)==0 || proto.Size(r)>2097152{return nil,daemonport.Rejected}
+ raw,err:=(proto.MarshalOptions{Deterministic:true}).Marshal(r)
+ if err!=nil{return nil,daemonport.Rejected}
+ return raw,nil // Full original protobuf, including unknown fields, before mutation.
+}
+
+func (c *criService) originalGPUApplication(ctx context.Context,r *createContainerRequest,runtimeName string,nativeOptions typeurl.Any) (result *ociproducer.GPUApplicationOCI,err error) {
+ if runtimeName!=crihook.OriginalRuntime {if r!=nil && len(r.originalGPUWire)!=0{return nil,daemonport.Rejected};return nil,nil}
+ defer func(){if recover()!=nil {result,err=nil,daemonport.Rejected}}()
+ if r==nil || r.restore || len(r.originalGPUWire)==0 || r.originalGPUImage==nil || r.containerConfig==nil || r.containerConfig.GetLinux().GetSecurityContext()==nil || r.containerConfig.GetLinux().GetSecurityContext().GetPrivileged() || r.containerdImage==nil || r.podSandboxConfig==nil {return nil,daemonport.Rejected}
+ decoded:=new(options.Options)
+ if nativeOptions==nil || len(nativeOptions.GetValue())>32768 || typeurl.UnmarshalTo(nativeOptions,decoded)!=nil{return nil,daemonport.Rejected}
+ if _,err:=originalApplicationNamespaces(runtimeName,r.originalGPUImage.OS,r.NetNSPath,r.containerConfig,r.podSandboxConfig);err!=nil{return nil,daemonport.Rejected}
+ hash:=sha256.Sum256(r.originalGPUWire)
+ security,err:=json.Marshal(r.containerConfig.GetLinux().GetSecurityContext())
+ if err!=nil{return nil,daemonport.Rejected}
+ return ociproducer.FetchOriginalGPUApplication(ctx,daemonport.SupplyRoot,r.containerID,r.sandboxID,r.podSandboxConfig.GetMetadata().GetUid(),hex.EncodeToString(hash[:]),crihook.OriginalCreatePolicy{Role:crihook.GPUApplication,Options:decoded},c.client.SandboxStore(),*r.originalGPUImage,r.NetNSPath,(*r.containerdImage).Target(),r.imageID,security)
+}
+
+// Reuse containerd's resource lease, without its default 24-hour expiration.
+// A failed/uncertain original snapshot/store retains this SAME lease and CID.
+// Existing leases are not adopted. Success references the snapshot in store.
+// This is GC retention only: never reservation/Credit/slot/native authority.
+func originalGPUStoreLease(ctx context.Context,client *containerd.Client,cid string) (context.Context,func(context.Context) error,error) {
+ if ctx==nil || ctx.Err()!=nil || client==nil || len(cid)!=64 {return nil,nil,daemonport.Rejected}
+ value,err:=hex.DecodeString(cid)
+ if err!=nil || hex.EncodeToString(value)!=cid {return nil,nil,daemonport.Rejected}
+ ns,err:=namespaces.NamespaceRequired(ctx)
+ if err!=nil || ns!="k8s.io" {return nil,nil,daemonport.Rejected}
+ if _,ok:=leases.FromContext(ctx);ok{return nil,nil,daemonport.Rejected}
+ next,release,err:=client.WithLease(ctx,leases.WithID("gp-oci-"+cid))
+ if err!=nil{return nil,nil,daemonport.Rejected} // Preserve uncertainty, never usable fallback.
+ return next,release,nil
+}
+
+var originalGPUApplicationRetained=errors.New("RuntimeOriginalGPUApplicationRetained")
