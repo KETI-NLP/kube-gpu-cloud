@@ -1,6 +1,14 @@
 # 06 — 환경·보존·실제 시험·장애 복구 인계
 
-## v0.525 현재 — 생성 파일 pin과 metadata 복구 분리
+## v0.526 현재 — 현재 installed 조합과 source 복구 기준
+
+[설계·실제 계약](../../design/runtime-current-host-source-supply-v0526.md)/[검증](../../evidence/runtime-current-host-source-supply-v0526-2026-10-11.json).
+양 node current prefix는 `/var/lib/gpu-platform/runtime-pilot-d0e785662b8e6d26fbddc00ecc0ed9e0`·source4 current revision5다. 임시 설치2/source1 Pod와 정책은 original UID로 정리했고 source loader4는 정리 후 current reopen을 검증했다.
+기존 AMD capsule10→11/source119+28=147·ARM capsule6→7·원래 parent/mount/link pin/defaults inode·bytes/99 부재·빈 stage를 보존한다. 옛 source/token 파일·Gap·Unknown·역사적 서명 삭제0·새 epoch로 과거 물리 반환 소급 증명0이다.
+operator는 임시 emptyDir만·Pod 부재를 민감 byte 물리 삭제 증거로 쓰지 않는다. 만료 TEST access token은 같은 issuer/key/subject1시간 token으로 읽기 재검증·scope 만료/권한·제품 OIDC 자격 변경0이다.
+actual manager first/whole endpoint/Owned recovery는 아직 미완료다. 다음은 같은 승인 workstation1 범위에서 효과 직전 original FD/current/feature/공유 Pod 영향→checked first whole/조건부 UID/inode/bytes 원복·Owned 수용이다. 새 PID 검색/whole RKE2/containerd/GPU 재시작/보존35DB·기존 pilot DB 접촉/Unknown 강제 해제0이다.
+
+## v0.525 이력 — 생성 파일 pin과 metadata 복구 분리
 
 [설계·계약](../../design/runtime-termination-mount-v0525.md)/[검증](../../evidence/runtime-termination-mount-v0525-2026-10-11.json).
 Create/Start는 원래 FD·현재 Pod/log path 신원을 재검사한다. Pod/log 부재 후 Owned/result/read/worker 재시작·자기 FD close에는 새 생성 permission을 요구하지 않는다.

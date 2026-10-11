@@ -1,6 +1,13 @@
 # GPU Platform — Python API/CLI 개발 저장소
 
-## v0.525 현재 — 현재 kubelet termination 파일의 제한적 late binding
+## v0.526 현재 — 최신 host 설치와 기존 source의 실제 CAS 연결
+
+[최신 상태](docs/design/status.md)/[설계](docs/design/runtime-current-host-source-supply-v0526.md)/[검증](docs/evidence/runtime-current-host-source-supply-v0526-2026-10-11.json).
+개발525 manager/termination 조합을 양 node에 실제 offline 설치하고 기존 source4를 같은 manifest로 공식 CAS4→5 결속했다. CLI/readback·replay/current reopen·old-token/stale-CAS 거절·original UID 정리가 통과했다.
+관련700 실제 실행/통과·전체15,117 수집만·제품 image523 유지·kubelet 신호/새 예약/GPU0이다. **first whole/GPU/독립 반환/기존 비영 정산·첫 배포판 미완료**다.
+다음은 새 supply 반복 없이 독립 입력/actual selector/원래 manager FD→승인 workstation1 checked first whole/원복·Owned 복구→P1 GPU/정산·같은 P2 사용자/복구·P3 RC/전수 실행이다. 동일 승인 범위는 다시 묻지 않는다.
+
+## v0.525 이력 — 현재 kubelet termination 파일의 제한적 late binding
 
 [최신 상태](docs/design/status.md)/[설계](docs/design/runtime-termination-mount-v0525.md)/[검증](docs/evidence/runtime-termination-mount-v0525-2026-10-11.json).
 P1-O3 첫 기동의 임의 termination-log 경로를 제한적 opt-in·현재 Pod/원본 inode로 검증한다. 나머지 opaque/current/native·기존 S1/Unknown/회계 경계는 유지한다.

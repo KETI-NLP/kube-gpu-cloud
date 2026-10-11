@@ -1,6 +1,12 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
-## v0.525 현재 — 현재 kubelet termination 파일의 제한적 late binding
+## v0.526 현재 — 최신 host 설치와 기존 source의 실제 CAS 연결
+
+[설계](runtime-current-host-source-supply-v0526.md)/[검증](../evidence/runtime-current-host-source-supply-v0526-2026-10-11.json).
+새 helper/권위가 아니라 기존 offline installer·공식 source CLI/CAS를 재사용해 actual host 조합2/source4 연결을 완료했다. server 변경0이므로 완료 image import/제품 rollout 반복0이다.
+관련700 실행/통과·전체15,117 수집만·제품 image523/기존 중앙 회계/Unknown 보존이다. 다음은 supply를 다시 대체 작업으로 하지 않고 실제 first whole/원래 manager FD·조건부 원복/Owned→GPU/독립 증거/기존 비영 정산이다. 동일 승인 재질문/종료 조건 축소0이다.
+
+## v0.525 이력 — 현재 kubelet termination 파일의 제한적 late binding
 
 [설계](runtime-termination-mount-v0525.md)/[검증](../evidence/runtime-termination-mount-v0525-2026-10-11.json).
 불가능한 미래 임의 파일명 사전 승인을 한 필드의 닫힌 class로 교체했다. current Pod/원래 ingress·독립 root pin/O_PATH를 재사용하고 다른 opaque/native는 exact 유지다.

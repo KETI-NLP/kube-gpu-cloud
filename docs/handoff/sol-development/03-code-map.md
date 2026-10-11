@@ -1,6 +1,13 @@
 # 03 — 코드·시험 수정 위치 지도
 
-## v0.525 현재 — termination mount 연결
+## v0.526 현재 — 기존 공급·source CLI의 실제 연결
+
+[계약·실제 경계](../../design/runtime-current-host-source-supply-v0526.md).
+`build_runtime_daemon_overlay.py`/`prepare_runtime_pilot_inputs.py`/`install_runtime_pilot_inputs.py`: 현재 payload695·whole pair/native input38·wheel7/dependency31를 같은 v6 capsule과 실제 두 node prefix에 결속한다.
+`runtime_allocation_material.py`/`runtime_release_material.py`/`runtime_allocation_source_install.py`/`runtime_release_source_install.py`: 같은 source4/principal/scope/device의 기존 CAS4→5·정확 replay/FIRST/current reopen을 재사용한다.
+manager/termination을 포함한 기존 source1477/native70·중앙/SQL/lock/API는 변경0이다. 실제 native first/Owned/GPU/기존 비영 정산은 남는다. 운영자 token은 임시 emptyDir만·source 원문/Gap/key/outbox/history는 보존한다.
+
+## v0.525 이력 — termination mount 연결
 
 [계약·검증 경계](../../design/runtime-termination-mount-v0525.md).
 `runtime_termination_mount.py`: 닫힌 opt-in·한 host_path residue·원래 parent/O_PATH 파일 pin·creation vs metadata close.

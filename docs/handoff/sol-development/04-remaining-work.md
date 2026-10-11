@@ -1,6 +1,15 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
-## v0.525 현재 — 현재 kubelet termination 파일의 제한적 late binding
+## v0.526 현재 — 최신 host 설치와 기존 source의 실제 CAS 연결
+
+[설계](../../design/runtime-current-host-source-supply-v0526.md)/[검증](../../evidence/runtime-current-host-source-supply-v0526-2026-10-11.json).
+P1-O3의 current host 조합2/source4 연결은 **실제 완료**다. 관련700 실행/통과·제품 image523 유지·새 group/예약/GPU0·actual first whole/Owned endpoint/GPU/독립 반환/기존 비영 정산은 **미완료**다.
+**즉시 다음:** installed `runtime-pilot-d0e785662b8e6d26fbddc00ecc0ed9e0`와 current source revision5를 그대로 사용하고 공급/CAS/완료 image rollout을 대체 작업으로 반복하지 않는다.
+독립 나머지 opaque/native 입력·actual group/Pod selector/원래 manager FD 수명→효과 직전 current scope/UID/boot/권한/primary feature/공유 Pod 영향→승인 workstation1 checked first whole/조건부 original 원복·Owned endpoint 복구다. static 준비 없이 새 Unknown을 만들거나 fixture/incoming packet로 native 권위를 자기 승인하지 않는다.
+이어 양 arch CNI-NP/GPU·독립 allocation/fence/raw/headACK/current/물리 반환·기존 중앙 비영 usage/release·원장·Credit/멀티노드→같은 P2 공식 설치·사용자·장애/복구→P3 운영/runbook/RC/전수 실행이다.
+동일 범위 재승인/Unknown timeout·임의 SQL 해제/새 회계기·선택 기능/첫 배포판 종료 조건 축소0이다.
+
+## v0.525 이력 — 현재 kubelet termination 파일의 제한적 late binding
 
 [설계](../../design/runtime-termination-mount-v0525.md)/[검증](../../evidence/runtime-termination-mount-v0525-2026-10-11.json).
 P1-O3 첫 기동의 미래 임의 termination-log 경로 선행 조건을 구현·관련859 실행/통과로 보정했다. 다른 opaque/current/native 승인·첫 원문 S1/Unknown은 그대로다.

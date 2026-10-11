@@ -1,6 +1,14 @@
 # 05 — 개발·시험·빌드·증거 기록 실행 안내
 
-## v0.525 현재 — termination 파일 회귀
+## v0.526 현재 — 실제 host/source 연결과 로컬 회귀
+
+[설계](../../design/runtime-current-host-source-supply-v0526.md)/[실행 증거](../../evidence/runtime-current-host-source-supply-v0526-2026-10-11.json).
+관련13파일 **700 수집/실행/통과**·신규0·fail/error/skip0·경고2·310.22초·동일 source/고유 case/collection-JUnit exact·fresh /tmp PG 종료/제거/잔존0이다. 전체548파일 **15,117 수집만/전수 실행0**이다.
+첫 시험 선택은 존재하지 않는 `test_runtime_release_source_install.py`로 exit4/실행0·출력 보존·실제 파일13으로 새 출력에서 실행했다. 첫 native cache 설정 실패/새 reviewed 출력 빌드·closure audit 반환형 오류/효과0도 보존·제품 guard 변경0이다.
+actual 두 node installed CLI27/payload695/artifact46/native version/readback·같은 source4 CAS/replay/current/old-token401/stale-CAS412·original UID 정리 후 loader reopen4를 확인했다. help/readback/빈 outbox와 실제 allocation/fence/GPU/반환/정산은 구분한다.
+제품 image523 유지·host 설정/kubelet signal/새 예약/GPU0이다. 다음 실제 시험은 installed 조합을 재공급하지 않고 independent 입력/selector/원래 manager FD/current feature·영향→checked first whole/조건부 원복·Owned 복구→GPU/독립 증거/기존 비영 정산이다.
+
+## v0.525 이력 — termination 파일 회귀
 
 [설계](../../design/runtime-termination-mount-v0525.md)/[실행 증거](../../evidence/runtime-termination-mount-v0525-2026-10-11.json).
 관련22파일 **859 수집/실행/통과**·신규63·fail/error/skip0·세 묶음 같은 final source/고유 nodeid·fresh /tmp PG 종료/제거다. 전체548파일 **15,117 수집만/전수 실행0**이다.

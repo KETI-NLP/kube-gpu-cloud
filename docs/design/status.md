@@ -1,4 +1,19 @@
-# v0.525 현재 — 현재 kubelet termination 파일의 제한적 late binding
+# v0.526 현재 — 최신 host 설치와 기존 source의 실제 CAS 연결
+
+[설계·계약](runtime-current-host-source-supply-v0526.md)/[실제·로컬 검증](../evidence/runtime-current-host-source-supply-v0526-2026-10-11.json). 기준 `268a527` / schema062·실제 제품 image523 유지다.
+기존 offline installer/source material/current CAS로 개발525 manager·termination 조합을 **양 node host에 실제 설치**했다. 신규 immutable prefix는 `runtime-pilot-d0e785662b8e6d26fbddc00ecc0ed9e0`다.
+현재 wheel7·dependency31/arch·whole ELF6/v6 capsule2·payload695를 offline 빌드했다. native builder input38와 저장소 native70 보존은 별도 수다. 각 installed Python의 CLI27/payload695/artifact46/native version·config dump/FD 없는 frontend exit2와 UID 정리 후 readback을 검증했다.
+기존 source ID4/principal/profile/capability/scope/device를 유지한 공식 TLS CLI **CAS4→5**·exact replay4·FIRST4·old token401×4/stale CAS412×4·정리 후 current loader reopen4가 통과했다. 새 material/source leaf8/file28·기존 원문119/Gap·key/outbox/history 보존이다.
+현재 AMD capsule11/source147·ARM capsule7·original parent/mount/link pin/defaults inode·bytes/99 부재·빈 stage를 확인했다. 임시 Pod3/정책3은 original UID 조건으로 정리·system Pod0·operator Pod 부재다. 물리 emptyDir 삭제/NP packet/GPU 반환 증거로 해석0이다.
+제품4 UID/spec/Ready1·Secret/API·DB Pod UID·같은 installed TLS Draft1/placement1/Ready scope revision5/policy2/Credit 금액 유지다. scope 만료 `2026-10-11T15:08:20.940314Z` 연장0·expired TEST token은 같은 issuer/key/subject의1시간 token으로 읽기만 재검증·자격/권한 변경0이다.
+관련13파일 **700 수집/실행/통과**·신규0·fail/error/skip0·경고2·310.22초·동일 source/고유 case/collection-JUnit exact다. fresh /tmp PG 종료/제거·잔존0이다.
+전체548파일 **15,117 수집만/전수 실행0**이다. 첫 native cache 설정 실패·잘못된 시험 파일명 exit4/실행0·closure audit의 material 반환형 KeyError/효과0은 보존·제품 guard 완화0·최종 통과 수에 합산0이다.
+기존 source1477/native70·SQL/lock63·원본11/frozen45/history·직전 private71 SHA 보존·중앙 usage/release·원장·Credit 변경0이다. 완료 image import/제품 rollout 반복0·host 설정/kubelet signal/새 group·예약·dispatch/GPU/수동 DB·보존35DB/기존 pilot DB 접촉0이다.
+**현재 host 조합 설치/source 연결은 완료·실제 first whole/Owned endpoint/GPU/독립 물리 반환/중앙 비영 정산·첫 배포판은 미완료**다. source 등록·빈 outbox·설치 readback을 actual allocation/fence 권위나 GPU 수용으로 세지 않는다.
+**다음 P1-O3 개발·시험:** 이번 prefix/source를 다시 공급하지 않고 actual group/Pod selector·독립 나머지 opaque/native 입력·원래 manager FD 수명 연결→효과 직전 current scope/UID/boot/권한/primary feature/공유 Pod 영향→승인 workstation1 checked first whole/조건부 original 원복·Owned endpoint 복구다.
+이어 양 arch CNI-NP/GPU·독립 allocation/fence/raw/headACK/current/물리 반환·기존 중앙 비영 정산/멀티노드→같은 P2 공식 설치·사용자·장애/복구→P3 운영/runbook/RC/최종 전수 실행이다. 동일 범위 재승인/Unknown 강제 해제/중복 회계기/선택 기능/종료 조건 축소0이다.
+
+# v0.525 이력 — 현재 kubelet termination 파일의 제한적 late binding
 
 [설계·계약](runtime-termination-mount-v0525.md)/[검증](../evidence/runtime-termination-mount-v0525-2026-10-11.json). 기준 `4501fa5` / schema062·실제 제품 image523 유지다.
 P1-O3 Create 직전 임의 termination-log leaf를 사전 exact 값으로 요구하는 순환 조건을 수정했다.

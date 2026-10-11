@@ -1,6 +1,13 @@
 # GPT-5.6-Sol High 개발 인계서
 
-## v0.525 현재 — 현재 kubelet termination 파일의 제한적 late binding
+## v0.526 현재 — 최신 host 설치와 기존 source의 실제 CAS 연결
+
+[최신 상태](../../design/status.md)/[설계](../../design/runtime-current-host-source-supply-v0526.md)/[검증](../../evidence/runtime-current-host-source-supply-v0526-2026-10-11.json). 기준 `268a527` / schema062다.
+현재 payload695/manager/termination 조합 양 node actual host 설치·같은 source ID4 official CAS4→5/replay/current reopen·original UID 정리 완료다. source 등록은 actual allocation/fence/물리 반환 권위가 아니다.
+관련700 실행/통과·전체15,117 수집만·제품 image523 유지·first whole/GPU/반환/비영 정산·첫 배포판 미완료다.
+다음 P1-O3는 이번 prefix/source를 그대로 사용해 독립 나머지 opaque/native·actual group/Pod selector/원래 manager FD→workstation1 checked first whole/조건부 원복·Owned 복구다. 이어 P1 GPU/기존 정산/멀티노드→같은 P2 사용자/복구→P3 RC/전수 실행·동일 범위 재승인0이다.
+
+## v0.525 이력 — 현재 kubelet termination 파일의 제한적 late binding
 
 [최신 상태](../../design/status.md)/[설계](../../design/runtime-termination-mount-v0525.md)/[검증](../../evidence/runtime-termination-mount-v0525-2026-10-11.json). 기준 `4501fa5` / schema062다.
 기존 중앙/S1/current/native 경계를 유지한 첫 Create 입력 보정·관련859 실행/통과·신규63·전체15,117 수집만이다. 실제 image523·개발525/첫 whole/GPU/반환/정산 미완료다.
