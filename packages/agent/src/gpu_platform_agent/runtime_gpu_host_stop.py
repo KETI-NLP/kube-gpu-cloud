@@ -210,7 +210,7 @@ def main(argv=None):
     argv = sys.argv[1:] if argv is None else argv
     if argv == ["--help"]:
         print(
-            "gpu_platform_agent.runtime_gpu_host_stop: --stop-creator PRIVATE_FILE; recorded creator only, no parent/GPU return/settlement\n--stop-node-parent PRIVATE_FILE | --stop-node-parent-host PRIVATE_ENVELOPE: empty metadata-only bootstrap parent; no GPU return/settlement"
+            "gpu_platform_agent.runtime_gpu_host_stop: --stop-creator PRIVATE_FILE; recorded creator only, no parent/GPU return/settlement\n--stop-node-parent PRIVATE_FILE | --stop-node-parent-host PRIVATE_ENVELOPE: exact empty stopped bootstrap parent with no member history; no GPU return/settlement"
         )
         return 0
     owner: OriginalGPUHostStop | None

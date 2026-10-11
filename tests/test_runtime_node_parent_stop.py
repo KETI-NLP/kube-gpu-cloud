@@ -19,9 +19,10 @@ from gpu_platform_evidence import canonical
 from test_runtime_gpu_host_bootstrap import inputs, journal_args, plan
 
 
-@pytest.fixture
-def ready(tmp_path, monkeypatch):
+@pytest.fixture(params=["metadata-only-v1", "rootful-cni-v1"])
+def ready(tmp_path, monkeypatch, request):
     value = inputs(tmp_path)
+    value["daemon"]["execution_profile"] = request.param
     j = S1InstallJournal(**journal_args(value))
     p = plan(j)
     group = kernel.CgroupIdentity(17, 19, 0, 0, 0o40755)
@@ -265,7 +266,19 @@ def test_unknown_no_new_session_adoption_or_repeat_and_same_listener_delayed_res
 
 
 @pytest.mark.parametrize(
-    "bad", ["legacy", "rootful", "live", "nonzero", "unknown", "GPU", "stop", "root"]
+    "bad",
+    [
+        "legacy",
+        "profile",
+        "request",
+        "live",
+        "nonzero",
+        "unknown",
+        "GPU",
+        "sandbox",
+        "stop",
+        "root",
+    ],
 )
 def test_metadata_cleanup_never_accepts_GPU_or_other_lifecycle(ready, bad):
     s = ready
@@ -275,8 +288,14 @@ def test_metadata_cleanup_never_accepts_GPU_or_other_lifecycle(ready, bad):
     )
     if bad == "legacy":
         del header["host_bootstrap"]
-    elif bad == "rootful":
-        header["host_bootstrap"]["daemon"]["execution_profile"] = "rootful-cni-v1"
+    elif bad == "profile":
+        header["host_bootstrap"]["daemon"]["execution_profile"] = "unapproved-v1"
+    elif bad == "request":
+        host["daemon"]["request"]["execution_profile"] = (
+            "rootful-cni-v1"
+            if host["daemon"]["request"]["execution_profile"] == "metadata-only-v1"
+            else "metadata-only-v1"
+        )
     elif bad == "live":
         host["daemon"]["exited"] = False
     elif bad == "nonzero":
@@ -284,7 +303,14 @@ def test_metadata_cleanup_never_accepts_GPU_or_other_lifecycle(ready, bad):
     elif bad == "unknown":
         host["daemon"]["response"] = None
     else:
-        host[{"GPU": "gpu_references", "stop": "creator_stop", "root": "root_detach"}[bad]] = {}
+        host[
+            {
+                "GPU": "gpu_references",
+                "sandbox": "sandbox_reference",
+                "stop": "creator_stop",
+                "root": "root_detach",
+            }[bad]
+        ] = {}
     with pytest.raises(ValueError):
         module.prerequisites(host, header)
 

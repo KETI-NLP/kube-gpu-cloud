@@ -1,4 +1,4 @@
-"""Empty metadata-only bootstrap parent cleanup, never GPU return/fence.
+"""Empty stopped bootstrap parent cleanup, never GPU return/fence.
 
 Existing S1 CAS/hash chain and exact recorded PID1 stream/job custody. No
 creator absence inference, adopted owner, live GPU graph or arbitrary unit.
@@ -30,7 +30,14 @@ KEY = "node_parent_stop"
 
 def prerequisites(host, header):
     check("host_bootstrap" in header)
-    check(header["host_bootstrap"]["daemon"]["execution_profile"] == "metadata-only-v1")
+    # The daemon launch envelope is not evidence that a member ran. Both
+    # concrete profiles can stop before any sandbox/GPU execution. Keep the
+    # exact host operation set, original Known/Exited0 request and effect-time
+    # empty parent checks; never use this path for a member/creator/root drain.
+    check(
+        header["host_bootstrap"]["daemon"]["execution_profile"]
+        in {"metadata-only-v1", "rootful-cni-v1"}
+    )
     check(set(host) in ({"parent", "creator", "daemon"}, {"parent", "creator", "daemon", KEY}))
     check(all(host[k]["response"] is not None for k in ("parent", "creator", "daemon")))
     daemon = host["daemon"]
