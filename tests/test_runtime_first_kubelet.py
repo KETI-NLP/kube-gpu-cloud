@@ -271,6 +271,54 @@ def test_actual_handoff_is_required_before_publication(driver, monkeypatch):
     assert not Path(value.child_inputs_file).exists()
 
 
+@pytest.mark.parametrize("failure", ["bind", "current", "interrupt"])
+def test_failed_start_before_fresh_assignment_keeps_explicit_original_restore(
+    driver, monkeypatch, failure
+):
+    value, _, _ = driver
+    monkeypatch.setattr(module, "run", lambda *args, **kwargs: 0)
+    value.activate()
+    events = []
+
+    class TESTHandoff:
+        def __init__(self, *args):
+            pass
+
+        def bind(self, *args):
+            if failure == "bind":
+                raise OSError("TEST lost handoff response")
+            if failure == "interrupt":
+                raise KeyboardInterrupt()
+
+        def current(self):
+            raise ValueError("TEST current admission denied")
+
+        def close(self):
+            events.append("handoff-closed")
+
+    monkeypatch.setattr(module, "OriginalKubeletRouteHandoff", TESTHandoff)
+    monkeypatch.setattr(
+        module, "OriginalKubeletManager", lambda *a, **k: pytest.fail("frontend published")
+    )
+    with pytest.raises((OSError, ValueError, KeyboardInterrupt)):
+        value.start(value.kubelet)
+    assert value.fresh is value.manager is None and not value.start_attempted
+    with pytest.raises(ValueError):
+        value.close()
+    # Real handle in this SAME original frame, not discovery from an old record.
+    held = value.primary[1]
+    monkeypatch.setattr(
+        module, "restore", lambda path, current: events.append(current) or {"TEST": "restored"}
+    )
+    assert value.restore(held) == {"TEST": "restored"}
+    assert events == ["handoff-closed", held]
+    with pytest.raises(ValueError):
+        value.close()  # Minimal rollback alone is not normal Ready or physical return.
+    monkeypatch.setattr(module, "check_ready", lambda *args: {"TEST": "normal-ready"})
+    value.restored_ready(object(), held)
+    value.close()
+
+
 def test_start_loss_retains_original_manager_and_never_restarts(driver, monkeypatch):
     value, _, _ = driver
     monkeypatch.setattr(module, "run", lambda *args, **kwargs: 0)

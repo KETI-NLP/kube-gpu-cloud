@@ -33,12 +33,76 @@ from gpu_platform_agent.runtime_kubelet_transition import (
 )
 from gpu_platform_agent.runtime_member_resolution import resolve_startup
 from gpu_platform_agent.scoped_runc import DirectoryPin, file_identity, opened, path_parts
+from gpu_platform_contracts.workload_bindings import WorkloadBinding
 from gpu_platform_evidence import canonical
+from gpu_platform_evidence.node_observation import uuid
+from gpu_platform_evidence.runtime_member_resolution import selector
 
 
 def check(value):
     if not value:
         raise ValueError("OriginalFirstKubeletRejected")
+
+
+def submitted_members(group, pods, boot_ids):
+    """Translate observed Submitted ranks/Pods to existing member selectors.
+
+    No GET, discovery, binding/boot inference, effect or cached authority. Boot
+    IDs are independent caller inputs. The original driver still resolves each
+    selector through current central authorization and the full live graph.
+    A Pod can be Pending: Ready/native/GPU success is deliberately not inferred.
+    """
+    group, pods, boot_ids = json.loads(canonical((group, pods, boot_ids)))
+    check(group["state"] == "Submitted" and group["lws_uid"])
+    uuid(group["lws_uid"])
+    binding = group["binding"]
+    runtime = WorkloadBinding.model_validate(binding["user_runtime"])
+    check(runtime.model_dump(mode="json") == binding["user_runtime"])
+    check(len(runtime.nodes) == len(binding["ranks"]) == 2)
+    check(str(runtime.attempt_id) == group["attempt_id"])
+    check(str(runtime.cluster_uid) == binding["cluster_uid"])
+    check(runtime.namespace.name == binding["namespace"])
+    check(str(runtime.namespace.uid) == binding["namespace_uid"])
+    check(type(pods) is list and type(boot_ids) is dict)
+    check(set(boot_ids) == {str(node.uid) for node in runtime.nodes})
+    members = [
+        pod
+        for pod in pods
+        if pod.get("metadata", {}).get("labels", {}).get("gpu-platform.dev/group-attempt")
+        == group["id"]
+    ]
+    check(len(members) == 2)
+    check(len({pod["metadata"]["uid"] for pod in members}) == 2)
+    check(len({pod["metadata"]["name"] for pod in members}) == 2)
+    result = []
+    for node, rank in zip(runtime.nodes, binding["ranks"], strict=True):
+        check(
+            (node.name, str(node.uid), node.architecture)
+            == (rank["node_name"], rank["node_uid"], rank["architecture"])
+        )
+        candidates = [pod for pod in members if pod["spec"].get("nodeName") == node.name]
+        check(len(candidates) == 1)
+        pod = candidates[0]
+        meta = pod["metadata"]
+        check(pod["apiVersion"] == "v1" and pod["kind"] == "Pod")
+        check(meta["namespace"] == runtime.namespace.name and not meta.get("deletionTimestamp"))
+        check(meta["labels"]["gpu-platform.dev/role"] == ("leader" if node.rank == 0 else "worker"))
+        check(pod.get("status", {}).get("phase") in {"Pending", "Running"})
+        member = {
+            "pod_name": meta["name"],
+            "member_selector": selector(
+                dict(
+                    group_id=group["id"],
+                    cluster_uid=str(runtime.cluster_uid),
+                    node_uid=str(node.uid),
+                    boot_id=boot_ids[str(node.uid)],
+                    pod_uid=meta["uid"],
+                    rank=node.rank,
+                )
+            ),
+        }
+        result.append(member)
+    return result
 
 
 class OriginalFirstKubelet:

@@ -172,6 +172,37 @@ def test_route_matches_live_refs_network_controllers_and_creates_once():
     assert api.calls[-2][2]["preconditions"]["uid"] == receipt["lws_uid"]
 
 
+@pytest.mark.parametrize("changed", [False, True])
+def test_create_receipt_accepts_only_equal_API_cpu_quantity_not_changed_amount(changed):
+    from gpu_platform.domain.serving_resource_budget import quantity
+
+    g, api, route = sample()
+    before = copy.deepcopy(g["compiled_manifest"])
+    original = api.request
+
+    def serialized(method, path, body=None):
+        status, value = original(method, path, body)
+        if method == "POST" and status == 201:
+            value = copy.deepcopy(value)
+            for role in ("leaderTemplate", "workerTemplate"):
+                resources = value["spec"]["leaderWorkerTemplate"][role]["spec"]["containers"][0][
+                    "resources"
+                ]
+                for field in ("requests", "limits"):
+                    resources[field]["cpu"] = str(quantity(resources[field]["cpu"]) + int(changed))
+        return status, value
+
+    api.request = serialized
+    runtime = UserLwsRuntime(api, route, clock=lambda: NOW)
+    if changed:
+        with pytest.raises(Problem, match="ServingManifestChanged"):
+            runtime.create(g)
+    else:
+        assert runtime.create(g)["lws_uid"]
+    assert g["compiled_manifest"] == before
+    assert len([c for c in api.calls if c[0] == "POST"]) == 1  # Never retry CREATE.
+
+
 @pytest.mark.parametrize(
     "fault",
     [

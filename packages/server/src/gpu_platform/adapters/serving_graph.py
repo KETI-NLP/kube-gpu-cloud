@@ -6,7 +6,14 @@ from uuid import UUID
 from gpu_platform_evidence import canonical, digest
 
 from gpu_platform.adapters.lws import LWS_LABEL, name, observe
-from gpu_platform.adapters.lws_runtime import SCOPE, LwsRuntime, manifest, projected
+from gpu_platform.adapters.lws_runtime import (
+    SCOPE,
+    LwsRuntime,
+    manifest,
+    projected,
+    projected_lws,
+    projected_resources,
+)
 from gpu_platform.domain.serving_acceptance import EngineConfiguration
 from gpu_platform.domain.serving_execution import group_name
 
@@ -102,7 +109,7 @@ class ServingGraphReader:
         lws = self.get(LwsRuntime.path(group) + "/" + group_name(group["id"]))
         meta = metadata(lws, "leaderworkerset.x-k8s.io/v1", "LeaderWorkerSet", ns)
         LwsRuntime.owned(group, lws)
-        if meta["uid"] != str(c.lws_uid) or not projected(manifest(group), lws):
+        if meta["uid"] != str(c.lws_uid) or not projected_lws(manifest(group), lws):
             raise ValueError("LWS manifest/UID changed")
         sets = self.listing(
             "/apis/apps/v1/namespaces/" + ns + "/statefulsets", "apps/v1", "StatefulSet"
@@ -179,7 +186,9 @@ class ServingGraphReader:
             ][0]
             if (
                 any(
-                    not projected(expected[key], containers[0].get(key))
+                    not (projected_resources if key == "resources" else projected)(
+                        expected[key], containers[0].get(key)
+                    )
                     for key in (
                         "image",
                         "command",

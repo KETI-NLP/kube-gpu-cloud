@@ -13,7 +13,7 @@ from gpu_platform_contracts.serving_gateway import serving_route
 from gpu_platform_contracts.workload_bindings import WorkloadBinding
 from pydantic import ValidationError
 
-from gpu_platform.adapters.lws_runtime import DIGEST, OWNER, SCOPE, LwsRuntime, projected
+from gpu_platform.adapters.lws_runtime import DIGEST, OWNER, SCOPE, LwsRuntime, projected_lws
 from gpu_platform.adapters.serving_scope_resources import observe as observe_resources
 from gpu_platform.adapters.serving_webhooks import covers
 from gpu_platform.domain.models import Problem
@@ -410,5 +410,5 @@ class UserLwsRuntime(LwsRuntime):
         status, obj = self.api.request("POST", self.path(group), body)
         require(status == 201, "ServingCreateUnverified")
         self.owned(group, obj)
-        require(projected(body, obj), "ServingManifestChanged")
+        require(projected_lws(body, obj), "ServingManifestChanged")
         return {"lws_uid": obj["metadata"]["uid"]}

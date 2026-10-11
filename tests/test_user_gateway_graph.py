@@ -88,6 +88,29 @@ def graph():
     return g, api, lws, pods
 
 
+@pytest.mark.parametrize("changed", [False, True])
+def test_both_LWS_and_live_engine_CPU_spellings_match_only_exact_amount(changed):
+    from gpu_platform.domain.serving_resource_budget import quantity
+
+    g, api, lws, pods = graph()
+    before = copy.deepcopy(g["compiled_manifest"])
+    engines = [
+        lws["spec"]["leaderWorkerTemplate"][role]["spec"]["containers"][0]
+        for role in ("leaderTemplate", "workerTemplate")
+    ] + [p["spec"]["containers"][0] for p in pods]
+    for engine in engines:
+        for field in ("requests", "limits"):
+            engine["resources"][field]["cpu"] = str(quantity(engine["resources"][field]["cpu"]))
+    if changed:
+        engines[-1]["resources"]["requests"]["cpu"] = "2"
+        with pytest.raises(ValueError, match="engine manifest changed"):
+            UserLeaderWitness(api)(g)
+    else:
+        assert UserLeaderWitness(api)(g)["lws_uid"] == g["lws_uid"]
+    assert g["compiled_manifest"] == before
+    assert not any(call[0] != "GET" for call in api.calls)
+
+
 def test_current_typed_graph_and_two_snapshots():
     g, api, _, pods = graph()
     value = UserLeaderWitness(api)(g)

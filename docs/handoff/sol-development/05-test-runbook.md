@@ -1,6 +1,18 @@
 # 05 — 개발·시험·빌드·증거 기록 실행 안내
 
-## v0.574 현재 — 실제 첫 admission과 LWS namespace 적용 범위 보정
+## v0.575 현재 — 실제 LWS Create·CPU 수량 대응과 Unknown 보존
+
+[구현·실제 영향](../../design/user-serving-actual-create-cpu-projection-v0575.md)/[검증](../../evidence/user-serving-actual-create-cpu-projection-v0575-2026-10-12.json). 기준 `a9bd3e5` / schema062. 같은 사용자·프로젝트·Ready scope3에 새 공식 Draft/배포별 placement1을 구성하고 dependency-check를 수용했다. 양 노드 fresh original FD/manager/primary·native TLS SSR/SSAR22·GET5·current를 예약 전에 유지하고 실제 reserve→prepare→정책 UID/RV/spec CAS→route→사용자 start까지 수용했다. worker Create Unknown1·중앙 ExecutionUnknown4/group Unknown/LWS UID null이다. current GET의 실제 LWS UID와 양 노드 scheduled Pending Pod2를 확인했지만 actual member bind/checked/fresh/whole/SELF/GPU0이다.
+
+실제 원래 manifest와 LWS는 CPU requests/limits 네 필드의 `1000m` 대 `1`만 달랐다. 기존 정확한 수량 파서·128자리 Decimal로 명시적인 CPU 필드만 비교하고 다른 값/metadata/UID/hash/명령/security·리스트 계약은 유지한다. generic projection·원래 manifest/hash·중앙 회계 변경0이다. Create/graph reader가 같은 비교를 재사용한다. 최초 CREATE status/예외 상세는 미보존이므로 당시 예외를 단정하지 않는다. 현재 실제 객체는 보정 비교에서 일치하지만 새 서버 보정은 **미설치**(제품 image523/host570/payload706/source13·4 유지)다. 실제 DTO의 ranks/runtime nodes→관측 Pod UID/독립 boot selector 연결 및 fresh 할당 전 실패의 같은 원래 frame 명시적 restore 시험도 보강했다.
+
+최종 관련18파일 **663 수집/실행/통과**(신규76·JUnit 1175.872초·동일 source/collection-JUnit exact·fail/error/skip0·경고2), 전체580파일 **16,673 수집만/전수 실행0**이다. 예비 소스·source drift396/659 통과·sandbox 부분117 통과/PG setup 오류2는 보존하며 최종 합산0이다. 자체 /tmp PG 종료·직전43증거/private7212·기존source1531 중8파일 외 불변·신규TEST2의 현재source1533/native70/SQL·lock63/원본11/frozen45/서명 이력과 설치570 원문을 보존했다.
+
+원래 frame2 정상 close/FD 종료/namespace 복원/자격 leaf 제거/exit0·독립 old kubelet/defaults/drop-in 부재/root pin·empty를 확인했다. 이번 CPU holder2/CPU policy2만 원래 UID/RV/spec로 정리하고 **Unknown 사용자 LWS/Pod2·admission policy·원문/키/route plan/root를 보존**했다. native DB TLS READ ONLY 최종은 Create Unknown1/Cancelled1·reservation Unknown1/Released3·hold Unknown1/Released3·authority/usage/ledger0이다. 임의 SQL/timeout Unknown 해제·새 프로젝트 우회0이며 현재 객체/CPU 대응은 반환/fence/정산 권위가 아니다.
+
+**다음 개발·시험:** P1-O3 이 실제 Unknown의 원래 command/lease/manifest/current 권한·CAS를 재심사하는 **공식 cleanup용 LWS UID receipt 복구**와 응답 유실/경쟁/재시작 시험이다. Unknown 회계·불변 이력을 유지하고 private driver/SQL bind나 새 Draft 반복으로 우회하지 않는다. 같은 설치 offline 보정 공급→원래 UID 중지/정리·독립 allocation/fence/raw/headACK/재전송/current·적격 반환/기존 비영 정산→현재 권위 충족 뒤 actual member/checked/fresh/whole/GPU·다중 노드→같은 설치 P2 공식 사용자/복구→P3 운영/RC/최종 전수다. 같은 승인 재질의/선택 확대0·**첫 배포판과 실제 GPU/반환/정산 미완료**다.
+
+## v0.574 이력 — 실제 첫 admission과 LWS namespace 적용 범위 보정
 
 [계약·실제 영향](../../design/user-serving-webhook-namespace-preflight-v0574.md)/[검증](../../evidence/user-serving-webhook-namespace-preflight-v0574-2026-10-12.json). 기준 `6b298af` / schema062. 양 노드 fresh original FD/manager/primary·native TLS SSR/SSAR22·GET5·current를 예약 전에 유지했다. 실제 reserve→prepare→원래 정책 UID/RV CAS 뒤 route가 거절돼 start0이다. 기존 pilot webhook의 UID/hash는 같지만 신규 실행 namespace에 selector 표지가 없음을 확인했고, **해당 namespace 한 개**에 `gpu-platform.dev/serving-test=true`를 UID/RV/labels CAS로 연결했다. 공용 webhook/RBAC/PSA/quota/host/GPU 조건 완화0이다. 같은 installed catalog의 의존 GET24·새 namespace preflight GET3을 수용하되 만료 group의 진단을 현재 admission 권위로 취급하지 않는다.
 

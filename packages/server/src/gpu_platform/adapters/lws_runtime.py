@@ -6,6 +6,7 @@ import json
 import ssl
 import time
 from datetime import UTC, datetime
+from decimal import localcontext
 from importlib.resources import files
 from pathlib import Path
 from urllib.parse import urlsplit
@@ -213,7 +214,7 @@ class LwsRuntime:
         if status != 201:
             raise Problem("ServingCreateUnverified", 503, "실행 생성 결과가 미확정입니다.")
         self.owned(group, obj)
-        if not projected(manifest(group), obj):
+        if not projected_lws(manifest(group), obj):
             raise Problem("ServingManifestChanged", 409, "생성된 실행 명세가 고정 계획과 다릅니다.")
         return {"lws_uid": str(UUID(obj["metadata"]["uid"]))}
 
@@ -279,3 +280,64 @@ def projected(expected, actual):
             and all(projected(a, b) for a, b in zip(expected, actual, strict=True))
         )
     return type(actual) is type(expected) and actual == expected
+
+
+def _cpu_projection(expected, actual):
+    """Only container resource CPU spelling, using the existing exact parser.
+
+    Kubernetes serializes 1000m as 1. No float tolerance, missing CPU, changed
+    amount, other resource/value normalization, authority or accounting here.
+    """
+    from gpu_platform.domain.serving_resource_budget import quantity
+
+    if not isinstance(expected, dict) or not isinstance(actual, dict):
+        return None
+    actual = copy.deepcopy(actual)
+    for field in ("requests", "limits"):
+        wanted = expected.get(field)
+        if isinstance(wanted, dict) and "cpu" in wanted:
+            observed = actual.get(field)
+            if not isinstance(observed, dict) or "cpu" not in observed:
+                return None
+            try:
+                # <=64-byte parser inputs and exponent <=18: keep every digit,
+                # never inherit Decimal's rounded 28-digit default context.
+                with localcontext() as context:
+                    context.prec = 128
+                    if quantity(wanted["cpu"]) != quantity(observed["cpu"]):
+                        return None
+            except (ValueError, ArithmeticError):
+                return None
+            observed["cpu"] = wanted["cpu"]
+    return actual
+
+
+def projected_resources(expected, actual):
+    """Explicit engine resources context; all other fields keep strict projection."""
+    normalized = _cpu_projection(expected, actual)
+    return normalized is not None and projected(expected, normalized)
+
+
+def projected_lws(expected, actual):
+    """Exact LWS projection, except equal CPU quantities in its two Pod templates.
+
+    Preserve the original manifest/hash and actual response. A positive is only
+    object correspondence, never a launch/fence/physical return/usage grant.
+    """
+    actual = copy.deepcopy(actual)
+    try:
+        for role in ("leaderTemplate", "workerTemplate"):
+            wanted = expected["spec"]["leaderWorkerTemplate"][role]["spec"]["containers"]
+            observed = actual["spec"]["leaderWorkerTemplate"][role]["spec"]["containers"]
+            if not isinstance(wanted, list) or not isinstance(observed, list):
+                return False
+            if len(wanted) != len(observed):
+                return False
+            for container, peer in zip(wanted, observed, strict=True):
+                normalized = _cpu_projection(container["resources"], peer["resources"])
+                if normalized is None:
+                    return False
+                peer["resources"] = normalized
+    except (KeyError, TypeError):
+        return False
+    return projected(expected, actual)

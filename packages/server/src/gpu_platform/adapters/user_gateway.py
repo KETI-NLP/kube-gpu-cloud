@@ -13,7 +13,13 @@ import httpx
 from gpu_platform_contracts.user_invocations import bounded_json
 
 from gpu_platform.adapters.lws import observe
-from gpu_platform.adapters.lws_runtime import LwsRuntime, manifest, projected
+from gpu_platform.adapters.lws_runtime import (
+    LwsRuntime,
+    manifest,
+    projected,
+    projected_lws,
+    projected_resources,
+)
 from gpu_platform.adapters.object_provider import private_read
 from gpu_platform.adapters.serving_graph import ServingGraphReader, metadata
 from gpu_platform.domain.serving_execution import group_name
@@ -41,7 +47,7 @@ class UserLeaderWitness:
         lws = reader.get(self.runtime.path(group) + "/" + group_name(group["id"]))
         metadata(lws, "leaderworkerset.x-k8s.io/v1", "LeaderWorkerSet", ns)
         self.runtime.owned(group, lws)
-        if not projected(manifest(group), lws):
+        if not projected_lws(manifest(group), lws):
             raise ValueError("LWS specification changed")
         sets = reader.listing(
             "/apis/apps/v1/namespaces/" + ns + "/statefulsets", "apps/v1", "StatefulSet"
@@ -92,7 +98,8 @@ class UserLeaderWitness:
                 "securityContext",
                 "volumeMounts",
             ):
-                if not projected(expected_container[key], container.get(key)):
+                compare = projected_resources if key == "resources" else projected
+                if not compare(expected_container[key], container.get(key)):
                     raise ValueError("engine manifest changed")
             for key in (
                 "serviceAccountName",
