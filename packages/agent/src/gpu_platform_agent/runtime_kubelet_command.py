@@ -30,6 +30,7 @@ from gpu_platform_agent.runtime_gpu_host_runtime import (
     OriginalGPUHostRuntime,
     _configured,
     _startup_inputs,
+    _validate_launch_envelope,
 )
 from gpu_platform_agent.runtime_host_owned_command import _Custody
 from gpu_platform_agent.runtime_kubelet_frontend import OriginalKubeletFrontend, primary_pin
@@ -181,6 +182,10 @@ def _first_resources(value, custody, primary, kubelet_handle=None):
             parent.matches(fd)
             with opened(directory, directory=True) as fresh:
                 parent.matches(fresh)
+            # The same deny-only native/CNI check as writable S1 startup.
+            # Checked activation must reject predictable missing capabilities
+            # BEFORE publishing the route or signaling the original kubelet.
+            _validate_launch_envelope(startup)
 
         current()
         runtime_class = startup["execution"]["binding"].get("runtime_class")
@@ -253,7 +258,7 @@ class OriginalKubeletResources:
         self.primary, self.primary_pin = primary, None
         self.pid, self.closed = os.getpid(), False
         try:
-            value, self.parent, self.directory_fd, self.kubelet, self.primary_pin, _ = (
+            value, self.parent, self.directory_fd, self.kubelet, self.primary_pin, first_current = (
                 self.stack.enter_context(_first_resources(value, custody, primary, kubelet_handle))
             )
             self.value, self.custody = value, custody
@@ -266,6 +271,7 @@ class OriginalKubeletResources:
             self.listener = self.stack.enter_context(
                 socket.socket(socket.AF_UNIX, socket.SOCK_STREAM)
             )
+            first_current()  # Snapshot is not a lease; repeat immediately before atomic bind.
             self.listener.bind(self.path)  # Atomic existing inode rejection; no unlink.
             before = os.stat(self.leaf, dir_fd=self.directory_fd, follow_symlinks=False)
             check(

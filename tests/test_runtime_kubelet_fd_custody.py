@@ -440,6 +440,9 @@ from dataclasses import asdict
 from gpu_platform_agent.runtime_cri_peer import KernelProcessHandle,ShimIdentity
 from gpu_platform_agent.runtime_host_owned_command import _Custody
 from gpu_platform_agent.runtime_kubelet_command import OriginalKubeletResources
+from gpu_platform_agent import runtime_kubelet_command as TEST_first
+# Metadata-only local producer; no native/S1 authority. Root floor is TEST.
+TEST_first._validate_launch_envelope=lambda _:None
 from gpu_platform_agent.runtime_gpu_host_plan import identity
 from gpu_platform_agent import runtime_kubelet_fd_custody as m
 v=json.load(open(sys.argv[1]))

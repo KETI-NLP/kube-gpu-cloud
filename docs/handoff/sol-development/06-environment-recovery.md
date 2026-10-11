@@ -1,6 +1,13 @@
 # 06 — 환경·보존·실제 시험·장애 복구 인계
 
-## v0.528 현재 — 실제 native capability 차이 확인과 S1 이전 거부
+## v0.529 현재 — FIRST native 사전 검사와 전환·bind 이전 거절
+
+[계약·경계](../../design/runtime-kubelet-native-preflight-v0529.md)/[검증](../../evidence/runtime-kubelet-native-preflight-v0529-2026-10-11.json).
+개발529 FIRST floor 검사 미설치·이번 actual cluster/host 작업0이다. 마지막 실제528의 installed image523/host527/source6/prefix ca632d9a3a1521010abe57a6206b9fe0와 현재성을 혼동하지 않는다.
+추가7 cap 승인 응답 없음·부여0·새 예약/노드 전환0이다. 기존6은 이미 실제 검사했고 동일 범위 재질의0·새효과 전 current환경/권한/UID/boot/FD 재확인 필수다.
+로컬 시험은 새 `/tmp/gp529.2iUqG1Tm`만 사용·execution-host fixture PG 잔존0·private94/history/원본11/frozen45 보존·보존35DB/old pilot 접촉0이다. resource FD/read/close는 실제 native/GPU/물리 반환 수용이 아니다.
+
+## v0.528 이력 — 실제 native capability 차이 확인과 S1 이전 거부
 
 [현재 계약·경계](../../design/runtime-native-launch-envelope-v0528.md)/[검증](../../evidence/runtime-native-launch-envelope-v0528-2026-10-11.json).
 현재 installed prefix는 양 node `/var/lib/gpu-platform/runtime-pilot-ca632d9a3a1521010abe57a6206b9fe0`·source4 revision6·host Python527/제품 image523이다. 개발528 검사 미설치·native/state/netns 아직 부재다.

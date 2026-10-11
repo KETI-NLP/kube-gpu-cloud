@@ -1,6 +1,12 @@
 # 03 — 코드·시험 수정 위치 지도
 
-## v0.528 현재 — 실제 native capability 차이 확인과 S1 이전 거부
+## v0.529 현재 — FIRST native 사전 검사와 전환·bind 이전 거절
+
+[계약](../../design/runtime-kubelet-native-preflight-v0529.md).
+`runtime_kubelet_command._first_resources.current`와 `OriginalKubeletResources`: 기존 native/CNI floor를 FIRST 공통 검사/atomic bind 직전에 재사용·checked activation 전에 거절·inherited/read/cleanup 제외다.
+`test_runtime_kubelet_native_preflight.py` 신규34와 manager real-unprivileged parent1·root/metadata TEST seams를 실제 kernel/FD 수명과 구분한다. 개발529 미설치·source1480/native70 보존·중앙 회계 변경0이다.
+
+## v0.528 이력 — 실제 native capability 차이 확인과 S1 이전 거부
 
 [계약](../../design/runtime-native-launch-envelope-v0528.md).
 `runtime_gpu_host_runtime._validate_launch_envelope`/`_configured`: 기존 GPU_ADMISSION_CAPS와 CNI_CAPS를 현재 호출 thread에 대조·첫 writable S1 전 거부·readonly skip·mask/profile/권위 추가0이다.

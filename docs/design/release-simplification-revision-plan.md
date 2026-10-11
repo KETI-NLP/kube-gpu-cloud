@@ -1,6 +1,12 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
-## v0.528 현재 — 실제 native capability 차이 확인과 S1 이전 거부
+## v0.529 현재 — FIRST native 사전 검사와 전환·bind 이전 거절
+
+[설계·계약](runtime-kubelet-native-preflight-v0529.md)/[로컬 검증](../evidence/runtime-kubelet-native-preflight-v0529-2026-10-11.json).
+동일 기존 검사와 FIRST 공통 frame을 재사용해 예상 가능한 부족을 node 전환/listener 생성 전 거절한다. 새 helper authority/회계기/권한/mask0·생성과 read/cleanup 분리 유지다.
+관련449 실제 통과·15,233 수집만·actual host/cluster/GPU0·첫 배포판 미완료다. 위7 변경분 확정 후 실제 first whole/GPU/독립 증거/기존 비영 정산→P2→P3이며 metadata TEST 성공을 대체 완료로 삼지 않는다.
+
+## v0.528 이력 — 실제 native capability 차이 확인과 S1 이전 거부
 
 [설계·계약](runtime-native-launch-envelope-v0528.md)/[실제·로컬 검증](../evidence/runtime-native-launch-envelope-v0528-2026-10-11.json).
 기존 native 요구를 늘리는 제안이 아니라 실제 승인6과 기존 mask13의 불일치 수정이다. FIRST writable S1 이전의 deny-only 검사로 불필요한 실패 intent를 피하고 read/Owned 경계를 유지한다.

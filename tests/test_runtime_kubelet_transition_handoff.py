@@ -635,6 +635,7 @@ from contextlib import ExitStack
 from dataclasses import asdict
 from pathlib import Path
 from gpu_platform_agent import runtime_kubelet_command as command
+command._validate_launch_envelope=lambda _:None # TEST metadata-only crash producer, no native/S1
 from gpu_platform_agent import runtime_kubelet_route as route
 from gpu_platform_agent import runtime_kubelet_transition as module
 from gpu_platform_agent.runtime_cri_peer import KernelProcessHandle,ShimIdentity

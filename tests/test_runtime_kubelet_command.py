@@ -29,7 +29,11 @@ from test_runtime_kubelet_frontend import (
 
 
 @pytest.fixture
-def envelope(prepared, declaration, tmp_path):
+def envelope(prepared, declaration, tmp_path, monkeypatch):
+    # Existing local root/native lifecycle positives are TEST. The first-stage
+    # capability timing tests restore the REAL product validator explicitly.
+    # Real invoking-thread kernel coverage is in the launch-envelope suite.
+    monkeypatch.setattr(module, "_validate_launch_envelope", lambda _: None)
     values = prepared["values"]
     info = os.fstat(values["listener"].fileno())
     value = dict(

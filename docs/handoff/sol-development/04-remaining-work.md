@@ -1,6 +1,20 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
-## v0.528 현재 — 실제 native capability 차이 확인과 S1 이전 거부
+## v0.529 현재 — FIRST native 사전 검사와 전환·bind 이전 거절
+
+[최신 상태](../../design/status.md)/[계약](../../design/runtime-kubelet-native-preflight-v0529.md)/[검증](../../evidence/runtime-kubelet-native-preflight-v0529-2026-10-11.json).
+기준 `ea1a698` / schema062다. 개발528의 S1 이전 검사만으로는 checked activation의 원래 kubelet 전환보다 먼저 부족을 거절하지 못하는 코드 순서를 확인했다. 실제 전환은 실행하지 않았다.
+기존 `_validate_launch_envelope`를 FIRST 공통 current에 재사용·atomic listener bind 직전 재검사한다. manager constructor/check/provision/checked activation이 동일 기존 native/CNI13을 검사하며 새 mask·권위·회계기0이다.
+metadata/read/기존 recorded resources close에는 NEW native admission을 요구하지 않는다. 그 읽기 성공은 실제 signed Owned 복구나 native authority가 아니다.
+신규35 포함 관련13파일 **449 수집/실행/통과**·fail/error/skip0·경고2·동일 final source/고유 case/collection-JUnit exact다. 전체551파일 **15,233 수집만/전수 실행0**이다.
+root/cap/central·metadata producer early-floor 긍정은 TEST이며 실제 kernel/pidfd/Unix/원래 FD·leaf 보존과 구분했다. 기존 실제 unprivileged writable-S1/native 거절과 신규 실제 부모의 child/publication 이전 거절은 유지한다.
+source1480 중 기존5 변경/신규 test1·native70/SQL-lock63/원본11/frozen45/history/직전private94 보존·시험 실행 호스트의 새 /tmp PostgreSQL 잔존0이다.
+이번 actual cluster GET/변경·host exec/write·kubelet 신호·추가 capability·source CAS/새 예약·GPU·수동 DB·보존35DB/old pilot 접촉0이다. 개발529 미설치·마지막 실제 제품 image523/host527/source6와 구분한다.
+**첫 native/Owned/GPU/독립 물리 반환/기존 비영 중앙 정산·첫 배포판 미완료**다. v528에서 실제 확인한 기존6 대비 CHOWN/DAC_OVERRIDE/FOWNER/KILL/SETGID/SETUID/MKNOD7의 workstation1 전용 Pod 변경분은 여전히 미승인·부여0이다.
+**다음 P1-O3 개발·시험:** 위7 변경분 확정→current coherent 설치 조합/독립 opaque·actual group/Pod selector/원래 manager FD 준비→효과 직전 scope/권한/UID/boot/primary feature·공유 Pod 영향→checked first whole/조건부 원복·Owned→GPU/독립 allocation·fence/raw/headACK/current/물리 반환/기존 비영 중앙 정산·멀티노드다.
+이어 같은 P2 공식 사용자·복구→P3 수용/RC/최종 전수 실행이다. 동일 승인 반복 질의/새 Unknown 성급한 생성·강제 해제/원장·Credit 우회/optional 기능/종료 조건 축소0이다.
+
+## v0.528 이력 — 실제 native capability 차이 확인과 S1 이전 거부
 
 [최신 상태](../../design/status.md)/[계약](../../design/runtime-native-launch-envelope-v0528.md)/[검증](../../evidence/runtime-native-launch-envelope-v0528-2026-10-11.json).
 기준 `6832866` / schema062·실제 제품 image523/host Python527/source revision6 유지다. 개발528 사전 검사는 아직 실제 host에 설치하지 않았다.

@@ -40,9 +40,24 @@ bound = fixtures.bound
 whole = fixtures.whole
 
 
+def TEST_first_publication_child(monkeypatch):
+    """Metadata-only child fixture; REAL writable-S1/native rejection remains."""
+    original_import = "from gpu_platform_agent.runtime_kubelet_manager import serve_original_child"
+    monkeypatch.setattr(
+        module,
+        "_BOOTSTRAP",
+        module._BOOTSTRAP.replace(
+            original_import,
+            "from gpu_platform_agent import runtime_kubelet_command as TEST_first\n"
+            "TEST_first._validate_launch_envelope=lambda _:None\n" + original_import,
+        ),
+    )
+
+
 @pytest.fixture
 def pending_parent(whole, prepared, tmp_path, monkeypatch):
     """Original kernel custody real; central/member/opaque/native positives TEST."""
+    TEST_first_publication_child(monkeypatch)
     bound_value, write, primary, _ = whole
     value = deepcopy(bound_value)
     execution, member = pending(value["startup"]["execution"])
@@ -243,12 +258,15 @@ def test_new_readonly_manager_resolution_rechecks_central_after_original_is_clos
 
 
 @pytest.fixture
-def managed(whole, prepared, tmp_path):
+def managed(whole, prepared, tmp_path, monkeypatch):
     value, write, primary, _ = whole
     os.chmod(primary[0].getpeername(), 0o600)
-    # Actual development-host credentials lack rootful SYS_ADMIN. Never relax
-    # the original native preflight or inject a positive native/current port.
+    # Actual development-host credentials lack rootful SYS_ADMIN. This suite
+    # covers the metadata publication/FD lifetime only. Explicit TEST first
+    # envelope seam in the isolated child preserves the REAL writable-S1/native
+    # preflight below; it still denies before any native effect or journal.
     assert not module.envelope(os.getpid())[b"CapEff"] & (1 << 21)
+    TEST_first_publication_child(monkeypatch)
     with ExitStack() as stack:
         guard = custody(stack, value, write)
         kubelet = prepared["values"]["kubelet"]
@@ -269,6 +287,33 @@ def managed(whole, prepared, tmp_path):
                 manager.child.stdin.close()  # Denied pre-entry gate, no PID signal fallback.
             manager.child.wait(10)
         manager.close()
+
+
+def test_actual_unprivileged_parent_denies_before_child_or_publication(managed, monkeypatch):
+    from gpu_platform_agent import runtime_gpu_host_runtime
+
+    s = managed
+    manager = s["manager"]
+    monkeypatch.setattr(
+        command, "_validate_launch_envelope", runtime_gpu_host_runtime._validate_launch_envelope
+    )
+    monkeypatch.setattr(module.subprocess, "Popen", lambda *_a, **_k: pytest.fail("spawn"))
+    with pytest.raises(ValueError):
+        module.OriginalKubeletManager(
+            s["value"],
+            s["guard"],
+            kubelet=s["kubelet"],
+            primary=s["primary"],
+            publication_path=manager.publication_path,
+            child_inputs_file=manager.child_inputs_file,
+        )
+    assert manager.child is None and manager.resources is None
+    assert not Path(manager.publication_path).exists()
+    assert not Path(manager.child_inputs_file).exists()
+    assert not Path(s["value"]["listener"]["path"]).exists()
+    assert not list(Path(s["value"]["startup"]["journal"]["directory"]).glob("*.sqlite"))
+    s["kubelet"].inspect()
+    s["primary"][1].inspect()
 
 
 def test_actual_product_child_first_serve_publishes_originals_before_native_denial(managed):
