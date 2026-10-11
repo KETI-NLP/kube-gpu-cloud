@@ -17,6 +17,7 @@ from contextlib import ExitStack
 from dataclasses import asdict
 
 from gpu_platform_evidence import canonical
+from gpu_platform_evidence.node_observation import shape
 
 from gpu_platform_agent.runtime_cri_peer import KernelProcessHandle, ShimIdentity
 from gpu_platform_agent.runtime_gpu_host_plan import identity
@@ -28,6 +29,7 @@ from gpu_platform_agent.runtime_kubelet_command import (
 )
 from gpu_platform_agent.runtime_kubelet_fd_custody import OriginalFrontendCustodian, check
 from gpu_platform_agent.runtime_kubelet_frontend import envelope, primary_pin
+from gpu_platform_agent.runtime_member_resolution import resolve_startup
 from gpu_platform_agent.runtime_sandbox_rpc import DaemonGRPCSocketPin
 from gpu_platform_agent.scoped_runc import DirectoryPin, file_identity, opened, path_parts
 
@@ -109,6 +111,21 @@ class OriginalKubeletManager:
         route_directory=None,
     ):
         check(type(custody) is _Custody and type(kubelet) is KernelProcessHandle)
+        # The trusted parent has ALREADY entered its approved host view and
+        # approved its full SELF identity. Resolve a current member through the
+        # SAME official prelude; never ask callers to invent binding/attempt/
+        # generation/times. Validate original custody before sending credentials.
+        value = json.loads(canonical(value))
+        shape(value, "profile startup actor kubelet listener frontend primary")
+        check(value["profile"] == WHOLE_BOUND_PROFILE)
+        custody.current()
+        check(custody.actor == identity(value["actor"]))
+        check(kubelet.inspect() == identity(value["kubelet"]["identity"]))
+        original_primary = primary_pin(primary)
+        check(original_primary[-1] == identity(value["primary"]["identity"]))
+        value = resolve_startup(value, custody, "--serve-kubelet")
+        custody.current()
+        check(primary_pin(primary) == original_primary)
         value = inputs(value)[0]
         check(value["profile"] == WHOLE_BOUND_PROFILE and "resource_publication" not in value)
         check(custody.actor == identity(value["actor"]))

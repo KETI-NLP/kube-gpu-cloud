@@ -2,6 +2,8 @@
 
 **현재 개발을 이어갈 때:** 이 파일의 아래 버전 설명은 이력이다. [최신 상태](status.md)와 [상세 인계서](../handoff/sol-development/README.md)를 먼저 읽는다. 인계 기준은 `bae0e6a` / v0.93 / schema053이고, 최신 구현은 status 상단과 `git log -1`을 따른다.
 
+v0.524: [부모 manager와 현재 member 해석 연결](runtime-manager-member-resolution-v0524.md).
+
 v0.523: [최신 manager/Owned 경로의 offline 공급과 실제 제품 갱신](runtime-product-manager-supply-v0523.md).
 관련588 수집/실행/통과·신규10·전체15,038 수집만·실제 제품 image523·whole host/manager/GPU/반환/정산은 남는다.
 

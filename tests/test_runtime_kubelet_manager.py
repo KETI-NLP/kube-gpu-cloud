@@ -10,16 +10,25 @@ import os
 import signal
 from concurrent.futures import ThreadPoolExecutor
 from contextlib import ExitStack
+from copy import deepcopy
 from dataclasses import asdict
 from pathlib import Path
 
 import pytest
 import test_runtime_kubelet_whole_resources as fixtures
+from gpu_platform_agent import authority_relay
 from gpu_platform_agent import runtime_kubelet_command as command
 from gpu_platform_agent import runtime_kubelet_fd_custody as publication
 from gpu_platform_agent import runtime_kubelet_manager as module
+from gpu_platform_agent import runtime_member_resolution as resolution
 from gpu_platform_agent.runtime_cri_peer import KernelProcessHandle
+from gpu_platform_agent.runtime_permission_reader import (
+    RuntimePermissionError,
+    RuntimePermissionRemote,
+)
+from runtime_member_fixture import member_fixture
 from test_runtime_kubelet_resources import custody
+from test_runtime_member_resolution_startup import pending
 
 target = fixtures.target
 declaration = fixtures.declaration
@@ -29,6 +38,208 @@ bridge_binary = fixtures.bridge_binary
 envelope = fixtures.envelope
 bound = fixtures.bound
 whole = fixtures.whole
+
+
+@pytest.fixture
+def pending_parent(whole, prepared, tmp_path, monkeypatch):
+    """Original kernel custody real; central/member/opaque/native positives TEST."""
+    bound_value, write, primary, _ = whole
+    value = deepcopy(bound_value)
+    execution, member = pending(value["startup"]["execution"])
+    token, kube_token, ca = [tmp_path / name for name in ("op.token", "kube.token", "ca.pem")]
+    for path, raw in ((token, b"operator-TEST"), (kube_token, b"kube-TEST"), (ca, b"CA-TEST")):
+        path.write_bytes(raw)
+        path.chmod(0o600)
+    execution["permission"].update(token_file=str(token), ca_file=str(ca))
+    execution["kubernetes"].update(token_file=str(kube_token), ca_file=str(ca))
+    execution["source"]["transport"]["ca_file"] = str(ca)
+    value["startup"]["execution"] = execution
+    graph, _, objects, _ = member_fixture(member)
+    remote_calls = []
+    original = authority_relay.AuthorityRemote
+    monkeypatch.setattr(
+        authority_relay,
+        "AuthorityRemote",
+        lambda *_a, **_kw: original("allocation", "http://127.0.0.1", "TEST"),
+    )
+
+    def resolved(_self, selector, *, current):
+        current()
+        remote_calls.append(("resolve", deepcopy(selector)))
+        current()
+        return member, graph.prepared
+
+    def refreshed(_self, target, *, current):
+        current()
+        assert target == member
+        remote_calls.append(("prepare", target.sha256))
+        current()
+        return graph.prepared
+
+    monkeypatch.setattr(RuntimePermissionRemote, "resolve_member", resolved)
+    monkeypatch.setattr(RuntimePermissionRemote, "prepare_member", refreshed)
+    monkeypatch.setattr(resolution, "KubernetesHTTPS", lambda _: graph.upstream)
+    os.chmod(primary[0].getpeername(), 0o600)
+    with ExitStack() as stack:
+        guard = custody(stack, value, write)
+        managers = []
+
+        def construct():
+            manager = module.OriginalKubeletManager(
+                value,
+                guard,
+                kubelet=prepared["values"]["kubelet"],
+                primary=primary,
+                publication_path=str(tmp_path / "pending.sock"),
+                child_inputs_file=str(tmp_path / "pending-child.json"),
+            )
+            managers.append(manager)
+            return manager
+
+        yield dict(
+            value=value,
+            guard=guard,
+            construct=construct,
+            calls=remote_calls,
+            token=token,
+            kube_token=kube_token,
+            ca=ca,
+            graph=graph,
+            objects=objects,
+            paths=[tmp_path / name for name in ("pending.sock", "pending-child.json")],
+        )
+        for manager in managers:
+            if manager.child is not None and not manager.closed and not manager.observe():
+                signal.pidfd_send_signal(manager.raw_pidfd, signal.SIGTERM)
+                manager.child.wait(10)
+            manager.close()
+
+
+def test_pending_member_resolves_once_then_32_starts_use_same_original_child(pending_parent):
+    s = pending_parent
+    before = module.canonical(s["value"])
+    manager = s["construct"]()
+    assert [c[0] for c in s["calls"]] == ["resolve", "prepare"]
+    assert module.canonical(s["value"]) == before
+    execution = manager.value["startup"]["execution"]
+    assert execution["profile"] == s["value"]["startup"]["execution"]["bound_profile"]
+    assert "member_selector" not in execution and "binding" in execution
+    for key in (
+        "source",
+        "permission",
+        "kubernetes",
+        "native",
+        "sandbox",
+        "gpu",
+        "network",
+        "caller",
+        "rpc",
+    ):
+        assert module.canonical(execution[key]) == module.canonical(
+            s["value"]["startup"]["execution"][key]
+        )
+    assert all(not p.exists() for p in s["paths"])
+
+    def start(_):
+        try:
+            return manager.start()
+        except ValueError:
+            return None
+
+    with ThreadPoolExecutor(max_workers=32) as pool:
+        results = list(pool.map(start, range(32)))
+    assert sum(r is not None for r in results) == 1
+    assert manager.observe(milliseconds=5000) and manager.child.returncode == 1
+    assert [c[0] for c in s["calls"]] == ["resolve", "prepare"]
+    assert (
+        json.loads(Path(manager.child_inputs_file).read_bytes())["startup"]
+        == manager.value["startup"]
+    )
+    assert not list(Path(manager.value["startup"]["journal"]["directory"]).glob("*.sqlite"))
+    manager.resources.current()  # Original copies survive the denied producer's exit.
+
+
+@pytest.mark.parametrize("bad", ["profile", "extra", "actor", "kubelet", "primary"])
+def test_pending_original_mismatch_rejects_before_credentials_or_remote(pending_parent, bad):
+    s = pending_parent
+    value = s["value"]
+    if bad == "profile":
+        value["profile"] = command.WHOLE_PROFILE
+    elif bad == "extra":
+        value["resource_publication"] = {}
+    else:
+        actor = value["actor"] if bad == "actor" else value[bad]["identity"]
+        actor["start_ticks"] += 1
+    with pytest.raises(ValueError):
+        s["construct"]()
+    assert not s["calls"] and all(not p.exists() for p in s["paths"])
+    assert len(s["guard"].files) == 1
+
+
+@pytest.mark.parametrize("bad", ["Pod", "404", "revoked", "lost", "token-change", "input-change"])
+def test_pending_failure_never_spawns_binds_or_opens_S1(pending_parent, monkeypatch, bad):
+    s = pending_parent
+    if bad == "Pod":
+        next(v for v in s["objects"].values() if v["kind"] == "Pod")["metadata"]["uid"] = (
+            "22222222-2222-4222-8222-222222222222"
+        )
+    elif bad == "404":
+        monkeypatch.setattr(
+            s["graph"].upstream, "request", lambda *a: (_ for _ in ()).throw(OSError("TEST absent"))
+        )
+    elif bad == "revoked":
+        monkeypatch.setattr(
+            RuntimePermissionRemote,
+            "prepare_member",
+            lambda *a, **k: (_ for _ in ()).throw(RuntimePermissionError()),
+        )
+    else:
+        original = RuntimePermissionRemote.resolve_member
+
+        def fail(self, selector, *, current):
+            result = original(self, selector, current=current)
+            if bad == "lost":
+                raise RuntimePermissionError()
+            path = s["token"] if bad == "token-change" else Path(s["guard"].files[0][0])
+            path.write_bytes(b"TEST changed original")
+            current()
+            return result
+
+        monkeypatch.setattr(RuntimePermissionRemote, "resolve_member", fail)
+    monkeypatch.setattr(module.subprocess, "Popen", lambda *a, **k: pytest.fail("spawn"))
+    with pytest.raises((ValueError, OSError)):
+        s["construct"]()
+    assert all(not p.exists() for p in s["paths"])
+    assert not list(Path(s["value"]["startup"]["journal"]["directory"]).glob("*.sqlite"))
+
+
+@pytest.mark.parametrize("key", ["token", "kube_token", "ca"])
+def test_pending_retained_credentials_replaced_after_resolution_deny_before_bind(
+    pending_parent, monkeypatch, key
+):
+    s = pending_parent
+    manager = s["construct"]()
+    s[key].write_bytes(b"TEST no cached permission")
+    monkeypatch.setattr(module.subprocess, "Popen", lambda *a, **k: pytest.fail("spawn"))
+    with pytest.raises(ValueError):
+        manager.start()
+    assert not manager.attempted and all(not p.exists() for p in s["paths"])
+
+
+def test_new_readonly_manager_resolution_rechecks_central_after_original_is_closed(
+    pending_parent, monkeypatch
+):
+    s = pending_parent
+    first = s["construct"]()
+    first.close()
+    monkeypatch.setattr(
+        RuntimePermissionRemote,
+        "resolve_member",
+        lambda *a, **k: (_ for _ in ()).throw(RuntimePermissionError()),
+    )
+    with pytest.raises(RuntimePermissionError):
+        s["construct"]()
+    assert all(not p.exists() for p in s["paths"])
 
 
 @pytest.fixture
