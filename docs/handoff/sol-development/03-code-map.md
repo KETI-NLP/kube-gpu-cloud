@@ -1,6 +1,12 @@
 # 03 — 코드·시험 수정 위치 지도
 
-## v0.526 현재 — 기존 공급·source CLI의 실제 연결
+## v0.528 현재 — 실제 native capability 차이 확인과 S1 이전 거부
+
+[계약](../../design/runtime-native-launch-envelope-v0528.md).
+`runtime_gpu_host_runtime._validate_launch_envelope`/`_configured`: 기존 GPU_ADMISSION_CAPS와 CNI_CAPS를 현재 호출 thread에 대조·첫 writable S1 전 거부·readonly skip·mask/profile/권위 추가0이다.
+`test_runtime_gpu_host_launch_envelope.py`: actual /tmp S1 Unknown·32 경쟁/reopen·closed v3/v4·disposable TEST userns syscall40·신규45다. native70/SQL-lock63 보존·개발528 미설치다.
+
+## v0.526 이력 — 기존 공급·source CLI의 실제 연결
 
 [계약·실제 경계](../../design/runtime-current-host-source-supply-v0526.md).
 `build_runtime_daemon_overlay.py`/`prepare_runtime_pilot_inputs.py`/`install_runtime_pilot_inputs.py`: 현재 payload695·whole pair/native input38·wheel7/dependency31를 같은 v6 capsule과 실제 두 node prefix에 결속한다.

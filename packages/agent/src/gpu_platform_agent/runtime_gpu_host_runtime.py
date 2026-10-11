@@ -642,6 +642,27 @@ def _journal_inputs(value):
     return args
 
 
+def _validate_launch_envelope(value):
+    """Deny-only FIRST preflight; no grant, native current proof or S1 write.
+
+    The metadata child deliberately retains only its CNI capabilities. Its
+    parent's original CPU/GPU broker additionally needs the existing native
+    admission mask. Checking only the child's profile would consume FIRST
+    before the predictable native rejection. Existing launch checks remain.
+    """
+    from gpu_platform_agent.runtime_daemon_process import CNI_CAPS
+
+    validate_execution_envelope(value["daemon"]["execution_profile"])
+    if value.get("execution") is not None:
+        # Local imports avoid the original current/runtime dependency cycle.
+        from gpu_platform_agent.runtime_gpu_current import GPU_ADMISSION_CAPS
+        from gpu_platform_agent.runtime_sandbox_current import capabilities
+
+        required = GPU_ADMISSION_CAPS | CNI_CAPS
+        check(os.getuid() == os.getgid() == 0)
+        check(all(mask & required == required for mask in capabilities()))
+
+
 def _configured(value, *, readonly, transport_handoff=None):
     """Closed independently supplied installation file, never HTTP/tenant input."""
     from gpu_platform_evidence.allocation_lifecycle import NodeScope
@@ -664,7 +685,7 @@ def _configured(value, *, readonly, transport_handoff=None):
     # consume FIRST custody. This is deny-only and the original process still
     # rechecks at launch. Read-only/Owned paths need no NEW launch envelope.
     if not readonly:
-        validate_execution_envelope(value["daemon"]["execution_profile"])
+        _validate_launch_envelope(value)
     # Bad/replaced provisioned input must not consume/create a writable S1.
     # Inspection and recorded cleanup deliberately do not require a live pin.
     if not readonly and options:

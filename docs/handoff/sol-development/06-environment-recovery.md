@@ -1,6 +1,13 @@
 # 06 — 환경·보존·실제 시험·장애 복구 인계
 
-## v0.526 현재 — 현재 installed 조합과 source 복구 기준
+## v0.528 현재 — 실제 native capability 차이 확인과 S1 이전 거부
+
+[현재 계약·경계](../../design/runtime-native-launch-envelope-v0528.md)/[검증](../../evidence/runtime-native-launch-envelope-v0528-2026-10-11.json).
+현재 installed prefix는 양 node `/var/lib/gpu-platform/runtime-pilot-ca632d9a3a1521010abe57a6206b9fe0`·source4 revision6·host Python527/제품 image523이다. 개발528 검사 미설치·native/state/netns 아직 부재다.
+실제6-cap Pod의 CapEff/Prm/Bnd는 모두 기존6만 있다. CHOWN/DAC_OVERRIDE/FOWNER/KILL/SETGID/SETUID/MKNOD7 추가0·새 permission delta 미확정이다. 임시 Pod1/NetworkPolicy1은 original UID 조건 정리·제품4 spec/Ready·node UID/boot/helper 보존이다.
+`/tmp/gp528.CPTFVO48`는 민감 원문·후보·비공개 CLI 결과의 private root다. 비밀 출력/커밋0·직전private371/history/원본11/frozen45 보존·보존35DB/old pilot 접촉0이다. PID/candidate/ACK/GET 부재를 native 권위·물리 반환으로 채택하지 않는다.
+
+## v0.526 이력 — 현재 installed 조합과 source 복구 기준
 
 [설계·실제 계약](../../design/runtime-current-host-source-supply-v0526.md)/[검증](../../evidence/runtime-current-host-source-supply-v0526-2026-10-11.json).
 양 node current prefix는 `/var/lib/gpu-platform/runtime-pilot-d0e785662b8e6d26fbddc00ecc0ed9e0`·source4 current revision5다. 임시 설치2/source1 Pod와 정책은 original UID로 정리했고 source loader4는 정리 후 current reopen을 검증했다.

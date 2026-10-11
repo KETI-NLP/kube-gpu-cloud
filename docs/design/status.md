@@ -1,4 +1,18 @@
-# v0.527 현재 — 실제 serving handler 결함 보정과 첫 기동 사전 검증
+# v0.528 현재 — 실제 native capability 차이 확인과 S1 이전 거부
+
+[설계·계약](runtime-native-launch-envelope-v0528.md)/[실제·로컬 검증](../evidence/runtime-native-launch-envelope-v0528-2026-10-11.json).
+기준 `6832866` / schema062·실제 제품 image523/host Python527/source revision6 유지다. 개발528 사전 검사는 아직 실제 host에 설치하지 않았다.
+workstation1의 기존 승인6-capability 임시 Pod에서 실제 CapEff/Prm/Bnd·NNP1/Seccomp2를 읽었다. CNI 검사는 통과하지만 기존 native+CNI 고정13 요구 중 CHOWN/DAC_OVERRIDE/FOWNER/KILL/SETGID/SETUID/MKNOD7이 없다.
+`_configured`의 첫 writable S1 전에 기존 native/CNI mask를 함께 검사한다. 새 capability·권위·회계기0·native 효과 직전 재검사/metadata-only/read/Owned 경계 유지다.
+신규45 포함 관련14파일 **553 수집/실행/통과**·fail/error/skip0·경고2·고유 case/동일 final source/collection-JUnit exact다. 전체550파일 **15,198 수집만/전수 실행0**이다.
+실제 GPUMap/NVML/CDI 원문3·device-plugin/DCGM 현재 프로세스 후보2를 읽었다. 이는 다음 실행자·allocation/fence/물리 반환 권위가 아니다. native/state/netns 경로는 아직 부재다.
+임시 Pod1/NetworkPolicy1은 원래 UID 조건 정리·제품4 spec/Ready와 원래 node/helper 보존이다. 추가 capability/host write/kubelet 신호/source CAS/새 group·예약·GPU·수동 DB/보존35DB·기존 pilot DB 접촉0이다.
+source1479 중 기존1 변경/신규 test1·native70/SQL-lock63/원본11/frozen45/history/직전 private371 보존이다. **첫 native/Owned/GPU/독립 물리 반환/기존 비영 중앙 정산·첫 배포판 미완료**다.
+**다음 P1-O3 개발·시험:** 기존 승인6과 다른 위7의 workstation1 전용 Pod capability 변경분을 먼저 확정한다. scoped native parent13과 metadata child CNI3을 구분·privileged=false/NNP/RO host root/RW exact parent/hostNetwork=false/DB·다른 node 변경0 경계다.
+그 뒤 current coherent 설치 조합과 독립 opaque·actual group/Pod selector·original manager FD를 준비→효과 직전 권한/UID/boot/scope/primary feature·공유 Pod 영향→checked first whole/조건부 원복·Owned 복구→GPU/독립 raw/headACK/current/물리 반환·기존 중앙 usage/release·원장·Credit 비영 정산/멀티노드→같은 P2 사용자·복구→P3 수용/최종 전수 실행이다.
+동일 승인 재질문/기존 공급·rollout만 대체 작업으로 반복/새 예약의 성급한 Unknown 생성/강제 해제/guard 완화/선택 기능·종료 조건 축소0이다.
+
+# v0.527 이력 — 실제 serving handler 결함 보정과 첫 기동 사전 검증
 
 [설계·계약](runtime-serving-handler-current-v0527.md)/[실제·로컬 검증](../evidence/runtime-serving-handler-current-v0527-2026-10-11.json). 기준 `9f2be2c` / schema062·제품 image523 유지다.
 실제 승인 RuntimeClass handler `gpu-platform-scoped`와 기존 전용 containerd의 `gpu-platform`/`runc` 두 handler가 맞지 않는 원인을 확인했다. 원래 Run handler 전달·고정 upstream lookup을 대조했다.

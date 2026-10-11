@@ -1,6 +1,12 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
-## v0.527 현재 — 실제 serving handler 결함 보정과 첫 기동 사전 검증
+## v0.528 현재 — 실제 native capability 차이 확인과 S1 이전 거부
+
+[설계·계약](runtime-native-launch-envelope-v0528.md)/[실제·로컬 검증](../evidence/runtime-native-launch-envelope-v0528-2026-10-11.json).
+기존 native 요구를 늘리는 제안이 아니라 실제 승인6과 기존 mask13의 불일치 수정이다. FIRST writable S1 이전의 deny-only 검사로 불필요한 실패 intent를 피하고 read/Owned 경계를 유지한다.
+553 실제 통과·15,198 수집만·새 host grant0·actual GPU/비영 중앙 정산 미완료다. 새7 변경분 확정 뒤 current 조합의 actual first whole을 수행하고 선택 helper로 완료 조건을 대체하지 않는다.
+
+## v0.527 이력 — 실제 serving handler 결함 보정과 첫 기동 사전 검증
 
 [설계](runtime-serving-handler-current-v0527.md)/[검증](../evidence/runtime-serving-handler-current-v0527-2026-10-11.json). 기준 `9f2be2c` / schema062·제품 image523 유지다.
 실제 승인 RuntimeClass handler `gpu-platform-scoped`와 기존 전용 containerd의 `gpu-platform`/`runc` 두 handler가 맞지 않는 원인을 확인했다. 원래 Run handler 전달·고정 upstream lookup을 대조했다.
