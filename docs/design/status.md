@@ -1,4 +1,18 @@
-# v0.529 현재 — FIRST native 사전 검사와 전환·bind 이전 거절
+# v0.530 현재 — 승인13의 실제 전달과 원래 FD 준비 검증
+
+[계약·실제 영향](runtime-native-parent-envelope-acceptance-v0530.md)/[검증](../evidence/runtime-native-parent-envelope-acceptance-v0530-2026-10-11.json).
+기준 `0974883` / schema062·제품 source1480 변경0이다. 이번 실제 사용자 응답으로 workstation1 전용 Pod의 추가7을 승인받아 부여·검증했다. 같은 변경분을 다시 묻지 않는다.
+기존6 + CHOWN/DAC_OVERRIDE/FOWNER/KILL/SETGID/SETUID/MKNOD7의 실제 CapEff/Prm/Bnd가 기존 native+CNI13과 정확히 일치·NNP1/Seccomp2다. 비특권/hostPID/Unconfined/RO host root/RW exact parent/hostNetwork=false 경계를 유지했다.
+같은13-cap Pod의 OriginalCgroupView 진입·원복, 원래 kubelet/primary kernel FD 보유·현재 신원 대조·닫기가 통과했다. 이는 기술 입력 준비이지 FIRST/S1/Owned·allocation/fence/반환 권위가 아니다.
+GPUMap 수집은 실패했고, 별도 진단에서 `/dev/nvidiactl`, `/dev/nvidia0`, `/dev/nvidia-uvm` open EPERM·nvidia-smi exit255를 확인했다. 정확한 device-policy 원인·완전 native 생성 경로는 미검증·임의 device 허용/privileged 우회0이다.
+임시 Pod1/정책1을 원래 UID 조건 정리·제품4 UID/spec/Ready1·Secret hash·node/helper·Draft1/placement1/Ready scope5/policy2/Credit 금액을 보존했다. 만료 연장0·API 부재를 GPU 반환으로 해석0이다.
+관련3파일 **111 수집/실행/통과**·fail/error/skip0·경고2·66.19초·같은 source/고유 case/collection-JUnit exact다. 전체551파일 **15,233 수집만/전수 실행0**·신규 시험0·이전449 중복 합산0이다.
+source1480/native70·SQL001..062/uv.lock63·원본11/frozen45/history·직전 private77+94 보존·이번 DB fixture 기동0/잔존0이다. host 파일 쓰기/kubelet 신호/S1·새 예약/GPU 작업/source CAS·수동 DB/보존35DB·old pilot DB 접촉0이다.
+installed image523/host527 유지·개발529 미설치다. **첫 whole native/Owned/GPU/독립 물리 반환/기존 비영 중앙 정산·첫 배포판 미완료**다.
+**다음 P1-O3 개발·시험:** 추가7 재승인이 아니라 실제 device 접근 경계와 기존 관리 creator/S1 순서 대조→독립 원문/opaque·current coherent 조합·actual group/Pod selector·원래 manager FD 준비→효과 직전 권한/UID/boot/scope/primary feature/공유 Pod 영향→checked first whole·조건부 원복·Owned다.
+이어 실제 GPU/독립 allocation·fence/raw/headACK/current/물리 반환·기존 중앙 비영 정산/멀티노드→같은 P2 공식 사용자·복구→P3 운영/RC/최종 전수 실행이다. Unknown 강제 해제·새 회계기·fixture/ACK/Pod 종료로 실제 수용 추정0이다.
+
+# v0.529 이력 — FIRST native 사전 검사와 전환·bind 이전 거절
 
 [설계·계약](runtime-kubelet-native-preflight-v0529.md)/[로컬 검증](../evidence/runtime-kubelet-native-preflight-v0529-2026-10-11.json).
 기준 `ea1a698` / schema062다. 개발528의 S1 이전 검사만으로는 checked activation의 원래 kubelet 전환보다 먼저 부족을 거절하지 못하는 코드 순서를 확인했다. 실제 전환은 실행하지 않았다.

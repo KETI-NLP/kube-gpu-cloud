@@ -1,6 +1,12 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
-## v0.529 현재 — FIRST native 사전 검사와 전환·bind 이전 거절
+## v0.530 현재 — 승인13의 실제 전달과 원래 FD 준비 검증
+
+[계약·실제 영향](runtime-native-parent-envelope-acceptance-v0530.md)/[검증](../evidence/runtime-native-parent-envelope-acceptance-v0530-2026-10-11.json).
+추가7 변경분 승인·workstation1 실제13-cap 전달과 원래 kubelet/primary FD 준비·원복을 검증했다. GPU 장치 open EPERM·실제 first whole/GPU/반환/비영 정산은 미완료다.
+관련111 수집/실행/통과·전체15,233 수집만·source1480 변경0·원래 UID 정리·제품/DB 보존이다. 동일7 재승인 없이 device 접근/기존 creator·S1 순서→P1 실제 수용→같은 P2→P3/전수 실행으로 진행한다.
+
+## v0.529 이력 — FIRST native 사전 검사와 전환·bind 이전 거절
 
 [설계·계약](runtime-kubelet-native-preflight-v0529.md)/[로컬 검증](../evidence/runtime-kubelet-native-preflight-v0529-2026-10-11.json).
 동일 기존 검사와 FIRST 공통 frame을 재사용해 예상 가능한 부족을 node 전환/listener 생성 전 거절한다. 새 helper authority/회계기/권한/mask0·생성과 read/cleanup 분리 유지다.

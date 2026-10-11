@@ -1,6 +1,12 @@
 # 06 — 환경·보존·실제 시험·장애 복구 인계
 
-## v0.529 현재 — FIRST native 사전 검사와 전환·bind 이전 거절
+## v0.530 현재 — 승인13의 실제 전달과 원래 FD 준비 검증
+
+[최신 상태](../../design/status.md)/[계약·실제 영향](../../design/runtime-native-parent-envelope-acceptance-v0530.md)/[검증](../../evidence/runtime-native-parent-envelope-acceptance-v0530-2026-10-11.json).
+추가7 변경분 승인·workstation1 실제13-cap 전달과 원래 kubelet/primary FD 준비·원복을 검증했다. GPU 장치 open EPERM·실제 first whole/GPU/반환/비영 정산은 미완료다.
+관련111 수집/실행/통과·전체15,233 수집만·source1480 변경0·원래 UID 정리·제품/DB 보존이다. 동일7 재승인 없이 device 접근/기존 creator·S1 순서→P1 실제 수용→같은 P2→P3/전수 실행으로 진행한다.
+
+## v0.529 이력 — FIRST native 사전 검사와 전환·bind 이전 거절
 
 [계약·경계](../../design/runtime-kubelet-native-preflight-v0529.md)/[검증](../../evidence/runtime-kubelet-native-preflight-v0529-2026-10-11.json).
 개발529 FIRST floor 검사 미설치·이번 actual cluster/host 작업0이다. 마지막 실제528의 installed image523/host527/source6/prefix ca632d9a3a1521010abe57a6206b9fe0와 현재성을 혼동하지 않는다.
