@@ -1,6 +1,24 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
-## v0.531 현재 — 실제 GPU device 거절 원인과 SELF 기동 순서 검증
+## v0.532 현재 — 현재 FIRST 검사의 양 노드 설치와 source CAS 연결
+
+[공급·계약·영향](../../design/runtime-current-guard-host-supply-v0532.md)/[실제·로컬 검증](../../evidence/runtime-current-guard-host-supply-v0532-2026-10-11.json).
+기준 `bc52b45` / schema062·source1480/native70 변경0이다. installed host527에 없던 개발528/529 native floor·전환 전 FIRST 검사를 기존 공식 offline 경로로 양 node에 실제 설치했다.
+wheel7/dependency31/arch·whole ELF6·paired manifest2/v6 capsule2·현재 payload695/lock export를 offline 빌드/대조했다. selected native builder input38과 repository native70은 별도 수다.
+새 prefix `runtime-pilot-f08b9ecbfab824c91bf9c0d8f4cf67ed`의 fresh Python/CLI27/artifact46·handler·native version/config dump·원래 FD 없는 frontend exit2·같은 현재 guard 모듈을 검증했다. 원래 UID 정리 후 같은 readback이다.
+기존 install3-cap/hostPID/Unconfined/RO root/RW exact parent/NNP 설정/RuntimeDefault·privileged=false/hostNetwork=false·SA token0 경계다. installer3을 actual native parent13/CNI child 실행으로 표시0이다.
+같은 source ID4/principal/profile/capability/device/scope의 공식 TLS CAS6→7·exact replay4/FIRST4/current loader4·old-token401×4/stale-CAS412×4가 통과했다. 새 raw/retained·ACK0/central session0은 allocation/fence/반환 권위가 아니다.
+기존 원문175/Gap/key/outbox/history·AMD 과거 capsule12/ARM8·원래 parent/mount/pin을 보존했다. 새 source leaf8/file28·총203이다. 임시 Pod3/정책3 original UID 정리·system Pod0·정리 후 source4 current TLS reopen이다.
+초기 source preflight는 local private directory0775를 거부·외부 효과0/실패 보존 후0700 보정·제품 guard 완화0이다. 새 prefix/stage/source leaf 쓰기는 실제 host 영향이며 host write0이라고 표시하지 않는다.
+관련4파일 **128 수집/실행/통과**·fail/error/skip0·경고2·74.95초·같은 source/고유 case/collection-JUnit exact다. 전체551파일 **15,238 수집만/전수 실행0**·신규0·이전349/449 중복 합산0이다.
+제품4 UID/spec/Ready1·API/DB Pod·Secret hash·node UID/boot/helper·공식 TLS Draft1/placement1/Ready scope5/policy2/Credit 금액 전후 보존·만료 `2026-10-11T15:08:20.940314Z` 연장0이다.
+SQL/lock63·원본11/frozen45/history·직전 private69+371 보존·이번 DB fixture 기동/잔존0이다. 수동 DB/보존35DB/old pilot DB·기존 host 설정/kubelet 신호/device BPF·제품 rollout·새 group/예약/GPU/native facts0이다.
+installed image523/host532/source7이다. **현재 host/source 공급 완료·첫 whole/Owned/실제 GPU/독립 물리 반환/기존 비영 중앙 정산·첫 배포판 미완료**다.
+**다음 P1-O3 개발·시험:** 이번 coherent prefix/source7을 다시 공급하지 않고 독립 나머지 opaque/native·실제 group/Pod selector·원래 manager FD 수명/조건부 복구를 연결한다. static 준비 없이 Unknown을 만들거나 일회성 SELF probe로 parent/S1을 소비하지 않는다.
+한 retained owner에서 효과 직전 current scope/권한/UID/boot/primary feature/공유 Pod 영향→workstation1 checked first whole/조건부 원복·Owned 복구→실제 GPU/독립 allocation·fence/raw/headACK/current/물리 반환·기존 usage/release·원장·Credit 비영 정산/멀티노드다.
+이어 같은 P2 공식 사용자/복구→P3 운영/RC/최종 전수 실행이다. 동일 승인 질의·Unknown/Credit/slot 강제 해제·중복 회계기·fixture/ACK/Pod 종료로 실제 수용 추정·선택 기능/종료 조건 축소0이다.
+
+## v0.531 이력 — 실제 GPU device 거절 원인과 SELF 기동 순서 검증
 
 [계약·실제 원인](../../design/runtime-device-policy-cause-v0531.md)/[실제·로컬 검증](../../evidence/runtime-device-policy-cause-v0531-2026-10-11.json).
 기준 `b0c397e` / schema062다. 기존 승인13을 같은 workstation1 전용 Pod에 적용·동일 권한 재승인0이다. privileged=false/hostPID/RO host root/RW exact parent/hostNetwork=false 경계다.

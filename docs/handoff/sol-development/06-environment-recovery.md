@@ -1,6 +1,14 @@
 # 06 — 환경·보존·실제 시험·장애 복구 인계
 
-## v0.531 현재 — 실제 GPU device 거절 원인과 SELF 기동 순서 검증
+## v0.532 현재 — 현재 FIRST 검사의 양 노드 설치와 source CAS 연결
+
+[공급·계약·영향](../../design/runtime-current-guard-host-supply-v0532.md)/[실제·로컬 검증](../../evidence/runtime-current-guard-host-supply-v0532-2026-10-11.json).
+기준 `bc52b45` / schema062·source1480 변경0이다. installed host527에 없던 개발528/529 기동 사전 검사를 기존 offline 경로로 양 노드에 실제 설치·원래 UID 정리 후 readback했다.
+새 prefix는 `runtime-pilot-f08b9ecbfab824c91bf9c0d8f4cf67ed`·source ID4의 공식 CAS6→7/replay/FIRST/current reopen4·old401×4/stale412×4가 통과했다. 등록/빈 retained·ACK0/session0은 native allocation/fence 권위가 아니다.
+관련128 수집/실행/통과·전체15,238 수집만·제품 image523/제품4/Secret/DB·scope/Credit 보존이다. first whole/Owned/GPU/반환/비영 중앙 정산·첫 배포판 미완료다.
+다음 P1-O3는 이번 prefix/source7을 그대로 사용해 독립 나머지 opaque/native·실제 group/Pod selector·원래 manager FD/조건부 복구→한 retained owner의 checked first whole/Owned→GPU/기존 정산·멀티노드→같은 P2 사용자/복구→P3 RC/최종 전수 실행이다. 공급/rollout 반복·동일 승인 질의·Unknown 강제 해제0이다.
+
+## v0.531 이력 — 실제 GPU device 거절 원인과 SELF 기동 순서 검증
 
 [계약·실제 원인](../../design/runtime-device-policy-cause-v0531.md)/[검증](../../evidence/runtime-device-policy-cause-v0531-2026-10-11.json).
 기존 승인13의 workstation1 전용 Pod에서 실제 device BPF를 읽었다. 상위4에는 program0·container leaf에는2가 있고 두 원문 모두 NVIDIA read/write를 거부한다. 실제 GPU open3 EPERM과 일치·충분한 원인이며 다른 LSM/driver 배제 증명은 아니다.
