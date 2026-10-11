@@ -330,7 +330,10 @@ def _link_port(inventory):
 
 
 def _serve_owned_frontend(stack, custody, journal, plan, recovery, value, summary):
-    from gpu_platform_agent.runtime_kubelet_command import _uncertain_originals
+    from gpu_platform_agent.runtime_kubelet_command import (
+        _retain_uncertain_originals,
+        _uncertain_originals,
+    )
     from gpu_platform_agent.runtime_kubelet_recovery import (
         OriginalOwnedCRIPort,
         OriginalOwnedKubeletFrontend,
@@ -391,8 +394,9 @@ def _serve_owned_frontend(stack, custody, journal, plan, recovery, value, summar
         except BaseException:
             # Existing deny-only uncertain custody list: preserve all originals
             # behind in-flight IO. No retry/service adoption on observation loss.
-            _uncertain_originals.append((owner, port, thread, custody, stack.pop_all()))
-            raise
+            retained = (owner, port, thread, custody, stack.pop_all())
+            _uncertain_originals.append(retained)
+            _retain_uncertain_originals(retained)
         finally:
             for s, old in previous.items():
                 signal.signal(s, old)

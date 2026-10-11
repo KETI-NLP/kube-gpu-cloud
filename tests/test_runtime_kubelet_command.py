@@ -181,6 +181,12 @@ def test_official_supervision_prepares_never_eagerly_executes_and_drains_origina
     events = []
     monkeypatch.setattr(module, "_uncertain_originals", [])
 
+    def TEST_retention(retained):
+        assert retained is module._uncertain_originals[-1]
+        raise ValueError("TEST disposable ports only; real process retention tested separately")
+
+    monkeypatch.setattr(module, "_retain_uncertain_originals", TEST_retention)
+
     def step(name):
         events.append(name)
         if failure == name:

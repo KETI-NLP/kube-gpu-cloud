@@ -13,6 +13,7 @@ import stat
 import threading
 from contextlib import ExitStack, contextmanager
 from dataclasses import asdict
+from typing import NoReturn
 
 from gpu_platform_evidence import canonical, digest
 from gpu_platform_evidence.node_observation import sha, shape
@@ -47,7 +48,35 @@ ACTIVATE_CHECKED = "activate-checked"  # Internal same-process transition entry,
 # Deny-only retention if original metadata/service drain cannot be confirmed.
 # Never reused for startup, retry, native cleanup or accounting. Keep custody
 # alive rather than closing S1/manager/host behind an uncertain in-flight IO.
-_uncertain_originals = []
+_uncertain_originals: list[tuple[object, object, object, _Custody, ExitStack]] = []
+
+
+def _retain_uncertain_originals(
+    retained: tuple[object, object, object, _Custody, ExitStack],
+) -> NoReturn:
+    """Keep this SAME process alive behind unresolved original drain.
+
+    An ExitStack in a module list does not survive a caller's SystemExit. Hold
+    the original tuple in this frame as well, even if that list is changed.
+    No timeout, signal retry, new admission, cleanup or recovery is performed.
+    SIGINT/TERM cannot discard the retained originals. Process/host loss or
+    SIGKILL is still possible and never proves native/GPU return.
+    """
+    for sig in (signal.SIGINT, signal.SIGTERM):
+        signal.signal(sig, lambda *_: None)
+    try:
+        os.write(2, b"RuntimeOriginalKubeletUncertainRetained\n")
+    except OSError:
+        pass  # An unavailable diagnostic sink must not end original custody.
+    wait = threading.Event()
+    while True:
+        try:
+            wait.wait()  # No deadline, release predicate or automatic retry.
+        except InterruptedError:
+            continue
+        # Keep a strong local reference independently of the diagnostic list.
+        # A spurious wakeup must not discard it or interpret it as completion.
+        _ = retained
 
 
 def inputs(value):
@@ -698,9 +727,10 @@ def run(
                     if runtime.process is not None and runtime.process.child is not None:
                         runtime.stop()
                         runtime.close()
-                except Exception:
-                    _uncertain_originals.append((runtime, owner, thread, custody, stack.pop_all()))
-                    raise
+                except BaseException:
+                    retained = (runtime, owner, thread, custody, stack.pop_all())
+                    _uncertain_originals.append(retained)
+                    _retain_uncertain_originals(retained)
     except Exception:
         os.write(2, b"RuntimeOriginalKubeletStartupRejected\n")
         return 1

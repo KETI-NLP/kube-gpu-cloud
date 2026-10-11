@@ -551,7 +551,14 @@ def test_official_service_stop_drain_final_review_and_uncertain_custody(monkeypa
     # control path. Real Go/process loss/pidfd evidence is in separate tests.
     from threading import Event
 
+    from gpu_platform_agent import runtime_kubelet_command as original_command
     from gpu_platform_agent.runtime_kubelet_command import _uncertain_originals
+
+    def TEST_retention(retained):
+        assert retained is _uncertain_originals[-1]
+        raise ValueError("TEST disposable ports only; real process retention tested separately")
+
+    monkeypatch.setattr(original_command, "_retain_uncertain_originals", TEST_retention)
 
     log, handlers = [], {}
     accepted, release = Event(), Event()
