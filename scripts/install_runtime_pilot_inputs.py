@@ -754,7 +754,151 @@ print(json.dumps({'console_entry_points':len(entries),'payload_files':len(manife
         raise InstallationError() from None
 
 
+def prepare_layout(prefix, manifest_sha256, prefix_pin, *, destination=None):
+    """Fixed empty private directories only; never native or execution rights.
+
+    The exclusive state directory is the one-attempt name, not a new journal.
+    Existing/partial layouts are preserved and never adopted, repaired or
+    replayed. Explicit destination is local file-test staging, NOT a CLI option.
+    """
+    try:
+        check(type(manifest_sha256) is str and SHA.fullmatch(manifest_sha256))
+        check(type(prefix_pin) is dict and set(prefix_pin) == {"device", "inode", "owner", "mode"})
+        check(all(type(v) is int and v >= 0 for v in prefix_pin.values()))
+        check(prefix_pin["inode"] > 0 and prefix_pin["owner"] == os.geteuid())
+        check(prefix_pin["mode"] == stat.S_IFDIR | 0o700)
+        prefix_pin = dict(prefix_pin)  # Detached metadata; never caller-mutated policy.
+        host = destination is None
+        if host:
+            check(os.getuid() == os.geteuid() == 0)
+        root = Path(prefix if host else destination)
+
+        def pin(fd):
+            info = os.fstat(fd)
+            check(info.st_uid == os.geteuid() and info.st_mode == stat.S_IFDIR | 0o700)
+            return dict(device=info.st_dev, inode=info.st_ino, owner=info.st_uid, mode=info.st_mode)
+
+        def manifest():
+            with regular(root / "manifest.json") as fd:
+                check(os.fstat(fd).st_size <= 1048576 and digest(fd) == manifest_sha256)
+                value = json.loads(os.read(fd, 1048577), object_pairs_hook=unique)
+            check(value["contract"] in {CONTENT_PROFILE, FRONTEND_PROFILE, WHOLE_FRONTEND_PROFILE})
+            check(Path(prefix) == installation_prefix(value))
+            if host:
+                host_manifest_compatible(value)
+            return value
+
+        with directory(root) as parent:
+            check(pin(parent) == prefix_pin)
+            value = manifest()
+
+            def files():
+                for name, item in value["files"].items():
+                    check(type(name) is str and not name.startswith("/"))
+                    check(all(p not in {"", ".", ".."} for p in name.split("/")))
+                    with regular(root / name) as fd:
+                        info = os.fstat(fd)
+                        check(
+                            info.st_uid == os.geteuid()
+                            and stat.S_IMODE(info.st_mode) == item["mode"]
+                        )
+                        check(info.st_size == item["bytes"] and digest(fd) == item["sha256"])
+                with regular(root / "runtime.toml") as fd:
+                    raw = os.read(fd, 1048577)
+                config = tomllib.loads(raw.decode())
+                image = config["plugins"]["io.containerd.cri.v1.images"]["pinned_images"]["sandbox"]
+                runtime_config_policy(raw, image, Path(prefix))
+
+            files()  # All original inputs checked before the first directory write.
+            paths = ["state", "root", "native", "cni", "cni/bin", "cni/conf", "state/netns"]
+            paths += [
+                "state/journal",
+                "state/journal/host",
+                "state/journal/sandbox",
+                "state/journal/gpu",
+            ]
+            for service in ("sandbox", "gpu"):
+                base = "state/" + service
+                paths += [
+                    base,
+                    base + "/ports",
+                    base + "/sources",
+                    base + "/sources/k8s.io",
+                    base + "/sources/enrollment",
+                    base + "/sources/enrollment/k8s.io",
+                    base + "/launches",
+                    base + "/launches/k8s.io",
+                    base + "/bundles",
+                ]
+            # These top-level names are exclusively consumed by this operation.
+            check(
+                all(not os.path.lexists(root / name) for name in ("state", "root", "native", "cni"))
+            )
+            created: dict[str, dict[str, int]] = {}
+            with ExitStack() as stack:
+                descriptors = {"": parent}
+
+                def current():
+                    with directory(root) as fd:
+                        check(pin(fd) == prefix_pin == pin(parent))
+                    check(manifest() == value)
+                    for name, expected in created.items():
+                        check(pin(descriptors[name]) == expected)
+                        with directory(root / name) as fd:
+                            check(pin(fd) == expected)
+
+                for name in paths:
+                    current()
+                    base, _, leaf = name.rpartition("/")
+                    fd = descriptors[base]
+                    os.mkdir(leaf, 0o700, dir_fd=fd)  # Never catch FileExistsError/adopt.
+                    before = os.stat(leaf, dir_fd=fd, follow_symlinks=False)
+                    opened = os.open(
+                        leaf, os.O_RDONLY | os.O_DIRECTORY | os.O_NOFOLLOW | os.O_CLOEXEC, dir_fd=fd
+                    )
+                    stack.callback(os.close, opened)
+                    check(identity(before) == identity(os.fstat(opened)))
+                    descriptors[name] = opened
+                    created[name] = pin(opened)
+                    os.fsync(fd)
+                    current()
+                for fd in descriptors.values():
+                    os.fsync(fd)
+                files()
+                current()
+                return dict(
+                    installation_prefix=str(prefix),
+                    manifest_sha256=manifest_sha256,
+                    prefix_pin=prefix_pin,
+                    directory_pins={str(root / n): p for n, p in created.items()},
+                    layout_prepared=True,
+                    daemon_started=False,
+                    credentials_or_keys_created=0,
+                    source_native_allocation_fence_rights_created=False,
+                )
+    except Exception:
+        raise InstallationError() from None
+
+
 def main(argv=None):
+    argv = list(sys.argv[1:] if argv is None else argv)
+    if argv[:1] == ["prepare-layout"]:
+        parser = argparse.ArgumentParser(
+            description="Prepare fixed empty private runtime directories; no native rights."
+        )
+        for name in ("prefix", "manifest-sha256", "prefix-pin-json"):
+            parser.add_argument("--" + name, required=True)
+        try:
+            args = parser.parse_args(argv[1:])
+            result = prepare_layout(
+                args.prefix,
+                args.manifest_sha256,
+                json.loads(args.prefix_pin_json, object_pairs_hook=unique),
+            )
+            print(json.dumps(result, sort_keys=True))
+        except (InstallationError, ValueError):
+            parser.exit(1, "RuntimePilotInstallationRejected\n")
+        return
     parser = argparse.ArgumentParser(description=__doc__)
     for name in [
         "capsule",
