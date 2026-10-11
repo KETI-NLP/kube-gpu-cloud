@@ -55,6 +55,7 @@ def case(declaration):
         readonly_rootfs=True,
         run_as_user={"value": member.binding.run_as_user},
         run_as_group={"value": member.binding.run_as_group},
+        namespace_options={"pid": 1},
     )
     create["CDI_devices"] = [
         {"name": "nvidia.com/gpu=" + d} for d in value["allocation_plan"]["device_uuids"]

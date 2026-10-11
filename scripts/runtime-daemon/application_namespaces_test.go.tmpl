@@ -1,0 +1,78 @@
+package server
+
+import (
+	"context"
+	"fmt"
+	"reflect"
+	"strings"
+	"sync"
+	"testing"
+
+	"github.com/opencontainers/runtime-spec/specs-go"
+	runtime "k8s.io/cri-api/pkg/apis/runtime/v1"
+)
+
+func namespaceInputs() (*runtime.ContainerConfig, *runtime.PodSandboxConfig) {
+	n := func() *runtime.NamespaceOption { return &runtime.NamespaceOption{Pid: runtime.NamespaceMode_CONTAINER, UsernsOptions: &runtime.UserNamespace{Mode: runtime.NamespaceMode_NODE}} }
+	return &runtime.ContainerConfig{Linux: &runtime.LinuxContainerConfig{SecurityContext: &runtime.LinuxContainerSecurityContext{NamespaceOptions: n()}}}, &runtime.PodSandboxConfig{Linux: &runtime.LinuxPodSandboxConfig{SecurityContext: &runtime.LinuxSandboxSecurityContext{NamespaceOptions: n()}}}
+}
+
+func TestOriginalApplicationNamespaceGeneration(t *testing.T) {
+	for _, ordinary := range []string{"", "io.containerd.runc.v2", "io.containerd.foreign.v1"} {
+		opts, err := originalApplicationNamespaces(ordinary, "windows", "bad", nil, nil)
+		if err != nil || len(opts) != 0 { t.Fatal("ordinary runtime changed") }
+	}
+	for _, userns := range []bool{false, true} {
+		c, p := namespaceInputs()
+		if !userns { c.Linux.SecurityContext.NamespaceOptions.UsernsOptions=nil; p.Linux.SecurityContext.NamespaceOptions.UsernsOptions=nil }
+		opts, err := originalApplicationNamespaces("io.containerd.gpu-platform.v1", "linux", "/var/run/netns/cni-original", c, p)
+		if err != nil || len(opts)!=3 { t.Fatal(err) }
+		s := &specs.Spec{Linux: &specs.Linux{Namespaces: []specs.LinuxNamespace{{Type: specs.IPCNamespace,Path:"/proc/123/ns/ipc"},{Type: specs.UTSNamespace,Path:"/proc/123/ns/uts"},{Type: specs.NetworkNamespace,Path:"/proc/123/ns/net"},{Type: specs.PIDNamespace},{Type: specs.MountNamespace},{Type: specs.CgroupNamespace}}}}
+		before := *c.Linux.SecurityContext.NamespaceOptions
+		for _, opt := range opts { if err:=opt(context.Background(),nil,nil,s); err!=nil {t.Fatal(err)} }
+		expected:=[]specs.LinuxNamespace{{Type:specs.IPCNamespace},{Type:specs.UTSNamespace},{Type:specs.NetworkNamespace,Path:"/var/run/netns/cni-original"},{Type:specs.PIDNamespace},{Type:specs.MountNamespace},{Type:specs.CgroupNamespace}}
+		if !reflect.DeepEqual(s.Linux.Namespaces,expected) || !reflect.DeepEqual(before,*c.Linux.SecurityContext.NamespaceOptions) {t.Fatal("unexpected namespace or input mutation")}
+	}
+}
+
+func TestOriginalApplicationNamespaceRejectsUnsupported(t *testing.T) {
+	for _, side := range []string{"application","sandbox"} {
+		for _, field := range []string{"nil-linux","nil-security","nil-options","network","ipc","pid-pod","pid-node","pid-target","target-id","userns-pod","userns-uids","userns-gids"} {
+			t.Run(side+"/"+field,func(t *testing.T){
+				c,p:=namespaceInputs();n:=c.Linux.SecurityContext.NamespaceOptions
+				if side=="sandbox" {n=p.Linux.SecurityContext.NamespaceOptions}
+				switch field {
+				case "nil-linux": if side=="application" {c.Linux=nil} else {p.Linux=nil}
+				case "nil-security": if side=="application" {c.Linux.SecurityContext=nil} else {p.Linux.SecurityContext=nil}
+				case "nil-options": if side=="application" {c.Linux.SecurityContext.NamespaceOptions=nil} else {p.Linux.SecurityContext.NamespaceOptions=nil}
+				case "network": n.Network=runtime.NamespaceMode_NODE
+				case "ipc": n.Ipc=runtime.NamespaceMode_NODE
+				case "pid-pod": n.Pid=runtime.NamespaceMode_POD
+				case "pid-node": n.Pid=runtime.NamespaceMode_NODE
+				case "pid-target": n.Pid=runtime.NamespaceMode_TARGET
+				case "target-id": n.TargetId="unexpected"
+				case "userns-pod": n.UsernsOptions.Mode=runtime.NamespaceMode_POD
+				case "userns-uids": n.UsernsOptions.Uids=[]*runtime.IDMapping{{HostId:1,ContainerId:1,Length:1}}
+				case "userns-gids": n.UsernsOptions.Gids=[]*runtime.IDMapping{{HostId:1,ContainerId:1,Length:1}}
+				}
+				opts,err:=originalApplicationNamespaces("io.containerd.gpu-platform.v1","linux","/var/run/netns/cni-original",c,p)
+				if err==nil || len(opts)!=0 {t.Fatal("unsupported namespaces accepted")}
+			})
+		}
+	}
+	for _, path:=range []string{"","/","relative","/a/../b","/a//b","/a/","/proc","/proc/123/ns/net","/sys","/sys/x","/a\x00b",strings.Repeat("a",4097)} {
+		c,p:=namespaceInputs();if opts,err:=originalApplicationNamespaces("io.containerd.gpu-platform.v1","linux",path,c,p);err==nil || len(opts)!=0 {t.Fatalf("bad path accepted %q",path)}
+	}
+	c,p:=namespaceInputs()
+	for _, platform:=range []string{"","windows","darwin"} {if _,err:=originalApplicationNamespaces("io.containerd.gpu-platform.v1",platform,"/netns/x",c,p);err==nil {t.Fatal("foreign platform")}}
+	if _,err:=originalApplicationNamespaces("io.containerd.gpu-platform.v1","linux","/netns/x",nil,p);err==nil {t.Fatal("nil config")}
+	if _,err:=originalApplicationNamespaces("io.containerd.gpu-platform.v1","linux","/netns/x",c,nil);err==nil {t.Fatal("nil sandbox")}
+}
+
+func TestOriginalApplicationNamespacesConcurrentIndependent(t *testing.T) {
+	var wg sync.WaitGroup
+	for i:=0;i<32;i++ {wg.Add(1);go func(i int){defer wg.Done();c,p:=namespaceInputs();path:=fmt.Sprintf("/var/run/netns/cni-%d",i);opts,err:=originalApplicationNamespaces("io.containerd.gpu-platform.v1","linux",path,c,p);if err!=nil {t.Error(err);return};s:=&specs.Spec{Linux:&specs.Linux{}}
+		for _,opt:=range opts {if err:=opt(context.Background(),nil,nil,s);err!=nil {t.Error(err)}}
+		if len(s.Linux.Namespaces)!=3 || s.Linux.Namespaces[0].Path!=path {t.Error("crossed independent inputs")}
+	}(i)};wg.Wait()
+}

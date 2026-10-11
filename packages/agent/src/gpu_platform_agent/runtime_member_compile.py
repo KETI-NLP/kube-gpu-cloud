@@ -15,6 +15,7 @@ from gpu_platform_evidence import canonical
 from gpu_platform_evidence.node_observation import shape
 from gpu_platform_evidence.runtime_cri_policy import create_policy, sandbox_policy
 
+from gpu_platform_agent.runtime_application_namespaces import check_application_namespace_abi
 from gpu_platform_agent.runtime_cri import CRINativeOptions
 from gpu_platform_agent.runtime_cri_options import native_options
 from gpu_platform_agent.runtime_daemon_process import runtime_handler_options
@@ -45,6 +46,7 @@ def compile_member(value, *, sandbox_config, create_config, runtime_config, pref
     cri = CRINativeOptions.from_record(value["native"]["cri"])
     check(native_options(prefix + "/python/bin/gpu-platform-runtime-cri", cri) == options)
     wires = (options, options, sandbox_policy(sandbox_config), create_policy(create_config))
+    check_application_namespace_abi(wires[2], wires[3])
     for (section, key), wire in zip(slots, wires, strict=True):
         section[key] = base64.b64encode(wire).decode()
     # Existing prelookup independent checks, both recipes, exact opaque/CDI,

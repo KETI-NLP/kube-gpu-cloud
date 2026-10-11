@@ -34,6 +34,7 @@ PROFILE = "gpu-platform-original-daemon-supply-overlay/v3"
 SANDBOX_PROFILE = "gpu-platform-original-daemon-supply-overlay/v4"
 CREATOR_PROFILE = "gpu-platform-original-daemon-supply-overlay/v5"
 SERVER_PIN = "04cd6d19ece0893c2ab43570df20e388895046d9b962bbe95441dce632a8acb2"
+APPLICATION_PIN = "5b66a3281fbbf6d43891872146f4f7d9539d9576fd7f2c77777ec9a9370708ea"
 SANDBOX_CONTROLLER_PIN = "3fb84d93c4f5b3e31e881157570575dc2815d7815691293b8cc3afb58c035017"
 SANDBOX_RUN_PIN = "ba0d0a6a049b356bdded61d25be67f1e0ad605c0c7365b39ddf7d7a6205c8a87"
 UPSTREAM_MOD_PIN = "1f56ddd86b30470cd8320732df855b074275b9668645a62de7723a69a9cf7931"
@@ -211,6 +212,21 @@ def generate(
     if creator_custody:
         server = upstream / "cmd/containerd/server/server.go"
         sandbox_files["server.go"] = (server, transform_creator_server(server.read_bytes()))
+        application = upstream / "internal/cri/server/container_create.go"
+        application_helper = application.parent / "original_application_namespaces.go"
+        check(not application_helper.exists() and not application_helper.is_symlink())
+        sandbox_files.update(
+            {
+                "container_create.go": (
+                    application,
+                    transform_application_namespaces(application.read_bytes()),
+                ),
+                "original_application_namespaces.go": (
+                    application_helper,
+                    (repo / "scripts/runtime-daemon/application_namespaces.go.tmpl").read_bytes(),
+                ),
+            }
+        )
     if sandbox_producer:
         controller = upstream / "internal/cri/server/podsandbox/sandbox_run.go"
         run = upstream / "internal/cri/server/sandbox_run.go"
@@ -370,6 +386,14 @@ def generate(
         manifest.update(
             original_server_sha256=SERVER_PIN,
             transformed_server_sha256=sha((output / "server.go").read_bytes()),
+            original_application_sha256=APPLICATION_PIN,
+            transformed_application_sha256=sha((output / "container_create.go").read_bytes()),
+            application_namespaces_sha256=sha(
+                (output / "original_application_namespaces.go").read_bytes()
+            ),
+            original_application_namespaces_template_sha256=sha(
+                sandbox_files["original_application_namespaces.go"][1]
+            ),
             creator_source_sha256=sha(
                 (repo / "packages/agent/native/creatorport/custody_linux.go").read_bytes()
             ),
@@ -383,6 +407,26 @@ def generate(
         )
     (output / "manifest.json").write_text(json.dumps(manifest, indent=2) + "\n")
     return manifest
+
+
+def transform_application_namespaces(raw):
+    """Original producer opts, never incoming OCI rewrite or native approval.
+
+    Only the dedicated original runtime uses private IPC/UTS and its original
+    sandbox CNI path. Ordinary runtime options remain exactly upstream.
+    """
+    check(type(raw) is bytes and sha(raw) == APPLICATION_PIN)
+    marker = "\treturn c.runtimeSpec(id, platform, ociRuntime.BaseRuntimeSpec, specOpts...)"
+    source = raw.decode()
+    check(source.count(marker) == 1)
+    return source.replace(
+        marker,
+        """\toriginalNamespaces, err := originalApplicationNamespaces(ociRuntime.Type, platform.OS, netNSPath, config, sandboxConfig)
+\tif err != nil { return nil, err }
+\tspecOpts = append(specOpts, originalNamespaces...)
+"""
+        + marker,
+    ).encode()
 
 
 def transform_sandbox_controller(raw):
@@ -618,6 +662,24 @@ def build_pair(root, go, architecture, *, kubelet_frontend=False, whole_frontend
         )
     if manifest["profile"] == CREATOR_PROFILE:
         fields["server.go"] = "transformed_server_sha256"
+        # Prior immutable overlays stay readable. A new paired extension must
+        # be complete and checked BEFORE any compilation; no mixed generation.
+        application_fields = {
+            "container_create.go": "transformed_application_sha256",
+            "original_application_namespaces.go": "application_namespaces_sha256",
+        }
+        extension = {
+            *application_fields.values(),
+            "original_application_sha256",
+            "original_application_namespaces_template_sha256",
+        }
+        present = [key in manifest for key in extension]
+        check(all(present) or not any(present))
+        if all(present):
+            check(manifest.get("original_application_sha256") == APPLICATION_PIN)
+            fields.update(application_fields)
+        else:
+            check(not any((root / name).exists() for name in application_fields))
     inputs = {name: sha((root / name).read_bytes()) for name in fields}
     check(all(inputs[name] == manifest[key] for name, key in fields.items()))
     manifest_raw = (root / "manifest.json").read_bytes()

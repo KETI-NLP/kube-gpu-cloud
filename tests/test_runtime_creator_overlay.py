@@ -85,7 +85,7 @@ def test_closed_creator_profile_records_pinned_inputs_without_default_grant(upst
     assert not receipt["actual_installation_or_GPU_accepted"]
     assert (upstream / "cmd/containerd/server/server.go").read_bytes() == original
     replaces = json.loads((output / "overlay.json").read_bytes())["Replace"]
-    assert len(replaces) == 8
+    assert len(replaces) == 10
     assert replaces[str(upstream / "cmd/containerd/server/server.go")] == str(output / "server.go")
     assert (
         hashlib.sha256(

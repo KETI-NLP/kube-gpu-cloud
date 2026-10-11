@@ -1,0 +1,45 @@
+// Original dedicated application producer, before store/OCI publication.
+// No incoming OCI, PID discovery, source enrollment or native/allocation grant.
+package server
+
+import (
+	"errors"
+	"path/filepath"
+	"strings"
+
+	"github.com/containerd/containerd/v2/pkg/oci"
+	"github.com/opencontainers/runtime-spec/specs-go"
+	runtime "k8s.io/cri-api/pkg/apis/runtime/v1"
+)
+
+func originalApplicationNamespaces(runtimeName, platform, networkPath string, config *runtime.ContainerConfig, sandbox *runtime.PodSandboxConfig) ([]oci.SpecOpts, error) {
+	if runtimeName != "io.containerd.gpu-platform.v1" {
+		return nil, nil // Ordinary runtimes preserve upstream generation unchanged.
+	}
+	rejected := errors.New("RuntimeOriginalApplicationNamespacesRejected")
+	if platform != "linux" || config == nil || sandbox == nil || config.Linux == nil || sandbox.Linux == nil || config.Linux.SecurityContext == nil || sandbox.Linux.SecurityContext == nil {
+		return nil, rejected
+	}
+	// Fixed product ABI: no host/target/shared PID or user namespace opt-in.
+	// Reject unsupported requests instead of silently changing their intent.
+	for _, n := range []*runtime.NamespaceOption{config.Linux.SecurityContext.NamespaceOptions, sandbox.Linux.SecurityContext.NamespaceOptions} {
+		if n == nil || n.Network != runtime.NamespaceMode_POD || n.Ipc != runtime.NamespaceMode_POD || n.Pid != runtime.NamespaceMode_CONTAINER || n.TargetId != "" {
+			return nil, rejected
+		}
+		if n.UsernsOptions != nil && (n.UsernsOptions.Mode != runtime.NamespaceMode_NODE || len(n.UsernsOptions.Uids) != 0 || len(n.UsernsOptions.Gids) != 0) {
+			return nil, rejected
+		}
+	}
+	if !filepath.IsAbs(networkPath) || filepath.Clean(networkPath) != networkPath || networkPath == "/" || len(networkPath) > 4096 || strings.IndexByte(networkPath, 0) >= 0 || networkPath == "/proc" || strings.HasPrefix(networkPath, "/proc/") || networkPath == "/sys" || strings.HasPrefix(networkPath, "/sys/") {
+		return nil, rejected
+	}
+	// networkPath is the original CRI sandbox metadata's NetNSPath, not a path
+	// from user annotations/OCI. The existing held CNI+same-member graph and
+	// GPUSpec checks still authenticate it before native Create. These opts
+	// are generated before runtimeSpec: no stored/request bytes are rewritten.
+	return []oci.SpecOpts{
+		oci.WithLinuxNamespace(specs.LinuxNamespace{Type: specs.NetworkNamespace, Path: networkPath}),
+		oci.WithLinuxNamespace(specs.LinuxNamespace{Type: specs.IPCNamespace}),
+		oci.WithLinuxNamespace(specs.LinuxNamespace{Type: specs.UTSNamespace}),
+	}, nil
+}
