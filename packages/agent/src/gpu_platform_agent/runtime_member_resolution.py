@@ -60,6 +60,12 @@ def declaration(value):
 
     check(rpc.get("request_custody") == CUSTODY_PROFILE)
     mapping, *_ = _independent_inputs(value, pod_uid=value["member_selector"]["pod_uid"])
+    # SAME original caller predicate only for NEW member resolution. Keep the
+    # shared bound/Owned decoder unchanged: metadata recovery is not admission.
+    from gpu_platform_agent.runtime_cri_peer import _caller_policy
+
+    caller = value["caller"]
+    _caller_policy(caller["caller_executable_sha256"], tuple(caller["argv_prefix"]))
     if "sandbox_member_fields" in value:
         from gpu_platform_evidence.runtime_kubelet_annotations import policy as annotation_policy
 
