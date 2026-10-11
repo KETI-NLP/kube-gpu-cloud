@@ -282,6 +282,109 @@ class InitialBundle:
             )
 
 
+def render_original_gpu_oci(target, approval, plan, environment):
+    """Pure original producer bytes from independent policy, before publication.
+
+    No incoming OCI/CDI template, host read/write, image unpack, current reader
+    or native/allocation/fence grant. The original sole creator must separately
+    authenticate the actual CID, lease/current/graph/image/CNI and environment.
+    In particular, secret values remain unverified until existing current gates.
+    Old restore/Owned paths must not call this as a new creation approval.
+    """
+    try:
+        check(type(target) is RuntimeTarget and target.spec_sha256 == "0" * 64)
+        check(type(approval) is GPUSpec and type(plan) is DeadlinePlan)
+        check(not plan.diagnostic and plan.target.record() == target.record())
+        check(approval.target_sha256 == target.sha256)
+        check(approval.mapping.scope == target.scope)
+        check(
+            (approval.uid, approval.gid)
+            == (target.binding.run_as_user, target.binding.run_as_group)
+        )
+        check(type(approval.program) is ServingProgram)
+        check(type(approval.network_namespace) is str)
+        check(type(environment) is list)
+        # Detached containers, not aliases to operator/packet dictionaries.
+        policy_before = canonical(approval.record())
+        target_before = canonical(target.record())
+        plan_before = plan.sha256
+        mounts = decode_json(approval.mounts_json.encode(), "managed mounts")
+        environment = decode_json(canonical(environment), "original environment")
+        program, mapping = approval.program, approval.mapping
+        spec = program.draft.spec
+        selected = {"/dev/nvidia" + str(dict(mapping.gpus)[g]) for g in approval.devices} | {
+            "/dev/nvidiactl",
+            "/dev/nvidia-uvm",
+        }
+        body = {
+            "ociVersion": "1.0.2",
+            "root": {"path": approval.root, "readonly": True},
+            "mounts": mounts,
+            "process": {
+                "terminal": False,
+                "user": {"uid": target.binding.run_as_user, "gid": target.binding.run_as_group},
+                "capabilities": {name: [] for name in sorted(CAPS)},
+                "noNewPrivileges": True,
+                "args": list(program.command(target)),
+                "cwd": spec.working_directory,
+                "env": environment,
+            },
+            "linux": {
+                "rootfsPropagation": "private",
+                "namespaces": [
+                    {"type": n} | ({"path": approval.network_namespace} if n == "network" else {})
+                    for n in sorted(NAMESPACES)
+                ],
+                "cgroupsPath": OCIDeadline(plan, plan.anchor_group).group,
+                "devices": [
+                    {
+                        "path": n.path,
+                        "type": "c",
+                        "major": n.major,
+                        "minor": n.minor,
+                        "fileMode": 0o666,
+                        "uid": 0,
+                        "gid": 0,
+                    }
+                    for n in mapping.nodes
+                    if n.path in selected
+                ],
+                "resources": {
+                    "cpu": {
+                        "period": 100000,
+                        "quota": spec.resources.cpu_millicores_per_node * 100,
+                    },
+                    "memory": {"limit": spec.resources.memory_bytes_per_node},
+                    "devices": [{"allow": False, "access": "rwm"}]
+                    + [
+                        {
+                            "allow": True,
+                            "type": "c",
+                            "major": r.major,
+                            "minor": r.minor,
+                            "access": r.access,
+                        }
+                        for r in approval.policy.rules
+                    ],
+                },
+            },
+        }
+        if plan.gpu_managed:
+            from gpu_platform_agent.runtime_gpu_fd_policy import fd_export_policy
+
+            body["linux"]["seccomp"] = fd_export_policy(
+                target.binding.nodes[target.rank].architecture
+            )
+        program.spec(body, target)  # No arbitrary CDI env/argv/resource adoption.
+        raw = canonical(body)
+        check(len(raw) <= 1048576)
+        check(canonical(approval.record()) == policy_before)
+        check(canonical(target.record()) == target_before and plan.sha256 == plan_before)
+        return raw  # Metadata only; existing GPUSpec/native/current checks still mandatory.
+    except Exception:
+        raise ProvisionError() from None
+
+
 def prepare_bundle(
     target,
     *,
@@ -330,74 +433,9 @@ def prepare_bundle(
         pins = tuple((m["source"], source_pin(m["source"])) for m in mounts if m["type"] == "bind")
         net = network_pin(network_namespace)
         storage_current(api, target)
-        draft = program.draft
-        spec = draft.spec
-        argv = program.command(target)
-        selected = {"/dev/nvidia" + str(dict(mapping.gpus)[g]) for g in approval.devices} | {
-            "/dev/nvidiactl",
-            "/dev/nvidia-uvm",
-        }
-        body = {
-            "ociVersion": "1.0.2",
-            "root": {"path": image.root, "readonly": True},
-            "mounts": mounts,
-            "process": {
-                "terminal": False,
-                "user": {"uid": target.binding.run_as_user, "gid": target.binding.run_as_group},
-                "capabilities": {name: [] for name in sorted(CAPS)},
-                "noNewPrivileges": True,
-                "args": list(argv),
-                "cwd": spec.working_directory,
-                "env": resolved_environment(api, target, program),
-            },
-            "linux": {
-                "rootfsPropagation": "private",
-                "namespaces": [
-                    {"type": n} | ({"path": network_namespace} if n == "network" else {})
-                    for n in sorted(NAMESPACES)
-                ],
-                "cgroupsPath": OCIDeadline(plan, plan.anchor_group).group,
-                "devices": [
-                    {
-                        "path": n.path,
-                        "type": "c",
-                        "major": n.major,
-                        "minor": n.minor,
-                        "fileMode": 0o666,
-                        "uid": 0,
-                        "gid": 0,
-                    }
-                    for n in mapping.nodes
-                    if n.path in selected
-                ],
-                "resources": {
-                    "cpu": {
-                        "period": 100000,
-                        "quota": spec.resources.cpu_millicores_per_node * 100,
-                    },
-                    "memory": {"limit": spec.resources.memory_bytes_per_node},
-                    "devices": [{"allow": False, "access": "rwm"}]
-                    + [
-                        {
-                            "allow": True,
-                            "type": "c",
-                            "major": r.major,
-                            "minor": r.minor,
-                            "access": r.access,
-                        }
-                        for r in approval.policy.rules
-                    ],
-                },
-            },
-        }
-        if plan.gpu_managed:
-            from gpu_platform_agent.runtime_gpu_fd_policy import fd_export_policy
-
-            body["linux"]["seccomp"] = fd_export_policy(
-                target.binding.nodes[target.rank].architecture
-            )
-        raw = canonical(body)
-        check(len(raw) <= 1048576)
+        raw = render_original_gpu_oci(
+            target, approval, plan, resolved_environment(api, target, program)
+        )
         final = replace(target, spec_sha256=hashlib.sha256(raw).hexdigest())
         plan = replace(plan, target=final)
         check(plan.service == DeadlinePlan(target, anchor_sha256, gpu_managed=gpu_managed).service)
