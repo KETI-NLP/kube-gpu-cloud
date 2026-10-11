@@ -880,8 +880,198 @@ def prepare_layout(prefix, manifest_sha256, prefix_pin, *, destination=None):
         raise InstallationError() from None
 
 
+def prepare_cni(
+    prefix,
+    manifest_sha256,
+    prefix_pin,
+    directory_pins,
+    inputs,
+    *,
+    destination=None,
+    original_root=None,
+):
+    """Exact original Canal byte supply only; no CNI execution or credential copy.
+
+    Original config continues referencing its original protected kubeconfig.
+    This is optional FIRST preparation, never a condition for Owned/cleanup.
+    Explicit staging roots are local file tests only, absent from the CLI.
+    """
+    try:
+        check(destination is not None or original_root is None)
+        host = destination is None
+        if host:
+            check(os.getuid() == os.geteuid() == 0)
+        root = Path(prefix if host else destination)
+        check(type(manifest_sha256) is str and SHA.fullmatch(manifest_sha256))
+        prefix_pin, directory_pins, inputs = json.loads(
+            json.dumps([prefix_pin, directory_pins, inputs]), object_pairs_hook=unique
+        )
+
+        def pin(info):
+            return dict(device=info.st_dev, inode=info.st_ino, owner=info.st_uid, mode=info.st_mode)
+
+        def directory_pin(value):
+            check(type(value) is dict and set(value) == {"device", "inode", "owner", "mode"})
+            check(all(type(v) is int and v >= 0 for v in value.values()))
+            check(value["inode"] > 0 and value["owner"] == os.geteuid())
+            check(value["mode"] == stat.S_IFDIR | 0o700)
+
+        directory_pin(prefix_pin)
+        names = ("cni", "cni/bin", "cni/conf")
+        check(
+            type(directory_pins) is dict and set(directory_pins) == {str(root / n) for n in names}
+        )
+        for value in directory_pins.values():
+            directory_pin(value)
+        check(
+            type(inputs) is dict and set(inputs) == {"profile", "config", "binaries", "credential"}
+        )
+        check(inputs["profile"] == "gpu-platform-original-canal-cni-inputs/v1")
+        binary_names = ("loopback", "calico", "host-local", "portmap", "bandwidth")
+        check(type(inputs["binaries"]) is dict and set(inputs["binaries"]) == set(binary_names))
+
+        def source(item, path, mode, maximum):
+            check(
+                type(item) is dict
+                and set(item) == {"path", "device", "inode", "owner", "mode", "bytes", "sha256"}
+            )
+            check(
+                item["path"] == path
+                and type(item["sha256"]) is str
+                and SHA.fullmatch(item["sha256"])
+            )
+            check(
+                all(
+                    type(item[k]) is int and item[k] >= 0
+                    for k in ("device", "inode", "owner", "mode", "bytes")
+                )
+            )
+            check(item["inode"] > 0 and item["owner"] == os.geteuid())
+            check(item["mode"] == stat.S_IFREG | mode and 0 < item["bytes"] <= maximum)
+            file = Path(path) if original_root is None else Path(original_root) / path[1:]
+            with regular(file) as fd:
+                check(
+                    pin(os.fstat(fd)) == {k: item[k] for k in ("device", "inode", "owner", "mode")}
+                )
+                check(os.fstat(fd).st_size == item["bytes"] and digest(fd) == item["sha256"])
+                raw = os.read(fd, maximum + 1)
+                check(
+                    len(raw) == item["bytes"] and hashlib.sha256(raw).hexdigest() == item["sha256"]
+                )
+                return raw
+
+        with ExitStack() as stack:
+            descriptors = {"": stack.enter_context(directory(root))}
+            for name in names:
+                descriptors[name] = stack.enter_context(directory(root / name))
+
+            def current():
+                for name, fd in descriptors.items():
+                    expected = prefix_pin if not name else directory_pins[str(root / name)]
+                    check(pin(os.fstat(fd)) == expected)
+                    with directory(root / name) as now:
+                        check(pin(os.fstat(now)) == expected)
+                with regular(root / "manifest.json") as fd:
+                    check(os.fstat(fd).st_size <= 1048576 and digest(fd) == manifest_sha256)
+                    value = json.loads(os.read(fd, 1048577), object_pairs_hook=unique)
+                check(Path(prefix) == installation_prefix(value))
+                if host:
+                    host_manifest_compatible(value)
+                return value
+
+            manifest = current()
+
+            def originals():
+                raw = source(inputs["config"], "/etc/cni/net.d/10-canal.conflist", 0o600, 1048576)
+                config = json.loads(raw, object_pairs_hook=unique)
+                check(config["name"] == "k8s-pod-network" and config["cniVersion"] == "0.3.1")
+                check([p["type"] for p in config["plugins"]] == ["calico", "portmap", "bandwidth"])
+                calico = config["plugins"][0]
+                check(
+                    calico["datastore_type"] == "kubernetes"
+                    and calico["ipam"]["type"] == "host-local"
+                )
+                check(calico["kubernetes"] == {"kubeconfig": "/etc/cni/net.d/calico-kubeconfig"})
+                # Hash privately; never retain/copy/return credential bytes.
+                source(inputs["credential"], "/etc/cni/net.d/calico-kubeconfig", 0o600, 1048576)
+                files = {"cni/conf/10-canal.conflist": (raw, 0o600)}
+                for name in binary_names:
+                    raw = source(inputs["binaries"][name], "/opt/cni/bin/" + name, 0o755, 268435456)
+                    frontend_elf(raw, manifest["architecture"])
+                    files["cni/bin/" + name] = raw, 0o755
+                return files
+
+            original = originals()  # All source bytes/pins checked BEFORE writes.
+            check(
+                not os.listdir(descriptors["cni/bin"]) and not os.listdir(descriptors["cni/conf"])
+            )
+            copied: dict[str, dict[str, int]] = {}
+            for name in ["cni/bin/" + n for n in binary_names] + ["cni/conf/10-canal.conflist"]:
+                check(current() == manifest and originals() == original)
+                for done, expected in copied.items():
+                    with regular(root / done) as fd:
+                        check(pin(os.fstat(fd)) == expected)
+                        check(digest(fd) == hashlib.sha256(original[done][0]).hexdigest())
+                raw, mode = original[name]
+                parent, _, leaf = name.rpartition("/")
+                write(descriptors[parent], leaf, raw, mode)  # First loopback is exclusive winner.
+                os.fsync(descriptors[parent])
+                with regular(root / name) as fd:
+                    check(os.fstat(fd).st_uid == os.geteuid())
+                    check(os.fstat(fd).st_mode == stat.S_IFREG | mode)
+                    check(os.fstat(fd).st_size == len(raw))
+                    check(digest(fd) == hashlib.sha256(raw).hexdigest())
+                    copied[name] = pin(os.fstat(fd))
+            check(current() == manifest and originals() == original)
+            for done, expected in copied.items():
+                with regular(root / done) as fd:
+                    check(pin(os.fstat(fd)) == expected)
+                    check(digest(fd) == hashlib.sha256(original[done][0]).hexdigest())
+            return dict(
+                installation_prefix=str(prefix),
+                manifest_sha256=manifest_sha256,
+                copied_files={str(root / n): p for n, p in copied.items()},
+                original_file_sha256={
+                    n: hashlib.sha256(v[0]).hexdigest() for n, v in original.items()
+                },
+                original_credential_path="/etc/cni/net.d/calico-kubeconfig",
+                credential_copied=False,
+                CNI_executed=False,
+                daemon_started=False,
+                host_network_changes=0,
+                source_native_allocation_fence_rights_created=False,
+            )
+    except Exception:
+        raise InstallationError() from None
+
+
 def main(argv=None):
     argv = list(sys.argv[1:] if argv is None else argv)
+    if argv[:1] == ["prepare-cni"]:
+        parser = argparse.ArgumentParser(
+            description="Copy exact original Canal inputs; no CNI execution or credential copy."
+        )
+        for name in (
+            "prefix",
+            "manifest-sha256",
+            "prefix-pin-json",
+            "directory-pins-json",
+            "inputs-json",
+        ):
+            parser.add_argument("--" + name, required=True)
+        try:
+            args = parser.parse_args(argv[1:])
+            result = prepare_cni(
+                args.prefix,
+                args.manifest_sha256,
+                json.loads(args.prefix_pin_json, object_pairs_hook=unique),
+                json.loads(args.directory_pins_json, object_pairs_hook=unique),
+                json.loads(args.inputs_json, object_pairs_hook=unique),
+            )
+            print(json.dumps(result, sort_keys=True))
+        except (InstallationError, ValueError):
+            parser.exit(1, "RuntimePilotInstallationRejected\n")
+        return
     if argv[:1] == ["prepare-layout"]:
         parser = argparse.ArgumentParser(
             description="Prepare fixed empty private runtime directories; no native rights."
