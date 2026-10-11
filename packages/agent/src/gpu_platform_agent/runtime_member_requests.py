@@ -7,6 +7,7 @@ source, provider, journal or accounting. Existing native/program gates remain.
 from gpu_platform_evidence import canonical
 from gpu_platform_evidence.runtime_cri_wire import create_template, sandbox_request
 
+from gpu_platform_agent.runtime_device_plugin_environment import controls
 from gpu_platform_agent.runtime_member_graph import metadata, projected
 from gpu_platform_agent.runtime_member_preparation import PreparedRuntimeMember
 from gpu_platform_agent.runtime_pod_quantity import quantity
@@ -198,6 +199,11 @@ def validate_requests(
         for key in ("LWS_LEADER_ADDRESS", "LWS_WORKER_INDEX", "LWS_GROUP_SIZE"):
             check(key in env and env[key] == runtime_environment[key])
         check(env["LWS_WORKER_INDEX"] == str(target.rank) and env["LWS_GROUP_SIZE"] == "2")
+        # Exact trusted manager inputs also enter ServingProgram/OCI. Never
+        # infer controls from this request or overwrite centrally approved env.
+        declared_controls = controls(runtime_environment)
+        check(not env.keys() & declared_controls.keys())
+        env = env | declared_controls
         received = {v.key: v.value for v in config.envs}
         check(len(received) == len(config.envs) and received == env)
         mounts = {v.container_path: v for v in config.mounts}

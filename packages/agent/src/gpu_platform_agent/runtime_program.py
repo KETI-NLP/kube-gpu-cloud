@@ -20,12 +20,14 @@ from gpu_platform_contracts.user_serving import UserServingDraft
 from gpu_platform_evidence import canonical, digest
 from gpu_platform_evidence.node_observation import sha
 
+from gpu_platform_agent.runtime_device_plugin_environment import CONTROLS, controls
 from gpu_platform_agent.scoped_runtime_guard import RuntimeTarget
 from gpu_platform_agent.strict_json import decode_json
 
 PROFILE = "runtime-user-lws-program/v1"
-RUNTIME_ENV = frozenset(
-    {"PATH", "HOME", "LANG", "LWS_LEADER_ADDRESS", "LWS_WORKER_INDEX", "LWS_GROUP_SIZE"}
+RUNTIME_ENV = (
+    frozenset({"PATH", "HOME", "LANG", "LWS_LEADER_ADDRESS", "LWS_WORKER_INDEX", "LWS_GROUP_SIZE"})
+    | CONTROLS
 )
 
 
@@ -67,6 +69,7 @@ class ServingProgram:
             env = decode_json(self.runtime_environment_json.encode(), PROFILE)
             check(type(env) is dict and canonical(env).decode() == self.runtime_environment_json)
             check(env.keys() <= RUNTIME_ENV)
+            controls(env)  # Trusted pre-request manager literals, not incoming injection.
             check(
                 all(
                     type(v) is str and "\x00" not in v and len(v.encode()) <= 8192

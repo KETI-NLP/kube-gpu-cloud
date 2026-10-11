@@ -53,7 +53,7 @@ image_native = f.image_native
 
 
 @pytest.fixture
-def source(inputs, image_native, tmp_path, monkeypatch):
+def source(inputs, image_native, tmp_path, monkeypatch, request):
     pending, kw, *_ = inputs
     pending = replace(
         class_target(pending),
@@ -87,6 +87,12 @@ def source(inputs, image_native, tmp_path, monkeypatch):
         native=dict(anchor_sha256=kw["anchor_sha256"]),
         rpc=dict(pod_name="original-pod"),
     )
+    if getattr(request, "param", False):
+        from gpu_platform_agent.runtime_device_plugin_environment import independent_environment
+
+        e.value["gpu"]["runtime_environment"] |= independent_environment(
+            dict(gdrcopy_enabled=True, gds_enabled=True, mofed_enabled=True)
+        )  # TEST independent input BEFORE the original producer identity is pinned.
     controls = dict(live=True, fail=False, calls=0, central=0, pod_drift=False)
 
     def current():
@@ -248,6 +254,26 @@ def test_original_GPU_source_generates_same_bytes_without_member_store_or_native
     assert plan.target is plan.receipt is plan.member is plan.source is e.gpu_lease._bound is None
     assert not plan.attempted and plan.original_attempted
     assert repr(producer) == "OriginalGPUOCIApproval()"
+
+
+@pytest.mark.parametrize("source", [True], indirect=True)
+def test_independent_device_plugin_controls_enter_original_OCI_without_hooks_or_authority(source):
+    from gpu_platform_agent.runtime_device_plugin_environment import independent_environment
+
+    plan, producer, execution, counters, args, validated = source
+    declared = independent_environment(
+        dict(gdrcopy_enabled=True, gds_enabled=True, mofed_enabled=True)
+    )
+    result = plan.original_oci(*args)
+    body = json.loads(base64.b64decode(result["original_oci"]))
+    assert set(f"{k}={v}" for k, v in declared.items()) <= set(body["process"]["env"])
+    assert "hooks" not in body and body["root"]["readonly"] is True
+    assert plan.target is plan.receipt is plan.member is plan.source is None
+    assert not plan.attempted and counters["central"] == len(validated) == 1
+    execution.value["gpu"]["runtime_environment"]["NVIDIA_MOFED"] = "disabled"
+    with pytest.raises(ValueError):
+        plan.original_oci(*args)
+    assert plan.target is plan.receipt is plan.member is plan.source is None
 
 
 @pytest.mark.parametrize(

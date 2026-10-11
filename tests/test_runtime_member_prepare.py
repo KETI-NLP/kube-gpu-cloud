@@ -30,6 +30,38 @@ def pending(declaration):
     return doc, member, c
 
 
+def test_independent_plugin_controls_are_checked_before_future_member_or_IO(
+    declaration, monkeypatch
+):
+    from gpu_platform_agent.runtime_device_plugin_environment import independent_environment
+
+    doc, member, _ = pending(declaration)
+    doc["execution"]["gpu"]["runtime_environment"] |= independent_environment(
+        dict(gdrcopy_enabled=True, gds_enabled=True, mofed_enabled=True)
+    )
+    before = canonical(doc)
+    monkeypatch.setattr(os, "open", lambda *_a, **_kw: pytest.fail("IO"))
+    monkeypatch.setattr(subprocess, "run", lambda *_a, **_kw: pytest.fail("RPC"))
+    assert canonical(module.prepare_template(doc)) == before
+    full = module.complete_template(doc, member)
+    assert full["gpu"]["runtime_environment"] == doc["execution"]["gpu"]["runtime_environment"]
+    assert canonical(doc) == before
+
+
+@pytest.mark.parametrize("bad", [None, False, 1, "", "true", "disabled", "all"])
+def test_invalid_plugin_controls_rejected_before_writable_startup_or_member_lookup(
+    declaration, monkeypatch, bad
+):
+    doc, _, _ = pending(declaration)
+    doc["execution"]["gpu"]["runtime_environment"]["NVIDIA_GDS"] = bad
+    before = canonical(doc)
+    monkeypatch.setattr(os, "open", lambda *_a, **_kw: pytest.fail("IO"))
+    monkeypatch.setattr(subprocess, "run", lambda *_a, **_kw: pytest.fail("RPC"))
+    with pytest.raises(ValueError):
+        module.prepare_template(doc)
+    assert canonical(doc) == before
+
+
 def test_prepare_without_future_identity_IO_or_mutation(declaration, monkeypatch):
     doc, member, c = pending(declaration)
     before = canonical(doc)

@@ -344,6 +344,9 @@ def _independent_inputs(value, *, pod_uid, identity_pending=False):
         type(gpu["runtime_environment"]) is dict
         and len(canonical(gpu["runtime_environment"])) <= 32768
     )
+    from gpu_platform_agent.runtime_device_plugin_environment import controls
+
+    controls(gpu["runtime_environment"])  # Deny invalid controls before writable startup.
     check(
         all(
             type(k) is type(v) is str and "\0" not in k + v
