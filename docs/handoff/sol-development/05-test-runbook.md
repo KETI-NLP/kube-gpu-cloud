@@ -1,6 +1,12 @@
 # 05 — 개발·시험·빌드·증거 기록 실행 안내
 
-## v0.540 현재 — 독립 입력 조회 전 거절과 원래 실행 회귀
+## v0.541 현재 — member 정책과 원래 실행 회귀
+
+[구현·실제 경계](../../design/runtime-member-sandbox-policy-v0541.md)/[증거](../../evidence/runtime-member-sandbox-policy-v0541-2026-10-11.json). 최종 관련18파일924 수집/실행/통과·fail/error/skip0·경고2·399.51초·신규55다. member recipe/preflight/resolution/startup/graph, GPU execution/startup/stages/host-startup, sandbox user, release/infrastructure/driver, kubelet command/whole, CRI policy/annotations/custody를 같은 source로 실행했다. 32 경쟁·두 새 프로세스·graph/중앙 철회·received Run 거절·공식 prelude 실제 kernel/private-FD custody와 input/token/CA 교체를 시험했다.
+
+새 /tmp PostgreSQL만 사용·host process view·fixture 종료/자체 잔존0·source/고유 case/관련 collection-JUnit exact다. 초기 sandbox 기존 SELF 거절8/219 통과·집중227/235는 보존/최종 합산0·제품 guard 완화0이다. 전체557파일15,698은 **수집만/전수 실행0**·RC 고정 후 전수 필수다. 실제 RO 양 노드 configz/default root/systemd/log root·AMD host536 metadata/source8/CNI·공식 TLS 사용자 전후를 대조했다. 독립 base 후보는 실제 user Run 수용이 아니다. 다음 시험은 남은 Create/native/원래 FD·coherent code539/540/541 연결·actual selector/조건부 복구→first whole/Owned·GPU·독립 반환·기존 중앙 비영 정산이다.
+
+## v0.540 이력 — 독립 입력 조회 전 거절과 원래 실행 회귀
 
 [구현·실제 경계](../../design/runtime-independent-input-preflight-v0540.md)/[증거](../../evidence/runtime-independent-input-preflight-v0540-2026-10-11.json). 관련14파일705 수집/실행/통과·fail/error/skip0·경고2·335.50초다. member preflight/resolution/startup/graph, GPU execution/stages/startup/host-startup, sandbox user, release/infrastructure/driver, kubelet command/whole를 같은 최종 source에서 실행했다. 신규109·32 경쟁·새 프로세스·IO/가짜 target 금지·기준 query1→수정0·45 입력 재읽기·scope/alias/driver/release 거절이다.
 

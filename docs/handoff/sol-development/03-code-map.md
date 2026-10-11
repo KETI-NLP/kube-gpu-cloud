@@ -1,6 +1,10 @@
 # 03 — 코드·시험 수정 위치 지도
 
-## v0.540 현재 — 기존 bound 검사 공유
+## v0.541 현재 — 닫힌 member 작성 recipe
+
+기존 `packages/agent/src/gpu_platform_agent/runtime_member_resolution.py`와 신규 `runtime_member_sandbox_policy.py`, `tests/test_runtime_member_sandbox_policy.py`다. declaration에서 recipe/base 충돌을 조회 전 거절·bind_execution에서 같은 중앙 preparation/Pod graph 전후 확인·member 종속 opaque만 작성·recipe 제거/full inputs 재검사한다. 원래 runtime policy/current/native/lease/S1/CAS·usage/release/원장/Credit 경로는 유지한다. [최신 상태](../../design/status.md)/[계약·검증](../../design/runtime-member-sandbox-policy-v0541.md). 신규55/관련924 통과·새 profile/journal/권위/회계기0이다. 실제 RO 설정 확인은 user Run 수용이 아니며 image523/host536/source8 유지·code541 미설치다.
+
+## v0.540 이력 — 기존 bound 검사 공유
 
 `packages/agent/src/gpu_platform_agent/runtime_gpu_host_execution.py`의 `_independent_inputs`/`inputs`, `runtime_member_resolution.py`의 `declaration`, `runtime_sandbox_user.py`의 `validate_fields`와 `tests/test_runtime_member_input_preflight.py`를 변경했다. 기존 source/CRI/layout/device/user/driver/release 계약을 재사용·순수 정적 검사만 조회 전 수행한다. 실제 Binding/target/시간·중앙 graph/current·lease/native/effect-time/S1/CAS·기존 usage/release/원장/Credit 경로는 유지한다. [최신 상태](../../design/status.md)/[계약·검증](../../design/runtime-independent-input-preflight-v0540.md). 새 source/profile/journal/회계기·가짜 target/SHA0, 신규109/관련705 통과다. 실제 RO/current 읽기와 설치/native 수용은 구분·image523/host536/source8 유지·code540 미설치다.
 

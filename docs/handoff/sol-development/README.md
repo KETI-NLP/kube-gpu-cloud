@@ -1,6 +1,10 @@
 # GPT-5.6-Sol High 개발 인계서
 
-## v0.540 현재 — 독립 실행 입력의 중앙 조회 전 검증
+## v0.541 현재 — 실제 member 값으로 sandbox 정책 연결
+
+[최신 상태](../../design/status.md)/[계약·구현](../../design/runtime-member-sandbox-policy-v0541.md)/[검증](../../evidence/runtime-member-sandbox-policy-v0541-2026-10-11.json). 기준 `3e8bbce` / schema062. 닫힌 recipe는 실제 중앙/같은 Pod graph 전후 확인으로 member 종속 필드만 작성·독립 운영자 runtime bytes를 유지·bound 전에 제거한다. incoming CRI/다른 Pod 정책 채택·새 profile/journal/권위/회계기0이다. 신규55/관련924 통과·전체15,698 수집만·직전 private1165 보존이다. 실제 RO configz/source8/CNI/공식 TLS 사용자 전후 보존을 확인·image523/host536/source8 유지다. 다음은 남은 Create/native/원래 infrastructure FD·coherent code539/540/541 연결→actual selector·retained FD/조건부 복구·first whole/Owned다. GPU/반환/기존 비영 정산·P2/P3/첫 배포판 미완료·같은 승인 재질의0이다.
+
+## v0.540 이력 — 독립 실행 입력의 중앙 조회 전 검증
 
 [최신 상태](../../design/status.md)/[계약·구현](../../design/runtime-independent-input-preflight-v0540.md)/[검증](../../evidence/runtime-independent-input-preflight-v0540-2026-10-11.json). 기준 `f26321c` / schema062. 기존 bound 정적 검사를 공유하고 잘못된 native/source/layout/GPU/Kubernetes 및 V2/V3 infrastructure/driver/release 입력을 중앙 조회 전에 거절한다. 새 profile/journal/권위/회계기·미래 target/SHA0이다. 신규109/관련705 통과·전체15,643 수집만·직전 private1110 보존이다. 실제 RO AMD host536/node runtime·source8/CNI/공식 TLS 사용자 전후를 대조했고 image523/host536/source8 유지다. 준비한 static 입력은 불완전 선언이며 기존 API Pod 진단은 미래 사용자 opaque 승인이 아니다. 다음은 남은 독립 입력·verifier539/preflight540 coherent 연결→공식 actual selector·retained FD/조건부 복구·first whole/Owned다. GPU/반환/기존 비영 정산·P2/P3/첫 배포판 미완료·같은 승인 재질의0이다.
 

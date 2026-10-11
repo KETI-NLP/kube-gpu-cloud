@@ -1,6 +1,12 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
-## v0.540 현재 — 정적 검사 공유로 늦은 실패 제거
+## v0.541 현재 — 미래 값 발명 없이 실제 member 정책 연결
+
+[현재 상태](status.md)/[구현·실제 경계](runtime-member-sandbox-policy-v0541.md)/[증거](../evidence/runtime-member-sandbox-policy-v0541-2026-10-11.json). 기존 unbound 작성 과정의 미래 Pod/group/UID/deadline 수작업 의존을 닫힌 recipe로 제거한다. 실제 중앙/같은 Pod graph를 전후 검사해 member 종속 필드만 작성하고 독립 DNS/security/resources/mount·기존 current/native/lease/S1/CAS/usage/release·원장·Credit를 유지한다. incoming/다른 Pod 정책 채택·새 profile/journal/권위/회계기0이다. 신규55/관련924 통과·전체15,698 수집만이며 실제 RO 설정/source8/CNI/공식 TLS 사용자 전후를 보존했다. base 후보와 실제 user Run 수용은 구분한다.
+
+다음은 후보/static/공급 원문 재사용·남은 Create/native/journal/caller/anchor와 원래 infrastructure FD lease→필요한 coherent code539/540/541/source current 연결→공식 actual selector·한 retained original manager/primary/kubelet FD·조건부 복구→first whole/Owned다. 효과 직전 current/host/CNI 영향 대조·같은 승인 재질의·완료 공급/회전 반복·준비 전 SELF probe/Unknown0이다. P1 실제 GPU/독립 반환/기존 비영 정산·P2 동일 설치 공식 사용자/복구·P3/RC/최종 전수와 첫 배포판 종료 조건은 유지·미완료다. 선택 기능/종료 조건 축소0이다.
+
+## v0.540 이력 — 정적 검사 공유로 늦은 실패 제거
 
 [현재 상태](status.md)/[구현·실제 검증](runtime-independent-input-preflight-v0540.md)/[증거](../evidence/runtime-independent-input-preflight-v0540-2026-10-11.json). 기존 bound 정적 검사를 공유해 미해석 native/source/layout/GPU/Kubernetes/V2-V3 오류를 중앙 조회 전에 거절한다. 새로운 조건 체계/profile/journal/authority/accountant·가짜 target/SHA는 만들지 않는다. 신규109/관련705 통과·전체15,643 수집만이다. 실제 RO node/runtime/source8/CNI·공식 TLS 사용자 보존을 대조했고 같은 설치·원문·자격을 유지한다. 기존 API Pod 진단은 미래 user opaque 정책으로 채택하지 않는다. code539/540 coherent host 설치·실제 first whole/GPU/독립 반환·비영 정산 수용은 미완료다.
 

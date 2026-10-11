@@ -1,6 +1,10 @@
 # GPU Platform — Python API/CLI 개발 저장소
 
-## v0.540 현재 — 독립 실행 입력의 조회 전 검증
+## v0.541 현재 — 실제 member와 독립 sandbox 정책 연결
+
+[현재 상태](docs/design/status.md)/[구현·경계](docs/design/runtime-member-sandbox-policy-v0541.md)/[검증](docs/evidence/runtime-member-sandbox-policy-v0541-2026-10-11.json). 실제 중앙/Pod graph의 member 종속 값만 닫힌 recipe로 연결하고 독립 runtime 정책·기존 권한/회계 경로를 유지한다. 신규55 포함 관련924 실행/통과·전체15,698 수집만이다. 실제 RO 양 노드 설정/source8/CNI·공식 TLS 사용자 전후를 대조했다. image523/host536/source8 유지·first whole/GPU/정산과 첫 배포판은 미완료다. 다음은 남은 Create/native/원래 FD 입력과 coherent 연결→actual selector·조건부 복구의 checked first whole/Owned다. 같은 승인 범위는 재질의하지 않는다.
+
+## v0.540 이력 — 독립 실행 입력의 조회 전 검증
 
 [현재 상태](docs/design/status.md)/[구현·경계](docs/design/runtime-independent-input-preflight-v0540.md)/[검증](docs/evidence/runtime-independent-input-preflight-v0540-2026-10-11.json). 기존 bound 정적 검사를 미해석 선언에도 재사용해 잘못된 native/source/layout/device/driver/release 입력을 중앙 조회 전에 거절한다. 신규109 포함 관련705 실행/통과·전체15,643 수집만이다. 실제 RO node/runtime/source8/CNI·공식 TLS 사용자 읽기 보존을 확인했고 미래 사용자 정책·실행 권위로 채택하지 않았다. image523/host536/source8 유지·first whole/GPU/정산과 첫 배포판은 미완료다. 다음은 남은 독립 입력·verifier539/preflight540의 coherent 연결→실제 selector·원래 FD/조건부 복구의 checked first whole/Owned다. 같은 승인 범위는 재질의하지 않는다.
 

@@ -1,6 +1,14 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
-## v0.540 현재 — P1-O3 독립 입력의 조회 전 검증, first whole 미완료
+## v0.541 현재 — P1-O3 실제 member 정책 연결, first whole 미완료
+
+[최신 상태](../../design/status.md)/[계약·구현](../../design/runtime-member-sandbox-policy-v0541.md)/[증거](../../evidence/runtime-member-sandbox-policy-v0541-2026-10-11.json). 기존 unbound 선언의 닫힌 recipe로 실제 중앙/같은 Pod graph에서 member 종속 필드만 작성하고 독립 운영자 runtime 정책을 보존한다. recipe 제거/full inputs 재검사·incoming/다른 Pod 정책 채택0·새 profile/journal/권위/회계기0이다. 신규55 포함 관련924 수집/실행/통과·전체15,698 수집만이다. 실제 RO node configz/source4/revision8/CNI·공식 TLS 사용자 전후 보존이다. base 후보는 완전한 선언·실제 user Run/first whole/Owned/GPU/반환/비영 정산 수용이 아니다. image523/host536/source8 유지·coherent code539/540/541 설치 미완료다.
+
+다음 **P1-O3**는 이번 recipe/base 후보·기존 실제 static/공급 원문 재사용→남은 Create opaque/native/journal/caller/anchor·원래 infrastructure PID1/FD lease→필요한 coherent offline/source current 연결→공식 actual group/Pod selector·한 retained original manager/primary/kubelet FD·조건부 복구→checked first whole/Owned다. 효과 직전 current 권한/source/scope/UID/boot/primary feature·host/CNI credential/IPAM/log/cache/route/NP 영향을 기존 승인과 대조·같은 승인 재질의0이다. 완료 공급/회전 반복·준비 전 SELF probe/Unknown0이다.
+
+이어 ARM CNI·실제 GPU·독립 allocation/fence/raw/headACK/current·적격 물리 반환·기존 중앙 비영 정산/다중 노드→동일 설치 P2 공식 사용자/복구→P3 운영/RC/최종 전수 실행이다. scope 만료 `2026-10-11T15:08:20.940314Z` 연장0·Unknown/Credit/slot 강제 해제/새 프로젝트 우회/선택 기능/종료 조건 축소0·**첫 배포판 미완료**다. fixture/GET/ACK/Pod 종료는 native/fence/반환·정산 권위가 아니다.
+
+## v0.540 이력 — P1-O3 독립 입력의 조회 전 검증, first whole 미완료
 
 [최신 상태](../../design/status.md)/[계약·구현](../../design/runtime-independent-input-preflight-v0540.md)/[실제·로컬 증거](../../evidence/runtime-independent-input-preflight-v0540-2026-10-11.json). 기존 native/source/layout/GPU/Kubernetes/V2-V3 오류 검사를 미해석 선언에도 공유·중앙 조회 전 거절한다. 새로운 profile/journal/authority/accountant·가짜 Binding/time/member SHA0이다. 관련705 수집/실행/통과·신규109·전체15,643 수집만이다. 실제 RO host536/runtime metadata·source4/revision8/CNI·동일 공식 TLS 사용자 전후 보존이다. 완전한 실행 선언·first whole/Owned/GPU/반환/기존 비영 정산 수용은 미완료다. 기존 API Pod opaque는 미래 사용자 정책이 아니며 새로운 권위를 제공하지 않는다. image523/host536/source8 유지·code539/540 coherent host 설치 미완료다.
 

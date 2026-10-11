@@ -1,4 +1,15 @@
-# v0.540 현재 — 독립 실행 입력의 중앙 조회 전 검증
+# v0.541 현재 — 실제 member 값으로 독립 sandbox 정책 연결
+
+[계약·구현](runtime-member-sandbox-policy-v0541.md)/[최종 증거](../evidence/runtime-member-sandbox-policy-v0541-2026-10-11.json). 기준 `3e8bbce` / schema062다. 기존 미해석 선언에 닫힌 member 작성 recipe를 연결했다. 독립 운영자 opaque의 DNS/security/resources/mount는 유지하고 실제 중앙 preparation과 같은 Pod graph를 전후 재검사해 labels/hostname/log directory/Guaranteed systemd cgroup과 중앙 revision/deadline만 작성한다. 미래 UID/group/시간·다른 API Pod·받은 CRI를 정책으로 채택0이다. recipe는 bound startup 전에 제거하고 기존 full inputs/current/graph/lease/effect-time/S1/CAS와 중앙 usage/release·원장·Credit 경로를 유지한다. 새 profile/journal/권위/회계기0이다.
+
+신규55 포함 관련18파일 **924 수집/실행/통과**·fail/error/skip0·경고2·399.51초·최종 source/고유 case/collection-JUnit exact다. 전체557파일 **15,698 수집만/전수 실행0**이다. 초기 sandbox의 기존 kernel SELF 거절8/219 통과와 집중227/235는 보존·최종에 합산0·제품 guard 완화0이다. 32 경쟁·두 새 프로세스·중앙 철회/graph 변경·received Run 변조·공식 prelude의 실제 kernel/private-FD custody 및 input/token/CA 교체를 시험했다. source1489 중 기존1/신규2·다른 기존1486/native70·SQL/lock63·원본11/frozen45/서명 이력·직전 private1165 보존·새 /tmp PostgreSQL 종료/자체 잔존0이다.
+
+실제 RO helper로 AMD host536 파일46/payload metadata697·GPU mapping1/CDI3/driver/binary pin·양 노드 configz·기존 API sandbox 진단을 읽었다. source4/revision8 공식 TLS GET/CNI6/원본 Calico 자격/layout29와 제품4 UID/spec/Ready1·API/DB Pod/Secret hash·두 node UID/boot/helper·공식 TLS 사용자 Draft1/placement1/Ready scope5/policy2/Credit을 전후 보존했다. default root/systemd/log root를 확인하고 독립 operator base 후보를 준비했다. 후보는 완전한 실행 선언이나 실제 user Run/native 권위가 아니다. 기존 read token 재사용·host write/새 resource/source CAS/CNI 실행/group·예약/GPU/kubelet 신호/BPF/수동 DB·보존35DB·old pilot 접촉0이다. image523/host536/source8 유지·code539/540/541 coherent host 설치는 미완료다.
+
+**다음 P1-O3 개발·시험:** member recipe/base 후보와 기존 실제 static·공급 원문을 재사용한다. 남은 Create opaque/native/journal/caller/anchor·원래 infrastructure PID1/FD lease→필요한 coherent offline/source current 연결→공식 actual group/Pod selector·한 retained original manager/primary/kubelet FD·조건부 복구→checked first whole/Owned다. 효과 직전 current 권한/source/scope/UID/boot/primary feature·host/CNI credential/IPAM/log/cache/route/NP 영향을 기존 승인과 대조한다. 같은 승인 재질의·완료 공급/회전만 반복·준비 전 SELF probe/Unknown0이다. scope 만료 `2026-10-11T15:08:20.940314Z` 연장0이다.
+이어 ARM CNI·실제 GPU·독립 allocation/fence/raw/headACK/current·적격 물리 반환·기존 중앙 비영 정산/다중 노드→동일 설치 P2 공식 사용자/복구→P3 운영/RC/최종 전수 실행이다. **첫 배포판 미완료**다. fixture/GET/ACK/Pod 종료를 native/fence/반환/정산 수용으로 해석·Unknown/Credit/slot 강제 해제·새 프로젝트 우회·선택 기능/종료 조건 축소0이다.
+
+# v0.540 이력 — 독립 실행 입력의 중앙 조회 전 검증
 
 [계약·구현](runtime-independent-input-preflight-v0540.md)/[로컬·실제 읽기 증거](../evidence/runtime-independent-input-preflight-v0540-2026-10-11.json). 기준 `f26321c` / schema062다. 기존 미해석 선언이 native/source/layout/GPU/Kubernetes/infrastructure/driver/release 오류를 중앙 조회 뒤에 거절하던 결함을 보정했다. 기존 bound 정적 검사를 공유하고 selector/scope 연관을 미리 대조한다. 기존 user 검사를 실제 member SHA 없이 순수 함수로 공유하며 미래 Binding/target/Pod/time/SHA를 만들지 않는다. 현재 중앙 권한/graph·lease·effect-time/S1/CAS·기존 usage/release·원장·Credit 검사는 유지·새 profile/journal/권위/회계기0이다.
 

@@ -1,6 +1,12 @@
 # 06 — 환경·보존·실제 시험·장애 복구 인계
 
-## v0.540 현재 — 같은 설치·source와 읽기 증거 보존
+## v0.541 현재 — 같은 설치·현재 설정과 원래 FD 경계
+
+[최신 상태](../../design/status.md)/[계약·구현](../../design/runtime-member-sandbox-policy-v0541.md)/[증거](../../evidence/runtime-member-sandbox-policy-v0541-2026-10-11.json). 기존 Rancher/v539 fixture 읽기 token2 재사용·새 자격/범위 연장0이다. 같은 승인 RO helper에서 AMD host536 파일46/payload metadata697·원래 device/driver pin·양 노드 configz와 source4/revision8 공식 TLS GET/CNI6/원본 Calico 자격/layout29를 대조했다. 제품4/Secret/API·DB Pod/두 node UID·boot/helper·공식 TLS 사용자 전후 보존이다. host write/새 자원/source CAS/CNI 실행/group·예약/GPU/kubelet 신호/BPF/수동 DB/보존35DB/old pilot 접촉0이다. SQL001..062/lock/native70/원본11/동결45/서명 이력/직전 private1165 보존·새 /tmp fixture 종료/자체 잔존0이다.
+
+image523/host536/source8 유지·coherent code539/540/541 미설치다. member recipe/base 후보·기존 static/공급 원문은 재사용하되 실제 실행 선언/권위로 소급 채택0이다. 다음은 남은 Create/native/원래 infrastructure PID1/FD lease·actual selector·한 retained original manager/primary/kubelet FD/조건부 복구→checked first whole/Owned다. current와 host/CNI 영향을 기존 승인과 대조·같은 승인 재질의0·만료 `2026-10-11T15:08:20.940314Z` 연장0이다. partial/Unknown 자동 채택·재전송·해제0·실제 GPU/반환/기존 비영 정산·P2/P3·첫 배포판 미완료다.
+
+## v0.540 이력 — 같은 설치·source와 읽기 증거 보존
 
 [최신 상태](../../design/status.md)/[계약·구현](../../design/runtime-independent-input-preflight-v0540.md)/[증거](../../evidence/runtime-independent-input-preflight-v0540-2026-10-11.json). 원래 Rancher와 v539 fixture 읽기 token2를 재사용·새 자격/범위 연장0이다. 같은 승인 RO helper에서 AMD host536/current node-runtime metadata와 source4/revision8의 공식 TLS GET/CNI6·원본 Calico 자격/layout29/빈 구조를 대조·host write/새 자원·source CAS/CNI 실행·GPU/kubelet 신호/BPF0이다. 제품4 UID/spec/Ready1/API·DB Pod/Secret hash/두 node UID·boot/helper·Draft1/placement1/scope5/policy2/Credit은 전후 보존이다. SQL001..062/uv.lock/원본11/동결45/native70/서명 이력/직전 private1110 보존·보존35DB/old pilot/수동 DB 접촉0·새 /tmp fixture 종료/자체 잔존0이다.
 

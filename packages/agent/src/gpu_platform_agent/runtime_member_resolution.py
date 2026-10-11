@@ -4,6 +4,7 @@ No discovery, journal, source enrollment, native grant or accounting mutation.
 Pod/node/boot selectors remain independently checked by the existing owners.
 """
 
+import base64
 import json
 import os
 from dataclasses import asdict
@@ -44,7 +45,10 @@ def declaration(value):
         value,
         "profile bound_profile member_selector allocation_plan source permission kubernetes native sandbox gpu network caller rpc protected_majors"
         + (" infrastructure" if bound in {INFRASTRUCTURE_PROFILE, RELEASE_PROFILE} else "")
-        + (" driver release_sources" if bound == RELEASE_PROFILE else ""),
+        + (" driver release_sources" if bound == RELEASE_PROFILE else "")
+        + (" sandbox_member_fields" if "sandbox_member_fields" in value else ""),
+        # The only optional authoring recipe resolves before writable startup.
+        # Full bound execution never accepts this field.
     )
     contract.selector(value["member_selector"])
     shape(value["allocation_plan"], PLAN_FIELDS)
@@ -55,6 +59,13 @@ def declaration(value):
 
     check(rpc.get("request_custody") == CUSTODY_PROFILE)
     mapping, *_ = _independent_inputs(value, pod_uid=value["member_selector"]["pod_uid"])
+    if "sandbox_member_fields" in value:
+        from gpu_platform_evidence.runtime_kubelet_annotations import policy as annotation_policy
+
+        from gpu_platform_agent.runtime_member_sandbox_policy import recipe
+
+        annotation_policy(rpc.get("kubelet_annotations"))
+        recipe(value["sandbox_member_fields"], base64.b64decode(rpc["sandbox_opaque_base64"]))
     selector = value["member_selector"]
     scope = asdict(mapping.scope)
     check(scope == {key: selector[key] for key in scope})
@@ -96,14 +107,25 @@ def declaration(value):
 
 
 def bind_execution(value, remote, *, current):
-    """Compose existing closed execution; never mutate independently approved policy."""
+    """Legacy exact policy, or explicitly approved actual-member field recipe.
+
+    Resolve the closed recipe before writable startup, never from incoming CRI.
+    Independent runtime fields stay immutable; all existing admission gates stay.
+    """
     value = declaration(value)
     check(type(remote) is RuntimePermissionRemote and callable(current))
     target, prepared = remote.resolve_member(value["member_selector"], current=current)
     bound = {
         key: item
         for key, item in value.items()
-        if key not in {"profile", "bound_profile", "member_selector", "allocation_plan"}
+        if key
+        not in {
+            "profile",
+            "bound_profile",
+            "member_selector",
+            "allocation_plan",
+            "sandbox_member_fields",
+        }
     }
     bound.update(
         profile=value["bound_profile"],
@@ -127,12 +149,29 @@ def bind_execution(value, remote, *, current):
     # its actual creator lease later. No synthetic receipt or CID is accepted.
     upstream = KubernetesHTTPS(result["kubernetes"])
     graph = OriginalMemberGraph(target, prepared, upstream)
-    graph.before_store(result["rpc"]["pod_name"])
+    before = graph.before_store(result["rpc"]["pod_name"])
     current()
     fresh = remote.prepare_member(target, current=current)
     check(fresh == prepared)
-    graph.before_store(result["rpc"]["pod_name"])
+    after = graph.before_store(result["rpc"]["pod_name"])
     current()
+    if "sandbox_member_fields" in value:
+        from gpu_platform_agent.runtime_member_requests import pod_view
+        from gpu_platform_agent.runtime_member_sandbox_policy import compile_opaque
+
+        pod = json.loads(before)
+        check(pod_view(pod) == pod_view(json.loads(after)))
+        raw = compile_opaque(
+            value["sandbox_member_fields"],
+            base64.b64decode(result["rpc"]["sandbox_opaque_base64"]),
+            target=target,
+            prepared=fresh,
+            pod=pod,
+            pod_name=result["rpc"]["pod_name"],
+        )
+        result["rpc"]["sandbox_opaque_base64"] = base64.b64encode(raw).decode()
+        current()
+        result = inputs(result)
     return result
 
 
