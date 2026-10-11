@@ -1,6 +1,13 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
-## v0.538 현재 — 기존 기동 자격 경로 재사용
+## v0.539 현재 — 숨은 scratch 조건 제거·기존 원문 재사용
+
+[현재 상태](status.md)/[구현·실제 검증](runtime-readonly-image-inputs-v0539.md)/[증거](../evidence/runtime-readonly-image-inputs-v0539-2026-10-11.json). 실제 RO 실패를 확인하고 기존 verifier의 임시 디스크 의존성을 제거했다. 새 scratch mount/권한/profile/journal/회계기나 선택 기능은 추가하지 않았다. cache 이름이 없다는 이유로 새 pull/import를 하지 않고 v507 사용자 원문을 양 노드에 처음 공급·원래 UID 정리/독립 RO 검증했다. 관련435 통과·전체15,534 수집만이다. code539 operator 검증과 host536/source8의 installed/native 수용은 구분한다.
+
+다음은 공급 원문을 재사용하고 보정 verifier·나머지 독립 실행 입력의 coherent 연결→실제 selector·retained original manager FD/조건부 복구→first whole/Owned/GPU·독립 반환·기존 중앙 비영 정산/멀티노드다. 효과 직전 현재 검사와 영향 대조는 유지하고 같은 승인 범위를 재질의하지 않는다. P2/P3/RC·최종 전수 실행과 첫 배포판 종료 조건을 축소하지 않는다.
+
+
+## v0.538 이력 — 기존 기동 자격 경로 재사용
 
 [현재 상태](status.md)/[구현·실제 검증](runtime-startup-credentials-current-v0538.md)/[증거](../evidence/runtime-startup-credentials-current-v0538-2026-10-11.json). 기존 materializer의 입력 교체 경쟁만 보정하고 기존 bootstrap의 실제 TLS 현재성을 확인했다. 새 profile/자격 서비스/회계기나 배포 조건을 만들지 않는다. materializer의 한 추출 중 현재성 검사는 기존 poll 사이 자격 회전을 제한하지 않는다. 관련349 통과·전체15,515 수집만이며 host536/source8/CNI 공급은 반복하지 않았다.
 

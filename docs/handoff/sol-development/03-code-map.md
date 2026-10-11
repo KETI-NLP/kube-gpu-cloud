@@ -1,6 +1,11 @@
 # 03 — 코드·시험 수정 위치 지도
 
-## v0.538 현재 — 기동 자격의 원래 FD/출력 directory FD
+## v0.539 현재 — 기존 verifier의 임시 디스크 의존성 제거
+
+기존 `packages/agent/src/gpu_platform_agent/runtime_image.py`의 `BoundedReads.seekable`과 `_archive_tree`, `tests/test_runtime_image.py`만 변경했다. 원래 archive FD의 full diffID/gzip footer 읽기→같은 stream rewind/tree 대조·전후 identity를 사용하고 tempfile 쓰기를 제거한다. 기존 SandboxImageApproval/ImageRootfs·native/중앙 권한/회계 경로를 재사용한다. 신규19/32 reader/새 프로세스·관련435 통과다. [최신 상태](../../design/status.md)/[실제·구현](../../design/runtime-readonly-image-inputs-v0539.md). 두 host의 공급 원문과 메모리 verifier539는 실제며 image523/host package536/source8은 미변경·coherent 설치/native 수용은 미완료다.
+
+
+## v0.538 이력 — 기동 자격의 원래 FD/출력 directory FD
 
 기존 `scripts/materialize_nri_s1_pilot_credentials.py`의 `_original_input`, guarded runner, `dir_fd` 상대 exclusive write와 `tests/test_materialize_nri_s1_pilot_credentials.py`를 변경했다. 새 profile·API·journal·회계기·host package는 없다. [최신 상태](../../design/status.md)/[구현·검증](../../design/runtime-startup-credentials-current-v0538.md). 실제 bootstrap/current-source/CNI 대조는 기존 제품 클래스를 재사용했고 host536/source8을 유지한다. 실제 whole/GPU 수용은 미완료다.
 

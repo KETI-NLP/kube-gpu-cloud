@@ -1,4 +1,16 @@
-# v0.538 현재 — 원래 기동 자격의 현재성과 실제 TLS 사전검사
+# v0.539 현재 — read-only 검증 결함 보정·양 노드 사용자 원문 공급
+
+[계약·구현](runtime-readonly-image-inputs-v0539.md)/[실제·로컬 증거](../evidence/runtime-readonly-image-inputs-v0539-2026-10-11.json). 기준 `85dad0a` / schema062다.
+실제 RO helper에서 기존 이미지 검증의 숨은 TemporaryFile 의존성/EROFS를 확인했다. 기존 verifier를 같은 원래 archive FD의 전체 diffID 읽기→rewind/tree 읽기로 보정하고 실제 seekable 능력을 전달했다. gzip footer·trailing bytes·크기/extension read 상한·원문 current/기존 profile·중앙 회계/권한 계약은 유지한다. 새 scratch mount·profile·journal·권위·회계기0이다.
+v507의 동일 승인 사용자 OCI 원문을 재사용해 실제 workstation1/amd64에47,575,040bytes, spark-6bd6/arm64에47,185,920bytes를 기존 prefix/images의 새0600 파일로 공급했다. 원래 directory FD·O_EXCL/fsync·full OCI 대조 후 원래 UID 임시 CPU Pod2/deny-all 정책2를 정리하고 독립 RO helper로 같은 inode/SHA·manifest/config/tree를 재확인했다. 기존 pause 원문 재공급·새 download/export/import/cache 변경0이다.
+기존 승인3-cap/hostPID/Unconfined/RO host root/RW exact parent 범위다. 새로운 observer/RBAC·privileged/hostNetwork·user group/예약/GPU·S1/first whole/kubelet 신호/BPF·source CAS·수동 DB/보존35DB/old pilot DB 접촉0이다. manifest 파일46/layout29/AMD 원문231·source4/revision8의 공식 TLS GET·CNI6 pin/SHA·원본 CNI/자격·빈 layout을 보존했다. code539는 operator-side 메모리 검증이며 **image523/host package536/source8 유지·새 verifier의 coherent host 설치는 미완료**다.
+신규19 포함 관련12파일 **435 수집/실행/통과**·fail/error/skip0·경고2·555.32초·최종 source/고유 case/관련 collection-JUnit exact다. 전체556파일 **15,534 수집만/전수 실행0**이다. 초기 집중42fail/38pass/22error와 보강105pass/1fail·실제 사전 읽기/dry-run 실패6을 보존·최종 성공에 합산0이다. Ruff/format2·mypy1·설계/OpenAPI/CRI descriptor/diff 검사 통과다. source1487 중 agent/test2 변경·다른1485/native70·SQL/lock63·원본11/frozen45/서명 이력·직전 private957 보존·새 /tmp PostgreSQL 종료/자체 잔존0이다.
+공식 TLS CLI 전후 제품4 UID/spec/Ready1·API/DB Pod/Secret hash·node UID/boot/helper·Draft1/placement1/Ready scope5/policy2/Credit 유지다. 같은 fixture issuer/key/subject의1시간 읽기 token2만 새로 준비·제품/Rancher/CNI 자격 회전0·scope 만료 `2026-10-11T15:08:20.940314Z` 연장0이다.
+**다음 P1-O3 개발·시험:** 공급한 사용자/pause/CNI 원문은 재사용한다. 결함 보정 verifier와 남은 독립 opaque/native 정적 입력을 기존 coherent offline 조합/source current 연결에 포함→actual group/Pod selector·retained original manager FD/조건부 원복→checked first whole/Owned다. 효과 직전 현재 권한/source/scope/UID/boot/primary feature·Canal credential/IPAM/log/cache/route/NP 영향을 승인과 대조한다. 준비 전 Unknown/일회성 SELF probe0이다.
+이어 ARM CNI·실제 GPU·독립 allocation/fence/raw/headACK/current·물리 반환·기존 중앙 비영 정산/멀티노드→동일 설치 P2 공식 사용자/복구→P3 운영/RC/최종 전수 실행이다. **첫 배포판 미완료**다. 원문 공급/Pod 부재/fixture/ACK를 native·fence·반환·정산 수용으로 해석하지 않는다. 같은 승인 재질의·Unknown/Credit/slot 강제 해제·선택 기능/종료 조건 축소0이다.
+
+
+# v0.538 이력 — 원래 기동 자격의 현재성과 실제 TLS 사전검사
 
 [계약·구현](runtime-startup-credentials-current-v0538.md)/[실제·로컬 검증](../evidence/runtime-startup-credentials-current-v0538-2026-10-11.json). 기준 `a16132a` / schema062다.
 기존 자격 materializer의 probe→추출→whoami 교체 경쟁을 보정했다. 원래 kubeconfig FD/bytes/metadata와 target을 전체 추출 중 대조하고 원래 출력 directory FD에만 exclusive write/fsync한다. 기존 receipt/profile·bootstrap poll 사이 회전·중앙 권한·회계 계약은 변경하지 않는다. 합성 경쟁에서 기준 코드의 잘못된 성공 보고와 수정 후 출력 전 거절을 재현했다. 부분 생성·기존 출력은 보존/재시작 거절이며 새 journal·권위·회계기0이다.

@@ -1,6 +1,11 @@
 # GPU Platform — Python API/CLI 개발 저장소
 
-## v0.538 현재 — 원래 기동 자격·실제 TLS 사전검사
+## v0.539 현재 — read-only 검증 보정·양 노드 사용자 원문 공급
+
+[현재 상태](docs/design/status.md)/[구현·경계](docs/design/runtime-readonly-image-inputs-v0539.md)/[검증](docs/evidence/runtime-readonly-image-inputs-v0539-2026-10-11.json). 숨은 임시 디스크 의존성을 제거하고 두 실제 노드에 기존 승인 사용자 OCI 원문을 공급·독립 RO helper로 대조했다. 관련435 실제 통과·전체15,534 수집만이다. image523/host536/source8 유지·새 verifier의 coherent host 설치/first whole/GPU/정산과 첫 배포판은 미완료다. 다음은 공급 원문 재사용·나머지 독립 실행 입력→실제 selector·원래 FD/조건부 복구의 checked first whole/Owned다.
+
+
+## v0.538 이력 — 원래 기동 자격·실제 TLS 사전검사
 
 [현재 상태](docs/design/status.md)/[구현·경계](docs/design/runtime-startup-credentials-current-v0538.md)/[검증](docs/evidence/runtime-startup-credentials-current-v0538-2026-10-11.json). 기존 자격 추출의 교체 경쟁을 보정하고 실제 cluster API의 bootstrap 현재성을 확인했다. 관련349 실행/통과·전체15,515 수집만이다. image523/host536/source8과 이미 공급한 CNI를 유지하며 실제 first whole/GPU/정산과 첫 배포판은 아직 미완료다. 다음은 남은 독립 실행 입력→실제 group/Pod selector→원래 FD·조건부 복구의 checked first whole/Owned다.
 

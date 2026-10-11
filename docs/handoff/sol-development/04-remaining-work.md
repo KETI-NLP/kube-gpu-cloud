@@ -1,6 +1,15 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
-## v0.538 현재 — P1-O3 기동 자격 준비 완료, 실제 실행 미완료
+## v0.539 현재 — P1-O3 사용자 이미지 입력 공급, first whole 미완료
+
+[최신 상태](../../design/status.md)/[계약·구현](../../design/runtime-readonly-image-inputs-v0539.md)/[검증](../../evidence/runtime-readonly-image-inputs-v0539-2026-10-11.json). 숨은 임시 디스크 의존성을 보정·실제 양 노드에 동일 v507 사용자 원문을 공급하고 원래 UID 정리 뒤 독립 RO 검증했다. 관련435 통과·전체15,534 수집만이다. image523/host536/source8 유지·verifier539는 operator-side이며 새 coherent host 설치는 미완료다.
+
+다음 **P1-O3 개발·시험**은 이미 공급한 사용자/pause/CNI 원문 재사용→결함 보정 verifier와 남은 독립 opaque/native 정적 입력의 기존 coherent offline 조합/source current 연결→actual group/Pod selector·retained original manager FD/조건부 원복→checked first whole/Owned다. 효과 직전 현재 권한/source/scope/UID/boot/primary feature·Canal credential/IPAM/log/cache/route/NP 영향을 승인 범위와 대조한다. 같은 승인 재질의·완료 원문 재전송·정적 준비 전 Unknown/일회성 SELF probe0이다.
+
+이어 ARM CNI·실제 GPU·독립 allocation/fence/raw/headACK/current·물리 반환·기존 중앙 비영 정산/멀티노드→같은 설치 P2 공식 사용자/복구→P3 운영/RC/최종 전수 실행이 필수다. 첫 배포판 미완료·원문 공급/fixture/Pod 부재를 native/반환/정산 수용으로 취급0이다.
+
+
+## v0.538 이력 — P1-O3 기동 자격 준비 완료, 실제 실행 미완료
 
 [최신 상태](../../design/status.md)/[계약·결과](../../design/runtime-startup-credentials-current-v0538.md)/[검증](../../evidence/runtime-startup-credentials-current-v0538-2026-10-11.json). 기존 Rancher 자격의 private 추출과 실제 TLS bootstrap current, source4/revision8·원문231·CNI6 보존을 확인했다. 관련349 통과·전체15,515 수집만이다. image523/host536/source8을 유지하며 추출 자격의 host staging·host entry/S1/first whole/Owned는 아직 수행하지 않았다.
 

@@ -1,6 +1,13 @@
 # 06 — 환경·보존·실제 시험·장애 복구 인계
 
-## v0.538 현재 — private 기동 자격과 재시작 경계
+## v0.539 현재 — 보존 사용자 원문과 원래 UID 정리
+
+[최신 상태](../../design/status.md)/[현재 원문·검증](../../design/runtime-readonly-image-inputs-v0539.md)/[증거](../../evidence/runtime-readonly-image-inputs-v0539-2026-10-11.json). 실제 양 노드의 기존 prefix `/var/lib/gpu-platform/runtime-pilot-cdb7d5ee61934db68708d5eb723487de/images/`에 `approved-user-amd64.tar` 또는 `approved-user-arm64.tar`를600/root·O_EXCL·fsync 공급했다. 기존 v507 원문·pause·source8/CNI와 archive의 실제 inode/hash를 보존한다. 재전송/덮어쓰기·partial 채택/자동 재시도하지 않는다. 임시 Pod2/정책2는 원래 UID 조건으로 정리했고 independent RO full readback을 완료했다. 부재는 물리 반환 권위가 아니다.
+
+기존 승인3-cap/hostPID/Unconfined/RO host root/RW exact parent 범위다. 새 권한/observer·cache/import·kubelet 신호/BPF/GPU·수동 DB/보존35DB/old pilot 접촉0이다. Secret/제품/노드·Draft/placement/Ready scope5/policy2/Credit 보존·fixture1시간 읽기 token2만 새 준비·제품/Rancher/CNI 자격 회전0·scope 만료 `2026-10-11T15:08:20.940314Z` 연장0이다. image523/host536/source8 유지·verifier539는 operator-side뿐이며 coherent 새 설치는 아직 없다. 다음은 원문 재사용·coherent 보정/독립 입력/실제 selector·retained manager FD의 first whole/조건부 복구/Owned다. 같은 범위 재승인은 요청하지 않는다.
+
+
+## v0.538 이력 — private 기동 자격과 재시작 경계
 
 [최신 상태](../../design/status.md)/[현재 입력·검증](../../design/runtime-startup-credentials-current-v0538.md). 기존 Rancher 자격은 새 `/tmp/gp538.162Wssdf/bootstrap-credentials`의 private0700/파일0600에 원래 bytes로 추출했다. 새 자격 발급·회전·host staging은 없다. 비밀을 출력/커밋하지 말고 효과 직전 현재 subject/access/scope를 기존 bootstrap으로 확인한다. materializer의 부분 출력은 보존·재시작/채택 거절이며 artifact `--verify` 성공을 새로운 권위/lease로 취급하지 않는다.
 

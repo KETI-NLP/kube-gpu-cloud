@@ -3,15 +3,139 @@
 import gzip
 import hashlib
 import io
+import json
 import os
+import subprocess
+import sys
 import tarfile
+import tempfile
+from concurrent.futures import ThreadPoolExecutor
 from copy import deepcopy
 from dataclasses import FrozenInstanceError, replace
+from pathlib import Path
 
 import pytest
 from gpu_platform_agent import runtime_image as image
 from gpu_platform_agent.runtime_image import ImageRootfs, RuntimeImageError
 from gpu_platform_evidence import canonical
+
+
+@pytest.mark.parametrize("architecture", ["amd64", "arm64"])
+@pytest.mark.parametrize("multi", [False, True])
+@pytest.mark.parametrize("zipped", [False, True])
+def test_archive_verification_never_needs_writable_temporary_storage(
+    tmp_path, monkeypatch, architecture, multi, zipped
+):
+    path, reference, selected, manifest, _ = make_archive(
+        tmp_path, architecture=architecture, multi=multi, zipped=zipped
+    )
+    original = Path(path).read_bytes()
+
+    def denied(*_args, **_kwargs):
+        raise AssertionError("unexpected scratch storage")
+
+    monkeypatch.setattr(tempfile, "TemporaryFile", denied)
+    monkeypatch.setattr(tempfile, "gettempdir", denied)
+    result = image.archive_tree(path, reference, architecture)
+    assert result[:2] == (selected["digest"][7:], manifest["config"]["digest"][7:])
+    assert Path(path).read_bytes() == original
+
+
+@pytest.mark.parametrize("zipped", [False, True])
+def test_second_pass_reads_original_stream_and_rejects_archive_incarnation_drift(
+    tmp_path, monkeypatch, zipped
+):
+    path, reference, *_ = make_archive(tmp_path, zipped=zipped)
+    original = image.layer_tree
+    calls = []
+
+    def drift(source, tree):
+        calls.append(source)
+        original(source, tree)
+        with open(path, "ab") as stream:
+            stream.write(b"changed")
+
+    monkeypatch.setattr(image, "layer_tree", drift)
+    with pytest.raises(RuntimeImageError):
+        image.archive_tree(path, reference, "amd64")
+    assert len(calls) == 1
+
+
+@pytest.mark.parametrize("zipped", [False, True])
+def test_decoded_limit_still_covers_full_padding_and_all_layers(tmp_path, monkeypatch, zipped):
+    layer = tar([entry("file", content=b"x")])
+    path, reference, *_ = make_archive(tmp_path, [layer, layer], zipped=zipped)
+    monkeypatch.setattr(image, "MAX_EXPANDED", len(layer) * 2 - 1)
+    with pytest.raises(RuntimeImageError):
+        image.archive_tree(path, reference, "amd64")
+
+
+@pytest.mark.parametrize("zipped", [False, True])
+def test_full_diff_id_includes_nonsemantic_trailing_bytes(tmp_path, zipped):
+    layer = tar([entry("file", content=b"x")])
+
+    def mutate(m, config, _bodies, add):
+        config["rootfs"]["diff_ids"] = ["sha256:" + hashlib.sha256(layer).hexdigest()]
+        m["config"] = add(canonical(config), CONFIG)
+
+    path, reference, *_ = make_archive(
+        tmp_path, [layer + b"trailing original bytes"], zipped=zipped, mutate=mutate
+    )
+    with pytest.raises(RuntimeImageError):
+        image.archive_tree(path, reference, "amd64")
+
+
+def test_32_independent_readers_and_new_process_preserve_same_archive(tmp_path):
+    path, reference, *_ = make_archive(tmp_path)
+    before = Path(path).read_bytes()
+    expected = image.archive_tree(path, reference, "amd64")
+    with ThreadPoolExecutor(max_workers=32) as pool:
+        results = list(pool.map(lambda _: image.archive_tree(path, reference, "amd64"), range(32)))
+    assert results == [expected] * 32
+    code = """import json,sys,tempfile
+from gpu_platform_agent.runtime_image import archive_tree
+def denied(*_a, **_k):raise AssertionError('temporary write')
+tempfile.TemporaryFile=tempfile.gettempdir=denied
+print(json.dumps(archive_tree(sys.argv[1],sys.argv[2],'amd64')))
+"""
+    result = subprocess.run(
+        [sys.executable, "-I", "-B", "-c", code, path, reference],
+        capture_output=True,
+        timeout=15,
+    )
+    assert result.returncode == 0, result.stderr
+    assert tuple(json.loads(result.stdout)) == expected
+    assert Path(path).read_bytes() == before
+
+
+@pytest.mark.parametrize("seekable", [False, True])
+def test_bounded_reads_delegates_real_seek_capability(seekable):
+    class Source(io.BytesIO):
+        def seekable(self):
+            return seekable
+
+    source = Source(b"original")
+    bounded = image.BoundedReads(source)
+    assert bounded.seekable() is seekable
+    assert bounded.read(1) == b"o"
+    bounded.seek(0)
+    assert bounded.tell() == 0
+    with pytest.raises(RuntimeImageError):
+        bounded.read(image.CHUNK + 1)
+
+
+@pytest.mark.parametrize("footer_byte", [-8, -4])
+def test_full_gzip_footer_crc_and_length_are_still_verified(tmp_path, footer_byte):
+    def mutate(m, _config, bodies, add):
+        descriptor = m["layers"][0]
+        body = bytearray(bodies["blobs/sha256/" + descriptor["digest"][7:]])
+        body[footer_byte] ^= 1
+        m["layers"][0] = add(bytes(body), descriptor["mediaType"])
+
+    path, reference, *_ = make_archive(tmp_path, mutate=mutate)
+    with pytest.raises(RuntimeImageError):
+        image.archive_tree(path, reference, "amd64")
+
 
 MANIFEST = "application/vnd.oci.image.manifest.v1+json"
 INDEX = "application/vnd.oci.image.index.v1+json"

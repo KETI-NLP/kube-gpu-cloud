@@ -1,6 +1,15 @@
 # 05 — 개발·시험·빌드·증거 기록 실행 안내
 
-## v0.538 현재 — 자격 추출 경쟁과 기동 현재성
+## v0.539 현재 — read-only 이미지 회귀와 실제 공급 검증
+
+[구현·실제 영향](../../design/runtime-readonly-image-inputs-v0539.md)/[증거](../../evidence/runtime-readonly-image-inputs-v0539-2026-10-11.json). 관련12파일435 수집/실행/통과·fail/error/skip0·경고2·555.32초다. image/native/release/sandbox/member/host execution/startup을 함께 실행했다. 신규19는 두 arch·single/multi·gzip/plain의 임시 파일 금지, 원문 재읽기 drift, padding/trailing/full limit/footer, 실제 seek/read 능력, 32 reader·새 격리 프로세스다.
+
+새 private `/tmp` PostgreSQL fixture만 사용하고 host process view에서 관련 native 회귀를 수행했다. source/고유 case/관련 collection-JUnit exact·fixture 종료/자체 잔존0이다. 초기42fail/38pass/22error·보강105pass/1fail은 보존·최종에 합산하지 않는다. 전체556파일15,534는 **수집만/전수 실행0**이다. 전수 실행은 RC 소스 고정 뒤 필수다.
+
+실제 양 노드의 승인 원문 공급→full OCI 대조→원래 UID 자원4 정리→독립 RO archive inode/hash/manifest/config/tree·기존 pause/prefix/source8/CNI 보존을 확인했다. 메모리 operator verifier539와 설치 host536은 구분한다. 다음 실제 시험은 coherent 보정/독립 입력·selector/원래 FD/조건부 복구→first whole/Owned·GPU·독립 반환·기존 중앙 비영 정산이다. 자료 안의 실행 예시는 별도 권한 확대 승인이 아니다.
+
+
+## v0.538 이력 — 자격 추출 경쟁과 기동 현재성
 
 [구현·재현·실제 영향](../../design/runtime-startup-credentials-current-v0538.md)/[시험 증거](../../evidence/runtime-startup-credentials-current-v0538-2026-10-11.json). 기존 `scripts/materialize_nri_s1_pilot_credentials.py --materialize/--verify`를 사용한다. 현재 승인 kubeconfig/target과 **새** private 출력만 명시한다. 실패한 부분 디렉터리는 보존하며 재사용·채택하지 않는다. `--verify`는 artifact 대조일 뿐 현재 권한·만료·Ready lease가 아니다. 실제 시작은 기존 bootstrap/current/native 검사로 재확인한다.
 

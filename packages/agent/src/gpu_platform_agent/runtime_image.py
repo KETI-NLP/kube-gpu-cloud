@@ -13,7 +13,6 @@ import os
 import re
 import stat
 import tarfile
-import tempfile
 from dataclasses import asdict, dataclass
 from typing import Any
 
@@ -100,6 +99,11 @@ class BoundedReads(io.RawIOBase):
 
     def tell(self):
         return self.source.tell()
+
+    def seekable(self):
+        # tarfile's original blob view and gzip rewind consult this flag.
+        # Delegate the real capability; do not advertise a stream as seekable.
+        return self.source.seekable()
 
 
 def hashed(source, *, maximum):
@@ -417,16 +421,22 @@ def _archive_tree(path, reference, architecture):
                 for d, expected in zip(layers, ids, strict=True):
                     f = blob(d, LAYERS)
                     decoded = gzip.GzipFile(fileobj=f) if LAYERS[d["mediaType"]] else f
-                    with tempfile.TemporaryFile() as layer:
-                        h = hashlib.sha256()
-                        while chunk := decoded.read(CHUNK):
-                            expanded += len(chunk)
-                            check(expanded <= MAX_EXPANDED)
-                            h.update(chunk)
-                            layer.write(chunk)
-                        check("sha256:" + h.hexdigest() == expected)
-                        layer.seek(0)
-                        layer_tree(layer, tree)
+                    # The original archive FD already supplies seekable layer
+                    # bytes. Verify ALL decoded bytes (including tar padding /
+                    # gzip footer), then rewind the SAME stream for tree rules.
+                    # No hidden writable /tmp dependency in a RO host envelope.
+                    # Keep r: / BoundedReads: stream-mode tar would bypass the
+                    # existing pre-allocation extension-header read limit.
+                    h = hashlib.sha256()
+                    while chunk := decoded.read(CHUNK):
+                        expanded += len(chunk)
+                        check(expanded <= MAX_EXPANDED)
+                        h.update(chunk)
+                    check("sha256:" + h.hexdigest() == expected)
+                    check(identity(before) == identity(os.fstat(fd)))
+                    decoded.seek(0)
+                    layer_tree(decoded, tree)
+                    check(identity(before) == identity(os.fstat(fd)))
                 check(identity(before) == identity(os.fstat(fd)))
                 return (
                     selected["digest"][7:],

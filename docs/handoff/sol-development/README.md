@@ -1,6 +1,11 @@
 # GPT-5.6-Sol High 개발 인계서
 
-## v0.538 현재 — 기동 자격과 실제 TLS 사전검사
+## v0.539 현재 — read-only 이미지 검증과 실제 원문 공급
+
+[최신 상태](../../design/status.md)/[계약·구현](../../design/runtime-readonly-image-inputs-v0539.md)/[검증](../../evidence/runtime-readonly-image-inputs-v0539-2026-10-11.json). 기준 `85dad0a` / schema062. 기존 verifier의 TemporaryFile/seekable 결함을 보정하고 두 실제 노드에 v507 승인 사용자 원문을 처음 공급했다. 관련435 통과·전체15,534 수집만이다. 원래 UID 자원4 정리·독립 RO full readback·source8/CNI/제품/원문 보존이다. 현재 code539의 operator-side 검증과 설치 host536/native 수용은 다르다. 다음은 원문 재사용·보정 verifier/독립 입력의 coherent 연결→actual selector·retained FD/조건부 복구·first whole/Owned다. GPU/반환/기존 비영 정산·P2/P3/첫 배포판은 미완료이며 같은 승인 범위는 재질의하지 않는다.
+
+
+## v0.538 이력 — 기동 자격과 실제 TLS 사전검사
 
 [최신 상태](../../design/status.md)/[계약·구현](../../design/runtime-startup-credentials-current-v0538.md)/[검증](../../evidence/runtime-startup-credentials-current-v0538-2026-10-11.json). 기준 `a16132a` / schema062. 기존 materializer의 교체 경쟁을 보정하고 실제 API bootstrap current·source8/CNI 보존을 확인했다. 관련349 통과·전체15,515 수집만이다. 개발 호스트의 실제 TLS 검사와 host entry/native 수용은 다르다. 이미 완료한 설치/source 회전을 반복하지 말고 남은 opaque/native→actual group/Pod selector→원래 FD·조건부 복구의 first whole/Owned를 진행한다. 전체 P1 GPU·독립 반환·비영 정산/멀티노드→P2→P3는 미완료다.
 
