@@ -1,6 +1,10 @@
 # 03 — 코드·시험 수정 위치 지도
 
-## v0.545 현재 — 기존 material/source/manager 재사용
+## v0.546 현재 — 기존 installer만 재사용
+
+[실제 준비](../../design/runtime-arm-native-input-preparation-v0546.md)/[증거](../../evidence/runtime-arm-native-input-preparation-v0546-2026-10-11.json). 제품 source1492 변경0·기존 `scripts/install_runtime_pilot_inputs.py`의 prepare-cni/prepare-native-keys·원래 loader/CLI/AuthorityRemote를 그대로 사용했다. ARM CNI6/키2 실제 생성·독립 RO 검증·원래 UID 정리 완료·새 profile/journal/권위/회계기0다. `runtime_cri_wire.create_opaque`는 기존 frozen proto의 `CDI_devices`와 annotation을 보존한다. 실제 CDI dual 방식의 request UUID 비교 연결은 다음 구현이며 수신 packet을 독립 정책으로 채택하지 않는다. 다음 P1-O3 개발·시험은 실제 CDI-only(annotations+CRI) 설정에 맞는 독립 Create 검증 연결이다. 독립 승인 device 목록과 일치하는 UUID annotation만 비교하고 원래 전체 wire/S1/current/native·중앙 usage/release·원장·Credit를 유지한다. 이어 ARM source/infrastructure·원래 caller incarnation·한 retained original manager/primary/kubelet FD와 조건부 원복→공식 actual group/Pod selector→checked first whole/Owned→실제 GPU·독립 allocation/fence/raw/headACK/current·적격 반환·비영 정산/다중 노드다. 동일 설치 P2 사용자·복구→P3 운영/RC/최종 전수 실행 순서와 첫 배포판 종료 조건을 유지한다.
+
+## v0.545 이력 — 기존 material/source/manager 재사용
 
 [현재 상태](../../design/status.md)/[실제 검증](../../design/runtime-coherent-source-current-v0545.md). 기존 runtime_allocation_material/runtime_release_material·source_install/RuntimeAllocationSource/RuntimeReleaseSource·AuthorityRemote·PrivateSystemdManager를 설치된 host544에서 사용·제품 source1492 변경0·새 profile/journal/권위/회계기0이다. same-ID CAS8→9/exact replay/FIRST/current reopen4·old-token401×4/stale-CAS412×4·정리 후 독립 원문259/기존 pin 검증·같은 PID1 authenticated typed stream unit 조회를 실제 확인했다. 관련839 수집/실행/통과·전체15,779 수집만·image523/host shadow544/source9다. native lifetime lease/first whole/GPU/반환/비영 정산은 미완료다. P1-O3: source9/host544와 이미 공급한 원문·CNI·layout·키를 재사용한다. 남은 독립 Create fixed policy/native CRI·원래 caller incarnation·한 retained original manager/primary/kubelet FD lifetime 및 조건부 원복을 연결하고, 공식 actual group/Pod selector→checked first whole/Owned를 검증한다. ARM 원래 CNI·키/source 준비와 실제 GPU·독립 allocation/fence/raw/headACK/current·적격 물리 반환·기존 중앙 usage/release·원장·Credit 비영 정산/다중 노드는 필수다.
 

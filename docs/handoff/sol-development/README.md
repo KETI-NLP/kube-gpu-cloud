@@ -1,6 +1,14 @@
 # GPT-5.6-Sol High 개발 인계서
 
-## v0.545 현재 — coherent host source9 실제 현재성
+## v0.546 현재 — ARM 실행 입력 준비
+
+[실제 준비·경계](../../design/runtime-arm-native-input-preparation-v0546.md)/[검증](../../evidence/runtime-arm-native-input-preparation-v0546-2026-10-11.json). 기준 `3393465` / schema062. 기존 host544 ARM prefix에 공식 installer로 CNI ELF5/config1·native journal 키2를 최초 공급했다. 원본 CNI 자격 복사/ADD·DEL/native daemon/GPU0·키 원문 export0·새 source/CAS0다. 원래 UID 임시 CPU Pod1/deny-all 정책1 정리·실제 부재·독립 RO inode/full SHA·capsule11/layout29/old layout29/user archive/parent·link pin 보존을 확인했다. AMD source9 네 개의 공식 TLS current·제품4/Secret/API·DB Pod/양 node·helper·기존 공식 사용자 Draft1/placement1/Ready scope5/policy2/Credit 유지다. 사용자 읽기는 공급 후와 직전545 읽기의 대조이며 이번 공급 전 사용자 읽기라고 표시하지 않는다.
+
+관련10파일 **464 수집/실행/통과**·fail/error/skip0·경고2·60.82초·고유 case/최종 source/JUnit exact·신규0다. 전체559파일 **15,779 수집만/전수 실행0**이다. 잘못된 시험명 collection exit4/실행0·RO exec URI414 실행 전 거절·private wrapper 변환 assertion을 보존하고 통과에 합산하지 않았다. source1492 변경0/SQL·lock63/native70/원본11/동결45/서명 이력/직전 private1792 보존·새 /tmp DB 종료/자체 잔존0이다. image523/host544/source9·scope 만료 `2026-10-11T15:08:20.940314Z` 연장0·보존35DB/수동 SQL/old product API·DB 접촉0다. 기존 snapshot의 old namespace UID GET-only는 구분한다.
+
+실제 nvidia-device-plugin 설정은 `cdi-annotations,cdi-cri` / UUID이며 클러스터 설정 변경0·실제 사용자 Create 수신/GPU allocation 관측0이다. CDI 이름과 임의 request UUID를 미래 수신 packet에서 자체 승인하지 않는다. native FD lifetime/ARM source/first whole/GPU/반환/비영 정산·첫 배포판은 미완료다. 다음 P1-O3 개발·시험은 실제 CDI-only(annotations+CRI) 설정에 맞는 독립 Create 검증 연결이다. 독립 승인 device 목록과 일치하는 UUID annotation만 비교하고 원래 전체 wire/S1/current/native·중앙 usage/release·원장·Credit를 유지한다. 이어 ARM source/infrastructure·원래 caller incarnation·한 retained original manager/primary/kubelet FD와 조건부 원복→공식 actual group/Pod selector→checked first whole/Owned→실제 GPU·독립 allocation/fence/raw/headACK/current·적격 반환·비영 정산/다중 노드다. 동일 설치 P2 사용자·복구→P3 운영/RC/최종 전수 실행 순서와 첫 배포판 종료 조건을 유지한다.
+
+## v0.545 이력 — coherent host source9 실제 현재성
 
 [최신 상태](../../design/status.md)/[계약·실제 검증](../../design/runtime-coherent-source-current-v0545.md)/[증거](../../evidence/runtime-coherent-source-current-v0545-2026-10-11.json). 기준 `1001e2a` / schema062. same-ID CAS8→9/exact replay/FIRST/current reopen4·old-token401×4/stale-CAS412×4·정리 후 독립 원문259/기존 pin 검증·같은 PID1 authenticated typed stream unit 조회를 실제 확인했다. 관련839 수집/실행/통과·전체15,779 수집만·image523/host shadow544/source9다. native lifetime lease/first whole/GPU/반환/비영 정산은 미완료다. source1492 변경0/직전 private1593 보존·신규 회계기0다. P1-O3: source9/host544와 이미 공급한 원문·CNI·layout·키를 재사용한다. 남은 독립 Create fixed policy/native CRI·원래 caller incarnation·한 retained original manager/primary/kubelet FD lifetime 및 조건부 원복을 연결하고, 공식 actual group/Pod selector→checked first whole/Owned를 검증한다. ARM 원래 CNI·키/source 준비와 실제 GPU·독립 allocation/fence/raw/headACK/current·적격 물리 반환·기존 중앙 usage/release·원장·Credit 비영 정산/다중 노드는 필수다. 이어 동일 설치 P2 공식 사용자·재시작/복구→P3 운영/runbook·RC·최종 전수 실행이다. first whole/GPU/반환/정산·첫 배포판 미완료다. 같은 승인 재질의·완료 공급/회전 반복·fixture/GET/ACK/Pod 종료를 권위로 해석·Unknown/Credit/slot 강제 해제·새 프로젝트 우회·선택 기능/종료 조건 축소0이다.
 
