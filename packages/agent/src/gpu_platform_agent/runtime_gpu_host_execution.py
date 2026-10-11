@@ -180,7 +180,8 @@ def _rpc_inputs(rpc, *, pod_uid):
                 else "create_template_base64 create_template_sha256"
             )
             + (" request_custody" if "request_custody" in rpc else "")
-            + (" termination_mount" if "termination_mount" in rpc else ""),
+            + (" termination_mount" if "termination_mount" in rpc else "")
+            + (" kubelet_annotations" if "kubelet_annotations" in rpc else ""),
         )
         if "request_custody" in rpc:
             from gpu_platform_agent.runtime_host_cri_custody import PROFILE as CRI_CUSTODY
@@ -192,6 +193,16 @@ def _rpc_inputs(rpc, *, pod_uid):
             check(rpc["sandbox_mode"] == DEFERRED_RUN and deferred)
             check(rpc.get("request_custody") == CRI_CUSTODY)
             _sandbox_opaque(rpc["sandbox_opaque_base64"])
+        if "kubelet_annotations" in rpc:
+            from gpu_platform_evidence.runtime_kubelet_annotations import (
+                residue as annotation_residue,
+            )
+
+            check(deferred_run and deferred)
+            approved = _sandbox_opaque(rpc["sandbox_opaque_base64"])
+            check(
+                annotation_residue(approved, rpc["kubelet_annotations"], approved=True) == approved
+            )
         path_parts(rpc["path"])
         check(len(rpc["path"].encode()) <= 107)
         _pin(rpc["parent_pin"])
@@ -577,9 +588,13 @@ class OriginalGPUHostExecution:
             namespace=self.target.binding.namespace.name,
             runtime_handler=runtime.handler,
         )
-        check(
-            sandbox_opaque(request) == _sandbox_opaque(self.value["rpc"]["sandbox_opaque_base64"])
-        )
+        rpc = self.value["rpc"]
+        actual = sandbox_opaque(request)
+        if "kubelet_annotations" in rpc:
+            from gpu_platform_evidence.runtime_kubelet_annotations import residue
+
+            actual = residue(request, rpc["kubelet_annotations"])
+        check(actual == _sandbox_opaque(rpc["sandbox_opaque_base64"]))
 
     def _pending_identity(self, raw):
         from gpu_platform_evidence.runtime_cri_pending import (
@@ -628,7 +643,13 @@ class OriginalGPUHostExecution:
         self.check_deferred_run(request)
         before = self.preparation.before_store(self.value["rpc"]["pod_name"])
         pod = decode_json(before, "original current pre-Run Pod")
-        validate_sandbox_request(self.target, self.preparation.prepared, pod, request)
+        validate_sandbox_request(
+            self.target,
+            self.preparation.prepared,
+            pod,
+            request,
+            kubelet_annotations=self.value["rpc"].get("kubelet_annotations"),
+        )
         after = self.preparation.before_store(self.value["rpc"]["pod_name"])
         check(pod_view(pod) == pod_view(decode_json(after, "original current pre-Run Pod")))
         self.kubelet_ingress.current()
@@ -709,6 +730,7 @@ class OriginalGPUHostExecution:
             self.value["gpu"]["runtime_environment"],
             api=self.preparation.graph.upstream,
             application_image=self.application_image,
+            kubelet_annotations=rpc.get("kubelet_annotations"),
         )
         after = decode_json(self.preparation.observed_pod(rpc["pod_name"]), "original Run Pod")
         check(pod_view(before) == pod_view(after))
@@ -953,6 +975,11 @@ class OriginalGPUHostExecution:
             **({"deferred_create": True} if self.deferred_create() else {}),
             runtime_environment=self.value["gpu"]["runtime_environment"],
             application_image=self.application_image,
+            **(
+                {"kubelet_annotations": rpc["kubelet_annotations"]}
+                if "kubelet_annotations" in rpc
+                else {}
+            ),
             **(
                 {"cri_capture": self.cri_capture, "received_request": received_request}
                 if self.cri_capture is not None

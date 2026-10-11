@@ -1,6 +1,21 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
-## v0.534 현재 — 독립 런타임 opaque 정책의 닫힌 작성 경로
+## v0.535 현재 — 실제 kubelet·CNI 주석의 닫힌 비교 계약
+
+[계약·구현](../../design/runtime-kubelet-annotation-contract-v0535.md)/[실제 읽기·로컬 회귀](../../evidence/runtime-kubelet-annotation-contract-v0535-2026-10-11.json). 기준 `713ebfe` / schema062다.
+P1-O3 actual 입력 수집에서 기존 API Pod의 kubelet-local 진단2와 API-only CNI 결과3의 차이를 확인·닫힌 opt-in 비교 계약을 구현했다. 미래 timestamp/RPC를 만들거나 incoming/주석을 정책·native 권위로 채택0이다.
+deferred Run/Create+original custody에만 적용·same-frame 선언/독립 opaque를 RPC 직전 재검사·immutable 정책 고정이다. 받은 first raw/canonical 실제 Run/sandbox config/S1과 full Pod 전후 검사를 보존한다. 일반주석/network 입력·hostpath/security/device·current 권한/중앙 graph/native·회계 검사 완화0·legacy exact 그대로다.
+신규80 포함 관련14파일 **693 수집/실행/통과**·fail/error/skip0·경고2·같은 최종 source/고유 case/collection-JUnit exact다. 전체554파일 **15,415 수집만/전수 실행0**·집중76/초기59·97/중단84 중복 합산0이다.
+초기 집중2·다음 fixture4 실패와 검토 보강 전 회귀 exit2 중단을 보존했다. tuple/list assertion·Start 누락·시험 loop 위치를 보정·제품 current/kernel/native guard 완화0이다. 최종 Ruff/format6·mypy4·설계/OpenAPI/CRI descriptor/diff 검사 통과다.
+실제 GET·공식 TLS CLI 전후 제품4 UID/spec/Ready1·API/DB Pod/Secret hash·node UID/boot/helper·Draft1/placement1/Ready scope5/policy2/Credit 보존이다. 같은 기존 fixture read token2 재사용·새 token/만료 연장0이다.
+양 노드 configz와 AMD 기존 RO helper로 host532 payload695/hash·GPU mapping1/CDI3/driver/file/directory pin·known primary API sandbox config를 읽었다. host exec는 실제·host write/새 resource/source CAS/group/예약/GPU/first native·kubelet 신호/device BPF·수동 DB/보존35DB/old pilot 접촉0이다.
+처음 access 인자 오류·crictl status NotFound2·direct Python quoting 실패·사용자 읽기 참고 경로 오류를 보존했다. typed actual Pod UID selector+same sandbox Status 및 보정된 공식 CLI 읽기가 성공했다. NotFound를 Pod 부재/반환으로 해석0이다.
+기존 source1483 중 제품3/test1 변경·다른1479/native70·SQL/lock63·원본11/frozen45/history·직전 private46+42+343 보존·새 /tmp fixture 종료/자체 PostgreSQL 잔존0이다. 신규 제품1/test1·source1485다.
+현재 image523/AMD host532·마지막 source7·개발535 미설치다. **완전한 독립 입력·checked first whole/Owned/GPU/물리 반환/기존 비영 중앙 정산·첫 배포판 미완료**다. 새 prefix native/state/netns 부재를 보존·미래 inode/PID/Pod/receipt 작성0이다.
+**다음 P1-O3 개발·시험:** 기존 승인 RW parent의 explicit private layout 준비→실제 pin/나머지 독립 opaque/native·actual group/Pod selector·원래 manager FD 유지/조건부 복구→이번 필요한 변경을 한 coherent 공식 offline 설치/source current CAS로 묶어 checked first whole/Owned를 실행한다. 완료한 공급만 반복·static 준비 없는 Unknown/일회성 SELF probe0이다.
+이어 실제 GPU·독립 allocation/fence/raw/headACK/current/물리 반환·기존 usage/release/원장/Credit 비영 정산/멀티노드→같은 P2 공식 사용자/복구→P3 운영/RC/최종 전수 실행이다. 같은 승인 재질의·Unknown/Credit/slot 강제 해제·목표 축소0이다.
+
+## v0.534 이력 — 독립 런타임 opaque 정책의 닫힌 작성 경로
 
 [계약·구현](../../design/runtime-cri-policy-authoring-v0534.md)/[로컬·실제 읽기 검증](../../evidence/runtime-cri-policy-authoring-v0534-2026-10-11.json).
 기준 `237dee1` / schema062다. 독립 runtime 잔여 필드 dict를 원래 opaque bytes로 작성하는 `runtime_cri_policy.sandbox_policy/create_policy`를 제품 Python 패키지에 추가했다. 미래 full RPC/member/CID/program을 만들거나 전송0이다.

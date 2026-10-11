@@ -33,6 +33,25 @@ def check(value):
         raise SandboxRPCError()
 
 
+def _annotation_policy(capture, request, approval):
+    """Same original deferred execution policy, never borrowed CRI custody."""
+    from gpu_platform_evidence import canonical
+    from gpu_platform_evidence.runtime_kubelet_annotations import policy
+
+    from gpu_platform_agent.runtime_host_cri_custody import OriginalHostCRICapture
+
+    check(type(capture) is OriginalHostCRICapture)
+    capture.current()
+    frame = capture.frame
+    check(frame.deferred_run() and frame.deferred_create())
+    policy(approval)
+    result = canonical(approval)
+    check(canonical(frame.value["rpc"].get("kubelet_annotations")) == result)
+    frame.check_deferred_run(request)  # Same independently approved opaque/member.
+    capture.current()
+    return result
+
+
 @dataclass(frozen=True, repr=False)
 class DaemonGRPCSocketPin:
     """Private original daemon socket metadata, NOT same-wire peer proof."""
@@ -93,6 +112,7 @@ class OriginalSandboxRPC:
         deferred_create=False,
         cri_capture=None,
         received_request=None,
+        kubelet_annotations=None,
     ):
         self.pid, self.closed, self.attempted = os.getpid(), False, False
         self.lock = threading.Lock()  # One attempt only, never held by source callbacks.
@@ -129,6 +149,14 @@ class OriginalSandboxRPC:
                 or incoming_request(received_request, "RunPodSandboxRequest") == request
             )
             self.cri_capture, self.received_request = cri_capture, received_request
+            self.kubelet_annotations = None
+            if kubelet_annotations is not None:
+                # Only the original authenticated, received deferred first Run
+                # can opt in, never the CPU-only/full-request legacy caller.
+                check(deferred_create and cri_capture is not None and received_request is not None)
+                self.kubelet_annotations = _annotation_policy(
+                    cri_capture, request, kubelet_annotations
+                )
             if deferred_create:
                 check(container_template is None and application_image is not None)
                 check(
@@ -195,6 +223,7 @@ class OriginalSandboxRPC:
             self.deferred_create,
             self.cri_capture,
             self.received_request,
+            self.kubelet_annotations,
             self.path,
             self.parent_pin,
             self.socket_pin,
@@ -271,7 +300,17 @@ class OriginalSandboxRPC:
                         pod = decode_json(before, "original pre-store Pod")
                         if self.deferred_create:
                             validate_sandbox_request(
-                                self.target, preparation.prepared, pod, self.request
+                                self.target,
+                                preparation.prepared,
+                                pod,
+                                self.request,
+                                kubelet_annotations=(
+                                    decode_json(
+                                        self.kubelet_annotations, "kubelet annotation policy"
+                                    )
+                                    if self.kubelet_annotations is not None
+                                    else None
+                                ),
                             )
                             check(self.application_image is not None)
                             self.application_image.current()
@@ -291,6 +330,13 @@ class OriginalSandboxRPC:
                                 ),
                                 api=preparation.graph.upstream,
                                 application_image=self.application_image,
+                                kubelet_annotations=(
+                                    decode_json(
+                                        self.kubelet_annotations, "kubelet annotation policy"
+                                    )
+                                    if self.kubelet_annotations is not None
+                                    else None
+                                ),
                             )
                         after = preparation.before_store(self.pod_name)
                         check(type(after) is bytes)

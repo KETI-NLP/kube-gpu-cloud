@@ -126,6 +126,32 @@ def caller(values):
     return module.OriginalSandboxRPC(**values)
 
 
+@pytest.mark.parametrize(
+    "approval",
+    [
+        None,
+        {},
+        {"profile": "foreign"},
+        {"profile": "gpu-platform-kubelet-api-local-annotations/v1"},
+    ],
+)
+def test_annotation_opt_in_never_upgrades_original_CPU_legacy_without_custody(setup, approval):
+    with (
+        original(setup) as (obj, root, _owner),
+        server(obj, root, lambda *_args: pytest.fail("unexpected RPC")) as (values, _path),
+    ):
+        if approval is None:
+            # Original default remains exact; caller-owned policy isn't mutated.
+            rpc = caller(values)
+            assert rpc.kubelet_annotations is None
+            rpc.close()
+        else:
+            values["kubelet_annotations"] = approval
+            with pytest.raises(module.SandboxRPCError):
+                caller(values)
+        assert not obj.plan.attempted
+
+
 def test_original_response_requires_independent_source_and_worker_restart_keeps_attempt(setup):
     s = setup
     with (

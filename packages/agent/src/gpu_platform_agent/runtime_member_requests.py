@@ -47,7 +47,7 @@ def pod_view(pod):
     )
 
 
-def validate_sandbox_request(target, prepared, pod, sandbox_raw):
+def validate_sandbox_request(target, prepared, pod, sandbox_raw, *, kubelet_annotations=None):
     """Same central/current Pod projection BEFORE CPU Run; no future Create.
 
     Caller holds the original graph/creation lease and independently validates
@@ -97,7 +97,16 @@ def validate_sandbox_request(target, prepared, pod, sandbox_raw):
             "io.kubernetes.pod.uid": m["uid"],
         }
         check(dict(sandbox.config.labels) == m.get("labels", {}) | identity)
-        check(dict(sandbox.config.annotations) == m.get("annotations", {}))
+        annotations, current = dict(sandbox.config.annotations), m.get("annotations", {})
+        if kubelet_annotations is not None:
+            from gpu_platform_evidence.runtime_kubelet_annotations import (
+                api_annotations,
+                runtime_annotations,
+            )
+
+            annotations = runtime_annotations(annotations, kubelet_annotations)
+            current = api_annotations(current, kubelet_annotations)
+        check(annotations == current)
         return member, m, spec, expected, container, approved, runtime, sandbox, identity
     except Exception:
         raise RuntimeMemberRequestError() from None
@@ -113,6 +122,7 @@ def validate_requests(
     *,
     api,
     application_image=None,
+    kubelet_annotations=None,
 ):
     """Only AFTER the SAME original graph/preparation validates this Pod.
 
@@ -121,7 +131,9 @@ def validate_requests(
     """
     try:
         member, m, spec, expected, container, approved, runtime, sandbox, identity = (
-            validate_sandbox_request(target, prepared, pod, sandbox_raw)
+            validate_sandbox_request(
+                target, prepared, pod, sandbox_raw, kubelet_annotations=kubelet_annotations
+            )
         )
         create = create_template(
             template_raw,
