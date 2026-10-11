@@ -157,18 +157,24 @@ def _rpc_policy(target, raw):
     )
 
 
-def _rpc_inputs(rpc, *, pod_uid, device_uuids=None):
+def _rpc_inputs(rpc, *, pod_uid, device_uuids=None, identity_pending=False):
     """Pure original RPC policy checks; no member lookup, file or native I/O.
 
     A caller-selected Pod UID is only a deny-only declaration here. Actual
     central/graph and effect-time checks still bind the original member later.
     """
     try:
+        check(type(identity_pending) is bool)
+        if identity_pending:
+            check(pod_uid is None and "pod_name" not in rpc)
+            check(rpc.get("sandbox_mode") == DEFERRED_RUN)
+            check(rpc.get("create_mode") == DEFERRED_CREATE)
         deferred = "create_mode" in rpc
         deferred_run = "sandbox_mode" in rpc
         shape(
             rpc,
-            "path parent_pin pod_name timeout "
+            "path parent_pin timeout "
+            + ("" if identity_pending else "pod_name ")
             + (
                 "sandbox_mode sandbox_opaque_base64 "
                 if deferred_run
@@ -219,11 +225,16 @@ def _rpc_inputs(rpc, *, pod_uid, device_uuids=None):
             wires.append((template_raw, "create_template_sha256"))
         if "termination_mount" in rpc:
             from gpu_platform_agent.runtime_host_cri_custody import PROFILE as CRI_CUSTODY
-            from gpu_platform_agent.runtime_termination_mount import residue
+            from gpu_platform_agent.runtime_termination_mount import approved_residue, residue
 
             check(deferred and rpc.get("request_custody") == CRI_CUSTODY)
             approved = _opaque(rpc["create_opaque_base64"])
-            check(residue(approved, rpc["termination_mount"], pod_uid, approved=True) == approved)
+            normalized = (
+                approved_residue(approved, rpc["termination_mount"])
+                if identity_pending
+                else residue(approved, rpc["termination_mount"], pod_uid, approved=True)
+            )
+            check(normalized == approved)
         if "cdi_annotations" in rpc:
             from gpu_platform_agent.runtime_cdi_annotations import declaration as cdi_policy
             from gpu_platform_agent.runtime_host_cri_custody import PROFILE as CRI_CUSTODY
@@ -234,7 +245,7 @@ def _rpc_inputs(rpc, *, pod_uid, device_uuids=None):
             assert raw is not None
             sha(rpc[name])
             check(hashlib.sha256(raw).hexdigest() == rpc[name])
-        if deferred_run:
+        if deferred_run and not identity_pending:
             from gpu_platform_agent.runtime_member_graph import name as pod_name
 
             pod_name(rpc["pod_name"])
@@ -243,7 +254,7 @@ def _rpc_inputs(rpc, *, pod_uid, device_uuids=None):
         raise GPUHostExecutionError() from None
 
 
-def _independent_inputs(value, *, pod_uid):
+def _independent_inputs(value, *, pod_uid, identity_pending=False):
     """Same static checks before member resolution, without a fabricated target.
 
     Caller supplies a detached, shape-checked declaration/resource plan. This
@@ -362,7 +373,10 @@ def _independent_inputs(value, *, pod_uid):
     check(majors == sorted(set(majors)))
     rpc = value["rpc"]
     sandbox_raw, template_raw, deferred_run, deferred = _rpc_inputs(
-        rpc, pod_uid=pod_uid, device_uuids=value["allocation_plan"]["device_uuids"]
+        rpc,
+        pod_uid=pod_uid,
+        device_uuids=value["allocation_plan"]["device_uuids"],
+        identity_pending=identity_pending,
     )
     return mapping, sandbox_raw, template_raw, deferred_run, deferred
 

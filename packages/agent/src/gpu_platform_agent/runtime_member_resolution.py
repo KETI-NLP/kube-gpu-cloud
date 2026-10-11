@@ -36,6 +36,20 @@ PLAN_FIELDS = "allocation_id device_uuids gpu cpu memory"
 
 
 def declaration(value):
+    return _declaration(value, identity_pending=False)
+
+
+def independent_declaration(value):
+    """Deny-only preparation without selector/Pod name; no runtime accepts this.
+
+    No member lookup, generated/future identity, binding/attempt/time or IO.
+    Completing with an actual selector still uses the original declaration and
+    all central/graph/effect-time checks. Bound/Owned decoders are unchanged.
+    """
+    return _declaration(value, identity_pending=True)
+
+
+def _declaration(value, *, identity_pending):
     value = json.loads(canonical(value))
     check(type(value) is dict and len(canonical(value)) <= 1048576)
     check(value.get("profile") == PROFILE)
@@ -43,7 +57,8 @@ def declaration(value):
     check(bound in {EXECUTION_PROFILE, INFRASTRUCTURE_PROFILE, RELEASE_PROFILE})
     shape(
         value,
-        "profile bound_profile member_selector allocation_plan source permission kubernetes native sandbox gpu network caller rpc protected_majors"
+        "profile bound_profile allocation_plan source permission kubernetes native sandbox gpu network caller rpc protected_majors"
+        + ("" if identity_pending else " member_selector")
         + (" infrastructure" if bound in {INFRASTRUCTURE_PROFILE, RELEASE_PROFILE} else "")
         + (" driver release_sources" if bound == RELEASE_PROFILE else "")
         + (" sandbox_member_fields" if "sandbox_member_fields" in value else "")
@@ -51,7 +66,8 @@ def declaration(value):
         # The only optional authoring recipe resolves before writable startup.
         # Full bound execution never accepts this field.
     )
-    contract.selector(value["member_selector"])
+    if not identity_pending:
+        contract.selector(value["member_selector"])
     shape(value["allocation_plan"], PLAN_FIELDS)
     allocation.resource_plan(value["allocation_plan"])
     rpc = value["rpc"]
@@ -59,7 +75,11 @@ def declaration(value):
     from gpu_platform_agent.runtime_host_cri_custody import PROFILE as CUSTODY_PROFILE
 
     check(rpc.get("request_custody") == CUSTODY_PROFILE)
-    mapping, *_ = _independent_inputs(value, pod_uid=value["member_selector"]["pod_uid"])
+    mapping, *_ = (
+        _independent_inputs(value, pod_uid=None, identity_pending=True)
+        if identity_pending
+        else _independent_inputs(value, pod_uid=value["member_selector"]["pod_uid"])
+    )
     # SAME original caller predicate only for NEW member resolution. Keep the
     # shared bound/Owned decoder unchanged: metadata recovery is not admission.
     from gpu_platform_agent.runtime_cri_peer import _caller_policy
@@ -81,10 +101,11 @@ def declaration(value):
             base64.b64decode(rpc["create_opaque_base64"]),
             rpc.get("termination_mount"),
         )
-    selector = value["member_selector"]
     scope = asdict(mapping.scope)
-    check(scope == {key: selector[key] for key in scope})
-    check(value["kubernetes"]["cluster_uid"] == selector["cluster_uid"])
+    if not identity_pending:
+        selector = value["member_selector"]
+        check(scope == {key: selector[key] for key in scope})
+    check(value["kubernetes"]["cluster_uid"] == scope["cluster_uid"])
     if bound in {INFRASTRUCTURE_PROFILE, RELEASE_PROFILE}:
         from gpu_platform_evidence.runtime_gpu_infrastructure import declaration as participants
 

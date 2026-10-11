@@ -20,7 +20,11 @@ from gpu_platform_agent.runtime_cri import CRINativeOptions
 from gpu_platform_agent.runtime_cri_options import native_options
 from gpu_platform_agent.runtime_daemon_process import runtime_handler_options
 from gpu_platform_agent.runtime_gpu_host_execution import _bytes, check
-from gpu_platform_agent.runtime_member_resolution import PROFILE, declaration
+from gpu_platform_agent.runtime_member_resolution import (
+    PROFILE,
+    declaration,
+    independent_declaration,
+)
 
 
 def compile_member(value, *, sandbox_config, create_config, runtime_config, prefix, handler):
@@ -29,6 +33,19 @@ def compile_member(value, *, sandbox_config, create_config, runtime_config, pref
     The operator supplies every selector/source/layout/caller/recipe/flag. No
     defaults, UID/group/deadline/CID/authority or inferred permissions are made.
     """
+    return declaration(
+        _compile_policies(
+            value,
+            sandbox_config=sandbox_config,
+            create_config=create_config,
+            runtime_config=runtime_config,
+            prefix=prefix,
+            handler=handler,
+        )
+    )
+
+
+def _compile_policies(value, *, sandbox_config, create_config, runtime_config, prefix, handler):
     raw = canonical(value)
     check(len(raw) <= 1048576)
     value = json.loads(raw)
@@ -51,10 +68,48 @@ def compile_member(value, *, sandbox_config, create_config, runtime_config, pref
         section[key] = base64.b64encode(wire).decode()
     # Existing prelookup independent checks, both recipes, exact opaque/CDI,
     # source/layout/caller/native/driver/release and graph association shapes.
-    return declaration(value)
+    return value
 
 
-def publish(template, output):
+def _template(document):
+    raw = canonical(document)
+    check(len(raw) <= 16 * 1048576)
+    document = json.loads(raw)
+    shape(document, "execution sandbox_config create_config runtime_config_base64 prefix handler")
+    args = {k: v for k, v in document.items() if k not in {"execution", "runtime_config_base64"}}
+    args["runtime_config"] = _bytes(document["runtime_config_base64"], 1048576)
+    return document, args
+
+
+def prepare_template(document):
+    """Validate all independent inputs BEFORE reserve without invented identities.
+
+    Publish the SAME detached operator template with its four explicit empty
+    slots, no selector and no Pod name. It is NOT a runtime declaration: normal
+    declaration/startup/Owned readers reject it. No cached validation or grant
+    is trusted when an actual member is attached later.
+    """
+    document, args = _template(document)
+    independent_declaration(_compile_policies(document["execution"], **args))
+    return document
+
+
+def complete_template(document, member):
+    """Attach only the actual selector/name, then recompile/recheck everything.
+
+    This local export is still not current admission. Existing resolution and
+    graph/permission/native checks authenticate the actual member at startup.
+    """
+    document = prepare_template(document)
+    member = json.loads(canonical(member))
+    shape(member, "member_selector pod_name")
+    document["execution"]["member_selector"] = member["member_selector"]
+    document["execution"]["rpc"]["pod_name"] = member["pod_name"]
+    document, args = _template(document)
+    return compile_member(document["execution"], **args)
+
+
+def publish(template, output, *, prepare=False, member=None):
     """Original private FD custody and existing atomic export; never overwrite.
 
     This writes an unbound operator artifact only, not a journal or authority.
@@ -66,6 +121,7 @@ def publish(template, output):
     from gpu_platform_agent.scoped_runc import DirectoryPin, opened, path_parts
     from gpu_platform_agent.strict_json import decode_json
 
+    check(type(prepare) is bool and not (prepare and member is not None))
     path_parts(output)
     parent, leaf = output.rsplit("/", 1)
     with ExitStack() as stack:
@@ -73,17 +129,14 @@ def publish(template, output):
         document = decode_json(
             custody.retain(template, 16 * 1048576), "independent member template"
         )
-        shape(
-            document, "execution sandbox_config create_config runtime_config_base64 prefix handler"
-        )
-        result = compile_member(
-            document["execution"],
-            sandbox_config=document["sandbox_config"],
-            create_config=document["create_config"],
-            runtime_config=_bytes(document["runtime_config_base64"], 1048576),
-            prefix=document["prefix"],
-            handler=document["handler"],
-        )
+        if prepare:
+            result = prepare_template(document)
+        elif member is not None:
+            selected = decode_json(custody.retain(member, 32768), "actual member selector")
+            result = complete_template(document, selected)
+        else:
+            document, args = _template(document)
+            result = compile_member(document["execution"], **args)
         raw = canonical(result)
         fd = stack.enter_context(opened(parent, directory=True))
         info = os.fstat(fd)
@@ -102,16 +155,22 @@ def publish(template, output):
         # Stable original parent FD prevents pathname replacement redirection.
         write_new("/proc/self/fd/" + str(fd) + "/" + leaf, raw)
         current()
-        return dict(sha256=hashlib.sha256(raw).hexdigest(), bytes=len(raw), published=True)
+        result = dict(sha256=hashlib.sha256(raw).hexdigest(), bytes=len(raw), published=True)
+        if prepare:
+            result["member_identity_pending"] = True
+        return result
 
 
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--template", required=True)
     parser.add_argument("--output", required=True)
+    stage = parser.add_mutually_exclusive_group()
+    stage.add_argument("--prepare", action="store_true")
+    stage.add_argument("--member", help="Private actual member_selector/pod_name file")
     args = parser.parse_args(argv)
     try:
-        result = publish(args.template, args.output)
+        result = publish(args.template, args.output, prepare=args.prepare, member=args.member)
     except Exception:
         # Do not echo private declarations/config/env/paths or partial bytes.
         print(json.dumps(dict(error="RuntimeIndependentMemberCompilationFailed")))

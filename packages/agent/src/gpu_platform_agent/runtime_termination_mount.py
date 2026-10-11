@@ -47,22 +47,36 @@ def declaration(value):
 
 def residue(raw, policy, pod_uid, *, approved=False):
     """Pure one-field rule, not adoption of incoming remaining opaque bytes."""
-    policy = declaration(policy)
     uuid(pod_uid)
     check(type(approved) is bool)
+    if approved:
+        return approved_residue(raw, policy)
+    policy = declaration(policy)
     normalized = message("CreateContainerRequest").FromString(create_opaque(raw))
     mounts = [m for m in normalized.config.mounts if m.container_path == DESTINATION]
     check(len(mounts) == 1)
     mount = mounts[0]
     check(not mount.readonly and not mount.recursive_read_only)
-    if approved:
-        check(mount.host_path == "")  # Policy residue only, NEVER sent as a Create.
-    else:
-        path_parts(mount.host_path)
-        parent, leaf = mount.host_path.rsplit("/", 1)
-        check(parent == policy["pods_directory"] + "/" + pod_uid + "/containers/engine")
-        check(re.fullmatch(r"[0-9a-f]{8}", leaf))
-        mount.ClearField("host_path")
+    path_parts(mount.host_path)
+    parent, leaf = mount.host_path.rsplit("/", 1)
+    check(parent == policy["pods_directory"] + "/" + pod_uid + "/containers/engine")
+    check(re.fullmatch(r"[0-9a-f]{8}", leaf))
+    mount.ClearField("host_path")
+    return normalized.SerializeToString(deterministic=True)
+
+
+def approved_residue(raw, policy):
+    """Independent blank-path policy before a Pod exists; NEVER an actual Create.
+
+    Keep the original Pod-bound residue entry strict. No placeholder Pod UUID,
+    path derivation, I/O or accepted incoming mount is needed for preparation.
+    """
+    declaration(policy)
+    normalized = message("CreateContainerRequest").FromString(create_opaque(raw))
+    mounts = [m for m in normalized.config.mounts if m.container_path == DESTINATION]
+    check(len(mounts) == 1)
+    mount = mounts[0]
+    check(not mount.readonly and not mount.recursive_read_only and mount.host_path == "")
     return normalized.SerializeToString(deterministic=True)
 
 
