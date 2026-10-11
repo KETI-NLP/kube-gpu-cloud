@@ -24,11 +24,12 @@ if __package__ in (None, ""):
     sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 from gpu_platform.adapters.serving_gateway_network import policies as gateway_policies  # noqa: E402
+from gpu_platform.adapters.serving_webhooks import selects  # noqa: E402
 from gpu_platform.adapters.user_lws import DIGEST, compile_user_group  # noqa: E402
 from gpu_platform.adapters.user_lws_runtime import isolated_network_policy  # noqa: E402
 from gpu_platform_agent.scoped_runc import file_bytes, opened  # noqa: E402
 from gpu_platform_agent.strict_json import decode_json  # noqa: E402
-from gpu_platform_client.client import Client  # noqa: E402
+from gpu_platform_client.client import ApiError, Client  # noqa: E402
 from gpu_platform_contracts.planning import canonical  # noqa: E402
 from gpu_platform_contracts.serving_gateway import (  # noqa: E402
     UserServingControlRoute,
@@ -108,6 +109,52 @@ def bind_route(group, draft, policy, route_pins, *, now):
             ).isoformat(),
         }
     ).model_dump(mode="json")
+
+
+def check_webhook_namespace(api, runtime, route_pins, save):
+    """Read-only known namespace/rules gate BEFORE reserving anything.
+
+    No future group, manifest or Pod label is invented. Object selection and
+    full live coverage remain the existing server's post-prepare checks.
+    """
+    ref = runtime["namespace"]
+    namespace = api.request("GET", "/api/v1/namespaces/" + ref["name"])
+    meta = namespace["metadata"]
+    check(meta["uid"] == ref["uid"] and not meta.get("deletionTimestamp"))
+    check(namespace["status"]["phase"] == "Active")
+    save("webhook-namespace", namespace)
+    for pin in route_pins["lws_webhooks"]:
+        plural = (
+            "mutatingwebhookconfigurations"
+            if pin["kind"] == "MutatingWebhookConfiguration"
+            else "validatingwebhookconfigurations"
+        )
+        row = api.request(
+            "GET", "/apis/admissionregistration.k8s.io/v1/" + plural + "/" + pin["object"]["name"]
+        )
+        metadata = row["metadata"]
+        check(row["apiVersion"] == "admissionregistration.k8s.io/v1" and row["kind"] == pin["kind"])
+        check(metadata["uid"] == pin["object"]["uid"] and metadata["name"] == pin["object"]["name"])
+        check(not metadata.get("deletionTimestamp"))
+        check(hashlib.sha256(canonical(row["webhooks"])).hexdigest() == pin["webhooks_sha256"])
+        save("webhook-" + pin["kind"], row)
+        for group, resource in (("leaderworkerset.x-k8s.io", "leaderworkersets"), ("", "pods")):
+            check(
+                any(
+                    w.get("failurePolicy", "Fail") == "Fail"
+                    and not w.get("matchConditions")
+                    and selects(w.get("namespaceSelector", {}), meta.get("labels", {}))
+                    and any(
+                        any(op in rule.get("operations", []) for op in ("CREATE", "*"))
+                        and any(g in rule.get("apiGroups", []) for g in (group, "*"))
+                        and any(v in rule.get("apiVersions", []) for v in ("v1", "*"))
+                        and any(r in rule.get("resources", []) for r in (resource, "*", "*/*"))
+                        and rule.get("scope", "*") in {"Namespaced", "*"}
+                        for rule in w.get("rules", [])
+                    )
+                    for w in row["webhooks"]
+                )
+            )
 
 
 def prepare_network(api, group, route_pins, policy_hashes, save, clock):
@@ -257,6 +304,11 @@ def admit(
         check(row["state"] == "Draft" and row["revision"] == revision and row["plan"] == plan)
         check(all(str(row[k]) == route_pins[k] for k in ("tenant_id", "project_id", "pool_id")))
         check(owner.user_serving_spec(deployment_id)["draft"] == draft)
+        placement = operator.user_serving_placement(deployment_id, profile_id)
+        check(placement["profile_id"] == profile_id and placement["deployment_id"] == deployment_id)
+        check(placement["active"] is True)
+        stage = "webhook-preflight"
+        check_webhook_namespace(network, placement["profile"]["runtime"], route_pins, save)
         save(
             "preflight",
             {
@@ -330,9 +382,23 @@ def admit(
         }
         save("complete", result)
         return result
-    except BaseException:
+    except BaseException as error:
         # No remote messages/tokens in diagnostics; the intent may have committed.
-        save("stopped", {"stage": stage, "automatic_retry": False, "automatic_release": False})
+        stopped = {"stage": stage, "automatic_retry": False, "automatic_release": False}
+        if isinstance(error, ApiError) and type(error.status) is int and 100 <= error.status <= 599:
+            stopped["http_status"] = error.status
+            # Only known local constants; arbitrary remote error strings are secrets-untrusted.
+            if error.code in {
+                "UserServingWebhookChanged",
+                "UserServingDependenciesInvalid",
+                "UserServingRouteExpired",
+                "UserServingAlreadyStarted",
+                "UserServingCatalogUnavailable",
+                "RevisionMismatch",
+                "PermissionRevoked",
+            }:
+                stopped["problem_code"] = error.code
+        save("stopped", stopped)
         raise
 
 

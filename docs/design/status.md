@@ -1,4 +1,16 @@
-# v0.573 현재 — 최초 checked 전환·원래 manager·최소 원복 연결
+# v0.574 현재 — 실제 첫 admission과 LWS namespace 적용 범위 보정
+
+[계약·실제 영향](user-serving-webhook-namespace-preflight-v0574.md)/[검증](../evidence/user-serving-webhook-namespace-preflight-v0574-2026-10-12.json). 기준 `6b298af` / schema062. 양 노드 fresh original FD/manager/primary·native TLS SSR/SSAR22·GET5·current를 예약 전에 유지했다. 실제 reserve→prepare→원래 정책 UID/RV CAS 뒤 route가 거절돼 start0이다. 기존 pilot webhook의 UID/hash는 같지만 신규 실행 namespace에 selector 표지가 없음을 확인했고, **해당 namespace 한 개**에 `gpu-platform.dev/serving-test=true`를 UID/RV/labels CAS로 연결했다. 공용 webhook/RBAC/PSA/quota/host/GPU 조건 완화0이다. 같은 installed catalog의 의존 GET24·새 namespace preflight GET3을 수용하되 만료 group의 진단을 현재 admission 권위로 취급하지 않는다.
+
+운영 script는 공식 등록 placement의 `active` 및 알려진 namespace UID/Active·webhook UID/hash/namespace/CREATE rules를 **reserve 전에** 검사한다. 미래 UID/manifest·새 권위/회계기0이며 실제 object selection/full coverage/current/CAS는 기존 서버가 재검사한다. HTTP 정수 status/로컬 allowlist code만 기록하고 원격 message/미지 code/비밀을 제외한다. file-only placement로 조용히 fallback하지 않는다.
+
+최종 관련12파일 **323 수집/실행/통과**(신규10·JUnit645.978초·동일 source/collection-JUnit exact·fail/error/skip0·경고2), 전체578파일 **16,597 수집만/전수 실행0**이다. 예비50의24/26실패 두 차례·49/1 TEST 기대 오류·source drift 관련322/1은 보존하며 최종 합산0이다. 자체 /tmp PG 종료·직전42증거/private6833·현재source1531 중 기존2파일 외 불변·native70/SQL·lock63/원본11/frozen45/서명 이력·설치570/payload706/image523을 보존했다.
+
+실제 기존 worker의 **durable unissued** 검사로 group Stopped·배포 Stopped4·Ready Create1→Cancelled/epoch1·발행0·예약2/hold2 Released를 API/native DB TLS READ ONLY에서 확인했다. Unknown timeout/SQL 강제 해제0·authority/usage/ledger/route/start0이다. owner stop 도구는 이미 Stopped라 POST 전에 거절됐다. 원래 frame2 정상 close/FD 종료/namespace 복원/격리 자격 정리, 독립 old kubelet/config 불변·drop-in 부재·native-root pin/empty와 원래 UID/RV CPU Pod2/정책2·자체 admission 정책1 정리를 확인했다. 표지·원문/키/route plan·empty root·중앙 불변 이력은 보존한다. 실제 checked activation/signal/whole/SELF/GPU/LWS Create·source CAS/회전0이며 물리 반환/비영 정산 완료가 아니다.
+
+**다음 개발·시험:** P1-O3 같은 설치/source/scope를 재사용해 **새 공식 Draft/현재 placement**를 구성한다(기존 Draft는 Stopped4·재예약/폐쇄 owner 채택0). 새 preflight와 예약 전 fresh original FD/자격 수명→actual Submitted LWS/Pod UID bind→checked 전환·독립 fresh pidfd/whole/GPU·원래 실패 원복→독립 allocation/fence/raw/headACK/재전송/current·적격 반환·기존 비영 정산/실제 다중 노드 학습·추론→같은 설치 P2 공식 사용자/복구→P3 운영/RC/최종 전수다. 표지/공급/metadata 준비 반복·같은 승인 재질의0이다. **첫 배포판과 실제 GPU·반환·정산은 미완료**다.
+
+# v0.573 이력 — 최초 checked 전환·원래 manager·최소 원복 연결
 
 [구현·운영 계약](runtime-first-kubelet-driver-v0573.md)/[검증](../evidence/runtime-first-kubelet-driver-v0573-2026-10-12.json). 기준 `b0ee803` / schema062. 신뢰된 같은 live installer의 원래 custody/primary/kubelet을 빌려 기존 checked activation→fresh pidfd handoff→원래 whole manager→최소 원복·별도 정상 Ready 확인을 연결했다. dirfd 독점/fsync 원문과 같은 private FD를 보유하며, 응답 유실 후 재시작·metadata 채택0이다. 옛 FD 소실은 새 기동을 막지만 같은 frame의 원래 frontend 종료/최소 원복을 막지 않는다. 기존 중앙 current/CAS/멱등성/불변 이력/원자 usage·release/원장/Credit는 변경0이다.
 

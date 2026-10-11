@@ -13,12 +13,14 @@ from fastapi.testclient import TestClient
 from gpu_platform.adapters.lws_runtime import DIGEST
 from gpu_platform.adapters.postgres.bootstrap import ALICE
 from gpu_platform.adapters.user_serving_catalog import RegisteredUserLwsRuntime, UserServingCatalog
+from gpu_platform.application.serving_placements import ServingPlacementService
 from gpu_platform.application.user_serving_routes import RegisteredUserServingWorker
 from gpu_platform.transport.api import create_app
 from gpu_platform_client.client import ApiError, Client
 from gpu_platform_contracts.planning import canonical
 from test_quota_accounting import query
 from test_serving_groups import bound, group_row
+from test_serving_placement_registry import transport_identity
 from test_user_lws_runtime import configured
 from test_user_serving import create, draft
 from test_user_submissions import configure_credit, installed, policy
@@ -87,6 +89,15 @@ def admission_case(h):
         "runtime": runtime,
     }
     catalog = UserServingCatalog({b["cluster_uid"]: api}, placements=[profile], uow=h.db.uow)
+    transport_identity(api)  # Synthetic transport descriptor, never real authority.
+    ServingPlacementService(h.db.uow, catalog).publish(
+        h.operator,
+        row["id"],
+        profile["profile_id"],
+        {"profile": profile, "reason": "fixture registered first-admission placement"},
+        0,
+        "admission-fixture-placement",
+    )
     engine = RegisteredUserLwsRuntime(h.db.uow, catalog)
     worker = RegisteredUserServingWorker(h.db.uow, engine, authority=engine)
     app = create_app(
@@ -348,16 +359,113 @@ def test_registration_race_keeps_server_cas(h, journey):
     assert not query(h, "SELECT * FROM control.user_serving_starts")
 
 
+@pytest.mark.parametrize(
+    "change",
+    [
+        "namespace-selector",
+        "namespace-uid",
+        "webhook-uid",
+        "hash",
+        "ignore",
+        "conditions",
+        "no-create",
+    ],
+)
+def test_webhook_namespace_preflight_rejects_before_any_reservation(h, journey, change):
+    api, route = journey.case[2], journey.case[3]
+    namespace = api.objects["/api/v1/namespaces/" + journey.case[1]["runtime"]["namespace"]["name"]]
+    pin = route["lws_webhooks"][0]
+    webhook = api.objects[
+        "/apis/admissionregistration.k8s.io/v1/mutatingwebhookconfigurations/"
+        + pin["object"]["name"]
+    ]
+    if change == "namespace-uid":
+        namespace["metadata"]["uid"] = str(uuid4())
+    elif change == "webhook-uid":
+        webhook["metadata"]["uid"] = str(uuid4())
+    else:
+        w = webhook["webhooks"][0]
+        if change == "namespace-selector":
+            w["namespaceSelector"] = {"matchLabels": {"gpu-platform.dev/serving-test": "true"}}
+        elif change == "hash":
+            w["name"] = "changed.example.com"
+        elif change == "ignore":
+            w["failurePolicy"] = "Ignore"
+        elif change == "conditions":
+            w["matchConditions"] = [{"name": "subset", "expression": "false"}]
+        else:
+            w["rules"][0]["operations"] = ["UPDATE"]
+        if change != "hash":
+            pin["webhooks_sha256"] = hashlib.sha256(canonical(webhook["webhooks"])).hexdigest()
+    with pytest.raises(ValueError):
+        journey.run()
+    assert not posts(journey)
+    assert not query(h, "SELECT * FROM control.credit_holds")
+    assert not query(h, "SELECT * FROM control.serving_groups")
+    stopped = json.loads((journey.output / "stopped.json").read_bytes())
+    assert stopped == {
+        "stage": "webhook-preflight",
+        "automatic_retry": False,
+        "automatic_release": False,
+    }
+
+
+def test_namespace_selection_preflight_is_not_cached_launch_authority(h, journey):
+    def revoke_selection(request):
+        if request.method == "POST" and request.url.path.endswith("/route"):
+            pin = journey.case[3]["lws_webhooks"][0]
+            row = journey.case[2].objects[
+                "/apis/admissionregistration.k8s.io/v1/mutatingwebhookconfigurations/"
+                + pin["object"]["name"]
+            ]
+            row["webhooks"][0]["namespaceSelector"] = {"matchLabels": {"new-selection": "true"}}
+
+    journey.before = revoke_selection
+    with pytest.raises(ApiError):
+        journey.run()
+    assert len(posts(journey)) == 3
+    assert not journey.case[4].once()
+    assert query(h, "SELECT * FROM control.credit_holds WHERE state='Held'")
+    assert not query(h, "SELECT * FROM control.user_serving_starts")
+    stopped = json.loads((journey.output / "stopped.json").read_bytes())
+    assert stopped["http_status"] == 409 and stopped["problem_code"] == "UserServingWebhookChanged"
+
+
+@pytest.mark.parametrize(
+    "code,recorded", [("UserServingWebhookChanged", True), ("unknown-secret-error", False)]
+)
+def test_api_failure_diagnostic_never_copies_remote_message_or_unknown_code(
+    h, journey, code, recorded
+):
+    def fail(method, path, **kwargs):
+        raise ApiError(409, code, h.token)
+
+    journey.network.request = fail
+    with pytest.raises(ApiError):
+        journey.run()
+    raw = (journey.output / "stopped.json").read_bytes()
+    stopped = json.loads(raw)
+    assert stopped["http_status"] == 409
+    assert ("problem_code" in stopped) is recorded
+    assert h.token.encode() not in raw
+    if not recorded:
+        assert code.encode() not in raw
+    assert not posts(journey)
+    assert not query(h, "SELECT * FROM control.credit_holds")
+
+
 @pytest.mark.parametrize("fault", ["uid", "namespace", "hash", "race", "lost"])
 def test_network_policy_scope_cas_and_uncertainty(h, journey, fault):
     journey.network_fault = fault
     changes = {"policy_hashes": {"network_policy": "f" * 64}} if fault == "hash" else {}
     with pytest.raises((ValueError, ApiError, httpx.ReadError)):
         journey.run(**changes)
-    assert len(posts(journey)) == 2
+    assert len(posts(journey)) == (0 if fault == "namespace" else 2)
     patches = [p for m, p in journey.network_calls if m == "PATCH"]
     assert len(patches) == (1 if fault in {"race", "lost"} else 0)
-    assert query(h, "SELECT * FROM control.credit_holds WHERE state='Held'")
+    assert bool(query(h, "SELECT * FROM control.credit_holds WHERE state='Held'")) is (
+        fault != "namespace"
+    )
     assert not query(h, "SELECT * FROM control.user_serving_starts")
     assert not query(h, "SELECT * FROM control.usage_intervals")
 
