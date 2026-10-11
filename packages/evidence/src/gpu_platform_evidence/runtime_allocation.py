@@ -27,9 +27,8 @@ def _identity(value):
         uuid(value[name])
 
 
-def _resources(value):
-    check(type(value["rank"]) is int and value["rank"] in {0, 1})
-    for name in ("generation", "cpu", "memory"):
+def _device_resources(value):
+    for name in ("cpu", "memory"):
         check(type(value[name]) is int and 0 < value[name] < 2**63)
     devices = value["device_uuids"]
     check(type(devices) is list and 0 < len(devices) <= 256)
@@ -38,6 +37,24 @@ def _resources(value):
     for device in devices:
         uuid(device[4:])
     check(type(value["gpu"]) is int and value["gpu"] == len(devices))
+
+
+def resource_plan(value):
+    """Closed independent resources only, before a current member is resolved.
+
+    No fabricated attempt/generation/time/Pod binding, and never a grant.
+    Full intent validation still checks those original identities later.
+    """
+    shape(value, "allocation_id device_uuids gpu cpu memory")
+    uuid(value["allocation_id"])
+    _device_resources(value)
+    return value
+
+
+def _resources(value):
+    check(type(value["rank"]) is int and value["rank"] in {0, 1})
+    check(type(value["generation"]) is int and 0 < value["generation"] < 2**63)
+    _device_resources(value)
 
 
 def intent_plan(value):

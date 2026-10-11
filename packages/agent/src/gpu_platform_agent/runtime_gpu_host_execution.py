@@ -157,6 +157,74 @@ def _rpc_policy(target, raw):
     )
 
 
+def _rpc_inputs(rpc, *, pod_uid):
+    """Pure original RPC policy checks; no member lookup, file or native I/O.
+
+    A caller-selected Pod UID is only a deny-only declaration here. Actual
+    central/graph and effect-time checks still bind the original member later.
+    """
+    try:
+        deferred = "create_mode" in rpc
+        deferred_run = "sandbox_mode" in rpc
+        shape(
+            rpc,
+            "path parent_pin pod_name timeout "
+            + (
+                "sandbox_mode sandbox_opaque_base64 "
+                if deferred_run
+                else "sandbox_request_base64 sandbox_request_sha256 "
+            )
+            + (
+                "create_mode create_opaque_base64"
+                if deferred
+                else "create_template_base64 create_template_sha256"
+            )
+            + (" request_custody" if "request_custody" in rpc else "")
+            + (" termination_mount" if "termination_mount" in rpc else ""),
+        )
+        if "request_custody" in rpc:
+            from gpu_platform_agent.runtime_host_cri_custody import PROFILE as CRI_CUSTODY
+
+            check(rpc["request_custody"] == CRI_CUSTODY)
+        if deferred_run:
+            from gpu_platform_agent.runtime_host_cri_custody import PROFILE as CRI_CUSTODY
+
+            check(rpc["sandbox_mode"] == DEFERRED_RUN and deferred)
+            check(rpc.get("request_custody") == CRI_CUSTODY)
+            _sandbox_opaque(rpc["sandbox_opaque_base64"])
+        path_parts(rpc["path"])
+        check(len(rpc["path"].encode()) <= 107)
+        _pin(rpc["parent_pin"])
+        check(type(rpc["timeout"]) in {int, float} and 0 < rpc["timeout"] <= 60)
+        sandbox_raw = None if deferred_run else _bytes(rpc["sandbox_request_base64"], MAX_WIRE)
+        wires = [] if deferred_run else [(sandbox_raw, "sandbox_request_sha256")]
+        template_raw = None
+        if deferred:
+            check(rpc["create_mode"] == DEFERRED_CREATE)
+            _opaque(rpc["create_opaque_base64"])
+        else:
+            template_raw = _bytes(rpc["create_template_base64"], MAX_WIRE)
+            wires.append((template_raw, "create_template_sha256"))
+        if "termination_mount" in rpc:
+            from gpu_platform_agent.runtime_host_cri_custody import PROFILE as CRI_CUSTODY
+            from gpu_platform_agent.runtime_termination_mount import residue
+
+            check(deferred and rpc.get("request_custody") == CRI_CUSTODY)
+            approved = _opaque(rpc["create_opaque_base64"])
+            check(residue(approved, rpc["termination_mount"], pod_uid, approved=True) == approved)
+        for raw, name in wires:
+            assert raw is not None
+            sha(rpc[name])
+            check(hashlib.sha256(raw).hexdigest() == rpc[name])
+        if deferred_run:
+            from gpu_platform_agent.runtime_member_graph import name as pod_name
+
+            pod_name(rpc["pod_name"])
+        return sandbox_raw, template_raw, deferred_run, deferred
+    except Exception:
+        raise GPUHostExecutionError() from None
+
+
 def inputs(value):
     """Closed complete declaration detached before ANY writable S1/host IO.
 
@@ -334,60 +402,7 @@ def inputs(value):
         )
         check(majors == sorted(set(majors)))
         rpc = value["rpc"]
-        deferred = "create_mode" in rpc
-        deferred_run = "sandbox_mode" in rpc
-        shape(
-            rpc,
-            "path parent_pin pod_name timeout "
-            + (
-                "sandbox_mode sandbox_opaque_base64 "
-                if deferred_run
-                else "sandbox_request_base64 sandbox_request_sha256 "
-            )
-            + (
-                "create_mode create_opaque_base64"
-                if deferred
-                else "create_template_base64 create_template_sha256"
-            )
-            + (" request_custody" if "request_custody" in rpc else "")
-            + (" termination_mount" if "termination_mount" in rpc else ""),
-        )
-        if "request_custody" in rpc:
-            from gpu_platform_agent.runtime_host_cri_custody import PROFILE as CRI_CUSTODY
-
-            check(rpc["request_custody"] == CRI_CUSTODY)
-        if deferred_run:
-            from gpu_platform_agent.runtime_host_cri_custody import PROFILE as CRI_CUSTODY
-
-            check(rpc["sandbox_mode"] == DEFERRED_RUN and deferred)
-            check(rpc.get("request_custody") == CRI_CUSTODY)
-            _sandbox_opaque(rpc["sandbox_opaque_base64"])
-        path_parts(rpc["path"])
-        check(len(rpc["path"].encode()) <= 107)
-        _pin(rpc["parent_pin"])
-        check(type(rpc["timeout"]) in {int, float} and 0 < rpc["timeout"] <= 60)
-        sandbox_raw = None if deferred_run else _bytes(rpc["sandbox_request_base64"], MAX_WIRE)
-        wires = [] if deferred_run else [(sandbox_raw, "sandbox_request_sha256")]
-        if deferred:
-            check(rpc["create_mode"] == DEFERRED_CREATE)
-            _opaque(rpc["create_opaque_base64"])
-        else:
-            template_raw = _bytes(rpc["create_template_base64"], MAX_WIRE)
-            wires.append((template_raw, "create_template_sha256"))
-        if "termination_mount" in rpc:
-            from gpu_platform_agent.runtime_host_cri_custody import PROFILE as CRI_CUSTODY
-            from gpu_platform_agent.runtime_termination_mount import residue
-
-            check(deferred and rpc.get("request_custody") == CRI_CUSTODY)
-            approved = _opaque(rpc["create_opaque_base64"])
-            check(
-                residue(approved, rpc["termination_mount"], target.pod_uid, approved=True)
-                == approved
-            )
-        for raw, name in wires:
-            assert raw is not None
-            sha(rpc[name])
-            check(hashlib.sha256(raw).hexdigest() == rpc[name])
+        sandbox_raw, template_raw, deferred_run, deferred = _rpc_inputs(rpc, pod_uid=target.pod_uid)
         if not deferred_run:
             sandbox_request(
                 sandbox_raw,
@@ -396,10 +411,6 @@ def inputs(value):
                 namespace=binding.namespace.name,
                 runtime_handler=binding.runtime_class.handler,
             )
-        else:
-            from gpu_platform_agent.runtime_member_graph import name as pod_name
-
-            pod_name(rpc["pod_name"])
         if not deferred:
             create_template(template_raw, **_rpc_policy(target, sandbox_raw))
         return value

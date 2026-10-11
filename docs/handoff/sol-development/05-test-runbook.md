@@ -1,6 +1,19 @@
 # 05 — 개발·시험·빌드·증거 기록 실행 안내
 
-## v0.532 현재 — 현재 FIRST 검사의 양 노드 설치와 source CAS 연결
+## v0.533 현재 — 미해석 자원·RPC의 중앙 조회 전 거절
+
+[계약·구현](../../design/runtime-member-input-preflight-v0533.md)/[로컬 검증](../../evidence/runtime-member-input-preflight-v0533-2026-10-11.json).
+기준 `be7d5e2` / schema062다. P1-O3 미해석 선언의 device/자원·RPC 검사가 중앙 멤버 조회 뒤였던 순서를 보정했다. 기존 intent/RPC 검사를 공통 순수 함수로 재사용해 조회·operator 자격 보유 전에 거절한다.
+미래 Binding/attempt/generation/time/Pod/native 권위를 생성0·중앙 current/graph/실제 Pod·effect-time/lease/S1/CAS·기존 usage/release/원장/Credit 경계는 그대로다. 모든 나머지 static 입력 준비나 실제 first 수용을 완료했다고 표시0이다.
+신규45 포함 관련14파일 **585 수집/실행/통과**·fail/error/skip0·경고2·고유 case/같은 source/collection-JUnit exact다. 전체552파일 **15,283 수집만/전수 실행0**·집중163 중복 합산0이다.
+초기 baseline45 실패와 sandbox 집중30 실패/133 통과를 보존했다. 선언 JSON tuple/list 비교22는 TEST assertion을 보정·기존 kernel 신원 거절8은 같은 제품 검사를 실행 호스트에서163 통과로 검증했다. 제품 kernel/native guard 완화0이다.
+source1481 중 기존 제품3 변경/신규 test1·기존 다른1477/native70·SQL/lock63·원본11/frozen45/history·직전 private343+69 보존·새 /tmp PostgreSQL fixture 종료/자체 잔존0이다.
+이번 실제 cluster 읽기/변경·pilot host exec/write·source CAS/새 예약/GPU·kubelet 신호/device BPF·수동 DB/보존35DB/old pilot DB 접촉0이다. 마지막 실제 image523/host532/source7을 이번 current snapshot으로 표시0·개발533 미설치다.
+**첫 whole/Owned/실제 GPU/독립 물리 반환/기존 비영 중앙 정산·첫 배포판 미완료**다.
+**다음 P1-O3 개발·시험:** coherent prefix `runtime-pilot-f08b9ecbfab824c91bf9c0d8f4cf67ed`/source7을 유지하고 나머지 독립 opaque/native·실제 group/Pod selector·원래 manager FD 유지/조건부 original 복구→한 retained owner의 workstation1 checked first whole/Owned를 연결한다. 공급/rollout 반복·static 준비 없는 Unknown/일회성 SELF probe0이다.
+효과 직전 current 권한/scope/UID/boot/primary feature/공유 Pod 영향 재검사→GPU·독립 allocation/fence/raw/headACK/current/물리 반환·기존 중앙 비영 정산/멀티노드→같은 P2 공식 사용자/복구→P3 운영/RC/최종 전수 실행이다. 같은 승인 재질의·Unknown/Credit/slot 강제 해제·새 회계기·fixture/ACK/Pod 종료로 실제 수용 추정0이다.
+
+## v0.532 이력 — 현재 FIRST 검사의 양 노드 설치와 source CAS 연결
 
 [공급·계약·영향](../../design/runtime-current-guard-host-supply-v0532.md)/[실제·로컬 검증](../../evidence/runtime-current-guard-host-supply-v0532-2026-10-11.json).
 기준 `bc52b45` / schema062·source1480 변경0이다. installed host527에 없던 개발528/529 기동 사전 검사를 기존 offline 경로로 양 노드에 실제 설치·원래 UID 정리 후 readback했다.

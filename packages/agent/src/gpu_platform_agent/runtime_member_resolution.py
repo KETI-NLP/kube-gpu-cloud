@@ -9,8 +9,9 @@ import os
 from dataclasses import asdict
 
 from gpu_platform_evidence import canonical
+from gpu_platform_evidence import runtime_allocation as allocation
 from gpu_platform_evidence import runtime_member_resolution as contract
-from gpu_platform_evidence.node_observation import sha, shape, uuid
+from gpu_platform_evidence.node_observation import sha, shape
 
 from gpu_platform_agent.kubernetes_http import KubernetesHTTPS
 from gpu_platform_agent.runtime_cri_peer import KernelProcessHandle, ShimIdentity
@@ -19,6 +20,7 @@ from gpu_platform_agent.runtime_gpu_host_execution import (
     DEFERRED_RUN,
     INFRASTRUCTURE_PROFILE,
     RELEASE_PROFILE,
+    _rpc_inputs,
     check,
     inputs,
 )
@@ -46,12 +48,13 @@ def declaration(value):
     )
     contract.selector(value["member_selector"])
     shape(value["allocation_plan"], PLAN_FIELDS)
-    uuid(value["allocation_plan"]["allocation_id"])
+    allocation.resource_plan(value["allocation_plan"])
     rpc = value["rpc"]
     check(rpc.get("sandbox_mode") == DEFERRED_RUN and rpc.get("create_mode") == DEFERRED_CREATE)
     from gpu_platform_agent.runtime_host_cri_custody import PROFILE as CUSTODY_PROFILE
 
     check(rpc.get("request_custody") == CUSTODY_PROFILE)
+    _rpc_inputs(rpc, pod_uid=value["member_selector"]["pod_uid"])
     permission = value["permission"]
     shape(
         permission,
