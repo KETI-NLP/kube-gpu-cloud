@@ -1,6 +1,19 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
-## v0.533 현재 — 미해석 자원·RPC의 중앙 조회 전 거절
+## v0.534 현재 — 독립 런타임 opaque 정책의 닫힌 작성 경로
+
+[계약·구현](../../design/runtime-cri-policy-authoring-v0534.md)/[로컬·실제 읽기 검증](../../evidence/runtime-cri-policy-authoring-v0534-2026-10-11.json).
+기준 `237dee1` / schema062다. 독립 runtime 잔여 필드 dict를 원래 opaque bytes로 작성하는 `runtime_cri_policy.sandbox_policy/create_policy`를 제품 Python 패키지에 추가했다. 미래 full RPC/member/CID/program을 만들거나 전송0이다.
+동결 descriptor·기존 opaque 검사를 재사용하고 unknown/alias/null/coercion·금지된 member/program/중앙 resource 필드는 empty/default여도 거절한다. 반복 순서·message presence·나머지 runtime/security/mount/device/annotations를 보존한다. 자동 승인 출처·새 source/profile/API/console·journal·회계기0이다.
+신규52 포함 관련7파일 **354 수집/실행/통과**·fail/error/skip0·경고2·같은 source/고유 case/collection-JUnit exact다. 전체553파일 **15,335 수집만/전수 실행0**·초기 집중50 중복 합산0이다. 32 경쟁과 두 새 프로세스의 작성/원본 보존을 시험했다.
+기존 source1481 전부/native70·SQL/lock63·원본11/frozen45/history·직전 private42+343 보존·새 /tmp fixture 종료/자체 PostgreSQL 잔존0이다. 새 제품1/test1·source1483이며 기존 ingress/중앙 current/native/회계 코드 변경0이다.
+실제 GET·공식 TLS CLI로 제품4 UID/spec/Ready1·API/DB Pod/Secret hash·node UID/boot/helper·Draft1/placement1/Ready scope5/policy2/Credit 전후를 보존했다. 같은 fixture issuer/key/subject 1시간 읽기 token2만 private 발급·제품 자격/범위 만료 연장0이다.
+actual cluster resource 변경·pilot host exec/write·source CAS/새 group/예약/GPU·kubelet 신호/device BPF·수동 DB/보존35DB/old pilot DB 접촉0이다. 제품 image523/current 읽기와 마지막 host532/source7 검증을 구분·이번 host prefix/source readback0/개발534 host 설치0이다.
+**완전한 실제 opaque/native 선언·first whole/Owned/GPU/독립 물리 반환/기존 비영 중앙 정산·첫 배포판 미완료**다. 작성 성공·TEST literal·hash를 native/반환 승인으로 해석0이다.
+**다음 P1-O3 개발·시험:** 이번 제품 함수를 operator-side 준비에 사용해 실제 독립 runtime 값으로 완전한 정책/native 입력을 준비하고 actual group/Pod selector·원래 manager FD 유지/조건부 original 복구→coherent prefix `runtime-pilot-f08b9ecbfab824c91bf9c0d8f4cf67ed`/source7의 한 retained owner checked first whole/Owned를 연결한다. 작성기만을 위한 완료 공급/rollout 반복·static 준비 없는 Unknown·일회성 SELF probe0이다.
+효과 직전 current scope/권한/UID/boot/primary feature/공유 Pod 영향→실제 GPU·독립 allocation/fence/raw/headACK/current/물리 반환·기존 usage/release/원장/Credit 비영 정산/멀티노드→같은 P2 사용자/복구→P3 운영/RC/최종 전수 실행이다. 같은 승인 재질의·Unknown/Credit/slot 강제 해제·목표 축소0이다.
+
+## v0.533 이력 — 미해석 자원·RPC의 중앙 조회 전 거절
 
 [계약·구현](../../design/runtime-member-input-preflight-v0533.md)/[로컬 검증](../../evidence/runtime-member-input-preflight-v0533-2026-10-11.json).
 기준 `be7d5e2` / schema062다. P1-O3 미해석 선언의 device/자원·RPC 검사가 중앙 멤버 조회 뒤였던 순서를 보정했다. 기존 intent/RPC 검사를 공통 순수 함수로 재사용해 조회·operator 자격 보유 전에 거절한다.
