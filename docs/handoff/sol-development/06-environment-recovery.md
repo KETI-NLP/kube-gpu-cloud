@@ -1,6 +1,14 @@
 # 06 — 환경·보존·실제 시험·장애 복구 인계
 
-## v0.548 현재 — 원래 설치 config custody 보존
+## v0.549 현재 — 원래 pilot 보존·GET-only 호환성 확인
+
+[구현·경계](../../design/runtime-member-container-metadata-v0549.md)/[검증](../../evidence/runtime-member-container-metadata-v0549-2026-10-11.json). 기존 Rancher 자격·helper로 제품4 UID/spec/Ready·Secret/API/DB Pod·양 node UID/boot/helper를 전후 GET-only 대조한다. host/클러스터·CNI/key/token/source CAS·GPU 변경0·보존35DB/수동 SQL/old product API·DB 접촉0이다. 기존 snapshot의 old namespace UID GET-only는 구분한다. scope 만료2026-10-11T15:08:20.940314Z 연장0이다.
+
+신규60 포함 관련19파일 **907 수집/실행/통과**·실패/오류/skip0·경고2·388.90초·동일 최종 source/고유 case/collection-JUnit exact다. 전체562파일 **15,933 수집만/전수 실행0**이다. 실제 양 노드 v1.35.5+rke2r2·UID/boot 및 기존 API Pod hash2의 로컬 Go equality는 호환성 진단이며 사용자 Create/native/GPU 수용이 아니다.
+
+**다음 개발·시험:** P1-O3 독립 first-start 선언 조합·남은 opaque/native/caller·ARM source/infrastructure·한 retained original manager/primary/kubelet FD와 조건부 원복→새547..549 포함 coherent 설치/source current→공식 actual group/Pod selector·checked first whole/Owned→실제 GPU·독립 allocation/fence/raw/headACK/current·적격 반환·기존 비영 정산/다중 노드다. 이어 같은 설치 P2 사용자/복구→P3 운영/runbook·RC/최종 전수 실행이다. image523/host544/source9 유지·새 코드 미설치·source9 최신 실제 TLS current는 직전547·이번 공식 사용자 CLI/source TLS 읽기0·첫 배포판 미완료다. 같은 승인/CNI/key/archive 재사용·Unknown/Credit/slot 강제 해제0·효과 직전 current 권한/source/scope/UID/boot/version과 영향 대조는 유지한다.
+
+## v0.548 이력 — 원래 설치 config custody 보존
 
 [구현·경계](../../design/runtime-native-options-authoring-v0548.md)/[검증](../../evidence/runtime-native-options-authoring-v0548-2026-10-11.json). 같은 RO helper에서 양 노드 원래 prefix/manifest/config inode·full SHA와 ELF3를 대조했다. host/클러스터 변경·CNI/키 공급·새 token/source CAS/daemon/kubelet 신호/BPF/GPU0이다. 제품4 UID/spec/Ready·Secret/API·DB Pod/node boot/helper 전후 보존·보존35DB/수동 DB/old product API·DB 접촉0이다.
 

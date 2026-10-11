@@ -1,6 +1,14 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
-## v0.548 현재 — P1-O3 독립 native 옵션 준비 완료
+## v0.549 현재 — P1-O3 첫 Create metadata 작성 완료
+
+[구현·경계](../../design/runtime-member-container-metadata-v0549.md)/[검증](../../evidence/runtime-member-container-metadata-v0549-2026-10-11.json). 직전 다음 작업의 Create metadata/log 독립 작성은 구현했다. 중앙 preparation·현재 Pod로 결정하는 항목만 작성하고 기존 exact opaque/fullwire/S1/current/CAS·중앙 회계를 유지한다. P1 전체/첫 배포판 완료로 표시하지 않으며 아래 과거 다음 작업을 그대로 반복하지 않는다.
+
+신규60 포함 관련19파일 **907 수집/실행/통과**·실패/오류/skip0·경고2·388.90초·동일 최종 source/고유 case/collection-JUnit exact다. 전체562파일 **15,933 수집만/전수 실행0**이다. 실제 양 노드 v1.35.5+rke2r2·UID/boot 및 기존 API Pod hash2의 로컬 Go equality는 호환성 진단이며 사용자 Create/native/GPU 수용이 아니다.
+
+**다음 개발·시험:** P1-O3 독립 first-start 선언 조합·남은 opaque/native/caller·ARM source/infrastructure·한 retained original manager/primary/kubelet FD와 조건부 원복→새547..549 포함 coherent 설치/source current→공식 actual group/Pod selector·checked first whole/Owned→실제 GPU·독립 allocation/fence/raw/headACK/current·적격 반환·기존 비영 정산/다중 노드다. 이어 같은 설치 P2 사용자/복구→P3 운영/runbook·RC/최종 전수 실행이다. image523/host544/source9 유지·새 코드 미설치·source9 최신 실제 TLS current는 직전547·이번 공식 사용자 CLI/source TLS 읽기0·첫 배포판 미완료다. 같은 승인/CNI/key/archive 재사용·Unknown/Credit/slot 강제 해제0·효과 직전 current 권한/source/scope/UID/boot/version과 영향 대조는 유지한다.
+
+## v0.548 이력 — P1-O3 독립 native 옵션 준비 완료
 
 [구현·경계](../../design/runtime-native-options-authoring-v0548.md)/[검증](../../evidence/runtime-native-options-authoring-v0548-2026-10-11.json). 직전 남은 native 입력 중 옵션 작성 경로를 구현·실제 설치 설정으로 검증했다. 완전한 첫 실행 선언/retained native lifetime을 완료했다고 표시하지 않는다. P1-O1/O2나 과거 다음 작업을 반복하지 않는다.
 

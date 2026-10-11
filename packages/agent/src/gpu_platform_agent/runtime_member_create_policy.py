@@ -1,13 +1,18 @@
-"""Bind only two approved Pod-root paths, never a Create or native mount grant.
+"""Bind approved Pod-root paths and optional first-Create metadata, no grant.
 
 The original termination-file class remains responsible for its random leaf.
-All security, device, annotation, log and mount flags stay operator-approved.
+Other security/device/annotation/log/mount fields stay exact operator policy.
 Caller holds the same current central preparation/Pod graph before and after.
 """
 
 from gpu_platform_evidence.node_observation import shape
 from gpu_platform_evidence.runtime_cri_wire import create_opaque_policy, message
 
+from gpu_platform_agent.runtime_member_container_metadata import (
+    OWNED,
+    RECIPE,
+    first_create_metadata,
+)
 from gpu_platform_agent.runtime_member_graph import metadata, projected
 from gpu_platform_agent.runtime_member_preparation import PreparedRuntimeMember
 from gpu_platform_agent.runtime_sandbox_member import SandboxMemberTarget
@@ -23,11 +28,19 @@ def check(value):
 
 def recipe(value, raw, termination):
     """Exact known root, predeclared mount options, no field overwrite or I/O."""
-    shape(value, "pods_directory")
-    check(value == {"pods_directory": "/var/lib/kubelet/pods"})
+    shape(
+        value,
+        "pods_directory"
+        + (" container_metadata" if type(value) is dict and "container_metadata" in value else ""),
+    )
+    check(value["pods_directory"] == "/var/lib/kubelet/pods")
+    if "container_metadata" in value:
+        check(value["container_metadata"] == RECIPE)
     policy = termination_policy(termination)
     check(policy["pods_directory"] == value["pods_directory"])
     request = message("CreateContainerRequest").FromString(create_opaque_policy(raw))
+    if "container_metadata" in value:
+        check(not request.config.log_path and not OWNED.intersection(request.config.annotations))
     mounts = {m.container_path: m for m in request.config.mounts}
     check(len(mounts) == len(request.config.mounts) and PATHS.keys() <= mounts.keys())
     check(all(mounts[path].host_path == "" for path in PATHS))
@@ -63,6 +76,10 @@ def compile_opaque(value, raw, termination, *, target, prepared, pod, pod_name):
     check(len(volumes) == 1 and set(volumes[0]) == {"name", "emptyDir"})
     check(set(volumes[0]["emptyDir"]) == {"medium", "sizeLimit"})
     check(volumes[0]["emptyDir"]["medium"] == "Memory")
+    if "container_metadata" in value:
+        log, annotations = first_create_metadata(template, spec, m)
+        request.config.log_path = log
+        request.config.annotations.update(annotations)
     # These are exact comparison paths, not opened objects or host authority.
     for mount in request.config.mounts:
         if mount.container_path in PATHS:

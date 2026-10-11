@@ -1,6 +1,14 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
-## v0.548 현재 — 수작업 native 옵션 준비 제거
+## v0.549 현재 — 수신 정책 채택 없이 Create metadata 준비 제거
+
+[구현·경계](runtime-member-container-metadata-v0549.md)/[검증](../evidence/runtime-member-container-metadata-v0549-2026-10-11.json). 중앙·Pod로 결정되는 metadata만 기존 recipe에서 작성하고 다른 opaque는 그대로 exact 비교한다. hash를 이미지·GPU 권위로 사용하지 않는다. 선택 기능/새 profile·journal/종료 조건 축소/같은 승인 재질의0이다.
+
+신규60 포함 관련19파일 **907 수집/실행/통과**·실패/오류/skip0·경고2·388.90초·동일 최종 source/고유 case/collection-JUnit exact다. 전체562파일 **15,933 수집만/전수 실행0**이다. 실제 양 노드 v1.35.5+rke2r2·UID/boot 및 기존 API Pod hash2의 로컬 Go equality는 호환성 진단이며 사용자 Create/native/GPU 수용이 아니다.
+
+**다음 개발·시험:** P1-O3 독립 first-start 선언 조합·남은 opaque/native/caller·ARM source/infrastructure·한 retained original manager/primary/kubelet FD와 조건부 원복→새547..549 포함 coherent 설치/source current→공식 actual group/Pod selector·checked first whole/Owned→실제 GPU·독립 allocation/fence/raw/headACK/current·적격 반환·기존 비영 정산/다중 노드다. 이어 같은 설치 P2 사용자/복구→P3 운영/runbook·RC/최종 전수 실행이다. image523/host544/source9 유지·새 코드 미설치·source9 최신 실제 TLS current는 직전547·이번 공식 사용자 CLI/source TLS 읽기0·첫 배포판 미완료다. 같은 승인/CNI/key/archive 재사용·Unknown/Credit/slot 강제 해제0·효과 직전 current 권한/source/scope/UID/boot/version과 영향 대조는 유지한다.
+
+## v0.548 이력 — 수작업 native 옵션 준비 제거
 
 [구현·경계](runtime-native-options-authoring-v0548.md)/[검증](../evidence/runtime-native-options-authoring-v0548-2026-10-11.json). 독립 설치 입력을 protobuf로 직접 작성하는 수작업을 기존 config 검사+순수 writer로 대체했다. incoming request를 스스로 승인하거나 독립 native 효과를 우회하지 않는다. 종료 조건 축소/선택 기능 확장/같은 승인 재질의0이다.
 

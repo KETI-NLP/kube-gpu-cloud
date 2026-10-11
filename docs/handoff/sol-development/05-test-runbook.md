@@ -1,6 +1,14 @@
 # 05 — 개발·시험·빌드·증거 기록 실행 안내
 
-## v0.548 현재 — native 옵션·기존 실행 경로 회귀
+## v0.549 현재 — 중앙·Pod metadata와 fullwire 회귀
+
+[구현·경계](../../design/runtime-member-container-metadata-v0549.md)/[검증](../../evidence/runtime-member-container-metadata-v0549-2026-10-11.json). 덮어쓰기·중앙/Pod 불일치·삭제 유예 전후 변경·현재 권한 철회·32 경쟁/새 프로세스2·Go escape/Unicode·원래 residue/attempt1 거절을 시험한다. 초기 target fixture 누락38error/kernel SELF 거절8fail·53pass와 보정112pass는 최종 합산0·guard 완화0이다. source1502·기존1495/native70/SQL-lock63/원본11/frozen45/서명 이력/직전17증거 private2003을 검사하며 새 /tmp DB만 사용한다.
+
+신규60 포함 관련19파일 **907 수집/실행/통과**·실패/오류/skip0·경고2·388.90초·동일 최종 source/고유 case/collection-JUnit exact다. 전체562파일 **15,933 수집만/전수 실행0**이다. 실제 양 노드 v1.35.5+rke2r2·UID/boot 및 기존 API Pod hash2의 로컬 Go equality는 호환성 진단이며 사용자 Create/native/GPU 수용이 아니다.
+
+**다음 개발·시험:** P1-O3 독립 first-start 선언 조합·남은 opaque/native/caller·ARM source/infrastructure·한 retained original manager/primary/kubelet FD와 조건부 원복→새547..549 포함 coherent 설치/source current→공식 actual group/Pod selector·checked first whole/Owned→실제 GPU·독립 allocation/fence/raw/headACK/current·적격 반환·기존 비영 정산/다중 노드다. 이어 같은 설치 P2 사용자/복구→P3 운영/runbook·RC/최종 전수 실행이다. image523/host544/source9 유지·새 코드 미설치·source9 최신 실제 TLS current는 직전547·이번 공식 사용자 CLI/source TLS 읽기0·첫 배포판 미완료다. 같은 승인/CNI/key/archive 재사용·Unknown/Credit/slot 강제 해제0·효과 직전 current 권한/source/scope/UID/boot/version과 영향 대조는 유지한다.
+
+## v0.548 이력 — native 옵션·기존 실행 경로 회귀
 
 [구현·경계](../../design/runtime-native-options-authoring-v0548.md)/[검증](../../evidence/runtime-native-options-authoring-v0548-2026-10-11.json). malformed path/flag/type/size/config/backend 거절·32 경쟁·새 프로세스2 재작성·원본 보존·routing 분리와 4 flag 조합의 upstream exact bytes/기존 CPU-GPU validator를 시험했다. 초기26 집중은 보강 전 source이며 최종 회귀에 중복 합산하지 않는다. 재현 run.py/JUnit/terminal/source snapshot은 증거의 private_references를 따른다.
 

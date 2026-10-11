@@ -40,6 +40,7 @@ def pod_view(pod):
                     "annotations",
                     "ownerReferences",
                     "deletionTimestamp",
+                    "deletionGracePeriodSeconds",
                 )
             },
             "spec": pod["spec"],
