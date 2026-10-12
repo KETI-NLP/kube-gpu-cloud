@@ -1,6 +1,12 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
-## v0.604 현재 — bounded live publisher 구현·같은 환경 읽기·최신 후보2 준비
+## v0.605 현재 — 최신 후보2 실제 공급 완료·scope 만료/Absent152 대조
+
+[실제 수용·다음 조건](../../design/live-publisher-image-acceptance-v0605.md)/[검증](../../evidence/live-publisher-image-acceptance-v0605-2026-10-12.json). 후보 재빌드0·actual TLS/import/ref-content/CPU smoke2/원래 임시10 UID 부재·독립 post-cleanup2·source8r2/current/원래 SHA·제품4/Secret/PVC/DB UID·managed TLS READ ONLY 중앙0 수용이다. 실제 Draft1·scope Absent152·namespace 부재/placement inactive를 확인·ready13 재사용0·새 예약/NRI/GPU/정산/SQL/권한/host 변경0이다. 이번 source1563 불변/pytest0·직전529pass/17,291 collect-only 보존·원본/frozen/native/직전73증거 유지·goal active다.
+
+다음 **P1-O1/O2/O3**는 이미 공급한 최신 이미지2와 같은 프로젝트/클러스터에서 **현재 group/권한/예산·회수/승인 대조→기존 공식 새 immutable scope plan/apply·policy·Draft/placement의 유효 수명**을 준비하는 것이다. 기존 ID TTL 수정/재계획·expired metadata 실행·Unknown/hold/slot 해제·새 project 우회0이다. 변경될 namespace/UID/native source/권한/민감 목적지를 기존 승인과 대조해 live publisher4×2의 actual current/UID journal·v603 direct-parent를 연결→한 fresh original actual member/paired published-live Ready/whole/GPU/독립 반환·기존 비영 정산→실제 raw/ACK/current·다중 노드→same P2 공식 사용자/자격/복구→P3 배포/장애/backup/restore/RC·전수다. 마친 공급/closed FD/standalone 준비 수용 반복0·첫 배포판 미완료다.
+
+## v0.604 이력 — bounded live publisher 구현·같은 환경 읽기·최신 후보2 준비
 
 [구현·실패·실제 수준](../../design/live-observation-publisher-v0604.md)/[검증](../../evidence/live-observation-publisher-v0604-2026-10-12.json). closed readback-only relay는 유지하고 existing-only/no-create/no-repair/no-signer의 기존 outbox consumer·bounded 원문/archive/ACK 게시·system CPU/Secret/NP plan을 구현했다. actual same-install GET/TLS/current Draft/placement/Ready13/예산·readonly host input2/CNI SHA-only 회전2 수용·새 실제 예약/NRI/GPU/정산0이다. 최종 related529/신규32 통과·전체17,291 수집만·최신 후보2 offline/AMD CPU·ARM artifact 검증·35DB/SQL/lock/원본/frozen/native/직전72증거 보존·goal active다.
 

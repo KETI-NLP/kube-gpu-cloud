@@ -1,4 +1,14 @@
-# v0.604 현재 — 종료형 relay와 live 게시 분리·현재 환경/신규 후보2 수용
+# v0.605 현재 — 최신 후보2 실제 공급 완료·기존 scope는 Absent152
+
+[실제 수용·실패·다음 조건](live-publisher-image-acceptance-v0605.md)/[검증](../evidence/live-publisher-image-acceptance-v0605-2026-10-12.json). 기준 `999bd82` / schema062·goal active다. 준비한 v604 후보2를 재빌드 없이 current Rancher/cluster·system/trial namespace/node UID·boot·IP/RO helper로 실제 dry-run8·import8·TLS2/terminal0/ref-content·CPU smoke2/marker/imageID로 수용했다. 임시10 original UID만 current권한/UID/RV/CAS로 정리·receipt/부재·독립 post-cleanup ref/content2를 확인했다. 원래 server2 terminal0·image/archive/원문/키/PVC 보존·새 RBAC/host package/예약·NRI/GPU/정산0이다.
+
+첫 통합 preflight의 실패 URL은 user namespace였고 stale helper 단계명/진단 syntax 거절은 보존했다. 공급-only 검사는 user admission 검사가 아니다. 실제 API의 같은 Draft1·만료 scope **Absent/revision152**·namespace 부재·`UserServingPlacementInactive`를 확인했다. 제품4/image586/원래 Secret/PVC/API·DB Pod UID/Ready·native source8r2/current/원래 host SHA·중앙 관측/실행/usage/원장0을 native TLS gp_api REPEATABLE READ READ ONLY로 최종 확인했다. 이전 token Unauthenticated는 DB open 전 거절→same issuer 로컬token2만 갱신→첫 readonly 결과 log leaf 충돌/성공 가정0→새 leaf readonly 기록 수용이다. 이전 Unknown·Credit·slot·35DB·SQL DML 변경0이다.
+
+제품/TEST source1563 불변·이번 pytest **수집/실행/통과0**·직전 동일소스529pass/596파일17,291 collect-only hash 보존·새 전수 통과 아님·SQL/lock63·원본11/frozen45/native70·서명·직전 증거73 유지다. 비동기 reply/부재와 이미 완료한 cursor의 추가 호출 거절은 문서·증거에 분리했다. CPU 정리·scope/namespace 부재·NRI/ACK를 물리 반환/fence 권위로 해석하지 않는다.
+
+**다음 P1-O1/O2/O3 개발·시험:** 이미 공급한 이 최신 후보2를 재사용한다. 현재 API는 기존 scope ID의 TTL 변경/재계획을 허용하지 않으므로 같은 프로젝트의 현재 권한/group0/예산·회수 이력과 승인 범위를 대조해 **기존 공식 새 scope plan/apply·policy·Draft/placement 경로로 유효 수명**을 준비한다. 새 project 우회·임의 SQL/TTL·Unknown 해제·과거 누락 backfill0이다. 변경될 namespace/UID/권한/native source/민감 자격 목적지를 기존 승인과 대조→live publisher4×2 current/UID journal·v603 direct-parent 연결→한 fresh 수명 actual member/paired Ready/whole/GPU/독립 반환·기존 비영 정산→raw/ACK/current·다중 노드→same P2/P3/RC/고정소스 전수다. 마친 공급/standalone 준비 수용 반복·닫힌 FD 채택0·**첫 배포판 미완료**다.
+
+# v0.604 이력 — 종료형 relay와 live 게시 분리·현재 환경/신규 후보2 수용
 
 [구현·실패·실제 경계](live-observation-publisher-v0604.md)/[검증](../evidence/live-observation-publisher-v0604-2026-10-12.json). 기준 `8943816` / schema062·goal active다. 기존 relay가 closed SHA/이미 central receipt 재조회-only여서 첫 live 게시를 대체하지 못함을 확인했다. 기존 flush/fetchall·archive/headACK·quarantine은 유지하고 **existing-only/no-create/no-repair/no-signer** consumer와 bounded publisher·system namespace source-only Secret/CPU Pod/격리 NP plan을 구현했다. 새 authority/회계/endpoint/SQL/RBAC0·같은 inode/source·callback tail/Gap·응답 유실/reopen·게시 창 종료≠관측/GPU 종료를 구분한다.
 

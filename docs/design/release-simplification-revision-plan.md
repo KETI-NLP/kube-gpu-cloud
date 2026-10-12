@@ -1,6 +1,10 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
-## v0.604 현재 적용 — 종료형 재조회와 live 게시·생성과 소비 분리
+## v0.605 현재 적용 — 이미지 공급과 만료 사용자 admission 범위 분리
+
+[실제 수용·경계](live-publisher-image-acceptance-v0605.md)/[검증](../evidence/live-publisher-image-acceptance-v0605-2026-10-12.json). user namespace GET 실패를 helper mount 문제로 해석하지 않고 exact URL·actual Absent152/placement inactive를 확인했다. 별도 system/trial image 공급만 current검사를 수행해 완료 후보2를 실제 소비·original UID10 정리·ref/content/CPU를 수용했고 user Ready/물리 반환으로 승격0이다. 비동기 DELETE reply/부재·cursor 완료 후 추가 호출 거절을 보존하고 authoritative snapshot을 읽는 cleanup loop로 수작업 반복을 줄였다. token 만료와 grant변경, readonly 결과 기록 유실과 성공을 구분한다. 제품 source 불변/이번pytest0·이전529pass/17,291 collect-only·source8r2/제품/Unknown 유지다. 다음은 같은 프로젝트의 기존 공식 새 scope/policy/Draft/placement 유효 수명·승인 영향 대조→actual original P1/독립 정산→same P2/P3/RC이며 TTL/SQL/프로젝트 우회·공급/standalone 준비 반복0이다.
+
+## v0.604 이력 적용 — 종료형 재조회와 live 게시·생성과 소비 분리
 
 [계약·실제 경계](live-observation-publisher-v0604.md)/[검증](../evidence/live-observation-publisher-v0604-2026-10-12.json). closed relay의 고정 SHA/기존 central receipt 재조회 계약을 live 원문 POST로 바꾸지 않는다. 기존 flush·원문/archive/ACK 경로에 생성/repair/signing 없는 consumer·bounded publisher를 연결하고 signing key/host root/GPU/RBAC 없는 exact outbox CPU plan으로 영향 범위를 제한한다. 실제 환경/TLS/Draft/Ready13·CNI 외부 SHA 회전 읽기와 local529/신규32·전수17,291 수집만·offline 후보2를 구분한다. 같은 완료 archive의 helper/verifier 오류만 정정·재빌드/guard 완화0이다. 다음은 준비한 후보의 actual 공급·같은 current original 실행/독립 정산→same P2/P3/RC이며, 만료 scope를 arbitrary TTL/Unknown 해제/project 우회로 해결하지 않는다.
 
