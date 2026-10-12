@@ -1,5 +1,9 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
+## v0.611 현재 적용 — 실제 graph에서 기존 관측 준비 경로 재사용
+
+[계약·실제 범위](scheduled-observer-preparation-v0611.md)/[검증](../evidence/scheduled-observer-preparation-v0611-2026-10-12.json). source 등록/CAS/멱등/원자 감사·NRI/publisher journal/UID·원래 reader를 재사용하고 별도 권위/회계/endpoint/SQL을 만들지 않았다. 등록 receipt와 current source 인증, 중앙 operation replay와 unknown Kubernetes no-rePOST, explicit 준비 효과와 read-only Ready, 생성과 known UID 정리를 구분한다. verified transport를 다시 초기화하지 않고 실제 snapshot 두 번을 재읽으며 current project/tenant/graph를 보존한다. related304/new17 통과·실제 pilot GET만·GPU/독립 정산 미완료이며 다음은 공식 한 original 실제 통합→same P2/P3/RC다.
+
 ## v0.610 현재 적용 — private 기동 코드 의존 제거·같은 부모 수명 유지
 
 [구현·실제 수준](original-installer-startup-v0610.md)/[증거](../evidence/original-installer-startup-v0610-2026-10-12.json). 기존 검증 native 기동 원문 SHA를 확인해 저장소로 옮기고 고정 대상값을 current 입력/fresh attempt로 연결했다. 현재 코드 exact wire와 기존 OriginalInstallerPort를 같은 Popen/pipe에 묶어 timeout에 wrapper/새 owner를 만들지 않는다. partial write/늦은 준비 응답/identity drift를 구분하며 자동 restart/terminate/환불·새 권위/회계0이다. related298/new34 통과·actual helper import/compile·native main/GPU/정산 미완료다. 다음은 실제 observer preparation/reader·한 original 통합 P1 실행→same P2/P3/RC이고 준비 수용 반복0이다.

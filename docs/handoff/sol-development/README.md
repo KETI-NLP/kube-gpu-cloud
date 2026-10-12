@@ -1,5 +1,11 @@
 # GPT-5.6-Sol High 개발 인계서
 
+## v0.611 현재 — actual member-bound 관측 준비 순서 로컬 연결
+
+[구현·실제 수준](../../design/scheduled-observer-preparation-v0611.md)/[검증](../../evidence/scheduled-observer-preparation-v0611-2026-10-12.json). current group/project/tenant·Pod/LWS/boot·original admission route를 기존 prospective 등록/CAS/멱등·NRI7/publisher4 journal/원래 reader에 연결했다. explicit advance·읽기 전용 paired Ready·source 철회/graph 변경 거절·unknown NRI no-rePOST·known UID readback·원문/키 보존이다. 최종304 수집/실행/통과·신규17·literal303/epoch UUID4 1·source1577·전체602파일17,406 수집만·새 /tmp PG 정리·직전79증거 유지다. 실제 pilot은 같은 제품/노드/Ready5/policy3/placement2/Draft1/예산 GET만·새 source/observer/native/GPU/정산0이다.
+
+다음 **P1-O1/O2/O3**는 이 factory/pump/readonly Ready를 v610 직접 부모/v600 admission에 연결해 예약 전 whole original 수명/원복→한 fresh actual member/NRI source/paired Ready/whole/GPU·독립 반환/기존 비영 정산→실제 raw/headACK/current·다중 노드→same P2/P3/RC·고정소스 전수다. 이미 마친 공급/권한/standalone 수용 반복0·첫 배포판 미완료다.
+
 ## v0.610 현재 — 저장소 native 기동·원래 부모 startup 연결
 
 [계약·실제 경계](../../design/original-installer-startup-v0610.md)/[증거](../../evidence/original-installer-startup-v0610-2026-10-12.json). hash-bound 기존 native 기동 코드를 저장소로 옮기고 current subject/IP/node/class/stage·fresh attempt·strict bounded JSON/driver SHA로 연결했다. 새 부모 adapter는 same Popen/pipe의 준비 응답/신원을 확인해 기존 port/순서로 연결한다. timeout 같은 buffer 관찰·partial write no-resend·자동 restart/terminate/회계/권위0이다. 관련298 수집/실행/통과·신규34·전체601파일17,389 수집만·source1574·SQL/lock/원본/frozen/native/직전78증거 보존이다. 실제 helper2 import/compile·원래 boot/manifest·current 제품/같은 Ready5/policy3/placement2/Draft1/예산 GET만이며 actual native main/새 frame/GPU/정산0이다.

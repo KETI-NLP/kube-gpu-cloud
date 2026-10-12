@@ -1,4 +1,12 @@
-# v0.610 현재 — 공식 native 기동 코드·same-parent startup pipe 연결
+# v0.611 현재 — actual member-bound source/NRI/publisher 준비 순서 연결
+
+[계약·실제 경계](scheduled-observer-preparation-v0611.md)/[검증](../evidence/scheduled-observer-preparation-v0611-2026-10-12.json). 기준 `64d814b` / schema062·goal active다. owner group/Pod/LWS/namespace/node·original admission route·project/tenant를 current 대조해 기존 prospective source 생성·중앙 CAS0/멱등 등록·NRI7/publisher4 journal·원래 파일/게시 reader에 연결했다. 각 effect 전 current source credential GET·explicit advance/읽기 전용 paired Ready·Unknown NRI 생성 보존/known UID GET-only reconcile·publisher 원래 marker readback·건강/deadline과 분리한 known UID 정리를 유지한다. 중복 회계/새 authority/endpoint/SQL0이다.
+
+최종 같은 source1577 관련9파일 **304 수집/실행/통과**·신규17·fail/error/skip0·경고2·JUnit256.581초·literal ID303/기존 epoch UUID4 1 대응이다. 전체602파일 **17,406 수집만/전수 실행0**·새 /tmp PG 정리·35DB 접촉0·기존 source1574/SQL·lock63/원본11/frozen45/native70/직전79증거 보존이다. 실제 /tmp DB/API 등록·commit 뒤 응답 유실 동일 operation replay/원자 감사·철회 거절과 TEST Kubernetes/host/Ready를 구분한다. 실제 pilot은 제품/노드/helper·같은 Ready5/policy3/placement2/Draft1/예산 GET-only 재검사다. 새 actual source 등록/NRI/publisher/native main/user LWS/GPU/독립 반환/비영 정산/host·RBAC·NP·Secret 변경0·첫 배포판 미완료다.
+
+**다음 P1-O1/O2/O3 개발·실제 시험:** 이 factory/explicit advance/readonly Ready를 공식 v610 직접 부모·v600 admission에 연결한다. 예약 전 whole original 수명·원복 준비→같은 current scope/Draft/source8/권한/공급 이미지2의 한 fresh actual member/NRI source/paired Ready→whole/Create/Start/GPU→독립 반환/기존 비영 정산→실제 raw/headACK 유실/재전송/재시작/current·다중 노드→same P2→P3/RC·고정소스 전수다. 완료한 권한/공급/standalone 수용 반복·closed FD/fixture/ACK/404를 물리 권위로 채택0이다.
+
+# v0.610 이력 — 공식 native 기동 코드·same-parent startup pipe 연결
 
 [구현·검증 수준](original-installer-startup-v0610.md)/[증거](../evidence/original-installer-startup-v0610-2026-10-12.json). 기준 `1f461ec` / schema062·goal active다. v599 hash-bound native 기동 코드를 저장소로 옮겨 고정 subject/IP/node/class/stage를 current 입력으로 연결하고 fresh attempt leaf·bounded strict JSON/driver SHA/optimized 거절을 추가했다. 새 부모 startup adapter는 exact private wire·실행 예정 신원과 준비 응답을 검증해 동일 Popen/pipe의 기존 original port로 연결한다. 응답 timeout은 same buffer 관찰·부분 전송은 unknown/no-resend·자동 restart/terminate/refund/새 authority/회계0이다.
 
