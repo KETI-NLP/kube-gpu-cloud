@@ -1,6 +1,12 @@
 # 05 — 개발·시험·빌드·증거 기록 실행 안내
 
-## v0.587 현재 — 공식 image CAS/유실·재시작·권한 drift 회귀
+## v0.588 현재 — ARM OCI·권한/arch current·유실/경쟁/재시작 회귀
+
+[계약·실제 시험](../../design/arm-observer-offline-acceptance-v0588.md)/[검증](../../evidence/arm-observer-offline-acceptance-v0588-2026-10-12.json). 신규58·최종 related13 **405 수집/실행/통과**·literal collection/JUnit exact·same source·failure/error/skip0·경고2다. 전체586파일 **16,943 수집만/전수 실행0**·예비24/184·1/337/344/이전405 합산0·새 /tmp fixture/local PG 잔존0·35DB 접촉0이다. v3/legacy·current arch/UID/boot·OCI/launcher RECORD/partial/race/readonly recovery를 검증했다.
+
+actual ARM TLS/import/ref-content/canonical alias·new UID10001/no-hostPath/GPU0 CPU exit0/marker/imageID·known UID 정리와 같은4제품/Ready13/native source8r2/current/SHA/native DB READ ONLY·Unknown 보호를 수용했다. 첫 image lookup/deadline 실패·공통 validator-v2의 local ProtocolError·summary/조기 receipt 충돌은 미수용 이력으로 보존한다. mypy는 module중복 중단과 explicit-package-base target5의 builder 타입5오류 실패를 기록한다. 다음은 타입보정/정적 회귀→같은 실제 observer/GPU/raw/headACK/current/독립 반환/기존 정산→P2/P3/RC다.
+
+## v0.587 이력 — 공식 image CAS/유실·재시작·권한 drift 회귀
 
 [시험·실제 절차](../../design/prospective-image-pilot-acceptance-v0587.md)/[검증](../../evidence/prospective-image-pilot-acceptance-v0587-2026-10-12.json). 신규10은 검토된 v586의 restart/보존/drift/인접·변형 버전 거절이다. 기존 TEST 인증서4에는 stable case ID만 추가했다. 최종 관련9파일 **364 수집/실행/통과**·same source/literal collection-JUnit exact·failure/error/skip0·경고2, 전체584파일 **16,885 수집만/전수 실행0**이다. 예비102/이전364 합산0·새 /tmp fixture·local PG 잔존0·35DB 접촉0이다.
 

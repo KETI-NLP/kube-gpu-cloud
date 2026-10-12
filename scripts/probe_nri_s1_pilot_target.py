@@ -16,6 +16,7 @@ from uuid import UUID
 
 CONTRACT = "gpu-platform-nri-s1-pilot-target/v1"
 S1_SCOPE_CONTRACT = "gpu-platform-nri-s1-pilot-target/v2"
+S1_ARCH_SCOPE_CONTRACT = "gpu-platform-nri-s1-pilot-target/v3"
 MAX_TARGET_BYTES = 16 * 1024
 MAX_RESPONSE_BYTES = 4 * 1024 * 1024
 FIELDS = {
@@ -86,9 +87,16 @@ def _target(path):
         if value.get("contract") == CONTRACT
         else S1_SCOPE_FIELDS
         if value.get("contract") == S1_SCOPE_CONTRACT
+        else S1_SCOPE_FIELDS | {"architecture"}
+        if value.get("contract") == S1_ARCH_SCOPE_CONTRACT
         else None
     )
     if fields is None or set(value) != fields:
+        raise ValueError("PilotTargetInvalid")
+    if value.get("contract") == S1_ARCH_SCOPE_CONTRACT and (
+        type(value.get("architecture")) is not str
+        or value["architecture"] not in {"amd64", "arm64"}
+    ):
         raise ValueError("PilotTargetInvalid")
     for key in fields - {"contract"}:
         if not isinstance(value[key], str) or not value[key]:
@@ -239,6 +247,10 @@ def probe(kubeconfig, target_file, *, runner=subprocess.run):
                 or dm.get("name") != target["node"]
                 or dm.get("uid") != target["node_uid"]
                 or node_info.get("bootID") != target["boot_id"]
+                or (
+                    target["contract"] == S1_ARCH_SCOPE_CONTRACT
+                    and node_info.get("architecture") != target["architecture"]
+                )
                 or not node_info.get("containerRuntimeVersion")
                 or any(row.get("deletionTimestamp") is not None for row in (cm, dm))
                 or node.get("spec", {}).get("unschedulable") is True

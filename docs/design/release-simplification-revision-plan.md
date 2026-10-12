@@ -1,6 +1,12 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
-## v0.587 현재 적용 — 준비된 image 소비·기존 공식 CAS 재사용
+## v0.588 현재 적용 — ARM 누락 경로만 versioned 연결·현재 공급물 재사용
+
+[구현·수용 경계](arm-observer-offline-acceptance-v0588.md)/[검증](../evidence/arm-observer-offline-acceptance-v0588-2026-10-12.json). 기존 AMD/legacy v2 조건을 낮추지 않고 ARM offline/v3 current/common validator를 연결했다. ROOT private와 runtime nonroot 읽기 모드를 분리하고 실제 cache canonical ref 누락만 같은 digest alias로 보정했다. 실패 Pod/receipt를 성공으로 바꾸지 않고 새 CPU attempt/원래 UID 정리·같은 제품/source/Unknown을 유지했다. 관련405/전체16,943 수집만이며 NRI/GPU/정산 미완료다.
+
+builder 타입 오류5 보정 후 이미 실제 공급한 ARM image와 same-install/current/source8r2를 재사용해 original custody/actual admission/member/observer Ready→GPU/raw/headACK/기존 정산→same P2/P3/RC를 진행한다. 불필요한 재빌드/회전/별도 설치·안전 경계 완화·선택 확대0이다.
+
+## v0.587 이력 적용 — 준비된 image 소비·기존 공식 CAS 재사용
 
 [실제 수용·다음 필수 경로](prospective-image-pilot-acceptance-v0587.md)/[검증](../evidence/prospective-image-pilot-acceptance-v0587-2026-10-12.json). 검토된 release586만 closed rollout에 연결하고 이미 준비한 image를 재빌드하지 않은 채 같은 설치에 TLS/import/CPU smoke·공식 CAS/Ready/멱등으로 공급했다. 비-release/원래 UID·source8/Unknown·중앙 경계는 유지한다. related364 통과/전체16,885 수집만·actual 관측/GPU/정산0이다. 기존 인증서 TEST의 무작위 이름은 조건 변경 없이 고정 case 이름으로 교정했다.
 

@@ -1,6 +1,12 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
-## v0.587 현재 — 준비된 image 실제 공급·같은 설치 current 완료
+## v0.588 현재 — ARM coherent observer 공급·CPU 수용
+
+[수용 수준·미완료](../../design/arm-observer-offline-acceptance-v0588.md)/[검증](../../evidence/arm-observer-offline-acceptance-v0588-2026-10-12.json). same pilot의 ARM assembler/verify·명시 v3 architecture/common validator·legacy v2 AMD 유지, 실제 TLS/import/ref-content·canonical alias·새 UID CPU smoke/known UID cleanup을 수용했다. 관련405 통과/신규58·전체16,943 수집만이다. API586/a762/native source8r2/Unknown 보존·actual NRI/GPU/정산0이다. 새 builder mypy IO/None 오류5는 미완료다.
+
+다음 **P1-O1/O2/O3**는 타입 보정/정적 회귀→이미 공급한 같은 ARM image/ref와 같은 설치에서 original custody/admission/actual Submitted member/prospective observer Ready→first GPU/raw/headACK/유실·재전송·재시작/current→독립 반환/기존 비영 정산·다중 노드→same P2/P3/RC/전수다. 공급·source/epoch를 반복하거나 metadata/fixture를 물리 권위로 쓰지 않는다.
+
+## v0.587 이력 — 준비된 image 실제 공급·같은 설치 current 완료
 
 [구현·실제 수용](../../design/prospective-image-pilot-acceptance-v0587.md)/[검증](../../evidence/prospective-image-pilot-acceptance-v0587-2026-10-12.json). 같은 v580/Ready13에 이미 준비한 image586/source25ea를 TLS/import/ref-content/CPU smoke·공식4Deployment/Secret CAS/Ready·멱등으로 공급했다. 원래 Deployment/Secret/PVC/DB UID·비-release 설정·source8 revision2와 Unknown 보존이다. 관련364 실행/통과·신규10·전체16,885 수집만이며 actual 관측/GPU/정산0이다.
 

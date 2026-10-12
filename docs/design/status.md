@@ -1,4 +1,16 @@
-# v0.587 현재 — 같은 설치 image 공급·Ready4/CAS/멱등 수용
+# v0.588 현재 — ARM observer offline 공급·v3 명시 architecture·실제 CPU 수용
+
+[구현·실제 수용·실패/경계](arm-observer-offline-acceptance-v0588.md)/[검증](../evidence/arm-observer-offline-acceptance-v0588-2026-10-12.json). 기준 `bc6ccf1` / schema062. 재사용 가능한 ARM offline assembler/완성 artifact read-only verify CLI·wheel/lock/launcher RECORD·root0644/0755 layer·기존 full OCI verifier를 구현했다. 기존 AMD OS patch 경로 유지·target/v3 명시 architecture와 공통 agent/TLS/probe/live snapshot 연결·legacy v2 AMD-only 유지·새 SQL/회계/권위0이다.
+
+같은 pilot ARM UID/boot/IP13·subject/권한을 대조해 official dryrun4/TLS/import Pod terminal0/ref-content를 수용했다. bare tag만 등록돼 첫 CPU smoke는 ErrImageNeverPull/deadline/빈 imageID로 미수용이다. 같은 digest의 정확한 canonical alias만 추가했고 **별도 새 UID10001/no-hostPath/GPU0 CPU smoke exit0/marker/imageID**를 수용했다. 원래 UID import4·실패/성공 Pod2의 실제 부재/receipt를 확인했다. local validator-v2 거절/모드/summary 충돌·조기 receipt/replacement 거절을 보존했으며 CREATE/reimport/partial 채택0이다.
+
+API/worker imagev0.586/source25ea·native host a762/source8 revision2·제품4/Secret/PVC/DB UID/Ready13/current/파일 SHA·두pilot/Unknown hold180·CreditExposureUncertain과 중앙 observation/session/fact/group/usage/ledger0을 유지했다. 공급한 ARM observer는 current review/v3 delta wheel이고 실제 NRI 기동/raw/headACK/권위/GPU/비영 정산0이다. host capsule/source/key/epoch/RBAC/daemon/kubelet 변경0·35DB 접촉0이다.
+
+최종 관련13파일 **405 수집/실행/통과**·신규58·same source/literal collection-JUnit exact·failure/error/skip0·경고2다. 예비24/184·1/337/344/이전405 합산0·전체586파일 **16,943 수집만/전수 실행0**이다. source1541 중 package1/script3 외·새3/현재1544·SQL/lock63/원본11/frozen45/native70/서명·직전56증거/private11,240 보존이다. mypy 초기 module중복 중단, 명시 package-base target5는 새 builder의 IO/None 타입 오류5 실패를 구분한다.
+
+**다음 개발·시험:** builder 타입 오류 보정/정적 회귀 후 이미 공급한 같은 ARM image/ref·v580/Ready13/API586/a762/source8r2를 재사용한다. original custody/같은 설치 actual admission/Submitted scheduled member/prospective observer Ready→first GPU·actual raw/headACK/유실·재전송·재시작/current→독립 반환/기존 비영 정산·다중 노드→same P2/P3/RC/전수다. 불필요한 image/host/source/epoch 반복·과거 backfill·Unknown 해제·선택 확대·같은 승인 재질의0·**첫 배포판 미완료**다.
+
+# v0.587 이력 — 같은 설치 image 공급·Ready4/CAS/멱등 수용
 
 [구현·실제 공급·경계](prospective-image-pilot-acceptance-v0587.md)/[검증](../evidence/prospective-image-pilot-acceptance-v0587-2026-10-12.json). 기준 `fa370ab` / schema062. 공식 closed rollout에 검토된 v0.586만 추가하고 current/CAS·응답 유실/재시작·non-release/archive 보존·drift/인접 버전 거절을 유지했다. 기존 인증서 TEST4는 조건 그대로 고정 case ID만 부여했다. 새 SQL/회계/권위0이다.
 

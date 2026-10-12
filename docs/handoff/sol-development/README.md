@@ -2,7 +2,7 @@
 
 ## 현재 읽기 기준
 
-[최신 status](../../design/status.md)와 [04 남은 필수 티켓](04-remaining-work.md)을 우선한다. v0.587은 같은 v580/Ready13에 준비된 image586/source25ea를 공식 CAS/Ready/멱등으로 공급했다. 같은 a762/payload709/source8 revision2를 유지하고 GPU/원문/headACK/정산 수용은 아직 아니다. 아래 인계 이력의 과거 다음 작업을 반복하지 않는다.
+[최신 status](../../design/status.md)와 [04 남은 필수 티켓](04-remaining-work.md)을 우선한다. v0.588은 같은 pilot의 ARM offline/v3·image/CPU 수용이다. v580/Ready13/API586/a762/native source8r2를 유지하며 NRI/원문/headACK/GPU/정산은 아직 아니다. builder 타입 오류5도 남는다. 아래 인계 이력의 과거 다음 작업을 반복하지 않는다.
 
 ## v0.571 이력 — 정리·원본 수명 보정의 양 노드 실제 공급
 

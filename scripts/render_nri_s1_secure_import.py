@@ -28,6 +28,7 @@ from scripts.exact_artifact_files import (  # noqa: E402, I001
 
 CONTRACT = "gpu-platform-nri-s1-secure-import/v1"
 TARGET_CONTRACT = "gpu-platform-nri-s1-pilot-target/v2"
+TARGET_ARCH_CONTRACT = "gpu-platform-nri-s1-pilot-target/v3"
 LABEL = "v0209-secure-image-import"
 HELPER_DIGEST = "sha256:c927adbc9b7755c5cb90022fdcc5c1295f5fe5fe1f38200a2dc65e85632b029c"
 HELPER_IMAGE = "nvcr.io/nvidia/k8s/container-toolkit@" + HELPER_DIGEST
@@ -91,8 +92,11 @@ def load_target(path):
         "trial_namespace",
         "trial_namespace_uid",
     }
-    check(type(target) is dict and set(target) == required, "SecureImportTargetInvalid")
-    check(target["contract"] == TARGET_CONTRACT, "SecureImportTargetInvalid")
+    check(type(target) is dict, "SecureImportTargetInvalid")
+    if target.get("contract") == TARGET_ARCH_CONTRACT:
+        required = required | {"architecture"}
+    check(set(target) == required, "SecureImportTargetInvalid")
+    target_architecture(target)
     for field in (
         "boot_id",
         "cluster_uid",
@@ -123,6 +127,21 @@ def load_target(path):
         "SecureImportTargetInvalid",
     )
     return target
+
+
+def target_architecture(target):
+    """Legacy v2 remains AMD-only; v3 requires an explicit closed architecture."""
+    check(type(target) is dict, "SecureImportTargetInvalid")
+    if target.get("contract") == TARGET_CONTRACT:
+        check("architecture" not in target, "SecureImportTargetInvalid")
+        return "amd64"
+    check(
+        target.get("contract") == TARGET_ARCH_CONTRACT
+        and type(target.get("architecture")) is str
+        and target["architecture"] in {"amd64", "arm64"},
+        "SecureImportTargetInvalid",
+    )
+    return target["architecture"]
 
 
 def validate_certificate(raw, endpoint_ip, *, now=None):
@@ -181,6 +200,7 @@ def validate_inputs(
     helper_image_id,
     now=None,
 ):
+    target_architecture(target)
     try:
         address = ipaddress.ip_address(endpoint_ip)
     except ValueError:

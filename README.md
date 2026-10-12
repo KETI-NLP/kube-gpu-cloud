@@ -2,7 +2,7 @@
 
 ## 현재 상태
 
-개발 최신 상태는 [status](docs/design/status.md)와 [남은 필수 티켓](docs/handoff/sol-development/04-remaining-work.md)을 우선한다. v0.587은 준비된 image의 같은 설치 공급·공식 CAS/Ready/멱등 수용이며 실제 제품은 imagev0.586/source25ea357다. 실제 GPU/관측/정산 및 첫 배포판 수용과 구분한다. 아래 과거의 다음 작업을 다시 착수점으로 사용하지 않는다.
+개발 최신 상태는 [status](docs/design/status.md)와 [남은 필수 티켓](docs/handoff/sol-development/04-remaining-work.md)을 우선한다. v0.588은 ARM offline/v3 target·실제 observer image/CPU 수용이며 제품 API/worker는 imagev0.586/source25ea357다. 실제 GPU/관측/정산 및 첫 배포판 수용과 구분한다. 아래 과거의 다음 작업을 다시 착수점으로 사용하지 않는다.
 
 ## v0.578 이력 — 실제 authority 입력 가능성·예산 preflight
 

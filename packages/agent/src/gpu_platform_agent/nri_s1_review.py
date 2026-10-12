@@ -32,6 +32,7 @@ VERSIONS = {
 }
 IMAGE = r"[a-zA-Z0-9./:_-]+@sha256:[a-f0-9]{64}"
 PILOT_TARGET_CONTRACT = "gpu-platform-nri-s1-pilot-target/v2"
+PILOT_ARCH_TARGET_CONTRACT = "gpu-platform-nri-s1-pilot-target/v3"
 PILOT_TARGET_FIELDS = {
     "contract",
     "context",
@@ -50,14 +51,19 @@ RESERVED_NAMESPACES = {"default", "kube-system", "kube-public", "kube-node-lease
 
 
 def validate_pilot_target(target):
-    """Validate the complete offline v2 target shape, without granting authority."""
+    """Complete legacy v2 or explicit architecture v3; neither grants authority."""
+    fields = PILOT_TARGET_FIELDS
+    if type(target) is dict and target.get("contract") == PILOT_ARCH_TARGET_CONTRACT:
+        fields = fields | {"architecture"}
     check(
         type(target) is dict
-        and set(target) == PILOT_TARGET_FIELDS
-        and target.get("contract") == PILOT_TARGET_CONTRACT
+        and set(target) == fields
+        and target.get("contract") in {PILOT_TARGET_CONTRACT, PILOT_ARCH_TARGET_CONTRACT}
         and all(type(value) is str and value for value in target.values()),
         "S1PilotTargetInvalid",
     )
+    if target["contract"] == PILOT_ARCH_TARGET_CONTRACT:
+        check(target["architecture"] in {"amd64", "arm64"}, "S1PilotTargetInvalid")
     for name in (target["system_namespace"], target["trial_namespace"], target["node"]):
         check(
             re.fullmatch(r"[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?", name) is not None,

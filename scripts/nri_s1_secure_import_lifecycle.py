@@ -32,6 +32,7 @@ from scripts.render_nri_s1_secure_import import (  # noqa: E402, I001
 )
 from scripts.render_nri_s1_secure_import import (
     load_target,
+    target_architecture,
     validate_plan,
     verify_directory,
 )
@@ -792,7 +793,7 @@ def _target_snapshot(api, target, *, require_verified=True):
             and node["metadata"]["uid"] == target["node_uid"]
             and node["metadata"].get("deletionTimestamp") is None
             and node["status"]["nodeInfo"]["bootID"] == target["boot_id"]
-            and node["status"]["nodeInfo"]["architecture"] == "amd64"
+            and node["status"]["nodeInfo"]["architecture"] == target_architecture(target)
             and node["status"]["nodeInfo"]["containerRuntimeVersion"] == "containerd://2.2.3-k3s1"
             and node.get("spec", {}).get("unschedulable") is not True
             and conditions.get("Ready") == "True"
@@ -814,6 +815,8 @@ def _target_snapshot(api, target, *, require_verified=True):
         "ready": True,
         "pressure": False,
     }
+    if target.get("contract") == "gpu-platform-nri-s1-pilot-target/v3":
+        safe["architecture"] = target_architecture(target)
     return safe, digest(safe)
 
 
