@@ -1,5 +1,11 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
+## v0.608 현재 — original outbox/publisher 현재성 adapter 로컬 완료
+
+[계약·실제 경계](../../design/original-outbox-publisher-current-v0608.md)/[검증](../../evidence/original-outbox-publisher-current-v0608-2026-10-12.json). observer 초기화는 원래 signed raw/ready 파일을 local-only로 읽고, 게시 현재성은 원래 publisher의 기존 token/CA와 중앙 GET/head/ACK로 읽는다. 기존 journal/current/UID/CAS·v603 barrier callback 재사용·새 NetworkPolicy/RBAC/host/source/key/회계0이다. 관련450 수집/실행/통과·신규14·전수599파일17,322 수집만이다. 실제 current 제품/source8/Ready5/policy3/placement2/같은 Draft1/READ ONLY 중앙0 재검사와 LOCAL/TEST adapter 양성을 구분한다. 실제 observer/publisher/LWS/GPU/정산0·첫 배포판 미완료다.
+
+다음 **P1-O1/O2/O3**는 동일 승인/유효 scope·원래 Draft/source8/이미지2에서 예약 전 original 전체 수명·원복 준비→actual member/NRI binding/source/observer/publisher·paired current Ready→whole/GPU·독립 반환/기존 중앙 비영 정산이다. raw/headACK 유실/재전송/재시작/current·다중 노드→same P2→P3/RC·전수이며 catalog10·공급·standalone 수용 반복0이다.
+
 ## v0.607 현재 — live publisher 내구 수명·executor 최소 GET·native source 재사용
 
 [구현·실제 경계](../../design/live-publisher-custody-native-reuse-v0607.md)/[검증](../../evidence/live-publisher-custody-native-reuse-v0607-2026-10-12.json). 같은 기존 relay current/CAS/이력·UID/RV cleanup으로 publisher4 수명과 유실/reopen/경쟁을 구현했다. 실제 새 executor GET-only4/native TLS GET5·SSAR13·source8r2/current·원래 SHA·Ready5/policy3/placement2/같은 Draft1·READ ONLY 중앙0을 확인했다. source8은 NodeScope이고 user namespace/정책은 native 선언에 없으므로 새 user scope만으로 회전0이다. NRI source는 actual member binding으로 별도 연결한다. 최종436pass/597파일17,308 collect-only·source1565/신규17·실제 publisher/NRI/GPU/정산0·첫 배포판 미완료다.

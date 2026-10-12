@@ -16,13 +16,16 @@ from pathlib import Path
 if __package__ in (None, ""):
     sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
+from gpu_platform_agent.observation_archive import negotiate  # noqa: E402
 from gpu_platform_agent.observation_outbox import (  # noqa: E402
     ObservationOutbox,
     read_private_token,
     read_registration,
 )
 from gpu_platform_agent.observation_remote import ObservationRemote  # noqa: E402
+from gpu_platform_agent.strict_json import decode_retained_json  # noqa: E402
 from gpu_platform_evidence import canonical, digest  # noqa: E402
+from gpu_platform_evidence.node_observation import sha, uuid  # noqa: E402
 
 
 def check(value):
@@ -153,6 +156,79 @@ def publish(
         )
     finally:
         publisher.close()
+
+
+def inspect_prefix(directory, registered, remote, session, sequence, head_hash, *, published):
+    """Existing signed prefix/current source GETs only; no flush/ACK/key writes.
+
+    Initialized is a prerequisite to constructing a publisher, not published
+    readiness. The caller supplies the ORIGINAL synchronized-ready receipt and
+    separately rechecks that observer and actual group. Normal callback tails
+    may advance; Gap/quarantine/revocation cannot be interpreted as continuity.
+    """
+    uuid(session)
+    sha(head_hash)
+    check(type(sequence) is int and 2 <= sequence <= 10000 and type(published) is bool)
+    reader = LivePublisher(directory, registered, remote)
+    try:
+        if remote is not None:
+            negotiate(remote)  # authenticated current source/epoch, not a new session
+        check(not published or remote is not None)
+        box = reader.box
+        assert box is not None
+        box.c.execute("BEGIN")
+        try:
+            box.validate()
+            check(not box.status()["quarantined"])
+            sessions = box.c.execute("SELECT DISTINCT session FROM batches").fetchall()
+            check(sessions == [(session,)])
+            rows = box.c.execute(
+                "SELECT seq,raw FROM batches WHERE session=? ORDER BY seq", (session,)
+            ).fetchall()
+            raws = {seq: decode_retained_json(raw) for seq, raw in rows}
+        finally:
+            box.c.rollback()  # release SQLite snapshot BEFORE remote requests
+        check(
+            sequence in raws
+            and raws[sequence]["kind"] == "Synchronize"
+            and digest(raws[sequence]) == head_hash
+        )
+        initialized = raws[max(raws)]["kind"] != "Gap"
+        if published:
+            result = box.synchronized_prefix_current(remote, session, sequence, head_hash)
+        else:
+            result = dict(
+                source_id=registered["registration"]["source_id"],
+                epoch=registered["registration"]["epoch"],
+                session_id=session,
+                sequence=sequence,
+                head_hash=head_hash,
+                synchronized_prefix_current=False,
+                uploaded=0,
+                local_ACK_writes=0,
+                accounting_eligible=False,
+                execution_enabled=False,
+            )
+        if remote is not None:
+            negotiate(remote)
+        reader.current()
+        box.validate()
+        check(not box.status()["quarantined"])
+        tail = box.c.execute(
+            "SELECT raw FROM batches WHERE session=? ORDER BY seq DESC LIMIT 1", (session,)
+        ).fetchone()
+        check(tail is not None)
+        initialized = initialized and decode_retained_json(tail[0])["kind"] != "Gap"
+        result["initialized_prefix_current"] = bool(initialized)
+        result["synchronized_prefix_current"] = (
+            result["synchronized_prefix_current"] and initialized
+        )
+        result["source_private_key_read"] = False
+        result["observer_closed"] = False
+        check(box.c.total_changes == 0)
+        return result
+    finally:
+        reader.close()
 
 
 def main():

@@ -1,5 +1,9 @@
 # GPT-5.6-Sol High 개발 인계서
 
+## v0.608 현재 — 원래 outbox/중앙 현재성 연결
+
+[설계](../../design/original-outbox-publisher-current-v0608.md)/[검증](../../evidence/original-outbox-publisher-current-v0608-2026-10-12.json). observer local-only 초기화 읽기와 publisher 자기 Secret/CA의 중앙 prefix 읽기를 기존 publisher journal·paired barrier에 연결했다. 관련450 수집/실행/통과·신규14·전체17,322 수집만·source1569·schema062다. 실제 current GET/managed TLS READ ONLY 검증만이며 실제 observer/publisher/GPU/정산 미완료다. 다음은 같은 scope/Draft/권한/공급 이미지의 한 original 통합 실행·독립 반환/기존 정산→same P2/P3/RC다.
+
 ## 현재 읽기 기준
 
 목표는 active이며 최신 기준은 [v607 live publisher 수명·native NodeScope 재사용](../../design/live-publisher-custody-native-reuse-v0607.md)/[검증](../../evidence/live-publisher-custody-native-reuse-v0607-2026-10-12.json), [status](../../design/status.md), [04](04-remaining-work.md)다. 같은 Ready5/policy3/placement2/Draft1에서 최소 executor GET4·실제 native GET5/SSAR13을 수용하고 publisher4를 기존 current/CAS/UID 이력에 연결했다. native source8은 node 선언이라 새 user scope만으로 key/epoch를 회전하지 않는다. 관련436 통과·전체17,308은 수집만·실제 publisher/NRI/GPU/정산과 첫 배포판 미완료다. 실제 outbox/current adapter·publisher/direct-parent→한 fresh original P1/독립 정산→same P2/P3/RC가 다음이며 마친 scope/RBAC/image/standalone FD 준비·같은 승인 질의를 반복하지 않는다.

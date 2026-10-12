@@ -1,5 +1,9 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
+## v0.608 현재 적용 — 관측 로컬 읽기와 중앙 읽기의 기존 격리 유지
+
+[구현·경계](original-outbox-publisher-current-v0608.md)/[검증](../evidence/original-outbox-publisher-current-v0608-2026-10-12.json). 기존 observer 정책은 native Kubernetes API만 허용하므로 platform API8443·DNS 허용을 더하지 않았다. 초기화는 observer 내부 원래 signed SQLite/ready 파일에서, 중앙 head/ACK/current는 publisher의 자기 기존 token/CA에서 읽는다. 기존 수명/UID/CAS·barrier callback을 재사용하며 새 회계/권위/권한/host 변경0이다. related450/new14 통과·full17,322 collect-only·actual GPU/정산 미완료다. 다음은 같은 준비물의 한 original 실제 통합 실행→same P2/P3/RC이며 반복 승인/공급·standalone 준비 수용0이다.
+
 ## v0.607 현재 적용 — NodeScope와 user scope 분리·기존 journal 재사용
 
 [구현·실제 수용](live-publisher-custody-native-reuse-v0607.md)/[검증](../evidence/live-publisher-custody-native-reuse-v0607-2026-10-12.json). native source8의 실제 등록/authority_binding에 user namespace·policy generation이 없음을 확인해 v606의 선언 재연결 제안을 불필요한 source/key/epoch 회전으로 구현하지 않았다. NodeScope·장치·설치·product UID/principal이 같고 current인 기존8을 재사용한다. actual group/Pod binding을 요구하는 NRI source와 구분한다. 새 executor에는 기존 최소 GET4만 연결했고 publisher4는 새 회계/권위 대신 기존 relay current/CAS/UID 이력을 공유했다. Running/정리와 prefix/물리 권위를 분리한다. 관련436 통과·실제 GPU/정산 미완료이며 다음은 실제 adapter·one-original 통합→same P2/P3/RC다.

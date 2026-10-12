@@ -1,4 +1,12 @@
-# v0.607 현재 — live publisher 수명 연결·새 executor GET·native NodeScope 재사용
+# v0.608 현재 — 원래 observer 초기화와 publisher 중앙 현재성 읽기 연결
+
+[구현·시험·실제 경계](original-outbox-publisher-current-v0608.md)/[검증](../evidence/original-outbox-publisher-current-v0608-2026-10-12.json). 기준 `67089f3` / schema062·goal active다. 원래 observer의 signed SQLite/ready receipt 초기화 읽기와 원래 publisher의 내구 원문/head/ACK·중앙 현재성 읽기를 v607 publisher 수명·v603 barrier callback에 연결했다. observer에는 platform token/CA를 보내지 않고 중앙 API 연결도 요구하지 않는다. publisher는 기존 자기 Secret의 token/CA만 사용한다. 기존 NetworkPolicy/RBAC/host/이미지·source/key/epoch·중앙 회계 변경0이다.
+
+최종 같은 source1569 관련12파일 **450 수집/실행/통과**·신규14·fail/error/skip0·경고2·collection/JUnit exact·새 `/tmp` PG 정리 확인이다. 전체599파일 **17,322 수집만/전수 실행0**이다. 실제는 기존 제품/Secret/PVC/API·DB UID·node/boot/helper·native source8r2/원래 SHA·managed gp_api TLS READ ONLY 중앙0과 Ready5/policy3/placement2/같은 Draft1/예산 적합성을 GET-only로 재검사했다. actual observer/publisher 실행·예약·사용자 LWS·GPU·독립 반환·정산0·첫 배포판 미완료다. 명시 catalog RBAC10은 v606에서 수용 완료이며 중복 설치0이다.
+
+**다음 P1-O1/O2/O3 개발·시험:** 현재 scope/Draft/source8/권한/공급 이미지2를 재사용해 예약 전 한 fresh original 수명의 전체 준비·실패 원복을 닫는다. 실제 member의 NRI binding/source·observer/이 reader/publisher·v603 direct-parent/v600 순서를 연결→paired published/live Ready→whole/Create/Start/GPU→독립 반환·기존 비영 정산→실제 raw/headACK 유실/재전송/재시작/current·다중 노드→same P2 사용자/복구→P3/RC·고정소스 전수다. 마친 권한/이미지/standalone 준비 반복·fixture/ACK/Pod 종료를 물리 권위로 채택0이다.
+
+# v0.607 이력 — live publisher 수명 연결·새 executor GET·native NodeScope 재사용
 
 [구현·실제 범위·실패](live-publisher-custody-native-reuse-v0607.md)/[검증](../evidence/live-publisher-custody-native-reuse-v0607-2026-10-12.json). 기준 `4306c60` / schema062·goal active다. publisher4 객체를 기존 relay SQLite/CAS/불변 이력/current 권한·UID/RV 정리에 연결했다. exact renderer/nonce·원래 initialized outbox 요구·응답 유실/reopen/no-rePOST·경쟁·Running≠headACK/물리 권위·node 비건강 cleanup을 시험했다. closed relay 계약과 중앙 usage/release·원장/Credit 유지·새 source/회계/API/SQL0이다.
 

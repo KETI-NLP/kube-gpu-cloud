@@ -252,6 +252,60 @@ def render_case():
     )
 
 
+def test_initialized_reader_is_readonly_before_ACK_and_after_publication(h, live):
+    s = live
+    sid = s.rows[0]["session_id"]
+    head = digest(s.rows[1])
+    before = hashlib.sha256((s.directory / "observation.sqlite").read_bytes()).hexdigest()
+    value = module.inspect_prefix(
+        s.directory, s.registered, s.remote, sid, 2, head, published=False
+    )
+    assert value["initialized_prefix_current"] and not value["synchronized_prefix_current"]
+    assert (
+        value["uploaded"] == value["local_ACK_writes"] == 0
+        and s.writer.status()["acknowledged"] == 0
+    )
+    assert hashlib.sha256((s.directory / "observation.sqlite").read_bytes()).hexdigest() == before
+    s.publisher.cycle()
+    before = hashlib.sha256((s.directory / "observation.sqlite").read_bytes()).hexdigest()
+    value = module.inspect_prefix(s.directory, s.registered, s.remote, sid, 2, head, published=True)
+    assert (
+        value["synchronized_prefix_current"]
+        and not value["source_private_key_read"]
+        and not value["observer_closed"]
+    )
+    assert hashlib.sha256((s.directory / "observation.sqlite").read_bytes()).hexdigest() == before
+
+
+def test_initialized_or_published_reader_never_turns_Gap_into_continuity(live):
+    s = live
+    put(s.writer, s.rows[2])
+    put(s.writer, s.rows[3])
+    sid = s.rows[0]["session_id"]
+    head = digest(s.rows[1])
+    for published in (False, True):
+        value = module.inspect_prefix(
+            s.directory, s.registered, s.remote, sid, 2, head, published=published
+        )
+        assert not value["initialized_prefix_current"] and not value["synchronized_prefix_current"]
+    assert s.writer.status()["retained"] == 4 and s.writer.status()["acknowledged"] == 0
+
+
+def test_reader_remote_failure_and_wrong_ready_prefix_do_not_write_or_recreate(live):
+    s = live
+    sid = s.rows[0]["session_id"]
+    head = digest(s.rows[1])
+    before = s.writer.status()
+    with pytest.raises(ValueError):
+        module.inspect_prefix(
+            s.directory, s.registered, s.remote, sid, 2, "f" * 64, published=False
+        )
+    s.remote.archive_protocol = lambda: (_ for _ in ()).throw(OSError("TEST-revoked-or-lost-GET"))
+    with pytest.raises(OSError):
+        module.inspect_prefix(s.directory, s.registered, s.remote, sid, 2, head, published=False)
+    assert s.writer.status() == before
+
+
 def test_live_plan_mounts_only_existing_outbox_and_no_signing_key_root_or_SA_token():
     arguments = render_case()
     before = copy.deepcopy(arguments)

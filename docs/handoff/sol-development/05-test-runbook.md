@@ -1,5 +1,11 @@
 # 05 — 개발·시험·빌드·증거 기록 실행 안내
 
+## v0.608 현재 검증 — 원래 초기화/게시 현재성 reader
+
+[상세 결과](../../design/original-outbox-publisher-current-v0608.md)/[증거](../../evidence/original-outbox-publisher-current-v0608-2026-10-12.json). 같은 source1569 관련12파일450 수집/실행/통과·신규14·fail/error/skip0·경고2·JUnit335.85초·literal collection/JUnit exact다. 전체599파일17,322는 수집만·전수 실행0이다. 새 /tmp PG 정리·35DB 접촉0·SQL/lock63·원본11/frozen45/native70·직전76증거 유지다. 실제 local CPU embedded reader/SQLite 원문 무변경·fresh PG/API/headACK와 TEST Kubernetes race/응답 유실을 구분한다. 실제 cluster는 current GET-only/managed TLS READ ONLY·제품/source8/사용자 준비 유지이고 observer/publisher/GPU/정산0이다.
+
+다음 실제 시험은 예약 전 original 수명/원복 준비→actual member/NRI binding/source/paired publisher Ready→GPU·독립 반환/기존 비영 정산→raw/headACK 유실/재전송/재시작/current·다중 노드→same P2/P3/RC·고정소스 전수다. 이미 통과한 준비/권한을 반복하거나 ACK/Pod 부재를 반환으로 해석하지 않는다.
+
 ## v0.607 현재 — live publisher 수명·최소 GET·native source 재사용
 
 [구현·실제 범위](../../design/live-publisher-custody-native-reuse-v0607.md)/[검증](../../evidence/live-publisher-custody-native-reuse-v0607-2026-10-12.json). 최종 source1565 관련10파일 **436 수집/실행/통과**·신규17·fail/error/skip0·경고2·JUnit309.524초·literal collection exact다. 전체597파일 **17,308 수집만/전수 실행0**·새 `/tmp` PG 종료/정리·35DB 접촉0이다. 초기 immutable/retained trigger 기대문구·sandbox DB socket·source drift 실행은 최종에 합산0이다. 실제는 member 최소 GET4 설치/재개·자체 native TLS GET5/SSAR13·source8r2/current/원래595 host SHA·같은 scope/정책/배치/Draft/예산·native DB TLS READ ONLY 중앙0이며 LOCAL publisher 양성은 TEST Kubernetes/outbox+실제 SQLite다.
