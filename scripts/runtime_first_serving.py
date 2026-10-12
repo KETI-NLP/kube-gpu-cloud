@@ -1,0 +1,385 @@
+"""Trusted installer sequencing across already-held original node lifetimes.
+
+Ports wrap the EXISTING original-node driver and NRI lifecycle, not a new
+permission/ownership provider. No FD/PID discovery, background retries, restart,
+allocation/fence/usage/settlement or automatic cancellation/refund. The caller
+keeps both original frames alive through explicit rollback and close.
+"""
+
+import json
+import os
+import threading
+from datetime import UTC, datetime
+from pathlib import Path
+from typing import Any
+
+from gpu_platform_evidence import canonical, digest
+from gpu_platform_evidence.node_observation import uuid
+
+from scripts.admit_user_serving import admit
+from scripts.release_pilot_kubernetes_bundle import _private_output_directory, _write_new
+from scripts.runtime_first_kubelet import submitted_members
+
+
+def check(value):
+    if not value:
+        raise ValueError("OriginalServingSequenceRejected")
+
+
+class OriginalServingSequence:
+    """One caller-local orchestration, never persisted owner reconstruction.
+
+    Node ports: current(), bind(member), activate(), observe_activation(),
+    start(), stop(), restore(), restored_ready(), close(). start/restore use
+    their SAME original driver plus independently held fresh kubelet pidfds.
+    Observer: preflight(), prepare(group,pods,boots), ready(group,pods,boots).
+    ready() must freshly recheck the exact live group/Pod/node identities and
+    publisher synchronization, not return a cached Pod Ready/receipt alone.
+    These are reviewed trusted installer adapters. Ready is only an operational
+    barrier, NOT allocation/fence authority; existing native checks still run.
+    """
+
+    def __init__(self, originals, observer, boot_ids, output, *, clock=None):
+        check(type(originals) is dict and type(boot_ids) is dict)
+        check(len(originals) == 2 and set(originals) == set(boot_ids))
+        for node, boot in boot_ids.items():
+            uuid(node)
+            uuid(boot)
+        check(len({id(port) for port in originals.values()}) == 2)
+        for port in originals.values():
+            check(
+                all(
+                    callable(getattr(port, name, None))
+                    for name in (
+                        "current",
+                        "bind",
+                        "activate",
+                        "observe_activation",
+                        "start",
+                        "stop",
+                        "restore",
+                        "restored_ready",
+                        "close",
+                    )
+                )
+            )
+        check(
+            all(
+                callable(getattr(observer, name, None))
+                for name in ("preflight", "prepare", "ready")
+            )
+        )
+        self.originals = dict(originals)
+        self.observer = observer
+        self.boot_ids = json.loads(canonical(boot_ids))
+        self.pid, self.tid = os.getpid(), threading.get_native_id()
+        self.clock = clock or (lambda: datetime.now(UTC))
+        self.policy = self._policy()
+        self.root = _private_output_directory(Path(output))
+        self.index, self.phase = 0, "prepared"
+        self.closed = False
+        self.group: dict[str, Any] | None = None
+        self.pods: list[dict[str, Any]] | None = None
+        self.admission: dict[str, Any] | None = None
+        self.graph = None
+        self.activated, self.started, self.restored = set(), set(), set()
+        self.rollback_attempted = self.close_attempted = False
+        self._save("prepared", dict(node_uids=sorted(originals), same_originals_required=True))
+
+    def _policy(self):
+        return (
+            self.pid,
+            self.tid,
+            tuple((node, id(port)) for node, port in self.originals.items()),
+            id(self.observer),
+            canonical(self.boot_ids),
+            id(self.clock),
+        )
+
+    def _owner(self):
+        check(not self.closed and os.getpid() == self.pid and threading.get_native_id() == self.tid)
+        check(self._policy() == self.policy)
+
+    def _current(self):
+        self._owner()
+        for port in self.originals.values():
+            port.current()
+            self._owner()
+
+    def _save(self, event, value):
+        self._owner()
+        self.index += 1
+        _write_new(
+            self.root / (str(self.index).zfill(5) + "-" + event + ".json"), canonical(value), 0o600
+        )
+        fd = os.open(self.root, os.O_RDONLY | os.O_DIRECTORY | os.O_NOFOLLOW)
+        try:
+            os.fsync(fd)
+        finally:
+            os.close(fd)
+
+    def _failure(self, stage):
+        self.phase = "uncertain"
+        self._save(
+            "stopped",
+            dict(
+                stage=stage,
+                same_originals_must_remain_alive=True,
+                automatic_retry=False,
+                automatic_release=False,
+                automatic_close=False,
+                authority=False,
+            ),
+        )
+
+    def request_admission(
+        self,
+        owner,
+        operator,
+        deployment_id,
+        profile_id,
+        revision,
+        keys,
+        draft,
+        policy,
+        route_pins,
+        *,
+        network,
+        policy_hashes,
+    ):
+        self._owner()
+        check(self.phase == "prepared")
+        self.phase = "admission-attempted"  # BEFORE any callback/remote effect
+        try:
+            self._current()
+            self.observer.preflight()  # real image/target/transport prerequisites BEFORE reserve
+            self._current()
+            self.admission = admit(
+                owner,
+                operator,
+                deployment_id,
+                profile_id,
+                revision,
+                keys,
+                draft,
+                policy,
+                route_pins,
+                str(self.root / "admission"),
+                network=network,
+                policy_hashes=policy_hashes,
+                clock=self.clock,
+            )
+            self._owner()
+            check(
+                self.admission["deployment_id"] == deployment_id
+                and self.admission["start_requested"] is True
+                and self.admission["dispatch_confirmed"] is False
+            )
+            uuid(self.admission["group_id"])
+            self.phase = "awaiting-members"
+            self._save("admission-returned", self.admission)
+            return dict(self.admission)
+        except BaseException:
+            self._failure("admission")
+            raise
+
+    def observe_members_once(self, owner, read_pods):
+        """One actual read; Pending is NOT terminal, no mutation resend/poll loop."""
+        self._owner()
+        check(self.phase == "awaiting-members" and self.admission is not None)
+        assert self.admission is not None
+        try:
+            self._current()
+            group = owner.serving_group(self.admission["deployment_id"])
+            check(group["id"] == self.admission["group_id"])
+            check(group["deployment_id"] == self.admission["deployment_id"])
+            if group["state"] == "Pending":
+                self._save(
+                    "members-pending",
+                    dict(
+                        group_id=group["id"],
+                        observation_pending=True,
+                        authority=False,
+                        reservation_reissued=False,
+                    ),
+                )
+                return False
+            check(group["state"] == "Submitted" and group["lws_uid"])
+            pods = read_pods(group["binding"]["namespace"])
+            check(type(pods) is list)
+            members = [
+                p
+                for p in pods
+                if p.get("metadata", {}).get("labels", {}).get("gpu-platform.dev/group-attempt")
+                == group["id"]
+            ]
+            if len(members) < 2 or any(not p.get("spec", {}).get("nodeName") for p in members):
+                self._save(
+                    "members-pending",
+                    dict(
+                        group_id=group["id"],
+                        observation_pending=True,
+                        authority=False,
+                        reservation_reissued=False,
+                    ),
+                )
+                return False
+            selected = submitted_members(group, pods, self.boot_ids)
+            deadline = datetime.fromisoformat(group["deadline"])
+            check(deadline > self.clock())
+            self.group, self.pods = json.loads(canonical((group, members)))
+            self.members = {m["member_selector"]["node_uid"]: m for m in selected}
+            check(set(self.members) == set(self.originals))
+            self.graph = canonical((self.group, self.pods, self.members))
+            self._current()
+            self._save(
+                "actual-members",
+                dict(
+                    group_id=group["id"],
+                    lws_uid=group["lws_uid"],
+                    members=selected,
+                    graph_sha256=digest((group, members)),
+                    authority=False,
+                ),
+            )
+            self.phase = "observer-attempted"
+            self._save("observer-intent", dict(group_id=group["id"], automatic_retry=False))
+            self.observer.prepare(*json.loads(canonical((self.group, self.pods, self.boot_ids))))
+            self._owner()
+            self.phase = "awaiting-observer"
+            return True
+        except BaseException:
+            if self.phase == "awaiting-members":
+                self._save(
+                    "observation-error",
+                    dict(
+                        read_only=True,
+                        same_originals_retained=True,
+                        automatic_reservation_or_restart=False,
+                    ),
+                )
+            else:
+                self._failure("members-or-observer-prepare")
+            raise
+
+    def _ready(self):
+        self._current()
+        check(self.group is not None and self.pods is not None)
+        assert self.group is not None and self.pods is not None
+        check(canonical((self.group, self.pods, self.members)) == self.graph)
+        check(datetime.fromisoformat(self.group["deadline"]) > self.clock())
+        ready = self.observer.ready(*json.loads(canonical((self.group, self.pods, self.boot_ids))))
+        self._owner()
+        check(type(ready) is bool)
+        check(datetime.fromisoformat(self.group["deadline"]) > self.clock())
+        return ready
+
+    def launch_once(self):
+        """All observer Ready BEFORE ANY native bind/activation/start; recheck each effect."""
+        self._owner()
+        check(self.phase == "awaiting-observer")
+        assert self.group is not None
+        stage = "observer-ready"
+        try:
+            if not self._ready():
+                self._save(
+                    "observer-pending",
+                    dict(observation_pending=True, native_effects=0, authority=False),
+                )
+                return False
+            self.phase = "launch-attempted"
+            for node, port in self.originals.items():
+                stage = "bind"
+                check(self._ready())
+                self._save(
+                    "bind-intent",
+                    dict(node_uid=node, member=self.members[node], automatic_retry=False),
+                )
+                port.bind(json.loads(canonical(self.members[node])))
+                self._owner()
+            for node, port in self.originals.items():
+                stage = "activate"
+                check(self._ready())
+                self._save("activate-intent", dict(node_uid=node, automatic_retry=False))
+                self.activated.add(node)  # BEFORE attempted transition/signal, AFTER durable intent
+                port.activate()
+                self._owner()
+                port.observe_activation()
+                self._owner()
+            for node, port in self.originals.items():
+                stage = "start"
+                check(self._ready())
+                self._save("start-intent", dict(node_uid=node, automatic_retry=False))
+                self.started.add(node)  # BEFORE attempted frontend, AFTER durable intent
+                port.start()
+                self._owner()
+            self.phase = "frontend-started"
+            self._save(
+                "frontend-returned",
+                dict(
+                    group_id=self.group["id"],
+                    native_ready=False,
+                    GPU_verified=False,
+                    accounting_authority=False,
+                ),
+            )
+            return True
+        except BaseException:
+            if self.phase == "awaiting-observer":
+                self._save(
+                    "observation-error",
+                    dict(
+                        read_only=True,
+                        same_originals_retained=True,
+                        automatic_restart=False,
+                        native_effects=0,
+                    ),
+                )
+            else:
+                self._failure(stage)
+            raise
+
+    def rollback(self):
+        """One explicit SAME-original rollback, no new-admission prerequisite.
+
+        If an effect's response is lost, reconcile through the original native
+        driver's existing journal; do not replay this orchestration or signals.
+        """
+        self._owner()
+        check(self.phase in {"uncertain", "frontend-started"} and not self.rollback_attempted)
+        self.rollback_attempted = True
+        try:
+            for node, port in reversed(tuple(self.originals.items())):
+                if node not in self.activated:
+                    continue
+                if node in self.started:
+                    self._save("stop-intent", dict(node_uid=node, automatic_retry=False))
+                    port.stop()
+                    self._owner()
+                self._save("restore-intent", dict(node_uid=node, automatic_retry=False))
+                port.restore()
+                self._owner()
+                port.restored_ready()
+                self._owner()
+                self.restored.add(node)
+            self.phase = "restored"
+        except BaseException:
+            self._failure("rollback")
+            raise
+
+    def close(self):
+        self._owner()
+        check(not self.close_attempted and (not self.activated or self.activated <= self.restored))
+        self.close_attempted = True
+        for port in self.originals.values():
+            port.close()  # existing driver refuses a live/uncertain child
+            self._owner()
+        self._save(
+            "closed",
+            dict(
+                same_original_frames_closed=True,
+                GPU_return_or_release=False,
+                accounting_authority=False,
+            ),
+        )
+        self.closed = True

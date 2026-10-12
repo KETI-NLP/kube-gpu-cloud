@@ -1,4 +1,14 @@
-# v0.599 현재 — 같은 설치 fresh original FD 수명 실제 수용·현재 closed
+# v0.600 현재 — 통합 실행 순서·비종료 NRI Ready 검사 로컬 수용
+
+[구현·실패·수용 경계](runtime-first-serving-sequence-v0600.md)/[검증](../evidence/runtime-first-serving-sequence-v0600-2026-10-12.json). 기준 `bc36ecf` / schema062·goal active다. 두 원래 live adapter의 current/관측 사전 검사→기존 admission→actual Submitted/scheduled member→관측 prepare 한 번→각 효과 전 paired Ready→bind/checked activation/첫 frontend 순서를 연결했다. 기존 API/worker/중앙 usage/release·원장/Credit 재사용·새 회계/권위/endpoint/SQL0이다. 읽기 재관측과 효과 재발행을 분리하고 응답 유실 시 원본 유지·명시 역순 원복·중복 rollback/partial close/restart 거절·deadline 불변을 시험했다.
+
+기존 NRI terminal 검사를 첫 실행 전에 기다리지 않도록 read-only `ObserveReady`/`--observe-ready`를 추가했다. 원래 Pod UID/spec/image·Running/restart0/containerID·exact 동기화/복원 보고→Pod/target/boot/head 재검사다. **on-node operational barrier일 뿐 중앙 publisher/source/headACK·native 권위의 대체가 아니다.** TEST Kubernetes/NRI/native 양성과 실제 `/tmp` DB API/worker를 구분한다. 실제 새 예약/LWS/NRI/GPU/host 신호/DB 연결0이며 기존 제품4/API·DB Pod·Secret Ready/UID와 catalog RBAC10의 current UID/spec GET10만 확인·POST/DELETE0이다.
+
+최종 같은 source1555 관련9 **353 수집/실행/통과**·신규63·failure/error/skip0·경고 각2다. literal node ID352와 기존 import-time epoch UUID4 TEST1의 명시 대응을 구분한다. 전체592파일 **17,150 수집만/전수 실행0**·예비 결과 합산0·새 /tmp PG 종료·35DB 접촉0이다. SQL/lock63·원본11/frozen45/native70·서명 이력·직전 tracked 증거68 보존·역사 private 원문/키 변경0·반복 전체 private rehash 미실행이다.
+
+**다음 개발·시험 P1-O1/O2/O3:** 이번 순서에 기존 실제 source/publisher/head/ACK 현재 검사·node-observer-v2 lifecycle·같은 original native protocol adapter를 연결한다. 준비 뒤 한 fresh 원래 수명을 reserve→same Draft actual scheduled member→paired Ready→whole/Create/Start/GPU→독립 반환/기존 비영 정산까지 유지한다. 이어 raw/ACK 유실·재전송·재시작/current·다중 노드→same P2 사용자/자격/복구→P3 장애/backup/restore/RC/고정소스 전수 실행이다. 완료한 RBAC/image/root/source·standalone custody 준비 반복·닫힌 owner 재채택·같은 승인 재질의0·**첫 배포판/실제 통합 GPU·정산 미완료**다.
+
+# v0.599 이력 — 같은 설치 fresh original FD 수명 실제 수용·현재 closed
 
 [실제 수명·부정 시험·종료 구분](runtime-current-original-custody-v0599.md)/[검증](../evidence/runtime-current-original-custody-v0599-2026-10-12.json). 기준 `19548c2` / schema062·goal active다. 기존 승인 native13/hostPID/Unconfined/ROroot/RWplatform+exactconfig·private Memory emptyDir CPU holder2에서 **원래 actor/cgroup view/PID1 manager/primary SO_PEERPIDFD/kubelet·자격 FD**를 같은 프로세스에 유지했다. actual 두 frame의 native principal 검증/SSAR44/GET10·current template/route-plan2·member 없는 activation 거절2/원본 유지/poll을 수용했다. control 자격 원래추출·같은 issuer 로컬token2·native 제한600초token2만·host영구자격/새권한/키/epoch0이다.
 

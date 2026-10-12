@@ -1,6 +1,12 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
-## v0.599 현재 — 실제 original 수명 수용 closed·다음은 한 수명의 통합 실행
+## v0.600 현재 — 통합 순서·in-flight 관측 Ready 로컬 구현 완료
+
+[계약·실패·실제 수준](../../design/runtime-first-serving-sequence-v0600.md)/[검증](../../evidence/runtime-first-serving-sequence-v0600-2026-10-12.json). 같은 원래 frame2에 기존 admission/actual member/paired Ready/bind/activation/frontend 순서를 연결하고 read-only `ObserveReady`를 추가했다. 새 /tmp DB의 실제 API/worker·TEST native/NRI 구분·원본 유지/명시 원복/효과 중복 거절·중앙 중복 회계0이다. related353/신규63 통과·전체17,150 수집만·새 실제 GPU/정산0·기존 제품과 RBAC10의 GET-only 재검사/쓰기0·goal active·첫 배포판 미완료다.
+
+다음 P1-O1/O2/O3는 **이 순서에 기존 실제 source/publisher/headACK 현재 검사·node-observer-v2 lifecycle와 같은 original native protocol adapter를 연결**하고, 준비 뒤 한 fresh 수명에서 reserve→same Draft actual scheduled member→paired Ready→whole/Create/Start/GPU→독립 반환/기존 비영 정산까지 유지하는 것이다. on-node Ready를 중앙 publisher 현재성·물리 권위로 승격하지 않는다. raw/ACK 유실·재전송·재시작/current·다중 노드→same P2/P3/RC/전수·마친 권한/공급/원본 준비 반복·닫힌 FD 채택·같은 승인 재질의0이다.
+
+## v0.599 이력 — 실제 original 수명 수용 closed·다음은 한 수명의 통합 실행
 
 [설계·실제 경계](../../design/runtime-current-original-custody-v0599.md)/[검증](../../evidence/runtime-current-original-custody-v0599-2026-10-12.json). 같은 승인 holder2/private Memory credential·original FD frame2·native 두 frame의 native principal 검증/SSAR44/GET10/template/route-plan2·조기 activation 거절/원본 유지·정상 close2/FD 종료/namespace원복·독립 read4/UID 정리4를 수용했다. 현재closed·예약/사용자LWS/NRI/GPU/신호/SQL0·source1553 불변·이번pytest0/직전315pass/17,087 collect-only 보존·Ready13/source8r2/제품/Unknown/중앙0 유지·goal active·첫 배포판 미완료다.
 

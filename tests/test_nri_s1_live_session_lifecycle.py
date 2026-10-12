@@ -363,6 +363,171 @@ def session_terminal(api, journal, *, success=True):
     ] = json.dumps(coordinator, sort_keys=True) + "\n"
 
 
+def session_running(api, journal):
+    # TEST receipt only; the real barrier never promotes it to native authority.
+    session_terminal(api, journal)
+    pod = api.objects[lifecycle._path(journal.plan[lifecycle.SESSION_INDEX])]
+    pod["status"]["phase"] = "Running"
+    observer = pod["status"]["containerStatuses"][0]
+    observer.update(
+        ready=True,
+        containerID="containerd://fixture",
+        state={"running": {"startedAt": "2026-09-28T01:03:00Z"}},
+    )
+    return pod
+
+
+@pytest.mark.parametrize(
+    "fault",
+    [
+        None,
+        "pending",
+        "observer-restart",
+        "observer-image",
+        "observer-not-ready",
+        "observer-exited",
+        "coordinator-missing",
+        "coordinator-failed",
+        "receipt-source",
+        "receipt-node",
+        "receipt-digest",
+        "receipt-timeout",
+        "receipt-authority",
+        "pod-replaced",
+        "head",
+        "permission",
+        "subject",
+    ],
+)
+def test_inflight_ready_requires_same_live_observer_and_exact_non_authority_report(tmp_path, fault):
+    target, _, _, _, _, journal = setup(tmp_path)
+    api = API(target)
+    try:
+        create_to_stage(api, journal)
+        stage_terminal(api, journal)
+        observe_stage(api, journal)
+        create_session(api, journal)
+        pod = session_running(api, journal)
+        observer = pod["status"]["containerStatuses"][0]
+        coordinator = pod["status"]["initContainerStatuses"][1]
+        key = (target["system_namespace"], pod["metadata"]["name"], "socket-coordinator")
+        report = json.loads(api.logs[key])
+        if fault == "pending":
+            pod["status"]["phase"] = "Pending"
+        elif fault == "observer-restart":
+            observer["restartCount"] = 1
+        elif fault == "observer-image":
+            observer["imageID"] = "sha256:" + "0" * 64
+        elif fault == "observer-not-ready":
+            observer["ready"] = False
+        elif fault == "observer-exited":
+            observer["state"] = {"terminated": {"exitCode": 0}}
+        elif fault == "coordinator-missing":
+            pod["status"]["initContainerStatuses"].pop()
+        elif fault == "coordinator-failed":
+            coordinator["state"]["terminated"]["exitCode"] = 1
+        elif fault in {"receipt-source", "receipt-node"}:
+            report["source_id" if fault == "receipt-source" else "node_uid"] = str(uuid4())
+        elif fault == "receipt-timeout":
+            report.update(
+                accepted=False,
+                runtime_synchronized=False,
+                decision="TimedOut",
+                ready_receipt_sha256=None,
+            )
+        elif fault == "receipt-authority":
+            report["allocation_or_fence_authority"] = True
+        elif fault == "pod-replaced":
+            pod["metadata"]["uid"] = str(uuid4())
+        elif fault == "permission":
+            api.allowed = False
+        elif fault == "subject":
+            api.subject = "foreign"
+        report["receipt_sha256"] = lifecycle.digest(
+            {k: v for k, v in report.items() if k != "receipt_sha256"}
+        )
+        if fault == "receipt-digest":
+            report["receipt_sha256"] = "0" * 64
+        api.logs[key] = json.dumps(report) + "\n"
+        before = journal.snapshot()
+        args = dict(
+            expected_subject=SUBJECT,
+            expected_event_head=before["event_head"] if fault != "head" else "0" * 64,
+        )
+        calls = len(api.calls)
+        if fault in {"pod-replaced", "head", "permission", "subject"}:
+            with pytest.raises(ValueError):
+                lifecycle.observe_session_ready(api, journal, **args)
+        else:
+            result = lifecycle.observe_session_ready(api, journal, **args)
+            assert result["observer_ready"] is (fault is None)
+            assert (
+                result["terminal_observed"]
+                is result["allocation_or_fence_authority"]
+                is result["accounting_or_credit_authority"]
+                is False
+            )
+        assert journal.snapshot() == before
+        assert all(
+            method in {"GET", "LOG"}
+            or path in {lifecycle.SELF_SUBJECT_REVIEW, lifecycle.SELF_SUBJECT_ACCESS_REVIEW}
+            for method, path in api.calls[calls:]
+        )
+    finally:
+        journal.close()
+
+
+@pytest.mark.parametrize("race", ["uid", "exit", "restart", "node-boot", "head", "read-loss"])
+def test_inflight_ready_rechecks_pod_target_and_journal_after_log_read(tmp_path, race):
+    target, _, _, _, _, journal = setup(tmp_path)
+    api = API(target)
+    try:
+        create_to_stage(api, journal)
+        stage_terminal(api, journal)
+        observe_stage(api, journal)
+        create_session(api, journal)
+        pod = session_running(api, journal)
+        original = api.logs_scoped
+
+        def logs(*args):
+            result = original(*args)
+            if race == "uid":
+                pod["metadata"]["uid"] = str(uuid4())
+            elif race == "exit":
+                pod["status"]["phase"] = "Succeeded"
+            elif race == "restart":
+                pod["status"]["containerStatuses"][0]["restartCount"] = 1
+            elif race == "node-boot":
+                api.node["status"]["nodeInfo"]["bootID"] = str(uuid4())
+            elif race == "head":
+                pass
+            else:
+                raise OSError("TEST read response loss")
+            return result
+
+        api.logs_scoped = logs
+        head = journal.snapshot()["event_head"]
+        if race in {"exit", "restart"}:
+            assert not lifecycle.observe_session_ready(
+                api, journal, expected_subject=SUBJECT, expected_event_head=head
+            )["observer_ready"]
+        elif race == "head":
+            # Force a different observed head without making an effect/terminal inference.
+            original_snapshot = journal.snapshot
+            journal.snapshot = lambda: {**original_snapshot(), "event_head": "0" * 64}
+            with pytest.raises(ValueError):
+                lifecycle.observe_session_ready(
+                    api, journal, expected_subject=SUBJECT, expected_event_head=head
+                )
+        else:
+            with pytest.raises(OSError if race == "read-loss" else ValueError):
+                lifecycle.observe_session_ready(
+                    api, journal, expected_subject=SUBJECT, expected_event_head=head
+                )
+    finally:
+        journal.close()
+
+
 def recovery_files(tmp_path, journal):
     source_id = journal.header["source_id"]
     registration = json.loads(

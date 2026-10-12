@@ -1,6 +1,10 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
-## v0.599 현재 적용 — 같은 설치 original 수명 검증·일회성 준비와 통합 실행 분리
+## v0.600 현재 적용 — 준비·실행·종료 검사의 순서 연결
+
+[구현·시험·경계](runtime-first-serving-sequence-v0600.md)/[검증](../evidence/runtime-first-serving-sequence-v0600-2026-10-12.json). 기존 admission/API/worker/native·중앙 회계를 재사용해 원래 live frame2와 실제 member/paired Ready/첫 실행 순서를 연결한다. terminal 관측 종료를 첫 Create 전 전제조건으로 삼지 않고 별도 read-only in-flight operational Ready 검사를 추가했다. 중앙 publisher/source 현재성·권위 조건은 낮추지 않는다. 읽기 재관측과 효과 재시도·신규 실행과 같은 원본의 최소 원복을 구분하며 중복 rollback/restart/자동 refund0이다. related353 통과/전체17,150 수집만·실제 통합 GPU/정산 미완료다. 과거 private reference 전체 반복 rehash 대신 이번 변경 외 source·SQL/lock/원본/frozen/native·서명과 tracked 증거를 검증하고 역사 원문은 수정하지 않는다. 다음은 이 순서의 실제 source/publisher/headACK·NRI/native 연결→same P1 실제 GPU/독립 정산→P2/P3/RC이며 권한/공급/standalone custody 준비를 반복하지 않는다.
+
+## v0.599 이력 적용 — 같은 설치 original 수명 검증·일회성 준비와 통합 실행 분리
 
 [실제 수명·다음 실행](runtime-current-original-custody-v0599.md)/[검증](../evidence/runtime-current-original-custody-v0599-2026-10-12.json). 실제 원래 FD frame2와 제한자격/current/template·member 없는 조기 activation 거절·원본 유지·close/namespace원복/credential삭제/UID정리를 수용했다. 아직 사용자 예약/whole/NRI/GPU/정산0·이번pytest0·제품소스 불변이다. 현재 closed metadata를 미래 owner로 채택하지 않고 단순 준비 수용을 반복하지 않는다. 다음은 같은 계약에서 fresh 원본 수명 하나를 reserve→actual member/NRI Ready→whole/GPU→독립 반환/기존 정산까지 유지하는 통합 실행·same P2/P3/RC다. CPU 정리를 Unknown 사용자 정산에 종속시키지 않으며 물리 권위를 낮추지 않는다.
 

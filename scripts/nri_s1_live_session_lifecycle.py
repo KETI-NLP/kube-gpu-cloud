@@ -1862,7 +1862,7 @@ def observe_stage(api, journal, *, expected_subject, expected_event_head=None):
     return {"terminal_observed": True, "stage_accepted": accepted, "evidence": evidence}
 
 
-def _coordinator_final(api, journal, pod):
+def _coordinator_final(api, journal, pod, *, require_terminal=True):
     init_statuses = pod.get("status", {}).get("initContainerStatuses", [])
     coordinators = [row for row in init_statuses if row.get("name") == "socket-coordinator"]
     check(len(coordinators) <= 1, "LiveSessionLifecycleSessionPodInvalid")
@@ -1870,7 +1870,7 @@ def _coordinator_final(api, journal, pod):
         return None
     coordinator = coordinators[0]
     terminated = coordinator.get("state", {}).get("terminated", {})
-    if not terminated:
+    if require_terminal and not terminated:
         return None
     logs = api.logs_scoped(
         journal.target["system_namespace"],
@@ -1944,12 +1944,109 @@ def _coordinator_final(api, journal, pod):
         and coordinator.get("imageID") == journal.header["image_id"]
         and type(coordinator.get("restartCount")) is int
         and coordinator.get("restartCount") >= 0
-        and terminated.get("exitCode") == 0
-        and terminated.get("reason") == "Completed"
+        and (
+            (terminated.get("exitCode") == 0 and terminated.get("reason") == "Completed")
+            or (not require_terminal and bool(coordinator.get("state", {}).get("running")))
+        )
     )
     if not valid:
         return None
     return {"result": result, "status": coordinator, "terminated": terminated, "logs": logs}
+
+
+def observe_session_ready(api, journal, *, expected_subject, expected_event_head=None):
+    """Read-only in-flight synchronization barrier, not a terminal/authority fact.
+
+    Unlike ObserveSession, do not wait for the bounded observer to finish before
+    the first native Create/Start. Check the original planned Pod UID/spec/image,
+    live observer (no restart), and exact coordinator synchronization/restore
+    receipt through current GET/log permission. Re-read the same Pod and target
+    after the logs; a receipt on its own cannot authorize an effect. The caller
+    still freshly rechecks its actual user group/member and source identities.
+    """
+    check(
+        expected_subject == journal.header["expected_subject"], "LiveSessionLifecycleSubjectChanged"
+    )
+    _current_plan(journal)
+    states, head = journal._validate()
+    check(expected_event_head == head, "LiveSessionLifecycleHeadChanged")
+    state = states[SESSION_INDEX]
+    check(
+        state["current"] is not None and state["terminal"] is None and not state["delete_intent"],
+        "LiveSessionLifecycleSessionObserveStateInvalid",
+    )
+    before, before_digest = _target_snapshot(api, journal.target, journal.expected_runtime)
+    item = journal.plan[SESSION_INDEX]
+    _authority(api, expected_subject, verb="get", item=item)
+    _authority(
+        api,
+        expected_subject,
+        verb="get",
+        resource=("", "pods"),
+        namespace=journal.target["system_namespace"],
+        subresource="log",
+    )
+
+    def live(pod):
+        safe = _safe_response(item, pod)
+        check(safe["uid"] == state["current"]["uid"], "LiveSessionLifecycleUIDChanged")
+        statuses = pod.get("status", {}).get("containerStatuses", [])
+        if pod.get("status", {}).get("phase") != "Running" or len(statuses) != 1:
+            return False
+        row = statuses[0]
+        return (
+            row.get("name") == "observer"
+            and row.get("image") in _canonical_image_names(journal.header["image_ref"])
+            and row.get("imageID") == journal.header["image_id"]
+            and type(row.get("restartCount")) is int
+            and row["restartCount"] == 0
+            and row.get("ready") is True
+            and type(row.get("state", {}).get("running")) is dict
+            and bool(row["state"]["running"])
+            and type(row.get("containerID")) is str
+            and row["containerID"].startswith("containerd://")
+            and bool(row["containerID"].removeprefix("containerd://"))
+        )
+
+    pod = api.request("GET", _path(item))
+    active = live(pod)
+    report = _coordinator_final(api, journal, pod, require_terminal=False) if active else None
+    ready = (
+        active
+        and report is not None
+        and report["result"]["accepted"] is True
+        and report["result"]["decision"] == "ReadyObserved"
+    )
+    current = api.request("GET", _path(item))
+    # Ignore kubelet heartbeat/resourceVersion churn, not container restart or UID/spec drift.
+    current_active = live(current)
+    ready = (
+        ready
+        and current_active
+        and (
+            pod.get("status", {}).get("containerStatuses")
+            == current.get("status", {}).get("containerStatuses")
+        )
+    )
+    after, after_digest = _target_snapshot(api, journal.target, journal.expected_runtime)
+    check(before == after and before_digest == after_digest, "LiveSessionLifecycleTargetChanged")
+    check(journal.snapshot()["event_head"] == head, "LiveSessionLifecycleHeadChanged")
+    return dict(
+        observer_ready=bool(ready),
+        pod_uid=state["current"]["uid"],
+        source_id=journal.header["source_id"],
+        registration_digest=journal.header["registration_digest"],
+        node_uid=journal.target["node_uid"],
+        boot_id=journal.target["boot_id"],
+        event_head=head,
+        ready_receipt_sha256=report["result"]["ready_receipt_sha256"]
+        if ready and report is not None
+        else None,
+        terminal_observed=False,
+        cluster_mutation_performed=False,
+        allocation_or_fence_authority=False,
+        accounting_or_credit_authority=False,
+    )
 
 
 def observe_session(api, journal, *, expected_subject, expected_event_head=None):
@@ -2558,6 +2655,7 @@ def run_lifecycle_step(
             "ReconcileCreate",
             "ObserveStage",
             "ObserveSession",
+            "ObserveReady",
             "RecordRecovery",
             "DeleteNext",
             "QuarantineUnknown",
@@ -2589,6 +2687,7 @@ def run_lifecycle_step(
             "ReconcileCreate": reconcile_create_response,
             "ObserveStage": observe_stage,
             "ObserveSession": observe_session,
+            "ObserveReady": observe_session_ready,
             "DeleteNext": delete_next_object,
         }
         if action == "QuarantineUnknown":
@@ -2699,6 +2798,7 @@ def main(argv=None):
     action.add_argument("--reconcile-create", action="store_true")
     action.add_argument("--observe-stage", action="store_true")
     action.add_argument("--observe-session", action="store_true")
+    action.add_argument("--observe-ready", action="store_true")
     action.add_argument("--record-recovery", action="store_true")
     action.add_argument("--execute-delete", action="store_true")
     action.add_argument("--quarantine-unknown-uid")
@@ -2717,6 +2817,7 @@ def main(argv=None):
             args.reconcile_create,
             args.observe_stage,
             args.observe_session,
+            args.observe_ready,
             args.record_recovery,
             args.execute_delete,
             args.quarantine_unknown_uid,
@@ -2734,6 +2835,8 @@ def main(argv=None):
             if args.observe_stage
             else "ObserveSession"
             if args.observe_session
+            else "ObserveReady"
+            if args.observe_ready
             else "RecordRecovery"
             if args.record_recovery
             else "QuarantineUnknown"
