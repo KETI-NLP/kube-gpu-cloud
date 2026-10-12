@@ -1,5 +1,9 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
+## v0.612 현재 적용 — 같은 부모에 기존 단계 통합·current 입력만 재수집
+
+[구현·실제 수준](same-parent-current-inputs-v0612.md)/[검증](../evidence/same-parent-current-inputs-v0612-2026-10-12.json). startup/admission/member/observer/native/원복을 기존 port와 순서에 연결하고 private wire를 transcript에 복사하지 않는다. native bootstrap 일부가 미확정이면 새 프로세스/닫힌 owner로 바꾸지 않는다. 실제 새 current 입력에서 양쪽 외부 CNI credential 회전을 원래 CA/native TLS 뒤 SHA 한 필드로만 projection·원문/키/source8 보존이다. related243/new8 통과·actual native frame/GPU/독립 정산 미완료다. 다음은 이 입력과 공식 same-parent의 실제 한 original 통합→same P2/P3/RC이며 공급/권한/standalone 수용 반복0이다.
+
 ## v0.611 현재 적용 — 실제 graph에서 기존 관측 준비 경로 재사용
 
 [계약·실제 범위](scheduled-observer-preparation-v0611.md)/[검증](../evidence/scheduled-observer-preparation-v0611-2026-10-12.json). source 등록/CAS/멱등/원자 감사·NRI/publisher journal/UID·원래 reader를 재사용하고 별도 권위/회계/endpoint/SQL을 만들지 않았다. 등록 receipt와 current source 인증, 중앙 operation replay와 unknown Kubernetes no-rePOST, explicit 준비 효과와 read-only Ready, 생성과 known UID 정리를 구분한다. verified transport를 다시 초기화하지 않고 실제 snapshot 두 번을 재읽으며 current project/tenant/graph를 보존한다. related304/new17 통과·실제 pilot GET만·GPU/독립 정산 미완료이며 다음은 공식 한 original 실제 통합→same P2/P3/RC다.

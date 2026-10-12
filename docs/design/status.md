@@ -1,4 +1,14 @@
-# v0.611 현재 — actual member-bound source/NRI/publisher 준비 순서 연결
+# v0.612 현재 — 동일 부모 driver·실제 current 입력/CNI/source8 조합
+
+[구현·실제 수준](same-parent-current-inputs-v0612.md)/[검증](../evidence/same-parent-current-inputs-v0612-2026-10-12.json). 기준 `de994f5` / schema062·goal active다. 기존 startup2/같은 Popen·pid/tid·pipe·admission/actual member/observer explicit advance/paired Ready/native/명시 원복·closure를 한 부모 driver에 연결했다. private wire는 SHA만 내구 transcript에 기록·새 owner 발견/재기동/재전송/자동 종료·회계/권위0이다.
+
+실제 current 제품/Secret/PVC/API·DB UID/Ready·node boot/helper·공식 kubelet/PID1/primary/빈 root 입력2·GPU/인프라3×2·자원/DNS/security·native source8r2/current/원래 key/raw/layout/image·기본 route leaf 부재를 읽었다. 양쪽 CNI의 외부 credential SHA 변화만 기존 CA/Service/Canal/SA UID/native TLS SSR 뒤 current 입력에 projection했다. token export·host/설정/소스/키/epoch/CAS/ACK 변경0·같은 Ready5/policy3/placement2/Draft1/예산과 public native API CA 재조회·현재 scope 입력2 조합이다. 이것은 실제 fresh owner/FD 권위가 아니다. native main/frame·credential staging·예약/NRI/publisher/user LWS/GPU/독립 반환/비영 정산0·첫 배포판 미완료다.
+
+최종 같은 source1579 관련8파일 **243 수집/실행/통과**·신규8·fail/error/skip0·경고2·JUnit155.731초·literal collection/JUnit exact다. 전체603파일 **17,414 수집만/전수 실행0**·새 /tmp PG 제거·35DB 접촉0·기존 source1577/SQL·lock63/원본11/frozen45/native70/서명/직전80증거 보존이다. 실제 CPU pipe와 TEST native/host/Kubernetes 양성은 분리한다.
+
+**다음 P1-O1/O2/O3 개발·실제 시험:** 이번 current 입력/원래 source8/이미지2/유효 scope·공식 동일 부모와 observer factory를 실제 한 수명에 적용한다. 예약 전 승인 holder/transport·whole original/실패 원복 준비→fresh original2를 actual admission/member/NRI source/paired Ready/whole/GPU·독립 반환/기존 비영 정산까지 유지→실제 raw/headACK/current·다중 노드→same P2/P3/RC·고정소스 전수다. 완료한 공급/권한/standalone 준비 수용·closed FD 채택 반복0이다.
+
+# v0.611 이력 — actual member-bound source/NRI/publisher 준비 순서 연결
 
 [계약·실제 경계](scheduled-observer-preparation-v0611.md)/[검증](../evidence/scheduled-observer-preparation-v0611-2026-10-12.json). 기준 `64d814b` / schema062·goal active다. owner group/Pod/LWS/namespace/node·original admission route·project/tenant를 current 대조해 기존 prospective source 생성·중앙 CAS0/멱등 등록·NRI7/publisher4 journal·원래 파일/게시 reader에 연결했다. 각 effect 전 current source credential GET·explicit advance/읽기 전용 paired Ready·Unknown NRI 생성 보존/known UID GET-only reconcile·publisher 원래 marker readback·건강/deadline과 분리한 known UID 정리를 유지한다. 중복 회계/새 authority/endpoint/SQL0이다.
 
