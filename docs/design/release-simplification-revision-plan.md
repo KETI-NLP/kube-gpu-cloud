@@ -1,6 +1,10 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
-## v0.595 현재 적용 — 승인된 기존 권한 계약 실제 공급·동일 설치 유지
+## v0.596 현재 적용 — 역사 private 입력 reader를 공식 읽기 수집기로 대체
+
+[구현·실제 수준](runtime-first-input-collector-v0596.md)/[검증](../evidence/runtime-first-input-collector-v0596-2026-10-12.json). 정상 읽기의 atime와 내용/신원 변경을 구분하되 기존 SHA·owner/mode/link/size/mtime/ctime·dirfd/조상 symlink·원래 kernel 신원 검사는 유지한다. 관련207/신규26 통과·actual 양 노드 입력 성공·native-runc 부재2·전체17,032 수집만·제품/host/권한/회계 변경0이다. 같은 issuer token의 만료와 현재 인가 재검사를 분리했다. 다음은 same-prefix root 최초 준비·fresh FD/원복→actual LWS/NRI/GPU/기존 정산→same P2/P3/RC다. 완료한 RBAC/공급/프로젝트를 반복하지 않고 snapshot/빈 root를 실행·반환 권위로 승격하지 않는다.
+
+## v0.595 이력 적용 — 승인된 기존 권한 계약 실제 공급·동일 설치 유지
 
 [수용·실패 구분](catalog-native-permission-acceptance-v0595.md)/[검증](../evidence/catalog-native-permission-acceptance-v0595-2026-10-12.json). 명시 catalog RBAC10 승인으로 기존 plan/current 검사를 재사용해 설치·재개0·own GET20/SSAR20·CLI non-binding 성공을 수용했다. native GET2 누락은 기존 v564 member-graph-only4/독립 설치 승인 대조·검토 허용 뒤 공급·GET5/SSAR13 수용했다. 최종 wrapper 정리 exit1과 원래 task credential leaf 별도 제거 exit0을 구분한다. 같은 Draft/Ready13/source8r2/image/host·Unknown/중앙0 유지·새 제품 코드/SQL/회계기0·related150 통과·이번 전수0이다. 이전 승인 차단 해소/goal active·다음은 fresh original custody/실패 원복→actual LWS/NRI/GPU·독립 반환/기존 비영 정산→same P2/P3/RC/전수다. 이미 공급한 권한/준비물을 반복하거나 같은 승인을 재질의하지 않는다.
 

@@ -1,6 +1,12 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
-## v0.595 현재 — 권한 공급 완료·다음은 fresh 수명과 실제 LWS/NRI/GPU
+## v0.596 현재 — 입력 공식 수집기 완료·다음은 root 최초 준비와 fresh 수명
+
+[설계·실패/실제 수준](../../design/runtime-first-input-collector-v0596.md)/[검증](../../evidence/runtime-first-input-collector-v0596-2026-10-12.json). 공식 strict/bounded 읽기 collector·atime-only 허용/나머지 내용·신원·dirfd 경합 거절·신규26/related207 통과·전체17,032 수집만이다. 최종 같은 source의 actual AMD/ARM 입력2는 성공했고 같은 prefix native-runc 부재2를 확인했다. 이전 token 만료 실패→같은 issuer 로컬token2 갱신→actual current/DB TLS READ ONLY 성공·Ready13/source8r2/Unknown/중앙0/제품image 불변·권한/host/예약/GPU/SQL 변경0이다. goal active·첫 배포판 미완료다.
+
+다음 P1-O1/O2/O3는 같은 prefix의 **현재 parent/boot/manifest pin에 묶인 빈 native-runc 최초 준비2·fresh original manager/primary/kubelet/credential FD 수명·실패 원복을 예약 전에 연결**하는 것이다. 이어 same Draft actual admission/scheduled member·node-observer-v2 Ready를 첫 Create/Start 전에 연결→GPU/raw/headACK/재전송/재시작/current·독립 반환/기존 비영 정산·다중 노드→same P2/P3/RC/전수다. root 없음/빈 상태를 권위로 쓰거나 닫힌 owner/FD를 재채택하지 않으며 마친 RBAC/공급/source 반복·같은 승인 재질의0이다.
+
+## v0.595 이력 — 권한 공급 완료·다음은 fresh 수명과 실제 LWS/NRI/GPU
 
 [설계·실제 검증](../../design/catalog-native-permission-acceptance-v0595.md)/[검증](../../evidence/catalog-native-permission-acceptance-v0595-2026-10-12.json). 사용자 명시 RBAC10 승인으로 이전 차단 해소·목표 **active**다. 원래 plan/current owner/scope/consumer 검사로 POST10/DELETE0·재개0·actual own SSR2/GET20=200/SSAR20·installed CLI placement-check 성공을 수용했다. 기존 승인된 native member-graph GET-only4도 안전 검토 허용 뒤 공급·재개0·실제 GET5/SSAR13 수용, wrapper 정리 exit1과 task token leaf 별도 제거 exit0을 구분한다. policy2/Draft1/placement1/Ready13/source8r2/API586/ARM588/host/parent·Unknown과 중앙0 유지·reserve/host/GPU/SQL0이다. source1547 불변·related150 수집/실행/통과·이번 전수0·직전17,006 수집만 유지다.
 

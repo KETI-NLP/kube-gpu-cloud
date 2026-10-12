@@ -1,4 +1,12 @@
-# v0.595 현재 — 승인된 catalog RBAC10·native 최소 읽기 권한 실제 수용
+# v0.596 현재 — 원래 입력 공식 수집기·양 노드 실제 읽기 검증
+
+[구현·실패 구분·다음 실제 준비](runtime-first-input-collector-v0596.md)/[검증](../evidence/runtime-first-input-collector-v0596-2026-10-12.json). 기준 `8e9cfb4` / schema062·goal active다. 역사 private AMD 입력 reader의 전체 stat 비교 거절을 보존하고 공식 bounded/strict JSON collector를 구현했다. atime만 제외·원래 dirfd/조상 symlink 거절·owner/mode/link/size/mtime/ctime/SHA·파일/부모 경쟁 거절·기존 kernel PID/pidfd 검사 유지·authority false/FD 종료다. 최종 소스를 같은 installed host interpreter에 메모리로 전달해 **actual AMD/ARM 입력 검사2 성공·native-runc 부재2**를 확인했다. host/제품 패키지 쓰기·예약·GPU0이다.
+
+관련5 **207 수집/실행/통과**·신규26·literal JUnit exact·failure/error/skip0·경고2·source1549 불변·전체589파일 **17,032 수집만/전수 실행0**·새 /tmp PG 제거/35DB 접촉0이다. 예비/중간 실행 합산0·제품 image586/source25ea/ARM588 유지다. 만료한 이전 pilot token의 첫 current 읽기 실패를 보존하고 같은 issuer/키/subject의 로컬 token2만 갱신·실제 current 인가/DB TLS READ ONLY 재검사 성공·issuer/권한/Secret 변경0이다. 제품4/PVC/DB UID·Ready13/source8r2/595SHA·Unknown hold180·중앙 raw/group/usage/ledger0과 SQL/lock63/원본11/frozen45/native70/서명·직전64증거/private12,342 유지다.
+
+**다음 P1-O1/O2/O3 개발·시험:** 이미 마친 RBAC/image/source를 반복하지 않고 같은 prefix의 **현재 parent/boot/manifest pin에 묶인 빈 native-runc 최초 준비2·fresh original manager/primary/kubelet/credential FD 수명·실패 원복을 예약 전에 연결**한다. 이후 같은 Draft admission·actual scheduled member·node-observer-v2 publisher/observer Ready를 첫 Create/Start 전에 연결→GPU/raw/headACK·유실/재전송/재시작/current·독립 반환/기존 비영 정산·다중 노드→same P2/P3/RC/고정소스 전수 실행이다. 닫힌 owner/FD 재채택·부재/빈 root를 물리 권위로 해석·같은 승인 재질의0·**첫 배포판 미완료**다.
+
+# v0.595 이력 — 승인된 catalog RBAC10·native 최소 읽기 권한 실제 수용
 
 [실제 공급·검증·정리 실패 구분](catalog-native-permission-acceptance-v0595.md)/[검증](../evidence/catalog-native-permission-acceptance-v0595-2026-10-12.json). 기준 `0164168` / schema062. 사용자 명시 승인으로 이전 RBAC10 승인 차단 해소·목표 **active**다. 원래 prepared plan/current owner·Ready13 scope11·consumer full spec을 재심사해 catalog **POST10/DELETE0**, 동일 journal 재개 POST0/DELETE0을 수용했다. 실제 API/user-worker own SSR2/GET20=200/SSAR20·installed gpuctl non-binding placement-check 성공·policy2/Draft1/placement1/profile expected Reserved2 유지다.
 

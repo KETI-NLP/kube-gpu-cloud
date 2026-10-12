@@ -2,9 +2,9 @@
 
 ## 현재 읽기 기준
 
-목표 운영 상태는 v0.595 사용자 명시 catalog RBAC10 승인과 실제 설치로 이전 blocked를 해소한 **active**다. 같은 scope/owner/plan으로 POST10·재개0·API/user-worker own GET20=200/SSAR20·installed CLI placement-check 성공을 수용했다. 기존 승인 native member-graph GET-only4도 실제 공급·GET5/SSAR13 검증·임시 token leaf 별도 정리까지 완료했다. [v595 설계](../../design/catalog-native-permission-acceptance-v0595.md)/[검증](../../evidence/catalog-native-permission-acceptance-v0595-2026-10-12.json)을 따른다.
+목표 운영 상태는 **active**다. [v596 공식 FIRST 읽기 수집기](../../design/runtime-first-input-collector-v0596.md)/[검증](../../evidence/runtime-first-input-collector-v0596-2026-10-12.json)는 actual 양 노드 입력 성공·native-runc 부재2·related207/신규26 통과·전체17,032 수집만이다. atime만 내용 신원에서 제외하고 나머지 SHA/dirfd/owner/mtime/ctime/경합·strict/bounded/비밀 없는 실패를 유지했다. 이전 RBAC10 승인 차단은 v595에 해소됐으며 다시 대기하지 않는다.
 
-[최신 status](../../design/status.md)와 [04 남은 필수 티켓](04-remaining-work.md)을 우선한다. related150 수집/실행/통과·source1547 불변·이번 전수0/직전17,006 수집만 보존·새 /tmp PG 제거/35DB 접촉0이다. 같은 policy2/Draft1/placement1/Ready13/API586/a762/source8r2/ARM588/parent를 재사용한다. 다음은 예약 전 fresh original 실행 수명/FD custody·실패 원복→actual admission/scheduled member·node-observer-v2 Ready→GPU/raw/headACK/재전송/current·독립 반환/기존 비영 정산·same P2/P3/RC/전수다. 이미 완료한 권한/metadata/공급·아래 과거 다음 작업을 반복하지 않으며 같은 승인 재질의0·첫 배포판 미완료다.
+[최신 status](../../design/status.md)와 [04 남은 필수 티켓](04-remaining-work.md)을 우선한다. 같은 Draft/Ready13/API586/a762/source8r2/ARM588/parent를 재사용해 현재 parent/boot/manifest pin에 묶인 root 최초 준비2·fresh original FD 수명/원복→actual member·node-observer-v2 Ready→GPU/raw/headACK/재전송/current·독립 반환/기존 비영 정산→same P2/P3/RC/전수로 진행한다. 같은 issuer 로컬token2 갱신 뒤 actual current/DB TLS READ ONLY 성공·제품/키/권한/host/SQL 불변이다. 마친 공급/권한 반복·닫힌 owner 재채택·같은 승인 재질의0·첫 배포판 미완료다.
 
 ## v0.571 이력 — 정리·원본 수명 보정의 양 노드 실제 공급
 
