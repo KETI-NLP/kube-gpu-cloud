@@ -214,6 +214,7 @@ def test_endpoint_must_be_non_loopback_private_ipv4(endpoint):
         certificate(after=NOW + timedelta(hours=2)),
         certificate(ca=False),
     ],
+    ids=["wrong-ip", "short-lifetime", "long-lifetime", "not-ca"],
 )
 def test_certificate_requires_exact_ip_ca_and_bounded_current_lifetime(pem):
     with pytest.raises(ValueError, match="SecureImportCertificateInvalid"):

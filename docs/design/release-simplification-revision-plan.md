@@ -1,6 +1,12 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
-## v0.586 현재 적용 — 필요한 공급·같은 신원 CAS만 실행
+## v0.587 현재 적용 — 준비된 image 소비·기존 공식 CAS 재사용
+
+[실제 수용·다음 필수 경로](prospective-image-pilot-acceptance-v0587.md)/[검증](../evidence/prospective-image-pilot-acceptance-v0587-2026-10-12.json). 검토된 release586만 closed rollout에 연결하고 이미 준비한 image를 재빌드하지 않은 채 같은 설치에 TLS/import/CPU smoke·공식 CAS/Ready/멱등으로 공급했다. 비-release/원래 UID·source8/Unknown·중앙 경계는 유지한다. related364 통과/전체16,885 수집만·actual 관측/GPU/정산0이다. 기존 인증서 TEST의 무작위 이름은 조건 변경 없이 고정 case 이름으로 교정했다.
+
+다음은 같은 image586/Ready13/a762/source8 revision2의 ARM NRI observer 공급→original custody/actual admission/member/observer Ready→GPU/raw/headACK/current·독립 반환/기존 비영 정산→same P2/P3/RC다. AMD 공급물 재빌드·동일 source 회전/별도 설치 반복·안전 경계 완화/선택 확대 없이 진행한다.
+
+## v0.586 이력 적용 — 필요한 공급·같은 신원 CAS만 실행
 
 [실제 수용·미완료 조건](prospective-host-source-acceptance-v0586.md)/[검증](../evidence/prospective-host-source-acceptance-v0586-2026-10-12.json). 필요한 parser/node pin을 payload709의 coherent offline wheel/ELF로 같은 설치의 양 노드 a762에 공급했다. 바뀐 build/manifest만 기존 ID8 CAS1→2로 연결하고 옛 키/epoch/이력·Unknown은 보존했다. actual replay/403/412/401·독립 current·원래 UID 정리·native DB READ ONLY 중복0을 수용했다. 관련479 통과/전체16,875 수집만이며 제품image579/관측·GPU·정산0을 구분한다. 이미 승인된 같은 범위는 재질의하지 않았다.
 

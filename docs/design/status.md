@@ -1,4 +1,16 @@
-# v0.586 현재 — 양 노드 prospective 공급·기존 source8 same-ID CAS 수용
+# v0.587 현재 — 같은 설치 image 공급·Ready4/CAS/멱등 수용
+
+[구현·실제 공급·경계](prospective-image-pilot-acceptance-v0587.md)/[검증](../evidence/prospective-image-pilot-acceptance-v0587-2026-10-12.json). 기준 `fa370ab` / schema062. 공식 closed rollout에 검토된 v0.586만 추가하고 current/CAS·응답 유실/재시작·non-release/archive 보존·drift/인접 버전 거절을 유지했다. 기존 인증서 TEST4는 조건 그대로 고정 case ID만 부여했다. 새 SQL/회계/권위0이다.
+
+이미 준비한 source25ea image를 재빌드하지 않고 같은 v580/Ready13에 TLS 단일 전송→original import journal/UID·node ref/content→actual no-hostPath/GPU0 CPU smoke→제품4/Secret image/release-only CAS/Ready4로 수용했다. 실제 제품은 **imagev0.586/package source25ea357**이다. Deployment/Secret/PVC/DB Pod UID·비-release 설정은 보존했고 Pod4는 정상 교체됐다. 공식 rerun 뒤 새 Pod UID4/restart0·scopeReady13·양 노드 source8 revision2/current·원래 source 파일 SHA를 독립 확인했다.
+
+임시 import4/smoke Pod1은 원래 UID/실제 부재로 정리하고 receipt를 확정했다. 첫 조기 receipt·완료 뒤 추가 DeleteNext 거절을 보존하며 재생성/reimport0이다. 기존 두pilot/Unknown hold180·CreditExposureUncertain 유지·actual observation 원문/session/archive·native session/fact·group/usage/settlement/ledger0·새 source/epoch/host설치/RBAC/observer/GPU0이다.
+
+최종 관련9파일 **364 수집/실행/통과**·신규10·JUnit31.593초·동일 source/collection-JUnit literal ID exact·failure/error/skip0·경고2다. 예비102/이전364는 합산0·전체584파일 **16,885 수집만/전수 실행0**이다. 설계 링크/OpenAPI/CRI descriptor/ruff/format/diff6 통과·새 증거303참조다. source1541 중 script/TEST3 외·SQL/lock63/원본11/frozen45/native70/서명 이력·직전55증거/private10,937 보존·새 /tmp fixture/PG 잔존0·35DB 접촉0이다.
+
+**다음 개발·시험:** 같은 설치/Ready13/image586/source25ea/a762/source8 revision2를 재사용해 ARM NRI observer image·stage/runtime coherent offline 공급→original live custody/같은 설치 actual admission/member/prospective observer Ready→first Create/Start/GPU·actual raw/headACK/유실·재전송·재시작/current→독립 반환/기존 비영 정산·다중 노드→same P2/P3/RC/고정 source 전수다. AMD image/root 재빌드·불필요한 epoch 회전·새 설치/scope·역사 backfill·선택 확대·같은 승인 재질의0·**첫 배포판 미완료**다.
+
+# v0.586 이력 — 양 노드 prospective 공급·기존 source8 same-ID CAS 수용
 
 [실제 공급·등록·경계](prospective-host-source-acceptance-v0586.md)/[검증](../evidence/prospective-host-source-acceptance-v0586-2026-10-12.json). 기준 `25ea357` / schema062. 같은 v580/Ready13에서 현재 source의 offline wheel7/payload709·dependency31/arch·source-bound ELF6을 새 불변 a762 prefix에 공식 installer로 각1회 공급했다. 실제 CLI27/layout29/CNI6·전체 SHA/원래 archive·전후 독립 readback을 수용했다. 옛 root hotpatch/ELF 재표시·새 설치/scope/source ID0이다.
 

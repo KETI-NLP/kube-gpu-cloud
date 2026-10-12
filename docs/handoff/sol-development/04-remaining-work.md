@@ -1,6 +1,12 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
-## v0.586 현재 — 양 노드 공급·같은 source ID8 CAS 완료
+## v0.587 현재 — 준비된 image 실제 공급·같은 설치 current 완료
+
+[구현·실제 수용](../../design/prospective-image-pilot-acceptance-v0587.md)/[검증](../../evidence/prospective-image-pilot-acceptance-v0587-2026-10-12.json). 같은 v580/Ready13에 이미 준비한 image586/source25ea를 TLS/import/ref-content/CPU smoke·공식4Deployment/Secret CAS/Ready·멱등으로 공급했다. 원래 Deployment/Secret/PVC/DB UID·비-release 설정·source8 revision2와 Unknown 보존이다. 관련364 실행/통과·신규10·전체16,885 수집만이며 actual 관측/GPU/정산0이다.
+
+다음 **P1-O1/O2/O3**는 같은 현재 설치/image586/a762/source8을 재사용해 ARM NRI observer·stage/runtime coherent offline 공급→original custody/같은 설치 actual admission/member/prospective observer Ready→first GPU/raw/headACK/유실·재전송·재시작/current→독립 반환/기존 비영 정산·다중 노드→same P2/P3/RC/최종 전수다. 준비/공급 완료한 AMD image와 source를 반복하지 않으며 첫 배포판은 미완료다.
+
+## v0.586 이력 — 양 노드 공급·같은 source ID8 CAS 완료
 
 [수용 수준·다음 필수 경로](../../design/prospective-host-source-acceptance-v0586.md)/[검증](../../evidence/prospective-host-source-acceptance-v0586-2026-10-12.json). 같은 v580/Ready13에 offline payload709/ELF6·a762 prefix를 공식 공급하고 기존 source8을 same-ID CAS1→2·replay/FIRST/current·옛 이력 보존으로 연결했다. actual403/412/401 각8·이력/audit/idempotency16·중복0·원래 UID Pod4/정책4 정리 후 독립 current·Unknown 보존이다. 관련479 실행/통과·전체16,875 수집만이다. 실제 제품image579 유지·AMD 후보image586 준비만·ARM observer image 미공급·actual 관측/GPU/정산0이다.
 

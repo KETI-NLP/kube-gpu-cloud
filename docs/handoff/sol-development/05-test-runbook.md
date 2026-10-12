@@ -1,6 +1,12 @@
 # 05 — 개발·시험·빌드·증거 기록 실행 안내
 
-## v0.586 현재 — 실제 coherent host 공급·same-ID CAS 실패/재시작 회귀
+## v0.587 현재 — 공식 image CAS/유실·재시작·권한 drift 회귀
+
+[시험·실제 절차](../../design/prospective-image-pilot-acceptance-v0587.md)/[검증](../../evidence/prospective-image-pilot-acceptance-v0587-2026-10-12.json). 신규10은 검토된 v586의 restart/보존/drift/인접·변형 버전 거절이다. 기존 TEST 인증서4에는 stable case ID만 추가했다. 최종 관련9파일 **364 수집/실행/통과**·same source/literal collection-JUnit exact·failure/error/skip0·경고2, 전체584파일 **16,885 수집만/전수 실행0**이다. 예비102/이전364 합산0·새 /tmp fixture·local PG 잔존0·35DB 접촉0이다.
+
+actual TLS 단일 전송/original terminal0·import Pod/ref/content·no-hostPath CPU smoke·known UID cleanup·제품4/Secret CAS/Ready/rerun·원래 Deployment/Secret/PVC/DB UID·비-release 보존과 source8 revision2 current/SHA·native DB READ ONLY를 수용했다. actual 원문/GPU/비영 정산0·Unknown 보존이다. 조기 cleanup receipt/완료 후 추가 step 거절과 처음 random certificate literal ID 대조 실패를 보존한다. 다음은 ARM observer 공급→actual observer/GPU/raw/headACK/current/독립 반환·기존 정산→same P2/P3/RC/최종 전수다.
+
+## v0.586 이력 — 실제 coherent host 공급·same-ID CAS 실패/재시작 회귀
 
 [실제 절차·수용 수준](../../design/prospective-host-source-acceptance-v0586.md)/[검증](../../evidence/prospective-host-source-acceptance-v0586-2026-10-12.json). 고정 source25ea의 capsule/material v2/FIRST/outbox 재시작/node binding/prospective 관련8파일 **479 수집/실행/통과**·source 불변·collection/JUnit literal ID exact·failure/error/skip0·경고2다. 예비4파일298은 합산0·전체584파일 **16,875 수집만/전수 실행0**·새 /tmp PG 종료·35DB 접촉0이다.
 
