@@ -2,7 +2,7 @@
 
 ## 현재 상태
 
-개발 최신 상태는 [status](docs/design/status.md)와 [남은 필수 티켓](docs/handoff/sol-development/04-remaining-work.md)을 우선한다. v0.592는 existing 공식 CLI 준비 경로 검증이며 제품 코드/정책은 유지·같은 특정 승인 대기다. 제품 API/worker는 imagev0.586/source25ea357·ARM observer는588다. 실제 GPU/관측/정산 및 첫 배포판 수용과 구분한다. 아래 과거의 다음 작업을 다시 착수점으로 사용하지 않는다.
+개발 최신 상태는 [status](docs/design/status.md)와 [남은 필수 티켓](docs/handoff/sol-development/04-remaining-work.md)을 우선한다. [v0.595](docs/design/catalog-native-permission-acceptance-v0595.md)는 승인된 catalog RBAC10·기존 native 최소 GET-only4의 실제 공급과 자체 자격 검증·CLI placement-check 성공·related150 통과다. 이전 승인 차단 해소/목표 active·다음은 fresh original 실행 수명과 실제 LWS/NRI/GPU/정산이다. 제품 API/worker는 imagev0.586/source25ea357·ARM observer588 불변이며 첫 배포판 미완료다. 아래 과거의 다음 작업을 다시 착수점으로 사용하지 않는다.
 
 ## v0.578 이력 — 실제 authority 입력 가능성·예산 preflight
 

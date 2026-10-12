@@ -1,8 +1,14 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
-## v0.594 현재 — 첫 예약 전 실제 catalog 의존성 gate 연결
+## v0.595 현재 — 권한 공급 완료·다음은 fresh 수명과 실제 LWS/NRI/GPU
 
-**현재 목표 상태(2026-10-12): blocked.** 같은 catalog RBAC10 특정 승인이 세 연속 목표 turn까지 도착하지 않았고, current GET10=404·원래 API UID/image 유지·클러스터 쓰기0을 확인했다. v594의 독립 필수 보정/검증은 완료·아래 두 번째 turn/active는 당시 이력이다. 남은 actual P1→same P2/P3/RC는 해당 권한을 필요로 한다. 선택 구현/재준비·시험 반복/권한 우회0이다. 재개 시 원래 plan의 현재 만료/승인/UID를 재심사한다. [운영 상태](../../design/status.md)를 우선한다.
+[설계·실제 검증](../../design/catalog-native-permission-acceptance-v0595.md)/[검증](../../evidence/catalog-native-permission-acceptance-v0595-2026-10-12.json). 사용자 명시 RBAC10 승인으로 이전 차단 해소·목표 **active**다. 원래 plan/current owner/scope/consumer 검사로 POST10/DELETE0·재개0·actual own SSR2/GET20=200/SSAR20·installed CLI placement-check 성공을 수용했다. 기존 승인된 native member-graph GET-only4도 안전 검토 허용 뒤 공급·재개0·실제 GET5/SSAR13 수용, wrapper 정리 exit1과 task token leaf 별도 제거 exit0을 구분한다. policy2/Draft1/placement1/Ready13/source8r2/API586/ARM588/host/parent·Unknown과 중앙0 유지·reserve/host/GPU/SQL0이다. source1547 불변·related150 수집/실행/통과·이번 전수0·직전17,006 수집만 유지다.
+
+다음 **P1-O1/O2/O3**는 같은 설치·원래 Draft로 **예약 전 fresh original 실행 수명/FD custody·실패 원복**→수정 operator admission/actual scheduled member·node-observer-v2 publisher/observer Ready를 첫 Create/Start 전에 연결→actual GPU/raw/headACK·유실/재전송/재시작/current·독립 반환/기존 비영 정산·다중 노드다. 이후 same P2 사용자/자격/복구→P3 fault/backup/restore/RC/고정소스 전수 실행·첫 배포판 미완료다. 닫힌 actor/FD 재채택·이미 완료한 metadata/권한/공급 반복·같은 승인 재질의0이다.
+
+## v0.594 이력 — 당시 첫 예약 전 실제 catalog 의존성 gate 연결·승인 차단 (v595 해소)
+
+**당시 목표 상태(2026-10-12): blocked (v595에서 해소).** 같은 catalog RBAC10 특정 승인이 세 연속 목표 turn까지 도착하지 않았고, current GET10=404·원래 API UID/image 유지·클러스터 쓰기0을 확인했다. v594의 독립 필수 보정/검증은 완료·아래 두 번째 turn/active는 당시 이력이다. 남은 actual P1→same P2/P3/RC는 해당 권한을 필요로 한다. 선택 구현/재준비·시험 반복/권한 우회0이다. 재개 시 원래 plan의 현재 만료/승인/UID를 재심사한다. [운영 상태](../../design/status.md)를 우선한다.
 
 [구현·시험·현재 미완료](../../design/user-serving-catalog-pre-reservation-v0594.md)/[검증](../../evidence/user-serving-catalog-pre-reservation-v0594-2026-10-12.json). 기존 non-binding GET을 official admission의 reserve 앞에 연결해 known catalog 거절 때 불필요한 예약/hold/network PATCH를 만들지 않는다. positive 이후 기존 prepare/worker/native 재심사·30초·Unknown·중앙 회계 유지·새 권한/SQL0이다. related178/신규16 통과·전체17,006 수집만·actual helper GET503/예약0·grant/GPU/정산0이다.
 

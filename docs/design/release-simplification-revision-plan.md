@@ -1,6 +1,10 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
-## v0.594 현재 적용 — known catalog 거절은 reserve 전에·관측과 실행 분리
+## v0.595 현재 적용 — 승인된 기존 권한 계약 실제 공급·동일 설치 유지
+
+[수용·실패 구분](catalog-native-permission-acceptance-v0595.md)/[검증](../evidence/catalog-native-permission-acceptance-v0595-2026-10-12.json). 명시 catalog RBAC10 승인으로 기존 plan/current 검사를 재사용해 설치·재개0·own GET20/SSAR20·CLI non-binding 성공을 수용했다. native GET2 누락은 기존 v564 member-graph-only4/독립 설치 승인 대조·검토 허용 뒤 공급·GET5/SSAR13 수용했다. 최종 wrapper 정리 exit1과 원래 task credential leaf 별도 제거 exit0을 구분한다. 같은 Draft/Ready13/source8r2/image/host·Unknown/중앙0 유지·새 제품 코드/SQL/회계기0·related150 통과·이번 전수0이다. 이전 승인 차단 해소/goal active·다음은 fresh original custody/실패 원복→actual LWS/NRI/GPU·독립 반환/기존 비영 정산→same P2/P3/RC/전수다. 이미 공급한 권한/준비물을 반복하거나 같은 승인을 재질의하지 않는다.
+
+## v0.594 이력 적용 — known catalog 거절은 reserve 전에·관측과 실행 분리
 
 [구현·실패 검증](user-serving-catalog-pre-reservation-v0594.md)/[검증](../evidence/user-serving-catalog-pre-reservation-v0594-2026-10-12.json). 기존 first-admission에 이미 있는 non-binding placement GET을 reserve 앞에 연결해 active 등록·관리자 GET을 catalog 자체 GET 권한으로 오인하지 않는다. 새 정책/권위/회계/permission/endpoint·30초 연장0·positive 뒤 prepare/worker/native 각 current 재심사 유지다. TEST query 누락을 보정·related178/신규16 통과·전체17,006 수집만·actual RO503/예약0이다. 같은 RBAC10 특정 승인 뒤 기존 plan/current·같은 metadata/설치·original custody/member/observer·P1 actual→same P2/P3/RC/전수다. 대기 권한을 우회하거나 승인 없는 grant를 만들지 않는다.
 

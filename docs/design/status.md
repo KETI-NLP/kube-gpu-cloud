@@ -1,6 +1,16 @@
-# v0.594 현재 — catalog 의존성 거절을 첫 예약 앞으로 연결
+# v0.595 현재 — 승인된 catalog RBAC10·native 최소 읽기 권한 실제 수용
 
-## 목표 운영 상태 — 2026-10-12 RBAC 특정 승인 대기
+[실제 공급·검증·정리 실패 구분](catalog-native-permission-acceptance-v0595.md)/[검증](../evidence/catalog-native-permission-acceptance-v0595-2026-10-12.json). 기준 `0164168` / schema062. 사용자 명시 승인으로 이전 RBAC10 승인 차단 해소·목표 **active**다. 원래 prepared plan/current owner·Ready13 scope11·consumer full spec을 재심사해 catalog **POST10/DELETE0**, 동일 journal 재개 POST0/DELETE0을 수용했다. 실제 API/user-worker own SSR2/GET20=200/SSAR20·installed gpuctl non-binding placement-check 성공·policy2/Draft1/placement1/profile expected Reserved2 유지다.
+
+예약 전에 실제 native executor의 자기 StatefulSet/지정 RuntimeClass GET2 누락도 확인했다. 기존 v564 GET-only 계약과 독립 설치 승인 대조/안전 검토 허용 뒤 canonical Role/Binding4를 공급(**POST4/DELETE0**, 재개0)했다. SSR1/SSAR13(허용3/거절10)·GET5=200/원래UID 일치다. 최종 검사 성공 JSON 뒤 임시 wrapper 정리가 변수 충돌로 exit1였으며, 원래 실패를 보존하고 task-owned token leaf 하나만 UID/SA/inode/SHA로 제거·부재/별도 exit0을 확인했다. 검사/토큰/권한 재발행0·Secret/exec/list/watch/write/타 대상 거절 유지다.
+
+제품4/Secret/PVC/DB UID·Ready13/source8r2/current/원래595SHA·Unknown hold180·중앙 raw/session/group/usage/settlement/ledger0 유지·제품 image586/source25ea/ARM588 불변이다. reserve/prepare/route/start·사용자 LWS·host/NRI/GPU/SQL DML0·새 코드/endpoint/SQL/회계기0이다. 관련5 **150 수집/실행/통과**·literal JUnit exact·failure/error/skip0·경고2·source1547 불변·새 /tmp PG 제거/35DB 접촉0이다. 이번 전수 수집/실행0·직전 동일소스588파일 **17,006 수집만** 보존·전체 통과 아님. SQL/lock63·원본11/frozen45/native70/서명·직전63증거/private12,202 유지다.
+
+**다음 P1-O1/O2/O3 개발·시험:** 같은 설치/Draft/scope/source/image/host를 재사용해 예약 전 **fresh original 실행 수명/FD custody·실패 원복**→수정 operator admission·actual scheduled member·node-observer-v2 publisher/observer Ready를 첫 Create/Start 전에 연결→실제 GPU/raw/headACK·유실/재전송/재시작/current·독립 반환/기존 비영 정산·다중 노드→same P2 사용자/복구→P3 fault/backup/restore/RC/고정소스 전수 실행이다. 닫힌 actor/FD 재채택·이미 마친 권한/공급 반복·같은 승인 재질의0·**첫 배포판 미완료**다.
+
+# v0.594 이력 — catalog 의존성 거절을 첫 예약 앞으로 연결
+
+## 당시 목표 운영 상태 — 2026-10-12 RBAC 특정 승인 대기 (v595 해소)
 
 개발/검증 기준은 `f7015c6` 그대로다. v593 첫 차단→v594 독립 필수 보정→이번 audit의 **세 연속 목표 turn**에서 같은 canonical catalog RBAC10 승인이 도착하지 않았다. 현재 Rancher subject/cluster·원래 API UID/image를 GET-only로 확인했고 prepared plan의 정확한 RBAC10 경로는 모두404다. 이것은 권한 객체 미설치 확인일 뿐 물리 반환/fence 증거가 아니다. 클러스터 쓰기·실행·추가 시험·제품 소스 변경0이다.
 
