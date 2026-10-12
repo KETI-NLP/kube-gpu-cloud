@@ -2042,6 +2042,9 @@ def observe_session_ready(api, journal, *, expected_subject, expected_event_head
         ready_receipt_sha256=report["result"]["ready_receipt_sha256"]
         if ready and report is not None
         else None,
+        socket_plan_sha256=report["result"]["plan_sha256"]
+        if ready and report is not None
+        else None,
         terminal_observed=False,
         cluster_mutation_performed=False,
         allocation_or_fence_authority=False,

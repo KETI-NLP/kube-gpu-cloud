@@ -1,6 +1,10 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
-## v0.602 현재 적용 — 준비한 공급물 소비·비동기 정리와 반환 분리
+## v0.603 현재 적용 — 새 권위 없이 원래 실행·게시 관측 경로 연결
+
+[계약·실패·실제 경계](runtime-serving-original-barrier-v0603.md)/[검증](../evidence/runtime-serving-original-barrier-v0603-2026-10-12.json). 기존 native driver/sequence·lifecycle·outbox/중앙 경로를 직접 연결하고 별도 회계기/authority/endpoint/SQL을 만들지 않았다. timeout은 원래 pending 응답 관찰과 미확정 전송을 구분·효과 재발행/자동 close·refund0이다. 원래 live 관측/ready/plan SHA와 게시 prefix를 사용자 member에 묶되 정상 Running/RV·callback tail을 불필요한 새 source/전체 ACK 조건으로 만들지 않는다. 최종497/신규83 통과·전체17,259 수집만·실제 새 GPU/정산0이다. 다음은 공급/권한/standalone 수명 준비 수용 반복 없이 실제 한 original 수명의 P1→same P2/P3/RC다.
+
+## v0.602 이력 적용 — 준비한 공급물 소비·비동기 정리와 반환 분리
 
 [실제 수용·다음 연결](nri-paired-image-acceptance-v0602.md)/[검증](../evidence/nri-paired-image-acceptance-v0602-2026-10-12.json). 후보2를 재빌드하지 않고 기존 공식 current/권한/TLS/import/ref-content/CPU smoke/UID cleanup으로 소비했다. ARM 비동기 Delete cursor를 같은 original UID 관찰로 이어가고 receipt/부재를 확인하기 전 완료로 표시하지 않았다. CPU/객체 정리를 사용자 반환·정산의 대체로 쓰지 않으며 source8/제품/Unknown·원문/키를 유지한다. source 불변/이번pytest0·다음은 공급된 이미지와 same-original 실제 publisher/NRI/native/GPU·독립 정산 연결→P2/P3/RC이고 새 준비·공급/권한/소스 회전 반복0이다.
 

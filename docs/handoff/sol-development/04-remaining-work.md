@@ -1,6 +1,12 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
-## v0.602 현재 — 후보2 실제 공급 완료·다음은 same-original 실행 연결
+## v0.603 현재 — same-original 실행·사용자별 관측 barrier 로컬 연결 완료
+
+[구현·실패·실제 수준](../../design/runtime-serving-original-barrier-v0603.md)/[검증](../../evidence/runtime-serving-original-barrier-v0603-2026-10-12.json). 직접 원래 native pipe adapter와 실제 group/LWS/member에 묶인 live observer·node-v2 source·원래 ready/socket-plan SHA·기존 raw/headACK 현재 검사를 v600 순서에 연결했다. late/partial 응답·원본 보존/재발행 거절·명시 원복·현재성 경쟁·정상 Running/RV churn과 새 /tmp 실제 API/outbox의 commit 뒤 ACK 유실·reopen을 시험했다. 최종 related497/신규83 통과·전체17,259 수집만·실제 cluster/managed DB/예약·GPU/정산 변경0·SQL/lock·원본11/frozen45/native70/직전 증거71 유지·goal active다.
+
+다음 **P1-O1/O2/O3**는 이미 공급한 이미지2/같은 source8/Ready13/Draft/승인 RBAC로 이 adapter의 실제 direct-parent/publisher/lifecycle·현재 UID/boot/deadline·원복 준비를 연결하고, 한 fresh 수명 reserve→actual scheduled member→paired published/live Ready→checked whole/GPU→독립 반환/기존 비영 정산을 수행하는 것이다. 실제 raw/ACK 유실·재전송·재시작/current·다중 노드→same P2 사용자/API/CLI/worker/자격/복구→P3 장애/backup/restore/runbook/RC/고정소스 전수다. 이번 LOCAL/TEST를 실제 authority로 해석하지 않고 완료 공급/권한/원본 준비 수용 반복·닫힌 FD 채택·Unknown timeout 해제0·첫 배포판 미완료다.
+
+## v0.602 이력 — 후보2 실제 공급 완료·다음은 same-original 실행 연결
 
 [실제 수용·현재 조건](../../design/nri-paired-image-acceptance-v0602.md)/[검증](../../evidence/nri-paired-image-acceptance-v0602-2026-10-12.json). 같은 승인/current UID·boot로 v601 이미지2의 실제 TLS/import/ref-content/CPU smoke·원래 UID 임시10 부재·독립 정리 뒤 ref/content2를 수용했다. 제품4/Ready13/source8r2·원래 파일/UID·native DB READ ONLY 중앙0 유지·새 NRI/user LWS/GPU/정산0·source1556 불변/이번pytest0·직전319pass/17,176 collect-only 보존·goal active다.
 

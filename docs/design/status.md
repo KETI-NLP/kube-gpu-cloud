@@ -1,4 +1,12 @@
-# v0.602 현재 — NRI AMD/ARM 이미지 실제 공급·원래 UID 정리 완료
+# v0.603 현재 — 같은 original 실행 연결·사용자별 live/게시 관측 barrier 로컬 완료
+
+[계약·실패·실제 경계](runtime-serving-original-barrier-v0603.md)/[검증](../evidence/runtime-serving-original-barrier-v0603-2026-10-12.json). 기준 `6691c43` / schema062·goal active다. 원래 직접 Popen/binary pipe·PID/TID/inode의 native protocol adapter와 actual group/member/LWS·node-v2 source·live observer·원래 ready/socket-plan SHA·기존 내구 raw/head/ACK 현재 검사를 v600 순서에 연결했다. bounded write/read·partial/late reply·늦은 close·효과 재발행/metadata 채택/자동 반환0·현재성 경쟁·정상 Running/RV churn을 구분한다. 기존 native 권한/원복·중앙 usage/release·원장/Credit 재사용·새 authority/회계/endpoint/SQL0이다.
+
+최종 같은 source1560 관련14 **497 수집/실행/통과**·신규83·failure/error/skip0·경고2다. literal node ID496/기존 epoch UUID4 TEST1 대응을 명시했다. 실제 local CPU pipe·새 `/tmp` PostgreSQL/API/outbox2·commit 뒤 ACK 유실/조회·reopen2와 barrier 쓰기/회계 변경0을 확인했다. Kubernetes/LWS/native 양성은 TEST다. 전체595파일 **17,259 수집만/전수 실행0**·예비 합산0·새 PG 종료/보존35DB 접촉0·SQL/lock63·원본11/frozen45/native70·서명·직전 증거71 보존이다. 실제 cluster/managed DB 연결·native 새 frame/reserve/source/LWS/NRI/GPU·host 신호·RBAC/공급/정산 변경0이며 v602의 실제 current 결과를 이번 재검사로 표시하지 않는다.
+
+**다음 P1-O1/O2/O3 개발·시험:** 이미 공급한 이미지2/기존 source8/Ready13/같은 Draft·승인 RBAC를 재사용한다. 이 direct-parent/publisher/lifecycle adapter의 실제 연결·현재 환경/UID/boot/deadline·실패 원복 준비를 대조한 뒤 한 fresh 수명 reserve→actual scheduled member→paired published/live Ready→checked whole/Create/Start/GPU→독립 반환/기존 비영 정산을 수행한다. 이어 actual raw/ACK 유실·재전송·재시작/current·다중 노드→same P2 API/CLI/worker/자격/복구→P3 장애/backup/restore/runbook/RC/고정소스 전수다. 마친 공급/RBAC/root/source·standalone 준비 수용 반복·닫힌 owner/FD 채택·같은 승인 재질의0·**첫 배포판/실제 통합 GPU·정산 미완료**다.
+
+# v0.602 이력 — NRI AMD/ARM 이미지 실제 공급·원래 UID 정리 완료
 
 [실제 공급·실패·경계](nri-paired-image-acceptance-v0602.md)/[검증](../evidence/nri-paired-image-acceptance-v0602-2026-10-12.json). 기준 `91f9089` / schema062·goal active다. 준비한 v601 NRI 후보2를 재빌드하지 않고 같은 승인·현재 Rancher/namespace/node UID/boot/IP로 공식 dry-run8·actual import 객체8·TLS 전송2/terminal0/ref-content·GPU0/no-hostPath/nonroot CPU smoke2/marker/imageID를 수용했다. 임시 객체10만 original UID/current 권한/CAS cursor로 정리·실제 부재 확인·정리 뒤 독립 ref/content2 수용이다. ARM 비동기 cursor 관찰은 재CREATE/임의 DELETE가 아니며 이미지/원문/PVC/키 보존·새 RBAC/host package/source/key/epoch/GPU0이다.
 

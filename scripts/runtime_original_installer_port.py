@@ -1,0 +1,289 @@
+"""Borrow the SAME live original-installer pipes; never reconstruct a node owner.
+
+This is installer transport/ordering, not native or allocation/fence authority.
+The existing remote OriginalFirstKubelet performs all real current checks,
+signals, publication, original-child stop and checked normal restoration.
+"""
+
+import os
+import select
+import subprocess
+import threading
+import time
+
+from gpu_platform_agent.runtime_gpu_host_plan import identity
+from gpu_platform_agent.strict_json import decode_json
+from gpu_platform_evidence import canonical
+
+
+def check(value):
+    if not value:
+        raise ValueError("OriginalInstallerPortRejected")
+
+
+class OriginalInstallerPort:
+    def __init__(self, child, fresh_identity, *, timeout=30):
+        check(type(child) is subprocess.Popen and child.poll() is None)
+        check(child.stdin is not None and child.stdout is not None)
+        check(not child.text_mode)
+        check(callable(fresh_identity) and type(timeout) in (int, float) and 0 < timeout <= 60)
+        self.child, self.fresh_identity, self.timeout = child, fresh_identity, timeout
+        self.pid, self.tid = os.getpid(), threading.get_native_id()
+        self.stdin, self.stdout = child.stdin, child.stdout
+        self.policy = self._policy()
+        self.pending = None
+        self.buffer = b""
+        self.closed = False
+        self.effects = set()
+        self.close_attempted = False
+        self.closed_info = None
+        self.transport_rejected = False
+
+    def _policy(self):
+        return (
+            id(self.child),
+            self.child.pid,
+            id(self.child.stdin),
+            id(self.child.stdout),
+            self._pin(self.stdin),
+            self._pin(self.stdout),
+            id(self.fresh_identity),
+        )
+
+    @staticmethod
+    def _pin(stream):
+        info = os.fstat(stream.fileno())
+        return (info.st_dev, info.st_ino, info.st_mode)
+
+    def _owner(self, *, allow_closed=False):
+        check(
+            (allow_closed or not self.closed)
+            and os.getpid() == self.pid
+            and threading.get_native_id() == self.tid
+        )
+        check(self._policy() == self.policy)
+        check(not self.transport_rejected)
+
+    def _line(self):
+        deadline = time.monotonic() + self.timeout
+        while b"\n" not in self.buffer:
+            check(len(self.buffer) <= 2 * 1024**2)
+            remaining = deadline - time.monotonic()
+            if remaining <= 0:
+                raise TimeoutError("OriginalInstallerReplyPending")
+            ready, _, _ = select.select([self.stdout.fileno()], [], [], remaining)
+            if not ready:
+                raise TimeoutError("OriginalInstallerReplyPending")
+            raw = os.read(self.stdout.fileno(), min(65536, 2 * 1024**2 + 1 - len(self.buffer)))
+            if not raw:
+                raise EOFError("OriginalInstallerTransportLost")
+            self.buffer += raw
+        raw, self.buffer = self.buffer.split(b"\n", 1)
+        check(len(raw) <= 2 * 1024**2)
+        return decode_json(raw, "original installer response")
+
+    def receive_pending(self):
+        """Observation timeout retains the SAME pending request; never resend."""
+        self._owner()
+        check(self.pending is not None)
+        operation = self.pending
+        try:
+            answer = self._line()
+            check(
+                type(answer) is dict
+                and answer.get("event") == "OriginalFirstInstaller"
+                and answer.get("operation") == operation
+                and answer.get("authority") is False
+            )
+            if answer.get("failed") is True:
+                check(answer.get("same_originals_retained") is True)
+            else:
+                check("failed" not in answer)
+                self._validate_answer(operation, answer)
+        except TimeoutError:
+            raise  # partial bytes and the same pending request remain recoverable
+        except Exception:
+            # EOF/ambiguous/malformed replies cannot be silently resynchronized.
+            # Retain caller-owned processes/pipes, but never issue another command.
+            self.transport_rejected = True
+            raise
+        self.pending = None  # only an exact validated response consumes this request
+        if answer.get("failed") is True:
+            raise ValueError("OriginalInstallerOperationRejected")
+        if operation == "close":
+            self.closed = True  # applies also when observing a late ORIGINAL reply
+        return answer
+
+    @staticmethod
+    def _validate_answer(operation, answer):
+        if operation == "poll":
+            check(
+                all(
+                    type(answer.get(k)) is bool
+                    for k in ("activation_attempted", "frontend_attempted")
+                )
+            )
+        elif operation == "bind":
+            check(
+                answer.get("actual_member_current_resolved") is True
+                and answer.get("host_effect_attempted") is False
+            )
+        elif operation == "activate":
+            check(type(answer.get("exit_code")) is int and answer["exit_code"] == 0)
+        elif operation == "observe-activation":
+            check(
+                type(answer.get("transition")) is dict
+                and type(answer["transition"].get("original_process_exited")) is bool
+            )
+        elif operation == "start":
+            check(
+                answer.get("native_ready") is False
+                and type(answer.get("original_FD_metadata")) is dict
+            )
+        elif operation == "observe-frontend":
+            check(type(answer.get("original_child_exited")) is bool)
+        elif operation == "stop":
+            check(answer.get("original_child_exited") is True)
+        elif operation in {"restore", "restore-ready"}:
+            check(type(answer.get("transition")) is dict)
+        elif operation == "close":
+            check(answer.get("original_frame_closed") is True)
+            check(
+                all(
+                    type(answer.get(k)) is bool
+                    for k in ("no_runtime_attempt", "restored_ready_checked")
+                )
+            )
+            check(answer["no_runtime_attempt"] or answer["restored_ready_checked"])
+        else:
+            check(False)
+
+    def _call(self, operation, **value):
+        self._owner()
+        check(self.pending is None and self.child.poll() is None)
+        packet = canonical(dict(operation=operation, **value)) + b"\n"
+        check(len(packet) <= 32768)
+        self.pending = operation  # before transport effect / lost response
+        fd = self.stdin.fileno()
+        blocking = os.get_blocking(fd)
+        deadline = time.monotonic() + self.timeout
+        os.set_blocking(fd, False)
+        try:
+            offset = 0
+            while offset < len(packet):
+                remaining = deadline - time.monotonic()
+                if remaining <= 0:
+                    raise TimeoutError("OriginalInstallerWriteUncertain")
+                _, ready, _ = select.select([], [fd], [], remaining)
+                if not ready:
+                    raise TimeoutError("OriginalInstallerWriteUncertain")
+                try:
+                    offset += os.write(fd, packet[offset:])
+                except BlockingIOError:
+                    continue
+        finally:
+            os.set_blocking(fd, blocking)  # borrowed descriptor policy restored
+        return self.receive_pending()
+
+    def _once(self, operation, **value):
+        self._owner()
+        check(operation not in self.effects and self.pending is None)
+        self.effects.add(operation)  # unknown outcomes cannot be replayed
+        return self._call(operation, **value)
+
+    def _fresh(self):
+        self._owner()
+        value = self.fresh_identity()
+        self._owner()
+        identity(value)  # same existing identity shape; remote opens/rechecks actual fresh pidfd
+        return value
+
+    def current(self):
+        answer = self._call("poll")
+        check(
+            type(answer.get("activation_attempted")) is bool
+            and type(answer.get("frontend_attempted")) is bool
+        )
+        return answer
+
+    def bind(self, member):
+        answer = self._once("bind", member=member)
+        check(
+            answer.get("actual_member_current_resolved") is True
+            and answer.get("host_effect_attempted") is False
+        )
+        return answer
+
+    def activate(self):
+        answer = self._once("activate")
+        check(type(answer.get("exit_code")) is int and answer["exit_code"] == 0)
+        return answer
+
+    def observe_activation(self):
+        answer = self._call("observe-activation")
+        check(answer.get("transition", {}).get("original_process_exited") is True)
+        return answer
+
+    def start(self):
+        answer = self._once("start", identity=self._fresh())
+        check(answer.get("native_ready") is False)
+        return answer
+
+    def observe_frontend(self):
+        answer = self._call("observe-frontend")
+        check(type(answer.get("original_child_exited")) is bool)
+        return answer
+
+    def stop(self):
+        answer = self._once("stop")
+        check(answer.get("original_child_exited") is True)
+        return answer
+
+    def restore(self):
+        return self._once("restore", identity=self._fresh())
+
+    def restored_ready(self):
+        return self._call("restore-ready", identity=self._fresh())
+
+    def close(self):
+        self._owner()
+        check(not self.close_attempted)
+        self.close_attempted = True
+        answer = self._once("close")
+        # Caller still observes its original terminal/namespace/credential cleanup.
+        # Never close borrowed pipes, terminate, restart or infer physical return.
+        return answer
+
+    def observe_closed(self):
+        """Keep/read any buffered followup; separately observe the SAME Popen exit."""
+        self._owner(allow_closed=True)
+        check(self.closed and self.pending is None)
+        if self.closed_info is None:
+            try:
+                answer = self._line()
+                check(
+                    type(answer) is dict
+                    and answer.get("event") == "NativeExecutionCredentialsClosed"
+                )
+                check(
+                    all(
+                        answer.get(key) is True
+                        for key in (
+                            "original_FDs_closed",
+                            "original_namespace_restored",
+                            "private_credentials_removed",
+                        )
+                    )
+                )
+                check(answer.get("authority") is False)
+            except TimeoutError:
+                raise
+            except Exception:
+                self.transport_rejected = True
+                raise
+            self.closed_info = answer
+        return dict(
+            record=decode_json(canonical(self.closed_info), "original closure record"),
+            terminal_exit_code=self.child.poll(),
+            GPU_return_or_settlement=False,
+        )
