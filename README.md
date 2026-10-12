@@ -2,6 +2,8 @@
 
 ## 현재 상태
 
+[v0.615](docs/design/actual-lws-health-policy-v0615.md)은 실제 예약/route/start→LWS 발행·Pod2/Volcano 스케줄까지 진행했으나 health stop 후 ExecutionUnknown/hold180·예약 active가 남았다. 원래 프로세스2/CPU·NP와 Unknown은 보존·검증 GPU/NRI/정산0이다. health의 normal quota RV/status 분리와 safe error-code 감사는 LOCAL 관련181 통과·image586 미배포다. 전체17,466은 수집만/전수 실행0·첫 배포판 미완료다. 다음은 같은 live 원본과 이 실행의 실제 독립 recovery 증거 확인이며 API 부재/metadata/fixture나 새 project로 Unknown을 우회하지 않는다.
+
 [v0.614](docs/design/actual-original-namespace-selection-v0614.md)은 공식 direct parent/native frame2를 실제 유지했으나 새 scope의 LWS webhook namespace 표지 누락으로 예약 전에 중단됐다. 원본 정상 close/terminal0/독립 read/CPU UID4 정리 뒤 같은 namespace 표지1개를 CAS로 보정하고 실제 사전 검사·같은 Draft/예산 유지를 확인했다. 관련196 수집/실행/통과·전체17,451 수집만/전수 실행0·actual user LWS/NRI/GPU/정산과 첫 배포판은 미완료다. 다음은 보정된 같은 namespace/Draft/보존 route 정책에서 실제 한 fresh original 통합 실행이다.
 
 [v0.613](docs/design/original-installer-transport-v0613.md)은 원래 holder/current 권한 검사→직접 binary Popen/공식 startup/same-parent 연결과 실패 no-retry/원본 보존을 구현했다. 실제 승인 RBAC10은 원래 UID/spec로 유지·재설치0이고 holder Pod2/NP2 server dry-run4을 통과했다. 관련196 수집/실행/통과·전체17,428 수집만/전수 실행0·실제 새 native/GPU/정산0이다. 최신 착수점은 이 직접 전송과 factory·실패 원복을 한 실제 실행에 연결하는 것이며 첫 배포판은 미완료다.

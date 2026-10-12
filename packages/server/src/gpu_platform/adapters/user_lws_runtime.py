@@ -25,6 +25,27 @@ def digest(value):
     return hashlib.sha256(canonical(value)).hexdigest()
 
 
+def resource_policy_snapshot(objects):
+    """Health pins policy/identity, not controller RV, managedFields or usage.
+
+    Every object still passes observe_resources first. Launch keeps its stronger
+    existing whole-snapshot/used-budget race check; this is not an allocation or
+    release observation and must not count already-submitted pods a second time.
+    """
+    return [
+        {
+            "apiVersion": obj["apiVersion"],
+            "kind": obj["kind"],
+            "metadata": {
+                key: obj["metadata"].get(key)
+                for key in ("name", "namespace", "uid", "labels", "annotations", "generation")
+            },
+            "spec": obj["spec"],
+        }
+        for obj in objects
+    ]
+
+
 def require(condition, code="UserServingRouteChanged"):
     if not condition:
         raise Problem(code, 409, "사용자 추론 실행 범위의 현재 신원/설정이 다릅니다.")
@@ -374,9 +395,12 @@ class UserLwsRuntime(LwsRuntime):
         check_policy_list(policies, wanted)
         if before_budget is not None:
             current_ns = self.get("/api/v1/namespaces/" + b.namespace.name)
+            after_budget = observe_resources(self.get, b, current_ns, pods, intent, launch=launch)
             require(
-                observe_resources(self.get, b, current_ns, pods, intent, launch=launch)
-                == before_budget,
+                after_budget == before_budget
+                if launch
+                else resource_policy_snapshot(after_budget)
+                == resource_policy_snapshot(before_budget),
                 "UserServingScopeBudgetChanged",
             )
         self.bound(group, launch=launch)  # Network reads cannot extend the start window.

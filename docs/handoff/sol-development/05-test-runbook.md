@@ -1,5 +1,11 @@
 # 05 — 개발·시험·빌드·증거 기록 실행 안내
 
+## v0.615 현재 — health policy/status 분리·실제 Unknown 보존
+
+[계약](../../design/actual-lws-health-policy-v0615.md)/[증거](../../evidence/actual-lws-health-policy-v0615-2026-10-12.json). final related7파일181 수집/실행/통과·신규15·fail/error/skip0·경고2·JUnit125.055초·literal IDs/JUnit exact·source1584이다. 전체606파일17,466은 수집만/전수 실행0·집중47 합산0·새 /tmp PG 정리·35DB 접촉0·source1581/SQL·lock/원본/frozen/native/직전83증거 보존이다. TEST quota status/RV·권위 false와 actual admission/LWS/Pod schedule/health stop/Unknown180을 구분한다. actual GPU/NRI/정산0·health 보정 image586 미배포다.
+
+파일: `test_user_serving_health_policy.py`, `test_serving_scope_resource_contract.py`, `test_user_serving_drain.py`, `test_user_lws_runtime.py`, `test_user_lws_scope_baseline.py`, `test_user_serving_routes.py`, `test_runtime_first_serving.py`. 다음은 live tool74303 동일 handle/원래 frame2·Unknown180/active reservation 재검사→**실제 독립 회수/fence 증거/기존 recovery**·보정 실제 공급/current safe error code·관측 준비창→actual NRI/whole/GPU/기존 비영 정산→same P2/P3/RC·전수다. 종료 거절 우회·hold/Unknown 해제·소급 source/예산 우회0이다.
+
 ## v0.614 현재 — namespace CAS/유실/경쟁과 실제 native 시도
 
 [계약](../../design/actual-original-namespace-selection-v0614.md)/[증거](../../evidence/actual-original-namespace-selection-v0614-2026-10-12.json). 관련6파일196 수집/실행/통과·신규23·fail/error/skip0·경고2·JUnit276.234초·literal collection/JUnit exact·same source1583이다. 전체605파일17,451은 수집만/전수 실행0·새 /tmp PG 정리·35DB 접촉0·기존 source1581/SQL·lock/원본/frozen/native/직전82증거 보존이다. 실제 same-parent/native frame2/SSR2/SSAR44/GET10/FD/template/route·reserve 전 selector 실패·정상 closure/terminal0/독립 read/CPU UID4 부재·namespace label CAS1/actual preflight는 LOCAL/TEST와 분리한다. actual LWS/NRI/GPU/정산0이다.

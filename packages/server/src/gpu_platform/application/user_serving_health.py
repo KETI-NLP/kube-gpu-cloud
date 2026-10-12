@@ -4,6 +4,44 @@ from datetime import timedelta
 from uuid import UUID
 
 from gpu_platform.application.serving_groups import stop_group
+from gpu_platform.domain.models import Problem
+
+SAFE_HEALTH_CODES = frozenset(
+    {
+        "UserServingScopeBudgetChanged",
+        "UserServingScopeBudgetExceeded",
+        "UserServingScopeResourcesChanged",
+        "ServingScopeUnavailable",
+        "ServingScopeChanged",
+        "ServingUidChanged",
+        "ServingOwnershipChanged",
+        "UserServingRouteExpired",
+        "UserServingDependenciesInvalid",
+        "UserServingWebhookChanged",
+        "UserServingRuntimeClassChanged",
+        "UserServingRouteChanged",
+        "UserServingPlacementInactive",
+        "UserServingPlacementCatalogChanged",
+        "UserServingWitnessChanged",
+        "ServingObservationInvalid",
+        "ServingResponseTimeout",
+        "ServingResponseTooLarge",
+        "ServingResponseType",
+        "ServingResponseEncoding",
+        "UserServingManifestChanged",
+        "ServingGraphTooLarge",
+    }
+)
+
+
+def safe_health_error(error):
+    # Only closed INTERNAL codes, never arbitrary code/message, remote bodies,
+    # tracebacks, URL, credentials or user-controlled exception attributes.
+    return (
+        error.code
+        if isinstance(error, Problem) and error.code in SAFE_HEALTH_CODES
+        else "UnclassifiedHealthFailure"
+    )
 
 
 def reconcile_health(worker):
@@ -25,6 +63,7 @@ def reconcile_health(worker):
         reason = None
         observation = None
         valid_graph = None
+        error_code = None
         try:
             observation = worker.runtime.health(group)
             if (
@@ -53,8 +92,9 @@ def reconcile_health(worker):
                 and observation["state"] != "GroupReady"
             ):
                 raise ValueError("rank lost, replaced or no longer ready")
-        except Exception:
+        except Exception as error:
             reason = "CurrentDependenciesOrRanksUnverified"
+            error_code = safe_health_error(error)
         with worker.uow() as u:
             actor, d, current, workload = worker.lock(u, candidate)
             latest = u.serving_drains.health(current["id"])
@@ -77,6 +117,8 @@ def reconcile_health(worker):
             if reason:
                 stop_group(u, actor, d, "Cancelled")
                 body = {"healthy": False, "reason": reason}
+                if error_code is not None:
+                    body["error_code"] = error_code
                 changed += 1
             else:
                 assert observation is not None

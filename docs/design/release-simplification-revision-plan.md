@@ -1,5 +1,9 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
+## v0.615 현재 적용 — launch와 health의 자원 경합 분리·Unknown 보존
+
+[실제·LOCAL 경계](actual-lws-health-policy-v0615.md)/[증거](../evidence/actual-lws-health-policy-v0615-2026-10-12.json). 실제 LWS/Pod 스케줄 후 health stop·Unknown180을 기록했고 API 부재/미활성화를 물리 반환으로 바꾸지 않았다. 당시 예외 code가 없으므로 정확한 원인 단정0이다. 독립 LOCAL 정상 quota RV/status false-positive를 재현해 health 정책/신원 pin으로 분리하되 최초 launch의 사용량/full 경합·current 권한/UID/CAS/회계/감사를 유지했다. closed internal code만 원자 이력에 추가·비밀/원격본문 배제·새 SQL/권위/회계0이다. related181/new15 pass·actual image586 미배포·Unknown 및 frame2/CPU·NP 보존·close 거절 우회0이다. 다음은 현재 원래 수명·실제 independent recovery 증거, 보정 실제 공급/관측 준비창→actual P1/비영 정산→same P2/P3/RC·전수다. 첫 배포판 미완료다.
+
 ## v0.614 현재 적용 — 새 scope의 실제 선택 조건·명시 설치자 보정
 
 [실제 시도·경계](actual-original-namespace-selection-v0614.md)/[증거](../evidence/actual-original-namespace-selection-v0614-2026-10-12.json). 실제 direct original2에서 reserve 전 namespace 선택 불일치를 확인했다. v574의 옛 표지를 새 scope에 이미 적용했다고 가정하지 않는다. universal pilot label이나 공용 webhook 완화 대신 current owner namespace/pinned selector·명시 승인 label의 원래 CAS/불변 intent·응답 유실 GET-only로 연결했고 실제 같은 namespace 표지1개·preflight/placement를 수용했다. native 수명은 같은 handles로 정상 close/독립 read/원래 UID 정리·closed owner 재채택0이다. same Draft/source8/이미지/NP/권한 보존·새 회계/권위/SQL0·related196/new23 통과·GPU/정산과 첫 배포판 미완료다. 다음은 보정된 같은 준비의 한 fresh original 통합→same P2/P3/RC이며 마친 표지/RBAC/공급/standalone 수용 반복0이다.

@@ -1,5 +1,11 @@
 # GPT-5.6-Sol High 개발 인계서
 
+## v0.615 현재 — 실제 LWS 발행·Unknown/원래 프로세스 보존
+
+[현재 실행·경계](../../design/actual-lws-health-policy-v0615.md)/[증거](../../evidence/actual-lws-health-policy-v0615-2026-10-12.json). original2에서 실제 reserve/prepare/NP CAS/route/start·LWS UID/rank Pod2/Volcano 스케줄→health stop→원래 Delete Unknown/ApiAbsent다. 현재 ExecutionUnknown6/예약 active/Unknown hold180·exposure blocked·source/report/release 없음이며 actual NRI/activation/검증 GPU/정산0이다. close는 안전 검토 거절·실행0·원래 frame2/CPU·NP를 보존했다. **live handle74303/parent828603/private root `/tmp/gp615.5UsRTz8Z`를 같은 handle로 먼저 재조회**해야 하며 파일/PID만으로 원본을 재채택하지 않는다.
+
+현재 의존24 GET200은 과거 route 시각의 diagnostic only·당시 정확한 health 예외 확정0이다. health의 normal quota RV/status false-positive는 LOCAL baseline/fixed로 재현·health policy pin/launch 기존 strong guard 분리·closed safe error-code 원자 이력 보정·actual image586 미배포다. related181/new15 pass·전체606파일17,466 수집만·새 /tmp PG 정리·35DB/SQL/lock/원본/frozen/native/직전83증거 보존·첫 배포판 미완료다. 다음은 현재 Unknown과 원래 수명의 **실제 독립 증거/recovery**, 보정 실제 공급/관측 준비창→actual NRI/whole/GPU/독립 정산→same P2/P3/RC이며 종료 거절 우회·예산/새 project 우회·소급 source0이다.
+
 ## v0.614 현재 — 실제 원래 수명2·새 namespace 선택 보정
 
 [실제 실패·보정](../../design/actual-original-namespace-selection-v0614.md)/[증거](../../evidence/actual-original-namespace-selection-v0614-2026-10-12.json). 공식 direct parent/native frame2·SSR2/SSAR44/GET10/template/route를 실제 유지했으나 새 scope의 LWS webhook namespace 표지 누락으로 reserve 전 거절됐다. activation/frontend 미시도·원래 close/FD/namespace/credential/동일 terminal0·독립 same kubelet/PID1/root pin·CPU UID4 부재다. current owner scope와 pinned selector·명시 label의 UID/RV/full labels CAS/응답 유실 GET-only를 구현·실제 표지1개 보정·preflight/placement 성공·same Ready5/policy3/placement2/Draft1/예산·route NP1 보존이다. 신규23 포함196 수집/실행/통과·전체605파일17,451 수집만·새 /tmp PG 정리·35DB 접촉0·직전82증거 보존·user LWS/NRI/GPU/독립 정산과 첫 배포판 미완료다.

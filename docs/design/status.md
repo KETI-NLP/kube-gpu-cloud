@@ -1,4 +1,16 @@
-# v0.614 현재 — 실제 직접 원래 수명2·새 scope namespace 선택 보정
+# v0.615 현재 — 실제 LWS 발행/health stop·Unknown 및 원래 수명 보존
+
+[실제 실행·LOCAL 보정·경계](actual-lws-health-policy-v0615.md)/[증거](../evidence/actual-lws-health-policy-v0615-2026-10-12.json). 기준 `f3d3f1d` / schema062·goal active다. 보정된 같은 namespace/Draft/NP/source8/이미지에서 새 original2·SSR2/SSAR44/GET10→기존 reserve/prepare/NP CAS/route/start를 실제 수행했다. 그룹 `ccb70706-7b36-4c0e-a22f-82bac690c263`의 LWS UID receipt와 rank Pod2/Volcano 두 node 스케줄 이벤트가 있다. health가 약1.4초 뒤 CurrentDependenciesOrRanksUnverified stop·원래 Delete Unknown→동일 명령 ApiAbsent receipt를 기록했다. sandbox2는 native 활성화 전 정상 primary의 scoped handler 미설정 오류다. 이벤트/404/미활성화를 물리 NeverAllocated/반환으로 승격0이다.
+
+현재 **ExecutionUnknown6/group ApiAbsent·reservation active·Unknown hold180μC·Credit exposure blocked·계량 source/report/release 없음**이다. source/NRI/publisher·original bind/activation/frontend Start·검증된 GPU/독립 반환/비영 정산0이다. 원래 close는 안전 검토가 복구 경로 소실 위험으로 거절·실행0·같은 Popen2/부모/CPU holder·NP4를 current 관찰하며 보존했다. metadata/PID만으로 재채택/재시작·Unknown 해제·예산 우회0이다. live handle `74303`/부모`828603`·private root `/tmp/gp615.5UsRTz8Z`; 다음 작업은 먼저 **같은 현재 handle**을 관찰해야 한다.
+
+실제 worker 자기 자격의 current 의존24 GET200(과거 route 시각 **진단만**)은 통과했으나 당시 정확한 health 예외는 기존 이력에 없어 확정0이다. 독립 LOCAL 결함인 health의 quota 전체 RV/status 비교를 baseline/fixed TEST로 재현·정책/UID/owner/spec/generation 비교로 분리했다. 최초 launch의 기존 full/사용량 경합은 유지한다. 건강 실패는 closed internal code만 원자 이력에 남기고 비밀/원격본문/임의 code를 배제한다. **보정은 actual image586에 미배포**·새 endpoint/SQL/권위/회계0이다.
+
+같은 source1584 관련7파일 **181 수집/실행/통과**·신규15·fail/error/skip0·경고2·JUnit125.055초·literal collection/JUnit exact다. 전체606파일 **17,466 수집만/전수 실행0**·집중47 합산0·새 /tmp PG 정리·35DB 접촉0·기존 source1581/SQL·lock63/원본11/frozen45/native70/서명/직전83증거 보존이다. LOCAL/TEST와 actual LWS/Unknown을 분리·첫 배포판 미완료다.
+
+**다음 P1-O1/O2/O3 개발·실제 시험:** 먼저 같은 live original/현재 Unknown의 적격 독립 allocation/fence/회수 증거·기존 recovery 경로를 확인한다. 종료 거절 우회·API 부재/empty history/새 소급 source로 권위 생성·새 예약/프로젝트 예산 우회0이다. health 보정 실제 공급/current code·전체 original/관측 준비창과 실제 recovery를 수용한 뒤 actual NRI/raw/headACK/current/paired Ready/whole/GPU/독립 반환/기존 비영 정산·다중 노드→same P2→P3/RC·고정소스 전수를 이어간다.
+
+# v0.614 이력 — 실제 직접 원래 수명2·새 scope namespace 선택 보정
 
 [실제 시도·보정·경계](actual-original-namespace-selection-v0614.md)/[증거](../evidence/actual-original-namespace-selection-v0614-2026-10-12.json). 기준 `4387317` / schema062·goal active다. 승인 CPU holder2/NP2·별도 deny-only route NP1에서 공식 same-parent/binary Popen/native frame2를 실제 유지했다. current executor TokenRequest2의 승인 system Memory destination·native TLS SSR2/SSAR44/GET10·original FD/template/route 준비를 수용했다. source/FD 준비는 allocation/fence 권위가 아니다.
 
