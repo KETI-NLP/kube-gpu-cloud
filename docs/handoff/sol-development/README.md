@@ -2,9 +2,9 @@
 
 ## 현재 읽기 기준
 
-목표 운영 상태는 **active**다. [v598 실제 CNI 현재성](../../design/runtime-current-cni-projection-v0598.md)/[검증](../../evidence/runtime-current-cni-projection-v0598-2026-10-12.json)는 current GPU/인프라/PID1·kubelet 자원/보안/DNS 입력과 원래 CNI identity/config/ELF/CA/UID·native TLS 검증/ARM SHA-only 외부 회전·source8 current 조합·related315/신규35 통과·전체17,087 수집만이다. 자격/키/원문·epoch·권한/host/SQL 변경0·snapshot은 live owner/FD custody나 권위가 아니다.
+목표 운영 상태는 **active**다. [v599 실제 original 수명](../../design/runtime-current-original-custody-v0599.md)/[검증](../../evidence/runtime-current-original-custody-v0599-2026-10-12.json)는 실제 original FD frame2·native 신원/SSAR44/GET10/current template/route-plan2·조기 activation 거절/원본 유지·close/FD종료/namespace원복/Memory자격삭제·독립 read4/UID정리4를 수용했다. 현재closed·예약/사용자LWS/NRI/GPU/신호/SQL0·source1553 불변/이번pytest0·직전315pass/17,087 collect-only 보존·host root/원문/키/계획 보존이다.
 
-[최신 status](../../design/status.md)와 [04 남은 필수 티켓](04-remaining-work.md)을 우선한다. 같은 root·이번 current 입력/CNI projection·Draft/Ready13/API586/a762/source8r2/ARM588를 재사용해 예약 전 fresh original manager/primary/kubelet/credential FD 수명/원복→actual member·node-observer-v2 Ready→GPU/raw/headACK/재전송/current·독립 반환/기존 비영 정산→same P2/P3/RC/전수다. 이번 live 수명은 미착수·닫힌 owner 재채택·완료한 공급/권한/root 반복·같은 승인 재질의0·첫 배포판 미완료다.
+[최신 status](../../design/status.md)와 [04 남은 필수 티켓](04-remaining-work.md)을 우선한다. 다음은 같은 계약/root/source/image/권한/현재입력으로 fresh 원본 수명 하나를 reserve→same Draft actual member·node-observer-v2 Ready→checked 첫 whole/Create/Start/GPU→독립 반환/기존 비영 정산까지 유지하는 통합 실행이다. 이번 closed FD 채택·단순 수명 수용/완료한 공급 반복·같은 승인 재질의0·raw/headACK/재전송/current/다중 노드→same P2/P3/RC/전수·첫 배포판 미완료다.
 
 ## v0.571 이력 — 정리·원본 수명 보정의 양 노드 실제 공급
 

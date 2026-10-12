@@ -1,6 +1,12 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
-## v0.598 현재 — source8 입력 조합·CNI 현재성 해결·다음은 live 원본 FD
+## v0.599 현재 — 실제 original 수명 수용 closed·다음은 한 수명의 통합 실행
+
+[설계·실제 경계](../../design/runtime-current-original-custody-v0599.md)/[검증](../../evidence/runtime-current-original-custody-v0599-2026-10-12.json). 같은 승인 holder2/private Memory credential·original FD frame2·native 두 frame의 native principal 검증/SSAR44/GET10/template/route-plan2·조기 activation 거절/원본 유지·정상 close2/FD 종료/namespace원복·독립 read4/UID 정리4를 수용했다. 현재closed·예약/사용자LWS/NRI/GPU/신호/SQL0·source1553 불변·이번pytest0/직전315pass/17,087 collect-only 보존·Ready13/source8r2/제품/Unknown/중앙0 유지·goal active·첫 배포판 미완료다.
+
+다음 P1-O1/O2/O3는 같은 검증한 계약/현재입력/root/image/source/권한으로 **한 fresh original 수명 안에서 reserve→same Draft actual scheduled member→node-observer-v2 Ready→checked 첫 whole/Create/Start/GPU→독립 반환/기존 비영 정산까지 유지**하는 통합 실행이다. 이번 closed owner/FD 채택이나 단순 수명 준비 수용 반복0이다. raw/headACK/유실/재전송/재시작/current·다중 노드→same P2/P3/RC/전수·같은 승인 재질의0이다.
+
+## v0.598 이력 — source8 입력 조합·CNI 현재성 해결·다음은 live 원본 FD
 
 [설계·실패/실제 수준](../../design/runtime-current-cni-projection-v0598.md)/[검증](../../evidence/runtime-current-cni-projection-v0598-2026-10-12.json). actual GPU/인프라/PID1·kubelet 자원/DNS/보안 입력2·ARM CNI 외부 회전의 원래 identity/config/ELF/CA/UID와 native TLS principal 검증·SHA 한 필드 projection·source8 r2/current/layout/archive/key 조합을 수용했다. 공식 readonly tool·신규35/related315 통과·전체17,087 수집만·원문/자격/host/권한/예약/GPU/SQL 변경0·Ready13/제품/source/Unknown/중앙0 유지다. 이번 live 수명은 미착수·goal active·첫 배포판 미완료다.
 

@@ -1,6 +1,10 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
-## v0.598 현재 적용 — 외부 CNI 자격 회전과 immutable 원문/owner 분리
+## v0.599 현재 적용 — 같은 설치 original 수명 검증·일회성 준비와 통합 실행 분리
+
+[실제 수명·다음 실행](runtime-current-original-custody-v0599.md)/[검증](../evidence/runtime-current-original-custody-v0599-2026-10-12.json). 실제 원래 FD frame2와 제한자격/current/template·member 없는 조기 activation 거절·원본 유지·close/namespace원복/credential삭제/UID정리를 수용했다. 아직 사용자 예약/whole/NRI/GPU/정산0·이번pytest0·제품소스 불변이다. 현재 closed metadata를 미래 owner로 채택하지 않고 단순 준비 수용을 반복하지 않는다. 다음은 같은 계약에서 fresh 원본 수명 하나를 reserve→actual member/NRI Ready→whole/GPU→독립 반환/기존 정산까지 유지하는 통합 실행·same P2/P3/RC다. CPU 정리를 Unknown 사용자 정산에 종속시키지 않으며 물리 권위를 낮추지 않는다.
+
+## v0.598 이력 적용 — 외부 CNI 자격 회전과 immutable 원문/owner 분리
 
 [공식 구현·실제 수용](runtime-current-cni-projection-v0598.md)/[검증](../evidence/runtime-current-cni-projection-v0598-2026-10-12.json). 기존 CNI v1 shape/원래 identity/config/ELF/CA/UID·native TLS SSR를 유지하며 credential SHA 한 필드만 read-only 사본에 projection한다. 자격 변경·복사·키/epoch/권한/회계기0이다. actual source8 입력 조합·related315/신규35 통과·전체17,087 수집만·snapshot/live owner/권위 분리다. 다음은 이번 current 입력으로 fresh 원본 FD 수명/원복→actual LWS/NRI/GPU/기존 정산→same P2/P3/RC다. stale 입력이나 완료한 공급/root를 반복하지 않는다.
 

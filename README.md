@@ -2,7 +2,7 @@
 
 ## 현재 상태
 
-개발 최신 상태는 [status](docs/design/status.md)와 [남은 필수 티켓](docs/handoff/sol-development/04-remaining-work.md)을 우선한다. [v0.598](docs/design/runtime-current-cni-projection-v0598.md)는 실제 ARM CNI 외부 회전의 공식 읽기/원래 identity·CA·native TLS 검증·SHA-only projection·source8 현재 입력 조합·related315/신규35 통과다. 다음은 예약 전 fresh 원본 FD 수명/원복→actual LWS/NRI/GPU/기존 정산이다. API/worker image586/source25ea357·ARM588·Ready13/source8r2/root·Unknown/중앙0 유지·목표 active·첫 배포판 미완료다. 아래 과거의 다음 작업을 다시 착수점으로 사용하지 않는다.
+개발 최신 상태는 [status](docs/design/status.md)와 [남은 필수 티켓](docs/handoff/sol-development/04-remaining-work.md)을 우선한다. [v0.599](docs/design/runtime-current-original-custody-v0599.md)는 같은 설치의 실제 원본 FD 수명2·native 신원/SSAR44/GET10·예약 전 template/route-plan·조기 activation 거절·정상 close/namespace원복/자격삭제/UID정리를 수용했다. 현재 closed·다음은 한 fresh 원본 수명을 실제 reserve/member/NRI/whole/GPU/기존 정산까지 유지하는 통합 실행이다. 이번 pytest0·source1553 불변/직전315pass·17,087 collect-only 보존·제품 image586/ARM588·goal active·첫 배포판 미완료다. 아래 과거의 다음 작업을 다시 착수점으로 사용하지 않는다.
 
 ## v0.578 이력 — 실제 authority 입력 가능성·예산 preflight
 

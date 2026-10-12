@@ -1,4 +1,12 @@
-# v0.598 현재 — 실제 ARM CNI 외부 회전 검증·source8 입력 조합 완료
+# v0.599 현재 — 같은 설치 fresh original FD 수명 실제 수용·현재 closed
+
+[실제 수명·부정 시험·종료 구분](runtime-current-original-custody-v0599.md)/[검증](../evidence/runtime-current-original-custody-v0599-2026-10-12.json). 기준 `19548c2` / schema062·goal active다. 기존 승인 native13/hostPID/Unconfined/ROroot/RWplatform+exactconfig·private Memory emptyDir CPU holder2에서 **원래 actor/cgroup view/PID1 manager/primary SO_PEERPIDFD/kubelet·자격 FD**를 같은 프로세스에 유지했다. actual 두 frame의 native principal 검증/SSAR44/GET10·current template/route-plan2·member 없는 activation 거절2/원본 유지/poll을 수용했다. control 자격 원래추출·같은 issuer 로컬token2·native 제한600초token2만·host영구자격/새권한/키/epoch0이다.
+
+예약 전 수용 실행은 원래 close2/terminal0·FD 종료/namespace원복/Memory자격삭제·독립 root/kubelet/defaults/미적용dropin read4·이번 Pod2/정책2의 UID/RV 정리/부재4까지 완료했다. **현재 frame은 closed**·GPU 반환/실행 후 복구가 아니다. host route private plan2/root/source/원문/키 보존·예약·사용자 LWS/NRI/GPU/host신호/SQL0이다. 최종 제품4/Secret/PVC/DB UID·Ready13/source8r2/595SHA·Unknown hold180·중앙0·image586/source25ea/ARM588·DB TLS READ ONLY 유지다.
+
+이번 pytest **수집/실행/통과0**·source1553 불변·직전 관련315 통과/전체17,087 수집만의 hash 보존·35DB 접촉0·SQL/lock63/원본11/frozen45/native70/서명·직전67증거/private12,666 유지다. **다음 P1-O1/O2/O3 개발·시험:** 같은 검증한 계약에서 **한 fresh 원본 수명을 reserve→actual scheduled member→node-observer-v2 publisher/observer Ready→checked 첫 whole/Create/Start/GPU→독립 반환/기존 비영 정산까지 유지**한다. 이번 closed FD 채택·단순 수명 준비 수용 반복·같은 승인 재질의0이다. raw/headACK/유실/재전송/재시작/current·다중 노드→same P2/P3/RC/고정소스 전수 실행·**첫 배포판 미완료**다.
+
+# v0.598 이력 — 실제 ARM CNI 외부 회전 검증·source8 입력 조합 완료
 
 [구현·실패·실제 수준](runtime-current-cni-projection-v0598.md)/[검증](../evidence/runtime-current-cni-projection-v0598-2026-10-12.json). 기준 `0424a90` / schema062·goal active다. 같은 host의 current GPU mapping/인프라3×2/typed PID1·kubelet 자원/metric/DNS/보안 입력을 읽었다. source 조합의 ARM CNI SHA 거절을 보존했고, 공식 read-only 도구로 원래 inode/mode/bytes/config/ELF/CA·Service/Canal/SA UID·실제 native TLS SSR를 확인했다. AMD unchanged/ARM SHA-only 외부 회전·원문/자격 변경·복사0이다. 최종 script 메모리 검증2·명시 SHA projection 뒤 actual source4×2 r2/current/rawACK/session0/layout/archive/key 조합을 수용했다.
 
