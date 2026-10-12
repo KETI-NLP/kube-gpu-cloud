@@ -1,4 +1,12 @@
-# v0.596 현재 — 원래 입력 공식 수집기·양 노드 실제 읽기 검증
+# v0.597 현재 — 같은 prefix 빈 native-runc 최초 준비·양 노드 실제 수용
+
+[구현·승인 대조·실제 수용](runtime-native-root-first-acceptance-v0597.md)/[검증](../evidence/runtime-native-root-first-acceptance-v0597-2026-10-12.json). 기준 `5994a3c` / schema062·goal active다. 공식 최초 준비 도구는 current boot/manifest/state-parent pin·원래 dirfd·exclusive mkdir0700/child-parent fsync·empty/pin·재검사를 수행한다. existing/partial/응답 유실/restart는 보존/거절·새 실행/권위/회계0이다. 관련7 **239 수집/실행/통과**·신규20·literal JUnit exact·failure/error/skip0·경고2·source1551 동일·전체590파일 **17,052 수집만/전수 실행0**·새 /tmp fixture/PG 잔존0·35DB 접촉0이다.
+
+같은 승인 RW platform-parent를 exact state RW/manifest RO로 좁힌 deny-all CPU/dropALL·nohostPID/token/network/GPU Pod2로 실제 **빈 root2 생성**·원래 UID terminal0/imageID/marker를 수용했다. 최초 NP dry-run의 빈 배열 생략 거절/영속POST0·예비 observe wrapper 오류를 보존하고 같은 deny-all 표준 표현만 정정했다. 실제 POST4·dryrun4·독립 helper 정리 전후 read4의 동일 root pin/0700/empty·이번 Pod2/정책2의 UID/RV 정리/독립 부재4다. host root/원문/source/키는 보존했고 새 RBAC/host 신호/예약·LWS/NRI/GPU/SQL0이다.
+
+최종 제품4/Secret/PVC/DB UID·Ready13/source8r2/current/595SHA·Unknown hold180·중앙 raw/group/usage/ledger0·제품 image586/source25ea/ARM588 유지·DB TLS READ ONLY·token 재발급0이다. SQL/lock63·원본11/frozen45/native70/서명·직전65증거/private12,425 보존이다. **다음 P1-O1/O2/O3 개발·시험:** 마친 root/권한/공급을 반복하지 않고 같은 설치/Draft/source/host에서 **예약 전 fresh original manager/primary/kubelet/credential FD 수명·실패 원복**→actual admission/scheduled member·node-observer-v2 Ready를 첫 Create/Start 전에 연결→GPU/raw/headACK/유실/재전송/재시작/current·독립 반환/기존 비영 정산·다중 노드→same P2/P3/RC/고정소스 전수 실행이다. 닫힌 owner/FD 재채택·empty root/Pod 성공을 물리 권위로 해석·같은 승인 재질의0·**첫 배포판 미완료**다.
+
+# v0.596 이력 — 원래 입력 공식 수집기·양 노드 실제 읽기 검증
 
 [구현·실패 구분·다음 실제 준비](runtime-first-input-collector-v0596.md)/[검증](../evidence/runtime-first-input-collector-v0596-2026-10-12.json). 기준 `8e9cfb4` / schema062·goal active다. 역사 private AMD 입력 reader의 전체 stat 비교 거절을 보존하고 공식 bounded/strict JSON collector를 구현했다. atime만 제외·원래 dirfd/조상 symlink 거절·owner/mode/link/size/mtime/ctime/SHA·파일/부모 경쟁 거절·기존 kernel PID/pidfd 검사 유지·authority false/FD 종료다. 최종 소스를 같은 installed host interpreter에 메모리로 전달해 **actual AMD/ARM 입력 검사2 성공·native-runc 부재2**를 확인했다. host/제품 패키지 쓰기·예약·GPU0이다.
 

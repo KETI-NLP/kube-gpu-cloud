@@ -2,9 +2,9 @@
 
 ## 현재 읽기 기준
 
-목표 운영 상태는 **active**다. [v596 공식 FIRST 읽기 수집기](../../design/runtime-first-input-collector-v0596.md)/[검증](../../evidence/runtime-first-input-collector-v0596-2026-10-12.json)는 actual 양 노드 입력 성공·native-runc 부재2·related207/신규26 통과·전체17,032 수집만이다. atime만 내용 신원에서 제외하고 나머지 SHA/dirfd/owner/mtime/ctime/경합·strict/bounded/비밀 없는 실패를 유지했다. 이전 RBAC10 승인 차단은 v595에 해소됐으며 다시 대기하지 않는다.
+목표 운영 상태는 **active**다. [v597 최초 root 준비](../../design/runtime-native-root-first-acceptance-v0597.md)/[검증](../../evidence/runtime-native-root-first-acceptance-v0597-2026-10-12.json)는 공식 pin/boot/manifest·exclusive/fsync·existing/partial 보존/restart 거절·actual empty0700 root2·독립 정리 전후 read4·원래 UID Pod2/정책2 정리/부재4·related239/신규20 통과·전체17,052 수집만이다. 같은 승인 범위의 state RW/manifest RO·CPU/dropALL/nohostPID/token/network/GPU만 사용했고 root/원문/source/키는 보존했다.
 
-[최신 status](../../design/status.md)와 [04 남은 필수 티켓](04-remaining-work.md)을 우선한다. 같은 Draft/Ready13/API586/a762/source8r2/ARM588/parent를 재사용해 현재 parent/boot/manifest pin에 묶인 root 최초 준비2·fresh original FD 수명/원복→actual member·node-observer-v2 Ready→GPU/raw/headACK/재전송/current·독립 반환/기존 비영 정산→same P2/P3/RC/전수로 진행한다. 같은 issuer 로컬token2 갱신 뒤 actual current/DB TLS READ ONLY 성공·제품/키/권한/host/SQL 불변이다. 마친 공급/권한 반복·닫힌 owner 재채택·같은 승인 재질의0·첫 배포판 미완료다.
+[최신 status](../../design/status.md)와 [04 남은 필수 티켓](04-remaining-work.md)을 우선한다. 다음은 같은 root pin·Draft/Ready13/API586/a762/source8r2/ARM588/parent를 재사용해 예약 전 fresh original manager/primary/kubelet/credential FD 수명/원복→actual member·node-observer-v2 Ready→GPU/raw/headACK/재전송/current·독립 반환/기존 비영 정산→same P2/P3/RC/전수다. 완료한 root/권한/공급 반복·닫힌 owner 채택·empty root를 물리 권위로 승격·같은 승인 재질의0·첫 배포판 미완료다.
 
 ## v0.571 이력 — 정리·원본 수명 보정의 양 노드 실제 공급
 

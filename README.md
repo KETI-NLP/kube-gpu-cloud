@@ -2,7 +2,7 @@
 
 ## 현재 상태
 
-개발 최신 상태는 [status](docs/design/status.md)와 [남은 필수 티켓](docs/handoff/sol-development/04-remaining-work.md)을 우선한다. [v0.596](docs/design/runtime-first-input-collector-v0596.md)는 예약 전 입력의 공식 읽기 수집기·실제 양 노드 검사·related207/신규26 통과다. 같은 prefix의 native-runc 부재2를 확인했고 다음은 최초 root 준비·fresh 원본 FD 수명·실제 LWS/NRI/GPU/정산이다. 제품 API/worker image586/source25ea357·ARM observer588·Ready13/source8r2 불변·목표 active·첫 배포판 미완료다. 아래 과거의 다음 작업을 다시 착수점으로 사용하지 않는다.
+개발 최신 상태는 [status](docs/design/status.md)와 [남은 필수 티켓](docs/handoff/sol-development/04-remaining-work.md)을 우선한다. [v0.597](docs/design/runtime-native-root-first-acceptance-v0597.md)는 같은 prefix의 native-runc 빈 root2 최초 준비·실제 CPU Pod2/독립 전후 read4/원래 UID 정리·related239/신규20 통과다. 다음은 예약 전 fresh 원본 FD 수명·실패 원복→실제 LWS/NRI/GPU/기존 정산이다. API/worker image586/source25ea357·ARM588·Ready13/source8r2·Unknown/중앙0 불변·목표 active·첫 배포판 미완료다. 아래 과거의 다음 작업을 다시 착수점으로 사용하지 않는다.
 
 ## v0.578 이력 — 실제 authority 입력 가능성·예산 preflight
 

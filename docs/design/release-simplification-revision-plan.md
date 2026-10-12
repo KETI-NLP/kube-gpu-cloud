@@ -1,6 +1,10 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
-## v0.596 현재 적용 — 역사 private 입력 reader를 공식 읽기 수집기로 대체
+## v0.597 현재 적용 — 누락 root의 최초 준비와 원래 실행 권위 분리
+
+[구현·실제 검증](runtime-native-root-first-acceptance-v0597.md)/[검증](../evidence/runtime-native-root-first-acceptance-v0597-2026-10-12.json). 같은 승인 platform RW를 exact state로 좁혀 빈 native-runc2를 최초 준비·fsync/current pin·existing/partial/응답 유실 보존/restart 거절을 수용했다. 실제 CPU Pod2 terminal0/독립 전후 read4/UID cleanup4·related239/신규20 통과·전체17,052 수집만이다. 첫 NP dry-run의 빈 배열 생략만 같은 deny-all 표준 표현으로 정정·허용 rule/권한/회계 확대0이다. root 설치 receipt와 actual FD custody/물리 권위를 분리했고 다음은 같은 원본 수명/실패 원복→actual LWS/NRI/GPU/기존 정산→same P2/P3/RC다. 완료한 생성/공급/권한을 반복하지 않는다.
+
+## v0.596 이력 적용 — 역사 private 입력 reader를 공식 읽기 수집기로 대체
 
 [구현·실제 수준](runtime-first-input-collector-v0596.md)/[검증](../evidence/runtime-first-input-collector-v0596-2026-10-12.json). 정상 읽기의 atime와 내용/신원 변경을 구분하되 기존 SHA·owner/mode/link/size/mtime/ctime·dirfd/조상 symlink·원래 kernel 신원 검사는 유지한다. 관련207/신규26 통과·actual 양 노드 입력 성공·native-runc 부재2·전체17,032 수집만·제품/host/권한/회계 변경0이다. 같은 issuer token의 만료와 현재 인가 재검사를 분리했다. 다음은 same-prefix root 최초 준비·fresh FD/원복→actual LWS/NRI/GPU/기존 정산→same P2/P3/RC다. 완료한 RBAC/공급/프로젝트를 반복하지 않고 snapshot/빈 root를 실행·반환 권위로 승격하지 않는다.
 

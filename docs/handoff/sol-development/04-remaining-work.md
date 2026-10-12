@@ -1,6 +1,12 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
-## v0.596 현재 — 입력 공식 수집기 완료·다음은 root 최초 준비와 fresh 수명
+## v0.597 현재 — 양 노드 root 최초 준비 완료·다음은 fresh 원본 FD 수명
+
+[설계·실패/실제 수준](../../design/runtime-native-root-first-acceptance-v0597.md)/[검증](../../evidence/runtime-native-root-first-acceptance-v0597-2026-10-12.json). current parent/boot/manifest·exclusive mkdir0700/fsync·existing/partial 보존/restart 거절 구현·신규20/related239 통과·전체17,052 수집만이다. 같은 승인 범위를 exact state RW/manifest RO로 좁힌 dropALL/nohostPID/token/network/GPU CPU Pod2의 실제 empty root2 생성·terminal0/imageID/marker·독립 정리 전후 pin/empty·UID 정리4/부재4를 수용했다. 최초 NP dry-run 빈 배열 생략 거절/영속POST0·예비 wrapper 오류는 보존했다. source8r2/Ready13/제품/Unknown·중앙0 유지·host 신호/예약·GPU/SQL0·goal active·첫 배포판 미완료다.
+
+다음 **P1-O1/O2/O3**는 같은 root pin과 설치/Draft/source/image/host로 **예약 전 fresh original manager/primary/kubelet/credential FD 수명·실패 원복**→actual scheduled member·node-observer-v2 Ready를 첫 Create/Start 전에 연결→GPU/raw/headACK/재전송/재시작/current·독립 반환/기존 비영 정산·다중 노드→same P2/P3/RC/전수다. 완료한 mkdir/권한/공급 반복·닫힌 owner/FD 채택·빈 root/Pod 성공을 물리 권위로 승격·같은 승인 재질의0이다.
+
+## v0.596 이력 — 입력 공식 수집기 완료·다음은 root 최초 준비와 fresh 수명
 
 [설계·실패/실제 수준](../../design/runtime-first-input-collector-v0596.md)/[검증](../../evidence/runtime-first-input-collector-v0596-2026-10-12.json). 공식 strict/bounded 읽기 collector·atime-only 허용/나머지 내용·신원·dirfd 경합 거절·신규26/related207 통과·전체17,032 수집만이다. 최종 같은 source의 actual AMD/ARM 입력2는 성공했고 같은 prefix native-runc 부재2를 확인했다. 이전 token 만료 실패→같은 issuer 로컬token2 갱신→actual current/DB TLS READ ONLY 성공·Ready13/source8r2/Unknown/중앙0/제품image 불변·권한/host/예약/GPU/SQL 변경0이다. goal active·첫 배포판 미완료다.
 
