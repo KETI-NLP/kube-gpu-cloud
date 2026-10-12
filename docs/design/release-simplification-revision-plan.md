@@ -1,6 +1,10 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
-## v0.597 현재 적용 — 누락 root의 최초 준비와 원래 실행 권위 분리
+## v0.598 현재 적용 — 외부 CNI 자격 회전과 immutable 원문/owner 분리
+
+[공식 구현·실제 수용](runtime-current-cni-projection-v0598.md)/[검증](../evidence/runtime-current-cni-projection-v0598-2026-10-12.json). 기존 CNI v1 shape/원래 identity/config/ELF/CA/UID·native TLS SSR를 유지하며 credential SHA 한 필드만 read-only 사본에 projection한다. 자격 변경·복사·키/epoch/권한/회계기0이다. actual source8 입력 조합·related315/신규35 통과·전체17,087 수집만·snapshot/live owner/권위 분리다. 다음은 이번 current 입력으로 fresh 원본 FD 수명/원복→actual LWS/NRI/GPU/기존 정산→same P2/P3/RC다. stale 입력이나 완료한 공급/root를 반복하지 않는다.
+
+## v0.597 이력 적용 — 누락 root의 최초 준비와 원래 실행 권위 분리
 
 [구현·실제 검증](runtime-native-root-first-acceptance-v0597.md)/[검증](../evidence/runtime-native-root-first-acceptance-v0597-2026-10-12.json). 같은 승인 platform RW를 exact state로 좁혀 빈 native-runc2를 최초 준비·fsync/current pin·existing/partial/응답 유실 보존/restart 거절을 수용했다. 실제 CPU Pod2 terminal0/독립 전후 read4/UID cleanup4·related239/신규20 통과·전체17,052 수집만이다. 첫 NP dry-run의 빈 배열 생략만 같은 deny-all 표준 표현으로 정정·허용 rule/권한/회계 확대0이다. root 설치 receipt와 actual FD custody/물리 권위를 분리했고 다음은 같은 원본 수명/실패 원복→actual LWS/NRI/GPU/기존 정산→same P2/P3/RC다. 완료한 생성/공급/권한을 반복하지 않는다.
 

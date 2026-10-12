@@ -1,4 +1,12 @@
-# v0.597 현재 — 같은 prefix 빈 native-runc 최초 준비·양 노드 실제 수용
+# v0.598 현재 — 실제 ARM CNI 외부 회전 검증·source8 입력 조합 완료
+
+[구현·실패·실제 수준](runtime-current-cni-projection-v0598.md)/[검증](../evidence/runtime-current-cni-projection-v0598-2026-10-12.json). 기준 `0424a90` / schema062·goal active다. 같은 host의 current GPU mapping/인프라3×2/typed PID1·kubelet 자원/metric/DNS/보안 입력을 읽었다. source 조합의 ARM CNI SHA 거절을 보존했고, 공식 read-only 도구로 원래 inode/mode/bytes/config/ELF/CA·Service/Canal/SA UID·실제 native TLS SSR를 확인했다. AMD unchanged/ARM SHA-only 외부 회전·원문/자격 변경·복사0이다. 최종 script 메모리 검증2·명시 SHA projection 뒤 actual source4×2 r2/current/rawACK/session0/layout/archive/key 조합을 수용했다.
+
+관련8 **315 수집/실행/통과**·신규35·literal JUnit exact·failure/error/skip0·경고2·source1553 동일·전체591파일 **17,087 수집만/전수 실행0**·새 /tmp fixture/PG 잔존0·35DB 접촉0이다. 초기 fixture0775/decoder ProtocolError 기대 실패와 예비는 합산0·검증 완화0이다. 제품4/Secret/PVC/DB UID·Ready13/source8r2/595SHA·Unknown hold180·중앙 raw/group/usage/ledger0·image586/source25ea/ARM588/root 보존·DB TLS READ ONLY·token/cluster/host/권한/예약·LWS/NRI/GPU/SQL 변경0이다. SQL/lock63·원본11/frozen45/native70/서명·직전66증거/private12,536 유지다.
+
+**다음 P1-O1/O2/O3 개발·시험:** 이번 current 입력/CNI projection으로 **예약 전 fresh original manager/primary/kubelet/credential FD 수명·실패 원복**을 연결한다. 이번 실제 live 수명은 미착수다. 이어 same Draft actual scheduled member·node-observer-v2 Ready→첫 Create/Start/GPU/raw/headACK·유실/재전송/재시작/current·독립 반환/기존 비영 정산·다중 노드→same P2/P3/RC/고정소스 전수 실행이다. 준비 완료 root/권한/이미지/source 반복·닫힌 owner/FD 채택·TLS/빈ACK를 물리 권위로 해석·같은 승인 재질의0·**첫 배포판 미완료**다.
+
+# v0.597 이력 — 같은 prefix 빈 native-runc 최초 준비·양 노드 실제 수용
 
 [구현·승인 대조·실제 수용](runtime-native-root-first-acceptance-v0597.md)/[검증](../evidence/runtime-native-root-first-acceptance-v0597-2026-10-12.json). 기준 `5994a3c` / schema062·goal active다. 공식 최초 준비 도구는 current boot/manifest/state-parent pin·원래 dirfd·exclusive mkdir0700/child-parent fsync·empty/pin·재검사를 수행한다. existing/partial/응답 유실/restart는 보존/거절·새 실행/권위/회계0이다. 관련7 **239 수집/실행/통과**·신규20·literal JUnit exact·failure/error/skip0·경고2·source1551 동일·전체590파일 **17,052 수집만/전수 실행0**·새 /tmp fixture/PG 잔존0·35DB 접촉0이다.
 

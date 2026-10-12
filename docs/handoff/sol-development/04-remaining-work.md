@@ -1,6 +1,12 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
-## v0.597 현재 — 양 노드 root 최초 준비 완료·다음은 fresh 원본 FD 수명
+## v0.598 현재 — source8 입력 조합·CNI 현재성 해결·다음은 live 원본 FD
+
+[설계·실패/실제 수준](../../design/runtime-current-cni-projection-v0598.md)/[검증](../../evidence/runtime-current-cni-projection-v0598-2026-10-12.json). actual GPU/인프라/PID1·kubelet 자원/DNS/보안 입력2·ARM CNI 외부 회전의 원래 identity/config/ELF/CA/UID와 native TLS principal 검증·SHA 한 필드 projection·source8 r2/current/layout/archive/key 조합을 수용했다. 공식 readonly tool·신규35/related315 통과·전체17,087 수집만·원문/자격/host/권한/예약/GPU/SQL 변경0·Ready13/제품/source/Unknown/중앙0 유지다. 이번 live 수명은 미착수·goal active·첫 배포판 미완료다.
+
+다음 P1-O1/O2/O3는 같은 root·이번 current 입력/CNI projection으로 **예약 전 fresh original manager/primary/kubelet/credential FD 수명·실패 원복**→same Draft actual member·node-observer-v2 Ready→첫 Create/Start/GPU/raw/headACK/재전송/재시작/current·독립 반환/기존 비영 정산·다중 노드→same P2/P3/RC/전수다. 완료한 공급/권한/root/source 반복·닫힌 owner/FD 채택·같은 승인 재질의0이다.
+
+## v0.597 이력 — 양 노드 root 최초 준비 완료·다음은 fresh 원본 FD 수명
 
 [설계·실패/실제 수준](../../design/runtime-native-root-first-acceptance-v0597.md)/[검증](../../evidence/runtime-native-root-first-acceptance-v0597-2026-10-12.json). current parent/boot/manifest·exclusive mkdir0700/fsync·existing/partial 보존/restart 거절 구현·신규20/related239 통과·전체17,052 수집만이다. 같은 승인 범위를 exact state RW/manifest RO로 좁힌 dropALL/nohostPID/token/network/GPU CPU Pod2의 실제 empty root2 생성·terminal0/imageID/marker·독립 정리 전후 pin/empty·UID 정리4/부재4를 수용했다. 최초 NP dry-run 빈 배열 생략 거절/영속POST0·예비 wrapper 오류는 보존했다. source8r2/Ready13/제품/Unknown·중앙0 유지·host 신호/예약·GPU/SQL0·goal active·첫 배포판 미완료다.
 
