@@ -1,6 +1,12 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
-## v0.588 현재 — ARM coherent observer 공급·CPU 수용
+## v0.589 현재 — 타입 보정 완료·같은 설치 실제 관측 연결이 다음
+
+[구현·시험·수용 경계](../../design/arm-offline-typed-streams-v0589.md)/[검증](../../evidence/arm-offline-typed-streams-v0589-2026-10-12.json). builder 타입 오류5 보정/target5 통과·실패4 추가·related409 통과/전체16,947 수집만이다. 기존 ARM image bytes/readonly 결과 보존·새 build/cluster 요청/SQL/회계0이다.
+
+다음 **P1-O1/O2/O3**는 same v580/Ready13/API586/a762/source8r2/기존 ARM image로 original custody·현재 권한/배치→actual admission/Submitted scheduled member·prospective observer/publisher Ready→first GPU/실제 raw/headACK·유실/재전송/재시작/current·독립 반환/기존 비영 정산/다중 노드다. 이후 same P2/P3/RC/전수 실행·첫 배포판 미완료다. 이미 마친 타입 보정/공급을 다시 다음 작업으로 사용하지 않는다.
+
+## v0.588 이력 — ARM coherent observer 공급·CPU 수용
 
 [수용 수준·미완료](../../design/arm-observer-offline-acceptance-v0588.md)/[검증](../../evidence/arm-observer-offline-acceptance-v0588-2026-10-12.json). same pilot의 ARM assembler/verify·명시 v3 architecture/common validator·legacy v2 AMD 유지, 실제 TLS/import/ref-content·canonical alias·새 UID CPU smoke/known UID cleanup을 수용했다. 관련405 통과/신규58·전체16,943 수집만이다. API586/a762/native source8r2/Unknown 보존·actual NRI/GPU/정산0이다. 새 builder mypy IO/None 오류5는 미완료다.
 

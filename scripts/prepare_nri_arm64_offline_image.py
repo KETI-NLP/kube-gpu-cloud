@@ -218,9 +218,15 @@ def append_oci(base, reference, stage, destination, image_tag):
     destination = Path(destination)
     check(not destination.exists())
     # Copy verified blobs without unpacking any base rootfs onto the host.
-    with tarfile.open(base, "r:") as original:
-        check(identity(os.fstat(original.fileobj.fileno())) == before_base)
-        manifest = json.loads(original.extractfile("blobs/sha256/" + manifest_sha).read())
+    with (
+        Path(base).open("rb") as base_stream,
+        tarfile.open(fileobj=base_stream, mode="r:") as original,
+    ):
+        check(identity(os.fstat(base_stream.fileno())) == before_base)
+        manifest_stream = original.extractfile("blobs/sha256/" + manifest_sha)
+        if manifest_stream is None:
+            raise ValueError("ARMObserverImageRejected")
+        manifest = json.loads(manifest_stream.read())
         manifest = copy.deepcopy(manifest)
         config_bytes = canonical(config)
         new_config_sha = hashlib.sha256(config_bytes).hexdigest()
@@ -270,7 +276,7 @@ def append_oci(base, reference, stage, destination, image_tag):
                 entry.size = len(raw)
                 entry.mode = 0o644
                 out.addfile(entry, io.BytesIO(raw))
-        check(identity(os.fstat(original.fileobj.fileno())) == before_base)
+        check(identity(os.fstat(base_stream.fileno())) == before_base)
     check(identity(Path(base).lstat()) == before_base)
     with destination.open("rb") as stream:
         os.fsync(stream.fileno())
@@ -453,11 +459,13 @@ def verify_prepared(output):
     # immutable runtime data, not the private owner-only build staging tree.
     with tarfile.open(artifact) as outer:
         blob = outer.extractfile("blobs/sha256/" + value["manifest_sha256"])
-        check(blob is not None)
+        if blob is None:
+            raise ValueError("ARMObserverImageRejected")
         manifest = json.loads(blob.read())
         last = manifest["layers"][-1]
         layer = outer.extractfile("blobs/sha256/" + last["digest"][7:])
-        check(layer is not None)
+        if layer is None:
+            raise ValueError("ARMObserverImageRejected")
         observed = {}
         with tarfile.open(fileobj=layer, mode="r:") as archive:
             for member in archive:
@@ -467,8 +475,12 @@ def verify_prepared(output):
                     continue
                 check(member.isfile() and member.mode in (0o644, 0o755))
                 stream = archive.extractfile(member)
-                check(stream is not None)
-                observed[member.name] = hashlib.file_digest(stream, "sha256").hexdigest()
+                if stream is None:
+                    raise ValueError("ARMObserverImageRejected")
+                digest = hashlib.sha256()
+                while chunk := stream.read(1024**2):
+                    digest.update(chunk)
+                observed[member.name] = digest.hexdigest()
         check(observed == value["layer_files"])
     return {**value, "prepared_archive_verified": True}
 

@@ -1,6 +1,10 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
-## v0.588 현재 적용 — ARM 누락 경로만 versioned 연결·현재 공급물 재사용
+## v0.589 현재 적용 — 타입 오류 보정·공급물 재실행 금지
+
+[타입·실패 계약 보정](arm-offline-typed-streams-v0589.md)/[검증](../evidence/arm-offline-typed-streams-v0589-2026-10-12.json). 타입 오류5 보정·related409/target5 mypy 통과·기존 artifact bytes/readonly 결과를 확인했다. 새 공급·source/epoch/host 변경·cluster 요청0이다. 다음은 same-install original custody/actual admission/member·observer Ready→실제 GPU/raw/headACK/기존 정산→same P2/P3/RC/전수다. 마친 공급/타입 보정을 반복하지 않는다.
+
+## v0.588 이력 적용 — ARM 누락 경로만 versioned 연결·현재 공급물 재사용
 
 [구현·수용 경계](arm-observer-offline-acceptance-v0588.md)/[검증](../evidence/arm-observer-offline-acceptance-v0588-2026-10-12.json). 기존 AMD/legacy v2 조건을 낮추지 않고 ARM offline/v3 current/common validator를 연결했다. ROOT private와 runtime nonroot 읽기 모드를 분리하고 실제 cache canonical ref 누락만 같은 digest alias로 보정했다. 실패 Pod/receipt를 성공으로 바꾸지 않고 새 CPU attempt/원래 UID 정리·같은 제품/source/Unknown을 유지했다. 관련405/전체16,943 수집만이며 NRI/GPU/정산 미완료다.
 

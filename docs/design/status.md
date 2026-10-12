@@ -1,4 +1,12 @@
-# v0.588 현재 — ARM observer offline 공급·v3 명시 architecture·실제 CPU 수용
+# v0.589 현재 — ARM builder 타입 보정·공급 이미지 불변 재검증
+
+[설계·시험·다음 필수 작업](arm-offline-typed-streams-v0589.md)/[검증](../evidence/arm-offline-typed-streams-v0589-2026-10-12.json). 기준 `dfe2431` / schema062. builder 타입 오류5를 실제 binary FD 소유·None 명시 거절·1MiB streaming SHA256으로 보정했다. target5 타입 검사 통과·누락 stream 실패4 추가·이전/새 합성 OCI4조합 bytes/검증 결과 exact다. 실제 공급 ARM artifact는 read-only 재검증만 했고 build/import/rollout/cluster 요청0·제품/native/source8/package/SQL 변경0이다.
+
+관련13파일 **409 수집/실행/통과**·신규4·source1544/literal JUnit exact·failure/error/skip0·경고2다. 전체586파일 **16,947 수집만/전수 실행0**·집중40 합산0·새 /tmp PG fixture 잔존0·35DB 접촉0이다. source1544 중 builder/TEST2 외·SQL/lock63/원본11/frozen45/native70/서명·직전57증거/private11,691 보존이다. v588 실제 ARM image/CPU 증거를 보존하며 이번은 LOCAL이다.
+
+**다음 개발·시험 P1-O1/O2/O3:** same v580/Ready13/API586/a762/native source8r2/기존 ARM image를 재사용해 original custody·현재 권한/배치→actual admission/Submitted scheduled member·prospective observer/publisher Ready→first GPU/실제 raw/headACK·유실/재전송/재시작/current·독립 반환/기존 비영 정산/다중 노드→same P2/P3/RC/전수 실행이다. 불필요한 재공급/회전·역사 backfill·Unknown 해제·선택 확대·같은 승인 재질의0·**첫 배포판 미완료**다.
+
+# v0.588 이력 — ARM observer offline 공급·v3 명시 architecture·실제 CPU 수용
 
 [구현·실제 수용·실패/경계](arm-observer-offline-acceptance-v0588.md)/[검증](../evidence/arm-observer-offline-acceptance-v0588-2026-10-12.json). 기준 `bc6ccf1` / schema062. 재사용 가능한 ARM offline assembler/완성 artifact read-only verify CLI·wheel/lock/launcher RECORD·root0644/0755 layer·기존 full OCI verifier를 구현했다. 기존 AMD OS patch 경로 유지·target/v3 명시 architecture와 공통 agent/TLS/probe/live snapshot 연결·legacy v2 AMD-only 유지·새 SQL/회계/권위0이다.
 

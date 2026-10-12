@@ -1,6 +1,12 @@
 # 05 — 개발·시험·빌드·증거 기록 실행 안내
 
-## v0.588 현재 — ARM OCI·권한/arch current·유실/경쟁/재시작 회귀
+## v0.589 현재 — 타입·누락 stream·공급물 불변 회귀
+
+[타입·실패 계약](../../design/arm-offline-typed-streams-v0589.md)/[검증](../../evidence/arm-offline-typed-streams-v0589-2026-10-12.json). related13 **409 수집/실행/통과**, 신규4·failure/error/skip0·경고2·source1544/literal JUnit exact다. 전체586파일 **16,947 수집만/전수 실행0**·집중40 합산0이다. target5 mypy 통과·누락 stream 거절/readonly 무수정·합성 OCI4조합 이전/새 bytes exact·기존 실제 ARM artifact readonly 결과 exact다. cluster 요청0·새 /tmp PG fixture 잔존0·35DB 접촉0·직전57증거/private11,691 보존이다.
+
+다음 시험은 same-install original custody/현재 권한·actual admission/member·prospective observer Ready→실제 GPU/raw/headACK·유실/재전송/재시작/current·독립 반환/기존 비영 정산/다중 노드다. 이후 same P2/P3/RC/전수 실행을 구분한다.
+
+## v0.588 이력 — ARM OCI·권한/arch current·유실/경쟁/재시작 회귀
 
 [계약·실제 시험](../../design/arm-observer-offline-acceptance-v0588.md)/[검증](../../evidence/arm-observer-offline-acceptance-v0588-2026-10-12.json). 신규58·최종 related13 **405 수집/실행/통과**·literal collection/JUnit exact·same source·failure/error/skip0·경고2다. 전체586파일 **16,943 수집만/전수 실행0**·예비24/184·1/337/344/이전405 합산0·새 /tmp fixture/local PG 잔존0·35DB 접촉0이다. v3/legacy·current arch/UID/boot·OCI/launcher RECORD/partial/race/readonly recovery를 검증했다.
 

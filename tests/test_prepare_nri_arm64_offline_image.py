@@ -270,3 +270,58 @@ def test_cli_missing_or_mixed_prepare_verify_inputs_refuse_before_effects(tmp_pa
         with pytest.raises(SystemExit) as e:
             arm.main(args)
         assert e.value.code == 2
+
+
+@pytest.mark.parametrize("missing", ["append-manifest", "manifest", "layer", "payload"])
+def test_missing_extracted_stream_is_explicitly_rejected_without_repair(
+    tmp_path, monkeypatch, missing
+):
+    base, reference, *_ = make_archive(tmp_path, architecture="arm64")
+    s = stage(tmp_path)
+    out = tmp_path / "output"
+    out.mkdir(mode=0o700)
+    destination = out / "observer.tar"
+    before = {}
+    if missing == "append-manifest":
+        absent = "blobs/sha256/" + _archive_tree(base, reference, "arm64")[0]
+    else:
+        value = arm.append_oci(base, reference, s, destination, "observer:local")
+        value.update(
+            contract="gpu-platform-nri-arm64-offline-image/v1",
+            architecture="arm64",
+            registry_push_pull_or_Docker=False,
+            security_scan_or_cluster_acceptance=False,
+        )
+        (out / "provenance.json").write_text(json.dumps(value))
+        (out / "provenance.json").chmod(0o600)
+        absent = (
+            "usr/local/lib/python3.12/site-packages/demo.py"
+            if missing == "payload"
+            else "blobs/sha256/"
+            + value["manifest_sha256" if missing == "manifest" else "layer_sha256"]
+        )
+        before = {p.name: p.read_bytes() for p in out.iterdir()}
+    verified = False
+    original_verify = arm._archive_tree
+    original_extract = tarfile.TarFile.extractfile
+
+    def verify(*args, **kwargs):
+        nonlocal verified
+        result = original_verify(*args, **kwargs)
+        verified = True
+        return result
+
+    def extract(archive, member):
+        name = member.name if isinstance(member, tarfile.TarInfo) else member
+        if verified and name == absent:
+            return None
+        return original_extract(archive, member)
+
+    monkeypatch.setattr(arm, "_archive_tree", verify)
+    monkeypatch.setattr(tarfile.TarFile, "extractfile", extract)
+    with pytest.raises(ValueError, match="ARMObserverImageRejected"):
+        if missing == "append-manifest":
+            arm.append_oci(base, reference, s, destination, "observer:local")
+        else:
+            arm.verify_prepared(out)
+    assert before == {p.name: p.read_bytes() for p in out.iterdir()}
