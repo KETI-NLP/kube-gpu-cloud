@@ -1,6 +1,12 @@
 # 05 — 개발·시험·빌드·증거 기록 실행 안내
 
-## v0.606 현재 — 실제 scope/RBAC 수용과 현재/CAS·실패 복구 회귀
+## v0.607 현재 — live publisher 수명·최소 GET·native source 재사용
+
+[구현·실제 범위](../../design/live-publisher-custody-native-reuse-v0607.md)/[검증](../../evidence/live-publisher-custody-native-reuse-v0607-2026-10-12.json). 최종 source1565 관련10파일 **436 수집/실행/통과**·신규17·fail/error/skip0·경고2·JUnit309.524초·literal collection exact다. 전체597파일 **17,308 수집만/전수 실행0**·새 `/tmp` PG 종료/정리·35DB 접촉0이다. 초기 immutable/retained trigger 기대문구·sandbox DB socket·source drift 실행은 최종에 합산0이다. 실제는 member 최소 GET4 설치/재개·자체 native TLS GET5/SSAR13·source8r2/current/원래595 host SHA·같은 scope/정책/배치/Draft/예산·native DB TLS READ ONLY 중앙0이며 LOCAL publisher 양성은 TEST Kubernetes/outbox+실제 SQLite다.
+
+다음은 원래 실제 initialized-outbox/current adapter와 publisher/direct-parent 순서 연결→예약 전 원복 준비→한 original actual member/NRI binding/paired Ready/whole/GPU/독립 반환·기존 비영 정산→raw/headACK/current·다중 노드→same P2/P3/RC·고정소스 전수다. user scope만으로 native NodeScope/key/epoch를 회전하거나 마친 scope/RBAC/image/standalone 수용을 반복하지 않는다.
+
+## v0.606 이력 — 실제 scope/RBAC 수용과 현재/CAS·실패 복구 회귀
 
 [실제 범위·다음 시험](../../design/current-scope-catalog-acceptance-v0606.md)/[검증](../../evidence/current-scope-catalog-acceptance-v0606-2026-10-12.json). 같은 source1563 관련8파일 **197 수집/실행/통과**·신규0·fail/error/skip0·경고2·JUnit566.175초·literal collection exact다. 새 `/tmp` PostgreSQL fixture 종료/정리·35DB 접촉0이다. 이번 전수 수집/실행0이며 이전 같은 source596파일17,291은 수집만이다. 실제는 원래 catalog8/부재2 GET→새 immutable scope/Failed3 이력·공식 owner 복구 Ready5/worker CAS 복원→worker GET/DELETE-only4·route10/current/reopen→자체 SSR2/GET32/SSAR20·same Draft1/policy3/placement2/nonbinding check·native gp_api TLS READ ONLY 중앙0이다. TEST cluster/native 양성은 이 실제 권한·물리 수용과 구분한다.
 

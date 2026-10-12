@@ -1,6 +1,10 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
-## v0.606 현재 적용 — 같은 Draft 유지·광역 권한 대신 공식 scope owner 복구
+## v0.607 현재 적용 — NodeScope와 user scope 분리·기존 journal 재사용
+
+[구현·실제 수용](live-publisher-custody-native-reuse-v0607.md)/[검증](../evidence/live-publisher-custody-native-reuse-v0607-2026-10-12.json). native source8의 실제 등록/authority_binding에 user namespace·policy generation이 없음을 확인해 v606의 선언 재연결 제안을 불필요한 source/key/epoch 회전으로 구현하지 않았다. NodeScope·장치·설치·product UID/principal이 같고 current인 기존8을 재사용한다. actual group/Pod binding을 요구하는 NRI source와 구분한다. 새 executor에는 기존 최소 GET4만 연결했고 publisher4는 새 회계/권위 대신 기존 relay current/CAS/UID 이력을 공유했다. Running/정리와 prefix/물리 권위를 분리한다. 관련436 통과·실제 GPU/정산 미완료이며 다음은 실제 adapter·one-original 통합→same P2/P3/RC다.
+
+## v0.606 이력 적용 — 같은 Draft 유지·광역 권한 대신 공식 scope owner 복구
 
 [실제 수용·실패](current-scope-catalog-acceptance-v0606.md)/[검증](../evidence/current-scope-catalog-acceptance-v0606-2026-10-12.json). 이미 설치된 RBAC10을 미설치로 반복하지 않고 현재8/만료 namespace 소속2 부재를 구분했다. 동일 프로젝트의 공식 새 immutable scope와 기존 exact owner/worker-access·catalog journal로 Ready5/승인10을 수용했다. worker 광역 CREATE·옛 TTL 수정/Unknown 우회0이다. 정책 갱신은 같은 Draft의 불변 계획을 바꾸지 않는 기존 계약을 확인해 Draft 재생성0·policy3/placement2만 current CAS로 연결했다. API/worker 자체 GET/SSAR·dependency/preflight·READ ONLY 중앙0을 확인했으나 실행/물리 권위로 승격하지 않았다. 다음은 새 executor 최소 GET/source 선언 연결→한 original 통합 GPU/독립 정산→same P2/P3/RC이며 마친 scope/RBAC/image 공급 반복0이다.
 

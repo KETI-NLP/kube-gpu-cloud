@@ -1,4 +1,14 @@
-# v0.606 현재 — 유효 scope·승인 RBAC10과 같은 Draft의 현재 배치 실제 수용
+# v0.607 현재 — live publisher 수명 연결·새 executor GET·native NodeScope 재사용
+
+[구현·실제 범위·실패](live-publisher-custody-native-reuse-v0607.md)/[검증](../evidence/live-publisher-custody-native-reuse-v0607-2026-10-12.json). 기준 `4306c60` / schema062·goal active다. publisher4 객체를 기존 relay SQLite/CAS/불변 이력/current 권한·UID/RV 정리에 연결했다. exact renderer/nonce·원래 initialized outbox 요구·응답 유실/reopen/no-rePOST·경쟁·Running≠headACK/물리 권위·node 비건강 cleanup을 시험했다. closed relay 계약과 중앙 usage/release·원장/Credit 유지·새 source/회계/API/SQL0이다.
+
+실제는 Ready5/policy3/placement2/같은 Draft1에서 executor의 승인 최소 GET-only4 설치/재개·자체 native TLS SSR1/GET5/SSAR13과 current native source8r2/원래 SHA·제품/managed TLS READ ONLY 중앙0 수용이다. native source의 NodeScope와 user ServingScope가 달라 user scope 교체만으로 source8/key/epoch를 회전하지 않았다. 새로운 NRI binding/source는 actual member로 별도 연결해야 한다. source 선언/SSAR·LOCAL publisher 양성을 native allocation/fence/반환으로 해석0이다. 실제 publisher/NRI/reserve/user LWS/GPU/정산0·첫 배포판 미완료다.
+
+최종 같은 source1565 관련10파일 **436 수집/실행/통과**·신규17·fail/error/skip0·경고2·collection/JUnit exact·새 `/tmp` PG 정리 확인이다. 전체597파일 **17,308 수집만/전수 실행0**이며 초기 TEST 기대/DB socket 오류·source drift 실행 합산0이다. SQL/lock63·원본11/frozen45/native70·서명/직전75증거 보존·host/제품 이미지 재설치0다.
+
+**다음 P1-O1/O2/O3 개발·시험:** 현재 scope/Draft/placement/member4/native source8/공급 완료 이미지2를 재사용한다. 실제 initialized-outbox/current adapter와 publisher lifecycle·v603 direct-parent·v600 순서 연결→예약 전 원복/원본 수명 준비→한 fresh actual member/NRI binding/paired Ready/whole/GPU/독립 반환·기존 비영 정산→raw/headACK/current·다중 노드→same P2/P3/RC·전수다. source8 불필요 회전·마친 준비 반복·같은 승인 재질의0이다.
+
+# v0.606 이력 — 유효 scope·승인 RBAC10과 같은 Draft의 현재 배치 실제 수용
 
 [실제 수용·실패·다음 조건](current-scope-catalog-acceptance-v0606.md)/[검증](../evidence/current-scope-catalog-acceptance-v0606-2026-10-12.json). 기준 `c144ed2` / schema062·goal active다. 원래 catalog10의 현재 GET은 동일 UID/spec8·만료 namespace 소속2 부재였다. 같은 프로젝트의 공식 새 immutable scope `4a152776-7237-4e03-893a-318079c5c487`를 Ready5로 수용했다. 새 namespace UID·만료 `2026-10-13T13:22:04.999225Z`·같은 두 노드/자원/격리를 고정했고 이전 scope Absent152/이력·quota/Credit·과거 Unknown은 바꾸지 않았다.
 

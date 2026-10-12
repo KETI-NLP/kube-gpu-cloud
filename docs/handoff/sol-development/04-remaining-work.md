@@ -1,6 +1,12 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
-## v0.606 현재 — 유효 scope·승인 RBAC·같은 Draft 배치 연결 실제 수용
+## v0.607 현재 — live publisher 내구 수명·executor 최소 GET·native source 재사용
+
+[구현·실제 경계](../../design/live-publisher-custody-native-reuse-v0607.md)/[검증](../../evidence/live-publisher-custody-native-reuse-v0607-2026-10-12.json). 같은 기존 relay current/CAS/이력·UID/RV cleanup으로 publisher4 수명과 유실/reopen/경쟁을 구현했다. 실제 새 executor GET-only4/native TLS GET5·SSAR13·source8r2/current·원래 SHA·Ready5/policy3/placement2/같은 Draft1·READ ONLY 중앙0을 확인했다. source8은 NodeScope이고 user namespace/정책은 native 선언에 없으므로 새 user scope만으로 회전0이다. NRI source는 actual member binding으로 별도 연결한다. 최종436pass/597파일17,308 collect-only·source1565/신규17·실제 publisher/NRI/GPU/정산0·첫 배포판 미완료다.
+
+다음 **P1-O1/O2/O3**는 실제 initialized-outbox/current adapter·이 publisher lifecycle/v603 direct-parent/v600 순서 연결이다. 현재 native source8과 scope/권한/이미지를 재사용해 예약 전 원복을 완료→한 fresh 수명 actual member/NRI source/paired published-live Ready/whole/GPU·독립 반환/기존 비영 정산→raw/headACK/current·다중 노드→같은 설치 P2→P3/RC·전수다. 불필요 source8/key/epoch 회전·이미 완료한 scope/RBAC/image/standalone FD 수용 반복0이다.
+
+## v0.606 이력 — 유효 scope·승인 RBAC·같은 Draft 배치 연결 실제 수용
 
 [실제 범위·실패](../../design/current-scope-catalog-acceptance-v0606.md)/[검증](../../evidence/current-scope-catalog-acceptance-v0606-2026-10-12.json). 같은 프로젝트 공식 새 scope Ready5/11객체·원래 worker CAS 복구·GET/DELETE-only4·승인 route RBAC10/재개 POST0·실제 자체 SSR2/GET32/SSAR20을 수용했다. 같은 Draft1 유지·정책3/placement2·dependency-check/비구속 preflight 적합성·Credit revision1/예약0·managed native TLS READ ONLY 중앙0이다. 옛 scope Absent152/Unknown·제품 image586·source8r2/원문/키/이력·공급 완료 최신 이미지2는 보존했다. native/NRI/GPU/정산0·첫 배포판 미완료다.
 

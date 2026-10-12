@@ -2,7 +2,7 @@
 
 ## 현재 읽기 기준
 
-목표는 active이며 최신 기준은 [v606 현재 scope·승인 RBAC 실제 수용](../../design/current-scope-catalog-acceptance-v0606.md)/[검증](../../evidence/current-scope-catalog-acceptance-v0606-2026-10-12.json), [status](../../design/status.md), [04](04-remaining-work.md)다. 같은 프로젝트의 새 scope Ready5·policy3·placement2와 기존 Draft1·승인 RBAC10/실제 자체 GET32·SSAR20을 수용했다. 관련197 통과·전체17,291은 이전 수집만·실제 GPU/정산과 첫 배포판 미완료다. 새 executor 최소 GET/source 선언·live publisher/direct-parent→한 fresh original P1/독립 정산→same P2/P3/RC가 다음이며 마친 scope/RBAC/image 준비·같은 승인 질의를 반복하지 않는다.
+목표는 active이며 최신 기준은 [v607 live publisher 수명·native NodeScope 재사용](../../design/live-publisher-custody-native-reuse-v0607.md)/[검증](../../evidence/live-publisher-custody-native-reuse-v0607-2026-10-12.json), [status](../../design/status.md), [04](04-remaining-work.md)다. 같은 Ready5/policy3/placement2/Draft1에서 최소 executor GET4·실제 native GET5/SSAR13을 수용하고 publisher4를 기존 current/CAS/UID 이력에 연결했다. native source8은 node 선언이라 새 user scope만으로 key/epoch를 회전하지 않는다. 관련436 통과·전체17,308은 수집만·실제 publisher/NRI/GPU/정산과 첫 배포판 미완료다. 실제 outbox/current adapter·publisher/direct-parent→한 fresh original P1/독립 정산→same P2/P3/RC가 다음이며 마친 scope/RBAC/image/standalone FD 준비·같은 승인 질의를 반복하지 않는다.
 
 ## v0.599 읽기 기준 이력
 

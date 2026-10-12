@@ -74,6 +74,12 @@ def safe_object(item, value, *, admission=False):
         and _contains_expected(metadata.get("labels"), item["metadata"]["labels"]),
         "ObjectChanged",
     )
+    check(
+        _contains_expected(
+            metadata.get("annotations", {}), item["metadata"].get("annotations", {})
+        ),
+        "ObjectChanged",
+    )
     object_uid = None if admission else uid(metadata.get("uid"))
     if item["kind"] == "Secret":
         check(
@@ -170,14 +176,18 @@ def safe_report(value, plan, index):
 
 
 class RelayJournal:
-    def __init__(self, directory, expected_plan_sha256, *, read_only=False):
-        self.directory = Path(directory)
-        self.plan = validate(
+    @staticmethod
+    def read_plan(directory, expected_plan_sha256):
+        return validate(
             _unique_json(
-                read_private(self.directory / PLAN, maximum=1048576), PREFIX + "PlanInvalid"
+                read_private(Path(directory) / PLAN, maximum=1048576), PREFIX + "PlanInvalid"
             ),
             expected_plan_sha256,
         )
+
+    def __init__(self, directory, expected_plan_sha256, *, read_only=False):
+        self.directory = Path(directory)
+        self.plan = self.read_plan(self.directory, expected_plan_sha256)
         self.items = self.plan["objects"]
         self.header = {
             "contract": CONTRACT,
@@ -537,12 +547,7 @@ class RelayKubernetes(Kubernetes):
 
 
 def current_plan(journal):
-    value = validate(
-        _unique_json(
-            read_private(journal.directory / PLAN, maximum=1048576), PREFIX + "PlanInvalid"
-        ),
-        journal.header["plan_sha256"],
-    )
+    value = journal.read_plan(journal.directory, journal.header["plan_sha256"])
     check(value == journal.plan, "PlanChanged")
 
 
@@ -671,7 +676,7 @@ def delete_next(api, journal, expected_head):
     index = next(
         (
             i
-            for i in range(4, -1, -1)
+            for i in range(len(states) - 1, -1, -1)
             if states[i]["response"] is not None and not states[i]["absent"]
         ),
         None,
