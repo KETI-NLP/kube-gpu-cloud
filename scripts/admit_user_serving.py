@@ -304,6 +304,25 @@ def admit(
         check(row["state"] == "Draft" and row["revision"] == revision and row["plan"] == plan)
         check(all(str(row[k]) == route_pins[k] for k in ("tenant_id", "project_id", "pool_id")))
         check(owner.user_serving_spec(deployment_id)["draft"] == draft)
+        # Existing non-mutating, non-binding central preview. This only avoids
+        # wasting route/native preparation on known denied tenant exposure;
+        # reserve MUST still recheck current rights/quota/Credit atomically.
+        stage = "budget-preflight"
+        preview = owner.preflight_serving(deployment_id)
+        save("budget-preflight", preview)
+        check(
+            preview["deployment_id"] == deployment_id
+            and type(preview["revision"]) is int
+            and preview["revision"] == revision
+            and preview["owner_id"] == row["owner_id"]
+            and preview["known_policy_checks_pass"] is True
+            and preview["quota"]["fits"] is True
+            and preview["credit"]["fits"] is True
+            and preview["credit"]["binding"] is False
+            and preview["admission_ready"] is False
+            and preview["reservation_created"] is False
+            and preview["execution_enabled"] is False
+        )
         placement = operator.user_serving_placement(deployment_id, profile_id)
         check(placement["profile_id"] == profile_id and placement["deployment_id"] == deployment_id)
         check(placement["active"] is True)

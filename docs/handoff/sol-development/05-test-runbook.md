@@ -1,6 +1,18 @@
 # 05 — 개발·시험·빌드·증거 기록 실행 안내
 
-## v0.577 현재 — 같은 설치의 실제 cleanup UID 복구·offline 반영
+## v0.578 현재 — 실제 authority 입력 가능성·예산 preflight
+
+[구현·실제 재현](../../design/user-serving-authority-feasibility-v0578.md)/[검증](../../evidence/user-serving-authority-feasibility-v0578-2026-10-12.json). 기준 `ce7b7b6` / schema062. 공식 첫 admission 도구가 기존 **비변경·비구속 :preflight**를 예약/placement/네트워크 전에 읽어 deployment/revision/owner·quota/Credit/권위 false를 대조한다. 알려진 tenant Unknown이면 reserve intent 없이 중단하고, positive preview 뒤 Unknown 경쟁은 기존 원자 reserve가 재심사한다. 새 endpoint/회계/SQL·권한/host/GPU 효과0이다.
+
+현재 실제 imagev0.576/source18d88f7·host570/source13·4/같은 Ready4·Secret/API·DB/node/helper를 유지했다. 공식 관측/계량 GET·native DB TLS READ ONLY와 원래 source8 directory/pin/public 등록·SQLite mode=ro에서 **등록2+6/원문·ACK0**을 확인했다. runtime link/계량 source/report/후보/settlement/usage/ledger0·Unknown hold180·기존 tenant CreditExposureUncertain409다. 원래575 frame2는 activation/frontend 미시도·정상 close였으며 재채택0이다. 이 자료를 NeverAllocated/GPU 반환으로 승격하거나 새 source로 과거를 소급하지 않는다.
+
+실제 source8의 binding은 노드 안4개 동일/노드 사이2개 상이하다. 기존 relay pure source-set gate의 **AuthoritySourceScopeMismatch**를 이 public metadata와 명시적 TEST reader로 재현했다. global binding 가정이 prospective 멀티노드 relay/중앙 후보·bridge도 막는다. 이 재현은 actual 원문/권위 수용이 아니다.
+
+최종 관련5파일 **132 수집/실행/통과**(신규11·동일 source/collection-JUnit exact·fail/error/skip0·경고2), 전체581파일 **16,717 수집만/전수 실행0**이다. 예비61의60/TEST placement 누락1·보정 경쟁1·진단 table/row adapter 오류는 보존하고 합산0이다. 새 /tmp PG 종료·기존 source1,536 중script/TEST2만 변경·native70/SQL·lock63/원본11/frozen45/서명 이력·직전46증거/private8,208 보존·35DB 접촉0이다.
+
+**다음 개발·시험:** P1-O3 node-specific authority binding을 닫힌 versioned relay receipt/headACK/재시작→중앙 rank별 runtime/allocation/release candidate→기존 settlement bridge로 일관 연결한다. within-node 신원/boot/device/binding·source/key 독립성·현재성/CAS·원자 회계/감사를 유지하고 legacy raw/receipt는 보존한다. 없는 과거 원문을 이 수정으로 생성하지 않는다. prospective 실제 권위/NRI/계량 publisher/full lifetime→GPU·적격 반환/비영 정산·다중 노드→same-install P2→P3/RC/최종 전수다. 필요 시 이미 승인된 기존 pilot 보존/독립 신규 설치 수용의 대상·민감 목적지·host 변경분을 대조한다. 새project/Credit 우회·같은 승인 재질의·선택 확대0·**첫 배포판과 실제 GPU/반환/정산 미완료**다.
+
+## v0.577 이력 — 같은 설치의 실제 cleanup UID 복구·offline 반영
 
 [실제 범위·계약](../../design/user-serving-cleanup-pilot-acceptance-v0577.md)/[검증](../../evidence/user-serving-cleanup-pilot-acceptance-v0577-2026-10-12.json). 기준 `18d88f7` / schema062. 고정 제품source18d88f7의 **imagev0.576**·wheel7/payload708·의존성31/CLI27을 network-none 검사→승인된 TLS 전송/원래 import journal·ref/content→CPU smoke→같은 설치4Deployment/Secret image·release-only CAS/Ready4로 수용했다. closed rollout의 검토된 v0.576만 추가하고 비-release bytes·원래 Deployment/Secret/PVC/DB Pod·node/helper를 보존했다. API/worker Pod는 정상 교체됐다. DB migrate/새 RBAC·host/source/epoch·회계기0이다.
 

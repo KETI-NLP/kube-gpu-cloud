@@ -221,7 +221,13 @@ def journey(h, admission_case, tmp_path):
 
 
 def posts(journey):
-    return [path for method, path in journey.calls if method == "POST"]
+    # Existing :preflight is a non-mutating preview, not one of the four
+    # reserve/prepare/route/start effects. Keep actual HTTP requests distinct.
+    return [
+        path
+        for method, path in journey.calls
+        if method == "POST" and not path.endswith(":preflight")
+    ]
 
 
 def test_actual_response_binding_and_worker_at_most_once(h, journey):
@@ -239,11 +245,129 @@ def test_actual_response_binding_and_worker_at_most_once(h, journey):
     assert group_row(h, journey.case[0])["state"] == "Submitted"
     assert len([c for c in journey.case[2].calls if c[0] == "POST"]) == 1
     assert len(posts(journey)) == 4
+    assert len([p for m, p in journey.calls if m == "POST" and p.endswith(":preflight")]) == 1
     assert all(p.stat().st_mode & 0o777 == 0o600 for p in journey.output.iterdir())
     assert journey.output.stat().st_mode & 0o777 == 0o700
     assert h.token.encode() not in b"".join(p.read_bytes() for p in journey.output.iterdir())
     assert h.operator.encode() not in b"".join(p.read_bytes() for p in journey.output.iterdir())
     assert not query(h, "SELECT * FROM control.usage_intervals")
+
+
+@pytest.mark.parametrize(
+    "fault",
+    ["identity", "revision", "bool-revision", "owner", "quota", "credit", "binding", "launch"],
+)
+def test_budget_preview_mismatch_or_authority_promotion_stops_before_network(h, journey, fault):
+    from test_user_serving_unknown_recovery_audit import protected
+
+    before = protected(h)
+    original = journey.owner.preflight_serving
+
+    def changed(identity):
+        value = original(identity)
+        if fault == "identity":
+            value["deployment_id"] = str(uuid4())
+        elif fault == "revision":
+            value["revision"] += 1
+        elif fault == "bool-revision":
+            value["revision"] = True
+        elif fault == "owner":
+            value["owner_id"] = str(uuid4())
+        elif fault in {"quota", "credit"}:
+            value[fault]["fits"] = False
+        elif fault == "binding":
+            value["credit"]["binding"] = True
+        else:
+            value["admission_ready"] = value["execution_enabled"] = True
+        return value
+
+    journey.owner.preflight_serving = changed
+    with pytest.raises(ValueError):
+        journey.run()
+    assert protected(h) == before
+    assert not posts(journey) and not journey.network_calls
+    assert json.loads((journey.output / "stopped.json").read_bytes())["stage"] == "budget-preflight"
+
+
+def test_known_Unknown_budget_preview_never_reserves_or_prepares_again(h, journey, tmp_path):
+    from test_user_serving_unknown_recovery_audit import protected
+
+    journey.run()
+    journey.case[2].lose_create = True
+    assert journey.case[4].once()
+    fresh = create(h, key="same-tenant-new-draft-NOT-budget-bypass").json()
+    before = protected(h)
+    journey.calls.clear()
+    journey.network_calls.clear()
+    output = tmp_path / "known-denied"
+    with pytest.raises(ValueError):
+        journey.run(deployment_id=fresh["id"], revision=fresh["revision"], output=output)
+    assert protected(h) == before
+    assert not posts(journey) and not journey.network_calls
+    preview = json.loads((output / "budget-preflight.json").read_bytes())
+    assert (
+        not preview["credit"]["fits"] and preview["credit"]["reason"] == "CreditExposureUncertain"
+    )
+    with pytest.raises(FileExistsError):
+        journey.run(deployment_id=fresh["id"], revision=fresh["revision"], output=output)
+    assert protected(h) == before and not posts(journey)
+
+
+def test_positive_budget_preview_cannot_bypass_concurrent_Unknown(h, journey, tmp_path):
+    journey.run()
+    fresh = create(h, key="same-tenant-race-draft").json()
+    profile = copy.deepcopy(journey.case[1])
+    profile.update(deployment_id=fresh["id"], profile_id=str(uuid4()))
+    ServingPlacementService(h.db.uow, journey.case[6]).publish(
+        h.operator,
+        fresh["id"],
+        profile["profile_id"],
+        {"profile": profile, "reason": "TEST same-tenant race placement"},
+        0,
+        "race-placement",
+    )
+    query(h, "UPDATE control.quota_buckets SET gpu_cap=100,cpu_cap=100000,memory_cap=1000000000000")
+    journey.calls.clear()
+    changed = False
+
+    def race(request):
+        nonlocal changed
+        if request.method == "POST" and request.url.path.endswith(":reserve"):
+            assert not changed
+            changed = True
+            journey.case[2].lose_create = True
+            assert journey.case[4].once()  # TEST old Create becomes Unknown AFTER preview.
+
+    journey.before = race
+    output = tmp_path / "racing-denied"
+    with pytest.raises(ApiError, match="CreditExposureUncertain"):
+        journey.run(
+            deployment_id=fresh["id"],
+            profile_id=profile["profile_id"],
+            revision=fresh["revision"],
+            output=output,
+        )
+    assert changed and len(posts(journey)) == 1
+    preview = json.loads((output / "budget-preflight.json").read_bytes())
+    assert preview["known_policy_checks_pass"] and not preview["admission_ready"]
+    assert not query(
+        h, "SELECT * FROM control.serving_groups WHERE deployment_id=%s", (fresh["id"],)
+    )
+    assert query(h, "SELECT state FROM control.credit_holds WHERE state='Unknown'")
+    assert not query(h, "SELECT * FROM control.usage_intervals")
+
+
+def test_budget_preview_response_loss_and_restart_have_no_mutation(h, journey):
+    from test_user_serving_unknown_recovery_audit import protected
+
+    before = protected(h)
+    journey.lose = ":preflight"
+    with pytest.raises(httpx.ReadError):
+        journey.run()
+    assert protected(h) == before and not posts(journey) and not journey.network_calls
+    with pytest.raises(FileExistsError):
+        journey.run()
+    assert protected(h) == before
 
 
 @pytest.mark.parametrize("stage", [":reserve", ":prepare", "/route", ":start"])

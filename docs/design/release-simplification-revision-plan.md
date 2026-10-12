@@ -1,6 +1,10 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
-## v0.577 현재 적용 — 같은 설치의 실제 공식 cleanup
+## v0.578 현재 적용 — 현재성의 진짜 입력·노드별 native binding
+
+[실제 가능성·예산 gate](user-serving-authority-feasibility-v0578.md)/[검증](../evidence/user-serving-authority-feasibility-v0578-2026-10-12.json). 원래 source8의 등록/pin은 current이지만 raw/ACK0이며 기존 tenant Unknown409를 확인했다. 권한/부재/새source로 과거를 보완하지 않는다. 첫 admission은 기존 비변경 예산 미리보기를 예약/네트워크 전에 검사하고 실제 reserve의 현재 심사를 유지한다. 실제 native binding은 per-node인데 relay/중앙 usage/bridge가 global equality를 요구하는 불일치를 재현했다. 다음 필수 구현은 within-node exact 결합을 유지하는 node-binding map·닫힌 versioned receipt와 기존 중앙 원자 경로의 일관 연결이다. old receipt/이력·Unknown 보존·선택 확대0이며 실제 GPU/반환/비영 정산·same P2/P3는 남는다.
+
+## v0.577 이력 적용 — 같은 설치의 실제 공식 cleanup
 
 [실제 범위](user-serving-cleanup-pilot-acceptance-v0577.md)/[검증](../evidence/user-serving-cleanup-pilot-acceptance-v0577-2026-10-12.json). 제품imagev0.576/source18d88f7을 offline·TLS/import/ref/content·CPU smoke·기존4Deployment/Secret CAS/Ready로 공급했다. 실제 기존 Unknown의 공식 owner stop·관리자 cleanup UID 복구/CLI replay·비관리자403, 기존 Delete journal의 Unknown→Done/epoch3와 중앙 ApiAbsent/ExecutionUnknown6·Unknown 예약/Credit 보존을 수용했다. API404/Pod0와 cleanup UID는 물리 반환/fence/정산이 아니다. 현재 attempt 독립 authority/raw/headACK/current·적격 기존 정산→GPU/다중 노드→같은 설치 P2→P3가 남는다. 새 Draft/project/source 우회·선택 확대0이다.
 
