@@ -57,7 +57,11 @@ def register_placement_cli(serving, connection, emit):
         revision: int = typer.Option(...),
         key: str = typer.Option(...),
     ):
-        """Publish {profile, reason}; --revision is the registry generation (initially 0)."""
+        """Publish {profile, reason}; --revision is registry generation (initially 0).
+
+        profile.revision targets Reserved: current Draft revision + 1, or current
+        Reserved revision. placement-check --revision is current deployment revision.
+        """
         with connection(ctx) as client:
             emit(
                 client.publish_user_serving_placement(

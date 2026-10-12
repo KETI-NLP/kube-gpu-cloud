@@ -1,6 +1,12 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
-## v0.592 현재 — 공식 준비 CLI 확인·동일 특정 승인 대기
+## v0.593 현재 — 실제 policy/Draft/placement 완료·다음은 catalog 권한
+
+[설계·정확한 재개 범위](../../design/official-user-serving-foundation-v0593.md)/[검증](../../evidence/official-user-serving-foundation-v0593-2026-10-12.json). 기존 승인 요청은 해소되어 same-install 공식 CLI policy2/Draft1/placement generation1·profile expected Reserved2를 실제 게시했다. local239/신규2·전체16,990 수집만이다. actual consumer GET20=403·현재 owner canonical catalog RBAC10 준비, execute는 구체적 영속 권한 승인 부족으로 프로세스 전에 거절·POST0/우회0이다.
+
+다음 **P1-O1/O2/O3**는 같은 v580 route SA/Ready13 scope의 기존 canonical RBAC10 특정 승인→원래 plan/current execute·own GET/SSAR/placement-check 수용→예약 전 original custody·actual member/node-observer-v2 Ready→실제 GPU/raw/headACK/재전송/current·독립 반환/기존 비영 정산·다중 노드→same P2/P3/RC/전수다. 완료한 정책/Draft/배치·quota/Credit·image/source/parent 준비를 반복하지 않는다. Unknown·scope/host/GPU/DB 쓰기0·첫 배포판 미완료다.
+
+## v0.592 이력 — 공식 준비 CLI 확인·동일 특정 승인 대기
 
 [준비 runbook](../../design/official-user-serving-cli-preparation-v0592.md)/[검증](../../evidence/official-user-serving-cli-preparation-v0592-2026-10-12.json). existing installed help6/TLS GET4·local related134를 수용했고 개인 mutation driver/새 준비 도구를 추가하지 않았다. product source1547/권한/예산/정책/host/DB 변경0·actual NRI/GPU/정산0이다. 다음은 v591과 같은 policy1→2/첫 Draft·placement 승인 후 공식 CLI→original custody·actual member/observer→GPU/raw/headACK/기존 정산/다중 노드→same P2/P3/RC/전수다. 이미 있는 quota/Credit/명령을 다시 구현하지 않는다.
 

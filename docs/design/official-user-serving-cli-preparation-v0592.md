@@ -1,5 +1,7 @@
 # v0.592 — 첫 사용자 추론의 공식 CLI 준비 절차
 
+현재 적용은 [v0.593 실제 등록·revision 구분·catalog 자격 차단](official-user-serving-foundation-v0593.md)을 우선한다. 아래 정책 승인 대기는 해소되었고 policy/Draft/placement는 게시 완료다. `profile.revision`은 Draft current+1/Reserved current이며 `placement-publish --revision`의 registry generation과 별개다. 이 metadata를 예약/실제 GPU 수용으로 읽지 않는다.
+
 기준 `c9af3b5` / schema062. [검증](../evidence/official-user-serving-cli-preparation-v0592-2026-10-12.json). 이번은 기존 명령 경로 검증과 runbook 정리다. 제품 코드·package/image·정책/권한/예산·클러스터/host 변경은 없다. v591의 특정 정책 변경 승인은 아직 대기 중이고, 아래 쓰기 명령은 **승인 후에만** 수행한다. 실제 P1/P2 전체 수용이나 첫 배포판 완료가 아니다.
 
 ## 이미 존재하는 공식 경로

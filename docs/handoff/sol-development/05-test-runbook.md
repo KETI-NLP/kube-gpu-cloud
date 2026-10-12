@@ -1,6 +1,10 @@
 # 05 — 개발·시험·빌드·증거 기록 실행 안내
 
-## v0.592 현재 — 기존 공식 CLI/placement/TLS/credential 회귀
+## v0.593 현재 — 실제 공식 metadata와 no-reserve revision 회귀
+
+[계약·실패·다음 시험](../../design/official-user-serving-foundation-v0593.md)/[검증](../../evidence/official-user-serving-foundation-v0593-2026-10-12.json). same source1547 관련12파일 **239 수집/실행/통과**(188+51 disjoint/literal JUnit exact·신규2·failure/error/skip0·경고 각각2)·전수588파일 **16,990 수집만/전수 실행0**·새 /tmp PG 제거/35DB 접촉0이다. 실제 installed policy2/Draft1/placement1 게시와 actual route subject GET20=403을 로컬 합성 cluster 양성과 구분한다. canonical RBAC10 plan 준비만/실제 grant0·NRI/GPU/정산0이다. 다음은 같은 특정 권한 승인→actual dependency-check·original custody/member/observer→P1 실제→P2/P3/RC/전수다.
+
+## v0.592 이력 — 기존 공식 CLI/placement/TLS/credential 회귀
 
 [공식 절차·수용 구분](../../design/official-user-serving-cli-preparation-v0592.md)/[검증](../../evidence/official-user-serving-cli-preparation-v0592-2026-10-12.json). related7 **134 수집/실행/통과**·same source1547/literal JUnit exact·failure/error/skip0·경고2·새 /tmp PG 종료/35DB 접촉0이다. 이번 전수 수집/실행0·직전 동일소스16,988/588 수집을 재표시하지 않고 보존했다. 실제 help6/TLS GET4와 fixture CLI/DB·합성 resolver는 서로 다르며 실제 first user journey/GPU/정산 미수용이다. 다음은 같은 특정 승인 뒤 공식 준비 CLI·original custody/actual member/observer→P1 actual→P2/P3/RC/전수다.
 

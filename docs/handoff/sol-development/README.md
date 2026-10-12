@@ -2,7 +2,7 @@
 
 ## 현재 읽기 기준
 
-[최신 status](../../design/status.md)와 [04 남은 필수 티켓](04-remaining-work.md)을 우선한다. v0.592는 기존 공식 준비 CLI의 실제 help6/TLS GET4·관련134 수용이며 제품 소스/정책은 유지·같은 특정 승인이 대기 중이다. 같은 v580/Ready13/API586/a762/source8r2·ARM image588/parent/v591 node profile을 재사용하며 actual NRI/GPU/정산은 아직 아니다. 아래 인계 이력의 과거 다음 작업을 반복하지 않는다.
+[최신 status](../../design/status.md)와 [04 남은 필수 티켓](04-remaining-work.md)을 우선한다. [v0.593](../../design/official-user-serving-foundation-v0593.md)는 같은 설치의 공식 policy2/Draft1/placement1 실제 게시·관련239 통과/전수16,990 수집만이다. 이전 정책 승인 차단은 해소됐고 actual route consumer GET20=403·canonical catalog RBAC10 준비/특정 권한 승인 부족으로 execute 전 거절·grant0이다. 다음은 그 권한 승인→원래 plan/current execute·dependency-check→original custody/actual member/observer·GPU/raw/기존 정산·same P2/P3/RC다. 같은 v580/Ready13/API586/a762/source8r2·ARM588/parent/node profile을 재사용하며 actual NRI/GPU/정산은 아직 아니다. 완료한 policy/Draft/placement와 아래 과거 다음 작업을 반복하지 않는다.
 
 ## v0.571 이력 — 정리·원본 수명 보정의 양 노드 실제 공급
 

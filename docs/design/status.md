@@ -1,4 +1,14 @@
-# v0.592 현재 — 공식 CLI 준비 경로 수용·정책 변경 승인은 계속 대기
+# v0.593 현재 — 정책·첫 Draft·배치 실제 등록, catalog 자격10 설치 승인 대기
+
+[실제 등록·revision 계약·권한 원인](official-user-serving-foundation-v0593.md)/[검증](../evidence/official-user-serving-foundation-v0593-2026-10-12.json). 기준 `4d6c1c8` / schema062. 이번 사용자 승인으로 policy CAS1→2(docker.io/AMD+ARM/같은 scope 이하 만료)·첫 Draft1·placement generation1/profile Reserved revision2를 **기존 installed gpuctl/pinned TLS로 실제 게시**했다. CLI 도움말/신규 TEST2에서 registry generation·현재 deployment·expected Reserved revision을 구분했고 검증/권위·회계 조건은 유지했다. 제품은 source25ea357/image586·ARM observer588이며 개발593 보정 설치/재빌드0이다.
+
+현재 dependency-check는 `ServingScopeUnavailable`/503이다. 실제 API/user-worker 자체 projected route SA의 SSR2·GET20=403/SSAR20으로 권한 누락을 확인했다. 기존 canonical catalog RBAC10/원래 owner Ready13/current plan은 준비했지만, 자동 검토가 **정확한 영속 권한 승인 부재로 execute 프로세스 생성 전 거절**했다. execute intent/receipt·POST/DELETE0·우회0이다. 이전 정책 승인 차단은 해소됐고 이 다른 권한 묶음에 확대 적용하지 않았다. 지정 scope LWS get/create/delete·Pod/StatefulSet read·NP list·named SA/quota/LimitRange와 named dependency GET만 요청하며 Secret read/Pod exec/node patch/cluster-wide create 권한은 주지 않는다.
+
+관련12파일 **239 수집/실행/통과**(188+51 disjoint·literal JUnit exact·신규2·failure/error/skip0·경고 각각2), 전수588파일 **16,990 수집만/실행0**이다. 새 /tmp PG 종료·보존35DB 접촉0·source1547 중 CLI 설명/TEST2 외 불변·SQL/lock63/원본11/frozen45/native70/서명·직전61증거/private12,018 유지다. 실제 제품4/Secret/PVC/DB UID·Ready13 scope11·source8r2/current/원래595SHA·중앙 raw/group/usage/ledger0을 유지했다. Credit/quota/가격/Unknown 변경·reserve/prepare/route/start·host/NRI/GPU/SQL0이다. 자기 TLS byte relay만 원래 pidfd로 종료/terminal0/listener 부재를 확인했다.
+
+**다음 P1-O1/O2/O3:** 같은 v580 route SA/Ready13 scope의 **canonical RBAC10 특정 승인**→기존 plan current 재검사/공식 execute·actual own GET/SSAR/placement-check→예약 전 original custody/원복·actual scheduled member/observer Ready→GPU/raw/headACK·재전송/current·독립 반환/기존 비영 정산·다중 노드→same P2/P3/RC/전수다. 완료한 policy/Draft/placement/image/source/parent를 다시 만들지 않는다. 새 특정 승인 차단은 첫 turn/독립 실제·로컬 진척·goal active·**첫 배포판 미완료**다.
+
+# v0.592 이력 — 공식 CLI 준비 경로 수용·정책 변경 승인은 계속 대기
 
 [기존 CLI 기반 절차](official-user-serving-cli-preparation-v0592.md)/[검증](../evidence/official-user-serving-cli-preparation-v0592-2026-10-12.json). 기준 `c9af3b5` / schema062. 중복 준비 도구를 추가하지 않고 기존 policy 게시/Draft/placement/check/preflight/prepare의 installed help6·원래 API UID/image·같은 CLI pinned TLS GET4를 수용했다. policy1/Draft0/기존 account1M/사용자 quota를 확인했고 private devshm token leaf 제거·새 token/쓰기/권한/host/GPU/DB 변경0이다. v591 자동 검토 거절을 우회하지 않았다.
 

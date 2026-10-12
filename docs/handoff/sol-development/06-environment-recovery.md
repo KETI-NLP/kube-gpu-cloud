@@ -1,6 +1,12 @@
 # 06 — 환경·보존·실제 시험·장애 복구 인계
 
-## v0.571 현재 — 정리·원본 수명 보정의 양 노드 실제 공급
+## v0.593 현재 — 같은 설치의 실제 metadata·자격/전송 실패 보존
+
+[현재 환경·정확한 재개](../../design/official-user-serving-foundation-v0593.md)/[검증](../../evidence/official-user-serving-foundation-v0593-2026-10-12.json). same v580/API586/source25ea·ARM588/a762/source8r2/Ready13·원래595SHA 유지, policy2/Draft1/placement1은 게시 완료다. 긴 exec URI414·기존1h token 만료401·profile revision1 거절409·actual catalog GET20=403을 보존했다. 시험키 갱신은 원본 official renderer 생성/SHA/0600 근거를 읽기 전용 확인해 동일 작업 재검토 허용 후 수행·우회0/값출력0이다.
+
+같은 DB native verify-full TLS byte relay는 원래 API/DB UID·scope-worker 역할로 준비에만 사용하고 자기 원래 pidfd SIGTERM/terminal0·process 부재/listener refused로 정리했다. Conda pidfd 부재·sandbox PID namespace 진단 실패는 signal0·원래 host/remote/user/GPU 신호0이다. canonical catalog RBAC10 실행은 구체적 승인 부족으로 프로세스 전에 차단·grant0이며 원래 prepared plan/owner 자료를 보존한다. 다음 승인 후 같은 plan/current 권한/UID를 재심사하며 metadata/image/source/parent를 재생성하지 않는다. 기존 Unknown/35DB/SQL001..062/lock·원본/frozen·native/서명은 보존한다.
+
+## v0.571 이력 — 정리·원본 수명 보정의 양 노드 실제 공급
 
 [실제 계약·다음 실행](../../design/runtime-current-retention-host-supply-v0571.md)/[검증](../../evidence/runtime-current-retention-host-supply-v0571-2026-10-12.json). 기준 `17bfe26` / schema062. v568 빈 parent 정리와 v570 불확실 drain의 원본 프로세스 보존을 같은 source570의 offline v6 wheel7·payload706·source-bound whole ELF6으로 양 노드의 새 불변 prefix `runtime-pilot-461732e457f0954641bb39256a3313f8`에 공급했다. 실제 CLI27/arch·전체 payload/layout/CNI/archive·옛 설치18/14·원문343/84·원래 키를 검증했다. 같은 source ID/principal/scope/device의 material v2 CAS AMD12→13·ARM3→4 각4, exact replay·FIRST/current·old token401/stale CAS412 각8과 원래 UID 정리 후 독립 current8을 수용했다. 빈 source/ACK는 allocation/fence/물리 반환 권위가 아니다.
 

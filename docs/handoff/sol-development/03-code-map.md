@@ -1,6 +1,12 @@
 # 03 — 코드·시험 수정 위치 지도
 
-## v0.571 현재 — 정리·원본 수명 보정의 양 노드 실제 공급
+## v0.593 현재 — 공식 metadata·revision 계약·기존 catalog installer
+
+[실제/로컬 구분](../../design/official-user-serving-foundation-v0593.md)/[검증](../../evidence/official-user-serving-foundation-v0593-2026-10-12.json). `packages/cli/src/gpu_platform_cli/serving_placements.py`의 help는 registry generation·profile expected Reserved revision·check current deployment revision을 구분한다. `tests/test_serving_placement_registry_cli.py`의 신규2는 Draft profile1/3 거절/불변·profile2 게시/replay/check/no-reserve를 검증한다. 기존 `serving_catalog_scope_access.py`/`render_release_pilot_route_rbac.py`의 canonical/current/원래 journal을 그대로 사용한다. 새 준비 도구/DTO/SQL/회계/guard 변경0이다.
+
+실제 installed API586/source25ea의 policy2/Draft1/placement1과 현재 catalog GET20=403·RBAC plan 준비를 수용했으며 grant execute는 구체적 승인 부족으로 실행 전 차단됐다. 개발593 help를 설치한 것이 아니다. local239/전체16,990 수집만·actual GPU/정산0이다. 다음은 그 승인→원래 plan/current→original custody/member/node-observer-v2·P1 실제→same P2/P3/RC다.
+
+## v0.571 이력 — 정리·원본 수명 보정의 양 노드 실제 공급
 
 [실제 계약·다음 실행](../../design/runtime-current-retention-host-supply-v0571.md)/[검증](../../evidence/runtime-current-retention-host-supply-v0571-2026-10-12.json). 기준 `17bfe26` / schema062. v568 빈 parent 정리와 v570 불확실 drain의 원본 프로세스 보존을 같은 source570의 offline v6 wheel7·payload706·source-bound whole ELF6으로 양 노드의 새 불변 prefix `runtime-pilot-461732e457f0954641bb39256a3313f8`에 공급했다. 실제 CLI27/arch·전체 payload/layout/CNI/archive·옛 설치18/14·원문343/84·원래 키를 검증했다. 같은 source ID/principal/scope/device의 material v2 CAS AMD12→13·ARM3→4 각4, exact replay·FIRST/current·old token401/stale CAS412 각8과 원래 UID 정리 후 독립 current8을 수용했다. 빈 source/ACK는 allocation/fence/물리 반환 권위가 아니다.
 

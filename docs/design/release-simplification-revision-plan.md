@@ -1,6 +1,12 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
-## v0.592 현재 적용 — 중복 도구 대신 설치된 공식 CLI 재사용
+## v0.593 현재 적용 — 공식 metadata 실제 게시·revision 혼동 제거
+
+[실제 등록·새 승인 경계](official-user-serving-foundation-v0593.md)/[검증](../evidence/official-user-serving-foundation-v0593-2026-10-12.json). 이전 정책 승인 대기를 해소해 기존 installed gpuctl로 policy2/Draft1/placement1을 게시했다. profile expected Reserved2와 current Draft1/registry generation0→1의 구분만 help/TEST2에 명시·검증/회계 조건 완화0이다. 실제 own projected route SA GET20=403의 권한 누락은 기존 canonical catalog/current owner plan으로 준비·새 권한 정책을 만들지 않았다. RBAC10 execute는 정확한 영속 권한 승인 부재로 실행 전 거절되어 우회0·grant0이다.
+
+same-install/metadata/image/source/parent를 재사용하며 해당 승인 후 original plan/current execute·actual dependency-check→original custody/member/observer·P1 actual→same P2/P3/RC/전수다. source1547/관련239 통과·전체16,990 수집만·실제 GPU/정산 미수용·Unknown/Credit/quota 변경0이다. 권한 문제가 GPU종류/전원 문제라는 해석이나 관리자 kubeconfig 복사로 단순화하지 않는다. 같은 허용 범위를 재질의하지 않되 다른 영속 권한 묶음을 기존 승인으로 간주하지 않는다.
+
+## v0.592 이력 적용 — 중복 도구 대신 설치된 공식 CLI 재사용
 
 [준비 경로](official-user-serving-cli-preparation-v0592.md)/[검증](../evidence/official-user-serving-cli-preparation-v0592-2026-10-12.json). 이미 존재한 metadata 준비 CLI help6/actual TLS GET4·관련134를 검증해 private mutation driver 대신 공식 경로를 runbook으로 연결했다. 새 제품 도구/코드·정책/권한/예산/host 변경0이다. 승인 대기 쓰기를 우회하지 않고 같은 특정 승인을 기다리며, 이후 기존 same-install original custody/member·NRI/GPU/중앙 정산→P2/P3/RC를 진행한다.
 
