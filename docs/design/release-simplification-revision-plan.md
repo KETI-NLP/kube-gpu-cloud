@@ -1,6 +1,10 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
-## v0.605 현재 적용 — 이미지 공급과 만료 사용자 admission 범위 분리
+## v0.606 현재 적용 — 같은 Draft 유지·광역 권한 대신 공식 scope owner 복구
+
+[실제 수용·실패](current-scope-catalog-acceptance-v0606.md)/[검증](../evidence/current-scope-catalog-acceptance-v0606-2026-10-12.json). 이미 설치된 RBAC10을 미설치로 반복하지 않고 현재8/만료 namespace 소속2 부재를 구분했다. 동일 프로젝트의 공식 새 immutable scope와 기존 exact owner/worker-access·catalog journal로 Ready5/승인10을 수용했다. worker 광역 CREATE·옛 TTL 수정/Unknown 우회0이다. 정책 갱신은 같은 Draft의 불변 계획을 바꾸지 않는 기존 계약을 확인해 Draft 재생성0·policy3/placement2만 current CAS로 연결했다. API/worker 자체 GET/SSAR·dependency/preflight·READ ONLY 중앙0을 확인했으나 실행/물리 권위로 승격하지 않았다. 다음은 새 executor 최소 GET/source 선언 연결→한 original 통합 GPU/독립 정산→same P2/P3/RC이며 마친 scope/RBAC/image 공급 반복0이다.
+
+## v0.605 이력 적용 — 이미지 공급과 만료 사용자 admission 범위 분리
 
 [실제 수용·경계](live-publisher-image-acceptance-v0605.md)/[검증](../evidence/live-publisher-image-acceptance-v0605-2026-10-12.json). user namespace GET 실패를 helper mount 문제로 해석하지 않고 exact URL·actual Absent152/placement inactive를 확인했다. 별도 system/trial image 공급만 current검사를 수행해 완료 후보2를 실제 소비·original UID10 정리·ref/content/CPU를 수용했고 user Ready/물리 반환으로 승격0이다. 비동기 DELETE reply/부재·cursor 완료 후 추가 호출 거절을 보존하고 authoritative snapshot을 읽는 cleanup loop로 수작업 반복을 줄였다. token 만료와 grant변경, readonly 결과 기록 유실과 성공을 구분한다. 제품 source 불변/이번pytest0·이전529pass/17,291 collect-only·source8r2/제품/Unknown 유지다. 다음은 같은 프로젝트의 기존 공식 새 scope/policy/Draft/placement 유효 수명·승인 영향 대조→actual original P1/독립 정산→same P2/P3/RC이며 TTL/SQL/프로젝트 우회·공급/standalone 준비 반복0이다.
 

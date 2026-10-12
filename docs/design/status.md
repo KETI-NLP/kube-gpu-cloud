@@ -1,4 +1,16 @@
-# v0.605 현재 — 최신 후보2 실제 공급 완료·기존 scope는 Absent152
+# v0.606 현재 — 유효 scope·승인 RBAC10과 같은 Draft의 현재 배치 실제 수용
+
+[실제 수용·실패·다음 조건](current-scope-catalog-acceptance-v0606.md)/[검증](../evidence/current-scope-catalog-acceptance-v0606-2026-10-12.json). 기준 `c144ed2` / schema062·goal active다. 원래 catalog10의 현재 GET은 동일 UID/spec8·만료 namespace 소속2 부재였다. 같은 프로젝트의 공식 새 immutable scope `4a152776-7237-4e03-893a-318079c5c487`를 Ready5로 수용했다. 새 namespace UID·만료 `2026-10-13T13:22:04.999225Z`·같은 두 노드/자원/격리를 고정했고 이전 scope Absent152/이력·quota/Credit·과거 Unknown은 바꾸지 않았다.
+
+첫 worker CreateRejected/Failed3은 보존→원래 Deployment UID/full-spec/RV CAS pause→같은 scope 공식 Reconcile/owner POST11/DELETE0·Ready5→해당 이름 GET/DELETE-only worker4→원래 Deployment spec/Ready 복구다. 교체된 scope-worker Pod를 옛 UID 보존으로 표시하지 않는다. 승인된 동일 canonical route RBAC10을 새 scope UID에 설치·재개 POST0/DELETE0·역사 verify와 실제 자체 projected 자격 SSR2/GET32=200/SSAR20으로 수용했다. Secret/exec/Node patch/RBAC write 확대0·옛 잔여8 삭제0이다.
+
+같은 Draft1/불변 계획을 유지하고 정책 CAS2→3·placement generation1→2/expected Reserved2를 공식 API로 연결했다. 현재 dependency-check·정책/quota/Credit preflight 적합성은 성공했으나 admission/예약/실행 권위가 아니다. 제품 image586/Deployment4/Secret/PVC/API·DB UID·node/helper·source8r2/current/원래 SHA와 managed TLS READ ONLY 중앙0을 확인했다. source8 기존 선언을 새 scope 실행 권위로 채택0·native/NRI/GPU/정산/수동 SQL0이며 실제 GPU·정산과 첫 배포판은 미완료다.
+
+**다음 P1-O1/O2/O3 개발·시험:** 이번 Ready5/policy3/placement2/같은 Draft·이미 공급한 최신 이미지2를 재사용한다. 새 executor의 기존 최소 member GET 계약·source8 scope/정책 선언을 current CAS/원문·키·이력 보존으로 연결→live publisher current/UID journal·v603 direct-parent→예약 전 원복 준비→한 fresh 수명 actual member/paired Ready/whole/GPU/독립 반환·기존 비영 정산→raw/headACK/current·다중 노드→same P2/P3/RC·전수다. 마친 scope/RBAC/image 준비 반복·닫힌 FD 채택·같은 승인 재질의0이다.
+
+최종 같은 source1563 관련8파일 **197 수집/실행/통과**·failure/error/skip0·경고2·collection/JUnit exact·새 `/tmp` PG 정리 확인이다. 이번 전수 수집/실행0이며 직전596파일17,291은 수집만이다. SQL001..062/uv.lock·원본11/frozen45/native70·서명 이력·직전74증거를 보존했다. design/OpenAPI/CRI descriptor/diff·비밀/참조 검증은 연결 JSON을 따른다.
+
+# v0.605 이력 — 최신 후보2 실제 공급 완료·기존 scope는 Absent152
 
 [실제 수용·실패·다음 조건](live-publisher-image-acceptance-v0605.md)/[검증](../evidence/live-publisher-image-acceptance-v0605-2026-10-12.json). 기준 `999bd82` / schema062·goal active다. 준비한 v604 후보2를 재빌드 없이 current Rancher/cluster·system/trial namespace/node UID·boot·IP/RO helper로 실제 dry-run8·import8·TLS2/terminal0/ref-content·CPU smoke2/marker/imageID로 수용했다. 임시10 original UID만 current권한/UID/RV/CAS로 정리·receipt/부재·독립 post-cleanup ref/content2를 확인했다. 원래 server2 terminal0·image/archive/원문/키/PVC 보존·새 RBAC/host package/예약·NRI/GPU/정산0이다.
 

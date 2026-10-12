@@ -1,6 +1,12 @@
 # 05 — 개발·시험·빌드·증거 기록 실행 안내
 
-## v0.594 현재 — no-reserve catalog gate·query 전송·후속 현재성 회귀
+## v0.606 현재 — 실제 scope/RBAC 수용과 현재/CAS·실패 복구 회귀
+
+[실제 범위·다음 시험](../../design/current-scope-catalog-acceptance-v0606.md)/[검증](../../evidence/current-scope-catalog-acceptance-v0606-2026-10-12.json). 같은 source1563 관련8파일 **197 수집/실행/통과**·신규0·fail/error/skip0·경고2·JUnit566.175초·literal collection exact다. 새 `/tmp` PostgreSQL fixture 종료/정리·35DB 접촉0이다. 이번 전수 수집/실행0이며 이전 같은 source596파일17,291은 수집만이다. 실제는 원래 catalog8/부재2 GET→새 immutable scope/Failed3 이력·공식 owner 복구 Ready5/worker CAS 복원→worker GET/DELETE-only4·route10/current/reopen→자체 SSR2/GET32/SSAR20·same Draft1/policy3/placement2/nonbinding check·native gp_api TLS READ ONLY 중앙0이다. TEST cluster/native 양성은 이 실제 권한·물리 수용과 구분한다.
+
+다음은 현재 executor 최소 member GET/native source 선언과 actual live publisher/current/UID journal·direct parent 연결 시험이다. 이후 한 original 수명의 예약·실제 양 노드 member/paired Ready/whole/GPU·독립 반환·기존 비영 정산, 원문/headACK 유실·재전송·재시작/current·다중 노드→same P2/P3/RC의 고정 소스 전수 실행이다. 마친 scope/RBAC/image 준비를 다시 수용하지 않는다.
+
+## v0.594 이력 — no-reserve catalog gate·query 전송·후속 현재성 회귀
 
 [실패·증거 수준](../../design/user-serving-catalog-pre-reservation-v0594.md)/[검증](../../evidence/user-serving-catalog-pre-reservation-v0594-2026-10-12.json). 최종8파일 **178 수집/실행/통과**·신규16·same source1547·literal JUnit exact·failure/error/skip0·경고2다. 전체588파일 **17,006 수집만/전수 실행0**·새 /tmp PG 제거/35DB 접촉0이다. 초기focused77(34pass/43fail)·related178(135pass/43fail/source drift)·query 보정 뒤24pass(format drift)는 합산하지 않는다. TEST 어댑터의 generation query 누락만 보정·server 검증 완화0이다. catalog403/404/변조/GET 유실/no-resend restart·positive 뒤prepare drift/Held 보존·기존 권한/CAS/Unknown·30초/TLS를 검증했다. actual helper GET503/예약0과 synthetic 양성을 구분한다. 다음은 같은 RBAC 승인→actual P1→same P2/P3/RC/전수다.
 

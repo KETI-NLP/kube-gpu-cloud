@@ -1,6 +1,14 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
-## v0.605 현재 — 최신 후보2 실제 공급 완료·scope 만료/Absent152 대조
+## v0.606 현재 — 유효 scope·승인 RBAC·같은 Draft 배치 연결 실제 수용
+
+[실제 범위·실패](../../design/current-scope-catalog-acceptance-v0606.md)/[검증](../../evidence/current-scope-catalog-acceptance-v0606-2026-10-12.json). 같은 프로젝트 공식 새 scope Ready5/11객체·원래 worker CAS 복구·GET/DELETE-only4·승인 route RBAC10/재개 POST0·실제 자체 SSR2/GET32/SSAR20을 수용했다. 같은 Draft1 유지·정책3/placement2·dependency-check/비구속 preflight 적합성·Credit revision1/예약0·managed native TLS READ ONLY 중앙0이다. 옛 scope Absent152/Unknown·제품 image586·source8r2/원문/키/이력·공급 완료 최신 이미지2는 보존했다. native/NRI/GPU/정산0·첫 배포판 미완료다.
+
+다음 **P1-O1/O2/O3**는 이 Ready5/policy3/placement2/같은 Draft/최신 이미지2에서 새 executor 최소 member GET과 native source8의 현재 scope·정책 선언 연결이다. 그 뒤 live publisher4×2 actual current/UID journal·v603 direct-parent→원복 준비를 예약 전에 완료→한 fresh original actual member/paired Ready/whole/GPU/독립 반환·기존 비영 중앙 정산→실제 raw/headACK 유실·재전송·재시작/current·다중 노드→같은 설치 P2 API/CLI/worker·자격/복구→P3 운영/장애/backup/restore/RC·전수다. source8 current/빈 ACK·SSAR/placement를 allocation/fence로 채택하거나 마친 scope/RBAC/image 준비·같은 승인 질의를 반복하지 않는다.
+
+이번 같은 source1563 관련8파일 **197 수집/실행/통과**, fail/error/skip0·경고2·collection/JUnit exact·새 `/tmp` PG 정리 확인이다. 이번 전수 수집/실행0·직전596파일17,291 수집만·SQL/lock63/원본11/frozen45/native70/직전74증거 보존이다.
+
+## v0.605 이력 — 최신 후보2 실제 공급 완료·scope 만료/Absent152 대조
 
 [실제 수용·다음 조건](../../design/live-publisher-image-acceptance-v0605.md)/[검증](../../evidence/live-publisher-image-acceptance-v0605-2026-10-12.json). 후보 재빌드0·actual TLS/import/ref-content/CPU smoke2/원래 임시10 UID 부재·독립 post-cleanup2·source8r2/current/원래 SHA·제품4/Secret/PVC/DB UID·managed TLS READ ONLY 중앙0 수용이다. 실제 Draft1·scope Absent152·namespace 부재/placement inactive를 확인·ready13 재사용0·새 예약/NRI/GPU/정산/SQL/권한/host 변경0이다. 이번 source1563 불변/pytest0·직전529pass/17,291 collect-only 보존·원본/frozen/native/직전73증거 유지·goal active다.
 

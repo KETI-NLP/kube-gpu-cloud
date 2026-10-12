@@ -2,6 +2,10 @@
 
 ## 현재 읽기 기준
 
+목표는 active이며 최신 기준은 [v606 현재 scope·승인 RBAC 실제 수용](../../design/current-scope-catalog-acceptance-v0606.md)/[검증](../../evidence/current-scope-catalog-acceptance-v0606-2026-10-12.json), [status](../../design/status.md), [04](04-remaining-work.md)다. 같은 프로젝트의 새 scope Ready5·policy3·placement2와 기존 Draft1·승인 RBAC10/실제 자체 GET32·SSAR20을 수용했다. 관련197 통과·전체17,291은 이전 수집만·실제 GPU/정산과 첫 배포판 미완료다. 새 executor 최소 GET/source 선언·live publisher/direct-parent→한 fresh original P1/독립 정산→same P2/P3/RC가 다음이며 마친 scope/RBAC/image 준비·같은 승인 질의를 반복하지 않는다.
+
+## v0.599 읽기 기준 이력
+
 목표 운영 상태는 **active**다. [v599 실제 original 수명](../../design/runtime-current-original-custody-v0599.md)/[검증](../../evidence/runtime-current-original-custody-v0599-2026-10-12.json)는 실제 original FD frame2·native 신원/SSAR44/GET10/current template/route-plan2·조기 activation 거절/원본 유지·close/FD종료/namespace원복/Memory자격삭제·독립 read4/UID정리4를 수용했다. 현재closed·예약/사용자LWS/NRI/GPU/신호/SQL0·source1553 불변/이번pytest0·직전315pass/17,087 collect-only 보존·host root/원문/키/계획 보존이다.
 
 [최신 status](../../design/status.md)와 [04 남은 필수 티켓](04-remaining-work.md)을 우선한다. 다음은 같은 계약/root/source/image/권한/현재입력으로 fresh 원본 수명 하나를 reserve→same Draft actual member·node-observer-v2 Ready→checked 첫 whole/Create/Start/GPU→독립 반환/기존 비영 정산까지 유지하는 통합 실행이다. 이번 closed FD 채택·단순 수명 수용/완료한 공급 반복·같은 승인 재질의0·raw/headACK/재전송/current/다중 노드→same P2/P3/RC/전수·첫 배포판 미완료다.
