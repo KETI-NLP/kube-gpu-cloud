@@ -1,4 +1,14 @@
-# v0.581 현재 — 같은 설치 scope 정상 복구·native 제한 자격 수용
+# v0.582 현재 — 같은 설치 양 노드 host 공급 실제 수용
+
+[실제 host 수용·경계](independent-host-acceptance-v0582.md)/[검증](../evidence/independent-host-acceptance-v0582-2026-10-12.json). 기준 `94bca48` / schema062·같은 v0580/imagev0.579/source03df041/Ready13. 이미 준비한 capsule을 재빌드하지 않고 AMD/ARM의 새 불변 a33 prefix에 공식 installer로 한 번씩 공급했다. 실제 payload708/CLI27/layout29/CNI6·전체 설치 SHA/원래 RO archive·독립 전후 readback을 수용했다. 외부 회전 CNI credential은 원래 inode/config/ELF/CA·실제 TLS Canal principal 확인 후 기대 SHA만 갱신했고 원문 복사0이다.
+
+임시 installer Pod2/NetworkPolicy2만 원래 UID로 정리하고 실제 부재/stage empty·새 prefix readback 동일을 확인했다. 옛 prefix19/15·source371/112·키/원문/두pilot·같은 제품4 Pod/Secret/Ready13 scope11 UID·Failed/Done 이력을 보존했다. 최종 native DB TLS READ ONLY 중앙0·기존 Unknown hold180/CreditExposureUncertain 유지다. daemon/CNI/kubelet signal/GPU/source/key 등록·원래 runtime 변경·SQL/Unknown 해제0이다. **host 공급은 완료됐지만 실제 allocation/fence/raw/비영 정산은 아니다.**
+
+관련4파일 **311 수집/실행/통과**·동일 source/collection-JUnit exact·fail/error/skip0·경고2·신규TEST0, 전체583파일 **16,787 수집만/전수 실행0**이다. 새 /tmp PG 종료·source1,539/SQL·lock63/원본11/frozen45/native70/서명 이력·직전50증거/private9,092 보존·35DB 접촉0이다. 초기 credential/모드 인자/최종 timestamp·node RV 과비교 거절은 보존하며 합산0이다.
+
+**다음 개발·시험:** 이 설치/Ready13/이미 설치한 a33 prefix에서 fresh 독립 native source8/NRI/publisher의 같은 API/TLS 연결→예약 전 original live custody→실제 raw/headACK/재전송/재시작/current→GPU/독립 반환/기존 비영 정산·다중 노드→같은 P2 사용자/자격/복구→P3 fault/backup/restore/RC/최종 전수다. 새 설치/scope/capsule 재빌드·선택 확대·동일 승인 재질의0·**첫 배포판 미완료**다.
+
+# v0.581 이력 — 같은 설치 scope 정상 복구·native 제한 자격 수용
 
 [실제 scope·복구 계약](independent-scope-recovery-v0581.md)/[검증](../evidence/independent-scope-recovery-v0581-2026-10-12.json). 기준 `7de8f83` / schema062·같은 v0580/imagev0.579/source03df041. actual installed CLI/TLS의 사용자403·관리자 plan/replay·stale412를 수용했다. pause 중 종료 Pod와 Apply의 경쟁으로 같은 scope Unknown11/원래 Apply Failed9/create_attempts0가 됐고, **불변 실패 이력을 보존한 공식 reconcile→owner prepare/execute/verify**로 같은 scope **Ready13/원래11객체**를 수용했다. SQL reset/새scope/예산·물리 해제0이다.
 

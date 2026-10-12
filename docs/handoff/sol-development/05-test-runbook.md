@@ -1,6 +1,14 @@
 # 05 — 개발·시험·빌드·증거 기록 실행 안내
 
-## v0.581 현재 — 같은 설치 scope 정상 복구·native 제한 자격 수용
+## v0.582 현재 — 양 노드 실제 host 공급·기존 보호 회귀
+
+[계약·실제 결과](../../design/independent-host-acceptance-v0582.md)/[검증](../../evidence/independent-host-acceptance-v0582-2026-10-12.json). 같은 제품v580/image579/Ready13·기존 capsule 재사용이다. 양 arch actual official install→layout29/CNI6→installed payload708/CLI27/SHA/FD 거절→original RO image 검증→전후 원문/키 보존→known UID Pod/NP 정리→post-cleanup readback/empty→scope11/제품4/current GET·native DB TLS READ ONLY를 수용했다. daemon/CNI/GPU/source/key 등록은 하지 않았다. SSR/ACK/설치를 실제 allocation/fence/물리 반환으로 해석하지 않는다.
+
+관련 `test_runtime_pilot_inputs.py`, `test_runtime_allocation_material.py`, `test_runtime_release_material.py`, `test_runtime_node_parent_stop.py` **311 수집/실행/통과**·동일 source/collection-JUnit exact·failure/error/skip0·경고2·신규TEST0이다. 전체583파일 **16,787 수집만/전수 실행0**이다. 새 /tmp PG 종료·기존source1,539/SQL·lock/원본11/frozen45/native70/서명·직전50증거/private9,092 보존·35DB 접촉0이다. 초기 credential SHA/모드 인자/관찰 timestamp·node RV 과비교 실패는 보존하며 재설치/성공 수에 합산하지 않는다.
+
+다음 시험은 **같은 설치·이미 설치한 prefix**의 fresh 독립 source8/NRI/publisher·새 API/TLS·original custody→raw/headACK/재전송/재시작/current→actual GPU/독립 반환/기존 비영 정산·다중 노드→same-install P2→P3 fault/backup/restore/RC/최종 전수다. 첫 배포판 미완료다.
+
+## v0.581 이력 — 같은 설치 scope 정상 복구·native 제한 자격 수용
 
 [실제 scope·복구 계약](../../design/independent-scope-recovery-v0581.md)/[검증](../../evidence/independent-scope-recovery-v0581-2026-10-12.json). 기준 `7de8f83` / schema062·같은 v0580/imagev0.579/source03df041. actual installed CLI/TLS의 사용자403·관리자 plan/replay·stale412를 수용했다. pause 중 종료 Pod와 Apply의 경쟁으로 같은 scope Unknown11/원래 Apply Failed9/create_attempts0가 됐고, **불변 실패 이력을 보존한 공식 reconcile→owner prepare/execute/verify**로 같은 scope **Ready13/원래11객체**를 수용했다. SQL reset/새scope/예산·물리 해제0이다.
 

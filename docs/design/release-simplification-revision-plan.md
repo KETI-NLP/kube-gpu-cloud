@@ -1,6 +1,10 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
-## v0.581 현재 적용 — 같은 scope의 공식 복구·안전한 로컬 진단
+## v0.582 현재 적용 — 준비물 재사용·한 번의 host 공급과 분리된 권위
+
+[실제 수용](independent-host-acceptance-v0582.md)/[검증](../evidence/independent-host-acceptance-v0582-2026-10-12.json). 같은 v580/Ready13·이미 준비한 capsule을 재빌드 없이 양 노드 a33 prefix에 공식 공급했다. 설치·layout/CNI/archive readback과 원래 UID 임시 정리를 완료했다. 기존 CNI 자격 외부 회전은 원래 identity/config/CA·actual TLS principal을 확인한 뒤 기대 SHA만 갱신하고 복사하지 않았다. host 공급을 native/GPU/정산 권위로 승격하거나 옛 source를 새 DB에 backfill하지 않는다. 관련311 통과·전체16,787 수집만이다. 다음은 **이 설치·이미 설치한 prefix**의 fresh source8/NRI/publisher·full lifetime·GPU/기존 정산→same P2/P3이며 재공급/새설치/선택 확대/같은 승인 질의0·첫 배포판 미완료다.
+
+## v0.581 이력 적용 — 같은 scope의 공식 복구·안전한 로컬 진단
 
 [실제 복구·제한 자격](independent-scope-recovery-v0581.md)/[검증](../evidence/independent-scope-recovery-v0581-2026-10-12.json). 종료중 worker와 Apply 경쟁의 원래 Failed/Unknown을 보존하고 같은 scope를 현재 관리자 reconcile/공식 owner로 Ready13 수용했다. root 조건을 완화하거나 SQL/새scope/예산 우회하지 않는다. 알려진 로컬 Problem code만 출력해 현재 상태 원인을 식별하고 비밀/원격/미지 상세는 숨긴다. scoped GET/DELETE worker 접근과 실제 SSR2/SSAR15를 수용했다. 현재73 회귀 통과·전체16,787 수집만이며 host capsule은 준비/실제설치0이다. 다음은 같은 설치/Ready13/준비물의 host/source/NRI/실제 GPU·정산 연결→P2/P3, 새설치/선택 확대0·첫 배포판 미완료다.
 
