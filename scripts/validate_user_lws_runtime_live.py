@@ -71,6 +71,9 @@ def main():
     parser.add_argument("--nri-handoff-directory", type=Path)
     parser.add_argument("--nri-build-digest")
     parser.add_argument("--nri-principal")
+    parser.add_argument(
+        "--nri-node", choices=[r["node_name"] for r in RANKS], default=RANKS[0]["node_name"]
+    )
     parser.add_argument("--hold-seconds", type=int, default=0)
     args = parser.parse_args()
     if not 0 <= args.hold_seconds <= 300:
@@ -179,6 +182,7 @@ def main():
                 }
             )
         nodes = []
+        nri_node_pins = {}
         for i, rank in enumerate(RANKS):
             node = scope.call("GET", "/api/v1/nodes/" + rank["node_name"])
             conditions = {c["type"]: c["status"] for c in node["status"]["conditions"]}
@@ -197,6 +201,11 @@ def main():
             ):
                 raise ValueError("node health/UID/cache changed")
             nodes.append({**ref(node), "rank": i, "architecture": rank["architecture"]})
+            nri_node_pins[node["metadata"]["name"]] = {
+                **ref(node),
+                "boot_id": node["status"]["nodeInfo"]["bootID"],
+                "runtime": node["status"]["nodeInfo"]["containerRuntimeVersion"],
+            }
         dns_items = scope.call(
             "GET", "/api/v1/namespaces/kube-system/services?labelSelector=k8s-app%3Dkube-dns"
         )["items"]
@@ -204,7 +213,7 @@ def main():
             raise ValueError("one explicit DNS service required")
         dns_service = dns_items[0]
         dns = dns_service["spec"].get("clusterIPs", [dns_service["spec"]["clusterIP"]])
-        stage("preflight", nodes=nodes, controllers=pins)
+        stage("preflight", nodes=nodes, controllers=pins, nri_node_pins=nri_node_pins)
         scope_id = str(uuid4())
         ns = create(
             "/api/v1/namespaces",
@@ -610,7 +619,8 @@ def main():
         if handoff:
             current_namespace = scope.call("GET", base)
             current_lws = scope.call("GET", runtime.path(group) + "/" + group_name(group["id"]))
-            current_node = scope.call("GET", "/api/v1/nodes/workstation1")
+            current_node = scope.call("GET", "/api/v1/nodes/" + args.nri_node)
+            pinned_node = nri_node_pins[args.nri_node]
             current_pods = [
                 scope.call("GET", base + "/pods/" + pod["metadata"]["name"]) for pod in pods
             ]
@@ -625,6 +635,7 @@ def main():
                 expected_group=expected_group,
                 expected_pods=pods,
                 expected_manifest_sha256=route["manifest_sha256"],
+                expected_node={k: pinned_node[k] for k in ("name", "uid", "boot_id", "runtime")},
                 namespace=current_namespace,
                 lws=current_lws,
                 pods=current_pods,

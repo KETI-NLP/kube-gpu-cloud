@@ -1,6 +1,12 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
-## v0.583 현재 — 같은 설치 독립 source8 최초 수용
+## v0.584 현재 — NRI node 사전 pin·prospective 준비 의존성
+
+[구현·실행 순서](../../design/nri-prior-node-pin-v0584.md)/[검증](../../evidence/nri-prior-node-pin-v0584-2026-10-12.json). workstation1 고정 대신 node name/UID/boot/runtime 사전 pin을 필수로 현재 대조하고 두-rank graph 선택·exact Pod2·기존 live/CID 조건을 유지했다. 신규25·관련262 실행/통과·전체16,812 수집만이다. actual source8/Ready13/제품4/원문/키/Unknown 보호는 유지했고 actual NRI/관측 원문/GPU/정산0·보정 미설치다. 기본 mypy import3파일51오류와 target 통과를 구분한다.
+
+다음 **P1-O1/O2/O3**는 현재 Running/CID handoff와 별개로 **실제 Submitted LWS/scheduled Pod UID·사전 node pin에 묶는 versioned prospective binding**이다. 미래 CID/UID나 과거 Start를 생성하지 않는다. 같은 v580/Ready13/a33/source8·original custody→공식 same-install admission/member→prospective observer/publisher Ready→first whole/GPU·actual raw/headACK/유실·재전송·재시작/current→독립 반환/기존 비영 정산·다중 노드→same P2/P3/RC/최종 전수다. source 재준비/회전·legacy CPU 별도namespace·선택 확대0·**첫 배포판 미완료**다.
+
+## v0.583 이력 — 같은 설치 독립 source8 최초 수용
 
 [실제 수용·미완료 경계](../../design/independent-source-first-acceptance-v0583.md)/[검증](../../evidence/independent-source-first-acceptance-v0583-2026-10-12.json). 같은 v0580/Ready13/a33에 공식 material/register/replay/FIRST로 새 독립 source8·binding2를 수용했다. actual403/412 각8·독립 helper 정리 전후 current/파일SHA 동일·중앙 등록이력/audit/idempotency 각각8/중복0·원래 UID Pod-first 정리·기존 source13/4/두pilot/Unknown 보존이다. 관련385 실행/통과·전체16,787 수집만이다. raw/ACK/session·실행/정산은 아직0이다.
 

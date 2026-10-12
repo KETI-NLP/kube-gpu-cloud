@@ -1,4 +1,14 @@
-# v0.583 현재 — 같은 설치의 독립 source8 최초 수용
+# v0.584 현재 — NRI 사전 node pin 보정·최초 관측 순서 확인
+
+[구현·시작 순서·경계](nri-prior-node-pin-v0584.md)/[검증](../evidence/nri-prior-node-pin-v0584-2026-10-12.json). 기준 `33b0bb5` / schema062. NRI snapshot의 workstation1 고정을 제거하고 **사전 expected node name/UID/boot/runtime 필수·현재 exact 대조·graph 내 선택·Pod 정확히2개**를 구현했다. pin 자동 채택/생략 fallback0·기존 Available/Running/Ready/CID·signed bundle/wire·중앙 회계 유지다. 기존 도구는 rank 중 `--nri-node`·별도 preflight pin을 사용하며 workload binding wire는 변경하지 않는다.
+
+**확인한 다음 의존성:** 현재 live handoff는 이미 Running인 CID를 요구해 first Create/Start 관측 전 준비에 사용할 수 없다. 실제 Submitted LWS/scheduled Pod UID·사전 node pin에 묶는 **별도 versioned prospective binding**을 구현해야 한다. strict live bundle을 완화하거나 미래 CID/UID·과거 Start를 만들지 않는다. 이것은 코드 의존성 확인이며 actual NRI 수용이 아니다.
+
+관련7파일 **262 수집/실행/통과**·신규25·JUnit137.177초·동일 source/collection-JUnit exact·fail/error/skip0·경고2다. 집중44 미가산·전체583파일 **16,812 수집만/전수 실행0**이다. 실제 GET/TLS CLI/original RO helper/native DB TLS READ ONLY는 같은 v0580/Ready13/제품4/Secret/a33·source8 revision1·원문/키/파일·Unknown hold180 보호를 유지했고 observation source/session/batch/archive·group/계량/정산/usage/ledger0을 확인했다. 신규observer/Pod/권한/host/source/epoch/GPU/DB 쓰기0·보정 미설치다. static target7 통과와 기본 mypy의 unchanged import3파일/51오류 실패를 구분한다.
+
+새 /tmp PG 종료·SQL/lock63/원본11/frozen45/native70/서명·source1,539 중3파일 외·직전52증거/private9,915 보존·35DB 접촉0이다. **다음 개발·시험:** 같은 설치/source8의 prospective 계약/실제 scheduled graph·사전 pin→예약 전 original custody·공식 같은 설치 admission/member→observer/publisher Ready→first whole/GPU·actual raw/headACK/재전송/current→독립 반환/기존 비영 정산·다중 노드→same P2/P3/RC/최종 전수다. source 재준비/회전·legacy CPU 새 namespace·역사 backfill·선택 확대·동일 승인 질의0·**첫 배포판 미완료**다.
+
+# v0.583 이력 — 같은 설치의 독립 source8 최초 수용
 
 [실제 FIRST·현재성·경계](independent-source-first-acceptance-v0583.md)/[검증](../evidence/independent-source-first-acceptance-v0583-2026-10-12.json). 기준 `f81fade` / schema062·같은 v0580/imagev0.579/source03df041/Ready13/a33. 기존 공식 material/register/동일 key replay/FIRST CLI로 **fresh source4×2**를 수용했다. source/epoch/key/token/principal8 독립·within-node binding/노드별 binding2·원래 helper 독립 정리 전후 current/파일 SHA 동일·빈 raw/ACK/session0이다. 기존 source13/4 회전/ID·history 채택0·재설치/rebuild0이다.
 

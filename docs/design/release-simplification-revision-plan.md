@@ -1,6 +1,10 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
-## v0.583 현재 적용 — 같은 설치의 FIRST와 권위 생성 분리
+## v0.584 현재 적용 — 사전 node pin과 pre-start/post-start 관측 분리
+
+[보정·코드 의존성](nri-prior-node-pin-v0584.md)/[검증](../evidence/nri-prior-node-pin-v0584-2026-10-12.json). fixed workstation1 대신 prior node name/UID/boot/runtime을 현재 exact 대조하고 pin 없는 자동 채택을 거절한다. 기존 Running/Ready/CID live bundle은 유지한다. first Create/Start 관측 전에는 별도 versioned prospective scheduled graph/Pod UID·사전 node pin 준비가 필요하다. 미래CID나 과거 이벤트를 만들지 않고 source8/같은 설치를 재사용한다. 관련262 통과·전체16,812 수집만·actual observer/GPU/정산 미수용이다. 기본 mypy import51오류를 target-only 통과와 구분한다. 다음은 prospective 계약→original custody/같은 설치 admission→observer Ready/first whole/GPU/raw/headACK/기존 정산→same P2/P3다. 조건 완화·새 source/legacy CPU 별도namespace·선택 확대0이다.
+
+## v0.583 이력 적용 — 같은 설치의 FIRST와 권위 생성 분리
 
 [실제 수용](independent-source-first-acceptance-v0583.md)/[검증](../evidence/independent-source-first-acceptance-v0583-2026-10-12.json). 같은 v580/Ready13/a33에 기존 공식 CLI/중앙 경로로 fresh 독립 source8를 최초 준비·등록/replay·빈 outbox/current 수용했다. 옛 source/누락을 새 DB에 소급하거나 source 회전/재설치로 우회하지 않았다. 실제 current-admin-before-replay403×8·staleCAS412×8·등록/감사/멱등중복0·원래 UID Pod-first 정리·독립 전후 reopen을 확인했다. 빈 FIRST는 allocation/fence/raw/GPU/정산 권위가 아니다. 관련385 통과·전체16,787 수집만이다. 다음은 **이 source8와 같은 설치/prefix**의 prospective NRI/observer/publisher·original full lifetime·실제 raw/headACK/current/GPU/기존 정산→same P2/P3이며 준비/회전/재공급 반복·선택 확대·동일 승인 재질의0·첫 배포판 미완료다.
 

@@ -1,6 +1,14 @@
 # 05 — 개발·시험·빌드·증거 기록 실행 안내
 
-## v0.583 현재 — 공식 source8 FIRST·실제 current/CAS와 재시작 회귀
+## v0.584 현재 — NRI 사전 node pin·실제 source8 읽기 보존
+
+[계약·시작 순서](../../design/nri-prior-node-pin-v0584.md)/[검증](../../evidence/nri-prior-node-pin-v0584-2026-10-12.json). 두 node 선택/사전 UID·boot/runtime→current snapshot/private bundle·변경/누락/graph 밖/Pod 수/잘못된 pin·fallback 거절 신규25를 수용했다. related NRI live/stage/relay/source check/outbox/경쟁/node binding7파일 **262 수집/실행/통과**·JUnit137.177초·동일 source/collection-JUnit exact·failure/error/skip0·경고2다. 집중44 합산0·전체583파일 **16,812 수집만/전수 실행0**이다. 새 /tmp PG 종료·보존35DB 접촉0이다.
+
+actual GET/TLS CLI/RO helper/native DB TLS READ ONLY는 같은 제품4/Ready13/scope11/source8 revision1/원문·키·files·기존 Unknown 보호와 observation source/session/batch/archive0을 유지했다. observer/Pod/source/epoch/RBAC/host/GPU/DB 쓰기0·보정미설치다. static7의 mypy는 target-only silent imports이며 기본 mypy는 unchanged dependency3파일51오류로 실패한다. 원래 fixture/evidence wrapper 실패를 보존한다.
+
+다음은 strict Running/CID live bundle과 구분한 versioned prospective **실제 Submitted/scheduled UID·사전 node pin** 계약/실패·경쟁·재시작→original custody/같은 설치 admission/member→observer Ready→first whole/GPU와 실제 raw/headACK/current→독립 반환/기존 비영 정산·다중 노드→P2/P3/RC/최종 전수다. 미래CID/역사 backfill/별도 CPU namespace로 수용을 대체하지 않는다.
+
+## v0.583 이력 — 공식 source8 FIRST·실제 current/CAS와 재시작 회귀
 
 [계약·실제 결과](../../design/independent-source-first-acceptance-v0583.md)/[검증](../../evidence/independent-source-first-acceptance-v0583-2026-10-12.json). 같은 v580/Ready13/a33에 official material→central register→same key exact replay→empty FIRST source4×2를 수용했다. 실제 비관리자 replay403×8/staleCAS412×8·원래 helper 독립 전후 reopen/SHA 동일·Pod 원래UID 먼저 정리/부재 뒤 NP 정리·stage empty·native DB TLS READ ONLY 이력/audit/idempotency2+6/중복0·제품4/scope11/기존 Unknown 보호를 확인했다. 빈 raw/ACK·등록·자격 인증을 allocation/fence/물리 반환/GPU 수용으로 쓰지 않는다.
 

@@ -150,12 +150,13 @@ def current_lws_snapshot(
     expected_group,
     expected_pods,
     expected_manifest_sha256,
+    expected_node,
     namespace,
     lws,
     pods,
     node,
 ):
-    """Recheck exact live Kubernetes identities immediately before registration."""
+    """Recheck the caller's prior node pin, never adopt a fresh GET as that pin."""
     _check(
         type(expected_namespace) is dict
         and set(expected_namespace) == {"name", "uid"}
@@ -170,6 +171,18 @@ def current_lws_snapshot(
         and SHA256.fullmatch(expected_manifest_sha256) is not None,
         "InvalidExpectedLiveGraph",
     )
+    _check(
+        type(expected_node) is dict
+        and set(expected_node) == {"name", "uid", "boot_id", "runtime"}
+        and type(expected_node["name"]) is str
+        and DNS_LABEL.fullmatch(expected_node["name"]) is not None
+        and type(expected_node["runtime"]) is str
+        and expected_node["runtime"].startswith("containerd://")
+        and len(expected_node["runtime"]) > len("containerd://"),
+        "InvalidExpectedLiveNode",
+    )
+    _uuid(expected_node["uid"], "InvalidExpectedLiveNode")
+    _uuid(expected_node["boot_id"], "InvalidExpectedLiveNode")
     try:
         namespace_meta = namespace["metadata"]
         lws_meta = lws["metadata"]
@@ -205,10 +218,12 @@ def current_lws_snapshot(
         _check(
             node.get("apiVersion") == "v1"
             and node.get("kind") == "Node"
-            and node_meta.get("name") == "workstation1"
+            and node_meta.get("name") == expected_node["name"]
+            and node_meta.get("uid") == expected_node["uid"]
             and node_meta.get("deletionTimestamp") is None
             and conditions.get("Ready") == "True"
-            and node_info["containerRuntimeVersion"].startswith("containerd://"),
+            and node_info.get("bootID") == expected_node["boot_id"]
+            and node_info.get("containerRuntimeVersion") == expected_node["runtime"],
             "LiveNodeIdentityChanged",
         )
         expected = {
@@ -220,6 +235,11 @@ def current_lws_snapshot(
             for row in expected_pods
         }
         _check(set(expected) == {0, 1}, "InvalidExpectedLiveGraph")
+        _check(
+            expected_node["name"] in {row["node"] for row in expected.values()},
+            "LiveNodeOutsideExpectedGraph",
+        )
+        _check(type(pods) is list and len(pods) == 2, "LivePodIdentityChanged")
         current = []
         for pod in pods:
             meta = pod["metadata"]
