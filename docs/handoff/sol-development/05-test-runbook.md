@@ -1,6 +1,18 @@
 # 05 — 개발·시험·빌드·증거 기록 실행 안내
 
-## v0.580 현재 — 공식 create-only 설치·독립 실제 API/CLI/DB 수용
+## v0.581 현재 — 같은 설치 scope 정상 복구·native 제한 자격 수용
+
+[실제 scope·복구 계약](../../design/independent-scope-recovery-v0581.md)/[검증](../../evidence/independent-scope-recovery-v0581-2026-10-12.json). 기준 `7de8f83` / schema062·같은 v0580/imagev0.579/source03df041. actual installed CLI/TLS의 사용자403·관리자 plan/replay·stale412를 수용했다. pause 중 종료 Pod와 Apply의 경쟁으로 같은 scope Unknown11/원래 Apply Failed9/create_attempts0가 됐고, **불변 실패 이력을 보존한 공식 reconcile→owner prepare/execute/verify**로 같은 scope **Ready13/원래11객체**를 수용했다. SQL reset/새scope/예산·물리 해제0이다.
+
+공식 worker-access는 해당 known resourceNames **GET/DELETE-only** 역할/Binding4개다. cluster-wide CREATE/bind/escalate0·현재 scope-worker 원래 full spec CAS 복구/새Pod Ready·다른3제품 Pod UID 불변이다. 실제 native CA/TLS·600초 executor/workload 토큰으로 SSR2/SSAR15 허용·거절을 확인하고 private leaf를 제거했다. 원래 plan/apply key replay·same Failed/Done command2·중복0·현재 scope Pod/workload/group/hold/authority/usage/ledger0·기존두pilot/Unknown hold180·CreditExposureUncertain 유지다. 원래 로컬 DB relay만 terminal0·listener 부재로 정리했고 역사적 다른 proxy 디렉터리는 보존했다.
+
+owner CLI는 알려진 local scope Problem code9개만 출력하고 message/details/미지·원격 code는 type-only로 남긴다. 최종 관련4파일 **73 수집/실행/통과**(신규12·JUnit156.490초·동일 source·collection/JUnit exact·fail/error/skip0·경고2), 전체583파일 **16,787 수집만/전수 실행0**이다. 예비61·조정 harness의 UID/종료 관찰·Failed prepare/초기 wrapper/purpose 충돌·역사적 proxy 가정 거절은 보존하며 합산0이다. 새 /tmp PG 종료·SQL/lock63/원본11/frozen45/native70/signed history·기존source1,539 중 script/TEST2 외·직전49증거/private8,797 보존·35DB 접촉0이다.
+
+현재 payload708/wheel7/의존성31·source-bound AMD/ARM ELF6/upstream1409의 v6 capsule을 준비·로컬 stage/target/AMD offline CLI 검사했다. 후보prefix a33daf4d…는 **준비물이며 host 설치0/source8등록0/actual GPU0**이다. 기존 host570/source13·4/원문·키는 그대로다.
+
+**다음 개발·시험:** 같은 v0580/Ready13 scope와 이미 준비한 capsule을 재사용해 검토된 새 prefix host 공급·독립 native source8/NRI/publisher의 새 API/TLS 연결→예약 전 original live custody→실제 raw/headACK/재전송/current→GPU/독립 반환/기존 비영 정산·다중 노드→같은 P2 사용자/제한 자격/복구→P3 운영/fault/backup/recovery/RC/최종 전수다. 또 새 설치/scope/공급물 재빌드 반복·선택 확대·같은 승인 재질의0·**첫 배포판/실제 GPU/반환/정산 미완료**다.
+
+## v0.580 이력 — 공식 create-only 설치·독립 실제 API/CLI/DB 수용
 
 [실제 설치·계약](../../design/create-only-independent-install-v0580.md)/[검증](../../evidence/create-only-independent-install-v0580-2026-10-12.json). 기준 `03df041` / schema062. 공식 create-only installer는 기존 renderer/current 권한·UID·private 불변 journal을 재사용한다. 원래 intent가 있는데 GET 부재면 Unknown으로 멈추며 자동 재CREATE/patch/delete·회계기/SQL 추가0이다. replay의 현재 CREATE 권한·exact UID/spec/Secret·Job owner/spec/image/terminal0·migrate→owner bootstrap→check 순서를 유지한다.
 

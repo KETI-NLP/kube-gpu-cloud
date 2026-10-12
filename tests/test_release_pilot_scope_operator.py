@@ -10,6 +10,7 @@ from types import SimpleNamespace
 import pytest
 from gpu_platform.adapters.postgres.bootstrap import PROJECT
 from gpu_platform.application.serving_scopes import ServingScopeService
+from gpu_platform.domain.models import Problem
 from test_serving_scope_provisioning import FakeKubernetes, apply, plan
 
 from scripts import run_release_pilot_scope_operator as release
@@ -240,3 +241,42 @@ def test_plan_digest_subject_and_cli_error_tampering_fail_closed(h, tmp_path, mo
     with pytest.raises(SystemExit):
         release.main()
     assert marker not in capsys.readouterr().err
+
+
+@pytest.mark.parametrize("code", sorted(release.SAFE_OPERATOR_PROBLEMS))
+def test_owner_cli_reports_known_local_state_without_sensitive_message_or_details(
+    monkeypatch, capsys, code
+):
+    marker = "TEST-private-password-and-path-marker"
+
+    def fail(args):
+        raise Problem(code, 409, marker, details={"private": marker})
+
+    monkeypatch.setattr(release, "verify", fail)
+    monkeypatch.setattr(sys, "argv", ["scope-operator", "verify", "--directory", "/tmp/TEST"])
+    with pytest.raises(SystemExit) as result:
+        release.main()
+    output = capsys.readouterr()
+    assert result.value.code == 2 and code in output.err
+    assert marker not in output.err + output.out and not output.out
+
+
+@pytest.mark.parametrize(
+    "error",
+    [
+        Problem("TEST-private-token-not-a-local-code", 409, "TEST-private-message"),
+        ValueError("ServingScopeCommandNotReady TEST-private-secret"),
+        RuntimeError("TEST-private-password-DSN"),
+    ],
+)
+def test_owner_cli_unknown_or_remote_errors_keep_generic_type_only(monkeypatch, capsys, error):
+    def fail(args):
+        raise error
+
+    monkeypatch.setattr(release, "verify", fail)
+    monkeypatch.setattr(sys, "argv", ["scope-operator", "verify", "--directory", "/tmp/TEST"])
+    with pytest.raises(SystemExit):
+        release.main()
+    output = capsys.readouterr()
+    assert type(error).__name__ in output.err and "TEST-private" not in output.err + output.out
+    assert "ServingScopeCommandNotReady" not in output.err and not output.out

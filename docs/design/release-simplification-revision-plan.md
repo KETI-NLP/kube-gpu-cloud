@@ -1,6 +1,10 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
-## v0.580 현재 적용 — 독립 설치 수용·불확실 CREATE 재발행 금지
+## v0.581 현재 적용 — 같은 scope의 공식 복구·안전한 로컬 진단
+
+[실제 복구·제한 자격](independent-scope-recovery-v0581.md)/[검증](../evidence/independent-scope-recovery-v0581-2026-10-12.json). 종료중 worker와 Apply 경쟁의 원래 Failed/Unknown을 보존하고 같은 scope를 현재 관리자 reconcile/공식 owner로 Ready13 수용했다. root 조건을 완화하거나 SQL/새scope/예산 우회하지 않는다. 알려진 로컬 Problem code만 출력해 현재 상태 원인을 식별하고 비밀/원격/미지 상세는 숨긴다. scoped GET/DELETE worker 접근과 실제 SSR2/SSAR15를 수용했다. 현재73 회귀 통과·전체16,787 수집만이며 host capsule은 준비/실제설치0이다. 다음은 같은 설치/Ready13/준비물의 host/source/NRI/실제 GPU·정산 연결→P2/P3, 새설치/선택 확대0·첫 배포판 미완료다.
+
+## v0.580 이력 적용 — 독립 설치 수용·불확실 CREATE 재발행 금지
 
 [실제 수용](create-only-independent-install-v0580.md)/[검증](../evidence/create-only-independent-install-v0580-2026-10-12.json). 승인된 별도 v0580 설치에 고정 제품v579를 공급해 실제 migrate→owner bootstrap→check/5역할·Ready4/TLS·설치 CLI 신원을 수용했다. 공식 도구는 create-only/current 권한·UID·불변 journal을 재사용하고 intent+부재를 자동 재CREATE하지 않는다. 기존 두 pilot/Unknown/source/원문은 보존하며 새 회계/SQL/physical 권위0이다. 관련78 통과·전체16,775 수집만이다. 다음은 **같은 v0580 설치**의 scope/host/source/NRI/publisher→실제 GPU/독립 증거/기존 정산/다중 노드→같은 P2/P3이며 또 재설치/준비 반복으로 대체하지 않는다. 첫 배포판 미완료다.
 

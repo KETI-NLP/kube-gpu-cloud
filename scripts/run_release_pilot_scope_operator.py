@@ -30,6 +30,7 @@ from gpu_platform.application.serving_scope_operator import (  # noqa: E402
     IMMUTABLE_DESCRIPTOR_KEYS,
     ServingScopeOneShotOperator,
 )
+from gpu_platform.domain.models import Problem  # noqa: E402
 from gpu_platform_evidence import canonical, digest  # noqa: E402
 
 from scripts.exact_artifact_files import private_fd, read_private  # noqa: E402
@@ -39,6 +40,28 @@ RECEIPT_CONTRACT = "gpu-platform-release-pilot-scope-owner-receipt/v1"
 PROXY_CHECK_CONTRACT = "gpu-platform-release-pilot-scope-owner-proxy-check/v1"
 MAX_PRIVATE_BYTES = 1024 * 1024
 MAX_RESPONSE_BYTES = 1024 * 1024
+SAFE_OPERATOR_PROBLEMS = frozenset(
+    {
+        "ServingScopeMissing",
+        "ServingScopeOperatorPlanChanged",
+        "ServingScopeCommandAmbiguous",
+        "ServingScopeCommandNotReady",
+        "ServingScopeOperatorSuperseded",
+        "ServingScopeOperatorStateChanged",
+        "ServingScopeOperatorExpectationMismatch",
+        "ServingScopeOperatorTurnLimit",
+        "ServingScopeOperatorBusy",
+    }
+)
+
+
+def safe_operator_error(error):
+    """Expose only known local state codes; never remote text/details/credentials."""
+    if isinstance(error, Problem) and error.code in SAFE_OPERATOR_PROBLEMS:
+        return error.code
+    return type(error).__name__
+
+
 CLUSTER_PATH = "/api/v1/namespaces/kube-system"
 PLAN_FILE = "plan.json"
 RECEIPT_FILE = "receipt.json"
@@ -852,7 +875,7 @@ def main():
         }
         result = actions[args.action](args)
     except Exception as error:
-        parser.error(type(error).__name__)
+        parser.error(safe_operator_error(error))
     print(json.dumps(result, sort_keys=True, separators=(",", ":")))
     if args.action == "execute" and not result["accepted"]:
         raise SystemExit(2)
