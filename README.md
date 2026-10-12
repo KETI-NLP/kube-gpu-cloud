@@ -2,6 +2,8 @@
 
 ## 현재 상태
 
+후속 v0.616 offline 후보는 code commit `b401f05`의 payload709/CLI27/basic install·동일 health CPU 회귀를 통과했다. 실패615와 base/archive를 보존·클러스터 공급/rollout0이며 actual recovery/GPU/정산과 첫 배포판은 아직 미완료다.
+
 [v0.616](docs/design/unknown-source-audit-snapshot-v0616.md)은 source8 current/원문0·이번 native journal2 부재를 실제 RO 감사해 기존 committed-Close copy 복구 입력이 없음을 확인했다. Unknown180/예약·same live original2는 보존한다. offline 후보의 추가 CPU에서 snapshot alias를 발견·deepcopy로 보정했고 구 recovery172/새 policy136을 각각 통과했다(합산0). 전체17,469은 수집만·target 공급/rollout과 실제 recovery/GPU/정산·첫 배포판은 미완료다.
 
 [v0.615](docs/design/actual-lws-health-policy-v0615.md)은 실제 예약/route/start→LWS 발행·Pod2/Volcano 스케줄까지 진행했으나 health stop 후 ExecutionUnknown/hold180·예약 active가 남았다. 원래 프로세스2/CPU·NP와 Unknown은 보존·검증 GPU/NRI/정산0이다. health의 normal quota RV/status 분리와 safe error-code 감사는 LOCAL 관련181 통과·image586 미배포다. 전체17,466은 수집만/전수 실행0·첫 배포판 미완료다. 다음은 같은 live 원본과 이 실행의 실제 독립 recovery 증거 확인이며 API 부재/metadata/fixture나 새 project로 Unknown을 우회하지 않는다.

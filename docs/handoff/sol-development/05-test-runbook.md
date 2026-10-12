@@ -2,7 +2,9 @@
 
 ## v0.616 현재 — 구 source recovery와 새 snapshot cohort 분리
 
-[계약](../../design/unknown-source-audit-snapshot-v0616.md)/[증거](../../evidence/unknown-source-audit-snapshot-v0616-2026-10-12.json). source615 recovery6파일172 수집/실행/통과·JUnit678.267초/경고3, 이후 새 source policy5파일136 수집/실행/통과·JUnit91.949초/경고2·신규3·각 fail/error/skip0/literal collection exact/새 /tmp PG 정리다. 다른 소스이므로 합산0·전체606파일17,469 수집만/전수 실행0·35DB 접촉0이다. 실제 source8 current/readonly 원문0·host journal2 부재·live74303/Unknown180 유지와 TEST physical/kernel 양성을 구분한다. source615 후보 기본CPU/payload709/CLI27 통과·추가 health snapshot alias 실패·미공급/미배포·보정된 후보 결과는 후속 기록한다. 다음은 같은 live handle/current independent recovery와 corrected 후보 source-bound CPU/전체payload→actual P1→same P2/P3/RC·전수다.
+candidate source `b401f05`의 v0.616 재빌드: full installed payload709/CLI27/basic install·same failed health CPU regression·두 모듈 SHA 통과, network none/pull false·실패615/base/archive 유지·target import/rollout0이다. 이 CPU/artifact 증거는 actual GPU/recovery/배포 수용이 아니다.
+
+[계약](../../design/unknown-source-audit-snapshot-v0616.md)/[증거](../../evidence/unknown-source-audit-snapshot-v0616-2026-10-12.json). source615 recovery6파일172 수집/실행/통과·JUnit678.267초/경고3, 이후 새 source policy5파일136 수집/실행/통과·JUnit91.949초/경고2·신규3·각 fail/error/skip0/literal collection exact/새 /tmp PG 정리다. 다른 소스이므로 합산0·전체606파일17,469 수집만/전수 실행0·35DB 접촉0이다. 실제 source8 current/readonly 원문0·host journal2 부재·live74303/Unknown180 유지와 TEST physical/kernel 양성을 구분한다. source615 후보 기본CPU/payload709/CLI27 통과·추가 health snapshot alias 실패·미공급/미배포·보정된 후보의 로컬 수용 결과는 위 후속 기록과 같다. 다음은 같은 live handle/current independent recovery와 로컬 검증 완료한 corrected 후보의 영향 확인/실제 공급→actual P1→same P2/P3/RC·전수다.
 
 ## v0.615 현재 — health policy/status 분리·실제 Unknown 보존
 

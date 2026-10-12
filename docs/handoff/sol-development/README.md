@@ -2,7 +2,9 @@
 
 ## v0.616 현재 — source8 원문/Close 부재·snapshot 분리
 
-[실제·LOCAL 경계](../../design/unknown-source-audit-snapshot-v0616.md)/[증거](../../evidence/unknown-source-audit-snapshot-v0616-2026-10-12.json). RO pin/SQLite/TLS current 감사에서 source8r2/raw·ACK·session0/이번 host journal2 부재·committed Close 복구 입력 없음이다. 같은 handle74303/original2/Unknown180/예약 보존·종료/회계/키/epoch/새 fact0이다. source615 offline 후보 기본 payload709/CLI27 통과 뒤 추가 health CPU에서 snapshot alias를 발견·실패 후보 보존·deepcopy/신규3 보정·target import/rollout0이다. 구 source recovery172, 새 source policy136 각각 통과·합산0·전체17,469 수집만·35DB/SQL/lock/원본/frozen/native/직전84증거 보존·첫 배포판 미완료다. 다음은 같은 live handle/유한 원래 수명·no-Close Unknown의 적격 independent recovery, corrected 후보 재빌드/검증→actual P1/비영 정산→same P2/P3/RC다. raw0/404/metadata/소급 source/예산 우회로 해제하지 않는다.
+후속 candidate 수용: source commit `b401f05`의 offline 후보v0.616·wheel7/payload709/CLI27/basic install·동일 health CPU/두 모듈 전체 SHA가 통과했다. 실패 후보615/base/archive 보존·target import/rollout0이며 실제 제품586·Unknown/원래 수명은 유지한다. source commit과 검증 문서 commit을 구분한다.
+
+[실제·LOCAL 경계](../../design/unknown-source-audit-snapshot-v0616.md)/[증거](../../evidence/unknown-source-audit-snapshot-v0616-2026-10-12.json). RO pin/SQLite/TLS current 감사에서 source8r2/raw·ACK·session0/이번 host journal2 부재·committed Close 복구 입력 없음이다. 같은 handle74303/original2/Unknown180/예약 보존·종료/회계/키/epoch/새 fact0이다. source615 offline 후보 기본 payload709/CLI27 통과 뒤 추가 health CPU에서 snapshot alias를 발견·실패 후보 보존·deepcopy/신규3 보정·target import/rollout0이다. 구 source recovery172, 새 source policy136 각각 통과·합산0·전체17,469 수집만·35DB/SQL/lock/원본/frozen/native/직전84증거 보존·첫 배포판 미완료다. 다음은 같은 live handle/유한 원래 수명·no-Close Unknown의 적격 independent recovery, 검증 완료한 corrected 후보의 current 영향 확인/실제 공급→actual P1/비영 정산→same P2/P3/RC다. raw0/404/metadata/소급 source/예산 우회로 해제하지 않는다.
 
 ## v0.615 현재 — 실제 LWS 발행·Unknown/원래 프로세스 보존
 
