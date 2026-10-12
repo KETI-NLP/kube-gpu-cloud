@@ -1,6 +1,10 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
-## v0.579 현재 적용 — 서로 다른 신원 영역의 정확한 연결
+## v0.580 현재 적용 — 독립 설치 수용·불확실 CREATE 재발행 금지
+
+[실제 수용](create-only-independent-install-v0580.md)/[검증](../evidence/create-only-independent-install-v0580-2026-10-12.json). 승인된 별도 v0580 설치에 고정 제품v579를 공급해 실제 migrate→owner bootstrap→check/5역할·Ready4/TLS·설치 CLI 신원을 수용했다. 공식 도구는 create-only/current 권한·UID·불변 journal을 재사용하고 intent+부재를 자동 재CREATE하지 않는다. 기존 두 pilot/Unknown/source/원문은 보존하며 새 회계/SQL/physical 권위0이다. 관련78 통과·전체16,775 수집만이다. 다음은 **같은 v0580 설치**의 scope/host/source/NRI/publisher→실제 GPU/독립 증거/기존 정산/다중 노드→같은 P2/P3이며 또 재설치/준비 반복으로 대체하지 않는다. 첫 배포판 미완료다.
+
+## v0.579 이력 적용 — 서로 다른 신원 영역의 정확한 연결
 
 [구현·실제 범위](node-authority-bindings-v0579.md)/[검증](../evidence/node-authority-bindings-v0579-2026-10-12.json). native bootstrap binding은 노드별, NRI binding은 live observation bundle별이다. 서로 다른 값이라는 이유만으로 거절하던 조건을 제거하되 원래 불변 NRI pin·exact boot/실행 신원·within-node native scope/devices/binding과 독립 source/key를 강화했다. closed v2/legacy v1 보존·같은 중앙 원자 정산·현재성/CAS/감사 재사용·새 회계/SQL/권위0이다. 관련239 실행/통과·전체16,744 수집만이며 실제 보정 미설치/raw0/Unknown 보존이다. 다음은 이미 승인된 기존 pilot 보존/독립 신규 설치의 대상·민감 목적지·host 변경분 대조와 coherent 공급→prospective 실제 native/NRI/계량/full lifetime·GPU/정산/다중 노드→same-install P2/P3다. 과거 누락 소급·새project 예산 우회·선택 확대0, 첫 배포판 미완료다.
 

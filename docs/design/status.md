@@ -1,4 +1,16 @@
-# v0.579 현재 — 노드별 native authority·원래 NRI 신원 연결
+# v0.580 현재 — 공식 create-only 설치·독립 실제 API/CLI/DB 수용
+
+[실제 설치·계약](create-only-independent-install-v0580.md)/[검증](../evidence/create-only-independent-install-v0580-2026-10-12.json). 기준 `03df041` / schema062. 공식 create-only installer는 기존 renderer/current 권한·UID·private 불변 journal을 재사용한다. 원래 intent가 있는데 GET 부재면 Unknown으로 멈추며 자동 재CREATE/patch/delete·회계기/SQL 추가0이다. replay의 현재 CREATE 권한·exact UID/spec/Secret·Job owner/spec/image/terminal0·migrate→owner bootstrap→check 순서를 유지한다.
+
+이미 승인된 독립 product/trial **v0580**를 생성하고 고정 **imagev0.579/source03df041**를 offline wheel7/payload708/의존성31/CLI27→TLS/import/ref/content→CPU smoke로 공급했다. 새 PostgreSQL5Gi/archive1Gi·별도 DB/API/OIDC TLS/신원·세 Job terminal0·제품4 Ready/restart0·module13 SHA·TLS health200·분리5역할 schema062/native DB TLS READ ONLY·실제 installed gpuctl 운영자/사용자 whoami를 수용했다. 전송 원래 Popen terminal0·임시 import4/CPU smoke1만 원래 UID로 정리했고 이미지/설치/PVC/원문·키는 보존했다. 새 RBAC/host source/native/GPU/source epoch 변경0이다.
+
+기존 두 pilot의 선택16 UID/spec/Secret hash와 원래 node boot/helper를 보존했다. 기존 v0457의 등록2+6·원문/계량/정산/usage/ledger0·ApiAbsent/Unknown hold180·CreditExposureUncertain409는 그대로다. 새 설치의 중앙 실행/hold/authority/usage/ledger0·Credit enabled는 과거 반환 증명이 아니다. 과거 source/Unknown을 새project/같은DB로 우회하지 않았다.
+
+최종 관련4파일 **78 수집/실행/통과**(신규31·동일 source·collection/JUnit exact·fail/error/skip0·경고2), 전체583파일 **16,775 수집만/전수 실행0**이다. 예비24/24/25·잘못된 TEST 파일명 exit4/실행0·조기 smoke cleanup receipt/잘못된 Observe 거절은 보존하며 합산0이다. 정상 같은 UID Delete reconciliation은 추가 DELETE 없이 완료했다. 새 /tmp PG 종료·기존source1,537 불변/신규script·TEST2의 현재1,539·native70/SQL·lock63/원본11/frozen45/서명 이력·직전48증거/private8,399 보존·35DB 접촉0이다.
+
+**다음 개발·시험:** **이 v0580 설치를 재사용**해 공식 scope/RBAC·허용 program/placement와 한 coherent host 공급·독립 native source8/NRI/publisher를 새 API/TLS 목적지에 연결한다. 예약 전 original live custody→실제 raw/headACK/재전송/current→GPU/독립 반환/기존 비영 정산·다중 노드→같은 설치 P2 사용자/자격/복구→P3 fault/backup/recovery/RC/최종 전수다. 또 새 설치/준비 반복·선택 확대·같은 승인 재질의0이며 **실제 GPU/반환/정산과 첫 배포판은 미완료**다.
+
+# v0.579 이력 — 노드별 native authority·원래 NRI 신원 연결
 
 [구현·계약](node-authority-bindings-v0579.md)/[검증](../evidence/node-authority-bindings-v0579-2026-10-12.json). 기준 `cfaec45` / schema062. P1-O3의 global native binding 가정을 **노드별 exact scope/boot/devices/binding**으로 보정하고 closed acceptance/v2 node map을 연결했다. 원래 global layout의 v1 영수증은 보존한다. NRI는 별도 live bundle digest이며 원래 불변 link pin과 exact group/attempt/rank/node/boot/Pod/CID로 native 원문에 연결한다. 기존 current registration/epoch/head·독립 source/key·CAS·멱등성·불변 provenance·중앙 usage/release·원장/Credit·원자 감사 유지, 새 endpoint/SQL/회계기0이다.
 
