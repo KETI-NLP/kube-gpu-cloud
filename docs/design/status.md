@@ -1,4 +1,14 @@
-# v0.584 현재 — NRI 사전 node pin 보정·최초 관측 순서 확인
+# v0.585 현재 — CID 이전 prospective NRI source 구현·기존 intake 연결
+
+[계약·CLI·연결·경계](nri-prospective-source-v0585.md)/[검증](../evidence/nri-prospective-source-v0585-2026-10-12.json). 기준 `a3f419a` / schema062. strict live/v1을 유지하고 별도 prospective/v1의 **Submitted/Pending actual caller GET scope·Pod UID/rank/name/node·사전 UID/boot/runtime·CID 없음**을 구현했다. history·물리 부재/fence/회계/반환/실행은 false다. 관측된 CID/이미 실행한 상태·타입/범위/교체 drift·partial/경쟁 재생성을 거절한다. 기존 private FIRST creator·nri-observation-v2 wire·stage/outbox·중앙 intake/ACK를 재사용하고 private check/prepare CLI를 제공한다. 새 권위/회계/SQL0이다.
+
+LOCAL TEST 빈 Sync→Create/Start callback의 첫 CID→원문5(LocalClose Gap 보존)·기존 /tmp PG intake·commit 뒤 응답 유실→같은 outbox 재시작/receipt lookup→POST5/ACK5/중복0·repeat delivered0/usage·ledger0을 수용했다. **TEST graph/peer는 actual allocation/fence/GPU/정산 증거가 아니다.** 최종 관련11파일 **453 수집/실행/통과**·신규63·JUnit156.301초·동일 source·fail/error/skip0·경고2·452 literal ID+기존 random UUID4 parameter1 계약 대응이다. 전체584파일 **16,875 수집만/전수 실행0**이다. 예비94/1·94/1setup·95/source-drift441 합산0이다.
+
+actual GET/TLS/RO helper/native DB TLS READ ONLY는 같은 v580/Ready13/제품4/Secret/a33/payload708·native source8 revision1·원문/키/파일·두pilot/Unknown hold180 보호·observation source/session/batch/archive/group/계량/정산/usage/ledger0을 유지했다. 새코드 미설치·observer/Pod/권한/host/key/epoch/GPU/DB 쓰기0이다. 새 /tmp PG 종료·SQL/lock63/원본11/frozen45/native70/서명·기존source1539 중 factory1외/신규 module·TEST2/현재1541·직전53증거/private10,021 보존·35DB 접촉0이다.
+
+**다음 개발·시험:** 같은 설치/native source8의 필요한 prospective parser/stage 보정을 coherent offline 공급→producer/build가 실제 바뀔 때만 same-ID CAS·옛 이력 보존→예약 전 original custody·공식 같은 설치 admission/member→prospective observer/publisher Ready→first Create/Start/GPU·actual raw/headACK/재전송/current→독립 반환/기존 비영 정산·다중 노드→same P2/P3/RC/최종 전수다. 옛 ELF/payload 재표시/hotpatch·별도 설치/scope/source ID 반복·역사 backfill·선택 확대·동일 승인 질의0·**첫 배포판 미완료**다.
+
+# v0.584 이력 — NRI 사전 node pin 보정·최초 관측 순서 확인
 
 [구현·시작 순서·경계](nri-prior-node-pin-v0584.md)/[검증](../evidence/nri-prior-node-pin-v0584-2026-10-12.json). 기준 `33b0bb5` / schema062. NRI snapshot의 workstation1 고정을 제거하고 **사전 expected node name/UID/boot/runtime 필수·현재 exact 대조·graph 내 선택·Pod 정확히2개**를 구현했다. pin 자동 채택/생략 fallback0·기존 Available/Running/Ready/CID·signed bundle/wire·중앙 회계 유지다. 기존 도구는 rank 중 `--nri-node`·별도 preflight pin을 사용하며 workload binding wire는 변경하지 않는다.
 

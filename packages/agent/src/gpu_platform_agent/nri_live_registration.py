@@ -18,6 +18,7 @@ from gpu_platform_evidence import canonical, digest, generate
 from gpu_platform_evidence.observation import registration
 
 CONTRACT = "gpu-platform-nri-live-lws-binding/v1"
+PROSPECTIVE_CONTRACT = "gpu-platform-nri-prospective-lws-binding/v1"
 DNS_LABEL = re.compile(r"[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\Z")
 PRINCIPAL = re.compile(
     r"system:serviceaccount:([a-z0-9](?:[a-z0-9.-]{0,251}[a-z0-9])?):"
@@ -111,10 +112,17 @@ def validate_live_source_bundle(binding_raw, registration_raw, private_key_raw):
         "release_verified",
         "execution_enabled",
     }
-    _check(type(binding) is dict and set(binding) == required, "InvalidLiveSourceBundle")
+    _check(type(binding) is dict, "InvalidLiveSourceBundle")
+    prospective = binding.get("contract") == PROSPECTIVE_CONTRACT
+    if prospective:
+        from gpu_platform_agent.nri_prospective_registration import validate_prospective_binding
+
+        required |= {"observation_phase", "historical_coverage"}
+        validate_prospective_binding(binding)
+    _check(set(binding) == required, "InvalidLiveSourceBundle")
     source = registered["registration"]
     _check(
-        binding["contract"] == CONTRACT
+        binding["contract"] in {CONTRACT, PROSPECTIVE_CONTRACT}
         and binding["accounting_eligible"] is False
         and binding["release_verified"] is False
         and binding["execution_enabled"] is False
@@ -369,6 +377,14 @@ def prepare_live_registration(
         "release_verified": False,
         "execution_enabled": False,
     }
+    return _seal_registration(directory, binding, build_digest, principal)
+
+
+def _seal_registration(directory, binding, build_digest, principal):
+    """Share the original exclusive private creator; no epoch repair/adoption."""
+    binding = json.loads(canonical(binding))
+    node = binding["node"]
+    runtime = node["runtime"].split("containerd://", 1)
     private, public = generate()
     registered = {
         "registration": {
@@ -380,7 +396,7 @@ def prepare_live_registration(
             "public_key": public,
             "principal": principal,
             "scope": {
-                "cluster_uid": cluster_uid,
+                "cluster_uid": binding["cluster_uid"],
                 "node_uid": node["uid"],
                 "boot_id": node["boot_id"],
             },
@@ -389,7 +405,7 @@ def prepare_live_registration(
             "capabilities": ["runtime_events"],
             "revoked": False,
         },
-        "pod_uids": sorted(pod["uid"] for pod in normalised),
+        "pod_uids": sorted(pod["uid"] for pod in binding["pods"]),
         "runtime_name": "containerd",
         "runtime_version": runtime[1],
     }

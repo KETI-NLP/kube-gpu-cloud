@@ -1,6 +1,14 @@
 # 05 — 개발·시험·빌드·증거 기록 실행 안내
 
-## v0.584 현재 — NRI 사전 node pin·실제 source8 읽기 보존
+## v0.585 현재 — prospective/CID callback/기존 ACK·재시작 회귀
+
+[계약·CLI·시험 수준](../../design/nri-prospective-source-v0585.md)/[검증](../../evidence/nri-prospective-source-v0585-2026-10-12.json). 신규63은 두 node prospective scope/CID없음/false권위·graph/status/type/drift 거절·FIRST 경쟁/partial 보존·stage exact 재개방·CLI check/prepare·TEST callback Create/Start의 첫 CID와 기존 intake raw5/ACK 유실·restart/lookup/POST5·중복0을 검증한다. 기존 strict live/source profile/wire/중앙 회계를 유지한다.
+
+최종 관련11파일 **453 수집/실행/통과**·JUnit156.301초·동일 source·failure/error/skip0·경고2다. collection/JUnit452 literal ID 동일+기존 random UUID4 epoch case1 계약 대응을 구분한다. 전체584파일 **16,875 수집만/전수 실행0**이다. 예비94/TEST기대1·94/fixture setup1·집중95·source drift441은 보존하며 최종 합산0이다. 새 /tmp PG 종료·보존35DB 접촉0이다.
+
+actual GET/TLS/RO helper/DB TLS READ ONLY는 제품4/Ready13/scope11/native source8 revision1/원문·키·파일/Unknown 보호·observation 원문/ACK/GPU/정산0을 유지했다. 새 observer/Pod/host/키/epoch/권한/DB 쓰기0·미설치다. 다음은 필요한 coherent 보정 공급/조건부 same-ID build CAS→original custody/같은 설치 actual admission/member/prospective observer Ready→first GPU/raw/headACK/current·독립 반환/기존 정산→P2/P3/RC/최종 전수다. fixture를 물리 권위로 쓰지 않는다.
+
+## v0.584 이력 — NRI 사전 node pin·실제 source8 읽기 보존
 
 [계약·시작 순서](../../design/nri-prior-node-pin-v0584.md)/[검증](../../evidence/nri-prior-node-pin-v0584-2026-10-12.json). 두 node 선택/사전 UID·boot/runtime→current snapshot/private bundle·변경/누락/graph 밖/Pod 수/잘못된 pin·fallback 거절 신규25를 수용했다. related NRI live/stage/relay/source check/outbox/경쟁/node binding7파일 **262 수집/실행/통과**·JUnit137.177초·동일 source/collection-JUnit exact·failure/error/skip0·경고2다. 집중44 합산0·전체583파일 **16,812 수집만/전수 실행0**이다. 새 /tmp PG 종료·보존35DB 접촉0이다.
 

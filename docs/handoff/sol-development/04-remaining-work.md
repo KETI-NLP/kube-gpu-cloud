@@ -1,6 +1,12 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
-## v0.584 현재 — NRI node 사전 pin·prospective 준비 의존성
+## v0.585 현재 — prospective source 로컬 구현·기존 원문/ACK 연결
+
+[계약·수용 수준](../../design/nri-prospective-source-v0585.md)/[검증](../../evidence/nri-prospective-source-v0585-2026-10-12.json). 별도 scheduled/Pending·실제 caller UID·사전 node pin·CID 없는 prospective/v1을 구현했다. history/물리/fence/회계/실행 false·strict live/v1 유지·기존 creator/wire/stage/outbox/intake·CLI 재사용이다. local TEST callback CID/raw5·ACK 유실/재시작/lookup·POST5/ACK5/중복0을 수용했다. 관련453 실행/통과(신규63)·전체16,875 수집만이다. actual source8/Ready13/두pilot/Unknown 보존·actual observer/raw/GPU/정산0·보정미설치다.
+
+다음 **P1-O1/O2/O3**는 같은 설치/native source8의 보정을 coherent offline 공급하고 실제 producer/build 변경시에만 기존 same-ID CAS·옛 이력을 유지하는 것이다. original custody→공식 same-install admission/actual Submitted/scheduled UID/member→prospective observer Ready→first Create/Start/GPU·actual raw/headACK/유실·재전송·재시작/current→독립 반환/기존 비영 정산·다중 노드→same P2/P3/RC/최종 전수다. hotpatch/옛 ELF 재표시·별도 설치/scope/source ID 반복·CID/과거 Start 발명·선택 확대0·**첫 배포판 미완료**다.
+
+## v0.584 이력 — NRI node 사전 pin·prospective 준비 의존성
 
 [구현·실행 순서](../../design/nri-prior-node-pin-v0584.md)/[검증](../../evidence/nri-prior-node-pin-v0584-2026-10-12.json). workstation1 고정 대신 node name/UID/boot/runtime 사전 pin을 필수로 현재 대조하고 두-rank graph 선택·exact Pod2·기존 live/CID 조건을 유지했다. 신규25·관련262 실행/통과·전체16,812 수집만이다. actual source8/Ready13/제품4/원문/키/Unknown 보호는 유지했고 actual NRI/관측 원문/GPU/정산0·보정 미설치다. 기본 mypy import3파일51오류와 target 통과를 구분한다.
 
