@@ -1,6 +1,12 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
-## v0.617 현재 — 제품 보정 공급 완료·terminal/no-Close Unknown 복구
+## v0.618 현재 — 기존 recovery 적용 불가·외부 재개 입력 필요
+
+[적용성 감사](../../design/terminal-unknown-recovery-applicability-v0618.md)/[증거](../../evidence/terminal-unknown-recovery-applicability-v0618-2026-10-12.json). 실제 Ready4/사용자 TLS/Unknown180과 native terminal2·원래 S1 journal 부재를 current RO로 재확인했다. 기존 raw Close/GPU root/CPU Owned/joint CRI/UID cleanup은 필수 입력이 없거나 적용 범위가 다르며 새 권위/환불0이다. 기존 거절 시험10/10·same source1584·문서 증분·전수0·첫 배포판 미완료다.
+
+다음은 **실제 원래 signed 복구 자료의 보관 입력** 또는 **공유 위험 격리 근거와 대상·영향이 명시된 독립 검증 수용 환경 변경 검토**다. 원본/Unknown 보존·budget/project/tenant 우회0이다. 없는 입력을 소급 생성하는 로컬 구현을 만들지 않는다. 이후 실제 P1 GPU/정산→그 동일 설치 P2/P3/RC 목표를 유지하며 마친 공급/RBAC/로컬 registry·bootstrap/auth를 반복하지 않는다.
+
+## v0.617 이력 — 제품 보정 공급 완료·terminal/no-Close Unknown 복구
 
 [실제 수용](../../design/health-candidate-pilot-acceptance-v0617.md)/[증거](../../evidence/health-candidate-pilot-acceptance-v0617-2026-10-12.json). 같은 설치의 제품 source b401f05/image616·TLS/import/ref-content/CPU/known UID 정리·CAS/Ready4/모듈SHA/사용자 API GET 수용·Unknown180/예약 보존이다. original handle74303 native2는 terminal137·재기동/FD 채택0·물리 반환 증거 아님이다. 개발617 related304/new10 통과·이번 전수/DB0·첫 배포판 미완료다.
 

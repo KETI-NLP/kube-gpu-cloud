@@ -1,6 +1,10 @@
 # GPT-5.6-Sol High 개발 인계서
 
-## v0.617 현재 — 같은 설치 image616 실제 보정 수용
+## v0.618 현재 — 지원 복구 입력 부재·재개 조건 확정
+
+[실제 감사·재개 조건](../../design/terminal-unknown-recovery-applicability-v0618.md)/[증거](../../evidence/terminal-unknown-recovery-applicability-v0618-2026-10-12.json). 제품616/Ready4·Unknown180 유지·native terminal2·원래 S1 journal 부재 current RO·기존 복구 적용 불가·거절 시험10 통과다. 새 구현/권위/회계/host 변경0·첫 배포판 미완료다. 실제 원래 signed 복구 자료 또는 공유 위험 격리를 입증할 독립 수용 환경 변경 검토가 재개 조건이며, 없는 자료를 소급하거나 완료한 준비를 반복하지 않는다.
+
+## v0.617 이력 — 같은 설치 image616 실제 보정 수용
 
 [현재 계약·다음](../../design/health-candidate-pilot-acceptance-v0617.md)/[증거](../../evidence/health-candidate-pilot-acceptance-v0617-2026-10-12.json). source b401f05/image616 실제 TLS/import/ref-content/CPU/정리·CAS/Ready4/모듈SHA/사용자 TLS GET 수용·개발617 관련304/new10 통과다. original74303 native2는 terminal137·Unknown180/예약은 유지·FD 채택/환불0이다. 이번 전수/DB0·첫 배포판 미완료다. 다음은 이 terminal/no-Close Unknown의 적격 독립 복구·실제 authority, actual P1 GPU/비영 정산→same P2/P3/RC다. 마친 공급/RBAC를 반복하지 않는다.
 

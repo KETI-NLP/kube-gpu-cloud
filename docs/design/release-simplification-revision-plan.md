@@ -1,6 +1,10 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
-## v0.617 현재 적용 — 준비물 반복 없이 실제 보정 공급·Unknown 보존
+## v0.618 현재 적용 — 존재하지 않는 복구 입력을 구현으로 조작하지 않는다
+
+[실제 적용성 감사](terminal-unknown-recovery-applicability-v0618.md)/[증거](../evidence/terminal-unknown-recovery-applicability-v0618-2026-10-12.json). current Unknown180·native terminal2·원래 S1 journal 부재와 기존 복구5경로의 필수 입력을 대조했다. 거절 시험10 통과·새 권위/회계/host 변경0이다. 단순 조건 완화/자료 소급/프로젝트 우회를 하지 않고 실제 원래 signed 복구 자료 또는 공유 위험 격리를 입증하는 수용 환경 변경 검토가 필요하다. 기존 GPU/P2/P3/RC 목표는 유지하며 공급/RBAC/완료 로컬 구현 반복으로 첫 배포판 종료를 미루지 않는다.
+
+## v0.617 이력 적용 — 준비물 반복 없이 실제 보정 공급·Unknown 보존
 
 [실제 수용](health-candidate-pilot-acceptance-v0617.md)/[증거](../evidence/health-candidate-pilot-acceptance-v0617-2026-10-12.json). 완료 후보616을 재빌드하지 않고 same-install current/TLS/import/ref-content/CPU/known UID 정리·기존 image-only CAS/Ready4로 소비했다. 설치자 검토 allowlist만 추가·관련304/new10 통과·현재 사용자 GET/Unknown180/예약·non-release 설정 보존이다. original native2 terminal137을 실제 관찰해 더 이상 live로 표시하지 않으며 재기동/FD 재채택·physical 추정0이다. 다음은 terminal/no-Close Unknown의 적격 독립 recovery·실제 P1/정산→same P2/P3/RC이며 마친 공급/RBAC 반복·소급 source/예산 우회0·첫 배포판 미완료다.
 

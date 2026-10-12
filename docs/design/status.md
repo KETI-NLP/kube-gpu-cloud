@@ -1,4 +1,12 @@
-# v0.617 현재 — health 보정 실제 공급·Ready4·원래 native terminal/Unknown 보존
+# v0.618 현재 — 기존 복구 입력 부재 확정·재개 입력 필요
+
+[복구 적용성·재개 조건](terminal-unknown-recovery-applicability-v0618.md)/[증거](../evidence/terminal-unknown-recovery-applicability-v0618-2026-10-12.json). 기준 `8fe2268`/schema062·제품 source b401f05/image616 유지다. 실제 사용자 TLS GET·Ready4·Unknown180/ExecutionUnknown6/예약·exposure block 유지, original handle74303/native2 terminal137 재확인·FD 채택/재기동0이다. 양 노드 current UID/boot/helper·RO exact native-root pin/empty·원래 S1 journal 부재를 재검사했다. raw Close/GPU root/CPU Owned/joint CRI/logical UID 복구의 필수 입력·적용 범위를 대조해 현재 지원 경로로 해제할 입력이 없음을 확인·물리/fence/회계/키/host/SQL mutation0이다.
+
+기존 거절 시험5 nodeid **10 수집/실행/통과**·경고2·fail/error/skip0·same source1584·새 /tmp PG 정리다. 최초 fixture umask 문제4pass/6setup error는 별도·합산0·이번 전수0·35DB/보호 자료/과거86증거 유지·문서/검증 증분만·첫 배포판 미완료다.
+
+**재개 조건:** 실제 원래 signed 복구 자료가 다른 보관 위치에 있는지 확인하거나, 공유 위험 격리 근거를 갖춘 독립 검증 환경으로 수용 대상 변경을 검토해야 한다. 추가 RBAC나 소급 source/fixture·404/timeout/SQL 환불·새 project/tenant 우회로 해결하지 않는다. P1 실제 GPU/독립 반환/비영 정산→그 동일 설치 P2/P3/RC/전수 목표는 유지한다. 이미 수용한 보정 공급·RBAC·완료한 로컬 구현 반복은 다음 작업이 아니다.
+
+# v0.617 이력 — health 보정 실제 공급·Ready4·원래 native terminal/Unknown 보존
 
 [실제 수용·다음 개발](health-candidate-pilot-acceptance-v0617.md)/[증거](../evidence/health-candidate-pilot-acceptance-v0617-2026-10-12.json). 기준 `13db634` / schema062·제품 source `b401f05`/image616·goal active다. 승인된 같은 설치/TLS/import/ref-content/no-hostpath CPU/원래 UID 정리를 기존 공식 도구로 수용했다. 검토된 release616만 allowlist에 연결·current CAS dry-run→Secret release/Deployment4 image 변경·Ready4/restart0/설치 모듈SHA/공식 사용자 TLS GET을 확인했다. non-release Secret/PVC/DB UID·node boot/helper·RBAC/host/source/keys/epoch 보존·Unknown180/ExecutionUnknown6/예약 active/exposure blocked·계량/release 없음 유지다.
 

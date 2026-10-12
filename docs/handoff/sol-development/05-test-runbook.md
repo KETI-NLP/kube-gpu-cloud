@@ -1,6 +1,10 @@
 # 05 — 개발·시험·빌드·증거 기록 실행 안내
 
-## v0.617 현재 — 실제 공급과 로컬 설치자 회귀 분리
+## v0.618 현재 — missing-input recovery 거절 검증
+
+[적용성](../../design/terminal-unknown-recovery-applicability-v0618.md)/[증거](../../evidence/terminal-unknown-recovery-applicability-v0618-2026-10-12.json). 기존 recovery5 nodeid/10 수집·실행·통과·fail/error/skip0·경고2·literal collection/JUnit exact·same source1584·새 /tmp PG 정리다. 초기 fixture umask077의4pass/6setup error를 보존·0700 outer fixture/정상 umask로 재실행·제품 조건 변경/합산0이다. 실제 current API/RO host 결과는 journal 부재/terminal뿐이고 물리 반환·fence 권위가 아니다. 이번 전수0·35DB 접촉0·재개 입력은 실제 signed 원본 또는 검토된 공유 위험 격리 환경이다.
+
+## v0.617 이력 — 실제 공급과 로컬 설치자 회귀 분리
 
 [계약](../../design/health-candidate-pilot-acceptance-v0617.md)/[증거](../../evidence/health-candidate-pilot-acceptance-v0617-2026-10-12.json). 최종 같은 source 관련5파일304 수집/실행/통과·신규10·JUnit8.937초/경고2·fail/error/skip0·literal exact다. sandbox293pass/11loopback PermissionError·초기 파일명 수집exit4/실행0은 별도 보존/합산0이다. 이번 전수 수집/실행/DB0·보존35DB 접촉0·과거616의17,469은 과거 수집만이다. 실제 same-install TLS/import/content/CPU/UID 정리/Ready4/모듈SHA/사용자 API·Unknown180 보존과 GPU/physical/비영 정산 미완료를 구분한다. original native2 terminal137은 반환 권위가 아니며 기존 입력 없는 recovery를 양성으로 시험하지 않는다. 다음은 적격 independent recovery·actual P1→same P2/P3/RC·고정 source 전수다.
 

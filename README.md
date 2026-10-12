@@ -2,6 +2,8 @@
 
 ## 현재 상태
 
+[v0.618](docs/design/terminal-unknown-recovery-applicability-v0618.md): 실제 current Unknown180·native terminal2·원래 S1 journal 부재로 지원 복구 입력이 없음을 확인했다. 기존 거절 시험10 통과·새 구현/권위/환불0이다. 원래 signed 자료 또는 공유 위험 격리 근거를 갖춘 독립 검증 환경 변경 검토가 재개 조건이며 첫 배포판은 미완료다.
+
 [v0.617](docs/design/health-candidate-pilot-acceptance-v0617.md): 같은 설치에 source b401f05/image616의 실제 TLS/import/content/CPU·CAS/Ready4·사용자 API 보정을 수용했다. 관련304/new10 통과·이번 전수/DB0이다. 원래 native2는 terminal137·Unknown180/예약은 유지·GPU/독립 반환/비영 정산·첫 배포판 미완료다. 다음은 해당 Unknown의 적격 독립 복구 경로이며 마친 공급/RBAC를 반복하지 않는다.
 
 후속 v0.616 offline 후보는 code commit `b401f05`의 payload709/CLI27/basic install·동일 health CPU 회귀를 통과했다. 실패615와 base/archive를 보존·클러스터 공급/rollout0이며 actual recovery/GPU/정산과 첫 배포판은 아직 미완료다.
