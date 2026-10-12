@@ -1,5 +1,9 @@
 # GPT-5.6-Sol High 개발 인계서
 
+## v0.616 현재 — source8 원문/Close 부재·snapshot 분리
+
+[실제·LOCAL 경계](../../design/unknown-source-audit-snapshot-v0616.md)/[증거](../../evidence/unknown-source-audit-snapshot-v0616-2026-10-12.json). RO pin/SQLite/TLS current 감사에서 source8r2/raw·ACK·session0/이번 host journal2 부재·committed Close 복구 입력 없음이다. 같은 handle74303/original2/Unknown180/예약 보존·종료/회계/키/epoch/새 fact0이다. source615 offline 후보 기본 payload709/CLI27 통과 뒤 추가 health CPU에서 snapshot alias를 발견·실패 후보 보존·deepcopy/신규3 보정·target import/rollout0이다. 구 source recovery172, 새 source policy136 각각 통과·합산0·전체17,469 수집만·35DB/SQL/lock/원본/frozen/native/직전84증거 보존·첫 배포판 미완료다. 다음은 같은 live handle/유한 원래 수명·no-Close Unknown의 적격 independent recovery, corrected 후보 재빌드/검증→actual P1/비영 정산→same P2/P3/RC다. raw0/404/metadata/소급 source/예산 우회로 해제하지 않는다.
+
 ## v0.615 현재 — 실제 LWS 발행·Unknown/원래 프로세스 보존
 
 [현재 실행·경계](../../design/actual-lws-health-policy-v0615.md)/[증거](../../evidence/actual-lws-health-policy-v0615-2026-10-12.json). original2에서 실제 reserve/prepare/NP CAS/route/start·LWS UID/rank Pod2/Volcano 스케줄→health stop→원래 Delete Unknown/ApiAbsent다. 현재 ExecutionUnknown6/예약 active/Unknown hold180·exposure blocked·source/report/release 없음이며 actual NRI/activation/검증 GPU/정산0이다. close는 안전 검토 거절·실행0·원래 frame2/CPU·NP를 보존했다. **live handle74303/parent828603/private root `/tmp/gp615.5UsRTz8Z`를 같은 handle로 먼저 재조회**해야 하며 파일/PID만으로 원본을 재채택하지 않는다.

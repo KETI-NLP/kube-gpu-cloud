@@ -32,18 +32,20 @@ def resource_policy_snapshot(objects):
     existing whole-snapshot/used-budget race check; this is not an allocation or
     release observation and must not count already-submitted pods a second time.
     """
-    return [
-        {
-            "apiVersion": obj["apiVersion"],
-            "kind": obj["kind"],
-            "metadata": {
-                key: obj["metadata"].get(key)
-                for key in ("name", "namespace", "uid", "labels", "annotations", "generation")
-            },
-            "spec": obj["spec"],
-        }
-        for obj in objects
-    ]
+    return copy.deepcopy(
+        [
+            {
+                "apiVersion": obj["apiVersion"],
+                "kind": obj["kind"],
+                "metadata": {
+                    key: obj["metadata"].get(key)
+                    for key in ("name", "namespace", "uid", "labels", "annotations", "generation")
+                },
+                "spec": obj["spec"],
+            }
+            for obj in objects
+        ]
+    )
 
 
 def require(condition, code="UserServingRouteChanged"):

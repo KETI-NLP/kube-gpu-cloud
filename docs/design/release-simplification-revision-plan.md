@@ -1,5 +1,9 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
+## v0.616 현재 적용 — 원문 없는 복구 거절·snapshot 값 분리
+
+[실제 감사·보정](unknown-source-audit-snapshot-v0616.md)/[증거](../evidence/unknown-source-audit-snapshot-v0616-2026-10-12.json). existing raw-copy가 새 Close를 만들지 않는 경계를 실제 source8/raw0/journal2 부재로 확인했고 Unknown·원래 수명을 보존했다. snapshot의 mutable policy alias는 offline 후보 CPU에서 재현해 deepcopy로 분리·기존 health/launch/CAS/회계 경계는 유지했다. 구 recovery172/새 policy136 합산0·failed 후보 보존·target 공급/rollout0·새 authority/SQL/계량0이다. 다음은 corrected 후보 검증과 current independent recovery→actual P1/비영 정산→same P2/P3/RC이며 no-Close를 metadata/empty history/소급 source/예산 우회로 처리하지 않는다. 첫 배포판 미완료다.
+
 ## v0.615 현재 적용 — launch와 health의 자원 경합 분리·Unknown 보존
 
 [실제·LOCAL 경계](actual-lws-health-policy-v0615.md)/[증거](../evidence/actual-lws-health-policy-v0615-2026-10-12.json). 실제 LWS/Pod 스케줄 후 health stop·Unknown180을 기록했고 API 부재/미활성화를 물리 반환으로 바꾸지 않았다. 당시 예외 code가 없으므로 정확한 원인 단정0이다. 독립 LOCAL 정상 quota RV/status false-positive를 재현해 health 정책/신원 pin으로 분리하되 최초 launch의 사용량/full 경합·current 권한/UID/CAS/회계/감사를 유지했다. closed internal code만 원자 이력에 추가·비밀/원격본문 배제·새 SQL/권위/회계0이다. related181/new15 pass·actual image586 미배포·Unknown 및 frame2/CPU·NP 보존·close 거절 우회0이다. 다음은 현재 원래 수명·실제 independent recovery 증거, 보정 실제 공급/관측 준비창→actual P1/비영 정산→same P2/P3/RC·전수다. 첫 배포판 미완료다.

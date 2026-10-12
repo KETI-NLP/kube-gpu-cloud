@@ -1,4 +1,14 @@
-# v0.615 현재 — 실제 LWS 발행/health stop·Unknown 및 원래 수명 보존
+# v0.616 현재 — 실제 source8/Close 부재 감사·snapshot alias 보정
+
+[실제 감사·후보 실패·보정](unknown-source-audit-snapshot-v0616.md)/[증거](../evidence/unknown-source-audit-snapshot-v0616-2026-10-12.json). 기준 `1dbda49` / schema062·goal active다. 같은 live handle74303/original2/Unknown hold180·예약을 유지했다. 기존 RO helper·source8 exact pin/SQLite mode=ro·전후 SHA/current own TLS로 revision2/raw·ACK·session0/이번 host journal2 부재를 확인했다. 기존 committed-Close recovery/fence/physical의 필수 입력이 없으므로 실행하지 않았다. 빈 root/404/오류/새 소급 source를 권위로 채택·Unknown 해제0이다.
+
+source615 offline wheel7/image 후보·payload709/CLI27 기본 CPU는 통과했으나 추가 health CPU에서 policy snapshot의 spec/labels/annotations alias를 발견했다. 실패 후보를 보존·import/rollout0이며 snapshot 전체를 deepcopy로 분리했다. 기존 health/current/launch/회계/권한/CAS/Unknown 경계는 유지한다. corrected candidate 재빌드/검증은 같은 증거에 이어 기록한다.
+
+**구 source615 recovery172 수집/실행/통과**, 이후 **보정 source policy136 수집/실행/통과**·신규3·두 cohort 합산0·각 same-source/literal JUnit exact·새 /tmp PG 정리다. 전체606파일 **17,469 수집만/전수 실행0**·35DB 접촉0·기존 source1582/SQL·lock63/원본11/frozen45/native70/서명/직전84증거 보존·첫 배포판 미완료다.
+
+**다음 필수 P1-O1/O2/O3:** 같은 current handle/원래 수명의 유한 sleep/token을 먼저 확인한다. no-Close/issued-before-native인 이번 Unknown의 적격 independent recovery·실제 authority 경로가 필요하며 existing raw-copy로 처리 가능하다고 주장하지 않는다. corrected candidate 전체 payload/health CPU→영향·권한 current 확인 뒤 공급, actual recovery/NRI/whole/GPU/독립 반환/기존 비영 정산·다중 노드→same P2/P3/RC·전수다. 종료 거절 우회·새 project/예산 우회·metadata/fixture 승격0이다.
+
+# v0.615 이력 — 실제 LWS 발행/health stop·Unknown 및 원래 수명 보존
 
 [실제 실행·LOCAL 보정·경계](actual-lws-health-policy-v0615.md)/[증거](../evidence/actual-lws-health-policy-v0615-2026-10-12.json). 기준 `f3d3f1d` / schema062·goal active다. 보정된 같은 namespace/Draft/NP/source8/이미지에서 새 original2·SSR2/SSAR44/GET10→기존 reserve/prepare/NP CAS/route/start를 실제 수행했다. 그룹 `ccb70706-7b36-4c0e-a22f-82bac690c263`의 LWS UID receipt와 rank Pod2/Volcano 두 node 스케줄 이벤트가 있다. health가 약1.4초 뒤 CurrentDependenciesOrRanksUnverified stop·원래 Delete Unknown→동일 명령 ApiAbsent receipt를 기록했다. sandbox2는 native 활성화 전 정상 primary의 scoped handler 미설정 오류다. 이벤트/404/미활성화를 물리 NeverAllocated/반환으로 승격0이다.
 

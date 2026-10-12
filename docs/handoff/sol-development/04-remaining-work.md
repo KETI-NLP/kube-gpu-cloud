@@ -1,5 +1,11 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
+## v0.616 현재 — 기존 raw-copy 적용 불가·현재 Unknown의 independent recovery
+
+[계약·실제 감사](../../design/unknown-source-audit-snapshot-v0616.md)/[증거](../../evidence/unknown-source-audit-snapshot-v0616-2026-10-12.json). source8 currentr2/raw·ACK·session0/이번 host journal2 부재를 RO로 확인·existing committed-Close recovery 입력 없음이다. 같은 handle74303/original2/Unknown180/예약·CPU·NP 보존·종료 거절 우회0이다. source615 offline 후보 추가 health CPU alias 실패→snapshot deepcopy/신규3 보정·failed 후보 보존/import·rollout0이다. 구 source recovery172/새 policy136 각각 통과·합산0·전체17,469 수집만·첫 배포판 미완료다.
+
+다음 P1-O1/O2/O3는 **같은 현재 handle과 유한 원래 수명·issued-before-native/no-Close Unknown의 적격 independent recovery**를 확인하는 것이다. 원문 없는 기존 copy를 복구로 표시·metadata/404/new source/backfill/새 project/예산 우회0이다. corrected 후보 전체 payload/health CPU/current 영향→actual 공급·recovery/NRI/whole/GPU/독립 반환/기존 비영 정산·다중 노드→same P2/P3/RC·전수는 미완료다.
+
 ## v0.615 현재 — 실제 발행 후 Unknown 복구가 다음 필수 gate
 
 [실제·LOCAL 수준](../../design/actual-lws-health-policy-v0615.md)/[증거](../../evidence/actual-lws-health-policy-v0615-2026-10-12.json). 같은 원래 수명2에서 기존 중앙 admission→LWS UID/Pod2/Volcano 스케줄까지 수행했으나 health stop/Delete Unknown→ApiAbsent·ExecutionUnknown6/active reservation/Unknown hold180·exposure blocked다. 원래 activation/frontend/NRI/검증 GPU/정산0·close 안전 검토 거절/실행0·frame/CPU·NP 보존이다. live tool74303/parent828603/root `/tmp/gp615.5UsRTz8Z`의 **같은 current handle**을 먼저 관찰한다. 파일/PID만으로 FD 채택·Unknown 환불/새 예약·budget/project 우회0이다.

@@ -115,3 +115,16 @@ def test_policy_snapshot_is_not_resource_status_evidence():
     quota["status"]["used"] = copy.deepcopy(quota["spec"]["hard"])
     quota["metadata"]["resourceVersion"] = "99"
     assert resource_policy_snapshot([quota, limits]) == before
+
+
+@pytest.mark.parametrize("field", ["spec", "labels", "annotations"])
+def test_policy_snapshot_detaches_mutable_input_fields(field):
+    *_, quota, limits = case()
+    before = resource_policy_snapshot([quota, limits])
+    preserved = copy.deepcopy(before)
+    if field == "spec":
+        quota["spec"]["hard"]["pods"] = "999"
+    else:
+        quota["metadata"][field]["additional.test/key"] = "changed"
+    assert before == preserved
+    assert resource_policy_snapshot([quota, limits]) != before
