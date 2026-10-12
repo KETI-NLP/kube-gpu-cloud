@@ -2,7 +2,7 @@
 
 ## 현재 읽기 기준
 
-[최신 status](../../design/status.md)와 [04 남은 필수 티켓](04-remaining-work.md)을 우선한다. v0.591은 paired NRI 신원/관측창 구현·관련306·기존 budget/quota 확인이며 policy 변경 특정 승인이 대기 중이다. 같은 v580/Ready13/API586/a762/source8r2·ARM image588/parent를 재사용하며 actual NRI/GPU/정산은 아직 아니다. 아래 인계 이력의 과거 다음 작업을 반복하지 않는다.
+[최신 status](../../design/status.md)와 [04 남은 필수 티켓](04-remaining-work.md)을 우선한다. v0.592는 기존 공식 준비 CLI의 실제 help6/TLS GET4·관련134 수용이며 제품 소스/정책은 유지·같은 특정 승인이 대기 중이다. 같은 v580/Ready13/API586/a762/source8r2·ARM image588/parent/v591 node profile을 재사용하며 actual NRI/GPU/정산은 아직 아니다. 아래 인계 이력의 과거 다음 작업을 반복하지 않는다.
 
 ## v0.571 이력 — 정리·원본 수명 보정의 양 노드 실제 공급
 

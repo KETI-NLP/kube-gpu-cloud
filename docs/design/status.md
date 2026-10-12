@@ -1,4 +1,12 @@
-# v0.591 현재 — 두 노드 NRI 계정/관측창 구현·특정 정책 승인 대기
+# v0.592 현재 — 공식 CLI 준비 경로 수용·정책 변경 승인은 계속 대기
+
+[기존 CLI 기반 절차](official-user-serving-cli-preparation-v0592.md)/[검증](../evidence/official-user-serving-cli-preparation-v0592-2026-10-12.json). 기준 `c9af3b5` / schema062. 중복 준비 도구를 추가하지 않고 기존 policy 게시/Draft/placement/check/preflight/prepare의 installed help6·원래 API UID/image·같은 CLI pinned TLS GET4를 수용했다. policy1/Draft0/기존 account1M/사용자 quota를 확인했고 private devshm token leaf 제거·새 token/쓰기/권한/host/GPU/DB 변경0이다. v591 자동 검토 거절을 우회하지 않았다.
+
+제품 소스1547 불변·관련7 **134 수집/실행/통과**·literal JUnit exact·failure/error/skip0·경고2·새 /tmp PG 종료/35DB 접촉0이다. 전수는 이번 수집/실행0이며 직전 동일소스16,988/588 수집을 보존했다. SQL/lock63/원본11/frozen45/native70/서명·직전60증거/private11,983 유지다. 실제 same-install 정책 게시/사용자 실행/NRI/GPU/정산 수용은 아니다.
+
+**다음:** 이전 요청과 같은 특정 policy1→2(docker.io/AMD+ARM/scope 이하 만료)/첫 Draft·placement 승인을 기다린다. 승인 후 검증한 기존 공식 CLI와 same-install/source/image/parent를 재사용하고 예약 전 original custody/원복→actual member·observer Ready→GPU/raw/headACK/재전송/current·독립 반환/기존 정산·다중 노드→P2/P3/RC/전수다. 새로운 선택 기능/예산 설정/프로젝트 우회0·**첫 배포판 미완료/goal active**다. 승인 조건의 두 번째 turn이며 독립 진척이 있어 blocked threshold가 아니다.
+
+# v0.591 이력 — 두 노드 NRI 계정/관측창 구현·특정 정책 승인 대기
 
 [계약·초기 구성 판단 정정·차단 범위](nri-node-scoped-identity-v0591.md)/[검증](../evidence/nri-node-scoped-identity-v0591-2026-10-12.json). 기준 `c8396b2` / schema062. shared SA 충돌을 TEST 재현하고 명시 node-observer-v2/receipt2의 node-UID별 principal/SA·동일 GET-only 역할·원래 journal 재개/다른 source 안전 정리를 구현했다. 첫60초 LWS용 관측100/Pod150만 고정·stage60/Ready20/gate5/token600/같은 socket 복원 유지·원래 Gap/authority false다. legacy v1 artifact8 bytes/verify 동일·package/image 재공급0이다.
 

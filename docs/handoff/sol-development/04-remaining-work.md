@@ -1,6 +1,10 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
-## v0.591 현재 — paired NRI 신원/시간 구현·정책 변경 승인 대기
+## v0.592 현재 — 공식 준비 CLI 확인·동일 특정 승인 대기
+
+[준비 runbook](../../design/official-user-serving-cli-preparation-v0592.md)/[검증](../../evidence/official-user-serving-cli-preparation-v0592-2026-10-12.json). existing installed help6/TLS GET4·local related134를 수용했고 개인 mutation driver/새 준비 도구를 추가하지 않았다. product source1547/권한/예산/정책/host/DB 변경0·actual NRI/GPU/정산0이다. 다음은 v591과 같은 policy1→2/첫 Draft·placement 승인 후 공식 CLI→original custody·actual member/observer→GPU/raw/headACK/기존 정산/다중 노드→same P2/P3/RC/전수다. 이미 있는 quota/Credit/명령을 다시 구현하지 않는다.
+
+## v0.591 이력 — paired NRI 신원/시간 구현·정책 변경 승인 대기
 
 [설계·정정·미완료](../../design/nri-node-scoped-identity-v0591.md)/[검증](../../evidence/nri-node-scoped-identity-v0591-2026-10-12.json). node-scoped receipt2/GET-only/두 source 원래 journal·100초/150초·legacy8 동일을 구현했다. 관련306/신규17·전체16,988 수집만·actual 신규 NRI/GPU/정산0이다. 개인 Credit 숨김과 관리자 quota 범위를 부재로 해석한 것을 정정했고 실제 기존1M/사용자 quota/가격을 확인·변경0이다.
 

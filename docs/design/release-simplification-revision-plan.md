@@ -1,6 +1,10 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
-## v0.591 현재 적용 — paired 충돌/필수60초 창만 보정·불필요 예산 변경0
+## v0.592 현재 적용 — 중복 도구 대신 설치된 공식 CLI 재사용
+
+[준비 경로](official-user-serving-cli-preparation-v0592.md)/[검증](../evidence/official-user-serving-cli-preparation-v0592-2026-10-12.json). 이미 존재한 metadata 준비 CLI help6/actual TLS GET4·관련134를 검증해 private mutation driver 대신 공식 경로를 runbook으로 연결했다. 새 제품 도구/코드·정책/권한/예산/host 변경0이다. 승인 대기 쓰기를 우회하지 않고 같은 특정 승인을 기다리며, 이후 기존 same-install original custody/member·NRI/GPU/중앙 정산→P2/P3/RC를 진행한다.
+
+## v0.591 이력 적용 — paired 충돌/필수60초 창만 보정·불필요 예산 변경0
 
 [버전 계약·정정·승인 차단](nri-node-scoped-identity-v0591.md)/[검증](../evidence/nri-node-scoped-identity-v0591-2026-10-12.json). shared 계정 자동 채택/권한 union 대신 닫힌 node-UID 계정 receipt2·100초 관측/150초 Pod를 구현하고 기존8 artifact/Gap·socket 복원을 유지했다. related306/전체16,988 수집만이다. 숨김 Credit/조회 주체별 quota를 재확인해 이미 정상인 예산을 다시 설정하지 않았다. 정책범위 변경은 자동 검토가 프로세스 전에 거절했고 특정 승인을 기다리며, 그 외 로컬 구현/회귀는 완료했다. 다음은 승인된 same-install actual member/observer/GPU/기존 정산→P2/P3/RC다.
 

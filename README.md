@@ -2,7 +2,7 @@
 
 ## 현재 상태
 
-개발 최신 상태는 [status](docs/design/status.md)와 [남은 필수 티켓](docs/handoff/sol-development/04-remaining-work.md)을 우선한다. v0.591은 paired NRI 신원/관측창 구현이며 실제 정책 변경의 특정 승인 대기다. 제품 API/worker는 imagev0.586/source25ea357·ARM observer는588다. 실제 GPU/관측/정산 및 첫 배포판 수용과 구분한다. 아래 과거의 다음 작업을 다시 착수점으로 사용하지 않는다.
+개발 최신 상태는 [status](docs/design/status.md)와 [남은 필수 티켓](docs/handoff/sol-development/04-remaining-work.md)을 우선한다. v0.592는 existing 공식 CLI 준비 경로 검증이며 제품 코드/정책은 유지·같은 특정 승인 대기다. 제품 API/worker는 imagev0.586/source25ea357·ARM observer는588다. 실제 GPU/관측/정산 및 첫 배포판 수용과 구분한다. 아래 과거의 다음 작업을 다시 착수점으로 사용하지 않는다.
 
 ## v0.578 이력 — 실제 authority 입력 가능성·예산 preflight
 

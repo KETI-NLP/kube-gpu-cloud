@@ -1,6 +1,10 @@
 # 05 — 개발·시험·빌드·증거 기록 실행 안내
 
-## v0.591 현재 — paired source/신원/관측창·기존 Gap 회귀
+## v0.592 현재 — 기존 공식 CLI/placement/TLS/credential 회귀
+
+[공식 절차·수용 구분](../../design/official-user-serving-cli-preparation-v0592.md)/[검증](../../evidence/official-user-serving-cli-preparation-v0592-2026-10-12.json). related7 **134 수집/실행/통과**·same source1547/literal JUnit exact·failure/error/skip0·경고2·새 /tmp PG 종료/35DB 접촉0이다. 이번 전수 수집/실행0·직전 동일소스16,988/588 수집을 재표시하지 않고 보존했다. 실제 help6/TLS GET4와 fixture CLI/DB·합성 resolver는 서로 다르며 실제 first user journey/GPU/정산 미수용이다. 다음은 같은 특정 승인 뒤 공식 준비 CLI·original custody/actual member/observer→P1 actual→P2/P3/RC/전수다.
+
+## v0.591 이력 — paired source/신원/관측창·기존 Gap 회귀
 
 [수용 수준·실패](../../design/nri-node-scoped-identity-v0591.md)/[검증](../../evidence/nri-node-scoped-identity-v0591-2026-10-12.json). 최종 related10 **306 수집/실행/통과**, 신규17·failure/error/skip0·경고2·source1547·305 literal+기존 epoch UUID4 TEST1이다. 전체588파일 **16,988 수집만/전수 실행0**·예비83/1·84·70/14·88 합산0이다. v1 bytes8/verify 유지·v2 충돌분리/GET 유실/reopen/다른 source UID 보호·100초/150초/LocalClose Gap·legacy report 재표시 거절을 시험했다. 새 /tmp PG 종료·35DB 접촉0이다.
 
