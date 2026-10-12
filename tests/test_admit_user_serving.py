@@ -173,7 +173,11 @@ class Journey:
         if self.before:
             self.before(request)
         reply = self.web.request(
-            request.method, request.url.path, headers=dict(request.headers), content=request.content
+            request.method,
+            request.url.path
+            + ("?" + request.url.query.decode("ascii") if request.url.query else ""),
+            headers=dict(request.headers),
+            content=request.content,
         )
         if request.method == "POST" and self.lose and request.url.path.endswith(self.lose):
             raise httpx.ReadError("synthetic lost response after server commit", request=request)
@@ -370,6 +374,129 @@ def test_budget_preview_response_loss_and_restart_have_no_mutation(h, journey):
     assert protected(h) == before
 
 
+@pytest.mark.parametrize("status", [403, 404])
+def test_catalog_own_dependency_unavailable_stops_before_reservation(h, journey, status):
+    from test_user_serving_unknown_recovery_audit import protected
+
+    before = protected(h)
+    original = journey.case[2].request
+
+    def missing(method, path, body=None):
+        if method == "GET" and path == "/api/v1/namespaces/kube-system":
+            return status, {}
+        return original(method, path, body)
+
+    journey.case[2].request = missing
+    with pytest.raises(ApiError, match="ServingScopeUnavailable"):
+        journey.run()
+    assert protected(h) == before and not posts(journey) and not journey.network_calls
+    stopped = json.loads((journey.output / "stopped.json").read_bytes())
+    assert stopped == {
+        "stage": "placement-preflight",
+        "automatic_retry": False,
+        "automatic_release": False,
+        "http_status": 503,
+        "problem_code": "ServingScopeUnavailable",
+    }
+    calls = list(journey.calls)
+    with pytest.raises(FileExistsError):
+        journey.run()
+    assert journey.calls == calls and protected(h) == before
+
+
+@pytest.mark.parametrize(
+    "fault",
+    [
+        "deployment_id",
+        "profile_id",
+        "deployment_revision",
+        "placement_generation",
+        "expected_reserved_revision",
+        "bool-revision",
+        "bool-generation",
+        "bool-expected-revision",
+        "placement_dependencies_observed",
+        "reservation_created",
+        "execution_enabled",
+        "admission_authorized",
+    ],
+)
+def test_placement_observation_mismatch_or_authority_promotion_has_no_effect(h, journey, fault):
+    from test_user_serving_unknown_recovery_audit import protected
+
+    before = protected(h)
+    original = journey.operator.check_user_serving_placement
+
+    def changed(*args):
+        value = original(*args)
+        if fault in {"deployment_id", "profile_id"}:
+            value[fault] = str(uuid4())
+        elif fault in {"deployment_revision", "placement_generation", "expected_reserved_revision"}:
+            value[fault] += 1
+        elif fault.startswith("bool-"):
+            value[
+                {
+                    "bool-revision": "deployment_revision",
+                    "bool-generation": "placement_generation",
+                    "bool-expected-revision": "expected_reserved_revision",
+                }[fault]
+            ] = True
+        else:
+            value[fault] = not value[fault]
+        return value
+
+    journey.operator.check_user_serving_placement = changed
+    with pytest.raises(ValueError):
+        journey.run()
+    assert protected(h) == before and not posts(journey) and not journey.network_calls
+    assert (
+        json.loads((journey.output / "stopped.json").read_bytes())["stage"] == "placement-preflight"
+    )
+
+
+def test_placement_observation_response_loss_stops_and_restart_never_reserves(h, journey):
+    from test_user_serving_unknown_recovery_audit import protected
+
+    before = protected(h)
+    original = journey.operator.check_user_serving_placement
+
+    def lost(*args):
+        original(*args)
+        raise httpx.ReadError("synthetic GET reply loss")
+
+    journey.operator.check_user_serving_placement = lost
+    with pytest.raises(httpx.ReadError):
+        journey.run()
+    assert protected(h) == before and not posts(journey) and not journey.network_calls
+    calls = list(journey.calls)
+    with pytest.raises(FileExistsError):
+        journey.run()
+    assert journey.calls == calls and protected(h) == before
+
+
+def test_placement_positive_observation_does_not_bypass_later_prepare_dependency_drift(h, journey):
+    changed = False
+
+    def drift(request):
+        nonlocal changed
+        if request.method == "POST" and request.url.path.endswith(":prepare"):
+            assert not changed
+            changed = True
+            node = next(o for o in journey.case[2].objects.values() if o.get("kind") == "Node")
+            node["metadata"]["uid"] = str(uuid4())
+
+    journey.before = drift
+    with pytest.raises(ApiError):
+        journey.run()
+    assert changed and len(posts(journey)) == 2
+    observed = json.loads((journey.output / "placement-preflight.json").read_bytes())
+    assert observed["placement_dependencies_observed"] and not observed["admission_authorized"]
+    assert not query(h, "SELECT * FROM control.serving_groups")
+    assert query(h, "SELECT * FROM control.credit_holds WHERE state='Held'")
+    assert not query(h, "SELECT * FROM control.usage_intervals")
+    assert not any(m == "PATCH" for m, _ in journey.network_calls)
+
+
 @pytest.mark.parametrize("stage", [":reserve", ":prepare", "/route", ":start"])
 def test_response_loss_stops_same_keys_and_restart_never_resends(h, journey, stage, tmp_path):
     journey.lose = stage
@@ -521,16 +648,17 @@ def test_webhook_namespace_preflight_rejects_before_any_reservation(h, journey, 
             w["rules"][0]["operations"] = ["UPDATE"]
         if change != "hash":
             pin["webhooks_sha256"] = hashlib.sha256(canonical(webhook["webhooks"])).hexdigest()
-    with pytest.raises(ValueError):
+    with pytest.raises(ApiError if change == "namespace-uid" else ValueError):
         journey.run()
     assert not posts(journey)
     assert not query(h, "SELECT * FROM control.credit_holds")
     assert not query(h, "SELECT * FROM control.serving_groups")
     stopped = json.loads((journey.output / "stopped.json").read_bytes())
     assert stopped == {
-        "stage": "webhook-preflight",
+        "stage": "placement-preflight" if change == "namespace-uid" else "webhook-preflight",
         "automatic_retry": False,
         "automatic_release": False,
+        **({"http_status": 409} if change == "namespace-uid" else {}),
     }
 
 

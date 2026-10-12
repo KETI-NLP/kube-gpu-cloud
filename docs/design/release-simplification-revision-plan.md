@@ -1,6 +1,10 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
-## v0.593 현재 적용 — 공식 metadata 실제 게시·revision 혼동 제거
+## v0.594 현재 적용 — known catalog 거절은 reserve 전에·관측과 실행 분리
+
+[구현·실패 검증](user-serving-catalog-pre-reservation-v0594.md)/[검증](../evidence/user-serving-catalog-pre-reservation-v0594-2026-10-12.json). 기존 first-admission에 이미 있는 non-binding placement GET을 reserve 앞에 연결해 active 등록·관리자 GET을 catalog 자체 GET 권한으로 오인하지 않는다. 새 정책/권위/회계/permission/endpoint·30초 연장0·positive 뒤 prepare/worker/native 각 current 재심사 유지다. TEST query 누락을 보정·related178/신규16 통과·전체17,006 수집만·actual RO503/예약0이다. 같은 RBAC10 특정 승인 뒤 기존 plan/current·같은 metadata/설치·original custody/member/observer·P1 actual→same P2/P3/RC/전수다. 대기 권한을 우회하거나 승인 없는 grant를 만들지 않는다.
+
+## v0.593 이력 적용 — 공식 metadata 실제 게시·revision 혼동 제거
 
 [실제 등록·새 승인 경계](official-user-serving-foundation-v0593.md)/[검증](../evidence/official-user-serving-foundation-v0593-2026-10-12.json). 이전 정책 승인 대기를 해소해 기존 installed gpuctl로 policy2/Draft1/placement1을 게시했다. profile expected Reserved2와 current Draft1/registry generation0→1의 구분만 help/TEST2에 명시·검증/회계 조건 완화0이다. 실제 own projected route SA GET20=403의 권한 누락은 기존 canonical catalog/current owner plan으로 준비·새 권한 정책을 만들지 않았다. RBAC10 execute는 정확한 영속 권한 승인 부재로 실행 전 거절되어 우회0·grant0이다.
 

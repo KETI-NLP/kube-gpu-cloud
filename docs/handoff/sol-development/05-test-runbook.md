@@ -1,6 +1,10 @@
 # 05 — 개발·시험·빌드·증거 기록 실행 안내
 
-## v0.593 현재 — 실제 공식 metadata와 no-reserve revision 회귀
+## v0.594 현재 — no-reserve catalog gate·query 전송·후속 현재성 회귀
+
+[실패·증거 수준](../../design/user-serving-catalog-pre-reservation-v0594.md)/[검증](../../evidence/user-serving-catalog-pre-reservation-v0594-2026-10-12.json). 최종8파일 **178 수집/실행/통과**·신규16·same source1547·literal JUnit exact·failure/error/skip0·경고2다. 전체588파일 **17,006 수집만/전수 실행0**·새 /tmp PG 제거/35DB 접촉0이다. 초기focused77(34pass/43fail)·related178(135pass/43fail/source drift)·query 보정 뒤24pass(format drift)는 합산하지 않는다. TEST 어댑터의 generation query 누락만 보정·server 검증 완화0이다. catalog403/404/변조/GET 유실/no-resend restart·positive 뒤prepare drift/Held 보존·기존 권한/CAS/Unknown·30초/TLS를 검증했다. actual helper GET503/예약0과 synthetic 양성을 구분한다. 다음은 같은 RBAC 승인→actual P1→same P2/P3/RC/전수다.
+
+## v0.593 이력 — 실제 공식 metadata와 no-reserve revision 회귀
 
 [계약·실패·다음 시험](../../design/official-user-serving-foundation-v0593.md)/[검증](../../evidence/official-user-serving-foundation-v0593-2026-10-12.json). same source1547 관련12파일 **239 수집/실행/통과**(188+51 disjoint/literal JUnit exact·신규2·failure/error/skip0·경고 각각2)·전수588파일 **16,990 수집만/전수 실행0**·새 /tmp PG 제거/35DB 접촉0이다. 실제 installed policy2/Draft1/placement1 게시와 actual route subject GET20=403을 로컬 합성 cluster 양성과 구분한다. canonical RBAC10 plan 준비만/실제 grant0·NRI/GPU/정산0이다. 다음은 같은 특정 권한 승인→actual dependency-check·original custody/member/observer→P1 실제→P2/P3/RC/전수다.
 

@@ -1,4 +1,14 @@
-# v0.593 현재 — 정책·첫 Draft·배치 실제 등록, catalog 자격10 설치 승인 대기
+# v0.594 현재 — catalog 의존성 거절을 첫 예약 앞으로 연결
+
+[구현·실패/경쟁·실제 경계](user-serving-catalog-pre-reservation-v0594.md)/[검증](../evidence/user-serving-catalog-pre-reservation-v0594-2026-10-12.json). 기준 `b3bd557` / schema062. 기존 first-admission이 placement active만 보고 예약한 뒤 prepare에서 catalog 권한 누락을 확인하는 경로를 보정했다. 기존 non-binding GET을 budget 다음/webhook·reserve 전에 연결·ID/revision/generation/expected Reserved와 authority false 대조·기존 prepare/worker/native 재검사·30초·원래 transcript/멱등/회계 유지다. 새 endpoint/SQL/권한/회계기0이다.
+
+같은 API586/source25ea의 GET-only interface에서 검토 helper source를 메모리로 대조해 **실제503·intent1/관측0·원래 Draft1·예약0**을 확인했다. package 설치가 아니며 RBAC10 요청 재발행/우회·token 갱신·제품/host/NRI/GPU/SQL 변경0이다. 제품4/Secret/PVC/DB UID·Ready13 scope11/source8r2/595SHA·중앙 raw/group/usage/ledger0·policy2/Draft1/placement1은 유지한다.
+
+최종 same source1547 관련8 **178 수집/실행/통과**·신규16·literal JUnit exact·failure/error/skip0·경고2·전체588파일 **17,006 수집만/실행0**·새 /tmp PG 제거/35DB 접촉0이다. 초기focused34pass/43fail·related135pass/43fail은 TEST query 누락422이고 전송만 보정했다. 예비24는 format source drift·합산0이다. SQL/lock63/원본11/frozen45/native70/서명·직전62증거/private12,146 유지다.
+
+**다음:** v593과 같은 canonical catalog RBAC10 특정 승인→기존 plan/current execute·actual own GET/SSAR/placement-check→같은 Draft·수정 operator script·예약 전 original custody/원복·actual member/node-observer-v2 Ready→GPU/raw/headACK/재전송/current·독립 반환/기존 비영 정산·다중 노드→same P2/P3/RC/전수다. 준비/공급 완료 반복0·같은 승인 차단 두 번째 turn/독립 필수 결함 보정 진척·goal active·**첫 배포판 미완료**다.
+
+# v0.593 이력 — 정책·첫 Draft·배치 실제 등록, catalog 자격10 설치 승인 대기
 
 [실제 등록·revision 계약·권한 원인](official-user-serving-foundation-v0593.md)/[검증](../evidence/official-user-serving-foundation-v0593-2026-10-12.json). 기준 `4d6c1c8` / schema062. 이번 사용자 승인으로 policy CAS1→2(docker.io/AMD+ARM/같은 scope 이하 만료)·첫 Draft1·placement generation1/profile Reserved revision2를 **기존 installed gpuctl/pinned TLS로 실제 게시**했다. CLI 도움말/신규 TEST2에서 registry generation·현재 deployment·expected Reserved revision을 구분했고 검증/권위·회계 조건은 유지했다. 제품은 source25ea357/image586·ARM observer588이며 개발593 보정 설치/재빌드0이다.
 

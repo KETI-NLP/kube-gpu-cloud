@@ -1,6 +1,10 @@
 # 06 — 환경·보존·실제 시험·장애 복구 인계
 
-## v0.593 현재 — 같은 설치의 실제 metadata·자격/전송 실패 보존
+## v0.594 현재 — 실제 RO pre-reserve 거절·원래 설치 유지
+
+[현재 재개 범위](../../design/user-serving-catalog-pre-reservation-v0594.md)/[검증](../../evidence/user-serving-catalog-pre-reservation-v0594-2026-10-12.json). same v580/API586/source25ea/ARM588/a762/source8r2/595SHA/Ready13·policy2/Draft1/placement1 유지다. 기존 token/TLS·원래 API UID의 GET-only interface로 current helper source만 메모리 대조해503·예약0을 확인·새 issuer/token/RBAC 요청/host/GPU/SQL/35DB 접촉0이다. prepared catalog plan은 특정 승인 전 execute하지 않는다. local178 통과/전체17,006 수집만·초기 TEST query 누락/format drift 자료/원문·SQL/lock/원본/frozen/native/서명은 보존한다. 승인 후 동일 설치/원래 plan/current 권한·UID→original custody·actual member/observer를 재개하며 완료 metadata/공급을 반복하지 않는다.
+
+## v0.593 이력 — 같은 설치의 실제 metadata·자격/전송 실패 보존
 
 [현재 환경·정확한 재개](../../design/official-user-serving-foundation-v0593.md)/[검증](../../evidence/official-user-serving-foundation-v0593-2026-10-12.json). same v580/API586/source25ea·ARM588/a762/source8r2/Ready13·원래595SHA 유지, policy2/Draft1/placement1은 게시 완료다. 긴 exec URI414·기존1h token 만료401·profile revision1 거절409·actual catalog GET20=403을 보존했다. 시험키 갱신은 원본 official renderer 생성/SHA/0600 근거를 읽기 전용 확인해 동일 작업 재검토 허용 후 수행·우회0/값출력0이다.
 

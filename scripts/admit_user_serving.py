@@ -111,6 +111,39 @@ def bind_route(group, draft, policy, route_pins, *, now):
     ).model_dump(mode="json")
 
 
+def check_placement(operator, deployment_id, profile_id, revision, placement, save):
+    """Use the existing non-binding catalog GET before the first reservation."""
+    generation = placement["generation"]
+    check(type(generation) is int and 1 <= generation <= 2**63 - 1)
+    save(
+        "placement-preflight-intent",
+        {
+            "deployment_id": deployment_id,
+            "profile_id": profile_id,
+            "deployment_revision": revision,
+            "placement_generation": generation,
+        },
+    )
+    observed = operator.check_user_serving_placement(
+        deployment_id, profile_id, revision, generation
+    )
+    save("placement-preflight", observed)
+    check(
+        observed["deployment_id"] == deployment_id
+        and observed["profile_id"] == profile_id
+        and type(observed["deployment_revision"]) is int
+        and observed["deployment_revision"] == revision
+        and type(observed["placement_generation"]) is int
+        and observed["placement_generation"] == generation
+        and type(observed["expected_reserved_revision"]) is int
+        and observed["expected_reserved_revision"] == revision + 1
+        and observed["placement_dependencies_observed"] is True
+        and observed["reservation_created"] is False
+        and observed["execution_enabled"] is False
+        and observed["admission_authorized"] is False
+    )
+
+
 def check_webhook_namespace(api, runtime, route_pins, save):
     """Read-only known namespace/rules gate BEFORE reserving anything.
 
@@ -326,6 +359,12 @@ def admit(
         placement = operator.user_serving_placement(deployment_id, profile_id)
         check(placement["profile_id"] == profile_id and placement["deployment_id"] == deployment_id)
         check(placement["active"] is True)
+        # Read the registered catalog's OWN current dependencies before the
+        # first reservation. Operator Kubernetes access is not catalog access.
+        # This observation is neither a lease nor a cached admission receipt;
+        # reserve/prepare/worker/native still recheck their current conditions.
+        stage = "placement-preflight"
+        check_placement(operator, deployment_id, profile_id, revision, placement, save)
         stage = "webhook-preflight"
         check_webhook_namespace(network, placement["profile"]["runtime"], route_pins, save)
         save(
@@ -413,6 +452,8 @@ def admit(
                 "UserServingRouteExpired",
                 "UserServingAlreadyStarted",
                 "UserServingCatalogUnavailable",
+                "ServingScopeUnavailable",
+                "UserServingPlacementUnavailable",
                 "RevisionMismatch",
                 "PermissionRevoked",
             }:

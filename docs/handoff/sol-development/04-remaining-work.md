@@ -1,6 +1,12 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
-## v0.593 현재 — 실제 policy/Draft/placement 완료·다음은 catalog 권한
+## v0.594 현재 — 첫 예약 전 실제 catalog 의존성 gate 연결
+
+[구현·시험·현재 미완료](../../design/user-serving-catalog-pre-reservation-v0594.md)/[검증](../../evidence/user-serving-catalog-pre-reservation-v0594-2026-10-12.json). 기존 non-binding GET을 official admission의 reserve 앞에 연결해 known catalog 거절 때 불필요한 예약/hold/network PATCH를 만들지 않는다. positive 이후 기존 prepare/worker/native 재심사·30초·Unknown·중앙 회계 유지·새 권한/SQL0이다. related178/신규16 통과·전체17,006 수집만·actual helper GET503/예약0·grant/GPU/정산0이다.
+
+다음 P1-O1/O2/O3는 **같은 v593 catalog RBAC10 특정 승인**→원래 plan/current execute·실제 own GET/SSAR/placement-check→기존 Draft·수정 operator script·예약 전 original custody/원복·actual member/observer Ready→GPU/raw/headACK/재전송/current·독립 반환/기존 비영 정산/다중 노드→same P2/P3/RC/전수다. 이전 정책/Draft/배치/예산/image/source/parent를 재생성하지 않는다. 같은 승인 차단 두 번째 turn·독립 필수 결함 보정 완료·첫 배포판 미완료다.
+
+## v0.593 이력 — 실제 policy/Draft/placement 완료·다음은 catalog 권한
 
 [설계·정확한 재개 범위](../../design/official-user-serving-foundation-v0593.md)/[검증](../../evidence/official-user-serving-foundation-v0593-2026-10-12.json). 기존 승인 요청은 해소되어 same-install 공식 CLI policy2/Draft1/placement generation1·profile expected Reserved2를 실제 게시했다. local239/신규2·전체16,990 수집만이다. actual consumer GET20=403·현재 owner canonical catalog RBAC10 준비, execute는 구체적 영속 권한 승인 부족으로 프로세스 전에 거절·POST0/우회0이다.
 

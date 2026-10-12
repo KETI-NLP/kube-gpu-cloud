@@ -1,6 +1,10 @@
 # 03 — 코드·시험 수정 위치 지도
 
-## v0.593 현재 — 공식 metadata·revision 계약·기존 catalog installer
+## v0.594 현재 — 기존 first-admission의 non-binding catalog GET 연결
+
+[계약·시험](../../design/user-serving-catalog-pre-reservation-v0594.md)/[검증](../../evidence/user-serving-catalog-pre-reservation-v0594-2026-10-12.json). `scripts/admit_user_serving.py`의 `check_placement`는 기존 Client GET·현재 generation/revision과 false authority를 대조하고 webhook/reserve 전에 호출된다. `tests/test_admit_user_serving.py`의 신규16은403/404/변조/GET 유실/재시작·later prepare drift와 기존 수명/회계를 검증하고 TEST HTTP 어댑터의 query를 보존한다. 새 endpoint/SQL/회계/권한/30초 조건0·related178 통과/전수17,006 수집만이다. 제품/API586/source25ea 유지·helper 메모리 RO503은 설치/실행/GPU 수용이 아니다. 다음은 같은 catalog 승인→원래 plan/current→P1 actual→same P2/P3/RC다.
+
+## v0.593 이력 — 공식 metadata·revision 계약·기존 catalog installer
 
 [실제/로컬 구분](../../design/official-user-serving-foundation-v0593.md)/[검증](../../evidence/official-user-serving-foundation-v0593-2026-10-12.json). `packages/cli/src/gpu_platform_cli/serving_placements.py`의 help는 registry generation·profile expected Reserved revision·check current deployment revision을 구분한다. `tests/test_serving_placement_registry_cli.py`의 신규2는 Draft profile1/3 거절/불변·profile2 게시/replay/check/no-reserve를 검증한다. 기존 `serving_catalog_scope_access.py`/`render_release_pilot_route_rbac.py`의 canonical/current/원래 journal을 그대로 사용한다. 새 준비 도구/DTO/SQL/회계/guard 변경0이다.
 
