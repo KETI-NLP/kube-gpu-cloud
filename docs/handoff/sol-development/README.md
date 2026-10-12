@@ -1,5 +1,11 @@
 # GPT-5.6-Sol High 개발 인계서
 
+## v0.614 현재 — 실제 원래 수명2·새 namespace 선택 보정
+
+[실제 실패·보정](../../design/actual-original-namespace-selection-v0614.md)/[증거](../../evidence/actual-original-namespace-selection-v0614-2026-10-12.json). 공식 direct parent/native frame2·SSR2/SSAR44/GET10/template/route를 실제 유지했으나 새 scope의 LWS webhook namespace 표지 누락으로 reserve 전 거절됐다. activation/frontend 미시도·원래 close/FD/namespace/credential/동일 terminal0·독립 same kubelet/PID1/root pin·CPU UID4 부재다. current owner scope와 pinned selector·명시 label의 UID/RV/full labels CAS/응답 유실 GET-only를 구현·실제 표지1개 보정·preflight/placement 성공·same Ready5/policy3/placement2/Draft1/예산·route NP1 보존이다. 신규23 포함196 수집/실행/통과·전체605파일17,451 수집만·새 /tmp PG 정리·35DB 접촉0·직전82증거 보존·user LWS/NRI/GPU/독립 정산과 첫 배포판 미완료다.
+
+다음은 **보정된 이 namespace·같은 Draft/배치·보존 NP/current pins/source8/이미지2**의 fresh CPU/Memory original2→actual member/NRI/paired Ready/whole/GPU/독립 반환/기존 비영 정산→raw/headACK/current·다중 노드→same P2/P3/RC·전수다. closed owner/FD 채택·마친 표지/RBAC/공급/standalone 수용·동일 승인 질의 반복0이다.
+
 ## v0.613 현재 — 직접 부모 전송·실제 승인 범위 재검증
 
 [구현·경계](../../design/original-installer-transport-v0613.md)/[검증](../../evidence/original-installer-transport-v0613-2026-10-12.json). original holder UID/spec/label/image/restart·현재 exec 권한 전후 검사에서 공식 binary Popen/startup/same-parent에 연결했다. 실행 intent fsync·실패 no-retry/reopen·원본 child 보존이다. 실제 RBAC10 원래 UID/spec GET-only·같은 Ready5/policy3/placement2/Draft1·승인 holder Pod2/NP2 server dry-run을 수용했다. 실제 생성/native/GPU/정산0·첫 배포판 미완료다. 관련196 수집/실행/통과·신규14·전체604파일17,428 수집만/전수 실행0·새 /tmp PG 정리·35DB 접촉0·기존 source1579/직전81증거 보존이다.

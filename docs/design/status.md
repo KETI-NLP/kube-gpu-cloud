@@ -1,4 +1,16 @@
-# v0.613 현재 — 실제 RBAC10 유지·승인 holder dry-run·직접 부모 전송
+# v0.614 현재 — 실제 직접 원래 수명2·새 scope namespace 선택 보정
+
+[실제 시도·보정·경계](actual-original-namespace-selection-v0614.md)/[증거](../evidence/actual-original-namespace-selection-v0614-2026-10-12.json). 기준 `4387317` / schema062·goal active다. 승인 CPU holder2/NP2·별도 deny-only route NP1에서 공식 same-parent/binary Popen/native frame2를 실제 유지했다. current executor TokenRequest2의 승인 system Memory destination·native TLS SSR2/SSAR44/GET10·original FD/template/route 준비를 수용했다. source/FD 준비는 allocation/fence 권위가 아니다.
+
+첫 기존 admission은 **reserve 전 webhook namespace 검사**에서 거절됐다. v606 새 namespace에는 기존 webhook의 `gpu-platform.dev/serving-test=true`가 없었고, 옛 v574의 표지는 새 scope에 승계되지 않았다. reserve/prepare/route/start·actual user LWS/NRI/observer/publisher/GPU/독립 반환/비영 정산0이다. same original activation/frontend 미시도→close/FD 종료/namespace 복원/credential 삭제/동일 Popen terminal0·독립 same kubelet/PID1/root pin/빈 상태→original CPU UID4 정리·실제 부재를 확인했다.
+
+새 설치자 helper는 명시 label을 current scope-owned namespace와 pinned LWS selector에 연결해 UID/RV/full labels CAS·현재 권한·owner/PSA/기존 label 보존·exclusive/fsync/no-retry/reopen·응답 유실 GET-only를 유지한다. 모든 제품 namespace에 pilot label을 하드코딩하지 않는다. 실제 같은 namespace 표지1개 CAS·actual preflight/placement 의존 검사 성공·Ready5/policy3/placement2/Draft1/예산 유지다. 공용 webhook/RBAC/PSA/quota/source/key/epoch/이미지 공급 변경0·Unknown 강제 해제0·별도 route NP1/표지 보존·첫 배포판 미완료다.
+
+같은 source1583 관련6파일 **196 수집/실행/통과**·신규23·fail/error/skip0·경고2·JUnit276.234초·literal collection/JUnit exact다. 전체605파일 **17,451 수집만/전수 실행0**·새 /tmp PG 제거·35DB 접촉0·기존 source1581/SQL·lock63/원본11/frozen45/native70/서명/직전82증거 보존이다. TEST CAS/native 양성과 이번 실제 frame/실패/보정을 분리한다.
+
+**다음 P1-O1/O2/O3 개발·실제 시험:** 보정된 이 namespace·같은 Draft/배치·보존 route NP/current pins·source8·공급 이미지2를 재사용한다. 선택 검사를 예약 전에 재확인하고 새 CPU/Memory holder·fresh original2를 actual member/NRI source/paired published-live Ready→whole/Create/Start/GPU→독립 반환/기존 비영 정산까지 유지한다. closed frame/FD 채택·마친 namespace 보정/RBAC/공급/standalone 준비 반복0이다. 실제 raw/headACK/current·다중 노드→same P2 공식 설치자/사용자/복구→P3/RC·고정소스 전수다.
+
+# v0.613 이력 — 실제 RBAC10 유지·승인 holder dry-run·직접 부모 전송
 
 [구현·경계](original-installer-transport-v0613.md)/[검증](../evidence/original-installer-transport-v0613-2026-10-12.json). 기준 `57a493e` / schema062·goal active다. 승인 holder의 original UID/full spec/label·imageID/restart0·현재 exec 권한 전후 검사→직접 binary Popen/공식 LAUNCHER→기존 startup/같은 부모 driver를 연결했다. 실행 intent는 효과 전 exclusive/fsync·spawn/adapter 실패 no-retry/reopen·원래 child 보존·자동 종료/권위/회계0이다.
 

@@ -2,6 +2,8 @@
 
 ## 현재 상태
 
+[v0.614](docs/design/actual-original-namespace-selection-v0614.md)은 공식 direct parent/native frame2를 실제 유지했으나 새 scope의 LWS webhook namespace 표지 누락으로 예약 전에 중단됐다. 원본 정상 close/terminal0/독립 read/CPU UID4 정리 뒤 같은 namespace 표지1개를 CAS로 보정하고 실제 사전 검사·같은 Draft/예산 유지를 확인했다. 관련196 수집/실행/통과·전체17,451 수집만/전수 실행0·actual user LWS/NRI/GPU/정산과 첫 배포판은 미완료다. 다음은 보정된 같은 namespace/Draft/보존 route 정책에서 실제 한 fresh original 통합 실행이다.
+
 [v0.613](docs/design/original-installer-transport-v0613.md)은 원래 holder/current 권한 검사→직접 binary Popen/공식 startup/same-parent 연결과 실패 no-retry/원본 보존을 구현했다. 실제 승인 RBAC10은 원래 UID/spec로 유지·재설치0이고 holder Pod2/NP2 server dry-run4을 통과했다. 관련196 수집/실행/통과·전체17,428 수집만/전수 실행0·실제 새 native/GPU/정산0이다. 최신 착수점은 이 직접 전송과 factory·실패 원복을 한 실제 실행에 연결하는 것이며 첫 배포판은 미완료다.
 
 개발 최신 상태는 [status](docs/design/status.md)와 [남은 필수 티켓](docs/handoff/sol-development/04-remaining-work.md)을 우선한다. [v0.599](docs/design/runtime-current-original-custody-v0599.md)는 같은 설치의 실제 원본 FD 수명2·native 신원/SSAR44/GET10·예약 전 template/route-plan·조기 activation 거절·정상 close/namespace원복/자격삭제/UID정리를 수용했다. 현재 closed·다음은 한 fresh 원본 수명을 실제 reserve/member/NRI/whole/GPU/기존 정산까지 유지하는 통합 실행이다. 이번 pytest0·source1553 불변/직전315pass·17,087 collect-only 보존·제품 image586/ARM588·goal active·첫 배포판 미완료다. 아래 과거의 다음 작업을 다시 착수점으로 사용하지 않는다.

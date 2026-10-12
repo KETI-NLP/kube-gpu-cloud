@@ -1,5 +1,9 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
+## v0.614 현재 적용 — 새 scope의 실제 선택 조건·명시 설치자 보정
+
+[실제 시도·경계](actual-original-namespace-selection-v0614.md)/[증거](../evidence/actual-original-namespace-selection-v0614-2026-10-12.json). 실제 direct original2에서 reserve 전 namespace 선택 불일치를 확인했다. v574의 옛 표지를 새 scope에 이미 적용했다고 가정하지 않는다. universal pilot label이나 공용 webhook 완화 대신 current owner namespace/pinned selector·명시 승인 label의 원래 CAS/불변 intent·응답 유실 GET-only로 연결했고 실제 같은 namespace 표지1개·preflight/placement를 수용했다. native 수명은 같은 handles로 정상 close/독립 read/원래 UID 정리·closed owner 재채택0이다. same Draft/source8/이미지/NP/권한 보존·새 회계/권위/SQL0·related196/new23 통과·GPU/정산과 첫 배포판 미완료다. 다음은 보정된 같은 준비의 한 fresh original 통합→same P2/P3/RC이며 마친 표지/RBAC/공급/standalone 수용 반복0이다.
+
 ## v0.613 현재 적용 — 이미 승인한 RBAC 유지·wrapper 없는 직접 전송
 
 [구현·실제 경계](original-installer-transport-v0613.md)/[증거](../evidence/original-installer-transport-v0613-2026-10-12.json). 승인10의 원래 UID/spec를 GET-only로 확인하고 중복 설치0·동일 승인 재질의0이다. 기존 holder/exec 권한의 current 검사와 original child를 공식 startup/same-parent에 직접 연결했다. 중간 private wrapper/closed frame 채택·실패 재기동·자동 종료·새 회계/권위0이다. 기존 승인 host/mount/caps/egress 범위의 Pod2/NP2 server dry-run4·Ready5/policy3/placement2/Draft1 유지·related196/new14 통과다. 준비 증거를 실제 native/GPU/정산으로 승격하지 않는다. 다음은 실제 한 original 통합/독립 정산→same P2/P3/RC·전수이며 마친 공급/권한/standalone 준비 반복0이다.

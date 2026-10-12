@@ -1,5 +1,11 @@
 # 05 — 개발·시험·빌드·증거 기록 실행 안내
 
+## v0.614 현재 — namespace CAS/유실/경쟁과 실제 native 시도
+
+[계약](../../design/actual-original-namespace-selection-v0614.md)/[증거](../../evidence/actual-original-namespace-selection-v0614-2026-10-12.json). 관련6파일196 수집/실행/통과·신규23·fail/error/skip0·경고2·JUnit276.234초·literal collection/JUnit exact·same source1583이다. 전체605파일17,451은 수집만/전수 실행0·새 /tmp PG 정리·35DB 접촉0·기존 source1581/SQL·lock/원본/frozen/native/직전82증거 보존이다. 실제 same-parent/native frame2/SSR2/SSAR44/GET10/FD/template/route·reserve 전 selector 실패·정상 closure/terminal0/독립 read/CPU UID4 부재·namespace label CAS1/actual preflight는 LOCAL/TEST와 분리한다. actual LWS/NRI/GPU/정산0이다.
+
+시험 파일: `test_prepare_serving_webhook_namespace.py`, `test_admit_user_serving.py`, `test_runtime_first_serving.py`, `test_runtime_first_pilot_driver.py`, `test_runtime_original_installer_startup.py`, `test_runtime_installer_transport.py`. 다음 실제 시험은 보정된 같은 namespace/Draft·보존 NP/current pins/source8/image에서 선택 재확인→fresh CPU/Memory original2의 member/NRI/paired Ready/whole/GPU/독립 반환/기존 정산→raw/headACK/current·다중 노드→same P2/P3/RC·전수다.
+
 ## v0.613 현재 — 원래 직접 실행 전송·실제 승인 범위
 
 [계약](../../design/original-installer-transport-v0613.md)/[검증](../../evidence/original-installer-transport-v0613-2026-10-12.json). 새 TEST14와 기존 startup/port/driver/first serving/paired prepare/barrier의 관련7파일196 수집/실행/통과·fail/error/skip0·경고2·JUnit151.897초·literal collection exact·같은 source1581이다. 전체604파일17,428은 수집만/전수 실행0·새 /tmp PG 제거·35DB 접촉0·SQL/lock/원본/frozen/native/직전81증거 보존이다. 로컬 실제 CPU process/pipe와 TEST Kubernetes/native 입력을 구분한다. 실제 RBAC10 원래 UID/spec GET-only·Ready5/policy3/placement2/Draft1·승인 holder Pod2/NP2 server dry-run4은 준비 증거이며 실제 native frame/GPU/정산은0이다.

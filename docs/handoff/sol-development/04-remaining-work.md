@@ -1,5 +1,11 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
+## v0.614 현재 — 실제 native 준비2 수용·새 scope 선택 불일치 보정
+
+[실제 계약·다음](../../design/actual-original-namespace-selection-v0614.md)/[증거](../../evidence/actual-original-namespace-selection-v0614-2026-10-12.json). 공식 같은 부모에서 original frame2·native SSR2/SSAR44/GET10/FD/template/route 준비를 실제 확인했다. admission은 새 namespace의 LWS webhook 선택 표지 누락으로 reserve 전에 거절·GPU/정산0이다. 원본 close/FD/namespace/credential/동일 terminal0·독립 정상 readback·CPU UID4 부재를 수용했다. 명시 installer label/current owner/UID/hash/rules/권한·UID/RV/full labels CAS·GET-only lost-response recovery helper와 실제 표지1개 보정·actual preflight/placement 성공·same Draft1/Ready5/policy3/placement2/예산을 보존했다. related196/new23 통과·전체17,451은 수집만·첫 배포판 미완료다.
+
+다음 필수 P1-O1/O2/O3: **보정된 같은 namespace/Draft/배치·보존 route NP/current pins/source8/이미지2**에서 선택 검사→fresh CPU/Memory original2의 actual member/NRI source/paired published-live Ready/whole/GPU/독립 반환/기존 비영 정산이다. closed owner 채택·이미 마친 표지/RBAC/공급/standalone 수용 반복0·Unknown 강제 해제0이다. 이어 actual raw/headACK 유실/재전송/재시작/current·다중 노드→same P2 공식 설치자/사용자/복구→P3/RC·전수다.
+
 ## v0.613 현재 — RBAC10은 완료·직접 부모 전송 구현과 holder dry-run
 
 [계약](../../design/original-installer-transport-v0613.md)/[증거](../../evidence/original-installer-transport-v0613-2026-10-12.json). 승인 RBAC10은 실제 원래 UID/spec GET으로 현존 재확인·재설치0이다. exact holder/current exec 권한 전후 검사에서 원래 binary Popen/startup/same-parent에 연결했고 spawn/adapter 실패 no-retry/reopen·child 보존을 구현했다. 기존 승인 holder Pod2/NP2 server dry-run 통과·같은 scope Ready5/policy3/placement2/Draft1 유지다. 관련196 수집/실행/통과·신규14·전체17,428 수집만/전수 실행0·실제 native/GPU/정산0·첫 배포판 미완료다.
