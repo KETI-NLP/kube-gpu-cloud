@@ -1,6 +1,12 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
-## v0.600 현재 — 통합 순서·in-flight 관측 Ready 로컬 구현 완료
+## v0.601 현재 — node-v2 canary 신원·게시 prefix 현재성·후보2 준비 완료
+
+[구현·실제 경계](../../design/nri-live-identity-prefix-v0601.md)/[검증](../../evidence/nri-live-identity-prefix-v0601-2026-10-12.json). renderer가 아닌 실제 canary의 공유 계정-only 누락을 보정하고 v2 node/등록 principal/current 신원·기존 중앙 원문/ACK prefix GET 검사를 연결했다. 정상 움직이는 tail을 불필요한 Ready 실패로 만들지 않으며 Gap/철회/ACK 유실은 거절·usage/release/원장/Credit 재사용이다. related319/신규26 통과·전체17,176 수집만·NRI AMD/ARM offline 후보2 준비/AMD 로컬 CPU smoke/ARM artifact 검증·실제 클러스터/NRI/GPU/정산0·goal active다.
+
+다음 P1-O1/O2/O3는 **이 후보2의 현재 환경/승인 대조→기존 공식 공급/TLS/ref-content/CPU smoke/UID cleanup**이다. 이전 image의 v2 진입 거절을 hotpatch/재표시하지 않는다. 그 뒤 source/publisher prefix·node-v2 lifecycle·같은 native original adapter를 v600 순서에 연결하고 한 fresh 수명에서 reserve→actual scheduled member→paired Ready→whole/GPU→독립 반환/기존 비영 정산까지 유지한다. raw/ACK 유실·재전송·재시작/current·다중 노드→same P2/P3/RC/전수·마친 권한/host/source/후보 재준비0·첫 배포판 미완료다.
+
+## v0.600 이력 — 통합 순서·in-flight 관측 Ready 로컬 구현 완료
 
 [계약·실패·실제 수준](../../design/runtime-first-serving-sequence-v0600.md)/[검증](../../evidence/runtime-first-serving-sequence-v0600-2026-10-12.json). 같은 원래 frame2에 기존 admission/actual member/paired Ready/bind/activation/frontend 순서를 연결하고 read-only `ObserveReady`를 추가했다. 새 /tmp DB의 실제 API/worker·TEST native/NRI 구분·원본 유지/명시 원복/효과 중복 거절·중앙 중복 회계0이다. related353/신규63 통과·전체17,150 수집만·새 실제 GPU/정산0·기존 제품과 RBAC10의 GET-only 재검사/쓰기0·goal active·첫 배포판 미완료다.
 

@@ -4,6 +4,7 @@ import argparse
 import hashlib
 import json
 import os
+import re
 import sqlite3
 import stat
 from pathlib import Path
@@ -555,6 +556,106 @@ class ObservationOutbox:
                     observation_archive.inspect(self, remote, sid, seq, receipt)
                 delivered += self._acknowledge(sid, seq, receipt)
         return {"delivered": delivered, **self.status()}
+
+    def synchronized_prefix_current(self, remote, session, sequence, head_hash):
+        """Read-only current published NRI synchronization prefix, never authority.
+
+        Reuse immutable raw/envelopes/ACKs and current authenticated central GETs.
+        Do not upload, acknowledge, quarantine, recreate or infer physical return.
+        Later ordinary callbacks need not all be ACKed to retain an already
+        published synchronization prefix; a local/central Gap still invalidates
+        the barrier. The caller separately checks its ORIGINAL live observer.
+        """
+        from gpu_platform_evidence.node_observation import uuid
+
+        uuid(session)
+        check(type(sequence) is int and 2 <= sequence <= 10000, "InvalidReadyPrefix")
+        check(
+            type(head_hash) is str and re.fullmatch("[a-f0-9]{64}", head_hash), "InvalidReadyPrefix"
+        )
+        check(not self.c.execute("SELECT 1 FROM quarantine").fetchone(), "OutboxQuarantined")
+        self.c.execute("BEGIN")
+        try:
+            self.validate()
+            rows = self.c.execute(
+                "SELECT seq,raw FROM batches WHERE session=? ORDER BY seq", (session,)
+            ).fetchall()
+            raw = {seq: decode_retained_json(body) for seq, body in rows}
+            acks = {
+                seq: decode_retained_json(body)
+                for seq, body in self.c.execute(
+                    "SELECT seq,receipt FROM acks WHERE session=?", (session,)
+                )
+            }
+        finally:
+            self.c.rollback()  # read snapshot only; no network while holding SQLite locks
+        check(
+            sequence in raw
+            and raw[sequence]["kind"] == "Synchronize"
+            and digest(raw[sequence]) == head_hash,
+            "InvalidReadyPrefix",
+        )
+        identity = self.registered["registration"]
+
+        def current(value):
+            if value is None:
+                return False
+            check(type(value) is dict, "InvalidReadyPrefixResponse")
+            if not (
+                value.get("session_id") == session
+                and value.get("source_id") == identity["source_id"]
+                and value.get("epoch") == identity["epoch"]
+                and value.get("current_registration") is True
+                and value.get("state") == "Observing"
+            ):
+                return False
+            head = value.get("head_sequence")
+            check(
+                type(head) is int and type(value.get("maximum_sequence")) is int,
+                "InvalidReadyPrefixResponse",
+            )
+            check(
+                value.get("accounting_eligible") is False
+                and value.get("execution_enabled") is False,
+                "ReceiptAuthorityEscalation",
+            )
+            if head < sequence or head not in raw or value["maximum_sequence"] != head:
+                return False
+            check(value.get("head_hash") == digest(raw[head]), "InvalidReadyPrefixResponse")
+            return True
+
+        before = remote.get_session(session)
+        pending = raw[max(raw)]["kind"] == "Gap" or not current(before)
+        if not pending:
+            for seq in range(1, sequence + 1):
+                receipt = remote.get_receipt(session, seq)
+                if seq not in acks or receipt is None:
+                    pending = True
+                    break
+                self.validate_receipt(session, seq, receipt)
+                check(acks[seq] == receipt, "InvalidReadyPrefixResponse")
+        after = remote.get_session(session)
+        after_current = current(after)
+        ready = not pending and after_current
+        self.validate()  # same immutable prefix, including new concurrent callbacks
+        tail = self.c.execute(
+            "SELECT raw FROM batches WHERE session=? ORDER BY seq DESC LIMIT 1", (session,)
+        ).fetchone()
+        check(tail is not None, "InvalidReadyPrefix")
+        ready = ready and decode_retained_json(tail[0])["kind"] != "Gap"
+        return dict(
+            synchronized_prefix_current=bool(ready),
+            source_id=identity["source_id"],
+            epoch=identity["epoch"],
+            session_id=session,
+            sequence=sequence,
+            head_hash=head_hash,
+            central_head_sequence=after.get("head_sequence") if after is not None else None,
+            uploaded=0,
+            local_ACK_writes=0,
+            accounting_eligible=False,
+            execution_enabled=False,
+        )
 
     def status(self):
         return {

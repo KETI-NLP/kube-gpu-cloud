@@ -235,6 +235,8 @@ def run_s1(
 
 
 def main(argv=None):
+    from gpu_platform_agent.nri_identity import LEGACY_IDENTITY, NODE_SCOPED_IDENTITY
+
     parser = argparse.ArgumentParser(description="One bounded S1 NRI observation session")
     for name in (
         "registration-file",
@@ -250,22 +252,30 @@ def main(argv=None):
         parser.add_argument("--" + name, required=True)
     parser.add_argument("--duration-seconds", type=int, default=300)
     parser.add_argument("--ready-receipt-file")
+    parser.add_argument(
+        "--identity-profile",
+        choices=(LEGACY_IDENTITY, NODE_SCOPED_IDENTITY),
+        default=LEGACY_IDENTITY,
+    )
     args = parser.parse_args(argv)
     options = {"duration_seconds": args.duration_seconds}
     if args.ready_receipt_file is not None:
         options["ready_receipt_path"] = args.ready_receipt_file
+    identity_config = {
+        "server": args.api_server,
+        "ca_file": args.ca_file,
+        "ca_sha256": args.ca_sha256,
+        "token_file": args.token_file,
+        "node_name": args.node_name,
+        "principal": args.principal,
+    }
+    if args.identity_profile != LEGACY_IDENTITY:
+        identity_config["identity_profile"] = args.identity_profile
     result = run_s1(
         args.registration_file,
         args.key_file,
         args.outbox_directory,
-        {
-            "server": args.api_server,
-            "ca_file": args.ca_file,
-            "ca_sha256": args.ca_sha256,
-            "token_file": args.token_file,
-            "node_name": args.node_name,
-            "principal": args.principal,
-        },
+        identity_config,
         **options,
     )
     print(json.dumps(result, sort_keys=True))

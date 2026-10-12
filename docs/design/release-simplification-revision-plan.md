@@ -1,6 +1,10 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
-## v0.600 현재 적용 — 준비·실행·종료 검사의 순서 연결
+## v0.601 현재 적용 — renderer 수용과 실제 canary 진입 분리·움직이는 tail 허용
+
+[구현·검증·경계](nri-live-identity-prefix-v0601.md)/[검증](../evidence/nri-live-identity-prefix-v0601-2026-10-12.json). renderer-only node-v2 수용과 실제 shared-only 신원 거절의 간극을 명시적 프로필/node UID/등록 principal/current API로 닫는다. 기존 게시된 Synchronize prefix의 원문·ACK·current 중앙 검사를 재사용하며 정상 callback 대기를 전체 tail 동결 조건으로 확대하지 않는다. Gap/철회/권위 경계는 낮추지 않는다. related319 통과/전체17,176 수집만·coherent offline 후보2 준비/클러스터 공급0이다. 준비한 후보를 다시 만들지 않고 공식 공급→same-original 실제 P1 실행/독립 정산→P2/P3/RC로 진행한다. 새 회계/SQL/권한/host/source 회전0이다.
+
+## v0.600 이력 적용 — 준비·실행·종료 검사의 순서 연결
 
 [구현·시험·경계](runtime-first-serving-sequence-v0600.md)/[검증](../evidence/runtime-first-serving-sequence-v0600-2026-10-12.json). 기존 admission/API/worker/native·중앙 회계를 재사용해 원래 live frame2와 실제 member/paired Ready/첫 실행 순서를 연결한다. terminal 관측 종료를 첫 Create 전 전제조건으로 삼지 않고 별도 read-only in-flight operational Ready 검사를 추가했다. 중앙 publisher/source 현재성·권위 조건은 낮추지 않는다. 읽기 재관측과 효과 재시도·신규 실행과 같은 원본의 최소 원복을 구분하며 중복 rollback/restart/자동 refund0이다. related353 통과/전체17,150 수집만·실제 통합 GPU/정산 미완료다. 과거 private reference 전체 반복 rehash 대신 이번 변경 외 source·SQL/lock/원본/frozen/native·서명과 tracked 증거를 검증하고 역사 원문은 수정하지 않는다. 다음은 이 순서의 실제 source/publisher/headACK·NRI/native 연결→same P1 실제 GPU/독립 정산→P2/P3/RC이며 권한/공급/standalone custody 준비를 반복하지 않는다.
 

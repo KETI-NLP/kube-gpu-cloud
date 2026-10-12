@@ -1,4 +1,12 @@
-# v0.600 현재 — 통합 실행 순서·비종료 NRI Ready 검사 로컬 수용
+# v0.601 현재 — 실제 NRI 진입 신원 보정·중앙 prefix 현재성·offline 후보2 준비
+
+[계약·실패·수용 경계](nri-live-identity-prefix-v0601.md)/[검증](../evidence/nri-live-identity-prefix-v0601-2026-10-12.json). 기준 `b51e383` / schema062·goal active다. v591 node-UID 계정을 실제 canary 신원 검사가 공유 계정만 허용해 거절하는 누락을 재현·보정했다. 명시적 v2/등록 node UID·principal/current SSR+GET3·CLI/renderer 연결·legacy 유지·새 권한0이다. 기존 outbox·원문/envelope/ACK·authenticated 중앙 GET으로 Synchronize prefix 현재성을 읽고, 정상 callback 대기와 Gap/철회/미내구 ACK를 구분한다. 재전송/재시작은 기존 lookup·추가 POST0·회계/권위/SQL0이다.
+
+같은 source1556 관련9 **319 수집/실행/통과**·신규26·failure/error/skip0·경고2·literal318/기존 epoch UUID4 TEST1 대응이다. 전체593파일 **17,176 수집만/전수 실행0**·예비 합산0·새 /tmp PG 종료/35DB 접촉0·SQL/lock63·원본11/frozen45/native70 보존이다. 현재 wheel7/payload709로 기존 offline 입력의 NRI AMD·ARM 후보2 준비·AMD no-network/nonroot/RO CPU smoke/full tree·ARM artifact verify/target 실행0을 수용했다. 최초 helper tag→digest-only 검증 거절을 같은 완료 archive의 manifest로 보정·재빌드/guard 완화0이다. 클러스터/host/source8r2/제품/권한/키/예약/LWS/NRI/GPU/managed DB 변경·연결0·실제 current 재검사0이다. 이전 v586/v588 설치에는 보정이 없으며 새 v2 진입에 쓰지 않는다.
+
+**다음 개발·시험 P1-O1/O2/O3:** 준비한 후보2를 재빌드하지 않고 현재 승인/환경/UID를 대조해 기존 공식 TLS/import/ref-content/CPU smoke/known-UID cleanup으로 공급한다. 이 source/publisher prefix 검사·node-observer-v2 lifecycle·같은 native ORIGINAL adapter를 v600 순서에 연결→한 fresh 수명 reserve/actual member/paired Ready/whole/GPU/독립 반환·기존 비영 정산→raw/ACK 유실·재전송·재시작/current·다중 노드→same P2/P3/RC/고정소스 전수다. 완료 RBAC/root/source/standalone 원본 준비 반복·닫힌 FD 채택·같은 승인 재질의0·**첫 배포판 미완료**다.
+
+# v0.600 이력 — 통합 실행 순서·비종료 NRI Ready 검사 로컬 수용
 
 [구현·실패·수용 경계](runtime-first-serving-sequence-v0600.md)/[검증](../evidence/runtime-first-serving-sequence-v0600-2026-10-12.json). 기준 `bc36ecf` / schema062·goal active다. 두 원래 live adapter의 current/관측 사전 검사→기존 admission→actual Submitted/scheduled member→관측 prepare 한 번→각 효과 전 paired Ready→bind/checked activation/첫 frontend 순서를 연결했다. 기존 API/worker/중앙 usage/release·원장/Credit 재사용·새 회계/권위/endpoint/SQL0이다. 읽기 재관측과 효과 재발행을 분리하고 응답 유실 시 원본 유지·명시 역순 원복·중복 rollback/partial close/restart 거절·deadline 불변을 시험했다.
 

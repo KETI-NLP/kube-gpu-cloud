@@ -584,6 +584,10 @@ def _build(
             ],
         },
     }
+    if values["identity_profile"] == NODE_SCOPED_IDENTITY:
+        session["spec"]["containers"][0]["args"].extend(
+            ["--identity-profile", NODE_SCOPED_IDENTITY]
+        )
     return [service_account, secret, role, binding, policy, stage, session]
 
 
