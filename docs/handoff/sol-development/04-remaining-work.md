@@ -1,6 +1,16 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
-## v0.576 현재 — 취소 Unknown의 공식 cleanup 객체 UID 복구
+## v0.577 현재 — 같은 설치의 실제 cleanup UID 복구·offline 반영
+
+[실제 범위·계약](../../design/user-serving-cleanup-pilot-acceptance-v0577.md)/[검증](../../evidence/user-serving-cleanup-pilot-acceptance-v0577-2026-10-12.json). 기준 `18d88f7` / schema062. 고정 제품source18d88f7의 **imagev0.576**·wheel7/payload708·의존성31/CLI27을 network-none 검사→승인된 TLS 전송/원래 import journal·ref/content→CPU smoke→같은 설치4Deployment/Secret image·release-only CAS/Ready4로 수용했다. closed rollout의 검토된 v0.576만 추가하고 비-release bytes·원래 Deployment/Secret/PVC/DB Pod·node/helper를 보존했다. API/worker Pod는 정상 교체됐다. DB migrate/새 RBAC·host/source/epoch·회계기0이다.
+
+기존 실제 Unknown 하나에서 공식 owner stop→현재 비관리자403→공식 gpuctl recover-object/current twoGET/CAS를 수용했다. 원래 command/lease1·LWS UID의 **cleanup-only** receipt/revision5·동일 key replay를 보존했다. 기존 worker 첫 Delete Unknown→같은 Delete command의 정상 journal 조정→Done/epoch3·group ApiAbsent·배포ExecutionUnknown6이다. 정리 뒤 replay/비관리자403과 native DB TLS READ ONLY에서 UID event1/감사1/Delete1, 원래 CreateUnknown1/Cancelled1·reservation/hold 각각 Unknown1/Released3·authority/usage/ledger0을 확인했다. LWS404/Pod0를 GPU 반환/fence/정산으로 쓰지 않고 admission policy/원문·키·이력을 보존한다. 최초 read-only /tmp CLI 준비 실패는 POST0이며 같은 private tmpfs 자격leaf를 정상 정리했다. 실제 관리자 철회는 미실행/로컬 증거와 구분한다.
+
+최종 관련10파일 **320 수집/실행/통과**(신규4·동일 source·수집/JUnit316 literal ID exact+합성 certificate4 계약 ID 대응·fail/error/skip0·경고2), 전체581파일 **16,706 수집만/전수 실행0**이다. 예비316·초기 closed 입력 거절·조기 import/receipt/DB Done 기대 거절은 보존하며 합산0이다. 직전379와 중복29도 더하지 않는다. 새 /tmp PG 종료·source1,536 중script/TEST2만 변경·native70/SQL·lock63/원본11/frozen45/서명 이력·직전45증거/private7,807 보존·기존35DB 접촉0이다.
+
+**다음 개발·시험:** P1-O3 이 실제 attempt의 독립 allocation/fence/raw/headACK·재전송/current·적격 반환과 기존 중앙 Unknown resolution/비영 정산이다. APIAbsent/cleanup UID를 반환 권위로 대체하거나 새 project/Draft로 우회하지 않는다. 현재 권위 충족 뒤 actual checked/fresh/whole/GPU·다중 노드→같은 설치 P2 사용자/자격/복구→P3 운영/RC/최종 전수다. 같은 승인 재질의·선택 UI/지원 확대0·**첫 배포판과 실제 GPU/반환/정산 미완료**다.
+
+## v0.576 이력 — 취소 Unknown의 공식 cleanup 객체 UID 복구
 
 [계약·현재성 경계](../../design/user-serving-cleanup-object-recovery-v0576.md)/[검증](../../evidence/user-serving-cleanup-object-recovery-v0576-2026-10-12.json). 기준 `056f2ee` / schema062. 공식 API/Client/CLI recover-object는 현재 관리자·revision/key·원래 Unknown Create/lease·취소된 실행을 재심사하고, 고정 catalog/원래 manifest의 두 GET과 네트워크 뒤 CAS로 **cleanup용 UID만** 기존 bind_uid/stop_group/Delete journal에 연결한다. Create Unknown/예약·Credit와 불변 이력을 유지한다. Running Unknown 재기동·caller 선택 URL/UID·새 권위/회계기/SQL migration·timeout 환불0이다. 만료 launch/owner submit 조건과 원래 UID 정리를 분리하되 현재 관리자·transport 권한을 replay까지 재검사한다.
 

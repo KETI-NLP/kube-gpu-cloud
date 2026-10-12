@@ -1,6 +1,10 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
-## v0.576 현재 적용 — cleanup와 새 기동 분리
+## v0.577 현재 적용 — 같은 설치의 실제 공식 cleanup
+
+[실제 범위](user-serving-cleanup-pilot-acceptance-v0577.md)/[검증](../evidence/user-serving-cleanup-pilot-acceptance-v0577-2026-10-12.json). 제품imagev0.576/source18d88f7을 offline·TLS/import/ref/content·CPU smoke·기존4Deployment/Secret CAS/Ready로 공급했다. 실제 기존 Unknown의 공식 owner stop·관리자 cleanup UID 복구/CLI replay·비관리자403, 기존 Delete journal의 Unknown→Done/epoch3와 중앙 ApiAbsent/ExecutionUnknown6·Unknown 예약/Credit 보존을 수용했다. API404/Pod0와 cleanup UID는 물리 반환/fence/정산이 아니다. 현재 attempt 독립 authority/raw/headACK/current·적격 기존 정산→GPU/다중 노드→같은 설치 P2→P3가 남는다. 새 Draft/project/source 우회·선택 확대0이다.
+
+## v0.576 이력 적용 — cleanup와 새 기동 분리
 
 현재 구현/실제 상태는 [status](status.md)와 [공식 Unknown 객체 UID 복구](user-serving-cleanup-object-recovery-v0576.md)를 우선한다. 취소된 Unknown의 cleanup UID와 기존 조건부 Delete를 연결하되 Create Unknown/물리 반환/회계는 별도로 유지한다. 만료 launch 조건을 cleanup에 요구하지 않고, 현재 관리자·명령 lease·원래 manifest/namespace·두 GET·네트워크 뒤 CAS·멱등 감사는 보존한다. 실제 API/worker 공급과 해당 원래 실행 수용 후 독립 적격 반환/정산을 검증한다. 아래 과거 다음 작업/공급 완료를 반복하거나 새 Draft/source로 우회하지 않는다.
 

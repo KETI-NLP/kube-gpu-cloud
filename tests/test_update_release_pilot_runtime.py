@@ -343,7 +343,18 @@ def rollout_fixture(tmp_path, monkeypatch):
 
 @pytest.mark.parametrize(
     "release",
-    ["v0.242", "v0.248", "v0.254", "v0.259", "v0.350", "v0.435", "v0.455", "v0.512", "v0.523"],
+    [
+        "v0.242",
+        "v0.248",
+        "v0.254",
+        "v0.259",
+        "v0.350",
+        "v0.435",
+        "v0.455",
+        "v0.512",
+        "v0.523",
+        "v0.576",
+    ],
 )
 def test_rollout_response_loss_restarts_without_replacing_applied_secret(
     tmp_path, monkeypatch, release
@@ -362,9 +373,22 @@ def test_rollout_response_loss_restarts_without_replacing_applied_secret(
     assert len(state.writes) == 5
 
 
+def test_unreviewed_release_rejected_before_cluster_or_secret_mutation(tmp_path, monkeypatch):
+    args, state, _ = rollout_fixture(tmp_path, monkeypatch)
+    args.release = "v0.577"
+
+    def no_network(*a, **kw):
+        raise AssertionError("unreviewed input must not contact cluster")
+
+    with pytest.raises(ValueError, match="PilotRolloutInputInvalid"):
+        runtime.run(args, runner=no_network)
+    assert not state.writes and not Path(args.receipt_output).exists()
+
+
 @pytest.mark.parametrize("dry_run", [True, False])
 @pytest.mark.parametrize(
-    "release", ["v0.248", "v0.254", "v0.259", "v0.350", "v0.435", "v0.455", "v0.512", "v0.523"]
+    "release",
+    ["v0.248", "v0.254", "v0.259", "v0.350", "v0.435", "v0.455", "v0.512", "v0.523", "v0.576"],
 )
 def test_same_schema_release_preserves_archive_and_all_non_release_material(
     tmp_path, monkeypatch, dry_run, release
