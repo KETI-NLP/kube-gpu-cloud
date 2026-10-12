@@ -297,10 +297,16 @@ def read_private_token(path):
 
 
 class ObservationOutbox:
-    def __init__(self, directory, registered, private_key=None):
+    def __init__(self, directory, registered, private_key=None, *, existing_only=False):
         registration(registered)
+        check(type(existing_only) is bool, "PrivateOutboxRequired")
+        check(not existing_only or private_key is None, "ExistingOutboxSigningKeyForbidden")
         self.directory = Path(directory)
-        self.directory.mkdir(mode=0o700, parents=True, exist_ok=True)
+        check(
+            not existing_only or self.directory.is_absolute(), "ExistingOutboxAbsolutePathRequired"
+        )
+        if not existing_only:
+            self.directory.mkdir(mode=0o700, parents=True, exist_ok=True)
         directory_stat = self.directory.lstat()
         check(
             stat.S_ISDIR(directory_stat.st_mode)
@@ -311,6 +317,7 @@ class ObservationOutbox:
         path = self.directory / "observation.sqlite"
         check(not path.is_symlink(), "OutboxSymlink")
         if not path.exists():
+            check(not existing_only, "ExistingOutboxRequired")
             fd = os.open(path, os.O_CREAT | os.O_EXCL | os.O_WRONLY, 0o600)
             os.close(fd)
         path_stat = path.lstat()
@@ -322,12 +329,31 @@ class ObservationOutbox:
             "PrivateOutboxRequired",
         )
         self.registered, self.private_key = registered, private_key
-        self.c = sqlite3.connect(path, timeout=5)
+        self.c = (
+            sqlite3.connect(path.as_uri() + "?mode=rw", uri=True, timeout=5)
+            if existing_only
+            else sqlite3.connect(path, timeout=5)
+        )
         try:
             self.c.execute("PRAGMA trusted_schema=OFF")
             check(self.c.execute("PRAGMA trusted_schema").fetchone() == (0,), "UntrustedSchema")
             base, expected = _expected_schema_rows()
             found = _schema_rows(self.c)
+            if existing_only:
+                check(found == expected, "ExistingOutboxSchemaIncomplete")
+                check(
+                    self.c.execute("SELECT body FROM scope").fetchall()
+                    == [(canonical(registered).decode(),)],
+                    "OutboxRegistrationChanged",
+                )
+                check(
+                    self.c.execute("PRAGMA journal_mode").fetchone() == ("delete",),
+                    "ExistingOutboxJournalModeChanged",
+                )
+                self.c.execute("PRAGMA synchronous=FULL")
+                self.c.execute("PRAGMA foreign_keys=ON")
+                self.validate()
+                return  # no mkdir/create/schema repair/scope insert or signing key
             check(
                 all(expected.get(name) == row for name, row in found.items()),
                 "OutboxSchemaChanged",

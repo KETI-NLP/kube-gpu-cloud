@@ -1,6 +1,10 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
-## v0.603 현재 적용 — 새 권위 없이 원래 실행·게시 관측 경로 연결
+## v0.604 현재 적용 — 종료형 재조회와 live 게시·생성과 소비 분리
+
+[계약·실제 경계](live-observation-publisher-v0604.md)/[검증](../evidence/live-observation-publisher-v0604-2026-10-12.json). closed relay의 고정 SHA/기존 central receipt 재조회 계약을 live 원문 POST로 바꾸지 않는다. 기존 flush·원문/archive/ACK 경로에 생성/repair/signing 없는 consumer·bounded publisher를 연결하고 signing key/host root/GPU/RBAC 없는 exact outbox CPU plan으로 영향 범위를 제한한다. 실제 환경/TLS/Draft/Ready13·CNI 외부 SHA 회전 읽기와 local529/신규32·전수17,291 수집만·offline 후보2를 구분한다. 같은 완료 archive의 helper/verifier 오류만 정정·재빌드/guard 완화0이다. 다음은 준비한 후보의 actual 공급·같은 current original 실행/독립 정산→same P2/P3/RC이며, 만료 scope를 arbitrary TTL/Unknown 해제/project 우회로 해결하지 않는다.
+
+## v0.603 이력 적용 — 새 권위 없이 원래 실행·게시 관측 경로 연결
 
 [계약·실패·실제 경계](runtime-serving-original-barrier-v0603.md)/[검증](../evidence/runtime-serving-original-barrier-v0603-2026-10-12.json). 기존 native driver/sequence·lifecycle·outbox/중앙 경로를 직접 연결하고 별도 회계기/authority/endpoint/SQL을 만들지 않았다. timeout은 원래 pending 응답 관찰과 미확정 전송을 구분·효과 재발행/자동 close·refund0이다. 원래 live 관측/ready/plan SHA와 게시 prefix를 사용자 member에 묶되 정상 Running/RV·callback tail을 불필요한 새 source/전체 ACK 조건으로 만들지 않는다. 최종497/신규83 통과·전체17,259 수집만·실제 새 GPU/정산0이다. 다음은 공급/권한/standalone 수명 준비 수용 반복 없이 실제 한 original 수명의 P1→same P2/P3/RC다.
 

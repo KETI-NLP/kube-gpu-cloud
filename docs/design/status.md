@@ -1,4 +1,14 @@
-# v0.603 현재 — 같은 original 실행 연결·사용자별 live/게시 관측 barrier 로컬 완료
+# v0.604 현재 — 종료형 relay와 live 게시 분리·현재 환경/신규 후보2 수용
+
+[구현·실패·실제 경계](live-observation-publisher-v0604.md)/[검증](../evidence/live-observation-publisher-v0604-2026-10-12.json). 기준 `8943816` / schema062·goal active다. 기존 relay가 closed SHA/이미 central receipt 재조회-only여서 첫 live 게시를 대체하지 못함을 확인했다. 기존 flush/fetchall·archive/headACK·quarantine은 유지하고 **existing-only/no-create/no-repair/no-signer** consumer와 bounded publisher·system namespace source-only Secret/CPU Pod/격리 NP plan을 구현했다. 새 authority/회계/endpoint/SQL/RBAC0·같은 inode/source·callback tail/Gap·응답 유실/reopen·게시 창 종료≠관측/GPU 종료를 구분한다.
+
+실제 current Rancher/namespace/node UID·boot·제품4/API·DB Pod/Secret UID/spec/Ready와 같은 API pinned TLS의 Draft1·placement1/profile expected Reserved2·Ready13·budget/quota/current dependency를 읽었다. 공식 readonly input2·CNI TLS2의 양 노드 외부 credential SHA-only 회전/원래 CA/UID를 수용·원문 자격 복사/host 변경0이다. 잘못된 수동 GET을 공식 client GET으로 정정·원래 임시 tunnel2 terminal·same issuer 로컬token2만·reserve/source/LWS/NRI/GPU/native FD 취득·managed DB 직접 연결/DML·권한 변경0·이전 Unknown 유지다.
+
+최종 같은 source1563 관련15 **529 수집/실행/통과**·신규32·failure/error/skip0·경고2·literal528/기존 epoch UUID4 TEST1 대응이다. 초기 TEST spawn 지연과 30ms operation timeout을 marker로 분리·실제 native 조건 완화0이다. 전체596파일 **17,291 수집만/전수 실행0**·예비 합산0·새 /tmp PG 종료/35DB 접촉0·SQL/lock63·원본11/frozen45/native70·서명/직전 증거72 유지다. 최신 wheel7/payload709의 offline NRI 후보2·AMD 개발 호스트 CPU smoke/full tree·ARM artifact-only verify를 수용했다. 완료 AMD archive의 verifier tag/digest·tuple/ARM verify signature 오류는 재빌드/guard 완화 없이 보정했다. **새 후보의 실제 cluster 공급·live publisher/NRI·사용자 GPU/정산은 아직 미완료**다.
+
+**다음 P1-O1/O2/O3 개발·시험:** 이 준비된 후보2를 기존 공식 actual TLS/import/ref-content/CPU smoke/known-UID cleanup으로 공급→live publisher4×2의 current/UID journal을 v603 same-original 순서에 연결→한 fresh 수명 actual member/paired Ready/whole/GPU/독립 반환·기존 비영 정산이다. 실제 읽기한 scope 만료는 **13:42:52.153424Z**였으며 이후 current scope/정책/deadline을 재검사한다. 임의 연장·expired metadata 실행/Unknown 해제·새 프로젝트 우회0·이미 마친 동일 산출물/standalone FD 준비 수용 반복0이다. raw/ACK/current·다중 노드→same P2 공식 API/CLI/worker/자격/복구→P3 장애/backup/restore/runbook/RC/고정소스 전수·**첫 배포판 미완료**다.
+
+# v0.603 이력 — 같은 original 실행 연결·사용자별 live/게시 관측 barrier 로컬 완료
 
 [계약·실패·실제 경계](runtime-serving-original-barrier-v0603.md)/[검증](../evidence/runtime-serving-original-barrier-v0603-2026-10-12.json). 기준 `6691c43` / schema062·goal active다. 원래 직접 Popen/binary pipe·PID/TID/inode의 native protocol adapter와 actual group/member/LWS·node-v2 source·live observer·원래 ready/socket-plan SHA·기존 내구 raw/head/ACK 현재 검사를 v600 순서에 연결했다. bounded write/read·partial/late reply·늦은 close·효과 재발행/metadata 채택/자동 반환0·현재성 경쟁·정상 Running/RV churn을 구분한다. 기존 native 권한/원복·중앙 usage/release·원장/Credit 재사용·새 authority/회계/endpoint/SQL0이다.
 

@@ -1,6 +1,12 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
-## v0.603 현재 — same-original 실행·사용자별 관측 barrier 로컬 연결 완료
+## v0.604 현재 — bounded live publisher 구현·같은 환경 읽기·최신 후보2 준비
+
+[구현·실패·실제 수준](../../design/live-observation-publisher-v0604.md)/[검증](../../evidence/live-observation-publisher-v0604-2026-10-12.json). closed readback-only relay는 유지하고 existing-only/no-create/no-repair/no-signer의 기존 outbox consumer·bounded 원문/archive/ACK 게시·system CPU/Secret/NP plan을 구현했다. actual same-install GET/TLS/current Draft/placement/Ready13/예산·readonly host input2/CNI SHA-only 회전2 수용·새 실제 예약/NRI/GPU/정산0이다. 최종 related529/신규32 통과·전체17,291 수집만·최신 후보2 offline/AMD CPU·ARM artifact 검증·35DB/SQL/lock/원본/frozen/native/직전72증거 보존·goal active다.
+
+다음 **P1-O1/O2/O3**: 준비된 이 후보2의 실제 공식 공급/UID cleanup → live publisher4×2의 actual current/journal·v603 direct-parent 연결 → 한 fresh 수명 reserve/actual member/paired published-live Ready/whole/GPU/독립 반환·기존 비영 정산이다. 관측기 초기화가 만든 원래 outbox만 mount하고 pipeline 준비 전 reserve를 만들지 않는다. 마지막 scope expiry **2026-10-12T13:42:52.153424Z**를 현재 API/정책/deadline과 재검사하고 기존 공식 API/현재 권한·CAS에서만 수명 갱신/복구를 다룬다. 임의 TTL·Unknown/hold/slot 해제·project 우회·닫힌 FD 채택0이다. 실제 raw/ACK/current·다중 노드→same P2 공식 사용자/자격/복구→P3 운영/장애/backup/restore/RC·고정소스 전수·첫 배포판 미완료다.
+
+## v0.603 이력 — same-original 실행·사용자별 관측 barrier 로컬 연결 완료
 
 [구현·실패·실제 수준](../../design/runtime-serving-original-barrier-v0603.md)/[검증](../../evidence/runtime-serving-original-barrier-v0603-2026-10-12.json). 직접 원래 native pipe adapter와 실제 group/LWS/member에 묶인 live observer·node-v2 source·원래 ready/socket-plan SHA·기존 raw/headACK 현재 검사를 v600 순서에 연결했다. late/partial 응답·원본 보존/재발행 거절·명시 원복·현재성 경쟁·정상 Running/RV churn과 새 /tmp 실제 API/outbox의 commit 뒤 ACK 유실·reopen을 시험했다. 최종 related497/신규83 통과·전체17,259 수집만·실제 cluster/managed DB/예약·GPU/정산 변경0·SQL/lock·원본11/frozen45/native70/직전 증거71 유지·goal active다.
 

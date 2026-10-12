@@ -1,6 +1,7 @@
 """Real local borrowed pipes/process; remote native/GPU replies are TEST only."""
 
 import os
+import select
 import subprocess
 import sys
 import threading
@@ -16,6 +17,7 @@ from scripts.runtime_original_installer_port import OriginalInstallerPort
 PEER = """
 import json,sys,time
 mode=sys.argv[1]
+sys.stdout.buffer.write(b'TEST-PipeReady\\n');sys.stdout.buffer.flush()
 if mode=='no-read':time.sleep(60)
 for line in sys.stdin:
  packet=json.loads(line);op=packet['operation']
@@ -62,6 +64,10 @@ def factory():
             bufsize=0,
         )
         owned.append(child)
+        # Separate interpreter startup from the deliberately short operation timeout.
+        # This marker is TEST only, never native/observer Ready or GPU authority.
+        assert select.select([child.stdout.fileno()], [], [], 5)[0]
+        assert child.stdout.readline() == b"TEST-PipeReady\n"
 
         def current():
             # Shape-only TEST identity, not an inspected/held native kubelet.
