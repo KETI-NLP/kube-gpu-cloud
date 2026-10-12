@@ -1,6 +1,12 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
-## v0.616 현재 — 기존 raw-copy 적용 불가·현재 Unknown의 independent recovery
+## v0.617 현재 — 제품 보정 공급 완료·terminal/no-Close Unknown 복구
+
+[실제 수용](../../design/health-candidate-pilot-acceptance-v0617.md)/[증거](../../evidence/health-candidate-pilot-acceptance-v0617-2026-10-12.json). 같은 설치의 제품 source b401f05/image616·TLS/import/ref-content/CPU/known UID 정리·CAS/Ready4/모듈SHA/사용자 API GET 수용·Unknown180/예약 보존이다. original handle74303 native2는 terminal137·재기동/FD 채택0·물리 반환 증거 아님이다. 개발617 related304/new10 통과·이번 전수/DB0·첫 배포판 미완료다.
+
+다음 P1-O1/O2/O3는 **issued-before-native/no-Close/원래 수명 종료 Unknown의 적격 독립 recovery와 실제 authority 경로**다. 기존 copy 입력 부재·소급 source/metadata/404/timeout/SQL/예산 우회0이다. 보정 후보/RBAC/공급을 반복하지 않고 actual NRI/raw/headACK/current·GPU/독립 반환/기존 비영 정산·다중 노드→same P2/P3/RC·전수를 완결해야 한다.
+
+## v0.616 이력 — 기존 raw-copy 적용 불가·현재 Unknown의 independent recovery
 
 보정된 offline candidate v0.616(source `b401f05`)의 wheel7/payload709/CLI27/basic install·동일 health CPU/spec 변경 검출/모듈 SHA를 수용했다. 실패615/base/archive 보존·target import/rollout0이다. 후보 재빌드를 반복하지 않고 actual 공급/current 영향과 이 Unknown의 적격 independent recovery가 다음이며 image586/원래 수명/hold180은 유지한다.
 

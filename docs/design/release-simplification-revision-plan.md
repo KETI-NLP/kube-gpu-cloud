@@ -1,6 +1,10 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
-## v0.616 현재 적용 — 원문 없는 복구 거절·snapshot 값 분리
+## v0.617 현재 적용 — 준비물 반복 없이 실제 보정 공급·Unknown 보존
+
+[실제 수용](health-candidate-pilot-acceptance-v0617.md)/[증거](../evidence/health-candidate-pilot-acceptance-v0617-2026-10-12.json). 완료 후보616을 재빌드하지 않고 same-install current/TLS/import/ref-content/CPU/known UID 정리·기존 image-only CAS/Ready4로 소비했다. 설치자 검토 allowlist만 추가·관련304/new10 통과·현재 사용자 GET/Unknown180/예약·non-release 설정 보존이다. original native2 terminal137을 실제 관찰해 더 이상 live로 표시하지 않으며 재기동/FD 재채택·physical 추정0이다. 다음은 terminal/no-Close Unknown의 적격 독립 recovery·실제 P1/정산→same P2/P3/RC이며 마친 공급/RBAC 반복·소급 source/예산 우회0·첫 배포판 미완료다.
+
+## v0.616 이력 적용 — 원문 없는 복구 거절·snapshot 값 분리
 
 [실제 감사·보정](unknown-source-audit-snapshot-v0616.md)/[증거](../evidence/unknown-source-audit-snapshot-v0616-2026-10-12.json). existing raw-copy가 새 Close를 만들지 않는 경계를 실제 source8/raw0/journal2 부재로 확인했고 Unknown·원래 수명을 보존했다. snapshot의 mutable policy alias는 offline 후보 CPU에서 재현해 deepcopy로 분리·기존 health/launch/CAS/회계 경계는 유지했다. 구 recovery172/새 policy136 합산0·failed 후보 보존·target 공급/rollout0·새 authority/SQL/계량0이다. 다음은 corrected 후보 검증과 current independent recovery→actual P1/비영 정산→same P2/P3/RC이며 no-Close를 metadata/empty history/소급 source/예산 우회로 처리하지 않는다. 첫 배포판 미완료다.
 

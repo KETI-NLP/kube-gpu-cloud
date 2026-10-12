@@ -355,6 +355,7 @@ def rollout_fixture(tmp_path, monkeypatch):
         "v0.523",
         "v0.576",
         "v0.586",
+        "v0.616",
     ],
 )
 def test_rollout_response_loss_restarts_without_replacing_applied_secret(
@@ -400,6 +401,7 @@ def test_unreviewed_release_rejected_before_cluster_or_secret_mutation(tmp_path,
         "v0.523",
         "v0.576",
         "v0.586",
+        "v0.616",
     ],
 )
 def test_same_schema_release_preserves_archive_and_all_non_release_material(
@@ -476,6 +478,9 @@ def test_same_schema_release_preserves_archive_and_all_non_release_material(
         "v0.585",
         "v0.587",
         "v0.586\n",
+        "v0.615",
+        "v0.617",
+        "v0.616\n",
     ],
 )
 def test_unreviewed_release_refuses_before_external_io(tmp_path, monkeypatch, release):
@@ -508,7 +513,18 @@ def test_public_non_release_digest_never_returns_private_material(key):
 
 @pytest.mark.parametrize(
     "release",
-    ["v0.242", "v0.248", "v0.254", "v0.259", "v0.350", "v0.455", "v0.512", "v0.523", "v0.586"],
+    [
+        "v0.242",
+        "v0.248",
+        "v0.254",
+        "v0.259",
+        "v0.350",
+        "v0.455",
+        "v0.512",
+        "v0.523",
+        "v0.586",
+        "v0.616",
+    ],
 )
 def test_rollout_prevalidates_foreign_last_target_before_any_write(tmp_path, monkeypatch, release):
     args, state, runner = rollout_fixture(tmp_path, monkeypatch)
@@ -525,7 +541,18 @@ def test_rollout_prevalidates_foreign_last_target_before_any_write(tmp_path, mon
 @pytest.mark.parametrize("drift", ["subject", "boot", "namespace"])
 @pytest.mark.parametrize(
     "release",
-    ["v0.242", "v0.248", "v0.254", "v0.259", "v0.350", "v0.455", "v0.512", "v0.523", "v0.586"],
+    [
+        "v0.242",
+        "v0.248",
+        "v0.254",
+        "v0.259",
+        "v0.350",
+        "v0.455",
+        "v0.512",
+        "v0.523",
+        "v0.586",
+        "v0.616",
+    ],
 )
 def test_rollout_rechecks_authority_and_target_between_writes(
     tmp_path, monkeypatch, drift, release

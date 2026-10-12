@@ -1,6 +1,10 @@
 # 05 — 개발·시험·빌드·증거 기록 실행 안내
 
-## v0.616 현재 — 구 source recovery와 새 snapshot cohort 분리
+## v0.617 현재 — 실제 공급과 로컬 설치자 회귀 분리
+
+[계약](../../design/health-candidate-pilot-acceptance-v0617.md)/[증거](../../evidence/health-candidate-pilot-acceptance-v0617-2026-10-12.json). 최종 같은 source 관련5파일304 수집/실행/통과·신규10·JUnit8.937초/경고2·fail/error/skip0·literal exact다. sandbox293pass/11loopback PermissionError·초기 파일명 수집exit4/실행0은 별도 보존/합산0이다. 이번 전수 수집/실행/DB0·보존35DB 접촉0·과거616의17,469은 과거 수집만이다. 실제 same-install TLS/import/content/CPU/UID 정리/Ready4/모듈SHA/사용자 API·Unknown180 보존과 GPU/physical/비영 정산 미완료를 구분한다. original native2 terminal137은 반환 권위가 아니며 기존 입력 없는 recovery를 양성으로 시험하지 않는다. 다음은 적격 independent recovery·actual P1→same P2/P3/RC·고정 source 전수다.
+
+## v0.616 이력 — 구 source recovery와 새 snapshot cohort 분리
 
 candidate source `b401f05`의 v0.616 재빌드: full installed payload709/CLI27/basic install·same failed health CPU regression·두 모듈 SHA 통과, network none/pull false·실패615/base/archive 유지·target import/rollout0이다. 이 CPU/artifact 증거는 actual GPU/recovery/배포 수용이 아니다.
 

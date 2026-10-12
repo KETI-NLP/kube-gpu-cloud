@@ -1,6 +1,10 @@
 # GPT-5.6-Sol High 개발 인계서
 
-## v0.616 현재 — source8 원문/Close 부재·snapshot 분리
+## v0.617 현재 — 같은 설치 image616 실제 보정 수용
+
+[현재 계약·다음](../../design/health-candidate-pilot-acceptance-v0617.md)/[증거](../../evidence/health-candidate-pilot-acceptance-v0617-2026-10-12.json). source b401f05/image616 실제 TLS/import/ref-content/CPU/정리·CAS/Ready4/모듈SHA/사용자 TLS GET 수용·개발617 관련304/new10 통과다. original74303 native2는 terminal137·Unknown180/예약은 유지·FD 채택/환불0이다. 이번 전수/DB0·첫 배포판 미완료다. 다음은 이 terminal/no-Close Unknown의 적격 독립 복구·실제 authority, actual P1 GPU/비영 정산→same P2/P3/RC다. 마친 공급/RBAC를 반복하지 않는다.
+
+## v0.616 이력 — source8 원문/Close 부재·snapshot 분리
 
 후속 candidate 수용: source commit `b401f05`의 offline 후보v0.616·wheel7/payload709/CLI27/basic install·동일 health CPU/두 모듈 전체 SHA가 통과했다. 실패 후보615/base/archive 보존·target import/rollout0이며 실제 제품586·Unknown/원래 수명은 유지한다. source commit과 검증 문서 commit을 구분한다.
 

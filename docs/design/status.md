@@ -1,4 +1,12 @@
-# v0.616 현재 — 실제 source8/Close 부재 감사·snapshot alias 보정
+# v0.617 현재 — health 보정 실제 공급·Ready4·원래 native terminal/Unknown 보존
+
+[실제 수용·다음 개발](health-candidate-pilot-acceptance-v0617.md)/[증거](../evidence/health-candidate-pilot-acceptance-v0617-2026-10-12.json). 기준 `13db634` / schema062·제품 source `b401f05`/image616·goal active다. 승인된 같은 설치/TLS/import/ref-content/no-hostpath CPU/원래 UID 정리를 기존 공식 도구로 수용했다. 검토된 release616만 allowlist에 연결·current CAS dry-run→Secret release/Deployment4 image 변경·Ready4/restart0/설치 모듈SHA/공식 사용자 TLS GET을 확인했다. non-release Secret/PVC/DB UID·node boot/helper·RBAC/host/source/keys/epoch 보존·Unknown180/ExecutionUnknown6/예약 active/exposure blocked·계량/release 없음 유지다.
+
+같은 handle74303에서 **원래 native2 terminal137**을 19:01:32Z 관찰했다. 부모 종료/교체·native restart/FD 채택·close 우회0·종료를 물리 권위로 승격0이다. 과거 live 자료와 현재 terminal을 구분한다. LOCAL 관련5파일 **304 수집/실행/통과**·신규10·JUnit8.937초/경고2·fail/error/skip0이다. sandbox293pass/11socket 실패는 별도·합산0·이번 전수 수집/실행0·과거616의17,469 수집 이력만·35DB/이번 DB 시험0·SQL/lock/원본/frozen/native/서명/과거85증거 보존·첫 배포판 미완료다.
+
+**다음 필수 P1-O1/O2/O3:** 이번 issued-before-native/no-Close/원래 수명 종료 Unknown에 적용할 적격 독립 recovery·실제 hardware/driver authority가 필요하다. 소급 source/backfill·FD 채택·404/timeout 해제·새 project/예산 우회0이다. 이미 마친 후보 공급/RBAC/standalone 준비를 반복하지 않고 actual NRI/raw/headACK/current·GPU·독립 반환/기존 비영 정산·다중 노드→same P2/P3/RC·고정 source 전수를 진행한다.
+
+# v0.616 이력 — 실제 source8/Close 부재 감사·snapshot alias 보정
 
 [실제 감사·후보 실패·보정](unknown-source-audit-snapshot-v0616.md)/[증거](../evidence/unknown-source-audit-snapshot-v0616-2026-10-12.json). 기준 `1dbda49` / schema062·goal active다. 같은 live handle74303/original2/Unknown hold180·예약을 유지했다. 기존 RO helper·source8 exact pin/SQLite mode=ro·전후 SHA/current own TLS로 revision2/raw·ACK·session0/이번 host journal2 부재를 확인했다. 기존 committed-Close recovery/fence/physical의 필수 입력이 없으므로 실행하지 않았다. 빈 root/404/오류/새 소급 source를 권위로 채택·Unknown 해제0이다.
 
