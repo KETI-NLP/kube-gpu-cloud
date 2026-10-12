@@ -1,0 +1,673 @@
+"""Original native startup frame, embedded in the approved installer ONLY.
+
+The existing original custody, native TLS/current authorization and native
+first driver own effects. No previous owner/FD adoption, restart, accounting,
+fixture authority or automatic release. Importing this module has no effects.
+"""
+
+import hashlib
+import json
+import os
+import socket
+import stat
+import struct
+import sys
+from contextlib import ExitStack
+from dataclasses import asdict
+from pathlib import Path
+from uuid import UUID, uuid4
+
+from gpu_platform_agent.kubernetes_http import KubernetesHTTPS
+from gpu_platform_agent.runtime_cri_peer import KernelProcessHandle, ShimIdentity
+from gpu_platform_agent.runtime_daemon_process import (
+    CNI_CAPS,
+    ROOTFUL_CNI,
+    validate_execution_envelope,
+)
+from gpu_platform_agent.runtime_gpu_current import GPU_ADMISSION_CAPS
+from gpu_platform_agent.runtime_gpu_host_bootstrap import PROFILE as BOOTSTRAP
+from gpu_platform_agent.runtime_gpu_host_bootstrap import declaration
+from gpu_platform_agent.runtime_gpu_host_environment import PROFILE as ENVIRONMENT
+from gpu_platform_agent.runtime_gpu_host_environment import enter
+from gpu_platform_agent.runtime_gpu_host_environment import inputs as environment_inputs
+from gpu_platform_agent.runtime_gpu_host_plan import GPUHostPlan, identity
+from gpu_platform_agent.runtime_gpu_host_runtime import BOOTSTRAP_STARTUP_PROFILE, _startup_inputs
+from gpu_platform_agent.runtime_host_owned_command import _Custody
+from gpu_platform_agent.runtime_kubelet_frontend import envelope, primary_pin
+from gpu_platform_agent.runtime_member_compile import (
+    prepare_kubelet_template,
+    prepare_resource_template,
+    prepare_template,
+)
+from gpu_platform_agent.runtime_sandbox_current import capabilities
+from gpu_platform_agent.scoped_runc import DirectoryPin, opened
+from gpu_platform_agent.strict_json import decode_json
+from gpu_platform_agent.systemd_private_manager import PrivateManagerPolicy, PrivateSystemdManager
+from gpu_platform_evidence import canonical, digest
+from gpu_platform_evidence.allocation_lifecycle import NodeScope
+
+
+def read_packet(stream, maximum):
+    raw = stream.readline(maximum + 1)
+    if not raw:
+        return None
+    if type(raw) is not bytes or len(raw) > maximum or not raw.endswith(b"\n"):
+        raise ValueError("OriginalNativePacketRejected")
+    value = decode_json(raw, "original native frame input")
+    if type(value) is not dict:
+        raise ValueError("OriginalNativePacketRejected")
+    return value
+
+
+def main():
+    if sys.flags.optimize:
+        raise ValueError("OriginalNativeOptimizedInterpreterRejected")
+    v = read_packet(sys.stdin.buffer, 2 * 1024**2)
+    assert v is not None
+    assert hashlib.sha256(v["first_driver_code"].encode()).hexdigest() == v["first_driver_sha256"]
+    prefix = Path(v["prefix"])
+    stage = Path(v["stage"])
+    assert sys.prefix == str(prefix / "python") and os.getuid() == os.getgid() == 0
+
+    def pin(path):
+        i = Path(path).lstat()
+        return dict(device=i.st_dev, inode=i.st_ino, owner=i.st_uid, mode=i.st_mode)
+
+    assert (
+        hashlib.sha256((prefix / "manifest.json").read_bytes()).hexdigest() == v["manifest_sha256"]
+        and pin(stage)["owner"] == 0
+        and pin(stage)["mode"] == 0o40700
+    )
+    for path, want in v["source_inputs"]["layout"]["directory_pins"].items():
+        assert pin(path) == want
+    removed_pins = {}
+
+    def write(leaf, data):
+        path = stage / leaf
+        fd = os.open(
+            path, os.O_WRONLY | os.O_CREAT | os.O_EXCL | os.O_NOFOLLOW | os.O_CLOEXEC, 0o600
+        )
+        try:
+            view = memoryview(data)
+            while view:
+                n = os.write(fd, view)
+                assert n > 0
+                view = view[n:]
+            os.fsync(fd)
+            removed_pins[leaf] = dict(pin=pin(path), sha256=hashlib.sha256(data).hexdigest())
+        finally:
+            os.close(fd)
+
+    write("bootstrap-ca.pem", bytes.fromhex(v.pop("bootstrap_ca_hex")))
+    write("bootstrap.token", v.pop("bootstrap_token").encode())
+    write("operator.token", v.pop("operator_token").encode())
+    write("kube-ca.pem", bytes.fromhex(v.pop("native_ca_hex")))
+    write("kube.token", v.pop("native_token").encode())
+    manager = dict(
+        manager_sha256=v["files"]["manager"]["sha256"],
+        library=v["manager_library"],
+        library_sha256=v["manager_library_sha256"],
+    )
+    manifest = json.loads((prefix / "manifest.json").read_bytes())
+    daemon = dict(
+        binary=str(prefix / "bin/containerd"),
+        binary_sha256=manifest["files"]["bin/containerd"]["sha256"],
+        config=str(prefix / "runtime.toml"),
+        config_sha256=manifest["files"]["runtime.toml"]["sha256"],
+        prefix=str(prefix),
+        prefix_pin=pin(prefix),
+        timeout=10,
+        execution_profile="rootful-cni-v1",
+    )
+    decl = declaration(
+        dict(
+            profile=BOOTSTRAP,
+            target=v["target"],
+            expected_subject=v["expected_subject"],
+            manager=manager,
+            daemon=daemon,
+            link_pin=v["source_inputs"]["link_pin"],
+        )
+    )
+    startup = dict(
+        profile=BOOTSTRAP_STARTUP_PROFILE,
+        journal=dict(
+            directory=str(prefix / "state/journal/host" / v["attempt_id"]),
+            attempt_id=v["attempt_id"],
+            host_bootstrap=decl,
+        ),
+        manager=manager,
+        daemon=daemon,
+        link_pin=v["source_inputs"]["link_pin"],
+        bootstrap_credentials=dict(
+            ca_file=str(stage / "bootstrap-ca.pem"),
+            token_file=str(stage / "bootstrap.token"),
+            connect_address=v["bootstrap_connect_address"],
+        ),
+        execution=None,
+    )
+    startup, _ = _startup_inputs(startup)
+    document = dict(
+        profile=ENVIRONMENT,
+        startup=startup,
+        cgroup_view=dict(
+            boot_id=v["original_manager"]["boot_id"],
+            manager_sha256=manager["manager_sha256"],
+            namespace=v["original_cgroup_namespace"],
+        ),
+    )
+    write("host-environment.json", canonical(document))
+    host_document = json.loads(canonical(document))
+    initial = os.stat("/proc/thread-self/ns/cgroup")
+    closed = False
+    with ExitStack() as stack:
+        custody = _Custody(stack)
+        for leaf in [
+            "host-environment.json",
+            "bootstrap-ca.pem",
+            "bootstrap.token",
+            "operator.token",
+            "kube-ca.pem",
+            "kube.token",
+        ]:
+            custody.retain(str(stage / leaf), 2 * 1024**2)
+        startup, _, policy = environment_inputs(document)
+        view = enter(startup, policy, admission=True)
+        stack.callback(view.__exit__, None, None, None)
+        actor = ShimIdentity.inspect_kernel(os.getpid())
+        custody.approve(actor)
+        kubelet = stack.enter_context(KernelProcessHandle(identity(v["original_kubelet"])))
+        kubelet.inspect()
+        validate_execution_envelope(ROOTFUL_CNI)
+        required = GPU_ADMISSION_CAPS | CNI_CAPS
+        assert all(mask & required == required for mask in capabilities())
+        caps = envelope(os.getpid())
+        assert (
+            caps[b"CapEff"] == caps[b"CapPrm"] == caps[b"CapBnd"] == required
+            and caps[b"CapInh"] == caps[b"CapAmb"] == 0
+            and caps[b"NoNewPrivs"] == 1
+        )
+        channel = stack.enter_context(socket.socket(socket.AF_UNIX, socket.SOCK_STREAM))
+        channel.settimeout(5)
+        channel.connect(v["primary_endpoint"])
+        pid, uid, gid = struct.unpack(
+            "3i", channel.getsockopt(socket.SOL_SOCKET, socket.SO_PEERCRED, 12)
+        )
+        assert uid == gid == 0 and pid not in {1, actor.pid, kubelet.original.pid}
+        peer_fd = channel.getsockopt(socket.SOL_SOCKET, 77)
+        try:
+            peer = stack.enter_context(
+                KernelProcessHandle(ShimIdentity.inspect_kernel(pid), kernel_fd=peer_fd)
+            )
+        finally:
+            os.close(peer_fd)
+        channel.setblocking(False)
+        primary = (channel, peer)
+        origin = primary_pin(primary)
+        plan = GPUHostPlan(
+            NodeScope(v["target"]["cluster_uid"], v["target"]["node_uid"], v["target"]["boot_id"]),
+            v["attempt_id"],
+            digest(decl),
+            actor,
+            identity(v["original_manager"]),
+        )
+        manager_port = PrivateSystemdManager(
+            plan, PrivateManagerPolicy(original=plan.init, **manager)
+        )
+        stack.callback(manager_port.close)
+        native = v["native"]
+        runtime = v["user_runtime"]
+        kube = dict(
+            server=native["server"],
+            connect_address=native["connect_address"],
+            ca_file=str(stage / "kube-ca.pem"),
+            ca_sha256=native["ca_sha256"],
+            token_file=str(stage / "kube.token"),
+            cluster_uid=v["target"]["cluster_uid"],
+            namespace=runtime["namespace"]["name"],
+            namespace_uid=runtime["namespace"]["uid"],
+        )
+        upstream = KubernetesHTTPS(kube)
+        ssr = upstream.request(
+            "POST",
+            "/apis/authentication.k8s.io/v1/selfsubjectreviews",
+            dict(apiVersion="authentication.k8s.io/v1", kind="SelfSubjectReview"),
+        )
+        assert ssr["status"]["userInfo"]["username"] == v["executor_subject"]
+        checks = []
+        for group, resource, name, namespace, verb, want in [
+            ("", "namespaces", "kube-system", "", "get", True),
+            ("", "namespaces", kube["namespace"], "", "get", True),
+            *[("", "nodes", n["name"], "", "get", True) for n in runtime["nodes"]],
+            (
+                "node.k8s.io",
+                "runtimeclasses",
+                runtime["runtime_class"]["object"]["name"],
+                "",
+                "get",
+                True,
+            ),
+            ("", "pods", "", kube["namespace"], "get", True),
+            ("apps", "statefulsets", "", kube["namespace"], "get", True),
+            ("leaderworkerset.x-k8s.io", "leaderworkersets", "", kube["namespace"], "get", True),
+            ("", "secrets", "", kube["namespace"], "get", False),
+            ("", "pods", "", v["target"]["system_namespace"], "create", False),
+            ("", "pods", "", kube["namespace"], "create", False),
+            ("", "nodes", "not-approved-node", "", "get", False),
+            ("", "namespaces", "", "", "list", False),
+            ("node.k8s.io", "runtimeclasses", "not-approved-runtime", "", "get", False),
+            ("node.k8s.io", "runtimeclasses", "", "", "list", False),
+            ("apps", "statefulsets", "", "different-namespace", "get", False),
+            ("apps", "statefulsets", "", kube["namespace"], "list", False),
+            ("apps", "statefulsets", "", kube["namespace"], "watch", False),
+            ("apps", "statefulsets", "", kube["namespace"], "create", False),
+            ("apps", "statefulsets", "", kube["namespace"], "update", False),
+            ("apps", "statefulsets", "", kube["namespace"], "patch", False),
+            ("apps", "statefulsets", "", kube["namespace"], "delete", False),
+        ]:
+            attrs = dict(group=group, resource=resource, verb=verb)
+            if name:
+                attrs["name"] = name
+            if namespace:
+                attrs["namespace"] = namespace
+            reply = upstream.request(
+                "POST",
+                "/apis/authorization.k8s.io/v1/selfsubjectaccessreviews",
+                dict(
+                    apiVersion="authorization.k8s.io/v1",
+                    kind="SelfSubjectAccessReview",
+                    spec=dict(resourceAttributes=attrs),
+                ),
+            )
+            assert reply["status"]["allowed"] == want and not reply["status"].get("evaluationError")
+            checks.append(dict(attributes=attrs, allowed=want))
+        gets = []
+        for path, want in [
+            ("/api/v1/namespaces/kube-system", v["target"]["cluster_uid"]),
+            ("/api/v1/namespaces/" + kube["namespace"], kube["namespace_uid"]),
+            *[(("/api/v1/nodes/" + n["name"]), n["uid"]) for n in runtime["nodes"]],
+            (
+                "/apis/node.k8s.io/v1/runtimeclasses/" + runtime["runtime_class"]["object"]["name"],
+                runtime["runtime_class"]["object"]["uid"],
+            ),
+        ]:
+            row = upstream.request("GET", path)
+            assert row["metadata"]["uid"] == want and not row["metadata"].get("deletionTimestamp")
+            gets.append(dict(path=path, uid=want))
+        document = v["template"]
+        old = Path(document["prefix"])
+        document = json.loads(
+            canonical(document)
+            .decode()
+            .replace(str(old), str(prefix))
+            .replace(v["template_stage"], str(stage))
+        )
+        document["runtime_config_base64"] = v["static"]["runtime_config_base64"]
+        execution = document["execution"]
+        x = v["source_inputs"]
+        execution["source"] = x["source_inputs"]["allocation"]["source"]
+        execution["permission"] = execution["source"]["transport"] | dict(
+            token_file=str(stage / "operator.token")
+        )
+        execution["kubernetes"] = kube
+        execution["caller"] = v["caller"] | dict(
+            shim_namespaces=[list(n) for n in actor.namespaces]
+        )
+        execution["infrastructure"] = v["static"]["infrastructure"]
+        execution["gpu"]["mapping"] = v["static"]["GPU_mapping"]
+        execution["allocation_plan"]["allocation_id"] = str(uuid4())
+        for kind in ["independent_deadline", "launch_fence", "physical_release"]:
+            execution["release_sources"][kind] = dict(
+                session_id=str(uuid4()), source=x["source_inputs"][kind]["source"]
+            )
+        native_root = prefix / "state/native-runc"
+        with opened(str(native_root), directory=True) as existing:
+            i = os.fstat(existing)
+            assert (
+                stat.S_ISDIR(i.st_mode)
+                and i.st_uid == i.st_gid == 0
+                and stat.S_IMODE(i.st_mode) == 0o700
+                and not os.listdir(existing)
+            )
+            # Empty directory pin is independently re-read now, not former owner custody.
+            DirectoryPin(**v["independent_native_root_pin"]).matches(existing)
+        execution["native"]["root"] = str(native_root)
+        execution["native"]["root_pin"] = pin(native_root)
+
+        def layout(kind):
+            d = prefix / "state" / kind
+            paths = dict(
+                directory=str(d / "ports"),
+                source_root=str(d / "sources"),
+                launch_root=str(d / "launches"),
+                bundle_root=str(d / "bundles"),
+            )
+            return paths | {n + "_pin": x["layout"]["directory_pins"][p] for n, p in paths.items()}
+
+        for kind in ["sandbox", "gpu"]:
+            execution[kind]["layout"] = layout(kind)
+            execution[kind]["journal_directory"] = str(prefix / "state/journal" / kind)
+        execution["network"]["directory_pin"] = x["layout"]["directory_pins"][
+            execution["network"]["directory"]
+        ]
+        execution["rpc"]["parent_pin"] = x["layout"]["directory_pins"][str(prefix / "state")]
+        for name in ["sandbox_config", "create_config"]:
+            document[name]["linux"]["resources"] = {}
+        document = prepare_resource_template(document, v["resources"]["independent_facts"])
+        for name in ["sandbox_config", "create_config"]:
+            document[name]["linux"]["security_context"] = {}
+        document["sandbox_config"]["dns_config"] = {}
+        document["create_config"]["mounts"] = []
+        facts = v["kubelet_facts"] | dict(
+            run_as_user=runtime["run_as_user"],
+            run_as_group=runtime["run_as_group"],
+            namespace=runtime["namespace"]["name"],
+        )
+        document = prepare_kubelet_template(document, facts)
+        assert (
+            prepare_template(document) == document
+            and "member_selector" not in document["execution"]
+            and "pod_name" not in document["execution"]["rpc"]
+        )
+        write("prepared-template.json", canonical(document))
+        originals = dict(
+            actor=asdict(actor),
+            init=asdict(plan.init),
+            kubelet=asdict(kubelet.original),
+            primary=asdict(peer.original),
+            startup=startup,
+            prepared_template=document,
+            prepared_template_sha256=digest(document),
+            native_root=dict(path=str(native_root), pin=pin(native_root)),
+            executor_subject=v["executor_subject"],
+            native_kubernetes=kube,
+            SSAR=checks,
+            GETs=gets,
+            stage=str(stage),
+        )
+
+        def current():
+            custody.current()
+            view.current()
+            kubelet.inspect()
+            assert primary_pin(primary) == origin
+            manager_port._current()
+            assert (
+                manager_port.channel is manager_port.original_channel
+                and manager_port.peer is manager_port.original_peer
+                and manager_port.bus is manager_port.original_bus
+            )
+            assert (
+                upstream.request(
+                    "POST",
+                    "/apis/authentication.k8s.io/v1/selfsubjectreviews",
+                    dict(apiVersion="authentication.k8s.io/v1", kind="SelfSubjectReview"),
+                )["status"]["userInfo"]["username"]
+                == v["executor_subject"]
+            )
+            custody.current()
+
+        def report(event):
+            current()
+            print(
+                json.dumps(
+                    dict(
+                        event=event,
+                        originals=originals
+                        if event == "NativeExecutionCredentialsRetained"
+                        else None,
+                        originals_sha256=digest(originals),
+                        same_private_FDs=True,
+                        originals_alive=True,
+                        prepared_before_reserve=True,
+                        no_S1_or_runtime_attempt=True,
+                        physical_or_settlement_authority=False,
+                    )
+                ),
+                flush=True,
+            )
+
+        """Trusted same-original installer operations, not an authority protocol.
+     
+     Embedded INSIDE the original569 startup frame before it leaves the ExitStack.
+     All actual effects delegate to committed573 and installed570 primitives. No
+     credential/FD adoption, retries, release/accounting or new process discovery.
+     """
+        import copy
+        import io
+        from contextlib import redirect_stdout
+
+        from gpu_platform_agent.runtime_gpu_host_bootstrap import OriginalGPUNodeBootstrap
+        from gpu_platform_agent.runtime_kubelet_command import (
+            WHOLE_BOUND_PROFILE,
+            _retain_uncertain_originals,
+        )
+        from gpu_platform_agent.runtime_kubelet_route import HOST, prepare
+        from gpu_platform_agent.runtime_member_compile import complete_template
+
+        # Names below are the SAME original native startup frame's objects, not metadata
+        # loaded from a previous PID/session. This file is embedded, never standalone.
+        driver_namespace = {"__name__": "trusted_first_installer573"}
+        exec(
+            compile(v.pop("first_driver_code"), "<committed-first-driver573>", "exec"),
+            driver_namespace,
+        )
+        Driver = driver_namespace["OriginalFirstKubelet"]
+        listener = str(prefix / "state" / ("k-" + UUID(v["attempt_id"]).hex[:16] + ".sock"))
+        route_directory = prefix / "state/journal" / ("route-" + v["attempt_id"])
+        normal = OriginalGPUNodeBootstrap(decl, startup["bootstrap_credentials"])
+        normal.current()
+        current()
+        prepare(
+            route_directory,
+            HOST,
+            v["route_expected"],
+            "unix://" + listener,
+            **dict(
+                cluster_uid=v["target"]["cluster_uid"],
+                node_uid=v["target"]["node_uid"],
+                boot_id=v["target"]["boot_id"],
+            ),
+        )
+        normal.current()
+        current()
+        driver = None
+        bind_attempted = False
+        restored = False
+        originals["route_directory"] = str(route_directory)
+        originals["listener_path"] = listener
+        originals["original_route_prepared_before_reserve"] = True
+
+        def answer(operation, **result):
+            # Even a successful normal Ready/closed frame is not GPU return/settlement.
+            print(
+                json.dumps(
+                    dict(
+                        event="OriginalFirstInstaller",
+                        operation=operation,
+                        **result,
+                        authority=False,
+                    )
+                ),
+                flush=True,
+            )
+
+        report("NativeExecutionCredentialsRetained")
+        try:
+            while True:
+                command = None
+                try:
+                    command = read_packet(sys.stdin.buffer, 32768)
+                    if command is None:
+                        break
+                    op = command["operation"]
+                    assert set(command) == (
+                        {"operation", "member"}
+                        if op == "bind"
+                        else {"operation", "identity"}
+                        if op in {"start", "restore", "restore-ready"}
+                        else {"operation"}
+                    )
+                    if op == "poll":
+                        custody.current()
+                        view.current()
+                        manager_port._current()
+                        assert primary_pin(primary) == origin
+                        if driver is None or not driver.activation_attempted:
+                            kubelet.inspect()
+                        answer(
+                            op,
+                            activation_attempted=bool(driver and driver.activation_attempted),
+                            frontend_attempted=bool(driver and driver.start_attempted),
+                        )
+                    elif op == "bind":
+                        assert driver is None and not bind_attempted
+                        bind_attempted = True
+                        execution = complete_template(document, command["member"])
+                        host = copy.deepcopy(host_document)
+                        host["startup"]["execution"] = execution
+                        raw = dict(
+                            profile=WHOLE_BOUND_PROFILE,
+                            startup=host,
+                            actor=asdict(actor),
+                            kubelet=dict(identity=asdict(kubelet.original)),
+                            listener=dict(path=listener, parent_pin=pin(prefix / "state")),
+                            frontend=dict(
+                                binary=v["files"]["frontend"]["path"],
+                                binary_sha256=v["files"]["frontend"]["sha256"],
+                                timeout=10,
+                            ),
+                            primary=dict(
+                                fd=channel.fileno(),
+                                peer_fd=peer.fd,
+                                identity=asdict(peer.original),
+                                descriptor_pin=dict(
+                                    device=os.fstat(channel.fileno()).st_dev,
+                                    inode=os.fstat(channel.fileno()).st_ino,
+                                    mode=os.fstat(channel.fileno()).st_mode,
+                                ),
+                            ),
+                        )
+                        driver = Driver(
+                            raw,
+                            custody,
+                            kubelet=kubelet,
+                            primary=primary,
+                            route_directory=route_directory,
+                            activation_file=str(
+                                prefix / "state" / ("a-" + UUID(v["attempt_id"]).hex[:16] + ".json")
+                            ),
+                            publication_path=str(
+                                prefix / "state" / ("p-" + UUID(v["attempt_id"]).hex[:16] + ".sock")
+                            ),
+                            child_inputs_file=str(
+                                prefix / "state" / ("c-" + UUID(v["attempt_id"]).hex[:16] + ".json")
+                            ),
+                        )
+                        answer(op, actual_member_current_resolved=True, host_effect_attempted=False)
+                    elif op == "activate":
+                        assert driver is not None
+                        output = io.StringIO()
+                        with redirect_stdout(output):
+                            rc = driver.activate()
+                        answer(
+                            op,
+                            exit_code=rc,
+                            transition=json.loads(output.getvalue()) if rc == 0 else None,
+                        )
+                    elif op == "observe-activation":
+                        assert driver is not None
+                        answer(op, transition=driver.observe_activation())
+                    elif op == "start":
+                        assert driver is not None
+                        held = stack.enter_context(
+                            KernelProcessHandle(identity(command["identity"]))
+                        )
+                        answer(op, original_FD_metadata=driver.start(held), native_ready=False)
+                    elif op == "observe-frontend":
+                        assert driver is not None
+                        answer(op, original_child_exited=driver.observe_frontend())
+                    elif op == "stop":
+                        assert driver is not None
+                        answer(op, original_child_exited=driver.stop_frontend())
+                    elif op == "restore":
+                        assert driver is not None
+                        held = stack.enter_context(
+                            KernelProcessHandle(identity(command["identity"]))
+                        )
+                        answer(op, transition=driver.restore(held))
+                    elif op == "restore-ready":
+                        assert driver is not None
+                        held = stack.enter_context(
+                            KernelProcessHandle(identity(command["identity"]))
+                        )
+                        result = driver.restored_ready(normal, held)
+                        restored = True
+                        answer(op, transition=result)
+                    elif op == "close":
+                        if driver is not None:
+                            driver.close()
+                        closed = True
+                        answer(
+                            op,
+                            original_frame_closed=True,
+                            restored_ready_checked=restored,
+                            no_runtime_attempt=not (driver and driver.activation_attempted),
+                        )
+                        break
+                    else:
+                        raise ValueError("UnknownOriginalInstallerOperation")
+                except BaseException:
+                    # Denied/lost operation does not discard this exact frame, reset an
+                    # attempt, release anything, or authorize a new installer/UID.
+                    try:
+                        answer(
+                            command.get("operation", "invalid")
+                            if isinstance(command, dict)
+                            else "invalid",
+                            failed=True,
+                            same_originals_retained=True,
+                        )
+                    except BaseException:
+                        pass
+            if not closed and driver is not None and driver.activation_attempted:
+                _retain_uncertain_originals((driver, manager_port, view, custody, stack))
+            if not closed:
+                raise RuntimeError("OriginalInstallerInputLostBeforeClose")
+        except BaseException:
+            if driver is not None and driver.activation_attempted:
+                _retain_uncertain_originals((driver, manager_port, view, custody, stack))
+            raise
+
+    restored_namespace = os.stat("/proc/thread-self/ns/cgroup")
+    assert (restored_namespace.st_dev, restored_namespace.st_ino) == (
+        initial.st_dev,
+        initial.st_ino,
+    )
+    for leaf, want in removed_pins.items():
+        path = stage / leaf
+        assert (
+            pin(path) == want["pin"]
+            and hashlib.sha256(path.read_bytes()).hexdigest() == want["sha256"]
+        )
+        path.unlink()
+    print(
+        json.dumps(
+            dict(
+                event="NativeExecutionCredentialsClosed",
+                original_FDs_closed=True,
+                original_namespace_restored=True,
+                no_runtime_attempt=not (driver and driver.activation_attempted),
+                no_S1_or_GPU_effects=not (driver and driver.start_attempted),
+                normal_route_restoration_checked=restored,
+                private_credentials_removed=True,
+                native_root_preserved=True,
+                authority=False,
+            )
+        ),
+        flush=True,
+    )
+
+
+if __name__ == "__main__":
+    main()

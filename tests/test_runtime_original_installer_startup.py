@@ -1,0 +1,393 @@
+"""Real CPU Popen/pipe handshake. All native identity/authority replies are TEST."""
+
+import copy
+import hashlib
+import inspect
+import io
+import json
+import os
+import select
+import subprocess
+import sys
+import time
+from dataclasses import asdict
+from types import SimpleNamespace
+from uuid import uuid4
+
+import pytest
+from gpu_platform_agent.journal import ProtocolError
+from gpu_platform_agent.runtime_cri_peer import ShimIdentity
+from gpu_platform_evidence import canonical, digest
+
+from scripts import runtime_original_installer_startup as module
+from scripts import runtime_original_native_frame as native
+
+PEER = """import json,sys,time
+mode=sys.argv[1];report=json.loads(sys.argv[2])
+sys.stdout.buffer.write(b'TEST-bootstrap-pipe\\n');sys.stdout.buffer.flush()
+if mode=='no-read':time.sleep(60)
+loader=json.loads(sys.stdin.buffer.readline());wire=json.loads(sys.stdin.buffer.readline())
+if mode=='delay':time.sleep(.2)
+raw=json.dumps(report).encode()+b'\\n'
+if mode=='duplicate':raw=b'{"event":"a","event":"b"}\\n'
+if mode=='EOF':sys.exit(0)
+if mode=='fragment':
+ sys.stdout.buffer.write(raw[:24]);sys.stdout.buffer.flush();time.sleep(.15);raw=raw[24:]
+sys.stdout.buffer.write(raw);sys.stdout.buffer.flush()
+for line in sys.stdin.buffer:
+ op=json.loads(line)['operation']
+ result=dict(event='OriginalFirstInstaller',operation=op,authority=False)
+ if op=='poll':result.update(activation_attempted=False,frontend_attempted=False)
+ if op=='close':result.update(original_frame_closed=True,restored_ready_checked=False,no_runtime_attempt=True)
+ print(json.dumps(result),flush=True)
+ if op=='close':
+  print(json.dumps(dict(event='NativeExecutionCredentialsClosed',original_FDs_closed=True,original_namespace_restored=True,private_credentials_removed=True,authority=False)),flush=True)
+  break
+"""
+
+
+@pytest.fixture
+def factory():
+    owned = []
+
+    def make(mode="normal", fault=None):
+        boot = str(uuid4())
+        expected = dict(
+            cluster_uid=str(uuid4()),
+            node_uid=str(uuid4()),
+            boot_id=boot,
+            namespace="TEST-user",
+            namespace_uid=str(uuid4()),
+            executor_subject="system:serviceaccount:TEST-user:agent-execution",
+            attempt_id=str(uuid4()),
+        )
+
+        def process(pid):
+            return asdict(
+                ShimIdentity(pid, 1, pid, boot, 0, 0, "a" * 64, "/", ((1, 2), (3, 4), (5, 6)))
+            )
+
+        template = dict(TEST_only=True)
+        originals = dict(
+            actor=process(120),
+            init=process(1),
+            kubelet=process(121),
+            primary=process(122),
+            original_route_prepared_before_reserve=True,
+            startup=dict(
+                journal=dict(
+                    attempt_id=expected["attempt_id"],
+                    host_bootstrap=dict(
+                        target={k: expected[k] for k in ("cluster_uid", "node_uid", "boot_id")}
+                    ),
+                )
+            ),
+            native_kubernetes={
+                k: expected[k] for k in ("cluster_uid", "namespace", "namespace_uid")
+            },
+            executor_subject=expected["executor_subject"],
+            prepared_template=template,
+            prepared_template_sha256=digest(template),
+        )
+        report = dict(
+            event="NativeExecutionCredentialsRetained",
+            originals=originals,
+            originals_sha256=digest(originals),
+            same_private_FDs=True,
+            originals_alive=True,
+            prepared_before_reserve=True,
+            no_S1_or_runtime_attempt=True,
+            physical_or_settlement_authority=False,
+        )
+        if fault == "authority":
+            report["physical_or_settlement_authority"] = True
+        if fault == "unprepared":
+            report["prepared_before_reserve"] = False
+        if fault == "node":
+            originals["startup"]["journal"]["host_bootstrap"]["target"]["node_uid"] = str(uuid4())
+        if fault == "namespace":
+            originals["native_kubernetes"]["namespace_uid"] = str(uuid4())
+        if fault == "attempt":
+            originals["startup"]["journal"]["attempt_id"] = str(uuid4())
+        if fault == "executor":
+            originals["executor_subject"] = "foreign"
+        if fault == "template":
+            originals["prepared_template_sha256"] = "e" * 64
+        if fault == "boot":
+            originals["primary"]["boot_id"] = str(uuid4())
+        if fault == "PID":
+            originals["actor"]["pid"] = 1
+        if fault == "root":
+            originals["actor"]["uid"] = 10001
+        if fault != "digest":
+            report["originals_sha256"] = digest(originals)
+        else:
+            report["originals_sha256"] = "e" * 64
+        child = subprocess.Popen(
+            [sys.executable, "-I", "-B", "-u", "-c", PEER, mode, json.dumps(report)],
+            stdin=subprocess.PIPE,
+            stdout=subprocess.PIPE,
+            stderr=subprocess.PIPE,
+            bufsize=0,
+        )
+        owned.append(child)
+        assert select.select([child.stdout.fileno()], [], [], 5)[0]
+        assert child.stdout.readline() == b"TEST-bootstrap-pipe\n"
+        start = module.OriginalInstallerStartup(child, lambda: process(121), expected, timeout=2)
+        inputs = dict(
+            target={k: expected[k] for k in ("cluster_uid", "node_uid", "boot_id")},
+            attempt_id=expected["attempt_id"],
+            executor_subject=expected["executor_subject"],
+            user_runtime=dict(
+                namespace=dict(name=expected["namespace"], uid=expected["namespace_uid"])
+            ),
+            bootstrap_token="TEST-private-only-input",
+        )
+        return SimpleNamespace(start=start, child=child, inputs=inputs, expected=expected)
+
+    try:
+        yield make
+    finally:
+        for child in owned:
+            if not child.stdin.closed:
+                child.stdin.close()
+            try:
+                child.wait(timeout=1)
+            except subprocess.TimeoutExpired:
+                child.terminate()
+                child.wait(timeout=5)
+            for stream in (child.stdin, child.stdout, child.stderr):
+                if not stream.closed:
+                    stream.close()
+
+
+def test_exact_packet_without_input_mutation_or_private_input_retention(factory):
+    s = factory()
+    before = copy.deepcopy(s.inputs)
+    wire = module.packet(s.inputs)
+    s.start.send(wire)
+    port = s.start.receive_ready()
+    assert s.inputs == before and port is s.start.port
+    assert "TEST-private-only-input" not in repr(vars(s.start))
+    assert port.current()["activation_attempted"] is False
+    port.close()
+    s.child.wait(timeout=5)
+    assert port.observe_closed()["terminal_exit_code"] == 0
+    assert not port.observe_closed()["GPU_return_or_settlement"]
+    with pytest.raises(ValueError):
+        s.start.send(wire)
+
+
+@pytest.mark.parametrize("mode", ["delay", "fragment"])
+def test_startup_timeout_keeps_same_pipe_partial_reply_and_never_resends(factory, mode):
+    s = factory(mode)
+    s.start.send(module.packet(s.inputs))
+    s.start.port.timeout = 0.03
+    with pytest.raises(TimeoutError):
+        s.start.receive_ready()
+    assert s.child.poll() is None and s.start.port.pending == "startup"
+    with pytest.raises(ValueError):
+        s.start.port.current()
+    with pytest.raises(ValueError):
+        s.start.send(module.packet(s.inputs))
+    time.sleep(0.25)
+    assert s.start.receive_ready() is s.start.port and s.start.port.pending is None
+
+
+@pytest.mark.parametrize(
+    "fault",
+    [
+        "authority",
+        "unprepared",
+        "node",
+        "namespace",
+        "attempt",
+        "executor",
+        "template",
+        "boot",
+        "PID",
+        "root",
+        "digest",
+    ],
+)
+def test_unbound_or_forged_startup_reply_rejects_without_restart_or_close(factory, fault):
+    s = factory(fault=fault)
+    s.start.send(module.packet(s.inputs))
+    with pytest.raises(ValueError):
+        s.start.receive_ready()
+    assert s.child.poll() is None and s.start.port.transport_rejected
+    assert not s.child.stdin.closed and not s.child.stdout.closed
+
+
+@pytest.mark.parametrize("mode", ["EOF", "duplicate"])
+def test_invalid_startup_transport_cannot_be_reconstructed(factory, mode):
+    s = factory(mode)
+    s.start.send(module.packet(s.inputs))
+    with pytest.raises((ValueError, EOFError, ProtocolError)):
+        s.start.receive_ready()
+    assert s.start.port.transport_rejected
+    with pytest.raises(ValueError):
+        s.start.receive_ready()
+
+
+@pytest.mark.parametrize(
+    "fault",
+    [
+        "code",
+        "driver",
+        "driver-sha",
+        "node",
+        "namespace",
+        "attempt",
+        "executor",
+        "duplicate",
+        "extra-line",
+    ],
+)
+def test_private_wire_or_binding_tamper_rejected_before_write(factory, fault):
+    s = factory()
+    raw = module.packet(s.inputs)
+    code, wire, _ = raw.split(b"\n")
+    code = json.loads(code)
+    wire = json.loads(wire)
+    if fault == "code":
+        code["code"] += "\n# changed"
+    if fault == "driver":
+        wire["first_driver_code"] += "\n# changed"
+    if fault == "driver-sha":
+        wire["first_driver_sha256"] = "e" * 64
+    if fault == "node":
+        wire["target"]["node_uid"] = str(uuid4())
+    if fault == "namespace":
+        wire["user_runtime"]["namespace"]["uid"] = str(uuid4())
+    if fault == "attempt":
+        wire["attempt_id"] = str(uuid4())
+    if fault == "executor":
+        wire["executor_subject"] = "foreign"
+    raw = canonical(code) + b"\n" + canonical(wire) + b"\n"
+    if fault == "duplicate":
+        raw = b'{"code":"a","code":"b"}\n' + canonical(wire) + b"\n"
+    if fault == "extra-line":
+        raw += b"{}\n"
+    with pytest.raises((ValueError, ProtocolError)):
+        s.start.send(raw)
+    assert not s.start.write_attempted and s.child.poll() is None
+
+
+def test_partial_startup_write_uncertain_preserves_process_and_descriptor_policy(factory):
+    s = factory("no-read")
+    s.inputs["TEST-large"] = "x" * 900000
+    raw = module.packet(s.inputs)
+    s.start.port.timeout = 0.03
+    before = os.get_blocking(s.child.stdin.fileno())
+    with pytest.raises(TimeoutError):
+        s.start.send(raw)
+    assert s.start.write_attempted and not s.start.sent and s.start.port.transport_rejected
+    assert s.child.poll() is None and os.get_blocking(s.child.stdin.fileno()) == before
+    with pytest.raises(ValueError):
+        s.start.send(raw)
+
+
+@pytest.mark.parametrize("raw", [b"[]\n", b"{}", b'{"a":1,"a":2}\n', b"x" * 33 + b"\n"])
+def test_native_packet_reader_rejects_non_object_duplicate_unbounded_or_unterminated(raw):
+    with pytest.raises((ValueError, ProtocolError)):
+        native.read_packet(io.BytesIO(raw), 32)
+
+
+def test_native_packet_reader_current_exact_and_EOF():
+    stream = io.BytesIO(b'{"operation":"poll"}\n')
+    assert native.read_packet(stream, 32) == dict(operation="poll")
+    assert native.read_packet(stream, 32) is None
+
+
+def test_public_native_module_import_has_no_runtime_effects_and_rejects_optimized_main():
+    code = inspect.getsource(native)
+    plain = subprocess.run(
+        [
+            sys.executable,
+            "-I",
+            "-B",
+            "-c",
+            "v={'__name__':'import_only'};exec(compile("
+            + repr(code)
+            + ",'<public-native-frame>','exec'),v);print('TEST-import-only')",
+        ],
+        capture_output=True,
+    )
+    assert plain.returncode == 0 and plain.stdout == b"TEST-import-only\n"
+    optimized = subprocess.run(
+        [
+            sys.executable,
+            "-O",
+            "-I",
+            "-B",
+            "-c",
+            "v={'__name__':'import_only'};exec(compile("
+            + repr(code)
+            + ",'<public-native-frame>','exec'),v);v['main']()",
+        ],
+        capture_output=True,
+    )
+    assert (
+        optimized.returncode != 0
+        and b"OriginalNativeOptimizedInterpreterRejected" in optimized.stderr
+    )
+
+
+def test_packet_seals_current_native_and_first_driver_sources():
+    raw = module.packet({"TEST": True})
+    loader, wire, _ = raw.split(b"\n")
+    loader = json.loads(loader)
+    wire = json.loads(wire)
+    assert loader["code"] == inspect.getsource(native)
+    assert (
+        hashlib.sha256(wire["first_driver_code"].encode()).hexdigest()
+        == wire["first_driver_sha256"]
+    )
+    assert "def main()" in loader["code"] and "first_driver_sha256" in loader["code"]
+
+
+def test_bootstrapped_same_ports_reach_sequence_preflight_and_explicit_close(
+    factory, tmp_path, monkeypatch
+):
+    from scripts import runtime_first_serving as sequence
+
+    first, second = factory(), factory()
+    ports = {}
+    for value in (first, second):
+        value.start.send(module.packet(value.inputs))
+        ports[value.expected["node_uid"]] = value.start.receive_ready()
+    events = []
+    observer = SimpleNamespace(
+        preflight=lambda: events.append("preflight"),
+        prepare=lambda *a: pytest.fail("no actual member"),
+        ready=lambda *a: pytest.fail("no actual observer"),
+    )
+    boots = {s.expected["node_uid"]: s.expected["boot_id"] for s in (first, second)}
+    order = sequence.OriginalServingSequence(ports, observer, boots, tmp_path / "original-order")
+
+    def denied(*a, **kw):
+        events.append("admission-denied")
+        raise ValueError("TEST-no-reservation")
+
+    monkeypatch.setattr(sequence, "admit", denied)
+    with pytest.raises(ValueError, match="TEST-no-reservation"):
+        order.request_admission(
+            None,
+            None,
+            str(uuid4()),
+            str(uuid4()),
+            1,
+            {},
+            None,
+            None,
+            None,
+            network=None,
+            policy_hashes=None,
+        )
+    assert events == ["preflight", "admission-denied"] and order.phase == "uncertain"
+    assert all(p is s.start.port for p, s in zip(ports.values(), (first, second), strict=True))
+    order.close()
+    for value in (first, second):
+        value.child.wait(timeout=5)
+        assert value.start.port.observe_closed()["terminal_exit_code"] == 0

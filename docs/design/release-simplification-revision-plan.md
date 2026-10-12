@@ -1,5 +1,9 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
+## v0.610 현재 적용 — private 기동 코드 의존 제거·같은 부모 수명 유지
+
+[구현·실제 수준](original-installer-startup-v0610.md)/[증거](../evidence/original-installer-startup-v0610-2026-10-12.json). 기존 검증 native 기동 원문 SHA를 확인해 저장소로 옮기고 고정 대상값을 current 입력/fresh attempt로 연결했다. 현재 코드 exact wire와 기존 OriginalInstallerPort를 같은 Popen/pipe에 묶어 timeout에 wrapper/새 owner를 만들지 않는다. partial write/늦은 준비 응답/identity drift를 구분하며 자동 restart/terminate/환불·새 권위/회계0이다. related298/new34 통과·actual helper import/compile·native main/GPU/정산 미완료다. 다음은 실제 observer preparation/reader·한 original 통합 P1 실행→same P2/P3/RC이고 준비 수용 반복0이다.
+
 ## v0.609 현재 적용 — 파일 소유권 유지·승인된 RO helper 읽기 재사용
 
 [계약·실제 범위](original-observer-ready-files-v0609.md)/[검증](../evidence/original-observer-ready-files-v0609-2026-10-12.json). root plan0600을 비root observer/publisher에서 읽게 하거나 coordinator 재시작/파일 mode 변경을 요구하지 않는다. 이미 승인된 RO host helper에서 지정 ready/plan만 원래 dirfd/hash/current UID로 읽고 기존 publisher/barrier callback에 전달한다. 별도 key/export/권한/NP/회계0·실제 helper2 import/compile·related224/new33 통과·GPU/독립 정산 미완료다. 다음은 같은 준비물의 한 original 통합 실제 실행→same P2/P3/RC이며 준비 수용 반복0이다.

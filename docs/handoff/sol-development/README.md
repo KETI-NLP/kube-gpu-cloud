@@ -1,5 +1,11 @@
 # GPT-5.6-Sol High 개발 인계서
 
+## v0.610 현재 — 저장소 native 기동·원래 부모 startup 연결
+
+[계약·실제 경계](../../design/original-installer-startup-v0610.md)/[증거](../../evidence/original-installer-startup-v0610-2026-10-12.json). hash-bound 기존 native 기동 코드를 저장소로 옮기고 current subject/IP/node/class/stage·fresh attempt·strict bounded JSON/driver SHA로 연결했다. 새 부모 adapter는 same Popen/pipe의 준비 응답/신원을 확인해 기존 port/순서로 연결한다. timeout 같은 buffer 관찰·partial write no-resend·자동 restart/terminate/회계/권위0이다. 관련298 수집/실행/통과·신규34·전체601파일17,389 수집만·source1574·SQL/lock/원본/frozen/native/직전78증거 보존이다. 실제 helper2 import/compile·원래 boot/manifest·current 제품/같은 Ready5/policy3/placement2/Draft1/예산 GET만이며 actual native main/새 frame/GPU/정산0이다.
+
+다음 **P1-O1/O2/O3**는 이 공식 직접 부모 startup을 actual observer preparation·원래 파일/publisher reader·v600 순서에 연결해 예약 전 전체 original 수명/원복을 준비→한 fresh actual member/NRI binding/source/paired Ready/whole/GPU·독립 반환/기존 비영 정산→실제 raw/headACK/current·다중 노드→same P2/P3/RC·고정소스 전수다. 닫힌 private wrapper/원래 FD 채택·마친 공급/권한/standalone 수용 반복0·첫 배포판 미완료다.
+
 ## v0.609 현재 — 원래 root plan/observer ready 파일 읽기 연결
 
 [구현·실제 수준](../../design/original-observer-ready-files-v0609.md)/[검증](../../evidence/original-observer-ready-files-v0609-2026-10-12.json). root plan0600과 observer ready0600을 기존 승인 RO host helper·원래 UID/spec/current·dirfd/해시/boot pin으로 읽고 기존 publisher callback에 연결했다. 권한/mode·Secret/key·NP/RBAC/host/회계 변경0이다. 관련224 수집/실행/통과·신규33·literal223/기존 epoch UUID4 1 대응·전체600파일17,355 수집만·source1571·새 /tmp PG 정리다. 실제 helper2 compile/import/원래 manifest/boot·current 제품·같은 Ready5/policy3/placement2/Draft1/예산 GET 수용이며 실제 NRI/publisher/GPU/정산0이다.
