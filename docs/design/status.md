@@ -1,4 +1,16 @@
-# v0.585 현재 — CID 이전 prospective NRI source 구현·기존 intake 연결
+# v0.586 현재 — 양 노드 prospective 공급·기존 source8 same-ID CAS 수용
+
+[실제 공급·등록·경계](prospective-host-source-acceptance-v0586.md)/[검증](../evidence/prospective-host-source-acceptance-v0586-2026-10-12.json). 기준 `25ea357` / schema062. 같은 v580/Ready13에서 현재 source의 offline wheel7/payload709·dependency31/arch·source-bound ELF6을 새 불변 a762 prefix에 공식 installer로 각1회 공급했다. 실제 CLI27/layout29/CNI6·전체 SHA/원래 archive·전후 독립 readback을 수용했다. 옛 root hotpatch/ELF 재표시·새 설치/scope/source ID0이다.
+
+실제 producer/manifest 변경만 **기존 source ID8·principal·scope/device의 material/v2 CAS1→2**로 연결했다. 같은 key replay/FIRST/current·노드별 source4/binding1·전체 binding2, 원래 key/epoch/material 보존이다. actual 비관리자403·staleCAS412·old token401 각각8·등록 이력16/audit16/idempotency16·중복0을 native DB TLS READ ONLY에서 확인했다. 임시 Pod4를 원래 UID로 먼저 정리하고 실제 부재 후 정책4를 정리했으며 source/material56파일·공개 CA2·원문/PVC를 보존했다. **빈 FIRST/등록/ACK는 allocation/fence/물리 반환 권위가 아니다.**
+
+최종 관련8파일 **479 수집/실행/통과**·JUnit240.163초·동일 source/collection-JUnit literal ID exact·failure/error/skip0·경고2다. 예비298 미가산·전체584파일 **16,875 수집만/전수 실행0**이다. 설계 링크/OpenAPI/CRI descriptor/diff4 검사를 통과했다. 새 /tmp PG 종료·source1541/SQL·lock63/원본11/frozen45/native70/서명 이력·직전54증거/private10,131 보존·새 증거806참조·35DB 접촉0이다. 첫 RO 검증의 helper에 없는 emptyDir 경로와 기존 token wrapper mode 누락 실패는 보존하고 조회 도구만 보정했다. 실제 설치/등록 재실행·partial 채택·guard 완화0이다.
+
+제품 API/worker는 아직 **imagev0.579/source03df041**이고 원래 제품4/Secret/PVC/DB Pod/scope11·두pilot/Unknown hold180 보호를 유지했다. actual observation source/session/batch/archive·native session/fact·group/usage/settlement/ledger0이다. AMD 후보 imagev0586/source25ea는 offline 빌드/로컬 smoke만 완료·node import/rollout0, ARM observer image 공급은 남는다. 실제 daemon/CNI 실행/kubelet signal/NRI observer/GPU/비영 정산0·새 RBAC0이다.
+
+**다음 개발·시험:** 같은 설치/Ready13/이미 설치한 a762/payload709/source8 revision2를 재사용한다. 준비된 AMD image 공식 import/ref-content/CPU smoke/current CAS 공급·ARM observer coherent offline 공급→예약 전 original custody·같은 설치 admission/actual Submitted/scheduled member→prospective observer/publisher Ready→first Create/Start/지원 GPU·actual raw/headACK/유실·재전송·재시작/current→독립 적격 반환/기존 비영 정산·다중 노드→same P2/P3/RC/고정 source 전수다. 근거 없는 source 회전·host 재설치/rebuild·역사 backfill·선택 확대·같은 승인 재질의0·**첫 배포판 미완료**다.
+
+# v0.585 이력 — CID 이전 prospective NRI source 구현·기존 intake 연결
 
 [계약·CLI·연결·경계](nri-prospective-source-v0585.md)/[검증](../evidence/nri-prospective-source-v0585-2026-10-12.json). 기준 `a3f419a` / schema062. strict live/v1을 유지하고 별도 prospective/v1의 **Submitted/Pending actual caller GET scope·Pod UID/rank/name/node·사전 UID/boot/runtime·CID 없음**을 구현했다. history·물리 부재/fence/회계/반환/실행은 false다. 관측된 CID/이미 실행한 상태·타입/범위/교체 drift·partial/경쟁 재생성을 거절한다. 기존 private FIRST creator·nri-observation-v2 wire·stage/outbox·중앙 intake/ACK를 재사용하고 private check/prepare CLI를 제공한다. 새 권위/회계/SQL0이다.
 

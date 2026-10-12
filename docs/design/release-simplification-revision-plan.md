@@ -1,6 +1,12 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
-## v0.585 현재 적용 — strict live 보존·별도 scheduled prospective
+## v0.586 현재 적용 — 필요한 공급·같은 신원 CAS만 실행
+
+[실제 수용·미완료 조건](prospective-host-source-acceptance-v0586.md)/[검증](../evidence/prospective-host-source-acceptance-v0586-2026-10-12.json). 필요한 parser/node pin을 payload709의 coherent offline wheel/ELF로 같은 설치의 양 노드 a762에 공급했다. 바뀐 build/manifest만 기존 ID8 CAS1→2로 연결하고 옛 키/epoch/이력·Unknown은 보존했다. actual replay/403/412/401·독립 current·원래 UID 정리·native DB READ ONLY 중복0을 수용했다. 관련479 통과/전체16,875 수집만이며 제품image579/관측·GPU·정산0을 구분한다. 이미 승인된 같은 범위는 재질의하지 않았다.
+
+다음은 준비한 AMD image를 재빌드하지 않고 공식 공급하며 ARM observer를 coherent offline 공급→original custody/같은 설치 admission/member/observer Ready→first actual GPU/raw/headACK/current·독립 반환/기존 비영 정산→same P2/P3/RC다. producer 불변에서 epoch 회전·별도 설치/scope/source ID 반복·역사 backfill/안전 조건 완화·선택 확대 없이 첫 배포판 필수 경로를 진행한다. **첫 배포판 미완료**다.
+
+## v0.585 이력 적용 — strict live 보존·별도 scheduled prospective
 
 [구현·연결](nri-prospective-source-v0585.md)/[검증](../evidence/nri-prospective-source-v0585-2026-10-12.json). 미래 CID를 요구하던 live 계약을 느슨하게 하지 않고 별도 prospective/v1의 현재 scheduled UID/node pin·CID 미포함·history/물리/회계 false를 구현했다. 기존 private creator·wire/stage/outbox/중앙 intake/ACK를 재사용하고 TEST callback의 실제 CID/raw5·유실/재시작/중복0을 확인했다. 관련453 통과·전체16,875 수집만·actual 신규observer/GPU/정산 미수용이다. 다음은 이 필요한 코드 보정의 coherent 공급과 실제 build가 바뀔 때만 same-ID CAS·원문 보존→same-install original custody/admission/observer Ready/first GPU/raw/headACK/기존 정산→P2/P3다. source ID/설치/scope를 반복하거나 old ELF hotpatch/과거 Start로 우회하지 않는다.
 

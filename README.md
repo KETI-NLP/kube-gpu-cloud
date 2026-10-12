@@ -1,6 +1,10 @@
 # GPU Platform — Python API/CLI 개발 저장소
 
-## v0.578 현재 — 실제 authority 입력 가능성·예산 preflight
+## 현재 상태
+
+개발 최신 상태는 [status](docs/design/status.md)와 [남은 필수 티켓](docs/handoff/sol-development/04-remaining-work.md)을 우선한다. v0.586은 같은 설치의 양 노드 prospective 코드 공급·기존 source8 CAS 수용이며, 실제 제품은 imagev0.579다. 실제 GPU/관측/정산 및 첫 배포판 수용과 구분한다. 아래 과거의 다음 작업을 다시 착수점으로 사용하지 않는다.
+
+## v0.578 이력 — 실제 authority 입력 가능성·예산 preflight
 
 [구현·실제 재현](docs/design/user-serving-authority-feasibility-v0578.md)/[검증](docs/evidence/user-serving-authority-feasibility-v0578-2026-10-12.json). 기준 `ce7b7b6` / schema062. 공식 첫 admission 도구가 기존 **비변경·비구속 :preflight**를 예약/placement/네트워크 전에 읽어 deployment/revision/owner·quota/Credit/권위 false를 대조한다. 알려진 tenant Unknown이면 reserve intent 없이 중단하고, positive preview 뒤 Unknown 경쟁은 기존 원자 reserve가 재심사한다. 새 endpoint/회계/SQL·권한/host/GPU 효과0이다.
 

@@ -1,6 +1,12 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
-## v0.585 현재 — prospective source 로컬 구현·기존 원문/ACK 연결
+## v0.586 현재 — 양 노드 공급·같은 source ID8 CAS 완료
+
+[수용 수준·다음 필수 경로](../../design/prospective-host-source-acceptance-v0586.md)/[검증](../../evidence/prospective-host-source-acceptance-v0586-2026-10-12.json). 같은 v580/Ready13에 offline payload709/ELF6·a762 prefix를 공식 공급하고 기존 source8을 same-ID CAS1→2·replay/FIRST/current·옛 이력 보존으로 연결했다. actual403/412/401 각8·이력/audit/idempotency16·중복0·원래 UID Pod4/정책4 정리 후 독립 current·Unknown 보존이다. 관련479 실행/통과·전체16,875 수집만이다. 실제 제품image579 유지·AMD 후보image586 준비만·ARM observer image 미공급·actual 관측/GPU/정산0이다.
+
+다음 **P1-O1/O2/O3**는 같은 설치/Ready13/이미 설치한 a762/source8 revision2를 재사용한다. 준비된 AMD 후보 image의 공식 공급·ARM observer coherent offline 공급→original custody/같은 설치 actual admission/member/prospective observer Ready→first Create/Start/GPU·actual raw/headACK/유실·재전송·재시작/current→독립 반환/기존 비영 정산·다중 노드→same P2/P3/RC/최종 전수다. 새 설치/scope/source ID 반복·producer 불변인데 epoch 회전·이미 공급한 root/rebuild 반복·역사 backfill·선택 확대0·**첫 배포판 미완료**다.
+
+## v0.585 이력 — prospective source 로컬 구현·기존 원문/ACK 연결
 
 [계약·수용 수준](../../design/nri-prospective-source-v0585.md)/[검증](../../evidence/nri-prospective-source-v0585-2026-10-12.json). 별도 scheduled/Pending·실제 caller UID·사전 node pin·CID 없는 prospective/v1을 구현했다. history/물리/fence/회계/실행 false·strict live/v1 유지·기존 creator/wire/stage/outbox/intake·CLI 재사용이다. local TEST callback CID/raw5·ACK 유실/재시작/lookup·POST5/ACK5/중복0을 수용했다. 관련453 실행/통과(신규63)·전체16,875 수집만이다. actual source8/Ready13/두pilot/Unknown 보존·actual observer/raw/GPU/정산0·보정미설치다.
 

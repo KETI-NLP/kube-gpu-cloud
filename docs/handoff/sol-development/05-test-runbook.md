@@ -1,6 +1,14 @@
 # 05 — 개발·시험·빌드·증거 기록 실행 안내
 
-## v0.585 현재 — prospective/CID callback/기존 ACK·재시작 회귀
+## v0.586 현재 — 실제 coherent host 공급·same-ID CAS 실패/재시작 회귀
+
+[실제 절차·수용 수준](../../design/prospective-host-source-acceptance-v0586.md)/[검증](../../evidence/prospective-host-source-acceptance-v0586-2026-10-12.json). 고정 source25ea의 capsule/material v2/FIRST/outbox 재시작/node binding/prospective 관련8파일 **479 수집/실행/통과**·source 불변·collection/JUnit literal ID exact·failure/error/skip0·경고2다. 예비4파일298은 합산0·전체584파일 **16,875 수집만/전수 실행0**·새 /tmp PG 종료·35DB 접촉0이다.
+
+actual 양 노드 a762/payload709/CLI27/layout29/CNI6·same-ID source8 CAS1→2/replay/빈 FIRST·비관리자403/stale412/old401 각8·불변 등록/audit/idempotency16·중복0·원래 UID Pod-first 정리 후 original helper current/SHA와 native DB TLS READ ONLY를 수용했다. 기존 제품image579·두pilot/Unknown 보호·actual 관측/usage/ledger0이다. RO helper에 없는 emptyDir 경로/로컬 mode 누락 실패를 보존하고 조회 도구만 보정했으며 설치/등록 재시도0이다.
+
+다음은 이미 준비한 AMD image 공급·ARM observer offline 공급→original custody/actual admission/member/prospective observer Ready/first GPU→actual raw/headACK/유실·재전송·재시작/current·독립 반환/기존 비영 정산→same P2/P3/RC/최종 전수다. 빈 FIRST·fixture·API404를 물리/fence/정산 권위로 쓰지 않는다.
+
+## v0.585 이력 — prospective/CID callback/기존 ACK·재시작 회귀
 
 [계약·CLI·시험 수준](../../design/nri-prospective-source-v0585.md)/[검증](../../evidence/nri-prospective-source-v0585-2026-10-12.json). 신규63은 두 node prospective scope/CID없음/false권위·graph/status/type/drift 거절·FIRST 경쟁/partial 보존·stage exact 재개방·CLI check/prepare·TEST callback Create/Start의 첫 CID와 기존 intake raw5/ACK 유실·restart/lookup/POST5·중복0을 검증한다. 기존 strict live/source profile/wire/중앙 회계를 유지한다.
 

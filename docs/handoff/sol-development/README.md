@@ -1,6 +1,10 @@
 # GPT-5.6-Sol High 개발 인계서
 
-## v0.571 현재 — 정리·원본 수명 보정의 양 노드 실제 공급
+## 현재 읽기 기준
+
+[최신 status](../../design/status.md)와 [04 남은 필수 티켓](04-remaining-work.md)을 우선한다. v0.586은 같은 v580/Ready13에 payload709를 양 노드 공급하고 기존 source8을 same-ID CAS1→2로 연결했다. 실제 제품은 imagev0.579이며 GPU/원문/headACK/정산 수용은 아직 아니다. 아래 인계 이력의 과거 다음 작업을 반복하지 않는다.
+
+## v0.571 이력 — 정리·원본 수명 보정의 양 노드 실제 공급
 
 [실제 계약·다음 실행](../../design/runtime-current-retention-host-supply-v0571.md)/[검증](../../evidence/runtime-current-retention-host-supply-v0571-2026-10-12.json). 기준 `17bfe26` / schema062. v568 빈 parent 정리와 v570 불확실 drain의 원본 프로세스 보존을 같은 source570의 offline v6 wheel7·payload706·source-bound whole ELF6으로 양 노드의 새 불변 prefix `runtime-pilot-461732e457f0954641bb39256a3313f8`에 공급했다. 실제 CLI27/arch·전체 payload/layout/CNI/archive·옛 설치18/14·원문343/84·원래 키를 검증했다. 같은 source ID/principal/scope/device의 material v2 CAS AMD12→13·ARM3→4 각4, exact replay·FIRST/current·old token401/stale CAS412 각8과 원래 UID 정리 후 독립 current8을 수용했다. 빈 source/ACK는 allocation/fence/물리 반환 권위가 아니다.
 
