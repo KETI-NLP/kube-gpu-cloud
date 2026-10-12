@@ -1,6 +1,10 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
-## v0.590 현재 적용 — 실제 ARM 차단 원인만 해소·기존 image/root 재사용
+## v0.591 현재 적용 — paired 충돌/필수60초 창만 보정·불필요 예산 변경0
+
+[버전 계약·정정·승인 차단](nri-node-scoped-identity-v0591.md)/[검증](../evidence/nri-node-scoped-identity-v0591-2026-10-12.json). shared 계정 자동 채택/권한 union 대신 닫힌 node-UID 계정 receipt2·100초 관측/150초 Pod를 구현하고 기존8 artifact/Gap·socket 복원을 유지했다. related306/전체16,988 수집만이다. 숨김 Credit/조회 주체별 quota를 재확인해 이미 정상인 예산을 다시 설정하지 않았다. 정책범위 변경은 자동 검토가 프로세스 전에 거절했고 특정 승인을 기다리며, 그 외 로컬 구현/회귀는 완료했다. 다음은 승인된 same-install actual member/observer/GPU/기존 정산→P2/P3/RC다.
+
+## v0.590 이력 적용 — 실제 ARM 차단 원인만 해소·기존 image/root 재사용
 
 [보정·host 범위 대조](arm-live-session-preconditions-v0590.md)/[검증](../evidence/arm-live-session-preconditions-v0590-2026-10-12.json). 실제 GET으로 import와 달리 lifecycle이 ARM을 거절하는 누락을 보정했고, absent journal parent를 같은 승인 exact RW platform-parent 안에서 mkdir1/known UID 정리·독립 stat로 준비했다. 기존/partial 재채택·socket lease·source/epoch/제품 변경0이다. 관련215 통과/전체16,971 수집만·NRI/GPU/정산 미완료다. 다음은 이 existing image/parent를 재사용해 original custody/actual member·first Create 전 observer Ready→실제 관측/GPU/기존 정산→same P2/P3/RC/전수다.
 

@@ -34,10 +34,15 @@ from scripts.render_nri_s1_secure_import import load_target  # noqa: E402
 
 CONTRACT = "gpu-platform-nri-s1-live-session-plan/v1"
 RECEIPT_CONTRACT = "gpu-platform-nri-s1-live-session-plan-receipt/v1"
+NODE_SCOPED_RECEIPT_CONTRACT = "gpu-platform-nri-s1-live-session-plan-receipt/v2"
+LEGACY_IDENTITY = "shared-observer-v1"
+NODE_SCOPED_IDENTITY = "node-observer-v2"
 OBSERVER_UID = 10001
 READY_TIMEOUT_SECONDS = 20
 GATE_TIMEOUT_SECONDS = 5
 DURATION_SECONDS = 30
+NODE_SCOPED_DURATION_SECONDS = 100
+NODE_SCOPED_POD_DEADLINE_SECONDS = 150
 TOKEN_AUDIENCE = "https://kubernetes.default.svc.cluster.local"
 LEGACY_TOKEN_AUDIENCE = "https://kubernetes.default.svc"
 TOKEN_EXPIRATION_SECONDS = 600
@@ -121,6 +126,7 @@ def _inputs(
     image_id,
     api_server,
     api_ca_sha256,
+    identity_profile=LEGACY_IDENTITY,
 ):
     source = _source_directory(source_directory)
     _uuid(attempt_id, "LiveSessionAttemptInvalid")
@@ -150,7 +156,7 @@ def _inputs(
         }
         and binding["node"]["name"] == target["node"]
         and registration["principal"]
-        == f"system:serviceaccount:{target['system_namespace']}:boundary-observer1"
+        == f"system:serviceaccount:{target['system_namespace']}:{observer_service_account(target, identity_profile)}"
         and registration["build_digest"] == image_id.removeprefix("sha256:"),
         "LiveSessionCurrentBindingMismatch",
     )
@@ -174,7 +180,34 @@ def _inputs(
         "api_port": port,
         "api_server": api_server,
         "api_ca_sha256": api_ca_sha256,
+        "identity_profile": identity_profile,
     }
+
+
+def _identity_profile(identity_profile):
+    check(
+        type(identity_profile) is str
+        and identity_profile in {LEGACY_IDENTITY, NODE_SCOPED_IDENTITY},
+        "LiveSessionIdentityProfileInvalid",
+    )
+
+
+def observer_service_account(target, identity_profile=LEGACY_IDENTITY):
+    """Closed node identity, not an arbitrary account or existing-SA adoption."""
+    _identity_profile(identity_profile)
+    if identity_profile == LEGACY_IDENTITY:
+        return "boundary-observer1"
+    _uuid(target["node_uid"], "LiveSessionCurrentBindingMismatch")
+    return "boundary-observer-" + target["node_uid"].replace("-", "")
+
+
+def observation_duration(identity_profile=LEGACY_IDENTITY):
+    _identity_profile(identity_profile)
+    return (
+        NODE_SCOPED_DURATION_SECONDS
+        if identity_profile == NODE_SCOPED_IDENTITY
+        else DURATION_SECONDS
+    )
 
 
 def _metadata(name, namespace, labels, annotations):
@@ -241,7 +274,7 @@ def _build(
     source_id = registered["registration"]["source_id"]
     suffix = source_id.replace("-", "")
     name = "nri-s1-" + suffix
-    service_account_name = "boundary-observer1"
+    service_account_name = observer_service_account(target, values["identity_profile"])
     stage_name = name + "-stage"
     session_name = name + "-session"
     namespace = target["system_namespace"]
@@ -395,7 +428,11 @@ def _build(
         "metadata": _metadata(session_name, namespace, session_labels, annotations),
         "spec": {
             "restartPolicy": "Never",
-            "activeDeadlineSeconds": 60,
+            "activeDeadlineSeconds": (
+                NODE_SCOPED_POD_DEADLINE_SECONDS
+                if values["identity_profile"] == NODE_SCOPED_IDENTITY
+                else 60
+            ),
             "terminationGracePeriodSeconds": 10,
             "serviceAccountName": service_account_name,
             "automountServiceAccountToken": False,
@@ -528,7 +565,7 @@ def _build(
                         "--principal",
                         f"system:serviceaccount:{namespace}:{service_account_name}",
                         "--duration-seconds",
-                        str(DURATION_SECONDS),
+                        str(observation_duration(values["identity_profile"])),
                         "--ready-receipt-file",
                         journal + "/nri-runtime-ready.json",
                     ],
@@ -565,7 +602,12 @@ def validate_plan(items, values):
         token_audience=LEGACY_TOKEN_AUDIENCE,
     )
     rejected_audience = _build(values, token_audience=LEGACY_TOKEN_AUDIENCE)
-    check(items in (expected, legacy, rejected_pilot, rejected_audience), "LiveSessionPlanInvalid")
+    check(
+        items == expected
+        if values["identity_profile"] == NODE_SCOPED_IDENTITY
+        else items in (expected, legacy, rejected_pilot, rejected_audience),
+        "LiveSessionPlanInvalid",
+    )
     session = items[-1]
     stage = items[-2]
     journal = JOURNAL_ROOT + "/" + values["registered"]["registration"]["source_id"]
@@ -630,12 +672,7 @@ def _write_new(path, value):
         os.close(descriptor)
 
 
-def render_plan(output_directory, **options):
-    values = _inputs(**options)
-    items = validate_plan(_build(values), values)
-    output = _new_directory(output_directory)
-    for name, item in zip(PLAN_FILES, items, strict=True):
-        _write_new(output / name, item)
+def _receipt(values, items):
     receipt = {
         "contract": RECEIPT_CONTRACT,
         "source_id": values["registered"]["registration"]["source_id"],
@@ -655,6 +692,26 @@ def render_plan(output_directory, **options):
         "allocation_or_fence_authority": False,
         "accounting_or_credit_authority": False,
     }
+    if values["identity_profile"] == NODE_SCOPED_IDENTITY:
+        receipt.update(
+            contract=NODE_SCOPED_RECEIPT_CONTRACT,
+            identity_profile=NODE_SCOPED_IDENTITY,
+            observer_service_account=observer_service_account(
+                values["target"], NODE_SCOPED_IDENTITY
+            ),
+            observation_duration_seconds=NODE_SCOPED_DURATION_SECONDS,
+            pod_deadline_seconds=NODE_SCOPED_POD_DEADLINE_SECONDS,
+        )
+    return receipt
+
+
+def render_plan(output_directory, **options):
+    values = _inputs(**options)
+    items = validate_plan(_build(values), values)
+    output = _new_directory(output_directory)
+    for name, item in zip(PLAN_FILES, items, strict=True):
+        _write_new(output / name, item)
+    receipt = _receipt(values, items)
     _write_new(output / "receipt.json", receipt)
     descriptor = os.open(output, os.O_RDONLY | os.O_DIRECTORY | os.O_CLOEXEC)
     try:
@@ -689,25 +746,7 @@ def verify_directory(directory, **options):
     except (json.JSONDecodeError, UnicodeDecodeError) as error:
         raise ValueError("LiveSessionPlanInvalid") from error
     validate_plan(items, values)
-    expected = {
-        "contract": RECEIPT_CONTRACT,
-        "source_id": values["registered"]["registration"]["source_id"],
-        "attempt_id": values["attempt_id"],
-        "target_digest": digest(values["target"]),
-        "host_impact_receipt_sha256": values["impact"]["receipt_sha256"],
-        "registration_digest": digest(values["registered"]),
-        "image_ref": values["image_ref"],
-        "image_id": values["image_id"],
-        "api_server": values["api_server"],
-        "api_ca_sha256": values["api_ca_sha256"],
-        "redacted_plan_sha256": _redacted_digest(items),
-        "files": list(PLAN_FILES),
-        "secret_value_or_hash_recorded": False,
-        "host_mutation_performed": False,
-        "socket_lease_authorized": False,
-        "allocation_or_fence_authority": False,
-        "accounting_or_credit_authority": False,
-    }
+    expected = _receipt(values, items)
     check(receipt == expected, "LiveSessionReceiptInvalid")
     return {**receipt, "receipt_sha256": digest(receipt)}
 
@@ -722,6 +761,7 @@ def _options(args):
         "image_id": args.image_id,
         "api_server": args.api_server,
         "api_ca_sha256": args.api_ca_sha256,
+        "identity_profile": args.identity_profile,
     }
 
 
@@ -735,6 +775,11 @@ def main(argv=None):
     parser.add_argument("--image-id", required=True)
     parser.add_argument("--api-server", required=True)
     parser.add_argument("--api-ca-sha256", required=True)
+    parser.add_argument(
+        "--identity-profile",
+        choices=(LEGACY_IDENTITY, NODE_SCOPED_IDENTITY),
+        default=LEGACY_IDENTITY,
+    )
     parser.add_argument("--output", required=True)
     parser.add_argument("--verify", action="store_true")
     args = parser.parse_args(argv)

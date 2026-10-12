@@ -1,6 +1,12 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
-## v0.590 현재 — ARM lifecycle/host 부모 차단 해소·실제 관측 연결이 다음
+## v0.591 현재 — paired NRI 신원/시간 구현·정책 변경 승인 대기
+
+[설계·정정·미완료](../../design/nri-node-scoped-identity-v0591.md)/[검증](../../evidence/nri-node-scoped-identity-v0591-2026-10-12.json). node-scoped receipt2/GET-only/두 source 원래 journal·100초/150초·legacy8 동일을 구현했다. 관련306/신규17·전체16,988 수집만·actual 신규 NRI/GPU/정산0이다. 개인 Credit 숨김과 관리자 quota 범위를 부재로 해석한 것을 정정했고 실제 기존1M/사용자 quota/가격을 확인·변경0이다.
+
+다음 P1은 같은 프로젝트9a97/pool e169/Ready13의 policy1→2(registry docker.io, AMD+ARM, scope 이하 만료)/첫 Draft·placement 특정 승인이다. 자동 검토가 실제 쓰기 명령의 프로세스 시작 전에 거절했고 우회하지 않았다. 승인 후 기존 설치/source/image/parent를 재사용해 original custody/actual scheduled member→source/publisher/observer Ready→실제 GPU/raw/headACK/재전송/current·독립 반환/기존 정산·다중 노드→P2/P3/RC/전수다. 기존 예산/quota/Unknown·project/scope/host 변경0·첫 배포판 미완료다.
+
+## v0.590 이력 — ARM lifecycle/host 부모 차단 해소·실제 관측 연결이 다음
 
 [구현·실제 영향·미완료](../../design/arm-live-session-preconditions-v0590.md)/[검증](../../evidence/arm-live-session-preconditions-v0590-2026-10-12.json). actual TLS의 ARM lifecycle 고정 거절 보정/GET8 수용·v2 유지, 같은 승인 exact parent에 누락 root mkdir1/원래 UID CPU 객체 정리/독립 stat 수용이다. source8r2/제품/current/595SHA/중앙0 유지·socket lease/NRI/GPU/정산0이다. related215 통과/신규24·전체16,971 수집만이다.
 

@@ -1,6 +1,12 @@
 # 05 — 개발·시험·빌드·증거 기록 실행 안내
 
-## v0.590 현재 — ARM session current·host 초기 준비·원래 UID 회귀
+## v0.591 현재 — paired source/신원/관측창·기존 Gap 회귀
+
+[수용 수준·실패](../../design/nri-node-scoped-identity-v0591.md)/[검증](../../evidence/nri-node-scoped-identity-v0591-2026-10-12.json). 최종 related10 **306 수집/실행/통과**, 신규17·failure/error/skip0·경고2·source1547·305 literal+기존 epoch UUID4 TEST1이다. 전체588파일 **16,988 수집만/전수 실행0**·예비83/1·84·70/14·88 합산0이다. v1 bytes8/verify 유지·v2 충돌분리/GET 유실/reopen/다른 source UID 보호·100초/150초/LocalClose Gap·legacy report 재표시 거절을 시험했다. 새 /tmp PG 종료·35DB 접촉0이다.
+
+실제는 same-install TLS/READ ONLY 조회만이다. account/quota 부재 오해를 정정·기존1M/사용자 quota/rates 확인·정책 쓰기는 자동 검토가 실행 전에 거절했다. 승인 후 actual same-install member/observer Ready→GPU/raw/headACK/정산·다중 노드→same P2/P3/RC/전수를 구분해 기록한다.
+
+## v0.590 이력 — ARM session current·host 초기 준비·원래 UID 회귀
 
 [실패 계약·실제 결과](../../design/arm-live-session-preconditions-v0590.md)/[검증](../../evidence/arm-live-session-preconditions-v0590-2026-10-12.json). related9 **215 수집/실행/통과**·신규24·same source1546·214 literal ID+기존 epoch UUID4 parameter1 대응·failure/error/skip0·경고2다. 전체587파일 **16,971 수집만/전수 실행0**·예비32/실패2·34·12·207/실패7/오류1 합산0이다. final은 sandbox UNIX socket/새 /tmp PG 기동 허용으로 동일 cohort를 실행했고 35DB 접촉0·PG 잔존0이다.
 

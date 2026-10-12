@@ -1,4 +1,14 @@
-# v0.590 현재 — ARM live-session 현재성 보정·누락 journal 부모 실제 준비
+# v0.591 현재 — 두 노드 NRI 계정/관측창 구현·특정 정책 승인 대기
+
+[계약·초기 구성 판단 정정·차단 범위](nri-node-scoped-identity-v0591.md)/[검증](../evidence/nri-node-scoped-identity-v0591-2026-10-12.json). 기준 `c8396b2` / schema062. shared SA 충돌을 TEST 재현하고 명시 node-observer-v2/receipt2의 node-UID별 principal/SA·동일 GET-only 역할·원래 journal 재개/다른 source 안전 정리를 구현했다. 첫60초 LWS용 관측100/Pod150만 고정·stage60/Ready20/gate5/token600/같은 socket 복원 유지·원래 Gap/authority false다. legacy v1 artifact8 bytes/verify 동일·package/image 재공급0이다.
+
+same-install TLS/native READ ONLY는 제품4/Ready13/source8r2/595SHA/중앙0을 유지했다. 개인 Credit null/운영자 quota에서 사용자 개인 bucket을 부재로 해석한 것을 정정했다. 실제 admin account1M/r1·사용자 quota6/r1·user-lws 가격이 이미 정상이며 예산/quota 변경0이다. 정책1의 예시 registry/AMD-only 보정과 첫 Draft/placement 요청은 자동 안전 검토가 **구체적 정책 승인 부족으로 프로세스 전에 거절**했다. 우회0·final policy1/Draft0·native/GPU/SQL mutation0이다.
+
+관련10파일 **306 수집/실행/통과**·신규17·same source1547·305 literal+기존 epoch UUID4 TEST1 대응·failure/error/skip0·경고2·전체588파일 **16,988 수집만/전수 실행0**다. 새 /tmp PG 종료/35DB 접촉0·SQL/lock63/원본11/frozen45/native70/서명·source1546 중2외/새1·직전59증거/private11,850 보존이다.
+
+**다음:** 같은 프로젝트9a97/pool e169/scopeReady13의 policy1→2: docker.io·AMD+ARM·scope 이하 만료, 첫 공식 Draft/current placement의 특정 승인이다. 기존 Credit/quota/tenant/Unknown·project/scope/host는 변경하지 않는다. 이후 original custody/현재 권한/원복→actual admission/member·v2 source/publisher/observer Ready→GPU/raw/headACK/재전송/current·독립 반환/기존 비영 정산·다중 노드→same P2/P3/RC/전수다. 완료한 공급/parent/예산 준비 반복0·**첫 배포판 미완료/goal active**다. 이 특정 승인 차단은 첫 turn이며 아직 blocked audit threshold가 아니다.
+
+# v0.590 이력 — ARM live-session 현재성 보정·누락 journal 부모 실제 준비
 
 [원인·승인 대조·구현·시험](arm-live-session-preconditions-v0590.md)/[검증](../evidence/arm-live-session-preconditions-v0590-2026-10-12.json). 기준 `d9c62c1` / schema062. 실제 ARM TLS에서 lifecycle의 amd64 고정 거절을 재현하고 기존 helper로 v3 명시 architecture/snapshot을 연결했다. v2 AMD-only/digest 유지·보정 뒤 실제 GET8/두 동일 current 수용이다. host probe의 실패는 ARM 관측 부모 부재였고 독립 lstat로 원인을 확인했다.
 

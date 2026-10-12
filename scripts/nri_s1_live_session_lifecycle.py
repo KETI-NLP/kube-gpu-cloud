@@ -47,10 +47,16 @@ from scripts.exact_artifact_files import read_private  # noqa: E402
 from scripts.private_lifecycle_history import open_history  # noqa: E402
 from scripts.probe_nri_s1_host_impact import verify_host_impact_receipt  # noqa: E402
 from scripts.render_nri_s1_live_session import (  # noqa: E402
-    DURATION_SECONDS,
+    DURATION_SECONDS as DURATION_SECONDS,
+)
+from scripts.render_nri_s1_live_session import (  # noqa: E402
     JOURNAL_ROOT,
+    LEGACY_IDENTITY,
+    NODE_SCOPED_IDENTITY,
+    NODE_SCOPED_RECEIPT_CONTRACT,
     PLAN_FILES,
     load_target,
+    observation_duration,
     verify_directory,
 )
 from scripts.render_nri_s1_live_session import (
@@ -172,7 +178,7 @@ def _redacted_item(item):
 
 
 def _plan_options(options):
-    return {
+    values = {
         key: options[key]
         for key in (
             "source_directory",
@@ -185,6 +191,9 @@ def _plan_options(options):
             "api_ca_sha256",
         )
     }
+    if "identity_profile" in options:
+        values["identity_profile"] = options["identity_profile"]
+    return values
 
 
 def _load_plan(plan_directory, options):
@@ -193,7 +202,7 @@ def _load_plan(plan_directory, options):
     items = [json.loads(read_private(directory / name, maximum=1024 * 1024)) for name in PLAN_FILES]
     receipt = json.loads(read_private(directory / "receipt.json", maximum=65536))
     check(
-        receipt.get("contract") == PLAN_RECEIPT_CONTRACT
+        receipt.get("contract") in (PLAN_RECEIPT_CONTRACT, NODE_SCOPED_RECEIPT_CONTRACT)
         and summary["receipt_sha256"] == digest(receipt)
         and [item["kind"] for item in items] == list(KINDS),
         "LiveSessionLifecyclePlanInvalid",
@@ -2043,7 +2052,8 @@ def observe_session(api, journal, *, expected_subject, expected_event_head=None)
         and set(result) == expected_fields | {"observation_end", "duration_seconds"}
         and result.get("observation_end") == "DurationElapsed"
         and type(result.get("duration_seconds")) in (int, float)
-        and result["duration_seconds"] == DURATION_SECONDS
+        and result["duration_seconds"]
+        == observation_duration(journal.options.get("identity_profile", LEGACY_IDENTITY))
         and result.get("state") == "Gap"
         and result.get("gap_reason") == "LocalClose"
         and type(result.get("sequence")) is int
@@ -2051,7 +2061,13 @@ def observe_session(api, journal, *, expected_subject, expected_event_head=None)
     )
     report_valid = (
         type(result) is dict
-        and (legacy_closed or bounded_complete)
+        and (
+            (
+                legacy_closed
+                and journal.options.get("identity_profile", LEGACY_IDENTITY) == LEGACY_IDENTITY
+            )
+            or bounded_complete
+        )
         and type(result.get("sequence")) is int
         and result["sequence"] >= 2
         and _is_digest(result.get("head"))
@@ -2649,6 +2665,7 @@ def _journal_options(args):
         "image_id": args.image_id,
         "api_server": args.api_server,
         "api_ca_sha256": args.api_ca_sha256,
+        "identity_profile": args.identity_profile,
     }
 
 
@@ -2669,6 +2686,11 @@ def main(argv=None):
     ):
         parser.add_argument("--" + name, required=True)
     action = parser.add_mutually_exclusive_group(required=True)
+    parser.add_argument(
+        "--identity-profile",
+        choices=(LEGACY_IDENTITY, NODE_SCOPED_IDENTITY),
+        default=LEGACY_IDENTITY,
+    )
     action.add_argument("--initialize", action="store_true")
     action.add_argument("--status", action="store_true")
     action.add_argument("--write-receipt")
