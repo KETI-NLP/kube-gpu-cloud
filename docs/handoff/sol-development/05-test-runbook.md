@@ -1,6 +1,14 @@
 # 05 — 개발·시험·빌드·증거 기록 실행 안내
 
-## v0.582 현재 — 양 노드 실제 host 공급·기존 보호 회귀
+## v0.583 현재 — 공식 source8 FIRST·실제 current/CAS와 재시작 회귀
+
+[계약·실제 결과](../../design/independent-source-first-acceptance-v0583.md)/[검증](../../evidence/independent-source-first-acceptance-v0583-2026-10-12.json). 같은 v580/Ready13/a33에 official material→central register→same key exact replay→empty FIRST source4×2를 수용했다. 실제 비관리자 replay403×8/staleCAS412×8·원래 helper 독립 전후 reopen/SHA 동일·Pod 원래UID 먼저 정리/부재 뒤 NP 정리·stage empty·native DB TLS READ ONLY 이력/audit/idempotency2+6/중복0·제품4/scope11/기존 Unknown 보호를 확인했다. 빈 raw/ACK·등록·자격 인증을 allocation/fence/물리 반환/GPU 수용으로 쓰지 않는다.
+
+관련 material2/FIRST1/기존 outbox2/node binding1 파일 **385 수집/실행/통과**·JUnit231.881초·동일 source/collection-JUnit exact·failure/error/skip0·경고2·신규TEST0이다. 전체583파일 **16,787 수집만/전수 실행0**이다. 새 /tmp PG 종료·source1,539/SQL·lock63/원본11/frozen45/native70/서명·직전51증거/private9,437 보존·35DB 접촉0이다. 초기 조정 harness audience/title/치환/전달/들여쓰기 거절은 보존하며 actual 효과 재시도/전수 성공으로 합산하지 않는다.
+
+다음은 **이 source8/같은 설치·prefix**의 prospective NRI/observer/publisher→실제 raw/headACK/응답 유실·재전송·재시작/current→original lifetime/actual GPU/독립 반환/기존 비영 정산·다중 노드→same P2→P3 fault/backup/restore/RC/최종 전수다. 첫 배포판 미완료다.
+
+## v0.582 이력 — 양 노드 실제 host 공급·기존 보호 회귀
 
 [계약·실제 결과](../../design/independent-host-acceptance-v0582.md)/[검증](../../evidence/independent-host-acceptance-v0582-2026-10-12.json). 같은 제품v580/image579/Ready13·기존 capsule 재사용이다. 양 arch actual official install→layout29/CNI6→installed payload708/CLI27/SHA/FD 거절→original RO image 검증→전후 원문/키 보존→known UID Pod/NP 정리→post-cleanup readback/empty→scope11/제품4/current GET·native DB TLS READ ONLY를 수용했다. daemon/CNI/GPU/source/key 등록은 하지 않았다. SSR/ACK/설치를 실제 allocation/fence/물리 반환으로 해석하지 않는다.
 

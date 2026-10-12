@@ -1,4 +1,14 @@
-# v0.582 현재 — 같은 설치 양 노드 host 공급 실제 수용
+# v0.583 현재 — 같은 설치의 독립 source8 최초 수용
+
+[실제 FIRST·현재성·경계](independent-source-first-acceptance-v0583.md)/[검증](../evidence/independent-source-first-acceptance-v0583-2026-10-12.json). 기준 `f81fade` / schema062·같은 v0580/imagev0.579/source03df041/Ready13/a33. 기존 공식 material/register/동일 key replay/FIRST CLI로 **fresh source4×2**를 수용했다. source/epoch/key/token/principal8 독립·within-node binding/노드별 binding2·원래 helper 독립 정리 전후 current/파일 SHA 동일·빈 raw/ACK/session0이다. 기존 source13/4 회전/ID·history 채택0·재설치/rebuild0이다.
+
+실제 비관리자 원래 key replay **403×8**·새 key stale CAS **412×8**·registration/epoch 변경0이다. 최종 native DB TLS READ ONLY 등록 이력/audit/idempotency 각각2+6·중복0·제품4/Secret/Ready13/scope11 원래UID/Failed·Done 유지·계량/정산/usage/ledger0이다. 임시 Pod2를 원래UID로 먼저 정리하고 실제 부재 뒤 정책2를 정리했다. source/material56파일·공개 CA2·prefix·keys/원문/PVC·기존두pilot/Unknown hold180 보호를 보존했다. 기존/current prefix20/16·old source371/112/CNI/archive/stage empty 수용이다. **등록·빈 FIRST는 실제 allocation/fence/raw headACK/GPU/비영 정산 수용이 아니다.**
+
+관련6파일 **385 수집/실행/통과**·JUnit231.881초·동일 source/collection-JUnit exact·fail/error/skip0·경고2·신규TEST0, 전체583파일 **16,787 수집만/전수 실행0**이다. 새 /tmp PG 종료·source1,539/SQL·lock63/원본11/frozen45/native70/서명 이력·직전51증거/private9,437 보존·35DB 접촉0이다. 초기 audience/title/image 치환/stdin·argv/독립 wrapper 거절은 보존하며 실제 효과 재시도/재생성0이다.
+
+**다음 개발·시험:** **이 source8와 같은 설치/Ready13/a33를 재사용**해 prospective NRI/node/device observer·publisher→같은 API/TLS·예약 전 original live custody→실제 raw/headACK/응답 유실·재전송·재시작/current→지원 GPU/독립 native 반환/기존 비영 정산·다중 노드→same-install P2 사용자/자격/복구→P3 fault/backup/restore/RC/최종 전수다. source 재준비/회전·host 재공급·새설치/scope/rebuild·선택 확대·동일 승인 질의0·**첫 배포판 미완료**다.
+
+# v0.582 이력 — 같은 설치 양 노드 host 공급 실제 수용
 
 [실제 host 수용·경계](independent-host-acceptance-v0582.md)/[검증](../evidence/independent-host-acceptance-v0582-2026-10-12.json). 기준 `94bca48` / schema062·같은 v0580/imagev0.579/source03df041/Ready13. 이미 준비한 capsule을 재빌드하지 않고 AMD/ARM의 새 불변 a33 prefix에 공식 installer로 한 번씩 공급했다. 실제 payload708/CLI27/layout29/CNI6·전체 설치 SHA/원래 RO archive·독립 전후 readback을 수용했다. 외부 회전 CNI credential은 원래 inode/config/ELF/CA·실제 TLS Canal principal 확인 후 기대 SHA만 갱신했고 원문 복사0이다.
 

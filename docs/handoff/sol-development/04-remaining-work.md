@@ -1,6 +1,12 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
-## v0.582 현재 — 같은 설치 양 노드 host 공급 수용
+## v0.583 현재 — 같은 설치 독립 source8 최초 수용
+
+[실제 수용·미완료 경계](../../design/independent-source-first-acceptance-v0583.md)/[검증](../../evidence/independent-source-first-acceptance-v0583-2026-10-12.json). 같은 v0580/Ready13/a33에 공식 material/register/replay/FIRST로 새 독립 source8·binding2를 수용했다. actual403/412 각8·독립 helper 정리 전후 current/파일SHA 동일·중앙 등록이력/audit/idempotency 각각8/중복0·원래 UID Pod-first 정리·기존 source13/4/두pilot/Unknown 보존이다. 관련385 실행/통과·전체16,787 수집만이다. raw/ACK/session·실행/정산은 아직0이다.
+
+다음 **P1-O1/O2/O3**는 **이 source8와 같은 설치/Ready13/a33**의 prospective NRI/live node/device observer·publisher→같은 API/TLS·original live custody→actual raw/headACK/유실·재전송·재시작/current→GPU/독립 native 반환/기존 비영 정산·다중 노드다. 과거 source/누락을 소급하지 않는다. 이후 same-install P2→P3 운영/fault/backup/restore/RC/최종 전수다. 완료한 source 준비/회전·host 공급·새 설치/scope/rebuild·선택 기능을 반복하지 않으며 **첫 배포판/actual GPU/정산 미완료**다.
+
+## v0.582 이력 — 같은 설치 양 노드 host 공급 수용
 
 [실제 수용·미완료 경계](../../design/independent-host-acceptance-v0582.md)/[검증](../../evidence/independent-host-acceptance-v0582-2026-10-12.json). 같은 v0580/Ready13과 이미 준비한 capsule을 재사용해 AMD/ARM 새 a33 prefix 실제 공급·payload708/CLI27/layout29/CNI6/RO archive·원래 UID 임시 정리·정리 후 readback을 수용했다. 옛 prefix19/15/source371/112/키·제품4/Secret/scope11·기존두pilot/Unknown hold180 보호를 유지했다. 원래 runtime·source/key 등록·daemon/CNI/GPU 실행·회계 변경0이다. 관련311 실행/통과·전체16,787 수집만이다.
 

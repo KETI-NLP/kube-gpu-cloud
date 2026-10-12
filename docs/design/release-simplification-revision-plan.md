@@ -1,6 +1,10 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
-## v0.582 현재 적용 — 준비물 재사용·한 번의 host 공급과 분리된 권위
+## v0.583 현재 적용 — 같은 설치의 FIRST와 권위 생성 분리
+
+[실제 수용](independent-source-first-acceptance-v0583.md)/[검증](../evidence/independent-source-first-acceptance-v0583-2026-10-12.json). 같은 v580/Ready13/a33에 기존 공식 CLI/중앙 경로로 fresh 독립 source8를 최초 준비·등록/replay·빈 outbox/current 수용했다. 옛 source/누락을 새 DB에 소급하거나 source 회전/재설치로 우회하지 않았다. 실제 current-admin-before-replay403×8·staleCAS412×8·등록/감사/멱등중복0·원래 UID Pod-first 정리·독립 전후 reopen을 확인했다. 빈 FIRST는 allocation/fence/raw/GPU/정산 권위가 아니다. 관련385 통과·전체16,787 수집만이다. 다음은 **이 source8와 같은 설치/prefix**의 prospective NRI/observer/publisher·original full lifetime·실제 raw/headACK/current/GPU/기존 정산→same P2/P3이며 준비/회전/재공급 반복·선택 확대·동일 승인 재질의0·첫 배포판 미완료다.
+
+## v0.582 이력 적용 — 준비물 재사용·한 번의 host 공급과 분리된 권위
 
 [실제 수용](independent-host-acceptance-v0582.md)/[검증](../evidence/independent-host-acceptance-v0582-2026-10-12.json). 같은 v580/Ready13·이미 준비한 capsule을 재빌드 없이 양 노드 a33 prefix에 공식 공급했다. 설치·layout/CNI/archive readback과 원래 UID 임시 정리를 완료했다. 기존 CNI 자격 외부 회전은 원래 identity/config/CA·actual TLS principal을 확인한 뒤 기대 SHA만 갱신하고 복사하지 않았다. host 공급을 native/GPU/정산 권위로 승격하거나 옛 source를 새 DB에 backfill하지 않는다. 관련311 통과·전체16,787 수집만이다. 다음은 **이 설치·이미 설치한 prefix**의 fresh source8/NRI/publisher·full lifetime·GPU/기존 정산→same P2/P3이며 재공급/새설치/선택 확대/같은 승인 질의0·첫 배포판 미완료다.
 
