@@ -1,6 +1,12 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
-## v0.601 현재 — node-v2 canary 신원·게시 prefix 현재성·후보2 준비 완료
+## v0.602 현재 — 후보2 실제 공급 완료·다음은 same-original 실행 연결
+
+[실제 수용·현재 조건](../../design/nri-paired-image-acceptance-v0602.md)/[검증](../../evidence/nri-paired-image-acceptance-v0602-2026-10-12.json). 같은 승인/current UID·boot로 v601 이미지2의 실제 TLS/import/ref-content/CPU smoke·원래 UID 임시10 부재·독립 정리 뒤 ref/content2를 수용했다. 제품4/Ready13/source8r2·원래 파일/UID·native DB READ ONLY 중앙0 유지·새 NRI/user LWS/GPU/정산0·source1556 불변/이번pytest0·직전319pass/17,176 collect-only 보존·goal active다.
+
+다음 P1-O1/O2/O3는 **이미 공급된 이 이미지2/기존 host/source8/Ready13/같은 Draft**의 실제 v601 publisher prefix/headACK·node-v2 lifecycle·같은 original native protocol adapter를 v600 순서에 연결하는 것이다. 준비 뒤 한 fresh 수명 reserve→actual scheduled member→paired Ready→whole/GPU→독립 반환/기존 비영 정산을 유지하고 raw/ACK 유실·재전송·재시작/current·다중 노드→same P2/P3/RC/전수로 진행한다. 이미지/권한/root/source 재공급·standalone 원본 준비 반복0·첫 배포판 미완료다.
+
+## v0.601 이력 — node-v2 canary 신원·게시 prefix 현재성·후보2 준비 완료
 
 [구현·실제 경계](../../design/nri-live-identity-prefix-v0601.md)/[검증](../../evidence/nri-live-identity-prefix-v0601-2026-10-12.json). renderer가 아닌 실제 canary의 공유 계정-only 누락을 보정하고 v2 node/등록 principal/current 신원·기존 중앙 원문/ACK prefix GET 검사를 연결했다. 정상 움직이는 tail을 불필요한 Ready 실패로 만들지 않으며 Gap/철회/ACK 유실은 거절·usage/release/원장/Credit 재사용이다. related319/신규26 통과·전체17,176 수집만·NRI AMD/ARM offline 후보2 준비/AMD 로컬 CPU smoke/ARM artifact 검증·실제 클러스터/NRI/GPU/정산0·goal active다.
 

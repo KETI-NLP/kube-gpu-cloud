@@ -1,4 +1,12 @@
-# v0.601 현재 — 실제 NRI 진입 신원 보정·중앙 prefix 현재성·offline 후보2 준비
+# v0.602 현재 — NRI AMD/ARM 이미지 실제 공급·원래 UID 정리 완료
+
+[실제 공급·실패·경계](nri-paired-image-acceptance-v0602.md)/[검증](../evidence/nri-paired-image-acceptance-v0602-2026-10-12.json). 기준 `91f9089` / schema062·goal active다. 준비한 v601 NRI 후보2를 재빌드하지 않고 같은 승인·현재 Rancher/namespace/node UID/boot/IP로 공식 dry-run8·actual import 객체8·TLS 전송2/terminal0/ref-content·GPU0/no-hostPath/nonroot CPU smoke2/marker/imageID를 수용했다. 임시 객체10만 original UID/current 권한/CAS cursor로 정리·실제 부재 확인·정리 뒤 독립 ref/content2 수용이다. ARM 비동기 cursor 관찰은 재CREATE/임의 DELETE가 아니며 이미지/원문/PVC/키 보존·새 RBAC/host package/source/key/epoch/GPU0이다.
+
+제품4/image586·원래 UID/Secret/PVC/DB·Ready13/source8r2/원래 host hash·현재성·중앙 관측/실행/usage/ledger0을 native TLS DB READ ONLY로 재검사했다. 마지막 helper proof map 누락은 중앙 검사 뒤 거절됐고 그 원래 결과를 보존해 나머지 source 읽기만 이었다. 이전 Unknown/Credit/slot 변경·보존35DB 접촉0이다. 이번 source1556 불변·pytest 수집/실행/통과0·직전 같은 소스319 통과/17,176 collect-only hash 보존·SQL/lock63·원본11/frozen45/native70·서명·직전 tracked 증거70 보존이다. 실제 NRI/user LWS/GPU/독립 반환·비영 정산 수용은 아니다.
+
+**다음 P1-O1/O2/O3 개발·시험:** 이미 공급한 이미지2/host/source8/같은 Ready13/Draft를 재사용해 v600 순서에 실제 v601 publisher prefix/headACK·node-v2 lifecycle·같은 native ORIGINAL adapter를 연결한다. 준비 뒤 한 fresh 수명 reserve→actual member→paired Ready→whole/Create/Start/GPU→독립 반환/기존 비영 정산→raw/ACK 유실·재전송·재시작/current·다중 노드→same P2/P3/RC/고정소스 전수다. 마친 공급·권한·root/source/standalone 준비 반복·닫힌 FD 채택·같은 승인 재질의0·**첫 배포판 미완료**다.
+
+# v0.601 이력 — 실제 NRI 진입 신원 보정·중앙 prefix 현재성·offline 후보2 준비
 
 [계약·실패·수용 경계](nri-live-identity-prefix-v0601.md)/[검증](../evidence/nri-live-identity-prefix-v0601-2026-10-12.json). 기준 `b51e383` / schema062·goal active다. v591 node-UID 계정을 실제 canary 신원 검사가 공유 계정만 허용해 거절하는 누락을 재현·보정했다. 명시적 v2/등록 node UID·principal/current SSR+GET3·CLI/renderer 연결·legacy 유지·새 권한0이다. 기존 outbox·원문/envelope/ACK·authenticated 중앙 GET으로 Synchronize prefix 현재성을 읽고, 정상 callback 대기와 Gap/철회/미내구 ACK를 구분한다. 재전송/재시작은 기존 lookup·추가 POST0·회계/권위/SQL0이다.
 
