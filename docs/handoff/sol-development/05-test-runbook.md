@@ -1,6 +1,12 @@
 # 05 — 개발·시험·빌드·증거 기록 실행 안내
 
-## v0.589 현재 — 타입·누락 stream·공급물 불변 회귀
+## v0.590 현재 — ARM session current·host 초기 준비·원래 UID 회귀
+
+[실패 계약·실제 결과](../../design/arm-live-session-preconditions-v0590.md)/[검증](../../evidence/arm-live-session-preconditions-v0590-2026-10-12.json). related9 **215 수집/실행/통과**·신규24·same source1546·214 literal ID+기존 epoch UUID4 parameter1 대응·failure/error/skip0·경고2다. 전체587파일 **16,971 수집만/전수 실행0**·예비32/실패2·34·12·207/실패7/오류1 합산0이다. final은 sandbox UNIX socket/새 /tmp PG 기동 허용으로 동일 cohort를 실행했고 35DB 접촉0·PG 잔존0이다.
+
+actual ARM gate 거절→보정 뒤 GET8/두 current·누락 root lstat→같은 exact mount의 CPU mkdir1/원래 terminal/marker/UID 정리→독립 host stat와 source/제품/중앙 유지다. 이미 생성된 디렉터리와 image를 재생성하지 않는다. 다음은 original custody/실제 scheduled member·observer Ready→GPU/raw/headACK/기존 정산·다중 노드→same P2/P3/RC/전수다.
+
+## v0.589 이력 — 타입·누락 stream·공급물 불변 회귀
 
 [타입·실패 계약](../../design/arm-offline-typed-streams-v0589.md)/[검증](../../evidence/arm-offline-typed-streams-v0589-2026-10-12.json). related13 **409 수집/실행/통과**, 신규4·failure/error/skip0·경고2·source1544/literal JUnit exact다. 전체586파일 **16,947 수집만/전수 실행0**·집중40 합산0이다. target5 mypy 통과·누락 stream 거절/readonly 무수정·합성 OCI4조합 이전/새 bytes exact·기존 실제 ARM artifact readonly 결과 exact다. cluster 요청0·새 /tmp PG fixture 잔존0·35DB 접촉0·직전57증거/private11,691 보존이다.
 

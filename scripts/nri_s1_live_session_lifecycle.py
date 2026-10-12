@@ -56,6 +56,7 @@ from scripts.render_nri_s1_live_session import (  # noqa: E402
 from scripts.render_nri_s1_live_session import (
     RECEIPT_CONTRACT as PLAN_RECEIPT_CONTRACT,
 )
+from scripts.render_nri_s1_secure_import import target_architecture  # noqa: E402
 
 CONTRACT = "gpu-platform-nri-s1-live-session-lifecycle/v1"
 RECEIPT_CONTRACT = "gpu-platform-nri-s1-live-session-lifecycle-receipt/v1"
@@ -1237,6 +1238,7 @@ def _target_snapshot(api, target, expected_runtime, *, require_verified=True, cl
         == {key: target[key] for key in ("context", "server", "ca_sha256")},
         "LiveSessionLifecycleTransportScopeMismatch",
     )
+    architecture = target_architecture(target)
     cluster = api.request("GET", "/api/v1/namespaces/kube-system")
     system = api.request("GET", "/api/v1/namespaces/" + target["system_namespace"])
     trial_absent = False
@@ -1276,7 +1278,7 @@ def _target_snapshot(api, target, expected_runtime, *, require_verified=True, cl
             and node["metadata"]["name"] == target["node"]
             and node["metadata"]["uid"] == target["node_uid"]
             and node["status"]["nodeInfo"]["bootID"] == target["boot_id"]
-            and node["status"]["nodeInfo"]["architecture"] == "amd64"
+            and node["status"]["nodeInfo"]["architecture"] == architecture
             and node["metadata"].get("deletionTimestamp") is None
             and node.get("spec", {}).get("unschedulable") is not True
             and conditions.get("Ready") == "True"
@@ -1299,6 +1301,8 @@ def _target_snapshot(api, target, expected_runtime, *, require_verified=True, cl
         "ready": True,
         "pressure": False,
     }
+    if target.get("contract") == "gpu-platform-nri-s1-pilot-target/v3":
+        safe["architecture"] = architecture
     if cleanup_only:
         # Only known-UID API cleanup may outlive the diagnostic workload namespace.
         # This does not relax creation, observation, host recovery or authority checks.

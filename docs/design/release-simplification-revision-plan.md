@@ -1,6 +1,10 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
-## v0.589 현재 적용 — 타입 오류 보정·공급물 재실행 금지
+## v0.590 현재 적용 — 실제 ARM 차단 원인만 해소·기존 image/root 재사용
+
+[보정·host 범위 대조](arm-live-session-preconditions-v0590.md)/[검증](../evidence/arm-live-session-preconditions-v0590-2026-10-12.json). 실제 GET으로 import와 달리 lifecycle이 ARM을 거절하는 누락을 보정했고, absent journal parent를 같은 승인 exact RW platform-parent 안에서 mkdir1/known UID 정리·독립 stat로 준비했다. 기존/partial 재채택·socket lease·source/epoch/제품 변경0이다. 관련215 통과/전체16,971 수집만·NRI/GPU/정산 미완료다. 다음은 이 existing image/parent를 재사용해 original custody/actual member·first Create 전 observer Ready→실제 관측/GPU/기존 정산→same P2/P3/RC/전수다.
+
+## v0.589 이력 적용 — 타입 오류 보정·공급물 재실행 금지
 
 [타입·실패 계약 보정](arm-offline-typed-streams-v0589.md)/[검증](../evidence/arm-offline-typed-streams-v0589-2026-10-12.json). 타입 오류5 보정·related409/target5 mypy 통과·기존 artifact bytes/readonly 결과를 확인했다. 새 공급·source/epoch/host 변경·cluster 요청0이다. 다음은 same-install original custody/actual admission/member·observer Ready→실제 GPU/raw/headACK/기존 정산→same P2/P3/RC/전수다. 마친 공급/타입 보정을 반복하지 않는다.
 

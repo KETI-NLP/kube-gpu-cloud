@@ -1,6 +1,12 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
-## v0.589 현재 — 타입 보정 완료·같은 설치 실제 관측 연결이 다음
+## v0.590 현재 — ARM lifecycle/host 부모 차단 해소·실제 관측 연결이 다음
+
+[구현·실제 영향·미완료](../../design/arm-live-session-preconditions-v0590.md)/[검증](../../evidence/arm-live-session-preconditions-v0590-2026-10-12.json). actual TLS의 ARM lifecycle 고정 거절 보정/GET8 수용·v2 유지, 같은 승인 exact parent에 누락 root mkdir1/원래 UID CPU 객체 정리/독립 stat 수용이다. source8r2/제품/current/595SHA/중앙0 유지·socket lease/NRI/GPU/정산0이다. related215 통과/신규24·전체16,971 수집만이다.
+
+다음 **P1-O1/O2/O3**는 같은 설치·기존 image588·지금 존재하는 parent/host-impact를 재사용해 예약 전 original custody/현재 권한/원복→actual admission/Submitted scheduled member→prospective stage/register/publisher/observer Ready를 first Create/Start 전에 연결하는 것이다. 이어 실제 GPU/raw/headACK·유실/재전송/재시작/current·독립 반환/기존 비영 정산/다중 노드→same P2/P3/RC/전수다. 마친 mkdir/공급/타입을 반복하지 않으며 첫 배포판 미완료다.
+
+## v0.589 이력 — 타입 보정 완료·같은 설치 실제 관측 연결이 다음
 
 [구현·시험·수용 경계](../../design/arm-offline-typed-streams-v0589.md)/[검증](../../evidence/arm-offline-typed-streams-v0589-2026-10-12.json). builder 타입 오류5 보정/target5 통과·실패4 추가·related409 통과/전체16,947 수집만이다. 기존 ARM image bytes/readonly 결과 보존·새 build/cluster 요청/SQL/회계0이다.
 

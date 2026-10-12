@@ -1,4 +1,14 @@
-# v0.589 현재 — ARM builder 타입 보정·공급 이미지 불변 재검증
+# v0.590 현재 — ARM live-session 현재성 보정·누락 journal 부모 실제 준비
+
+[원인·승인 대조·구현·시험](arm-live-session-preconditions-v0590.md)/[검증](../evidence/arm-live-session-preconditions-v0590-2026-10-12.json). 기준 `d9c62c1` / schema062. 실제 ARM TLS에서 lifecycle의 amd64 고정 거절을 재현하고 기존 helper로 v3 명시 architecture/snapshot을 연결했다. v2 AMD-only/digest 유지·보정 뒤 실제 GET8/두 동일 current 수용이다. host probe의 실패는 ARM 관측 부모 부재였고 독립 lstat로 원인을 확인했다.
+
+닫힌 trusted initializer는 부모 pin/boot·mkdir exclusive·원래 FD/fsync·기존/partial/실패 보존을 구현했다. 같은 승인 ARM/system/exact RW platform-parent에서 기존 image588 CPU Pod/dropALL/Unconfined/hostPID·network·token·GPU0·deny-all 정책으로 **부모 디렉터리1**을 생성했다. 원래 Pod exit0/imageID/marker·UID/RV 정리/부재·독립 stat3의 root0755와 원래 socket inode/mode 유지를 수용했다. wrapper JSON 이중 해석 실패는 원래 terminal 뒤 GET-only로 보정·CREATE 재발행0이다. 디렉터리 보존·socket lease/NRI/source/native/kubelet/GPU/DB 변경0이다.
+
+제품4/Secret/PVC/DB UID·Ready13·native source8r2/current/원래595파일 SHA·중앙 raw/session/fact/group/usage/ledger0을 전후 유지했다. 관련9파일 **215 수집/실행/통과**·신규24·same source1546·214 literal+기존 epoch UUID4 TEST1 대응·failure/error/skip0·경고2다. 전체587파일 **16,971 수집만/전수 실행0**·예비 합산0·새 /tmp PG 종료/35DB 접촉0이다. SQL/lock63/원본11/frozen45/native70/서명·기존source1544 중2외/새2·직전58증거/private11,753 보존이다.
+
+**다음 P1-O1/O2/O3 개발·시험:** 같은 설치/source8r2/API586/ARM image588와 지금 존재하는 parent/host-impact를 재사용한다. 예약 전 original custody·현재 권한/배치/원복→actual admission/Submitted scheduled member→prospective source stage/register/publisher/observer Ready를 first runtime Create/Start 전에 연결→실제 GPU/raw/headACK·유실/재전송/재시작/current·독립 반환/기존 비영 정산/다중 노드→same P2/P3/RC/전수다. 완료한 mkdir/공급/회전 반복·역사 backfill·Unknown 해제·선택 확대·같은 승인 재질의0·**첫 배포판 미완료**다.
+
+# v0.589 이력 — ARM builder 타입 보정·공급 이미지 불변 재검증
 
 [설계·시험·다음 필수 작업](arm-offline-typed-streams-v0589.md)/[검증](../evidence/arm-offline-typed-streams-v0589-2026-10-12.json). 기준 `dfe2431` / schema062. builder 타입 오류5를 실제 binary FD 소유·None 명시 거절·1MiB streaming SHA256으로 보정했다. target5 타입 검사 통과·누락 stream 실패4 추가·이전/새 합성 OCI4조합 bytes/검증 결과 exact다. 실제 공급 ARM artifact는 read-only 재검증만 했고 build/import/rollout/cluster 요청0·제품/native/source8/package/SQL 변경0이다.
 
