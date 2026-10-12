@@ -1,5 +1,9 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
+## v0.609 현재 적용 — 파일 소유권 유지·승인된 RO helper 읽기 재사용
+
+[계약·실제 범위](original-observer-ready-files-v0609.md)/[검증](../evidence/original-observer-ready-files-v0609-2026-10-12.json). root plan0600을 비root observer/publisher에서 읽게 하거나 coordinator 재시작/파일 mode 변경을 요구하지 않는다. 이미 승인된 RO host helper에서 지정 ready/plan만 원래 dirfd/hash/current UID로 읽고 기존 publisher/barrier callback에 전달한다. 별도 key/export/권한/NP/회계0·실제 helper2 import/compile·related224/new33 통과·GPU/독립 정산 미완료다. 다음은 같은 준비물의 한 original 통합 실제 실행→same P2/P3/RC이며 준비 수용 반복0이다.
+
 ## v0.608 현재 적용 — 관측 로컬 읽기와 중앙 읽기의 기존 격리 유지
 
 [구현·경계](original-outbox-publisher-current-v0608.md)/[검증](../evidence/original-outbox-publisher-current-v0608-2026-10-12.json). 기존 observer 정책은 native Kubernetes API만 허용하므로 platform API8443·DNS 허용을 더하지 않았다. 초기화는 observer 내부 원래 signed SQLite/ready 파일에서, 중앙 head/ACK/current는 publisher의 자기 기존 token/CA에서 읽는다. 기존 수명/UID/CAS·barrier callback을 재사용하며 새 회계/권위/권한/host 변경0이다. related450/new14 통과·full17,322 collect-only·actual GPU/정산 미완료다. 다음은 같은 준비물의 한 original 실제 통합 실행→same P2/P3/RC이며 반복 승인/공급·standalone 준비 수용0이다.

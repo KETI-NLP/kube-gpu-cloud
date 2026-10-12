@@ -1,5 +1,11 @@
 # GPT-5.6-Sol High 개발 인계서
 
+## v0.609 현재 — 원래 root plan/observer ready 파일 읽기 연결
+
+[구현·실제 수준](../../design/original-observer-ready-files-v0609.md)/[검증](../../evidence/original-observer-ready-files-v0609-2026-10-12.json). root plan0600과 observer ready0600을 기존 승인 RO host helper·원래 UID/spec/current·dirfd/해시/boot pin으로 읽고 기존 publisher callback에 연결했다. 권한/mode·Secret/key·NP/RBAC/host/회계 변경0이다. 관련224 수집/실행/통과·신규33·literal223/기존 epoch UUID4 1 대응·전체600파일17,355 수집만·source1571·새 /tmp PG 정리다. 실제 helper2 compile/import/원래 manifest/boot·current 제품·같은 Ready5/policy3/placement2/Draft1/예산 GET 수용이며 실제 NRI/publisher/GPU/정산0이다.
+
+다음 **P1-O1/O2/O3**는 같은 준비물에서 예약 전 original 전체 수명/실패 원복→actual member/NRI binding/source·observer/이 reader/publisher·paired Ready→whole/GPU·독립 반환/기존 중앙 비영 정산→실제 raw/headACK 유실/재전송/재시작/current·다중 노드→same P2/P3/RC·고정소스 전수다. 완료 RBAC/공급/standalone 수용을 반복하지 않고 첫 배포판은 미완료다.
+
 ## v0.608 현재 — 원래 outbox/중앙 현재성 연결
 
 [설계](../../design/original-outbox-publisher-current-v0608.md)/[검증](../../evidence/original-outbox-publisher-current-v0608-2026-10-12.json). observer local-only 초기화 읽기와 publisher 자기 Secret/CA의 중앙 prefix 읽기를 기존 publisher journal·paired barrier에 연결했다. 관련450 수집/실행/통과·신규14·전체17,322 수집만·source1569·schema062다. 실제 current GET/managed TLS READ ONLY 검증만이며 실제 observer/publisher/GPU/정산 미완료다. 다음은 같은 scope/Draft/권한/공급 이미지의 한 original 통합 실행·독립 반환/기존 정산→same P2/P3/RC다.

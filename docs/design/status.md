@@ -1,4 +1,12 @@
-# v0.608 현재 — 원래 observer 초기화와 publisher 중앙 현재성 읽기 연결
+# v0.609 현재 — root plan/observer ready 원래 파일 reader와 실제 helper 검증
+
+[구현·실제 경계](original-observer-ready-files-v0609.md)/[검증](../evidence/original-observer-ready-files-v0609-2026-10-12.json). 기준 `48f3d44` / schema062·goal active다. root 소유 plan0600·observer 소유 ready0600을 기존 승인 RO host helper에서 지정 파일만 읽는 adapter로 연결했다. 원래 NRI journal/ready 해시·helper UID/spec/image/container/restart·현재 권한·original dirfd/파일/boot/설치 pin을 전후 확인하고 v608 publisher callback에 연결한다. 권한/mode 완화·coordinator 재시작·key/CA/token 전송·새 observer/RBAC/NP/host/회계0이다.
+
+최종 같은 source1571 관련8파일 **224 수집/실행/통과**·신규33·fail/error/skip0·경고2·JUnit140.682초·literal ID223/기존 epoch UUID4 ID1 대응이다. 전체600파일 **17,355 수집만/전수 실행0**이다. 실제 두 기존 RO helper에서 설치된 의존성/새 함수 compile·원래 boot/manifest를 확인했고 ready/source/key/credential 읽기0·host 변경0이다. 실제 current 제품/노드/helper·같은 scope Ready5/policy3/placement2/Draft1/dependency·예산을 재검사했다. native source8/managed 중앙0은 v608 이력이며 이번 native/DB 재조회로 표시하지 않는다. actual NRI/observer/publisher/reserve/user LWS/GPU/독립 반환/비영 정산0·첫 배포판 미완료다.
+
+**다음 P1-O1/O2/O3 개발·실제 시험:** 같은 scope/Draft/source8/권한/공급 이미지2로 전체 original 실행 수명·실패 원복을 예약 전에 연결한다. 실제 member/NRI binding/source·observer/이 원래 파일 reader/publisher·v603 direct-parent/v600 순서→paired current Ready→whole/Create/Start/GPU→독립 반환/기존 비영 정산→raw/headACK 유실/재전송/재시작/current·다중 노드→same P2→P3/RC·전수다. 완료한 권한/공급/standalone 수용 반복·과거 closed FD/fixture/ACK/Pod 종료를 authority로 채택0이다.
+
+# v0.608 이력 — 원래 observer 초기화와 publisher 중앙 현재성 읽기 연결
 
 [구현·시험·실제 경계](original-outbox-publisher-current-v0608.md)/[검증](../evidence/original-outbox-publisher-current-v0608-2026-10-12.json). 기준 `67089f3` / schema062·goal active다. 원래 observer의 signed SQLite/ready receipt 초기화 읽기와 원래 publisher의 내구 원문/head/ACK·중앙 현재성 읽기를 v607 publisher 수명·v603 barrier callback에 연결했다. observer에는 platform token/CA를 보내지 않고 중앙 API 연결도 요구하지 않는다. publisher는 기존 자기 Secret의 token/CA만 사용한다. 기존 NetworkPolicy/RBAC/host/이미지·source/key/epoch·중앙 회계 변경0이다.
 
