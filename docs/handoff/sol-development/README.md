@@ -1,5 +1,11 @@
 # GPT-5.6-Sol High 개발 인계서
 
+## v0.613 현재 — 직접 부모 전송·실제 승인 범위 재검증
+
+[구현·경계](../../design/original-installer-transport-v0613.md)/[검증](../../evidence/original-installer-transport-v0613-2026-10-12.json). original holder UID/spec/label/image/restart·현재 exec 권한 전후 검사에서 공식 binary Popen/startup/same-parent에 연결했다. 실행 intent fsync·실패 no-retry/reopen·원본 child 보존이다. 실제 RBAC10 원래 UID/spec GET-only·같은 Ready5/policy3/placement2/Draft1·승인 holder Pod2/NP2 server dry-run을 수용했다. 실제 생성/native/GPU/정산0·첫 배포판 미완료다. 관련196 수집/실행/통과·신규14·전체604파일17,428 수집만/전수 실행0·새 /tmp PG 정리·35DB 접촉0·기존 source1579/직전81증거 보존이다.
+
+다음 P1-O1/O2/O3는 이 holder/직접 부모·factory·운송/실패 원복의 실제 한 수명→actual member/NRI/paired Ready/whole/GPU/독립 반환/기존 비영 정산→raw/headACK/current·다중 노드→same P2/P3/RC·전수다. 마친 RBAC/공급/standalone 준비·동일 승인 질의 반복0이다.
+
 ## v0.612 현재 — same-parent driver와 실제 current 입력 조합
 
 [계약·실제 경계](../../design/same-parent-current-inputs-v0612.md)/[검증](../../evidence/same-parent-current-inputs-v0612-2026-10-12.json). startup2/Popen/pipe와 기존 admission·actual member·observer/paired Ready/native/원복을 같은 부모에 연결했다. 실제 current 입력2·GPU/인프라/자원/DNS/security·source8/current/key/raw/layout·기본 route와 양쪽 외부 CNI credential SHA-only native TLS projection·같은 Ready5/policy3/placement2/Draft1/예산·현재 scope 입력 조합을 수용했다. 새 native frame/owner·예약/NRI/GPU/정산0·host/키/epoch/권한 변경0이다. related243 수집/실행/통과·신규8·전체603파일17,414 수집만·source1579·직전80증거 보존·첫 배포판 미완료다.

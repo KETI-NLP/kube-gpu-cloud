@@ -1,5 +1,9 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
+## v0.613 현재 적용 — 이미 승인한 RBAC 유지·wrapper 없는 직접 전송
+
+[구현·실제 경계](original-installer-transport-v0613.md)/[증거](../evidence/original-installer-transport-v0613-2026-10-12.json). 승인10의 원래 UID/spec를 GET-only로 확인하고 중복 설치0·동일 승인 재질의0이다. 기존 holder/exec 권한의 current 검사와 original child를 공식 startup/same-parent에 직접 연결했다. 중간 private wrapper/closed frame 채택·실패 재기동·자동 종료·새 회계/권위0이다. 기존 승인 host/mount/caps/egress 범위의 Pod2/NP2 server dry-run4·Ready5/policy3/placement2/Draft1 유지·related196/new14 통과다. 준비 증거를 실제 native/GPU/정산으로 승격하지 않는다. 다음은 실제 한 original 통합/독립 정산→same P2/P3/RC·전수이며 마친 공급/권한/standalone 준비 반복0이다.
+
 ## v0.612 현재 적용 — 같은 부모에 기존 단계 통합·current 입력만 재수집
 
 [구현·실제 수준](same-parent-current-inputs-v0612.md)/[검증](../evidence/same-parent-current-inputs-v0612-2026-10-12.json). startup/admission/member/observer/native/원복을 기존 port와 순서에 연결하고 private wire를 transcript에 복사하지 않는다. native bootstrap 일부가 미확정이면 새 프로세스/닫힌 owner로 바꾸지 않는다. 실제 새 current 입력에서 양쪽 외부 CNI credential 회전을 원래 CA/native TLS 뒤 SHA 한 필드로만 projection·원문/키/source8 보존이다. related243/new8 통과·actual native frame/GPU/독립 정산 미완료다. 다음은 이 입력과 공식 same-parent의 실제 한 original 통합→same P2/P3/RC이며 공급/권한/standalone 수용 반복0이다.

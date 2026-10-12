@@ -1,5 +1,11 @@
 # 05 — 개발·시험·빌드·증거 기록 실행 안내
 
+## v0.613 현재 — 원래 직접 실행 전송·실제 승인 범위
+
+[계약](../../design/original-installer-transport-v0613.md)/[검증](../../evidence/original-installer-transport-v0613-2026-10-12.json). 새 TEST14와 기존 startup/port/driver/first serving/paired prepare/barrier의 관련7파일196 수집/실행/통과·fail/error/skip0·경고2·JUnit151.897초·literal collection exact·같은 source1581이다. 전체604파일17,428은 수집만/전수 실행0·새 /tmp PG 제거·35DB 접촉0·SQL/lock/원본/frozen/native/직전81증거 보존이다. 로컬 실제 CPU process/pipe와 TEST Kubernetes/native 입력을 구분한다. 실제 RBAC10 원래 UID/spec GET-only·Ready5/policy3/placement2/Draft1·승인 holder Pod2/NP2 server dry-run4은 준비 증거이며 실제 native frame/GPU/정산은0이다.
+
+관련 시험: `test_runtime_installer_transport.py`, `test_runtime_original_installer_startup.py`, `test_runtime_original_installer_port.py`, `test_runtime_first_pilot_driver.py`, `test_runtime_first_serving.py`, `test_runtime_paired_observation_prepare.py`, `test_runtime_serving_observation_barrier.py`. 다음 실제 시험은 holder/직접 부모/factory·운송/실패 원복 예약 전 연결→한 original 수명 actual member/NRI/paired Ready/whole/GPU/독립 반환/기존 정산→raw/headACK/current·다중 노드→same P2/P3/RC·전수다.
+
 ## v0.612 현재 — same-parent driver와 실제 current 입력 조합
 
 [계약·실제 경계](../../design/same-parent-current-inputs-v0612.md)/[검증](../../evidence/same-parent-current-inputs-v0612-2026-10-12.json). startup2/Popen/pipe와 기존 admission·actual member·observer/paired Ready/native/원복을 같은 부모에 연결했다. 실제 current 입력2·GPU/인프라/자원/DNS/security·source8/current/key/raw/layout·기본 route와 양쪽 외부 CNI credential SHA-only native TLS projection·같은 Ready5/policy3/placement2/Draft1/예산·현재 scope 입력 조합을 수용했다. 새 native frame/owner·예약/NRI/GPU/정산0·host/키/epoch/권한 변경0이다. related243 수집/실행/통과·신규8·전체603파일17,414 수집만·source1579·직전80증거 보존·첫 배포판 미완료다.

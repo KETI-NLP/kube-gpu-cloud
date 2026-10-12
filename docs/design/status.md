@@ -1,4 +1,14 @@
-# v0.612 현재 — 동일 부모 driver·실제 current 입력/CNI/source8 조합
+# v0.613 현재 — 실제 RBAC10 유지·승인 holder dry-run·직접 부모 전송
+
+[구현·경계](original-installer-transport-v0613.md)/[검증](../evidence/original-installer-transport-v0613-2026-10-12.json). 기준 `57a493e` / schema062·goal active다. 승인 holder의 original UID/full spec/label·imageID/restart0·현재 exec 권한 전후 검사→직접 binary Popen/공식 LAUNCHER→기존 startup/같은 부모 driver를 연결했다. 실행 intent는 효과 전 exclusive/fsync·spawn/adapter 실패 no-retry/reopen·원래 child 보존·자동 종료/권위/회계0이다.
+
+실제 current 제품/node/helper·같은 Ready5/policy3/placement2/Draft1/dependency·예산과 **원래 catalog RBAC10 UID/spec GET-only**를 재검증했다. 이미 설치한 승인10 재설치/철회0·소비자 자체 SSAR 재시험은 이번0이다. 기존 승인 native13/hostPID/Unconfined/RO host root/RW platform-parent+정확한 kubelet config·Memory stage·기존 API/Rancher/native egress의 **Pod2/정책2 server dry-run** 통과다. 실제 생성/credential 발급·staging/native frame/예약/NRI/LWS/GPU/독립 반환/비영 정산0·첫 배포판 미완료다.
+
+같은 source1581 관련7파일 **196 수집/실행/통과**·신규14·fail/error/skip0·경고2·JUnit151.897초·literal collection/JUnit exact다. 실제 로컬 CPU Popen/pipe와 TEST Kubernetes/native를 구분한다. 전체604파일 **17,428 수집만/전수 실행0**·새 /tmp PG 제거·35DB 접촉0·기존 source1579/SQL·lock63/원본11/frozen45/native70/서명/직전81증거 보존이다.
+
+**다음 P1-O1/O2/O3 개발·실제 시험:** 이번 승인 holder plan·직접 부모 전송을 실제 factory/운송/실패 원복과 연결해 예약 전 준비를 마친다. 동일 Draft/source8/공급 이미지에서 한 fresh original2를 actual member/NRI source/paired published-live Ready→whole/Create/Start/GPU→독립 반환/기존 비영 정산까지 유지한다. 실제 raw/headACK 유실/재전송/재시작/current·다중 노드→same P2→P3/RC·고정소스 전수다. 완료한 RBAC/공급/standalone FD 준비 반복·closed owner 채택0이다.
+
+# v0.612 이력 — 동일 부모 driver·실제 current 입력/CNI/source8 조합
 
 [구현·실제 수준](same-parent-current-inputs-v0612.md)/[검증](../evidence/same-parent-current-inputs-v0612-2026-10-12.json). 기준 `de994f5` / schema062·goal active다. 기존 startup2/같은 Popen·pid/tid·pipe·admission/actual member/observer explicit advance/paired Ready/native/명시 원복·closure를 한 부모 driver에 연결했다. private wire는 SHA만 내구 transcript에 기록·새 owner 발견/재기동/재전송/자동 종료·회계/권위0이다.
 
