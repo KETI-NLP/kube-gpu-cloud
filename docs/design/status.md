@@ -1,5 +1,11 @@
 # v0.594 현재 — catalog 의존성 거절을 첫 예약 앞으로 연결
 
+## 목표 운영 상태 — 2026-10-12 RBAC 특정 승인 대기
+
+개발/검증 기준은 `f7015c6` 그대로다. v593 첫 차단→v594 독립 필수 보정→이번 audit의 **세 연속 목표 turn**에서 같은 canonical catalog RBAC10 승인이 도착하지 않았다. 현재 Rancher subject/cluster·원래 API UID/image를 GET-only로 확인했고 prepared plan의 정확한 RBAC10 경로는 모두404다. 이것은 권한 객체 미설치 확인일 뿐 물리 반환/fence 증거가 아니다. 클러스터 쓰기·실행·추가 시험·제품 소스 변경0이다.
+
+필수 다음 actual admission/NRI/GPU/독립 정산과 같은 설치 P2/P3는 해당 권한에 의존하며, 독립 로컬 보정은 검증을 마쳤다. 선택 기능·준비/시험 반복으로 이 차단을 대신하지 않는다. audit 후 목표 도구가 **`blocked`**를 반환했다. **첫 배포판 미완료**다. 아래 v594의 goal active/두 번째 turn은 그 증분 당시의 이력이다. 같은 v580 route SA/Ready13 scope의 canonical RBAC10 특정 승인으로 재개하며, 기존 plan/current 만료·권한·UID를 재검사하고 자동 재생성/우회하지 않는다. 정확한 권한 묶음은 [v593 설계](official-user-serving-foundation-v0593.md)를 따른다.
+
 [구현·실패/경쟁·실제 경계](user-serving-catalog-pre-reservation-v0594.md)/[검증](../evidence/user-serving-catalog-pre-reservation-v0594-2026-10-12.json). 기준 `b3bd557` / schema062. 기존 first-admission이 placement active만 보고 예약한 뒤 prepare에서 catalog 권한 누락을 확인하는 경로를 보정했다. 기존 non-binding GET을 budget 다음/webhook·reserve 전에 연결·ID/revision/generation/expected Reserved와 authority false 대조·기존 prepare/worker/native 재검사·30초·원래 transcript/멱등/회계 유지다. 새 endpoint/SQL/권한/회계기0이다.
 
 같은 API586/source25ea의 GET-only interface에서 검토 helper source를 메모리로 대조해 **실제503·intent1/관측0·원래 Draft1·예약0**을 확인했다. package 설치가 아니며 RBAC10 요청 재발행/우회·token 갱신·제품/host/NRI/GPU/SQL 변경0이다. 제품4/Secret/PVC/DB UID·Ready13 scope11/source8r2/595SHA·중앙 raw/group/usage/ledger0·policy2/Draft1/placement1은 유지한다.

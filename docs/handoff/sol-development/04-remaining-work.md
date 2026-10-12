@@ -2,6 +2,8 @@
 
 ## v0.594 현재 — 첫 예약 전 실제 catalog 의존성 gate 연결
 
+**현재 목표 상태(2026-10-12): blocked.** 같은 catalog RBAC10 특정 승인이 세 연속 목표 turn까지 도착하지 않았고, current GET10=404·원래 API UID/image 유지·클러스터 쓰기0을 확인했다. v594의 독립 필수 보정/검증은 완료·아래 두 번째 turn/active는 당시 이력이다. 남은 actual P1→same P2/P3/RC는 해당 권한을 필요로 한다. 선택 구현/재준비·시험 반복/권한 우회0이다. 재개 시 원래 plan의 현재 만료/승인/UID를 재심사한다. [운영 상태](../../design/status.md)를 우선한다.
+
 [구현·시험·현재 미완료](../../design/user-serving-catalog-pre-reservation-v0594.md)/[검증](../../evidence/user-serving-catalog-pre-reservation-v0594-2026-10-12.json). 기존 non-binding GET을 official admission의 reserve 앞에 연결해 known catalog 거절 때 불필요한 예약/hold/network PATCH를 만들지 않는다. positive 이후 기존 prepare/worker/native 재심사·30초·Unknown·중앙 회계 유지·새 권한/SQL0이다. related178/신규16 통과·전체17,006 수집만·actual helper GET503/예약0·grant/GPU/정산0이다.
 
 다음 P1-O1/O2/O3는 **같은 v593 catalog RBAC10 특정 승인**→원래 plan/current execute·실제 own GET/SSAR/placement-check→기존 Draft·수정 operator script·예약 전 original custody/원복·actual member/observer Ready→GPU/raw/headACK/재전송/current·독립 반환/기존 비영 정산/다중 노드→same P2/P3/RC/전수다. 이전 정책/Draft/배치/예산/image/source/parent를 재생성하지 않는다. 같은 승인 차단 두 번째 turn·독립 필수 결함 보정 완료·첫 배포판 미완료다.

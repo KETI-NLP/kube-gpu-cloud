@@ -2,6 +2,8 @@
 
 ## 현재 읽기 기준
 
+목표 운영 상태는 2026-10-12 동일 canonical catalog RBAC10 특정 승인 차단의 세 번째 audit 후 **blocked**다. current GET10=404·원래 API UID/image 유지·추가 구현/시험/클러스터 쓰기0이다. 개발 기준 `f7015c6`/v594는 그대로며 증분 당시 active/두 번째 turn과 구분한다. 승인 후 원래 prepared plan/current 만료·권한·UID를 재검사해 이어간다. [최신 운영 상태](../../design/status.md)를 우선한다.
+
 [최신 status](../../design/status.md)와 [04 남은 필수 티켓](04-remaining-work.md)을 우선한다. [v0.594](../../design/user-serving-catalog-pre-reservation-v0594.md)는 기존 first-admission에 catalog non-binding GET을 reserve 앞에 연결·관련178/신규16 통과/전수17,006 수집만·actual helper RO503/예약0이다. same policy2/Draft1/placement1/설치는 유지·RBAC10 특정 승인 대기/재요청·우회0·grant/GPU/정산0이다. 다음은 그 승인→원래 plan/current execute·own GET/SSAR→수정 operator script·예약 전 original custody/actual member/observer·GPU/raw/기존 정산·same P2/P3/RC다. 같은 v580/Ready13/API586/a762/source8r2·ARM588/parent/node profile을 재사용하며 완료한 metadata/공급과 아래 과거 다음 작업을 반복하지 않는다.
 
 ## v0.571 이력 — 정리·원본 수명 보정의 양 노드 실제 공급
