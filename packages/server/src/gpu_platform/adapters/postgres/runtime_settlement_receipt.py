@@ -1,6 +1,6 @@
 """Existing bridge reconciliation in the SAME authenticated/locked policy UoW."""
 
-from gpu_platform_evidence.authority_acceptance import RELEASE_CAPABILITIES
+from gpu_platform_evidence.authority_acceptance import RELEASE_CAPABILITIES, node_authority_bindings
 
 from gpu_platform.adapters.postgres.allocation_authority import AllocationAuthority
 from gpu_platform.domain.serving_metering import require
@@ -24,7 +24,7 @@ def current_receipt(connection, group, settlement_id, reference):
         len(rows) == 8 and len({r["source_id"] for r in rows}) == 8,
         "ExactAuthorityProvenanceRequired",
     )
-    sources, bindings = [], set()
+    sources, registrations = [], []
     for row in rows:
         kind = "allocation" if row["kind"] == "allocation" else "release"
         current = connection.execute(
@@ -32,7 +32,7 @@ def current_receipt(connection, group, settlement_id, reference):
         ).fetchone()
         require(current is not None, "AuthoritySourceNotCurrent")
         r = current["body"]["registration"]
-        bindings.add(r["authority_binding"])
+        registrations.append(current["body"])
         sources.append(
             {
                 "kind": kind,
@@ -51,7 +51,11 @@ def current_receipt(connection, group, settlement_id, reference):
                 ],
             }
         )
-    require(len(bindings) == 1, "AuthorityBindingChanged")
+    try:
+        mapped = node_authority_bindings(registrations)
+    except (ValueError, TypeError, KeyError):
+        require(False, "AuthorityBindingChanged")
+    bindings = {v["authority_binding"] for v in mapped.values()}
     spec = {
         "tenant_id": str(group["tenant_id"]),
         "project_id": str(group["project_id"]),
@@ -61,7 +65,11 @@ def current_receipt(connection, group, settlement_id, reference):
     }
     authority = {
         "cluster_uid": group["binding"]["cluster_uid"],
-        "authority_binding": bindings.pop(),
+        **(
+            {"authority_binding": next(iter(bindings))}
+            if len(bindings) == 1
+            else {"node_authority_bindings": mapped}
+        ),
         "sources": sources,
     }
     # This reuses the existing exact source/session/history, terminal execution,

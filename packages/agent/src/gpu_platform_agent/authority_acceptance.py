@@ -17,6 +17,8 @@ from uuid import UUID
 from gpu_platform_evidence import canonical, digest
 from gpu_platform_evidence.allocation_authority import registration as allocation_registration
 from gpu_platform_evidence.authority_acceptance import (
+    NODE_RECEIPT_CONTRACT,
+    node_authority_bindings,
     validate_authority_acceptance_receipt,
 )
 from gpu_platform_evidence.release_authority import registration as release_registration
@@ -142,12 +144,12 @@ def _source_set(spec):
     _check(
         len({row["source_id"] for row in registrations}) == 8
         and len({row["epoch"] for row in registrations}) == 8
-        and len({row["principal"] for row in registrations}) == 8,
+        and len({row["principal"] for row in registrations}) == 8
+        and len({row["public_key"] for row in registrations}) == 8,
         "IndependentAuthoritySourcesRequired",
     )
     _check(
-        len({row["scope"]["cluster_uid"] for row in registrations}) == 1
-        and len({row["authority_binding"] for row in registrations}) == 1,
+        len({row["scope"]["cluster_uid"] for row in registrations}) == 1,
         "AuthoritySourceScopeMismatch",
     )
     nodes = {row["scope"]["node_uid"] for row in allocation}
@@ -163,7 +165,9 @@ def _source_set(spec):
         base = allocated[0]
         _check(
             all(
-                row["scope"] == base["scope"] and row["devices"] == base["devices"]
+                row["scope"] == base["scope"]
+                and row["devices"] == base["devices"]
+                and row["authority_binding"] == base["authority_binding"]
                 for row in node_rows
             ),
             "PerNodeAuthorityScopeMismatch",
@@ -319,12 +323,21 @@ def _accept_authority_relay(spec_file, receipt_path, receipt_parent, remote_fact
             )
         finally:
             box.close()
+    mapped = node_authority_bindings([s["registered"] for s in sources])
+    global_binding = {r["authority_binding"] for r in mapped.values()}
+    # Preserve legacy v1 bytes/contract for the original global layout. Native
+    # node-specific layouts use a closed versioned map, never rewrite v1.
+    binding = (
+        {"authority_binding": next(iter(global_binding))}
+        if len(global_binding) == 1
+        else {"node_authority_bindings": mapped}
+    )
     receipt = {
-        "contract": RECEIPT_CONTRACT,
+        "contract": RECEIPT_CONTRACT if len(global_binding) == 1 else NODE_RECEIPT_CONTRACT,
         "run_id": spec["run_id"],
         "spec_sha256": spec_sha256,
         "cluster_uid": sources[0]["registered"]["registration"]["scope"]["cluster_uid"],
-        "authority_binding": sources[0]["registered"]["registration"]["authority_binding"],
+        **binding,
         "source_count": len(sources),
         "first_pass_delivered": sum(row["delivered"] for row in first),
         "restart_pass_delivered": sum(row["delivered"] for row in second),
@@ -341,6 +354,7 @@ def _accept_authority_relay(spec_file, receipt_path, receipt_parent, remote_fact
         "physical_gpu_release_claimed": False,
         "p1_o3_live_accepted": False,
     }
+    validate_authority_acceptance_receipt(receipt)
     receipt_sha256 = _write_receipt(receipt_path, receipt_parent, receipt)
     return {**receipt, "receipt_sha256": receipt_sha256}
 

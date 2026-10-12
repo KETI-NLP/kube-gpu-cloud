@@ -75,7 +75,7 @@ def register_source(h, kind, registered, private, body, key):
     return token
 
 
-def durable_settlement(h, observed, monkeypatch):
+def durable_settlement(h, observed, monkeypatch, *, native_bindings=None):
     f, fixture_adapter = candidate_case(h, observed)
     started = datetime.now(UTC) + timedelta(seconds=1)
     f["now"] = started + timedelta(seconds=4)
@@ -91,6 +91,8 @@ def durable_settlement(h, observed, monkeypatch):
         )
         registered["registration"]["scope"]["cluster_uid"] = f["binding"]["cluster_uid"]
         registered["registration"]["principal"] += f"-bridge-rank-{rank}"
+        if native_bindings is not None:
+            registered["registration"]["authority_binding"] = native_bindings[rank]
         body = {
             "schema": "allocation-authority-snapshot-v1",
             "session_id": str(uuid4()),
@@ -162,7 +164,11 @@ def durable_settlement(h, observed, monkeypatch):
     for capability in PROFILES:
         for rank, allocation in enumerate(allocations):
             private, registered = source_registration(
-                f, capability, rank, allocation_row=allocation
+                f,
+                capability,
+                rank,
+                allocation_row=allocation,
+                binding=native_bindings[rank] if native_bindings is not None else "b" * 64,
             )
             exact_allocation = {
                 key: copy.deepcopy(value)
@@ -244,6 +250,7 @@ def durable_settlement(h, observed, monkeypatch):
     assert decided["state"] == "Approved"
     f["allocation_sources"] = allocation_sources
     f["facts"] = facts
+    f["native_bindings"] = native_bindings
     return f
 
 
@@ -260,6 +267,7 @@ def bridge_files(h, f, tmp_path):
         if row["kind"] in {"allocation", *PROFILES}
     }
     sources = []
+    registrations = []
     for source_id, item in provenance.items():
         kind = "allocation" if item["kind"] == "allocation" else "release"
         source = query(
@@ -271,6 +279,7 @@ def bridge_files(h, f, tmp_path):
             (item["session_id"],),
         )[0]
         registration = source["body"]["registration"]
+        registrations.append(source["body"])
         sources.append(
             {
                 "kind": kind,
@@ -315,6 +324,15 @@ def bridge_files(h, f, tmp_path):
         "physical_gpu_release_claimed": False,
         "p1_o3_live_accepted": False,
     }
+    if f.get("native_bindings") is not None:
+        from gpu_platform_evidence.authority_acceptance import (
+            NODE_RECEIPT_CONTRACT,
+            node_authority_bindings,
+        )
+
+        authority["contract"] = NODE_RECEIPT_CONTRACT
+        del authority["authority_binding"]
+        authority["node_authority_bindings"] = node_authority_bindings(registrations)
     authority_file = tmp_path / "authority.json"
     authority_file.write_bytes(canonical(authority))
     authority_file.chmod(0o600)

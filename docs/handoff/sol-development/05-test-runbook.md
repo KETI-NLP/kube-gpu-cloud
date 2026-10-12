@@ -1,6 +1,16 @@
 # 05 — 개발·시험·빌드·증거 기록 실행 안내
 
-## v0.578 현재 — 실제 authority 입력 가능성·예산 preflight
+## v0.579 현재 — 노드별 native authority·원래 NRI 신원 연결
+
+[구현·계약](../../design/node-authority-bindings-v0579.md)/[검증](../../evidence/node-authority-bindings-v0579-2026-10-12.json). 기준 `cfaec45` / schema062. P1-O3의 global native binding 가정을 **노드별 exact scope/boot/devices/binding**으로 보정하고 closed acceptance/v2 node map을 연결했다. 원래 global layout의 v1 영수증은 보존한다. NRI는 별도 live bundle digest이며 원래 불변 link pin과 exact group/attempt/rank/node/boot/Pod/CID로 native 원문에 연결한다. 기존 current registration/epoch/head·독립 source/key·CAS·멱등성·불변 provenance·중앙 usage/release·원장/Credit·원자 감사 유지, 새 endpoint/SQL/회계기0이다.
+
+최종 관련14파일 **239 수집/실행/통과**(신규27·동일 source·collection/JUnit exact·fail/error/skip0·경고2), 전체582파일 **16,744 수집만/전수 실행0**이다. 예비68 통과/source drift는 보존하며 최종에 합산0이다. 새 /tmp PG 종료·기존source1,536 중 구현7/TEST helper2 외 불변·신규TEST1의 현재source1,537·native70/SQL·lock63/원본11/frozen45/서명 이력·직전47증거/private8,304 보존·35DB 접촉0이다.
+
+실제 GET/API/native DB TLS READ ONLY에서 같은 제품4 Ready/Secret/API·DB Pod/node boot/helper·imagev0.576/source18d88f7·host570/source13·4·원문/session/link/계량/정산/usage/ledger0·ApiAbsent/Unknown hold180·CreditExposureUncertain409를 유지했다. 현재 공개 등록8을 새 **로컬 pure gate/TEST reader**에 대조해 노드별 layout·boot 일치를 수용했지만 실제 raw/ACK/allocation/fence 수용은 아니다. 신규 보정 미설치·host/source/epoch/권한/GPU 변경0·기존 과거 원문 backfill/Unknown 해제0이다.
+
+**다음 개발·시험:** P1-O3 이미 승인된 기존 pilot 보존/독립 신규 설치의 exact 대상·자격 목적지·host 변경분을 대조하고 고정 보정의 coherent offline API/worker/relay 공급→prospective original native/NRI/publisher 전 수명과 실제 raw/headACK/current→GPU·독립 반환/기존 비영 정산·다중 노드다. 기존 Unknown은 보존하며 이미 승인된 기존 pilot 보존/독립 신규 설치 수용의 대상·민감 목적지·host 변경분을 대조한다. 새project/같은DB 예산 우회·같은 승인 재질의·선택 확대0이다. 그 설치 P2 공식 사용자/자격/복구→P3 fault/backup/recovery/RC/최종 전수·**첫 배포판과 실제 GPU/반환/정산은 미완료**다.
+
+## v0.578 이력 — 실제 authority 입력 가능성·예산 preflight
 
 [구현·실제 재현](../../design/user-serving-authority-feasibility-v0578.md)/[검증](../../evidence/user-serving-authority-feasibility-v0578-2026-10-12.json). 기준 `ce7b7b6` / schema062. 공식 첫 admission 도구가 기존 **비변경·비구속 :preflight**를 예약/placement/네트워크 전에 읽어 deployment/revision/owner·quota/Credit/권위 false를 대조한다. 알려진 tenant Unknown이면 reserve intent 없이 중단하고, positive preview 뒤 Unknown 경쟁은 기존 원자 reserve가 재심사한다. 새 endpoint/회계/SQL·권한/host/GPU 효과0이다.
 

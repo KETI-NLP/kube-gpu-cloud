@@ -414,6 +414,10 @@ def usage_candidate_assessment(
             or link_body.get("cluster_uid") != cluster_uid
             or link_body.get("node_uid") != expected_node
             or link_body.get("boot_id") != source_scope.get("boot_id")
+            or (
+                "source_authority_binding" in link_body
+                and link_body["source_authority_binding"] != source.get("authority_binding")
+            )
         ):
             reasons.append(f"RuntimeLinkMismatch:{rank}")
         if (
@@ -481,6 +485,7 @@ def usage_candidate_assessment(
             or allocation["attempt_id"] != str(group["attempt_id"])
             or allocation["node_uid"] != expected_node
             or allocation["boot_id"] != authority_scope.get("boot_id")
+            or allocation["boot_id"] != source_scope.get("boot_id")
             or allocation["pod_uid"] != link_body.get("pod_uid")
             or allocation["container_id"] != link_body.get("container_id")
             or type(devices) is not list
@@ -556,7 +561,18 @@ def usage_candidate_assessment(
         if type(source) is dict and type(source.get("authority_binding")) is str
     }
     if len(authority_bindings) != 1:
-        reasons.append("AuthorityBindingMismatch")
+        # NRI hashes its exact live observation binding; native allocation
+        # hashes the original node bootstrap. Those are DIFFERENT domains.
+        # Their signed group/attempt/rank/node/boot/Pod/CID join above remains
+        # exact. Require the original immutable NRI link pin in this layout;
+        # never turn a caller-selected cross-domain digest into a join grant.
+        for rank in (0, 1):
+            runtime = runtime_sources.get(rank, {})
+            link = by_rank.get(rank, {}).get("body", {})
+            if not _sha(runtime.get("authority_binding")) or link.get(
+                "source_authority_binding"
+            ) != runtime.get("authority_binding"):
+                reasons.append("AuthorityBindingMismatch")
 
     if not reasons:
         try:

@@ -384,6 +384,7 @@ class ServingObservations:
                         "principal": registered.get("principal"),
                         "public_key": registered.get("public_key"),
                         "authority_binding": registered.get("authority_binding"),
+                        "source_authority_binding": body.get("source_authority_binding"),
                     }
                 )
         return {"reasons": reasons, "sources": sources}

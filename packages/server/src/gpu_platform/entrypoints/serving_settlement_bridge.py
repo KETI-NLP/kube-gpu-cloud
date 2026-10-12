@@ -16,6 +16,7 @@ import psycopg
 from gpu_platform_evidence import canonical, digest
 from gpu_platform_evidence.authority_acceptance import (
     RELEASE_CAPABILITIES,
+    authority_binding_scope,
     validate_authority_acceptance_receipt,
 )
 from psycopg.rows import dict_row
@@ -148,6 +149,7 @@ def _source_current(connection, source, spec, authority):
         "AuthoritySourceNotCurrent",
     )
     registration = row["body"]["registration"]
+    binding, boot_id = authority_binding_scope(authority, source["node_uid"])
     expected_capabilities = ["allocation_authority"] if allocation else source["capabilities"]
     _require(
         not row["revoked"]
@@ -162,7 +164,8 @@ def _source_current(connection, source, spec, authority):
         and registration["capabilities"] == expected_capabilities
         and registration["scope"]["cluster_uid"] == authority["cluster_uid"]
         and registration["scope"]["node_uid"] == source["node_uid"]
-        and registration["authority_binding"] == authority["authority_binding"],
+        and registration["authority_binding"] == binding
+        and (boot_id is None or registration["scope"]["boot_id"] == boot_id),
         "AuthoritySourceNotCurrent",
     )
     sessions = {}

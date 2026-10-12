@@ -9,6 +9,7 @@ from gpu_platform.domain.serving_metering import timestamp
 from gpu_platform.domain.serving_observation_bridge import (
     RAW_KEYS,
     _raw_reasons,
+    _sha,
     _source_reasons,
 )
 
@@ -148,6 +149,7 @@ def release_candidate_assessment(
     )
     identities = [publisher_identity]
     bindings = set()
+    native_bindings: dict[int, set[str]] = {0: set(), 1: set()}
     if len(runtime_sources) != 2 or {row.get("rank") for row in runtime_sources} != {0, 1}:
         reasons.append("CurrentRuntimeSourceCoverageIncomplete")
     for source in runtime_sources:
@@ -171,6 +173,7 @@ def release_candidate_assessment(
             )
             if type(authority.get("authority_binding")) is str:
                 bindings.add(authority["authority_binding"])
+                native_bindings[rank].add(authority["authority_binding"])
         expected_allocation = {
             key: value for key, value in allocation.items() if key not in {"source", "raw"}
         }
@@ -200,6 +203,9 @@ def release_candidate_assessment(
                 )
                 if type(source.get("authority_binding")) is str:
                     bindings.add(source["authority_binding"])
+                    native_bindings[rank].add(source["authority_binding"])
+                if type(authority) is not dict or source.get("scope") != authority.get("scope"):
+                    reasons.append(f"ReleaseAuthorityScopeMismatch:{capability}:{rank}")
             reasons.extend(_raw_reasons(raw, rank, source if type(source) is dict else {}))
             if type(row) is not dict or set(row) != {
                 "capability",
@@ -289,8 +295,18 @@ def release_candidate_assessment(
                 }
             )
 
-    if len(bindings) != 1:
+    if any(len(values) != 1 for values in native_bindings.values()):
         reasons.append("AuthorityBindingMismatch")
+    if len(bindings) != 1:
+        # Original NRI observation binding is distinct from native bootstrap.
+        # Repository pins it from the immutable link and checks its registered
+        # digest/epoch/head against the original usage provenance in this UoW.
+        if any(
+            source.get("source_authority_binding") != source.get("authority_binding")
+            or not _sha(source.get("source_authority_binding"))
+            for source in runtime_sources
+        ):
+            reasons.append("AuthorityBindingMismatch")
     if any(
         len({identity[index] for identity in identities}) != len(identities) for index in range(3)
     ):

@@ -48,7 +48,7 @@ def allocation_source(cluster_uid, node_uid, boot_id, binding, device):
     }
 
 
-def fixture(tmp_path):
+def fixture(tmp_path, *, node_bindings=None):
     cluster_uid = str(uuid4())
     nodes = [str(uuid4()), str(uuid4())]
     boots = [str(uuid4()), str(uuid4())]
@@ -97,6 +97,7 @@ def fixture(tmp_path):
         )
 
     for rank in range(2):
+        binding = node_bindings[rank] if node_bindings is not None else "b" * 64
         key, registered = allocation_source(
             cluster_uid, nodes[rank], boots[rank], binding, devices[rank]
         )

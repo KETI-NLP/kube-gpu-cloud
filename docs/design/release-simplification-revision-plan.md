@@ -1,6 +1,10 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
-## v0.578 현재 적용 — 현재성의 진짜 입력·노드별 native binding
+## v0.579 현재 적용 — 서로 다른 신원 영역의 정확한 연결
+
+[구현·실제 범위](node-authority-bindings-v0579.md)/[검증](../evidence/node-authority-bindings-v0579-2026-10-12.json). native bootstrap binding은 노드별, NRI binding은 live observation bundle별이다. 서로 다른 값이라는 이유만으로 거절하던 조건을 제거하되 원래 불변 NRI pin·exact boot/실행 신원·within-node native scope/devices/binding과 독립 source/key를 강화했다. closed v2/legacy v1 보존·같은 중앙 원자 정산·현재성/CAS/감사 재사용·새 회계/SQL/권위0이다. 관련239 실행/통과·전체16,744 수집만이며 실제 보정 미설치/raw0/Unknown 보존이다. 다음은 이미 승인된 기존 pilot 보존/독립 신규 설치의 대상·민감 목적지·host 변경분 대조와 coherent 공급→prospective 실제 native/NRI/계량/full lifetime·GPU/정산/다중 노드→same-install P2/P3다. 과거 누락 소급·새project 예산 우회·선택 확대0, 첫 배포판 미완료다.
+
+## v0.578 이력 적용 — 현재성의 진짜 입력·노드별 native binding
 
 [실제 가능성·예산 gate](user-serving-authority-feasibility-v0578.md)/[검증](../evidence/user-serving-authority-feasibility-v0578-2026-10-12.json). 원래 source8의 등록/pin은 current이지만 raw/ACK0이며 기존 tenant Unknown409를 확인했다. 권한/부재/새source로 과거를 보완하지 않는다. 첫 admission은 기존 비변경 예산 미리보기를 예약/네트워크 전에 검사하고 실제 reserve의 현재 심사를 유지한다. 실제 native binding은 per-node인데 relay/중앙 usage/bridge가 global equality를 요구하는 불일치를 재현했다. 다음 필수 구현은 within-node exact 결합을 유지하는 node-binding map·닫힌 versioned receipt와 기존 중앙 원자 경로의 일관 연결이다. old receipt/이력·Unknown 보존·선택 확대0이며 실제 GPU/반환/비영 정산·same P2/P3는 남는다.
 
