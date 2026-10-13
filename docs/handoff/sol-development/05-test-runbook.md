@@ -1,6 +1,12 @@
 # 05 — 개발·시험·빌드·증거 기록 실행 안내
 
-## v0.620 현재 — exclusive S1·startup·driver·기존 전송/복구 회귀
+## v0.621 현재 — current 실패·기존 중앙 stop·권한/CAS·Unknown 복구 회귀
+
+[계약](../../design/original-failure-central-stop-v0621.md)/[증거](../../evidence/original-failure-central-stop-v0621-2026-10-13.json). final-qualified6파일181 수집/실행/통과·new18·literal collection/JUnit exact·same source1587·JUnit139.748초·경고2·fail/error/skip0·새 /tmp PG 정리다. 원래 TEST ports/Kubernetes/kernel과 실제 로컬 API/client/worker/PG·CPU Popen을 구분한다. known receipt 변조·foreign group/revision·current 권한401/CAS412·stop 응답 유실/interrupt·no-resend·timeout same-port 재관찰·native 최소 원복·Unissued Stopped vs Issued ApiAbsent/Unknown hold·비영 ledger 없음 경계를 시험했다.
+
+최초2pass/1TEST Stopped 기대 오류/11submitted fixture import 오류·중간15pass·확장179pass/2TEST Unknown/CAS412 기대 오류는 보존/최종합산0이다. 제품 회계·guard 완화0·전체 회귀 수집/실행0·35DB 접촉0·actual cluster/host/GPU/새 admission 변경0·oldUnknown 소급 해제0다. 다음은 same-node 실제 prospective physical/native gate·독립 recovery→실제 P1 GPU/기존 정산→same P2/P3/RC·전수다.
+
+## v0.620 이력 — exclusive S1·startup·driver·기존 전송/복구 회귀
 
 [계약](../../design/first-bootstrap-durable-journal-v0620.md)/[증거](../../evidence/first-bootstrap-durable-journal-v0620-2026-10-13.json). final-qualified7파일247·engine-transport2파일27 각각 literal 수집/JUnit 실행/통과 일치·full source1586 동일/사례 교집합0·총274/new38pass·JUnit113.828/2.723초·각 경고2·fail/error/skip0다. 실제 /tmp private FS/기존 S1 SQLite·CPU Popen/pipe와 TEST bootstrap/kernel/Kubernetes 양성을 구분한다. exclusive 경합 단일 승자·partial/restart 거절·reader 실패 기록 보존·current/PID/thread/input/path drift·구형 응답 새 admission 금지·packet source/hash 변조를 검증했다.
 

@@ -2,6 +2,8 @@
 
 ## 현재 상태
 
+[v0.621](docs/design/original-failure-central-stop-v0621.md): 원래 실행 확인 실패 후에도 known group의 공식 중앙 stop을 현재 권한/CAS로 수행하도록 연결했다. 관련181개 수집·실행·통과/신규18·응답 유실 no-resend·Issued Unknown 보존·이번 actual 변경0이다. 다음은 같은 두 GPU 노드의 실제 prospective gate/독립 복구→실제 GPU·반환·기존 정산→same P2/P3/RC·전수다. 독립 host guardian과 첫 배포판은 아직 미완료다.
+
 [v0.620](docs/design/first-bootstrap-durable-journal-v0620.md): 중앙 발행 전 attempt 디렉터리·기존 S1 내구 준비 누락을 보정하고 새 original checkpoint/fresh poll을 연결했다. 관련274개 수집·실행·통과/신규38·과거 Unknown 보존·이번 actual 변경0이다. 다음은 같은 TITAN RTX/GB10의 owner-loss guardian/내구 복구와 실제 GPU·반환·기존 정산→그 동일 설치 P2/P3/RC·전수다. 첫 배포판은 미완료이며 새 클러스터는 필수가 아니다.
 
 [v0.619](docs/design/first-admission-recovery-hardening-v0619.md): 기존 TITAN RTX/GB10 두 노드 재사용으로 복구를 재개했다. 원래 holder의1h DeadlineExceeded·journal 미생성 경로를 확인·각 admission effect 전 original current를 보정했다. 관련176/new11 통과·oldUnknown180 유지다. 다음은 same-node guardian/내구 early-failure와 실제 forward gate이며, 다른 클러스터를 필수로 요구하거나 과거 반환/첫 배포판 완료로 표시하지 않는다.

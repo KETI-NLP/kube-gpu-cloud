@@ -1,6 +1,10 @@
 # GPT-5.6-Sol High 개발 인계서
 
-## v0.620 현재 — 발행 전 exclusive S1 준비·새 original checkpoint
+## v0.621 현재 — 원래 current 실패와 중앙 stop 복구 분리
+
+[계약](../../design/original-failure-central-stop-v0621.md)/[증거](../../evidence/original-failure-central-stop-v0621-2026-10-13.json). known admission receipt pin·current exact group/deployment·기존 :stop/current actor/CAS/멱등·단회/fsync intent·응답 유실 GET-only를 같은 driver에 연결했다. original current 실패가 중앙 복구를 막지 않고 새로운 native 진행은 금지다. timeout 사망 추정/FD 채택/자동 refund0·같은 native 원복 보존이다. related181/new18pass·source1587·fresh PG 정리·whole0·actual 변경0·oldUnknown 소급 해제0다. 다음은 same-node 실제 current control/prospective physical gate·독립 recovery→실제 P1 GPU/반환/기존 정산→그 동일 설치 P2/P3/RC·전수다. 부모 전체 상실 독립 guardian·실제 GPU/첫 배포판은 미완료다.
+
+## v0.620 이력 — 발행 전 exclusive S1 준비·새 original checkpoint
 
 [계약](../../design/first-bootstrap-durable-journal-v0620.md)/[증거](../../evidence/first-bootstrap-durable-journal-v0620-2026-10-13.json). 같은 두 GPU 노드 재사용·기존 S1을 중앙 발행 전에 준비하도록 startup 누락을 보정했다. original current/parent pin·exclusive mkdir/fsync·불변 header/read-only reader·partial/old attempt 보존·versioned handshake/fresh original poll·구형 새 admission 거절이다. same source1586·274 수집/실행/통과/new38·새 /tmp PG 정리·전수0·보호 자료/과거88증거 유지다. actual 변경0·oldUnknown 소급 복구/환불0·제품 마지막 실제 수용616과 구분한다. 다음 P1-O3/R2 owner-loss guardian/내구 복구·same-node 실제 forward gate→실제 P1 GPU/반환/기존 정산→그 동일 설치 P2/P3/RC·전수이며 첫 배포판 미완료다.
 

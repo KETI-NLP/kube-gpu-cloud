@@ -191,3 +191,50 @@ def test_driver_cannot_borrow_one_child_as_two_node_owners(factory, tmp_path):
             {uid: value.expected["boot_id"], other: value.expected["boot_id"]},
             tmp_path / "rejected",
         )
+
+
+def test_driver_lost_original_poll_can_stop_known_central_group_without_closing_child(
+    pilot, monkeypatch
+):
+    p = pilot
+    bootstrap(p)
+    deployment, group = str(uuid4()), str(uuid4())
+    monkeypatch.setattr(
+        sequence,
+        "admit",
+        lambda *a, **kw: dict(
+            deployment_id=deployment,
+            group_id=group,
+            start_requested=True,
+            dispatch_confirmed=False,
+        ),
+    )
+    p.driver.request_admission(
+        None,
+        None,
+        deployment,
+        str(uuid4()),
+        1,
+        {},
+        None,
+        None,
+        None,
+        network=None,
+        policy_hashes={},
+    )
+    port = p.nodes[0].start.port
+    monkeypatch.setattr(
+        port, "current", lambda: (_ for _ in ()).throw(OSError("TEST-original-unverified"))
+    )
+    assert not p.driver.observe_originals_once()
+    calls = []
+    owner = SimpleNamespace(
+        serving_group=lambda _: dict(id=group, deployment_id=deployment, state="ApiAbsent"),
+        serving_deployment=lambda _: dict(id=deployment, revision=6, state="ExecutionUnknown"),
+        stop_serving=lambda *a: (
+            calls.append(a) or dict(id=deployment, revision=6, state="ExecutionUnknown")
+        ),
+    )
+    assert p.driver.stop_group_once(owner, 6, str(uuid4()))["state"] == "ExecutionUnknown"
+    assert not p.driver.observe_stop_once(owner)["physical_or_accounting_authority"]
+    assert len(calls) == 1 and all(n.child.poll() is None for n in p.nodes)

@@ -1,6 +1,10 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
-## v0.620 현재 적용 — 기존 S1 준비 누락을 발행 전에 보정
+## v0.621 현재 적용 — 새 실행 조건과 중앙 복구 조건을 분리
+
+[구현·남은 경계](original-failure-central-stop-v0621.md)/[증거](../evidence/original-failure-central-stop-v0621-2026-10-13.json). original current 실패는 새 native 진행을 막지만 known receipt의 기존 중앙 stop은 현재 사용자 권한/CAS/멱등으로 가능하게 연결했다. exclusive/fsync 단회 intent·응답 유실 GET-only·same-port 관찰/같은 native 원복·Unknown 보존이다. 새 authority/accountant/host observer·자동 stop/refund0·181/new18pass·actual/전수0이다. 부모 전체 상실 independent guardian·physical recovery를 완료했다고 하지 않는다. 다음 same-node actual current 제어/qualified prospective gate·독립 recovery→old pilot 보존 수용 경계의 실제 P1→그 동일 설치 P2/P3/RC·전수다. 마친 공급/준비 반복·선택 확대0다.
+
+## v0.620 이력 적용 — 기존 S1 준비 누락을 발행 전에 보정
 
 [구현·남은 경계](first-bootstrap-durable-journal-v0620.md)/[증거](../evidence/first-bootstrap-durable-journal-v0620-2026-10-13.json). 새 authority/회계기 없이 기존 S1 attempt 디렉터리/header를 original 프레임에서 exclusive/fsync 준비한다. 새 versioned checkpoint/fresh poll을 통합 admission에 요구·구형 읽기 호환/새 발행 거절·old/partial 기록 보존이다. 관련274/new38pass·전수0·actual 변경0·oldUnknown180 소급 해제0다. 이번 준비는 early owner-loss guardian이나 물리 반환의 대체가 아니다. 다음 R2 owner-loss 복구/current forward gate→같은 두 노드 실제 P1/기존 정산→그 동일 설치 P2/P3/RC·전수다. 완료 공급 반복·새 GPU 필수화·선택 추가 없이 진행한다.
 

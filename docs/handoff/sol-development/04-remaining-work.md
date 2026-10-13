@@ -1,6 +1,12 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
-## v0.620 현재 — 발행 전 내구 준비 완료·owner-loss guardian 남음
+## v0.621 현재 — 수명 내 실패 관찰/중앙 stop 연결 완료·독립 물리 복구 남음
+
+[구현·범위](../../design/original-failure-central-stop-v0621.md)/[증거](../../evidence/original-failure-central-stop-v0621-2026-10-13.json). 같은 driver의 original current 실패 차단과 known group 공식 중앙 stop/GET-only 복구를 분리했다. Unissued 취소는 기존 원자 회계, Issued/ApiAbsent는 Unknown·예약 유지·권한401/CAS412·응답 유실/no-resend·원복 경계를 검증했다. same source1587·181수집/실행/통과/new18·fresh PG 정리·전수0·actual 변경0이다.
+
+**다음 필수 P1-O3/R2:** 같은 TITAN RTX/GB10의 actual current 제어 provenance·qualified prospective physical/native gate와 기존 independent recovery 입력을 연결·검증한다. 부모 전체 상실 뒤 복구는 원래 journal/독립 authority로 검증하며 이번 중앙 stop 성공을 물리 반환으로 대체하지 않는다. old pilot/Unknown180·DB/원문 보존 및 수용 예산·자격 분리 경계에서 실제 P1 NRI/raw/headACK/current/GPU/독립 반환·기존 비영 정산/다중 노드→그 동일 설치 P2/P3/RC·전수가 남았다. 새 GPU 필수화·namespace/예산 우회·마친 공급/로컬 준비 반복·선택 확대0다.
+
+## v0.620 이력 — 발행 전 내구 준비 완료·owner-loss guardian 남음
 
 [설계·구현](../../design/first-bootstrap-durable-journal-v0620.md)/[증거](../../evidence/first-bootstrap-durable-journal-v0620-2026-10-13.json). startup attempt 디렉터리 누락·기존 S1 exclusive 준비/원래 read-only reader·새 versioned checkpoint/fresh poll을 보정했다. 관련274/new38pass·same source1586·fresh PG 정리·전수0·actual 변경0이다. partial 재사용/소급 권위0·기존 이력/회계 보존이다.
 

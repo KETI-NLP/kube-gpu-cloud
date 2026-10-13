@@ -174,6 +174,21 @@ class FirstPilotDriver:
         check(self.sequence is not None)
         return self.sequence.rollback()
 
+    def observe_originals_once(self):
+        self._owner()
+        check(self.sequence is not None)
+        return self.sequence.observe_originals_once()
+
+    def stop_group_once(self, owner, revision, key):
+        self._owner()
+        check(self.sequence is not None)
+        return self.sequence.stop_group_once(owner, revision, key)
+
+    def observe_stop_once(self, owner):
+        self._owner()
+        check(self.sequence is not None)
+        return self.sequence.observe_stop_once(owner)
+
     def close(self):
         self._owner()
         if self.sequence is not None:

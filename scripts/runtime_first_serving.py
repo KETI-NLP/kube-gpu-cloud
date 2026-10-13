@@ -81,6 +81,8 @@ class OriginalServingSequence:
         self.group: dict[str, Any] | None = None
         self.pods: list[dict[str, Any]] | None = None
         self.admission: dict[str, Any] | None = None
+        self.admission_pin = None
+        self.stop_attempted = False
         self.graph = None
         self.activated, self.started, self.restored = set(), set(), set()
         self.rollback_attempted = self.close_attempted = False
@@ -177,12 +179,123 @@ class OriginalServingSequence:
                 and self.admission["dispatch_confirmed"] is False
             )
             uuid(self.admission["group_id"])
+            self.admission_pin = canonical(self.admission)
             self.phase = "awaiting-members"
             self._save("admission-returned", self.admission)
             return dict(self.admission)
         except BaseException:
             self._failure("admission")
             raise
+
+    def observe_originals_once(self):
+        """Deny-only supervision, never death/physical proof or automatic stop.
+
+        An observation timeout preserves the SAME ports. No process restart,
+        automatic reservation/refund/close, or loss-derived fence authority.
+        """
+        self._owner()
+        check(self.admission is not None and canonical(self.admission) == self.admission_pin)
+        check(
+            self.phase in {"awaiting-members", "awaiting-observer", "frontend-started", "uncertain"}
+        )
+        try:
+            self._current()
+        except Exception:
+            self._failure("originals-unverified")
+            return False
+        self._save("originals-observed", dict(current=True, authority=False))
+        return True
+
+    def _central_target(self, owner):
+        self._owner()
+        check(self.admission is not None and canonical(self.admission) == self.admission_pin)
+        target = self.admission
+        group = owner.serving_group(target["deployment_id"])
+        self._owner()
+        check(
+            group["id"] == target["group_id"] and group["deployment_id"] == target["deployment_id"]
+        )
+        deployment = owner.serving_deployment(target["deployment_id"])
+        self._owner()
+        check(deployment["id"] == target["deployment_id"])
+        fresh = owner.serving_group(target["deployment_id"])
+        self._owner()
+        check(fresh["id"] == group["id"] and fresh["deployment_id"] == target["deployment_id"])
+        return deployment, fresh
+
+    def stop_group_once(self, owner, revision, key):
+        """Explicit existing central stop; no live-host prerequisite or physical claim.
+
+        Recovery authority is the API's current actor/CAS/idempotency, not a
+        failed original poll. Lost response is read-only observable, no resend.
+        Missing admission receipt cannot be reconstructed from guessed IDs.
+        """
+        self._owner()
+        check(not self.stop_attempted and type(revision) is int and revision > 0)
+        check(
+            self.phase in {"awaiting-members", "awaiting-observer", "frontend-started", "uncertain"}
+        )
+        uuid(key)
+        deployment, group = self._central_target(owner)
+        check(deployment["revision"] == revision)
+        self._save(
+            "central-stop-intent",
+            dict(
+                deployment_id=deployment["id"],
+                group_id=group["id"],
+                revision=revision,
+                key=key,
+                reason="OriginalExecutionUnverified",
+                automatic_retry=False,
+                physical_or_accounting_authority=False,
+            ),
+        )
+        self.stop_attempted = True
+        self.phase = "central-stop-attempted"
+        try:
+            result = owner.stop_serving(
+                deployment["id"], revision, "OriginalExecutionUnverified", key
+            )
+            self._owner()
+            check(result["id"] == deployment["id"])
+            self._save(
+                "central-stop-returned",
+                dict(
+                    deployment_id=result["id"],
+                    revision=result["revision"],
+                    state=result["state"],
+                    native_cleanup_performed=False,
+                    physical_or_accounting_authority=False,
+                ),
+            )
+            return dict(result)
+        except BaseException:
+            self.phase = "central-stop-uncertain"
+            self._save(
+                "central-stop-uncertain",
+                dict(
+                    automatic_retry=False,
+                    same_originals_retained=True,
+                    physical_or_accounting_authority=False,
+                ),
+            )
+            raise
+
+    def observe_stop_once(self, owner):
+        self._owner()
+        check(self.stop_attempted)
+        deployment, group = self._central_target(owner)
+        result = dict(
+            deployment_id=deployment["id"],
+            revision=deployment["revision"],
+            state=deployment["state"],
+            group_id=group["id"],
+            group_state=group["state"],
+            stop_reissued=False,
+            physical_or_accounting_authority=False,
+        )
+        self._save("central-stop-observed", result)
+        return result
 
     def observe_members_once(self, owner, read_pods):
         """One actual read; Pending is NOT terminal, no mutation resend/poll loop."""
@@ -347,7 +460,11 @@ class OriginalServingSequence:
         driver's existing journal; do not replay this orchestration or signals.
         """
         self._owner()
-        check(self.phase in {"uncertain", "frontend-started"} and not self.rollback_attempted)
+        check(
+            self.phase
+            in {"uncertain", "frontend-started", "central-stop-attempted", "central-stop-uncertain"}
+            and not self.rollback_attempted
+        )
         self.rollback_attempted = True
         try:
             for node, port in reversed(tuple(self.originals.items())):

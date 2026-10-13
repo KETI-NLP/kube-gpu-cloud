@@ -1,4 +1,12 @@
-# v0.620 현재 — 중앙 발행 전 원래 S1 내구 준비 연결
+# v0.621 현재 — 원래 실행 확인 실패와 중앙 stop 복구 조건 분리
+
+[계약·구현·남은 범위](original-failure-central-stop-v0621.md)/[증거](../evidence/original-failure-central-stop-v0621-2026-10-13.json). 기준 `7fdba73`/schema062·goal active·같은 TITAN RTX/GB10 재사용이다. 같은 original port의 current 관찰 실패는 새 native 진행을 차단하되, known admission receipt의 exact group/deployment에 대한 기존 중앙 stop은 별도 현재 권한/CAS/멱등 경로로 수행한다. effect 전 exclusive/fsync intent·수명 내 단회·응답 유실 GET-only/no-resend·구 receipt/ID 추측 금지·같은 native 최소 원복 조건 보존이다. timeout은 사망/반환이 아니며 같은 port 재관찰 가능·자동 재개/stop/refund/close0이다.
+
+최종6파일 **181 수집/실행/통과·신규18**·동일 source1587/literal collection-JUnit exact·JUnit139.748초/경고2·fail/error/skip0·새 /tmp PG 정리다. 최초2pass/1TEST 기대 실패/11fixture import 오류·중간15pass·확장179pass/2TEST 기대 오류는 별도/합산0이다. 기존 Create 발행 시 Unknown hold와 CAS HTTP412를 TEST에 정확히 반영했고 제품 회계는 변경하지 않았다. 이번 전수 수집/실행0·35DB/SQL/lock/원본/frozen/native·과거89증거 보존이다.
+
+이번 actual cluster/host/GPU/새 admission 변경0·제품 마지막 실제 수용 b401f05/image616 유지·oldUnknown180 소급 해제0이다. 이 supervision/explicit 중앙 복구는 부모 전체 상실 후 생존하는 독립 host guardian이나 물리 반환 완료가 아니다. **다음 P1-O3/R2:** 같은 두 노드 actual current 제어 provenance/prospective physical/native gate·기존 독립 recovery 입력 연결→old pilot/Unknown·원문 보존 및 수용 예산/자격 분리 경계에서 실제 P1 NRI/raw/headACK/current/GPU/독립 반환·기존 비영 정산/다중 노드→그 동일 설치 P2/P3/RC·고정 source 전수다. 마친 공급/로컬 준비 반복·선택 확대0·첫 배포판 미완료다.
+
+# v0.620 이력 — 중앙 발행 전 원래 S1 내구 준비 연결
 
 [설계·구현·남은 경계](first-bootstrap-durable-journal-v0620.md)/[증거](../evidence/first-bootstrap-durable-journal-v0620-2026-10-13.json). 기준 `41ebe00`/schema062·같은 TITAN RTX/GB10 재사용·첫 배포판 미완료다. startup의 attempt 디렉터리 준비 누락을 original current/parent pin→exclusive 0700/fsync→기존 S1 header/hash-chain→같은 read-only reader로 보정했다. partial/old attempt 보존·재채택/수리0·PID/thread/입력/callback drift 거절이다. 새 versioned checkpoint/source SHA·fresh original poll을 통합 admission에 요구하며 구형 응답은 읽기만 가능하다. 기존 중앙 current/CAS/멱등/이력/회계 유지·새 SQL/source/key/authority/accountant0이다.
 
