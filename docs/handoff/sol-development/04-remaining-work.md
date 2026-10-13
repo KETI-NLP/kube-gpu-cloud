@@ -1,6 +1,12 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
-## v0.618 현재 — 기존 recovery 적용 불가·외부 재개 입력 필요
+## v0.619 현재 — 동일 두 GPU 노드 재사용·original lifetime/risk 경로 보정
+
+[원인·구현·재개 계획](../../design/first-admission-recovery-hardening-v0619.md)/[증거](../../evidence/first-admission-recovery-hardening-v0619-2026-10-13.json). 사용자가 위험 격리 복구로 재개·same TITAN RTX/GB10을 기본안으로 지정했다. 새 노드/클러스터/H200은 필수 아님이다. 실제 DeadlineExceeded holder143/native137·journal 미생성/정확한 health 예외 미상·Unknown180 유지다. original current를 각 admission/NP effect 직전에 연결·176same-source 비중복pass/new11·새 PG 정리·이번 전수0이다.
+
+다음 P1-O3/R2는 **같은 두 노드의 원래 제어 provenance/current ownership과 guardian/내구 early-owner-loss 실패 경로**를 기존 S1/authority로 보정하는 것이다. 그 뒤 독립 DB/상위 예산/자격과 전향적 physical/native gate의 실제 검증을 바탕으로 새 수용 설치를 진행한다. oldUnknown/원문 보존·namespace/metadata만으로 격리/반환 승인0·reset기본값0이다. 실제 P1 GPU/비영 정산→그 동일 설치 P2/P3/RC/전수 목표를 유지하며 마친 공급/RBAC를 반복하지 않는다.
+
+## v0.618 이력 — 기존 recovery 적용 불가·외부 재개 입력 필요
 
 [적용성 감사](../../design/terminal-unknown-recovery-applicability-v0618.md)/[증거](../../evidence/terminal-unknown-recovery-applicability-v0618-2026-10-12.json). 실제 Ready4/사용자 TLS/Unknown180과 native terminal2·원래 S1 journal 부재를 current RO로 재확인했다. 기존 raw Close/GPU root/CPU Owned/joint CRI/UID cleanup은 필수 입력이 없거나 적용 범위가 다르며 새 권위/환불0이다. 기존 거절 시험10/10·same source1584·문서 증분·전수0·첫 배포판 미완료다.
 

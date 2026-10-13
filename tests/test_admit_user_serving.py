@@ -258,6 +258,76 @@ def test_actual_response_binding_and_worker_at_most_once(h, journey):
 
 
 @pytest.mark.parametrize(
+    "stop_at,post_count,patch_count,state,stage",
+    [
+        (1, 0, 0, "Draft", "originals-before-reserve"),
+        (2, 1, 0, "Reserved", "originals-before-prepare"),
+        (3, 2, 0, "ExecutionPending", "network"),
+        (4, 2, 1, "ExecutionPending", "originals-before-route"),
+        (5, 3, 1, "ExecutionPending", "originals-before-start"),
+    ],
+)
+def test_original_loss_between_admission_reads_stops_next_effect_preserving_prefix(
+    h, journey, stop_at, post_count, patch_count, state, stage
+):
+    checked = []
+
+    def current_originals():
+        checked.append((len(posts(journey)), sum(m == "PATCH" for m, _ in journey.network_calls)))
+        if len(checked) == stop_at:
+            raise OSError("TEST-private-original-owner-loss-do-not-copy")
+
+    with pytest.raises(OSError):
+        journey.run(before_effect=current_originals)
+    assert len(checked) == stop_at and len(posts(journey)) == post_count
+    assert sum(m == "PATCH" for m, _ in journey.network_calls) == patch_count
+    assert journey.owner.serving_deployment(journey.case[0]["id"])["state"] == state
+    stopped = json.loads((journey.output / "stopped.json").read_bytes())
+    assert stopped["stage"] == stage and not stopped["automatic_release"]
+    assert not journey.case[4].once()  # no start request, even after worker restart
+    assert not query(h, "SELECT * FROM control.ledger")
+    assert not query(h, "SELECT * FROM control.usage_intervals")
+    holds = query(h, "SELECT state FROM control.credit_holds")
+    # prepare atomically transfers the reservation-only hold to the real LWS
+    # workload. Keep its immutable Released history and the new Held record;
+    # failure of this driver must neither refund nor rewrite that prefix.
+    expected = [] if stop_at == 1 else ["Held"] if stop_at == 2 else ["Held", "Released"]
+    assert sorted(row["state"] for row in holds) == expected
+    raw = b"\n".join(p.read_bytes() for p in journey.output.iterdir())
+    assert b"TEST-private-original-owner-loss" not in raw
+    # Failure does not become an automatic restart/re-reserve/rollback grant.
+    with pytest.raises(FileExistsError):
+        journey.run(before_effect=current_originals)
+    assert len(checked) == stop_at and len(posts(journey)) == post_count
+
+
+def test_original_current_guard_precedes_every_central_and_network_effect(h, journey):
+    observed = []
+    result = journey.run(
+        before_effect=lambda: observed.append(
+            (len(posts(journey)), sum(m == "PATCH" for m, _ in journey.network_calls))
+        )
+    )
+    assert observed == [(0, 0), (1, 0), (2, 0), (2, 1), (3, 1)]
+    assert result["start_requested"] and not result["dispatch_confirmed"]
+    assert not query(h, "SELECT * FROM control.usage_intervals")
+
+
+def test_non_callable_original_guard_rejected_before_http_or_output(journey):
+    with pytest.raises(ValueError):
+        journey.run(before_effect={"cached_ready": True})
+    assert not journey.calls and not journey.network_calls and not journey.output.exists()
+
+
+@pytest.mark.parametrize("cached", [False, True, {"ready": True}])
+def test_original_guard_cannot_return_cached_readiness_as_a_grant(h, journey, cached):
+    with pytest.raises(ValueError):
+        journey.run(before_effect=lambda: cached)
+    assert not posts(journey) and not any(m == "PATCH" for m, _ in journey.network_calls)
+    assert not query(h, "SELECT * FROM control.credit_holds")
+
+
+@pytest.mark.parametrize(
     "fault",
     ["identity", "revision", "bool-revision", "owner", "quota", "credit", "binding", "launch"],
 )

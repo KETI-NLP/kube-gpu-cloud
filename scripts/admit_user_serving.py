@@ -190,12 +190,13 @@ def check_webhook_namespace(api, runtime, route_pins, save):
             )
 
 
-def prepare_network(api, group, route_pins, policy_hashes, save, clock):
+def prepare_network(api, group, route_pins, policy_hashes, save, clock, *, before_effect=None):
     """Exact pre-reviewed policy UID/spec, current namespace, one CAS each.
 
     Policies must already exist. No create/delete/retry/RBAC or baseline policy
     replacement. A lost PATCH response is uncertain, not a rollback grant.
     """
+    check(before_effect is None or callable(before_effect))
     binding = group["binding"]
     items = [
         (
@@ -265,6 +266,8 @@ def prepare_network(api, group, route_pins, policy_hashes, save, clock):
         save(role + "-before", old)
         targets.append((role, path, body, old))
     for role, path, body, old in targets:
+        if before_effect is not None:
+            check(before_effect() is None)
         check(datetime.fromisoformat(group["start_before"]) > clock())
         patch = [
             {"op": "test", "path": "/metadata/uid", "value": old["metadata"]["uid"]},
@@ -299,8 +302,15 @@ def admit(
     network,
     policy_hashes,
     clock=None,
+    before_effect=None,
 ):
-    """Four central mutations plus exact policy CAS; existing authority unchanged."""
+    """Four central mutations plus exact policy CAS; existing authority unchanged.
+
+    The integrated original-owner driver supplies a read-only live-custody
+    check before each effect, not a cached admission/physical authority grant.
+    It cannot make a remote check and mutation atomic or repair prior Unknown.
+    """
+    check(before_effect is None or callable(before_effect))
     clock = clock or (lambda: datetime.now(UTC))
     deployment_id, profile_id = str(UUID(str(deployment_id))), str(UUID(str(profile_id)))
     check(type(revision) is int and revision > 0)
@@ -379,7 +389,12 @@ def admit(
 
         def mutate(name, revision, call):
             nonlocal stage
+            if before_effect is not None:
+                stage = "originals-before-" + name
+                check(before_effect() is None)
             stage = name
+            if name == "start":
+                check(datetime.fromisoformat(group["start_before"]) > clock())
             save(name + "-intent", {"revision": revision, "idempotency_key": keys[name]})
             value = call()
             save(name + "-response", value)
@@ -411,7 +426,9 @@ def admit(
         route = bind_route(group, draft, policy, route_pins, now=clock())
         save("bound-route", route)
         stage = "network"
-        prepare_network(network, group, route_pins, policy_hashes, save, clock)
+        prepare_network(
+            network, group, route_pins, policy_hashes, save, clock, before_effect=before_effect
+        )
         registered = mutate(
             "route",
             0,

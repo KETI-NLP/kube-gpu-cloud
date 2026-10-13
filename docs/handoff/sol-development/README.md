@@ -1,6 +1,10 @@
 # GPT-5.6-Sol High 개발 인계서
 
-## v0.618 현재 — 지원 복구 입력 부재·재개 조건 확정
+## v0.619 현재 — same-node 복구 재개·admission current 재검사 보정
+
+[현재 계획/검증](../../design/first-admission-recovery-hardening-v0619.md)/[증거](../../evidence/first-admission-recovery-hardening-v0619-2026-10-13.json). 사용자 재개·기존 TITAN RTX/GB10 재사용 기본안·새 클러스터 필수0이다. 실제 holder DeadlineExceeded/journal 미생성·Unknown180 유지와, admission 각 effect 전 same-original current 보정·고정176/new11pass를 구분한다. 과거 반환/GPU/새 설치 수용·전체 회귀는 미완료다. 다음은 same-node original control/guardian·R2 내구 early-failure→독립 예산·자격/실제 forward physical gate→새 수용 설치 P1/P2/P3/RC다.
+
+## v0.618 이력 — 지원 복구 입력 부재·재개 조건 확정
 
 [실제 감사·재개 조건](../../design/terminal-unknown-recovery-applicability-v0618.md)/[증거](../../evidence/terminal-unknown-recovery-applicability-v0618-2026-10-12.json). 제품616/Ready4·Unknown180 유지·native terminal2·원래 S1 journal 부재 current RO·기존 복구 적용 불가·거절 시험10 통과다. 새 구현/권위/회계/host 변경0·첫 배포판 미완료다. 실제 원래 signed 복구 자료 또는 공유 위험 격리를 입증할 독립 수용 환경 변경 검토가 재개 조건이며, 없는 자료를 소급하거나 완료한 준비를 반복하지 않는다.
 

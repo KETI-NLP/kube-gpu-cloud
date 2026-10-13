@@ -1,6 +1,10 @@
 # 05 — 개발·시험·빌드·증거 기록 실행 안내
 
-## v0.618 현재 — missing-input recovery 거절 검증
+## v0.619 현재 — admission original loss와 중앙 Unissued/Issued 복구 대조
+
+[계약](../../design/first-admission-recovery-hardening-v0619.md)/[증거](../../evidence/first-admission-recovery-hardening-v0619-2026-10-13.json). final admission4파일170·recovery 대조5nodeid6 각각 수집/실행/통과·full source1584 hash 동일/사례 교집합0·총176/new11pass·JUnit307.021/22.006초·경고각2·fail/error/skip0·fresh /tmp PG 모두정리다. 예비167 실행164pass/3TEST transfer 기대 오류 보존/최종합산0·이번 전체수집/실행0·35DB 접촉0이다. 실제 holder3600 DeadlineExceeded143/native137·oldUnknown180·RO unit metadata를 합성GPU/실제반환/격리 권위와 구분한다. next: same-node guardian/내구 early-failure·실제forward gate→P1 GPU/정산→동일수용설치 P2/P3/RC/전수다.
+
+## v0.618 이력 — missing-input recovery 거절 검증
 
 [적용성](../../design/terminal-unknown-recovery-applicability-v0618.md)/[증거](../../evidence/terminal-unknown-recovery-applicability-v0618-2026-10-12.json). 기존 recovery5 nodeid/10 수집·실행·통과·fail/error/skip0·경고2·literal collection/JUnit exact·same source1584·새 /tmp PG 정리다. 초기 fixture umask077의4pass/6setup error를 보존·0700 outer fixture/정상 umask로 재실행·제품 조건 변경/합산0이다. 실제 current API/RO host 결과는 journal 부재/terminal뿐이고 물리 반환·fence 권위가 아니다. 이번 전수0·35DB 접촉0·재개 입력은 실제 signed 원본 또는 검토된 공유 위험 격리 환경이다.
 

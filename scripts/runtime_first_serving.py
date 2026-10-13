@@ -168,6 +168,7 @@ class OriginalServingSequence:
                 network=network,
                 policy_hashes=policy_hashes,
                 clock=self.clock,
+                before_effect=self._current,
             )
             self._owner()
             check(

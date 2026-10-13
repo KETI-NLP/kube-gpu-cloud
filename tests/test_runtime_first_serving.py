@@ -190,6 +190,25 @@ def test_pre_admission_loss_keeps_originals_and_never_reissues(scenario, failure
     s.sequence.close()
 
 
+def test_integrated_admission_rechecks_same_originals_after_preflight_reads(scenario, monkeypatch):
+    s = scenario
+
+    def lose_after_reads(*args, **kwargs):
+        # Simulated original loss during a slow dependency GET, before reserve.
+        s.failures.add("current")
+        kwargs["before_effect"]()
+        pytest.fail("lost originals must not reach reserve")
+
+    monkeypatch.setattr(module, "admit", lose_after_reads)
+    with pytest.raises(OSError):
+        s.admission()
+    assert s.sequence.phase == "uncertain"
+    assert not any(port.closed for port in s.originals.values())
+    assert "activate" not in names(s) and "start" not in names(s)
+    with pytest.raises(ValueError):
+        s.admission()
+
+
 def test_read_timeout_is_not_terminal_and_same_object_repolls_without_reserve(scenario):
     s = scenario
     s.admission()

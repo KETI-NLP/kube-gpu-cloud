@@ -1,4 +1,12 @@
-# v0.618 현재 — 기존 복구 입력 부재 확정·재개 입력 필요
+# v0.619 현재 — 동일 GPU 노드 재사용 재개·원인 조사와 admission 수명 경합 보정
+
+[원인·구현·재사용 계획](first-admission-recovery-hardening-v0619.md)/[증거](../evidence/first-admission-recovery-hardening-v0619-2026-10-13.json). 기준 `82b4709`/schema062·goal active·제품 source b401f05/image616 유지다. 사용자는 위험 격리 계획·제대로 된 복구로 재개했고 현재 TITAN RTX/GB10 두 노드 재사용을 기본안으로 지정했다. 새 GPU/클러스터/H200은 필수가 아니다. 실제 current Ready4/사용자 TLS·Unknown180/예약/exposure block 유지·원래 holder2 DeadlineExceeded3600/exit143·native137/현재 원래 handle missing을 구분했다. 원래 journal은 native 활성화 전 아직 생성되지 않은 경로이고 삭제됐다고 확정0·정확한 당시 health 내부 예외 미상이다.
+
+최초 admission의 original current 단회 검사가 후속 조회/효과 경합을 막지 못하는 독립 결함을 확인·같은 original `_current`를 reserve/prepare/각 NP PATCH/route/start 직전에 연결했다. intent 전 거절·cached bool/dict 거절·guard 뒤 deadline·현재권한/CAS/멱등/이력/회계 보존·새 권위/SQL/계량/자동 refund0이다. 이 보정은 당시 health stop의 확정 원인이나 원래 Unknown의 반환 증거가 아니다. 고정 source1584의 **170+6 비중복=176 수집/실행/통과**·신규11·JUnit307.021/22.006초·경고 각각2·실패0·새 /tmp PG 정리다. 예비164pass/3TEST 기대 오류 합산0·이번 전수0·35DB/보호 자료/과거87증거 유지·첫 배포판 미완료다.
+
+현재 GPU node2/CPU node1·두 GPU node 배치 Pod86/GPU요청0과 parent unit loaded/inactive/dead·default Description/Transient no/빈 FragmentPath·ControlGroup를 RO 조사했다. 물리 FD·격리/fence/반환 권위로 승격0·새 namespace/DB만으로 해결0·node reset/신규 설치0이다. **다음:** 동일 두 노드의 original 제어 provenance/current ownership·R2 guardian/내구 early-failure 경로를 기존 S1/authority로 보정→독립 예산/자격·전향적 physical gate 실제검증→새 수용 설치의 P1 GPU/기존 비영 정산→그 동일 설치 P2/P3/RC/전수다. 과거 Unknown/원문 보존·불필요한 reboot/새노드 요구·마친 공급 반복0이다.
+
+# v0.618 이력 — 기존 복구 입력 부재 확정·재개 입력 필요
 
 [복구 적용성·재개 조건](terminal-unknown-recovery-applicability-v0618.md)/[증거](../evidence/terminal-unknown-recovery-applicability-v0618-2026-10-12.json). 기준 `8fe2268`/schema062·제품 source b401f05/image616 유지다. 실제 사용자 TLS GET·Ready4·Unknown180/ExecutionUnknown6/예약·exposure block 유지, original handle74303/native2 terminal137 재확인·FD 채택/재기동0이다. 양 노드 current UID/boot/helper·RO exact native-root pin/empty·원래 S1 journal 부재를 재검사했다. raw Close/GPU root/CPU Owned/joint CRI/logical UID 복구의 필수 입력·적용 범위를 대조해 현재 지원 경로로 해제할 입력이 없음을 확인·물리/fence/회계/키/host/SQL mutation0이다.
 

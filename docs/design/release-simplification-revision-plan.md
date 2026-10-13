@@ -1,6 +1,12 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
-## v0.618 현재 적용 — 존재하지 않는 복구 입력을 구현으로 조작하지 않는다
+## v0.619 현재 적용 — 동일 노드 재개·발행 직전 current와 실패 구간 분리
+
+[원인/계획/구현](first-admission-recovery-hardening-v0619.md)/[증거](../evidence/first-admission-recovery-hardening-v0619-2026-10-13.json). 사용자가 복구/위험격리로 재개·기존 TITAN RTX/GB10 재사용을 지정했다. 다른 GPU/클러스터/H200을 필수로 요구하지 않는다. actual DeadlineExceeded·journal 미생성과 정확한 health 예외 부재를 구분하고 original 단회검사의 경합을 각 admission/NP effect 전 same-current로 보정했다. 기존 중앙 Unissued stop/release vs Issued Unknown 경계를 유지·관련176/new11 통과·oldUnknown180/원문/보호 자료 보존이다.
+
+다음 R2는 same-node current 제어 provenance/guardian·내구 early-owner-loss 경로를 기존 S1/authority로 보정한 뒤 독립 예산/자격·forward physical/native gate를 실제 검증하는 것이다. 단순 namespace/tenant 변경·metadata/404·소급원문·자동reset/refund로 해결하지 않고, 불필요한 새 GPU 요구나 마친 공급 반복도 하지 않는다. 새 수용 설치의 P1→그 동일설치 P2/P3/RC·최종 전수 목표는 유지한다.
+
+## v0.618 이력 적용 — 존재하지 않는 복구 입력을 구현으로 조작하지 않는다
 
 [실제 적용성 감사](terminal-unknown-recovery-applicability-v0618.md)/[증거](../evidence/terminal-unknown-recovery-applicability-v0618-2026-10-12.json). current Unknown180·native terminal2·원래 S1 journal 부재와 기존 복구5경로의 필수 입력을 대조했다. 거절 시험10 통과·새 권위/회계/host 변경0이다. 단순 조건 완화/자료 소급/프로젝트 우회를 하지 않고 실제 원래 signed 복구 자료 또는 공유 위험 격리를 입증하는 수용 환경 변경 검토가 필요하다. 기존 GPU/P2/P3/RC 목표는 유지하며 공급/RBAC/완료 로컬 구현 반복으로 첫 배포판 종료를 미루지 않는다.
 
