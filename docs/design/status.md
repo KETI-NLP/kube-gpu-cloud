@@ -1,4 +1,12 @@
-# v0.621 현재 — 원래 실행 확인 실패와 중앙 stop 복구 조건 분리
+# v0.622 현재 — 실제 ALL/그래픽 소비자 확인·발행 전 ABI preflight
+
+[실제 결과·구현·영향](same-node-driver-readability-v0622.md)/[증거](../evidence/same-node-driver-readability-v0622-2026-10-13.json). 기준 `aa684d7`/schema062·goal active다. 실제 same boot/helper/prefix·사용자 TLS/Ready4/Unknown180 전후 유지·original journal2 부재다. TITAN RTX/610.43.02 ALL3 code0, GB10/580.95.05 code2이며 GB10 mode0/1/2 code0·Xorg/gnome-shell graphics 및 선언 밖FD3을 확인했다. AMD 추가 ALL PID는 observer 자신이다. 부분 목록 결합/물리/fence/과거 반환 주장0·private busctl GetUnit exit1을 부재로 해석0다.
+
+기존 ABI/hash/current를 쓰는 read-only probe를 pinned packet/native frame의 S1 ready·중앙 발행 전에 연결했다. unsupported/partial/current loss/cleanup 실패 거절·같은 metadata session shutdown·권위 항상false다. 동일 helper의 actual component에서 AMD 성공/ARM 사전 거절을 재현·full original startup/실제 GPU 수용 아님이다. related5파일 **147 수집/실행/통과·new21**·source1589/JUnit36.721초/경고2·fail/error/skip0다. 초회60pass/12TEST ELF fd-loader cache 실패→기존 unique TEST fd로72pass·최종합산0·pytest DB/전수0·35DB/보호 자료/과거90증거 보존이다.
+
+**다음 P1-O3 유지보수 범위:** Spark GUI/원격 그래픽 세션·driver610.43.02/커널6.17/firmware/DKMS 교체·필요 재시작과 롤백/관리 접속 계획을 승인 범위에 연결해야 한다. 모의 교체만 exit0·적용0이다. Spark47 Pod기록/Running42·Rancher3 모두Spark·제품 DB는 workstation1이므로 재시작의 Rancher/스토리지 영향이 새 범위다. 기존 CAP/mount/RBAC 승인을 OS 재시작으로 확대해 해석하지 않는다. 승인된 same-node 실제 ALL/headless/native gate·독립 recovery→old pilot/Unknown 보존 수용 경계의 실제 P1 GPU/비영 정산→same P2/P3/RC·전수가 남았다. 실제 cluster/host/source/key/DB/GPU program mutation0·제품616 유지·첫 배포판 미완료다.
+
+# v0.621 이력 — 원래 실행 확인 실패와 중앙 stop 복구 조건 분리
 
 [계약·구현·남은 범위](original-failure-central-stop-v0621.md)/[증거](../evidence/original-failure-central-stop-v0621-2026-10-13.json). 기준 `7fdba73`/schema062·goal active·같은 TITAN RTX/GB10 재사용이다. 같은 original port의 current 관찰 실패는 새 native 진행을 차단하되, known admission receipt의 exact group/deployment에 대한 기존 중앙 stop은 별도 현재 권한/CAS/멱등 경로로 수행한다. effect 전 exclusive/fsync intent·수명 내 단회·응답 유실 GET-only/no-resend·구 receipt/ID 추측 금지·같은 native 최소 원복 조건 보존이다. timeout은 사망/반환이 아니며 같은 port 재관찰 가능·자동 재개/stop/refund/close0이다.
 

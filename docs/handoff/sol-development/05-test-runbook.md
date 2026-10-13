@@ -1,6 +1,12 @@
 # 05 — 개발·시험·빌드·증거 기록 실행 안내
 
-## v0.621 현재 — current 실패·기존 중앙 stop·권한/CAS·Unknown 복구 회귀
+## v0.622 현재 — 실제 ALL component·GPU FD 진단과 로컬 ABI 회귀 분리
+
+[계약](../../design/same-node-driver-readability-v0622.md)/[증거](../../evidence/same-node-driver-readability-v0622-2026-10-13.json). final-related5파일147 수집/실행/통과·new21·same source1589/literal JUnit exact·JUnit36.721초/경고2·fail/error/skip0다. actual local TEST ELF/ctypes·CPU pipe/SQLite와 TEST root/current/NVML 응답을 구분한다. 초기60pass/12fd-loader cache TEST 실패·보정72pass는 별도/합산0·pytest DB 접촉0·이번 전수0·35DB0다.
+
+actual same helper/library/boot code component AMD ALLReadable·ARM ALLReadabilityRejected·NVML 진단mode3 code0/2·부분mode0/1/2 code0·Xorg/gnome-shell·FD owner3/6·race1/노드를 확인했다. quiescence/원래 runtime custody/물리 권위 아님·부분 목록 결합0다. PID1/busctl 비교·문자열/syntax 도구 실패·HTTP414 before remoteexec은 보존/제품 실패 합산0·공식 bounded stdin으로 완료했다. user TLS/Ready4/Unknown180 전후 유지·actual OS/host/source/GPU프로그램 변경0다. 다음 actual 유지보수 scope/롤백/47Pod·Rancher3 영향→same-node P1/독립 정산→same P2/P3/RC·전수다.
+
+## v0.621 이력 — current 실패·기존 중앙 stop·권한/CAS·Unknown 복구 회귀
 
 [계약](../../design/original-failure-central-stop-v0621.md)/[증거](../../evidence/original-failure-central-stop-v0621-2026-10-13.json). final-qualified6파일181 수집/실행/통과·new18·literal collection/JUnit exact·same source1587·JUnit139.748초·경고2·fail/error/skip0·새 /tmp PG 정리다. 원래 TEST ports/Kubernetes/kernel과 실제 로컬 API/client/worker/PG·CPU Popen을 구분한다. known receipt 변조·foreign group/revision·current 권한401/CAS412·stop 응답 유실/interrupt·no-resend·timeout same-port 재관찰·native 최소 원복·Unissued Stopped vs Issued ApiAbsent/Unknown hold·비영 ledger 없음 경계를 시험했다.
 

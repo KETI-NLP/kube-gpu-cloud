@@ -1,6 +1,10 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
-## v0.621 현재 적용 — 새 실행 조건과 중앙 복구 조건을 분리
+## v0.622 현재 적용 — 실제 호환성 실패를 발행 전에 발견
+
+[구현·실제·영향](same-node-driver-readability-v0622.md)/[증거](../evidence/same-node-driver-readability-v0622-2026-10-13.json). AMD610 ALL 통과/ARM580 ALL 거절·GUI 소비자를 actual 진단했다. partial fallback이나 root/desktop whitelist로 완화하지 않고 기존 ABI/hash/current의 non-authority preflight를 ready/발행 전에 연결했다. actual component AMD/ARM 결과·local147/new21pass·제품/SQL/회계 변경0다. 다음 Spark의 GUI·driver/kernel/firmware 교체/필요재시작·Rancher3/47Pod 영향과 롤백 범위를 승인에 연결→same-node actual P1/독립 복구/기존 정산→same P2/P3/RC·전수다. 기존 CAP/mount 승인을 OS disruption으로 확대하지 않고 actual 변경0·oldUnknown/원문 유지·첫 배포판 미완료다.
+
+## v0.621 이력 적용 — 새 실행 조건과 중앙 복구 조건을 분리
 
 [구현·남은 경계](original-failure-central-stop-v0621.md)/[증거](../evidence/original-failure-central-stop-v0621-2026-10-13.json). original current 실패는 새 native 진행을 막지만 known receipt의 기존 중앙 stop은 현재 사용자 권한/CAS/멱등으로 가능하게 연결했다. exclusive/fsync 단회 intent·응답 유실 GET-only·same-port 관찰/같은 native 원복·Unknown 보존이다. 새 authority/accountant/host observer·자동 stop/refund0·181/new18pass·actual/전수0이다. 부모 전체 상실 independent guardian·physical recovery를 완료했다고 하지 않는다. 다음 same-node actual current 제어/qualified prospective gate·독립 recovery→old pilot 보존 수용 경계의 실제 P1→그 동일 설치 P2/P3/RC·전수다. 마친 공급/준비 반복·선택 확대0다.
 

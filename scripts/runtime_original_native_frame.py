@@ -69,6 +69,7 @@ def main():
         hashlib.sha256(v["bootstrap_journal_code"].encode()).hexdigest()
         == v["bootstrap_journal_sha256"]
     )
+    assert hashlib.sha256(v["driver_probe_code"].encode()).hexdigest() == v["driver_probe_sha256"]
     prefix = Path(v["prefix"])
     stage = Path(v["stage"])
     assert sys.prefix == str(prefix / "python") and os.getuid() == os.getgid() == 0
@@ -411,6 +412,15 @@ def main():
             )
             custody.current()
 
+        probe_namespace = {"__name__": "trusted_first_driver_probe"}
+        exec(
+            compile(v.pop("driver_probe_code"), "<committed-driver-probe>", "exec"), probe_namespace
+        )
+        originals["driver_api_preflight"] = probe_namespace["probe"](
+            document["execution"]["driver"],
+            {k: v["target"][k] for k in ("cluster_uid", "node_uid", "boot_id")},
+            current,
+        )
         journal_namespace = {"__name__": "trusted_first_bootstrap_journal"}
         exec(
             compile(v.pop("bootstrap_journal_code"), "<committed-bootstrap-journal>", "exec"),

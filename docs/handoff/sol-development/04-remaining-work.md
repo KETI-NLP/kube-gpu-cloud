@@ -1,6 +1,12 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
-## v0.621 현재 — 수명 내 실패 관찰/중앙 stop 연결 완료·독립 물리 복구 남음
+## v0.622 현재 — 실제 Spark ALL/그래픽 충돌과 유지보수 영향 확인
+
+[계약·실제·다음](../../design/same-node-driver-readability-v0622.md)/[증거](../../evidence/same-node-driver-readability-v0622-2026-10-13.json). AMD610 ALL0/ARM580 ALL2와 부분모드0·Xorg/gnome-shell을 실제 확인했다. 기존 원문/journal 누락을 반환 증거로 쓰거나 partial 목록을 합치지 않는다. readonly ABI probe를 S1 ready/중앙 발행 전에 연결·actual component AMD success/ARM reject·related147/new21pass·source1589·DB/whole0·actual 변경0다.
+
+다음 필수 P1-O3는 **Spark GUI·driver610.43.02/커널6.17/firmware/DKMS 교체·재시작의 구체 범위/롤백/관리 가용성 승인 연결**이다. apt simulation만 exit0·설치/지원/복구 수용 아님이다. 해당노드47 Pod기록/Running42·Rancher3 모두해당노드·DB는workstation1이다. 같은 두 노드로 actual ALL/headless/native gate·independent recovery→old pilot/Unknown/DB/원문 보존 수용 경계의 실제 P1 GPU/NRI/raw/headACK/반환/기존 비영 정산→same P2/P3/RC·전수를 진행한다. 새GPU/H200 필수 요구·oldUnknown 강제 해제·OS 권한 암묵 확장·마친 공급 반복0다.
+
+## v0.621 이력 — 수명 내 실패 관찰/중앙 stop 연결 완료·독립 물리 복구 남음
 
 [구현·범위](../../design/original-failure-central-stop-v0621.md)/[증거](../../evidence/original-failure-central-stop-v0621-2026-10-13.json). 같은 driver의 original current 실패 차단과 known group 공식 중앙 stop/GET-only 복구를 분리했다. Unissued 취소는 기존 원자 회계, Issued/ApiAbsent는 Unknown·예약 유지·권한401/CAS412·응답 유실/no-resend·원복 경계를 검증했다. same source1587·181수집/실행/통과/new18·fresh PG 정리·전수0·actual 변경0이다.
 

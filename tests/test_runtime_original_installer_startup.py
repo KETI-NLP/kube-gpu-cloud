@@ -298,6 +298,8 @@ def test_invalid_startup_transport_cannot_be_reconstructed(factory, mode):
         "driver-sha",
         "journal-code",
         "journal-sha",
+        "probe-code",
+        "probe-sha",
         "node",
         "namespace",
         "attempt",
@@ -322,6 +324,10 @@ def test_private_wire_or_binding_tamper_rejected_before_write(factory, fault):
         wire["bootstrap_journal_code"] += "\n# changed"
     if fault == "journal-sha":
         wire["bootstrap_journal_sha256"] = "e" * 64
+    if fault == "probe-code":
+        wire["driver_probe_code"] += "\n# changed"
+    if fault == "probe-sha":
+        wire["driver_probe_sha256"] = "e" * 64
     if fault == "node":
         wire["target"]["node_uid"] = str(uuid4())
     if fault == "namespace":
@@ -412,6 +418,11 @@ def test_packet_seals_current_native_and_first_driver_sources():
     )
     assert "def main()" in loader["code"] and "first_driver_sha256" in loader["code"]
     assert wire["bootstrap_journal_code"] == inspect.getsource(module.bootstrap_journal)
+    assert wire["driver_probe_code"] == inspect.getsource(module.driver_probe)
+    assert (
+        wire["driver_probe_sha256"]
+        == hashlib.sha256(wire["driver_probe_code"].encode()).hexdigest()
+    )
     assert (
         wire["bootstrap_journal_sha256"]
         == hashlib.sha256(wire["bootstrap_journal_code"].encode()).hexdigest()
@@ -450,6 +461,8 @@ def test_accepted_bootstrap_checkpoint_cannot_be_rebound(factory, fault):
         "first_driver_sha256",
         "bootstrap_journal_code",
         "bootstrap_journal_sha256",
+        "driver_probe_code",
+        "driver_probe_sha256",
     ],
 )
 def test_packet_rejects_caller_supplied_embedded_sources(key):

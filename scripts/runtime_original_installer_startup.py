@@ -19,6 +19,7 @@ from gpu_platform_evidence import canonical, digest
 from gpu_platform_evidence.node_observation import uuid
 
 from scripts import runtime_first_bootstrap_journal as bootstrap_journal
+from scripts import runtime_first_driver_probe as driver_probe
 from scripts import runtime_first_kubelet as driver
 from scripts import runtime_original_native_frame as native
 from scripts.runtime_original_installer_port import OriginalInstallerPort
@@ -40,6 +41,8 @@ def packet(inputs):
         and "first_driver_sha256" not in value
         and "bootstrap_journal_code" not in value
         and "bootstrap_journal_sha256" not in value
+        and "driver_probe_code" not in value
+        and "driver_probe_sha256" not in value
     )
     code = inspect.getsource(native)
     value["first_driver_code"] = inspect.getsource(driver)
@@ -48,6 +51,8 @@ def packet(inputs):
     value["bootstrap_journal_sha256"] = hashlib.sha256(
         value["bootstrap_journal_code"].encode()
     ).hexdigest()
+    value["driver_probe_code"] = inspect.getsource(driver_probe)
+    value["driver_probe_sha256"] = hashlib.sha256(value["driver_probe_code"].encode()).hexdigest()
     raw = canonical(dict(code=code)) + b"\n" + canonical(value) + b"\n"
     check(len(raw) <= 2 * 1024**2)
     return raw
@@ -94,6 +99,11 @@ class OriginalInstallerStartup:
             == hashlib.sha256(value["first_driver_code"].encode()).hexdigest()
         )
         check(value["bootstrap_journal_code"] == inspect.getsource(bootstrap_journal))
+        check(value["driver_probe_code"] == inspect.getsource(driver_probe))
+        check(
+            value["driver_probe_sha256"]
+            == hashlib.sha256(value["driver_probe_code"].encode()).hexdigest()
+        )
         check(
             value["bootstrap_journal_sha256"]
             == hashlib.sha256(value["bootstrap_journal_code"].encode()).hexdigest()
@@ -121,6 +131,8 @@ class OriginalInstallerStartup:
                 "first_driver_sha256",
                 "bootstrap_journal_code",
                 "bootstrap_journal_sha256",
+                "driver_probe_code",
+                "driver_probe_sha256",
             }
         }
         check(packet(inputs) == raw)
