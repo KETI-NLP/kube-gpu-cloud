@@ -1,4 +1,12 @@
-# v0.622 현재 — 실제 ALL/그래픽 소비자 확인·발행 전 ABI preflight
+# v0.623 현재 — 유지보수 관리 접속·원복 선행 조건 실제 확인
+
+[실행 순서·중단 조건](spark-maintenance-recovery-plan-v0623.md)/[증거](../evidence/spark-maintenance-recovery-plan-v0623-2026-10-13.json). 기준 `38d0d99`/schema062·goal active다. 실제 Rancher UID/generation7/Ready3·endpoint 모두Spark·preferred anti-affinity/PDB없음·workstation2 cordon/NoSchedule을 확인했다. workstation1은 nonbinding 후보(taint0/Pod39)이나 정확한 Rancher server image cache metadata는 확인되지 않았다. agent-image prefix 오인 진단은 정정·보존했다. Spark 현재6.11 kernel/initrd bytes/hash·modules/headers/이전1014는 있지만 driver/kernel deb cache0·rollback rehearsal0이다.
+
+문서/runbook만 갱신·source1589 unchanged·새 pytest 수집/실행/통과0·v622147pass는 이전 시험 이력이다. 실제 rollout/uncordon/자격/RBAC·GUI/driver/kernel/restart·DB/GPU 변경0·SQL/lock/원본/frozen/native/과거91증거/35DB 보존이다. 앞선 새 유지보수 승인에 아직 응답이 없어 적용하지 않았다.
+
+다음은 승인된 구체 Spark 유지보수 scope에 **정확한580 원복 archive·boot/console 경로와 Spark 중단 전 workstation1 Rancher actual Ready/TLS**를 연결하는 것이다. replica3/커널 파일 존재만으로 HA/원복 승격0·workstation2 자동uncordon0이다. 이어 same-node actual ALL/headless/native·독립 recovery→P1 실제 GPU/기존 비영 정산→same P2/P3/RC·고정 source 전수다. old pilot/Unknown/DB/PVC/원문 유지·첫 배포판 미완료다.
+
+# v0.622 이력 — 실제 ALL/그래픽 소비자 확인·발행 전 ABI preflight
 
 [실제 결과·구현·영향](same-node-driver-readability-v0622.md)/[증거](../evidence/same-node-driver-readability-v0622-2026-10-13.json). 기준 `aa684d7`/schema062·goal active다. 실제 same boot/helper/prefix·사용자 TLS/Ready4/Unknown180 전후 유지·original journal2 부재다. TITAN RTX/610.43.02 ALL3 code0, GB10/580.95.05 code2이며 GB10 mode0/1/2 code0·Xorg/gnome-shell graphics 및 선언 밖FD3을 확인했다. AMD 추가 ALL PID는 observer 자신이다. 부분 목록 결합/물리/fence/과거 반환 주장0·private busctl GetUnit exit1을 부재로 해석0다.
 

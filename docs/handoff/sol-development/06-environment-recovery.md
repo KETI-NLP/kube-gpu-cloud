@@ -1,5 +1,9 @@
 # 06 — 환경·보존·실제 시험·장애 복구 인계
 
+## v0.623 현재 — Spark 유지보수 전 관리 접속과 실제 원복 artifact
+
+[계획](../../design/spark-maintenance-recovery-plan-v0623.md)/[증거](../../evidence/spark-maintenance-recovery-plan-v0623-2026-10-13.json). Rancher3/PDB0 모두Spark·WS2 cordon/NoSchedule·WS1 nonbinding 후보/server cache 미확인·Spark6.11 kernel/initrd hash/modules/headers 존재·driver/kernel deb cache0다. current files는 boot/패키지 원복 수용이 아니다. 승인된 GUI/driver610/kernel6.17/restart 창 전에 정확한580 archive·boot/console 경로와 Spark 외 실제 Rancher Ready/TLS를 확보해야 한다. WS2 자동uncordon/광역자격 암묵발급·oldboot receipt 재사용·Unknown 해제0다. 이번 sourceunchanged·pytest/DB0·actual 적용0·첫 배포판 미완료다.
+
 ## v0.594 현재 — 실제 RO pre-reserve 거절·원래 설치 유지
 
 [현재 재개 범위](../../design/user-serving-catalog-pre-reservation-v0594.md)/[검증](../../evidence/user-serving-catalog-pre-reservation-v0594-2026-10-12.json). same v580/API586/source25ea/ARM588/a762/source8r2/595SHA/Ready13·policy2/Draft1/placement1 유지다. 기존 token/TLS·원래 API UID의 GET-only interface로 current helper source만 메모리 대조해503·예약0을 확인·새 issuer/token/RBAC 요청/host/GPU/SQL/35DB 접촉0이다. prepared catalog plan은 특정 승인 전 execute하지 않는다. local178 통과/전체17,006 수집만·초기 TEST query 누락/format drift 자료/원문·SQL/lock/원본/frozen/native/서명은 보존한다. 승인 후 동일 설치/원래 plan/current 권한·UID→original custody·actual member/observer를 재개하며 완료 metadata/공급을 반복하지 않는다.

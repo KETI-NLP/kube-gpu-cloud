@@ -1,6 +1,10 @@
 # GPT-5.6-Sol High 개발 인계서
 
-## v0.622 현재 — 실제 driver/desktop 조건과 사전 ABI 검사
+## v0.623 현재 — 유지보수 전 관리 접속/원복 계획
+
+[계획·실제](../../design/spark-maintenance-recovery-plan-v0623.md)/[증거](../../evidence/spark-maintenance-recovery-plan-v0623-2026-10-13.json). Rancher3 모두Spark/PDB0·workstation2 cordon·workstation1 후보/server cache 미확인·Spark6.11 kernel artifacts 존재/원복 deb cache0를 actual RO로 확인했다. 승인 응답 없음·rollout/uncordon/OS/driver/restart0·source1589 unchanged·pytest0·기존147은 이력만이다. 다음은 승인 scope/정확한 원복 archive·boot 경로/다른node 실제 Rancher Ready/TLS 확보→same-node P1 ALL/headless/native/독립 복구·GPU/기존 정산→same P2/P3/RC·전수다. oldUnknown/DB/PVC/원문 보존·첫 배포판 미완료다.
+
+## v0.622 이력 — 실제 driver/desktop 조건과 사전 ABI 검사
 
 [설계·실제·영향](../../design/same-node-driver-readability-v0622.md)/[증거](../../evidence/same-node-driver-readability-v0622-2026-10-13.json). actual AMD ALL code0/ARM ALL code2·graphics/Xorg/gnome-shell·FD owner3/6·oldjournal 없음과 Ready4/TLS/Unknown180 전후 유지다. 새 probe actual component AMD pass/ARM reject·pinned source/current/ABI를 ready·발행 전에 연결·related147/new21pass·source1589·DB/whole0·보호/과거90증거 유지다. 실제 GPU/physical/비영 정산·full native 수용 아님이다. 다음은 Spark GUI 종료·driver610/kernel6.17 등 모의 교체/재시작의 새 영향 범위를 확정→same-node 실제 P1/독립 복구→same P2/P3/RC·전수다. Spark47 Pod/Running42/Rancher3 모두해당노드·DB는workstation1·실제 변경0·첫 배포판 미완료다.
 

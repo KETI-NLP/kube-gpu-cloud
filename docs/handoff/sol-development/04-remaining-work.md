@@ -1,6 +1,12 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
-## v0.622 현재 — 실제 Spark ALL/그래픽 충돌과 유지보수 영향 확인
+## v0.623 현재 — 새 유지보수 승인·관리 접속·원복 artifact 준비 필요
+
+[구체 순서](../../design/spark-maintenance-recovery-plan-v0623.md)/[증거](../../evidence/spark-maintenance-recovery-plan-v0623-2026-10-13.json). 새 actual RO 결과: workstation2 cordon·Rancher3/PDB0 모두Spark·workstation1 server cache 메타데이터 미확인·Spark current kernel/initrd/modules/headers 존재/driver/kernel deb cache0다. 문서 증분/source1589 unchanged/새pytest0·actual 변경0다.
+
+다음 P1-O3 필수: 요청한 Spark GUI/driver610/kernel6.17/restart·관리/스토리지/원복 변경 scope 승인 연결→정확한 old580 원복 archive/boot·console 경로→workstation1 실제 Rancher Ready/TLS 확보(WS2 자동uncordon0)→same-node actual ALL/headless/native·independent recovery·GPU/NRI/raw/headACK/반환/기존 비영 정산→그 동일 설치 P2/P3/RC·전수다. 승인 없이OS/Rancher를 변경하지 않고 계획을HA/복구 수용으로 표시하지 않는다. oldUnknown/DB/PVC/원문 유지·첫 배포판 미완료다.
+
+## v0.622 이력 — 실제 Spark ALL/그래픽 충돌과 유지보수 영향 확인
 
 [계약·실제·다음](../../design/same-node-driver-readability-v0622.md)/[증거](../../evidence/same-node-driver-readability-v0622-2026-10-13.json). AMD610 ALL0/ARM580 ALL2와 부분모드0·Xorg/gnome-shell을 실제 확인했다. 기존 원문/journal 누락을 반환 증거로 쓰거나 partial 목록을 합치지 않는다. readonly ABI probe를 S1 ready/중앙 발행 전에 연결·actual component AMD success/ARM reject·related147/new21pass·source1589·DB/whole0·actual 변경0다.
 

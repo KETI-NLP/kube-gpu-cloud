@@ -1,6 +1,10 @@
 # 05 — 개발·시험·빌드·증거 기록 실행 안내
 
-## v0.622 현재 — 실제 ALL component·GPU FD 진단과 로컬 ABI 회귀 분리
+## v0.623 현재 — 실제 관리/원복 metadata와 문서 검증만
+
+[계획](../../design/spark-maintenance-recovery-plan-v0623.md)/[증거](../../evidence/spark-maintenance-recovery-plan-v0623-2026-10-13.json). actual GET/RO host의 Rancher Deployment/PDB/endpoint/node·current kernel/initrd hash/headers/cache를 확인했다. source1589 unchanged·새pytest 수집/실행/통과0·DB/35DB0·v622147pass는 과거 이력만이다. agent image prefix 오인을 exact Rancher server tag로 정정했다. 문서·OpenAPI/CRI/보존/diff 검증과 source/과거91증거 hash를 대조한다. 실제 rollout/uncordon/자격/OS/restart/GPU0·HA/원복 rehearsal0다. 다음은 승인 scope·원복 artifact·다른node 실제 Rancher Ready/TLS→same-node P1 actual→same P2/P3/RC·전수다.
+
+## v0.622 이력 — 실제 ALL component·GPU FD 진단과 로컬 ABI 회귀 분리
 
 [계약](../../design/same-node-driver-readability-v0622.md)/[증거](../../evidence/same-node-driver-readability-v0622-2026-10-13.json). final-related5파일147 수집/실행/통과·new21·same source1589/literal JUnit exact·JUnit36.721초/경고2·fail/error/skip0다. actual local TEST ELF/ctypes·CPU pipe/SQLite와 TEST root/current/NVML 응답을 구분한다. 초기60pass/12fd-loader cache TEST 실패·보정72pass는 별도/합산0·pytest DB 접촉0·이번 전수0·35DB0다.
 

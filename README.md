@@ -2,6 +2,8 @@
 
 ## 현재 상태
 
+[v0.623](docs/design/spark-maintenance-recovery-plan-v0623.md): 유지보수 전 관리/원복을 실제 조사했다. Rancher3는 Spark에 집중·WS2 cordon·원복 deb cache0이므로 archive/boot 경로와 WS1 실제 Rancher Ready/TLS가 먼저다. 문서 증분·sourceunchanged·새pytest0·OS/rollout/restart0·승인 응답 대기다. 다음은 이 유지보수 수용→same-node 실제 P1/독립 복구·GPU/기존 정산→P2/P3/RC·전수다.
+
 [v0.622](docs/design/same-node-driver-readability-v0622.md): 실제 두 노드에서 TITAN610 ALL 조회 성공·GB10/580 거절과 Xorg/gnome-shell GPU 사용을 확인했다. 발행 전 ABI probe를 연결·147개 수집/실행/통과/new21·actual component AMD 성공/ARM 거절·제품/Unknown 보존이다. 다음은 Spark의 GUI·driver610/kernel6.17 교체·재시작/롤백과 Rancher3 영향 범위 확정→same-node 실제 P1 GPU/반환/기존 정산→P2/P3/RC·전수다. 실제 OS 변경/첫 배포판 완료0이며 H200·새 클러스터는 필수가 아니다.
 
 [v0.621](docs/design/original-failure-central-stop-v0621.md): 원래 실행 확인 실패 후에도 known group의 공식 중앙 stop을 현재 권한/CAS로 수행하도록 연결했다. 관련181개 수집·실행·통과/신규18·응답 유실 no-resend·Issued Unknown 보존·이번 actual 변경0이다. 다음은 같은 두 GPU 노드의 실제 prospective gate/독립 복구→실제 GPU·반환·기존 정산→same P2/P3/RC·전수다. 독립 host guardian과 첫 배포판은 아직 미완료다.
