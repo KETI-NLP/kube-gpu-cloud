@@ -1,4 +1,14 @@
-# v0.623 현재 — 유지보수 관리 접속·원복 선행 조건 실제 확인
+# v0.624 현재 — 유지보수 승인·Spark 외 Rancher Ready/TLS 실제 수용
+
+원복 driver subset **14개 arm64 deb/285,253,996 bytes**의 전체SHA/deb 검증을 완료했다. 최초9/14·Snapshot11/14 및 timeout9 Range 보존 후 실패구간9 재조회로 나머지3개를 완결·중복합산0이다. kernel/module·서명/의존성과 실제 원복 수용은 별도로 남았다.
+
+[현재 변경·원복 경계](spark-maintenance-management-acceptance-v0624.md)/[증거](../evidence/spark-maintenance-management-acceptance-v0624-2026-10-13.json). 기준 `5c81bc6`/schema062·goal active. 사용자가 Spark 유지보수를 승인했고 SSH 불가 부팅 실패의 현장 복구 대응도 확인했다. Rancher 동일 UID/RV·권한/server dry-run·단회 intent/CAS로 replicas3→4만 변경했다. 추가 replica는 workstation1에서 실제 Ready/endpoint이며 기존3/template·RBAC/Secret/WS2 cordon 보존이다. WS1 경유 CA/SNI TLS2/2와 exact 새 Pod backend GET2/2·자기 port-forward 종료를 검증했다. Spark 실제 장애 중 HA 수용은 아니다.
+
+기존 SSH alias로 현재 boot/uid1000을 확인·sudo password 요구를 별도 기록했다. 원래580 driver arm64 archive는 공식 Canonical build/Snapshot의 bytes/SHA/deb 검증으로 확보하며 부분 파일은 성공으로 세지 않는다. kernel/module·서명/의존성·원복 rehearsal은 미완료다. 현재 Longhorn volume6 모두degraded·WS1 attached/WS1 replica6/Spark6/미배치5이므로 DB 위치만으로 Spark 중단의 저장소 영향0을 주장하지 않는다. 제품 Ready4/사용자 TLS/DB/PVC/Secret·Unknown180/예약/exposure block·원문 유지다.
+
+source1589 불변·새 pytest 수집/실행/통과0/0/0·이번 전체0·실제 GUI/OS/driver/kernel/reboot/GPU/회계 변경0. 다음은 승인된 scope의 완전 원복 archive·저장소 백업/복구·root 운영 경로→GUI/검토된 driver/kernel/필요restart·same-node actual ALL/headless/native/독립 recovery→P1 GPU/기존 비영 정산→same P2/P3/RC·전수다. 같은 승인 재질의/새 GPU 필수화/선택 확대0·첫 배포판 미완료다.
+
+# v0.623 이력 — 유지보수 관리 접속·원복 선행 조건 실제 확인
 
 [실행 순서·중단 조건](spark-maintenance-recovery-plan-v0623.md)/[증거](../evidence/spark-maintenance-recovery-plan-v0623-2026-10-13.json). 기준 `38d0d99`/schema062·goal active다. 실제 Rancher UID/generation7/Ready3·endpoint 모두Spark·preferred anti-affinity/PDB없음·workstation2 cordon/NoSchedule을 확인했다. workstation1은 nonbinding 후보(taint0/Pod39)이나 정확한 Rancher server image cache metadata는 확인되지 않았다. agent-image prefix 오인 진단은 정정·보존했다. Spark 현재6.11 kernel/initrd bytes/hash·modules/headers/이전1014는 있지만 driver/kernel deb cache0·rollback rehearsal0이다.
 

@@ -1,6 +1,10 @@
 # GPT-5.6-Sol High 개발 인계서
 
-## v0.623 현재 — 유지보수 전 관리 접속/원복 계획
+## v0.624 현재 — 승인된 유지보수·실제 WS1 Rancher 접속 준비
+
+[실제 변경·다음](../../design/spark-maintenance-management-acceptance-v0624.md)/[증거](../../evidence/spark-maintenance-management-acceptance-v0624-2026-10-13.json). Spark 유지보수 승인·SSH 실패 부팅의 현장 복구 확인. Rancher replicas3→4 same UID/RV/server dry-run/CAS·WS1 새 Pod Ready/endpoint·CA/SNI TLS2/2/exact backend2/2를 수용·기존3/template/RBAC/Secret/WS2 cordon 보존이다. 제품 Ready4/TLS/Unknown180/DB/PVC 유지·source1589/pytest0·GUI/driver/kernel/reboot/GPU0다. 원래580 archive를 공식 build/Snapshot SHA/deb로 검증하되 kernel/module·서명/전체 원복과 Longhorn volume6 degraded의 백업/복구가 남았다. 다음 승인된 유지보수 조건완결→same-node 실제 P1/독립 반환·기존 정산→same P2/P3/RC·전수·첫 배포판 미완료다.
+
+## v0.623 이력 — 유지보수 전 관리 접속/원복 계획
 
 [계획·실제](../../design/spark-maintenance-recovery-plan-v0623.md)/[증거](../../evidence/spark-maintenance-recovery-plan-v0623-2026-10-13.json). Rancher3 모두Spark/PDB0·workstation2 cordon·workstation1 후보/server cache 미확인·Spark6.11 kernel artifacts 존재/원복 deb cache0를 actual RO로 확인했다. 승인 응답 없음·rollout/uncordon/OS/driver/restart0·source1589 unchanged·pytest0·기존147은 이력만이다. 다음은 승인 scope/정확한 원복 archive·boot 경로/다른node 실제 Rancher Ready/TLS 확보→same-node P1 ALL/headless/native/독립 복구·GPU/기존 정산→same P2/P3/RC·전수다. oldUnknown/DB/PVC/원문 보존·첫 배포판 미완료다.
 

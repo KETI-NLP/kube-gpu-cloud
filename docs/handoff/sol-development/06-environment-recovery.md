@@ -1,6 +1,12 @@
 # 06 — 환경·보존·실제 시험·장애 복구 인계
 
-## v0.623 현재 — Spark 유지보수 전 관리 접속과 실제 원복 artifact
+## v0.624 현재 — 실제 WS1 Rancher 준비·SSH/현장 원복 대응 확인
+
+[유지보수 실제/다음](../../design/spark-maintenance-management-acceptance-v0624.md)/[증거](../../evidence/spark-maintenance-management-acceptance-v0624-2026-10-13.json). 승인된 같은 Rancher UID/RV·replicas3→4로 새WS1 Pod Ready/endpoint·TLS2/2/exact backend2/2를 수용했다. 기존3/template/Secret/RBAC/WS2 cordon 보존·Spark 실제 장애중 접속 수용은 아직 아니다. SSH config workstation3/jinwon으로 current Spark boot/uid1000 확인·비대화형 sudo password 요구이며 사용자가 부팅 실패로SSH 불가하면 현장 처리한다고 확인했다. 새 유지보수 승인을 재질의하지 않는다.
+
+Longhorn volume6 모두WS1 attached/degraded·replica WS1 6/Spark6/미배치5이므로 원래580/kernel/module·서명 archive와 DB/원문 실제 백업·복구/replica current를 확보하기 전 Spark disruption으로 넘어가지 않는다. 공식 build/Snapshot에서 받은 partial은 반환/원복 성공 자료가 아니다. 원본35DB·SQL/lock·Unknown180/DB/PVC/source/key/epoch/원문 보존·GUI/OS/driver/reboot/GPU0다. 향후 새boot current는 미래실행에만 적용·다음은 유지보수완결→same-node P1→same P2/P3/RC다.
+
+## v0.623 이력 — Spark 유지보수 전 관리 접속과 실제 원복 artifact
 
 [계획](../../design/spark-maintenance-recovery-plan-v0623.md)/[증거](../../evidence/spark-maintenance-recovery-plan-v0623-2026-10-13.json). Rancher3/PDB0 모두Spark·WS2 cordon/NoSchedule·WS1 nonbinding 후보/server cache 미확인·Spark6.11 kernel/initrd hash/modules/headers 존재·driver/kernel deb cache0다. current files는 boot/패키지 원복 수용이 아니다. 승인된 GUI/driver610/kernel6.17/restart 창 전에 정확한580 archive·boot/console 경로와 Spark 외 실제 Rancher Ready/TLS를 확보해야 한다. WS2 자동uncordon/광역자격 암묵발급·oldboot receipt 재사용·Unknown 해제0다. 이번 sourceunchanged·pytest/DB0·actual 적용0·첫 배포판 미완료다.
 

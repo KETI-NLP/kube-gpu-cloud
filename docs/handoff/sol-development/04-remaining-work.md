@@ -1,6 +1,12 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
-## v0.623 현재 — 새 유지보수 승인·관리 접속·원복 artifact 준비 필요
+## v0.624 현재 — 유지보수 승인·관리 backend 실제 확보·원복/스토리지 남음
+
+[실제 변경·잔여](../../design/spark-maintenance-management-acceptance-v0624.md)/[증거](../../evidence/spark-maintenance-management-acceptance-v0624-2026-10-13.json). same Rancher CAS replicas3→4·WS1 추가 Ready/endpoint·외부 TLS2/2/exact backend2/2·기존3/template/WS2 cordon·제품/Unknown180/DB/PVC 보존을 실제 수용했다. SSH alias/current boot 확인·sudo password 요구 및 사용자의 부팅 실패 현장 복구 대응을 분리한다. 원래580 archive의 부분 다운로드는 성공0이고 전체SHA/deb 검증분만 집계한다. source1589/새pytest0·GUI/driver/kernel/restart/GPU0·첫 배포판 미완료다.
+
+**다음 P1-O3 필수:** 이미 승인된 Spark 유지보수에서 정확한 kernel/module·서명/의존성 원복 archive와 Longhorn degraded volume6의 현재 replica/백업/복구·root 운영 경로를 완결→GUI/검토된driver/kernel 적용/필요재시작·same-node actual ALL/headless/native/independent recovery→GPU/NRI/raw/headACK/독립 반환/기존 비영 정산·다중노드→그 동일 설치 P2/P3/RC·고정 source 전수. 같은 승인 반복 질의/WS2 자동uncordon/스토리지 replica 축소/Unknown 해제/새GPU 필수화/선택기능 확대0다.
+
+## v0.623 이력 — 새 유지보수 승인·관리 접속·원복 artifact 준비 필요
 
 [구체 순서](../../design/spark-maintenance-recovery-plan-v0623.md)/[증거](../../evidence/spark-maintenance-recovery-plan-v0623-2026-10-13.json). 새 actual RO 결과: workstation2 cordon·Rancher3/PDB0 모두Spark·workstation1 server cache 메타데이터 미확인·Spark current kernel/initrd/modules/headers 존재/driver/kernel deb cache0다. 문서 증분/source1589 unchanged/새pytest0·actual 변경0다.
 

@@ -1,6 +1,10 @@
 # 05 — 개발·시험·빌드·증거 기록 실행 안내
 
-## v0.623 현재 — 실제 관리/원복 metadata와 문서 검증만
+## v0.624 현재 — 실제 Rancher CAS·TLS/backend·SSH·archive 검증
+
+[실제/로컬 경계](../../design/spark-maintenance-management-acceptance-v0624.md)/[증거](../../evidence/spark-maintenance-management-acceptance-v0624-2026-10-13.json). Rancher 현재권한/UID/RV/server dry-run·replicas3→4만 단회CAS·WS1 Ready/endpoint·기존CA/SNI TLS2/2·exact 새Pod backend2/2·자기 port-forward 종료·제품TLS/Unknown180/DB/PVC·SSH boot·Longhorn GET을 실제 검증했다. 공개580 archive는 다운로드 실패/부분 bytes를 보존하고 전체SHA/deb 검증분만 성공으로 센다. source1589 unchanged·새pytest 수집/실행/통과0/0/0·전수0·DB/35DB0다. v622147pass를 새 실행으로 합산0·driver/kernel/GUI/reboot/GPU0·이번 Spark 장애주입/원복 rehearsal/P3 수용0다. 다음 승인된 유지보수 원복/백업→actual P1→same P2/P3/RC·전수다.
+
+## v0.623 이력 — 실제 관리/원복 metadata와 문서 검증만
 
 [계획](../../design/spark-maintenance-recovery-plan-v0623.md)/[증거](../../evidence/spark-maintenance-recovery-plan-v0623-2026-10-13.json). actual GET/RO host의 Rancher Deployment/PDB/endpoint/node·current kernel/initrd hash/headers/cache를 확인했다. source1589 unchanged·새pytest 수집/실행/통과0·DB/35DB0·v622147pass는 과거 이력만이다. agent image prefix 오인을 exact Rancher server tag로 정정했다. 문서·OpenAPI/CRI/보존/diff 검증과 source/과거91증거 hash를 대조한다. 실제 rollout/uncordon/자격/OS/restart/GPU0·HA/원복 rehearsal0다. 다음은 승인 scope·원복 artifact·다른node 실제 Rancher Ready/TLS→same-node P1 actual→same P2/P3/RC·전수다.
 

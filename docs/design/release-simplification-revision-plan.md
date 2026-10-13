@@ -1,6 +1,10 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
-## v0.623 현재 적용 — updater 실행보다 관리 접속/원복을 먼저 확보
+## v0.624 현재 적용 — 받은 유지보수 승인으로 실제 접속 보호 착수
+
+[실제 수용·잔여](spark-maintenance-management-acceptance-v0624.md)/[증거](../evidence/spark-maintenance-management-acceptance-v0624-2026-10-13.json). 사용자 승인/부팅 실패 현장 대응을 연결·Rancher 동일 UID/RV CAS replicas3→4·WS1 실제 Ready/endpoint/TLS2/2/exact backend2/2를 수용했다. 새HA 기능 없이 기존 Deployment/template 재사용·WS2 uncordon/새RBAC0다. old580 archive를 공식 build/Snapshot의 전체SHA/deb로 검증하고 degraded Longhorn6/SSH sudo 요구를 실제 남은 준비로 기록한다. 같은 승인 재질의·partial을 원복성공으로 취급0·source1589/pytest0·GUI/driver/reboot/GPU0다. 다음 승인된 유지보수 원복/백업/root 경로완결→same-node P1→same P2/P3/RC·전수·첫배포판 미완료다.
+
+## v0.623 이력 적용 — updater 실행보다 관리 접속/원복을 먼저 확보
 
 [구체 계획·actual 결과](spark-maintenance-recovery-plan-v0623.md)/[증거](../evidence/spark-maintenance-recovery-plan-v0623-2026-10-13.json). Rancher3 모두Spark/PDB0와WS2 cordon·원복deb cache0를 확인했다. replica3·kernel 파일만으로 가용성/rollback을 승인하지 않고 정확한 archive/boot 경로·workstation1 actual Ready/TLS를 먼저 확보한다. 새 유지보수 승인 응답 없음·OS/uncordon/rollout0·문서/sourceunchanged/pytest0다. 이후 same-node actual P1/독립 복구/기존 정산→same P2/P3/RC·전수이며 선택 기능/새 HA제품을 추가하지 않는다.
 
