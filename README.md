@@ -2,6 +2,8 @@
 
 ## 현재 상태
 
+[v0.625](docs/design/spark-signed-rollback-preparation-v0625.md): 원래driver14와 추가kernel/header/common6의 Ubuntu 서명/hash chain을 확인했다. factory모듈2 원본9file/metadata backup·local bytes/mode replay9·기존복구17 수집/실행/통과·freshPG 정리·source불변이다. 제품/Rancher4/Unknown180 유지·GUI/OS/reboot/GPU0다. currentDB 민감반출/newlocal 목적지는 자동검토 실행전 거절·specific 승인 대기·DB접속/dump/restore/우회0이며 독립작업은 진행했다. 다음 민감backup·root원복/coherentmaintenance→same-node P1→same P2/P3/RC·전수·첫배포판 미완료다.
+
 [v0.624](docs/design/spark-maintenance-management-acceptance-v0624.md): 승인된 Spark 유지보수에 착수했다. Rancher 동일UID/RV/CAS replicas3→4·추가WS1 Ready/endpoint·TLS2/2/exact backend2/2·기존제품/Unknown180/DB/PVC 보존을 실제 확인했다. SSH/current boot 및 사용자의 부팅 실패 현장 대응을 연결·원래580 archive SHA/deb 검증/Longhorn degraded6의 원복·백업 준비 진행이다. source불변/새pytest0·GUI/driver/kernel/reboot/GPU0·다음 승인된 유지보수완결→same-node 실제 P1→same P2/P3/RC·전수다. 같은 승인 재질의/새GPU 필수화0·첫배포판 미완료다.
 
 [v0.623](docs/design/spark-maintenance-recovery-plan-v0623.md): 유지보수 전 관리/원복을 실제 조사했다. Rancher3는 Spark에 집중·WS2 cordon·원복 deb cache0이므로 archive/boot 경로와 WS1 실제 Rancher Ready/TLS가 먼저다. 문서 증분·sourceunchanged·새pytest0·OS/rollout/restart0·승인 응답 대기다. 다음은 이 유지보수 수용→same-node 실제 P1/독립 복구·GPU/기존 정산→P2/P3/RC·전수다.

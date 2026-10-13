@@ -1,6 +1,10 @@
 # 05 — 개발·시험·빌드·증거 기록 실행 안내
 
-## v0.624 현재 — 실제 Rancher CAS·TLS/backend·SSH·archive 검증
+## v0.625 현재 — 서명 archive20·factory backup/replay·복구17pass
+
+[검증 수준](../../design/spark-signed-rollback-preparation-v0625.md)/[증거](../../evidence/spark-signed-rollback-preparation-v0625-2026-10-13.json). final-qualified 복구2파일17 수집/실행/통과·new0·literal collection/JUnit exact/same source1589·경고2·fail/error/skip0·freshPG cleanup·whole0다. synthetic external/TEST graph와 actual public signed archive20/ROfactory module2(9files)/local bytes/mode replay9를 구분한다. parser 빈paragraph/ancestor-directory guard/recorder 로그명충돌 예비 자료/JUnit 보존·최종합산0·제품code변경0·35DB0다. currentpilot dump/restore는 exact 민감반출 목적지 자동검토 거절로 실제0이며 관련시험 양성을 그 권한/성공으로 취급0다. 다음 승인된 민감backup/격리restore·root원복/coherentmaintenance→actual P1→same P2/P3/RC·전수다.
+
+## v0.624 이력 — 실제 Rancher CAS·TLS/backend·SSH·archive 검증
 
 [실제/로컬 경계](../../design/spark-maintenance-management-acceptance-v0624.md)/[증거](../../evidence/spark-maintenance-management-acceptance-v0624-2026-10-13.json). Rancher 현재권한/UID/RV/server dry-run·replicas3→4만 단회CAS·WS1 Ready/endpoint·기존CA/SNI TLS2/2·exact 새Pod backend2/2·자기 port-forward 종료·제품TLS/Unknown180/DB/PVC·SSH boot·Longhorn GET을 실제 검증했다. 공개580 archive는 다운로드 실패/부분 bytes를 보존하고 전체SHA/deb 검증분만 성공으로 센다. source1589 unchanged·새pytest 수집/실행/통과0/0/0·전수0·DB/35DB0다. v622147pass를 새 실행으로 합산0·driver/kernel/GUI/reboot/GPU0·이번 Spark 장애주입/원복 rehearsal/P3 수용0다. 다음 승인된 유지보수 원복/백업→actual P1→same P2/P3/RC·전수다.
 

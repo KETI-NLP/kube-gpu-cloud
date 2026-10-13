@@ -1,4 +1,12 @@
-# v0.624 현재 — 유지보수 승인·Spark 외 Rancher Ready/TLS 실제 수용
+# v0.625 현재 — 서명 연결 원복 archive20·factory module 백업·로컬 복구17pass
+
+[실제/로컬·잔여 범위](spark-signed-rollback-preparation-v0625.md)/[증거](../evidence/spark-signed-rollback-preparation-v0625-2026-10-13.json). 기준 `ce0e927`/schema062·goal active다. trusted Ubuntu keyring→VALID InRelease2→arm64 index hash→exact deb로 이전driver14의 서명체인을 검증하고, kernel/image/modules/fs/headers·정확한 common headers/common580 6개를 받아 총20개를 완결했다. factory +1000 module2는 같은 snapshot/PPA Superseded 조회와 다르며 +4 대체0·root-owned 원본module/doc9/dpkg메타데이터를 RO백업·all-member hash 및 새local bytes/mode replay9를 확인했다. vendor 서명deb·실제root/dpkg/boot 원복 승격0이다.
+
+same source1589의 복구2파일 **17 수집/실행/통과**·new0·JUnit/literal exact·경고2·fail/error/skip0·새 /tmp PG 정리·전체0다. 초회 private parser/ancestor-directory/log명충돌과 예비JUnit을 보존·최종 합산0·제품코드변경0다. 제품Ready4/ownTLS/DB/PVC/Secret·Rancher4·nodeboot/helper·Unknown180/예약/exposure block 유지·GUI/OS/driver/reboot/GPU/회계변경0·보호자료/35DB/과거93증거 보존이다.
+
+현재v580 민감 DB의 새local `/tmp/gp625.27xsvzI5/maintenance-database.dump` 반출/격리 restore는 exact payload/목적지 승인 부족으로 자동검토가 실행 전 거절·DB접속/dump/restore0·우회0다. 사용자에게 구체 범위를 요청했고 아직 답변없음·일반유지보수 승인 반복질의와 구분한다. 다음은 이 explicit 반출/복구 승인·DB/원문/key backup/quarantine·factory root 원복/승인된root운영·coherent driver/kernel/headers/DKMS→same-node actual ALL/headless/native/독립 recovery→P1 실제GPU/기존비영정산→same P2/P3/RC·전수다. 첫배포판 미완료·선택확대/Unknown 해제0다.
+
+# v0.624 이력 — 유지보수 승인·Spark 외 Rancher Ready/TLS 실제 수용
 
 원복 driver subset **14개 arm64 deb/285,253,996 bytes**의 전체SHA/deb 검증을 완료했다. 최초9/14·Snapshot11/14 및 timeout9 Range 보존 후 실패구간9 재조회로 나머지3개를 완결·중복합산0이다. kernel/module·서명/의존성과 실제 원복 수용은 별도로 남았다.
 

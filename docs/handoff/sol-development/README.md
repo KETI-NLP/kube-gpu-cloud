@@ -1,6 +1,10 @@
 # GPT-5.6-Sol High 개발 인계서
 
-## v0.624 현재 — 승인된 유지보수·실제 WS1 Rancher 접속 준비
+## v0.625 현재 — 서명 연결 archive20·factory 원본 백업·복구17pass
+
+[실제/로컬 경계·다음](../../design/spark-signed-rollback-preparation-v0625.md)/[증거](../../evidence/spark-signed-rollback-preparation-v0625-2026-10-13.json). 기존driver14를 trusted Ubuntu InRelease/index/deb 서명체인에 대조하고 kernel/header/common6을 추가해20개를 검증했다. exact +1000 factory module2는 원본module/doc9/dpkgmetadata RO백업·allmemberSHA/local bytes/mode replay9이며 vendor signeddeb·root/boot 원복 아님이다. same source1589 복구2파일17 수집/실행/통과·new0·freshPG 정리·whole0·제품/Rancher4/Unknown180/DB/PVC 유지다. 현재DB 민감 반출/newlocal 목적지는 자동검토 실행전 거절·구체 승인 질문/답변없음·DB접속/dump/restore/우회0다. 다음 이 승인/DB·원문backup·root원복/coherentmaintenance→same-node P1→same P2/P3/RC·전수·첫배포판 미완료다.
+
+## v0.624 이력 — 승인된 유지보수·실제 WS1 Rancher 접속 준비
 
 [실제 변경·다음](../../design/spark-maintenance-management-acceptance-v0624.md)/[증거](../../evidence/spark-maintenance-management-acceptance-v0624-2026-10-13.json). Spark 유지보수 승인·SSH 실패 부팅의 현장 복구 확인. Rancher replicas3→4 same UID/RV/server dry-run/CAS·WS1 새 Pod Ready/endpoint·CA/SNI TLS2/2/exact backend2/2를 수용·기존3/template/RBAC/Secret/WS2 cordon 보존이다. 제품 Ready4/TLS/Unknown180/DB/PVC 유지·source1589/pytest0·GUI/driver/kernel/reboot/GPU0다. 원래580 archive를 공식 build/Snapshot SHA/deb로 검증하되 kernel/module·서명/전체 원복과 Longhorn volume6 degraded의 백업/복구가 남았다. 다음 승인된 유지보수 조건완결→same-node 실제 P1/독립 반환·기존 정산→same P2/P3/RC·전수·첫 배포판 미완료다.
 

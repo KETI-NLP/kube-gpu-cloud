@@ -1,6 +1,12 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
-## v0.624 현재 — 유지보수 승인·관리 backend 실제 확보·원복/스토리지 남음
+## v0.625 현재 — signed rollback20 완료·민감DB 반출/실제root 원복 남음
+
+[실제·남은 경계](../../design/spark-signed-rollback-preparation-v0625.md)/[증거](../../evidence/spark-signed-rollback-preparation-v0625-2026-10-13.json). driver14+kernel/header/common6=20 exactdeb의 trusted Ubuntu 서명체인 확인·+1000 factory module2 원본파일9/metadata RO백업/local bytes/mode replay9·related17pass/freshPG 정리다. signedvendor/package/root/boot 원복 승격0·source1589/제품/Rancher4/Unknown180/DB/PVC/보호자료 유지다.
+
+**다음 P1-O3:** 현재v580 민감dump의 exact 신규private `/tmp/gp625.27xsvzI5/maintenance-database.dump`/격리restore 승인(자동검토 실행전 거절·DB접속0·구체 질문 대기·우회0)→DB/원문/key backup/quarantine·factory 실제root 원복/승인된root운영·driver/kernel/headers/DKMS 검토/적용/필요재시작→same-node actual ALL/headless/native/독립recovery·GPU/NRI/raw/headACK/반환/기존비영정산·다중node→그 동일설치 P2/P3/RC·고정source전수. 새GPU/선택HA/중복회계/Unknown해제0·첫배포판 미완료다.
+
+## v0.624 이력 — 유지보수 승인·관리 backend 실제 확보·원복/스토리지 남음
 
 [실제 변경·잔여](../../design/spark-maintenance-management-acceptance-v0624.md)/[증거](../../evidence/spark-maintenance-management-acceptance-v0624-2026-10-13.json). same Rancher CAS replicas3→4·WS1 추가 Ready/endpoint·외부 TLS2/2/exact backend2/2·기존3/template/WS2 cordon·제품/Unknown180/DB/PVC 보존을 실제 수용했다. SSH alias/current boot 확인·sudo password 요구 및 사용자의 부팅 실패 현장 복구 대응을 분리한다. 원래580 archive의 부분 다운로드는 성공0이고 전체SHA/deb 검증분만 집계한다. source1589/새pytest0·GUI/driver/kernel/restart/GPU0·첫 배포판 미완료다.
 

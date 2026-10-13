@@ -1,6 +1,12 @@
 # 06 — 환경·보존·실제 시험·장애 복구 인계
 
-## v0.624 현재 — 실제 WS1 Rancher 준비·SSH/현장 원복 대응 확인
+## v0.625 현재 — 서명 검증 원복20·factory 모듈 원문·민감목적지 경계
+
+[원복 준비·잔여](../../design/spark-signed-rollback-preparation-v0625.md)/[증거](../../evidence/spark-signed-rollback-preparation-v0625-2026-10-13.json). 기존 local trusted Ubuntu keyring→VALIDSIG InRelease2→arm64 index→원래driver14/kernel/header/common6 exactdeb20의 signature/hash chain을 확인했다. factory +1000 module2는 Ubuntu +4와 별도며 원본module/doc9/dpkgmetadata tar/allSHA·local bytes/mode replay9로 보존·vendor signeddeb/root/dpkg/실제boot 원복 아님이다. oldarchive/서명자료·nodeboot/제품/Rancher4/DB/PVC/Unknown180/35DB 유지다.
+
+현재v580 민감DB를 개발host 신규 `/tmp/gp625.27xsvzI5/maintenance-database.dump`로 반출/격리restore하는 단계는 자동검토가 exact payload/목적지 승인 부족으로 실행 전에 거절했다. 구체0700/0600·비출력/비커밋·원본DB/35DB/worker/Unknown 불변 조건으로 사용자에게 요청·아직 답변없음·DB접속/dump/restore0·다른transport/helper로 우회0다. 독립 local복구17pass/freshPG 정리다. 다음 허용된 민감backup·quarantine/root원복/coherentdriver/kernel/headers/DKMS·유지보수→same-node actual P1→same P2/P3/RC·전수다.
+
+## v0.624 이력 — 실제 WS1 Rancher 준비·SSH/현장 원복 대응 확인
 
 [유지보수 실제/다음](../../design/spark-maintenance-management-acceptance-v0624.md)/[증거](../../evidence/spark-maintenance-management-acceptance-v0624-2026-10-13.json). 승인된 같은 Rancher UID/RV·replicas3→4로 새WS1 Pod Ready/endpoint·TLS2/2/exact backend2/2를 수용했다. 기존3/template/Secret/RBAC/WS2 cordon 보존·Spark 실제 장애중 접속 수용은 아직 아니다. SSH config workstation3/jinwon으로 current Spark boot/uid1000 확인·비대화형 sudo password 요구이며 사용자가 부팅 실패로SSH 불가하면 현장 처리한다고 확인했다. 새 유지보수 승인을 재질의하지 않는다.
 
