@@ -1,4 +1,12 @@
-# v0.626 현재 — 새headers 포함 target27 서명·공개deb 실제 준비
+# v0.627 현재 — 실제 pilot DB 백업·격리 복원 완료
+
+[수행·경계](pilot-maintenance-database-restore-v0627.md)/[증거](../evidence/pilot-maintenance-database-restore-v0627-2026-10-13.json). 기준 `ce6cf62`/schema062. exact DB 반출/복원 승인으로 이전 대기가 해소됐다. 현재 신원·권한 재검사 후 readonly pg_dump719,449 bytes를 지정0700/0600 경로에 보존·새 `/tmp` PG만 복원했다. 기존 감사기에서 schema/migration62·상태 객체149·원장/Credit/잔액 mismatch0·동일 후보 재검증·Unknown180/ExecutionUnknown6·blocker3 유지·새 PG 종료/정리를 확인했다. 원문/자격/덤프 출력·커밋0이다.
+
+관련 복구2파일 **17 수집·17 실행·17 통과**, 신규0·경고2·fail/error/skip0·같은 source1589/collection-JUnit exact다. 이번 전체 수집/실행0·과거 전체 수집을 이번 통과로 합산0다. 최초 sandbox PG socket 시작 실패는 import 전 실패/정리·최종 합산0다. 제품 TLS/Ready4/DB·PVC·Secret UID/설치 hash·Rancher4/원래 WS1 UID·Unknown/예약/exposure block·보호자료/35DB/과거 증거 유지·GUI/driver/kernel/reboot/GPU/회계 변경0이다.
+
+실제 interval/ledger/priced usage0이므로 비영 정산 수용이 아니다. 운영 역할/ACL·공동 원문/key snapshot·source live fingerprint·RPO/RTO·정상 재개·첫 배포판은 미완료다. 다음 **P1-O3:** 원문/key 보존·quarantine와 승인된 root 유지보수/실제 factory 원복 경로 → 검토된610/6.17/headers/DKMS actual install/build/load/필요 boot·GB10 ALL/headless/native/독립 recovery → same-node 실제 GPU/NRI/raw/headACK/current/적격 반환·기존 비영 정산/다중노드 → 같은 설치 P2/P3/RC·고정 source 전수다. 완료한 DB 백업/로컬 복원·공개 archive 반복0·선택 확대/Unknown 해제0다.
+
+# v0.626 이력 — 새headers 포함 target27 서명·공개deb 실제 준비
 
 [실제target/cohort·잔여](spark-target-package-cohort-v0626.md)/[증거](../evidence/spark-target-package-cohort-v0626-2026-10-13.json). 기준 `2895f98`/schema062·goal active다. same node/boot/helper/권한에서610/6.17 image/modules와 새headers를 명시한 apt simulation exit0·new/교체27을 확인했다. CUDA fresh21+Ubuntu cached5+BaseOS cached26.02 1의 existing public-key InRelease/index/deb chain으로 **27개/596,069,582 bytes·163 Range·전체SHA/deb**를 검증했다. 헤더누락과 실제key filename·cache압축/updates suite·fresh catalog불일치 진단을 보존·성급한27일치 설명을 정정했다. latest보안/완전offlinehost closure·root권한/실제build/boot/GB10 ALL 수용은 아니다.
 

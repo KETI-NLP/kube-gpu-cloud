@@ -1,6 +1,12 @@
 # 05 — 개발·시험·빌드·증거 기록 실행 안내
 
-## v0.626 현재 — target27 public artifact 검증·새pytest0
+## v0.627 현재 — 실제 pilot 로컬 복원·복구 회귀17pass
+
+[수행·경계](../../design/pilot-maintenance-database-restore-v0627.md)/[증거](../../evidence/pilot-maintenance-database-restore-v0627-2026-10-13.json). 실제 readonly dump719,449 bytes/0600/hash·fresh Unix-socket-only PG restore exit0·schema062/기존 readonly 회계 감사/동일 후보 재검증·Unknown180 유지·PG 종료/정리다. source live fingerprint·운영 ACL/역할·비영 정산·RPO/RTO 성공은 주장하지 않는다.
+
+기존 `tests/test_restore_database_audit.py`·`tests/test_isolated_restore_drill.py` **17 수집·17 실행·17 통과**, 신규0/경고2/fail-error-skip0·같은 source1589/literal collection-JUnit exact다. fixture의 populated graph·변조/자격/예산/저장소/중단·재시작 시험과 실제 pilot 사용량0을 구분한다. 최초 sandbox socket 시작 실패는 import 이전 실패로 보존·최종 합산0다. 이번 전체 수집/실행0·35DB 접촉0·실제 API TLS/Ready4/DB/PVC/Secret/Rancher4/Unknown 유지다. 다음 원문/key·root 유지보수/원복 → actual P1 → 같은 P2/P3/RC·전수다.
+
+## v0.626 이력 — target27 public artifact 검증·새pytest0
 
 [실제검증·범위](../../design/spark-target-package-cohort-v0626.md)/[증거](../../evidence/spark-target-package-cohort-v0626-2026-10-13.json). actual ROsolver/newheaders·existing archive pubkeys/PGP packet secret5/7 배제·fresh/cached InRelease/index·exact public deb27/596,069,582 bytes/163 Range/SHA/Package/Version/Arch를 확인했다. 새pytest/전수 수집·실행0·source1589 불변·v62517pass 합산0다. keyname/압축확장자/updatescomponent/freshrepo mismatch·before-download 거절을 보존/정정·latest보안/완전hostofflineclosure/GPU 권위 승격0다. currentpilot DB반출 승인없음·접속/dump/restore/우회0·제품/Rancher4/Unknown180·보호자료 유지다. next 민감backup/격리restore/root원복→실제cohort build/load/boot·P1→same P2/P3/RC·전수다.
 

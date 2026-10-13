@@ -1,6 +1,12 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
-## v0.626 현재 — target27 공개자료 준비 완료·민감DB 승인/실제maintenance 남음
+## v0.627 현재 — DB 백업/로컬 복원 완료·실제 maintenance/P1 남음
+
+[실제 결과](../../design/pilot-maintenance-database-restore-v0627.md)/[증거](../../evidence/pilot-maintenance-database-restore-v0627-2026-10-13.json). exact 사용자 승인 후 readonly dump를 지정 private 경로에 보관·새 `/tmp` DB만 복원했다. schema062/기존 원장·Credit·잔액 대조·후보 재검증/Unknown180 유지·fresh PG 정리·관련17/17pass다. 제품/DB/PVC/Secret/Rancher/보호자료 보존·전체0·GPU/회계 변경0이다. 실제 사용량0·운영 ACL/역할·공동 원문/key snapshot/RPO/RTO는 미수용이다.
+
+**다음 P1-O3:** 기존 원문/key 보존·quarantine와 승인된 root 유지보수/실제 factory 원복 경로를 연결한다. SSH 비대화형 sudo 부재·기존 helper RO mount를 우회하지 않는다. 이후 검토된610/6.17/headers/DKMS actual install/build/load/필요 boot·GB10 ALL/headless/native/독립 recovery → same-node 실제GPU/NRI/raw/headACK/current/적격 반환·기존 비영 정산/다중노드 → 동일 설치 P2/P3/RC·고정 source 전수다. 완료한 백업/로컬 복원·public archive 반복0·새GPU 필수화/선택 확대/Unknown 해제0·첫 배포판 미완료다.
+
+## v0.626 이력 — target27 공개자료 준비 완료·민감DB 승인/실제maintenance 남음
 
 [현재 실제](../../design/spark-target-package-cohort-v0626.md)/[증거](../../evidence/spark-target-package-cohort-v0626-2026-10-13.json). newheaders/common 포함610/6.17 solver exit0·CUDA21/Ubuntu cache5/BaseOS cache1 signature chain·public deb27 전체bytes/SHA/identity 검증이다. currentOS/키/nodecopy/build/boot/GPU/회계0·source1589/새pytest0·제품/Rancher4/Unknown180 유지다. freshBaseOS misses/압축파일/key이름/성급한27일치 설명을 정정·source현재성/권위 승격0다.
 

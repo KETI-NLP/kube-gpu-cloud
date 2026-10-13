@@ -1,6 +1,12 @@
 # 06 — 환경·보존·실제 시험·장애 복구 인계
 
-## v0.626 현재 — 설치후보27 private local 준비·DB목적지 승인 대기
+## v0.627 현재 — 실제 DB private 백업·로컬 격리 복원 완료
+
+[실제·잔여](../../design/pilot-maintenance-database-restore-v0627.md)/[증거](../../evidence/pilot-maintenance-database-restore-v0627-2026-10-13.json). exact 승인·현재 v580 DB Pod UID/권한 확인 후 readonly dump를 `/tmp/gp625.27xsvzI5/maintenance-database.dump`(부모0700/파일0600)에 보존했다. 원문/자격/덤프 출력·커밋0다. 임시 사본은 장기 백업 SLA가 아니다. 새 `/tmp` PG만 복원·schema062/회계 감사/Unknown180·blocker3 유지·종료/정리·기존 DB/worker/35DB·GPU/host 변경0이다.
+
+운영 ACL/역할·공동 원문/key snapshot·RPO/RTO·정상 재개는 미수용이다. 다음 P1-O3 원문/key 보존·quarantine/허용 root 실행·실제 factory 원복 → 검토된 actual build/load/필요 boot·same-node ALL/native/독립 recovery → P1 GPU/기존 비영 정산 → 같은 P2/P3/RC·전수다. 기존 helper RO mount remount/우회0·SSH 불가 부팅 실패 시 사용자의 현장 복구 대응을 요청한다. 완료한 DB 백업/로컬 복원 반복·Unknown 해제0·첫 배포판 미완료다.
+
+## v0.626 이력 — 설치후보27 private local 준비·DB목적지 승인 대기
 
 [현재준비·실행경계](../../design/spark-target-package-cohort-v0626.md)/[증거](../../evidence/spark-target-package-cohort-v0626-2026-10-13.json). 원복20/factory모듈 원본을 유지하고,610/6.17 새headers/common 포함exactcohort27/596MB를 기존trusted public-key signed fresh/cached index와 bytes/SHA/deb로 검증했다. 개발host private/tmp에만 보관·nodecopy/hostapt/GUI/restart/build/boot/GPU0·DB/35DB/Unknown180 보존이다. cachedUbuntu2026-05 cohort/olderBaseOS26.02는 최신보안·실제root원복/권한 증거가 아니다.
 

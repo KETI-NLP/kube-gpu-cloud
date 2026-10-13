@@ -2,6 +2,8 @@
 
 ## 현재 상태
 
+[v0.627](docs/design/pilot-maintenance-database-restore-v0627.md): 승인된 실제 pilot DB readonly 백업·새 `/tmp` PG 격리 복원 완료다. schema062/기존 회계 대조/후보 재검증·Unknown180 유지·PG 정리·관련17 수집/실행/통과다. 제품/Rancher4/DB/PVC/Secret·source1589/보호자료 보존·이번 전체0이다. 실제 사용량0·운영 ACL/역할/RPO/RTO/GPU/첫 배포판은 미완료다. 다음 원문/key 보존·root 실행/실제 원복 → 검토된 same-node maintenance/P1 → 같은 P2/P3/RC·전수다.
+
 [v0.626](docs/design/spark-target-package-cohort-v0626.md): 610/6.17 새headers/common 포함actual solver·signed public index·설치후보27/596MB의 전체SHA/deb를 검증했다. private개발host 준비만·source1589/새pytest0·nodecopy/OS/build/boot/GPU/회계0·제품/Rancher4/Unknown180 유지다. currentDB 민감반출/격리restore exact승인 여전히대기·접속/dump/우회0·next 승인/백업/root원복→실제cohort maintenance/P1→same P2/P3/RC·전수·첫배포판 미완료다.
 
 [v0.625](docs/design/spark-signed-rollback-preparation-v0625.md): 원래driver14와 추가kernel/header/common6의 Ubuntu 서명/hash chain을 확인했다. factory모듈2 원본9file/metadata backup·local bytes/mode replay9·기존복구17 수집/실행/통과·freshPG 정리·source불변이다. 제품/Rancher4/Unknown180 유지·GUI/OS/reboot/GPU0다. currentDB 민감반출/newlocal 목적지는 자동검토 실행전 거절·specific 승인 대기·DB접속/dump/restore/우회0이며 독립작업은 진행했다. 다음 민감backup·root원복/coherentmaintenance→same-node P1→same P2/P3/RC·전수·첫배포판 미완료다.

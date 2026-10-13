@@ -1,6 +1,10 @@
 # GPT-5.6-Sol High 개발 인계서
 
-## v0.626 현재 — newheaders/cohort27의 실제 public 준비
+## v0.627 현재 — 승인된 실제 DB 백업·격리 복원
+
+[실제/로컬 경계](../../design/pilot-maintenance-database-restore-v0627.md)/[증거](../../evidence/pilot-maintenance-database-restore-v0627-2026-10-13.json). exact 승인 후 현재 v580 readonly dump719,449 bytes를 지정 private 경로에 보존했다. 새 `/tmp` PG만 복원·schema062/기존 회계 대조/후보 재검증·Unknown180 유지·종료/정리다. 관련17 수집/실행/통과·source1589/제품 TLS/Ready4/Rancher4/DB/PVC/Secret/보호자료 보존·이번 전체0다. 사용량0·운영 ACL/역할·공동 원문/key·RPO/RTO·GPU/첫 배포판 미수용이다. 다음 P1-O3 원문/key 보존·root 실행/실제 원복 → actual maintenance/ALL/native/독립 recovery → P1 GPU/기존 비영 정산 → 같은 P2/P3/RC·전수다.
+
+## v0.626 이력 — newheaders/cohort27의 실제 public 준비
 
 [실제/잔여](../../design/spark-target-package-cohort-v0626.md)/[증거](../../evidence/spark-target-package-cohort-v0626-2026-10-13.json). same boot/권한·610/6.17 새headers 명시 solver exit0/new27·existing public-key CUDA21/Ubuntu cache5/BaseOS cache26.02 1 signature/index chain·deb27/596,069,582 bytes/163 Range hash·Package/Version/Arch 검증이다. root/build/boot/GB10 ALL·nodecopy/OS/GPU/회계0·제품/Rancher4/Unknown180/보호자료 유지·source1589/새pytest0다. 현재DB 민감반출 exact승인 답변없음·우회/backup접속/dump0·같은질문재전송0다. next 승인/DB·원문backup/quarantine/root원복→exactcohort 실제maintenance/P1→same P2/P3/RC·전수·첫배포판 미완료다.
 

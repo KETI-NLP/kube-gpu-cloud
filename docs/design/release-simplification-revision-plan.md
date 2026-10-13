@@ -1,6 +1,10 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
-## v0.626 현재 적용 — 필요한headers만 보정·public자료와 민감반출 권한 분리
+## v0.627 현재 적용 — 승인된 DB 준비 수행·기존 감사기 재사용
+
+[수용 범위](pilot-maintenance-database-restore-v0627.md)/[증거](../evidence/pilot-maintenance-database-restore-v0627-2026-10-13.json). exact DB 반출/격리 복원 승인으로 해당 대기를 해소했다. 기존 LocalPostgres/restore_database_audit 재사용·새 회계기/권위/복구 프레임워크0·actual pilot local restore/schema062/대조 일치/Unknown180·quarantine·관련17/17pass·전체0다. source1589/제품/보호자료 유지·사용량0/운영 ACL·역할/RPO/RTO/GPU 수용 승격0다. 다음 원문/key 보존·승인된 root 유지보수/실제 원복 → actual ALL/native/독립 recovery → P1 GPU/기존 비영 정산 → 같은 P2/P3/RC·전수다. 완료한 백업/로컬 복원·public archive를 반복하지 않는다.
+
+## v0.626 이력 적용 — 필요한headers만 보정·public자료와 민감반출 권한 분리
 
 [실제cohort](spark-target-package-cohort-v0626.md)/[증거](../evidence/spark-target-package-cohort-v0626-2026-10-13.json). 기존driver/커널 제안에 새headers/common을 명시·real solver exit0/27을 확인했다. 실제installed pubkey와 signed fresh/cached index에서 exact27로 고정하고 개발host private/tmp에 deb27 전체해시를 확인·newhost key/OS/권위0다. 불필요한 latest후보 전환·현재DB 승인거절 우회·같은질문재전송0·source1589/pytest0·제품/Unknown 유지다. 다음 민감backup/격리restore·root원복/허용운영→actual exactcohort build/load/boot·same-node P1→same P2/P3/RC·전수이며 public archive를 완전offline/GPU수용으로 승격하지 않는다.
 
