@@ -11,12 +11,14 @@ import inspect
 import os
 import select
 import time
+from pathlib import Path
 
 from gpu_platform_agent.runtime_gpu_host_plan import identity
 from gpu_platform_agent.strict_json import decode_json
 from gpu_platform_evidence import canonical, digest
 from gpu_platform_evidence.node_observation import uuid
 
+from scripts import runtime_first_bootstrap_journal as bootstrap_journal
 from scripts import runtime_first_kubelet as driver
 from scripts import runtime_original_native_frame as native
 from scripts.runtime_original_installer_port import OriginalInstallerPort
@@ -36,10 +38,16 @@ def packet(inputs):
         type(value) is dict
         and "first_driver_code" not in value
         and "first_driver_sha256" not in value
+        and "bootstrap_journal_code" not in value
+        and "bootstrap_journal_sha256" not in value
     )
     code = inspect.getsource(native)
     value["first_driver_code"] = inspect.getsource(driver)
     value["first_driver_sha256"] = hashlib.sha256(value["first_driver_code"].encode()).hexdigest()
+    value["bootstrap_journal_code"] = inspect.getsource(bootstrap_journal)
+    value["bootstrap_journal_sha256"] = hashlib.sha256(
+        value["bootstrap_journal_code"].encode()
+    ).hexdigest()
     raw = canonical(dict(code=code)) + b"\n" + canonical(value) + b"\n"
     check(len(raw) <= 2 * 1024**2)
     return raw
@@ -69,6 +77,7 @@ class OriginalInstallerStartup:
         self.sent = False
         self.write_attempted = False
         self.ready = None
+        self.ready_pin = None
 
     def send(self, raw):
         self.port._owner()
@@ -83,6 +92,11 @@ class OriginalInstallerStartup:
         check(
             value["first_driver_sha256"]
             == hashlib.sha256(value["first_driver_code"].encode()).hexdigest()
+        )
+        check(value["bootstrap_journal_code"] == inspect.getsource(bootstrap_journal))
+        check(
+            value["bootstrap_journal_sha256"]
+            == hashlib.sha256(value["bootstrap_journal_code"].encode()).hexdigest()
         )
         check(
             all(
@@ -99,7 +113,15 @@ class OriginalInstallerStartup:
             == {"name": self.expected["namespace"], "uid": self.expected["namespace_uid"]}
         )
         inputs = {
-            k: v for k, v in value.items() if k not in {"first_driver_code", "first_driver_sha256"}
+            k: v
+            for k, v in value.items()
+            if k
+            not in {
+                "first_driver_code",
+                "first_driver_sha256",
+                "bootstrap_journal_code",
+                "bootstrap_journal_sha256",
+            }
         }
         check(packet(inputs) == raw)
         self.write_attempted = True
@@ -135,6 +157,16 @@ class OriginalInstallerStartup:
         check(canonical(self.expected) == self.pin)
         try:
             report = self.port._line()
+            legacy = (
+                report.get("event") == "NativeExecutionCredentialsRetained"
+                if type(report) is dict
+                else False
+            )
+            flags = (
+                {"no_S1_or_runtime_attempt"}
+                if legacy
+                else {"bootstrap_journal_prepared", "no_runtime_attempt"}
+            )
             check(
                 type(report) is dict
                 and set(report)
@@ -145,11 +177,14 @@ class OriginalInstallerStartup:
                     "same_private_FDs",
                     "originals_alive",
                     "prepared_before_reserve",
-                    "no_S1_or_runtime_attempt",
                     "physical_or_settlement_authority",
                 }
+                | flags
             )
-            check(report["event"] == "NativeExecutionCredentialsRetained")
+            check(
+                report["event"]
+                in {"NativeExecutionCredentialsRetained", "NativeExecutionBootstrapRetained"}
+            )
             check(
                 all(
                     report[k] is True
@@ -157,8 +192,8 @@ class OriginalInstallerStartup:
                         "same_private_FDs",
                         "originals_alive",
                         "prepared_before_reserve",
-                        "no_S1_or_runtime_attempt",
                     )
+                    + tuple(flags)
                 )
             )
             check(report["physical_or_settlement_authority"] is False)
@@ -176,6 +211,59 @@ class OriginalInstallerStartup:
             )
             check(originals["executor_subject"] == expected["executor_subject"])
             check(digest(originals["prepared_template"]) == originals["prepared_template_sha256"])
+            if not legacy:
+                receipt = originals["bootstrap_journal"]
+                check(
+                    type(receipt) is dict
+                    and set(receipt)
+                    == {
+                        "contract",
+                        "directory",
+                        "directory_pin",
+                        "header_sha256",
+                        "event_head",
+                        "runtime_attempted",
+                        "allocation_fence_release_accounting_authority",
+                    }
+                )
+                check(receipt["contract"] == bootstrap_journal.PROFILE)
+                check(
+                    type(receipt["directory"]) is str
+                    and receipt["directory"] == journal["directory"]
+                )
+                path = Path(receipt["directory"])
+                check(
+                    path.is_absolute()
+                    and str(path) == receipt["directory"]
+                    and ".." not in path.parts
+                    and path.name == expected["attempt_id"]
+                )
+                pin = receipt["directory_pin"]
+                check(type(pin) is dict and set(pin) == {"device", "inode", "owner", "mode"})
+                check(all(type(n) is int for n in pin.values()))
+                check(
+                    pin["device"] >= 0
+                    and pin["inode"] > 0
+                    and pin["owner"] == 0
+                    and pin["mode"] == 0o40700
+                )
+                header = dict(
+                    attempt_id=journal["attempt_id"],
+                    manifest_digest=digest(journal["host_bootstrap"]),
+                    **target,
+                    host_bootstrap=journal["host_bootstrap"],
+                )
+                check(receipt["header_sha256"] == digest(header))
+                head = receipt["event_head"]
+                check(
+                    type(head) is str
+                    and len(head) == 64
+                    and all(c in "0123456789abcdef" for c in head)
+                )
+                check(
+                    receipt["runtime_attempted"] is False
+                    and receipt["allocation_fence_release_accounting_authority"] is False
+                )
             processes = [identity(originals[k]) for k in ("actor", "init", "kubelet", "primary")]
             check(len({p.pid for p in processes}) == 4 and processes[1].pid == 1)
             check(all(p.boot_id == expected["boot_id"] and p.uid == p.gid == 0 for p in processes))
@@ -186,5 +274,15 @@ class OriginalInstallerStartup:
             self.port.transport_rejected = True
             raise
         self.ready = copy.deepcopy(report)
+        self.ready_pin = canonical(self.ready)
         self.port.pending = None
         return self.port
+
+    def current_bootstrap(self):
+        """Fresh original poll plus SAME accepted checkpoint, never cached permission."""
+        self.port._owner()
+        check(self.ready is not None and canonical(self.ready) == self.ready_pin)
+        check(canonical(self.expected) == self.pin)
+        check(self.ready["event"] == "NativeExecutionBootstrapRetained")
+        check(self.ready["bootstrap_journal_prepared"] is True)
+        return self.port.current()

@@ -1,4 +1,12 @@
-# v0.619 현재 — 동일 GPU 노드 재사용 재개·원인 조사와 admission 수명 경합 보정
+# v0.620 현재 — 중앙 발행 전 원래 S1 내구 준비 연결
+
+[설계·구현·남은 경계](first-bootstrap-durable-journal-v0620.md)/[증거](../evidence/first-bootstrap-durable-journal-v0620-2026-10-13.json). 기준 `41ebe00`/schema062·같은 TITAN RTX/GB10 재사용·첫 배포판 미완료다. startup의 attempt 디렉터리 준비 누락을 original current/parent pin→exclusive 0700/fsync→기존 S1 header/hash-chain→같은 read-only reader로 보정했다. partial/old attempt 보존·재채택/수리0·PID/thread/입력/callback drift 거절이다. 새 versioned checkpoint/source SHA·fresh original poll을 통합 admission에 요구하며 구형 응답은 읽기만 가능하다. 기존 중앙 current/CAS/멱등/이력/회계 유지·새 SQL/source/key/authority/accountant0이다.
+
+**관련 247+27 비중복=274 수집/실행/통과·신규38**·same source1586/literal collection-JUnit exact·JUnit113.828/2.723초·각 경고2·fail/error/skip0·새 /tmp PG 정리다. 예비76pass·sandbox217pass/30 fixture errors(DB2/CRI socket28)·잘못된 시험 파일명 수집exit4는 별도/합산0이다. 이번 전체 회귀 수집/실행0·35DB 접촉0·과거88증거/보호 자료 보존이다. actual cluster/host/GPU/새 admission 변경0·제품 마지막 실제 수용 b401f05/image616과 구분한다. oldUnknown180 소급 반환/해제0·빈 S1/header는 signed physical/fence/회계 권위가 아니다.
+
+**다음 P1-O3/R2:** 발행 직후/관측 준비 중 original owner loss의 guardian·내구 복구→같은 두 노드 current 제어 provenance/전향적 physical gate 실제 검증·old pilot 보존/수용 예산·자격 분리→실제 P1 GPU/NRI/raw/headACK/독립 반환·기존 비영 정산/다중 노드→그 동일 설치 P2/P3/RC·고정 source 전수다. 이번 준비만으로 owner-loss 전체 복구 완료라고 표시하지 않는다.
+
+# v0.619 이력 — 동일 GPU 노드 재사용 재개·원인 조사와 admission 수명 경합 보정
 
 [원인·구현·재사용 계획](first-admission-recovery-hardening-v0619.md)/[증거](../evidence/first-admission-recovery-hardening-v0619-2026-10-13.json). 기준 `82b4709`/schema062·goal active·제품 source b401f05/image616 유지다. 사용자는 위험 격리 계획·제대로 된 복구로 재개했고 현재 TITAN RTX/GB10 두 노드 재사용을 기본안으로 지정했다. 새 GPU/클러스터/H200은 필수가 아니다. 실제 current Ready4/사용자 TLS·Unknown180/예약/exposure block 유지·원래 holder2 DeadlineExceeded3600/exit143·native137/현재 원래 handle missing을 구분했다. 원래 journal은 native 활성화 전 아직 생성되지 않은 경로이고 삭제됐다고 확정0·정확한 당시 health 내부 예외 미상이다.
 

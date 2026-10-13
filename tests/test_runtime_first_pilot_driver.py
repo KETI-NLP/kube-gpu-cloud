@@ -36,6 +36,29 @@ def bootstrap(p):
         assert p.driver.observe_bootstrap(uid) is value.start.port
 
 
+def test_legacy_ready_never_begins_new_admission(factory, tmp_path, monkeypatch):
+    nodes = [factory(legacy=True), factory()]
+    observer = SimpleNamespace(
+        preflight=lambda: None,
+        prepare=lambda *a: None,
+        ready=lambda *a: False,
+        advance_once=lambda *a: None,
+    )
+    driver = module.FirstPilotDriver(
+        {n.expected["node_uid"]: n.start for n in nodes},
+        observer,
+        {n.expected["node_uid"]: n.expected["boot_id"] for n in nodes},
+        tmp_path / "legacy",
+    )
+    for n in nodes:
+        driver.bootstrap_once(n.expected["node_uid"], n.inputs)
+        driver.observe_bootstrap(n.expected["node_uid"])
+    monkeypatch.setattr(sequence, "admit", lambda *a, **kw: pytest.fail("legacy admission"))
+    with pytest.raises(ValueError):
+        driver.request_admission()
+    assert not driver.admission_attempted and driver.sequence is None
+
+
 def test_same_parent_bootstrap_all_originals_before_existing_admission_and_close(
     pilot, monkeypatch
 ):

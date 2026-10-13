@@ -1,6 +1,12 @@
 # 05 — 개발·시험·빌드·증거 기록 실행 안내
 
-## v0.619 현재 — admission original loss와 중앙 Unissued/Issued 복구 대조
+## v0.620 현재 — exclusive S1·startup·driver·기존 전송/복구 회귀
+
+[계약](../../design/first-bootstrap-durable-journal-v0620.md)/[증거](../../evidence/first-bootstrap-durable-journal-v0620-2026-10-13.json). final-qualified7파일247·engine-transport2파일27 각각 literal 수집/JUnit 실행/통과 일치·full source1586 동일/사례 교집합0·총274/new38pass·JUnit113.828/2.723초·각 경고2·fail/error/skip0다. 실제 /tmp private FS/기존 S1 SQLite·CPU Popen/pipe와 TEST bootstrap/kernel/Kubernetes 양성을 구분한다. exclusive 경합 단일 승자·partial/restart 거절·reader 실패 기록 보존·current/PID/thread/input/path drift·구형 응답 새 admission 금지·packet source/hash 변조를 검증했다.
+
+예비76pass·restricted sandbox217pass/30 fixture errors(DB2/CRI socket28)·존재하지 않는 시험 파일명 수집exit4/실행0은 별도 보존/최종 합산0이다. 같은 source 새 /tmp PG의 권한 있는 재실행247pass·모든 임시 PG 정리·35DB 접촉0다. 이번 전체 회귀 수집/실행0·actual cluster/host/GPU/새 admission 변경0·oldUnknown 반환 증거0·제품 실제 b401f05/image616과 구분한다. 다음 시험은 R2 owner-loss guardian/내구 복구·같은 두 노드 실제 forward gate→실제 P1 GPU/정산→same P2/P3/RC·전수다.
+
+## v0.619 이력 — admission original loss와 중앙 Unissued/Issued 복구 대조
 
 [계약](../../design/first-admission-recovery-hardening-v0619.md)/[증거](../../evidence/first-admission-recovery-hardening-v0619-2026-10-13.json). final admission4파일170·recovery 대조5nodeid6 각각 수집/실행/통과·full source1584 hash 동일/사례 교집합0·총176/new11pass·JUnit307.021/22.006초·경고각2·fail/error/skip0·fresh /tmp PG 모두정리다. 예비167 실행164pass/3TEST transfer 기대 오류 보존/최종합산0·이번 전체수집/실행0·35DB 접촉0이다. 실제 holder3600 DeadlineExceeded143/native137·oldUnknown180·RO unit metadata를 합성GPU/실제반환/격리 권위와 구분한다. next: same-node guardian/내구 early-failure·실제forward gate→P1 GPU/정산→동일수용설치 P2/P3/RC/전수다.
 

@@ -1,6 +1,10 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
-## v0.619 현재 적용 — 동일 노드 재개·발행 직전 current와 실패 구간 분리
+## v0.620 현재 적용 — 기존 S1 준비 누락을 발행 전에 보정
+
+[구현·남은 경계](first-bootstrap-durable-journal-v0620.md)/[증거](../evidence/first-bootstrap-durable-journal-v0620-2026-10-13.json). 새 authority/회계기 없이 기존 S1 attempt 디렉터리/header를 original 프레임에서 exclusive/fsync 준비한다. 새 versioned checkpoint/fresh poll을 통합 admission에 요구·구형 읽기 호환/새 발행 거절·old/partial 기록 보존이다. 관련274/new38pass·전수0·actual 변경0·oldUnknown180 소급 해제0다. 이번 준비는 early owner-loss guardian이나 물리 반환의 대체가 아니다. 다음 R2 owner-loss 복구/current forward gate→같은 두 노드 실제 P1/기존 정산→그 동일 설치 P2/P3/RC·전수다. 완료 공급 반복·새 GPU 필수화·선택 추가 없이 진행한다.
+
+## v0.619 이력 적용 — 동일 노드 재개·발행 직전 current와 실패 구간 분리
 
 [원인/계획/구현](first-admission-recovery-hardening-v0619.md)/[증거](../evidence/first-admission-recovery-hardening-v0619-2026-10-13.json). 사용자가 복구/위험격리로 재개·기존 TITAN RTX/GB10 재사용을 지정했다. 다른 GPU/클러스터/H200을 필수로 요구하지 않는다. actual DeadlineExceeded·journal 미생성과 정확한 health 예외 부재를 구분하고 original 단회검사의 경합을 각 admission/NP effect 전 same-current로 보정했다. 기존 중앙 Unissued stop/release vs Issued Unknown 경계를 유지·관련176/new11 통과·oldUnknown180/원문/보호 자료 보존이다.
 

@@ -1,6 +1,10 @@
 # GPT-5.6-Sol High 개발 인계서
 
-## v0.619 현재 — same-node 복구 재개·admission current 재검사 보정
+## v0.620 현재 — 발행 전 exclusive S1 준비·새 original checkpoint
+
+[계약](../../design/first-bootstrap-durable-journal-v0620.md)/[증거](../../evidence/first-bootstrap-durable-journal-v0620-2026-10-13.json). 같은 두 GPU 노드 재사용·기존 S1을 중앙 발행 전에 준비하도록 startup 누락을 보정했다. original current/parent pin·exclusive mkdir/fsync·불변 header/read-only reader·partial/old attempt 보존·versioned handshake/fresh original poll·구형 새 admission 거절이다. same source1586·274 수집/실행/통과/new38·새 /tmp PG 정리·전수0·보호 자료/과거88증거 유지다. actual 변경0·oldUnknown 소급 복구/환불0·제품 마지막 실제 수용616과 구분한다. 다음 P1-O3/R2 owner-loss guardian/내구 복구·same-node 실제 forward gate→실제 P1 GPU/반환/기존 정산→그 동일 설치 P2/P3/RC·전수이며 첫 배포판 미완료다.
+
+## v0.619 이력 — same-node 복구 재개·admission current 재검사 보정
 
 [현재 계획/검증](../../design/first-admission-recovery-hardening-v0619.md)/[증거](../../evidence/first-admission-recovery-hardening-v0619-2026-10-13.json). 사용자 재개·기존 TITAN RTX/GB10 재사용 기본안·새 클러스터 필수0이다. 실제 holder DeadlineExceeded/journal 미생성·Unknown180 유지와, admission 각 effect 전 same-original current 보정·고정176/new11pass를 구분한다. 과거 반환/GPU/새 설치 수용·전체 회귀는 미완료다. 다음은 same-node original control/guardian·R2 내구 early-failure→독립 예산·자격/실제 forward physical gate→새 수용 설치 P1/P2/P3/RC다.
 

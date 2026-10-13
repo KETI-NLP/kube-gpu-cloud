@@ -50,7 +50,7 @@ for line in sys.stdin.buffer:
 def factory():
     owned = []
 
-    def make(mode="normal", fault=None):
+    def make(mode="normal", fault=None, *, legacy=False):
         boot = str(uuid4())
         expected = dict(
             cluster_uid=str(uuid4()),
@@ -76,6 +76,7 @@ def factory():
             original_route_prepared_before_reserve=True,
             startup=dict(
                 journal=dict(
+                    directory="/TEST/private/" + expected["attempt_id"],
                     attempt_id=expected["attempt_id"],
                     host_bootstrap=dict(
                         target={k: expected[k] for k in ("cluster_uid", "node_uid", "boot_id")}
@@ -89,16 +90,67 @@ def factory():
             prepared_template=template,
             prepared_template_sha256=digest(template),
         )
+        journal = originals["startup"]["journal"]
+        originals["bootstrap_journal"] = dict(
+            contract=module.bootstrap_journal.PROFILE,
+            directory=journal["directory"],
+            directory_pin=dict(device=1, inode=2, owner=0, mode=0o40700),
+            header_sha256=digest(
+                dict(
+                    attempt_id=journal["attempt_id"],
+                    manifest_digest=digest(journal["host_bootstrap"]),
+                    **journal["host_bootstrap"]["target"],
+                    host_bootstrap=journal["host_bootstrap"],
+                )
+            ),
+            event_head="a" * 64,
+            runtime_attempted=False,
+            allocation_fence_release_accounting_authority=False,
+        )
         report = dict(
-            event="NativeExecutionCredentialsRetained",
+            event="NativeExecutionBootstrapRetained",
             originals=originals,
             originals_sha256=digest(originals),
             same_private_FDs=True,
             originals_alive=True,
             prepared_before_reserve=True,
-            no_S1_or_runtime_attempt=True,
+            bootstrap_journal_prepared=True,
+            no_runtime_attempt=True,
             physical_or_settlement_authority=False,
         )
+        if legacy:
+            report["event"] = "NativeExecutionCredentialsRetained"
+            report.pop("bootstrap_journal_prepared")
+            report.pop("no_runtime_attempt")
+            report["no_S1_or_runtime_attempt"] = True
+            originals.pop("bootstrap_journal")
+        if fault in {
+            "journal-contract",
+            "journal-path",
+            "journal-pin",
+            "journal-header",
+            "journal-head",
+            "journal-authority",
+            "journal-runtime",
+            "journal-extra",
+        }:
+            receipt = originals["bootstrap_journal"]
+            if fault == "journal-contract":
+                receipt["contract"] = "foreign"
+            if fault == "journal-path":
+                receipt["directory"] += "-foreign"
+            if fault == "journal-pin":
+                receipt["directory_pin"]["mode"] = 0o40755
+            if fault == "journal-header":
+                receipt["header_sha256"] = "e" * 64
+            if fault == "journal-head":
+                receipt["event_head"] = "Z" * 64
+            if fault == "journal-authority":
+                receipt["allocation_fence_release_accounting_authority"] = True
+            if fault == "journal-runtime":
+                receipt["runtime_attempted"] = True
+            if fault == "journal-extra":
+                receipt["foreign"] = True
         if fault == "authority":
             report["physical_or_settlement_authority"] = True
         if fault == "unprepared":
@@ -208,6 +260,14 @@ def test_startup_timeout_keeps_same_pipe_partial_reply_and_never_resends(factory
         "PID",
         "root",
         "digest",
+        "journal-contract",
+        "journal-path",
+        "journal-pin",
+        "journal-header",
+        "journal-head",
+        "journal-authority",
+        "journal-runtime",
+        "journal-extra",
     ],
 )
 def test_unbound_or_forged_startup_reply_rejects_without_restart_or_close(factory, fault):
@@ -236,6 +296,8 @@ def test_invalid_startup_transport_cannot_be_reconstructed(factory, mode):
         "code",
         "driver",
         "driver-sha",
+        "journal-code",
+        "journal-sha",
         "node",
         "namespace",
         "attempt",
@@ -256,6 +318,10 @@ def test_private_wire_or_binding_tamper_rejected_before_write(factory, fault):
         wire["first_driver_code"] += "\n# changed"
     if fault == "driver-sha":
         wire["first_driver_sha256"] = "e" * 64
+    if fault == "journal-code":
+        wire["bootstrap_journal_code"] += "\n# changed"
+    if fault == "journal-sha":
+        wire["bootstrap_journal_sha256"] = "e" * 64
     if fault == "node":
         wire["target"]["node_uid"] = str(uuid4())
     if fault == "namespace":
@@ -345,6 +411,50 @@ def test_packet_seals_current_native_and_first_driver_sources():
         == wire["first_driver_sha256"]
     )
     assert "def main()" in loader["code"] and "first_driver_sha256" in loader["code"]
+    assert wire["bootstrap_journal_code"] == inspect.getsource(module.bootstrap_journal)
+    assert (
+        wire["bootstrap_journal_sha256"]
+        == hashlib.sha256(wire["bootstrap_journal_code"].encode()).hexdigest()
+    )
+
+
+def test_legacy_ready_is_readable_but_not_new_bootstrap_checkpoint(factory):
+    value = factory(legacy=True)
+    value.start.send(module.packet(value.inputs))
+    assert value.start.receive_ready() is value.start.port
+    assert value.start.ready["event"] == "NativeExecutionCredentialsRetained"
+    assert "bootstrap_journal_prepared" not in value.start.ready
+    with pytest.raises(ValueError):
+        value.start.current_bootstrap()
+
+
+@pytest.mark.parametrize("fault", ["ready", "expected"])
+def test_accepted_bootstrap_checkpoint_cannot_be_rebound(factory, fault):
+    value = factory()
+    value.start.send(module.packet(value.inputs))
+    value.start.receive_ready()
+    assert value.start.current_bootstrap()["activation_attempted"] is False
+    if fault == "ready":
+        value.start.ready["originals"]["bootstrap_journal"]["header_sha256"] = "e" * 64
+    else:
+        value.start.expected["attempt_id"] = str(uuid4())
+    with pytest.raises(ValueError):
+        value.start.current_bootstrap()
+    assert value.child.poll() is None
+
+
+@pytest.mark.parametrize(
+    "key",
+    [
+        "first_driver_code",
+        "first_driver_sha256",
+        "bootstrap_journal_code",
+        "bootstrap_journal_sha256",
+    ],
+)
+def test_packet_rejects_caller_supplied_embedded_sources(key):
+    with pytest.raises(ValueError):
+        module.packet({key: "TEST-foreign"})
 
 
 def test_bootstrapped_same_ports_reach_sequence_preflight_and_explicit_close(

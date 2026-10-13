@@ -2,6 +2,8 @@
 
 ## 현재 상태
 
+[v0.620](docs/design/first-bootstrap-durable-journal-v0620.md): 중앙 발행 전 attempt 디렉터리·기존 S1 내구 준비 누락을 보정하고 새 original checkpoint/fresh poll을 연결했다. 관련274개 수집·실행·통과/신규38·과거 Unknown 보존·이번 actual 변경0이다. 다음은 같은 TITAN RTX/GB10의 owner-loss guardian/내구 복구와 실제 GPU·반환·기존 정산→그 동일 설치 P2/P3/RC·전수다. 첫 배포판은 미완료이며 새 클러스터는 필수가 아니다.
+
 [v0.619](docs/design/first-admission-recovery-hardening-v0619.md): 기존 TITAN RTX/GB10 두 노드 재사용으로 복구를 재개했다. 원래 holder의1h DeadlineExceeded·journal 미생성 경로를 확인·각 admission effect 전 original current를 보정했다. 관련176/new11 통과·oldUnknown180 유지다. 다음은 same-node guardian/내구 early-failure와 실제 forward gate이며, 다른 클러스터를 필수로 요구하거나 과거 반환/첫 배포판 완료로 표시하지 않는다.
 
 [v0.618](docs/design/terminal-unknown-recovery-applicability-v0618.md): 실제 current Unknown180·native terminal2·원래 S1 journal 부재로 지원 복구 입력이 없음을 확인했다. 기존 거절 시험10 통과·새 구현/권위/환불0이다. 원래 signed 자료 또는 공유 위험 격리 근거를 갖춘 독립 검증 환경 변경 검토가 재개 조건이며 첫 배포판은 미완료다.

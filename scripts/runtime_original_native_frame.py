@@ -65,6 +65,10 @@ def main():
     v = read_packet(sys.stdin.buffer, 2 * 1024**2)
     assert v is not None
     assert hashlib.sha256(v["first_driver_code"].encode()).hexdigest() == v["first_driver_sha256"]
+    assert (
+        hashlib.sha256(v["bootstrap_journal_code"].encode()).hexdigest()
+        == v["bootstrap_journal_sha256"]
+    )
     prefix = Path(v["prefix"])
     stage = Path(v["stage"])
     assert sys.prefix == str(prefix / "python") and os.getuid() == os.getgid() == 0
@@ -407,20 +411,37 @@ def main():
             )
             custody.current()
 
+        journal_namespace = {"__name__": "trusted_first_bootstrap_journal"}
+        exec(
+            compile(v.pop("bootstrap_journal_code"), "<committed-bootstrap-journal>", "exec"),
+            journal_namespace,
+        )
+        bootstrap_journal = journal_namespace["FirstBootstrapJournal"](
+            startup,
+            DirectoryPin(
+                **v["source_inputs"]["layout"]["directory_pins"][str(prefix / "state/journal/host")]
+            ),
+            current,
+        )
+        stack.callback(bootstrap_journal.close)
+        originals["bootstrap_journal"] = bootstrap_journal.receipt()
+
         def report(event):
             current()
+            bootstrap_journal.current(require_empty=True)
             print(
                 json.dumps(
                     dict(
                         event=event,
                         originals=originals
-                        if event == "NativeExecutionCredentialsRetained"
+                        if event == "NativeExecutionBootstrapRetained"
                         else None,
                         originals_sha256=digest(originals),
                         same_private_FDs=True,
                         originals_alive=True,
                         prepared_before_reserve=True,
-                        no_S1_or_runtime_attempt=True,
+                        bootstrap_journal_prepared=True,
+                        no_runtime_attempt=True,
                         physical_or_settlement_authority=False,
                     )
                 ),
@@ -492,7 +513,7 @@ def main():
                 flush=True,
             )
 
-        report("NativeExecutionCredentialsRetained")
+        report("NativeExecutionBootstrapRetained")
         try:
             while True:
                 command = None
@@ -515,6 +536,9 @@ def main():
                         assert primary_pin(primary) == origin
                         if driver is None or not driver.activation_attempted:
                             kubelet.inspect()
+                        bootstrap_journal.current(
+                            require_empty=not bool(driver and driver.activation_attempted)
+                        )
                         answer(
                             op,
                             activation_attempted=bool(driver and driver.activation_attempted),
@@ -567,6 +591,7 @@ def main():
                         answer(op, actual_member_current_resolved=True, host_effect_attempted=False)
                     elif op == "activate":
                         assert driver is not None
+                        bootstrap_journal.current(require_empty=True)
                         output = io.StringIO()
                         with redirect_stdout(output):
                             rc = driver.activate()

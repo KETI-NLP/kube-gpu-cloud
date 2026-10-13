@@ -1,6 +1,12 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
-## v0.619 현재 — 동일 두 GPU 노드 재사용·original lifetime/risk 경로 보정
+## v0.620 현재 — 발행 전 내구 준비 완료·owner-loss guardian 남음
+
+[설계·구현](../../design/first-bootstrap-durable-journal-v0620.md)/[증거](../../evidence/first-bootstrap-durable-journal-v0620-2026-10-13.json). startup attempt 디렉터리 누락·기존 S1 exclusive 준비/원래 read-only reader·새 versioned checkpoint/fresh poll을 보정했다. 관련274/new38pass·same source1586·fresh PG 정리·전수0·actual 변경0이다. partial 재사용/소급 권위0·기존 이력/회계 보존이다.
+
+**다음 필수 P1-O3/R2:** 발행 직후/관측 준비 중 original owner loss의 guardian 및 기존 S1/authority로 가능한 내구 복구를 구현·실패/경쟁/재시작 시험한다. 이어 같은 TITAN RTX/GB10 두 노드의 current 제어 provenance/qualified prospective physical gate를 실제 검증하고, old pilot/Unknown180·원문/DB를 보존한 수용 예산·자격 분리 경계를 확정한다. metadata/header/namespace만으로 격리·반환을 인정하지 않는다. 실제 P1 NRI/raw/headACK/current·GPU/독립 반환/기존 비영 정산/다중 노드→그 동일 설치 P2/P3/RC·전수가 남았다. 새 GPU/H200 필수 요구·마친 공급/RBAC 반복·선택 확대0이다.
+
+## v0.619 이력 — 동일 두 GPU 노드 재사용·original lifetime/risk 경로 보정
 
 [원인·구현·재개 계획](../../design/first-admission-recovery-hardening-v0619.md)/[증거](../../evidence/first-admission-recovery-hardening-v0619-2026-10-13.json). 사용자가 위험 격리 복구로 재개·same TITAN RTX/GB10을 기본안으로 지정했다. 새 노드/클러스터/H200은 필수 아님이다. 실제 DeadlineExceeded holder143/native137·journal 미생성/정확한 health 예외 미상·Unknown180 유지다. original current를 각 admission/NP effect 직전에 연결·176same-source 비중복pass/new11·새 PG 정리·이번 전수0이다.
 
