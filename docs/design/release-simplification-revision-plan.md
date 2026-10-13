@@ -1,6 +1,10 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
-## v0.625 현재 적용 — 기존 public archive/복구 도구 재사용·민감목적지는 분리
+## v0.626 현재 적용 — 필요한headers만 보정·public자료와 민감반출 권한 분리
+
+[실제cohort](spark-target-package-cohort-v0626.md)/[증거](../evidence/spark-target-package-cohort-v0626-2026-10-13.json). 기존driver/커널 제안에 새headers/common을 명시·real solver exit0/27을 확인했다. 실제installed pubkey와 signed fresh/cached index에서 exact27로 고정하고 개발host private/tmp에 deb27 전체해시를 확인·newhost key/OS/권위0다. 불필요한 latest후보 전환·현재DB 승인거절 우회·같은질문재전송0·source1589/pytest0·제품/Unknown 유지다. 다음 민감backup/격리restore·root원복/허용운영→actual exactcohort build/load/boot·same-node P1→same P2/P3/RC·전수이며 public archive를 완전offline/GPU수용으로 승격하지 않는다.
+
+## v0.625 이력 적용 — 기존 public archive/복구 도구 재사용·민감목적지는 분리
 
 [실제 원복 준비](spark-signed-rollback-preparation-v0625.md)/[증거](../evidence/spark-signed-rollback-preparation-v0625-2026-10-13.json). private/new authority 대신 trusted Ubuntu chain으로 원래driver14+kernel/header/common6을 확인·20개 보존했다. 공개exact +1000 vendor archive와 current factory파일 백업/localreplay를 분리하고 +4 대체/boot원복 승격0다. 기존복구2파일17pass/freshPG 정리·source1589/제품/Rancher4/Unknown180 유지다. 일반OS 승인과 새로운 실제DB 민감payload/localdestination 승인을 구분해 자동검토 거절을 우회하지 않고 specific 질문을 했다. DB접속/dump0·불필요 선택확대0·다음 승인된 민감backup/격리restore·root/coherentmaintenance→same-node P1→same P2/P3/RC·전수·첫배포판 미완료다.
 

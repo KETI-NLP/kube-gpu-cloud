@@ -2,6 +2,8 @@
 
 ## 현재 상태
 
+[v0.626](docs/design/spark-target-package-cohort-v0626.md): 610/6.17 새headers/common 포함actual solver·signed public index·설치후보27/596MB의 전체SHA/deb를 검증했다. private개발host 준비만·source1589/새pytest0·nodecopy/OS/build/boot/GPU/회계0·제품/Rancher4/Unknown180 유지다. currentDB 민감반출/격리restore exact승인 여전히대기·접속/dump/우회0·next 승인/백업/root원복→실제cohort maintenance/P1→same P2/P3/RC·전수·첫배포판 미완료다.
+
 [v0.625](docs/design/spark-signed-rollback-preparation-v0625.md): 원래driver14와 추가kernel/header/common6의 Ubuntu 서명/hash chain을 확인했다. factory모듈2 원본9file/metadata backup·local bytes/mode replay9·기존복구17 수집/실행/통과·freshPG 정리·source불변이다. 제품/Rancher4/Unknown180 유지·GUI/OS/reboot/GPU0다. currentDB 민감반출/newlocal 목적지는 자동검토 실행전 거절·specific 승인 대기·DB접속/dump/restore/우회0이며 독립작업은 진행했다. 다음 민감backup·root원복/coherentmaintenance→same-node P1→same P2/P3/RC·전수·첫배포판 미완료다.
 
 [v0.624](docs/design/spark-maintenance-management-acceptance-v0624.md): 승인된 Spark 유지보수에 착수했다. Rancher 동일UID/RV/CAS replicas3→4·추가WS1 Ready/endpoint·TLS2/2/exact backend2/2·기존제품/Unknown180/DB/PVC 보존을 실제 확인했다. SSH/current boot 및 사용자의 부팅 실패 현장 대응을 연결·원래580 archive SHA/deb 검증/Longhorn degraded6의 원복·백업 준비 진행이다. source불변/새pytest0·GUI/driver/kernel/reboot/GPU0·다음 승인된 유지보수완결→same-node 실제 P1→same P2/P3/RC·전수다. 같은 승인 재질의/새GPU 필수화0·첫배포판 미완료다.

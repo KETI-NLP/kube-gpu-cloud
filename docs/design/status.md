@@ -1,4 +1,12 @@
-# v0.625 현재 — 서명 연결 원복 archive20·factory module 백업·로컬 복구17pass
+# v0.626 현재 — 새headers 포함 target27 서명·공개deb 실제 준비
+
+[실제target/cohort·잔여](spark-target-package-cohort-v0626.md)/[증거](../evidence/spark-target-package-cohort-v0626-2026-10-13.json). 기준 `2895f98`/schema062·goal active다. same node/boot/helper/권한에서610/6.17 image/modules와 새headers를 명시한 apt simulation exit0·new/교체27을 확인했다. CUDA fresh21+Ubuntu cached5+BaseOS cached26.02 1의 existing public-key InRelease/index/deb chain으로 **27개/596,069,582 bytes·163 Range·전체SHA/deb**를 검증했다. 헤더누락과 실제key filename·cache압축/updates suite·fresh catalog불일치 진단을 보존·성급한27일치 설명을 정정했다. latest보안/완전offlinehost closure·root권한/실제build/boot/GB10 ALL 수용은 아니다.
+
+자료는 개발host private/tmp에만 준비·node복사/GUI/OS/driver/reboot/GPU/회계변경0·제품Ready4/TLS/DB/PVC/Secret·Rancher4/WS1UID·Unknown180/예약·source1589/보호자료/35DB/과거94증거 보존이다. 새pytest/이번전체 수집·실행0·v62517pass는 과거이력이다. 현재DB exact민감반출/newlocal 승인 답변은 여전히없음·auto goal continuation 승인해석0·DBbackup접속/dump/restore/우회0·동일질문재전송0다.
+
+다음은 해당DB/격리restore 승인·DB/원문/keybackup/quarantine·factory/root원복/허용root운영을 갖춘 뒤 이번exactcohort를 current 재검사→실제install/DKMS build/load/필요boot·same-node ALL/headless/native/독립recovery→P1 GPU/기존비영정산/다중node→same P2/P3/RC·고정source전수다. 선택확대/새GPU필수화/Unknown해제0·첫배포판 미완료다.
+
+# v0.625 이력 — 서명 연결 원복 archive20·factory module 백업·로컬 복구17pass
 
 [실제/로컬·잔여 범위](spark-signed-rollback-preparation-v0625.md)/[증거](../evidence/spark-signed-rollback-preparation-v0625-2026-10-13.json). 기준 `ce0e927`/schema062·goal active다. trusted Ubuntu keyring→VALID InRelease2→arm64 index hash→exact deb로 이전driver14의 서명체인을 검증하고, kernel/image/modules/fs/headers·정확한 common headers/common580 6개를 받아 총20개를 완결했다. factory +1000 module2는 같은 snapshot/PPA Superseded 조회와 다르며 +4 대체0·root-owned 원본module/doc9/dpkg메타데이터를 RO백업·all-member hash 및 새local bytes/mode replay9를 확인했다. vendor 서명deb·실제root/dpkg/boot 원복 승격0이다.
 

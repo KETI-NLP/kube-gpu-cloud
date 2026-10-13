@@ -1,6 +1,12 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
-## v0.625 현재 — signed rollback20 완료·민감DB 반출/실제root 원복 남음
+## v0.626 현재 — target27 공개자료 준비 완료·민감DB 승인/실제maintenance 남음
+
+[현재 실제](../../design/spark-target-package-cohort-v0626.md)/[증거](../../evidence/spark-target-package-cohort-v0626-2026-10-13.json). newheaders/common 포함610/6.17 solver exit0·CUDA21/Ubuntu cache5/BaseOS cache1 signature chain·public deb27 전체bytes/SHA/identity 검증이다. currentOS/키/nodecopy/build/boot/GPU/회계0·source1589/새pytest0·제품/Rancher4/Unknown180 유지다. freshBaseOS misses/압축파일/key이름/성급한27일치 설명을 정정·source현재성/권위 승격0다.
+
+**다음 P1-O3:** 기존 exactv580 DB 민감반출/newlocal `/tmp/gp625.27xsvzI5/maintenance-database.dump`·격리restore 승인 답변(여전히없음·backup접속/dump/우회0)→DB/원문/keybackup/quarantine·factory 실제root원복/허용root운영→이번exactcohort current install/DKMS build/load/필요boot·same-node ALL/headless/native/독립recovery→실제GPU/NRI/raw/headACK/반환/기존비영정산/다중node→그 동일설치 P2/P3/RC·고정source전수. 마친archive/metadata를 반복하거나 선택확대/Unknown해제0·첫배포판 미완료다.
+
+## v0.625 이력 — signed rollback20 완료·민감DB 반출/실제root 원복 남음
 
 [실제·남은 경계](../../design/spark-signed-rollback-preparation-v0625.md)/[증거](../../evidence/spark-signed-rollback-preparation-v0625-2026-10-13.json). driver14+kernel/header/common6=20 exactdeb의 trusted Ubuntu 서명체인 확인·+1000 factory module2 원본파일9/metadata RO백업/local bytes/mode replay9·related17pass/freshPG 정리다. signedvendor/package/root/boot 원복 승격0·source1589/제품/Rancher4/Unknown180/DB/PVC/보호자료 유지다.
 

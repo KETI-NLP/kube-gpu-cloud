@@ -1,6 +1,10 @@
 # 05 — 개발·시험·빌드·증거 기록 실행 안내
 
-## v0.625 현재 — 서명 archive20·factory backup/replay·복구17pass
+## v0.626 현재 — target27 public artifact 검증·새pytest0
+
+[실제검증·범위](../../design/spark-target-package-cohort-v0626.md)/[증거](../../evidence/spark-target-package-cohort-v0626-2026-10-13.json). actual ROsolver/newheaders·existing archive pubkeys/PGP packet secret5/7 배제·fresh/cached InRelease/index·exact public deb27/596,069,582 bytes/163 Range/SHA/Package/Version/Arch를 확인했다. 새pytest/전수 수집·실행0·source1589 불변·v62517pass 합산0다. keyname/압축확장자/updatescomponent/freshrepo mismatch·before-download 거절을 보존/정정·latest보안/완전hostofflineclosure/GPU 권위 승격0다. currentpilot DB반출 승인없음·접속/dump/restore/우회0·제품/Rancher4/Unknown180·보호자료 유지다. next 민감backup/격리restore/root원복→실제cohort build/load/boot·P1→same P2/P3/RC·전수다.
+
+## v0.625 이력 — 서명 archive20·factory backup/replay·복구17pass
 
 [검증 수준](../../design/spark-signed-rollback-preparation-v0625.md)/[증거](../../evidence/spark-signed-rollback-preparation-v0625-2026-10-13.json). final-qualified 복구2파일17 수집/실행/통과·new0·literal collection/JUnit exact/same source1589·경고2·fail/error/skip0·freshPG cleanup·whole0다. synthetic external/TEST graph와 actual public signed archive20/ROfactory module2(9files)/local bytes/mode replay9를 구분한다. parser 빈paragraph/ancestor-directory guard/recorder 로그명충돌 예비 자료/JUnit 보존·최종합산0·제품code변경0·35DB0다. currentpilot dump/restore는 exact 민감반출 목적지 자동검토 거절로 실제0이며 관련시험 양성을 그 권한/성공으로 취급0다. 다음 승인된 민감backup/격리restore·root원복/coherentmaintenance→actual P1→same P2/P3/RC·전수다.
 

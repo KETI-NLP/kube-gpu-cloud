@@ -1,6 +1,12 @@
 # 06 — 환경·보존·실제 시험·장애 복구 인계
 
-## v0.625 현재 — 서명 검증 원복20·factory 모듈 원문·민감목적지 경계
+## v0.626 현재 — 설치후보27 private local 준비·DB목적지 승인 대기
+
+[현재준비·실행경계](../../design/spark-target-package-cohort-v0626.md)/[증거](../../evidence/spark-target-package-cohort-v0626-2026-10-13.json). 원복20/factory모듈 원본을 유지하고,610/6.17 새headers/common 포함exactcohort27/596MB를 기존trusted public-key signed fresh/cached index와 bytes/SHA/deb로 검증했다. 개발host private/tmp에만 보관·nodecopy/hostapt/GUI/restart/build/boot/GPU0·DB/35DB/Unknown180 보존이다. cachedUbuntu2026-05 cohort/olderBaseOS26.02는 최신보안·실제root원복/권한 증거가 아니다.
+
+현재v580민감DB의 exact새local `/tmp/gp625.27xsvzI5/maintenance-database.dump` 반출/격리restore는 승인답변없음·기존자동검토거절보존·backup접속/dump/우회0다. 공개software 준비를 이권한으로 사용하지 않고 같은질문을 재전송하지 않았다. 다음 해당승인/DB·원문/keybackup/quarantine·factoryroot원복/허용root운영→exactcohort actualmaintenance/current ALL/native/독립recovery→same P1/P2/P3/RC·전수·첫배포판 미완료다.
+
+## v0.625 이력 — 서명 검증 원복20·factory 모듈 원문·민감목적지 경계
 
 [원복 준비·잔여](../../design/spark-signed-rollback-preparation-v0625.md)/[증거](../../evidence/spark-signed-rollback-preparation-v0625-2026-10-13.json). 기존 local trusted Ubuntu keyring→VALIDSIG InRelease2→arm64 index→원래driver14/kernel/header/common6 exactdeb20의 signature/hash chain을 확인했다. factory +1000 module2는 Ubuntu +4와 별도며 원본module/doc9/dpkgmetadata tar/allSHA·local bytes/mode replay9로 보존·vendor signeddeb/root/dpkg/실제boot 원복 아님이다. oldarchive/서명자료·nodeboot/제품/Rancher4/DB/PVC/Unknown180/35DB 유지다.
 

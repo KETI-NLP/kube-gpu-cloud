@@ -1,6 +1,10 @@
 # GPT-5.6-Sol High 개발 인계서
 
-## v0.625 현재 — 서명 연결 archive20·factory 원본 백업·복구17pass
+## v0.626 현재 — newheaders/cohort27의 실제 public 준비
+
+[실제/잔여](../../design/spark-target-package-cohort-v0626.md)/[증거](../../evidence/spark-target-package-cohort-v0626-2026-10-13.json). same boot/권한·610/6.17 새headers 명시 solver exit0/new27·existing public-key CUDA21/Ubuntu cache5/BaseOS cache26.02 1 signature/index chain·deb27/596,069,582 bytes/163 Range hash·Package/Version/Arch 검증이다. root/build/boot/GB10 ALL·nodecopy/OS/GPU/회계0·제품/Rancher4/Unknown180/보호자료 유지·source1589/새pytest0다. 현재DB 민감반출 exact승인 답변없음·우회/backup접속/dump0·같은질문재전송0다. next 승인/DB·원문backup/quarantine/root원복→exactcohort 실제maintenance/P1→same P2/P3/RC·전수·첫배포판 미완료다.
+
+## v0.625 이력 — 서명 연결 archive20·factory 원본 백업·복구17pass
 
 [실제/로컬 경계·다음](../../design/spark-signed-rollback-preparation-v0625.md)/[증거](../../evidence/spark-signed-rollback-preparation-v0625-2026-10-13.json). 기존driver14를 trusted Ubuntu InRelease/index/deb 서명체인에 대조하고 kernel/header/common6을 추가해20개를 검증했다. exact +1000 factory module2는 원본module/doc9/dpkgmetadata RO백업·allmemberSHA/local bytes/mode replay9이며 vendor signeddeb·root/boot 원복 아님이다. same source1589 복구2파일17 수집/실행/통과·new0·freshPG 정리·whole0·제품/Rancher4/Unknown180/DB/PVC 유지다. 현재DB 민감 반출/newlocal 목적지는 자동검토 실행전 거절·구체 승인 질문/답변없음·DB접속/dump/restore/우회0다. 다음 이 승인/DB·원문backup·root원복/coherentmaintenance→same-node P1→same P2/P3/RC·전수·첫배포판 미완료다.
 
