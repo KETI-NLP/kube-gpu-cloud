@@ -2,6 +2,8 @@
 
 ## v0.627 현재 — DB 백업/로컬 복원 완료·실제 maintenance/P1 남음
 
+후속 [실제 root 접속 확인](../../evidence/spark-root-maintenance-access-v0627-2026-10-13.json)에서 같은 boot의 기존 SSH는 연결되지만 sudo password 요구와 root 키 인증 거절이 확인됐다. 기존 승인된 root 실행 경로가 필요하며 현재 read-only helper의 mount 변경/우회·OS 실행0이다. 별도 writable 유지보수 actor를 사용할 경우 새 host 권한/목적지를 기존 승인과 대조하고 변경 범위를 명시해야 한다. 일반 유지보수 승인을 반복 요청하지 않는다.
+
 [실제 결과](../../design/pilot-maintenance-database-restore-v0627.md)/[증거](../../evidence/pilot-maintenance-database-restore-v0627-2026-10-13.json). exact 사용자 승인 후 readonly dump를 지정 private 경로에 보관·새 `/tmp` DB만 복원했다. schema062/기존 원장·Credit·잔액 대조·후보 재검증/Unknown180 유지·fresh PG 정리·관련17/17pass다. 제품/DB/PVC/Secret/Rancher/보호자료 보존·전체0·GPU/회계 변경0이다. 실제 사용량0·운영 ACL/역할·공동 원문/key snapshot/RPO/RTO는 미수용이다.
 
 **다음 P1-O3:** 기존 원문/key 보존·quarantine와 승인된 root 유지보수/실제 factory 원복 경로를 연결한다. SSH 비대화형 sudo 부재·기존 helper RO mount를 우회하지 않는다. 이후 검토된610/6.17/headers/DKMS actual install/build/load/필요 boot·GB10 ALL/headless/native/독립 recovery → same-node 실제GPU/NRI/raw/headACK/current/적격 반환·기존 비영 정산/다중노드 → 동일 설치 P2/P3/RC·고정 source 전수다. 완료한 백업/로컬 복원·public archive 반복0·새GPU 필수화/선택 확대/Unknown 해제0·첫 배포판 미완료다.

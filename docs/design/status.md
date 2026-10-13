@@ -1,5 +1,7 @@
 # v0.627 현재 — 실제 pilot DB 백업·격리 복원 완료
 
+후속 [실제 root 접속 확인](../evidence/spark-root-maintenance-access-v0627-2026-10-13.json): 기존 SSH alias/같은 Spark boot·uid1000 접속은 성공했으나 `sudo -n true`는 password required(exit1), 같은 기존 키의 root SSH는 인증 거절(exit255)이다. 노드 다운이 아니며 유지보수 승인과 실제 root 실행 경로를 구분한다. OS/자격/기존 RO mount 변경·우회0·이 후속 pytest0다. 기존 승인된 root 계정/키·sudo 실행 경로나 별도의 Spark-only writable 유지보수 actor 범위가 필요하다. 이미 승인된 OS 유지보수 자체는 재질의하지 않는다.
+
 [수행·경계](pilot-maintenance-database-restore-v0627.md)/[증거](../evidence/pilot-maintenance-database-restore-v0627-2026-10-13.json). 기준 `ce6cf62`/schema062. exact DB 반출/복원 승인으로 이전 대기가 해소됐다. 현재 신원·권한 재검사 후 readonly pg_dump719,449 bytes를 지정0700/0600 경로에 보존·새 `/tmp` PG만 복원했다. 기존 감사기에서 schema/migration62·상태 객체149·원장/Credit/잔액 mismatch0·동일 후보 재검증·Unknown180/ExecutionUnknown6·blocker3 유지·새 PG 종료/정리를 확인했다. 원문/자격/덤프 출력·커밋0이다.
 
 관련 복구2파일 **17 수집·17 실행·17 통과**, 신규0·경고2·fail/error/skip0·같은 source1589/collection-JUnit exact다. 이번 전체 수집/실행0·과거 전체 수집을 이번 통과로 합산0다. 최초 sandbox PG socket 시작 실패는 import 전 실패/정리·최종 합산0다. 제품 TLS/Ready4/DB·PVC·Secret UID/설치 hash·Rancher4/원래 WS1 UID·Unknown/예약/exposure block·보호자료/35DB/과거 증거 유지·GUI/driver/kernel/reboot/GPU/회계 변경0이다.

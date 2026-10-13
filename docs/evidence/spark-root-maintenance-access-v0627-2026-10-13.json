@@ -1,0 +1,44 @@
+{
+  "version": "v0.627",
+  "baseline_commit": "97abc6e",
+  "recorded_at": "2026-10-13 10:34:32 UTC",
+  "evidence_level": "REAL read-only SSH maintenance-access diagnostic; NOT OS modification, GPU or release acceptance",
+  "target": {
+    "ssh_alias": "workstation3",
+    "node": "spark-6bd6",
+    "address": "10.1.92.13",
+    "expected_boot_id": "9758d236-4d56-4166-a689-39c9b4e8f1f4"
+  },
+  "existing_user_connection": {
+    "BatchMode": true,
+    "StrictHostKeyChecking": true,
+    "boot_check_passed": true,
+    "uid": 1000,
+    "sudo_noninteractive_true_exit": 1,
+    "diagnostic": "sudo: a password is required"
+  },
+  "existing_key_root_connection": {
+    "BatchMode": true,
+    "StrictHostKeyChecking": true,
+    "exit": 255,
+    "diagnostic": "Permission denied (publickey,password)",
+    "password_guesses": 0
+  },
+  "existing_helper_readonly_mount_not_changed_or_bypassed": true,
+  "user_OS_maintenance_approval_not_re_requested": true,
+  "root_execution_path_available": false,
+  "host_GUI_driver_kernel_reboot_changes": 0,
+  "credential_or_RBAC_changes": 0,
+  "database_changes": 0,
+  "GPU_or_accounting_changes": 0,
+  "pytest_collected_executed_passed": [0, 0, 0],
+  "document_verification": {
+    "check_design_exit": 0,
+    "requirement_rows": 268,
+    "original_document_hashes": 11,
+    "local_links": 5771,
+    "git_diff_check_exit": 0,
+    "protected_source_and_baseline_diff_exit": 0
+  },
+  "next_input": "An existing authorized root SSH/sudo execution path, or explicit scope for a new Spark-only writable privileged maintenance actor; do not remount or repurpose the existing read-only observer"
+}
