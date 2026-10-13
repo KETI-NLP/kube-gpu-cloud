@@ -44,6 +44,7 @@ for line in sys.stdin:
   sys.stdout.buffer.write(raw[:12]);sys.stdout.buffer.flush();time.sleep(.05);raw=raw[12:]
  if op=='close':
   closed=dict(event='NativeExecutionCredentialsClosed',original_FDs_closed=True,original_namespace_restored=True,private_credentials_removed=True,authority=False)
+  if mode=='prepared-journal':closed.update(bootstrap_journal_prepared=True,no_S1_or_GPU_effects=False,no_runtime_attempt=True)
   if mode=='bad-final-flags':closed['authority']=True
   raw+=(b'invalid' if mode=='bad-final-json' else json.dumps(closed).encode())+b'\\n'
  sys.stdout.buffer.write(raw);sys.stdout.buffer.flush()
@@ -252,13 +253,22 @@ def test_malformed_final_record_never_silently_resynchronizes_or_claims_terminal
         port.observe_closed()
 
 
-def test_caller_cannot_rewrite_cached_original_closure_record(factory):
-    port, child = factory()
+@pytest.mark.parametrize("mode", ["normal", "prepared-journal"])
+def test_caller_cannot_rewrite_cached_original_closure_record(factory, mode):
+    port, child = factory(mode)
     port.close()
     child.wait(timeout=5)
     result = port.observe_closed()
     result["record"]["original_namespace_restored"] = False
     assert port.observe_closed()["record"]["original_namespace_restored"] is True
+    assert not port.observe_closed()["GPU_return_or_settlement"]
+    if mode == "prepared-journal":
+        assert result["record"]["bootstrap_journal_prepared"] is True
+        assert result["record"]["no_S1_or_GPU_effects"] is False
+        result["record"]["bootstrap_journal_prepared"] = False
+        result["record"]["no_S1_or_GPU_effects"] = True
+        assert port.observe_closed()["record"]["bootstrap_journal_prepared"] is True
+        assert port.observe_closed()["record"]["no_S1_or_GPU_effects"] is False
 
 
 def test_text_transport_cannot_enter_binary_protocol():

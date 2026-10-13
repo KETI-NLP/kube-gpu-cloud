@@ -692,8 +692,11 @@ def main():
                 event="NativeExecutionCredentialsClosed",
                 original_FDs_closed=True,
                 original_namespace_restored=True,
+                bootstrap_journal_prepared=True,
                 no_runtime_attempt=not (driver and driver.activation_attempted),
-                no_S1_or_GPU_effects=not (driver and driver.start_attempted),
+                # This terminal path always follows durable S1 preparation.
+                # Closing FDs or never starting the frontend cannot undo that history.
+                no_S1_or_GPU_effects=False,
                 normal_route_restoration_checked=restored,
                 private_credentials_removed=True,
                 native_root_preserved=True,

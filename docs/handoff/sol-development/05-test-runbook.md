@@ -1,6 +1,10 @@
 # 05 — 개발·시험·빌드·증거 기록 실행 안내
 
-## v0.627 현재 — 실제 pilot 로컬 복원·복구 회귀17pass
+## v0.628 현재 — local S1·CPU pipe/packet 회귀159pass
+
+[수준·계약](../../design/native-closure-prepared-journal-v0628.md)/[증거](../../evidence/native-closure-prepared-journal-v0628-2026-10-13.json). 관련5파일 **159 수집·159 실행·159 통과·신규5**, 경고2/fail-error-skip0/JUnit110.01초·같은 source1589/collection-JUnit exact다. 실제 local S1 전체 파일 hash·same-attempt 재시작 거절과 actual terminal 문장 TEST 실행4·CPU pipe cached 결과/legacy1 추가를 검증했다. native privileged frame 전체·GPU/authority는 실행하지 않았다. baseline4fail/보정4pass·format 전159수집은 최종에 합산0·이번 전체0·35DB 접촉0이다. ruff/format·설계/원본hash/OpenAPI/CRI/diff/보호자료를 검증한다. 실제 TLS/Ready4/Unknown180 유지·sudo password 요구 재확인·OS/GPU/회계 변경0다. 다음 root/실제 원복/검토 maintenance·actual P1 → 같은 P2/P3/RC·고정 source 전수다.
+
+## v0.627 이력 — 실제 pilot 로컬 복원·복구 회귀17pass
 
 [수행·경계](../../design/pilot-maintenance-database-restore-v0627.md)/[증거](../../evidence/pilot-maintenance-database-restore-v0627-2026-10-13.json). 실제 readonly dump719,449 bytes/0600/hash·fresh Unix-socket-only PG restore exit0·schema062/기존 readonly 회계 감사/동일 후보 재검증·Unknown180 유지·PG 종료/정리다. source live fingerprint·운영 ACL/역할·비영 정산·RPO/RTO 성공은 주장하지 않는다.
 

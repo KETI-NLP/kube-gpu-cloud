@@ -1,9 +1,16 @@
 """Real private /tmp S1 bytes; TEST bootstrap/kernel declarations, no host effects."""
 
+import ast
 import copy
+import hashlib
+import inspect
+import io
+import json
 import os
 from concurrent.futures import ThreadPoolExecutor
+from contextlib import redirect_stdout
 from threading import Barrier
+from types import SimpleNamespace
 
 import pytest
 from gpu_platform_agent.nri_s1_install_journal import S1InstallJournal
@@ -12,6 +19,7 @@ from gpu_platform_agent.scoped_runc import DirectoryPin
 from test_runtime_gpu_host_bootstrap import inputs, plan
 
 from scripts import runtime_first_bootstrap_journal as module
+from scripts import runtime_original_native_frame as native
 
 
 def case(tmp_path):
@@ -20,6 +28,49 @@ def case(tmp_path):
     parent.mkdir(mode=0o700)
     value["journal"]["directory"] = str(parent / value["journal"]["attempt_id"])
     return value, parent, DirectoryPin.capture(str(parent))
+
+
+@pytest.mark.parametrize("flags", [None, (False, False), (True, False), (True, True)])
+def test_native_closure_keeps_prepared_S1_distinct_from_runtime_attempts(tmp_path, flags):
+    # Execute the actual terminal emitter, not the privileged native frame.
+    # Driver/FD/namespace declarations are TEST only; the S1 bytes are real local files.
+    value, parent, pin = case(tmp_path)
+    original = module.FirstBootstrapJournal(value, pin, lambda: None)
+    original.close()
+    directory = parent / value["journal"]["attempt_id"]
+    before = {p.name: hashlib.sha256(p.read_bytes()).hexdigest() for p in directory.iterdir()}
+    assert "s1-install.sqlite" in before
+    driver = (
+        None
+        if flags is None
+        else SimpleNamespace(activation_attempted=flags[0], start_attempted=flags[1])
+    )
+    main = ast.parse(inspect.getsource(native.main)).body[0]
+    emission = main.body[-1]
+    assert isinstance(emission, ast.Expr) and isinstance(emission.value, ast.Call)
+    assert isinstance(emission.value.func, ast.Name) and emission.value.func.id == "print"
+    output = io.StringIO()
+    with redirect_stdout(output):
+        eval(
+            compile(ast.Expression(emission.value), "<actual-terminal-emitter-TEST>", "eval"),
+            {"json": json, "driver": driver, "restored": False},
+        )
+    record = json.loads(output.getvalue())
+    assert record["event"] == "NativeExecutionCredentialsClosed"
+    assert record["no_S1_or_GPU_effects"] is False
+    assert record["bootstrap_journal_prepared"] is True
+    assert record["no_runtime_attempt"] is (flags is None or not flags[0])
+    assert record["authority"] is False
+    assert record["native_root_preserved"] is True
+    assert record["normal_route_restoration_checked"] is False
+    assert {
+        p.name: hashlib.sha256(p.read_bytes()).hexdigest() for p in directory.iterdir()
+    } == before
+    with pytest.raises(FileExistsError):
+        module.FirstBootstrapJournal(value, pin, lambda: None)
+    assert {
+        p.name: hashlib.sha256(p.read_bytes()).hexdigest() for p in directory.iterdir()
+    } == before
 
 
 def test_exclusive_pre_admission_metadata_uses_existing_S1_without_authority(tmp_path):

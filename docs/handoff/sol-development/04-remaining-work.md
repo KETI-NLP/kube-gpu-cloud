@@ -1,6 +1,12 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
-## v0.627 현재 — DB 백업/로컬 복원 완료·실제 maintenance/P1 남음
+## v0.628 현재 — terminal S1 표현 보정 완료·actual root/물리 복구 남음
+
+[구현·시험](../../design/native-closure-prepared-journal-v0628.md)/[증거](../../evidence/native-closure-prepared-journal-v0628-2026-10-13.json). S1 준비 후 frontend 미시작을 무효과로 표시하던 terminal을 보정·기존 runtime 시도/false authority·원문·재시작 거절 유지·관련159/159pass/new5다. 실제 제품616/Unknown180/DB/PVC 유지·새 보정 미공급·전체0다.
+
+**다음 P1-O3:** 같은 Spark boot의 sudo password 요구로 실제 root 실행 경로 입력이 필요하다. 기존 RO helper mount를 바꾸거나 우회하지 않는다. 원문/key 보존·quarantine/실제 factory root 원복 → 승인된610/6.17/headers/DKMS 실제 install/build/load/필요 boot·GB10 ALL/headless/native/독립 recovery → 같은 두 노드의 actual NRI/raw/headACK/current/GPU/적격 반환·기존 비영 정산/다중 노드 → 동일 설치 P2/P3/RC·고정 source 전수다. 이번 metadata 보정은 독립 guardian/physical recovery 완료가 아니다. 마친 DB 백업/복원·public archive·수용 공급/RBAC 반복·새GPU 필수화/Unknown 해제0·첫 배포판 미완료다.
+
+## v0.627 이력 — DB 백업/로컬 복원 완료·실제 maintenance/P1 남음
 
 후속 [실제 root 접속 확인](../../evidence/spark-root-maintenance-access-v0627-2026-10-13.json)에서 같은 boot의 기존 SSH는 연결되지만 sudo password 요구와 root 키 인증 거절이 확인됐다. 기존 승인된 root 실행 경로가 필요하며 현재 read-only helper의 mount 변경/우회·OS 실행0이다. 별도 writable 유지보수 actor를 사용할 경우 새 host 권한/목적지를 기존 승인과 대조하고 변경 범위를 명시해야 한다. 일반 유지보수 승인을 반복 요청하지 않는다.
 

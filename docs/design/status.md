@@ -1,4 +1,12 @@
-# v0.627 현재 — 실제 pilot DB 백업·격리 복원 완료
+# v0.628 현재 — S1 준비 후 종료 응답의 잘못된 무효과 표현 보정
+
+[계약·구현](native-closure-prepared-journal-v0628.md)/[증거](../evidence/native-closure-prepared-journal-v0628-2026-10-13.json). 기준 `5f8475d`/schema062. 실제 S1 header를 준비해도 frontend 미시작이면 terminal이 `no_S1_or_GPU_effects=true`를 출력하던 결함을 보정했다. 정상 terminal은 `bootstrap_journal_prepared=true`/`no_S1_or_GPU_effects=false`이며 기존 activation 기반 `no_runtime_attempt`·authority false·원문/재시작 거절·중앙 회계는 유지한다. false는 GPU 실행 양성 증거도 아니다.
+
+같은 source1589 관련5파일 **159 수집·159 실행·159 통과·신규5**·경고2/fail-error-skip0·collection-JUnit exact·JUnit110.01초다. 실제 local S1 bytes/hash·기존/부분 attempt 재사용 거절과 CPU pipe·legacy/cached 변조·변형 packet·current/실패·재시작 시험이며 GPU/물리 수용이 아니다. baseline 신규4 실패→보정4pass 및 format 전 수집은 최종에 합산0·이번 전체 수집/실행0이다. source 기존3파일만 변경·나머지1586/SQL001..062/lock/원본11/동결/native/서명/과거 증거 보존이다.
+
+실제 제품 source b401f05/image616·TLS/Ready4/DB/PVC/Secret/설치 hash·Unknown180/ExecutionUnknown6/예약/exposure block 유지·새 보정 실제 native 미공급·GUI/driver/kernel/reboot/GPU/DB/회계 변경0이다. 같은 Spark boot의 SSH `sudo -n true`는 여전히 password required이며 root 실행 경로 입력이 필요하다. 기존 RO helper 변경/우회·유지보수 승인 재질의0다. 다음 P1-O3 root 경로/원문key 보존/실제 factory 원복 → 검토된610/6.17/headers/DKMS actual build/load/필요 boot·ALL/native/독립 recovery → 실제 P1 GPU/기존 비영 정산/다중 노드 → 같은 설치 P2/P3/RC·고정 source 전수다. 독립 owner-loss guardian·실제 GPU/첫 배포판은 미완료다.
+
+# v0.627 이력 — 실제 pilot DB 백업·격리 복원 완료
 
 후속 [실제 root 접속 확인](../evidence/spark-root-maintenance-access-v0627-2026-10-13.json): 기존 SSH alias/같은 Spark boot·uid1000 접속은 성공했으나 `sudo -n true`는 password required(exit1), 같은 기존 키의 root SSH는 인증 거절(exit255)이다. 노드 다운이 아니며 유지보수 승인과 실제 root 실행 경로를 구분한다. OS/자격/기존 RO mount 변경·우회0·이 후속 pytest0다. 기존 승인된 root 계정/키·sudo 실행 경로나 별도의 Spark-only writable 유지보수 actor 범위가 필요하다. 이미 승인된 OS 유지보수 자체는 재질의하지 않는다.
 

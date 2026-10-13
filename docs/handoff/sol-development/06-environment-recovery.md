@@ -1,6 +1,12 @@
 # 06 — 환경·보존·실제 시험·장애 복구 인계
 
-## v0.627 현재 — 실제 DB private 백업·로컬 격리 복원 완료
+## v0.628 현재 — S1 원문 보존·종료 metadata 보정/실제 root 미확보
+
+[보정·영향](../../design/native-closure-prepared-journal-v0628.md)/[증거](../../evidence/native-closure-prepared-journal-v0628-2026-10-13.json). 이미 준비한 S1의 정상 terminal은 준비true/무효과false이며 FD 종료/미시작을 과거 journal 부재로 바꾸지 않는다. local 실제 원문 hash·재시작 거절/pipe·packet/current 회귀159pass/new5·전체0다. 실제 제품616/source b401f05/TLS/Ready4/Unknown180/DB/PVC/Secret 유지·보정 native 미공급·키/epoch/OS/GPU/회계 변경0이다.
+
+현재 Spark 같은 boot/SSH 접속은 가능하지만 sudo password 요구가 지속된다. root 운영 경로 입력이 필요하며 기존 RO helper를 remount/우회하지 않는다. OS 유지보수 승인 재요청0·SSH 불가 부팅 실패 시 사용자 현장 복구 대응 유지다. 다음 원문key/실제 factory 원복·허용 root 경로 → 검토된 actual maintenance/ALL/native/독립 recovery → 실제 P1 GPU/기존 비영 정산 → 같은 P2/P3/RC·전수다. 이미 보관된 private DB dump/원복 archives·과거 Unknown/서명 이력 보존·첫 배포판 미완료다.
+
+## v0.627 이력 — 실제 DB private 백업·로컬 격리 복원 완료
 
 [실제·잔여](../../design/pilot-maintenance-database-restore-v0627.md)/[증거](../../evidence/pilot-maintenance-database-restore-v0627-2026-10-13.json). exact 승인·현재 v580 DB Pod UID/권한 확인 후 readonly dump를 `/tmp/gp625.27xsvzI5/maintenance-database.dump`(부모0700/파일0600)에 보존했다. 원문/자격/덤프 출력·커밋0다. 임시 사본은 장기 백업 SLA가 아니다. 새 `/tmp` PG만 복원·schema062/회계 감사/Unknown180·blocker3 유지·종료/정리·기존 DB/worker/35DB·GPU/host 변경0이다.
 

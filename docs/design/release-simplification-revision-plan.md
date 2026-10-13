@@ -1,6 +1,10 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
-## v0.627 현재 적용 — 승인된 DB 준비 수행·기존 감사기 재사용
+## v0.628 현재 적용 — 복구 표현 결함만 보정·권위/회계 확대 없음
+
+[결함·검증](native-closure-prepared-journal-v0628.md)/[증거](../evidence/native-closure-prepared-journal-v0628-2026-10-13.json). 외부 root 경로가 막힌 동안 독립적인 필수 종료 표현 결함을 보정했다. S1 준비 후 frontend 미시작을 무효과로 표시하지 않고 기존 runtime 시도/false authority/원문 보존을 유지한다. 새 guardian/프로필/회계기/권한0·관련159pass/new5·source3변경/1586보존·실제 제품616/Unknown180 유지·actual OS/GPU0다. 기존 SSH sudo는 여전히 password required·RO 우회0다. 다음 실제 root/원복/원문key → 검토된 actual maintenance/ALL/native/독립 recovery → P1 GPU/기존 비영 정산 → 같은 P2/P3/RC·전수다. 마친 백업/공급/RBAC 반복·선택 확대0·첫 배포판 미완료다.
+
+## v0.627 이력 적용 — 승인된 DB 준비 수행·기존 감사기 재사용
 
 [수용 범위](pilot-maintenance-database-restore-v0627.md)/[증거](../evidence/pilot-maintenance-database-restore-v0627-2026-10-13.json). exact DB 반출/격리 복원 승인으로 해당 대기를 해소했다. 기존 LocalPostgres/restore_database_audit 재사용·새 회계기/권위/복구 프레임워크0·actual pilot local restore/schema062/대조 일치/Unknown180·quarantine·관련17/17pass·전체0다. source1589/제품/보호자료 유지·사용량0/운영 ACL·역할/RPO/RTO/GPU 수용 승격0다. 다음 원문/key 보존·승인된 root 유지보수/실제 원복 → actual ALL/native/독립 recovery → P1 GPU/기존 비영 정산 → 같은 P2/P3/RC·전수다. 완료한 백업/로컬 복원·public archive를 반복하지 않는다.
 
