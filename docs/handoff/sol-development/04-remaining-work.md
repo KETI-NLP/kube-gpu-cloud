@@ -1,6 +1,12 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
-## v0.628 현재 — terminal S1 표현 보정 완료·actual root/물리 복구 남음
+## v0.629 현재 — ALL 요구/API 호환성·공식 Spark 업데이트 조건
+
+[실제/공식 경계](../../design/spark-official-update-compatibility-v0629.md)/[증거](../../evidence/spark-official-update-compatibility-v0629-2026-10-14.json). 사용자 직접root 실행과 조건부 공식 업데이트 요청을 반영한다. ARM exact SDK ABI 일치/580 loaded library·kernel 일치/부분모드 성공·ALL3 Invalid Argument를 확인했다. 공식 Spark 최신 안내도580.159.03이며 exact헤더에ALL없음·업데이트만으로해결 보장0다. cached 공식식 simulation은 Inst570/Remv2/Conf570 및 현재 factory module 제거를 포함·실제 적용0다.
+
+**다음 P1-O3:** 사용자 root의 `apt update`/`apt-get -s dist-upgrade` 최신 결과를 확보 → 기존 원문key/DB 보존·quarantine와 실제 factory 원복/관리·Longhorn 현재성 → 승인된 공식 Dashboard/CLI 업데이트와 새boot API/ABI/ALL·runtime/독립 recovery 검증이다. 과거 generic610 force-install·RO helper 우회·부분목록 합성/Unknown 해제0다. 공식 업데이트 후에도ALL불가면 적격 독립 증거 경로/관측 계약을 검토한다. 그 뒤 실제 NRI/raw/headACK/current/GPU/적격 반환·기존 비영 정산/다중노드 → 동일 설치 P2/P3/RC·고정 source 전수다. source1589/새pytest0·실제 제품616/Unknown180 유지·첫 배포판 미완료다.
+
+## v0.628 이력 — terminal S1 표현 보정 완료·actual root/물리 복구 남음
 
 [구현·시험](../../design/native-closure-prepared-journal-v0628.md)/[증거](../../evidence/native-closure-prepared-journal-v0628-2026-10-13.json). S1 준비 후 frontend 미시작을 무효과로 표시하던 terminal을 보정·기존 runtime 시도/false authority·원문·재시작 거절 유지·관련159/159pass/new5다. 실제 제품616/Unknown180/DB/PVC 유지·새 보정 미공급·전체0다.
 

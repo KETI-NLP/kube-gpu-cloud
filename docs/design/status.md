@@ -1,4 +1,12 @@
-# v0.628 현재 — S1 준비 후 종료 응답의 잘못된 무효과 표현 보정
+# v0.629 현재 — 580 호환성 실제 재검증·Spark 공식 업데이트 경로로 정정
+
+[진단·공식 절차](spark-official-update-compatibility-v0629.md)/[증거](../evidence/spark-official-update-compatibility-v0629-2026-10-14.json). 기준 `224a00e`/schema062. 사용자는580에서 다른 원인을 확인한 뒤 필요하면 Spark 공식 방법으로 업데이트하도록 요청했고 직접 root 실행도 확인했다. 같은 boot/기존 RO helper의 실제580 kernel/NVML/library/패키지 일치·ARM C/Python ABI 일치·mode0/1/2 성공, mode3/invalid4 오류2를 확인했다. 다른 x86_64/610은 mode3 성공·mode4 오류2다. 기본 ABI/혼용보다는 현재 ALL 요구/API 호환성 차이라는 근거이며 CPU/GPU/driver 동시 차이의 완전한 인과 분리는 아니다.
+
+**과거 generic610 강제 교체는 현재 기본 경로가 아니다.** NVIDIA Spark 공식 안내는 Dashboard 우선/CLI 대안이며 현재 문서의 지원 조합은 OS7.5.0/driver580.159.03/kernel6.17이다. exact580.95.05/580.159.03 헤더의 ARM layout2 성공·ALL enum2 예상 거절을 확인했다. 공식580 업데이트만으로 ALL 해결을 보장하지 않는다. 부분 목록 합치기/검사 생략/Unknown 해제0다. cached 공식식 dist-upgrade simulation은 exit0·Inst570/Remv2/Conf570=1,142개 작업이며 factory 현재 module 제거·container 도구/OS도 포함한다. 최신 목록 갱신 후 재계획이 필요하다.
+
+제품/시험 source1589 변경0·새pytest 수집/실행/통과0/0/0·전체0·v628159pass 새 합산0이다. 실제 TLS/Ready4/DB/PVC/Secret/설치 hash·Rancher4/원래 WS1 UID·Unknown180/예약/exposure block·보호자료/35DB 보존이다. GUI는active·실제 apt update/install/firmware/reboot/GPU/회계 변경0다. 다음은 사용자 root의 `apt update`/`apt-get -s dist-upgrade` 최신 결과 → 원문key/quarantine/실제 factory 원복·관리/저장소 현재성 → 승인된 공식 업데이트 및 새boot 실제 API/ABI/ALL 검증이다. 계속불가면610강제가 아닌 적격 독립 관측/복구 계약을 검토한다. 이어 실제 P1 GPU/기존 비영 정산/다중노드 → 같은 P2/P3/RC·전수·첫 배포판 미완료다.
+
+# v0.628 이력 — S1 준비 후 종료 응답의 잘못된 무효과 표현 보정
 
 [계약·구현](native-closure-prepared-journal-v0628.md)/[증거](../evidence/native-closure-prepared-journal-v0628-2026-10-13.json). 기준 `5f8475d`/schema062. 실제 S1 header를 준비해도 frontend 미시작이면 terminal이 `no_S1_or_GPU_effects=true`를 출력하던 결함을 보정했다. 정상 terminal은 `bootstrap_journal_prepared=true`/`no_S1_or_GPU_effects=false`이며 기존 activation 기반 `no_runtime_attempt`·authority false·원문/재시작 거절·중앙 회계는 유지한다. false는 GPU 실행 양성 증거도 아니다.
 

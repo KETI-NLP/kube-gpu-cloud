@@ -1,6 +1,10 @@
 # 05 — 개발·시험·빌드·증거 기록 실행 안내
 
-## v0.628 현재 — local S1·CPU pipe/packet 회귀159pass
+## v0.629 현재 — 실제 metadata/API와 exact SDK 검사·pytest0
+
+[검사·제약](../../design/spark-official-update-compatibility-v0629.md)/[증거](../../evidence/spark-official-update-compatibility-v0629-2026-10-14.json). 양 노드 같은boot/기존RO helper의 실제 NVML0..4·library/kernel/package/ELF·전후SHA/init/shutdown·ARM exact580 SDK layout2 성공/enum2 예상 거절·cached 공식식 dist-upgrade exit0를 구분 기록했다. gcc 결과4를 pytest4pass로 표시하지 않는다. source1589 변경0·이번pytest/전체 수집·실행0·v628159pass는 과거 이력이다. 공식 Spark 문서/sources/SHA·설계/원본hash/OpenAPI/CRI/diff/보존을 검사한다. actual TLS/Ready4/DB/PVC/Secret/Rancher4/Unknown180 유지·GUIactive/실제 apt·firmware/reboot/GPU/회계0다. 다음 최신 apt 모의계획/원복·관리·스토리지 → 공식 유지보수/새boot 실제API/ABI/ALL → P1 GPU/기존 비영 정산 → 같은 P2/P3/RC·전수다.
+
+## v0.628 이력 — local S1·CPU pipe/packet 회귀159pass
 
 [수준·계약](../../design/native-closure-prepared-journal-v0628.md)/[증거](../../evidence/native-closure-prepared-journal-v0628-2026-10-13.json). 관련5파일 **159 수집·159 실행·159 통과·신규5**, 경고2/fail-error-skip0/JUnit110.01초·같은 source1589/collection-JUnit exact다. 실제 local S1 전체 파일 hash·same-attempt 재시작 거절과 actual terminal 문장 TEST 실행4·CPU pipe cached 결과/legacy1 추가를 검증했다. native privileged frame 전체·GPU/authority는 실행하지 않았다. baseline4fail/보정4pass·format 전159수집은 최종에 합산0·이번 전체0·35DB 접촉0이다. ruff/format·설계/원본hash/OpenAPI/CRI/diff/보호자료를 검증한다. 실제 TLS/Ready4/Unknown180 유지·sudo password 요구 재확인·OS/GPU/회계 변경0다. 다음 root/실제 원복/검토 maintenance·actual P1 → 같은 P2/P3/RC·고정 source 전수다.
 

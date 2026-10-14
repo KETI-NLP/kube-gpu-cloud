@@ -1,6 +1,10 @@
 # GPT-5.6-Sol High 개발 인계서
 
-## v0.628 현재 — 내구 S1 준비/실행 시도/종료 표현 분리
+## v0.629 현재 — ARM/580 API 실제 확인·공식 Spark 방법 우선
+
+[진단·다음](../../design/spark-official-update-compatibility-v0629.md)/[증거](../../evidence/spark-official-update-compatibility-v0629-2026-10-14.json). 실제 kernel/NVML580 일치·ARM C/Python ABI 일치·부분모드 성공/ALL3 오류2를 확인했다. exact580.95/580.159 헤더 모두 ALL enum 없음·현재 공식 Spark driver도580.159이므로 generic610 강제 교체를 기본 경로에서 제외했다. 공식 Dashboard/CLI·cached dist-upgrade Inst570/Remv2/Conf570·원래 factory module 제거 영향을 기록했다. source1589/새pytest0/전수0·제품/Rancher4/Unknown180/DB/PVC 불변·실제 OS/GUI/GPU0다. next 사용자 root의 최신 apt 목록/모의계획 → 실제 원복/원문key/스토리지 확인 → 공식 유지보수/새boot 실제 검증 → P1 GPU/기존 비영 정산 → 같은 P2/P3/RC·전수다.
+
+## v0.628 이력 — 내구 S1 준비/실행 시도/종료 표현 분리
 
 [구현·경계](../../design/native-closure-prepared-journal-v0628.md)/[증거](../../evidence/native-closure-prepared-journal-v0628-2026-10-13.json). 정상 terminal의 잘못된 S1 무효과 주장을 제거하고 준비 사실/기존 activation 시도/false authority를 분리했다. local 실제 S1 bytes/hash·재시작 거절·CPU pipe legacy/cached 변조/packet/current를 관련159 수집·실행·통과/new5로 검증했다. source1589 중3변경/1586보존·전체0·실제 제품616/Ready4/Unknown180 불변·보정 native 미공급이다. Spark sudo는 여전히 password required·OS/RO mount 우회0다. 다음 root 실행 경로/원문key·실제 원복 → 검토된 actual maintenance/ALL/native/독립 recovery → P1 GPU/기존 비영 정산 → 같은 P2/P3/RC·전수·첫 배포판 미완료다.
 

@@ -1,6 +1,12 @@
 # 06 — 환경·보존·실제 시험·장애 복구 인계
 
-## v0.628 현재 — S1 원문 보존·종료 metadata 보정/실제 root 미확보
+## v0.629 현재 — 사용자 root 운영 가능·공식 Spark 업데이트 우선
+
+[실제·방법](../../design/spark-official-update-compatibility-v0629.md)/[증거](../../evidence/spark-official-update-compatibility-v0629-2026-10-14.json). 사용자가root/6.11/GB10/580.95를 직접 확인·관리자 명령을 대신 실행한다. agent SSH의sudo cache 공유나 자격/NOPASSWD 요구·기존RO helper remount는 하지 않는다. 현재DGX OS7.2.3/GUIactive·driver/library580일치·ARMABI일치이며 official문서는OS7.5/driver580.159/kernel6.17·Dashboard우선/CLI대안이다. generic610 강제 교체안은 과거 준비 이력으로 보존한다.
+
+latest metadata 갱신/모의계획은 사용자root 요청·실제설치/firmware/reboot0다. cached계획은현재factorymodule제거·570 Inst/2 Remv/570 Conf이고 기존 backup만으로 실제 root/boot 원복 수용을 주장하지 않는다. 다음 원문key/quarantine·실제factory원복·현재Rancher/Longhorn/현장복구를 갖춘 공식 유지보수 → 새boot/source 현재성·API/ABI/ALL/runtime 재검증 → 실제P1/기존 비영정산 → 같은P2/P3/RC·전수다. Unknown180/예약·DB/PVC/원문키/과거서명·35DB 보존·첫 배포판 미완료다.
+
+## v0.628 이력 — S1 원문 보존·종료 metadata 보정/실제 root 미확보
 
 [보정·영향](../../design/native-closure-prepared-journal-v0628.md)/[증거](../../evidence/native-closure-prepared-journal-v0628-2026-10-13.json). 이미 준비한 S1의 정상 terminal은 준비true/무효과false이며 FD 종료/미시작을 과거 journal 부재로 바꾸지 않는다. local 실제 원문 hash·재시작 거절/pipe·packet/current 회귀159pass/new5·전체0다. 실제 제품616/source b401f05/TLS/Ready4/Unknown180/DB/PVC/Secret 유지·보정 native 미공급·키/epoch/OS/GPU/회계 변경0이다.
 

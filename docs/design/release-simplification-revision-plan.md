@@ -1,6 +1,10 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
-## v0.628 현재 적용 — 복구 표현 결함만 보정·권위/회계 확대 없음
+## v0.629 현재 적용 — 호환성 원인 분리·범용610 대신 Spark 공식 경로
+
+[실제/수정방향](spark-official-update-compatibility-v0629.md)/[증거](../evidence/spark-official-update-compatibility-v0629-2026-10-14.json). 사용자 이의에 따라 ARMABI/library/kernel/mode를 실제 분리검사했다. ABI 일치·580 부분모드성공/ALL 오류·exact580헤더의ALL부재 및 공식 Spark 최신driver580.159를 확인해 generic610 강제 교체를 기본에서 제외했다. 원인을 GPU고장/AMD로 단정하지 않으며 공식 업데이트만의ALL해결 보장0다. 새 상태권위/회계기/guard완화·단순부분목록 합성0·source1589/새pytest0·제품/Unknown 유지다. 사용자root의 latest apt 계획 → 원문key·quarantine/실제factory원복/관리·스토리지 → 공식 유지보수/새boot API·ABI·ALL/독립recovery → 실제P1/기존비영정산 → 같은P2/P3/RC·전수다. 승인 반복질의/RO우회/선택확대0·첫 배포판 미완료다.
+
+## v0.628 이력 적용 — 복구 표현 결함만 보정·권위/회계 확대 없음
 
 [결함·검증](native-closure-prepared-journal-v0628.md)/[증거](../evidence/native-closure-prepared-journal-v0628-2026-10-13.json). 외부 root 경로가 막힌 동안 독립적인 필수 종료 표현 결함을 보정했다. S1 준비 후 frontend 미시작을 무효과로 표시하지 않고 기존 runtime 시도/false authority/원문 보존을 유지한다. 새 guardian/프로필/회계기/권한0·관련159pass/new5·source3변경/1586보존·실제 제품616/Unknown180 유지·actual OS/GPU0다. 기존 SSH sudo는 여전히 password required·RO 우회0다. 다음 실제 root/원복/원문key → 검토된 actual maintenance/ALL/native/독립 recovery → P1 GPU/기존 비영 정산 → 같은 P2/P3/RC·전수다. 마친 백업/공급/RBAC 반복·선택 확대0·첫 배포판 미완료다.
 

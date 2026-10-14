@@ -2,6 +2,8 @@
 
 ## 현재 상태
 
+[v0.629](docs/design/spark-official-update-compatibility-v0629.md): 실제580 library/kernel·ARM ABI 일치·부분모드성공/ALL 오류와 exact SDK를 확인했다. Spark 공식 안내도580.159이므로 generic610 강제 교체 대신 공식 Dashboard/CLI 경로를 따른다. 최신 apt 목록/모의계획은 사용자root 실행 요청·실제 설치/GUI/firmware/reboot/GPU0·source1589/새pytest0/전체0·제품/Rancher4/Unknown180 보존이다. 다음 최신계획·실제원복/원문key/관리·스토리지 → 공식 유지보수/새boot 실제API/ALL·독립recovery → P1 GPU/기존 비영 정산 → 같은P2/P3/RC·전수·첫 배포판 미완료다.
+
 [v0.628](docs/design/native-closure-prepared-journal-v0628.md): S1 준비 후 frontend 미시작을 무효과로 표시하던 terminal 응답을 보정했다. 기존 runtime 시도/false authority·원문/재시작 거절 유지·관련159 수집/실행/통과/new5·전체0다. 실제 제품616/Ready4/Unknown180 유지·보정 native 미공급·OS/GPU/회계 변경0다. Spark sudo는 여전히 password required이며 실제 root 경로 → 검토 maintenance/ALL/native/독립 recovery → P1 GPU/기존 비영 정산 → 같은 P2/P3/RC·전수가 남는다. 첫 배포판 미완료다.
 
 [v0.627](docs/design/pilot-maintenance-database-restore-v0627.md): 승인된 실제 pilot DB readonly 백업·새 `/tmp` PG 격리 복원 완료다. schema062/기존 회계 대조/후보 재검증·Unknown180 유지·PG 정리·관련17 수집/실행/통과다. 제품/Rancher4/DB/PVC/Secret·source1589/보호자료 보존·이번 전체0이다. 실제 사용량0·운영 ACL/역할/RPO/RTO/GPU/첫 배포판은 미완료다. 다음 원문/key 보존·root 실행/실제 원복 → 검토된 same-node maintenance/P1 → 같은 P2/P3/RC·전수다.
