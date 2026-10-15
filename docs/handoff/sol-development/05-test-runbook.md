@@ -1,6 +1,14 @@
 # 05 — 개발·시험·빌드·증거 기록 실행 안내
 
-## v0.637 현재 — 단회 스케줄링 원복·양 노드 RW 복구·관련93pass
+## v0.638 현재 — Spark580 RM 관측 후보 실제 성공·관련140pass
+
+[계약·실제 관측·잔여](../../design/spark-rm-client-probe-v0638.md)/[증거](../../evidence/spark-rm-client-probe-v0638-2026-10-16.json). 공식580.178.04 RM ABI의 별도 진단 profile을 구현하고 같은 새boot GB10에서 사용자 client7개/비영 memory row3개·own metadata session 정리 성공을 확인했다. internal/kernel client는 제외되므로 전역 GPU 무활동·반환/fence/기존 ALL inventory로 승격하지 않는다. 기존 root/hostPID·RO helper와 정상 GPU FD만 사용·새 CAP/RBAC/mount/상주 observer·회계기0이다.
+
+관련4파일 **140 수집/실행/통과·신규40**, collection/JUnit exact·source1593/기존1591 SHA 불변·전체0·새 /tmp PG만 사용·35DB 보존이다. 초기102pass/38setup error 두 실행은 private runner의 umask077 상속으로 기존 rootfs0755가0700이 된 문제였다. 기존 fixture만077 실패/022 성공 재현 후 시험 자식만022로 지정·보안/제품/기존 TEST 변경0·예비/분리 통과 중복 합산0이다. 로컬/실제ARM ABI assertion24개씩은 pytest에 더하지 않는다. 후속 volume6 RW각2/Rancher4/원래DB Ready·목표3의 degraded 유지다.
+
+다음 **P1-O3/R2**는 명시적 RM profile→retained-original kernel/current·기존 독립 release-source 통합과 실패/경쟁/재시작·새boot 전향적 source 신원 검증이다. 아직 물리 반환/실제 사용자 GPU/기존 비영 정산/멀티노드 수용은 미완료·oldGap/Unknown180 보존이다. 이어 같은 설치 P2 공식 API/CLI/worker·offline/TLS/분리 역할/복구→P3 runbook/RC·고정 source 전수다. 추가 OS 강제교체·선택 확대 없이 첫 배포판은 아직 미완료다.
+
+## v0.637 이력 — 단회 스케줄링 원복·양 노드 RW 복구·관련93pass
 
 [계약·실제 복구·잔여](../../design/spark-scheduling-storage-recovery-v0637.md)/[증거](../../evidence/spark-scheduling-storage-recovery-v0637-2026-10-16.json). 기존 승인 Spark 유지보수에서 새boot/Ready·현재 권한·대기/active GPU0·원래 spec을 재검사하고 server dry-run/불변 intent/UID·RV·boot·old-value CAS로 unschedulable만 true→false 원복했다. controller의 instance-manager running→WO→**volume6 모두 WS1/Spark RW각1 복구·후속 GET 유지**를 확인했다. 목표3/실제2로 degraded는 기존대로 남으며 HA/RPO-RTO 수용은 아니다. Longhorn 설정/수동 replica/DB/회계/Unknown 변경0이다.
 
