@@ -1,6 +1,12 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
-## v0.635 현재 — refresh no-op 해석 정정·실제 firmware3 대상 확인
+## v0.636 현재 — 새boot/firmware3 성공·저장소 복제/ALL 잔여
+
+[실제 진단·다음 티켓](spark-new-boot-acceptance-v0636.md)/[증거](../evidence/spark-new-boot-acceptance-v0636-2026-10-15.json). 같은 Spark UID/새boot740756ad·kernel7.0-1019/driver580.178/RKE2 active·fwupd 현재버전/이력 EC/SoC/USB-C PD 목표3개 일치·Success/error없음을 확인했다. Rancher Ready4/원래 WS1 관리 UID·DB UID/Ready·양 nodeReady다. OS/firmware 재부팅 확인은 완료지만 첫 배포판/GPU 수용은 아니다.
+
+**현재 Longhorn6은 WS1 RW각1/단일 copy·degraded이며 Spark replica CR0이다.** Longhorn node/disk Ready이나 cordon으로 instance-manager가 Unschedulable/error임을 확인·자동 uncordon/설정변경0이다. 새boot NVML 비특권 uid1000 조회는 mode0/1/2 성공·ALL3/invalid4 오류2로 ALL 미해결·부분합성/반환권위0이다. 다음 P1-O3/R2는 저장소 복제 복구/현재성·GPU 위험격리/스케줄링 원복 범위 확인과580 관측/적격독립 recovery 계약·시험→실제P1 GPU/기존 비영 정산/다중노드→동일P2/P3/RC·전수다. source1589/35DB/Unknown 보존·이번 agent RO only·새pytest 수집/실행/통과0/0/0·전체0다.
+
+## v0.635 이력 — refresh no-op 해석 정정·실제 firmware3 대상 확인
 
 [원인·실제 후보·다음 명령](spark-firmware-target-review-v0635.md)/[증거](../evidence/spark-firmware-target-review-v0635-2026-10-15.json). metadata 최신 안내는 firmware 최신이 아니다. fwupd2.0.20의 refresh NOTHING_TO_DO/nonzero로 이전 안내의 && 뒤 조회가 건너뛰어진다. 별도 GET/JSON exit0에서 EC→0x03000508·SoC→0x02009b0b·USB-C PD→0x00000516, stable LVFS/trusted metadata·signed-payload/require-ac/needs-reboot를 확인했다. CAB 검증/실제 설치·새boot 완료는 아니다. v634 cached 업데이트 없음은 당시 이력이며 새 cluster/DB 수용 주장은 없다.
 

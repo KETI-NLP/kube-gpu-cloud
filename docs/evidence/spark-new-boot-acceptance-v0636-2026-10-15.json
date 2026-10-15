@@ -1,0 +1,328 @@
+{
+  "version": "v0.636",
+  "schema": "062",
+  "baseline_commit": "768fd06",
+  "evidence_level": "Actual new boot/firmware/current host-Kubernetes and read-only NVML diagnostics. NOT complete storage recovery/GPU allocation/fence/release/first release.",
+  "observed_at": "2026-10-15T10:39:22.336428+00:00",
+  "boot": {
+    "old": "9758d236-4d56-4166-a689-39c9b4e8f1f4",
+    "new": "740756ad-e5bb-4547-8f43-85c3dba85604",
+    "kernel": "7.0.0-1019-nvidia",
+    "SSH_and_same_node_UID_Kubernetes_agree": true,
+    "driver": "580.178.04",
+    "RKE2_active": true,
+    "dpkg_audit_empty": true,
+    "dependency_check_exit": 0
+  },
+  "firmware_current_and_history": [
+    {
+      "device_id": "8c948e1db381648c8893897e4d09b7b153309991",
+      "name": "Embedded Controller",
+      "current": "0x03000508",
+      "target": "0x03000508",
+      "state": "Success",
+      "state_code": 2,
+      "error": null
+    },
+    {
+      "device_id": "0681fd3882fb4fdca996e412ec249365f6e85838",
+      "name": "UEFI Device Firmware",
+      "current": "0x02009b0b",
+      "target": "0x02009b0b",
+      "state": "Success",
+      "state_code": 2,
+      "error": null
+    },
+    {
+      "device_id": "a6c6b7f79c96a1cc84d9612d804675e0c3d879c4",
+      "name": "UEFI Device Firmware",
+      "current": "0x00000516",
+      "target": "0x00000516",
+      "state": "Success",
+      "state_code": 2,
+      "error": null
+    }
+  ],
+  "no_update_candidates_current_metadata": true,
+  "management": {
+    "Rancher_Ready": 4,
+    "original_WS1_management_UID_Ready": true,
+    "DB_original_UID_Ready_WS1": true,
+    "both_nodes_Ready": true,
+    "Spark_cordoned": true,
+    "WS1_boot_and_uncordoned_preserved": true
+  },
+  "storage": {
+    "volumes": 6,
+    "robustness": "degraded",
+    "current_RW_per_volume": 1,
+    "current_RW_node": "workstation1",
+    "Spark_replica_CR_count": 0,
+    "WS1_single_copy_risk": true,
+    "Longhorn_Spark_node_and_disk_Ready": true,
+    "instance_manager_error_and_Unschedulable_due_cordon": true,
+    "complete_replica_creation_deletion_causality_not_diagnosed": true,
+    "old_multipath_dmcrypt_conditions_not_new_kernel_cause_proof": true,
+    "HA_RPO_RTO_or_complete_data_recovery_accepted": false
+  },
+  "NVML": {
+    "boot": "740756ad-e5bb-4547-8f43-85c3dba85604",
+    "uid": 1000,
+    "machine": "aarch64",
+    "library": "/usr/lib/aarch64-linux-gnu/libnvidia-ml.so.580.178.04",
+    "library_sha256": "7370807084c21b4a71a8a3b8a4877547975800c1ef1a933b31b3e0ed9e01c53b",
+    "driver": "580.178.04",
+    "NVML": "13.580.178.04",
+    "Process_size": 32,
+    "Detail_size": 24,
+    "devices": [
+      {
+        "index": 0,
+        "queries": [
+          {
+            "mode": 0,
+            "return_code": 0,
+            "error_string": "Success",
+            "input_version": 16777240,
+            "process_count": 0
+          },
+          {
+            "mode": 1,
+            "return_code": 0,
+            "error_string": "Success",
+            "input_version": 16777240,
+            "process_count": 2
+          },
+          {
+            "mode": 2,
+            "return_code": 0,
+            "error_string": "Success",
+            "input_version": 16777240,
+            "process_count": 0
+          },
+          {
+            "mode": 3,
+            "return_code": 2,
+            "error_string": "Invalid Argument",
+            "input_version": 16777240
+          },
+          {
+            "mode": 4,
+            "return_code": 2,
+            "error_string": "Invalid Argument",
+            "input_version": 16777240
+          }
+        ],
+        "complete_inventory_or_authority": false
+      }
+    ],
+    "init": 0,
+    "shutdown": 0,
+    "read_only": true,
+    "authority": false
+  },
+  "diagnostic_scope": {
+    "SSH_uid": 1000,
+    "root_test": false,
+    "GPU_workload_allocation": false,
+    "partial_union_or_complete_inventory_authority": false,
+    "ALL3_still_invalid_argument": true,
+    "automatic_normal_receipt_transfer_to_new_boot": false
+  },
+  "preservation": {
+    "prior_evidence": {
+      "path": "docs/evidence/spark-firmware-target-review-v0635-2026-10-15.json",
+      "sha256": "1caa15efb84fe8c02af2fd23b67e960344d76737afed8f16a7f52e5fee19fbf9"
+    },
+    "transitive_history_checked": 106,
+    "prior_private_files_checked": 38,
+    "source_manifest": "/tmp/gp628.V2f6INzw/final-related-source-after.json",
+    "source_files_unchanged": 1589,
+    "SQL001_062_lock_original11_frozen_native_signed_and_DBdump_preserved": true,
+    "DB35_touched": false,
+    "Unknown180_released": false
+  },
+  "tests": {
+    "pytest_collected": 0,
+    "pytest_executed": 0,
+    "pytest_passed": 0,
+    "full_collection": 0,
+    "full_execution": 0,
+    "past_159_not_added": true
+  },
+  "agent_mutations": {
+    "host_cluster_storage_firmware_DB_accounting": 0,
+    "automatic_uncordon": false
+  },
+  "verification": [
+    {
+      "command": [
+        "/tmp/gp374.rfGGli80/devsafe/bin/python",
+        "-B",
+        "scripts/check_design.py"
+      ],
+      "exit_code": 0
+    },
+    {
+      "command": [
+        "/tmp/gp374.rfGGli80/devsafe/bin/python",
+        "-B",
+        "scripts/openapi.py",
+        "--check"
+      ],
+      "exit_code": 0
+    },
+    {
+      "command": [
+        "/tmp/gp374.rfGGli80/devsafe/bin/python",
+        "-B",
+        "scripts/runtime_cri_proto.py",
+        "--check"
+      ],
+      "exit_code": 0
+    },
+    {
+      "command": [
+        "git",
+        "diff",
+        "--check"
+      ],
+      "exit_code": 0
+    },
+    {
+      "command": [
+        "git",
+        "diff",
+        "--exit-code",
+        "--",
+        "uv.lock",
+        "packages",
+        "scripts",
+        "tests",
+        "docs/handoff/gpu-cluster-research",
+        "docs/handoff/sol-development/baseline.json",
+        "docs/handoff/sol-development/08-baseline-index.md"
+      ],
+      "exit_code": 0
+    }
+  ],
+  "private_references": [
+    {
+      "path": "/tmp/gp636.joIgXzvk/cluster.json",
+      "bytes": 7889,
+      "sha256": "2b2aaf3db885f5c0bc11a9159346095f61cb09e22cc10de6245bda1e14705bc0"
+    },
+    {
+      "path": "/tmp/gp636.joIgXzvk/cluster.py",
+      "bytes": 4168,
+      "sha256": "d8fd0494ea03e6c720ea00a488406e32dfb296c68f932e9c6764d1a0113cc2e5"
+    },
+    {
+      "path": "/tmp/gp636.joIgXzvk/host.json",
+      "bytes": 71773,
+      "sha256": "41e7a9b63c32fbbe9757937f53cb1a5002cbb3b516b52bd918cd097dfa062f94"
+    },
+    {
+      "path": "/tmp/gp636.joIgXzvk/host.py",
+      "bytes": 3660,
+      "sha256": "a7dbdbc7ac592f1defa51ce200dc18f317efd42cefcd7a2072ae0bd6ca842336"
+    },
+    {
+      "path": "/tmp/gp636.joIgXzvk/host.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/tmp/gp636.joIgXzvk/host.stdout",
+      "bytes": 71092,
+      "sha256": "ba31f3c3ea138e56f7a429dc01d1f9d744d0718439a3882453de454a1221ddfb"
+    },
+    {
+      "path": "/tmp/gp636.joIgXzvk/proof.py",
+      "bytes": 6496,
+      "sha256": "c5a7d9cb6c99c7394ab4c0f7f9c96842b689384f98866cca19df9eae8707a973"
+    },
+    {
+      "path": "/tmp/gp636.joIgXzvk/sealed.py",
+      "bytes": 633,
+      "sha256": "2137eff9d5320eaeced04eafcecb499551837bf069e6f566c411177b0d7aced4"
+    },
+    {
+      "path": "/tmp/gp636.joIgXzvk/static-0.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/tmp/gp636.joIgXzvk/static-0.stdout",
+      "bytes": 91,
+      "sha256": "ca9d4c7095de9ac41db844687ce88c5a5368c70e74aab961e432c5c250bce2e7"
+    },
+    {
+      "path": "/tmp/gp636.joIgXzvk/static-1.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/tmp/gp636.joIgXzvk/static-1.stdout",
+      "bytes": 26,
+      "sha256": "a86d57dc7bcba437e158462495a7bc9a47619d8b157469c5b1c1174f27b27e51"
+    },
+    {
+      "path": "/tmp/gp636.joIgXzvk/static-2.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/tmp/gp636.joIgXzvk/static-2.stdout",
+      "bytes": 54,
+      "sha256": "66658a836e6d89616df149533ca6b700704e6e22abf6adda0b620df63cd50fcd"
+    },
+    {
+      "path": "/tmp/gp636.joIgXzvk/static-3.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/tmp/gp636.joIgXzvk/static-3.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/tmp/gp636.joIgXzvk/static-4.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/tmp/gp636.joIgXzvk/static-4.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/tmp/gp636.joIgXzvk/static-result.json",
+      "bytes": 895,
+      "sha256": "504e9de3ebe0639de08f7ca664538aee46eb7fe2db5d74962918abfc026f15fd"
+    },
+    {
+      "path": "/tmp/gp636.joIgXzvk/static.py",
+      "bytes": 201,
+      "sha256": "b893f73793d946f29aa3caa433ebb0eae3bf0fce24e850b6cdaa0d71c9cbf0ba"
+    },
+    {
+      "path": "/tmp/gp636.joIgXzvk/storage.json",
+      "bytes": 37185,
+      "sha256": "19032365d398defd00891d6f5b472f275f5e1dbfdb29b11c3ce1dc515caed9f9"
+    },
+    {
+      "path": "/tmp/gp636.joIgXzvk/storage.py",
+      "bytes": 2953,
+      "sha256": "75c9d9a99c1d6733c4f3f408ad245b7fd41b17ae7972903cbbd38823394b346c"
+    }
+  ],
+  "official_enum_source": "https://github.com/fwupd/fwupd/blob/2.0.20/libfwupd/fwupd-enums.h",
+  "remaining": [
+    "Address current WS1-only storage copy risk with reviewed scheduling restoration/GPU risk scope and current CAS; verify live replica recovery.",
+    "580-compatible observation/qualified independent recovery contract and failure/concurrency/restart tests; actual P1 GPU/NRI/raw/headACK/current/qualified return/existing central nonzero accounting/multinode.",
+    "Same-install P2/P3/RC/fixed-source full regression."
+  ],
+  "first_release_complete": false
+}
