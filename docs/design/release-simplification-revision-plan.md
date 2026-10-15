@@ -1,6 +1,12 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
-## v0.636 현재 — 새boot/firmware3 성공·저장소 복제/ALL 잔여
+## v0.637 현재 — 단회 스케줄링 원복·양 노드 RW 복구·관련93pass
+
+[계약·실제 복구·잔여](spark-scheduling-storage-recovery-v0637.md)/[증거](../evidence/spark-scheduling-storage-recovery-v0637-2026-10-16.json). 기존 승인 Spark 유지보수에서 새boot/Ready·현재 권한·대기/active GPU0·원래 spec을 재검사하고 server dry-run/불변 intent/UID·RV·boot·old-value CAS로 unschedulable만 true→false 원복했다. controller의 instance-manager running→WO→**volume6 모두 WS1/Spark RW각1 복구·후속 GET 유지**를 확인했다. 목표3/실제2로 degraded는 기존대로 남으며 HA/RPO-RTO 수용은 아니다. Longhorn 설정/수동 replica/DB/회계/Unknown 변경0이다.
+
+false 생략·표준 taint timeAdded 처리를 순수 저장소 계약으로 추가·기존 custom taint/spec/Ready/신원/현재성·no-resend 유지다. 관련3파일 **93 수집/실행/통과·신규32**, collection/JUnit exact·source1591/기존1589 SHA 불변·전체0·35DB 보존이다. actual retained patch/응답/GET 대조는 추가 PATCH0이며 새CLI 실행/물리 권위가 아니다. 다음 P1-O3/R2는580 ALL 호환 관측/적격 독립 recovery 계약·구현·시험과 새boot 전향적 신원 검증→실제P1 GPU/기존 비영 정산/다중노드→동일P2/P3/RC·전수다. 첫 배포판 미완료·oldGap/Unknown180 보존이다.
+
+## v0.636 이력 — 새boot/firmware3 성공·저장소 복제/ALL 잔여
 
 [실제 진단·다음 티켓](spark-new-boot-acceptance-v0636.md)/[증거](../evidence/spark-new-boot-acceptance-v0636-2026-10-15.json). 같은 Spark UID/새boot740756ad·kernel7.0-1019/driver580.178/RKE2 active·fwupd 현재버전/이력 EC/SoC/USB-C PD 목표3개 일치·Success/error없음을 확인했다. Rancher Ready4/원래 WS1 관리 UID·DB UID/Ready·양 nodeReady다. OS/firmware 재부팅 확인은 완료지만 첫 배포판/GPU 수용은 아니다.
 

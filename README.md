@@ -2,6 +2,8 @@
 
 ## 현재 상태
 
+[v0.637](docs/design/spark-scheduling-storage-recovery-v0637.md): 승인된 Spark 유지보수에서 current/단회 UID·RV·boot CAS로 원래 스케줄링 상태를 복구했다. Longhorn volume6 모두 WS1/Spark RW각1로 복구·후속 유지·목표3/실제2의 degraded 표시는 남는다. taint/timeAdded·false 생략·경쟁/응답 유실/재시작 계약을 재사용 코드로 추가·관련93 수집/실행/통과/new32·source1591/기존1589 불변·전체0이다. 다음580 ALL 관측/독립 recovery 구현·시험→실제P1 GPU/기존 정산→같은P2/P3/RC·전수·첫 배포판 미완료·아래 v636 이하는 이력이다.
+
 [v0.636](docs/design/spark-new-boot-acceptance-v0636.md): 실제 새boot/kernel7.0-1019/driver580.178·firmware3 목표버전/Success·Rancher4/DB/양 nodeReady를 확인했다. 다만 Longhorn6은 WS1 RW각1만 연결·Spark cordon/instance-manager Unschedulable·새boot ALL3 오류2가 남는다. 다음 저장소 복제복구/현재성·GPU 위험격리와580 관측/독립 recovery 계약·시험→실제P1/기존 정산→같은P2/P3/RC·전수다. agent 이번 RO·새pytest/전수0·첫 배포판 미완료·아래 v635 이하는 이력이다.
 
 [v0.635](docs/design/spark-firmware-target-review-v0635.md): metadata 최신 안내와 firmware 최신을 구분·이전 && 조회 생략을 정정했다. 실제 별도 GET에서 NVIDIA EC/SoC/USB-C PD 업데이트3개를 확인했다. 다음 승인된 사용자 `sudo fwupdmgr upgrade`→정상 완료 후 reboot→새boot/실제GPU/기존 정산 검증이다. firmware 설치/새boot 결과 미입력·새pytest/전체0·첫 배포판 미완료·아래 v634 이하는 이력이다.

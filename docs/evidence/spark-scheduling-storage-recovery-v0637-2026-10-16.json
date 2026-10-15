@@ -1,0 +1,702 @@
+{
+  "version": "v0.637",
+  "schema": "062",
+  "baseline_commit": "0c7e60b",
+  "evidence_level": "Actual single Spark maintenance scheduling restoration and volume6 two-node RW recovery; local pure repository contract/tests. NOT GPU allocation/fence/release/nonzero accounting/full release or full RPO/RTO acceptance.",
+  "authorization": {
+    "existing_explicit_isolated_Spark_OS_driver_firmware_reboot_maintenance": true,
+    "restore_original_premaintenance_unschedulable_false": true,
+    "impact_enables_scheduler_placements_announced": true,
+    "pending_unbound_GPU_and_active_Spark_GPU_before_effect": 0,
+    "new_privilege_RBAC_or_sensitive_destination": false
+  },
+  "actual_scheduling_restore": {
+    "node": "spark-6bd6",
+    "node_uid": "3b7cf6ae-2634-45f6-9296-55f72f24035e",
+    "new_boot": "740756ad-e5bb-4547-8f43-85c3dba85604",
+    "before_unschedulable": true,
+    "after_unschedulable": false,
+    "current_identity_permission_Rancher_DB_rechecked": true,
+    "server_dry_run": true,
+    "exclusive_intent": true,
+    "patch": [
+      {
+        "op": "test",
+        "path": "/metadata/uid",
+        "value": "3b7cf6ae-2634-45f6-9296-55f72f24035e"
+      },
+      {
+        "op": "test",
+        "path": "/metadata/resourceVersion",
+        "value": "44343342"
+      },
+      {
+        "op": "test",
+        "path": "/status/nodeInfo/bootID",
+        "value": "740756ad-e5bb-4547-8f43-85c3dba85604"
+      },
+      {
+        "op": "test",
+        "path": "/spec/unschedulable",
+        "value": true
+      },
+      {
+        "op": "replace",
+        "path": "/spec/unschedulable",
+        "value": false
+      }
+    ],
+    "single_live_patch": 1,
+    "unknown_response_policy": "GET-only no resend",
+    "only_spec_unschedulable_changed": true,
+    "derived_standard_cordon_taint_handled_by_controller": true,
+    "no_other_node_or_Longhorn_setting_replica_manual_DB_accounting_change": true
+  },
+  "actual_storage_recovery": {
+    "observations": 6,
+    "WO_then_RW_observed": true,
+    "first_all_six_RW_at": "2026-10-15T20:17:11.421635+00:00",
+    "followup_all_six_RW_at": "2026-10-15T20:18:54.351656+00:00",
+    "volume6_each_one_RW_on_WS1_and_Spark": true,
+    "original_WS1_engine_UIDs_preserved": true,
+    "instance_manager_running": true,
+    "desired_replica_count": 3,
+    "actual_RW_count_each": 2,
+    "all_six_still_degraded": true,
+    "Rancher_Ready": 4,
+    "DB_original_UID_Ready_WS1": true,
+    "complete_data_consistency_HA_RPO_RTO_or_firmware_rollback_accepted": false,
+    "engines": [
+      {
+        "metadata": {
+          "name": "pvc-05d86de1-6790-49ac-bda7-b3543f64aa3c-e-0",
+          "namespace": "longhorn-system",
+          "resourceVersion": "44344958",
+          "uid": "bc1eabbb-f4d6-4fc1-b50c-3521e2cfe8d7"
+        },
+        "node": "workstation1",
+        "replicas": [
+          {
+            "failed": "",
+            "metadata": {
+              "name": "pvc-05d86de1-6790-49ac-bda7-b3543f64aa3c-r-4aa5b184",
+              "namespace": "longhorn-system",
+              "resourceVersion": "41389567",
+              "uid": "b2738f4d-d327-44ba-b230-a663a55cad67"
+            },
+            "mode": "RW",
+            "node": "workstation1",
+            "state": "running",
+            "volume": "pvc-05d86de1-6790-49ac-bda7-b3543f64aa3c"
+          },
+          {
+            "failed": "",
+            "metadata": {
+              "name": "pvc-05d86de1-6790-49ac-bda7-b3543f64aa3c-r-58c41fbb",
+              "namespace": "longhorn-system",
+              "resourceVersion": "44344961",
+              "uid": "a7034357-7cc9-45dc-a21b-361a22b02e3a"
+            },
+            "mode": "RW",
+            "node": "spark-6bd6",
+            "state": "running",
+            "volume": "pvc-05d86de1-6790-49ac-bda7-b3543f64aa3c"
+          }
+        ],
+        "state": "running",
+        "volume": "pvc-05d86de1-6790-49ac-bda7-b3543f64aa3c"
+      },
+      {
+        "metadata": {
+          "name": "pvc-0ddfd434-f828-4dc3-b3f1-81c31d698e2f-e-0",
+          "namespace": "longhorn-system",
+          "resourceVersion": "44345006",
+          "uid": "fc5d141e-352a-40bd-8ef6-a668b9492bba"
+        },
+        "node": "workstation1",
+        "replicas": [
+          {
+            "failed": "",
+            "metadata": {
+              "name": "pvc-0ddfd434-f828-4dc3-b3f1-81c31d698e2f-r-bf59a435",
+              "namespace": "longhorn-system",
+              "resourceVersion": "33915904",
+              "uid": "ea84d709-54fb-411d-bdca-723850b06274"
+            },
+            "mode": "RW",
+            "node": "workstation1",
+            "state": "running",
+            "volume": "pvc-0ddfd434-f828-4dc3-b3f1-81c31d698e2f"
+          },
+          {
+            "failed": "",
+            "metadata": {
+              "name": "pvc-0ddfd434-f828-4dc3-b3f1-81c31d698e2f-r-f8ae29a4",
+              "namespace": "longhorn-system",
+              "resourceVersion": "44345008",
+              "uid": "94c90889-fd46-4ad1-803a-ef7168371de2"
+            },
+            "mode": "RW",
+            "node": "spark-6bd6",
+            "state": "running",
+            "volume": "pvc-0ddfd434-f828-4dc3-b3f1-81c31d698e2f"
+          }
+        ],
+        "state": "running",
+        "volume": "pvc-0ddfd434-f828-4dc3-b3f1-81c31d698e2f"
+      },
+      {
+        "metadata": {
+          "name": "pvc-3bbad068-865c-4608-aec5-fec21c086ab2-e-0",
+          "namespace": "longhorn-system",
+          "resourceVersion": "44345475",
+          "uid": "bc186db0-b604-4103-84a9-19bf6a4bc434"
+        },
+        "node": "workstation1",
+        "replicas": [
+          {
+            "failed": "",
+            "metadata": {
+              "name": "pvc-3bbad068-865c-4608-aec5-fec21c086ab2-r-6a660423",
+              "namespace": "longhorn-system",
+              "resourceVersion": "30680923",
+              "uid": "2654ff0e-f018-4c6d-aaea-4a5761373029"
+            },
+            "mode": "RW",
+            "node": "workstation1",
+            "state": "running",
+            "volume": "pvc-3bbad068-865c-4608-aec5-fec21c086ab2"
+          },
+          {
+            "failed": "",
+            "metadata": {
+              "name": "pvc-3bbad068-865c-4608-aec5-fec21c086ab2-r-a5c82147",
+              "namespace": "longhorn-system",
+              "resourceVersion": "44345478",
+              "uid": "56342f86-01c2-434c-82de-667c6a6cf5ad"
+            },
+            "mode": "RW",
+            "node": "spark-6bd6",
+            "state": "running",
+            "volume": "pvc-3bbad068-865c-4608-aec5-fec21c086ab2"
+          }
+        ],
+        "state": "running",
+        "volume": "pvc-3bbad068-865c-4608-aec5-fec21c086ab2"
+      },
+      {
+        "metadata": {
+          "name": "pvc-bb330664-f5fd-4670-b190-2d0438810b2b-e-0",
+          "namespace": "longhorn-system",
+          "resourceVersion": "44345010",
+          "uid": "a2cce2b1-c7cb-4a36-b424-c1a3204904de"
+        },
+        "node": "workstation1",
+        "replicas": [
+          {
+            "failed": "",
+            "metadata": {
+              "name": "pvc-bb330664-f5fd-4670-b190-2d0438810b2b-r-03229529",
+              "namespace": "longhorn-system",
+              "resourceVersion": "38580656",
+              "uid": "a979b4f4-8332-4576-aecf-0a17c7e368bd"
+            },
+            "mode": "RW",
+            "node": "workstation1",
+            "state": "running",
+            "volume": "pvc-bb330664-f5fd-4670-b190-2d0438810b2b"
+          },
+          {
+            "failed": "",
+            "metadata": {
+              "name": "pvc-bb330664-f5fd-4670-b190-2d0438810b2b-r-f3ff87a0",
+              "namespace": "longhorn-system",
+              "resourceVersion": "44345016",
+              "uid": "cd2e78b3-bdb4-4234-a587-2f4cad4626bb"
+            },
+            "mode": "RW",
+            "node": "spark-6bd6",
+            "state": "running",
+            "volume": "pvc-bb330664-f5fd-4670-b190-2d0438810b2b"
+          }
+        ],
+        "state": "running",
+        "volume": "pvc-bb330664-f5fd-4670-b190-2d0438810b2b"
+      },
+      {
+        "metadata": {
+          "name": "pvc-c3e2a19d-8b9f-4758-83b5-c81b65e236b7-e-0",
+          "namespace": "longhorn-system",
+          "resourceVersion": "44345011",
+          "uid": "86650b59-ccb5-40ca-9aae-ee97dcfeb7e0"
+        },
+        "node": "workstation1",
+        "replicas": [
+          {
+            "failed": "",
+            "metadata": {
+              "name": "pvc-c3e2a19d-8b9f-4758-83b5-c81b65e236b7-r-8a68852d",
+              "namespace": "longhorn-system",
+              "resourceVersion": "41393967",
+              "uid": "d49ea989-5861-4fa9-8483-041144708ca0"
+            },
+            "mode": "RW",
+            "node": "workstation1",
+            "state": "running",
+            "volume": "pvc-c3e2a19d-8b9f-4758-83b5-c81b65e236b7"
+          },
+          {
+            "failed": "",
+            "metadata": {
+              "name": "pvc-c3e2a19d-8b9f-4758-83b5-c81b65e236b7-r-f842e6ed",
+              "namespace": "longhorn-system",
+              "resourceVersion": "44345017",
+              "uid": "30877a61-b858-480e-a9cc-c621dfa6a086"
+            },
+            "mode": "RW",
+            "node": "spark-6bd6",
+            "state": "running",
+            "volume": "pvc-c3e2a19d-8b9f-4758-83b5-c81b65e236b7"
+          }
+        ],
+        "state": "running",
+        "volume": "pvc-c3e2a19d-8b9f-4758-83b5-c81b65e236b7"
+      },
+      {
+        "metadata": {
+          "name": "pvc-f6b0fb99-1149-427b-9fb1-1523114bad11-e-0",
+          "namespace": "longhorn-system",
+          "resourceVersion": "44344982",
+          "uid": "fdd288c8-e805-4d5b-8a15-c88a6952ac18"
+        },
+        "node": "workstation1",
+        "replicas": [
+          {
+            "failed": "",
+            "metadata": {
+              "name": "pvc-f6b0fb99-1149-427b-9fb1-1523114bad11-r-9ffddb38",
+              "namespace": "longhorn-system",
+              "resourceVersion": "38589491",
+              "uid": "936f10d8-cfbc-4a9f-804f-af49b6c75925"
+            },
+            "mode": "RW",
+            "node": "workstation1",
+            "state": "running",
+            "volume": "pvc-f6b0fb99-1149-427b-9fb1-1523114bad11"
+          },
+          {
+            "failed": "",
+            "metadata": {
+              "name": "pvc-f6b0fb99-1149-427b-9fb1-1523114bad11-r-fd98c2e7",
+              "namespace": "longhorn-system",
+              "resourceVersion": "44344984",
+              "uid": "fdf2d14d-e7fe-44ea-95b8-dd82f612a61b"
+            },
+            "mode": "RW",
+            "node": "spark-6bd6",
+            "state": "running",
+            "volume": "pvc-f6b0fb99-1149-427b-9fb1-1523114bad11"
+          }
+        ],
+        "state": "running",
+        "volume": "pvc-f6b0fb99-1149-427b-9fb1-1523114bad11"
+      }
+    ]
+  },
+  "implementation": {
+    "new_files": [
+      "scripts/pilot_node_scheduling_restore.py",
+      "tests/test_pilot_node_scheduling_restore.py"
+    ],
+    "pure_contract_not_API_client_or_authority": true,
+    "false_omission_and_exact_cordon_timestamp_handled": true,
+    "custom_taints_other_spec_UID_boot_Ready_preserved": true,
+    "retained_actual_patch_and_reply_GET_match_repo_contract": true,
+    "repo_CLI_actual_execution_not_claimed": true
+  },
+  "diagnostic_failures": {
+    "all_before_final_patch_intent": true,
+    "actual_cluster_effects_from_these_failures": 0,
+    "failures": [
+      "Private inspect.py shadowed stdlib inspect during import; renamed current.py before any API effect.",
+      "Old strict shape rejected controller-added exact original cordon timeAdded; reviewed exact timestamp normalization only.",
+      "Server dry-run omitted false unschedulable; corrected bool default interpretation before intent/effect.",
+      "Private pinned loader returned text while hashing; binary=True corrected before intent/effect."
+    ],
+    "premature_readback_assertions_before_restore_success": 3,
+    "not_product_pytest_failures_or_cluster_restore_effect_failures": true,
+    "final_patch_after_exclusive_intent_sent_once": true,
+    "operation_not_retried_after_intent": true
+  },
+  "tests": {
+    "collected": 93,
+    "executed": 93,
+    "passed": 93,
+    "new_tests": 32,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "collection_JUnit_exact": true,
+    "source_files": 1591,
+    "prior_source_files_unchanged": 1589,
+    "DB35_or_live_DB_touched": false,
+    "full_collection": 0,
+    "full_execution": 0,
+    "warnings": 2,
+    "JUnit_seconds": 7.384
+  },
+  "extra_pure_checks": {
+    "passed": true,
+    "pure_checks": [
+      "standard timestamp normalized without mutation",
+      "changed/duplicate taints rejected",
+      "UID/RV/boot/old-value CAS patch exact",
+      "missing-false API serialization distinguished from false-like values",
+      "exclusive intent rejects restart/resend"
+    ],
+    "synthetic_only_not_physical": true,
+    "pytest_collected": 0,
+    "pytest_passed": 0
+  },
+  "preservation": {
+    "prior_evidence": {
+      "path": "docs/evidence/spark-new-boot-acceptance-v0636-2026-10-15.json",
+      "sha256": "750fb8b02abebb06a9ed2091d0f941059a7e676739e08a8d2b9c5c1d874d7649"
+    },
+    "transitive_history_checked": 107,
+    "prior_private_files_checked": 22,
+    "source_manifest": "/tmp/gp637.DUdwoOeK/test-source-after.json",
+    "source_files": 1591,
+    "old_source_files_SHA_unchanged": 1589,
+    "SQL001_062_lock_original11_frozen_native_signed_and_DBdump_preserved": true,
+    "DB35_touched": false,
+    "Unknown180_release": false
+  },
+  "product": {
+    "source": "b401f05373078344dc1640d1eb1176426221862b",
+    "pilot_image_version": "0.616",
+    "new_source_supply_or_GPU_acceptance": false
+  },
+  "verification": [
+    {
+      "command": [
+        "/tmp/gp374.rfGGli80/devsafe/bin/python",
+        "-B",
+        "scripts/check_design.py"
+      ],
+      "exit_code": 0
+    },
+    {
+      "command": [
+        "/tmp/gp374.rfGGli80/devsafe/bin/python",
+        "-B",
+        "scripts/openapi.py",
+        "--check"
+      ],
+      "exit_code": 0
+    },
+    {
+      "command": [
+        "/tmp/gp374.rfGGli80/devsafe/bin/python",
+        "-B",
+        "scripts/runtime_cri_proto.py",
+        "--check"
+      ],
+      "exit_code": 0
+    },
+    {
+      "command": [
+        ".venv/bin/ruff",
+        "check",
+        "scripts/pilot_node_scheduling_restore.py",
+        "tests/test_pilot_node_scheduling_restore.py"
+      ],
+      "exit_code": 0
+    },
+    {
+      "command": [
+        ".venv/bin/ruff",
+        "format",
+        "--check",
+        "scripts/pilot_node_scheduling_restore.py",
+        "tests/test_pilot_node_scheduling_restore.py"
+      ],
+      "exit_code": 0
+    },
+    {
+      "command": [
+        "git",
+        "diff",
+        "--check"
+      ],
+      "exit_code": 0
+    },
+    {
+      "command": [
+        "git",
+        "diff",
+        "--exit-code",
+        "--",
+        "uv.lock",
+        "packages",
+        "docs/handoff/gpu-cluster-research",
+        "docs/handoff/sol-development/baseline.json",
+        "docs/handoff/sol-development/08-baseline-index.md"
+      ],
+      "exit_code": 0
+    }
+  ],
+  "private_references": [
+    {
+      "path": "/tmp/gp637.DUdwoOeK/collection-terminal.json",
+      "bytes": 16,
+      "sha256": "124fd50cb6d223cdd18fedc166d00af7254199b6e6dedf9be82f71db87af6d01"
+    },
+    {
+      "path": "/tmp/gp637.DUdwoOeK/collection.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/tmp/gp637.DUdwoOeK/collection.stdout",
+      "bytes": 10675,
+      "sha256": "37dbcb885a7ec39e37301bf366fdb2d196aabfaabeac41f698e7c1f228d64236"
+    },
+    {
+      "path": "/tmp/gp637.DUdwoOeK/current.py",
+      "bytes": 2859,
+      "sha256": "04dbb1da4181147a6291ed459951d291902cd600eb49b016e0630c8f0f552ba4"
+    },
+    {
+      "path": "/tmp/gp637.DUdwoOeK/details.json",
+      "bytes": 22272,
+      "sha256": "14ae4ebb5bd6455c4a06591ee6f4c82b2e452220aad7dff84dbec57015494508"
+    },
+    {
+      "path": "/tmp/gp637.DUdwoOeK/details.py",
+      "bytes": 2219,
+      "sha256": "8807af2a41997db7054b2554df99ea99fd20fbc10e18a9c51f466002a940504c"
+    },
+    {
+      "path": "/tmp/gp637.DUdwoOeK/diagnostic-failures.json",
+      "bytes": 800,
+      "sha256": "500df8aada6235279f1856c8d17a3c1648b8fd920094cb6c7bf8abf6806b8b1d"
+    },
+    {
+      "path": "/tmp/gp637.DUdwoOeK/inspection.json",
+      "bytes": 36908,
+      "sha256": "5799986430e9068876dd647b4d14a4b87187d28314fdd8b2e011fb7bd4c7f5e9"
+    },
+    {
+      "path": "/tmp/gp637.DUdwoOeK/local-check.json",
+      "bytes": 392,
+      "sha256": "5838a840114e2007f23ebebbdf77c4a2ea4f5c2b1d7904c69f40ed90b46baa49"
+    },
+    {
+      "path": "/tmp/gp637.DUdwoOeK/local-check.py",
+      "bytes": 2993,
+      "sha256": "3df364a2ea08f19ad113b0f5933b2789f3a17123153f7bd8559700662d2963d2"
+    },
+    {
+      "path": "/tmp/gp637.DUdwoOeK/observation-1792095355417528032.json",
+      "bytes": 7001,
+      "sha256": "15da36ceef4605ce765260d2a71756f0ccf4bf2833abd6fa78c495f238a8f3ec"
+    },
+    {
+      "path": "/tmp/gp637.DUdwoOeK/observation-1792095396991151804.json",
+      "bytes": 8765,
+      "sha256": "1862996e6df28529f9dd12cc6284068e1111a56bdb97755bfeea89002436fa34"
+    },
+    {
+      "path": "/tmp/gp637.DUdwoOeK/observation-1792095408193007595.json",
+      "bytes": 8765,
+      "sha256": "75ed43b9a3e1611db5cd469c447a11ec8030e5170445682a01dad90f5dd0ff51"
+    },
+    {
+      "path": "/tmp/gp637.DUdwoOeK/observation-1792095419388568036.json",
+      "bytes": 8765,
+      "sha256": "f58984072c8015965b6990cc53388c6fa4b6ed063075aeb8990e0a44e6b30aff"
+    },
+    {
+      "path": "/tmp/gp637.DUdwoOeK/observation-1792095431421729112.json",
+      "bytes": 8764,
+      "sha256": "57d6ad64e72e1db69ea52095053b00ed15953a2a315d109c2d4f8a53807c777a"
+    },
+    {
+      "path": "/tmp/gp637.DUdwoOeK/observation-1792095534351718736.json",
+      "bytes": 8764,
+      "sha256": "e961e6c13a38278b0d1c7e242959ce23d26e782783ca96e402118a6fa85bc66f"
+    },
+    {
+      "path": "/tmp/gp637.DUdwoOeK/observe.py",
+      "bytes": 3493,
+      "sha256": "267f327a19debecb4c59dd131f9363b2b369ca9fcaf9bbf0f03caf8c8cbd9ef7"
+    },
+    {
+      "path": "/tmp/gp637.DUdwoOeK/proof.py",
+      "bytes": 6902,
+      "sha256": "e8a09c088f36806a86b2d22418d801708b07d888484c9327434a99825398adf6"
+    },
+    {
+      "path": "/tmp/gp637.DUdwoOeK/related-terminal.json",
+      "bytes": 16,
+      "sha256": "124fd50cb6d223cdd18fedc166d00af7254199b6e6dedf9be82f71db87af6d01"
+    },
+    {
+      "path": "/tmp/gp637.DUdwoOeK/related.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/tmp/gp637.DUdwoOeK/related.stdout",
+      "bytes": 1058,
+      "sha256": "c1be33eba6e5f6d8aefcdafd2148ce359146f26db124b93335ae3363ef18579e"
+    },
+    {
+      "path": "/tmp/gp637.DUdwoOeK/related.xml",
+      "bytes": 13760,
+      "sha256": "7af08df16c518dcdabd586a8f084909a447760589ff72de96b894bca248e935c"
+    },
+    {
+      "path": "/tmp/gp637.DUdwoOeK/repo-readback.json",
+      "bytes": 216,
+      "sha256": "3e347e93cb51f53916338a46255b07bf9a88dc45136ea5693f6e58b5f2bcf10f"
+    },
+    {
+      "path": "/tmp/gp637.DUdwoOeK/repo-readback.py",
+      "bytes": 1029,
+      "sha256": "e06037bd2dbf8d7efbb2a0074928734585d392381d1b32b6e2e900d7484d6ae9"
+    },
+    {
+      "path": "/tmp/gp637.DUdwoOeK/restore-intent.json",
+      "bytes": 49058,
+      "sha256": "64cb8d9bb2713deefbd0d75d0707ecac5bc3e3a0dc047aefc919409f2388ed0d"
+    },
+    {
+      "path": "/tmp/gp637.DUdwoOeK/restore-result.json",
+      "bytes": 48157,
+      "sha256": "82a9e9e03b44c90e219eaf9063230ce9e528f264d3efde6e85864020186e5b82"
+    },
+    {
+      "path": "/tmp/gp637.DUdwoOeK/restore.py",
+      "bytes": 5862,
+      "sha256": "e4268d4fb38cc0cf5338f96c3be8e3d485098056b5b9a07ca6ebf5efa6fe61e2"
+    },
+    {
+      "path": "/tmp/gp637.DUdwoOeK/sealed.py",
+      "bytes": 554,
+      "sha256": "c6fc997cda44a496afe73f20eafc40786045076543b9648f6525f84a6abf4a07"
+    },
+    {
+      "path": "/tmp/gp637.DUdwoOeK/static-0.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/tmp/gp637.DUdwoOeK/static-0.stdout",
+      "bytes": 91,
+      "sha256": "42a6fd1c698344a8dbc8d97445e7bba6d6c9a3a735bc58da2e50ddf0a06c1048"
+    },
+    {
+      "path": "/tmp/gp637.DUdwoOeK/static-1.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/tmp/gp637.DUdwoOeK/static-1.stdout",
+      "bytes": 26,
+      "sha256": "a86d57dc7bcba437e158462495a7bc9a47619d8b157469c5b1c1174f27b27e51"
+    },
+    {
+      "path": "/tmp/gp637.DUdwoOeK/static-2.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/tmp/gp637.DUdwoOeK/static-2.stdout",
+      "bytes": 54,
+      "sha256": "66658a836e6d89616df149533ca6b700704e6e22abf6adda0b620df63cd50fcd"
+    },
+    {
+      "path": "/tmp/gp637.DUdwoOeK/static-3.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/tmp/gp637.DUdwoOeK/static-3.stdout",
+      "bytes": 19,
+      "sha256": "82b3e6a6c090a57601d22943bd23fca9218d1031dbe5a7b754092f9a156b4f18"
+    },
+    {
+      "path": "/tmp/gp637.DUdwoOeK/static-4.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/tmp/gp637.DUdwoOeK/static-4.stdout",
+      "bytes": 26,
+      "sha256": "3bc53bf3e981a98a34a852e175bf9b77af841edea74fca595d9aedcbaf9a4938"
+    },
+    {
+      "path": "/tmp/gp637.DUdwoOeK/static-5.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/tmp/gp637.DUdwoOeK/static-5.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/tmp/gp637.DUdwoOeK/static-6.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/tmp/gp637.DUdwoOeK/static-6.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/tmp/gp637.DUdwoOeK/static-result.json",
+      "bytes": 1267,
+      "sha256": "87568a19b5773d010b0b278254aac37a6b75354c3fc743246fa231a080825705"
+    },
+    {
+      "path": "/tmp/gp637.DUdwoOeK/static.py",
+      "bytes": 1145,
+      "sha256": "8e94b169f475dca3344586f7645a9f932e3ea9e68224a2207c395dd8a2d9ea94"
+    },
+    {
+      "path": "/tmp/gp637.DUdwoOeK/test-result.json",
+      "bytes": 303,
+      "sha256": "0c24d0e0ba520b96427b6bcbd23483a6da3f6d651cba539c9bed73cbb2abc9af"
+    },
+    {
+      "path": "/tmp/gp637.DUdwoOeK/test-source-after.json",
+      "bytes": 196701,
+      "sha256": "9ead51ffb2164a6f67c298038449a8d44b802773c3f7d7c821e07e5ff04d55cc"
+    },
+    {
+      "path": "/tmp/gp637.DUdwoOeK/test-source-before.json",
+      "bytes": 196701,
+      "sha256": "9ead51ffb2164a6f67c298038449a8d44b802773c3f7d7c821e07e5ff04d55cc"
+    },
+    {
+      "path": "/tmp/gp637.DUdwoOeK/tests.py",
+      "bytes": 2219,
+      "sha256": "8cb782755f2a4a3add5f700f051ddaade5d5ac8efe9b5f6116845ad7baed868e"
+    },
+    {
+      "path": "/tmp/gp637.DUdwoOeK/watch.py",
+      "bytes": 435,
+      "sha256": "eaa41ce6bb3ebba228f1b8b1d39daadd86751f8d17bacc0c615611568381ccab"
+    }
+  ],
+  "remaining": [
+    "580-compatible complete observation/qualified independent recovery contract and implementation/failure-concurrency-restart tests; prospective new-boot source identity without retroactive Gap closure.",
+    "Actual P1 NRI/raw/archive/headACK/retransmission/current/GPU/qualified return/existing central nonzero accounting/multinode.",
+    "Same-install official P2 API-CLI-worker/offline/TLS/separate-role/recovery journey and P3 support/runbook/RC/full fixed-source regression."
+  ],
+  "first_release_complete": false
+}
