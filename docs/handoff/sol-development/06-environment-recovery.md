@@ -1,6 +1,10 @@
 # 06 — 환경·보존·실제 시험·장애 복구 인계
 
-## v0.642 현재 — 같은 승인 helper·RM root 단회 진단 후 보존
+## v0.643 현재 — 같은 helper 다중 RM/UVM 진단·기존 상태 보존
+
+[실제 영향·잔여](../../design/target-driver-lifecycle-s1-v0643.md)/[증거](../../evidence/target-driver-lifecycle-s1-v0643-2026-10-16.json). 같은 Spark boot/kernel7.0-1019/580.178·기존 root/hostPID/RO helper 자기 cgroup에서 RM root3/빈 UVM2를 생성·다른 thread/CPU19 종료·여덟 hook 누락0/30FD 정리를 확인했다. 신규 CAP/RBAC/Pod/mount/host 파일/상주 observer/OS/제품/DB 변경0·GPU 등록/mmap/채널/메모리/계산/reset/다른 client 종료0다. inherited root-only intent label은 실제 mixed 효과의 근거로 쓰지 않고 보존·실행SHA/RM3/UVM2로 정정한다. 후속 Rancher4/원래DB Ready/volume6 양 node RW각1·desired3 degraded 유지다. same intent 재전송/trace 재채택0·35DB/SQL/lock/원본/동결/native/서명/dump·oldGap/Unknown180 보존이다. 다음 공식 original startup의 grant 전 관측·실제 user/GPU/S1·shared/deferred/DMA 적격 반환→P1/같은P2/P3/RC이며 OS/재부팅 확인 반복 대기가 아니다. v642 이하는 이력이다.
+
+## v0.642 이력 — 같은 승인 helper·RM root 단회 진단 후 보존
 
 [실제 영향·다음](../../design/rm-root-class-lifecycle-v0642.md)/[증거](../../evidence/rm-root-class-lifecycle-v0642-2026-10-16.json). 같은 Spark boot/kernel7.0-1019/580.178에서 root1개 생성·다른 thread/CPU19 close·정확한 block free/누락0와 UVM actual 회귀를 수용했다. 기존 root/hostPID/RO helper·자기14FD만·새 CAP/RBAC/Pod/mount/host 파일/상주 observer·OS/제품/DB 변경0이다. 후속 Rancher4/원래DB Pod Ready/volume6 양 node RW각1·목표3의 degraded 유지다. trace/actor는 종료됐으며 재채택/같은 intent 재전송하지 않는다. local timeout/FD close만으로 반환하지 않고 oldGap/Unknown180을 보존한다. 다음 원래 실행 전체 RM/UVM target·shared/export/지연 정리·S1/kernel/FD-VMA 연결→actual P1/같은P2/P3/RC이며 추가 OS 교체 대기가 아니다. v641 이하는 이력이다.
 

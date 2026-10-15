@@ -121,6 +121,8 @@ def replay(bundle, binding, journal_key, expected_head=None):
     gpu_kernel_boundary = None
     deadline_kernel = None
     deadline_anchor = None
+    first_gpu_effect = None
+    first_gpu_anchor = None
     sandbox_process = None
     for number, record in enumerate(records, 1):
         body = verify_signed(record, journal_key, JOURNAL)
@@ -283,6 +285,8 @@ def replay(bundle, binding, journal_key, expected_head=None):
             require(owner["plan_sha256"] == payload["plan_sha256"])
             require(owner["invocations"] == {"anchor": payload["service_invocation"]})
             deadline_anchor = payload
+            if gpu:
+                first_gpu_anchor = number
         elif body["kind"] in {"SandboxDeadlineKernel", "GPUDeadlineKernel"}:
             from gpu_platform_evidence import runtime_gpu_deadline_kernel as gpu_deadline
 
@@ -315,8 +319,21 @@ def replay(bundle, binding, journal_key, expected_head=None):
             deadline_kernel = payload
         elif body["kind"] == "GPUDriverObservation":
             from gpu_platform_evidence import runtime_rm_driver as rm_driver
+            from gpu_platform_evidence import runtime_target_driver as target_driver
 
-            rm_driver.validate_record(payload, binding, gpu_allocation_open)
+            if type(payload) is dict and payload.get("profile") == target_driver.PROFILE:
+                target_driver.validate_record(
+                    payload,
+                    binding,
+                    gpu_allocation_open,
+                    deadline_kernel or deadline_anchor,
+                    gpu_driver_observations,
+                    records[:number],
+                    first_gpu_effect,
+                    first_gpu_anchor,
+                )
+            else:
+                rm_driver.validate_record(payload, binding, gpu_allocation_open)
             require(op == rm_driver.record_id(binding, payload))
             require(all(rm_driver.record_id(binding, row) != op for row in gpu_driver_observations))
             gpu_driver_observations.append(payload)
@@ -439,6 +456,8 @@ def replay(bundle, binding, journal_key, expected_head=None):
         elif body["kind"] == "Dispatch":
             require(type(payload) is dict and type(payload.get("operation")) is str)
             operation = payload["operation"]
+            if operation in DEVICE_OPERATIONS | NATIVE_OPERATIONS and first_gpu_effect is None:
+                first_gpu_effect = number
             if operation in DEVICE_OPERATIONS:
                 shape(payload, "operation target_sha256 plan_sha256 policy_sha256 cgroup")
                 sha(payload["plan_sha256"])

@@ -1,6 +1,12 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
-## v0.642 현재 — RM root block 실제 연결·전체 사용자 범위 다음
+## v0.643 현재 — 원래 target/S1 LOCAL 연결·공식 실제 사용자 수명 다음
+
+[계약·구현·실패/경쟁/재시작](../../design/target-driver-lifecycle-s1-v0643.md)/[증거](../../evidence/target-driver-lifecycle-s1-v0643-2026-10-16.json). 원래 creator/GPUMap/cgroup subtree·grant 전 S1 head를 고정한 다중 RM 후보/UVM 관측을 기존 signed kind에 연결했다(LOCAL). actual은 기존 helper 자기 RM3/UVM2·다른 CPU/thread·오류/여덟 hook 누락0·자기30FD 정리이며 사용자 GPU/전체 반환/원래 pilot S1/정산 수용은 아니다. 관련17파일1014 수집/실행/통과/new142·source1608/이전1599 SHA 불변·전체0다. offline cache env 누락의 첫995pass/19setup error는 별도 보존·같은 source 전부 재실행·검사 완화0다.
+
+다음 **P1-O3/R2:** provider를 공식 offline/원래 startup의 grant 이전에 공급하고 동일 실제 user group/GPU/S1/raw/archive/headACK/current를 검증한다. 원래 main-thread FD custody를 보존하고 임의 metadata worker 재채택을 허용하지 않는다. shared/export/kernel deferred·DMA·독립 end/fence/완전 host FD-VMA의 적격 반환→기존 중앙 비영 정산/다중노드·진척/ETA/중지/drain→같은P2 공식 사용자 여정·복구→P3 runbook/RC·고정 source 전수다. 논리 종료/candidate count를 전체 GPU 반환으로 승격하지 않는다. 제품616·35DB/Unknown180/oldGap 보존·첫 배포판 미완료·v642 이하는 이력이다.
+
+## v0.642 이력 — RM root block 실제 연결·전체 사용자 범위 다음
 
 [계약·구현·시험](../../design/rm-root-class-lifecycle-v0642.md)/[증거](../../evidence/rm-root-class-lifecycle-v0642-2026-10-16.json). exact build의 필수624-byte allocation과 생성 구간 유일성으로 자기 root만 선택·동일 free1/1·create1/1·오류/누락0·다른 CPU/thread·FD 정리를 실제 수용했다. 공유 backend의 UVM actual 회귀도 성공·protected hook/private layout/새 권위·회계기0이다. 관련9파일640 수집/실행/통과/new88·source1603/기존1600 SHA 불변·전체0·35DB/Unknown 보존이다.
 

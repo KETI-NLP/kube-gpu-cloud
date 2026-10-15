@@ -1,6 +1,10 @@
 # GPT-5.6-Sol High 개발 인계서
 
-## v0.642 현재 — 자기 RM root 실제 수명·관련640pass
+## v0.643 현재 — target RM/UVM 다중 수명·기존 S1 LOCAL 연결
+
+[설계·다음 티켓](../../design/target-driver-lifecycle-s1-v0643.md)/[증거](../../evidence/target-driver-lifecycle-s1-v0643-2026-10-16.json). 원래 creator/GPUMap/cgroup·grant 전 S1 head에 다중 RM 후보/UVM 관측을 연결했다(LOCAL). actual은 기존 helper의 RM3/UVM2·다른 CPU/thread·오류/여덟 hook 누락0·30FD 정리다. 관련17파일1014 수집/실행/통과/new142·source1608/기존1599 SHA 불변·전체0·제품source b401f05/image616 미변경이다. 실제 user GPU/전체 shared·deferred·DMA 반환/원래 pilot S1·중앙 정산은 아니다. 다음 P1-O3/R2 공식 startup grant 전 공급·동일 실제 user 수명·적격 독립 반환→기존 비영 정산/다중노드→같은P2/P3/RC·고정 source 전수다. 35DB/Unknown180/oldGap 보존·첫 배포판 미완료·v642 이하는 이력이다.
+
+## v0.642 이력 — 자기 RM root 실제 수명·관련640pass
 
 [설계·다음 티켓](../../design/rm-root-class-lifecycle-v0642.md)/[증거](../../evidence/rm-root-class-lifecycle-v0642-2026-10-16.json). exact module/source의 유일624-byte allocation→동일 block free를 실제 연결·create1/1/free1/1·오류/누락0·FD 정리·UVM actual 회귀 성공이다. 관련9파일640 수집/실행/통과/new88·source1603/기존1600 SHA 불변·전체0·제품source b401f05/image616 미변경이다. 자기 root만의 구성요소이며 실제 사용자 GPU/전체 반환/원래 S1·중앙 정산은 아니다. 다음 P1-O3/R2 원래 실행의 RM/UVM 전체 target/지연 정리·기존 owner/S1/kernel/FD-VMA 결합→실제P1/기존 비영 정산/다중노드→같은P2/P3/RC·고정 source 전수다. 35DB/Unknown180/oldGap 보존·첫 배포판 미완료·v641 이하는 이력이다.
 

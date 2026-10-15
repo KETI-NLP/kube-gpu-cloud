@@ -98,6 +98,8 @@ class OriginalDaemonCreator:
             self.gpu_boundary_installer = None
             self.gpu_infrastructure = None
             self.gpu_driver_inventory = None
+            self.gpu_driver_captures = {}
+            self.gpu_driver_captures_pin = self.gpu_driver_captures
             self.gpu_release_sources = None
             self.gpu_host_admission = self.gpu_host_admission_pin = None
             self.policy = self._policy()
@@ -123,6 +125,7 @@ class OriginalDaemonCreator:
     def _current(self):
         check(os.getpid() == self.pid and not self._closed and not self._lost)
         check(self.gpu_claims is self.gpu_claims_pin)
+        check(self.gpu_driver_captures is self.gpu_driver_captures_pin)
         check(self.policy == self._policy())
         check(self.creator.inspect() == self.creator_identity)
         check(self.daemon_handle.inspect() == self.daemon_identity)

@@ -2,6 +2,8 @@
 
 ## 현재 상태
 
+[v0.643](docs/design/target-driver-lifecycle-s1-v0643.md): 원래 target cgroup·creator/GPUMap·grant 전 head에 다중 RM/UVM 관측을 기존 signed S1로 연결했다(LOCAL). 실제 helper 자기 RM3/UVM2·다른 CPU/thread·오류/여덟 hook 누락0·30FD 정리와 관련1014 수집/실행/통과/new142·source1608/기존1599 SHA 불변을 확인했다. 전체 회귀0·실제 user GPU/전체 반환/원래 pilot S1·정산 수용은 아니다. 다음 공식 startup 공급·동일 실제 user 수명·적격 독립 반환→기존 비영 정산/다중노드→같은P2/P3/RC·고정 source 전수다. 첫 배포판 미완료·아래 v642 이하는 이력이다.
+
 [v0.642](docs/design/rm-root-class-lifecycle-v0642.md): exact build에서 자기 RM root의 유일 allocation→동일 block free를 실제 연결·생성1/1/해제1/1·오류/누락0·FD 정리와 UVM actual 회귀를 확인했다. 관련9파일640 수집/실행/통과/new88·source1603/기존1600 SHA 불변·전체0다. 전체 사용자 GPU/물리 반환/원래 S1·중앙 정산 수용은 아니다. 다음 원래 실행 전체 RM/UVM target/지연 정리·기존 S1/kernel/FD-VMA 결합→실제P1/기존 비영 정산/다중노드→같은P2/P3/RC·고정 source 전수다. 첫 배포판 미완료·아래 v641 이하는 이력이다.
 
 [v0.641](docs/design/uvm-object-lifecycle-v0641.md): 정확한 새 UVM 객체의 생성→다른 CPU/thread 파괴를 실제 연결했고 네 hook kernel/BPF missed0·자기 FD 정리를 확인했다. 빈 VA 시험으로 RM 전체 반환/사용자 GPU/정산 수용은 아니다. 단일 global event/link·누락 검사·start/FD 경쟁 보정·관련552 수집/실행/통과/new78·source1601/기존1599 SHA 불변·전체0다. 다음 original owner/target·기존 S1 연결과 RM 전체 자원/지연 정리 증거→실제 P1/기존 비영 정산·다중 노드→같은 P2/P3/RC·전수다. 첫 배포판 미완료·아래 v640 이하는 이력이다.

@@ -1,0 +1,189 @@
+"""Bounded prospective cgroup-subtree RM-candidate/UVM lifecycle observation.
+
+Original cgroup2 inode/level selects creations, never a discovered PID/name.
+Every matching allocation is tracked, not only the first root. Exact pointers
+stay in private maps; destruction may run outside the original cgroup/thread.
+RM-size candidates overapproximate class blocks; this is NOT GPU authority.
+"""
+
+import struct
+
+from gpu_platform_agent.runtime_rm_cleanup_probe import check
+from gpu_platform_agent.runtime_rm_root_lifecycle_probe import OBJECT_BYTES
+from gpu_platform_agent.runtime_uvm_lifecycle_probe import _Program, _UVMTrace
+
+LIMIT = 1024
+
+
+def instructions(state_fd, threads_fd, objects_fd, group_id, level, kind, *, rm):
+    check(all(type(v) is int and 0 <= v < 2**31 for v in (state_fd, threads_fd, objects_fd)))
+    check(type(group_id) is int and 0 < group_id < 2**63)
+    check(type(level) is int and 1 <= level <= 32 and type(rm) is bool)
+    check(kind in {"create-entry", "create-return", "destroy-entry", "destroy-return"})
+    create = kind.startswith("create")
+    p = _Program()
+    e, b = p.emit, p.branch
+    e(0xBF, dst=6, src=1)
+    e(0x62, dst=10, off=-4, imm=0)
+    p.map(state_fd)
+    p.address(2, -4)
+    e(0x85, imm=1)
+    b(0x15, "exit", dst=0, imm=0)
+    e(0xBF, dst=7, src=0)
+    e(0x85, imm=14)
+    if create:
+        # Kernel PID/TGID has high bit clear. Separate allocator/free frames.
+        e(0x18, dst=1, imm=0)
+        e(0, imm=-(2**31))
+        e(0x4F, dst=0, src=1)
+    e(0x7B, dst=10, src=0, off=-8)
+    p.map(threads_fd)
+    p.address(2, -8)
+    e(0x85, imm=1)
+    e(0xBF, dst=9, src=0)
+    if kind.endswith("entry"):
+        # Existing outer selected frame must also count foreign nested calls.
+        b(0x15, "new-frame", dst=9, imm=0)
+        e(0x79, dst=1, src=9, off=8)
+        b(0x35, "error", dst=1, imm=8)
+        e(0x07, dst=1, imm=1)
+        e(0x7B, dst=9, src=1, off=8)
+        if create:
+            if rm:
+                e(0x79, dst=1, src=6, off=8)
+                b(0x15, "error", dst=1, imm=OBJECT_BYTES)
+            else:
+                b(0x05, "error")  # recursive selected UVM creation is unsupported
+        else:
+            e(0x79, dst=8, src=6, off=0)
+            e(0x7B, dst=10, src=8, off=-16)
+            p.map(objects_fd)
+            p.address(2, -16)
+            e(0x85, imm=1)
+            b(0x55, "error", dst=0, imm=0)  # nested selected free cannot be skipped
+        if not create or rm:
+            b(0x05, "exit")
+        p.label("new-frame")
+        if create:
+            e(0xB7, dst=1, imm=level)
+            e(0x85, imm=123)  # get_current_ancestor_cgroup_id, includes subtree
+            e(0x18, dst=1, imm=(group_id & 0xFFFFFFFF) - (2**32 if group_id & 2**31 else 0))
+            e(0, imm=group_id >> 32)
+            b(0x5D, "exit", dst=0, src=1)
+            if rm:
+                e(0x79, dst=1, src=6, off=8)
+                b(0x55, "exit", dst=1, imm=OBJECT_BYTES)
+            e(0x79, dst=8, src=6, off=0 if rm else 8)
+            b(0x15, "error", dst=8, imm=0)
+        else:
+            e(0x79, dst=8, src=6, off=0)
+            e(0x7B, dst=10, src=8, off=-16)
+            p.map(objects_fd)
+            p.address(2, -16)
+            e(0x85, imm=1)
+            b(0x15, "exit", dst=0, imm=0)
+            e(0x79, dst=1, src=0, off=0)
+            b(0x55, "error", dst=1, imm=1)
+            # Latch the selected block before publishing its free entry.
+            e(0x7A, dst=0, off=0, imm=2)
+        e(0x7B, dst=10, src=8, off=-24)
+        e(0x7A, dst=10, off=-16, imm=1)
+        p.map(threads_fd)
+        p.address(2, -8)
+        p.address(3, -24)  # [public output** or selected block*, depth]
+        e(0xB7, dst=4, imm=1)
+        e(0x85, imm=2)
+        b(0x55, "error", dst=0, imm=0)
+        p.increment(16 if create else 32)
+    else:
+        b(0x15, "exit", dst=9, imm=0)
+        e(0x79, dst=1, src=9, off=8)
+        b(0x15, "error", dst=1, imm=0)
+        b(0x15, "selected-return", dst=1, imm=1)
+        e(0x07, dst=1, imm=-1)
+        e(0x7B, dst=9, src=1, off=8)
+        b(0x05, "exit")
+        p.label("selected-return")
+        e(0x79, dst=8, src=9, off=0)
+        if create:
+            e(0x61, dst=1, src=6, off=0)
+            b(0x55, "error", dst=1, imm=0)
+            e(0xBF, dst=3, src=8)
+            e(0x7A, dst=10, off=-16, imm=0)
+            p.address(1, -16)
+            e(0xB7, dst=2, imm=8)
+            e(0x85, imm=113)
+            b(0x55, "error", dst=0, imm=0)
+            e(0x79, dst=8, src=10, off=-16)
+            b(0x15, "error", dst=8, imm=0)
+            # Reject capacity over the WHOLE capture, even if old blocks freed.
+            e(0x79, dst=1, src=7, off=24)
+            b(0x35, "error", dst=1, imm=LIMIT)
+            e(0x7B, dst=10, src=8, off=-16)
+            e(0x7A, dst=10, off=-24, imm=1)
+            p.map(objects_fd)
+            p.address(2, -16)
+            p.address(3, -24)
+            e(0xB7, dst=4, imm=1)
+            e(0x85, imm=2)  # duplicate/ABA while old free is pending rejects
+            b(0x55, "error", dst=0, imm=0)
+            p.increment(8)  # captured count, NEVER a pointer
+        else:
+            e(0x7B, dst=10, src=8, off=-16)
+            p.map(objects_fd)
+            p.address(2, -16)
+            e(0x85, imm=3)
+            b(0x55, "error", dst=0, imm=0)
+            e(0x85, imm=14)
+            e(0x7B, dst=7, src=0, off=56)  # metadata only, no object address
+        p.increment(24 if create else 40)
+        p.map(threads_fd)
+        p.address(2, -8)
+        e(0x85, imm=3)
+        b(0x55, "error", dst=0, imm=0)
+    b(0x05, "exit")
+    return p.finish()
+
+
+class TargetTrace(_UVMTrace):
+    THREAD_VALUE_BYTES = 16
+
+    def __init__(self, current, group_id, level, *, rm):
+        check(type(rm) is bool)
+        self.group_id, self.level, self.rm = group_id, level, rm
+        # Validate before any kernel syscall or FD allocation.
+        instructions(0, 1, 2, group_id, level, "create-entry", rm=rm)
+        if rm:
+            self.CREATE_FUNCTION, self.DESTROY_FUNCTION = b"os_alloc_mem\0", b"os_free_mem\0"
+            self.KERNEL_MODULE = "nvidia"
+        self.scope_pin = self._scope()
+        super().__init__(current)
+
+    def _scope(self):
+        return (
+            self.group_id,
+            self.level,
+            self.rm,
+            self.CREATE_FUNCTION,
+            self.DESTROY_FUNCTION,
+            self.KERNEL_MODULE,
+            self.THREAD_VALUE_BYTES,
+        )
+
+    def _fresh(self):
+        check(self.scope_pin == self._scope())
+        super()._fresh()
+
+    def extra_maps(self):
+        self.objects_fd = self._keep(self._bpf(0, struct.pack("=IIIII", 1, 8, 8, LIMIT, 0)))
+
+    def instructions(self, kind):
+        return instructions(
+            self.map_fd,
+            self.threads_fd,
+            self.objects_fd,
+            self.group_id,
+            self.level,
+            kind,
+            rm=self.rm,
+        )

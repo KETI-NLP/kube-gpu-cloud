@@ -1,6 +1,10 @@
 # 03 — 코드·시험 수정 위치 지도
 
-## v0.642 현재 — RM class block 관측 위치
+## v0.643 현재 — 원래 target lifecycle/S1 구현 위치
+
+[계약·실제/LOCAL 경계](../../design/target-driver-lifecycle-s1-v0643.md). agent의 `runtime_target_driver_trace.py`는 cgroup subtree별 RM 후보/UVM private object map·8hooks/30FD·누락/중첩/ABA/용량 검사를 담당한다. `runtime_target_driver.py`는 원래 owner/issuer/GPUMap·deadline custody·grant 이전 head·현재성/deny-only capture를 기존 signed S1에 연결한다. evidence의 동명 모듈과 `runtime_dispatch.py`는 기존 kind/id·prefix/단조/논리 종료를 검증한다. 신규 시험2파일142개·기존15파일 포함1014pass이며 실제 user/physical provider 배선은 다음 P1-O3/R2다. 임의 worker thread의 trace FD 조회/재채택·새 권위/회계기를 만들지 않는다. v642 이하는 이력이다.
+
+## v0.642 이력 — RM class block 관측 위치
 
 [계약·실제 경계](../../design/rm-root-class-lifecycle-v0642.md). `packages/agent/src/gpu_platform_agent/runtime_rm_root_lifecycle_probe.py`는 exact module/build profile·고정 OS alloc/free bytecode·자기 root1개 단회 생성/종료를 담당한다. `runtime_uvm_lifecycle_probe.py`의 기존14FD/link/current/CPU/누락 검사를 공유하며 사용자/중앙 입력으로 임의 함수·주소·profile을 선택하지 않는다. `tests/test_runtime_rm_root_lifecycle_probe.py` 신규88·기존8파일과640pass·공유 backend 실제 UVM 회귀다. 원래 사용자 실행 전체 target/S1/물리 반환/중앙 정산 연결은 다음 P1-O3/R2이며 이 진단을 authority provider로 배선하지 않는다. v594 이하는 이력이다.
 

@@ -1,4 +1,14 @@
-# v0.642 현재 — 자기 RM root class block 실제 생성·해제·관련640pass
+# v0.643 현재 — target RM/UVM 다중 수명·원래 signed S1 연결·관련1014pass
+
+[구현·실제/로컬 경계·다음](target-driver-lifecycle-s1-v0643.md)/[증거](../evidence/target-driver-lifecycle-s1-v0643-2026-10-16.json). 원래 creator/GPUMap·cgroup inode/계층과 grant 이전 S1 head에 묶인 다중 RM 후보/UVM 관측을 기존 `GPUDriverObservation`에 연결했다(LOCAL). 현재 권한·동일 capture·단조 counter·멱등/응답 유실·재시작 재채택 거절을 유지한다. 계획된 관측 종료는 물리 반환/FD 정리 완료가 아니며 새 source/key/회계기0이다.
+
+동일 최신 trace의 실제 기존 helper 자기 cgroup에서 RM root3개/빈 UVM2개 생성·다른 thread/CPU19 종료를 검증했다. RM candidate3/3/3/3·UVM2/2/2/2·오류/여덟 hook 누락0·자기30FD 정리 성공이다. 최초 kernel unreachable instruction 거절을 CFG 시험/생성 코드로 보정·보호 우회0이다. 실제 사용자 GPU/원래 pilot S1/전체 shared·deferred·DMA 반환/중앙 정산은 아니다. 상속된 root-only intent label의 부정확성은 원문 보존·실행 SHA/실제 효과로 정정했다.
+
+source1608 관련17파일 **1,014 수집/실행/통과·신규142**·collection/JUnit exact·기존4보정+새5/이전1599 SHA 불변·전체0다. 첫995pass/19setup error는 offline Go cache env 누락이며 기존 문서 cache 지정 후 동일 source/전체 관련 시험이 통과했다. 검사 완화/의존 다운로드/제외0·새 /tmp PG만·35DB/SQL/lock/원본/동결/서명/dump 보존이다. 후속 Rancher4/원래DB Ready/volume6 양 node RW각1·desired3 degraded 유지·제품 source b401f05/image616 미변경이다.
+
+다음 **P1-O3/R2:** 공식 offline/원래 startup에서 grant 이전 provider 공급·같은 실제 user group/GPU/S1/raw/archive/headACK/current 수명 검증→shared/export/kernel deferred·DMA와 독립 end/fence/완전 host FD-VMA의 적격 반환→기존 비영 정산/다중노드 학습·추론·진척/ETA·중지/drain→같은P2/P3/RC·고정 source 전수다. oldGap/Unknown180 소급 해제0·첫 배포판 미완료다. OS 재부팅/노드 복귀는 완료 이력이며 같은 확인을 다시 요구하지 않는다.
+
+# v0.642 이력 — 자기 RM root class block 실제 생성·해제·관련640pass
 
 [구현·실제/로컬 경계·다음](rm-root-class-lifecycle-v0642.md)/[증거](../evidence/rm-root-class-lifecycle-v0642-2026-10-16.json). exact module SHA/loaded build-id·공식 source/compiled 경로에서 자기 root 생성 구간의 유일한624-byte allocation을 선택하고 동일 block free를 연결했다. 최신 actual 생성1/1·free1/1·오류0·다른 thread/CPU19·네 hook 누락0·FD 정리 성공이며 공유 backend의 UVM actual 회귀도 성공이다. protected hook/private 구조체/stack/address 우회·새 회계기0다.
 

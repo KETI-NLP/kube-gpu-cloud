@@ -80,6 +80,7 @@ class OriginalGPUAllocationIssuer:
             self.attempted = False
             self.thread = None
             self.claim_release_thread = None
+            self.driver_lifecycle = None  # Deny-only original capture, never cleared/re-adopted.
             with self.creation_lease.owner.metadata, self.authority.lease(self.target, "state"):
                 check(self.authority.gpu_allocation_issuer is None)
                 self.authority.gpu_allocation_issuer = self

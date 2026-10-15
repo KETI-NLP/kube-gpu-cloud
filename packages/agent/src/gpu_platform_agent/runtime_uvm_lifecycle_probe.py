@@ -186,9 +186,13 @@ class _UVMTrace(_Trace):
     CREATE_FUNCTION = CREATE
     DESTROY_FUNCTION = DESTROY
     KERNEL_MODULE = "nvidia_uvm"
+    THREAD_VALUE_BYTES = 8
 
     def instructions(self, kind):
         return _instructions(self.map_fd, self.threads_fd, self.owner[0], kind)
+
+    def extra_maps(self):
+        pass
 
     def __init__(self, current):
         super().__init__(current)
@@ -284,7 +288,10 @@ class _UVMTrace(_Trace):
                 == "config:0"
             )
             self.map_fd = self._keep(self._bpf(0, struct.pack("=IIIII", 2, 4, 64, 1, 0)))
-            self.threads_fd = self._keep(self._bpf(0, struct.pack("=IIIII", 1, 8, 8, 64, 0)))
+            self.threads_fd = self._keep(
+                self._bpf(0, struct.pack("=IIIII", 1, 8, self.THREAD_VALUE_BYTES, 64, 0))
+            )
+            self.extra_maps()
             for kind in ("destroy-return", "destroy-entry", "create-return", "create-entry"):
                 self._fresh()
                 raw = self.instructions(kind)

@@ -1,6 +1,12 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
-## v0.642 현재 — 기존 UVM backend 재사용·RM root 유일 allocation/free 실제 연결
+## v0.643 현재 — 기존 S1/owner 재사용·target RM/UVM 수명 연결
+
+[구현·경계·다음](target-driver-lifecycle-s1-v0643.md)/[증거](../evidence/target-driver-lifecycle-s1-v0643-2026-10-16.json). 단일 객체 진단을 원래 member subtree의 다중 RM 후보/UVM capture로 확장하고 기존 owner metadata lock/authority lease·signed `GPUDriverObservation`을 재사용했다. 새 source/key/상태 권위/회계기0·현재성/멱등/불변 원문·close/재시작 재채택 거절을 유지한다. LOCAL original/S1와 실제 helper RM3/UVM2/누락0/30FD 정리는 구분하며 논리 종료/빈 VA·후보 수를 전체 반환으로 승격하지 않는다.
+
+관련1014 수집/실행/통과/new142·source1608/이전1599 SHA 불변·전체0다. offline Go cache 환경 누락은 runner만 보정해 같은 source/전체 관련 시험으로 확인했다. 다음 공식 startup grant 전 공급·동일 실제 user GPU/S1·shared/deferred/DMA 적격 반환·기존 비영 정산/다중노드→같은P2/P3/RC·고정 source 전수다. 선택 확대/추가 OS 강제교체0·35DB/Unknown180/oldGap 보존·첫 배포판 미완료·v642 이하는 이력이다.
+
+## v0.642 이력 — 기존 UVM backend 재사용·RM root 유일 allocation/free 실제 연결
 
 [계약·실제/로컬 구분](rm-root-class-lifecycle-v0642.md)/[증거](../evidence/rm-root-class-lifecycle-v0642-2026-10-16.json). 추가 OS 교체/보호 우회 없이 지원 OS allocator/free와 exact loaded build의 유일성으로 자기 RM class block 수명을 실제 연결했다. 기존 trace/link/current/FD custody 재사용·새 source/권위/회계기0·actual root1/1/free1/1·누락0와 UVM 회귀 성공·관련640pass/new88·전체0다. sandbox owner 매핑은 실제 host 시험으로 분리·제품 guard 완화0이다.
 

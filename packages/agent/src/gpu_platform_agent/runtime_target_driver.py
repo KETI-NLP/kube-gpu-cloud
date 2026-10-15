@@ -1,0 +1,245 @@
+"""Original member capture -> existing signed GPUDriverObservation, no grant.
+
+Must be constructed before device allow/native effects under the same original
+owner and journal. Metadata restarts retain this SAME capture. Close/loss never
+reconstructs maps, clears a GPU claim or proves whole GPU physical return.
+"""
+
+import json
+import os
+import threading
+from dataclasses import asdict
+from pathlib import Path
+
+from gpu_platform_evidence import canonical, digest
+from gpu_platform_evidence import runtime_target_driver as contract
+
+from gpu_platform_agent.runtime_gpu_allocation import OriginalGPUAllocationIssuer
+from gpu_platform_agent.runtime_gpu_deadline_kernel import (
+    GPUDeadlineAnchorCustody,
+    GPUDeadlineKernelCustody,
+)
+from gpu_platform_agent.runtime_gpu_node import GPUNode
+from gpu_platform_agent.runtime_rm_cleanup_probe import _context, check
+from gpu_platform_agent.runtime_rm_root_lifecycle_probe import _compiled_profile, _loaded_profile
+from gpu_platform_agent.runtime_target_driver_trace import TargetTrace
+from gpu_platform_agent.scoped_runtime_guard import aware, validate_current
+
+
+class OriginalTargetDriverLifecycle:
+    def __init__(self, node):
+        self.traces, self.closed, self.failed = [], False, False
+        self.pid = os.getpid()
+        try:
+            check(type(node) is GPUNode)
+            self.node, self.authority, self.target = (
+                node,
+                node.handler.authority,
+                node.handler.native.target,
+            )
+            self.issuer = self.authority.gpu_allocation_issuer
+            check(type(self.issuer) is OriginalGPUAllocationIssuer and self.issuer.node is node)
+            self.owner = self.issuer.creation_lease.owner
+            self.mapping = node.handler.native.gpu_spec.mapping
+            self.mapping_raw = canonical(self.mapping.record())
+            self.held = (
+                self.authority.gpu_deadline_kernel_custody
+                or self.authority.gpu_deadline_anchor_custody
+            )
+            check(type(self.held) in {GPUDeadlineAnchorCustody, GPUDeadlineKernelCustody})
+            self.group, self.original = self.held.group, self.held.original
+            self.group_pin = self.group.original
+            self.pin = (
+                node,
+                self.authority,
+                self.target,
+                self.issuer,
+                self.owner,
+                self.mapping,
+                self.mapping_raw,
+                self.held,
+                self.group,
+                self.original,
+                self.group_pin,
+                self.pid,
+            )
+            self.original_current, _, _ = _context(
+                self.owner.scope.boot_id, self._binding, driver=True
+            )
+            with self.owner.metadata, self.authority.lease(self.target, "state"):
+                self._binding()
+                state = self.authority.journal.state()
+                check(self.issuer.driver_lifecycle is None)
+                check(self.target.sha256 not in self.owner.gpu_driver_captures)
+                check(not self.issuer.attempted and state.get("gpu_allocation_open") is None)
+                check(
+                    not state["operations"].keys()
+                    & {
+                        "device-allow",
+                        "device-deny",
+                        "create",
+                        "start",
+                        "terminate",
+                        "kill",
+                        "delete",
+                    }
+                )
+                self.issuer.driver_lifecycle = self  # Retain even partial failure; never re-arm.
+                self.owner.gpu_driver_captures[self.target.sha256] = self
+                self.issuer.custody.inspect(node, before_grant=True)
+                compiled = _compiled_profile(self.original_current)
+                level = len(self.group.group.split("/")) - 1
+                for rm in (True, False):
+                    trace = TargetTrace(self._current, self.group_pin.inode, level, rm=rm)
+                    self.traces.append(trace)
+                    trace.__enter__()
+                self.capture = canonical(
+                    dict(
+                        creator_sha256=self.owner.creator_identity.sha256,
+                        mapping_sha256=digest(self.mapping.record()),
+                        device_uuids=sorted(g for g, _ in self.mapping.gpus),
+                        cgroup=asdict(self.group_pin),
+                        ancestor_level=level,
+                        compiled_profile=compiled,
+                        start_sequence=state["sequence"],
+                        start_head=state["head"],
+                        RM_coverage=self.traces[0].baseline_coverage,
+                        UVM_coverage=self.traces[1].baseline_coverage,
+                    )
+                )
+                self.capture_pin = self.capture
+                check(self.authority.journal.state() == state)
+                self._current()
+        except BaseException:
+            self.failed = True
+            self.close()
+            raise
+
+    def _binding(self):
+        check(os.getpid() == self.pid)
+        check(
+            self.pin
+            == (
+                self.node,
+                self.authority,
+                self.target,
+                self.issuer,
+                self.owner,
+                self.mapping,
+                self.mapping_raw,
+                self.held,
+                self.group,
+                self.original,
+                self.group_pin,
+                self.pid,
+            )
+        )
+        check(type(self) is OriginalTargetDriverLifecycle and not self.closed and not self.failed)
+        if hasattr(self, "capture_pin"):
+            check(self.capture == self.capture_pin)
+            check(self.owner.gpu_driver_captures.get(self.target.sha256) is self)
+        check(self.issuer.driver_lifecycle in {None, self})
+        self.owner.current()
+        self.issuer._binding()
+        check(canonical(self.mapping.record()) == self.mapping_raw)
+        check(self.group.inspect() == self.group_pin)
+        check(self.original.target_sha256 == self.target.sha256)
+        check(
+            self.original.anchor.cgroup
+            == self.group.group
+            == self.node.handler.installer.plan.anchor_group
+        )
+        # Anchor->timer transfers the SAME original handles, never discovers a replacement.
+        held = (
+            self.authority.gpu_deadline_kernel_custody or self.authority.gpu_deadline_anchor_custody
+        )
+        check(type(held) in {GPUDeadlineAnchorCustody, GPUDeadlineKernelCustody})
+        state = self.authority.journal.state()
+        key = "deadline_kernel" if type(held) is GPUDeadlineKernelCustody else "deadline_anchor"
+        check(held.original.record() == state.get(key))
+        check(key == "deadline_kernel" or state.get("deadline_kernel") is None)
+        check(held.group is self.group and held.original.cgroup == self.group_pin)
+        held.inspect(self.target)
+        permission = self.authority.current_reader(self.target, "state")
+        validate_current(
+            permission, self.target, launch=False, now=aware(self.node.handler.clock())
+        )
+
+    def _current(self):
+        self.original_current()
+        _loaded_profile(self.original_current)
+        check(Path("/sys/module/nvidia_uvm/version").read_text().strip() == "580.178.04")
+
+    def retain(self, *, close=False):
+        check(type(close) is bool and os.getpid() == threading.get_native_id() == self.pid)
+        with self.owner.metadata, self.authority.lease(self.target, "state"):
+            try:
+                self._current()
+                check(self.issuer.driver_lifecycle is self)
+                check(self.owner.gpu_driver_captures.get(self.target.sha256) is self)
+                self.issuer._claimed()
+                state = self.authority.journal.state()
+                check(state.get("gpu_allocation_open") is not None)
+                values = {}
+                for key, trace in zip(("RM_candidates", "UVM"), self.traces, strict=True):
+                    before = trace.state()
+                    check(trace.coverage() == trace.baseline_coverage)
+                    check(before == trace.state())
+                    values[key] = {k: before[k] for k in contract.COUNTS.split()}
+                    contract.counts(values[key])
+                capture = json.loads(self.capture)
+                value = dict(
+                    profile=contract.PROFILE,
+                    target_sha256=self.target.sha256,
+                    capture=capture,
+                    capture_sha256=digest(capture),
+                    **values,
+                    capture_closed=close,
+                    **{k: False for k in contract.FALSE.split()},
+                )
+                self._current()
+                self.issuer._claimed()
+                rows = state.get("gpu_driver_observations", [])
+                if not any(canonical(r) == canonical(value) for r in rows):
+                    self.authority.journal.append(
+                        "GPUDriverObservation",
+                        contract.record_id(self.authority.journal.binding, value),
+                        value,
+                    )
+                if close:
+                    self.close()
+                return value
+            except BaseException:
+                self.failed = True
+                self.close()
+                raise
+
+    def retained(self):
+        """Original bytes only after uncertain append/close; never resample/re-arm."""
+        check(os.getpid() == self.pid)
+        with self.owner.metadata, self.authority.lease(self.target, "state") as lease:
+            self.owner.current()
+            self.issuer._binding()
+            self.issuer._claimed()
+            check(self.issuer.driver_lifecycle is self and self.capture == self.capture_pin)
+            check(self.owner.gpu_driver_captures.get(self.target.sha256) is self)
+            validate_current(
+                lease.current(), self.target, launch=False, now=aware(self.node.handler.clock())
+            )
+            return [
+                json.loads(canonical(r))
+                for r in self.authority.journal.state().get("gpu_driver_observations", [])
+                if r.get("profile") == contract.PROFILE
+                and r["capture_sha256"] == digest(json.loads(self.capture))
+            ]
+
+    def close(self):
+        check(os.getpid() == threading.get_native_id() == self.pid)
+        self.closed = True
+        failed = False
+        for trace in reversed(self.traces):
+            try:
+                trace.close()
+            except Exception:
+                failed = True
+        check(not failed)
