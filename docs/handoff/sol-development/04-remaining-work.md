@@ -1,6 +1,12 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
-## v0.632 현재 — 다운로드 수용 완료·원래 factory 패키지 보관 다음
+## v0.633 현재 — 원복 보관 완료·사용자 실제 설치 결과 다음
+
+[실제 결과·설치 명령](../../design/spark-factory-repack-acceptance-v0633.md)/[증거](../../evidence/spark-factory-repack-acceptance-v0633-2026-10-15.json). 사용자 root의 factory +1000/arm64 deb2에서 원래 모듈/문서9개 전체 bytes/SHA/mode/uid/gid·control 전체·원래 dir/root0755를 확인했다. usr-merge 경고는 diversion 표시 줄이며 모듈 누락0다. 최초 dpkg-deb temp 생성은 기존 RO에서 거절·공개 deb2만 새 개발host /tmp로 복사해 검사·RO 우회/키·사용자데이터 반출0이다. 로컬 repack은 vendor 서명/실제 boot 원복이 아니다.
+
+캐시793 full SHA 재검증·WS1 CA/SNI TLS2/cluster UID·Rancher Ready4/원래 WS1 UID·DB UID/Ready·engine6에 양 노드 RW각1을 확인했다. **승인된 Spark 유지보수의 UID/RV CAS·dry-run·단회 intent로 Spark만 cordon(false→true)**·eviction/drain/worker/Longhorn 설정/다른 노드 변경0·자동 uncordon0다. 일반 admission preflight 완화·GPU fence/반환/Unknown180 해제0다. 다음은 SSH/tmux 안에서 GUI stop 성공 후 `sudo apt-get --no-download dist-upgrade`의 사용자 실제 결과이며 아직 설치/GUI/firmware/reboot0이다. 이후 새boot API·ABI·ALL/runtime/독립 recovery→실제P1 GPU/기존 정산/다중노드→같은P2/P3/RC·전수다. source1589/SQL/lock/원본/동결/native/서명/35DB 보존·새pytest 수집/실행/통과0/0/0·전체0·첫 배포판 미완료다.
+
+## v0.632 이력 — 다운로드 수용 완료·원래 factory 패키지 보관 다음
 
 [실제 검증·다음 블록](../../design/spark-package-cache-acceptance-v0632.md)/[증거](../../evidence/spark-package-cache-acceptance-v0632-2026-10-15.json). 사용자 download-only 완료·APT/DPKG 종료를 확인하고 같은 Spark에서 현재 후보793개와 캐시793개/3,578,330,246 bytes의 전체 Size/SHA256을 대조했다. 메모리 APT 표시만·commit/install0·pytest793pass로 세지 않는다. no-download 모의745/48/2/6·실제580.95/6.11/OS7.2.3·기존 boot 유지다. 앞선 cache lock은 작업 종료로 해소·삭제/kill/autoremove0다.
 

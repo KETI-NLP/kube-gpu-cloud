@@ -2,6 +2,8 @@
 
 ## 현재 상태
 
+[v0.633](docs/design/spark-factory-repack-acceptance-v0633.md): 실제 root repack2의 원래9파일/전체 control/dir/header를 검증해 usr-merge 경고의 모듈 누락0을 확인했다. 최초 host temp RO 거절은 공개 deb2의 개발host/tmp 검사로 해결·RO/자격 우회0다. 캐시793 SHA·WS1 TLS2/Rancher4/DB UID/volume6·RW12 재확인 후 승인 유지보수의 단회 UID/RV CAS로 **Spark만 cordon**했다. 다음 사용자 SSH/tmux의 GUI stop→실제 OS 설치 결과는 미입력·아직 OS/GUI/firmware/reboot/GPU0·pytest/전수0다. 이후 새boot/current/독립recovery→실제P1/기존 정산→같은P2/P3/RC·전수·첫 배포판 미완료다. 아래 v632 이하는 이력이다.
+
 [v0.632](docs/design/spark-package-cache-acceptance-v0632.md): 실제 download-only 종료·현재 후보/캐시793개 전체 Size/SHA256/3,578,330,246 bytes를 확인했다. 잠금은 작업 종료로 해소·실제 OS/driver/GPU 변경0·pytest/전수0다. 다음은 승인된 root 터미널에서 공식 소형 dpkg-repack 도구1개와 현재 factory +1000 모듈2개의 원복용 deb 보관·검증이며 결과 미입력이다. 이어 원문key/현재관리·degraded storage·공식 설치/새boot 실제 API·ALL·독립recovery→실제P1/기존 정산→같은P2/P3/RC·전수·첫 배포판 미완료다. 아래 v631 이하는 이력이다.
 
 다운로드 후속: [원래 download-only 작업이 pts/1에서 실행 중](docs/evidence/spark-download-cache-lock-v0631-2026-10-15.json)이다. 같은 PID3582285의 cache lock 때문에 추가 명령들이 거절됐다. **다시 실행하지 말고 처음 다운로드를 시작한 터미널의 완료 출력을 확인한다.** lock 삭제/kill/autoremove는 하지 않는다. 다운로드 전체 완료/설치/재부팅 수용은 아직 아니다.
