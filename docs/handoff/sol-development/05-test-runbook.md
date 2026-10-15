@@ -1,6 +1,12 @@
 # 05 — 개발·시험·빌드·증거 기록 실행 안내
 
-## v0.630 현재 — 공개 키/실제 서명·모의 계획 검증 (pytest 아님)
+## v0.631 현재 — 실제 키/원래 백업 SHA와 current GET·pytest0
+
+[실제 결과·다음 명령](../../design/spark-workbench-key-acceptance-v0631.md)/[증거](../../evidence/spark-workbench-key-acceptance-v0631-2026-10-15.json). 사용자 sudo의 공개 키 교체/strict apt update가 오류 없이 완료됐고 agent도 같은 boot의 새 키/원래 백업 SHA·미변경580.95/6.11을 확인했다. cp 호환성 경고는 실패가 아니다. 새 모의745갱신/48신규/2제거/6보류·Rancher Ready4/원래 WS1 UID 유지·Longhorn6은 모두WS1 attached/degraded/양 노드 running replica각6·Spark47/Running42다. 키 복구 대기는 해소됐으나 OS/GPU/회계 변경0이다.
+
+다음 사용자 명령은 `sudo apt-get --download-only dist-upgrade` 한 줄이며 **파일 다운로드만·실제 결과 미입력**이다. 설치/firmware/reboot와 구별한다. 이어 P1-O3/R2 실제 원복/원문key/quarantine·현재 관리/저장소→승인된 공식 유지보수/새boot API·ABI·ALL/runtime/독립 recovery→실제 P1 GPU/기존 비영 정산/다중노드→같은P2/P3/RC·전수다. source1589/직전private29/과거100/기존dump SHA 보존·새pytest 수집/실행/통과0/0/0·전체0·35DB 불변·Unknown180 해제0·첫 배포판 미완료다.
+
+## v0.630 이력 — 공개 키/실제 서명·모의 계획 검증 (pytest 아님)
 
 [실제 절차](../../design/spark-workbench-key-recovery-v0630.md)/[증거](../../evidence/spark-workbench-key-recovery-v0630-2026-10-15.json). 같은 Spark boot/NTP/Signed-By/만료 지문·전체 모의745/48/2/6·키 패키지 모의5개를 확인했다. 개발host 격리 GPG에서 NVIDIA 공식 동일 전체 지문의 공개 키로 Workbench InRelease VALIDSIG/exit0·source1589/과거99/private51/기존dump SHA 대조다. 새pytest 수집/실행/통과0/0/0·전체 회귀0이며 signature/simulation을 GPU·부팅/물리/정산 수용으로 세지 않는다. 사용자 키 교체/strict update 결과 미입력·actual OS 변경0다. 다음 인증 복구·원복/현재 storage→공식 유지보수/새boot API·ABI·ALL/runtime→실제P1/기존 정산→같은P2/P3/RC·전수다.
 

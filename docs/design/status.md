@@ -1,4 +1,10 @@
-# v0.630 현재 — Workbench 만료 키 확인·공식 복구 검증·새 APT 계획
+# v0.631 현재 — 공개 키 실제 복구 수용·다음은 다운로드만
+
+[실제 결과·다음 명령](spark-workbench-key-acceptance-v0631.md)/[증거](../evidence/spark-workbench-key-acceptance-v0631-2026-10-15.json). 사용자 sudo의 공개 키 교체/strict apt update가 오류 없이 완료됐고 agent도 같은 boot의 새 키/원래 백업 SHA·미변경580.95/6.11을 확인했다. cp 호환성 경고는 실패가 아니다. 새 모의745갱신/48신규/2제거/6보류·Rancher Ready4/원래 WS1 UID 유지·Longhorn6은 모두WS1 attached/degraded/양 노드 running replica각6·Spark47/Running42다. 키 복구 대기는 해소됐으나 OS/GPU/회계 변경0이다.
+
+다음 사용자 명령은 `sudo apt-get --download-only dist-upgrade` 한 줄이며 **파일 다운로드만·실제 결과 미입력**이다. 설치/firmware/reboot와 구별한다. 이어 P1-O3/R2 실제 원복/원문key/quarantine·현재 관리/저장소→승인된 공식 유지보수/새boot API·ABI·ALL/runtime/독립 recovery→실제 P1 GPU/기존 비영 정산/다중노드→같은P2/P3/RC·전수다. source1589/직전private29/과거100/기존dump SHA 보존·새pytest 수집/실행/통과0/0/0·전체0·35DB 불변·Unknown180 해제0·첫 배포판 미완료다.
+
+# v0.630 이력 — Workbench 만료 키 확인·공식 복구 검증·새 APT 계획
 
 [복구·다음 실행](spark-workbench-key-recovery-v0630.md)/[증거](../evidence/spark-workbench-key-recovery-v0630-2026-10-15.json). 사용자 실제 apt update에서 Workbench EXPKEYSIG·부분 갱신을 확인했고 같은 Spark boot/NTP yes·만료 키/전체 지문/Signed-By를 SSH RO로 대조했다. 공식 NVIDIA 공개 키는 같은 전체 지문이며 실제 InRelease VALIDSIG/exit0다. 키 두 패키지 모의 계산도 저장소 설정5개를 바꾸므로 공개 키 한 파일만 백업·교체하는 공식 좁은 절차를 사용자 sudo 터미널에 제공했다. 실제 복구 결과는 아직 입력되지 않았다.
 

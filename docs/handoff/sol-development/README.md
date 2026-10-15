@@ -1,6 +1,12 @@
 # GPT-5.6-Sol High 개발 인계서
 
-## v0.630 현재 — 만료 저장소 키의 공식 복구·갱신 APT 계획
+## v0.631 현재 — 공개 키 복구 완료·다운로드와 설치 분리
+
+[실제 결과·다음 명령](../../design/spark-workbench-key-acceptance-v0631.md)/[증거](../../evidence/spark-workbench-key-acceptance-v0631-2026-10-15.json). 사용자 sudo의 공개 키 교체/strict apt update가 오류 없이 완료됐고 agent도 같은 boot의 새 키/원래 백업 SHA·미변경580.95/6.11을 확인했다. cp 호환성 경고는 실패가 아니다. 새 모의745갱신/48신규/2제거/6보류·Rancher Ready4/원래 WS1 UID 유지·Longhorn6은 모두WS1 attached/degraded/양 노드 running replica각6·Spark47/Running42다. 키 복구 대기는 해소됐으나 OS/GPU/회계 변경0이다.
+
+다음 사용자 명령은 `sudo apt-get --download-only dist-upgrade` 한 줄이며 **파일 다운로드만·실제 결과 미입력**이다. 설치/firmware/reboot와 구별한다. 이어 P1-O3/R2 실제 원복/원문key/quarantine·현재 관리/저장소→승인된 공식 유지보수/새boot API·ABI·ALL/runtime/독립 recovery→실제 P1 GPU/기존 비영 정산/다중노드→같은P2/P3/RC·전수다. source1589/직전private29/과거100/기존dump SHA 보존·새pytest 수집/실행/통과0/0/0·전체0·35DB 불변·Unknown180 해제0·첫 배포판 미완료다.
+
+## v0.630 이력 — 만료 저장소 키의 공식 복구·갱신 APT 계획
 
 [복구·실행 블록](../../design/spark-workbench-key-recovery-v0630.md)/[증거](../../evidence/spark-workbench-key-recovery-v0630-2026-10-15.json). 사용자 update의 Workbench EXPKEYSIG·같은 boot/NTP/만료 키/Signed-By를 확인·공식 동일 전체 지문의 키로 InRelease 서명 통과다. 키 한 파일 백업/교체·strict update 절차를 사용자에게 제공했으나 실제 실행 결과는 아직 없다. 전체 모의745갱신/48신규/2제거/6보류·OS7.6/driver580.178/kernel7.0-1019로 v629의 구 cached 계획을 대체한다. source1589/과거99/private51/기존dump SHA 보존·새pytest/전수0·실제 설치/재부팅/GPU0다. 다음 키 복구 확인→원복/원문key/관리·저장소→공식 유지보수/새boot 실제 검증→P1 GPU/기존 정산→같은P2/P3/RC·전수·첫 배포판 미완료다.
 

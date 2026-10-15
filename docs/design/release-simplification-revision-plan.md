@@ -1,6 +1,12 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
-## v0.630 현재 적용 — 저장소 인증은 키 한 파일로 복구·범위 확대 억제
+## v0.631 현재 적용 — 인증 복구 수용·다운로드만 먼저
+
+[실제 결과·다음 명령](spark-workbench-key-acceptance-v0631.md)/[증거](../evidence/spark-workbench-key-acceptance-v0631-2026-10-15.json). 사용자 sudo의 공개 키 교체/strict apt update가 오류 없이 완료됐고 agent도 같은 boot의 새 키/원래 백업 SHA·미변경580.95/6.11을 확인했다. cp 호환성 경고는 실패가 아니다. 새 모의745갱신/48신규/2제거/6보류·Rancher Ready4/원래 WS1 UID 유지·Longhorn6은 모두WS1 attached/degraded/양 노드 running replica각6·Spark47/Running42다. 키 복구 대기는 해소됐으나 OS/GPU/회계 변경0이다.
+
+다음 사용자 명령은 `sudo apt-get --download-only dist-upgrade` 한 줄이며 **파일 다운로드만·실제 결과 미입력**이다. 설치/firmware/reboot와 구별한다. 이어 P1-O3/R2 실제 원복/원문key/quarantine·현재 관리/저장소→승인된 공식 유지보수/새boot API·ABI·ALL/runtime/독립 recovery→실제 P1 GPU/기존 비영 정산/다중노드→같은P2/P3/RC·전수다. source1589/직전private29/과거100/기존dump SHA 보존·새pytest 수집/실행/통과0/0/0·전체0·35DB 불변·Unknown180 해제0·첫 배포판 미완료다.
+
+## v0.630 이력 적용 — 저장소 인증은 키 한 파일로 복구·범위 확대 억제
 
 [실제·수정방향](spark-workbench-key-recovery-v0630.md)/[증거](../evidence/spark-workbench-key-recovery-v0630-2026-10-15.json). 사용자 apt 결과의 정확한 만료 키 오류를 공식 NVIDIA 공지와 대조하고 동일 전체 지문/실제 InRelease 서명을 확인했다. 키 복구만을 위해 전체 OS나 저장소 설정5개를 갱신하지 않고 공개 키 한 파일 백업/교체·strict update 블록을 제공·결과 대기다. 새 실제 모의745/48/2/6·OS7.6/580.178/7.0-1019를 기준으로 구 cached 계획을 대체한다. 610강제·서명우회·부분 inventory 합성·새 권위/회계기/선택확대0·source1589/pytest0·실제 OS/GPU0다. 다음 인증 복구→실제원복/원문key/현재관리·storage→공식 유지보수·새boot 실제 API/ALL·독립recovery→P1/기존 비영 정산→같은P2/P3/RC·전수·첫 배포판 미완료다.
 
