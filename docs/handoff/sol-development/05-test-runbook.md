@@ -1,6 +1,12 @@
 # 05 — 개발·시험·빌드·증거 기록 실행 안내
 
-## v0.633 현재 — repack payload/control/dir·실제 cordon CAS 검증
+## v0.634 현재 — OS 7.6 설치 확인·firmware 조회/재부팅 다음
+
+[실제 결과·다음 명령](../../design/spark-os-install-acceptance-v0634.md)/[증거](../../evidence/spark-os-install-acceptance-v0634-2026-10-15.json). 실제 Spark OS7.6/driver580.178/kernel7.0-1019 패키지5개 ii·dpkg audit/의존 점검 exit0·APT/DPKG 부재·새 kernel/initrd·RKE2 active다. 현재 실행 kernel6.11/기존 boot·reboot-required는 재부팅 전 상태다. Rancher Ready4/원래 WS1 관리 UID·DB UID/Ready·Spark cordon 유지·현재 engine6에 양 노드 RW각1·volume6 degraded다. 중단 중 WS1 단일 copy 위험은 남는다.
+
+cached firmware 조회는 업데이트 없음/exit2지만 fresh metadata 수용은 아니다. 다음 사용자 `sudo fwupdmgr refresh && fwupdmgr get-updates`→성공 후 업데이트 없음이면 별도 reboot·있으면 대상 검토 후 공식 적용이다. 이후 **P1-O3/R2** 새boot current/API/ABI/ALL/runtime·관리/storage·적격 독립 recovery→실제P1 GPU/기존 중앙 비영 정산/다중노드→같은P2/P3/RC·전수다. 실제 firmware/reboot·GPU/회계 수용0·자동 uncordon/Unknown 해제0·source1589/SQL/lock/원본/동결/native/서명/35DB 보존·새pytest 수집/실행/통과0/0/0·전체0·첫 배포판 미완료다.
+
+## v0.633 이력 — repack payload/control/dir·실제 cordon CAS 검증
 
 [실제 결과·설치 명령](../../design/spark-factory-repack-acceptance-v0633.md)/[증거](../../evidence/spark-factory-repack-acceptance-v0633-2026-10-15.json). 사용자 root의 factory +1000/arm64 deb2에서 원래 모듈/문서9개 전체 bytes/SHA/mode/uid/gid·control 전체·원래 dir/root0755를 확인했다. usr-merge 경고는 diversion 표시 줄이며 모듈 누락0다. 최초 dpkg-deb temp 생성은 기존 RO에서 거절·공개 deb2만 새 개발host /tmp로 복사해 검사·RO 우회/키·사용자데이터 반출0이다. 로컬 repack은 vendor 서명/실제 boot 원복이 아니다.
 
