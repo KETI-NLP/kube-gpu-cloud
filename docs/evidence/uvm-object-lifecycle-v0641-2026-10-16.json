@@ -1,0 +1,696 @@
+{
+  "version": "v0.641",
+  "schema": "062",
+  "baseline_commit": "1d5055d",
+  "evidence_level": "Actual latest-source own empty UVM VA creation and exact-object destruction on another thread/CPU with owned-link/program zero-miss checks; LOCAL bytecode/OS/link/FD-custody tests. NOT actual user GPU allocation, RM-complete physical return/fence, actual kernel-deferred branch, original S1/central transport/settlement or first release acceptance.",
+  "implementation": {
+    "module": "packages/agent/src/gpu_platform_agent/runtime_uvm_lifecycle_probe.py",
+    "successful_create_output_pointer_only_public_ARM64_ABI_8bytes": true,
+    "no_private_object_layout_or_foreign_contents_or_pointer_export": true,
+    "prospective_exact_object_never_old_or_reused_pointer_adoption": true,
+    "thread_depth_preserves_outer_selected_return": true,
+    "atomic_error_and_lifecycle_counters": true,
+    "fixed_functions_one_global_BPF_dispatch_each": true,
+    "owned_perf_links_program_identity_cookie_offset_type_UID_verified": true,
+    "kprobe_kretprobe_and_BPF_recursion_misses_zero_before_after": true,
+    "read_failure_capacity_depth_duplicate_or_current_CPU_drift_rejected": true,
+    "cooperating_FD_custody_consumed_before_close": true,
+    "start_interruption_late_worker_timeout_no_FD_reclose_or_retry": true,
+    "existing_RM_device_backend_unchanged": true,
+    "no_new_DB_key_source_journal_accountant_or_release_authority": true
+  },
+  "actual": {
+    "at": "2026-10-15T21:50:17.997936+00:00",
+    "node": "spark-6bd6",
+    "latest_candidate_payload_sha256": "ef0257f58ce94ab9f2e4490109b834444ff0dbf04a2ac00b04a7c813a63add0e",
+    "GPU_registered_or_program_executed": false,
+    "RM_clients_covered": false,
+    "actual_kernel_deferred_path_exercised": false,
+    "boot_id": "740756ad-e5bb-4547-8f43-85c3dba85604",
+    "close_thread_singleton_CPU": 19,
+    "coverage": [
+      {
+        "BPF_recursion_missed": 0,
+        "kernel_probe_missed": 0,
+        "kind": "destroy-return",
+        "link_id": 5,
+        "program_id": 314,
+        "program_tag": "885b8c8ffe403695"
+      },
+      {
+        "BPF_recursion_missed": 0,
+        "kernel_probe_missed": 0,
+        "kind": "destroy-entry",
+        "link_id": 6,
+        "program_id": 315,
+        "program_tag": "7e393bddc2763995"
+      },
+      {
+        "BPF_recursion_missed": 0,
+        "kernel_probe_missed": 0,
+        "kind": "create-return",
+        "link_id": 7,
+        "program_id": 316,
+        "program_tag": "c9cd4c4191487854"
+      },
+      {
+        "BPF_recursion_missed": 0,
+        "kernel_probe_missed": 0,
+        "kind": "create-entry",
+        "link_id": 8,
+        "program_id": 317,
+        "program_tag": "786410d8ba1614b4"
+      }
+    ],
+    "created_entries": 1,
+    "created_returns": 1,
+    "destroy_entries": 1,
+    "destroy_on_other_thread": true,
+    "destroy_returns": 1,
+    "driver_version": "580.178.04",
+    "errors": 0,
+    "online_CPU_count": 20,
+    "original_user_allocation_or_S1_or_central_acceptance": false,
+    "own_trace_fds_closed": true,
+    "perf_anchor_CPU": 0,
+    "physical_or_release_or_settlement_authority": false,
+    "probe_miss_accounting_complete": true,
+    "profile": "own-uvm-object-lifecycle/v1",
+    "selected_object_captured": true
+  },
+  "actual_impact": {
+    "existing_root_hostPID_readonly_helper_current_authority_reused": true,
+    "final_owned_FDs": 14,
+    "disposable_close_thread_affinity_only": true,
+    "normal_driver_queue_flush_may_wait": true,
+    "new_CAP_RBAC_Pod_mount_host_file_driver_or_product_deployment": false,
+    "other_GPU_registration_memory_channel_compute_reset_or_termination": false
+  },
+  "first_actual_rejected": {
+    "first_final_counts_not_reported": true,
+    "separate_count_diagnostic": [
+      1,
+      1,
+      1,
+      1,
+      19,
+      true,
+      true
+    ],
+    "cause": "Per-CPU perf events duplicated global BPF callbacks; fixed using one event/link per entry/return function, explicit BPF object/PID filtering.",
+    "failure_source_payload_SHA_matches_preserved_candidates": true,
+    "no_automatic_fallback_or_same_session_resend": true
+  },
+  "ABI": {
+    "public_UAPI_static_assertions": 13,
+    "local_syntax_only_exit": 0,
+    "actual_ARM_syntax_only": {
+      "UAPI_static_assertions": 13,
+      "no_output_file_or_GPU_or_probe_or_DB_change": true,
+      "syntax_only_exit": 0
+    },
+    "assertions_not_added_to_pytest": true
+  },
+  "source_review": {
+    "tag": "580.178.04",
+    "archive": {
+      "path": "/tmp/gp638.TKbNdDLO/nvidia-580.178.04.tar.gz",
+      "bytes": 23326723,
+      "sha256": "f30d4c20feda9f570a69084573a72423067e1e2d46c50ca58c391664872a9e01"
+    },
+    "selected_files": [
+      {
+        "path": "/tmp/gp638.TKbNdDLO/open-gpu-kernel-modules-580.178.04/kernel-open/nvidia-uvm/uvm_va_space.c",
+        "bytes": 106199,
+        "sha256": "cff2ab99e9b45143865413cd15d78381ead57b370f4b3bc32ac7584ca9e91693"
+      },
+      {
+        "path": "/tmp/gp638.TKbNdDLO/open-gpu-kernel-modules-580.178.04/kernel-open/nvidia-uvm/uvm.c",
+        "bytes": 46908,
+        "sha256": "6549ff9293e5a789d53f59c29cbc2af4d7d8aedd0bfe7519699c4239e7ad24b3"
+      },
+      {
+        "path": "/tmp/gp638.TKbNdDLO/open-gpu-kernel-modules-580.178.04/kernel-open/nvidia-uvm/uvm_linux_ioctl.h",
+        "bytes": 1962,
+        "sha256": "0ffb5cf3679fb5e150745e54b72fab861e319823e419f36376468a60862c2748"
+      },
+      {
+        "path": "/tmp/gp638.TKbNdDLO/open-gpu-kernel-modules-580.178.04/kernel-open/nvidia/os-interface.c",
+        "bytes": 66773,
+        "sha256": "8a76a3a5dfbe8ac5be5036f3f187930930da9d1d29b0009e85f7bdd88ffebea0"
+      }
+    ],
+    "extracted_bytes_match_pinned_official_archive": true,
+    "OS_worker_early_return_not_positive_RM_completion": true,
+    "UVM_create_output_and_destroy_flush_release_paths_reviewed": true
+  },
+  "tests": {
+    "files": [
+      "tests/test_runtime_uvm_lifecycle_probe.py",
+      "tests/test_runtime_rm_cleanup_probe.py",
+      "tests/test_runtime_rm_client_probe.py",
+      "tests/test_cgroup_devices.py",
+      "tests/test_runtime_original_rm_driver.py",
+      "tests/test_runtime_gpu_driver.py",
+      "tests/test_runtime_gpu_release_sources.py",
+      "tests/test_runtime_first_driver_probe.py"
+    ],
+    "collected": 552,
+    "executed": 552,
+    "passed": 552,
+    "new_tests": 78,
+    "warnings": 2,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "collection_JUnit_exact": true,
+    "JUnit_seconds": 38.965,
+    "source_files": 1601,
+    "changed_existing_source": 0,
+    "new_source": [
+      "packages/agent/src/gpu_platform_agent/runtime_uvm_lifecycle_probe.py",
+      "tests/test_runtime_uvm_lifecycle_probe.py"
+    ],
+    "prior_source_SHA_unchanged": 1599,
+    "DB35_or_live_DB_touched": false,
+    "DB_rule": "Only fresh /tmp PostgreSQL fixtures when required; never preserved35DB",
+    "full_collection": 0,
+    "full_execution": 0
+  },
+  "preliminary_not_added": {
+    "component_runs": [
+      29,
+      78
+    ],
+    "initial_actual_rejection_count": 2,
+    "pre_custody_single_dispatch_actual_success_not_latest_acceptance": true,
+    "initial_ruff_style_errors_fixed_by_formatting": true
+  },
+  "management_storage": {
+    "at": "2026-10-15T21:50:23.342267+00:00",
+    "Spark_Ready_uncordoned": true,
+    "Rancher_Ready": 4,
+    "original_DB_UID_Ready_WS1": true,
+    "volumes": 6,
+    "RW_per_volume": 2,
+    "desired_replicas": 3,
+    "still_degraded": true,
+    "HA_RPO_RTO_acceptance": false
+  },
+  "preservation": {
+    "prior_evidence": {
+      "path": "docs/evidence/rm-cleanup-probe-policy-v0640-2026-10-16.json",
+      "sha256": "4c94c608bf0a42b1b7dbe350f52cb064eb46626fbe40df308c906a78953834bf"
+    },
+    "prior_private_files_checked": 117,
+    "transitive_evidence_hashes_checked": 110,
+    "source_manifest": "/tmp/gp641.WVr0abDS/test-source-after.json",
+    "source_files": 1601,
+    "changed_existing_source": 0,
+    "prior_source_SHA_unchanged": 1599,
+    "new_source": 2,
+    "SQL001_062_lock_original11_frozen_native_signed_and_DBdump_preserved": true,
+    "DB35_touched": false,
+    "actual_DB_connection_or_Unknown_row_refresh": false,
+    "Unknown180_release": false,
+    "old_Gap_or_epoch_adoption": false
+  },
+  "product": {
+    "source": "b401f05373078344dc1640d1eb1176426221862b",
+    "image": "0.616",
+    "new_product_deployment": false
+  },
+  "verification": [
+    {
+      "command": [
+        "/tmp/gp374.rfGGli80/devsafe/bin/python",
+        "-B",
+        "scripts/check_design.py"
+      ],
+      "exit_code": 0
+    },
+    {
+      "command": [
+        "/tmp/gp374.rfGGli80/devsafe/bin/python",
+        "-B",
+        "scripts/openapi.py",
+        "--check"
+      ],
+      "exit_code": 0
+    },
+    {
+      "command": [
+        "/tmp/gp374.rfGGli80/devsafe/bin/python",
+        "-B",
+        "scripts/runtime_cri_proto.py",
+        "--check"
+      ],
+      "exit_code": 0
+    },
+    {
+      "command": [
+        ".venv/bin/ruff",
+        "check",
+        "packages/agent/src/gpu_platform_agent/runtime_uvm_lifecycle_probe.py",
+        "tests/test_runtime_uvm_lifecycle_probe.py"
+      ],
+      "exit_code": 0
+    },
+    {
+      "command": [
+        ".venv/bin/ruff",
+        "format",
+        "--check",
+        "packages/agent/src/gpu_platform_agent/runtime_uvm_lifecycle_probe.py",
+        "tests/test_runtime_uvm_lifecycle_probe.py"
+      ],
+      "exit_code": 0
+    },
+    {
+      "command": [
+        "git",
+        "diff",
+        "--check"
+      ],
+      "exit_code": 0
+    },
+    {
+      "command": [
+        "git",
+        "diff",
+        "--exit-code",
+        "--",
+        "uv.lock",
+        "packages/server/src/gpu_platform/adapters/postgres/migrations",
+        "docs/handoff/gpu-cluster-research",
+        "docs/handoff/sol-development/baseline.json",
+        "docs/handoff/sol-development/08-baseline-index.md"
+      ],
+      "exit_code": 0
+    },
+    {
+      "command": [
+        "cc",
+        "-pipe",
+        "-fsyntax-only",
+        "-x",
+        "c",
+        "/tmp/gp641.WVr0abDS/uapi.c"
+      ],
+      "exit_code": 0
+    }
+  ],
+  "primary_sources": [
+    "https://github.com/NVIDIA/open-gpu-kernel-modules/blob/580.178.04/kernel-open/nvidia-uvm/uvm_va_space.c",
+    "https://raw.githubusercontent.com/torvalds/linux/v6.12/kernel/trace/trace_kprobe.c",
+    "https://raw.githubusercontent.com/libbpf/libbpf/v1.5.0/src/libbpf.c"
+  ],
+  "remaining": [
+    "P1-O3/R2: bind UVM observations to original owner/target and existing signed S1; close RM-root/resource/deferred-teardown coverage through supported OS allocation/free/worker boundaries and exact source/ABI, with existing kernel/pidfd/cgroup/full host FD-VMA and failure/race/restart/currentness.",
+    "Actual P1 GPU/NRI/raw/archive/headACK/retransmission/current/qualified return/existing central nonzero accounting/multinode.",
+    "Same-install P2 offline/TLS/separate roles/API-CLI-worker/recovery; P3 runbooks/RC/fixed-source full regression."
+  ],
+  "private_references": [
+    {
+      "path": "/tmp/gp641.WVr0abDS/collection-terminal.json",
+      "bytes": 16,
+      "sha256": "124fd50cb6d223cdd18fedc166d00af7254199b6e6dedf9be82f71db87af6d01"
+    },
+    {
+      "path": "/tmp/gp641.WVr0abDS/collection.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/tmp/gp641.WVr0abDS/collection.stdout",
+      "bytes": 63182,
+      "sha256": "186290993fa440004ea5225766c3fac71f67ec7a710f5e54271e30a7e3c4e5c7"
+    },
+    {
+      "path": "/tmp/gp641.WVr0abDS/observation-1792101023342330694.json",
+      "bytes": 8764,
+      "sha256": "7fcf337fba228143a14f8ca42189277ec26a5285bccde38c8d695744a448a511"
+    },
+    {
+      "path": "/tmp/gp641.WVr0abDS/post-current.py",
+      "bytes": 109,
+      "sha256": "296b37fb499b1ff00054e4823314873c5649dff084004852691db76d666e8aec"
+    },
+    {
+      "path": "/tmp/gp641.WVr0abDS/proof.py",
+      "bytes": 9154,
+      "sha256": "1f2c89650a27744e97465ec17e6ba2acf5d009dd52ed88930ace2e243efcf689"
+    },
+    {
+      "path": "/tmp/gp641.WVr0abDS/related-terminal.json",
+      "bytes": 16,
+      "sha256": "124fd50cb6d223cdd18fedc166d00af7254199b6e6dedf9be82f71db87af6d01"
+    },
+    {
+      "path": "/tmp/gp641.WVr0abDS/related.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/tmp/gp641.WVr0abDS/related.stdout",
+      "bytes": 1540,
+      "sha256": "ec865745a63182803a67db08c97873a5efee94d6bf1ce3d9925013b8fd4f91f8"
+    },
+    {
+      "path": "/tmp/gp641.WVr0abDS/related.xml",
+      "bytes": 84628,
+      "sha256": "6ad7130e0931a10dbe4ca9478bc2da0f674a91656a0ab9c785de960897d47357"
+    },
+    {
+      "path": "/tmp/gp641.WVr0abDS/sealed.py",
+      "bytes": 550,
+      "sha256": "b00e512302d7dd297af8273fd7638fd7641451317e9a1980584f54e5319df300"
+    },
+    {
+      "path": "/tmp/gp641.WVr0abDS/static-0.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/tmp/gp641.WVr0abDS/static-0.stdout",
+      "bytes": 91,
+      "sha256": "230558df16fad7a36a33cf86dcb0e0cffb72efc6eb23089d80acdb948243d218"
+    },
+    {
+      "path": "/tmp/gp641.WVr0abDS/static-1.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/tmp/gp641.WVr0abDS/static-1.stdout",
+      "bytes": 26,
+      "sha256": "a86d57dc7bcba437e158462495a7bc9a47619d8b157469c5b1c1174f27b27e51"
+    },
+    {
+      "path": "/tmp/gp641.WVr0abDS/static-2.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/tmp/gp641.WVr0abDS/static-2.stdout",
+      "bytes": 54,
+      "sha256": "66658a836e6d89616df149533ca6b700704e6e22abf6adda0b620df63cd50fcd"
+    },
+    {
+      "path": "/tmp/gp641.WVr0abDS/static-3.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/tmp/gp641.WVr0abDS/static-3.stdout",
+      "bytes": 19,
+      "sha256": "82b3e6a6c090a57601d22943bd23fca9218d1031dbe5a7b754092f9a156b4f18"
+    },
+    {
+      "path": "/tmp/gp641.WVr0abDS/static-4.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/tmp/gp641.WVr0abDS/static-4.stdout",
+      "bytes": 26,
+      "sha256": "3bc53bf3e981a98a34a852e175bf9b77af841edea74fca595d9aedcbaf9a4938"
+    },
+    {
+      "path": "/tmp/gp641.WVr0abDS/static-5.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/tmp/gp641.WVr0abDS/static-5.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/tmp/gp641.WVr0abDS/static-6.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/tmp/gp641.WVr0abDS/static-6.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/tmp/gp641.WVr0abDS/static-7.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/tmp/gp641.WVr0abDS/static-7.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/tmp/gp641.WVr0abDS/static-result.json",
+      "bytes": 1532,
+      "sha256": "a4ae081c688ba3beebdebc8b5f84f5c5d95bc559e27f8dd66ca6782f87a5532e"
+    },
+    {
+      "path": "/tmp/gp641.WVr0abDS/static.py",
+      "bytes": 1219,
+      "sha256": "0e45b60f22d5b8332add38940159dba57c20d136a509ccaa1b492be0dd22cba2"
+    },
+    {
+      "path": "/tmp/gp641.WVr0abDS/test-result.json",
+      "bytes": 992,
+      "sha256": "11d9c2625b75750f79e21c9eb2d3f4c080fccc862d61209cb4be98d41a2b36b4"
+    },
+    {
+      "path": "/tmp/gp641.WVr0abDS/test-source-after.json",
+      "bytes": 197935,
+      "sha256": "0e5b65688bddb4a83a162d41515c74a8d91e734015ca7bf5953eaeccc74105e1"
+    },
+    {
+      "path": "/tmp/gp641.WVr0abDS/test-source-before.json",
+      "bytes": 197935,
+      "sha256": "0e5b65688bddb4a83a162d41515c74a8d91e734015ca7bf5953eaeccc74105e1"
+    },
+    {
+      "path": "/tmp/gp641.WVr0abDS/tests.py",
+      "bytes": 2522,
+      "sha256": "7315a30e9e7fbb09233e7fb903e1b7adef374c47447b7f04cac679361b15c781"
+    },
+    {
+      "path": "/tmp/gp641.WVr0abDS/uapi-actual-current.json",
+      "bytes": 716,
+      "sha256": "34115473743e5398217e2a210408868fa862c2298a371e4eebd47fbd395c48ee"
+    },
+    {
+      "path": "/tmp/gp641.WVr0abDS/uapi-actual-intent.json",
+      "bytes": 689,
+      "sha256": "8ee5027eb83c6f4492ef369d9c0ec508e3381e43208e934515620b5221d03feb"
+    },
+    {
+      "path": "/tmp/gp641.WVr0abDS/uapi-actual-result.json",
+      "bytes": 101,
+      "sha256": "9f04e500fd90c5e3b845cc71fbf69866bbe8aeaaf606f26aeb20a414123f629b"
+    },
+    {
+      "path": "/tmp/gp641.WVr0abDS/uapi-actual-terminal.json",
+      "bytes": 15,
+      "sha256": "e81bc160c0843ee56f31f12997bb3aff50528d596002d4866676cb8a1b19195a"
+    },
+    {
+      "path": "/tmp/gp641.WVr0abDS/uapi-actual.py",
+      "bytes": 1059,
+      "sha256": "922509185eecb8164e17b1473605d4c03d200f4988fc1b08254c036021848496"
+    },
+    {
+      "path": "/tmp/gp641.WVr0abDS/uapi-actual.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/tmp/gp641.WVr0abDS/uapi-actual.stdout",
+      "bytes": 107,
+      "sha256": "18977785f82942df3ce77af0c20dfd7d094ad9395a31f9fc1da23536bf16c61b"
+    },
+    {
+      "path": "/tmp/gp641.WVr0abDS/uapi.c",
+      "bytes": 1057,
+      "sha256": "e87aa38a124049dec54185e3bc43666e5a976c7932fcb799e5091ad0f82edf16"
+    },
+    {
+      "path": "/tmp/gp641.WVr0abDS/uvm-actual-current.json",
+      "bytes": 716,
+      "sha256": "5d639490c6f30a6d34a12ab9a19f448d3482139771c29d39e6c5e4c02cc0a365"
+    },
+    {
+      "path": "/tmp/gp641.WVr0abDS/uvm-actual-intent.json",
+      "bytes": 1257,
+      "sha256": "94ec3fbd6dbc6561f0df50040ea4b91f933e39f4188b8f3219ec6b4710c865a1"
+    },
+    {
+      "path": "/tmp/gp641.WVr0abDS/uvm-actual-terminal.json",
+      "bytes": 15,
+      "sha256": "b728541de9166f7843e04cee774bf205b8d10fbb33ea0a9af99f592890360082"
+    },
+    {
+      "path": "/tmp/gp641.WVr0abDS/uvm-actual.py",
+      "bytes": 1554,
+      "sha256": "468a8dd416c21f83af5567a215dc8b0b0df6665f05a1d4ea5069572f417302dd"
+    },
+    {
+      "path": "/tmp/gp641.WVr0abDS/uvm-actual.stderr",
+      "bytes": 374,
+      "sha256": "0b04f3524e6c5aeb4122888d8ec3fc36e8ba152054f583cca42d01495a5f1db1"
+    },
+    {
+      "path": "/tmp/gp641.WVr0abDS/uvm-actual.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/tmp/gp641.WVr0abDS/uvm-counts-actual-current.json",
+      "bytes": 716,
+      "sha256": "447d1541a469a2f3c63711d0f914d076daeb93b2c1433c31f56eeab01cae71a0"
+    },
+    {
+      "path": "/tmp/gp641.WVr0abDS/uvm-counts-actual-intent.json",
+      "bytes": 1257,
+      "sha256": "d354779b692d22b71692879f00e48156196b90221336f500826d0cf0d54c3de2"
+    },
+    {
+      "path": "/tmp/gp641.WVr0abDS/uvm-counts-actual-terminal.json",
+      "bytes": 15,
+      "sha256": "b728541de9166f7843e04cee774bf205b8d10fbb33ea0a9af99f592890360082"
+    },
+    {
+      "path": "/tmp/gp641.WVr0abDS/uvm-counts-actual.py",
+      "bytes": 220,
+      "sha256": "4183db895e7fab3b69b2162fa3534b736801fd5ee200b58c96dc49461f771df3"
+    },
+    {
+      "path": "/tmp/gp641.WVr0abDS/uvm-counts-actual.stderr",
+      "bytes": 327,
+      "sha256": "3331042825893daf697d4a5fe0f94513112ef4613d6798a7acb92cb9a304b1da"
+    },
+    {
+      "path": "/tmp/gp641.WVr0abDS/uvm-counts-actual.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/tmp/gp641.WVr0abDS/uvm-duplicate-hooks-candidate.py",
+      "bytes": 15069,
+      "sha256": "07849cb50826d8d3d54bce35f267b296a2abf417c53c483645e836d28854386c"
+    },
+    {
+      "path": "/tmp/gp641.WVr0abDS/uvm-feasibility-current.json",
+      "bytes": 716,
+      "sha256": "654b1f75c5eaffe0949f36ac4de980228591e93d3013c9722d191d5c2776f975"
+    },
+    {
+      "path": "/tmp/gp641.WVr0abDS/uvm-feasibility-intent.json",
+      "bytes": 689,
+      "sha256": "adfb7b1cfb229a7c4aeeb52b821d07c1ce9a8a4cf94dee0a95d6901558f1a9e4"
+    },
+    {
+      "path": "/tmp/gp641.WVr0abDS/uvm-feasibility-result.json",
+      "bytes": 425,
+      "sha256": "50b270b56040af87dc64ab628c182482bde7d4f358ca4d96a9388479b9348345"
+    },
+    {
+      "path": "/tmp/gp641.WVr0abDS/uvm-feasibility-terminal.json",
+      "bytes": 15,
+      "sha256": "e81bc160c0843ee56f31f12997bb3aff50528d596002d4866676cb8a1b19195a"
+    },
+    {
+      "path": "/tmp/gp641.WVr0abDS/uvm-feasibility.py",
+      "bytes": 1474,
+      "sha256": "89487253cf4daa2180011fa8c1019867e63274f4b62c4dd455f65331d1c0f14d"
+    },
+    {
+      "path": "/tmp/gp641.WVr0abDS/uvm-feasibility.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/tmp/gp641.WVr0abDS/uvm-feasibility.stdout",
+      "bytes": 452,
+      "sha256": "8e32c57c2c28c153faf1883133ee2fe482cafe3aabc2041d06acb3263300c780"
+    },
+    {
+      "path": "/tmp/gp641.WVr0abDS/uvm-final-actual-current.json",
+      "bytes": 716,
+      "sha256": "dd5dd94c00ca610759208adee9e9aac45ee7f69267a7bd8bcf6ef7f3717855e3"
+    },
+    {
+      "path": "/tmp/gp641.WVr0abDS/uvm-final-actual-intent.json",
+      "bytes": 1380,
+      "sha256": "99f66f1d42c03cd0d093c6afac75eccb450667776cb82fc2fe71f828e3316cf8"
+    },
+    {
+      "path": "/tmp/gp641.WVr0abDS/uvm-final-actual-result.json",
+      "bytes": 1261,
+      "sha256": "3ee4ebc2f5f7926ffafefbe4ba1921626e466e107810daf5c638b10d682b6505"
+    },
+    {
+      "path": "/tmp/gp641.WVr0abDS/uvm-final-actual-terminal.json",
+      "bytes": 15,
+      "sha256": "e81bc160c0843ee56f31f12997bb3aff50528d596002d4866676cb8a1b19195a"
+    },
+    {
+      "path": "/tmp/gp641.WVr0abDS/uvm-final-actual.py",
+      "bytes": 594,
+      "sha256": "a220d4b83c1bd00be22c8b51afe2a5d8f1970759034b142898758352c73f15ce"
+    },
+    {
+      "path": "/tmp/gp641.WVr0abDS/uvm-final-actual.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/tmp/gp641.WVr0abDS/uvm-final-actual.stdout",
+      "bytes": 1353,
+      "sha256": "4bd98d7449b9d238071ecf12c1cd16df93958f01659e0e1dc332600b9fd4dcf8"
+    },
+    {
+      "path": "/tmp/gp641.WVr0abDS/uvm-first-candidate.py",
+      "bytes": 14889,
+      "sha256": "f15c470fd556d891f0fe8f783a30a82d40f4cf629e839fd730003ed15186c6f2"
+    },
+    {
+      "path": "/tmp/gp641.WVr0abDS/uvm-single-actual-current.json",
+      "bytes": 716,
+      "sha256": "4a9e9b3615197792b6f3dbdbfb867ce1683ce02407f4d68b4c66b880789dc943"
+    },
+    {
+      "path": "/tmp/gp641.WVr0abDS/uvm-single-actual-intent.json",
+      "bytes": 1335,
+      "sha256": "5b1035a9708e78cc4ecffc74d5c504cb2b8c5499f22b036d87443aef1f6c515c"
+    },
+    {
+      "path": "/tmp/gp641.WVr0abDS/uvm-single-actual-result.json",
+      "bytes": 1261,
+      "sha256": "801fdaaf71e9f362676170566256e4d31408fb7403faf0b923a2f0d020347a14"
+    },
+    {
+      "path": "/tmp/gp641.WVr0abDS/uvm-single-actual-terminal.json",
+      "bytes": 15,
+      "sha256": "e81bc160c0843ee56f31f12997bb3aff50528d596002d4866676cb8a1b19195a"
+    },
+    {
+      "path": "/tmp/gp641.WVr0abDS/uvm-single-actual.py",
+      "bytes": 1012,
+      "sha256": "fc1e9680caf28fca0f2b9b8af70b30fed5d307233311fab6701b8d30a3472c73"
+    },
+    {
+      "path": "/tmp/gp641.WVr0abDS/uvm-single-actual.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/tmp/gp641.WVr0abDS/uvm-single-actual.stdout",
+      "bytes": 1353,
+      "sha256": "18bb549cf69f57e67d237317688965576c4ca8850a53246e542e43b3871a52ac"
+    }
+  ],
+  "first_release_complete": false
+}

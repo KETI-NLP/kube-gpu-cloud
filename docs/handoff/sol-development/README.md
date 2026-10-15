@@ -1,6 +1,14 @@
 # GPT-5.6-Sol High 개발 인계서
 
-## v0.640 현재 — 실제 kernel control·NVIDIA notrace 거절·관련474pass
+## v0.641 현재 — 정확한 UVM 객체·다른 CPU/thread 파괴 실제 성공·관련552pass
+
+[구현·실제/로컬 구분·다음](../../design/uvm-object-lifecycle-v0641.md)/[증거](../../evidence/uvm-object-lifecycle-v0641-2026-10-16.json). 공개 ABI의 성공한 create output으로 자기 새 UVM 객체만 선택하고 다른 thread의 정확한 destroy 진입·복귀를 연결했다. 최종 같은 소스 actual은 빈 VA1개·create1/1/destroy1/1·CPU0 anchor/CPU19 close·오류0·네 hook의 kernel/BPF missed0·own FD 정리다. 초기 per-CPU 중복 BPF19오류는 거절·별도 보존 후 함수당 단일 global event/link로 보정했다. 새 source/key/회계기·notrace 우회는 없다.
+
+최종8파일 **552 수집/실행/통과·신규78**, collection/JUnit exact·source1601/기존1599 SHA 불변·전체 회귀0다. 원래 thread/boot/namespace/driver/current·device·CPU/link 신원과 누락을 검사하고 start 중단/늦은 worker·timeout에도 같은 FD를 재차 닫지 않는다. 실제 ARM/로컬 공개 UAPI assertion13개씩은 pytest 수에 더하지 않는다. 기존 helper 승인 범위·자기 일회용 thread affinity만 사용·신규 CAP/RBAC/host 파일/배포/DB·Unknown/원장 변경0이며 Rancher4/원래 DB Pod Ready/volume6 양 node RW각1·degraded 유지다.
+
+**아직 실제 사용자 GPU·RM 전체 반환·kernel deferred 분기·original S1/중앙 정산 수용은 아니다.** 다음 P1-O3/R2는 이 UVM 관측의 original owner/target·기존 S1 연결과 지원 OS allocation/free/worker 경계의 RM root/전체 자원·지연 정리 증거를 닫고 현재성·실패/경쟁/재시작을 검증하는 것이다. 기존 kernel/pidfd/cgroup·전체 host FD/VMA 결합→실제 P1 GPU/기존 비영 정산·다중 노드→같은 P2/P3/RC·고정 source 전수다. UVM 하나/control/wrapper return을 전체 반환으로 승격하거나 oldGap/Unknown180을 소급 해제하지 않는다. 첫 배포판 미완료다.
+
+## v0.640 이력 — 실제 kernel control·NVIDIA notrace 거절·관련474pass
 
 [구현·실제 반례·다음](../../design/rm-cleanup-probe-policy-v0640.md)/[증거](../../evidence/rm-cleanup-probe-policy-v0640-2026-10-16.json). 자기 main thread·고정 함수의 bounded BPF/perf callback 진단과 부분 실패/권한 상실 시 own FD 정리를 구현했다. 최신 소스 실제 kernel control은 진입1/복귀1/depth0/error0·정리 성공이다. 그러나 **NVIDIA destructor 수용은 아니다**. core 함수는 현재 notrace 보호/ftrace 비노출로 EINVAL이며 kernel/wrapper 대조군 생성은 성공했다. 보호 설정/주소·offset 우회 없이 현재 config SHA·whitelist 사전검사로 GPU FD/root 생성 전에 거절한다.
 
