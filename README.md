@@ -2,6 +2,8 @@
 
 ## 현재 상태
 
+[v0.635](docs/design/spark-firmware-target-review-v0635.md): metadata 최신 안내와 firmware 최신을 구분·이전 && 조회 생략을 정정했다. 실제 별도 GET에서 NVIDIA EC/SoC/USB-C PD 업데이트3개를 확인했다. 다음 승인된 사용자 `sudo fwupdmgr upgrade`→정상 완료 후 reboot→새boot/실제GPU/기존 정산 검증이다. firmware 설치/새boot 결과 미입력·새pytest/전체0·첫 배포판 미완료·아래 v634 이하는 이력이다.
+
 [v0.634](docs/design/spark-os-install-acceptance-v0634.md): Spark OS7.6/driver580.178/kernel7.0-1019 설치 ii·dpkg/의존 점검 정상·RKE2 active를 실제 확인했다. 실행 kernel6.11/기존 boot로 아직 재부팅 전이다. Rancher4/DB Ready·Spark cordon·Longhorn6 degraded/양 노드 RW각1 유지다. 다음 firmware metadata 조회→필요한 공식 적용/별도 reboot→새boot current/ABI/ALL/runtime·독립 recovery→실제P1 GPU/기존 비영 정산/다중노드→같은P2/P3/RC·전수다. 새pytest/전수0·Unknown/35DB 보존·첫 배포판 미완료·아래 v633 이하는 이력이다.
 
 [v0.633](docs/design/spark-factory-repack-acceptance-v0633.md): 실제 root repack2의 원래9파일/전체 control/dir/header를 검증해 usr-merge 경고의 모듈 누락0을 확인했다. 최초 host temp RO 거절은 공개 deb2의 개발host/tmp 검사로 해결·RO/자격 우회0다. 캐시793 SHA·WS1 TLS2/Rancher4/DB UID/volume6·RW12 재확인 후 승인 유지보수의 단회 UID/RV CAS로 **Spark만 cordon**했다. 다음 사용자 SSH/tmux의 GUI stop→실제 OS 설치 결과는 미입력·아직 OS/GUI/firmware/reboot/GPU0·pytest/전수0다. 이후 새boot/current/독립recovery→실제P1/기존 정산→같은P2/P3/RC·전수·첫 배포판 미완료다. 아래 v632 이하는 이력이다.

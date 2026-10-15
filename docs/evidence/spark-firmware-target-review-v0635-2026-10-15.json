@@ -1,0 +1,239 @@
+{
+  "version": "v0.635",
+  "schema": "062",
+  "baseline_commit": "4237007",
+  "observed_at": "2026-10-15T09:36:35.646526+00:00",
+  "level": "Actual read-only current firmware metadata and target review; NOT firmware write/new boot/GPU/physical return acceptance.",
+  "user_report": "Metadata is up to date; use --force to refresh again.",
+  "explanation": {
+    "metadata_freshness_not_installed_firmware_freshness": true,
+    "upstream_same_version_refresh_NOTHING_TO_DO_is_nonzero_so_previous_AND_skips_query": true,
+    "user_original_exit_code_not_captured": true,
+    "no_force_refresh_required": true,
+    "previous_cached_no_updates_retained_as_history_not_current": true,
+    "exact_cause_of_metadata_availability_change_not_diagnosed": true
+  },
+  "actual": {
+    "fwupd_version": "2.0.20",
+    "query_exit": 0,
+    "firmware_candidates": [
+      {
+        "device_id": "8c948e1db381648c8893897e4d09b7b153309991",
+        "name": "Embedded Controller",
+        "current": "0x02004203",
+        "target": "0x03000508",
+        "release_id": "143461",
+        "sha256": "3f220245f0803c4927490d01a8403560687fe6a631ec17e2c2d7359f76c3bef1",
+        "remote": "lvfs",
+        "metadata_trusted_not_downloaded_CAB_verification": true
+      },
+      {
+        "device_id": "0681fd3882fb4fdca996e412ec249365f6e85838",
+        "name": "UEFI Device Firmware",
+        "current": "0x02008433",
+        "target": "0x02009b0b",
+        "release_id": "143466",
+        "sha256": "35e2452645affc35365ee66259d82908d441283f61a16b8305593bcff3e505b1",
+        "remote": "lvfs",
+        "metadata_trusted_not_downloaded_CAB_verification": true
+      },
+      {
+        "device_id": "a6c6b7f79c96a1cc84d9612d804675e0c3d879c4",
+        "name": "UEFI Device Firmware",
+        "current": "0x00000500",
+        "target": "0x00000516",
+        "release_id": "136899",
+        "sha256": "67b78ec42481411977b8f90eb1e8dc29ba5e536da87bce54113f736f9b17b9ca",
+        "remote": "lvfs",
+        "metadata_trusted_not_downloaded_CAB_verification": true
+      }
+    ],
+    "stable_LVFS_enabled": true,
+    "testing_disabled": true,
+    "boot": "9758d236-4d56-4166-a689-39c9b4e8f1f4",
+    "running_kernel": "6.11.0-1016-nvidia",
+    "RKE2_active": true,
+    "fresh_cluster_DB_balance_acceptance": false
+  },
+  "approved_next": {
+    "user_command": "sudo fwupdmgr upgrade",
+    "normal_interactive_safety_and_signature_checks": true,
+    "force_allow_older_assume_yes_or_testing": false,
+    "diagnostic_upload": "N",
+    "reboot_after_normal_completion_only": true,
+    "actual_user_result_not_received": true,
+    "OS_deb_rollback_not_firmware_downgrade_acceptance": true
+  },
+  "preservation": {
+    "prior_evidence": {
+      "path": "docs/evidence/spark-os-install-acceptance-v0634-2026-10-15.json",
+      "sha256": "0cc8a89915ba2f0cb4058983d177d1f35cffb0659de79e6bfef51f1f3b40d758"
+    },
+    "prior_evidence_transitive_history_checked": 104,
+    "prior_private_files_checked": 21,
+    "source_files_unchanged": 1589,
+    "source_manifest": "/tmp/gp628.V2f6INzw/final-related-source-after.json",
+    "original_SQL001_062_lock_original11_frozen_native_signed_and_DBdump_preserved": true,
+    "DB35_touched": false,
+    "Unknown180_released": false
+  },
+  "tests": {
+    "pytest_collected": 0,
+    "pytest_executed": 0,
+    "pytest_passed": 0,
+    "full_collection": 0,
+    "full_execution": 0,
+    "shell_syntax_checked_not_executed": 1
+  },
+  "verification": [
+    {
+      "command": [
+        "/tmp/gp374.rfGGli80/devsafe/bin/python",
+        "-B",
+        "scripts/check_design.py"
+      ],
+      "exit_code": 0
+    },
+    {
+      "command": [
+        "/tmp/gp374.rfGGli80/devsafe/bin/python",
+        "-B",
+        "scripts/openapi.py",
+        "--check"
+      ],
+      "exit_code": 0
+    },
+    {
+      "command": [
+        "/tmp/gp374.rfGGli80/devsafe/bin/python",
+        "-B",
+        "scripts/runtime_cri_proto.py",
+        "--check"
+      ],
+      "exit_code": 0
+    },
+    {
+      "command": [
+        "git",
+        "diff",
+        "--check"
+      ],
+      "exit_code": 0
+    },
+    {
+      "command": [
+        "git",
+        "diff",
+        "--exit-code",
+        "--",
+        "uv.lock",
+        "packages",
+        "scripts",
+        "tests",
+        "docs/handoff/gpu-cluster-research",
+        "docs/handoff/sol-development/baseline.json",
+        "docs/handoff/sol-development/08-baseline-index.md"
+      ],
+      "exit_code": 0
+    }
+  ],
+  "agent_mutations": {
+    "host_cluster_firmware_DB_accounting": 0
+  },
+  "private_references": [
+    {
+      "path": "/tmp/gp635.PRX8lSBF/firmware.json",
+      "bytes": 31194,
+      "sha256": "a25a22c747fd95c35ce953281d22d8bed207e0d6d6ff98abc7b7e4d19d15195b"
+    },
+    {
+      "path": "/tmp/gp635.PRX8lSBF/firmware.py",
+      "bytes": 1817,
+      "sha256": "1337c10fe7b74ae1c89bccfcabe17aaaf4596ad0b1497dd2a7e6a1e1c6ba5ffb"
+    },
+    {
+      "path": "/tmp/gp635.PRX8lSBF/firmware.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/tmp/gp635.PRX8lSBF/firmware.stdout",
+      "bytes": 30925,
+      "sha256": "bd97e48e8e80c12f226af8ef67ab787ac28659676d0267c6b18606a70de4a678"
+    },
+    {
+      "path": "/tmp/gp635.PRX8lSBF/proof.py",
+      "bytes": 4879,
+      "sha256": "6e25adc73742b3ab192df55f04787029cc1d712bddfa864e37e4f383995e968c"
+    },
+    {
+      "path": "/tmp/gp635.PRX8lSBF/static-0.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/tmp/gp635.PRX8lSBF/static-0.stdout",
+      "bytes": 91,
+      "sha256": "20a5d7a7870eac80ea3fef2945fca57fc03967d5040347da9b89a4eeac5b13ea"
+    },
+    {
+      "path": "/tmp/gp635.PRX8lSBF/static-1.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/tmp/gp635.PRX8lSBF/static-1.stdout",
+      "bytes": 26,
+      "sha256": "a86d57dc7bcba437e158462495a7bc9a47619d8b157469c5b1c1174f27b27e51"
+    },
+    {
+      "path": "/tmp/gp635.PRX8lSBF/static-2.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/tmp/gp635.PRX8lSBF/static-2.stdout",
+      "bytes": 54,
+      "sha256": "66658a836e6d89616df149533ca6b700704e6e22abf6adda0b620df63cd50fcd"
+    },
+    {
+      "path": "/tmp/gp635.PRX8lSBF/static-3.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/tmp/gp635.PRX8lSBF/static-3.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/tmp/gp635.PRX8lSBF/static-4.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/tmp/gp635.PRX8lSBF/static-4.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/tmp/gp635.PRX8lSBF/static-result.json",
+      "bytes": 895,
+      "sha256": "504e9de3ebe0639de08f7ca664538aee46eb7fe2db5d74962918abfc026f15fd"
+    },
+    {
+      "path": "/tmp/gp635.PRX8lSBF/static.py",
+      "bytes": 687,
+      "sha256": "7cfe689a60db9acf94a502ab2736b186fe03b5d757ebfc7b86c3affd8bf85612"
+    }
+  ],
+  "official_sources": [
+    "https://docs.nvidia.com/dgx/dgx-spark/os-and-component-update.html",
+    "https://github.com/fwupd/fwupd/blob/2.0.20/src/fu-util.c"
+  ],
+  "remaining": [
+    "Actual firmware result and new-boot device/kernel/driver/API/ABI/ALL/runtime/current management-storage/independent recovery.",
+    "Actual P1 GPU/qualified return/existing central nonzero accounting/multinode then same-install P2/P3/RC/full fixed-source regression."
+  ],
+  "first_release_complete": false
+}

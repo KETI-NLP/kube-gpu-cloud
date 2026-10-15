@@ -1,6 +1,12 @@
 # GPT-5.6-Sol High 개발 인계서
 
-## v0.634 현재 — OS 7.6 설치 확인·firmware 조회/재부팅 다음
+## v0.635 현재 — refresh no-op 해석 정정·실제 firmware3 대상 확인
+
+[원인·실제 후보·다음 명령](../../design/spark-firmware-target-review-v0635.md)/[증거](../../evidence/spark-firmware-target-review-v0635-2026-10-15.json). metadata 최신 안내는 firmware 최신이 아니다. fwupd2.0.20의 refresh NOTHING_TO_DO/nonzero로 이전 안내의 && 뒤 조회가 건너뛰어진다. 별도 GET/JSON exit0에서 EC→0x03000508·SoC→0x02009b0b·USB-C PD→0x00000516, stable LVFS/trusted metadata·signed-payload/require-ac/needs-reboot를 확인했다. CAB 검증/실제 설치·새boot 완료는 아니다. v634 cached 업데이트 없음은 당시 이력이며 새 cluster/DB 수용 주장은 없다.
+
+다음 기존 승인 범위의 사용자 `sudo fwupdmgr upgrade`→정상 완료 후 reboot→새boot 장치 적용/API/ABI/ALL/runtime·현재 관리/storage/독립 recovery다. 전원 유지·강제/검사우회/자동 -y0·보고 업로드N·actual 결과 미입력이다. 이어 실제P1 GPU/기존 중앙 비영 정산/다중노드→동일P2/P3/RC·전수·첫 배포판 미완료다. source1589/35DB/Unknown 보존·agent firmware/OS/cluster/회계 변경0·새pytest 수집/실행/통과0/0/0·전체0다.
+
+## v0.634 이력 — OS 7.6 설치 확인·firmware 조회/재부팅 다음
 
 [실제 결과·다음 명령](../../design/spark-os-install-acceptance-v0634.md)/[증거](../../evidence/spark-os-install-acceptance-v0634-2026-10-15.json). 실제 Spark OS7.6/driver580.178/kernel7.0-1019 패키지5개 ii·dpkg audit/의존 점검 exit0·APT/DPKG 부재·새 kernel/initrd·RKE2 active다. 현재 실행 kernel6.11/기존 boot·reboot-required는 재부팅 전 상태다. Rancher Ready4/원래 WS1 관리 UID·DB UID/Ready·Spark cordon 유지·현재 engine6에 양 노드 RW각1·volume6 degraded다. 중단 중 WS1 단일 copy 위험은 남는다.
 
