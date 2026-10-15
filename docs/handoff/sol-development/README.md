@@ -1,5 +1,9 @@
 # GPT-5.6-Sol High 개발 인계서
 
+## v0.642 현재 — 자기 RM root 실제 수명·관련640pass
+
+[설계·다음 티켓](../../design/rm-root-class-lifecycle-v0642.md)/[증거](../../evidence/rm-root-class-lifecycle-v0642-2026-10-16.json). exact module/source의 유일624-byte allocation→동일 block free를 실제 연결·create1/1/free1/1·오류/누락0·FD 정리·UVM actual 회귀 성공이다. 관련9파일640 수집/실행/통과/new88·source1603/기존1600 SHA 불변·전체0·제품source b401f05/image616 미변경이다. 자기 root만의 구성요소이며 실제 사용자 GPU/전체 반환/원래 S1·중앙 정산은 아니다. 다음 P1-O3/R2 원래 실행의 RM/UVM 전체 target/지연 정리·기존 owner/S1/kernel/FD-VMA 결합→실제P1/기존 비영 정산/다중노드→같은P2/P3/RC·고정 source 전수다. 35DB/Unknown180/oldGap 보존·첫 배포판 미완료·v641 이하는 이력이다.
+
 ## v0.641 현재 — 정확한 UVM 객체·다른 CPU/thread 파괴 실제 성공·관련552pass
 
 [구현·실제/로컬 구분·다음](../../design/uvm-object-lifecycle-v0641.md)/[증거](../../evidence/uvm-object-lifecycle-v0641-2026-10-16.json). 공개 ABI의 성공한 create output으로 자기 새 UVM 객체만 선택하고 다른 thread의 정확한 destroy 진입·복귀를 연결했다. 최종 같은 소스 actual은 빈 VA1개·create1/1/destroy1/1·CPU0 anchor/CPU19 close·오류0·네 hook의 kernel/BPF missed0·own FD 정리다. 초기 per-CPU 중복 BPF19오류는 거절·별도 보존 후 함수당 단일 global event/link로 보정했다. 새 source/key/회계기·notrace 우회는 없다.

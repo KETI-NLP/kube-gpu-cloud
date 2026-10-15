@@ -1,5 +1,9 @@
 # 06 — 환경·보존·실제 시험·장애 복구 인계
 
+## v0.642 현재 — 같은 승인 helper·RM root 단회 진단 후 보존
+
+[실제 영향·다음](../../design/rm-root-class-lifecycle-v0642.md)/[증거](../../evidence/rm-root-class-lifecycle-v0642-2026-10-16.json). 같은 Spark boot/kernel7.0-1019/580.178에서 root1개 생성·다른 thread/CPU19 close·정확한 block free/누락0와 UVM actual 회귀를 수용했다. 기존 root/hostPID/RO helper·자기14FD만·새 CAP/RBAC/Pod/mount/host 파일/상주 observer·OS/제품/DB 변경0이다. 후속 Rancher4/원래DB Pod Ready/volume6 양 node RW각1·목표3의 degraded 유지다. trace/actor는 종료됐으며 재채택/같은 intent 재전송하지 않는다. local timeout/FD close만으로 반환하지 않고 oldGap/Unknown180을 보존한다. 다음 원래 실행 전체 RM/UVM target·shared/export/지연 정리·S1/kernel/FD-VMA 연결→actual P1/같은P2/P3/RC이며 추가 OS 교체 대기가 아니다. v641 이하는 이력이다.
+
 ## v0.641 현재 — 정확한 UVM 객체·다른 CPU/thread 파괴 실제 성공·관련552pass
 
 [구현·실제/로컬 구분·다음](../../design/uvm-object-lifecycle-v0641.md)/[증거](../../evidence/uvm-object-lifecycle-v0641-2026-10-16.json). 공개 ABI의 성공한 create output으로 자기 새 UVM 객체만 선택하고 다른 thread의 정확한 destroy 진입·복귀를 연결했다. 최종 같은 소스 actual은 빈 VA1개·create1/1/destroy1/1·CPU0 anchor/CPU19 close·오류0·네 hook의 kernel/BPF missed0·own FD 정리다. 초기 per-CPU 중복 BPF19오류는 거절·별도 보존 후 함수당 단일 global event/link로 보정했다. 새 source/key/회계기·notrace 우회는 없다.

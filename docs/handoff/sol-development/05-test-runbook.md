@@ -1,5 +1,9 @@
 # 05 — 개발·시험·빌드·증거 기록 실행 안내
 
+## v0.642 현재 — related640 exact·RM/UVM actual 분리
+
+[범위·결과](../../design/rm-root-class-lifecycle-v0642.md)/[증거](../../evidence/rm-root-class-lifecycle-v0642-2026-10-16.json). 안정화 source1603에서9파일640 수집/실행/통과/new88·JUnit25.535초/경고2·전체0이다. bytecode/TEST OS/link/FD 경쟁과 실제 자기 root/UVM 실험을 구분한다. 초기 sandbox638pass/2setup error는 `/usr` owner nobody 매핑의 custody 거절이며 실제 root-owner host에서 동일640을 수용했다. 경로 owner 검사를 완화하거나 해당2개를 제외하지 않는다. 새 /tmp PG만·35DB 보존·예비/진단 통과 합산0다. actual root1/1/free1/1·네 hook 누락0·UVM 회귀는 사용자 GPU/전체 반환/실제 deferred/S1 정산 수용이 아니다. 다음 original 전체 target 연결/실패·경쟁·재시작→actual P1/같은P2/P3/RC·고정 source 전수·v641 이하는 이력이다.
+
 ## v0.641 현재 — 정확한 UVM 객체·다른 CPU/thread 파괴 실제 성공·관련552pass
 
 [구현·실제/로컬 구분·다음](../../design/uvm-object-lifecycle-v0641.md)/[증거](../../evidence/uvm-object-lifecycle-v0641-2026-10-16.json). 공개 ABI의 성공한 create output으로 자기 새 UVM 객체만 선택하고 다른 thread의 정확한 destroy 진입·복귀를 연결했다. 최종 같은 소스 actual은 빈 VA1개·create1/1/destroy1/1·CPU0 anchor/CPU19 close·오류0·네 hook의 kernel/BPF missed0·own FD 정리다. 초기 per-CPU 중복 BPF19오류는 거절·별도 보존 후 함수당 단일 global event/link로 보정했다. 새 source/key/회계기·notrace 우회는 없다.

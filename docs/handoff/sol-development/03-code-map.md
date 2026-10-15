@@ -1,5 +1,9 @@
 # 03 — 코드·시험 수정 위치 지도
 
+## v0.642 현재 — RM class block 관측 위치
+
+[계약·실제 경계](../../design/rm-root-class-lifecycle-v0642.md). `packages/agent/src/gpu_platform_agent/runtime_rm_root_lifecycle_probe.py`는 exact module/build profile·고정 OS alloc/free bytecode·자기 root1개 단회 생성/종료를 담당한다. `runtime_uvm_lifecycle_probe.py`의 기존14FD/link/current/CPU/누락 검사를 공유하며 사용자/중앙 입력으로 임의 함수·주소·profile을 선택하지 않는다. `tests/test_runtime_rm_root_lifecycle_probe.py` 신규88·기존8파일과640pass·공유 backend 실제 UVM 회귀다. 원래 사용자 실행 전체 target/S1/물리 반환/중앙 정산 연결은 다음 P1-O3/R2이며 이 진단을 authority provider로 배선하지 않는다. v594 이하는 이력이다.
+
 ## v0.594 현재 — 기존 first-admission의 non-binding catalog GET 연결
 
 [계약·시험](../../design/user-serving-catalog-pre-reservation-v0594.md)/[검증](../../evidence/user-serving-catalog-pre-reservation-v0594-2026-10-12.json). `scripts/admit_user_serving.py`의 `check_placement`는 기존 Client GET·현재 generation/revision과 false authority를 대조하고 webhook/reserve 전에 호출된다. `tests/test_admit_user_serving.py`의 신규16은403/404/변조/GET 유실/재시작·later prepare drift와 기존 수명/회계를 검증하고 TEST HTTP 어댑터의 query를 보존한다. 새 endpoint/SQL/회계/권한/30초 조건0·related178 통과/전수17,006 수집만이다. 제품/API586/source25ea 유지·helper 메모리 RO503은 설치/실행/GPU 수용이 아니다. 다음은 같은 catalog 승인→원래 plan/current→P1 actual→same P2/P3/RC다.

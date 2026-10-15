@@ -183,6 +183,13 @@ def _cpus():
 class _UVMTrace(_Trace):
     """Reuse existing owned-FD/syscall cleanup, not its RM policy/authority."""
 
+    CREATE_FUNCTION = CREATE
+    DESTROY_FUNCTION = DESTROY
+    KERNEL_MODULE = "nvidia_uvm"
+
+    def instructions(self, kind):
+        return _instructions(self.map_fd, self.threads_fd, self.owner[0], kind)
+
     def __init__(self, current):
         super().__init__(current)
         self.cpus = _cpus()
@@ -220,7 +227,11 @@ class _UVMTrace(_Trace):
             self._bpf(15, struct.pack("=IIQ", link_fd, 64, c.addressof(link)))
             data = link.raw
             link_type, identity, prog_id = struct.unpack_from("=III", data)
-            expected_name = CREATE[:-1] if kind.startswith("create") else DESTROY[:-1]
+            expected_name = (
+                self.CREATE_FUNCTION[:-1]
+                if kind.startswith("create")
+                else self.DESTROY_FUNCTION[:-1]
+            )
             check(
                 link_type == 7 and identity > 0 and prog_id == struct.unpack_from("=I", prog, 4)[0]
             )
@@ -255,14 +266,17 @@ class _UVMTrace(_Trace):
         self.started = True
         try:
             self._fresh()
-            expected = {"uvm_va_space_create": [], "uvm_va_space_destroy": []}
+            expected = {
+                self.CREATE_FUNCTION[:-1].decode(): [],
+                self.DESTROY_FUNCTION[:-1].decode(): [],
+            }
             with Path("/sys/kernel/tracing/available_filter_functions").open() as stream:
                 for index, line in enumerate(stream):
                     check(index < 2_000_000 and len(line) < 4096)
                     fields = line.split()
                     if fields and fields[0] in expected:
                         expected[fields[0]].append(fields[1:])
-            check(all(value == [["[nvidia_uvm]"]] for value in expected.values()))
+            check(all(value == [["[" + self.KERNEL_MODULE + "]"]] for value in expected.values()))
             pmu = int(Path("/sys/bus/event_source/devices/kprobe/type").read_text())
             check(0 < pmu < 2**31)
             check(
@@ -270,10 +284,10 @@ class _UVMTrace(_Trace):
                 == "config:0"
             )
             self.map_fd = self._keep(self._bpf(0, struct.pack("=IIIII", 2, 4, 64, 1, 0)))
-            threads_fd = self._keep(self._bpf(0, struct.pack("=IIIII", 1, 8, 8, 64, 0)))
+            self.threads_fd = self._keep(self._bpf(0, struct.pack("=IIIII", 1, 8, 8, 64, 0)))
             for kind in ("destroy-return", "destroy-entry", "create-return", "create-entry"):
                 self._fresh()
-                raw = _instructions(self.map_fd, threads_fd, self.owner[0], kind)
+                raw = self.instructions(kind)
                 program, license = c.create_string_buffer(raw), c.create_string_buffer(b"GPL\0")
                 attr = struct.pack(
                     "=IIQQIIQII16s",
@@ -289,7 +303,9 @@ class _UVMTrace(_Trace):
                     b"gp_uvm_life",
                 )
                 program_fd = self._keep(self._bpf(5, attr))
-                symbol = c.create_string_buffer(CREATE if kind.startswith("create") else DESTROY)
+                symbol = c.create_string_buffer(
+                    self.CREATE_FUNCTION if kind.startswith("create") else self.DESTROY_FUNCTION
+                )
                 places = (
                     [(-1, self.owner[1])]
                     if kind.startswith("create")

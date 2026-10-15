@@ -1,5 +1,11 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
+## v0.642 현재 — 기존 UVM backend 재사용·RM root 유일 allocation/free 실제 연결
+
+[계약·실제/로컬 구분](rm-root-class-lifecycle-v0642.md)/[증거](../evidence/rm-root-class-lifecycle-v0642-2026-10-16.json). 추가 OS 교체/보호 우회 없이 지원 OS allocator/free와 exact loaded build의 유일성으로 자기 RM class block 수명을 실제 연결했다. 기존 trace/link/current/FD custody 재사용·새 source/권위/회계기0·actual root1/1/free1/1·누락0와 UVM 회귀 성공·관련640pass/new88·전체0다. sandbox owner 매핑은 실제 host 시험으로 분리·제품 guard 완화0이다.
+
+다음 P1-O3/R2는 원래 실행의 전체 RM/UVM target·shared/export/지연 정리→기존 original S1/kernel/FD-VMA 결합·실패/경쟁/재시작→실제 GPU/기존 비영 정산/다중노드→같은P2/P3/RC·고정 source 전수다. 자기 root1개/FD close를 전체 반환으로 승격하지 않으며 Unknown180/oldGap·기존 중앙 회계를 유지한다. 선택 기능 확대0·첫 배포판 미완료·v641 이하는 이력이다.
+
 ## v0.641 현재 — 정확한 UVM 객체·다른 CPU/thread 파괴 실제 성공·관련552pass
 
 [구현·실제/로컬 구분·다음](uvm-object-lifecycle-v0641.md)/[증거](../evidence/uvm-object-lifecycle-v0641-2026-10-16.json). 공개 ABI의 성공한 create output으로 자기 새 UVM 객체만 선택하고 다른 thread의 정확한 destroy 진입·복귀를 연결했다. 최종 같은 소스 actual은 빈 VA1개·create1/1/destroy1/1·CPU0 anchor/CPU19 close·오류0·네 hook의 kernel/BPF missed0·own FD 정리다. 초기 per-CPU 중복 BPF19오류는 거절·별도 보존 후 함수당 단일 global event/link로 보정했다. 새 source/key/회계기·notrace 우회는 없다.

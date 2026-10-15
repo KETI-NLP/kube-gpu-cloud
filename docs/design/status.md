@@ -1,4 +1,12 @@
-# v0.641 현재 — 정확한 UVM 객체·다른 CPU/thread 파괴 실제 성공·관련552pass
+# v0.642 현재 — 자기 RM root class block 실제 생성·해제·관련640pass
+
+[구현·실제/로컬 경계·다음](rm-root-class-lifecycle-v0642.md)/[증거](../evidence/rm-root-class-lifecycle-v0642-2026-10-16.json). exact module SHA/loaded build-id·공식 source/compiled 경로에서 자기 root 생성 구간의 유일한624-byte allocation을 선택하고 동일 block free를 연결했다. 최신 actual 생성1/1·free1/1·오류0·다른 thread/CPU19·네 hook 누락0·FD 정리 성공이며 공유 backend의 UVM actual 회귀도 성공이다. protected hook/private 구조체/stack/address 우회·새 회계기0다.
+
+안정화 source1603 관련9파일 **640 수집/실행/통과·신규88**·collection/JUnit exact·기존1600 SHA 불변/공유 backend1보정+새2·전체0이다. 첫 sandbox638pass/2setup error는 `/usr` owner nobody 매핑에 대한 기존 custody 거절이며 실제 root-owner host에서 동일 전수640을 수용·검사 완화0다. 기존 승인 helper/권한만 사용·host/RBAC/배포/DB/Unknown 변경0·Rancher4/원래DB Ready/volume6 양 노드 RW각1·degraded 유지다.
+
+**사용자 GPU·전체 RM/shared 자원 반환·실제 deferred 분기·original S1/중앙 정산은 아직 미완료다.** 다음 P1-O3/R2는 원래 실행의 RM roots/UVM 전체 target을 생성 때부터 기존 owner/GPUMap·S1·kernel/pidfd/cgroup·완전 FD/VMA에 연결하고 지연 정리/실패·경쟁·재시작을 검증한다. 이어 실제 P1 GPU/기존 비영 정산·다중 노드→동일 P2/P3/RC·고정 source 전수다. 자기 class block 해제를 GPU 전체 반환으로 승격하거나 oldGap/Unknown180을 소급 해제하지 않는다. 첫 배포판 미완료다.
+
+# v0.641 이력 — 정확한 UVM 객체·다른 CPU/thread 파괴 실제 성공·관련552pass
 
 [구현·실제/로컬 구분·다음](uvm-object-lifecycle-v0641.md)/[증거](../evidence/uvm-object-lifecycle-v0641-2026-10-16.json). 공개 ABI의 성공한 create output으로 자기 새 UVM 객체만 선택하고 다른 thread의 정확한 destroy 진입·복귀를 연결했다. 최종 같은 소스 actual은 빈 VA1개·create1/1/destroy1/1·CPU0 anchor/CPU19 close·오류0·네 hook의 kernel/BPF missed0·own FD 정리다. 초기 per-CPU 중복 BPF19오류는 거절·별도 보존 후 함수당 단일 global event/link로 보정했다. 새 source/key/회계기·notrace 우회는 없다.
 
