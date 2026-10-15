@@ -1,6 +1,12 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
-## v0.631 현재 적용 — 인증 복구 수용·다운로드만 먼저
+## v0.632 현재 적용 — 캐시 수용·공식 소형 보관 도구로 원복 준비
+
+[실제 검증·다음 블록](spark-package-cache-acceptance-v0632.md)/[증거](../evidence/spark-package-cache-acceptance-v0632-2026-10-15.json). 사용자 download-only 완료·APT/DPKG 종료를 확인하고 같은 Spark에서 현재 후보793개와 캐시793개/3,578,330,246 bytes의 전체 Size/SHA256을 대조했다. 메모리 APT 표시만·commit/install0·pytest793pass로 세지 않는다. no-download 모의745/48/2/6·실제580.95/6.11/OS7.2.3·기존 boot 유지다. 앞선 cache lock은 작업 종료로 해소·삭제/kill/autoremove0다.
+
+다음 P1-O3/R2는 삭제 예정 factory +1000 모듈2개를 원래 설치 상태의 deb로 보관·검증하는 것이다. 공식 dpkg-repack=1.52의 모의는0갱신/1신규/0제거·의존 추가0이며 승인된 root 터미널용 단일 블록을 제공·실행 결과 미입력이다. 로컬 repack을 vendor 서명/실제 boot 원복으로 승격하지 않는다. 이어 원문key/quarantine·현재 degraded storage/관리→공식 설치/새boot API·ABI·ALL/runtime/독립 recovery→실제P1 GPU/기존 비영 정산/다중노드→같은P2/P3/RC·전수다. source1589/SQL/lock/원본/동결/native/서명/35DB/Unknown 보존·새pytest 수집/실행/통과0/0/0·전체0·첫 배포판 미완료다.
+
+## v0.631 이력 적용 — 인증 복구 수용·다운로드만 먼저
 
 [실제 결과·다음 명령](spark-workbench-key-acceptance-v0631.md)/[증거](../evidence/spark-workbench-key-acceptance-v0631-2026-10-15.json). 사용자 sudo의 공개 키 교체/strict apt update가 오류 없이 완료됐고 agent도 같은 boot의 새 키/원래 백업 SHA·미변경580.95/6.11을 확인했다. cp 호환성 경고는 실패가 아니다. 새 모의745갱신/48신규/2제거/6보류·Rancher Ready4/원래 WS1 UID 유지·Longhorn6은 모두WS1 attached/degraded/양 노드 running replica각6·Spark47/Running42다. 키 복구 대기는 해소됐으나 OS/GPU/회계 변경0이다.
 

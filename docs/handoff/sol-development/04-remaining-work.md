@@ -1,6 +1,12 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
-## v0.631 현재 — 키 복구 완료·실제 maintenance/P1 잔여
+## v0.632 현재 — 다운로드 수용 완료·원래 factory 패키지 보관 다음
+
+[실제 검증·다음 블록](../../design/spark-package-cache-acceptance-v0632.md)/[증거](../../evidence/spark-package-cache-acceptance-v0632-2026-10-15.json). 사용자 download-only 완료·APT/DPKG 종료를 확인하고 같은 Spark에서 현재 후보793개와 캐시793개/3,578,330,246 bytes의 전체 Size/SHA256을 대조했다. 메모리 APT 표시만·commit/install0·pytest793pass로 세지 않는다. no-download 모의745/48/2/6·실제580.95/6.11/OS7.2.3·기존 boot 유지다. 앞선 cache lock은 작업 종료로 해소·삭제/kill/autoremove0다.
+
+다음 P1-O3/R2는 삭제 예정 factory +1000 모듈2개를 원래 설치 상태의 deb로 보관·검증하는 것이다. 공식 dpkg-repack=1.52의 모의는0갱신/1신규/0제거·의존 추가0이며 승인된 root 터미널용 단일 블록을 제공·실행 결과 미입력이다. 로컬 repack을 vendor 서명/실제 boot 원복으로 승격하지 않는다. 이어 원문key/quarantine·현재 degraded storage/관리→공식 설치/새boot API·ABI·ALL/runtime/독립 recovery→실제P1 GPU/기존 비영 정산/다중노드→같은P2/P3/RC·전수다. source1589/SQL/lock/원본/동결/native/서명/35DB/Unknown 보존·새pytest 수집/실행/통과0/0/0·전체0·첫 배포판 미완료다.
+
+## v0.631 이력 — 키 복구 완료·실제 maintenance/P1 잔여
 
 후속 [실제 cache lock 진단](../../evidence/spark-download-cache-lock-v0631-2026-10-15.json): 같은 download-only PID3582285가 다른 터미널pts/1에서 이미 실행 중·자식 HTTP(S)6·최근 완료 cache 파일 변경/173개 관찰이다. 재실행2회/autoremove는 잠금 거절·제거0다. **현재 next는 원래 작업의 종료 결과 확인**이며 lock 삭제/kill/추가 autoremove/동시 재실행이 아니다. 전체 다운로드 완료와 실제 설치/재부팅/GPU 수용은 아직 없다.
 

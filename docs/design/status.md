@@ -1,4 +1,10 @@
-# v0.631 현재 — 공개 키 실제 복구 수용·다음은 다운로드만
+# v0.632 현재 — 다운로드 완료·캐시793개 전체 SHA 수용
+
+[실제 검증·다음 블록](spark-package-cache-acceptance-v0632.md)/[증거](../evidence/spark-package-cache-acceptance-v0632-2026-10-15.json). 사용자 download-only 완료·APT/DPKG 종료를 확인하고 같은 Spark에서 현재 후보793개와 캐시793개/3,578,330,246 bytes의 전체 Size/SHA256을 대조했다. 메모리 APT 표시만·commit/install0·pytest793pass로 세지 않는다. no-download 모의745/48/2/6·실제580.95/6.11/OS7.2.3·기존 boot 유지다. 앞선 cache lock은 작업 종료로 해소·삭제/kill/autoremove0다.
+
+다음 P1-O3/R2는 삭제 예정 factory +1000 모듈2개를 원래 설치 상태의 deb로 보관·검증하는 것이다. 공식 dpkg-repack=1.52의 모의는0갱신/1신규/0제거·의존 추가0이며 승인된 root 터미널용 단일 블록을 제공·실행 결과 미입력이다. 로컬 repack을 vendor 서명/실제 boot 원복으로 승격하지 않는다. 이어 원문key/quarantine·현재 degraded storage/관리→공식 설치/새boot API·ABI·ALL/runtime/독립 recovery→실제P1 GPU/기존 비영 정산/다중노드→같은P2/P3/RC·전수다. source1589/SQL/lock/원본/동결/native/서명/35DB/Unknown 보존·새pytest 수집/실행/통과0/0/0·전체0·첫 배포판 미완료다.
+
+# v0.631 이력 — 공개 키 실제 복구 수용·다음은 다운로드만
 
 **다운로드 후속(2026-10-15):** [실제 잠금 진단](../evidence/spark-download-cache-lock-v0631-2026-10-15.json). 사용자 재실행2회/추가 autoremove는 cache lock에서 거절됐다. 같은 PID3582285는 pts/1에서10:44:56 KST 시작한 원래 `apt-get --download-only dist-upgrade`이며 HTTP(S) 자식6·01:53:34 UTC 관찰 직전 완료 캐시 파일 변경·deb173/2,603,456,768 bytes가 있다. 전체 완료/모든 파일의 이번 실행 귀속은 미수용·driver/kernel/OS 그대로다. **지금 다음 단계는 재실행이 아니라 원래 터미널의 다운로드 종료 결과 확인**이다. lock 삭제/kill/autoremove·새 설치0·기존 degraded/원복/P1 조건 유지다. 아래 결과 미입력은 전체 다운로드 완료 미입력을 뜻한다.
 
