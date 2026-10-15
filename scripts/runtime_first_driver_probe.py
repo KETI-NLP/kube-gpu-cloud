@@ -13,7 +13,7 @@ import threading
 from gpu_platform_agent.runtime_gpu_driver import _Detail, _library_sha256, _Process
 from gpu_platform_agent.scoped_runc import opened
 from gpu_platform_evidence import canonical
-from gpu_platform_evidence.runtime_gpu_driver import declaration
+from gpu_platform_evidence.runtime_gpu_driver import physical_declaration as declaration
 
 PROFILE = "gpu-platform-first-nvml-all-readability/v1"
 

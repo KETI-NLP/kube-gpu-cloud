@@ -421,7 +421,7 @@ def inputs(value):
 
             from gpu_platform_agent.runtime_gpu_release_sources import inputs as release_inputs
 
-            driver_contract.declaration(value["driver"])
+            driver_contract.physical_declaration(value["driver"])
             check(value["driver"]["scope"] == asdict(target.scope))
             release_inputs(value["release_sources"])
         if infrastructure:

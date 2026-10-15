@@ -1,8 +1,9 @@
-"""Original creator's pinned NVML ALL query, no new observer or accountant.
+"""Original creator's explicit NVML ALL or RM USER-client profile.
 
 Only init/shutdown and fixed read APIs. Never combine partial compute/graphics
 lists, adopt a replacement library/creator, reset a GPU or emit caller facts.
-Closing this metadata handle does not release a GPU claim or physical resource.
+No automatic fallback or global kernel-idle claim. Closing this metadata handle
+does not release a GPU claim or physical resource.
 """
 
 import ctypes
@@ -15,7 +16,9 @@ from dataclasses import asdict
 
 from gpu_platform_evidence import canonical, digest
 from gpu_platform_evidence import runtime_gpu_driver as contract
+from gpu_platform_evidence import runtime_rm_driver as rm_contract
 
+from gpu_platform_agent import runtime_rm_client_probe as rm_probe
 from gpu_platform_agent.gpu_device_spec import DeviceNode, GPUMap
 from gpu_platform_agent.runtime_creator_lease import OriginalDaemonCreator
 from gpu_platform_agent.runtime_gpu_host_admission import OriginalGPUHostAdmission
@@ -74,6 +77,17 @@ def _library_sha256(fd):
     return hashed.hexdigest()
 
 
+def _probe_sha256(fd):
+    before = os.fstat(fd)
+    check(stat.S_ISREG(before.st_mode) and before.st_uid == 0)
+    check(before.st_nlink == 1 and not before.st_mode & 0o6022)
+    check(0 < before.st_size <= 65536)
+    raw = os.read(fd, before.st_size + 1)
+    check(len(raw) == before.st_size)
+    check(file_identity(os.fstat(fd)) == file_identity(before))
+    return hashlib.sha256(raw).hexdigest()
+
+
 class OriginalGPUDriverInventory:
     def __init__(self, owner, mapping, declaration):
         self.fd = None
@@ -96,6 +110,7 @@ class OriginalGPUDriverInventory:
             )
             self.admission.observer_current()
             self.raw = canonical(declaration)
+            self.is_rm = declaration["profile"] == rm_contract.PROFILE
             self.mapping_raw = canonical(mapping.record())
             self.infrastructure = owner.gpu_infrastructure
             check(
@@ -105,6 +120,9 @@ class OriginalGPUDriverInventory:
             owner.current()
             self.infrastructure.current()
             check(thread_namespaces() == owner.creator_identity.namespaces)
+            if self.is_rm:
+                self._prepare_rm(declaration)
+                return
             with owner.metadata:
                 check(owner.gpu_driver_inventory is None)
                 with opened(declaration["library"], directory=False) as source:
@@ -148,7 +166,52 @@ class OriginalGPUDriverInventory:
     def __repr__(self):
         return "OriginalGPUDriverInventory()"
 
+    def _rm_implementation(self):
+        # Same installed implementation, not an incoming callback/provider.
+        return (
+            rm_probe.probe,
+            rm_probe.abi,
+            rm_probe._birth,
+            rm_probe._ioctl,
+            rm_probe.check,
+            rm_probe._Session,
+            rm_probe._Session.__init__,
+            rm_probe._Session.alloc,
+            rm_probe._Session.get,
+            rm_probe._Session.pids,
+            rm_probe._Session.close,
+        )
+
+    def _prepare_rm(self, declaration):
+        check(self.mapping.gpus == ((declaration["gpu_uuid"], 0),))
+        with self.owner.metadata:
+            check(self.owner.gpu_driver_inventory is None)
+            self.probe_path = rm_probe.__file__
+            with opened(self.probe_path, directory=False) as source:
+                info = os.fstat(source)
+                check(_probe_sha256(source) == declaration["probe_sha256"])
+                self.fd, self.identity = os.dup(source), file_identity(info)
+            self.implementation = self._rm_implementation()
+            self.pin = self._policy()
+            self._local()
+            self.owner.gpu_driver_inventory, self.bound = self, True
+        self.current()
+
     def _policy(self):
+        if self.is_rm:
+            return (
+                self.owner,
+                self.mapping,
+                self.mapping_raw,
+                self.raw,
+                self.pid,
+                self.infrastructure,
+                self.admission,
+                self.fd,
+                self.identity,
+                self.probe_path,
+                self.implementation,
+            )
         return (
             self.owner,
             self.mapping,
@@ -180,8 +243,12 @@ class OriginalGPUDriverInventory:
         check(tuple(DeviceNode.capture(n.path) for n in original_nodes) == original_nodes)
         check(thread_namespaces() == self.owner.creator_identity.namespaces)
         check(file_identity(os.fstat(self.fd)) == self.identity)
-        with opened(json.loads(self.raw)["library"], directory=False) as fd:
+        path = self.probe_path if self.is_rm else json.loads(self.raw)["library"]
+        with opened(path, directory=False) as fd:
             check(file_identity(os.fstat(fd)) == self.identity)
+        if self.is_rm:
+            check(self.implementation == self._rm_implementation())
+            return
         check(len(self.functions) == len(self.functions_pin))
         with open("/proc/self/maps", "rb") as stream:
             maps = stream.read(4 * 1024**2 + 1)
@@ -207,10 +274,12 @@ class OriginalGPUDriverInventory:
             check(matches == [self.identity[:2]])
 
     def current(self):
-        self._local()
-        self.infrastructure.current()
-        self._idle()
-        self._local()
+        check(self.pid == os.getpid())  # Never acquire an inherited creator lock.
+        with self.owner.metadata:
+            self._local()
+            self.infrastructure.current()
+            self._idle()
+            self._local()
 
     def _idle(self):
         observer_idle(
@@ -227,6 +296,8 @@ class OriginalGPUDriverInventory:
     def inventory(self):
         check(self.pid == os.getpid())  # Before an inherited creator lock.
         with self.owner.metadata:
+            if self.is_rm:
+                return self._rm_inventory()
             initialized = False
             shutdown = None
             try:
@@ -318,6 +389,44 @@ class OriginalGPUDriverInventory:
                             self.session_uncertain = True
                             raise GPUDriverError() from None
 
+    def _rm_inventory(self):
+        try:
+            self.current()
+            declared = json.loads(self.raw)
+            result = rm_probe.probe(
+                boot_id=self.owner.scope.boot_id,
+                driver_version=declared["driver_version"],
+                gpu_uuid=declared["gpu_uuid"],
+                current=self._rm_current,
+            )
+            check(result["observer_pid"] == self.pid)
+            birth = next(r["start_ticks"] for r in result["user_clients"] if r["pid"] == self.pid)
+            check(birth == self.owner.creator_identity.start_ticks)
+            record = dict(
+                profile=rm_contract.INVENTORY,
+                declaration=declared,
+                mapping_sha256=digest(self.mapping.record()),
+                observer_pid=self.pid,
+                observer_sha256=self.owner.creator_identity.sha256,
+                observation=result,
+                devices=[dict(uuid=declared["gpu_uuid"], major=195, minor=0)],
+            )
+            rm_contract.inventory(record)
+            self.current()  # Own metadata FD/VMA must be gone before kernel end readback.
+            return record
+        except Exception:
+            # No reconnect/adoption after ambiguous metadata failure. Original
+            # claim, source and journal remain retained, never refunded here.
+            self.session_uncertain = True
+            raise GPUDriverError() from None
+
+    def _rm_current(self):
+        # The query temporarily owns GPU FDs; observer_idle runs before/after,
+        # not while those SAME temporary metadata handles are intentionally open.
+        self._local()
+        self.infrastructure.current()
+        self._local()
+
     def _processes(self, handle):
         # Fixed bounded array avoids a NULL/count-only "empty" conclusion and
         # allocation races. Insufficient size is failure, not partial success.
@@ -343,15 +452,88 @@ class OriginalGPUDriverInventory:
         return sorted(rows, key=lambda r: r["pid"])
 
     def quiescent(self):
-        record = self.inventory()
-        self.current()
-        contract.quiescent(
-            record,
-            self.infrastructure.declaration(),
-            creator_sha256=self.owner.creator_identity.sha256,
-        )
-        self.current()
-        return record
+        check(self.pid == os.getpid())
+        with self.owner.metadata:
+            check(not self.is_rm)  # Subdevice USER census is NOT complete return proof.
+            record = self.inventory()
+            self.current()
+            contract.quiescent(
+                record,
+                self.infrastructure.declaration(),
+                creator_sha256=self.owner.creator_identity.sha256,
+            )
+            self.current()
+            return record
+
+    def retain_observation(self, node):
+        """Existing S1 only, under original claim/current lease. NOT a release fact.
+
+        Provider-only call: never accepts incoming raw, time, path or booleans.
+        Replaying retained observation does not rerun RM or enable execution.
+        """
+        from gpu_platform_agent.runtime_gpu_allocation import OriginalGPUAllocationIssuer
+        from gpu_platform_agent.runtime_gpu_node import GPUNode
+        from gpu_platform_agent.scoped_runtime_guard import aware, validate_current
+
+        check(self.pid == os.getpid() and self.is_rm and type(node) is GPUNode)
+        for name in (
+            "inventory",
+            "current",
+            "_local",
+            "_rm_inventory",
+            "_rm_current",
+            "_rm_implementation",
+        ):
+            check(
+                getattr(getattr(self, name), "__func__", None)
+                is getattr(OriginalGPUDriverInventory, name)
+            )
+        authority, target = node.handler.authority, node.handler.native.target
+        issuer = authority.gpu_allocation_issuer
+        check(type(issuer) is OriginalGPUAllocationIssuer and issuer.node is node)
+        check(issuer.creation_lease.owner is self.owner)
+        check(node.handler.native.gpu_spec.mapping == self.mapping)
+        with self.owner.metadata, authority.lease(target, "state") as lease:
+            node._binding(target.sha256, node.custody_sha256)
+            issuer._binding()
+            issuer._claimed()
+            validate_current(lease.current(), target, launch=False, now=aware(node.handler.clock()))
+            value = dict(
+                profile=rm_contract.RECORD,
+                target_sha256=target.sha256,
+                inventory=self.inventory(),
+                accounting_eligible=False,
+                release_verified=False,
+                settlement_authorized=False,
+                execution_enabled=False,
+                physical_release_verified=False,
+            )
+            self.current()
+            issuer._binding()
+            issuer._claimed()
+            validate_current(lease.current(), target, launch=False, now=aware(node.handler.clock()))
+            rm_contract.validate_record(
+                value,
+                authority.journal.binding,
+                authority.journal.state().get("gpu_allocation_open"),
+            )
+            # Content identity is idempotent. An old identical row is retained
+            # history, never a fresh currentness/ACK or physical witness.
+            rows = authority.journal.state().get("gpu_driver_observations", [])
+            if not any(canonical(row) == canonical(value) for row in rows):
+                authority.journal.append(
+                    "GPUDriverObservation",
+                    rm_contract.record_id(authority.journal.binding, value),
+                    value,
+                )
+            return dict(
+                profile=rm_contract.RECORD,
+                inventory_sha256=digest(value["inventory"]),
+                retained=len(authority.journal.state()["gpu_driver_observations"]),
+                physical_release_verified=False,
+                settlement_authorized=False,
+                execution_enabled=False,
+            )
 
     def close(self):
         if self.fd is not None:

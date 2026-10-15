@@ -8,9 +8,8 @@ import stat
 from types import SimpleNamespace
 
 import pytest
+from gpu_platform_agent import runtime_rm_client_probe as module
 from gpu_platform_evidence import runtime_gpu_driver as inventory_contract
-
-from scripts import runtime_rm_client_probe as module
 
 BOOT = "740756ad-e5bb-4547-8f43-85c3dba85604"
 GPU = "GPU-00000000-0000-0000-0000-000000000001"

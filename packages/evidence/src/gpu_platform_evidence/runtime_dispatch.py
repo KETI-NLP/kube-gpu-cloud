@@ -116,6 +116,7 @@ def replay(bundle, binding, journal_key, expected_head=None):
     gpu_deadline_facts: list = []
     gpu_fence_facts: list = []
     gpu_physical_facts: list = []
+    gpu_driver_observations: list = []
     gpu_allocation_attempt = None
     gpu_kernel_boundary = None
     deadline_kernel = None
@@ -312,6 +313,13 @@ def replay(bundle, binding, journal_key, expected_head=None):
                     == payload["service_invocation" if role == "anchor" else "timer_invocation"]
                 )
             deadline_kernel = payload
+        elif body["kind"] == "GPUDriverObservation":
+            from gpu_platform_evidence import runtime_rm_driver as rm_driver
+
+            rm_driver.validate_record(payload, binding, gpu_allocation_open)
+            require(op == rm_driver.record_id(binding, payload))
+            require(all(rm_driver.record_id(binding, row) != op for row in gpu_driver_observations))
+            gpu_driver_observations.append(payload)
         elif body["kind"] == "GPUDeadlineFact":
             from gpu_platform_evidence import runtime_gpu_deadline_fact as deadline_fact
 
@@ -692,6 +700,8 @@ def replay(bundle, binding, journal_key, expected_head=None):
         result["gpu_fence_facts"] = gpu_fence_facts
     if gpu_physical_facts:
         result["gpu_physical_facts"] = gpu_physical_facts
+    if gpu_driver_observations:
+        result["gpu_driver_observations"] = gpu_driver_observations
     if gpu_allocation_attempt is not None:
         result["gpu_allocation_attempt"] = gpu_allocation_attempt
     if gpu_kernel_boundary is not None:

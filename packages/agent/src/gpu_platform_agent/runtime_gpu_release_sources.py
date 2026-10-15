@@ -48,6 +48,7 @@ def inputs(value):
 class OriginalGPUReleaseSources:
     def __init__(self, owner, driver, value):
         check(type(owner) is OriginalDaemonCreator and type(driver) is OriginalGPUDriverInventory)
+        check(not getattr(driver, "is_rm", False))  # Incomplete RM observation cannot arm sources.
         check(driver is owner.gpu_driver_inventory and driver.owner is owner)
         self.owner, self.driver, self.pid = owner, driver, os.getpid()
         self.raw = canonical(inputs(value))

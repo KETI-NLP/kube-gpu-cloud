@@ -65,6 +65,22 @@ def test_closed_official_v3_includes_driver_and_three_original_sources(declarati
     assert execution.inputs(declaration)["profile"] == execution.PROFILE
 
 
+def test_RM_diagnostic_declaration_cannot_enable_official_release_execution(declaration):
+    from gpu_platform_evidence import runtime_rm_driver as rm
+
+    value = v3(declaration)
+    value["driver"] = dict(
+        profile=rm.PROFILE,
+        scope=value["driver"]["scope"],
+        driver_version=rm.DRIVER,
+        probe_sha256="a" * 64,
+        gpu_uuid=value["gpu"]["mapping"]["gpus"][0][0],
+    )
+    driver_contract.declaration(value["driver"])
+    with pytest.raises(ValueError):
+        execution.inputs(value)
+
+
 @pytest.mark.parametrize(
     "change",
     [

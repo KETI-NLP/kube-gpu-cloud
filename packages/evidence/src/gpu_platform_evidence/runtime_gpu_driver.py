@@ -11,6 +11,10 @@ INVENTORY = "runtime-gpu-driver-all-inventory/v1"
 
 
 def declaration(value):
+    from gpu_platform_evidence import runtime_rm_driver as rm
+
+    if type(value) is dict and value.get("profile") == rm.PROFILE:
+        return rm.declaration(value)
     shape(value, "profile scope library library_sha256 driver_version")
     require(value["profile"] == PROFILE)
     shape(value["scope"], "cluster_uid node_uid boot_id")
@@ -29,10 +33,15 @@ def declaration(value):
     )
 
 
+def physical_declaration(value):
+    declaration(value)
+    require(value["profile"] == PROFILE)  # RM diagnostics cannot enable release execution.
+
+
 def inventory(value):
     shape(value, "profile declaration mapping_sha256 observer_pid observer_sha256 mode devices")
     require(value["profile"] == INVENTORY and value["mode"] == 3 and type(value["mode"]) is int)
-    declaration(value["declaration"])
+    physical_declaration(value["declaration"])
     for name in ("mapping_sha256", "observer_sha256"):
         sha(value[name])
     number(value["observer_pid"], 1, 2**31 - 1)

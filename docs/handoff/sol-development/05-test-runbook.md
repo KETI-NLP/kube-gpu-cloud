@@ -1,6 +1,14 @@
 # 05 — 개발·시험·빌드·증거 기록 실행 안내
 
-## v0.638 현재 — Spark580 RM 관측 후보 실제 성공·관련140pass
+## v0.639 현재 — 원래 RM/S1 관측·조회 경합 보정·반환 승격 거절
+
+[구현·실제 반례·다음](../../design/original-rm-observation-v0639.md)/[증거](../../evidence/original-rm-observation-v0639-2026-10-16.json). RM component를 공유 agent 구현으로 옮기고 원래 creator/GPUMap/current·source inode/SHA에 묶어 기존 signed S1 `GPUDriverObservation`에 기록한다. content 멱등·불변 replay·현재 권한/claim 재검사·닫힌 driver의 기존 raw 읽기와 새 관측을 구분한다. 동시 조회의 GPU metadata FD와 idle 검사가 겹치는 경합을 같은 owner RLock으로 보정했다. **이 연결은 LOCAL이며 actual original-owner/S1·중앙 archive/headACK 수용은 아직 아니다.**
+
+실제 Device class 진단은 목록/자기 PID 검사에서 거절됐고, 공개 handler가 해당 class를 Device iterator로 연결하지 않음을 확인했다. 별도로 명시한 지원 Subdevice 조회는 client7/비영 memory row3·자기 session 정리 성공·Rancher4/원래DB Ready/volume6 RW각2 유지다. 이를 전역 완전성·물리 반환으로 확대하지 않고, RM의 공식 실행/preflight/release-source·quiescence와 ALL/v1 선언 laundering을 거절한다. 미배포 physical 승격 prototype은 폐기·private 보존·기존 반환/원장/Credit/Unknown 해제0이다.
+
+관련10파일 **355 수집/실행/통과·신규61**, source1597/기존1584 SHA 불변·명시9보정+새4·collection/JUnit exact·새 /tmp PG만·35DB/SQL/lock/원본/동결 보존·전체0다. 예비/폐기 prototype 통과는 최종에 합산하지 않았다. 다음 **P1-O3/R2**는 기존 kernel/pidfd/cgroup·완전 FD/VMA와 vendor 지연 client 정리의 **대상 allocation 수명**을 닫는 적격 독립 증거/실제 검증이다. 관련 없는 모든 kernel client 부재·전역 GPU free를 새 조건으로 강제하지 않는다. 이어 실제P1 GPU/기존 비영 정산/다중노드→같은P2/P3/RC·고정 source 전수·첫 배포판 미완료다.
+
+## v0.638 이력 — Spark580 RM 관측 후보 실제 성공·관련140pass
 
 [계약·실제 관측·잔여](../../design/spark-rm-client-probe-v0638.md)/[증거](../../evidence/spark-rm-client-probe-v0638-2026-10-16.json). 공식580.178.04 RM ABI의 별도 진단 profile을 구현하고 같은 새boot GB10에서 사용자 client7개/비영 memory row3개·own metadata session 정리 성공을 확인했다. internal/kernel client는 제외되므로 전역 GPU 무활동·반환/fence/기존 ALL inventory로 승격하지 않는다. 기존 root/hostPID·RO helper와 정상 GPU FD만 사용·새 CAP/RBAC/mount/상주 observer·회계기0이다.
 

@@ -2,6 +2,8 @@
 
 ## 현재 상태
 
+[v0.639](docs/design/original-rm-observation-v0639.md): 원래 owner/current에 묶인 RM 관측을 기존 S1에 내구 기록하고 동시 조회/idle 경합을 보정했다(LOCAL). 실제 Device 인수의 거절·지원 Subdevice의 client7/비영3 조회를 구분했고, RM을 물리 반환·공식 실행·ALL/v1로 승격하지 않는다. 관련355 수집/실행/통과/new61·source1597·전체0·새 /tmp PG만 사용했다. 다음은 대상 allocation의 vendor 지연 정리/기존 kernel 증거에 기반한 적격 독립 반환→실제 GPU/기존 비영 정산→같은P2/P3/RC·전수다. 첫 배포판 미완료·아래 v638 이하는 이력이다.
+
 [v0.638](docs/design/spark-rm-client-probe-v0638.md): Spark580용 별도 RM 진단 profile을 구현·실제 GB10에서 사용자 client7개/비영 memory row3개·세션 정리를 확인했다. 내부/kernel client 제외·전역 무활동/반환/ALL 권위 아님·기존 중앙 회계/Unknown 유지다. 관련140 수집/실행/통과/new40·source1593/기존1591 불변·전체0·새 /tmp PG만 사용했다. 다음은 기존 retained-original/독립 source 경로 통합·새boot 전향적 신원/실제 GPU·기존 비영 정산→같은P2/P3/RC·전수다. 첫 배포판 미완료·아래 v637 이하는 이력이다.
 
 [v0.637](docs/design/spark-scheduling-storage-recovery-v0637.md): 승인된 Spark 유지보수에서 current/단회 UID·RV·boot CAS로 원래 스케줄링 상태를 복구했다. Longhorn volume6 모두 WS1/Spark RW각1로 복구·후속 유지·목표3/실제2의 degraded 표시는 남는다. taint/timeAdded·false 생략·경쟁/응답 유실/재시작 계약을 재사용 코드로 추가·관련93 수집/실행/통과/new32·source1591/기존1589 불변·전체0이다. 다음580 ALL 관측/독립 recovery 구현·시험→실제P1 GPU/기존 정산→같은P2/P3/RC·전수·첫 배포판 미완료·아래 v636 이하는 이력이다.
