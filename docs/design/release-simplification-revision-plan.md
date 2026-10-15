@@ -1,6 +1,14 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
-## v0.639 현재 — 원래 RM/S1 관측·조회 경합 보정·반환 승격 거절
+## v0.640 현재 — 실제 kernel control·NVIDIA notrace 거절·관련474pass
+
+[구현·실제 반례·다음](rm-cleanup-probe-policy-v0640.md)/[증거](../evidence/rm-cleanup-probe-policy-v0640-2026-10-16.json). 자기 main thread·고정 함수의 bounded BPF/perf callback 진단과 부분 실패/권한 상실 시 own FD 정리를 구현했다. 최신 소스 실제 kernel control은 진입1/복귀1/depth0/error0·정리 성공이다. 그러나 **NVIDIA destructor 수용은 아니다**. core 함수는 현재 notrace 보호/ftrace 비노출로 EINVAL이며 kernel/wrapper 대조군 생성은 성공했다. 보호 설정/주소·offset 우회 없이 현재 config SHA·whitelist 사전검사로 GPU FD/root 생성 전에 거절한다.
+
+최종7파일 **474 수집/실행/통과·신규85**, collection/JUnit exact·source1599/기존1597 SHA 불변·전체 회귀0다. 기존 승인 helper/권한만 사용·새 CAP/RBAC/host 파일/제품 배포·DB/Unknown/원장 변경0이다. 후속 Rancher4/원래 DB Pod Ready/volume6 양 node RW각1 유지·desired3/actual2 degraded는 남는다. 직전 답변의 OS 재확인 요청과 달리 새boot/스케줄링 복구는 이미 수용된 이력이다.
+
+다음 **P1-O3/R2:** 보호된 core probe 재시도/추가 OS 교체를 반복하지 않고 지원 OS allocator/worker·UVM 경계와 원래 target RM root/지연 정리의 전향적 연결을 정확한 source/ABI·실제 관측으로 검증한다. 기존 kernel/pidfd/cgroup·전체 host FD/VMA와 결합하는 적격 독립 반환/실패·경쟁·재시작→실제 P1 GPU/기존 비영 정산·다중 노드→같은 P2/P3/RC·고정 source 전수다. control/wrapper return·FD 누락을 물리 반환으로 승격하거나 oldGap/Unknown180을 소급 해제하지 않는다. 첫 배포판 미완료다.
+
+## v0.639 이력 — 원래 RM/S1 관측·조회 경합 보정·반환 승격 거절
 
 [구현·실제 반례·다음](original-rm-observation-v0639.md)/[증거](../evidence/original-rm-observation-v0639-2026-10-16.json). RM component를 공유 agent 구현으로 옮기고 원래 creator/GPUMap/current·source inode/SHA에 묶어 기존 signed S1 `GPUDriverObservation`에 기록한다. content 멱등·불변 replay·현재 권한/claim 재검사·닫힌 driver의 기존 raw 읽기와 새 관측을 구분한다. 동시 조회의 GPU metadata FD와 idle 검사가 겹치는 경합을 같은 owner RLock으로 보정했다. **이 연결은 LOCAL이며 actual original-owner/S1·중앙 archive/headACK 수용은 아직 아니다.**
 
