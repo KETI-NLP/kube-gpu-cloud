@@ -14,6 +14,8 @@
 
 ## 다음 실행 — 패키지 파일만 먼저 확보
 
+후속 실제 [잠금 진단](../evidence/spark-download-cache-lock-v0631-2026-10-15.json): 사용자 두 재시도와 추가 autoremove는 cache lock 때문에 거절됐다. root PID3582285/parent3582284/pts/1의 원래 download-only 작업은10:44:56 KST부터 실행 중이며 HTTP(S) 자식6이 있다. 01:53:34 UTC 확인 때 완료 cache deb173개/2,603,456,768 bytes와 직전 ctime 변경이 관찰됐다. 이 파일 전체가 이번에 다운로드됐다고 단정하거나 전체 다운로드 완료로 세지 않는다. driver580.95/OS7.2.3/kernel6.11 그대로·dpkg 프로세스는 해당 관찰 순간 없었다. **이제 아래 명령을 다시 실행하지 않고 원래 pts/1 터미널의 완료/오류 결과를 확인한다.** lock 파일 삭제/프로세스 kill·autoremove는 하지 않는다. 이번 autoremove 시도도 잠금 확보 전에 실패해 제거를 수행하지 않았다. 최초 원격 rg 부재는 awk fallback으로 확인했으며 lslocks의 bind-mount alias 표시를 실제 cache lock 경로로 채택하지 않았다.
+
 사용자에게 Spark 터미널에서 아래 **한 줄**을 제공했다. 일반 유지보수 승인을 다시 묻거나 root 비밀번호를 요구하지 않는다.
 
 ```bash

@@ -2,6 +2,8 @@
 
 ## 현재 상태
 
+다운로드 후속: [원래 download-only 작업이 pts/1에서 실행 중](docs/evidence/spark-download-cache-lock-v0631-2026-10-15.json)이다. 같은 PID3582285의 cache lock 때문에 추가 명령들이 거절됐다. **다시 실행하지 말고 처음 다운로드를 시작한 터미널의 완료 출력을 확인한다.** lock 삭제/kill/autoremove는 하지 않는다. 다운로드 전체 완료/설치/재부팅 수용은 아직 아니다.
+
 [v0.631](docs/design/spark-workbench-key-acceptance-v0631.md): 사용자 sudo의 실제 공개 키 복구/strict update 성공·agent의 새 키/원래 백업 SHA/같은 boot 확인이다. 새 모의745/48/2/6·Rancher Ready4/WS1 관리 UID·Longhorn degraded6 유지다. 다음 한 줄 `sudo apt-get --download-only dist-upgrade`는 파일 준비만·결과 미입력이며 실제 설치/재부팅은 아니다. 실제 원복/원문key/현재관리·storage→공식 유지보수/새boot API·ALL·독립recovery→실제P1/기존 비영 정산→같은P2/P3/RC·전수·첫 배포판 미완료다. source1589/과거100/private29/기존dump SHA 보존·새pytest/전체0·OS/GPU/회계 변경0이다. 아래 v630 이하는 이력이다.
 
 [v0.630](docs/design/spark-workbench-key-recovery-v0630.md): 실제 Workbench 만료 공개 키·같은 Spark boot/NTP를 확인하고 공식 동일 전체 지문의 키로 InRelease 서명을 검증했다. 단일 키 백업/교체·strict apt update 블록 제공·실제 결과 대기다. 최신 모의745갱신/48신규/2제거/6보류·OS7.6/580.178/kernel7.0-1019로 구 cached 계획을 대체한다. source1589/과거99/private51/기존dump SHA 보존·새pytest/전수0·실제 OS/GPU0다. 다음 인증 복구→실제원복/원문key/현재관리·스토리지→공식 유지보수/새boot 실제 검증→P1 GPU/기존 정산→같은P2/P3/RC·전수·첫 배포판 미완료다. 아래 v629 이하 내용은 이력이다.

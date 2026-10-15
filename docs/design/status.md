@@ -1,5 +1,7 @@
 # v0.631 현재 — 공개 키 실제 복구 수용·다음은 다운로드만
 
+**다운로드 후속(2026-10-15):** [실제 잠금 진단](../evidence/spark-download-cache-lock-v0631-2026-10-15.json). 사용자 재실행2회/추가 autoremove는 cache lock에서 거절됐다. 같은 PID3582285는 pts/1에서10:44:56 KST 시작한 원래 `apt-get --download-only dist-upgrade`이며 HTTP(S) 자식6·01:53:34 UTC 관찰 직전 완료 캐시 파일 변경·deb173/2,603,456,768 bytes가 있다. 전체 완료/모든 파일의 이번 실행 귀속은 미수용·driver/kernel/OS 그대로다. **지금 다음 단계는 재실행이 아니라 원래 터미널의 다운로드 종료 결과 확인**이다. lock 삭제/kill/autoremove·새 설치0·기존 degraded/원복/P1 조건 유지다. 아래 결과 미입력은 전체 다운로드 완료 미입력을 뜻한다.
+
 [실제 결과·다음 명령](spark-workbench-key-acceptance-v0631.md)/[증거](../evidence/spark-workbench-key-acceptance-v0631-2026-10-15.json). 사용자 sudo의 공개 키 교체/strict apt update가 오류 없이 완료됐고 agent도 같은 boot의 새 키/원래 백업 SHA·미변경580.95/6.11을 확인했다. cp 호환성 경고는 실패가 아니다. 새 모의745갱신/48신규/2제거/6보류·Rancher Ready4/원래 WS1 UID 유지·Longhorn6은 모두WS1 attached/degraded/양 노드 running replica각6·Spark47/Running42다. 키 복구 대기는 해소됐으나 OS/GPU/회계 변경0이다.
 
 다음 사용자 명령은 `sudo apt-get --download-only dist-upgrade` 한 줄이며 **파일 다운로드만·실제 결과 미입력**이다. 설치/firmware/reboot와 구별한다. 이어 P1-O3/R2 실제 원복/원문key/quarantine·현재 관리/저장소→승인된 공식 유지보수/새boot API·ABI·ALL/runtime/독립 recovery→실제 P1 GPU/기존 비영 정산/다중노드→같은P2/P3/RC·전수다. source1589/직전private29/과거100/기존dump SHA 보존·새pytest 수집/실행/통과0/0/0·전체0·35DB 불변·Unknown180 해제0·첫 배포판 미완료다.

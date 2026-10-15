@@ -2,6 +2,8 @@
 
 ## v0.631 현재 — 키 복구 완료·실제 maintenance/P1 잔여
 
+후속 [실제 cache lock 진단](../../evidence/spark-download-cache-lock-v0631-2026-10-15.json): 같은 download-only PID3582285가 다른 터미널pts/1에서 이미 실행 중·자식 HTTP(S)6·최근 완료 cache 파일 변경/173개 관찰이다. 재실행2회/autoremove는 잠금 거절·제거0다. **현재 next는 원래 작업의 종료 결과 확인**이며 lock 삭제/kill/추가 autoremove/동시 재실행이 아니다. 전체 다운로드 완료와 실제 설치/재부팅/GPU 수용은 아직 없다.
+
 [실제 결과·다음 명령](../../design/spark-workbench-key-acceptance-v0631.md)/[증거](../../evidence/spark-workbench-key-acceptance-v0631-2026-10-15.json). 사용자 sudo의 공개 키 교체/strict apt update가 오류 없이 완료됐고 agent도 같은 boot의 새 키/원래 백업 SHA·미변경580.95/6.11을 확인했다. cp 호환성 경고는 실패가 아니다. 새 모의745갱신/48신규/2제거/6보류·Rancher Ready4/원래 WS1 UID 유지·Longhorn6은 모두WS1 attached/degraded/양 노드 running replica각6·Spark47/Running42다. 키 복구 대기는 해소됐으나 OS/GPU/회계 변경0이다.
 
 다음 사용자 명령은 `sudo apt-get --download-only dist-upgrade` 한 줄이며 **파일 다운로드만·실제 결과 미입력**이다. 설치/firmware/reboot와 구별한다. 이어 P1-O3/R2 실제 원복/원문key/quarantine·현재 관리/저장소→승인된 공식 유지보수/새boot API·ABI·ALL/runtime/독립 recovery→실제 P1 GPU/기존 비영 정산/다중노드→같은P2/P3/RC·전수다. source1589/직전private29/과거100/기존dump SHA 보존·새pytest 수집/실행/통과0/0/0·전체0·35DB 불변·Unknown180 해제0·첫 배포판 미완료다.
