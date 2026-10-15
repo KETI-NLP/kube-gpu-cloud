@@ -534,7 +534,10 @@ class OriginalGPUHostRuntime:
             issuer = self.configure_gpu(
                 node, creation_lease, policy, bootstrap_sha256=bootstrap_sha256
             )
+            capture = self._prepare_driver_lifecycle(node, issuer)
             issuer.allocate()
+            if capture is not None:
+                capture.retain()
             sources = self.owner.gpu_release_sources
             if sources is not None:
                 from gpu_platform_agent.runtime_gpu_release_sources import OriginalGPUReleaseSources
@@ -543,6 +546,37 @@ class OriginalGPUHostRuntime:
                 sources.bind(node, bootstrap_sha256)
             caller_scope()
             self.current()
+
+    def _prepare_driver_lifecycle(self, node, issuer):
+        """Closed installation opt-in, before grant, never an RPC-selected provider.
+
+        Caller holds the original runtime/creator/authority lease. Only kernel
+        FDs live in a dedicated retained thread, so it cannot invert those locks.
+        Missing/failed capture is not replaced after issuer metadata loss.
+        """
+        from gpu_platform_evidence.runtime_target_driver import PROFILE as TARGET_DRIVER
+
+        from gpu_platform_agent.runtime_gpu_host_execution import OriginalGPUHostExecution
+        from gpu_platform_agent.runtime_target_driver import OriginalTargetDriverLifecycle
+
+        self._local()
+        execution = self.execution
+        if execution is None:
+            return None
+        check(type(execution) is OriginalGPUHostExecution and execution.runtime is self)
+        execution._local()  # Includes immutable complete declaration SHA/ports.
+        profile = execution.value.get("target_driver_observation")
+        if profile is None:
+            return None
+        check(profile == TARGET_DRIVER)
+        check(type(issuer) is OriginalGPUAllocationIssuer and issuer.node is node)
+        capture = issuer.driver_lifecycle
+        if capture is None:
+            capture = OriginalTargetDriverLifecycle(node, threaded=True)
+        check(type(capture) is OriginalTargetDriverLifecycle and capture.issuer is issuer)
+        check(capture.threaded and not capture.closed and not capture.failed)
+        capture._current()
+        return capture
 
     def stop(self, *, timeout=10):
         """Explicit original metadata daemon stop only, no physical GPU return."""

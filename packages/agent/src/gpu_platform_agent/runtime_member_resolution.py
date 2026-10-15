@@ -62,10 +62,15 @@ def _declaration(value, *, identity_pending):
         + (" infrastructure" if bound in {INFRASTRUCTURE_PROFILE, RELEASE_PROFILE} else "")
         + (" driver release_sources" if bound == RELEASE_PROFILE else "")
         + (" sandbox_member_fields" if "sandbox_member_fields" in value else "")
-        + (" create_member_fields" if "create_member_fields" in value else ""),
+        + (" create_member_fields" if "create_member_fields" in value else "")
+        + (" target_driver_observation" if "target_driver_observation" in value else ""),
         # The only optional authoring recipe resolves before writable startup.
         # Full bound execution never accepts this field.
     )
+    if "target_driver_observation" in value:
+        from gpu_platform_evidence.runtime_target_driver import PROFILE as TARGET_DRIVER
+
+        check(value["target_driver_observation"] == TARGET_DRIVER)
     if not identity_pending:
         contract.selector(value["member_selector"])
     shape(value["allocation_plan"], PLAN_FIELDS)

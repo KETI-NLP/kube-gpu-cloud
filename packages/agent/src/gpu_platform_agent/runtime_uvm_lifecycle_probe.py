@@ -194,8 +194,8 @@ class _UVMTrace(_Trace):
     def extra_maps(self):
         pass
 
-    def __init__(self, current):
-        super().__init__(current)
+    def __init__(self, current, *, thread_bound=False):
+        super().__init__(current, thread_bound=thread_bound)
         self.cpus = _cpus()
         self.links = []
 

@@ -1,0 +1,149 @@
+"""One retained trace-FD thread; no authority/creator locks in its mailbox.
+
+Only fixed kernel observations run here. The caller retains the ORIGINAL
+creator/authority locks and checks current before/after each observation.
+No callbacks, paths, grants or journal writes enter this mailbox. A dead actor
+is never restarted; cleanup cannot fabricate a planned observation end.
+"""
+
+import os
+import queue
+import threading
+from pathlib import Path
+
+from gpu_platform_agent.runtime_rm_cleanup_probe import _context, check
+from gpu_platform_agent.runtime_rm_root_lifecycle_probe import _compiled_profile, _loaded_profile
+from gpu_platform_agent.runtime_target_driver_trace import TargetTrace
+
+
+class _Port:
+    def __init__(self, actor, index, baseline):
+        self.actor, self.index, self.baseline_coverage = actor, index, baseline
+
+    def state(self):
+        return self.actor.call("state", self.index)
+
+    def coverage(self):
+        return self.actor.call("coverage", self.index)
+
+    def close(self):
+        self.actor.close_trace(self.index)
+
+
+class OriginalTargetTraceActor:
+    def __init__(self, boot_id, group_id, level):
+        self.pid, self.boot_id, self.group_id, self.level = os.getpid(), boot_id, group_id, level
+        self.pin = self.pid, boot_id, group_id, level
+        self.lock, self.mailbox = threading.Lock(), queue.Queue(maxsize=1)
+        self.transport_pin = self.lock, self.mailbox
+        self.ready, self.finished = threading.Event(), threading.Event()
+        self.thread = threading.Thread(target=self._run, name="original-target-trace", daemon=True)
+        self.thread_pin = self.thread
+        self.attempted = self.failed = self.cleanup_failed = False
+        self.traces, self.ports, self.closed = [], [], set()
+
+    def _local(self):
+        check(
+            os.getpid() == self.pid
+            and self.pin == (self.pid, self.boot_id, self.group_id, self.level)
+        )
+        check(self.thread is self.thread_pin)
+        check(self.transport_pin[0] is self.lock and self.transport_pin[1] is self.mailbox)
+
+    def start(self):
+        self._local()
+        with self.lock:
+            check(not self.attempted)
+            self.attempted = True  # Before thread creation; never reset after failure/loss.
+            self.thread.start()
+            self.ready.wait()  # Readiness only. No timeout -> fake death or replacement.
+            check(not self.failed and self.thread.is_alive() and len(self.ports) == 2)
+            return tuple(self.ports)
+
+    def _run(self):
+        request = None
+        try:
+            original, _, tid = _context(self.boot_id, lambda: None, driver=True, thread_bound=True)
+            self.tid = tid
+
+            def current():
+                self._local()
+                original()  # Exact original PID/TID, root, host namespace, boot, driver.
+                _loaded_profile(original)
+                check(Path("/sys/module/nvidia_uvm/version").read_text().strip() == "580.178.04")
+
+            self.compiled = _compiled_profile(current)
+            for index, rm in enumerate((True, False)):
+                trace = TargetTrace(current, self.group_id, self.level, rm=rm, thread_bound=True)
+                self.traces.append(trace)  # Retain before partial map/hook setup.
+                trace.__enter__()
+                self.ports.append(_Port(self, index, trace.baseline_coverage))
+            self.ready.set()
+            while len(self.closed) < 2:
+                request = self.mailbox.get()
+                operation, index, done, response = request
+                self._local()
+                check(index in {0, 1} and type(index) is int)
+                if operation == "close":
+                    self.traces[index].close()  # Never requires new permission/current.
+                    self.closed.add(index)
+                    response.append(None)
+                else:
+                    check(operation in {"state", "coverage"} and index not in self.closed)
+                    response.append(getattr(self.traces[index], operation)())
+                done.set()
+                request = None
+        except BaseException:
+            self.failed = True  # Never retain private exception/traceback or retry effects.
+            if request is not None and request[0] == "close":
+                self.cleanup_failed = True  # An idempotent second close cannot erase uncertainty.
+        finally:
+            for index, trace in reversed(list(enumerate(self.traces))):
+                try:
+                    trace.close()
+                    self.closed.add(index)
+                except BaseException:
+                    self.cleanup_failed = True
+            self.finished.set()
+            self.ready.set()
+            if request is not None:
+                request[2].set()
+
+    def call(self, operation, index):
+        self._local()
+        check(type(operation) is str and operation in {"state", "coverage", "close"})
+        check(type(index) is int and index in {0, 1})
+        with self.lock:
+            check(self.attempted and not self.failed and not self.finished.is_set())
+            check(self.thread.is_alive())
+            done, response = threading.Event(), []
+            self.mailbox.put((operation, index, done, response))
+            # Poll the SAME original thread; never resend or replace on delay.
+            while not done.wait(0.05):
+                check(self.thread.is_alive() or done.is_set())
+            check(not self.failed and len(response) == 1)
+            return response[0]
+
+    def close_trace(self, index):
+        self._local()
+        if self.finished.is_set():
+            self.thread.join()
+            check(not self.cleanup_failed)
+            return
+        if index not in self.closed:
+            self.call("close", index)
+        if self.closed == {0, 1}:
+            self.thread.join()
+            check(self.finished.is_set() and not self.cleanup_failed)
+
+    def close(self):
+        self._local()
+        if not self.attempted:
+            return
+        failed = False
+        for index in (1, 0):
+            try:
+                self.close_trace(index)
+            except Exception:
+                failed = True
+        check(not failed)

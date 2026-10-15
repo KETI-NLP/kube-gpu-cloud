@@ -168,6 +168,24 @@ class GPUNode:
 
                     issuer = h.authority.gpu_allocation_issuer
                     check(type(issuer) is OriginalGPUAllocationIssuer and issuer.node is self)
+                    capture = issuer.driver_lifecycle
+                    check(
+                        issuer.creation_lease.owner.gpu_driver_captures.get(issuer.target.sha256)
+                        is capture
+                    )
+                    if capture is not None:
+                        from gpu_platform_agent.runtime_target_driver import (
+                            OriginalTargetDriverLifecycle,
+                        )
+
+                        check(type(capture) is OriginalTargetDriverLifecycle)
+                        check(capture.issuer is issuer and capture.threaded)
+                        if capture.closed:
+                            # Repeated terminal request reads SAME durable end only.
+                            check(op != "allocation-observe")
+                            check(any(r["capture_closed"] for r in capture.retained()))
+                        else:
+                            capture.retain(close=op != "allocation-observe")
                     publication = (
                         issuer.observe()
                         if op == "allocation-observe"

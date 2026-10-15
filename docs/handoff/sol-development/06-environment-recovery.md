@@ -1,6 +1,10 @@
 # 06 — 환경·보존·실제 시험·장애 복구 인계
 
-## v0.643 현재 — 같은 helper 다중 RM/UVM 진단·기존 상태 보존
+## v0.644 현재 — 원래 trace thread 실제 검증·배포/DB 불변
+
+[영향·잔여](../../design/target-driver-official-startup-v0644.md)/[증거](../../evidence/target-driver-official-startup-v0644-2026-10-16.json). 같은 Spark boot/kernel7.0-1019/580.178/기존 root·hostPID·RO helper 자기 cgroup에서 전용 thread/8hook/30FD·RM3/빈UVM2·다른 thread/CPU19·metadata pool2/조회16·누락0·join/FD EBADF를 수용했다. 이전 성공 payload와 최신 close-uncertainty 보정 payload는 분리·intent에 실제 빈 VA 효과를 명시했다. 신규 CAP/RBAC/Pod/mount/host 파일/OS/제품/DB/다른 client/GPU 계산 변경0·후속 Rancher4/원래DB Ready/volume6 양 node RW각1·desired3 degraded 유지다. 같은 intent 재전송·dead actor 채택/Unknown180·oldGap 해제0·35DB/SQL/lock/원본/동결/native/서명/dump 보존이다. 다음 공식 opt-in의 같은 실제 user GPU/S1·적격 독립 반환→P1/같은P2/P3/RC·v643 이하는 이력이다.
+
+## v0.643 이력 — 같은 helper 다중 RM/UVM 진단·기존 상태 보존
 
 [실제 영향·잔여](../../design/target-driver-lifecycle-s1-v0643.md)/[증거](../../evidence/target-driver-lifecycle-s1-v0643-2026-10-16.json). 같은 Spark boot/kernel7.0-1019/580.178·기존 root/hostPID/RO helper 자기 cgroup에서 RM root3/빈 UVM2를 생성·다른 thread/CPU19 종료·여덟 hook 누락0/30FD 정리를 확인했다. 신규 CAP/RBAC/Pod/mount/host 파일/상주 observer/OS/제품/DB 변경0·GPU 등록/mmap/채널/메모리/계산/reset/다른 client 종료0다. inherited root-only intent label은 실제 mixed 효과의 근거로 쓰지 않고 보존·실행SHA/RM3/UVM2로 정정한다. 후속 Rancher4/원래DB Ready/volume6 양 node RW각1·desired3 degraded 유지다. same intent 재전송/trace 재채택0·35DB/SQL/lock/원본/동결/native/서명/dump·oldGap/Unknown180 보존이다. 다음 공식 original startup의 grant 전 관측·실제 user/GPU/S1·shared/deferred/DMA 적격 반환→P1/같은P2/P3/RC이며 OS/재부팅 확인 반복 대기가 아니다. v642 이하는 이력이다.
 

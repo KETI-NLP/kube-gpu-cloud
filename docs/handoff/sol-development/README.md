@@ -1,6 +1,10 @@
 # GPT-5.6-Sol High 개발 인계서
 
-## v0.643 현재 — target RM/UVM 다중 수명·기존 S1 LOCAL 연결
+## v0.644 현재 — 공식 startup 관측 공급·원래 전용 스레드 유지
+
+[설계·다음 티켓](../../design/target-driver-official-startup-v0644.md)/[증거](../../evidence/target-driver-official-startup-v0644-2026-10-16.json). 명시적 설치 선언→member/bound→deadline/capture/grant/Open/S1을 연결했다(LOCAL). actual helper RM3/UVM2·누락0·metadata pool2/조회16에도 같은 관측 thread/30FD 정리·현재 Rancher/DB/양 node RW 유지다. 최종 관련1330 수집/실행/통과·신규33·경고3·전체0·제품 b401f05/image616 미변경이다. 실제 user GPU/원래 pilot S1/전체 반환·정산은 아니다. 다음 같은 실제 user 수명과 적격 독립 반환→기존 비영 정산/다중노드→같은P2/P3/RC·고정 source 전수다. 35DB/Unknown180/oldGap 보존·첫 배포판 미완료·v643 이하는 이력이다.
+
+## v0.643 이력 — target RM/UVM 다중 수명·기존 S1 LOCAL 연결
 
 [설계·다음 티켓](../../design/target-driver-lifecycle-s1-v0643.md)/[증거](../../evidence/target-driver-lifecycle-s1-v0643-2026-10-16.json). 원래 creator/GPUMap/cgroup·grant 전 S1 head에 다중 RM 후보/UVM 관측을 연결했다(LOCAL). actual은 기존 helper의 RM3/UVM2·다른 CPU/thread·오류/여덟 hook 누락0·30FD 정리다. 관련17파일1014 수집/실행/통과/new142·source1608/기존1599 SHA 불변·전체0·제품source b401f05/image616 미변경이다. 실제 user GPU/전체 shared·deferred·DMA 반환/원래 pilot S1·중앙 정산은 아니다. 다음 P1-O3/R2 공식 startup grant 전 공급·동일 실제 user 수명·적격 독립 반환→기존 비영 정산/다중노드→같은P2/P3/RC·고정 source 전수다. 35DB/Unknown180/oldGap 보존·첫 배포판 미완료·v642 이하는 이력이다.
 

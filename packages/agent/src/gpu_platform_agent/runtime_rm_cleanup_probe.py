@@ -82,12 +82,12 @@ def _instructions(map_fd, pid, *, returning):
 class _Trace:
     """Own FD lifetime only. No tracefs, bpffs pins, replace, or persistent hooks."""
 
-    def __init__(self, current, *, control=False):
-        check(type(control) is bool)
+    def __init__(self, current, *, control=False, thread_bound=False):
+        check(type(control) is type(thread_bound) is bool)
         self.current = current
         self.control = control
         self.owner = (os.getpid(), threading.get_native_id())
-        check(self.owner[0] == self.owner[1])
+        check(thread_bound or self.owner[0] == self.owner[1])
         check(platform.system() == "Linux" and platform.machine() in {"aarch64", "x86_64"})
         self.bpf_number, self.perf_number = (
             (280, 241) if platform.machine() == "aarch64" else (321, 298)
@@ -213,11 +213,11 @@ class _Trace:
         self.close()
 
 
-def _context(boot_id, current, *, driver):
+def _context(boot_id, current, *, driver, thread_bound=False):
     check(type(boot_id) is str and str(UUID(boot_id)) == boot_id and callable(current))
     check(platform.machine() == "aarch64")  # Only this exact driver/ABI pilot profile.
     pid, tid = os.getpid(), threading.get_native_id()
-    check(pid == tid)
+    check(type(thread_bound) is bool and (thread_bound or pid == tid))
 
     def original():
         check((os.getpid(), threading.get_native_id()) == (pid, tid))

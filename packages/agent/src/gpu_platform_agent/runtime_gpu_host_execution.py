@@ -401,10 +401,15 @@ def inputs(value):
             value,
             "profile binding allocation_plan start_before source permission kubernetes native sandbox gpu network caller rpc protected_majors"
             + (" infrastructure" if infrastructure else "")
-            + (" driver release_sources" if releases else ""),
+            + (" driver release_sources" if releases else "")
+            + (" target_driver_observation" if "target_driver_observation" in value else ""),
             # Driver and source identities are trusted startup inputs, never RPC facts.
         )
         check(value["profile"] in {PROFILE, INFRASTRUCTURE_PROFILE, RELEASE_PROFILE})
+        if "target_driver_observation" in value:
+            from gpu_platform_evidence.runtime_target_driver import PROFILE as TARGET_DRIVER
+
+            check(value["target_driver_observation"] == TARGET_DRIVER)
         binding = WorkloadBinding.model_validate(value["binding"])
         plan = allocation.intent_plan(value["allocation_plan"])
         check(
@@ -1261,6 +1266,12 @@ class OriginalGPUHostExecution:
             for service in (self.gpu, self.sandbox):
                 if service is not None:
                     service.close()
+            if self.gpu_lease is not None and "target_driver_observation" in self.value:
+                # Metadata restart uses stop_worker, not this terminal cleanup.
+                # Close only the SAME retained capture; never synthesize an S1 end.
+                for capture in self.gpu_lease.owner.gpu_driver_captures.values():
+                    if capture.issuer.creation_lease is self.gpu_lease:
+                        capture.close()
             for rpc in (self.start_rpc, self.create_rpc, self.sandbox_rpc):
                 if rpc is not None:
                     rpc.close()

@@ -1,6 +1,10 @@
 # 03 — 코드·시험 수정 위치 지도
 
-## v0.643 현재 — 원래 target lifecycle/S1 구현 위치
+## v0.644 현재 — 공식 startup/전용 trace thread 위치
+
+[계약·검증](../../design/target-driver-official-startup-v0644.md). agent `runtime_target_driver_actor.py`가 고정 state/coverage/close mailbox와 원래 thread/FD를 담당한다. 기존 `runtime_target_driver.py`는 명시적 threaded 경로를 지원하지만 권한/원래 owner/S1는 호출 worker의 같은 lease에 유지한다. `runtime_gpu_host_execution.py`/`runtime_member_resolution.py`는 closed 설치 설정 보존, `runtime_gpu_host_runtime.py`는 grant 전 준비/Open 뒤 기록, `runtime_gpu_node.py`는 기존 관측/close control 연결이다. 신규 actor/startup 시험2파일·기존 S1 시험 추가 등신규33·최종 관련1330 수집/실행/통과·신규33·경고3다. main-only 단회 진단 기본값/ALL gate/기존 중앙 회계는 유지·v643 이하는 이력이다.
+
+## v0.643 이력 — 원래 target lifecycle/S1 구현 위치
 
 [계약·실제/LOCAL 경계](../../design/target-driver-lifecycle-s1-v0643.md). agent의 `runtime_target_driver_trace.py`는 cgroup subtree별 RM 후보/UVM private object map·8hooks/30FD·누락/중첩/ABA/용량 검사를 담당한다. `runtime_target_driver.py`는 원래 owner/issuer/GPUMap·deadline custody·grant 이전 head·현재성/deny-only capture를 기존 signed S1에 연결한다. evidence의 동명 모듈과 `runtime_dispatch.py`는 기존 kind/id·prefix/단조/논리 종료를 검증한다. 신규 시험2파일142개·기존15파일 포함1014pass이며 실제 user/physical provider 배선은 다음 P1-O3/R2다. 임의 worker thread의 trace FD 조회/재채택·새 권위/회계기를 만들지 않는다. v642 이하는 이력이다.
 

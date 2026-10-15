@@ -1,6 +1,12 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
-## v0.643 현재 — 원래 target/S1 LOCAL 연결·공식 실제 사용자 수명 다음
+## v0.644 현재 — 공식 grant 전 공급·동일 실제 user/독립 반환 수용 다음
+
+[계약·구현·검증](../../design/target-driver-official-startup-v0644.md)/[증거](../../evidence/target-driver-official-startup-v0644-2026-10-16.json). 명시적 설치 profile→같은 현재 member/bound 선언→deadline/capture/grant/Open/S1과 기존 control의 관측/논리 종료를 연결했다(LOCAL). 원래 FD 전용 thread를 metadata worker 교체와 분리해 actual helper RM3/UVM2·pool2/조회16·누락0/30FD 정리를 확인했다. 전체 사용자 GPU/원래 pilot S1/물리 반환·정산 수용은 아니다. 최종 관련1330 수집/실행/통과·신규33·경고3·전체0다.
+
+다음 **P1-O3/R2:** 동일 실제 user 수명의 grant 이전 capture→GPU 실행→기존 S1/raw/archive/headACK/current와 target shared/export/kernel deferred·DMA/원래 end-fence/완전 host FD-VMA의 적격 독립 반환을 수용한다. 기존580 ALL/first-driver gate를 건너뛰지 않는다. 이어 기존 비영 정산/다중노드 학습·추론·진척/ETA·중지/drain→같은P2 공식 사용자 여정/복구→P3 runbook/RC·고정 source 전수다. metadata restart 때 새 capture 재채택/별도 회계/oldGap·Unknown180 해제0·35DB/보호자료 보존·첫 배포판 미완료·v643 이하는 이력이다.
+
+## v0.643 이력 — 원래 target/S1 LOCAL 연결·공식 실제 사용자 수명 다음
 
 [계약·구현·실패/경쟁/재시작](../../design/target-driver-lifecycle-s1-v0643.md)/[증거](../../evidence/target-driver-lifecycle-s1-v0643-2026-10-16.json). 원래 creator/GPUMap/cgroup subtree·grant 전 S1 head를 고정한 다중 RM 후보/UVM 관측을 기존 signed kind에 연결했다(LOCAL). actual은 기존 helper 자기 RM3/UVM2·다른 CPU/thread·오류/여덟 hook 누락0·자기30FD 정리이며 사용자 GPU/전체 반환/원래 pilot S1/정산 수용은 아니다. 관련17파일1014 수집/실행/통과/new142·source1608/이전1599 SHA 불변·전체0다. offline cache env 누락의 첫995pass/19setup error는 별도 보존·같은 source 전부 재실행·검사 완화0다.
 

@@ -1,6 +1,10 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
-## v0.643 현재 — 기존 S1/owner 재사용·target RM/UVM 수명 연결
+## v0.644 현재 — 기존 권한/원장 유지·관측 FD 소유 스레드만 분리
+
+[설계·실제/LOCAL 경계](target-driver-official-startup-v0644.md)/[증거](../evidence/target-driver-official-startup-v0644-2026-10-16.json). 공식 worker에서 main-thread 진단을 호출하던 구조 차이를 고정 관측 mailbox로 해결했다. authority/current/S1는 같은 원래 lock에 남고 actor는 고정 kernel read/close만 수행한다. 설정은 closed 설치 선언·명시적 opt-in이며 기존 ALL/first-driver·반환/정산 조건을 낮추지 않는다. metadata worker restart/응답 지연 때 같은 actor를 유지·dead actor 재생성/새 source/key/회계기0다. actual helper RM3/UVM2·누락0·pool2/조회16/30FD 정리·최종 관련1330 수집/실행/통과·신규33·경고3·전체0다. 다음 같은 실제 user/GPU/S1/적격 반환·기존 비영 정산/다중노드→같은P2/P3/RC·고정 source 전수·첫 배포판 미완료·v643 이하는 이력이다.
+
+## v0.643 이력 — 기존 S1/owner 재사용·target RM/UVM 수명 연결
 
 [구현·경계·다음](target-driver-lifecycle-s1-v0643.md)/[증거](../evidence/target-driver-lifecycle-s1-v0643-2026-10-16.json). 단일 객체 진단을 원래 member subtree의 다중 RM 후보/UVM capture로 확장하고 기존 owner metadata lock/authority lease·signed `GPUDriverObservation`을 재사용했다. 새 source/key/상태 권위/회계기0·현재성/멱등/불변 원문·close/재시작 재채택 거절을 유지한다. LOCAL original/S1와 실제 helper RM3/UVM2/누락0/30FD 정리는 구분하며 논리 종료/빈 VA·후보 수를 전체 반환으로 승격하지 않는다.
 

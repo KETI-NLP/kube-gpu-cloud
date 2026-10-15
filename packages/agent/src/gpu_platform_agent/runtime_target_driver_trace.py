@@ -148,8 +148,8 @@ def instructions(state_fd, threads_fd, objects_fd, group_id, level, kind, *, rm)
 class TargetTrace(_UVMTrace):
     THREAD_VALUE_BYTES = 16
 
-    def __init__(self, current, group_id, level, *, rm):
-        check(type(rm) is bool)
+    def __init__(self, current, group_id, level, *, rm, thread_bound=False):
+        check(type(rm) is type(thread_bound) is bool)
         self.group_id, self.level, self.rm = group_id, level, rm
         # Validate before any kernel syscall or FD allocation.
         instructions(0, 1, 2, group_id, level, "create-entry", rm=rm)
@@ -157,7 +157,7 @@ class TargetTrace(_UVMTrace):
             self.CREATE_FUNCTION, self.DESTROY_FUNCTION = b"os_alloc_mem\0", b"os_free_mem\0"
             self.KERNEL_MODULE = "nvidia"
         self.scope_pin = self._scope()
-        super().__init__(current)
+        super().__init__(current, thread_bound=thread_bound)
 
     def _scope(self):
         return (

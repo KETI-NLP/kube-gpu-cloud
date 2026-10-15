@@ -1,4 +1,12 @@
-# v0.643 현재 — target RM/UVM 다중 수명·원래 signed S1 연결·관련1014pass
+# v0.644 현재 — 공식 startup grant 전 capture·원래 관측 스레드 유지
+
+[구현·실제/LOCAL 경계·다음](target-driver-official-startup-v0644.md)/[증거](../evidence/target-driver-official-startup-v0644-2026-10-16.json). 설치의 명시적 closed 관측 profile을 independent/member/bound 입력에서 보존하고 기존 prepare_native의 deadline→capture→grant/Open→S1 순서로 공급했다. 전용 원래 스레드는 kernel 관측 FD만 소유하며 권한/원래 owner·journal은 기존 lock 아래 호출 worker에서 검사한다. metadata worker restart는 같은 actor를 유지하고 terminal cleanup만 자기 creation lease의 capture를 닫는다. 논리 end/close 불확실성·원래 deny index를 보존·새 권위/회계기0다.
+
+최신 동일 source actual helper는 RM3/UVM2의 생성·종료 count 일치·오류/여덟 hook 누락0·pool2회/조회16회에도 같은 actor·join/30FD EBADF다. 신규 CAP/RBAC/host/Pod/OS/제품/DB 변경0·후속 Rancher4/원래DB Ready/volume6 RW각2·desired3 degraded 유지다. actual user/GPU 계산/원래 pilot S1·전체 shared/deferred/DMA 반환·중앙 비영 정산은 아니다. 기존580 ALL/first-driver preflight를 생략하지 않는다.
+
+최종 source1611/27파일 **1330 수집/실행/통과·신규33**·collection/JUnit exact·JUnit1497.605초·경고3/실패·오류·skip0·전후SHA 일치/이전1599 SHA 불변이다. runner의 고정 경고2는 실제 summary3으로 정정·원문 보존이다. 이전 source/예비·fixture 보정 통과 합산0·전체 회귀0·35DB/SQL001..062/lock/원본/동결/native/서명/dump·oldGap/Unknown180 보존이다. 다음 P1-O3/R2 동일 실제 user grant 전 capture/GPU/S1/raw/archive/headACK/current와 적격 독립 반환→기존 비영 정산/다중노드→같은P2/P3/RC·고정 source 전수다. 첫 배포판 미완료·v643 이하는 이력이다.
+
+# v0.643 이력 — target RM/UVM 다중 수명·원래 signed S1 연결·관련1014pass
 
 [구현·실제/로컬 경계·다음](target-driver-lifecycle-s1-v0643.md)/[증거](../evidence/target-driver-lifecycle-s1-v0643-2026-10-16.json). 원래 creator/GPUMap·cgroup inode/계층과 grant 이전 S1 head에 묶인 다중 RM 후보/UVM 관측을 기존 `GPUDriverObservation`에 연결했다(LOCAL). 현재 권한·동일 capture·단조 counter·멱등/응답 유실·재시작 재채택 거절을 유지한다. 계획된 관측 종료는 물리 반환/FD 정리 완료가 아니며 새 source/key/회계기0이다.
 

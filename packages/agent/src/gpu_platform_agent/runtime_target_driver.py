@@ -27,8 +27,11 @@ from gpu_platform_agent.scoped_runtime_guard import aware, validate_current
 
 
 class OriginalTargetDriverLifecycle:
-    def __init__(self, node):
+    def __init__(self, node, *, threaded=False):
         self.traces, self.closed, self.failed = [], False, False
+        self.actor = None
+        check(type(threaded) is bool)
+        self.threaded = self.threaded_pin = threaded
         self.pid = os.getpid()
         try:
             check(type(node) is GPUNode)
@@ -63,9 +66,14 @@ class OriginalTargetDriverLifecycle:
                 self.group_pin,
                 self.pid,
             )
-            self.original_current, _, _ = _context(
-                self.owner.scope.boot_id, self._binding, driver=True
-            )
+            if threaded:
+                # Authority stays on this caller under its original locks.
+                # The narrow actor alone owns kernel FDs; no cross-thread FD adoption.
+                self.original_current = self._binding
+            else:
+                self.original_current, _, _ = _context(
+                    self.owner.scope.boot_id, self._binding, driver=True
+                )
             with self.owner.metadata, self.authority.lease(self.target, "state"):
                 self._binding()
                 state = self.authority.journal.state()
@@ -89,10 +97,22 @@ class OriginalTargetDriverLifecycle:
                 self.issuer.custody.inspect(node, before_grant=True)
                 compiled = _compiled_profile(self.original_current)
                 level = len(self.group.group.split("/")) - 1
-                for rm in (True, False):
-                    trace = TargetTrace(self._current, self.group_pin.inode, level, rm=rm)
-                    self.traces.append(trace)
-                    trace.__enter__()
+                if threaded:
+                    from gpu_platform_agent.runtime_target_driver_actor import (
+                        OriginalTargetTraceActor,
+                    )
+
+                    self.actor = OriginalTargetTraceActor(
+                        self.owner.scope.boot_id, self.group_pin.inode, level
+                    )
+                    self.traces.extend(self.actor.start())
+                    check(self.actor.compiled == compiled)
+                else:
+                    for rm in (True, False):
+                        trace = TargetTrace(self._current, self.group_pin.inode, level, rm=rm)
+                        self.traces.append(trace)
+                        trace.__enter__()
+                self.actor_pin = self.actor
                 self.capture = canonical(
                     dict(
                         creator_sha256=self.owner.creator_identity.sha256,
@@ -135,6 +155,9 @@ class OriginalTargetDriverLifecycle:
             )
         )
         check(type(self) is OriginalTargetDriverLifecycle and not self.closed and not self.failed)
+        check(self.threaded is self.threaded_pin)
+        if hasattr(self, "actor_pin"):
+            check(self.actor is self.actor_pin)
         if hasattr(self, "capture_pin"):
             check(self.capture == self.capture_pin)
             check(self.owner.gpu_driver_captures.get(self.target.sha256) is self)
@@ -166,12 +189,19 @@ class OriginalTargetDriverLifecycle:
         )
 
     def _current(self):
+        if self.threaded:
+            _context(self.owner.scope.boot_id, self._binding, driver=True, thread_bound=True)
+            if self.actor is not None:
+                self.actor._local()
+                check(not self.actor.failed and not self.actor.finished.is_set())
+                check(self.actor.thread.is_alive())
         self.original_current()
         _loaded_profile(self.original_current)
         check(Path("/sys/module/nvidia_uvm/version").read_text().strip() == "580.178.04")
 
     def retain(self, *, close=False):
-        check(type(close) is bool and os.getpid() == threading.get_native_id() == self.pid)
+        check(type(close) is bool and os.getpid() == self.pid)
+        check(self.threaded or threading.get_native_id() == self.pid)
         with self.owner.metadata, self.authority.lease(self.target, "state"):
             try:
                 self._current()
@@ -234,12 +264,19 @@ class OriginalTargetDriverLifecycle:
             ]
 
     def close(self):
-        check(os.getpid() == threading.get_native_id() == self.pid)
+        check(os.getpid() == self.pid)
+        check(self.threaded is self.threaded_pin)
+        check(self.threaded or threading.get_native_id() == self.pid)
         self.closed = True
         failed = False
         for trace in reversed(self.traces):
             try:
                 trace.close()
+            except Exception:
+                failed = True
+        if self.actor is not None:
+            try:
+                self.actor.close()  # Also closes partially started actor traces.
             except Exception:
                 failed = True
         check(not failed)

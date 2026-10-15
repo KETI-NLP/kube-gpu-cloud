@@ -47,7 +47,7 @@ def rows(capture):
 
 
 @pytest.fixture
-def installed(setup, monkeypatch, tmp_path):
+def installed(setup, monkeypatch, tmp_path, request):
     prepared, node, issuer, owner, *_ = setup
     state = dict(fault=None, observations=0, closes=[], generation=0)
     group = node.handler.installer.plan.anchor_group
@@ -159,7 +159,7 @@ def installed(setup, monkeypatch, tmp_path):
     )
 
     class Trace:
-        def __init__(self, current, inode, level, *, rm):
+        def __init__(self, current, inode, level, *, rm, thread_bound=False):
             self.current, self.rm, self.closed = current, rm, False
             self.baseline_coverage = [
                 dict(
@@ -208,7 +208,14 @@ def installed(setup, monkeypatch, tmp_path):
                     raise OSError("TEST uncertain close")
 
     monkeypatch.setattr(m, "TargetTrace", Trace)
-    capture = m.OriginalTargetDriverLifecycle(node)
+    from gpu_platform_agent import runtime_target_driver_actor as actor
+
+    monkeypatch.setattr(actor, "_context", m._context)
+    monkeypatch.setattr(actor, "_compiled_profile", m._compiled_profile)
+    monkeypatch.setattr(actor, "_loaded_profile", m._loaded_profile)
+    monkeypatch.setattr(actor, "Path", m.Path)
+    monkeypatch.setattr(actor, "TargetTrace", Trace)
+    capture = m.OriginalTargetDriverLifecycle(node, threaded=getattr(request, "param", False))
     try:
         yield capture, setup, state
     finally:
@@ -386,3 +393,89 @@ def test_no_new_generation_or_observation_after_logical_end(installed):
             candidate,
         )
     assert capture.authority.journal.bundle() == before
+
+
+@pytest.mark.parametrize("installed", [True], indirect=True)
+def test_official_threaded_capture_metadata_restart_uses_same_actor_and_signed_S1(installed):
+    capture, setup, state = installed
+    setup[2].allocate()
+    actor, ports = capture.actor, tuple(capture.traces)
+    state["generation"] = 3
+    for _ in range(2):
+        with ThreadPoolExecutor(max_workers=4) as pool:
+            values = list(pool.map(lambda _: capture.retain(), range(4)))
+        assert values == [values[0]] * 4
+        assert capture.actor is actor and tuple(capture.traces) == ports and actor.thread.is_alive()
+        assert len(rows(capture)) == 1 and setup[3].gpu_claims
+    with ThreadPoolExecutor(max_workers=1) as pool:
+        value = pool.submit(capture.retain, close=True).result()
+    assert value["capture_closed"] and capture.closed and not actor.thread.is_alive()
+    assert len(capture.retained()) == 2 and state["closes"] == [False, True]
+
+
+@pytest.mark.parametrize("installed", [True], indirect=True)
+@pytest.mark.parametrize("committed", [False, True])
+def test_threaded_lost_journal_response_keeps_raw_claim_and_dead_actor(
+    installed, monkeypatch, committed
+):
+    capture, setup, state = installed
+    setup[2].allocate()
+    append = capture.authority.journal.append
+
+    def lost(*args):
+        if committed:
+            append(*args)
+        raise OSError("TEST response lost")
+
+    monkeypatch.setattr(capture.authority.journal, "append", lost)
+    with ThreadPoolExecutor(max_workers=1) as pool, pytest.raises(OSError):
+        pool.submit(capture.retain).result()
+    before = state["observations"]
+    assert len(capture.retained()) == int(committed) and state["observations"] == before
+    assert not capture.actor.thread.is_alive() and setup[3].gpu_claims
+    with pytest.raises(ValueError):
+        m.OriginalTargetDriverLifecycle(setup[1], threaded=True)
+
+
+@pytest.mark.parametrize("installed", [True], indirect=True)
+def test_existing_controller_observe_and_close_preserve_same_capture_and_end(
+    installed, monkeypatch
+):
+    capture, setup, state = installed
+    _, node, issuer, owner, *_ = setup
+    issuer.allocate()
+    monkeypatch.setattr(issuer, "observe", lambda: {})  # TEST relay only, not physical authority.
+    monkeypatch.setattr(issuer, "close_allocation", lambda: {})
+
+    def dispatch(op):
+        return node.dispatch(
+            dict(operation=op, target_sha256=node.target_sha256, custody_sha256=node.custody_sha256)
+        )
+
+    assert dispatch("allocation-observe")["native_invoked"] is False
+    assert len(rows(capture)) == 1 and capture.actor.thread.is_alive()
+    dispatch("allocation-close")
+    before = capture.authority.journal.bundle()
+    dispatch("allocation-close")
+    assert capture.authority.journal.bundle() == before
+    assert capture.retained()[-1]["capture_closed"] and not capture.actor.thread.is_alive()
+    with pytest.raises(ValueError):
+        dispatch("allocation-observe")
+    assert owner.gpu_claims
+
+
+@pytest.mark.parametrize("installed", [True], indirect=True)
+def test_controller_cannot_silently_drop_retained_capture_after_metadata_slot_loss(installed):
+    capture, setup, _ = installed
+    _, node, issuer, owner, *_ = setup
+    issuer.allocate()
+    issuer.driver_lifecycle = None
+    with pytest.raises(ValueError):
+        node.dispatch(
+            dict(
+                operation="allocation-observe",
+                target_sha256=node.target_sha256,
+                custody_sha256=node.custody_sha256,
+            )
+        )
+    assert not rows(capture) and owner.gpu_claims and capture.actor.thread.is_alive()

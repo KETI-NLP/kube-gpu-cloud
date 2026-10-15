@@ -1,6 +1,10 @@
 # 05 — 개발·시험·빌드·증거 기록 실행 안내
 
-## v0.643 현재 — related1014 exact·offline native cache 명시
+## v0.644 현재 — 공식 준비/actor·related1330 최종 실행
+
+[범위·진단·결과](../../design/target-driver-official-startup-v0644.md)/[증거](../../evidence/target-driver-official-startup-v0644-2026-10-16.json). 안정화 source1611·관련27파일1330 수집/실행/통과·신규33·JUnit1497.605초/경고3/실패·오류·skip0·collection/JUnit exact·전후SHA 일치·전체0다. 기존 offline Go module cache·새 private build cache·자식 umask022/parent077·새 /tmp PG만 유지한다. 최초48pass/5setup error는 새 시험이 다른 target fixture를 가져온 문제, 중간55pass/1failure는 selector 없는 independent TEST 입력의 Pod 이름 잔류였다. 기존 managed fixture/closed 입력을 맞췄으며 제품 guard/시험 제외/의존 다운로드0다. 예비/진단 통과 합산0·actual helper pool2/조회16/RM3/UVM2/누락0/30FD는 실제 user GPU/반환/정산 수용이 아니다. 다음 same actual user/S1·적격 독립 반환→P1/같은P2/P3/RC·고정 source 전수·v643 이하는 이력이다.
+
+## v0.643 이력 — related1014 exact·offline native cache 명시
 
 [범위·실제/LOCAL 구분](../../design/target-driver-lifecycle-s1-v0643.md)/[증거](../../evidence/target-driver-lifecycle-s1-v0643-2026-10-16.json). 안정화 source1608·관련17파일1014 수집/실행/통과/new142·JUnit820.161초/경고2·실패/오류/skip0·전체0다. 최종 collection/JUnit exact·전후source SHA 일치/기존1599 불변이다. 최초995pass/19setup error는 native oracle의 offline cache env 누락으로 보존했다. `GPU_PLATFORM_NATIVE_GO_MODCACHE=/tmp/gp313.SOURCE/go-mod` 및 새 private `/tmp` `GPU_PLATFORM_NATIVE_GO_BUILD_CACHE`를 지정하고 동일 source/시험을 전부 재실행한다. GOPROXY/GOSUMDB off·의존 다운로드/uv.lock 수정/검사 완화/제외0·시험 자식 umask022/민감 parent077·새 /tmp PG만/35DB 보존이다. 새 원래 signed S1 fixture만 사용·기존 pilot/legacy raw 덮어쓰기0다. actual helper RM3/UVM2·누락0·30FD는 실제 user GPU/전체 반환/정산 수용이 아니다. 다음 공식 startup 공급·동일 실제 user 수명/적격 반환→P1/같은P2/P3/RC·고정 source 전수·v642 이하는 이력이다.
 
