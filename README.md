@@ -2,6 +2,8 @@
 
 ## 현재 상태
 
+[v0.630](docs/design/spark-workbench-key-recovery-v0630.md): 실제 Workbench 만료 공개 키·같은 Spark boot/NTP를 확인하고 공식 동일 전체 지문의 키로 InRelease 서명을 검증했다. 단일 키 백업/교체·strict apt update 블록 제공·실제 결과 대기다. 최신 모의745갱신/48신규/2제거/6보류·OS7.6/580.178/kernel7.0-1019로 구 cached 계획을 대체한다. source1589/과거99/private51/기존dump SHA 보존·새pytest/전수0·실제 OS/GPU0다. 다음 인증 복구→실제원복/원문key/현재관리·스토리지→공식 유지보수/새boot 실제 검증→P1 GPU/기존 정산→같은P2/P3/RC·전수·첫 배포판 미완료다. 아래 v629 이하 내용은 이력이다.
+
 [v0.629](docs/design/spark-official-update-compatibility-v0629.md): 실제580 library/kernel·ARM ABI 일치·부분모드성공/ALL 오류와 exact SDK를 확인했다. Spark 공식 안내도580.159이므로 generic610 강제 교체 대신 공식 Dashboard/CLI 경로를 따른다. 최신 apt 목록/모의계획은 사용자root 실행 요청·실제 설치/GUI/firmware/reboot/GPU0·source1589/새pytest0/전체0·제품/Rancher4/Unknown180 보존이다. 다음 최신계획·실제원복/원문key/관리·스토리지 → 공식 유지보수/새boot 실제API/ALL·독립recovery → P1 GPU/기존 비영 정산 → 같은P2/P3/RC·전수·첫 배포판 미완료다.
 
 [v0.628](docs/design/native-closure-prepared-journal-v0628.md): S1 준비 후 frontend 미시작을 무효과로 표시하던 terminal 응답을 보정했다. 기존 runtime 시도/false authority·원문/재시작 거절 유지·관련159 수집/실행/통과/new5·전체0다. 실제 제품616/Ready4/Unknown180 유지·보정 native 미공급·OS/GPU/회계 변경0다. Spark sudo는 여전히 password required이며 실제 root 경로 → 검토 maintenance/ALL/native/독립 recovery → P1 GPU/기존 비영 정산 → 같은 P2/P3/RC·전수가 남는다. 첫 배포판 미완료다.

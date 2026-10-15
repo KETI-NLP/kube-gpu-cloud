@@ -1,6 +1,10 @@
 # GPT-5.6-Sol High 개발 인계서
 
-## v0.629 현재 — ARM/580 API 실제 확인·공식 Spark 방법 우선
+## v0.630 현재 — 만료 저장소 키의 공식 복구·갱신 APT 계획
+
+[복구·실행 블록](../../design/spark-workbench-key-recovery-v0630.md)/[증거](../../evidence/spark-workbench-key-recovery-v0630-2026-10-15.json). 사용자 update의 Workbench EXPKEYSIG·같은 boot/NTP/만료 키/Signed-By를 확인·공식 동일 전체 지문의 키로 InRelease 서명 통과다. 키 한 파일 백업/교체·strict update 절차를 사용자에게 제공했으나 실제 실행 결과는 아직 없다. 전체 모의745갱신/48신규/2제거/6보류·OS7.6/driver580.178/kernel7.0-1019로 v629의 구 cached 계획을 대체한다. source1589/과거99/private51/기존dump SHA 보존·새pytest/전수0·실제 설치/재부팅/GPU0다. 다음 키 복구 확인→원복/원문key/관리·저장소→공식 유지보수/새boot 실제 검증→P1 GPU/기존 정산→같은P2/P3/RC·전수·첫 배포판 미완료다.
+
+## v0.629 이력 — ARM/580 API 실제 확인·공식 Spark 방법 우선
 
 [진단·다음](../../design/spark-official-update-compatibility-v0629.md)/[증거](../../evidence/spark-official-update-compatibility-v0629-2026-10-14.json). 실제 kernel/NVML580 일치·ARM C/Python ABI 일치·부분모드 성공/ALL3 오류2를 확인했다. exact580.95/580.159 헤더 모두 ALL enum 없음·현재 공식 Spark driver도580.159이므로 generic610 강제 교체를 기본 경로에서 제외했다. 공식 Dashboard/CLI·cached dist-upgrade Inst570/Remv2/Conf570·원래 factory module 제거 영향을 기록했다. source1589/새pytest0/전수0·제품/Rancher4/Unknown180/DB/PVC 불변·실제 OS/GUI/GPU0다. next 사용자 root의 최신 apt 목록/모의계획 → 실제 원복/원문key/스토리지 확인 → 공식 유지보수/새boot 실제 검증 → P1 GPU/기존 비영 정산 → 같은 P2/P3/RC·전수다.
 

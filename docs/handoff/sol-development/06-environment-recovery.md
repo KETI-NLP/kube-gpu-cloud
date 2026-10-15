@@ -1,6 +1,12 @@
 # 06 — 환경·보존·실제 시험·장애 복구 인계
 
-## v0.629 현재 — 사용자 root 운영 가능·공식 Spark 업데이트 우선
+## v0.630 현재 — Workbench 키만 좁게 복구·새 kernel 계획 구분
+
+[복구 블록·범위](../../design/spark-workbench-key-recovery-v0630.md)/[증거](../../evidence/spark-workbench-key-recovery-v0630-2026-10-15.json). Spark NTP yes/같은 boot·Workbench 만료 공개 키 및 Signed-By를 확인했다. 공식 동일 전체 지문의 갱신 키로 실제 InRelease 서명 통과·단일 공개 키 백업/교체/strict update 절차를 사용자 터미널에 제공·실제 결과 대기다. 제품 private key 회전/반출·root 자격 요청/RO mount 우회·서명검증해제0다.
+
+전체 모의745갱신/48신규/2제거/6보류·OS7.6/580.178/7.0-1019와 factory6.11 module 제거/runtime 영향이 최신이다. 기존dump SHA는 보존 확인했으나 새 RPO/실제 factory boot 원복은 아니다. v629 degraded volume6을 정상으로 가정하지 않는다. 다음 키 복구→원문key/quarantine·실제 원복/현재 관리·storage→공식 유지보수/새boot 검증→실제P1/기존 정산→같은P2/P3/RC·전수다. 실제 install/firmware/reboot/GPU/DB 변경0·pytest/전수0·보존35DB 불변·첫 배포판 미완료다.
+
+## v0.629 이력 — 사용자 root 운영 가능·공식 Spark 업데이트 우선
 
 [실제·방법](../../design/spark-official-update-compatibility-v0629.md)/[증거](../../evidence/spark-official-update-compatibility-v0629-2026-10-14.json). 사용자가root/6.11/GB10/580.95를 직접 확인·관리자 명령을 대신 실행한다. agent SSH의sudo cache 공유나 자격/NOPASSWD 요구·기존RO helper remount는 하지 않는다. 현재DGX OS7.2.3/GUIactive·driver/library580일치·ARMABI일치이며 official문서는OS7.5/driver580.159/kernel6.17·Dashboard우선/CLI대안이다. generic610 강제 교체안은 과거 준비 이력으로 보존한다.
 

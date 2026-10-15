@@ -1,4 +1,12 @@
-# v0.629 현재 — 580 호환성 실제 재검증·Spark 공식 업데이트 경로로 정정
+# v0.630 현재 — Workbench 만료 키 확인·공식 복구 검증·새 APT 계획
+
+[복구·다음 실행](spark-workbench-key-recovery-v0630.md)/[증거](../evidence/spark-workbench-key-recovery-v0630-2026-10-15.json). 사용자 실제 apt update에서 Workbench EXPKEYSIG·부분 갱신을 확인했고 같은 Spark boot/NTP yes·만료 키/전체 지문/Signed-By를 SSH RO로 대조했다. 공식 NVIDIA 공개 키는 같은 전체 지문이며 실제 InRelease VALIDSIG/exit0다. 키 두 패키지 모의 계산도 저장소 설정5개를 바꾸므로 공개 키 한 파일만 백업·교체하는 공식 좁은 절차를 사용자 sudo 터미널에 제공했다. 실제 복구 결과는 아직 입력되지 않았다.
+
+전체 모의 계획은 **745갱신/48신규/2제거/6보류·Inst793/Remv2/Conf793**·OS7.6.0/Ubuntu driver580.178.04/kernel7.0-1019다. 이전 cached570 Inst/580.159 고정안을 최신으로 사용하지 않는다. 현재 factory6.11 module 제거와 runtime/OS 변경 영향이 있으며 공식 업데이트만으로 ALL 해결 보장0다. 실제 install/firmware/reboot/GPU/DB/회계 변경0·source1589/과거증거99/직전private51/기존dump SHA 보존·새pytest 수집/실행/통과0/0/0·전체0다. 이번 제품 Ready/Unknown 새 GET 수용 주장은 없다.
+
+다음 P1-O3는 키 복구/strict update와 새 모의 요약 → 원문key/quarantine·실제factory원복/현재관리·저장소 → 승인된 공식 유지보수·새boot API/ABI/ALL/runtime/독립 recovery다. 이어 실제 P1 GPU/기존 비영 정산/다중노드 → 같은 P2/P3/RC·전수다. 610강제/서명검증우회/부분목록합성/Unknown180해제·선택확대0·첫 배포판 미완료다.
+
+# v0.629 이력 — 580 호환성 실제 재검증·Spark 공식 업데이트 경로로 정정
 
 [진단·공식 절차](spark-official-update-compatibility-v0629.md)/[증거](../evidence/spark-official-update-compatibility-v0629-2026-10-14.json). 기준 `224a00e`/schema062. 사용자는580에서 다른 원인을 확인한 뒤 필요하면 Spark 공식 방법으로 업데이트하도록 요청했고 직접 root 실행도 확인했다. 같은 boot/기존 RO helper의 실제580 kernel/NVML/library/패키지 일치·ARM C/Python ABI 일치·mode0/1/2 성공, mode3/invalid4 오류2를 확인했다. 다른 x86_64/610은 mode3 성공·mode4 오류2다. 기본 ABI/혼용보다는 현재 ALL 요구/API 호환성 차이라는 근거이며 CPU/GPU/driver 동시 차이의 완전한 인과 분리는 아니다.
 

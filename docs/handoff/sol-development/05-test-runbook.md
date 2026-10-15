@@ -1,6 +1,10 @@
 # 05 — 개발·시험·빌드·증거 기록 실행 안내
 
-## v0.629 현재 — 실제 metadata/API와 exact SDK 검사·pytest0
+## v0.630 현재 — 공개 키/실제 서명·모의 계획 검증 (pytest 아님)
+
+[실제 절차](../../design/spark-workbench-key-recovery-v0630.md)/[증거](../../evidence/spark-workbench-key-recovery-v0630-2026-10-15.json). 같은 Spark boot/NTP/Signed-By/만료 지문·전체 모의745/48/2/6·키 패키지 모의5개를 확인했다. 개발host 격리 GPG에서 NVIDIA 공식 동일 전체 지문의 공개 키로 Workbench InRelease VALIDSIG/exit0·source1589/과거99/private51/기존dump SHA 대조다. 새pytest 수집/실행/통과0/0/0·전체 회귀0이며 signature/simulation을 GPU·부팅/물리/정산 수용으로 세지 않는다. 사용자 키 교체/strict update 결과 미입력·actual OS 변경0다. 다음 인증 복구·원복/현재 storage→공식 유지보수/새boot API·ABI·ALL/runtime→실제P1/기존 정산→같은P2/P3/RC·전수다.
+
+## v0.629 이력 — 실제 metadata/API와 exact SDK 검사·pytest0
 
 [검사·제약](../../design/spark-official-update-compatibility-v0629.md)/[증거](../../evidence/spark-official-update-compatibility-v0629-2026-10-14.json). 양 노드 같은boot/기존RO helper의 실제 NVML0..4·library/kernel/package/ELF·전후SHA/init/shutdown·ARM exact580 SDK layout2 성공/enum2 예상 거절·cached 공식식 dist-upgrade exit0를 구분 기록했다. gcc 결과4를 pytest4pass로 표시하지 않는다. source1589 변경0·이번pytest/전체 수집·실행0·v628159pass는 과거 이력이다. 공식 Spark 문서/sources/SHA·설계/원본hash/OpenAPI/CRI/diff/보존을 검사한다. actual TLS/Ready4/DB/PVC/Secret/Rancher4/Unknown180 유지·GUIactive/실제 apt·firmware/reboot/GPU/회계0다. 다음 최신 apt 모의계획/원복·관리·스토리지 → 공식 유지보수/새boot 실제API/ABI/ALL → P1 GPU/기존 비영 정산 → 같은 P2/P3/RC·전수다.
 

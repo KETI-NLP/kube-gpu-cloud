@@ -1,6 +1,10 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
-## v0.629 현재 적용 — 호환성 원인 분리·범용610 대신 Spark 공식 경로
+## v0.630 현재 적용 — 저장소 인증은 키 한 파일로 복구·범위 확대 억제
+
+[실제·수정방향](spark-workbench-key-recovery-v0630.md)/[증거](../evidence/spark-workbench-key-recovery-v0630-2026-10-15.json). 사용자 apt 결과의 정확한 만료 키 오류를 공식 NVIDIA 공지와 대조하고 동일 전체 지문/실제 InRelease 서명을 확인했다. 키 복구만을 위해 전체 OS나 저장소 설정5개를 갱신하지 않고 공개 키 한 파일 백업/교체·strict update 블록을 제공·결과 대기다. 새 실제 모의745/48/2/6·OS7.6/580.178/7.0-1019를 기준으로 구 cached 계획을 대체한다. 610강제·서명우회·부분 inventory 합성·새 권위/회계기/선택확대0·source1589/pytest0·실제 OS/GPU0다. 다음 인증 복구→실제원복/원문key/현재관리·storage→공식 유지보수·새boot 실제 API/ALL·독립recovery→P1/기존 비영 정산→같은P2/P3/RC·전수·첫 배포판 미완료다.
+
+## v0.629 이력 적용 — 호환성 원인 분리·범용610 대신 Spark 공식 경로
 
 [실제/수정방향](spark-official-update-compatibility-v0629.md)/[증거](../evidence/spark-official-update-compatibility-v0629-2026-10-14.json). 사용자 이의에 따라 ARMABI/library/kernel/mode를 실제 분리검사했다. ABI 일치·580 부분모드성공/ALL 오류·exact580헤더의ALL부재 및 공식 Spark 최신driver580.159를 확인해 generic610 강제 교체를 기본에서 제외했다. 원인을 GPU고장/AMD로 단정하지 않으며 공식 업데이트만의ALL해결 보장0다. 새 상태권위/회계기/guard완화·단순부분목록 합성0·source1589/새pytest0·제품/Unknown 유지다. 사용자root의 latest apt 계획 → 원문key·quarantine/실제factory원복/관리·스토리지 → 공식 유지보수/새boot API·ABI·ALL/독립recovery → 실제P1/기존비영정산 → 같은P2/P3/RC·전수다. 승인 반복질의/RO우회/선택확대0·첫 배포판 미완료다.
 

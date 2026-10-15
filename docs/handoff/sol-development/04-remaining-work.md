@@ -1,6 +1,12 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
-## v0.629 현재 — ALL 요구/API 호환성·공식 Spark 업데이트 조건
+## v0.630 현재 — 저장소 인증 복구 후 실제 유지보수/P1 진행
+
+[원인·실행·미완료](../../design/spark-workbench-key-recovery-v0630.md)/[증거](../../evidence/spark-workbench-key-recovery-v0630-2026-10-15.json). Workbench 만료 키는 별도 확인된 오류다. 공식 동일 전체 지문/실제 InRelease 서명 검증·사용자 sudo용 단일 키 백업/교체 블록 제공까지 완료·실제 적용 결과 대기다. 전체 모의745/48/2/6·OS7.6/driver580.178/kernel7.0-1019이며 구 cached580.159/570 Inst를 최신으로 사용하지 않는다. 새pytest/전수0·source1589 보존·OS/GPU 변경0이다.
+
+**다음 P1-O3/R2:** 키 복구/strict apt update 확인→실제 factory 원복·원문key/quarantine·현재 Rancher/Longhorn→승인된 공식 유지보수/새boot API/ABI/ALL/runtime·독립 recovery→실제 NRI/raw/headACK/재전송/current/GPU/적격 반환·기존 비영 정산/다중노드→동일 설치 P2/P3/RC·고정 source 전수다. 기존 승인 재질의·610 강제/서명우회/부분 inventory 합성·Unknown180 해제/새 예산 우회0·첫 배포판 미완료다.
+
+## v0.629 이력 — ALL 요구/API 호환성·공식 Spark 업데이트 조건
 
 [실제/공식 경계](../../design/spark-official-update-compatibility-v0629.md)/[증거](../../evidence/spark-official-update-compatibility-v0629-2026-10-14.json). 사용자 직접root 실행과 조건부 공식 업데이트 요청을 반영한다. ARM exact SDK ABI 일치/580 loaded library·kernel 일치/부분모드 성공·ALL3 Invalid Argument를 확인했다. 공식 Spark 최신 안내도580.159.03이며 exact헤더에ALL없음·업데이트만으로해결 보장0다. cached 공식식 simulation은 Inst570/Remv2/Conf570 및 현재 factory module 제거를 포함·실제 적용0다.
 
