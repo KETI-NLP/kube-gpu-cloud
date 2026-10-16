@@ -41,8 +41,47 @@ class OriginalGPUPhysicalReleaseFactIssuer(_OriginalGPUReleaseFactIssuer):
         # Recovery copies committed bytes even after the original read-only
         # driver handle is closed; no fresh OS proof is reconstructed here.
 
+    def _target_observation(self):
+        """Deny a contradictory/incomplete original capture; NOT authority."""
+        from gpu_platform_evidence.runtime_target_driver import PROFILES, objects_drained
+
+        from gpu_platform_agent.runtime_target_driver import OriginalTargetDriverLifecycle
+
+        capture = self.issuer.driver_lifecycle
+        check(
+            self.creation_lease.owner.gpu_driver_captures.get(self.issuer.target.sha256) is capture
+        )
+        if capture is None:
+            check(
+                not any(
+                    r.get("profile") in PROFILES
+                    for r in self.issuer.authority.journal.state().get(
+                        "gpu_driver_observations", []
+                    )
+                )
+            )
+            return None  # Existing no-capture profile still requires ALL/end/fence.
+        check(type(capture) is OriginalTargetDriverLifecycle and capture.issuer is self.issuer)
+        check(capture.closed and not capture.failed)
+        rows = capture.retained()
+        check(rows and rows[-1]["capture_closed"] and objects_drained(rows[-1]))
+        # Existing wire fixes released_at == ORIGINAL Close. A later complete
+        # counter cannot backdate a return. Require the SAME completed counts
+        # already retained before that Close, besides every existing ALL/end gate.
+        expected = canonical(rows[-1] | {"capture_closed": False})
+        before_end = False
+        for record in self.issuer.authority.journal.bundle()["records"]:
+            body = record["body"]  # bundle() verifies the entire signed prefix.
+            if body["kind"] == "GPUAllocationClose":
+                break
+            if body["kind"] == "GPUDriverObservation" and canonical(body["payload"]) == expected:
+                before_end = True
+        check(before_end)
+        return canonical(rows[-1])
+
     def _native(self):
         self._binding()
+        observation = self._target_observation()
         driver = self.driver
         for name in ("current", "quiescent", "inventory", "_local", "_call", "_processes"):
             check(getattr(driver, name).__func__ is getattr(OriginalGPUDriverInventory, name))
@@ -104,6 +143,7 @@ class OriginalGPUPhysicalReleaseFactIssuer(_OriginalGPUReleaseFactIssuer):
         manager._current()
         current.check_binding()
         self._binding()
+        check(self._target_observation() == observation)
         return {
             "end": second,
             "driver": inventory,

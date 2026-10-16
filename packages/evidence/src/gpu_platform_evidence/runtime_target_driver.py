@@ -136,3 +136,23 @@ def release_counts(value, uvm):
     require(value["deferred_returns"] <= value["deferred_entries"] <= uvm["created_returns"])
     require(value["deferred_returns"] <= uvm["destroy_returns"])
     require(value["retired_objects"] <= uvm["destroy_returns"])
+
+
+def objects_drained(value):
+    """Observation-map completion only; never physical/return authority."""
+    require(
+        type(value) is dict and type(value.get("profile")) is str and value["profile"] in PROFILES
+    )
+    for key in ("RM_candidates", "UVM"):
+        counts(value[key])
+        row = value[key]
+        if len({row[k] for k in COUNTS.split() if k != "errors"}) != 1:
+            return False
+    if value["profile"] == V2:
+        row = value["UVM_release"]
+        release_counts(row, value["UVM"])
+        return (
+            row["deferred_entries"] == row["deferred_returns"]
+            and row["retired_objects"] == value["UVM"]["created_returns"]
+        )
+    return True

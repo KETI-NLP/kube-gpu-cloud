@@ -46,6 +46,47 @@ def rows(capture):
     return capture.authority.journal.state().get("gpu_driver_observations", [])
 
 
+def original_end(capture, setup, monkeypatch, *, retired=False):
+    """Existing real signed Close/outbox, positive kernel end explicitly TEST."""
+    _, node, issuer, *_ = setup
+    if not retired:
+        node.device.install(deny=True)
+    state = capture.authority.journal.state()
+    original = capture.held.original
+    proof = dict(
+        boundary=deepcopy(state["gpu_allocation_open"]["boundary"]),
+        deny_program=None if retired else state["operations"]["device-deny"]["program"],
+        anchor_invocation=original.service_invocation,
+        anchor_sha256=digest(original.record()),
+        census_sha256=digest("TEST whole host end, not GPU return"),
+        tasks_examined=2,
+        fds_examined=0,
+    )
+    if retired:
+        proof.update(
+            original_anchor=original.record(),
+            anchor_exit=dict(
+                profile="original-pidfd-exit/v1",
+                original_sha256=original.anchor.sha256,
+                device=1,
+                inode=2,
+                mode=0o600,
+                exited=True,
+            ),
+            member_end=dict(state="Retired", identity=original.cgroup.__dict__),
+        )
+    scans = []
+
+    def inspect(_):
+        scans.append(True)
+        return deepcopy(proof)
+
+    monkeypatch.setattr(
+        issuer.custody, "inspect_retired_end" if retired else "inspect_end", inspect
+    )
+    return proof, scans
+
+
 @pytest.fixture
 def installed(setup, monkeypatch, tmp_path, request):
     prepared, node, issuer, owner, *_ = setup
@@ -472,7 +513,7 @@ def test_existing_controller_observe_and_close_preserve_same_capture_and_end(
     _, node, issuer, owner, *_ = setup
     issuer.allocate()
     monkeypatch.setattr(issuer, "observe", lambda: {})  # TEST relay only, not physical authority.
-    monkeypatch.setattr(issuer, "close_allocation", lambda: {})
+    original_end(capture, setup, monkeypatch)
 
     def dispatch(op):
         return node.dispatch(

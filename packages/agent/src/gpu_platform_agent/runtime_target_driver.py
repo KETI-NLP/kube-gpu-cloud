@@ -177,7 +177,10 @@ class OriginalTargetDriverLifecycle:
         self.owner.current()
         self.issuer._binding()
         check(canonical(self.mapping.record()) == self.mapping_raw)
-        check(self.group.inspect() == self.group_pin)
+        state = self.authority.journal.state()
+        closed = state.get("gpu_allocation_close")
+        if closed is None:
+            check(self.group.inspect() == self.group_pin)
         check(self.original.target_sha256 == self.target.sha256)
         check(
             self.original.anchor.cgroup
@@ -189,12 +192,32 @@ class OriginalTargetDriverLifecycle:
             self.authority.gpu_deadline_kernel_custody or self.authority.gpu_deadline_anchor_custody
         )
         check(type(held) in {GPUDeadlineAnchorCustody, GPUDeadlineKernelCustody})
-        state = self.authority.journal.state()
         key = "deadline_kernel" if type(held) is GPUDeadlineKernelCustody else "deadline_anchor"
         check(held.original.record() == state.get(key))
         check(key == "deadline_kernel" or state.get("deadline_kernel") is None)
         check(held.group is self.group and held.original.cgroup == self.group_pin)
-        held.inspect(self.target)
+        if closed is None:
+            held.inspect(self.target)
+        else:
+            # After ORIGINAL Close, the original anchor/cgroup may have retired.
+            # Use its existing positive end/pidfd/root custody, NEVER discover
+            # another cgroup or infer end from a failed live-path lookup.
+            from gpu_platform_evidence.runtime_gpu_allocation import RETIRED_PROFILE
+
+            inspect = (
+                self.issuer.custody.inspect_retired_end
+                if closed["profile"] == RETIRED_PROFILE
+                else self.issuer.custody.inspect_end
+            )
+
+            def stable(proof):
+                return {
+                    k: v
+                    for k, v in proof.items()
+                    if k not in {"census_sha256", "tasks_examined", "fds_examined"}
+                }
+
+            check(stable(inspect(self.node)) == stable(closed["proof"]))
         permission = self.authority.current_reader(self.target, "state")
         validate_current(
             permission, self.target, launch=False, now=aware(self.node.handler.clock())
@@ -211,8 +234,9 @@ class OriginalTargetDriverLifecycle:
         _loaded_profile(self.original_current)
         check(Path("/sys/module/nvidia_uvm/version").read_text().strip() == "580.178.04")
 
-    def retain(self, *, close=False):
-        check(type(close) is bool and os.getpid() == self.pid)
+    def retain(self, *, close=False, require_drained=False):
+        check(type(close) is type(require_drained) is bool and os.getpid() == self.pid)
+        check(not require_drained or close)
         check(self.threaded or threading.get_native_id() == self.pid)
         with self.owner.metadata, self.authority.lease(self.target, "state"):
             try:
@@ -222,6 +246,7 @@ class OriginalTargetDriverLifecycle:
                 self.issuer._claimed()
                 state = self.authority.journal.state()
                 check(state.get("gpu_allocation_open") is not None)
+                check(not require_drained or state.get("gpu_allocation_close") is not None)
                 # A committed logical terminal forbids even a previously seen
                 # value: idempotency must not resample a closed observation.
                 check(
@@ -252,6 +277,10 @@ class OriginalTargetDriverLifecycle:
                     **{k: False for k in contract.FALSE.split()},
                     **({"UVM_release": release} if self.profile == contract.V2 else {}),
                 )
+                if require_drained and not contract.objects_drained(value):
+                    close = value["capture_closed"] = (
+                        False  # Keep SAME actor, no wait/timeout fact.
+                    )
                 self._current()
                 self.issuer._claimed()
                 rows = state.get("gpu_driver_observations", [])

@@ -5,7 +5,8 @@ accounting. A trusted deployment supplies the real cooperating current reader.
 The GPU profile is mandatory here; this is not a generic CPU fallback.
 """
 
-from contextlib import contextmanager
+import os
+from contextlib import contextmanager, nullcontext
 from datetime import UTC, datetime
 
 from gpu_platform_evidence.node_observation import sha
@@ -122,7 +123,7 @@ class GPUNode:
                 }
             )
             h = self.handler
-            with h.authority.lease(h.native.target, "state"):
+            with self._creator_metadata(), h.authority.lease(h.native.target, "state"):
                 self._binding(request["target_sha256"], request["custody_sha256"])
                 if op == "claim-release":
                     from gpu_platform_agent.runtime_gpu_allocation import (
@@ -184,8 +185,8 @@ class GPUNode:
                             # Repeated terminal request reads SAME durable end only.
                             check(op != "allocation-observe")
                             check(any(r["capture_closed"] for r in capture.retained()))
-                        else:
-                            capture.retain(close=op != "allocation-observe")
+                        elif op == "allocation-observe":
+                            capture.retain()
                     publication = (
                         issuer.observe()
                         if op == "allocation-observe"
@@ -193,10 +194,21 @@ class GPUNode:
                         if op == "allocation-close"
                         else issuer.close_retired_allocation()
                     )
+                    observation = {}
+                    if capture is not None and op != "allocation-observe":
+                        if not capture.closed:
+                            # Close validates ORIGINAL end first. If it only
+                            # recovered pending Open/raw, do not end observation.
+                            ended = h.authority.journal.state().get("gpu_allocation_close")
+                            capture.retain(
+                                close=ended is not None, require_drained=ended is not None
+                            )
+                        observation = {"driver_observation_closed": capture.closed}
                     return publication | {
                         "operation": op,
                         "native_invoked": False,
                         "independent_deadline_verified": False,
+                        **observation,
                     }
                 if (
                     op in {"create", "start"}
@@ -230,6 +242,18 @@ class GPUNode:
                 return h.invoke(op)
         except Exception:
             raise GPUNodeError() from None
+
+    def _creator_metadata(self):
+        # SAME lock order as issuer/capture/direct metadata callers. A controller
+        # request must not hold the journal while waiting for creator metadata.
+        from gpu_platform_agent.runtime_gpu_allocation import OriginalGPUAllocationIssuer
+
+        issuer = self.handler.authority.gpu_allocation_issuer
+        if issuer is None:
+            return nullcontext()
+        check(type(issuer) is OriginalGPUAllocationIssuer and issuer.node is self)
+        check(issuer.pid == os.getpid())  # Before touching any fork-inherited lock.
+        return issuer.creation_lease.owner.metadata
 
 
 @contextmanager

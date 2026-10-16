@@ -1,6 +1,12 @@
 # 03 — 코드·시험 수정 위치 지도
 
-## v0.645 현재 — v2 UVM trace/S1·terminal guard 위치
+## v0.646 현재 — 원래 end 후 관측 유지·반환 모순 거절
+
+[계약·구현·잔여](../../design/target-driver-post-end-v0646.md)/[증거](../../evidence/target-driver-post-end-v0646-2026-10-16.json). 기존 issuer의 signed Close/원래 end 검사를 먼저 처리하고 미완료 RM/UVM/deferred 관측은 같은 actor에 유지한다. 기존 live-end 또는 명시적 retired-end로 종료 후 현재성을 검사하며 path 부재 fallback/재채택0다. controller lock은 원래 metadata→journal로 맞추고 fork는 lock 전에 거절한다. 기존 physical 경로는 관측의 pending/failed/논리 end만 있음/slot 유실 및 signed 이력과 두 slot 동시 유실을 거절한다. 동일 완료 raw가 Close 이전에 있어야 하며 늦은 완료를 이전 반환시각으로 소급하지 않는다. 이는 deny-only 검사이며 ALL/end/fence·중앙 회계 조건을 대체하지 않는다. LOCAL source1614·관련13파일 **407 수집/실행/통과·신규29**·경고3/실패·오류·skip0·collection/JUnit exact·전후SHA 일치/이전1608 SHA 불변·전체0다. 실제 cluster/GPU/DB 접속·제품 배포0·과거 actual 재합산0다. `runtime_gpu_node.py`는 순서/lock, agent `runtime_target_driver.py`는 post-end 원래 custody/관측 유지, evidence 동명 모듈은 objects_drained, `runtime_gpu_physical_fact.py`는 deny-only interlock을 담당한다. 신규 `test_runtime_target_driver_end.py`29개와 기존 관련 회귀다.
+
+다음 **P1-O3/R2:** 완료 관측과 원래 불변 allocation end 시각의 전향적 연결·grant 이전 durable capture 시작/연속성·전체 owner 상실 복구와 target shared/export/deferred/DMA·원래 end/fence/전체 host FD-VMA 적격 독립 반환이다. 관측 raw 첫 commit 전 전체 metadata 유실까지 해결했다고 주장하지 않는다. 같은 실제 user GPU/S1/raw/archive/headACK/current→기존 비영 정산/다중노드·진척/ETA·중지/drain→같은P2 공식 사용자 여정/복구→P3 runbook/RC·고정 source 전수다. 35DB/Unknown180/oldGap 보존·첫 배포판 미완료·v645 이하는 이력이다.
+
+## v0.645 이력 — v2 UVM trace/S1·terminal guard 위치
 
 [계약·구현·경계](../../design/target-uvm-deferred-lifecycle-v0645.md)/[증거](../../evidence/target-uvm-deferred-lifecycle-v0645-2026-10-16.json). agent `runtime_uvm_release_trace.py`는 6hook/21FD·88-byte state·16-byte thread key·40-byte object value/atomic retirement다. `runtime_uvm_lifecycle_probe.py`의 확장점은 legacy v1을 보존한다. actor/target driver·execution/member/runtime은 closed v2와 같은 capture를 유지한다. evidence 동명 모듈/dispatch는 기존 S1의 UVM_release·단조·누락/profile을 검증한다. producer retain은 durable terminal을 kernel 조회/멱등 검사 전에 거절한다. 신규 bytecode 시험70개 및 기존 actor/startup/S1 보강·terminal 회귀3개를 포함한다. 최종 source1613·관련21파일 **1022 수집/실행/통과·net 신규99**·경고3/실패·오류·skip0·collection/JUnit exact·전후SHA 일치·이전1600 SHA 불변·전체0다.
 
