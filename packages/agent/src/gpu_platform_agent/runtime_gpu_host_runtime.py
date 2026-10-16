@@ -555,7 +555,7 @@ class OriginalGPUHostRuntime:
         Missing/failed capture is not replaced after issuer metadata loss.
         """
         from gpu_platform_evidence.runtime_target_driver import PROFILES as TARGET_DRIVERS
-        from gpu_platform_evidence.runtime_target_driver import V2, V3
+        from gpu_platform_evidence.runtime_target_driver import V2, V3, V4
 
         from gpu_platform_agent.runtime_gpu_host_execution import OriginalGPUHostExecution
         from gpu_platform_agent.runtime_target_driver import OriginalTargetDriverLifecycle
@@ -582,7 +582,7 @@ class OriginalGPUHostRuntime:
             capture = OriginalTargetDriverLifecycle(
                 node,
                 threaded=True,
-                **({"profile": profile} if profile in {V2, V3} else {}),
+                **({"profile": profile} if profile in {V2, V3, V4} else {}),
                 **pin_options,
             )
         check(type(capture) is OriginalTargetDriverLifecycle and capture.issuer is issuer)

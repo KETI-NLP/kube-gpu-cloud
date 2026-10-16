@@ -16,6 +16,7 @@ from pathlib import Path
 
 from gpu_platform_evidence import canonical, digest
 from gpu_platform_evidence.node_observation import sha, shape, uuid
+from gpu_platform_evidence.runtime_target_trace_pins import RESOURCE_SCOPES, byte_limit
 
 from gpu_platform_agent.cgroup_device_link import BpfCgroupDeviceLink
 from gpu_platform_agent.cgroup_device_link_pin import LinkFilePin, OriginalLinkPinPort
@@ -26,6 +27,7 @@ from gpu_platform_agent.strict_json import decode_json
 
 PROFILE = "runtime-original-target-trace-pins/v1"
 GENERATIONS = "runtime-original-target-trace-pins/v2"
+RESOURCES = "runtime-original-target-trace-pins/v3"
 FALSE = dict(
     allocation_authority_verified=False,
     physical_release_verified=False,
@@ -154,9 +156,10 @@ class OriginalTargetTracePins:
             probe_missed=struct.unpack_from("=Q", raw, 48)[0],
         )
 
-    def _read_state(self, fd, size, *, captured=False):
+    def _read_state(self, fd, size, *, captured=False, resource=False):
         self._local()
-        check(type(captured) is bool)
+        check(type(captured) is type(resource) is bool)
+        check(not resource or captured and size == 64)
         check(type(fd) is int and fd >= 0 and type(size) is int and size in {64, 88})
         key, value = c.c_uint32(0), c.create_string_buffer(size)
         raw = struct.pack("=IIQQQ", fd, 0, c.addressof(key), c.addressof(value), 0)
@@ -169,6 +172,8 @@ class OriginalTargetTracePins:
             == 0
         )
         counts = struct.unpack("=" + "Q" * (size // 8), value.raw)
+        if resource:
+            check(counts[0] == 0 and counts[5] <= counts[4] <= counts[1] <= counts[3] <= counts[2])
         result = dict(
             zip(
                 (
@@ -199,7 +204,7 @@ class OriginalTargetTracePins:
     def _read_element(self, fd, key, size):
         self._local()
         check(type(fd) is int and fd >= 0 and type(key) in {c.c_uint32, c.c_uint64})
-        check(type(size) is int and size in {8, 24})
+        check(type(size) is int and size in {8, 24, 72})
         value = c.create_string_buffer(size)
         raw = struct.pack("=IIQQQ", fd, 0, c.addressof(key), c.addressof(value), 0)
         data = c.create_string_buffer(raw, len(raw))
@@ -233,13 +238,14 @@ class OriginalTargetTracePins:
         return following.value  # private key, never serialized in recovery output
 
     def _original(self, traces):
-        check(type(traces) is tuple and len(traces) in {2, 3})
+        check(type(traces) is tuple and len(traces) in {2, 3, 4})
         rm, uvm = traces[:2]
         check(type(rm) is TargetTrace and rm.rm is True)
         check((type(uvm) is TargetTrace and uvm.rm is False) or type(uvm) is TargetUVMReleaseTrace)
         check((rm.group_id, rm.level) == (uvm.group_id, uvm.level))
         scopes = [("RM", rm), ("UVM", uvm)]
-        generations = len(traces) == 3
+        resources = len(traces) == 4
+        generations = len(traces) >= 3
         if generations:
             from gpu_platform_agent.runtime_rm_retirement_trace import (
                 RMRetirementTrace,
@@ -254,6 +260,24 @@ class OriginalTargetTracePins:
             for trace in (pack.os_blocks, pack.locks):
                 check((trace.group_id, trace.level) == (rm.group_id, rm.level))
             scopes += [("OS", pack.os_blocks), ("RW", pack.locks)]
+        if resources:
+            from gpu_platform_agent.runtime_rm_resource_graph import (
+                _DMA,
+                RMResourceGraphTrace,
+                _Contiguous,
+                _Import,
+                _System,
+            )
+
+            graph = traces[3]
+            check(type(graph) is RMResourceGraphTrace)
+            check(graph.current == traces[2].current)
+            check((graph.group_id, graph.level) == (rm.group_id, rm.level))
+            check(graph.coverage() == graph.baseline_coverage)
+            check(tuple(graph.traces) == graph.trace_pins and len(graph.traces) == 4)
+            check(tuple(type(t) for t in graph.traces) == (_System, _Contiguous, _DMA, _Import))
+            check(graph.traces[2].pages == tuple(graph.traces[:2]))
+            scopes += list(zip(RESOURCE_SCOPES, graph.traces, strict=True))
         rows, fds = [], {}
         for scope, trace in scopes:
             trace._fresh()
@@ -275,6 +299,8 @@ class OriginalTargetTracePins:
                 ]
             elif scope == "RW":
                 values = [("map-state", trace.map_fd)]  # borrowed maps have ONE original role
+            elif scope in RESOURCE_SCOPES:
+                values += [("map-counter", trace.counter_fd), ("map-history", trace.history_fd)]
             for program, link, kind, _cookie in trace.links:
                 values += [("program-" + kind, program), ("link-" + kind, link)]
             for role, fd in values:
@@ -285,7 +311,7 @@ class OriginalTargetTracePins:
                 rows.append(dict(role=role, object=self._object_info(fd, role)))
             trace._fresh()
         value = dict(
-            profile=GENERATIONS if generations else PROFILE,
+            profile=RESOURCES if resources else GENERATIONS if generations else PROFILE,
             boot_id=self.boot_id,
             namespace=self.namespace,
             cgroup_id=rm.group_id,
@@ -297,7 +323,7 @@ class OriginalTargetTracePins:
 
     def _object_info(self, fd, role):
         category = role.split("/")[1].split("-")[0]
-        if category == "program" and role.split("/")[0] in {"OS", "RW"}:
+        if category == "program" and role.split("/")[0] in {"OS", "RW", *RESOURCE_SCOPES}:
             return self._info(fd, category, max_maps=7)
         return self._info(fd, category)
 
@@ -308,7 +334,10 @@ class OriginalTargetTracePins:
     def pin_objects(self, traces, declaration, *, before_effect):
         self._local()
         check(callable(before_effect))
-        check(type(declaration) is dict and len(canonical(declaration)) <= 32768)
+        check(
+            type(declaration) is dict
+            and len(canonical(declaration)) <= byte_limit(declaration.get("profile"))
+        )
         declaration = decode_json(canonical(declaration), "original trace pin intent")
         _validate(declaration)
         with self.lock:
@@ -347,7 +376,7 @@ class OriginalTargetTracePins:
                 pins=pins,
                 **FALSE,
             )
-            check(len(canonical(receipt)) <= 32768)
+            check(len(canonical(receipt)) <= byte_limit(receipt["profile"]))
             with self.restore(receipt, before_read=current):
                 pass
             current()
@@ -358,7 +387,9 @@ class OriginalTargetTracePins:
     def restore(self, receipt, *, before_read):
         self._local()
         check(callable(before_read))
-        check(type(receipt) is dict and len(canonical(receipt)) <= 32768)
+        check(
+            type(receipt) is dict and len(canonical(receipt)) <= byte_limit(receipt.get("profile"))
+        )
         receipt = decode_json(canonical(receipt), "retained original trace pins")
         shape(
             receipt,
@@ -367,7 +398,7 @@ class OriginalTargetTracePins:
         )
         check(
             type(receipt["profile"]) is str
-            and receipt["profile"] in {PROFILE, GENERATIONS}
+            and receipt["profile"] in {PROFILE, GENERATIONS, RESOURCES}
             and all(receipt[k] is False for k in FALSE)
         )
         check(
@@ -379,7 +410,7 @@ class OriginalTargetTracePins:
         check(declaration["boot_id"] == self.boot_id and declaration["namespace"] == self.namespace)
         check(
             receipt["declaration_sha256"] == digest(declaration)
-            and len(canonical(receipt)) <= 32768
+            and len(canonical(receipt)) <= byte_limit(receipt["profile"])
         )
         check(
             type(receipt["pins"]) is list
@@ -547,7 +578,7 @@ class RetainedTargetTracePins:
     def _generation_snapshot(self):
         from gpu_platform_agent.runtime_rm_retained_history import snapshot, verify
 
-        check(self.receipt["profile"] == GENERATIONS)
+        check(self.receipt["profile"] in {GENERATIONS, RESOURCES})
         self.current()
         objects = {r["role"]: r["object"] for r in self.receipt["declaration"]["objects"]}
 
@@ -606,11 +637,84 @@ class RetainedTargetTracePins:
                 counts=counts,
                 **(
                     {"RM_generations": self._generation_snapshot()}
-                    if self.receipt["profile"] == GENERATIONS
+                    if self.receipt["profile"] in {GENERATIONS, RESOURCES}
+                    else {}
+                ),
+                **(
+                    {"RM_resources": self._resource_snapshot()}
+                    if self.receipt["profile"] == RESOURCES
                     else {}
                 ),
                 **FALSE,
             )
+
+    def _resource_snapshot(self):
+        """Read only signed ORIGINAL pins, with current checks per kernel I/O.
+
+        No attachment, late pointer join, history mutation or owner re-creation.
+        A full second private snapshot catches changes across the four scopes.
+        """
+        from gpu_platform_agent.runtime_rm_resource_history import verify
+        from gpu_platform_agent.runtime_rm_resource_report import assemble
+
+        check(self.receipt["profile"] == RESOURCES)
+        self.current()
+        objects = {r["role"]: r["object"] for r in self.receipt["declaration"]["objects"]}
+
+        def guarded(role, action):
+            self._guard()
+            port, pin = self._ports[role]
+            port.current(pin)
+            check(self.owner._object_info(self._fds[role], role) == objects[role])
+            value = action()
+            self._guard()
+            port.current(pin)
+            check(self.owner._object_info(self._fds[role], role) == objects[role])
+            self._guard()
+            return value
+
+        def snapshot(scope):
+            roles = tuple(scope + "/map-" + name for name in ("counter", "objects", "history"))
+            pin = tuple(self._fds[role] for role in roles)
+            byfd = dict(zip(pin, roles, strict=True))
+
+            def state():
+                role = scope + "/map-state"
+                return guarded(
+                    role,
+                    lambda: self.owner._read_state(
+                        self._fds[role], 64, captured=True, resource=True
+                    ),
+                ) | dict(
+                    physical_release_verified=False,
+                    accounting_or_execution_authority=False,
+                    pending_blocks=0,
+                )
+
+            def sample():
+                value = state()
+                value["pending_blocks"] = value["captured_blocks"] - value["destroy_returns"]
+                return value
+
+            return verify(
+                sample,
+                lambda fd, key, size: guarded(
+                    byfd[fd], lambda: self.owner._read_element(fd, key, size)
+                ),
+                lambda previous: guarded(roles[1], lambda: self.owner._next_key(pin[1], previous)),
+                pin,
+                "rm_dma"
+                if scope == "DMA"
+                else "rm_dmabuf_import"
+                if scope == "IMPORT"
+                else "rm_system_pages",
+            )
+
+        before = [snapshot(scope) for scope in RESOURCE_SCOPES]
+        result = assemble(before)
+        check(before == [snapshot(scope) for scope in RESOURCE_SCOPES])
+        self.current()
+        return result
 
     def __enter__(self):
         try:

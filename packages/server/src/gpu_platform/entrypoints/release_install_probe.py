@@ -46,12 +46,17 @@ RUNTIME_MODULES = tuple(
         "runtime_rm_retirement_program",
         "runtime_rm_retirement_trace",
         "runtime_rm_retained_history",
+        "runtime_rm_resource_program",
+        "runtime_rm_resource_graph",
+        "runtime_rm_resource_history",
+        "runtime_rm_resource_report",
     )
 ) + (
     "gpu_platform_evidence.runtime_target_driver",
     "gpu_platform_evidence.runtime_target_trace_pins",
     "gpu_platform_evidence.runtime_rm_driver",
     "gpu_platform_evidence.runtime_rm_generation",
+    "gpu_platform_evidence.runtime_rm_resource_graph",
 )
 
 

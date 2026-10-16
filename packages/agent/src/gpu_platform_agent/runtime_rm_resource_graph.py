@@ -92,54 +92,20 @@ class _ResourceTrace(RMOSBlockTrace):
         return struct.unpack("=" + "Q" * words, value.raw)
 
     def _history(self):
-        before = RMOSBlockTrace.sample(self)
-        check(before["errors"] == 0 and before["created_entries"] == before["created_returns"])
-        count = self._read(self.counter_fd, c.c_uint32(0), 1)[0]
-        check(count == before["captured_blocks"] <= LIMIT)
-        rows, latest = {}, {}
-        for token in range(1, count + 1):
-            row = self._read(self.history_fd, c.c_uint32(token), 9)
-            pointer, initial, flags, device, quantity, backing, stamp, kind, creator = row
-            check(pointer > 0 and initial == token * 16 + 1 and flags in {3, 11, 27})
-            check(pointer not in latest or rows[latest[pointer]][2] == 27)
-            if self.MODE == "rm_dma":
-                check(device > 0 and quantity > 0 and creator == 0 and kind in {0, 1, 2})
-                check((stamp == 0) if kind == 0 else backing > 0 and stamp % 16 == 1)
-            elif self.MODE == "rm_dmabuf_import":
-                check(device > 0 and quantity < 2**31 and creator > 0)
-                check(backing == stamp == kind == 0)
-            else:
-                check(device == quantity == backing == stamp == kind == creator == 0)
-            rows[token], latest[pointer] = row, token
-        master, previous = {}, None
-        while True:
-            key = self._next_key(previous)
-            if key is None:
-                break
-            check(key not in master and len(master) < LIMIT)
-            master[key] = self._read(self.objects_fd, c.c_uint64(key), 1)[0]
-            previous = key
-        check(set(master) == set(latest))
-        for pointer, token in latest.items():
-            row = rows[token]
-            check(master[pointer] == row[1] + {3: 0, 11: 1, 27: 2}[row[2]])
-        check(sum(r[2] in {11, 27} for r in rows.values()) == before["destroy_entries"])
-        check(sum(r[2] == 27 for r in rows.values()) == before["destroy_returns"])
-        check(count == self._read(self.counter_fd, c.c_uint32(0), 1)[0])
-        check(before == RMOSBlockTrace.sample(self))
-        return before, rows, latest
+        from gpu_platform_agent.runtime_rm_resource_history import verify
+
+        return verify(
+            lambda: RMOSBlockTrace.sample(self),
+            lambda fd, key, size: self._read(fd, key, size // 8),
+            self._next_key,
+            (self.counter_fd, self.objects_fd, self.history_fd),
+            self.MODE,
+        )
 
     def sample(self):
-        before, rows, latest = self._history()
-        return {
-            **before,
-            "profile": "runtime-target-typed-resource-generations/v1",
-            "resource_kind": self.MODE,
-            "retained_generations": len(rows),
-            "reused_generations": len(rows) - len(latest),
-            "positive_free_returns": before["destroy_returns"],
-            "whole_GPU_return_verified": False,
-        }
+        from gpu_platform_agent.runtime_rm_resource_report import resource
+
+        return resource(self.MODE, self._history())
 
 
 class _System(_ResourceTrace):
@@ -213,29 +179,12 @@ class RMResourceGraphTrace:
             check(tuple(self.traces) == self.trace_pins)
             coverage = self.coverage()
             snapshots = [t._history() for t in self.traces]
-            pages = [s[1] for s in snapshots[:2]]
-            edges = complete = unresolved = 0
-            for row in snapshots[2][1].values():
-                if row[7] == 0:
-                    unresolved += 1
-                    continue
-                backing = pages[row[7] - 1].get(row[6] >> 4)
-                check(backing is not None and backing[:2] == (row[5], row[6]))
-                edges += 1
-                complete += row[2] == backing[2] == 27
-            # Read all original maps again: no count-only or newly discovered pointer join.
-            resources = [t.sample() for t in self.traces]
+            from gpu_platform_agent.runtime_rm_resource_report import assemble
+
+            result = assemble(snapshots)
             check(snapshots == [t._history() for t in self.traces])
             check(coverage == self.coverage())
-            return dict(
-                profile="runtime-target-typed-resource-graph/v1",
-                resources=resources,
-                prospective_page_DMA_edges=edges,
-                positive_unmap_and_same_generation_page_free=complete,
-                unresolved_or_preexisting_DMA_inputs=unresolved,
-                exporter_peer_pool_firmware_completeness_verified=False,
-                whole_GPU_or_fence_or_accounting_or_execution_authority=False,
-            )
+            return result
         except BaseException:
             self.failed = True  # failure is sticky; no resampling into a later success
             raise
@@ -255,3 +204,7 @@ class RMResourceGraphTrace:
         except BaseException:
             self.failed = True
             raise
+
+    def state(self):
+        """Fixed actor mailbox port; no authority/current callback injection."""
+        return self.sample()

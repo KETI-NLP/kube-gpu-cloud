@@ -20,6 +20,7 @@ from gpu_platform_agent.runtime_uvm_release_trace import TargetUVMReleaseTrace
 
 RELEASE_PROFILE = "runtime-original-target-driver-lifecycle/v2"
 GENERATION_PROFILE = "runtime-original-target-driver-lifecycle/v3"
+RESOURCE_PROFILE = "runtime-original-target-driver-lifecycle/v4"
 
 
 class _Port:
@@ -43,7 +44,12 @@ class OriginalTargetTraceActor:
         check(
             type(profile) is str
             and profile
-            in {"runtime-original-target-driver-lifecycle/v1", RELEASE_PROFILE, GENERATION_PROFILE}
+            in {
+                "runtime-original-target-driver-lifecycle/v1",
+                RELEASE_PROFILE,
+                GENERATION_PROFILE,
+                RESOURCE_PROFILE,
+            }
         )
         self.profile = profile
         self.pid, self.boot_id, self.group_id, self.level = os.getpid(), boot_id, group_id, level
@@ -57,6 +63,8 @@ class OriginalTargetTraceActor:
         self.traces, self.ports, self.closed = [], [], set()
 
     def indices(self):
+        if self.profile == RESOURCE_PROFILE:
+            return (0, 1, 2, 3)
         return (0, 1, 2) if self.profile == GENERATION_PROFILE else (0, 1)
 
     def _local(self):
@@ -97,13 +105,14 @@ class OriginalTargetTraceActor:
             for index, rm in enumerate((True, False)):
                 trace = (
                     TargetUVMReleaseTrace(current, self.group_id, self.level, thread_bound=True)
-                    if not rm and self.profile in {RELEASE_PROFILE, GENERATION_PROFILE}
+                    if not rm
+                    and self.profile in {RELEASE_PROFILE, GENERATION_PROFILE, RESOURCE_PROFILE}
                     else TargetTrace(current, self.group_id, self.level, rm=rm, thread_bound=True)
                 )
                 self.traces.append(trace)  # Retain before partial map/hook setup.
                 trace.__enter__()
                 self.ports.append(_Port(self, index, trace.baseline_coverage))
-            if self.profile == GENERATION_PROFILE:
+            if self.profile in {GENERATION_PROFILE, RESOURCE_PROFILE}:
                 from gpu_platform_agent.runtime_rm_retirement_trace import RMRetirementTrace
 
                 trace = RMRetirementTrace(current, self.group_id, self.level, thread_bound=True)
@@ -111,6 +120,14 @@ class OriginalTargetTraceActor:
                 trace.__enter__()
                 trace.baseline_coverage = trace.coverage()
                 self.ports.append(_Port(self, 2, trace.baseline_coverage))
+            if self.profile == RESOURCE_PROFILE:
+                from gpu_platform_agent.runtime_rm_resource_graph import RMResourceGraphTrace
+
+                trace = RMResourceGraphTrace(current, self.group_id, self.level, thread_bound=True)
+                self.traces.append(trace)
+                trace.__enter__()
+                trace.baseline_coverage = trace.coverage()
+                self.ports.append(_Port(self, 3, trace.baseline_coverage))
             self.ready.set()
             while len(self.closed) < len(self.indices()):
                 request = self.mailbox.get()

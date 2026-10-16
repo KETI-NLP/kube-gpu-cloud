@@ -7,7 +7,7 @@ import test_runtime_gpu_host_prepare_native as fixture
 from gpu_platform_agent import runtime_gpu_host_execution as execution
 from gpu_platform_agent import runtime_target_driver as driver
 from gpu_platform_evidence import canonical
-from gpu_platform_evidence.runtime_target_driver import PROFILE, V2
+from gpu_platform_evidence.runtime_target_driver import PROFILE, V2, V3, V4
 from test_runtime_gpu_host_execution import declaration as declaration
 
 elf = fixture.elf
@@ -24,10 +24,10 @@ setup = fixture.setup
 native = fixture.native
 
 
-@pytest.mark.parametrize("value", [PROFILE, V2, None, True, False, {}, "unknown", ""])
+@pytest.mark.parametrize("value", [PROFILE, V2, V3, V4, None, True, False, {}, "unknown", ""])
 def test_closed_installer_observation_profile(declaration, value):
     declaration["target_driver_observation"] = value
-    if value in (PROFILE, V2):
+    if value in (PROFILE, V2, V3, V4):
         result = execution.inputs(declaration)
         assert result["target_driver_observation"] == value
         declaration["target_driver_observation"] = "changed"
@@ -37,7 +37,7 @@ def test_closed_installer_observation_profile(declaration, value):
             execution.inputs(declaration)
 
 
-@pytest.mark.parametrize("profile", [PROFILE, V2])
+@pytest.mark.parametrize("profile", [PROFILE, V2, V3, V4])
 def test_pending_and_bound_official_resolution_preserve_same_observation_declaration(
     declaration, monkeypatch, profile
 ):
@@ -93,7 +93,7 @@ def test_terminal_metadata_close_does_not_close_capture_during_worker_restart(
 
 
 @pytest.mark.parametrize("fault", [None, "start", "after-grant", "dead", "metadata-loss"])
-@pytest.mark.parametrize("profile", [PROFILE, V2])
+@pytest.mark.parametrize("profile", [PROFILE, V2, V3, V4])
 def test_official_prepare_before_grant_retains_one_capture_no_native_or_refund(
     native, monkeypatch, fault, profile
 ):

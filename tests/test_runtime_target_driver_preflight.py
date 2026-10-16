@@ -4,7 +4,7 @@ from types import SimpleNamespace
 
 import pytest
 from gpu_platform_agent import runtime_target_driver_preflight as m
-from gpu_platform_evidence.runtime_target_driver import PROFILE, V2
+from gpu_platform_evidence.runtime_target_driver import PROFILE, V2, V3, V4
 
 
 @pytest.fixture
@@ -44,7 +44,7 @@ def backend(monkeypatch):
     return events, control
 
 
-@pytest.mark.parametrize("profile", [PROFILE, V2])
+@pytest.mark.parametrize("profile", [PROFILE, V2, V3, V4])
 def test_readonly_compatibility_is_neither_capture_ready_nor_ALL_or_grant(backend, profile):
     events, _ = backend
     value = m.preflight(boot_id="TEST-boot", profile=profile, current=lambda: None)

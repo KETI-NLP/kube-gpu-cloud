@@ -6,6 +6,14 @@ from gpu_platform_evidence.node_observation import shape, uuid
 
 PROFILE = "runtime-original-target-trace-pins/v1"
 GENERATIONS = "runtime-original-target-trace-pins/v2"
+RESOURCES = "runtime-original-target-trace-pins/v3"
+RESOURCE_SCOPES = ("SP", "CP", "DMA", "IMPORT")
+RESOURCE_FUNCTIONS = {
+    "SP": ("nv_alloc_system_pages", "nv_free_system_pages"),
+    "CP": ("nv_alloc_contig_pages", "nv_free_contig_pages"),
+    "DMA": ("nv_dma_map_alloc", "nv_dma_unmap_alloc"),
+    "IMPORT": ("nv_dma_import_from_fd", "nv_dma_release_dma_buf"),
+}
 INTENT = "runtime-original-target-trace-pin-intent/v1"
 KNOWN = "runtime-original-target-trace-pin-known/v1"
 KINDS = frozenset({"GPUDriverCapturePinIntent", "GPUDriverCapturePins"})
@@ -43,14 +51,28 @@ def _generation_roles(scope):
     ]
 
 
+def byte_limit(profile):
+    """Only the explicit 102-object profile needs the larger wire envelope."""
+    return 65536 if profile == RESOURCES else 32768
+
+
+def _resource_roles():
+    return ["map-state", "map-threads", "map-objects", "map-counter", "map-history"] + [
+        category + "-" + kind
+        for kind in ("destroy-return", "destroy-entry", "create-return", "create-entry")
+        for category in ("program", "link")
+    ]
+
+
 def _validate(declaration):
     shape(declaration, "profile boot_id namespace cgroup_id ancestor_level release objects")
     check(
         type(declaration["profile"]) is str
-        and declaration["profile"] in {PROFILE, GENERATIONS}
+        and declaration["profile"] in {PROFILE, GENERATIONS, RESOURCES}
         and type(declaration["release"]) is bool
     )
-    generations = declaration["profile"] == GENERATIONS
+    resources = declaration["profile"] == RESOURCES
+    generations = resources or declaration["profile"] == GENERATIONS
     check(not generations or declaration["release"] is True)
     uuid(declaration["boot_id"])
     for key in ("namespace", "cgroup_id", "ancestor_level"):
@@ -66,6 +88,8 @@ def _validate(declaration):
         expected += [
             scope + "/" + role for scope in ("OS", "RW") for role in _generation_roles(scope)
         ]
+    if resources:
+        expected += [scope + "/" + role for scope in RESOURCE_SCOPES for role in _resource_roles()]
     check(
         type(objects) is list
         and all(type(row) is dict for row in objects)
@@ -112,7 +136,13 @@ def _validate(declaration):
                 type(info["map_ids"]) is list
                 and 1
                 <= len(info["map_ids"])
-                <= (7 if generations and row["role"].split("/")[0] in {"OS", "RW"} else 3)
+                <= (
+                    7
+                    if generations
+                    and row["role"].split("/")[0]
+                    in {"OS", "RW", *(RESOURCE_SCOPES if resources else ())}
+                    else 3
+                )
                 and info["map_ids"] == sorted(set(info["map_ids"]))
             )
         else:
@@ -127,9 +157,19 @@ def _validate(declaration):
                     "uvm_va_space_destroy",
                     "uvm_release_deferred",
                     *({"os_alloc_rwlock", "os_free_rwlock"} if generations else set()),
+                    *(
+                        {name for pair in RESOURCE_FUNCTIONS.values() for name in pair}
+                        if resources
+                        else set()
+                    ),
                 }
             )
-    for scope in ("RM", "UVM", "OS", "RW") if generations else ("RM", "UVM"):
+    scopes = (
+        ("RM", "UVM")
+        + (("OS", "RW") if generations else ())
+        + (RESOURCE_SCOPES if resources else ())
+    )
+    for scope in scopes:
         rows = {
             r["role"].split("/", 1)[1]: r["object"]
             for r in objects
@@ -156,6 +196,15 @@ def _validate(declaration):
                 rows["map-state"]["id"],
                 osmaps["map-threads" if scope == "OS" else "map-RW-threads"]["id"],
             }
+        elif scope in RESOURCE_SCOPES:
+            maps = {rows[k]["id"] for k in _resource_roles() if k.startswith("map-")}
+            if scope == "DMA":
+                maps |= {
+                    r["object"]["id"]
+                    for r in objects
+                    if r["role"] in {"SP/map-objects", "CP/map-objects"}
+                }
+            required = {rows["map-state"]["id"], rows["map-threads"]["id"]}
         else:
             maps = {rows[k]["id"] for k in ("map-state", "map-threads", "map-objects")}
             required = {rows["map-state"]["id"], rows["map-threads"]["id"]}
@@ -177,6 +226,14 @@ def _validate(declaration):
             }
         elif scope == "RW":
             shapes = {"map-state": (2, 4, 64, 1)}
+        elif scope in RESOURCE_SCOPES:
+            shapes = {
+                "map-state": (2, 4, 64, 1),
+                "map-threads": (1, 8, 72, 64),
+                "map-objects": (1, 8, 8, 1024),
+                "map-counter": (2, 4, 8, 1),
+                "map-history": (2, 4, 72, 1025),
+            }
         for role, expected in shapes.items():
             info = rows[role]
             check(
@@ -194,16 +251,22 @@ def _validate(declaration):
                 check(type(info["program_id"]) is int and type(info["probe_missed"]) is int)
                 operation, phase = role.removeprefix("link-").split("-")
                 name = (
-                    {"create": "os_alloc_mem", "destroy": "os_free_mem"}
-                    if scope in {"RM", "OS"}
-                    else {"create": "os_alloc_rwlock", "destroy": "os_free_rwlock"}
-                    if scope == "RW"
-                    else {
-                        "create": "uvm_va_space_create",
-                        "destroy": "uvm_va_space_destroy",
-                        "deferred": "uvm_release_deferred",
-                    }
-                )[operation]
+                    dict(zip(("create", "destroy"), RESOURCE_FUNCTIONS[scope], strict=True))[
+                        operation
+                    ]
+                    if scope in RESOURCE_SCOPES
+                    else (
+                        {"create": "os_alloc_mem", "destroy": "os_free_mem"}
+                        if scope in {"RM", "OS"}
+                        else {"create": "os_alloc_rwlock", "destroy": "os_free_rwlock"}
+                        if scope == "RW"
+                        else {
+                            "create": "uvm_va_space_create",
+                            "destroy": "uvm_va_space_destroy",
+                            "deferred": "uvm_release_deferred",
+                        }
+                    )[operation]
+                )
                 check(
                     info["name"] == name and info["probe_type"] == (4 if phase == "return" else 3)
                 )
@@ -216,11 +279,15 @@ def record_id(binding, kind, value):
 
 
 def token(binding, start):
-    from gpu_platform_evidence.runtime_target_driver import V3
+    from gpu_platform_evidence.runtime_target_driver import V3, V4
 
     return digest(
         dict(
-            profile=GENERATIONS if start.get("observation_profile") == V3 else PROFILE,
+            profile=RESOURCES
+            if start.get("observation_profile") == V4
+            else GENERATIONS
+            if start.get("observation_profile") == V3
+            else PROFILE,
             binding=binding,
             start_sha256=digest(start),
         )
@@ -228,7 +295,13 @@ def token(binding, start):
 
 
 def validate_intent(value, binding, start, deadline, records, first_anchor):
-    from gpu_platform_evidence.runtime_target_driver import V2, V3, validate_capture
+    from gpu_platform_evidence.runtime_target_driver import (
+        RESOURCE_COVERAGE,
+        V2,
+        V3,
+        V4,
+        validate_capture,
+    )
 
     shape(
         value,
@@ -244,8 +317,9 @@ def validate_intent(value, binding, start, deadline, records, first_anchor):
         deadline,
         records,
         first_anchor,
-        v2=start["observation_profile"] in {V2, V3},
-        generations=start["observation_profile"] == V3,
+        v2=start["observation_profile"] in {V2, V3, V4},
+        generations=start["observation_profile"] in {V3, V4},
+        resources=start["observation_profile"] == V4,
     )
     check(value["capture_sha256"] == digest(capture))
     check(all(capture[k] == v for k, v in start["identity"].items()))
@@ -264,14 +338,23 @@ def validate_intent(value, binding, start, deadline, records, first_anchor):
     check(declaration["boot_id"] == binding["boot_id"])
     check(declaration["cgroup_id"] == capture["cgroup"]["inode"])
     check(declaration["ancestor_level"] == capture["ancestor_level"])
-    check(declaration["release"] == (start["observation_profile"] in {V2, V3}))
+    check(declaration["release"] == (start["observation_profile"] in {V2, V3, V4}))
     check(
-        declaration["profile"] == (GENERATIONS if start["observation_profile"] == V3 else PROFILE)
+        declaration["profile"]
+        == (
+            RESOURCES
+            if start["observation_profile"] == V4
+            else GENERATIONS
+            if start["observation_profile"] == V3
+            else PROFILE
+        )
     )
     objects = {r["role"]: r["object"] for r in declaration["objects"]}
     coverage = (("RM", "RM_coverage"), ("UVM", "UVM_coverage"))
-    if start["observation_profile"] == V3:
+    if start["observation_profile"] in {V3, V4}:
         coverage += (("OS", "generation_OS_coverage"), ("RW", "generation_RW_coverage"))
+    if start["observation_profile"] == V4:
+        coverage += tuple(zip(RESOURCE_SCOPES, RESOURCE_COVERAGE.split(), strict=True))
     for scope, field in coverage:
         for row in capture[field]:
             program = objects[scope + "/program-" + row["kind"]]
@@ -280,7 +363,7 @@ def validate_intent(value, binding, start, deadline, records, first_anchor):
                 (program["id"], program["tag"], link["id"])
                 == (row["program_id"], row["program_tag"], row["link_id"])
             )
-    check(len(canonical(value)) <= 32768)
+    check(len(canonical(value)) <= byte_limit(declaration["profile"]))
 
 
 def validate_receipt(receipt, intent):
@@ -313,7 +396,7 @@ def validate_receipt(receipt, intent):
         check(f["inode"] > 0 and f["mode"] == 0o100600 and f["links"] == 1 and f["size"] == 0)
         check(f["inode"] not in seen)
         seen.add(f["inode"])
-    check(len(canonical(receipt)) <= 32768)
+    check(len(canonical(receipt)) <= byte_limit(receipt["profile"]))
 
 
 def validate_known(value, binding, intent):
