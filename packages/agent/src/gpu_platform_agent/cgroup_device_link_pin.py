@@ -104,16 +104,17 @@ class OriginalLinkPinPort:
         finally:
             os.close(fd)
 
-    def _object(self, command, path, *, fd=0):
+    def _object(self, command, path, *, fd=0, read_only=False):
         check(type(command) is int and command in {6, 7})
         check(type(fd) is int and 0 <= fd < 2**32)
+        check(type(read_only) is bool and (not read_only or command == 7 and fd == 0))
         check(type(path) is str and path.startswith("/proc/self/fd/") and "\x00" not in path)
         check(self.policy == self._policy() and os.getpid() == self.pid)
         kernel = self.link_port.kernel
         check(kernel is self.link_port.kernel_pin)
         name = ctypes.create_string_buffer(path.encode())
         # Classic 16-byte attr; no new path_fd feature or process-global chdir.
-        raw = struct.pack("=QII", ctypes.addressof(name), fd, 0)
+        raw = struct.pack("=QII", ctypes.addressof(name), fd, 8 if read_only else 0)
         buffer = ctypes.create_string_buffer(raw, len(raw))
         result = kernel.libc.syscall(
             ctypes.c_long(kernel.number),
@@ -136,15 +137,15 @@ class OriginalLinkPinPort:
             self._same(fd, receipt)
         return receipt
 
-    def pin(self, original, *, before_effect):
-        check(type(original) is OriginalCgroupDeviceLink and original.port is self.link_port)
-        check(callable(before_effect))
-        # Same order as detach -> before_effect -> pin.current. Never hold the
-        # pin mutex while waiting on an already-public original link mutex.
-        with original.lock, self.lock, self._directory() as directory_fd:
+    def _pin_fd(self, object_fd, *, before_effect):
+        """Shared closed OBJ_PIN IO, not an authority or caller-FD public API.
+
+        Typed device/trace owners validate their original object and durably
+        retain intent BEFORE calling. Missing/uncertain receipts never adopt.
+        """
+        check(type(object_fd) is int and object_fd >= 0 and callable(before_effect))
+        with self.lock, self._directory() as directory_fd:
             check(not self.attempted)
-            # Any existing file, including a symlink, is a collision; NEVER
-            # get/adopt it. Kernel OBJ_PIN also provides atomic no-overwrite.
             try:
                 os.stat(self.leaf, dir_fd=directory_fd, follow_symlinks=False)
             except FileNotFoundError:
@@ -152,25 +153,34 @@ class OriginalLinkPinPort:
             else:
                 check(False)
             self.attempted = True
-            original.current()
             before_effect()
-            original.current()
             with self._directory():
                 pass
-            check(self._object(6, f"/proc/self/fd/{directory_fd}/{self.leaf}", fd=original.fd) == 0)
+            check(self._object(6, f"/proc/self/fd/{directory_fd}/{self.leaf}", fd=object_fd) == 0)
             with self._file(directory_fd) as (_, pin):
                 self._same(directory_fd, pin)
-                recovered = self.restore(
-                    pin,
-                    original.program,
-                    original.link,
-                    original.group_fd,
-                    before_read=before_effect,
-                )
-                recovered.close()  # Pin retains lifetime; close is NOT a receipt.
-                original.current()
-                self._same(directory_fd, pin)
                 return pin
+
+    def pin(self, original, *, before_effect):
+        check(type(original) is OriginalCgroupDeviceLink and original.port is self.link_port)
+        check(callable(before_effect))
+        # Same order as detach -> before_effect -> pin.current. Never hold the
+        # pin mutex while waiting on an already-public original link mutex.
+        with original.lock, self.lock:
+
+            def current():
+                original.current()
+                before_effect()
+                original.current()
+
+            pin = self._pin_fd(original.fd, before_effect=current)
+            recovered = self.restore(
+                pin, original.program, original.link, original.group_fd, before_read=before_effect
+            )
+            recovered.close()  # Pin retains lifetime; close is NOT a receipt.
+            original.current()
+            self.current(pin)
+            return pin
 
     def restore(self, receipt, program, link, group_fd, *, before_read):
         """Reopen ONLY a complete, durably Known original receipt supplied by caller.
