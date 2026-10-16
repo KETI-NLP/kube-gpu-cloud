@@ -9,10 +9,13 @@ import pytest
 import test_runtime_target_generation_pins as prior
 import test_runtime_target_resource_capture as capture_tests
 from gpu_platform_agent import runtime_rm_resource_graph as native
+from gpu_platform_agent import runtime_rm_retirement_trace as generations
 from gpu_platform_agent import runtime_target_trace_pins as ports
 from gpu_platform_evidence import canonical
 from gpu_platform_evidence import runtime_target_driver as c
 from gpu_platform_evidence import runtime_target_trace_pins as contract
+
+NativeRetirementTrace = generations.RMRetirementTrace
 
 target = prior.target
 elf = prior.elf
@@ -180,6 +183,55 @@ def test_original_v4_exact_102_objects_same_signed_ready_and_no_borrowed_alias(p
     capture.close()
     assert len(list(p.directory.iterdir())) == 102
     assert capture.actor.closed == {0, 1, 2, 3}
+
+
+@pytest.mark.parametrize("threaded", [False, True])
+def test_v4_retirement_binding_matches_native_owned_callback_interface(pin_setup, threaded):
+    def current():
+        return None
+
+    actual = NativeRetirementTrace(current, 1, 1)
+    assert not hasattr(actual, "current") and actual.os_blocks.current is current
+    stream = pin_setup.start(c.V4 if threaded else (False, c.V4))
+    capture, setup, _ = next(stream)
+    try:
+        traces = capture.actor.traces if threaded else capture.traces
+        assert not hasattr(traces[2], "current")
+        assert traces[3].current == traces[2].os_blocks.current == traces[2].locks.current
+        state = capture.authority.journal.state()
+        assert len(state["gpu_driver_capture_pins"]["receipt"]["pins"]) == 102
+        assert state["gpu_driver_capture_ready"] and not setup[3].gpu_claims
+    finally:
+        next(stream, None)
+
+
+@pytest.mark.parametrize("side", ["os_blocks", "locks"])
+@pytest.mark.parametrize("fault", ["missing", "foreign"])
+def test_v4_foreign_or_missing_owned_generation_callback_denied_before_pin(
+    pin_setup, monkeypatch, side, fault
+):
+    install = pin_setup.state["generation_setup"]
+
+    def changed():
+        install()
+        enter = generations.RMRetirementTrace.__enter__
+
+        def entered(pack):
+            result = enter(pack)
+            owner = getattr(pack, side)
+            if fault == "missing":
+                del owner.current
+            else:
+                owner.current = lambda: None
+            return result
+
+        monkeypatch.setattr(generations.RMRetirementTrace, "__enter__", entered)
+
+    pin_setup.state["generation_setup"] = changed
+    stream = pin_setup.start(c.V4)
+    with pytest.raises((AttributeError, ValueError)):
+        next(stream)
+    assert not pin_setup.state["effects"] and not pin_setup.setup[3].gpu_claims
 
 
 @pytest.fixture

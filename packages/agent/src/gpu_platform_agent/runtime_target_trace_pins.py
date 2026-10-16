@@ -271,7 +271,8 @@ class OriginalTargetTracePins:
 
             graph = traces[3]
             check(type(graph) is RMResourceGraphTrace)
-            check(graph.current == traces[2].current)
+            # The generation pack retains current on its owned OS/RW traces, not itself.
+            check(graph.current == pack.os_blocks.current == pack.locks.current)
             check((graph.group_id, graph.level) == (rm.group_id, rm.level))
             check(graph.coverage() == graph.baseline_coverage)
             check(tuple(graph.traces) == graph.trace_pins and len(graph.traces) == 4)

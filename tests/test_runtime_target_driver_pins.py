@@ -190,6 +190,11 @@ def pin_setup(setup, monkeypatch, tmp_path):
                 current, inode, level, rm=False, release=True, **kw
             ),
         )
+        from gpu_platform_agent import runtime_uvm_release_trace
+
+        monkeypatch.setattr(
+            runtime_uvm_release_trace, "TargetUVMReleaseTrace", actor.TargetUVMReleaseTrace
+        )
         monkeypatch.setattr(ports, "TargetTrace", base)
         monkeypatch.setattr(ports, "TargetUVMReleaseTrace", Extended)
         if "generation_setup" in state:

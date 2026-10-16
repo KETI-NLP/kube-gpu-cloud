@@ -135,7 +135,7 @@ def pin_setup(setup, monkeypatch, tmp_path):
 
                 def fresh(tr=tr, tid=tid):
                     assert threading.get_native_id() == tid and not tr.closed
-                    pack.current()
+                    tr.current()
 
                 tr._fresh = fresh
             return pack

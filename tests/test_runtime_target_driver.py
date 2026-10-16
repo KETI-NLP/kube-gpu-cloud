@@ -286,7 +286,7 @@ def installed(setup, monkeypatch, tmp_path, request):
 
     class Generations:
         def __init__(self, current, inode, level, *, thread_bound=False):
-            self.current, self.group_id, self.level = current, inode, level
+            self._TEST_current, self.group_id, self.level = current, inode, level
             self.closed = False
             self.tid = __import__("threading").get_native_id()
             self.baseline_coverage = [
@@ -304,17 +304,18 @@ def installed(setup, monkeypatch, tmp_path, request):
             ]
 
         def __enter__(self):
-            self.current()
+            self._TEST_current()
             self.os_blocks = object.__new__(generations._RetirementOS)
             self.locks = object.__new__(generations._RetirementRW)
             for i, tr in enumerate((self.os_blocks, self.locks)):
                 tr.group_id, tr.level, tr.closed = self.group_id, self.level, False
+                tr.current = self._TEST_current
                 tr.baseline_coverage = self.baseline_coverage[i * 4 : (i + 1) * 4]
-                tr._fresh = self.current
+                tr._fresh = tr.current
             return self
 
         def state(self):
-            self.current()
+            self.os_blocks.current()
             assert __import__("threading").get_native_id() == self.tid and not self.closed
             n = state["generation"]
             value = dict(
@@ -351,7 +352,7 @@ def installed(setup, monkeypatch, tmp_path, request):
             return value
 
         def coverage(self):
-            self.current()
+            self.os_blocks.current()
             return self.baseline_coverage
 
         def close(self):
