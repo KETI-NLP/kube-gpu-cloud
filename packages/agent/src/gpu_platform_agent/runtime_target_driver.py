@@ -80,6 +80,8 @@ class OriginalTargetDriverLifecycle:
             with self.owner.metadata, self.authority.lease(self.target, "state"):
                 self._binding()
                 state = self.authority.journal.state()
+                check(state.get("gpu_driver_capture_start") is None)
+                check(not state.get("gpu_driver_observations"))
                 check(self.issuer.driver_lifecycle is None)
                 check(self.target.sha256 not in self.owner.gpu_driver_captures)
                 check(not self.issuer.attempted and state.get("gpu_allocation_open") is None)
@@ -98,8 +100,34 @@ class OriginalTargetDriverLifecycle:
                 self.issuer.driver_lifecycle = self  # Retain even partial failure; never re-arm.
                 self.owner.gpu_driver_captures[self.target.sha256] = self
                 self.issuer.custody.inspect(node, before_grant=True)
-                compiled = _compiled_profile(self.original_current)
                 level = len(self.group.group.split("/")) - 1
+                identity = dict(
+                    creator_sha256=self.owner.creator_identity.sha256,
+                    mapping_sha256=digest(self.mapping.record()),
+                    device_uuids=sorted(g for g, _ in self.mapping.gpus),
+                    cgroup=asdict(self.group_pin),
+                    ancestor_level=level,
+                    start_sequence=state["sequence"],
+                    start_head=state["head"],
+                )
+                start = dict(
+                    profile=contract.START,
+                    observation_profile=profile,
+                    target_sha256=self.target.sha256,
+                    identity=identity,
+                    **{k: False for k in contract.FALSE.split()},
+                )
+                self.start_pin = canonical(start)
+                self.authority.journal.append(
+                    "GPUDriverCaptureStart",
+                    contract.capture_record_id(
+                        self.authority.journal.binding, "GPUDriverCaptureStart", start
+                    ),
+                    start,
+                )
+                # Durable uncertainty BEFORE opening any tracing FD. A missing
+                # original owner/actor must never re-arm this historical capture.
+                compiled = _compiled_profile(self.original_current)
                 if threaded:
                     from gpu_platform_agent.runtime_target_driver_actor import (
                         OriginalTargetTraceActor,
@@ -127,21 +155,35 @@ class OriginalTargetDriverLifecycle:
                 self.actor_pin = self.actor
                 self.capture = canonical(
                     dict(
-                        creator_sha256=self.owner.creator_identity.sha256,
-                        mapping_sha256=digest(self.mapping.record()),
-                        device_uuids=sorted(g for g, _ in self.mapping.gpus),
-                        cgroup=asdict(self.group_pin),
-                        ancestor_level=level,
+                        **identity,
                         compiled_profile=compiled,
-                        start_sequence=state["sequence"],
-                        start_head=state["head"],
                         RM_coverage=self.traces[0].baseline_coverage,
                         UVM_coverage=self.traces[1].baseline_coverage,
                     )
                 )
                 self.capture_pin = self.capture
-                check(self.authority.journal.state() == state)
                 self._current()
+                for trace in self.traces:
+                    check(trace.coverage() == trace.baseline_coverage)
+                self._current()
+                ready = dict(
+                    profile=contract.READY,
+                    observation_profile=profile,
+                    target_sha256=self.target.sha256,
+                    start_sha256=digest(start),
+                    capture=json.loads(self.capture),
+                    capture_sha256=digest(json.loads(self.capture)),
+                    **{k: False for k in contract.FALSE.split()},
+                )
+                self.ready_pin = canonical(ready)
+                self.authority.journal.append(
+                    "GPUDriverCaptureReady",
+                    contract.capture_record_id(
+                        self.authority.journal.binding, "GPUDriverCaptureReady", ready
+                    ),
+                    ready,
+                )
+                self._ready()
         except BaseException:
             self.failed = True
             self.close()
@@ -179,6 +221,8 @@ class OriginalTargetDriverLifecycle:
         self.issuer._binding()
         check(canonical(self.mapping.record()) == self.mapping_raw)
         state = self.authority.journal.state()
+        if hasattr(self, "start_pin"):
+            check(canonical(state.get("gpu_driver_capture_start")) == self.start_pin)
         closed = state.get("gpu_allocation_close")
         sampling = self.end_sampling
         check(
@@ -257,6 +301,17 @@ class OriginalTargetDriverLifecycle:
         _loaded_profile(self.original_current)
         check(Path("/sys/module/nvidia_uvm/version").read_text().strip() == "580.178.04")
 
+    def _ready(self):
+        """Original ready bytes + SAME live actor; signed readiness alone grants nothing."""
+        self._current()
+        for trace in self.traces:
+            check(trace.coverage() == trace.baseline_coverage)
+        self._current()
+        state = self.authority.journal.state()
+        check(canonical(state.get("gpu_driver_capture_ready")) == self.ready_pin)
+        check(self.issuer.driver_lifecycle is self)
+        check(self.owner.gpu_driver_captures.get(self.target.sha256) is self)
+
     def retain_ended(self, *, retired):
         """Same live capture BEFORE Close, with positive ORIGINAL end readback.
 
@@ -280,7 +335,7 @@ class OriginalTargetDriverLifecycle:
         check(self.threaded or threading.get_native_id() == self.pid)
         with self.owner.metadata, self.authority.lease(self.target, "state"):
             try:
-                self._current()
+                self._ready()
                 check(self.issuer.driver_lifecycle is self)
                 check(self.owner.gpu_driver_captures.get(self.target.sha256) is self)
                 self.issuer._claimed()

@@ -147,6 +147,9 @@ class OriginalGPUAllocationIssuer:
         check(self.attempted and self.thread == threading.get_ident())
         self._binding()
         self._claimed()
+        capture = self._observation_capture()
+        if capture is not None:
+            capture._ready()
         self.custody.inspect(self.node, before_grant=True)
 
     def _commit_open(self):
@@ -154,6 +157,9 @@ class OriginalGPUAllocationIssuer:
         check(self.authority.journal.state().get("gpu_allocation_open") is None)
         self._binding()
         self._claimed()
+        capture = self._observation_capture()
+        if capture is not None:
+            capture._ready()
         boundary = self.custody.inspect(self.node, before_grant=True)
         self._device_live()
         current = self.authority.current_reader(self.target, "device-allow")
@@ -253,6 +259,9 @@ class OriginalGPUAllocationIssuer:
                 validate_current(
                     lease.current(), self.target, launch=False, now=aware(self.node.handler.clock())
                 )
+                capture = self._observation_capture()
+                if capture is not None:
+                    capture._ready()
                 self._claimed(first=True)
                 self.attempted = True  # uncertainty never clears this/claim
                 self.thread = threading.get_ident()
@@ -373,6 +382,7 @@ class OriginalGPUAllocationIssuer:
         capture = self.driver_lifecycle
         check(self.creation_lease.owner.gpu_driver_captures.get(self.target.sha256) is capture)
         if capture is None:
+            check(self.authority.journal.state().get("gpu_driver_capture_start") is None)
             check(
                 not any(
                     row.get("profile") in PROFILES

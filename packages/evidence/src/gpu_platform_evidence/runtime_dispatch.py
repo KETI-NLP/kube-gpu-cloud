@@ -117,6 +117,8 @@ def replay(bundle, binding, journal_key, expected_head=None):
     gpu_fence_facts: list = []
     gpu_physical_facts: list = []
     gpu_driver_observations: list = []
+    gpu_driver_capture_start = None
+    gpu_driver_capture_ready = None
     gpu_allocation_attempt = None
     gpu_kernel_boundary = None
     deadline_kernel = None
@@ -211,12 +213,44 @@ def replay(bundle, binding, journal_key, expected_head=None):
                 else:
                     require(gpu_kernel_boundary["program"] == payload["program"])
                     gpu_kernel_boundary["ready"] = True
+        elif body["kind"] in {"GPUDriverCaptureStart", "GPUDriverCaptureReady"}:
+            from gpu_platform_evidence import runtime_target_driver as target_driver
+
+            require(gpu_allocation_attempt is None and first_gpu_effect is None)
+            require(not operations.keys() & UNIT_STOPS)
+            require(op == target_driver.capture_record_id(binding, body["kind"], payload))
+            if body["kind"] == "GPUDriverCaptureStart":
+                require(gpu_driver_capture_start is None and not gpu_driver_observations)
+                target_driver.validate_start(
+                    payload,
+                    binding,
+                    deadline_kernel or deadline_anchor,
+                    records[:number],
+                    first_gpu_anchor,
+                )
+                gpu_driver_capture_start = payload
+            else:
+                require(gpu_driver_capture_ready is None)
+                target_driver.validate_ready(
+                    payload,
+                    binding,
+                    gpu_driver_capture_start,
+                    deadline_kernel or deadline_anchor,
+                    records[:number],
+                    first_gpu_anchor,
+                )
+                gpu_driver_capture_ready = payload
         elif body["kind"] == "GPUAllocationAttempt":
             from gpu_platform_evidence import runtime_gpu_allocation as gpu_contract
 
             require(gpu_kernel_boundary is None or gpu_kernel_boundary["ready"])
             require(gpu_allocation_attempt is None and not allocation_snapshots)
             gpu_contract.validate_attempt(payload, binding, operations)
+            if gpu_driver_capture_start is not None:
+                require(gpu_driver_capture_ready is not None)
+                identity = gpu_driver_capture_start["identity"]
+                require(payload["creator_sha256"] == identity["creator_sha256"])
+                require(payload["device_uuids"] == identity["device_uuids"])
             require(body["operation_id"] == gpu_contract.attempt_id(binding, payload))
             gpu_allocation_attempt = payload
         elif body["kind"] == "GPUAllocationOpen":
@@ -234,6 +268,16 @@ def replay(bundle, binding, journal_key, expected_head=None):
                 == gpu_allocation_attempt["device_uuids"]
             )
             validate(payload, binding, operations)
+            if gpu_driver_capture_ready is not None:
+                capture = gpu_driver_capture_ready["capture"]
+                require(capture["creator_sha256"] == payload["boundary"]["creator_sha256"])
+                require(
+                    capture["device_uuids"] == payload["snapshot"]["allocation"]["device_uuids"]
+                )
+                require(
+                    {k: v for k, v in capture["cgroup"].items() if k != "group"}
+                    == payload["cgroup"]
+                )
             require(op == record_id(binding, payload))
             gpu_allocation_open = payload
         elif body["kind"] == "GPUAllocationClose":
@@ -336,6 +380,10 @@ def replay(bundle, binding, journal_key, expected_head=None):
                     first_gpu_effect,
                     first_gpu_anchor,
                 )
+                if gpu_driver_capture_start is not None:
+                    require(gpu_driver_capture_ready is not None)
+                    require(payload["profile"] == gpu_driver_capture_ready["observation_profile"])
+                    require(payload["capture"] == gpu_driver_capture_ready["capture"])
             else:
                 rm_driver.validate_record(payload, binding, gpu_allocation_open)
             require(op == rm_driver.record_id(binding, payload))
@@ -460,6 +508,12 @@ def replay(bundle, binding, journal_key, expected_head=None):
         elif body["kind"] == "Dispatch":
             require(type(payload) is dict and type(payload.get("operation")) is str)
             operation = payload["operation"]
+            if gpu_driver_capture_start is not None and operation in {
+                "device-allow",
+                "create",
+                "start",
+            }:
+                require(gpu_driver_capture_ready is not None)
             if operation in DEVICE_OPERATIONS | NATIVE_OPERATIONS and first_gpu_effect is None:
                 first_gpu_effect = number
             if operation in DEVICE_OPERATIONS:
@@ -725,6 +779,10 @@ def replay(bundle, binding, journal_key, expected_head=None):
         result["gpu_physical_facts"] = gpu_physical_facts
     if gpu_driver_observations:
         result["gpu_driver_observations"] = gpu_driver_observations
+    if gpu_driver_capture_start is not None:
+        result["gpu_driver_capture_start"] = gpu_driver_capture_start
+    if gpu_driver_capture_ready is not None:
+        result["gpu_driver_capture_ready"] = gpu_driver_capture_ready
     if gpu_allocation_attempt is not None:
         result["gpu_allocation_attempt"] = gpu_allocation_attempt
     if gpu_kernel_boundary is not None:

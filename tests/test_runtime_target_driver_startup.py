@@ -128,6 +128,11 @@ def test_official_prepare_before_grant_retains_one_capture_no_native_or_refund(
         def _current(self):
             assert not self.failed and not self.closed
 
+        def _ready(self):
+            # TEST capture port only. Real start/ready durability is covered by
+            # test_runtime_target_driver_capture with the signed S1 replay.
+            self._current()
+
         def retain(self):
             assert s.node.handler.authority.journal.state()["gpu_allocation_open"]
             events.append("S1-after-open")

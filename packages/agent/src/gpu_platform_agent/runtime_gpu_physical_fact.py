@@ -52,6 +52,7 @@ class OriginalGPUPhysicalReleaseFactIssuer(_OriginalGPUReleaseFactIssuer):
             self.creation_lease.owner.gpu_driver_captures.get(self.issuer.target.sha256) is capture
         )
         if capture is None:
+            check(self.issuer.authority.journal.state().get("gpu_driver_capture_start") is None)
             check(
                 not any(
                     r.get("profile") in PROFILES

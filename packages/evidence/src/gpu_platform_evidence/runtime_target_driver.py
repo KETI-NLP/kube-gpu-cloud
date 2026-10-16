@@ -8,6 +8,11 @@ from gpu_platform_evidence.runtime_rm_driver import record_id as record_id
 PROFILE = "runtime-original-target-driver-lifecycle/v1"
 V2 = "runtime-original-target-driver-lifecycle/v2"
 PROFILES = frozenset({PROFILE, V2})
+START = "runtime-original-target-driver-start/v1"
+READY = "runtime-original-target-driver-ready/v1"
+IDENTITY = (
+    "creator_sha256 mapping_sha256 device_uuids cgroup ancestor_level start_sequence start_head"
+)
 COUNTS = "created_entries created_returns destroy_entries destroy_returns errors"
 RELEASE_COUNTS = "deferred_entries deferred_returns retired_objects"
 FALSE = "accounting_eligible release_verified settlement_authorized execution_enabled physical_release_verified all_target_GPU_resources_proven"
@@ -68,15 +73,60 @@ def validate_record(
         capture,
         "creator_sha256 mapping_sha256 device_uuids cgroup ancestor_level compiled_profile start_sequence start_head RM_coverage UVM_coverage",
     )
-    for k in ("creator_sha256", "mapping_sha256", "start_head"):
-        sha(capture[k])
+    validate_capture(capture, deadline, records, first_anchor, v2=v2)
     require(value["capture_sha256"] == digest(capture))
     require(capture["creator_sha256"] == opened["boundary"]["creator_sha256"])
     require(capture["device_uuids"] == sorted(opened["snapshot"]["allocation"]["device_uuids"]))
     require(capture["cgroup"] == deadline["cgroup"])
     require({k: v for k, v in capture["cgroup"].items() if k != "group"} == opened["cgroup"])
-    number(capture["ancestor_level"], 1, 32)
-    require(capture["ancestor_level"] == len(deadline["anchor"]["cgroup"].split("/")) - 1)
+    start = capture["start_sequence"]
+    require(type(first_effect) is int and start < first_effect)
+    for k in ("RM_candidates", "UVM"):
+        counts(value[k])
+    if v2:
+        release_counts(value["UVM_release"], value["UVM"])
+    old = [r for r in previous if r.get("profile") in PROFILES]
+    if old:
+        last = old[-1]
+        require(last["profile"] == value["profile"])
+        require(not last["capture_closed"])
+        require(capture == last["capture"] and value["capture_sha256"] == last["capture_sha256"])
+        for key in ("RM_candidates", "UVM"):
+            require(all(value[key][k] >= last[key][k] for k in COUNTS.split()))
+        if v2:
+            require(
+                all(
+                    value["UVM_release"][k] >= last["UVM_release"][k]
+                    for k in RELEASE_COUNTS.split()
+                )
+            )
+
+
+def capture_record_id(binding, kind, value):
+    require(kind in {"GPUDriverCaptureStart", "GPUDriverCaptureReady"})
+    return digest(dict(scope=binding, kind=kind, payload=value))
+
+
+def validate_identity(value, deadline, records, first_anchor):
+    require(deadline is not None)
+    for k in ("creator_sha256", "mapping_sha256", "start_head"):
+        sha(value[k])
+    devices = value["device_uuids"]
+    require(type(devices) is list and 0 < len(devices) <= 16)
+    require(all(type(d) is str and d.startswith("GPU-") for d in devices))
+    require(devices == sorted(set(devices)))
+    require(value["cgroup"] == deadline["cgroup"])
+    number(value["ancestor_level"], 1, 32)
+    require(value["ancestor_level"] == len(deadline["anchor"]["cgroup"].split("/")) - 1)
+    start = value["start_sequence"]
+    number(start, 0, len(records) - 1)
+    require(type(first_anchor) is int and first_anchor <= start)
+    require(value["start_head"] == (ZERO if start == 0 else digest(records[start - 1])))
+
+
+def validate_capture(capture, deadline, records, first_anchor, *, v2):
+    shape(capture, IDENTITY + " compiled_profile RM_coverage UVM_coverage")
+    validate_identity(capture, deadline, records, first_anchor)
     compiled = capture["compiled_profile"]
     shape(compiled, "kernel module_sha256 build_id srcversion object_bytes")
     sha(compiled["module_sha256"])
@@ -103,30 +153,38 @@ def validate_record(
         == len({r["program_id"] for r in rows})
         == (10 if v2 else 8)
     )
-    start = capture["start_sequence"]
-    number(start, 0, len(records) - 1)
-    require(type(first_anchor) is int and first_anchor <= start)
-    require(type(first_effect) is int and start < first_effect)
-    require(capture["start_head"] == (ZERO if start == 0 else digest(records[start - 1])))
-    for k in ("RM_candidates", "UVM"):
-        counts(value[k])
-    if v2:
-        release_counts(value["UVM_release"], value["UVM"])
-    old = [r for r in previous if r.get("profile") in PROFILES]
-    if old:
-        last = old[-1]
-        require(last["profile"] == value["profile"])
-        require(not last["capture_closed"])
-        require(capture == last["capture"] and value["capture_sha256"] == last["capture_sha256"])
-        for key in ("RM_candidates", "UVM"):
-            require(all(value[key][k] >= last[key][k] for k in COUNTS.split()))
-        if v2:
-            require(
-                all(
-                    value["UVM_release"][k] >= last["UVM_release"][k]
-                    for k in RELEASE_COUNTS.split()
-                )
-            )
+
+
+def validate_start(value, binding, deadline, records, first_anchor):
+    shape(value, "profile observation_profile target_sha256 identity " + FALSE)
+    require(
+        value["profile"] == START
+        and type(value["observation_profile"]) is str
+        and value["observation_profile"] in PROFILES
+    )
+    require(value["target_sha256"] == binding["target_sha256"])
+    require(all(value[k] is False for k in FALSE.split()))
+    shape(value["identity"], IDENTITY)
+    validate_identity(value["identity"], deadline, records, first_anchor)
+    require(value["identity"]["start_sequence"] == len(records) - 1)
+
+
+def validate_ready(value, binding, start, deadline, records, first_anchor):
+    shape(
+        value,
+        "profile observation_profile target_sha256 start_sha256 capture capture_sha256 " + FALSE,
+    )
+    require(start is not None and value["profile"] == READY)
+    require(value["target_sha256"] == binding["target_sha256"])
+    require(value["observation_profile"] == start["observation_profile"])
+    require(value["start_sha256"] == digest(start))
+    require(all(value[k] is False for k in FALSE.split()))
+    capture = value["capture"]
+    validate_capture(
+        capture, deadline, records, first_anchor, v2=value["observation_profile"] == V2
+    )
+    require(value["capture_sha256"] == digest(capture))
+    require({k: capture[k] for k in IDENTITY.split()} == start["identity"])
 
 
 def release_counts(value, uvm):
