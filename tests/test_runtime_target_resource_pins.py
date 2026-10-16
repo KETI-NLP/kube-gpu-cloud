@@ -32,16 +32,27 @@ resource_kernel = capture_tests.resource_kernel
 
 
 @pytest.fixture
-def pin_setup(setup, monkeypatch, tmp_path, resource_kernel):
+def pin_setup(setup, monkeypatch, tmp_path, resource_kernel, *, imported=False):
     p = prior.pin_setup.__wrapped__(setup, monkeypatch, tmp_path)
-    enter, close = native.RMResourceGraphTrace.__enter__, native.RMResourceGraphTrace.close
+    if imported:
+        from gpu_platform_agent.runtime_rm_imported_resource_graph import (
+            RMImportedResourceGraphTrace as graph_type,
+        )
+    else:
+        graph_type = native.RMResourceGraphTrace
+    enter, close = graph_type.__enter__, graph_type.close
+    scopes = contract.IMPORTED_SCOPES if imported else contract.RESOURCE_SCOPES
+    functions = contract.IMPORTED_FUNCTIONS if imported else contract.RESOURCE_FUNCTIONS
+    types = (native._System, native._Contiguous, native._DMA, native._Import) + (
+        (native._SGT,) if imported else ()
+    )
 
     def entered(pack):
         enter(pack)
         for i, (scope, cls) in enumerate(
             zip(
-                contract.RESOURCE_SCOPES,
-                (native._System, native._Contiguous, native._DMA, native._Import),
+                scopes,
+                types,
                 strict=True,
             )
         ):
@@ -87,7 +98,11 @@ def pin_setup(setup, monkeypatch, tmp_path, resource_kernel):
             maps = [4000 + i * 10 + j for j in range(5)]
             if scope == "DMA":
                 maps += [4002, 4012]
+                if imported:
+                    maps += [4042]
                 tr.pages = tuple(pack.traces[:2])
+            if scope == "SGT":
+                maps += [4032]
             for k, row in enumerate(tr.baseline_coverage):
                 program = fd(
                     dict(
@@ -108,12 +123,15 @@ def pin_setup(setup, monkeypatch, tmp_path, resource_kernel):
                         type=7,
                         program_id=row["program_id"],
                         probe_type=4 if phase == "return" else 3,
-                        name=contract.RESOURCE_FUNCTIONS[scope][operation == "destroy"],
+                        name=functions[scope][operation == "destroy"],
                         cookie=k + 1,
                         probe_missed=0,
                     )
                 )
                 tr.links.append((program, link, row["kind"], k + 1))
+        if imported:
+            pack.traces[2].registered = pack.traces[4]
+            pack.traces[4].imported = pack.traces[3]
         pack.trace_pins = tuple(pack.traces)
         return pack
 
@@ -126,8 +144,8 @@ def pin_setup(setup, monkeypatch, tmp_path, resource_kernel):
                 for fd in tr.fds:
                     os.close(fd)
 
-    monkeypatch.setattr(native.RMResourceGraphTrace, "__enter__", entered)
-    monkeypatch.setattr(native.RMResourceGraphTrace, "close", closed)
+    monkeypatch.setattr(graph_type, "__enter__", entered)
+    monkeypatch.setattr(graph_type, "close", closed)
     return p
 
 
@@ -235,11 +253,11 @@ def test_v4_foreign_or_missing_owned_generation_callback_denied_before_pin(
 
 
 @pytest.fixture
-def original(pin_setup, tmp_path, monkeypatch):
+def original(pin_setup, tmp_path, monkeypatch, *, imported=False):
     # Existing signed bootstrap + ORIGINAL cooperating-writer exclusion/current.
     # Use the existing original bootstrap/lock fixture with explicit V4.
     stream = prior.recovery.original.__wrapped__(
-        pin_setup, tmp_path, monkeypatch, SimpleNamespace(param=c.V4)
+        pin_setup, tmp_path, monkeypatch, SimpleNamespace(param=c.V5 if imported else c.V4)
     )
     s = next(stream)
     raw_state = ports.OriginalTargetTracePins._read_state
@@ -289,10 +307,12 @@ def original(pin_setup, tmp_path, monkeypatch):
             17,
             27,
             0x8000 if scope >= 2 else 0,
-            4 if scope == 2 else 5 if scope == 3 else 0,
-            0xA000 if scope == 2 else 0,
-            17 if scope == 2 else 0,
-            1 if scope == 2 else 0,
+            4 if scope in ({2, 4} if imported else {2}) else 5 if scope == 3 else 0,
+            (0xE000 if scope == 2 else 0xD000 if scope == 4 else 0)
+            if imported
+            else (0xA000 if scope == 2 else 0),
+            17 if scope in ({2, 4} if imported else {2}) else 0,
+            (3 if scope in {2, 4} else 0) if imported else (1 if scope == 2 else 0),
             99 if scope == 3 else 0,
         )
 

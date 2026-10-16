@@ -38,6 +38,7 @@ def instructions(
     rm_resource_generation=None,
     rm_page_backings=None,
     rm_import_backing=None,
+    rm_sgt_backing=None,
 ):
     check(all(type(v) is int and 0 <= v < 2**31 for v in (state_fd, threads_fd, objects_fd)))
     check(type(group_id) is int and 0 < group_id < 2**63)
@@ -191,6 +192,14 @@ def instructions(
     )
     check(not resource or not rm_dma or rm_page_backings is not None)
     check(
+        rm_sgt_backing is None
+        or resource
+        and rm_dma
+        and type(rm_sgt_backing) is int
+        and 0 <= rm_sgt_backing < 2**31
+        and rm_sgt_backing not in (state_fd, threads_fd, *rm_resource_generation, *rm_page_backings)
+    )
+    check(
         rm_import_backing is None
         if not rm_imported_sgt
         else type(rm_import_backing) is int
@@ -204,7 +213,11 @@ def instructions(
 
         p = resource_program(
             rm_resource_generation,
-            (rm_import_backing,) if rm_imported_sgt else rm_page_backings,
+            (rm_import_backing,)
+            if rm_imported_sgt
+            else (*rm_page_backings, rm_sgt_backing)
+            if rm_sgt_backing is not None
+            else rm_page_backings,
             kind,
             rm_dma,
             rm_dmabuf_import,

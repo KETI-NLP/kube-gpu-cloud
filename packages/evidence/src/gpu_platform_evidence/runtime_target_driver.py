@@ -9,8 +9,10 @@ PROFILE = "runtime-original-target-driver-lifecycle/v1"
 V2 = "runtime-original-target-driver-lifecycle/v2"
 V3 = "runtime-original-target-driver-lifecycle/v3"
 V4 = "runtime-original-target-driver-lifecycle/v4"
-PROFILES = frozenset({PROFILE, V2, V3, V4})
+V5 = "runtime-original-target-driver-lifecycle/v5"
+PROFILES = frozenset({PROFILE, V2, V3, V4, V5})
 RESOURCE_COVERAGE = "resource_system_coverage resource_contiguous_coverage resource_DMA_coverage resource_import_coverage"
+IMPORTED_COVERAGE = RESOURCE_COVERAGE + " resource_SGT_coverage"
 START = "runtime-original-target-driver-start/v1"
 READY = "runtime-original-target-driver-ready/v1"
 IDENTITY = (
@@ -57,7 +59,8 @@ def validate_record(
     value, binding, opened, deadline, previous, records, first_effect, first_anchor
 ):
     require(type(value) is dict)
-    resources = value.get("profile") == V4
+    imported = value.get("profile") == V5
+    resources = value.get("profile") in {V4, V5}
     generations = resources or value.get("profile") == V3
     v2 = generations or value.get("profile") == V2
     shape(
@@ -81,7 +84,7 @@ def validate_record(
         IDENTITY
         + " compiled_profile RM_coverage UVM_coverage"
         + (" generation_OS_coverage generation_RW_coverage" if generations else "")
-        + (" " + RESOURCE_COVERAGE if resources else ""),
+        + (" " + (IMPORTED_COVERAGE if imported else RESOURCE_COVERAGE) if resources else ""),
     )
     validate_capture(
         capture,
@@ -91,6 +94,7 @@ def validate_record(
         v2=v2,
         generations=generations,
         resources=resources,
+        imported=imported,
     )
     require(value["capture_sha256"] == digest(capture))
     require(capture["creator_sha256"] == opened["boundary"]["creator_sha256"])
@@ -108,7 +112,10 @@ def validate_record(
 
         validate(value["RM_generations"])
     if resources:
-        from gpu_platform_evidence import runtime_rm_resource_graph as graph
+        if imported:
+            from gpu_platform_evidence import runtime_rm_imported_resource_graph as graph
+        else:
+            from gpu_platform_evidence import runtime_rm_resource_graph as graph
 
         graph.validate(value["RM_resources"])
     old = [r for r in previous if r.get("profile") in PROFILES]
@@ -157,16 +164,26 @@ def validate_identity(value, deadline, records, first_anchor):
 
 
 def validate_capture(
-    capture, deadline, records, first_anchor, *, v2, generations=False, resources=False
+    capture,
+    deadline,
+    records,
+    first_anchor,
+    *,
+    v2,
+    generations=False,
+    resources=False,
+    imported=False,
 ):
-    require(type(v2) is type(generations) is type(resources) is bool)
-    require((not generations or v2) and (not resources or generations))
+    require(type(v2) is type(generations) is type(resources) is type(imported) is bool)
+    require(
+        (not generations or v2) and (not resources or generations) and (not imported or resources)
+    )
     shape(
         capture,
         IDENTITY
         + " compiled_profile RM_coverage UVM_coverage"
         + (" generation_OS_coverage generation_RW_coverage" if generations else "")
-        + (" " + RESOURCE_COVERAGE if resources else ""),
+        + (" " + (IMPORTED_COVERAGE if imported else RESOURCE_COVERAGE) if resources else ""),
     )
     validate_identity(capture, deadline, records, first_anchor)
     compiled = capture["compiled_profile"]
@@ -195,13 +212,13 @@ def validate_capture(
             coverage(capture[key])
             rows += capture[key]
     if resources:
-        for key in RESOURCE_COVERAGE.split():
+        for key in (IMPORTED_COVERAGE if imported else RESOURCE_COVERAGE).split():
             coverage(capture[key])
             rows += capture[key]
     require(
         len({r["link_id"] for r in rows})
         == len({r["program_id"] for r in rows})
-        == (34 if resources else 18 if generations else 10 if v2 else 8)
+        == (38 if imported else 34 if resources else 18 if generations else 10 if v2 else 8)
     )
 
 
@@ -245,26 +262,30 @@ def validate_ready(value, binding, start, deadline, records, first_anchor, pins=
         deadline,
         records,
         first_anchor,
-        v2=value["observation_profile"] in {V2, V3, V4},
-        generations=value["observation_profile"] in {V3, V4},
-        resources=value["observation_profile"] == V4,
+        v2=value["observation_profile"] in {V2, V3, V4, V5},
+        generations=value["observation_profile"] in {V3, V4, V5},
+        resources=value["observation_profile"] in {V4, V5},
+        imported=value["observation_profile"] == V5,
     )
     require(value["capture_sha256"] == digest(capture))
     require({k: capture[k] for k in IDENTITY.split()} == start["identity"])
     if pinned:
         require(pins is not None and value["pins_sha256"] == digest(pins))
         from gpu_platform_evidence.runtime_target_trace_pins import GENERATIONS as P2
+        from gpu_platform_evidence.runtime_target_trace_pins import IMPORTED as P4
         from gpu_platform_evidence.runtime_target_trace_pins import PROFILE as P1
         from gpu_platform_evidence.runtime_target_trace_pins import RESOURCES as P3
 
         require(
             pins["receipt"]["declaration"]["release"]
-            == (value["observation_profile"] in {V2, V3, V4})
+            == (value["observation_profile"] in {V2, V3, V4, V5})
         )
         require(
             pins["receipt"]["declaration"]["profile"]
             == (
-                P3
+                P4
+                if value["observation_profile"] == V5
+                else P3
                 if value["observation_profile"] == V4
                 else P2
                 if value["observation_profile"] == V3
@@ -294,19 +315,24 @@ def objects_drained(value):
         row = value[key]
         if len({row[k] for k in COUNTS.split() if k != "errors"}) != 1:
             return False
-    if value["profile"] in {V2, V3, V4}:
+    if value["profile"] in {V2, V3, V4, V5}:
         row = value["UVM_release"]
         release_counts(row, value["UVM"])
         uvm_drained = (
             row["deferred_entries"] == row["deferred_returns"]
             and row["retired_objects"] == value["UVM"]["created_returns"]
         )
-        if value["profile"] in {V3, V4}:
+        if value["profile"] in {V3, V4, V5}:
             from gpu_platform_evidence.runtime_rm_generation import validate
 
             validate(value["RM_generations"])
-            if value["profile"] == V4:
-                from gpu_platform_evidence.runtime_rm_resource_graph import tracked_drained
+            if value["profile"] in {V4, V5}:
+                if value["profile"] == V5:
+                    from gpu_platform_evidence.runtime_rm_imported_resource_graph import (
+                        tracked_drained,
+                    )
+                else:
+                    from gpu_platform_evidence.runtime_rm_resource_graph import tracked_drained
 
                 uvm_drained = uvm_drained and tracked_drained(value["RM_resources"])
             return uvm_drained and value["RM_generations"]["pending_generations"] == 0

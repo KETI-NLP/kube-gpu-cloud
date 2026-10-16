@@ -1,4 +1,4 @@
-"""Fresh install/wheel proof for the explicit V4 lazy import closure."""
+"""Fresh install/wheel proof for explicit V4/V5 lazy import closures."""
 
 import pytest
 import test_release_generation_imports as prior
@@ -15,17 +15,25 @@ V4_MODULES = tuple(
         "runtime_rm_resource_report",
     )
 ) + ("gpu_platform_evidence.runtime_rm_resource_graph",)
+V5_MODULES = (
+    "gpu_platform_agent.runtime_rm_imported_sgt",
+    "gpu_platform_agent.runtime_rm_imported_resource_graph",
+    "gpu_platform_evidence.runtime_rm_imported_sgt",
+    "gpu_platform_evidence.runtime_rm_imported_resource_graph",
+)
 
 
-def test_v4_import_closure_adds_only_closed_five_to_original_28():
+def test_v5_closure_preserves_original_33_and_adds_only_closed_four():
     assert len(V4_MODULES) == 5 and set(V4_MODULES) <= set(p.RUNTIME_MODULES)
-    assert len(p.RUNTIME_MODULES) == len(set(p.RUNTIME_MODULES)) == 33
+    assert len(p.RUNTIME_MODULES) == len(set(p.RUNTIME_MODULES)) == 37
+    assert len(set(p.RUNTIME_MODULES) - set(V5_MODULES)) == 33
+    assert set(V5_MODULES) <= set(p.RUNTIME_MODULES)
     assert set(prior.V3_MODULES) <= set(p.RUNTIME_MODULES)
 
 
-@pytest.mark.parametrize("name", V4_MODULES)
+@pytest.mark.parametrize("name", V4_MODULES + V5_MODULES)
 @pytest.mark.parametrize("fault", ["missing", "dependency", "shadowed"])
-def test_every_v4_provider_imports_from_original_fresh_environment(
+def test_every_v4_v5_provider_imports_from_original_fresh_environment(
     installed, tmp_path, name, fault
 ):
     prior.test_every_v3_provider_is_really_imported_from_fresh_install(
@@ -33,12 +41,12 @@ def test_every_v4_provider_imports_from_original_fresh_environment(
     )
 
 
-@pytest.mark.parametrize("name", V4_MODULES)
-def test_restarted_probe_never_adopts_changed_v4_dependency(installed, name):
+@pytest.mark.parametrize("name", V4_MODULES + V5_MODULES)
+def test_restarted_probe_never_adopts_changed_v4_v5_dependency(installed, name):
     prior.test_success_then_changed_v3_dependency_is_not_adopted_on_restart(installed, name)
 
 
-@pytest.mark.parametrize("name", V4_MODULES)
+@pytest.mark.parametrize("name", V4_MODULES + V5_MODULES)
 @pytest.mark.parametrize("fault", ["imported-hash", "duplicate", "symlink"])
-def test_v4_imports_require_exact_unique_regular_wheel_member(inputs, name, fault):
+def test_v4_v5_imports_require_exact_unique_regular_wheel_member(inputs, name, fault):
     prior.test_v3_import_bytes_require_exact_unique_regular_wheel_members(inputs, name, fault)

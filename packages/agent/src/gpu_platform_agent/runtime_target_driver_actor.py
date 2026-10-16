@@ -21,6 +21,7 @@ from gpu_platform_agent.runtime_uvm_release_trace import TargetUVMReleaseTrace
 RELEASE_PROFILE = "runtime-original-target-driver-lifecycle/v2"
 GENERATION_PROFILE = "runtime-original-target-driver-lifecycle/v3"
 RESOURCE_PROFILE = "runtime-original-target-driver-lifecycle/v4"
+IMPORTED_PROFILE = "runtime-original-target-driver-lifecycle/v5"
 
 
 class _Port:
@@ -49,6 +50,7 @@ class OriginalTargetTraceActor:
                 RELEASE_PROFILE,
                 GENERATION_PROFILE,
                 RESOURCE_PROFILE,
+                IMPORTED_PROFILE,
             }
         )
         self.profile = profile
@@ -63,7 +65,7 @@ class OriginalTargetTraceActor:
         self.traces, self.ports, self.closed = [], [], set()
 
     def indices(self):
-        if self.profile == RESOURCE_PROFILE:
+        if self.profile in {RESOURCE_PROFILE, IMPORTED_PROFILE}:
             return (0, 1, 2, 3)
         return (0, 1, 2) if self.profile == GENERATION_PROFILE else (0, 1)
 
@@ -106,13 +108,14 @@ class OriginalTargetTraceActor:
                 trace = (
                     TargetUVMReleaseTrace(current, self.group_id, self.level, thread_bound=True)
                     if not rm
-                    and self.profile in {RELEASE_PROFILE, GENERATION_PROFILE, RESOURCE_PROFILE}
+                    and self.profile
+                    in {RELEASE_PROFILE, GENERATION_PROFILE, RESOURCE_PROFILE, IMPORTED_PROFILE}
                     else TargetTrace(current, self.group_id, self.level, rm=rm, thread_bound=True)
                 )
                 self.traces.append(trace)  # Retain before partial map/hook setup.
                 trace.__enter__()
                 self.ports.append(_Port(self, index, trace.baseline_coverage))
-            if self.profile in {GENERATION_PROFILE, RESOURCE_PROFILE}:
+            if self.profile in {GENERATION_PROFILE, RESOURCE_PROFILE, IMPORTED_PROFILE}:
                 from gpu_platform_agent.runtime_rm_retirement_trace import RMRetirementTrace
 
                 trace = RMRetirementTrace(current, self.group_id, self.level, thread_bound=True)
@@ -120,8 +123,13 @@ class OriginalTargetTraceActor:
                 trace.__enter__()
                 trace.baseline_coverage = trace.coverage()
                 self.ports.append(_Port(self, 2, trace.baseline_coverage))
-            if self.profile == RESOURCE_PROFILE:
-                from gpu_platform_agent.runtime_rm_resource_graph import RMResourceGraphTrace
+            if self.profile in {RESOURCE_PROFILE, IMPORTED_PROFILE}:
+                if self.profile == IMPORTED_PROFILE:
+                    from gpu_platform_agent.runtime_rm_imported_resource_graph import (
+                        RMImportedResourceGraphTrace as RMResourceGraphTrace,
+                    )
+                else:
+                    from gpu_platform_agent.runtime_rm_resource_graph import RMResourceGraphTrace
 
                 trace = RMResourceGraphTrace(current, self.group_id, self.level, thread_bound=True)
                 self.traces.append(trace)

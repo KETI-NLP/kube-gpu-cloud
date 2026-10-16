@@ -370,7 +370,7 @@ def installed(setup, monkeypatch, tmp_path, request):
         threaded, profile = mode
     else:
         profile = mode if type(mode) is str and mode in c.PROFILES else c.PROFILE
-        threaded = True if profile in {c.V2, c.V3, c.V4} else mode
+        threaded = True if profile in {c.V2, c.V3, c.V4, c.V5} else mode
     capture = m.OriginalTargetDriverLifecycle(
         node,
         threaded=threaded,
