@@ -23,6 +23,34 @@ def check(value):
         raise ValueError("FirstDriverALLReadabilityRejected")
 
 
+def probe_execution(execution, expected_scope, current):
+    """Trusted prepared installation, not incoming tenant-selected providers.
+
+    Compatibility of opt-in capture is checked before reserve/S1/bootstrap.
+    Existing ALL preflight is still mandatory; neither report is a grant.
+    The original native capture repeats its own exact checks AFTER reserve.
+    """
+    execution = json.loads(canonical(execution))
+    check(type(execution) is dict)
+    declared = execution["driver"]
+    declaration(declared)
+    check(declared["scope"] == expected_scope and callable(current))
+    capture = None
+    if "target_driver_observation" in execution:
+        from gpu_platform_agent.runtime_target_driver_preflight import preflight
+
+        capture = preflight(
+            boot_id=expected_scope["boot_id"],
+            profile=execution["target_driver_observation"],
+            current=current,
+        )
+    result = probe(declared, expected_scope, current)
+    if capture is not None:
+        check(current() is None)
+        result["target_driver_preflight"] = capture
+    return result
+
+
 def probe(value, expected_scope, current):
     value = json.loads(canonical(value))
     declaration(value)

@@ -14,6 +14,65 @@ from test_runtime_gpu_infrastructure import SCOPE
 from scripts import runtime_first_driver_probe as module
 
 
+def test_execution_without_capture_keeps_legacy_ALL_shape(probe):
+    declared, current, _, _, _ = probe
+    result = module.probe_execution({"driver": declared}, SCOPE, current)
+    assert "target_driver_preflight" not in result and result["ALL_mode"] == 3
+
+
+@pytest.mark.parametrize(
+    "profile",
+    ["runtime-original-target-driver-lifecycle/v1", "runtime-original-target-driver-lifecycle/v2"],
+)
+def test_opt_in_capture_compatibility_runs_before_mandatory_ALL(probe, monkeypatch, profile):
+    from gpu_platform_agent import runtime_target_driver_preflight as capture
+
+    declared, current, lib, _, _ = probe
+    events = []
+
+    def preflight(**kw):
+        assert lib.TEST_starts() == 0
+        assert kw == dict(boot_id=SCOPE["boot_id"], profile=profile, current=current)
+        events.append("compatibility")
+        return {"TEST-readonly": True, "capture_ready": False}
+
+    monkeypatch.setattr(capture, "preflight", preflight)
+    result = module.probe_execution(
+        {"driver": declared, "target_driver_observation": profile}, SCOPE, current
+    )
+    assert events == ["compatibility"] and lib.TEST_starts() == lib.TEST_stops() == 1
+    assert result["target_driver_preflight"]["capture_ready"] is False
+
+
+def test_capture_failure_never_initializes_NVML_or_creates_native_attempt(probe, monkeypatch):
+    from gpu_platform_agent import runtime_target_driver_preflight as capture
+
+    declared, current, lib, _, _ = probe
+
+    def reject(**_):
+        raise ValueError("TEST incompatible original module")
+
+    monkeypatch.setattr(capture, "preflight", reject)
+    with pytest.raises(ValueError):
+        module.probe_execution(
+            {"driver": declared, "target_driver_observation": "TEST-selected"}, SCOPE, current
+        )
+    assert lib.TEST_starts() == lib.TEST_stops() == 0
+
+
+def test_capture_compatibility_never_bypasses_unsupported_ALL(probe, monkeypatch):
+    from gpu_platform_agent import runtime_target_driver_preflight as capture
+
+    declared, current, lib, _, _ = probe
+    monkeypatch.setattr(capture, "preflight", lambda **_: {"TEST-readonly": True})
+    lib.TEST_set(1, os.getpid())
+    with pytest.raises(ValueError):
+        module.probe_execution(
+            {"driver": declared, "target_driver_observation": "TEST"}, SCOPE, current
+        )
+    assert lib.TEST_starts() == lib.TEST_stops() == 1
+
+
 @pytest.fixture
 def probe(backend, monkeypatch):
     driver, library, controls, _, _ = backend

@@ -416,8 +416,8 @@ def main():
         exec(
             compile(v.pop("driver_probe_code"), "<committed-driver-probe>", "exec"), probe_namespace
         )
-        originals["driver_api_preflight"] = probe_namespace["probe"](
-            document["execution"]["driver"],
+        originals["driver_api_preflight"] = probe_namespace["probe_execution"](
+            document["execution"],
             {k: v["target"][k] for k in ("cluster_uid", "node_uid", "boot_id")},
             current,
         )
