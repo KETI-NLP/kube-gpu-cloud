@@ -100,6 +100,28 @@ def test_only_original_anchor_without_device_FDs_can_remain(proc):
     assert "physical_release_verified" not in value
 
 
+def test_proc_sweep_is_not_atomic_member_absence_after_fork_exit(proc, monkeypatch):
+    """TEST: a late child is not in the initial /proc enumeration."""
+    tasks, _ = proc
+    tasks[(200, 200)]["group"] = "/managed/member"
+    original = end.os.listdir
+
+    def fork_exit(path):
+        if path == "/proc":
+            names = original(path)
+            del tasks[(200, 200)]
+            tasks[(300, 300)] = {"group": "/managed/member/child", "fds": {"8": 195}}
+            return names
+        if path == "/proc/200/task":
+            raise FileNotFoundError()
+        return original(path)
+
+    monkeypatch.setattr(end.os, "listdir", fork_exit)
+    value = end.census({195}, "/managed/member", 100)
+    assert value["tasks_examined"] == 1 and (300, 300) in tasks
+    assert "physical_release_verified" not in value
+
+
 @pytest.mark.parametrize(
     "group", ["/managed/member", "/managed/member/child", "/managed/member/container"]
 )
@@ -205,6 +227,11 @@ def kernel_end(tmp_path, monkeypatch):
     custody.record = lambda: deepcopy(boundary)
     custody.lease = SimpleNamespace(_target=lambda _: None, owner=SimpleNamespace())
     monkeypatch.setattr(custody_mod, "original_infrastructure", lambda *_: None)  # TEST root
+    from gpu_platform_agent import runtime_kernel_end
+
+    monkeypatch.setattr(
+        runtime_kernel_end, "anchor_only", lambda *_: calls.append("member")
+    )  # TEST cgroup2 member port, not real host/authority.
     custody.root = SimpleNamespace(fd=0)
     custody.program = pin
     custody.kernel = kernel
@@ -225,7 +252,39 @@ def test_concrete_end_reader_rechecks_original_anchor_root_and_deny(kernel_end):
     custody, node, _, _, calls = kernel_end
     proof = custody.inspect_end(node)
     assert calls.count("root") == calls.count("deny") == 2
+    assert calls.count("member") == 2
     assert proof["anchor_invocation"] == "1" * 32 and proof["boundary"] == {"TEST": "root boundary"}
+
+
+def test_live_end_cannot_skip_original_member_population_guard(kernel_end, monkeypatch):
+    from gpu_platform_agent import runtime_kernel_end
+
+    custody, node, _, _, _ = kernel_end
+
+    def populated(*_):
+        raise ValueError("TEST late member descendant, not empty")
+
+    monkeypatch.setattr(runtime_kernel_end, "anchor_only", populated, raising=False)
+    with pytest.raises(custody_mod.GPUKernelCustodyError):
+        custody.inspect_end(node)
+
+
+@pytest.mark.parametrize("lost_at", [1, 2])
+def test_live_end_member_guard_before_and_after_host_census(kernel_end, monkeypatch, lost_at):
+    from gpu_platform_agent import runtime_kernel_end
+
+    custody, node, _, _, calls = kernel_end
+    reads = []
+
+    def member(*_):
+        reads.append(True)
+        if len(reads) == lost_at:
+            raise ValueError("TEST member populated before/after host sweep")
+
+    monkeypatch.setattr(runtime_kernel_end, "anchor_only", member)
+    with pytest.raises(custody_mod.GPUKernelCustodyError):
+        custody.inspect_end(node)
+    assert len(reads) == lost_at
 
 
 @pytest.mark.parametrize(

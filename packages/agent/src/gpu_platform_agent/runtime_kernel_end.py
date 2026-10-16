@@ -6,6 +6,7 @@ must separately hold original host/root/creator custody and current permission.
 
 import os
 import select
+import stat
 
 from gpu_platform_agent.oci_deadline import bounded_read
 from gpu_platform_agent.runtime_cri_peer import KernelProcessHandle
@@ -91,3 +92,94 @@ def cgroup_end(handle):
     check(CgroupIdentity.read(fd) == original)
     check(os.fstat(fd).st_nlink == before.st_nlink and handle.fd == fd)
     return {"state": state, "identity": original.__dict__.copy()}
+
+
+def _member_file(fd, name, limit):
+    file = os.open(name, os.O_RDONLY | os.O_CLOEXEC | os.O_NOFOLLOW, dir_fd=fd)
+    try:
+        data = os.read(file, limit + 1)
+        check(len(data) <= limit and not os.read(file, 1))
+        return data
+    finally:
+        os.close(file)
+
+
+def _member_ids(fd, name):
+    raw = _member_file(fd, name, 1048576)
+    check(raw == b"" or raw.endswith(b"\n"))
+    rows = raw.splitlines()
+    check(len(rows) <= 65536 and len(rows) == len(set(rows)))
+    check(all(row.isdigit() and 1 < int(row) < 2**31 for row in rows))
+    return sorted(int(row) for row in rows)
+
+
+def _child_groups(fd):
+    names = os.listdir(fd)
+    check(len(names) <= 65536 and len(names) == len(set(names)))
+    children = {}
+    for name in sorted(names):
+        check(type(name) is str and name not in {"", ".", ".."} and "/" not in name)
+        info = os.stat(name, dir_fd=fd, follow_symlinks=False)
+        check(not stat.S_ISLNK(info.st_mode))
+        if stat.S_ISDIR(info.st_mode):
+            children[name] = info.st_dev, info.st_ino, info.st_mode
+    return children
+
+
+def anchor_only(handle, anchor):
+    """ORIGINAL live anchor only, positive empty descendant subtrees; no authority.
+
+    /proc enumeration is not an atomic member census: a forking parent can exit
+    before its turn and leave an unenumerated child. Bracket the host FD/VMA
+    sweep with these same held cgroup2/pidfd checks. The caller must still hold
+    original root/member deny, serialized claim/current and deadline custody.
+    No freeze/kill, discovery/adoption, inode-unlink fallback or GPU return.
+    """
+    try:
+        check(type(handle) is CgroupHandle and type(anchor) is KernelProcessHandle)
+        check(handle.owner_pid == anchor.owner_pid == os.getpid())
+        fd, group, original = handle.fd, handle.original, anchor.original
+        check(type(fd) is int and fd >= 0 and handle.group != "/")
+        check(original.cgroup == handle.group and original.pid > 1)
+
+        def current():
+            check(handle.fd == fd and handle.original == group and anchor.original == original)
+            check(handle.owner_pid == anchor.owner_pid == os.getpid())
+            check(handle.inspect() == group and anchor.inspect() == original)
+            check(os.fstat(fd).st_nlink > 0)
+
+        def snapshot():
+            current()
+            check(_member_ids(fd, "cgroup.procs") == [original.pid])
+            check(_member_ids(fd, "cgroup.threads") == [original.pid])
+            children = _child_groups(fd)
+            for name, pin in children.items():
+                child = os.open(
+                    name, os.O_RDONLY | os.O_DIRECTORY | os.O_CLOEXEC | os.O_NOFOLLOW, dir_fd=fd
+                )
+                try:
+                    identity = CgroupIdentity.read(child)
+                    check((identity.device, identity.inode, identity.mode) == pin)
+                    check(os.fstat(child).st_nlink > 0)
+                    raw = _member_file(child, "cgroup.events", 4096)
+                    values = {}
+                    for row in raw.splitlines():
+                        parts = row.split()
+                        check(len(parts) == 2 and parts[0] in {b"populated", b"frozen"})
+                        check(parts[0] not in values and parts[1] in {b"0", b"1"})
+                        values[parts[0]] = parts[1]
+                    # Kernel 'populated' includes every descendant, even tasks
+                    # absent from the earlier /proc PID/TID list.
+                    check(values.get(b"populated") == b"0")
+                    check(CgroupIdentity.read(child) == identity and os.fstat(child).st_nlink > 0)
+                finally:
+                    os.close(child)
+            check(_child_groups(fd) == children)
+            check(_member_ids(fd, "cgroup.procs") == [original.pid])
+            check(_member_ids(fd, "cgroup.threads") == [original.pid])
+            current()
+            return children
+
+        check(snapshot() == snapshot())
+    except Exception:
+        raise ValueError("RuntimeOriginalAnchorOnlyRejected") from None

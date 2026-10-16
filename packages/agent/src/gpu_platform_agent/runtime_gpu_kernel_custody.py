@@ -305,6 +305,7 @@ class OriginalGPUKernelCustody:
             GPUDeadlineKernelCustody,
             GPUKernelSnapshot,
         )
+        from gpu_platform_agent.runtime_kernel_end import anchor_only
 
         try:
             self._original()
@@ -349,6 +350,7 @@ class OriginalGPUKernelCustody:
                 check(held.original.record() == state[key])
                 check(held.anchor.inspect() == original.anchor)
                 check(held.group.inspect() == original.cgroup)
+                anchor_only(held.group, held.anchor)
                 check(
                     held.reader.anchor_process(original.service_invocation)
                     == {
