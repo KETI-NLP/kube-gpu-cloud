@@ -1,0 +1,919 @@
+{
+  "version": "v0.657",
+  "schema": "062",
+  "baseline_commit": "2043b35",
+  "source_commit": "7b6330641932a22df41ea791c9bae415606489a2",
+  "evidence_level": "LOCAL real isolated TEST-distribution import processes and fresh /tmp PG/API/CLI/worker regression; real wheel7/fresh venv bridge and offline amd64 Docker image CPU packaging verification. NO cluster/GPU/host runtime rollout or actual P1/P2/P3/RC acceptance.",
+  "implementation": {
+    "closed_required_runtime_modules": 15,
+    "no_recursive_main_plugin_import": true,
+    "fresh_exact_module_origin_and_bounded_SHA": true,
+    "same_staged_wheel_regular_unique_members_checked": true,
+    "existing_payload_source_lock_dependencies_and_CLI_checks_preserved": true,
+    "no_new_authority_source_key_SQL_accountant": true
+  },
+  "tests": {
+    "files": [
+      "tests/test_release_runtime_imports.py",
+      "tests/test_release_install_smoke.py",
+      "tests/test_release_runtime_image.py",
+      "tests/test_release_user_journey.py",
+      "tests/test_pilot_deployment.py",
+      "tests/test_release_pilot_host_journey.py",
+      "tests/test_release_pilot_recovery_journey.py"
+    ],
+    "collected": 179,
+    "executed": 179,
+    "passed": 179,
+    "new_tests": 15,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "collection_JUnit_exact": true,
+    "JUnit_seconds": 133.35,
+    "source_files": 1632,
+    "changed_existing_source": [
+      "packages/server/src/gpu_platform/entrypoints/release_install_probe.py",
+      "scripts/verify_release_install.py",
+      "tests/test_release_install_smoke.py",
+      "tests/test_release_runtime_image.py"
+    ],
+    "new_source": [
+      "tests/test_release_runtime_imports.py"
+    ],
+    "prior_source_SHA_unchanged": 1627,
+    "full_collection": 0,
+    "full_execution": 0,
+    "DB35_or_live_DB_touched": false,
+    "warnings": 2
+  },
+  "preliminary": {
+    "prior_ALL_constraint_not_retested_as_new_evidence": true,
+    "local_preliminary": [
+      {
+        "session_id": 62406,
+        "passed": 92,
+        "warnings": 2,
+        "seconds": 1.22
+      },
+      {
+        "session_id": 81101,
+        "passed": 105,
+        "failed": 2,
+        "warnings": 2,
+        "seconds": 1.95,
+        "reason": "TEST site root lambda read sys.argv after argv mutation",
+        "product_checks_relaxed": false
+      },
+      {
+        "session_id": 69685,
+        "passed": 107,
+        "warnings": 2,
+        "seconds": 1.97,
+        "correction": "TEST root captured before argv mutation; negative tests assert the intended failure boundary"
+      }
+    ],
+    "sandbox_related": {
+      "session_id": 60610,
+      "exit_code": 1,
+      "collected": 179,
+      "executed_test_bodies": 176,
+      "passed": 172,
+      "failed": 4,
+      "setup_errors": 3,
+      "warnings": 2,
+      "reason": "new /tmp PostgreSQL Unix socket bind Operation not permitted",
+      "original_log_preserved": true
+    },
+    "accepted_same_source_related": {
+      "session_id": 24541,
+      "exit_code": 0,
+      "collected": 179,
+      "executed": 179,
+      "passed": 179
+    },
+    "fresh_venv_bridge_smoke": {
+      "session_id": 29280,
+      "exit_code": 0,
+      "third_party_offline_wheelhouse_acceptance": false
+    },
+    "image_build_and_smoke_session": 15094,
+    "pooled_with_final_counts": false,
+    "GPU_or_actual_pilot_release_acceptance": false
+  },
+  "packaging": {
+    "product_wheel_build": {
+      "declared_backend": "hatchling.build",
+      "readonly_cached_build_tools_sha256": {
+        "/home/san/.cache/uv/archive-v0/IHywpsq6QeiIVEDC/hatchling/__about__.py": "9152dece93692b0eae648bd2c22b10485bf71f44874c6c681f7d98491a954a94",
+        "/home/san/.cache/uv/archive-v0/IHywpsq6QeiIVEDC/hatchling/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "/home/san/.cache/uv/archive-v0/IHywpsq6QeiIVEDC/hatchling/__main__.py": "99dcd4b605d93aad86be0059dc237d920345fce400dc4f71f46dcc16d8983731",
+        "/home/san/.cache/uv/archive-v0/IHywpsq6QeiIVEDC/hatchling/bridge/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "/home/san/.cache/uv/archive-v0/IHywpsq6QeiIVEDC/hatchling/bridge/app.py": "2f7b9adb0e6eb3ae47d6b39ddfa66aecd347be709ba0cb9cd1753a44a6116ac7",
+        "/home/san/.cache/uv/archive-v0/IHywpsq6QeiIVEDC/hatchling/build.py": "8bdc5f386de529d512e8807b1bf47843010b142f3e61fc2d5e75f13634d7e583",
+        "/home/san/.cache/uv/archive-v0/IHywpsq6QeiIVEDC/hatchling/builders/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "/home/san/.cache/uv/archive-v0/IHywpsq6QeiIVEDC/hatchling/builders/app.py": "49b853d930d5818a32dc76541eb0447769daddac040b3bc33e173eb1722b654d",
+        "/home/san/.cache/uv/archive-v0/IHywpsq6QeiIVEDC/hatchling/builders/binary.py": "249a3f72578edf1b1215326a21e49a40e66fd0d2ca6b6a2d198bb787ce7dec5c",
+        "/home/san/.cache/uv/archive-v0/IHywpsq6QeiIVEDC/hatchling/builders/config.py": "f4ed3f77be8c7b01bd6ae0baaada25f317a2c391879ebf77a3351795babf7b34",
+        "/home/san/.cache/uv/archive-v0/IHywpsq6QeiIVEDC/hatchling/builders/constants.py": "3fe00ff33978e6148d7f74c2c1c0efc6df4b2509a3b4b051a4a6f590924bcb74",
+        "/home/san/.cache/uv/archive-v0/IHywpsq6QeiIVEDC/hatchling/builders/custom.py": "0ffb7fd0e0926738894b3aaa9bce893f173249aaf7efa25ce852eba80547eb1f",
+        "/home/san/.cache/uv/archive-v0/IHywpsq6QeiIVEDC/hatchling/builders/hooks/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "/home/san/.cache/uv/archive-v0/IHywpsq6QeiIVEDC/hatchling/builders/hooks/custom.py": "3caf97218acccd3c803ed1b514f3b76791fb63a9a022f22d9d65706826efccfc",
+        "/home/san/.cache/uv/archive-v0/IHywpsq6QeiIVEDC/hatchling/builders/hooks/plugin/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "/home/san/.cache/uv/archive-v0/IHywpsq6QeiIVEDC/hatchling/builders/hooks/plugin/hooks.py": "b8923b3854482d5b7df55d87057754e453b4e4ac0285f33c134e434d500c1719",
+        "/home/san/.cache/uv/archive-v0/IHywpsq6QeiIVEDC/hatchling/builders/hooks/plugin/interface.py": "c7d5bd29e2afe0990249d10361c71b15a0e0e7ff33ea89ebf5b8842a50f6db75",
+        "/home/san/.cache/uv/archive-v0/IHywpsq6QeiIVEDC/hatchling/builders/hooks/version.py": "cf7f7a8775be1d6e71b095f2c22ea2f67a3e337ca3a94bbf52a0d365693241fc",
+        "/home/san/.cache/uv/archive-v0/IHywpsq6QeiIVEDC/hatchling/builders/macos.py": "89d9a8a6211d525f5a137a9e8f36e4710dc35a1a528bc8149d205c040cc3f9e7",
+        "/home/san/.cache/uv/archive-v0/IHywpsq6QeiIVEDC/hatchling/builders/plugin/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "/home/san/.cache/uv/archive-v0/IHywpsq6QeiIVEDC/hatchling/builders/plugin/hooks.py": "c61bfacaf6f643d03b6648bace4859ffe249d75b63fac7b6b1df8f722db708f2",
+        "/home/san/.cache/uv/archive-v0/IHywpsq6QeiIVEDC/hatchling/builders/plugin/interface.py": "fa0b972528b7d2d43a4568afaedbf2b6f1a369590ea54676b7b1d9e2dd612d5e",
+        "/home/san/.cache/uv/archive-v0/IHywpsq6QeiIVEDC/hatchling/builders/sdist.py": "46a5c65ee90e1fb3db645176fd15c8eddf628cba9f1776b6bc40d26af84b9130",
+        "/home/san/.cache/uv/archive-v0/IHywpsq6QeiIVEDC/hatchling/builders/utils.py": "0971baa96cea488d0679674eeca1948b0257062f2a55b46bc05675e4d7fdc22f",
+        "/home/san/.cache/uv/archive-v0/IHywpsq6QeiIVEDC/hatchling/builders/wheel.py": "1b971a3271377d152498644b3aabe7da0a298089c295f5fa1761713d3f954a06",
+        "/home/san/.cache/uv/archive-v0/IHywpsq6QeiIVEDC/hatchling/cli/__init__.py": "8b4cd2a2cc336a82cc64f00e0d3f7c51be88e1430db8a2b663ea1ce5ac9c0e39",
+        "/home/san/.cache/uv/archive-v0/IHywpsq6QeiIVEDC/hatchling/cli/build/__init__.py": "225dba83bc6fcb3eb7bac5cca7c11378671a5452c13a2ddc55d7f98732549149",
+        "/home/san/.cache/uv/archive-v0/IHywpsq6QeiIVEDC/hatchling/cli/dep/__init__.py": "534a6f6f5ebb0db6906db7911f1d2f5d977743d3c2654a628cf4dde38a8edb4a",
+        "/home/san/.cache/uv/archive-v0/IHywpsq6QeiIVEDC/hatchling/cli/dep/core.py": "c07261903aa790f2a1edc99a44c4b3d1bc012077660bebd7e85f21d969e62c1c",
+        "/home/san/.cache/uv/archive-v0/IHywpsq6QeiIVEDC/hatchling/cli/metadata/__init__.py": "30de7e2dedcf0392dd079d26a97858e978d0499a4a42ab9ca273a4a700324ca4",
+        "/home/san/.cache/uv/archive-v0/IHywpsq6QeiIVEDC/hatchling/cli/version/__init__.py": "216a2bfa996064ad4e9ab807b8718c104ccd76e2efdc799bcae8e2b10c04196d",
+        "/home/san/.cache/uv/archive-v0/IHywpsq6QeiIVEDC/hatchling/dep/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "/home/san/.cache/uv/archive-v0/IHywpsq6QeiIVEDC/hatchling/dep/core.py": "f9510bb08b2a1693c9dd18ac20826a466af48af22ac47f0a266d7e8c6d4d595b",
+        "/home/san/.cache/uv/archive-v0/IHywpsq6QeiIVEDC/hatchling/licenses/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "/home/san/.cache/uv/archive-v0/IHywpsq6QeiIVEDC/hatchling/licenses/supported.py": "641fb474d6916e23ea297f2b8d8ae20addad1c8f65e2852e7ca4445e73ed92e6",
+        "/home/san/.cache/uv/archive-v0/IHywpsq6QeiIVEDC/hatchling/metadata/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "/home/san/.cache/uv/archive-v0/IHywpsq6QeiIVEDC/hatchling/metadata/core.py": "2690e5c808710fcdafd9eb63a334c2442d81df2977f6f394e9b5b9d051b75064",
+        "/home/san/.cache/uv/archive-v0/IHywpsq6QeiIVEDC/hatchling/metadata/custom.py": "d82eec9a761d70b52536d8f522c7f10968c850bb8f5ecc950d4a44696a704314",
+        "/home/san/.cache/uv/archive-v0/IHywpsq6QeiIVEDC/hatchling/metadata/plugin/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "/home/san/.cache/uv/archive-v0/IHywpsq6QeiIVEDC/hatchling/metadata/plugin/hooks.py": "642b018d3b8da6ae7bf229e7fd4fe120c8d0f0b823316c5454a034b4b9e98d38",
+        "/home/san/.cache/uv/archive-v0/IHywpsq6QeiIVEDC/hatchling/metadata/plugin/interface.py": "6547414bf20fe03ffa09e3a795a72f494b6bb27ca3945006f8b2258c0ca0a5a1",
+        "/home/san/.cache/uv/archive-v0/IHywpsq6QeiIVEDC/hatchling/metadata/spec.py": "b562a979c59ef3c61613b295eeac42494eb72317bcfa823580c778179c5ecb0a",
+        "/home/san/.cache/uv/archive-v0/IHywpsq6QeiIVEDC/hatchling/metadata/utils.py": "63e5cfc568c642324cfffed2ffd93d4b0cb1d876e1d51f6529a8dc4adb3b728c",
+        "/home/san/.cache/uv/archive-v0/IHywpsq6QeiIVEDC/hatchling/ouroboros.py": "9eff899398f15e08866b7138fe986d8324d89064c0f4cf1aabe692056eef2bbe",
+        "/home/san/.cache/uv/archive-v0/IHywpsq6QeiIVEDC/hatchling/plugin/__init__.py": "4ef84cdb0d9ca6e493fd357917e9f94d4c8eae98418dbb16265dbc4b3df35ce0",
+        "/home/san/.cache/uv/archive-v0/IHywpsq6QeiIVEDC/hatchling/plugin/exceptions.py": "bb9ad18317074c3fe49850d18c2f63942aea6150caf5e03ce6bbbf98eddfb8c0",
+        "/home/san/.cache/uv/archive-v0/IHywpsq6QeiIVEDC/hatchling/plugin/manager.py": "3d0e3b8f10b764be926e96d1163783b3a240946e9f8558499a427d8791aa93f4",
+        "/home/san/.cache/uv/archive-v0/IHywpsq6QeiIVEDC/hatchling/plugin/specs.py": "08a47f071bfbbc8d87e98471e2ce67cdcc943796a7b0079f9abc85fac8dea868",
+        "/home/san/.cache/uv/archive-v0/IHywpsq6QeiIVEDC/hatchling/plugin/utils.py": "b71324a3d678ba53adcc4c1324b074e27ecc51d9e083d3ccb56197b4916e48f1",
+        "/home/san/.cache/uv/archive-v0/IHywpsq6QeiIVEDC/hatchling/py.typed": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "/home/san/.cache/uv/archive-v0/IHywpsq6QeiIVEDC/hatchling/utils/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "/home/san/.cache/uv/archive-v0/IHywpsq6QeiIVEDC/hatchling/utils/constants.py": "32972b3701b0eeae1730c2708825fb1e3fd105089dda8f7576ad512ddc483f85",
+        "/home/san/.cache/uv/archive-v0/IHywpsq6QeiIVEDC/hatchling/utils/context.py": "d633abbb2ef6dde70e870481b87df5091cf7a25db218f541d468ca932bf872b3",
+        "/home/san/.cache/uv/archive-v0/IHywpsq6QeiIVEDC/hatchling/utils/fs.py": "5e3a62274a02f658bdfa68d75637738244febb350d32f3fd330daef1de592782",
+        "/home/san/.cache/uv/archive-v0/IHywpsq6QeiIVEDC/hatchling/version/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "/home/san/.cache/uv/archive-v0/IHywpsq6QeiIVEDC/hatchling/version/core.py": "27fc29bdefe3574c58111643bdd3efdaf419353821d4f81a7ebca79c4a5a61f5",
+        "/home/san/.cache/uv/archive-v0/IHywpsq6QeiIVEDC/hatchling/version/scheme/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "/home/san/.cache/uv/archive-v0/IHywpsq6QeiIVEDC/hatchling/version/scheme/plugin/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "/home/san/.cache/uv/archive-v0/IHywpsq6QeiIVEDC/hatchling/version/scheme/plugin/hooks.py": "831c499eb73ec468e8d0da4b8b1ad0c63acb23b6d61d544506a79d5a63ebc8e6",
+        "/home/san/.cache/uv/archive-v0/IHywpsq6QeiIVEDC/hatchling/version/scheme/plugin/interface.py": "e3ac78390aa92f0b6f8cee7c2384a7f147383c08303e4052e96ae57247670883",
+        "/home/san/.cache/uv/archive-v0/IHywpsq6QeiIVEDC/hatchling/version/scheme/standard.py": "91d74b75d6cefc3e7cf8d91c121d5086db7d142e95f182dc0c417315e2d6dc5c",
+        "/home/san/.cache/uv/archive-v0/IHywpsq6QeiIVEDC/hatchling/version/source/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "/home/san/.cache/uv/archive-v0/IHywpsq6QeiIVEDC/hatchling/version/source/code.py": "8af286cb54376d8167be0ab9a0aaee15c72af02d9c03c312405ab981a4b2fb1b",
+        "/home/san/.cache/uv/archive-v0/IHywpsq6QeiIVEDC/hatchling/version/source/env.py": "16651de892e98e25d9f73e7c9f9cf96776cfc8d8074b371137e0f4510cadc1f2",
+        "/home/san/.cache/uv/archive-v0/IHywpsq6QeiIVEDC/hatchling/version/source/plugin/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "/home/san/.cache/uv/archive-v0/IHywpsq6QeiIVEDC/hatchling/version/source/plugin/hooks.py": "761cf8737a95e8accb71aefd97845c2acb5ad42f395a1ef2ded2e4b912a7e570",
+        "/home/san/.cache/uv/archive-v0/IHywpsq6QeiIVEDC/hatchling/version/source/plugin/interface.py": "1caaade0e2ae48bc53f1aeffc3ad86af59ac03dac7d3b61db65c00df04e58a44",
+        "/home/san/.cache/uv/archive-v0/IHywpsq6QeiIVEDC/hatchling/version/source/regex.py": "a4e6e2c1e59042967ef665324b43a14bcb92ff14f4cb30637697db1ed069a279",
+        "/home/san/.cache/uv/archive-v0/IHywpsq6QeiIVEDC/hatchling-1.32.4.dist-info/METADATA": "528714963680f0a6518efd3ccadccfc2e8b4c9a6a82be0f71372dc9b0a9defe4",
+        "/home/san/.cache/uv/archive-v0/IHywpsq6QeiIVEDC/hatchling-1.32.4.dist-info/RECORD": "1d1c1b748af6409f390361c9d510b2c0af46c6ce44aa769ccdf6ff6974fa534f",
+        "/home/san/.cache/uv/archive-v0/IHywpsq6QeiIVEDC/hatchling-1.32.4.dist-info/WHEEL": "5b77e4a649bbfb07fdbc123967eeecd1e5a478cfaca6eefc23c35e6fdf037848",
+        "/home/san/.cache/uv/archive-v0/IHywpsq6QeiIVEDC/hatchling-1.32.4.dist-info/entry_points.txt": "79439ff35915d411dedc6fda7d60a63fdf1bbf2640f9e1f8b313fdc54f37e588",
+        "/home/san/.cache/uv/archive-v0/IHywpsq6QeiIVEDC/hatchling-1.32.4.dist-info/licenses/LICENSE.txt": "7f143a8127ad4873862d70854b5bd2abd0085aa73e64fd2b08704a3b9f5c07fc",
+        "/home/san/.cache/uv/archive-v0/7qxSvQqaDQVXBART/trove_classifiers/__init__.py": "d305cc4cc3a6d96cb4b181fa6a6912e9d1d3c63d5c8d02d9db0a26a5c4716057",
+        "/home/san/.cache/uv/archive-v0/7qxSvQqaDQVXBART/trove_classifiers/__main__.py": "e1ea5b022575ec6e6bd86f283f63b8a2ba96e55fbd32f576a7023b9e26f94856",
+        "/home/san/.cache/uv/archive-v0/7qxSvQqaDQVXBART/trove_classifiers/py.typed": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "/home/san/.cache/uv/archive-v0/7qxSvQqaDQVXBART/trove_classifiers-2026.9.21.13.dist-info/METADATA": "ca7e96493232b21f92aeccf456b2e01f1d4dbcaa8e17a9e1b5e6f03c6eb7461f",
+        "/home/san/.cache/uv/archive-v0/7qxSvQqaDQVXBART/trove_classifiers-2026.9.21.13.dist-info/RECORD": "8aa75df1c8b71b055cb1cd36c8e49c4d886dc5af5d571d08ed6c2e8c48ae247b",
+        "/home/san/.cache/uv/archive-v0/7qxSvQqaDQVXBART/trove_classifiers-2026.9.21.13.dist-info/WHEEL": "61532836a2b3111b7ec23519c09df7c41180c27165fb872a6d8913b566b88ad1",
+        "/home/san/.cache/uv/archive-v0/7qxSvQqaDQVXBART/trove_classifiers-2026.9.21.13.dist-info/entry_points.txt": "6dff8b3f2eb367c24540153968f3428c9ad8786bd116e219ecdb43211e97fc32",
+        "/home/san/.cache/uv/archive-v0/7qxSvQqaDQVXBART/trove_classifiers-2026.9.21.13.dist-info/licenses/LICENSE": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+        "/home/san/.cache/uv/archive-v0/7qxSvQqaDQVXBART/trove_classifiers-2026.9.21.13.dist-info/top_level.txt": "fd3bd7bff29905475c9493e0fb4ac09a94cc8100ed04e8cad2cd76c95fa15917",
+        "/home/san/.cache/uv/archive-v0/61_J_Bou9a9TNHrw/packaging/__init__.py": "6e758cdd0028b2cad74c739b9adc9c9f06f054932306280b878bfe59d39219b5",
+        "/home/san/.cache/uv/archive-v0/61_J_Bou9a9TNHrw/packaging/_elffile.py": "1f025f54c573f1a85740c4fbd908cc1d1fb0c177c14377ebf5f09d6cd5368780",
+        "/home/san/.cache/uv/archive-v0/61_J_Bou9a9TNHrw/packaging/_manylinux.py": "5b6e84324c42538ab4cdb148e2430fdba36f04427b0efda55bea083a35fa6136",
+        "/home/san/.cache/uv/archive-v0/61_J_Bou9a9TNHrw/packaging/_musllinux.py": "0328fb827b1170c77df4c107d49be8df8d37262103490a61e8acad8a2f9cadff",
+        "/home/san/.cache/uv/archive-v0/61_J_Bou9a9TNHrw/packaging/_parser.py": "88a348115209327497e453b635e5db099fd592f9335d710c7313b29cdb30c50c",
+        "/home/san/.cache/uv/archive-v0/61_J_Bou9a9TNHrw/packaging/_ranges.py": "b7b595f2e692aeb3697c545b85c24cbbcb4552f2adc6d9059aa82d0877e816b7",
+        "/home/san/.cache/uv/archive-v0/61_J_Bou9a9TNHrw/packaging/_structures.py": "eb48d16c5efca7ccf930a9cd77a700a6b80e69d0891d5d03966526441a8565cb",
+        "/home/san/.cache/uv/archive-v0/61_J_Bou9a9TNHrw/packaging/_tokenizer.py": "cc25e57c0d564c89e15073471d6e1c264299ca946fb17c0e1e4af54ef7713ee6",
+        "/home/san/.cache/uv/archive-v0/61_J_Bou9a9TNHrw/packaging/dependency_groups.py": "5309cc564ca3022dfb594816e9d593bb09cdf34208c1fb8c5ec9afb6c670278c",
+        "/home/san/.cache/uv/archive-v0/61_J_Bou9a9TNHrw/packaging/direct_url.py": "843baa95d04cbb49288de9d9fd77ee946e862cb603123e7e46a69e171fa7d06b",
+        "/home/san/.cache/uv/archive-v0/61_J_Bou9a9TNHrw/packaging/errors.py": "ea17c461701ff2ffc817ae7e94569d24e30889e04fdb120ab721178c6d67188b",
+        "/home/san/.cache/uv/archive-v0/61_J_Bou9a9TNHrw/packaging/licenses/__init__.py": "590d12eee73ddbec53b4e9ee5bfc64d9cb3aacb4940e8ebcba260757ce56740b",
+        "/home/san/.cache/uv/archive-v0/61_J_Bou9a9TNHrw/packaging/licenses/_spdx.py": "596ec35e2ca0ebcba9fd8343ff0a51625af548786257815f24b41f7e08613314",
+        "/home/san/.cache/uv/archive-v0/61_J_Bou9a9TNHrw/packaging/markers.py": "6cbe860d35d98d2b599e7f0ec73feab124e015711b30be9045e678c92940d9cc",
+        "/home/san/.cache/uv/archive-v0/61_J_Bou9a9TNHrw/packaging/metadata.py": "934149f420a5449e6f376aa61d6f26a0823eb82cc7c6a1c8cde5aa7be43d0f63",
+        "/home/san/.cache/uv/archive-v0/61_J_Bou9a9TNHrw/packaging/py.typed": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "/home/san/.cache/uv/archive-v0/61_J_Bou9a9TNHrw/packaging/pylock.py": "1bce0a9fe63e42b87e8ced05da272baf16a68aa704b3718405e2735a6112467c",
+        "/home/san/.cache/uv/archive-v0/61_J_Bou9a9TNHrw/packaging/ranges.py": "b4781ce913e5dff9e07906f20585c54c3028e1f7ff56341828e79d522ddbfab6",
+        "/home/san/.cache/uv/archive-v0/61_J_Bou9a9TNHrw/packaging/requirements.py": "459476eb2107fe30e6b1310051a5bdb44c7d3b7f78e0e87bada268282cba62f5",
+        "/home/san/.cache/uv/archive-v0/61_J_Bou9a9TNHrw/packaging/specifiers.py": "661ad31ddf45ffb861d2626734f4e3d66966029b8fdb79586bb105825d8d9d59",
+        "/home/san/.cache/uv/archive-v0/61_J_Bou9a9TNHrw/packaging/tags.py": "0e717a082a79620d79cf0321b420df15593c4916fcda03c27cb9d82e07ef5d6e",
+        "/home/san/.cache/uv/archive-v0/61_J_Bou9a9TNHrw/packaging/utils.py": "a13742cd9994eeca5adfb0249d126408c478026eb1f48cb97afbf2fe9f28ecc6",
+        "/home/san/.cache/uv/archive-v0/61_J_Bou9a9TNHrw/packaging/version.py": "558b2fb50fd198c660a4c082f96b8919c565911b6b4b6e07f34b6b60c074be97",
+        "/home/san/.cache/uv/archive-v0/61_J_Bou9a9TNHrw/packaging-26.3.dist-info/METADATA": "70fdb89fc4d4a9a043bf7372b8972bcc883fddff34ab55e9cf80d73875384763",
+        "/home/san/.cache/uv/archive-v0/61_J_Bou9a9TNHrw/packaging-26.3.dist-info/RECORD": "49910a2cb1de4511589f678097f0fd771a2b4266f944806edb1b846f11af324c",
+        "/home/san/.cache/uv/archive-v0/61_J_Bou9a9TNHrw/packaging-26.3.dist-info/WHEEL": "1b68144734c4b66791f27add5d425f3620775585718a03d0f9b110ba3a4d88db",
+        "/home/san/.cache/uv/archive-v0/61_J_Bou9a9TNHrw/packaging-26.3.dist-info/licenses/LICENSE": "cad1ef5bd340d73e074ba614d26f7deaca5c7940c3d8c34852e65c4909686c48",
+        "/home/san/.cache/uv/archive-v0/61_J_Bou9a9TNHrw/packaging-26.3.dist-info/licenses/LICENSE.APACHE": "0d542e0c8804e39aa7f37eb00da5a762149dc682d7829451287e11b938e94594",
+        "/home/san/.cache/uv/archive-v0/61_J_Bou9a9TNHrw/packaging-26.3.dist-info/licenses/LICENSE.BSD": "b70e7e9b742f1cc6f948b34c16aa39ffece94196364bc88ff0d2180f0028fac5",
+        "/home/san/.cache/uv/archive-v0/PgmGCCtgw2VEXsXv/pathspec/__init__.py": "d0f9d909e715a38523b1f0341051ac0148a4cb3d6348316640ff600a82975bf6",
+        "/home/san/.cache/uv/archive-v0/PgmGCCtgw2VEXsXv/pathspec/_backends/__init__.py": "0a3817e2e48f302e541f88b2fc8add157adc2d0fe0c0af0c296e506eca73fee1",
+        "/home/san/.cache/uv/archive-v0/PgmGCCtgw2VEXsXv/pathspec/_backends/_utils.py": "9838db1a99dd3b2564b7d16e7b458358a4e493e8d5a8e7a3a1ff41bfda7302b1",
+        "/home/san/.cache/uv/archive-v0/PgmGCCtgw2VEXsXv/pathspec/_backends/agg.py": "9da1c5a985cc479de1c2d807b441ebc0d244045a5b5166dd31b174ce0bb11e51",
+        "/home/san/.cache/uv/archive-v0/PgmGCCtgw2VEXsXv/pathspec/_backends/hyperscan/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "/home/san/.cache/uv/archive-v0/PgmGCCtgw2VEXsXv/pathspec/_backends/hyperscan/_base.py": "fb2517feb0bc05204d47260284e027bf253d51745e070bb29d312794828b488c",
+        "/home/san/.cache/uv/archive-v0/PgmGCCtgw2VEXsXv/pathspec/_backends/hyperscan/base.py": "a1f7d052f47f396033172833c36f7ce3b5089c769366ce97f8db474c34ca56c2",
+        "/home/san/.cache/uv/archive-v0/PgmGCCtgw2VEXsXv/pathspec/_backends/hyperscan/gitignore.py": "1eda825d88267286805c0311ba93a6cddd6c097a6cc2976fddc68a840575a287",
+        "/home/san/.cache/uv/archive-v0/PgmGCCtgw2VEXsXv/pathspec/_backends/hyperscan/pathspec.py": "abb302f34cd88bbf2aea16a02fc4643990e2444b40a933473f505effe5ee022f",
+        "/home/san/.cache/uv/archive-v0/PgmGCCtgw2VEXsXv/pathspec/_backends/re2/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "/home/san/.cache/uv/archive-v0/PgmGCCtgw2VEXsXv/pathspec/_backends/re2/_base.py": "d18cd841d6e4d231e6f57cccb92abd7a86dbc2022adba44be55bb51e488f9595",
+        "/home/san/.cache/uv/archive-v0/PgmGCCtgw2VEXsXv/pathspec/_backends/re2/base.py": "6186fe38a1b77d6a45afa38aad0a06eb89a9e8f60af32e6119fbd4fe212afe0b",
+        "/home/san/.cache/uv/archive-v0/PgmGCCtgw2VEXsXv/pathspec/_backends/re2/gitignore.py": "7191e1bb1c76b27891ed55678780189655846047628ac581acaadc1c4fb7d723",
+        "/home/san/.cache/uv/archive-v0/PgmGCCtgw2VEXsXv/pathspec/_backends/re2/pathspec.py": "13eccda4c957d36c8f9ee6e07efa5d388918fd06247b880ad048ee23d7e1669a",
+        "/home/san/.cache/uv/archive-v0/PgmGCCtgw2VEXsXv/pathspec/_backends/simple/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "/home/san/.cache/uv/archive-v0/PgmGCCtgw2VEXsXv/pathspec/_backends/simple/gitignore.py": "01327855b1b0d4e1d7e610a2aa8c015132e6219616e5d920c9432466e482be1d",
+        "/home/san/.cache/uv/archive-v0/PgmGCCtgw2VEXsXv/pathspec/_backends/simple/pathspec.py": "67379bb2dd9ebcdf3e8ee66be70e95070228c7b2d3a184f82b6cc3e09a7733b5",
+        "/home/san/.cache/uv/archive-v0/PgmGCCtgw2VEXsXv/pathspec/_meta.py": "deb681ec541f2799e8dff0ccd57729adabc1af94b4f025db5baca1be6f926943",
+        "/home/san/.cache/uv/archive-v0/PgmGCCtgw2VEXsXv/pathspec/_typing.py": "24206b320603ebfc734d36373f63f8e3c8c5c926f8dcc981a710488d150397e8",
+        "/home/san/.cache/uv/archive-v0/PgmGCCtgw2VEXsXv/pathspec/_version.py": "074dff733b0c2ae215dda3037257710ce1d90a5de46ac141345286b24931b640",
+        "/home/san/.cache/uv/archive-v0/PgmGCCtgw2VEXsXv/pathspec/backend.py": "1e12c5e239fbaf990fd970376eb930d3a0dab8097fcab5b31580fe6a5eab3a7b",
+        "/home/san/.cache/uv/archive-v0/PgmGCCtgw2VEXsXv/pathspec/gitignore.py": "e4914a27a90e1bf444c7ae79b82a068153eb8dc51c90ca365f3e939448a736d6",
+        "/home/san/.cache/uv/archive-v0/PgmGCCtgw2VEXsXv/pathspec/pathspec.py": "d362dd67fbf230e187164ff5e890c027511fdf5625cad1b925f391edf0326502",
+        "/home/san/.cache/uv/archive-v0/PgmGCCtgw2VEXsXv/pathspec/pattern.py": "4b511079f3420a1c11b62eac3df883e9380272b75802b8846280a75bc8c7e188",
+        "/home/san/.cache/uv/archive-v0/PgmGCCtgw2VEXsXv/pathspec/patterns/__init__.py": "4c5c227638b8babd28c1ff6c5e42f22aca7dd006fcd4803e372e8936a72727e5",
+        "/home/san/.cache/uv/archive-v0/PgmGCCtgw2VEXsXv/pathspec/patterns/gitignore/__init__.py": "31a48065dd030e0d2f087f64d4bb256898c1270e43917e2dcbe16e2e6075cffe",
+        "/home/san/.cache/uv/archive-v0/PgmGCCtgw2VEXsXv/pathspec/patterns/gitignore/base.py": "9befc1bc55698a8359bdf1fc592f20216fe26cf52f8d7a5925a9222e5a04b3fb",
+        "/home/san/.cache/uv/archive-v0/PgmGCCtgw2VEXsXv/pathspec/patterns/gitignore/basic.py": "eae0401248b42b41a763238331a8b6b7977c44f18c2219bb01599f38e8c07280",
+        "/home/san/.cache/uv/archive-v0/PgmGCCtgw2VEXsXv/pathspec/patterns/gitignore/spec.py": "a1ae9f963301cf5fc61ccb7974514699beeeac4cb74b4c6c8a80386806c4da01",
+        "/home/san/.cache/uv/archive-v0/PgmGCCtgw2VEXsXv/pathspec/patterns/gitwildmatch.py": "6c5d8f52d73d80e147b85c07274df9c7dd72dd1f009f9748639a1189bca5b1ca",
+        "/home/san/.cache/uv/archive-v0/PgmGCCtgw2VEXsXv/pathspec/py.typed": "c2aef0c037b206e9e02ba0ec895e0ef88ba380acc04701f3f78b90b217697445",
+        "/home/san/.cache/uv/archive-v0/PgmGCCtgw2VEXsXv/pathspec/util.py": "b7f231615cc1f853413e28494d0c7366063d985e172523de23d816f7f3ebcfad",
+        "/home/san/.cache/uv/archive-v0/PgmGCCtgw2VEXsXv/pathspec-1.1.1.dist-info/METADATA": "68de3f158b6592f086e78754c962092f32a761944ab66a660c0d62ad79c4b69b",
+        "/home/san/.cache/uv/archive-v0/PgmGCCtgw2VEXsXv/pathspec-1.1.1.dist-info/RECORD": "4ac63b5e39220a5029201e9315e61ea033e4ea737cd1e53a04fc1a039f63d906",
+        "/home/san/.cache/uv/archive-v0/PgmGCCtgw2VEXsXv/pathspec-1.1.1.dist-info/WHEEL": "1b68144734c4b66791f27add5d425f3620775585718a03d0f9b110ba3a4d88db",
+        "/home/san/.cache/uv/archive-v0/PgmGCCtgw2VEXsXv/pathspec-1.1.1.dist-info/licenses/LICENSE": "fab3dd6bdab226f1c08630b1dd917e11fcb4ec5e1e020e2c16f83a0a13863e85",
+        "/home/san/.cache/uv/archive-v0/UHlPy7dbIdL7Kv0I/pluggy/__init__.py": "0fa769d609840e3b43a7c840c1073eaab81aba59cbe2296daea90b0ddfa0f6d8",
+        "/home/san/.cache/uv/archive-v0/UHlPy7dbIdL7Kv0I/pluggy/_callers.py": "804665946692615b2c676526a4d7e6602d1b755821da361b0057982afb913236",
+        "/home/san/.cache/uv/archive-v0/UHlPy7dbIdL7Kv0I/pluggy/_hooks.py": "13a7f79d8708e9d6c4b8ed069b2eb5a3380653fe7dfdeebd902d3c6b4e8406ea",
+        "/home/san/.cache/uv/archive-v0/UHlPy7dbIdL7Kv0I/pluggy/_manager.py": "2b8229fe99048ef4f6a0e21f40fa7c0b0016a1756710d81045ccbdb651a28b4a",
+        "/home/san/.cache/uv/archive-v0/UHlPy7dbIdL7Kv0I/pluggy/_result.py": "dd77f2ec3ae35db61bee9b91aaec98d956e274858daba3e9ed09ee12531d8fc4",
+        "/home/san/.cache/uv/archive-v0/UHlPy7dbIdL7Kv0I/pluggy/_tracing.py": "9d777604298381ff2327157e1cedcfab147e595e777969c5f01e001759c91a0a",
+        "/home/san/.cache/uv/archive-v0/UHlPy7dbIdL7Kv0I/pluggy/_version.py": "e45189369f4b924f6e3b17828d7a68086045efd02be8b18f391efe6ad06a6ffe",
+        "/home/san/.cache/uv/archive-v0/UHlPy7dbIdL7Kv0I/pluggy/_warnings.py": "b5dd00bd90697da9ab8820b73aab0bc31321f92cc03237e399ce7c4f9bcfde5c",
+        "/home/san/.cache/uv/archive-v0/UHlPy7dbIdL7Kv0I/pluggy/py.typed": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "/home/san/.cache/uv/archive-v0/UHlPy7dbIdL7Kv0I/pluggy-1.6.0.dist-info/METADATA": "7438c35ee25a095eb7416f84b461c2d74425c5e734ad54c3912453c65244e01c",
+        "/home/san/.cache/uv/archive-v0/UHlPy7dbIdL7Kv0I/pluggy-1.6.0.dist-info/RECORD": "e3f054e6e651035e45561a2f97427e0cd24205e6c1ee6c9c38cc59424b743c90",
+        "/home/san/.cache/uv/archive-v0/UHlPy7dbIdL7Kv0I/pluggy-1.6.0.dist-info/WHEEL": "370dfa0e3ba1ff9543ba42b41fbf10cce5fefc5404a3a577ee6de7926f7a82d5",
+        "/home/san/.cache/uv/archive-v0/UHlPy7dbIdL7Kv0I/pluggy-1.6.0.dist-info/licenses/LICENSE": "d6b65e6c213a5d0b577911d34d6e5949b9f59d76c238c5071a2f3fc16cfb2606",
+        "/home/san/.cache/uv/archive-v0/UHlPy7dbIdL7Kv0I/pluggy-1.6.0.dist-info/top_level.txt": "c4a4824616a2faff4c724bccb96a8dcf5e9cd6d6ec98e820a0c4b04e07296071"
+      },
+      "product_wheels": 7,
+      "network": 0,
+      "product_dependency_lock_changes": 0
+    },
+    "fresh_venv": {
+      "architecture": "x86_64",
+      "console_entry_points_executed": 27,
+      "contract": "gpu-platform-release-install-smoke/v2",
+      "dependency_requirements_sha256": null,
+      "dependency_wheel_manifest_sha256": null,
+      "dependency_wheels_installed": 0,
+      "development_dependency_bridge_used": true,
+      "fresh_virtual_environment": true,
+      "live_cluster_contacted": false,
+      "managed_database_contacted": false,
+      "offline_product_install": true,
+      "pilot_host_accepted": false,
+      "product_modules_imported_from_fresh_environment": 7,
+      "product_wheels_installed": 7,
+      "python_version": "3.12.3",
+      "release_candidate_accepted": false,
+      "release_runtime_modules_imported": 15,
+      "third_party_dependencies_installed_from_wheelhouse": false,
+      "uv_lock_sha256": null,
+      "wheel_manifest_sha256": "e0a2121c5bdc05a9f2ea8218a2695e2bd8b6d1407143aa32d5186cbacbd5a859"
+    },
+    "offline_image": {
+      "architecture": "amd64",
+      "base_installers": {
+        "pip": "25.0.1"
+      },
+      "console_entry_points_executed": 27,
+      "contract": "gpu-platform-release-runtime-image-smoke/v1",
+      "dependency_requirements_sha256": "a179bd0b322d42ee465e4ca37ec92cb2aae4ccf40978d87249c757339f958783",
+      "host_mounts": 0,
+      "image_config_id": "sha256:d33f380ed0cc380e5871d2ff703375b35f25ec8033b5dc24f00d03c07cb5ffdc",
+      "live_cluster_contacted": false,
+      "managed_database_contacted": false,
+      "network": "none",
+      "payload_sha256": "18e56803b7bea7bb9a6f3c7118c430b41f67fb1dddc25528ecdd5eec363bb4f4",
+      "pilot_host_accepted": false,
+      "pip_check_passed": true,
+      "product_wheel_manifest_sha256": "82fec14f2ce65d00d727625e8d0c651bda5ad35ec4adcbfbcc5e2155ed011b07",
+      "product_wheels": 7,
+      "python_version": "3.12.14",
+      "read_only_rootfs": true,
+      "release_candidate_accepted": false,
+      "release_runtime_modules_imported": 15,
+      "runtime_dependencies": 31,
+      "source_wheel_installed_payload_files": 724,
+      "uv_lock_sha256": "f19e81dbed89e9337392736fd4bb0322f34c470755bd359e51253a4b9a1f1f91"
+    },
+    "image_proof": {
+      "source_revision": "7b6330641932a22df41ea791c9bae415606489a2",
+      "base_reference": "gpu-platform-pilot-runtime:local-v0350",
+      "base_id": "sha256:b4b88a025124f533a07f608f4f6ef59215b9a62f5ea3f7ff06a767bcbf4a696c",
+      "base_layers": 20,
+      "candidate_reference": "gpu-platform-pilot-runtime:local-v0657",
+      "candidate_id": "sha256:d33f380ed0cc380e5871d2ff703375b35f25ec8033b5dc24f00d03c07cb5ffdc",
+      "candidate_layers": 23,
+      "previous_base_unchanged": true,
+      "local_config_id_not_registry_digest": true,
+      "artifact": [
+        {
+          "name": "runtime.tar",
+          "bytes": 311068160,
+          "sha256": "7be151a80e7e2bdae9d813413e3225070199a757c1961c737aebc360e1521b6a",
+          "mode": "0o600"
+        },
+        {
+          "name": "runtime.tar.gz",
+          "bytes": 130731270,
+          "sha256": "ab091b497c14cbc8b734f1ac018253ef5adbfb95166b46c536400886948c02a0",
+          "mode": "0o600"
+        }
+      ],
+      "build_network": "none",
+      "pull": false,
+      "node_import": false,
+      "product_rollout": false,
+      "manifest_sha256": "ed851c02db1d4046e1c4fa47be5045020195ebfe9f79e8659bc88fc22efb957b",
+      "runtime_smoke_sha256": "011140488a29decb85e24b276c2cdfff8a2fc359f5fab440f06e946b509a4628"
+    },
+    "candidate_is_not_registry_manifest_digest": true,
+    "ARM_or_actual_pilot_or_release_accepted": false
+  },
+  "preservation": {
+    "prior_v656_private_files_checked": 45,
+    "SQL001_062_lock_original11_frozen_native_signed_dump_Unknown180_oldGap_preserved": true,
+    "DB35_contacted": false,
+    "operational_DB_or_cluster_contacted": false
+  },
+  "verification": [
+    {
+      "command": [
+        "/tmp/gp374.rfGGli80/devsafe/bin/python",
+        "-B",
+        "scripts/check_design.py"
+      ],
+      "exit_code": 0
+    },
+    {
+      "command": [
+        "/tmp/gp374.rfGGli80/devsafe/bin/python",
+        "-B",
+        "scripts/openapi.py",
+        "--check"
+      ],
+      "exit_code": 0
+    },
+    {
+      "command": [
+        "/tmp/gp374.rfGGli80/devsafe/bin/python",
+        "-B",
+        "scripts/runtime_cri_proto.py",
+        "--check"
+      ],
+      "exit_code": 0
+    },
+    {
+      "command": [
+        ".venv/bin/ruff",
+        "check",
+        "packages/server/src/gpu_platform/entrypoints/release_install_probe.py",
+        "scripts/verify_release_install.py",
+        "tests/test_release_install_smoke.py",
+        "tests/test_release_runtime_image.py",
+        "tests/test_release_runtime_imports.py"
+      ],
+      "exit_code": 0
+    },
+    {
+      "command": [
+        ".venv/bin/ruff",
+        "format",
+        "--check",
+        "packages/server/src/gpu_platform/entrypoints/release_install_probe.py",
+        "scripts/verify_release_install.py",
+        "tests/test_release_install_smoke.py",
+        "tests/test_release_runtime_image.py",
+        "tests/test_release_runtime_imports.py"
+      ],
+      "exit_code": 0
+    },
+    {
+      "command": [
+        "git",
+        "diff",
+        "--check"
+      ],
+      "exit_code": 0
+    },
+    {
+      "command": [
+        "git",
+        "diff",
+        "--exit-code",
+        "2043b35",
+        "--",
+        "uv.lock",
+        "packages/server/src/gpu_platform/adapters/postgres/migrations",
+        "docs/handoff/gpu-cluster-research",
+        "docs/handoff/sol-development/baseline.json",
+        "docs/handoff/sol-development/08-baseline-index.md"
+      ],
+      "exit_code": 0
+    }
+  ],
+  "private_references": [
+    {
+      "path": "/tmp/gp657.fH72Mz8e/static-0.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/tmp/gp657.fH72Mz8e/static-0.stdout",
+      "bytes": 91,
+      "sha256": "bf1ea0cf61d64a35d2155ba8a69daec09439e15658fa8c04455e3dbfbe103f62"
+    },
+    {
+      "path": "/tmp/gp657.fH72Mz8e/static-1.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/tmp/gp657.fH72Mz8e/static-1.stdout",
+      "bytes": 26,
+      "sha256": "a86d57dc7bcba437e158462495a7bc9a47619d8b157469c5b1c1174f27b27e51"
+    },
+    {
+      "path": "/tmp/gp657.fH72Mz8e/static-2.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/tmp/gp657.fH72Mz8e/static-2.stdout",
+      "bytes": 54,
+      "sha256": "66658a836e6d89616df149533ca6b700704e6e22abf6adda0b620df63cd50fcd"
+    },
+    {
+      "path": "/tmp/gp657.fH72Mz8e/static-3.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/tmp/gp657.fH72Mz8e/static-3.stdout",
+      "bytes": 19,
+      "sha256": "82b3e6a6c090a57601d22943bd23fca9218d1031dbe5a7b754092f9a156b4f18"
+    },
+    {
+      "path": "/tmp/gp657.fH72Mz8e/static-4.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/tmp/gp657.fH72Mz8e/static-4.stdout",
+      "bytes": 26,
+      "sha256": "f114d83b30c5c657ee43a847a45bafccaea255d82673feb87c26d252c61e29c1"
+    },
+    {
+      "path": "/tmp/gp657.fH72Mz8e/static-5.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/tmp/gp657.fH72Mz8e/static-5.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/tmp/gp657.fH72Mz8e/static-6.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/tmp/gp657.fH72Mz8e/static-6.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/tmp/gp657.fH72Mz8e/static-result.json",
+      "bytes": 1649,
+      "sha256": "d2b23f0a7cf2edd6da6b1541447f1e5b43985870997cd7595ec0935c0171baea"
+    },
+    {
+      "path": "/tmp/gp657.fH72Mz8e/static.py",
+      "bytes": 1341,
+      "sha256": "72029d948b4c3fca2b3afbb118a70e495fc078248e3551ca05aee5d5eae66735"
+    },
+    {
+      "path": "/tmp/gp657.fH72Mz8e/document.py",
+      "bytes": 8996,
+      "sha256": "d2ea652de6cc0988f45ac75d8813c57d24fd93b628077ef790850aeefd4f8425"
+    },
+    {
+      "path": "/tmp/gp657.fH72Mz8e/final-audit.py",
+      "bytes": 6386,
+      "sha256": "1f2c1c215c4d468f0b4b01c98b856b21df65fe621629309c1302505fb884c21f"
+    },
+    {
+      "path": "/tmp/gp657.fH72Mz8e/finalize.py",
+      "bytes": 1362,
+      "sha256": "fa19d66db0b7e3e15f55ac5a30067f21ebaa32342e9c769477c04ff1942a705e"
+    },
+    {
+      "path": "/tmp/gp657.fH72Mz8e/accepted/final-collection-started.json",
+      "bytes": 20,
+      "sha256": "02bb088c1d0c996396c7ac5216c579d5812b8795e8634cf005b6733a64b03f3b"
+    },
+    {
+      "path": "/tmp/gp657.fH72Mz8e/accepted/final-collection-terminal.json",
+      "bytes": 20,
+      "sha256": "8f0c1c520d4343f54805dcdaa74287fb690f4d610186020a9343b1407654bdbd"
+    },
+    {
+      "path": "/tmp/gp657.fH72Mz8e/accepted/final-collection.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/tmp/gp657.fH72Mz8e/accepted/final-collection.stdout",
+      "bytes": 18833,
+      "sha256": "b9337c291edeab4c8d8044d343790cb45ccbeb12d2389c3c20f0944abd17f5a0"
+    },
+    {
+      "path": "/tmp/gp657.fH72Mz8e/accepted/final-related-started.json",
+      "bytes": 20,
+      "sha256": "a80e7f242215ed38b0a4fc5441b428e46ac7945f07858aad5aedb7910749871a"
+    },
+    {
+      "path": "/tmp/gp657.fH72Mz8e/accepted/final-related-terminal.json",
+      "bytes": 20,
+      "sha256": "8f0c1c520d4343f54805dcdaa74287fb690f4d610186020a9343b1407654bdbd"
+    },
+    {
+      "path": "/tmp/gp657.fH72Mz8e/accepted/final-related.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/tmp/gp657.fH72Mz8e/accepted/final-related.stdout",
+      "bytes": 1151,
+      "sha256": "e517b2b7c624e881087533ec96a1cd87e371feb3cbc5f0a9b19f6eb4ddee05cc"
+    },
+    {
+      "path": "/tmp/gp657.fH72Mz8e/accepted/final-related.xml",
+      "bytes": 25363,
+      "sha256": "3a764b28fda297b946c5060b4a880a08be8a7831dcb3adf18131dd0275f4692f"
+    },
+    {
+      "path": "/tmp/gp657.fH72Mz8e/accepted/final-test-result.json",
+      "bytes": 965,
+      "sha256": "971d0d995f125c34389140a413ff5514cfe0e256da2e969ec46b3179e34b7aa3"
+    },
+    {
+      "path": "/tmp/gp657.fH72Mz8e/accepted/final-test-source-after.json",
+      "bytes": 201807,
+      "sha256": "4b03787a12a71c3b41f4d7b3a2b5be01efc6a07eddf18e18422bd21c76c37c15"
+    },
+    {
+      "path": "/tmp/gp657.fH72Mz8e/accepted/final-test-source-before.json",
+      "bytes": 201807,
+      "sha256": "4b03787a12a71c3b41f4d7b3a2b5be01efc6a07eddf18e18422bd21c76c37c15"
+    },
+    {
+      "path": "/tmp/gp657.fH72Mz8e/accepted-tests.py",
+      "bytes": 2976,
+      "sha256": "558a4a26db835ed4aaeec789ebd1a243a2079e3028287d73ad72ebfbe0b210ba"
+    },
+    {
+      "path": "/tmp/gp657.fH72Mz8e/agent-wheel-terminal.json",
+      "bytes": 20,
+      "sha256": "8f0c1c520d4343f54805dcdaa74287fb690f4d610186020a9343b1407654bdbd"
+    },
+    {
+      "path": "/tmp/gp657.fH72Mz8e/agent-wheel.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/tmp/gp657.fH72Mz8e/agent-wheel.stdout",
+      "bytes": 42,
+      "sha256": "c7cac4a38861f1c5c5effee336bd38971a1d66ec37f466035abafb3ec561a78c"
+    },
+    {
+      "path": "/tmp/gp657.fH72Mz8e/cli-wheel-terminal.json",
+      "bytes": 20,
+      "sha256": "8f0c1c520d4343f54805dcdaa74287fb690f4d610186020a9343b1407654bdbd"
+    },
+    {
+      "path": "/tmp/gp657.fH72Mz8e/cli-wheel.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/tmp/gp657.fH72Mz8e/cli-wheel.stdout",
+      "bytes": 40,
+      "sha256": "400eb47f43fc5fcdbab268bc5f135e277e70e5726f2f92b2b8a21c6fbef23d4d"
+    },
+    {
+      "path": "/tmp/gp657.fH72Mz8e/client-wheel-terminal.json",
+      "bytes": 20,
+      "sha256": "8f0c1c520d4343f54805dcdaa74287fb690f4d610186020a9343b1407654bdbd"
+    },
+    {
+      "path": "/tmp/gp657.fH72Mz8e/client-wheel.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/tmp/gp657.fH72Mz8e/client-wheel.stdout",
+      "bytes": 43,
+      "sha256": "f5c9c94cf91816d5fae4e73fefaf0fe66c500a58287cdc1301ce6b33458c1f65"
+    },
+    {
+      "path": "/tmp/gp657.fH72Mz8e/contracts-wheel-terminal.json",
+      "bytes": 20,
+      "sha256": "8f0c1c520d4343f54805dcdaa74287fb690f4d610186020a9343b1407654bdbd"
+    },
+    {
+      "path": "/tmp/gp657.fH72Mz8e/contracts-wheel.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/tmp/gp657.fH72Mz8e/contracts-wheel.stdout",
+      "bytes": 46,
+      "sha256": "784c739c0968c379ed8791aed9775cc1791a32ed6e07c4634a492946671d020d"
+    },
+    {
+      "path": "/tmp/gp657.fH72Mz8e/evidence-wheel-terminal.json",
+      "bytes": 20,
+      "sha256": "8f0c1c520d4343f54805dcdaa74287fb690f4d610186020a9343b1407654bdbd"
+    },
+    {
+      "path": "/tmp/gp657.fH72Mz8e/evidence-wheel.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/tmp/gp657.fH72Mz8e/evidence-wheel.stdout",
+      "bytes": 45,
+      "sha256": "12989d0241e05d757cc27fc4aadeb792eb7a124b1f4ed421e82be190152efb9c"
+    },
+    {
+      "path": "/tmp/gp657.fH72Mz8e/export.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/tmp/gp657.fH72Mz8e/final-collection-started.json",
+      "bytes": 14,
+      "sha256": "866ff0430df8f91bef3d116d0f84021a135523472bfc4b671e033cb8cd0bd700"
+    },
+    {
+      "path": "/tmp/gp657.fH72Mz8e/final-collection-terminal.json",
+      "bytes": 20,
+      "sha256": "8f0c1c520d4343f54805dcdaa74287fb690f4d610186020a9343b1407654bdbd"
+    },
+    {
+      "path": "/tmp/gp657.fH72Mz8e/final-collection.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/tmp/gp657.fH72Mz8e/final-collection.stdout",
+      "bytes": 18833,
+      "sha256": "e3bab691457c3b16f411aacee4681797e362d957aa2cae98f543fa68ce2185df"
+    },
+    {
+      "path": "/tmp/gp657.fH72Mz8e/final-related-started.json",
+      "bytes": 14,
+      "sha256": "99aa3d9231e910ea247019be1fc293e5944f96e839703fb6a7b2d0d16126b321"
+    },
+    {
+      "path": "/tmp/gp657.fH72Mz8e/final-related-terminal.json",
+      "bytes": 20,
+      "sha256": "953b9538e7e86b5237db3d2db46f7166ba7d2bfa599b53461f6440175b7783a1"
+    },
+    {
+      "path": "/tmp/gp657.fH72Mz8e/final-related.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/tmp/gp657.fH72Mz8e/final-related.stdout",
+      "bytes": 54809,
+      "sha256": "a9be0aaa1c53ff9067a11656dea9040552e57bc9e4d8bf3cc1f2415d3883589e"
+    },
+    {
+      "path": "/tmp/gp657.fH72Mz8e/final-related.xml",
+      "bytes": 79336,
+      "sha256": "7b96cbd5582e28d65b14291e90bd456e6d06f44f8021ec2d47d464cd4c368de7"
+    },
+    {
+      "path": "/tmp/gp657.fH72Mz8e/final-test-source-before.json",
+      "bytes": 201807,
+      "sha256": "4b03787a12a71c3b41f4d7b3a2b5be01efc6a07eddf18e18422bd21c76c37c15"
+    },
+    {
+      "path": "/tmp/gp657.fH72Mz8e/fresh-install-smoke.json",
+      "bytes": 774,
+      "sha256": "80ba59d8a1f158b0bfa20bad25536b8918031b1410dfd6c48a319f03315ef296"
+    },
+    {
+      "path": "/tmp/gp657.fH72Mz8e/image-build.log",
+      "bytes": 4778,
+      "sha256": "e540637af88f3b403bba74206a2979bd5636e99adc390bbc61ee24bdfa0f4db7"
+    },
+    {
+      "path": "/tmp/gp657.fH72Mz8e/image-build.py",
+      "bytes": 4660,
+      "sha256": "64ffedf663cfe6848dd228f8834be538d9592f07ce5cc84bf2e5d397399f1d40"
+    },
+    {
+      "path": "/tmp/gp657.fH72Mz8e/image-context/Containerfile",
+      "bytes": 930,
+      "sha256": "0679abd660e1ffaf200496deb832691bcbeec246e0453f6a4e15007e345a4033"
+    },
+    {
+      "path": "/tmp/gp657.fH72Mz8e/image-context/release.json",
+      "bytes": 797,
+      "sha256": "ed851c02db1d4046e1c4fa47be5045020195ebfe9f79e8659bc88fc22efb957b"
+    },
+    {
+      "path": "/tmp/gp657.fH72Mz8e/image-context/wheels/gpu_platform_agent-0.1.0-py3-none-any.whl",
+      "bytes": 816196,
+      "sha256": "cf6f746368120f39b72977c1fde39ffeec51be0812814adbd64a8ffa4a569676"
+    },
+    {
+      "path": "/tmp/gp657.fH72Mz8e/image-context/wheels/gpu_platform_cli-0.1.0-py3-none-any.whl",
+      "bytes": 26645,
+      "sha256": "d4a72a58ee13a419f29ca5d9b60c284fa6df8b026b613c1b3b9812c1c2993092"
+    },
+    {
+      "path": "/tmp/gp657.fH72Mz8e/image-context/wheels/gpu_platform_client-0.1.0-py3-none-any.whl",
+      "bytes": 13725,
+      "sha256": "d87f6487b244680c4e3e72bde39d470bc38f87e0d747d364be3926eb4ba7b436"
+    },
+    {
+      "path": "/tmp/gp657.fH72Mz8e/image-context/wheels/gpu_platform_contracts-0.1.0-py3-none-any.whl",
+      "bytes": 37162,
+      "sha256": "2c894d6bc4f4c8991298faaf5cd50861973358ca4cf6c5290b5d8cfefd904464"
+    },
+    {
+      "path": "/tmp/gp657.fH72Mz8e/image-context/wheels/gpu_platform_evidence-0.1.0-py3-none-any.whl",
+      "bytes": 157105,
+      "sha256": "41f55fc38314f8f70208e180362b37df815e10daf1c1efbbc5ff5d4eae151983"
+    },
+    {
+      "path": "/tmp/gp657.fH72Mz8e/image-context/wheels/gpu_platform_server-0.1.0-py3-none-any.whl",
+      "bytes": 637674,
+      "sha256": "4d9992fcd2758a37a03a9ba83c7d291bc0b31e79ec68a8cc1ff2d4f817860548"
+    },
+    {
+      "path": "/tmp/gp657.fH72Mz8e/image-context/wheels/gpu_platform_training_sdk-0.1.0-py3-none-any.whl",
+      "bytes": 14507,
+      "sha256": "7fd8abe298776a4f67c68bbce9e8aebf632f5a66d093f3fbc1e6c763a27bc939"
+    },
+    {
+      "path": "/tmp/gp657.fH72Mz8e/image-proof.json",
+      "bytes": 1157,
+      "sha256": "478b37bad40f97960878e78e9d0cba32babb0bea1120c76a5f612cb5c714991b"
+    },
+    {
+      "path": "/tmp/gp657.fH72Mz8e/manifest.log",
+      "bytes": 797,
+      "sha256": "ed851c02db1d4046e1c4fa47be5045020195ebfe9f79e8659bc88fc22efb957b"
+    },
+    {
+      "path": "/tmp/gp657.fH72Mz8e/preliminary.json",
+      "bytes": 1187,
+      "sha256": "76c9cab69ebc1a9535a2e94e0b33aca635d7ff735c11baaac7df3cd5ffa1b080"
+    },
+    {
+      "path": "/tmp/gp657.fH72Mz8e/runtime-image-smoke.json",
+      "bytes": 974,
+      "sha256": "011140488a29decb85e24b276c2cdfff8a2fc359f5fab440f06e946b509a4628"
+    },
+    {
+      "path": "/tmp/gp657.fH72Mz8e/runtime-image-smoke.log",
+      "bytes": 974,
+      "sha256": "011140488a29decb85e24b276c2cdfff8a2fc359f5fab440f06e946b509a4628"
+    },
+    {
+      "path": "/tmp/gp657.fH72Mz8e/runtime.tar",
+      "bytes": 311068160,
+      "sha256": "7be151a80e7e2bdae9d813413e3225070199a757c1961c737aebc360e1521b6a"
+    },
+    {
+      "path": "/tmp/gp657.fH72Mz8e/runtime.tar.gz",
+      "bytes": 130731270,
+      "sha256": "ab091b497c14cbc8b734f1ac018253ef5adbfb95166b46c536400886948c02a0"
+    },
+    {
+      "path": "/tmp/gp657.fH72Mz8e/server-wheel-terminal.json",
+      "bytes": 20,
+      "sha256": "8f0c1c520d4343f54805dcdaa74287fb690f4d610186020a9343b1407654bdbd"
+    },
+    {
+      "path": "/tmp/gp657.fH72Mz8e/server-wheel.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/tmp/gp657.fH72Mz8e/server-wheel.stdout",
+      "bytes": 43,
+      "sha256": "a78bf1b68fd178c8b74742e3bdc5a2d5c8991c958d71415fda2dcfc4252919b4"
+    },
+    {
+      "path": "/tmp/gp657.fH72Mz8e/tests.py",
+      "bytes": 2944,
+      "sha256": "e5d32b6b2d508bb92fd31cebeb15a5a014919469aaf4ee1b53f48141cc7113b4"
+    },
+    {
+      "path": "/tmp/gp657.fH72Mz8e/training-sdk-wheel-terminal.json",
+      "bytes": 20,
+      "sha256": "8f0c1c520d4343f54805dcdaa74287fb690f4d610186020a9343b1407654bdbd"
+    },
+    {
+      "path": "/tmp/gp657.fH72Mz8e/training-sdk-wheel.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/tmp/gp657.fH72Mz8e/training-sdk-wheel.stdout",
+      "bytes": 49,
+      "sha256": "9f6c1345cc34730c8581ae9c8ae2afce512ed7b59602449cc649e2cfe7f3ef46"
+    },
+    {
+      "path": "/tmp/gp657.fH72Mz8e/wheel-build-result.json",
+      "bytes": 24922,
+      "sha256": "9dfe834bbfd274bb1418af1144186b26fe845b5a95b7eff93283a9fc2eec6a01"
+    },
+    {
+      "path": "/tmp/gp657.fH72Mz8e/wheels-final/gpu_platform_agent-0.1.0-py3-none-any.whl",
+      "bytes": 816196,
+      "sha256": "cf6f746368120f39b72977c1fde39ffeec51be0812814adbd64a8ffa4a569676"
+    },
+    {
+      "path": "/tmp/gp657.fH72Mz8e/wheels-final/gpu_platform_cli-0.1.0-py3-none-any.whl",
+      "bytes": 26645,
+      "sha256": "d4a72a58ee13a419f29ca5d9b60c284fa6df8b026b613c1b3b9812c1c2993092"
+    },
+    {
+      "path": "/tmp/gp657.fH72Mz8e/wheels-final/gpu_platform_client-0.1.0-py3-none-any.whl",
+      "bytes": 13725,
+      "sha256": "d87f6487b244680c4e3e72bde39d470bc38f87e0d747d364be3926eb4ba7b436"
+    },
+    {
+      "path": "/tmp/gp657.fH72Mz8e/wheels-final/gpu_platform_contracts-0.1.0-py3-none-any.whl",
+      "bytes": 37162,
+      "sha256": "2c894d6bc4f4c8991298faaf5cd50861973358ca4cf6c5290b5d8cfefd904464"
+    },
+    {
+      "path": "/tmp/gp657.fH72Mz8e/wheels-final/gpu_platform_evidence-0.1.0-py3-none-any.whl",
+      "bytes": 157105,
+      "sha256": "41f55fc38314f8f70208e180362b37df815e10daf1c1efbbc5ff5d4eae151983"
+    },
+    {
+      "path": "/tmp/gp657.fH72Mz8e/wheels-final/gpu_platform_server-0.1.0-py3-none-any.whl",
+      "bytes": 637674,
+      "sha256": "4d9992fcd2758a37a03a9ba83c7d291bc0b31e79ec68a8cc1ff2d4f817860548"
+    },
+    {
+      "path": "/tmp/gp657.fH72Mz8e/wheels-final/gpu_platform_training_sdk-0.1.0-py3-none-any.whl",
+      "bytes": 14507,
+      "sha256": "7fd8abe298776a4f67c68bbce9e8aebf632f5a66d093f3fbc1e6c763a27bc939"
+    },
+    {
+      "path": "/tmp/gp657.fH72Mz8e/wheels.py",
+      "bytes": 1557,
+      "sha256": "1781be6ee787a333ee8f207c7910a2ba1cfe93656228299bded648071cf6ec3c"
+    }
+  ],
+  "deployed_product": {
+    "source": "b401f05373078344dc1640d1eb1176426221862b",
+    "image": "0.616",
+    "rollout": false,
+    "last_accepted_not_a_new_live_probe": true
+  },
+  "remaining": [
+    "P1 qualified target shared/export/deferred/DMA/independent end/fence/whole host FD-VMA and existing ALL compatibility; do not repeat already disproven support as a new result",
+    "Same official user grant-before capture/S1/GPU/raw/archive/headACK/current to existing nonzero central usage/release/ledger/Credit; qualified current source supply and ARM host packaging",
+    "Multinode training/inference/progress/ETA/stop/drain; same P2 install official journey/recovery; P3 scope/failure/recovery/runbook/RC/fixed-source full regression"
+  ],
+  "full_collection": 0,
+  "full_execution": 0,
+  "first_release_complete": false
+}

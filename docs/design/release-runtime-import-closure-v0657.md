@@ -1,6 +1,6 @@
 # v0.657 — offline 설치의 실행·관측·복구 import closure
 
-기준 `2043b35` / schema062. 최종 검증은 동일 증분의 최신 status와 증거에 기록한다.
+기준 `2043b35` / schema062. 제품 소스 commit `7b63306`. [최종 검증 증거](../evidence/release-runtime-import-closure-v0657-2026-10-16.json).
 P1 fresh 공급/P2 offline 설치의 필수 패키징 검증이며, 실제 GPU/정산/첫 배포판 수용이 아니다.
 
 이전 source/wheel/설치 payload 전체 hash 검증은 파일이 존재하고 같은 bytes인지를 검증했다.
@@ -20,8 +20,22 @@ symlink/초과 크기 member는 거절한다. 일반 package의 import 성공이
 capture 준비·물리 반환·정산으로 승격하지 않는다. CLI/dependency bridge와 완전 offline 모드는
 기존처럼 별도로 보고하며 새로운 회계기/source/key/상태 권위는 없다.
 
-최종 고정 source의 관련 시험·offline wheel/image/CPU smoke·미완료 조건은 연결된 증거와
-최신 status에 기록한다. 클러스터 import/rollout과 ARM/GPU 실제 수용은 별도다.
+최종 관련7파일 **179 수집/179 실행/179 통과·신규15**·경고2·실패/오류/skip0·프로세스 exit0·
+collection/JUnit exact·JUnit133.350초다. source1632 전후SHA 일치/기존1627 SHA 불변·전체 회귀0이다.
+처음 sandbox의172pass/4fail/3setup error는 새 /tmp PostgreSQL Unix socket의 Operation not permitted다.
+동일 고정 소스를 socket/TLS 가능한 환경에서 관련 전수로 재검증했으며 보호/시험 제외0이다.
+TEST site lambda의 argv 바인딩 오류에 의한105pass/2fail과 예비92/107pass는 최종 합산하지 않는다.
+설계 링크/원본11 hash·OpenAPI·CRI proto·Ruff/check-format·diff·보호 경로 불변의 정적 검사7개도 통과했다.
+
+실제 wheel7개를 선언된 cached hatchling으로 외부 다운로드 없이 빌드했다. 새 venv의 product7/핵심
+module15/CLI27이 통과했으나 third-party는 개발 dependency bridge이며 완전 wheelhouse 수용이 아니다.
+별도로 source7b63306의 offline AMD 후보 v0.657을 기존 reviewed base/lock에서 network=none·pull=false로
+빌드했다. Python3.12.14/uid10001/RO/cap-drop ALL/no-new-privileges/no-host-mount CPU 검사에서
+source↔wheel↔설치 payload724 전수SHA·핵심 import15·CLI27·의존31/pip check가 통과했다.
+config ID는 `sha256:d33f380ed0cc380e5871d2ff703375b35f25ec8033b5dc24f00d03c07cb5ffdc`이며 registry manifest digest가 아니다.
+base/기존 후보/원문은 보존했고 private archive의 config/ref·gzip 원문 해시를 대조했다.
+클러스터 import/rollout·실제 ARM host/GPU·운영 DB 접속0이며 실제 P2 동일 설치/RC 수용은 아니다.
+보존35DB/SQL001..062/uv.lock/원본11/동결·native/서명/민감 dump·oldGap/Unknown180을 유지했다.
 
 다음 P1-O3/R2의 적격 대상 allocation 전체 반환 출처·기존 ALL 호환 경계와 공식 같은 user
 capture/S1/GPU/raw/archive/headACK/current→기존 중앙 비영 정산은 미완료다.
