@@ -1,6 +1,12 @@
 # 03 — 코드·시험 수정 위치 지도
 
-## v0.646 현재 — 원래 end 후 관측 유지·반환 모순 거절
+## v0.647 현재 — 완료 raw를 먼저 보존한 뒤 새 불변 Close
+
+[계약·구현·잔여](../../design/target-driver-prospective-close-v0647.md)/[증거](../../evidence/target-driver-prospective-close-v0647-2026-10-16.json). 기존 producer가 원래 live/명시적 retired end를 재검사하며 완료 nonterminal을 먼저 보존한다. 미완료면 Open·원래 시각·claim·같은 actor/outbox를 유지하고 Close를 기록하지 않는다. 완료 뒤 현재 권한/slot을 재검사해 새 불변 Close→같은 counter의 terminal을 기록한다. 기존 Close/응답 유실은 원문·시각 그대로 복구한다. physical interlock은 완료 raw의 Close 이전/terminal의 이후 순서를 요구하며 early planned end·늦은 완료를 반환 권위로 승격하지 않는다. 기존 ALL/end/fence·중앙 usage/release·원장/Credit/SQL/wire는 유지한다. LOCAL source1615·관련15파일 **473 수집/실행/통과·신규25**(새 파일24+기존 parameter1)·경고3/실패·오류·skip0·collection/JUnit exact·전후SHA 일치/이전1609 SHA 불변·전체0다. 실제 cluster/host/GPU/제품 배포·실제 DB 접속/새 실제 수용0이다. `runtime_gpu_allocation.py`의 _observation_capture/새 Close 순서, agent `runtime_target_driver.py`의 retain_ended/동일 thread end scope, `runtime_gpu_node.py`의 pending/terminal 분리, `runtime_gpu_physical_fact.py`의 인과 순서 검사를 보정했다. 신규 `test_runtime_target_driver_close.py`24개와 기존 end parameter1개를 추가했다.
+
+다음 **P1-O3/R2:** grant 이전 durable capture 시작/연속성·전체 owner 상실 복구, target shared/export/deferred/DMA·원래 end/fence/전체 host FD-VMA 적격 독립 반환이다. 같은 실제 user GPU/S1/raw/archive/headACK/current→기존 비영 정산/다중노드 학습·추론·진척/ETA·중지/drain→같은P2 공식 사용자 여정/복구→P3 runbook/RC·고정 source 전수다. 35DB/Unknown180/oldGap 보존·첫 배포판 미완료·v646 이하는 이력이다.
+
+## v0.646 이력 — 원래 end 후 관측 유지·반환 모순 거절
 
 [계약·구현·잔여](../../design/target-driver-post-end-v0646.md)/[증거](../../evidence/target-driver-post-end-v0646-2026-10-16.json). 기존 issuer의 signed Close/원래 end 검사를 먼저 처리하고 미완료 RM/UVM/deferred 관측은 같은 actor에 유지한다. 기존 live-end 또는 명시적 retired-end로 종료 후 현재성을 검사하며 path 부재 fallback/재채택0다. controller lock은 원래 metadata→journal로 맞추고 fork는 lock 전에 거절한다. 기존 physical 경로는 관측의 pending/failed/논리 end만 있음/slot 유실 및 signed 이력과 두 slot 동시 유실을 거절한다. 동일 완료 raw가 Close 이전에 있어야 하며 늦은 완료를 이전 반환시각으로 소급하지 않는다. 이는 deny-only 검사이며 ALL/end/fence·중앙 회계 조건을 대체하지 않는다. LOCAL source1614·관련13파일 **407 수집/실행/통과·신규29**·경고3/실패·오류·skip0·collection/JUnit exact·전후SHA 일치/이전1608 SHA 불변·전체0다. 실제 cluster/GPU/DB 접속·제품 배포0·과거 actual 재합산0다. `runtime_gpu_node.py`는 순서/lock, agent `runtime_target_driver.py`는 post-end 원래 custody/관측 유지, evidence 동명 모듈은 objects_drained, `runtime_gpu_physical_fact.py`는 deny-only interlock을 담당한다. 신규 `test_runtime_target_driver_end.py`29개와 기존 관련 회귀다.
 

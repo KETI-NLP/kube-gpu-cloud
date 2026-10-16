@@ -35,6 +35,7 @@ class OriginalTargetDriverLifecycle:
         check(type(profile) is str and profile in contract.PROFILES)
         self.profile = self.profile_pin = profile
         self.pid = os.getpid()
+        self.end_sampling = None  # Scoped SAME caller under original metadata/journal locks.
         try:
             check(type(node) is GPUNode)
             self.node, self.authority, self.target = (
@@ -179,7 +180,17 @@ class OriginalTargetDriverLifecycle:
         check(canonical(self.mapping.record()) == self.mapping_raw)
         state = self.authority.journal.state()
         closed = state.get("gpu_allocation_close")
-        if closed is None:
+        sampling = self.end_sampling
+        check(
+            sampling is None
+            or (
+                type(sampling) is tuple
+                and len(sampling) == 2
+                and sampling[0] == threading.get_ident()
+                and type(sampling[1]) is bool
+            )
+        )
+        if closed is None and sampling is None:
             check(self.group.inspect() == self.group_pin)
         check(self.original.target_sha256 == self.target.sha256)
         check(
@@ -196,17 +207,23 @@ class OriginalTargetDriverLifecycle:
         check(held.original.record() == state.get(key))
         check(key == "deadline_kernel" or state.get("deadline_kernel") is None)
         check(held.group is self.group and held.original.cgroup == self.group_pin)
-        if closed is None:
+        if closed is None and sampling is None:
             held.inspect(self.target)
         else:
-            # After ORIGINAL Close, the original anchor/cgroup may have retired.
-            # Use its existing positive end/pidfd/root custody, NEVER discover
-            # another cgroup or infer end from a failed live-path lookup.
-            from gpu_platform_evidence.runtime_gpu_allocation import RETIRED_PROFILE
+            # Original end may retire the anchor/cgroup before OR after Close.
+            # Use positive original end/pidfd/root custody in the explicit mode;
+            # never discover another cgroup or infer end from failed live reads.
+            from gpu_platform_evidence.runtime_gpu_allocation import (
+                RETIRED_PROFILE,
+                close_prerequisites,
+            )
+
+            retired = closed["profile"] == RETIRED_PROFILE if closed is not None else sampling[1]
+            close_prerequisites(state["operations"], retired=retired)
 
             inspect = (
                 self.issuer.custody.inspect_retired_end
-                if closed["profile"] == RETIRED_PROFILE
+                if retired
                 else self.issuer.custody.inspect_end
             )
 
@@ -217,7 +234,13 @@ class OriginalTargetDriverLifecycle:
                     if k not in {"census_sha256", "tasks_examined", "fds_examined"}
                 }
 
-            check(stable(inspect(self.node)) == stable(closed["proof"]))
+            proof = inspect(self.node)
+            if closed is not None:
+                check(stable(proof) == stable(closed["proof"]))
+            else:
+                check(proof["boundary"] == state["gpu_allocation_open"]["boundary"])
+                check(proof["anchor_invocation"] == held.original.service_invocation)
+                check(proof["anchor_sha256"] == digest(held.original.record()))
         permission = self.authority.current_reader(self.target, "state")
         validate_current(
             permission, self.target, launch=False, now=aware(self.node.handler.clock())
@@ -233,6 +256,23 @@ class OriginalTargetDriverLifecycle:
         self.original_current()
         _loaded_profile(self.original_current)
         check(Path("/sys/module/nvidia_uvm/version").read_text().strip() == "580.178.04")
+
+    def retain_ended(self, *, retired):
+        """Same live capture BEFORE Close, with positive ORIGINAL end readback.
+
+        Explicit end mode, not fallback from a vanished path, an incoming proof,
+        an accounting time or a physical return. The original issuer alone uses
+        this within its close transaction. Every binding read rechecks end/current.
+        """
+        check(type(retired) is bool and os.getpid() == self.pid)
+        with self.owner.metadata, self.authority.lease(self.target, "state"):
+            check(self.end_sampling is None)
+            check(self.authority.journal.state().get("gpu_allocation_close") is None)
+            self.end_sampling = (threading.get_ident(), retired)
+            try:
+                return self.retain()
+            finally:
+                self.end_sampling = None
 
     def retain(self, *, close=False, require_drained=False):
         check(type(close) is type(require_drained) is bool and os.getpid() == self.pid)

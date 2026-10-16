@@ -2,9 +2,12 @@
 
 from concurrent.futures import ThreadPoolExecutor
 from copy import deepcopy
+from datetime import timedelta
 
 import pytest
 import test_runtime_target_driver as fixture
+from gpu_platform_evidence import digest
+from gpu_platform_evidence import runtime_gpu_allocation as allocation
 from gpu_platform_evidence import runtime_target_driver as contract
 
 target = fixture.target
@@ -25,6 +28,30 @@ def dispatch(node, op="allocation-close"):
     return node.dispatch(
         dict(operation=op, target_sha256=node.target_sha256, custody_sha256=node.custody_sha256)
     )
+
+
+def legacy_close(ended):
+    """NEW TEST historical v646 wire; never overwrite an existing pilot/raw."""
+    capture, setup, _, _, proof, _ = ended
+    journal = capture.authority.journal
+    state = journal.state()
+    previous = state["allocation_snapshots"][-1]["snapshot"]
+    stamp = setup[1].handler.clock().isoformat()
+    value = previous | dict(
+        sequence=previous["sequence"] + 1,
+        previous_hash=digest(previous),
+        observed_at=stamp,
+        allocation=previous["allocation"] | dict(ended_at=stamp),
+    )
+    raw = dict(
+        profile=allocation.RETIRED_PROFILE,
+        target_sha256=capture.target.sha256,
+        open_sha256=digest(state["gpu_allocation_open"]),
+        proof=deepcopy(proof),
+        registered=state["gpu_allocation_open"]["registered"],
+        snapshot=value,
+    )
+    journal.append("GPUAllocationClose", allocation.close_record_id(journal.binding, raw), raw)
 
 
 @pytest.fixture
@@ -58,7 +85,8 @@ def test_original_end_keeps_actor_until_deferred_return_then_same_terminal(ended
     result = dispatch(node, "allocation-close-retired")
     assert not result["driver_observation_closed"] and actor.thread.is_alive()
     before = capture.authority.journal.state()
-    closed = deepcopy(before["gpu_allocation_close"])
+    assert before.get("gpu_allocation_close") is None
+    opened = deepcopy(before["gpu_allocation_open"])
     assert not fixture.rows(capture)[-1]["capture_closed"]
     assert not contract.objects_drained(fixture.rows(capture)[-1])
 
@@ -72,7 +100,11 @@ def test_original_end_keeps_actor_until_deferred_return_then_same_terminal(ended
     assert not dispatch(node, "allocation-close-retired")["driver_observation_closed"]
     assert capture.actor is actor and actor.thread.is_alive()
     control["pending"] = False
+    setup[0][5][0] += timedelta(seconds=8)
     assert dispatch(node, "allocation-close-retired")["driver_observation_closed"]
+    closed = deepcopy(capture.authority.journal.state()["gpu_allocation_close"])
+    assert closed["snapshot"]["allocation"]["ended_at"] == setup[1].handler.clock().isoformat()
+    assert capture.authority.journal.state()["gpu_allocation_open"] == opened
     assert not actor.thread.is_alive() and contract.objects_drained(fixture.rows(capture)[-1])
     raw, sampled = capture.authority.journal.bundle(), counters["observations"]
     assert dispatch(node, "allocation-close-retired")["driver_observation_closed"]
@@ -98,6 +130,7 @@ def test_failed_or_lost_close_does_not_end_or_replace_capture(ended, monkeypatch
         def restore():
             monkeypatch.setattr(issuer.custody, "inspect_retired_end", original)
     else:
+        control["pending"] = False
         obj = capture.authority.journal if phase == "end-response-lost" else issuer.reader.box
         original = obj.append
 
@@ -115,7 +148,8 @@ def test_failed_or_lost_close_does_not_end_or_replace_capture(ended, monkeypatch
     actor = capture.actor
     with pytest.raises(ValueError):
         dispatch(node, "allocation-close-retired")
-    assert not capture.closed and actor.thread.is_alive() and not fixture.rows(capture)
+    assert not capture.closed and actor.thread.is_alive()
+    assert len(fixture.rows(capture)) == (0 if phase == "end-rejected" else 1)
     restore()
     control["pending"] = False
     assert dispatch(node, "allocation-close-retired")["driver_observation_closed"]
@@ -129,11 +163,13 @@ def test_competing_end_requests_use_one_close_and_same_pending_capture(ended):
     with ThreadPoolExecutor(max_workers=4) as pool:
         results = list(pool.map(lambda _: dispatch(node, "allocation-close-retired"), range(8)))
     assert all(not r["driver_observation_closed"] for r in results)
-    raw = deepcopy(capture.authority.journal.state()["gpu_allocation_close"])
+    assert capture.authority.journal.state().get("gpu_allocation_close") is None
     assert len(fixture.rows(capture)) == 1
     control["pending"] = False
     assert dispatch(node, "allocation-close-retired")["driver_observation_closed"]
-    assert capture.authority.journal.state()["gpu_allocation_close"] == raw
+    closed = deepcopy(capture.authority.journal.state()["gpu_allocation_close"])
+    assert dispatch(node, "allocation-close-retired")["driver_observation_closed"]
+    assert capture.authority.journal.state()["gpu_allocation_close"] == closed
 
 
 @pytest.mark.parametrize("installed", [contract.V2], indirect=True)
@@ -182,7 +218,17 @@ def test_fork_identity_rejected_before_creator_metadata_lock(ended, monkeypatch)
 
 @pytest.mark.parametrize("installed", [contract.V2], indirect=True)
 @pytest.mark.parametrize(
-    "fault", ["pending", "slot", "both-slots", "failed", "logical-end", "late-complete", "complete"]
+    "fault",
+    [
+        "pending",
+        "slot",
+        "both-slots",
+        "failed",
+        "logical-end",
+        "late-complete",
+        "early-end",
+        "complete",
+    ],
 )
 def test_existing_physical_interlock_never_promotes_or_ignores_original_observation(
     ended, monkeypatch, fault
@@ -195,7 +241,12 @@ def test_existing_physical_interlock_never_promotes_or_ignores_original_observat
     physical.issuer, physical.creation_lease = capture.issuer, capture.issuer.creation_lease
     if fault == "complete":
         control["pending"] = False
-        capture.retain()  # SAME completed bytes BEFORE immutable allocation end.
+    else:
+        if fault == "early-end":
+            control["pending"] = False
+            capture.retain()
+            capture.retain(close=True)
+        legacy_close(ended)
     dispatch(setup[1], "allocation-close-retired")
     if fault in {"slot", "both-slots"}:
         monkeypatch.setattr(capture.issuer, "driver_lifecycle", None)
@@ -222,6 +273,7 @@ def test_existing_physical_interlock_never_promotes_or_ignores_original_observat
 def test_post_end_loss_does_not_fabricate_terminal_or_physical_return(ended, monkeypatch, fault):
     capture, setup, _, control, proof, _ = ended
     node = setup[1]
+    legacy_close(ended)
     dispatch(node, "allocation-close-retired")
     raw = capture.authority.journal.bundle()
     if fault == "end-unavailable":

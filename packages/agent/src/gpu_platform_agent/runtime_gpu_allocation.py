@@ -365,6 +365,25 @@ class OriginalGPUAllocationIssuer:
         """Explicit original pidfd-exit recovery; never live-read failure fallback."""
         return self._close(retired=True)
 
+    def _observation_capture(self):
+        from gpu_platform_evidence.runtime_target_driver import PROFILES
+
+        from gpu_platform_agent.runtime_target_driver import OriginalTargetDriverLifecycle
+
+        capture = self.driver_lifecycle
+        check(self.creation_lease.owner.gpu_driver_captures.get(self.target.sha256) is capture)
+        if capture is None:
+            check(
+                not any(
+                    row.get("profile") in PROFILES
+                    for row in self.authority.journal.state().get("gpu_driver_observations", [])
+                )
+            )
+        else:
+            check(type(capture) is OriginalTargetDriverLifecycle and capture.issuer is self)
+            check(not capture.closed and not capture.failed)
+        return capture
+
     def _close(self, *, retired):
         try:
             check(os.getpid() == self.pid)
@@ -385,6 +404,7 @@ class OriginalGPUAllocationIssuer:
                 self.creation_lease.current()
                 self._claimed()
                 contract.close_prerequisites(state["operations"], retired=retired)
+                capture = self._observation_capture()
                 before = aware(self.node.handler.clock())
                 validate_current(lease.current(), self.target, launch=False, now=before)
                 inspect = self.custody.inspect_retired_end if retired else self.custody.inspect_end
@@ -398,12 +418,22 @@ class OriginalGPUAllocationIssuer:
                 self._claimed()
                 # Do not let slow permission I/O carry a cached census positive.
                 proof = inspect(self.node)
+                if capture is not None:
+                    from gpu_platform_evidence.runtime_target_driver import objects_drained
+
+                    observation = capture.retain_ended(retired=retired)
+                    check(self._observation_capture() is capture)
+                    if not objects_drained(observation):
+                        # Keep original Open/time/claim/actor. A later completed
+                        # sample must PRECEDE a fresh immutable Close timestamp.
+                        return publisher._status() | {"driver_observation_pending": True}
                 current = lease.current()
                 now = aware(self.node.handler.clock())
                 check(now >= before)
                 validate_current(current, self.target, launch=False, now=now)
                 self._binding()
                 self._claimed()
+                check(self._observation_capture() is capture)
                 previous = rows[-1]["snapshot"]
                 check(previous["allocation"] == opened["snapshot"]["allocation"])
                 check(now >= datetime.fromisoformat(previous["observed_at"]))

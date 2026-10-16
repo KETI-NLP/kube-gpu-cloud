@@ -69,14 +69,17 @@ class OriginalGPUPhysicalReleaseFactIssuer(_OriginalGPUReleaseFactIssuer):
         # counter cannot backdate a return. Require the SAME completed counts
         # already retained before that Close, besides every existing ALL/end gate.
         expected = canonical(rows[-1] | {"capture_closed": False})
-        before_end = False
+        terminal = canonical(rows[-1])
+        before_end = closed = after_end = False
         for record in self.issuer.authority.journal.bundle()["records"]:
             body = record["body"]  # bundle() verifies the entire signed prefix.
             if body["kind"] == "GPUAllocationClose":
-                break
-            if body["kind"] == "GPUDriverObservation" and canonical(body["payload"]) == expected:
-                before_end = True
-        check(before_end)
+                closed = True
+            elif body["kind"] == "GPUDriverObservation":
+                raw = canonical(body["payload"])
+                before_end |= not closed and raw == expected
+                after_end |= closed and raw == terminal
+        check(before_end and after_end)
         return canonical(rows[-1])
 
     def _native(self):

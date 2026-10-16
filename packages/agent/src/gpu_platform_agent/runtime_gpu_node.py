@@ -196,13 +196,13 @@ class GPUNode:
                     )
                     observation = {}
                     if capture is not None and op != "allocation-observe":
-                        if not capture.closed:
-                            # Close validates ORIGINAL end first. If it only
-                            # recovered pending Open/raw, do not end observation.
-                            ended = h.authority.journal.state().get("gpu_allocation_close")
-                            capture.retain(
-                                close=ended is not None, require_drained=ended is not None
-                            )
+                        if (
+                            not capture.closed
+                            and h.authority.journal.state().get("gpu_allocation_close") is not None
+                        ):
+                            # Completed pre-end raw -> immutable Close -> terminal.
+                            # Pending Open/driver cleanup keeps SAME actor alive.
+                            capture.retain(close=True, require_drained=True)
                         observation = {"driver_observation_closed": capture.closed}
                     return publication | {
                         "operation": op,
