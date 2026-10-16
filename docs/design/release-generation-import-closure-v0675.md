@@ -48,10 +48,20 @@ source/key/observer/회계기/SQL·기존 usage/release/원장/Credit 변경0이
 완전 독립 wheelhouse/클러스터/ARM/GPU 수용은 아니다. 처음 bridge 명령에 project-root만 넣은
 조합은 필수 wheelhouse 입력 누락으로 venv 생성 전 거절됐고, 올바른 bridge 조합을 별도로 검증했다.
 
-고정 source commit 이후 새 offline 후보 빌드/CPU 검증은 다음 단계이며 아직 수용하지 않았다.
+고정 source8d66ad3의 새 offline AMD 후보675를 network=none/pull=false로 빌드하고 비특권/RO/no-host-mount CPU smoke에서 payload745·import28·CLI27/의존31을 검증했다. config-ID는 registry digest가 아니며 기존 base/657 이미지·원문을 보존했다.
+
+후보 source commit `8d66ad34adb62baa51593a780ef11e45b2f4dcad`는 코드/시험/LOCAL 기록을 먼저 커밋한 고정점이다.
+그 뒤 package/lock/Containerfile 변경0을 확인하고 검토된 local-v0350 base에서 새 local-v0675만
+만들었다. 로컬 Unix Docker endpoint만 허용했고 원격 engine/실행 클러스터에는 연결하지 않았다.
+Python3.12.14/uid10001:10001·cap-drop ALL/no-new-privileges/RO/no-host-mount/CPU 검사에서
+source↔wheel↔설치 payload745·runtime import28·CLI27·의존31/pip check가 통과했다.
+config ID `sha256:bb0fbb063662b4854695423ac0d4458c1eaa97ebcb96ceab6893208d4f23e7b9`는 registry manifest digest가 아니다.
+원래 base ID와 기존657 tag/ID는 보존했다. 새 tar/gzip ref/config·크기/원문 SHA를 대조했고
+artifact는 private /tmp에만 보관한다. 노드 import/제품 rollout/새 host observer·GPU/운영 DB 변경0이다.
+이 amd64 CPU 설치 수용을 ARM host·사용자 LWS·전체 target 물리 반환·P2 동일 설치 수용으로 쓰지 않는다.
 
 SQL001..062/uv.lock/원본11/동결45/과거 signed 원문·민감 dump/보존35DB를 보존했다.
 Unknown180/Credit/예약/oldGap은 변경하지 않았다. 그 상태의 마지막 실제 조회는 v674 증거이며
 이번 새 live 조회인 것처럼 표시하지 않는다. 정적 검사7개의 명령과 결과는 연결 증거에 기록한다.
 
-다음 **P1-O3/R2:** 검증된 소스를 commit으로 고정한 뒤 새 offline image675를 빌드하고 비특권/RO/no-host-mount CPU 설치 검증을 수행한다. 그다음 지원 ARM host/공식 V3·같은 사용자 GPU/S1·독립 end/fence/완전 host FD-VMA→기존 중앙 비영 정산을 수용한다. 제품657 재공급·컴포넌트 귀속 실험 반복·import 성공의 실행/반환 권위 승격·oldGap/Unknown 소급 해제0이다. 이어 다중노드 학습/추론·진척/ETA·중지/drain→같은 P2 공식 여정/복구→P3 장애/복구/runbook/RC·고정 source 전수다.
+다음 **P1-O3/R2:** 이 후보의 지원 ARM host import/공식 V3 실행 profile과 같은 설치 실제 사용자 GPU·원래 S1/current/end/fence/완전 host FD-VMA/raw/archive/headACK→기존 중앙 비영 정산을 수용한다. 제품657 재공급·컴포넌트 귀속 실험 반복·import 성공의 실행/반환 권위 승격·oldGap/Unknown 소급 해제0이다. 이어 다중노드 학습/추론·진척/ETA·중지/drain→같은 P2 공식 여정/복구→P3 장애/복구/runbook/RC·고정 source 전수다.
