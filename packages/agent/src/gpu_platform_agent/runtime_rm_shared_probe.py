@@ -1,0 +1,270 @@
+"""Own 16KiB NO_MAP sysmem duplication: last-reference component, NOT return.
+
+Fixed NVIDIA580 ABI; own roots/device metadata plus one bounded system-memory
+allocation/dup. No GPU VA/channel/mmap, export FD, GPU kernel, reset or setter.
+Both roots/FDs and transient BPF links are owned here, never discovered/adopted.
+NVOS02/NVOS55: NVIDIA open-gpu-kernel-modules580.178.04 nvos.h and Unix wrappers.
+This experiment cannot publish a fact, clear a claim, enable execution or settle.
+"""
+
+import ctypes as c
+import fcntl
+import os
+import stat
+from pathlib import Path
+from uuid import UUID
+
+from gpu_platform_agent.runtime_rm_cleanup_probe import _context, check
+from gpu_platform_agent.runtime_rm_client_probe import (
+    BAD,
+    Attached,
+    Device,
+    Free,
+    Gid,
+    IdInfo,
+    Infos,
+    Root,
+    Subdevice,
+    _ioctl,
+    _Session,
+)
+from gpu_platform_agent.runtime_rm_os_block_trace import RMOSBlockTrace
+from gpu_platform_agent.runtime_rm_root_lifecycle_probe import _compiled_profile, _loaded_profile
+from gpu_platform_agent.runtime_target_driver_trace import TargetTrace
+
+U, Q = c.c_uint32, c.c_uint64
+BYTES = 16384
+FLAGS = 0x40001010  # NONCONTIGUOUS/CACHED/NO_MAP, no GPU VA or user mmap.
+
+
+class RMSharedProbeIncomplete(ValueError):
+    def __init__(self, report):
+        super().__init__("RMSharedProbeIncomplete")
+        self.report = report  # Bounded own counters, never pointers or a release fact.
+
+
+class Memory(c.Structure):
+    _fields_ = [
+        ("root", U),
+        ("parent", U),
+        ("new", U),
+        ("klass", U),
+        ("flags", U),
+        ("memory", Q),
+        ("limit", Q),
+        ("status", U),
+    ]
+
+
+class MemoryFD(c.Structure):
+    _fields_ = [("params", Memory), ("fd", c.c_int)]
+
+
+class Duplicate(c.Structure):
+    _fields_ = [
+        ("root", U),
+        ("parent", U),
+        ("new", U),
+        ("source", U),
+        ("object", U),
+        ("flags", U),
+        ("status", U),
+    ]
+
+
+def abi():
+    check(c.sizeof(c.c_int) == 4)
+    check(c.sizeof(Memory) == 48 and Memory.memory.offset == 24 and Memory.status.offset == 40)
+    check(c.sizeof(MemoryFD) == 56 and MemoryFD.fd.offset == 48)
+    check(c.sizeof(Duplicate) == 28 and Duplicate.status.offset == 24)
+    return dict(RegisterFD=4, Memory=48, MemoryFD=56, Duplicate=28, bytes=BYTES, flags=FLAGS)
+
+
+def _register_fd(fd, control_fd, current):
+    # Normal vendor security relationship, not FD adoption or permission bypass.
+    # Once registered it lasts until THIS GPU FD closes; never retry ambiguity.
+    check(all(type(v) is int and 0 <= v < 2**31 for v in (fd, control_fd)))
+    check(fd != control_fd)
+    current()
+    value = c.c_int(control_fd)
+    result = fcntl.ioctl(fd, (3 << 30) | (4 << 16) | (ord("F") << 8) | 201, value)
+    check(result == 0 and value.value == control_fd)
+    current()
+
+
+def _allocate(fd, root, current):
+    current()
+    value = MemoryFD(Memory(root, 0x1001, 0x1003, 0x3E, FLAGS, 0, BYTES - 1, BAD), -1)
+    fcntl.ioctl(fd, (3 << 30) | (56 << 16) | (ord("F") << 8) | 0x27, value)
+    p = value.params
+    if p.status != 0:
+        raise ValueError(f"RMSharedProbeStatusRejected:allocate:{p.status:08x}")
+    check(
+        p.status == 0
+        and (p.root, p.parent, p.new, p.klass, p.flags, p.memory, p.limit, value.fd)
+        == (root, 0x1001, 0x1003, 0x3E, FLAGS, 0, BYTES - 1, -1)
+    )
+    current()
+
+
+def _duplicate(fd, source, destination, current):
+    current()
+    value = Duplicate(destination, 0x1001, 0x1003, source, 0x1003, 0, BAD)
+    fcntl.ioctl(fd, (3 << 30) | (28 << 16) | (ord("F") << 8) | 0x34, value)
+    if value.status != 0:
+        raise ValueError(f"RMSharedProbeStatusRejected:duplicate:{value.status:08x}")
+    check(
+        (value.root, value.parent, value.new, value.source, value.object, value.flags, value.status)
+        == (destination, 0x1001, 0x1003, source, 0x1003, 0, 0)
+    )
+    current()
+
+
+def _close_once(session):
+    root, session.root = (
+        session.root,
+        0,
+    )  # Consume before I/O, including response loss/cleanup errors.
+    if root:
+        value = Free(root, 0, root, BAD)
+        _ioctl(session.fd, 0x29, value)
+        check((value.root, value.parent, value.object) == (root, 0, root))
+
+
+def _device(path, minor):
+    fd = os.open(path, os.O_RDWR | os.O_NOFOLLOW | os.O_CLOEXEC)
+    try:
+        info = os.fstat(fd)
+        check(
+            stat.S_ISCHR(info.st_mode)
+            and info.st_uid == 0
+            and os.major(info.st_rdev) == 195
+            and os.minor(info.st_rdev) == minor
+        )
+        return fd
+    except BaseException:
+        os.close(fd)
+        raise
+
+
+def probe(*, boot_id, gpu_uuid, current):
+    abi()
+    check(type(gpu_uuid) is str and gpu_uuid.startswith("GPU-"))
+    check(str(UUID(gpu_uuid[4:])) == gpu_uuid[4:])
+    original, _, _ = _context(boot_id, current, driver=True)
+    compiled = _compiled_profile(original)
+
+    def fresh():
+        original()
+        _loaded_profile(original)
+
+    groups = Path("/proc/self/cgroup").read_text().splitlines()
+    check(len(groups) == 1 and groups[0].startswith("0::/"))
+    group = groups[0][3:]
+    level = len(group.split("/")) - 1
+    info = os.stat("/sys/fs/cgroup" + group, follow_symlinks=False)
+    check(stat.S_ISDIR(info.st_mode) and info.st_uid == 0 and level > 0)
+    group_pin = (info.st_dev, info.st_ino)
+    base_fresh = fresh
+
+    def fresh():
+        base_fresh()
+        check(Path("/proc/self/cgroup").read_text().splitlines() == groups)
+        now = os.stat("/sys/fs/cgroup" + group, follow_symlinks=False)
+        check((now.st_dev, now.st_ino) == group_pin and stat.S_ISDIR(now.st_mode))
+
+    fresh()
+    fd = _device("/dev/nvidiactl", 255)
+    source, destination = _Session(fd, fresh), _Session(fd, fresh)
+    gpu_fd = None
+    try:
+        gpu_fd = _device("/dev/nvidia0", 0)
+        _register_fd(gpu_fd, fd, fresh)
+        destination.alloc(0, 0, 0x41, Root())
+        attached = Attached()
+        attached.ids[:] = [BAD] * 32
+        destination.get(destination.root, 0x201, attached)
+        check(attached.ids[0] != BAD and list(attached.ids[1:]) == [BAD] * 31)
+        idinfo = IdInfo(attached.ids[0])
+        destination.get(destination.root, 0x205, idinfo)
+        check(idinfo.device == idinfo.subdevice == idinfo.instance == 0)
+        destination.alloc(destination.root, 0x1001, 0x80, Device(0, va_mode=2))
+        destination.alloc(0x1001, 0x1002, 0x2080, Subdevice(0))
+        gid = Gid()
+        destination.get(0x1002, 0x2080014A, gid)
+        check(gid.index == gid.flags == 0 and 0 < gid.length <= 256)
+        check(bytes(gid.data[: gid.length]).rstrip(b"\0").decode("ascii") == gpu_uuid)
+        mode = Infos()
+        mode.count, mode.rows[0].index, mode.rows[0].data = 1, 0x2A, BAD
+        destination.get(0x1002, 0x20800102, mode)
+        check(mode.count == 1 and mode.rows[0].index == 0x2A and mode.rows[0].data in (0, 2))
+        with (
+            TargetTrace(fresh, info.st_ino, level, rm=True) as roots,
+            RMOSBlockTrace(fresh, info.st_ino, level) as blocks,
+        ):
+            source.alloc(0, 0, 0x41, Root())
+            source.alloc(source.root, 0x1001, 0x80, Device(0, va_mode=2))
+            _allocate(gpu_fd, source.root, fresh)
+            _duplicate(fd, source.root, destination.root, fresh)
+            before = blocks.sample()
+            before_root = roots.state()
+            _close_once(source)
+            shared = blocks.sample()
+            shared_root = roots.state()
+            _close_once(destination)
+            after = blocks.sample()
+            after_root = roots.state()
+            # Root free is not the end of its GPU/control-file references.
+            # Consume each original FD BEFORE close, including close ambiguity.
+            owned, gpu_fd = gpu_fd, None
+            os.close(owned)
+            owned, fd = fd, None
+            os.close(owned)
+            after_fds = blocks.sample()
+            after_fds_root = roots.state()
+            coverage = dict(root=roots.coverage(), blocks=blocks.coverage())
+            check(all(s["errors"] == 0 for s in (before, shared, after, after_fds)))
+            check(before["captured_blocks"] > 0 and shared["pending_blocks"] > 0)
+        fresh()
+    finally:
+        try:
+            _close_once(source)
+        finally:
+            try:
+                _close_once(destination)
+            finally:
+                try:
+                    if gpu_fd is not None:
+                        owned, gpu_fd = gpu_fd, None
+                        os.close(owned)
+                finally:
+                    if fd is not None:
+                        owned, fd = fd, None
+                        os.close(owned)
+    complete = (
+        after_fds["pending_blocks"] == 0
+        and after_fds["created_entries"]
+        == after_fds["created_returns"]
+        == after_fds["destroy_entries"]
+        == after_fds["destroy_returns"]
+    )
+    report = dict(
+        profile="own-rm-shared-sysmem-lifecycle/v1",
+        compiled=compiled,
+        ABI=abi(),
+        before=before,
+        after_source_root_free=shared,
+        after_last_root_free=after,
+        after_last_FD_close=after_fds,
+        component_balanced=complete,
+        root_counts=[before_root, shared_root, after_root, after_fds_root],
+        coverage=coverage,
+        owned_trace_FDs_closed=roots.closed and blocks.closed,
+        GPU_compute=False,
+        GPU_VA_or_mmap=False,
+        whole_physical_release_verified=False,
+        accounting_or_execution_authority=False,
+    )
+    if not complete:
+        raise RMSharedProbeIncomplete(report)
+    return report

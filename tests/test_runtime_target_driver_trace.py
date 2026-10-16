@@ -27,7 +27,7 @@ class VM(BaseVM):
             else target,
         )
         self.put(0x4008, size if self.rm else output)
-        raw = m.instructions(17, 18, 19, 77, 4, kind, rm=self.rm)
+        raw = self.instructions(kind)
         regs = [0] * 11
         regs[1], regs[10] = 0x4000, 0x1000
         pc, steps, mask = 0, 0, 2**64 - 1
@@ -120,6 +120,9 @@ class VM(BaseVM):
             else:
                 raise AssertionError(op)
         raise AssertionError("missing exit")
+
+    def instructions(self, kind):
+        return m.instructions(17, 18, 19, 77, 4, kind, rm=self.rm)
 
     def create(self, *, tid=41, pointer=0x6000, group=77):
         self.put(0x5000, pointer)

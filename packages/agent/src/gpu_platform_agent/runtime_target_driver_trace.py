@@ -15,11 +15,14 @@ from gpu_platform_agent.runtime_uvm_lifecycle_probe import _Program, _UVMTrace
 LIMIT = 1024
 
 
-def instructions(state_fd, threads_fd, objects_fd, group_id, level, kind, *, rm):
+def instructions(
+    state_fd, threads_fd, objects_fd, group_id, level, kind, *, rm, all_rm_blocks=False
+):
     check(all(type(v) is int and 0 <= v < 2**31 for v in (state_fd, threads_fd, objects_fd)))
     check(type(group_id) is int and 0 < group_id < 2**63)
     check(type(level) is int and 1 <= level <= 32 and type(rm) is bool)
     check(kind in {"create-entry", "create-return", "destroy-entry", "destroy-return"})
+    check(type(all_rm_blocks) is bool and (not all_rm_blocks or rm))
     create = kind.startswith("create")
     p = _Program()
     e, b = p.emit, p.branch
@@ -50,8 +53,11 @@ def instructions(state_fd, threads_fd, objects_fd, group_id, level, kind, *, rm)
         e(0x7B, dst=9, src=1, off=8)
         if create:
             if rm:
-                e(0x79, dst=1, src=6, off=8)
-                b(0x15, "error", dst=1, imm=OBJECT_BYTES)
+                if all_rm_blocks:
+                    b(0x05, "error")  # Nested selected outputs cannot share one frame.
+                else:
+                    e(0x79, dst=1, src=6, off=8)
+                    b(0x15, "error", dst=1, imm=OBJECT_BYTES)
             else:
                 b(0x05, "error")  # recursive selected UVM creation is unsupported
         else:
@@ -61,7 +67,7 @@ def instructions(state_fd, threads_fd, objects_fd, group_id, level, kind, *, rm)
             p.address(2, -16)
             e(0x85, imm=1)
             b(0x55, "error", dst=0, imm=0)  # nested selected free cannot be skipped
-        if not create or rm:
+        if not create or rm and not all_rm_blocks:
             b(0x05, "exit")
         p.label("new-frame")
         if create:
@@ -70,7 +76,7 @@ def instructions(state_fd, threads_fd, objects_fd, group_id, level, kind, *, rm)
             e(0x18, dst=1, imm=(group_id & 0xFFFFFFFF) - (2**32 if group_id & 2**31 else 0))
             e(0, imm=group_id >> 32)
             b(0x5D, "exit", dst=0, src=1)
-            if rm:
+            if rm and not all_rm_blocks:
                 e(0x79, dst=1, src=6, off=8)
                 b(0x55, "exit", dst=1, imm=OBJECT_BYTES)
             e(0x79, dst=8, src=6, off=0 if rm else 8)
