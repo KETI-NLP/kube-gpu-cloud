@@ -4,7 +4,7 @@ from types import SimpleNamespace
 
 import pytest
 from gpu_platform_agent import runtime_target_driver_preflight as m
-from gpu_platform_evidence.runtime_target_driver import PROFILE, V2, V3, V4
+from gpu_platform_evidence.runtime_target_driver import PROFILE, V2, V3, V4, V5, V6
 
 
 @pytest.fixture
@@ -44,7 +44,7 @@ def backend(monkeypatch):
     return events, control
 
 
-@pytest.mark.parametrize("profile", [PROFILE, V2, V3, V4])
+@pytest.mark.parametrize("profile", [PROFILE, V2, V3, V4, V5])
 def test_readonly_compatibility_is_neither_capture_ready_nor_ALL_or_grant(backend, profile):
     events, _ = backend
     value = m.preflight(boot_id="TEST-boot", profile=profile, current=lambda: None)
@@ -96,3 +96,40 @@ def test_restart_repeats_original_compatibility_instead_of_adopting_cached_succe
     with pytest.raises(ValueError):
         m.preflight(boot_id="TEST-boot", profile=V2, current=lambda: None)
     assert events.count("compiled") == 1
+
+
+@pytest.mark.parametrize("fault", [None, "ops-or-ABI", "compiled", "current"])
+def test_V6_public_ABI_and_ops_are_readonly_checked_before_reserve_and_not_cached(
+    backend, monkeypatch, fault
+):
+    from gpu_platform_agent import runtime_rm_export_private as exporter
+
+    events, control = backend
+
+    def ops(current):
+        events.append("export-ABI")
+        current()
+        if fault == "ops-or-ABI" or control.get("export-lost"):
+            raise ValueError("TEST missing original public ABI/ops")
+        if fault == "current":
+            control["lost"] = True
+            current()
+        return (
+            {"TEST-other-build": True} if fault == "compiled" else {"TEST-exact-profile": True},
+            99,
+            100,
+        )
+
+    monkeypatch.setattr(exporter, "_ops", ops)
+    if fault is not None:
+        with pytest.raises(ValueError):
+            m.preflight(boot_id="TEST-boot", profile=V6, current=lambda: None)
+        assert "version" not in events
+        return
+    result = m.preflight(boot_id="TEST-boot", profile=V6, current=lambda: None)
+    assert events.index("compiled") < events.index("export-ABI") < events.index("version")
+    assert result["readonly"] and not result["capture_ready"] and not result["execution_enabled"]
+    control["export-lost"] = True
+    with pytest.raises(ValueError):
+        m.preflight(boot_id="TEST-boot", profile=V6, current=lambda: None)
+    assert events.count("export-ABI") == 2

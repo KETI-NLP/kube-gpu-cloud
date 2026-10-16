@@ -33,7 +33,7 @@ V3_MODULES = tuple(
 
 
 def test_v3_dependency_set_is_closed_unique_and_not_cli_or_plugin_discovery():
-    assert len(p.RUNTIME_MODULES) == len(set(p.RUNTIME_MODULES)) == 37
+    assert len(p.RUNTIME_MODULES) == len(set(p.RUNTIME_MODULES)) == 39
     assert len(V3_MODULES) == 13 and set(V3_MODULES) <= set(p.RUNTIME_MODULES)
     assert all("__main__" not in name and "plugin" not in name for name in p.RUNTIME_MODULES)
 

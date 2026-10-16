@@ -253,11 +253,14 @@ def test_v4_foreign_or_missing_owned_generation_callback_denied_before_pin(
 
 
 @pytest.fixture
-def original(pin_setup, tmp_path, monkeypatch, *, imported=False):
+def original(pin_setup, tmp_path, monkeypatch, *, imported=False, profile=None):
     # Existing signed bootstrap + ORIGINAL cooperating-writer exclusion/current.
     # Use the existing original bootstrap/lock fixture with explicit V4.
     stream = prior.recovery.original.__wrapped__(
-        pin_setup, tmp_path, monkeypatch, SimpleNamespace(param=c.V5 if imported else c.V4)
+        pin_setup,
+        tmp_path,
+        monkeypatch,
+        SimpleNamespace(param=profile if profile is not None else c.V5 if imported else c.V4),
     )
     s = next(stream)
     raw_state = ports.OriginalTargetTracePins._read_state

@@ -133,6 +133,25 @@ def _ops(current):
     return compiled, base, rows[0][0]
 
 
+def report(snapshot):
+    """Counts from an already verified private history; never export identities."""
+    from gpu_platform_evidence import runtime_rm_export_private as wire
+
+    check(type(snapshot) is tuple and len(snapshot) == 3)
+    before, rows, latest = snapshot
+    value = dict(
+        profile=wire.PROFILE,
+        **{key: before[key] for key in wire.COUNTS.split()},
+        retained_generations=len(rows),
+        reused_generations=len(rows) - len(latest),
+        pending_private_generations=len(rows) - before["destroy_returns"],
+        positive_same_generation_private_free_returns=before["destroy_returns"],
+        **{key: False for key in wire.FALSE.split()},
+    )
+    wire.validate(value)
+    return value
+
+
 def trace(current, group_id, level, *, thread_bound=False):
     """No caller-selected address/build/provider and no fallback on missing ops."""
     compiled, base, ops = _ops(current)
@@ -140,6 +159,13 @@ def trace(current, group_id, level, *, thread_bound=False):
     def original():
         check(current() is None and _text_base(current) == base)
 
-    value = _Export(original, group_id, level, thread_bound=thread_bound, export_ops=ops)
+    value = _Export(
+        original,
+        group_id,
+        level,
+        thread_bound=thread_bound,
+        export_ops=ops,
+        source_current=current,
+    )
     value.compiled = compiled
     return value

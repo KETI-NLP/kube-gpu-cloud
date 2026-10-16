@@ -9,13 +9,19 @@ from gpu_platform_agent import runtime_target_trace_pins as m
 from gpu_platform_evidence import runtime_target_trace_pins as contract
 
 
-def retained(graph=None, *, imported=False):
+def retained(graph=None, *, imported=False, exported=False):
     if graph is None:
         graph, _ = originals.graph()
     value = object.__new__(m.RetainedTargetTracePins)
     objects, fds, ports, actions, byfd = [], {}, {}, [], {}
     control = dict(fault=None, count=0)
-    scopes = contract.IMPORTED_SCOPES if imported else contract.RESOURCE_SCOPES
+    scopes = (
+        contract.EXPORTED_SCOPES
+        if exported
+        else contract.IMPORTED_SCOPES
+        if imported
+        else contract.RESOURCE_SCOPES
+    )
     for index, (scope, tr) in enumerate(zip(scopes, graph.traces, strict=True)):
         for j, (role, original) in enumerate(
             (("state", 17), ("counter", 21), ("objects", 19), ("history", 23))
@@ -27,7 +33,8 @@ def retained(graph=None, *, imported=False):
             byfd[fd] = (tr, original, name)
     value._fds, value._ports = fds, ports
     value.receipt = dict(
-        profile=m.IMPORTED if imported else m.RESOURCES, declaration=dict(objects=objects)
+        profile=m.EXPORTED if exported else m.IMPORTED if imported else m.RESOURCES,
+        declaration=dict(objects=objects),
     )
     value.current = lambda: actions.append("full-current")
 

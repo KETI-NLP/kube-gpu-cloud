@@ -401,9 +401,20 @@ def test_factory_preserves_current_module_and_public_layout_checks(monkeypatch):
 
     value = m.trace(original, 77, 4)
     assert value.export_ops == OPS and value.current() is None
+    assert value.source_current is original
     monkeypatch.setattr(m, "_text_base", lambda current: 100)
     with pytest.raises(ValueError):
         value.current()
+
+
+def test_original_export_source_current_is_in_immutable_native_scope(monkeypatch):
+    value, state = native(monkeypatch)
+    original = value.scope_pin
+    value.source_current = lambda: None
+    assert value._scope() != original
+    with pytest.raises(ValueError):
+        value._fresh()
+    assert not state["closed"] and not value.fds
 
 
 @pytest.mark.parametrize(

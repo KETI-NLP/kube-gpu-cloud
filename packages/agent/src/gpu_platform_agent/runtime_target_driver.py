@@ -148,6 +148,7 @@ class OriginalTargetDriverLifecycle:
                             contract.V3,
                             contract.V4,
                             contract.V5,
+                            contract.V6,
                         }:
                             from gpu_platform_agent.runtime_uvm_release_trace import (
                                 TargetUVMReleaseTrace,
@@ -160,15 +161,15 @@ class OriginalTargetDriverLifecycle:
                             trace = TargetTrace(self._current, self.group_pin.inode, level, rm=rm)
                         self.traces.append(trace)
                         trace.__enter__()
-                    if profile in {contract.V3, contract.V4, contract.V5}:
+                    if profile in {contract.V3, contract.V4, contract.V5, contract.V6}:
                         from gpu_platform_agent.runtime_rm_retirement_trace import RMRetirementTrace
 
                         trace = RMRetirementTrace(self._current, self.group_pin.inode, level)
                         self.traces.append(trace)
                         trace.__enter__()
                         trace.baseline_coverage = trace.coverage()
-                    if profile in {contract.V4, contract.V5}:
-                        if profile == contract.V5:
+                    if profile in {contract.V4, contract.V5, contract.V6}:
+                        if profile in {contract.V5, contract.V6}:
                             from gpu_platform_agent.runtime_rm_imported_resource_graph import (
                                 RMImportedResourceGraphTrace as RMResourceGraphTrace,
                             )
@@ -178,6 +179,13 @@ class OriginalTargetDriverLifecycle:
                             )
 
                         trace = RMResourceGraphTrace(self._current, self.group_pin.inode, level)
+                        self.traces.append(trace)
+                        trace.__enter__()
+                        trace.baseline_coverage = trace.coverage()
+                    if profile == contract.V6:
+                        from gpu_platform_agent.runtime_rm_export_private import trace as exported
+
+                        trace = exported(self._current, self.group_pin.inode, level)
                         self.traces.append(trace)
                         trace.__enter__()
                         trace.baseline_coverage = trace.coverage()
@@ -193,7 +201,7 @@ class OriginalTargetDriverLifecycle:
                                 generation_OS_coverage=self.traces[2].baseline_coverage[:4],
                                 generation_RW_coverage=self.traces[2].baseline_coverage[4:],
                             )
-                            if profile in {contract.V3, contract.V4, contract.V5}
+                            if profile in {contract.V3, contract.V4, contract.V5, contract.V6}
                             else {}
                         ),
                         **(
@@ -202,12 +210,17 @@ class OriginalTargetDriverLifecycle:
                                 for i, key in enumerate(
                                     (
                                         contract.IMPORTED_COVERAGE
-                                        if profile == contract.V5
+                                        if profile in {contract.V5, contract.V6}
                                         else contract.RESOURCE_COVERAGE
                                     ).split()
                                 )
                             }
-                            if profile in {contract.V4, contract.V5}
+                            if profile in {contract.V4, contract.V5, contract.V6}
+                            else {}
+                        ),
+                        **(
+                            {"export_private_coverage": self.traces[4].baseline_coverage}
+                            if profile == contract.V6
                             else {}
                         ),
                     )
@@ -505,10 +518,11 @@ class OriginalTargetDriverLifecycle:
                         contract.V3,
                         contract.V4,
                         contract.V5,
+                        contract.V6,
                     }:
                         release = {k: before[k] for k in contract.RELEASE_COUNTS.split()}
                         contract.release_counts(release, values[key])
-                if self.profile in {contract.V3, contract.V4, contract.V5}:
+                if self.profile in {contract.V3, contract.V4, contract.V5, contract.V6}:
                     from gpu_platform_evidence.runtime_rm_generation import validate
 
                     trace = self.traces[2]
@@ -516,8 +530,8 @@ class OriginalTargetDriverLifecycle:
                     check(trace.coverage() == trace.baseline_coverage)
                     check(generations == trace.state())
                     validate(generations)
-                if self.profile in {contract.V4, contract.V5}:
-                    if self.profile == contract.V5:
+                if self.profile in {contract.V4, contract.V5, contract.V6}:
+                    if self.profile in {contract.V5, contract.V6}:
                         from gpu_platform_evidence import (
                             runtime_rm_imported_resource_graph as graph,
                         )
@@ -529,6 +543,16 @@ class OriginalTargetDriverLifecycle:
                     check(trace.coverage() == trace.baseline_coverage)
                     check(resources == trace.state())
                     graph.validate(resources)
+                if self.profile == contract.V6:
+                    from gpu_platform_evidence import runtime_rm_export_private as exports
+
+                    trace = self.traces[4]
+                    export_private = trace.state() if self.threaded else trace.sample()
+                    check(trace.coverage() == trace.baseline_coverage)
+                    exports.validate(export_private)
+                    # Same original aggregate around the exporter snapshot.
+                    check(resources == self.traces[3].state())
+                    check(export_private == (trace.state() if self.threaded else trace.sample()))
                 capture = json.loads(self.capture)
                 value = dict(
                     profile=self.profile,
@@ -540,19 +564,21 @@ class OriginalTargetDriverLifecycle:
                     **{k: False for k in contract.FALSE.split()},
                     **(
                         {"UVM_release": release}
-                        if self.profile in {contract.V2, contract.V3, contract.V4, contract.V5}
+                        if self.profile
+                        in {contract.V2, contract.V3, contract.V4, contract.V5, contract.V6}
                         else {}
                     ),
                     **(
                         {"RM_generations": generations}
-                        if self.profile in {contract.V3, contract.V4, contract.V5}
+                        if self.profile in {contract.V3, contract.V4, contract.V5, contract.V6}
                         else {}
                     ),
                     **(
                         {"RM_resources": resources}
-                        if self.profile in {contract.V4, contract.V5}
+                        if self.profile in {contract.V4, contract.V5, contract.V6}
                         else {}
                     ),
+                    **({"RM_exports": export_private} if self.profile == contract.V6 else {}),
                 )
                 if require_drained and not contract.objects_drained(value):
                     close = value["capture_closed"] = (

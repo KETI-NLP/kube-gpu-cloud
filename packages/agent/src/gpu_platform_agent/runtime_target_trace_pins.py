@@ -17,6 +17,7 @@ from pathlib import Path
 from gpu_platform_evidence import canonical, digest
 from gpu_platform_evidence.node_observation import sha, shape, uuid
 from gpu_platform_evidence.runtime_target_trace_pins import (
+    EXPORTED_SCOPES,
     IMPORTED_SCOPES,
     RESOURCE_SCOPES,
     byte_limit,
@@ -33,6 +34,7 @@ PROFILE = "runtime-original-target-trace-pins/v1"
 GENERATIONS = "runtime-original-target-trace-pins/v2"
 RESOURCES = "runtime-original-target-trace-pins/v3"
 IMPORTED = "runtime-original-target-trace-pins/v4"
+EXPORTED = "runtime-original-target-trace-pins/v5"
 FALSE = dict(
     allocation_authority_verified=False,
     physical_release_verified=False,
@@ -243,13 +245,14 @@ class OriginalTargetTracePins:
         return following.value  # private key, never serialized in recovery output
 
     def _original(self, traces):
-        check(type(traces) is tuple and len(traces) in {2, 3, 4})
+        check(type(traces) is tuple and len(traces) in {2, 3, 4, 5})
         rm, uvm = traces[:2]
         check(type(rm) is TargetTrace and rm.rm is True)
         check((type(uvm) is TargetTrace and uvm.rm is False) or type(uvm) is TargetUVMReleaseTrace)
         check((rm.group_id, rm.level) == (uvm.group_id, uvm.level))
         scopes = [("RM", rm), ("UVM", uvm)]
-        resources = len(traces) == 4
+        exported = len(traces) == 5
+        resources = len(traces) >= 4
         generations = len(traces) >= 3
         if generations:
             from gpu_platform_agent.runtime_rm_retirement_trace import (
@@ -300,6 +303,14 @@ class OriginalTargetTracePins:
             scopes += list(
                 zip(IMPORTED_SCOPES if imported else RESOURCE_SCOPES, graph.traces, strict=True)
             )
+        if exported:
+            from gpu_platform_agent.runtime_rm_resource_graph import _Export
+
+            export = traces[4]
+            check(imported and type(export) is _Export)
+            check(export.source_current == graph.current)
+            check((export.group_id, export.level) == (rm.group_id, rm.level))
+            scopes.append(("EXPORT", export))
         rows, fds = [], {}
         for scope, trace in scopes:
             trace._fresh()
@@ -321,7 +332,7 @@ class OriginalTargetTracePins:
                 ]
             elif scope == "RW":
                 values = [("map-state", trace.map_fd)]  # borrowed maps have ONE original role
-            elif scope in IMPORTED_SCOPES:
+            elif scope in EXPORTED_SCOPES:
                 values += [("map-counter", trace.counter_fd), ("map-history", trace.history_fd)]
             for program, link, kind, _cookie in trace.links:
                 values += [("program-" + kind, program), ("link-" + kind, link)]
@@ -333,7 +344,9 @@ class OriginalTargetTracePins:
                 rows.append(dict(role=role, object=self._object_info(fd, role)))
             trace._fresh()
         value = dict(
-            profile=IMPORTED
+            profile=EXPORTED
+            if exported
+            else IMPORTED
             if resources and imported
             else RESOURCES
             if resources
@@ -351,7 +364,7 @@ class OriginalTargetTracePins:
 
     def _object_info(self, fd, role):
         category = role.split("/")[1].split("-")[0]
-        if category == "program" and role.split("/")[0] in {"OS", "RW", *IMPORTED_SCOPES}:
+        if category == "program" and role.split("/")[0] in {"OS", "RW", *EXPORTED_SCOPES}:
             return self._info(fd, category, max_maps=8 if role.startswith("DMA/") else 7)
         return self._info(fd, category)
 
@@ -426,7 +439,7 @@ class OriginalTargetTracePins:
         )
         check(
             type(receipt["profile"]) is str
-            and receipt["profile"] in {PROFILE, GENERATIONS, RESOURCES, IMPORTED}
+            and receipt["profile"] in {PROFILE, GENERATIONS, RESOURCES, IMPORTED, EXPORTED}
             and all(receipt[k] is False for k in FALSE)
         )
         check(
@@ -606,7 +619,7 @@ class RetainedTargetTracePins:
     def _generation_snapshot(self):
         from gpu_platform_agent.runtime_rm_retained_history import snapshot, verify
 
-        check(self.receipt["profile"] in {GENERATIONS, RESOURCES, IMPORTED})
+        check(self.receipt["profile"] in {GENERATIONS, RESOURCES, IMPORTED, EXPORTED})
         self.current()
         objects = {r["role"]: r["object"] for r in self.receipt["declaration"]["objects"]}
 
@@ -665,11 +678,13 @@ class RetainedTargetTracePins:
                 counts=counts,
                 **(
                     {"RM_generations": self._generation_snapshot()}
-                    if self.receipt["profile"] in {GENERATIONS, RESOURCES, IMPORTED}
+                    if self.receipt["profile"] in {GENERATIONS, RESOURCES, IMPORTED, EXPORTED}
                     else {}
                 ),
                 **(
-                    {"RM_resources": self._resource_snapshot()}
+                    self._resource_snapshot()
+                    if self.receipt["profile"] == EXPORTED
+                    else {"RM_resources": self._resource_snapshot()}
                     if self.receipt["profile"] in {RESOURCES, IMPORTED}
                     else {}
                 ),
@@ -684,13 +699,14 @@ class RetainedTargetTracePins:
         """
         from gpu_platform_agent.runtime_rm_resource_history import verify
 
-        imported = self.receipt["profile"] == IMPORTED
+        exported = self.receipt["profile"] == EXPORTED
+        imported = self.receipt["profile"] in {IMPORTED, EXPORTED}
         if imported:
             from gpu_platform_agent.runtime_rm_imported_resource_graph import assemble
         else:
             from gpu_platform_agent.runtime_rm_resource_report import assemble
 
-        check(self.receipt["profile"] in {RESOURCES, IMPORTED})
+        check(self.receipt["profile"] in {RESOURCES, IMPORTED, EXPORTED})
         self.current()
         objects = {r["role"]: r["object"] for r in self.receipt["declaration"]["objects"]}
 
@@ -742,13 +758,20 @@ class RetainedTargetTracePins:
                 if scope == "IMPORT"
                 else "rm_imported_sgt"
                 if scope == "SGT"
+                else "rm_exported_private"
+                if scope == "EXPORT"
                 else "rm_system_pages",
                 imported_dma=imported and scope == "DMA",
             )
 
-        scopes = IMPORTED_SCOPES if imported else RESOURCE_SCOPES
+        scopes = EXPORTED_SCOPES if exported else IMPORTED_SCOPES if imported else RESOURCE_SCOPES
         before = [snapshot(scope) for scope in scopes]
-        result = assemble(before)
+        if exported:
+            from gpu_platform_agent.runtime_rm_export_private import report
+
+            result = dict(RM_resources=assemble(before[:5]), RM_exports=report(before[5]))
+        else:
+            result = assemble(before)
         check(before == [snapshot(scope) for scope in scopes])
         self.current()
         return result

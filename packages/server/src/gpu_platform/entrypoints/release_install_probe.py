@@ -52,6 +52,7 @@ RUNTIME_MODULES = tuple(
         "runtime_rm_resource_report",
         "runtime_rm_imported_sgt",
         "runtime_rm_imported_resource_graph",
+        "runtime_rm_export_private",
     )
 ) + (
     "gpu_platform_evidence.runtime_target_driver",
@@ -61,6 +62,7 @@ RUNTIME_MODULES = tuple(
     "gpu_platform_evidence.runtime_rm_resource_graph",
     "gpu_platform_evidence.runtime_rm_imported_sgt",
     "gpu_platform_evidence.runtime_rm_imported_resource_graph",
+    "gpu_platform_evidence.runtime_rm_export_private",
 )
 
 

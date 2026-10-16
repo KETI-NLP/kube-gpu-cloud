@@ -205,11 +205,16 @@ class _Export(_ResourceTrace):
     MODE = "rm_exported_private"
     FUNCTIONS = b"dma_buf_export\0", b"kfree\0"
 
-    def __init__(self, *args, **kwargs):
+    def __init__(self, *args, source_current=None, **kwargs):
+        check(source_current is None or callable(source_current))
+        self.source_current = source_current
         self.failed = False
         super().__init__(*args, **kwargs)
         self.KERNEL_MODULE = ""
         self.scope_pin = self._scope()
+
+    def _scope(self):
+        return (*super()._scope(), getattr(self, "source_current", None))
 
     def _fresh(self):
         check(not self.failed)
@@ -226,22 +231,12 @@ class _Export(_ResourceTrace):
             raise
 
     def sample(self):
-        from gpu_platform_evidence import runtime_rm_export_private as wire
+        from gpu_platform_agent.runtime_rm_export_private import report
 
         try:
             coverage = self.coverage()
             snapshot = self._history()
-            before, rows, latest = snapshot
-            result = dict(
-                profile=wire.PROFILE,
-                **{key: before[key] for key in wire.COUNTS.split()},
-                retained_generations=len(rows),
-                reused_generations=len(rows) - len(latest),
-                pending_private_generations=len(rows) - before["destroy_returns"],
-                positive_same_generation_private_free_returns=before["destroy_returns"],
-                **{key: False for key in wire.FALSE.split()},
-            )
-            wire.validate(result)
+            result = report(snapshot)
             check(snapshot == self._history() and coverage == self.coverage())
             return result
         except BaseException:

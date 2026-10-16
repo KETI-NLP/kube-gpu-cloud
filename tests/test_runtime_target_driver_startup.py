@@ -7,7 +7,7 @@ import test_runtime_gpu_host_prepare_native as fixture
 from gpu_platform_agent import runtime_gpu_host_execution as execution
 from gpu_platform_agent import runtime_target_driver as driver
 from gpu_platform_evidence import canonical
-from gpu_platform_evidence.runtime_target_driver import PROFILE, V2, V3, V4
+from gpu_platform_evidence.runtime_target_driver import PROFILE, V2, V3, V4, V5, V6
 from test_runtime_gpu_host_execution import declaration as declaration
 
 elf = fixture.elf
@@ -24,10 +24,12 @@ setup = fixture.setup
 native = fixture.native
 
 
-@pytest.mark.parametrize("value", [PROFILE, V2, V3, V4, None, True, False, {}, "unknown", ""])
+@pytest.mark.parametrize(
+    "value", [PROFILE, V2, V3, V4, V5, V6, None, True, False, {}, "unknown", ""]
+)
 def test_closed_installer_observation_profile(declaration, value):
     declaration["target_driver_observation"] = value
-    if value in (PROFILE, V2, V3, V4):
+    if value in (PROFILE, V2, V3, V4, V5, V6):
         result = execution.inputs(declaration)
         assert result["target_driver_observation"] == value
         declaration["target_driver_observation"] = "changed"
@@ -37,7 +39,7 @@ def test_closed_installer_observation_profile(declaration, value):
             execution.inputs(declaration)
 
 
-@pytest.mark.parametrize("profile", [PROFILE, V2, V3, V4])
+@pytest.mark.parametrize("profile", [PROFILE, V2, V3, V4, V5, V6])
 def test_pending_and_bound_official_resolution_preserve_same_observation_declaration(
     declaration, monkeypatch, profile
 ):
@@ -93,7 +95,7 @@ def test_terminal_metadata_close_does_not_close_capture_during_worker_restart(
 
 
 @pytest.mark.parametrize("fault", [None, "start", "after-grant", "dead", "metadata-loss"])
-@pytest.mark.parametrize("profile", [PROFILE, V2, V3, V4])
+@pytest.mark.parametrize("profile", [PROFILE, V2, V3, V4, V5, V6])
 def test_official_prepare_before_grant_retains_one_capture_no_native_or_refund(
     native, monkeypatch, fault, profile
 ):
@@ -168,8 +170,9 @@ def test_official_prepare_before_grant_retains_one_capture_no_native_or_refund(
 
 
 @pytest.mark.parametrize("fault", [None, "directory", "inode", "missing", "slot-loss"])
+@pytest.mark.parametrize("profile", [V2, V6])
 def test_configured_original_root_pin_destination_supplied_not_RPC_selected(
-    native, monkeypatch, fault
+    native, monkeypatch, fault, profile
 ):
     from gpu_platform_agent.runtime_gpu_host_runtime import OriginalGPUHostRuntime
 
@@ -187,14 +190,15 @@ def test_configured_original_root_pin_destination_supplied_not_RPC_selected(
     )
     runtime.boundary = SimpleNamespace(link_pin_port=root)
     frame = object.__new__(execution.OriginalGPUHostExecution)
-    frame.runtime, frame.value = runtime, {"target_driver_observation": V2}
+    frame.runtime, frame.value = runtime, {"target_driver_observation": profile}
     frame._local = lambda: None
     runtime.execution = frame
     seen = []
+    expected_profile = profile
 
     class Capture:
         def __init__(self, supplied, *, threaded, profile, trace_pin_port):
-            assert supplied is node and threaded and profile == V2
+            assert supplied is node and threaded and profile == expected_profile
             assert trace_pin_port is root
             self.issuer, self.profile = issuer, profile
             self.trace_pin_port = root

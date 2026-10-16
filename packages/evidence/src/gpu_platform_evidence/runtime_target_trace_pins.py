@@ -8,8 +8,10 @@ PROFILE = "runtime-original-target-trace-pins/v1"
 GENERATIONS = "runtime-original-target-trace-pins/v2"
 RESOURCES = "runtime-original-target-trace-pins/v3"
 IMPORTED = "runtime-original-target-trace-pins/v4"
+EXPORTED = "runtime-original-target-trace-pins/v5"
 RESOURCE_SCOPES = ("SP", "CP", "DMA", "IMPORT")
 IMPORTED_SCOPES = (*RESOURCE_SCOPES, "SGT")
+EXPORTED_SCOPES = (*IMPORTED_SCOPES, "EXPORT")
 RESOURCE_FUNCTIONS = {
     "SP": ("nv_alloc_system_pages", "nv_free_system_pages"),
     "CP": ("nv_alloc_contig_pages", "nv_free_contig_pages"),
@@ -17,6 +19,7 @@ RESOURCE_FUNCTIONS = {
     "IMPORT": ("nv_dma_import_from_fd", "nv_dma_release_dma_buf"),
 }
 IMPORTED_FUNCTIONS = {**RESOURCE_FUNCTIONS, "SGT": ("nv_register_sgt", "nv_unregister_sgt")}
+EXPORTED_FUNCTIONS = {**IMPORTED_FUNCTIONS, "EXPORT": ("dma_buf_export", "kfree")}
 INTENT = "runtime-original-target-trace-pin-intent/v1"
 KNOWN = "runtime-original-target-trace-pin-known/v1"
 KINDS = frozenset({"GPUDriverCapturePinIntent", "GPUDriverCapturePins"})
@@ -55,8 +58,8 @@ def _generation_roles(scope):
 
 
 def byte_limit(profile):
-    """Only explicit 102/115-object profiles use the larger wire envelope."""
-    return 65536 if profile in {RESOURCES, IMPORTED} else 32768
+    """Only explicit 102/115/128-object profiles use the larger wire envelope."""
+    return 65536 if profile in {RESOURCES, IMPORTED, EXPORTED} else 32768
 
 
 def _resource_roles():
@@ -71,13 +74,18 @@ def _validate(declaration):
     shape(declaration, "profile boot_id namespace cgroup_id ancestor_level release objects")
     check(
         type(declaration["profile"]) is str
-        and declaration["profile"] in {PROFILE, GENERATIONS, RESOURCES, IMPORTED}
+        and declaration["profile"] in {PROFILE, GENERATIONS, RESOURCES, IMPORTED, EXPORTED}
         and type(declaration["release"]) is bool
     )
-    imported = declaration["profile"] == IMPORTED
-    resources = declaration["profile"] in {RESOURCES, IMPORTED}
-    resource_scopes = IMPORTED_SCOPES if imported else RESOURCE_SCOPES
-    functions = IMPORTED_FUNCTIONS if imported else RESOURCE_FUNCTIONS
+    exported = declaration["profile"] == EXPORTED
+    imported = declaration["profile"] in {IMPORTED, EXPORTED}
+    resources = declaration["profile"] in {RESOURCES, IMPORTED, EXPORTED}
+    resource_scopes = (
+        EXPORTED_SCOPES if exported else IMPORTED_SCOPES if imported else RESOURCE_SCOPES
+    )
+    functions = (
+        EXPORTED_FUNCTIONS if exported else IMPORTED_FUNCTIONS if imported else RESOURCE_FUNCTIONS
+    )
     generations = resources or declaration["profile"] == GENERATIONS
     check(not generations or declaration["release"] is True)
     uuid(declaration["boot_id"])
@@ -301,11 +309,13 @@ def record_id(binding, kind, value):
 
 
 def token(binding, start):
-    from gpu_platform_evidence.runtime_target_driver import V3, V4, V5
+    from gpu_platform_evidence.runtime_target_driver import V3, V4, V5, V6
 
     return digest(
         dict(
-            profile=IMPORTED
+            profile=EXPORTED
+            if start.get("observation_profile") == V6
+            else IMPORTED
             if start.get("observation_profile") == V5
             else RESOURCES
             if start.get("observation_profile") == V4
@@ -326,6 +336,7 @@ def validate_intent(value, binding, start, deadline, records, first_anchor):
         V3,
         V4,
         V5,
+        V6,
         validate_capture,
     )
 
@@ -343,10 +354,11 @@ def validate_intent(value, binding, start, deadline, records, first_anchor):
         deadline,
         records,
         first_anchor,
-        v2=start["observation_profile"] in {V2, V3, V4, V5},
-        generations=start["observation_profile"] in {V3, V4, V5},
-        resources=start["observation_profile"] in {V4, V5},
-        imported=start["observation_profile"] == V5,
+        v2=start["observation_profile"] in {V2, V3, V4, V5, V6},
+        generations=start["observation_profile"] in {V3, V4, V5, V6},
+        resources=start["observation_profile"] in {V4, V5, V6},
+        imported=start["observation_profile"] in {V5, V6},
+        exported=start["observation_profile"] == V6,
     )
     check(value["capture_sha256"] == digest(capture))
     check(all(capture[k] == v for k, v in start["identity"].items()))
@@ -365,11 +377,13 @@ def validate_intent(value, binding, start, deadline, records, first_anchor):
     check(declaration["boot_id"] == binding["boot_id"])
     check(declaration["cgroup_id"] == capture["cgroup"]["inode"])
     check(declaration["ancestor_level"] == capture["ancestor_level"])
-    check(declaration["release"] == (start["observation_profile"] in {V2, V3, V4, V5}))
+    check(declaration["release"] == (start["observation_profile"] in {V2, V3, V4, V5, V6}))
     check(
         declaration["profile"]
         == (
-            IMPORTED
+            EXPORTED
+            if start["observation_profile"] == V6
+            else IMPORTED
             if start["observation_profile"] == V5
             else RESOURCES
             if start["observation_profile"] == V4
@@ -380,12 +394,16 @@ def validate_intent(value, binding, start, deadline, records, first_anchor):
     )
     objects = {r["role"]: r["object"] for r in declaration["objects"]}
     coverage = (("RM", "RM_coverage"), ("UVM", "UVM_coverage"))
-    if start["observation_profile"] in {V3, V4, V5}:
+    if start["observation_profile"] in {V3, V4, V5, V6}:
         coverage += (("OS", "generation_OS_coverage"), ("RW", "generation_RW_coverage"))
-    if start["observation_profile"] in {V4, V5}:
-        scopes = IMPORTED_SCOPES if start["observation_profile"] == V5 else RESOURCE_SCOPES
-        fields = IMPORTED_COVERAGE if start["observation_profile"] == V5 else RESOURCE_COVERAGE
+    if start["observation_profile"] in {V4, V5, V6}:
+        scopes = IMPORTED_SCOPES if start["observation_profile"] in {V5, V6} else RESOURCE_SCOPES
+        fields = (
+            IMPORTED_COVERAGE if start["observation_profile"] in {V5, V6} else RESOURCE_COVERAGE
+        )
         coverage += tuple(zip(scopes, fields.split(), strict=True))
+    if start["observation_profile"] == V6:
+        coverage += (("EXPORT", "export_private_coverage"),)
     for scope, field in coverage:
         for row in capture[field]:
             program = objects[scope + "/program-" + row["kind"]]
