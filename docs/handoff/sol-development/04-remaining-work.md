@@ -1,6 +1,10 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
-## v0.659 현재 — 공유 RM 수명·root 종료 뒤 잔여 관측
+## v0.660 현재 — P1-O3/R2: 종료 가설 대조 완료·자원 귀속 미완료
+
+[최신 실제/LOCAL 결과](../../design/rm-shared-owner-exit-v0660.md)/[증거](../../evidence/rm-shared-owner-exit-v0660-2026-10-16.json). 자기 child 정상 exit0·원래 pidfd를 확인해도 동일 부모 map130/128/pending2가 유지됐다. 단순 종료 대기를 반복하지 않는다. 다음 구현/시험은 공개 allocator 인자·제한된 호출 맥락/source/build로 잔여 자원 종류·귀속을 식별하고, 주소 비출력/누락/ABA/실패/경쟁/재시작과 shared/export/deferred/DMA 완전성을 검증하는 것이다. 보조 cache 추정 제외나 host-heap-zero 새 gate는 금지한다. 관련663 수집/실행/통과/new60·전체0·제품657/Unknown180 보존·같은 실제 user GPU/기존 중앙 비영 정산/다중노드→같은P2/P3/RC·첫 배포판은 미완료다.
+
+## v0.659 이력 — 공유 RM 수명·root 종료 뒤 잔여 관측
 
 [계약·실제/로컬 경계](../../design/rm-shared-lifetime-boundary-v0659.md)/[증거](../../evidence/rm-shared-lifetime-boundary-v0659-2026-10-16.json). 기존 root624/UVM 기본 bytecode8개를 보존하고 명시적 RM OS-block 관측·자기 공유 sysmem probe를 구현했다. 정상 자기 FD 등록과 root/FD의 단회 정리를 시험했다. 실제 자기 root1/1 종료 뒤에도 마지막 FD close 후 OS block69/68·pending1이 남아 **Incomplete로 거절**했다(오류/누락0·자기 정리 완료). 잔여1의 GPU/보조 metadata 구분은 미입증이며 새 제품 반환 gate가 아니다. 최종 관련10파일 **686 수집/686 실행/686 통과·신규125**·경고2·실패/오류/skip0·collection/JUnit exact·source1636 전후SHA 일치/기존1630 SHA 불변·전체 회귀0이다. 후속 제품4 Ready/사용자 TLS·Unknown180/예약/Credit 차단 보존·제품source7b63306/image657 유지·실제 user GPU/물리 반환/비영 정산/RC·첫 배포판은 미완료다.
 

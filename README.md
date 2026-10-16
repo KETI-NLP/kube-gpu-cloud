@@ -2,6 +2,10 @@
 
 ## 현재 상태
 
+[v0.660](docs/design/rm-shared-owner-exit-v0660.md): 같은 원래 부모 관측에서 자기 프로세스 종료 전후 OS block130/128/pending2가 유지됐다. 종료만으로 반환 처리하지 않았고 관련 **663 수집/실행/통과·신규60**·기존1636 소스 불변·전체 회귀0이다. 제품source7b63306/image657·Ready4·Unknown180/예약/Credit 보존·첫 배포판 미완료다. 다음 P1-O3/R2는 잔여 자원 귀속/완전성→같은 실제 user GPU·기존 중앙 비영 정산/다중노드→같은P2/P3/RC다.
+
+이하 v0.659 이하는 이력이다.
+
 [v0.659](docs/design/rm-shared-lifetime-boundary-v0659.md): 기존 root624/UVM 기본 bytecode8개를 보존하고 명시적 RM OS-block 관측·자기 공유 sysmem probe를 구현했다. 정상 자기 FD 등록과 root/FD의 단회 정리를 시험했다. 실제 자기 root1/1 종료 뒤에도 마지막 FD close 후 OS block69/68·pending1이 남아 **Incomplete로 거절**했다(오류/누락0·자기 정리 완료). 잔여1의 GPU/보조 metadata 구분은 미입증이며 새 제품 반환 gate가 아니다. 최종 관련10파일 **686 수집/686 실행/686 통과·신규125**·경고2·실패/오류/skip0·collection/JUnit exact·source1636 전후SHA 일치/기존1630 SHA 불변·전체 회귀0이다. 후속 제품4 Ready/사용자 TLS·Unknown180/예약/Credit 차단 보존·제품source7b63306/image657 유지·실제 user GPU/물리 반환/비영 정산/RC·첫 배포판은 미완료다.
 
 다음 필수 **P1-O3/R2:** 잔여 OS block의 정체와 target shared/export/deferred/DMA 완전성을 검증해 적격 반환 출처를 정한다. 보조 cache로 추정해 제외하거나 all-host-heap-zero를 새 release 조건으로 삼지 않는다. 같은 원래 user grant 전 capture/GPU/S1/raw/archive/headACK/current·독립 end/fence/host FD-VMA→기존 중앙 비영 정산→실제 다중노드 학습/추론·진척/ETA·중지/drain→같은 설치 P2 공식 여정/복구→P3 장애/복구/runbook/RC·고정 source 전수로 이어간다. oldGap/Unknown 소급 해제·ALL 부분 목록 fallback·완료한657 공급 반복0이다.

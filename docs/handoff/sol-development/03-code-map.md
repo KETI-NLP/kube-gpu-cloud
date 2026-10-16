@@ -1,6 +1,10 @@
 # 03 — 코드·시험 수정 위치 지도
 
-## v0.659 현재 — 공유 RM 수명·root 종료 뒤 잔여 관측
+## v0.660 현재 — 운영자 전용 원래 child 수명 대조
+
+[설계·경계](../../design/rm-shared-owner-exit-v0660.md). `scripts/runtime_rm_shared_owner_probe.py`와 `tests/test_runtime_rm_shared_owner_probe.py`만 추가했다. 기존 RMOSBlockTrace/자기 shared probe 재사용·agent/S1/ALL/중앙 회계 미변경이다. CPU Popen/pipe/pidfd는 실제 로컬·GPU/BPF counter는 TEST로 구분한다. 실제 helper의 같은 부모 map130/128/pending2 전후 불변·관련663 통과/new60·기존1636 소스 불변·전체0·제품657/Unknown180 보존·첫 배포판 미완료다. 다음 P1-O3/R2는 잔여 자원 귀속/완전성이다.
+
+## v0.659 이력 — 공유 RM 수명·root 종료 뒤 잔여 관측
 
 [계약·실제/로컬 경계](../../design/rm-shared-lifetime-boundary-v0659.md)/[증거](../../evidence/rm-shared-lifetime-boundary-v0659-2026-10-16.json). 기존 root624/UVM 기본 bytecode8개를 보존하고 명시적 RM OS-block 관측·자기 공유 sysmem probe를 구현했다. 정상 자기 FD 등록과 root/FD의 단회 정리를 시험했다. 실제 자기 root1/1 종료 뒤에도 마지막 FD close 후 OS block69/68·pending1이 남아 **Incomplete로 거절**했다(오류/누락0·자기 정리 완료). 잔여1의 GPU/보조 metadata 구분은 미입증이며 새 제품 반환 gate가 아니다. 최종 관련10파일 **686 수집/686 실행/686 통과·신규125**·경고2·실패/오류/skip0·collection/JUnit exact·source1636 전후SHA 일치/기존1630 SHA 불변·전체 회귀0이다. 후속 제품4 Ready/사용자 TLS·Unknown180/예약/Credit 차단 보존·제품source7b63306/image657 유지·실제 user GPU/물리 반환/비영 정산/RC·첫 배포판은 미완료다.
 
