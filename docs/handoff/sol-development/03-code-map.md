@@ -1,6 +1,12 @@
 # 03 — 코드·시험 수정 위치 지도
 
-## v0.665 현재 — public DMA slot·같은 backing graph
+## v0.666 현재 — RM export 참조·마지막 복제 FD
+
+[설계](../../design/rm-export-reference-lifetime-v0666.md)/[증거](../../evidence/rm-export-reference-lifetime-v0666-2026-10-16.json). 새 `runtime_rm_export_references.OwnExportReferences`와 기존 `runtime_rm_shared_probe.probe(export_references=True)`·새 TEST가 변경점이다. GET-only client/generator/S1/중앙 경로는 그대로다. 연속·비연속 두 순차 자기 메모리에서 root2·일반 FD 종료 뒤에도 export FD/복제본이 page1/DMA1을 유지했고, 마지막 복제본 close 뒤 같은 page free1/unmap1을 확인했다(오류/누락0·각 trace60FD/export2FD 정리). Linux DMA-BUF/전체 target 반환·정산 권위는 false다. 실제 overlay 뒤 최종 소스는 마지막 관측 오류 거절 한 줄만 추가했고 해당 오류 주입은 LOCAL로 검증했다. 원래 OS Incomplete·32 bytecode·중앙 경로를 보존한다. 관련28파일 **1636 수집/1636 실행/1636 통과·신규98**·경고 총17회(8 shard)·실패/오류/skip0·collection/JUnit exact·source1651 전후SHA 일치/기존1647 불변·전체0다. 제품657/Unknown180·Credit/예약 유지·첫 배포판 미완료다.
+
+다음 **P1-O3/R2:** 실제 Linux DMA-BUF/exporter-peer·preexisting/pool/deferred 책임과 원래 target graph 완전성·owner 상실/경쟁/재시작을 확인해 적격 반환 출처를 닫는다. 같은 원래 S1/current/end/fence/완전 host FD-VMA→실제 공식 user GPU/raw/archive/headACK→기존 중앙 비영 정산/다중노드→같은 P2/P3/RC·고정 source 전수로 연결한다. 완료한 자기 RM export 실험을 반복하거나 oldGap/Unknown을 소급 해제하지 않는다.
+
+## v0.665 이력 — public DMA slot·같은 backing graph
 
 [설계](../../design/rm-page-DMA-lifecycle-v0665.md)/[증거](../../evidence/rm-page-DMA-lifecycle-v0665-2026-10-16.json). generator `rm_dma`·새 `runtime_rm_dma_map_trace.RMDMAMapTrace/linked_sample`·`RMContiguousPagesTrace`·기존 자기 probe explicit bool·TEST VM의 선택 public args 포트다. thread48/object32·map 여섯째/unmap 넷째 void**·NV_STATUS/device/count를 대조하며 private 객체 필드를 읽지 않는다. 원래 OS Incomplete·28 bytecode·중앙 경로 보존·전체 DMA/반환 권위 false다. 관련27파일 **1538 수집/1538 실행/1538 통과·신규191**·경고 총17회(8 shard)·실패/오류/skip0·collection/JUnit exact·source1649 전후SHA 일치/기존1641 불변·전체0다. 제품657/Unknown180·Credit/예약 유지·첫 배포판 미완료다.
 

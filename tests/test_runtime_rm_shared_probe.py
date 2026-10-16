@@ -242,9 +242,10 @@ def test_sample_redacts_private_address_and_preserves_non_authority(monkeypatch,
 )
 @pytest.mark.parametrize("observe", [False, True])
 def test_whole_own_probe_partial_failure_closes_each_root_and_fd_once(
-    monkeypatch, fault, observe, contiguous=False, dma=False
+    monkeypatch, fault, observe, contiguous=False, dma=False, references=False
 ):
     from gpu_platform_agent import runtime_rm_dma_map_trace as dma_module
+    from gpu_platform_agent import runtime_rm_export_references as reference_module
     from gpu_platform_agent import runtime_rm_system_pages_trace as pages
 
     sessions = []
@@ -299,8 +300,8 @@ def test_whole_own_probe_partial_failure_closes_each_root_and_fd_once(
         def sample(self):
             self.samples += 1
             step("sample" + str(self.samples))
-            pending = [5, 2, 1, 0][self.samples - 1]
-            if fault == "pending" and self.samples == 4:
+            pending = ([5, 2, 1, 1, 1, 0] if references else [5, 2, 1, 0])[self.samples - 1]
+            if fault == "pending" and self.samples == (6 if references else 4):
                 pending = 1
             return dict(
                 captured_blocks=5,
@@ -309,7 +310,7 @@ def test_whole_own_probe_partial_failure_closes_each_root_and_fd_once(
                 created_returns=5,
                 destroy_entries=5 - pending,
                 destroy_returns=5 - pending,
-                errors=0,
+                errors=int(fault == "errors" + str(self.samples)),
             )
 
         def state(self):
@@ -362,6 +363,54 @@ def test_whole_own_probe_partial_failure_closes_each_root_and_fd_once(
     monkeypatch.setattr(m, "_register_fd", lambda *a: step("register"))
     monkeypatch.setattr(m, "_allocate", lambda *a, **kw: step("allocate"))
     monkeypatch.setattr(m, "_duplicate", lambda *a: step("duplicate"))
+
+    class References:
+        def __init__(self, *a):
+            self.closed = False
+            self.original = True
+            self.duplicate = True
+
+        def __enter__(self):
+            try:
+                step("reference-enter")
+                return self
+            except BaseException:
+                self.close()
+                raise
+
+        def import_once(self):
+            step("reference-import")
+
+        def close_original(self):
+            if self.original:
+                self.original = False
+                step("reference-original")
+
+        def close_duplicate(self):
+            if self.duplicate:
+                self.duplicate = False
+                step("reference-duplicate")
+
+        def close(self):
+            try:
+                self.close_original()
+            finally:
+                try:
+                    self.close_duplicate()
+                finally:
+                    self.closed = True
+
+        def __exit__(self, *a):
+            self.close()
+
+        def report(self):
+            assert self.closed
+            return dict(
+                owned_reference_FDs_closed=True,
+                whole_return_or_accounting_or_execution_authority=False,
+            )
+
+    monkeypatch.setattr(reference_module, "OwnExportReferences", References)
     if fault == "none":
         result = m.probe(
             boot_id="TEST",
@@ -370,6 +419,7 @@ def test_whole_own_probe_partial_failure_closes_each_root_and_fd_once(
             observe_system_pages=observe,
             contiguous=contiguous,
             observe_dma=dma,
+            export_references=references,
         )
         assert result["owned_trace_FDs_closed"]
         assert (
@@ -378,9 +428,12 @@ def test_whole_own_probe_partial_failure_closes_each_root_and_fd_once(
         )
         assert result["after_source_root_free"]["pending_blocks"] == 2
         assert result["after_last_root_free"]["pending_blocks"] == 1
-        assert result["after_last_FD_close"]["pending_blocks"] == 0 and result["component_balanced"]
+        assert (
+            result["after_last_FD_close"]["pending_blocks"] == (1 if references else 0)
+            and result["component_balanced"]
+        )
         if observe:
-            assert len(result["system_pages"]["samples"]) == 4
+            assert len(result["system_pages"]["samples"]) == (6 if references else 4)
             assert result["system_pages"]["owned_trace_FDs_closed"]
             assert not result["system_pages"]["whole_physical_release_verified"]
         else:
@@ -389,8 +442,14 @@ def test_whole_own_probe_partial_failure_closes_each_root_and_fd_once(
             assert result["ABI"]["flags"] == m.CONTIGUOUS_FLAGS
             assert result["system_pages"]["contiguous"]
         if dma:
-            assert len(result["DMA"]["samples"]) == 4 and result["DMA"]["owned_trace_FDs_closed"]
+            assert (
+                len(result["DMA"]["samples"]) == (6 if references else 4)
+                and result["DMA"]["owned_trace_FDs_closed"]
+            )
             assert not result["DMA"]["whole_DMA_return_verified"]
+        if references:
+            assert len(result["export_references"]["samples"]) == 2
+            assert result["export_references"]["ownership"]["owned_reference_FDs_closed"]
     elif fault == "pending":
         with pytest.raises(m.RMSharedProbeIncomplete) as error:
             m.probe(
@@ -400,12 +459,14 @@ def test_whole_own_probe_partial_failure_closes_each_root_and_fd_once(
                 observe_system_pages=observe,
                 contiguous=contiguous,
                 observe_dma=dma,
+                export_references=references,
             )
         assert not error.value.report["component_balanced"]
         assert error.value.report["after_last_FD_close"]["pending_blocks"] == 1
         assert not error.value.report["whole_physical_release_verified"]
     else:
-        with pytest.raises(OSError):
+        expected_error = ValueError if fault in {"errors5", "errors6"} else OSError
+        with pytest.raises(expected_error):
             m.probe(
                 boot_id="TEST",
                 gpu_uuid="GPU-217a6f07-bd96-2280-dd89-46bf9f274bab",
@@ -413,6 +474,7 @@ def test_whole_own_probe_partial_failure_closes_each_root_and_fd_once(
                 observe_system_pages=observe,
                 contiguous=contiguous,
                 observe_dma=dma,
+                export_references=references,
             )
     assert len(freed) == len(set(freed)) and all(s.root == 0 for s in sessions)
     assert closed == ([] if fault == "current" else [18, 17])

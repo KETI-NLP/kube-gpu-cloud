@@ -152,10 +152,24 @@ def _device(path, minor):
 
 
 def probe(
-    *, boot_id, gpu_uuid, current, observe_system_pages=False, contiguous=False, observe_dma=False
+    *,
+    boot_id,
+    gpu_uuid,
+    current,
+    observe_system_pages=False,
+    contiguous=False,
+    observe_dma=False,
+    export_references=False,
 ):
-    check(type(observe_system_pages) is type(contiguous) is type(observe_dma) is bool)
+    check(
+        type(observe_system_pages)
+        is type(contiguous)
+        is type(observe_dma)
+        is type(export_references)
+        is bool
+    )
     check(not (contiguous or observe_dma) or observe_system_pages)
+    check(not export_references or observe_dma)
     abi()
     check(type(gpu_uuid) is str and gpu_uuid.startswith("GPU-"))
     check(str(UUID(gpu_uuid[4:])) == gpu_uuid[4:])
@@ -208,6 +222,8 @@ def probe(
         check(mode.count == 1 and mode.rows[0].index == 0x2A and mode.rows[0].data in (0, 2))
         page_samples = []
         dma_samples = []
+        reference_samples = []
+        refs = None
         with ExitStack() as stack:
             roots = stack.enter_context(TargetTrace(fresh, info.st_ino, level, rm=True))
             blocks = stack.enter_context(RMOSBlockTrace(fresh, info.st_ino, level))
@@ -240,7 +256,13 @@ def probe(
                 _allocate(gpu_fd, source.root, fresh, contiguous=True)
             else:
                 _allocate(gpu_fd, source.root, fresh)
-            _duplicate(fd, source.root, destination.root, fresh)
+            if export_references:
+                from gpu_platform_agent.runtime_rm_export_references import OwnExportReferences
+
+                refs = stack.enter_context(OwnExportReferences(source, destination, gpu_fd))
+                refs.import_once()
+            else:
+                _duplicate(fd, source.root, destination.root, fresh)
             before = blocks.sample()
             before_root = roots.state()
             page_sample()
@@ -261,12 +283,24 @@ def probe(
             after_fds = blocks.sample()
             after_fds_root = roots.state()
             page_sample()
+            final_counts = after_fds
+            if refs is not None:
+                for label, close in [
+                    ("export_original_close", refs.close_original),
+                    ("export_duplicate_final_close", refs.close_duplicate),
+                ]:
+                    fresh()
+                    close()
+                    page_sample()
+                    final_counts = blocks.sample()
+                    reference_samples.append(dict(stage=label, OS=final_counts, root=roots.state()))
             coverage = dict(root=roots.coverage(), blocks=blocks.coverage())
             if pages is not None:
                 coverage["system_pages"] = pages.coverage()
             if dma is not None:
                 coverage["DMA"] = dma.coverage()
             check(all(s["errors"] == 0 for s in (before, shared, after, after_fds)))
+            check(all(row["OS"]["errors"] == 0 for row in reference_samples))
             check(before["captured_blocks"] > 0 and shared["pending_blocks"] > 0)
         fresh()
     finally:
@@ -285,11 +319,11 @@ def probe(
                         owned, fd = fd, None
                         os.close(owned)
     complete = (
-        after_fds["pending_blocks"] == 0
-        and after_fds["created_entries"]
-        == after_fds["created_returns"]
-        == after_fds["destroy_entries"]
-        == after_fds["destroy_returns"]
+        final_counts["pending_blocks"] == 0
+        and final_counts["created_entries"]
+        == final_counts["created_returns"]
+        == final_counts["destroy_entries"]
+        == final_counts["destroy_returns"]
     )
     report = dict(
         profile="own-rm-shared-sysmem-lifecycle/v1",
@@ -318,9 +352,17 @@ def probe(
         if contiguous:
             report["system_pages"]["contiguous"] = True
             report["ABI"]["flags"] = CONTIGUOUS_FLAGS
+        if export_references:
+            report["system_pages"]["stages"].extend(
+                ["export_original_close", "export_duplicate_final_close"]
+            )
     if observe_dma:
         report["DMA"] = dict(
             samples=dma_samples, owned_trace_FDs_closed=dma.closed, whole_DMA_return_verified=False
+        )
+    if export_references:
+        report["export_references"] = dict(
+            ownership=refs.report(), samples=reference_samples, final_OS=final_counts
         )
     if not complete:
         raise RMSharedProbeIncomplete(report)
