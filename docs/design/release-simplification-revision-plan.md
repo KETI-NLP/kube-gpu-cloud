@@ -1,6 +1,10 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
-## v0.661 현재 — 요청 크기는 진단·새 반환 gate 아님
+## v0.662 현재 — 생성 출처 확인·별도 파괴 대조 필요
+
+[최신 실제/LOCAL 경계](rm-lock-call-provenance-v0662.md). 잔여40 bytes×2의 client RW-lock 생성 경로를 확인했다. 부재 callback을 leak로 단정하거나 lock/cache 제외·host-heap-zero 새 gate로 처리하지 않는다. 다음 P1-O3/R2는 정상 공개 lock wrapper의 typed output/같은 block free 진입·복귀와 compiled inline/중복/누락/경쟁/재시작을 검증한다. 기본16SHA/중앙 경로 보존·관련825 수집/실행/통과/new80·전체0·제품657/Unknown180 유지·실제 user GPU/비영 정산·P2/P3/RC·첫 배포판 미완료다.
+
+## v0.661 이력 — 요청 크기는 진단·새 반환 gate 아님
 
 [설계·실제/LOCAL 구분](rm-os-request-sizes-v0661.md). 기존12 bytecode와 중앙 경로를 유지하고 opt-in 요청 크기별 개수만 추가했다. actual 잔여40 bytes×2·관련745 수집/실행/통과/new82·전체0다. 보조 metadata/cache 제외·GPU 누수 단정·host-heap-zero 새 gate를 만들지 않는다. 다음 P1-O3/R2는 공개 호출/source/build의 실제 귀속·shared/export/deferred/DMA 완전성→같은 user GPU/기존 비영 정산·다중노드·P2/P3/RC다. 제품657/Unknown180 보존·첫 배포판 미완료다.
 

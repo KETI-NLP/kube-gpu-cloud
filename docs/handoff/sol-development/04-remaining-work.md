@@ -1,6 +1,10 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
-## v0.661 현재 — P1-O3/R2: 요청40 bytes×2·자원 귀속 미완료
+## v0.662 현재 — P1-O3/R2: RW-lock 생성 경로 확인·typed 파괴 대조
+
+[실제/LOCAL 결과](../../design/rm-lock-call-provenance-v0662.md)/[증거](../../evidence/rm-lock-call-provenance-v0662-2026-10-16.json). actual40 bytes×2의 `portSyncRwLockCreate→serverAllocClient` 경로를 확인했다. `os_alloc_rwlock`/`os_free_rwlock` normal ftrace 제공은 RO 확인했으나 attach/free 검증은 아니다. 다음은 public typed output과 같은 원래 block·free 진입/복귀, compiled inline/중복 callback/누락/경쟁/재시작이다. 부재를 잔존으로 단정하거나 lock/cache를 임의 제외하지 않는다. 관련825 수집/실행/통과/new80·전체0·제품657/Unknown180 보존·같은 user GPU/전체 shared/export/deferred/DMA/기존 비영 정산·다중노드→같은P2/P3/RC·첫 배포판 미완료다.
+
+## v0.661 이력 — P1-O3/R2: 요청40 bytes×2·자원 귀속 미완료
 
 [최신 실제/LOCAL 결과](../../design/rm-os-request-sizes-v0661.md)/[증거](../../evidence/rm-os-request-sizes-v0661-2026-10-16.json). 실제 잔여130/128/pending2의 공개 요청 크기40 bytes×2를 식별했다. 다음은 공개 호출 경계·정확한 vendor source/build의 독립 근거로 실제 block 종류·귀속을 연결하고 shared/export/preexisting/pool/deferred/DMA 완전성과 누락/경쟁/재시작을 검증하는 것이다. 크기만으로 cache 제외·누수 단정·새 host-heap-zero gate/부분 ALL fallback을 하지 않는다. 관련745 수집/실행/통과/new82·전체0·제품657/Unknown180 보존·같은 실제 user GPU/기존 중앙 비영 정산/다중노드→같은P2/P3/RC·첫 배포판은 미완료다.
 

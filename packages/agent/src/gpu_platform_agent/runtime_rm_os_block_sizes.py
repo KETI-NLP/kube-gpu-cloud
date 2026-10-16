@@ -66,6 +66,13 @@ class RMOSBlockSizeTrace(RMOSBlockTrace):
         check(result == 0 and following.value != 0)
         return following.value  # Private implementation detail; never part of a report.
 
+    def _decode(self, raw):
+        phase, size = struct.unpack("=QQ", raw)
+        return phase, size, ()
+
+    def _extra_fields(self, extra):
+        return {}
+
     def sample(self):
         before = super().sample()
         check(before["errors"] == 0 and before["created_entries"] == before["created_returns"])
@@ -77,7 +84,7 @@ class RMOSBlockSizeTrace(RMOSBlockTrace):
                 break
             check(key not in seen and len(seen) < LIMIT)
             seen.add(key)
-            pointer, value = c.c_uint64(key), c.create_string_buffer(16)
+            pointer, value = c.c_uint64(key), c.create_string_buffer(self.OBJECT_VALUE_BYTES)
             self._fresh()
             self._bpf(
                 1,
@@ -86,9 +93,9 @@ class RMOSBlockSizeTrace(RMOSBlockTrace):
                 ),
             )
             self._fresh()
-            phase, size = struct.unpack("=QQ", value.raw)
+            phase, size, extra = self._decode(value.raw)
             check(phase in (1, 2))
-            sizes[(size, phase)] += 1
+            sizes[(size, phase, extra)] += 1
             freeing += phase == 2
             previous = key
         after = super().sample()
@@ -104,8 +111,9 @@ class RMOSBlockSizeTrace(RMOSBlockTrace):
                     requested_bytes=size,
                     phase="allocated" if phase == 1 else "free-entered",
                     blocks=count,
+                    **self._extra_fields(extra),
                 )
-                for (size, phase), count in sorted(sizes.items())
+                for (size, phase, extra), count in sorted(sizes.items())
             ],
             "requested_size_is_physical_size_or_resource_identity": False,
         }

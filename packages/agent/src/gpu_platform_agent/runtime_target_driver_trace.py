@@ -26,6 +26,7 @@ def instructions(
     rm,
     all_rm_blocks=False,
     rm_block_sizes=False,
+    rm_block_callers=False,
 ):
     check(all(type(v) is int and 0 <= v < 2**31 for v in (state_fd, threads_fd, objects_fd)))
     check(type(group_id) is int and 0 < group_id < 2**63)
@@ -33,6 +34,7 @@ def instructions(
     check(kind in {"create-entry", "create-return", "destroy-entry", "destroy-return"})
     check(type(all_rm_blocks) is bool and (not all_rm_blocks or rm))
     check(type(rm_block_sizes) is bool and (not rm_block_sizes or rm and all_rm_blocks))
+    check(type(rm_block_callers) is bool and (not rm_block_callers or rm_block_sizes))
     create = kind.startswith("create")
     p = _Program()
     e, b = p.emit, p.branch
@@ -102,7 +104,7 @@ def instructions(
             b(0x55, "error", dst=1, imm=1)
             # Latch the selected block before publishing its free entry.
             e(0x7A, dst=0, off=0, imm=2)
-        frame = -32 if rm_block_sizes else -24
+        frame = -128 if rm_block_callers else -32 if rm_block_sizes else -24
         e(0x7B, dst=10, src=8, off=frame)
         e(0x7A, dst=10, off=frame + 8, imm=1)
         if rm_block_sizes:
@@ -111,6 +113,19 @@ def instructions(
             else:
                 e(0xB7, dst=1, imm=0)
             e(0x7B, dst=10, src=1, off=frame + 16)
+        if rm_block_callers:
+            # Public BPF kernel-stack helper; max8 frames, no private object read.
+            for offset in range(24, 96, 8):
+                e(0x7A, dst=10, off=frame + offset, imm=0)
+            if create:
+                e(0xBF, dst=1, src=6)
+                p.address(2, frame + 32)
+                e(0xB7, dst=3, imm=64)
+                e(0xB7, dst=4, imm=0)
+                e(0x85, imm=67)  # bpf_get_stack, returns byte count or negative errno
+                b(0x15, "error", dst=0, imm=0)
+                b(0x35, "error", dst=0, imm=65)  # also rejects unsigned negative errno
+                e(0x7B, dst=10, src=0, off=frame + 24)
         p.map(threads_fd)
         p.address(2, -8)
         p.address(3, frame)  # [public output** or selected block*, depth, optional size]
@@ -143,11 +158,15 @@ def instructions(
             e(0x79, dst=1, src=7, off=24)
             b(0x35, "error", dst=1, imm=LIMIT)
             e(0x7B, dst=10, src=8, off=-16)
-            value = -40 if rm_block_sizes else -24
+            value = -128 if rm_block_callers else -40 if rm_block_sizes else -24
             e(0x7A, dst=10, off=value, imm=1)
             if rm_block_sizes:
                 e(0x79, dst=1, src=9, off=16)
                 e(0x7B, dst=10, src=1, off=value + 8)
+            if rm_block_callers:
+                for offset in range(24, 96, 8):
+                    e(0x79, dst=1, src=9, off=offset)
+                    e(0x7B, dst=10, src=1, off=value + offset - 8)
             p.map(objects_fd)
             p.address(2, -16)
             p.address(3, value)

@@ -1,6 +1,10 @@
 # 06 — 환경·보존·실제 시험·장애 복구 인계
 
-## v0.661 현재 — 같은 승인 영향·자기 map 읽기 전용 열거
+## v0.662 현재 — 같은 승인 일시 관측·주소 비출력
+
+[실제 영향·원문·경계](../../design/rm-lock-call-provenance-v0662.md)/[증거](../../evidence/rm-lock-call-provenance-v0662-2026-10-16.json). 같은 helper/boot/ROroot/현재 권한·부모15+child30FD·자기 child/root2/sysmem duplicate 범위에 max8 public kernel-helper frame·RO module text/kallsyms 이름 대조만 추가했다. 주소 출력/원문 저장0·actual client RW-lock 생성 경로·자기 정리 완료다. 두 metadata 형식 거절은 BPF/실험 child/GPU 효과0로 분리했다. 새 host파일/Pod/RBAC/mount/상주 observer/OS/제품/DB SQL 변경0·제품657/Ready4/Unknown180 보존·관련825 통과/new80·전체0·첫 배포판 미완료다. 다음 public typed lock 파괴와 inline/누락/경쟁/재시작·같은 user GPU/중앙 비영 정산·P2/P3/RC다.
+
+## v0.661 이력 — 같은 승인 영향·자기 map 읽기 전용 열거
 
 [실제 영향·원문·경계](../../design/rm-os-request-sizes-v0661.md)/[증거](../../evidence/rm-os-request-sizes-v0661-2026-10-16.json). 동일 helper/boot/ROroot/현재 권한에서 부모15+child30FD·자기 CPU child/root2/16KiB sysmem duplicate를 유지하고 원래 자기 map의 공개 요청 크기만 읽기 전용 열거했다. actual40 bytes×2·누락/오류0·원래 child/pidfd/FD 정리 완료·새 host파일/Pod/RBAC/mount/상주 observer/OS/제품/DB SQL 변경0다. 제품657/Ready4/Unknown180·Credit/예약 보존·관련745 통과/new82·전체0·첫 배포판 미완료다. 다음 P1-O3/R2는 실제 자원 귀속/완전성→같은 user GPU/기존 중앙 비영 정산·P2/P3/RC다.
 

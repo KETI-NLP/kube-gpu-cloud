@@ -1,6 +1,10 @@
 # GPT-5.6-Sol High 개발 인계서
 
-## v0.661 현재 — 잔여 요청40 bytes×2·귀속 미완료
+## v0.662 현재 — RW-lock 생성 경로 귀속·파괴 미완료
+
+[설계](../../design/rm-lock-call-provenance-v0662.md)/[증거](../../evidence/rm-lock-call-provenance-v0662-2026-10-16.json). actual40 bytes×2가 `portSyncRwLockCreate→serverAllocClient` 경로에서 생성됨을 주소 없이 대조했다. 기본16SHA·중앙 경로 유지·관련825 수집/실행/통과/new80·전체0·제품657/Ready4/Unknown180 보존이다. 다음 P1-O3/R2는 원래 public lock output·양성 free와 inline/중복/누락/경쟁/재시작→같은 user GPU/기존 비영 정산·다중노드·P2/P3/RC다. typed 파괴/전체 반환과 첫 배포판은 미완료다.
+
+## v0.661 이력 — 잔여 요청40 bytes×2·귀속 미완료
 
 [최신 설계](../../design/rm-os-request-sizes-v0661.md)/[증거](../../evidence/rm-os-request-sizes-v0661-2026-10-16.json). opt-in 크기 관측·주소 비출력·기본12 bytecode 보존·관련745 수집/실행/통과/new82·전체0다. actual 부모130/128/pending2는 요청40 bytes×2·누락/오류0이다. 크기만으로 물리 반환/회계를 승인하지 않는다. 다음 P1-O3/R2는 실제 자원 귀속/완전성→같은 user GPU/기존 중앙 비영 정산·다중노드·P2/P3/RC다. 제품657/Ready4/Unknown180 보존·첫 배포판 미완료다.
 

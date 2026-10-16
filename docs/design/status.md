@@ -1,4 +1,10 @@
-# v0.661 현재 — 잔여 OS 요청40 bytes×2·주소 비출력 식별
+# v0.662 현재 — client RW-lock 생성 호출 경로 실제 귀속
+
+[설계·경계](rm-lock-call-provenance-v0662.md)/[증거](../evidence/rm-lock-call-provenance-v0662-2026-10-16.json). same-output public helper67 max8 frame을 주소 비출력 심볼명으로 대조했다. 실제 잔여40 bytes×2 모두 `portSyncRwLockCreate→serverAllocClient` 생성 경로이며 부모130/128/pending2·누락/오류0·자기 정리 완료다. 이는 lock 생성 경로 귀속이지 typed 파괴/전체 GPU 반환/정산 수용이 아니다. 기본16 bytecode SHA 보존·관련11파일 **825 수집/825 실행/825 통과·신규80**·경고2·실패/오류/skip0·source1642 전후SHA 일치/기존1637 불변·전체0다. 제품source7b63306/image657·Ready4/사용자 TLS/Unknown180·Credit/예약 보존·첫 배포판 미완료다.
+
+다음 **P1-O3/R2:** normal ftrace의 [nvidia] 두 public wrapper `os_alloc_rwlock`/`os_free_rwlock` 제공은 RO 확인했다. 같은 원래 block의 typed output·양성 free 진입/복귀와 compiled inline/중복 callback/누락/경쟁/재시작을 검증한다. 파괴 callback 부재로 잔존을 단정하거나 lock/cache를 임의 제외하지 않는다. 같은 user GPU/S1·독립 end/fence/완전 FD-VMA·전체 shared/export/deferred/DMA→기존 중앙 비영 정산/다중노드→같은P2/P3/RC·고정 source 전수는 남는다. oldGap/Unknown 소급 해제0다.
+
+# v0.661 이력 — 잔여 OS 요청40 bytes×2·주소 비출력 식별
 
 [설계·경계](rm-os-request-sizes-v0661.md)/[증거](../evidence/rm-os-request-sizes-v0661-2026-10-16.json). 공개 NvU64 요청 크기를 성공 output에 고정하고 자기 map을 읽기 전용으로 열거하는 opt-in 진단을 구현했다. 기본 RM/UVM/all-RM12 bytecode SHA 보존·실제 부모 map130/128/pending2는 child 종료 전후 **요청40 bytes×2**로 좁혀졌다(누락/오류0·자기 정리 완료). 크기는 자원 귀속/물리 크기/반환 권위가 아니다. 관련10파일 **745 수집/745 실행/745 통과·신규82**·경고2·실패/오류/skip0·source1640 전후SHA 일치/기존1636 불변·전체0이다. 제품source7b63306/image657·Ready4/사용자 TLS/Unknown180·Credit/예약 보존·첫 배포판 미완료다.
 

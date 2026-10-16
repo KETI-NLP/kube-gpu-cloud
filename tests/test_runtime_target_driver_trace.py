@@ -75,13 +75,19 @@ class VM(BaseVM):
                 ):
                     pc += off
             elif op == 0x85:
-                assert imm in {1, 2, 3, 14, 113, 123}
+                assert imm in {1, 2, 3, 14, 67, 113, 123}
                 result = 0
                 if imm == 14:
                     result = pid << 32 | tid
                 elif imm == 123:
                     assert regs[1] == 4
                     result = group
+                elif imm == 67:
+                    assert regs[1] == 0x4000 and regs[3] == 64 and regs[4] == 0
+                    frames = getattr(self, "stack_frames", [0x9000, 0x9100])
+                    for i, frame in enumerate(frames):
+                        self.put(regs[2] + i * 8, frame)
+                    result = -22 if getattr(self, "stack_error", False) else len(frames) * 8
                 elif imm == 1:
                     if regs[1] == 17:
                         assert self.get(regs[2], 4) == 0
@@ -99,7 +105,7 @@ class VM(BaseVM):
                         result = -12
                     else:
                         address = self.next_address
-                        self.next_address += 32
+                        self.next_address += max(32, (size + 31) // 32 * 32)
                         for i in range(0, size, 8):
                             self.put(address + i, self.get(regs[3] + i))
                         table[key] = address

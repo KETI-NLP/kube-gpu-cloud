@@ -1,6 +1,10 @@
 # 03 — 코드·시험 수정 위치 지도
 
-## v0.661 현재 — 명시적 OS 요청 크기 map
+## v0.662 현재 — bounded helper67·심볼 이름만 출력
+
+[설계·경계](../../design/rm-lock-call-provenance-v0662.md). `runtime_target_driver_trace.instructions` 명시적 callers·새 `runtime_rm_os_block_callers.RMOSBlockCallerTrace`/TEST·기존 size reader decode hook·TEST VM helper67/비중첩 stride다. thread96/object88·max8 kernel frame→현재 loaded module/원래 text anchor/kallsyms 이름만 출력·opaque data 경계는 함수로 채택하지 않는다. 기본16SHA/중앙 경로 미변경·관련825 통과/new80·actual client RW-lock 생성 경로·전체0다. 다음 typed 파괴 양성 대조·제품657/Unknown180 보존·첫 배포판 미완료다.
+
+## v0.661 이력 — 명시적 OS 요청 크기 map
 
 [설계·경계](../../design/rm-os-request-sizes-v0661.md). `runtime_target_driver_trace.instructions`의 명시적 `rm_block_sizes`·새 `runtime_rm_os_block_sizes.RMOSBlockSizeTrace`와 `tests/test_runtime_rm_os_block_sizes.py`다. 기존 TEST VM은 map byte 수 hook만 추가했다. 진입 NvU64→원래 output·thread24/object16·자기 map GET_NEXT_KEY·요청 크기/phase 개수만 출력한다. 기본12 bytecode/중앙 경로 미변경·관련745 통과/new82·actual40 bytes×2·전체0이다. 다음 P1-O3/R2 실제 귀속/완전성·제품657/Unknown180 보존·첫 배포판 미완료다.
 
