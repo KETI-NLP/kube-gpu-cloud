@@ -252,6 +252,7 @@ def test_whole_own_probe_partial_failure_closes_each_root_and_fd_once(
     import_dmabuf=False,
     importer_last=False,
     recipient_exit=None,
+    recipient_import_sources=None,
 ):
     from gpu_platform_agent import runtime_rm_dma_map_trace as dma_module
     from gpu_platform_agent import runtime_rm_dmabuf_import as import_module
@@ -346,6 +347,10 @@ def test_whole_own_probe_partial_failure_closes_each_root_and_fd_once(
             return [dict(missed=0)] * 4
 
         def sample_for_import(self, imported):
+            step("import-sample")
+            return dict(TEST=True, exporter_or_peer_or_whole_return_verified=False)
+
+        def sample_for_recipient(self, recipient):
             step("import-sample")
             return dict(TEST=True, exporter_or_peer_or_whole_return_verified=False)
 
@@ -457,8 +462,12 @@ def test_whole_own_probe_partial_failure_closes_each_root_and_fd_once(
     monkeypatch.setattr(import_module, "OwnDMABufImport", Imported)
 
     class Recipient:
-        def __init__(self, refs, *, boot_id):
+        def __init__(self, refs, *, boot_id, import_sources=None, gpu_uuid=None):
             assert boot_id == "TEST"
+            assert import_sources == recipient_import_sources
+            assert gpu_uuid == (
+                "GPU-217a6f07-bd96-2280-dd89-46bf9f274bab" if import_sources is not None else None
+            )
             self.closed = False
 
         def __enter__(self):
@@ -496,6 +505,7 @@ def test_whole_own_probe_partial_failure_closes_each_root_and_fd_once(
             import_dmabuf=import_dmabuf,
             importer_last=importer_last,
             recipient_exit=recipient_exit,
+            recipient_import_sources=recipient_import_sources,
         )
         assert result["owned_trace_FDs_closed"]
         assert (
@@ -554,6 +564,7 @@ def test_whole_own_probe_partial_failure_closes_each_root_and_fd_once(
                 import_dmabuf=import_dmabuf,
                 importer_last=importer_last,
                 recipient_exit=recipient_exit,
+                recipient_import_sources=recipient_import_sources,
             )
         assert not error.value.report["component_balanced"]
         assert error.value.report["after_last_FD_close"]["pending_blocks"] == 1
@@ -573,6 +584,7 @@ def test_whole_own_probe_partial_failure_closes_each_root_and_fd_once(
                 import_dmabuf=import_dmabuf,
                 importer_last=importer_last,
                 recipient_exit=recipient_exit,
+                recipient_import_sources=recipient_import_sources,
             )
     assert len(freed) == len(set(freed)) and all(s.root == 0 for s in sessions)
     assert closed == ([] if fault == "current" else [18, 17])

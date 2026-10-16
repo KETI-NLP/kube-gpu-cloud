@@ -165,6 +165,7 @@ def probe(
     import_dmabuf=False,
     importer_last=False,
     recipient_exit=None,
+    recipient_import_sources=None,
 ):
     check(
         type(observe_system_pages)
@@ -187,6 +188,11 @@ def probe(
         and recipient_exit in {"normal", "kill"}
     )
     check(recipient_exit is None or dmabuf_references and not import_dmabuf)
+    if recipient_import_sources is not None:
+        from gpu_platform_agent.runtime_rm_dmabuf_recipient import _sources
+
+        check(recipient_exit is not None)
+        recipient_import_sources, _ = _sources(recipient_import_sources)
     abi()
     check(type(gpu_uuid) is str and gpu_uuid.startswith("GPU-"))
     check(str(UUID(gpu_uuid[4:])) == gpu_uuid[4:])
@@ -261,7 +267,7 @@ def probe(
                 from gpu_platform_agent.runtime_rm_dma_map_trace import RMDMAMapTrace, linked_sample
 
                 dma = stack.enter_context(RMDMAMapTrace(fresh, info.st_ino, level))
-            if import_dmabuf:
+            if import_dmabuf or recipient_import_sources is not None:
                 from gpu_platform_agent.runtime_rm_dmabuf_import import OwnDMABufImport
                 from gpu_platform_agent.runtime_rm_dmabuf_import_trace import RMDMABufImportTrace
 
@@ -275,7 +281,11 @@ def probe(
                         dict(mapping=dma.sample(), backing_link=linked_sample(pages, dma))
                     )
                 if import_trace is not None:
-                    import_samples.append(import_trace.sample_for_import(imported))
+                    import_samples.append(
+                        import_trace.sample_for_import(imported)
+                        if import_dmabuf
+                        else import_trace.sample_for_recipient(recipient)
+                    )
 
             source.alloc(0, 0, 0x41, Root())
             source.alloc(source.root, 0x1001, 0x80, Device(0, va_mode=2))
@@ -295,7 +305,12 @@ def probe(
                 if recipient_exit is not None:
                     from gpu_platform_agent.runtime_rm_dmabuf_recipient import OwnDMABufRecipient
 
-                    recipient = stack.enter_context(OwnDMABufRecipient(refs, boot_id=boot_id))
+                    kw = (
+                        {}
+                        if recipient_import_sources is None
+                        else dict(import_sources=recipient_import_sources, gpu_uuid=gpu_uuid)
+                    )
+                    recipient = stack.enter_context(OwnDMABufRecipient(refs, boot_id=boot_id, **kw))
             elif export_references:
                 from gpu_platform_agent.runtime_rm_export_references import OwnExportReferences
 
@@ -439,6 +454,12 @@ def probe(
         )
     if recipient is not None:
         report["DMA_BUF_recipient"] = recipient.report()
+    if recipient_import_sources is not None:
+        report["DMA_BUF_child_import"] = dict(
+            samples=import_samples,
+            owned_trace_FDs_closed=import_trace.closed,
+            whole_return_or_accounting_or_execution_authority=False,
+        )
     if not complete:
         raise RMSharedProbeIncomplete(report)
     return report

@@ -35,6 +35,20 @@ class RMDMABufImportTrace(RMDMAMapTrace):
         check(type(imported) is OwnDMABufImport and imported.created)
         check(imported.current is self.current and imported.owner == self.owner)
         imported._fresh()
+        return self._sample_identity(imported.fd, imported.owner)
+
+    def sample_for_recipient(self, recipient):
+        from gpu_platform_agent.runtime_rm_dmabuf_recipient import OwnDMABufRecipient
+
+        check(type(recipient) is OwnDMABufRecipient and recipient.held)
+        check(recipient.current is self.current and recipient.owner == self.owner)
+        recipient._fresh()
+        check(recipient.import_packet is not None and recipient.import_identity is not None)
+        pid, tid, fd = recipient.import_identity
+        check(pid == recipient.child.pid and tid == pid)
+        return self._sample_identity(fd, (pid, tid))
+
+    def _sample_identity(self, fd, creator):
         before = RMOSBlockTrace.sample(self)
         check(before["errors"] == 0 and before["created_entries"] == before["created_returns"])
         rows = _rows(self)
@@ -45,12 +59,9 @@ class RMDMABufImportTrace(RMDMAMapTrace):
             phases[3] == before["destroy_returns"]
             and phases[2] == before["destroy_entries"] - before["destroy_returns"]
         )
-        expected_creator = imported.owner[0] << 32 | imported.owner[1]
+        expected_creator = creator[0] << 32 | creator[1]
         check(
-            all(
-                row[1] > 0 and row[2] == imported.fd and row[3] == expected_creator
-                for row in rows.values()
-            )
+            all(row[1] > 0 and row[2] == fd and row[3] == expected_creator for row in rows.values())
         )
         return {
             **before,

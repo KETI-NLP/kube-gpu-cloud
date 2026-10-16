@@ -47,6 +47,21 @@ def abi():
     )
 
 
+def _allocate_import(control_fd, root, fd, current):
+    """Same closed public ABI for original local or received own FD. No retry."""
+    abi()
+    check(all(type(v) is int for v in (control_fd, root, fd)))
+    check(0 <= control_fd < 2**31 and 0 <= fd < 2**31 and fd != control_fd)
+    check(0 < root < 2**32 and current() is None)
+    body = Parameters(6, 0x8000, 0x2A000000, 8, fd, BYTES - 1, 4, 0)
+    before = bytes(body)
+    value = Alloc(root, 0x1001, 0x1003, 0x71, c.addressof(body), c.sizeof(body), BAD)
+    expected = bytes(value)[:-4]
+    _ioctl(control_fd, 0x2B, value)
+    check(bytes(value)[:-4] == expected and value.status == 0 and bytes(body) == before)
+    check(current() is None)
+
+
 class OwnDMABufImport:
     def __init__(self, reference):
         abi()
@@ -75,15 +90,9 @@ class OwnDMABufImport:
         r = self.reference
         check(not r.closed and r.original == self.fd and r.destination.root == self.root)
         check(_identity(self.fd) == self.identity)
-        body = Parameters(6, 0x8000, 0x2A000000, 8, self.fd, BYTES - 1, 4, 0)
-        before = bytes(body)
-        value = Alloc(self.root, 0x1001, 0x1003, 0x71, c.addressof(body), c.sizeof(body), BAD)
-        expected = bytes(value)[:-4]
         # Consume before IO. The already-owned root is the cleanup container,
         # including success followed by lost/invalid response; never allocate again.
-        _ioctl(self.control_fd, 0x2B, value)
-        check(bytes(value)[:-4] == expected and value.status == 0)
-        check(bytes(body) == before)
+        _allocate_import(self.control_fd, self.root, self.fd, self._fresh)
         self._fresh()
         check(r.destination.root == self.root and not r.closed and r.original == self.fd)
         self.created = True

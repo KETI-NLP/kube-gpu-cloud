@@ -1,6 +1,15 @@
 # 03 — 코드·시험 수정 위치 지도
 
-## v0.669 현재 — 다른 자기 process의 DMA-BUF 참조·양성 해제
+## v0.670 현재 — child import 양성·전체 OS guard 거절 보존
+
+[설계·실제/LOCAL 구분](../../design/linux-dmabuf-child-import-v0670.md). 원래 자기 child가 수신 FD를 새 자기 root로 import하고 FD를 먼저 닫는 경로를 구현했다. 실제 정상/SIGKILL 두 순차 실행의 원래 typed 관측은 import1·page1·DMA2 유지→같은 import release1/page free1/unmap2·exact backing link1을 보였으나, 전체 probe는 원래 OS 오류5/3·entry/return 불일치로 둘 다 terminal1 거절이다. 실패를 성공/반환 권위로 올리지 않고 원문·원래 guard·36 bytecode·중앙 경로를 보존했다. 관련33파일 **2077 수집/2077 실행/2077 통과·신규89**·경고 총16회(8 shard)·실패/오류/skip0·collection/JUnit exact·source1661 전후SHA 일치/기존1654 불변·전체0다. 제품657/Ready4/사용자 TLS/Unknown180·Credit/예약 유지·첫 배포판 미완료다.
+
+다음 **P1-O3/R2:** 원래 OS 오류5/3와 create-entry/return 불일치의 공개 ABI·중첩/반환 실패/세대 출처를 규명한다. ABA/cache/누수로 추정하거나 guard를 우회하지 않는다. 전체 target preexisting/pool/deferred/peer·exporter/observer 상실/경쟁/재시작→같은 원래 S1/current/end/fence/완전 host FD-VMA→실제 user GPU/raw/archive/headACK/기존 중앙 비영 정산·다중노드→같은P2/P3/RC·고정 source 전수다. 완료한 단순 child/자기 import 반복·oldGap/Unknown 소급 해제0다.
+
+코드: [ReceivedDMABufImport](../../../packages/agent/src/gpu_platform_agent/runtime_rm_dmabuf_received_import.py), 기존 import/recipient/trace/shared probe의 opt-in 경로다.
+시험: [수신 root·source·ACK·child namespace·whole-probe TEST](../../../tests/test_runtime_rm_dmabuf_received_import.py).
+
+## v0.669 이력 — 다른 자기 process의 DMA-BUF 참조·양성 해제
 
 코드: [OwnDMABufRecipient](../../../packages/agent/src/gpu_platform_agent/runtime_rm_dmabuf_recipient.py)와
 기존 `runtime_rm_shared_probe.probe(recipient_exit=None)`의 opt-in 정상/강제 종료 경로다.
