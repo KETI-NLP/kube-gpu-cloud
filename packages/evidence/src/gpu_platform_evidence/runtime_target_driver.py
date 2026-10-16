@@ -156,7 +156,14 @@ def validate_capture(capture, deadline, records, first_anchor, *, v2):
 
 
 def validate_start(value, binding, deadline, records, first_anchor):
-    shape(value, "profile observation_profile target_sha256 identity " + FALSE)
+    pinned = "trace_pins_required" in value
+    shape(
+        value,
+        "profile observation_profile target_sha256 identity "
+        + FALSE
+        + (" trace_pins_required" if pinned else ""),
+    )
+    require(not pinned or value["trace_pins_required"] is True)
     require(
         value["profile"] == START
         and type(value["observation_profile"]) is str
@@ -169,10 +176,13 @@ def validate_start(value, binding, deadline, records, first_anchor):
     require(value["identity"]["start_sequence"] == len(records) - 1)
 
 
-def validate_ready(value, binding, start, deadline, records, first_anchor):
+def validate_ready(value, binding, start, deadline, records, first_anchor, pins=None):
+    pinned = start is not None and start.get("trace_pins_required") is True
     shape(
         value,
-        "profile observation_profile target_sha256 start_sha256 capture capture_sha256 " + FALSE,
+        "profile observation_profile target_sha256 start_sha256 capture capture_sha256 "
+        + FALSE
+        + (" pins_sha256" if pinned else ""),
     )
     require(start is not None and value["profile"] == READY)
     require(value["target_sha256"] == binding["target_sha256"])
@@ -185,6 +195,11 @@ def validate_ready(value, binding, start, deadline, records, first_anchor):
     )
     require(value["capture_sha256"] == digest(capture))
     require({k: capture[k] for k in IDENTITY.split()} == start["identity"])
+    if pinned:
+        require(pins is not None and value["pins_sha256"] == digest(pins))
+        require(pins["receipt"]["declaration"]["release"] == (value["observation_profile"] == V2))
+    else:
+        require(pins is None)
 
 
 def release_counts(value, uvm):

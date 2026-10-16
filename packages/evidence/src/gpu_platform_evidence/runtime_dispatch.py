@@ -119,6 +119,8 @@ def replay(bundle, binding, journal_key, expected_head=None):
     gpu_driver_observations: list = []
     gpu_driver_capture_start = None
     gpu_driver_capture_ready = None
+    gpu_driver_capture_pin_intent = None
+    gpu_driver_capture_pins = None
     gpu_allocation_attempt = None
     gpu_kernel_boundary = None
     deadline_kernel = None
@@ -213,6 +215,27 @@ def replay(bundle, binding, journal_key, expected_head=None):
                 else:
                     require(gpu_kernel_boundary["program"] == payload["program"])
                     gpu_kernel_boundary["ready"] = True
+        elif body["kind"] in {"GPUDriverCapturePinIntent", "GPUDriverCapturePins"}:
+            from gpu_platform_evidence import runtime_target_trace_pins as trace_pins
+
+            require(gpu_allocation_attempt is None and first_gpu_effect is None)
+            require(gpu_driver_capture_ready is None and not operations.keys() & UNIT_STOPS)
+            require(op == trace_pins.record_id(binding, body["kind"], payload))
+            if body["kind"] == "GPUDriverCapturePinIntent":
+                require(gpu_driver_capture_pin_intent is None)
+                trace_pins.validate_intent(
+                    payload,
+                    binding,
+                    gpu_driver_capture_start,
+                    deadline_kernel or deadline_anchor,
+                    records[:number],
+                    first_gpu_anchor,
+                )
+                gpu_driver_capture_pin_intent = payload
+            else:
+                require(gpu_driver_capture_pins is None)
+                trace_pins.validate_known(payload, binding, gpu_driver_capture_pin_intent)
+                gpu_driver_capture_pins = payload
         elif body["kind"] in {"GPUDriverCaptureStart", "GPUDriverCaptureReady"}:
             from gpu_platform_evidence import runtime_target_driver as target_driver
 
@@ -238,7 +261,10 @@ def replay(bundle, binding, journal_key, expected_head=None):
                     deadline_kernel or deadline_anchor,
                     records[:number],
                     first_gpu_anchor,
+                    gpu_driver_capture_pins,
                 )
+                if gpu_driver_capture_pin_intent is not None:
+                    require(payload["capture"] == gpu_driver_capture_pin_intent["capture"])
                 gpu_driver_capture_ready = payload
         elif body["kind"] == "GPUAllocationAttempt":
             from gpu_platform_evidence import runtime_gpu_allocation as gpu_contract
@@ -783,6 +809,10 @@ def replay(bundle, binding, journal_key, expected_head=None):
         result["gpu_driver_capture_start"] = gpu_driver_capture_start
     if gpu_driver_capture_ready is not None:
         result["gpu_driver_capture_ready"] = gpu_driver_capture_ready
+    if gpu_driver_capture_pin_intent is not None:
+        result["gpu_driver_capture_pin_intent"] = gpu_driver_capture_pin_intent
+    if gpu_driver_capture_pins is not None:
+        result["gpu_driver_capture_pins"] = gpu_driver_capture_pins
     if gpu_allocation_attempt is not None:
         result["gpu_allocation_attempt"] = gpu_allocation_attempt
     if gpu_kernel_boundary is not None:

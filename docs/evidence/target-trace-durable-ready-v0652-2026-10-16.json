@@ -1,0 +1,533 @@
+{
+  "version": "v0.652",
+  "schema": "062",
+  "baseline_commit": "a9948ae",
+  "evidence_level": "LOCAL original signed S1/actor/grant interlock integration; BPF/bpffs/driver/end positives TEST only. No actual kernel pin/whole-owner continuity/recovery consumer, physical/central settlement or first release acceptance.",
+  "implementation": {
+    "shared_pure_object_validator": true,
+    "existing_root_pin_destination_no_new_mount_path_or_RPC_option": true,
+    "original_signed_order": [
+      "GPUDriverCaptureStart",
+      "GPUDriverCapturePinIntent",
+      "GPUDriverCapturePins",
+      "GPUDriverCaptureReady"
+    ],
+    "Start_pins_required_and_Ready_Pins_SHA_bound": true,
+    "token_derived_from_original_binding_and_Start_SHA": true,
+    "complete_receipt_required_before_Ready_attempt_claim_grant_Open": true,
+    "exact_pin_inode_object_current_readback_before_grant": true,
+    "caller_authorization_rendezvous_no_actor_authority_callback_or_lock_inversion": true,
+    "partial_lost_result_revocation_cancel_no_retry_adoption_or_new_actor": true,
+    "old_Start_Ready_shape_preserved": true,
+    "candidate_FD_close_does_not_unpin_or_prove_return": true,
+    "new_observer_source_key_journal_or_accountant": false,
+    "whole_owner_readonly_original_bootstrap_consumer_and_qualified_terminal_unpin_integrated": false,
+    "existing_current_CAS_S1_ALL_fence_end_FD_VMA_and_central_accounting_unchanged": true
+  },
+  "tests": {
+    "files": [
+      "tests/test_runtime_target_driver_pins.py",
+      "tests/test_runtime_target_driver_pin_actor.py",
+      "tests/test_runtime_target_trace_pins.py",
+      "tests/test_runtime_target_driver_actor.py",
+      "tests/test_runtime_target_driver_capture.py",
+      "tests/test_runtime_target_driver_startup.py",
+      "tests/test_runtime_target_driver.py",
+      "tests/test_runtime_target_driver_end.py",
+      "tests/test_runtime_target_driver_close.py",
+      "tests/test_runtime_gpu_kernel_pin_install.py",
+      "tests/test_runtime_gpu_root_recovery.py"
+    ],
+    "collected": 331,
+    "executed": 331,
+    "passed": 331,
+    "new_file_tests": 36,
+    "new_existing_file_tests": 5,
+    "new_tests_total": 41,
+    "warnings": 2,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "collection_JUnit_exact": true,
+    "JUnit_seconds": 1682.522,
+    "source_files": 1624,
+    "changed_existing_source": [
+      "packages/agent/src/gpu_platform_agent/runtime_gpu_host_runtime.py",
+      "packages/evidence/src/gpu_platform_evidence/runtime_dispatch.py",
+      "packages/agent/src/gpu_platform_agent/runtime_target_driver.py",
+      "packages/evidence/src/gpu_platform_evidence/runtime_target_driver.py",
+      "packages/agent/src/gpu_platform_agent/runtime_target_driver_actor.py",
+      "tests/test_runtime_target_driver_startup.py",
+      "packages/agent/src/gpu_platform_agent/runtime_target_trace_pins.py"
+    ],
+    "new_source": [
+      "packages/evidence/src/gpu_platform_evidence/runtime_target_trace_pins.py",
+      "tests/test_runtime_target_driver_pins.py",
+      "tests/test_runtime_target_driver_pin_actor.py"
+    ],
+    "prior_source_SHA_unchanged": 1614,
+    "DB35_or_live_DB_touched": false,
+    "full_collection": 0,
+    "full_execution": 0,
+    "scope": "Original signed S1 Start/PinIntent/complete Pins/Ready, grant interlock, fixed original actor per-IO caller authorization without cross-thread authority callbacks; partial/result loss/revocation/cancellation/metadata substitution, old start+ready history and root pin/recovery regressions. BPF/bpffs/driver/end/kernel positives are TEST, actual private journal/inode/FD/locks/threads. No actual kernel pin, whole-owner recovery consumer/continuity, physical return, central settlement or first-release acceptance."
+  },
+  "preliminary": {
+    "source": "Transcribed terminal tool observations; these are preliminary results, not raw stream files or pooled final pass counts",
+    "checks": [
+      {
+        "session_id": 71379,
+        "terminal_chunk_id": "aef1b3",
+        "scope": "old actor + low-level pin regressions before final source stabilization",
+        "passed": 89,
+        "warnings": 2,
+        "failed": 0,
+        "seconds": 13.19
+      },
+      {
+        "session_id": 67000,
+        "terminal_chunk_id": "bd2ba4",
+        "scope": "initial new S1/pin integration test -x",
+        "passed": 1,
+        "failed": 1,
+        "warnings": 2,
+        "seconds": 81.7,
+        "cause": "TEST helper used old issuer after existing fixture replaced the signed journal/issuer; corrected reference to current authority issuer, no product guard weakening"
+      },
+      {
+        "session_id": 13458,
+        "terminal_chunk_id": "c08881",
+        "scope": "actor/caller authorization rendezvous and old actor",
+        "passed": 32,
+        "failed": 0,
+        "warnings": 2,
+        "seconds": 1.5
+      },
+      {
+        "session_id": 31589,
+        "terminal_chunk_id": "192bbe",
+        "scope": "official startup selection + regressions",
+        "passed": 26,
+        "failed": 0,
+        "warnings": 2,
+        "seconds": 80.34
+      }
+    ],
+    "integration_second_trial": {
+      "session_id": 5503,
+      "terminal_chunk_id": "00c2ef",
+      "exit_code": 0,
+      "passed": 23,
+      "failed": 0,
+      "warnings": 2,
+      "seconds": 569.57,
+      "scope": "New signed S1/pin integration after TEST issuer reference correction; not pooled into final result"
+    },
+    "added_to_final": 0,
+    "previous_source_full_run": {
+      "scope": "330/330/330 new40 before outside-authorization cancellation finalizer correction; NOT current final result",
+      "files": [
+        {
+          "path": "/tmp/gp652.ZWnY7bx4/final-test-source-before.json",
+          "bytes": 200815,
+          "sha256": "f9010c0843e0a673e191893886050e2be415187a2cb3984888b85c71c2c95cbb"
+        },
+        {
+          "path": "/tmp/gp652.ZWnY7bx4/final-test-source-after.json",
+          "bytes": 200815,
+          "sha256": "f9010c0843e0a673e191893886050e2be415187a2cb3984888b85c71c2c95cbb"
+        },
+        {
+          "path": "/tmp/gp652.ZWnY7bx4/final-test-result.json",
+          "bytes": 2223,
+          "sha256": "32c754fbaa9dfa6af09fc8a957931a9cf672ebc1480c724b145963632ec34f27"
+        },
+        {
+          "path": "/tmp/gp652.ZWnY7bx4/final-collection.stdout",
+          "bytes": 43290,
+          "sha256": "0c7291fd49e7bd813c41cec297ffa7c86e34c451ad81e8fac195d5cc9e90ed4d"
+        },
+        {
+          "path": "/tmp/gp652.ZWnY7bx4/final-collection.stderr",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "path": "/tmp/gp652.ZWnY7bx4/final-collection-terminal.json",
+          "bytes": 16,
+          "sha256": "124fd50cb6d223cdd18fedc166d00af7254199b6e6dedf9be82f71db87af6d01"
+        },
+        {
+          "path": "/tmp/gp652.ZWnY7bx4/final-related.stdout",
+          "bytes": 1312,
+          "sha256": "b9dff2bf4b61e14148f56ff2c27f739bcc02763559201be7d4d0298357c9fc06"
+        },
+        {
+          "path": "/tmp/gp652.ZWnY7bx4/final-related.stderr",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "path": "/tmp/gp652.ZWnY7bx4/final-related-terminal.json",
+          "bytes": 16,
+          "sha256": "124fd50cb6d223cdd18fedc166d00af7254199b6e6dedf9be82f71db87af6d01"
+        },
+        {
+          "path": "/tmp/gp652.ZWnY7bx4/final-related.xml",
+          "bytes": 55890,
+          "sha256": "9145a9e796469a72d87244df3cacaddd0466051a6d4f86877ce7e9e64be63962"
+        },
+        {
+          "path": "/tmp/gp652.ZWnY7bx4/static-result.json",
+          "bytes": 2498,
+          "sha256": "2def17fb6955838f7a6853d4117b426ab6c7eed8d4409190b733221ca33b5be7"
+        }
+      ]
+    },
+    "outside_callback_cancellation_unit": {
+      "session_id": 6122,
+      "terminal_chunk_id": "7ee320",
+      "passed": 33,
+      "warnings": 2,
+      "failed": 0,
+      "seconds": 1.57,
+      "scope": "new caller-finally cancellation + old actor; not pooled into final"
+    }
+  },
+  "actual": {
+    "execution_cluster_node_GPU_or_live_DB_queries_or_effects": 0,
+    "new_product_deployment": false,
+    "actual_pin_or_owner_loss_continuity": false,
+    "prior_actual_results_not_recounted": true
+  },
+  "preservation": {
+    "prior_evidence": {
+      "path": "docs/evidence/original-trace-pin-custody-v0651-2026-10-16.json",
+      "sha256": "674f88e74e84e66f2e2f4c428f1958aca44d884564272478d8b07ddbaefd75d2"
+    },
+    "prior_private_files_checked": 39,
+    "transitive_evidence_hashes_checked": 121,
+    "source_manifest": "/tmp/gp652b.jFjU95MD/final-test-source-after.json",
+    "source_files": 1624,
+    "changed_existing_source": [
+      "packages/agent/src/gpu_platform_agent/runtime_gpu_host_runtime.py",
+      "packages/evidence/src/gpu_platform_evidence/runtime_dispatch.py",
+      "packages/agent/src/gpu_platform_agent/runtime_target_driver.py",
+      "packages/evidence/src/gpu_platform_evidence/runtime_target_driver.py",
+      "packages/agent/src/gpu_platform_agent/runtime_target_driver_actor.py",
+      "tests/test_runtime_target_driver_startup.py",
+      "packages/agent/src/gpu_platform_agent/runtime_target_trace_pins.py"
+    ],
+    "new_source": [
+      "packages/evidence/src/gpu_platform_evidence/runtime_target_trace_pins.py",
+      "tests/test_runtime_target_driver_pins.py",
+      "tests/test_runtime_target_driver_pin_actor.py"
+    ],
+    "prior_source_SHA_unchanged": 1614,
+    "SQL001_062_lock_original11_frozen_native_signed_and_DBdump_preserved": true,
+    "DB35_touched": false,
+    "Unknown180_release": false,
+    "old_Gap_or_epoch_adoption": false
+  },
+  "product": {
+    "last_accepted_source": "b401f05373078344dc1640d1eb1176426221862b",
+    "last_accepted_image": "0.616",
+    "new_product_deployment": false
+  },
+  "verification": [
+    {
+      "command": [
+        "/tmp/gp374.rfGGli80/devsafe/bin/python",
+        "-B",
+        "scripts/check_design.py"
+      ],
+      "exit_code": 0
+    },
+    {
+      "command": [
+        "/tmp/gp374.rfGGli80/devsafe/bin/python",
+        "-B",
+        "scripts/openapi.py",
+        "--check"
+      ],
+      "exit_code": 0
+    },
+    {
+      "command": [
+        "/tmp/gp374.rfGGli80/devsafe/bin/python",
+        "-B",
+        "scripts/runtime_cri_proto.py",
+        "--check"
+      ],
+      "exit_code": 0
+    },
+    {
+      "command": [
+        ".venv/bin/ruff",
+        "check",
+        "packages/agent/src/gpu_platform_agent/runtime_gpu_host_runtime.py",
+        "packages/evidence/src/gpu_platform_evidence/runtime_dispatch.py",
+        "packages/agent/src/gpu_platform_agent/runtime_target_driver.py",
+        "packages/evidence/src/gpu_platform_evidence/runtime_target_driver.py",
+        "packages/agent/src/gpu_platform_agent/runtime_target_driver_actor.py",
+        "tests/test_runtime_target_driver_startup.py",
+        "packages/agent/src/gpu_platform_agent/runtime_target_trace_pins.py",
+        "packages/evidence/src/gpu_platform_evidence/runtime_target_trace_pins.py",
+        "tests/test_runtime_target_driver_pins.py",
+        "tests/test_runtime_target_driver_pin_actor.py"
+      ],
+      "exit_code": 0
+    },
+    {
+      "command": [
+        ".venv/bin/ruff",
+        "format",
+        "--check",
+        "packages/agent/src/gpu_platform_agent/runtime_gpu_host_runtime.py",
+        "packages/evidence/src/gpu_platform_evidence/runtime_dispatch.py",
+        "packages/agent/src/gpu_platform_agent/runtime_target_driver.py",
+        "packages/evidence/src/gpu_platform_evidence/runtime_target_driver.py",
+        "packages/agent/src/gpu_platform_agent/runtime_target_driver_actor.py",
+        "tests/test_runtime_target_driver_startup.py",
+        "packages/agent/src/gpu_platform_agent/runtime_target_trace_pins.py",
+        "packages/evidence/src/gpu_platform_evidence/runtime_target_trace_pins.py",
+        "tests/test_runtime_target_driver_pins.py",
+        "tests/test_runtime_target_driver_pin_actor.py"
+      ],
+      "exit_code": 0
+    },
+    {
+      "command": [
+        "git",
+        "diff",
+        "--check"
+      ],
+      "exit_code": 0
+    },
+    {
+      "command": [
+        "git",
+        "diff",
+        "--exit-code",
+        "--",
+        "uv.lock",
+        "packages/server/src/gpu_platform/adapters/postgres/migrations",
+        "docs/handoff/gpu-cluster-research",
+        "docs/handoff/sol-development/baseline.json",
+        "docs/handoff/sol-development/08-baseline-index.md"
+      ],
+      "exit_code": 0
+    }
+  ],
+  "remaining": [
+    "P1-O3/R2 consume original pin receipt under existing read-only bootstrap/S1 lock/current authority after whole-owner loss; qualify terminal cleanup. Never promote low-level receipt/counts/Ready/ACK to continuity or physical authority.",
+    "Fresh exact environment/authority/impact/bpffs inspection before actual original pin/lifetime/owner-loss trial; no unnecessary perf rewrite/new observer/OS upgrade.",
+    "Actual SAME user grant/capture/GPU/S1/raw/archive/headACK/current, qualified shared/export/deferred/DMA return/end/fence/full host FD-VMA and existing central nonzero accounting/multinode training-serving/progress ETA stop/drain.",
+    "Same-install P2 offline/TLS/separate roles/API-CLI-worker/recovery; P3 runbooks/RC/fixed-source full regression."
+  ],
+  "private_references": [
+    {
+      "path": "/tmp/gp652b.jFjU95MD/doc-patch.py",
+      "bytes": 1760,
+      "sha256": "03413436bb9f4c1d1dc10322fe2ed14e6f8f7a8fcd313e114d622addebafe9cc"
+    },
+    {
+      "path": "/tmp/gp652b.jFjU95MD/final-audit.py",
+      "bytes": 2864,
+      "sha256": "aee6b9fdd59077a07de367a2e3c1bc81016a966403810f8e0d2d2efb74d3143a"
+    },
+    {
+      "path": "/tmp/gp652b.jFjU95MD/final-collection-terminal.json",
+      "bytes": 16,
+      "sha256": "124fd50cb6d223cdd18fedc166d00af7254199b6e6dedf9be82f71db87af6d01"
+    },
+    {
+      "path": "/tmp/gp652b.jFjU95MD/final-collection.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/tmp/gp652b.jFjU95MD/final-collection.stdout",
+      "bytes": 43409,
+      "sha256": "e9728ea560a86efa4bce5c8720df9d19f9eb9eac8ce979e39e4ec41422d19bf2"
+    },
+    {
+      "path": "/tmp/gp652b.jFjU95MD/final-related-terminal.json",
+      "bytes": 16,
+      "sha256": "124fd50cb6d223cdd18fedc166d00af7254199b6e6dedf9be82f71db87af6d01"
+    },
+    {
+      "path": "/tmp/gp652b.jFjU95MD/final-related.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/tmp/gp652b.jFjU95MD/final-related.stdout",
+      "bytes": 1312,
+      "sha256": "3b722abda7d88225d59c40c5550f9b5b4f56a20b4bc30fd22192ed14d910119f"
+    },
+    {
+      "path": "/tmp/gp652b.jFjU95MD/final-related.xml",
+      "bytes": 56050,
+      "sha256": "23b35a7ab6284d1932eb076c0362c2b9e72fe6453799331d04fb0268b138affb"
+    },
+    {
+      "path": "/tmp/gp652b.jFjU95MD/final-test-result.json",
+      "bytes": 2223,
+      "sha256": "8d94f4991f802c51040e76c340fd16740ef3b55f654c75be3a20f5cfb212dae5"
+    },
+    {
+      "path": "/tmp/gp652b.jFjU95MD/final-test-source-after.json",
+      "bytes": 200815,
+      "sha256": "a58b6008aa5d8cb52500d61dc475d80c1ab684a6e80ab00c10a81ee14d3d5139"
+    },
+    {
+      "path": "/tmp/gp652b.jFjU95MD/final-test-source-before.json",
+      "bytes": 200815,
+      "sha256": "a58b6008aa5d8cb52500d61dc475d80c1ab684a6e80ab00c10a81ee14d3d5139"
+    },
+    {
+      "path": "/tmp/gp652b.jFjU95MD/final-tests.py",
+      "bytes": 4399,
+      "sha256": "ad1fe307dfeceda0ccd64fdf9e21baf1e51de6a015d4233f2cbe7dce15f35b0e"
+    },
+    {
+      "path": "/tmp/gp652b.jFjU95MD/kernel-lifetime-review.json",
+      "bytes": 1680,
+      "sha256": "57f6611c3ca6f65a65cfca426dfd6c7931eb6ae4e4d824799ef4ae424f851e4a"
+    },
+    {
+      "path": "/tmp/gp652b.jFjU95MD/preliminary.json",
+      "bytes": 4090,
+      "sha256": "ae674dc5e2a674c5e93be1bd174388c787237a29b204816c830d7c35bfa9fba2"
+    },
+    {
+      "path": "/tmp/gp652b.jFjU95MD/proof.py",
+      "bytes": 5207,
+      "sha256": "fa90b993e3ec160d2f1385fd9cb4732d55ee84b2ff774c5ed1b5d4492403880a"
+    },
+    {
+      "path": "/tmp/gp652b.jFjU95MD/static-0.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/tmp/gp652b.jFjU95MD/static-0.stdout",
+      "bytes": 91,
+      "sha256": "1aab23a8a197bea8707f7187535bd1d457c84fd834e6f8203a380a4c2a925b7e"
+    },
+    {
+      "path": "/tmp/gp652b.jFjU95MD/static-1.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/tmp/gp652b.jFjU95MD/static-1.stdout",
+      "bytes": 26,
+      "sha256": "a86d57dc7bcba437e158462495a7bc9a47619d8b157469c5b1c1174f27b27e51"
+    },
+    {
+      "path": "/tmp/gp652b.jFjU95MD/static-2.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/tmp/gp652b.jFjU95MD/static-2.stdout",
+      "bytes": 54,
+      "sha256": "66658a836e6d89616df149533ca6b700704e6e22abf6adda0b620df63cd50fcd"
+    },
+    {
+      "path": "/tmp/gp652b.jFjU95MD/static-3.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/tmp/gp652b.jFjU95MD/static-3.stdout",
+      "bytes": 19,
+      "sha256": "82b3e6a6c090a57601d22943bd23fca9218d1031dbe5a7b754092f9a156b4f18"
+    },
+    {
+      "path": "/tmp/gp652b.jFjU95MD/static-4.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/tmp/gp652b.jFjU95MD/static-4.stdout",
+      "bytes": 27,
+      "sha256": "5b9f70ad96522f492ef846065642c069b5627379aff2ab3f74acd2e3b9ecfe34"
+    },
+    {
+      "path": "/tmp/gp652b.jFjU95MD/static-5.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/tmp/gp652b.jFjU95MD/static-5.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/tmp/gp652b.jFjU95MD/static-6.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/tmp/gp652b.jFjU95MD/static-6.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/tmp/gp652b.jFjU95MD/static-result.json",
+      "bytes": 2498,
+      "sha256": "2def17fb6955838f7a6853d4117b426ab6c7eed8d4409190b733221ca33b5be7"
+    },
+    {
+      "path": "/tmp/gp652b.jFjU95MD/static.py",
+      "bytes": 1226,
+      "sha256": "dca466938ea96560d38187aa3c8cbf818eaf770b3c9fcd56ea0022772cab5aae"
+    }
+  ],
+  "first_release_complete": false,
+  "upstream_lifetime_review": {
+    "scope": "Upstream source review only; not deployed NVIDIA Ubuntu byte identity, actual owner-loss continuity, pin/physical/settlement acceptance",
+    "sources": [
+      {
+        "url": "https://github.com/torvalds/linux/blob/v7.0/kernel/events/core.c",
+        "functions": [
+          "perf_event_exit_task_context",
+          "perf_event_exit_event",
+          "__perf_remove_from_context"
+        ],
+        "finding": "Task context scheduling/removal and retention of parent perf events are distinct concerns"
+      },
+      {
+        "url": "https://github.com/torvalds/linux/blob/v7.0/kernel/bpf/syscall.c",
+        "functions": [
+          "bpf_perf_link_attach",
+          "bpf_perf_link_release"
+        ],
+        "finding": "Perf link retains the original perf_file until link release"
+      },
+      {
+        "url": "https://github.com/torvalds/linux/blob/v7.0/kernel/trace/trace_kprobe.c",
+        "functions": [
+          "kprobe_register",
+          "kprobe_perf_func",
+          "kretprobe_perf_func"
+        ],
+        "finding": "PERF_ADD/DEL do not themselves toggle the kprobe profile; BPF dispatch precedes perf output-list checks"
+      },
+      {
+        "url": "https://github.com/torvalds/linux/blob/v7.0/kernel/trace/trace_event_perf.c",
+        "functions": [
+          "perf_trace_event_init",
+          "perf_trace_del",
+          "perf_kprobe_destroy"
+        ],
+        "finding": "Trace registration, scheduling list removal and final destruction/unregistration differ"
+      }
+    ],
+    "inference": "Neither a retained link reference nor task-context exit ALONE proves the deployed kprobe's post-owner-loss activation/continuity. No speculative create-placement rewrite.",
+    "required_actual_test": "Include NEW own RM/empty UVM creations and closes AFTER original owner exit, not merely old-object destruction or unchanged counters/zero missed. Preserve original Gap and no authority promotion.",
+    "actual_acceptance": false
+  }
+}

@@ -27,9 +27,11 @@ from gpu_platform_agent.scoped_runtime_guard import aware, validate_current
 
 
 class OriginalTargetDriverLifecycle:
-    def __init__(self, node, *, threaded=False, profile=contract.PROFILE):
+    def __init__(self, node, *, threaded=False, profile=contract.PROFILE, trace_pin_port=None):
         self.traces, self.closed, self.failed = [], False, False
         self.actor = None
+        self.trace_pin_port = self.trace_pin_port_pin = trace_pin_port
+        self.retained_pins = None
         check(type(threaded) is bool)
         self.threaded = self.threaded_pin = threaded
         check(type(profile) is str and profile in contract.PROFILES)
@@ -116,6 +118,7 @@ class OriginalTargetDriverLifecycle:
                     target_sha256=self.target.sha256,
                     identity=identity,
                     **{k: False for k in contract.FALSE.split()},
+                    **({"trace_pins_required": True} if trace_pin_port is not None else {}),
                 )
                 self.start_pin = canonical(start)
                 self.authority.journal.append(
@@ -162,6 +165,8 @@ class OriginalTargetDriverLifecycle:
                     )
                 )
                 self.capture_pin = self.capture
+                if trace_pin_port is not None:
+                    self._install_pins(start)
                 self._current()
                 for trace in self.traces:
                     check(trace.coverage() == trace.baseline_coverage)
@@ -174,6 +179,11 @@ class OriginalTargetDriverLifecycle:
                     capture=json.loads(self.capture),
                     capture_sha256=digest(json.loads(self.capture)),
                     **{k: False for k in contract.FALSE.split()},
+                    **(
+                        {"pins_sha256": digest(json.loads(self.pins_pin))}
+                        if trace_pin_port is not None
+                        else {}
+                    ),
                 )
                 self.ready_pin = canonical(ready)
                 self.authority.journal.append(
@@ -188,6 +198,77 @@ class OriginalTargetDriverLifecycle:
             self.failed = True
             self.close()
             raise
+
+    def _install_pins(self, start):
+        from gpu_platform_evidence import runtime_target_trace_pins as pins
+
+        from gpu_platform_agent.cgroup_device_link_pin import OriginalLinkPinPort
+        from gpu_platform_agent.runtime_target_trace_pins import OriginalTargetTracePins
+
+        root_port = self.trace_pin_port
+        check(type(root_port) is OriginalLinkPinPort)
+        with root_port._directory():
+            pass
+        port = OriginalTargetTracePins(
+            root_port.link_port,
+            root_port.directory,
+            root_port.directory_pin,
+            pins.token(self.authority.journal.binding, start),
+            self.owner.scope.boot_id,
+        )
+        self.original_trace_pins = port
+        # Actor asks this SAME caller for permission per fixed IO; never sends
+        # the callback or signed journal into the actor thread.
+        self._binding()
+        declaration = (
+            self.actor.pins(port, before_io=self._binding)
+            if self.threaded
+            else port.describe(tuple(self.traces))
+        )
+        self._binding()
+        intent = dict(
+            profile=pins.INTENT,
+            target_sha256=self.target.sha256,
+            start_sha256=digest(start),
+            capture=json.loads(self.capture),
+            capture_sha256=digest(json.loads(self.capture)),
+            destination=dict(
+                directory=port.directory, directory_pin=asdict(port.directory_pin), token=port.token
+            ),
+            declaration=declaration,
+            declaration_sha256=digest(declaration),
+            **{k: False for k in pins.FALSE.split()},
+        )
+        self.pin_intent_pin = canonical(intent)
+        journal = self.authority.journal
+        journal.append(
+            "GPUDriverCapturePinIntent",
+            pins.record_id(journal.binding, "GPUDriverCapturePinIntent", intent),
+            intent,
+        )
+        self._binding()
+        receipt = (
+            self.actor.pins(port, declaration, before_io=self._binding)
+            if self.threaded
+            else port.pin_objects(tuple(self.traces), declaration, before_effect=self._binding)
+        )
+        self._binding()
+        known = dict(
+            profile=pins.KNOWN,
+            target_sha256=self.target.sha256,
+            intent_sha256=digest(intent),
+            receipt=receipt,
+            **{k: False for k in pins.FALSE.split()},
+        )
+        self.pins_pin = canonical(known)
+        journal.append(
+            "GPUDriverCapturePins",
+            pins.record_id(journal.binding, "GPUDriverCapturePins", known),
+            known,
+        )
+        self._binding()
+        self.retained_pins = port.restore(receipt, before_read=self._binding)
+        self.retained_pins.current()
 
     def _binding(self):
         check(os.getpid() == self.pid)
@@ -211,6 +292,7 @@ class OriginalTargetDriverLifecycle:
         check(type(self) is OriginalTargetDriverLifecycle and not self.closed and not self.failed)
         check(self.threaded is self.threaded_pin)
         check(self.profile == self.profile_pin)
+        check(self.trace_pin_port is self.trace_pin_port_pin)
         if hasattr(self, "actor_pin"):
             check(self.actor is self.actor_pin)
         if hasattr(self, "capture_pin"):
@@ -223,6 +305,10 @@ class OriginalTargetDriverLifecycle:
         state = self.authority.journal.state()
         if hasattr(self, "start_pin"):
             check(canonical(state.get("gpu_driver_capture_start")) == self.start_pin)
+        if hasattr(self, "pin_intent_pin"):
+            check(canonical(state.get("gpu_driver_capture_pin_intent")) == self.pin_intent_pin)
+        if hasattr(self, "pins_pin"):
+            check(canonical(state.get("gpu_driver_capture_pins")) == self.pins_pin)
         closed = state.get("gpu_allocation_close")
         sampling = self.end_sampling
         check(
@@ -309,6 +395,14 @@ class OriginalTargetDriverLifecycle:
         self._current()
         state = self.authority.journal.state()
         check(canonical(state.get("gpu_driver_capture_ready")) == self.ready_pin)
+        if self.trace_pin_port is not None:
+            check(
+                self.retained_pins is not None
+                and canonical(self.retained_pins.receipt)
+                == canonical(state["gpu_driver_capture_pins"]["receipt"])
+            )
+            check(self.retained_pins.owner is self.original_trace_pins)
+            self.retained_pins.current()
         check(self.issuer.driver_lifecycle is self)
         check(self.owner.gpu_driver_captures.get(self.target.sha256) is self)
 
@@ -419,6 +513,11 @@ class OriginalTargetDriverLifecycle:
         check(self.threaded or threading.get_native_id() == self.pid)
         self.closed = True
         failed = False
+        if self.retained_pins is not None:
+            try:
+                self.retained_pins.close()  # Candidate FDs only; originals/Unknown pins stay.
+            except Exception:
+                failed = True
         for trace in reversed(self.traces):
             try:
                 trace.close()

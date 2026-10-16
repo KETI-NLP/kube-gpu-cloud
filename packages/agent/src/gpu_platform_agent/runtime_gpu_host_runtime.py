@@ -572,13 +572,24 @@ class OriginalGPUHostRuntime:
         check(profile in TARGET_DRIVERS)
         check(type(issuer) is OriginalGPUAllocationIssuer and issuer.node is node)
         capture = issuer.driver_lifecycle
+        pin_options = {}
+        if self.link_pin_directory is not None:
+            check(self.boundary is not None and self.boundary.link_pin_port is not None)
+            check(self.boundary.link_pin_port.directory == self.link_pin_directory)
+            check(self.boundary.link_pin_port.directory_pin == self.link_pin_directory_pin)
+            pin_options["trace_pin_port"] = self.boundary.link_pin_port
         if capture is None:
             capture = OriginalTargetDriverLifecycle(
-                node, threaded=True, **({"profile": profile} if profile == V2 else {})
+                node,
+                threaded=True,
+                **({"profile": profile} if profile == V2 else {}),
+                **pin_options,
             )
         check(type(capture) is OriginalTargetDriverLifecycle and capture.issuer is issuer)
         check(capture.threaded and not capture.closed and not capture.failed)
         check(capture.profile == profile)
+        if pin_options:
+            check(capture.trace_pin_port is pin_options["trace_pin_port"])
         capture._current()
         return capture
 

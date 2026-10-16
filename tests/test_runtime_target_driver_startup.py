@@ -165,3 +165,64 @@ def test_official_prepare_before_grant_retains_one_capture_no_native_or_refund(
     assert bool(state.get("gpu_allocation_open")) == (fault != "start")
     assert bool(s.owner.gpu_claims) == (fault != "start")
     assert s.owner.gpu_driver_captures[s.node.target_sha256] is capture
+
+
+@pytest.mark.parametrize("fault", [None, "directory", "inode", "missing", "slot-loss"])
+def test_configured_original_root_pin_destination_supplied_not_RPC_selected(
+    native, monkeypatch, fault
+):
+    from gpu_platform_agent.runtime_gpu_host_runtime import OriginalGPUHostRuntime
+
+    # Complete existing TEST setup once, then isolate startup provider selection.
+    # This does NOT claim actual bpffs/S1; the signed S1 integration has separate tests.
+    fixture.invoke(native)
+    node = native.s.node
+    issuer = node.handler.authority.gpu_allocation_issuer
+    runtime = object.__new__(OriginalGPUHostRuntime)
+    runtime._local = lambda: None
+    runtime.link_pin_directory = "/TEST-existing-private-bpffs"
+    runtime.link_pin_directory_pin = object()
+    root = SimpleNamespace(
+        directory=runtime.link_pin_directory, directory_pin=runtime.link_pin_directory_pin
+    )
+    runtime.boundary = SimpleNamespace(link_pin_port=root)
+    frame = object.__new__(execution.OriginalGPUHostExecution)
+    frame.runtime, frame.value = runtime, {"target_driver_observation": V2}
+    frame._local = lambda: None
+    runtime.execution = frame
+    seen = []
+
+    class Capture:
+        def __init__(self, supplied, *, threaded, profile, trace_pin_port):
+            assert supplied is node and threaded and profile == V2
+            assert trace_pin_port is root
+            self.issuer, self.profile = issuer, profile
+            self.trace_pin_port = root
+            self.threaded, self.closed, self.failed = True, False, False
+            issuer.driver_lifecycle = self
+            seen.append(self)
+
+        def _current(self):
+            pass
+
+    monkeypatch.setattr(driver, "OriginalTargetDriverLifecycle", Capture)
+    issuer.driver_lifecycle = None  # TEST before constructing this isolated selector.
+    if fault == "directory":
+        root.directory += "-changed"
+    elif fault == "inode":
+        root.directory_pin = object()
+    elif fault == "missing":
+        runtime.boundary.link_pin_port = None
+    if fault in {"directory", "inode", "missing"}:
+        with pytest.raises(ValueError):
+            runtime._prepare_driver_lifecycle(node, issuer)
+        assert not seen
+    else:
+        capture = runtime._prepare_driver_lifecycle(node, issuer)
+        if fault == "slot-loss":
+            capture.trace_pin_port = object()
+            with pytest.raises(ValueError):
+                runtime._prepare_driver_lifecycle(node, issuer)
+        else:
+            assert runtime._prepare_driver_lifecycle(node, issuer) is capture
+        assert len(seen) == 1

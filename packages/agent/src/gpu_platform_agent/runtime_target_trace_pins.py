@@ -37,130 +37,17 @@ def check(value):
         raise ValueError("OriginalTargetTracePinsRejected")
 
 
-def _roles(release):
-    kinds = ["destroy-return", "destroy-entry"]
-    if release:
-        kinds += ["deferred-return", "deferred-entry"]
-    kinds += ["create-return", "create-entry"]
-    return ["map-state", "map-threads", "map-objects"] + [
-        category + "-" + kind for kind in kinds for category in ("program", "link")
-    ]
-
-
 def _validate(declaration):
-    shape(declaration, "profile boot_id namespace cgroup_id ancestor_level release objects")
-    check(declaration["profile"] == PROFILE and type(declaration["release"]) is bool)
-    uuid(declaration["boot_id"])
-    for key in ("namespace", "cgroup_id", "ancestor_level"):
-        check(type(declaration[key]) is int and 0 < declaration[key] < 2**63)
-    check(declaration["ancestor_level"] <= 32)
-    objects = declaration["objects"]
-    expected = [
-        scope + "/" + role
-        for scope in ("RM", "UVM")
-        for role in _roles(scope == "UVM" and declaration["release"])
-    ]
+    from gpu_platform_evidence.runtime_target_trace_pins import _validate as validate
+
+    validate(declaration)
     check(
-        type(objects) is list
-        and all(type(row) is dict for row in objects)
-        and [row.get("role") for row in objects] == expected
-    )
-    ids = {"map": set(), "program": set(), "link": set()}
-    for row in objects:
-        shape(row, "role object")
-        info = row["object"]
-        category = row["role"].split("/")[1].split("-")[0]
-        shape(
-            info,
-            {
-                "map": "kind id type key_size value_size max_entries flags",
-                "program": "kind id type tag uid map_ids recursion_missed",
-                "link": "kind id type program_id probe_type name cookie probe_missed",
-            }[category],
+        all(
+            r["object"]["uid"] == os.getuid()
+            for r in declaration["objects"]
+            if r["object"]["kind"] == "program"
         )
-        check(info["kind"] == category and type(info["id"]) is int and 0 < info["id"] < 2**32)
-        check(info["id"] not in ids[category])
-        ids[category].add(info["id"])
-        check(type(info["type"]) is int)
-        if category == "map":
-            check(info["type"] in {1, 2} and info["flags"] == 0)
-            check(
-                all(
-                    type(info[k]) is int and 0 < info[k] <= 1024
-                    for k in ("key_size", "value_size", "max_entries")
-                )
-            )
-        elif category == "program":
-            check(
-                info["type"] == 2 and info["uid"] == os.getuid() and info["recursion_missed"] == 0
-            )
-            check(
-                type(info["tag"]) is str
-                and len(info["tag"]) == 16
-                and all(x in "0123456789abcdef" for x in info["tag"])
-            )
-            check(
-                type(info["map_ids"]) is list
-                and 1 <= len(info["map_ids"]) <= 3
-                and info["map_ids"] == sorted(set(info["map_ids"]))
-            )
-        else:
-            check(info["type"] == 7 and info["probe_missed"] == 0 and info["probe_type"] in {3, 4})
-            check(type(info["cookie"]) is int and 1 <= info["cookie"] <= 6)
-            check(
-                info["name"]
-                in {
-                    "os_alloc_mem",
-                    "os_free_mem",
-                    "uvm_va_space_create",
-                    "uvm_va_space_destroy",
-                    "uvm_release_deferred",
-                }
-            )
-    for scope in ("RM", "UVM"):
-        rows = {
-            r["role"].split("/", 1)[1]: r["object"]
-            for r in objects
-            if r["role"].startswith(scope + "/")
-        }
-        maps = {rows[k]["id"] for k in ("map-state", "map-threads", "map-objects")}
-        extended = scope == "UVM" and declaration["release"]
-        for role, expected in {
-            "map-state": (2, 4, 88 if extended else 64, 1),
-            "map-threads": (1, 16 if extended else 8, 16, 64),
-            "map-objects": (1, 8, 40 if extended else 8, 1024),
-        }.items():
-            info = rows[role]
-            check(
-                tuple(info[k] for k in ("type", "key_size", "value_size", "max_entries"))
-                == expected
-            )
-            check(type(info["flags"]) is int and info["flags"] == 0)
-        for role, info in rows.items():
-            if role.startswith("program-"):
-                check(all(type(x) is int and 0 < x < 2**32 for x in info["map_ids"]))
-                check(
-                    {rows["map-state"]["id"], rows["map-threads"]["id"]}
-                    <= set(info["map_ids"])
-                    <= maps
-                )
-                check(type(info["uid"]) is int and type(info["recursion_missed"]) is int)
-            if role.startswith("link-"):
-                check(info["program_id"] == rows[role.replace("link-", "program-", 1)]["id"])
-                check(type(info["program_id"]) is int and type(info["probe_missed"]) is int)
-                operation, phase = role.removeprefix("link-").split("-")
-                name = (
-                    {"create": "os_alloc_mem", "destroy": "os_free_mem"}
-                    if scope == "RM"
-                    else {
-                        "create": "uvm_va_space_create",
-                        "destroy": "uvm_va_space_destroy",
-                        "deferred": "uvm_release_deferred",
-                    }
-                )[operation]
-                check(
-                    info["name"] == name and info["probe_type"] == (4 if phase == "return" else 3)
-                )
+    )
     return declaration
 
 

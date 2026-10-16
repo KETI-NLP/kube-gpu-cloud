@@ -2,7 +2,9 @@
 
 Only fixed kernel observations run here. The caller retains the ORIGINAL
 creator/authority locks and checks current before/after each observation.
-No callbacks, paths, grants or journal writes enter this mailbox. A dead actor
+No callbacks, grants or journal writes enter this mailbox. Pin custody accepts
+only the typed original-object port. Its per-I/O authorization rendezvous runs
+on the waiting caller under the original locks, never in this FD thread. A dead actor
 is never restarted; cleanup cannot fabricate a planned observation end.
 """
 
@@ -95,8 +97,39 @@ class OriginalTargetTraceActor:
             self.ready.set()
             while len(self.closed) < 2:
                 request = self.mailbox.get()
-                operation, index, done, response = request
+                operation, index, done, response, gates, cancelled = request
                 self._local()
+                if operation in {"describe-pins", "pin-objects"}:
+                    from gpu_platform_agent.runtime_target_trace_pins import OriginalTargetTracePins
+
+                    port, declaration = index
+                    check(type(port) is OriginalTargetTracePins and not self.closed)
+
+                    def authorize(gates=gates, cancelled=cancelled):
+                        check(not cancelled.is_set())
+                        current()
+                        event, answer = threading.Event(), []
+                        gates.put((event, answer))
+                        while not event.wait(0.01):
+                            # An explicit caller-finally signal, NEVER a timeout
+                            # interpreted as permission loss or worker death.
+                            check(not cancelled.is_set())
+                        check(not cancelled.is_set() and len(answer) == 1 and answer[0] is True)
+                        current()
+
+                    authorize()
+                    result = (
+                        port.describe(tuple(self.traces))
+                        if operation == "describe-pins"
+                        else port.pin_objects(
+                            tuple(self.traces), declaration, before_effect=authorize
+                        )
+                    )
+                    authorize()
+                    response.append(result)
+                    done.set()
+                    request = None
+                    continue
                 check(index in {0, 1} and type(index) is int)
                 if operation == "close":
                     self.traces[index].close()  # Never requires new permission/current.
@@ -127,16 +160,60 @@ class OriginalTargetTraceActor:
         self._local()
         check(type(operation) is str and operation in {"state", "coverage", "close"})
         check(type(index) is int and index in {0, 1})
+        return self._exchange(operation, index)
+
+    def pins(self, port, declaration=None, *, before_io):
+        """Fixed kernel work only; permission callback stays on ORIGINAL caller."""
+        from gpu_platform_agent.runtime_target_trace_pins import OriginalTargetTracePins
+
+        check(type(port) is OriginalTargetTracePins and callable(before_io))
+        check(declaration is None or type(declaration) is dict)
+        return self._exchange(
+            "describe-pins" if declaration is None else "pin-objects",
+            (port, declaration),
+            before_io,
+        )
+
+    def _exchange(self, operation, index, before_io=None):
+        self._local()
         with self.lock:
             check(self.attempted and not self.failed and not self.finished.is_set())
             check(self.thread.is_alive())
             done, response = threading.Event(), []
-            self.mailbox.put((operation, index, done, response))
-            # Poll the SAME original thread; never resend or replace on delay.
-            while not done.wait(0.05):
-                check(self.thread.is_alive() or done.is_set())
-            check(not self.failed and len(response) == 1)
-            return response[0]
+            gates, failure, cancelled = queue.Queue(maxsize=1), None, threading.Event()
+            submitted = False
+            try:
+                self.mailbox.put((operation, index, done, response, gates, cancelled))
+                submitted = True
+                # Poll the SAME original thread; never resend or replace on delay.
+                while not done.is_set():
+                    try:
+                        event, answer = gates.get(timeout=0.01)
+                    except queue.Empty:
+                        event = None
+                    except BaseException as exc:
+                        failure = exc
+                        continue
+                    if event is not None:
+                        try:
+                            check(before_io is not None and failure is None)
+                            before_io()  # Never calls actor.call while its mutex is held.
+                            answer.append(True)
+                        except BaseException as exc:
+                            failure = exc
+                            answer.append(False)
+                        finally:
+                            event.set()
+                    check(self.thread.is_alive() or done.is_set())
+                if failure is not None:
+                    raise failure
+                check(not self.failed and len(response) == 1)
+                return response[0]
+            finally:
+                cancelled.set()  # Also covers interruption OUTSIDE permission/wait callbacks.
+                if submitted:
+                    while not done.wait(0.01):
+                        check(self.thread.is_alive() or done.is_set())
 
     def close_trace(self, index):
         self._local()
