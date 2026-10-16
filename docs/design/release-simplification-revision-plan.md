@@ -1,6 +1,12 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
-## v0.663 현재 — false pending 원인 확인·lock 진단 종료
+## v0.664 현재 — 공유 페이지의 마지막 참조 뒤 양성 해제
+
+[설계·실제/LOCAL 경계](rm-shared-system-pages-v0664.md)/[증거](../evidence/rm-shared-system-pages-v0664-2026-10-16.json). 정상 public page wrapper의 같은 opaque 객체 생성/양성 free를 구현했다. 실제 page1은 source root 종료 뒤 pending1, 마지막 shared root 종료 뒤 free1/pending0·오류/누락0·일시45FD 정리다. 원래 OS69/68/pending1·Incomplete를 보존하며 전체 GPU 반환/정산 권위 false다. 관련25파일 **1347 수집/1347 실행/1347 통과·신규100**·경고3종(8 shard 총17회)·실패/오류/skip0·collection/JUnit exact·source1646 전후SHA 일치/기존1641 불변·전체0다. 제품657/Ready4/사용자 TLS/Unknown180·Credit/예약 유지·첫 배포판 미완료다.
+
+다음 **P1-O3/R2:** target의 contiguous/import/export/preexisting/pool/deferred/DMA 지원 경계·같은 원래 signed S1/current/end/fence/완전 FD-VMA를 연결하고 실제 user GPU→기존 중앙 비영 정산/다중노드→같은P2/P3/RC·고정 source 전수를 수용한다. 부분 ALL fallback·host-heap-zero 새 gate·oldGap/Unknown 소급 해제0다.
+
+## v0.663 이력 — false pending 원인 확인·lock 진단 종료
 
 [실제/LOCAL 결과·경계](rm-rwlock-positive-destruction-v0663.md). 원래 OS pending2는 같은 typed lock의 양성 free2와 exact pointer 일치·고정 wrapper binary의 kfree/vfree 경계로 설명됐다. 원문을0으로 덮지 않았고 lock/cache 임의 제외·새 반환 gate도 없다. 기본20SHA/중앙 경로 유지·관련904 수집/실행/통과/new79·전체0·제품657/Unknown180 보존이다. 다음 P1-O3/R2는 실제 GPU target/shared/export/deferred/DMA와 같은 user capture/S1/필수 반환→기존 비영 정산/다중노드·P2/P3/RC다. 자기 lock 진단을 반복하지 않으며 첫 배포판 미완료다.
 

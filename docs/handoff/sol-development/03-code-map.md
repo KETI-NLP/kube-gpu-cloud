@@ -1,6 +1,12 @@
 # 03 — 코드·시험 수정 위치 지도
 
-## v0.663 현재 — typed public lock 이력·private exact-key 비교
+## v0.664 현재 — public page 인자·phase3 관측
+
+[설계](../../design/rm-shared-system-pages-v0664.md)/[증거](../../evidence/rm-shared-system-pages-v0664-2026-10-16.json). generator `rm_system_pages`·새 `runtime_rm_system_pages_trace.RMSystemPagesTrace`·기존 `runtime_rm_shared_probe.probe(observe_system_pages=True)`·새 TEST다. 공개 두 번째 인자 identity만 읽고 원래 NV_STATUS 성공/void free·phase3을 연결한다. 실제 shared page1→마지막 참조 뒤 free1·오류/누락0·원래 OS Incomplete 보존이다. 관련25파일 **1347 수집/1347 실행/1347 통과·신규100**·경고3종(8 shard 총17회)·실패/오류/skip0·collection/JUnit exact·source1646 전후SHA 일치/기존1641 불변·전체0다. 제품657/Unknown180·Credit/예약 보존·첫 배포판 미완료다.
+
+다음 **P1-O3/R2:** target의 contiguous/import/export/preexisting/pool/deferred/DMA 지원 경계·같은 원래 signed S1/current/end/fence/완전 FD-VMA를 연결하고 실제 user GPU→기존 중앙 비영 정산/다중노드→같은P2/P3/RC·고정 source 전수를 수용한다. 부분 ALL fallback·host-heap-zero 새 gate·oldGap/Unknown 소급 해제0다.
+
+## v0.663 이력 — typed public lock 이력·private exact-key 비교
 
 [설계·경계](../../design/rm-rwlock-positive-destruction-v0663.md). generator 명시적 `rm_rwlock`·새 `runtime_rm_rwlock_trace.RMRWLockTrace`/`RMOSRWLockComparison`·TEST다. public64-bit 포인터 반환→같은 free 진입/복귀·transient phase3 보존·주소 재사용 거절·원래 두 map의 exact key 내부 대조다. 기존20 bytecode/S1/ALL/중앙 경로 미변경·actual lock2파괴/OSpending2 일치·compiled kfree/vfree 경계 확인·관련904 통과/new79·전체0이다. 다음 실제 user GPU/필수 target 반환·기존 정산/P2/P3/RC·제품657/Unknown180 보존·첫 배포판 미완료다.
 

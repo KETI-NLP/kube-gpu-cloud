@@ -1,6 +1,12 @@
 # GPT-5.6-Sol High 개발 인계서
 
-## v0.663 현재 — 같은 lock 실제 파괴·compiled 원인 확인
+## v0.664 현재 — 공유 페이지 양성 해제·전체 반환은 별도
+
+[설계](../../design/rm-shared-system-pages-v0664.md)/[증거](../../evidence/rm-shared-system-pages-v0664-2026-10-16.json). source root 종료와 마지막 shared root 종료를 구분했다. 실제 shared page1→마지막 참조 뒤 free1·오류/누락0·원래 OS Incomplete 보존이다. 관련25파일 **1347 수집/1347 실행/1347 통과·신규100**·경고3종(8 shard 총17회)·실패/오류/skip0·collection/JUnit exact·source1646 전후SHA 일치/기존1641 불변·전체0다. 제품657/Unknown180·Credit/예약 보존·첫 배포판 미완료다.
+
+다음 **P1-O3/R2:** target의 contiguous/import/export/preexisting/pool/deferred/DMA 지원 경계·같은 원래 signed S1/current/end/fence/완전 FD-VMA를 연결하고 실제 user GPU→기존 중앙 비영 정산/다중노드→같은P2/P3/RC·고정 source 전수를 수용한다. 부분 ALL fallback·host-heap-zero 새 gate·oldGap/Unknown 소급 해제0다.
+
+## v0.663 이력 — 같은 lock 실제 파괴·compiled 원인 확인
 
 [설계](../../design/rm-rwlock-positive-destruction-v0663.md)/[증거](../../evidence/rm-rwlock-positive-destruction-v0663-2026-10-16.json). typed lock2의 양성 free2와 원래 OS pending2가 exact pointer 일치했고 고정 wrapper의 kfree/vfree 경계 차이를 확인했다. OS 원문/기본20SHA/중앙 경로 유지·관련904 수집/실행/통과/new79·전체0·제품657/Ready4/Unknown180 보존이다. 다음은 같은 lock 진단 반복이 아니라 실제 user GPU/target shared·export·deferred·DMA/필수 반환/기존 비영 정산·다중노드·P2/P3/RC다. 전체 GPU 반환과 첫 배포판은 미완료다.
 

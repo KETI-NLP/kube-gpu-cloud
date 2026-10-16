@@ -11,6 +11,7 @@ import ctypes as c
 import fcntl
 import os
 import stat
+from contextlib import ExitStack
 from pathlib import Path
 from uuid import UUID
 
@@ -147,7 +148,8 @@ def _device(path, minor):
         raise
 
 
-def probe(*, boot_id, gpu_uuid, current):
+def probe(*, boot_id, gpu_uuid, current, observe_system_pages=False):
+    check(type(observe_system_pages) is bool)
     abi()
     check(type(gpu_uuid) is str and gpu_uuid.startswith("GPU-"))
     check(str(UUID(gpu_uuid[4:])) == gpu_uuid[4:])
@@ -198,22 +200,35 @@ def probe(*, boot_id, gpu_uuid, current):
         mode.count, mode.rows[0].index, mode.rows[0].data = 1, 0x2A, BAD
         destination.get(0x1002, 0x20800102, mode)
         check(mode.count == 1 and mode.rows[0].index == 0x2A and mode.rows[0].data in (0, 2))
-        with (
-            TargetTrace(fresh, info.st_ino, level, rm=True) as roots,
-            RMOSBlockTrace(fresh, info.st_ino, level) as blocks,
-        ):
+        page_samples = []
+        with ExitStack() as stack:
+            roots = stack.enter_context(TargetTrace(fresh, info.st_ino, level, rm=True))
+            blocks = stack.enter_context(RMOSBlockTrace(fresh, info.st_ino, level))
+            pages = None
+            if observe_system_pages:
+                from gpu_platform_agent.runtime_rm_system_pages_trace import RMSystemPagesTrace
+
+                pages = stack.enter_context(RMSystemPagesTrace(fresh, info.st_ino, level))
+
+            def page_sample():
+                if pages is not None:
+                    page_samples.append(pages.sample())
+
             source.alloc(0, 0, 0x41, Root())
             source.alloc(source.root, 0x1001, 0x80, Device(0, va_mode=2))
             _allocate(gpu_fd, source.root, fresh)
             _duplicate(fd, source.root, destination.root, fresh)
             before = blocks.sample()
             before_root = roots.state()
+            page_sample()
             _close_once(source)
             shared = blocks.sample()
             shared_root = roots.state()
+            page_sample()
             _close_once(destination)
             after = blocks.sample()
             after_root = roots.state()
+            page_sample()
             # Root free is not the end of its GPU/control-file references.
             # Consume each original FD BEFORE close, including close ambiguity.
             owned, gpu_fd = gpu_fd, None
@@ -222,7 +237,10 @@ def probe(*, boot_id, gpu_uuid, current):
             os.close(owned)
             after_fds = blocks.sample()
             after_fds_root = roots.state()
+            page_sample()
             coverage = dict(root=roots.coverage(), blocks=blocks.coverage())
+            if pages is not None:
+                coverage["system_pages"] = pages.coverage()
             check(all(s["errors"] == 0 for s in (before, shared, after, after_fds)))
             check(before["captured_blocks"] > 0 and shared["pending_blocks"] > 0)
         fresh()
@@ -265,6 +283,13 @@ def probe(*, boot_id, gpu_uuid, current):
         whole_physical_release_verified=False,
         accounting_or_execution_authority=False,
     )
+    if observe_system_pages:
+        report["system_pages"] = dict(
+            samples=page_samples,
+            owned_trace_FDs_closed=pages.closed,
+            stages=["shared", "source_root_free", "last_root_free", "last_FD_close"],
+            whole_physical_release_verified=False,
+        )
     if not complete:
         raise RMSharedProbeIncomplete(report)
     return report

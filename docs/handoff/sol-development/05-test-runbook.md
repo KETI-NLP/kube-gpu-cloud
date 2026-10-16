@@ -1,6 +1,12 @@
 # 05 — 개발·시험·빌드·증거 기록 실행 안내
 
-## v0.663 현재 — typed 파괴/같은 키·관련904 통과
+## v0.664 현재 — 관련 회귀·실제 shared page 구분
+
+[설계](../../design/rm-shared-system-pages-v0664.md)/[증거](../../evidence/rm-shared-system-pages-v0664-2026-10-16.json). 공개 opaque 인자·성공 status·void free·동시/외부 thread·실패/누락/ABA/용량/CFG·28부분 setup·coverage/scope/읽기 경쟁·S1/actor/physical/ALL을 검증한다. 예비230·sandbox1141통과/206 setup error와 최종 host-context 결과를 합산하지 않는다. 실제 shared page1→마지막 참조 뒤 free1·오류/누락0·원래 OS Incomplete 보존이다. 관련25파일 **1347 수집/1347 실행/1347 통과·신규100**·경고3종(8 shard 총17회)·실패/오류/skip0·collection/JUnit exact·source1646 전후SHA 일치/기존1641 불변·전체0다. 제품657/Unknown180·Credit/예약 보존·첫 배포판 미완료다.
+
+다음 **P1-O3/R2:** target의 contiguous/import/export/preexisting/pool/deferred/DMA 지원 경계·같은 원래 signed S1/current/end/fence/완전 FD-VMA를 연결하고 실제 user GPU→기존 중앙 비영 정산/다중노드→같은P2/P3/RC·고정 source 전수를 수용한다. 부분 ALL fallback·host-heap-zero 새 gate·oldGap/Unknown 소급 해제0다.
+
+## v0.663 이력 — typed 파괴/같은 키·관련904 통과
 
 [실행·경계](../../design/rm-rwlock-positive-destruction-v0663.md)/[증거](../../evidence/rm-rwlock-positive-destruction-v0663-2026-10-16.json). 관련12파일904 수집/실행/통과/new79·경고2·실패/오류/skip0·collection/JUnit exact·source1644 전후SHA 일치/기존1641 불변·전체0다. 기존20SHA·public64-bit 반환/null/void free·thread·중복/재사용/누락·28부분 setup·원래 map 읽기/철회/경쟁·다른 키/같은 count 거절을 검증했다. TEST와 actual lock2 양성 파괴·exact pointer 일치/누락0·고정 binary 대조는 분리한다. 다음 실제 user GPU/필수 target 반환·기존 정산/P2/P3/RC다.
 

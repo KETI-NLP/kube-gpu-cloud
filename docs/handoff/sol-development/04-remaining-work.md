@@ -1,6 +1,12 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
-## v0.663 현재 — P1-O3/R2: RW-lock 진단 완료·실제 GPU target/필수 반환
+## v0.664 현재 — P1-O3/R2: shared page 양성 해제·전체 target 미완료
+
+[설계](../../design/rm-shared-system-pages-v0664.md)/[증거](../../evidence/rm-shared-system-pages-v0664-2026-10-16.json). 같은 객체1은 첫 root 후 보존·마지막 shared root 후 양성 free1이다. OS 미완료/원래 Gap을 보존하며 이 component를 전체 반환으로 승격하지 않는다. 실제 shared page1→마지막 참조 뒤 free1·오류/누락0·원래 OS Incomplete 보존이다. 관련25파일 **1347 수집/1347 실행/1347 통과·신규100**·경고3종(8 shard 총17회)·실패/오류/skip0·collection/JUnit exact·source1646 전후SHA 일치/기존1641 불변·전체0다. 제품657/Unknown180·Credit/예약 보존·첫 배포판 미완료다.
+
+다음 **P1-O3/R2:** target의 contiguous/import/export/preexisting/pool/deferred/DMA 지원 경계·같은 원래 signed S1/current/end/fence/완전 FD-VMA를 연결하고 실제 user GPU→기존 중앙 비영 정산/다중노드→같은P2/P3/RC·고정 source 전수를 수용한다. 부분 ALL fallback·host-heap-zero 새 gate·oldGap/Unknown 소급 해제0다.
+
+## v0.663 이력 — P1-O3/R2: RW-lock 진단 완료·실제 GPU target/필수 반환
 
 [실제/LOCAL 결과](../../design/rm-rwlock-positive-destruction-v0663.md)/[증거](../../evidence/rm-rwlock-positive-destruction-v0663-2026-10-16.json). 같은 RW-lock2의 양성 free2·원래 OSpending2 exact pointer 일치와 compiled kfree/vfree 경계 차이를 확인했다. 이 자기 진단을 idle/종료 대기로 반복하지 않는다. 다음은 실제 GPU target/shared/export/preexisting/pool/deferred/DMA·지원 build 관측 경계와 같은 user grant 전 capture/GPU/S1/raw/archive/headACK/current·독립 end/fence/완전 FD-VMA→기존 중앙 비영 정산/다중노드·같은P2/P3/RC·고정 source 전수다. lock 진단/부분 ALL을 전체 반환 권위로 승격하지 않는다. 관련904 수집/실행/통과/new79·전체0·제품657/Unknown180 보존·첫 배포판 미완료다.
 

@@ -240,7 +240,10 @@ def test_sample_redacts_private_address_and_preserves_non_authority(monkeypatch,
         "current",
     ],
 )
-def test_whole_own_probe_partial_failure_closes_each_root_and_fd_once(monkeypatch, fault):
+@pytest.mark.parametrize("observe", [False, True])
+def test_whole_own_probe_partial_failure_closes_each_root_and_fd_once(monkeypatch, fault, observe):
+    from gpu_platform_agent import runtime_rm_system_pages_trace as pages
+
     sessions = []
     closed = []
     freed = []
@@ -340,6 +343,7 @@ def test_whole_own_probe_partial_failure_closes_each_root_and_fd_once(monkeypatc
     monkeypatch.setattr(m, "_Session", Session)
     monkeypatch.setattr(m, "TargetTrace", Trace)
     monkeypatch.setattr(m, "RMOSBlockTrace", Trace)
+    monkeypatch.setattr(pages, "RMSystemPagesTrace", Trace)
     monkeypatch.setattr(m, "_context", lambda *a, **kw: (lambda: step("current"), 41, 41))
     monkeypatch.setattr(m, "_compiled_profile", lambda f: dict(TEST=True))
     monkeypatch.setattr(m, "_loaded_profile", lambda f: None)
@@ -353,6 +357,7 @@ def test_whole_own_probe_partial_failure_closes_each_root_and_fd_once(monkeypatc
             boot_id="TEST",
             gpu_uuid="GPU-217a6f07-bd96-2280-dd89-46bf9f274bab",
             current=lambda: None,
+            observe_system_pages=observe,
         )
         assert result["owned_trace_FDs_closed"]
         assert (
@@ -362,12 +367,19 @@ def test_whole_own_probe_partial_failure_closes_each_root_and_fd_once(monkeypatc
         assert result["after_source_root_free"]["pending_blocks"] == 2
         assert result["after_last_root_free"]["pending_blocks"] == 1
         assert result["after_last_FD_close"]["pending_blocks"] == 0 and result["component_balanced"]
+        if observe:
+            assert len(result["system_pages"]["samples"]) == 4
+            assert result["system_pages"]["owned_trace_FDs_closed"]
+            assert not result["system_pages"]["whole_physical_release_verified"]
+        else:
+            assert "system_pages" not in result
     elif fault == "pending":
         with pytest.raises(m.RMSharedProbeIncomplete) as error:
             m.probe(
                 boot_id="TEST",
                 gpu_uuid="GPU-217a6f07-bd96-2280-dd89-46bf9f274bab",
                 current=lambda: None,
+                observe_system_pages=observe,
             )
         assert not error.value.report["component_balanced"]
         assert error.value.report["after_last_FD_close"]["pending_blocks"] == 1
@@ -378,6 +390,7 @@ def test_whole_own_probe_partial_failure_closes_each_root_and_fd_once(monkeypatc
                 boot_id="TEST",
                 gpu_uuid="GPU-217a6f07-bd96-2280-dd89-46bf9f274bab",
                 current=lambda: None,
+                observe_system_pages=observe,
             )
     assert len(freed) == len(set(freed)) and all(s.root == 0 for s in sessions)
     assert closed == ([] if fault == "current" else [18, 17])

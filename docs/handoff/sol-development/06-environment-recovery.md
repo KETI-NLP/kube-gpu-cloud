@@ -1,6 +1,12 @@
 # 06 — 환경·보존·실제 시험·장애 복구 인계
 
-## v0.663 현재 — 같은 승인 public wrapper·원래 FD 정리
+## v0.664 현재 — 같은 승인 helper·공유 페이지 관측
+
+[설계](../../design/rm-shared-system-pages-v0664.md)/[증거](../../evidence/rm-shared-system-pages-v0664-2026-10-16.json). 같은 helper/boot/ROroot/current/Ready4·고정 module와 정상 ftrace2를 대조했다. 자기 root2/16KiB NO_MAP/duplicate1에 page15FD를 더해45FD/12hook을 사용·정리했다. 새 host파일/Pod/RBAC/mount/OS/제품/DB 변경0·GPU VA/channel/mmap/연산/export/reset0다. 실제 shared page1→마지막 참조 뒤 free1·오류/누락0·원래 OS Incomplete 보존이다. 관련25파일 **1347 수집/1347 실행/1347 통과·신규100**·경고3종(8 shard 총17회)·실패/오류/skip0·collection/JUnit exact·source1646 전후SHA 일치/기존1641 불변·전체0다. 제품657/Unknown180·Credit/예약 보존·첫 배포판 미완료다.
+
+다음 **P1-O3/R2:** target의 contiguous/import/export/preexisting/pool/deferred/DMA 지원 경계·같은 원래 signed S1/current/end/fence/완전 FD-VMA를 연결하고 실제 user GPU→기존 중앙 비영 정산/다중노드→같은P2/P3/RC·고정 source 전수를 수용한다. 부분 ALL fallback·host-heap-zero 새 gate·oldGap/Unknown 소급 해제0다.
+
+## v0.663 이력 — 같은 승인 public wrapper·원래 FD 정리
 
 [실제 영향·원문·경계](../../design/rm-rwlock-positive-destruction-v0663.md)/[증거](../../evidence/rm-rwlock-positive-destruction-v0663-2026-10-16.json). 같은 helper/boot/ROroot/현재 권한·자기 child/root/sysmem 범위에서 typed15FD를 더해 일시60FD를 사용/정리했다. 같은 lock2 파괴/OSpending2 exact pointer 일치·주소 비출력·고정 module/tool 원래 FD의 RO binary 대조다. 새 host파일/Pod/RBAC/mount/상주 observer/OS/제품/DB SQL 변경0·제품657/Ready4/Unknown180 보존·관련904 통과/new79·전체0·첫 배포판 미완료다. 자기 lock 진단은 종료하고 실제 user GPU/필수 target 반환·기존 정산/P2/P3/RC로 이어간다.
 

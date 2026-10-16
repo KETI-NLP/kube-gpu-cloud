@@ -28,6 +28,7 @@ def instructions(
     rm_block_sizes=False,
     rm_block_callers=False,
     rm_rwlock=False,
+    rm_system_pages=False,
 ):
     check(all(type(v) is int and 0 <= v < 2**31 for v in (state_fd, threads_fd, objects_fd)))
     check(type(group_id) is int and 0 < group_id < 2**63)
@@ -46,6 +47,18 @@ def instructions(
             and not rm_block_callers
         )
     )
+    check(
+        type(rm_system_pages) is bool
+        and (
+            not rm_system_pages
+            or rm
+            and not all_rm_blocks
+            and not rm_block_sizes
+            and not rm_block_callers
+            and not rm_rwlock
+        )
+    )
+    typed = rm_rwlock or rm_system_pages
     create = kind.startswith("create")
     p = _Program()
     e, b = p.emit, p.branch
@@ -76,7 +89,7 @@ def instructions(
         e(0x7B, dst=9, src=1, off=8)
         if create:
             if rm:
-                if all_rm_blocks or rm_rwlock:
+                if all_rm_blocks or typed:
                     b(0x05, "error")  # Nested selected outputs cannot share one frame.
                 else:
                     e(0x79, dst=1, src=6, off=8)
@@ -90,7 +103,7 @@ def instructions(
             p.address(2, -16)
             e(0x85, imm=1)
             b(0x55, "error", dst=0, imm=0)  # nested selected free cannot be skipped
-        if not create or rm and not all_rm_blocks and not rm_rwlock:
+        if not create or rm and not all_rm_blocks and not typed:
             b(0x05, "exit")
         p.label("new-frame")
         if create:
@@ -99,13 +112,15 @@ def instructions(
             e(0x18, dst=1, imm=(group_id & 0xFFFFFFFF) - (2**32 if group_id & 2**31 else 0))
             e(0, imm=group_id >> 32)
             b(0x5D, "exit", dst=0, src=1)
-            if rm and not all_rm_blocks and not rm_rwlock:
+            if rm and not all_rm_blocks and not typed:
                 e(0x79, dst=1, src=6, off=8)
                 b(0x55, "exit", dst=1, imm=OBJECT_BYTES)
             if rm_rwlock:
                 e(0xB7, dst=8, imm=1)  # no input arguments: only a selected entry marker
             else:
-                e(0x79, dst=8, src=6, off=0 if rm else 8)
+                # Public nv_alloc_system_pages(nv_state_t *, nv_alloc_t *).
+                # The opaque second argument is identity only: NEVER dereference.
+                e(0x79, dst=8, src=6, off=0 if rm and not rm_system_pages else 8)
             b(0x15, "error", dst=8, imm=0)
         else:
             e(0x79, dst=8, src=6, off=0)
@@ -160,6 +175,9 @@ def instructions(
         if create:
             if rm_rwlock:
                 e(0x79, dst=8, src=6, off=0)  # public void* os_alloc_rwlock return
+            elif rm_system_pages:
+                e(0x61, dst=1, src=6, off=0)  # NV_STATUS, not a pointer return
+                b(0x55, "error", dst=1, imm=0)
             else:
                 e(0x61, dst=1, src=6, off=0)
                 b(0x55, "error", dst=1, imm=0)
@@ -195,7 +213,7 @@ def instructions(
             e(0x7B, dst=10, src=8, off=-16)
             p.map(objects_fd)
             p.address(2, -16)
-            if rm_rwlock:
+            if typed:
                 e(0x85, imm=1)
                 b(0x15, "error", dst=0, imm=0)
                 e(0x79, dst=1, src=0, off=0)
