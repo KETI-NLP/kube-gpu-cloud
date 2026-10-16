@@ -253,6 +253,7 @@ def test_whole_own_probe_partial_failure_closes_each_root_and_fd_once(
     importer_last=False,
     recipient_exit=None,
     recipient_import_sources=None,
+    observe_os_failures=False,
 ):
     from gpu_platform_agent import runtime_rm_dma_map_trace as dma_module
     from gpu_platform_agent import runtime_rm_dmabuf_import as import_module
@@ -260,6 +261,7 @@ def test_whole_own_probe_partial_failure_closes_each_root_and_fd_once(
     from gpu_platform_agent import runtime_rm_dmabuf_recipient as recipient_module
     from gpu_platform_agent import runtime_rm_dmabuf_references as dmabuf_module
     from gpu_platform_agent import runtime_rm_export_references as reference_module
+    from gpu_platform_agent import runtime_rm_os_error_trace as error_module
     from gpu_platform_agent import runtime_rm_system_pages_trace as pages
 
     has_references = references or dmabuf
@@ -354,6 +356,10 @@ def test_whole_own_probe_partial_failure_closes_each_root_and_fd_once(
             step("import-sample")
             return dict(TEST=True, exporter_or_peer_or_whole_return_verified=False)
 
+        def failures(self):
+            step("os-error-sites")
+            return dict(TEST=True, physical_release_or_accounting_or_execution_authority=False)
+
     class Path:
         def __init__(self, path):
             self.path = path
@@ -381,6 +387,7 @@ def test_whole_own_probe_partial_failure_closes_each_root_and_fd_once(
     monkeypatch.setattr(m, "_Session", Session)
     monkeypatch.setattr(m, "TargetTrace", Trace)
     monkeypatch.setattr(m, "RMOSBlockTrace", Trace)
+    monkeypatch.setattr(error_module, "RMOSErrorTrace", Trace)
     monkeypatch.setattr(pages, "RMSystemPagesTrace", Trace)
     monkeypatch.setattr(pages, "RMContiguousPagesTrace", Trace)
     monkeypatch.setattr(dma_module, "RMDMAMapTrace", Trace)
@@ -506,6 +513,7 @@ def test_whole_own_probe_partial_failure_closes_each_root_and_fd_once(
             importer_last=importer_last,
             recipient_exit=recipient_exit,
             recipient_import_sources=recipient_import_sources,
+            observe_os_failures=observe_os_failures,
         )
         assert result["owned_trace_FDs_closed"]
         assert (
@@ -565,6 +573,7 @@ def test_whole_own_probe_partial_failure_closes_each_root_and_fd_once(
                 importer_last=importer_last,
                 recipient_exit=recipient_exit,
                 recipient_import_sources=recipient_import_sources,
+                observe_os_failures=observe_os_failures,
             )
         assert not error.value.report["component_balanced"]
         assert error.value.report["after_last_FD_close"]["pending_blocks"] == 1
@@ -585,6 +594,7 @@ def test_whole_own_probe_partial_failure_closes_each_root_and_fd_once(
                 importer_last=importer_last,
                 recipient_exit=recipient_exit,
                 recipient_import_sources=recipient_import_sources,
+                observe_os_failures=observe_os_failures,
             )
     assert len(freed) == len(set(freed)) and all(s.root == 0 for s in sessions)
     assert closed == ([] if fault == "current" else [18, 17])

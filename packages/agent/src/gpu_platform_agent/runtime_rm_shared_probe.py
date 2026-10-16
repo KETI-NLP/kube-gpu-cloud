@@ -166,6 +166,7 @@ def probe(
     importer_last=False,
     recipient_exit=None,
     recipient_import_sources=None,
+    observe_os_failures=False,
 ):
     check(
         type(observe_system_pages)
@@ -175,6 +176,7 @@ def probe(
         is type(dmabuf_references)
         is type(import_dmabuf)
         is type(importer_last)
+        is type(observe_os_failures)
         is bool
     )
     check(not (contiguous or observe_dma) or observe_system_pages)
@@ -252,7 +254,12 @@ def probe(
         recipient = None
         with ExitStack() as stack:
             roots = stack.enter_context(TargetTrace(fresh, info.st_ino, level, rm=True))
-            blocks = stack.enter_context(RMOSBlockTrace(fresh, info.st_ino, level))
+            block_factory = RMOSBlockTrace
+            if observe_os_failures:
+                from gpu_platform_agent.runtime_rm_os_error_trace import RMOSErrorTrace
+
+                block_factory = RMOSErrorTrace
+            blocks = stack.enter_context(block_factory(fresh, info.st_ino, level))
             pages = None
             dma = None
             if observe_system_pages:
@@ -371,6 +378,7 @@ def probe(
                 coverage["DMA"] = dma.coverage()
             if import_trace is not None:
                 coverage["DMA_BUF_import"] = import_trace.coverage()
+            os_failures = blocks.failures() if observe_os_failures else None
             check(all(s["errors"] == 0 for s in (before, shared, after, after_fds)))
             check(all(row["OS"]["errors"] == 0 for row in reference_samples))
             check(before["captured_blocks"] > 0 and shared["pending_blocks"] > 0)
@@ -454,6 +462,8 @@ def probe(
         )
     if recipient is not None:
         report["DMA_BUF_recipient"] = recipient.report()
+    if observe_os_failures:
+        report["OS_error_sites"] = os_failures
     if recipient_import_sources is not None:
         report["DMA_BUF_child_import"] = dict(
             samples=import_samples,

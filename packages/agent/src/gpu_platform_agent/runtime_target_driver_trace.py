@@ -31,6 +31,7 @@ def instructions(
     rm_system_pages=False,
     rm_dma=False,
     rm_dmabuf_import=False,
+    rm_error_sites_fd=None,
 ):
     check(all(type(v) is int and 0 <= v < 2**31 for v in (state_fd, threads_fd, objects_fd)))
     check(type(group_id) is int and 0 < group_id < 2**63)
@@ -88,9 +89,32 @@ def instructions(
         )
     )
     typed = rm_rwlock or rm_system_pages or rm_dma or rm_dmabuf_import
+    check(
+        rm_error_sites_fd is None
+        or type(rm_error_sites_fd) is int
+        and 0 <= rm_error_sites_fd < 2**31
+        and rm_error_sites_fd not in {state_fd, threads_fd, objects_fd}
+        and rm
+        and all_rm_blocks
+        and not any((rm_block_sizes, rm_block_callers, typed))
+    )
     create = kind.startswith("create")
-    p = _Program()
+    if rm_error_sites_fd is None:
+        p = _Program()
+    else:
+        from gpu_platform_agent.runtime_rm_os_error_program import _ErrorProgram
+
+        p = _ErrorProgram(rm_error_sites_fd, kind, objects_fd)
     e, b = p.emit, p.branch
+
+    def fail(op, reason, *, dst=0, src=0, imm=0, status=False, helper_errno=False):
+        if rm_error_sites_fd is None:
+            b(op, "error", dst=dst, src=src, imm=imm)
+        else:
+            p.failure(
+                op, reason, dst=dst, src=src, imm=imm, status=status, helper_errno=helper_errno
+            )
+
     e(0xBF, dst=6, src=1)
     e(0x62, dst=10, off=-4, imm=0)
     p.map(state_fd)
@@ -113,13 +137,13 @@ def instructions(
         # Existing outer selected frame must also count foreign nested calls.
         b(0x15, "new-frame", dst=9, imm=0)
         e(0x79, dst=1, src=9, off=8)
-        b(0x35, "error", dst=1, imm=8)
+        fail(0x35, "depth_limit", dst=1, imm=8)
         e(0x07, dst=1, imm=1)
         e(0x7B, dst=9, src=1, off=8)
         if create:
             if rm:
                 if all_rm_blocks or typed:
-                    b(0x05, "error")  # Nested selected outputs cannot share one frame.
+                    fail(0x05, "nested_create")  # No shared nested output frame.
                 else:
                     e(0x79, dst=1, src=6, off=8)
                     b(0x15, "error", dst=1, imm=OBJECT_BYTES)
@@ -141,7 +165,7 @@ def instructions(
             p.map(objects_fd)
             p.address(2, -16)
             e(0x85, imm=1)
-            b(0x55, "error", dst=0, imm=0)  # nested selected free cannot be skipped
+            fail(0x55, "nested_tracked_free", dst=0, imm=0)
         if not create or rm and not all_rm_blocks and not typed:
             b(0x05, "exit")
         p.label("new-frame")
@@ -169,7 +193,7 @@ def instructions(
                     if rm and not rm_system_pages
                     else 8,
                 )
-            b(0x15, "error", dst=8, imm=0)
+            fail(0x15, "null_argument", dst=8, imm=0)
         else:
             if rm_dma:
                 e(0x79, dst=3, src=6, off=24)  # public unmap input, not a private field
@@ -188,7 +212,7 @@ def instructions(
             e(0x85, imm=1)
             b(0x15, "exit", dst=0, imm=0)
             e(0x79, dst=1, src=0, off=0)
-            b(0x55, "error", dst=1, imm=1)
+            fail(0x55, "unexpected_free_phase", dst=1, imm=1)
             if rm_dma:
                 # The same mapping must be unmapped on its ORIGINAL device/count.
                 e(0x79, dst=1, src=0, off=8)
@@ -259,12 +283,12 @@ def instructions(
         p.address(3, frame)  # [public output** or selected block*, depth, optional size]
         e(0xB7, dst=4, imm=1)
         e(0x85, imm=2)
-        b(0x55, "error", dst=0, imm=0)
+        fail(0x55, "thread_insert", dst=0, imm=0)
         p.increment(16 if create else 32)
     else:
         b(0x15, "exit", dst=9, imm=0)
         e(0x79, dst=1, src=9, off=8)
-        b(0x15, "error", dst=1, imm=0)
+        fail(0x15, "zero_return_depth", dst=1, imm=0)
         b(0x15, "selected-return", dst=1, imm=1)
         e(0x07, dst=1, imm=-1)
         e(0x7B, dst=9, src=1, off=8)
@@ -276,21 +300,21 @@ def instructions(
                 e(0x79, dst=8, src=6, off=0)  # public void* os_alloc_rwlock return
             elif rm_system_pages:
                 e(0x61, dst=1, src=6, off=0)  # NV_STATUS, not a pointer return
-                b(0x55, "error", dst=1, imm=0)
+                fail(0x55, "allocation_status_nonzero", dst=1, imm=0, status=True)
             else:
                 e(0x61, dst=1, src=6, off=0)
-                b(0x55, "error", dst=1, imm=0)
+                fail(0x55, "allocation_status_nonzero", dst=1, imm=0, status=True)
                 e(0xBF, dst=3, src=8)
                 e(0x7A, dst=10, off=-16, imm=0)
                 p.address(1, -16)
                 e(0xB7, dst=2, imm=8)
                 e(0x85, imm=113)
-                b(0x55, "error", dst=0, imm=0)
+                fail(0x55, "output_read", dst=0, imm=0)
                 e(0x79, dst=8, src=10, off=-16)
-            b(0x15, "error", dst=8, imm=0)
+            fail(0x15, "null_created_object", dst=8, imm=0)
             # Reject capacity over the WHOLE capture, even if old blocks freed.
             e(0x79, dst=1, src=7, off=24)
-            b(0x35, "error", dst=1, imm=LIMIT)
+            fail(0x35, "capture_limit", dst=1, imm=LIMIT)
             e(0x7B, dst=10, src=8, off=-16)
             value = (
                 -128
@@ -324,7 +348,7 @@ def instructions(
             p.address(3, value)
             e(0xB7, dst=4, imm=1)
             e(0x85, imm=2)  # duplicate/ABA while old free is pending rejects
-            b(0x55, "error", dst=0, imm=0)
+            fail(0x55, "object_insert", dst=0, imm=0, helper_errno=True)
             p.increment(8)  # captured count, NEVER a pointer
         else:
             if rm_dma:
@@ -341,14 +365,14 @@ def instructions(
                 e(0x7A, dst=0, off=0, imm=3)  # positive typed free RETURN, not absence
             else:
                 e(0x85, imm=3)
-                b(0x55, "error", dst=0, imm=0)
+                fail(0x55, "object_delete", dst=0, imm=0)
             e(0x85, imm=14)
             e(0x7B, dst=7, src=0, off=56)  # metadata only, no object address
         p.increment(24 if create else 40)
         p.map(threads_fd)
         p.address(2, -8)
         e(0x85, imm=3)
-        b(0x55, "error", dst=0, imm=0)
+        fail(0x55, "thread_delete", dst=0, imm=0)
     b(0x05, "exit")
     return p.finish()
 

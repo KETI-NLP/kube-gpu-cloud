@@ -64,6 +64,8 @@ class VM(BaseVM):
                 regs[dst] = imm & mask
             elif op == 0x07:
                 regs[dst] = (regs[dst] + imm) & mask
+            elif op == 0x87:
+                regs[dst] = (-regs[dst]) & mask
             elif op == 0x4F:
                 regs[dst] |= regs[src]
             elif op in {0x62, 0x7A}:
@@ -73,8 +75,16 @@ class VM(BaseVM):
             elif op == 0x7B:
                 self.put(regs[dst] + off, regs[src])
             elif op == 0xDB:
-                assert regs[dst] == 0x2000 and off in {8, 16, 24, 32, 40, 48}
-                self.put(regs[dst] + off, (self.get(regs[dst] + off) + regs[src]) & mask)
+                if regs[dst] == 0x2000:
+                    assert imm == 0 and off in {8, 16, 24, 32, 40, 48}
+                else:
+                    assert hasattr(self, "diagnostics") and regs[dst] in self.diagnostics.values()
+                    assert (off, imm) in {(0, 0), (8, 0x40), (16, 0x40)}
+                value = self.get(regs[dst] + off)
+                self.put(
+                    regs[dst] + off,
+                    (value | regs[src]) if imm == 0x40 else (value + regs[src]) & mask,
+                )
             elif op in {0x05, 0x15, 0x55, 0x5D, 0x35}:
                 if (
                     op == 0x05
@@ -103,7 +113,11 @@ class VM(BaseVM):
                         self.put(regs[2] + i * 8, frame)
                     result = -22 if getattr(self, "stack_error", False) else len(frames) * 8
                 elif imm == 1:
-                    if regs[1] == 17:
+                    if regs[1] == 20 and hasattr(self, "diagnostics"):
+                        slot = self.get(regs[2], 4)
+                        assert slot in self.diagnostics
+                        result = 0 if self.missing_diagnostic else self.diagnostics[slot]
+                    elif regs[1] == 17:
                         assert self.get(regs[2], 4) == 0
                         result = 0 if self.missing else 0x2000
                     else:
@@ -115,7 +129,9 @@ class VM(BaseVM):
                     table = self.threads if regs[1] == 18 else self.objects
                     key = self.get(regs[2])
                     size = self.THREAD_BYTES if regs[1] == 18 else self.OBJECT_BYTES
-                    if key in table or (self.full if regs[1] == 18 else self.object_full):
+                    if key in table:
+                        result = -17  # Linux BPF_NOEXIST: EEXIST, distinct from ENOMEM.
+                    elif self.full if regs[1] == 18 else self.object_full:
                         result = -12
                     else:
                         address = self.next_address
