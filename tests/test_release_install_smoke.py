@@ -7,6 +7,7 @@ import tomllib
 from pathlib import Path
 
 import pytest
+from gpu_platform.entrypoints.release_install_probe import RUNTIME_MODULES
 
 from scripts.verify_release_install import (
     ENTRY_POINTS,
@@ -32,7 +33,15 @@ def fixture():
         for package, module in MODULES.items()
     }
     entry_points = {package: sorted(entries) for package, entries in ENTRY_POINTS.items()}
-    probe = {"packages": packages, "entry_points": entry_points, "dependencies": {}}
+    probe = {
+        "packages": packages,
+        "entry_points": entry_points,
+        "dependencies": {},
+        "runtime_imports": {
+            name: {"module_file": name.replace(".", "/") + ".py", "sha256": "a" * 64}
+            for name in RUNTIME_MODULES
+        },
+    }
     manifest = {"packages": {package: "a" * 64 for package in MODULES}}
     return probe, manifest
 

@@ -27,6 +27,7 @@ from gpu_platform.entrypoints.release_install_probe import (
 from gpu_platform.entrypoints.release_install_probe import (
     MODULES,
     PROBE,
+    RUNTIME_MODULES,
     RUNTIME_PROBE,
 )
 from gpu_platform.entrypoints.release_install_probe import (
@@ -81,6 +82,28 @@ def _runtime_payload(wheel_dir, project_root):
     if not payload or payload != source:
         raise ValueError("release runtime wheels differ from current source")
     return payload
+
+
+def _validate_runtime_wheel_imports(probe, wheel_dir):
+    """Actual imported bytes must match the SAME bounded product wheel set."""
+    expected = {name.replace(".", "/") + ".py" for name in RUNTIME_MODULES}
+    hashes = {}
+    for path in sorted(Path(wheel_dir).glob("*.whl")):
+        with zipfile.ZipFile(path) as archive:
+            for item in archive.infolist():
+                if item.filename not in expected:
+                    continue
+                if (
+                    item.filename in hashes
+                    or item.is_dir()
+                    or item.file_size > MAX_OUTPUT
+                    or stat.S_IFMT(item.external_attr >> 16) not in {0, stat.S_IFREG}
+                ):
+                    raise ValueError("invalid release runtime module wheel payload")
+                hashes[item.filename] = hashlib.sha256(archive.read(item)).hexdigest()
+    imported = {r["module_file"]: r["sha256"] for r in probe["runtime_imports"].values()}
+    if set(hashes) != expected or imported != hashes:
+        raise ValueError("release runtime module bytes differ from wheels")
 
 
 def _runtime_dependencies(requirements):
@@ -186,6 +209,7 @@ def verify_release_runtime_image(wheel_dir, image_id, uv, project_root, *, runne
     ):
         raise ValueError("release runtime probe is invalid")
     entries = _validate_probe(result["probe"], manifest, dependencies)
+    _validate_runtime_wheel_imports(result["probe"], wheel_dir)
     _image_run([*command, "-m", "pip", "check"], runner)
     for entry in entries:
         _image_run(
@@ -220,6 +244,7 @@ def verify_release_runtime_image(wheel_dir, image_id, uv, project_root, *, runne
         "runtime_dependencies": len(dependencies["packages"]) - len(RUNTIME_INSTALLERS),
         "base_installers": RUNTIME_INSTALLERS.copy(),
         "console_entry_points_executed": len(entries),
+        "release_runtime_modules_imported": len(result["probe"]["runtime_imports"]),
         "network": "none",
         "host_mounts": 0,
         "read_only_rootfs": True,
@@ -507,6 +532,7 @@ def verify_release_install(
         except (UnicodeDecodeError, json.JSONDecodeError):
             raise ValueError("invalid release install probe output") from None
         entries = _validate_probe(probe, manifest, dependency_manifest)
+        _validate_runtime_wheel_imports(probe, root / "product-wheels")
         if complete_wheelhouse:
             _run([uv, "pip", "check", "--python", installed_python], env=command_env)
         bootstrap = root / "bootstrap"
@@ -586,6 +612,7 @@ def verify_release_install(
         "architecture": manifest["architecture"],
         "product_wheels_installed": len(manifest["packages"]),
         "product_modules_imported_from_fresh_environment": len(probe["packages"]),
+        "release_runtime_modules_imported": len(probe["runtime_imports"]),
         "console_entry_points_executed": len(entries),
         "offline_product_install": True,
         "dependency_wheels_installed": len(probe["dependencies"]),

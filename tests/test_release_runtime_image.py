@@ -25,11 +25,17 @@ def inputs(tmp_path, monkeypatch):
         directory.mkdir(parents=True)
         (directory / "__init__.py").write_bytes(b"# product\n")
         (directory / "schema.sql").write_bytes(b"-- immutable\n")
+        for name in audit.RUNTIME_MODULES:
+            if name.split(".")[0] == module:
+                (directory / (name.split(".")[1] + ".py")).write_bytes(b"# runtime\n")
         with zipfile.ZipFile(
             wheels / (package.replace("-", "_") + "-0.1.0-py3-none-any.whl"), "w"
         ) as archive:
             archive.writestr(module + "/__init__.py", b"# product\n")
             archive.writestr(module + "/schema.sql", b"-- immutable\n")
+            for name in audit.RUNTIME_MODULES:
+                if name.split(".")[0] == module:
+                    archive.writestr(name.replace(".", "/") + ".py", b"# runtime\n")
         (wheels / (package.replace("-", "_") + "-0.1.0-py3-none-any.whl")).chmod(0o600)
     (tmp_path / "uv.lock").write_bytes(b"frozen")
     monkeypatch.setattr(audit, "_run", lambda command: REQUIREMENTS)
@@ -43,6 +49,13 @@ def inputs(tmp_path, monkeypatch):
             package: sorted(entries) for package, entries in audit.ENTRY_POINTS.items()
         },
         "dependencies": {"anyio": "4.15.1", **audit.RUNTIME_INSTALLERS},
+        "runtime_imports": {
+            name: {
+                "module_file": name.replace(".", "/") + ".py",
+                "sha256": hashlib.sha256(b"# runtime\n").hexdigest(),
+            }
+            for name in audit.RUNTIME_MODULES
+        },
     }
     result = {
         "probe": probe,
@@ -101,7 +114,8 @@ def test_exact_image_has_only_offline_nonroot_readonly_checks_and_reopens(inputs
     runner, calls = runner_for(inputs[2])
     first = verify(inputs, runner)
     assert first == verify(inputs, runner)
-    assert first["source_wheel_installed_payload_files"] == 14
+    assert first["source_wheel_installed_payload_files"] == 14 + len(audit.RUNTIME_MODULES)
+    assert first["release_runtime_modules_imported"] == len(audit.RUNTIME_MODULES)
     consoles = {name for entries in audit.ENTRY_POINTS.values() for name in entries}
     assert first["console_entry_points_executed"] == len(consoles)
     assert first["runtime_dependencies"] == 1

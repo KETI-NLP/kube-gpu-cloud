@@ -3,6 +3,8 @@
 No authority, bridge, installation or accounting. CLI checks remain unchanged.
 """
 
+import re
+
 from gpu_platform.entrypoints.deployment_config import RELEASE_PACKAGES
 
 MODULES = {
@@ -14,6 +16,30 @@ MODULES = {
     "gpu-platform-server": "gpu_platform",
     "gpu-platform-training-sdk": "gpu_platform_sdk",
 }
+
+# Closed release-critical imports only: never auto-import __main__ or discover
+# arbitrary plugins. Importing these providers must not open host/GPU/DB ports.
+RUNTIME_MODULES = tuple(
+    "gpu_platform_agent." + name
+    for name in (
+        "runtime_gpu_host_runtime",
+        "runtime_gpu_host_execution",
+        "runtime_target_driver",
+        "runtime_target_driver_actor",
+        "runtime_target_driver_preflight",
+        "runtime_target_trace_pins",
+        "runtime_target_capture_recovery",
+        "runtime_allocation_recovery",
+        "runtime_release_recovery",
+        "runtime_uvm_release_trace",
+        "runtime_gpu_physical_fact",
+        "runtime_gpu_release_sources",
+    )
+) + (
+    "gpu_platform_evidence.runtime_target_driver",
+    "gpu_platform_evidence.runtime_target_trace_pins",
+    "gpu_platform_evidence.runtime_rm_driver",
+)
 
 
 ENTRY_POINTS = {
@@ -81,6 +107,7 @@ print(json.dumps({'probe': probe, 'payload': payload, 'release': release, 'pytho
 
 
 PROBE = r"""
+import hashlib
 import importlib
 import importlib.metadata
 import json
@@ -114,6 +141,18 @@ for package, module_name in sorted(expected.items()):
     entry_points[package] = sorted(
         item.name for item in distribution.entry_points if item.group == "console_scripts"
     )
+runtime_imports = {}
+for name in __RUNTIME_MODULES__:
+    module = importlib.import_module(name)
+    path = Path(module.__file__).resolve()
+    relative = name.replace('.', '/') + '.py'
+    if not any(path == root / relative for root in roots):
+        raise SystemExit("ReleaseRuntimeModuleOutsideFreshEnvironment:" + name)
+    with path.open('rb') as stream:
+        raw = stream.read(1024 * 1024 + 1)
+    if len(raw) > 1024 * 1024:
+        raise SystemExit("ReleaseRuntimeModuleTooLarge:" + name)
+    runtime_imports[name] = {'module_file': relative, 'sha256': hashlib.sha256(raw).hexdigest()}
 dependencies = {}
 for root in roots:
     for distribution in importlib.metadata.distributions(path=[str(root)]):
@@ -125,11 +164,12 @@ for root in roots:
         dependencies[name] = distribution.version
 print(
     json.dumps(
-        {"packages": packages, "entry_points": entry_points, "dependencies": dependencies},
+        {"packages": packages, "entry_points": entry_points, "dependencies": dependencies,
+         "runtime_imports": runtime_imports},
         sort_keys=True,
     )
 )
-"""
+""".replace("__RUNTIME_MODULES__", repr(RUNTIME_MODULES))
 
 
 def _validate_probe(probe, manifest, dependency_manifest=None):
@@ -137,8 +177,21 @@ def _validate_probe(probe, manifest, dependency_manifest=None):
         "packages",
         "entry_points",
         "dependencies",
+        "runtime_imports",
     }:
         raise ValueError("invalid release install probe")
+    imports = probe["runtime_imports"]
+    if not isinstance(imports, dict) or set(imports) != set(RUNTIME_MODULES):
+        raise ValueError("installed release runtime module set changed")
+    for name, item in imports.items():
+        if (
+            not isinstance(item, dict)
+            or set(item) != {"module_file", "sha256"}
+            or item["module_file"] != name.replace(".", "/") + ".py"
+            or not isinstance(item["sha256"], str)
+            or re.fullmatch("[0-9a-f]{64}", item["sha256"]) is None
+        ):
+            raise ValueError("installed release runtime module changed")
     packages = probe["packages"]
     entry_points = probe["entry_points"]
     if not isinstance(packages, dict) or set(packages) != set(RELEASE_PACKAGES):
