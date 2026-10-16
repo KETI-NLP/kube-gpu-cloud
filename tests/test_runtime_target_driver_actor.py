@@ -165,7 +165,7 @@ def test_delayed_same_request_is_waited_not_replayed_or_replaced(actor):
 
 
 @pytest.mark.parametrize(
-    "profile", [None, True, {}, [], "runtime-original-target-driver-lifecycle/v3"]
+    "profile", [None, True, {}, [], "runtime-original-target-driver-lifecycle/v4"]
 )
 def test_closed_profile_rejected_before_start_thread_or_kernel(profile):
     with pytest.raises(ValueError):

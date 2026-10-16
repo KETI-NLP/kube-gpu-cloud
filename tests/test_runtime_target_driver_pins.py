@@ -47,7 +47,7 @@ def pin_setup(setup, monkeypatch, tmp_path):
     )
     original = lifecycle.OriginalTargetDriverLifecycle
 
-    def info(self, fd, category):
+    def info(self, fd, category, *, max_maps=3):
         value = deepcopy(state["byfd"][fd])
         assert value["kind"] == category
         return value
@@ -192,6 +192,8 @@ def pin_setup(setup, monkeypatch, tmp_path):
         )
         monkeypatch.setattr(ports, "TargetTrace", base)
         monkeypatch.setattr(ports, "TargetUVMReleaseTrace", Extended)
+        if "generation_setup" in state:
+            state["generation_setup"]()
         kwargs["trace_pin_port"] = root
         if "before_capture" in state:
             state["before_capture"](node)
@@ -203,8 +205,8 @@ def pin_setup(setup, monkeypatch, tmp_path):
         state=state,
         root=root,
         directory=directory,
-        start=lambda: f.installed.__wrapped__(
-            setup, monkeypatch, tmp_path, SimpleNamespace(param=c.V2)
+        start=lambda profile=c.V2: f.installed.__wrapped__(
+            setup, monkeypatch, tmp_path, SimpleNamespace(param=profile)
         ),
     )
 

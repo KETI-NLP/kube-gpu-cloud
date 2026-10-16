@@ -7,6 +7,7 @@ BEFORE recovery. This low-level port is not yet an official startup option.
 """
 
 import ctypes as c
+import errno
 import os
 import struct
 import threading
@@ -24,6 +25,7 @@ from gpu_platform_agent.scoped_runc import DirectoryPin
 from gpu_platform_agent.strict_json import decode_json
 
 PROFILE = "runtime-original-target-trace-pins/v1"
+GENERATIONS = "runtime-original-target-trace-pins/v2"
 FALSE = dict(
     allocation_authority_verified=False,
     physical_release_verified=False,
@@ -102,15 +104,16 @@ class OriginalTargetTracePins:
             digest(dict(token=self.token, role=role)),
         )
 
-    def _info(self, fd, category):
+    def _info(self, fd, category, *, max_maps=3):
         self._local()
+        check(type(max_maps) is int and max_maps in {3, 7})
         data = c.create_string_buffer(
             216 if category == "program" else 80 if category == "map" else 64
         )
         names = c.create_string_buffer(64)
-        maps = (c.c_uint32 * 3)()
+        maps = (c.c_uint32 * max_maps)()
         if category == "program":
-            struct.pack_into("=IQ", data, 52, 3, c.addressof(maps))
+            struct.pack_into("=IQ", data, 52, max_maps, c.addressof(maps))
         if category == "link":
             struct.pack_into("=QI", data, 24, c.addressof(names), 64)
         raw = struct.pack("=IIQ", fd, len(data), c.addressof(data))
@@ -133,7 +136,7 @@ class OriginalTargetTracePins:
             )
         if category == "program":
             count = struct.unpack_from("=I", raw, 52)[0]
-            check(1 <= count <= 3)
+            check(1 <= count <= max_maps)
             return base | dict(
                 tag=raw[8:16].hex(),
                 uid=struct.unpack_from("=I", raw, 48)[0],
@@ -151,8 +154,9 @@ class OriginalTargetTracePins:
             probe_missed=struct.unpack_from("=Q", raw, 48)[0],
         )
 
-    def _read_state(self, fd, size):
+    def _read_state(self, fd, size, *, captured=False):
         self._local()
+        check(type(captured) is bool)
         check(type(fd) is int and fd >= 0 and type(size) is int and size in {64, 88})
         key, value = c.c_uint32(0), c.create_string_buffer(size)
         raw = struct.pack("=IIQQQ", fd, 0, c.addressof(key), c.addressof(value), 0)
@@ -186,18 +190,72 @@ class OriginalTargetTracePins:
                     strict=True,
                 )
             )
+        if captured:
+            result["captured_blocks"] = counts[1]
         # Pointers/selected addresses/TGID in other slots NEVER escape.
         check(all(0 <= x <= 1024 for x in result.values()))
         return result
 
+    def _read_element(self, fd, key, size):
+        self._local()
+        check(type(fd) is int and fd >= 0 and type(key) in {c.c_uint32, c.c_uint64})
+        check(type(size) is int and size in {8, 24})
+        value = c.create_string_buffer(size)
+        raw = struct.pack("=IIQQQ", fd, 0, c.addressof(key), c.addressof(value), 0)
+        data = c.create_string_buffer(raw, len(raw))
+        kernel = self.link_port.kernel
+        check(
+            kernel.libc.syscall(
+                c.c_long(kernel.number), c.c_int(1), c.byref(data), c.c_uint(len(raw))
+            )
+            == 0
+        )
+        return struct.unpack("=" + "Q" * (size // 8), value.raw)
+
+    def _next_key(self, fd, previous):
+        self._local()
+        check(type(fd) is int and fd >= 0)
+        check(previous is None or type(previous) is int and 0 < previous < 2**64)
+        key, following = c.c_uint64(previous or 0), c.c_uint64(0)
+        raw = struct.pack(
+            "=IIQQQ", fd, 0, 0 if previous is None else c.addressof(key), c.addressof(following), 0
+        )
+        data = c.create_string_buffer(raw, len(raw))
+        kernel = self.link_port.kernel
+        c.set_errno(0)
+        result = kernel.libc.syscall(
+            c.c_long(kernel.number), c.c_int(4), c.byref(data), c.c_uint(len(raw))
+        )
+        if result < 0:
+            check(c.get_errno() == errno.ENOENT)
+            return None
+        check(result == 0 and following.value != 0)
+        return following.value  # private key, never serialized in recovery output
+
     def _original(self, traces):
-        check(type(traces) is tuple and len(traces) == 2)
-        rm, uvm = traces
+        check(type(traces) is tuple and len(traces) in {2, 3})
+        rm, uvm = traces[:2]
         check(type(rm) is TargetTrace and rm.rm is True)
         check((type(uvm) is TargetTrace and uvm.rm is False) or type(uvm) is TargetUVMReleaseTrace)
         check((rm.group_id, rm.level) == (uvm.group_id, uvm.level))
+        scopes = [("RM", rm), ("UVM", uvm)]
+        generations = len(traces) == 3
+        if generations:
+            from gpu_platform_agent.runtime_rm_retirement_trace import (
+                RMRetirementTrace,
+                _RetirementOS,
+                _RetirementRW,
+            )
+
+            pack = traces[2]
+            check(type(pack) is RMRetirementTrace and type(uvm) is TargetUVMReleaseTrace)
+            check(type(pack.os_blocks) is _RetirementOS and type(pack.locks) is _RetirementRW)
+            check(pack.coverage() == pack.baseline_coverage)
+            for trace in (pack.os_blocks, pack.locks):
+                check((trace.group_id, trace.level) == (rm.group_id, rm.level))
+            scopes += [("OS", pack.os_blocks), ("RW", pack.locks)]
         rows, fds = [], {}
-        for scope, trace in zip(("RM", "UVM"), traces, strict=True):
+        for scope, trace in scopes:
             trace._fresh()
             check(trace.coverage() == trace.baseline_coverage)
             values = [
@@ -208,6 +266,15 @@ class OriginalTargetTracePins:
                     ("objects", "objects_fd"),
                 )
             ]
+            if scope == "OS":
+                values += [
+                    ("map-counter", trace.link_pin[0]),
+                    ("map-history", trace.link_pin[2]),
+                    ("map-RW-threads", trace.link_pin[3]),
+                    ("map-errors", trace.failure_fd),
+                ]
+            elif scope == "RW":
+                values = [("map-state", trace.map_fd)]  # borrowed maps have ONE original role
             for program, link, kind, _cookie in trace.links:
                 values += [("program-" + kind, program), ("link-" + kind, link)]
             for role, fd in values:
@@ -215,12 +282,10 @@ class OriginalTargetTracePins:
                 role = scope + "/" + role
                 check(fd not in fds.values())
                 fds[role] = fd
-                rows.append(
-                    dict(role=role, object=self._info(fd, role.split("/")[1].split("-")[0]))
-                )
+                rows.append(dict(role=role, object=self._object_info(fd, role)))
             trace._fresh()
         value = dict(
-            profile=PROFILE,
+            profile=GENERATIONS if generations else PROFILE,
             boot_id=self.boot_id,
             namespace=self.namespace,
             cgroup_id=rm.group_id,
@@ -229,6 +294,12 @@ class OriginalTargetTracePins:
             objects=rows,
         )
         return _validate(value), fds
+
+    def _object_info(self, fd, role):
+        category = role.split("/")[1].split("-")[0]
+        if category == "program" and role.split("/")[0] in {"OS", "RW"}:
+            return self._info(fd, category, max_maps=7)
+        return self._info(fd, category)
 
     def describe(self, traces):
         self._local()
@@ -267,7 +338,7 @@ class OriginalTargetTracePins:
                 pins.append(dict(role=role, file=asdict(pin)))
                 current()
             receipt = dict(
-                profile=PROFILE,
+                profile=declaration["profile"],
                 directory=self.directory,
                 directory_pin=asdict(self.directory_pin),
                 token=self.token,
@@ -294,12 +365,17 @@ class OriginalTargetTracePins:
             "profile directory directory_pin token declaration declaration_sha256 pins "
             + " ".join(FALSE),
         )
-        check(receipt["profile"] == PROFILE and all(receipt[k] is False for k in FALSE))
+        check(
+            type(receipt["profile"]) is str
+            and receipt["profile"] in {PROFILE, GENERATIONS}
+            and all(receipt[k] is False for k in FALSE)
+        )
         check(
             (receipt["directory"], receipt["directory_pin"], receipt["token"])
             == (self.directory, asdict(self.directory_pin), self.token)
         )
         declaration = _validate(receipt["declaration"])
+        check(receipt["profile"] == declaration["profile"])
         check(declaration["boot_id"] == self.boot_id and declaration["namespace"] == self.namespace)
         check(
             receipt["declaration_sha256"] == digest(declaration)
@@ -372,10 +448,7 @@ class RetainedTargetTracePins:
                 port, pin = self._ports[role]
                 self._guard()
                 port.current(pin)
-                check(
-                    self.owner._info(self._fds[role], role.split("/")[1].split("-")[0])
-                    == row["object"]
-                )
+                check(self.owner._object_info(self._fds[role], role) == row["object"])
                 self._guard()
                 port.current(pin)
 
@@ -471,6 +544,52 @@ class RetainedTargetTracePins:
                         self.cleanup_failed = True
             check(not self.cleanup_failed)
 
+    def _generation_snapshot(self):
+        from gpu_platform_agent.runtime_rm_retained_history import snapshot, verify
+
+        check(self.receipt["profile"] == GENERATIONS)
+        self.current()
+        objects = {r["role"]: r["object"] for r in self.receipt["declaration"]["objects"]}
+
+        def guarded(role, action):
+            self._guard()
+            port, pin = self._ports[role]
+            port.current(pin)
+            check(self.owner._object_info(self._fds[role], role) == objects[role])
+            value = action()
+            self._guard()
+            port.current(pin)
+            return value
+
+        roles = ("OS/map-counter", "OS/map-objects", "OS/map-history", "OS/map-RW-threads")
+        link = tuple(self._fds[role] for role in roles)
+        byfd = dict(zip(link, roles, strict=True))
+
+        def read(fd, key, size):
+            check(fd in byfd and byfd[fd] != "OS/map-RW-threads")
+            return guarded(byfd[fd], lambda: self.owner._read_element(fd, key, size))
+
+        def os_state():
+            return guarded(
+                "OS/map-state",
+                lambda: self.owner._read_state(self._fds["OS/map-state"], 64, captured=True),
+            )
+
+        def rw_state():
+            return guarded(
+                "RW/map-state",
+                lambda: self.owner._read_state(self._fds["RW/map-state"], 64, captured=True),
+            )
+
+        def next_key(previous):
+            return guarded("OS/map-objects", lambda: self.owner._next_key(link[1], previous))
+
+        before = os_state()
+        history = verify(os_state, rw_state, read, next_key, link)
+        check(before == os_state())
+        self.current()
+        return snapshot(before, history)
+
     def sample(self):
         check(self.pid == os.getpid())
         with self.lock:
@@ -482,9 +601,14 @@ class RetainedTargetTracePins:
                 counts[scope] = self.owner._read_state(self._fds[scope + "/map-state"], size)
                 self.current()
             return dict(
-                profile=PROFILE,
+                profile=self.receipt["profile"],
                 declaration_sha256=self.receipt["declaration_sha256"],
                 counts=counts,
+                **(
+                    {"RM_generations": self._generation_snapshot()}
+                    if self.receipt["profile"] == GENERATIONS
+                    else {}
+                ),
                 **FALSE,
             )
 

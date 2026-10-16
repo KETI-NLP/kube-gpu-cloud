@@ -12,9 +12,9 @@ from gpu_platform_agent.runtime_target_driver_trace import instructions
 class RMOSErrorTrace(RMOSBlockTrace):
     FAILURE_VALUE_BYTES = VALUE_BYTES
 
-    def __init__(self, current, group_id, level):
+    def __init__(self, current, group_id, level, *, thread_bound=False):
         self.failure_fd = self._failure_pin = None
-        super().__init__(current, group_id, level)
+        super().__init__(current, group_id, level, thread_bound=thread_bound)
 
     def _fresh(self):
         check(not self.closed)

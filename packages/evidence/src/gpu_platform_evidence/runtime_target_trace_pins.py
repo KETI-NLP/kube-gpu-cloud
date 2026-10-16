@@ -5,6 +5,7 @@ from gpu_platform_evidence.node_observation import require as check
 from gpu_platform_evidence.node_observation import shape, uuid
 
 PROFILE = "runtime-original-target-trace-pins/v1"
+GENERATIONS = "runtime-original-target-trace-pins/v2"
 INTENT = "runtime-original-target-trace-pin-intent/v1"
 KNOWN = "runtime-original-target-trace-pin-known/v1"
 KINDS = frozenset({"GPUDriverCapturePinIntent", "GPUDriverCapturePins"})
@@ -21,9 +22,36 @@ def _roles(release):
     ]
 
 
+def _generation_roles(scope):
+    maps = (
+        [
+            "map-state",
+            "map-threads",
+            "map-objects",
+            "map-counter",
+            "map-history",
+            "map-RW-threads",
+            "map-errors",
+        ]
+        if scope == "OS"
+        else ["map-state"]
+    )
+    return maps + [
+        category + "-" + kind
+        for kind in ("destroy-return", "destroy-entry", "create-return", "create-entry")
+        for category in ("program", "link")
+    ]
+
+
 def _validate(declaration):
     shape(declaration, "profile boot_id namespace cgroup_id ancestor_level release objects")
-    check(declaration["profile"] == PROFILE and type(declaration["release"]) is bool)
+    check(
+        type(declaration["profile"]) is str
+        and declaration["profile"] in {PROFILE, GENERATIONS}
+        and type(declaration["release"]) is bool
+    )
+    generations = declaration["profile"] == GENERATIONS
+    check(not generations or declaration["release"] is True)
     uuid(declaration["boot_id"])
     for key in ("namespace", "cgroup_id", "ancestor_level"):
         check(type(declaration[key]) is int and 0 < declaration[key] < 2**63)
@@ -34,6 +62,10 @@ def _validate(declaration):
         for scope in ("RM", "UVM")
         for role in _roles(scope == "UVM" and declaration["release"])
     ]
+    if generations:
+        expected += [
+            scope + "/" + role for scope in ("OS", "RW") for role in _generation_roles(scope)
+        ]
     check(
         type(objects) is list
         and all(type(row) is dict for row in objects)
@@ -60,7 +92,7 @@ def _validate(declaration):
             check(info["type"] in {1, 2} and info["flags"] == 0)
             check(
                 all(
-                    type(info[k]) is int and 0 < info[k] <= 1024
+                    type(info[k]) is int and 0 < info[k] <= (1025 if generations else 1024)
                     for k in ("key_size", "value_size", "max_entries")
                 )
             )
@@ -78,7 +110,9 @@ def _validate(declaration):
             )
             check(
                 type(info["map_ids"]) is list
-                and 1 <= len(info["map_ids"]) <= 3
+                and 1
+                <= len(info["map_ids"])
+                <= (7 if generations and row["role"].split("/")[0] in {"OS", "RW"} else 3)
                 and info["map_ids"] == sorted(set(info["map_ids"]))
             )
         else:
@@ -92,21 +126,58 @@ def _validate(declaration):
                     "uvm_va_space_create",
                     "uvm_va_space_destroy",
                     "uvm_release_deferred",
+                    *({"os_alloc_rwlock", "os_free_rwlock"} if generations else set()),
                 }
             )
-    for scope in ("RM", "UVM"):
+    for scope in ("RM", "UVM", "OS", "RW") if generations else ("RM", "UVM"):
         rows = {
             r["role"].split("/", 1)[1]: r["object"]
             for r in objects
             if r["role"].startswith(scope + "/")
         }
-        maps = {rows[k]["id"] for k in ("map-state", "map-threads", "map-objects")}
+        if scope in {"OS", "RW"}:
+            osmaps = {
+                r["role"].split("/", 1)[1]: r["object"]
+                for r in objects
+                if r["role"].startswith("OS/map-")
+            }
+            maps = (
+                {r["id"] for r in osmaps.values()}
+                if scope == "OS"
+                else {
+                    rows["map-state"]["id"],
+                    *[
+                        osmaps[k]["id"]
+                        for k in ("map-state", "map-objects", "map-history", "map-RW-threads")
+                    ],
+                }
+            )
+            required = {
+                rows["map-state"]["id"],
+                osmaps["map-threads" if scope == "OS" else "map-RW-threads"]["id"],
+            }
+        else:
+            maps = {rows[k]["id"] for k in ("map-state", "map-threads", "map-objects")}
+            required = {rows["map-state"]["id"], rows["map-threads"]["id"]}
         extended = scope == "UVM" and declaration["release"]
-        for role, expected in {
+        shapes = {
             "map-state": (2, 4, 88 if extended else 64, 1),
             "map-threads": (1, 16 if extended else 8, 16, 64),
             "map-objects": (1, 8, 40 if extended else 8, 1024),
-        }.items():
+        }
+        if scope == "OS":
+            shapes = {
+                "map-state": (2, 4, 64, 1),
+                "map-threads": (1, 8, 32, 64),
+                "map-objects": (1, 8, 8, 1024),
+                "map-counter": (2, 4, 8, 1),
+                "map-history": (2, 4, 24, 1025),
+                "map-RW-threads": (1, 8, 32, 64),
+                "map-errors": (2, 4, 24, 64),
+            }
+        elif scope == "RW":
+            shapes = {"map-state": (2, 4, 64, 1)}
+        for role, expected in shapes.items():
             info = rows[role]
             check(
                 tuple(info[k] for k in ("type", "key_size", "value_size", "max_entries"))
@@ -116,11 +187,7 @@ def _validate(declaration):
         for role, info in rows.items():
             if role.startswith("program-"):
                 check(all(type(x) is int and 0 < x < 2**32 for x in info["map_ids"]))
-                check(
-                    {rows["map-state"]["id"], rows["map-threads"]["id"]}
-                    <= set(info["map_ids"])
-                    <= maps
-                )
+                check(required <= set(info["map_ids"]) <= maps)
                 check(type(info["uid"]) is int and type(info["recursion_missed"]) is int)
             if role.startswith("link-"):
                 check(info["program_id"] == rows[role.replace("link-", "program-", 1)]["id"])
@@ -128,7 +195,9 @@ def _validate(declaration):
                 operation, phase = role.removeprefix("link-").split("-")
                 name = (
                     {"create": "os_alloc_mem", "destroy": "os_free_mem"}
-                    if scope == "RM"
+                    if scope in {"RM", "OS"}
+                    else {"create": "os_alloc_rwlock", "destroy": "os_free_rwlock"}
+                    if scope == "RW"
                     else {
                         "create": "uvm_va_space_create",
                         "destroy": "uvm_va_space_destroy",
@@ -147,11 +216,19 @@ def record_id(binding, kind, value):
 
 
 def token(binding, start):
-    return digest(dict(profile=PROFILE, binding=binding, start_sha256=digest(start)))
+    from gpu_platform_evidence.runtime_target_driver import V3
+
+    return digest(
+        dict(
+            profile=GENERATIONS if start.get("observation_profile") == V3 else PROFILE,
+            binding=binding,
+            start_sha256=digest(start),
+        )
+    )
 
 
 def validate_intent(value, binding, start, deadline, records, first_anchor):
-    from gpu_platform_evidence.runtime_target_driver import V2, validate_capture
+    from gpu_platform_evidence.runtime_target_driver import V2, V3, validate_capture
 
     shape(
         value,
@@ -163,7 +240,12 @@ def validate_intent(value, binding, start, deadline, records, first_anchor):
     check(value["start_sha256"] == digest(start) and all(value[k] is False for k in FALSE.split()))
     capture = value["capture"]
     validate_capture(
-        capture, deadline, records, first_anchor, v2=start["observation_profile"] == V2
+        capture,
+        deadline,
+        records,
+        first_anchor,
+        v2=start["observation_profile"] in {V2, V3},
+        generations=start["observation_profile"] == V3,
     )
     check(value["capture_sha256"] == digest(capture))
     check(all(capture[k] == v for k, v in start["identity"].items()))
@@ -182,9 +264,15 @@ def validate_intent(value, binding, start, deadline, records, first_anchor):
     check(declaration["boot_id"] == binding["boot_id"])
     check(declaration["cgroup_id"] == capture["cgroup"]["inode"])
     check(declaration["ancestor_level"] == capture["ancestor_level"])
-    check(declaration["release"] == (start["observation_profile"] == V2))
+    check(declaration["release"] == (start["observation_profile"] in {V2, V3}))
+    check(
+        declaration["profile"] == (GENERATIONS if start["observation_profile"] == V3 else PROFILE)
+    )
     objects = {r["role"]: r["object"] for r in declaration["objects"]}
-    for scope, field in (("RM", "RM_coverage"), ("UVM", "UVM_coverage")):
+    coverage = (("RM", "RM_coverage"), ("UVM", "UVM_coverage"))
+    if start["observation_profile"] == V3:
+        coverage += (("OS", "generation_OS_coverage"), ("RW", "generation_RW_coverage"))
+    for scope, field in coverage:
         for row in capture[field]:
             program = objects[scope + "/program-" + row["kind"]]
             link = objects[scope + "/link-" + row["kind"]]
@@ -200,7 +288,10 @@ def validate_receipt(receipt, intent):
         receipt,
         "profile directory directory_pin token declaration declaration_sha256 pins " + FALSE,
     )
-    check(receipt["profile"] == PROFILE and all(receipt[k] is False for k in FALSE.split()))
+    check(
+        receipt["profile"] == intent["declaration"]["profile"]
+        and all(receipt[k] is False for k in FALSE.split())
+    )
     check(all(receipt[k] == v for k, v in intent["destination"].items()))
     check(
         receipt["declaration"] == intent["declaration"]

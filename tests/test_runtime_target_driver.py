@@ -278,11 +278,102 @@ def installed(setup, monkeypatch, tmp_path, request):
         return Trace(current, inode, level, rm=False, release=True, **kwargs)
 
     monkeypatch.setattr(actor, "TargetUVMReleaseTrace", release_trace)
+    from gpu_platform_agent import runtime_uvm_release_trace as uvm_release
+
+    monkeypatch.setattr(uvm_release, "TargetUVMReleaseTrace", release_trace)
+    from gpu_platform_agent import runtime_rm_retirement_trace as generations
+    from gpu_platform_evidence import runtime_rm_generation as generation_contract
+
+    class Generations:
+        def __init__(self, current, inode, level, *, thread_bound=False):
+            self.current, self.group_id, self.level = current, inode, level
+            self.closed = False
+            self.tid = __import__("threading").get_native_id()
+            self.baseline_coverage = [
+                dict(
+                    kind=k,
+                    link_id=1001 + i,
+                    program_id=1101 + i,
+                    program_tag="b" * 16,
+                    kernel_probe_missed=0,
+                    BPF_recursion_missed=0,
+                )
+                for i, k in enumerate(
+                    ("destroy-return", "destroy-entry", "create-return", "create-entry") * 2
+                )
+            ]
+
+        def __enter__(self):
+            self.current()
+            self.os_blocks = object.__new__(generations._RetirementOS)
+            self.locks = object.__new__(generations._RetirementRW)
+            for i, tr in enumerate((self.os_blocks, self.locks)):
+                tr.group_id, tr.level, tr.closed = self.group_id, self.level, False
+                tr.baseline_coverage = self.baseline_coverage[i * 4 : (i + 1) * 4]
+                tr._fresh = self.current
+            return self
+
+        def state(self):
+            self.current()
+            assert __import__("threading").get_native_id() == self.tid and not self.closed
+            n = state["generation"]
+            value = dict(
+                profile=generation_contract.PROFILE,
+                OS=dict(
+                    created_entries=n,
+                    created_returns=n,
+                    destroy_entries=n,
+                    destroy_returns=n,
+                    errors=0,
+                ),
+                RW=dict(
+                    created_entries=n,
+                    created_returns=n,
+                    destroy_entries=n,
+                    destroy_returns=n,
+                    errors=0,
+                ),
+                generations=n,
+                retained_address_rows=n,
+                retained_prior_generations=0,
+                positive_ordinary_free_returns=0,
+                positive_RW_free_returns=n,
+                pending_generations=0,
+                metadata_history_verified=True,
+                whole_GPU_or_fence_or_accounting_or_execution_authority=False,
+            )
+            if state["fault"] == "gen-pending" and n:
+                for key in ("OS", "RW"):
+                    value[key]["destroy_returns"] -= 1
+                value["positive_RW_free_returns"] -= 1
+                value["pending_generations"] += 1
+            generation_contract.validate(value)
+            return value
+
+        def coverage(self):
+            self.current()
+            return self.baseline_coverage
+
+        def close(self):
+            assert __import__("threading").get_native_id() == self.tid
+            if not self.closed:
+                self.closed = True
+                state["closes"].append("generations")
+                for tr in (getattr(self, "os_blocks", None), getattr(self, "locks", None)):
+                    if tr is not None:
+                        tr.closed = True
+
+    monkeypatch.setattr(generations, "RMRetirementTrace", Generations)
     mode = getattr(request, "param", False)
+    if type(mode) is tuple:
+        threaded, profile = mode
+    else:
+        profile = mode if type(mode) is str and mode in c.PROFILES else c.PROFILE
+        threaded = True if profile in {c.V2, c.V3} else mode
     capture = m.OriginalTargetDriverLifecycle(
         node,
-        threaded=True if mode == c.V2 else mode,
-        profile=c.V2 if mode == c.V2 else c.PROFILE,
+        threaded=threaded,
+        profile=profile,
     )
     try:
         yield capture, setup, state

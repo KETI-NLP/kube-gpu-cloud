@@ -45,7 +45,7 @@ pin_setup = f.pin_setup
 
 
 @pytest.fixture
-def original(pin_setup, tmp_path, monkeypatch):
+def original(pin_setup, tmp_path, monkeypatch, request):
     p = pin_setup
     setup = p.setup
     journal = setup[1].handler.authority.journal
@@ -136,17 +136,18 @@ def original(pin_setup, tmp_path, monkeypatch):
         value.update(directory=str(j.directory), bootstrap_sha256=digest_bytes(raw))
 
     p.state["before_capture"] = provision
-    gen = p.start()
+    gen = p.start(getattr(request, "param", f.c.V2))
     capture, current_setup, counters = next(gen)
     monkeypatch.setattr(
         m.OriginalTargetTracePins,
         "_read_state",
-        lambda self, fd, size: dict(
+        lambda self, fd, size, **kw: dict(
             created_entries=2,
             created_returns=2,
             destroy_entries=2,
             destroy_returns=2,
             errors=0,
+            **({"captured_blocks": 2} if kw.get("captured") else {}),
             **(
                 dict(deferred_entries=0, deferred_returns=0, retired_objects=2)
                 if size == 88

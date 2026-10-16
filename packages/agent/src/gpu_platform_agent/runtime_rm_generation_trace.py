@@ -20,10 +20,10 @@ class _OS(RMOSErrorTrace):
     FAILURE_VALUE_BYTES = 32
     MAP_SHAPES = ((2, 4, 8, 1, 0), (1, 8, 16, LIMIT, 0), (1, 8, 16, LIMIT, 0), (1, 8, 32, 64, 0))
 
-    def __init__(self, *args):
+    def __init__(self, *args, **kwargs):
         self.link = self.link_pin = None
         self.borrow_pins = None
-        super().__init__(*args)
+        super().__init__(*args, **kwargs)
 
     def _fresh(self):
         check(self.link_pin is None or self.link == self.link_pin)
@@ -73,11 +73,11 @@ class _RW(RMRWLockTrace):
     THREAD_VALUE_BYTES = 32
     OBJECT_VALUE_BYTES = 16
 
-    def __init__(self, owner, *args):
+    def __init__(self, owner, *args, **kwargs):
         self.os_owner = owner
         self.link_pin = owner.link
         self.borrow_pins = None
-        super().__init__(*args)
+        super().__init__(*args, **kwargs)
 
     def _fresh(self):
         check(
@@ -115,8 +115,10 @@ class _RW(RMRWLockTrace):
 class RMGenerationTrace:
     OS_TYPE = RW_TYPE = None
 
-    def __init__(self, current, group_id, level):
-        self.os_blocks = (self.OS_TYPE or _OS)(current, group_id, level)
+    def __init__(self, current, group_id, level, *, thread_bound=False):
+        check(type(thread_bound) is bool)
+        self.thread_options = {"thread_bound": True} if thread_bound else {}
+        self.os_blocks = (self.OS_TYPE or _OS)(current, group_id, level, **self.thread_options)
         self.locks = None
         self.stack, self.started = ExitStack(), False
 
@@ -136,6 +138,7 @@ class RMGenerationTrace:
                 self.os_blocks.current,
                 self.os_blocks.group_id,
                 self.os_blocks.level,
+                **self.thread_options,
             )
             self.stack.enter_context(self.locks)
         except BaseException:
@@ -146,6 +149,12 @@ class RMGenerationTrace:
 
     def __exit__(self, *exc):
         return self.stack.__exit__(*exc)
+
+    def close(self):
+        try:
+            self.stack.close()
+        finally:
+            self.os_blocks.close()
 
     def sample(self):
         return self.os_blocks.sample()

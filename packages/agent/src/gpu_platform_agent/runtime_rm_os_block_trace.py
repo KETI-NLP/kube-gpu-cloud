@@ -17,8 +17,8 @@ from gpu_platform_agent.runtime_target_driver_trace import LIMIT, TargetTrace, i
 
 
 class RMOSBlockTrace(TargetTrace):
-    def __init__(self, current, group_id, level):
-        super().__init__(current, group_id, level, rm=True)
+    def __init__(self, current, group_id, level, *, thread_bound=False):
+        super().__init__(current, group_id, level, rm=True, thread_bound=thread_bound)
 
     def instructions(self, kind):
         return instructions(

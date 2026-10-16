@@ -42,8 +42,8 @@ class RMRWLockTrace(RMOSBlockTrace):
     OBJECT_VALUE_BYTES = 8
     _next_key = RMOSBlockSizeTrace._next_key
 
-    def __init__(self, current, group_id, level):
-        super().__init__(current, group_id, level)
+    def __init__(self, current, group_id, level, *, thread_bound=False):
+        super().__init__(current, group_id, level, thread_bound=thread_bound)
         self.CREATE_FUNCTION, self.DESTROY_FUNCTION = b"os_alloc_rwlock\0", b"os_free_rwlock\0"
         self.scope_pin = self._scope()
 

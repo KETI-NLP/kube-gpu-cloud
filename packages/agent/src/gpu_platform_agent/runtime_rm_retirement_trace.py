@@ -77,56 +77,24 @@ class RMRetirementTrace(RMGenerationTrace):
         return struct.unpack("=" + "Q" * (size // 8), value.raw)
 
     def history(self):
+        from gpu_platform_agent.runtime_rm_retained_history import verify
+
         check(self.locks is not None)
-        before, rw = self.sample(), self.locks.sample()
-        check(before["errors"] == rw["errors"] == 0)
-        check(before["created_entries"] == before["created_returns"])
-        check(rw["created_entries"] == rw["created_returns"])
-        counter, master, history_fd, _ = self.os_blocks.link_pin
-        count = self._read(counter, c.c_uint32(0), 8)[0]
-        check(count <= LIMIT and count == before["captured_blocks"])
-        latest, stages, typed = {}, [], []
-        for token in range(1, count + 1):
-            pointer, initial, flags = self._read(history_fd, c.c_uint32(token), 24)
-            check(pointer != 0 and initial >> 4 == token and initial & 15 in {1, 9})
-            check(flags in ({3, 11, 27} if initial & 8 == 0 else {7, 15, 31}))
-            if pointer in latest:
-                check(latest[pointer][1] in {27, 31})  # no older generation left active
-            latest[pointer] = initial, flags
-            stages.append(flags)
-            if initial & 8:
-                typed.append(flags)
-        check(sum(bool(f & 8) for f in stages) == before["destroy_entries"])
-        check(sum(bool(f & 16) for f in stages) == before["destroy_returns"])
-        check(len(typed) == rw["captured_blocks"] == rw["created_returns"])
-        check(sum(bool(f & 8) for f in typed) == rw["destroy_entries"])
-        check(sum(bool(f & 16) for f in typed) == rw["destroy_returns"])
-        found, previous = set(), None
-        while True:
-            pointer = self.os_blocks._next_key(previous)
-            if pointer is None:
-                break
-            check(pointer in latest and pointer not in found and len(found) < LIMIT)
-            initial, flags = latest[pointer]
-            phase = 3 if flags & 16 else 2 if flags & 8 else 1
-            check(self._read(master, c.c_uint64(pointer), 8)[0] == initial + phase - 1)
-            found.add(pointer)
-            previous = pointer
-        check(found == set(latest))
-        check(count == self._read(counter, c.c_uint32(0), 8)[0])
-        check(before == self.sample() and rw == self.locks.sample())
-        return dict(
-            profile="runtime-rm-positive-free-generation-history/v1",
-            generations=count,
-            retained_address_rows=len(latest),
-            retained_prior_generations=count - len(latest),
-            positive_ordinary_free_returns=sum(f == 27 for f in stages),
-            positive_RW_free_returns=sum(f == 31 for f in stages),
-            pending_generations=sum(not f & 16 for f in stages),
-            RW_original_counters=rw,
-            metadata_history_verified=True,
-            whole_GPU_or_fence_or_accounting_or_execution_authority=False,
+        return verify(
+            self.sample,
+            self.locks.sample,
+            self._read,
+            self.os_blocks._next_key,
+            self.os_blocks.link_pin,
         )
+
+    def state(self):
+        from gpu_platform_agent.runtime_rm_retained_history import snapshot
+
+        before = self.sample()
+        history = self.history()
+        check(before == self.sample())
+        return snapshot(before, history)
 
     def failures(self):
         check(self.locks is not None)

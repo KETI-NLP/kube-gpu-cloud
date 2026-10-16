@@ -7,7 +7,8 @@ from gpu_platform_evidence.runtime_rm_driver import record_id as record_id
 
 PROFILE = "runtime-original-target-driver-lifecycle/v1"
 V2 = "runtime-original-target-driver-lifecycle/v2"
-PROFILES = frozenset({PROFILE, V2})
+V3 = "runtime-original-target-driver-lifecycle/v3"
+PROFILES = frozenset({PROFILE, V2, V3})
 START = "runtime-original-target-driver-start/v1"
 READY = "runtime-original-target-driver-ready/v1"
 IDENTITY = (
@@ -54,12 +55,14 @@ def validate_record(
     value, binding, opened, deadline, previous, records, first_effect, first_anchor
 ):
     require(type(value) is dict)
-    v2 = value.get("profile") == V2
+    generations = value.get("profile") == V3
+    v2 = generations or value.get("profile") == V2
     shape(
         value,
         "profile target_sha256 capture capture_sha256 RM_candidates UVM capture_closed "
         + FALSE
-        + (" UVM_release" if v2 else ""),
+        + (" UVM_release" if v2 else "")
+        + (" RM_generations" if generations else ""),
     )
     require(
         type(value["profile"]) is str
@@ -71,9 +74,11 @@ def validate_record(
     capture = value["capture"]
     shape(
         capture,
-        "creator_sha256 mapping_sha256 device_uuids cgroup ancestor_level compiled_profile start_sequence start_head RM_coverage UVM_coverage",
+        IDENTITY
+        + " compiled_profile RM_coverage UVM_coverage"
+        + (" generation_OS_coverage generation_RW_coverage" if generations else ""),
     )
-    validate_capture(capture, deadline, records, first_anchor, v2=v2)
+    validate_capture(capture, deadline, records, first_anchor, v2=v2, generations=generations)
     require(value["capture_sha256"] == digest(capture))
     require(capture["creator_sha256"] == opened["boundary"]["creator_sha256"])
     require(capture["device_uuids"] == sorted(opened["snapshot"]["allocation"]["device_uuids"]))
@@ -85,6 +90,10 @@ def validate_record(
         counts(value[k])
     if v2:
         release_counts(value["UVM_release"], value["UVM"])
+    if generations:
+        from gpu_platform_evidence.runtime_rm_generation import validate
+
+        validate(value["RM_generations"])
     old = [r for r in previous if r.get("profile") in PROFILES]
     if old:
         last = old[-1]
@@ -100,6 +109,10 @@ def validate_record(
                     for k in RELEASE_COUNTS.split()
                 )
             )
+        if generations:
+            from gpu_platform_evidence.runtime_rm_generation import advances
+
+            advances(last["RM_generations"], value["RM_generations"])
 
 
 def capture_record_id(binding, kind, value):
@@ -124,8 +137,14 @@ def validate_identity(value, deadline, records, first_anchor):
     require(value["start_head"] == (ZERO if start == 0 else digest(records[start - 1])))
 
 
-def validate_capture(capture, deadline, records, first_anchor, *, v2):
-    shape(capture, IDENTITY + " compiled_profile RM_coverage UVM_coverage")
+def validate_capture(capture, deadline, records, first_anchor, *, v2, generations=False):
+    require(type(v2) is type(generations) is bool and (not generations or v2))
+    shape(
+        capture,
+        IDENTITY
+        + " compiled_profile RM_coverage UVM_coverage"
+        + (" generation_OS_coverage generation_RW_coverage" if generations else ""),
+    )
     validate_identity(capture, deadline, records, first_anchor)
     compiled = capture["compiled_profile"]
     shape(compiled, "kernel module_sha256 build_id srcversion object_bytes")
@@ -148,10 +167,14 @@ def validate_capture(capture, deadline, records, first_anchor, *, v2):
     for k in ("RM_coverage", "UVM_coverage"):
         coverage(capture[k], release=v2 and k == "UVM_coverage")
     rows = capture["RM_coverage"] + capture["UVM_coverage"]
+    if generations:
+        for key in ("generation_OS_coverage", "generation_RW_coverage"):
+            coverage(capture[key])
+            rows += capture[key]
     require(
         len({r["link_id"] for r in rows})
         == len({r["program_id"] for r in rows})
-        == (10 if v2 else 8)
+        == (18 if generations else 10 if v2 else 8)
     )
 
 
@@ -191,13 +214,27 @@ def validate_ready(value, binding, start, deadline, records, first_anchor, pins=
     require(all(value[k] is False for k in FALSE.split()))
     capture = value["capture"]
     validate_capture(
-        capture, deadline, records, first_anchor, v2=value["observation_profile"] == V2
+        capture,
+        deadline,
+        records,
+        first_anchor,
+        v2=value["observation_profile"] in {V2, V3},
+        generations=value["observation_profile"] == V3,
     )
     require(value["capture_sha256"] == digest(capture))
     require({k: capture[k] for k in IDENTITY.split()} == start["identity"])
     if pinned:
         require(pins is not None and value["pins_sha256"] == digest(pins))
-        require(pins["receipt"]["declaration"]["release"] == (value["observation_profile"] == V2))
+        from gpu_platform_evidence.runtime_target_trace_pins import GENERATIONS as P2
+        from gpu_platform_evidence.runtime_target_trace_pins import PROFILE as P1
+
+        require(
+            pins["receipt"]["declaration"]["release"] == (value["observation_profile"] in {V2, V3})
+        )
+        require(
+            pins["receipt"]["declaration"]["profile"]
+            == (P2 if value["observation_profile"] == V3 else P1)
+        )
     else:
         require(pins is None)
 
@@ -221,11 +258,17 @@ def objects_drained(value):
         row = value[key]
         if len({row[k] for k in COUNTS.split() if k != "errors"}) != 1:
             return False
-    if value["profile"] == V2:
+    if value["profile"] in {V2, V3}:
         row = value["UVM_release"]
         release_counts(row, value["UVM"])
-        return (
+        uvm_drained = (
             row["deferred_entries"] == row["deferred_returns"]
             and row["retired_objects"] == value["UVM"]["created_returns"]
         )
+        if value["profile"] == V3:
+            from gpu_platform_evidence.runtime_rm_generation import validate
+
+            validate(value["RM_generations"])
+            return uvm_drained and value["RM_generations"]["pending_generations"] == 0
+        return uvm_drained
     return True

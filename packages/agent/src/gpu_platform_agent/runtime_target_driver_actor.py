@@ -19,6 +19,7 @@ from gpu_platform_agent.runtime_target_driver_trace import TargetTrace
 from gpu_platform_agent.runtime_uvm_release_trace import TargetUVMReleaseTrace
 
 RELEASE_PROFILE = "runtime-original-target-driver-lifecycle/v2"
+GENERATION_PROFILE = "runtime-original-target-driver-lifecycle/v3"
 
 
 class _Port:
@@ -41,7 +42,8 @@ class OriginalTargetTraceActor:
     ):
         check(
             type(profile) is str
-            and profile in {"runtime-original-target-driver-lifecycle/v1", RELEASE_PROFILE}
+            and profile
+            in {"runtime-original-target-driver-lifecycle/v1", RELEASE_PROFILE, GENERATION_PROFILE}
         )
         self.profile = profile
         self.pid, self.boot_id, self.group_id, self.level = os.getpid(), boot_id, group_id, level
@@ -53,6 +55,9 @@ class OriginalTargetTraceActor:
         self.thread_pin = self.thread
         self.attempted = self.failed = self.cleanup_failed = False
         self.traces, self.ports, self.closed = [], [], set()
+
+    def indices(self):
+        return (0, 1, 2) if self.profile == GENERATION_PROFILE else (0, 1)
 
     def _local(self):
         check(
@@ -69,7 +74,11 @@ class OriginalTargetTraceActor:
             self.attempted = True  # Before thread creation; never reset after failure/loss.
             self.thread.start()
             self.ready.wait()  # Readiness only. No timeout -> fake death or replacement.
-            check(not self.failed and self.thread.is_alive() and len(self.ports) == 2)
+            check(
+                not self.failed
+                and self.thread.is_alive()
+                and len(self.ports) == len(self.indices())
+            )
             return tuple(self.ports)
 
     def _run(self):
@@ -88,14 +97,22 @@ class OriginalTargetTraceActor:
             for index, rm in enumerate((True, False)):
                 trace = (
                     TargetUVMReleaseTrace(current, self.group_id, self.level, thread_bound=True)
-                    if not rm and self.profile == RELEASE_PROFILE
+                    if not rm and self.profile in {RELEASE_PROFILE, GENERATION_PROFILE}
                     else TargetTrace(current, self.group_id, self.level, rm=rm, thread_bound=True)
                 )
                 self.traces.append(trace)  # Retain before partial map/hook setup.
                 trace.__enter__()
                 self.ports.append(_Port(self, index, trace.baseline_coverage))
+            if self.profile == GENERATION_PROFILE:
+                from gpu_platform_agent.runtime_rm_retirement_trace import RMRetirementTrace
+
+                trace = RMRetirementTrace(current, self.group_id, self.level, thread_bound=True)
+                self.traces.append(trace)
+                trace.__enter__()
+                trace.baseline_coverage = trace.coverage()
+                self.ports.append(_Port(self, 2, trace.baseline_coverage))
             self.ready.set()
-            while len(self.closed) < 2:
+            while len(self.closed) < len(self.indices()):
                 request = self.mailbox.get()
                 operation, index, done, response, gates, cancelled = request
                 self._local()
@@ -130,7 +147,7 @@ class OriginalTargetTraceActor:
                     done.set()
                     request = None
                     continue
-                check(index in {0, 1} and type(index) is int)
+                check(index in self.indices() and type(index) is int)
                 if operation == "close":
                     self.traces[index].close()  # Never requires new permission/current.
                     self.closed.add(index)
@@ -159,7 +176,7 @@ class OriginalTargetTraceActor:
     def call(self, operation, index):
         self._local()
         check(type(operation) is str and operation in {"state", "coverage", "close"})
-        check(type(index) is int and index in {0, 1})
+        check(type(index) is int and index in self.indices())
         return self._exchange(operation, index)
 
     def pins(self, port, declaration=None, *, before_io):
@@ -223,7 +240,7 @@ class OriginalTargetTraceActor:
             return
         if index not in self.closed:
             self.call("close", index)
-        if self.closed == {0, 1}:
+        if self.closed == set(self.indices()):
             self.thread.join()
             check(self.finished.is_set() and not self.cleanup_failed)
 
@@ -232,7 +249,7 @@ class OriginalTargetTraceActor:
         if not self.attempted:
             return
         failed = False
-        for index in (1, 0):
+        for index in reversed(self.indices()):
             try:
                 self.close_trace(index)
             except Exception:
