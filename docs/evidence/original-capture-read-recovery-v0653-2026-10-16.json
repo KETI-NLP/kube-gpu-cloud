@@ -1,0 +1,435 @@
+{
+  "version": "v0.653",
+  "schema": "062",
+  "baseline_commit": "f79b22f",
+  "evidence_level": "LOCAL signed original S1/read-only recovery/current permission wire/CLI; GPU, BPF, bpffs and new central positive ports are TEST. Existing central API regression uses new /tmp PostgreSQL. ACTUAL only read-only environment preflight.",
+  "implementation": {
+    "original_signed_bootstrap_and_complete_S1_before_credential_IO": true,
+    "original_writer_lock_and_readonly_DB": true,
+    "no_native_key_binary_bundle_reconstruction": true,
+    "signed_origin_kind_peer_reference_and_managed_GPU_metadata": true,
+    "complete_original_PinIntent_Pins_Ready_required": true,
+    "per_IO_original_identity_and_fresh_central_Owned": true,
+    "exact_original_kernel_objects_readonly_maps": true,
+    "original_pins_and_Gap_preserved_candidate_FDs_only": true,
+    "mutex_same_reader_thread_no_lock_inversion_or_fork_adoption": true,
+    "no_new_observer_source_key_journal_accountant_or_fact": true,
+    "no_physical_continuity_settlement_or_execution_authority": true,
+    "qualified_terminal_unpin_and_actual_owner_loss_acceptance": false
+  },
+  "tests": {
+    "files": [
+      "tests/test_runtime_target_capture_recovery.py",
+      "tests/test_runtime_target_driver_pins.py",
+      "tests/test_runtime_target_trace_pins.py",
+      "tests/test_runtime_allocation_recovery.py",
+      "tests/test_runtime_permission_reader.py",
+      "tests/test_runtime_bootstrap.py"
+    ],
+    "collected": 212,
+    "executed": 212,
+    "passed": 212,
+    "new_tests": 31,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "collection_JUnit_exact": true,
+    "JUnit_seconds": 1585.707,
+    "source_files": 1626,
+    "prior_source_SHA_unchanged": 1623,
+    "changed_existing_source": [
+      "tests/test_runtime_target_driver_pins.py"
+    ],
+    "new_source": [
+      "packages/agent/src/gpu_platform_agent/runtime_target_capture_recovery.py",
+      "tests/test_runtime_target_capture_recovery.py"
+    ],
+    "full_collection": 0,
+    "full_execution": 0,
+    "DB35_or_live_DB_touched": false,
+    "warnings": 2
+  },
+  "preliminary": {
+    "source": "Transcribed tool terminal results, not pooled final evidence",
+    "checks": [
+      {
+        "session_id": 2290,
+        "terminal_chunk": "b74136",
+        "passed": 0,
+        "errors": 1,
+        "seconds": 1.3,
+        "reason": "sandbox maps /usr owner to 65534; existing native custody check correctly refuses"
+      },
+      {
+        "session_id": 68414,
+        "terminal_chunk": "23011d",
+        "passed": 0,
+        "failed": 1,
+        "seconds": 31.19,
+        "reason": "TEST assertion incorrectly queried journal after owner close; fixed assertion saves head before close, no product guard weakened"
+      },
+      {
+        "session_id": 21380,
+        "terminal_chunk": "007a7d",
+        "passed": 23,
+        "failed": 0,
+        "errors": 0,
+        "warnings": 2,
+        "seconds": 533.92,
+        "scope": "New recovery test file before eight later test cases were added; not latest final count"
+      },
+      {
+        "session_id": 62517,
+        "terminal_chunk": "e6c51f",
+        "collected": 0,
+        "executed": 0,
+        "exit_code": 4,
+        "reason": "preliminary collection referenced nonexistent runtime_permission_contract test filename; corrected to existing runtime_permission_reader.py"
+      }
+    ],
+    "included_in_final_pass_count": false
+  },
+  "actual_preflight": {
+    "level": "ACTUAL read-only environment preflight, not kernel pin or GPU computation acceptance",
+    "source": "transcribed terminal results; no raw credential/config contents copied",
+    "ssh_terminal_chunk": "506757",
+    "cluster_terminal_chunk": "37aed6",
+    "cluster_uid": "6ed4093c-ef08-4bab-947c-d60283ac91d1",
+    "spark": {
+      "node_uid": "3b7cf6ae-2634-45f6-9296-55f72f24035e",
+      "boot_id": "740756ad-e5bb-4547-8f43-85c3dba85604",
+      "kernel": "7.0.0-1019-nvidia",
+      "gpu": "NVIDIA GB10",
+      "driver": "580.178.04",
+      "rke2_agent": "active",
+      "bpffs": {
+        "target": "/sys/fs/bpf",
+        "type": "bpf",
+        "options": "rw,nosuid,nodev,noexec,relatime,mode=700",
+        "mode": "1700",
+        "owner": 0
+      }
+    },
+    "cluster_node_ready": {
+      "spark-6bd6": true,
+      "workstation1": true,
+      "workstation2": true
+    },
+    "existing_helper": {
+      "terminal_chunk": "27defb",
+      "daemonset_uid": "319f3aa3-49a3-4afc-8047-4cd65c1928f7",
+      "image": "nvcr.io/nvidia/k8s/container-toolkit:v1.19.1",
+      "hostPID": true,
+      "host_root_mount": "/host",
+      "host_root_read_only": true,
+      "separate_bpffs_write_mount_found": false,
+      "changes": 0
+    },
+    "notes": [
+      "Three actual Nodes; prior status Ready4 wording is not a four-Node count.",
+      "Existing bpffs root mode1700 is not the required existing private directory exact0700. No chmod/mkdir/mount/pin attempted.",
+      "OS/reboot was already accepted; no repeated OS change required.",
+      "Destination/helper/current authority and exact write scope must still be compared before actual pin effects."
+    ],
+    "cluster_host_writes": 0,
+    "gpu_compute": 0,
+    "operational_DB_connections": 0,
+    "deployments": 0,
+    "new_permissions_or_mounts": 0,
+    "first_release_complete": false
+  },
+  "preservation": {
+    "prior_v652_private_files": 32,
+    "original_document_hashes": 11,
+    "contents_printed": false,
+    "DB35_started_or_migrated": false
+  },
+  "verification": [
+    {
+      "command": [
+        "/tmp/gp374.rfGGli80/devsafe/bin/python",
+        "-B",
+        "scripts/check_design.py"
+      ],
+      "exit_code": 0
+    },
+    {
+      "command": [
+        "/tmp/gp374.rfGGli80/devsafe/bin/python",
+        "-B",
+        "scripts/openapi.py",
+        "--check"
+      ],
+      "exit_code": 0
+    },
+    {
+      "command": [
+        "/tmp/gp374.rfGGli80/devsafe/bin/python",
+        "-B",
+        "scripts/runtime_cri_proto.py",
+        "--check"
+      ],
+      "exit_code": 0
+    },
+    {
+      "command": [
+        ".venv/bin/ruff",
+        "check",
+        "packages/agent/src/gpu_platform_agent/runtime_target_capture_recovery.py",
+        "tests/test_runtime_target_capture_recovery.py",
+        "tests/test_runtime_target_driver_pins.py"
+      ],
+      "exit_code": 0
+    },
+    {
+      "command": [
+        ".venv/bin/ruff",
+        "format",
+        "--check",
+        "packages/agent/src/gpu_platform_agent/runtime_target_capture_recovery.py",
+        "tests/test_runtime_target_capture_recovery.py",
+        "tests/test_runtime_target_driver_pins.py"
+      ],
+      "exit_code": 0
+    },
+    {
+      "command": [
+        "git",
+        "diff",
+        "--check"
+      ],
+      "exit_code": 0
+    },
+    {
+      "command": [
+        "git",
+        "diff",
+        "--exit-code",
+        "--",
+        "uv.lock",
+        "packages/server/src/gpu_platform/adapters/postgres/migrations",
+        "docs/handoff/gpu-cluster-research",
+        "docs/handoff/sol-development/baseline.json",
+        "docs/handoff/sol-development/08-baseline-index.md"
+      ],
+      "exit_code": 0
+    }
+  ],
+  "private_references": [
+    {
+      "path": "/tmp/gp653.JI0ND9HZ/static-0-terminal.json",
+      "bytes": 126,
+      "sha256": "b296b578b27545c29f16b547251ea5c8317da6105e24afbec5a7233abc0a2617"
+    },
+    {
+      "path": "/tmp/gp653.JI0ND9HZ/static-0.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/tmp/gp653.JI0ND9HZ/static-0.stdout",
+      "bytes": 91,
+      "sha256": "79d98e3b4a6c4052f4a43c1743e76b222da31185fdddbe315acb96af7b3d38d8"
+    },
+    {
+      "path": "/tmp/gp653.JI0ND9HZ/static-1-terminal.json",
+      "bytes": 136,
+      "sha256": "6bee6eccdb50043053e52616aa2ab4fc39c9f829fdd4bd07d6899397f57a12fc"
+    },
+    {
+      "path": "/tmp/gp653.JI0ND9HZ/static-1.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/tmp/gp653.JI0ND9HZ/static-1.stdout",
+      "bytes": 26,
+      "sha256": "a86d57dc7bcba437e158462495a7bc9a47619d8b157469c5b1c1174f27b27e51"
+    },
+    {
+      "path": "/tmp/gp653.JI0ND9HZ/static-2-terminal.json",
+      "bytes": 146,
+      "sha256": "b8104feb8fce340b226c51b389ecd066c6cf32a8a21b0e7df351b1a254ff71c1"
+    },
+    {
+      "path": "/tmp/gp653.JI0ND9HZ/static-2.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/tmp/gp653.JI0ND9HZ/static-2.stdout",
+      "bytes": 54,
+      "sha256": "66658a836e6d89616df149533ca6b700704e6e22abf6adda0b620df63cd50fcd"
+    },
+    {
+      "path": "/tmp/gp653.JI0ND9HZ/static-3-terminal.json",
+      "bytes": 255,
+      "sha256": "4aff2606dbc0e298d6e35fd326f6707e6e2d7e31014c15d66e6128d6ab9d5b4e"
+    },
+    {
+      "path": "/tmp/gp653.JI0ND9HZ/static-3.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/tmp/gp653.JI0ND9HZ/static-3.stdout",
+      "bytes": 19,
+      "sha256": "82b3e6a6c090a57601d22943bd23fca9218d1031dbe5a7b754092f9a156b4f18"
+    },
+    {
+      "path": "/tmp/gp653.JI0ND9HZ/static-4-terminal.json",
+      "bytes": 271,
+      "sha256": "79cdadbac91ccc559e688f0d11f78e04d893794a129b41d6c9c9e31195c36845"
+    },
+    {
+      "path": "/tmp/gp653.JI0ND9HZ/static-4.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/tmp/gp653.JI0ND9HZ/static-4.stdout",
+      "bytes": 26,
+      "sha256": "eee76f865de5a9f2456950f710ae5d5f9b5bd0ea02aa54f614c5eed6642a0bfd"
+    },
+    {
+      "path": "/tmp/gp653.JI0ND9HZ/static-5-terminal.json",
+      "bytes": 77,
+      "sha256": "c4f3979d979bec03897ed97579b1d703d33251c1b609513e89e6283a5bf74777"
+    },
+    {
+      "path": "/tmp/gp653.JI0ND9HZ/static-5.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/tmp/gp653.JI0ND9HZ/static-5.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/tmp/gp653.JI0ND9HZ/static-6-terminal.json",
+      "bytes": 323,
+      "sha256": "be90b7ba21d5c939a7843d4ca08cfb3021d55dae892ccd6b5a6dcc0c49db5444"
+    },
+    {
+      "path": "/tmp/gp653.JI0ND9HZ/static-6.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/tmp/gp653.JI0ND9HZ/static-6.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/tmp/gp653.JI0ND9HZ/static-result.json",
+      "bytes": 1488,
+      "sha256": "dd4179080ae71288034d113cbf48e3a00dfd42a7c6d020f6217ed5fd5a8d5a48"
+    },
+    {
+      "path": "/tmp/gp653.JI0ND9HZ/document.py",
+      "bytes": 7198,
+      "sha256": "5a6d4f1b0d95efe84c81ce53e27ae364f291d5b964a19f0aecb7a663d552645e"
+    },
+    {
+      "path": "/tmp/gp653.JI0ND9HZ/review.json",
+      "bytes": 1404,
+      "sha256": "1b0d77be496937351f10b4f3d1d5b30f982ad5487ff56264e78785784d4e918a"
+    },
+    {
+      "path": "/tmp/gp653.JI0ND9HZ/final-audit.py",
+      "bytes": 3150,
+      "sha256": "64a25e638bfce52eec8725175d0beb221deecd498bcc757bf4d2f42c75129afd"
+    },
+    {
+      "path": "/tmp/gp653.JI0ND9HZ/verify.py",
+      "bytes": 4502,
+      "sha256": "2269dfc9057c9089ba9564bfd85429c570a161dacb5833cdf6882b045d78135c"
+    },
+    {
+      "path": "/tmp/gp653.JI0ND9HZ/preflight.json",
+      "bytes": 1689,
+      "sha256": "d63e3190232e95b3b786df29d716bd9baa24e20f73311b4fe76eb189e7b8baaf"
+    },
+    {
+      "path": "/tmp/gp653.JI0ND9HZ/preliminary.json",
+      "bytes": 1055,
+      "sha256": "6b92f0cfe6d9dc8aa1650859d755cea910d80364539dba294cd23ed3fde8a2e0"
+    },
+    {
+      "path": "/tmp/gp653.JI0ND9HZ/preserved.py",
+      "bytes": 1034,
+      "sha256": "5c8434fd1c50ecb5c30d66eb5df3cfe1557fcc9d918214b53f4c2c9e1c6ef6e8"
+    },
+    {
+      "path": "/tmp/gp653.JI0ND9HZ/preserved-result.json",
+      "bytes": 136,
+      "sha256": "ba56f71beb3c8602738cde619a31dec9bd505eb09b57136fbc1628298c9a7c2b"
+    },
+    {
+      "path": "/tmp/gp653.JI0ND9HZ/final-collection.stdout",
+      "bytes": 24515,
+      "sha256": "9b5d9463ad324bcd0b5280471434ec1955c868ba955e8fb7436bab8bfa04a6d8"
+    },
+    {
+      "path": "/tmp/gp653.JI0ND9HZ/final-collection.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/tmp/gp653.JI0ND9HZ/final-collection-terminal.json",
+      "bytes": 434,
+      "sha256": "4bb4f0f096ac06ca392b45cc7ca2d3b1f7ed18e59bddff65e1ba2956c20416cb"
+    },
+    {
+      "path": "/tmp/gp653.JI0ND9HZ/final-related.stdout",
+      "bytes": 1152,
+      "sha256": "95a38bdda74ede70bcaa301d882a346280760065da7f00d41ce1de3428da93dc"
+    },
+    {
+      "path": "/tmp/gp653.JI0ND9HZ/final-related.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/tmp/gp653.JI0ND9HZ/final-related-terminal.json",
+      "bytes": 468,
+      "sha256": "f13eca8a8459f88933510e98962984c62436bec9844014f7c037eee1d913a522"
+    },
+    {
+      "path": "/tmp/gp653.JI0ND9HZ/final-related.xml",
+      "bytes": 32407,
+      "sha256": "308a2775d07f321f498b78645d0a323c4b2e05e67f9dca727729ee971cd56279"
+    },
+    {
+      "path": "/tmp/gp653.JI0ND9HZ/final-test-source-before.json",
+      "bytes": 201080,
+      "sha256": "6837a3544114665689a6f6864718fb107a85d924bd5058b17e03a0c471972921"
+    },
+    {
+      "path": "/tmp/gp653.JI0ND9HZ/final-test-source-after.json",
+      "bytes": 201080,
+      "sha256": "6837a3544114665689a6f6864718fb107a85d924bd5058b17e03a0c471972921"
+    },
+    {
+      "path": "/tmp/gp653.JI0ND9HZ/final-test-result.json",
+      "bytes": 871,
+      "sha256": "a2325fd09c9e7f1514bc7cb8013ae0d60aa099e95619811b52b24cf4976bcc63"
+    }
+  ],
+  "deployed_product": {
+    "source": "b401f05373078344dc1640d1eb1176426221862b",
+    "image": "0.616",
+    "changed": false
+  },
+  "remaining": [
+    "P1-O3/R2 actual original pin/owner loss then NEW own RM/UVM create+close positive control; qualified original terminal cleanup and prospective independent recovery facts",
+    "Same actual user GPU/S1/raw/archive/headACK/current plus shared/export/deferred/DMA, original end/fence/whole host FD-VMA and existing nonzero central settlement",
+    "Multinode training/inference/progress/ETA/stop/drain",
+    "Same install P2 official offline/TLS/separate DB roles/API/CLI/worker/recovery",
+    "P3 runbooks/failure/backup restore/RC/fixed-source full regression"
+  ],
+  "full_collection": 0,
+  "full_execution": 0,
+  "first_release_complete": false
+}

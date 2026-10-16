@@ -193,6 +193,8 @@ def pin_setup(setup, monkeypatch, tmp_path):
         monkeypatch.setattr(ports, "TargetTrace", base)
         monkeypatch.setattr(ports, "TargetUVMReleaseTrace", Extended)
         kwargs["trace_pin_port"] = root
+        if "before_capture" in state:
+            state["before_capture"](node)
         return original(node, **kwargs)
 
     monkeypatch.setattr(lifecycle, "OriginalTargetDriverLifecycle", create)
