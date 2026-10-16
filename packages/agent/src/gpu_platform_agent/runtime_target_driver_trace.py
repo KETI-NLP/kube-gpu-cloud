@@ -31,11 +31,13 @@ def instructions(
     rm_system_pages=False,
     rm_dma=False,
     rm_dmabuf_import=False,
+    rm_imported_sgt=False,
     rm_error_sites_fd=None,
     rm_rw_link=None,
     rm_retirement=None,
     rm_resource_generation=None,
     rm_page_backings=None,
+    rm_import_backing=None,
 ):
     check(all(type(v) is int and 0 <= v < 2**31 for v in (state_fd, threads_fd, objects_fd)))
     check(type(group_id) is int and 0 < group_id < 2**63)
@@ -92,7 +94,26 @@ def instructions(
             )
         )
     )
-    typed = rm_rwlock or rm_system_pages or rm_dma or rm_dmabuf_import
+    check(
+        type(rm_imported_sgt) is bool
+        and (
+            not rm_imported_sgt
+            or rm
+            and rm_resource_generation is not None
+            and not any(
+                (
+                    all_rm_blocks,
+                    rm_block_sizes,
+                    rm_block_callers,
+                    rm_rwlock,
+                    rm_system_pages,
+                    rm_dma,
+                    rm_dmabuf_import,
+                )
+            )
+        )
+    )
+    typed = rm_rwlock or rm_system_pages or rm_dma or rm_dmabuf_import or rm_imported_sgt
     check(
         rm_error_sites_fd is None
         or type(rm_error_sites_fd) is int
@@ -155,7 +176,7 @@ def instructions(
         and len(set((state_fd, threads_fd, *rm_resource_generation))) == 5
         and objects_fd == rm_resource_generation[1]
         and rm
-        and sum((rm_system_pages, rm_dma, rm_dmabuf_import)) == 1
+        and sum((rm_system_pages, rm_dma, rm_dmabuf_import, rm_imported_sgt)) == 1
         and not any((all_rm_blocks, rm_rwlock, rm_block_sizes, rm_block_callers))
         and rm_rw_link is rm_retirement is rm_error_sites_fd is None
     )
@@ -169,13 +190,25 @@ def instructions(
         and len(set((state_fd, threads_fd, *rm_resource_generation, *rm_page_backings))) == 7
     )
     check(not resource or not rm_dma or rm_page_backings is not None)
+    check(
+        rm_import_backing is None
+        if not rm_imported_sgt
+        else type(rm_import_backing) is int
+        and 0 <= rm_import_backing < 2**31
+        and rm_import_backing not in (state_fd, threads_fd, *rm_resource_generation)
+    )
     linked = rm_rw_link is not None or rm_retirement is not None or resource
     generations = rm_retirement is not None or resource
     if resource:
         from gpu_platform_agent.runtime_rm_resource_program import resource_program
 
         p = resource_program(
-            rm_resource_generation, rm_page_backings, kind, rm_dma, rm_dmabuf_import
+            rm_resource_generation,
+            (rm_import_backing,) if rm_imported_sgt else rm_page_backings,
+            kind,
+            rm_dma,
+            rm_dmabuf_import,
+            sgt=rm_imported_sgt,
         )
     elif rm_retirement is not None:
         from gpu_platform_agent.runtime_rm_retirement_program import retirement_program
@@ -275,6 +308,8 @@ def instructions(
                     src=6,
                     off=40
                     if rm_dma or rm_dmabuf_import
+                    else 32
+                    if rm_imported_sgt
                     else 0
                     if rm and not rm_system_pages
                     else 8,
@@ -290,6 +325,8 @@ def instructions(
                 e(0x85, imm=113)
                 b(0x55, "error", dst=0, imm=0)
                 e(0x79, dst=8, src=10, off=-16)
+            elif rm_imported_sgt:
+                e(0x79, dst=8, src=6, off=24)  # public nv_unregister_sgt priv_data
             else:
                 e(0x79, dst=8, src=6, off=0)
             e(0x7B, dst=10, src=8, off=-16)
@@ -311,6 +348,11 @@ def instructions(
                 b(0x5D, "error", dst=1, src=2)
                 e(0x79, dst=1, src=0, off=16)
                 e(0x79, dst=2, src=6, off=8)
+                b(0x5D, "error", dst=1, src=2)
+            if rm_imported_sgt:
+                p.dma_identity()
+                e(0x79, dst=1, src=0, off=8)  # original public nv_state identity
+                e(0x79, dst=2, src=6, off=0)
                 b(0x5D, "error", dst=1, src=2)
             # Latch the selected block before publishing its free entry.
             if not generations:
@@ -349,6 +391,16 @@ def instructions(
                 b(0x55, "error", dst=0, imm=0)
                 if resource:
                     p.backing_frame(frame)
+        if rm_imported_sgt and create:
+            e(0x79, dst=1, src=6, off=0)  # opaque public nv_state*, not a field read
+            b(0x15, "error", dst=1, imm=0)
+            e(0x7B, dst=10, src=1, off=frame + 16)
+            e(0x79, dst=1, src=6, off=16)  # public page_count argument3
+            b(0x15, "error", dst=1, imm=0)
+            e(0x7B, dst=10, src=1, off=frame + 24)
+            e(0x79, dst=1, src=6, off=48)  # public import_priv argument7, identity only
+            e(0x7B, dst=10, src=1, off=frame + 32)
+            p.backing_frame(frame)
         if rm_dmabuf_import:
             for offset in (16, 24):
                 e(0x7A, dst=10, off=frame + offset, imm=0)

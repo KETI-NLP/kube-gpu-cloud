@@ -1,0 +1,473 @@
+{
+  "version": "v0.689",
+  "schema": "062",
+  "baseline_commit": "b25aa1653eeba65ab5f80ee2a873f6853a094d8b",
+  "first_release_complete": false,
+  "evidence_level": "LOCAL production implementation and CPU/TEST public ABI/CAS/history/custody regression only. No real SGT kernel verifier/attachment or GPU/central release acceptance. Product remains sourcef42659a/image684, last actual v688.",
+  "implementation": {
+    "original_import_entry_stamp_rechecked_at_register_return": true,
+    "public_register_output_slot": 5,
+    "public_import_identity_argument": 7,
+    "public_unregister_identity_argument": 4,
+    "private_driver_structure_reads": false,
+    "retained_generation_CAS_and_positive_unregister": true,
+    "new_accountant_or_authority": false,
+    "legacy_resource_bytecodes_preserved": 12,
+    "existing_V4_wire_and_roles_unchanged": true,
+    "new_explicit_S1_capture_pin_profile_integrated": false
+  },
+  "vendor_source": {
+    "official_archive": {
+      "path": "/tmp/gp638.TKbNdDLO/nvidia-580.178.04.tar.gz",
+      "bytes": 23326723,
+      "sha256": "f30d4c20feda9f570a69084573a72423067e1e2d46c50ca58c391664872a9e01"
+    },
+    "archive_members_exact": true,
+    "source_only_not_actual_unresolved_DMA_provenance": true,
+    "files": [
+      {
+        "path": "/tmp/gp638.TKbNdDLO/open-gpu-kernel-modules-580.178.04/kernel-open/nvidia/nv.c",
+        "bytes": 160285,
+        "sha256": "4f251e44dfd400d7611b57a029d0b38b6e8a67a30f4971085aad56029753aa40",
+        "url": "https://github.com/NVIDIA/open-gpu-kernel-modules/blob/580.178.04/kernel-open/nvidia/nv.c",
+        "archive_member": "open-gpu-kernel-modules-580.178.04/kernel-open/nvidia/nv.c"
+      },
+      {
+        "path": "/tmp/gp638.TKbNdDLO/open-gpu-kernel-modules-580.178.04/kernel-open/nvidia/nv-dma.c",
+        "bytes": 27162,
+        "sha256": "45c65593e03cf1b98a175b596217bd6e84458dc133c75785f118e15c1e124da7",
+        "url": "https://github.com/NVIDIA/open-gpu-kernel-modules/blob/580.178.04/kernel-open/nvidia/nv-dma.c",
+        "archive_member": "open-gpu-kernel-modules-580.178.04/kernel-open/nvidia/nv-dma.c"
+      },
+      {
+        "path": "/tmp/gp638.TKbNdDLO/open-gpu-kernel-modules-580.178.04/kernel-open/nvidia/nv-dmabuf.c",
+        "bytes": 51395,
+        "sha256": "582f72df921679ebe300a3ba0e92aefeb574100a14a0aa8c2c998ebd30c078aa",
+        "url": "https://github.com/NVIDIA/open-gpu-kernel-modules/blob/580.178.04/kernel-open/nvidia/nv-dmabuf.c",
+        "archive_member": "open-gpu-kernel-modules-580.178.04/kernel-open/nvidia/nv-dmabuf.c"
+      },
+      {
+        "path": "/tmp/gp638.TKbNdDLO/open-gpu-kernel-modules-580.178.04/src/nvidia/arch/nvalloc/unix/src/osmemdesc.c",
+        "bytes": 39181,
+        "sha256": "1e6f561f94216a622a1314b819425e41c7e300f404258a6c502d34921604660d",
+        "url": "https://github.com/NVIDIA/open-gpu-kernel-modules/blob/580.178.04/src/nvidia/arch/nvalloc/unix/src/osmemdesc.c",
+        "archive_member": "open-gpu-kernel-modules-580.178.04/src/nvidia/arch/nvalloc/unix/src/osmemdesc.c"
+      }
+    ]
+  },
+  "execution": {
+    "cluster_host_GPU_or_live_DB_access": false,
+    "DB35_started_or_migrated": false,
+    "actual_new_hooks": 0,
+    "actual_new_pins": 0,
+    "redeployments": 0,
+    "source_key_epoch_mount_RBAC_driver_changes": 0,
+    "standalone_planned_footprint": {
+      "public_hooks": 8,
+      "maps": 10,
+      "owned_FDs": 34
+    }
+  },
+  "tests": {
+    "files": [
+      "tests/test_runtime_rm_imported_sgt.py",
+      "tests/test_runtime_rm_resource_graph.py",
+      "tests/test_runtime_rm_resource_history.py",
+      "tests/test_runtime_rm_resource_report.py",
+      "tests/test_runtime_rm_resource_contract.py",
+      "tests/test_runtime_target_driver_trace.py",
+      "tests/test_runtime_rm_retirement_trace.py",
+      "tests/test_runtime_rm_generation_trace.py",
+      "tests/test_runtime_rm_os_error_trace.py",
+      "tests/test_runtime_rm_os_block_trace.py",
+      "tests/test_runtime_rm_system_pages_trace.py",
+      "tests/test_runtime_rm_dma_map_trace.py",
+      "tests/test_runtime_rm_dmabuf_import_trace.py",
+      "tests/test_runtime_target_driver_actor.py",
+      "tests/test_runtime_target_driver_pin_actor.py",
+      "tests/test_runtime_resource_pin_reader.py",
+      "tests/test_runtime_target_resource_capture.py",
+      "tests/test_runtime_target_trace_pins.py",
+      "tests/test_runtime_target_generation_pins.py",
+      "tests/test_runtime_target_capture_recovery.py",
+      "tests/test_runtime_target_capture_retirement.py",
+      "tests/test_runtime_target_trace_retirement.py",
+      "tests/test_runtime_target_driver_capture.py"
+    ],
+    "collected": 1501,
+    "executed": 1501,
+    "passed": 1501,
+    "new_tests": 137,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "collection_JUnit_exact": true,
+    "JUnit_seconds": 1776.013,
+    "source_files": 1692,
+    "prior_source_SHA_unchanged": 1684,
+    "changed_source": [
+      "packages/agent/src/gpu_platform_agent/runtime_rm_resource_graph.py",
+      "packages/agent/src/gpu_platform_agent/runtime_rm_resource_history.py",
+      "packages/agent/src/gpu_platform_agent/runtime_rm_resource_program.py",
+      "packages/agent/src/gpu_platform_agent/runtime_target_driver_trace.py",
+      "packages/evidence/src/gpu_platform_evidence/runtime_rm_resource_graph.py"
+    ],
+    "new_source": [
+      "packages/agent/src/gpu_platform_agent/runtime_rm_imported_sgt.py",
+      "packages/evidence/src/gpu_platform_evidence/runtime_rm_imported_sgt.py",
+      "tests/test_runtime_rm_imported_sgt.py"
+    ],
+    "legacy_resource_bytecodes_SHA_verified": 12,
+    "full_collection": 0,
+    "full_execution": 0,
+    "cluster_host_GPU_live_DB_or_DB35_access": false,
+    "warnings": 2,
+    "source_manifest": "/tmp/gp689.oP1ghN6U/final-test-source-after.json",
+    "post_format_TEST_reverification": {
+      "files": [
+        "tests/test_runtime_rm_imported_sgt.py"
+      ],
+      "collected": 137,
+      "executed": 137,
+      "passed": 137,
+      "new_tests": 137,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "collection_JUnit_exact": true,
+      "JUnit_seconds": 0.904,
+      "source_files": 1692,
+      "prior_source_SHA_unchanged": 1684,
+      "changed_source": [
+        "packages/agent/src/gpu_platform_agent/runtime_rm_resource_graph.py",
+        "packages/agent/src/gpu_platform_agent/runtime_rm_resource_history.py",
+        "packages/agent/src/gpu_platform_agent/runtime_rm_resource_program.py",
+        "packages/agent/src/gpu_platform_agent/runtime_target_driver_trace.py",
+        "packages/evidence/src/gpu_platform_evidence/runtime_rm_resource_graph.py"
+      ],
+      "new_source": [
+        "packages/agent/src/gpu_platform_agent/runtime_rm_imported_sgt.py",
+        "packages/evidence/src/gpu_platform_evidence/runtime_rm_imported_sgt.py",
+        "tests/test_runtime_rm_imported_sgt.py"
+      ],
+      "legacy_resource_bytecodes_SHA_verified": 12,
+      "full_collection": 0,
+      "full_execution": 0,
+      "cluster_host_GPU_live_DB_or_DB35_access": false,
+      "warnings": 2,
+      "source_manifest": "/tmp/gp689.oP1ghN6U/stable/final-test-source-after.json"
+    },
+    "unchanged_other_source_files_between_runs": 1691,
+    "TEST_format_AST_equivalent": true,
+    "run_counts_not_added": true
+  },
+  "preliminary_runs_not_added": {
+    "first_105_and_460_not_final": true
+  },
+  "actual_product": {
+    "source": "f42659a794324d0f935850837f24c228f6810995",
+    "image": "v0.684",
+    "last_actual_evidence": "installed-v4-owner-loss-acceptance-v0688-2026-10-17",
+    "fresh_live_access_this_increment": false,
+    "Unknown_reservation_Credit_oldGap_writes": 0
+  },
+  "remaining": {
+    "actual_v688_unresolved_DMA_input_cause_proven": false,
+    "prospective_import_SGT_DMA_chain_integrated": false,
+    "original_signed_S1_pin_owner_loss_integration": false,
+    "whole_target_end_fence_host_FD_VMA_qualification": false,
+    "actual_user_GPU_central_nonzero_accounting": false,
+    "multinode_progress_ETA_stop_drain": false,
+    "same_install_P2_journey_and_P3_RC_full_regression": false
+  },
+  "validation": {
+    "final_checks": [
+      {
+        "command": [
+          "/tmp/gp374.rfGGli80/devsafe/bin/python",
+          "-B",
+          "scripts/check_design.py"
+        ],
+        "exit_code": 0
+      },
+      {
+        "command": [
+          "/tmp/gp374.rfGGli80/devsafe/bin/python",
+          "-B",
+          "scripts/openapi.py",
+          "--check"
+        ],
+        "exit_code": 0
+      },
+      {
+        "command": [
+          "/tmp/gp374.rfGGli80/devsafe/bin/python",
+          "-B",
+          "scripts/runtime_cri_proto.py",
+          "--check"
+        ],
+        "exit_code": 0
+      },
+      {
+        "command": [
+          ".venv/bin/ruff",
+          "check",
+          "packages/agent/src/gpu_platform_agent/runtime_rm_resource_graph.py",
+          "packages/agent/src/gpu_platform_agent/runtime_rm_resource_history.py",
+          "packages/agent/src/gpu_platform_agent/runtime_rm_resource_program.py",
+          "packages/agent/src/gpu_platform_agent/runtime_target_driver_trace.py",
+          "packages/evidence/src/gpu_platform_evidence/runtime_rm_resource_graph.py",
+          "packages/agent/src/gpu_platform_agent/runtime_rm_imported_sgt.py",
+          "packages/evidence/src/gpu_platform_evidence/runtime_rm_imported_sgt.py",
+          "tests/test_runtime_rm_imported_sgt.py"
+        ],
+        "exit_code": 0
+      },
+      {
+        "command": [
+          ".venv/bin/ruff",
+          "format",
+          "--check",
+          "packages/agent/src/gpu_platform_agent/runtime_rm_resource_graph.py",
+          "packages/agent/src/gpu_platform_agent/runtime_rm_resource_history.py",
+          "packages/agent/src/gpu_platform_agent/runtime_rm_resource_program.py",
+          "packages/agent/src/gpu_platform_agent/runtime_target_driver_trace.py",
+          "packages/evidence/src/gpu_platform_evidence/runtime_rm_resource_graph.py",
+          "packages/agent/src/gpu_platform_agent/runtime_rm_imported_sgt.py",
+          "packages/evidence/src/gpu_platform_evidence/runtime_rm_imported_sgt.py",
+          "tests/test_runtime_rm_imported_sgt.py"
+        ],
+        "exit_code": 0
+      },
+      {
+        "command": [
+          "git",
+          "diff",
+          "--check",
+          "HEAD"
+        ],
+        "exit_code": 0
+      },
+      {
+        "command": [
+          "git",
+          "diff",
+          "--exit-code",
+          "HEAD",
+          "--",
+          "uv.lock",
+          "deploy",
+          "docs/handoff/gpu-cluster-research",
+          "docs/handoff/sol-development/baseline.json",
+          "docs/handoff/sol-development/08-baseline-index.md"
+        ],
+        "exit_code": 0
+      }
+    ],
+    "source_SHA_verified": 1692,
+    "initial_private_refs_verified": 36,
+    "previous688_private_refs_verified": 106,
+    "credential_pattern_scan": "clear",
+    "final_source_syntax_readback": {
+      "source_files_current_SHA_verified": 1692,
+      "other_sources_unmodified_between_runs": 1691,
+      "only_changed_path": "tests/test_runtime_rm_imported_sgt.py",
+      "TEST_AST_same_recomputed": true,
+      "primary_test_source_SHA256": "670f7e4720cd3f5e553d540b4e0d3c1605db3228022c96d13ae6b2e2c106393e",
+      "formatted_test_source_SHA256": "d39f9d2aae5d8bb881bd51213bdc8334050d710202e1677caaaa4199e80e60fa",
+      "TEST_AST_SHA256": "0917d46df0f63a679315b761428b31347159645ae8ec3c7e5c015fd3c8d60a3e"
+    }
+  },
+  "private_references": [
+    {
+      "path": "/tmp/gp689.oP1ghN6U/review-result.json",
+      "bytes": 2806,
+      "sha256": "8608426025ad37c438de5b2802ee88f1c720e9f63ca863284eb17f904c885ced"
+    },
+    {
+      "path": "/tmp/gp689.oP1ghN6U/final-source-syntax-readback.json",
+      "bytes": 459,
+      "sha256": "f7d291117f81777330dfaa1b35b852cb8416bf2695dceb045601b69de2d13449"
+    },
+    {
+      "path": "/tmp/gp689.oP1ghN6U/build-evidence.py",
+      "bytes": 6093,
+      "sha256": "fbd7bc49d8d6be7ab33a2409b85e3c363168d176bee5424c69a51385964f9b8c"
+    },
+    {
+      "path": "/tmp/gp689.oP1ghN6U/continuation-checkpoint.json",
+      "bytes": 1171,
+      "sha256": "1a6f6080e6b884880f9d2e700a881478d0b5be1b3e59f4623cf3f635f86def2c"
+    },
+    {
+      "path": "/tmp/gp689.oP1ghN6U/final-collection-started.json",
+      "bytes": 20,
+      "sha256": "fe0174c4f65b9bfc74af582c3de51dcb10ef4100be0728b7a69be6e7de1f0cc4"
+    },
+    {
+      "path": "/tmp/gp689.oP1ghN6U/final-collection-terminal.json",
+      "bytes": 20,
+      "sha256": "8f0c1c520d4343f54805dcdaa74287fb690f4d610186020a9343b1407654bdbd"
+    },
+    {
+      "path": "/tmp/gp689.oP1ghN6U/final-collection.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/tmp/gp689.oP1ghN6U/final-collection.stdout",
+      "bytes": 171500,
+      "sha256": "eaa8c9b51742f62e141e8d9fa590349d460c153e2400a97eb3c78dec6853ad2a"
+    },
+    {
+      "path": "/tmp/gp689.oP1ghN6U/final-related-started.json",
+      "bytes": 20,
+      "sha256": "5ab548228dbf281d6057dcf2f61bf5cb734474cc55955149bd51c85316713cbc"
+    },
+    {
+      "path": "/tmp/gp689.oP1ghN6U/final-related-terminal.json",
+      "bytes": 20,
+      "sha256": "8f0c1c520d4343f54805dcdaa74287fb690f4d610186020a9343b1407654bdbd"
+    },
+    {
+      "path": "/tmp/gp689.oP1ghN6U/final-related.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/tmp/gp689.oP1ghN6U/final-related.stdout",
+      "bytes": 2593,
+      "sha256": "36579c7df9faf943c9c72cd9cfbfc21acf1a0a6f0cd6fd5894831a58ad089929"
+    },
+    {
+      "path": "/tmp/gp689.oP1ghN6U/final-related.xml",
+      "bytes": 230955,
+      "sha256": "50f43db2ce71f50b455a0d1f8e5801055c77fe08f3185b4e9b814dde2949e97f"
+    },
+    {
+      "path": "/tmp/gp689.oP1ghN6U/final-test-result.json",
+      "bytes": 2187,
+      "sha256": "d1b4db792bd361bc0f19925fc0497953188f93a64aab94507fdfec83c46e9f10"
+    },
+    {
+      "path": "/tmp/gp689.oP1ghN6U/final-test-source-after.json",
+      "bytes": 209456,
+      "sha256": "17a8fc2a7e381be12526c2b2b2ff708f534e0c7286ef807a3478af0407c90b42"
+    },
+    {
+      "path": "/tmp/gp689.oP1ghN6U/final-test-source-before.json",
+      "bytes": 209456,
+      "sha256": "17a8fc2a7e381be12526c2b2b2ff708f534e0c7286ef807a3478af0407c90b42"
+    },
+    {
+      "path": "/tmp/gp689.oP1ghN6U/final-tests.py",
+      "bytes": 3788,
+      "sha256": "d521064b9c63ef70957394281ced76d1ef79d091b73798dabaff46fe05f65a03"
+    },
+    {
+      "path": "/tmp/gp689.oP1ghN6U/preformat-test-syntax.json",
+      "bytes": 165,
+      "sha256": "f757d74e66181cd2e363d2cf05f4dc572f1d6632bf193b4ad9851ea54233b314"
+    },
+    {
+      "path": "/tmp/gp689.oP1ghN6U/review.py",
+      "bytes": 3374,
+      "sha256": "2566d39ee7d17a25d7f28b7ab8d73a7fef4810e76163018db7369abba311c635"
+    },
+    {
+      "path": "/tmp/gp689.oP1ghN6U/stable/final-collection-started.json",
+      "bytes": 20,
+      "sha256": "0d0fca640c040b9b1c251c36b1095cfc415f17365be9300224d5131a80050133"
+    },
+    {
+      "path": "/tmp/gp689.oP1ghN6U/stable/final-collection-terminal.json",
+      "bytes": 20,
+      "sha256": "8f0c1c520d4343f54805dcdaa74287fb690f4d610186020a9343b1407654bdbd"
+    },
+    {
+      "path": "/tmp/gp689.oP1ghN6U/stable/final-collection.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/tmp/gp689.oP1ghN6U/stable/final-collection.stdout",
+      "bytes": 16855,
+      "sha256": "999b2f44a79852db970b48c64071e2ce96cac5324f28091912d6bada736d1508"
+    },
+    {
+      "path": "/tmp/gp689.oP1ghN6U/stable/final-related-started.json",
+      "bytes": 20,
+      "sha256": "4cda14361ab9afbccaa3a03fcf875e335ace43718798795eda22f09c866ce190"
+    },
+    {
+      "path": "/tmp/gp689.oP1ghN6U/stable/final-related-terminal.json",
+      "bytes": 20,
+      "sha256": "8f0c1c520d4343f54805dcdaa74287fb690f4d610186020a9343b1407654bdbd"
+    },
+    {
+      "path": "/tmp/gp689.oP1ghN6U/stable/final-related.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/tmp/gp689.oP1ghN6U/stable/final-related.stdout",
+      "bytes": 1059,
+      "sha256": "00d80ccd60eb1a546f2c40869611105d10e64a1327d6ac5dbb8b88c371097523"
+    },
+    {
+      "path": "/tmp/gp689.oP1ghN6U/stable/final-related.xml",
+      "bytes": 21700,
+      "sha256": "5f47657a55bcba6734a8fb79998bd5f739e499f65d8ad33b830c8eceeab6ef30"
+    },
+    {
+      "path": "/tmp/gp689.oP1ghN6U/stable/final-test-result.json",
+      "bytes": 1082,
+      "sha256": "69a931ce6cb1920e534d3716e149aa82c714df300ffe0ea4a32a66fb3056aa98"
+    },
+    {
+      "path": "/tmp/gp689.oP1ghN6U/stable/final-test-source-after.json",
+      "bytes": 209456,
+      "sha256": "b36fec0ea515bd9d37cab1e6da5f77f6bbabf131e8d69c8e7f3c6b75a95bb31e"
+    },
+    {
+      "path": "/tmp/gp689.oP1ghN6U/stable/final-test-source-before.json",
+      "bytes": 209456,
+      "sha256": "b36fec0ea515bd9d37cab1e6da5f77f6bbabf131e8d69c8e7f3c6b75a95bb31e"
+    },
+    {
+      "path": "/tmp/gp689.oP1ghN6U/stable/followup.py",
+      "bytes": 1738,
+      "sha256": "8d7592ade09bd4e245785b8ec95fdf0affedf3455328d5ef12d3086e72fb0aa4"
+    },
+    {
+      "path": "/tmp/gp689.oP1ghN6U/stable/run.py",
+      "bytes": 1203,
+      "sha256": "e8de77c529536d01fd4d918faea8919de6fe8190a5d7085a0aab9ea2d1738902"
+    },
+    {
+      "path": "/tmp/gp689.oP1ghN6U/stable/runner-started.json",
+      "bytes": 16,
+      "sha256": "70074b7d6298c31a15de21e061bc37d8b50c142eed76f283c7d3edb589166299"
+    },
+    {
+      "path": "/tmp/gp689.oP1ghN6U/stable/runner-terminal.json",
+      "bytes": 16,
+      "sha256": "124fd50cb6d223cdd18fedc166d00af7254199b6e6dedf9be82f71db87af6d01"
+    },
+    {
+      "path": "/tmp/gp689.oP1ghN6U/stable/test-format-completed.json",
+      "bytes": 225,
+      "sha256": "dc3612a068b5d90a8d22b8db2c2281e4ab98161c426d4356dfd324df6af9878c"
+    },
+    {
+      "path": "/tmp/gp689.oP1ghN6U/vendor-proof.py",
+      "bytes": 1618,
+      "sha256": "5ba5ab9e0727cd3f69478a3aec6a3c135ee1341484d02150999c83d6767eb922"
+    },
+    {
+      "path": "/tmp/gp689.oP1ghN6U/vendor-source-proof.json",
+      "bytes": 2026,
+      "sha256": "8441e0e7f0ab59d9c18924a0197bd89a23441f5e77a448ae1f064cff878c7439"
+    }
+  ]
+}

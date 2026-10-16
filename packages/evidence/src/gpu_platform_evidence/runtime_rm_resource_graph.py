@@ -27,7 +27,7 @@ MONOTONIC = (
 
 
 def validate_resource(row, mode):
-    require(type(mode) is str and mode in MODES)
+    require(type(mode) is str and mode in (*MODES, "rm_imported_sgt"))
     shape(
         row,
         "profile resource_kind captured_blocks pending_blocks retained_generations "

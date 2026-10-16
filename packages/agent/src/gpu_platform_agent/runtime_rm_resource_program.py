@@ -21,7 +21,7 @@ class _Resource(_Lifecycle, _Program):
         e, b = self.emit, self.branch
         e(0x79, dst=1, src=10, off=frame + 32)
         e(0x7B, dst=10, src=1, off=-256)
-        for index, fd in enumerate(self.backings, 1):
+        for index, fd in enumerate(self.backings, 3 if self.sgt else 1):
             done = "backing-entry-done-" + str(index)
             self.map(fd)
             self.address(2, -256)
@@ -43,7 +43,7 @@ class _Resource(_Lifecycle, _Program):
         e(0x7B, dst=10, src=1, off=-256)
         e(0x79, dst=1, src=9, off=64)
         b(0x15, "backing-checked", dst=1, imm=0)  # never discover a later generation
-        for index, fd in enumerate(self.backings, 1):
+        for index, fd in enumerate(self.backings, 3 if self.sgt else 1):
             done = "backing-return-done-" + str(index)
             b(0x55, done, dst=1, imm=index)
             self.map(fd)
@@ -60,7 +60,7 @@ class _Resource(_Lifecycle, _Program):
 
     def link_value(self, value):
         e, b = self.emit, self.branch
-        if self.dma:
+        if self.dma or self.sgt:
             self.check_backing()
         e(0x62, dst=10, off=-192, imm=0)
         self.map(self.counter)
@@ -85,11 +85,11 @@ class _Resource(_Lifecycle, _Program):
         e(0x7B, dst=3, src=1, off=8)
         for off in range(24, 72, 8):
             e(0x7A, dst=3, off=off, imm=0)
-        if self.dma or self.imported:
+        if self.dma or self.imported or self.sgt:
             for source, destination in ((16, 24), (24, 32)):
                 e(0x79, dst=1, src=9, off=source)
                 e(0x7B, dst=3, src=1, off=destination)
-        if self.dma:
+        if self.dma or self.sgt:
             for source, destination in ((32, 40), (56, 48), (64, 56)):
                 e(0x79, dst=1, src=9, off=source)
                 e(0x7B, dst=3, src=1, off=destination)
@@ -133,8 +133,9 @@ class _Resource(_Lifecycle, _Program):
         self.flags(11, 27)
 
 
-def resource_program(generation, backings, kind, dma, imported):
+def resource_program(generation, backings, kind, dma, imported, *, sgt=False):
     p = _Resource()
     p.counter, p.objects_fd, p.history_fd = generation
     p.backings, p.kind, p.dma, p.imported, p.rw = backings, kind, dma, imported, False
+    p.sgt = sgt
     return p

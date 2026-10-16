@@ -14,7 +14,7 @@ MODES = {"rm_system_pages", "rm_dma", "rm_dmabuf_import"}
 
 
 def verify(sample, read, next_key, pin, mode):
-    check(type(mode) is str and mode in MODES)
+    check(type(mode) is str and mode in MODES | {"rm_imported_sgt"})
     check(type(pin) is tuple and len(pin) == 3 and len(set(pin)) == 3)
     check(all(type(fd) is int and 0 <= fd < 2**31 for fd in pin))
     counter, objects, history = pin
@@ -38,8 +38,9 @@ def verify(sample, read, next_key, pin, mode):
         pointer, initial, flags, device, quantity, backing, stamp, kind, creator = row
         check(pointer > 0 and initial == token * 16 + 1 and flags in {3, 11, 27})
         check(pointer not in latest or rows[latest[pointer]][2] == 27)
-        if mode == "rm_dma":
-            check(device > 0 and quantity > 0 and creator == 0 and kind in {0, 1, 2})
+        if mode in {"rm_dma", "rm_imported_sgt"}:
+            kinds = {0, 1, 2} if mode == "rm_dma" else {0, 3}
+            check(device > 0 and quantity > 0 and creator == 0 and kind in kinds)
             check(stamp == 0 if kind == 0 else backing > 0 and stamp % 16 == 1)
         elif mode == "rm_dmabuf_import":
             check(device > 0 and quantity < 2**31 and creator > 0)

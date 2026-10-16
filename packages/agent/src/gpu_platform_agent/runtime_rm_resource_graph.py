@@ -22,8 +22,8 @@ class _ResourceTrace(RMOSBlockTrace):
     MODE = ""
     FUNCTIONS = ()
 
-    def __init__(self, current, group_id, level, *, thread_bound=False, pages=None):
-        check(type(self) in {_System, _Contiguous, _DMA, _Import})
+    def __init__(self, current, group_id, level, *, thread_bound=False, pages=None, imported=None):
+        check(type(self) in {_System, _Contiguous, _DMA, _Import, _SGT})
         check(
             pages is None
             if self.MODE != "rm_dma"
@@ -40,6 +40,17 @@ class _ResourceTrace(RMOSBlockTrace):
                 for p in pages
             )
         )
+        check(
+            imported is None
+            if self.MODE != "rm_imported_sgt"
+            else type(imported) is _Import
+            and imported.current is current
+            and imported.group_id == group_id
+            and imported.level == level
+            and imported.started
+            and not imported.closed
+        )
+        self.imported = imported
         self.pages = pages
         self.resource_pins = None
         self.io_pins = None
@@ -48,7 +59,13 @@ class _ResourceTrace(RMOSBlockTrace):
         self.scope_pin = self._scope()
 
     def _scope(self):
-        return (*super()._scope(), self.MODE, self.FUNCTIONS, self.pages)
+        return (
+            *super()._scope(),
+            self.MODE,
+            self.FUNCTIONS,
+            self.pages,
+            getattr(self, "imported", None),
+        )
 
     def _fresh(self):
         super()._fresh()
@@ -59,6 +76,12 @@ class _ResourceTrace(RMOSBlockTrace):
             for page in self.pages:
                 page._fresh()
                 check(page.owner == self.owner and page.cpus == self.cpus and not page.closed)
+        imported = getattr(self, "imported", None)
+        if imported is not None:
+            imported._fresh()
+            check(
+                imported.owner == self.owner and imported.cpus == self.cpus and not imported.closed
+            )
 
     def extra_maps(self):
         fds = []
@@ -82,6 +105,7 @@ class _ResourceTrace(RMOSBlockTrace):
             rm_page_backings=None
             if self.pages is None
             else tuple(p.objects_fd for p in self.pages),
+            rm_import_backing=self.imported.objects_fd if self.MODE == "rm_imported_sgt" else None,
         )
 
     def _read(self, fd, key, words):
@@ -125,6 +149,11 @@ class _DMA(_ResourceTrace):
 class _Import(_ResourceTrace):
     MODE = "rm_dmabuf_import"
     FUNCTIONS = b"nv_dma_import_from_fd\0", b"nv_dma_release_dma_buf\0"
+
+
+class _SGT(_ResourceTrace):
+    MODE = "rm_imported_sgt"
+    FUNCTIONS = b"nv_register_sgt\0", b"nv_unregister_sgt\0"
 
 
 class RMResourceGraphTrace:
