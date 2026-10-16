@@ -81,66 +81,48 @@ def inputs(value):
         raise AllocationRecoveryError() from None
 
 
-class RuntimeAllocationRawRecovery:
-    """Exclusive original custody LOCK only, never a replacement runtime owner.
+class _OriginalRawJournal:
+    """Shared read-only original bootstrap/S1 custody, NOT a native owner.
 
-    Open-only/uncommitted/ambiguous end remains Unknown with no source write.
-    Source raw may precede a native transport-copy record after owner loss;
-    the ordinary publisher recognizes the same committed projection on restart.
+    No signing key, live creator, new journal, repair, timestamp or OS witness.
+    Concrete closed raw recovery classes bind their original transport policy
+    before opening any source credentials. This core never produces facts.
     """
 
-    def __init__(self, value):
+    def __init__(self):
         self.source, self.lock_fd = None, None
         self.pid, self.closed = os.getpid(), False
         self.mutex = threading.RLock()
-        try:
-            self.value = inputs(value)
-            self._policy = canonical(self.value)
-            self.body = bootstrap.receipt(self.value["directory"], self.value["bootstrap_sha256"])
-            self.pin = DirectoryPin(**self.body["directory_pin"])
-            target = self.body["target"].copy()
-            target["binding"] = WorkloadBinding.model_validate(target["binding"])
-            target["start_before"] = datetime.fromisoformat(target["start_before"])
-            self.target = RuntimeTarget(**target)
-            check(self.target.record() == self.body["target"])
-            check(self.target.sha256 == self.body["target_sha256"])
-            check(self.target.allocation_binding_profile == INTENT)
-            self.scope = binding(self.target, self.body["custody_sha256"])
-            bootstrap.validate_policy(self.body["source_policy"])
-            declared = self.value["source"]
-            check(
-                self.body["source_policy"]
-                == {k: declared[k] for k in ("registration_sha256", "session_id", "max_age_us")}
-            )
-            with opened(self.value["directory"], directory=True) as fd:
-                self.pin.matches(fd)
-                info = os.stat(bootstrap.NAME, dir_fd=fd, follow_symlinks=False)
-                self._private(info)
-                self.bootstrap_identity = file_identity(info)
-                # Never O_CREAT, truncate, repair or borrow the original writer.
-                self.lock_fd = os.open(
-                    "writer.lock",
-                    os.O_RDONLY | os.O_NOFOLLOW | os.O_NONBLOCK | os.O_CLOEXEC,
-                    dir_fd=fd,
-                )
-                self.lock_identity = file_identity(os.fstat(self.lock_fd))
-                self._private(os.fstat(self.lock_fd))
-                fcntl.flock(self.lock_fd, fcntl.LOCK_EX | fcntl.LOCK_NB)
-            self.database_identity = None
-            state = self._state()
-            check(state.get("gpu_allocation_close") is not None)
-            self.source = RuntimeAllocationSource(declared)
-            self._source = self.source
-            self.key, self.token = self.source.box.private_key, self.source.remote.token
-            self.registered = self.source.box.registered
-            self.current()
-            self._prefix(state)
-        except Exception:
-            self.close()
-            raise AllocationRecoveryError() from None
 
-    def __repr__(self):
-        return "RuntimeAllocationRawRecovery()"
+    def _open_journal(self, value):
+        self.value = value
+        self._policy = canonical(value)
+        self.body = bootstrap.receipt(value["directory"], value["bootstrap_sha256"])
+        self.pin = DirectoryPin(**self.body["directory_pin"])
+        target = self.body["target"].copy()
+        target["binding"] = WorkloadBinding.model_validate(target["binding"])
+        target["start_before"] = datetime.fromisoformat(target["start_before"])
+        self.target = RuntimeTarget(**target)
+        check(self.target.record() == self.body["target"])
+        check(self.target.sha256 == self.body["target_sha256"])
+        check(self.target.allocation_binding_profile == INTENT)
+        self.scope = binding(self.target, self.body["custody_sha256"])
+        with opened(value["directory"], directory=True) as fd:
+            self.pin.matches(fd)
+            info = os.stat(bootstrap.NAME, dir_fd=fd, follow_symlinks=False)
+            self._private(info)
+            self.bootstrap_identity = file_identity(info)
+            # Never O_CREAT, truncate, repair or borrow the original writer.
+            self.lock_fd = os.open(
+                "writer.lock",
+                os.O_RDONLY | os.O_NOFOLLOW | os.O_NONBLOCK | os.O_CLOEXEC,
+                dir_fd=fd,
+            )
+            self.lock_identity = file_identity(os.fstat(self.lock_fd))
+            self._private(os.fstat(self.lock_fd))
+            fcntl.flock(self.lock_fd, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        self.database_identity = None
+        return self._state()
 
     @staticmethod
     def _private(info):
@@ -231,15 +213,56 @@ class RuntimeAllocationRawRecovery:
             finally:
                 os.close(fd)
 
-    def current(self):
+    def _native_current(self):
         check(self.pid == os.getpid() and not self.closed)
-        assert self.source is not None
         check(canonical(self.value) == self._policy)
         with opened(self.value["directory"], directory=True) as fd:
             self._native(fd)
             info = os.stat(DATABASE, dir_fd=fd, follow_symlinks=False)
             self._private(info)
             check(file_identity(info) == self.database_identity)
+
+    def close(self):
+        check(self.pid == os.getpid())
+        with self.mutex:
+            if not self.closed:
+                if self.source is not None:
+                    self.source.close()
+                if self.lock_fd is not None:
+                    os.close(self.lock_fd)
+                self.closed = True
+
+
+class RuntimeAllocationRawRecovery(_OriginalRawJournal):
+    """Copy committed original Close; no owner adoption or missing-end inference."""
+
+    def __init__(self, value):
+        super().__init__()
+        try:
+            state = self._open_journal(inputs(value))
+            bootstrap.validate_policy(self.body["source_policy"])
+            declared = self.value["source"]
+            check(
+                self.body["source_policy"]
+                == {k: declared[k] for k in ("registration_sha256", "session_id", "max_age_us")}
+            )
+            check(state.get("gpu_allocation_close") is not None)
+            self.source = RuntimeAllocationSource(declared)
+            self._source = self.source
+            self.key, self.token = self.source.box.private_key, self.source.remote.token
+            self.registered = self.source.box.registered
+            self.current()
+            self._prefix(state)
+        except Exception:
+            self.close()
+            raise AllocationRecoveryError() from None
+
+    def __repr__(self):
+        return "RuntimeAllocationRawRecovery()"
+
+    def current(self):
+        self._native_current()
+        assert self.source is not None
         check(self.source is self._source)
         self.source.current()
         declared = self.value["source"]
@@ -320,16 +343,6 @@ class RuntimeAllocationRawRecovery:
                 return self._recover() | {"delivered": result["delivered"]}
         except Exception:
             raise AllocationRecoveryError() from None
-
-    def close(self):
-        check(self.pid == os.getpid())
-        with self.mutex:
-            if not self.closed:
-                if self.source is not None:
-                    self.source.close()
-                if self.lock_fd is not None:
-                    os.close(self.lock_fd)
-                self.closed = True
 
 
 def main(argv=None):
