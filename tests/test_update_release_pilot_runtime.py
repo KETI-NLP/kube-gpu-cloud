@@ -361,6 +361,7 @@ def rollout_fixture(tmp_path, monkeypatch):
         "v0.680",
         "v0.684",
         "v0.690",
+        "v0.697",
     ],
 )
 def test_rollout_response_loss_restarts_without_replacing_applied_secret(
@@ -412,6 +413,7 @@ def test_unreviewed_release_rejected_before_cluster_or_secret_mutation(tmp_path,
         "v0.680",
         "v0.684",
         "v0.690",
+        "v0.697",
     ],
 )
 def test_same_schema_release_preserves_archive_and_all_non_release_material(
@@ -506,6 +508,9 @@ def test_same_schema_release_preserves_archive_and_all_non_release_material(
         "v0.689",
         "v0.691",
         "v0.690\n",
+        "v0.696",
+        "v0.698",
+        "v0.697\n",
     ],
 )
 def test_unreviewed_release_refuses_before_external_io(tmp_path, monkeypatch, release):
@@ -554,6 +559,7 @@ def test_public_non_release_digest_never_returns_private_material(key):
         "v0.680",
         "v0.684",
         "v0.690",
+        "v0.697",
     ],
 )
 def test_rollout_prevalidates_foreign_last_target_before_any_write(tmp_path, monkeypatch, release):
@@ -587,6 +593,7 @@ def test_rollout_prevalidates_foreign_last_target_before_any_write(tmp_path, mon
         "v0.680",
         "v0.684",
         "v0.690",
+        "v0.697",
     ],
 )
 def test_rollout_rechecks_authority_and_target_between_writes(
