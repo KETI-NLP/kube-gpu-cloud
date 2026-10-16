@@ -27,6 +27,7 @@ RUNTIME_MODULES = tuple(
         "runtime_target_driver",
         "runtime_target_driver_actor",
         "runtime_target_driver_preflight",
+        "runtime_target_driver_trace",
         "runtime_target_trace_pins",
         "runtime_target_capture_recovery",
         "runtime_allocation_recovery",
@@ -34,11 +35,23 @@ RUNTIME_MODULES = tuple(
         "runtime_uvm_release_trace",
         "runtime_gpu_physical_fact",
         "runtime_gpu_release_sources",
+        "runtime_rm_os_block_trace",
+        "runtime_rm_os_block_sizes",
+        "runtime_rm_os_block_callers",
+        "runtime_rm_rwlock_trace",
+        "runtime_rm_os_error_program",
+        "runtime_rm_os_error_trace",
+        "runtime_rm_generation_program",
+        "runtime_rm_generation_trace",
+        "runtime_rm_retirement_program",
+        "runtime_rm_retirement_trace",
+        "runtime_rm_retained_history",
     )
 ) + (
     "gpu_platform_evidence.runtime_target_driver",
     "gpu_platform_evidence.runtime_target_trace_pins",
     "gpu_platform_evidence.runtime_rm_driver",
+    "gpu_platform_evidence.runtime_rm_generation",
 )
 
 
