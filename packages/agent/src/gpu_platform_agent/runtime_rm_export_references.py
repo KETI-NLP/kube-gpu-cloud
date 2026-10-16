@@ -57,8 +57,8 @@ def _control(session, command, body):
     check(current() is None and (session.root, session.fd, session.current) == (root, fd, current))
 
 
-class OwnExportReferences:
-    """One original open/export/import/dup; consume each FD before close IO."""
+class _OwnReferenceFDs:
+    """Original session/owner and consume-before-close pair, no FD discovery."""
 
     def __init__(self, source, destination, gpu_fd):
         abi()
@@ -80,9 +80,7 @@ class OwnExportReferences:
         self.owner = (os.getpid(), threading.get_native_id())
         self.original = self.duplicate = None
         self.cleanup_failed = False
-        self.started = self.closed = self.exported = self.import_attempted = self.imported = (
-            self.dup_completed
-        ) = False
+        self.started = self.closed = self.dup_completed = False
 
     def _owned(self):
         check(self.owner == (os.getpid(), threading.get_native_id()))
@@ -92,47 +90,18 @@ class OwnExportReferences:
         check(self.source.fd == self.destination.fd == self.control_fd)
         check(self.source.current is self.destination.current is self.current)
 
-    def __enter__(self):
-        self._bound()
-        check(not self.started and not self.closed)
-        self.started = True
-        try:
-            check(
-                self.current() is None
-                and self.source.root == self.source_root
-                and self.destination.root == self.destination_root
-            )
-            from gpu_platform_agent.runtime_rm_shared_probe import _device
-
-            fd = _device("/dev/nvidiactl", 255)
-            check(type(fd) is int and fd >= 0 and fd not in {self.control_fd, self.gpu_fd})
-            self.original = fd
-            check(fcntl.fcntl(fd, fcntl.F_GETFD) & fcntl.FD_CLOEXEC)
-            check(self.current() is None)
-            _control(self.source, 0x3D05, Export(Object(1, 0x1001, 0x1001, 0x1003), fd, 0))
-            self.exported = True
-            duplicate = fcntl.fcntl(fd, fcntl.F_DUPFD_CLOEXEC, 0)
-            check(
-                type(duplicate) is int
-                and duplicate >= 0
-                and duplicate not in {fd, self.control_fd, self.gpu_fd}
-            )
-            self.duplicate = duplicate
-            check(fcntl.fcntl(duplicate, fcntl.F_GETFD) & fcntl.FD_CLOEXEC)
-            check(self.current() is None)
-            self.dup_completed = True
-            return self
-        except BaseException:
-            self.close()
-            raise
-
-    def import_once(self):
-        self._bound()
-        check(self.started and self.exported and not self.closed and not self.import_attempted)
-        self.import_attempted = True
-        check(self.destination.root == self.destination_root and self.original is not None)
-        _control(self.destination, 0x3D06, Import(self.original, Object(1, 0x1001, 0x1001, 0x1003)))
-        self.imported = True
+    def _duplicate_original(self):
+        fd = self.original
+        duplicate = fcntl.fcntl(fd, fcntl.F_DUPFD_CLOEXEC, 0)
+        check(
+            type(duplicate) is int
+            and duplicate >= 0
+            and duplicate not in {fd, self.control_fd, self.gpu_fd}
+        )
+        self.duplicate = duplicate
+        check(fcntl.fcntl(duplicate, fcntl.F_GETFD) & fcntl.FD_CLOEXEC)
+        check(self.current() is None)
+        self.dup_completed = True
 
     def _close(self, name):
         self._owned()
@@ -166,6 +135,47 @@ class OwnExportReferences:
 
     def __exit__(self, *_):
         self.close()
+
+
+class OwnExportReferences(_OwnReferenceFDs):
+    """One original open/export/import/dup; consume each FD before close IO."""
+
+    def __init__(self, source, destination, gpu_fd):
+        super().__init__(source, destination, gpu_fd)
+        self.exported = self.import_attempted = self.imported = False
+
+    def __enter__(self):
+        self._bound()
+        check(not self.started and not self.closed)
+        self.started = True
+        try:
+            check(
+                self.current() is None
+                and self.source.root == self.source_root
+                and self.destination.root == self.destination_root
+            )
+            from gpu_platform_agent.runtime_rm_shared_probe import _device
+
+            fd = _device("/dev/nvidiactl", 255)
+            check(type(fd) is int and fd >= 0 and fd not in {self.control_fd, self.gpu_fd})
+            self.original = fd
+            check(fcntl.fcntl(fd, fcntl.F_GETFD) & fcntl.FD_CLOEXEC)
+            check(self.current() is None)
+            _control(self.source, 0x3D05, Export(Object(1, 0x1001, 0x1001, 0x1003), fd, 0))
+            self.exported = True
+            self._duplicate_original()
+            return self
+        except BaseException:
+            self.close()
+            raise
+
+    def import_once(self):
+        self._bound()
+        check(self.started and self.exported and not self.closed and not self.import_attempted)
+        self.import_attempted = True
+        check(self.destination.root == self.destination_root and self.original is not None)
+        _control(self.destination, 0x3D06, Import(self.original, Object(1, 0x1001, 0x1001, 0x1003)))
+        self.imported = True
 
     def report(self):
         self._owned()

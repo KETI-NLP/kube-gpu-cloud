@@ -1,7 +1,8 @@
 """Own 16KiB NO_MAP sysmem duplication: last-reference component, NOT return.
 
 Fixed NVIDIA580 ABI; own roots/device metadata plus one bounded system-memory
-allocation/dup. No GPU VA/channel/mmap, export FD, GPU kernel, reset or setter.
+allocation/dup. Explicit opt-ins add own RM or Linux DMA-BUF export references.
+No GPU VA/channel/mmap, GPU kernel, reset or setter.
 Both roots/FDs and transient BPF links are owned here, never discovered/adopted.
 NVOS02/NVOS55: NVIDIA open-gpu-kernel-modules580.178.04 nvos.h and Unix wrappers.
 This experiment cannot publish a fact, clear a claim, enable execution or settle.
@@ -160,16 +161,19 @@ def probe(
     contiguous=False,
     observe_dma=False,
     export_references=False,
+    dmabuf_references=False,
 ):
     check(
         type(observe_system_pages)
         is type(contiguous)
         is type(observe_dma)
         is type(export_references)
+        is type(dmabuf_references)
         is bool
     )
     check(not (contiguous or observe_dma) or observe_system_pages)
     check(not export_references or observe_dma)
+    check(not dmabuf_references or observe_dma and not export_references)
     abi()
     check(type(gpu_uuid) is str and gpu_uuid.startswith("GPU-"))
     check(str(UUID(gpu_uuid[4:])) == gpu_uuid[4:])
@@ -256,7 +260,12 @@ def probe(
                 _allocate(gpu_fd, source.root, fresh, contiguous=True)
             else:
                 _allocate(gpu_fd, source.root, fresh)
-            if export_references:
+            if dmabuf_references:
+                from gpu_platform_agent.runtime_rm_dmabuf_references import OwnDMABufReferences
+
+                refs = stack.enter_context(OwnDMABufReferences(source, destination, gpu_fd))
+                _duplicate(fd, source.root, destination.root, fresh)
+            elif export_references:
                 from gpu_platform_agent.runtime_rm_export_references import OwnExportReferences
 
                 refs = stack.enter_context(OwnExportReferences(source, destination, gpu_fd))
@@ -352,7 +361,7 @@ def probe(
         if contiguous:
             report["system_pages"]["contiguous"] = True
             report["ABI"]["flags"] = CONTIGUOUS_FLAGS
-        if export_references:
+        if export_references or dmabuf_references:
             report["system_pages"]["stages"].extend(
                 ["export_original_close", "export_duplicate_final_close"]
             )
@@ -362,6 +371,10 @@ def probe(
         )
     if export_references:
         report["export_references"] = dict(
+            ownership=refs.report(), samples=reference_samples, final_OS=final_counts
+        )
+    if dmabuf_references:
+        report["DMA_BUF_references"] = dict(
             ownership=refs.report(), samples=reference_samples, final_OS=final_counts
         )
     if not complete:

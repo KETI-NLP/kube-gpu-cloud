@@ -1,6 +1,12 @@
 # 05 — 개발·시험·빌드·증거 기록 실행 안내
 
-## v0.666 현재 — RM export 참조·마지막 복제 FD
+## v0.667 현재 — Linux DMA-BUF exporter·원래 FD 정리
+
+[설계](../../design/linux-dmabuf-export-lifetime-v0667.md)/[증거](../../evidence/linux-dmabuf-export-lifetime-v0667-2026-10-16.json). raw GPU ABI/원래 출력 FD·모호한 응답 비채택/재시도 금지·같은 inode/CLOEXEC·metadata 뒤 verified latch·권한 철회/close 실패·공통 owner·두 whole-probe 변형/S1/physical/ALL을 검증한다. 예비/TEST와 실제 두 순차 실험을 최종에 더하지 않는다. 연속·비연속 두 순차 자기 메모리에서 실제 Linux DMA-BUF FD와 복제본의 exporter/size/inode 일치·root2/일반 FD/원본 export FD 종료 뒤 page1/DMA1 유지·마지막 복제 FD 뒤 같은 free1/unmap1을 확인했다(오류/누락0·각 trace60FD/export2FD 정리). raw GPU ioctl217/2608 ABI와 기존 FD 소유권·정리를 공유하며, 모호한 출력의 채택/재시도·불완전 setup의 clean report를 거절한다. 실제 module SHA는 최종 소스와 일치한다. importer/peer/전체 target 반환·정산 권위는 false·원래 OS Incomplete/32 bytecode/중앙 경로 보존이다. 관련29파일 **1723 수집/1723 실행/1723 통과·신규87**·경고 총16회(8 shard)·실패/오류/skip0·collection/JUnit exact·source1653 전후SHA 일치/기존1648 불변·전체0다. 제품657/Unknown180·Credit/예약 유지·첫 배포판 미완료다.
+
+다음 **P1-O3/R2:** 실제 importer/peer·preexisting/pool/deferred 책임과 원래 target graph 완전성·owner 상실/경쟁/재시작을 검증해 적격 반환 출처를 닫는다. 같은 원래 S1/current/end/fence/완전 host FD-VMA→실제 공식 user GPU/raw/archive/headACK→기존 중앙 비영 정산/다중노드→같은 P2/P3/RC·고정 source 전수로 연결한다. 완료한 자기 RM/DMA-BUF exporter 실험 반복·oldGap/Unknown 소급 해제0다.
+
+## v0.666 이력 — RM export 참조·마지막 복제 FD
 
 [설계](../../design/rm-export-reference-lifetime-v0666.md)/[증거](../../evidence/rm-export-reference-lifetime-v0666-2026-10-16.json). 원래 session/PID/TID·현재성·FD/body/status·응답 유실/재발행 금지·부분 실패·close 모호성·fork/thread·두 whole-probe 변형/마지막 오류 거절을 검증한다. 실제 overlay와 후속 한 줄 오류 guard의 LOCAL 소스를 구분한다. 연속·비연속 두 순차 자기 메모리에서 root2·일반 FD 종료 뒤에도 export FD/복제본이 page1/DMA1을 유지했고, 마지막 복제본 close 뒤 같은 page free1/unmap1을 확인했다(오류/누락0·각 trace60FD/export2FD 정리). Linux DMA-BUF/전체 target 반환·정산 권위는 false다. 실제 overlay 뒤 최종 소스는 마지막 관측 오류 거절 한 줄만 추가했고 해당 오류 주입은 LOCAL로 검증했다. 원래 OS Incomplete·32 bytecode·중앙 경로를 보존한다. 관련28파일 **1636 수집/1636 실행/1636 통과·신규98**·경고 총17회(8 shard)·실패/오류/skip0·collection/JUnit exact·source1651 전후SHA 일치/기존1647 불변·전체0다. 제품657/Unknown180·Credit/예약 유지·첫 배포판 미완료다.
 
