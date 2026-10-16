@@ -167,6 +167,7 @@ def probe(
     recipient_exit=None,
     recipient_import_sources=None,
     observe_os_failures=False,
+    observe_rw_generation=False,
 ):
     check(
         type(observe_system_pages)
@@ -177,9 +178,11 @@ def probe(
         is type(import_dmabuf)
         is type(importer_last)
         is type(observe_os_failures)
+        is type(observe_rw_generation)
         is bool
     )
     check(not (contiguous or observe_dma) or observe_system_pages)
+    check(not observe_rw_generation or observe_os_failures)
     check(not export_references or observe_dma)
     check(not dmabuf_references or observe_dma and not export_references)
     check(not import_dmabuf or dmabuf_references)
@@ -259,6 +262,10 @@ def probe(
                 from gpu_platform_agent.runtime_rm_os_error_trace import RMOSErrorTrace
 
                 block_factory = RMOSErrorTrace
+            if observe_rw_generation:
+                from gpu_platform_agent.runtime_rm_generation_trace import RMGenerationTrace
+
+                block_factory = RMGenerationTrace
             blocks = stack.enter_context(block_factory(fresh, info.st_ino, level))
             pages = None
             dma = None

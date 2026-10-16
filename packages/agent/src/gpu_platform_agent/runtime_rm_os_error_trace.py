@@ -10,6 +10,8 @@ from gpu_platform_agent.runtime_target_driver_trace import instructions
 
 
 class RMOSErrorTrace(RMOSBlockTrace):
+    FAILURE_VALUE_BYTES = VALUE_BYTES
+
     def __init__(self, current, group_id, level):
         self.failure_fd = self._failure_pin = None
         super().__init__(current, group_id, level)
@@ -22,7 +24,7 @@ class RMOSErrorTrace(RMOSBlockTrace):
     def extra_maps(self):
         super().extra_maps()
         self.failure_fd = self._keep(
-            self._bpf(0, struct.pack("=IIIII", 2, 4, VALUE_BYTES, ENTRIES, 0))
+            self._bpf(0, struct.pack("=IIIII", 2, 4, self.FAILURE_VALUE_BYTES, ENTRIES, 0))
         )
         self._failure_pin = self.failure_fd
 
@@ -43,14 +45,14 @@ class RMOSErrorTrace(RMOSBlockTrace):
         before = self.sample()
         rows, total = [], 0
         for slot in range(ENTRIES):
-            key, value = c.c_uint32(slot), c.create_string_buffer(VALUE_BYTES)
+            key, value = c.c_uint32(slot), c.create_string_buffer(self.FAILURE_VALUE_BYTES)
             self._fresh()
             self._bpf(
                 1,
                 struct.pack("=IIQQQ", self.failure_fd, 0, c.addressof(key), c.addressof(value), 0),
             )
             self._fresh()
-            count, status_or, phase_mask = struct.unpack("=QQQ", value.raw)
+            count, status_or, phase_mask = struct.unpack_from("=QQQ", value.raw)
             kind, reason = KINDS[slot // 16], REASONS[slot % 16]
             status = kind == "create-return" and reason == "allocation_status_nonzero"
             helper_errno = kind == "create-return" and reason == "object_insert"
@@ -64,9 +66,11 @@ class RMOSErrorTrace(RMOSBlockTrace):
             check(phase_mask & ~14 == 0 and (helper_errno or phase_mask == 0))
             check(count > 0 or phase_mask == 0)
             check(reason != "reserved" or count == 0)
+            extra = self.extra_failure(value.raw, count, helper_errno)
             total += count
             if count:
                 row = dict(phase=kind, reason=reason, count=count)
+                row.update(extra)
                 if status:
                     row.update(
                         public_NV_STATUS_bitwise_OR=status_or, single_status_exact=count == 1
@@ -86,3 +90,6 @@ class RMOSErrorTrace(RMOSBlockTrace):
             errors_accounted=total,
             physical_release_or_accounting_or_execution_authority=False,
         )
+
+    def extra_failure(self, raw, count, helper_errno):
+        return {}

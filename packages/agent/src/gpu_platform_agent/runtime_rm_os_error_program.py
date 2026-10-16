@@ -65,6 +65,12 @@ class _ErrorProgram(_Program):
         self.sites[slot] = spec
         super().branch(op, "failure-" + str(slot), dst=dst, src=src, imm=imm)
 
+    def linked_lookup(self, slot):
+        pass
+
+    def linked_count(self):
+        pass
+
     def finish(self):
         for slot, (status, helper_errno) in sorted(self.sites.items()):
             self.label("failure-" + str(slot))
@@ -90,6 +96,7 @@ class _ErrorProgram(_Program):
                 self.label("prior-two-" + str(slot))
                 self.emit(0xB7, dst=8, imm=4)
                 self.label("prior-done-" + str(slot))
+                self.linked_lookup(slot)
             self.emit(0x62, dst=10, off=-168, imm=slot)
             self.map(self.fd)
             self.address(2, -168)
@@ -106,6 +113,7 @@ class _ErrorProgram(_Program):
                 )  # Atomic bitwise OR, not last-writer.
             if helper_errno:
                 self.emit(0xDB, dst=0, src=8, off=16, imm=0x40)
+                self.linked_count()
             super().branch(0x05, "error")
         self.label("error")
         self.increment(48)  # Original guard remains a rejection.

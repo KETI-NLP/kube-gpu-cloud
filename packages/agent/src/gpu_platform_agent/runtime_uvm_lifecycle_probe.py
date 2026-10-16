@@ -213,6 +213,13 @@ class _UVMTrace(_Trace):
     def extra_maps(self):
         pass
 
+    def create_threads_map(self):
+        return self._keep(
+            self._bpf(
+                0, struct.pack("=IIIII", 1, self.THREAD_KEY_BYTES, self.THREAD_VALUE_BYTES, 64, 0)
+            )
+        )
+
     def __init__(self, current, *, thread_bound=False):
         super().__init__(current, thread_bound=thread_bound)
         self.cpus = _cpus()
@@ -302,12 +309,7 @@ class _UVMTrace(_Trace):
             self.map_fd = self._keep(
                 self._bpf(0, struct.pack("=IIIII", 2, 4, self.STATE_BYTES, 1, 0))
             )
-            self.threads_fd = self._keep(
-                self._bpf(
-                    0,
-                    struct.pack("=IIIII", 1, self.THREAD_KEY_BYTES, self.THREAD_VALUE_BYTES, 64, 0),
-                )
-            )
+            self.threads_fd = self.create_threads_map()
             self.extra_maps()
             for kind in self.kinds():
                 self._fresh()

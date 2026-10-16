@@ -32,6 +32,7 @@ def instructions(
     rm_dma=False,
     rm_dmabuf_import=False,
     rm_error_sites_fd=None,
+    rm_rw_link=None,
 ):
     check(all(type(v) is int and 0 <= v < 2**31 for v in (state_fd, threads_fd, objects_fd)))
     check(type(group_id) is int and 0 < group_id < 2**63)
@@ -98,8 +99,32 @@ def instructions(
         and all_rm_blocks
         and not any((rm_block_sizes, rm_block_callers, typed))
     )
+    check(
+        rm_rw_link is None
+        or type(rm_rw_link) is tuple
+        and len(rm_rw_link) == 4
+        and all(type(v) is int and 0 <= v < 2**31 for v in rm_rw_link)
+        and len(set(rm_rw_link)) == 4
+        and state_fd not in rm_rw_link
+        and rm_error_sites_fd not in rm_rw_link
+        and rm
+        and not any((rm_block_sizes, rm_block_callers, rm_system_pages, rm_dma, rm_dmabuf_import))
+        and (
+            all_rm_blocks
+            and rm_error_sites_fd is not None
+            and objects_fd == rm_rw_link[1]
+            and threads_fd not in rm_rw_link
+            or rm_rwlock
+            and rm_error_sites_fd is None
+            and (objects_fd, threads_fd) == rm_rw_link[2:]
+        )
+    )
     create = kind.startswith("create")
-    if rm_error_sites_fd is None:
+    if rm_rw_link is not None:
+        from gpu_platform_agent.runtime_rm_generation_program import linked_program
+
+        p = linked_program(rm_rw_link, rm_error_sites_fd, kind, objects_fd)
+    elif rm_error_sites_fd is None:
         p = _Program()
     else:
         from gpu_platform_agent.runtime_rm_os_error_program import _ErrorProgram
@@ -224,7 +249,9 @@ def instructions(
             # Latch the selected block before publishing its free entry.
             e(0x7A, dst=0, off=0, imm=2)
         frame = (
-            -128
+            -48
+            if rm_rw_link is not None
+            else -128
             if rm_block_callers
             else -64
             if rm_dma or rm_dmabuf_import
@@ -234,6 +261,8 @@ def instructions(
         )
         e(0x7B, dst=10, src=8, off=frame)
         e(0x7A, dst=10, off=frame + 8, imm=1)
+        if rm_rw_link is not None:
+            p.entry_frame(frame)
         if rm_dma:
             for offset in (16, 24, 32, 40):
                 e(0x7A, dst=10, off=frame + offset, imm=0)
@@ -317,7 +346,9 @@ def instructions(
             fail(0x35, "capture_limit", dst=1, imm=LIMIT)
             e(0x7B, dst=10, src=8, off=-16)
             value = (
-                -128
+                -40
+                if rm_rw_link is not None
+                else -128
                 if rm_block_callers
                 else -64
                 if rm_dma or rm_dmabuf_import
@@ -326,6 +357,8 @@ def instructions(
                 else -24
             )
             e(0x7A, dst=10, off=value, imm=1)
+            if rm_rw_link is not None:
+                p.link_value(value)
             if rm_dma:
                 for source, destination in ((16, 8), (24, 16), (32, 24)):
                     e(0x79, dst=1, src=9, off=source)
@@ -350,6 +383,8 @@ def instructions(
             e(0x85, imm=2)  # duplicate/ABA while old free is pending rejects
             fail(0x55, "object_insert", dst=0, imm=0, helper_errno=True)
             p.increment(8)  # captured count, NEVER a pointer
+            if rm_rw_link is not None:
+                p.after_publish()
         else:
             if rm_dma:
                 e(0x61, dst=1, src=6, off=0)  # unmap NV_STATUS must also succeed

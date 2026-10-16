@@ -50,7 +50,7 @@ class VM(BaseVM):
         pc, steps, mask = 0, 0, 2**64 - 1
         while pc < len(raw) // 8:
             steps += 1
-            assert steps < 256
+            assert steps < (512 if hasattr(self, "linked_tables") else 256)
             op, bits, off, imm = struct.unpack_from("=BBhi", raw, pc * 8)
             dst, src = bits & 15, bits >> 4
             pc += 1
@@ -75,16 +75,26 @@ class VM(BaseVM):
             elif op == 0x7B:
                 self.put(regs[dst] + off, regs[src])
             elif op == 0xDB:
-                if regs[dst] == 0x2000:
+                if hasattr(self, "linked_tables") and regs[dst] == 0xF000:
+                    assert imm == 1 and off == 0
+                elif regs[dst] in (
+                    {0x2000, 0x2100} if hasattr(self, "linked_tables") else {0x2000}
+                ):
                     assert imm == 0 and off in {8, 16, 24, 32, 40, 48}
                 else:
                     assert hasattr(self, "diagnostics") and regs[dst] in self.diagnostics.values()
-                    assert (off, imm) in {(0, 0), (8, 0x40), (16, 0x40)}
+                    assert (off, imm) in (
+                        {(0, 0), (8, 0x40), (16, 0x40), (24, 0)}
+                        if hasattr(self, "linked_tables")
+                        else {(0, 0), (8, 0x40), (16, 0x40)}
+                    )
                 value = self.get(regs[dst] + off)
                 self.put(
                     regs[dst] + off,
                     (value | regs[src]) if imm == 0x40 else (value + regs[src]) & mask,
                 )
+                if imm == 1:
+                    regs[src] = value
             elif op in {0x05, 0x15, 0x55, 0x5D, 0x35}:
                 if (
                     op == 0x05
@@ -113,7 +123,14 @@ class VM(BaseVM):
                         self.put(regs[2] + i * 8, frame)
                     result = -22 if getattr(self, "stack_error", False) else len(frames) * 8
                 elif imm == 1:
-                    if regs[1] == 20 and hasattr(self, "diagnostics"):
+                    if hasattr(self, "before_linked_lookup"):
+                        self.before_linked_lookup(regs[1])
+                    if hasattr(self, "linked_tables") and regs[1] in self.linked_tables:
+                        result = self.linked_tables[regs[1]][0].get(self.get(regs[2]), 0)
+                    elif hasattr(self, "linked_tables") and regs[1] in {21, 26}:
+                        assert self.get(regs[2], 4) == 0
+                        result = 0xF000 if regs[1] == 21 else 0x2100
+                    elif regs[1] == 20 and hasattr(self, "diagnostics"):
                         slot = self.get(regs[2], 4)
                         assert slot in self.diagnostics
                         result = 0 if self.missing_diagnostic else self.diagnostics[slot]
@@ -125,10 +142,14 @@ class VM(BaseVM):
                         assert regs[1] in {18, 19}
                         result = table.get(self.get(regs[2]), 0)
                 elif imm == 2:
-                    assert regs[1] in {18, 19} and regs[4] == 1
-                    table = self.threads if regs[1] == 18 else self.objects
+                    assert regs[4] == 1
+                    if hasattr(self, "linked_tables"):
+                        table, size = self.linked_tables[regs[1]]
+                    else:
+                        assert regs[1] in {18, 19}
+                        table = self.threads if regs[1] == 18 else self.objects
+                        size = self.THREAD_BYTES if regs[1] == 18 else self.OBJECT_BYTES
                     key = self.get(regs[2])
-                    size = self.THREAD_BYTES if regs[1] == 18 else self.OBJECT_BYTES
                     if key in table:
                         result = -17  # Linux BPF_NOEXIST: EEXIST, distinct from ENOMEM.
                     elif self.full if regs[1] == 18 else self.object_full:
@@ -140,7 +161,13 @@ class VM(BaseVM):
                             self.put(address + i, self.get(regs[3] + i))
                         table[key] = address
                 elif imm == 3:
-                    table = self.threads if regs[1] == 18 else self.objects
+                    table = (
+                        self.linked_tables[regs[1]][0]
+                        if hasattr(self, "linked_tables")
+                        else self.threads
+                        if regs[1] == 18
+                        else self.objects
+                    )
                     key = self.get(regs[2])
                     if self.delete_error or key not in table:
                         result = -2
