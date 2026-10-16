@@ -162,6 +162,8 @@ def probe(
     observe_dma=False,
     export_references=False,
     dmabuf_references=False,
+    import_dmabuf=False,
+    importer_last=False,
 ):
     check(
         type(observe_system_pages)
@@ -169,11 +171,15 @@ def probe(
         is type(observe_dma)
         is type(export_references)
         is type(dmabuf_references)
+        is type(import_dmabuf)
+        is type(importer_last)
         is bool
     )
     check(not (contiguous or observe_dma) or observe_system_pages)
     check(not export_references or observe_dma)
     check(not dmabuf_references or observe_dma and not export_references)
+    check(not import_dmabuf or dmabuf_references)
+    check(not importer_last or import_dmabuf)
     abi()
     check(type(gpu_uuid) is str and gpu_uuid.startswith("GPU-"))
     check(str(UUID(gpu_uuid[4:])) == gpu_uuid[4:])
@@ -227,7 +233,9 @@ def probe(
         page_samples = []
         dma_samples = []
         reference_samples = []
+        import_samples = []
         refs = None
+        imported = import_trace = None
         with ExitStack() as stack:
             roots = stack.enter_context(TargetTrace(fresh, info.st_ino, level, rm=True))
             blocks = stack.enter_context(RMOSBlockTrace(fresh, info.st_ino, level))
@@ -245,6 +253,11 @@ def probe(
                 from gpu_platform_agent.runtime_rm_dma_map_trace import RMDMAMapTrace, linked_sample
 
                 dma = stack.enter_context(RMDMAMapTrace(fresh, info.st_ino, level))
+            if import_dmabuf:
+                from gpu_platform_agent.runtime_rm_dmabuf_import import OwnDMABufImport
+                from gpu_platform_agent.runtime_rm_dmabuf_import_trace import RMDMABufImportTrace
+
+                import_trace = stack.enter_context(RMDMABufImportTrace(fresh, info.st_ino, level))
 
             def page_sample():
                 if pages is not None:
@@ -253,6 +266,8 @@ def probe(
                     dma_samples.append(
                         dict(mapping=dma.sample(), backing_link=linked_sample(pages, dma))
                     )
+                if import_trace is not None:
+                    import_samples.append(import_trace.sample_for_import(imported))
 
             source.alloc(0, 0, 0x41, Root())
             source.alloc(source.root, 0x1001, 0x80, Device(0, va_mode=2))
@@ -264,7 +279,11 @@ def probe(
                 from gpu_platform_agent.runtime_rm_dmabuf_references import OwnDMABufReferences
 
                 refs = stack.enter_context(OwnDMABufReferences(source, destination, gpu_fd))
-                _duplicate(fd, source.root, destination.root, fresh)
+                if import_dmabuf:
+                    imported = OwnDMABufImport(refs)
+                    imported.create_once()
+                else:
+                    _duplicate(fd, source.root, destination.root, fresh)
             elif export_references:
                 from gpu_platform_agent.runtime_rm_export_references import OwnExportReferences
 
@@ -279,6 +298,21 @@ def probe(
             shared = blocks.sample()
             shared_root = roots.state()
             page_sample()
+
+            def close_references():
+                for label, close in [
+                    ("export_original_close", refs.close_original),
+                    ("export_duplicate_final_close", refs.close_duplicate),
+                ]:
+                    fresh()
+                    close()
+                    page_sample()
+                    counts = blocks.sample()
+                    reference_samples.append(dict(stage=label, OS=counts, root=roots.state()))
+                return counts
+
+            if importer_last:
+                close_references()
             _close_once(destination)
             after = blocks.sample()
             after_root = roots.state()
@@ -293,21 +327,15 @@ def probe(
             after_fds_root = roots.state()
             page_sample()
             final_counts = after_fds
-            if refs is not None:
-                for label, close in [
-                    ("export_original_close", refs.close_original),
-                    ("export_duplicate_final_close", refs.close_duplicate),
-                ]:
-                    fresh()
-                    close()
-                    page_sample()
-                    final_counts = blocks.sample()
-                    reference_samples.append(dict(stage=label, OS=final_counts, root=roots.state()))
+            if refs is not None and not importer_last:
+                final_counts = close_references()
             coverage = dict(root=roots.coverage(), blocks=blocks.coverage())
             if pages is not None:
                 coverage["system_pages"] = pages.coverage()
             if dma is not None:
                 coverage["DMA"] = dma.coverage()
+            if import_trace is not None:
+                coverage["DMA_BUF_import"] = import_trace.coverage()
             check(all(s["errors"] == 0 for s in (before, shared, after, after_fds)))
             check(all(row["OS"]["errors"] == 0 for row in reference_samples))
             check(before["captured_blocks"] > 0 and shared["pending_blocks"] > 0)
@@ -362,9 +390,11 @@ def probe(
             report["system_pages"]["contiguous"] = True
             report["ABI"]["flags"] = CONTIGUOUS_FLAGS
         if export_references or dmabuf_references:
-            report["system_pages"]["stages"].extend(
-                ["export_original_close", "export_duplicate_final_close"]
-            )
+            labels = ["export_original_close", "export_duplicate_final_close"]
+            if importer_last:
+                report["system_pages"]["stages"][2:2] = labels
+            else:
+                report["system_pages"]["stages"].extend(labels)
     if observe_dma:
         report["DMA"] = dict(
             samples=dma_samples, owned_trace_FDs_closed=dma.closed, whole_DMA_return_verified=False
@@ -376,6 +406,14 @@ def probe(
     if dmabuf_references:
         report["DMA_BUF_references"] = dict(
             ownership=refs.report(), samples=reference_samples, final_OS=final_counts
+        )
+    if import_dmabuf:
+        report["DMA_BUF_import"] = dict(
+            ownership=imported.report(),
+            samples=import_samples,
+            owned_trace_FDs_closed=import_trace.closed,
+            importer_last=importer_last,
+            whole_return_or_accounting_or_execution_authority=False,
         )
     if not complete:
         raise RMSharedProbeIncomplete(report)

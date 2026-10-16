@@ -242,9 +242,19 @@ def test_sample_redacts_private_address_and_preserves_non_authority(monkeypatch,
 )
 @pytest.mark.parametrize("observe", [False, True])
 def test_whole_own_probe_partial_failure_closes_each_root_and_fd_once(
-    monkeypatch, fault, observe, contiguous=False, dma=False, references=False, dmabuf=False
+    monkeypatch,
+    fault,
+    observe,
+    contiguous=False,
+    dma=False,
+    references=False,
+    dmabuf=False,
+    import_dmabuf=False,
+    importer_last=False,
 ):
     from gpu_platform_agent import runtime_rm_dma_map_trace as dma_module
+    from gpu_platform_agent import runtime_rm_dmabuf_import as import_module
+    from gpu_platform_agent import runtime_rm_dmabuf_import_trace as import_trace_module
     from gpu_platform_agent import runtime_rm_dmabuf_references as dmabuf_module
     from gpu_platform_agent import runtime_rm_export_references as reference_module
     from gpu_platform_agent import runtime_rm_system_pages_trace as pages
@@ -303,7 +313,13 @@ def test_whole_own_probe_partial_failure_closes_each_root_and_fd_once(
         def sample(self):
             self.samples += 1
             step("sample" + str(self.samples))
-            pending = ([5, 2, 1, 1, 1, 0] if has_references else [5, 2, 1, 0])[self.samples - 1]
+            pending = (
+                [5, 2, 2, 2, 1, 0]
+                if importer_last
+                else [5, 2, 1, 1, 1, 0]
+                if has_references
+                else [5, 2, 1, 0]
+            )[self.samples - 1]
             if fault == "pending" and self.samples == (6 if has_references else 4):
                 pending = 1
             return dict(
@@ -322,6 +338,10 @@ def test_whole_own_probe_partial_failure_closes_each_root_and_fd_once(
         def coverage(self):
             step("coverage")
             return [dict(missed=0)] * 4
+
+        def sample_for_import(self, imported):
+            step("import-sample")
+            return dict(TEST=True, exporter_or_peer_or_whole_return_verified=False)
 
     class Path:
         def __init__(self, path):
@@ -353,6 +373,7 @@ def test_whole_own_probe_partial_failure_closes_each_root_and_fd_once(
     monkeypatch.setattr(pages, "RMSystemPagesTrace", Trace)
     monkeypatch.setattr(pages, "RMContiguousPagesTrace", Trace)
     monkeypatch.setattr(dma_module, "RMDMAMapTrace", Trace)
+    monkeypatch.setattr(import_trace_module, "RMDMABufImportTrace", Trace)
     monkeypatch.setattr(
         dma_module,
         "linked_sample",
@@ -415,6 +436,19 @@ def test_whole_own_probe_partial_failure_closes_each_root_and_fd_once(
 
     monkeypatch.setattr(reference_module, "OwnExportReferences", References)
     monkeypatch.setattr(dmabuf_module, "OwnDMABufReferences", References)
+
+    class Imported:
+        def __init__(self, refs):
+            self.refs = refs
+
+        def create_once(self):
+            step("import-create")
+
+        def report(self):
+            step("import-report")
+            return dict(TEST=True, whole_return_or_accounting_or_execution_authority=False)
+
+    monkeypatch.setattr(import_module, "OwnDMABufImport", Imported)
     if fault == "none":
         result = m.probe(
             boot_id="TEST",
@@ -425,6 +459,8 @@ def test_whole_own_probe_partial_failure_closes_each_root_and_fd_once(
             observe_dma=dma,
             export_references=references,
             dmabuf_references=dmabuf,
+            import_dmabuf=import_dmabuf,
+            importer_last=importer_last,
         )
         assert result["owned_trace_FDs_closed"]
         assert (
@@ -434,7 +470,8 @@ def test_whole_own_probe_partial_failure_closes_each_root_and_fd_once(
         assert result["after_source_root_free"]["pending_blocks"] == 2
         assert result["after_last_root_free"]["pending_blocks"] == 1
         assert (
-            result["after_last_FD_close"]["pending_blocks"] == (1 if has_references else 0)
+            result["after_last_FD_close"]["pending_blocks"]
+            == (1 if has_references and not importer_last else 0)
             and result["component_balanced"]
         )
         if observe:
@@ -458,6 +495,13 @@ def test_whole_own_probe_partial_failure_closes_each_root_and_fd_once(
         if dmabuf:
             assert len(result["DMA_BUF_references"]["samples"]) == 2
             assert result["DMA_BUF_references"]["ownership"]["owned_reference_FDs_closed"]
+        if import_dmabuf:
+            assert len(result["DMA_BUF_import"]["samples"]) == 6
+            assert result["DMA_BUF_import"]["owned_trace_FDs_closed"]
+            assert result["DMA_BUF_import"]["importer_last"] is importer_last
+            assert result["system_pages"]["stages"].index("last_root_free") == (
+                4 if importer_last else 2
+            )
     elif fault == "pending":
         with pytest.raises(m.RMSharedProbeIncomplete) as error:
             m.probe(
@@ -469,6 +513,8 @@ def test_whole_own_probe_partial_failure_closes_each_root_and_fd_once(
                 observe_dma=dma,
                 export_references=references,
                 dmabuf_references=dmabuf,
+                import_dmabuf=import_dmabuf,
+                importer_last=importer_last,
             )
         assert not error.value.report["component_balanced"]
         assert error.value.report["after_last_FD_close"]["pending_blocks"] == 1
@@ -485,6 +531,8 @@ def test_whole_own_probe_partial_failure_closes_each_root_and_fd_once(
                 observe_dma=dma,
                 export_references=references,
                 dmabuf_references=dmabuf,
+                import_dmabuf=import_dmabuf,
+                importer_last=importer_last,
             )
     assert len(freed) == len(set(freed)) and all(s.root == 0 for s in sessions)
     assert closed == ([] if fault == "current" else [18, 17])
