@@ -19,7 +19,17 @@ class VM(BaseVM):
         self.object_full = self.delete_error = False
 
     def event(
-        self, kind, *, pid=41, tid=41, group=77, target=0x6000, output=0x5000, size=624, status=0
+        self,
+        kind,
+        *,
+        pid=41,
+        tid=41,
+        group=77,
+        target=0x6000,
+        output=0x5000,
+        size=624,
+        status=0,
+        arguments=None,
     ):
         self.put(
             0x4000,
@@ -30,6 +40,10 @@ class VM(BaseVM):
             else target,
         )
         self.put(0x4008, size if self.rm else output)
+        if arguments is not None:
+            assert kind.endswith("entry")
+            for index, value in enumerate(arguments):
+                self.put(0x4000 + 8 * index, value)
         raw = self.instructions(kind)
         regs = [0] * 11
         regs[1], regs[10] = 0x4000, 0x1000

@@ -29,6 +29,7 @@ def instructions(
     rm_block_callers=False,
     rm_rwlock=False,
     rm_system_pages=False,
+    rm_dma=False,
 ):
     check(all(type(v) is int and 0 <= v < 2**31 for v in (state_fd, threads_fd, objects_fd)))
     check(type(group_id) is int and 0 < group_id < 2**63)
@@ -58,7 +59,17 @@ def instructions(
             and not rm_rwlock
         )
     )
-    typed = rm_rwlock or rm_system_pages
+    check(
+        type(rm_dma) is bool
+        and (
+            not rm_dma
+            or rm
+            and not any(
+                (all_rm_blocks, rm_block_sizes, rm_block_callers, rm_rwlock, rm_system_pages)
+            )
+        )
+    )
+    typed = rm_rwlock or rm_system_pages or rm_dma
     create = kind.startswith("create")
     p = _Program()
     e, b = p.emit, p.branch
@@ -97,7 +108,17 @@ def instructions(
             else:
                 b(0x05, "error")  # recursive selected UVM creation is unsupported
         else:
-            e(0x79, dst=8, src=6, off=0)
+            if rm_dma:
+                e(0x79, dst=3, src=6, off=24)  # public unmap's fourth argument void**
+                b(0x15, "exit", dst=3, imm=0)  # definitively not a tracked nonnull mapping
+                e(0x7A, dst=10, off=-16, imm=0)
+                p.address(1, -16)
+                e(0xB7, dst=2, imm=8)
+                e(0x85, imm=113)
+                b(0x55, "error", dst=0, imm=0)
+                e(0x79, dst=8, src=10, off=-16)
+            else:
+                e(0x79, dst=8, src=6, off=0)
             e(0x7B, dst=10, src=8, off=-16)
             p.map(objects_fd)
             p.address(2, -16)
@@ -120,10 +141,20 @@ def instructions(
             else:
                 # Public nv_alloc_system_pages(nv_state_t *, nv_alloc_t *).
                 # The opaque second argument is identity only: NEVER dereference.
-                e(0x79, dst=8, src=6, off=0 if rm and not rm_system_pages else 8)
+                e(0x79, dst=8, src=6, off=40 if rm_dma else 0 if rm and not rm_system_pages else 8)
             b(0x15, "error", dst=8, imm=0)
         else:
-            e(0x79, dst=8, src=6, off=0)
+            if rm_dma:
+                e(0x79, dst=3, src=6, off=24)  # public unmap input, not a private field
+                b(0x15, "exit", dst=3, imm=0)
+                e(0x7A, dst=10, off=-16, imm=0)
+                p.address(1, -16)
+                e(0xB7, dst=2, imm=8)
+                e(0x85, imm=113)
+                b(0x55, "error", dst=0, imm=0)
+                e(0x79, dst=8, src=10, off=-16)
+            else:
+                e(0x79, dst=8, src=6, off=0)
             e(0x7B, dst=10, src=8, off=-16)
             p.map(objects_fd)
             p.address(2, -16)
@@ -131,11 +162,34 @@ def instructions(
             b(0x15, "exit", dst=0, imm=0)
             e(0x79, dst=1, src=0, off=0)
             b(0x55, "error", dst=1, imm=1)
+            if rm_dma:
+                # The same mapping must be unmapped on its ORIGINAL device/count.
+                e(0x79, dst=1, src=0, off=8)
+                e(0x79, dst=2, src=6, off=0)
+                b(0x5D, "error", dst=1, src=2)
+                e(0x79, dst=1, src=0, off=16)
+                e(0x79, dst=2, src=6, off=8)
+                b(0x5D, "error", dst=1, src=2)
             # Latch the selected block before publishing its free entry.
             e(0x7A, dst=0, off=0, imm=2)
-        frame = -128 if rm_block_callers else -32 if rm_block_sizes else -24
+        frame = -128 if rm_block_callers else -64 if rm_dma else -32 if rm_block_sizes else -24
         e(0x7B, dst=10, src=8, off=frame)
         e(0x7A, dst=10, off=frame + 8, imm=1)
+        if rm_dma:
+            for offset in (16, 24, 32, 40):
+                e(0x7A, dst=10, off=frame + offset, imm=0)
+            if create:
+                e(0x79, dst=1, src=6, off=0)  # public dma_dev*, opaque identity only
+                b(0x15, "error", dst=1, imm=0)
+                e(0x7B, dst=10, src=1, off=frame + 16)
+                e(0x79, dst=1, src=6, off=8)  # public page_count, never physical bytes
+                b(0x15, "error", dst=1, imm=0)
+                e(0x7B, dst=10, src=1, off=frame + 24)
+                e(0xBF, dst=3, src=8)
+                p.address(1, frame + 32)
+                e(0xB7, dst=2, imm=8)
+                e(0x85, imm=113)  # only the public input/output *priv slot
+                b(0x55, "error", dst=0, imm=0)
         if rm_block_sizes:
             if create:
                 e(0x79, dst=1, src=6, off=8)  # public NvU64 requested size, no object read
@@ -193,8 +247,12 @@ def instructions(
             e(0x79, dst=1, src=7, off=24)
             b(0x35, "error", dst=1, imm=LIMIT)
             e(0x7B, dst=10, src=8, off=-16)
-            value = -128 if rm_block_callers else -40 if rm_block_sizes else -24
+            value = -128 if rm_block_callers else -64 if rm_dma else -40 if rm_block_sizes else -24
             e(0x7A, dst=10, off=value, imm=1)
+            if rm_dma:
+                for source, destination in ((16, 8), (24, 16), (32, 24)):
+                    e(0x79, dst=1, src=9, off=source)
+                    e(0x7B, dst=10, src=1, off=value + destination)
             if rm_block_sizes:
                 e(0x79, dst=1, src=9, off=16)
                 e(0x7B, dst=10, src=1, off=value + 8)
@@ -210,6 +268,9 @@ def instructions(
             b(0x55, "error", dst=0, imm=0)
             p.increment(8)  # captured count, NEVER a pointer
         else:
+            if rm_dma:
+                e(0x61, dst=1, src=6, off=0)  # unmap NV_STATUS must also succeed
+                b(0x55, "error", dst=1, imm=0)
             e(0x7B, dst=10, src=8, off=-16)
             p.map(objects_fd)
             p.address(2, -16)

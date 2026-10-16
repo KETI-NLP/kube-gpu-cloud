@@ -56,3 +56,21 @@ class RMSystemPagesTrace(RMOSBlockTrace):
             "page_count_or_bytes_verified": False,
             "DMA_or_whole_GPU_return_verified": False,
         }
+
+
+class RMContiguousPagesTrace(RMSystemPagesTrace):
+    """Same public opaque ABI, distinct closed functions/profile, no DMA claim."""
+
+    def __init__(self, current, group_id, level):
+        super().__init__(current, group_id, level)
+        self.CREATE_FUNCTION = b"nv_alloc_contig_pages\0"
+        self.DESTROY_FUNCTION = b"nv_free_contig_pages\0"
+        self.scope_pin = self._scope()
+
+    def sample(self):
+        result = super().sample()
+        result["profile"] = "runtime-target-rm-contiguous-pages-lifecycle/v1"
+        result["positive_contiguous_page_free_returns"] = result.pop(
+            "positive_system_page_free_returns"
+        )
+        return result

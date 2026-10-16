@@ -2,6 +2,12 @@
 
 ## 현재 상태
 
+[v0.665](docs/design/rm-page-DMA-lifecycle-v0665.md): noncontiguous/contiguous 두 자기 실험 각각 page1↔DMA1 exact link·마지막 shared root 뒤 page free1/unmap1·누락/오류0·각60FD 정리를 확인했다. imported exporter/전체 target 반환 권위 false·원래 OS Incomplete/28SHA/중앙 경로 유지다. 관련27파일 **1538 수집/1538 실행/1538 통과·신규191**·경고 총17회(8 shard)·실패/오류/skip0·collection/JUnit exact·source1649 전후SHA 일치/기존1641 불변·전체0다. 제품657/Ready4/Unknown180·Credit/예약 보존·실제 user GPU/전체 반환·정산/P2/P3/RC·첫 배포판은 미완료다.
+
+다음: imported/exported/preexisting/pool/deferred·같은 S1/current/end/fence/FD-VMA→실제 user GPU/기존 중앙 비영 정산·다중노드·P2/P3/RC다.
+
+이하 v0.664 이하는 이력이다.
+
 [v0.664](docs/design/rm-shared-system-pages-v0664.md): 실제 shared page 객체1은 source root 뒤에도 유지되고 마지막 shared root 뒤 양성 free1로 확인됐다. 정상 hook 누락/오류0·일시45FD 정리·원래 OS Incomplete/24 bytecode/중앙 경로 보존이다. 관련25파일 **1347 수집/1347 실행/1347 통과·신규100**·경고3종(8 shard 총17회)·실패/오류/skip0·collection/JUnit exact·source1646 전후SHA 일치/기존1641 불변·전체0다. 제품657/Ready4/Unknown180·Credit/예약 유지·실제 user GPU/전체 반환·정산/P2/P3/RC·첫 배포판은 미완료다.
 
 다음: 지원 target resource graph의 shared/import/export/deferred/DMA 완전성·원래 S1/current/end/fence/FD-VMA→같은 실제 user GPU/기존 중앙 비영 정산·다중노드·P2/P3/RC다.

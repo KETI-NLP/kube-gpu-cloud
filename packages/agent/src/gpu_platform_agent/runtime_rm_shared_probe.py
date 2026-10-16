@@ -36,6 +36,7 @@ from gpu_platform_agent.runtime_target_driver_trace import TargetTrace
 U, Q = c.c_uint32, c.c_uint64
 BYTES = 16384
 FLAGS = 0x40001010  # NONCONTIGUOUS/CACHED/NO_MAP, no GPU VA or user mmap.
+CONTIGUOUS_FLAGS = 0x40001000  # Same bounded request; public PHYSICALITY bits7:4=0.
 
 
 class RMSharedProbeIncomplete(ValueError):
@@ -93,9 +94,11 @@ def _register_fd(fd, control_fd, current):
     current()
 
 
-def _allocate(fd, root, current):
+def _allocate(fd, root, current, *, contiguous=False):
+    check(type(contiguous) is bool)
+    flags = CONTIGUOUS_FLAGS if contiguous else FLAGS
     current()
-    value = MemoryFD(Memory(root, 0x1001, 0x1003, 0x3E, FLAGS, 0, BYTES - 1, BAD), -1)
+    value = MemoryFD(Memory(root, 0x1001, 0x1003, 0x3E, flags, 0, BYTES - 1, BAD), -1)
     fcntl.ioctl(fd, (3 << 30) | (56 << 16) | (ord("F") << 8) | 0x27, value)
     p = value.params
     if p.status != 0:
@@ -103,7 +106,7 @@ def _allocate(fd, root, current):
     check(
         p.status == 0
         and (p.root, p.parent, p.new, p.klass, p.flags, p.memory, p.limit, value.fd)
-        == (root, 0x1001, 0x1003, 0x3E, FLAGS, 0, BYTES - 1, -1)
+        == (root, 0x1001, 0x1003, 0x3E, flags, 0, BYTES - 1, -1)
     )
     current()
 
@@ -148,8 +151,11 @@ def _device(path, minor):
         raise
 
 
-def probe(*, boot_id, gpu_uuid, current, observe_system_pages=False):
-    check(type(observe_system_pages) is bool)
+def probe(
+    *, boot_id, gpu_uuid, current, observe_system_pages=False, contiguous=False, observe_dma=False
+):
+    check(type(observe_system_pages) is type(contiguous) is type(observe_dma) is bool)
+    check(not (contiguous or observe_dma) or observe_system_pages)
     abi()
     check(type(gpu_uuid) is str and gpu_uuid.startswith("GPU-"))
     check(str(UUID(gpu_uuid[4:])) == gpu_uuid[4:])
@@ -201,22 +207,39 @@ def probe(*, boot_id, gpu_uuid, current, observe_system_pages=False):
         destination.get(0x1002, 0x20800102, mode)
         check(mode.count == 1 and mode.rows[0].index == 0x2A and mode.rows[0].data in (0, 2))
         page_samples = []
+        dma_samples = []
         with ExitStack() as stack:
             roots = stack.enter_context(TargetTrace(fresh, info.st_ino, level, rm=True))
             blocks = stack.enter_context(RMOSBlockTrace(fresh, info.st_ino, level))
             pages = None
+            dma = None
             if observe_system_pages:
-                from gpu_platform_agent.runtime_rm_system_pages_trace import RMSystemPagesTrace
+                from gpu_platform_agent.runtime_rm_system_pages_trace import (
+                    RMContiguousPagesTrace,
+                    RMSystemPagesTrace,
+                )
 
-                pages = stack.enter_context(RMSystemPagesTrace(fresh, info.st_ino, level))
+                factory = RMContiguousPagesTrace if contiguous else RMSystemPagesTrace
+                pages = stack.enter_context(factory(fresh, info.st_ino, level))
+            if observe_dma:
+                from gpu_platform_agent.runtime_rm_dma_map_trace import RMDMAMapTrace, linked_sample
+
+                dma = stack.enter_context(RMDMAMapTrace(fresh, info.st_ino, level))
 
             def page_sample():
                 if pages is not None:
                     page_samples.append(pages.sample())
+                if dma is not None:
+                    dma_samples.append(
+                        dict(mapping=dma.sample(), backing_link=linked_sample(pages, dma))
+                    )
 
             source.alloc(0, 0, 0x41, Root())
             source.alloc(source.root, 0x1001, 0x80, Device(0, va_mode=2))
-            _allocate(gpu_fd, source.root, fresh)
+            if contiguous:
+                _allocate(gpu_fd, source.root, fresh, contiguous=True)
+            else:
+                _allocate(gpu_fd, source.root, fresh)
             _duplicate(fd, source.root, destination.root, fresh)
             before = blocks.sample()
             before_root = roots.state()
@@ -241,6 +264,8 @@ def probe(*, boot_id, gpu_uuid, current, observe_system_pages=False):
             coverage = dict(root=roots.coverage(), blocks=blocks.coverage())
             if pages is not None:
                 coverage["system_pages"] = pages.coverage()
+            if dma is not None:
+                coverage["DMA"] = dma.coverage()
             check(all(s["errors"] == 0 for s in (before, shared, after, after_fds)))
             check(before["captured_blocks"] > 0 and shared["pending_blocks"] > 0)
         fresh()
@@ -289,6 +314,13 @@ def probe(*, boot_id, gpu_uuid, current, observe_system_pages=False):
             owned_trace_FDs_closed=pages.closed,
             stages=["shared", "source_root_free", "last_root_free", "last_FD_close"],
             whole_physical_release_verified=False,
+        )
+        if contiguous:
+            report["system_pages"]["contiguous"] = True
+            report["ABI"]["flags"] = CONTIGUOUS_FLAGS
+    if observe_dma:
+        report["DMA"] = dict(
+            samples=dma_samples, owned_trace_FDs_closed=dma.closed, whole_DMA_return_verified=False
         )
     if not complete:
         raise RMSharedProbeIncomplete(report)

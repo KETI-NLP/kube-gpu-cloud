@@ -241,7 +241,10 @@ def test_sample_redacts_private_address_and_preserves_non_authority(monkeypatch,
     ],
 )
 @pytest.mark.parametrize("observe", [False, True])
-def test_whole_own_probe_partial_failure_closes_each_root_and_fd_once(monkeypatch, fault, observe):
+def test_whole_own_probe_partial_failure_closes_each_root_and_fd_once(
+    monkeypatch, fault, observe, contiguous=False, dma=False
+):
+    from gpu_platform_agent import runtime_rm_dma_map_trace as dma_module
     from gpu_platform_agent import runtime_rm_system_pages_trace as pages
 
     sessions = []
@@ -344,13 +347,20 @@ def test_whole_own_probe_partial_failure_closes_each_root_and_fd_once(monkeypatc
     monkeypatch.setattr(m, "TargetTrace", Trace)
     monkeypatch.setattr(m, "RMOSBlockTrace", Trace)
     monkeypatch.setattr(pages, "RMSystemPagesTrace", Trace)
+    monkeypatch.setattr(pages, "RMContiguousPagesTrace", Trace)
+    monkeypatch.setattr(dma_module, "RMDMAMapTrace", Trace)
+    monkeypatch.setattr(
+        dma_module,
+        "linked_sample",
+        lambda *a: dict(TEST=True, whole_return_or_accounting_or_execution_authority=False),
+    )
     monkeypatch.setattr(m, "_context", lambda *a, **kw: (lambda: step("current"), 41, 41))
     monkeypatch.setattr(m, "_compiled_profile", lambda f: dict(TEST=True))
     monkeypatch.setattr(m, "_loaded_profile", lambda f: None)
     monkeypatch.setattr(m, "_device", lambda path, minor: 17 if minor == 255 else 18)
     monkeypatch.setattr(m, "_ioctl", native_free)
     monkeypatch.setattr(m, "_register_fd", lambda *a: step("register"))
-    monkeypatch.setattr(m, "_allocate", lambda *a: step("allocate"))
+    monkeypatch.setattr(m, "_allocate", lambda *a, **kw: step("allocate"))
     monkeypatch.setattr(m, "_duplicate", lambda *a: step("duplicate"))
     if fault == "none":
         result = m.probe(
@@ -358,6 +368,8 @@ def test_whole_own_probe_partial_failure_closes_each_root_and_fd_once(monkeypatc
             gpu_uuid="GPU-217a6f07-bd96-2280-dd89-46bf9f274bab",
             current=lambda: None,
             observe_system_pages=observe,
+            contiguous=contiguous,
+            observe_dma=dma,
         )
         assert result["owned_trace_FDs_closed"]
         assert (
@@ -373,6 +385,12 @@ def test_whole_own_probe_partial_failure_closes_each_root_and_fd_once(monkeypatc
             assert not result["system_pages"]["whole_physical_release_verified"]
         else:
             assert "system_pages" not in result
+        if contiguous:
+            assert result["ABI"]["flags"] == m.CONTIGUOUS_FLAGS
+            assert result["system_pages"]["contiguous"]
+        if dma:
+            assert len(result["DMA"]["samples"]) == 4 and result["DMA"]["owned_trace_FDs_closed"]
+            assert not result["DMA"]["whole_DMA_return_verified"]
     elif fault == "pending":
         with pytest.raises(m.RMSharedProbeIncomplete) as error:
             m.probe(
@@ -380,6 +398,8 @@ def test_whole_own_probe_partial_failure_closes_each_root_and_fd_once(monkeypatc
                 gpu_uuid="GPU-217a6f07-bd96-2280-dd89-46bf9f274bab",
                 current=lambda: None,
                 observe_system_pages=observe,
+                contiguous=contiguous,
+                observe_dma=dma,
             )
         assert not error.value.report["component_balanced"]
         assert error.value.report["after_last_FD_close"]["pending_blocks"] == 1
@@ -391,6 +411,8 @@ def test_whole_own_probe_partial_failure_closes_each_root_and_fd_once(monkeypatc
                 gpu_uuid="GPU-217a6f07-bd96-2280-dd89-46bf9f274bab",
                 current=lambda: None,
                 observe_system_pages=observe,
+                contiguous=contiguous,
+                observe_dma=dma,
             )
     assert len(freed) == len(set(freed)) and all(s.root == 0 for s in sessions)
     assert closed == ([] if fault == "current" else [18, 17])

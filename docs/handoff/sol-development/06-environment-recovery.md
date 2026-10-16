@@ -1,6 +1,12 @@
 # 06 — 환경·보존·실제 시험·장애 복구 인계
 
-## v0.664 현재 — 같은 승인 helper·공유 페이지 관측
+## v0.665 현재 — 같은 helper·두 순차 own-memory 실험
+
+[설계](../../design/rm-page-DMA-lifecycle-v0665.md)/[증거](../../evidence/rm-page-DMA-lifecycle-v0665-2026-10-16.json). 현재 UID/boot/권한·Ready4/DB UID·고정 module·normal ftrace6을 확인했다. 각 root2/16KiB NO_MAP/dup1과60 transient FD/16hook을 사용·정리했다. contiguous 차이는 public PHYSICALITY뿐이다. 새 host파일/Pod/RBAC/mount/OS/제품/DB·GPU VA/channel/mmap/연산/export/reset 변경0이다. 원래 OS Incomplete·28 bytecode·중앙 경로 보존·전체 DMA/반환 권위 false다. 관련27파일 **1538 수집/1538 실행/1538 통과·신규191**·경고 총17회(8 shard)·실패/오류/skip0·collection/JUnit exact·source1649 전후SHA 일치/기존1641 불변·전체0다. 제품657/Unknown180·Credit/예약 유지·첫 배포판 미완료다.
+
+다음 **P1-O3/R2:** target의 imported/exported/preexisting/pool/deferred 참조와 exporter 책임을 실패/경쟁/재시작에서 검증하고, 같은 원래 S1/current/end/fence/완전 FD-VMA·실제 user GPU→기존 중앙 비영 정산/다중노드→같은P2/P3/RC·고정 source 전수로 연결한다. 완료한 자기 page/DMA 실험·OS/lock 진단을 반복하거나 부분 ALL/관측만으로 oldGap·Unknown을 소급 해제하지 않는다.
+
+## v0.664 이력 — 같은 승인 helper·공유 페이지 관측
 
 [설계](../../design/rm-shared-system-pages-v0664.md)/[증거](../../evidence/rm-shared-system-pages-v0664-2026-10-16.json). 같은 helper/boot/ROroot/current/Ready4·고정 module와 정상 ftrace2를 대조했다. 자기 root2/16KiB NO_MAP/duplicate1에 page15FD를 더해45FD/12hook을 사용·정리했다. 새 host파일/Pod/RBAC/mount/OS/제품/DB 변경0·GPU VA/channel/mmap/연산/export/reset0다. 실제 shared page1→마지막 참조 뒤 free1·오류/누락0·원래 OS Incomplete 보존이다. 관련25파일 **1347 수집/1347 실행/1347 통과·신규100**·경고3종(8 shard 총17회)·실패/오류/skip0·collection/JUnit exact·source1646 전후SHA 일치/기존1641 불변·전체0다. 제품657/Unknown180·Credit/예약 보존·첫 배포판 미완료다.
 

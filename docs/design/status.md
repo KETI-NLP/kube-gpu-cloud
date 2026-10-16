@@ -1,4 +1,10 @@
-# v0.664 현재 — 공유 페이지의 마지막 참조 뒤 양성 해제
+# v0.665 현재 — 같은 페이지↔DMA·contiguous 양성 반환
+
+[설계·실제/LOCAL 경계](rm-page-DMA-lifecycle-v0665.md)/[증거](../evidence/rm-page-DMA-lifecycle-v0665-2026-10-16.json). 두 순차 자기 실험 각각 page1↔DMA1 exact backing link·첫 root 뒤 유지·마지막 shared root 뒤 page free1/unmap1·누락/오류0·각60FD 정리다. imported exporter/전체 target 반환 권위는 false·원래 OS Incomplete/28SHA/중앙 경로 보존이다. 관련27파일 **1538 수집/1538 실행/1538 통과·신규191**·경고 총17회(8 shard)·실패/오류/skip0·collection/JUnit exact·source1649 전후SHA 일치/기존1641 불변·전체0다. 제품657/Ready4/사용자 TLS/Unknown180·Credit/예약 유지·첫 배포판 미완료다.
+
+다음 **P1-O3/R2:** target의 imported/exported/preexisting/pool/deferred 참조와 exporter 책임을 실패/경쟁/재시작에서 검증하고, 같은 원래 S1/current/end/fence/완전 FD-VMA·실제 user GPU→기존 중앙 비영 정산/다중노드→같은P2/P3/RC·고정 source 전수로 연결한다. 완료한 자기 page/DMA 실험·OS/lock 진단을 반복하거나 부분 ALL/관측만으로 oldGap·Unknown을 소급 해제하지 않는다.
+
+# v0.664 이력 — 공유 페이지의 마지막 참조 뒤 양성 해제
 
 [설계·실제/LOCAL 경계](rm-shared-system-pages-v0664.md)/[증거](../evidence/rm-shared-system-pages-v0664-2026-10-16.json). 정상 public page wrapper의 같은 opaque 객체 생성/양성 free를 구현했다. 실제 page1은 source root 종료 뒤 pending1, 마지막 shared root 종료 뒤 free1/pending0·오류/누락0·일시45FD 정리다. 원래 OS69/68/pending1·Incomplete를 보존하며 전체 GPU 반환/정산 권위 false다. 관련25파일 **1347 수집/1347 실행/1347 통과·신규100**·경고3종(8 shard 총17회)·실패/오류/skip0·collection/JUnit exact·source1646 전후SHA 일치/기존1641 불변·전체0다. 제품657/Ready4/사용자 TLS/Unknown180·Credit/예약 유지·첫 배포판 미완료다.
 
