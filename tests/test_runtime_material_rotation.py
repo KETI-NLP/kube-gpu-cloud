@@ -250,3 +250,74 @@ def test_central_rotation_loss_stale_cas_revocation_and_gap_revision(
     operator.write_text(h.token)
     with pytest.raises(core.AllocationMaterialError):
         core._register(dict(material=next_material, transport=transport), kind)
+
+
+def test_third_epoch_response_loss_preserves_two_prior_roots_and_has_no_runtime_facts(
+    rotation, h, tmp_path, monkeypatch
+):
+    kind, declaration, first = rotation
+    opener = APIOpener(h)
+    operator = tmp_path / "operator.token"
+    operator.write_text(h.operator)
+    operator.chmod(0o600)
+
+    def remote(domain, server, token, **options):
+        return AuthorityRemote(domain, server, token, opener=opener, **options)
+
+    monkeypatch.setattr(core, "AuthorityRemote", remote)
+    transport = dict(
+        server="http://127.0.0.1", token_file=str(operator), ca_file=None, ca_sha256=None
+    )
+    core._register(dict(material=first, transport=transport), kind)
+    second = core._prepare(declaration, kind)["material"]
+    core._register(dict(material=second, transport=transport), kind)
+    preserved = [(root, files(root)) for root in (first, second)]
+    third_declaration = copy.deepcopy(declaration)
+    third_declaration["previous_registration"] = core._load(second, kind)[0]
+    third_declaration["registration"]["registration"].update(
+        epoch=str(uuid4()), revision=3, build_digest="d" * 64, authority_binding="e" * 64
+    )
+    third_declaration["registration"]["registration"]["scope"]["boot_id"] = str(uuid4())
+    third = core._prepare(third_declaration, kind)["material"]
+    preserved.append((third, files(third)))
+    value = dict(material=third, transport=transport)
+    opener.lost = True
+    with pytest.raises(core.AllocationMaterialError):
+        core._register(value, kind)
+    result = core._register(value, kind)
+    assert core._register(value, kind) == result and result["current_registration_verified"]
+    assert not any(
+        result[key] for key in ("execution_enabled", "release_verified", "accounting_eligible")
+    )
+    registered, request, token = core._load(third, kind)
+    assert request["revision"] == 2 and registered["registration"]["revision"] == 3
+    posts = [p for p in opener.requests if p[0] == "POST"]
+    assert posts[-3] == posts[-2] == posts[-1]
+    source_id = registered["registration"]["source_id"]
+    for root in (first, second):
+        prior_token = core._load(root, kind)[2]
+        response = h.client.get(
+            f"/internal/v1/{kind}-authority-registration",
+            headers={"Authorization": "Bearer " + prior_token},
+        )
+        assert response.status_code == 401
+    competing = copy.deepcopy(third_declaration)
+    competing["registration"]["registration"]["epoch"] = str(uuid4())
+    stale = core._prepare(competing, kind)["material"]
+    with pytest.raises(core.AllocationMaterialError):
+        core._register(dict(material=stale, transport=transport), kind)
+    assert core._register(value, kind) == result
+    assert all(files(root) == original for root, original in preserved)
+    assert token not in canonical(result).decode()
+    with h.db.uow() as u:
+        rows = u.conn.execute(
+            f"SELECT revision,body FROM control.{kind}_authority_registrations "
+            "WHERE source_id=%s ORDER BY revision",
+            (source_id,),
+        ).fetchall()
+        assert [row["revision"] for row in rows] == [1, 2, 3]
+        assert rows[0]["body"] == declaration["previous_registration"]
+        assert rows[1]["body"] == third_declaration["previous_registration"]
+        assert rows[2]["body"] == registered
+        for table in ("usage_intervals", "ledger", "reservations", f"{kind}_authority_sessions"):
+            assert u.conn.execute(f"SELECT count(*) AS n FROM control.{table}").fetchone()["n"] == 0
