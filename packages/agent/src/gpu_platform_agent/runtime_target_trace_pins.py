@@ -315,12 +315,13 @@ class OriginalTargetTracePins:
 
 
 class RetainedTargetTracePins:
-    """Own reopened FDs only. Never close/unpin originals or write map state."""
+    """Own candidates; explicit authorized planned retirement is NOT release."""
 
     def __init__(self, owner, receipt, before_read):
         self.owner, self.receipt, self.before_read = owner, receipt, before_read
         self.pid, self.closed, self._fds, self._ports = os.getpid(), False, {}, {}
         self._identities, self.cleanup_failed = {}, False
+        self.retirement_attempted = False
         self.lock = threading.RLock()
         self.local_pin = owner, before_read, self.pid, self.lock
         self.policy = canonical(receipt)
@@ -364,6 +365,7 @@ class RetainedTargetTracePins:
     def current(self):
         check(self.pid == os.getpid())
         with self.lock:
+            check(not self.retirement_attempted)
             self._guard()
             for row in self.receipt["declaration"]["objects"]:
                 role = row["role"]
@@ -376,6 +378,84 @@ class RetainedTargetTracePins:
                 )
                 self._guard()
                 port.current(pin)
+
+    @staticmethod
+    def _stable(info):
+        # Our rename changes ctime. Identity/type/owner/mode/link/size must not.
+        return (info.st_dev, info.st_ino, info.st_uid, info.st_mode, info.st_nlink, info.st_size)
+
+    def retire(self, *, before_remove):
+        """Remove ONLY complete Known pins after an explicit planned stop.
+
+        Caller proves original signed terminal intent/current delete permission
+        and holds original S1 writer exclusion. This low-level IO never supplies
+        that authority, GPU return, continuity, facts or accounting. Candidate
+        FDs are closed separately; no link-detach/map-update command is issued.
+        A partial/lost response is not retried or adopted from an absent path.
+        """
+        from gpu_platform_agent.runtime_kubelet_route import move
+
+        check(self.pid == os.getpid() and callable(before_remove))
+        with self.lock:
+            self.current()  # Full original object/zero-miss set BEFORE any removal.
+            check(not self.retirement_attempted)
+            self.retirement_attempted = True
+            removed = []
+            for row in reversed(self.receipt["pins"]):
+                role = row["role"]
+                port, pin = self._ports[role]
+                held = None
+                try:
+                    with port.lock, port._directory() as directory:
+                        self._guard()
+                        before_remove()
+                        self._guard()
+                        port.current(pin)
+                        with port._file(directory, pin) as (fd, _):
+                            held = os.dup(fd)
+                            identity = self._stable(os.fstat(held))
+                        # Deterministic no-replace quarantine: a raced foreign
+                        # original is retained, NEVER unlinked on identity loss.
+                        quarantine = "retired_" + port.leaf
+                        before_remove()
+                        self._guard()
+                        port.current(pin)
+                        move(directory, port.leaf, directory, quarantine)
+                        before_remove()
+                        self._guard()
+                        info = os.stat(quarantine, dir_fd=directory, follow_symlinks=False)
+                        check(self._stable(info) == identity == self._stable(os.fstat(held)))
+                        port.directory_pin.matches(directory)
+                        before_remove()
+                        self._guard()
+                        info = os.stat(quarantine, dir_fd=directory, follow_symlinks=False)
+                        check(self._stable(info) == identity == self._stable(os.fstat(held)))
+                        os.unlink(quarantine, dir_fd=directory)
+                        check(os.fstat(held).st_nlink == 0)
+                        before_remove()
+                        self._guard()
+                        for name in (port.leaf, quarantine):
+                            try:
+                                os.stat(name, dir_fd=directory, follow_symlinks=False)
+                            except FileNotFoundError:
+                                continue
+                            check(False)
+                        removed.append(role)
+                finally:
+                    if held is not None:
+                        os.close(held)
+            before_remove()
+            self._guard()
+            return dict(
+                profile="runtime-original-target-trace-retirement/v1",
+                receipt_sha256=digest(self.receipt),
+                removed_roles=removed,
+                planned_observation_stop=True,
+                continuity_verified=False,
+                accounting_eligible=False,
+                all_target_GPU_resources_proven=False,
+                **FALSE,
+            )
 
     def close(self):
         check(self.pid == os.getpid())

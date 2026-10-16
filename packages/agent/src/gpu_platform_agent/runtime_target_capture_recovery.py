@@ -1,8 +1,9 @@
-"""Read original pinned capture after writer loss; never resume or certify it.
+"""Read or explicitly retire original pinned capture; never resume/certify it.
 
 Original signed bootstrap/S1 + exclusive original writer lock + fresh CENTRAL
 Owned checks precede every kernel read. No native key, source, new observer,
-attach, map update, fact, timestamp, unpin, execution or accounting authority.
+attach, map update, fact, timestamp, execution or accounting authority. Unpin
+requires the separate explicit planned-stop profile and current delete mask.
 """
 
 import argparse
@@ -34,6 +35,7 @@ from gpu_platform_agent.scoped_runc import DirectoryPin, file_bytes, opened, pat
 from gpu_platform_agent.strict_json import decode_json
 
 PROFILE = "gpu-platform-original-target-capture-read/v1"
+RETIRE_PROFILE = "gpu-platform-original-target-capture-retire/v1"
 
 
 class CaptureRecoveryError(ValueError):
@@ -52,7 +54,7 @@ def inputs(value):
         check(type(value) is dict and len(canonical(value)) <= 16384)
         value = decode_json(canonical(value), "capture recovery inputs")
         shape(value, "profile directory bootstrap_sha256 permission")
-        check(value["profile"] == PROFILE)
+        check(value["profile"] in {PROFILE, RETIRE_PROFILE})
         path_parts(value["directory"])
         sha(value["bootstrap_sha256"])
         p = value["permission"]
@@ -124,7 +126,12 @@ class RuntimeTargetCaptureRecovery(_OriginalRawJournal):
             ready = state["gpu_driver_capture_ready"]
             check(start["trace_pins_required"] is True)
             check(ready["pins_sha256"] == digest(known))
-            check(not any(r["capture_closed"] for r in state.get("gpu_driver_observations", [])))
+            terminal = next(
+                (r for r in state.get("gpu_driver_observations", []) if r["capture_closed"]), None
+            )
+            retiring = self.value["profile"] == RETIRE_PROFILE
+            check((terminal is not None) == retiring)
+            self.operation = "delete" if retiring else "state"
             capture = ready["capture"]
             check(capture["mapping_sha256"] == digest(spec.mapping.record()))
             check(capture["device_uuids"] == sorted(spec.devices))
@@ -160,13 +167,14 @@ class RuntimeTargetCaptureRecovery(_OriginalRawJournal):
             self.identity = self._identity()
             self.last_clock = None
             self.prefix = dict(
-                profile=PROFILE,
+                profile=self.value["profile"],
                 target_sha256=self.target.sha256,
                 bootstrap_sha256=self.value["bootstrap_sha256"],
                 capture_sha256=digest(capture),
                 pins_sha256=digest(known),
                 original_sequence=state["sequence"],
                 original_head=state["head"],
+                **({"planned_stop_sha256": digest(terminal)} if retiring else {}),
             )
             self.prefix_pin = canonical(self.prefix)
             kernel = BpfCgroupDeviceLink(BpfDeviceKernel()) if kernel is None else kernel
@@ -226,6 +234,7 @@ class RuntimeTargetCaptureRecovery(_OriginalRawJournal):
         check(self.reading_thread == threading.get_ident())
         check(self.identity == self._identity() and self.remote_pin == self._remote_identity())
         check(self.prefix_pin == canonical(self.prefix))
+        check(self.operation == ("delete" if self.value["profile"] == RETIRE_PROFILE else "state"))
         self._native_current()  # Exact unchanged signed DB pinned under original flock.
 
     def _guard(self):
@@ -233,7 +242,7 @@ class RuntimeTargetCaptureRecovery(_OriginalRawJournal):
         self._local()
         before = self.remote.clock()
         check(self.last_clock is None or before >= self.last_clock)
-        result = self.remote.inspect(self.ref, "state", "Owned")
+        result = self.remote.inspect(self.ref, self.operation, "Owned")
         self._local()
         after = self.remote.clock()
         self.remote._timely(before, after, result)
@@ -242,6 +251,7 @@ class RuntimeTargetCaptureRecovery(_OriginalRawJournal):
     def sample(self):
         try:
             check(self.pid == os.getpid())  # Before any possibly inherited lock.
+            check(self.value["profile"] == PROFILE)
             with self.mutex:
                 self.reading_thread = threading.get_ident()
                 try:
@@ -260,6 +270,22 @@ class RuntimeTargetCaptureRecovery(_OriginalRawJournal):
                             independent_deadline_verified=False,
                         )
                     )
+                finally:
+                    self.reading_thread = None
+        except Exception:
+            raise CaptureRecoveryError() from None
+
+    def retire(self):
+        """Explicit signed planned stop only, NOT physical/settlement recovery."""
+        try:
+            check(self.pid == os.getpid() and self.value["profile"] == RETIRE_PROFILE)
+            with self.mutex:
+                self.reading_thread = threading.get_ident()
+                try:
+                    self._guard()
+                    result = self.retained.retire(before_remove=self._guard)
+                    self._guard()
+                    return self.prefix | result | dict(profile=RETIRE_PROFILE)
                 finally:
                     self.reading_thread = None
         except Exception:
@@ -287,7 +313,7 @@ def main(argv=None):
         with opened(args.input, directory=False) as fd:
             value = decode_json(file_bytes(fd, 16384), "capture recovery inputs")
         reader = RuntimeTargetCaptureRecovery(value)
-        result = reader.sample()
+        result = reader.retire() if reader.value["profile"] == RETIRE_PROFILE else reader.sample()
         reader.close()
         print(json.dumps(result, sort_keys=True))
         return 0
