@@ -5,7 +5,12 @@ from gpu_platform_agent.runtime_rm_os_block_trace import RMOSBlockTrace
 
 
 def ports(mode="rm_dma"):
-    trace, state = original.reader(mode)
+    if mode == "rm_exported_private":
+        from test_runtime_rm_export_private import reader
+
+        trace, state = reader()
+    else:
+        trace, state = original.reader(mode)
 
     def read(fd, key, size):
         return trace._read(fd, key, size // 8)

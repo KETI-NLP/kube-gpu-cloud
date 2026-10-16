@@ -10,7 +10,7 @@ from gpu_platform_evidence.runtime_target_driver import COUNTS, counts
 
 from gpu_platform_agent.runtime_rm_cleanup_probe import check
 
-MODES = {"rm_system_pages", "rm_dma", "rm_dmabuf_import"}
+MODES = {"rm_system_pages", "rm_dma", "rm_dmabuf_import", "rm_exported_private"}
 
 
 def verify(sample, read, next_key, pin, mode, *, imported_dma=False):

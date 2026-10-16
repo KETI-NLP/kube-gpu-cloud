@@ -32,8 +32,15 @@ class _ResourceTrace(RMOSBlockTrace):
         pages=None,
         imported=None,
         registered=None,
+        export_ops=None,
     ):
-        check(type(self) in {_System, _Contiguous, _DMA, _Import, _SGT})
+        check(type(self) in {_System, _Contiguous, _DMA, _Import, _SGT, _Export})
+        check(
+            export_ops is None
+            if type(self) is not _Export
+            else type(export_ops) is int and 2**32 <= export_ops < 2**64
+        )
+        self.export_ops = export_ops
         check(
             pages is None
             if self.MODE != "rm_dma"
@@ -87,6 +94,7 @@ class _ResourceTrace(RMOSBlockTrace):
             self.pages,
             getattr(self, "imported", None),
             getattr(self, "registered", None),
+            getattr(self, "export_ops", None),
         )
 
     def _fresh(self):
@@ -139,6 +147,7 @@ class _ResourceTrace(RMOSBlockTrace):
             rm_sgt_backing=self.registered.objects_fd
             if self.MODE == "rm_dma" and getattr(self, "registered", None) is not None
             else None,
+            rm_export_ops=getattr(self, "export_ops", None),
         )
 
     def _read(self, fd, key, words):
@@ -188,6 +197,56 @@ class _Import(_ResourceTrace):
 class _SGT(_ResourceTrace):
     MODE = "rm_imported_sgt"
     FUNCTIONS = b"nv_register_sgt\0", b"nv_unregister_sgt\0"
+
+
+class _Export(_ResourceTrace):
+    """Private implementation: opaque exporter metadata, NOT GPU memory free."""
+
+    MODE = "rm_exported_private"
+    FUNCTIONS = b"dma_buf_export\0", b"kfree\0"
+
+    def __init__(self, *args, **kwargs):
+        self.failed = False
+        super().__init__(*args, **kwargs)
+        self.KERNEL_MODULE = ""
+        self.scope_pin = self._scope()
+
+    def _fresh(self):
+        check(not self.failed)
+        super()._fresh()
+
+    def coverage(self):
+        try:
+            rows = super().coverage()
+            if hasattr(self, "baseline_coverage"):
+                check(rows == self.baseline_coverage)
+            return rows
+        except BaseException:
+            self.failed = True
+            raise
+
+    def sample(self):
+        from gpu_platform_evidence import runtime_rm_export_private as wire
+
+        try:
+            coverage = self.coverage()
+            snapshot = self._history()
+            before, rows, latest = snapshot
+            result = dict(
+                profile=wire.PROFILE,
+                **{key: before[key] for key in wire.COUNTS.split()},
+                retained_generations=len(rows),
+                reused_generations=len(rows) - len(latest),
+                pending_private_generations=len(rows) - before["destroy_returns"],
+                positive_same_generation_private_free_returns=before["destroy_returns"],
+                **{key: False for key in wire.FALSE.split()},
+            )
+            wire.validate(result)
+            check(snapshot == self._history() and coverage == self.coverage())
+            return result
+        except BaseException:
+            self.failed = True
+            raise
 
 
 class RMResourceGraphTrace:

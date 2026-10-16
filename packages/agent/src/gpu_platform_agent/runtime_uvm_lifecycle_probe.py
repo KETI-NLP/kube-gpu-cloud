@@ -299,7 +299,10 @@ class _UVMTrace(_Trace):
                     fields = line.split()
                     if fields and fields[0] in expected:
                         expected[fields[0]].append(fields[1:])
-            check(all(value == [["[" + self.KERNEL_MODULE + "]"]] for value in expected.values()))
+            # Empty module selects core-kernel symbols exactly, not any module.
+            # Existing NVIDIA/UVM profiles retain their exact module check.
+            module = ["[" + self.KERNEL_MODULE + "]"] if self.KERNEL_MODULE else []
+            check(all(value == [module] for value in expected.values()))
             pmu = int(Path("/sys/bus/event_source/devices/kprobe/type").read_text())
             check(0 < pmu < 2**31)
             check(

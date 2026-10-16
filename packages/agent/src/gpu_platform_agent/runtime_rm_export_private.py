@@ -1,0 +1,145 @@
+"""Fixed-build prospective NVIDIA export-private observation, no authority.
+
+Opaque public dma_buf_export_info ops/priv identity only; never a private
+structure dereference. Uses original owned generation maps/CAS/history and
+core-kernel dma_buf_export/kfree hooks. This diagnostic is deliberately not
+installed as a physical fact provider, S1 profile, actor or pin recovery mode.
+"""
+
+import os
+import stat
+import struct
+
+from gpu_platform_agent.runtime_rm_cleanup_probe import check
+from gpu_platform_agent.runtime_rm_os_block_callers import _symbols, _text_base
+from gpu_platform_agent.runtime_rm_resource_graph import _Export
+from gpu_platform_agent.runtime_rm_root_lifecycle_probe import _compiled_profile
+
+
+def _layout(raw):
+    """Bounded public BTF declaration, not object/private-memory introspection."""
+    check(type(raw) is bytes and 24 <= len(raw) <= 64 * 1024**2)
+    magic, version, flags, header, offset, size, strings, string_size = struct.unpack_from(
+        "<HBBIIIII", raw
+    )
+    check((magic, version, flags) == (0xEB9F, 1, 0) and header == 24)
+    check(offset == 0 and strings == size and header + strings + string_size == len(raw))
+    table = raw[header + strings :]
+    check(table[:1] == table[-1:] == b"\0")
+
+    def name(index):
+        check(0 <= index < len(table))
+        end = table.find(b"\0", index, min(index + 257, len(table)))
+        check(end >= index)
+        return table[index:end]
+
+    position, end, found, count = header, header + size, [], 0
+    # Fixed Linux BTF kinds; no unknown-kind skip or type-layout guess.
+    units = {
+        1: 4,
+        2: 0,
+        3: 12,
+        4: 12,
+        5: 12,
+        6: 8,
+        7: 0,
+        8: 0,
+        9: 0,
+        10: 0,
+        11: 0,
+        12: 0,
+        13: 8,
+        14: 4,
+        15: 12,
+        16: 0,
+        17: 4,
+        18: 0,
+        19: 12,
+    }
+    while position < end:
+        check(position + 12 <= end and count < 1_000_000)
+        label, info, amount = struct.unpack_from("<III", raw, position)
+        kind, length = (info >> 24) & 31, info & 65535
+        check(kind in units)
+        extra = units[kind] * (length if kind in {4, 5, 6, 13, 15, 19} else 1)
+        check(position + 12 + extra <= end)
+        if kind == 4 and name(label) == b"dma_buf_export_info":
+            check(info >> 31 == 0 and amount == 56 and length == 7)
+            fields = []
+            for index in range(length):
+                field, type_id, bits = struct.unpack_from("<III", raw, position + 12 + index * 12)
+                check(type_id > 0)
+                fields.append((name(field), bits))
+            check(
+                fields
+                == [
+                    (b"exp_name", 0),
+                    (b"owner", 64),
+                    (b"ops", 128),
+                    (b"size", 192),
+                    (b"flags", 256),
+                    (b"resv", 320),
+                    (b"priv", 384),
+                ]
+            )
+            found.append((56, 16, 48))
+        position += 12 + extra
+        count += 1
+    check(position == end and len(found) == 1)
+    return found[0]
+
+
+def _public_layout(current):
+    check(current() is None)
+    fd = os.open("/sys/kernel/btf/vmlinux", os.O_RDONLY | os.O_CLOEXEC | os.O_NOFOLLOW)
+    try:
+        before = os.fstat(fd)
+        check(stat.S_ISREG(before.st_mode) and before.st_uid == 0 and not before.st_mode & 0o022)
+        data = bytearray()
+        while len(data) <= 64 * 1024**2:
+            block = os.read(fd, min(65536, 64 * 1024**2 + 1 - len(data)))
+            if not block:
+                break
+            data.extend(block)
+        after = os.fstat(fd)
+        check(
+            (before.st_dev, before.st_ino, before.st_mode)
+            == (after.st_dev, after.st_ino, after.st_mode)
+        )
+        value = _layout(bytes(data))
+    finally:
+        os.close(fd)
+    check(current() is None)
+    return value
+
+
+def _ops(current):
+    compiled = _compiled_profile(current)
+    check(_public_layout(current) == (56, 16, 48))
+    base = _text_base(current)
+    rows = [
+        (address, symbols)
+        for address, symbols in _symbols(current)
+        if any(name == "nv_dma_buf_ops" for _, name in symbols)
+    ]
+    check(len(rows) == 1 and ("r", "nv_dma_buf_ops") in rows[0][1])
+    check(
+        all(
+            kind == "r" and (name == "nv_dma_buf_ops" or name == "$d" or name.startswith("$d."))
+            for kind, name in rows[0][1]
+        )
+    )
+    check(_text_base(current) == base)
+    return compiled, base, rows[0][0]
+
+
+def trace(current, group_id, level, *, thread_bound=False):
+    """No caller-selected address/build/provider and no fallback on missing ops."""
+    compiled, base, ops = _ops(current)
+
+    def original():
+        check(current() is None and _text_base(current) == base)
+
+    value = _Export(original, group_id, level, thread_bound=thread_bound, export_ops=ops)
+    value.compiled = compiled
+    return value

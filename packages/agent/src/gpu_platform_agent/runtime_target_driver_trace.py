@@ -32,6 +32,8 @@ def instructions(
     rm_dma=False,
     rm_dmabuf_import=False,
     rm_imported_sgt=False,
+    rm_exported_private=False,
+    rm_export_ops=None,
     rm_error_sites_fd=None,
     rm_rw_link=None,
     rm_retirement=None,
@@ -114,7 +116,39 @@ def instructions(
             )
         )
     )
-    typed = rm_rwlock or rm_system_pages or rm_dma or rm_dmabuf_import or rm_imported_sgt
+    check(
+        type(rm_exported_private) is bool
+        and (
+            not rm_exported_private
+            or rm
+            and rm_resource_generation is not None
+            and not any(
+                (
+                    all_rm_blocks,
+                    rm_block_sizes,
+                    rm_block_callers,
+                    rm_rwlock,
+                    rm_system_pages,
+                    rm_dma,
+                    rm_dmabuf_import,
+                    rm_imported_sgt,
+                )
+            )
+        )
+    )
+    check(
+        rm_export_ops is None
+        if not rm_exported_private
+        else type(rm_export_ops) is int and 2**32 <= rm_export_ops < 2**64
+    )
+    typed = (
+        rm_rwlock
+        or rm_system_pages
+        or rm_dma
+        or rm_dmabuf_import
+        or rm_imported_sgt
+        or rm_exported_private
+    )
     check(
         rm_error_sites_fd is None
         or type(rm_error_sites_fd) is int
@@ -177,7 +211,8 @@ def instructions(
         and len(set((state_fd, threads_fd, *rm_resource_generation))) == 5
         and objects_fd == rm_resource_generation[1]
         and rm
-        and sum((rm_system_pages, rm_dma, rm_dmabuf_import, rm_imported_sgt)) == 1
+        and sum((rm_system_pages, rm_dma, rm_dmabuf_import, rm_imported_sgt, rm_exported_private))
+        == 1
         and not any((all_rm_blocks, rm_rwlock, rm_block_sizes, rm_block_callers))
         and rm_rw_link is rm_retirement is rm_error_sites_fd is None
     )
@@ -310,7 +345,32 @@ def instructions(
             if rm and not all_rm_blocks and not typed:
                 e(0x79, dst=1, src=6, off=8)
                 b(0x55, "exit", dst=1, imm=OBJECT_BYTES)
-            if rm_rwlock:
+            if rm_exported_private:
+                # Linux dma_buf_export_info public ABI for the fixed 64-bit
+                # kernel: ops at16, priv at48. NEVER read dma_buf/private RM
+                # structures. Select only the SAME loaded nvidia ops identity.
+                e(0x79, dst=8, src=6, off=0)
+                b(0x15, "error", dst=8, imm=0)
+                for offset in (16, 48):
+                    e(0xBF, dst=3, src=8)
+                    e(0x07, dst=3, imm=offset)
+                    p.address(1, -32)
+                    e(0xB7, dst=2, imm=8)
+                    e(0x85, imm=113)
+                    b(0x55, "error", dst=0, imm=0)
+                    e(0x79, dst=1, src=10, off=-32)
+                    if offset == 16:
+                        e(
+                            0x18,
+                            dst=2,
+                            imm=(rm_export_ops & 0xFFFFFFFF)
+                            - (2**32 if rm_export_ops & 2**31 else 0),
+                        )
+                        e(0, imm=(rm_export_ops >> 32) - (2**32 if rm_export_ops & 2**63 else 0))
+                        b(0x5D, "exit", dst=1, src=2)
+                    else:
+                        e(0xBF, dst=8, src=1)
+            elif rm_rwlock:
                 e(0xB7, dst=8, imm=1)  # no input arguments: only a selected entry marker
             else:
                 # Public nv_alloc_system_pages(nv_state_t *, nv_alloc_t *).
@@ -463,7 +523,14 @@ def instructions(
         p.label("selected-return")
         e(0x79, dst=8, src=9, off=0)
         if create:
-            if rm_rwlock:
+            if rm_exported_private:
+                # Successful dma_buf_export returns a non-ERR dma_buf*, NOT
+                # NV_STATUS. Track the ORIGINAL entry's private identity,
+                # never the returned buffer address or a late lookup.
+                e(0x79, dst=1, src=6, off=0)
+                b(0x15, "error", dst=1, imm=0)
+                b(0x35, "error", dst=1, imm=-4095)
+            elif rm_rwlock:
                 e(0x79, dst=8, src=6, off=0)  # public void* os_alloc_rwlock return
             elif rm_system_pages:
                 e(0x61, dst=1, src=6, off=0)  # NV_STATUS, not a pointer return

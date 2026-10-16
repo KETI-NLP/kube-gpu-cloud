@@ -131,7 +131,7 @@ class VM(BaseVM):
                     or op == 0x5D
                     and regs[dst] != regs[src]
                     or op == 0x35
-                    and regs[dst] >= imm
+                    and regs[dst] >= (imm & mask)
                 ):
                     pc += off
             elif op == 0x85:
@@ -202,7 +202,9 @@ class VM(BaseVM):
                     else:
                         del table[key]
                 else:
-                    assert regs[2] == 8 and regs[3] == output
+                    assert regs[2] == 8 and (
+                        regs[3] == output or regs[3] in getattr(self, "public_read_addresses", ())
+                    )
                     if self.read_error:
                         result = -14
                     else:
