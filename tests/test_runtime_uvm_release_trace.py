@@ -25,7 +25,7 @@ class VM:
     def get(self, address, size=8):
         return sum(self.mem[address + i] << (8 * i) for i in range(size))
 
-    def machine(self, kind, *, pointer=0x6000, tid=41, group=77, status=0):
+    def machine(self, kind, *, pointer=0x6000, pid=41, tid=41, group=77, status=0):
         self.address += 0x1000
         stack, context, output = self.address, self.address + 0x100, self.address + 0x200
         self.put(output, pointer)
@@ -89,7 +89,7 @@ class VM:
                 assert imm in {1, 2, 3, 14, 113, 123}
                 result = 0
                 if imm == 14:
-                    result = 41 << 32 | tid
+                    result = pid << 32 | tid
                 elif imm == 123:
                     assert regs[1] == 4
                     result = group
