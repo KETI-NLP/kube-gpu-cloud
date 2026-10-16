@@ -1,6 +1,7 @@
 """Real immutable installation files, never TEST native/Root authority."""
 
 import ast
+import copy
 import hashlib
 import io
 import json
@@ -22,7 +23,7 @@ def sha(raw):
     return hashlib.sha256(raw).hexdigest()
 
 
-def test_original_release_probes_moved_without_changed_AST_or_constants():
+def test_original_release_probe_base_and_reviewed_import_extension_AST_preserved():
     from gpu_platform.entrypoints import release_install_probe
 
     repo = Path(module.__file__).resolve().parent.parent
@@ -47,7 +48,78 @@ def test_original_release_probes_moved_without_changed_AST_or_constants():
         assert set(value) == names
         return value
 
-    assert declarations(original) == declarations(current)
+    reviewed = subprocess.check_output(
+        [
+            "git",
+            "show",
+            "7b63306:packages/server/src/gpu_platform/entrypoints/release_install_probe.py",
+        ],
+        cwd=repo,
+    ).decode()
+    before, extension, actual = map(declarations, (original, reviewed, current))
+    # v657 deliberately added bounded fresh runtime imports and receipt checks;
+    # v675 extended only their closed list. Do not roll those guards back to the
+    # pre-import probe just to satisfy the historical move-only assertion.
+    for name in names:
+        expected = extension[name] if name in {"PROBE", "_validate_probe"} else before[name]
+        assert actual[name] == expected, name
+
+
+def test_runtime_import_extension_is_additive_to_original_package_and_dependency_checks():
+    from gpu_platform.entrypoints import release_install_probe
+
+    repo = Path(module.__file__).resolve().parent.parent
+    original = ast.parse(
+        subprocess.check_output(
+            ["git", "show", "8c4a68f:scripts/verify_release_install.py"], cwd=repo
+        ).decode()
+    )
+    current = ast.parse(Path(release_install_probe.__file__).read_text())
+    before_validator = next(
+        n for n in original.body if isinstance(n, ast.FunctionDef) and n.name == "_validate_probe"
+    )
+    validator = copy.deepcopy(
+        next(
+            n
+            for n in current.body
+            if isinstance(n, ast.FunctionDef) and n.name == "_validate_probe"
+        )
+    )
+    allowed_keys = validator.body[0].test.values[1].comparators[0]
+    assert isinstance(allowed_keys, ast.Set)
+    assert [n.value for n in allowed_keys.elts].count("runtime_imports") == 1
+    allowed_keys.elts = [n for n in allowed_keys.elts if n.value != "runtime_imports"]
+    assert isinstance(validator.body[1], ast.Assign)
+    assert ast.unparse(validator.body[1]) == "imports = probe['runtime_imports']"
+    assert isinstance(validator.body[2], ast.If) and isinstance(validator.body[3], ast.For)
+    validator.body[1:4] = []
+    assert ast.dump(validator) == ast.dump(before_validator)
+
+    before_probe = next(
+        n.value.value
+        for n in original.body
+        if isinstance(n, ast.Assign)
+        and isinstance(n.targets[0], ast.Name)
+        and n.targets[0].id == "PROBE"
+    )
+    probe = ast.parse(release_install_probe.PROBE)
+    assert ast.unparse(probe.body.pop(0)) == "import hashlib"
+    index = next(i for i, n in enumerate(probe.body) if ast.unparse(n) == "runtime_imports = {}")
+    assert isinstance(probe.body[index + 1], ast.For)
+    assert ast.unparse(probe.body[index + 2]) == "dependencies = {}"
+    del probe.body[index : index + 2]
+    reports = [
+        n
+        for n in ast.walk(probe)
+        if isinstance(n, ast.Dict)
+        and any(isinstance(k, ast.Constant) and k.value == "runtime_imports" for k in n.keys)
+    ]
+    assert len(reports) == 1
+    report = reports[0]
+    index = next(i for i, k in enumerate(report.keys) if k.value == "runtime_imports")
+    assert ast.unparse(report.values[index]) == "runtime_imports"
+    del report.keys[index], report.values[index]
+    assert ast.dump(probe) == ast.dump(ast.parse(before_probe))
 
 
 def test_packaged_probe_does_not_import_development_only_packaging():
