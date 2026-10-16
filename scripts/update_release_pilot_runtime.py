@@ -580,6 +580,7 @@ def run(args, *, runner=subprocess.run, sleeper=time.sleep) -> dict:
             "v0.586",
             "v0.616",
             "v0.657",
+            "v0.675",
         }
         and args.expected_current_image != args.desired_image
         and args.desired_image_id.startswith("sha256:")
