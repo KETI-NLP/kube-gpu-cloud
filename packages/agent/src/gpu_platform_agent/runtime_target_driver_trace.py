@@ -33,6 +33,7 @@ def instructions(
     rm_dmabuf_import=False,
     rm_error_sites_fd=None,
     rm_rw_link=None,
+    rm_retirement=None,
 ):
     check(all(type(v) is int and 0 <= v < 2**31 for v in (state_fd, threads_fd, objects_fd)))
     check(type(group_id) is int and 0 < group_id < 2**63)
@@ -120,7 +121,35 @@ def instructions(
         )
     )
     create = kind.startswith("create")
-    if rm_rw_link is not None:
+    check(
+        rm_retirement is None
+        or type(rm_retirement) is tuple
+        and len(rm_retirement) == 5
+        and all(type(v) is int and 0 <= v < 2**31 for v in rm_retirement)
+        and len(set(rm_retirement)) == 5
+        and len({state_fd, threads_fd, objects_fd}) == 3
+        and objects_fd == rm_retirement[1]
+        and rm_error_sites_fd not in rm_retirement
+        and rm_rw_link is None
+        and rm
+        and not any((rm_block_sizes, rm_block_callers, rm_system_pages, rm_dma, rm_dmabuf_import))
+        and (
+            all_rm_blocks
+            and rm_error_sites_fd is not None
+            and state_fd == rm_retirement[4]
+            and threads_fd not in rm_retirement
+            or rm_rwlock
+            and rm_error_sites_fd is None
+            and threads_fd == rm_retirement[3]
+            and state_fd not in rm_retirement
+        )
+    )
+    linked = rm_rw_link is not None or rm_retirement is not None
+    if rm_retirement is not None:
+        from gpu_platform_agent.runtime_rm_retirement_program import retirement_program
+
+        p = retirement_program(rm_retirement, rm_error_sites_fd, kind, objects_fd)
+    elif rm_rw_link is not None:
         from gpu_platform_agent.runtime_rm_generation_program import linked_program
 
         p = linked_program(rm_rw_link, rm_error_sites_fd, kind, objects_fd)
@@ -236,8 +265,11 @@ def instructions(
             p.address(2, -16)
             e(0x85, imm=1)
             b(0x15, "exit", dst=0, imm=0)
-            e(0x79, dst=1, src=0, off=0)
-            fail(0x55, "unexpected_free_phase", dst=1, imm=1)
+            if rm_retirement is not None:
+                p.begin_destroy()
+            else:
+                e(0x79, dst=1, src=0, off=0)
+                fail(0x55, "unexpected_free_phase", dst=1, imm=1)
             if rm_dma:
                 # The same mapping must be unmapped on its ORIGINAL device/count.
                 e(0x79, dst=1, src=0, off=8)
@@ -247,10 +279,11 @@ def instructions(
                 e(0x79, dst=2, src=6, off=8)
                 b(0x5D, "error", dst=1, src=2)
             # Latch the selected block before publishing its free entry.
-            e(0x7A, dst=0, off=0, imm=2)
+            if rm_retirement is None:
+                e(0x7A, dst=0, off=0, imm=2)
         frame = (
             -48
-            if rm_rw_link is not None
+            if linked
             else -128
             if rm_block_callers
             else -64
@@ -261,7 +294,7 @@ def instructions(
         )
         e(0x7B, dst=10, src=8, off=frame)
         e(0x7A, dst=10, off=frame + 8, imm=1)
-        if rm_rw_link is not None:
+        if linked:
             p.entry_frame(frame)
         if rm_dma:
             for offset in (16, 24, 32, 40):
@@ -314,6 +347,8 @@ def instructions(
         e(0x85, imm=2)
         fail(0x55, "thread_insert", dst=0, imm=0)
         p.increment(16 if create else 32)
+        if rm_retirement is not None and not create:
+            p.extra_destroy_count(32)
     else:
         b(0x15, "exit", dst=9, imm=0)
         e(0x79, dst=1, src=9, off=8)
@@ -347,7 +382,7 @@ def instructions(
             e(0x7B, dst=10, src=8, off=-16)
             value = (
                 -40
-                if rm_rw_link is not None
+                if linked
                 else -128
                 if rm_block_callers
                 else -64
@@ -357,7 +392,7 @@ def instructions(
                 else -24
             )
             e(0x7A, dst=10, off=value, imm=1)
-            if rm_rw_link is not None:
+            if linked:
                 p.link_value(value)
             if rm_dma:
                 for source, destination in ((16, 8), (24, 16), (32, 24)):
@@ -376,14 +411,17 @@ def instructions(
                 for offset in range(24, 96, 8):
                     e(0x79, dst=1, src=9, off=offset)
                     e(0x7B, dst=10, src=1, off=value + offset - 8)
-            p.map(objects_fd)
-            p.address(2, -16)
-            p.address(3, value)
-            e(0xB7, dst=4, imm=1)
-            e(0x85, imm=2)  # duplicate/ABA while old free is pending rejects
-            fail(0x55, "object_insert", dst=0, imm=0, helper_errno=True)
+            if rm_retirement is not None:
+                p.publish(value)
+            else:
+                p.map(objects_fd)
+                p.address(2, -16)
+                p.address(3, value)
+                e(0xB7, dst=4, imm=1)
+                e(0x85, imm=2)  # duplicate/ABA while old free is pending rejects
+                fail(0x55, "object_insert", dst=0, imm=0, helper_errno=True)
             p.increment(8)  # captured count, NEVER a pointer
-            if rm_rw_link is not None:
+            if linked:
                 p.after_publish()
         else:
             if rm_dma:
@@ -392,7 +430,9 @@ def instructions(
             e(0x7B, dst=10, src=8, off=-16)
             p.map(objects_fd)
             p.address(2, -16)
-            if typed:
+            if rm_retirement is not None:
+                p.finish_destroy()
+            elif typed:
                 e(0x85, imm=1)
                 b(0x15, "error", dst=0, imm=0)
                 e(0x79, dst=1, src=0, off=0)
@@ -404,6 +444,8 @@ def instructions(
             e(0x85, imm=14)
             e(0x7B, dst=7, src=0, off=56)  # metadata only, no object address
         p.increment(24 if create else 40)
+        if rm_retirement is not None and not create:
+            p.extra_destroy_count(40)
         p.map(threads_fd)
         p.address(2, -8)
         e(0x85, imm=3)

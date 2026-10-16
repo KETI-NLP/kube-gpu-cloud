@@ -18,6 +18,7 @@ from gpu_platform_agent.runtime_target_driver_trace import LIMIT, instructions
 class _OS(RMOSErrorTrace):
     THREAD_VALUE_BYTES = 24
     FAILURE_VALUE_BYTES = 32
+    MAP_SHAPES = ((2, 4, 8, 1, 0), (1, 8, 16, LIMIT, 0), (1, 8, 16, LIMIT, 0), (1, 8, 32, 64, 0))
 
     def __init__(self, *args):
         self.link = self.link_pin = None
@@ -35,12 +36,7 @@ class _OS(RMOSErrorTrace):
     def prepare(self):
         check(not self.started and self.link is None)
         fds = []
-        for shape in (
-            (2, 4, 8, 1, 0),
-            (1, 8, 16, LIMIT, 0),
-            (1, 8, 16, LIMIT, 0),
-            (1, 8, 32, 64, 0),
-        ):
+        for shape in self.MAP_SHAPES:
             fds.append(self._keep(self._bpf(0, struct.pack("=IIIII", *shape))))
         check(len(set(fds)) == 4)
         self.link = self.link_pin = tuple(fds)
@@ -117,8 +113,10 @@ class _RW(RMRWLockTrace):
 
 
 class RMGenerationTrace:
+    OS_TYPE = RW_TYPE = None
+
     def __init__(self, current, group_id, level):
-        self.os_blocks = _OS(current, group_id, level)
+        self.os_blocks = (self.OS_TYPE or _OS)(current, group_id, level)
         self.locks = None
         self.stack, self.started = ExitStack(), False
 
@@ -133,7 +131,7 @@ class RMGenerationTrace:
             self.os_blocks._fresh()
             self.os_blocks.prepare()
             self.stack.enter_context(self.os_blocks)
-            self.locks = _RW(
+            self.locks = (self.RW_TYPE or _RW)(
                 self.os_blocks,
                 self.os_blocks.current,
                 self.os_blocks.group_id,

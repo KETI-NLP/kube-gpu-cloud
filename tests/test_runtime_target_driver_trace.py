@@ -68,14 +68,40 @@ class VM(BaseVM):
                 regs[dst] = (-regs[dst]) & mask
             elif op == 0x4F:
                 regs[dst] |= regs[src]
+            elif op in {0x57, 0x47, 0x67, 0x77}:
+                assert hasattr(self, "retirement")
+                regs[dst] = (
+                    (regs[dst] & (imm & mask))
+                    if op == 0x57
+                    else (regs[dst] | imm)
+                    if op == 0x47
+                    else (regs[dst] << imm) & mask
+                    if op == 0x67
+                    else regs[dst] >> imm
+                )
             elif op in {0x62, 0x7A}:
                 self.put(regs[dst] + off, imm & mask, 4 if op == 0x62 else 8)
             elif op in {0x79, 0x61}:
                 regs[dst] = self.get(regs[src] + off, 8 if op == 0x79 else 4)
             elif op == 0x7B:
                 self.put(regs[dst] + off, regs[src])
+            elif op == 0x63:
+                assert hasattr(self, "retirement")
+                self.put(regs[dst] + off, regs[src] & 0xFFFFFFFF, 4)
             elif op == 0xDB:
-                if hasattr(self, "linked_tables") and regs[dst] == 0xF000:
+                if imm == 0xF1:
+                    assert hasattr(self, "retirement")
+                    assert (off == 0 and regs[dst] in self.objects.values()) or (
+                        off == 16 and regs[dst] in self.test_arrays[23].values()
+                    )
+                    if hasattr(self, "before_atomic"):
+                        self.before_atomic(regs[dst], off)
+                    old = self.get(regs[dst] + off)
+                    if old == regs[0]:
+                        self.put(regs[dst] + off, regs[src])
+                    regs[0] = old
+                    continue
+                elif hasattr(self, "linked_tables") and regs[dst] == 0xF000:
                     assert imm == 1 and off == 0
                 elif regs[dst] in (
                     {0x2000, 0x2100} if hasattr(self, "linked_tables") else {0x2000}
@@ -125,7 +151,9 @@ class VM(BaseVM):
                 elif imm == 1:
                     if hasattr(self, "before_linked_lookup"):
                         self.before_linked_lookup(regs[1])
-                    if hasattr(self, "linked_tables") and regs[1] in self.linked_tables:
+                    if hasattr(self, "test_arrays") and regs[1] in self.test_arrays:
+                        result = self.test_arrays[regs[1]].get(self.get(regs[2], 4), 0)
+                    elif hasattr(self, "linked_tables") and regs[1] in self.linked_tables:
                         result = self.linked_tables[regs[1]][0].get(self.get(regs[2]), 0)
                     elif hasattr(self, "linked_tables") and regs[1] in {21, 26}:
                         assert self.get(regs[2], 4) == 0

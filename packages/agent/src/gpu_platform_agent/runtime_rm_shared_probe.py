@@ -168,6 +168,7 @@ def probe(
     recipient_import_sources=None,
     observe_os_failures=False,
     observe_rw_generation=False,
+    correct_rw_lifecycle=False,
 ):
     check(
         type(observe_system_pages)
@@ -179,10 +180,12 @@ def probe(
         is type(importer_last)
         is type(observe_os_failures)
         is type(observe_rw_generation)
+        is type(correct_rw_lifecycle)
         is bool
     )
     check(not (contiguous or observe_dma) or observe_system_pages)
     check(not observe_rw_generation or observe_os_failures)
+    check(not correct_rw_lifecycle or observe_os_failures and not observe_rw_generation)
     check(not export_references or observe_dma)
     check(not dmabuf_references or observe_dma and not export_references)
     check(not import_dmabuf or dmabuf_references)
@@ -266,6 +269,10 @@ def probe(
                 from gpu_platform_agent.runtime_rm_generation_trace import RMGenerationTrace
 
                 block_factory = RMGenerationTrace
+            if correct_rw_lifecycle:
+                from gpu_platform_agent.runtime_rm_retirement_trace import RMRetirementTrace
+
+                block_factory = RMRetirementTrace
             blocks = stack.enter_context(block_factory(fresh, info.st_ino, level))
             pages = None
             dma = None
@@ -386,6 +393,8 @@ def probe(
             if import_trace is not None:
                 coverage["DMA_BUF_import"] = import_trace.coverage()
             os_failures = blocks.failures() if observe_os_failures else None
+            if correct_rw_lifecycle:
+                check(os_failures["generation_history_verified"])
             check(all(s["errors"] == 0 for s in (before, shared, after, after_fds)))
             check(all(row["OS"]["errors"] == 0 for row in reference_samples))
             check(before["captured_blocks"] > 0 and shared["pending_blocks"] > 0)
