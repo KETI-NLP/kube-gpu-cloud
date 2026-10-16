@@ -187,6 +187,25 @@ class _UVMTrace(_Trace):
     DESTROY_FUNCTION = DESTROY
     KERNEL_MODULE = "nvidia_uvm"
     THREAD_VALUE_BYTES = 8
+    THREAD_KEY_BYTES = 8
+    STATE_BYTES = 64
+
+    def kinds(self):
+        return ("destroy-return", "destroy-entry", "create-return", "create-entry")
+
+    def function(self, kind):
+        return self.CREATE_FUNCTION if kind.startswith("create") else self.DESTROY_FUNCTION
+
+    def initial_state(self):
+        return dict(
+            created_entries=0,
+            created_returns=0,
+            destroy_entries=0,
+            destroy_returns=0,
+            errors=0,
+            selected_object_captured=False,
+            destroy_on_other_thread=False,
+        )
 
     def instructions(self, kind):
         return _instructions(self.map_fd, self.threads_fd, self.owner[0], kind)
@@ -231,11 +250,7 @@ class _UVMTrace(_Trace):
             self._bpf(15, struct.pack("=IIQ", link_fd, 64, c.addressof(link)))
             data = link.raw
             link_type, identity, prog_id = struct.unpack_from("=III", data)
-            expected_name = (
-                self.CREATE_FUNCTION[:-1]
-                if kind.startswith("create")
-                else self.DESTROY_FUNCTION[:-1]
-            )
+            expected_name = self.function(kind)[:-1]
             check(
                 link_type == 7 and identity > 0 and prog_id == struct.unpack_from("=I", prog, 4)[0]
             )
@@ -254,7 +269,7 @@ class _UVMTrace(_Trace):
                 )
             )
         check(
-            len(rows) == 4
+            len(rows) == len(self.kinds())
             and all(row["kernel_probe_missed"] == row["BPF_recursion_missed"] == 0 for row in rows)
         )
         self._fresh()
@@ -270,10 +285,7 @@ class _UVMTrace(_Trace):
         self.started = True
         try:
             self._fresh()
-            expected = {
-                self.CREATE_FUNCTION[:-1].decode(): [],
-                self.DESTROY_FUNCTION[:-1].decode(): [],
-            }
+            expected = {self.function(kind)[:-1].decode(): [] for kind in self.kinds()}
             with Path("/sys/kernel/tracing/available_filter_functions").open() as stream:
                 for index, line in enumerate(stream):
                     check(index < 2_000_000 and len(line) < 4096)
@@ -287,12 +299,17 @@ class _UVMTrace(_Trace):
                 Path("/sys/bus/event_source/devices/kprobe/format/retprobe").read_text().strip()
                 == "config:0"
             )
-            self.map_fd = self._keep(self._bpf(0, struct.pack("=IIIII", 2, 4, 64, 1, 0)))
+            self.map_fd = self._keep(
+                self._bpf(0, struct.pack("=IIIII", 2, 4, self.STATE_BYTES, 1, 0))
+            )
             self.threads_fd = self._keep(
-                self._bpf(0, struct.pack("=IIIII", 1, 8, self.THREAD_VALUE_BYTES, 64, 0))
+                self._bpf(
+                    0,
+                    struct.pack("=IIIII", 1, self.THREAD_KEY_BYTES, self.THREAD_VALUE_BYTES, 64, 0),
+                )
             )
             self.extra_maps()
-            for kind in ("destroy-return", "destroy-entry", "create-return", "create-entry"):
+            for kind in self.kinds():
                 self._fresh()
                 raw = self.instructions(kind)
                 program, license = c.create_string_buffer(raw), c.create_string_buffer(b"GPL\0")
@@ -310,9 +327,7 @@ class _UVMTrace(_Trace):
                     b"gp_uvm_life",
                 )
                 program_fd = self._keep(self._bpf(5, attr))
-                symbol = c.create_string_buffer(
-                    self.CREATE_FUNCTION if kind.startswith("create") else self.DESTROY_FUNCTION
-                )
+                symbol = c.create_string_buffer(self.function(kind))
                 places = (
                     [(-1, self.owner[1])]
                     if kind.startswith("create")
@@ -348,18 +363,7 @@ class _UVMTrace(_Trace):
                     )
                     self.links.append((program_fd, link_fd, kind, cookie))
                     fcntl.ioctl(fd, 0x2400, 0)
-            check(
-                self.state()
-                == dict(
-                    created_entries=0,
-                    created_returns=0,
-                    destroy_entries=0,
-                    destroy_returns=0,
-                    errors=0,
-                    selected_object_captured=False,
-                    destroy_on_other_thread=False,
-                )
-            )
+            check(self.state() == self.initial_state())
             self.baseline_coverage = self.coverage()
             return self
         except BaseException:

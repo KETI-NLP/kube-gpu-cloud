@@ -68,9 +68,12 @@ def _declaration(value, *, identity_pending):
         # Full bound execution never accepts this field.
     )
     if "target_driver_observation" in value:
-        from gpu_platform_evidence.runtime_target_driver import PROFILE as TARGET_DRIVER
+        from gpu_platform_evidence.runtime_target_driver import PROFILES as TARGET_DRIVERS
 
-        check(value["target_driver_observation"] == TARGET_DRIVER)
+        check(
+            type(value["target_driver_observation"]) is str
+            and value["target_driver_observation"] in TARGET_DRIVERS
+        )
     if not identity_pending:
         contract.selector(value["member_selector"])
     shape(value["allocation_plan"], PLAN_FIELDS)

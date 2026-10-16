@@ -1,6 +1,12 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
-## v0.644 현재 — 공식 grant 전 공급·동일 실제 user/독립 반환 수용 다음
+## v0.645 현재 — 지원 UVM 관측 진척·실제 user/적격 독립 반환은 남음
+
+[계약·구현·경계](../../design/target-uvm-deferred-lifecycle-v0645.md)/[증거](../../evidence/target-uvm-deferred-lifecycle-v0645-2026-10-16.json). 명시적 closed v2로 UVM create/destroy/deferred 수명을 기존 원래 actor·signed S1/startup에 연결했다(LOCAL). durable terminal 뒤 과거 멱등 값의 재관측도 조회 전에 거절한다. 기본 v1/필드 생략·원래 권한/lock·claim·중앙 회계는 유지한다. actual helper RM3/UVM2·retired2·deferred0·10hook 누락0·metadata pool2/조회16/36FD 정리다. 실제 deferred 분기/사용자 GPU/원래 pilot S1/전체 shared·export·DMA 반환/중앙 정산 수용은 아니다. 최종 source1613·관련21파일 **1022 수집/실행/통과·net 신규99**·경고3/실패·오류·skip0·collection/JUnit exact·전후SHA 일치·이전1600 SHA 불변·전체0다.
+
+다음 **P1-O3/R2:** 지원 target shared/export/deferred/DMA 완전성·원래 end/fence/완전 host FD-VMA의 적격 독립 반환과 동일 실제 user grant 전 capture→GPU/S1/raw/archive/headACK/current 수용이다. 기존580 ALL/first-driver gate를 생략하지 않는다. 이어 기존 비영 정산/다중노드 학습·추론·진척/ETA·중지/drain→같은P2 공식 사용자 여정/복구→P3 runbook/RC·고정 source 전수다. 첫 배포판 미완료·35DB/Unknown180/oldGap 보존·v644 이하는 이력이다.
+
+## v0.644 이력 — 공식 grant 전 공급·동일 실제 user/독립 반환 수용 다음
 
 [계약·구현·검증](../../design/target-driver-official-startup-v0644.md)/[증거](../../evidence/target-driver-official-startup-v0644-2026-10-16.json). 명시적 설치 profile→같은 현재 member/bound 선언→deadline/capture/grant/Open/S1과 기존 control의 관측/논리 종료를 연결했다(LOCAL). 원래 FD 전용 thread를 metadata worker 교체와 분리해 actual helper RM3/UVM2·pool2/조회16·누락0/30FD 정리를 확인했다. 전체 사용자 GPU/원래 pilot S1/물리 반환·정산 수용은 아니다. 최종 관련1330 수집/실행/통과·신규33·경고3·전체0다.
 

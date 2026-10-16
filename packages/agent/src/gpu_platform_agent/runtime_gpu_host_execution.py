@@ -407,9 +407,12 @@ def inputs(value):
         )
         check(value["profile"] in {PROFILE, INFRASTRUCTURE_PROFILE, RELEASE_PROFILE})
         if "target_driver_observation" in value:
-            from gpu_platform_evidence.runtime_target_driver import PROFILE as TARGET_DRIVER
+            from gpu_platform_evidence.runtime_target_driver import PROFILES as TARGET_DRIVERS
 
-            check(value["target_driver_observation"] == TARGET_DRIVER)
+            check(
+                type(value["target_driver_observation"]) is str
+                and value["target_driver_observation"] in TARGET_DRIVERS
+            )
         binding = WorkloadBinding.model_validate(value["binding"])
         plan = allocation.intent_plan(value["allocation_plan"])
         check(

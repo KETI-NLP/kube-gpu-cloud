@@ -6,17 +6,22 @@ from gpu_platform_evidence.runtime_gpu_driver import number
 from gpu_platform_evidence.runtime_rm_driver import record_id as record_id
 
 PROFILE = "runtime-original-target-driver-lifecycle/v1"
+V2 = "runtime-original-target-driver-lifecycle/v2"
+PROFILES = frozenset({PROFILE, V2})
 COUNTS = "created_entries created_returns destroy_entries destroy_returns errors"
+RELEASE_COUNTS = "deferred_entries deferred_returns retired_objects"
 FALSE = "accounting_eligible release_verified settlement_authorized execution_enabled physical_release_verified all_target_GPU_resources_proven"
 
 
-def coverage(rows):
-    require(type(rows) is list and len(rows) == 4)
+def coverage(rows, *, release=False):
+    require(type(release) is bool)
+    kinds = ["destroy-return", "destroy-entry"]
+    if release:
+        kinds += ["deferred-return", "deferred-entry"]
+    kinds += ["create-return", "create-entry"]
+    require(type(rows) is list and len(rows) == len(kinds))
     require(all(type(r) is dict for r in rows))
-    require(
-        [r.get("kind") for r in rows]
-        == ["destroy-return", "destroy-entry", "create-return", "create-entry"]
-    )
+    require([r.get("kind") for r in rows] == kinds)
     for row in rows:
         shape(row, "kind link_id program_id program_tag kernel_probe_missed BPF_recursion_missed")
         number(row["link_id"], 1, 2**32 - 1)
@@ -43,11 +48,19 @@ def counts(value):
 def validate_record(
     value, binding, opened, deadline, previous, records, first_effect, first_anchor
 ):
+    require(type(value) is dict)
+    v2 = value.get("profile") == V2
     shape(
         value,
-        "profile target_sha256 capture capture_sha256 RM_candidates UVM capture_closed " + FALSE,
+        "profile target_sha256 capture capture_sha256 RM_candidates UVM capture_closed "
+        + FALSE
+        + (" UVM_release" if v2 else ""),
     )
-    require(value["profile"] == PROFILE and value["target_sha256"] == binding["target_sha256"])
+    require(
+        type(value["profile"]) is str
+        and value["profile"] in PROFILES
+        and value["target_sha256"] == binding["target_sha256"]
+    )
     require(all(value[k] is False for k in FALSE.split()))
     require(type(value["capture_closed"]) is bool and opened is not None and deadline is not None)
     capture = value["capture"]
@@ -83,9 +96,13 @@ def validate_record(
         and all(c in "0123456789ABCDEF" for c in compiled["srcversion"])
     )
     for k in ("RM_coverage", "UVM_coverage"):
-        coverage(capture[k])
+        coverage(capture[k], release=v2 and k == "UVM_coverage")
     rows = capture["RM_coverage"] + capture["UVM_coverage"]
-    require(len({r["link_id"] for r in rows}) == len({r["program_id"] for r in rows}) == 8)
+    require(
+        len({r["link_id"] for r in rows})
+        == len({r["program_id"] for r in rows})
+        == (10 if v2 else 8)
+    )
     start = capture["start_sequence"]
     number(start, 0, len(records) - 1)
     require(type(first_anchor) is int and first_anchor <= start)
@@ -93,10 +110,29 @@ def validate_record(
     require(capture["start_head"] == (ZERO if start == 0 else digest(records[start - 1])))
     for k in ("RM_candidates", "UVM"):
         counts(value[k])
-    old = [r for r in previous if r.get("profile") == PROFILE]
+    if v2:
+        release_counts(value["UVM_release"], value["UVM"])
+    old = [r for r in previous if r.get("profile") in PROFILES]
     if old:
         last = old[-1]
+        require(last["profile"] == value["profile"])
         require(not last["capture_closed"])
         require(capture == last["capture"] and value["capture_sha256"] == last["capture_sha256"])
         for key in ("RM_candidates", "UVM"):
             require(all(value[key][k] >= last[key][k] for k in COUNTS.split()))
+        if v2:
+            require(
+                all(
+                    value["UVM_release"][k] >= last["UVM_release"][k]
+                    for k in RELEASE_COUNTS.split()
+                )
+            )
+
+
+def release_counts(value, uvm):
+    shape(value, RELEASE_COUNTS)
+    for k in RELEASE_COUNTS.split():
+        number(value[k], 0, 1024)
+    require(value["deferred_returns"] <= value["deferred_entries"] <= uvm["created_returns"])
+    require(value["deferred_returns"] <= uvm["destroy_returns"])
+    require(value["retired_objects"] <= uvm["destroy_returns"])

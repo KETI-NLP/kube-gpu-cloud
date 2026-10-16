@@ -121,7 +121,7 @@ def test_failures_cleanup_same_traces_never_restart_or_rearm(actor, fault):
 
 
 @pytest.mark.parametrize(
-    "field", ["pid", "boot_id", "group_id", "level", "thread", "mailbox", "lock"]
+    "field", ["pid", "boot_id", "group_id", "level", "thread", "mailbox", "lock", "profile"]
 )
 def test_scope_or_transport_substitution_cannot_be_adopted(actor, field):
     value, _, _ = actor
@@ -162,3 +162,11 @@ def test_delayed_same_request_is_waited_not_replayed_or_replaced(actor):
         assert future.result(timeout=2) == {"TEST-count": 3}
     assert sum(op == "construct" for op, *_ in events) == 2
     assert sum(op == "state" for op, *_ in events) == 1
+
+
+@pytest.mark.parametrize(
+    "profile", [None, True, {}, [], "runtime-original-target-driver-lifecycle/v3"]
+)
+def test_closed_profile_rejected_before_start_thread_or_kernel(profile):
+    with pytest.raises(ValueError):
+        m.OriginalTargetTraceActor("TEST-boot", 77, 4, profile=profile)

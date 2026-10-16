@@ -554,7 +554,8 @@ class OriginalGPUHostRuntime:
         FDs live in a dedicated retained thread, so it cannot invert those locks.
         Missing/failed capture is not replaced after issuer metadata loss.
         """
-        from gpu_platform_evidence.runtime_target_driver import PROFILE as TARGET_DRIVER
+        from gpu_platform_evidence.runtime_target_driver import PROFILES as TARGET_DRIVERS
+        from gpu_platform_evidence.runtime_target_driver import V2
 
         from gpu_platform_agent.runtime_gpu_host_execution import OriginalGPUHostExecution
         from gpu_platform_agent.runtime_target_driver import OriginalTargetDriverLifecycle
@@ -568,13 +569,16 @@ class OriginalGPUHostRuntime:
         profile = execution.value.get("target_driver_observation")
         if profile is None:
             return None
-        check(profile == TARGET_DRIVER)
+        check(profile in TARGET_DRIVERS)
         check(type(issuer) is OriginalGPUAllocationIssuer and issuer.node is node)
         capture = issuer.driver_lifecycle
         if capture is None:
-            capture = OriginalTargetDriverLifecycle(node, threaded=True)
+            capture = OriginalTargetDriverLifecycle(
+                node, threaded=True, **({"profile": profile} if profile == V2 else {})
+            )
         check(type(capture) is OriginalTargetDriverLifecycle and capture.issuer is issuer)
         check(capture.threaded and not capture.closed and not capture.failed)
+        check(capture.profile == profile)
         capture._current()
         return capture
 

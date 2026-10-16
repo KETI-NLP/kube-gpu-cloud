@@ -14,6 +14,9 @@ from pathlib import Path
 from gpu_platform_agent.runtime_rm_cleanup_probe import _context, check
 from gpu_platform_agent.runtime_rm_root_lifecycle_probe import _compiled_profile, _loaded_profile
 from gpu_platform_agent.runtime_target_driver_trace import TargetTrace
+from gpu_platform_agent.runtime_uvm_release_trace import TargetUVMReleaseTrace
+
+RELEASE_PROFILE = "runtime-original-target-driver-lifecycle/v2"
 
 
 class _Port:
@@ -31,9 +34,16 @@ class _Port:
 
 
 class OriginalTargetTraceActor:
-    def __init__(self, boot_id, group_id, level):
+    def __init__(
+        self, boot_id, group_id, level, *, profile="runtime-original-target-driver-lifecycle/v1"
+    ):
+        check(
+            type(profile) is str
+            and profile in {"runtime-original-target-driver-lifecycle/v1", RELEASE_PROFILE}
+        )
+        self.profile = profile
         self.pid, self.boot_id, self.group_id, self.level = os.getpid(), boot_id, group_id, level
-        self.pin = self.pid, boot_id, group_id, level
+        self.pin = self.pid, boot_id, group_id, level, profile
         self.lock, self.mailbox = threading.Lock(), queue.Queue(maxsize=1)
         self.transport_pin = self.lock, self.mailbox
         self.ready, self.finished = threading.Event(), threading.Event()
@@ -45,7 +55,7 @@ class OriginalTargetTraceActor:
     def _local(self):
         check(
             os.getpid() == self.pid
-            and self.pin == (self.pid, self.boot_id, self.group_id, self.level)
+            and self.pin == (self.pid, self.boot_id, self.group_id, self.level, self.profile)
         )
         check(self.thread is self.thread_pin)
         check(self.transport_pin[0] is self.lock and self.transport_pin[1] is self.mailbox)
@@ -74,7 +84,11 @@ class OriginalTargetTraceActor:
 
             self.compiled = _compiled_profile(current)
             for index, rm in enumerate((True, False)):
-                trace = TargetTrace(current, self.group_id, self.level, rm=rm, thread_bound=True)
+                trace = (
+                    TargetUVMReleaseTrace(current, self.group_id, self.level, thread_bound=True)
+                    if not rm and self.profile == RELEASE_PROFILE
+                    else TargetTrace(current, self.group_id, self.level, rm=rm, thread_bound=True)
+                )
                 self.traces.append(trace)  # Retain before partial map/hook setup.
                 trace.__enter__()
                 self.ports.append(_Port(self, index, trace.baseline_coverage))

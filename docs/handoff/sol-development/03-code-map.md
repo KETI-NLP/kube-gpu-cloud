@@ -1,6 +1,12 @@
 # 03 — 코드·시험 수정 위치 지도
 
-## v0.644 현재 — 공식 startup/전용 trace thread 위치
+## v0.645 현재 — v2 UVM trace/S1·terminal guard 위치
+
+[계약·구현·경계](../../design/target-uvm-deferred-lifecycle-v0645.md)/[증거](../../evidence/target-uvm-deferred-lifecycle-v0645-2026-10-16.json). agent `runtime_uvm_release_trace.py`는 6hook/21FD·88-byte state·16-byte thread key·40-byte object value/atomic retirement다. `runtime_uvm_lifecycle_probe.py`의 확장점은 legacy v1을 보존한다. actor/target driver·execution/member/runtime은 closed v2와 같은 capture를 유지한다. evidence 동명 모듈/dispatch는 기존 S1의 UVM_release·단조·누락/profile을 검증한다. producer retain은 durable terminal을 kernel 조회/멱등 검사 전에 거절한다. 신규 bytecode 시험70개 및 기존 actor/startup/S1 보강·terminal 회귀3개를 포함한다. 최종 source1613·관련21파일 **1022 수집/실행/통과·net 신규99**·경고3/실패·오류·skip0·collection/JUnit exact·전후SHA 일치·이전1600 SHA 불변·전체0다.
+
+다음 **P1-O3/R2:** 지원 target shared/export/deferred/DMA 완전성·원래 end/fence/완전 host FD-VMA의 적격 독립 반환과 동일 실제 user grant 전 capture→GPU/S1/raw/archive/headACK/current 수용이다. 기존580 ALL/first-driver gate를 생략하지 않는다. 이어 기존 비영 정산/다중노드 학습·추론·진척/ETA·중지/drain→같은P2 공식 사용자 여정/복구→P3 runbook/RC·고정 source 전수다. 첫 배포판 미완료·35DB/Unknown180/oldGap 보존·v644 이하는 이력이다.
+
+## v0.644 이력 — 공식 startup/전용 trace thread 위치
 
 [계약·검증](../../design/target-driver-official-startup-v0644.md). agent `runtime_target_driver_actor.py`가 고정 state/coverage/close mailbox와 원래 thread/FD를 담당한다. 기존 `runtime_target_driver.py`는 명시적 threaded 경로를 지원하지만 권한/원래 owner/S1는 호출 worker의 같은 lease에 유지한다. `runtime_gpu_host_execution.py`/`runtime_member_resolution.py`는 closed 설치 설정 보존, `runtime_gpu_host_runtime.py`는 grant 전 준비/Open 뒤 기록, `runtime_gpu_node.py`는 기존 관측/close control 연결이다. 신규 actor/startup 시험2파일·기존 S1 시험 추가 등신규33·최종 관련1330 수집/실행/통과·신규33·경고3다. main-only 단회 진단 기본값/ALL gate/기존 중앙 회계는 유지·v643 이하는 이력이다.
 

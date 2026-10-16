@@ -321,7 +321,11 @@ def replay(bundle, binding, journal_key, expected_head=None):
             from gpu_platform_evidence import runtime_rm_driver as rm_driver
             from gpu_platform_evidence import runtime_target_driver as target_driver
 
-            if type(payload) is dict and payload.get("profile") == target_driver.PROFILE:
+            if (
+                type(payload) is dict
+                and type(payload.get("profile")) is str
+                and payload["profile"] in target_driver.PROFILES
+            ):
                 target_driver.validate_record(
                     payload,
                     binding,

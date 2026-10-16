@@ -1,6 +1,12 @@
 # 06 — 환경·보존·실제 시험·장애 복구 인계
 
-## v0.644 현재 — 원래 trace thread 실제 검증·배포/DB 불변
+## v0.645 현재 — 같은 helper 10hooks/36FD·OS/노드 복귀 반복 대기0
+
+[계약·구현·경계](../../design/target-uvm-deferred-lifecycle-v0645.md)/[증거](../../evidence/target-uvm-deferred-lifecycle-v0645-2026-10-16.json). actual helper RM3/UVM2·retired2·deferred0·10hook 누락0·metadata pool2/조회16/36FD 정리다. 실제 deferred 분기/사용자 GPU/원래 pilot S1/전체 shared·export·DMA 반환/중앙 정산 수용은 아니다. 같은 Spark boot/kernel7.0-1019/580.178·기존 root/hostPID·RO helper 자기 cgroup·다른 thread/CPU19만 사용했다. 신규 CAP/RBAC/Pod/mount/host 파일/상주 observer/OS/제품/DB/power·GPU 계산 변경0·후속 Rancher4/원래DB Ready/volume6 양 node RW각1·desired3 degraded 유지다. actual7모듈 SHA는 최신 source와 일치하며 original producer terminal 보정은 별도 LOCAL이다. OS/firmware 재부팅·노드 복귀는 이미 수용된 이력으로 같은 명령을 재요청하지 않는다. 최종 source1613·관련21파일 **1022 수집/실행/통과·net 신규99**·경고3/실패·오류·skip0·collection/JUnit exact·전후SHA 일치·이전1600 SHA 불변·전체0다.
+
+다음 **P1-O3/R2:** 지원 target shared/export/deferred/DMA 완전성·원래 end/fence/완전 host FD-VMA의 적격 독립 반환과 동일 실제 user grant 전 capture→GPU/S1/raw/archive/headACK/current 수용이다. 기존580 ALL/first-driver gate를 생략하지 않는다. 이어 기존 비영 정산/다중노드 학습·추론·진척/ETA·중지/drain→같은P2 공식 사용자 여정/복구→P3 runbook/RC·고정 source 전수다. 첫 배포판 미완료·35DB/Unknown180/oldGap 보존·v644 이하는 이력이다.
+
+## v0.644 이력 — 원래 trace thread 실제 검증·배포/DB 불변
 
 [영향·잔여](../../design/target-driver-official-startup-v0644.md)/[증거](../../evidence/target-driver-official-startup-v0644-2026-10-16.json). 같은 Spark boot/kernel7.0-1019/580.178/기존 root·hostPID·RO helper 자기 cgroup에서 전용 thread/8hook/30FD·RM3/빈UVM2·다른 thread/CPU19·metadata pool2/조회16·누락0·join/FD EBADF를 수용했다. 이전 성공 payload와 최신 close-uncertainty 보정 payload는 분리·intent에 실제 빈 VA 효과를 명시했다. 신규 CAP/RBAC/Pod/mount/host 파일/OS/제품/DB/다른 client/GPU 계산 변경0·후속 Rancher4/원래DB Ready/volume6 양 node RW각1·desired3 degraded 유지다. 같은 intent 재전송·dead actor 채택/Unknown180·oldGap 해제0·35DB/SQL/lock/원본/동결/native/서명/dump 보존이다. 다음 공식 opt-in의 같은 실제 user GPU/S1·적격 독립 반환→P1/같은P2/P3/RC·v643 이하는 이력이다.
 

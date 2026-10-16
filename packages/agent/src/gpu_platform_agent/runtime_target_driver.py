@@ -27,11 +27,13 @@ from gpu_platform_agent.scoped_runtime_guard import aware, validate_current
 
 
 class OriginalTargetDriverLifecycle:
-    def __init__(self, node, *, threaded=False):
+    def __init__(self, node, *, threaded=False, profile=contract.PROFILE):
         self.traces, self.closed, self.failed = [], False, False
         self.actor = None
         check(type(threaded) is bool)
         self.threaded = self.threaded_pin = threaded
+        check(type(profile) is str and profile in contract.PROFILES)
+        self.profile = self.profile_pin = profile
         self.pid = os.getpid()
         try:
             check(type(node) is GPUNode)
@@ -103,13 +105,22 @@ class OriginalTargetDriverLifecycle:
                     )
 
                     self.actor = OriginalTargetTraceActor(
-                        self.owner.scope.boot_id, self.group_pin.inode, level
+                        self.owner.scope.boot_id, self.group_pin.inode, level, profile=profile
                     )
                     self.traces.extend(self.actor.start())
                     check(self.actor.compiled == compiled)
                 else:
                     for rm in (True, False):
-                        trace = TargetTrace(self._current, self.group_pin.inode, level, rm=rm)
+                        if not rm and profile == contract.V2:
+                            from gpu_platform_agent.runtime_uvm_release_trace import (
+                                TargetUVMReleaseTrace,
+                            )
+
+                            trace = TargetUVMReleaseTrace(
+                                self._current, self.group_pin.inode, level
+                            )
+                        else:
+                            trace = TargetTrace(self._current, self.group_pin.inode, level, rm=rm)
                         self.traces.append(trace)
                         trace.__enter__()
                 self.actor_pin = self.actor
@@ -156,6 +167,7 @@ class OriginalTargetDriverLifecycle:
         )
         check(type(self) is OriginalTargetDriverLifecycle and not self.closed and not self.failed)
         check(self.threaded is self.threaded_pin)
+        check(self.profile == self.profile_pin)
         if hasattr(self, "actor_pin"):
             check(self.actor is self.actor_pin)
         if hasattr(self, "capture_pin"):
@@ -210,22 +222,35 @@ class OriginalTargetDriverLifecycle:
                 self.issuer._claimed()
                 state = self.authority.journal.state()
                 check(state.get("gpu_allocation_open") is not None)
+                # A committed logical terminal forbids even a previously seen
+                # value: idempotency must not resample a closed observation.
+                check(
+                    not any(
+                        r.get("profile") in contract.PROFILES and r.get("capture_closed") is True
+                        for r in state.get("gpu_driver_observations", [])
+                    )
+                )
                 values = {}
+                release = None
                 for key, trace in zip(("RM_candidates", "UVM"), self.traces, strict=True):
                     before = trace.state()
                     check(trace.coverage() == trace.baseline_coverage)
                     check(before == trace.state())
                     values[key] = {k: before[k] for k in contract.COUNTS.split()}
                     contract.counts(values[key])
+                    if key == "UVM" and self.profile == contract.V2:
+                        release = {k: before[k] for k in contract.RELEASE_COUNTS.split()}
+                        contract.release_counts(release, values[key])
                 capture = json.loads(self.capture)
                 value = dict(
-                    profile=contract.PROFILE,
+                    profile=self.profile,
                     target_sha256=self.target.sha256,
                     capture=capture,
                     capture_sha256=digest(capture),
                     **values,
                     capture_closed=close,
                     **{k: False for k in contract.FALSE.split()},
+                    **({"UVM_release": release} if self.profile == contract.V2 else {}),
                 )
                 self._current()
                 self.issuer._claimed()
@@ -248,6 +273,7 @@ class OriginalTargetDriverLifecycle:
         """Original bytes only after uncertain append/close; never resample/re-arm."""
         check(os.getpid() == self.pid)
         with self.owner.metadata, self.authority.lease(self.target, "state") as lease:
+            check(self.profile == self.profile_pin)
             self.owner.current()
             self.issuer._binding()
             self.issuer._claimed()
@@ -259,7 +285,7 @@ class OriginalTargetDriverLifecycle:
             return [
                 json.loads(canonical(r))
                 for r in self.authority.journal.state().get("gpu_driver_observations", [])
-                if r.get("profile") == contract.PROFILE
+                if r.get("profile") == self.profile
                 and r["capture_sha256"] == digest(json.loads(self.capture))
             ]
 

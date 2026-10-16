@@ -1,6 +1,12 @@
 # 05 — 개발·시험·빌드·증거 기록 실행 안내
 
-## v0.644 현재 — 공식 준비/actor·related1330 최종 실행
+## v0.645 현재 — 관련1022 exact·예비 실패/중단과 최종 구분
+
+[계약·구현·경계](../../design/target-uvm-deferred-lifecycle-v0645.md)/[증거](../../evidence/target-uvm-deferred-lifecycle-v0645-2026-10-16.json). 최종 source1613·관련21파일 **1022 수집/실행/통과·net 신규99**·경고3/실패·오류·skip0·collection/JUnit exact·전후SHA 일치·이전1600 SHA 불변·전체0다. JUnit830.588초다. 기존 offline Go module cache·새 build cache·시험 자식 umask022/parent077·새 /tmp PG만 사용한다. 예비 prototype86pass/1failure는 누락 deferred-entry 구분 불가, producer78pass/1failure는 terminal 멱등 결함이었다. 원문 보존·보정4pass·지원 component70pass를 최종에 합산0이다. 첫1019 수집 실행은 보정 때문에 정확한 pytest PID에 SIGINT·tmp_path teardown KeyError/exit1 보존·최종 통과 주장0이다. 검사 완화/의존 다운로드/시험 제외0다. actual helper RM3/UVM2·retired2·deferred0·10hook 누락0·metadata pool2/조회16/36FD 정리다. 실제 deferred 분기/사용자 GPU/원래 pilot S1/전체 shared·export·DMA 반환/중앙 정산 수용은 아니다.
+
+다음 **P1-O3/R2:** 지원 target shared/export/deferred/DMA 완전성·원래 end/fence/완전 host FD-VMA의 적격 독립 반환과 동일 실제 user grant 전 capture→GPU/S1/raw/archive/headACK/current 수용이다. 기존580 ALL/first-driver gate를 생략하지 않는다. 이어 기존 비영 정산/다중노드 학습·추론·진척/ETA·중지/drain→같은P2 공식 사용자 여정/복구→P3 runbook/RC·고정 source 전수다. 첫 배포판 미완료·35DB/Unknown180/oldGap 보존·v644 이하는 이력이다.
+
+## v0.644 이력 — 공식 준비/actor·related1330 최종 실행
 
 [범위·진단·결과](../../design/target-driver-official-startup-v0644.md)/[증거](../../evidence/target-driver-official-startup-v0644-2026-10-16.json). 안정화 source1611·관련27파일1330 수집/실행/통과·신규33·JUnit1497.605초/경고3/실패·오류·skip0·collection/JUnit exact·전후SHA 일치·전체0다. 기존 offline Go module cache·새 private build cache·자식 umask022/parent077·새 /tmp PG만 유지한다. 최초48pass/5setup error는 새 시험이 다른 target fixture를 가져온 문제, 중간55pass/1failure는 selector 없는 independent TEST 입력의 Pod 이름 잔류였다. 기존 managed fixture/closed 입력을 맞췄으며 제품 guard/시험 제외/의존 다운로드0다. 예비/진단 통과 합산0·actual helper pool2/조회16/RM3/UVM2/누락0/30FD는 실제 user GPU/반환/정산 수용이 아니다. 다음 same actual user/S1·적격 독립 반환→P1/같은P2/P3/RC·고정 source 전수·v643 이하는 이력이다.
 

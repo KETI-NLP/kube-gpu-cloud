@@ -7,7 +7,7 @@ import test_runtime_gpu_host_prepare_native as fixture
 from gpu_platform_agent import runtime_gpu_host_execution as execution
 from gpu_platform_agent import runtime_target_driver as driver
 from gpu_platform_evidence import canonical
-from gpu_platform_evidence.runtime_target_driver import PROFILE
+from gpu_platform_evidence.runtime_target_driver import PROFILE, V2
 from test_runtime_gpu_host_execution import declaration as declaration
 
 elf = fixture.elf
@@ -24,36 +24,37 @@ setup = fixture.setup
 native = fixture.native
 
 
-@pytest.mark.parametrize("value", [PROFILE, None, True, False, {}, "unknown", ""])
+@pytest.mark.parametrize("value", [PROFILE, V2, None, True, False, {}, "unknown", ""])
 def test_closed_installer_observation_profile(declaration, value):
     declaration["target_driver_observation"] = value
-    if value == PROFILE:
+    if value in (PROFILE, V2):
         result = execution.inputs(declaration)
-        assert result["target_driver_observation"] == PROFILE
+        assert result["target_driver_observation"] == value
         declaration["target_driver_observation"] = "changed"
-        assert result["target_driver_observation"] == PROFILE
+        assert result["target_driver_observation"] == value
     else:
         with pytest.raises(ValueError):
             execution.inputs(declaration)
 
 
+@pytest.mark.parametrize("profile", [PROFILE, V2])
 def test_pending_and_bound_official_resolution_preserve_same_observation_declaration(
-    declaration, monkeypatch
+    declaration, monkeypatch, profile
 ):
     from gpu_platform_agent import runtime_member_resolution as resolution
     from runtime_member_fixture import member_fixture
     from test_runtime_member_resolution_startup import pending, reader
 
-    declaration["target_driver_observation"] = PROFILE
+    declaration["target_driver_observation"] = profile
     value, member = pending(declaration)
-    assert resolution.declaration(value)["target_driver_observation"] == PROFILE
+    assert resolution.declaration(value)["target_driver_observation"] == profile
     independent = {k: v for k, v in value.items() if k != "member_selector"}
     independent["rpc"] = {k: v for k, v in independent["rpc"].items() if k != "pod_name"}
-    assert resolution.independent_declaration(independent)["target_driver_observation"] == PROFILE
+    assert resolution.independent_declaration(independent)["target_driver_observation"] == profile
     remote, _ = reader(member)
     monkeypatch.setattr(resolution, "KubernetesHTTPS", lambda _: member_fixture(member)[0].upstream)
     bound = resolution.bind_execution(value, remote, current=lambda: None)
-    assert bound["target_driver_observation"] == PROFILE
+    assert bound["target_driver_observation"] == profile
     assert execution.inputs(bound) == bound
     independent["target_driver_observation"] = True
     with pytest.raises(ValueError):
@@ -92,20 +93,21 @@ def test_terminal_metadata_close_does_not_close_capture_during_worker_restart(
 
 
 @pytest.mark.parametrize("fault", [None, "start", "after-grant", "dead", "metadata-loss"])
+@pytest.mark.parametrize("profile", [PROFILE, V2])
 def test_official_prepare_before_grant_retains_one_capture_no_native_or_refund(
-    native, monkeypatch, fault
+    native, monkeypatch, fault, profile
 ):
     n, s, events = native, native.s, []
     # TEST exact execution declaration port; full immutable input decoding above.
     frame = object.__new__(execution.OriginalGPUHostExecution)
     frame.runtime = n.runtime
-    frame.value = {"target_driver_observation": PROFILE}
+    frame.value = {"target_driver_observation": profile}
     frame.raw = canonical(frame.value)
     frame._local = lambda: None
     n.runtime.execution = n.runtime.execution_pin = frame
 
     class Capture:
-        def __init__(self, node, *, threaded):
+        def __init__(self, node, *, threaded, profile=PROFILE):
             assert threaded and node is s.node
             self.issuer = node.handler.authority.gpu_allocation_issuer
             state = node.handler.authority.journal.state()
@@ -117,6 +119,7 @@ def test_official_prepare_before_grant_retains_one_capture_no_native_or_refund(
             self.issuer.driver_lifecycle = self
             s.owner.gpu_driver_captures[node.target_sha256] = self
             self.threaded, self.failed, self.closed = True, False, False
+            self.profile = profile
             events.append("capture-before-grant")
             if fault == "start":
                 self.failed = self.closed = True

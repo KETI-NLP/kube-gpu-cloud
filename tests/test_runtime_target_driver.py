@@ -159,8 +159,9 @@ def installed(setup, monkeypatch, tmp_path, request):
     )
 
     class Trace:
-        def __init__(self, current, inode, level, *, rm, thread_bound=False):
+        def __init__(self, current, inode, level, *, rm, thread_bound=False, release=False):
             self.current, self.rm, self.closed = current, rm, False
+            self.release = release
             self.baseline_coverage = [
                 dict(
                     kind=k,
@@ -171,7 +172,16 @@ def installed(setup, monkeypatch, tmp_path, request):
                     BPF_recursion_missed=0,
                 )
                 for i, k in enumerate(
-                    ("destroy-return", "destroy-entry", "create-return", "create-entry")
+                    (
+                        "destroy-return",
+                        "destroy-entry",
+                        "deferred-return",
+                        "deferred-entry",
+                        "create-return",
+                        "create-entry",
+                    )
+                    if release
+                    else ("destroy-return", "destroy-entry", "create-return", "create-entry")
                 )
             ]
 
@@ -187,13 +197,20 @@ def installed(setup, monkeypatch, tmp_path, request):
             n = state["generation"]
             if state["fault"] == "changing":
                 n += state["observations"]
-            return dict(
+            result = dict(
                 created_entries=n,
                 created_returns=n,
                 destroy_entries=n,
                 destroy_returns=n,
                 errors=int(state["fault"] == "counter"),
             )
+            if self.release:
+                result.update(
+                    deferred_entries=0,
+                    deferred_returns=0,
+                    retired_objects=n,
+                )
+            return result
 
         def coverage(self):
             if state["fault"] == "coverage":
@@ -215,7 +232,17 @@ def installed(setup, monkeypatch, tmp_path, request):
     monkeypatch.setattr(actor, "_loaded_profile", m._loaded_profile)
     monkeypatch.setattr(actor, "Path", m.Path)
     monkeypatch.setattr(actor, "TargetTrace", Trace)
-    capture = m.OriginalTargetDriverLifecycle(node, threaded=getattr(request, "param", False))
+
+    def release_trace(current, inode, level, **kwargs):
+        return Trace(current, inode, level, rm=False, release=True, **kwargs)
+
+    monkeypatch.setattr(actor, "TargetUVMReleaseTrace", release_trace)
+    mode = getattr(request, "param", False)
+    capture = m.OriginalTargetDriverLifecycle(
+        node,
+        threaded=True if mode == c.V2 else mode,
+        profile=c.V2 if mode == c.V2 else c.PROFILE,
+    )
     try:
         yield capture, setup, state
     finally:
@@ -395,7 +422,7 @@ def test_no_new_generation_or_observation_after_logical_end(installed):
     assert capture.authority.journal.bundle() == before
 
 
-@pytest.mark.parametrize("installed", [True], indirect=True)
+@pytest.mark.parametrize("installed", [True, c.V2], indirect=True)
 def test_official_threaded_capture_metadata_restart_uses_same_actor_and_signed_S1(installed):
     capture, setup, state = installed
     setup[2].allocate()
@@ -413,7 +440,7 @@ def test_official_threaded_capture_metadata_restart_uses_same_actor_and_signed_S
     assert len(capture.retained()) == 2 and state["closes"] == [False, True]
 
 
-@pytest.mark.parametrize("installed", [True], indirect=True)
+@pytest.mark.parametrize("installed", [True, c.V2], indirect=True)
 @pytest.mark.parametrize("committed", [False, True])
 def test_threaded_lost_journal_response_keeps_raw_claim_and_dead_actor(
     installed, monkeypatch, committed
@@ -437,7 +464,7 @@ def test_threaded_lost_journal_response_keeps_raw_claim_and_dead_actor(
         m.OriginalTargetDriverLifecycle(setup[1], threaded=True)
 
 
-@pytest.mark.parametrize("installed", [True], indirect=True)
+@pytest.mark.parametrize("installed", [True, c.V2], indirect=True)
 def test_existing_controller_observe_and_close_preserve_same_capture_and_end(
     installed, monkeypatch
 ):
@@ -464,7 +491,7 @@ def test_existing_controller_observe_and_close_preserve_same_capture_and_end(
     assert owner.gpu_claims
 
 
-@pytest.mark.parametrize("installed", [True], indirect=True)
+@pytest.mark.parametrize("installed", [True, c.V2], indirect=True)
 def test_controller_cannot_silently_drop_retained_capture_after_metadata_slot_loss(installed):
     capture, setup, _ = installed
     _, node, issuer, owner, *_ = setup
@@ -479,3 +506,88 @@ def test_controller_cannot_silently_drop_retained_capture_after_metadata_slot_lo
             )
         )
     assert not rows(capture) and owner.gpu_claims and capture.actor.thread.is_alive()
+
+
+@pytest.mark.parametrize("installed", [c.V2], indirect=True)
+@pytest.mark.parametrize("fault", ["bool", "too-many", "regression", "profile", "miss", "extra"])
+def test_v2_signed_deferred_record_closed_shape_monotonicity_and_no_upgrade(installed, fault):
+    capture, setup, state = installed
+    setup[2].allocate()
+    state["generation"] = 3
+    value = capture.retain()
+    assert value["profile"] == c.V2 and value["UVM_release"]["retired_objects"] == 3
+    assert len(value["capture"]["UVM_coverage"]) == 6
+    candidate = deepcopy(value)
+    if fault == "bool":
+        candidate["UVM_release"]["deferred_entries"] = False
+    elif fault == "too-many":
+        candidate["UVM_release"]["retired_objects"] = 4
+    elif fault == "regression":
+        candidate["UVM_release"]["retired_objects"] = 2
+    elif fault == "profile":
+        candidate["profile"] = c.PROFILE
+        del candidate["UVM_release"]
+        candidate["capture"]["UVM_coverage"] = [
+            r for r in candidate["capture"]["UVM_coverage"] if not r["kind"].startswith("deferred")
+        ]
+    elif fault == "miss":
+        candidate["capture"]["UVM_coverage"][2]["kernel_probe_missed"] = 1
+    else:
+        candidate["UVM_release"]["FD_close_proves_release"] = True
+    candidate["capture_sha256"] = digest(candidate["capture"])
+    before = capture.authority.journal.bundle()
+    with pytest.raises(ValueError):
+        capture.authority.journal.append(
+            "GPUDriverObservation",
+            c.record_id(capture.authority.journal.binding, candidate),
+            candidate,
+        )
+    assert capture.authority.journal.bundle() == before and setup[3].gpu_claims
+
+
+@pytest.mark.parametrize("installed", [c.V2], indirect=True)
+def test_v2_logical_end_with_pending_objects_is_not_physical_authority(installed):
+    capture, setup, _ = installed
+    setup[2].allocate()
+    value = capture.retain()
+    candidate = deepcopy(value)
+    candidate["UVM"].update(created_entries=2, created_returns=2)
+    candidate["UVM_release"]["deferred_entries"] = 1
+    candidate["capture_closed"] = True
+    capture.authority.journal.append(
+        "GPUDriverObservation", c.record_id(capture.authority.journal.binding, candidate), candidate
+    )
+    assert rows(capture)[-1] == candidate and all(candidate[k] is False for k in c.FALSE.split())
+    assert setup[3].gpu_claims
+    with pytest.raises(ValueError):
+        capture.retain()
+
+
+@pytest.mark.parametrize("installed", [False, True, c.V2], indirect=True)
+def test_durable_terminal_blocks_old_idempotent_value_before_sampling(installed):
+    capture, setup, state = installed
+    setup[2].allocate()
+    value = capture.retain()
+    terminal = deepcopy(value)
+    terminal["capture_closed"] = True
+    journal = capture.authority.journal
+    journal.append("GPUDriverObservation", c.record_id(journal.binding, terminal), terminal)
+    before, raw = state["observations"], journal.bundle()
+    with pytest.raises(ValueError):
+        capture.retain()
+    assert state["observations"] == before and journal.bundle() == raw
+    assert capture.closed and capture.failed and setup[3].gpu_claims
+    assert capture.retained() == [value, terminal]
+
+
+@pytest.mark.parametrize("installed", [c.V2], indirect=True)
+def test_v2_profile_drift_cannot_select_another_capture_or_history(installed):
+    capture, setup, _ = installed
+    setup[2].allocate()
+    capture.retain()
+    capture.profile = c.PROFILE
+    with pytest.raises(ValueError):
+        capture.retained()
+    with pytest.raises(ValueError):
+        capture.retain()
+    assert setup[3].gpu_claims and not capture.actor.thread.is_alive()
