@@ -10,6 +10,9 @@ from test_runtime_uvm_lifecycle_probe import VM as BaseVM
 
 
 class VM(BaseVM):
+    THREAD_BYTES = 16
+    OBJECT_BYTES = 8
+
     def __init__(self, *, rm):
         super().__init__()
         self.rm, self.objects, self.next_address = rm, {}, 0x8000
@@ -90,7 +93,8 @@ class VM(BaseVM):
                 elif imm == 2:
                     assert regs[1] in {18, 19} and regs[4] == 1
                     table = self.threads if regs[1] == 18 else self.objects
-                    key, size = self.get(regs[2]), 16 if regs[1] == 18 else 8
+                    key = self.get(regs[2])
+                    size = self.THREAD_BYTES if regs[1] == 18 else self.OBJECT_BYTES
                     if key in table or (self.full if regs[1] == 18 else self.object_full):
                         result = -12
                     else:
@@ -305,7 +309,11 @@ def native_backend(monkeypatch, rm, **kwargs):
     def bpf(command, raw):
         if command == 0:
             shape = struct.unpack("=IIIII", raw)
-            assert shape in {(2, 4, 64, 1, 0), (1, 8, 16, 64, 0), (1, 8, 8, 1024, 0)}
+            assert shape in {
+                (2, 4, 64, 1, 0),
+                (1, 8, trace.THREAD_VALUE_BYTES, 64, 0),
+                (1, 8, getattr(trace, "OBJECT_VALUE_BYTES", 8), 1024, 0),
+            }
             if shape[0] == 1:
                 raw = struct.pack("=IIIII", 1, 8, 8, 64, 0)
         return previous(command, raw)

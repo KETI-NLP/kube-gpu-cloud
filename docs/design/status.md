@@ -1,4 +1,10 @@
-# v0.660 현재 — 원래 부모 관측·자기 프로세스 종료 대조
+# v0.661 현재 — 잔여 OS 요청40 bytes×2·주소 비출력 식별
+
+[설계·경계](rm-os-request-sizes-v0661.md)/[증거](../evidence/rm-os-request-sizes-v0661-2026-10-16.json). 공개 NvU64 요청 크기를 성공 output에 고정하고 자기 map을 읽기 전용으로 열거하는 opt-in 진단을 구현했다. 기본 RM/UVM/all-RM12 bytecode SHA 보존·실제 부모 map130/128/pending2는 child 종료 전후 **요청40 bytes×2**로 좁혀졌다(누락/오류0·자기 정리 완료). 크기는 자원 귀속/물리 크기/반환 권위가 아니다. 관련10파일 **745 수집/745 실행/745 통과·신규82**·경고2·실패/오류/skip0·source1640 전후SHA 일치/기존1636 불변·전체0이다. 제품source7b63306/image657·Ready4/사용자 TLS/Unknown180·Credit/예약 보존·첫 배포판 미완료다.
+
+다음 **P1-O3/R2:** 크기만으로 cache 제외/누수 단정하지 않고 공개 호출 경계/source/build의 독립 근거로 실제 block의 종류·귀속과 target shared/export/preexisting/pool/deferred/DMA 완전성을 검증한다. 같은 실제 user GPU/S1·독립 end/fence/host FD-VMA→기존 중앙 비영 정산/다중노드→같은P2/P3/RC·고정 source 전수는 남는다. 새 host-heap-zero gate·부분 ALL fallback·oldGap/Unknown 소급 해제0다.
+
+# v0.660 이력 — 원래 부모 관측·자기 프로세스 종료 대조
 
 [설계·경계](rm-shared-owner-exit-v0660.md)/[증거](../evidence/rm-shared-owner-exit-v0660-2026-10-16.json). 원래 부모 map을 유지해 자기 child의 root·FD 정리/살아 있는 barrier→정상 exit0·원래 pidfd 확인 전후를 실제 비교했다. 130/128/pending2가 같아 종료 시 해제 가설을 수용하지 않았다(오류/누락0·자기 정리 완료). 새 운영자 전용 도구와 CPU/TEST 시험만 추가·기존1636 소스 불변·제품source7b63306/image657 유지다. 관련9파일 **663 수집/663 실행/663 통과·신규60**, 경고2·실패/오류/skip0·전후 source1638 SHA 일치·전체 회귀0다. 후속 Ready4/사용자 TLS/Unknown180·Credit/예약 보존·실제 사용자 GPU/전체 반환/비영 정산/P2 전체/RC·첫 배포판은 미완료다.
 

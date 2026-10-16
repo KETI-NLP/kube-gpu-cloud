@@ -1,6 +1,10 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
-## v0.660 현재 — 종료 대기 반복 대신 자원 귀속 검증
+## v0.661 현재 — 요청 크기는 진단·새 반환 gate 아님
+
+[설계·실제/LOCAL 구분](rm-os-request-sizes-v0661.md). 기존12 bytecode와 중앙 경로를 유지하고 opt-in 요청 크기별 개수만 추가했다. actual 잔여40 bytes×2·관련745 수집/실행/통과/new82·전체0다. 보조 metadata/cache 제외·GPU 누수 단정·host-heap-zero 새 gate를 만들지 않는다. 다음 P1-O3/R2는 공개 호출/source/build의 실제 귀속·shared/export/deferred/DMA 완전성→같은 user GPU/기존 비영 정산·다중노드·P2/P3/RC다. 제품657/Unknown180 보존·첫 배포판 미완료다.
+
+## v0.660 이력 — 종료 대기 반복 대신 자원 귀속 검증
 
 [실제/LOCAL 대조와 다음](rm-shared-owner-exit-v0660.md). 자기 child의 실제 종료 전후 동일 부모 map130/128/pending2·누락/오류0으로 종료 시 해제 가설을 수용하지 않았다. 새 운영자 도구만 추가·기존1636 소스 불변·관련663 수집/실행/통과/new60·전체0다. host-heap-zero를 새 gate로 만들거나 임의 timeout/cache 예외를 더하지 않는다. 다음 P1-O3/R2는 공개 allocator/source/build의 잔여 자원 귀속·GPU/shared/export/deferred/DMA 완전성→동일 실제 user/중앙 비영 정산/다중노드→같은P2/P3/RC다. 제품657/Unknown180 보존·첫 배포판 미완료다.
 

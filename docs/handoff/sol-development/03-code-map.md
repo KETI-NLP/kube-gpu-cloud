@@ -1,6 +1,10 @@
 # 03 — 코드·시험 수정 위치 지도
 
-## v0.660 현재 — 운영자 전용 원래 child 수명 대조
+## v0.661 현재 — 명시적 OS 요청 크기 map
+
+[설계·경계](../../design/rm-os-request-sizes-v0661.md). `runtime_target_driver_trace.instructions`의 명시적 `rm_block_sizes`·새 `runtime_rm_os_block_sizes.RMOSBlockSizeTrace`와 `tests/test_runtime_rm_os_block_sizes.py`다. 기존 TEST VM은 map byte 수 hook만 추가했다. 진입 NvU64→원래 output·thread24/object16·자기 map GET_NEXT_KEY·요청 크기/phase 개수만 출력한다. 기본12 bytecode/중앙 경로 미변경·관련745 통과/new82·actual40 bytes×2·전체0이다. 다음 P1-O3/R2 실제 귀속/완전성·제품657/Unknown180 보존·첫 배포판 미완료다.
+
+## v0.660 이력 — 운영자 전용 원래 child 수명 대조
 
 [설계·경계](../../design/rm-shared-owner-exit-v0660.md). `scripts/runtime_rm_shared_owner_probe.py`와 `tests/test_runtime_rm_shared_owner_probe.py`만 추가했다. 기존 RMOSBlockTrace/자기 shared probe 재사용·agent/S1/ALL/중앙 회계 미변경이다. CPU Popen/pipe/pidfd는 실제 로컬·GPU/BPF counter는 TEST로 구분한다. 실제 helper의 같은 부모 map130/128/pending2 전후 불변·관련663 통과/new60·기존1636 소스 불변·전체0·제품657/Unknown180 보존·첫 배포판 미완료다. 다음 P1-O3/R2는 잔여 자원 귀속/완전성이다.
 

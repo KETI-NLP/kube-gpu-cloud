@@ -1,6 +1,10 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
-## v0.660 현재 — P1-O3/R2: 종료 가설 대조 완료·자원 귀속 미완료
+## v0.661 현재 — P1-O3/R2: 요청40 bytes×2·자원 귀속 미완료
+
+[최신 실제/LOCAL 결과](../../design/rm-os-request-sizes-v0661.md)/[증거](../../evidence/rm-os-request-sizes-v0661-2026-10-16.json). 실제 잔여130/128/pending2의 공개 요청 크기40 bytes×2를 식별했다. 다음은 공개 호출 경계·정확한 vendor source/build의 독립 근거로 실제 block 종류·귀속을 연결하고 shared/export/preexisting/pool/deferred/DMA 완전성과 누락/경쟁/재시작을 검증하는 것이다. 크기만으로 cache 제외·누수 단정·새 host-heap-zero gate/부분 ALL fallback을 하지 않는다. 관련745 수집/실행/통과/new82·전체0·제품657/Unknown180 보존·같은 실제 user GPU/기존 중앙 비영 정산/다중노드→같은P2/P3/RC·첫 배포판은 미완료다.
+
+## v0.660 이력 — P1-O3/R2: 종료 가설 대조 완료·자원 귀속 미완료
 
 [최신 실제/LOCAL 결과](../../design/rm-shared-owner-exit-v0660.md)/[증거](../../evidence/rm-shared-owner-exit-v0660-2026-10-16.json). 자기 child 정상 exit0·원래 pidfd를 확인해도 동일 부모 map130/128/pending2가 유지됐다. 단순 종료 대기를 반복하지 않는다. 다음 구현/시험은 공개 allocator 인자·제한된 호출 맥락/source/build로 잔여 자원 종류·귀속을 식별하고, 주소 비출력/누락/ABA/실패/경쟁/재시작과 shared/export/deferred/DMA 완전성을 검증하는 것이다. 보조 cache 추정 제외나 host-heap-zero 새 gate는 금지한다. 관련663 수집/실행/통과/new60·전체0·제품657/Unknown180 보존·같은 실제 user GPU/기존 중앙 비영 정산/다중노드→같은P2/P3/RC·첫 배포판은 미완료다.
 

@@ -2,6 +2,10 @@
 
 ## 현재 상태
 
+[v0.661](docs/design/rm-os-request-sizes-v0661.md): 잔여 OS block2개를 공개 요청 크기40 bytes×2로 좁혔다. 주소 비출력·기본12 bytecode SHA 보존·관련745 수집/실행/통과/new82·전체0이다. 크기만으로 자원 귀속/물리 반환을 승인하지 않으며 제품657/Ready4/Unknown180·Credit/예약 보존·첫 배포판 미완료다. 다음 P1-O3/R2는 공개 호출 경계/source/build의 실제 귀속·완전성→같은 user GPU/기존 중앙 비영 정산/다중노드·P2/P3/RC다.
+
+이하 v0.660 이하는 이력이다.
+
 [v0.660](docs/design/rm-shared-owner-exit-v0660.md): 같은 원래 부모 관측에서 자기 프로세스 종료 전후 OS block130/128/pending2가 유지됐다. 종료만으로 반환 처리하지 않았고 관련 **663 수집/실행/통과·신규60**·기존1636 소스 불변·전체 회귀0이다. 제품source7b63306/image657·Ready4·Unknown180/예약/Credit 보존·첫 배포판 미완료다. 다음 P1-O3/R2는 잔여 자원 귀속/완전성→같은 실제 user GPU·기존 중앙 비영 정산/다중노드→같은P2/P3/RC다.
 
 이하 v0.659 이하는 이력이다.

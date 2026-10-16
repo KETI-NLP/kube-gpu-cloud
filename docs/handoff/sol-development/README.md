@@ -1,6 +1,10 @@
 # GPT-5.6-Sol High 개발 인계서
 
-## v0.660 현재 — 자기 프로세스 종료 전후 실제 대조
+## v0.661 현재 — 잔여 요청40 bytes×2·귀속 미완료
+
+[최신 설계](../../design/rm-os-request-sizes-v0661.md)/[증거](../../evidence/rm-os-request-sizes-v0661-2026-10-16.json). opt-in 크기 관측·주소 비출력·기본12 bytecode 보존·관련745 수집/실행/통과/new82·전체0다. actual 부모130/128/pending2는 요청40 bytes×2·누락/오류0이다. 크기만으로 물리 반환/회계를 승인하지 않는다. 다음 P1-O3/R2는 실제 자원 귀속/완전성→같은 user GPU/기존 중앙 비영 정산·다중노드·P2/P3/RC다. 제품657/Ready4/Unknown180 보존·첫 배포판 미완료다.
+
+## v0.660 이력 — 자기 프로세스 종료 전후 실제 대조
 
 [최신 설계·실제/LOCAL 경계](../../design/rm-shared-owner-exit-v0660.md)/[증거](../../evidence/rm-shared-owner-exit-v0660-2026-10-16.json). 같은 부모 map에서 child exit0 전후130/128/pending2가 유지됐다. 기존1636 소스 불변·관련663 수집/실행/통과/new60·전체0·제품657/Ready4/Unknown180 보존이다. 다음 P1-O3/R2는 잔여 자원 귀속·완전성→같은 실제 user GPU/기존 중앙 비영 정산/다중노드→같은P2/P3/RC다. 종료·timeout·heap 관측을 GPU 반환으로 승격하지 않으며 첫 배포판은 미완료다.
 

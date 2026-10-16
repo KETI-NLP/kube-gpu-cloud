@@ -1,6 +1,10 @@
 # 05 — 개발·시험·빌드·증거 기록 실행 안내
 
-## v0.660 현재 — 원래 child/pidfd 대조·관련663 통과
+## v0.661 현재 — 크기·열거 실패/경쟁·관련745 통과
+
+[실행·경계](../../design/rm-os-request-sizes-v0661.md)/[증거](../../evidence/rm-os-request-sizes-v0661-2026-10-16.json). 관련10파일745 수집/실행/통과/new82·경고2·실패/오류/skip0·collection/JUnit exact·source1640 전후SHA 일치/기존1636 불변·전체0다. 신규 BPF/counter는 TEST이며 실제 helper의40 bytes×2·누락/오류0과 분리한다. 기본12SHA·NvU64·동시 thread·ABA/누락·28부분 setup·map 열거 변경/순환/용량/lookup/철회/ENOENT를 검증했다. 다음 P1-O3/R2는 실제 귀속/완전성·실패/경쟁/재시작→같은 user GPU/중앙 비영 정산·P2/P3/RC다.
+
+## v0.660 이력 — 원래 child/pidfd 대조·관련663 통과
 
 [실행·구분·경계](../../design/rm-shared-owner-exit-v0660.md)/[증거](../../evidence/rm-shared-owner-exit-v0660-2026-10-16.json). 최종 관련9파일663 수집/실행/통과/new60·경고2·실패/오류/skip0·collection/JUnit exact·source1638 전후SHA 일치/기존1636 불변·전체0다. 새60은 실제 CPU child/pipe/pidfd+TEST BPF/GPU 포트다. 실제 helper의 종료 전후130/128/pending2·누락/오류0은 별도 증거이며 GPU 반환/정산 수용이 아니다. 재실행은 최신 대상·권한·영향을 대조하고 자기 신규 실험만 허용한다. 다음 P1-O3/R2는 잔여 자원 귀속·완전성/실패·경쟁·재시작→같은 실제 user GPU/중앙 비영 정산·P2/P3/RC다.
 
