@@ -164,6 +164,7 @@ def probe(
     dmabuf_references=False,
     import_dmabuf=False,
     importer_last=False,
+    recipient_exit=None,
 ):
     check(
         type(observe_system_pages)
@@ -180,6 +181,12 @@ def probe(
     check(not dmabuf_references or observe_dma and not export_references)
     check(not import_dmabuf or dmabuf_references)
     check(not importer_last or import_dmabuf)
+    check(
+        recipient_exit is None
+        or type(recipient_exit) is str
+        and recipient_exit in {"normal", "kill"}
+    )
+    check(recipient_exit is None or dmabuf_references and not import_dmabuf)
     abi()
     check(type(gpu_uuid) is str and gpu_uuid.startswith("GPU-"))
     check(str(UUID(gpu_uuid[4:])) == gpu_uuid[4:])
@@ -236,6 +243,7 @@ def probe(
         import_samples = []
         refs = None
         imported = import_trace = None
+        recipient = None
         with ExitStack() as stack:
             roots = stack.enter_context(TargetTrace(fresh, info.st_ino, level, rm=True))
             blocks = stack.enter_context(RMOSBlockTrace(fresh, info.st_ino, level))
@@ -284,6 +292,10 @@ def probe(
                     imported.create_once()
                 else:
                     _duplicate(fd, source.root, destination.root, fresh)
+                if recipient_exit is not None:
+                    from gpu_platform_agent.runtime_rm_dmabuf_recipient import OwnDMABufRecipient
+
+                    recipient = stack.enter_context(OwnDMABufRecipient(refs, boot_id=boot_id))
             elif export_references:
                 from gpu_platform_agent.runtime_rm_export_references import OwnExportReferences
 
@@ -329,6 +341,14 @@ def probe(
             final_counts = after_fds
             if refs is not None and not importer_last:
                 final_counts = close_references()
+            if recipient is not None:
+                fresh()
+                recipient.finish(recipient_exit)
+                page_sample()
+                final_counts = blocks.sample()
+                reference_samples.append(
+                    dict(stage="recipient_exit", OS=final_counts, root=roots.state())
+                )
             coverage = dict(root=roots.coverage(), blocks=blocks.coverage())
             if pages is not None:
                 coverage["system_pages"] = pages.coverage()
@@ -395,6 +415,8 @@ def probe(
                 report["system_pages"]["stages"][2:2] = labels
             else:
                 report["system_pages"]["stages"].extend(labels)
+        if recipient_exit is not None:
+            report["system_pages"]["stages"].append("recipient_exit")
     if observe_dma:
         report["DMA"] = dict(
             samples=dma_samples, owned_trace_FDs_closed=dma.closed, whole_DMA_return_verified=False
@@ -415,6 +437,8 @@ def probe(
             importer_last=importer_last,
             whole_return_or_accounting_or_execution_authority=False,
         )
+    if recipient is not None:
+        report["DMA_BUF_recipient"] = recipient.report()
     if not complete:
         raise RMSharedProbeIncomplete(report)
     return report
