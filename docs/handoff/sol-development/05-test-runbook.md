@@ -1,6 +1,10 @@
 # 05 — 개발·시험·빌드·증거 기록 실행 안내
 
-## v0.662 현재 — 호출 출처·별도 실제 대조·관련825 통과
+## v0.663 현재 — typed 파괴/같은 키·관련904 통과
+
+[실행·경계](../../design/rm-rwlock-positive-destruction-v0663.md)/[증거](../../evidence/rm-rwlock-positive-destruction-v0663-2026-10-16.json). 관련12파일904 수집/실행/통과/new79·경고2·실패/오류/skip0·collection/JUnit exact·source1644 전후SHA 일치/기존1641 불변·전체0다. 기존20SHA·public64-bit 반환/null/void free·thread·중복/재사용/누락·28부분 setup·원래 map 읽기/철회/경쟁·다른 키/같은 count 거절을 검증했다. TEST와 actual lock2 양성 파괴·exact pointer 일치/누락0·고정 binary 대조는 분리한다. 다음 실제 user GPU/필수 target 반환·기존 정산/P2/P3/RC다.
+
+## v0.662 이력 — 호출 출처·별도 실제 대조·관련825 통과
 
 [실행·경계](../../design/rm-lock-call-provenance-v0662.md)/[증거](../../evidence/rm-lock-call-provenance-v0662-2026-10-16.json). 관련11파일825 수집/실행/통과/new80·경고2·실패/오류/skip0·collection/JUnit exact·source1642 전후SHA 일치/기존1637 불변·전체0다. helper/frame/심볼 TEST 긍정과 actual client RW-lock 생성 경로/누락0은 별도 증거다. 기본16SHA·진입/동시 thread·helper 실패/누락/ABA/CFG·28부분 setup·reload anchor·alias/return PC/opaque data·주소 비출력을 검증했다. 다음 typed public lock 파괴 양성 대조/inline/중복/누락·같은 user GPU/중앙 비영 정산·P2/P3/RC다.
 

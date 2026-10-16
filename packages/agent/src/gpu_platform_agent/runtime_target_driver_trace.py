@@ -27,6 +27,7 @@ def instructions(
     all_rm_blocks=False,
     rm_block_sizes=False,
     rm_block_callers=False,
+    rm_rwlock=False,
 ):
     check(all(type(v) is int and 0 <= v < 2**31 for v in (state_fd, threads_fd, objects_fd)))
     check(type(group_id) is int and 0 < group_id < 2**63)
@@ -35,6 +36,16 @@ def instructions(
     check(type(all_rm_blocks) is bool and (not all_rm_blocks or rm))
     check(type(rm_block_sizes) is bool and (not rm_block_sizes or rm and all_rm_blocks))
     check(type(rm_block_callers) is bool and (not rm_block_callers or rm_block_sizes))
+    check(
+        type(rm_rwlock) is bool
+        and (
+            not rm_rwlock
+            or rm
+            and not all_rm_blocks
+            and not rm_block_sizes
+            and not rm_block_callers
+        )
+    )
     create = kind.startswith("create")
     p = _Program()
     e, b = p.emit, p.branch
@@ -65,7 +76,7 @@ def instructions(
         e(0x7B, dst=9, src=1, off=8)
         if create:
             if rm:
-                if all_rm_blocks:
+                if all_rm_blocks or rm_rwlock:
                     b(0x05, "error")  # Nested selected outputs cannot share one frame.
                 else:
                     e(0x79, dst=1, src=6, off=8)
@@ -79,7 +90,7 @@ def instructions(
             p.address(2, -16)
             e(0x85, imm=1)
             b(0x55, "error", dst=0, imm=0)  # nested selected free cannot be skipped
-        if not create or rm and not all_rm_blocks:
+        if not create or rm and not all_rm_blocks and not rm_rwlock:
             b(0x05, "exit")
         p.label("new-frame")
         if create:
@@ -88,10 +99,13 @@ def instructions(
             e(0x18, dst=1, imm=(group_id & 0xFFFFFFFF) - (2**32 if group_id & 2**31 else 0))
             e(0, imm=group_id >> 32)
             b(0x5D, "exit", dst=0, src=1)
-            if rm and not all_rm_blocks:
+            if rm and not all_rm_blocks and not rm_rwlock:
                 e(0x79, dst=1, src=6, off=8)
                 b(0x55, "exit", dst=1, imm=OBJECT_BYTES)
-            e(0x79, dst=8, src=6, off=0 if rm else 8)
+            if rm_rwlock:
+                e(0xB7, dst=8, imm=1)  # no input arguments: only a selected entry marker
+            else:
+                e(0x79, dst=8, src=6, off=0 if rm else 8)
             b(0x15, "error", dst=8, imm=0)
         else:
             e(0x79, dst=8, src=6, off=0)
@@ -144,15 +158,18 @@ def instructions(
         p.label("selected-return")
         e(0x79, dst=8, src=9, off=0)
         if create:
-            e(0x61, dst=1, src=6, off=0)
-            b(0x55, "error", dst=1, imm=0)
-            e(0xBF, dst=3, src=8)
-            e(0x7A, dst=10, off=-16, imm=0)
-            p.address(1, -16)
-            e(0xB7, dst=2, imm=8)
-            e(0x85, imm=113)
-            b(0x55, "error", dst=0, imm=0)
-            e(0x79, dst=8, src=10, off=-16)
+            if rm_rwlock:
+                e(0x79, dst=8, src=6, off=0)  # public void* os_alloc_rwlock return
+            else:
+                e(0x61, dst=1, src=6, off=0)
+                b(0x55, "error", dst=1, imm=0)
+                e(0xBF, dst=3, src=8)
+                e(0x7A, dst=10, off=-16, imm=0)
+                p.address(1, -16)
+                e(0xB7, dst=2, imm=8)
+                e(0x85, imm=113)
+                b(0x55, "error", dst=0, imm=0)
+                e(0x79, dst=8, src=10, off=-16)
             b(0x15, "error", dst=8, imm=0)
             # Reject capacity over the WHOLE capture, even if old blocks freed.
             e(0x79, dst=1, src=7, off=24)
@@ -178,8 +195,15 @@ def instructions(
             e(0x7B, dst=10, src=8, off=-16)
             p.map(objects_fd)
             p.address(2, -16)
-            e(0x85, imm=3)
-            b(0x55, "error", dst=0, imm=0)
+            if rm_rwlock:
+                e(0x85, imm=1)
+                b(0x15, "error", dst=0, imm=0)
+                e(0x79, dst=1, src=0, off=0)
+                b(0x55, "error", dst=1, imm=2)
+                e(0x7A, dst=0, off=0, imm=3)  # positive typed free RETURN, not absence
+            else:
+                e(0x85, imm=3)
+                b(0x55, "error", dst=0, imm=0)
             e(0x85, imm=14)
             e(0x7B, dst=7, src=0, off=56)  # metadata only, no object address
         p.increment(24 if create else 40)

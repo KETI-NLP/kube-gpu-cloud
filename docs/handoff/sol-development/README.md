@@ -1,6 +1,10 @@
 # GPT-5.6-Sol High 개발 인계서
 
-## v0.662 현재 — RW-lock 생성 경로 귀속·파괴 미완료
+## v0.663 현재 — 같은 lock 실제 파괴·compiled 원인 확인
+
+[설계](../../design/rm-rwlock-positive-destruction-v0663.md)/[증거](../../evidence/rm-rwlock-positive-destruction-v0663-2026-10-16.json). typed lock2의 양성 free2와 원래 OS pending2가 exact pointer 일치했고 고정 wrapper의 kfree/vfree 경계 차이를 확인했다. OS 원문/기본20SHA/중앙 경로 유지·관련904 수집/실행/통과/new79·전체0·제품657/Ready4/Unknown180 보존이다. 다음은 같은 lock 진단 반복이 아니라 실제 user GPU/target shared·export·deferred·DMA/필수 반환/기존 비영 정산·다중노드·P2/P3/RC다. 전체 GPU 반환과 첫 배포판은 미완료다.
+
+## v0.662 이력 — RW-lock 생성 경로 귀속·파괴 미완료
 
 [설계](../../design/rm-lock-call-provenance-v0662.md)/[증거](../../evidence/rm-lock-call-provenance-v0662-2026-10-16.json). actual40 bytes×2가 `portSyncRwLockCreate→serverAllocClient` 경로에서 생성됨을 주소 없이 대조했다. 기본16SHA·중앙 경로 유지·관련825 수집/실행/통과/new80·전체0·제품657/Ready4/Unknown180 보존이다. 다음 P1-O3/R2는 원래 public lock output·양성 free와 inline/중복/누락/경쟁/재시작→같은 user GPU/기존 비영 정산·다중노드·P2/P3/RC다. typed 파괴/전체 반환과 첫 배포판은 미완료다.
 

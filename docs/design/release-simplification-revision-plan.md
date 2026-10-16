@@ -1,6 +1,10 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
-## v0.662 현재 — 생성 출처 확인·별도 파괴 대조 필요
+## v0.663 현재 — false pending 원인 확인·lock 진단 종료
+
+[실제/LOCAL 결과·경계](rm-rwlock-positive-destruction-v0663.md). 원래 OS pending2는 같은 typed lock의 양성 free2와 exact pointer 일치·고정 wrapper binary의 kfree/vfree 경계로 설명됐다. 원문을0으로 덮지 않았고 lock/cache 임의 제외·새 반환 gate도 없다. 기본20SHA/중앙 경로 유지·관련904 수집/실행/통과/new79·전체0·제품657/Unknown180 보존이다. 다음 P1-O3/R2는 실제 GPU target/shared/export/deferred/DMA와 같은 user capture/S1/필수 반환→기존 비영 정산/다중노드·P2/P3/RC다. 자기 lock 진단을 반복하지 않으며 첫 배포판 미완료다.
+
+## v0.662 이력 — 생성 출처 확인·별도 파괴 대조 필요
 
 [최신 실제/LOCAL 경계](rm-lock-call-provenance-v0662.md). 잔여40 bytes×2의 client RW-lock 생성 경로를 확인했다. 부재 callback을 leak로 단정하거나 lock/cache 제외·host-heap-zero 새 gate로 처리하지 않는다. 다음 P1-O3/R2는 정상 공개 lock wrapper의 typed output/같은 block free 진입·복귀와 compiled inline/중복/누락/경쟁/재시작을 검증한다. 기본16SHA/중앙 경로 보존·관련825 수집/실행/통과/new80·전체0·제품657/Unknown180 유지·실제 user GPU/비영 정산·P2/P3/RC·첫 배포판 미완료다.
 

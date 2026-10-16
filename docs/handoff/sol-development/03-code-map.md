@@ -1,6 +1,10 @@
 # 03 — 코드·시험 수정 위치 지도
 
-## v0.662 현재 — bounded helper67·심볼 이름만 출력
+## v0.663 현재 — typed public lock 이력·private exact-key 비교
+
+[설계·경계](../../design/rm-rwlock-positive-destruction-v0663.md). generator 명시적 `rm_rwlock`·새 `runtime_rm_rwlock_trace.RMRWLockTrace`/`RMOSRWLockComparison`·TEST다. public64-bit 포인터 반환→같은 free 진입/복귀·transient phase3 보존·주소 재사용 거절·원래 두 map의 exact key 내부 대조다. 기존20 bytecode/S1/ALL/중앙 경로 미변경·actual lock2파괴/OSpending2 일치·compiled kfree/vfree 경계 확인·관련904 통과/new79·전체0이다. 다음 실제 user GPU/필수 target 반환·기존 정산/P2/P3/RC·제품657/Unknown180 보존·첫 배포판 미완료다.
+
+## v0.662 이력 — bounded helper67·심볼 이름만 출력
 
 [설계·경계](../../design/rm-lock-call-provenance-v0662.md). `runtime_target_driver_trace.instructions` 명시적 callers·새 `runtime_rm_os_block_callers.RMOSBlockCallerTrace`/TEST·기존 size reader decode hook·TEST VM helper67/비중첩 stride다. thread96/object88·max8 kernel frame→현재 loaded module/원래 text anchor/kallsyms 이름만 출력·opaque data 경계는 함수로 채택하지 않는다. 기본16SHA/중앙 경로 미변경·관련825 통과/new80·actual client RW-lock 생성 경로·전체0다. 다음 typed 파괴 양성 대조·제품657/Unknown180 보존·첫 배포판 미완료다.
 

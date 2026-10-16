@@ -1,4 +1,10 @@
-# v0.662 현재 — client RW-lock 생성 호출 경로 실제 귀속
+# v0.663 현재 — 같은 RW-lock 파괴 양성·compiled 관측 차이 원인 확인
+
+[설계·경계](rm-rwlock-positive-destruction-v0663.md)/[증거](../evidence/rm-rwlock-positive-destruction-v0663-2026-10-16.json). 공개 typed 반환→동일 free 진입/복귀의 자기 이력을 구현했다. 실제 RW-lock2 생성/파괴2·pending0과 원래 OS pending2의 exact pointer가 모두 일치했다(누락/오류0·자기 정리 완료). 고정 바이너리 wrapper는 kfree/vfree로 직접 이어지고 os_free_mem call이 없어 기존 심볼 관측 차이의 원인을 확인했다. OS130/128 원문은 보존하며 전체 GPU 반환/정산 권위는 false다. 기본20 bytecode SHA 유지·관련12파일 **904 수집/904 실행/904 통과·신규79**·경고2·실패/오류/skip0·source1644 전후SHA 일치/기존1641 불변·전체0다. 제품source7b63306/image657/Ready4/사용자 TLS·Unknown180/Credit/예약 보존·첫 배포판 미완료다.
+
+다음 **P1-O3/R2:** 이 자기 lock 진단은 종료하고 실제 GPU target/shared/export/preexisting/pool/deferred/DMA의 지원 build 관측 경계와 같은 user grant 전 capture/GPU/S1·독립 end/fence/완전 FD-VMA를 검증한다. lock/cache 제외나 host-heap-zero 새 gate·부분 ALL fallback 없이 기존 중앙 비영 정산/다중노드→같은P2/P3/RC·고정 source 전수로 진행한다. oldGap/Unknown 소급 해제0다.
+
+# v0.662 이력 — client RW-lock 생성 호출 경로 실제 귀속
 
 [설계·경계](rm-lock-call-provenance-v0662.md)/[증거](../evidence/rm-lock-call-provenance-v0662-2026-10-16.json). same-output public helper67 max8 frame을 주소 비출력 심볼명으로 대조했다. 실제 잔여40 bytes×2 모두 `portSyncRwLockCreate→serverAllocClient` 생성 경로이며 부모130/128/pending2·누락/오류0·자기 정리 완료다. 이는 lock 생성 경로 귀속이지 typed 파괴/전체 GPU 반환/정산 수용이 아니다. 기본16 bytecode SHA 보존·관련11파일 **825 수집/825 실행/825 통과·신규80**·경고2·실패/오류/skip0·source1642 전후SHA 일치/기존1637 불변·전체0다. 제품source7b63306/image657·Ready4/사용자 TLS/Unknown180·Credit/예약 보존·첫 배포판 미완료다.
 

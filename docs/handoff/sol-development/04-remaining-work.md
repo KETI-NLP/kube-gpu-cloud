@@ -1,6 +1,10 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
-## v0.662 현재 — P1-O3/R2: RW-lock 생성 경로 확인·typed 파괴 대조
+## v0.663 현재 — P1-O3/R2: RW-lock 진단 완료·실제 GPU target/필수 반환
+
+[실제/LOCAL 결과](../../design/rm-rwlock-positive-destruction-v0663.md)/[증거](../../evidence/rm-rwlock-positive-destruction-v0663-2026-10-16.json). 같은 RW-lock2의 양성 free2·원래 OSpending2 exact pointer 일치와 compiled kfree/vfree 경계 차이를 확인했다. 이 자기 진단을 idle/종료 대기로 반복하지 않는다. 다음은 실제 GPU target/shared/export/preexisting/pool/deferred/DMA·지원 build 관측 경계와 같은 user grant 전 capture/GPU/S1/raw/archive/headACK/current·독립 end/fence/완전 FD-VMA→기존 중앙 비영 정산/다중노드·같은P2/P3/RC·고정 source 전수다. lock 진단/부분 ALL을 전체 반환 권위로 승격하지 않는다. 관련904 수집/실행/통과/new79·전체0·제품657/Unknown180 보존·첫 배포판 미완료다.
+
+## v0.662 이력 — P1-O3/R2: RW-lock 생성 경로 확인·typed 파괴 대조
 
 [실제/LOCAL 결과](../../design/rm-lock-call-provenance-v0662.md)/[증거](../../evidence/rm-lock-call-provenance-v0662-2026-10-16.json). actual40 bytes×2의 `portSyncRwLockCreate→serverAllocClient` 경로를 확인했다. `os_alloc_rwlock`/`os_free_rwlock` normal ftrace 제공은 RO 확인했으나 attach/free 검증은 아니다. 다음은 public typed output과 같은 원래 block·free 진입/복귀, compiled inline/중복 callback/누락/경쟁/재시작이다. 부재를 잔존으로 단정하거나 lock/cache를 임의 제외하지 않는다. 관련825 수집/실행/통과/new80·전체0·제품657/Unknown180 보존·같은 user GPU/전체 shared/export/deferred/DMA/기존 비영 정산·다중노드→같은P2/P3/RC·첫 배포판 미완료다.
 

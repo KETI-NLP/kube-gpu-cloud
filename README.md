@@ -2,6 +2,10 @@
 
 ## 현재 상태
 
+[v0.663](docs/design/rm-rwlock-positive-destruction-v0663.md): 관측상 pending2였던 같은 RW-lock2개의 실제 파괴를 확인했고 고정 바이너리의 inline free 경계 차이를 검증했다. 원래 OS 원문·기본20 bytecode·중앙 회계 보존·관련904 수집/실행/통과/new79·전체0다. 제품657/Ready4/Unknown180·Credit/예약 유지·전체 GPU 반환/정산·첫 배포판은 미완료다. 다음은 반복 lock 진단이 아니라 같은 실제 user GPU/필수 target 반환 증거/기존 중앙 비영 정산·다중노드·P2/P3/RC다.
+
+이하 v0.662 이하는 이력이다.
+
 [v0.662](docs/design/rm-lock-call-provenance-v0662.md): 잔여40 bytes×2의 실제 `portSyncRwLockCreate→serverAllocClient` 생성 경로를 확인했다. 주소 비출력·기본16 bytecode 보존·관련825 수집/실행/통과/new80·전체0다. typed 파괴/전체 GPU 반환/정산은 미완료·제품657/Ready4/Unknown180·Credit/예약 보존이다. 다음 P1-O3/R2는 같은 block의 public lock 생성/파괴 양성 대조와 inline/누락/경쟁/재시작→같은 user GPU/기존 비영 정산/다중노드·P2/P3/RC다. 첫 배포판 미완료다.
 
 이하 v0.661 이하는 이력이다.
