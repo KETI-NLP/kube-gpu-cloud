@@ -34,6 +34,8 @@ def instructions(
     rm_error_sites_fd=None,
     rm_rw_link=None,
     rm_retirement=None,
+    rm_resource_generation=None,
+    rm_page_backings=None,
 ):
     check(all(type(v) is int and 0 <= v < 2**31 for v in (state_fd, threads_fd, objects_fd)))
     check(type(group_id) is int and 0 < group_id < 2**63)
@@ -144,8 +146,38 @@ def instructions(
             and state_fd not in rm_retirement
         )
     )
-    linked = rm_rw_link is not None or rm_retirement is not None
-    if rm_retirement is not None:
+    resource = rm_resource_generation is not None
+    check(
+        not resource
+        or type(rm_resource_generation) is tuple
+        and len(rm_resource_generation) == 3
+        and all(type(v) is int and 0 <= v < 2**31 for v in rm_resource_generation)
+        and len(set((state_fd, threads_fd, *rm_resource_generation))) == 5
+        and objects_fd == rm_resource_generation[1]
+        and rm
+        and sum((rm_system_pages, rm_dma, rm_dmabuf_import)) == 1
+        and not any((all_rm_blocks, rm_rwlock, rm_block_sizes, rm_block_callers))
+        and rm_rw_link is rm_retirement is rm_error_sites_fd is None
+    )
+    check(
+        rm_page_backings is None
+        or resource
+        and rm_dma
+        and type(rm_page_backings) is tuple
+        and len(rm_page_backings) == 2
+        and all(type(v) is int and 0 <= v < 2**31 for v in rm_page_backings)
+        and len(set((state_fd, threads_fd, *rm_resource_generation, *rm_page_backings))) == 7
+    )
+    check(not resource or not rm_dma or rm_page_backings is not None)
+    linked = rm_rw_link is not None or rm_retirement is not None or resource
+    generations = rm_retirement is not None or resource
+    if resource:
+        from gpu_platform_agent.runtime_rm_resource_program import resource_program
+
+        p = resource_program(
+            rm_resource_generation, rm_page_backings, kind, rm_dma, rm_dmabuf_import
+        )
+    elif rm_retirement is not None:
         from gpu_platform_agent.runtime_rm_retirement_program import retirement_program
 
         p = retirement_program(rm_retirement, rm_error_sites_fd, kind, objects_fd)
@@ -265,13 +297,15 @@ def instructions(
             p.address(2, -16)
             e(0x85, imm=1)
             b(0x15, "exit", dst=0, imm=0)
-            if rm_retirement is not None:
+            if generations:
                 p.begin_destroy()
             else:
                 e(0x79, dst=1, src=0, off=0)
                 fail(0x55, "unexpected_free_phase", dst=1, imm=1)
             if rm_dma:
                 # The same mapping must be unmapped on its ORIGINAL device/count.
+                if resource:
+                    p.dma_identity()
                 e(0x79, dst=1, src=0, off=8)
                 e(0x79, dst=2, src=6, off=0)
                 b(0x5D, "error", dst=1, src=2)
@@ -279,10 +313,12 @@ def instructions(
                 e(0x79, dst=2, src=6, off=8)
                 b(0x5D, "error", dst=1, src=2)
             # Latch the selected block before publishing its free entry.
-            if rm_retirement is None:
+            if not generations:
                 e(0x7A, dst=0, off=0, imm=2)
         frame = (
-            -48
+            -128
+            if resource
+            else -48
             if linked
             else -128
             if rm_block_callers
@@ -311,6 +347,8 @@ def instructions(
                 e(0xB7, dst=2, imm=8)
                 e(0x85, imm=113)  # only the public input/output *priv slot
                 b(0x55, "error", dst=0, imm=0)
+                if resource:
+                    p.backing_frame(frame)
         if rm_dmabuf_import:
             for offset in (16, 24):
                 e(0x7A, dst=10, off=frame + offset, imm=0)
@@ -347,7 +385,7 @@ def instructions(
         e(0x85, imm=2)
         fail(0x55, "thread_insert", dst=0, imm=0)
         p.increment(16 if create else 32)
-        if rm_retirement is not None and not create:
+        if generations and not create:
             p.extra_destroy_count(32)
     else:
         b(0x15, "exit", dst=9, imm=0)
@@ -381,7 +419,9 @@ def instructions(
             fail(0x35, "capture_limit", dst=1, imm=LIMIT)
             e(0x7B, dst=10, src=8, off=-16)
             value = (
-                -40
+                -32
+                if resource
+                else -40
                 if linked
                 else -128
                 if rm_block_callers
@@ -394,11 +434,11 @@ def instructions(
             e(0x7A, dst=10, off=value, imm=1)
             if linked:
                 p.link_value(value)
-            if rm_dma:
+            if rm_dma and not resource:
                 for source, destination in ((16, 8), (24, 16), (32, 24)):
                     e(0x79, dst=1, src=9, off=source)
                     e(0x7B, dst=10, src=1, off=value + destination)
-            if rm_dmabuf_import:
+            if rm_dmabuf_import and not resource:
                 for source, destination in ((16, 8), (24, 16)):
                     e(0x79, dst=1, src=9, off=source)
                     e(0x7B, dst=10, src=1, off=value + destination)
@@ -411,7 +451,7 @@ def instructions(
                 for offset in range(24, 96, 8):
                     e(0x79, dst=1, src=9, off=offset)
                     e(0x7B, dst=10, src=1, off=value + offset - 8)
-            if rm_retirement is not None:
+            if generations:
                 p.publish(value)
             else:
                 p.map(objects_fd)
@@ -430,7 +470,7 @@ def instructions(
             e(0x7B, dst=10, src=8, off=-16)
             p.map(objects_fd)
             p.address(2, -16)
-            if rm_retirement is not None:
+            if generations:
                 p.finish_destroy()
             elif typed:
                 e(0x85, imm=1)
@@ -444,7 +484,7 @@ def instructions(
             e(0x85, imm=14)
             e(0x7B, dst=7, src=0, off=56)  # metadata only, no object address
         p.increment(24 if create else 40)
-        if rm_retirement is not None and not create:
+        if generations and not create:
             p.extra_destroy_count(40)
         p.map(threads_fd)
         p.address(2, -8)
