@@ -22,9 +22,11 @@ from uuid import UUID
 
 PROFILE = "gpu-platform-runtime-link-mount/v1"
 FRESH_PROFILE = "gpu-platform-runtime-link-mount/v2"
+BOOT_PROFILE = "gpu-platform-runtime-link-mount/v3"
 PARENT = "/var/lib/gpu-platform"
 LEAF = "runtime-link-pins-v0412"
 FRESH_LEAF = "runtime-link-pins-v0415"
+BOOT_LEAF = "runtime-link-pins-boot-"
 PRIVATE = "original"
 POINT = PARENT + "/" + LEAF
 BPF_FS_MAGIC = 0xCAFE4A11
@@ -73,7 +75,7 @@ def directory_pin(value):
 
 def plan(value):
     shape(value, "profile scope host_init platform_parent_pin")
-    check(value["profile"] in {PROFILE, FRESH_PROFILE})
+    check(value["profile"] in {PROFILE, FRESH_PROFILE, BOOT_PROFILE})
     shape(value["scope"], "cluster_uid node_uid boot_id")
     for v in value["scope"].values():
         check(type(v) is str and str(UUID(v)) == v)
@@ -87,6 +89,19 @@ def plan(value):
     check(all(type(init[k]) is int and init[k] > 0 for k in ("user_namespace", "mount_namespace")))
     directory_pin(value["platform_parent_pin"])
     return copy.deepcopy(value)
+
+
+def output_leaf(value):
+    """Closed output, never caller-selected or randomized to retry Unknown.
+
+    A boot-specific name permits a NEW mount after actual host reboot while
+    retaining every old output. Within one boot, existing/partial names remain
+    consumed. This is not restoration of an old receipt or runtime authority.
+    """
+    value = plan(value)
+    if value["profile"] == BOOT_PROFILE:
+        return BOOT_LEAF + UUID(value["scope"]["boot_id"]).hex
+    return FRESH_LEAF if value["profile"] == FRESH_PROFILE else LEAF
 
 
 def pin(fd):
@@ -185,7 +200,11 @@ def _host_namespace(expected):
 
 
 def _mount_record(point=POINT):
-    check(point in {POINT, PARENT + "/" + FRESH_LEAF})
+    check(type(point) is str)
+    check(
+        point in {POINT, PARENT + "/" + FRESH_LEAF}
+        or re.fullmatch(re.escape(PARENT + "/" + BOOT_LEAF) + r"[a-f0-9]{32}", point) is not None
+    )
     matches = []
     with open("/proc/1/mountinfo") as stream:
         for raw in stream:
@@ -205,7 +224,7 @@ class OriginalRuntimeLinkMount:
     def __init__(self, value):
         self.plan = plan(value)
         self.pid, self.plan_sha256 = os.getpid(), digest(self.plan)
-        self.leaf = FRESH_LEAF if self.plan["profile"] == FRESH_PROFILE else LEAF
+        self.leaf = output_leaf(self.plan)
         self.point = PARENT + "/" + self.leaf
         self.attempted = False
         self.init_fds = set()
@@ -218,7 +237,7 @@ class OriginalRuntimeLinkMount:
 
     def _current(self):
         check(self.pid == os.getpid() and self.plan_sha256 == digest(self.plan))
-        check(self.leaf == (FRESH_LEAF if self.plan["profile"] == FRESH_PROFILE else LEAF))
+        check(self.leaf == output_leaf(self.plan))
         check(self.point == PARENT + "/" + self.leaf)
         _privileges()
         self._alive()

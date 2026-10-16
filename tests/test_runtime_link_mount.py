@@ -67,7 +67,7 @@ def local(tmp_path, monkeypatch):
             effects["restored"] += 1
 
     def mount(fd):
-        leaf = m.FRESH_LEAF if value["profile"] == m.FRESH_PROFILE else m.LEAF
+        leaf = m.output_leaf(value)
         assert test_pin(fd)["inode"] == os.stat(parent / leaf).st_ino
         effects["mounts"] += 1
 
