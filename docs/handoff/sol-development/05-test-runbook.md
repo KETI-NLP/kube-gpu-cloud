@@ -1,6 +1,12 @@
 # 05 — 개발·시험·빌드·증거 기록 실행 안내
 
-## v0.720 현재 — 실제 server dry-run·GET topology·종료 감사기 준비
+## v0.721 현재 — 전체 회귀 실제 종료·원문 독립 대조 완료
+
+[실제 명령·결과·수용 경계](../../design/corrected-candidate-full-closure-v0721.md). 같은 원래77364의 실제 exit0을 먼저 관측한 뒤 준비된 감사기에 해당0만 전달했다. 감사92547 exit0·worker8 실제 exit0·681파일 **21512수집/call/종료/통과·실패/오류/skip0**·raw JSONL/report/JUnit/collection ID·원래 파일 순서·source1713 전후SHA/보존45를 대조했다. 과거/관련/부분/진단 통과 합산·재시작·attach/신호·timeout/기대값 변경0이다. 종료된77364/감사 writer는 다시 실행하지 않는다.
+
+이번 문서 증분은 신규 pytest0·문서 검증 대상이다. 같은 source 후보718/native6/capsule2·기존5대상 server dry-run은 별도 증거이며 로컬 전수 통과를 실제 user GPU/whole inventory/fence/비영 중앙 정산·P2/P3로 승격하지 않는다. 다음은 같은 build 실제 전달/권한/core-hook 범위→실제P1·동일 설치P2·고정 범위P3/RC다. 제품690/수용694·697 철회·oldGap/Unknown180·역사적 원인 미확정을 보존한다.
+
+## v0.720 이력 — 실제 server dry-run·GET topology·종료 감사기 준비
 
 [실제 요청과 수용 경계](../../design/current-candidate-pilot-dryrun-v0720.md). GET metadata11184·storage topology·후보718 dry-run18383·독립 대조는 실제 exit0이다. 공식 설치자 CLI 호출 GET33/SELF_IDENTITY6/SERVER_DRY_RUN_ONLY5·현재 UID/current/CAS/전후 불변을 확인했다. actual persist/import/Pod 재시작/host/GPU/DB35/회계0이며 Secret 원문을 출력/저장하지 않았다. DB/archive 각WS1/Spark RW2·목표3/degraded 보존은 전체 data/HA/RPO·RTO 수용이 아니다.
 

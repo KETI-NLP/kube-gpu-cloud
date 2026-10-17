@@ -1,0 +1,580 @@
+{
+  "development_version": "v0.721",
+  "schema_version": 62,
+  "recorded_at": "2026-10-17T16:16:11.769830+00:00",
+  "implementation_commit": "4a640826592579ba98951df65166034a0fc5ffa2",
+  "fixed_source_commit": "5bdb28375728f9a0d23adef22404dd334d7c72f2",
+  "original_handle_terminal": {
+    "original_session": 77364,
+    "actual_coordinator_exit": 0,
+    "observed_at": "2026-10-17T16:15:36.385Z",
+    "observed_via_original_tool_handle": true
+  },
+  "independent_closure_audit": {
+    "source_commit": "5bdb28375728f9a0d23adef22404dd334d7c72f2",
+    "source_files_SHA_unchanged": 1713,
+    "frozen45_SHA_unchanged": true,
+    "observed_at": "2026-10-17T16:15:43.078932+00:00",
+    "original_session": 77364,
+    "actual_coordinator_exit": 0,
+    "files": 681,
+    "collected": 21512,
+    "called": 21512,
+    "closed": 21512,
+    "passed": 21512,
+    "partitions": [
+      {
+        "partition": "full-1",
+        "actual_exit": 0,
+        "collected": 2378,
+        "called": 2378,
+        "closed": 2378,
+        "passed": 2378,
+        "failure_details": []
+      },
+      {
+        "partition": "full-2",
+        "actual_exit": 0,
+        "collected": 2601,
+        "called": 2601,
+        "closed": 2601,
+        "passed": 2601,
+        "failure_details": []
+      },
+      {
+        "partition": "full-3",
+        "actual_exit": 0,
+        "collected": 2631,
+        "called": 2631,
+        "closed": 2631,
+        "passed": 2631,
+        "failure_details": []
+      },
+      {
+        "partition": "full-4",
+        "actual_exit": 0,
+        "collected": 2725,
+        "called": 2725,
+        "closed": 2725,
+        "passed": 2725,
+        "failure_details": []
+      },
+      {
+        "partition": "full-5",
+        "actual_exit": 0,
+        "collected": 2773,
+        "called": 2773,
+        "closed": 2773,
+        "passed": 2773,
+        "failure_details": []
+      },
+      {
+        "partition": "full-6",
+        "actual_exit": 0,
+        "collected": 2781,
+        "called": 2781,
+        "closed": 2781,
+        "passed": 2781,
+        "failure_details": []
+      },
+      {
+        "partition": "full-7",
+        "actual_exit": 0,
+        "collected": 3060,
+        "called": 3060,
+        "closed": 3060,
+        "passed": 3060,
+        "failure_details": []
+      },
+      {
+        "partition": "full-8",
+        "actual_exit": 0,
+        "collected": 2563,
+        "called": 2563,
+        "closed": 2563,
+        "passed": 2563,
+        "failure_details": []
+      }
+    ],
+    "raw_collection_progress_reports_JUnit_exact": true,
+    "original_file_order_preserved": true,
+    "prior_related_or_diagnostic_passes_adopted": 0,
+    "final_cohort_passed": true,
+    "live_cluster_DB35_GPU_or_accounting_access": false,
+    "historical_CRI_cause_proven": false,
+    "first_release_complete": false
+  },
+  "actual_auditor_session": 92547,
+  "actual_auditor_exit": 0,
+  "collected": 21512,
+  "called": 21512,
+  "closed": 21512,
+  "passed": 21512,
+  "failures": 0,
+  "errors": 0,
+  "skipped": 0,
+  "files": 681,
+  "workers_actual_exit0": 8,
+  "source1713_frozen45_preserved": true,
+  "test_restart_attach_signals_or_timeout_changes": 0,
+  "diagnostic_related_or_prior_source_passes_added": 0,
+  "local_fixture_evidence_not_live_GPU_or_accounting_authority": true,
+  "historical_Finish_Begin_CRI_exact_cause_proven": false,
+  "candidate_reference": "gpu-platform-pilot-runtime:local-v0718",
+  "candidate_config_id": "sha256:4671f91154d7af249897e5d52d13f912810c9e41a794e57d6b8f9cb37aa4c2c6",
+  "build_and_admission_pending_flags_are_preserved_historical_snapshots": true,
+  "actual_product_last_image": 690,
+  "actual_last_acceptance": 694,
+  "candidate697_withdrawn": true,
+  "candidate718_actual_delivery_installation_rollout": 0,
+  "new_production_TEST_changes": 0,
+  "first_release_complete": false,
+  "next": "After review and docs-only integration, compare same-build official delivery and core-hook scope with existing approvals/denials. Then actual same-user GPU, independent whole inventory/end/fence/FD-VMA, S1/raw/archive/headACK/current and existing nonzero central settlement, supported multinode, same-install P2 and bounded P3/RC. No repeat of completed OS/build/full regression merely for docs.",
+  "private_references": [
+    {
+      "path": "/tmp/gp718-candidate-contract.stCt5KtL/full-actual/collection/started.json",
+      "bytes": 160,
+      "sha256": "c16fdd9ceef40077015a8f4cd9e737269a81a27fff155e36676e2ba20ce74d64"
+    },
+    {
+      "path": "/tmp/gp718-candidate-contract.stCt5KtL/full-actual/collection/stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/tmp/gp718-candidate-contract.stCt5KtL/full-actual/collection/stdout",
+      "bytes": 23630733,
+      "sha256": "cfb4201427731062b26698115a05005678e2097c99fb02a49ea0cd49106a6ced"
+    },
+    {
+      "path": "/tmp/gp718-candidate-contract.stCt5KtL/full-actual/collection/terminal.json",
+      "bytes": 20,
+      "sha256": "8f0c1c520d4343f54805dcdaa74287fb690f4d610186020a9343b1407654bdbd"
+    },
+    {
+      "path": "/tmp/gp718-candidate-contract.stCt5KtL/full-actual/collection-nodeids.json",
+      "bytes": 23739276,
+      "sha256": "6beb5e82b58c32265751fd81ed8b1f7a9d32af40b7a83af6c61767036ee59423"
+    },
+    {
+      "path": "/tmp/gp718-candidate-contract.stCt5KtL/full-actual/context.json",
+      "bytes": 427,
+      "sha256": "f2fc7203191a869d9625c33e63fcbb28bfdeb5716cb4261fdbd6d4f6c2d536c2"
+    },
+    {
+      "path": "/tmp/gp718-candidate-contract.stCt5KtL/full-actual/full-1/full-1-events.jsonl",
+      "bytes": 1898012,
+      "sha256": "7ee56800f8493d1a1d8d5ca66873a8f665c67d8105ecf8dd0be3d2f4b85ed69e"
+    },
+    {
+      "path": "/tmp/gp718-candidate-contract.stCt5KtL/full-actual/full-1/full-1-progress.jsonl",
+      "bytes": 6213286,
+      "sha256": "f6a52716e5d93be5034f01c4cb645fbc9ae60a6ba2f9ad481d108399fc5e5658"
+    },
+    {
+      "path": "/tmp/gp718-candidate-contract.stCt5KtL/full-actual/full-1/full-1-reports.json",
+      "bytes": 8049581,
+      "sha256": "b4d7d4593095627db4c53b8400e0f0d1dd527f332a22848d0e63275af959a4fd"
+    },
+    {
+      "path": "/tmp/gp718-candidate-contract.stCt5KtL/full-actual/full-1/full-1.xml",
+      "bytes": 4070582,
+      "sha256": "97c8417df383708e49b6cc518dc409415854409eb086daecbb392835c8907fa6"
+    },
+    {
+      "path": "/tmp/gp718-candidate-contract.stCt5KtL/full-actual/full-1/result.json",
+      "bytes": 228,
+      "sha256": "62c8eac913b2d39247fe0e78f258f1cdca6cfac7085d57e8fb71478750a8d6ff"
+    },
+    {
+      "path": "/tmp/gp718-candidate-contract.stCt5KtL/full-actual/full-1/started.json",
+      "bytes": 4235,
+      "sha256": "d883218d4733dec086c6fa887b6ac5a66569d2573d5b70555a12555c7b5c4a5e"
+    },
+    {
+      "path": "/tmp/gp718-candidate-contract.stCt5KtL/full-actual/full-1/stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/tmp/gp718-candidate-contract.stCt5KtL/full-actual/full-1/stdout",
+      "bytes": 4142,
+      "sha256": "9f2d822581d834ed83202f42e9a050da3f7517a6e3adc96904eae5868ebbca8b"
+    },
+    {
+      "path": "/tmp/gp718-candidate-contract.stCt5KtL/full-actual/full-1/terminal.json",
+      "bytes": 20,
+      "sha256": "8f0c1c520d4343f54805dcdaa74287fb690f4d610186020a9343b1407654bdbd"
+    },
+    {
+      "path": "/tmp/gp718-candidate-contract.stCt5KtL/full-actual/full-2/full-2-events.jsonl",
+      "bytes": 472608,
+      "sha256": "6b736ee2988f4c65765cb1bdaf0733f557a20e0a7764fa966b948678e0ebd2c8"
+    },
+    {
+      "path": "/tmp/gp718-candidate-contract.stCt5KtL/full-actual/full-2/full-2-progress.jsonl",
+      "bytes": 1986002,
+      "sha256": "396143ef11a8335e74d6cc87e78063e16e02651ce8fb2d125ca6a6391e4ea7f2"
+    },
+    {
+      "path": "/tmp/gp718-candidate-contract.stCt5KtL/full-actual/full-2/full-2-reports.json",
+      "bytes": 2391095,
+      "sha256": "1e7ef0b9114698207e57d4b9572799c4cc9afcc784d0818cb524c7c27d812d13"
+    },
+    {
+      "path": "/tmp/gp718-candidate-contract.stCt5KtL/full-actual/full-2/full-2.xml",
+      "bytes": 1249262,
+      "sha256": "f78180aae95a135f7d32bfddc6c6e7fb17173eda2867a1a5a38e53d573b8d6dd"
+    },
+    {
+      "path": "/tmp/gp718-candidate-contract.stCt5KtL/full-actual/full-2/result.json",
+      "bytes": 228,
+      "sha256": "532beacc190bb2a656191e03784d19f71f330657b2d5d4263bd22d162bb2aedc"
+    },
+    {
+      "path": "/tmp/gp718-candidate-contract.stCt5KtL/full-actual/full-2/started.json",
+      "bytes": 4222,
+      "sha256": "cd26e02291dcee2d748298649590e71f374afb02613c6176a2539f9eabb68df9"
+    },
+    {
+      "path": "/tmp/gp718-candidate-contract.stCt5KtL/full-actual/full-2/stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/tmp/gp718-candidate-contract.stCt5KtL/full-actual/full-2/stdout",
+      "bytes": 4654,
+      "sha256": "7fb4c2bc80ce8320bc8f18885544d3ba6484386d2bd8be66c415ac8522c563fd"
+    },
+    {
+      "path": "/tmp/gp718-candidate-contract.stCt5KtL/full-actual/full-2/terminal.json",
+      "bytes": 20,
+      "sha256": "8f0c1c520d4343f54805dcdaa74287fb690f4d610186020a9343b1407654bdbd"
+    },
+    {
+      "path": "/tmp/gp718-candidate-contract.stCt5KtL/full-actual/full-3/full-3-events.jsonl",
+      "bytes": 504676,
+      "sha256": "fd38cbb03fee2756d285487d18bd7792b0cc044deae0c11c17428cc7d73afade"
+    },
+    {
+      "path": "/tmp/gp718-candidate-contract.stCt5KtL/full-actual/full-3/full-3-progress.jsonl",
+      "bytes": 2087846,
+      "sha256": "d1051af50ba0189de33e0f41af7e4a20778d08636610d2cfd8f47c3c3cad606d"
+    },
+    {
+      "path": "/tmp/gp718-candidate-contract.stCt5KtL/full-actual/full-3/full-3-reports.json",
+      "bytes": 2524227,
+      "sha256": "fdd7d14652f612c94f01a7566ce7caea212bd517915938b9a4df69af27c4e022"
+    },
+    {
+      "path": "/tmp/gp718-candidate-contract.stCt5KtL/full-actual/full-3/full-3.xml",
+      "bytes": 1314072,
+      "sha256": "a9799df2713743dc684e62d163ee8198d43ab067c5f2b7192aead3a226fa975d"
+    },
+    {
+      "path": "/tmp/gp718-candidate-contract.stCt5KtL/full-actual/full-3/result.json",
+      "bytes": 228,
+      "sha256": "d89cfbc74cf5a1c2a760f390f4ab116c15703491978e784b7e16086a1ff792ca"
+    },
+    {
+      "path": "/tmp/gp718-candidate-contract.stCt5KtL/full-actual/full-3/started.json",
+      "bytes": 4042,
+      "sha256": "bae9762741a0894786ab61e466fe2a2c08a52bfd2199ff111773a1d15ccfc288"
+    },
+    {
+      "path": "/tmp/gp718-candidate-contract.stCt5KtL/full-actual/full-3/stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/tmp/gp718-candidate-contract.stCt5KtL/full-actual/full-3/stdout",
+      "bytes": 3873,
+      "sha256": "946a0d87b5e8b8dd4da7dc0f925ea16eab885cc53c82ec9ac60f567dacbfec94"
+    },
+    {
+      "path": "/tmp/gp718-candidate-contract.stCt5KtL/full-actual/full-3/terminal.json",
+      "bytes": 20,
+      "sha256": "8f0c1c520d4343f54805dcdaa74287fb690f4d610186020a9343b1407654bdbd"
+    },
+    {
+      "path": "/tmp/gp718-candidate-contract.stCt5KtL/full-actual/full-4/full-4-events.jsonl",
+      "bytes": 1462837,
+      "sha256": "fc5d5839157aa46274be1a5e1671ec5453e0fef198ccab760d11a3ac58594d94"
+    },
+    {
+      "path": "/tmp/gp718-candidate-contract.stCt5KtL/full-actual/full-4/full-4-progress.jsonl",
+      "bytes": 4984913,
+      "sha256": "8ea38ffd6286b1deb5bdb7978da63453977c71c6c1dcd4ea0e75be549607545b"
+    },
+    {
+      "path": "/tmp/gp718-candidate-contract.stCt5KtL/full-actual/full-4/full-4-reports.json",
+      "bytes": 6377011,
+      "sha256": "46c89bf58d395a781ab413799a1dd5e5371e37bd9e3ccb5c322f08b185e472e2"
+    },
+    {
+      "path": "/tmp/gp718-candidate-contract.stCt5KtL/full-actual/full-4/full-4.xml",
+      "bytes": 3241650,
+      "sha256": "f7d1958a9d0a2861a509ccd293837567bd574b722fc3e234e79b9e9f0d97aa67"
+    },
+    {
+      "path": "/tmp/gp718-candidate-contract.stCt5KtL/full-actual/full-4/result.json",
+      "bytes": 228,
+      "sha256": "b688dab69f57ad93b6eec7a7bc8d308d2e2712a7a93e451fad873d21a6d0d862"
+    },
+    {
+      "path": "/tmp/gp718-candidate-contract.stCt5KtL/full-actual/full-4/started.json",
+      "bytes": 4075,
+      "sha256": "ebada2ef69fe32b71e1bb263df29c88c3d89ccae91d1dd0d7ea85b90a1fff465"
+    },
+    {
+      "path": "/tmp/gp718-candidate-contract.stCt5KtL/full-actual/full-4/stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/tmp/gp718-candidate-contract.stCt5KtL/full-actual/full-4/stdout",
+      "bytes": 4271,
+      "sha256": "b95b455937e5f79f1c02bb2e7caa39e959c0e5ad87d5e35ed71efd8dc2ead898"
+    },
+    {
+      "path": "/tmp/gp718-candidate-contract.stCt5KtL/full-actual/full-4/terminal.json",
+      "bytes": 20,
+      "sha256": "8f0c1c520d4343f54805dcdaa74287fb690f4d610186020a9343b1407654bdbd"
+    },
+    {
+      "path": "/tmp/gp718-candidate-contract.stCt5KtL/full-actual/full-5/full-5-events.jsonl",
+      "bytes": 404080,
+      "sha256": "f5c2a7fa3fe1ba4283b07ddaf40f42727c94f89fcd4f83d6f4ca69fea615e86b"
+    },
+    {
+      "path": "/tmp/gp718-candidate-contract.stCt5KtL/full-actual/full-5/full-5-progress.jsonl",
+      "bytes": 1819670,
+      "sha256": "9e31f8e0b76d30f754f4d9622b38f41d6d00c3cf7b442fcef5c5f669bae70498"
+    },
+    {
+      "path": "/tmp/gp718-candidate-contract.stCt5KtL/full-actual/full-5/full-5-reports.json",
+      "bytes": 2151763,
+      "sha256": "4b1abbdc4325771f7d2614285da613712ee91e83b424eb219ffc1b35a3e1d868"
+    },
+    {
+      "path": "/tmp/gp718-candidate-contract.stCt5KtL/full-actual/full-5/full-5.xml",
+      "bytes": 1134533,
+      "sha256": "090e22d954a7acbdd30f2de2e9f141de39f0dbace52514a105af83c6160ad9b5"
+    },
+    {
+      "path": "/tmp/gp718-candidate-contract.stCt5KtL/full-actual/full-5/result.json",
+      "bytes": 228,
+      "sha256": "459c9e08b3dbe35f7a38652c2fdf8a55c23444d6d49ec3ac753afb5d8c8791de"
+    },
+    {
+      "path": "/tmp/gp718-candidate-contract.stCt5KtL/full-actual/full-5/started.json",
+      "bytes": 4229,
+      "sha256": "612327092dabe9cdd9f2d768322024fe84fb6aba998c18d99be36bf0340135ac"
+    },
+    {
+      "path": "/tmp/gp718-candidate-contract.stCt5KtL/full-actual/full-5/stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/tmp/gp718-candidate-contract.stCt5KtL/full-actual/full-5/stdout",
+      "bytes": 4033,
+      "sha256": "a04a2b40dbe205d790c7a1781d60548d06c4ffe962d0677f8bef21d6fbaa7ba1"
+    },
+    {
+      "path": "/tmp/gp718-candidate-contract.stCt5KtL/full-actual/full-5/terminal.json",
+      "bytes": 20,
+      "sha256": "8f0c1c520d4343f54805dcdaa74287fb690f4d610186020a9343b1407654bdbd"
+    },
+    {
+      "path": "/tmp/gp718-candidate-contract.stCt5KtL/full-actual/full-6/full-6-events.jsonl",
+      "bytes": 1786964,
+      "sha256": "28464919458458262e65a399f1f730c7da631bbbabecb9e116bc52b4a984872b"
+    },
+    {
+      "path": "/tmp/gp718-candidate-contract.stCt5KtL/full-actual/full-6/full-6-progress.jsonl",
+      "bytes": 5968814,
+      "sha256": "0c3861b4c5ccbf4487e7ca8f29002c932a5247c9e1ffebb30763e754e60e2d93"
+    },
+    {
+      "path": "/tmp/gp718-candidate-contract.stCt5KtL/full-actual/full-6/full-6-reports.json",
+      "bytes": 7683583,
+      "sha256": "6d73f067895bb8738d97ba26824a7754bd609c0097b3d765829ce766696bc7dd"
+    },
+    {
+      "path": "/tmp/gp718-candidate-contract.stCt5KtL/full-actual/full-6/full-6.xml",
+      "bytes": 3896503,
+      "sha256": "0f3ffc0ca7c4f7bcae07106385eb559d860a7fc788c19695ccab190be2e6a03f"
+    },
+    {
+      "path": "/tmp/gp718-candidate-contract.stCt5KtL/full-actual/full-6/result.json",
+      "bytes": 228,
+      "sha256": "02a8ae0872f483a0e36243db5ff1f813b5ab9868b5597b3e37243983402d96d0"
+    },
+    {
+      "path": "/tmp/gp718-candidate-contract.stCt5KtL/full-actual/full-6/started.json",
+      "bytes": 4163,
+      "sha256": "3ea7c4830b17fb8acdefc2b53c8a4b175ea697fa45186673c2e26154f151ae66"
+    },
+    {
+      "path": "/tmp/gp718-candidate-contract.stCt5KtL/full-actual/full-6/stderr",
+      "bytes": 1062,
+      "sha256": "81244a8019707c4e13df458b31ce6a18e82669563dc411cf93ed345f699be69d"
+    },
+    {
+      "path": "/tmp/gp718-candidate-contract.stCt5KtL/full-actual/full-6/stdout",
+      "bytes": 4033,
+      "sha256": "b0098a79623240bcdf52266542ccfb87efb8c694a3fa8b5bea1ff05d12ee3101"
+    },
+    {
+      "path": "/tmp/gp718-candidate-contract.stCt5KtL/full-actual/full-6/terminal.json",
+      "bytes": 20,
+      "sha256": "8f0c1c520d4343f54805dcdaa74287fb690f4d610186020a9343b1407654bdbd"
+    },
+    {
+      "path": "/tmp/gp718-candidate-contract.stCt5KtL/full-actual/full-7/full-7-events.jsonl",
+      "bytes": 17295393,
+      "sha256": "cb7256c1df30ba798d11a104db3dab2bf6171b7af8596d12f79e2fcf3afdb3b4"
+    },
+    {
+      "path": "/tmp/gp718-candidate-contract.stCt5KtL/full-actual/full-7/full-7-progress.jsonl",
+      "bytes": 52557537,
+      "sha256": "fa5ebf14eaf003ea8bc90a29e78244d7c369dea36fc4aa48cfd8e93f1b982cc9"
+    },
+    {
+      "path": "/tmp/gp718-candidate-contract.stCt5KtL/full-actual/full-7/full-7-reports.json",
+      "bytes": 69773481,
+      "sha256": "a3b040952bd1f1c8fd39b9d3e8af35a47a338c1f9ca6bd31ac791ff79a8fdd6e"
+    },
+    {
+      "path": "/tmp/gp718-candidate-contract.stCt5KtL/full-actual/full-7/full-7.xml",
+      "bytes": 34945781,
+      "sha256": "7ae87b035f085d3d6381dd2dc95f1fa6503f4fdd20dbe0f25710ea6f7a4114f0"
+    },
+    {
+      "path": "/tmp/gp718-candidate-contract.stCt5KtL/full-actual/full-7/result.json",
+      "bytes": 228,
+      "sha256": "0e2791499e547a27fcf5a773bb6db348bd82c06e3233bdc3c8edbbcfbd988f20"
+    },
+    {
+      "path": "/tmp/gp718-candidate-contract.stCt5KtL/full-actual/full-7/started.json",
+      "bytes": 4051,
+      "sha256": "52e3b0ebe465cfe9d340b6602910cc13e17314b0546a298d195a784c3d3464db"
+    },
+    {
+      "path": "/tmp/gp718-candidate-contract.stCt5KtL/full-actual/full-7/stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/tmp/gp718-candidate-contract.stCt5KtL/full-actual/full-7/stdout",
+      "bytes": 4353,
+      "sha256": "66f0e6c50947a3cc782f0866af5151e32dd4d3ff497f08fd5830c0d0b025a963"
+    },
+    {
+      "path": "/tmp/gp718-candidate-contract.stCt5KtL/full-actual/full-7/terminal.json",
+      "bytes": 20,
+      "sha256": "8f0c1c520d4343f54805dcdaa74287fb690f4d610186020a9343b1407654bdbd"
+    },
+    {
+      "path": "/tmp/gp718-candidate-contract.stCt5KtL/full-actual/full-8/full-8-events.jsonl",
+      "bytes": 495528,
+      "sha256": "19804270dd41a820a45a594b2ee2e846bac5edf7c2fea48368522b028470566b"
+    },
+    {
+      "path": "/tmp/gp718-candidate-contract.stCt5KtL/full-actual/full-8/full-8-progress.jsonl",
+      "bytes": 2045674,
+      "sha256": "83cdf2f31fe3c362f7584af70eb5cae7eae98559ba0f4a10c929cff5a9b8ed14"
+    },
+    {
+      "path": "/tmp/gp718-candidate-contract.stCt5KtL/full-actual/full-8/full-8-reports.json",
+      "bytes": 2474675,
+      "sha256": "71328c255cc6ebf6c7200dae0852eec311dc83cb31d4de6ebdd6cb798050d265"
+    },
+    {
+      "path": "/tmp/gp718-candidate-contract.stCt5KtL/full-actual/full-8/full-8.xml",
+      "bytes": 1289411,
+      "sha256": "83c3d8f87c589ee16ae2fc1a22320cd27ab0980da06b5480b0ad57ed1fee1dad"
+    },
+    {
+      "path": "/tmp/gp718-candidate-contract.stCt5KtL/full-actual/full-8/result.json",
+      "bytes": 228,
+      "sha256": "9262d9d1fdac81c787e749318d981b8e8d348058bb79f3143834fdd024253787"
+    },
+    {
+      "path": "/tmp/gp718-candidate-contract.stCt5KtL/full-actual/full-8/started.json",
+      "bytes": 4313,
+      "sha256": "a24a44ec91bd26861ab71b966b2d4df2f4acd0b03aff1854ab23309aca82bc65"
+    },
+    {
+      "path": "/tmp/gp718-candidate-contract.stCt5KtL/full-actual/full-8/stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/tmp/gp718-candidate-contract.stCt5KtL/full-actual/full-8/stdout",
+      "bytes": 3793,
+      "sha256": "3074244c63d8932628bbbb9ecd64a3f22c5c6bc4e61f14ef8f9a6ebdf33cff04"
+    },
+    {
+      "path": "/tmp/gp718-candidate-contract.stCt5KtL/full-actual/full-8/terminal.json",
+      "bytes": 20,
+      "sha256": "8f0c1c520d4343f54805dcdaa74287fb690f4d610186020a9343b1407654bdbd"
+    },
+    {
+      "path": "/tmp/gp718-candidate-contract.stCt5KtL/full-actual/result.json",
+      "bytes": 2658,
+      "sha256": "faae15a5741751c9224f0a543d77c5c4ba730f219efacda02c5449792168df63"
+    },
+    {
+      "path": "/tmp/gp718-candidate-contract.stCt5KtL/full-actual/shards.json",
+      "bytes": 32512,
+      "sha256": "c634749e667d55fc57a7d3f37f00670f94b6d241b69ae38b368c768158ba5f10"
+    },
+    {
+      "path": "/tmp/gp718-candidate-contract.stCt5KtL/full-actual/source-after.json",
+      "bytes": 212073,
+      "sha256": "034faba745bf33642372a051850a2f8c9ed6963e79bdbb94aba83037cdd6b43f"
+    },
+    {
+      "path": "/tmp/gp718-candidate-contract.stCt5KtL/full-actual/source-before.json",
+      "bytes": 212073,
+      "sha256": "034faba745bf33642372a051850a2f8c9ed6963e79bdbb94aba83037cdd6b43f"
+    },
+    {
+      "path": "/tmp/gp718-candidate-contract.stCt5KtL/run-full.py",
+      "bytes": 9320,
+      "sha256": "e552c32191078c542704a0eba2bc25dde20866be4ed39cb42612efea09315e65"
+    },
+    {
+      "path": "/tmp/gp719-fixed-candidate.9BxQ6JMe/audit-whole-closure.py",
+      "bytes": 6922,
+      "sha256": "cf354195004568971e96b84086d1da6d74112a01dbe9428711ab6144463d41df"
+    },
+    {
+      "path": "/tmp/gp719-fixed-candidate.9BxQ6JMe/whole-closure-audit.json",
+      "bytes": 2156,
+      "sha256": "68a9995a5b9babac407317ad03136aa427f1972f3761e6625bac8a7b96dc5711"
+    },
+    {
+      "path": "/tmp/gp719-fixed-candidate.9BxQ6JMe/whole77364-terminal-receipt.json",
+      "bytes": 154,
+      "sha256": "af645ec771a24af401059c56149cbd0a57acae7a991f41d9ef1e64e7eccd8372"
+    },
+    {
+      "path": "/tmp/gp721-closed-regression.te8OCMDZ/make-closure-evidence.py",
+      "bytes": 3805,
+      "sha256": "8ab363ca6649f695945b1d965052d1a52ac46343f7fd8bd90f200a89833acff2"
+    },
+    {
+      "path": "/tmp/gp719-fixed-candidate.9BxQ6JMe/worktree/docs/evidence/fixed-source-offline-candidate-v0719-2026-10-17.json",
+      "bytes": 42862,
+      "sha256": "c26c5c78c233750e8c3907fd898aa038d35103191b33b1184130193b705835bc"
+    },
+    {
+      "path": "/tmp/gp719-fixed-candidate.9BxQ6JMe/worktree/docs/evidence/current-candidate-pilot-dryrun-v0720-2026-10-17.json",
+      "bytes": 22034,
+      "sha256": "1fabf925cefc6fa70d0604d109167632be6a4c47f19cba4fbfabe35e0bd47c8a"
+    }
+  ]
+}

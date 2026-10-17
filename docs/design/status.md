@@ -1,4 +1,12 @@
-# v0.720 현재 — 같은 후보718 실제 server dry-run·현재 복제 대조
+# v0.721 현재 — 후보718 고정 소스 전체 회귀 수용
+
+[실제 종료·독립 대조·다음 개발/시험](corrected-candidate-full-closure-v0721.md). 원래 coordinator77364와 worker8개 모두 **실제 exit0**, 681파일 **21512수집/21512 call 실행/21512종료/21512통과·실패/오류/skip0**이다. 독립 감사92547 exit0·raw collection/JSONL/report/JUnit ID·원래 순서·source1713 전후SHA/보존45를 대조했다. 종료된77364는 다시 poll/재시작하지 않는다. 관련/진단/이전 소스 통과 가산0·이번 문서 증분 신규 pytest0이다.
+
+제품 소스5bdb283/구현4a64082/schema062와 같은 후보718·ARM/AMD native6/capsule2·기존5대상 server dry-run은 준비 완료다. 당시 pending 표시는 역사 snapshot으로 보존하고 이번 최종 기록으로 전수 대기만 종료한다. 실제 제품690/수용694·697 철회·새 전달/설치/rollout/GPU/정산0·과거 Finish/Begin/CRI 정확한 원인 미확정·oldGap/Unknown180·첫 배포판 미완료다.
+
+다음 **P1-O3/R2:** 같은 build 현재 환경·기존 실제 전달 승인/거절·core-hook 영향 범위→실제 user GPU/독립 allocation/end/fence/전체 inventory/host FD-VMA/S1/raw/archive/headACK/current·기존 중앙 비영 usage/release/원장/Credit·지원 다중노드/진척·ETA/중지/drain→동일 설치P2 공식 여정/복구→P3 고정 범위 장애·upgrade·backup/restore/RPO·RTO/runbook/RC다. 문서만을 위한 전수/OS/빌드 반복·거절 전달 재포장 우회·Unknown 해제0이다.
+
+# v0.720 이력 — 같은 후보718 실제 server dry-run·현재 복제 대조
 
 [실제 요청·원문·다음 시험](current-candidate-pilot-dryrun-v0720.md). 현재 namespace/node boot/Ready·원래 대상 UID를 재검사하고 기존 승인 Secret1/Deployment4에 후보718의 실제 server dry-run5건을 수행했다. 모두 exit0·전후 Secret data/RV와 Deployment spec/labels/UID/generation 불변이며 실제 persist/import/Pod 재시작/host/DB/GPU/정산0이다. Secret 원문은 메모리/stdin만·출력/파일/커밋0이다. self identity/admission 검증을 GET-only 또는 실제 배포 수용으로 표시하지 않는다.
 

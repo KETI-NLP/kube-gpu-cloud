@@ -2,7 +2,11 @@
 
 ## 현재 상태
 
-## v0.720 현재
+## v0.721 현재
+
+[보정 후보718의 전체 회귀 종료](docs/design/corrected-candidate-full-closure-v0721.md): 원래77364와 worker8개 모두 실제 exit0·681파일 **21512수집/실행/종료/통과·실패/오류/skip0**이다. raw collection/JSONL/report/JUnit·source1713/보존45 독립 대조·이전 통과 합산/전수 재시작0이다. 같은 source 후보718/native6/capsule2와 실제 dry-run5건은 준비 완료지만 제품690/수용694·새 배포/GPU/정산0·첫 배포판 미완료다. 다음은 같은 build의 실제 전달/권한·core-hook 범위 대조→실제P1 GPU/중앙 정산·다중노드→동일 설치P2/P3/RC다.
+
+## v0.720 이력
 
 [후보718 실제 server dry-run·현재 저장소](docs/design/current-candidate-pilot-dryrun-v0720.md): 기존 동일 UID의 Secret1/Deployment4 server dry-run5건 성공·전후 data/spec/UID/generation 불변이다. 실제 apply/import/Pod 재시작/host/GPU/정산0이며 제품은690이다. DB/archive는 각 WS1/Spark RW2·기존 desired3/degraded 유지로 단일 copy 회귀가 아니다. 생산/TEST·신규 pytest0·같은77364/21512건 최종 수용 대기·main 고정/문서 branch만 커밋·첫 배포판 미완료다.
 

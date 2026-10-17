@@ -1,6 +1,12 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
-## v0.720 현재 — 후보718 실제 admission 사전 검증·현재 topology
+## v0.721 현재 — 고정 source 전체 회귀 종료·실제 수용으로 전환
+
+[실제 결과·미완료 조건](../../design/corrected-candidate-full-closure-v0721.md). 같은77364/worker8 모두 actual exit0·681파일 **21512수집/call/종료/통과·실패/오류/skip0**이다. 독립 감사92547 exit0·raw/collection/JUnit/source1713/보존45 exact·이전/관련/진단 통과 가산·전수 재시작/timeout 변경0이다. 같은 source 후보718/native6/capsule2·기존5대상 dry-run은 준비 완료이나 제품690/수용694·새 배포/GPU/정산0·첫 배포판 미완료다.
+
+다음 **P1-O3/R2:** 현재 환경·같은 build 실제 전달 승인/거절/core-hook 영향 범위→실제 user GPU/독립 allocation/end/fence/전체 inventory/host FD-VMA/S1/raw/archive/headACK/current·기존 중앙 비영 정산·지원 다중노드/진척·ETA/중지/drain→동일 설치P2 공식 여정/복구→P3 고정 범위 장애/upgrade/backup·restore/RPO·RTO/runbook/RC다. 종료된77364 재poll/재시작·OS/빌드 반복·거절 전달 우회·oldGap/Unknown180 소급 해제0이다.
+
+## v0.720 이력 — 후보718 실제 admission 사전 검증·현재 topology
 
 [실제 검증·미완료 조건](../../design/current-candidate-pilot-dryrun-v0720.md). 같은 승인 Secret1/Deployment4 UID·현재 신원/boot를 고정해 실제 server dry-run5건 exit0·전후 불변을 확인했다. 실제 apply/import/Pod 재시작/GPU/정산0·Secret 원문 메모리만이다. 제품4/DB/OIDC Ready/restart0·DB/archive 각WS1/Spark RW2·기존 desired3/degraded는 유지한다. label만으로 복구/목표 변경·새 노드를 추가하지 않는다. 생산/TEST·새 pytest0·같은77364/21512건 최종 결과 대기·main 고정/문서 branch만 커밋이다.
 

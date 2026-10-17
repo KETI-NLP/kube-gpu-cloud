@@ -1,6 +1,10 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
-## v0.720 현재 — 현재 설치 경로와 복제 상태를 비영속으로 확인
+## v0.721 현재 — 고정 전수1회 종료·같은 준비물로 실제 수용 진행
+
+[실제 근거·다음 단계](corrected-candidate-full-closure-v0721.md). 같은77364/source5bdb283/21512건을 재시작하거나 timeout/조건을 바꾸지 않고 actual exit0·전건 통과로 마쳤다. worker8/raw/collection/JUnit/source1713/보존45 독립 감사도 exit0이다. reader 실제 종료 후 문서를 통합하며 문서만을 이유로 전수/OS/빌드를 반복하지 않는다. 같은 후보718/native6/capsule2·기존5대상 dry-run을 재사용하되 실제 전달 승인/거절/core-hook 영향 범위→실제P1 GPU/중앙 정산·다중노드→동일 설치P2/P3/RC는 별도 수용한다. 새 권위/회계기·거절 우회·Unknown 소급 해제0·제품690/수용694·첫 배포판 미완료다.
+
+## v0.720 이력 — 현재 설치 경로와 복제 상태를 비영속으로 확인
 
 [실제 근거·구분](current-candidate-pilot-dryrun-v0720.md). 같은77364/main source5bdb283을 유지하며 후보718의 기존 승인 Secret1/Deployment4 server dry-run5건과 현재 node/Pod/volume를 대조했다. 실제 apply·전달/host/GPU/정산 없이 전후 불변·WS1/Spark RW2를 확인했다. 기존 desired3/degraded만 보고 replica 복구/목표 변경·세 번째 노드를 추가하지 않으며 data/HA/RPO·RTO는 별도 수용이다. 생산/TEST·새 pytest0·reader 종료 전 main 통합/승격0이고 전수 최종 수용→실제P1/P2/P3 순서·현재 권한/CAS/중앙 회계를 유지한다. 거절 전달 재포장·OS/설치 반복·Unknown 우회0이다.
 
