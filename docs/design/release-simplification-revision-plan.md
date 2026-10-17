@@ -1,6 +1,10 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
-## v0.717 현재 — 일시적 읽기 오류 보정과 RPC 재실행 분리
+## v0.718 현재 — 후보/설치자 버전을 함께 고정해 전수 반복 축소
+
+[구현·검증 수준·다음 단계](corrected-candidate-contract-v0718.md). 보정 native를 새 후보로 묶기 전에 닫힌 설치자의718 literal과10개 기존 양성/거절 계약만 추가했다. 원래 현재 권한/CAS/불변 이력·non-release 보존/중앙 회계는 불변이다. 신규10건 red7실패→green10통과·정적13명령·최종 관련19파일782수집/call/종료/통과·원문/source 대조 완료다. 전체21512건은 수집만이다. 관련 검증·검토/커밋/통합 뒤 source 고정 전수1회와 같은 source 공식 offline 준비를 진행한다. 미승격 LOCAL 준비와 실제 승격/P1/P2/P3 수용은 구분하며 과거 통과 소급·정상 결과를 얻기 위한 무변경 전수 반복·OS/설치 반복·Unknown 우회0이다.
+
+## v0.717 이력 — 일시적 읽기 오류 보정과 RPC 재실행 분리
 
 [실제 근거·보정·검증](bounded-pidfd-eintr-v0717.md). 살아 있는 자기 pidfd의 실제 EINTR를 확인하고 부작용 없는 같은0-timeout syscall만 최대3회로 제한했다. 무한 재시도·RPC 재전송/재연결·lease/timeout 연장·current/신원/CAS/중앙 회계 완화는 없다. Go red6실패→green10통과·native664/race664·Python125·정적13명령 통과다. 초기 fixture VCS 오류는 source/TEST 변경 없이 도구 환경만 교정·원문 보존했다.
 

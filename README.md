@@ -2,7 +2,11 @@
 
 ## 현재 상태
 
-## v0.717 현재
+## v0.718 현재
+
+[같은 보정 후보·설치자 버전 계약](docs/design/corrected-candidate-contract-v0718.md): 닫힌 설치자에 정확한718 한 literal과10개 계약만 추가했다. 신규10건 red3통과/7실패→green10통과·관련19파일782수집/call/종료/통과·정적13명령 통과다. 전체681파일21512건은 수집만·새 전수 통과0이다. 후보718 이미지/native capsule은 아직 준비·승격·실제 설치하지 않았다. 같은 source의 전수와 공식 offline 준비 뒤 실제P1/P2/P3/RC가 남으며 첫 배포판 미완료다.
+
+## v0.717 이력
 
 [실제 pidfd EINTR·제한된 읽기 재검사](docs/design/bounded-pidfd-eintr-v0717.md): 자기 kernel probe EINTR8931회를 근거로 같은 held FD의 Poll(0)만 최대3회로 제한했다. Go red10중6실패→green10통과·native664/race664·Python 관련125·정적13명령 통과다. 신원/current·RPC/timeout/회계 경계는 유지한다. 이전 source1712 전수는21502실행/종료·21501통과/1실패로 실제 종료·대조했고 source1713에는 가산하지 않는다. 수정 source 전체21502건은 수집만이며 정확한 과거 원인·실제P1/P2/P3 수용은 남는다. 첫 배포판 미완료다.
 

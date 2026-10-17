@@ -1,6 +1,12 @@
 # 05 — 개발·시험·빌드·증거 기록 실행 안내
 
-## v0.717 현재 — 자기 pidfd 실제 인터럽트·보정 red/green·최종 회귀
+## v0.718 현재 — 같은 후보718 설치자 계약·고정 전수 준비
+
+[명령·수집/실행 구분·다음 시험](../../design/corrected-candidate-contract-v0718.md). 새10조건은 변경 전3통과/7실패→후10통과이고 정적13명령/mypy680 exit0이다. 관련19파일 **782수집/782 call/782종료/782통과·실패/오류/skip0·actual exit0**·collection/raw JSONL/report/JUnit/source1713 전후SHA 대조 완료다. 전체681파일21512건은 수집만·새 전수 실행/통과0이다. native 입력38/패키지756/이전 wheel7은 동일하며 v717 Go664/별도race664를 이번 실행에 가산하지 않는다. offline 사전 대조는 build0/실제 효과0이며 사전 검증기 키 표기 오류는 원본 보존 후 기대 경로만 보정·pytest 집계0이다.
+
+다음은 최종 관련 원문 대조·검토/커밋/통합 뒤 같은 source 고정 전수1회·미승격 공식 offline 후보/native 준비다. 전수 실제 종료 전 승격하지 않는다. 이어 실제P1 GPU/독립 증거/비영 중앙 정산·다중노드와 동일 설치P2/P3/RC를 수용한다. 원래10765/40805 종료·실패는 보존·재시작/소급 통과0이다.
+
+## v0.717 이력 — 자기 pidfd 실제 인터럽트·보정 red/green·최종 회귀
 
 [명령·원문·범위](../../design/bounded-pidfd-eintr-v0717.md). 새 자기 process/thread만 SIGURG를 사용한10초 probe actual exit0·EINTR8931·다른 오류0·마지막 same pidfd alive다. 원래 pytest/pilot에 신호/attach0이다. Go 조건9+상위1의 red10 run/4통과/6실패→green10통과·전체 native664/race664(각130상위/하위 포함)·Python 관련5파일125수집/call/종료/통과·raw/JUnit/source exact다. Go10패키지 중2fixture에는 TEST가 없어 통과로 세지 않는다. 정적13명령/mypy680 통과·source1713/기존1711/보존45 불변이다.
 
