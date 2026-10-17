@@ -1,6 +1,10 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
-## v0.711 현재 — LOCAL CPU 준비만 병행·승격 조건 유지
+## v0.712 현재 — 같은 전수 종료·동일 source offline ARM 준비
+
+[실제 종료·증거·다음 단계](fixed-source-regression-arm-v0712.md). 같은44636/source4e970bb를 재시작/변경하지 않고 681파일21492수집/실행/종료/통과·실패/오류/skip0·실제 exit0으로 마쳤다. 독립 raw collection/report/JUnit/source1712 대조 후에만 기존 공식 ARM native3/v6 capsule·payload756/의존31을 빌드/로컬 검증했다. 생산/TEST 코드·회계·권한 불변·실제 배포/GPU/정산0이다. 다음은 같은 build 공식 설치자·현재 환경/권한/영향·남은 전달/core hook 범위 검토→실제P1/P2/P3/RC다. 과거 거절 우회·OS/기존 설치 반복·선택 기능 확장·Unknown 해제0·첫 배포판 미완료다.
+
+## v0.711 이력 — LOCAL CPU 준비만 병행·승격 조건 유지
 
 [실제 결과·순서 변경 범위](fixed-source-cpu-staging-v0711.md). 같은44636/main source4e970bb를 보존하고 독립 LOCAL CPU 준비만 전수 종료 전에 병행했다. 새 미승격 staging image의 설치756·import39/CLI27/의존31/pip check·기존 이미지7개 보존을 확인했다. 전수 종료 대조·공식 후보 승격·ARM native/capsule·실제 설치/배포 순서는 유지한다. 별도 문서 branch만 검토/커밋·전수 종료 전 main 통합0·실제GPU/회계효과0이다. 다음은 같은 전수 최종 대조→동일 source 공식 후보→실제P1/P2/P3/RC이며 기능/수용 조건 확장·재설치·Unknown 우회0이다.
 

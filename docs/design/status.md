@@ -1,4 +1,12 @@
-# v0.711 현재 — 고정 소스 LOCAL CPU 이미지 준비
+# v0.712 현재 — 고정 source 전수 종료·동일 ARM offline 준비
+
+[실제 종료·독립 대조·배포물·다음 작업](fixed-source-regression-arm-v0712.md). 원래 coordinator44636이 **실제 exit0**, 8개 worker도 exit0으로 종료했다. 681파일 **21492수집/21492 call 실행/21492종료/21492통과·실패0/오류0/skip0**이며 raw 수집/JSONL/report/JUnit·source1712 전후SHA/보존45를 독립 대조했다. 종료된44636은 다시 poll/재시작하지 않는다. 과거/관련/진단 통과 가산0·원래 CRI line194 원인 미확정은 유지한다.
+
+전수 수용 후 같은 source4e970bb의 ARM containerd/shim/frontend3개를 offline 빌드하고 새 v6 capsule/로컬 unpack의 manifest+파일45/총46·payload756·잠금 의존31/native38·upstream1409를 대조했다. v711 CPU image/설치756/import39/CLI27/의존31/pip check는 같은 소스의 별도 증거다. 이번 문서 증분은 신규 case0·제품 구현 불변이며 실제 ARM 실행/host 설치/원격 전달/rollout/GPU/정산0이다.
+
+다음 **P1-O3/R2:** 같은 build 공식 offline 배포물/설치자·현재 환경/권한/영향·남은 전달/core hook 범위 검토→같은 실제 user GPU/독립 allocation·end·fence/전체 inventory/host FD-VMA/S1/raw/archive/headACK/current·기존 중앙 비영 정산/지원 다중노드→동일 설치P2/P3/RC다. 제품690/수용694·후보697 철회·oldGap/Unknown180 보존·첫 배포판 미완료다. 과거 전달 거절을 우회하거나 OS/기존 설치를 반복하지 않는다.
+
+# v0.711 이력 — 고정 소스 LOCAL CPU 이미지 준비
 
 [변경·실제 검증·다음 작업](fixed-source-cpu-staging-v0711.md). 같은 source4e970bb의 새 미승격 staging image에서 wheel7/설치 payload756·import39·CLI27 실행·잠금 의존31/pip check를 확인했다. network none/RO/비특권/host mount0이며 기존 이미지7개·main/source1712·진행 중 전수는 불변이다. CPU 준비만 병행하고 전수 최종 수용/후보 승격/실제 배포 순서는 유지한다.
 

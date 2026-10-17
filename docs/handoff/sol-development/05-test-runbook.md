@@ -1,6 +1,12 @@
 # 05 — 개발·시험·빌드·증거 기록 실행 안내
 
-## v0.711 현재 — 소스 불변 CPU 패키징 실제 검증
+## v0.712 현재 — 전수 실제 종료·동일 ARM build/capsule 대조
+
+[원문·감사·실제 범위](../../design/fixed-source-regression-arm-v0712.md). 원래44636의 실제 exit0 후 독립 감사에 관측된 exit0을 전달했다. 681파일21492수집/call/종료/통과·8worker exit0·실패/오류/skip0이며 raw collection/JSONL/report/JUnit ID/각 phase/결과·source1712 전후SHA/원래 파일 순서를 대조했다. 기존 TEST UUID display canonicalizer만 집합 대조에 사용·원문/결과 변경0이다. 과거 관련/진단 통과 가산0이며 종료된44636은 다시 poll/재시작하지 않는다.
+
+전수 대조 통과 뒤 기존 SHA 고정 overlay/build/capsule 절차로 새 ARM ELF3를 offline cross-build·header/SHA 대조했다. 로컬 stage의 capsule manifest+파일45/총46·source payload756·dependency31·native38·lock export·upstream1409 전후SHA를 확인했다. ARM 실행/host 설치/원격 전송/실제GPU·정산0이다. 다음은 같은 build 공식 설치자·현재 환경/권한/영향 검토→실제P1/P2/P3다. 원래 CRI 실패 원인 미확정·oldGap/Unknown은 보존한다.
+
+## v0.711 이력 — 소스 불변 CPU 패키징 실제 검증
 
 [명령·원문·범위와 경고](../../design/fixed-source-cpu-staging-v0711.md). 기존 Containerfile/manifest/`verify_release_install.py --runtime-image-id`를 사용했다. exact base0350/config/layer를 대조한 로컬 Unix Docker에서 network none/pull false로 새 staging 태그만 빌드했고 CPU는 RO/cap-drop ALL/no-new-privileges/uid10001/host mount0이다. 실제 source/wheel/설치 payload756·import39·CLI27·의존31/pip check, tar/config/압축 SHA·기존 이미지7개와 source1712 전후를 확인했다. 기존 base ARG 기본값 경고1개는 보존·실제 exit0이다.
 

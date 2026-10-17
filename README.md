@@ -2,7 +2,11 @@
 
 ## 현재 상태
 
-## v0.711 현재
+## v0.712 현재
+
+[고정 source 전수·ARM offline 준비](docs/design/fixed-source-regression-arm-v0712.md): 같은44636이 실제 exit0으로 종료했다. 681파일21492수집/실행/종료/통과·실패/오류/skip0이며 raw collection/report/JUnit/source1712 SHA를 독립 대조했다. 이어 동일 source의 ARM native3/v6 capsule·payload756/의존31을 로컬 검증했다. 실제 배포/GPU/정산은 아니며 제품690/수용694·후보697 철회·첫 배포판 미완료다. 다음은 같은 build의 공식 설치자·영향 범위 검토→실제P1 GPU/독립 증거/중앙 정산→동일 설치P2/P3다.
+
+## v0.711 이력
 
 [같은 source CPU 이미지 준비·남은 수용](docs/design/fixed-source-cpu-staging-v0711.md): 새 미승격 로컬 image에서 wheel7/설치 payload756·import39·CLI27 실행·의존31/pip check를 확인했다. 기존 이미지7개와 main/source1712를 보존했고 실제 배포/GPU/정산0이다. 같은21492건 전수 종료 대조→공식 후보/native/ARM/설치자→실제P1/P2/P3는 남아 있다. 전수 종료 전 main 통합/후보 승격0이다.
 

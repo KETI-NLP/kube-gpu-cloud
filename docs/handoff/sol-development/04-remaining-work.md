@@ -1,6 +1,12 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
-## v0.711 현재 — LOCAL CPU 준비 완료·전수 수용 대기
+## v0.712 현재 — 고정 전수 수용·ARM offline 준비 완료
+
+[실제 종료/산출물·남은 조건](../../design/fixed-source-regression-arm-v0712.md). 같은44636은 실제 exit0으로 종료했고 681파일21492수집/call/종료/통과·실패/오류/skip0이다. 원문 수집/report/JUnit/source1712를 독립 대조했다. 이어 같은 source ARM native3/v6 capsule·파일45+manifest/총46·payload756/의존31/native38·upstream1409를 확인했다. 실제 ARM 실행/원격 전달/host 설치/배포/GPU/정산은 아니다. 종료된44636은 다시 poll/재시작하지 않는다.
+
+다음 **P1-O3/R2:** 같은 build 공식 offline 설치자·현재 환경/권한/영향 및 남은 전달/core hook 범위 검토→같은 실제 user GPU/독립 allocation·end·fence/전체 inventory/host FD-VMA/S1/raw/archive/headACK/current·기존 중앙 비영 정산/지원 다중노드·진척/ETA·중지/drain→동일 설치P2/P3/RC다. 과거 거절 우회·완료한 OS/기존 설치 반복0·제품690/수용694·후보697 철회·oldGap/Unknown180·원래 CRI 원인 미확정·첫 배포판 미완료를 유지한다.
+
+## v0.711 이력 — LOCAL CPU 준비 완료·전수 수용 대기
 
 [완료한 준비·조건·다음 시험](../../design/fixed-source-cpu-staging-v0711.md). source4e970bb의 미승격 staging image에서 설치 payload756·import39·CLI27·의존31/pip check를 실제 검증했고 기존 이미지7개·main/source1712를 보존했다. 전수와 병행한 LOCAL 준비이며 신규 pytest/원격 전달/실제 배포/GPU/정산0이다.
 
