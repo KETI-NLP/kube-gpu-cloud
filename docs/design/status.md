@@ -1,4 +1,12 @@
-# v0.707 현재 — 분리 작업트리 CRI stdio 시험 보정
+# v0.708 현재 — current 검사 중 caller 취소 경계 보정
+
+[재현·구현·검증·다음 작업](metadata-current-cancellation-v0708.md). 같은 peer의 current 검사 도중 context가 취소돼도 metadata/ACK가 수용되거나 query가 전송되는 세 결함을 결정적으로 재현했다. 기존 current 직후 context 재검사 네 곳만 보정했고 deadline·전송 횟수·소비 latch·native drain·권한·회계는 유지한다. EINTR 추측 보정은 하지 않았으며 과거 CRI line194 원인은 여전히 미확정이다.
+
+신규 Go5건은 수정 전2통과/3실패→수정 후5통과다. 최종 Go 관련3패키지 **384 run/종료/통과**, 별도 race384통과, Python 관련7파일 **123수집/call/종료/통과**·실패/오류/skip0을 대조했다. 서로 가산하지 않는다. source1712 전후SHA·기존1709개 불변, Python 전체21492건은 **수집만·전수 실행/통과0**이다.
+
+다음 **CI/P1-O3:** 전체 Go 모듈 조회가 요구한 참조/checksum 정합화를 선택 버전 보존 하에 검증하고 readonly 전체 Go 시험→고정 소스 Python 전수1회다. readonly `tidy -diff`만으로 차이를 확인했고 go.mod/go.sum 변경·전체 Go 시험 실행0이다. 이후 새 공식 후보·실제P1 GPU/독립 증거/중앙 비영 정산/다중노드→동일 설치P2/P3/RC다. 제품690/수용694·후보697 철회·새 배포/GPU/정산0·Unknown/oldGap 보존·첫 배포판 미완료다.
+
+# v0.707 이력 — 분리 작업트리 CRI stdio 시험 보정
 
 [변경·실제 검증·다음 작업](cri-test-interpreter-v0707.md). TEST subprocess의 저장소 `.venv` 경로 고정을 실제 실행 인터프리터로 바꿨다. `.venv` 없는 별도 작업트리에서 수정 전1실패/후1통과, 최종 관련2파일 **128수집/128실행/128통과**다. 생산/fixture/CLIENT·제한 시간·권한·회계는 불변이며 source1711 중 다른1710개 SHA를 보존했다. 전체681파일21492건은 **수집만·새 전수 실행/통과0**, 신규 case0이다.
 

@@ -1,6 +1,12 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
-## v0.707 현재 — CRI stdio 환경 보정, 원래 실패 미해결
+## v0.708 현재 — 취소 경계 결함 보정·모듈 그래프 잔여
+
+[실제 계약·검증](../../design/metadata-current-cancellation-v0708.md). current 검사 도중 취소되는 세 결정적 결함을 보정했다. 신규Go5건 red3실패/green5통과·관련Go384/race384·Python7파일123건 통과는 별도 집계다. source1712 중 기존1709개 불변·Python 전체21492건은 수집만이다. deadline·전송 재시도·native drain·현재 권한/CAS·원래 중앙 회계는 변경하지 않았다.
+
+다음 **CI/P1-O3:** readonly diff에 드러난 Go 전체 모듈 참조/checksum 정합화를 현재 선택 버전과 대조해 최소 보정→readonly 전체 Go 시험→고정 소스 Python 전수1회다. go.mod/go.sum은 이번 변경0이며 관련384건은 전체 Go 통과가 아니다. 과거 CRI line194 원인 미확정/실패 원문을 유지하고 긴 재현을 반복하지 않는다. 이후 새 공식 offline 후보/설치자·실제 사용자GPU/독립 증거/중앙 비영 정산/다중노드·진척/ETA/중지/drain·동일 설치P2/P3/RC를 완료해야 한다. 첫 배포판 미완료·제품690/수용694·후보697 철회·oldGap/Unknown180 보존이다.
+
+## v0.707 이력 — CRI stdio 환경 보정, 원래 실패 미해결
 
 [계약·128건 실제 관련 검증·다음 개발/시험](../../design/cri-test-interpreter-v0707.md). TEST 한 함수의 `.venv` 경로 고정을 실제 실행 인터프리터로 보정했다. 관련2파일128수집/실행/통과·신규0이며 전체21492건은 수집만이다. 생산/fixture/CLIENT·deadline·현재 권한·회계 변경0이다.
 

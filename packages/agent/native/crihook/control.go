@@ -67,7 +67,7 @@ func (c *OriginalControl) exchange(ctx context.Context, operation, state string)
 	if ctx == nil || ctx.Err() != nil || c.closed || c.current == nil || c.connection == nil {
 		return rejected
 	}
-	if c.current() != nil {
+	if c.current() != nil || ctx.Err() != nil {
 		return rejected
 	}
 	if setControlDeadline(c.connection, ctx) != nil {
@@ -92,7 +92,7 @@ func (c *OriginalControl) exchange(ctx context.Context, operation, state string)
 	if response["profile"] != ControlProfile || response["sequence"] != float64(sequence) || response["operation"] != operation || response["state"] != state || response["request_sha256"] != hex.EncodeToString(hash[:]) {
 		return rejected
 	}
-	if ctx.Err() != nil || c.current() != nil {
+	if ctx.Err() != nil || c.current() != nil || ctx.Err() != nil {
 		return rejected
 	}
 	return nil

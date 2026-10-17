@@ -34,7 +34,7 @@ func originalMetadataDeadline(ctx context.Context, now time.Time) time.Time {
 // installer-connected peer. Current brackets I/O. No reconnect, grant, native
 // cancellation or accounting. Owner MUST serialize exchanges on the connection.
 func ExchangeOriginal(ctx context.Context, connection *net.UnixConn, query map[string]interface{}, limit int, current func() error) (map[string]interface{}, error) {
-	if ctx == nil || ctx.Err() != nil || connection == nil || current == nil || limit <= 0 || limit > 65536 || current() != nil {
+	if ctx == nil || ctx.Err() != nil || connection == nil || current == nil || limit <= 0 || limit > 65536 || current() != nil || ctx.Err() != nil {
 		return nil, rejected
 	}
 	raw, err := canonical(query)
@@ -47,7 +47,7 @@ func ExchangeOriginal(ctx context.Context, connection *net.UnixConn, query map[s
 		return nil, rejected
 	}
 	response, err := receiveCanonical(connection, limit)
-	if err != nil || ctx.Err() != nil || current() != nil {
+	if err != nil || ctx.Err() != nil || current() != nil || ctx.Err() != nil {
 		return nil, rejected
 	}
 	return response, nil

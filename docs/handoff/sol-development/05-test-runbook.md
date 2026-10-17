@@ -1,6 +1,12 @@
 # 05 — 개발·시험·빌드·증거 기록 실행 안내
 
-## v0.707 현재 — 분리 작업트리 stdio subprocess
+## v0.708 현재 — current 중 취소와 수신 FD 계약
+
+[검증과 원문](../../design/metadata-current-cancellation-v0708.md). 신규 Go5건은 원래 코드에서3실패/2통과, context 재검사 보정 후5통과다. 고정 source1712의 Go3패키지384단위/하위 항목 run/종료/통과와 별도 race384를 합산하지 않는다. Python7파일123수집/call/종료/통과·raw collection/report/JUnit 및 전후SHA를 대조했다. 기존1709개 소스 불변·새 Python case0이며 전체21492건은 수집만이다. 신규5는 Go384에 포함하며 Python 통과에 가산하지 않는다.
+
+전체 Go `./...`는 모듈 그래프 정리를 요구해 미실행이다. readonly `go mod tidy -diff` actual exit1은 비어 있지 않은 차이이지 전체 시험 결과가 아니다. go.mod/go.sum/uv.lock 변경0을 대조했다. 다음 그래프 정합화 후 readonly 전체 Go 시험과 고정 소스 Python 전수1회를 수행한다. 현재 관련 통과를 과거 CRI line194 원인 해결·실제 GPU/정산 수용으로 표시하지 않는다.
+
+## v0.707 이력 — 분리 작업트리 stdio subprocess
 
 [고정 소스 실제 검증](../../design/cri-test-interpreter-v0707.md). CRI stdio 시험의 subprocess는 pytest를 실행한 `sys.executable`을 사용한다. 저장소 `.venv`를 새로 만들거나 활성 실행에 symlink를 추가하지 않는다. `.venv` 없는 새 작업트리의 수정 전1실패/후1통과·관련2파일128수집/실행/통과·전체21492수집만을 구분한다. 관련 raw collection/report/JUnit과 source1711 전후SHA를 확인했으며 신규 case0·다른1710개 소스 불변이다.
 
