@@ -21,6 +21,10 @@
 
 GET-only 조회에서 같은 cluster/node UID·boot와 두 노드 Ready, 기존 제품 image690의 네 Pod Ready/restart0을 확인했다. 개발 sandbox의 DNS socket 거절을 클러스터 장애로 해석하지 않는다. 이 조회는 실제 사용자 API 여정·GPU 할당/종료/fence/전체 inventory·물리 반환·비영 정산 수용이 아니다. 마지막 제품 수용694와 후보697 철회 상태를 유지하며 새 배포0이다.
 
-원본629의39파일 순서 재현/session48746은 작성 시점 실행 중이며 위 환경 오류1을 별도 보존한다. 실제 종료·목표 launch-owner의 factory/Finish 기록을 대조하기 전에는 순서 재현 통과나 원래 CRI 원인 해결을 선언하지 않는다. 이미 실행 중인 작업트리에 `.venv`를 뒤늦게 추가하거나 재시작하지 않는다. 이 TEST 보정은 원래 line194 오류의 해결 증거가 아니다.
+원본629의39파일 순서 재현/session48746은 [독립 종료 대조](../evidence/cri-ordered-prefix-closure-2026-10-17.json)를 완료했다. **1160수집/call/종료·1159통과/환경 오류1·오류/skip0**, pytest exit1이다. raw collection/report/JUnit·원래 순서·source1710 전후SHA를 대조했다. 마지막 module에서 목표 CRI 시험 다음에 wire escaping 시험이 있어, 실행기의 `collected[-1]` 가정은 잘못됐다. 실행기 AssertionError/exit1과 실제 pytest 환경 실패1을 분리하며 두 실패로 가산하지 않는다. 이미 종료된48746은 다시 poll/재시작하지 않는다.
 
-다음 **CI/P1-O3:** 같은 순서 재현의 실제 목표 결과·종료를 확인하고 CRI 원인을 보정한다. 이어 고정 보정 소스 전수→새 공식 offline 후보/설치자 검토→같은 실제 사용자 GPU의 독립 allocation/end/fence/전체 inventory/host FD-VMA·S1/raw/archive/headACK/current→기존 중앙 비영 정산/지원 다중노드·진척/ETA·중지/drain→동일 설치P2/P3/RC다. 부분 통과로 후보를 승격하거나 과거 Unknown을 해제하지 않는다.
+목표 CRI 시험은 call 약7.95초에서 실제 통과했고 원래 factory 반환/node/bound와 Finish를 확인했다. 원전수의 실패 call 약7.45초와 시간만 비교해 timeout이라고 단정할 수 없다. 원본 작업트리에 `.venv`를 뒤늦게 추가하지 않았고 이 환경 실패는 현재 보정 소스로 소급 통과 처리하지 않는다. 이 TEST 보정과 목표 시험의 별도 정상 결과 모두 원래 line194 원인의 해결 증거가 아니다.
+
+후속은 새 `/tmp` Go 진단 복사본에서 정상 경로의 로그 I/O를 제거하고 실패 단계만 기록하는 고정8회 관측이었다. 세 native 복사 파일에만 진단을 넣고 원래 helper/생산 소스·검사·제한 시간은 유지했다. 모두 원래 양성 시험 정상·native 오류 로그0이며 source1711 전후SHA가 같다. harness 종료0을 제품 회귀8통과로 채택하지 않는다. 실제 EINTR/timeout/peer/factory 실패의 원인은 여전히 미확정이며 진단 복사본을 배포하지 않는다.
+
+다음 **CI/P1-O3:** 같은 원래 peer의 메시지 수신 중단·deadline/current/FD 정리 경로를 분리 재현하고 CRI 원인을 보정한다. [Go의 EINTR 주의사항](https://go.dev/doc/go1.14#runtime)과 고정 Go1.25의 표준 수신 구현은 조사 근거이지 이번 실제 EINTR 발생의 증거가 아니다. 원인을 정하기 전에 이를 추측으로 보정하거나 긴 순서/전수를 반복하지 않는다. 이어 고정 보정 소스 전수→새 공식 offline 후보/설치자 검토→같은 실제 사용자 GPU의 독립 allocation/end/fence/전체 inventory/host FD-VMA·S1/raw/archive/headACK/current→기존 중앙 비영 정산/지원 다중노드·진척/ETA·중지/drain→동일 설치P2/P3/RC다. 부분 통과로 후보를 승격하거나 과거 Unknown을 해제하지 않는다.

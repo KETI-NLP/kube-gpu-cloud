@@ -2,7 +2,9 @@
 
 ## v0.707 현재 — 분리 작업트리 stdio subprocess
 
-[고정 소스 실제 검증](../../design/cri-test-interpreter-v0707.md). CRI stdio 시험의 subprocess는 pytest를 실행한 `sys.executable`을 사용한다. 저장소 `.venv`를 새로 만들거나 활성 실행에 symlink를 추가하지 않는다. `.venv` 없는 새 작업트리의 수정 전1실패/후1통과·관련2파일128수집/실행/통과·전체21492수집만을 구분한다. 관련 raw collection/report/JUnit과 source1711 전후SHA를 확인했으며 신규 case0·다른1710개 소스 불변이다. 원본629 순서 재현48746의 환경 오류와 원래 CRI line194 실패는 별도 보존하고, 실제 종료와 factory/Finish 대조 전에는 원인 해결이나 전수 통과를 기록하지 않는다.
+[고정 소스 실제 검증](../../design/cri-test-interpreter-v0707.md). CRI stdio 시험의 subprocess는 pytest를 실행한 `sys.executable`을 사용한다. 저장소 `.venv`를 새로 만들거나 활성 실행에 symlink를 추가하지 않는다. `.venv` 없는 새 작업트리의 수정 전1실패/후1통과·관련2파일128수집/실행/통과·전체21492수집만을 구분한다. 관련 raw collection/report/JUnit과 source1711 전후SHA를 확인했으며 신규 case0·다른1710개 소스 불변이다.
+
+[원본629 순서 진단 종료](../../evidence/cri-ordered-prefix-closure-2026-10-17.json)는1160수집/call/종료·1159통과/환경 오류1·오류/skip0이다. 목표 CRI는 factory/Finish 정상이며 역사적 line194 실패는 미재현이다. 실행기의 잘못된 마지막 항목 가정과 pytest 결과를 분리하고 독립 raw collection/report/JUnit·source1710 전후SHA 대조를 수행했다. 종료된48746은 다시 poll/재시작하지 않는다. 실패만 로그하는 복사본 고정8회 관측은 원래 시험 모두 정상이며 제품 회귀 통과 가산0이다. 현재 source1711·생산/권한/회계·기존 실패 원문은 불변이다.
 
 ## v0.706 이력 — 원전수 실패2 보존·보정 main 통합
 

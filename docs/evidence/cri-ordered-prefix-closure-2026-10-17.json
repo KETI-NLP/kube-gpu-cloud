@@ -1,0 +1,373 @@
+{
+  "version": "v0.707 follow-up",
+  "schema": "062",
+  "current_source": "f09ba21765de0aa48d10e1e5aad702fd91181c6e",
+  "evidence_level": "Closed original-source ordered prefix and LOCAL diagnostic, not corrected-source full regression or actual GPU acceptance",
+  "ordered_prefix": {
+    "original_source": "62948bd",
+    "source_files": 1710,
+    "selected_files": 39,
+    "collected": 1160,
+    "called": 1160,
+    "closed": 1160,
+    "passed": 1159,
+    "failures": 1,
+    "errors": 0,
+    "skipped": 0,
+    "actual_pytest_exit": 1,
+    "actual_coordinator_exit": 1,
+    "failure_nodeids": [
+      "tests/test_runtime_cri.py::test_actual_elf_stdin_stdout_stderr_are_same_inherited_non_tty_channel"
+    ],
+    "target_phases": [
+      {
+        "nodeid": "tests/test_runtime_cri_launch_owner.py::test_installed_client_to_published_original_owner_and_factory",
+        "when": "setup",
+        "outcome": "passed",
+        "duration": 1.0352599062025547,
+        "wasxfail": null
+      },
+      {
+        "nodeid": "tests/test_runtime_cri_launch_owner.py::test_installed_client_to_published_original_owner_and_factory",
+        "when": "call",
+        "outcome": "passed",
+        "duration": 7.949555590748787,
+        "wasxfail": null
+      },
+      {
+        "nodeid": "tests/test_runtime_cri_launch_owner.py::test_installed_client_to_published_original_owner_and_factory",
+        "when": "teardown",
+        "outcome": "passed",
+        "duration": 0.07831496372818947,
+        "wasxfail": null
+      }
+    ],
+    "target_observations": [
+      {
+        "unix_ns": 1792228412374878688,
+        "diagnostic": {
+          "profile": "gpu-platform-runtime-cri-control-diagnostic/v1",
+          "failure": null,
+          "native_execution_granted": false,
+          "physical_release_verified": false,
+          "settlement_authorized": false
+        },
+        "active": 0,
+        "completed": 1,
+        "rejected": 0,
+        "first_started": true,
+        "first_node": true,
+        "first_bound": true,
+        "factory": [
+          {
+            "began_ns": 1792228407924540969,
+            "returned_original_node": true,
+            "ended_ns": 1792228410437029309
+          }
+        ]
+      }
+    ],
+    "original_ordered_collection_report_JUnit_exact": true,
+    "source1710_before_after_same": true,
+    "target_present_once_but_not_last": true,
+    "frozen_coordinator_last_case_assertion_is_wrong": true,
+    "coordinator_failure_not_added_to_test_failures": true,
+    "adopted_regression_passes": 0,
+    "historical_CRI_failure_resolved": false,
+    "production_changes": false,
+    "GPU_or_DB35": false
+  },
+  "failure_only_diagnostic": {
+    "actual_harness_exit": 0,
+    "observed": 8,
+    "underlying_original_outcomes": [
+      "original-test-passed",
+      "original-test-passed",
+      "original-test-passed",
+      "original-test-passed",
+      "original-test-passed",
+      "original-test-passed",
+      "original-test-passed",
+      "original-test-passed"
+    ],
+    "historical_assertion_matches": [],
+    "native_failure_log_bytes": {
+      "native-0.log": 0,
+      "native-1.log": 0,
+      "native-2.log": 0,
+      "native-3.log": 0,
+      "native-4.log": 0,
+      "native-5.log": 0,
+      "native-6.log": 0,
+      "native-7.log": 0
+    },
+    "source1711_before_after_same": true,
+    "failure_only_diagnostic": true,
+    "regression_passes_adopted": 0,
+    "historical_CRI_failure_resolved": false,
+    "product_or_cluster_or_GPU_or_DB35_changes": false
+  },
+  "preliminary_nonacceptance": "Precommit exact-data review rejected the uncommitted evidence draft because JavaScript JSON round-trip rounded three 64-bit nanosecond integers. The draft was corrected to the exact original integers before commit; original raw evidence/source/test outcomes were not modified. Initial review exited1 before writing its completion record.",
+  "main_source_files": 1711,
+  "main_source_changed": false,
+  "remaining": "Historical CRI line194 failure unproven; no EINTR/timeout/peer/factory cause established. Next isolate same-peer message-read interruption/deadline/current/FD handling before claiming a cause or changing authority.",
+  "corrected_source_whole_collected_from_previous_check": 21492,
+  "new_whole_executed": 0,
+  "new_whole_passed": 0,
+  "previous_passes_adopted": 0,
+  "production_or_cluster_or_GPU_or_DB35_changes": false,
+  "first_release_complete": false,
+  "final_review": {"paths": 6, "checks_passed": 3, "raw_64_bit_timestamps_exact": true, "production_source_unchanged": true},
+  "private_references": [
+    {
+      "path": "/tmp/gp-cri-interpreter.BjIdpYxB/review-prefix-docs.py",
+      "bytes": 6633,
+      "sha256": "88436718df3fff65d70edd66434e6a3065ab1f304343d48a8c916695441d989f"
+    },
+    {
+      "path": "/tmp/gp-cri-interpreter.BjIdpYxB/prefix-doc-review-result.json",
+      "bytes": 1170,
+      "sha256": "565fa1c36bc7eff0c7883efd5e7036089926c906248c49027735cf8d0774bb59"
+    },
+    {
+      "path": "/tmp/gp-cri-failure-only.970wgeaK/native/crihook/control.go",
+      "bytes": 4950,
+      "sha256": "d44f347847afe790c0ab95f21b03b1f641eeda34a8a1d5055b98ed39c5933432"
+    },
+    {
+      "path": "/tmp/gp-cri-failure-only.970wgeaK/native/installed/client_linux.go",
+      "bytes": 7652,
+      "sha256": "37c987a3e8be6be2eb71be817f683d96bb87d06393910761388da5188c2342d3"
+    },
+    {
+      "path": "/tmp/gp-cri-failure-only.970wgeaK/native/installed/record_linux.go",
+      "bytes": 10680,
+      "sha256": "77e05464e6078a12e3efcd6e47026dbaafd5bc68d96d59c187d9cdc3511e70f4"
+    },
+    {
+      "path": "/tmp/gp-cri-failure-only.970wgeaK/native-diagnostic-source.json",
+      "bytes": 7517,
+      "sha256": "d304948ce690b67c2adc370834588be33ea8345220035cefdc47b7a3a0d31e00"
+    },
+    {
+      "path": "/tmp/gp-cri-failure-only.970wgeaK/observation/attempt-00.json",
+      "bytes": 1858,
+      "sha256": "011f572d2ad80e613f0e5cebd148d61159e5e9e02098b42dcbbc3f492ae5b56f"
+    },
+    {
+      "path": "/tmp/gp-cri-failure-only.970wgeaK/observation/attempt-01.json",
+      "bytes": 1858,
+      "sha256": "bb9281df1e02b56e61eace8f2c8d2316922831fdaa707d5c6161362371b46afb"
+    },
+    {
+      "path": "/tmp/gp-cri-failure-only.970wgeaK/observation/attempt-02.json",
+      "bytes": 1857,
+      "sha256": "f2ff2a69ede5f8b8b99a4aadd1cd7345a37cfd78cf8b2960458975cabb8e8fd4"
+    },
+    {
+      "path": "/tmp/gp-cri-failure-only.970wgeaK/observation/attempt-03.json",
+      "bytes": 1856,
+      "sha256": "c61426d111f17ac80cf74a7fac950d58c3b5a2806a5681e7b9626478ef1da223"
+    },
+    {
+      "path": "/tmp/gp-cri-failure-only.970wgeaK/observation/attempt-04.json",
+      "bytes": 1857,
+      "sha256": "62aa3e1558c31dcba17bf069bad825b79af1e6c4c28530645a74ff9eb1dddb7a"
+    },
+    {
+      "path": "/tmp/gp-cri-failure-only.970wgeaK/observation/attempt-05.json",
+      "bytes": 1857,
+      "sha256": "3db056ad24d032fdc378cca4b2bc2481866f8d9512c412c386e7fe6b3f724650"
+    },
+    {
+      "path": "/tmp/gp-cri-failure-only.970wgeaK/observation/attempt-06.json",
+      "bytes": 1858,
+      "sha256": "0ec98ef944f2506c4d7085170aa713df1ccb63f5f771d433db922243fe28b8e7"
+    },
+    {
+      "path": "/tmp/gp-cri-failure-only.970wgeaK/observation/attempt-07.json",
+      "bytes": 1857,
+      "sha256": "0edc3594a0153c8a646e91ea5e29c6000d7333d0289de6966dbd6c13ba50f01f"
+    },
+    {
+      "path": "/tmp/gp-cri-failure-only.970wgeaK/observation/full-1-events.jsonl",
+      "bytes": 648,
+      "sha256": "4ef793390ca8506c8b074fd62930cd7820afd753e816ecf0b427757243e664d9"
+    },
+    {
+      "path": "/tmp/gp-cri-failure-only.970wgeaK/observation/full-1-progress.jsonl",
+      "bytes": 3635,
+      "sha256": "a5757b8705aa4203681d26f3c6203c3252797b8b8a5c076c3ce36cd57199adbe"
+    },
+    {
+      "path": "/tmp/gp-cri-failure-only.970wgeaK/observation/full-1-reports.json",
+      "bytes": 4186,
+      "sha256": "627025db6a5322ca590903f481066c4b47245c5047bcdfb38a5d0ff10f5f2a1a"
+    },
+    {
+      "path": "/tmp/gp-cri-failure-only.970wgeaK/observation/native-0.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/tmp/gp-cri-failure-only.970wgeaK/observation/native-1.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/tmp/gp-cri-failure-only.970wgeaK/observation/native-2.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/tmp/gp-cri-failure-only.970wgeaK/observation/native-3.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/tmp/gp-cri-failure-only.970wgeaK/observation/native-4.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/tmp/gp-cri-failure-only.970wgeaK/observation/native-5.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/tmp/gp-cri-failure-only.970wgeaK/observation/native-6.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/tmp/gp-cri-failure-only.970wgeaK/observation/native-7.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/tmp/gp-cri-failure-only.970wgeaK/observation/result.xml",
+      "bytes": 2302,
+      "sha256": "9151372f572860267cb6dbd9379cb0d165a8b23cba9bff61889628f767c8aee7"
+    },
+    {
+      "path": "/tmp/gp-cri-failure-only.970wgeaK/observation/started.json",
+      "bytes": 419,
+      "sha256": "643b8f71257323c394e4e8ad80c7e8b8ed22c617f1c175355f8ec17e7b3307b5"
+    },
+    {
+      "path": "/tmp/gp-cri-failure-only.970wgeaK/observation/stderr",
+      "bytes": 279,
+      "sha256": "fa509fcb3ff89add87a7b9922491bd3bc3b02a33f5b6a706b2617a6921409fc1"
+    },
+    {
+      "path": "/tmp/gp-cri-failure-only.970wgeaK/observation/stdout",
+      "bytes": 109,
+      "sha256": "76e711322e62944a164e794039a742f093e4db8e1c7e027145a7465ba88e51e9"
+    },
+    {
+      "path": "/tmp/gp-cri-failure-only.970wgeaK/observation/terminal.json",
+      "bytes": 20,
+      "sha256": "8f0c1c520d4343f54805dcdaa74287fb690f4d610186020a9343b1407654bdbd"
+    },
+    {
+      "path": "/tmp/gp-cri-failure-only.970wgeaK/result.json",
+      "bytes": 776,
+      "sha256": "00d192f44745f18934e06ce6e43f5029a5df32ec7d0d212e140044e620d2c167"
+    },
+    {
+      "path": "/tmp/gp-cri-failure-only.970wgeaK/run.py",
+      "bytes": 4211,
+      "sha256": "060ef99291d98a30d0d610f68040dade2d0c448c5fa76f9aafb3da702be3959d"
+    },
+    {
+      "path": "/tmp/gp-cri-failure-only.970wgeaK/source-after.json",
+      "bytes": 211811,
+      "sha256": "047e1b802d9b001bd4f26612c50ab6820c5a6389d38853b77b008c294b19f9e4"
+    },
+    {
+      "path": "/tmp/gp-cri-failure-only.970wgeaK/source-before.json",
+      "bytes": 211811,
+      "sha256": "047e1b802d9b001bd4f26612c50ab6820c5a6389d38853b77b008c294b19f9e4"
+    },
+    {
+      "path": "/tmp/gp-cri-failure-only.970wgeaK/test_observe.py",
+      "bytes": 6314,
+      "sha256": "5593aa5b4a02eefd2c98e2d2a51da55551b0a36bcfe435dd6dc3467f21332910"
+    },
+    {
+      "path": "/tmp/gp-cri-interpreter.BjIdpYxB/audit-prefix-closure.py",
+      "bytes": 5188,
+      "sha256": "b82a22807a1bc482d8f1f933530a1fb4a6dd3269630fe7d150a46d581eaea52b"
+    },
+    {
+      "path": "/tmp/gp-cri-interpreter.BjIdpYxB/prefix-closure/result.json",
+      "bytes": 2201,
+      "sha256": "a01db386b418f598ad792d96c2a7896481200f4c414a74e063f277f59dc5b084"
+    },
+    {
+      "path": "/tmp/gp-cri-interpreter.BjIdpYxB/prefix-closure/source-after.json",
+      "bytes": 211693,
+      "sha256": "43849518b1f5e7ba70ae9bda051445c7d3193582d2bfa73868ea0d9f3f186bd1"
+    },
+    {
+      "path": "/tmp/gp-cri-interpreter.BjIdpYxB/prefix-tool-terminal.json",
+      "bytes": 691,
+      "sha256": "42966064bee2ee31fb23e532efc2dddcdcc127a778d11f587da956326e084557"
+    },
+    {
+      "path": "/tmp/gp707-control-trace.96WFonBU/prefix-context/full-1/full-1-events.jsonl",
+      "bytes": 393562,
+      "sha256": "d4edb17e670005d2d4d27e32741c2709843ed91caddfe3ba5bb7f9f6dfa5a0cc"
+    },
+    {
+      "path": "/tmp/gp707-control-trace.96WFonBU/prefix-context/full-1/full-1-exceptions.jsonl",
+      "bytes": 3512,
+      "sha256": "2ddb7a9e77b31a18b9458af91920988607f730df2b1861f3fa617129303292dc"
+    },
+    {
+      "path": "/tmp/gp707-control-trace.96WFonBU/prefix-context/full-1/full-1-progress.jsonl",
+      "bytes": 1431198,
+      "sha256": "540aeb55c339cdca724ed962fa827efca0a9fc83670de3fafa09ff80d87bd563"
+    },
+    {
+      "path": "/tmp/gp707-control-trace.96WFonBU/prefix-context/full-1/full-1-reports.json",
+      "bytes": 1798222,
+      "sha256": "cfd61fd0ed1e939338c5a4c200064be2cf230e5a9baf239c970dc7d61e0b8b98"
+    },
+    {
+      "path": "/tmp/gp707-control-trace.96WFonBU/prefix-context/full-1/observation.json",
+      "bytes": 576,
+      "sha256": "80a12364a377c66b27dd09acc4be4727691461ad3710d935c2e2587f33908759"
+    },
+    {
+      "path": "/tmp/gp707-control-trace.96WFonBU/prefix-context/full-1/result.xml",
+      "bytes": 922151,
+      "sha256": "1b311141886f8a3c3b977a3014e2a46230f751d673ef99872721a94ff54a69cd"
+    },
+    {
+      "path": "/tmp/gp707-control-trace.96WFonBU/prefix-context/full-1/started.json",
+      "bytes": 1802,
+      "sha256": "981d0d659979712005160c93aba435b0cd5192f15166b7502ee37e6af063fadc"
+    },
+    {
+      "path": "/tmp/gp707-control-trace.96WFonBU/prefix-context/full-1/stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/tmp/gp707-control-trace.96WFonBU/prefix-context/full-1/stdout",
+      "bytes": 3862,
+      "sha256": "5678c0506cde8a12fe65aec6cd6aab983d6f42a68c23066632224957a07b32ae"
+    },
+    {
+      "path": "/tmp/gp707-control-trace.96WFonBU/prefix-context/full-1/terminal.json",
+      "bytes": 20,
+      "sha256": "953b9538e7e86b5237db3d2db46f7166ba7d2bfa599b53461f6440175b7783a1"
+    },
+    {
+      "path": "/tmp/gp707-control-trace.96WFonBU/prefix-context/source-before.json",
+      "bytes": 211693,
+      "sha256": "43849518b1f5e7ba70ae9bda051445c7d3193582d2bfa73868ea0d9f3f186bd1"
+    }
+  ]
+}
