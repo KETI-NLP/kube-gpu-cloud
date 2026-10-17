@@ -1,4 +1,10 @@
-# v0.710 현재 — 고정 소스 wheel7 LOCAL 준비·전수 대기
+# v0.711 현재 — 고정 소스 LOCAL CPU 이미지 준비
+
+[변경·실제 검증·다음 작업](fixed-source-cpu-staging-v0711.md). 같은 source4e970bb의 새 미승격 staging image에서 wheel7/설치 payload756·import39·CLI27 실행·잠금 의존31/pip check를 확인했다. network none/RO/비특권/host mount0이며 기존 이미지7개·main/source1712·진행 중 전수는 불변이다. CPU 준비만 병행하고 전수 최종 수용/후보 승격/실제 배포 순서는 유지한다.
+
+신규 pytest0·부분/과거 통과 가산0·전체21492건 최종 결과 대기다. 다음은 같은44636 실제 종료·모든 실패/raw collection/report/JUnit/source 대조→수용된 동일 source 공식 후보/native/ARM capsule/설치자→실제P1 GPU/독립 증거/중앙 비영 정산·다중노드→동일 설치P2/P3/RC다. 별도 문서 branch만 커밋·전수 종료 전 main 통합0·제품690/수용694·후보697 철회·oldGap/Unknown180/원래 CRI 원인 미확정·첫 배포판 미완료다.
+
+# v0.710 이력 — 고정 소스 wheel7 LOCAL 준비·전수 대기
 
 [빌드·원문 대조·미완료 조건](fixed-source-wheel-staging-v0710.md). 제품 source4e970bb/v709/schema062는 불변이다. 같은 전체 회귀44636을 유지한 채 순수 Python wheel7을 새 `/tmp`에 준비했고, 각 빌드 exit0·source↔wheel756파일 SHA·RECORD/메타데이터/의존 선언/CLI 진입점27개를 대조했다. 빌드 도구161·source1712 전후SHA 불변·생산/TEST 코드 변경0이다.
 

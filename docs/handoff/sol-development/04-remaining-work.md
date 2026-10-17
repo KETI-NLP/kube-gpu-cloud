@@ -1,6 +1,12 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
-## v0.710 현재 — wheel7 준비·같은 전수 대기
+## v0.711 현재 — LOCAL CPU 준비 완료·전수 수용 대기
+
+[완료한 준비·조건·다음 시험](../../design/fixed-source-cpu-staging-v0711.md). source4e970bb의 미승격 staging image에서 설치 payload756·import39·CLI27·의존31/pip check를 실제 검증했고 기존 이미지7개·main/source1712를 보존했다. 전수와 병행한 LOCAL 준비이며 신규 pytest/원격 전달/실제 배포/GPU/정산0이다.
+
+다음 **CI/P1-O3:** 같은44636/21492건 실제 종료·실패/raw collection/report/JUnit/source 대조→수용된 동일 source 공식 후보/native/ARM capsule·설치자→동일 실제 user GPU/독립 allocation·end·fence/전체 inventory/host FD-VMA/S1/raw/archive/headACK/current·기존 중앙 비영 정산/다중노드·진척/ETA·중지/drain→동일 설치P2/P3/RC다. 전수 종료 전 main 통합/후보 승격0·제품690/수용694·후보697 철회·oldGap/Unknown180 보존·첫 배포판 미완료다.
+
+## v0.710 이력 — wheel7 준비·같은 전수 대기
 
 [완료한 준비와 미완료 조건](../../design/fixed-source-wheel-staging-v0710.md). source4e970bb/1712파일을 바꾸지 않고 wheel7을 새 `/tmp`에 빌드했다. 실제 각 exit0·756개 source/wheel 파일·RECORD/metadata/의존 선언/진입점27개 대조·도구161 SHA 보존이다. 설치/import/CLI 실행/image/ARM/실제 pilot 수용은 아니며 신규 pytest0·부분 전수 통과 가산0이다.
 

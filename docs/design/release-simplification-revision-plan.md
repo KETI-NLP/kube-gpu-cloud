@@ -1,6 +1,10 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
-## v0.710 현재 — 같은 전수 유지·독립 wheel 준비
+## v0.711 현재 — LOCAL CPU 준비만 병행·승격 조건 유지
+
+[실제 결과·순서 변경 범위](fixed-source-cpu-staging-v0711.md). 같은44636/main source4e970bb를 보존하고 독립 LOCAL CPU 준비만 전수 종료 전에 병행했다. 새 미승격 staging image의 설치756·import39/CLI27/의존31/pip check·기존 이미지7개 보존을 확인했다. 전수 종료 대조·공식 후보 승격·ARM native/capsule·실제 설치/배포 순서는 유지한다. 별도 문서 branch만 검토/커밋·전수 종료 전 main 통합0·실제GPU/회계효과0이다. 다음은 같은 전수 최종 대조→동일 source 공식 후보→실제P1/P2/P3/RC이며 기능/수용 조건 확장·재설치·Unknown 우회0이다.
+
+## v0.710 이력 — 같은 전수 유지·독립 wheel 준비
 
 [실제 빌드·검증·미완료](fixed-source-wheel-staging-v0710.md). 같은44636 전수와 main source4e970bb를 유지한 채 순수 Python wheel7 준비만 새 `/tmp`에서 진행했다. source1712·도구161 SHA 보존과 source/wheel756파일·RECORD/metadata/진입점27개 대조를 완료했다. 생산/TEST 구현·의존 잠금·권한·회계 변경0이며 설치/image/ARM/GPU 수용이 아니다. 전수 실제 종료 전 기록 branch 통합/후보 승격은 하지 않는다. 다음은 동일 source 전수 원문 대조→새 공식 후보 실행·설치 검증→실제P1/P2/P3/RC이며 선택 기능·범위 확대·Unknown 우회는 추가하지 않는다.
 

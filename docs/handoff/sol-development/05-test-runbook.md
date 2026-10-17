@@ -1,6 +1,12 @@
 # 05 — 개발·시험·빌드·증거 기록 실행 안내
 
-## v0.710 현재 — 소스 불변 wheel 준비 대조
+## v0.711 현재 — 소스 불변 CPU 패키징 실제 검증
+
+[명령·원문·범위와 경고](../../design/fixed-source-cpu-staging-v0711.md). 기존 Containerfile/manifest/`verify_release_install.py --runtime-image-id`를 사용했다. exact base0350/config/layer를 대조한 로컬 Unix Docker에서 network none/pull false로 새 staging 태그만 빌드했고 CPU는 RO/cap-drop ALL/no-new-privileges/uid10001/host mount0이다. 실제 source/wheel/설치 payload756·import39·CLI27·의존31/pip check, tar/config/압축 SHA·기존 이미지7개와 source1712 전후를 확인했다. 기존 base ARG 기본값 경고1개는 보존·실제 exit0이다.
+
+신규 pytest0·부분/과거 통과 가산0이다. 같은44636 전수는 재시작/원래 process attach 없이 계속 확인하며 실제 종료 전 main HEAD/소스를 바꾸지 않는다. 다음은21492건 최종 원문/실패/source 대조→공식 후보/native/ARM/설치자→실제P1/P2/P3다. CPU 성공은 실제 GPU/독립 authority/정산·사용자 여정 수용이 아니다.
+
+## v0.710 이력 — 소스 불변 wheel 준비 대조
 
 [실제 명령/원문·범위](../../design/fixed-source-wheel-staging-v0710.md). 검토된 기존 hatchling 빌드 절차와 SHA 고정 도구161개를 재사용하고 source4e970bb/1712파일을 전후 대조했다. 일곱 wheel 빌드의 실제 exit0, 기존 `source_payload`의756파일↔ZIP SHA·RECORD SHA/길이·프로젝트 metadata/의존 선언/진입점27개를 확인했다. 이것은 CLI 실행27·설치/import39·pip check·image·ARM capsule 시험을 대신하지 않는다. 신규 pytest 수집/실행/통과0이며 이전/부분 전수 통과를 가산하지 않는다.
 

@@ -2,7 +2,11 @@
 
 ## 현재 상태
 
-## v0.710 현재
+## v0.711 현재
+
+[같은 source CPU 이미지 준비·남은 수용](docs/design/fixed-source-cpu-staging-v0711.md): 새 미승격 로컬 image에서 wheel7/설치 payload756·import39·CLI27 실행·의존31/pip check를 확인했다. 기존 이미지7개와 main/source1712를 보존했고 실제 배포/GPU/정산0이다. 같은21492건 전수 종료 대조→공식 후보/native/ARM/설치자→실제P1/P2/P3는 남아 있다. 전수 종료 전 main 통합/후보 승격0이다.
+
+## v0.710 이력
 
 [고정 source wheel7 준비·남은 수용](docs/design/fixed-source-wheel-staging-v0710.md): source4e970bb의 순수 Python wheel7 빌드와 source↔wheel756파일·metadata/RECORD·진입점27개를 대조했다. 설치·CLI 실행·image/ARM/실제 GPU 수용은 아니다. 같은21492건 전수는 최종 결과 대기 중이며 후보 승격/첫 배포판 완료는 선언하지 않는다.
 
