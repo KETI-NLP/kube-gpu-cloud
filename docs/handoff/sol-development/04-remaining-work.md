@@ -1,6 +1,12 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
-## v0.709 현재 — 모듈 그래프 보정·고정 전수 착수
+## v0.710 현재 — wheel7 준비·같은 전수 대기
+
+[완료한 준비와 미완료 조건](../../design/fixed-source-wheel-staging-v0710.md). source4e970bb/1712파일을 바꾸지 않고 wheel7을 새 `/tmp`에 빌드했다. 실제 각 exit0·756개 source/wheel 파일·RECORD/metadata/의존 선언/진입점27개 대조·도구161 SHA 보존이다. 설치/import/CLI 실행/image/ARM/실제 pilot 수용은 아니며 신규 pytest0·부분 전수 통과 가산0이다.
+
+다음 **CI/P1-O3:** 같은44636/21492건 전수의 실제 종료·원문/실패/source 대조→수용된 동일 source의 새 공식 후보 CPU 설치·import/CLI/의존·image/native/ARM capsule/설치자→실제 사용자GPU/독립 allocation·end·fence/전체 inventory/host FD-VMA/S1/raw/archive/headACK/current·기존 중앙 비영 정산·지원 다중노드/진척·ETA/중지/drain→동일 설치P2/P3/RC다. main 고정·준비 기록 별도 커밋·전수 종료 전 통합/승격0이며 제품690/수용694·후보697 철회·oldGap/Unknown180 보존·첫 배포판 미완료다.
+
+## v0.709 이력 — 모듈 그래프 보정·고정 전수 착수
 
 [계약·실제 LOCAL 검증](../../design/native-module-graph-v0709.md). 기존 require40개 버전·checksum236행을 보존하고 참조22개/hash37개를 보정했다. 원래 입력 완전 해석과 실제587패키지/57모듈 동일·생산/TEST 구현 변경0이다. native 전체10패키지 readonly 빌드/vet·Go654/별도race654, Python 관련10파일187건 통과다. 전체21492건은 수집만이며 과거 소스/초기 환경 실패의 통과를 가산하지 않는다.
 

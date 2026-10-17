@@ -2,7 +2,11 @@
 
 ## 현재 상태
 
-## v0.709 현재
+## v0.710 현재
+
+[고정 source wheel7 준비·남은 수용](docs/design/fixed-source-wheel-staging-v0710.md): source4e970bb의 순수 Python wheel7 빌드와 source↔wheel756파일·metadata/RECORD·진입점27개를 대조했다. 설치·CLI 실행·image/ARM/실제 GPU 수용은 아니다. 같은21492건 전수는 최종 결과 대기 중이며 후보 승격/첫 배포판 완료는 선언하지 않는다.
+
+## v0.709 이력
 
 [모듈 정합화·검증·남은 작업](docs/design/native-module-graph-v0709.md): native 전체10패키지 readonly 조회/빌드/vet·Go654건과 별도 race654건, Python 관련187건 통과다. 기존 require 버전·checksum을 보존하고 원래 해석된 실제 의존587패키지 동일성을 확인했다. 전체 Python21492건은 수집만이며 다음은 고정 소스 전수1회다. 실제P1/P2/P3 수용·첫 배포판은 미완료다.
 

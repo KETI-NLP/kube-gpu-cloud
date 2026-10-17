@@ -1,6 +1,12 @@
 # 05 — 개발·시험·빌드·증거 기록 실행 안내
 
-## v0.709 현재 — readonly native 전체 검증
+## v0.710 현재 — 소스 불변 wheel 준비 대조
+
+[실제 명령/원문·범위](../../design/fixed-source-wheel-staging-v0710.md). 검토된 기존 hatchling 빌드 절차와 SHA 고정 도구161개를 재사용하고 source4e970bb/1712파일을 전후 대조했다. 일곱 wheel 빌드의 실제 exit0, 기존 `source_payload`의756파일↔ZIP SHA·RECORD SHA/길이·프로젝트 metadata/의존 선언/진입점27개를 확인했다. 이것은 CLI 실행27·설치/import39·pip check·image·ARM capsule 시험을 대신하지 않는다. 신규 pytest 수집/실행/통과0이며 이전/부분 전수 통과를 가산하지 않는다.
+
+원래 전체 회귀44636은 같은 고정 main에서 계속 확인한다. 별도 문서 작업트리의 source1712도 동일하며 실제 종료 전 main HEAD 변경/재시작/후보 승격을 하지 않는다. 다음은 종료 결과·raw collection/report/JUnit/source 대조 뒤 동일 source 후보의 설치·실행 검증이다. 실제 GPU/authority/정산은 별도이며 첫 배포판 미완료다.
+
+## v0.709 이력 — readonly native 전체 검증
 
 [원문·명령·실제 집계](../../design/native-module-graph-v0709.md). native 모듈에서 offline `go list/build/vet -mod=readonly ./...`, `go test -json -mod=readonly -count=1 ./...` 및 별도 `-race`를 실행했다. 로컬 분리 작업트리의 잘못된 VCS 상위 탐색에는 `-buildvcs=false`만 명시하고 실제 commit/source SHA는 별도 고정한다. wire·deadline·정책·권한 검사를 끄지 않는다. 전체10패키지/129최상위 TEST·하위 포함654 run/종료/통과와 별도race654를 합산하지 않는다. Python 관련10파일187수집/call/종료/통과·collection/report/JUnit exact·source1712 전후SHA 일치다.
 

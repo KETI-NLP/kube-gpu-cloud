@@ -1,4 +1,12 @@
-# v0.709 현재 — native Go 전체 빌드·시험 정합화
+# v0.710 현재 — 고정 소스 wheel7 LOCAL 준비·전수 대기
+
+[빌드·원문 대조·미완료 조건](fixed-source-wheel-staging-v0710.md). 제품 source4e970bb/v709/schema062는 불변이다. 같은 전체 회귀44636을 유지한 채 순수 Python wheel7을 새 `/tmp`에 준비했고, 각 빌드 exit0·source↔wheel756파일 SHA·RECORD/메타데이터/의존 선언/CLI 진입점27개를 대조했다. 빌드 도구161·source1712 전후SHA 불변·생산/TEST 코드 변경0이다.
+
+이는 설치/import·CLI 실행·image/ARM capsule·실제 pilot 수용이 아니다. 신규 pytest 수집/실행/통과0·이전/부분 전수 통과 가산0이며 원래21492건의 최종 전수 수용은 대기 중이다. 회귀 중 main은 고정하고 준비 기록만 별도 작업트리에 커밋한다. 전수 실제 종료 전 통합/후보 승격은 하지 않는다.
+
+다음 **CI/P1-O3:** 같은 전수 실제 종료·원문/실패/source 대조→수용된 동일 source의 새 공식 offline 후보/CPU·import/CLI/의존/image/native/ARM capsule/설치자→실제P1 GPU·독립 증거·중앙 비영 정산·다중노드→동일 설치P2/P3/RC다. 제품690/수용694·후보697 철회·새 배포/GPU/정산0·oldGap/Unknown180 보존·첫 배포판 미완료다.
+
+# v0.709 이력 — native Go 전체 빌드·시험 정합화
 
 [변경·실제 검증·다음 작업](native-module-graph-v0709.md). go.mod의 누락 참조22개·checksum37개를 보정했다. 기존 require40개 버전/과거checksum236행·Go지시문을 보존하며 생산/TEST 구현 변경0이다. 초기 부분 그래프234→확장242와 간접 선택2개 차이를 숨기지 않고, 원래 입력을 완전 해석한 실제587패키지/57모듈과 수정본이 동일함을 확인했다.
 

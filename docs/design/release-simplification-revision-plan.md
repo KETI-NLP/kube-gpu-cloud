@@ -1,6 +1,10 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
-## v0.709 현재 — 기존 의존 입력 정합화와 고정 전수
+## v0.710 현재 — 같은 전수 유지·독립 wheel 준비
+
+[실제 빌드·검증·미완료](fixed-source-wheel-staging-v0710.md). 같은44636 전수와 main source4e970bb를 유지한 채 순수 Python wheel7 준비만 새 `/tmp`에서 진행했다. source1712·도구161 SHA 보존과 source/wheel756파일·RECORD/metadata/진입점27개 대조를 완료했다. 생산/TEST 구현·의존 잠금·권한·회계 변경0이며 설치/image/ARM/GPU 수용이 아니다. 전수 실제 종료 전 기록 branch 통합/후보 승격은 하지 않는다. 다음은 동일 source 전수 원문 대조→새 공식 후보 실행·설치 검증→실제P1/P2/P3/RC이며 선택 기능·범위 확대·Unknown 우회는 추가하지 않는다.
+
+## v0.709 이력 — 기존 의존 입력 정합화와 고정 전수
 
 [계약·실제 LOCAL 증거](native-module-graph-v0709.md). 누락된 Go 참조/checksum만 보정하고 기존 require 버전·과거checksum·생산/TEST 구현·중앙 회계를 보존했다. 부분 그래프 불변 가정 실패를 숨기지 않고 원래 완전 해석587패키지 동일성을 확인했다. 전체 native Go654/별도race654·Python 관련187건 통과이며 전체21492건은 수집만이다. 다음은 검토·커밋된 고정 source 전수1회→새 공식 후보·실제P1 GPU/독립 증거/비영 정산·다중노드→동일 설치P2/P3/RC다. 원래 CRI 원인 미확정/이력·Unknown을 보존하며 통과할 때까지 반복·OS 재설치·선택 기능 확장을 하지 않는다.
 
