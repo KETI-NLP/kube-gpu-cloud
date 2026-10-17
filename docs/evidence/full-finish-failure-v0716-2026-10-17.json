@@ -1,0 +1,352 @@
+{
+  "development_version": "0.716",
+  "schema": 62,
+  "baseline_commit": "5bbf899a6f0ed7ed06832e9ba3b4777f54af124f",
+  "documentation_parent": "e3a7c7cce946f878af1083ea6369b0ff6aa6a4c8",
+  "scope": "Observed ORIGINAL full-7 initial Finish failure; immutable raw prefix and separate diagnostic outcomes",
+  "original_failure": {
+    "observed_at": "2026-10-17T13:04:28.299429+00:00",
+    "original_session": 10765,
+    "original_partition": "full-7",
+    "original_source_commit": "5bbf899a6f0ed7ed06832e9ba3b4777f54af124f",
+    "source1712_SHA_unchanged": true,
+    "nodeid": "tests/test_runtime_gpu_plan_creator.py::test_final_bundle_rejects_unvalidated_or_changed_handoff[allocation]",
+    "raw_phases": [
+      {
+        "nodeid": "tests/test_runtime_gpu_plan_creator.py::test_final_bundle_rejects_unvalidated_or_changed_handoff[allocation]",
+        "when": "setup",
+        "outcome": "passed",
+        "duration": 1.907602321356535,
+        "wasxfail": null
+      },
+      {
+        "nodeid": "tests/test_runtime_gpu_plan_creator.py::test_final_bundle_rejects_unvalidated_or_changed_handoff[allocation]",
+        "when": "call",
+        "outcome": "failed",
+        "duration": 12.757734723389149,
+        "wasxfail": null
+      },
+      {
+        "nodeid": "tests/test_runtime_gpu_plan_creator.py::test_final_bundle_rejects_unvalidated_or_changed_handoff[allocation]",
+        "when": "teardown",
+        "outcome": "passed",
+        "duration": 0.07615863531827927,
+        "wasxfail": null
+      }
+    ],
+    "private_text_omitted_exception_chain": [
+      {
+        "type": "CreatorLeaseError",
+        "frames": [
+          {
+            "file": "/home/san/backup/gpu_platform/platform/tests/test_runtime_gpu_plan_creator.py",
+            "line": 272,
+            "function": "test_final_bundle_rejects_unvalidated_or_changed_handoff"
+          },
+          {
+            "file": "/home/san/backup/gpu_platform/platform/tests/test_runtime_gpu_plan_creator.py",
+            "line": 66,
+            "function": "finish"
+          },
+          {
+            "file": "/home/san/backup/gpu_platform/platform/packages/agent/src/gpu_platform_agent/runtime_creator_lease.py",
+            "line": 324,
+            "function": "rpc"
+          }
+        ]
+      },
+      {
+        "type": "AssertionError",
+        "frames": [
+          {
+            "file": "/home/san/backup/gpu_platform/platform/packages/agent/src/gpu_platform_agent/runtime_creator_lease.py",
+            "line": 312,
+            "function": "rpc"
+          },
+          {
+            "file": "/home/san/backup/gpu_platform/platform/tests/test_runtime_gpu_plan_creator.py",
+            "line": 67,
+            "function": "finish"
+          }
+        ]
+      }
+    ],
+    "failed_before_allocation_fault_injection": true,
+    "primary_failure": "initial supply-finish returned rejected before TEST changed bundle",
+    "original_cause_unproven": true,
+    "current_whole_final_acceptance": false,
+    "snapshots": [
+      {
+        "path": "/tmp/gp716-finish-diagnostic.Z1wiMiq4/original-full7-progress-prefix.jsonl",
+        "original_source": "/tmp/gp713-reviewed-candidate.mfMQIGr7/full-actual/full-7/full-7-progress.jsonl",
+        "bytes": 627897,
+        "sha256": "8f0e2d160c319e6fa17f85f35ccbbea393fd90e3fe36f6c0c5f54a19facca03c",
+        "complete_original_prefix": true
+      },
+      {
+        "path": "/tmp/gp716-finish-diagnostic.Z1wiMiq4/original-full7-exceptions-prefix.jsonl",
+        "original_source": "/tmp/gp713-reviewed-candidate.mfMQIGr7/full-actual/full-7/full-7-exceptions.jsonl",
+        "bytes": 4027,
+        "sha256": "7f1832612c0186cb32a3a617edc53d83b9c067bd417a9a908ef76b9634cf049b",
+        "complete_original_prefix": true
+      }
+    ],
+    "original_process_attach_signals_restart_or_outcome_changes": 0,
+    "actual_cluster_DB35_GPU_or_accounting_effects": 0,
+    "first_release_complete": false
+  },
+  "diagnostic_audit": {
+    "observed_at": "2026-10-17T13:07:24.409377+00:00",
+    "original_session": 10765,
+    "original_source_commit": "5bbf899a6f0ed7ed06832e9ba3b4777f54af124f",
+    "original_partition": "full-7",
+    "nodeid": "tests/test_runtime_gpu_plan_creator.py::test_final_bundle_rejects_unvalidated_or_changed_handoff[allocation]",
+    "original_setup_pass_call_fail_teardown_pass": true,
+    "original_Finish_failed_before_fault_injection": true,
+    "original_failure_not_replaced_or_fixed": true,
+    "original_cause_unproven": true,
+    "diagnostics": [
+      {
+        "session": 4503,
+        "actual_exit": 0,
+        "collected_called_closed_passed": 1,
+        "nodes": [
+          "tests/test_runtime_gpu_plan_creator.py::test_final_bundle_rejects_unvalidated_or_changed_handoff[allocation]"
+        ],
+        "source_handles": 1,
+        "initial_Finish_not_rejected": 1,
+        "original_failure_reproduced": false,
+        "source1712_SHA_unchanged": true,
+        "report_JUnit_exact": true
+      },
+      {
+        "session": 77545,
+        "actual_exit": 0,
+        "collected_called_closed_passed": 2,
+        "nodes": [
+          "tests/test_runtime_gpu_plan_creator.py::test_final_bundle_rejects_unvalidated_or_changed_handoff[type]",
+          "tests/test_runtime_gpu_plan_creator.py::test_final_bundle_rejects_unvalidated_or_changed_handoff[allocation]"
+        ],
+        "source_handles": 2,
+        "initial_Finish_not_rejected": 2,
+        "original_failure_reproduced": false,
+        "source1712_SHA_unchanged": true,
+        "report_JUnit_exact": true
+      }
+    ],
+    "diagnostic_test_invocations": 3,
+    "diagnostic_unique_nodeids": 2,
+    "diagnostic_passes_adopted_into_original_or_full_regression": 0,
+    "initial_Finish_and_cleanup_second_Finish_distinguished": true,
+    "source1712_SHA_unchanged": true,
+    "frozen45_SHA_unchanged": true,
+    "production_TEST_or_timeout_authority_changes": 0,
+    "current_whole_final_acceptance": false,
+    "original_process_attach_signals_restart_or_result_changes": 0,
+    "cluster_DB35_GPU_or_accounting_effects": 0,
+    "first_release_complete": false
+  },
+  "current_whole_session": 10765,
+  "current_whole_collected": 21502,
+  "current_whole_has_observed_failure": true,
+  "current_whole_terminal_totals_pending": true,
+  "current_whole_accepted": false,
+  "singleton_session4503_actual_exit": 0,
+  "ordered_pair_session77545_actual_exit": 0,
+  "diagnostic_passes_adopted_into_original_full_or_failure_resolution": 0,
+  "fixed_original_prefix": {
+    "session": 40805,
+    "planned_files": 31,
+    "planned_cases": 885,
+    "root": "/tmp/gp716-original-prefix.Fn3fFNF5",
+    "one_attempt_only": true,
+    "terminal_or_pass_result_not_available": true
+  },
+  "failure_cause_timeout_EINTR_load_peer_or_factory_not_proven": true,
+  "production_TEST_or_timeout_changes": 0,
+  "new_pytest_cases": 0,
+  "actual_product_image": 690,
+  "last_actual_acceptance": 694,
+  "candidate712_not_promoted": true,
+  "candidate697_withdrawn": true,
+  "host_transfer_installation_cluster_DB35_GPU_or_accounting_effects": 0,
+  "source1712_frozen45_original11_preserved": true,
+  "first_release_complete": false,
+  "private_references": [
+    {
+      "path": "/tmp/gp716-finish-diagnostic.Z1wiMiq4/audit-diagnostics.py",
+      "bytes": 4841,
+      "sha256": "4c09c22154b25efb039f1a5e9e45baa1ce17cf618cfc938ab5f0de77e80b24ef"
+    },
+    {
+      "path": "/tmp/gp716-finish-diagnostic.Z1wiMiq4/capture-failure.py",
+      "bytes": 3298,
+      "sha256": "01e7daca4c5ed7dc58b245a2442d089b1ce755b9dce57a9344cb5ae43c0d5e5a"
+    },
+    {
+      "path": "/tmp/gp716-finish-diagnostic.Z1wiMiq4/diagnostic-audit.json",
+      "bytes": 2030,
+      "sha256": "62b39c9c2e93cc0e5040ffde5472c6ea822d863057a0fb9da88aa21ca7b4d987"
+    },
+    {
+      "path": "/tmp/gp716-finish-diagnostic.Z1wiMiq4/diagnostic-events.jsonl",
+      "bytes": 2114,
+      "sha256": "e33b1e986bdac8b9bf3153cfbdf31aad58aca6f2771a86224a8fc00c9a2c0892"
+    },
+    {
+      "path": "/tmp/gp716-finish-diagnostic.Z1wiMiq4/diagnostic-result.json",
+      "bytes": 1120,
+      "sha256": "56f892dd94589cc44fc8e313ed62bdc5c51d508190ca04dbb6a57f0d29c6b57c"
+    },
+    {
+      "path": "/tmp/gp716-finish-diagnostic.Z1wiMiq4/diagnostic-source-after.json",
+      "bytes": 211943,
+      "sha256": "868bfe8fa49a5dfe32be42d8ff9459ad20cfeb9f1715f7117a01e1af39887bd7"
+    },
+    {
+      "path": "/tmp/gp716-finish-diagnostic.Z1wiMiq4/diagnostic-source-before.json",
+      "bytes": 211943,
+      "sha256": "868bfe8fa49a5dfe32be42d8ff9459ad20cfeb9f1715f7117a01e1af39887bd7"
+    },
+    {
+      "path": "/tmp/gp716-finish-diagnostic.Z1wiMiq4/diagnostic-started.json",
+      "bytes": 569,
+      "sha256": "17b776f86c1cd191db1aa7d870910210c45a4fc752e702dd2c81dfce74f943be"
+    },
+    {
+      "path": "/tmp/gp716-finish-diagnostic.Z1wiMiq4/diagnostic-stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/tmp/gp716-finish-diagnostic.Z1wiMiq4/diagnostic-stdout",
+      "bytes": 978,
+      "sha256": "81e4c1136fa0f5eaa31f9a74990da63621c5428e059add82242349a2d307ac28"
+    },
+    {
+      "path": "/tmp/gp716-finish-diagnostic.Z1wiMiq4/diagnostic-terminal.json",
+      "bytes": 22,
+      "sha256": "6d74bcd02bca399356aa9e3f93029aa99cf108726e10762f35e28d8238bf49c7"
+    },
+    {
+      "path": "/tmp/gp716-finish-diagnostic.Z1wiMiq4/diagnostic.xml",
+      "bytes": 656,
+      "sha256": "f8b056e04de0f43d3e7420329cb8ecc9eab179c878dc7afcf7ff3f369438da43"
+    },
+    {
+      "path": "/tmp/gp716-finish-diagnostic.Z1wiMiq4/gp716_diagnostic.py",
+      "bytes": 3474,
+      "sha256": "e7dc97c443cdeacf01f8f7fa5cd1b80733623c80c63af4e29044a9abfaf212ca"
+    },
+    {
+      "path": "/tmp/gp716-finish-diagnostic.Z1wiMiq4/make-evidence.py",
+      "bytes": 2531,
+      "sha256": "70c633173a4f0719f6ada488d67e4ea8d8e3dfb626bdb1f823cc050152363294"
+    },
+    {
+      "path": "/tmp/gp716-finish-diagnostic.Z1wiMiq4/original-failure-snapshot.json",
+      "bytes": 3399,
+      "sha256": "a63c65d58cfe1cfa747223c66429e9571aee7b4207942fd629d8446b22e0cb22"
+    },
+    {
+      "path": "/tmp/gp716-finish-diagnostic.Z1wiMiq4/original-full7-exceptions-prefix.jsonl",
+      "bytes": 4027,
+      "sha256": "7f1832612c0186cb32a3a617edc53d83b9c067bd417a9a908ef76b9634cf049b"
+    },
+    {
+      "path": "/tmp/gp716-finish-diagnostic.Z1wiMiq4/original-full7-progress-prefix.jsonl",
+      "bytes": 627897,
+      "sha256": "8f0e2d160c319e6fa17f85f35ccbbea393fd90e3fe36f6c0c5f54a19facca03c"
+    },
+    {
+      "path": "/tmp/gp716-finish-diagnostic.Z1wiMiq4/run-diagnostic.py",
+      "bytes": 2551,
+      "sha256": "7335a20829280e6f6eb777f61745dde96c7c0b5853371829a4cd7bef149a7407"
+    },
+    {
+      "path": "/tmp/gp716-ordered-pair.kBOIjNW7/diagnostic-events.jsonl",
+      "bytes": 4246,
+      "sha256": "77feab8411f9fbc599b65225fe762e0b520099e94ba211304a137d85c93efe1d"
+    },
+    {
+      "path": "/tmp/gp716-ordered-pair.kBOIjNW7/diagnostic-result.json",
+      "bytes": 1910,
+      "sha256": "1c43a6e5bed81ba9f25ccf3f95a79f4480359dacc00f7a09311a7ad09b7dcb73"
+    },
+    {
+      "path": "/tmp/gp716-ordered-pair.kBOIjNW7/diagnostic-source-after.json",
+      "bytes": 211943,
+      "sha256": "868bfe8fa49a5dfe32be42d8ff9459ad20cfeb9f1715f7117a01e1af39887bd7"
+    },
+    {
+      "path": "/tmp/gp716-ordered-pair.kBOIjNW7/diagnostic-source-before.json",
+      "bytes": 211943,
+      "sha256": "868bfe8fa49a5dfe32be42d8ff9459ad20cfeb9f1715f7117a01e1af39887bd7"
+    },
+    {
+      "path": "/tmp/gp716-ordered-pair.kBOIjNW7/diagnostic-started.json",
+      "bytes": 674,
+      "sha256": "ee2e5e921c961923beaf6414ce685beb29277b0265013497c1ff90a2cfa428e4"
+    },
+    {
+      "path": "/tmp/gp716-ordered-pair.kBOIjNW7/diagnostic-stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/tmp/gp716-ordered-pair.kBOIjNW7/diagnostic-stdout",
+      "bytes": 978,
+      "sha256": "d84d90cbd0239390fc0781cf66009feecfbaa23ebb1378a1ff87a915bd646538"
+    },
+    {
+      "path": "/tmp/gp716-ordered-pair.kBOIjNW7/diagnostic-terminal.json",
+      "bytes": 22,
+      "sha256": "6d74bcd02bca399356aa9e3f93029aa99cf108726e10762f35e28d8238bf49c7"
+    },
+    {
+      "path": "/tmp/gp716-ordered-pair.kBOIjNW7/diagnostic.xml",
+      "bytes": 1039,
+      "sha256": "9067f9713fd385faa4804b4a8716b9c002ce152e324fb04a2b50aeb4c30fb286"
+    },
+    {
+      "path": "/tmp/gp716-ordered-pair.kBOIjNW7/gp716_diagnostic.py",
+      "bytes": 3512,
+      "sha256": "23ea7813bf528c2c4ee767a1b1ed1d40b7e2fa0528e910add5fd4402df3dc937"
+    },
+    {
+      "path": "/tmp/gp716-ordered-pair.kBOIjNW7/run-diagnostic.py",
+      "bytes": 2661,
+      "sha256": "efef90480e34acf6a4266aaaec50c040048588c0ff612098b9e6fd4c7ef01533"
+    },
+    {
+      "path": "/tmp/gp716-original-prefix.Fn3fFNF5/diagnostic-source-before.json",
+      "bytes": 211943,
+      "sha256": "868bfe8fa49a5dfe32be42d8ff9459ad20cfeb9f1715f7117a01e1af39887bd7"
+    },
+    {
+      "path": "/tmp/gp716-original-prefix.Fn3fFNF5/diagnostic-started.json",
+      "bytes": 1807,
+      "sha256": "367a9aff926b71e5868c56087f0f602386c1fba950879a13aa72e6685a36f388"
+    },
+    {
+      "path": "/tmp/gp716-original-prefix.Fn3fFNF5/gp716_diagnostic.py",
+      "bytes": 4362,
+      "sha256": "eeddddf2ca03c0647643ea3a0a68f1a891b11575d2aec694f5a968919031eecb"
+    },
+    {
+      "path": "/tmp/gp716-original-prefix.Fn3fFNF5/prefix-plan.json",
+      "bytes": 103267,
+      "sha256": "41041de9b7e84198dae3d852fa0e6946ff714a5c8a9c16f9484ecb00492d9097"
+    },
+    {
+      "path": "/tmp/gp716-original-prefix.Fn3fFNF5/prepare-prefix.py",
+      "bytes": 1540,
+      "sha256": "c6f8b420c89b8640d4a5942b60dfa2c77a4631c54a23fb3e1e336f1cd52bede6"
+    },
+    {
+      "path": "/tmp/gp716-original-prefix.Fn3fFNF5/run-diagnostic.py",
+      "bytes": 2582,
+      "sha256": "8cb4fe0fee38246c960a7f75feef7896628591d46ff815a8e0b2ce684dfdfdd4"
+    }
+  ]
+}

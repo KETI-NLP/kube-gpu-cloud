@@ -1,6 +1,12 @@
 # 05 — 개발·시험·빌드·증거 기록 실행 안내
 
-## v0.715 현재 — 동일 AMD64 offline native/capsule/CPU 설치 대조
+## v0.716 현재 — 원래 Finish 실패 원문·별도 제한 진단
+
+[실제 명령/원문·결과 구분](../../design/full-finish-failure-v0716.md). 같은10765/full-7의 초기 Finish 실패를 newline까지 완성된 raw byte prefix/SHA로 보존했다. 기존 예외 chain의 TEST272→finish67 assertion은 allocation 변조 전이며 원인을 추측하지 않는다. 원래 process attach/신호/재시작·결과 변경0이다.
+
+별도 단독4503의1건·직전 type→allocation 순서77545의2건은 각 actual exit0·collection/report/JUnit/source1712 전후SHA exact·source.failure 없음·원인 미재현이다. 진단 호출3/고유2·원전수/전수 통과 가산0·제품/TEST/timeout 변경0이다. 고정31파일/885선택 진단40805는 실제 종료/통과 대기다. 같은 전수21502건의 나머지 결과를 보존하고 실제 종료 후 모든 실패/원문/source를 대조한다. 다음은 원인 규명/결정적 보정·관련 시험→고정 source 전수→실제P1/P2/P3/RC다.
+
+## v0.715 이력 — 동일 AMD64 offline native/capsule/CPU 설치 대조
 
 [명령·결과·범위](../../design/amd64-local-preparation-v0715.md). 원래 private driver/preflight를 보존하고 별도 niceness19 wrapper로 미승격 로컬 준비만 병행했다. native9437/capsule43823/독립 감사58292 actual exit0·ELF3/SHA·stage46·payload756/native38/upstream1409·기존 sealed265refs/보존45 불변이다. 공식 새 가상환경 offline wheel7/의존31/import39/CLI27 실행·개발 bridge/DB/클러스터 접속0이다. AMD64 최소 glibc2.34이며 ARM2.27과 혼동하지 않는다.
 

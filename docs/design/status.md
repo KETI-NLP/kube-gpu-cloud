@@ -1,4 +1,12 @@
-# v0.715 현재 — 동일 AMD64 offline 설치물 LOCAL 준비
+# v0.716 현재 — 원전수 초기 Finish 실패·원인 진단 중
+
+[실제 실패 위치·독립 진단·다음 개발/시험](full-finish-failure-v0716.md). 같은10765/source1712/21502건 전수의 full-7에서 GPU plan allocation 사례1개가 초기 supply-finish 확인에 실패했다. 변조 주입 전의 거절이며 allocation 검증 결함이나 timeout/EINTR/부하 원인으로 단정하지 않는다. 원래 setup-pass/call-fail/teardown-pass·exception chain과 raw byte prefix를 보존했다. 전수 최종 집계 전·현재 수용/후보 승격0이다.
+
+별도 단독1건/직전 type→allocation2건 진단은 각각 실제 exit0·collection/report/JUnit/source 대조·원인 미재현이다. 진단 호출3/고유2·원전수 통과/실패 해결 가산0·생산/TEST/timeout 변경0이다. 원래31파일/885선택 순서 진단40805는 진행 중이며 최종 통과는 미입력이다. main5bbf899 고정·원래 전수 재시작/attach0·준비 기록만 별도 커밋한다.
+
+다음은 원전수·순서 진단 실제 종료/원문 대조→원인·결정적 재현/필요한 보정·관련 실패/경쟁/재시작 시험→고정 보정 source 전수다. 이후 같은 build 실제P1 GPU/독립 증거/중앙 비영 정산·다중노드→동일 설치P2/P3/RC다. 제품690/수용694·후보712 LOCAL/697 철회·oldGap/Unknown180 보존·첫 배포판 미완료다.
+
+# v0.715 이력 — 동일 AMD64 offline 설치물 LOCAL 준비
 
 [실제 결과·순서 분리·다음 작업](amd64-local-preparation-v0715.md). source1712/main5bbf899·같은 전수10765를 유지한 채 native3/새 v6 AMD64 capsule을 낮은 우선순위로 준비했다. 빌드/공식 fresh offline 설치 exit0·ELF3/파일45+manifest/총46·payload756/native38/upstream1409 SHA 대조·wheel7/의존31/import39/CLI27 실행이다. AMD64 최소 glibc2.34·ARM capsule 불변·이전 sealed265refs/보존45 대조다.
 

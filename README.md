@@ -2,7 +2,11 @@
 
 ## 현재 상태
 
-## v0.715 현재
+## v0.716 현재
+
+[원전수 초기 Finish 실패·제한 진단](docs/design/full-finish-failure-v0716.md): 같은21502건 전수에서 GPU plan 사례의 변조 전 초기 Finish 거절1건을 확인·원문 보존했다. 단독1/직전2 진단은 정상·원인 미재현이며 원전수 통과/실패 해결에 가산하지 않는다. 고정31파일/885선택 순서 진단은 진행 중이다. 생산/TEST·timeout 변경0·후보 승격0이다. 다음은 원인 규명/보정·관련 시험·고정 source 전수→실제P1/P2/P3/RC다. 첫 배포판 미완료다.
+
+## v0.715 이력
 
 [같은 제품 AMD64 offline 설치물 LOCAL 준비](docs/design/amd64-local-preparation-v0715.md): native3/capsule·파일45+manifest·payload756/native38과 공식 fresh offline wheel7/의존31/import39/CLI27을 exit0으로 대조했다. 독립 로컬 준비만 같은 전수와 병행·실제 host 설치/전달/GPU/정산0이다. 현재21502건은 최종 수용 대기이며 main은 고정한다. 다음은 실제 전수 종료 대조→같은 build 실제P1/P2/P3/RC다. 첫 배포판 미완료다.
 

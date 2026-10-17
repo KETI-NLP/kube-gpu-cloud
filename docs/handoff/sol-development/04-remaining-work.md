@@ -1,6 +1,12 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
-## v0.715 현재 — AMD64 offline 설치물 LOCAL 준비 완료
+## v0.716 현재 — 전수 초기 Finish 실패·보정 전 원인 규명
+
+[원래 실패·미재현·미완료 조건](../../design/full-finish-failure-v0716.md). 같은 전수10765/full-7의 allocation 사례는 변조 주입 전 초기 Finish에서 실패했다. 원래 phase/exception/raw prefix를 보존했고 단독1/직전2 진단 exit0은 원인 재현·해결이 아니다. 진단 호출3/고유2·원전수/전체 통과 가산0이다. 생산/TEST·timeout·현재 권한/회계 변경0·고정31파일/885선택 진단40805 진행 중이다.
+
+다음 **CI/P1-O3:** 원전수·고정 순서 진단 실제 종료·모든 실패/raw/source 대조→원인·결정적 재현/최소 보정·실패/경쟁/재시작 관련 시험→고정 보정 source 전수1회→같은 build 실제 user GPU/독립 allocation·end·fence/전체 inventory/host FD-VMA/S1/raw/archive/headACK/current·기존 중앙 비영 정산/지원 다중노드→동일 설치P2/P3/RC다. main5bbf899/source1712 고정·원전수 재시작/attach0·현재21502건 최종 수용/후보 승격0·제품690/수용694·후보712 LOCAL/697 철회·oldGap/Unknown180·첫 배포판 미완료를 유지한다.
+
+## v0.715 이력 — AMD64 offline 설치물 LOCAL 준비 완료
 
 [실제 빌드·독립 대조·순서 분리](../../design/amd64-local-preparation-v0715.md). 동일 payload756/native38의 native3와 새 capsule·파일45+manifest를 확인했고 공식 fresh offline wheel7/의존31/import39/CLI27 실행이 exit0이다. AMD64 최소 glibc2.34·ARM capsule/보존45 불변·이전 sealed265refs 대조다. 미승격 로컬 준비만 전수와 병행하며 실제 배포 순서는 유지한다. 생산/TEST 변경/신규 pytest·원격 전달/host 설치/runtime 기동/GPU·정산0이다.
 
