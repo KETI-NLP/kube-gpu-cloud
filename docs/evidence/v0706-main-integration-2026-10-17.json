@@ -1,0 +1,42 @@
+{
+  "version": "0.706",
+  "database_schema": "062",
+  "integrated_commit": "e4917da7e24ce532af8f7ad7558401f518c142f3",
+  "source_files": 1711,
+  "branch_and_main_source_SHA_equal": true,
+  "frozen45_preserved": true,
+  "SQL001_062_and_uv_lock_preserved": true,
+  "private_references": [
+    {
+      "path": "/tmp/gp707-control-trace.96WFonBU/record-main-integration.py",
+      "bytes": 3854,
+      "sha256": "0db3cac4e3884f77397755bfa5f11415c955da10d9edf4abf773cfec9d6672ab"
+    },
+    {
+      "path": "/tmp/gp707-control-trace.96WFonBU/review-main-integration.py",
+      "bytes": 4030,
+      "sha256": "a418476e47ef9331161af677f944acda38fbd90a374562b9a2026d433b819a94"
+    },
+    {
+      "path": "/tmp/gp707-control-trace.96WFonBU/integration-result.json",
+      "bytes": 1399,
+      "sha256": "4e40a3c59d052e89ff690483d8a2b3034bf29bf7e73c0cff2152e830b0bb08e4"
+    }
+  ],
+  "v705_related_passed": 170,
+  "v706_related_passed": 73,
+  "integration_only_no_new_test_passes": 0,
+  "original_full_source": "62948bda4765bf5a4cb5ef007d35804c143c7a80",
+  "original_full_collected_called_closed": 21490,
+  "original_full_passed": 21488,
+  "original_full_failures": 2,
+  "original_full_actual_exit_code": 1,
+  "corrected_source_whole_executed": 0,
+  "corrected_source_whole_passed": 0,
+  "historical_CRI_failure_resolved": false,
+  "candidate_promoted": false,
+  "both_worktrees_clean": true,
+  "actual_cluster_or_DB35": false,
+  "actual_GPU_or_nonzero_settlement": false,
+  "first_release_complete": false
+}

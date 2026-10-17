@@ -6,7 +6,7 @@
 
 원래 main629/source1710 전수가 실제 종료됐다. [종료 대조 증거](../evidence/integrated-regression-failure-audit-v0706-2026-10-17.json)는 **21490 수집/call/종료·21488 통과/2실패·오류/skip0**, 원래 coordinator74763 exit1과 독립 audit exit0을 구분한다. raw collection/report/JUnit·8개 실제 terminal·source1710 전후SHA를 대조했으며 긴 V4 두 항목도 재시작 없이 통과했다. 원전수가 성공했다는 뜻이 아니며 종료된74763을 다시 poll하거나 결과를 보정 source로 재표기하지 않는다.
 
-원전수의 main reader가 모두 종료되어 완료된 v705/v706 TEST 보정 및 그 검증 기록의 정상 fast-forward 통합을 준비한다. 이 종료 기록은 문서만 변경했고 보정 source1711은 이전 관련 시험 당시와 동일하다. 원본629의39파일 순서 재현48746은 독립 작업트리 source만 읽으며 통합으로 변하지 않는다. CRI 원인 보정과 보정 source 전수는 여전히 남아 있으므로 후보 승격·새 전수 반복은 하지 않는다.
+원전수의 main reader가 모두 종료된 뒤 완료된 v705/v706 TEST 보정 및 검증 기록을 **e4917da main 정상 fast-forward로 통합 완료**했다. [통합 대조](../evidence/v0706-main-integration-2026-10-17.json)는 source1711의 branch/main 동일 SHA·이전 private 원문·원본11/보존45·SQL001..062/uv.lock을 확인한다. 통합 완료 기록은 문서만 변경했고 보정 source1711은 이전 관련 시험 당시와 동일하다. 원본629의39파일 순서 재현48746은 독립 작업트리 source만 읽으며 통합으로 변하지 않는다. CRI 원인 보정과 보정 source 전수는 여전히 남아 있으므로 후보 승격·새 전수 반복은 하지 않는다.
 
 main 전수에서 `test_installed_client_to_published_original_owner_and_factory`의 `finished-denied` 확인 대신 `{'calls': 2, 'state': 'error'}`가 나왔다. 바깥 `CRIOriginError`만 보지 않고 원래 내부 Assertion 위치와 call 실패를 별도 불변 추출본으로 보존한다. 원래 gRPC deadline 기대값 실패와 합쳐 현재 알려진 전수 실패는 2건이다. v705의 grpc 보정이 이 CRI 실패의 보정이라고 주장하지 않는다.
 
