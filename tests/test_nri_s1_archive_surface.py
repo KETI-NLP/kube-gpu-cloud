@@ -30,6 +30,9 @@ def test_current_first_party_archive_reference_inventory_is_reviewed():
         (prefix + "runtime_daemon_process.py", "import", "subprocess"),
         (prefix + "runtime_image.py", "import", "gzip"),
         (prefix + "runtime_image.py", "import", "tarfile"),
+        (prefix + "runtime_kubelet_frontend.py", "import", "subprocess"),
+        (prefix + "runtime_kubelet_manager.py", "import", "subprocess"),
+        (prefix + "runtime_rm_dmabuf_recipient.py", "import", "subprocess"),
         (prefix + "scoped_runc.py", "import", "subprocess"),
     ]
 

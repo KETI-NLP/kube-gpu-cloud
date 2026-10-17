@@ -216,14 +216,10 @@ class RuntimePermissionService:
                 )
                 check(ref["program_options_sha256"] == deployment["plan"]["options_sha256"])
             if settlement_read:
-                from gpu_platform.adapters.postgres.runtime_settlement_receipt import (
-                    current_receipt,
-                )
-
                 assert receipt_query is not None
                 try:
-                    snapshot, allocation = current_receipt(
-                        u.conn, group, UUID(receipt_query["settlement_id"]), ref
+                    snapshot, allocation = u.serving_metering.current_receipt(
+                        group, UUID(receipt_query["settlement_id"]), ref
                     )
                     result = {
                         "profile": settlement_receipt.PROFILE,
