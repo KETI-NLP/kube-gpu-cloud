@@ -1,6 +1,12 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
-## v0.719 현재 — 동일 소스 공식 offline 준비 완료·전수 대기
+## v0.720 현재 — 후보718 실제 admission 사전 검증·현재 topology
+
+[실제 검증·미완료 조건](../../design/current-candidate-pilot-dryrun-v0720.md). 같은 승인 Secret1/Deployment4 UID·현재 신원/boot를 고정해 실제 server dry-run5건 exit0·전후 불변을 확인했다. 실제 apply/import/Pod 재시작/GPU/정산0·Secret 원문 메모리만이다. 제품4/DB/OIDC Ready/restart0·DB/archive 각WS1/Spark RW2·기존 desired3/degraded는 유지한다. label만으로 복구/목표 변경·새 노드를 추가하지 않는다. 생산/TEST·새 pytest0·같은77364/21512건 최종 결과 대기·main 고정/문서 branch만 커밋이다.
+
+다음 **CI/P1-O3/R2:** 같은77364 실제 종료·모든 실패/raw/collection/JUnit/source1713/worker8 대조→같은 build 현재 권한·남은 전달/core-hook 영향 범위→실제 user GPU/독립 allocation/end/fence/전체 inventory/host FD-VMA/S1/raw/archive/headACK/current·기존 중앙 비영 정산/지원 다중노드→동일 설치P2/P3/RC다. 거절 전달 우회·전수 재시작·과거 통과 소급·OS/설치 반복·oldGap/Unknown180 해제0·첫 배포판 미완료다.
+
+## v0.719 이력 — 동일 소스 공식 offline 준비 완료·전수 대기
 
 [실제 빌드·검증 수준](../../design/fixed-source-offline-candidate-v0719.md). 같은 고정 source5bdb283로 ARM/AMD native각3·capsule각1·CPU 후보718을 LOCAL 준비/독립 대조했다. payload756/native38/의존31/import39/CLI27·image pip check·이전 이미지9/capsule2/보존45 불변이다. 생산/TEST·신규 pytest0·실제 배포/host/GPU/정산0이며 같은77364/21512건 최종 수용은 대기다. 기록은 별도 branch만 커밋·reader 종료 전 main 통합/승격0이다.
 

@@ -1,4 +1,12 @@
-# v0.719 현재 — 같은 고정 소스의 LOCAL 후보·ARM/AMD 준비 완료
+# v0.720 현재 — 같은 후보718 실제 server dry-run·현재 복제 대조
+
+[실제 요청·원문·다음 시험](current-candidate-pilot-dryrun-v0720.md). 현재 namespace/node boot/Ready·원래 대상 UID를 재검사하고 기존 승인 Secret1/Deployment4에 후보718의 실제 server dry-run5건을 수행했다. 모두 exit0·전후 Secret data/RV와 Deployment spec/labels/UID/generation 불변이며 실제 persist/import/Pod 재시작/host/DB/GPU/정산0이다. Secret 원문은 메모리/stdin만·출력/파일/커밋0이다. self identity/admission 검증을 GET-only 또는 실제 배포 수용으로 표시하지 않는다.
+
+현재 제품4개 image690/Ready/restart0·DB/OIDC Ready/restart0, DB/archive Bound2·각 engine WS1 running/WS1·Spark RW각1/failedAt 없음이다. 기존 desired3/actualRW2 degraded를 유지하므로 label만으로 새 replica 손실을 추정해 복구·목표 수 변경·세 번째 노드를 추가하지 않았다. 전체 데이터/HA/RPO·RTO 수용은 별개다.
+
+생산/TEST·신규 pytest 수집/실행/통과0·source1713/보존45 불변·같은77364/681파일21512건 최종 수용 대기다. main5bdb283을 고정하고 기록은 별도 branch만 커밋·reader 종료 전 통합/승격0이다. 다음은 같은 전수 실제 종료·worker8/raw/JUnit/source 대조→같은 build 남은 전달/core-hook 범위→실제P1 GPU/독립 증거/중앙 비영 정산·다중노드→동일 설치P2/P3/RC다. 제품690/수용694·697 철회·oldGap/Unknown180·과거 원인 미확정·첫 배포판 미완료를 유지한다.
+
+# v0.719 이력 — 같은 고정 소스의 LOCAL 후보·ARM/AMD 준비 완료
 
 [실제 산출물·독립 대조·다음 단계](fixed-source-offline-candidate-v0719.md). main/source5bdb283/1713을 고정한 채 기존 공식 offline 절차로 ARM/AMD native각3·v6 capsule각1·새 CPU 후보718을 준비했다. ELF/manifest·파일45+manifest/총46·payload756/native38/의존31·lock·fresh CPU import39/CLI27·image pip check를 대조했고 독립 감사 actual exit0이다. 기존 이미지9/capsule2·보존45/이전362참조도 그대로다.
 

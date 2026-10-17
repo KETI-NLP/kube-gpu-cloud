@@ -1,6 +1,10 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
-## v0.719 현재 — 고정 소스 전수와 미승격 LOCAL 준비 병행
+## v0.720 현재 — 현재 설치 경로와 복제 상태를 비영속으로 확인
+
+[실제 근거·구분](current-candidate-pilot-dryrun-v0720.md). 같은77364/main source5bdb283을 유지하며 후보718의 기존 승인 Secret1/Deployment4 server dry-run5건과 현재 node/Pod/volume를 대조했다. 실제 apply·전달/host/GPU/정산 없이 전후 불변·WS1/Spark RW2를 확인했다. 기존 desired3/degraded만 보고 replica 복구/목표 변경·세 번째 노드를 추가하지 않으며 data/HA/RPO·RTO는 별도 수용이다. 생산/TEST·새 pytest0·reader 종료 전 main 통합/승격0이고 전수 최종 수용→실제P1/P2/P3 순서·현재 권한/CAS/중앙 회계를 유지한다. 거절 전달 재포장·OS/설치 반복·Unknown 우회0이다.
+
+## v0.719 이력 — 고정 소스 전수와 미승격 LOCAL 준비 병행
 
 [실제 결과·변경하지 않은 조건](fixed-source-offline-candidate-v0719.md). 같은 source5bdb283/77364를 보존하고 공식 offline native ARM/AMD각3·capsule각1·CPU 후보718 준비만 병행했다. 각 실제 exit0·독립 source/payload/native/lock/CLI/image 대조를 완료했지만 전수 최종 수용/승격/실제P1/P2/P3 선후 조건은 유지한다. 생산/TEST·신규 pytest0·새 authority/회계기·실제 host 설치/전달/GPU/정산0이다. 문서 기록만 별도 커밋·reader 종료 전 main 통합0이며 정상 결과를 얻기 위한 무변경 전수 반복·OS/설치 반복·거절 전달 우회·Unknown 해제는 추가하지 않는다.
 

@@ -2,7 +2,11 @@
 
 ## 현재 상태
 
-## v0.719 현재
+## v0.720 현재
+
+[후보718 실제 server dry-run·현재 저장소](docs/design/current-candidate-pilot-dryrun-v0720.md): 기존 동일 UID의 Secret1/Deployment4 server dry-run5건 성공·전후 data/spec/UID/generation 불변이다. 실제 apply/import/Pod 재시작/host/GPU/정산0이며 제품은690이다. DB/archive는 각 WS1/Spark RW2·기존 desired3/degraded 유지로 단일 copy 회귀가 아니다. 생산/TEST·신규 pytest0·같은77364/21512건 최종 수용 대기·main 고정/문서 branch만 커밋·첫 배포판 미완료다.
+
+## v0.719 이력
 
 [고정 source offline 후보718·ARM/AMD 준비](docs/design/fixed-source-offline-candidate-v0719.md): 동일 source5bdb283의 native6·v6 capsule2·새 LOCAL CPU 후보718을 실제 빌드/대조했다. 각 payload756/native38/의존31·CPU import39/CLI27/pip check·기존 이미지9/capsule2 보존이다. 생산/TEST·신규 pytest0·전수21512건은 같은77364의 최종 수용 대기다. main은 고정하고 문서만 별도 커밋하며 실제 배포/GPU/정산0·첫 배포판 미완료다.
 

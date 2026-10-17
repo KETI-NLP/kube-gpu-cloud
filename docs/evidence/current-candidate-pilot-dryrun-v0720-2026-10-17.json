@@ -1,0 +1,711 @@
+{
+  "development_version": "v0.720",
+  "schema_version": 62,
+  "product_source_commit": "5bdb28375728f9a0d23adef22404dd334d7c72f2",
+  "audit": {
+    "observed_at": "2026-10-17T14:33:29.850921+00:00",
+    "source_commit": "5bdb28375728f9a0d23adef22404dd334d7c72f2",
+    "source1713_frozen45_unchanged": true,
+    "actual_GET_metadata_exit0": true,
+    "actual_server_dryrun_exit0": true,
+    "product_deployments_ready": 4,
+    "product_image690_unchanged": true,
+    "product_DB_archive_PVCs_bound": 2,
+    "product_volumes_with_WS1_Spark_RW2_running": 2,
+    "desired_replicas3_degraded_preserved": true,
+    "storage_replica_loss_not_inferred_from_degraded": true,
+    "complete_data_HA_RPO_RTO_acceptance": false,
+    "same_previous_Secret1_Deployment4_UIDs_only": true,
+    "server_dryrun_commands": 5,
+    "CLI_operations": {
+      "GET": 33,
+      "SELF_IDENTITY": 6,
+      "SERVER_DRY_RUN_ONLY": 5
+    },
+    "Secret_data_Deployment_spec_UID_generation_before_after_equal": true,
+    "raw_secret_fields_not_persisted_or_printed": true,
+    "actual_persist_import_Pod_restart_host_DB35_GPU_or_settlement": 0,
+    "closure_auditor_prepared_not_executed": true,
+    "requires_actual77364_terminal_exit": true,
+    "whole_current_collected": 21512,
+    "whole_final_acceptance_pending": true,
+    "new_pytest_collected_executed_passed": 0,
+    "actual_P1_P2_P3_acceptance": false,
+    "first_release_complete": false
+  },
+  "current_GET_metadata": {
+    "observed_at": "2026-10-17T14:29:33.584280+00:00",
+    "GET_only": true,
+    "namespace": "gpu-platform-pilot-release-v0580",
+    "namespace_uid": "e34a1ccf-4afa-4200-ab54-66fa58582259",
+    "nodes": [
+      {
+        "name": "spark-6bd6",
+        "uid": "3b7cf6ae-2634-45f6-9296-55f72f24035e",
+        "boot_id": "740756ad-e5bb-4547-8f43-85c3dba85604",
+        "kernel": "7.0.0-1019-nvidia",
+        "architecture": "arm64",
+        "ready": "True",
+        "unschedulable": false,
+        "allocatable_nvidia_gpu": "1"
+      },
+      {
+        "name": "workstation1",
+        "uid": "cc37d04e-4cc6-4613-b278-7b1f5ee6bea2",
+        "boot_id": "b75565e4-29cf-4559-a17b-90371d0f177d",
+        "kernel": "6.8.0-134-generic",
+        "architecture": "amd64",
+        "ready": "True",
+        "unschedulable": false,
+        "allocatable_nvidia_gpu": "1"
+      },
+      {
+        "name": "workstation2",
+        "uid": "ac30ad63-82a6-4248-b35c-9f9a96446ba6",
+        "boot_id": "8ad38e0d-3c6d-4fe6-96dd-515d025c6a64",
+        "kernel": "6.8.0-134-generic",
+        "architecture": "amd64",
+        "ready": "True",
+        "unschedulable": true,
+        "allocatable_nvidia_gpu": null
+      }
+    ],
+    "deployments": [
+      {
+        "name": "gpu-platform-api",
+        "uid": "5d19d560-6efe-41eb-9497-25458ad4f6b6",
+        "generation": 8,
+        "desired": 1,
+        "ready": 1,
+        "images": [
+          "gpu-platform-pilot-runtime:local-v0690",
+          "gpu-platform-pilot-runtime:local-v0690"
+        ]
+      },
+      {
+        "name": "gpu-platform-serving-scope-worker",
+        "uid": "cf6795b6-2251-4bd5-ac77-b2b39c22ca44",
+        "generation": 12,
+        "desired": 1,
+        "ready": 1,
+        "images": [
+          "gpu-platform-pilot-runtime:local-v0690",
+          "gpu-platform-pilot-runtime:local-v0690"
+        ]
+      },
+      {
+        "name": "gpu-platform-user-serving-worker",
+        "uid": "49558fc0-e830-4702-9b0e-8a16ad2bc352",
+        "generation": 8,
+        "desired": 1,
+        "ready": 1,
+        "images": [
+          "gpu-platform-pilot-runtime:local-v0690",
+          "gpu-platform-pilot-runtime:local-v0690"
+        ]
+      },
+      {
+        "name": "gpu-platform-worker",
+        "uid": "d53585df-55fd-44d7-a280-e9a9412b7e7e",
+        "generation": 8,
+        "desired": 1,
+        "ready": 1,
+        "images": [
+          "gpu-platform-pilot-runtime:local-v0690"
+        ]
+      },
+      {
+        "name": "pilot-oidc",
+        "uid": "235710f5-6013-4e57-aa64-d7c514951173",
+        "generation": 1,
+        "desired": 1,
+        "ready": 1,
+        "images": [
+          "gpu-platform-pilot-runtime:local-v0579"
+        ]
+      }
+    ],
+    "pods": [
+      {
+        "name": "gpu-platform-api-5975f89d77-6jqhc",
+        "uid": "aea89c58-5276-43cb-b0f8-37e2ff7590fb",
+        "node": "workstation1",
+        "phase": "Running",
+        "ready": "True",
+        "restarts": 0
+      },
+      {
+        "name": "gpu-platform-serving-scope-worker-5cbf9994f6-8pnsp",
+        "uid": "ddccbbf9-f43f-4064-94a3-25eacf63222a",
+        "node": "workstation1",
+        "phase": "Running",
+        "ready": "True",
+        "restarts": 0
+      },
+      {
+        "name": "gpu-platform-user-serving-worker-6845767958-gmmcx",
+        "uid": "ae11287a-b688-40fd-89be-169319a64ade",
+        "node": "workstation1",
+        "phase": "Running",
+        "ready": "True",
+        "restarts": 0
+      },
+      {
+        "name": "gpu-platform-worker-fc47bcfd5-h6f5f",
+        "uid": "41e61487-e8d6-4aca-919c-eeed6f5b84fd",
+        "node": "workstation1",
+        "phase": "Running",
+        "ready": "True",
+        "restarts": 0
+      },
+      {
+        "name": "pilot-oidc-5dc7fc4db9-pch42",
+        "uid": "e2ab30ae-0167-47e7-9d9a-0bf48c8f08e0",
+        "node": "workstation1",
+        "phase": "Running",
+        "ready": "True",
+        "restarts": 0
+      },
+      {
+        "name": "postgres-0",
+        "uid": "acafc568-a472-4517-9093-6ce4b9e601b5",
+        "node": "workstation1",
+        "phase": "Running",
+        "ready": "True",
+        "restarts": 0
+      }
+    ],
+    "PVCs": [
+      {
+        "name": "observation-archive",
+        "uid": "c3e2a19d-8b9f-4758-83b5-c81b65e236b7",
+        "phase": "Bound",
+        "volume": "pvc-c3e2a19d-8b9f-4758-83b5-c81b65e236b7"
+      },
+      {
+        "name": "postgres-data",
+        "uid": "05d86de1-6790-49ac-bda7-b3543f64aa3c",
+        "phase": "Bound",
+        "volume": "pvc-05d86de1-6790-49ac-bda7-b3543f64aa3c"
+      }
+    ],
+    "product_longhorn_volumes": [
+      {
+        "name": "pvc-05d86de1-6790-49ac-bda7-b3543f64aa3c",
+        "state": "attached",
+        "robustness": "degraded",
+        "current_node": "workstation1"
+      },
+      {
+        "name": "pvc-c3e2a19d-8b9f-4758-83b5-c81b65e236b7",
+        "state": "attached",
+        "robustness": "degraded",
+        "current_node": "workstation1"
+      }
+    ],
+    "checks": [
+      {
+        "resource": "namespace",
+        "namespace": null,
+        "actual_exit": 0
+      },
+      {
+        "resource": "nodes",
+        "namespace": null,
+        "actual_exit": 0
+      },
+      {
+        "resource": "deployments",
+        "namespace": "gpu-platform-pilot-release-v0580",
+        "actual_exit": 0
+      },
+      {
+        "resource": "pods",
+        "namespace": "gpu-platform-pilot-release-v0580",
+        "actual_exit": 0
+      },
+      {
+        "resource": "persistentvolumeclaims",
+        "namespace": "gpu-platform-pilot-release-v0580",
+        "actual_exit": 0
+      },
+      {
+        "resource": "volumes.longhorn.io",
+        "namespace": "longhorn-system",
+        "actual_exit": 0
+      }
+    ],
+    "Secret_read_persistence_or_remote_exec": 0,
+    "API_or_cluster_mutations": 0,
+    "source1713_SHA_unchanged": true,
+    "physical_GPU_return_fence_or_settlement_acceptance": false
+  },
+  "current_storage_topology": {
+    "observed_at": "2026-10-17T14:30:34.621921+00:00",
+    "GET_only": true,
+    "namespace": "gpu-platform-pilot-release-v0580",
+    "namespace_uid": "e34a1ccf-4afa-4200-ab54-66fa58582259",
+    "volumes": [
+      {
+        "volume": "pvc-05d86de1-6790-49ac-bda7-b3543f64aa3c",
+        "uid": "5f0accfd-1302-49e8-bc16-1e34a017bbbd",
+        "desired_replicas": 3,
+        "robustness": "degraded",
+        "engines": [
+          {
+            "name": "pvc-05d86de1-6790-49ac-bda7-b3543f64aa3c-e-0",
+            "uid": "bc1eabbb-f4d6-4fc1-b50c-3521e2cfe8d7",
+            "node": "workstation1",
+            "state": "running",
+            "replicas": [
+              {
+                "replica": "pvc-05d86de1-6790-49ac-bda7-b3543f64aa3c-r-4aa5b184",
+                "mode": "RW",
+                "node": "workstation1",
+                "replica_state": "running",
+                "failed_at": ""
+              },
+              {
+                "replica": "pvc-05d86de1-6790-49ac-bda7-b3543f64aa3c-r-58c41fbb",
+                "mode": "RW",
+                "node": "spark-6bd6",
+                "replica_state": "running",
+                "failed_at": ""
+              }
+            ]
+          }
+        ],
+        "replica_CR_rows": [
+          {
+            "name": "pvc-05d86de1-6790-49ac-bda7-b3543f64aa3c-r-4a1d0f8d",
+            "uid": "01b12080-fd7d-4d9f-a776-d324622b31f6",
+            "node": "",
+            "state": "stopped",
+            "failed_at": ""
+          },
+          {
+            "name": "pvc-05d86de1-6790-49ac-bda7-b3543f64aa3c-r-4aa5b184",
+            "uid": "b2738f4d-d327-44ba-b230-a663a55cad67",
+            "node": "workstation1",
+            "state": "running",
+            "failed_at": ""
+          },
+          {
+            "name": "pvc-05d86de1-6790-49ac-bda7-b3543f64aa3c-r-58c41fbb",
+            "uid": "a7034357-7cc9-45dc-a21b-361a22b02e3a",
+            "node": "spark-6bd6",
+            "state": "running",
+            "failed_at": ""
+          }
+        ]
+      },
+      {
+        "volume": "pvc-c3e2a19d-8b9f-4758-83b5-c81b65e236b7",
+        "uid": "dfb6214f-72fd-4eaa-a3c4-5b3fa1a5d4f4",
+        "desired_replicas": 3,
+        "robustness": "degraded",
+        "engines": [
+          {
+            "name": "pvc-c3e2a19d-8b9f-4758-83b5-c81b65e236b7-e-0",
+            "uid": "86650b59-ccb5-40ca-9aae-ee97dcfeb7e0",
+            "node": "workstation1",
+            "state": "running",
+            "replicas": [
+              {
+                "replica": "pvc-c3e2a19d-8b9f-4758-83b5-c81b65e236b7-r-8a68852d",
+                "mode": "RW",
+                "node": "workstation1",
+                "replica_state": "running",
+                "failed_at": ""
+              },
+              {
+                "replica": "pvc-c3e2a19d-8b9f-4758-83b5-c81b65e236b7-r-f842e6ed",
+                "mode": "RW",
+                "node": "spark-6bd6",
+                "replica_state": "running",
+                "failed_at": ""
+              }
+            ]
+          }
+        ],
+        "replica_CR_rows": [
+          {
+            "name": "pvc-c3e2a19d-8b9f-4758-83b5-c81b65e236b7-r-19ef64a6",
+            "uid": "8c0739da-4abd-499c-ba4c-1e68c0ee8b73",
+            "node": "",
+            "state": "stopped",
+            "failed_at": ""
+          },
+          {
+            "name": "pvc-c3e2a19d-8b9f-4758-83b5-c81b65e236b7-r-8a68852d",
+            "uid": "d49ea989-5861-4fa9-8483-041144708ca0",
+            "node": "workstation1",
+            "state": "running",
+            "failed_at": ""
+          },
+          {
+            "name": "pvc-c3e2a19d-8b9f-4758-83b5-c81b65e236b7-r-f842e6ed",
+            "uid": "30877a61-b858-480e-a9cc-c621dfa6a086",
+            "node": "spark-6bd6",
+            "state": "running",
+            "failed_at": ""
+          }
+        ]
+      }
+    ],
+    "storage_nodes": [
+      {
+        "name": "spark-6bd6",
+        "allow_scheduling": true,
+        "ready": "True"
+      },
+      {
+        "name": "workstation1",
+        "allow_scheduling": true,
+        "ready": "True"
+      },
+      {
+        "name": "workstation2",
+        "allow_scheduling": true,
+        "ready": "True"
+      }
+    ],
+    "replica_salvage_delete_or_setting_changes": 0,
+    "host_cluster_DB35_or_accounting_changes": 0,
+    "complete_data_equality_HA_RPO_RTO_or_GPU_return_acceptance": false
+  },
+  "server_dryrun_result": {
+    "observed_at": "2026-10-17T14:31:31.477752+00:00",
+    "actual_server_dry_run": true,
+    "namespace": "gpu-platform-pilot-release-v0580",
+    "summary": {
+      "contract": "gpu-platform-release-pilot-runtime-rollout/v1",
+      "dry_run": true,
+      "cluster_mutation_performed": false,
+      "release_manifest_sha256": "d9c99e59fd69ef408a719f28fef286ec4a2a7c7055f1ec3ab304d8e04e56272a",
+      "secret": {
+        "state": "original",
+        "secret_uid": "a3064918-9126-4331-8634-22f0efc8a575",
+        "resource_version": "45120606",
+        "release_manifest_sha256": "d9c99e59fd69ef408a719f28fef286ec4a2a7c7055f1ec3ab304d8e04e56272a",
+        "all_other_secret_values_preserved": true,
+        "database_and_route_inputs_preserved": true
+      },
+      "deployments": [
+        {
+          "name": "gpu-platform-api",
+          "uid": "5d19d560-6efe-41eb-9497-25458ad4f6b6",
+          "resource_version": "45121201",
+          "state": "original",
+          "desired_spec_sha256": "f725906ca2fc213964fd732993e585e7985ca3a49fe6e69bfc1c2d5194864ccc",
+          "containers": 4,
+          "desired_image": "gpu-platform-pilot-runtime:local-v0718",
+          "desired_image_id": "sha256:4671f91154d7af249897e5d52d13f912810c9e41a794e57d6b8f9cb37aa4c2c6"
+        },
+        {
+          "name": "gpu-platform-worker",
+          "uid": "d53585df-55fd-44d7-a280-e9a9412b7e7e",
+          "resource_version": "45121132",
+          "state": "original",
+          "desired_spec_sha256": "9f0f9339cd5e227d7fad341eae63409da79679f1f6d4732b3a1cbf94d885e393",
+          "containers": 2,
+          "desired_image": "gpu-platform-pilot-runtime:local-v0718",
+          "desired_image_id": "sha256:4671f91154d7af249897e5d52d13f912810c9e41a794e57d6b8f9cb37aa4c2c6"
+        },
+        {
+          "name": "gpu-platform-user-serving-worker",
+          "uid": "49558fc0-e830-4702-9b0e-8a16ad2bc352",
+          "resource_version": "45121126",
+          "state": "original",
+          "desired_spec_sha256": "70d41a92aed36b0eadabf89b0134f15c3e77960226841c3f557494ca2937eff8",
+          "containers": 4,
+          "desired_image": "gpu-platform-pilot-runtime:local-v0718",
+          "desired_image_id": "sha256:4671f91154d7af249897e5d52d13f912810c9e41a794e57d6b8f9cb37aa4c2c6"
+        },
+        {
+          "name": "gpu-platform-serving-scope-worker",
+          "uid": "cf6795b6-2251-4bd5-ac77-b2b39c22ca44",
+          "resource_version": "45121138",
+          "state": "original",
+          "desired_spec_sha256": "a67f17aea95c8f341f2dac34995037cbff594120e64c327e51ffbb055f3a4ce1",
+          "containers": 4,
+          "desired_image": "gpu-platform-pilot-runtime:local-v0718",
+          "desired_image_id": "sha256:4671f91154d7af249897e5d52d13f912810c9e41a794e57d6b8f9cb37aa4c2c6"
+        }
+      ]
+    },
+    "original_state_sha256": "f9a063c8dde7449d859cbe70968b80590a93fa47aa5f23099ba5e318ed929c51",
+    "after_state_sha256": "f9a063c8dde7449d859cbe70968b80590a93fa47aa5f23099ba5e318ed929c51",
+    "original_state_unchanged": true,
+    "secret_and_four_deployment_server_dry_runs": 5,
+    "operations": [
+      {
+        "operation": "GET",
+        "actual_exit": 0
+      },
+      {
+        "operation": "GET",
+        "actual_exit": 0
+      },
+      {
+        "operation": "GET",
+        "actual_exit": 0
+      },
+      {
+        "operation": "GET",
+        "actual_exit": 0
+      },
+      {
+        "operation": "GET",
+        "actual_exit": 0
+      },
+      {
+        "operation": "SELF_IDENTITY",
+        "actual_exit": 0
+      },
+      {
+        "operation": "GET",
+        "actual_exit": 0
+      },
+      {
+        "operation": "GET",
+        "actual_exit": 0
+      },
+      {
+        "operation": "GET",
+        "actual_exit": 0
+      },
+      {
+        "operation": "GET",
+        "actual_exit": 0
+      },
+      {
+        "operation": "GET",
+        "actual_exit": 0
+      },
+      {
+        "operation": "GET",
+        "actual_exit": 0
+      },
+      {
+        "operation": "GET",
+        "actual_exit": 0
+      },
+      {
+        "operation": "GET",
+        "actual_exit": 0
+      },
+      {
+        "operation": "SELF_IDENTITY",
+        "actual_exit": 0
+      },
+      {
+        "operation": "GET",
+        "actual_exit": 0
+      },
+      {
+        "operation": "GET",
+        "actual_exit": 0
+      },
+      {
+        "operation": "GET",
+        "actual_exit": 0
+      },
+      {
+        "operation": "SERVER_DRY_RUN_ONLY",
+        "actual_exit": 0
+      },
+      {
+        "operation": "SELF_IDENTITY",
+        "actual_exit": 0
+      },
+      {
+        "operation": "GET",
+        "actual_exit": 0
+      },
+      {
+        "operation": "GET",
+        "actual_exit": 0
+      },
+      {
+        "operation": "GET",
+        "actual_exit": 0
+      },
+      {
+        "operation": "SERVER_DRY_RUN_ONLY",
+        "actual_exit": 0
+      },
+      {
+        "operation": "SELF_IDENTITY",
+        "actual_exit": 0
+      },
+      {
+        "operation": "GET",
+        "actual_exit": 0
+      },
+      {
+        "operation": "GET",
+        "actual_exit": 0
+      },
+      {
+        "operation": "GET",
+        "actual_exit": 0
+      },
+      {
+        "operation": "SERVER_DRY_RUN_ONLY",
+        "actual_exit": 0
+      },
+      {
+        "operation": "SELF_IDENTITY",
+        "actual_exit": 0
+      },
+      {
+        "operation": "GET",
+        "actual_exit": 0
+      },
+      {
+        "operation": "GET",
+        "actual_exit": 0
+      },
+      {
+        "operation": "GET",
+        "actual_exit": 0
+      },
+      {
+        "operation": "SERVER_DRY_RUN_ONLY",
+        "actual_exit": 0
+      },
+      {
+        "operation": "SELF_IDENTITY",
+        "actual_exit": 0
+      },
+      {
+        "operation": "GET",
+        "actual_exit": 0
+      },
+      {
+        "operation": "GET",
+        "actual_exit": 0
+      },
+      {
+        "operation": "GET",
+        "actual_exit": 0
+      },
+      {
+        "operation": "SERVER_DRY_RUN_ONLY",
+        "actual_exit": 0
+      },
+      {
+        "operation": "GET",
+        "actual_exit": 0
+      },
+      {
+        "operation": "GET",
+        "actual_exit": 0
+      },
+      {
+        "operation": "GET",
+        "actual_exit": 0
+      },
+      {
+        "operation": "GET",
+        "actual_exit": 0
+      },
+      {
+        "operation": "GET",
+        "actual_exit": 0
+      }
+    ],
+    "raw_credentials_written_printed_or_committed": false,
+    "actual_apply_image_import_host_DB_GPU_or_settlement": 0,
+    "not_actual_candidate_deployment_or_P1_P2_P3_acceptance": true
+  },
+  "new_pytest_collected_executed_passed": 0,
+  "current_whole_session": 77364,
+  "current_whole_collected": 21512,
+  "current_whole_final_acceptance_pending": true,
+  "partial_or_prior_passes_adopted_as_final": 0,
+  "actual_new_persistence_import_host_DB35_GPU_or_accounting_changes": 0,
+  "Secret_access_only_in_memory_original_or_values_not_printed_persisted_committed": true,
+  "admission_dryrun_is_not_GET_only_or_actual_deployment": true,
+  "desired3_actual_RW2_degraded_not_treated_as_new_replica_loss": true,
+  "first_release_complete": false,
+  "next": "Keep main frozen; SAME77364 actual terminal/raw/collection/JUnit/source audit, then same-build delivery/core-hook scope review and actual P1/P2/P3. No denied transfer retry, no storage repair needed merely from degraded label.",
+  "private_references": [
+    {
+      "path": "/tmp/gp719-fixed-candidate.9BxQ6JMe/current-pilot-audit.json",
+      "bytes": 1220,
+      "sha256": "56e04130cef577c5a18168bde33abc3fbee052ae1ee9b53bc712575b1eb3f681"
+    },
+    {
+      "path": "/tmp/gp719-fixed-candidate.9BxQ6JMe/audit-current-pilot.py",
+      "bytes": 4669,
+      "sha256": "69a0a30707bc10e32eb595d71c332a09fff0a14cc05629ed48facd58b892a09f"
+    },
+    {
+      "path": "/tmp/gp719-fixed-candidate.9BxQ6JMe/read-cluster.py",
+      "bytes": 4198,
+      "sha256": "9e847b8856f76d2bb0df51b9f961b5cd1b23d6c278b42da2a87299a6aef15a5b"
+    },
+    {
+      "path": "/tmp/gp719-fixed-candidate.9BxQ6JMe/readonly-cluster.json",
+      "bytes": 5452,
+      "sha256": "76f1bf920c967909a368223117df01190d3623dce8fa9133ac5880b59c16ee8c"
+    },
+    {
+      "path": "/tmp/gp719-fixed-candidate.9BxQ6JMe/read-storage.py",
+      "bytes": 3540,
+      "sha256": "ebd126d14c199a83a519a17c9a1bdc12dfb42363e8f6e22003ca8a5f836e5eee"
+    },
+    {
+      "path": "/tmp/gp719-fixed-candidate.9BxQ6JMe/readonly-storage.json",
+      "bytes": 4071,
+      "sha256": "35f00b0bb4b76f24b500099f93fd9648346ba3ebf1d3426c6948e008da275e97"
+    },
+    {
+      "path": "/tmp/gp719-fixed-candidate.9BxQ6JMe/pilot-dryrun-current.py",
+      "bytes": 4060,
+      "sha256": "2b396b5c1823075f1f070284890566610527bdf8d4521f6fe8f2bd83c0eba7a4"
+    },
+    {
+      "path": "/tmp/gp719-fixed-candidate.9BxQ6JMe/pilot-dryrun-current-started.json",
+      "bytes": 609,
+      "sha256": "df770d26de03ca60c820833085c139521ae663728e9e7b203bf9a7742c9d5c87"
+    },
+    {
+      "path": "/tmp/gp719-fixed-candidate.9BxQ6JMe/pilot-dryrun-current-terminal.json",
+      "bytes": 318,
+      "sha256": "d41f52b6417ec1f95c12e11ad070a4eaeb90f382d7369f258a7fd2c147d96323"
+    },
+    {
+      "path": "/tmp/gp719-fixed-candidate.9BxQ6JMe/pilot-dryrun-result.json",
+      "bytes": 6022,
+      "sha256": "17cbaeeab99002b6a58053b1ac1ed04df8f8201d1e09f68abda832e030e94c03"
+    },
+    {
+      "path": "/tmp/gp719-fixed-candidate.9BxQ6JMe/audit-whole-closure.py",
+      "bytes": 6922,
+      "sha256": "cf354195004568971e96b84086d1da6d74112a01dbe9428711ab6144463d41df"
+    },
+    {
+      "path": "/tmp/gp719-fixed-candidate.9BxQ6JMe/make-current-evidence.py",
+      "bytes": 2503,
+      "sha256": "71e9b9f08490a1aa89328b1a5a2c6165623e3fe455624af3ef20786737494f9d"
+    },
+    {
+      "path": "/tmp/gp718-candidate-contract.stCt5KtL/related-final/source-after.json",
+      "bytes": 212073,
+      "sha256": "034faba745bf33642372a051850a2f8c9ed6963e79bdbb94aba83037cdd6b43f"
+    },
+    {
+      "path": "/tmp/gp718-candidate-contract.stCt5KtL/cpu-candidate/image-proof.json",
+      "bytes": 1317,
+      "sha256": "bf9db731ab9fef22347260d168c0e7b032c15de95dae74e21d0e385de2ca957e"
+    },
+    {
+      "path": "/tmp/gp719-fixed-candidate.9BxQ6JMe/worktree/docs/evidence/fixed-source-offline-candidate-v0719-2026-10-17.json",
+      "bytes": 42862,
+      "sha256": "c26c5c78c233750e8c3907fd898aa038d35103191b33b1184130193b705835bc"
+    }
+  ]
+}

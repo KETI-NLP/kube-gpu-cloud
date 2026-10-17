@@ -1,6 +1,12 @@
 # 05 — 개발·시험·빌드·증거 기록 실행 안내
 
-## v0.719 현재 — 고정 source offline 양 아키텍처·CPU 검증
+## v0.720 현재 — 실제 server dry-run·GET topology·종료 감사기 준비
+
+[실제 요청과 수용 경계](../../design/current-candidate-pilot-dryrun-v0720.md). GET metadata11184·storage topology·후보718 dry-run18383·독립 대조는 실제 exit0이다. 공식 설치자 CLI 호출 GET33/SELF_IDENTITY6/SERVER_DRY_RUN_ONLY5·현재 UID/current/CAS/전후 불변을 확인했다. actual persist/import/Pod 재시작/host/GPU/DB35/회계0이며 Secret 원문을 출력/저장하지 않았다. DB/archive 각WS1/Spark RW2·목표3/degraded 보존은 전체 data/HA/RPO·RTO 수용이 아니다.
+
+생산/TEST·신규 pytest0·전수는 같은77364/21512건 실행 중·최종 결과 대기다. 준비한 `/tmp/gp719-fixed-candidate.9BxQ6JMe/audit-whole-closure.py`는 현재21512/source1713·failure_details 분리를 유지하며 AST 검사만 했다. 원래 handle의 실제 종료 코드0/1이 관측된 뒤 해당 값으로 단회 실행하고 raw/collection/report/JUnit/worker8/source를 대조한다. 관측 timeout·파일 부재만으로 재시작하지 않는다. reader 종료 전 main 통합/승격0·다음 실제P1/P2/P3/RC다.
+
+## v0.719 이력 — 고정 source offline 양 아키텍처·CPU 검증
 
 [실제 명령/산출물·수용 경계](../../design/fixed-source-offline-candidate-v0719.md). ARM native83845/capsule39534·AMD native79826/capsule91962·CPU80488·독립 감사58770은 각각 actual exit0이다. ELF6/pair·capsule2의 manifest+45파일·payload756/native38/의존31·fresh CPU import39/CLI27·image pip check·이전9이미지/2capsule·source1713/보존45/참조362를 대조했다. ARM 실행/host 설치/원격 전달/GPU/정산0이다.
 
