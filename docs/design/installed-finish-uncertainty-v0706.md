@@ -4,6 +4,10 @@
 
 ## 원래 실패와 아직 모르는 것
 
+원래 main629/source1710 전수가 실제 종료됐다. [종료 대조 증거](../evidence/integrated-regression-failure-audit-v0706-2026-10-17.json)는 **21490 수집/call/종료·21488 통과/2실패·오류/skip0**, 원래 coordinator74763 exit1과 독립 audit exit0을 구분한다. raw collection/report/JUnit·8개 실제 terminal·source1710 전후SHA를 대조했으며 긴 V4 두 항목도 재시작 없이 통과했다. 원전수가 성공했다는 뜻이 아니며 종료된74763을 다시 poll하거나 결과를 보정 source로 재표기하지 않는다.
+
+원전수의 main reader가 모두 종료되어 완료된 v705/v706 TEST 보정 및 그 검증 기록의 정상 fast-forward 통합을 준비한다. 이 종료 기록은 문서만 변경했고 보정 source1711은 이전 관련 시험 당시와 동일하다. 원본629의39파일 순서 재현48746은 독립 작업트리 source만 읽으며 통합으로 변하지 않는다. CRI 원인 보정과 보정 source 전수는 여전히 남아 있으므로 후보 승격·새 전수 반복은 하지 않는다.
+
 main 전수에서 `test_installed_client_to_published_original_owner_and_factory`의 `finished-denied` 확인 대신 `{'calls': 2, 'state': 'error'}`가 나왔다. 바깥 `CRIOriginError`만 보지 않고 원래 내부 Assertion 위치와 call 실패를 별도 불변 추출본으로 보존한다. 원래 gRPC deadline 기대값 실패와 합쳐 현재 알려진 전수 실패는 2건이다. v705의 grpc 보정이 이 CRI 실패의 보정이라고 주장하지 않는다.
 
 변경 없는 원래 생산 소스의 별도 4회 진단 중 한 번에 바깥 `CRIOriginError`와 서버의 `control-request`/sequence2/Finish 미수신이 관측됐다. 그 첫 진단은 내부 예외 위치를 수집하지 않았으므로 **원래 line194 Assertion과 동일 원인이라는 증거가 아니다**. 같은 원래 Go 실행물의 예외 위치 포함 대조8회, 단계명·시간만 추가한 일회용 Go 복사본의 4회+8회에서는 실패가 재현되지 않았다. 정상 종료만으로 원래 전수 실패를 통과 처리하거나 원인을 시간 초과·부하·peer 변경 중 하나로 단정하지 않는다.
