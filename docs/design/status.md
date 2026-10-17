@@ -1,5 +1,7 @@
 # v0.721 현재 — 후보718 고정 소스 전체 회귀 수용
 
+검토·커밋 후 재검토를 거쳐 보류한719/720 기록과 최종 종료 기록을 **9ecbb9d main fast-forward 통합 완료**했다. [통합 후 독립 검토](../evidence/v0721-main-integration-2026-10-18.json): source1713/보존45·봉인358개 고유 참조를 대조했고 양 작업트리는 깨끗했다. 제품 코드는5bdb283과 같으며 통합 자체의 새 전수/실제 배포0이다.
+
 [실제 종료·독립 대조·다음 개발/시험](corrected-candidate-full-closure-v0721.md). 원래 coordinator77364와 worker8개 모두 **실제 exit0**, 681파일 **21512수집/21512 call 실행/21512종료/21512통과·실패/오류/skip0**이다. 독립 감사92547 exit0·raw collection/JSONL/report/JUnit ID·원래 순서·source1713 전후SHA/보존45를 대조했다. 종료된77364는 다시 poll/재시작하지 않는다. 관련/진단/이전 소스 통과 가산0·이번 문서 증분 신규 pytest0이다.
 
 제품 소스5bdb283/구현4a64082/schema062와 같은 후보718·ARM/AMD native6/capsule2·기존5대상 server dry-run은 준비 완료다. 당시 pending 표시는 역사 snapshot으로 보존하고 이번 최종 기록으로 전수 대기만 종료한다. 실제 제품690/수용694·697 철회·새 전달/설치/rollout/GPU/정산0·과거 Finish/Begin/CRI 정확한 원인 미확정·oldGap/Unknown180·첫 배포판 미완료다.

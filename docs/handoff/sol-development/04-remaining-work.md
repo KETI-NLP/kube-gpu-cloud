@@ -2,6 +2,8 @@
 
 ## v0.721 현재 — 고정 source 전체 회귀 종료·실제 수용으로 전환
 
+**9ecbb9d main 통합·통합 후 검토 완료**, source1713/보존45·봉인358개 고유 참조·양 작업트리 clean을 대조했다. [통합 기록](../../evidence/v0721-main-integration-2026-10-18.json). 종료된77364를 재시작하지 않고 같은 후보의 다음 실제 수용으로 이어간다.
+
 [실제 결과·미완료 조건](../../design/corrected-candidate-full-closure-v0721.md). 같은77364/worker8 모두 actual exit0·681파일 **21512수집/call/종료/통과·실패/오류/skip0**이다. 독립 감사92547 exit0·raw/collection/JUnit/source1713/보존45 exact·이전/관련/진단 통과 가산·전수 재시작/timeout 변경0이다. 같은 source 후보718/native6/capsule2·기존5대상 dry-run은 준비 완료이나 제품690/수용694·새 배포/GPU/정산0·첫 배포판 미완료다.
 
 다음 **P1-O3/R2:** 현재 환경·같은 build 실제 전달 승인/거절/core-hook 영향 범위→실제 user GPU/독립 allocation/end/fence/전체 inventory/host FD-VMA/S1/raw/archive/headACK/current·기존 중앙 비영 정산·지원 다중노드/진척·ETA/중지/drain→동일 설치P2 공식 여정/복구→P3 고정 범위 장애/upgrade/backup·restore/RPO·RTO/runbook/RC다. 종료된77364 재poll/재시작·OS/빌드 반복·거절 전달 우회·oldGap/Unknown180 소급 해제0이다.

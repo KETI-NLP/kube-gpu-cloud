@@ -18,6 +18,8 @@
 
 ## 다음 개발·시험
 
-reader 실제 종료 뒤 검토·커밋·문서 chain 통합으로 최신 상태를 전달한다. 이어 같은 build의 현재 환경·기존 실제 전달 승인/거절·core-hook 영향 범위를 대조한다. 거절된 source/단일 ELF 전달을 새 capsule로 재포장하거나 우회하지 않는다.
+reader 실제 종료 뒤 검토·커밋 후 재검토·문서 chain719/720/721의 **9ecbb9d main fast-forward 통합을 완료**했다. [통합 후 독립 대조](../evidence/v0721-main-integration-2026-10-18.json): source1713/보존45·봉인358개 고유 참조·양 작업트리 clean이다. 제품 구현·새 전수·실제 배포 효과0이며 통합 기록의 후속 문서 커밋도 같은 제품 소스를 유지한다.
+
+이어 같은 build의 현재 환경·기존 실제 전달 승인/거절·core-hook 영향 범위를 대조한다. 거절된 source/단일 ELF 전달을 새 capsule로 재포장하거나 우회하지 않는다.
 
 다음 **P1-O3/R2**는 같은 실제 user GPU/독립 allocation/end/fence/전체 inventory/host FD-VMA/S1/raw/archive/headACK/current·기존 중앙 비영 usage/release/원장/Credit과 지원 다중노드/진척·ETA/중지/drain이다. 이어 동일 설치P2 공식 offline/TLS/분리DB/migrate→DB-owner bootstrap→check/API·CLI·worker/access/복구와 P3 고정 지원 범위 장애·upgrade·민감 backup/restore/RPO·RTO/runbook/RC를 수용한다. 완료된 OS/빌드/전수를 반복하거나 선택 기능·새 회계기·Unknown 해제를 추가하지 않는다.

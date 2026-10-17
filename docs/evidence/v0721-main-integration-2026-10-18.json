@@ -1,0 +1,182 @@
+{
+  "integrated_commit": "9ecbb9d9757d6716b26aa01c1343496a60873efd",
+  "integration": "fast-forward only",
+  "integrated_chain": [
+    "0c0beace301bbc88907ebc24dbd8f187b9231955",
+    "00c36870b23585898bc65e2a6a7a49c71bba406e",
+    "9ecbb9d9757d6716b26aa01c1343496a60873efd"
+  ],
+  "fixed_tested_product_source": "5bdb28375728f9a0d23adef22404dd334d7c72f2",
+  "original77364_and_all8workers_actual_exit0_before_integration": true,
+  "whole_collected_called_closed_passed": 21512,
+  "failures_errors_skipped": 0,
+  "source1713_frozen45_SHA_preserved": true,
+  "unique_sealed_references_SHA_verified": 358,
+  "main_and_branch_worktrees_clean_at_review": true,
+  "production_TEST_changes": 0,
+  "new_full_regression_or_cluster_mutations": 0,
+  "first_release_complete": false,
+  "reviews": [
+    {
+      "mode": "precommit",
+      "review_passed": true,
+      "repository": "/tmp/gp719-fixed-candidate.9BxQ6JMe/worktree",
+      "commit": "00c36870b23585898bc65e2a6a7a49c71bba406e",
+      "changed_paths": [
+        "README.md",
+        "docs/design/corrected-candidate-full-closure-v0721.md",
+        "docs/design/release-simplification-revision-plan.md",
+        "docs/design/status.md",
+        "docs/evidence/corrected-candidate-full-closure-v0721-2026-10-18.json",
+        "docs/handoff/sol-development/04-remaining-work.md",
+        "docs/handoff/sol-development/05-test-runbook.md"
+      ],
+      "source1713_frozen45_SHA_preserved": true,
+      "production_TEST_changes": 0,
+      "unique_sealed_references_SHA_verified": 358,
+      "original77364_closed_exit0": true,
+      "whole_collected_called_closed_passed": 21512,
+      "workers_actual_exit0": 8,
+      "new_test_execution_or_actual_cluster_changes": 0,
+      "first_release_complete": false,
+      "checks": [
+        {
+          "command": [
+            "/tmp/gp374.rfGGli80/devsafe/bin/python",
+            "-B",
+            "scripts/check_design.py"
+          ],
+          "actual_exit": 0,
+          "stdout": "{\"requirement_rows\": 268, \"handoff_hashes\": 11, \"local_links\": 6285, \"fences\": \"balanced\"}\n"
+        },
+        {
+          "command": [
+            "git",
+            "diff",
+            "--check"
+          ],
+          "actual_exit": 0,
+          "stdout": ""
+        }
+      ]
+    },
+    {
+      "mode": "committed",
+      "review_passed": true,
+      "repository": "/tmp/gp719-fixed-candidate.9BxQ6JMe/worktree",
+      "commit": "9ecbb9d9757d6716b26aa01c1343496a60873efd",
+      "changed_paths": [
+        "README.md",
+        "docs/design/corrected-candidate-full-closure-v0721.md",
+        "docs/design/release-simplification-revision-plan.md",
+        "docs/design/status.md",
+        "docs/evidence/corrected-candidate-full-closure-v0721-2026-10-18.json",
+        "docs/handoff/sol-development/04-remaining-work.md",
+        "docs/handoff/sol-development/05-test-runbook.md"
+      ],
+      "source1713_frozen45_SHA_preserved": true,
+      "production_TEST_changes": 0,
+      "unique_sealed_references_SHA_verified": 358,
+      "original77364_closed_exit0": true,
+      "whole_collected_called_closed_passed": 21512,
+      "workers_actual_exit0": 8,
+      "new_test_execution_or_actual_cluster_changes": 0,
+      "first_release_complete": false,
+      "checks": [
+        {
+          "command": [
+            "/tmp/gp374.rfGGli80/devsafe/bin/python",
+            "-B",
+            "scripts/check_design.py"
+          ],
+          "actual_exit": 0,
+          "stdout": "{\"requirement_rows\": 268, \"handoff_hashes\": 11, \"local_links\": 6285, \"fences\": \"balanced\"}\n"
+        },
+        {
+          "command": [
+            "git",
+            "diff",
+            "--check"
+          ],
+          "actual_exit": 0,
+          "stdout": ""
+        }
+      ]
+    },
+    {
+      "mode": "integrated",
+      "review_passed": true,
+      "repository": "/home/san/backup/gpu_platform/platform",
+      "commit": "9ecbb9d9757d6716b26aa01c1343496a60873efd",
+      "changed_paths": [
+        "README.md",
+        "docs/design/corrected-candidate-full-closure-v0721.md",
+        "docs/design/release-simplification-revision-plan.md",
+        "docs/design/status.md",
+        "docs/evidence/corrected-candidate-full-closure-v0721-2026-10-18.json",
+        "docs/handoff/sol-development/04-remaining-work.md",
+        "docs/handoff/sol-development/05-test-runbook.md"
+      ],
+      "source1713_frozen45_SHA_preserved": true,
+      "production_TEST_changes": 0,
+      "unique_sealed_references_SHA_verified": 358,
+      "original77364_closed_exit0": true,
+      "whole_collected_called_closed_passed": 21512,
+      "workers_actual_exit0": 8,
+      "new_test_execution_or_actual_cluster_changes": 0,
+      "first_release_complete": false,
+      "checks": [
+        {
+          "command": [
+            "/tmp/gp374.rfGGli80/devsafe/bin/python",
+            "-B",
+            "scripts/check_design.py"
+          ],
+          "actual_exit": 0,
+          "stdout": "{\"requirement_rows\": 268, \"handoff_hashes\": 11, \"local_links\": 6285, \"fences\": \"balanced\"}\n"
+        },
+        {
+          "command": [
+            "git",
+            "diff",
+            "--check"
+          ],
+          "actual_exit": 0,
+          "stdout": ""
+        }
+      ]
+    }
+  ],
+  "private_references": [
+    {
+      "path": "/tmp/gp721-closed-regression.te8OCMDZ/review-precommit.json",
+      "bytes": 1313,
+      "sha256": "7dfd0975e96744c2d9ba26cb7946ec8e4355bfb2f92a0493cb92b128d255adad"
+    },
+    {
+      "path": "/tmp/gp721-closed-regression.te8OCMDZ/review-committed.json",
+      "bytes": 1313,
+      "sha256": "9bbaa41ab1e8398882eee1de26a689748a24a8f675b2a1c1494ac65f0c3a3cea"
+    },
+    {
+      "path": "/tmp/gp721-closed-regression.te8OCMDZ/review-integrated.json",
+      "bytes": 1308,
+      "sha256": "44a1b45fa6b475cbea52cc7ae8ce60c2677250b207845df461480530b317ed71"
+    },
+    {
+      "path": "/tmp/gp721-closed-regression.te8OCMDZ/review.py",
+      "bytes": 4731,
+      "sha256": "152db01efa5f359ae0b57f3e816665d5b8b3018814bb1ac25e2b06c3d9d2693b"
+    },
+    {
+      "path": "/tmp/gp721-closed-regression.te8OCMDZ/make-integration-evidence.py",
+      "bytes": 2130,
+      "sha256": "5f1b02804dedeaa41765e7764f7510753227c524a7a0f6bc4c20be6ce24c0101"
+    },
+    {
+      "path": "/home/san/backup/gpu_platform/platform/docs/evidence/corrected-candidate-full-closure-v0721-2026-10-18.json",
+      "bytes": 22648,
+      "sha256": "2d9324d1e95759652f67394b2454f11482eea69511523d7a83dbe7a39f1c7867"
+    }
+  ]
+}
