@@ -2,6 +2,8 @@
 
 ## v0.722 현재 — 재빌드 없이 같은 후보의 공식 공급·동일 설치 갱신
 
+[Spark V6의 정확한 다음 변경](spark-v6-approval-scope.md)을 기존 승인/거절과 분리해 기록한다. 새 전역 hook/관측 코드 전달의 명시적 답변을 자동 목표 재개로 대신하지 않는다. 대기 중 완료한 CPU 반입/OS/전수·설치 준비나 선택 기능을 반복해 진척으로 세지 않는다. 승인 뒤 실제P1 GPU/독립 증거/중앙 정산·동일 설치P2/P3의 원래 종료 조건을 유지한다.
+
 [실제 근거·남은 단계](candidate718-pilot-acceptance-v0722.md). 같은 전수21512건 통과 source/후보718을 재빌드하지 않고 기존 승인 TLS/WS1 import·CPU smoke·Secret1/Deployment4 release-only CAS/멱등 재검증에 연결했다. Ready4/restart0·설치39 SHA/사용자TLS·DB/PVC/non-release/Unknown180·임시5 정리·서버 종료를 확인했다. DELETE 응답과 부재 확인을 분리하고 초기 영수증/선행 dry-run 거절을 숨기지 않았으며 조건 완화/조기 apply/재생성/DELETE 재발행0이다. 실제 제품718·새 pytest/제품TEST 변경0·새 Spark 코드/설치/hook/GPU/비영 정산0이다. 다음은 별도 전달/core-hook 영향 범위와 실제P1 독립 증거/중앙 정산·다중노드→동일 설치P2/P3/RC이며 거절 우회·OS/반입 반복·Unknown 해제 없이 첫 배포판 미완료를 유지한다.
 
 ## v0.721 이력 — 고정 전수1회 종료·같은 준비물로 실제 수용 진행

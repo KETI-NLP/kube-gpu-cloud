@@ -2,6 +2,8 @@
 
 ## v0.722 현재 — 후보718 실제 공급·기동·멱등성 검증
 
+[Spark 다음 변경 범위](../../design/spark-v6-approval-scope.md)는 로컬 bytes/SHA·기존 승인/거절 구분만 확인했다. 새 pytest/원격 실행0이며 제품1713·동결45/원본11 보존·문서 검증으로 기록한다. 실제 부착/verifier/성능·독립 권위가 검증됐다고 세지 않고, 명시적 답변 없이 캡슐을 전송하거나 준비된 설치/전체 회귀를 반복하지 않는다.
+
 [실제 단계·원문·수용 경계](../../design/candidate718-pilot-acceptance-v0722.md). preflight6758/prepare81275/validate88189·서버91244/create86083/원래watch74707/전송 검증/import84573·cleanup후속27115/smoke90965·fresh47172·최종dry-run24268/apply15140/rerun55337/API26862/최종확인48596은 actual exit0이다. 원래 단계 handle은 모두 종료했으므로 재poll/재시작하지 않는다. 고정 gzip130995000바이트/SHA·ref-content·marker/exit0/restart0·설치39 SHA·실제 사용자 TLS GET·Pod/ReplicaSet UID·DB/PVC/non-release/Unknown180 보존·임시5 부재/listener 종료를 독립 감사 exit0으로 대조했다.
 
 import/smoke 초기 receipt는 DELETE 응답 뒤 부재 확인 전이어서 거절됐다. 같은 journal의 후속 부재 확인으로 완결했고 smoke DELETE 실제1회다. 앞선 rollout-dryrun19682의 FileNotFoundError는 smoke 정리 영수증 부재로 runtime.run/서버 dry-run/쓰기 전 중단된 시도다. 해당 실패 원문은 보존·통과 가산0이며 이후 완결 영수증으로 수행한 최종 dry-run과 apply가 exit0이다. 신규 pytest0·제품/TEST 불변·이전 source 동일 전수21512통과를 새 실행 수로 세지 않는다. 다음은 Spark V6 전달/설치·core-hook 영향 범위 확인 뒤 실제P1 GPU/비영 중앙 정산·다중노드→동일 설치P2/P3/RC다.

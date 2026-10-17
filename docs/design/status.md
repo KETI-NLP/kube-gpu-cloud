@@ -1,5 +1,7 @@
 # v0.722 현재 — 후보718 실제 공급·동일 설치 기동 수용
 
+**현재 착수 조건:** [Spark V6 전달·새 hook의 승인 범위](spark-v6-approval-scope.md)를 대조했다. 기존 요청이 제외했던 새 전역 hook과 관측 코드 전달에 대한 명시적 답변을 기다리며 실제 전달/설치/부착0이다. 자동 목표 재개를 승인으로 보지 않는다. 준비된 캡슐 bytes/SHA를 로컬 확인했고 CPU/OS/전수는 반복하지 않았다. 승인 뒤 현재 환경/권한 재검사→실제P1 수용으로 이어간다.
+
 [실제 검증·남은 개발/시험](candidate718-pilot-acceptance-v0722.md). 고정 source5bdb283/구현4a64082/schema062의 동일 후보718을 재빌드 없이 기존 승인 TLS→workstation1 containerd import/ref-content→비-root/RO/no-hostpath/GPU요청0 CPU smoke→기존 Secret1/Deployment4 release-only CAS에 연결했다. 원래 import/전송서버·smoke·최종 dry-run/apply/멱등 재검증·현재 API 검증 모두 actual exit0이다. 제품4 Ready/restart0·설치39모듈 SHA·같은 사용자 TLS GET·재검증의 같은 Pod/ReplicaSet UID·DB/PVC/non-release·Unknown180/예약/Credit 차단을 확인했다.
 
 import4/smoke1은 원래 UID/current 권한/journal로 정리하고 최종 GET 부재·listener 종료를 확인했다. 지연 DELETE 부재 전 영수증2개와 이에 앞선 release dry-run의 선행 조건 거절은 보존했다. 실제 재생성/DELETE 재발행·조기 apply/DB 편집/Unknown 해제0이다. 제품/TEST 변경·신규 pytest0·같은 source의 이전 전체21512수집/실행/통과는 참조만 한다. 실제 제품은718이며 준비 snapshot의 LOCAL/pending 표시는 역사로 보존한다.

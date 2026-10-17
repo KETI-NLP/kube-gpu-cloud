@@ -4,6 +4,8 @@
 
 ## v0.722 현재
 
+다음 Spark 변경은 [공식 V6 전달·추가 hook의 명시적 범위 승인](docs/design/spark-v6-approval-scope.md)을 기다린다. 기존 pilot718은 유지하며 자동 목표 재개만으로 새 host 작업을 수행하지 않는다.
+
 [후보718 실제 반입·같은 pilot 기동 수용](docs/design/candidate718-pilot-acceptance-v0722.md): 같은 전수21512건 통과 source5bdb283의 후보718을 공식 TLS→workstation1 import/ref-content→no-hostpath CPU smoke→release-only CAS로 연결했다. 제품4 Ready/restart0·설치39모듈 SHA·사용자 TLS GET·멱등 재검증의 같은 Pod/ReplicaSet UID·DB/PVC/non-release/Unknown180 보존을 확인했다. 임시5개는 원래 UID 정리·최종 부재/서버 종료 확인이다. 실제 제품은718이며 Spark 새 V6 설치/hook·사용자GPU/비영 정산·P2/P3 전체는 아직 미수용이다. 다음은 실제P1 독립 증거/중앙 정산·다중노드→동일 설치P2/P3/RC이며 첫 배포판 미완료다.
 
 ## v0.721 이력

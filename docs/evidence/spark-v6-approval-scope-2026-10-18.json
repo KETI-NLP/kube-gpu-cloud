@@ -1,0 +1,29 @@
+{
+  "snapshot_date_kst": "2026-10-18",
+  "kind": "local scope comparison only; not execution authority",
+  "product_source_commit": "5bdb28375728f9a0d23adef22404dd334d7c72f2",
+  "actual_pilot_image": "v0.718",
+  "new_explicit_scope_approval_received_this_turn": false,
+  "automatic_goal_continuation_not_interpreted_as_approval": true,
+  "later_explicit_user_reply_must_supersede_this_snapshot": true,
+  "prior_remote_observation_source_transfer": "auto-review denied, not retried or repackaged",
+  "prior_single_callback_ELF_export": "auto-review denied; independent public signed Ubuntu input already used for static ABI, no private export needed",
+  "prior_async_scope_excluded_new_hooks_GPU_DB_changes": true,
+  "new_capsule_bytes": 138209280,
+  "new_capsule_SHA_verified_locally": "2a8bad96b2d074eafe0bfdef57feba600a8b963bbe2c31c8f2f74fef97d10e8b",
+  "new_immutable_prefix": "/var/lib/gpu-platform/runtime-pilot-82264f3a8039fea0956e519055a0290d",
+  "capsule_credentials_keys_included": 0,
+  "delta_from_V5": {"hooks": 4, "maps": 5, "trace_FDs": 17, "pins": 13},
+  "V6_total_planned": {"hooks": 42, "maps": 44, "trace_FDs": 170, "pins": 128},
+  "new_core_functions": ["dma_buf_export", "kfree"],
+  "kfree_global_dispatch_performance_measured": false,
+  "fresh_target_current_authority_and_effect_check_required_before_execution": true,
+  "new_remote_transfer_installation_hooks_GPU_DB_mutations_or_pytest": 0,
+  "already_completed_CPU_supply_OS_and_full_regression_not_repeated": true,
+  "first_release_complete": false,
+  "private_references": [
+    {"path": "/tmp/gp696.licBbjQs/compiled-transfer-decision.json", "bytes": 642, "sha256": "df3fe96b4a82452e6167e1988caf4fe6ebee6c06eceedcd7120ffaa0d27a3408"},
+    {"path": "/tmp/gp718-candidate-contract.stCt5KtL/native-arm64/inputs/capsule-arm64-review-result.json", "bytes": 1205, "sha256": "e1e2c7ba286ad899d1b5b5396fd60a506f23fc7ddd10b75543a8293c6b790821"},
+    {"path": "/tmp/gp718-candidate-contract.stCt5KtL/native-arm64/inputs/capsule-arm64-review/inputs.tar", "bytes": 138209280, "sha256": "2a8bad96b2d074eafe0bfdef57feba600a8b963bbe2c31c8f2f74fef97d10e8b"}
+  ]
+}

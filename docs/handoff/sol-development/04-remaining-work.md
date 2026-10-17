@@ -2,6 +2,8 @@
 
 ## v0.722 현재 — 동일 후보718 실제 공급·기동 완료
 
+현재 P1-O3/R2의 다음 외부 변경은 [명시적 승인 대기 범위](../../design/spark-v6-approval-scope.md)다. 같은 ARM V6 캡슐의 Spark 전달/새 불변 설치와 추가4hook·전역 kfree 영향을 기존 승인과 구분한다. 자동 목표 재개는 승인으로 해석하지 않으며, 이전 거절 재포장/실제 실행·완료한 CPU/OS/전수 반복0이다. 사용자 답변 뒤 실제 시작 전 current/권한/영향을 다시 검증한다.
+
 [실제 결과·미완료 조건](../../design/candidate718-pilot-acceptance-v0722.md). 같은 source5bdb283/후보718의 공식 TLS→WS1 import/ref-content·no-hostpath CPU smoke·release-only CAS·제품4 Ready/restart0·설치39 SHA·사용자 TLS GET·멱등 Pod/ReplicaSet UID·DB/PVC/non-release/Unknown180 보존을 실제 대조했다. 임시5개 원래 UID 정리/최종 부재·서버 종료다. DELETE 지연 전 영수증/선행 dry-run 중단도 보존하며 actual 조기 apply/재생성·DELETE 재발행0이다. 실제 제품718·신규 pytest/생산TEST 변경0·기존 전수21512통과 합산0·첫 배포판 미완료다.
 
 다음 **P1-O3/R2:** 같은 build 공식 ARM V6 불변 설치/관측 코드 전달·전역 core hook 영향과 기존 승인/거절 대조→실제 user GPU/독립 allocation/end/fence/전체 inventory/host FD-VMA/S1/raw/archive/headACK/current·기존 중앙 비영 정산·지원 다중노드/진척·ETA/중지/drain→동일 설치P2 공식 여정/복구→P3 고정 범위 장애/upgrade/backup·restore/RPO·RTO/runbook/RC다. 이번 CPU 수용을 Spark/새 hook 권한으로 확대·거절 재포장·OS/반입 반복·oldGap/Unknown180 소급 해제0이다.
