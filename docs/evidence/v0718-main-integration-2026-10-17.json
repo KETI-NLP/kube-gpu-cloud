@@ -1,0 +1,55 @@
+{
+  "development_version": "v0.718",
+  "schema_version": 62,
+  "previous_main": "33e329d5f5bb8f09e06850187233818ad3845070",
+  "implementation_commit": "4a640826592579ba98951df65166034a0fc5ffa2",
+  "fast_forward_completed": true,
+  "main_and_branch_clean_at_integrated_review": true,
+  "source_files": 1713,
+  "source_manifest": {
+    "path": "/tmp/gp718-candidate-contract.stCt5KtL/related-final/source-after.json",
+    "sha256": "034faba745bf33642372a051850a2f8c9ed6963e79bdbb94aba83037cdd6b43f"
+  },
+  "reviews": [
+    {
+      "phase": "precommit",
+      "path": "/tmp/gp718-candidate-contract.stCt5KtL/review-precommit.json",
+      "sha256": "1dfdba627503568c210365766f83deca7ac40c980daea87d814108ef34f0a340",
+      "actual_exit": 0
+    },
+    {
+      "phase": "committed",
+      "path": "/tmp/gp718-candidate-contract.stCt5KtL/review-committed.json",
+      "sha256": "30a86009b9854e97e1e19bf604371b7cba55e4093a1966d7748524fdfcf88b45",
+      "actual_exit": 0
+    },
+    {
+      "phase": "integrated",
+      "path": "/tmp/gp718-candidate-contract.stCt5KtL/review-integrated.json",
+      "sha256": "ad9d9eb0fa97d3490033b9fe6d122bab52492fd105d3c8ff929ef03308408b98",
+      "actual_exit": 0
+    }
+  ],
+  "sealed_current_references_verified": 118,
+  "sealed_v0717_references_verified": 244,
+  "frozen45_other_source1711_native38_payload756_preserved": true,
+  "new_cases": 10,
+  "red_collected_called_closed": 10,
+  "red_passed_failed": [3, 7],
+  "green_collected_called_closed_passed": 10,
+  "related_files": 19,
+  "related_collected_called_closed_passed": 782,
+  "related_failures_errors_skipped": 0,
+  "static_commands_passed": 13,
+  "whole_collected": 21512,
+  "whole_executed_passed_at_integration": 0,
+  "new_whole_passes_created_by_integration": 0,
+  "candidate718_image_or_capsule_builds_at_integration": 0,
+  "candidate_promoted": false,
+  "actual_image": 690,
+  "last_actual_acceptance": 694,
+  "actual_cluster_host_DB35_GPU_accounting_changes": 0,
+  "oldGap_Unknown180_preserved": true,
+  "first_release_complete": false,
+  "next": "Freeze this source including installer version for one full regression; parallel same-source unreleased local official offline candidate/native preparation only. Actual P1/P2/P3 acceptance still required."
+}

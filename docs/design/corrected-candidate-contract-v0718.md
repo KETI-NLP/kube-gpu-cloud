@@ -20,6 +20,8 @@ offline 사전 대조에서 upstream1409·기존 template2·wheel7·payload756·
 
 ## 다음 개발·시험
 
+**4a64082 main 통합 완료:** 커밋 전·커밋 후·통합 후 검토 actual exit0, source1713·native38·payload756·보존45·현재118/이전244 참조 대조를 완료했다. [실제 통합 기록](../evidence/v0718-main-integration-2026-10-17.json). 문서 후속까지 고정한 HEAD로 전체21512건 단회 실행을 시작하며 최종 통과는 대기한다. 문서 작성/통합 시점의 새 전수 실행·통과와 후보718 build는0이다.
+
 관련 시험 실제 종료·원문/source 대조→검토·커밋·main 통합 후 **동일 후보/설치자 RC source를 고정해 전수1회**를 실행한다. 같은 source의 공식 offline CPU 후보/native ARM·AMD64/capsule 로컬 준비는 전수와 병행하되, 전수 수용과 실제 배포 승격은 분리한다. 새 build의 native 입력과 capsule/payload/lock·CLI/import를 실제 대조하고 기존 이미지/설치물은 보존한다. source가 달라진 이전 전수 통과를 가져오지 않는다.
 
 이후 **P1-O3/R2:** 같은 build의 실제 user GPU·독립 allocation/end/fence·전체 inventory/host FD-VMA·S1/raw/archive/headACK/current·기존 중앙 비영 usage/release/원장/Credit·지원 다중노드/진척·ETA/중지/drain→같은 설치P2 offline/TLS/분리DB/migrate→owner bootstrap→check/API·CLI·worker/제한 자격/복구→P3 고정 지원 범위의 장애·upgrade·backup/restore/RPO·RTO/runbook/RC다.

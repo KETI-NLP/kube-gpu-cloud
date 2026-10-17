@@ -1,5 +1,7 @@
 # v0.718 현재 — 같은 보정 후보·닫힌 설치자 계약 고정
 
+검토·커밋 후 재검토와 **4a64082 main fast-forward 통합 완료**·통합 후 source1713/다른1711/native38/payload756/보존45/현재118·v717의244 참조를 대조했다. [실제 통합 기록](../evidence/v0718-main-integration-2026-10-17.json). 이 문서 후속 커밋까지 고정한 소스로 전체21512건을 단회 실행하고 최종 수용을 기다린다. 통합 당시 새 전수 통과0이며 미승격 LOCAL 준비만 병행한다.
+
 [최소 변경·시험·다음 단계](corrected-candidate-contract-v0718.md). 생산 변경은 기존 닫힌 설치자 allowlist의 정확한718 한 literal뿐이며 현재 권한·CAS·응답 유실/멱등 재시작·non-release 자격/archive 보존은 불변이다. 신규10건 red3통과/7실패→green10통과·정적13명령/mypy680 통과다. 관련19파일 **782수집/call/종료/통과·실패/오류/skip0·actual exit0**이며 collection/raw/JUnit/source1713 전후SHA를 대조했다.
 
 source1713 중 다른1711개/native38/package payload756·wheel7 동일성을 대조했다. 전체681파일 **21512건은 수집만·현재 전수 실행/통과0**이다. 같은 native 입력의 이전664/race664를 이번 실행 수로 가산하지 않는다. offline upstream1409/템플릿2/wheel7/의존31 사전 대조만 완료했으며 후보718 이미지/native capsule 빌드·승격·실제 배포0이다. 초기 사전 검증기의 map key 표기 오류는 원본 보존·기대 경로만 교정했고 제품/TEST 변경·통과 가산0이다.

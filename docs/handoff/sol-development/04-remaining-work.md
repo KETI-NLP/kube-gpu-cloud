@@ -2,6 +2,8 @@
 
 ## v0.718 현재 — 같은 후보/설치자 계약과 최종 source 고정
 
+**4a64082 main 통합·커밋/통합 후 검토 완료**·양 작업트리 clean·source1713/native38/payload756/보존45/원문 참조 대조다. [통합 기록](../../evidence/v0718-main-integration-2026-10-17.json). 문서 후속까지 고정한 HEAD의 전수21512건 단회 실행·최종 수용으로 진행하며 통합 자체의 새 전수 통과0이다.
+
 [구현·시험·미완료 조건](../../design/corrected-candidate-contract-v0718.md). 닫힌 설치자에718 한 literal과 새10조건만 추가했다. red3통과/7실패→green10통과·정적13명령 통과이며 관련19파일 **782수집/call/종료/통과·실패/오류/skip0·actual exit0**·원문/source 대조 완료다. 다른 source1711개/native38/payload756/wheel7 불변·전체21512건은 수집만이다. 후보718 이미지/native capsule은 아직 빌드·승격·실제 설치하지 않았다.
 
 다음 **CI/P1-O3/R2:** 관련 최종 대조·검토/커밋/통합→같은 후보/설치자 고정 source 전수1회·같은 source 공식 offline 준비(미승격 LOCAL만 병행)→실제 user GPU/독립 allocation/end/fence/전체 inventory/host FD-VMA/S1/raw/archive/headACK/current·기존 중앙 비영 정산/지원 다중노드→동일 설치P2/P3/RC다. 종료된10765·40805 재시작·과거 통과 소급·거절 전달 우회·OS/설치 반복·oldGap/Unknown180 해제0·첫 배포판 미완료다.
