@@ -1,6 +1,6 @@
 # v0.704 — 새 journal 읽기의 중복 replay 제거
 
-기준 `899b5d7ffdc9fdd7e910dda90807e16ecce72cfb` / DB schema062. 같은 Git 저장소의 분리 branch에서 기존 shared journal의 중복 계산만 제거한다. 상태·서명·권한 캐시, 새 회계기·상태 권위, 현재성 검사 생략은 추가하지 않는다. 원래 `main`의 source1707/HEAD와 기존 자료는 보존한다.
+기준 `899b5d7ffdc9fdd7e910dda90807e16ecce72cfb` / DB schema062. 같은 Git 저장소의 분리 branch에서 기존 shared journal의 중복 계산만 제거했다. 상태·서명·권한 캐시, 새 회계기·상태 권위, 현재성 검사 생략은 추가하지 않는다. 원래 `main`의 source1707/HEAD를 모든 reader 종료까지 유지한 뒤 `b935c2f`로 fast-forward 통합했다. 원전수의 실패 기록과 기존 자료는 보존한다.
 
 ## 확인된 동작과 수정 계약
 
@@ -26,6 +26,6 @@
 
 수정 계측기로 원래8개 선택·순서의 e93 전수는21468수집/call/종료,21466통과/2실패·오류/skip0으로 끝까지 마쳤다. 실패는 기존 패키지 의존 경계와 정확한 직접 참조 목록이며 v703에 보정했다. 원래 첫 계측 시도의 INTERNALERROR 두 건·명시적 중단 여섯 건·부분 결과 제외·원본76파일 SHA·새 `/tmp` orphan DB의 명시적 종료와 데이터 보존도 유지한다. 과거 CPU publication/RPC bootstrap의 역사적 원인을 이번 통과로 소급 확정하지 않는다.
 
-현재 source1710의 최종 관련 검증과12경로 최종 검토10개 관문이 실제 exit0으로 종료됐다. private176/이전138개 SHA·원본45개·자격 패턴·보호 경로와 현재성/ELF 불변을 대조했다. 커밋·main 통합과 새 고정 소스 전수가 남았다. 원래 전수 종료 사실은 새 보정 소스의 전수 통과가 아니다. 마지막 실제 제품 image690/수용694·후보697 철회·새 배포/GPU/실제 비영 정산0을 유지한다.
+현재 source1710의 최종 관련 검증과12경로 최종 검토10개 관문이 실제 exit0으로 종료됐다. private176/이전138개 SHA·원본45개·자격 패턴·보호 경로와 현재성/ELF 불변을 대조했다. 커밋 `b935c2f` 후 재검토도 통과했고 main fast-forward 뒤 같은 source1710 SHA·private176/이전138·SQL001..062/uv.lock/보존45개·양쪽 깨끗한 작업트리를 실제 대조했다. 통합은 새 pytest 통과를 가산하지 않는다. 증거의 main_integration_followup에 닫힌 통합 결과와 다음 전수의 준비 입력 경로/크기/SHA를 기록한다. 문서 작성 시점 새 고정 소스 전수 통과0이다. 원래 전수 종료 사실은 새 보정 소스의 전수 통과가 아니다. 마지막 실제 제품 image690/수용694·후보697 철회·새 배포/GPU/실제 비영 정산0을 유지한다.
 
-다음 **CI/P1-O3:** 관련 검증/검토/커밋→main 통합→고정 보정 소스 전수→같은 build의 적격 독립 allocation/end/fence/전체 inventory/host FD-VMA→같은 실제 user GPU/S1/raw/archive/headACK/current→기존 중앙 비영 usage/원장/Credit→지원 다중노드/진척·ETA/중지·drain→같은P2 공식 사용자 여정/복구→P3 장애·backup/restore·RPO/RTO·runbook·RC다. 첫 배포판은 미완료이며 완료한 OS/설치나 과거 Gap/Unknown 해제를 반복하지 않는다.
+다음 **CI/P1-O3:** 고정 main 소스21490건의 새 전수→같은 build의 적격 독립 allocation/end/fence/전체 inventory/host FD-VMA→같은 실제 user GPU/S1/raw/archive/headACK/current→기존 중앙 비영 usage/원장/Credit→지원 다중노드/진척·ETA/중지·drain→같은P2 공식 사용자 여정/복구→P3 장애·backup/restore·RPO/RTO·runbook·RC다. 첫 배포판은 미완료이며 완료한 OS/설치나 과거 Gap/Unknown 해제를 반복하지 않는다.

@@ -519,7 +519,69 @@
   "current_permission_CAS_ELF_FD_history_accounting_checks_preserved": true,
   "state_signature_authority_cache_added": false,
   "duplicate_accountant": false,
-  "main_integration_pending_final_review": true,
+  "main_integration_pending_final_review": false,
+  "integration_documentation_review": {
+  "path": "/tmp/gp704-final-full.JfKhWQwL/integration-doc-review.json",
+  "bytes": 307,
+  "sha256": "09cb6b262d34ef1bdf33d73ed2d50c48c69cb3be7bc49902a78c1c41aa0cd1b8",
+  "actual_exit_code": 0,
+  "checks": 3,
+  "documentation_only_paths": 10
+},
+  "main_integration_followup": {
+  "result": {
+    "version": "0.704",
+    "database_schema": "062",
+    "integrated_commit": "b935c2fa2cc53427c2d96241765e30298711e379",
+    "source_files": 1710,
+    "branch_and_main_source_SHA_equal": true,
+    "frozen45_preserved": true,
+    "SQL001_062_and_uv_lock_preserved": true,
+    "private_references": [
+      {
+        "version": "0.703",
+        "verified_private_references": 138
+      },
+      {
+        "version": "0.704",
+        "verified_private_references": 176
+      }
+    ],
+    "current_related_passed": 540,
+    "integration_only_no_new_test_passes": 0,
+    "both_worktrees_clean": true,
+    "actual_cluster_or_DB35": false,
+    "actual_GPU_or_nonzero_settlement": false,
+    "first_release_complete": false
+  },
+  "artifacts": [
+    {
+      "path": "/tmp/gp704-final-full.JfKhWQwL/integration-result.json",
+      "bytes": 675,
+      "sha256": "6049424b7695ee0fd466e66f58a3dce6b4fdcecd1c0506ef1a3674a97ed5320c"
+    },
+    {
+      "path": "/tmp/gp704-final-full.JfKhWQwL/check-integration.py",
+      "bytes": 2714,
+      "sha256": "67e17bf5ba4a0dc0d869bf599620b16c1eed0573b76c7ebc0e394b05dae52d22"
+    },
+    {
+      "path": "/tmp/gp704-final-full.JfKhWQwL/run.py",
+      "bytes": 8765,
+      "sha256": "3a71fbc121ffdabe7ccf7a3fc3d4085fdd98800f3cf3b78e80ad710749a6a32f"
+    },
+    {
+      "path": "/tmp/gp704-final-full.JfKhWQwL/progress.py",
+      "bytes": 2004,
+      "sha256": "c19037eadf87250d9a1b4bb731639656b61a03dd34ee98283a7bbeafea504cc2"
+    }
+  ],
+  "actual_audit_exit_code": 0,
+  "whole_execution_at_recording": 0,
+  "whole_passes_at_recording": 0,
+  "prepared_next_full_cases": 21490,
+  "prepared_next_full_files": 680
+},
   "actual_GPU_deployment_or_settlement": false,
   "actual_product_last_known_image": "0.690",
   "last_actual_acceptance": "0.694",
@@ -1418,5 +1480,5 @@
       "sha256": "124fd50cb6d223cdd18fedc166d00af7254199b6e6dedf9be82f71db87af6d01"
     }
   ],
-  "next_ticket": "CI/P1-O3: review/commit/integrate, fresh corrected-source full, then same-build independent allocation/end/fence/inventory/hostFDVMA→same-user GPU/S1/raw/archive/headACK/current→existing nonzero usage/ledger/Credit; supported multinode/progressETA/stopdrain→same-install P2 official journey/recovery→P3 faults/backuprestore/RPOR­TO/runbooks/RC."
+  "next_ticket": "CI/P1-O3: fresh integrated-source full (21490 collected; no full passes at recording), then same-build independent allocation/end/fence/inventory/hostFDVMA→same-user GPU/S1/raw/archive/headACK/current→existing nonzero usage/ledger/Credit; supported multinode/progressETA/stopdrain→same-install P2 official journey/recovery→P3 faults/backuprestore/RPOR­TO/runbooks/RC."
 }
