@@ -2,6 +2,8 @@
 
 ## v0.717 현재 — 실제 syscall EINTR 보정·관련/경쟁 시험 완료
 
+검토·커밋 후 재검토를 거쳐 **b337ea0 main 통합 완료**·source1713 SHA/보존45/원문 참조 일치·양 작업트리 clean을 확인했다. [통합 기록](../../evidence/v0717-main-integration-2026-10-17.json). 종료된10765·40805를 다시 실행하지 않고 아래 동일 후보/설치자 묶음으로 진행한다.
+
 [근거·구현·실제 결과](../../design/bounded-pidfd-eintr-v0717.md). 자기 process/thread의10초 kernel probe에서 alive pidfd Poll(0)의 EINTR8931회를 확인하고 같은0-timeout 읽기만 최대3회로 제한했다. 다른 오류/peer 종료/current·신원·RPC·회계 경계 불변이다. Go red10중6실패→green10통과·전체 native664/race664·Python5파일125통과·정적13명령 통과다. 초기112 VCS fixture setup 오류·원래 실패는 보존/가산0이다. source1713의 전체21502건은 수집만이다.
 
 순서 진단40805는 actual exit1·885실행/종료·884통과/별도 Begin 실패1이며 원래 Finish는 미재현·정확한 과거 원인 미확정이다. 이전 main/source1712 원전수10765도 actual exit1·21502수집/call/종료·21501통과/1실패·오류/skip0으로 끝났고 raw/JUnit/source/보존45를 대조했다. 그 통과를 수정 source1713으로 소급하지 않는다. 모든 원래 source reader 종료 후 검토/커밋·통합으로 전달한다.

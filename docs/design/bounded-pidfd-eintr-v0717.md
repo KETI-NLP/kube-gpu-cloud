@@ -30,6 +30,8 @@
 
 ## 다음 개발·시험과 실제 수용
 
+**b337ea0 main 통합 완료:** 커밋 후·통합 후 검토가 각각 actual exit0이며 branch/main source1713·보존45·현재244/이전157 참조 SHA를 확인했다. [통합 증거](../evidence/v0717-main-integration-2026-10-17.json). 이 문서 후속은 제품 소스 변경이나 추가 시험 통과가 아니다.
+
 원전수와 순서 진단의 실제 종료·원문 대조를 완료했으며 원래 main source reader는 모두 종료했다. 보정의 검토·커밋/통합 후 **같은 후보·공식 offline native 설치물·닫힌 설치자 버전 계약까지 묶어 RC 소스를 고정**하고 필요한 관련 검증 뒤 전체 회귀1회를 수행한다. 과거 ARM/AMD64 설치물과 후보712는 보존하지만 변경된 native client의 수용 증거로 relabel하거나 가산하지 않는다. Python payload756은 그대로이고 native 입력38개 중 client1개 SHA만 바뀌었다.
 
 이어 **P1-O3/R2**의 같은 build 실제 user GPU·독립 allocation/end/fence·전체 inventory/host FD-VMA·S1/raw/archive/headACK/current·기존 중앙 비영 정산/지원 다중노드·진척/ETA·중지/drain→동일 설치P2 offline/TLS/분리DB/migrate→owner bootstrap→check/API·CLI·worker/제한 자격/복구→P3 고정 지원 범위의 장애·upgrade·backup/restore/RPO·RTO/runbook/RC가 남는다. 조건을 줄이거나 Go/진단 통과만으로 첫 배포판 완료를 선언하지 않는다.

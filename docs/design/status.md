@@ -1,5 +1,7 @@
 # v0.717 현재 — 실제 pidfd EINTR·제한된 syscall 재검사 보정
 
+검토·커밋 후 재검토와 **b337ea0 main fast-forward 통합을 완료**했다. 통합 후 branch/main source1713 SHA·보존45·현재244/이전157 원문 참조를 대조했고 양 작업트리는 깨끗했다. [실제 통합 기록](../evidence/v0717-main-integration-2026-10-17.json). 통합으로 새 전수 통과나 실제 배포가 생기지는 않는다. 종료된10765·40805를 다시 poll/재시작하지 않는다.
+
 [구현·실제 시험·역사적 원인 구분](bounded-pidfd-eintr-v0717.md). 개발 호스트의 자기 process/thread만 사용한10초 자가 커널 시험에서 alive pidfd의 Poll(0) EINTR8931회·다른 오류0을 확인했다. 같은 held FD/interest/timeout0 syscall만 exact EINTR에 최대3회로 제한했고 지속 오류/peer 종료·기존 신원/current/CAS·RPC/회계 검사는 보존했다. client의 나머지 전체 bytes·기존 source1711개 불변·새 Go TEST1개/source1713이다.
 
 Go red10 run/4통과/6실패→green10통과(상위1/조건9 포함)·전체 native664/별도 race664·Python 관련5파일125수집/call/종료/통과·정적13명령/mypy680 통과다. 초기125건의112 fixture VCS setup 오류는 보존·가산0·TEST 도구 환경만 교정했다. 현재 수정 source 전체21502건은 수집만·전수 실행/통과0이다.
