@@ -2,7 +2,11 @@
 
 ## 현재 상태
 
-## v0.714 현재
+## v0.715 현재
+
+[같은 제품 AMD64 offline 설치물 LOCAL 준비](docs/design/amd64-local-preparation-v0715.md): native3/capsule·파일45+manifest·payload756/native38과 공식 fresh offline wheel7/의존31/import39/CLI27을 exit0으로 대조했다. 독립 로컬 준비만 같은 전수와 병행·실제 host 설치/전달/GPU/정산0이다. 현재21502건은 최종 수용 대기이며 main은 고정한다. 다음은 실제 전수 종료 대조→같은 build 실제P1/P2/P3/RC다. 첫 배포판 미완료다.
+
+## v0.714 이력
 
 [공식 공개 드라이버 입력·정적 ABI 대조](docs/design/public-driver-abi-v0714.md): Ubuntu 서명→Packages→정확한 공개 arm64 패키지 사슬을 검증했고 modules의 nvidia.ko 전체 SHA/build ID가 생산 pin/과거694와 일치했다. callback/ops/공개 BTF를 로컬 대조했으며 Spark 반출/설치/새 hook/GPU/회계 효과0이다. 현재 loaded 상태나 물리 반환 증거는 아니다. 같은21502건 전수는 아직 최종 수용 대기이며 main을 유지한다. 다음은 전수 종료 대조→AMD64 설치물→실제P1/P2/P3 수용이다.
 

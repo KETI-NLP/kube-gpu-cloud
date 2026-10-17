@@ -1,4 +1,12 @@
-# v0.714 현재 — 공개 서명 드라이버 입력·고정 정적 ABI 대조
+# v0.715 현재 — 동일 AMD64 offline 설치물 LOCAL 준비
+
+[실제 결과·순서 분리·다음 작업](amd64-local-preparation-v0715.md). source1712/main5bbf899·같은 전수10765를 유지한 채 native3/새 v6 AMD64 capsule을 낮은 우선순위로 준비했다. 빌드/공식 fresh offline 설치 exit0·ELF3/파일45+manifest/총46·payload756/native38/upstream1409 SHA 대조·wheel7/의존31/import39/CLI27 실행이다. AMD64 최소 glibc2.34·ARM capsule 불변·이전 sealed265refs/보존45 대조다.
+
+현재 설치자 전수와 독립인 **미승격 로컬 준비만 병행**하도록 private 순서를 분리했고 원래 계획/script를 보존했다. 생산/TEST·권한/CAS·회계/timeout 변경0·신규 pytest0·현재21502건 전수 최종 수용 대기다. 별도 branch 검토/커밋·reader 종료 전 main 통합0이다. 실제 전달/host 설치/runtime 기동/GPU/정산0이며 제품690/수용694·후보712 LOCAL/697 철회다.
+
+다음은 같은 전수 실제 종료·실패/원문/source 대조→같은 build 현재 환경/권한/영향·남은 실제 전달/core-hook 검토→같은 user GPU/독립 증거/중앙 비영 정산·다중노드→동일 설치P2/P3/RC다. 이전 제품21492통과/부분 전수/로컬 설치를 실제 수용으로 가져오지 않는다. oldGap/Unknown180 보존·첫 배포판 미완료다.
+
+# v0.714 이력 — 공개 서명 드라이버 입력·고정 정적 ABI 대조
 
 [출처·실제 로컬 분석·다음 작업](public-driver-abi-v0714.md). Ubuntu InRelease 서명/현재 Date→Packages SHA→정확한 arm64 package2개/SHA를 검증했다. 공개 signed nvidia.ko의 전체 SHA/build ID/srcversion이 생산 pin·과거 실제694와 일치하며 다른 SHA의 objects 파일은 동일 입력으로 채택하지 않았다. 현재 loaded 상태의 재검증은 아니다.
 

@@ -1,0 +1,520 @@
+{
+  "development_version": "0.715",
+  "schema": 62,
+  "baseline_commit": "5bbf899a6f0ed7ed06832e9ba3b4777f54af124f",
+  "documentation_parent": "2b9d44e2e4365822e54a02ebddfc26038437dc4a",
+  "product_source_commit": "4e970bb43c47bae9fd7e4f7ba4133ba49865a950",
+  "scope": "LOCAL unreleased AMD64 original-daemon/shim/frontend and offline capsule/CPU install only",
+  "artifact_audit": {
+    "observed_at": "2026-10-17T12:37:27.213526+00:00",
+    "fixed_commit": "5bbf899a6f0ed7ed06832e9ba3b4777f54af124f",
+    "source_files_SHA_unchanged": 1712,
+    "frozen45_SHA_unchanged": true,
+    "production_or_TEST_changes": 0,
+    "new_pytest_collected_executed_passed": 0,
+    "actual_native_build_exit": 0,
+    "actual_capsule_and_CPU_install_exit": 0,
+    "native_ELF_headers_SHA_verified": 3,
+    "native_inputs_SHA_exact": 38,
+    "capsule_files_SHA_verified": 45,
+    "staged_regular_files_including_manifest": 46,
+    "product_payload_SHA_exact_and_equal_ARM": 756,
+    "product_wheels_installed": 7,
+    "runtime_imports": 39,
+    "console_entry_points_executed": 27,
+    "dependency_wheels_installed": 31,
+    "offline_fresh_environment_without_development_bridge": true,
+    "minimum_glibc": [
+      2,
+      34
+    ],
+    "upstream_files_SHA_unchanged": 1409,
+    "prior_sealed_refs_SHA_verified": 265,
+    "capsule_SHA": "5b8a41510fa4342a455c958f1329664941699ec130292e1bf576782a816e7f1a",
+    "capsule_bytes": 143677440,
+    "ARM_capsule_preserved": true,
+    "local_build_niceness": 19,
+    "private_plan_sequencing_change": "unreleased local preparation overlaps installer-only regression, not promotion or actual deployment",
+    "original_private_preflight_and_driver_preserved": true,
+    "current_full_session": 10765,
+    "current_full_collected": 21502,
+    "current_full_acceptance_not_inferred": true,
+    "host_installation_transfer_cluster_DB35_GPU_or_accounting_effects": 0,
+    "first_release_complete": false
+  },
+  "native_build_session9437_actual_exit": 0,
+  "capsule_and_CPU_install_session43823_actual_exit": 0,
+  "artifact_audit_session58292_actual_exit": 0,
+  "fresh_offline_wheel_smoke": {
+    "contract": "gpu-platform-release-install-smoke/v2",
+    "wheel_manifest_sha256": "b709187a7c7d78bf6feca8db18634fe1ee2b9ab822e0d71a59bca053ce95788c",
+    "python_version": "3.12.3",
+    "architecture": "x86_64",
+    "product_wheels_installed": 7,
+    "product_modules_imported_from_fresh_environment": 7,
+    "release_runtime_modules_imported": 39,
+    "console_entry_points_executed": 27,
+    "offline_product_install": true,
+    "dependency_wheels_installed": 31,
+    "dependency_wheel_manifest_sha256": "a82857062aeb8c69270c56c0f14e388853ea1746626a2118de51d59b5b97925d",
+    "dependency_requirements_sha256": "a179bd0b322d42ee465e4ca37ec92cb2aae4ccf40978d87249c757339f958783",
+    "uv_lock_sha256": "f19e81dbed89e9337392736fd4bb0322f34c470755bd359e51253a4b9a1f1f91",
+    "third_party_dependencies_installed_from_wheelhouse": true,
+    "development_dependency_bridge_used": false,
+    "fresh_virtual_environment": true,
+    "live_cluster_contacted": false,
+    "managed_database_contacted": false,
+    "pilot_host_accepted": false,
+    "release_candidate_accepted": false
+  },
+  "current_whole_session": 10765,
+  "current_whole_collected": 21502,
+  "current_whole_final_acceptance_pending": true,
+  "partial_or_historical_whole_passes_adopted": 0,
+  "sequencing_change_explicit_local_preparation_only": true,
+  "production_or_TEST_source_changes": 0,
+  "new_pytest_collected_executed_passed": 0,
+  "actual_product_image": 690,
+  "last_actual_acceptance": 694,
+  "candidate712_local_only": true,
+  "candidate697_withdrawn": true,
+  "first_release_complete": false,
+  "host_installation_transfer_new_hook_cluster_DB35_GPU_or_accounting_effects": 0,
+  "private_references": [
+    {
+      "path": "/tmp/gp713-reviewed-candidate.mfMQIGr7/full-actual/source-before.json",
+      "bytes": 211943,
+      "sha256": "868bfe8fa49a5dfe32be42d8ff9459ad20cfeb9f1715f7117a01e1af39887bd7"
+    },
+    {
+      "path": "/tmp/gp714-amd64-ready.MTafICOs/capsule-started.json",
+      "bytes": 121,
+      "sha256": "375d07e2299aa85a189a3a9952a37085bd81369f2b125e9499e45a843b14bf75"
+    },
+    {
+      "path": "/tmp/gp714-amd64-ready.MTafICOs/capsule-terminal.json",
+      "bytes": 155,
+      "sha256": "0b2aaee0d306f2ade8ff93fd388ae76ebe70ac67cdac4ca7c6e3771ecb3b15c2"
+    },
+    {
+      "path": "/tmp/gp714-amd64-ready.MTafICOs/inputs/build-current-result.json",
+      "bytes": 108750,
+      "sha256": "302c83d11c66ea963d20f5280bc21f13436972f2416f012c688d6e88e3be3053"
+    },
+    {
+      "path": "/tmp/gp714-amd64-ready.MTafICOs/inputs/capsule-amd64-review/inputs.tar",
+      "bytes": 143677440,
+      "sha256": "5b8a41510fa4342a455c958f1329664941699ec130292e1bf576782a816e7f1a"
+    },
+    {
+      "path": "/tmp/gp714-amd64-ready.MTafICOs/inputs/capsule-amd64-review/manifest.json",
+      "bytes": 191466,
+      "sha256": "d03fc6292e00d2a76f644b4892955d0102d7c75ee527ce0a9c9cfe57f19be311"
+    },
+    {
+      "path": "/tmp/gp714-amd64-ready.MTafICOs/inputs/capsule-amd64-review-result.json",
+      "bytes": 2284,
+      "sha256": "bf9209e47c9bee4129a06946cea0fa3ac9ebc8ef1b730fc1dc6edb4d4fbf2eb0"
+    },
+    {
+      "path": "/tmp/gp714-amd64-ready.MTafICOs/inputs/gpu-overlay-current/build.mod",
+      "bytes": 7319,
+      "sha256": "0be527d7a3e6a40bf765235f908da450dca67894b8d6ebf15b0ba9bbf8f9f95d"
+    },
+    {
+      "path": "/tmp/gp714-amd64-ready.MTafICOs/inputs/gpu-overlay-current/build.sum",
+      "bytes": 55281,
+      "sha256": "5f42dc81c85b710cc31ba38ceed511aba4824972400915dcdf967ff659c5a9a0"
+    },
+    {
+      "path": "/tmp/gp714-amd64-ready.MTafICOs/inputs/gpu-overlay-current/container_create.go",
+      "bytes": 44806,
+      "sha256": "3e6c8f892551c715f11a1384cb9d3dd3d01ff27e4fba9e4e59b8ded2f903ad0a"
+    },
+    {
+      "path": "/tmp/gp714-amd64-ready.MTafICOs/inputs/gpu-overlay-current/containerd-linux-amd64",
+      "bytes": 43532472,
+      "sha256": "403971f8791b90ca130bae5f77a35af82becf4181be62a3d3ef15baa77c7d8b8"
+    },
+    {
+      "path": "/tmp/gp714-amd64-ready.MTafICOs/inputs/gpu-overlay-current/containerd-shim-gpu-platform-v1-linux-amd64",
+      "bytes": 14520504,
+      "sha256": "76b7dd5672adfb630ba524a8631fe3140e7c7e7d0b70c6be3b3c75c6b7434da4"
+    },
+    {
+      "path": "/tmp/gp714-amd64-ready.MTafICOs/inputs/gpu-overlay-current/gpu-platform-kubelet-frontend-linux-amd64",
+      "bytes": 10416312,
+      "sha256": "0e6bf1e6daf209854a25c590b862838e2c81c63ccf5086868d7ac894d54da55f"
+    },
+    {
+      "path": "/tmp/gp714-amd64-ready.MTafICOs/inputs/gpu-overlay-current/kubelet-build-amd64.lock",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/tmp/gp714-amd64-ready.MTafICOs/inputs/gpu-overlay-current/manifest.json",
+      "bytes": 5317,
+      "sha256": "bc2ccc52e0cbee28b19b77045f30cdacf0d23d2b194877513d66cc98f45870e4"
+    },
+    {
+      "path": "/tmp/gp714-amd64-ready.MTafICOs/inputs/gpu-overlay-current/original_application_namespaces.go",
+      "bytes": 2542,
+      "sha256": "9547925c3cb3cb9529277aa0e5702f801ca4096d71b2c4ee2253aabbc5a005da"
+    },
+    {
+      "path": "/tmp/gp714-amd64-ready.MTafICOs/inputs/gpu-overlay-current/original_application_producer.go",
+      "bytes": 3992,
+      "sha256": "36d98475c80ad92e4887aad0e3748d4cd7c548ad5a99861f4ac3deceb3371fe4"
+    },
+    {
+      "path": "/tmp/gp714-amd64-ready.MTafICOs/inputs/gpu-overlay-current/original_gpu_application.go",
+      "bytes": 8607,
+      "sha256": "b8a0e2ba504d05537ed4bddc74a21f97df268e2d5e056dc104d7bb6e02b6233e"
+    },
+    {
+      "path": "/tmp/gp714-amd64-ready.MTafICOs/inputs/gpu-overlay-current/overlay.json",
+      "bytes": 2108,
+      "sha256": "c9b06314f5525dfa5e1f0ac28d15761012cd8f200b40ab4a8fb19326875ab54e"
+    },
+    {
+      "path": "/tmp/gp714-amd64-ready.MTafICOs/inputs/gpu-overlay-current/pair-linux-amd64.json",
+      "bytes": 99824,
+      "sha256": "a5077567b4a20050b7e1177cb55458766a4d77a3ca9f73e02efc7300901485b9"
+    },
+    {
+      "path": "/tmp/gp714-amd64-ready.MTafICOs/inputs/gpu-overlay-current/runc_manager_linux.go",
+      "bytes": 10788,
+      "sha256": "a848236045012943737d4f54104520c3b1e25c19437ddd6a453164410293e5e1"
+    },
+    {
+      "path": "/tmp/gp714-amd64-ready.MTafICOs/inputs/gpu-overlay-current/sandbox_controller.go",
+      "bytes": 13767,
+      "sha256": "3210b63f689b8f6b7e5fb5c1fb3f0c33892e1a19afc82d7f6428b10debad984d"
+    },
+    {
+      "path": "/tmp/gp714-amd64-ready.MTafICOs/inputs/gpu-overlay-current/sandbox_producer.go",
+      "bytes": 1504,
+      "sha256": "cb6785f0ddde0954f9a72dc5d2792e69db1f7d0f3ed9416ba09aec49c807f152"
+    },
+    {
+      "path": "/tmp/gp714-amd64-ready.MTafICOs/inputs/gpu-overlay-current/sandbox_run.go",
+      "bytes": 21184,
+      "sha256": "a4ca3f43201bf16c52e2f3db1bd9045167a586e9e2c8ea4e5d3a0c925a8b6387"
+    },
+    {
+      "path": "/tmp/gp714-amd64-ready.MTafICOs/inputs/gpu-overlay-current/server.go",
+      "bytes": 20868,
+      "sha256": "a33c80ade4502b3443a6e9883acf6601fc043b407b688dc682086a3b72aa2892"
+    },
+    {
+      "path": "/tmp/gp714-amd64-ready.MTafICOs/inputs/gpu-overlay-current/shim_manager.go",
+      "bytes": 15047,
+      "sha256": "0953bdf72d0aea1ce49a3e5f5e8facd27450a2a2afbd42dde84807e3d155c3b4"
+    },
+    {
+      "path": "/tmp/gp714-amd64-ready.MTafICOs/inputs/gpu-overlay-current/task_manager.go",
+      "bytes": 13720,
+      "sha256": "134ee5488ca9cb68e12e9f5edfefa2bdd557e5dfeb68e9f1d047fef8c5fa9fa2"
+    },
+    {
+      "path": "/tmp/gp714-amd64-ready.MTafICOs/inputs/gpu-overlay-current/task_manager_supply.go",
+      "bytes": 2586,
+      "sha256": "381e23e73fa21e9975c3ac2c0af952a8a74c98ed0a6e3fae4a8926fd9b961de6"
+    },
+    {
+      "path": "/tmp/gp714-amd64-ready.MTafICOs/inputs/runtime-amd64-review.toml",
+      "bytes": 3421,
+      "sha256": "f57007be3f2b894be4d77142c16c472b182fbd47ff8161d583e012a6d0ccfd0d"
+    },
+    {
+      "path": "/tmp/gp714-amd64-ready.MTafICOs/inputs/staged-amd64-review/bin/containerd",
+      "bytes": 43532472,
+      "sha256": "403971f8791b90ca130bae5f77a35af82becf4181be62a3d3ef15baa77c7d8b8"
+    },
+    {
+      "path": "/tmp/gp714-amd64-ready.MTafICOs/inputs/staged-amd64-review/bin/containerd-shim-gpu-platform-v1",
+      "bytes": 14520504,
+      "sha256": "76b7dd5672adfb630ba524a8631fe3140e7c7e7d0b70c6be3b3c75c6b7434da4"
+    },
+    {
+      "path": "/tmp/gp714-amd64-ready.MTafICOs/inputs/staged-amd64-review/bin/gpu-platform-kubelet-frontend",
+      "bytes": 10416312,
+      "sha256": "0e6bf1e6daf209854a25c590b862838e2c81c63ccf5086868d7ac894d54da55f"
+    },
+    {
+      "path": "/tmp/gp714-amd64-ready.MTafICOs/inputs/staged-amd64-review/bin/uv",
+      "bytes": 49491696,
+      "sha256": "5d59bc45431db192c0a49a01c517041c3bd8778adb3fbc5195aaa025eec19e23"
+    },
+    {
+      "path": "/tmp/gp714-amd64-ready.MTafICOs/inputs/staged-amd64-review/images/original-pause.tar",
+      "bytes": 317440,
+      "sha256": "4921ae6c734dfcc5b602d6fe5e02b7a7d98905aa0f1c802a2ffa7e6fd1066617"
+    },
+    {
+      "path": "/tmp/gp714-amd64-ready.MTafICOs/inputs/staged-amd64-review/manifest.json",
+      "bytes": 191466,
+      "sha256": "d03fc6292e00d2a76f644b4892955d0102d7c75ee527ce0a9c9cfe57f19be311"
+    },
+    {
+      "path": "/tmp/gp714-amd64-ready.MTafICOs/inputs/staged-amd64-review/requirements.txt",
+      "bytes": 13007,
+      "sha256": "a179bd0b322d42ee465e4ca37ec92cb2aae4ccf40978d87249c757339f958783"
+    },
+    {
+      "path": "/tmp/gp714-amd64-ready.MTafICOs/inputs/staged-amd64-review/runtime.toml",
+      "bytes": 3421,
+      "sha256": "f57007be3f2b894be4d77142c16c472b182fbd47ff8161d583e012a6d0ccfd0d"
+    },
+    {
+      "path": "/tmp/gp714-amd64-ready.MTafICOs/inputs/staged-amd64-review/wheelhouse/dependencies/annotated_doc-0.0.5-py3-none-any.whl",
+      "bytes": 5302,
+      "sha256": "117bac03a25ede5df5440e855b32d556049ca169ead221505badf432fed4b101"
+    },
+    {
+      "path": "/tmp/gp714-amd64-ready.MTafICOs/inputs/staged-amd64-review/wheelhouse/dependencies/annotated_types-0.8.0-py3-none-any.whl",
+      "bytes": 13427,
+      "sha256": "f072f4d804ea359e4eaf198b1af7a8b0943881a87f31bb764f8bf219bb9419e0"
+    },
+    {
+      "path": "/tmp/gp714-amd64-ready.MTafICOs/inputs/staged-amd64-review/wheelhouse/dependencies/anyio-4.15.1-py3-none-any.whl",
+      "bytes": 132079,
+      "sha256": "6152fdbbf9a77fdec97731721bebf7c4c44f7c29b424b0065826173efc7ed101"
+    },
+    {
+      "path": "/tmp/gp714-amd64-ready.MTafICOs/inputs/staged-amd64-review/wheelhouse/dependencies/certifi-2026.7.22-py3-none-any.whl",
+      "bytes": 136983,
+      "sha256": "62f22742b58a1a33014a2b6b706588a8d7e2a88ae7bd1a6ebe8c992928483775"
+    },
+    {
+      "path": "/tmp/gp714-amd64-ready.MTafICOs/inputs/staged-amd64-review/wheelhouse/dependencies/cffi-2.1.1-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl",
+      "bytes": 221822,
+      "sha256": "c1453022f490d2459a11819d83ad1d586e9ff65a12ac3e705ffebd46d3685dcf"
+    },
+    {
+      "path": "/tmp/gp714-amd64-ready.MTafICOs/inputs/staged-amd64-review/wheelhouse/dependencies/click-8.5.0-py3-none-any.whl",
+      "bytes": 125251,
+      "sha256": "255bc9599cf7748b4b1a446ccc735421bd08a2ae529a8b88597d3de5664ee360"
+    },
+    {
+      "path": "/tmp/gp714-amd64-ready.MTafICOs/inputs/staged-amd64-review/wheelhouse/dependencies/cryptography-50.0.1-cp311-abi3-manylinux_2_34_x86_64.whl",
+      "bytes": 4746230,
+      "sha256": "51afcfceb15597cf2635068e4ac9a56b2abde622edde17f37d85fd7b5306497a"
+    },
+    {
+      "path": "/tmp/gp714-amd64-ready.MTafICOs/inputs/staged-amd64-review/wheelhouse/dependencies/fastapi-0.141.1-py3-none-any.whl",
+      "bytes": 131954,
+      "sha256": "bfb91aa2d334c61cb35ba9a116fc123b3d3df31640b801cf57a7a78ec3f603b3"
+    },
+    {
+      "path": "/tmp/gp714-amd64-ready.MTafICOs/inputs/staged-amd64-review/wheelhouse/dependencies/grpcio-1.84.0-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl",
+      "bytes": 7156115,
+      "sha256": "b44f0a0fc7bc6677d38cc80bca1a32814ce6c8f200fb8b3c1a61c9d77eaefbf3"
+    },
+    {
+      "path": "/tmp/gp714-amd64-ready.MTafICOs/inputs/staged-amd64-review/wheelhouse/dependencies/h11-0.16.0-py3-none-any.whl",
+      "bytes": 37515,
+      "sha256": "63cf8bbe7522de3bf65932fda1d9c2772064ffb3dae62d55932da54b31cb6c86"
+    },
+    {
+      "path": "/tmp/gp714-amd64-ready.MTafICOs/inputs/staged-amd64-review/wheelhouse/dependencies/httpcore-1.0.9-py3-none-any.whl",
+      "bytes": 78784,
+      "sha256": "2d400746a40668fc9dec9810239072b40b4484b640a8c38fd654a024c7a1bf55"
+    },
+    {
+      "path": "/tmp/gp714-amd64-ready.MTafICOs/inputs/staged-amd64-review/wheelhouse/dependencies/httpx-0.28.1-py3-none-any.whl",
+      "bytes": 73517,
+      "sha256": "d909fcccc110f8c7faf814ca82a9a4d816bc5a6dbfea25d6591d6985b8ba59ad"
+    },
+    {
+      "path": "/tmp/gp714-amd64-ready.MTafICOs/inputs/staged-amd64-review/wheelhouse/dependencies/idna-3.19-py3-none-any.whl",
+      "bytes": 68550,
+      "sha256": "815e7be7a7806d54abb586dc943addc79e8b2ee16915059658cbeff4b1b43bf4"
+    },
+    {
+      "path": "/tmp/gp714-amd64-ready.MTafICOs/inputs/staged-amd64-review/wheelhouse/dependencies/markdown_it_py-4.2.0-py3-none-any.whl",
+      "bytes": 91687,
+      "sha256": "9f7ebbcd14fe59494226453aed97c1070d83f8d24b6fc3a3bcf9a38092641c4a"
+    },
+    {
+      "path": "/tmp/gp714-amd64-ready.MTafICOs/inputs/staged-amd64-review/wheelhouse/dependencies/mdurl-0.1.2-py3-none-any.whl",
+      "bytes": 9979,
+      "sha256": "84008a41e51615a49fc9966191ff91509e3c40b939176e643fd50a5c2196b8f8"
+    },
+    {
+      "path": "/tmp/gp714-amd64-ready.MTafICOs/inputs/staged-amd64-review/wheelhouse/dependencies/protobuf-7.35.1-cp310-abi3-manylinux2014_x86_64.whl",
+      "bytes": 327130,
+      "sha256": "74758715c53d7158fb76caf4f0cfdacc5329a4b1bb994f865d6cf302d413a1c4"
+    },
+    {
+      "path": "/tmp/gp714-amd64-ready.MTafICOs/inputs/staged-amd64-review/wheelhouse/dependencies/psycopg-3.3.5-py3-none-any.whl",
+      "bytes": 213598,
+      "sha256": "ce5aa5cdb4f9379f00f487590e5890bfa7df9a164648c969ffa628505e21af4e"
+    },
+    {
+      "path": "/tmp/gp714-amd64-ready.MTafICOs/inputs/staged-amd64-review/wheelhouse/dependencies/psycopg_binary-3.3.5-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl",
+      "bytes": 5227752,
+      "sha256": "682a17a57415c3ca1731eec018ed031f012ffcb81ba74806eb219cb396065672"
+    },
+    {
+      "path": "/tmp/gp714-amd64-ready.MTafICOs/inputs/staged-amd64-review/wheelhouse/dependencies/psycopg_pool-3.3.1-py3-none-any.whl",
+      "bytes": 40023,
+      "sha256": "2af5b432941c4c9ad5c87b3fa410aec910ec8f7c122855897983a06c45f2e4b5"
+    },
+    {
+      "path": "/tmp/gp714-amd64-ready.MTafICOs/inputs/staged-amd64-review/wheelhouse/dependencies/pycparser-3.0-py3-none-any.whl",
+      "bytes": 48172,
+      "sha256": "b727414169a36b7d524c1c3e31839a521725078d7b2ff038656844266160a992"
+    },
+    {
+      "path": "/tmp/gp714-amd64-ready.MTafICOs/inputs/staged-amd64-review/wheelhouse/dependencies/pydantic-2.13.5-py3-none-any.whl",
+      "bytes": 472589,
+      "sha256": "346a034f080da3755d8e9cb5e00e8b07de1d39e4f6e2c87d8ab7cafa0b269a73"
+    },
+    {
+      "path": "/tmp/gp714-amd64-ready.MTafICOs/inputs/staged-amd64-review/wheelhouse/dependencies/pydantic_core-2.46.5-cp312-cp312-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+      "bytes": 2066284,
+      "sha256": "0fc5be0abd4a407e200d844b404e33639a554e7bd0d448e7b9ae181be4789ac2"
+    },
+    {
+      "path": "/tmp/gp714-amd64-ready.MTafICOs/inputs/staged-amd64-review/wheelhouse/dependencies/pygments-2.21.0-py3-none-any.whl",
+      "bytes": 1250147,
+      "sha256": "2363c69b61c4a97c838da3b130dcd6468f4848992b21a82f2a63ec34377137d9"
+    },
+    {
+      "path": "/tmp/gp714-amd64-ready.MTafICOs/inputs/staged-amd64-review/wheelhouse/dependencies/pyjwt-2.14.0-py3-none-any.whl",
+      "bytes": 32896,
+      "sha256": "ad0cef71c756a56e74863c2919cf0985f72decbcfcb550ee2f422e7c62b5eedc"
+    },
+    {
+      "path": "/tmp/gp714-amd64-ready.MTafICOs/inputs/staged-amd64-review/wheelhouse/dependencies/rich-15.0.0-py3-none-any.whl",
+      "bytes": 310654,
+      "sha256": "33bd4ef74232fb73fe9279a257718407f169c09b78a87ad3d296f548e27de0bb"
+    },
+    {
+      "path": "/tmp/gp714-amd64-ready.MTafICOs/inputs/staged-amd64-review/wheelhouse/dependencies/shellingham-1.5.4-py2.py3-none-any.whl",
+      "bytes": 9755,
+      "sha256": "7ecfff8f2fd72616f7481040475a65b2bf8af90a56c89140852d1120324e8686"
+    },
+    {
+      "path": "/tmp/gp714-amd64-ready.MTafICOs/inputs/staged-amd64-review/wheelhouse/dependencies/starlette-1.6.0-py3-none-any.whl",
+      "bytes": 75969,
+      "sha256": "a86dd39d14bb45f85a3d18525215a9ef0cfd1f192ac793220e72598c90335f0c"
+    },
+    {
+      "path": "/tmp/gp714-amd64-ready.MTafICOs/inputs/staged-amd64-review/wheelhouse/dependencies/typer-0.27.2-py3-none-any.whl",
+      "bytes": 123130,
+      "sha256": "b3a5fc4342d5fc8fda8fc3010b1cf117e9249aab7fae800c2eff62fd3842d97d"
+    },
+    {
+      "path": "/tmp/gp714-amd64-ready.MTafICOs/inputs/staged-amd64-review/wheelhouse/dependencies/typing_extensions-4.16.0-py3-none-any.whl",
+      "bytes": 45571,
+      "sha256": "481caa481374e813c1b176ada14e97f1f67a4539ce9cfeb3f350d78d6370c2e8"
+    },
+    {
+      "path": "/tmp/gp714-amd64-ready.MTafICOs/inputs/staged-amd64-review/wheelhouse/dependencies/typing_inspection-0.4.4-py3-none-any.whl",
+      "bytes": 14750,
+      "sha256": "65b8397ba37ccbce054456aaccddfc91e6e3083c92824df348d96ca832f3f147"
+    },
+    {
+      "path": "/tmp/gp714-amd64-ready.MTafICOs/inputs/staged-amd64-review/wheelhouse/dependencies/uvicorn-0.53.0-py3-none-any.whl",
+      "bytes": 87081,
+      "sha256": "e8dca71ec86dce5f04e333f0d56cdedf942446e6643b9cea1af0d6d3a02cb03e"
+    },
+    {
+      "path": "/tmp/gp714-amd64-ready.MTafICOs/inputs/staged-amd64-review/wheelhouse/product/gpu_platform_agent-0.1.0-py3-none-any.whl",
+      "bytes": 880573,
+      "sha256": "ecbc28253c6779c899042878d8a9965a03be0360f75bf033e268da017f87fe4f"
+    },
+    {
+      "path": "/tmp/gp714-amd64-ready.MTafICOs/inputs/staged-amd64-review/wheelhouse/product/gpu_platform_cli-0.1.0-py3-none-any.whl",
+      "bytes": 26645,
+      "sha256": "d4a72a58ee13a419f29ca5d9b60c284fa6df8b026b613c1b3b9812c1c2993092"
+    },
+    {
+      "path": "/tmp/gp714-amd64-ready.MTafICOs/inputs/staged-amd64-review/wheelhouse/product/gpu_platform_client-0.1.0-py3-none-any.whl",
+      "bytes": 13725,
+      "sha256": "d87f6487b244680c4e3e72bde39d470bc38f87e0d747d364be3926eb4ba7b436"
+    },
+    {
+      "path": "/tmp/gp714-amd64-ready.MTafICOs/inputs/staged-amd64-review/wheelhouse/product/gpu_platform_contracts-0.1.0-py3-none-any.whl",
+      "bytes": 37162,
+      "sha256": "2c894d6bc4f4c8991298faaf5cd50861973358ca4cf6c5290b5d8cfefd904464"
+    },
+    {
+      "path": "/tmp/gp714-amd64-ready.MTafICOs/inputs/staged-amd64-review/wheelhouse/product/gpu_platform_evidence-0.1.0-py3-none-any.whl",
+      "bytes": 165402,
+      "sha256": "25f62924a7af7a9997599a1c98fcd6b4615b38351af95956d31dcb22f0be2075"
+    },
+    {
+      "path": "/tmp/gp714-amd64-ready.MTafICOs/inputs/staged-amd64-review/wheelhouse/product/gpu_platform_server-0.1.0-py3-none-any.whl",
+      "bytes": 637919,
+      "sha256": "8ed4eff54ce24e583da5b5b2b4e4ce8351e4ea578453baba2b9900d40a815f8f"
+    },
+    {
+      "path": "/tmp/gp714-amd64-ready.MTafICOs/inputs/staged-amd64-review/wheelhouse/product/gpu_platform_training_sdk-0.1.0-py3-none-any.whl",
+      "bytes": 14507,
+      "sha256": "7fd8abe298776a4f67c68bbce9e8aebf632f5a66d093f3fbc1e6c763a27bc939"
+    },
+    {
+      "path": "/tmp/gp714-amd64-ready.MTafICOs/local-preparation-capsule-started.json",
+      "bytes": 929,
+      "sha256": "c5eb84c049e5274986fe1c31e2f908bc230e5f2fc0e9ce3d132577b35d16d496"
+    },
+    {
+      "path": "/tmp/gp714-amd64-ready.MTafICOs/local-preparation-capsule-terminal.json",
+      "bytes": 999,
+      "sha256": "3c826585b7c324eed3293af5274a4d1405cf673dec9c21a4e058547926809166"
+    },
+    {
+      "path": "/tmp/gp714-amd64-ready.MTafICOs/local-preparation-native-started.json",
+      "bytes": 928,
+      "sha256": "ec12ce3599d6f4bcddfdf87bc1eece4b1bea05e494a86a17ac839435c8f564c8"
+    },
+    {
+      "path": "/tmp/gp714-amd64-ready.MTafICOs/local-preparation-native-terminal.json",
+      "bytes": 998,
+      "sha256": "c196887f5f91612792391cf819e9249e6df9dc238744c447a445e63af2be23f2"
+    },
+    {
+      "path": "/tmp/gp714-amd64-ready.MTafICOs/native-started.json",
+      "bytes": 121,
+      "sha256": "1b4016dc0ff4f2c67971b6b4bbcf210787a3e53f73cd7ce4ca8a8106b55ad8bb"
+    },
+    {
+      "path": "/tmp/gp714-amd64-ready.MTafICOs/native-terminal.json",
+      "bytes": 155,
+      "sha256": "092ed273b45ccda372d3baa61669aa8ec3e8fb3c4da51aa61811c653ae8721b0"
+    },
+    {
+      "path": "/tmp/gp714-amd64-ready.MTafICOs/prepared-current.json",
+      "bytes": 7619,
+      "sha256": "4d5ab28e9cba68f2b9d14e3a7aafad53e05c018d4f6423631bf89974d3fa1dc0"
+    },
+    {
+      "path": "/tmp/gp714-amd64-ready.MTafICOs/step-local-preparation.py",
+      "bytes": 3544,
+      "sha256": "38f079d4e14d844af3e8f06e23ec7d5a738475af9eb39853499709b5bb673b20"
+    },
+    {
+      "path": "/tmp/gp714-amd64-ready.MTafICOs/step.py",
+      "bytes": 5123,
+      "sha256": "e63f5344590deb1969879e795f6ee8b010d9ef2ce623cdce2916b5faf37dbc0b"
+    },
+    {
+      "path": "/tmp/gp715-amd64-preparation.13NpRWTj/artifact-audit.json",
+      "bytes": 1474,
+      "sha256": "1112197d08cdb43767d3a919ae967b168580def506a965d6f060cc3cea700449"
+    },
+    {
+      "path": "/tmp/gp715-amd64-preparation.13NpRWTj/audit-artifacts.py",
+      "bytes": 6446,
+      "sha256": "d8c752eadb25a468c8c3fb85e68d4440cd0d847d1d3eb5df8ff9f3473f186395"
+    },
+    {
+      "path": "/tmp/gp715-amd64-preparation.13NpRWTj/make-evidence.py",
+      "bytes": 2635,
+      "sha256": "2eff17164a4caaea567b65ae2a04ef7a9e663ffa9bde4e7a049457a9cfdbe73c"
+    }
+  ]
+}

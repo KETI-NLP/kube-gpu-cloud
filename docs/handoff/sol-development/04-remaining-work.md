@@ -1,6 +1,12 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
-## v0.714 현재 — 공개 compiled ABI 입력 대조·실제 수용은 별도
+## v0.715 현재 — AMD64 offline 설치물 LOCAL 준비 완료
+
+[실제 빌드·독립 대조·순서 분리](../../design/amd64-local-preparation-v0715.md). 동일 payload756/native38의 native3와 새 capsule·파일45+manifest를 확인했고 공식 fresh offline wheel7/의존31/import39/CLI27 실행이 exit0이다. AMD64 최소 glibc2.34·ARM capsule/보존45 불변·이전 sealed265refs 대조다. 미승격 로컬 준비만 전수와 병행하며 실제 배포 순서는 유지한다. 생산/TEST 변경/신규 pytest·원격 전달/host 설치/runtime 기동/GPU·정산0이다.
+
+다음 **CI/P1-O3/R2:** 같은10765/21502건 실제 종료·실패/raw collection/report/JUnit/source 대조→같은 build 현재 환경/권한/영향·남은 실제 전달/core-hook 검토→같은 user GPU/독립 allocation·end·fence/전체 inventory/host FD-VMA/S1/raw/archive/headACK/current·기존 중앙 비영 정산/지원 다중노드·진척/ETA·중지/drain→동일 설치P2/P3/RC다. main5bbf899/source1712 고정·준비 기록 별도 커밋·reader 종료 전 통합0·제품690/수용694·후보712 LOCAL/697 철회·oldGap/Unknown180 보존·첫 배포판 미완료다.
+
+## v0.714 이력 — 공개 compiled ABI 입력 대조·실제 수용은 별도
 
 [검증·비권한 범위](../../design/public-driver-abi-v0714.md). Ubuntu 서명 사슬로 공개 정확 버전 package2개를 로컬 추출했고 signed module의 전체 SHA/build ID가 생산 pin/과거694와 일치했다. release75/export319/ops5·기존 BTF56/16/48을 정적으로 대조했다. 새 host read/반출/설치/observer·현재 loaded 검증·physical authority/GPU/회계 효과0·생산/TEST 변경/신규 pytest0이다.
 

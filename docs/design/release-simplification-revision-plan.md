@@ -1,6 +1,10 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
-## v0.714 현재 — 공개 입력 재사용·실제 권위와 정적 모델 분리
+## v0.715 현재 — 독립 로컬 준비와 실제 수용의 순서 분리
+
+[실제 실행·유지한 조건](amd64-local-preparation-v0715.md). 이미 전수 통과한 제품 payload756/native38이 현재 설치자 변경과 독립임을 SHA로 대조하고, **미승격 AMD64 빌드/capsule·공식 CPU 설치만 전수와 병행**했다. 원래 private 계획/script를 보존하고 낮은 우선순위로 실행했다. native3/파일46·wheel7/의존31/import39/CLI27·독립 감사 exit0이다. 현재 설치자 전수21502건 최종 수용/후보 승격/실제 배포의 선후 조건·생산/TEST·현재성·권한/CAS·timeout·중앙 회계는 변경하지 않았다. 새 pytest/실제 host 설치/전달/GPU/정산0·reader 종료 전 main 통합0이다. 다음은 같은 전수 실제 종료 대조→같은 build 실제P1/P2/P3/RC이며 선택 기능·Unknown 우회는 추가하지 않는다.
+
+## v0.714 이력 — 공개 입력 재사용·실제 권위와 정적 모델 분리
 
 [공식 공개 입력·실제 분석](public-driver-abi-v0714.md). 거절된 private source/ELF 반출 대신 독립적인 Ubuntu 공개 서명 입력에서 고정 module 전체 SHA/build ID 일치를 확인했다. release/ops/export ABI를 로컬 대조했으며 공개 C의 잠재 분기를 그 빌드의 실행 분기로 추정하지 않는다. 정적 모델을 새 authority/free receipt로 만들거나 기존 독립 free 관측/현재성 검사를 제거하지 않았다. 생산/TEST 변경·신규 pytest·새 host/반출/설치/hook/GPU/회계 효과0이다. 같은10765/main5bbf899 전수를 유지하며 문서 기록은 별도 커밋·종료 전 통합0이다. 다음은 전수 종료 대조→같은 source AMD64→실제P1/P2/P3/RC이며 선택 기능·Unknown 우회는 추가하지 않는다.
 

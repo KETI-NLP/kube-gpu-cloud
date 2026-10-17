@@ -1,6 +1,12 @@
 # 05 — 개발·시험·빌드·증거 기록 실행 안내
 
-## v0.714 현재 — 공식 공개 package/static ABI 대조
+## v0.715 현재 — 동일 AMD64 offline native/capsule/CPU 설치 대조
+
+[명령·결과·범위](../../design/amd64-local-preparation-v0715.md). 원래 private driver/preflight를 보존하고 별도 niceness19 wrapper로 미승격 로컬 준비만 병행했다. native9437/capsule43823/독립 감사58292 actual exit0·ELF3/SHA·stage46·payload756/native38/upstream1409·기존 sealed265refs/보존45 불변이다. 공식 새 가상환경 offline wheel7/의존31/import39/CLI27 실행·개발 bridge/DB/클러스터 접속0이다. AMD64 최소 glibc2.34이며 ARM2.27과 혼동하지 않는다.
+
+신규 pytest0·생산/TEST 변경0·부분/이전 전수 통과 가산0이다. 같은10765/21502건은 아직 최종 수용 대기·main5bbf899/source1712 고정이다. 실제 runtime 기동/host 설치/전달/GPU/정산 수용은 아니며 다음은 같은 전수 실제 종료 대조→같은 build 실제P1/P2/P3/RC다. reader 종료 전 문서 branch main 통합0이다.
+
+## v0.714 이력 — 공식 공개 package/static ABI 대조
 
 [서명·명령·실패 기록](../../design/public-driver-abi-v0714.md). 기존 Ubuntu keyring의 gpgv→InRelease→Packages SHA→exact package revision/SHA/크기를 검증한 후 새 `/tmp`에서 추출만 했다. signed module 전체 SHA/build ID/srcversion과 생산 pin/과거694를 대조했고 objects는 다른 SHA임을 확인했다. 기존 LLVM C API로 release75/export319/ops5·기존 pure BTF56/16/48을 대조했다. 초기 도구 부재/section relocation/pin-key 조회 실패는 보존·pytest 가산0이다.
 
