@@ -93,6 +93,7 @@ class OriginalGPUOCIApproval:
         """
         from gpu_platform_agent.runtime_daemon_enrollment import OriginalDaemonMemberPlan
         from gpu_platform_agent.runtime_gpu_create_rpc import OriginalGPUCreateRPC
+        from gpu_platform_agent.runtime_gpu_host_execution import _rpc_policy
         from gpu_platform_agent.runtime_gpu_host_member import OriginalGPUHostMemberBuilder
 
         try:
@@ -113,7 +114,14 @@ class OriginalGPUOCIApproval:
             check(lease.owner.active_thread is not None)
             check(type(create) is dict and set(create) == {"request_sha256"})
             check(create["request_sha256"] == client.request_sha256)
-            check(client.request == bind_create_template(e.create_template(), client.sandbox_id))
+            check(
+                client.request
+                == bind_create_template(
+                    e.create_template(),
+                    sandbox_id=client.sandbox_id,
+                    **_rpc_policy(e.target, e.sandbox_wire()),
+                )
+            )
             check(client.sandbox_request == e.sandbox_wire())
             check(client.sandbox_id == e.sandbox_target.container_id == e.network.container_id)
             client.current()

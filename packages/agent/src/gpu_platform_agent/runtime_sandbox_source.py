@@ -226,7 +226,12 @@ class OriginalSandboxSourcePlan(OriginalDaemonMemberPlan):
             self.producer.current()
 
     def original_oci(
-        self, container_id, original_network=None, original_image=None, original_user=None
+        self,
+        container_id,
+        original_network=None,
+        original_image=None,
+        original_user=None,
+        original_create=None,
     ):
         """Authenticated daemon metadata BEFORE store insertion; not native permission.
 
@@ -239,6 +244,9 @@ class OriginalSandboxSourcePlan(OriginalDaemonMemberPlan):
         try:
             with self.mutex:
                 self.current()
+                # Match the generic plan method without accepting GPU-only
+                # metadata. The CPU packet dispatcher still forbids this field.
+                check(original_create is None)
                 check(self.producer is not None and not self.attempted)
                 check(self.preparation.graph.receipt is None)
                 check(not self.preparation.graph.attempted)

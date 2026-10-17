@@ -19,6 +19,7 @@ from pathlib import Path
 from types import SimpleNamespace
 
 import pytest
+import test_runtime_gpu_host_execution as host_execution_f
 import test_runtime_original_gpu_oci as f
 from gpu_platform_agent import runtime_daemon_enrollment as enrollment
 from gpu_platform_agent import runtime_gpu_oci as module
@@ -39,6 +40,7 @@ from gpu_platform_agent.scoped_runc import DirectoryPin
 from gpu_platform_contracts.workload_bindings import ObjectRef
 from gpu_platform_evidence import canonical, digest
 from gpu_platform_evidence.runtime_allocation import FIELDS, INTENT
+from gpu_platform_evidence.runtime_cri_wire import bind_create_template
 from test_runtime_cri import class_target
 
 inputs = f.inputs
@@ -152,13 +154,17 @@ def source(inputs, image_native, tmp_path, monkeypatch, request):
         )
 
     e.preparation.observed_pod = observed
-    e.sandbox_wire = lambda: b"TEST original Run"
-    e.create_template = lambda: b"TEST original Create template"
-    request = b"TEST retained exact Create"
-    monkeypatch.setattr(
-        module,
-        "bind_create_template",
-        lambda raw, cid: request if (raw, cid) == (e.create_template(), "e" * 64) else b"foreign",
+    # Use the REAL closed CRI wire binder, including its keyword-only policy.
+    # A permissive two-positional-argument stub masked a production call defect.
+    wire_declaration = host_execution_f.declaration.__wrapped__(pending)
+    sandbox_wire = base64.b64decode(wire_declaration["rpc"]["sandbox_request_base64"])
+    create_template = base64.b64decode(wire_declaration["rpc"]["create_template_base64"])
+    e.sandbox_wire = lambda: sandbox_wire
+    e.create_template = lambda: create_template
+    request = bind_create_template(
+        create_template,
+        sandbox_id="e" * 64,
+        **host_execution_f.module._rpc_policy(e.target, sandbox_wire),
     )
     validated = []
     monkeypatch.setattr(module, "validate_requests", lambda *_a, **_kw: validated.append(True))

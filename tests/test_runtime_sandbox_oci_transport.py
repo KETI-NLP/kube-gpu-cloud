@@ -267,6 +267,38 @@ def test_same_plan_32_metadata_races_and_store_CID_binding(setup, producer_binar
         assert not plan.preparation.graph.attempted
 
 
+@pytest.mark.parametrize("extra", [None, {}, {"request_sha256": "a" * 64}, True])
+def test_CPU_packet_rejects_even_present_null_GPU_create_before_metadata_effects(
+    setup, producer_binary, extra
+):
+    # Same-process peer is an explicit TEST daemon handle. No live daemon or
+    # allocation authority is supplied; exercise the real closed dispatcher.
+    with transport(setup, producer_binary, self_peer=True) as (plan, owner, _, query, *_):
+        with socket.socket(socket.AF_UNIX, socket.SOCK_SEQPACKET) as channel:
+            channel.settimeout(5)
+            channel.connect(owner.path)
+            send(
+                channel,
+                dict(
+                    profile=enrollment.PROFILE,
+                    operation="original-oci",
+                    namespace="k8s.io",
+                    container_id=query["cid"],
+                    pod_uid=plan.pod_uid,
+                    original_create=extra,
+                ),
+                enrollment.LIMIT,
+            )
+            try:
+                received = channel.recv(enrollment.LIMIT)
+            except (BrokenPipeError, ConnectionResetError):
+                received = b""
+            assert received == b""
+        assert plan.original_request is plan.original_bytes is None
+        assert plan.member is plan.source is None and not plan.preparation.graph.attempted
+        assert original_f.execution.native_fixture.calls(setup["root"]) == []
+
+
 def test_failed_renderer_is_consumed_and_never_regenerated(setup, producer_binary, monkeypatch):
     with transport(setup, producer_binary) as (plan, _, process, query, *_):
         calls = []
