@@ -1,0 +1,1422 @@
+{
+  "version": "0.704",
+  "database_schema": "062",
+  "recorded_at": "2026-10-17T06:15:39.530260+00:00",
+  "base_commit": "899b5d7ffdc9fdd7e910dda90807e16ecce72cfb",
+  "source_audit": {
+    "base_commit": "899b5d7ffdc9fdd7e910dda90807e16ecce72cfb",
+    "source_files": 1710,
+    "old_source_unchanged": 1708,
+    "changed_source": "packages/agent/src/gpu_platform_agent/boundary_journal.py",
+    "new_test": "tests/test_boundary_journal_single_replay.py",
+    "new_cases": 15,
+    "AST_exactly_fresh_snapshot_pair_and_shared_consumers": true,
+    "all_raw_read_identity_bounds_canonical_sequence_and_signature_checks_preserved": true,
+    "append_prospective_validation_and_SQL_transaction_unchanged": true,
+    "all_other_methods_unchanged": true,
+    "current_permission_or_ELF_hash_changes": false,
+    "cross_call_state_or_authority_cache": false,
+    "duplicate_accountant": false,
+    "original_main1707_SHA_HEAD_clean": true,
+    "original_main_frozen45_SHA": true,
+    "actual_GPU_or_DB35": false
+  },
+  "red_contract": {
+    "mode": "red",
+    "exit_code": 1,
+    "source_files": 1710,
+    "source_SHA_unchanged": true,
+    "actual_source": true,
+    "actual_GPU_or_DB35": false,
+    "collected": 15,
+    "failures": 2,
+    "errors": 0,
+    "skipped": 0,
+    "passed": 13
+  },
+  "final_unit": {
+    "mode": "final",
+    "exit_code": 0,
+    "source_files": 1710,
+    "source_SHA_unchanged": true,
+    "actual_source": true,
+    "actual_GPU_or_DB35": false,
+    "collected": 15,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "passed": 15
+  },
+  "actual_current_source_related": {
+    "source_files": 1710,
+    "source_SHA_unchanged": true,
+    "old_main1707_unchanged": true,
+    "new_cases": 15,
+    "files": 17,
+    "partitions": [
+      {
+        "partition": "full-1",
+        "exit_code": 0,
+        "raw_collection_report_JUnit_exact": true,
+        "collected": 238,
+        "called": 238,
+        "closed": 238,
+        "passed": 238
+      },
+      {
+        "partition": "full-2",
+        "exit_code": 0,
+        "raw_collection_report_JUnit_exact": true,
+        "collected": 89,
+        "called": 89,
+        "closed": 89,
+        "passed": 89
+      },
+      {
+        "partition": "full-3",
+        "exit_code": 0,
+        "raw_collection_report_JUnit_exact": true,
+        "collected": 132,
+        "called": 132,
+        "closed": 132,
+        "passed": 132
+      },
+      {
+        "partition": "full-4",
+        "exit_code": 0,
+        "raw_collection_report_JUnit_exact": true,
+        "collected": 81,
+        "called": 81,
+        "closed": 81,
+        "passed": 81
+      }
+    ],
+    "collected": 540,
+    "called": 540,
+    "closed": 540,
+    "passed": 540,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "earlier_unit_diagnostic_or_model_passes_added": 0,
+    "actual_GPU_or_DB35": false
+  },
+  "actual_related_coordinator": {
+    "session_id": 76219,
+    "exit_code": 0,
+    "observed_by_actual_session_poll": true,
+    "collected": 540,
+    "called": 540,
+    "closed": 540,
+    "passed": 540,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "all_four_workers_terminal": true,
+    "stopped_or_restarted": false
+  },
+  "static_gates": {
+    "checks": [
+      {
+        "name": "ruff",
+        "command": [
+          "/home/san/backup/gpu_platform/platform/.venv/bin/ruff",
+          "check",
+          "packages",
+          "scripts",
+          "tests"
+        ],
+        "exit_code": 0
+      },
+      {
+        "name": "format",
+        "command": [
+          "/home/san/backup/gpu_platform/platform/.venv/bin/ruff",
+          "format",
+          "--check",
+          "packages",
+          "scripts",
+          "tests"
+        ],
+        "exit_code": 0
+      },
+      {
+        "name": "mypy",
+        "command": [
+          "/tmp/gp374.rfGGli80/devsafe/bin/python",
+          "-B",
+          "-m",
+          "mypy",
+          "--cache-dir",
+          "/tmp/gp704-fixture-diagnostic.HFOkk1l6/actual-static/final-mypy-cache",
+          "packages/contracts/src",
+          "packages/evidence/src",
+          "packages/server/src",
+          "packages/agent/src",
+          "packages/client/src",
+          "packages/cli/src",
+          "packages/training-sdk/src"
+        ],
+        "exit_code": 0
+      },
+      {
+        "name": "openapi",
+        "command": [
+          "/tmp/gp374.rfGGli80/devsafe/bin/python",
+          "-B",
+          "scripts/openapi.py",
+          "--check"
+        ],
+        "exit_code": 0
+      },
+      {
+        "name": "podresources",
+        "command": [
+          "/tmp/gp374.rfGGli80/devsafe/bin/python",
+          "-B",
+          "scripts/podresources_proto.py",
+          "--check"
+        ],
+        "exit_code": 0
+      },
+      {
+        "name": "nri-proto",
+        "command": [
+          "/tmp/gp374.rfGGli80/devsafe/bin/python",
+          "-B",
+          "scripts/nri_proto.py",
+          "--check"
+        ],
+        "exit_code": 0
+      },
+      {
+        "name": "cri-proto",
+        "command": [
+          "/tmp/gp374.rfGGli80/devsafe/bin/python",
+          "-B",
+          "scripts/runtime_cri_proto.py",
+          "--check"
+        ],
+        "exit_code": 0
+      },
+      {
+        "name": "design",
+        "command": [
+          "/tmp/gp374.rfGGli80/devsafe/bin/python",
+          "-B",
+          "scripts/check_design.py"
+        ],
+        "exit_code": 0
+      },
+      {
+        "name": "diff",
+        "command": [
+          "git",
+          "diff",
+          "--check"
+        ],
+        "exit_code": 0
+      },
+      {
+        "name": "go-version",
+        "command": [
+          "/home/san/backup/gpu_platform/platform/.local/serving-v045/research/go/bin/go",
+          "version"
+        ],
+        "exit_code": 0
+      },
+      {
+        "name": "checkpoint-build",
+        "command": [
+          "/home/san/backup/gpu_platform/platform/.local/serving-v045/research/go/bin/go",
+          "build",
+          "-mod=readonly",
+          "-o",
+          "/tmp/gp704-fixture-diagnostic.HFOkk1l6/actual-static/checkpoint-oracle",
+          "."
+        ],
+        "exit_code": 0
+      },
+      {
+        "name": "checkpoint-vectors",
+        "command": [
+          "/tmp/gp374.rfGGli80/devsafe/bin/python",
+          "-B",
+          "scripts/checkpoint_vectors.py",
+          "--oracle",
+          "/tmp/gp704-fixture-diagnostic.HFOkk1l6/actual-static/checkpoint-oracle",
+          "--check"
+        ],
+        "exit_code": 0
+      },
+      {
+        "name": "nri-build",
+        "command": [
+          "/home/san/backup/gpu_platform/platform/.local/serving-v045/research/go/bin/go",
+          "build",
+          "-mod=readonly",
+          "-o",
+          "/tmp/gp704-fixture-diagnostic.HFOkk1l6/actual-static/nri-oracle",
+          "."
+        ],
+        "exit_code": 0
+      },
+      {
+        "name": "nri-compatibility",
+        "command": [
+          "/tmp/gp374.rfGGli80/devsafe/bin/python",
+          "-B",
+          "scripts/nri_compatibility.py",
+          "--oracle",
+          "/tmp/gp704-fixture-diagnostic.HFOkk1l6/actual-static/nri-oracle"
+        ],
+        "exit_code": 0
+      }
+    ],
+    "all_required": true,
+    "source_files": 1710,
+    "source_SHA_unchanged": true,
+    "mypy_scope_unchanged": 680,
+    "public_pinned_Go_inputs": "Pinned go.mod/go.sum inputs from the separate previously sumdb-verified /tmp cache, -mod=readonly and now GOPROXY/GOSUMDB off. No network.",
+    "linked_worktree_Git_explicit": true,
+    "vcs_stamping_disabled": false,
+    "actual_host_GPU_live_DB_or_candidate_build": false
+  },
+  "latest_whole_collection_only": {
+    "collected": 21490,
+    "files": 680,
+    "whole_executed": 0,
+    "whole_passed": 0,
+    "old_source_case_set_preserved": 21468,
+    "new_cases": [
+      "tests/test_boundary_journal_single_replay.py::test_append_validates_existing_and_prospective_history_once_each",
+      "tests/test_boundary_journal_single_replay.py::test_current_replay_denial_propagates_same_object_without_writes[error0-bundle]",
+      "tests/test_boundary_journal_single_replay.py::test_current_replay_denial_propagates_same_object_without_writes[error0-state]",
+      "tests/test_boundary_journal_single_replay.py::test_current_replay_denial_propagates_same_object_without_writes[error1-bundle]",
+      "tests/test_boundary_journal_single_replay.py::test_current_replay_denial_propagates_same_object_without_writes[error1-state]",
+      "tests/test_boundary_journal_single_replay.py::test_fresh_read_performs_exactly_one_complete_replay[bundle]",
+      "tests/test_boundary_journal_single_replay.py::test_fresh_read_performs_exactly_one_complete_replay[state]",
+      "tests/test_boundary_journal_single_replay.py::test_reopen_revalidates_same_raw_history_and_false_authority",
+      "tests/test_boundary_journal_single_replay.py::test_returned_mutable_data_is_never_reused_and_binding_still_current",
+      "tests/test_boundary_journal_single_replay.py::test_warm_read_cannot_hide_later_corrupt_raw_history[bundle]",
+      "tests/test_boundary_journal_single_replay.py::test_warm_read_cannot_hide_later_corrupt_raw_history[state]",
+      "tests/test_boundary_journal_single_replay.py::test_warm_read_rechecks_current_bounds_without_mutation[MAX_BYTES-bundle]",
+      "tests/test_boundary_journal_single_replay.py::test_warm_read_rechecks_current_bounds_without_mutation[MAX_BYTES-state]",
+      "tests/test_boundary_journal_single_replay.py::test_warm_read_rechecks_current_bounds_without_mutation[MAX_RECORDS-bundle]",
+      "tests/test_boundary_journal_single_replay.py::test_warm_read_rechecks_current_bounds_without_mutation[MAX_RECORDS-state]",
+      "tests/test_runtime_settlement_receipt_port.py::test_existing_validator_denial_propagates_same_object_once[control]",
+      "tests/test_runtime_settlement_receipt_port.py::test_existing_validator_denial_propagates_same_object_once[domain-denial]",
+      "tests/test_runtime_settlement_receipt_port.py::test_existing_validator_denial_propagates_same_object_once[invalid]",
+      "tests/test_runtime_settlement_receipt_port.py::test_same_connection_original_argument_and_result_identity",
+      "tests/test_runtime_settlement_receipt_port_uow.py::test_authenticated_receipt_uses_existing_port_same_connection_and_no_writes",
+      "tests/test_runtime_settlement_receipt_port_uow.py::test_existing_denials_keep_read_only_transaction_and_no_reaccount[current-operator-revoked]",
+      "tests/test_runtime_settlement_receipt_port_uow.py::test_existing_denials_keep_read_only_transaction_and_no_reaccount[existing-validator-denied]"
+    ],
+    "source_files": 1710,
+    "source_SHA_unchanged": true,
+    "source_worktree": "/tmp/gp703-boundary.0K5e2YVG/worktree",
+    "main_full_results_not_reused": true
+  },
+  "prior_source_full_closed_failed": {
+    "source_commit": "e93fdf9bb84a841efccec7efc336ca91707e6379",
+    "source_files": 1707,
+    "collected": 21468,
+    "called": 21468,
+    "closed": 21468,
+    "passed": 21466,
+    "failures": 2,
+    "errors": 0,
+    "skipped": 0,
+    "final_cohort_complete": true,
+    "final_cohort_passed": false,
+    "raw_collection_report_JUnit_IDs_exact": true,
+    "original76_SHA_preserved": true,
+    "failures_by_phase": [
+      {
+        "nodeid": "tests/test_boundaries_protocol.py::test_package_import_boundaries",
+        "phase": "call",
+        "partition": "full-4"
+      },
+      {
+        "nodeid": "tests/test_nri_s1_archive_surface.py::test_current_first_party_archive_reference_inventory_is_reviewed",
+        "phase": "call",
+        "partition": "full-8"
+      }
+    ],
+    "original_passes_adopted_for_new_source": 0
+  },
+  "diagnostics": {
+    "line_budget": {
+      "exit_code": 1,
+      "branch_source1709_unchanged": true,
+      "target": "tests/test_runtime_target_resource_pins.py::test_v4_retirement_binding_matches_native_owned_callback_interface[False]",
+      "intentional_diagnostic": true,
+      "acceptance_passes_adopted": 0,
+      "original_full_worker_modified": false,
+      "budget_snapshot": true
+    },
+    "python_profile": {
+      "exit_code": 1,
+      "branch_source1709_unchanged": true,
+      "target": "tests/test_runtime_target_resource_pins.py::test_v4_retirement_binding_matches_native_owned_callback_interface[False]",
+      "intentional_diagnostic": true,
+      "acceptance_passes_adopted": 0,
+      "original_full_worker_modified": false,
+      "budget_snapshot": true
+    },
+    "C_profile_before": {
+      "exit_code": 1,
+      "branch_source1709_unchanged": true,
+      "target": "tests/test_runtime_target_resource_pins.py::test_v4_retirement_binding_matches_native_owned_callback_interface[False]",
+      "intentional_diagnostic": true,
+      "acceptance_passes_adopted": 0,
+      "original_full_worker_modified": false,
+      "budget_snapshot": true
+    },
+    "C_profile_after": {
+      "exit_code": 1,
+      "branch_source1710_unchanged": true,
+      "target": "tests/test_runtime_target_resource_pins.py::test_v4_retirement_binding_matches_native_owned_callback_interface[False]",
+      "intentional_diagnostic": true,
+      "acceptance_passes_adopted": 0,
+      "original_full_worker_modified": false,
+      "budget_snapshot": true
+    },
+    "synthetic_model": {
+      "exit_code": 0,
+      "branch_source1709_unchanged": true,
+      "target": "tests/test_runtime_target_resource_pins.py::test_v4_retirement_binding_matches_native_owned_callback_interface[False]",
+      "intentional_diagnostic": true,
+      "acceptance_passes_adopted": 0,
+      "original_full_worker_modified": false,
+      "budget_snapshot": true
+    },
+    "synthetic_model_counts": {
+      "synthetic_counting_model_only": true,
+      "actual_current_permission_checks_executed": false,
+      "acceptance_passes_adopted": 0,
+      "original_full_worker_modified": false,
+      "native_pin_effects_are_TEST_fakes": true,
+      "binding_calls": 31265,
+      "calls_by_completed_fake_pins": {
+        "0": 162,
+        "1": 74,
+        "2": 74,
+        "3": 74,
+        "4": 74,
+        "5": 74,
+        "6": 74,
+        "7": 74,
+        "8": 74,
+        "9": 74,
+        "10": 74,
+        "11": 74,
+        "12": 74,
+        "13": 74,
+        "14": 74,
+        "15": 74,
+        "16": 74,
+        "17": 74,
+        "18": 74,
+        "19": 74,
+        "20": 74,
+        "21": 74,
+        "22": 74,
+        "23": 74,
+        "24": 74,
+        "25": 74,
+        "26": 74,
+        "27": 74,
+        "28": 74,
+        "29": 74,
+        "30": 74,
+        "31": 74,
+        "32": 74,
+        "33": 74,
+        "34": 74,
+        "35": 74,
+        "36": 74,
+        "37": 74,
+        "38": 74,
+        "39": 74,
+        "40": 74,
+        "41": 74,
+        "42": 74,
+        "43": 74,
+        "44": 74,
+        "45": 74,
+        "46": 74,
+        "47": 74,
+        "48": 74,
+        "49": 74,
+        "50": 74,
+        "51": 74,
+        "52": 74,
+        "53": 74,
+        "54": 74,
+        "55": 74,
+        "56": 74,
+        "57": 74,
+        "58": 74,
+        "59": 74,
+        "60": 74,
+        "61": 74,
+        "62": 74,
+        "63": 74,
+        "64": 74,
+        "65": 74,
+        "66": 74,
+        "67": 74,
+        "68": 74,
+        "69": 74,
+        "70": 74,
+        "71": 74,
+        "72": 74,
+        "73": 74,
+        "74": 74,
+        "75": 74,
+        "76": 74,
+        "77": 74,
+        "78": 74,
+        "79": 74,
+        "80": 74,
+        "81": 74,
+        "82": 74,
+        "83": 74,
+        "84": 74,
+        "85": 74,
+        "86": 74,
+        "87": 74,
+        "88": 74,
+        "89": 74,
+        "90": 74,
+        "91": 74,
+        "92": 74,
+        "93": 74,
+        "94": 74,
+        "95": 74,
+        "96": 74,
+        "97": 74,
+        "98": 74,
+        "99": 74,
+        "100": 74,
+        "101": 74,
+        "102": 23629
+      },
+      "completed_fake_pins": 102
+    },
+    "same_finite_prefix_call_counts": {
+      "current_binding_budget": 500,
+      "replay_before": 3038,
+      "replay_after": 1525,
+      "full_ELF_hash_before": 999,
+      "full_ELF_hash_after": 999
+    },
+    "source_success_or_performance_SLA_or_authority_claim": false,
+    "adopted_passes": 0
+  },
+  "original_long_case_passes_not_new_source": true,
+  "current_permission_CAS_ELF_FD_history_accounting_checks_preserved": true,
+  "state_signature_authority_cache_added": false,
+  "duplicate_accountant": false,
+  "main_integration_pending_final_review": true,
+  "actual_GPU_deployment_or_settlement": false,
+  "actual_product_last_known_image": "0.690",
+  "last_actual_acceptance": "0.694",
+  "withdrawn697_preserved_not_promotable": true,
+  "first_release_complete": false,
+  "closed_review": {
+    "session_id": 42397,
+    "actual_terminal_exit_code": 0,
+    "checks": 10,
+    "changed_paths": 12,
+    "private_references_verified": 176,
+    "previous703_private138_preserved": true,
+    "result_path": "/tmp/gp704-fixture-diagnostic.HFOkk1l6/review-result.json",
+    "bytes": 3489,
+    "sha256": "c27c9229ffacf37a07ff4bba5a0849692d2f3caa286015772cf8bd24b6441a78"
+  },
+  "private_references": [
+    {
+      "path": "/tmp/gp702-telemetry.YTZf0vqy/gp702_fixed_report.py",
+      "bytes": 2668,
+      "sha256": "7044868d3f9668408c41787c26eb229da3f7d2bda4c0eb02d669f8fbbd1c92a0"
+    },
+    {
+      "path": "/tmp/gp703-boundary.0K5e2YVG/close-failed-cohort.py",
+      "bytes": 6870,
+      "sha256": "aac6ab6c01d90b14881fc3932e233d0c8d41935385ab6a8e9ee842d96ee8e99f"
+    },
+    {
+      "path": "/tmp/gp703-boundary.0K5e2YVG/corrected-coordinators-terminal.json",
+      "bytes": 356,
+      "sha256": "72417954ac326258d9cb1bb04ab1c9e8c4894147d409dd165a713257cd89845b"
+    },
+    {
+      "path": "/tmp/gp703-boundary.0K5e2YVG/failed-cohort-result.json",
+      "bytes": 14824,
+      "sha256": "0da13b45a01aa21ed1acdb4b028c645a19a8d2b0377a2b7584e239d2e9734192"
+    },
+    {
+      "path": "/tmp/gp704-fixture-diagnostic.HFOkk1l6/actual-static/checkpoint-oracle",
+      "bytes": 3313395,
+      "sha256": "16d340d359ca9a42f6ead8bab963ad076245135024e392f10876fc82497f066f"
+    },
+    {
+      "path": "/tmp/gp704-fixture-diagnostic.HFOkk1l6/actual-static/nri-oracle",
+      "bytes": 8220000,
+      "sha256": "98cae0b16976abb7bda9de4728a6ca58938400bd2cf40868f338d95227fce392"
+    },
+    {
+      "path": "/tmp/gp704-fixture-diagnostic.HFOkk1l6/actual-static/static-checkpoint-build-started.json",
+      "bytes": 221,
+      "sha256": "a78d978f95a1d781ff3e9441fd90f008ef4c27befde31785e2fac3027b414163"
+    },
+    {
+      "path": "/tmp/gp704-fixture-diagnostic.HFOkk1l6/actual-static/static-checkpoint-build-terminal.json",
+      "bytes": 16,
+      "sha256": "124fd50cb6d223cdd18fedc166d00af7254199b6e6dedf9be82f71db87af6d01"
+    },
+    {
+      "path": "/tmp/gp704-fixture-diagnostic.HFOkk1l6/actual-static/static-checkpoint-build.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/tmp/gp704-fixture-diagnostic.HFOkk1l6/actual-static/static-checkpoint-build.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/tmp/gp704-fixture-diagnostic.HFOkk1l6/actual-static/static-checkpoint-vectors-started.json",
+      "bytes": 207,
+      "sha256": "0c54f764a6dd8defcb845c2712c7616ff3b7ae10ba9c6d3a77d1852aa0b64c99"
+    },
+    {
+      "path": "/tmp/gp704-fixture-diagnostic.HFOkk1l6/actual-static/static-checkpoint-vectors-terminal.json",
+      "bytes": 16,
+      "sha256": "124fd50cb6d223cdd18fedc166d00af7254199b6e6dedf9be82f71db87af6d01"
+    },
+    {
+      "path": "/tmp/gp704-fixture-diagnostic.HFOkk1l6/actual-static/static-checkpoint-vectors.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/tmp/gp704-fixture-diagnostic.HFOkk1l6/actual-static/static-checkpoint-vectors.stdout",
+      "bytes": 43,
+      "sha256": "772d41153aa4caa80e5a518d74e5125edb0a36562c18c20774130052b5b2bdf1"
+    },
+    {
+      "path": "/tmp/gp704-fixture-diagnostic.HFOkk1l6/actual-static/static-cri-proto-started.json",
+      "bytes": 120,
+      "sha256": "0ffcd8c9b98afb992653fe5365cad5fdbd55c0dc477c233380147d5cd9b6fe8a"
+    },
+    {
+      "path": "/tmp/gp704-fixture-diagnostic.HFOkk1l6/actual-static/static-cri-proto-terminal.json",
+      "bytes": 16,
+      "sha256": "124fd50cb6d223cdd18fedc166d00af7254199b6e6dedf9be82f71db87af6d01"
+    },
+    {
+      "path": "/tmp/gp704-fixture-diagnostic.HFOkk1l6/actual-static/static-cri-proto.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/tmp/gp704-fixture-diagnostic.HFOkk1l6/actual-static/static-cri-proto.stdout",
+      "bytes": 54,
+      "sha256": "66658a836e6d89616df149533ca6b700704e6e22abf6adda0b620df63cd50fcd"
+    },
+    {
+      "path": "/tmp/gp704-fixture-diagnostic.HFOkk1l6/actual-static/static-design-started.json",
+      "bytes": 104,
+      "sha256": "be0526b9b5c512b549f540f813898dd0043513a4ab4367b16547456a7fc41b28"
+    },
+    {
+      "path": "/tmp/gp704-fixture-diagnostic.HFOkk1l6/actual-static/static-design-terminal.json",
+      "bytes": 16,
+      "sha256": "124fd50cb6d223cdd18fedc166d00af7254199b6e6dedf9be82f71db87af6d01"
+    },
+    {
+      "path": "/tmp/gp704-fixture-diagnostic.HFOkk1l6/actual-static/static-design.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/tmp/gp704-fixture-diagnostic.HFOkk1l6/actual-static/static-design.stdout",
+      "bytes": 91,
+      "sha256": "1f489e1470f8f16f12742e5b61fd1438272f4aaa82ececa1a702008728b5254a"
+    },
+    {
+      "path": "/tmp/gp704-fixture-diagnostic.HFOkk1l6/actual-static/static-diff-started.json",
+      "bytes": 55,
+      "sha256": "355c98ba020e8522a95b4c311561f2233fecbe9fee2a348af0b25cc94f648d42"
+    },
+    {
+      "path": "/tmp/gp704-fixture-diagnostic.HFOkk1l6/actual-static/static-diff-terminal.json",
+      "bytes": 16,
+      "sha256": "124fd50cb6d223cdd18fedc166d00af7254199b6e6dedf9be82f71db87af6d01"
+    },
+    {
+      "path": "/tmp/gp704-fixture-diagnostic.HFOkk1l6/actual-static/static-diff.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/tmp/gp704-fixture-diagnostic.HFOkk1l6/actual-static/static-diff.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/tmp/gp704-fixture-diagnostic.HFOkk1l6/actual-static/static-format-started.json",
+      "bytes": 139,
+      "sha256": "86684e17dbb14d67e6b03e8e8aeef24b24dc2fcd629e10ac6a11fd605b2c8d1a"
+    },
+    {
+      "path": "/tmp/gp704-fixture-diagnostic.HFOkk1l6/actual-static/static-format-terminal.json",
+      "bytes": 16,
+      "sha256": "124fd50cb6d223cdd18fedc166d00af7254199b6e6dedf9be82f71db87af6d01"
+    },
+    {
+      "path": "/tmp/gp704-fixture-diagnostic.HFOkk1l6/actual-static/static-format.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/tmp/gp704-fixture-diagnostic.HFOkk1l6/actual-static/static-format.stdout",
+      "bytes": 29,
+      "sha256": "008b96915f21bbdd7801d0dde21c950f2724f08f3e277c0ee556e578bed7ef7e"
+    },
+    {
+      "path": "/tmp/gp704-fixture-diagnostic.HFOkk1l6/actual-static/static-go-version-started.json",
+      "bytes": 121,
+      "sha256": "8f35da066c96b31e1994c0245e11a937506909ae1e472c6364a2020111a3d0a7"
+    },
+    {
+      "path": "/tmp/gp704-fixture-diagnostic.HFOkk1l6/actual-static/static-go-version-terminal.json",
+      "bytes": 16,
+      "sha256": "124fd50cb6d223cdd18fedc166d00af7254199b6e6dedf9be82f71db87af6d01"
+    },
+    {
+      "path": "/tmp/gp704-fixture-diagnostic.HFOkk1l6/actual-static/static-go-version.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/tmp/gp704-fixture-diagnostic.HFOkk1l6/actual-static/static-go-version.stdout",
+      "bytes": 32,
+      "sha256": "facbf2c278fea28b0b30dfdb6e466964bdda5bddde8cd336cbb5548076879de3"
+    },
+    {
+      "path": "/tmp/gp704-fixture-diagnostic.HFOkk1l6/actual-static/static-mypy-started.json",
+      "bytes": 347,
+      "sha256": "1daa422c45619dae8f6f8fbfabb5813adf9fd048509fbbb6d2da083af5b39705"
+    },
+    {
+      "path": "/tmp/gp704-fixture-diagnostic.HFOkk1l6/actual-static/static-mypy-terminal.json",
+      "bytes": 16,
+      "sha256": "124fd50cb6d223cdd18fedc166d00af7254199b6e6dedf9be82f71db87af6d01"
+    },
+    {
+      "path": "/tmp/gp704-fixture-diagnostic.HFOkk1l6/actual-static/static-mypy.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/tmp/gp704-fixture-diagnostic.HFOkk1l6/actual-static/static-mypy.stdout",
+      "bytes": 45,
+      "sha256": "6dc50dbb31f593b4189025300661b89e7f822e36d8ed0275638ccef0c77cd139"
+    },
+    {
+      "path": "/tmp/gp704-fixture-diagnostic.HFOkk1l6/actual-static/static-nri-build-started.json",
+      "bytes": 214,
+      "sha256": "bcf0c8bf29a9967845e32caa7ed363a1c5d88fa5e33f14226c969d39e97a4cc0"
+    },
+    {
+      "path": "/tmp/gp704-fixture-diagnostic.HFOkk1l6/actual-static/static-nri-build-terminal.json",
+      "bytes": 16,
+      "sha256": "124fd50cb6d223cdd18fedc166d00af7254199b6e6dedf9be82f71db87af6d01"
+    },
+    {
+      "path": "/tmp/gp704-fixture-diagnostic.HFOkk1l6/actual-static/static-nri-build.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/tmp/gp704-fixture-diagnostic.HFOkk1l6/actual-static/static-nri-build.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/tmp/gp704-fixture-diagnostic.HFOkk1l6/actual-static/static-nri-compatibility-started.json",
+      "bytes": 188,
+      "sha256": "66776cf714abdc980dbfb4d188bc58739aeca5b1aaa264529e06cd152b1b2c25"
+    },
+    {
+      "path": "/tmp/gp704-fixture-diagnostic.HFOkk1l6/actual-static/static-nri-compatibility-terminal.json",
+      "bytes": 16,
+      "sha256": "124fd50cb6d223cdd18fedc166d00af7254199b6e6dedf9be82f71db87af6d01"
+    },
+    {
+      "path": "/tmp/gp704-fixture-diagnostic.HFOkk1l6/actual-static/static-nri-compatibility.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/tmp/gp704-fixture-diagnostic.HFOkk1l6/actual-static/static-nri-compatibility.stdout",
+      "bytes": 214,
+      "sha256": "84db912a47c70a4fecc221e3d6f001126c5336fd611db95b5c121dbced5da8cb"
+    },
+    {
+      "path": "/tmp/gp704-fixture-diagnostic.HFOkk1l6/actual-static/static-nri-proto-started.json",
+      "bytes": 112,
+      "sha256": "d31df1343a94146a37f263beb352b69c8fe1e790bcfdf53ebd356037a27ca626"
+    },
+    {
+      "path": "/tmp/gp704-fixture-diagnostic.HFOkk1l6/actual-static/static-nri-proto-terminal.json",
+      "bytes": 16,
+      "sha256": "124fd50cb6d223cdd18fedc166d00af7254199b6e6dedf9be82f71db87af6d01"
+    },
+    {
+      "path": "/tmp/gp704-fixture-diagnostic.HFOkk1l6/actual-static/static-nri-proto.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/tmp/gp704-fixture-diagnostic.HFOkk1l6/actual-static/static-nri-proto.stdout",
+      "bytes": 55,
+      "sha256": "3f51c259aa67f037c6e751bbc7bb31ceabdcb0a318410341542ff4ac0e13d06e"
+    },
+    {
+      "path": "/tmp/gp704-fixture-diagnostic.HFOkk1l6/actual-static/static-openapi-started.json",
+      "bytes": 110,
+      "sha256": "3a9d1607eb9e9e1b6301dac026476fb824756db34c849216967bdcd8a0787c7e"
+    },
+    {
+      "path": "/tmp/gp704-fixture-diagnostic.HFOkk1l6/actual-static/static-openapi-terminal.json",
+      "bytes": 16,
+      "sha256": "124fd50cb6d223cdd18fedc166d00af7254199b6e6dedf9be82f71db87af6d01"
+    },
+    {
+      "path": "/tmp/gp704-fixture-diagnostic.HFOkk1l6/actual-static/static-openapi.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/tmp/gp704-fixture-diagnostic.HFOkk1l6/actual-static/static-openapi.stdout",
+      "bytes": 26,
+      "sha256": "a86d57dc7bcba437e158462495a7bc9a47619d8b157469c5b1c1174f27b27e51"
+    },
+    {
+      "path": "/tmp/gp704-fixture-diagnostic.HFOkk1l6/actual-static/static-podresources-started.json",
+      "bytes": 121,
+      "sha256": "44e84b6996e7d010a49e5a8bd7e5398ed7f7abc3632dd9c6fd8d4a1711bfc4ea"
+    },
+    {
+      "path": "/tmp/gp704-fixture-diagnostic.HFOkk1l6/actual-static/static-podresources-terminal.json",
+      "bytes": 16,
+      "sha256": "124fd50cb6d223cdd18fedc166d00af7254199b6e6dedf9be82f71db87af6d01"
+    },
+    {
+      "path": "/tmp/gp704-fixture-diagnostic.HFOkk1l6/actual-static/static-podresources.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/tmp/gp704-fixture-diagnostic.HFOkk1l6/actual-static/static-podresources.stdout",
+      "bytes": 63,
+      "sha256": "80a13e86d4b0abee5f5da871871fd8b38119b82cca049f9d2cba29c1e6808556"
+    },
+    {
+      "path": "/tmp/gp704-fixture-diagnostic.HFOkk1l6/actual-static/static-result.json",
+      "bytes": 4016,
+      "sha256": "43efe1d51a423fb81c4d1c6e20e328be0b455ccde30292014eb5dc83503e6306"
+    },
+    {
+      "path": "/tmp/gp704-fixture-diagnostic.HFOkk1l6/actual-static/static-ruff-started.json",
+      "bytes": 127,
+      "sha256": "92ec8d04cb335d6fbc8157e3c5bf82bd3b76c25ea50fa4239a3c3a2cfe7d1588"
+    },
+    {
+      "path": "/tmp/gp704-fixture-diagnostic.HFOkk1l6/actual-static/static-ruff-terminal.json",
+      "bytes": 16,
+      "sha256": "124fd50cb6d223cdd18fedc166d00af7254199b6e6dedf9be82f71db87af6d01"
+    },
+    {
+      "path": "/tmp/gp704-fixture-diagnostic.HFOkk1l6/actual-static/static-ruff.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/tmp/gp704-fixture-diagnostic.HFOkk1l6/actual-static/static-ruff.stdout",
+      "bytes": 19,
+      "sha256": "82b3e6a6c090a57601d22943bd23fca9218d1031dbe5a7b754092f9a156b4f18"
+    },
+    {
+      "path": "/tmp/gp704-fixture-diagnostic.HFOkk1l6/audit-single-pass.py",
+      "bytes": 4169,
+      "sha256": "42e53f6522969d6685c6b83a3029208f11564a320932ea2a6b1b29f814f3774e"
+    },
+    {
+      "path": "/tmp/gp704-fixture-diagnostic.HFOkk1l6/bundle-evidence.py",
+      "bytes": 7063,
+      "sha256": "5778cd1f98440d70ecb27b38c5ba6e3cd4fb316daf40340d1dab4b94a8051cd2"
+    },
+    {
+      "path": "/tmp/gp704-fixture-diagnostic.HFOkk1l6/collect-whole.py",
+      "bytes": 3068,
+      "sha256": "6a7a44006a63a5772e54c47e1ff5f4dc10116abd3a141cbeb4d510e07ee4fb67"
+    },
+    {
+      "path": "/tmp/gp704-fixture-diagnostic.HFOkk1l6/cprofile/cprofile-summary.json",
+      "bytes": 23278,
+      "sha256": "49ecc31b2fb434c1dc8bbd62ba4974eec01cbef97263c13cdfcda0d57361039e"
+    },
+    {
+      "path": "/tmp/gp704-fixture-diagnostic.HFOkk1l6/cprofile/diagnostic.xml",
+      "bytes": 2594,
+      "sha256": "cd9067af8ca60790ff6fdceebe13272ad18d20aa3111a9d9c873a3e2767a86ab"
+    },
+    {
+      "path": "/tmp/gp704-fixture-diagnostic.HFOkk1l6/cprofile/started.json",
+      "bytes": 472,
+      "sha256": "6e5d50f5870df8c4c767faa5ecfe8f324734a71ee0516456a0deebd3c30d4dd9"
+    },
+    {
+      "path": "/tmp/gp704-fixture-diagnostic.HFOkk1l6/cprofile/stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/tmp/gp704-fixture-diagnostic.HFOkk1l6/cprofile/stdout",
+      "bytes": 3410,
+      "sha256": "dc46e4b77a4e2ddc4354991fe680e1442e20988d04b594f25266a452ec784b8b"
+    },
+    {
+      "path": "/tmp/gp704-fixture-diagnostic.HFOkk1l6/cprofile/terminal.json",
+      "bytes": 329,
+      "sha256": "f8c64af31e7d6cf623c6ef7e8b35bae8e2da2de7cfca3e8f49d97364675969dd"
+    },
+    {
+      "path": "/tmp/gp704-fixture-diagnostic.HFOkk1l6/cprofile-single/cprofile-summary.json",
+      "bytes": 23283,
+      "sha256": "5e219ad9ff59a5161c0d6ae2694df94fb5274de22210a140d687d43ad5995a32"
+    },
+    {
+      "path": "/tmp/gp704-fixture-diagnostic.HFOkk1l6/cprofile-single/diagnostic.xml",
+      "bytes": 2615,
+      "sha256": "a2a9ce389f80e0b0d7b09da8c8b70bb090cfca54d434771d7541770dce207fc6"
+    },
+    {
+      "path": "/tmp/gp704-fixture-diagnostic.HFOkk1l6/cprofile-single/started.json",
+      "bytes": 486,
+      "sha256": "6a4044b4a8b474e680cf08c3d91d34f4bbb54719348bb67dc819aaac98bbb934"
+    },
+    {
+      "path": "/tmp/gp704-fixture-diagnostic.HFOkk1l6/cprofile-single/stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/tmp/gp704-fixture-diagnostic.HFOkk1l6/cprofile-single/stdout",
+      "bytes": 3424,
+      "sha256": "ae3dc2451afdb2de092b77ae136f12fabbccdec688a65ea49a0a8604b6775c9f"
+    },
+    {
+      "path": "/tmp/gp704-fixture-diagnostic.HFOkk1l6/cprofile-single/terminal.json",
+      "bytes": 329,
+      "sha256": "6a6aa3b73af0202ddf7f0bf67c67a6368603b14a373b3057d9d557d04d1ac850"
+    },
+    {
+      "path": "/tmp/gp704-fixture-diagnostic.HFOkk1l6/diagnostic-budget.json",
+      "bytes": 14152,
+      "sha256": "5c9a4b0284154c868c04306143e30546b79abf63c054b2ed201b30513d4ab63c"
+    },
+    {
+      "path": "/tmp/gp704-fixture-diagnostic.HFOkk1l6/diagnostic.xml",
+      "bytes": 2859,
+      "sha256": "9bf19766733fd9500ca54e8eaa4801c659562d51f2f2b62a42d447c0ce22d5c5"
+    },
+    {
+      "path": "/tmp/gp704-fixture-diagnostic.HFOkk1l6/gp704_cprofile.py",
+      "bytes": 2127,
+      "sha256": "bc3b1a0e02f5f2d8b72566eb1263fc9d2bc5cd66ec3b40d8e31d636a7c2eea69"
+    },
+    {
+      "path": "/tmp/gp704-fixture-diagnostic.HFOkk1l6/gp704_cprofile_single.py",
+      "bytes": 2134,
+      "sha256": "19f3667885c23eb2c8a49b38af2f6d653666ca25d794bf14287e88ccd89bd42b"
+    },
+    {
+      "path": "/tmp/gp704-fixture-diagnostic.HFOkk1l6/gp704_diagnostic.py",
+      "bytes": 2425,
+      "sha256": "98fea017cbd53003b05d239ad930dc63657b0364abc7290825ece4ecab0c9b0d"
+    },
+    {
+      "path": "/tmp/gp704-fixture-diagnostic.HFOkk1l6/gp704_model.py",
+      "bytes": 1675,
+      "sha256": "ddc30066bc475affa434c7dab06d8cfdb0e5488f908b6cc1ce81c065176725da"
+    },
+    {
+      "path": "/tmp/gp704-fixture-diagnostic.HFOkk1l6/gp704_profile.py",
+      "bytes": 2204,
+      "sha256": "2fdee20d2794122c7e71ef375269daf1ed035332b5842842b9b1125f64dfd519"
+    },
+    {
+      "path": "/tmp/gp704-fixture-diagnostic.HFOkk1l6/model/diagnostic.xml",
+      "bytes": 418,
+      "sha256": "93495ee95259d3bf6eb0f5e56f6d8018fb963dee16916a3ef2712a1a7cb4e5c7"
+    },
+    {
+      "path": "/tmp/gp704-fixture-diagnostic.HFOkk1l6/model/model-counts.json",
+      "bytes": 1753,
+      "sha256": "e173c527e91b8d6058beb575eec76d3680b6576387cb9762192077dc91d2b9b8"
+    },
+    {
+      "path": "/tmp/gp704-fixture-diagnostic.HFOkk1l6/model/started.json",
+      "bytes": 466,
+      "sha256": "965520a60f047eb38b7ec8bbeb68924ff07f0c8847ef1c1c3ab3a8c7da99be06"
+    },
+    {
+      "path": "/tmp/gp704-fixture-diagnostic.HFOkk1l6/model/stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/tmp/gp704-fixture-diagnostic.HFOkk1l6/model/stdout",
+      "bytes": 993,
+      "sha256": "b106d67a434df86ccee212f50aea302e93bf6ecf8b9e91d31a661dfc2e0be90d"
+    },
+    {
+      "path": "/tmp/gp704-fixture-diagnostic.HFOkk1l6/model/terminal.json",
+      "bytes": 329,
+      "sha256": "5fc77a51135d80340a7cf5fa68240f08f04508a83a9359c374a8c6e0474c1f29"
+    },
+    {
+      "path": "/tmp/gp704-fixture-diagnostic.HFOkk1l6/profile/binding-profile.json",
+      "bytes": 52292,
+      "sha256": "05702a39db7096750b3d9a0276b1a93545fc4c2f1e97337db1c9fab24aa5fbf8"
+    },
+    {
+      "path": "/tmp/gp704-fixture-diagnostic.HFOkk1l6/profile/diagnostic.xml",
+      "bytes": 2698,
+      "sha256": "a489f43ba600c302b5e44eb6aaa58f2455567f183b349525b5625ee33131f52f"
+    },
+    {
+      "path": "/tmp/gp704-fixture-diagnostic.HFOkk1l6/profile/started.json",
+      "bytes": 470,
+      "sha256": "c36f0fa92012d2cb965c58827c286d2c50744a5d1c2ed1fe01efddc9333ec400"
+    },
+    {
+      "path": "/tmp/gp704-fixture-diagnostic.HFOkk1l6/profile/stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/tmp/gp704-fixture-diagnostic.HFOkk1l6/profile/stdout",
+      "bytes": 3514,
+      "sha256": "52f1a18318fb44d14b49658dfd7c8eb0c9bd9c8c6788eb19c6a6f86adc1e0084"
+    },
+    {
+      "path": "/tmp/gp704-fixture-diagnostic.HFOkk1l6/profile/terminal.json",
+      "bytes": 329,
+      "sha256": "f8c64af31e7d6cf623c6ef7e8b35bae8e2da2de7cfca3e8f49d97364675969dd"
+    },
+    {
+      "path": "/tmp/gp704-fixture-diagnostic.HFOkk1l6/related/collection/started.json",
+      "bytes": 901,
+      "sha256": "aca13bde76def219e1950964c7a1d7ee265cc418cae5e3ed4d95ef19a7584cfb"
+    },
+    {
+      "path": "/tmp/gp704-fixture-diagnostic.HFOkk1l6/related/collection/stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/tmp/gp704-fixture-diagnostic.HFOkk1l6/related/collection/stdout",
+      "bytes": 61579,
+      "sha256": "86c4f26c5d7b6db00f8b3c23bf682044a8b4f02e4937f0809c1b6bc92db57db0"
+    },
+    {
+      "path": "/tmp/gp704-fixture-diagnostic.HFOkk1l6/related/collection/terminal.json",
+      "bytes": 20,
+      "sha256": "8f0c1c520d4343f54805dcdaa74287fb690f4d610186020a9343b1407654bdbd"
+    },
+    {
+      "path": "/tmp/gp704-fixture-diagnostic.HFOkk1l6/related/collection-nodeids.json",
+      "bytes": 63290,
+      "sha256": "bf713a8f6f8ed23dcca1b89d802b40fd18261f18a27ef271ae61803665f89b58"
+    },
+    {
+      "path": "/tmp/gp704-fixture-diagnostic.HFOkk1l6/related/full-1/full-1-events.jsonl",
+      "bytes": 31393,
+      "sha256": "95a59569aa8a829cc5dfba913443f59618f14e97037ab87d0f6562f97e1b7245"
+    },
+    {
+      "path": "/tmp/gp704-fixture-diagnostic.HFOkk1l6/related/full-1/full-1-progress.jsonl",
+      "bytes": 145900,
+      "sha256": "07b36f07744ef0904533eff45a71b908a0e36a2cb85571df8ed7b5a33591ab3c"
+    },
+    {
+      "path": "/tmp/gp704-fixture-diagnostic.HFOkk1l6/related/full-1/full-1-reports.json",
+      "bytes": 171216,
+      "sha256": "41b358804d669cbffb0a7190466ac50c48e373b3839c4c796280c947c7626e42"
+    },
+    {
+      "path": "/tmp/gp704-fixture-diagnostic.HFOkk1l6/related/full-1/full-1.xml",
+      "bytes": 90175,
+      "sha256": "cbe2fcbd5253d884803b23e441b598e94f668242452511c4c0554532d18e4243"
+    },
+    {
+      "path": "/tmp/gp704-fixture-diagnostic.HFOkk1l6/related/full-1/result.json",
+      "bytes": 161,
+      "sha256": "6b427d13512feadfbe53e85472fd96c8896bd54dae253f05f544bc1ee5daabe9"
+    },
+    {
+      "path": "/tmp/gp704-fixture-diagnostic.HFOkk1l6/related/full-1/started.json",
+      "bytes": 454,
+      "sha256": "07283884905fa2ac9fcadb954da45a4605d502d52899806c5bea92e134813b64"
+    },
+    {
+      "path": "/tmp/gp704-fixture-diagnostic.HFOkk1l6/related/full-1/stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/tmp/gp704-fixture-diagnostic.HFOkk1l6/related/full-1/stdout",
+      "bytes": 1325,
+      "sha256": "a86dd4508670e53d6e41fce98570d8497c68acdfb224e034285ba08d27f3eda4"
+    },
+    {
+      "path": "/tmp/gp704-fixture-diagnostic.HFOkk1l6/related/full-1/terminal.json",
+      "bytes": 20,
+      "sha256": "8f0c1c520d4343f54805dcdaa74287fb690f4d610186020a9343b1407654bdbd"
+    },
+    {
+      "path": "/tmp/gp704-fixture-diagnostic.HFOkk1l6/related/full-2/full-2-events.jsonl",
+      "bytes": 13330,
+      "sha256": "fe34a9b5e01b2450ccbfe9dfca0b33404c5e8b6823fc2aead9d9502282df33a6"
+    },
+    {
+      "path": "/tmp/gp704-fixture-diagnostic.HFOkk1l6/related/full-2/full-2-progress.jsonl",
+      "bytes": 59047,
+      "sha256": "fa57b9ee3cda4a61c15024481a18edf72cf2544214c683e250ab547bbabe4a4c"
+    },
+    {
+      "path": "/tmp/gp704-fixture-diagnostic.HFOkk1l6/related/full-2/full-2-reports.json",
+      "bytes": 70174,
+      "sha256": "bdb51526da8a32652dcb3163aefdf1fa8df4b13744a91adaebbf99fdd85c13d6"
+    },
+    {
+      "path": "/tmp/gp704-fixture-diagnostic.HFOkk1l6/related/full-2/full-2.xml",
+      "bytes": 37505,
+      "sha256": "db4eb8a986c83997f2a85e2197ee6ebe15dfa0fd1469e8756acb0c853451466c"
+    },
+    {
+      "path": "/tmp/gp704-fixture-diagnostic.HFOkk1l6/related/full-2/result.json",
+      "bytes": 157,
+      "sha256": "e35ee4c095bef2b6dc8169c6e00c1378770f971f8bb6ef971c723257981f9ce4"
+    },
+    {
+      "path": "/tmp/gp704-fixture-diagnostic.HFOkk1l6/related/full-2/started.json",
+      "bytes": 417,
+      "sha256": "1c7ecc33330d31d582e525bf5db2782c0dba44350e697f71638d1fb3fdac2dfb"
+    },
+    {
+      "path": "/tmp/gp704-fixture-diagnostic.HFOkk1l6/related/full-2/stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/tmp/gp704-fixture-diagnostic.HFOkk1l6/related/full-2/stdout",
+      "bytes": 1164,
+      "sha256": "e0e7afc6205188379be9bd83537c624d2b66ffc4219498db4472baaaacf50010"
+    },
+    {
+      "path": "/tmp/gp704-fixture-diagnostic.HFOkk1l6/related/full-2/terminal.json",
+      "bytes": 20,
+      "sha256": "8f0c1c520d4343f54805dcdaa74287fb690f4d610186020a9343b1407654bdbd"
+    },
+    {
+      "path": "/tmp/gp704-fixture-diagnostic.HFOkk1l6/related/full-3/full-3-events.jsonl",
+      "bytes": 20604,
+      "sha256": "2e59a449c735734e662df184bb09d56acba8d5cfac6afa7b0fb63c027e3317a0"
+    },
+    {
+      "path": "/tmp/gp704-fixture-diagnostic.HFOkk1l6/related/full-3/full-3-progress.jsonl",
+      "bytes": 89921,
+      "sha256": "b3ce532a32791e728e8cebd22bed9745522070eb2f27b51acab3d62180684909"
+    },
+    {
+      "path": "/tmp/gp704-fixture-diagnostic.HFOkk1l6/related/full-3/full-3-reports.json",
+      "bytes": 107204,
+      "sha256": "450c713062c2d4558650fadb311e47c442aa96f9ae8c70771ddef530baea5486"
+    },
+    {
+      "path": "/tmp/gp704-fixture-diagnostic.HFOkk1l6/related/full-3/full-3.xml",
+      "bytes": 57219,
+      "sha256": "e5c4ea00e4390adea6f3f0f5f493ac116f1365f6c1780befbb8b014de31b296c"
+    },
+    {
+      "path": "/tmp/gp704-fixture-diagnostic.HFOkk1l6/related/full-3/result.json",
+      "bytes": 161,
+      "sha256": "03f756d78c4edc2d448135f095563f5a91d419c2bfa88f9e5a7a71d825b8d36b"
+    },
+    {
+      "path": "/tmp/gp704-fixture-diagnostic.HFOkk1l6/related/full-3/started.json",
+      "bytes": 420,
+      "sha256": "2b5c5ad8d335b59d3f8e9fcc7e29466a9d6c07df23d8abebdbe8ca16e07af12f"
+    },
+    {
+      "path": "/tmp/gp704-fixture-diagnostic.HFOkk1l6/related/full-3/stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/tmp/gp704-fixture-diagnostic.HFOkk1l6/related/full-3/stdout",
+      "bytes": 1165,
+      "sha256": "67a24053740b18931bdd4dd39e08287a138480152f0e514f6121a267be5cebc2"
+    },
+    {
+      "path": "/tmp/gp704-fixture-diagnostic.HFOkk1l6/related/full-3/terminal.json",
+      "bytes": 20,
+      "sha256": "8f0c1c520d4343f54805dcdaa74287fb690f4d610186020a9343b1407654bdbd"
+    },
+    {
+      "path": "/tmp/gp704-fixture-diagnostic.HFOkk1l6/related/full-4/full-4-events.jsonl",
+      "bytes": 12541,
+      "sha256": "b1c5bed0566b79251ddc17518d13a9c605ff77dddbef93149421444e423f5796"
+    },
+    {
+      "path": "/tmp/gp704-fixture-diagnostic.HFOkk1l6/related/full-4/full-4-progress.jsonl",
+      "bytes": 54894,
+      "sha256": "edc513a3183a19e42c6b04f11c4f195b0f730344c7f9304472e69ccec8dd5ac8"
+    },
+    {
+      "path": "/tmp/gp704-fixture-diagnostic.HFOkk1l6/related/full-4/full-4-reports.json",
+      "bytes": 65440,
+      "sha256": "ffad9cdcebbfdd24febca5b249d320414030fda8ecc7e89dbf5798d072398bd6"
+    },
+    {
+      "path": "/tmp/gp704-fixture-diagnostic.HFOkk1l6/related/full-4/full-4.xml",
+      "bytes": 35357,
+      "sha256": "9faa0641fd80ca34a151b6dd44f4d8be084a68967b7ab7ac7ad1c768e570d455"
+    },
+    {
+      "path": "/tmp/gp704-fixture-diagnostic.HFOkk1l6/related/full-4/result.json",
+      "bytes": 157,
+      "sha256": "a37f82f1096de6aa5b42252aa4658c61ba7fada00dcb9c57b56925b1a0487a95"
+    },
+    {
+      "path": "/tmp/gp704-fixture-diagnostic.HFOkk1l6/related/full-4/started.json",
+      "bytes": 434,
+      "sha256": "53536bd81efb638b443989df49747120af0004a35db9c895c0c2fb6bfc5f81bc"
+    },
+    {
+      "path": "/tmp/gp704-fixture-diagnostic.HFOkk1l6/related/full-4/stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/tmp/gp704-fixture-diagnostic.HFOkk1l6/related/full-4/stdout",
+      "bytes": 1165,
+      "sha256": "d7b41c56072708b0e8bd2e580deaf1bb64371a6f38a484ebd2e4ad203c93e0fe"
+    },
+    {
+      "path": "/tmp/gp704-fixture-diagnostic.HFOkk1l6/related/full-4/terminal.json",
+      "bytes": 20,
+      "sha256": "8f0c1c520d4343f54805dcdaa74287fb690f4d610186020a9343b1407654bdbd"
+    },
+    {
+      "path": "/tmp/gp704-fixture-diagnostic.HFOkk1l6/related/result.json",
+      "bytes": 1140,
+      "sha256": "61a76f55c298bf1414cfd7822dc63b13ec53b00710804f1fdc3d60b1d323ffcc"
+    },
+    {
+      "path": "/tmp/gp704-fixture-diagnostic.HFOkk1l6/related/selection.json",
+      "bytes": 903,
+      "sha256": "190132676e924631a11bcac51ea308b6fbb09aaae5c79357be2b321310c400da"
+    },
+    {
+      "path": "/tmp/gp704-fixture-diagnostic.HFOkk1l6/related/source-after.json",
+      "bytes": 211693,
+      "sha256": "43849518b1f5e7ba70ae9bda051445c7d3193582d2bfa73868ea0d9f3f186bd1"
+    },
+    {
+      "path": "/tmp/gp704-fixture-diagnostic.HFOkk1l6/related/source-before.json",
+      "bytes": 211693,
+      "sha256": "43849518b1f5e7ba70ae9bda051445c7d3193582d2bfa73868ea0d9f3f186bd1"
+    },
+    {
+      "path": "/tmp/gp704-fixture-diagnostic.HFOkk1l6/related-coordinator-terminal.json",
+      "bytes": 227,
+      "sha256": "99f34aab7851eb4085615e044c515fa679721d2f5480f337a5622877af07349f"
+    },
+    {
+      "path": "/tmp/gp704-fixture-diagnostic.HFOkk1l6/review.py",
+      "bytes": 6865,
+      "sha256": "f8f519c449719d9dd7842c02c948ff79f4760921b76b50dd54306f69fd67b2db"
+    },
+    {
+      "path": "/tmp/gp704-fixture-diagnostic.HFOkk1l6/run-cprofile-single.py",
+      "bytes": 3033,
+      "sha256": "4613f01b9f41cc6bfb449be08698751dd241843efa4ef6a98865949678cb5a3d"
+    },
+    {
+      "path": "/tmp/gp704-fixture-diagnostic.HFOkk1l6/run-cprofile.py",
+      "bytes": 2759,
+      "sha256": "412a26b1deca9a325380e21bbb799ca132d2656cc98e50de5d2ab0699b8ac63d"
+    },
+    {
+      "path": "/tmp/gp704-fixture-diagnostic.HFOkk1l6/run-diagnostic.py",
+      "bytes": 2708,
+      "sha256": "5bad8e605e62bccd58ce57ebb704c045fa4042814b04ffe1d157bca3f4b55971"
+    },
+    {
+      "path": "/tmp/gp704-fixture-diagnostic.HFOkk1l6/run-model.py",
+      "bytes": 2749,
+      "sha256": "25872b780381a542c1b8b70a62c8e514ef985dc51ec601fe89411f449fef0824"
+    },
+    {
+      "path": "/tmp/gp704-fixture-diagnostic.HFOkk1l6/run-profile.py",
+      "bytes": 2756,
+      "sha256": "41c421f5ecea8bec5f7f3815b9b9d9d5c6f8a18cae464d9058710f1bee57bce2"
+    },
+    {
+      "path": "/tmp/gp704-fixture-diagnostic.HFOkk1l6/run-related.py",
+      "bytes": 7389,
+      "sha256": "2667b6c195c06a2f3c3a1211bba10bb4b17d477f9391e9f8eb1aa2d2d20f2ba8"
+    },
+    {
+      "path": "/tmp/gp704-fixture-diagnostic.HFOkk1l6/run-static.py",
+      "bytes": 4817,
+      "sha256": "b726c11a30723e6e817238a46c7aac441ca72d987ef5629fe3eedd45343c5f01"
+    },
+    {
+      "path": "/tmp/gp704-fixture-diagnostic.HFOkk1l6/run-unit.py",
+      "bytes": 3040,
+      "sha256": "98aeae4a5c9b65f2deb22002bf77895b2082d8978402deb87dc79c699cf266db"
+    },
+    {
+      "path": "/tmp/gp704-fixture-diagnostic.HFOkk1l6/source-audit.json",
+      "bytes": 790,
+      "sha256": "5dd544662405f2e32f1842c1691f64be5c41a17a55431356301e8e803f29fb86"
+    },
+    {
+      "path": "/tmp/gp704-fixture-diagnostic.HFOkk1l6/started.json",
+      "bytes": 465,
+      "sha256": "b326e4833076467a42e189bb55383e3199a6df08c73b5d542beb7bbcd14af404"
+    },
+    {
+      "path": "/tmp/gp704-fixture-diagnostic.HFOkk1l6/stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/tmp/gp704-fixture-diagnostic.HFOkk1l6/stdout",
+      "bytes": 3658,
+      "sha256": "f9d1ba514478cec0899457b5eb81f286c7d76d4b49cef0e8312da52b4033ce2e"
+    },
+    {
+      "path": "/tmp/gp704-fixture-diagnostic.HFOkk1l6/terminal.json",
+      "bytes": 329,
+      "sha256": "f8c64af31e7d6cf623c6ef7e8b35bae8e2da2de7cfca3e8f49d97364675969dd"
+    },
+    {
+      "path": "/tmp/gp704-fixture-diagnostic.HFOkk1l6/unit-final/result.json",
+      "bytes": 234,
+      "sha256": "d6e824119916557d3a08543da8ad78e107a4c05682f2fb5011f868e72b549398"
+    },
+    {
+      "path": "/tmp/gp704-fixture-diagnostic.HFOkk1l6/unit-final/results.xml",
+      "bytes": 2604,
+      "sha256": "94964fd811d70109af14399d726fcc68de1eef2067f5164fcd79d177c3b1cbbc"
+    },
+    {
+      "path": "/tmp/gp704-fixture-diagnostic.HFOkk1l6/unit-final/source-before.json",
+      "bytes": 211693,
+      "sha256": "43849518b1f5e7ba70ae9bda051445c7d3193582d2bfa73868ea0d9f3f186bd1"
+    },
+    {
+      "path": "/tmp/gp704-fixture-diagnostic.HFOkk1l6/unit-final/started.json",
+      "bytes": 49,
+      "sha256": "76607d3e0945826520302093f5f8a817fc8a766ef5593d9ac3ffe68d78cec967"
+    },
+    {
+      "path": "/tmp/gp704-fixture-diagnostic.HFOkk1l6/unit-final/stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/tmp/gp704-fixture-diagnostic.HFOkk1l6/unit-final/stdout",
+      "bytes": 1072,
+      "sha256": "949daf2a36159bc76abab4a6070e6f57adce80475b1f0f80e0d4d4339f5b9bfd"
+    },
+    {
+      "path": "/tmp/gp704-fixture-diagnostic.HFOkk1l6/unit-final/terminal.json",
+      "bytes": 16,
+      "sha256": "124fd50cb6d223cdd18fedc166d00af7254199b6e6dedf9be82f71db87af6d01"
+    },
+    {
+      "path": "/tmp/gp704-fixture-diagnostic.HFOkk1l6/unit-red/result.json",
+      "bytes": 232,
+      "sha256": "a98220442f0e26dc37a3e1d4d5801f30cab556e899e1a725130be75efc5bae69"
+    },
+    {
+      "path": "/tmp/gp704-fixture-diagnostic.HFOkk1l6/unit-red/results.xml",
+      "bytes": 4167,
+      "sha256": "3bed7159d6aecdd826082d2cbe58895767b6755bf3a6bdb8df135654e0ac7b2a"
+    },
+    {
+      "path": "/tmp/gp704-fixture-diagnostic.HFOkk1l6/unit-red/source-before.json",
+      "bytes": 211693,
+      "sha256": "8bbea715fe30bf4fef5e1506b638c6eb36e0949cd0b9d97eb2b62278a79618f8"
+    },
+    {
+      "path": "/tmp/gp704-fixture-diagnostic.HFOkk1l6/unit-red/started.json",
+      "bytes": 47,
+      "sha256": "9caf39fdbe4e7cacd5911fa8843a0397dceb54ee3e8aa83edaab6b2e7ac02da4"
+    },
+    {
+      "path": "/tmp/gp704-fixture-diagnostic.HFOkk1l6/unit-red/stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/tmp/gp704-fixture-diagnostic.HFOkk1l6/unit-red/stdout",
+      "bytes": 2536,
+      "sha256": "19969cff1139d0733913332988446ed48e6008c70f358b58d80450b2ac26918a"
+    },
+    {
+      "path": "/tmp/gp704-fixture-diagnostic.HFOkk1l6/unit-red/terminal.json",
+      "bytes": 16,
+      "sha256": "2618b95f1f6be6bfde8537756f85b83845d039001563135b9d59d817446733eb"
+    },
+    {
+      "path": "/tmp/gp704-fixture-diagnostic.HFOkk1l6/whole-collection/result.json",
+      "bytes": 3073,
+      "sha256": "b454bba580151923f8138a1c89eddfa06f3976df37a2ffd6c6392c5e9718dccb"
+    },
+    {
+      "path": "/tmp/gp704-fixture-diagnostic.HFOkk1l6/whole-collection/started.json",
+      "bytes": 70,
+      "sha256": "0670a4775e40cbcecf230fdb2ac96a263dcd59de7e235b58d73a680f9752aabc"
+    },
+    {
+      "path": "/tmp/gp704-fixture-diagnostic.HFOkk1l6/whole-collection/stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/tmp/gp704-fixture-diagnostic.HFOkk1l6/whole-collection/stdout",
+      "bytes": 23628240,
+      "sha256": "b53ac21213284e7028a43243ef2d61286b3dd56dc12a2125740641a82951eb5d"
+    },
+    {
+      "path": "/tmp/gp704-fixture-diagnostic.HFOkk1l6/whole-collection/terminal.json",
+      "bytes": 16,
+      "sha256": "124fd50cb6d223cdd18fedc166d00af7254199b6e6dedf9be82f71db87af6d01"
+    }
+  ],
+  "next_ticket": "CI/P1-O3: review/commit/integrate, fresh corrected-source full, then same-build independent allocation/end/fence/inventory/hostFDVMA→same-user GPU/S1/raw/archive/headACK/current→existing nonzero usage/ledger/Credit; supported multinode/progressETA/stopdrain→same-install P2 official journey/recovery→P3 faults/backuprestore/RPOR­TO/runbooks/RC."
+}

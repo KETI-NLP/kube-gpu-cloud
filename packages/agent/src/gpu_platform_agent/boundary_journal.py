@@ -108,7 +108,8 @@ class SignedDispatchJournal:
     def __exit__(self, *args):
         self.close()
 
-    def bundle(self):
+    def _snapshot(self):
+        """Fresh complete raw read and replay, never a cached state/authority."""
         contract = self.contract
         identities = self.db.execute("SELECT body FROM identity").fetchall()
         require(len(identities) == 1)
@@ -123,17 +124,18 @@ class SignedDispatchJournal:
             record = json.loads(raw)
             require(canonical(record).decode() == raw)
             result["records"].append(record)
-        contract.replay(result, self.binding, public_key(self.key))
-        return result
+        state = contract.replay(result, self.binding, public_key(self.key))
+        return result, state
+
+    def bundle(self):
+        return self._snapshot()[0]
 
     def state(self):
-        contract = self.contract
-        return contract.replay(self.bundle(), self.binding, public_key(self.key))
+        return self._snapshot()[1]
 
     def append(self, kind, operation_id=None, payload=None):
         contract = self.contract
-        bundle = self.bundle()
-        current = contract.replay(bundle, self.binding, public_key(self.key))
+        bundle, current = self._snapshot()
         body: BoundaryEvent = {
             "sequence": current["sequence"] + 1,
             "previous_hash": current["head"],
