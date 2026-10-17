@@ -196,24 +196,33 @@ def test_actual_primary_large_framed_request_preserves_first_raw(routed, size):
 def test_lost_whole_reply_latches_transport_preserves_original_execution_and_no_retry(
     routed, monkeypatch
 ):
-    _, _, ingress, calls, _, _, _ = routed
+    state, _, ingress, calls, _, _, _ = routed
     from gpu_platform_agent import runtime_kubelet_packet as packet
 
-    monkeypatch.setattr(
-        packet, "send", lambda *_a, **_kw: (_ for _ in ()).throw(OSError("TEST-reply-lost"))
-    )
+    execution = ingress.execution
+    before = [e for e in state["events"] if e.endswith(".run")]
+    attempted = []
+
+    def lost(*_args, **_kwargs):
+        attempted.append(True)
+        raise OSError("TEST-reply-lost")
+
+    monkeypatch.setattr(packet, "send", lost)
     with ThreadPoolExecutor(max_workers=1) as pool:
         pending = pool.submit(ingress.handle_whole_once)
         frontend.original.send_client(routed[0]["client"], R + "Version", b"", timeout=1)
-        assert json.loads(frontend.original.line(routed[0]["client"])) == {
-            "error": "DEADLINE_EXCEEDED"
-        }
+        result = json.loads(frontend.original.line(routed[0]["client"]))
         with pytest.raises(ValueError):
             pending.result(5)
-    assert ingress.whole_lost and not calls
+    assert ingress.whole_lost is ingress.whole_lost_pin is True
     with pytest.raises(ValueError):
         ingress.handle_whole_once()
-    assert not ingress.execution.closed
+    assert len(attempted) == 1 and not calls
+    assert ingress.execution is execution and not execution.closed
+    assert [e for e in state["events"] if e.endswith(".run")] == before
+    # grpc-go's deadline timer sends RST_STREAM(CANCEL); it can beat the
+    # client's own deadline alarm. Neither terminal error permits redispatch.
+    assert result in ({"error": "DEADLINE_EXCEEDED"}, {"error": "CANCELLED"})
 
 
 def test_revoked_original_admission_never_falls_back_even_on_confirmed_metadata(routed):

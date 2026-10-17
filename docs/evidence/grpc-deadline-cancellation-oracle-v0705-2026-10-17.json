@@ -1,0 +1,940 @@
+{
+  "version": "0.705",
+  "database_schema": "062",
+  "recorded_at": "2026-10-17T07:38:05.133088+00:00",
+  "baseline_commit": "62948bda4765bf5a4cb5ef007d35804c143c7a80",
+  "source_audit": {
+    "source_files": 1710,
+    "unchanged": 1708,
+    "changed": [
+      "tests/test_runtime_kubelet_ingress.py",
+      "tests/test_runtime_kubelet_routed.py"
+    ],
+    "changed_AST_nodes": {
+      "tests/test_runtime_kubelet_ingress.py": "test_lost_client_reply_after_confirmed_original_result_replays_metadata_only",
+      "tests/test_runtime_kubelet_routed.py": "test_lost_whole_reply_latches_transport_preserves_original_execution_and_no_retry"
+    },
+    "all_other_functions_fixtures_and_imports_unchanged": true,
+    "production_native_SQL_lock_or_authority_changes": false,
+    "new_tests": 0
+  },
+  "actual_current_source_related": {
+    "source_files": 1710,
+    "unchanged_source": 1708,
+    "source_SHA_unchanged": true,
+    "main_source_and_HEAD_unchanged": true,
+    "new_tests": 0,
+    "files": 6,
+    "partitions": [
+      {
+        "partition": "full-1",
+        "exit_code": 0,
+        "raw_collection_report_JUnit_exact": true,
+        "collected": 91,
+        "called": 91,
+        "closed": 91,
+        "passed": 91
+      },
+      {
+        "partition": "full-2",
+        "exit_code": 0,
+        "raw_collection_report_JUnit_exact": true,
+        "collected": 79,
+        "called": 79,
+        "closed": 79,
+        "passed": 79
+      }
+    ],
+    "collected": 170,
+    "called": 170,
+    "closed": 170,
+    "passed": 170,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "diagnostic12_or_original_full_passes_adopted": 0,
+    "new_source_full_passed": 0,
+    "actual_GPU_or_DB35": false
+  },
+  "related_coordinator": {
+    "session_id": 86933,
+    "exit_code": 0,
+    "observed_by_actual_session_poll": true,
+    "collected": 170,
+    "called": 170,
+    "closed": 170,
+    "passed": 170,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "all_two_workers_terminal": true,
+    "stopped_or_restarted": false
+  },
+  "static_coordinator": {
+    "session_id": 22495,
+    "exit_code": 0,
+    "observed_by_actual_session_poll": true,
+    "static_gates": 9,
+    "mypy_files": 680,
+    "collected": 21490,
+    "files": 680,
+    "whole_executed": 0,
+    "whole_passed": 0
+  },
+  "static_and_collection": {
+    "source_files": 1710,
+    "source_SHA_unchanged": true,
+    "checks": [
+      {
+        "command": [
+          "/home/san/backup/gpu_platform/platform/.venv/bin/ruff",
+          "check",
+          "packages",
+          "scripts",
+          "tests"
+        ],
+        "exit_code": 0
+      },
+      {
+        "command": [
+          "/home/san/backup/gpu_platform/platform/.venv/bin/ruff",
+          "format",
+          "--check",
+          "packages",
+          "scripts",
+          "tests"
+        ],
+        "exit_code": 0
+      },
+      {
+        "command": [
+          "/tmp/gp374.rfGGli80/devsafe/bin/python",
+          "-B",
+          "-m",
+          "mypy",
+          "--cache-dir",
+          "/tmp/gp705-cancellation-diagnostic.D6yTvxh5/static-collection/mypy-cache",
+          "packages/contracts/src",
+          "packages/evidence/src",
+          "packages/server/src",
+          "packages/agent/src",
+          "packages/client/src",
+          "packages/cli/src",
+          "packages/training-sdk/src"
+        ],
+        "exit_code": 0
+      },
+      {
+        "command": [
+          "/tmp/gp374.rfGGli80/devsafe/bin/python",
+          "-B",
+          "scripts/openapi.py",
+          "--check"
+        ],
+        "exit_code": 0
+      },
+      {
+        "command": [
+          "/tmp/gp374.rfGGli80/devsafe/bin/python",
+          "-B",
+          "scripts/podresources_proto.py",
+          "--check"
+        ],
+        "exit_code": 0
+      },
+      {
+        "command": [
+          "/tmp/gp374.rfGGli80/devsafe/bin/python",
+          "-B",
+          "scripts/nri_proto.py",
+          "--check"
+        ],
+        "exit_code": 0
+      },
+      {
+        "command": [
+          "/tmp/gp374.rfGGli80/devsafe/bin/python",
+          "-B",
+          "scripts/runtime_cri_proto.py",
+          "--check"
+        ],
+        "exit_code": 0
+      },
+      {
+        "command": [
+          "/tmp/gp374.rfGGli80/devsafe/bin/python",
+          "-B",
+          "scripts/check_design.py"
+        ],
+        "exit_code": 0
+      },
+      {
+        "command": [
+          "git",
+          "diff",
+          "--check"
+        ],
+        "exit_code": 0
+      },
+      {
+        "command": [
+          "/tmp/gp374.rfGGli80/devsafe/bin/python",
+          "-B",
+          "-m",
+          "pytest",
+          "--collect-only",
+          "-q"
+        ],
+        "exit_code": 0
+      }
+    ],
+    "static_gates": 9,
+    "mypy_files": 680,
+    "collected": 21490,
+    "files": 680,
+    "canonical_case_set_equal_original": true,
+    "new_cases": 0,
+    "whole_executed": 0,
+    "whole_passed": 0,
+    "actual_GPU_or_DB35": false
+  },
+  "diagnostic": {
+    "exit_code": 0,
+    "observed": 12,
+    "replies": [
+      "DEADLINE_EXCEEDED",
+      "DEADLINE_EXCEEDED",
+      "DEADLINE_EXCEEDED",
+      "CANCELLED",
+      "DEADLINE_EXCEEDED",
+      "DEADLINE_EXCEEDED",
+      "DEADLINE_EXCEEDED",
+      "DEADLINE_EXCEEDED",
+      "DEADLINE_EXCEEDED",
+      "DEADLINE_EXCEEDED",
+      "DEADLINE_EXCEEDED",
+      "DEADLINE_EXCEEDED"
+    ],
+    "safety_checked": true,
+    "original_full_untouched": true,
+    "source1710_SHA_unchanged": true,
+    "diagnostic_passes_adopted_for_full": 0,
+    "no_actual_cluster_GPU_or_DB35": true
+  },
+  "diagnostic_coordinator": {
+    "session_id": 44399,
+    "exit_code": 0,
+    "observed_by_actual_session_poll": true,
+    "observations": 12,
+    "adopted_full_or_new_source_related_passes": 0,
+    "stopped_or_restarted": false
+  },
+  "dependency_observation": {
+    "go_grpc": "1.78.0",
+    "Python_grpc": "1.84.0",
+    "pinned_source": "/tmp/gp313.SOURCE/go-mod/google.golang.org/grpc@v1.78.0/internal/transport/http2_server.go",
+    "pinned_source_SHA256": "b545bca599b5d223f6deb1be1cd53150fe99af8314ccccb48a29e1660bc51a8b",
+    "versioned_primary_source": "https://raw.githubusercontent.com/grpc/grpc-go/v1.78.0/internal/transport/http2_server.go",
+    "official_guides": [
+      "https://grpc.io/docs/guides/deadlines/",
+      "https://grpc.io/docs/guides/cancellation/"
+    ],
+    "deadline_server_timer_emits_RST_CANCEL": true,
+    "observations": 12,
+    "codes": [
+      "DEADLINE_EXCEEDED",
+      "DEADLINE_EXCEEDED",
+      "DEADLINE_EXCEEDED",
+      "CANCELLED",
+      "DEADLINE_EXCEEDED",
+      "DEADLINE_EXCEEDED",
+      "DEADLINE_EXCEEDED",
+      "DEADLINE_EXCEEDED",
+      "DEADLINE_EXCEEDED",
+      "DEADLINE_EXCEEDED",
+      "DEADLINE_EXCEEDED",
+      "DEADLINE_EXCEEDED"
+    ],
+    "cancellation_detail": {
+      "error": "CANCELLED",
+      "details": "Stream removed (RST_STREAM (Received RST_STREAM with error code 8))",
+      "debug": "CANCELLED:Stream removed (RST_STREAM (Received RST_STREAM with error code 8))"
+    },
+    "elapsed_seconds": 1.0024242550134659,
+    "all_original_safety_properties_observed": true,
+    "diagnostic_passes_adopted_for_full_or_related": 0,
+    "production_error_normalization_added": false,
+    "original_main_full_known_failed": true,
+    "actual_GPU_or_settlement": false
+  },
+  "original_failure_node": "tests/test_runtime_kubelet_routed.py::test_lost_whole_reply_latches_transport_preserves_original_execution_and_no_retry",
+  "original_full_known_failure_preserved": true,
+  "original_full_final_coordinator_terminal_at_recording": null,
+  "original_source_closed_partitions_at_recording": [
+    {
+      "partition": "full-2",
+      "exit_code": 0,
+      "collected": 2601,
+      "called": 2601,
+      "closed": 2601,
+      "passed": 2601,
+      "failures_by_phase": [],
+      "raw_collection_report_JUnit_exact": true,
+      "original_order_preserved": true
+    },
+    {
+      "partition": "full-3",
+      "exit_code": 0,
+      "collected": 2631,
+      "called": 2631,
+      "closed": 2631,
+      "passed": 2631,
+      "failures_by_phase": [],
+      "raw_collection_report_JUnit_exact": true,
+      "original_order_preserved": true
+    },
+    {
+      "partition": "full-4",
+      "exit_code": 0,
+      "collected": 2705,
+      "called": 2705,
+      "closed": 2705,
+      "passed": 2705,
+      "failures_by_phase": [],
+      "raw_collection_report_JUnit_exact": true,
+      "original_order_preserved": true
+    },
+    {
+      "partition": "full-5",
+      "exit_code": 0,
+      "collected": 2773,
+      "called": 2773,
+      "closed": 2773,
+      "passed": 2773,
+      "failures_by_phase": [],
+      "raw_collection_report_JUnit_exact": true,
+      "original_order_preserved": true
+    },
+    {
+      "partition": "full-7",
+      "exit_code": 0,
+      "collected": 3060,
+      "called": 3060,
+      "closed": 3060,
+      "passed": 3060,
+      "failures_by_phase": [],
+      "raw_collection_report_JUnit_exact": true,
+      "original_order_preserved": true
+    },
+    {
+      "partition": "full-8",
+      "exit_code": 0,
+      "collected": 2561,
+      "called": 2561,
+      "closed": 2561,
+      "passed": 2561,
+      "failures_by_phase": [],
+      "raw_collection_report_JUnit_exact": true,
+      "original_order_preserved": true
+    }
+  ],
+  "original_full_passes_adopted_for_new_source": 0,
+  "production_code_or_timeout_or_accounting_changed": false,
+  "actual_product_last_known_image": "0.690",
+  "last_actual_acceptance": "0.694",
+  "withdrawn697_preserved_not_promotable": true,
+  "actual_GPU_deployment_or_nonzero_settlement": false,
+  "first_release_complete": false,
+  "closed_review": {
+  "session_id": 51883,
+  "actual_terminal_exit_code": 0,
+  "checks": 10,
+  "changed_paths": 12,
+  "result_path": "/tmp/gp705-cancellation-diagnostic.D6yTvxh5/review-result.json",
+  "bytes": 3057,
+  "sha256": "556a6b26a824a4dba6d8b3e320ea7b8d14eaff5834a20d79e3f047d9d65cb151"
+},
+  "private_references": [
+    {
+      "path": "/tmp/gp313.SOURCE/go-mod/google.golang.org/grpc@v1.78.0/internal/transport/http2_server.go",
+      "bytes": 46361,
+      "sha256": "b545bca599b5d223f6deb1be1cd53150fe99af8314ccccb48a29e1660bc51a8b"
+    },
+    {
+      "path": "/tmp/gp702-telemetry.YTZf0vqy/gp702_fixed_report.py",
+      "bytes": 2668,
+      "sha256": "7044868d3f9668408c41787c26eb229da3f7d2bda4c0eb02d669f8fbbd1c92a0"
+    },
+    {
+      "path": "/tmp/gp704-final-full.JfKhWQwL/actual/collection-nodeids.json",
+      "bytes": 23736576,
+      "sha256": "aa2d2295280c927a58839346f2c126db7fe89dc17fbf4501b2881a450d2ae9f9"
+    },
+    {
+      "path": "/tmp/gp704-final-full.JfKhWQwL/actual/context.json",
+      "bytes": 250,
+      "sha256": "05ac111d289338a506b7227dab49f07341365631c1f6fa0ebe6bf1cb4bdd4257"
+    },
+    {
+      "path": "/tmp/gp704-final-full.JfKhWQwL/actual/full-2/result.json",
+      "bytes": 228,
+      "sha256": "532beacc190bb2a656191e03784d19f71f330657b2d5d4263bd22d162bb2aedc"
+    },
+    {
+      "path": "/tmp/gp704-final-full.JfKhWQwL/actual/full-3/result.json",
+      "bytes": 228,
+      "sha256": "d89cfbc74cf5a1c2a760f390f4ab116c15703491978e784b7e16086a1ff792ca"
+    },
+    {
+      "path": "/tmp/gp704-final-full.JfKhWQwL/actual/full-4/result.json",
+      "bytes": 228,
+      "sha256": "ae3a8238c777a6e775f1285fca3fbc09e286a15359e70a49d1d8e540044a8107"
+    },
+    {
+      "path": "/tmp/gp704-final-full.JfKhWQwL/actual/full-5/result.json",
+      "bytes": 228,
+      "sha256": "459c9e08b3dbe35f7a38652c2fdf8a55c23444d6d49ec3ac753afb5d8c8791de"
+    },
+    {
+      "path": "/tmp/gp704-final-full.JfKhWQwL/actual/full-7/result.json",
+      "bytes": 228,
+      "sha256": "0e2791499e547a27fcf5a773bb6db348bd82c06e3233bdc3c8edbbcfbd988f20"
+    },
+    {
+      "path": "/tmp/gp704-final-full.JfKhWQwL/actual/full-8/result.json",
+      "bytes": 228,
+      "sha256": "89447e992b61926034beb5e34ce692fbce4fc438cab37d2d080b75cf3f724914"
+    },
+    {
+      "path": "/tmp/gp704-final-full.JfKhWQwL/actual/shards.json",
+      "bytes": 32568,
+      "sha256": "ac73618c7f545df3c54bcce57e64b5ed75ae78789826f11edace254c7eb63b20"
+    },
+    {
+      "path": "/tmp/gp704-final-full.JfKhWQwL/actual/source-before.json",
+      "bytes": 211693,
+      "sha256": "43849518b1f5e7ba70ae9bda051445c7d3193582d2bfa73868ea0d9f3f186bd1"
+    },
+    {
+      "path": "/tmp/gp705-cancellation-diagnostic.D6yTvxh5/attempt-00.json",
+      "bytes": 572,
+      "sha256": "5f195e4513bcb5b3cda1c35564a9fe77c13a81818e8064a8e50581b4b6c13f4c"
+    },
+    {
+      "path": "/tmp/gp705-cancellation-diagnostic.D6yTvxh5/attempt-01.json",
+      "bytes": 573,
+      "sha256": "b5e2ac51e45e3615d160c3ff32806e720cf0830f634ebd08f2ad40811efd96c8"
+    },
+    {
+      "path": "/tmp/gp705-cancellation-diagnostic.D6yTvxh5/attempt-02.json",
+      "bytes": 573,
+      "sha256": "2881f81bbc2257e72749461b8e7fd1385d46a324430e2850e46b4c2edce35880"
+    },
+    {
+      "path": "/tmp/gp705-cancellation-diagnostic.D6yTvxh5/attempt-03.json",
+      "bytes": 557,
+      "sha256": "41c5fc6110c4ff63edcb63e5f7b0c3e77bdddeac30ac00b1204ef3d5530b13f3"
+    },
+    {
+      "path": "/tmp/gp705-cancellation-diagnostic.D6yTvxh5/attempt-04.json",
+      "bytes": 573,
+      "sha256": "333c75951270da96f23adb717d0bbec19b88acbafd0e8e780449c840ccecd643"
+    },
+    {
+      "path": "/tmp/gp705-cancellation-diagnostic.D6yTvxh5/attempt-05.json",
+      "bytes": 572,
+      "sha256": "96651c59b3c6b7997520eae25672e893a744836eafa075197317a1f53edeae31"
+    },
+    {
+      "path": "/tmp/gp705-cancellation-diagnostic.D6yTvxh5/attempt-06.json",
+      "bytes": 573,
+      "sha256": "7df66e292a0ce4e0bbab39368b3983c8b76d7d6ba8ad9909045074b3d9b41e97"
+    },
+    {
+      "path": "/tmp/gp705-cancellation-diagnostic.D6yTvxh5/attempt-07.json",
+      "bytes": 506,
+      "sha256": "a6bf928828b985261c7a9829f7d1f1b809eb8725737ec1276912a1843a181d57"
+    },
+    {
+      "path": "/tmp/gp705-cancellation-diagnostic.D6yTvxh5/attempt-08.json",
+      "bytes": 573,
+      "sha256": "94f4b9febcce5434390da486207c97555fdb6f63107c06561a9281e1de604644"
+    },
+    {
+      "path": "/tmp/gp705-cancellation-diagnostic.D6yTvxh5/attempt-09.json",
+      "bytes": 573,
+      "sha256": "ab648d946e30e966ae9dc4d576da36ebe0629714b4496c8fce2406d8b7530f3e"
+    },
+    {
+      "path": "/tmp/gp705-cancellation-diagnostic.D6yTvxh5/attempt-10.json",
+      "bytes": 574,
+      "sha256": "0015762fdf48f35e28f705c584a0379fcfc1a00c9c6aeea82c6e9a86c877b7a1"
+    },
+    {
+      "path": "/tmp/gp705-cancellation-diagnostic.D6yTvxh5/attempt-11.json",
+      "bytes": 574,
+      "sha256": "8570526e7be4cbc83f759cb94662c35d72abc01c8d92eb8540f5f18ef674bf46"
+    },
+    {
+      "path": "/tmp/gp705-cancellation-diagnostic.D6yTvxh5/bundle-evidence.py",
+      "bytes": 5063,
+      "sha256": "7cb6d7b566023fa3c20dfb8141bbf73552f96d5ad35e80f81d5d230f5cf480b9"
+    },
+    {
+      "path": "/tmp/gp705-cancellation-diagnostic.D6yTvxh5/dependency-observation.json",
+      "bytes": 1397,
+      "sha256": "1a1ecda37b404d45d88c1f6e4012bc58673d7ddde1397562c23001d03c0bfe85"
+    },
+    {
+      "path": "/tmp/gp705-cancellation-diagnostic.D6yTvxh5/diagnostic-coordinator-terminal.json",
+      "bytes": 167,
+      "sha256": "3771b240d4a7297247682f52c0d712d34ecc9ddc8ee6612d2762253700c0490d"
+    },
+    {
+      "path": "/tmp/gp705-cancellation-diagnostic.D6yTvxh5/diagnostic.xml",
+      "bytes": 1896,
+      "sha256": "8421576659d225541597d5ad8db5c7402273b6c678d07a74234edbe11cb614c9"
+    },
+    {
+      "path": "/tmp/gp705-cancellation-diagnostic.D6yTvxh5/original-failure-fragment.json",
+      "bytes": 4895,
+      "sha256": "40ac37df6d69202ae820bfa45a7051394fe378727b5f7bad2bc4d4d46db9c764"
+    },
+    {
+      "path": "/tmp/gp705-cancellation-diagnostic.D6yTvxh5/record-observation.py",
+      "bytes": 3465,
+      "sha256": "3903945cfa08a6ea9e06ee6d871c9cf894885bdf7b8d3602779c149f596de1b8"
+    },
+    {
+      "path": "/tmp/gp705-cancellation-diagnostic.D6yTvxh5/related/collection/started.json",
+      "bytes": 341,
+      "sha256": "53b7233a89d111f8c234a5ecb5b27de0afba0ffdc3e8d4203ab4299e54ff30fe"
+    },
+    {
+      "path": "/tmp/gp705-cancellation-diagnostic.D6yTvxh5/related/collection/stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/tmp/gp705-cancellation-diagnostic.D6yTvxh5/related/collection/stdout",
+      "bytes": 21677,
+      "sha256": "a6d11c52b84ed97e53a32037ebd4a85e9d3cea60096542b071594e50b4668db5"
+    },
+    {
+      "path": "/tmp/gp705-cancellation-diagnostic.D6yTvxh5/related/collection/terminal.json",
+      "bytes": 20,
+      "sha256": "8f0c1c520d4343f54805dcdaa74287fb690f4d610186020a9343b1407654bdbd"
+    },
+    {
+      "path": "/tmp/gp705-cancellation-diagnostic.D6yTvxh5/related/collection-nodeids.json",
+      "bytes": 21541,
+      "sha256": "057320e398dffb68e81d06c2817a8f5ae98add75367a09f535957df98e1093c8"
+    },
+    {
+      "path": "/tmp/gp705-cancellation-diagnostic.D6yTvxh5/related/full-1/full-1-events.jsonl",
+      "bytes": 13269,
+      "sha256": "8d0930cbe61362ff4e33103d926f1d021aab1897964ededa247bafa26204a41c"
+    },
+    {
+      "path": "/tmp/gp705-cancellation-diagnostic.D6yTvxh5/related/full-1/full-1-progress.jsonl",
+      "bytes": 59380,
+      "sha256": "b498cb07c7095afc52be0d57278376eb6885bfcb4d73affe9d71001fbbaa796f"
+    },
+    {
+      "path": "/tmp/gp705-cancellation-diagnostic.D6yTvxh5/related/full-1/full-1-reports.json",
+      "bytes": 70394,
+      "sha256": "d616d1e98d875ce6c63d4ebbe53bc4c924bf3f076ffb95ab77868c4e7df974b1"
+    },
+    {
+      "path": "/tmp/gp705-cancellation-diagnostic.D6yTvxh5/related/full-1/full-1.xml",
+      "bytes": 37357,
+      "sha256": "9e40f4bcc0feb95ad94ec9d1486137857d2261d7a19dace10c04ae021d5b0e92"
+    },
+    {
+      "path": "/tmp/gp705-cancellation-diagnostic.D6yTvxh5/related/full-1/result.json",
+      "bytes": 157,
+      "sha256": "b0edd616b98d23b971cfe520621ba2de9d37f8bc1db6a8fb007d80faf40a8a92"
+    },
+    {
+      "path": "/tmp/gp705-cancellation-diagnostic.D6yTvxh5/related/full-1/started.json",
+      "bytes": 365,
+      "sha256": "34f08a109a79d7c7424832c3785a30634924824fdc17c12456fac45f32828e39"
+    },
+    {
+      "path": "/tmp/gp705-cancellation-diagnostic.D6yTvxh5/related/full-1/stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/tmp/gp705-cancellation-diagnostic.D6yTvxh5/related/full-1/stdout",
+      "bytes": 1164,
+      "sha256": "3f9f7461915bc3c5a3985c31393b4c723165f5a152b00686d1c1e093f412d5f4"
+    },
+    {
+      "path": "/tmp/gp705-cancellation-diagnostic.D6yTvxh5/related/full-1/terminal.json",
+      "bytes": 20,
+      "sha256": "8f0c1c520d4343f54805dcdaa74287fb690f4d610186020a9343b1407654bdbd"
+    },
+    {
+      "path": "/tmp/gp705-cancellation-diagnostic.D6yTvxh5/related/full-2/full-2-events.jsonl",
+      "bytes": 12860,
+      "sha256": "d9f1982201044b586a88bb8cc6bc04ba496b2bd722b840a7ca578dd91bfc5303"
+    },
+    {
+      "path": "/tmp/gp705-cancellation-diagnostic.D6yTvxh5/related/full-2/full-2-progress.jsonl",
+      "bytes": 55592,
+      "sha256": "7435d900fae2091d43b1ea04d26c0697496ed99fa0ba00208694fd240d36aa4a"
+    },
+    {
+      "path": "/tmp/gp705-cancellation-diagnostic.D6yTvxh5/related/full-2/full-2-reports.json",
+      "bytes": 66509,
+      "sha256": "aa1f0a94334a430758ce115c928baa46737760968392499865fc4cdcf258243d"
+    },
+    {
+      "path": "/tmp/gp705-cancellation-diagnostic.D6yTvxh5/related/full-2/full-2.xml",
+      "bytes": 35089,
+      "sha256": "e35407df4adb7e6fa3707dd0105164b1396a9fa6706f12f998164d4e983fe96c"
+    },
+    {
+      "path": "/tmp/gp705-cancellation-diagnostic.D6yTvxh5/related/full-2/result.json",
+      "bytes": 157,
+      "sha256": "997179b8b853bd14054539323250ed3201fa5ce3e897ef7289797948ded9f2b5"
+    },
+    {
+      "path": "/tmp/gp705-cancellation-diagnostic.D6yTvxh5/related/full-2/started.json",
+      "bytes": 362,
+      "sha256": "9f0df69351d36377c7f1fc26cec68fc9775e3043af0b0afde9d820a33e1117a1"
+    },
+    {
+      "path": "/tmp/gp705-cancellation-diagnostic.D6yTvxh5/related/full-2/stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/tmp/gp705-cancellation-diagnostic.D6yTvxh5/related/full-2/stdout",
+      "bytes": 1164,
+      "sha256": "a90bcc7faf58112185079d76dad67a7c57115b1b73e4c332b95ce9b2ab693dc6"
+    },
+    {
+      "path": "/tmp/gp705-cancellation-diagnostic.D6yTvxh5/related/full-2/terminal.json",
+      "bytes": 20,
+      "sha256": "8f0c1c520d4343f54805dcdaa74287fb690f4d610186020a9343b1407654bdbd"
+    },
+    {
+      "path": "/tmp/gp705-cancellation-diagnostic.D6yTvxh5/related/result.json",
+      "bytes": 806,
+      "sha256": "b6106a22279d08eaa30a829830bd654cb73d5a0e9208f1eb8554de55b1191f76"
+    },
+    {
+      "path": "/tmp/gp705-cancellation-diagnostic.D6yTvxh5/related/selection.json",
+      "bytes": 307,
+      "sha256": "d7cd6c657f7f8d6dd89acb859141254257ff9b5a76342046d23dec8208be8eda"
+    },
+    {
+      "path": "/tmp/gp705-cancellation-diagnostic.D6yTvxh5/related/source-after.json",
+      "bytes": 211693,
+      "sha256": "26932e62b8d4e7d57674ff46d566a67dc4b44847ea954d2a8296158a100268bf"
+    },
+    {
+      "path": "/tmp/gp705-cancellation-diagnostic.D6yTvxh5/related/source-audit.json",
+      "bytes": 578,
+      "sha256": "cb40f18aabbf3b8a792fcfb402c9421461d934c770d68bdb3b8fa0870e2df2b5"
+    },
+    {
+      "path": "/tmp/gp705-cancellation-diagnostic.D6yTvxh5/related/source-before.json",
+      "bytes": 211693,
+      "sha256": "26932e62b8d4e7d57674ff46d566a67dc4b44847ea954d2a8296158a100268bf"
+    },
+    {
+      "path": "/tmp/gp705-cancellation-diagnostic.D6yTvxh5/related-coordinator-terminal.json",
+      "bytes": 226,
+      "sha256": "3deb30f3ba9ba893d4a9defdc4e281fd4f9102d500d9496f303e763fdea20070"
+    },
+    {
+      "path": "/tmp/gp705-cancellation-diagnostic.D6yTvxh5/result.json",
+      "bytes": 530,
+      "sha256": "c800e2211dba04044a769ecf44d30e4664793bd56bd2295cfd335e9d064a891f"
+    },
+    {
+      "path": "/tmp/gp705-cancellation-diagnostic.D6yTvxh5/review.py",
+      "bytes": 6529,
+      "sha256": "d7d4960165fa148aa7cebbd65854a4c43eb2f659030376e36a5bed38efe4ece7"
+    },
+    {
+      "path": "/tmp/gp705-cancellation-diagnostic.D6yTvxh5/run-related.py",
+      "bytes": 8165,
+      "sha256": "5a336fcab82514ba145ed23faeadf0f9076fca96dd524f837ea27df4c177d39f"
+    },
+    {
+      "path": "/tmp/gp705-cancellation-diagnostic.D6yTvxh5/run-static-collection.py",
+      "bytes": 4220,
+      "sha256": "08b627ba465a21d0f509f18c01c5678311fc46058b323370479f07cbdedf37d2"
+    },
+    {
+      "path": "/tmp/gp705-cancellation-diagnostic.D6yTvxh5/run.py",
+      "bytes": 2947,
+      "sha256": "cedbf0da28b689c2e4e5c0be79967302f2d10c1b9c6bdbb242addabd09d97456"
+    },
+    {
+      "path": "/tmp/gp705-cancellation-diagnostic.D6yTvxh5/source-after.json",
+      "bytes": 211693,
+      "sha256": "43849518b1f5e7ba70ae9bda051445c7d3193582d2bfa73868ea0d9f3f186bd1"
+    },
+    {
+      "path": "/tmp/gp705-cancellation-diagnostic.D6yTvxh5/source-before.json",
+      "bytes": 211693,
+      "sha256": "43849518b1f5e7ba70ae9bda051445c7d3193582d2bfa73868ea0d9f3f186bd1"
+    },
+    {
+      "path": "/tmp/gp705-cancellation-diagnostic.D6yTvxh5/started.json",
+      "bytes": 134,
+      "sha256": "15b3ee71fa9fc402895119c040749231e17369dc33b5a7b25730874c84ed3c79"
+    },
+    {
+      "path": "/tmp/gp705-cancellation-diagnostic.D6yTvxh5/static-collection/00.started.json",
+      "bytes": 152,
+      "sha256": "556b682aebed703bd5aae6c0abcbe1c21526f6453d87072115e08fb2b577aaa9"
+    },
+    {
+      "path": "/tmp/gp705-cancellation-diagnostic.D6yTvxh5/static-collection/00.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/tmp/gp705-cancellation-diagnostic.D6yTvxh5/static-collection/00.stdout",
+      "bytes": 19,
+      "sha256": "82b3e6a6c090a57601d22943bd23fca9218d1031dbe5a7b754092f9a156b4f18"
+    },
+    {
+      "path": "/tmp/gp705-cancellation-diagnostic.D6yTvxh5/static-collection/00.terminal.json",
+      "bytes": 157,
+      "sha256": "8aea467864e457b062fb73efd62dcb640a95ad7dd8eb0b35195d130ceb0bc1d7"
+    },
+    {
+      "path": "/tmp/gp705-cancellation-diagnostic.D6yTvxh5/static-collection/01.started.json",
+      "bytes": 168,
+      "sha256": "3ae9f33bbe449cff4f01840e27975d83ebfedce622a624811da929e4f64691aa"
+    },
+    {
+      "path": "/tmp/gp705-cancellation-diagnostic.D6yTvxh5/static-collection/01.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/tmp/gp705-cancellation-diagnostic.D6yTvxh5/static-collection/01.stdout",
+      "bytes": 29,
+      "sha256": "008b96915f21bbdd7801d0dde21c950f2724f08f3e277c0ee556e578bed7ef7e"
+    },
+    {
+      "path": "/tmp/gp705-cancellation-diagnostic.D6yTvxh5/static-collection/01.terminal.json",
+      "bytes": 173,
+      "sha256": "1e470acf3d3e9b1a38f97997e354c564fe11eada5c89f31ddf4a05ae6af00818"
+    },
+    {
+      "path": "/tmp/gp705-cancellation-diagnostic.D6yTvxh5/static-collection/02.started.json",
+      "bytes": 407,
+      "sha256": "92300361d68e36be414ed909ecc5929735f8c1995716d7388ab52569363aa862"
+    },
+    {
+      "path": "/tmp/gp705-cancellation-diagnostic.D6yTvxh5/static-collection/02.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/tmp/gp705-cancellation-diagnostic.D6yTvxh5/static-collection/02.stdout",
+      "bytes": 45,
+      "sha256": "6dc50dbb31f593b4189025300661b89e7f822e36d8ed0275638ccef0c77cd139"
+    },
+    {
+      "path": "/tmp/gp705-cancellation-diagnostic.D6yTvxh5/static-collection/02.terminal.json",
+      "bytes": 412,
+      "sha256": "707e004163fadaa4ebceb858028a002fffb4d1969ee575bec7a2a54302c50a40"
+    },
+    {
+      "path": "/tmp/gp705-cancellation-diagnostic.D6yTvxh5/static-collection/03.started.json",
+      "bytes": 131,
+      "sha256": "55464ed36f18f415be68ccec385df8fe2337f6559a547995613172c02afe4ed7"
+    },
+    {
+      "path": "/tmp/gp705-cancellation-diagnostic.D6yTvxh5/static-collection/03.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/tmp/gp705-cancellation-diagnostic.D6yTvxh5/static-collection/03.stdout",
+      "bytes": 26,
+      "sha256": "a86d57dc7bcba437e158462495a7bc9a47619d8b157469c5b1c1174f27b27e51"
+    },
+    {
+      "path": "/tmp/gp705-cancellation-diagnostic.D6yTvxh5/static-collection/03.terminal.json",
+      "bytes": 136,
+      "sha256": "6bee6eccdb50043053e52616aa2ab4fc39c9f829fdd4bd07d6899397f57a12fc"
+    },
+    {
+      "path": "/tmp/gp705-cancellation-diagnostic.D6yTvxh5/static-collection/04.started.json",
+      "bytes": 142,
+      "sha256": "adcbd33346bcb1152330085a78aa8a030f0476615d96c8ce0526ab0118c6eb13"
+    },
+    {
+      "path": "/tmp/gp705-cancellation-diagnostic.D6yTvxh5/static-collection/04.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/tmp/gp705-cancellation-diagnostic.D6yTvxh5/static-collection/04.stdout",
+      "bytes": 63,
+      "sha256": "80a13e86d4b0abee5f5da871871fd8b38119b82cca049f9d2cba29c1e6808556"
+    },
+    {
+      "path": "/tmp/gp705-cancellation-diagnostic.D6yTvxh5/static-collection/04.terminal.json",
+      "bytes": 147,
+      "sha256": "2a756f6fcc08c94d05b234b2f64562f91d2ac0d978eab235fb50b17d7cd1d69f"
+    },
+    {
+      "path": "/tmp/gp705-cancellation-diagnostic.D6yTvxh5/static-collection/05.started.json",
+      "bytes": 133,
+      "sha256": "c428a258135896c9f73b519b32055f6d73323ce4fe1cf0cd815e587b34b17f1f"
+    },
+    {
+      "path": "/tmp/gp705-cancellation-diagnostic.D6yTvxh5/static-collection/05.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/tmp/gp705-cancellation-diagnostic.D6yTvxh5/static-collection/05.stdout",
+      "bytes": 55,
+      "sha256": "3f51c259aa67f037c6e751bbc7bb31ceabdcb0a318410341542ff4ac0e13d06e"
+    },
+    {
+      "path": "/tmp/gp705-cancellation-diagnostic.D6yTvxh5/static-collection/05.terminal.json",
+      "bytes": 138,
+      "sha256": "3624c1cc16f657db744d5acc6dd56a14f524ffd3d07aa68d7fa528354a2f5891"
+    },
+    {
+      "path": "/tmp/gp705-cancellation-diagnostic.D6yTvxh5/static-collection/06.started.json",
+      "bytes": 141,
+      "sha256": "724a7dbe7044036244430ac95c27267e728c6a4f822728e57a6a69ed13ea146c"
+    },
+    {
+      "path": "/tmp/gp705-cancellation-diagnostic.D6yTvxh5/static-collection/06.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/tmp/gp705-cancellation-diagnostic.D6yTvxh5/static-collection/06.stdout",
+      "bytes": 54,
+      "sha256": "66658a836e6d89616df149533ca6b700704e6e22abf6adda0b620df63cd50fcd"
+    },
+    {
+      "path": "/tmp/gp705-cancellation-diagnostic.D6yTvxh5/static-collection/06.terminal.json",
+      "bytes": 146,
+      "sha256": "b8104feb8fce340b226c51b389ecd066c6cf32a8a21b0e7df351b1a254ff71c1"
+    },
+    {
+      "path": "/tmp/gp705-cancellation-diagnostic.D6yTvxh5/static-collection/07.started.json",
+      "bytes": 121,
+      "sha256": "158512a6e32ed3e161d9878c30045085e6082c85b006c16be0299cc9cd19bb95"
+    },
+    {
+      "path": "/tmp/gp705-cancellation-diagnostic.D6yTvxh5/static-collection/07.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/tmp/gp705-cancellation-diagnostic.D6yTvxh5/static-collection/07.stdout",
+      "bytes": 91,
+      "sha256": "79fd9c8c93fde2c88024829732a3540099837ccfc08b5fe291a0a746f20306e4"
+    },
+    {
+      "path": "/tmp/gp705-cancellation-diagnostic.D6yTvxh5/static-collection/07.terminal.json",
+      "bytes": 126,
+      "sha256": "b296b578b27545c29f16b547251ea5c8317da6105e24afbec5a7233abc0a2617"
+    },
+    {
+      "path": "/tmp/gp705-cancellation-diagnostic.D6yTvxh5/static-collection/08.started.json",
+      "bytes": 72,
+      "sha256": "ef78ab498c26331edf7e9f7982850b2c0b3a0c7b9c40adfac600de6d7b01a579"
+    },
+    {
+      "path": "/tmp/gp705-cancellation-diagnostic.D6yTvxh5/static-collection/08.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/tmp/gp705-cancellation-diagnostic.D6yTvxh5/static-collection/08.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/tmp/gp705-cancellation-diagnostic.D6yTvxh5/static-collection/08.terminal.json",
+      "bytes": 77,
+      "sha256": "c4f3979d979bec03897ed97579b1d703d33251c1b609513e89e6283a5bf74777"
+    },
+    {
+      "path": "/tmp/gp705-cancellation-diagnostic.D6yTvxh5/static-collection/09.started.json",
+      "bytes": 146,
+      "sha256": "76a2e178792f0fc3a49dc96423131d1566b6f45424e501a81293cb4934afd928"
+    },
+    {
+      "path": "/tmp/gp705-cancellation-diagnostic.D6yTvxh5/static-collection/09.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/tmp/gp705-cancellation-diagnostic.D6yTvxh5/static-collection/09.stdout",
+      "bytes": 23628240,
+      "sha256": "5d566c8a98ab5449ea264b765fb651c311bdcabe9f06aef88f2b26f5b96cd626"
+    },
+    {
+      "path": "/tmp/gp705-cancellation-diagnostic.D6yTvxh5/static-collection/09.terminal.json",
+      "bytes": 151,
+      "sha256": "aad7635d9846338c790f87f507ad104fe2d7c8f4065a4b5cb7dd877cce607dd7"
+    },
+    {
+      "path": "/tmp/gp705-cancellation-diagnostic.D6yTvxh5/static-collection/collection-nodeids.json",
+      "bytes": 23736576,
+      "sha256": "5204b39d31c0f6b6bb7d2bbd819e835a64297757d093da1571898a7c397c2289"
+    },
+    {
+      "path": "/tmp/gp705-cancellation-diagnostic.D6yTvxh5/static-collection/result.json",
+      "bytes": 2385,
+      "sha256": "98b7d1a3c36ae0298b85cab432a45436aa92596214af5df3e05fee0f1a5f3270"
+    },
+    {
+      "path": "/tmp/gp705-cancellation-diagnostic.D6yTvxh5/static-collection/source-after.json",
+      "bytes": 211693,
+      "sha256": "26932e62b8d4e7d57674ff46d566a67dc4b44847ea954d2a8296158a100268bf"
+    },
+    {
+      "path": "/tmp/gp705-cancellation-diagnostic.D6yTvxh5/static-collection/source-before.json",
+      "bytes": 211693,
+      "sha256": "26932e62b8d4e7d57674ff46d566a67dc4b44847ea954d2a8296158a100268bf"
+    },
+    {
+      "path": "/tmp/gp705-cancellation-diagnostic.D6yTvxh5/static-coordinator-terminal.json",
+      "bytes": 174,
+      "sha256": "af18ae22b2c3f4c857852a93800f80ab0ac47bce35f6ec96546f8d69f9c534c1"
+    },
+    {
+      "path": "/tmp/gp705-cancellation-diagnostic.D6yTvxh5/stderr",
+      "bytes": 279,
+      "sha256": "fa509fcb3ff89add87a7b9922491bd3bc3b02a33f5b6a706b2617a6921409fc1"
+    },
+    {
+      "path": "/tmp/gp705-cancellation-diagnostic.D6yTvxh5/stdout",
+      "bytes": 100,
+      "sha256": "a9e457ed9a6078f1537eeb47d321ce085c4b76546b5ea87f7468015475cc208c"
+    },
+    {
+      "path": "/tmp/gp705-cancellation-diagnostic.D6yTvxh5/terminal.json",
+      "bytes": 20,
+      "sha256": "8f0c1c520d4343f54805dcdaa74287fb690f4d610186020a9343b1407654bdbd"
+    },
+    {
+      "path": "/tmp/gp705-cancellation-diagnostic.D6yTvxh5/test_observe.py",
+      "bytes": 2987,
+      "sha256": "6bd53948a76c9ed328393323eb48d5d66319e0c9694b44fc18923406ff1cfa5d"
+    }
+  ],
+  "next_ticket": "CI/P1-O3: await honest original-full closure after reviewed TEST repair, integrate then fresh corrected-source full; new official candidate/installer review, same-build independent allocation/end/fence/inventory/hostFDVMA→same-user GPU/S1/raw/archive/headACK/current→existing nonzero usage/ledger/Credit; supported multinode/progressETA/stopdrain→same-install P2 official journey/recovery→P3 faults/backuprestore/RPOR­TO/runbooks/RC."
+}

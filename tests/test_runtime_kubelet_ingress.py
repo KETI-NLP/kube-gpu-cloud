@@ -413,12 +413,15 @@ def test_lost_client_reply_after_confirmed_original_result_replays_metadata_only
         send_client(client, module.METHODS[0], raw, timeout=1)
         try:
             assert entered.wait(5)
-            assert json.loads(line(client)) == {"error": "DEADLINE_EXCEEDED"}
+            result = json.loads(line(client))
         finally:
             release.set()
         assert pending.result(10)
     assert "raw" in query(module.METHODS[0], raw)
     assert events.count("sandbox-rpc.run") == 1 and not frame.failed
+    # Same grpc-go server deadline RST/client alarm race as the routed loss
+    # test. First verify the confirmed effect is retained and never repeated.
+    assert result in ({"error": "DEADLINE_EXCEEDED"}, {"error": "CANCELLED"})
 
 
 def test_close_waits_for_confirmed_dispatch_and_keeps_borrowed_native_handles(pipeline):
