@@ -2,7 +2,11 @@
 
 ## 현재 상태
 
-## v0.712 현재
+## v0.713 현재
+
+[새 후보712·설치자·실제 dry-run](docs/design/reviewed-candidate-installer-v0713.md): 동일 제품 source의 새 후보 image712를 준비하고 닫힌 설치자에712만 추가했다. 신규10건 red7실패→green10통과·최종 관련647통과·정적10명령 통과다. 실제 기존 pilot의 server dry-run5건과 전후 상태 불변을 확인했다. 실제 apply/import/host/GPU/정산0이다. 변경 source 전체21502건은 수집만이며 제품 source의 이전 전수21492 통과와 구분한다. 다음은 고정 설치자 source 전수→같은 build 실제P1/P2/P3 수용이다.
+
+## v0.712 이력
 
 [고정 source 전수·ARM offline 준비](docs/design/fixed-source-regression-arm-v0712.md): 같은44636이 실제 exit0으로 종료했다. 681파일21492수집/실행/종료/통과·실패/오류/skip0이며 raw collection/report/JUnit/source1712 SHA를 독립 대조했다. 이어 동일 source의 ARM native3/v6 capsule·payload756/의존31을 로컬 검증했다. 실제 배포/GPU/정산은 아니며 제품690/수용694·후보697 철회·첫 배포판 미완료다. 다음은 같은 build의 공식 설치자·영향 범위 검토→실제P1 GPU/독립 증거/중앙 정산→동일 설치P2/P3다.
 

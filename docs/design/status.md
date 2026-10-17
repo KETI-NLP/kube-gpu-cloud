@@ -1,4 +1,12 @@
-# v0.712 현재 — 고정 source 전수 종료·동일 ARM offline 준비
+# v0.713 현재 — 보정 후보712·설치자·실제 server dry-run
+
+[구현·실제 시험·다음 작업](reviewed-candidate-installer-v0713.md). 전수 통과 제품 source4e970bb의 새 image712를 별도로 준비하고 공식 닫힌 설치자에는712 한 항목만 추가했다. 현재 권한/CAS·응답 유실/멱등 재시작·non-release 보존 경계 불변이다. 신규10건 수정 전3통과/7실패→후10통과, 최종 관련14파일 **647수집/call/종료/통과·실패/오류/skip0**·정적10명령/mypy680 통과다. 초기 socket EPERM11실패 원문은 보존·가산0이다.
+
+새 후보 CPU의 payload756/import39/CLI27/의존31/pip check·ARM 입력 동일·기존8이미지 보존을 대조했다. 실제 기존 pilot에서 Secret1/Deployment4 server dry-run5건·전후 data/spec/UID/generation 불변을 확인했고 실제 apply/import/Pod 재시작/host/GPU/정산0이다. 제품은690/수용694이며697은 계속 철회 상태다.
+
+이번 source1712 중 설치자/TEST2개만 변경·기존1710개 불변이다. 전체681파일 **21502개는 수집만·현재 source 전수 실행/통과0**이며 제품 source4e970bb의21492 전수 통과를 소급하지 않는다. 다음은 검토/커밋된 고정 설치자 source 전수1회→같은 build 배포/설치자·남은 전달/core-hook 범위 검토→실제P1 GPU/독립 증거/중앙 비영 정산·다중노드→동일 설치P2/P3/RC다. 과거 거절 우회0·oldGap/Unknown180/원래 CRI 원인 미확정·첫 배포판 미완료다.
+
+# v0.712 이력 — 고정 source 전수 종료·동일 ARM offline 준비
 
 [실제 종료·독립 대조·배포물·다음 작업](fixed-source-regression-arm-v0712.md). 원래 coordinator44636이 **실제 exit0**, 8개 worker도 exit0으로 종료했다. 681파일 **21492수집/21492 call 실행/21492종료/21492통과·실패0/오류0/skip0**이며 raw 수집/JSONL/report/JUnit·source1712 전후SHA/보존45를 독립 대조했다. 종료된44636은 다시 poll/재시작하지 않는다. 과거/관련/진단 통과 가산0·원래 CRI line194 원인 미확정은 유지한다.
 

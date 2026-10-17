@@ -1,6 +1,12 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
-## v0.712 현재 — 고정 전수 수용·ARM offline 준비 완료
+## v0.713 현재 — 새 후보712 설치자·실제 dry-run 완료
+
+[최소 구현·시험·범위](../../design/reviewed-candidate-installer-v0713.md). 같은 제품 source4e970bb의 후보712 image/CPU·변경 없는 ARM capsule을 대조하고 닫힌 설치자에712만 추가했다. 신규10건 red7실패→green10통과·최종 관련14파일647통과·정적10명령/mypy680 통과다. 실제 기존 namespace server dry-run5건·전후 상태 불변이며 apply/import/host/GPU/정산0이다.
+
+다음 **CI/P1-O3/R2:** 검토·커밋 고정 설치자 source 전수1회(전체21502건 수집만·현재 통과0)→같은 build 배포/설치자·남은 전달/core-hook 범위 검토→같은 실제 user GPU/독립 allocation·end·fence/전체 inventory/host FD-VMA/S1/raw/archive/headACK/current·기존 중앙 비영 정산/다중노드·진척/ETA·중지/drain→동일 설치P2/P3/RC다. 제품 source 전수21492를 설치자 변경 source로 소급하지 않는다. 제품690/수용694·697 철회·과거 거절 우회0·oldGap/Unknown180·첫 배포판 미완료다.
+
+## v0.712 이력 — 고정 전수 수용·ARM offline 준비 완료
 
 [실제 종료/산출물·남은 조건](../../design/fixed-source-regression-arm-v0712.md). 같은44636은 실제 exit0으로 종료했고 681파일21492수집/call/종료/통과·실패/오류/skip0이다. 원문 수집/report/JUnit/source1712를 독립 대조했다. 이어 같은 source ARM native3/v6 capsule·파일45+manifest/총46·payload756/의존31/native38·upstream1409를 확인했다. 실제 ARM 실행/원격 전달/host 설치/배포/GPU/정산은 아니다. 종료된44636은 다시 poll/재시작하지 않는다.
 

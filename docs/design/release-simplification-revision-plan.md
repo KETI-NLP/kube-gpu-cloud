@@ -1,6 +1,10 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
-## v0.712 현재 — 같은 전수 종료·동일 source offline ARM 준비
+## v0.713 현재 — 같은 제품 후보712·닫힌 설치자·실제 dry-run
+
+[구현·시험·다음 단계](reviewed-candidate-installer-v0713.md). 검증된 동일 product source4e970bb/wheel7/ARM capsule을 새 후보712와 연결하고 설치자는 닫힌 literal1개만 추가했다. 신규10건 red7실패→green10통과·관련647통과·정적10명령·실제 기존 namespace server dry-run5건/전후 불변이다. 기존 자격/CAS/non-release 보존을 완화하지 않았고 apply/import/host/GPU/정산0이다. 현재 설치자source 전체21502건은 수집만이며 이전 제품source21492 통과를 소급하지 않는다. 다음은 고정 현재 source 전수→같은 build 실제P1/P2/P3/RC다. 남은 전달/core-hook 경계를 우회하거나 OS/기존 설치 반복·선택 기능·Unknown 해제를 추가하지 않는다.
+
+## v0.712 이력 — 같은 전수 종료·동일 source offline ARM 준비
 
 [실제 종료·증거·다음 단계](fixed-source-regression-arm-v0712.md). 같은44636/source4e970bb를 재시작/변경하지 않고 681파일21492수집/실행/종료/통과·실패/오류/skip0·실제 exit0으로 마쳤다. 독립 raw collection/report/JUnit/source1712 대조 후에만 기존 공식 ARM native3/v6 capsule·payload756/의존31을 빌드/로컬 검증했다. 생산/TEST 코드·회계·권한 불변·실제 배포/GPU/정산0이다. 다음은 같은 build 공식 설치자·현재 환경/권한/영향·남은 전달/core hook 범위 검토→실제P1/P2/P3/RC다. 과거 거절 우회·OS/기존 설치 반복·선택 기능 확장·Unknown 해제0·첫 배포판 미완료다.
 

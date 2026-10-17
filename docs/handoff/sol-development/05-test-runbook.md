@@ -1,6 +1,12 @@
 # 05 — 개발·시험·빌드·증거 기록 실행 안내
 
-## v0.712 현재 — 전수 실제 종료·동일 ARM build/capsule 대조
+## v0.713 현재 — 닫힌 설치자 red/green·647건·실제 dry-run
+
+[명령/원문·수용 경계](../../design/reviewed-candidate-installer-v0713.md). 검토된712 literal1개와 기존 TEST parameter만 추가했다. 신규10건 red3통과/7실패→green10통과·최종647수집/call/종료/통과·raw collection/JSONL/report/JUnit/source1712 전후SHA exact다. 초기 sandbox local socket EPERM11실패는 보존하고 같은 소스/timeout/기대값의 새 출력647건만 채택한다. 전체 정적10명령·mypy680 통과·전체21502건 수집만이며 현재 source 전수 통과0이다.
+
+동일 제품 payload756/ARM입력은 불변이고 새712 image의 import39/CLI27/의존31/pip check·기존8이미지를 확인했다. 실제 이전690 manifest/UID/subject/boot를 고정한 공식 server dry-run5건과 Secret data/RV·Deployment UID/generation/spec/labels 전후 불변을 확인했다. raw 자격 출력/저장/커밋·실제 apply/import/host/DB35/GPU/정산0이다. 다음은 고정 현재 source 전수1회→같은 build 실제P1/P2/P3이며 제품source 이전 전수21492는 새 설치자 source에 가산하지 않는다.
+
+## v0.712 이력 — 전수 실제 종료·동일 ARM build/capsule 대조
 
 [원문·감사·실제 범위](../../design/fixed-source-regression-arm-v0712.md). 원래44636의 실제 exit0 후 독립 감사에 관측된 exit0을 전달했다. 681파일21492수집/call/종료/통과·8worker exit0·실패/오류/skip0이며 raw collection/JSONL/report/JUnit ID/각 phase/결과·source1712 전후SHA/원래 파일 순서를 대조했다. 기존 TEST UUID display canonicalizer만 집합 대조에 사용·원문/결과 변경0이다. 과거 관련/진단 통과 가산0이며 종료된44636은 다시 poll/재시작하지 않는다.
 
