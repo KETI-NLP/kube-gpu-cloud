@@ -5,6 +5,7 @@ import json
 import os
 import shutil
 import subprocess
+import sys
 from concurrent.futures import ThreadPoolExecutor
 from dataclasses import replace
 from pathlib import Path
@@ -472,7 +473,7 @@ sys.exit(status)
 """
     result = subprocess.run(
         [
-            str(Path(__file__).parents[1] / ".venv/bin/python"),
+            sys.executable,
             "-c",
             code,
             directory,

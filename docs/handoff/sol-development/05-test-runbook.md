@@ -1,6 +1,10 @@
 # 05 — 개발·시험·빌드·증거 기록 실행 안내
 
-## v0.706 현재 — 원전수 실패2 보존·보정 main 통합
+## v0.707 현재 — 분리 작업트리 stdio subprocess
+
+[고정 소스 실제 검증](../../design/cri-test-interpreter-v0707.md). CRI stdio 시험의 subprocess는 pytest를 실행한 `sys.executable`을 사용한다. 저장소 `.venv`를 새로 만들거나 활성 실행에 symlink를 추가하지 않는다. `.venv` 없는 새 작업트리의 수정 전1실패/후1통과·관련2파일128수집/실행/통과·전체21492수집만을 구분한다. 관련 raw collection/report/JUnit과 source1711 전후SHA를 확인했으며 신규 case0·다른1710개 소스 불변이다. 원본629 순서 재현48746의 환경 오류와 원래 CRI line194 실패는 별도 보존하고, 실제 종료와 factory/Finish 대조 전에는 원인 해결이나 전수 통과를 기록하지 않는다.
+
+## v0.706 이력 — 원전수 실패2 보존·보정 main 통합
 
 검토와 커밋 후 재검토를 거쳐 **e4917da main 정상 fast-forward 통합 완료**다. branch/main source1711 SHA·이전 검증 원문과 보존45·SQL001..062/uv.lock을 대조했다. [실제 통합 기록](../../evidence/v0706-main-integration-2026-10-17.json). 통합은 새 시험 통과·제품 배포가 아니며 CRI 원인 미확정/보정 source 전수 미실행·첫 배포판 미완료를 유지한다.
 

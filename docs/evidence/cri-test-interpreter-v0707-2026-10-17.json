@@ -1,0 +1,448 @@
+{
+  "version": "v0.707",
+  "schema": "062",
+  "baseline_commit": "7e1d71dd906efb946f2fed71158589f4e2416599",
+  "evidence_level": "LOCAL TEST interpreter portability; GET-only actual cluster metadata, NOT historical CRI fix or release acceptance",
+  "implementation": {
+    "changed": "tests/test_runtime_cri.py",
+    "delta": "Import sys and use sys.executable for one real subprocess instead of repository .venv/bin/python",
+    "production_native_fixture_CLIENT_timeout_authority_accounting_changes": false,
+    "new_cases": 0
+  },
+  "red": {
+    "mode": "red",
+    "collected": 1,
+    "called": 1,
+    "closed": 1,
+    "passed": 0,
+    "failed": 1,
+    "exit_code": 1,
+    "raw_collection_reports_JUnit_exact": true,
+    "source1711_before_after_same": true,
+    "other_source1710_unchanged": true,
+    "repository_venv_absent": true,
+    "production_or_fixture_changes": false,
+    "historical_CRI_failure_resolved": false,
+    "new_whole_executed": 0,
+    "actual_GPU_or_DB35": false
+  },
+  "green": {
+    "mode": "green",
+    "collected": 1,
+    "called": 1,
+    "closed": 1,
+    "passed": 1,
+    "failed": 0,
+    "exit_code": 0,
+    "raw_collection_reports_JUnit_exact": true,
+    "source1711_before_after_same": true,
+    "other_source1710_unchanged": true,
+    "repository_venv_absent": true,
+    "production_or_fixture_changes": false,
+    "historical_CRI_failure_resolved": false,
+    "new_whole_executed": 0,
+    "actual_GPU_or_DB35": false
+  },
+  "related": {
+    "mode": "related",
+    "collected": 128,
+    "called": 128,
+    "closed": 128,
+    "passed": 128,
+    "failed": 0,
+    "exit_code": 0,
+    "raw_collection_reports_JUnit_exact": true,
+    "source1711_before_after_same": true,
+    "other_source1710_unchanged": true,
+    "repository_venv_absent": true,
+    "production_or_fixture_changes": false,
+    "historical_CRI_failure_resolved": false,
+    "new_whole_executed": 0,
+    "actual_GPU_or_DB35": false
+  },
+  "static_collection": {
+    "checks": [
+      {
+        "command": [
+          "/home/san/backup/gpu_platform/platform/.venv/bin/ruff",
+          "check",
+          "tests/test_runtime_cri.py"
+        ],
+        "exit_code": 0
+      },
+      {
+        "command": [
+          "/home/san/backup/gpu_platform/platform/.venv/bin/ruff",
+          "format",
+          "--check",
+          "tests/test_runtime_cri.py"
+        ],
+        "exit_code": 0
+      },
+      {
+        "command": [
+          "git",
+          "diff",
+          "--check"
+        ],
+        "exit_code": 0
+      },
+      {
+        "command": [
+          "/tmp/gp374.rfGGli80/devsafe/bin/python",
+          "-B",
+          "-m",
+          "pytest",
+          "--collect-only",
+          "-q"
+        ],
+        "exit_code": 0
+      }
+    ],
+    "collected": 21492,
+    "files": 681,
+    "cases_added": 0,
+    "existing_ordered_case_set_same": true,
+    "exact_two_line_TEST_delta": true,
+    "source1711_before_after_same": true,
+    "whole_called": 0,
+    "whole_passed": 0,
+    "historical_CRI_failure_resolved": false,
+    "actual_GPU_or_DB35": false
+  },
+  "original_prefix": {
+    "session": 48746,
+    "source": "62948bd",
+    "independent_worktree": true,
+    "selection_files": 39,
+    "expected_cases": 1160,
+    "terminal": false,
+    "additional_environment_failure": "test_runtime_cri.py::test_actual_elf_stdin_stdout_stderr_are_same_inherited_non_tty_channel: FileNotFoundError for independent worktree .venv/bin/python",
+    "original_source_and_running_inputs_untouched": true,
+    "root_CRI_cause_proven": false,
+    "passes_adopted": 0
+  },
+  "original_full": {
+    "collected": 21490,
+    "called": 21490,
+    "passed": 21488,
+    "failures": 2,
+    "actual_exit_code": 1,
+    "preserved": true
+  },
+  "actual_metadata": {
+    "observed_at": "2026-10-17T08:39:41.516139+00:00",
+    "same_cluster_and_two_node_UIDs_boots": true,
+    "nodes_Ready": 2,
+    "product_image": "v0.690",
+    "product_Pods_Ready": 4,
+    "restarts": 0,
+    "GET_only": true,
+    "API_journey_or_GPU_or_settlement_acceptance": false
+  },
+  "preservation": {
+    "source_files": 1711,
+    "other_source_files_unchanged": 1710,
+    "SQL001_062_uv_lock_original11_frozen45_preserved": true,
+    "DB35_contact": false,
+    "Unknown_oldGap_historical_raw_preserved": true
+  },
+  "historical_CRI_failure_resolved": false,
+  "candidate_promoted": false,
+  "new_deployments": 0,
+  "new_GPU_or_nonzero_settlement": 0,
+  "first_release_complete": false,
+  "review_before_commit": {"completed": true, "checks_passed": 3, "exact_paths": 8},
+  "private_references": [
+    {
+      "path": "/tmp/gp-cri-interpreter.BjIdpYxB/review.py",
+      "bytes": 5768,
+      "sha256": "35745b0163aab2d243f8198c997aa99a4f68d43fd35f1cdfc3594bd0d60679b0"
+    },
+    {
+      "path": "/tmp/gp-cri-interpreter.BjIdpYxB/review-result.json",
+      "bytes": 1123,
+      "sha256": "db12c5a7e285e8cbc56fd94f3eb3e4d3c6e6a73cfa3c9b06de67a3d65f2b5538"
+    },
+    {
+      "path": "/tmp/gp-cri-interpreter.BjIdpYxB/check.py",
+      "bytes": 3398,
+      "sha256": "d3ed70b1ad4691779599cb0760994df6d7d5a80aca5ee398c42864c6d2d46d78"
+    },
+    {
+      "path": "/tmp/gp-cri-interpreter.BjIdpYxB/checks/0.started.json",
+      "bytes": 140,
+      "sha256": "0f98329dc6d444a852151ebbaedcfb050765661c62df26973c41690903a5c7e4"
+    },
+    {
+      "path": "/tmp/gp-cri-interpreter.BjIdpYxB/checks/0.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/tmp/gp-cri-interpreter.BjIdpYxB/checks/0.stdout",
+      "bytes": 19,
+      "sha256": "82b3e6a6c090a57601d22943bd23fca9218d1031dbe5a7b754092f9a156b4f18"
+    },
+    {
+      "path": "/tmp/gp-cri-interpreter.BjIdpYxB/checks/0.terminal.json",
+      "bytes": 146,
+      "sha256": "c08881a1085bb84be6f2758b2ccd7ea702d3112a287ba522771a8129b13a9f4e"
+    },
+    {
+      "path": "/tmp/gp-cri-interpreter.BjIdpYxB/checks/1.started.json",
+      "bytes": 157,
+      "sha256": "1aea464f03a05b7cfb6aa28a5effd0c619f01455f93ffc7ccb74f93607d7d46a"
+    },
+    {
+      "path": "/tmp/gp-cri-interpreter.BjIdpYxB/checks/1.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/tmp/gp-cri-interpreter.BjIdpYxB/checks/1.stdout",
+      "bytes": 25,
+      "sha256": "fd2299c9f1c6dc869070883e281051bfe93aacf66c1a3b0069f45b4aa410ca50"
+    },
+    {
+      "path": "/tmp/gp-cri-interpreter.BjIdpYxB/checks/1.terminal.json",
+      "bytes": 162,
+      "sha256": "041f69b2f85ced8318ca93f1f3a7cb3ec2910e376020263da7617af18be8388f"
+    },
+    {
+      "path": "/tmp/gp-cri-interpreter.BjIdpYxB/checks/2.started.json",
+      "bytes": 72,
+      "sha256": "0b02c1f429ee1ce10c4da425a874d86bf0ab2abe0cc6078e38e14d735ff0255a"
+    },
+    {
+      "path": "/tmp/gp-cri-interpreter.BjIdpYxB/checks/2.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/tmp/gp-cri-interpreter.BjIdpYxB/checks/2.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/tmp/gp-cri-interpreter.BjIdpYxB/checks/2.terminal.json",
+      "bytes": 77,
+      "sha256": "c4f3979d979bec03897ed97579b1d703d33251c1b609513e89e6283a5bf74777"
+    },
+    {
+      "path": "/tmp/gp-cri-interpreter.BjIdpYxB/checks/3.started.json",
+      "bytes": 146,
+      "sha256": "541e079d843539a5754a3d9e73f5439cf754ac923cb9e8faaa50154b36b51ab3"
+    },
+    {
+      "path": "/tmp/gp-cri-interpreter.BjIdpYxB/checks/3.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/tmp/gp-cri-interpreter.BjIdpYxB/checks/3.stdout",
+      "bytes": 23628510,
+      "sha256": "ac2571d36bf005bd9a13ec6b8062e42b56ef8c19da5e35f1c3521d9bfde06b05"
+    },
+    {
+      "path": "/tmp/gp-cri-interpreter.BjIdpYxB/checks/3.terminal.json",
+      "bytes": 151,
+      "sha256": "aad7635d9846338c790f87f507ad104fe2d7c8f4065a4b5cb7dd877cce607dd7"
+    },
+    {
+      "path": "/tmp/gp-cri-interpreter.BjIdpYxB/checks/collection-nodeids.json",
+      "bytes": 23736856,
+      "sha256": "c9a6a019e4b931120215a503b2e6ee0c8e3e8eadaa7d51c8d8cd7a7c93031272"
+    },
+    {
+      "path": "/tmp/gp-cri-interpreter.BjIdpYxB/checks/result.json",
+      "bytes": 1002,
+      "sha256": "0290d57bd8550d05c355d97e3e0f4899ef283a0b2ad69f93993b9f6781f4d3a3"
+    },
+    {
+      "path": "/tmp/gp-cri-interpreter.BjIdpYxB/green/full-1-events.jsonl",
+      "bytes": 130,
+      "sha256": "c2c7176440a2abda712f43f42ba18e834f544f4a4b64fdf7779d92ffe4c61cb2"
+    },
+    {
+      "path": "/tmp/gp-cri-interpreter.BjIdpYxB/green/full-1-progress.jsonl",
+      "bytes": 605,
+      "sha256": "de0bf9915dc6d949bb031d73c2aea9e456f893283001bc19bad2a00dd50af769"
+    },
+    {
+      "path": "/tmp/gp-cri-interpreter.BjIdpYxB/green/full-1-reports.json",
+      "bytes": 820,
+      "sha256": "30705f1e3a933e52f0e966bfdb6d6b4c81e21435e1d090b3a1c84ed1aa660ea2"
+    },
+    {
+      "path": "/tmp/gp-cri-interpreter.BjIdpYxB/green/result.json",
+      "bytes": 419,
+      "sha256": "21196eac4d4d1cb4b26587f247307f89e12d30f25669f30e2b09ba245fafb810"
+    },
+    {
+      "path": "/tmp/gp-cri-interpreter.BjIdpYxB/green/result.xml",
+      "bytes": 624,
+      "sha256": "6d748515862bf6f50e644476e432cbf24d313e2aee012f9c667a20d9c3815319"
+    },
+    {
+      "path": "/tmp/gp-cri-interpreter.BjIdpYxB/green/source-after.json",
+      "bytes": 211811,
+      "sha256": "047e1b802d9b001bd4f26612c50ab6820c5a6389d38853b77b008c294b19f9e4"
+    },
+    {
+      "path": "/tmp/gp-cri-interpreter.BjIdpYxB/green/source-before.json",
+      "bytes": 211811,
+      "sha256": "047e1b802d9b001bd4f26612c50ab6820c5a6389d38853b77b008c294b19f9e4"
+    },
+    {
+      "path": "/tmp/gp-cri-interpreter.BjIdpYxB/green/started.json",
+      "bytes": 393,
+      "sha256": "d575ca52d5f8f42497d268dd533e9d52a463b1808127bee7d47ad4c02017027d"
+    },
+    {
+      "path": "/tmp/gp-cri-interpreter.BjIdpYxB/green/stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/tmp/gp-cri-interpreter.BjIdpYxB/green/stdout",
+      "bytes": 1071,
+      "sha256": "f76e339aec46b33c77d5bf7fedf6abcd6c9f392d7fb847016d1013e4cff6a2b6"
+    },
+    {
+      "path": "/tmp/gp-cri-interpreter.BjIdpYxB/green/terminal.json",
+      "bytes": 20,
+      "sha256": "8f0c1c520d4343f54805dcdaa74287fb690f4d610186020a9343b1407654bdbd"
+    },
+    {
+      "path": "/tmp/gp-cri-interpreter.BjIdpYxB/red/full-1-events.jsonl",
+      "bytes": 130,
+      "sha256": "c2c7176440a2abda712f43f42ba18e834f544f4a4b64fdf7779d92ffe4c61cb2"
+    },
+    {
+      "path": "/tmp/gp-cri-interpreter.BjIdpYxB/red/full-1-exceptions.jsonl",
+      "bytes": 3510,
+      "sha256": "c8fee1bdb1e4ff46680da78cd4faa6c2b757b1eb88fb7e01269b819401ce91ea"
+    },
+    {
+      "path": "/tmp/gp-cri-interpreter.BjIdpYxB/red/full-1-progress.jsonl",
+      "bytes": 607,
+      "sha256": "253394766c3ad8b0ba1cdba1089c65d376911d8f5923f6a8cabce6069b021e09"
+    },
+    {
+      "path": "/tmp/gp-cri-interpreter.BjIdpYxB/red/full-1-reports.json",
+      "bytes": 4331,
+      "sha256": "1df11520340182cf621160a612f25f89713a1c6f1511ee1f0ef05a7f588d3885"
+    },
+    {
+      "path": "/tmp/gp-cri-interpreter.BjIdpYxB/red/result.json",
+      "bytes": 417,
+      "sha256": "98e7adbfe91a865e193a0be7d79b1d79155a37c7a44cbeab980b98bb00c40bf2"
+    },
+    {
+      "path": "/tmp/gp-cri-interpreter.BjIdpYxB/red/result.xml",
+      "bytes": 1396,
+      "sha256": "ba08e73ffa3ad365e3c530109e49cd7a23fc9992df799fa39d4d4ce548ca4f7e"
+    },
+    {
+      "path": "/tmp/gp-cri-interpreter.BjIdpYxB/red/source-after.json",
+      "bytes": 211811,
+      "sha256": "4374131c917806ae00e50359ab3e82e60f8eeb35660cb532851f171f1c16aacb"
+    },
+    {
+      "path": "/tmp/gp-cri-interpreter.BjIdpYxB/red/source-before.json",
+      "bytes": 211811,
+      "sha256": "4374131c917806ae00e50359ab3e82e60f8eeb35660cb532851f171f1c16aacb"
+    },
+    {
+      "path": "/tmp/gp-cri-interpreter.BjIdpYxB/red/started.json",
+      "bytes": 391,
+      "sha256": "99a39f2576820833bd8b44dc656cad1600f2bdd0a58901bc8ea6d1255b38b6c5"
+    },
+    {
+      "path": "/tmp/gp-cri-interpreter.BjIdpYxB/red/stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/tmp/gp-cri-interpreter.BjIdpYxB/red/stdout",
+      "bytes": 2046,
+      "sha256": "45d18447c6ecae61a04904975d1fc43cff9f47d3e8900776e7b8a8d1fa918429"
+    },
+    {
+      "path": "/tmp/gp-cri-interpreter.BjIdpYxB/red/terminal.json",
+      "bytes": 20,
+      "sha256": "953b9538e7e86b5237db3d2db46f7166ba7d2bfa599b53461f6440175b7783a1"
+    },
+    {
+      "path": "/tmp/gp-cri-interpreter.BjIdpYxB/related/full-1-events.jsonl",
+      "bytes": 17141,
+      "sha256": "0118224ec588bc21f6628fa23ab8ab80dcd1a9568e7c25bd3099b5e505be7828"
+    },
+    {
+      "path": "/tmp/gp-cri-interpreter.BjIdpYxB/related/full-1-progress.jsonl",
+      "bytes": 79310,
+      "sha256": "9549580df7899c90f90abca08ea6ae7f35d03960eb622a04d47d492d2a18be08"
+    },
+    {
+      "path": "/tmp/gp-cri-interpreter.BjIdpYxB/related/full-1-reports.json",
+      "bytes": 93234,
+      "sha256": "087d067b85e4e40249215d444c6aeacb3909818b2ee895a5fb6c63a19eea8d61"
+    },
+    {
+      "path": "/tmp/gp-cri-interpreter.BjIdpYxB/related/result.json",
+      "bytes": 429,
+      "sha256": "9636b69b51dcb7ab90422c6dd20f41afb273feceb9574bcfb8c4e2a7c490292f"
+    },
+    {
+      "path": "/tmp/gp-cri-interpreter.BjIdpYxB/related/result.xml",
+      "bytes": 48396,
+      "sha256": "bb18ad5d8cfb69b4f5fd7d09b2c51f68b359b7b3f6e55f2dfb867aa4db006033"
+    },
+    {
+      "path": "/tmp/gp-cri-interpreter.BjIdpYxB/related/source-after.json",
+      "bytes": 211811,
+      "sha256": "047e1b802d9b001bd4f26612c50ab6820c5a6389d38853b77b008c294b19f9e4"
+    },
+    {
+      "path": "/tmp/gp-cri-interpreter.BjIdpYxB/related/source-before.json",
+      "bytes": 211811,
+      "sha256": "047e1b802d9b001bd4f26612c50ab6820c5a6389d38853b77b008c294b19f9e4"
+    },
+    {
+      "path": "/tmp/gp-cri-interpreter.BjIdpYxB/related/started.json",
+      "bytes": 366,
+      "sha256": "bd4368f345b93277d29f9b0a78d8fddc25656dfe272a97f82d7bef13fb0b1f0e"
+    },
+    {
+      "path": "/tmp/gp-cri-interpreter.BjIdpYxB/related/stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/tmp/gp-cri-interpreter.BjIdpYxB/related/stdout",
+      "bytes": 1154,
+      "sha256": "13a61d20ecdab597b9f9db74effc62eda1c26674b850becc921be74ac55523af"
+    },
+    {
+      "path": "/tmp/gp-cri-interpreter.BjIdpYxB/related/terminal.json",
+      "bytes": 20,
+      "sha256": "8f0c1c520d4343f54805dcdaa74287fb690f4d610186020a9343b1407654bdbd"
+    },
+    {
+      "path": "/tmp/gp-cri-interpreter.BjIdpYxB/run.py",
+      "bytes": 4401,
+      "sha256": "ab1d48607d7b83b9e735dd33969b341e48f0e1e5d8a27cb03a663320d3a540aa"
+    },
+    {
+      "path": "/tmp/gp-readonly-current.Tw445JWV/check.py",
+      "bytes": 2464,
+      "sha256": "ab66b551c56c4dfd98788b24b5698f9f45b24937047a1d0692f9bf2aac41d43a"
+    },
+    {
+      "path": "/tmp/gp-readonly-current.Tw445JWV/result.json",
+      "bytes": 3905,
+      "sha256": "e37848a156159b11d8dd85eb9a760bf5cf0a32d18f70930fb00eaba234830bc2"
+    }
+  ]
+}
