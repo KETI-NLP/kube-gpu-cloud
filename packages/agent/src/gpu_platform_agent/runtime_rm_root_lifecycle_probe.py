@@ -175,9 +175,10 @@ def probe(*, boot_id, current):
         _loaded_profile(base_current)
 
     original()
-    fd = os.open("/dev/nvidiactl", os.O_RDWR | os.O_NOFOLLOW | os.O_CLOEXEC)
+    opened_fd = os.open("/dev/nvidiactl", os.O_RDWR | os.O_NOFOLLOW | os.O_CLOEXEC)
+    fd: int | None = opened_fd
     try:
-        info = os.fstat(fd)
+        info = os.fstat(opened_fd)
         check(
             stat.S_ISCHR(info.st_mode)
             and info.st_uid == 0
@@ -204,6 +205,7 @@ def probe(*, boot_id, current):
             # Preserve the successfully allocated handle only in this creator.
             # Never clear it on FD close as a claim that the GPU was returned.
             check(type(session.root) is int and session.root > 0)
+            custody: list[int | None]
             custody, lock, outcome = [fd], threading.Lock(), []
 
             def close_once():

@@ -237,6 +237,22 @@ def test_V5_concurrent_callers_keep_one_original_actor_and_never_rearm(installed
     prior_capture.test_many_callers_keep_one_original_resource_actor_and_no_rearm(installed)
 
 
+@pytest.mark.parametrize("installed", [c.V5, (False, c.V5)], indirect=True)
+def test_V5_second_signed_observation_replays_original_imported_graph(installed):
+    capture, setup, state, _control = installed
+    setup[2].allocate()
+    first = capture.retain()
+    state["generation"] = 2
+    second = capture.retain()
+    journal = capture.authority.journal
+    rows = journal.state()["gpu_driver_observations"]
+    assert rows == [first, second]
+    assert second["RM_resources"]["profile"] == graph.PROFILE
+    assert all(second[key] is False for key in c.FALSE.split())
+    assert capture.retain() == second and journal.state()["gpu_driver_observations"] == rows
+    capture.close()
+
+
 def test_signed_V5_observation_rejects_downgrade_regression_foreign_hooks_and_authority(installed):
     capture, setup, _, _ = installed
     setup[2].allocate()

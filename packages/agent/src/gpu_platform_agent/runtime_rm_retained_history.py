@@ -30,6 +30,7 @@ def verify(os_sample, rw_sample, read, next_key, link):
     counter, master, history_fd, _ = link
     count = read(counter, c.c_uint32(0), 8)[0]
     check(count <= LIMIT and count == before["captured_blocks"])
+    latest: dict[int, tuple[int, int]]
     latest, stages, typed = {}, [], []
     for token in range(1, count + 1):
         pointer, initial, flags = read(history_fd, c.c_uint32(token), 24)
@@ -46,6 +47,7 @@ def verify(os_sample, rw_sample, read, next_key, link):
     check(len(typed) == rw["captured_blocks"] == rw["created_returns"])
     check(sum(bool(f & 8) for f in typed) == rw["destroy_entries"])
     check(sum(bool(f & 16) for f in typed) == rw["destroy_returns"])
+    found: set[int]
     found, previous = set(), None
     while True:
         pointer = next_key(previous)

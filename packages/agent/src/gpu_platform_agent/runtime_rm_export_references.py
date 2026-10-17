@@ -9,6 +9,7 @@ import ctypes as c
 import fcntl
 import os
 import threading
+from typing import cast
 
 from gpu_platform_agent.runtime_rm_cleanup_probe import check
 from gpu_platform_agent.runtime_rm_client_probe import BAD, Control, _ioctl, _Session
@@ -92,7 +93,7 @@ class _OwnReferenceFDs:
 
     def _duplicate_original(self):
         fd = self.original
-        duplicate = fcntl.fcntl(fd, fcntl.F_DUPFD_CLOEXEC, 0)
+        duplicate = fcntl.fcntl(cast(int, fd), fcntl.F_DUPFD_CLOEXEC, 0)
         check(
             type(duplicate) is int
             and duplicate >= 0

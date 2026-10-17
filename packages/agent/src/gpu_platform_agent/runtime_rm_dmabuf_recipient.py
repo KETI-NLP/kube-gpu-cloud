@@ -18,6 +18,7 @@ import sys
 import threading
 import time
 from pathlib import Path
+from typing import cast
 
 from gpu_platform_agent.runtime_rm_cleanup_probe import check
 from gpu_platform_agent.runtime_rm_dmabuf_references import OwnDMABufReferences, _identity
@@ -162,11 +163,11 @@ class OwnDMABufRecipient:
 
     def _events(self):
         poller = select.poll()
-        poller.register(self.pidfd, select.POLLIN)
+        poller.register(cast(int, self.pidfd), select.POLLIN)
         return poller.poll(0)
 
     def _live(self):
-        check(self.child.poll() is None and not self._events())
+        check(cast(subprocess.Popen, self.child).poll() is None and not self._events())
 
     def _receive(self, phase, deadline):
         while True:
@@ -174,10 +175,10 @@ class OwnDMABufRecipient:
             self._live()
             check(time.monotonic() < deadline)
             if select.select([self.sock], [], [], 0.05)[0]:
-                raw, _, flags, _ = self.sock.recvmsg(4096)
+                raw, _, flags, _ = cast(socket.socket, self.sock).recvmsg(4096)
                 check(not flags & (socket.MSG_TRUNC | socket.MSG_CTRUNC))
                 value = json.loads(raw)
-                expected = dict(phase=phase, pid=self.child.pid)
+                expected = dict(phase=phase, pid=cast(subprocess.Popen, self.child).pid)
                 if phase == "held":
                     expected["identity"] = list(self.identity)
                     if self.import_packet is not None:
@@ -185,7 +186,7 @@ class OwnDMABufRecipient:
                         check(
                             type(fd) is type(tid) is int
                             and 0 <= fd < 2**31
-                            and tid == self.child.pid
+                            and tid == cast(subprocess.Popen, self.child).pid
                         )
                         check(value.get("input_FD_closed") is True)
                         expected.update(
@@ -195,7 +196,7 @@ class OwnDMABufRecipient:
                 self._fresh()
                 self._live()
                 if phase == "held" and self.import_packet is not None:
-                    self.import_identity = self.child.pid, tid, fd  # Private original namespace.
+                    self.import_identity = cast(subprocess.Popen, self.child).pid, tid, fd
                 return
 
     def __enter__(self):
@@ -265,10 +266,13 @@ class OwnDMABufRecipient:
         self._live()
         self.finish_attempted = True
         if mode == "normal":
-            check(self.sock.send(b"X") == 1)
+            check(cast(socket.socket, self.sock).send(b"X") == 1)
         else:
-            self.child.kill()  # Only original Popen; never an incoming PID.
-        check(self.child.wait(timeout=3) == (0 if mode == "normal" else -signal.SIGKILL))
+            cast(subprocess.Popen, self.child).kill()  # Only original Popen, never incoming PID.
+        check(
+            cast(subprocess.Popen, self.child).wait(timeout=3)
+            == (0 if mode == "normal" else -signal.SIGKILL)
+        )
         events = self._events()
         check(len(events) == 1 and events[0][0] == self.pidfd)
         check(events[0][1] & select.POLLIN and not events[0][1] & ~(select.POLLIN | select.POLLHUP))

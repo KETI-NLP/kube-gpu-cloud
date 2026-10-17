@@ -169,7 +169,7 @@ def _instructions(state_fd, threads_fd, pid, kind):
 def _cpus():
     text = Path("/sys/devices/system/cpu/online").read_text().strip()
     check(len(text) < 1024)
-    values = []
+    values: list[int] = []
     for part in text.split(","):
         ends = part.split("-")
         check(len(ends) in {1, 2} and all(x.isascii() and x.isdecimal() for x in ends))
@@ -292,7 +292,9 @@ class _UVMTrace(_Trace):
         self.started = True
         try:
             self._fresh()
-            expected = {self.function(kind)[:-1].decode(): [] for kind in self.kinds()}
+            expected: dict[str, list[list[str]]] = {
+                self.function(kind)[:-1].decode(): [] for kind in self.kinds()
+            }
             with Path("/sys/kernel/tracing/available_filter_functions").open() as stream:
                 for index, line in enumerate(stream):
                     check(index < 2_000_000 and len(line) < 4096)
@@ -434,6 +436,7 @@ def probe(*, boot_id, current):
                 and before["destroy_entries"] == before["destroy_returns"] == before["errors"] == 0
             )
             outcome = []
+            custody: list[int | None]
             close_lock, custody = threading.Lock(), [fd]
 
             def close_once():

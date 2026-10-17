@@ -36,7 +36,7 @@ def instructions(state_fd, threads_fd, objects_fd, group_id, level, kind):
     operation, phase = kind.split("-")
     create, entry = operation == "create", phase == "entry"
     index = ("create", "deferred", "destroy").index(operation)
-    field = {"deferred": 0, "destroy": 16}.get(operation)
+    field = {"create": 0, "deferred": 0, "destroy": 16}[operation]
     p = _Program()
     e, b = p.emit, p.branch
     e(0xBF, dst=6, src=1)

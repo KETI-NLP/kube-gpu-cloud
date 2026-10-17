@@ -1,5 +1,7 @@
 """Native CLI intent/result history, not a grant, source ACK or GPU release fact."""
 
+from typing import cast
+
 from gpu_platform_evidence import canonical, digest
 from gpu_platform_evidence.allocation_authority import registration, snapshot
 from gpu_platform_evidence.boundary_events import envelope as envelope
@@ -408,8 +410,11 @@ def replay(bundle, binding, journal_key, expected_head=None):
                 )
                 if gpu_driver_capture_start is not None:
                     require(gpu_driver_capture_ready is not None)
-                    require(payload["profile"] == gpu_driver_capture_ready["observation_profile"])
-                    require(payload["capture"] == gpu_driver_capture_ready["capture"])
+                    require(
+                        payload["profile"]
+                        == cast(dict, gpu_driver_capture_ready)["observation_profile"]
+                    )
+                    require(payload["capture"] == cast(dict, gpu_driver_capture_ready)["capture"])
             else:
                 rm_driver.validate_record(payload, binding, gpu_allocation_open)
             require(op == rm_driver.record_id(binding, payload))

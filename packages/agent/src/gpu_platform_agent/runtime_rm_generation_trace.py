@@ -7,6 +7,7 @@ No kernel pointer/token serialization, adoption, pin, row retirement or refund.
 
 import struct
 from contextlib import ExitStack
+from typing import cast
 
 from gpu_platform_agent.runtime_rm_cleanup_probe import check
 from gpu_platform_agent.runtime_rm_os_block_trace import RMOSBlockTrace
@@ -43,7 +44,7 @@ class _OS(RMOSErrorTrace):
 
     def extra_maps(self):
         check(self.link is not None)
-        self.objects_fd = self.link[1]
+        self.objects_fd = cast(tuple[int, ...], self.link)[1]
         self.failure_fd = self._failure_pin = self._keep(
             self._bpf(0, struct.pack("=IIIII", 2, 4, self.FAILURE_VALUE_BYTES, 64, 0))
         )
@@ -113,7 +114,9 @@ class _RW(RMRWLockTrace):
 
 
 class RMGenerationTrace:
-    OS_TYPE = RW_TYPE = None
+    baseline_coverage: list[dict]
+    OS_TYPE: type[_OS] | None = None
+    RW_TYPE: type[_RW] | None = None
 
     def __init__(self, current, group_id, level, *, thread_bound=False):
         check(type(thread_bound) is bool)
@@ -161,13 +164,13 @@ class RMGenerationTrace:
 
     def coverage(self):
         check(self.locks is not None)
-        return self.os_blocks.coverage() + self.locks.coverage()
+        return self.os_blocks.coverage() + cast(_RW, self.locks).coverage()
 
     def failures(self):
         check(self.locks is not None)
-        before = RMOSBlockTrace.sample(self.locks)
+        before = RMOSBlockTrace.sample(cast(_RW, self.locks))
         result = self.os_blocks.failures()
-        check(before == RMOSBlockTrace.sample(self.locks))
+        check(before == RMOSBlockTrace.sample(cast(_RW, self.locks)))
         return {
             **result,
             "profile": "runtime-rm-original-publication-generation/v1",

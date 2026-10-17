@@ -33,6 +33,8 @@ def verify(sample, read, next_key, pin, mode, *, imported_dma=False):
     count = words(counter, c.c_uint32(0), 8)[0]
     check(type(before["captured_blocks"]) is int)
     check(count == before["captured_blocks"] == before["created_returns"] and count <= 1024)
+    rows: dict[int, tuple[int, ...]]
+    latest: dict[int, int]
     rows, latest = {}, {}
     for token in range(1, count + 1):
         row = words(history, c.c_uint32(token), 72)
@@ -49,6 +51,7 @@ def verify(sample, read, next_key, pin, mode, *, imported_dma=False):
         else:
             check(device == quantity == backing == stamp == kind == creator == 0)
         rows[token], latest[pointer] = row, token
+    master: dict[int, int]
     master, previous = {}, None
     while True:
         key = next_key(previous)

@@ -9,6 +9,7 @@ import os
 import threading
 from contextlib import contextmanager
 from dataclasses import dataclass, replace
+from typing import TYPE_CHECKING
 
 from gpu_platform_contracts.workload_bindings import WorkloadBinding
 from gpu_platform_evidence import canonical, digest
@@ -19,6 +20,9 @@ from gpu_platform_agent.runtime_cri_peer import KernelProcessHandle
 from gpu_platform_agent.runtime_sandbox_member import SandboxMemberTarget, SandboxSourceTarget
 from gpu_platform_agent.scoped_runtime_guard import RuntimeTarget, aware
 from gpu_platform_agent.strict_json import decode_json
+
+if TYPE_CHECKING:
+    from gpu_platform_agent.runtime_target_driver import OriginalTargetDriverLifecycle
 
 
 class CreatorLeaseError(ValueError):
@@ -98,7 +102,7 @@ class OriginalDaemonCreator:
             self.gpu_boundary_installer = None
             self.gpu_infrastructure = None
             self.gpu_driver_inventory = None
-            self.gpu_driver_captures = {}
+            self.gpu_driver_captures: dict[str, OriginalTargetDriverLifecycle] = {}
             self.gpu_driver_captures_pin = self.gpu_driver_captures
             self.gpu_release_sources = None
             self.gpu_host_admission = self.gpu_host_admission_pin = None

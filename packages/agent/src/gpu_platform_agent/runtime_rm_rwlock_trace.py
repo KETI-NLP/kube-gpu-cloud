@@ -20,6 +20,7 @@ from gpu_platform_agent.runtime_target_driver_trace import LIMIT, instructions
 
 def _phases(trace):
     """Private owned-map keys: never serialize/return them in an external report."""
+    rows: dict[int, int]
     rows, previous = {}, None
     while True:
         key = trace._next_key(previous)

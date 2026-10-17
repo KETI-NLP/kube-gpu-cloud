@@ -118,11 +118,13 @@ def validate_record(
         validate(value["RM_generations"])
     if resources:
         if imported:
-            from gpu_platform_evidence import runtime_rm_imported_resource_graph as graph
+            from gpu_platform_evidence import runtime_rm_imported_resource_graph as imported_graph
+
+            imported_graph.validate(value["RM_resources"])
         else:
             from gpu_platform_evidence import runtime_rm_resource_graph as graph
 
-        graph.validate(value["RM_resources"])
+            graph.validate(value["RM_resources"])
     if exported:
         from gpu_platform_evidence import runtime_rm_export_private as exports
 
@@ -147,7 +149,10 @@ def validate_record(
 
             advances(last["RM_generations"], value["RM_generations"])
         if resources:
-            graph.advances(last["RM_resources"], value["RM_resources"])
+            if imported:
+                imported_graph.advances(last["RM_resources"], value["RM_resources"])
+            else:
+                graph.advances(last["RM_resources"], value["RM_resources"])
         if exported:
             exports.advances(last["RM_exports"], value["RM_exports"])
 

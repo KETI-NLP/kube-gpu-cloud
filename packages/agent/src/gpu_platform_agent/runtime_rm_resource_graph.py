@@ -20,7 +20,7 @@ class _ResourceTrace(RMOSBlockTrace):
     THREAD_VALUE_BYTES = 72
     _next_key = RMOSBlockSizeTrace._next_key
     MODE = ""
-    FUNCTIONS = ()
+    FUNCTIONS: tuple[bytes, ...] = ()
 
     def __init__(
         self,
@@ -204,6 +204,7 @@ class _Export(_ResourceTrace):
 
     MODE = "rm_exported_private"
     FUNCTIONS = b"dma_buf_export\0", b"kfree\0"
+    compiled: dict[str, str | int]
 
     def __init__(self, *args, source_current=None, **kwargs):
         check(source_current is None or callable(source_current))
@@ -246,6 +247,8 @@ class _Export(_ResourceTrace):
 
 class RMResourceGraphTrace:
     """Single-start, reverse-close composite; no fresh observer after a failure."""
+
+    baseline_coverage: list[dict]
 
     def __init__(self, current, group_id, level, *, thread_bound=False):
         check(type(thread_bound) is bool)

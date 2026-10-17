@@ -7,6 +7,7 @@ All earlier generations stay in write-once identity rows with monotonic flags.
 
 import ctypes as c
 import struct
+from typing import cast
 
 from gpu_platform_agent.runtime_rm_cleanup_probe import check
 from gpu_platform_agent.runtime_rm_generation_trace import _OS, _RW, RMGenerationTrace
@@ -37,7 +38,7 @@ class _RetirementOS(_OS):
             rm=True,
             all_rm_blocks=True,
             rm_error_sites_fd=self.failure_fd,
-            rm_retirement=self.link + (self.map_fd,),
+            rm_retirement=cast(tuple[int, ...], self.link) + (self.map_fd,),
         )
 
 
@@ -67,7 +68,7 @@ class RMRetirementTrace(RMGenerationTrace):
     OS_TYPE, RW_TYPE = _RetirementOS, _RetirementRW
 
     def _read(self, fd, key, size):
-        check(fd in self.os_blocks.link_pin)
+        check(fd in cast(tuple[int, ...], self.os_blocks.link_pin))
         value = c.create_string_buffer(size)
         self.os_blocks._fresh()
         self.os_blocks._bpf(
@@ -82,9 +83,9 @@ class RMRetirementTrace(RMGenerationTrace):
         check(self.locks is not None)
         return verify(
             self.sample,
-            self.locks.sample,
+            cast(_RetirementRW, self.locks).sample,
             self._read,
-            self.os_blocks._next_key,
+            cast(_RetirementOS, self.os_blocks)._next_key,
             self.os_blocks.link_pin,
         )
 
@@ -99,11 +100,14 @@ class RMRetirementTrace(RMGenerationTrace):
     def failures(self):
         check(self.locks is not None)
         result = self.os_blocks.failures()
-        rw = self.locks.sample()
+        rw = cast(_RetirementRW, self.locks).sample()
         history = None
         if result["errors_accounted"] == rw["errors"] == 0:
             history = self.history()  # incomplete/changed metadata must reject, not qualify
-        check(result["original_OS"] == self.sample() and rw == self.locks.sample())
+        check(
+            result["original_OS"] == self.sample()
+            and rw == cast(_RetirementRW, self.locks).sample()
+        )
         return {
             **result,
             "profile": "runtime-rm-positive-free-generation-correction/v1",

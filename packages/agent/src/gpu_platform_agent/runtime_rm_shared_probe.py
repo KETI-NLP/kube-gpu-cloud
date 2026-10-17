@@ -14,6 +14,7 @@ import os
 import stat
 from contextlib import ExitStack
 from pathlib import Path
+from typing import TYPE_CHECKING, cast
 from uuid import UUID
 
 from gpu_platform_agent.runtime_rm_cleanup_probe import _context, check
@@ -33,6 +34,17 @@ from gpu_platform_agent.runtime_rm_client_probe import (
 from gpu_platform_agent.runtime_rm_os_block_trace import RMOSBlockTrace
 from gpu_platform_agent.runtime_rm_root_lifecycle_probe import _compiled_profile, _loaded_profile
 from gpu_platform_agent.runtime_target_driver_trace import TargetTrace
+
+if TYPE_CHECKING:
+    from gpu_platform_agent.runtime_rm_dma_map_trace import RMDMAMapTrace
+    from gpu_platform_agent.runtime_rm_dmabuf_import import OwnDMABufImport
+    from gpu_platform_agent.runtime_rm_dmabuf_import_trace import RMDMABufImportTrace
+    from gpu_platform_agent.runtime_rm_dmabuf_references import OwnDMABufReferences
+    from gpu_platform_agent.runtime_rm_export_references import OwnExportReferences
+    from gpu_platform_agent.runtime_rm_generation_trace import RMGenerationTrace
+    from gpu_platform_agent.runtime_rm_system_pages_trace import RMSystemPagesTrace
+
+    _BlockFactory = type[RMOSBlockTrace] | type[RMGenerationTrace]
 
 U, Q = c.c_uint32, c.c_uint64
 BYTES = 16384
@@ -207,7 +219,7 @@ def probe(
     original, _, _ = _context(boot_id, current, driver=True)
     compiled = _compiled_profile(original)
 
-    def fresh():
+    def base_fresh():
         original()
         _loaded_profile(original)
 
@@ -218,7 +230,6 @@ def probe(
     info = os.stat("/sys/fs/cgroup" + group, follow_symlinks=False)
     check(stat.S_ISDIR(info.st_mode) and info.st_uid == 0 and level > 0)
     group_pin = (info.st_dev, info.st_ino)
-    base_fresh = fresh
 
     def fresh():
         base_fresh()
@@ -260,7 +271,7 @@ def probe(
         recipient = None
         with ExitStack() as stack:
             roots = stack.enter_context(TargetTrace(fresh, info.st_ino, level, rm=True))
-            block_factory = RMOSBlockTrace
+            block_factory: _BlockFactory = RMOSBlockTrace
             if observe_os_failures:
                 from gpu_platform_agent.runtime_rm_os_error_trace import RMOSErrorTrace
 
@@ -349,8 +360,14 @@ def probe(
 
             def close_references():
                 for label, close in [
-                    ("export_original_close", refs.close_original),
-                    ("export_duplicate_final_close", refs.close_duplicate),
+                    (
+                        "export_original_close",
+                        cast("OwnExportReferences | OwnDMABufReferences", refs).close_original,
+                    ),
+                    (
+                        "export_duplicate_final_close",
+                        cast("OwnExportReferences | OwnDMABufReferences", refs).close_duplicate,
+                    ),
                 ]:
                     fresh()
                     close()
@@ -394,7 +411,7 @@ def probe(
                 coverage["DMA_BUF_import"] = import_trace.coverage()
             os_failures = blocks.failures() if observe_os_failures else None
             if correct_rw_lifecycle:
-                check(os_failures["generation_history_verified"])
+                check(cast(dict, os_failures)["generation_history_verified"])
             check(all(s["errors"] == 0 for s in (before, shared, after, after_fds)))
             check(all(row["OS"]["errors"] == 0 for row in reference_samples))
             check(before["captured_blocks"] > 0 and shared["pending_blocks"] > 0)
@@ -441,7 +458,7 @@ def probe(
     if observe_system_pages:
         report["system_pages"] = dict(
             samples=page_samples,
-            owned_trace_FDs_closed=pages.closed,
+            owned_trace_FDs_closed=cast("RMSystemPagesTrace", pages).closed,
             stages=["shared", "source_root_free", "last_root_free", "last_FD_close"],
             whole_physical_release_verified=False,
         )
@@ -458,21 +475,27 @@ def probe(
             report["system_pages"]["stages"].append("recipient_exit")
     if observe_dma:
         report["DMA"] = dict(
-            samples=dma_samples, owned_trace_FDs_closed=dma.closed, whole_DMA_return_verified=False
+            samples=dma_samples,
+            owned_trace_FDs_closed=cast("RMDMAMapTrace", dma).closed,
+            whole_DMA_return_verified=False,
         )
     if export_references:
         report["export_references"] = dict(
-            ownership=refs.report(), samples=reference_samples, final_OS=final_counts
+            ownership=cast("OwnExportReferences", refs).report(),
+            samples=reference_samples,
+            final_OS=final_counts,
         )
     if dmabuf_references:
         report["DMA_BUF_references"] = dict(
-            ownership=refs.report(), samples=reference_samples, final_OS=final_counts
+            ownership=cast("OwnDMABufReferences", refs).report(),
+            samples=reference_samples,
+            final_OS=final_counts,
         )
     if import_dmabuf:
         report["DMA_BUF_import"] = dict(
-            ownership=imported.report(),
+            ownership=cast("OwnDMABufImport", imported).report(),
             samples=import_samples,
-            owned_trace_FDs_closed=import_trace.closed,
+            owned_trace_FDs_closed=cast("RMDMABufImportTrace", import_trace).closed,
             importer_last=importer_last,
             whole_return_or_accounting_or_execution_authority=False,
         )
@@ -483,7 +506,7 @@ def probe(
     if recipient_import_sources is not None:
         report["DMA_BUF_child_import"] = dict(
             samples=import_samples,
-            owned_trace_FDs_closed=import_trace.closed,
+            owned_trace_FDs_closed=cast("RMDMABufImportTrace", import_trace).closed,
             whole_return_or_accounting_or_execution_authority=False,
         )
     if not complete:

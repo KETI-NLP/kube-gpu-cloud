@@ -5,12 +5,31 @@ History fields are write-once; flags only add observed lifecycle stages.
 Only the pinned build's public ordinary/RW free RETURN retires a generation.
 """
 
+from typing import TYPE_CHECKING
+
 from gpu_platform_agent.runtime_rm_generation_program import _OSProgram
 from gpu_platform_agent.runtime_rm_os_error_program import _ErrorProgram
 from gpu_platform_agent.runtime_uvm_lifecycle_probe import _Program
 
 
 class _Lifecycle:
+    # Factory-owned fields, not defaults or an additional runtime base class.
+    counter: int
+    objects_fd: int
+    history_fd: int
+    rw_threads: int
+    os_state: int
+    kind: str
+    rw: bool
+
+    if TYPE_CHECKING:
+        # Real dispatch MUST continue through _ErrorProgram for OS guards.
+        # Runtime stubs/aliases here would mask that branch override.
+        def emit(self, op, dst=0, src=0, off=0, imm=0): ...
+        def branch(self, op, name, dst=0, src=0, imm=0): ...
+        def map(self, fd): ...
+        def address(self, register, offset): ...
+
     def entry_frame(self, frame):
         e = self.emit
         e(0x7A, dst=10, off=frame + 16, imm=0)

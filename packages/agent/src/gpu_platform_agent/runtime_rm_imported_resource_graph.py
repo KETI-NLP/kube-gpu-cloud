@@ -62,6 +62,8 @@ def assemble(snapshots):
 class RMImportedResourceGraphTrace:
     """Closed five-node order, reverse close, original current/zero-miss."""
 
+    baseline_coverage: list[dict]
+
     def __init__(self, current, group_id, level, *, thread_bound=False):
         check(type(thread_bound) is bool)
         instructions(0, 1, 2, group_id, level, "create-entry", rm=True)

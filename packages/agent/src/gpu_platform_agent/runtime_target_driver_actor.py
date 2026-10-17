@@ -12,11 +12,27 @@ import os
 import queue
 import threading
 from pathlib import Path
+from typing import TYPE_CHECKING
 
 from gpu_platform_agent.runtime_rm_cleanup_probe import _context, check
 from gpu_platform_agent.runtime_rm_root_lifecycle_probe import _compiled_profile, _loaded_profile
 from gpu_platform_agent.runtime_target_driver_trace import TargetTrace
 from gpu_platform_agent.runtime_uvm_release_trace import TargetUVMReleaseTrace
+
+if TYPE_CHECKING:
+    from gpu_platform_agent.runtime_rm_imported_resource_graph import RMImportedResourceGraphTrace
+    from gpu_platform_agent.runtime_rm_resource_graph import RMResourceGraphTrace, _Export
+    from gpu_platform_agent.runtime_rm_retirement_trace import RMRetirementTrace
+
+    _ActorTrace = (
+        TargetTrace
+        | TargetUVMReleaseTrace
+        | RMRetirementTrace
+        | RMResourceGraphTrace
+        | RMImportedResourceGraphTrace
+        | _Export
+    )
+    _GraphFactory = type[RMImportedResourceGraphTrace] | type[RMResourceGraphTrace]
 
 RELEASE_PROFILE = "runtime-original-target-driver-lifecycle/v2"
 GENERATION_PROFILE = "runtime-original-target-driver-lifecycle/v3"
@@ -58,6 +74,8 @@ class OriginalTargetTraceActor:
         self.profile = profile
         self.pid, self.boot_id, self.group_id, self.level = os.getpid(), boot_id, group_id, level
         self.pin = self.pid, boot_id, group_id, level, profile
+        # Closed operation-dependent tuples, validated by the dispatcher below.
+        self.mailbox: queue.Queue[tuple]
         self.lock, self.mailbox = threading.Lock(), queue.Queue(maxsize=1)
         self.transport_pin = self.lock, self.mailbox
         self.ready, self.finished = threading.Event(), threading.Event()
@@ -108,6 +126,7 @@ class OriginalTargetTraceActor:
                 check(Path("/sys/module/nvidia_uvm/version").read_text().strip() == "580.178.04")
 
             self.compiled = _compiled_profile(current)
+            trace: _ActorTrace
             for index, rm in enumerate((True, False)):
                 trace = (
                     TargetUVMReleaseTrace(current, self.group_id, self.level, thread_bound=True)
@@ -139,14 +158,18 @@ class OriginalTargetTraceActor:
                 trace.baseline_coverage = trace.coverage()
                 self.ports.append(_Port(self, 2, trace.baseline_coverage))
             if self.profile in {RESOURCE_PROFILE, IMPORTED_PROFILE, EXPORTED_PROFILE}:
+                graph_factory: _GraphFactory
                 if self.profile in {IMPORTED_PROFILE, EXPORTED_PROFILE}:
                     from gpu_platform_agent.runtime_rm_imported_resource_graph import (
-                        RMImportedResourceGraphTrace as RMResourceGraphTrace,
+                        RMImportedResourceGraphTrace,
                     )
+
+                    graph_factory = RMImportedResourceGraphTrace
                 else:
                     from gpu_platform_agent.runtime_rm_resource_graph import RMResourceGraphTrace
 
-                trace = RMResourceGraphTrace(current, self.group_id, self.level, thread_bound=True)
+                    graph_factory = RMResourceGraphTrace
+                trace = graph_factory(current, self.group_id, self.level, thread_bound=True)
                 self.traces.append(trace)
                 trace.__enter__()
                 trace.baseline_coverage = trace.coverage()
@@ -173,6 +196,7 @@ class OriginalTargetTraceActor:
                     def authorize(gates=gates, cancelled=cancelled):
                         check(not cancelled.is_set())
                         current()
+                        answer: list[bool]
                         event, answer = threading.Event(), []
                         gates.put((event, answer))
                         while not event.wait(0.01):
@@ -251,6 +275,8 @@ class OriginalTargetTraceActor:
         with self.lock:
             check(self.attempted and not self.failed and not self.finished.is_set())
             check(self.thread.is_alive())
+            response: list[object]
+            gates: queue.Queue[tuple[threading.Event, list[bool]]]
             done, response = threading.Event(), []
             gates, failure, cancelled = queue.Queue(maxsize=1), None, threading.Event()
             submitted = False

@@ -11,10 +11,21 @@ import ctypes as c
 import errno
 import struct
 from collections import Counter
+from typing import Protocol
 
 from gpu_platform_agent.runtime_rm_cleanup_probe import check
 from gpu_platform_agent.runtime_rm_os_block_trace import RMOSBlockTrace
 from gpu_platform_agent.runtime_target_driver_trace import LIMIT, instructions
+
+
+class _KeyCursor(Protocol):
+    """The read-only map cursor is shared by unrelated owned trace types."""
+
+    objects_fd: int
+    libc: c.CDLL
+    bpf_number: int
+
+    def _fresh(self) -> None: ...
 
 
 class RMOSBlockSizeTrace(RMOSBlockTrace):
@@ -42,7 +53,7 @@ class RMOSBlockSizeTrace(RMOSBlockTrace):
             rm_block_sizes=True,
         )
 
-    def _next_key(self, previous):
+    def _next_key(self: _KeyCursor, previous: int | None) -> int | None:
         self._fresh()
         key, following = c.c_uint64(previous or 0), c.c_uint64(0)
         raw = struct.pack(
@@ -76,6 +87,8 @@ class RMOSBlockSizeTrace(RMOSBlockTrace):
     def sample(self):
         before = super().sample()
         check(before["errors"] == 0 and before["created_entries"] == before["created_returns"])
+        seen: set[int]
+        sizes: Counter[tuple[int, int, tuple[int, ...]]]
         seen, sizes, freeing = set(), Counter(), 0
         previous = None
         while True:

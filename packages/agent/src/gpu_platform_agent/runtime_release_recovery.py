@@ -9,6 +9,7 @@ import argparse
 import json
 import os
 import sys
+from typing import cast
 
 from gpu_platform_evidence import canonical, digest
 from gpu_platform_evidence.node_observation import sha, shape, uuid
@@ -188,8 +189,12 @@ class RuntimeReleaseRawRecovery(_OriginalRawJournal):
             )
             self._declaration()
             check(self.source is self._source)
-            self.source.current()
-            check(self.source.box.registered == self.registered == self.source_policy["registered"])
+            cast(RuntimeReleaseSource, self.source).current()
+            check(
+                cast(RuntimeReleaseSource, self.source).box.registered
+                == self.registered
+                == self.source_policy["registered"]
+            )
         except Exception:
             raise ReleaseRecoveryError() from None
 
@@ -197,10 +202,12 @@ class RuntimeReleaseRawRecovery(_OriginalRawJournal):
         self.current()
         rows = state.get(self.rows_key, [])
         check(rows and all(canonical(row["source"]) == self.source_policy_raw for row in rows))
-        self.source.box.validate()
-        local = self.source.box.c.execute(
-            "SELECT session,seq,raw FROM facts ORDER BY session,seq"
-        ).fetchall()
+        cast(RuntimeReleaseSource, self.source).box.validate()
+        local = (
+            cast(RuntimeReleaseSource, self.source)
+            .box.c.execute("SELECT session,seq,raw FROM facts ORDER BY session,seq")
+            .fetchall()
+        )
         check(len(local) <= len(rows))
         for (session, sequence, raw), row in zip(local, rows, strict=False):
             check(session == self.value["session_id"] == row["fact"]["session_id"])
@@ -217,7 +224,7 @@ class RuntimeReleaseRawRecovery(_OriginalRawJournal):
         rows, retained = self._prefix(snapshot)
         for row in rows[retained:]:
             self._guard(snapshot)
-            self.source.box.append(row["fact"])
+            cast(RuntimeReleaseSource, self.source).box.append(row["fact"])
         self._guard(snapshot)
         return snapshot, {
             "contract": PROFILE,
@@ -225,7 +232,7 @@ class RuntimeReleaseRawRecovery(_OriginalRawJournal):
             "bootstrap_sha256": self.value["bootstrap_sha256"],
             "capability": self.capability,
             "committed_release_raw_recovered": True,
-            **self.source.box.status(),
+            **cast(RuntimeReleaseSource, self.source).box.status(),
             "allocation_authority_verified": False,
             "independent_deadline_verified": False,
             "launch_fence_verified": False,
@@ -248,7 +255,7 @@ class RuntimeReleaseRawRecovery(_OriginalRawJournal):
                 snapshot, _ = self._recover()
                 remote = _CommittedRemote(self, snapshot)
                 _registered(remote, self.registered)
-                result = self.source.box.flush(remote)
+                result = cast(RuntimeReleaseSource, self.source).box.flush(remote)
                 self._guard(snapshot)
                 _registered(remote, self.registered)
                 self._guard(snapshot)

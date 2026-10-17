@@ -109,7 +109,7 @@ def _validate(declaration):
         and all(type(row) is dict for row in objects)
         and [row.get("role") for row in objects] == expected
     )
-    ids = {"map": set(), "program": set(), "link": set()}
+    ids: dict[str, set[int]] = {"map": set(), "program": set(), "link": set()}
     for row in objects:
         shape(row, "role object")
         info = row["object"]
@@ -258,11 +258,11 @@ def _validate(declaration):
                 "map-counter": (2, 4, 8, 1),
                 "map-history": (2, 4, 72, 1025),
             }
-        for role, expected in shapes.items():
+        for role, expected_shape in shapes.items():
             info = rows[role]
             check(
                 tuple(info[k] for k in ("type", "key_size", "value_size", "max_entries"))
-                == expected
+                == expected_shape
             )
             check(type(info["flags"]) is int and info["flags"] == 0)
         for role, info in rows.items():
@@ -393,7 +393,7 @@ def validate_intent(value, binding, start, deadline, records, first_anchor):
         )
     )
     objects = {r["role"]: r["object"] for r in declaration["objects"]}
-    coverage = (("RM", "RM_coverage"), ("UVM", "UVM_coverage"))
+    coverage: tuple[tuple[str, str], ...] = (("RM", "RM_coverage"), ("UVM", "UVM_coverage"))
     if start["observation_profile"] in {V3, V4, V5, V6}:
         coverage += (("OS", "generation_OS_coverage"), ("RW", "generation_RW_coverage"))
     if start["observation_profile"] in {V4, V5, V6}:

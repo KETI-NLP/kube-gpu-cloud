@@ -724,11 +724,11 @@ def test_CPU_source_assertion_unwind_finishes_metadata_before_original_owner_dra
             with supply_f.serving(
                 owner, finish=lambda: c.command(s["process"], operation="supply-finish")
             ):
-                assert begin(s, records) == {"rejected": False}
+                assert begin(s, records) == {"rejected": False}, owner.diagnostic()
                 if stage == "publish":
                     assert c.command(s["process"], operation="supply-publish") == {
                         "rejected": False
-                    }
+                    }, owner.diagnostic()
                 raise AssertionError("TEST body failed")
         assert member.begun and member.finished
         assert not owner.running.locked() and owner.active == 0

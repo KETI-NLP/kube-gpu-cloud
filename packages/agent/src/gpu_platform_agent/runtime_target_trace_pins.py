@@ -311,6 +311,7 @@ class OriginalTargetTracePins:
             check(export.source_current == graph.current)
             check((export.group_id, export.level) == (rm.group_id, rm.level))
             scopes.append(("EXPORT", export))
+        fds: dict[str, int]
         rows, fds = [], {}
         for scope, trace in scopes:
             trace._fresh()

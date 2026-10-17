@@ -10,6 +10,7 @@ import os
 import threading
 from dataclasses import asdict
 from pathlib import Path
+from typing import TYPE_CHECKING, cast
 
 from gpu_platform_evidence import canonical, digest
 from gpu_platform_evidence import runtime_target_driver as contract
@@ -24,6 +25,24 @@ from gpu_platform_agent.runtime_rm_cleanup_probe import _context, check
 from gpu_platform_agent.runtime_rm_root_lifecycle_probe import _compiled_profile, _loaded_profile
 from gpu_platform_agent.runtime_target_driver_trace import TargetTrace
 from gpu_platform_agent.scoped_runtime_guard import aware, validate_current
+
+if TYPE_CHECKING:
+    from gpu_platform_agent.runtime_rm_imported_resource_graph import RMImportedResourceGraphTrace
+    from gpu_platform_agent.runtime_rm_resource_graph import RMResourceGraphTrace, _Export
+    from gpu_platform_agent.runtime_rm_retirement_trace import RMRetirementTrace
+    from gpu_platform_agent.runtime_target_driver_actor import OriginalTargetTraceActor
+    from gpu_platform_agent.runtime_target_trace_pins import RetainedTargetTracePins
+    from gpu_platform_agent.runtime_uvm_release_trace import TargetUVMReleaseTrace
+
+    _LocalTrace = (
+        TargetTrace
+        | TargetUVMReleaseTrace
+        | RMRetirementTrace
+        | RMResourceGraphTrace
+        | RMImportedResourceGraphTrace
+        | _Export
+    )
+    _GraphFactory = type[RMImportedResourceGraphTrace] | type[RMResourceGraphTrace]
 
 
 class OriginalTargetDriverLifecycle:
@@ -142,6 +161,7 @@ class OriginalTargetDriverLifecycle:
                     self.traces.extend(self.actor.start())
                     check(self.actor.compiled == compiled)
                 else:
+                    trace: _LocalTrace
                     for rm in (True, False):
                         if not rm and profile in {
                             contract.V2,
@@ -169,16 +189,20 @@ class OriginalTargetDriverLifecycle:
                         trace.__enter__()
                         trace.baseline_coverage = trace.coverage()
                     if profile in {contract.V4, contract.V5, contract.V6}:
+                        graph_factory: _GraphFactory
                         if profile in {contract.V5, contract.V6}:
                             from gpu_platform_agent.runtime_rm_imported_resource_graph import (
-                                RMImportedResourceGraphTrace as RMResourceGraphTrace,
+                                RMImportedResourceGraphTrace,
                             )
+
+                            graph_factory = RMImportedResourceGraphTrace
                         else:
                             from gpu_platform_agent.runtime_rm_resource_graph import (
                                 RMResourceGraphTrace,
                             )
 
-                        trace = RMResourceGraphTrace(self._current, self.group_pin.inode, level)
+                            graph_factory = RMResourceGraphTrace
+                        trace = graph_factory(self._current, self.group_pin.inode, level)
                         self.traces.append(trace)
                         trace.__enter__()
                         trace.baseline_coverage = trace.coverage()
@@ -282,7 +306,7 @@ class OriginalTargetDriverLifecycle:
         # the callback or signed journal into the actor thread.
         self._binding()
         declaration = (
-            self.actor.pins(port, before_io=self._binding)
+            cast("OriginalTargetTraceActor", self.actor).pins(port, before_io=self._binding)
             if self.threaded
             else port.describe(tuple(self.traces))
         )
@@ -309,7 +333,9 @@ class OriginalTargetDriverLifecycle:
         )
         self._binding()
         receipt = (
-            self.actor.pins(port, declaration, before_io=self._binding)
+            cast("OriginalTargetTraceActor", self.actor).pins(
+                port, declaration, before_io=self._binding
+            )
             if self.threaded
             else port.pin_objects(tuple(self.traces), declaration, before_effect=self._binding)
         )
@@ -409,7 +435,11 @@ class OriginalTargetDriverLifecycle:
                 close_prerequisites,
             )
 
-            retired = closed["profile"] == RETIRED_PROFILE if closed is not None else sampling[1]
+            retired = (
+                closed["profile"] == RETIRED_PROFILE
+                if closed is not None
+                else cast(tuple, sampling)[1]
+            )
             close_prerequisites(state["operations"], retired=retired)
 
             inspect = (
@@ -462,8 +492,11 @@ class OriginalTargetDriverLifecycle:
                 and canonical(self.retained_pins.receipt)
                 == canonical(state["gpu_driver_capture_pins"]["receipt"])
             )
-            check(self.retained_pins.owner is self.original_trace_pins)
-            self.retained_pins.current()
+            check(
+                cast("RetainedTargetTracePins", self.retained_pins).owner
+                is self.original_trace_pins
+            )
+            cast("RetainedTargetTracePins", self.retained_pins).current()
         check(self.issuer.driver_lifecycle is self)
         check(self.owner.gpu_driver_captures.get(self.target.sha256) is self)
 
@@ -533,7 +566,7 @@ class OriginalTargetDriverLifecycle:
                 if self.profile in {contract.V4, contract.V5, contract.V6}:
                     if self.profile in {contract.V5, contract.V6}:
                         from gpu_platform_evidence import (
-                            runtime_rm_imported_resource_graph as graph,
+                            runtime_rm_imported_resource_graph as imported_graph,
                         )
                     else:
                         from gpu_platform_evidence import runtime_rm_resource_graph as graph
@@ -542,7 +575,10 @@ class OriginalTargetDriverLifecycle:
                     resources = trace.state()
                     check(trace.coverage() == trace.baseline_coverage)
                     check(resources == trace.state())
-                    graph.validate(resources)
+                    if self.profile in {contract.V5, contract.V6}:
+                        imported_graph.validate(resources)
+                    else:
+                        graph.validate(resources)
                 if self.profile == contract.V6:
                     from gpu_platform_evidence import runtime_rm_export_private as exports
 

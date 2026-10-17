@@ -5,11 +5,18 @@ at map ENTRY and rechecks that SAME stamp at map RETURN. No late address join,
 private driver fields, erased generations, adoption or GPU-return authority.
 """
 
+from typing import cast
+
 from gpu_platform_agent.runtime_rm_retirement_program import _OS, _Lifecycle
 from gpu_platform_agent.runtime_uvm_lifecycle_probe import _Program
 
 
 class _Resource(_Lifecycle, _Program):
+    backings: tuple[int, ...] | None
+    dma: bool
+    imported: bool
+    sgt: bool
+
     def entry_frame(self, frame):
         for offset in range(16, 72, 8):
             self.emit(0x7A, dst=10, off=frame + offset, imm=0)
@@ -21,7 +28,9 @@ class _Resource(_Lifecycle, _Program):
         e, b = self.emit, self.branch
         e(0x79, dst=1, src=10, off=frame + 32)
         e(0x7B, dst=10, src=1, off=-256)
-        for index, fd in enumerate(self.backings, 3 if self.sgt else 1):
+        # The public compiler checked backing presence for DMA/SGT before
+        # constructing this program; other profiles never call this callback.
+        for index, fd in enumerate(cast(tuple[int, ...], self.backings), 3 if self.sgt else 1):
             done = "backing-entry-done-" + str(index)
             self.map(fd)
             self.address(2, -256)
@@ -43,7 +52,7 @@ class _Resource(_Lifecycle, _Program):
         e(0x7B, dst=10, src=1, off=-256)
         e(0x79, dst=1, src=9, off=64)
         b(0x15, "backing-checked", dst=1, imm=0)  # never discover a later generation
-        for index, fd in enumerate(self.backings, 3 if self.sgt else 1):
+        for index, fd in enumerate(cast(tuple[int, ...], self.backings), 3 if self.sgt else 1):
             done = "backing-return-done-" + str(index)
             b(0x55, done, dst=1, imm=index)
             self.map(fd)

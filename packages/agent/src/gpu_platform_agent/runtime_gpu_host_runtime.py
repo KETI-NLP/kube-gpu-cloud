@@ -11,6 +11,7 @@ import select
 import threading
 from contextlib import contextmanager, nullcontext
 from dataclasses import asdict
+from typing import cast
 
 from gpu_platform_evidence import canonical, digest
 
@@ -575,9 +576,17 @@ class OriginalGPUHostRuntime:
         pin_options = {}
         if self.link_pin_directory is not None:
             check(self.boundary is not None and self.boundary.link_pin_port is not None)
-            check(self.boundary.link_pin_port.directory == self.link_pin_directory)
-            check(self.boundary.link_pin_port.directory_pin == self.link_pin_directory_pin)
-            pin_options["trace_pin_port"] = self.boundary.link_pin_port
+            check(
+                cast(OriginalGPUKernelInstaller, self.boundary).link_pin_port.directory
+                == self.link_pin_directory
+            )
+            check(
+                cast(OriginalGPUKernelInstaller, self.boundary).link_pin_port.directory_pin
+                == self.link_pin_directory_pin
+            )
+            pin_options["trace_pin_port"] = cast(
+                OriginalGPUKernelInstaller, self.boundary
+            ).link_pin_port
         if capture is None:
             capture = OriginalTargetDriverLifecycle(
                 node,

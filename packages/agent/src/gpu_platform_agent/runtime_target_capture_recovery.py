@@ -12,6 +12,7 @@ import os
 import sys
 import threading
 from dataclasses import asdict
+from typing import TYPE_CHECKING, cast
 
 from gpu_platform_evidence import canonical, digest
 from gpu_platform_evidence import runtime_permissions as permissions
@@ -33,6 +34,9 @@ from gpu_platform_agent.runtime_permission_reader import (
 from gpu_platform_agent.runtime_target_trace_pins import OriginalTargetTracePins
 from gpu_platform_agent.scoped_runc import DirectoryPin, file_bytes, opened, path_parts
 from gpu_platform_agent.strict_json import decode_json
+
+if TYPE_CHECKING:
+    from gpu_platform_agent.runtime_target_trace_pins import RetainedTargetTracePins
 
 PROFILE = "gpu-platform-original-target-capture-read/v1"
 RETIRE_PROFILE = "gpu-platform-original-target-capture-retire/v1"
@@ -256,7 +260,7 @@ class RuntimeTargetCaptureRecovery(_OriginalRawJournal):
                 self.reading_thread = threading.get_ident()
                 try:
                     self._guard()
-                    result = self.retained.sample()
+                    result = cast("RetainedTargetTracePins", self.retained).sample()
                     self._guard()
                     return (
                         self.prefix
@@ -283,7 +287,9 @@ class RuntimeTargetCaptureRecovery(_OriginalRawJournal):
                 self.reading_thread = threading.get_ident()
                 try:
                     self._guard()
-                    result = self.retained.retire(before_remove=self._guard)
+                    result = cast("RetainedTargetTracePins", self.retained).retire(
+                        before_remove=self._guard
+                    )
                     self._guard()
                     return self.prefix | result | dict(profile=RETIRE_PROFILE)
                 finally:

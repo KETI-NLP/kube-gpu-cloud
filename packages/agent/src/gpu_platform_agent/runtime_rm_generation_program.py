@@ -10,6 +10,12 @@ from gpu_platform_agent.runtime_uvm_lifecycle_probe import _Program
 
 
 class _OSProgram(_ErrorProgram):
+    # Set by linked_program before the compiler invokes any callback.
+    counter: int
+    os_objects: int
+    rw_objects: int
+    rw_threads: int
+
     def entry_frame(self, frame):
         self.emit(0x7A, dst=10, off=frame + 16, imm=0)
 
@@ -88,6 +94,11 @@ class _OSProgram(_ErrorProgram):
 
 
 class _RWProgram(_Program):
+    counter: int
+    os_objects: int
+    rw_objects: int
+    rw_threads: int
+
     def entry_frame(self, frame):
         for offset in (16, 24):
             self.emit(0x7A, dst=10, off=frame + offset, imm=0)

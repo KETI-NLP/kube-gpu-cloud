@@ -19,6 +19,7 @@ from gpu_platform_agent.runtime_target_driver_trace import LIMIT, instructions
 
 
 def _rows(trace):
+    rows: dict[int, tuple[int, ...]]
     rows, previous = {}, None
     while True:
         key = trace._next_key(previous)

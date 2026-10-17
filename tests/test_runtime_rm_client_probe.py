@@ -29,7 +29,10 @@ def backend(monkeypatch):
             raise PermissionError("TEST normal GPU file access denied")
         original = os.open("/dev/null", flags)
         try:
-            fd = fcntl.fcntl(original, fcntl.F_DUPFD_CLOEXEC, 100 + len(state["opened"]))
+            # Counts do not bound actual FD numbers under process pressure.
+            # Unique TEST session IDs retain strict unknown/duplicate-close checks.
+            minimum = max(state["opened"], default=99) + 1
+            fd = fcntl.fcntl(original, fcntl.F_DUPFD_CLOEXEC, minimum)
         finally:
             os.close(original)
         state["opened"].append(fd)
@@ -206,6 +209,27 @@ def test_closed_rm_census_preserves_explicit_scope_and_never_authority(backend):
     assert len(result["user_clients"]) == 2 and state["lists"] == 2
     assert state["frees"] == [0xCAFE] and sorted(state["opened"]) == sorted(state["closed"])
     assert all(n in (0x29, 0x2A, 0x2B) for n, _ in state["calls"])
+
+
+@pytest.mark.parametrize("pressure", [0, 160])
+def test_repeated_probe_preserves_strict_FD_custody_under_process_pressure(backend, pressure):
+    state, current, _ = backend
+    held = []
+    try:
+        # Only own real /dev/null FDs. Driver ioctls/metadata remain TEST.
+        for _ in range(pressure):
+            held.append(os.open("/dev/null", os.O_RDONLY | os.O_CLOEXEC))
+        for _ in range(32):
+            value = run(current)
+            assert value["metadata_session_closed"]
+            assert not value["physical_or_execution_or_accounting_authority"]
+        assert len(state["opened"]) == len(set(state["opened"])) == 64
+        assert sorted(state["opened"]) == sorted(state["closed"])
+        assert state["frees"] == [0xCAFE] * 32
+        assert all(fcntl.fcntl(fd, fcntl.F_GETFD) & fcntl.FD_CLOEXEC for fd in held)
+    finally:
+        while held:
+            os.close(held.pop())
 
 
 @pytest.mark.parametrize(

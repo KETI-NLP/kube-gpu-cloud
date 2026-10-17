@@ -30,7 +30,7 @@ def _text_base(current):
 
 def _symbols(current):
     _loaded_profile(current)
-    values = {}
+    values: dict[int, list[tuple[str, str]]] = {}
     with Path("/proc/kallsyms").open() as stream:
         for i, line in enumerate(stream):
             check(i < 2_000_000 and len(line) <= 4096)

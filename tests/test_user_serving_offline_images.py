@@ -228,10 +228,13 @@ def test_restart_and_sixteen_same_output_contenders_never_overwrite(case):
     assert before == {p.name: p.read_bytes() for p in case["output"].iterdir()}
 
 
-@pytest.mark.parametrize(
-    "fault", ["shared-document", "duplicate-image", "invalid-image", "private-error"]
-)
-def test_cli_errors_never_print_raw_private_program_or_traceback(case, fault):
+def _cli_args(case, *, expires_at=None):
+    # Pure planner tests keep fixed NOW; the real CLI subprocess uses UTC now.
+    # Refresh BEFORE fault injection so expiration cannot mask another denial.
+    case["policy"]["expires_at"] = (
+        (datetime.now(UTC) + timedelta(hours=1)).isoformat() if expires_at is None else expires_at
+    )
+    rewrite(case, "policy")
     args = [
         sys.executable,
         "-B",
@@ -245,6 +248,14 @@ def test_cli_errors_never_print_raw_private_program_or_traceback(case, fault):
     ]
     for architecture, archive in case["archives"].items():
         args += ["--image", architecture + "=" + str(archive)]
+    return args
+
+
+@pytest.mark.parametrize(
+    "fault", ["shared-document", "duplicate-image", "invalid-image", "private-error"]
+)
+def test_cli_errors_never_print_raw_private_program_or_traceback(case, fault):
+    args = _cli_args(case)
     if fault == "shared-document":
         case["draft_file"].chmod(0o644)
     elif fault == "duplicate-image":
@@ -261,24 +272,26 @@ def test_cli_errors_never_print_raw_private_program_or_traceback(case, fault):
 
 
 def test_cli_success_prints_only_non_authoritative_summary(case):
-    args = [
-        sys.executable,
-        "-B",
-        str(Path(module.__file__).resolve()),
-        "--draft",
-        str(case["draft_file"]),
-        "--policy",
-        str(case["policy_file"]),
-        "--output",
-        str(case["output"]),
-    ]
-    for architecture, archive in case["archives"].items():
-        args += ["--image", architecture + "=" + str(archive)]
+    args = _cli_args(case)
     result = subprocess.run(args, capture_output=True, timeout=20)
     assert result.returncode == 0
     value = json.loads(result.stdout)
     assert value["images_verified"] == 2 and value["execution_enabled"] is False
     assert b"private-" not in result.stdout + result.stderr
+
+
+@pytest.mark.parametrize("expiry", ["past", "now"])
+def test_cli_expired_policy_is_rejected_without_output_or_private_data(case, expiry):
+    instant = datetime.now(UTC)
+    if expiry == "past":
+        instant -= timedelta(days=1)
+    args = _cli_args(case, expires_at=instant.isoformat())
+    result = subprocess.run(args, capture_output=True, timeout=20)
+    assert result.returncode == 1 and b"UserServingOfflineImagesRejected" in result.stderr
+    assert (
+        not result.stdout and b"private-" not in result.stderr and b"Traceback" not in result.stderr
+    )
+    assert not case["output"].exists()
 
 
 def test_output_parent_symlink_is_not_followed(case):
