@@ -1,4 +1,12 @@
-# v0.708 현재 — current 검사 중 caller 취소 경계 보정
+# v0.709 현재 — native Go 전체 빌드·시험 정합화
+
+[변경·실제 검증·다음 작업](native-module-graph-v0709.md). go.mod의 누락 참조22개·checksum37개를 보정했다. 기존 require40개 버전/과거checksum236행·Go지시문을 보존하며 생산/TEST 구현 변경0이다. 초기 부분 그래프234→확장242와 간접 선택2개 차이를 숨기지 않고, 원래 입력을 완전 해석한 실제587패키지/57모듈과 수정본이 동일함을 확인했다.
+
+전체 native10패키지 readonly 조회/빌드/vet·**654 run/종료/통과**, 별도 race654통과(각129최상위 TEST·하위 포함), Python 관련10파일 **187수집/call/종료/통과·실패/오류/skip0**다. source1712 중 manifest2개 외1710개 불변·보존45/SQL001..062/uv.lock·원본11 보존이다. 초기 sandbox/도구 경로 실패는 별도 보존·가산0이며 전체 Python681파일21492건은 **수집만·현재 전수 실행/통과0**이다.
+
+다음 **CI/P1-O3:** 검토·커밋된 고정 source Python 전수1회→새 공식 후보/설치자·동일 실제 사용자GPU/독립 allocation·end·fence/전체 inventory/host FD-VMA/S1/raw/archive/headACK/current·기존 중앙 비영 정산/지원 다중노드→동일 설치P2/P3/RC다. 과거 CRI line194 원인 미확정·제품690/수용694·후보697 철회·새 배포/GPU/정산0·oldGap/Unknown180 보존·첫 배포판 미완료를 유지한다.
+
+# v0.708 이력 — current 검사 중 caller 취소 경계 보정
 
 [재현·구현·검증·다음 작업](metadata-current-cancellation-v0708.md). 같은 peer의 current 검사 도중 context가 취소돼도 metadata/ACK가 수용되거나 query가 전송되는 세 결함을 결정적으로 재현했다. 기존 current 직후 context 재검사 네 곳만 보정했고 deadline·전송 횟수·소비 latch·native drain·권한·회계는 유지한다. EINTR 추측 보정은 하지 않았으며 과거 CRI line194 원인은 여전히 미확정이다.
 

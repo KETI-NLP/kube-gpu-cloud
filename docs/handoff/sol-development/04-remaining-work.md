@@ -1,6 +1,12 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
-## v0.708 현재 — 취소 경계 결함 보정·모듈 그래프 잔여
+## v0.709 현재 — 모듈 그래프 보정·고정 전수 착수
+
+[계약·실제 LOCAL 검증](../../design/native-module-graph-v0709.md). 기존 require40개 버전·checksum236행을 보존하고 참조22개/hash37개를 보정했다. 원래 입력 완전 해석과 실제587패키지/57모듈 동일·생산/TEST 구현 변경0이다. native 전체10패키지 readonly 빌드/vet·Go654/별도race654, Python 관련10파일187건 통과다. 전체21492건은 수집만이며 과거 소스/초기 환경 실패의 통과를 가산하지 않는다.
+
+다음 **CI/P1-O3:** 커밋 고정 source 전수1회→새 공식 offline 후보/설치자→동일 실제 사용자GPU/독립 allocation·end·fence/전체 inventory/host FD-VMA/S1/raw/archive/headACK/current·기존 중앙 비영 usage/원장/Credit·지원 다중노드/진척·ETA/중지/drain→동일 설치P2/P3/RC다. 과거 CRI 원인 미확정·제품690/수용694·후보697 철회·oldGap/Unknown180 보존·첫 배포판 미완료다. OS/설치 반복이나 새 회계기·권위 우회를 하지 않는다.
+
+## v0.708 이력 — 취소 경계 결함 보정·모듈 그래프 잔여
 
 [실제 계약·검증](../../design/metadata-current-cancellation-v0708.md). current 검사 도중 취소되는 세 결정적 결함을 보정했다. 신규Go5건 red3실패/green5통과·관련Go384/race384·Python7파일123건 통과는 별도 집계다. source1712 중 기존1709개 불변·Python 전체21492건은 수집만이다. deadline·전송 재시도·native drain·현재 권한/CAS·원래 중앙 회계는 변경하지 않았다.
 

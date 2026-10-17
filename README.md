@@ -2,7 +2,11 @@
 
 ## 현재 상태
 
-## v0.708 현재
+## v0.709 현재
+
+[모듈 정합화·검증·남은 작업](docs/design/native-module-graph-v0709.md): native 전체10패키지 readonly 조회/빌드/vet·Go654건과 별도 race654건, Python 관련187건 통과다. 기존 require 버전·checksum을 보존하고 원래 해석된 실제 의존587패키지 동일성을 확인했다. 전체 Python21492건은 수집만이며 다음은 고정 소스 전수1회다. 실제P1/P2/P3 수용·첫 배포판은 미완료다.
+
+## v0.708 이력
 
 [취소 경계 보정·검증·남은 작업](docs/design/metadata-current-cancellation-v0708.md): 같은 peer current 검사 도중 caller가 취소되는 세 결함을 보정했다. 관련 Go384·별도 race384·Python123건 통과이며 전체 Python21492건은 수집만이다. 다음은 Go 전체 그래프 정합화와 고정 소스 전체 회귀다. 과거 CRI 원인 미확정·실제P1/P2/P3 수용 잔여·첫 배포판 미완료를 유지한다.
 

@@ -1,6 +1,12 @@
 # 05 — 개발·시험·빌드·증거 기록 실행 안내
 
-## v0.708 현재 — current 중 취소와 수신 FD 계약
+## v0.709 현재 — readonly native 전체 검증
+
+[원문·명령·실제 집계](../../design/native-module-graph-v0709.md). native 모듈에서 offline `go list/build/vet -mod=readonly ./...`, `go test -json -mod=readonly -count=1 ./...` 및 별도 `-race`를 실행했다. 로컬 분리 작업트리의 잘못된 VCS 상위 탐색에는 `-buildvcs=false`만 명시하고 실제 commit/source SHA는 별도 고정한다. wire·deadline·정책·권한 검사를 끄지 않는다. 전체10패키지/129최상위 TEST·하위 포함654 run/종료/통과와 별도race654를 합산하지 않는다. Python 관련10파일187수집/call/종료/통과·collection/report/JUnit exact·source1712 전후SHA 일치다.
+
+초기 sandbox619run/465통과/154실패와 Go경로 누락187수집/67call/56통과/11실패/120setup오류는 최종 통과에 가산하지 않는다. `.info` 오류가 있는 `-m -e all`은 진단일 뿐 건강 상태 검증이 아니다. 원래 manifest 임시 복사본의 완전 해석587패키지와 저장소 readonly 결과를 비교했다. 현재 전체681파일21492건은 **수집만**이며 다음은 고정 commit 전수1회다. 원래 CRI 실패 원문·원인 미확정과 실제P1/P2/P3 미완료를 유지한다.
+
+## v0.708 이력 — current 중 취소와 수신 FD 계약
 
 [검증과 원문](../../design/metadata-current-cancellation-v0708.md). 신규 Go5건은 원래 코드에서3실패/2통과, context 재검사 보정 후5통과다. 고정 source1712의 Go3패키지384단위/하위 항목 run/종료/통과와 별도 race384를 합산하지 않는다. Python7파일123수집/call/종료/통과·raw collection/report/JUnit 및 전후SHA를 대조했다. 기존1709개 소스 불변·새 Python case0이며 전체21492건은 수집만이다. 신규5는 Go384에 포함하며 Python 통과에 가산하지 않는다.
 
