@@ -1,0 +1,1102 @@
+{
+  "development_version": "v0.706",
+  "schema": "062",
+  "change_type": "Documentation-only diagnostic follow-up; NOT a historical failure fix",
+  "original_main_commit": "62948bda4765bf5a4cb5ef007d35804c143c7a80",
+  "test_branch_base": "98045cec6c037007ca7140eb032e6a27f69ae8a0",
+  "closed_native_diagnostic_harness_cases": 16,
+  "closed_collection_context_cases": 2,
+  "closed_preceding_module_order_cases": 42,
+  "passes_adopted_for_v706_or_full": 0,
+  "historical_CRI_failure_reproduced": false,
+  "historical_CRI_failure_resolved": false,
+  "findings": [
+    "Exact original full1 collection/import context alone did not reproduce.",
+    "The immediately preceding CRIOwner module plus launch-owner module did not reproduce.",
+    "No trace identifies timeout, EINTR, peer drift, or first factory failure as the historical cause."
+  ],
+  "running_ordered_prefix": {
+    "session": 48746,
+    "pid": 3381222,
+    "files": 39,
+    "independent_original_source_worktree": "/tmp/gp707-control-trace.96WFonBU/worktree",
+    "immutable_start_record_only": true,
+    "not_a_restart_of_original_full": true,
+    "result_not_yet_observed": true
+  },
+  "original_full_at_recording": {
+    "expected": 21490,
+    "totals": {
+      "called": 20433,
+      "closed": 20433,
+      "passed": 20431,
+      "failures": 2
+    },
+    "partitions": [
+      {
+        "partition": "full-1",
+        "called": 2378,
+        "closed": 2378,
+        "passed": 2377,
+        "failures": 1,
+        "active": null,
+        "terminal": {
+          "exit_code": 1
+        }
+      },
+      {
+        "partition": "full-2",
+        "called": 2601,
+        "closed": 2601,
+        "passed": 2601,
+        "active": null,
+        "terminal": {
+          "exit_code": 0
+        }
+      },
+      {
+        "partition": "full-3",
+        "called": 2631,
+        "closed": 2631,
+        "passed": 2631,
+        "active": null,
+        "terminal": {
+          "exit_code": 0
+        }
+      },
+      {
+        "partition": "full-4",
+        "called": 2705,
+        "closed": 2705,
+        "passed": 2705,
+        "active": null,
+        "terminal": {
+          "exit_code": 0
+        }
+      },
+      {
+        "partition": "full-5",
+        "called": 2773,
+        "closed": 2773,
+        "passed": 2773,
+        "active": null,
+        "terminal": {
+          "exit_code": 0
+        }
+      },
+      {
+        "partition": "full-6",
+        "called": 1724,
+        "closed": 1724,
+        "passed": 1723,
+        "failures": 1,
+        "active": "tests/test_runtime_daemon_finish_loss.py::test_finish_ACK_timeout_drains_original_attempt_without_releasing_or_replaying[True]",
+        "terminal": null
+      },
+      {
+        "partition": "full-7",
+        "called": 3060,
+        "closed": 3060,
+        "passed": 3060,
+        "active": null,
+        "terminal": {
+          "exit_code": 0
+        }
+      },
+      {
+        "partition": "full-8",
+        "called": 2561,
+        "closed": 2561,
+        "passed": 2561,
+        "active": null,
+        "terminal": {
+          "exit_code": 0
+        }
+      }
+    ],
+    "observed_failed_phases": [
+      {
+        "partition": "full-1",
+        "nodeid": "tests/test_runtime_cri_launch_owner.py::test_installed_client_to_published_original_owner_and_factory",
+        "phase": "call"
+      },
+      {
+        "partition": "full-6",
+        "nodeid": "tests/test_runtime_kubelet_routed.py::test_lost_whole_reply_latches_transport_preserves_original_execution_and_no_retry",
+        "phase": "call"
+      }
+    ],
+    "current_source_only": true,
+    "whole_success_claim": false
+  },
+  "actual_deployment_GPU_DB35_or_accounting_changes": false,
+  "new_implementation_or_default_tests": 0,
+  "first_release_complete": false,
+  "private_references": [
+    {
+      "path": "/tmp/gp707-control-trace.96WFonBU/.pytest_cache/.gitignore",
+      "bytes": 37,
+      "sha256": "3ed731b65d06150c138e2dadb0be0697550888a6b47eb8c45ecc9adba8b8e9bd"
+    },
+    {
+      "path": "/tmp/gp707-control-trace.96WFonBU/.pytest_cache/CACHEDIR.TAG",
+      "bytes": 191,
+      "sha256": "37dc88ef9a0abeddbe81053a6dd8fdfb13afb613045ea1eb4a5c815a74a3bde4"
+    },
+    {
+      "path": "/tmp/gp707-control-trace.96WFonBU/.pytest_cache/README.md",
+      "bytes": 302,
+      "sha256": "73fd6fccdd802c419a6b2d983d6c3173b7da97558ac4b589edec2dfe443db9ad"
+    },
+    {
+      "path": "/tmp/gp707-control-trace.96WFonBU/.pytest_cache/v/cache/nodeids",
+      "bytes": 218,
+      "sha256": "0a21eeaf31c06c95f7bd7d18b1a8853a48ee1dc112ce494910921ab17d57b755"
+    },
+    {
+      "path": "/tmp/gp707-control-trace.96WFonBU/collection-context/full-1/full-1-events.jsonl",
+      "bytes": 134,
+      "sha256": "8cb03f04d4d7b813fe6160a47dbdeb42f86121e0cb9aaf5ba82e91ba24dc3ca4"
+    },
+    {
+      "path": "/tmp/gp707-control-trace.96WFonBU/collection-context/full-1/full-1-progress.jsonl",
+      "bytes": 612,
+      "sha256": "b78bb15ee36ddea794f396c81987c4fa26cd349f0d4f8c2e78d41ddeb1ecac96"
+    },
+    {
+      "path": "/tmp/gp707-control-trace.96WFonBU/collection-context/full-1/full-1-reports.json",
+      "bytes": 831,
+      "sha256": "fdad61f690a47a38e638100ffdfaffdc2ee176f5beb4ddb7565926bfcf46b972"
+    },
+    {
+      "path": "/tmp/gp707-control-trace.96WFonBU/collection-context/full-1/observation.json",
+      "bytes": 339,
+      "sha256": "10c5f35fefa61104ef10eee0663fba593a1f0cf039bc29de3665f214b8161783"
+    },
+    {
+      "path": "/tmp/gp707-control-trace.96WFonBU/collection-context/full-1/result.json",
+      "bytes": 119,
+      "sha256": "08dba3d3c3cc1b9698c25d59f68403aa878bad8dc0749d77cdf515d44f84df23"
+    },
+    {
+      "path": "/tmp/gp707-control-trace.96WFonBU/collection-context/full-1/result.xml",
+      "bytes": 647,
+      "sha256": "1ae942a8d71130e8d927a497ccde89c49398b069dc3bcfb1baedcf6a66b63232"
+    },
+    {
+      "path": "/tmp/gp707-control-trace.96WFonBU/collection-context/full-1/started.json",
+      "bytes": 3965,
+      "sha256": "abae418f21513df1fe14dc5e2527b57fc6bd87d8b6b6a74b883efaf1067900c0"
+    },
+    {
+      "path": "/tmp/gp707-control-trace.96WFonBU/collection-context/full-1/stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/tmp/gp707-control-trace.96WFonBU/collection-context/full-1/stdout",
+      "bytes": 995,
+      "sha256": "14e2568e3555b9386a0f4664bd0675e07755de1de3f29564f4b994683d1c8586"
+    },
+    {
+      "path": "/tmp/gp707-control-trace.96WFonBU/collection-context/full-1/terminal.json",
+      "bytes": 20,
+      "sha256": "8f0c1c520d4343f54805dcdaa74287fb690f4d610186020a9343b1407654bdbd"
+    },
+    {
+      "path": "/tmp/gp707-control-trace.96WFonBU/collection-context/full-2/full-2-events.jsonl",
+      "bytes": 134,
+      "sha256": "8cb03f04d4d7b813fe6160a47dbdeb42f86121e0cb9aaf5ba82e91ba24dc3ca4"
+    },
+    {
+      "path": "/tmp/gp707-control-trace.96WFonBU/collection-context/full-2/full-2-progress.jsonl",
+      "bytes": 614,
+      "sha256": "2710d1b22638ce2c92dc2bc652ec1071a06f3dd7b97547f326728409914fc336"
+    },
+    {
+      "path": "/tmp/gp707-control-trace.96WFonBU/collection-context/full-2/full-2-reports.json",
+      "bytes": 833,
+      "sha256": "029ce0c115d015b154c95d08443e89f02e96810ae9c83688774f7d5915f6d872"
+    },
+    {
+      "path": "/tmp/gp707-control-trace.96WFonBU/collection-context/full-2/observation.json",
+      "bytes": 339,
+      "sha256": "52567505759d4a65b87481107847b02ec541169fd6a7d1eaa6f0ee8c06782e33"
+    },
+    {
+      "path": "/tmp/gp707-control-trace.96WFonBU/collection-context/full-2/result.json",
+      "bytes": 120,
+      "sha256": "94c86d8921ef3c5e8159fb3bb57f388a2cffb3063104c0d7fc689f9cad1b3a1f"
+    },
+    {
+      "path": "/tmp/gp707-control-trace.96WFonBU/collection-context/full-2/result.xml",
+      "bytes": 647,
+      "sha256": "7dcf4235dc0b5e0fa64464b02d4d8fa66d8601553b6c1ff05646fb97ef2d8042"
+    },
+    {
+      "path": "/tmp/gp707-control-trace.96WFonBU/collection-context/full-2/started.json",
+      "bytes": 92,
+      "sha256": "0bf18dc79dd89a6d44040ee4b268aa5893fd58d447b7b4c086de17551a61f165"
+    },
+    {
+      "path": "/tmp/gp707-control-trace.96WFonBU/collection-context/full-2/stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/tmp/gp707-control-trace.96WFonBU/collection-context/full-2/stdout",
+      "bytes": 993,
+      "sha256": "9b8e5957d0ceebab88baad0b51846b92eea3bafd351e6df935821f30fbf88c79"
+    },
+    {
+      "path": "/tmp/gp707-control-trace.96WFonBU/collection-context/full-2/terminal.json",
+      "bytes": 20,
+      "sha256": "8f0c1c520d4343f54805dcdaa74287fb690f4d610186020a9343b1407654bdbd"
+    },
+    {
+      "path": "/tmp/gp707-control-trace.96WFonBU/collection-context/result.json",
+      "bytes": 381,
+      "sha256": "83d3276034c7819b5d64b2007ecb7d2e04c90ef83f57ed052abe769a24f403e8"
+    },
+    {
+      "path": "/tmp/gp707-control-trace.96WFonBU/collection-context/source-after.json",
+      "bytes": 211693,
+      "sha256": "43849518b1f5e7ba70ae9bda051445c7d3193582d2bfa73868ea0d9f3f186bd1"
+    },
+    {
+      "path": "/tmp/gp707-control-trace.96WFonBU/collection-context/source-before.json",
+      "bytes": 211693,
+      "sha256": "43849518b1f5e7ba70ae9bda051445c7d3193582d2bfa73868ea0d9f3f186bd1"
+    },
+    {
+      "path": "/tmp/gp707-control-trace.96WFonBU/collection-context.py",
+      "bytes": 3567,
+      "sha256": "7f40eb404f95cca42f9eb21399e9b9abd53c637d5d1175d66f0efb4391bccfd0"
+    },
+    {
+      "path": "/tmp/gp707-control-trace.96WFonBU/full-1/attempt-00.json",
+      "bytes": 1600,
+      "sha256": "64d00790d32cc1288bc7a67522f70ca8f85cd9c364ae6398b081482f20e1b9ed"
+    },
+    {
+      "path": "/tmp/gp707-control-trace.96WFonBU/full-1/attempt-01.json",
+      "bytes": 1598,
+      "sha256": "44fc9973b0cb68cee5ac714836a7618fc4c69c4194f0c5d02a7f3c93567e330e"
+    },
+    {
+      "path": "/tmp/gp707-control-trace.96WFonBU/full-1/attempt-02.json",
+      "bytes": 1599,
+      "sha256": "ef77788ac3bd36100abcbf85f3507d4699de6d27d953814459c801825aac41b1"
+    },
+    {
+      "path": "/tmp/gp707-control-trace.96WFonBU/full-1/attempt-03.json",
+      "bytes": 1600,
+      "sha256": "9ee68795fbe5076f0df3125b383f9a4abbce16faa4db44e82aa0dde2428c932e"
+    },
+    {
+      "path": "/tmp/gp707-control-trace.96WFonBU/full-1/diagnostic.xml",
+      "bytes": 1283,
+      "sha256": "06ad7af6eba6b5efeec2bce8226ed5eee4b3c1aa7cd5df145fb092cdfd8cb880"
+    },
+    {
+      "path": "/tmp/gp707-control-trace.96WFonBU/full-1/full-1-events.jsonl",
+      "bytes": 324,
+      "sha256": "29d7a471bb63f2a199962cfef37ae0bb4f343c2a95d491cb5d24a1b988514ad7"
+    },
+    {
+      "path": "/tmp/gp707-control-trace.96WFonBU/full-1/full-1-progress.jsonl",
+      "bytes": 1819,
+      "sha256": "b3f85f50894d24098029560dfa9af9707a8db460127a80a74d2c1d647b235805"
+    },
+    {
+      "path": "/tmp/gp707-control-trace.96WFonBU/full-1/full-1-reports.json",
+      "bytes": 2150,
+      "sha256": "c55cc2388fb913956be59fd70ba3cf4514f872f30b155b1fdaae4ae141a4121e"
+    },
+    {
+      "path": "/tmp/gp707-control-trace.96WFonBU/full-1/native-0.log",
+      "bytes": 646,
+      "sha256": "54e323df03a86d8753552e17a696c3325d2c77c9c996c919d8eee0070c97fd27"
+    },
+    {
+      "path": "/tmp/gp707-control-trace.96WFonBU/full-1/native-1.log",
+      "bytes": 646,
+      "sha256": "50a178831d08a0638ee9a89c7fe8d75741ef6df572f0fc84f357472e78b4ee5b"
+    },
+    {
+      "path": "/tmp/gp707-control-trace.96WFonBU/full-1/native-2.log",
+      "bytes": 646,
+      "sha256": "4ce546736cce933a3cb29f41dec253fb3dc476cd82fe7b5d6abed3c4156f9bb0"
+    },
+    {
+      "path": "/tmp/gp707-control-trace.96WFonBU/full-1/native-3.log",
+      "bytes": 646,
+      "sha256": "4818bbf8b239162919dbac11ea481eda4991a43d17751fa950733181725ffab8"
+    },
+    {
+      "path": "/tmp/gp707-control-trace.96WFonBU/full-1/result.json",
+      "bytes": 253,
+      "sha256": "dfa9a9c7a6896b40d2d5683b33909b8caebff8b7ddaffcfcb448ee37f181c9b6"
+    },
+    {
+      "path": "/tmp/gp707-control-trace.96WFonBU/full-1/started.json",
+      "bytes": 61,
+      "sha256": "36ceaef9990e4598eeb7c2b2166be01128d1265fce3c63c6052c271223d3c428"
+    },
+    {
+      "path": "/tmp/gp707-control-trace.96WFonBU/full-1/stderr",
+      "bytes": 279,
+      "sha256": "fa509fcb3ff89add87a7b9922491bd3bc3b02a33f5b6a706b2617a6921409fc1"
+    },
+    {
+      "path": "/tmp/gp707-control-trace.96WFonBU/full-1/stdout",
+      "bytes": 99,
+      "sha256": "5de72b47b5ed1400f82dd247c83edf033b05ff53bd8da796f17961a05e5dfe26"
+    },
+    {
+      "path": "/tmp/gp707-control-trace.96WFonBU/full-1/terminal.json",
+      "bytes": 20,
+      "sha256": "8f0c1c520d4343f54805dcdaa74287fb690f4d610186020a9343b1407654bdbd"
+    },
+    {
+      "path": "/tmp/gp707-control-trace.96WFonBU/full-2/attempt-00.json",
+      "bytes": 1601,
+      "sha256": "e8f745945ab15e221ab4fa10fd4e5c694065d7281342984fb026d0b72d6d50b8"
+    },
+    {
+      "path": "/tmp/gp707-control-trace.96WFonBU/full-2/attempt-01.json",
+      "bytes": 1601,
+      "sha256": "af55b40e77e31177fc158520e6d7a87c3efde58ec4c56880e15b30ea75028f06"
+    },
+    {
+      "path": "/tmp/gp707-control-trace.96WFonBU/full-2/attempt-02.json",
+      "bytes": 1600,
+      "sha256": "bd8e6a8e81b3ab0c7aaac6b5f241721d644cedd403dc291199304e3d8f0c283c"
+    },
+    {
+      "path": "/tmp/gp707-control-trace.96WFonBU/full-2/attempt-03.json",
+      "bytes": 1601,
+      "sha256": "71819a3dd61fc058a32070103cfb223da1f5eac6f4929058dfa12fcd41bb5080"
+    },
+    {
+      "path": "/tmp/gp707-control-trace.96WFonBU/full-2/diagnostic.xml",
+      "bytes": 1283,
+      "sha256": "0e19a7c0d92099e10f18ca18cf68e23c34c08cd5ad742674690ca81a3fecaece"
+    },
+    {
+      "path": "/tmp/gp707-control-trace.96WFonBU/full-2/full-2-events.jsonl",
+      "bytes": 324,
+      "sha256": "29d7a471bb63f2a199962cfef37ae0bb4f343c2a95d491cb5d24a1b988514ad7"
+    },
+    {
+      "path": "/tmp/gp707-control-trace.96WFonBU/full-2/full-2-progress.jsonl",
+      "bytes": 1816,
+      "sha256": "2b542b2377f3bd025ae592a831985c726049e0518aae145f7284892969158933"
+    },
+    {
+      "path": "/tmp/gp707-control-trace.96WFonBU/full-2/full-2-reports.json",
+      "bytes": 2147,
+      "sha256": "4beb71d3f36d05acc53047b7b2a3fe65dcdd0382c315de74b84cb4094290f428"
+    },
+    {
+      "path": "/tmp/gp707-control-trace.96WFonBU/full-2/native-0.log",
+      "bytes": 646,
+      "sha256": "4dede4e9a289de4dfa4d462c392db7abecd30d06e14d12807b51a00ca981b5db"
+    },
+    {
+      "path": "/tmp/gp707-control-trace.96WFonBU/full-2/native-1.log",
+      "bytes": 646,
+      "sha256": "8d49475066a7941b4f91d62f4943435ba24113a22081bfe0a7a06a0b7c2ba1ea"
+    },
+    {
+      "path": "/tmp/gp707-control-trace.96WFonBU/full-2/native-2.log",
+      "bytes": 646,
+      "sha256": "6032109ed6cd8545446bb94a9addc9dfe6bbe4db2190c87d92ba8e2c09105545"
+    },
+    {
+      "path": "/tmp/gp707-control-trace.96WFonBU/full-2/native-3.log",
+      "bytes": 646,
+      "sha256": "dbe423687b6dfda732eab62833bc4aede21862166ee608e7be6c2a50d0c3925d"
+    },
+    {
+      "path": "/tmp/gp707-control-trace.96WFonBU/full-2/result.json",
+      "bytes": 253,
+      "sha256": "82ba734c70c448da301c215df14abb30de330147b143c4b826f905cd558cc077"
+    },
+    {
+      "path": "/tmp/gp707-control-trace.96WFonBU/full-2/started.json",
+      "bytes": 61,
+      "sha256": "e1ac6ca76e425c5200c0bf1da61acb83a3f15c0c7cd6ffb1103a2f87384f5134"
+    },
+    {
+      "path": "/tmp/gp707-control-trace.96WFonBU/full-2/stderr",
+      "bytes": 279,
+      "sha256": "fa509fcb3ff89add87a7b9922491bd3bc3b02a33f5b6a706b2617a6921409fc1"
+    },
+    {
+      "path": "/tmp/gp707-control-trace.96WFonBU/full-2/stdout",
+      "bytes": 99,
+      "sha256": "28c4f8e050d0595227b034582aa76938a4ccf951307d840d24438ef0fb2806e9"
+    },
+    {
+      "path": "/tmp/gp707-control-trace.96WFonBU/full-2/terminal.json",
+      "bytes": 20,
+      "sha256": "8f0c1c520d4343f54805dcdaa74287fb690f4d610186020a9343b1407654bdbd"
+    },
+    {
+      "path": "/tmp/gp707-control-trace.96WFonBU/full-3/attempt-00.json",
+      "bytes": 1601,
+      "sha256": "46b4014f471dd33ce2eb5535478c728f64e80bb641806b897fff76c6417f3b0f"
+    },
+    {
+      "path": "/tmp/gp707-control-trace.96WFonBU/full-3/attempt-01.json",
+      "bytes": 1599,
+      "sha256": "181e2696121151b884f3d3845766194995ecae530c2b70c09946e79f7749abbf"
+    },
+    {
+      "path": "/tmp/gp707-control-trace.96WFonBU/full-3/attempt-02.json",
+      "bytes": 1601,
+      "sha256": "0e4f1c73cd5cc0785e75f4e010cb4bd969d1b0145b9581b995eaff563f79b9da"
+    },
+    {
+      "path": "/tmp/gp707-control-trace.96WFonBU/full-3/attempt-03.json",
+      "bytes": 1601,
+      "sha256": "e4de9e8c80746e5ce48eb91943eee2e0bcb79fa9b2651d17703523e6564ade36"
+    },
+    {
+      "path": "/tmp/gp707-control-trace.96WFonBU/full-3/diagnostic.xml",
+      "bytes": 1283,
+      "sha256": "b4a72471c5a4f17234b646e15976ae5206753dcf6abf054dc05bf10d330792a8"
+    },
+    {
+      "path": "/tmp/gp707-control-trace.96WFonBU/full-3/full-3-events.jsonl",
+      "bytes": 324,
+      "sha256": "29d7a471bb63f2a199962cfef37ae0bb4f343c2a95d491cb5d24a1b988514ad7"
+    },
+    {
+      "path": "/tmp/gp707-control-trace.96WFonBU/full-3/full-3-progress.jsonl",
+      "bytes": 1817,
+      "sha256": "b1d027282bffd95221f968f4aff62f5feab1f32783cc7e12bc5925a22e32b5f6"
+    },
+    {
+      "path": "/tmp/gp707-control-trace.96WFonBU/full-3/full-3-reports.json",
+      "bytes": 2148,
+      "sha256": "4e4147f6cc0f606800fb530c734fbc8c13112b7a9d9380a2f8b7e7743095858b"
+    },
+    {
+      "path": "/tmp/gp707-control-trace.96WFonBU/full-3/native-0.log",
+      "bytes": 646,
+      "sha256": "4f2464a7ccb1e25eaf595e774d074ae97ea155043d1222eb40c9d6b5a5603595"
+    },
+    {
+      "path": "/tmp/gp707-control-trace.96WFonBU/full-3/native-1.log",
+      "bytes": 646,
+      "sha256": "e87e4a3617eb2589e42e00f0218f0747a72ea397b24759b66cf2b45656850d16"
+    },
+    {
+      "path": "/tmp/gp707-control-trace.96WFonBU/full-3/native-2.log",
+      "bytes": 646,
+      "sha256": "7831c83ff4ce9925fa6267f37c74ac77ae3cb97c80564b57691d65fce00dfd2d"
+    },
+    {
+      "path": "/tmp/gp707-control-trace.96WFonBU/full-3/native-3.log",
+      "bytes": 646,
+      "sha256": "edcaec286a8b0bf23cc7c455185279f3bd2526e5061ee9c448043db686cd5452"
+    },
+    {
+      "path": "/tmp/gp707-control-trace.96WFonBU/full-3/result.json",
+      "bytes": 253,
+      "sha256": "bde561dcc5d8c50cd163354ed6b1aee864dbf1f7cbfb9fd96e7c26aaf1d5a5b8"
+    },
+    {
+      "path": "/tmp/gp707-control-trace.96WFonBU/full-3/started.json",
+      "bytes": 61,
+      "sha256": "3e87d3f1a25980fc7feb272fbcac4e7b6d2ebab13076ee007d9fe986fa000ebc"
+    },
+    {
+      "path": "/tmp/gp707-control-trace.96WFonBU/full-3/stderr",
+      "bytes": 279,
+      "sha256": "fa509fcb3ff89add87a7b9922491bd3bc3b02a33f5b6a706b2617a6921409fc1"
+    },
+    {
+      "path": "/tmp/gp707-control-trace.96WFonBU/full-3/stdout",
+      "bytes": 99,
+      "sha256": "dc0468cfff8b809f58fe15eeded150fa15dce63ca44310dc7d3d10529f5bc5ad"
+    },
+    {
+      "path": "/tmp/gp707-control-trace.96WFonBU/full-3/terminal.json",
+      "bytes": 20,
+      "sha256": "8f0c1c520d4343f54805dcdaa74287fb690f4d610186020a9343b1407654bdbd"
+    },
+    {
+      "path": "/tmp/gp707-control-trace.96WFonBU/full-4/attempt-00.json",
+      "bytes": 1600,
+      "sha256": "e4b8075f76a53fb050676d8ab1c0b6ae1920cb80ab1399871dcde97449704db1"
+    },
+    {
+      "path": "/tmp/gp707-control-trace.96WFonBU/full-4/attempt-01.json",
+      "bytes": 1599,
+      "sha256": "c5b24b767ceb3f20e72ee688cb2305747250735e0aa63e15e86a4d88062ecd88"
+    },
+    {
+      "path": "/tmp/gp707-control-trace.96WFonBU/full-4/attempt-02.json",
+      "bytes": 1599,
+      "sha256": "f8cc1ced1b36018426e1b99eb192fa2d86beda2ee934e35b80fcc2201fd4e159"
+    },
+    {
+      "path": "/tmp/gp707-control-trace.96WFonBU/full-4/attempt-03.json",
+      "bytes": 1599,
+      "sha256": "2b75ec2e1ffd70a6ff32adca53a913dae3723efd5fa2153a0c9eb700a54a4f98"
+    },
+    {
+      "path": "/tmp/gp707-control-trace.96WFonBU/full-4/diagnostic.xml",
+      "bytes": 1284,
+      "sha256": "5cc408903d4562e2c0fb5852f1563a54bb1a07f34b3e0554e8bf3314f9a9589e"
+    },
+    {
+      "path": "/tmp/gp707-control-trace.96WFonBU/full-4/full-4-events.jsonl",
+      "bytes": 324,
+      "sha256": "29d7a471bb63f2a199962cfef37ae0bb4f343c2a95d491cb5d24a1b988514ad7"
+    },
+    {
+      "path": "/tmp/gp707-control-trace.96WFonBU/full-4/full-4-progress.jsonl",
+      "bytes": 1818,
+      "sha256": "8adddbb5e1941f317c51ef5cca14cd53bc8171aa3288466fc27e6c37af5a0ee1"
+    },
+    {
+      "path": "/tmp/gp707-control-trace.96WFonBU/full-4/full-4-reports.json",
+      "bytes": 2149,
+      "sha256": "ce5ea6222fed54132fad01bf8aa44a48cd60d40634d80242299661ec31701774"
+    },
+    {
+      "path": "/tmp/gp707-control-trace.96WFonBU/full-4/native-0.log",
+      "bytes": 646,
+      "sha256": "9e175751d08a1d4411224774322820904447e4d12623509e8ca7bbad9edb4465"
+    },
+    {
+      "path": "/tmp/gp707-control-trace.96WFonBU/full-4/native-1.log",
+      "bytes": 646,
+      "sha256": "0af9fa9a5e7f273a2233a8a0ab04a17ce6333c9c2107de0ccf543bbe593b6414"
+    },
+    {
+      "path": "/tmp/gp707-control-trace.96WFonBU/full-4/native-2.log",
+      "bytes": 646,
+      "sha256": "86b5efde638f9a11d6e1dbbd3082962239f02b4485c787a2e3d96fbd6e625fe4"
+    },
+    {
+      "path": "/tmp/gp707-control-trace.96WFonBU/full-4/native-3.log",
+      "bytes": 646,
+      "sha256": "f118e553ee5da22ce97fbb809bc451b2dbb9f76994b7eda4eb0d7d72bad86bbc"
+    },
+    {
+      "path": "/tmp/gp707-control-trace.96WFonBU/full-4/result.json",
+      "bytes": 253,
+      "sha256": "9bdd9a705b616490cce9bc632afe987b64428df1dd023e24515a7971254d4fb1"
+    },
+    {
+      "path": "/tmp/gp707-control-trace.96WFonBU/full-4/started.json",
+      "bytes": 61,
+      "sha256": "98bdaa73eaaf4d600d9c40ad77f648ba7f44d1ad11ca5bb6088e2e965be57156"
+    },
+    {
+      "path": "/tmp/gp707-control-trace.96WFonBU/full-4/stderr",
+      "bytes": 279,
+      "sha256": "fa509fcb3ff89add87a7b9922491bd3bc3b02a33f5b6a706b2617a6921409fc1"
+    },
+    {
+      "path": "/tmp/gp707-control-trace.96WFonBU/full-4/stdout",
+      "bytes": 99,
+      "sha256": "2bf681ddd779ae62e2f6708662fbfaeea8e0736ee7e270b264525008925fb6f0"
+    },
+    {
+      "path": "/tmp/gp707-control-trace.96WFonBU/full-4/terminal.json",
+      "bytes": 20,
+      "sha256": "8f0c1c520d4343f54805dcdaa74287fb690f4d610186020a9343b1407654bdbd"
+    },
+    {
+      "path": "/tmp/gp707-control-trace.96WFonBU/gp707_context-stage1.py",
+      "bytes": 984,
+      "sha256": "87843abb13c0ba96ebcf91790eea1e698229f0f790892b446210427c0e5ba6ff"
+    },
+    {
+      "path": "/tmp/gp707-control-trace.96WFonBU/gp707_context.py",
+      "bytes": 2599,
+      "sha256": "a5f3c48a18968964f6e298ceb6a39866e4f05bb1338438e0f8752d3eb3df24a4"
+    },
+    {
+      "path": "/tmp/gp707-control-trace.96WFonBU/native/cmd/containerd-shim-gpu-platform-v1/main.go",
+      "bytes": 1351,
+      "sha256": "64977ec52f6aec59f1a6b52ed155c74d790a585fba723749dd371a3e6779749a"
+    },
+    {
+      "path": "/tmp/gp707-control-trace.96WFonBU/native/cmd/containerd-shim-gpu-platform-v1/main_test.go",
+      "bytes": 1581,
+      "sha256": "588feb77069ca91bac697820061f42365029750de7bfdbcf972434b003181cc2"
+    },
+    {
+      "path": "/tmp/gp707-control-trace.96WFonBU/native/creatorport/custody_linux.go",
+      "bytes": 7478,
+      "sha256": "71fbd436016f9699ea3dc90629b321b3a2c9def50270ec3e1048c9832966a3eb"
+    },
+    {
+      "path": "/tmp/gp707-control-trace.96WFonBU/native/creatorport/custody_linux_test.go",
+      "bytes": 11495,
+      "sha256": "31b689da06a1e4e0c445be8e384620620a4d7829553c33c122ef4a93f0a99efb"
+    },
+    {
+      "path": "/tmp/gp707-control-trace.96WFonBU/native/crihook/control.go",
+      "bytes": 4950,
+      "sha256": "3f4b24b8d3f1bfb0df109e47dc70526e75aac17050f0a8a68ef1ecf1841d4158"
+    },
+    {
+      "path": "/tmp/gp707-control-trace.96WFonBU/native/crihook/control_test.go",
+      "bytes": 4177,
+      "sha256": "57e54d84fb96bc84a3a2c46db18aa3d4e930b1fafd70419bc815c3350d01c080"
+    },
+    {
+      "path": "/tmp/gp707-control-trace.96WFonBU/native/crihook/group.go",
+      "bytes": 3259,
+      "sha256": "487fdca0780523a56d0576b2ff47d574fe9f82fc90e70a8bb144e776d5353cec"
+    },
+    {
+      "path": "/tmp/gp707-control-trace.96WFonBU/native/crihook/group_concurrency_test.go",
+      "bytes": 2450,
+      "sha256": "8b3aedca0ad93568dffbe0feaff7101a4ff210498e32869ba1ccb49825e82b8a"
+    },
+    {
+      "path": "/tmp/gp707-control-trace.96WFonBU/native/crihook/group_test.go",
+      "bytes": 5016,
+      "sha256": "85b062d3bc6dd1ae92f703e25def8623019b321ecc7110c410c26efc4f91429d"
+    },
+    {
+      "path": "/tmp/gp707-control-trace.96WFonBU/native/crihook/launch.go",
+      "bytes": 2639,
+      "sha256": "7ede3e14dec0636712229ab3933829809342bfcc2d6034a4b701d93667403d39"
+    },
+    {
+      "path": "/tmp/gp707-control-trace.96WFonBU/native/crihook/launch_test.go",
+      "bytes": 3884,
+      "sha256": "21fb84eddcea152943a033cfb409df4be0c25dbc3a8d6919b4a46cee892f3a04"
+    },
+    {
+      "path": "/tmp/gp707-control-trace.96WFonBU/native/crihook/message.go",
+      "bytes": 3364,
+      "sha256": "bb7d5c43df6c99963fe682f3ede802ff4871135e4ad5b064d210c8580d86b88d"
+    },
+    {
+      "path": "/tmp/gp707-control-trace.96WFonBU/native/crihook/message_test.go",
+      "bytes": 4204,
+      "sha256": "e47bab520cdf98f610f9c9c6ad6043350087b918dd7917ef6bff58847374b4aa"
+    },
+    {
+      "path": "/tmp/gp707-control-trace.96WFonBU/native/crihook/native.go",
+      "bytes": 2706,
+      "sha256": "eb3fa8c935fd2ae9d38456edcd3a912c30ce7ce8e21df075c2154e90257c16ec"
+    },
+    {
+      "path": "/tmp/gp707-control-trace.96WFonBU/native/crihook/native_test.go",
+      "bytes": 6776,
+      "sha256": "d138fbb22d6896ea0ffabf9c9145bf7c3ec0b225a0fd5320e65c2b685a500472"
+    },
+    {
+      "path": "/tmp/gp707-control-trace.96WFonBU/native/crihook/original_create.go",
+      "bytes": 5417,
+      "sha256": "5657225fe56d90567ffaa0e83d842c3a7b6b0e9e7f259bf5503d1f65122df9c7"
+    },
+    {
+      "path": "/tmp/gp707-control-trace.96WFonBU/native/crihook/original_create_test.go",
+      "bytes": 10679,
+      "sha256": "d60c929d57edba82f93e0ccdcf62b4f7734801ca48fcb3e15eda5217939eefa3"
+    },
+    {
+      "path": "/tmp/gp707-control-trace.96WFonBU/native/crihook/precreate.go",
+      "bytes": 4684,
+      "sha256": "9e9aeff48e26f437d54a4bfc56a96b0440015e19cda50bbc67db98b4b74621d1"
+    },
+    {
+      "path": "/tmp/gp707-control-trace.96WFonBU/native/crihook/precreate_test.go",
+      "bytes": 10537,
+      "sha256": "49d3b7daddd9beac439b3c1276830ad5b860a8ada43972b7e989d0107ff027b3"
+    },
+    {
+      "path": "/tmp/gp707-control-trace.96WFonBU/native/daemonport/build.mod",
+      "bytes": 2091,
+      "sha256": "2571a4a57c1aedebbdc5b2bed525e40eb785137400a2759e3710441de3f1fe23"
+    },
+    {
+      "path": "/tmp/gp707-control-trace.96WFonBU/native/daemonport/build.sum",
+      "bytes": 39372,
+      "sha256": "e2915da1f9079751d4db7660d3365dbe02b0fc1d9afbc6a9e3c1ac54fffeb755"
+    },
+    {
+      "path": "/tmp/gp707-control-trace.96WFonBU/native/daemonport/endpoint.go",
+      "bytes": 3067,
+      "sha256": "7c9f26687899f8c6120af38f1e59cfc42a15808467613e831fc83fa7c66e143a"
+    },
+    {
+      "path": "/tmp/gp707-control-trace.96WFonBU/native/daemonport/local_linux.go",
+      "bytes": 8204,
+      "sha256": "0c19283fc165fce86b2bb799e36a36665e7a4344b6f3f6f762b484c89e6dee0c"
+    },
+    {
+      "path": "/tmp/gp707-control-trace.96WFonBU/native/daemonport/local_linux_test.go",
+      "bytes": 9889,
+      "sha256": "763c55c8f6b3480cb827133faccfbd123a079cf8523c063a233dbcabb97e6b14"
+    },
+    {
+      "path": "/tmp/gp707-control-trace.96WFonBU/native/daemonport/local_sandbox_kernel_test.go",
+      "bytes": 6963,
+      "sha256": "8aeb25a1d9567195adf4c5a5df9ebd75373d724c2831303a5039374a3e8c059c"
+    },
+    {
+      "path": "/tmp/gp707-control-trace.96WFonBU/native/daemonport/member.go",
+      "bytes": 6432,
+      "sha256": "255172b77d7f440d8035da9caace186a51200ac213bbe2a3f66bfcc6a31f8c45"
+    },
+    {
+      "path": "/tmp/gp707-control-trace.96WFonBU/native/daemonport/member_test.go",
+      "bytes": 4785,
+      "sha256": "5a6ac87d3a06bd8e1c1c3c4e785722d0ddcef196878a05b15a407b22dad7fe7d"
+    },
+    {
+      "path": "/tmp/gp707-control-trace.96WFonBU/native/daemonport/original_member.go",
+      "bytes": 2538,
+      "sha256": "e8e8916ba2aa38fa3280362e415cf48048b1faed780ce169f86153fcf21e2eef"
+    },
+    {
+      "path": "/tmp/gp707-control-trace.96WFonBU/native/daemonport/original_member_test.go",
+      "bytes": 5676,
+      "sha256": "627e234cd0070c8929d03e5a1ce04923cef12f6af332f47ce9e42353a97fad7b"
+    },
+    {
+      "path": "/tmp/gp707-control-trace.96WFonBU/native/daemonport/sandbox_member.go",
+      "bytes": 6023,
+      "sha256": "8da46dd2e52d6f5dc7016ba4d287c61eb70da63c2bb156242fc0c541abe51c33"
+    },
+    {
+      "path": "/tmp/gp707-control-trace.96WFonBU/native/daemonport/sandbox_member_test.go",
+      "bytes": 4710,
+      "sha256": "9ad2684d2c6b5717bad17771fe4e8a33bd14b3aec191296b379e7ed15893eb83"
+    },
+    {
+      "path": "/tmp/gp707-control-trace.96WFonBU/native/daemonport/source.go",
+      "bytes": 5604,
+      "sha256": "af0ec3a451540d1f12952a16022b4df5e2ef761527100003c496fb5247ab202c"
+    },
+    {
+      "path": "/tmp/gp707-control-trace.96WFonBU/native/daemonport/source_test.go",
+      "bytes": 8348,
+      "sha256": "cc2a124a2c10478004146ac1cdd6fb6039dbbd83ff23f07eeb35faec14b54447"
+    },
+    {
+      "path": "/tmp/gp707-control-trace.96WFonBU/native/go.mod",
+      "bytes": 2016,
+      "sha256": "b63b92a7ab28355e3cc531859ab61179991d05c6ad8b701c4188e86b83a8ed74"
+    },
+    {
+      "path": "/tmp/gp707-control-trace.96WFonBU/native/go.sum",
+      "bytes": 22106,
+      "sha256": "13000bbc301793d71a9d6f318e926728557f135b0e74cd7b0d74338567118ed2"
+    },
+    {
+      "path": "/tmp/gp707-control-trace.96WFonBU/native/installed/client_linux.go",
+      "bytes": 7352,
+      "sha256": "8fb7ed5845853c9fc6947c7e16724194e9e1db341eec58ea4da59d222235dfb2"
+    },
+    {
+      "path": "/tmp/gp707-control-trace.96WFonBU/native/installed/client_linux_test.go",
+      "bytes": 14577,
+      "sha256": "163744b35660d2218b9a0de7c8a8f625a80cb4ed5efef0c76bdc83cb62909401"
+    },
+    {
+      "path": "/tmp/gp707-control-trace.96WFonBU/native/installed/enrollment_linux_test.go",
+      "bytes": 3742,
+      "sha256": "7fa9c0e729acbad10c14a5953002fb2a3304e6234086a7ced589c9c1ecddf9c3"
+    },
+    {
+      "path": "/tmp/gp707-control-trace.96WFonBU/native/installed/record_linux.go",
+      "bytes": 10680,
+      "sha256": "77e05464e6078a12e3efcd6e47026dbaafd5bc68d96d59c187d9cdc3511e70f4"
+    },
+    {
+      "path": "/tmp/gp707-control-trace.96WFonBU/native/installed/sandbox_record_linux_test.go",
+      "bytes": 2491,
+      "sha256": "e4d3c9f7370941518df237b64f625c11303ffde5947121cf976fffb867e5be85"
+    },
+    {
+      "path": "/tmp/gp707-control-trace.96WFonBU/native/installed/transport_linux.go",
+      "bytes": 2946,
+      "sha256": "6fd2ef0961b953e758e5b761a4edacfa7b2cb9dd7c81738aab18abdcba11c22c"
+    },
+    {
+      "path": "/tmp/gp707-control-trace.96WFonBU/native/installed/transport_linux_test.go",
+      "bytes": 1765,
+      "sha256": "93d4aad03c62f30acaf56470a39d46f8d19c5b8507e711f19cd44e36849bd25e"
+    },
+    {
+      "path": "/tmp/gp707-control-trace.96WFonBU/native/internal/controlfixture/main.go",
+      "bytes": 13446,
+      "sha256": "84b3e9e6da76225d8cd32274aede9ddbcec2fec4b35c30477149af58e99543ee"
+    },
+    {
+      "path": "/tmp/gp707-control-trace.96WFonBU/native/internal/kubeletbridge/events.go",
+      "bytes": 6100,
+      "sha256": "4348782b498ca5b65012637156721cb259e20eb82d9cdcfecf1d2d223b731783"
+    },
+    {
+      "path": "/tmp/gp707-control-trace.96WFonBU/native/internal/kubeletbridge/events_test.go",
+      "bytes": 2812,
+      "sha256": "6ed4f1104bd5dee2be5ae9792acc28ebd2998da4822a7f905380630e4b6ecd94"
+    },
+    {
+      "path": "/tmp/gp707-control-trace.96WFonBU/native/internal/kubeletbridge/main.go",
+      "bytes": 10142,
+      "sha256": "2662dbdd1dc2e84804d2b3c36ac698243e84719d80a75bedf3f3066a8c16c31b"
+    },
+    {
+      "path": "/tmp/gp707-control-trace.96WFonBU/native/internal/kubeletbridge/main_test.go",
+      "bytes": 2392,
+      "sha256": "055d720a60b277de3caf48e6e1b4b165e4f9296ffc05e97456d6e7503ecc3f73"
+    },
+    {
+      "path": "/tmp/gp707-control-trace.96WFonBU/native/internal/kubeletbridge/primary_relay.go",
+      "bytes": 8981,
+      "sha256": "6c0f28c10eacf5a1fb5e9f8a8ab39c0ba21cfb08a3f61472427e16db34326269"
+    },
+    {
+      "path": "/tmp/gp707-control-trace.96WFonBU/native/internal/kubeletbridge/primary_relay_test.go",
+      "bytes": 17693,
+      "sha256": "2907eeafab59dd430b56e5e52907a247cd7087e352e626c3c609b571609b8f9a"
+    },
+    {
+      "path": "/tmp/gp707-control-trace.96WFonBU/native/internal/kubeletbridge/routed.go",
+      "bytes": 9860,
+      "sha256": "5cabd6afbb50a471bc124e0bc5c4370fc7b7abe58c1d90e19c5dd96c4e74827b"
+    },
+    {
+      "path": "/tmp/gp707-control-trace.96WFonBU/native/internal/kubeletbridge/routed_test.go",
+      "bytes": 6783,
+      "sha256": "24a9b177f33aaece994146e193bbd0ca1b0abe9fa7fd1fda99197d9bf10f94f1"
+    },
+    {
+      "path": "/tmp/gp707-control-trace.96WFonBU/native/ociproducer/build.mod",
+      "bytes": 3199,
+      "sha256": "a42f08f5a86ed9f9c5031fc22808696cbe54a5f4c2966c16adf32f6213619d55"
+    },
+    {
+      "path": "/tmp/gp707-control-trace.96WFonBU/native/ociproducer/build.sum",
+      "bytes": 25509,
+      "sha256": "1c60c75b5cdd9e4ae525cf80d4c6f36f98d56ddaf678b184870c6ed91be6e3ef"
+    },
+    {
+      "path": "/tmp/gp707-control-trace.96WFonBU/native/ociproducer/installed.go",
+      "bytes": 4752,
+      "sha256": "52c1537a82446f402d349a512667d5c9a0b0dc0321cfc02afbfd1c9827ae0093"
+    },
+    {
+      "path": "/tmp/gp707-control-trace.96WFonBU/native/ociproducer/installed_test.go",
+      "bytes": 2498,
+      "sha256": "11bc00cb5419c6ed4389a12f378060b9831f2ca6c4bcedc301785214593fd07d"
+    },
+    {
+      "path": "/tmp/gp707-control-trace.96WFonBU/native/ociproducer/internal/transportfixture/main.go",
+      "bytes": 3637,
+      "sha256": "204926fdbb8cbd9635f8991174dc3c4694f9da601323cd022a8f57cac6b0b5fc"
+    },
+    {
+      "path": "/tmp/gp707-control-trace.96WFonBU/native/ociproducer/original_image.go",
+      "bytes": 2030,
+      "sha256": "3657ff5294c96b6f1f6f3fe10f704cc2555991c5abfb66a4079b44eee4a9a3c0"
+    },
+    {
+      "path": "/tmp/gp707-control-trace.96WFonBU/native/ociproducer/original_image_test.go",
+      "bytes": 1372,
+      "sha256": "2c0d5fd2e3a35a8730cc0e7fdcaa10a82529b29cf5dc484004bfcd3955a0c7bf"
+    },
+    {
+      "path": "/tmp/gp707-control-trace.96WFonBU/native/ociproducer/original_network.go",
+      "bytes": 6149,
+      "sha256": "22575b17c42bb42017af319c455320cd289524bcbe38faa5dd0a6eb63b1cc8c6"
+    },
+    {
+      "path": "/tmp/gp707-control-trace.96WFonBU/native/ociproducer/original_network_test.go",
+      "bytes": 4485,
+      "sha256": "61d602f2a26b887e33a2c3dd73152c2cf603932c2a570d754a2c3fcb00f324ad"
+    },
+    {
+      "path": "/tmp/gp707-control-trace.96WFonBU/native/ociproducer/original_user.go",
+      "bytes": 2958,
+      "sha256": "e819e0663fdcef61c20a4b610fd7c8ef30695ca3eb17713235ad1d67f4d7d2b2"
+    },
+    {
+      "path": "/tmp/gp707-control-trace.96WFonBU/native/ociproducer/original_user_test.go",
+      "bytes": 2841,
+      "sha256": "b4ea30a52eb5bccfce8b53dfef450290c57b5e41bcb6f4269abb5d79590ef614"
+    },
+    {
+      "path": "/tmp/gp707-control-trace.96WFonBU/native/ociproducer/sandbox.go",
+      "bytes": 3013,
+      "sha256": "b1c658a83dccf068906f44b2d99a486947a6c3bee00a7bf7ad1a38af1edc80f9"
+    },
+    {
+      "path": "/tmp/gp707-control-trace.96WFonBU/native/ociproducer/sandbox_test.go",
+      "bytes": 10402,
+      "sha256": "fe21388c46688805edc1dde5f31cc33ddf9f05a8ba345fa7e9c189eb79122747"
+    },
+    {
+      "path": "/tmp/gp707-control-trace.96WFonBU/native/ociproducer/transport.go",
+      "bytes": 5314,
+      "sha256": "652c9c1f3a8906f37d41087841b07621efe398ba206b07e5b8c4313f04929fcc"
+    },
+    {
+      "path": "/tmp/gp707-control-trace.96WFonBU/native/ociproducer/transport_test.go",
+      "bytes": 2345,
+      "sha256": "9e2f186b4725fcb8cca4fca03c63300b75b3a880a354d816ca18a7399e0e1f3d"
+    },
+    {
+      "path": "/tmp/gp707-control-trace.96WFonBU/native/scopedshim/group.go",
+      "bytes": 2091,
+      "sha256": "506fc1d2fb3aa4e6604c568e0f33ac6fd81bd2a7a68721c1574f4af22a1bf417"
+    },
+    {
+      "path": "/tmp/gp707-control-trace.96WFonBU/native/scopedshim/group_test.go",
+      "bytes": 1945,
+      "sha256": "cf2d9a3d886e6d08991f3ee44fece60d109b88de212792e1cce7a95c04e9446a"
+    },
+    {
+      "path": "/tmp/gp707-control-trace.96WFonBU/native/scopedshim/plugin.go",
+      "bytes": 3061,
+      "sha256": "c7986158c338b49ac2728c9541fcb3652c25557834c3eea05f36747b9bae8cf5"
+    },
+    {
+      "path": "/tmp/gp707-control-trace.96WFonBU/native/scopedshim/plugin_test.go",
+      "bytes": 3201,
+      "sha256": "721368ec97e00cb61349ce2913802acb984d6990468d3b33741baeacbf4d3cd4"
+    },
+    {
+      "path": "/tmp/gp707-control-trace.96WFonBU/native-diagnostic-source.json",
+      "bytes": 7512,
+      "sha256": "3982f3b90829041d7297556b528a3c0c5281c1b4d4354c832168f6615cf72264"
+    },
+    {
+      "path": "/tmp/gp707-control-trace.96WFonBU/order-context/full-1/full-1-events.jsonl",
+      "bytes": 5543,
+      "sha256": "3f0f380baf610f16c1a89b2e175413e9367063864f535ec4ac2fd0665e069405"
+    },
+    {
+      "path": "/tmp/gp707-control-trace.96WFonBU/order-context/full-1/full-1-progress.jsonl",
+      "bytes": 25711,
+      "sha256": "0d17140a950b284600e39e1e77c66341422150099922ed63980cf8c478158fe1"
+    },
+    {
+      "path": "/tmp/gp707-control-trace.96WFonBU/order-context/full-1/full-1-reports.json",
+      "bytes": 30273,
+      "sha256": "cb7422d741cb61a7d4fa789b6e92861096b539a4c6c25aca6407758a7241c3c0"
+    },
+    {
+      "path": "/tmp/gp707-control-trace.96WFonBU/order-context/full-1/observation.json",
+      "bytes": 576,
+      "sha256": "1786fd42d25bab0832287733d196c7f25a89cf05ad0c57ebfbbfa12d13d4310c"
+    },
+    {
+      "path": "/tmp/gp707-control-trace.96WFonBU/order-context/full-1/result.json",
+      "bytes": 128,
+      "sha256": "623ec0e7dbe637688d57da391ca1d17c2d37d7d00bcd667332809badc531704b"
+    },
+    {
+      "path": "/tmp/gp707-control-trace.96WFonBU/order-context/full-1/result.xml",
+      "bytes": 16045,
+      "sha256": "686bd0527d449fc423703e0230ad1fa18716466598c96cbaa2c799a1e8881be0"
+    },
+    {
+      "path": "/tmp/gp707-control-trace.96WFonBU/order-context/full-1/started.json",
+      "bytes": 131,
+      "sha256": "cf7682b805a3338aa978316a58aaccec4e080168ec31854524d9b910a8d2194b"
+    },
+    {
+      "path": "/tmp/gp707-control-trace.96WFonBU/order-context/full-1/stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/tmp/gp707-control-trace.96WFonBU/order-context/full-1/stdout",
+      "bytes": 979,
+      "sha256": "3ef4fc132ebcb845f20c26c57abf38fef99cab1cef15d9d93090243ae953a70e"
+    },
+    {
+      "path": "/tmp/gp707-control-trace.96WFonBU/order-context/full-1/terminal.json",
+      "bytes": 20,
+      "sha256": "8f0c1c520d4343f54805dcdaa74287fb690f4d610186020a9343b1407654bdbd"
+    },
+    {
+      "path": "/tmp/gp707-control-trace.96WFonBU/order-context/result.json",
+      "bytes": 240,
+      "sha256": "3368bf63912a4821200d61cf56370b37c59db480067ccd47423ae61a5547fa4e"
+    },
+    {
+      "path": "/tmp/gp707-control-trace.96WFonBU/order-context/source-after.json",
+      "bytes": 211693,
+      "sha256": "43849518b1f5e7ba70ae9bda051445c7d3193582d2bfa73868ea0d9f3f186bd1"
+    },
+    {
+      "path": "/tmp/gp707-control-trace.96WFonBU/order-context/source-before.json",
+      "bytes": 211693,
+      "sha256": "43849518b1f5e7ba70ae9bda051445c7d3193582d2bfa73868ea0d9f3f186bd1"
+    },
+    {
+      "path": "/tmp/gp707-control-trace.96WFonBU/order-context.py",
+      "bytes": 3615,
+      "sha256": "269b16bfc10d13abbc2fe52063598480881831eed2b2c44c6fcfc81bf3d76ed1"
+    },
+    {
+      "path": "/tmp/gp707-control-trace.96WFonBU/prefix-context/full-1/started.json",
+      "bytes": 1802,
+      "sha256": "981d0d659979712005160c93aba435b0cd5192f15166b7502ee37e6af063fadc"
+    },
+    {
+      "path": "/tmp/gp707-control-trace.96WFonBU/prefix-context/source-before.json",
+      "bytes": 211693,
+      "sha256": "43849518b1f5e7ba70ae9bda051445c7d3193582d2bfa73868ea0d9f3f186bd1"
+    },
+    {
+      "path": "/tmp/gp707-control-trace.96WFonBU/prefix-context.py",
+      "bytes": 4495,
+      "sha256": "0ff7093794318ec543646cd5c878aad9cbda500426f972b3a68aa4d45744c124"
+    },
+    {
+      "path": "/tmp/gp707-control-trace.96WFonBU/result.json",
+      "bytes": 1431,
+      "sha256": "aeaa59d71878d58591e4d42a84d379069f000cf4292288674cd5dc5aea6897ea"
+    },
+    {
+      "path": "/tmp/gp707-control-trace.96WFonBU/review-note.py",
+      "bytes": 3791,
+      "sha256": "80d91bd8f8bb53cfd1a5d336c2a127b31637d464bfea0a4616d457f1d1a37a2e"
+    },
+    {
+      "path": "/tmp/gp707-control-trace.96WFonBU/run.py",
+      "bytes": 4327,
+      "sha256": "949afd2afe26c6864e8f7d805a7a13f1a73e6a7d4aab0b34b9de4386912ea7e0"
+    },
+    {
+      "path": "/tmp/gp707-control-trace.96WFonBU/seal-note.py",
+      "bytes": 3579,
+      "sha256": "b46e19484a96e8b7fc5d40e222e8f77b9a856d9cd0fda23d3d90f1570b8e890d"
+    },
+    {
+      "path": "/tmp/gp707-control-trace.96WFonBU/source-after.json",
+      "bytes": 211693,
+      "sha256": "43849518b1f5e7ba70ae9bda051445c7d3193582d2bfa73868ea0d9f3f186bd1"
+    },
+    {
+      "path": "/tmp/gp707-control-trace.96WFonBU/source-before.json",
+      "bytes": 211693,
+      "sha256": "43849518b1f5e7ba70ae9bda051445c7d3193582d2bfa73868ea0d9f3f186bd1"
+    },
+    {
+      "path": "/tmp/gp707-control-trace.96WFonBU/test_observe.py",
+      "bytes": 5064,
+      "sha256": "2c080a468e85eb9df4ec8d2caf2336912efd883003585c11b16f3cfc0a1e6c97"
+    }
+  ]
+}

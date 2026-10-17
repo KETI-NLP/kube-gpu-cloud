@@ -1,5 +1,7 @@
 # v0.706 분리 branch — 설치된 Finish 불확실 오류 계약 검증
 
+추가 진단 기록: 단계별 로컬 harness16건·원래 full-1 수집 문맥/단독 대조 각1건·직전 owner→launch-owner 순서42건에서 원래 CRI 실패를 재현하지 못했다. 최신 소스/전수 통과 채택0이며 원인은 여전히 미확정이다. 이제 원래 실패까지의 정확한39파일 순서를 원본629의 독립 작업트리에서 단회 재현 중이다. 기존 전수는 같은74763 실행으로 유지하며 재시작하지 않았다. [진단 증거](../evidence/cri-failure-context-diagnostics-2026-10-17.json). 이번 후속 기록은 문서만 변경하며 실제 배포/GPU/정산0이다.
+
 [계약·원인 미확정·LOCAL/실제 구분](installed-finish-uncertainty-v0706.md). 같은 설치 Go client→원래 owner/factory의 Finish ACK 손실·다른 요청 digest 거절을 신규2건으로 검증했다. 원래 node/journal·게시 원문/inode·시도1·native/GPU 실행0·같은 helper 재요청 거절을 확인했다. 일반 오류를 native 거절 확인으로 인정하지 않으며 기존 양성 시험의 기대값·생산/fixture/CLIENT·제한 시간·권한·회계 변경0이다.
 
 최종 관련5파일 **73 수집/73 call 실행/73 종료/73 통과·신규2·실패/오류/skip0**, collection/report/JUnit exact·source1711 전후SHA/기존 v705 source1710 불변이다. 정적9개 관문·mypy680 오류0이며 새 전체681파일 **21492개는 수집만·전수 실행/통과0**이다. 단독2·관측 harness24·이전170·main 부분 통과를 합산하지 않는다.

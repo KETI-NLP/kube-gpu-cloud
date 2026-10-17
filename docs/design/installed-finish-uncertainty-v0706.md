@@ -29,6 +29,12 @@ main 전수에서 `test_installed_client_to_published_original_owner_and_factory
 
 ## 다음 개발·시험
 
-우선 **CI/P1-O3:** 원래 전수 실제 종료와 모든 실패 원문을 대조하고, CRI 실패의 정확한 조건을 규명·보정한다. 관측 만료로 기존 전수를 다시 시작하거나 좁은 관련 통과로 후보를 승격하지 않는다. main이 읽히는 동안 이 branch만 수정하며, 통합은 원래 전수와 모든 독립 source reader의 실제 종료 후다.
+후속 문서 기록의 [추가 진단 증거](../evidence/cri-failure-context-diagnostics-2026-10-17.json)는 원인 재현 실패도 그대로 남긴다. production source1710은 보존하고, 일회용 Go 복사본4파일에 단계명·시간만 기록한 고정4×4 harness에서 원래 내부 Assertion과 일치하는 실패는0이었다. native/RPC 제한·권한 검사를 바꾸거나 그 복사본을 배포하지 않았다.
+
+이어 변경 없는 원래 Go/Python에서 full-1 shard의2378건 수집/import 문맥으로 목표1건만 실행하고, 단독 문맥의 같은1건과 대조했다. 둘 다 정상 종료했다. 바로 앞 CRIOwner 모듈→launch-owner 모듈의 원래 순서42건도 정상 종료했다. 이16+2+42를 v706 관련73 또는 최신 전수 통과에 가산하지 않는다. 단순 collection/import 문맥과 직전 두 모듈의 순서만으로는 원인을 설명하지 못했으며, timeout·EINTR·peer drift·원래 factory 실패 중 어느 것도 역사적 원인으로 특정하지 않는다.
+
+다음 범위는 원래 실패까지의 정확한39파일 순서를 원본629의 독립 작업트리에서 **한 번** 재현하는 것이다. 목표 시험에서 original factory의 실제 반환/실패 위치와 node/bound 여부를 비공개 로컬 진단으로 수집한다. 결과에 따라 원래 Finish 전에 발생한 생성 실패인지, 실제 Finish/current 실패인지 구분한다. 작성 시점 session48746/PID3381222는 실행 중이며 결과/통과는 미입력이다. 원전수74763을 중단·재시작한 것이 아니고, main 종료 후에도 독립 진단 소스만 고정하므로 main source reader로 오인하지 않는다. 해당 진단의 새 로컬DB가 필요한 경우 원래 fresh `/tmp` fixture만 사용하며 DB35·클러스터·GPU·원장 변경은 없다.
+
+우선 **CI/P1-O3:** 원래 전수 실제 종료와 모든 실패 원문을 대조하고, CRI 실패의 정확한 조건을 규명·보정한다. 관측 만료로 기존 전수를 다시 시작하거나 좁은 관련 통과로 후보를 승격하지 않는다. main이 읽히는 동안 이 branch만 수정하며, main 및 통합 대상 branch를 읽는 source reader의 실제 종료를 확인한 뒤 통합 가능 여부를 판단한다. 별도 원본 작업트리만 읽는 순서 진단까지 main reader로 간주해 불필요하게 결합하지 않는다.
 
 이어 고정 보정 source 새 전수→새 공식 offline 배포물/설치자 검토→같은 build의 독립 allocation/end/fence/전체 inventory/host FD-VMA→같은 실제 user GPU/S1/raw/archive/headACK/current→기존 중앙 비영 usage/원장/Credit→지원 다중노드/진척·ETA/중지·drain→동일 설치 P2 공식 여정/복구→P3 장애·backup/restore·RPO/RTO/runbook·RC다. 완료한 OS/펌웨어·설치를 반복하거나 oldGap/Unknown180을 소급 해제하지 않는다. SQL001..062/uv.lock·원본11/보존45·native·역사적 서명 원문/민감 dump는 보존하며 DB35 접촉0이다.
