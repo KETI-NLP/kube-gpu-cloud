@@ -196,9 +196,11 @@ class OriginalSandboxService:
                 self.owner = OriginalDaemonEnrollmentOwner(self.plan, *self.ports["enroll"])
                 self.composition = self.assembly, self.plan, self.owner, dict(self.ports)
                 self.current()
-        except BaseException:
+        except BaseException as error:
             self.close()
-            raise SandboxServiceError() from None
+            if isinstance(error, Exception):
+                raise SandboxServiceError() from None
+            raise
 
     def _policy(self):
         return (
