@@ -1,4 +1,12 @@
-# v0.721 현재 — 후보718 고정 소스 전체 회귀 수용
+# v0.722 현재 — 후보718 실제 공급·동일 설치 기동 수용
+
+[실제 검증·남은 개발/시험](candidate718-pilot-acceptance-v0722.md). 고정 source5bdb283/구현4a64082/schema062의 동일 후보718을 재빌드 없이 기존 승인 TLS→workstation1 containerd import/ref-content→비-root/RO/no-hostpath/GPU요청0 CPU smoke→기존 Secret1/Deployment4 release-only CAS에 연결했다. 원래 import/전송서버·smoke·최종 dry-run/apply/멱등 재검증·현재 API 검증 모두 actual exit0이다. 제품4 Ready/restart0·설치39모듈 SHA·같은 사용자 TLS GET·재검증의 같은 Pod/ReplicaSet UID·DB/PVC/non-release·Unknown180/예약/Credit 차단을 확인했다.
+
+import4/smoke1은 원래 UID/current 권한/journal로 정리하고 최종 GET 부재·listener 종료를 확인했다. 지연 DELETE 부재 전 영수증2개와 이에 앞선 release dry-run의 선행 조건 거절은 보존했다. 실제 재생성/DELETE 재발행·조기 apply/DB 편집/Unknown 해제0이다. 제품/TEST 변경·신규 pytest0·같은 source의 이전 전체21512수집/실행/통과는 참조만 한다. 실제 제품은718이며 준비 snapshot의 LOCAL/pending 표시는 역사로 보존한다.
+
+다음 **P1-O3/R2:** 같은 build의 공식 불변 ARM V6 설치/관측 코드 전달·전역 core hook 영향을 기존 승인/거절과 대조한다. 이번 WS1 CPU 공급을 Spark 전달/새 hook 승인으로 해석하거나 거절 source/ELF를 재포장하지 않는다. 같은 실제 user GPU/독립 allocation/end/fence/전체 inventory/host FD-VMA/S1/raw/archive/headACK/current→기존 중앙 비영 usage/release/원장/Credit·지원 다중노드/진척·ETA/중지/drain→동일 설치P2 공식 여정/복구→P3 고정 범위 장애/upgrade/backup·restore/RPO·RTO/runbook/RC가 남는다. Spark 새 host 설치/hook/실제GPU/정산0·697 철회·oldGap/Unknown180·과거 정확한 원인 미확정·첫 배포판 미완료다.
+
+# v0.721 이력 — 후보718 고정 소스 전체 회귀 수용
 
 검토·커밋 후 재검토를 거쳐 보류한719/720 기록과 최종 종료 기록을 **9ecbb9d main fast-forward 통합 완료**했다. [통합 후 독립 검토](../evidence/v0721-main-integration-2026-10-18.json): source1713/보존45·봉인358개 고유 참조를 대조했고 양 작업트리는 깨끗했다. 제품 코드는5bdb283과 같으며 통합 자체의 새 전수/실제 배포0이다.
 

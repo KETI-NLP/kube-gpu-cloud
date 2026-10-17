@@ -1,6 +1,12 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
-## v0.721 현재 — 고정 source 전체 회귀 종료·실제 수용으로 전환
+## v0.722 현재 — 동일 후보718 실제 공급·기동 완료
+
+[실제 결과·미완료 조건](../../design/candidate718-pilot-acceptance-v0722.md). 같은 source5bdb283/후보718의 공식 TLS→WS1 import/ref-content·no-hostpath CPU smoke·release-only CAS·제품4 Ready/restart0·설치39 SHA·사용자 TLS GET·멱등 Pod/ReplicaSet UID·DB/PVC/non-release/Unknown180 보존을 실제 대조했다. 임시5개 원래 UID 정리/최종 부재·서버 종료다. DELETE 지연 전 영수증/선행 dry-run 중단도 보존하며 actual 조기 apply/재생성·DELETE 재발행0이다. 실제 제품718·신규 pytest/생산TEST 변경0·기존 전수21512통과 합산0·첫 배포판 미완료다.
+
+다음 **P1-O3/R2:** 같은 build 공식 ARM V6 불변 설치/관측 코드 전달·전역 core hook 영향과 기존 승인/거절 대조→실제 user GPU/독립 allocation/end/fence/전체 inventory/host FD-VMA/S1/raw/archive/headACK/current·기존 중앙 비영 정산·지원 다중노드/진척·ETA/중지/drain→동일 설치P2 공식 여정/복구→P3 고정 범위 장애/upgrade/backup·restore/RPO·RTO/runbook/RC다. 이번 CPU 수용을 Spark/새 hook 권한으로 확대·거절 재포장·OS/반입 반복·oldGap/Unknown180 소급 해제0이다.
+
+## v0.721 이력 — 고정 source 전체 회귀 종료·실제 수용으로 전환
 
 **9ecbb9d main 통합·통합 후 검토 완료**, source1713/보존45·봉인358개 고유 참조·양 작업트리 clean을 대조했다. [통합 기록](../../evidence/v0721-main-integration-2026-10-18.json). 종료된77364를 재시작하지 않고 같은 후보의 다음 실제 수용으로 이어간다.
 

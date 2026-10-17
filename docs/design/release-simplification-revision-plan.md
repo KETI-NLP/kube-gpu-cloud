@@ -1,6 +1,10 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
-## v0.721 현재 — 고정 전수1회 종료·같은 준비물로 실제 수용 진행
+## v0.722 현재 — 재빌드 없이 같은 후보의 공식 공급·동일 설치 갱신
+
+[실제 근거·남은 단계](candidate718-pilot-acceptance-v0722.md). 같은 전수21512건 통과 source/후보718을 재빌드하지 않고 기존 승인 TLS/WS1 import·CPU smoke·Secret1/Deployment4 release-only CAS/멱등 재검증에 연결했다. Ready4/restart0·설치39 SHA/사용자TLS·DB/PVC/non-release/Unknown180·임시5 정리·서버 종료를 확인했다. DELETE 응답과 부재 확인을 분리하고 초기 영수증/선행 dry-run 거절을 숨기지 않았으며 조건 완화/조기 apply/재생성/DELETE 재발행0이다. 실제 제품718·새 pytest/제품TEST 변경0·새 Spark 코드/설치/hook/GPU/비영 정산0이다. 다음은 별도 전달/core-hook 영향 범위와 실제P1 독립 증거/중앙 정산·다중노드→동일 설치P2/P3/RC이며 거절 우회·OS/반입 반복·Unknown 해제 없이 첫 배포판 미완료를 유지한다.
+
+## v0.721 이력 — 고정 전수1회 종료·같은 준비물로 실제 수용 진행
 
 [실제 근거·다음 단계](corrected-candidate-full-closure-v0721.md). 같은77364/source5bdb283/21512건을 재시작하거나 timeout/조건을 바꾸지 않고 actual exit0·전건 통과로 마쳤다. worker8/raw/collection/JUnit/source1713/보존45 독립 감사도 exit0이다. reader 실제 종료 후 문서를 통합하며 문서만을 이유로 전수/OS/빌드를 반복하지 않는다. 같은 후보718/native6/capsule2·기존5대상 dry-run을 재사용하되 실제 전달 승인/거절/core-hook 영향 범위→실제P1 GPU/중앙 정산·다중노드→동일 설치P2/P3/RC는 별도 수용한다. 새 권위/회계기·거절 우회·Unknown 소급 해제0·제품690/수용694·첫 배포판 미완료다.
 

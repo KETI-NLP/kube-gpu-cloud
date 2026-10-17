@@ -2,7 +2,11 @@
 
 ## 현재 상태
 
-## v0.721 현재
+## v0.722 현재
+
+[후보718 실제 반입·같은 pilot 기동 수용](docs/design/candidate718-pilot-acceptance-v0722.md): 같은 전수21512건 통과 source5bdb283의 후보718을 공식 TLS→workstation1 import/ref-content→no-hostpath CPU smoke→release-only CAS로 연결했다. 제품4 Ready/restart0·설치39모듈 SHA·사용자 TLS GET·멱등 재검증의 같은 Pod/ReplicaSet UID·DB/PVC/non-release/Unknown180 보존을 확인했다. 임시5개는 원래 UID 정리·최종 부재/서버 종료 확인이다. 실제 제품은718이며 Spark 새 V6 설치/hook·사용자GPU/비영 정산·P2/P3 전체는 아직 미수용이다. 다음은 실제P1 독립 증거/중앙 정산·다중노드→동일 설치P2/P3/RC이며 첫 배포판 미완료다.
+
+## v0.721 이력
 
 [보정 후보718의 전체 회귀 종료](docs/design/corrected-candidate-full-closure-v0721.md): 원래77364와 worker8개 모두 실제 exit0·681파일 **21512수집/실행/종료/통과·실패/오류/skip0**이다. raw collection/JSONL/report/JUnit·source1713/보존45 독립 대조·이전 통과 합산/전수 재시작0이다. 같은 source 후보718/native6/capsule2와 실제 dry-run5건은 준비 완료지만 제품690/수용694·새 배포/GPU/정산0·첫 배포판 미완료다. 다음은 같은 build의 실제 전달/권한·core-hook 범위 대조→실제P1 GPU/중앙 정산·다중노드→동일 설치P2/P3/RC다.
 
