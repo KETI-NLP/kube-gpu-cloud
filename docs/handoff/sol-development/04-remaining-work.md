@@ -1,6 +1,12 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
-## v0.718 현재 — 같은 후보/설치자 계약과 최종 source 고정
+## v0.719 현재 — 동일 소스 공식 offline 준비 완료·전수 대기
+
+[실제 빌드·검증 수준](../../design/fixed-source-offline-candidate-v0719.md). 같은 고정 source5bdb283로 ARM/AMD native각3·capsule각1·CPU 후보718을 LOCAL 준비/독립 대조했다. payload756/native38/의존31/import39/CLI27·image pip check·이전 이미지9/capsule2/보존45 불변이다. 생산/TEST·신규 pytest0·실제 배포/host/GPU/정산0이며 같은77364/21512건 최종 수용은 대기다. 기록은 별도 branch만 커밋·reader 종료 전 main 통합/승격0이다.
+
+다음 **CI/P1-O3/R2:** 같은77364 실제 종료·모든 실패/raw/collection/JUnit/source1713 대조→같은 build 현재 환경·권한·남은 전달/core-hook 범위 검토→같은 실제 user GPU/독립 allocation/end/fence/전체 inventory/host FD-VMA/S1/raw/archive/headACK/current·기존 중앙 비영 정산/지원 다중노드→동일 설치P2/P3/RC다. 원래 전수 재시작/과거 통과 소급·거절 전달 재포장 우회·OS/설치 반복·oldGap/Unknown180 해제0·첫 배포판 미완료다.
+
+## v0.718 이력 — 같은 후보/설치자 계약과 최종 source 고정
 
 **4a64082 main 통합·커밋/통합 후 검토 완료**·양 작업트리 clean·source1713/native38/payload756/보존45/원문 참조 대조다. [통합 기록](../../evidence/v0718-main-integration-2026-10-17.json). 문서 후속까지 고정한 HEAD의 전수21512건 단회 실행·최종 수용으로 진행하며 통합 자체의 새 전수 통과0이다.
 

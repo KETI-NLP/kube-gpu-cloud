@@ -1,6 +1,12 @@
 # 05 — 개발·시험·빌드·증거 기록 실행 안내
 
-## v0.718 현재 — 같은 후보718 설치자 계약·고정 전수 준비
+## v0.719 현재 — 고정 source offline 양 아키텍처·CPU 검증
+
+[실제 명령/산출물·수용 경계](../../design/fixed-source-offline-candidate-v0719.md). ARM native83845/capsule39534·AMD native79826/capsule91962·CPU80488·독립 감사58770은 각각 actual exit0이다. ELF6/pair·capsule2의 manifest+45파일·payload756/native38/의존31·fresh CPU import39/CLI27·image pip check·이전9이미지/2capsule·source1713/보존45/참조362를 대조했다. ARM 실행/host 설치/원격 전달/GPU/정산0이다.
+
+신규 pytest 수집/실행/통과0이며 전체681파일21512건은 **같은77364가 실행 중·최종 결과 대기**다. 같은 handle을 관측하고 timeout만으로 재시작/종료 추정하지 않는다. 실제 종료 후 collection/raw JSONL/report/JUnit/worker8/source 전후SHA 대조·실패 보존 뒤 수용하며 reader 종료 전 main 통합/후보 승격0이다. 다음은 같은 build 실제P1/P2/P3/RC다.
+
+## v0.718 이력 — 같은 후보718 설치자 계약·고정 전수 준비
 
 [명령·수집/실행 구분·다음 시험](../../design/corrected-candidate-contract-v0718.md). 새10조건은 변경 전3통과/7실패→후10통과이고 정적13명령/mypy680 exit0이다. 관련19파일 **782수집/782 call/782종료/782통과·실패/오류/skip0·actual exit0**·collection/raw JSONL/report/JUnit/source1713 전후SHA 대조 완료다. 전체681파일21512건은 수집만·새 전수 실행/통과0이다. native 입력38/패키지756/이전 wheel7은 동일하며 v717 Go664/별도race664를 이번 실행에 가산하지 않는다. offline 사전 대조는 build0/실제 효과0이며 사전 검증기 키 표기 오류는 원본 보존 후 기대 경로만 보정·pytest 집계0이다.
 

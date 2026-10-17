@@ -2,7 +2,11 @@
 
 ## 현재 상태
 
-## v0.718 현재
+## v0.719 현재
+
+[고정 source offline 후보718·ARM/AMD 준비](docs/design/fixed-source-offline-candidate-v0719.md): 동일 source5bdb283의 native6·v6 capsule2·새 LOCAL CPU 후보718을 실제 빌드/대조했다. 각 payload756/native38/의존31·CPU import39/CLI27/pip check·기존 이미지9/capsule2 보존이다. 생산/TEST·신규 pytest0·전수21512건은 같은77364의 최종 수용 대기다. main은 고정하고 문서만 별도 커밋하며 실제 배포/GPU/정산0·첫 배포판 미완료다.
+
+## v0.718 이력
 
 [같은 보정 후보·설치자 버전 계약](docs/design/corrected-candidate-contract-v0718.md): 닫힌 설치자에 정확한718 한 literal과10개 계약만 추가했다. 신규10건 red3통과/7실패→green10통과·관련19파일782수집/call/종료/통과·정적13명령 통과다. 전체681파일21512건은 수집만·새 전수 통과0이다. 후보718 이미지/native capsule은 아직 준비·승격·실제 설치하지 않았다. 같은 source의 전수와 공식 offline 준비 뒤 실제P1/P2/P3/RC가 남으며 첫 배포판 미완료다.
 

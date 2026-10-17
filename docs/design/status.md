@@ -1,4 +1,12 @@
-# v0.718 현재 — 같은 보정 후보·닫힌 설치자 계약 고정
+# v0.719 현재 — 같은 고정 소스의 LOCAL 후보·ARM/AMD 준비 완료
+
+[실제 산출물·독립 대조·다음 단계](fixed-source-offline-candidate-v0719.md). main/source5bdb283/1713을 고정한 채 기존 공식 offline 절차로 ARM/AMD native각3·v6 capsule각1·새 CPU 후보718을 준비했다. ELF/manifest·파일45+manifest/총46·payload756/native38/의존31·lock·fresh CPU import39/CLI27·image pip check를 대조했고 독립 감사 actual exit0이다. 기존 이미지9/capsule2·보존45/이전362참조도 그대로다.
+
+생산/TEST·신규 pytest 수집/실행/통과0·전체681파일21512건은 **같은77364의 최종 실제 종료/수용 대기**다. 이전 통과/부분 전수/관련782를 최종 전체 통과로 표시하지 않는다. 문서는 별도 branch만 검토/커밋·원래 reader 종료 전 main 통합/승격0이며 실제 원격 전달/host 설치/클러스터/GPU/정산0이다.
+
+다음은 같은77364 실제 종료·worker8/raw collection/report/JUnit/source 대조→같은 build 현재 환경/권한/남은 전달·core hook 범위 검토→실제P1 GPU/독립 증거/중앙 비영 정산·다중노드→동일 설치P2/P3/RC다. 제품690/수용694·697 철회·oldGap/Unknown180·과거 Finish/Begin 원인 미확정·첫 배포판 미완료를 유지한다. 거절 전달 우회·OS/설치 반복·선택 기능은 추가하지 않는다.
+
+# v0.718 이력 — 같은 보정 후보·닫힌 설치자 계약 고정
 
 검토·커밋 후 재검토와 **4a64082 main fast-forward 통합 완료**·통합 후 source1713/다른1711/native38/payload756/보존45/현재118·v717의244 참조를 대조했다. [실제 통합 기록](../evidence/v0718-main-integration-2026-10-17.json). 이 문서 후속 커밋까지 고정한 소스로 전체21512건을 단회 실행하고 최종 수용을 기다린다. 통합 당시 새 전수 통과0이며 미승격 LOCAL 준비만 병행한다.
 

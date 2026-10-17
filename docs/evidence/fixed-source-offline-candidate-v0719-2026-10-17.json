@@ -1,0 +1,874 @@
+{
+  "development_version": "v0.719",
+  "schema_version": 62,
+  "product_source_commit": "5bdb28375728f9a0d23adef22404dd334d7c72f2",
+  "same_source_as_fixed_full77364": true,
+  "artifact_audit": {
+    "observed_at": "2026-10-17T14:24:36.719542+00:00",
+    "source_commit": "5bdb28375728f9a0d23adef22404dd334d7c72f2",
+    "source1713_frozen45_SHA_unchanged": true,
+    "architectures": [
+      {
+        "architecture": "arm64",
+        "native_ELF_headers_SHA_verified": 3,
+        "native_inputs": 38,
+        "files_SHA_verified": 45,
+        "staged_regular_files": 46,
+        "payload_files": 756,
+        "dependency_wheels": 31,
+        "minimum_glibc": [
+          2,
+          27
+        ],
+        "capsule_SHA": "2a8bad96b2d074eafe0bfdef57feba600a8b963bbe2c31c8f2f74fef97d10e8b",
+        "capsule_bytes": 138209280,
+        "fresh_offline_CPU_wheel_smoke": null
+      },
+      {
+        "architecture": "amd64",
+        "native_ELF_headers_SHA_verified": 3,
+        "native_inputs": 38,
+        "files_SHA_verified": 45,
+        "staged_regular_files": 46,
+        "payload_files": 756,
+        "dependency_wheels": 31,
+        "minimum_glibc": [
+          2,
+          34
+        ],
+        "capsule_SHA": "7494e3f0dd2e8d058189529aa3b15c84f8005592c7c21970e63fcf0da46f609c",
+        "capsule_bytes": 143677440,
+        "fresh_offline_CPU_wheel_smoke": {
+          "contract": "gpu-platform-release-install-smoke/v2",
+          "wheel_manifest_sha256": "b709187a7c7d78bf6feca8db18634fe1ee2b9ab822e0d71a59bca053ce95788c",
+          "python_version": "3.12.3",
+          "architecture": "x86_64",
+          "product_wheels_installed": 7,
+          "product_modules_imported_from_fresh_environment": 7,
+          "release_runtime_modules_imported": 39,
+          "console_entry_points_executed": 27,
+          "offline_product_install": true,
+          "dependency_wheels_installed": 31,
+          "dependency_wheel_manifest_sha256": "a82857062aeb8c69270c56c0f14e388853ea1746626a2118de51d59b5b97925d",
+          "dependency_requirements_sha256": "a179bd0b322d42ee465e4ca37ec92cb2aae4ccf40978d87249c757339f958783",
+          "uv_lock_sha256": "f19e81dbed89e9337392736fd4bb0322f34c470755bd359e51253a4b9a1f1f91",
+          "third_party_dependencies_installed_from_wheelhouse": true,
+          "development_dependency_bridge_used": false,
+          "fresh_virtual_environment": true,
+          "live_cluster_contacted": false,
+          "managed_database_contacted": false,
+          "pilot_host_accepted": false,
+          "release_candidate_accepted": false
+        }
+      }
+    ],
+    "CPU_image": {
+      "source_revision": "5bdb28375728f9a0d23adef22404dd334d7c72f2",
+      "base_reference": "gpu-platform-pilot-runtime:local-v0350",
+      "base_id": "sha256:b4b88a025124f533a07f608f4f6ef59215b9a62f5ea3f7ff06a767bcbf4a696c",
+      "base_layers": 20,
+      "candidate_reference": "gpu-platform-pilot-runtime:local-v0718",
+      "candidate_id": "sha256:4671f91154d7af249897e5d52d13f912810c9e41a794e57d6b8f9cb37aa4c2c6",
+      "candidate_layers": 23,
+      "previous_base_unchanged": true,
+      "local_config_id_not_registry_digest": true,
+      "artifact": [
+        {
+          "name": "runtime.tar",
+          "bytes": 311776768,
+          "sha256": "5dc6c4a9e994895d2097409cc82dabde24b32c67ad91d6f23ae59812d84c515a",
+          "mode": "0o600"
+        },
+        {
+          "name": "runtime.tar.gz",
+          "bytes": 130995000,
+          "sha256": "4ee16cccfcfda2f250e833d54d36911bd3b80874a53da257acca4336d937a47b",
+          "mode": "0o600"
+        }
+      ],
+      "build_network": "none",
+      "pull": false,
+      "node_import": false,
+      "product_rollout": false,
+      "manifest_sha256": "d9c99e59fd69ef408a719f28fef286ec4a2a7c7055f1ec3ab304d8e04e56272a",
+      "runtime_smoke_sha256": "fc60e69c896cca3673829a76d1b3ff8be809094e909a2af3e5f8d65434213017",
+      "unreleased_local_staging": true,
+      "full_regression_acceptance_pending": true,
+      "release_candidate_promoted": false,
+      "actual_P1_P2_P3_acceptance": false
+    },
+    "CPU_smoke": {
+      "architecture": "amd64",
+      "base_installers": {
+        "pip": "25.0.1"
+      },
+      "console_entry_points_executed": 27,
+      "contract": "gpu-platform-release-runtime-image-smoke/v1",
+      "dependency_requirements_sha256": "a179bd0b322d42ee465e4ca37ec92cb2aae4ccf40978d87249c757339f958783",
+      "host_mounts": 0,
+      "image_config_id": "sha256:4671f91154d7af249897e5d52d13f912810c9e41a794e57d6b8f9cb37aa4c2c6",
+      "live_cluster_contacted": false,
+      "managed_database_contacted": false,
+      "network": "none",
+      "payload_sha256": "82264f3a8039fea0956e519055a0290d313457af4883ece0a99c4fe1c2ac2f7a",
+      "pilot_host_accepted": false,
+      "pip_check_passed": true,
+      "product_wheel_manifest_sha256": "c0e9d60bd8e77508cb3a5e449a53122631e1879dd5c81413bcd2d70ec35b5ac7",
+      "product_wheels": 7,
+      "python_version": "3.12.14",
+      "read_only_rootfs": true,
+      "release_candidate_accepted": false,
+      "release_runtime_modules_imported": 39,
+      "runtime_dependencies": 31,
+      "source_wheel_installed_payload_files": 756,
+      "uv_lock_sha256": "f19e81dbed89e9337392736fd4bb0322f34c470755bd359e51253a4b9a1f1f91"
+    },
+    "previous_images9_and_capsules2_preserved": true,
+    "previous_refs_SHA_verified": 362,
+    "pytest_new_collected_executed_passed": 0,
+    "whole_session": 77364,
+    "whole_expected_cases": 21512,
+    "whole_final_acceptance_pending": true,
+    "release_candidate_promoted": false,
+    "actual_remote_transfer_host_installation_cluster_DB35_GPU_or_accounting_effects": 0,
+    "first_release_complete": false
+  },
+  "whole_session": 77364,
+  "whole_collected": 21512,
+  "whole_final_result_pending": true,
+  "whole_passes_adopted_as_complete": 0,
+  "new_pytest_collected_executed_passed": 0,
+  "preparation_only_overlaps_whole_not_promotion": true,
+  "source1713_and_frozen45_preserved": true,
+  "actual_image": 690,
+  "last_actual_acceptance": 694,
+  "candidate718_LOCAL_only": true,
+  "candidate697_withdrawn": true,
+  "denied_transfer_retry_or_bypass": 0,
+  "oldGap_Unknown180_preserved": true,
+  "actual_remote_transfer_host_installation_cluster_DB35_GPU_or_accounting_effects": 0,
+  "first_release_complete": false,
+  "next": "Poll SAME77364 without restart; audit all terminal/raw/collection/JUnit/source before integration/promotion, then remaining approved delivery/core-hook scope and actual P1/P2/P3 acceptance.",
+  "private_references": [
+    {
+      "path": "/tmp/gp718-candidate-contract.stCt5KtL/cpu-candidate/export.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/tmp/gp718-candidate-contract.stCt5KtL/cpu-candidate/image-build.log",
+      "bytes": 1393,
+      "sha256": "1e59a267ebf487b0136b321a8117f70befff1f26398f3e40d6c254094290ceb9"
+    },
+    {
+      "path": "/tmp/gp718-candidate-contract.stCt5KtL/cpu-candidate/image-context/Containerfile",
+      "bytes": 930,
+      "sha256": "0679abd660e1ffaf200496deb832691bcbeec246e0453f6a4e15007e345a4033"
+    },
+    {
+      "path": "/tmp/gp718-candidate-contract.stCt5KtL/cpu-candidate/image-context/release.json",
+      "bytes": 797,
+      "sha256": "d9c99e59fd69ef408a719f28fef286ec4a2a7c7055f1ec3ab304d8e04e56272a"
+    },
+    {
+      "path": "/tmp/gp718-candidate-contract.stCt5KtL/cpu-candidate/image-context/wheels/gpu_platform_agent-0.1.0-py3-none-any.whl",
+      "bytes": 880573,
+      "sha256": "ecbc28253c6779c899042878d8a9965a03be0360f75bf033e268da017f87fe4f"
+    },
+    {
+      "path": "/tmp/gp718-candidate-contract.stCt5KtL/cpu-candidate/image-context/wheels/gpu_platform_cli-0.1.0-py3-none-any.whl",
+      "bytes": 26645,
+      "sha256": "d4a72a58ee13a419f29ca5d9b60c284fa6df8b026b613c1b3b9812c1c2993092"
+    },
+    {
+      "path": "/tmp/gp718-candidate-contract.stCt5KtL/cpu-candidate/image-context/wheels/gpu_platform_client-0.1.0-py3-none-any.whl",
+      "bytes": 13725,
+      "sha256": "d87f6487b244680c4e3e72bde39d470bc38f87e0d747d364be3926eb4ba7b436"
+    },
+    {
+      "path": "/tmp/gp718-candidate-contract.stCt5KtL/cpu-candidate/image-context/wheels/gpu_platform_contracts-0.1.0-py3-none-any.whl",
+      "bytes": 37162,
+      "sha256": "2c894d6bc4f4c8991298faaf5cd50861973358ca4cf6c5290b5d8cfefd904464"
+    },
+    {
+      "path": "/tmp/gp718-candidate-contract.stCt5KtL/cpu-candidate/image-context/wheels/gpu_platform_evidence-0.1.0-py3-none-any.whl",
+      "bytes": 165402,
+      "sha256": "25f62924a7af7a9997599a1c98fcd6b4615b38351af95956d31dcb22f0be2075"
+    },
+    {
+      "path": "/tmp/gp718-candidate-contract.stCt5KtL/cpu-candidate/image-context/wheels/gpu_platform_server-0.1.0-py3-none-any.whl",
+      "bytes": 637919,
+      "sha256": "8ed4eff54ce24e583da5b5b2b4e4ce8351e4ea578453baba2b9900d40a815f8f"
+    },
+    {
+      "path": "/tmp/gp718-candidate-contract.stCt5KtL/cpu-candidate/image-context/wheels/gpu_platform_training_sdk-0.1.0-py3-none-any.whl",
+      "bytes": 14507,
+      "sha256": "7fd8abe298776a4f67c68bbce9e8aebf632f5a66d093f3fbc1e6c763a27bc939"
+    },
+    {
+      "path": "/tmp/gp718-candidate-contract.stCt5KtL/cpu-candidate/image-proof.json",
+      "bytes": 1317,
+      "sha256": "bf9db731ab9fef22347260d168c0e7b032c15de95dae74e21d0e385de2ca957e"
+    },
+    {
+      "path": "/tmp/gp718-candidate-contract.stCt5KtL/cpu-candidate/manifest.log",
+      "bytes": 797,
+      "sha256": "d9c99e59fd69ef408a719f28fef286ec4a2a7c7055f1ec3ab304d8e04e56272a"
+    },
+    {
+      "path": "/tmp/gp718-candidate-contract.stCt5KtL/cpu-candidate/runtime-image-smoke.json",
+      "bytes": 974,
+      "sha256": "fc60e69c896cca3673829a76d1b3ff8be809094e909a2af3e5f8d65434213017"
+    },
+    {
+      "path": "/tmp/gp718-candidate-contract.stCt5KtL/cpu-candidate/runtime-image-smoke.log",
+      "bytes": 974,
+      "sha256": "fc60e69c896cca3673829a76d1b3ff8be809094e909a2af3e5f8d65434213017"
+    },
+    {
+      "path": "/tmp/gp718-candidate-contract.stCt5KtL/cpu-candidate/runtime.tar",
+      "bytes": 311776768,
+      "sha256": "5dc6c4a9e994895d2097409cc82dabde24b32c67ad91d6f23ae59812d84c515a"
+    },
+    {
+      "path": "/tmp/gp718-candidate-contract.stCt5KtL/cpu-candidate/runtime.tar.gz",
+      "bytes": 130995000,
+      "sha256": "4ee16cccfcfda2f250e833d54d36911bd3b80874a53da257acca4336d937a47b"
+    },
+    {
+      "path": "/tmp/gp718-candidate-contract.stCt5KtL/cpu-candidate/started.json",
+      "bytes": 1559,
+      "sha256": "00d60a4376759572764c72a72bd13bbe82a1ed3c36d5fd673cef1e817114dea5"
+    },
+    {
+      "path": "/tmp/gp718-candidate-contract.stCt5KtL/cpu-candidate/terminal.json",
+      "bytes": 312,
+      "sha256": "ff59ff6a91a720ddcd07205f80171754ef8e0032d73f11ca5de246cc5fdf6c80"
+    },
+    {
+      "path": "/tmp/gp718-candidate-contract.stCt5KtL/native-amd64/capsule-started.json",
+      "bytes": 628,
+      "sha256": "a56562659fee754f3fb50d4661786404e97d14914797e03ab79c473438801b88"
+    },
+    {
+      "path": "/tmp/gp718-candidate-contract.stCt5KtL/native-amd64/capsule-terminal.json",
+      "bytes": 362,
+      "sha256": "54ccf88fa8456af16da8751d30789d1a468fd2a6169c38f6ea4b82599f0712ec"
+    },
+    {
+      "path": "/tmp/gp718-candidate-contract.stCt5KtL/native-amd64/inputs/build-current-result.json",
+      "bytes": 108750,
+      "sha256": "c9ecf93cbc4a0a8ef60448eea2c715f31db0d0dd00392c7a7b97effa252c93f8"
+    },
+    {
+      "path": "/tmp/gp718-candidate-contract.stCt5KtL/native-amd64/inputs/capsule-amd64-review/inputs.tar",
+      "bytes": 143677440,
+      "sha256": "7494e3f0dd2e8d058189529aa3b15c84f8005592c7c21970e63fcf0da46f609c"
+    },
+    {
+      "path": "/tmp/gp718-candidate-contract.stCt5KtL/native-amd64/inputs/capsule-amd64-review/manifest.json",
+      "bytes": 191466,
+      "sha256": "1b95c0b1c4656afa5637dcd2e118b902c95da4b29289170845803ec2e700bd53"
+    },
+    {
+      "path": "/tmp/gp718-candidate-contract.stCt5KtL/native-amd64/inputs/capsule-amd64-review-result.json",
+      "bytes": 2284,
+      "sha256": "3fb6cc1b766109d8e81f966b04e950e9dcea8e9bb5df6998beb44e3b23dc8e18"
+    },
+    {
+      "path": "/tmp/gp718-candidate-contract.stCt5KtL/native-amd64/inputs/gpu-overlay-current/containerd-linux-amd64",
+      "bytes": 43532472,
+      "sha256": "70fd382d3fd127fdd8ecde83ea62b9937b5b000d81a075e681fd1f38fd9a55be"
+    },
+    {
+      "path": "/tmp/gp718-candidate-contract.stCt5KtL/native-amd64/inputs/gpu-overlay-current/containerd-shim-gpu-platform-v1-linux-amd64",
+      "bytes": 14520504,
+      "sha256": "4d390d5d2d8f7f3835e85af7b6c9c83148a82bdbc788844cb7aac9c5cb5cb8e5"
+    },
+    {
+      "path": "/tmp/gp718-candidate-contract.stCt5KtL/native-amd64/inputs/gpu-overlay-current/gpu-platform-kubelet-frontend-linux-amd64",
+      "bytes": 10416312,
+      "sha256": "0e6bf1e6daf209854a25c590b862838e2c81c63ccf5086868d7ac894d54da55f"
+    },
+    {
+      "path": "/tmp/gp718-candidate-contract.stCt5KtL/native-amd64/inputs/gpu-overlay-current/pair-linux-amd64.json",
+      "bytes": 99824,
+      "sha256": "7322bed704ecd90194359391076766f59e09c03af54bb99452d8b4eada2e52b2"
+    },
+    {
+      "path": "/tmp/gp718-candidate-contract.stCt5KtL/native-amd64/inputs/staged-amd64-review/bin/containerd",
+      "bytes": 43532472,
+      "sha256": "70fd382d3fd127fdd8ecde83ea62b9937b5b000d81a075e681fd1f38fd9a55be"
+    },
+    {
+      "path": "/tmp/gp718-candidate-contract.stCt5KtL/native-amd64/inputs/staged-amd64-review/bin/containerd-shim-gpu-platform-v1",
+      "bytes": 14520504,
+      "sha256": "4d390d5d2d8f7f3835e85af7b6c9c83148a82bdbc788844cb7aac9c5cb5cb8e5"
+    },
+    {
+      "path": "/tmp/gp718-candidate-contract.stCt5KtL/native-amd64/inputs/staged-amd64-review/bin/gpu-platform-kubelet-frontend",
+      "bytes": 10416312,
+      "sha256": "0e6bf1e6daf209854a25c590b862838e2c81c63ccf5086868d7ac894d54da55f"
+    },
+    {
+      "path": "/tmp/gp718-candidate-contract.stCt5KtL/native-amd64/inputs/staged-amd64-review/bin/uv",
+      "bytes": 49491696,
+      "sha256": "5d59bc45431db192c0a49a01c517041c3bd8778adb3fbc5195aaa025eec19e23"
+    },
+    {
+      "path": "/tmp/gp718-candidate-contract.stCt5KtL/native-amd64/inputs/staged-amd64-review/images/original-pause.tar",
+      "bytes": 317440,
+      "sha256": "4921ae6c734dfcc5b602d6fe5e02b7a7d98905aa0f1c802a2ffa7e6fd1066617"
+    },
+    {
+      "path": "/tmp/gp718-candidate-contract.stCt5KtL/native-amd64/inputs/staged-amd64-review/manifest.json",
+      "bytes": 191466,
+      "sha256": "1b95c0b1c4656afa5637dcd2e118b902c95da4b29289170845803ec2e700bd53"
+    },
+    {
+      "path": "/tmp/gp718-candidate-contract.stCt5KtL/native-amd64/inputs/staged-amd64-review/requirements.txt",
+      "bytes": 13007,
+      "sha256": "a179bd0b322d42ee465e4ca37ec92cb2aae4ccf40978d87249c757339f958783"
+    },
+    {
+      "path": "/tmp/gp718-candidate-contract.stCt5KtL/native-amd64/inputs/staged-amd64-review/runtime.toml",
+      "bytes": 3421,
+      "sha256": "f57007be3f2b894be4d77142c16c472b182fbd47ff8161d583e012a6d0ccfd0d"
+    },
+    {
+      "path": "/tmp/gp718-candidate-contract.stCt5KtL/native-amd64/inputs/staged-amd64-review/wheelhouse/dependencies/annotated_doc-0.0.5-py3-none-any.whl",
+      "bytes": 5302,
+      "sha256": "117bac03a25ede5df5440e855b32d556049ca169ead221505badf432fed4b101"
+    },
+    {
+      "path": "/tmp/gp718-candidate-contract.stCt5KtL/native-amd64/inputs/staged-amd64-review/wheelhouse/dependencies/annotated_types-0.8.0-py3-none-any.whl",
+      "bytes": 13427,
+      "sha256": "f072f4d804ea359e4eaf198b1af7a8b0943881a87f31bb764f8bf219bb9419e0"
+    },
+    {
+      "path": "/tmp/gp718-candidate-contract.stCt5KtL/native-amd64/inputs/staged-amd64-review/wheelhouse/dependencies/anyio-4.15.1-py3-none-any.whl",
+      "bytes": 132079,
+      "sha256": "6152fdbbf9a77fdec97731721bebf7c4c44f7c29b424b0065826173efc7ed101"
+    },
+    {
+      "path": "/tmp/gp718-candidate-contract.stCt5KtL/native-amd64/inputs/staged-amd64-review/wheelhouse/dependencies/certifi-2026.7.22-py3-none-any.whl",
+      "bytes": 136983,
+      "sha256": "62f22742b58a1a33014a2b6b706588a8d7e2a88ae7bd1a6ebe8c992928483775"
+    },
+    {
+      "path": "/tmp/gp718-candidate-contract.stCt5KtL/native-amd64/inputs/staged-amd64-review/wheelhouse/dependencies/cffi-2.1.1-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl",
+      "bytes": 221822,
+      "sha256": "c1453022f490d2459a11819d83ad1d586e9ff65a12ac3e705ffebd46d3685dcf"
+    },
+    {
+      "path": "/tmp/gp718-candidate-contract.stCt5KtL/native-amd64/inputs/staged-amd64-review/wheelhouse/dependencies/click-8.5.0-py3-none-any.whl",
+      "bytes": 125251,
+      "sha256": "255bc9599cf7748b4b1a446ccc735421bd08a2ae529a8b88597d3de5664ee360"
+    },
+    {
+      "path": "/tmp/gp718-candidate-contract.stCt5KtL/native-amd64/inputs/staged-amd64-review/wheelhouse/dependencies/cryptography-50.0.1-cp311-abi3-manylinux_2_34_x86_64.whl",
+      "bytes": 4746230,
+      "sha256": "51afcfceb15597cf2635068e4ac9a56b2abde622edde17f37d85fd7b5306497a"
+    },
+    {
+      "path": "/tmp/gp718-candidate-contract.stCt5KtL/native-amd64/inputs/staged-amd64-review/wheelhouse/dependencies/fastapi-0.141.1-py3-none-any.whl",
+      "bytes": 131954,
+      "sha256": "bfb91aa2d334c61cb35ba9a116fc123b3d3df31640b801cf57a7a78ec3f603b3"
+    },
+    {
+      "path": "/tmp/gp718-candidate-contract.stCt5KtL/native-amd64/inputs/staged-amd64-review/wheelhouse/dependencies/grpcio-1.84.0-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl",
+      "bytes": 7156115,
+      "sha256": "b44f0a0fc7bc6677d38cc80bca1a32814ce6c8f200fb8b3c1a61c9d77eaefbf3"
+    },
+    {
+      "path": "/tmp/gp718-candidate-contract.stCt5KtL/native-amd64/inputs/staged-amd64-review/wheelhouse/dependencies/h11-0.16.0-py3-none-any.whl",
+      "bytes": 37515,
+      "sha256": "63cf8bbe7522de3bf65932fda1d9c2772064ffb3dae62d55932da54b31cb6c86"
+    },
+    {
+      "path": "/tmp/gp718-candidate-contract.stCt5KtL/native-amd64/inputs/staged-amd64-review/wheelhouse/dependencies/httpcore-1.0.9-py3-none-any.whl",
+      "bytes": 78784,
+      "sha256": "2d400746a40668fc9dec9810239072b40b4484b640a8c38fd654a024c7a1bf55"
+    },
+    {
+      "path": "/tmp/gp718-candidate-contract.stCt5KtL/native-amd64/inputs/staged-amd64-review/wheelhouse/dependencies/httpx-0.28.1-py3-none-any.whl",
+      "bytes": 73517,
+      "sha256": "d909fcccc110f8c7faf814ca82a9a4d816bc5a6dbfea25d6591d6985b8ba59ad"
+    },
+    {
+      "path": "/tmp/gp718-candidate-contract.stCt5KtL/native-amd64/inputs/staged-amd64-review/wheelhouse/dependencies/idna-3.19-py3-none-any.whl",
+      "bytes": 68550,
+      "sha256": "815e7be7a7806d54abb586dc943addc79e8b2ee16915059658cbeff4b1b43bf4"
+    },
+    {
+      "path": "/tmp/gp718-candidate-contract.stCt5KtL/native-amd64/inputs/staged-amd64-review/wheelhouse/dependencies/markdown_it_py-4.2.0-py3-none-any.whl",
+      "bytes": 91687,
+      "sha256": "9f7ebbcd14fe59494226453aed97c1070d83f8d24b6fc3a3bcf9a38092641c4a"
+    },
+    {
+      "path": "/tmp/gp718-candidate-contract.stCt5KtL/native-amd64/inputs/staged-amd64-review/wheelhouse/dependencies/mdurl-0.1.2-py3-none-any.whl",
+      "bytes": 9979,
+      "sha256": "84008a41e51615a49fc9966191ff91509e3c40b939176e643fd50a5c2196b8f8"
+    },
+    {
+      "path": "/tmp/gp718-candidate-contract.stCt5KtL/native-amd64/inputs/staged-amd64-review/wheelhouse/dependencies/protobuf-7.35.1-cp310-abi3-manylinux2014_x86_64.whl",
+      "bytes": 327130,
+      "sha256": "74758715c53d7158fb76caf4f0cfdacc5329a4b1bb994f865d6cf302d413a1c4"
+    },
+    {
+      "path": "/tmp/gp718-candidate-contract.stCt5KtL/native-amd64/inputs/staged-amd64-review/wheelhouse/dependencies/psycopg-3.3.5-py3-none-any.whl",
+      "bytes": 213598,
+      "sha256": "ce5aa5cdb4f9379f00f487590e5890bfa7df9a164648c969ffa628505e21af4e"
+    },
+    {
+      "path": "/tmp/gp718-candidate-contract.stCt5KtL/native-amd64/inputs/staged-amd64-review/wheelhouse/dependencies/psycopg_binary-3.3.5-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl",
+      "bytes": 5227752,
+      "sha256": "682a17a57415c3ca1731eec018ed031f012ffcb81ba74806eb219cb396065672"
+    },
+    {
+      "path": "/tmp/gp718-candidate-contract.stCt5KtL/native-amd64/inputs/staged-amd64-review/wheelhouse/dependencies/psycopg_pool-3.3.1-py3-none-any.whl",
+      "bytes": 40023,
+      "sha256": "2af5b432941c4c9ad5c87b3fa410aec910ec8f7c122855897983a06c45f2e4b5"
+    },
+    {
+      "path": "/tmp/gp718-candidate-contract.stCt5KtL/native-amd64/inputs/staged-amd64-review/wheelhouse/dependencies/pycparser-3.0-py3-none-any.whl",
+      "bytes": 48172,
+      "sha256": "b727414169a36b7d524c1c3e31839a521725078d7b2ff038656844266160a992"
+    },
+    {
+      "path": "/tmp/gp718-candidate-contract.stCt5KtL/native-amd64/inputs/staged-amd64-review/wheelhouse/dependencies/pydantic-2.13.5-py3-none-any.whl",
+      "bytes": 472589,
+      "sha256": "346a034f080da3755d8e9cb5e00e8b07de1d39e4f6e2c87d8ab7cafa0b269a73"
+    },
+    {
+      "path": "/tmp/gp718-candidate-contract.stCt5KtL/native-amd64/inputs/staged-amd64-review/wheelhouse/dependencies/pydantic_core-2.46.5-cp312-cp312-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+      "bytes": 2066284,
+      "sha256": "0fc5be0abd4a407e200d844b404e33639a554e7bd0d448e7b9ae181be4789ac2"
+    },
+    {
+      "path": "/tmp/gp718-candidate-contract.stCt5KtL/native-amd64/inputs/staged-amd64-review/wheelhouse/dependencies/pygments-2.21.0-py3-none-any.whl",
+      "bytes": 1250147,
+      "sha256": "2363c69b61c4a97c838da3b130dcd6468f4848992b21a82f2a63ec34377137d9"
+    },
+    {
+      "path": "/tmp/gp718-candidate-contract.stCt5KtL/native-amd64/inputs/staged-amd64-review/wheelhouse/dependencies/pyjwt-2.14.0-py3-none-any.whl",
+      "bytes": 32896,
+      "sha256": "ad0cef71c756a56e74863c2919cf0985f72decbcfcb550ee2f422e7c62b5eedc"
+    },
+    {
+      "path": "/tmp/gp718-candidate-contract.stCt5KtL/native-amd64/inputs/staged-amd64-review/wheelhouse/dependencies/rich-15.0.0-py3-none-any.whl",
+      "bytes": 310654,
+      "sha256": "33bd4ef74232fb73fe9279a257718407f169c09b78a87ad3d296f548e27de0bb"
+    },
+    {
+      "path": "/tmp/gp718-candidate-contract.stCt5KtL/native-amd64/inputs/staged-amd64-review/wheelhouse/dependencies/shellingham-1.5.4-py2.py3-none-any.whl",
+      "bytes": 9755,
+      "sha256": "7ecfff8f2fd72616f7481040475a65b2bf8af90a56c89140852d1120324e8686"
+    },
+    {
+      "path": "/tmp/gp718-candidate-contract.stCt5KtL/native-amd64/inputs/staged-amd64-review/wheelhouse/dependencies/starlette-1.6.0-py3-none-any.whl",
+      "bytes": 75969,
+      "sha256": "a86dd39d14bb45f85a3d18525215a9ef0cfd1f192ac793220e72598c90335f0c"
+    },
+    {
+      "path": "/tmp/gp718-candidate-contract.stCt5KtL/native-amd64/inputs/staged-amd64-review/wheelhouse/dependencies/typer-0.27.2-py3-none-any.whl",
+      "bytes": 123130,
+      "sha256": "b3a5fc4342d5fc8fda8fc3010b1cf117e9249aab7fae800c2eff62fd3842d97d"
+    },
+    {
+      "path": "/tmp/gp718-candidate-contract.stCt5KtL/native-amd64/inputs/staged-amd64-review/wheelhouse/dependencies/typing_extensions-4.16.0-py3-none-any.whl",
+      "bytes": 45571,
+      "sha256": "481caa481374e813c1b176ada14e97f1f67a4539ce9cfeb3f350d78d6370c2e8"
+    },
+    {
+      "path": "/tmp/gp718-candidate-contract.stCt5KtL/native-amd64/inputs/staged-amd64-review/wheelhouse/dependencies/typing_inspection-0.4.4-py3-none-any.whl",
+      "bytes": 14750,
+      "sha256": "65b8397ba37ccbce054456aaccddfc91e6e3083c92824df348d96ca832f3f147"
+    },
+    {
+      "path": "/tmp/gp718-candidate-contract.stCt5KtL/native-amd64/inputs/staged-amd64-review/wheelhouse/dependencies/uvicorn-0.53.0-py3-none-any.whl",
+      "bytes": 87081,
+      "sha256": "e8dca71ec86dce5f04e333f0d56cdedf942446e6643b9cea1af0d6d3a02cb03e"
+    },
+    {
+      "path": "/tmp/gp718-candidate-contract.stCt5KtL/native-amd64/inputs/staged-amd64-review/wheelhouse/product/gpu_platform_agent-0.1.0-py3-none-any.whl",
+      "bytes": 880573,
+      "sha256": "ecbc28253c6779c899042878d8a9965a03be0360f75bf033e268da017f87fe4f"
+    },
+    {
+      "path": "/tmp/gp718-candidate-contract.stCt5KtL/native-amd64/inputs/staged-amd64-review/wheelhouse/product/gpu_platform_cli-0.1.0-py3-none-any.whl",
+      "bytes": 26645,
+      "sha256": "d4a72a58ee13a419f29ca5d9b60c284fa6df8b026b613c1b3b9812c1c2993092"
+    },
+    {
+      "path": "/tmp/gp718-candidate-contract.stCt5KtL/native-amd64/inputs/staged-amd64-review/wheelhouse/product/gpu_platform_client-0.1.0-py3-none-any.whl",
+      "bytes": 13725,
+      "sha256": "d87f6487b244680c4e3e72bde39d470bc38f87e0d747d364be3926eb4ba7b436"
+    },
+    {
+      "path": "/tmp/gp718-candidate-contract.stCt5KtL/native-amd64/inputs/staged-amd64-review/wheelhouse/product/gpu_platform_contracts-0.1.0-py3-none-any.whl",
+      "bytes": 37162,
+      "sha256": "2c894d6bc4f4c8991298faaf5cd50861973358ca4cf6c5290b5d8cfefd904464"
+    },
+    {
+      "path": "/tmp/gp718-candidate-contract.stCt5KtL/native-amd64/inputs/staged-amd64-review/wheelhouse/product/gpu_platform_evidence-0.1.0-py3-none-any.whl",
+      "bytes": 165402,
+      "sha256": "25f62924a7af7a9997599a1c98fcd6b4615b38351af95956d31dcb22f0be2075"
+    },
+    {
+      "path": "/tmp/gp718-candidate-contract.stCt5KtL/native-amd64/inputs/staged-amd64-review/wheelhouse/product/gpu_platform_server-0.1.0-py3-none-any.whl",
+      "bytes": 637919,
+      "sha256": "8ed4eff54ce24e583da5b5b2b4e4ce8351e4ea578453baba2b9900d40a815f8f"
+    },
+    {
+      "path": "/tmp/gp718-candidate-contract.stCt5KtL/native-amd64/inputs/staged-amd64-review/wheelhouse/product/gpu_platform_training_sdk-0.1.0-py3-none-any.whl",
+      "bytes": 14507,
+      "sha256": "7fd8abe298776a4f67c68bbce9e8aebf632f5a66d093f3fbc1e6c763a27bc939"
+    },
+    {
+      "path": "/tmp/gp718-candidate-contract.stCt5KtL/native-amd64/native-started.json",
+      "bytes": 625,
+      "sha256": "3eb2ed99a304b859af2372abbc715789c21e340fa81ba90bb9dc4af0dbcf2fb3"
+    },
+    {
+      "path": "/tmp/gp718-candidate-contract.stCt5KtL/native-amd64/native-terminal.json",
+      "bytes": 362,
+      "sha256": "2f1dde045ea5f500ac3fbae4e6b86ae2f82e6efe038225ec3c097bfe5f51b557"
+    },
+    {
+      "path": "/tmp/gp718-candidate-contract.stCt5KtL/native-arm64/capsule-started.json",
+      "bytes": 628,
+      "sha256": "d791226d89ee66a21ba9b76074e634705d1aa6b48ff88a5f069f22d0bfdf9a0b"
+    },
+    {
+      "path": "/tmp/gp718-candidate-contract.stCt5KtL/native-arm64/capsule-terminal.json",
+      "bytes": 362,
+      "sha256": "fb1b0105b10c48ac49a7b21d88b329111933960aca682a528bb71ded85d166d2"
+    },
+    {
+      "path": "/tmp/gp718-candidate-contract.stCt5KtL/native-arm64/inputs/build-current-result.json",
+      "bytes": 108749,
+      "sha256": "51e83c7caf7aa9f63beb79d6b5e976a2ee040db46b6321dec87ca1df4f9a4327"
+    },
+    {
+      "path": "/tmp/gp718-candidate-contract.stCt5KtL/native-arm64/inputs/capsule-arm64-review/inputs.tar",
+      "bytes": 138209280,
+      "sha256": "2a8bad96b2d074eafe0bfdef57feba600a8b963bbe2c31c8f2f74fef97d10e8b"
+    },
+    {
+      "path": "/tmp/gp718-candidate-contract.stCt5KtL/native-arm64/inputs/capsule-arm64-review/manifest.json",
+      "bytes": 191491,
+      "sha256": "10119a167f574eaca5585a9827dc9ad0c403de1963ed2d20c1794ef4553c2a00"
+    },
+    {
+      "path": "/tmp/gp718-candidate-contract.stCt5KtL/native-arm64/inputs/capsule-arm64-review-result.json",
+      "bytes": 1205,
+      "sha256": "e1e2c7ba286ad899d1b5b5396fd60a506f23fc7ddd10b75543a8293c6b790821"
+    },
+    {
+      "path": "/tmp/gp718-candidate-contract.stCt5KtL/native-arm64/inputs/gpu-overlay-current/containerd-linux-arm64",
+      "bytes": 40763576,
+      "sha256": "769674835516ed8daa3d9b76762fc91703f62d4c6d8931db220adfff44b0846d"
+    },
+    {
+      "path": "/tmp/gp718-candidate-contract.stCt5KtL/native-arm64/inputs/gpu-overlay-current/containerd-shim-gpu-platform-v1-linux-arm64",
+      "bytes": 13697208,
+      "sha256": "df2409bda771565be62e255df0ebee54c57ab035ba8d7caaf4a4dd7ddb6e2256"
+    },
+    {
+      "path": "/tmp/gp718-candidate-contract.stCt5KtL/native-arm64/inputs/gpu-overlay-current/gpu-platform-kubelet-frontend-linux-arm64",
+      "bytes": 9830584,
+      "sha256": "9e2130c1c7986fdca6c1801e4538053dcd5f23187988fb4a9cf78f29f0cdd713"
+    },
+    {
+      "path": "/tmp/gp718-candidate-contract.stCt5KtL/native-arm64/inputs/gpu-overlay-current/pair-linux-arm64.json",
+      "bytes": 99823,
+      "sha256": "541c0a3d6a52ec687b9543becfeb608d592f1550859a13574d546626381606f7"
+    },
+    {
+      "path": "/tmp/gp718-candidate-contract.stCt5KtL/native-arm64/inputs/staged-arm64-review/bin/containerd",
+      "bytes": 40763576,
+      "sha256": "769674835516ed8daa3d9b76762fc91703f62d4c6d8931db220adfff44b0846d"
+    },
+    {
+      "path": "/tmp/gp718-candidate-contract.stCt5KtL/native-arm64/inputs/staged-arm64-review/bin/containerd-shim-gpu-platform-v1",
+      "bytes": 13697208,
+      "sha256": "df2409bda771565be62e255df0ebee54c57ab035ba8d7caaf4a4dd7ddb6e2256"
+    },
+    {
+      "path": "/tmp/gp718-candidate-contract.stCt5KtL/native-arm64/inputs/staged-arm64-review/bin/gpu-platform-kubelet-frontend",
+      "bytes": 9830584,
+      "sha256": "9e2130c1c7986fdca6c1801e4538053dcd5f23187988fb4a9cf78f29f0cdd713"
+    },
+    {
+      "path": "/tmp/gp718-candidate-contract.stCt5KtL/native-arm64/inputs/staged-arm64-review/bin/uv",
+      "bytes": 47116032,
+      "sha256": "b051754f46946ddf3dbec570ab22b05232eba16f28400ba09ba6419a1524903c"
+    },
+    {
+      "path": "/tmp/gp718-candidate-contract.stCt5KtL/native-arm64/inputs/staged-arm64-review/images/original-pause.tar",
+      "bytes": 266240,
+      "sha256": "f5a0c85f3945e7882a7d4bed64466084a9806555327386009fd2e8f5142b416f"
+    },
+    {
+      "path": "/tmp/gp718-candidate-contract.stCt5KtL/native-arm64/inputs/staged-arm64-review/manifest.json",
+      "bytes": 191491,
+      "sha256": "10119a167f574eaca5585a9827dc9ad0c403de1963ed2d20c1794ef4553c2a00"
+    },
+    {
+      "path": "/tmp/gp718-candidate-contract.stCt5KtL/native-arm64/inputs/staged-arm64-review/requirements.txt",
+      "bytes": 13007,
+      "sha256": "a179bd0b322d42ee465e4ca37ec92cb2aae4ccf40978d87249c757339f958783"
+    },
+    {
+      "path": "/tmp/gp718-candidate-contract.stCt5KtL/native-arm64/inputs/staged-arm64-review/runtime.toml",
+      "bytes": 3421,
+      "sha256": "f57007be3f2b894be4d77142c16c472b182fbd47ff8161d583e012a6d0ccfd0d"
+    },
+    {
+      "path": "/tmp/gp718-candidate-contract.stCt5KtL/native-arm64/inputs/staged-arm64-review/wheelhouse/dependencies/annotated_doc-0.0.5-py3-none-any.whl",
+      "bytes": 5302,
+      "sha256": "117bac03a25ede5df5440e855b32d556049ca169ead221505badf432fed4b101"
+    },
+    {
+      "path": "/tmp/gp718-candidate-contract.stCt5KtL/native-arm64/inputs/staged-arm64-review/wheelhouse/dependencies/annotated_types-0.8.0-py3-none-any.whl",
+      "bytes": 13427,
+      "sha256": "f072f4d804ea359e4eaf198b1af7a8b0943881a87f31bb764f8bf219bb9419e0"
+    },
+    {
+      "path": "/tmp/gp718-candidate-contract.stCt5KtL/native-arm64/inputs/staged-arm64-review/wheelhouse/dependencies/anyio-4.15.1-py3-none-any.whl",
+      "bytes": 132079,
+      "sha256": "6152fdbbf9a77fdec97731721bebf7c4c44f7c29b424b0065826173efc7ed101"
+    },
+    {
+      "path": "/tmp/gp718-candidate-contract.stCt5KtL/native-arm64/inputs/staged-arm64-review/wheelhouse/dependencies/certifi-2026.7.22-py3-none-any.whl",
+      "bytes": 136983,
+      "sha256": "62f22742b58a1a33014a2b6b706588a8d7e2a88ae7bd1a6ebe8c992928483775"
+    },
+    {
+      "path": "/tmp/gp718-candidate-contract.stCt5KtL/native-arm64/inputs/staged-arm64-review/wheelhouse/dependencies/cffi-2.1.1-cp312-cp312-manylinux2014_aarch64.manylinux_2_17_aarch64.whl",
+      "bytes": 222389,
+      "sha256": "68e62fe11f30d5ca8289242866f0a5291402d8529ca2178ab8afc5c9694ae890"
+    },
+    {
+      "path": "/tmp/gp718-candidate-contract.stCt5KtL/native-arm64/inputs/staged-arm64-review/wheelhouse/dependencies/click-8.5.0-py3-none-any.whl",
+      "bytes": 125251,
+      "sha256": "255bc9599cf7748b4b1a446ccc735421bd08a2ae529a8b88597d3de5664ee360"
+    },
+    {
+      "path": "/tmp/gp718-candidate-contract.stCt5KtL/native-arm64/inputs/staged-arm64-review/wheelhouse/dependencies/cryptography-50.0.1-cp311-abi3-manylinux2014_aarch64.manylinux_2_17_aarch64.whl",
+      "bytes": 4723133,
+      "sha256": "53e279950892dc102c6b4e52af03ae5ea92fac572a1ddab78ca73a997f62b69f"
+    },
+    {
+      "path": "/tmp/gp718-candidate-contract.stCt5KtL/native-arm64/inputs/staged-arm64-review/wheelhouse/dependencies/fastapi-0.141.1-py3-none-any.whl",
+      "bytes": 131954,
+      "sha256": "bfb91aa2d334c61cb35ba9a116fc123b3d3df31640b801cf57a7a78ec3f603b3"
+    },
+    {
+      "path": "/tmp/gp718-candidate-contract.stCt5KtL/native-arm64/inputs/staged-arm64-review/wheelhouse/dependencies/grpcio-1.84.0-cp312-cp312-manylinux2014_aarch64.manylinux_2_17_aarch64.whl",
+      "bytes": 6984468,
+      "sha256": "fbdbcd06986ede3ce584083b1dc2afe6808e8943e5cf50ad11183c03aceda25a"
+    },
+    {
+      "path": "/tmp/gp718-candidate-contract.stCt5KtL/native-arm64/inputs/staged-arm64-review/wheelhouse/dependencies/h11-0.16.0-py3-none-any.whl",
+      "bytes": 37515,
+      "sha256": "63cf8bbe7522de3bf65932fda1d9c2772064ffb3dae62d55932da54b31cb6c86"
+    },
+    {
+      "path": "/tmp/gp718-candidate-contract.stCt5KtL/native-arm64/inputs/staged-arm64-review/wheelhouse/dependencies/httpcore-1.0.9-py3-none-any.whl",
+      "bytes": 78784,
+      "sha256": "2d400746a40668fc9dec9810239072b40b4484b640a8c38fd654a024c7a1bf55"
+    },
+    {
+      "path": "/tmp/gp718-candidate-contract.stCt5KtL/native-arm64/inputs/staged-arm64-review/wheelhouse/dependencies/httpx-0.28.1-py3-none-any.whl",
+      "bytes": 73517,
+      "sha256": "d909fcccc110f8c7faf814ca82a9a4d816bc5a6dbfea25d6591d6985b8ba59ad"
+    },
+    {
+      "path": "/tmp/gp718-candidate-contract.stCt5KtL/native-arm64/inputs/staged-arm64-review/wheelhouse/dependencies/idna-3.19-py3-none-any.whl",
+      "bytes": 68550,
+      "sha256": "815e7be7a7806d54abb586dc943addc79e8b2ee16915059658cbeff4b1b43bf4"
+    },
+    {
+      "path": "/tmp/gp718-candidate-contract.stCt5KtL/native-arm64/inputs/staged-arm64-review/wheelhouse/dependencies/markdown_it_py-4.2.0-py3-none-any.whl",
+      "bytes": 91687,
+      "sha256": "9f7ebbcd14fe59494226453aed97c1070d83f8d24b6fc3a3bcf9a38092641c4a"
+    },
+    {
+      "path": "/tmp/gp718-candidate-contract.stCt5KtL/native-arm64/inputs/staged-arm64-review/wheelhouse/dependencies/mdurl-0.1.2-py3-none-any.whl",
+      "bytes": 9979,
+      "sha256": "84008a41e51615a49fc9966191ff91509e3c40b939176e643fd50a5c2196b8f8"
+    },
+    {
+      "path": "/tmp/gp718-candidate-contract.stCt5KtL/native-arm64/inputs/staged-arm64-review/wheelhouse/dependencies/protobuf-7.35.1-py3-none-any.whl",
+      "bytes": 171659,
+      "sha256": "4bc97768d8fe4ad6743c8a19403e314511ed9f6d13205b687e52421c023ac1b9"
+    },
+    {
+      "path": "/tmp/gp718-candidate-contract.stCt5KtL/native-arm64/inputs/staged-arm64-review/wheelhouse/dependencies/psycopg-3.3.5-py3-none-any.whl",
+      "bytes": 213598,
+      "sha256": "ce5aa5cdb4f9379f00f487590e5890bfa7df9a164648c969ffa628505e21af4e"
+    },
+    {
+      "path": "/tmp/gp718-candidate-contract.stCt5KtL/native-arm64/inputs/staged-arm64-review/wheelhouse/dependencies/psycopg_binary-3.3.5-cp312-cp312-manylinux_2_27_aarch64.manylinux_2_28_aarch64.whl",
+      "bytes": 6824658,
+      "sha256": "d2a61e8147902771df7efe14062a3c8736347850d0d8befcf048235752504f2e"
+    },
+    {
+      "path": "/tmp/gp718-candidate-contract.stCt5KtL/native-arm64/inputs/staged-arm64-review/wheelhouse/dependencies/psycopg_pool-3.3.1-py3-none-any.whl",
+      "bytes": 40023,
+      "sha256": "2af5b432941c4c9ad5c87b3fa410aec910ec8f7c122855897983a06c45f2e4b5"
+    },
+    {
+      "path": "/tmp/gp718-candidate-contract.stCt5KtL/native-arm64/inputs/staged-arm64-review/wheelhouse/dependencies/pycparser-3.0-py3-none-any.whl",
+      "bytes": 48172,
+      "sha256": "b727414169a36b7d524c1c3e31839a521725078d7b2ff038656844266160a992"
+    },
+    {
+      "path": "/tmp/gp718-candidate-contract.stCt5KtL/native-arm64/inputs/staged-arm64-review/wheelhouse/dependencies/pydantic-2.13.5-py3-none-any.whl",
+      "bytes": 472589,
+      "sha256": "346a034f080da3755d8e9cb5e00e8b07de1d39e4f6e2c87d8ab7cafa0b269a73"
+    },
+    {
+      "path": "/tmp/gp718-candidate-contract.stCt5KtL/native-arm64/inputs/staged-arm64-review/wheelhouse/dependencies/pydantic_core-2.46.5-cp312-cp312-manylinux_2_17_aarch64.manylinux2014_aarch64.whl",
+      "bytes": 1951772,
+      "sha256": "4fdc8b93a41521988916eeaa271173fcca7fa0803d62f87675aac8dcec1c8e29"
+    },
+    {
+      "path": "/tmp/gp718-candidate-contract.stCt5KtL/native-arm64/inputs/staged-arm64-review/wheelhouse/dependencies/pygments-2.21.0-py3-none-any.whl",
+      "bytes": 1250147,
+      "sha256": "2363c69b61c4a97c838da3b130dcd6468f4848992b21a82f2a63ec34377137d9"
+    },
+    {
+      "path": "/tmp/gp718-candidate-contract.stCt5KtL/native-arm64/inputs/staged-arm64-review/wheelhouse/dependencies/pyjwt-2.14.0-py3-none-any.whl",
+      "bytes": 32896,
+      "sha256": "ad0cef71c756a56e74863c2919cf0985f72decbcfcb550ee2f422e7c62b5eedc"
+    },
+    {
+      "path": "/tmp/gp718-candidate-contract.stCt5KtL/native-arm64/inputs/staged-arm64-review/wheelhouse/dependencies/rich-15.0.0-py3-none-any.whl",
+      "bytes": 310654,
+      "sha256": "33bd4ef74232fb73fe9279a257718407f169c09b78a87ad3d296f548e27de0bb"
+    },
+    {
+      "path": "/tmp/gp718-candidate-contract.stCt5KtL/native-arm64/inputs/staged-arm64-review/wheelhouse/dependencies/shellingham-1.5.4-py2.py3-none-any.whl",
+      "bytes": 9755,
+      "sha256": "7ecfff8f2fd72616f7481040475a65b2bf8af90a56c89140852d1120324e8686"
+    },
+    {
+      "path": "/tmp/gp718-candidate-contract.stCt5KtL/native-arm64/inputs/staged-arm64-review/wheelhouse/dependencies/starlette-1.6.0-py3-none-any.whl",
+      "bytes": 75969,
+      "sha256": "a86dd39d14bb45f85a3d18525215a9ef0cfd1f192ac793220e72598c90335f0c"
+    },
+    {
+      "path": "/tmp/gp718-candidate-contract.stCt5KtL/native-arm64/inputs/staged-arm64-review/wheelhouse/dependencies/typer-0.27.2-py3-none-any.whl",
+      "bytes": 123130,
+      "sha256": "b3a5fc4342d5fc8fda8fc3010b1cf117e9249aab7fae800c2eff62fd3842d97d"
+    },
+    {
+      "path": "/tmp/gp718-candidate-contract.stCt5KtL/native-arm64/inputs/staged-arm64-review/wheelhouse/dependencies/typing_extensions-4.16.0-py3-none-any.whl",
+      "bytes": 45571,
+      "sha256": "481caa481374e813c1b176ada14e97f1f67a4539ce9cfeb3f350d78d6370c2e8"
+    },
+    {
+      "path": "/tmp/gp718-candidate-contract.stCt5KtL/native-arm64/inputs/staged-arm64-review/wheelhouse/dependencies/typing_inspection-0.4.4-py3-none-any.whl",
+      "bytes": 14750,
+      "sha256": "65b8397ba37ccbce054456aaccddfc91e6e3083c92824df348d96ca832f3f147"
+    },
+    {
+      "path": "/tmp/gp718-candidate-contract.stCt5KtL/native-arm64/inputs/staged-arm64-review/wheelhouse/dependencies/uvicorn-0.53.0-py3-none-any.whl",
+      "bytes": 87081,
+      "sha256": "e8dca71ec86dce5f04e333f0d56cdedf942446e6643b9cea1af0d6d3a02cb03e"
+    },
+    {
+      "path": "/tmp/gp718-candidate-contract.stCt5KtL/native-arm64/inputs/staged-arm64-review/wheelhouse/product/gpu_platform_agent-0.1.0-py3-none-any.whl",
+      "bytes": 880573,
+      "sha256": "ecbc28253c6779c899042878d8a9965a03be0360f75bf033e268da017f87fe4f"
+    },
+    {
+      "path": "/tmp/gp718-candidate-contract.stCt5KtL/native-arm64/inputs/staged-arm64-review/wheelhouse/product/gpu_platform_cli-0.1.0-py3-none-any.whl",
+      "bytes": 26645,
+      "sha256": "d4a72a58ee13a419f29ca5d9b60c284fa6df8b026b613c1b3b9812c1c2993092"
+    },
+    {
+      "path": "/tmp/gp718-candidate-contract.stCt5KtL/native-arm64/inputs/staged-arm64-review/wheelhouse/product/gpu_platform_client-0.1.0-py3-none-any.whl",
+      "bytes": 13725,
+      "sha256": "d87f6487b244680c4e3e72bde39d470bc38f87e0d747d364be3926eb4ba7b436"
+    },
+    {
+      "path": "/tmp/gp718-candidate-contract.stCt5KtL/native-arm64/inputs/staged-arm64-review/wheelhouse/product/gpu_platform_contracts-0.1.0-py3-none-any.whl",
+      "bytes": 37162,
+      "sha256": "2c894d6bc4f4c8991298faaf5cd50861973358ca4cf6c5290b5d8cfefd904464"
+    },
+    {
+      "path": "/tmp/gp718-candidate-contract.stCt5KtL/native-arm64/inputs/staged-arm64-review/wheelhouse/product/gpu_platform_evidence-0.1.0-py3-none-any.whl",
+      "bytes": 165402,
+      "sha256": "25f62924a7af7a9997599a1c98fcd6b4615b38351af95956d31dcb22f0be2075"
+    },
+    {
+      "path": "/tmp/gp718-candidate-contract.stCt5KtL/native-arm64/inputs/staged-arm64-review/wheelhouse/product/gpu_platform_server-0.1.0-py3-none-any.whl",
+      "bytes": 637919,
+      "sha256": "8ed4eff54ce24e583da5b5b2b4e4ce8351e4ea578453baba2b9900d40a815f8f"
+    },
+    {
+      "path": "/tmp/gp718-candidate-contract.stCt5KtL/native-arm64/inputs/staged-arm64-review/wheelhouse/product/gpu_platform_training_sdk-0.1.0-py3-none-any.whl",
+      "bytes": 14507,
+      "sha256": "7fd8abe298776a4f67c68bbce9e8aebf632f5a66d093f3fbc1e6c763a27bc939"
+    },
+    {
+      "path": "/tmp/gp718-candidate-contract.stCt5KtL/native-arm64/native-started.json",
+      "bytes": 625,
+      "sha256": "0386f0b8a407b36b37af0726417c355af0aba870b914e42fa62029ec3f708fdb"
+    },
+    {
+      "path": "/tmp/gp718-candidate-contract.stCt5KtL/native-arm64/native-terminal.json",
+      "bytes": 362,
+      "sha256": "e89811e7c38e2e9fc303da82cdfd4f2831f64db13a7fb8c652307552e234d3ff"
+    },
+    {
+      "path": "/tmp/gp718-candidate-contract.stCt5KtL/native-preflight.json",
+      "bytes": 98401,
+      "sha256": "b453d439d1a5a535218b4ce45ec518431259aa47942aba7c6f091eb2cdc55acc"
+    },
+    {
+      "path": "/tmp/gp718-candidate-contract.stCt5KtL/prepare-cpu.py",
+      "bytes": 3728,
+      "sha256": "598e9984ca1a2f454d75d811deb7bd09f184e51414be6c91e54fdb87ade648e5"
+    },
+    {
+      "path": "/tmp/gp718-candidate-contract.stCt5KtL/prepare-native.py",
+      "bytes": 3932,
+      "sha256": "54faebb80b7f287ed5203f279dcebdf3b44c6ea3c42b48c1441f151c88acea7a"
+    },
+    {
+      "path": "/tmp/gp718-candidate-contract.stCt5KtL/related-final/source-after.json",
+      "bytes": 212073,
+      "sha256": "034faba745bf33642372a051850a2f8c9ed6963e79bdbb94aba83037cdd6b43f"
+    },
+    {
+      "path": "/tmp/gp718-candidate-contract.stCt5KtL/review-integrated.json",
+      "bytes": 1547,
+      "sha256": "ad9d9eb0fa97d3490033b9fe6d122bab52492fd105d3c8ff929ef03308408b98"
+    },
+    {
+      "path": "/tmp/gp718-candidate-contract.stCt5KtL/run-full.py",
+      "bytes": 9320,
+      "sha256": "e552c32191078c542704a0eba2bc25dde20866be4ed39cb42612efea09315e65"
+    },
+    {
+      "path": "/tmp/gp719-fixed-candidate.9BxQ6JMe/artifact-audit.json",
+      "bytes": 5213,
+      "sha256": "84fe9c07703a0593e3156ffab88d0d5bb09a9789b7ac6550867c937e099eee6a"
+    },
+    {
+      "path": "/tmp/gp719-fixed-candidate.9BxQ6JMe/audit-artifacts.py",
+      "bytes": 6828,
+      "sha256": "4f5cca86468956c9b7038dc2f355ef0d19893e6f7f46c01469d99b164c7ffbed"
+    },
+    {
+      "path": "/tmp/gp719-fixed-candidate.9BxQ6JMe/make-evidence.py",
+      "bytes": 2959,
+      "sha256": "8942ca379b76baddd9e3e4a0bc176edbdce709156c9f79fcd2ffe57c53af6bd0"
+    }
+  ]
+}
