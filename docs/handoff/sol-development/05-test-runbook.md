@@ -1,6 +1,14 @@
 # 05 — 개발·시험·빌드·증거 기록 실행 안내
 
-## v0.716 현재 — 원래 Finish 실패 원문·별도 제한 진단
+## v0.717 현재 — 자기 pidfd 실제 인터럽트·보정 red/green·최종 회귀
+
+[명령·원문·범위](../../design/bounded-pidfd-eintr-v0717.md). 새 자기 process/thread만 SIGURG를 사용한10초 probe actual exit0·EINTR8931·다른 오류0·마지막 same pidfd alive다. 원래 pytest/pilot에 신호/attach0이다. Go 조건9+상위1의 red10 run/4통과/6실패→green10통과·전체 native664/race664(각130상위/하위 포함)·Python 관련5파일125수집/call/종료/통과·raw/JUnit/source exact다. Go10패키지 중2fixture에는 TEST가 없어 통과로 세지 않는다. 정적13명령/mypy680 통과·source1713/기존1711/보존45 불변이다.
+
+초기125건은13 call/통과·112 VCS metadata fixture setup 오류였다. 원문 보존 뒤 TEST 전용 GOFLAGS=-buildvcs=false·명시적 source SHA로 같은125건을 새 출력에 검증했다. 제품/TEST/timeout 수정·초기 통과 가산0이다. source1713 전체21502건은 수집만·전수 실행/통과0이다.
+
+순서40805는 실제 exit1·885수집/call/종료·884통과/Begin 실패1·목표 Finish 정상이다. 원래 실패 해결로 가산하지 않는다. 감사기 duplicate failures 키 TypeError는 원본/SHA를 보존하고 상세 필드만 failure_details로 분리해 대조했다. 원전수10765의 actual exit1 후 v2 감사에 관측 exit1만 전달했다. **21502수집/call/종료·21501통과/1실패·오류/skip0**, raw collection/JSONL/report/JUnit/source1712/보존45 exact·감사 actual exit0이며 source1713의 전수 통과는 아니다. 종료된 handle/writer를 다시 poll/실행하지 않는다. 다음은 같은 후보/native/설치자 RC source 고정·관련 검증·전수1회→실제P1/P2/P3/RC다.
+
+## v0.716 이력 — 원래 Finish 실패 원문·별도 제한 진단
 
 [실제 명령/원문·결과 구분](../../design/full-finish-failure-v0716.md). 같은10765/full-7의 초기 Finish 실패를 newline까지 완성된 raw byte prefix/SHA로 보존했다. 기존 예외 chain의 TEST272→finish67 assertion은 allocation 변조 전이며 원인을 추측하지 않는다. 원래 process attach/신호/재시작·결과 변경0이다.
 

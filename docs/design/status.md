@@ -1,4 +1,16 @@
-# v0.716 현재 — 원전수 초기 Finish 실패·원인 진단 중
+# v0.717 현재 — 실제 pidfd EINTR·제한된 syscall 재검사 보정
+
+[구현·실제 시험·역사적 원인 구분](bounded-pidfd-eintr-v0717.md). 개발 호스트의 자기 process/thread만 사용한10초 자가 커널 시험에서 alive pidfd의 Poll(0) EINTR8931회·다른 오류0을 확인했다. 같은 held FD/interest/timeout0 syscall만 exact EINTR에 최대3회로 제한했고 지속 오류/peer 종료·기존 신원/current/CAS·RPC/회계 검사는 보존했다. client의 나머지 전체 bytes·기존 source1711개 불변·새 Go TEST1개/source1713이다.
+
+Go red10 run/4통과/6실패→green10통과(상위1/조건9 포함)·전체 native664/별도 race664·Python 관련5파일125수집/call/종료/통과·정적13명령/mypy680 통과다. 초기125건의112 fixture VCS setup 오류는 보존·가산0·TEST 도구 환경만 교정했다. 현재 수정 source 전체21502건은 수집만·전수 실행/통과0이다.
+
+원래31파일 순서 진단40805는 실제 exit1·885수집/call/종료·884통과/Begin 실패1, 목표 Finish 사례는 정상·원래 실패 미재현이다. 정확한 역사적 client errno/원인을 이번 보정으로 해결했다고 단정하지 않는다. 감사기 중복 출력 키 오류는 원문 보존 후 상세 필드만 분리했다.
+
+이전 main/source1712 원전수10765는 **실제 exit1·21502수집/call/종료·21501통과/Finish 실패1·오류/skip0**으로 끝났다. raw collection/JSONL/report/JUnit·source1712 전후SHA/보존45를 v2 감사 actual exit0으로 대조했고 이전 대기 publication도 snapshot 보존했다. 수정 source1713의 전수 통과로 소급하지 않는다. 원래 source reader는 종료했고 검토/커밋·통합으로 전달한다.
+
+다음은 같은 후보/native/닫힌 설치자 계약까지 묶어 RC source 고정·관련 검증·전수1회→실제P1 GPU/독립 증거/중앙 비영 정산·다중노드→동일 설치P2/P3/RC다. 실제 배포/GPU/정산0·제품690/수용694·후보712 LOCAL/697 철회·oldGap/Unknown180·첫 배포판 미완료다.
+
+# v0.716 이력 — 원전수 초기 Finish 실패·원인 진단 중
 
 [실제 실패 위치·독립 진단·다음 개발/시험](full-finish-failure-v0716.md). 같은10765/source1712/21502건 전수의 full-7에서 GPU plan allocation 사례1개가 초기 supply-finish 확인에 실패했다. 변조 주입 전의 거절이며 allocation 검증 결함이나 timeout/EINTR/부하 원인으로 단정하지 않는다. 원래 setup-pass/call-fail/teardown-pass·exception chain과 raw byte prefix를 보존했다. 전수 최종 집계 전·현재 수용/후보 승격0이다.
 

@@ -1,6 +1,14 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
-## v0.716 현재 — 전수 초기 Finish 실패·보정 전 원인 규명
+## v0.717 현재 — 실제 syscall EINTR 보정·관련/경쟁 시험 완료
+
+[근거·구현·실제 결과](../../design/bounded-pidfd-eintr-v0717.md). 자기 process/thread의10초 kernel probe에서 alive pidfd Poll(0)의 EINTR8931회를 확인하고 같은0-timeout 읽기만 최대3회로 제한했다. 다른 오류/peer 종료/current·신원·RPC·회계 경계 불변이다. Go red10중6실패→green10통과·전체 native664/race664·Python5파일125통과·정적13명령 통과다. 초기112 VCS fixture setup 오류·원래 실패는 보존/가산0이다. source1713의 전체21502건은 수집만이다.
+
+순서 진단40805는 actual exit1·885실행/종료·884통과/별도 Begin 실패1이며 원래 Finish는 미재현·정확한 과거 원인 미확정이다. 이전 main/source1712 원전수10765도 actual exit1·21502수집/call/종료·21501통과/1실패·오류/skip0으로 끝났고 raw/JUnit/source/보존45를 대조했다. 그 통과를 수정 source1713으로 소급하지 않는다. 모든 원래 source reader 종료 후 검토/커밋·통합으로 전달한다.
+
+다음 **CI/P1-O3/R2:** 같은 후보/native/닫힌 설치자까지 묶어 RC source 고정·관련 검증·전수1회→같은 실제 user GPU/독립 allocation/end/fence/전체 inventory/host FD-VMA/S1/raw/archive/headACK/current·기존 중앙 비영 정산/다중노드→동일 설치P2/P3/RC다. 제품690/수용694·후보712 LOCAL/697 철회·oldGap/Unknown180·첫 배포판 미완료를 유지한다.
+
+## v0.716 이력 — 전수 초기 Finish 실패·보정 전 원인 규명
 
 [원래 실패·미재현·미완료 조건](../../design/full-finish-failure-v0716.md). 같은 전수10765/full-7의 allocation 사례는 변조 주입 전 초기 Finish에서 실패했다. 원래 phase/exception/raw prefix를 보존했고 단독1/직전2 진단 exit0은 원인 재현·해결이 아니다. 진단 호출3/고유2·원전수/전체 통과 가산0이다. 생산/TEST·timeout·현재 권한/회계 변경0·고정31파일/885선택 진단40805 진행 중이다.
 

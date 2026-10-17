@@ -43,11 +43,24 @@ func bounded(path string, limit int64) ([]byte, error) {
 	return raw, nil
 }
 
+// pollPIDFDReadiness only observes a held descriptor; it never establishes
+// peer identity, reconnects, or grants execution/physical-release authority.
+// Retry only the side-effect-free zero-timeout syscall after EINTR, at most
+// three attempts. Persistent interruption and every other result remain errors
+// or readiness for the caller's unchanged fail-closed current checks.
+func pollPIDFDReadiness(fds []unix.PollFd, poll func([]unix.PollFd, int) (int, error)) (int, error) {
+	ready, err := poll(fds, 0)
+	for attempt := 1; err == unix.EINTR && attempt < 3; attempt++ {
+		ready, err = poll(fds, 0)
+	}
+	return ready, err
+}
+
 func (p *heldPeer) kernelCurrent() error {
 	if p.fd < 0 {
 		return rejected
 	}
-	ready, err := unix.Poll([]unix.PollFd{{Fd: int32(p.fd), Events: unix.POLLIN}}, 0)
+	ready, err := pollPIDFDReadiness([]unix.PollFd{{Fd: int32(p.fd), Events: unix.POLLIN}}, unix.Poll)
 	if err != nil || ready != 0 {
 		return rejected
 	}

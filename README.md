@@ -2,7 +2,11 @@
 
 ## 현재 상태
 
-## v0.716 현재
+## v0.717 현재
+
+[실제 pidfd EINTR·제한된 읽기 재검사](docs/design/bounded-pidfd-eintr-v0717.md): 자기 kernel probe EINTR8931회를 근거로 같은 held FD의 Poll(0)만 최대3회로 제한했다. Go red10중6실패→green10통과·native664/race664·Python 관련125·정적13명령 통과다. 신원/current·RPC/timeout/회계 경계는 유지한다. 이전 source1712 전수는21502실행/종료·21501통과/1실패로 실제 종료·대조했고 source1713에는 가산하지 않는다. 수정 source 전체21502건은 수집만이며 정확한 과거 원인·실제P1/P2/P3 수용은 남는다. 첫 배포판 미완료다.
+
+## v0.716 이력
 
 [원전수 초기 Finish 실패·제한 진단](docs/design/full-finish-failure-v0716.md): 같은21502건 전수에서 GPU plan 사례의 변조 전 초기 Finish 거절1건을 확인·원문 보존했다. 단독1/직전2 진단은 정상·원인 미재현이며 원전수 통과/실패 해결에 가산하지 않는다. 고정31파일/885선택 순서 진단은 진행 중이다. 생산/TEST·timeout 변경0·후보 승격0이다. 다음은 원인 규명/보정·관련 시험·고정 source 전수→실제P1/P2/P3/RC다. 첫 배포판 미완료다.
 
