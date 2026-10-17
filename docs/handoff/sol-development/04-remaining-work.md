@@ -1,6 +1,12 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
-## v0.713 현재 — 새 후보712 설치자·실제 dry-run 완료
+## v0.714 현재 — 공개 compiled ABI 입력 대조·실제 수용은 별도
+
+[검증·비권한 범위](../../design/public-driver-abi-v0714.md). Ubuntu 서명 사슬로 공개 정확 버전 package2개를 로컬 추출했고 signed module의 전체 SHA/build ID가 생산 pin/과거694와 일치했다. release75/export319/ops5·기존 BTF56/16/48을 정적으로 대조했다. 새 host read/반출/설치/observer·현재 loaded 검증·physical authority/GPU/회계 효과0·생산/TEST 변경/신규 pytest0이다.
+
+다음 **CI/P1-O3/R2:** 같은10765/21502건 전수 종료·실패/raw collection/report/JUnit/source 대조→같은 source AMD64 native/capsule→현재 환경/권한/실제 전달/core-hook 영향·같은 user GPU/독립 allocation·end·fence/전체 inventory/host FD-VMA/S1/raw/archive/headACK/current·기존 중앙 비영 정산/다중노드→동일 설치P2/P3/RC다. private ELF 반출 없이 정적 입력을 대조했지만 실제 관측 code 전달/긍정 실행 조건은 별개다. 원래 실패/oldGap/Unknown180·첫 배포판 미완료를 유지한다. 전수 source는 고정·문서 branch 통합은 실제 종료 후다.
+
+## v0.713 이력 — 새 후보712 설치자·실제 dry-run 완료
 
 [최소 구현·시험·범위](../../design/reviewed-candidate-installer-v0713.md). 같은 제품 source4e970bb의 후보712 image/CPU·변경 없는 ARM capsule을 대조하고 닫힌 설치자에712만 추가했다. 신규10건 red7실패→green10통과·최종 관련14파일647통과·정적10명령/mypy680 통과다. 실제 기존 namespace server dry-run5건·전후 상태 불변이며 apply/import/host/GPU/정산0이다.
 

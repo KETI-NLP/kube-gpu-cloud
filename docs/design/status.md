@@ -1,4 +1,12 @@
-# v0.713 현재 — 보정 후보712·설치자·실제 server dry-run
+# v0.714 현재 — 공개 서명 드라이버 입력·고정 정적 ABI 대조
+
+[출처·실제 로컬 분석·다음 작업](public-driver-abi-v0714.md). Ubuntu InRelease 서명/현재 Date→Packages SHA→정확한 arm64 package2개/SHA를 검증했다. 공개 signed nvidia.ko의 전체 SHA/build ID/srcversion이 생산 pin·과거 실제694와 일치하며 다른 SHA의 objects 파일은 동일 입력으로 채택하지 않았다. 현재 loaded 상태의 재검증은 아니다.
+
+기존 LLVM으로 release75/export319 명령·ops5·기존 pure BTF56/16/48을 대조했다. 고정 ELF의 비NULL/정상 제어흐름 모델은 kfree 호출을 지나지만 실제 free/전체 inventory/물리 반환/authority 증거로 승격하지 않는다. 생산/TEST·현재 권한/CAS·기존 독립 free 관측 불변·신규 pytest0·Spark source/ELF 반출·host 설치/새 hook/GPU/DB/회계 효과0이다. 도구/로컬 helper의 초기 실패도 보존했다.
+
+같은10765/21502건 전수는 진행 중이며 source1712/main5bbf899를 고정한다. 준비 기록만 별도 문서 branch에서 검토/커밋·전수와 후속 source reader 종료 전 main 통합0이다. 다음은 전수 실제 종료·원문/실패/source 대조→같은 source AMD64 native/capsule→실제 전달/core-hook 영향·같은 user GPU/독립 증거/중앙 비영 정산·다중노드→동일 설치P2/P3/RC다. 제품690/수용694·후보712 로컬/697 철회·oldGap/Unknown180·첫 배포판 미완료다.
+
+# v0.713 이력 — 보정 후보712·설치자·실제 server dry-run
 
 [구현·실제 시험·다음 작업](reviewed-candidate-installer-v0713.md). 전수 통과 제품 source4e970bb의 새 image712를 별도로 준비하고 공식 닫힌 설치자에는712 한 항목만 추가했다. 현재 권한/CAS·응답 유실/멱등 재시작·non-release 보존 경계 불변이다. 신규10건 수정 전3통과/7실패→후10통과, 최종 관련14파일 **647수집/call/종료/통과·실패/오류/skip0**·정적10명령/mypy680 통과다. 초기 socket EPERM11실패 원문은 보존·가산0이다.
 

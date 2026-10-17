@@ -1,0 +1,361 @@
+{
+  "development_version": "0.714",
+  "schema": 62,
+  "baseline_commit": "5bbf899a6f0ed7ed06832e9ba3b4777f54af124f",
+  "product_source_commit": "4e970bb43c47bae9fd7e4f7ba4133ba49865a950",
+  "observed_at": "2026-10-17T12:23:56.845722+00:00",
+  "scope": "LOCAL Ubuntu-authenticated public module/static callback ABI only; no pilot host transfer or live probe",
+  "publication": {
+    "observed_at": "2026-10-17T12:14:44.167393+00:00",
+    "origin": "Ubuntu",
+    "suite": "noble-updates",
+    "public_archive_only": true,
+    "archive_keyring_sha256": "80a36b0a6de2f69f49d2df75ef473ccde121e9e190b9ea01d20a4f63778d5c31",
+    "signature_valid": true,
+    "signed_release_Date": "Sat, 17 Oct 2026  6:20:43 UTC",
+    "InRelease_sha256": "8171895f16be1fb2725426c4c26ab17ad9a3667ffb0d8faaedd15c3c6d7a4cd3",
+    "authenticated_Packages_sha256": "e6e0b054af25666211061ec911d7d134e3180da01fc36226b6a5dc60f4230354",
+    "packages": [
+      {
+        "package": "linux-modules-nvidia-580-open-7.0.0-1019-nvidia",
+        "version": "7.0.0-1019.19~24.04.2+2",
+        "architecture": "arm64",
+        "URL": "https://ports.ubuntu.com/ubuntu-ports/pool/restricted/l/linux-restricted-signatures-nvidia-7.0/linux-modules-nvidia-580-open-7.0.0-1019-nvidia_7.0.0-1019.19~24.04.2+2_arm64.deb",
+        "sha256": "04ac2a1f926c9a9a677fbeac2bdc6c1230f6f687d090b9907aeba54397d12f71",
+        "bytes": 7898908,
+        "dependencies": "linux-image-7.0.0-1019-nvidia | linux-image-unsigned-7.0.0-1019-nvidia, nvidia-kernel-common-580 (<= 580.178.04-1), nvidia-kernel-common-580 (>= 580.178.04)",
+        "extracted_to": "/tmp/gp-public-driver-abi.45qMZJBl/public-linux-modules-nvidia-580-open-7.0.0-1019-nvidia",
+        "module_or_object_paths": [
+          "lib/modules/7.0.0-1019-nvidia/kernel/nvidia-580-open/nvidia-drm.ko",
+          "lib/modules/7.0.0-1019-nvidia/kernel/nvidia-580-open/nvidia-modeset.ko",
+          "lib/modules/7.0.0-1019-nvidia/kernel/nvidia-580-open/nvidia-peermem.ko",
+          "lib/modules/7.0.0-1019-nvidia/kernel/nvidia-580-open/nvidia-uvm.ko",
+          "lib/modules/7.0.0-1019-nvidia/kernel/nvidia-580-open/nvidia.ko"
+        ]
+      },
+      {
+        "package": "linux-objects-nvidia-580-open-7.0.0-1019-nvidia",
+        "version": "7.0.0-1019.19~24.04.2+2",
+        "architecture": "arm64",
+        "URL": "https://ports.ubuntu.com/ubuntu-ports/pool/restricted/l/linux-restricted-modules-nvidia-7.0/linux-objects-nvidia-580-open-7.0.0-1019-nvidia_7.0.0-1019.19~24.04.2+2_arm64.deb",
+        "sha256": "d68f80488778fa96d60d91b58666e41d669997b7f59d8c4cffed95ae757783f4",
+        "bytes": 7895120,
+        "dependencies": "binutils",
+        "extracted_to": "/tmp/gp-public-driver-abi.45qMZJBl/public-linux-objects-nvidia-580-open-7.0.0-1019-nvidia",
+        "module_or_object_paths": [
+          "lib/modules/7.0.0-1019-nvidia/kernel/nvidia-580-open/nvidia-drm.ko",
+          "lib/modules/7.0.0-1019-nvidia/kernel/nvidia-580-open/nvidia-modeset.ko",
+          "lib/modules/7.0.0-1019-nvidia/kernel/nvidia-580-open/nvidia-peermem.ko",
+          "lib/modules/7.0.0-1019-nvidia/kernel/nvidia-580-open/nvidia-uvm.ko",
+          "lib/modules/7.0.0-1019-nvidia/kernel/nvidia-580-open/nvidia.ko"
+        ]
+      }
+    ],
+    "package_installation_or_postinst_execution": 0,
+    "pilot_host_read_write_source_ELF_or_credentials_transfer": 0,
+    "loaded_module_equivalence_or_callback_ABI_proven": false,
+    "allocation_fence_physical_release_or_GPU_authority": false
+  },
+  "exact_public_module": {
+    "module_sha256": "b6ec4003f5cebfde5d45c21d94c0929a98bca89a28dd4ca326de32447da47719",
+    "build_id": "5a0ca94ed7552d0098a416f0e07bab6246e70155",
+    "srcversion": "B9F87D2C66AEAE721A6DFF6",
+    "kernel": "7.0.0-1019-nvidia",
+    "matches_existing_profile_and_historical694": true,
+    "current_loaded_state_proven": false
+  },
+  "local_decoder": {
+    "LLVM_library": "/lib/x86_64-linux-gnu/libLLVM.so.20.1",
+    "LLVM_library_sha256": "4b93481bd1c9d42c0951275dd275d4a9d30db78c309ae2cc0405669bc6dbbf8a",
+    "LLVM_C_API_source": "https://raw.githubusercontent.com/llvm/llvm-project/llvmorg-20.1.8/llvm/include/llvm-c/Disassembler.h",
+    "release_instructions": 75,
+    "export_instructions": 319,
+    "ops_callback_entries": 5,
+    "initial_named_relocation_assertion_failed": true,
+    "corrected_exact_section_plus_addend_resolution": true
+  },
+  "static_flow": {
+    "public_signed_module_sha256": "b6ec4003f5cebfde5d45c21d94c0929a98bca89a28dd4ca326de32447da47719",
+    "matches_existing_production_profile_and_historical694": true,
+    "release_function_bytes": 300,
+    "release_decoded_instructions": 75,
+    "export_decoded_instructions": 319,
+    "ops_bytes": 96,
+    "ops_callback_entries": 5,
+    "ops_release_field_offset": 48,
+    "export_info_stack_base": 32,
+    "compiled_ops_field_offset": 16,
+    "compiled_priv_field_offset": 48,
+    "matches_previously_verified_public_BTF_layout_56_16_48": true,
+    "release_direct_calls": [
+      {
+        "function_offset": 112,
+        "callee": "nv_dma_buf_undup_mem_handles.constprop.0"
+      },
+      {
+        "function_offset": 136,
+        "callee": "rm_dma_buf_put_client_and_device"
+      },
+      {
+        "function_offset": 164,
+        "callee": "os_free_mem"
+      },
+      {
+        "function_offset": 176,
+        "callee": "kfree"
+      },
+      {
+        "function_offset": 192,
+        "callee": "nvidia_dev_put"
+      },
+      {
+        "function_offset": 276,
+        "callee": "nv_dma_buf_put_phys_addresses"
+      }
+    ],
+    "explicit_private_pointer_kfree_call_offset": 176,
+    "compiled_release_stack_allocation_or_free_call_present": false,
+    "abstract_nonnull_normal_return_paths_include_kfree_call": true,
+    "abstract_state_count": 75,
+    "null_private_normal_return_bypasses_kfree": true,
+    "model_assumptions": [
+      "exact fixed public ELF bytes",
+      "non-null original opaque private input",
+      "normal instruction control flow only",
+      "external calls return normally to call site",
+      "warning trap resumes at next instruction",
+      "no claim about exception recovery or actual live execution"
+    ],
+    "not_a_new_production_validator_or_free_receipt": true,
+    "existing_independent_private_free_observer_not_removed_or_relaxed": true,
+    "observed_current_loaded_state_BPF_verifier_or_new_hooks": false,
+    "actual_opaque_private_free_backing_firmware_whole_target_or_user_GPU_proven": false,
+    "allocation_fence_physical_release_or_accounting_authority": false,
+    "pilot_host_access_or_remote_private_source_ELF_transfer": 0
+  },
+  "public_inputs": {
+    "previous_approved_public_BTF_pin": {
+      "path": "/tmp/gp696.licBbjQs/spark-vmlinux.btf",
+      "bytes": 8235576,
+      "sha256": "89a05ad03e17cb1d654812491b29d4bf9d99839f04c948f60217868d30412cb0"
+    },
+    "existing_pure_layout_decoder_result": [
+      56,
+      16,
+      48
+    ],
+    "original_public_source_pins": [
+      {
+        "path": "/tmp/gp638.TKbNdDLO/open-gpu-kernel-modules-580.178.04/kernel-open/nvidia/nv-dmabuf.c",
+        "bytes": 51395,
+        "sha256": "582f72df921679ebe300a3ba0e92aefeb574100a14a0aa8c2c998ebd30c078aa",
+        "url": "https://github.com/NVIDIA/open-gpu-kernel-modules/blob/580.178.04/kernel-open/nvidia/nv-dmabuf.c"
+      },
+      {
+        "path": "/tmp/gp638.TKbNdDLO/open-gpu-kernel-modules-580.178.04/kernel-open/common/inc/nv-linux.h",
+        "bytes": 61378,
+        "sha256": "f42689de8a2608926ec792325d8f383b9e87c567be0e640860156b68456fd253",
+        "url": "https://github.com/NVIDIA/open-gpu-kernel-modules/blob/580.178.04/kernel-open/common/inc/nv-linux.h"
+      }
+    ],
+    "signed_public_module_matches_production_pinned_profile": true,
+    "unsigned_object_module_sha256": "871e1189c1d08893b21a5ffdc9ba664161d4419ce570fa2442714dc391ef65c4",
+    "unsigned_object_not_equivalent_to_pinned_signed_file": true,
+    "production_current_or_factory_or_trace_not_invoked": true,
+    "product_source_changed": false,
+    "live_host_probe_or_authority": false
+  },
+  "initial_tool_and_helper_failures_preserved_not_accepted": true,
+  "production_or_TEST_source_changes": 0,
+  "new_pytest_collected_executed_passed": 0,
+  "current_whole_session": 10765,
+  "current_whole_collected": 21502,
+  "current_whole_final_acceptance_pending": true,
+  "no_partial_or_previous_whole_passes_adopted": true,
+  "main_HEAD_and_source1712_kept_fixed": true,
+  "previous_denied_private_transfers_not_retried_or_repackaged": true,
+  "package_installation_or_postinst_new_host_hook_GPU_DB35_or_accounting_effects": 0,
+  "existing_free_observer_and_authority_rejection_not_relaxed": true,
+  "actual_product_image": 690,
+  "last_actual_acceptance": 694,
+  "candidate712_local_only": true,
+  "candidate697_withdrawn": true,
+  "first_release_complete": false,
+  "private_references": [
+    {
+      "path": "/lib/x86_64-linux-gnu/libLLVM.so.20.1",
+      "bytes": 143545784,
+      "sha256": "4b93481bd1c9d42c0951275dd275d4a9d30db78c309ae2cc0405669bc6dbbf8a"
+    },
+    {
+      "path": "/tmp/gp-public-driver-abi.45qMZJBl/InRelease",
+      "bytes": 126125,
+      "sha256": "8171895f16be1fb2725426c4c26ab17ad9a3667ffb0d8faaedd15c3c6d7a4cd3"
+    },
+    {
+      "path": "/tmp/gp-public-driver-abi.45qMZJBl/InRelease.curl.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/tmp/gp-public-driver-abi.45qMZJBl/Packages.xz",
+      "bytes": 2678308,
+      "sha256": "e6e0b054af25666211061ec911d7d134e3180da01fc36226b6a5dc60f4230354"
+    },
+    {
+      "path": "/tmp/gp-public-driver-abi.45qMZJBl/Packages.xz.curl.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/tmp/gp-public-driver-abi.45qMZJBl/Release.verified",
+      "bytes": 125243,
+      "sha256": "65b2e28715ff1b089dde261664290df1656060c49977f701add96a8a8247cfa9"
+    },
+    {
+      "path": "/tmp/gp-public-driver-abi.45qMZJBl/check-public-inputs-v2.py",
+      "bytes": 2821,
+      "sha256": "5af24bdc7b3c982c7ff743816544d1ee1d4bed7ca6d7eeb1f140fa92cd301442"
+    },
+    {
+      "path": "/tmp/gp-public-driver-abi.45qMZJBl/check-public-inputs.py",
+      "bytes": 2801,
+      "sha256": "8a2297cbb9d95d69e42e016b34bbddef44b0d6b15fab746ee828b95cf86e43c9"
+    },
+    {
+      "path": "/tmp/gp-public-driver-abi.45qMZJBl/decode-public-v2.py",
+      "bytes": 8552,
+      "sha256": "c2862bd4239ba5b83d69f07f5ec61f52f7be771a64cc5094ff003ce3f03c7b50"
+    },
+    {
+      "path": "/tmp/gp-public-driver-abi.45qMZJBl/decode-public.py",
+      "bytes": 7685,
+      "sha256": "8265fff12ce50d8603a65d5fd09da12a7e2739018fe4a7002898cc04a0f696d7"
+    },
+    {
+      "path": "/tmp/gp-public-driver-abi.45qMZJBl/fetch-public.py",
+      "bytes": 5813,
+      "sha256": "2a13c1554029f9556768409ec952ffd50d6b9e3b93eda19c4db1e4574f8b3aff"
+    },
+    {
+      "path": "/tmp/gp-public-driver-abi.45qMZJBl/flow-audit.py",
+      "bytes": 6412,
+      "sha256": "9febdd39c5408bbbaf6ad06413362b4464d6c76aa01d7ae574dfc890491a1970"
+    },
+    {
+      "path": "/tmp/gp-public-driver-abi.45qMZJBl/initial-decoder-terminal.json",
+      "bytes": 600,
+      "sha256": "942c56519a73fa426beb3b30e16fe43c7b8a3d64b37c8c84adf645f845f9c3d9"
+    },
+    {
+      "path": "/tmp/gp-public-driver-abi.45qMZJBl/initial-input-check-terminal.json",
+      "bytes": 315,
+      "sha256": "7f536e50eb7bac7b3e3c7b93a739990986ddccddf363332c29409ec5713bd45e"
+    },
+    {
+      "path": "/tmp/gp-public-driver-abi.45qMZJBl/linux-modules-nvidia-580-open-7.0.0-1019-nvidia.extract.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/tmp/gp-public-driver-abi.45qMZJBl/linux-modules-nvidia-580-open-7.0.0-1019-nvidia_7.0.0-1019.19~24.04.2+2_arm64.deb",
+      "bytes": 7898908,
+      "sha256": "04ac2a1f926c9a9a677fbeac2bdc6c1230f6f687d090b9907aeba54397d12f71"
+    },
+    {
+      "path": "/tmp/gp-public-driver-abi.45qMZJBl/linux-modules-nvidia-580-open-7.0.0-1019-nvidia_7.0.0-1019.19~24.04.2+2_arm64.deb.curl.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/tmp/gp-public-driver-abi.45qMZJBl/linux-objects-nvidia-580-open-7.0.0-1019-nvidia.extract.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/tmp/gp-public-driver-abi.45qMZJBl/linux-objects-nvidia-580-open-7.0.0-1019-nvidia_7.0.0-1019.19~24.04.2+2_arm64.deb",
+      "bytes": 7895120,
+      "sha256": "d68f80488778fa96d60d91b58666e41d669997b7f59d8c4cffed95ae757783f4"
+    },
+    {
+      "path": "/tmp/gp-public-driver-abi.45qMZJBl/linux-objects-nvidia-580-open-7.0.0-1019-nvidia_7.0.0-1019.19~24.04.2+2_arm64.deb.curl.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/tmp/gp-public-driver-abi.45qMZJBl/local-decode-result.json",
+      "bytes": 74227,
+      "sha256": "c07932c2397fbed50b9b3e0ec64f835964fedc1fec4c47692cfdbbce715fb744"
+    },
+    {
+      "path": "/tmp/gp-public-driver-abi.45qMZJBl/make-evidence.py",
+      "bytes": 3492,
+      "sha256": "015c42bd3880f2592677c4eddc12db361f7f0a816942473e87d1f49abb4676df"
+    },
+    {
+      "path": "/tmp/gp-public-driver-abi.45qMZJBl/public-inputs-audit.json",
+      "bytes": 1358,
+      "sha256": "99abf62973ee1bd7dfd9beffc061e66e4761b8c62aafbf919b217ab8992163fa"
+    },
+    {
+      "path": "/tmp/gp-public-driver-abi.45qMZJBl/public-linux-modules-nvidia-580-open-7.0.0-1019-nvidia/lib/modules/7.0.0-1019-nvidia/kernel/nvidia-580-open/nvidia.ko",
+      "bytes": 19237726,
+      "sha256": "b6ec4003f5cebfde5d45c21d94c0929a98bca89a28dd4ca326de32447da47719"
+    },
+    {
+      "path": "/tmp/gp-public-driver-abi.45qMZJBl/public-linux-objects-nvidia-580-open-7.0.0-1019-nvidia/lib/modules/7.0.0-1019-nvidia/kernel/nvidia-580-open/nvidia.ko",
+      "bytes": 19236936,
+      "sha256": "871e1189c1d08893b21a5ffdc9ba664161d4419ce570fa2442714dc391ef65c4"
+    },
+    {
+      "path": "/tmp/gp-public-driver-abi.45qMZJBl/public-packages-result.json",
+      "bytes": 2997,
+      "sha256": "66a9a604739a321b400b08cc122b610c0e5db772f2b6abb5ba608b9daf8542d9"
+    },
+    {
+      "path": "/tmp/gp-public-driver-abi.45qMZJBl/public-symbols.txt",
+      "bytes": 3600591,
+      "sha256": "0f9a5a8ff2ebc332d8f5d9b8494700a17d6c1aa017cef2ed6f2185756e15b8b0"
+    },
+    {
+      "path": "/tmp/gp-public-driver-abi.45qMZJBl/signature.status",
+      "bytes": 411,
+      "sha256": "63eb5a49554241c95e69a3c1c81c2bd2671b37b6f40c92f7b3e7dd0a52afcc00"
+    },
+    {
+      "path": "/tmp/gp-public-driver-abi.45qMZJBl/signature.stderr",
+      "bytes": 221,
+      "sha256": "07f4b951a9dcfe5772134e01859a67d0e7ea77067058a0d97b52ce26b6fdecc0"
+    },
+    {
+      "path": "/tmp/gp-public-driver-abi.45qMZJBl/static-flow-audit.json",
+      "bytes": 2078,
+      "sha256": "573018f68327d065b3e8f709983753f2296f06e234136070c300ed533538d590"
+    },
+    {
+      "path": "/tmp/gp638.TKbNdDLO/open-gpu-kernel-modules-580.178.04/kernel-open/common/inc/nv-linux.h",
+      "bytes": 61378,
+      "sha256": "f42689de8a2608926ec792325d8f383b9e87c567be0e640860156b68456fd253"
+    },
+    {
+      "path": "/tmp/gp638.TKbNdDLO/open-gpu-kernel-modules-580.178.04/kernel-open/nvidia/nv-dmabuf.c",
+      "bytes": 51395,
+      "sha256": "582f72df921679ebe300a3ba0e92aefeb574100a14a0aa8c2c998ebd30c078aa"
+    },
+    {
+      "path": "/tmp/gp696.licBbjQs/spark-vmlinux.btf",
+      "bytes": 8235576,
+      "sha256": "89a05ad03e17cb1d654812491b29d4bf9d99839f04c948f60217868d30412cb0"
+    },
+    {
+      "path": "/tmp/gp713-reviewed-candidate.mfMQIGr7/full-actual/source-before.json",
+      "bytes": 211943,
+      "sha256": "868bfe8fa49a5dfe32be42d8ff9459ad20cfeb9f1715f7117a01e1af39887bd7"
+    },
+    {
+      "path": "/usr/share/keyrings/ubuntu-archive-keyring.gpg",
+      "bytes": 3607,
+      "sha256": "80a36b0a6de2f69f49d2df75ef473ccde121e9e190b9ea01d20a4f63778d5c31"
+    }
+  ]
+}

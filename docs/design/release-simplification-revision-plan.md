@@ -1,6 +1,10 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
-## v0.713 현재 — 같은 제품 후보712·닫힌 설치자·실제 dry-run
+## v0.714 현재 — 공개 입력 재사용·실제 권위와 정적 모델 분리
+
+[공식 공개 입력·실제 분석](public-driver-abi-v0714.md). 거절된 private source/ELF 반출 대신 독립적인 Ubuntu 공개 서명 입력에서 고정 module 전체 SHA/build ID 일치를 확인했다. release/ops/export ABI를 로컬 대조했으며 공개 C의 잠재 분기를 그 빌드의 실행 분기로 추정하지 않는다. 정적 모델을 새 authority/free receipt로 만들거나 기존 독립 free 관측/현재성 검사를 제거하지 않았다. 생산/TEST 변경·신규 pytest·새 host/반출/설치/hook/GPU/회계 효과0이다. 같은10765/main5bbf899 전수를 유지하며 문서 기록은 별도 커밋·종료 전 통합0이다. 다음은 전수 종료 대조→같은 source AMD64→실제P1/P2/P3/RC이며 선택 기능·Unknown 우회는 추가하지 않는다.
+
+## v0.713 이력 — 같은 제품 후보712·닫힌 설치자·실제 dry-run
 
 [구현·시험·다음 단계](reviewed-candidate-installer-v0713.md). 검증된 동일 product source4e970bb/wheel7/ARM capsule을 새 후보712와 연결하고 설치자는 닫힌 literal1개만 추가했다. 신규10건 red7실패→green10통과·관련647통과·정적10명령·실제 기존 namespace server dry-run5건/전후 불변이다. 기존 자격/CAS/non-release 보존을 완화하지 않았고 apply/import/host/GPU/정산0이다. 현재 설치자source 전체21502건은 수집만이며 이전 제품source21492 통과를 소급하지 않는다. 다음은 고정 현재 source 전수→같은 build 실제P1/P2/P3/RC다. 남은 전달/core-hook 경계를 우회하거나 OS/기존 설치 반복·선택 기능·Unknown 해제를 추가하지 않는다.
 

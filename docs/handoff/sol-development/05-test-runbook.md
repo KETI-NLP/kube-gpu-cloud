@@ -1,6 +1,12 @@
 # 05 — 개발·시험·빌드·증거 기록 실행 안내
 
-## v0.713 현재 — 닫힌 설치자 red/green·647건·실제 dry-run
+## v0.714 현재 — 공식 공개 package/static ABI 대조
+
+[서명·명령·실패 기록](../../design/public-driver-abi-v0714.md). 기존 Ubuntu keyring의 gpgv→InRelease→Packages SHA→exact package revision/SHA/크기를 검증한 후 새 `/tmp`에서 추출만 했다. signed module 전체 SHA/build ID/srcversion과 생산 pin/과거694를 대조했고 objects는 다른 SHA임을 확인했다. 기존 LLVM C API로 release75/export319/ops5·기존 pure BTF56/16/48을 대조했다. 초기 도구 부재/section relocation/pin-key 조회 실패는 보존·pytest 가산0이다.
+
+정적 정상흐름 모델은 live BPF verifier/원래 current/identity/독립 free receipt·실제 user GPU/전체 물리 반환/정산 검증이 아니다. 생산/TEST 변경·신규 pytest0·새 host 접근/반출/설치/hook/DB35/GPU0이다. 같은10765/source1712/21502건 전수는 그대로 유지하고 문서 branch만 검토/커밋한다. 다음은 실제 전수 종료 대조→같은 source AMD64 설치물→실제P1/P2/P3이며 부분 통과를 최종 수용으로 쓰지 않는다.
+
+## v0.713 이력 — 닫힌 설치자 red/green·647건·실제 dry-run
 
 [명령/원문·수용 경계](../../design/reviewed-candidate-installer-v0713.md). 검토된712 literal1개와 기존 TEST parameter만 추가했다. 신규10건 red3통과/7실패→green10통과·최종647수집/call/종료/통과·raw collection/JSONL/report/JUnit/source1712 전후SHA exact다. 초기 sandbox local socket EPERM11실패는 보존하고 같은 소스/timeout/기대값의 새 출력647건만 채택한다. 전체 정적10명령·mypy680 통과·전체21502건 수집만이며 현재 source 전수 통과0이다.
 
