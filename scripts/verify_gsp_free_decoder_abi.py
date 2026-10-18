@@ -11,9 +11,11 @@ import hashlib
 import json
 import os
 import re
+import struct
 import subprocess
 from pathlib import Path
 
+from gpu_platform_agent import gsp_free_copy_program as capture
 from gpu_platform_agent import gsp_free_diagnostic as decoder
 
 PINNED = {
@@ -38,11 +40,152 @@ def declaration(body, kind, name):
     return matches[0]
 
 
+def verify_public_calls(path):
+    """Pinned PUBLIC ET_REL only: actual arguments/index/callee, not guessed labels.
+
+    Only function-relative instruction facts are returned. Never accept a host
+    ELF/address dump as evidence of a loaded module or actual hook execution.
+    """
+    if path.stat().st_size != 19237726:
+        raise ValueError("public module size mismatch")
+    raw = path.read_bytes()
+    if hashlib.sha256(raw).hexdigest() != decoder.MODULE_SHA256:
+        raise ValueError("public module hash mismatch")
+    if raw[:6] != b"\x7fELF\x02\x01" or struct.unpack_from("<HH", raw, 16) != (1, 183):
+        raise ValueError("public module architecture mismatch")
+    offset = struct.unpack_from("<Q", raw, 40)[0]
+    size, count, _ = struct.unpack_from("<HHH", raw, 58)
+    if size != 64:
+        raise ValueError("public ELF section ABI mismatch")
+    sections = [struct.unpack_from("<IIQQQQIIQQ", raw, offset + i * 64) for i in range(count)]
+
+    def blob(index):
+        row = sections[index]
+        return raw[row[4] : row[4] + row[5]]
+
+    table = next(i for i, row in enumerate(sections) if row[1] == 2)
+    names = blob(sections[table][6])
+    symbols = []
+    for n, info, _, section, value, length in struct.iter_unpack("<IBBHQQ", blob(table)):
+        symbols.append(
+            (names[n : names.index(b"\0", n)].decode(), info & 15, section, value, length)
+        )
+    functions = {
+        name: (section, value, length)
+        for name, kind, section, value, length in symbols
+        if kind == 2
+        and name
+        in ("GspMsgQueueSendCommand", "GspMsgQueueReceiveStatus", "portMemCopy", "os_mem_copy")
+    }
+    expected = {
+        "GspMsgQueueSendCommand": {
+            180: 0x52800013,
+            264: 0x2A1303E1,
+            280: 0xAA1603E2,
+            284: 0xD2820003,
+            288: 0xAA0303E1,
+            292: 0x94000000,
+            296: 0x11000673,
+            492: 0xD2800083,
+            496: 0xD2800201,
+            500: 0x94000000,
+        },
+        "GspMsgQueueReceiveStatus": {
+            72: 0x52800013,
+            84: 0x2A1303E1,
+            100: 0xD2820003,
+            104: 0xAA1403E0,
+            108: 0xAA0303E1,
+            116: 0x94000000,
+            120: 0x35000073,
+            132: 0x11000673,
+        },
+    }
+    # Complete 44-byte port wrapper: no x19 writes, W2 <- W3, direct tail B.
+    port_words = (
+        0xAA0103E5,
+        0xAA0203E1,
+        0xB4000105,
+        0xF100005F,
+        0xFA401804,
+        0xFA4310A0,
+        0x54000063,
+        0x2A0303E2,
+        0x14000000,
+        0xD2800000,
+        0xD65F03C0,
+    )
+    expected["portMemCopy"] = {4 * i: value for i, value in enumerate(port_words)}
+    for name, words in expected.items():
+        section, value, length = functions[name]
+        code = blob(section)[value : value + length]
+        if any(struct.unpack_from("<I", code, pc)[0] != word for pc, word in words.items()):
+            raise ValueError("public call/index instructions mismatch")
+    edges = [
+        ("GspMsgQueueSendCommand", 292, 283, "portMemCopy"),
+        ("GspMsgQueueSendCommand", 500, 283, "portMemCopy"),
+        ("GspMsgQueueReceiveStatus", 116, 283, "portMemCopy"),
+        ("portMemCopy", 32, 282, "os_mem_copy"),
+    ]
+    for caller, relative, kind, callee in edges:
+        section, value, _ = functions[caller]
+        matches = []
+        for index, row in enumerate(sections):
+            if row[1] != 4 or row[6] != table or row[7] != section:
+                continue
+            for at, info, addend in struct.iter_unpack("<QQq", blob(index)):
+                if at != value + relative or info & 0xFFFFFFFF != kind:
+                    continue
+                name, target_kind, target_section, target_value, _ = symbols[info >> 32]
+                if target_kind == 3:
+                    matches += [
+                        n
+                        for n, k, s, v, _ in symbols
+                        if k == 2 and (s, v) == (target_section, target_value + addend)
+                    ]
+                elif addend == 0:
+                    matches.append(name)
+        if callee not in matches:
+            raise ValueError("public named call relocation mismatch")
+    if decoder.CALLSITES != {
+        "tx": ("GspMsgQueueSendCommand", 292),
+        "rx": ("GspMsgQueueReceiveStatus", 116),
+    } or (capture.TX_RETURN_OFFSET, capture.RX_RETURN_OFFSET, capture.ELEMENT_INDEX_OFFSET) != (
+        296,
+        120,
+        152,
+    ):
+        raise ValueError("decoder/capture call-index contract mismatch")
+    return dict(
+        module_sha256=decoder.MODULE_SHA256,
+        tx_call=292,
+        tx_LR=296,
+        rx_call=116,
+        rx_LR=120,
+        element_register=19,
+        first_element=0,
+        queue_copy_bytes=4096,
+        CC_AAD_call=500,
+        CC_AAD_bytes=4,
+        exact_instructions=sum(map(len, expected.values())),
+        named_edges=4,
+        port_preserves_x19=True,
+        loaded_kernel_or_source_authority=False,
+    )
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--source-root", type=Path, required=True)
+    parser.add_argument(
+        "--public-module",
+        type=Path,
+        required=True,
+        help="Pinned publicly acquired signed ARM64 module, not a host export",
+    )
     parser.add_argument("--output", type=Path, required=True, help="New private directory")
     args = parser.parse_args()
+    public_calls = verify_public_calls(args.public_module)
     source = args.source_root.resolve(strict=True)
     bodies = {}
     for name, digest in PINNED.items():
@@ -51,6 +194,7 @@ def main():
             raise ValueError("pinned public source mismatch")
         bodies[Path(name).name] = raw.decode()
     args.output.mkdir(mode=0o700)  # Never overwrite an old oracle/evidence run.
+    (args.output / "public-call-index.json").write_text(json.dumps(public_calls, indent=2) + "\n")
     inputs = args.output / "public-inputs"
     inputs.mkdir(mode=0o700)
     for name, body in bodies.items():
@@ -218,6 +362,7 @@ int main(void) {
         actual_GPU=False,
         loaded_ARM64_ABI_qualified=False,
         physical_authority=False,
+        public_call_index=public_calls,
     )
     (args.output / "result.json").write_text(json.dumps(result, indent=2) + "\n")
     print(

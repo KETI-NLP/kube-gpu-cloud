@@ -1,6 +1,14 @@
 # 05 — 개발·시험·빌드·증거 기록 실행 안내
 
-## v0.735 현재 — decoder 관련 회귀·공개 ABI 원문 대조
+## v0.736 현재 — bytecode 모델·공개 호출 의미 대조
+
+[구현/근거/다음 시험](../../design/gsp-free-native-capture.md), [봉인 참조](../../evidence/gsp-free-native-capture-2026-10-19.json). `/tmp/gp747-native-copy.NM6jurXq/final`의 **7파일726수집/실행/통과·신규119 포함·실패/오류/skip0·warning2·각 명령 exit0**다. 전체684파일21796은 collection만이다. source1719/이전1714불변·명시3보정/동결45·raw46/JUnit/collection을 audit4aa9d0 exit0으로 대조했다. Ruff/format5·mypy3·design/원본11/diff도 exit0다. 원문705/706·초기 단일TID/수동queue 설계는 보존하되 최종 source로 채택하지 않는다.
+
+현행 공개 대조기는 `scripts/verify_gsp_free_decoder_abi.py --source-root <고정580공개source> --public-module <고정공개signedARM64-ET_REL> --output <아직없는private/tmp디렉터리>`다. host ELF export를 입력으로 삼지 않는다. `abi-final`은 명령29/RELA4·TX292/LR296·RX116/LR120·x19 첫 element/port 전체를 확인한 뒤 원문 선언5/checksum·C 정적11·합성2를 대조했다. compile/run0·stderr0·sanitizer 유지·tool2038a5 actual exit0이다. RAM 제어3도08e5f8 exit0이며 실제 kernel/GPU 수용이나 pytest 가산 근거가 아니다. 완료 writer/출력을 다시 실행·덮어쓰지 않는다.
+
+다음은 원래 사용자 allocation/source binding·qualified loader/기존 raw journal/headACK의 실패·경쟁·재시작, 실제 full context/LR·owned hook/누락/정리/철회 검증이다. 실제 부착 전 환경/권한/영향을 대조하며 synthetic map으로 원래 source/queue 현재성을 인증하지 않는다. 이번 DB fixture/DB35·실제 cluster/GPU/정산0이다. 최신 source 전체 회귀/설치물과 실제P1→동일 설치P2→고정P3/RC는 남는다. 이전21544 전수를 최신21796 통과로 옮기지 않는다.
+
+## v0.735 이력 — decoder 관련 회귀·공개 ABI 원문 대조
 
 [계약/실행/실패와 다음 시험](../../design/gsp-free-copy-decoder.md), [봉인 참조](../../evidence/gsp-free-copy-decoder-2026-10-19.json). `/tmp/gp746-free-decoder.4PLFOb0a/fixed`의 최종14파일587수집/실행/통과·신규133 포함·실패/오류/skip0·actual exit0다. 전체 collection은683파일21677·exit0/실행0이다. raw/JUnit/선후 source1717·기존1714/동결45·103참조 감사3ddb06 exit0이다. 처음508의 Go setup 오류4/504통과·중간580·신규 초기 helper 실패·재전송 type red7은 별도 보존하며 최종 수에 합산하지 않는다.
 

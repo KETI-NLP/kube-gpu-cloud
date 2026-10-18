@@ -1,4 +1,12 @@
-# v0.735 현재 — GSP Free 제한 decoder 구현·관련587통과
+# v0.736 현재 — 제한 native copy 구현·TX CALL 오류 보정·관련726통과
+
+[구현·실패/경쟁/재시작·다음 시험](gsp-free-native-capture.md), [검증 원문](../evidence/gsp-free-native-capture-2026-10-19.json). 공개 signed ELF의 인수/명령 의미까지 대조해 TX page CALL+292/LR+296과 CC AAD+500/4byte를 구별하고 기존 오류를 보정했다. 명령29/RELA4/변조제어3·x19 첫 element로 후속 page spoof를 거절하며, 대상4/20/96byte 제한·다른 cleanup worker·진입/반환 일치·CAS/철회/GAP을 구현했다. 이전 모델 통과는 실제 callsite 적격성 증거가 아니며 실제 부착 전 발견해 host 영향은 없다.
+
+최종 **7파일726수집/실행/통과·신규119 포함·실패/오류/skip0·warning2·각 명령 exit0**, C 원문5/checksum·정적11/합성2·sanitizer 유지/compile-run0·raw46참조 감사4aa9d0 exit0다. 전체 **684파일21796수집만·이번 source 전수 실행0**이다. 이전1717source 중 명시3개 보정/1714불변·신규2·동결45/원본11/SQL001..062/uv.lock 유지이며 이전21544·587·중간705/706을 합산하지 않는다.
+
+실제 loader/수집·원래 사용자 신원 인증·독립 queue 현재성·physical/정산은 아직 없다. 관측 queue/workspace를 수동 seed로 요구하거나 관측 번호로 자가 인증하지 않는다. 다음 **P1-O3/R2**는 원래 사용자 allocation/source binding→qualified loader/owned links·누락/종료·기존 raw journal/headACK→실제 full register/LR·hook 영향/현재성 적격화다. 이어 같은 사용자GPU/LWS·원래 source/S1·독립 전체 allocation/end/fence/FD-VMA·기존 중앙 비영 정산·지원 다중노드→동일 설치P2→고정P3/RC다. 실제 host/hook/GPU/DB35/Unknown 변경0·제품718/Unknown180/source196/oldGap 새 조회/해제0·첫 배포판 미완료다. c74 설치물을 최신으로 재명명하거나 완료한 V6/OS/전수를 반복하지 않는다.
+
+# v0.735 이력 — GSP Free 제한 decoder 구현·관련587통과
 
 [구현·계약·실패/경쟁/재시작·다음 시험](gsp-free-copy-decoder.md), [검증 원문](../evidence/gsp-free-copy-decoder-2026-10-19.json). 최대96byte의 정확 Free ABI/checksum/두 queue·RPC sequence·원래 실행/generation label/current 전후 검사와 CAS·정확 재전송·유실/재시작 GAP을 구현했다. label 일치는 신원 인증이 아니며 matched-copies도 firmware/physical 완료가 아니다. 재전송 equality의 잘못된 타입7사례를 재현·보정했고 새 회계기/physical profile/collector는 추가하지 않았다.
 

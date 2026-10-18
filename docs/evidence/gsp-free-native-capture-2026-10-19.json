@@ -1,0 +1,127 @@
+{
+  "schema": "local-gsp-free-native-capture-v1",
+  "state": "local-implementation-reviewed-not-kernel-qualified",
+  "date_kst": "2026-10-19",
+  "design_version": "v0.736",
+  "database_schema": "062-unchanged",
+  "base_commit": "854c0f313e8372a96ce4926fd87cca5a80062f51",
+  "source_files": 1719,
+  "previous_source_files": 1717,
+  "previous_source_unchanged": 1714,
+  "previous_source_modified": [
+    "packages/agent/src/gpu_platform_agent/gsp_free_diagnostic.py",
+    "scripts/verify_gsp_free_decoder_abi.py",
+    "tests/test_gsp_free_diagnostic.py"
+  ],
+  "new_source": [
+    "packages/agent/src/gpu_platform_agent/gsp_free_copy_program.py",
+    "tests/test_gsp_free_copy_program.py"
+  ],
+  "frozen_files_preserved": 45,
+  "original_document_hashes_checked": 11,
+  "correction": {
+    "previous_TX_CALL_label": 500,
+    "actual_public_ELF_TX_page_CALL": 292,
+    "actual_TX_page_LR": 296,
+    "actual_CC_AAD_CALL": 500,
+    "actual_CC_AAD_bytes": 4,
+    "RX_page_CALL": 116,
+    "RX_page_LR": 120,
+    "reason": "Previous models checked self-provided labels, not public machine arguments. Pinned instruction and relocation checks now reject the old contract.",
+    "old_raw_preserved": true,
+    "previous_real_hook_installation_affected": false
+  },
+  "capture_contract": {
+    "map_bytes": 400,
+    "initially_disarmed": true,
+    "fresh_map_per_epoch_required": true,
+    "first_element": "x19 == 0; exact public ARM64 ELF only",
+    "non_GSP_or_continuation_reads": 0,
+    "other_RPC_read_bytes": 4,
+    "nonowned_Free_read_bytes": 20,
+    "selected_entry_bytes": 96,
+    "selected_return_bytes": 96,
+    "selected_pair_read_bytes": 384,
+    "nested_depth_bound": 8,
+    "single_original_thread_cleanup_requirement": false,
+    "preseeded_queue_workspace_or_sequence_requirement": false,
+    "observed_sequence_used_as_independent_currentness_anchor": false,
+    "identity_authenticated": false,
+    "queue_currentness_verified": false,
+    "physical_authority": false,
+    "accounting_eligible": false,
+    "new_loader_journal_accountant_or_profile": false
+  },
+  "final_related": {
+    "files": 7, "collected": 726, "executed_passed": 726,
+    "new_tests_included_not_added_again": 119,
+    "existing_decoder_tests_included": 133,
+    "failures": 0, "errors": 0, "skipped": 0, "warnings": 2,
+    "actual_exit": 0,
+    "environment": "offline CPU interpreter; unavailable live kubeconfig; no DB fixture or real kernel attach"
+  },
+  "whole_current_source": {
+    "collected_files": 684, "collected_cases": 21796,
+    "collection_exit": 0, "whole_cohort_executed": 0,
+    "earlier_source_whole_passes_adopted": 0
+  },
+  "public_static_and_C_oracle": {
+    "module_sha256": "b6ec4003f5cebfde5d45c21d94c0929a98bca89a28dd4ca326de32447da47719",
+    "module_bytes": 19237726,
+    "exact_machine_instructions": 29, "named_RELA_edges": 4,
+    "RAM_mutants_rejected": 3, "public_source_files": 9,
+    "unchanged_declarations": 5, "unchanged_checksum_helper": true,
+    "C_layout_constant_assertions": 11, "synthetic_C_frames_decoded": 2,
+    "compile_exit": 0, "run_exit": 0, "compiler_runtime_stderr_bytes": 0,
+    "assert_Wall_Wextra_Werror_ASan_UBSan_LSan_maintained": true,
+    "actual_C_oracle_tool_chunk": "2038a5",
+    "actual_call_controls_tool_chunk": "08e5f8",
+    "loaded_module_register_context_kernel_verifier_or_GPU_qualified": false,
+    "included_in_pytest_passes": false
+  },
+  "checks": {
+    "ruff_five_files_exit": 0, "format_five_files_exit": 0,
+    "mypy_three_files_exit": 0, "design_original_hashes_exit": 0,
+    "git_diff_check_exit": 0, "raw_reconciliation_actual_exit": 0,
+    "raw_reconciliation_tool_chunk": "4aa9d0"
+  },
+  "intermediates_not_adopted": {
+    "705_and_706_related_passes": "superseded preseeded queues/single-thread design, before callsite correction",
+    "251_unit_passes": "118 new plus 133 decoder before final worker-projection rejection case",
+    "earlier_21544_whole_passes": "historical c74f51a source, not current whole regression",
+    "v0735_587_passes": "historical decoder model, did not qualify actual TX callsite",
+    "initial_pre_review_checker": "a91059 exit1: checker stripped leading porcelain status spaces; corrected checker only with rstrip newline, then 597e7b exit0; no product/source/test modification or test-count addition"
+  },
+  "raw_reconciliation": {
+    "root": "/tmp/gp747-native-copy.NM6jurXq", "immutable_direct_references": 46,
+    "audit": {
+      "path": "/tmp/gp747-native-copy.NM6jurXq/audit-result.json",
+      "sha256": "ba05697487ec61f450f4f8d36e3c91492c5f464bcc716ef60c0d57ed685e3f0e"
+    },
+    "source_manifest": {
+      "path": "/tmp/gp747-native-copy.NM6jurXq/final/source-final.json",
+      "sha256": "6b92d985a8cdca7142c28425d139ec1de11f00fd9e02a93c999622b932c5642d"
+    },
+    "JUnit": {
+      "path": "/tmp/gp747-native-copy.NM6jurXq/final/related.xml",
+      "sha256": "9e82e70693fc9046490c95967bf1a0a3884acdcc291cd0683b1db161113ee3bf"
+    },
+    "whole_collection": {
+      "path": "/tmp/gp747-native-copy.NM6jurXq/final/collection.stdout",
+      "sha256": "7f84351abc3625ef284fb792f83533c38958a0b3c18941fe8742efb6b827d0e8"
+    },
+    "C_oracle": {
+      "path": "/tmp/gp747-native-copy.NM6jurXq/abi-final/result.json",
+      "sha256": "b1d6a288642829f02873c247e31e9aa3dbcc24ee950a6e07c21e9f4b8d818f18"
+    },
+    "public_call_controls": {
+      "path": "/tmp/gp747-native-copy.NM6jurXq/public-call-controls.json",
+      "sha256": "9ce4937cbf11b081a91be06bd9761de4851dea73844b7356d23be65f7f905ac9"
+    }
+  },
+  "actual_host_hook_GPU_DB35_Unknown_or_settlement_changes": 0,
+  "product718_Unknown180_source196_freshly_requeried": false,
+  "central_usage_release_ledger_Credit_modified": false,
+  "first_release_complete": false,
+  "next_ticket": "P1-O3/R2: original user allocation/source binding, qualified loader/owned hooks/miss/closure, existing durable raw journal/headACK; then actual same-execution GPU/LWS, independent whole allocation/end/fence/FD-VMA, nonzero central settlement/multinode, same-install P2, bounded P3/RC"
+}

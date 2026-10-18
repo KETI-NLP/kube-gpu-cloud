@@ -1,5 +1,7 @@
 # GSP Free copy decoder — 로컬 진단 계약과 실제 수용 경계
 
+**v0.736 정정:** [native capture·공개 signed ELF 의미 대조](gsp-free-native-capture.md)에서 실제 TX page copy는 CALL+292/LR+296이고 +500은 CC AAD4byte임을 확인했다. 아래 표/설명을 보정했다. v735 모델 통과·당시 봉인 원문은 보존하지만 실제 callsite 적격성 증거는 아니며 실제 hook 영향은 없었다. 현재 구현/수치/다음 작업은 v736을 우선한다.
+
 2026-10-19 KST·v0.735·schema062. [관측 후보/공개 ELF 근거](gsp-queue-copy-boundary.md) 이후의 독립 로컬 구현이다. [검증 기록](../evidence/gsp-free-copy-decoder-2026-10-19.json)은 실제 실행 수와 전체 수집 수를 구분한다. **새 physical profile/실제 collector/사용자 GPU·LWS/중앙 정산 수용은 아니다.**
 
 ## 구현
@@ -16,9 +18,9 @@
 | checksum | 원문 `_checkSum32`의 u64 XOR 후 high/low u32 fold, CRC·암호 인증 아님 |
 | request result/private/status | `0xffffffff` / `0xffffffff` / 0 |
 | response | pending 거절; result/private/parameter status 원래 숫자 보존, 성공 boolean으로 축약하지 않음 |
-| exact CALL instruction label | TX `GspMsgQueueSendCommand+500`, RX `GspMsgQueueReceiveStatus+116` |
+| exact CALL instruction label | TX `GspMsgQueueSendCommand+292`, RX `GspMsgQueueReceiveStatus+116` |
 
-CALL label은 고정 공개 signed ARM64 ELF의 함수 상대 instruction offset이며 live 주소/return LR 값이 아니다. TX+292는 CC AAD copy라서 제외하고 +504 LR을 +500 CALL로 잘못 혼용하지 않는다. 실제 collector는 이 정규화와 tail-call 경로·현재 모듈·caller 귀속을 별도로 증명해야 한다.
+CALL label은 고정 공개 signed ARM64 ELF의 함수 상대 instruction offset이며 live 주소/return LR 값이 아니다. TX+500은 CC AAD4byte copy라서 제외하고 TX+296 LR은 +292 CALL로 정규화한다. 실제 collector는 이 정규화와 tail-call 경로·현재 모듈·caller 귀속을 별도로 증명해야 한다.
 
 non-CC Free의 checksum 대상 96 bytes만 입력받는다. 나머지 queue page 4000 bytes를 읽거나 출력하지 않으며 길이가 더 큰 입력을 잘라 수용하지 않는다. auth/AAD와 정렬 padding은 0인 canonical 부분집합만 지원한다. 모든 non-CC 버퍼가 반드시 0이라는 주장은 아니다. CC, vGPU GFID, 다른 RPC, multi-element, 임의 ABI·sequence wrap은 명시 거절이며 실제 지원 판정을 대신하지 않는다.
 

@@ -28,7 +28,7 @@ FREE_BYTES = 16
 RPC_BYTES = RPC_HEADER_BYTES + FREE_BYTES
 CAPTURE_BYTES = QUEUE_HEADER_BYTES + RPC_BYTES  # 96, already 8-byte padded
 # Public ARM64 ELF CALL instruction offsets, NOT live addresses or LR values.
-CALLSITES = {"tx": ("GspMsgQueueSendCommand", 500), "rx": ("GspMsgQueueReceiveStatus", 116)}
+CALLSITES = {"tx": ("GspMsgQueueSendCommand", 292), "rx": ("GspMsgQueueReceiveStatus", 116)}
 
 
 class DiagnosticError(ValueError):

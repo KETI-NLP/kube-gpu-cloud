@@ -1,6 +1,12 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
-## v0.735 현재 — 실제 후보의 최소 parser 구현·회계/권위 분리
+## v0.736 현재 — 필요한 제한 수집 구현·수동 queue 선행 요구 제거
+
+[native 구현·시험·잔여](gsp-free-native-capture.md). 공유 queue/workspace/번호를 capture 전에 수동 취득하도록 요구하지 않고 같은 TX 인수를 관측해 연결했다. 지연 cleanup도 가능하도록 단일 원래TID 필터 대신 exact caller/첫 element/대상·worker별 진입/반환을 쓴다. 관측 번호를 독립 현재성 anchor로 되넣지 않으며 권위 false/독립 인증 조건은 그대로다. 공개 ELF 인수 대조로 TX292와 CC500의 이전 분류 오류를 보정하고 명령29/RELA4·변조3·C ABI·관련726(신규119 포함)/raw감사를 확인했다. 전체21796은 수집만이다.
+
+다음은 원래 사용자 allocation/source 신원과 qualified loader/기존 raw journal/headACK 연결, 실제 문맥/누락/정리 적격화다. 새 고빈도 OS hook/RPC read는 실제 직전 현재 영향과 승인 범위를 대조한다. 새 회계기/선택 기능·완료한 V6/OS/전수 반복 없이 실제P1 동일 실행GPU/LWS·독립 전체 증거/기존 중앙 비영 정산·다중노드→동일 설치P2→고정P3/RC를 유지한다. 실제 부착/host/GPU/DB35/Unknown 변경0·첫 배포판 미완료다.
+
+## v0.735 이력 — 실제 후보의 최소 parser 구현·회계/권위 분리
 
 [제한 decoder 구현·시험](gsp-free-copy-decoder.md)은 새 DB/프로토콜/회계기를 만들지 않고 필요한 Free96byte만 검사한다. label 인증/physical 완료는 주장하지 않으며 실제 backend에 연결하지 않았다. 재전송 타입 우회7사례를 보정한 신규133/관련587통과·C ABI 대조/원문 감사 exit0이고 전체21677은 수집만이다. 기존 전수21544·중간580을 최신 source 전수로 합치지 않는다.
 

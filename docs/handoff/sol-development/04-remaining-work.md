@@ -1,6 +1,12 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
-## v0.735 현재 — 제한 decoder 완료·다음 native 수집 필터
+## v0.736 현재 — native 제한 수집 완료·다음 원래 신원/loader
+
+[구현/시험/잔여](../../design/gsp-free-native-capture.md), [원문](../../evidence/gsp-free-native-capture-2026-10-19.json). 공개 signed ELF의 실제 인수로 TX CALL+292/LR+296을 보정하고 CC+500/AAD4byte와 구별했다. x19 첫 element·target4/20/96byte·다른 cleanup worker/진입·반환·CAS/철회/유실/재시작 검사를 구현했다. 신규119 포함 **관련7파일726통과·실패/오류/skip0·exit0**, 공개 ELF29/4·변조3·C ABI·raw46감사 exit0다. 전체684파일21796은 수집만·최신 전수 실행0이다. 이전 통과·중간 source를 합산하지 않는다.
+
+다음 **P1-O3/R2**는 원래 사용자 allocation→client/parent/object/generation의 source binding과 qualified loader다. 자기 root label/합성 seed/관측 queue 번호는 원래 신원·현재성 인증이 아니다. owned links/누락/정리/철회·기존 내구 raw journal/headACK의 로컬 실패·경쟁·재시작 시험 후 실제 full pt_regs/x19·원래 LR·entry/return 순서와 새 OS-copy/RPC read의 현재 영향/승인 범위를 대조한다. 아직 실제 부착/physical profile/새 회계기0이다. 같은 사용자GPU/LWS·원래 source/S1·독립 전체 allocation/end/fence/FD-VMA·기존 중앙 비영 정산·지원 다중노드→동일 설치P2 사용자 여정/복구→고정P3/RC가 남는다. DB35/Unknown/source/oldGap 유지·완료한 V6/OS/전수 반복0·첫 배포판 미완료다.
+
+## v0.735 이력 — 제한 decoder 완료·다음 native 수집 필터
 
 [구현/시험/잔여](../../design/gsp-free-copy-decoder.md), [원문](../../evidence/gsp-free-copy-decoder-2026-10-19.json). P1-O3/R2의 로컬 Free decoder는 실제 public ABI·96byte/길이/count/XOR checksum·dual sequence·client/object generation label·현재 전후 검사·CAS/멱등 재전송·GAP을 구현했다. 잘못된 타입의 equality 우회7사례 보정 포함 **신규133/관련14파일587통과·실패/오류/skip0·exit0**, C 선언5/정적11/합성2 대조·raw 감사 exit0다. 최신 전체683파일21677은 수집만이다. 이전 source 전수21544·중간580·실패를 합산하지 않는다.
 

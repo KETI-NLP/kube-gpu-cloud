@@ -159,9 +159,9 @@ def test_corruption_never_compares_as_good(offset):
         ("lost_events", False, "event-loss"),
         ("event", True, "event"),
         ("event", -1, "event"),
-        ("callsite", ("GspMsgQueueSendCommand", 292), "callsite"),  # CC AAD copy
+        ("callsite", ("GspMsgQueueSendCommand", 500), "callsite"),  # CC AAD copy
         ("callsite", ("portMemCopy", 32), "callsite"),
-        ("callsite", ("GspMsgQueueSendCommand", 504), "callsite"),  # LR not CALL
+        ("callsite", ("GspMsgQueueSendCommand", 296), "callsite"),  # LR not CALL
         ("direction", "other", "direction"),
     ],
 )

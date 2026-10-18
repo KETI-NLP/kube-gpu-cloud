@@ -2,7 +2,13 @@
 
 ## 현재 상태
 
-## v0.735 현재
+## v0.736 현재
+
+[GSP native 제한 수집·다음 개발/시험](docs/design/gsp-free-native-capture.md): 공개 signed ELF의 TX CALL 오류(+500→+292)를 보정하고 실제 명령29/RELA4·첫 element·worker별 진입/반환·4/20/96byte 제한·CAS/철회/GAP을 구현했다. 신규119 포함 **관련7파일726수집/실행/통과**, C ABI/ELF 제어/독립 원문 감사 exit0다. 전체 **684파일21796은 수집만**이다. 실제 hook/GPU/정산·DB35 변경0·물리 권위/queue 현재성 인증은 false다.
+
+다음 **P1-O3/R2**는 원래 사용자 allocation/source 신원→qualified loader/owned link·누락/정리·기존 raw journal/headACK→실제 같은 실행 GPU/LWS·독립 전체 증거/중앙 비영 정산·다중노드→동일 설치P2→고정P3/RC다. 기존 V6/OS/전수 반복·새 회계기·선택 기능 없이 진행하며 첫 배포판 미완료다.
+
+## v0.735 이력
 
 [GSP Free 제한 decoder 구현·다음 개발/시험](docs/design/gsp-free-copy-decoder.md): 정확 ABI/96byte·checksum·dual sequence·실행/generation label·현재성·CAS/재전송/GAP과 타입 우회7사례를 구현·보정했다. 관련14파일 **587수집/실행/통과(신규133 포함)**, C ABI 대조/원문 감사 exit0다. 최신 전체 **683파일21677은 수집만**이며 이전 source 전수21544를 합산하지 않는다. 실제 hook/GPU/정산·DB35 변경0·새 physical profile 미수용이다.
 
