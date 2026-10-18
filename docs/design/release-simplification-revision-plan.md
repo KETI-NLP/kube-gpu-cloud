@@ -1,6 +1,12 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
-## v0.750 현재 — 필수 공유 양성 확인·중복 합산/새 권위 없이 기존 경로 유지
+## v0.751 현재 — 새 복구기 없이 원래 terminal 결과의 경쟁만 보정
+
+[원래 actor/S1 인계](actor-terminal-cleanup-handoff.md)·[봉인 기록](../evidence/actor-terminal-cleanup-handoff-2026-10-19.json): 종료된 actor를 재기동하거나 관측을 재시도하는 대신, 같은 mutex/원래 thread의 실제 종료 뒤 확정된 links/close만 반환한다. 마지막 trace 응답과 finally 완료를 구분해 처리되지 않을 mailbox 요청을 남기지 않는다. failed cleanup을 true로 바꾸거나 기존 Gap/Unknown을 지우지 않으며 Planned 관측 종료를 GPU 반환으로 확대하지 않는다. FD-thread/live mailbox·원래 source/권한/CAS/회계 경로는 같다.
+
+신규16 포함 관련274통과/전체22438수집만·생산1/TEST2보정·source1751/보존45/원본11/SQL001..062/uv.lock 유지·이번 actual cluster/hook/GPU/DB35/제품 정산 접근0이다. 원래 source 실제capture/적격 범위·독립 전체 end/fence·사용자GPU/LWS/비영 정산/다중노드→동일 설치P2→고정P3/RC·안정 source 전수/달라진 payload/같은 설치 수용이라는 종료 범위를 유지한다. 새 조건/회계기/선택 기능·완료 V6/OS 반복·ALL 삭제/fallback0·첫 배포판 미완료다.
+
+## v0.750 이력 — 필수 공유 양성 확인·중복 합산/새 권위 없이 기존 경로 유지
 
 [실제 IPC 검증](rm-cuda-ipc-sharing.md)·[봉인 기록](../evidence/rm-cuda-ipc-sharing-2026-10-19.json): 완료 V6/OS/같은 설치를 반복하지 않고 기존 미완료 범위인 프로세스 간 공유만 자기2context/2MiB로 확인했다. importer memSharedDuped와 exporter memSharedOwned를 실제 IPC byte 일치와 대조하되 둘을 더한 새 사용량/회계기·물리 권위를 만들지 않는다. importer Close 전에 exporter Free를 금지하고 자기 FD/context 정리와 제품 전체 end/fence를 분리한다.
 

@@ -1,6 +1,14 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
-## v0.750 현재 — 실제 IPC 공유 수용·원래 source/전체 end/fence 잔여
+## v0.751 현재 — 원래 actor/S1 terminal 인계 보정·실제 P1 잔여
+
+[재현/실패/보정](../../design/actor-terminal-cleanup-handoff.md), [봉인 기록](../../evidence/actor-terminal-cleanup-handoff-2026-10-19.json). mutex 전 종료와 finally 진행 중의 같은 actor 경쟁을 실제 로컬 thread로 재현했다. 같은 원래 thread를 join해 terminal을 확인한 뒤 기존 links/close만 인계하며 새 mailbox·스레드·FD 재시도0·불확실 정리 false/재설치·재arm·재독 거절을 유지한다. S1의 불필요한 Planned→Gap/cleanup false를 고쳤지만 기존 Gap/Unknown 이력을 소급 변경하거나 물리 권위를 만들지 않았다.
+
+다음 **P1-O3/R2**는 원래 source/S1/module의 실제 제한capture·기존 raw/headACK/archive와 exact580의 적격 포괄 범위·위임/지연/GSP·독립 전체 allocation/end/fence/FD-VMA다. 생산 actor bytes가 바뀌었으므로 다음 실제 고정 payload를 예전 설치물로 재명명하지 않는다. 별도 OS-copy2hook 요청을 완료 V64hook 승인으로 바꾸지 않는다. 같은 사용자GPU/LWS·기존 중앙 **비영** 정산/다중노드→동일 설치P2→고정P3/RC·안정 source 전수/달라진 payload/같은 설치 수용이 남는다.
+
+신규16 포함 **관련274통과·12파일·실패/오류/skip0**, 전체 **704파일22438수집만**이다. 초기6실패/teardown1·중간6통과·추가2실패/2통과는 보존/가산0·생산1/TEST2보정·source1751/보존45/원본11/SQL001..062/uv.lock 유지다. 이번 actual cluster/host/GPU/hook/DB35/제품 source/Unknown/정산 접근·변경0·선택 기능·완료 V6/OS 반복·ALL 삭제/fallback·회계 우회0·첫 배포판 미완료다.
+
+## v0.750 이력 — 실제 IPC 공유 수용·원래 source/전체 end/fence 잔여
 
 [실제 결과/남은 범위](../../design/rm-cuda-ipc-sharing.md), [봉인 기록](../../evidence/rm-cuda-ipc-sharing-2026-10-19.json). 같은 Spark GB10/고정 새 설치물의 자기2context/2MiB IPC·byte 일치·API26회 status0을 확인했다. importer memSharedDuped 증분과 ordered Close→exporter 데이터 유지→Free/context 종료, 자기 child2/parent FD/RM9session 정리를 대조했다. 실제 공유 한 양성이지 전체 권위·원래 source/S1·사용자LWS·비영 정산 수용은 아니다.
 

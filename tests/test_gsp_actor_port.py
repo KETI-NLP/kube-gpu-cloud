@@ -214,3 +214,168 @@ def test_reconstructed_port_and_unknown_operation_rejected_before_any_kernel_wor
     with pytest.raises(ValueError):
         value.origin_call(value.origin.port, "caller-selected-hook", before_io=lambda: None)
     assert not value.origin.attempted
+
+
+@pytest.mark.parametrize("operation", ["links", "close"])
+def test_actor_finishes_between_original_port_check_and_mailbox_lock(
+    scenario, monkeypatch, operation
+):
+    value, _, _, events, *_ = scenario
+    port = install(scenario)
+    exchange = value._exchange
+    entered, release = threading.Event(), threading.Event()
+
+    def paused(selected, index, before_io=None):
+        if selected == "gsp-origin":
+            entered.set()
+            assert release.wait(3)
+        return exchange(selected, index, before_io)
+
+    monkeypatch.setattr(value, "_exchange", paused)
+    with ThreadPoolExecutor(max_workers=1) as pool:
+        future = pool.submit(port.final_links if operation == "links" else port.close)
+        try:
+            assert entered.wait(2) and not future.done() and value.thread.is_alive()
+            value.close()  # The SAME original FD thread really terminates.
+            assert value.finished.is_set() and not value.thread.is_alive()
+        finally:
+            release.set()
+        assert future.result(timeout=3) == (coverage() if operation == "links" else None)
+    before = list(events)
+    assert sum(kind == "close" for kind, _ in events) == 1
+    port.close()
+    assert port.final_links() == coverage() and events == before
+
+
+@pytest.mark.parametrize("index", [0, 1])
+def test_original_trace_close_uses_terminal_result_after_waiting_for_dispatch(
+    actor, monkeypatch, index
+):
+    value, events, _ = actor
+    ports = value.start()
+    exchange = value._exchange
+    entered, release = threading.Event(), threading.Event()
+    caller = threading.get_native_id()
+
+    def paused(operation, selected, before_io=None):
+        if operation == "close" and threading.get_native_id() != caller:
+            entered.set()
+            assert release.wait(3)
+        return exchange(operation, selected, before_io)
+
+    monkeypatch.setattr(value, "_exchange", paused)
+    with ThreadPoolExecutor(max_workers=1) as pool:
+        future = pool.submit(ports[index].close)
+        try:
+            assert entered.wait(2) and not future.done()
+            value.close()
+            assert value.finished.is_set() and not value.thread.is_alive()
+        finally:
+            release.set()
+        assert future.result(timeout=3) is None
+    assert sum(kind == "close" for kind, *_ in events) == 2
+
+
+@pytest.mark.parametrize("operation", ["links", "close"])
+@pytest.mark.parametrize("failure", [False, True])
+def test_terminal_cleanup_in_progress_waits_for_same_thread_without_unconsumed_mailbox(
+    scenario, monkeypatch, operation, failure
+):
+    value, _, ports, events, _, legacy_events = scenario
+    port = install(scenario)
+    closing, finish, at_lock = threading.Event(), threading.Event(), threading.Event()
+    original_close = value.origin.trace.close
+    local = value._local
+    requester = []
+
+    def hold_cleanup():
+        closing.set()
+        assert finish.wait(5)
+        original_close()
+
+    def checked():
+        local()
+        if requester == [threading.get_native_id()] and value.lock.locked():
+            at_lock.set()
+
+    def request():
+        requester.append(threading.get_native_id())
+        return port.final_links() if operation == "links" else port.close()
+
+    def terminate():
+        if failure:
+            # Fail the SAME original trace; no replacement/restart thread.
+            value.traces[0].current = lambda: (_ for _ in ()).throw(ValueError("TEST lost"))
+            with pytest.raises(ValueError):
+                ports[0].state()
+        else:
+            value.close()
+
+    monkeypatch.setattr(value.origin.trace, "close", hold_cleanup)
+    monkeypatch.setattr(value, "_local", checked)
+    with ThreadPoolExecutor(max_workers=2) as pool:
+        terminal = pool.submit(terminate)
+        try:
+            assert closing.wait(3) and value.thread.is_alive() and not value.finished.is_set()
+            if not failure:
+                # Last close's response has left the mutex, but final cleanup
+                # still runs on the original FD thread.
+                with value.lock:
+                    assert value.closed == set(value.indices())
+            future = pool.submit(request)
+            assert at_lock.wait(3)
+            assert not future.done()
+        finally:
+            finish.set()
+        terminal.result(timeout=3)
+        assert future.result(timeout=3) == (coverage() if operation == "links" else None)
+    assert value.finished.is_set() and not value.thread.is_alive()
+    assert value.mailbox.empty() and sum(kind == "close" for kind, _ in events) == 1
+    assert sum(kind == "close" for kind, *_ in legacy_events) == 2
+
+
+@pytest.mark.parametrize("operation", ["links", "close"])
+def test_terminal_cleanup_rejects_extra_payload_without_new_effect(scenario, operation):
+    value, *_ = scenario
+    port = install(scenario)
+    value.close()
+    before = list(scenario[3])
+    with pytest.raises(ValueError):
+        value.origin_call(port, operation, {"caller_selected_result": True})
+    assert scenario[3] == before and value.mailbox.empty()
+
+
+@pytest.mark.parametrize("operation", ["install", "arm", "sample"])
+def test_terminal_result_cannot_authorize_reinstall_rearm_or_read(scenario, operation):
+    value, selected, *_ = scenario
+    port = install(scenario)
+    value.close()
+    before, calls = list(scenario[3]), []
+    with pytest.raises(ValueError):
+        value.origin_call(
+            port,
+            operation,
+            selected if operation == "install" else None,
+            before_io=lambda: calls.append(True),
+        )
+    assert not calls and scenario[3] == before and value.mailbox.empty()
+
+
+def test_uncertain_original_cleanup_remains_false_for_concurrent_terminal_callers(scenario):
+    value, _, _, events, controls, _ = scenario
+    port = install(scenario)
+    controls["fault"] = "close"
+    with pytest.raises(ValueError):
+        value.close()
+    before = list(events)
+    assert value.finished.is_set() and value.cleanup_failed
+    assert value.origin.close_result is False
+
+    def closed(_):
+        with pytest.raises(ValueError):
+            port.close()
+
+    with ThreadPoolExecutor(max_workers=4) as pool:
+        list(pool.map(closed, range(8)))
+    assert port.close_result is False and value.origin.close_result is False
+    assert events == before and sum(kind == "close" for kind, _ in events) == 1

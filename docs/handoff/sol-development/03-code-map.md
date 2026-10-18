@@ -1,6 +1,12 @@
 # 03 — 코드·시험 수정 위치 지도
 
-## v0.750 현재 — 실제 IPC와 기존 diagnostic/physical 거절 회귀
+## v0.751 현재 — 원래 actor terminal cleanup handoff
+
+- [재현/구현/실제 제한](../../design/actor-terminal-cleanup-handoff.md)·[봉인 증거](../../evidence/actor-terminal-cleanup-handoff-2026-10-19.json): 새 권위가 아닌 기존 같은 actor/S1 정리 인계 보정이다.
+- `runtime_target_driver_actor.py`의 `origin_call`/`_exchange`: mutex 안에서 원래 identity를 재검사하고 finished/선언 trace 모두 close면 같은 thread를 join해 terminal 결과만 반환한다. live mailbox·FD-thread `_run`/나머지9메서드는 AST 불변이며 새 FD/스레드·관측·프로필/회계기0이다.
+- `tests/test_gsp_actor_port.py`·`tests/test_runtime_gsp_actor.py`: 실제 로컬 종료 경쟁·finally 대기·불확실 정리 false·payload/재arm 거절과 signed S1 Planned/Raw/cleanup을 신규16건으로 검사한다. 관련274통과/전체22438수집만·kernel/GPU는 TEST·실제 source/capture/LWS/전체 physical/정산 수용은 남는다.
+
+## v0.750 이력 — 실제 IPC와 기존 diagnostic/physical 거절 회귀
 
 - [실제 공유/정리/잔여](../../design/rm-cuda-ipc-sharing.md)·[봉인 증거](../../evidence/rm-cuda-ipc-sharing-2026-10-19.json): 기존 v749 prefix의 고정 RM probe와 CUDA library로 자기2context/2MiB IPC·byte 일치·memSharedDuped 증분/정리 순서를 실제 검증했다. 새 생산 모듈/authority/회계기0이다.
 - `tests/test_runtime_rm_cuda_lifecycle_contract.py`: 두 역할 교환×4단계 합성8건을 추가했다. owner0/import잔여·import정리/owner잔여·Free0/context잔여는 diagnostic clear 거절, 양쪽 USER0도 physical 승격 거절·입력/기존 ioctl 이력 불변이다. 실제 GPU 공유를 원래 observer 신원으로 채택하지 않는다.

@@ -29,6 +29,45 @@ installed = fixture.installed
 raw = fixture.raw
 
 
+@pytest.mark.parametrize("installed", [True], indirect=True)
+@pytest.mark.parametrize("operation", ["links", "close"])
+def test_same_actor_terminal_race_preserves_signed_Planned_and_exact_cleanup(
+    sensor, raw, monkeypatch, operation
+):
+    value, state = started(sensor)
+    value.retain(expected_head=value.recorder.journal.state()["head"])
+    before = value.recorder._entry(MODE)["raw"]
+    actor = value.actor
+    original = actor._exchange
+    entered, release = threading.Event(), threading.Event()
+
+    def paused(selected, request, before_io=None):
+        if selected == "gsp-origin" and request[0] == operation:
+            entered.set()
+            assert release.wait(5)
+        return original(selected, request, before_io)
+
+    monkeypatch.setattr(actor, "_exchange", paused)
+    with ThreadPoolExecutor(max_workers=1) as pool:
+        future = pool.submit(
+            value.close, reason="Planned", expected_head=value.recorder.journal.state()["head"]
+        )
+        try:
+            assert entered.wait(3) and not future.done()
+            actor.close()
+            assert actor.finished.is_set() and not actor.thread.is_alive()
+        finally:
+            release.set()
+        future.result(timeout=5)
+    entry = value.recorder._entry(MODE)
+    assert entry["raw"] == before
+    assert entry["end"]["reason"] == "Planned"
+    assert entry["end"]["resources_closed"] is entry["cleanup"]["resources_closed"] is True
+    assert state["closed"] == list(reversed(actor.origin.trace.fds))
+    assert state["ops"].count(("extra", 10)) == 1
+    assert not actor.cleanup_failed
+
+
 @pytest.fixture
 def sensor(raw, monkeypatch):
     _, capture, *_ = raw

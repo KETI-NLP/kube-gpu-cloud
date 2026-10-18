@@ -1,4 +1,12 @@
-# v0.750 현재 — 실제 CUDA IPC 공유·복제 메모리 관측·관련210통과
+# v0.751 현재 — 원래 actor 종료 경쟁·S1 정리 결과 보정·관련274통과
+
+[재현/구현/잔여](actor-terminal-cleanup-handoff.md), [봉인 기록](../evidence/actor-terminal-cleanup-handoff-2026-10-19.json). 원래 actor가 worker의 사전 검사와 mailbox mutex 사이에 종료하거나 마지막 trace 응답 뒤 finally 정리 중이면, 성공한 자기 FD 정리를 실패로 전달하고 S1 Planned를 Gap/cleanup false로 바꾸는 경쟁을 재현했다. 같은 mutex 안에서 원래 thread의 실제 terminal을 기다린 뒤 기존 links/close 결과만 인계한다. 새 요청/FD/스레드·source/epoch/회계기0·failed cleanup은 false 유지·reinstall/rearm/sample 거절이며 `_run`/live mailbox/나머지9메서드 AST는 같다. Planned는 관측 종료이지 native/GPU 반환·fence·정산이 아니다.
+
+최종 **관련12파일274수집/실행/통과·신규16 포함·실패/오류/skip0·warning24**, 전체 **704파일22438수집만·이번 source 전수 실행0**이다. 고정 source2파일35와 나머지10파일239의 고유 ID를 대조했고 중간/과거 가산0이다. 초기6실패/teardown1·1차 보정6통과·추가2실패/2통과는 보존했다. raw80/audit187c68 exit0·최종17명령 exit0·source1751중생산1/TEST2만 변경/SQL001..062/uv.lock/보존45/원본11 유지다. signed S1/SQLite·새 `/tmp` PostgreSQL/API/ACK/archive·비영 회계 불변은 실제 로컬, kernel/GPU는 TEST다. actual cluster/host/hook/GPU/DB35/제품 source/Unknown/oldGap/정산 접근·변경0·새 payload 배포0다.
+
+다음 **P1-O3/R2**는 고정 새 bytes의 원래 source/S1/module 실제 제한capture·현재성/CPU/worker/link/miss/철회/FD·기존 raw/headACK/archive 및 exact580 명시적 적격 범위·독립 전체 allocation/end/fence/FD-VMA다. 별도 OS-copy2hook 답변 가정·완료 V6/OS/같은 설치 반복·ALL 삭제/fallback/diagnostic 승격0이다. 같은 사용자GPU/LWS·기존 중앙 **비영** 정산/지원 다중노드→동일 설치P2→고정P3/RC·안정 source 전수/달라진 payload/같은 설치 수용이 남는다. 선택 기능0·첫 배포판 미완료다.
+
+# v0.750 이력 — 실제 CUDA IPC 공유·복제 메모리 관측·관련210통과
 
 [실제 범위/실패/다음](rm-cuda-ipc-sharing.md), [봉인 증거](../evidence/rm-cuda-ipc-sharing-2026-10-19.json). 같은 Spark GB10/boot/module580.178.04·v749 새 고정 설치물에서 자기2context/2MiB의 실제 IPC 공유와 full byte 일치를 확인했다. importer의 memSharedDuped 비영·자기 context 대비2MiB 증분, CloseMemHandle0/context destroy0/exit0 뒤 exporter 데이터 유지·Free0/context 종료를 대조했다. CUDA API26회 status0·자기 두 child exit0·RM9session close·parent FD복원/current218이다. memory0/종료/복사 성공을 전체 allocation/end/fence·원래 source/S1·사용자LWS/정산 권위로 바꾸지 않는다.
 

@@ -298,12 +298,7 @@ class OriginalTargetTraceActor:
         check(type(port) is _OriginPort and port is self.origin.port)
         check(type(operation) is str and operation in OPERATIONS)
         check(operation in {"links", "close"} or callable(before_io))
-        if self.finished.is_set():
-            self.thread.join()
-            check(operation in {"links", "close"} and self.origin.close_result is not None)
-            result = self.origin.close_result if operation == "close" else self.origin.final
-            check(result is not None)
-            return result
+        check(operation not in {"links", "close"} or payload is None)
         result = self._exchange("gsp-origin", (operation, (port, payload)), before_io)
         check(result is not FAILED)
         return result
@@ -311,6 +306,27 @@ class OriginalTargetTraceActor:
     def _exchange(self, operation, index, before_io=None):
         self._local()
         with self.lock:
+            self._local()
+            # The SAME actor can finish while this caller waits for the lock.
+            # Only its terminal cleanup/links may be replayed: never restart,
+            # submit another mailbox request, sample or invent a successful FD close.
+            if self.finished.is_set() or self.closed == set(self.indices()):
+                self.thread.join()
+                self._local()
+                check(self.finished.is_set())
+                if operation == "gsp-origin":
+                    selected, (port, payload) = index
+                    check(
+                        port is self.origin.port
+                        and selected in {"links", "close"}
+                        and payload is None
+                        and self.origin.close_result is not None
+                    )
+                    result = self.origin.close_result if selected == "close" else self.origin.final
+                    check(result is not None)
+                    return result
+                check(operation == "close" and not self.cleanup_failed)
+                return None
             check(self.attempted and not self.failed and not self.finished.is_set())
             check(self.thread.is_alive())
             response: list[object]

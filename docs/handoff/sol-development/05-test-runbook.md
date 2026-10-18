@@ -1,6 +1,14 @@
 # 05 — 개발·시험·빌드·증거 기록 실행 안내
 
-## v0.750 현재 — 실제 CUDA IPC·동일 입력 로컬 회귀·원문 보존
+## v0.751 현재 — 원래 actor terminal 경쟁의 red/green·고정 source 회귀
+
+[계약/다음](../../design/actor-terminal-cleanup-handoff.md), [봉인 원문](../../evidence/actor-terminal-cleanup-handoff-2026-10-19.json). private `/tmp/gp762-terminal-cleanup.EFf639gD`를 보존한다. 75553/47ef81 exit1은6실패/teardown1(JUnit event7·고유ID6), 89889/8a9967 exit0은 같은6건1차green이다. 10149/f614a7 exit1의 finally 진행 구간은2실패/2통과였고, 모든 원래 trace close 뒤에도 실제 thread 종료를 기다리도록 최종 보정했다. 실패/중간 통과는 최종에 가산하지 않는다.
+
+마지막 고정 source의19196/d63c39 exit0은2파일35통과, 89457/b07ac7 exit0은나머지10파일239통과·전체수집/Ruff/format/mypy/design/diff다. 최종 **12파일274수집/실행/통과·신규16 포함·실패/오류/skip0·warning24**, 전체 **704파일22438수집만·최신 전수 실행0**이다. 같은 source/JUnit 고유 ID를 대조했고 API/원자 회계 불변은 새 `/tmp` PostgreSQL만 썼다. kernel/driver/cgroup/BPF/GPU/root/센서는 TEST·S1/SQLite/crypto·실제 thread는 로컬이다.
+
+audit187c68 exit0은 raw80/source1751·생산1/TEST2보정/보존45/원본11/SQL001..062/uv.lock과 `_run`/live mailbox·나머지9메서드 AST 불변을 확인했다. 최종 선택17명령 exit0·이번 actual cluster/host/hook/GPU/DB35/제품 source/Unknown/정산 조회·변경0이다. 완료 writer/V6/OS/같은 설치를 반복하지 않고 다음 원래 source 실제capture·독립 전체 end/fence/사용자GPU·비영 정산·다중노드→P2→P3/RC/안정 source 전수로 진행한다.
+
+## v0.750 이력 — 실제 CUDA IPC·동일 입력 로컬 회귀·원문 보존
 
 [범위/실패/다음](../../design/rm-cuda-ipc-sharing.md), [봉인 기록](../../evidence/rm-cuda-ipc-sharing-2026-10-19.json). private `/tmp/gp761-cuda-ipc.tsmSK0oB`를 보존한다. 첫4b9e47 exit1은 wrapper global 카운터의 NameError로 첫 current에서 CUDA child 생성 전 종료했다. nonlocal 보정 뒤33963/c75e72 exit0의 자기2context/2MiB 공유·byte 일치·API26 status0·importer Close/context0/exit0→exporter 데이터 유지→Free/context0/exit0·RM9session·부모FD/current218을 확인했다. kernel launch/새 hook/host설치/OS/driver/제품/DB 변경0·전체 physical/정산 권위0이다.
 
