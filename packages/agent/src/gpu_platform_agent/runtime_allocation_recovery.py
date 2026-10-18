@@ -153,6 +153,9 @@ class _OriginalRawJournal:
         check(self.scope == binding(self.target, self.body["custody_sha256"]))
 
     def _state(self):
+        return self._snapshot()[1]
+
+    def _snapshot(self):
         with opened(self.value["directory"], directory=True) as directory_fd:
             self._native(directory_fd)
             fd = os.open(
@@ -209,7 +212,7 @@ class _OriginalRawJournal:
                 )
                 self._native(directory_fd)
                 self.database_identity = identity
-                return state
+                return bundle, state
             finally:
                 os.close(fd)
 

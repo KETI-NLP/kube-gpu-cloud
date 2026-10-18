@@ -7,14 +7,64 @@ re-establish that custody. Delivery/recovery uses ObservationOutbox unchanged.
 
 import json
 import os
+import stat
+from dataclasses import asdict
 
 from gpu_platform_evidence import canonical, digest, gsp_observation, runtime_dispatch
+from gpu_platform_evidence import gsp_relay_binding as relay
 from gpu_platform_evidence import runtime_gsp_diagnostic as gsp
 from gpu_platform_evidence.node_observation import public_key
 
 from gpu_platform_agent.boundary_journal import SignedDispatchJournal
 from gpu_platform_agent.observation_outbox import ObservationOutbox
 from gpu_platform_agent.runtime_gsp_raw import OriginalGSPRawJournal, check, closed
+from gpu_platform_agent.scoped_runc import DirectoryPin, directory_identity, opened
+
+
+def outbox_binding(box):
+    """Existing private directory/database inode, not an adoption or new box."""
+    check(type(box) is ObservationOutbox and box.directory.is_absolute())
+    directory = str(box.directory)
+    pin = DirectoryPin.capture(directory)
+    with opened(directory, directory=True) as fd:
+        pin.matches(fd)
+        info = os.stat("observation.sqlite", dir_fd=fd, follow_symlinks=False)
+        check(stat.S_ISREG(info.st_mode) and info.st_uid == os.getuid())
+        check(info.st_nlink == 1 and not info.st_mode & 0o077)
+        check(
+            [(r[1], r[2]) for r in box.c.execute("PRAGMA database_list")]
+            == [("main", directory + "/observation.sqlite")]
+        )
+        return dict(
+            directory=directory,
+            directory_pin=asdict(pin),
+            database_pin=dict(
+                zip(("device", "inode", "owner", "mode"), directory_identity(info), strict=True)
+            ),
+        )
+
+
+def bound_outbox(box, policy):
+    check(box.registered == policy["registration"] and outbox_binding(box) == policy["outbox"])
+
+
+def copy_rows(box, rows, *, before_append=lambda: None):
+    """Same immutable prefix/append path for live-owner copy and raw recovery."""
+    box.validate()
+    for sid, items in rows.items():
+        old = box.c.execute(
+            "SELECT seq,raw FROM batches WHERE session=? ORDER BY seq", (sid,)
+        ).fetchall()
+        check(len(old) <= len(items))
+        for seq, raw in old:
+            check(seq > 0 and raw == canonical(items[seq - 1]).decode())
+    count = 0
+    for items in rows.values():
+        for body in items:
+            before_append()
+            box.append({"body": body, "head": digest(body)})
+            count += 1
+    return {"sessions": len(rows), "retained": count, "physical_authority": False}
 
 
 def projection_rows(bundle, pod_uid, registered):
@@ -76,6 +126,42 @@ class OriginalGSPObservationPublisher:
         return "OriginalGSPObservationPublisher(<diagnostic delivery only>)"
 
     @closed
+    def bind(self, destination, *, expected_head):
+        """One prospective original delivery policy, BEFORE Read/native effects.
+
+        Existing legacy diagnostic copies remain all-false/unattested; recovery
+        NEVER retrofits this binding after loss or chooses a replacement source.
+        """
+        r = self.recorder
+        check(self.pid == os.getpid() == r.pid)
+        relay.destination(destination)
+        with r.owner.metadata, r.authority.lease(r.target, "state"):
+            r._current()
+            check(
+                self.pin == r._policy() and self.registration == canonical(self.outbox.registered)
+            )
+            state = r.journal.state()
+            value = dict(
+                profile=relay.PROFILE,
+                scope_sha256=digest(r.journal.binding),
+                open_sha256=digest(state["gpu_allocation_open"]),
+                ready_sha256=digest(state["gpu_driver_capture_ready"]),
+                pod_uid=self.pod_uid,
+                registration=self.outbox.registered,
+                outbox=outbox_binding(self.outbox),
+                destination=destination,
+                **{name: False for name in gsp.FALSE.split()},
+            )
+            old = state.get("gsp_relay_binding")
+            if old is not None:
+                check(canonical(old) == canonical(value))
+                return old
+            r._cas(expected_head)
+            r.journal.append(relay.KIND, relay.record_id(r.journal.binding, value), value)
+            r._current()
+            return r.journal.state()["gsp_relay_binding"]
+
+    @closed
     def copy(self):
         # BEFORE inherited locks. Never reacquire native sampling authority or
         # require a still-live sensor just to relay immutable historical raw.
@@ -88,21 +174,8 @@ class OriginalGSPObservationPublisher:
         check(r.capture.authority is r.authority and r.capture.owner is r.owner)
         check(r.target.pod_uid == self.pod_uid)
         with r.owner.metadata, r.authority.mutex:
-            bundle = r.journal.bundle()  # Full signed native replay, not a cache.
+            bundle, state = r.journal._snapshot()  # One full signed replay, not a cache.
+            if "gsp_relay_binding" in state:
+                bound_outbox(self.outbox, state["gsp_relay_binding"])
             rows = projection_rows(bundle, self.pod_uid, self.outbox.registered)
-        self.outbox.validate()
-        # Validate ALL existing prefixes before writing any extension. A lost
-        # response cannot replace old bytes, adopt another epoch or resample.
-        for sid, items in rows.items():
-            old = self.outbox.c.execute(
-                "SELECT seq,raw FROM batches WHERE session=? ORDER BY seq", (sid,)
-            ).fetchall()
-            check(len(old) <= len(items))
-            for seq, raw in old:
-                check(seq > 0 and raw == canonical(items[seq - 1]).decode())
-        count = 0
-        for items in rows.values():
-            for body in items:
-                self.outbox.append({"body": body, "head": digest(body)})
-                count += 1
-        return {"sessions": len(rows), "retained": count, "physical_authority": False}
+        return copy_rows(self.outbox, rows)

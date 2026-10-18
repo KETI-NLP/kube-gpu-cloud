@@ -120,6 +120,7 @@ def replay(bundle, binding, journal_key, expected_head=None):
     gpu_physical_facts: list = []
     gpu_driver_observations: list = []
     gsp_diagnostics: dict = {}
+    gsp_relay_binding = None
     gpu_driver_capture_start = None
     gpu_driver_capture_ready = None
     gpu_driver_capture_pin_intent = None
@@ -390,6 +391,20 @@ def replay(bundle, binding, journal_key, expected_head=None):
                     == payload["service_invocation" if role == "anchor" else "timer_invocation"]
                 )
             deadline_kernel = payload
+        elif body["kind"] == "GSPRelayBound":
+            from gpu_platform_evidence import gsp_relay_binding as relay
+
+            require(gsp_relay_binding is None and op == relay.record_id(binding, payload))
+            relay.replay(
+                payload,
+                binding,
+                journal_key,
+                gpu_allocation_open,
+                gpu_driver_capture_ready,
+                operations,
+                gsp_diagnostics,
+            )
+            gsp_relay_binding = payload
         elif type(body["kind"]) is str and body["kind"].startswith("GSPDiagnostic"):
             from gpu_platform_evidence import runtime_gsp_diagnostic as gsp
 
@@ -809,6 +824,8 @@ def replay(bundle, binding, journal_key, expected_head=None):
     # Preserve the exact legacy replay shape for journals without source raw.
     if gsp_diagnostics:
         result["gsp_diagnostics"] = gsp_diagnostics
+    if gsp_relay_binding is not None:
+        result["gsp_relay_binding"] = gsp_relay_binding
     if allocation_snapshots:
         result["allocation_snapshots"] = allocation_snapshots
     if gpu_allocation_open is not None:

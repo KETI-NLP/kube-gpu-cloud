@@ -1,6 +1,10 @@
 # GPT-5.6-Sol High 개발 인계서
 
-## v0.741 현재 — 원래 actor·공식 설치 연결
+## v0.742 현재 — 원래 S1의 미복사 GSP 원문 복구
+
+[최신 status](../../design/status.md)·[남은 필수 티켓](04-remaining-work.md)·[복구 계약](../../design/gsp-original-raw-recovery.md)을 우선한다. 기존 owner가 소비 전에 S1에 결속한 observer/source/epoch/outbox/목적지만 사용해 커밋된 원문을 읽기 전용 복구한다. native key·센서·없는 Raw/End를 재구성하지 않고 기존 head/ACK/archive 경로를 쓴다. 공식 observer 설정/실제 ARM·같은 사용자GPU/독립 whole/end/fence/기존 중앙 비영 정산·다중노드→동일 설치P2→고정P3/RC는 별도이며 첫 배포판은 미완료다. 완료된 V6 설치·추가4hook·OS는 반복하지 않는다.
+
+## v0.741 이력 — 원래 actor·공식 설치 연결
 
 [최신 status](../../design/status.md)와 [남은 필수 티켓](04-remaining-work.md), [원래 actor/설치 계약](../../design/gsp-original-actor-install.md)을 우선한다. 선택 선언은 고정 한 profile만 받고 같은 원래 actor에서 durable Open 후/native Create 전 진단을 설치한다. S1/현재 권한 검사는 호출자에 남기고 FD 작업만 rendezvous로 전달한다. 명시적 읽기·terminal cleanup과 worker restart를 구별하며 NRI/물리/정산 권위는 만들지 않는다. 실제 ARM·독립 전체 증거/사용자GPU/비영 정산·다중노드→동일 설치P2→고정P3/RC가 남고 첫 배포판은 미완료다. 아래 다음 작업 표기는 당시 이력이다.
 

@@ -1,4 +1,16 @@
-# v0.741 현재 — GSP 원래 actor/공식 설치 연결·관련640통과
+# v0.742 현재 — 원래 S1의 미복사 GSP 원문 복구·관련491통과
+
+[계약·구현·실패/경쟁/재시작·잔여](gsp-original-raw-recovery.md), [검증 원문](../evidence/gsp-original-raw-recovery-2026-10-19.json). 원래 owner가 Open/Ready 후 소비·실행 전에 기존 observer/source/key/epoch·Pod·outbox inode·목적지를 기존 S1에 한 번 결속한다. 이후 원래 signed bootstrap/S1을 읽기 전용으로 검증해 커밋된 원문만 기존 outbox/headACK/archive에 복구한다. native key/센서/없는 Raw·End·새 source/epoch/table/회계기를 만들지 않는다. 결속 없는 과거 기록은 사후 채택하지 않으며 모든 physical/회계 권위 false다. 보존된 원래 파일의 owner-loss 복구이지 새 inode의 재해 복구 수용은 아니다.
+
+최종 **15파일491수집/실행/통과·신규83 포함·실패/오류/skip0·warning31**이다. 전체 **699파일22333수집만·최신 전수 실행0**이다. 초기15파일 중 새 TEST의 없는 directory 예외형 기대1건만 실패했다. 다른14파일 입력은 hash/import로 불변을 대조하고, 새 recovery 모듈의 native-key 경로 거절 보강·TEST 보정/추가2사례 뒤 그 파일30건과 정적/수집을 재실행했다. 최종 선택21명령 actual exit0이며 초기 실패·중단·이전640·중간 통과는 가산하지 않는다.
+
+audit771dc9 exit0은 raw106참조/JUnit 고유 ID/source1745·이전1737불변/4보정/신규4·보존45/원본11/SQL001..062/uv.lock, 공통 reader의 동일 SQL/file/lock AST와 실제 로컬 signed S1 34개 legacy replay 결과를 대조했다. 원래 Read 응답 유실의 Raw/End 비발명·부분 outbox COMMIT/재시작·PID/TID/fork/lock·원래 자격/목적지·서버 ACK 유실 후 GET-before-retry/중복 POST0·Hot과 ArchiveVerified·source 철회·기존 비영 Credit/원장/예약 불변을 확인했다. kernel/driver는 TEST, 전송은 TEST urllib→ASGI이며 crypto/SQLite/새 `/tmp` PostgreSQL API·archive는 실제 로컬이다.
+
+이번 실제 cluster/Spark/host/hook/GPU/DB35/제품 source/Unknown/정산 조회·변경0·제품718/Unknown180/source196/oldGap 새 재검증/해제0이다. 승인된 V6 설치/추가4hook·OS·과거 전수는 반복하지 않았다. 첫 배포판은 미완료다.
+
+다음 **P1-O3/R2**는 공식 원래 observer 설정/결속·새 고정 payload와 실제 ARM verifier/full pt_regs/x19/LR·CPU/worker/link/miss/FD 및 기존 source 전달 적격화다. 실제 직전 현재 workload/module/boot/helper·권한과 OS-copy/cgroup/112byte/control RUN 영향을 승인 범위에 대조한다. 이어 같은 사용자GPU/LWS·독립 whole allocation/end/fence/host FD-VMA·기존 중앙 **비영** 정산/지원 다중노드→동일 설치P2→고정P3/RC·안정 source 전수/같은 설치 수용을 완료한다. 선택 기능·보호 우회·Unknown/source 우회는 없다.
+
+# v0.741 이력 — GSP 원래 actor/공식 설치 연결·관련640통과
 
 [계약·구현·실패/경쟁/재시작·잔여](gsp-original-actor-install.md), [검증 원문](../evidence/gsp-original-actor-install-2026-10-19.json). 기존 한 FD actor와 rendezvous를 재사용해 S1/현재 권한은 원래 호출자에 남기고 GSP 설치·arm·명시적 sample·정리를 연결했다. 공식 pending/독립/complete 선언은 고정 한 opt-in만 받으며 예약 전 읽기 전용 호환성→필수 ALL→원래 Open 후/native Create 전 prospective 설치를 따른다. 이른 빈 관측을 state polling으로 소비하지 않는다. worker 변경은 같은 actor를 유지하고 terminal owner cleanup은 journal/서명 admission 장애보다 자기 FD 정리를 먼저 한다. 새 source/key/table/journal/회계기와 physical 권위는 없다.
 

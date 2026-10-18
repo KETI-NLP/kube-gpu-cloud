@@ -1,0 +1,718 @@
+{
+  "schema": "local-original-gsp-raw-recovery-v1",
+  "design_version": "v0.742",
+  "date_kst": "2026-10-19",
+  "database_schema": "062-unchanged",
+  "base_commit": "03e9c11f502deab3a2a3153ff34223b2ce52f6d4",
+  "state": "prospectively-bound-original-S1-diagnostic-recovery-locally-qualified-not-actual-ARM-or-GPU",
+  "source": {
+    "files": 1745,
+    "manifest": "/tmp/gp753-gsp-recovery.T9JfjcwF/verified/source-final.json",
+    "sha256": "4ca4fa2eeb06fb0231fc2788da43a013c616ddede4fbea89ea92d5b656c88c3d",
+    "previous_unchanged": 1737,
+    "previous_modified": [
+      "packages/agent/src/gpu_platform_agent/observation_outbox.py",
+      "packages/agent/src/gpu_platform_agent/runtime_allocation_recovery.py",
+      "packages/agent/src/gpu_platform_agent/runtime_gsp_observation.py",
+      "packages/evidence/src/gpu_platform_evidence/runtime_dispatch.py"
+    ],
+    "new_files": [
+      "packages/agent/src/gpu_platform_agent/runtime_gsp_recovery.py",
+      "packages/evidence/src/gpu_platform_evidence/gsp_relay_binding.py",
+      "tests/test_gsp_relay_binding.py",
+      "tests/test_runtime_gsp_recovery.py"
+    ],
+    "frozen_preserved": 45,
+    "original_documents": 11,
+    "SQL001_through_062_and_uv_lock_preserved": true
+  },
+  "implementation": {
+    "existing_S1_optional_event": "GSPRelayBound / runtime-original-gsp-relay-binding/v1",
+    "prospective": "original Open/Ready before native Create/Start or consuming diagnostic Read; one immutable policy; exact retry only",
+    "identity": "original scope/Open/Ready hashes, Pod UID, existing observer registration/source/key/epoch, private outbox directory/database inode, fixed origin/CA hash",
+    "native_key_independently_attested": false,
+    "recovery": "existing signed bootstrap/public-key/full-S1 read-only reader and original EX/NB writer lock; lock is not owner-death or fence proof",
+    "native_private_key_runtime_or_sensor_reconstructed": false,
+    "credentials": "observer key only; original policy before credential reads; all credential paths must differ from native-key path; private/no-symlink/no-hardlink file checks; reread current files",
+    "existing_outbox": "existing_writer reuses original observer signer through existing-only schema validation; no mkdir/create/repair; existing_only=True remains keyless",
+    "copy": "only committed Begin/Ready/Read/Raw/End/Cleanup prefix; same epoch/native signed bytes/envelopes; no missing Raw/End, timestamp, resampling or source rotation",
+    "transport": "existing ObservationOutbox/ObservationRemote head/receipt lookup-before-retry, immutable ACK, rollback quarantine, archive protocol and readback",
+    "counter": "delivered means newly local-acknowledged including recovered receipt GET, NOT new POST count",
+    "restoration_scope": "original storage files/inodes preserved; not acceptance of disk loss or new-inode restore",
+    "new_source_key_journal_table_accountant": false,
+    "accounting_eligible": false,
+    "physical_authority": false,
+    "release_verified": false,
+    "execution_enabled": false,
+    "official_observer_configuration_bound_or_new_capsule_deployed": false,
+    "actual_ARM_or_user_GPU_settlement_accepted": false
+  },
+  "final_related": {
+    "files": 15,
+    "collected": 491,
+    "executed_passed": 491,
+    "new_tests": 83,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "warnings": 31,
+    "per_file": [
+      {
+        "file": "tests/test_gsp_relay_binding.py",
+        "passed": 53,
+        "warnings": 2
+      },
+      {
+        "file": "tests/test_runtime_gsp_recovery.py",
+        "passed": 30,
+        "warnings": 2
+      },
+      {
+        "file": "tests/test_runtime_gsp_observation.py",
+        "passed": 7,
+        "warnings": 2
+      },
+      {
+        "file": "tests/test_runtime_gsp_raw.py",
+        "passed": 34,
+        "warnings": 3
+      },
+      {
+        "file": "tests/test_runtime_gsp_origin.py",
+        "passed": 24,
+        "warnings": 2
+      },
+      {
+        "file": "tests/test_runtime_gsp_actor.py",
+        "passed": 6,
+        "warnings": 2
+      },
+      {
+        "file": "tests/test_runtime_allocation_recovery.py",
+        "passed": 33,
+        "warnings": 2
+      },
+      {
+        "file": "tests/test_runtime_release_recovery.py",
+        "passed": 36,
+        "warnings": 2
+      },
+      {
+        "file": "tests/test_runtime_target_capture_recovery.py",
+        "passed": 31,
+        "warnings": 2
+      },
+      {
+        "file": "tests/test_runtime_dispatch_journal.py",
+        "passed": 55,
+        "warnings": 2
+      },
+      {
+        "file": "tests/test_observation_outbox.py",
+        "passed": 59,
+        "warnings": 2
+      },
+      {
+        "file": "tests/test_observation_archive_outbox.py",
+        "passed": 12,
+        "warnings": 2
+      },
+      {
+        "file": "tests/test_observation_remote.py",
+        "passed": 22,
+        "warnings": 2
+      },
+      {
+        "file": "tests/test_gsp_observation.py",
+        "passed": 79,
+        "warnings": 2
+      },
+      {
+        "file": "tests/test_gsp_observation_ingest.py",
+        "passed": 10,
+        "warnings": 2
+      }
+    ],
+    "selected_successful_commands": 21,
+    "provenance": "14 unchanged-input file results from final + corrected 30-case new recovery file from verified. The correction affects only the new, otherwise-unimported recovery module and its TEST file; all other source hashes remain exact. No duplicate counting or old failed result promoted.",
+    "ruff_and_format_files": 8,
+    "mypy_production_files": 6,
+    "whole_suite_run": false
+  },
+  "whole_suite": {
+    "files": 699,
+    "collected_only": 22333,
+    "executed": 0,
+    "passed_not_claimed": true
+  },
+  "layers": {
+    "real_local": [
+      "Ed25519 signatures",
+      "original S1/SQLite/inodes/flock",
+      "PID/TID/threads/fork/fresh CLI",
+      "fresh /tmp PostgreSQL/API handler and atomic commits",
+      "existing outbox/envelopes/ACKs",
+      "private filesystem archive readback",
+      "nonzero Credit/ledger/reservation unchanged"
+    ],
+    "TEST_only": [
+      "kernel/cgroup/BPF/driver/sensor and native positives",
+      "urllib to ASGI request adapter and injected committed-response loss"
+    ],
+    "actual_pilot_network_TLS_GPU_or_fence_validation": false
+  },
+  "nonfinal_runs": {
+    "initial_unit": {
+      "passed_before_interrupt": 53,
+      "fixture_errors": 2,
+      "actual_exit": 1,
+      "interrupted": true,
+      "cause": "TEST wrote observer private hex string rather than raw 32 bytes; no production check weakened"
+    },
+    "diagnose": {
+      "fixture_errors": 1,
+      "actual_exit": 1
+    },
+    "stage": {
+      "actual_exit": 130,
+      "interrupted": true,
+      "cause": "decoupled unnecessary TEST bpffs-pin adoption fixture from raw-only recovery; production pin checks unchanged"
+    },
+    "smoke": {
+      "passed": 3,
+      "failed": 1,
+      "actual_exit": 1,
+      "cause": "TEST expected POST count 5 instead of existing new local ACK count 6; transport unchanged"
+    },
+    "initial_all_related": {
+      "actual_exit": 1,
+      "only_failure": "new TEST absent-directory ValueError expectation; actual FileNotFoundError and directory absent",
+      "failing_file_passed": 27,
+      "failed": 1,
+      "initial_whole_collected_only": 22331,
+      "source_manifest_sha256": "8952f249891e2805e31c6d243035111aa9b02a747ae1f9c93ac4563a4ebea814"
+    },
+    "format_correction": {
+      "actual_exit": 130,
+      "interrupted": true,
+      "included_in_passed": false,
+      "retained_directory": "before-format"
+    },
+    "review_guard": {
+      "description": "all credential paths, including registration/token/CA, cannot name native key before any credential read; two additional tests",
+      "executed_red_claimed": false
+    },
+    "included_in_final_passed": false,
+    "references": {
+      "unit1.xml": {
+        "sha256": "4526c8332d3cff3c348100b0cef811beade558db3e29248282014bfd402bcaee"
+      },
+      "diagnose1.xml": {
+        "sha256": "39f90a09e75aa84b52284c39cff7d1f8c9f57c14bdf5f422d5f52af14cd27b4b"
+      },
+      "stage.stdout": {
+        "sha256": "5ec1f7e700f37c3d0b2981d04855fc34b94aaa15457b05ca571817442d228f81"
+      },
+      "stage.stderr": {
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "smoke.stdout": {
+        "sha256": "0bdd1c5912110f1f0dccb8c70237104037ea8f4a6b0175e625e88283efbd1aaf"
+      },
+      "smoke.stderr": {
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "smoke.xml": {
+        "sha256": "dc967c404f0cdbb8f34080e4f6ef0f290a5e11af30996f982399f459142ba452"
+      },
+      "smoke.terminal.json": {
+        "sha256": "c81103eacf65d7791a24c14afe50e12b94fa737f7b813af0239a53c9322b67ff"
+      },
+      "before-format/related-01.stdout": {
+        "sha256": "5ec1f7e700f37c3d0b2981d04855fc34b94aaa15457b05ca571817442d228f81"
+      },
+      "before-format/related-01.stderr": {
+        "sha256": "7990c23c3f23aa1bc61cf1c19a79790059e6afb646a962f2268469ec114d0626"
+      },
+      "review-before-recovery.py": {
+        "sha256": "39e083646b437fb09c83c39c8b877a90fad32890b2fd0270ba419b4efe6b94c2"
+      },
+      "review-before-test.py": {
+        "sha256": "88d5ccfb99f8d22b57ff875a698543f61390434d75145f0a278039c592841cc4"
+      }
+    }
+  },
+  "audit": {
+    "path": "/tmp/gp753-gsp-recovery.T9JfjcwF/audit-result.json",
+    "sha256": "b8e147c63c0212461f6e874057c6bef530c602ecb9370237c90fa738929eda36",
+    "session_id": 51394,
+    "final_chunk": "771dc9",
+    "actual_exit": 0,
+    "raw_refs": 106,
+    "shared_read_core_AST_same_actions": true,
+    "legacy_full_signed_replays_equal": 34,
+    "legacy_type": "fresh real signed S1/SQLite + CPU replay, not hardware equivalence",
+    "source_and_originals_preserved": true
+  },
+  "runners": {
+    "initial": {
+      "session_id": 72875,
+      "final_chunk": "ed5707",
+      "actual_exit": 1,
+      "path": "/tmp/gp753-gsp-recovery.T9JfjcwF/run-final.py",
+      "sha256": "29755bd2348e58ca3c5f200a80c74c5799207517849b974c353305db9465dc98"
+    },
+    "corrected": {
+      "session_id": 31892,
+      "final_chunk": "59ed3c",
+      "actual_exit": 0,
+      "path": "/tmp/gp753-gsp-recovery.T9JfjcwF/run-corrected.py",
+      "sha256": "041d533f5e7b601f742fe23d17c26e7e3ea7ec4a2f1dbd7792ed345dea0f26e2"
+    },
+    "audit": {
+      "path": "/tmp/gp753-gsp-recovery.T9JfjcwF/audit.py",
+      "sha256": "a7c8f3d00c02d5e0099b2d04510f6689077135e802276f93caecbbacbbeb53cf"
+    }
+  },
+  "raw_references": {
+    "final/collection.stderr": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "final/collection.stdout": {
+      "sha256": "6c76c39015cc21812cd9373328d5861bd0875a3043b78de1fe3c7190388d945b",
+      "bytes": 23745813
+    },
+    "final/collection.terminal.json": {
+      "sha256": "abe06f13cafdbce9d37a3b6063a3a351ec6bb4c9aa0977476b1a0b1bc81396d0",
+      "bytes": 211
+    },
+    "final/design.stderr": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "final/design.stdout": {
+      "sha256": "5f03918e82defbdf9637003cf359fbf958e15c8e42956a1054106566de8963cc",
+      "bytes": 91
+    },
+    "final/design.terminal.json": {
+      "sha256": "dabc6c683039517e0e3783234fcf7d935628b78b0cdbd9b26369a01e9c6370ca",
+      "bytes": 148
+    },
+    "final/diff.stderr": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "final/diff.stdout": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "final/diff.terminal.json": {
+      "sha256": "625aea47e2f8c27358f16e5c33815fcc612cc9a79ea710192eed41183d6f274a",
+      "bytes": 97
+    },
+    "final/format.stderr": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "final/format.stdout": {
+      "sha256": "8e93d18ae56550d4eef2feac77e6630617c7e169246e56e39c75d58b46167985",
+      "bytes": 26
+    },
+    "final/format.terminal.json": {
+      "sha256": "17d2a7ebcba3a759b8ad30feff72c479ea02dd1d7dbb600299573bf57bee83e7",
+      "bytes": 693
+    },
+    "final/mypy.stderr": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "final/mypy.stdout": {
+      "sha256": "ab35ee42183d4d6d3ba483825ab037d18a5a15622d03be01d82220b1564851ff",
+      "bytes": 43
+    },
+    "final/mypy.terminal.json": {
+      "sha256": "a4da09bd81a1014ebc596290322c8db53abb708c4a1ff36ef5c8b73be82ee431",
+      "bytes": 581
+    },
+    "final/related-00.stderr": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "final/related-00.stdout": {
+      "sha256": "191ce35ae9a7c685c45c8ed61d42600762a9abecdd0e8f81c9d7bb3dadf3ecc1",
+      "bytes": 978
+    },
+    "final/related-00.terminal.json": {
+      "sha256": "ae4322c84bbf3e3f5a04b62fea92ffaa58b6d090a1255c2476d9a8adbd65c8e8",
+      "bytes": 385
+    },
+    "final/related-00.xml": {
+      "sha256": "20c8d3273e150177bc2d78885fe4d828eb19eee9a6949dc5712884f1bc41e71d",
+      "bytes": 8544
+    },
+    "final/related-01.stderr": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "final/related-01.stdout": {
+      "sha256": "7f13b9f5945d8553bfa30d25535512230170e38922bbee8a4043fa8f8d35ae1d",
+      "bytes": 2345
+    },
+    "final/related-01.terminal.json": {
+      "sha256": "82780b77818cb4ee787a05ff77e47a4df68b18c53ba59954ae5c3452c280febd",
+      "bytes": 388
+    },
+    "final/related-01.xml": {
+      "sha256": "b51380da93f960b022b1eb0ac710271b54066197b3eb9bbd7ec2446344ea0104",
+      "bytes": 5767
+    },
+    "final/related-02.stderr": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "final/related-02.stdout": {
+      "sha256": "10cc8627887f6715814df4be4c21d3c97f0612ec6d62d40bcc3248bd7a1ea0bc",
+      "bytes": 978
+    },
+    "final/related-02.terminal.json": {
+      "sha256": "171be48f195704546939b15191e68ccdeedc55b5f6792323b700b67f18608826",
+      "bytes": 391
+    },
+    "final/related-02.xml": {
+      "sha256": "fd95a3e9e913e38ee2f9e5563d1cead2fffcb7e74e725843f61312139b75e50c",
+      "bytes": 1483
+    },
+    "final/related-03.stderr": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "final/related-03.stdout": {
+      "sha256": "3082a85c353e1368d21ee46e5d2f537cde1f4b3388126cea106341b0c56ccdd4",
+      "bytes": 1289
+    },
+    "final/related-03.terminal.json": {
+      "sha256": "96d6f608d7d957b52f0c1294298596f7141ccbcca96016b7eab2ba30b40610f4",
+      "bytes": 383
+    },
+    "final/related-03.xml": {
+      "sha256": "b377abc2a47426c13f48517808bdb6b8420a3c1eeed7c5743f4549c2fb0de58b",
+      "bytes": 5566
+    },
+    "final/related-04.stderr": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "final/related-04.stdout": {
+      "sha256": "78372b5e3d3ba92396304bcd30a8eca63d81e160bcfaffa625348186aded4d06",
+      "bytes": 990
+    },
+    "final/related-04.terminal.json": {
+      "sha256": "47692d6ce586394b6113111451d7256baba3cb851f514881f46ddcef3bccd96f",
+      "bytes": 386
+    },
+    "final/related-04.xml": {
+      "sha256": "b13a6bbf46b71e2ecc8cd59ff81fa4118f9fd1ec0b64a3e0170f86aa520f79d8",
+      "bytes": 3996
+    },
+    "final/related-05.stderr": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "final/related-05.stdout": {
+      "sha256": "229dc9486ac82895bf965ad97d6e6387e09c70835460ba78d11d19fb82e41426",
+      "bytes": 978
+    },
+    "final/related-05.terminal.json": {
+      "sha256": "bd9f9393635e6ceb920b8fe58cbad36a57443a96fcdc02108c84808c78cd1807",
+      "bytes": 385
+    },
+    "final/related-05.xml": {
+      "sha256": "815fc40c43e6e6b5e9aea83f0e9565b8e963784ce67f358cbe0669b011650682",
+      "bytes": 1228
+    },
+    "final/related-06.stderr": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "final/related-06.stdout": {
+      "sha256": "2302e47ce835335fbc4de4e88168d74594ccc8265be17cad2686eaa6792057aa",
+      "bytes": 989
+    },
+    "final/related-06.terminal.json": {
+      "sha256": "cb64aa9b1ade55d4449ee8c3900ac0de070d6dd25547b52b02527db697e421e1",
+      "bytes": 395
+    },
+    "final/related-06.xml": {
+      "sha256": "d960895b6c0efbd9010e6af0aad9e7c8670987a24d147272bd09a8efca818eea",
+      "bytes": 5248
+    },
+    "final/related-07.stderr": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "final/related-07.stdout": {
+      "sha256": "f6d3b58ad57adf98a61257c709ae2e9f7f212371617c37d8e6002b4e02bf4338",
+      "bytes": 990
+    },
+    "final/related-07.terminal.json": {
+      "sha256": "d41003d495ca5af2dc596761a9af23cab51f42fbe2e2282cb2b5967d163886bd",
+      "bytes": 392
+    },
+    "final/related-07.xml": {
+      "sha256": "d3c4b175d6bc0896b4eefd27959795fe83fc2f672cfac9c2a39f6aef339b5e9b",
+      "bytes": 5764
+    },
+    "final/related-08.stderr": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "final/related-08.stdout": {
+      "sha256": "473bd0aa441d982975b19b82d231ff302ece8fc33ba0da47c0be9e21f5775991",
+      "bytes": 990
+    },
+    "final/related-08.terminal.json": {
+      "sha256": "569a9e00e68a9ddbcdb1bc68e42fc9db625beb6f24514deda4c30310c58cb4f3",
+      "bytes": 399
+    },
+    "final/related-08.xml": {
+      "sha256": "cfca36301c9a0da15cde204afc1b43dd5a49fd3e7b0c198c792a94c07224cb74",
+      "bytes": 4901
+    },
+    "final/related-09.stderr": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "final/related-09.stdout": {
+      "sha256": "2a3791fb98410ed8b533abb77ed9630fd44458142cee99fee1788275943c3dfd",
+      "bytes": 978
+    },
+    "final/related-09.terminal.json": {
+      "sha256": "9a16684b6893fadd47412c8826607287ca5223c8e9908c6c31679dcd34a38570",
+      "bytes": 392
+    },
+    "final/related-09.xml": {
+      "sha256": "9318c385ab9fa890eb16333aa7c0e34de7f1e550661b77ffb45859b8168c0f63",
+      "bytes": 8653
+    },
+    "final/related-10.stderr": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "final/related-10.stdout": {
+      "sha256": "6dcf9fbcc320d0612fda794d4fac4b16d8d70833398af41b8373097d2fa93f13",
+      "bytes": 979
+    },
+    "final/related-10.terminal.json": {
+      "sha256": "2e6d9e0eeaf6eb0d31c23bf0734e4eab34da162ac109513962e10fc3b99e8541",
+      "bytes": 386
+    },
+    "final/related-10.xml": {
+      "sha256": "7fa6641c842fe5ed805b0a28260224b62471ece6124da1504bf8aa6230a8266e",
+      "bytes": 320364
+    },
+    "final/related-11.stderr": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "final/related-11.stdout": {
+      "sha256": "e72e0b0f20be27f70a7d62064f4a93c29df1335fc6766f8344a0f3f6e8cdace0",
+      "bytes": 989
+    },
+    "final/related-11.terminal.json": {
+      "sha256": "ff11edb3c40170d3f9b3920352d8659d6fe22758fc96607b2cc11cad26ee9246",
+      "bytes": 394
+    },
+    "final/related-11.xml": {
+      "sha256": "e6c3f0610a4c9edf5036f50ef1fa8a95b4b00aeb23c6572e78f8c06610340260",
+      "bytes": 2016
+    },
+    "final/related-12.stderr": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "final/related-12.stdout": {
+      "sha256": "71843dc2adb6d8f715bed38f6eb5af987dad1ad49cfe78ee21d29d18da9012de",
+      "bytes": 978
+    },
+    "final/related-12.terminal.json": {
+      "sha256": "8feb95dec96ed24ae14d35bbf52c2a6ac9c0b319d8b9890c5be99e92c616a0fe",
+      "bytes": 386
+    },
+    "final/related-12.xml": {
+      "sha256": "3f364594ff991c72416d894c3efd750cca10c9c477c5e0be40806ece335ff5af",
+      "bytes": 3570
+    },
+    "final/related-13.stderr": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "final/related-13.stdout": {
+      "sha256": "b145f6eb19941c23aeeebcd43ac51245d46fe478f91f6a832dd206dd4c319bd1",
+      "bytes": 1058
+    },
+    "final/related-13.terminal.json": {
+      "sha256": "d68c25f681635682e286f015d044503433a7545ceef04ab223ca3fcb974018be",
+      "bytes": 383
+    },
+    "final/related-13.xml": {
+      "sha256": "adf37513e0294e145fd08f1ca23bd18823ff3af4fb81561e20fac423a8ea61ad",
+      "bytes": 12955
+    },
+    "final/related-14.stderr": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "final/related-14.stdout": {
+      "sha256": "2219d534542b165720cf9affa5048301fa6bdc6c1cab2469829cc3634b6d2bec",
+      "bytes": 979
+    },
+    "final/related-14.terminal.json": {
+      "sha256": "f5b71febeba1947d0aac3008f9b0e8a08f900e38894981243b10bd3a9ded11af",
+      "bytes": 390
+    },
+    "final/related-14.xml": {
+      "sha256": "e99b9faf3506a3cb02ce6ae8f9f7593105337e0e3e188d18bcafaf4661fa3479",
+      "bytes": 1777
+    },
+    "final/result.json": {
+      "sha256": "dcd4c941ae9386044ac0a6891d59f4254d750840af578f50c60ce355507a791d",
+      "bytes": 11062
+    },
+    "final/ruff.stderr": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "final/ruff.stdout": {
+      "sha256": "82b3e6a6c090a57601d22943bd23fca9218d1031dbe5a7b754092f9a156b4f18",
+      "bytes": 19
+    },
+    "final/ruff.terminal.json": {
+      "sha256": "5b7f7cd384e32f299125e5a2d65491b1df15b681c4bede4720f659b027512ad0",
+      "bytes": 675
+    },
+    "final/source-before.json": {
+      "sha256": "8952f249891e2805e31c6d243035111aa9b02a747ae1f9c93ac4563a4ebea814",
+      "bytes": 215868
+    },
+    "final/source-final.json": {
+      "sha256": "8952f249891e2805e31c6d243035111aa9b02a747ae1f9c93ac4563a4ebea814",
+      "bytes": 215868
+    },
+    "verified/collection.stderr": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "verified/collection.stdout": {
+      "sha256": "875ccfbb7dc7e3371183033701217ad662d108d482222b50041060a36359c845",
+      "bytes": 23746065
+    },
+    "verified/collection.terminal.json": {
+      "sha256": "abe06f13cafdbce9d37a3b6063a3a351ec6bb4c9aa0977476b1a0b1bc81396d0",
+      "bytes": 211
+    },
+    "verified/design.stderr": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "verified/design.stdout": {
+      "sha256": "5f03918e82defbdf9637003cf359fbf958e15c8e42956a1054106566de8963cc",
+      "bytes": 91
+    },
+    "verified/design.terminal.json": {
+      "sha256": "dabc6c683039517e0e3783234fcf7d935628b78b0cdbd9b26369a01e9c6370ca",
+      "bytes": 148
+    },
+    "verified/diff.stderr": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "verified/diff.stdout": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "verified/diff.terminal.json": {
+      "sha256": "625aea47e2f8c27358f16e5c33815fcc612cc9a79ea710192eed41183d6f274a",
+      "bytes": 97
+    },
+    "verified/format.stderr": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "verified/format.stdout": {
+      "sha256": "8e93d18ae56550d4eef2feac77e6630617c7e169246e56e39c75d58b46167985",
+      "bytes": 26
+    },
+    "verified/format.terminal.json": {
+      "sha256": "23e6304c28534e9c38e1a88e805efdd98106abfb0b39d9eae82cda84565a11c8",
+      "bytes": 693
+    },
+    "verified/mypy.stderr": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "verified/mypy.stdout": {
+      "sha256": "ab35ee42183d4d6d3ba483825ab037d18a5a15622d03be01d82220b1564851ff",
+      "bytes": 43
+    },
+    "verified/mypy.terminal.json": {
+      "sha256": "f9df0e0f883b0c36497e5ea80bf855655864bb6ded56297ad75aea49a63d2f33",
+      "bytes": 581
+    },
+    "verified/related-01.stderr": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "verified/related-01.stdout": {
+      "sha256": "39986e4d115a9bc8e1cbf15afbc728fed7d7d3b62cd8172754c4b7e1e8ac6f0c",
+      "bytes": 990
+    },
+    "verified/related-01.terminal.json": {
+      "sha256": "bd8b3f46847407e7f61b29d1178b4738d7304c40a4419ae0db0f95655613124f",
+      "bytes": 394
+    },
+    "verified/related-01.xml": {
+      "sha256": "aef8ace9d82eeb1de0f02b918ed508dbf75d03d71a36fad011ac8af2f28de1d6",
+      "bytes": 4931
+    },
+    "verified/result.json": {
+      "sha256": "e88148660c64584ce907a87c81eff380e406fd65ad4731cf34e383fdc5ef6d21",
+      "bytes": 3827
+    },
+    "verified/ruff.stderr": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "verified/ruff.stdout": {
+      "sha256": "82b3e6a6c090a57601d22943bd23fca9218d1031dbe5a7b754092f9a156b4f18",
+      "bytes": 19
+    },
+    "verified/ruff.terminal.json": {
+      "sha256": "b2c2a01b3d8ecee27aedd584d57cd1b29a0dd59c35a26943b18f266237ce0104",
+      "bytes": 675
+    },
+    "verified/source-before.json": {
+      "sha256": "4ca4fa2eeb06fb0231fc2788da43a013c616ddede4fbea89ea92d5b656c88c3d",
+      "bytes": 215868
+    },
+    "verified/source-final.json": {
+      "sha256": "4ca4fa2eeb06fb0231fc2788da43a013c616ddede4fbea89ea92d5b656c88c3d",
+      "bytes": 215868
+    }
+  },
+  "actual_cluster_host_hook_GPU_DB35_product_source_Unknown_or_settlement_access": false,
+  "historical_product": "718 / Unknown180 / source196 / oldGap not freshly queried, revalidated or released",
+  "first_release_complete": false,
+  "next": [
+    "P1-O3/R2 official original observer binding and fixed new payload/actual ARM verifier/full pt_regs/x19/LR/CPU/worker/link/miss/FD/current original-source delivery qualification; compare current environment/workload/authority and OS-copy/cgroup/112-byte/control RUN impact to approval before actual work",
+    "same user GPU/LWS, independent whole allocation/end/fence/host FD-VMA, existing central nonzero usage/release/ledger/Credit settlement and supported multi-node results",
+    "same-install P2 offline/TLS/separate DB roles/migrate -> owner bootstrap -> check/API/CLI/worker/limited credentials/recovery",
+    "fixed P3 fault/upgrade/backup-restore/source revocation/RPO-RTO/runbook/RC, stable-source whole regression and same-install acceptance"
+  ],
+  "not_repeated": [
+    "completed V6 capsule/install/additional 4 hooks/owner-loss",
+    "completed OS/driver upgrade",
+    "historical full suites"
+  ],
+  "no_protection_bypass_or_Unknown_source_rekey": true
+}

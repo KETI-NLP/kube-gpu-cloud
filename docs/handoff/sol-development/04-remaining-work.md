@@ -1,6 +1,14 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
-## v0.741 현재 — 원래 actor/공식 설치 구현·다음 미복사 recovery와 실제ARM
+## v0.742 현재 — 미복사 원문 recovery 구현·다음 공식 observer 결속/실제ARM
+
+[계약/구현/실패·경쟁·재시작](../../design/gsp-original-raw-recovery.md), [원문](../../evidence/gsp-original-raw-recovery-2026-10-19.json). 기존 S1에 원래 observer/source/epoch/outbox/목적지를 소비 전에 결속하고, owner 소실 뒤 기존 signed bootstrap/S1의 커밋 bytes만 읽기 전용으로 복구한다. 기존 head/receipt/ACK/archive·중앙 경로를 재사용하며 native key/센서·없는 Raw/End·새 source/회계기는 없다. **관련15파일491통과·신규83 포함·실패/오류/skip0·warning31·최종 선택21명령 exit0**·전체699파일22333수집만이다. source1745/이전1737불변·4보정·신규4/보존45/원본11/SQL001..062/uv.lock·106원문/JUnit/공통 reader AST·legacy34재생을 audit771dc9 exit0으로 대조했다. 초기 실패·중단/이전·중간 통과는 별도 보존·가산0이다.
+
+다음 **P1-O3/R2**는 공식 원래 observer 설정/결속·새 고정 payload의 실제 ARM verifier/full pt_regs/x19/LR·CPU/worker/link/miss/FD·기존 source 전달 적격화다. binder/CLI의 로컬 수용을 실제 설치물의 observer 신원/현재성이나 사용자 GPU·물리/정산 수용으로 부르지 않는다. 실제 직전 현재 module/helper/boot/workload·권한과 OS-copy/cgroup/112byte/control RUN의 추가 영향을 승인 범위에 대조한다. 원래 파일이 소실된 새 inode 복원은 이 owner-loss 복구의 수용 범위가 아니다.
+
+이어 같은 사용자GPU/LWS·독립 whole allocation/end/fence/host FD-VMA·기존 중앙 **비영** usage/release/원장/Credit·지원 다중노드→동일 설치P2→고정P3/RC·안정 source 전체 회귀/같은 설치 수용이 남는다. 이번 실제 cluster/host/hook/GPU/DB35/제품 source/Unknown/정산 접근0·제품718/Unknown180/source196/oldGap 새 검증/해제0·첫 배포판 미완료다. 완료 V6 전달/설치/추가4hook·OS·과거 전수 반복/보호 우회/선택 기능0이다.
+
+## v0.741 이력 — 원래 actor/공식 설치 구현·다음 미복사 recovery와 실제ARM
 
 [계약/구현/시험/잔여](../../design/gsp-original-actor-install.md), [원문](../../evidence/gsp-original-actor-install-2026-10-19.json). 고정 공식 선언·예약 전 읽기 전용 호환성·기존 필수 ALL·원래 Open 후/native Create 전 GSP 설치·동일 actor의 명시적 읽기·terminal 정리를 연결했다. S1/권한은 대기 호출자에 남기고 요청별 rendezvous를 사용한다. **관련20파일640통과·신규40 포함·실패/오류/skip0·26명령 exit0**·전체697파일22250수집만이다. source1741/이전1728불변·8보정·신규5/보존45/원본11/SQL001..062/uv.lock·raw114/기본 actor5조건·두 scope bytecode/map 동등성 감사31b412 exit0이다. 초기/중간 실패·통과는 별도 보존·가산0이다.
 

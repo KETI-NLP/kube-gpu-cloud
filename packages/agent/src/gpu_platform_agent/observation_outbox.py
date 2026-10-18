@@ -297,6 +297,25 @@ def read_private_token(path):
 
 
 class ObservationOutbox:
+    @classmethod
+    def existing_writer(cls, directory, registered, private_key):
+        """Explicit original observer signer reuse, no create/schema repair.
+
+        existing_only=True itself remains keyless. Recovery validates its
+        original S1 delivery policy BEFORE calling this separate writer port.
+        No key generation or source enrollment happens here.
+        """
+        from gpu_platform_evidence.node_observation import public_key
+
+        check(cls is ObservationOutbox, "OriginalObservationOutboxRequired")
+        check(
+            public_key(private_key) == registered["registration"]["public_key"],
+            "ObservationKeyMismatch",
+        )
+        box = cls(directory, registered, existing_only=True)
+        box.private_key = private_key
+        return box
+
     def __init__(self, directory, registered, private_key=None, *, existing_only=False):
         registration(registered)
         check(type(existing_only) is bool, "PrivateOutboxRequired")

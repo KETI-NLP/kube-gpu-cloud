@@ -1,6 +1,15 @@
 # 03 — 코드·시험 수정 위치 지도
 
-## v0.741 현재 — 원래 actor와 공식 선언/설치
+## v0.742 현재 — 원래 GSP raw 복구·기존 전달 경로
+
+- evidence의 `gsp_relay_binding.py`·`runtime_dispatch.py`: 기존 S1의 선택 `GSPRelayBound` 한 번·prospective Open/Ready/source/epoch/Pod/outbox/목적지 결속. 소비/실행 뒤 사후 결속·권위 상승을 거절하고 이전 replay shape를 유지한다.
+- agent의 `runtime_gsp_observation.py`: 원래 publisher의 `bind()`와 기존 prefix 복사 공통 함수. `observation_outbox.py`의 `existing_writer()`는 기존 observer signer만 사용하며 keyless `existing_only=True` 계약은 바꾸지 않는다.
+- `runtime_gsp_recovery.py`: 기존 `runtime_allocation_recovery.py` 읽기 전용 core의 동일 snapshot을 재사용하는 CLI. 기존 bootstrap/S1/lock 검증→원래 결속→기존 자격/파일 재검사→기존 raw 복사/headACK/archive다. 새 센서/epoch/source/table/회계기는 없다.
+- `test_gsp_relay_binding.py`·`test_runtime_gsp_recovery.py`: 닫힌 계약과 실제 로컬 서명/SQLite/lock·응답 유실/재시작·새 `/tmp` PostgreSQL API/archive/철회·기존 비영 Credit 불변 시험이다. kernel/cgroup/driver는 TEST다.
+
+[상세 계약과 잔여](../../design/gsp-original-raw-recovery.md), [실제 검증 결과](../../design/status.md)를 따른다. binder/CLI의 로컬 구현을 공식 설치물의 observer 결속이나 실제 ARM/GPU·물리 반환/정산 수용으로 표시하지 않는다.
+
+## v0.741 이력 — 원래 actor와 공식 선언/설치
 
 - `gsp_actor_port.py`와 `runtime_target_driver_actor.py`: 고정 typed operation·요청별 rendezvous·같은 actor의 owned FD/실패 격리. S1/authority callback을 FD thread에서 실행하지 않는다.
 - `runtime_gsp_origin.py`와 `runtime_target_driver.py`: threaded 원래 capture·명시적 `retain_gsp_origin`·exact-owner terminal `_dispose`. 기존 local-thread/strict coverage/불변 S1를 유지한다.

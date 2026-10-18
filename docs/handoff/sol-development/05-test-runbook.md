@@ -1,6 +1,20 @@
 # 05 — 개발·시험·빌드·증거 기록 실행 안내
 
-## v0.741 현재 — 원래 actor·공식 설치의 고정 소스 검증
+## v0.742 현재 — 원문 recovery의 고정 입력·선택 재검증
+
+[계약/잔여](../../design/gsp-original-raw-recovery.md), [봉인 참조](../../evidence/gsp-original-raw-recovery-2026-10-19.json). `/tmp/gp753-gsp-recovery.T9JfjcwF`의 initial `final` runner72875는ed5707 actual exit1이다. 15파일 중 새 recovery TEST의 없는 directory 예외형 기대만 실패했고 그 파일27통과/1실패를 보존했다. 다른14파일의 생산/시험 입력 불변과 새 recovery 모듈을 import하지 않음을 대조한 뒤, 그 모듈의 native-key 경로 거절 보강·TEST 보정/추가2사례만 `verified` runner31892로 재검증했다. 59ed3c actual exit0·해당30통과이며 다른14파일을 반복하지 않았다.
+
+최종 고유 **15파일491수집/실행/통과·신규83 포함·실패/오류/skip0·warning31**이다. 최종 선택21명령은 actual exit0·Ruff/format8·mypy6·design/원본11/diff를 포함한다. 전체 **699파일22333은 수집만·최신 전수 실행0**이며 초기 source의22331수집/이전640·중간/중단 통과를 가산하지 않는다. 정상 UID·자격 환경 제거·없는 kubeconfig·offline·새 `/tmp` S1/SQLite/프로세스와 새 `/tmp` PostgreSQL만 사용했다.
+
+53계약·30원래 S1 복구에 기존 raw/actor/relay·allocation/release/capture recovery·NRI/GSP outbox/remote/archive/API 회귀를 포함한다. 원래 prefix의 부분 COMMIT/응답 유실·Read 뒤 Raw/End 비발명·source/목적지/자격 drift·PID/TID/fork/EX lock·native 키 없는 새 CLI·기존 server receipt GET-before-retry·Hot/Verified 구별·철회·기존 비영 Credit/원장/예약 불변을 확인했다. kernel/cgroup/driver/BPF는 TEST이고 HTTP IO는 TEST urllib→ASGI 어댑터다. API handler/DB 커밋/서명/원문 archive 회독은 실제 로컬이며 pilot TLS/ARM/GPU 수용은 아니다.
+
+audit51394의771dc9 actual exit0은 source1745 전후와 초기→보정 차이2경로·다른14파일 입력 불변/JUnit 고유 ID/raw106참조·이전1737불변/4보정/신규4·보존45/원본11/SQL001..062/uv.lock을 대조했다. 공통 reader는 동일 SQL/file/lock AST이며, 기존 실제 signed S1 34개를 고정03e9c11 replay와 대조해 결과가 같았다. 새 optional 결속이 없는 과거 state shape도 그대로다. CPU/SQLite 비교를 하드웨어 동등성으로 확대하지 않는다.
+
+초기 unit의 TEST 키 직렬화 setup 오류2·진단 오류1, 불필요한 TEST pin fixture를 분리하기 위한 stage 중단, ACK 수를 POST 수로 잘못 기대한 smoke3통과/1실패, 서식 게이트 보정 전 중단 원문을 보존한다. native-key 경로 거절은 검토에서 보강했으며 실행하지 않은 red로 표시하지 않는다. 모든 초기/중단 결과는 최종 수 가산0이다. 완료 runner/audit/같은 출력은 재실행하지 않는다.
+
+이번 실제 cluster/host/hook/GPU/DB35/제품 source/Unknown/정산 조회·변경0이다. 다음은 공식 observer 결속·새 payload/실제 ARM 및 기존 source 전달 적격화→같은 사용자GPU/LWS/독립 전체 증거/기존 중앙 비영 정산·지원 다중노드→동일 설치P2→고정P3/RC·안정 source 전수/같은 설치 수용이다. 완료한 V6/추가4hook·OS 반복0·첫 배포판 미완료다.
+
+## v0.741 이력 — 원래 actor·공식 설치의 고정 소스 검증
 
 [계약/잔여](../../design/gsp-original-actor-install.md), [봉인 참조](../../evidence/gsp-original-actor-install-2026-10-19.json). `/tmp/gp752-gsp-actor.XOA04W6C/final` source1741 전후 고정 runner38119는6680ac actual exit0·26명령 모두0이다. **관련20파일640수집/실행/통과·신규40 포함·실패/오류/skip0·warning41**, 전체697파일22250은 collection만이다. Ruff/format13·mypy9·design/원본11/diff0이며 과거 source 전수/이전504·중간33/3통과는 합산하지 않는다. 완료 runner/audit/동일 출력은 재실행하지 않는다.
 

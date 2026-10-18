@@ -1,6 +1,14 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
-## v0.741 현재 — FD actor 재사용·초기 진단과 상태 polling/복구 분리
+## v0.742 현재 — 미복사 원문 복구와 실행 권한 복구 분리
+
+[원래 GSP raw 복구](gsp-original-raw-recovery.md)는 기존 signed bootstrap/S1의 읽기 전용 core·기존 observer outbox/서명/epoch·headACK/archive를 재사용한다. native key/센서/관측 timestamp나 없는 Raw/End를 만들지 않는다. source 일치를 잃은 뒤 같은 Pod라는 이유로 새 observer를 골라 복구하지 않고, 원래 owner가 소비 전에 결속한 전달 정책만 따른다. 이는 새 물리/정산 권위가 아니라 사후 신원 선택을 없애는 최소 정책이다.
+
+추가 bpffs pin/센서/현재 GPU 권한을 단순 원문 복사의 선행 조건으로 요구하지 않는다. TEST도 관계없는 kernel-capture pin adoption fixture와 분리했으며 실제 생산 소유권/서명/불변 이력/현재 source 검사·Unknown/oldGap 보존은 낮추지 않았다. 기존 중앙 비영 정산 경로는 변경하지 않는다. 검증 수는 최신 status를 따르며 공식 observer 설정/실제 ARM·사용자GPU/독립 전체 증거·다중노드→동일 설치P2→고정P3/RC·최종 고정 전수/같은 설치 수용이 남는다. 선택 기능·완료 V6/OS/전수 반복0·첫 배포판 미완료다.
+
+[검증 원문](../evidence/gsp-original-raw-recovery-2026-10-19.json): 최종 관련491통과·신규83 포함·실패/오류/skip0·최종 선택21명령/audit771dc9 exit0·전체22333수집만이다. 초기 TEST 실패와 불필요한 TEST pin fixture/서식 보정 중단을 보존하고 가산하지 않는다. 변경이 없는14파일 입력을 대조해 새 recovery 모듈과 TEST만 재검증했으며 과거 전수를 반복하지 않았다. source1745/이전1737불변·4보정·신규4·보존45/원본11/SQL001..062/uv.lock을 유지한다.
+
+## v0.741 이력 — FD actor 재사용·초기 진단과 상태 polling/복구 분리
 
 [원래 actor/공식 설치](gsp-original-actor-install.md)는 새 worker/source/key/journal/회계기 대신 기존 retained FD 스레드와 rendezvous를 재사용한다. S1/현재 권한을 FD thread로 옮겨 lock을 뒤집지 않고 요청별 current 연결만 유지한다. 같은 선언에서 예약 전 읽기 전용 호환성을 확인하되 필수 ALL/실제 verifier·물리 조건을 낮추지 않는다. durable Open 후/native Create 전 arm하고, 이른 빈 관측을 자동 polling으로 소비하지 않는다.
 
