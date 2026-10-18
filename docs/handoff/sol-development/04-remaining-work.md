@@ -1,6 +1,14 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
-## v0.733 현재 — v732 계약·journal 재열기 통합/최신 전수·설치물 준비
+## v0.734 현재 — 새 payload 설치물 준비 완료·동일 최신 전수 대기
+
+[현재 구현·검증·잔여](../../design/reopen-fixed-offline-inputs-v0734.md). source c74f51a/1714를 사용한 wheel7/native6/캡슐2/새 LOCAL CPU732-reopen의 payload756·import39/CLI27/의존31/RO/non-root/no-network·기존11이미지/이전캡슐4를 audit21514 exit0으로 대조했다. 새 host 설치/rollout/실제GPU·정산0·새 production/TEST/pytest0다. 기존 닫힌v732 계약은 완료됐으므로 다시 구현하지 않는다.
+
+**CI:** main443d691을 고정한 같은10037·682파일21544수집·봉인 부분95실행/종료/call통과/관측 실패0이며 최종 전체 통과가 아니다. 실제8exit·전체 raw/순서/phase/JUnit/source를 감사하고 모든 실패를 보존한다. 이전57080은21524통과/실패1·exit1로 종료했으므로 재시작/재poll0다. 이번 문서는 reader를 피해 별도 branch만 검토/커밋한다.
+
+**P1-O3/R2:** 다음 개발은 지원580의 해당 실행 GSP·위임/공유·지연 경로의 귀속/완료/오류를 증명하는 적격화다. 단순 census0/일부 typed free나 완료한 V6 전달/4hook/owner-loss 반복으로 대체하지 않는다. 실제 사용자GPU/LWS·원래source/S1·독립 전체 allocation/end/fence/host FD-VMA·기존 중앙 비영 usage/release/원장/Credit·지원 다중노드 결과/진척·ETA/중지/drain→동일 설치P2 공식 사용자 여정/복구→고정P3/RC가 남는다. 제품718/Unknown180/source196/oldGap 보존·첫 배포판 미완료다.
+
+## v0.733 이력 — v732 계약·journal 재열기 통합/최신 전수·설치물 준비
 
 **통합 대기 해소:** `c74f51a` main fast-forward·source1714/보존45/원본11·596참조/깨끗한 양 작업 트리 대조를 완료했다. [통합 기록](../../evidence/v0733-main-integration-2026-10-18.json). 다음은 기록 후 고정 최신21544 전수·새 payload의 wheel/native6/캡슐2/CPU 준비다. 통합의 새 actual cluster/GPU/정산0·이전 LOCAL732 재사용/승격0·P1/P2/P3 종료 조건은 그대로다.
 

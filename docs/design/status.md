@@ -1,4 +1,12 @@
-# v0.733 현재 — v732 닫힌 계약·journal 재열기 보정·관련353통과
+# v0.734 현재 — 최신 설치물 LOCAL 검증 완료·고정 전수 실행 중
+
+[새 산출물·실제 시험·다음 작업](reopen-fixed-offline-inputs-v0734.md), [봉인 원문](../evidence/reopen-fixed-offline-inputs-v0734-2026-10-18.json). source c74f51a의 journal 재열기 보정을 반영해 wheel7/native6/캡슐2/새 LOCAL 이미지 `local-v0732-reopen`을 준비했다. payload756/의존31/AMD fresh import39·CLI27·CPU RO/비-root/no-network/no-hostmount/pip check와 기존11이미지/이전캡슐4 보존을 독립 audit21514 exit0으로 대조했다. 예정 새 prefix는 실제 host에 만들지 않았다. 새 production/TEST/pytest0·실제 제품718/host/cluster/GPU/중앙 정산 변경0이다.
+
+main443d691/source1714 고정 새 전수 **10037**·682파일 **21544수집**, checkpoint8worker 실제 생존/부분95 call·종료·call 통과/관측 실패0다. **전체 최종 통과가 아니며** 원래21525의21524통과/실패1·exit1과 기존 관련353통과는 별도 보존/합산0이다. reader 종료 전 main 변경0·이번 기록은 별도 작업트리 검토/커밋이다.
+
+다음은 같은10037 최종8exit/raw/JUnit/source 감사→P1-O3/R2의 해당 실행 GSP/위임·공유·지연 성공/실패와 전체 allocation/end/fence/FD-VMA 적격화·같은 사용자GPU/LWS/원래source/S1/기존 중앙 비영 정산/지원 다중노드→동일 설치P2→고정P3/RC다. 이미 승인·수용한 V6 전달/4hook/owner-loss는 반복하지 않는다. oldGap/Unknown180/source196 보존·첫 배포판 미완료다.
+
+# v0.733 이력 — v732 닫힌 계약·journal 재열기 보정·관련353통과
 
 **main 통합 완료:** 원래57080/all8 source reader 실제 종료·전수 실패 보존·수정의 pre/post 검토 뒤 `f6f698f→c74f51a`를 정상 fast-forward했다. [통합 후 독립 대조](../evidence/v0733-main-integration-2026-10-18.json): main/구현 branch source1714·보존45/원본11·596고유 원문 참조가 일치했고 양 작업 트리는 깨끗했다. 통합 자체의 새 시험/실제 배포/GPU/정산0이다. 최신682파일21544는 여전히 수집만이며 기록 커밋 후 main/소스를 고정한 새 전수와 새 payload 설치물로 이어간다. 종료된57080은 재poll하지 않는다.
 

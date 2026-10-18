@@ -2,7 +2,11 @@
 
 ## 현재 상태
 
-## v0.733 현재
+## v0.734 현재
+
+[최신 소스 설치물·시험·다음 필수 작업](docs/design/reopen-fixed-offline-inputs-v0734.md): c74f51a의 wheel7/native6/캡슐2·새 LOCAL CPU732-reopen을 빌드/독립 검증했다. payload756/import39/CLI27/의존31·기존11이미지/캡슐4 보존·실제 host/cluster/GPU·정산 변경0이다. main443d691을 고정한 **682파일21544 전수10037은 실행 중**이며 봉인 부분95는 최종 통과가 아니다. 관련353통과와 원래21525의21524통과/실패1·exit1은 별도 보존한다. 이번 기록은 별도 branch에만 검토/커밋·main reader 종료 전 통합0이다. P1 실제 사용자GPU/LWS·적격 독립 증거/기존 중앙 비영 정산·지원 다중노드→동일 설치P2→고정P3/RC가 남으며 첫 배포판 미완료다.
+
+## v0.733 이력
 
 [최신 수정·관련 시험](docs/design/rollout-version-reopen-v0733.md)과 [원래 전수 실패 보존](docs/design/original-full-closure-v0733.md)을 `c74f51a`까지 main에 정상 통합했다. source1714/보존45/원본11·596고유 원문 참조와 깨끗한 작업 트리를 대조했다. 관련13파일353수집/실행/통과·실패/오류/skip0이며 SQLite 생성/재열기를 분리하고 닫힌v732 literal만 허용했다. 원래 source f6f698f 전수21525실행/21524통과/실패1·exit1은 그대로 보존한다.
 

@@ -1,6 +1,12 @@
 # 05 — 개발·시험·빌드·증거 기록 실행 안내
 
-## v0.733 현재 — 생성/재열기 구분·닫힌 rollout732 계약
+## v0.734 현재 — 최신 재열기 보정 설치물·전수 단회 실행
+
+[절차·실제 결과·수용 경계](../../design/reopen-fixed-offline-inputs-v0734.md). `/tmp/gp741-reopen-candidate.Ibu5TeFZ`의 devsafe preflight28655/wheels79273/native ARM44523·AMD89900/capsule ARM36868·AMD65451/wheel verifier49507d/CPU72681/audit21514는 actual exit0이다. system Python의 최초 import 실패는 출력 전에 중단됐으며 제품/pytest 성공으로 세지 않는다. source1714/보존45/원본11/SQL·lock·wheel7 RECORD/payload756·fresh ELF6/캡슐2·의존31/import39/CLI27·CPU non-root/RO/networknone/no-hostmount/pipcheck·기존11이미지/캡슐4 보존을 대조했다. prefix는 예정만·ARM 실행/host 설치/실제GPU·정산0다. 완료 writer/handle은 재실행하지 않는다.
+
+최신 전수는 `/tmp/gp740-fixed-regression.8IdofWBL/run-full.py`의 **10037**이며 main443d691을 원래 모든 reader 종료까지 고정한다.682파일21544수집·기존681파일 순서/21525 ID 유지·신규19만 추가·UUID4 display11 외 선택/결과 변경0이다. checkpoint 첫 JUnit 인자 비교 오류8cf0b8 exit1은 무변경 실패로 보존했고, 보정 e175a3 exit0에서8worker PID/부모/birth/명령·complete-line raw prefix·부분95call/종료/call통과·관측 실패0를 봉인했다. **최종 통과 수가 아니다.** 실제10037 종료 후8exit/raw/collection/순서/phase/JUnit/source 전후SHA를 감사한다. 신호/ptrace/재시작/timeout 완화0·DB35/cluster/GPU 접근0·로컬DB는 새/tmp fixture만이다. 이전57080은 종료됐고 원래 실패1을 보존한다.
+
+## v0.733 이력 — 생성/재열기 구분·닫힌 rollout732 계약
 
 **통합 후 확인:** `c74f51a` main fast-forward 뒤 `/tmp/gp739-integrated-source.BBSXhFSd/verify.py`/59643 actual exit0에서 source1714/보존45/원본11/596참조·main/구현 branch clean·기존 관련353/원래 전수 실패1 보존을 대조했다. [봉인 기록](../../evidence/v0733-main-integration-2026-10-18.json). 통합을 새 회귀 통과로 세지 않으며, 후속 기록 커밋/최신 소스 고정 뒤682파일21544 전수를 시작한다. 원래57080·종료 감사83930은 다시 실행하지 않는다.
 
