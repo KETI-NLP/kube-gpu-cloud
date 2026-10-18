@@ -1,5 +1,7 @@
 # v0.734 현재 — 최신 설치물 LOCAL 검증 완료·고정 전수 실행 중
 
+**추가 P1 완료 출처 대조:** [GSP 원문 MODEL·현재 notrace](gsp-completion-source-cases.md), [봉인 원문](../evidence/gsp-completion-source-cases-2026-10-19.json). exact580 helper5/macro1의 수정 없는 CPU MODEL22실행/22통과·sanitizer 유지와 실제 읽기3회/기존V6 양성14를 대조했다. 공개 모듈에 있는 정확7함수는 현재 notrace 보호 조건에 해당해 새 hook 후보에서 제외했다. 새 BPF/권한/host/GPU/DB/정산0·새 physical backend 미수용이다. 단순 추가 권한이나 free/drain0으로 해결하지 않는다. 같은10037의 새 봉인 부분795call/종료/call통과·관측 실패0는 최종21544통과가 아니다. 다음은 같은 전수 최종감사와 현재 지원 인터페이스의 실행 귀속/완료 출처 적격화이며 보호 우회·Unknown/source 우회·완료된 V6 반복0이다.
+
 [새 산출물·실제 시험·다음 작업](reopen-fixed-offline-inputs-v0734.md), [봉인 원문](../evidence/reopen-fixed-offline-inputs-v0734-2026-10-18.json). source c74f51a의 journal 재열기 보정을 반영해 wheel7/native6/캡슐2/새 LOCAL 이미지 `local-v0732-reopen`을 준비했다. payload756/의존31/AMD fresh import39·CLI27·CPU RO/비-root/no-network/no-hostmount/pip check와 기존11이미지/이전캡슐4 보존을 독립 audit21514 exit0으로 대조했다. 예정 새 prefix는 실제 host에 만들지 않았다. 새 production/TEST/pytest0·실제 제품718/host/cluster/GPU/중앙 정산 변경0이다.
 
 main443d691/source1714 고정 새 전수 **10037**·682파일 **21544수집**, checkpoint8worker 실제 생존/부분95 call·종료·call 통과/관측 실패0다. **전체 최종 통과가 아니며** 원래21525의21524통과/실패1·exit1과 기존 관련353통과는 별도 보존/합산0이다. reader 종료 전 main 변경0·이번 기록은 별도 작업트리 검토/커밋이다.

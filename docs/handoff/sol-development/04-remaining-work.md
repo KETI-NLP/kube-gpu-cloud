@@ -2,6 +2,8 @@
 
 ## v0.734 현재 — 새 payload 설치물 준비 완료·동일 최신 전수 대기
 
+**추가 P1-O3/R2 판정:** [GSP 완료 출처 검증](../../design/gsp-completion-source-cases.md). 원문5helper/1macro MODEL22통과는 transport/firmware 오류와 no-RPC0·RPC 실패 뒤 destructor·child 오류를 잃는 상위 drain0을 구별했다. 실제 Spark 읽기3회와 양성14/공개 symbol7 대조에서 정확 후보7개는 기존 notrace 적격성을 통과하지 못했다. 새 hook·capability·OS/driver 변경0이며 이 후보 부착/보호 우회는 다음 작업이 아니다. 현재 지원 범위의 다른 공식 완료 출처와 같은 실행 귀속을 확정해야 하고 적격 증거 없는 예약/source 반복0다. CI10037의 새 봉인 부분795실행/종료/call통과·관측 실패0는 최종 전수 통과가 아니다. 같은 실제 사용자GPU/LWS·독립 전체 증거/기존 중앙 비영 정산·지원 다중노드→동일 설치P2→고정P3/RC를 유지한다.
+
 [현재 구현·검증·잔여](../../design/reopen-fixed-offline-inputs-v0734.md). source c74f51a/1714를 사용한 wheel7/native6/캡슐2/새 LOCAL CPU732-reopen의 payload756·import39/CLI27/의존31/RO/non-root/no-network·기존11이미지/이전캡슐4를 audit21514 exit0으로 대조했다. 새 host 설치/rollout/실제GPU·정산0·새 production/TEST/pytest0다. 기존 닫힌v732 계약은 완료됐으므로 다시 구현하지 않는다.
 
 **CI:** main443d691을 고정한 같은10037·682파일21544수집·봉인 부분95실행/종료/call통과/관측 실패0이며 최종 전체 통과가 아니다. 실제8exit·전체 raw/순서/phase/JUnit/source를 감사하고 모든 실패를 보존한다. 이전57080은21524통과/실패1·exit1로 종료했으므로 재시작/재poll0다. 이번 문서는 reader를 피해 별도 branch만 검토/커밋한다.
