@@ -2,7 +2,13 @@
 
 ## 현재 상태
 
-## v0.731 현재
+## v0.733 현재
+
+[최신 수정·관련 시험](docs/design/rollout-version-reopen-v0733.md)과 [원래 전수 실패 보존](docs/design/original-full-closure-v0733.md)을 `c74f51a`까지 main에 정상 통합했다. source1714/보존45/원본11·596고유 원문 참조와 깨끗한 작업 트리를 대조했다. 관련13파일353수집/실행/통과·실패/오류/skip0이며 SQLite 생성/재열기를 분리하고 닫힌v732 literal만 허용했다. 원래 source f6f698f 전수21525실행/21524통과/실패1·exit1은 그대로 보존한다.
+
+최신 **682파일21544는 수집만·최신 전수 통과0**이다. 같은 고정 소스의 새 전체 회귀와 새 payload 설치물을 준비한다. 이전 LOCAL732는 추가 journal 보정 때문에 최신용으로 미수용·역사 보존이며 실제 제품718/cluster·GPU·중앙 정산 변경0이다. P1 실제 사용자GPU/LWS/원래 source/S1·독립 전체 allocation/end/fence/FD-VMA·기존 중앙 비영 정산/다중노드→동일 설치P2→고정P3/RC가 남고 oldGap/Unknown180을 임의 해제하지 않는다. [통합 기록](docs/evidence/v0733-main-integration-2026-10-18.json)·첫 배포판 미완료다.
+
+## v0.731 이력
 
 [현재 pilot·지원 경계 재검증](docs/design/pilot-scope-support-readback-v0731.md): GET-only 총12회(초기 검사기 namespace 가정 오류 보존/보정)로 node UID/boot/Ready·제품718 원래4Pod UID/imageID/Ready/restart0·원래 helper를 확인했다. Secret/DB/host/GPU/변경0·새 구현/pytest0이며 metadata를 GPU 반환 수용으로 표시하지 않는다. 공식 OS8.1은 Spark 지원 upgrade 대안이 아니다.
 

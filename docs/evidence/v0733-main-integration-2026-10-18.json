@@ -1,0 +1,61 @@
+{
+  "audit": {
+    "observed_at": "2026-10-18T14:46:56.172773+00:00",
+    "actual_normal_fast_forward": true,
+    "base": "f6f698fa39264f74a431f30965c3f4f034e0a3fb",
+    "integrated": "c74f51a4479e67d142af527a5b88c9cdebe554b8",
+    "integrated_commits": [
+      "75fcad4aed31faa57def38fc5eb95b4c590aa0ea",
+      "dc07efab10e9a33986ac58a6c635ba3c0e622817",
+      "c959c223a8a9af4d31bf86fb5cc6ddba1d27193a",
+      "99534b3838e77dec19ef234cdda55be619281f21",
+      "9ad39949a93e971ddd0200ee36e830e8f9858777",
+      "f3831466acb553a9e388e36b09e8dbb76b0cd6ff",
+      "b43a185d4bd6b940739838710dc9239becebffa5",
+      "7de0da12a26c676c4be09f3cc245db4e5408022b",
+      "c74f51a4479e67d142af527a5b88c9cdebe554b8"
+    ],
+    "original_full57080_actually_terminal_before_integration": true,
+    "original_full_failure_retained": true,
+    "original_full_called_closed_passed_failed": [
+      21525,
+      21525,
+      21524,
+      1
+    ],
+    "branch_pre_post_review_verified": true,
+    "main_and_implementation_worktrees_clean": true,
+    "source1714_both_trees_SHA_equal": true,
+    "frozen45_original11_SQL001_062_uv_lock_preserved": true,
+    "immutable_unique_refs": 596,
+    "related_current_source353_passed": true,
+    "modified_source682_files21544_collected_only": true,
+    "modified_source_whole_passed": false,
+    "prior_LOCAL732_payload_not_current": true,
+    "fresh_official_artifacts_required": true,
+    "new_actual_cluster_DB_GPU_or_nonzero_settlement": false,
+    "design": {
+      "requirement_rows": 268,
+      "handoff_hashes": 11,
+      "local_links": 6373,
+      "fences": "balanced"
+    },
+    "first_release_complete": false
+  },
+  "private_references": [
+    {
+      "path": "/tmp/gp739-integrated-source.BBSXhFSd/integration.json",
+      "bytes": 1551,
+      "sha256": "87ed5b95012e0164535ba984dd08f5858555542e245ab40deebc759e15f5821a"
+    },
+    {
+      "path": "/tmp/gp739-integrated-source.BBSXhFSd/verify.py",
+      "bytes": 3879,
+      "sha256": "1f7b0cbfb80e4dda3e06d66862c64386915a94445fa1be822b65b1ed30c405dc"
+    }
+  ],
+  "documents_only": true,
+  "current_product_source": "c74f51a",
+  "current_whole21544_passed": false,
+  "first_release_complete": false
+}

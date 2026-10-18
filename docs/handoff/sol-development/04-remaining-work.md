@@ -1,6 +1,8 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
-## v0.733 현재 — v732 계약·journal 재열기 수용/최종 통합 대기
+## v0.733 현재 — v732 계약·journal 재열기 통합/최신 전수·설치물 준비
+
+**통합 대기 해소:** `c74f51a` main fast-forward·source1714/보존45/원본11·596참조/깨끗한 양 작업 트리 대조를 완료했다. [통합 기록](../../evidence/v0733-main-integration-2026-10-18.json). 다음은 기록 후 고정 최신21544 전수·새 payload의 wheel/native6/캡슐2/CPU 준비다. 통합의 새 actual cluster/GPU/정산0·이전 LOCAL732 재사용/승격0·P1/P2/P3 종료 조건은 그대로다.
 
 **원래 CI 종료:** [모든8worker·독립 대조](../../design/original-full-closure-v0733.md). 57080 실제 exit1·원래21525실행/21524통과/실패1이며 raw/collection/순서/JUnit/source1713를 감사했다. 원래 reader 고정만 해소됐고 최신21544 전수 통과는 아니다. 종료된 handle을 다시 시작하지 않고 검토·커밋 후 정상 main 통합/고정 최신 전수·새 payload 설치물을 이어간다.
 

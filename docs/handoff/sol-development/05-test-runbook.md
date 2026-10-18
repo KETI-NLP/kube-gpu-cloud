@@ -2,6 +2,8 @@
 
 ## v0.733 현재 — 생성/재열기 구분·닫힌 rollout732 계약
 
+**통합 후 확인:** `c74f51a` main fast-forward 뒤 `/tmp/gp739-integrated-source.BBSXhFSd/verify.py`/59643 actual exit0에서 source1714/보존45/원본11/596참조·main/구현 branch clean·기존 관련353/원래 전수 실패1 보존을 대조했다. [봉인 기록](../../evidence/v0733-main-integration-2026-10-18.json). 통합을 새 회귀 통과로 세지 않으며, 후속 기록 커밋/최신 소스 고정 뒤682파일21544 전수를 시작한다. 원래57080·종료 감사83930은 다시 실행하지 않는다.
+
 **원래 전수 실제 종료:** [최종 감사 절차/원문](../../design/original-full-closure-v0733.md). 도구57080의 e57e8d actual exit1·full6 exit0와21525실행/종료·21524통과/실패1을 원래 결과로 보존했다. `/tmp/gp736-full-closure.zkhQ7a7y/audit.py final`의83930 actual exit0에서 모든8worker의 collection·파일/내부 순서·phase/event/report/JUnit·source 전후SHA를 독립 대조했다. final writer는 다시 실행하지 않으며 종료된57080은 재poll하지 않는다. 일관성 감사 성공과 전수 실패를 분리한다. 다음은 검토된 최신 수정 통합·source1714/보존 자료 대조 후 고정 최신21544 전수/새 설치물 준비다.
 
 [실행·중단·최종 수용 범위](../../design/rollout-version-reopen-v0733.md). `/tmp/gp738-version-contract.NjB7l7S0`에서 red14457은10건3통과/7거절, literal 추가 뒤 green78213은10통과다. 최초 related95682는351수집 뒤 기존 mutable EX/barrier 문제로 교착했다. 자기 PID140703/부모/명령/fixture를 재검사한95cc93 종료 명령만 수행해 child-15/coordinator1·JUnit 없음·통과 수용0·원문 보존이며 원래57080에는 신호/재시작0이다. reopen-red88276의2건1통과/1실패→SH 재열기 보정 뒤45326의2통과/76787의journal9통과다. 코드 안정화 후 related-final56341은13파일353수집/실행/통과·실패/오류/skip0·actual exit0, static-final10035는4명령/mypy2 source/682파일21544수집만이다. JUnit/collection/전후4source SHA·기존21532 유지/신규12만 추가·AST의 SQL/CAS/Unknown 불변을 audit-final로 대조했다.
