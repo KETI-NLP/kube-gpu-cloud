@@ -58,6 +58,7 @@ def test_closed_GSP_compatibility_precedes_mandatory_ALL_and_never_substitutes_f
 
     monkeypatch.setattr(origin, "preflight", diagnostic)
     monkeypatch.setattr(script, "probe", mandatory)
+    monkeypatch.setattr(script, "probe_isolated", lambda *a, source: mandatory(*a))
     value = dict(driver=declared, target_driver_observation=DRIVER, gsp_origin_observation=PROFILE)
     if fault is None:
         result = script.probe_execution(value, scope, lambda: None)

@@ -1,4 +1,14 @@
-# v0.747 현재 — 실제 GB10 CUDA 왕복·Free/context 수명 관측·관련202통과
+# v0.748 현재 — 공식 preflight의 NVML 프로세스 격리·관련252통과
+
+[계약·구현·실패·실제 제한](nvml-preflight-process-lifetime.md), [봉인 증거](../evidence/nvml-preflight-process-lifetime-2026-10-19.json). 공식 NVML metadata만 fresh exec로 옮기고 원래 caller PID/TID·현재 권한/custody callback은 순서 RPC로 부모 thread에 유지했다. 기존 low-level ALL/ABI/library pin·오류 whitelist·shutdown/report AST는 동일하며 child EOF/actual exit0 뒤에만 결과를 심사한다. fork/철회/timeout/오류는 재시도/fallback/반환 근거가 아니다. 새 권위/source/회계기0이다.
+
+**관련9파일252수집/실행/통과·신규23 포함·실패/오류/skip0**, 전체 **704파일22414수집만·전수 실행0**이다. 최초224통과/2실패/26setup오류는 기존 TEST socket119byte/107상한 거절이었다. 소스·제품 경계를 바꾸지 않고 짧은 새 `/tmp`에서 실패28개 ID만 재검증해28통과/exit0·나머지224와 입력 불변을 대조했다. sandbox send EPERM10실패·중간55/22·mypy namespace2타입 진단은 보존/가산0이다. 선택7명령/audit4312da exit0·source1751/이전1746불변/생산2·TEST2보정/TEST1신규·보존45/원본11/SQL001..062/uv.lock 유지다.
+
+실제 동일 Spark/helper/boot/module에서 새 격리 port의 부모 current14회·child terminal·부모FD 복원을 확인했다. ALL은 기존 status2 거절을 유지했다. 공식 preflight 진입은 구형 capsule의 GSP 모듈 부재로 실패했고 이 실패를 보존했다. 직접 port 성공은 전체 공식 기동/지원 ALL/사용자GPU·물리·정산 수용이 아니다. Kubernetes12시도/11성공/1실패·새 hook/host설치/OS/driver/권한/applicationGPU/DB 변경0·제품718/Unknown180/source196/oldGap/DB35/중앙 정산 접근0·첫 배포판 미완료다.
+
+다음 **P1-O3/R2**는 새 고정 payload의 공식 preflight·원래 source/S1 실제capture/기존 relay와 exact580 명시적 범위·공유/위임/지연/GSP·독립 전체 allocation/end/fence/FD-VMA다. 이어 같은 사용자GPU/LWS·중앙 비영 정산/다중노드→동일 설치P2→고정P3/RC·안정 source 전수/같은 설치 수용이다. 완료 V6/OS 반복·diagnostic 승격/ALL 삭제/부분 fallback·Unknown/source 우회·선택 기능0이다.
+
+# v0.747 이력 — 실제 GB10 CUDA 왕복·Free/context 수명 관측·관련202통과
 
 [실제 GPU·계약 회귀·잔여](rm-cuda-memory-visibility.md), [봉인 증거](../evidence/rm-cuda-memory-visibility-2026-10-19.json). 현재 같은 Spark/helper UID·boot·kernel7.0.0-1019/loaded module580.178.04에서 자기 CUDA context1개·명시적16KiB HtoD/DtoH byte 일치·API15회 status0·actual exit0을 확인했다. context 내부 VA/channel/메모리 효과는16KiB로 제한된다고 주장하지 않는다. 같은 child PID/birth의 context/할당/Free0 단계에서 memory 비영, context 종료 뒤 PID 생존 중6필드0, child exit 뒤 미검출이었다. Free0/통계0/exit를 전체 반환·fence로 확대하지 않는다. index1 증가는 memSharedOwned 통계이며 IPC 공유 시험이 아니다.
 

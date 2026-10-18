@@ -15,6 +15,7 @@ import sys
 from contextlib import ExitStack
 from dataclasses import asdict
 from pathlib import Path
+from typing import Any
 from uuid import UUID, uuid4
 
 from gpu_platform_agent.kubernetes_http import KubernetesHTTPS
@@ -412,16 +413,18 @@ def main():
             )
             custody.current()
 
-        probe_namespace = {"__name__": "trusted_first_driver_probe"}
-        exec(
-            compile(v.pop("driver_probe_code"), "<committed-driver-probe>", "exec"), probe_namespace
-        )
+        probe_code = v.pop("driver_probe_code")
+        probe_namespace: dict[str, Any] = {
+            "__name__": "trusted_first_driver_probe",
+            "__committed_probe_code__": probe_code,
+        }
+        exec(compile(probe_code, "<committed-driver-probe>", "exec"), probe_namespace)
         originals["driver_api_preflight"] = probe_namespace["probe_execution"](
             document["execution"],
             {k: v["target"][k] for k in ("cluster_uid", "node_uid", "boot_id")},
             current,
         )
-        journal_namespace = {"__name__": "trusted_first_bootstrap_journal"}
+        journal_namespace: dict[str, Any] = {"__name__": "trusted_first_bootstrap_journal"}
         exec(
             compile(v.pop("bootstrap_journal_code"), "<committed-bootstrap-journal>", "exec"),
             journal_namespace,
@@ -478,7 +481,7 @@ def main():
 
         # Names below are the SAME original native startup frame's objects, not metadata
         # loaded from a previous PID/session. This file is embedded, never standalone.
-        driver_namespace = {"__name__": "trusted_first_installer573"}
+        driver_namespace: dict[str, Any] = {"__name__": "trusted_first_installer573"}
         exec(
             compile(v.pop("first_driver_code"), "<committed-first-driver573>", "exec"),
             driver_namespace,

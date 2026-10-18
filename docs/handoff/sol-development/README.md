@@ -1,6 +1,10 @@
 # GPT-5.6-Sol High 개발 인계서
 
-## v0.747 현재 — GB10 실제 memory 양성·사용자 LWS/전체 권위는 잔여
+## v0.748 현재 — NVML metadata 격리·공식 설치/전체 P1 잔여
+
+[최신 status](../../design/status.md)·[필수 잔여](04-remaining-work.md)·[실제 프로세스 수명 보정](../../design/nvml-preflight-process-lifetime.md)을 우선한다. 공식 preflight의 현재 권한은 원래 부모에 남기고 NVML만 fresh exec로 분리했다. 관련252통과/신규23·전체22414수집만·ALL/library/오류 low-level AST 동일다. 실제 Spark 직접 port의 ALL status2 거절·부모FD 복원은 확인했지만 공식 entry는 구형 capsule GSP 의존 모듈 부재로 실패했고 전체 기동 수용이 아니다. 다음 새 payload의 공식 preflight/원래 source/S1·exact580 명시적 범위/독립 전체 증거·사용자GPU/LWS/비영 정산/다중노드→동일 설치P2→고정P3/RC다. 첫 배포판 미완료·완료 V6/OS 반복/선택 기능0이다.
+
+## v0.747 이력 — GB10 실제 memory 양성·사용자 LWS/전체 권위는 잔여
 
 [최신 status](../../design/status.md)·[필수 잔여](04-remaining-work.md)·[실제 CUDA/회귀](../../design/rm-cuda-memory-visibility.md)를 우선한다. 자기 CUDA context/16KiB 왕복·API15회 status0·두 child/부모FD 정리를 확인했다. Free0 뒤 context memory가 남고 context 종료 뒤 PID 생존 중0인 실제 양성이다. 전체 반환/fence·원래 source/S1·사용자 LWS/비영 정산 수용은 아니다. 신규 합성20 포함 관련202통과/전체22391수집만·생산변경0이다. 승인 V6 새 설치/추가4hook·전체 owner-loss는 v724/v726 완료로 반복하지 않는다. 다음 exact580 명시적 범위/원래 capture·독립 전체 증거·사용자GPU/LWS/정산/다중노드→동일 설치P2→고정P3/RC가 남고 첫 배포판은 미완료다.
 

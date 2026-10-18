@@ -1,6 +1,14 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
-## v0.747 현재 — 실제 CUDA memory 양성 완료·원래 사용자/전체 증거 잔여
+## v0.748 현재 — NVML metadata 수명 격리 구현·공식 설치/전체 증거 잔여
+
+[계약/실패/다음 시험](../../design/nvml-preflight-process-lifetime.md), [봉인 기록](../../evidence/nvml-preflight-process-lifetime-2026-10-19.json). 원래 caller current를 부모에 남기고 mandatory ALL metadata만 fresh exec로 격리했다. 신규23 포함 관련252통과·전체22414수집만·low-level probe/오류 AST 동일·source1751/이전1746불변/보존45/원본11/SQL001..062/uv.lock 유지다. 긴 TEST socket의2실패/26setup오류는 같은 소스의 짧은 새 `/tmp`28통과로 대체했고 이전/중간 가산0이다.
+
+실제 같은 Spark에서 직접 격리 port의 ALL status2 거절·부모 current14회/FD 복원은 확인했다. 공식 entry는 구형 설치의 GSP 모듈 부재로 실패했다. 전체 공식 기동·ALL 지원·사용자GPU/정산 수용으로 표시하지 않는다. 다음 **P1-O3/R2**는 새 고정 payload의 공식 preflight/원래 source/S1 실제capture·기존 raw/headACK/archive 및 exact580 새 명시적 범위·공유/위임/지연/GSP·독립 전체 allocation/end/fence/FD-VMA다. OS-copy2hook 요청을 V6 4hook 승인으로 바꾸지 않는다.
+
+이어 같은 사용자GPU/LWS·기존 중앙 **비영** 정산/다중노드→동일 설치P2→고정P3/RC·안정 source 전수/같은 설치 수용이다. DB35/제품 source/Unknown/oldGap/정산 접근·새 hook/host설치/OS/driver/RBAC/applicationGPU 변경0·diagnostic 승격/ALL 삭제/fallback·선택 기능0·첫 배포판 미완료다.
+
+## v0.747 이력 — 실제 CUDA memory 양성 완료·원래 사용자/전체 증거 잔여
 
 [실제 결과·다음 수용](../../design/rm-cuda-memory-visibility.md), [봉인 기록](../../evidence/rm-cuda-memory-visibility-2026-10-19.json). 현재 Spark GB10의 자기 context1개/16KiB 왕복 복사·API15회 status0·두 child exit0/부모FD 복원을 실제 확인했다. Free0 뒤 context memory 비영과 context 종료 뒤 PID 생존 중6필드0을 구별했다. **사용자 LWS/원래 source/S1·독립 전체 end/fence·비영 중앙 정산은 아직 수용되지 않았다.** 신규 합성20/관련202통과·전체22391수집만이며 생산0/TEST1신규·이전1749불변/현재1750·보존45/원본11/SQL001..062/uv.lock 유지·DB35/Unknown/source/oldGap/정산 접근0이다.
 

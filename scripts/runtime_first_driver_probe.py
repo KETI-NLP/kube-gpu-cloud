@@ -6,9 +6,15 @@ Existing original inventory/permission/kernel/source gates still own execution.
 """
 
 import ctypes
+import hashlib
+import inspect
 import json
 import os
+import socket
+import subprocess
+import sys
 import threading
+import time
 
 from gpu_platform_agent.runtime_gpu_driver import _Detail, _library_sha256, _Process
 from gpu_platform_agent.scoped_runc import opened
@@ -82,7 +88,10 @@ def probe_execution(execution, expected_scope, current):
             profile=execution["target_driver_observation"],
             current=current,
         )
-    result = probe(declared, expected_scope, current)
+    source = globals().get("__committed_probe_code__")
+    if source is None:
+        source = inspect.getsource(sys.modules[__name__])
+    result = probe_isolated(declared, expected_scope, current, source=source)
     if capture is not None:
         check(current() is None)
         result["target_driver_preflight"] = capture
@@ -90,6 +99,159 @@ def probe_execution(execution, expected_scope, current):
         check(current() is None)
         result["gsp_origin_preflight"] = diagnostic
     return result
+
+
+CHILD = r"""
+import hashlib,json,socket,sys
+s=socket.socket(fileno=int(sys.argv[1]));s.settimeout(30)
+def send(v):
+    raw=json.dumps(v,sort_keys=True,separators=(',',':'),ensure_ascii=True,allow_nan=False).encode()
+    if len(raw)>65536 or s.send(raw)!=len(raw):raise ValueError('protocol')
+def read():
+    raw,_,flags,_=s.recvmsg(65536)
+    if not raw or flags&socket.MSG_TRUNC:raise ValueError('protocol')
+    value=json.loads(raw)
+    if json.dumps(value,sort_keys=True,separators=(',',':'),ensure_ascii=True,allow_nan=False).encode()!=raw:raise ValueError('protocol')
+    return value
+try:
+    v=read()
+    if set(v)!={'source','sha256','declaration','scope'} or hashlib.sha256(v['source'].encode()).hexdigest()!=v['sha256']:raise ValueError('protocol')
+    namespace={'__name__':'isolated_first_driver_probe'}
+    exec(compile(v['source'],'<committed-driver-probe>','exec'),namespace)
+    sequence=0
+    def current():
+        global sequence
+        sequence+=1
+        if sequence>256:raise ValueError('protocol')
+        send({'current':sequence})
+        if read()!={'ack':sequence}:raise ValueError('protocol')
+    try:
+        result=namespace['probe'](v['declaration'],v['scope'],current)
+    except BaseException as error:
+        cls=namespace.get('NVMLCallRejected')
+        if isinstance(cls,type) and isinstance(error,cls):
+            send({'error':{'operation':error.operation,'status':error.status}})
+        else:send({'error':None})
+    else:send({'result':result})
+finally:s.close()
+"""
+
+
+def probe_isolated(value, expected_scope, current, *, source):
+    """Only metadata in a fresh exec; live caller retains all current checks.
+
+    Source is the committed installer capsule, never a tenant provider. Child
+    exit/FD cleanup is NOT GPU quiescence, allocation/fence or refund evidence.
+    A failed or uncertain read is never retried in another child.
+    """
+    import os as process_os
+
+    value = json.loads(canonical(value))
+    declaration(value)
+    check(value["scope"] == expected_scope and callable(current))
+    check(os.getuid() == os.getgid() == 0 and type(source) is str)
+    pid, tid = os.getpid(), threading.get_native_id()
+
+    def original():
+        check(os.getpid() == pid and threading.get_native_id() == tid)
+        check(current() is None)
+        check(os.getpid() == pid and threading.get_native_id() == tid)
+
+    original()
+    raw = canonical(
+        dict(
+            source=source,
+            sha256=hashlib.sha256(source.encode()).hexdigest(),
+            declaration=value,
+            scope=expected_scope,
+        )
+    )
+    check(len(raw) <= 65536)
+    child = None
+    parent, peer = socket.socketpair(socket.AF_UNIX, socket.SOCK_SEQPACKET)
+    deadline = time.monotonic() + 30
+    try:
+        original()
+        child = subprocess.Popen(
+            [sys.executable, "-I", "-B", "-u", "-c", CHILD, str(peer.fileno())],
+            stdin=subprocess.DEVNULL,
+            stdout=subprocess.DEVNULL,
+            stderr=subprocess.DEVNULL,
+            close_fds=True,
+            pass_fds=(peer.fileno(),),
+            env={
+                k: v
+                for k, v in process_os.environ.items()
+                if k in {"PATH", "LANG", "LC_ALL", "LC_CTYPE", "TZ"}
+            },
+        )
+        peer.close()
+        parent.settimeout(max(0.001, deadline - time.monotonic()))
+        check(parent.send(raw) == len(raw))
+        sequence = 0
+        while True:
+            original()
+            remaining = deadline - time.monotonic()
+            check(remaining > 0)
+            parent.settimeout(remaining)
+            raw, _, flags, _ = parent.recvmsg(65536)
+            check(raw and not flags & socket.MSG_TRUNC)
+            reply = json.loads(raw)
+            check(canonical(reply) == raw and type(reply) is dict)
+            if set(reply) == {"current"}:
+                sequence += 1
+                check(
+                    sequence <= 256
+                    and type(reply["current"]) is int
+                    and reply["current"] == sequence
+                )
+                original()
+                ack = canonical(dict(ack=sequence))
+                check(parent.send(ack) == len(ack))
+                continue
+            check(set(reply) in ({"result"}, {"error"}))
+            # Result before exit is not success; require terminal EOF and reap.
+            check(parent.recvmsg(65536)[0] == b"")
+            check(child.wait(timeout=max(0.001, deadline - time.monotonic())) == 0)
+            original()
+            if "error" in reply:
+                error = reply["error"]
+                if type(error) is dict and set(error) == {"operation", "status"}:
+                    raise NVMLCallRejected(error["operation"], error["status"])
+                raise ValueError("FirstDriverALLReadabilityRejected")
+            result = reply["result"]
+            check(
+                type(result) is dict
+                and type(result.get("device_count")) is int
+                and 0 < result["device_count"] <= 64
+            )
+            check(
+                canonical(result)
+                == canonical(
+                    dict(
+                        profile=PROFILE,
+                        scope=value["scope"],
+                        library_sha256=value["library_sha256"],
+                        driver_version=value["driver_version"],
+                        ALL_mode=3,
+                        device_count=result["device_count"],
+                        metadata_session_closed=True,
+                        quiescence_verified=False,
+                        physical_or_execution_or_accounting_authority=False,
+                    )
+                )
+            )
+            original()
+            return result
+    finally:
+        parent.close()
+        peer.close()
+        if child is not None and process_os.getpid() == pid:
+            try:
+                child.wait(timeout=3)
+            except subprocess.TimeoutExpired:
+                child.kill()  # Only our original metadata Popen, never an incoming PID.
+                child.wait(timeout=3)
 
 
 def probe(value, expected_scope, current):

@@ -77,6 +77,9 @@ def test_capture_compatibility_never_bypasses_unsupported_ALL(probe, monkeypatch
 def probe(backend, monkeypatch):
     driver, library, controls, _, _ = backend
     monkeypatch.setattr(module, "os", native.os)
+    # These legacy cases exercise the exact native ABI in this TEST process.
+    # Dedicated process tests cover actual exec/FD lifetime and RPC custody.
+    monkeypatch.setattr(module, "probe_isolated", lambda *a, source: module.probe(*a))
 
     @contextmanager
     def opened(*a, **kw):

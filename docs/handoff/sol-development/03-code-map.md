@@ -1,6 +1,13 @@
 # 03 — 코드·시험 수정 위치 지도
 
-## v0.747 현재 — CUDA 단계의 기존 diagnostic 계약 회귀
+## v0.748 현재 — 공식 preflight의 metadata 프로세스 분리
+
+- `scripts/runtime_first_driver_probe.py`: 기존 low-level ALL probe는 그대로 유지하고 공식 entry만 isolated exec/순서 current RPC·닫힌 오류/결과·EOF/actual exit0·자기 Popen 정리로 연결한다. 부모 current 객체/lock은 child로 넘기지 않는다.
+- `scripts/runtime_original_native_frame.py`: 이미 검증한 같은 capsule code를 preflight namespace에 결속한다. journal/driver namespace의 타입 명시 외 기존 기동/정산 경로는 유지한다.
+- `tests/test_runtime_first_driver_process.py`: 실제 local exec/socket·TEST ELF retained-FD·반복/동시/fork/현재성/프로토콜/기동 실패23건. 기존35 ABI/GSP 순서 TEST는 low-level에 명시적으로 직접 연결한다.
+- [최종252통과/22414수집·실제 제한·다음 티켓](../../design/nvml-preflight-process-lifetime.md): Spark 직접 격리 port의 FD 복원과 ALL status2 거절은 실제지만 구형 설치 GSP 모듈 부재·전체 공식 기동/사용자GPU/정산 수용은 별도다.
+
+## v0.747 이력 — CUDA 단계의 기존 diagnostic 계약 회귀
 
 - `tests/test_runtime_rm_cuda_lifecycle_contract.py`: observer/infrastructure×4단계8건·신원2×memory6필드12건의 합성 회귀. 비영 diagnostic clear 거절/모두0은 digest만·모든 physical 승격 거절이다. 실제 CUDA를 부르지 않고 생산 코드 변경0·기존 source1749불변이다.
 - [실제 CUDA component·합성/로컬 분리·다음 티켓](../../design/rm-cuda-memory-visibility.md): 실제 GB10 context/16KiB HtoD/DtoH는 private 고정 fixture이며 신규20/관련202통과와 별개다. 원래 source/S1/사용자 LWS·전체 end/fence/정산을 수용한 backend가 아니다.

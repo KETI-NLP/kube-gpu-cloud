@@ -1,6 +1,12 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
-## v0.747 현재 — 완료 V6 반복 없이 최소 실제 CUDA 양성 대조
+## v0.748 현재 — 원래 권한은 유지하고 metadata 정리만 프로세스로 분리
+
+[NVML 수명 보정](nvml-preflight-process-lifetime.md)은 shutdown0을 모든 FD 정리로 간주하지 않고 전용 자기 metadata child exit와 부모 FD 복원을 요구한다. 원래 현재 권한/custody callback은 caller thread에 그대로 두며 ALL gate/오류/ABI·report AST는 같고 새 authority/회계기는 없다. 임의 FD 닫기·reset·fallback·과거 Unknown/source 우회는 하지 않는다. [봉인 증거](../evidence/nvml-preflight-process-lifetime-2026-10-19.json).
+
+관련252통과/신규23·전체22414수집만·source1751/보존45/원본11/SQL001..062/uv.lock 유지다. 긴 TEST socket의119byte/107상한 문제는 제품 제한을 바꾸지 않고 같은 소스의 짧은 새 `/tmp`28통과로 해결했다. 실제 Spark 직접 port는 ALL status2 거절·부모FD 복원이며 구형 capsule GSP 모듈 부재 실패를 전체 기동 성공으로 꾸미지 않는다. 다음 새 고정 payload·원래 source/독립 전체 증거·사용자GPU/LWS/비영 정산/다중노드→동일 설치P2→고정P3/RC라는 종료 범위를 유지한다. 새 hook/host설치/OS/driver/권한/applicationGPU/DB 변경0·완료 V6 반복/선택 기능0·첫 배포판 미완료다.
+
+## v0.747 이력 — 완료 V6 반복 없이 최소 실제 CUDA 양성 대조
 
 [실제 memory 대조](rm-cuda-memory-visibility.md): 승인 V6 전달/추가4hook·전체 복구는 이미 완료됐으므로 반복하지 않았다. 현재 미완료인 실제 memory 양성만 자기 context1개/16KiB 왕복으로 확인했다. context 내부 부하는16KiB로 제한된다고 주장하지 않으며 Free0·PID 생존·memory0·전체 end/fence를 분리한다. index1은 memSharedOwned 통계이고 실제 IPC 공유 수용이 아니다.
 

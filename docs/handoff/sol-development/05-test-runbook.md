@@ -1,6 +1,14 @@
 # 05 — 개발·시험·빌드·증거 기록 실행 안내
 
-## v0.747 현재 — 실제 own CUDA와 합성 계약202건 분리
+## v0.748 현재 — 실제 local exec/TEST ELF와 실제 Spark metadata의 분리
+
+[설계/다음](../../design/nvml-preflight-process-lifetime.md), [봉인 증거](../../evidence/nvml-preflight-process-lifetime-2026-10-19.json). `/tmp/gp759-nvml-process.kben39Tg`를 보존한다. stage53692/3e153c exit1의10실패/45통과는 sandbox send EPERM, 정상33386/e58d31 exit0의55와85982/80b303 exit0의22는 중간/가산0이다. 신규23건은 실제 local exec/socket/ELF retained-FD·fork/thread를 쓰지만 root/library/NVML/GPU는 TEST다.
+
+고정 source1751의63187/d4a02a exit1은9파일224통과/2실패/26setup오류였다. 진단22579/1ee594 exit1에서 기존 TEST RPC socket119byte가107상한에 걸림을 확인했다. 소스/상한은 그대로 두고 새 짧은 `/tmp/gp759.NwW56j/p`의25750/5abf34 exit0으로 같은 first-kubelet28개 ID만 대체했다. 최종 **9파일252수집/실행/통과·신규23 포함·실패/오류/skip0**, 전체 **704파일22414수집만·전수 실행0**이다. 입력 hash/중복 없는 ID/모든 최종 선택7명령 exit0·mypy/정적/low-level AST 동일성을 audit4312da exit0으로 대조했다. 초기 진단 runner의 없는 부모 directory 오류·namespace2타입 진단도 보존한다.
+
+실제 첫 entry26124/6c85d0 exit1은 구형 capsule의 GSP 모듈 부재·NVML 전 실패다. be62f4 exit0의 직접 격리 port만 ALL status2 거절/부모 current14회/FD 복원을 수용했다. Kubernetes12시도11성공1실패·직전68703/81c711와직후59fab0 exit0의 환경은 동일하다. 전체 공식 기동·ALL 지원/GPU/LWS/전체 end/fence/중앙 정산 수용은 아니다. source1751/보존45/원본11/SQL001..062/uv.lock·DB35/Unknown/source/oldGap 불변·새 hook/host설치/OS/driver/권한/applicationGPU/DB 변경0이다. 완료 writer/동일 actual 시험은 재실행하지 않고 다음 고정 payload의 원래 source/공식 설치·독립 전체 증거→사용자GPU/비영 정산/다중노드→P2→P3/RC로 진행한다.
+
+## v0.747 이력 — 실제 own CUDA와 합성 계약202건 분리
 
 [계약·범위·잔여](../../design/rm-cuda-memory-visibility.md), [봉인 증거](../../evidence/rm-cuda-memory-visibility-2026-10-19.json). private `/tmp/gp758-cuda-memory.MMK35Tz3`의 GPU53407/883683 actual exit0은 실제 context/16KiB HtoD/DtoH·API15회 status0이며 kernel launch/IPC export0이다. 단계별 같은 PID/birth·Free0 뒤 비영/context 종료 뒤0·두 child exit0·부모FD 복원·Kubernetes12성공을 확인했다. 새로운 사용자 LWS/whole allocation/end/fence/비영 정산으로 세지 않는다. 승인 V6 완료 범위를 재실행하지 않는다.
 
