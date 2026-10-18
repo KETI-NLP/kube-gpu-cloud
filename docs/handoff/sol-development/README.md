@@ -1,6 +1,12 @@
 # GPT-5.6-Sol High 개발 인계서
 
-## v0.706 현재 — 원전수 실패2 보존·보정 main 통합
+## v0.740 현재 — GSP 기존 observation relay 연결
+
+현재 구현과 실행 결과는 [status 상단](../../design/status.md), [남은 필수 티켓](04-remaining-work.md), [GSP relay 계약](../../design/gsp-observation-relay.md)을 우선한다. 아래 버전의 다음 작업·전수 대기·현재 표기는 당시 이력이며 반복 지시가 아니다. 원래 인계 기준/원본 문서와 보존 자료는 바꾸지 않는다.
+
+원래 S1의 커밋된 진단 bytes를 기존 observer source/key·outbox·중앙 raw/receipt/archive/headACK로 전달하는 내부 adapter를 추가했다. NRI callback 위장·native 키의 독립 신뢰 인증·GPU 반환/정산 권위는 없다. 공식 actor/설치·실제 ARM·같은 사용자GPU/LWS/독립 whole/end/fence·중앙 비영 정산/지원 다중노드→동일 설치P2→고정P3/RC가 남고 첫 배포판은 미완료다. 이미 완료한 V6/OS와 과거 전수를 반복하지 않는다.
+
+## v0.706 이력 — 원전수 실패2 보존·보정 main 통합
 
 검토와 커밋 후 재검토를 거쳐 **e4917da main 정상 fast-forward 통합 완료**다. branch/main source1711 SHA·이전 검증 원문과 보존45·SQL001..062/uv.lock을 대조했다. [실제 통합 기록](../../evidence/v0706-main-integration-2026-10-17.json). 통합은 새 시험 통과·제품 배포가 아니며 CRI 원인 미확정/보정 source 전수 미실행·첫 배포판 미완료를 유지한다.
 

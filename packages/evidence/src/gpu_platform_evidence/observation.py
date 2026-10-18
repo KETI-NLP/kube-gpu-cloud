@@ -1,4 +1,4 @@
-"""Signed sanitised NRI projections. Never an allocation or release evidence domain."""
+"""Signed bounded observations. Never an allocation or release evidence domain."""
 
 import re
 
@@ -79,6 +79,12 @@ def registration(value):
 
 
 def batch(value, registered):
+    if type(value) is dict and value.get("schema") == "gsp-diagnostic-projection-v1":
+        from gpu_platform_evidence import gsp_observation
+
+        check(len(canonical(value)) <= MAX_BYTES)
+        gsp_observation.batch(value, registered)
+        return
     shape(
         value,
         "schema session_id sequence rpc_stream previous_hash kind projection origin wire_preserved accounting_eligible release_verified execution_enabled",

@@ -91,12 +91,37 @@ def complete_copy_metadata(mode, value):
     )
 
 
-def replay_event(kind, value, binding, opened, ready, operations, states):
+def base(value):
     require(type(value) is dict and type(value.get("mode")) is str and value["mode"] in MODES)
-    mode = value["mode"]
     require(value.get("profile") == PROFILE)
     uuid(value.get("capture_epoch"))
     require(all(value.get(k) is False for k in FALSE.split()))
+
+
+def raw_value(value, prior=None):
+    base(value)
+    mode = value["mode"]
+    shape(value, BASE + " begin_sha256 links frames raw_sha256 current_after_read status")
+    links(value["links"], prior)
+    require(type(value["current_after_read"]) is bool)
+    capture_status(mode, value["status"])
+    frames = value["frames"]
+    require(type(frames) is list and len(frames) == len(MODES[mode]))
+    for frame, size in zip(frames, MODES[mode], strict=True):
+        require(type(frame) is str and len(frame) == size * 2)
+        require(all(c in "0123456789abcdef" for c in frame))
+    sha(value["raw_sha256"])
+    require(
+        hashlib.sha256(b"".join(bytes.fromhex(f) for f in frames)).hexdigest()
+        == value["raw_sha256"]
+    )
+    if mode == "allocation-request" and value["status"]["last_copy_matches"]:
+        require(frames[0] == frames[1])
+
+
+def replay_event(kind, value, binding, opened, ready, operations, states):
+    base(value)
+    mode = value["mode"]
     if kind == "GSPDiagnosticBegin":
         shape(value, BASE + " open_sha256 ready_sha256")
         require(opened is not None and ready is not None and mode not in states)
@@ -115,6 +140,17 @@ def replay_event(kind, value, binding, opened, ready, operations, states):
         )
         states[mode] = {"begin": value}
         return
+    continuation(kind, value, states)
+
+
+def continuation(kind, value, states):
+    """Closed diagnostic order after Begin; no Open/Ready custody attestation.
+
+    The native replay validates Begin against its entire original S1 first.
+    Transport replay cannot reconstruct that trust and must keep it FALSE.
+    """
+    base(value)
+    mode = value["mode"]
     require(mode in states)
     entry = states[mode]
     require(value["capture_epoch"] == entry["begin"]["capture_epoch"])
@@ -145,23 +181,8 @@ def replay_event(kind, value, binding, opened, ready, operations, states):
         require("ready" in entry and "read" not in entry)
         entry["read"] = value
     elif kind == "GSPDiagnosticRaw":
-        shape(value, BASE + " begin_sha256 links frames raw_sha256 current_after_read status")
         require("read" in entry and "raw" not in entry)
-        links(value["links"], entry["ready"]["links"])
-        require(type(value["current_after_read"]) is bool)
-        capture_status(mode, value["status"])
-        frames = value["frames"]
-        require(type(frames) is list and len(frames) == len(MODES[mode]))
-        for frame, size in zip(frames, MODES[mode], strict=True):
-            require(type(frame) is str and len(frame) == size * 2)
-            require(all(c in "0123456789abcdef" for c in frame))
-        sha(value["raw_sha256"])
-        require(
-            hashlib.sha256(b"".join(bytes.fromhex(f) for f in frames)).hexdigest()
-            == value["raw_sha256"]
-        )
-        if mode == "allocation-request" and value["status"]["last_copy_matches"]:
-            require(frames[0] == frames[1])
+        raw_value(value, entry["ready"]["links"])
         entry["raw"] = value
     else:
         require(kind == "GSPDiagnosticEnd")

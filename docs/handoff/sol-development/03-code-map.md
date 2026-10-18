@@ -1,6 +1,15 @@
 # 03 — 코드·시험 수정 위치 지도
 
-## v0.706 현재 — 원전수 실패2 보존·보정 main 통합
+## v0.740 현재 — GSP 원문과 기존 관측 전달
+
+- evidence의 `gsp_observation.py`: 별도 닫힌 진단 schema·내부 서명/범위/원문/prefix 검증. `runtime_gsp_diagnostic.py`의 공유 continuation을 재사용하며 native Begin의 전체 S1 custody 검사를 대체하지 않는다.
+- agent의 `runtime_gsp_observation.py`: 원래 recorder/전체 S1→기존 `ObservationOutbox`로 같은 서명 원문만 복사. key 없는 existing-only outbox 재전송과 기존 archive remote를 그대로 쓴다.
+- server의 `adapters/postgres/observations.py`: 같은 source lock/원자 receipt·head에서 NRI/GSP 혼용 거절·bounded prefix·불변 Conflict. 새 DB schema/table/회계기는 없다.
+- 신규 `test_gsp_observation.py`, `test_gsp_observation_ingest.py`, `test_runtime_gsp_observation.py`: 닫힌 계약·실제 새 `/tmp` DB/API·원래 signed S1/SQLite·응답 유실/재시작/정산 불변성. kernel/GPU 입력은 TEST다.
+
+[최신 결과/다음 티켓](../../design/status.md), [상세 계약과 실제 수용 경계](../../design/gsp-observation-relay.md)를 먼저 따른다. 공식 actor/실제 ARM·원래 키 독립 인증/전체 allocation/end/fence/사용자GPU·중앙 비영 정산 수용은 아직 아니다.
+
+## v0.706 이력 — 원전수 실패2 보존·보정 main 통합
 
 검토와 커밋 후 재검토를 거쳐 **e4917da main 정상 fast-forward 통합 완료**다. branch/main source1711 SHA·이전 검증 원문과 보존45·SQL001..062/uv.lock을 대조했다. [실제 통합 기록](../../evidence/v0706-main-integration-2026-10-17.json). 통합은 새 시험 통과·제품 배포가 아니며 CRI 원인 미확정/보정 source 전수 미실행·첫 배포판 미완료를 유지한다.
 

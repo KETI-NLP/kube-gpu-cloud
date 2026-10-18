@@ -1,0 +1,651 @@
+{
+  "schema": "local-gsp-observation-relay-v1",
+  "design_version": "v0.740",
+  "date_kst": "2026-10-19",
+  "database_schema": "062-unchanged",
+  "state": "local-existing-observation-relay-integrated-not-official-actor-or-actual-ARM-qualified",
+  "base_commit": "5f38fe62751f06241edcbfe1998321da8e52ab1d",
+  "source_files": 1736,
+  "previous_source_unchanged": 1728,
+  "previous_source_modified": [
+    "packages/evidence/src/gpu_platform_evidence/observation.py",
+    "packages/evidence/src/gpu_platform_evidence/runtime_gsp_diagnostic.py",
+    "packages/server/src/gpu_platform/adapters/postgres/observations.py"
+  ],
+  "new_source": [
+    "packages/agent/src/gpu_platform_agent/runtime_gsp_observation.py",
+    "packages/evidence/src/gpu_platform_evidence/gsp_observation.py",
+    "tests/test_gsp_observation.py",
+    "tests/test_gsp_observation_ingest.py",
+    "tests/test_runtime_gsp_observation.py"
+  ],
+  "frozen_preserved": 45,
+  "original_document_hashes_checked": 11,
+  "implementation": {
+    "existing_source_key_domain_outbox_central_raw_receipt_archive_headACK_reused": true,
+    "new_source_key_journal_table_HTTP_endpoint_or_accountant": false,
+    "closed_schema": "gsp-diagnostic-projection-v1/NativeDiagnostic",
+    "source_registration_unchanged": "existing nri-observation-v2/runtime_events, authenticated diagnostic sender only",
+    "sessions": "original capture_epoch UUID; maximum six committed diagnostic records; no fabricated NRI Configure/Synchronize",
+    "native_journal_copy": "exact original recorder and signed journal contract; PID before locks; original metadata then authority mutex; full original S1 replay before copying",
+    "sampling_or_native_authority_required_for_historical_copy": false,
+    "original_native_record_signature_and_payload_retained_exactly": true,
+    "whole_native_history_transported": false,
+    "native_key_independently_attested": false,
+    "physical_authority": false,
+    "accounting_eligible": false,
+    "release_verified": false,
+    "execution_enabled": false,
+    "scope": "registered existing observer cluster/node/boot and allowed Pod, fixed native scope/key/epoch across prefix",
+    "causality": "shared bounded diagnostic state machine; strict transport sequence/hash; native sequence strictly increasing and consecutive native records retain previous hash",
+    "central": "same source auth lock and atomic immutable receipt transaction; NRI/GSP session mixing is Conflict even before head1; Cleanup closes diagnostic transport only",
+    "restart": "existing_only outbox with no signing key reuses saved envelopes; lookup before retransmission; archive readback/witness/rollback unchanged",
+    "not_ready": "accepted diagnostic is rejected by NRI synchronized barrier and user-LWS pod/container link",
+    "no_kernel_pointer_stamp_map_hash_or_params_added": true,
+    "original_actor_official_install_integrated": false,
+    "uncopied_original_S1_after_total_owner_loss_recovery_integrated": false,
+    "actual_ARM_verifier_full_register_x19_LR_or_hook_qualified": false,
+    "whole_allocation_success_generation_end_fence_hostFD_VMA_or_nonzero_settlement_accepted": false
+  },
+  "final_related": {
+    "files": 15,
+    "collected": 504,
+    "executed_passed": 504,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "warnings": 31,
+    "per_file": [
+      {
+        "file": "tests/test_gsp_observation.py",
+        "passed": 79,
+        "warnings": 2
+      },
+      {
+        "file": "tests/test_gsp_observation_ingest.py",
+        "passed": 10,
+        "warnings": 2
+      },
+      {
+        "file": "tests/test_runtime_gsp_observation.py",
+        "passed": 7,
+        "warnings": 2
+      },
+      {
+        "file": "tests/test_runtime_gsp_raw.py",
+        "passed": 34,
+        "warnings": 3
+      },
+      {
+        "file": "tests/test_runtime_gsp_diagnostic.py",
+        "passed": 66,
+        "warnings": 2
+      },
+      {
+        "file": "tests/test_runtime_gsp_origin.py",
+        "passed": 24,
+        "warnings": 2
+      },
+      {
+        "file": "tests/test_runtime_dispatch_journal.py",
+        "passed": 55,
+        "warnings": 2
+      },
+      {
+        "file": "tests/test_observation_ingest.py",
+        "passed": 10,
+        "warnings": 2
+      },
+      {
+        "file": "tests/test_observation_outbox.py",
+        "passed": 59,
+        "warnings": 2
+      },
+      {
+        "file": "tests/test_observation_archive.py",
+        "passed": 24,
+        "warnings": 2
+      },
+      {
+        "file": "tests/test_observation_archive_outbox.py",
+        "passed": 12,
+        "warnings": 2
+      },
+      {
+        "file": "tests/test_observation_review.py",
+        "passed": 25,
+        "warnings": 2
+      },
+      {
+        "file": "tests/test_user_serving_observations.py",
+        "passed": 19,
+        "warnings": 2
+      },
+      {
+        "file": "tests/test_serving_observation_bridge_usage.py",
+        "passed": 31,
+        "warnings": 2
+      },
+      {
+        "file": "tests/test_runtime_serving_observation_barrier.py",
+        "passed": 49,
+        "warnings": 2
+      }
+    ]
+  },
+  "new_cases_included_not_added_again": 96,
+  "whole_current_source": {
+    "files": 693,
+    "collected": 22210,
+    "executed": 0
+  },
+  "commands_actual_exit_zero": 21,
+  "source_manifest": {
+    "path": "/tmp/gp751-gsp-relay.zgoR0JCl/final/source-final.json",
+    "sha256": "3fe3ab301567d8f0412151acad81c8f0635711cda236c0ee2c8e824f3113f563"
+  },
+  "legacy_native_differential": {
+    "base_commit": "5f38fe62751f06241edcbfe1998321da8e52ab1d",
+    "cases": 60,
+    "exact_state_and_rejection_equal": true,
+    "scope": "both modes/five end reasons/normal plus missing read, bad raw hash, authority escalation, missed counter, duplicate Cleanup; CPU replay only"
+  },
+  "initial_nonadopted": [
+    {
+      "phase": "initial contract unit",
+      "passed": 77,
+      "failed": 2,
+      "actual_exit": 1,
+      "terminal_chunk": "ee0523",
+      "raw": "tool transcript only, not a sealed local raw file",
+      "finding": "nested native InvalidSignature did not normalize to ValueError; fixed, real API 422 rejection regression added"
+    },
+    {
+      "phase": "stage",
+      "passed": 159,
+      "failed": 1,
+      "fixture_teardown_errors": 2,
+      "actual_exit": 1,
+      "terminal_chunk": "c63c2c",
+      "finding": "TEST archive store not configured; Hot readback is not a durable witness; TEST fault monkeypatch outlived desired rejection and broke teardown",
+      "retained": true,
+      "count_added_to_final": 0
+    },
+    {
+      "phase": "initial static",
+      "ruff_import_or_fixture_F811_failures": true,
+      "mypy_missing_sessions_annotation": true,
+      "corrected_before_fixed_final_source": true
+    }
+  ],
+  "audit": {
+    "path": "/tmp/gp751-gsp-relay.zgoR0JCl/audit-result.json",
+    "sha256": "a5c107e96d3085d72ccdd5d72f5ec4a4292811168316198b5aae1a99bda487b9",
+    "actual_exit": 0,
+    "observed_terminal_chunk": "0e4571",
+    "raw_references": 88,
+    "all_hashes_matched": true
+  },
+  "runner": {
+    "path": "/tmp/gp751-gsp-relay.zgoR0JCl/run-final.py",
+    "completed": true,
+    "observed_terminal_chunk": "d9c7ea",
+    "actual_exit": 0,
+    "session": 68726,
+    "do_not_repoll_or_restart": true
+  },
+  "environment": "normal UID; credential environment removed; unavailable kubeconfig; offline; actual new /tmp PostgreSQL/API/crypto/SQLite/archive; synthetic kernel/cgroup/native sensors and registration/credit fixture. No preserved DB35 or actual cluster. Publisher fork guard uses TEST PID substitution; existing raw regression covers real fork.",
+  "new_actual_cluster_host_GPU_DB35_or_central_accounting_changes": 0,
+  "historical_product718_Unknown180_source196_oldGap_requeried_or_released": false,
+  "remaining": [
+    "P1-O3/R2 original FD-only actor rendezvous and official install; never move authority locks or S1 writes to actor mailbox",
+    "read-only recovery of committed original S1 records not yet copied before total owner loss; no key or sensor reconstruction",
+    "actual existing observer relay and ARM verifier/context/x19/LR/CPU-worker/link-miss/FD cleanup qualification after exact current environment/impact and approvals comparison",
+    "same-user actual GPU/LWS and independently qualified whole allocation/end/fence/hostFD-VMA; existing nonzero central usage/release/ledger/Credit; supported multinode outputs/progress/ETA/stop/drain",
+    "same-install official P2 offline/TLS/splitDB/migrate-owner-bootstrap-check/API-CLI-worker/limited credentials/recovery",
+    "bounded P3 faults/concurrency/upgrade/sensitive backup-restore/revoke/RPO-RTO/runbook/RC; stable source whole regression and new payload/same-install acceptance"
+  ],
+  "release_complete": false,
+  "raw_references": [
+    {
+      "path": "/tmp/gp751-gsp-relay.zgoR0JCl/final/ruff.stdout",
+      "sha256": "82b3e6a6c090a57601d22943bd23fca9218d1031dbe5a7b754092f9a156b4f18",
+      "bytes": 19
+    },
+    {
+      "path": "/tmp/gp751-gsp-relay.zgoR0JCl/final/related-09.stdout",
+      "sha256": "b6e45f7214a9ee6c3d3ea8b132f39118791b1da2f6766034cb9f36dfc2e337bf",
+      "bytes": 989
+    },
+    {
+      "path": "/tmp/gp751-gsp-relay.zgoR0JCl/final/design.stdout",
+      "sha256": "775fdf67bb611cdbf127e3ed209b0c506cee99afb171ceac3be699df0beb8b00",
+      "bytes": 91
+    },
+    {
+      "path": "/tmp/gp751-gsp-relay.zgoR0JCl/final/related-13.stdout",
+      "sha256": "aa4a54b92ffd332e493a697b07beb916d45bc219b9f4c74af341ff56b29c19bf",
+      "bytes": 978
+    },
+    {
+      "path": "/tmp/gp751-gsp-relay.zgoR0JCl/final/related-00.stdout",
+      "sha256": "b145f6eb19941c23aeeebcd43ac51245d46fe478f91f6a832dd206dd4c319bd1",
+      "bytes": 1058
+    },
+    {
+      "path": "/tmp/gp751-gsp-relay.zgoR0JCl/final/related-08.stdout",
+      "sha256": "70661cc4e7156e82f39ebcfe1a93dddf52de62bb13ff7976fd2bf199a0383b5e",
+      "bytes": 979
+    },
+    {
+      "path": "/tmp/gp751-gsp-relay.zgoR0JCl/final/related-01.stdout",
+      "sha256": "9c06f7ef1b00e6cd22e7acd7849529007eb5a4aa85989b9c5919b0f1dd3de252",
+      "bytes": 979
+    },
+    {
+      "path": "/tmp/gp751-gsp-relay.zgoR0JCl/final/related-02.stdout",
+      "sha256": "15c824391bee00cc7de931ab746292d2341ccf7451980978dc4a466b38aa25b0",
+      "bytes": 978
+    },
+    {
+      "path": "/tmp/gp751-gsp-relay.zgoR0JCl/final/related-14.stdout",
+      "sha256": "291cceb52fafc628d4262762802c5e2522fbb05de813792ef8ed7a344df1b0e0",
+      "bytes": 989
+    },
+    {
+      "path": "/tmp/gp751-gsp-relay.zgoR0JCl/final/related-03.stdout",
+      "sha256": "5179b095068bf8cc248aec101a2736ee3f9b662f9d215e9d2ba9b1a190368ff8",
+      "bytes": 1289
+    },
+    {
+      "path": "/tmp/gp751-gsp-relay.zgoR0JCl/final/related-12.stdout",
+      "sha256": "3995c5bd2365d913750a39baa2bbbf6e7854a5fdb313a6b3cd34fcf3bbd8aa66",
+      "bytes": 990
+    },
+    {
+      "path": "/tmp/gp751-gsp-relay.zgoR0JCl/final/collection.stdout",
+      "sha256": "16ef1de9a796bc83e831bf47775344ffccb69e9e58278bb3444784501ec24d90",
+      "bytes": 23731574
+    },
+    {
+      "path": "/tmp/gp751-gsp-relay.zgoR0JCl/final/format.stdout",
+      "sha256": "8e93d18ae56550d4eef2feac77e6630617c7e169246e56e39c75d58b46167985",
+      "bytes": 26
+    },
+    {
+      "path": "/tmp/gp751-gsp-relay.zgoR0JCl/final/related-07.stdout",
+      "sha256": "bab565e1a2178c97fc5d77b01baa0e5cb999d22b1a236b8200acf50cd8d23317",
+      "bytes": 979
+    },
+    {
+      "path": "/tmp/gp751-gsp-relay.zgoR0JCl/final/related-11.stdout",
+      "sha256": "66dccef4bd1ed9c7ee90d4205b8e436cf93d4b7c342c7e1d78d580cd15cc4a79",
+      "bytes": 989
+    },
+    {
+      "path": "/tmp/gp751-gsp-relay.zgoR0JCl/final/related-04.stdout",
+      "sha256": "8cfbb6af9e58acaebbeb60ffecae2c97b6402a4e901dc19e01b38d1a47db7250",
+      "bytes": 978
+    },
+    {
+      "path": "/tmp/gp751-gsp-relay.zgoR0JCl/final/diff.stdout",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "/tmp/gp751-gsp-relay.zgoR0JCl/final/related-05.stdout",
+      "sha256": "9ac39600e4bd7ab10acafbaf37032a48aed90ec233529067dc0482d9bd61fb17",
+      "bytes": 990
+    },
+    {
+      "path": "/tmp/gp751-gsp-relay.zgoR0JCl/final/related-06.stdout",
+      "sha256": "e8cae7408e1511896616c284f96286b6e458a3ad644c47b5f8c179e94d0567b4",
+      "bytes": 978
+    },
+    {
+      "path": "/tmp/gp751-gsp-relay.zgoR0JCl/final/related-10.stdout",
+      "sha256": "e2f064ee075042f7100d86edeed5a5f416e0384ddb93adb9e9154de51cfd0699",
+      "bytes": 989
+    },
+    {
+      "path": "/tmp/gp751-gsp-relay.zgoR0JCl/final/mypy.stdout",
+      "sha256": "e317872697c2cbfdefa321527a6efe73290dff3a390b0fa8723b87092eccba6a",
+      "bytes": 43
+    },
+    {
+      "path": "/tmp/gp751-gsp-relay.zgoR0JCl/final/ruff.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "/tmp/gp751-gsp-relay.zgoR0JCl/final/related-13.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "/tmp/gp751-gsp-relay.zgoR0JCl/final/related-07.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "/tmp/gp751-gsp-relay.zgoR0JCl/final/collection.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "/tmp/gp751-gsp-relay.zgoR0JCl/final/related-01.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "/tmp/gp751-gsp-relay.zgoR0JCl/final/related-08.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "/tmp/gp751-gsp-relay.zgoR0JCl/final/mypy.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "/tmp/gp751-gsp-relay.zgoR0JCl/final/related-06.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "/tmp/gp751-gsp-relay.zgoR0JCl/final/diff.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "/tmp/gp751-gsp-relay.zgoR0JCl/final/related-00.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "/tmp/gp751-gsp-relay.zgoR0JCl/final/format.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "/tmp/gp751-gsp-relay.zgoR0JCl/final/related-03.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "/tmp/gp751-gsp-relay.zgoR0JCl/final/related-14.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "/tmp/gp751-gsp-relay.zgoR0JCl/final/related-05.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "/tmp/gp751-gsp-relay.zgoR0JCl/final/related-02.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "/tmp/gp751-gsp-relay.zgoR0JCl/final/related-12.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "/tmp/gp751-gsp-relay.zgoR0JCl/final/design.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "/tmp/gp751-gsp-relay.zgoR0JCl/final/related-09.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "/tmp/gp751-gsp-relay.zgoR0JCl/final/related-11.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "/tmp/gp751-gsp-relay.zgoR0JCl/final/related-04.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "/tmp/gp751-gsp-relay.zgoR0JCl/final/related-10.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "/tmp/gp751-gsp-relay.zgoR0JCl/final/related-03.xml",
+      "sha256": "5a1910b9d491eccde070bfcac26dccb6a96680bfff856c778363f2db824cd099",
+      "bytes": 5566
+    },
+    {
+      "path": "/tmp/gp751-gsp-relay.zgoR0JCl/final/related-02.xml",
+      "sha256": "c8f4f51f82b8c61df7b7d39499b80f068321490889ef45806c1031ea1e7f2ed2",
+      "bytes": 1483
+    },
+    {
+      "path": "/tmp/gp751-gsp-relay.zgoR0JCl/final/related-08.xml",
+      "sha256": "d85e45d5b97aa2203183ddb4c8b1af8603683aaac92606f550b72545b865f5e4",
+      "bytes": 320364
+    },
+    {
+      "path": "/tmp/gp751-gsp-relay.zgoR0JCl/final/related-04.xml",
+      "sha256": "f2a0930acab80e7fc77783afcd6bee0641082be2ec9907a875d6f3728fbddc8f",
+      "bytes": 10059
+    },
+    {
+      "path": "/tmp/gp751-gsp-relay.zgoR0JCl/final/related-06.xml",
+      "sha256": "10b1287d29fa804fb51e3babadc43a0d32b26385494ef2cf2f470d43185fb4a0",
+      "bytes": 8653
+    },
+    {
+      "path": "/tmp/gp751-gsp-relay.zgoR0JCl/final/related-13.xml",
+      "sha256": "fe7911801ca95b6f37b93985a2b1cbdfbfdd7560a1abb9d7e5bd365e458a0214",
+      "bytes": 5474
+    },
+    {
+      "path": "/tmp/gp751-gsp-relay.zgoR0JCl/final/related-11.xml",
+      "sha256": "c3f79fbf265e17856dd7c6d3982042543400fa24cf2378238022a7ca27636c22",
+      "bytes": 3472
+    },
+    {
+      "path": "/tmp/gp751-gsp-relay.zgoR0JCl/final/related-05.xml",
+      "sha256": "c75fe88852dc3262bce75e17f12657e5b75c7e824ad2db6316df8a39e4dadd7f",
+      "bytes": 3996
+    },
+    {
+      "path": "/tmp/gp751-gsp-relay.zgoR0JCl/final/related-10.xml",
+      "sha256": "41ec21c2047369e1f3459f2e5222024ceaf5d8f32d1c0046a258a949619afdda",
+      "bytes": 2018
+    },
+    {
+      "path": "/tmp/gp751-gsp-relay.zgoR0JCl/final/related-01.xml",
+      "sha256": "ad27d57480504f0457031b8920df495290e9684d60da1f7caf3ff76ae2fc0fc9",
+      "bytes": 1777
+    },
+    {
+      "path": "/tmp/gp751-gsp-relay.zgoR0JCl/final/related-14.xml",
+      "sha256": "8c720b3f48af57d7c0ad9f50732e52c611fba63a735d5c12860d9af45cc018d4",
+      "bytes": 8294
+    },
+    {
+      "path": "/tmp/gp751-gsp-relay.zgoR0JCl/final/related-07.xml",
+      "sha256": "fe55f4db87dd518a10b14a17dce440531b19273db7966389c55ce7d571f0a063",
+      "bytes": 1580
+    },
+    {
+      "path": "/tmp/gp751-gsp-relay.zgoR0JCl/final/related-09.xml",
+      "sha256": "a2c44c98acd6a49a80f7d781f618cdd449828ed8e96dec166dc793ed2da79ac0",
+      "bytes": 3449
+    },
+    {
+      "path": "/tmp/gp751-gsp-relay.zgoR0JCl/final/related-00.xml",
+      "sha256": "73c2734471ca2b115c3782c6762598aa8605ab31f8075e3bd445a7e9d8e9fa3c",
+      "bytes": 12955
+    },
+    {
+      "path": "/tmp/gp751-gsp-relay.zgoR0JCl/final/related-12.xml",
+      "sha256": "e3544456c11585bb84845b024203552c9295689262cf1aa669a0f6c2430ddc90",
+      "bytes": 3023
+    },
+    {
+      "path": "/tmp/gp751-gsp-relay.zgoR0JCl/final/related-03.terminal.json",
+      "sha256": "54311e5d581dce2cc44c0945bb09c036f7b6406cc0cce67e21e12d292a4e8cd3",
+      "bytes": 359
+    },
+    {
+      "path": "/tmp/gp751-gsp-relay.zgoR0JCl/final/ruff.terminal.json",
+      "sha256": "fba477637802db76b5d505e04f5aef92e06720ae0de46808082a798f69f0de65",
+      "bytes": 652
+    },
+    {
+      "path": "/tmp/gp751-gsp-relay.zgoR0JCl/final/related-11.terminal.json",
+      "sha256": "44278e8c639982402fa6629ec48743e649e30e589125df9e068c699accb5ab5f",
+      "bytes": 362
+    },
+    {
+      "path": "/tmp/gp751-gsp-relay.zgoR0JCl/final/related-09.terminal.json",
+      "sha256": "97d36552921c86f6e803f1d486e43d34faea109b69b6fa8a9acdeb7b8b6cce00",
+      "bytes": 363
+    },
+    {
+      "path": "/tmp/gp751-gsp-relay.zgoR0JCl/final/format.terminal.json",
+      "sha256": "bc821a5e413d4d0fe742199772edf6f8f4b83019743283421a9752a2b18f3415",
+      "bytes": 670
+    },
+    {
+      "path": "/tmp/gp751-gsp-relay.zgoR0JCl/final/related-06.terminal.json",
+      "sha256": "61f4568cd8d85351a3c2a56ab03a524224eb4f112e9d2b378e08d26e8fd79cbd",
+      "bytes": 368
+    },
+    {
+      "path": "/tmp/gp751-gsp-relay.zgoR0JCl/final/related-04.terminal.json",
+      "sha256": "02f27c89516c3b12e128d068fdc0355ee24d5b2119409ba169ffc233222dee59",
+      "bytes": 366
+    },
+    {
+      "path": "/tmp/gp751-gsp-relay.zgoR0JCl/final/related-02.terminal.json",
+      "sha256": "257f76d24eccbb117d2352c884111a77fff08697a6104a0e8b90ba686f43b18c",
+      "bytes": 367
+    },
+    {
+      "path": "/tmp/gp751-gsp-relay.zgoR0JCl/final/related-13.terminal.json",
+      "sha256": "4f1b129532202b08c2a555c514522e44b8d2203c0611997ff2e6808386e57b7b",
+      "bytes": 376
+    },
+    {
+      "path": "/tmp/gp751-gsp-relay.zgoR0JCl/final/diff.terminal.json",
+      "sha256": "625aea47e2f8c27358f16e5c33815fcc612cc9a79ea710192eed41183d6f274a",
+      "bytes": 97
+    },
+    {
+      "path": "/tmp/gp751-gsp-relay.zgoR0JCl/final/related-14.terminal.json",
+      "sha256": "e48e1c12f93e108c92a9cd019916ed5038041442ad2fdb55858606d436a4759a",
+      "bytes": 379
+    },
+    {
+      "path": "/tmp/gp751-gsp-relay.zgoR0JCl/final/related-12.terminal.json",
+      "sha256": "14a22d3a443df9c3654879c327920121872caf9756dbc29fd3ae85ca4e29e7ba",
+      "bytes": 369
+    },
+    {
+      "path": "/tmp/gp751-gsp-relay.zgoR0JCl/final/related-08.terminal.json",
+      "sha256": "e0756b9e1f33ab3a7785d2bb360962d438e02dd2e9d74313db584e1bfdf348de",
+      "bytes": 362
+    },
+    {
+      "path": "/tmp/gp751-gsp-relay.zgoR0JCl/final/related-00.terminal.json",
+      "sha256": "b01dfe0785b51446ce53a6398533436ce90d6bffe9de936948531cf3c3a26b9d",
+      "bytes": 359
+    },
+    {
+      "path": "/tmp/gp751-gsp-relay.zgoR0JCl/final/related-01.terminal.json",
+      "sha256": "fd1b1ca16c86e1773e853a7879c42517b0befd8640170e41c2a5d16dc3945908",
+      "bytes": 366
+    },
+    {
+      "path": "/tmp/gp751-gsp-relay.zgoR0JCl/final/related-10.terminal.json",
+      "sha256": "1b8b117ca81ec51f38d80480d57678e414f07bcc1fcb5a63a0c3756844d296a0",
+      "bytes": 370
+    },
+    {
+      "path": "/tmp/gp751-gsp-relay.zgoR0JCl/final/design.terminal.json",
+      "sha256": "dabc6c683039517e0e3783234fcf7d935628b78b0cdbd9b26369a01e9c6370ca",
+      "bytes": 148
+    },
+    {
+      "path": "/tmp/gp751-gsp-relay.zgoR0JCl/final/related-07.terminal.json",
+      "sha256": "0c1e33d2019379d237f22ec45392096cecc066e5475bdecb18e6834cbaf51456",
+      "bytes": 362
+    },
+    {
+      "path": "/tmp/gp751-gsp-relay.zgoR0JCl/final/related-05.terminal.json",
+      "sha256": "cba01e9a04e40eba566b3a9ddec64c1db9fec3ed33697f9d994641ab99fb0592",
+      "bytes": 362
+    },
+    {
+      "path": "/tmp/gp751-gsp-relay.zgoR0JCl/final/collection.terminal.json",
+      "sha256": "abe06f13cafdbce9d37a3b6063a3a351ec6bb4c9aa0977476b1a0b1bc81396d0",
+      "bytes": 211
+    },
+    {
+      "path": "/tmp/gp751-gsp-relay.zgoR0JCl/final/mypy.terminal.json",
+      "sha256": "af841d3b9eb20dcbc335c1e93a96cea9f2a866e18c81a6321537fef867099fee",
+      "bytes": 513
+    },
+    {
+      "path": "/tmp/gp751-gsp-relay.zgoR0JCl/final/source-before.json",
+      "sha256": "3fe3ab301567d8f0412151acad81c8f0635711cda236c0ee2c8e824f3113f563",
+      "bytes": 214832
+    },
+    {
+      "path": "/tmp/gp751-gsp-relay.zgoR0JCl/final/source-final.json",
+      "sha256": "3fe3ab301567d8f0412151acad81c8f0635711cda236c0ee2c8e824f3113f563",
+      "bytes": 214832
+    },
+    {
+      "path": "/tmp/gp751-gsp-relay.zgoR0JCl/final/result.json",
+      "sha256": "cbdd70711e3a5a2b6c1b1185271b5d3b27e7ed9f1b1043faccdd8020e8677295",
+      "bytes": 10503
+    },
+    {
+      "path": "/tmp/gp751-gsp-relay.zgoR0JCl/stage.stdout",
+      "sha256": "f69a7271cf6188d46cfcac453c774c48fcf984ce05426820bf697cdacab4639a",
+      "bytes": 14508
+    },
+    {
+      "path": "/tmp/gp751-gsp-relay.zgoR0JCl/stage.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "/tmp/gp751-gsp-relay.zgoR0JCl/stage.xml",
+      "sha256": "9aecf7adf3d59e3a51df6a789b259e5b302217b7518610dbfa8bb74617242552",
+      "bytes": 38038
+    },
+    {
+      "path": "/tmp/gp751-gsp-relay.zgoR0JCl/stage.terminal.json",
+      "sha256": "1fe61094f0d56bf66fd770ce64787152b904aad8b6ea60d1a366fa601f063d0a",
+      "bytes": 454
+    },
+    {
+      "path": "/tmp/gp751-gsp-relay.zgoR0JCl/run-stage.py",
+      "sha256": "cb907d8a382ff219ff633615822d2af74139a71df63c6b9102b1a8bbcb4b0643",
+      "bytes": 1269
+    },
+    {
+      "path": "/tmp/gp751-gsp-relay.zgoR0JCl/run-final.py",
+      "sha256": "f4d3a60fb7353710f43230fed986b47f1660002f46578d967a5c88851ed32018",
+      "bytes": 4103
+    },
+    {
+      "path": "/tmp/gp751-gsp-relay.zgoR0JCl/audit.py",
+      "sha256": "019fccd4337c61aaff04433e1fadf3ad78bb9efdd8360ebe61368e25928e59fc",
+      "bytes": 5726
+    }
+  ]
+}

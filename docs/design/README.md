@@ -2,6 +2,8 @@
 
 **현재 개발을 이어갈 때:** 이 파일의 아래 버전 설명은 이력이다. [최신 상태](status.md)와 [상세 인계서](../handoff/sol-development/README.md)를 먼저 읽는다. 인계 기준은 `bae0e6a` / v0.93 / schema053이고, 최신 구현은 status 상단과 `git log -1`을 따른다.
 
+v0.740: [원래 GSP S1 진단의 기존 observation relay/headACK/archive 연결](gsp-observation-relay.md). 별도 닫힌 진단 schema이며 source 전달 인증과 native 키의 독립 인증·물리/정산 권위는 구별한다. 실제 수용 잔여와 최신 시험 수는 status 상단을 따른다.
+
 v0.526: [최신 host 설치와 기존 source의 실제 CAS 연결](runtime-current-host-source-supply-v0526.md).
 
 v0.525: [현재 kubelet termination 파일의 제한적 late binding](runtime-termination-mount-v0525.md).

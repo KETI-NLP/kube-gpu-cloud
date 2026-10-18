@@ -3,7 +3,7 @@
 import json
 from uuid import uuid4
 
-from gpu_platform_evidence import canonical, digest
+from gpu_platform_evidence import canonical, digest, gsp_observation
 from gpu_platform_evidence.observation import verify
 from psycopg.types.json import Jsonb
 
@@ -14,6 +14,21 @@ class Observations:
     def __init__(self, conn, archive_store=None):
         self.c = conn
         self.archive_store = archive_store
+
+    def _retained_body(self, sid, sequence):
+        row = self.c.execute(
+            "SELECT raw FROM control.observation_batches WHERE session_id=%s AND sequence=%s",
+            (sid, sequence),
+        ).fetchone()
+        if row is None:
+            return None
+        if row["raw"] is not None:
+            return json.loads(bytes(row["raw"]))
+        from gpu_platform.adapters.postgres.observation_archive import ObservationArchive
+
+        return ObservationArchive(self.c, self.archive_store).material(sid, sequence)["envelope"][
+            "body"
+        ]["batch"]
 
     def source(self, actor, source_id):
         row = self.c.execute(
@@ -229,17 +244,39 @@ class Observations:
             s["phase"],
             s["conflict"],
         )
+        first = self.c.execute(
+            "SELECT sequence FROM control.observation_batches WHERE session_id=%s ORDER BY sequence LIMIT 1",
+            (sid,),
+        ).fetchone()
+        if first is not None:
+            # One transport session cannot change protocol, even before seq1
+            # arrives or after hot evidence has moved to the existing archive.
+            conflict |= self._retained_body(sid, first["sequence"])["schema"] != b["schema"]
         while not conflict:
             if head + 1 == seq:
                 nxt = b
             else:
-                row = self.c.execute(
-                    "SELECT raw FROM control.observation_batches WHERE session_id=%s AND sequence=%s",
-                    (sid, head + 1),
-                ).fetchone()
-                if not row:
+                nxt = self._retained_body(sid, head + 1)
+                if nxt is None:
                     break
-                nxt = json.loads(bytes(row["raw"]))
+            if nxt["schema"] == gsp_observation.SCHEMA:
+                prefix = [
+                    b if position == seq else self._retained_body(sid, position)
+                    for position in range(1, head + 2)
+                ]
+                try:
+                    entry = gsp_observation.prefix(prefix, source["body"])
+                except (ValueError, TypeError, KeyError):
+                    conflict = True
+                    break
+                if phase == "Closed":
+                    conflict = True
+                    break
+                head += 1
+                head_hash = digest(nxt)
+                # Local diagnostic closure is NOT a physical end or NRI Gap.
+                phase = "Closed" if "cleanup" in entry else "Observing"
+                continue
             allowed = nxt["kind"] == "Gap" or (
                 nxt["kind"] == "Configure"
                 if phase == "New"

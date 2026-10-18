@@ -1,6 +1,16 @@
 # 05 — 개발·시험·빌드·증거 기록 실행 안내
 
-## v0.739 현재 — 고정 소스 owned loader·같은 S1/cleanup·legacy 대조
+## v0.740 현재 — 기존 observation relay의 고정 소스 로컬 수용
+
+[절차/계약/잔여](../../design/gsp-observation-relay.md), [봉인 참조](../../evidence/gsp-observation-relay-2026-10-19.json). `/tmp/gp751-gsp-relay.zgoR0JCl/final`의 source1736 전후를 고정한 runner68726은d9c7ea actual exit0·21명령 모두0이다. **관련15파일504수집/실행/통과·신규96 포함·실패/오류/skip0·warning31**, 전체693파일22210은 collection만이다. Ruff/format8·mypy5·design/원본11/diff0이며 기존 전수·이전797·중간 통과를 합산하지 않는다. 완료 runner/audit/동일 출력은 재실행하지 않는다.
+
+새 시험은 정상 UID·자격 환경 제거·없는 kubeconfig·offline으로 실제 새 `/tmp` PostgreSQL/API·S1/SQLite·crypto/archive를 사용했다. 전체 kernel/cgroup/sensor IO는 TEST이며 실제 Spark/host/cluster/GPU/DB35/제품 정산0이다. 신규79 계약/10 API/7 원래 S1 결합에 기존 NRI ingest/outbox/archive/review·LWS/usage/barrier 회귀를 포함했다. initial unit의 내부 서명 예외2실패를 닫힌 ValueError/실제 API422로 보정했다. stage159통과/1실패/2 teardown 오류는 TEST archive backend 미설정·Hot witness 기대·fault patch 수명 문제였고 최종 source 전에 보정했다. 원문 보존·최종 가산0이다.
+
+`audit-result.json`의0e4571 actual exit0은 raw88참조/JUnit 고유 ID·collection/source1736·이전1728불변/3보정/신규5·보존45를 대조했다. 고정5f38fe6 native 계약과 두 mode/다섯 종료 이유/정상·읽기 누락/hash 변조/권위 상승/miss/중복 Cleanup60조건의 결과·거절 상태가 정확히 같았다. 이는 CPU replay이며 실제 firmware/ARM/physical 수용으로 확대하지 않는다. source 서명과 native 키의 독립 인증·Hot descriptor와 ArchiveVerified 회독·transport Closed와 물리 end를 구분한다.
+
+다음은 원래 FD-only actor/공식 설치·미복사 S1의 읽기 전용 recovery→실제 기존 source relay/ARM 문맥·FD 적격화다. 이미 끝난 V6/OS/과거 전수를 반복하지 않는다. 실제 같은 사용자GPU/LWS/독립 whole/end/fence/중앙 비영 정산·지원 다중노드→동일 설치P2→고정P3/RC·안정 source 최신 전수/새 설치물 수용이 남는다.
+
+## v0.739 이력 — 고정 소스 owned loader·같은 S1/cleanup·legacy 대조
 
 [절차/계약/잔여](../../design/gsp-owned-origin-loader.md), [봉인 참조](../../evidence/gsp-owned-origin-loader-2026-10-19.json). `/tmp/gp750-owned-gsp.Uy0Rvqf2/verified`의 source1731을 전후 고정한 runner62258은2c5600 actual exit0·18명령 모두0이다. **관련12파일797수집/실행/통과·신규107 포함·실패/오류/skip0·warning25**이며 전체690파일22114는 collection만이다. Ruff/format8·mypy5·design/원본11/diff0이다. 완료 runner/audit/동일 출력은 재실행하지 않는다.
 

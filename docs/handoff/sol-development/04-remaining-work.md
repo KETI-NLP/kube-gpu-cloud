@@ -1,6 +1,14 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
-## v0.739 현재 — 내부 owned loader 구현·다음 공식actor/실제ARM·기존relay
+## v0.740 현재 — 기존 relay의 로컬 구현 완료·다음 공식actor/실제 설치 적격화
+
+[계약/구현/시험/잔여](../../design/gsp-observation-relay.md), [원문](../../evidence/gsp-observation-relay-2026-10-19.json). 기존 source/key/outbox/raw/receipt/archive/headACK를 재사용해 원래 signed S1 진단의 중앙 전달·응답 유실/정확 재전송·키 없는 outbox 재시작·archive 검증·혼용/순서 거절·회계 불변성을 구현/검증했다. **관련15파일504통과·신규96 포함·실패/오류/skip0·21명령 exit0**, 전체693파일22210은 수집만이다. source1736/이전1728불변·3보정·신규5/보존45/원본11/SQL001..062/uv.lock·native 재생60조건 동등성·raw88참조 감사0e4571 exit0다. 초기 실패/중간/이전 통과 가산0이다.
+
+다음 **P1-O3/R2**는 원래 FD-only actor/공식 설치 연결과 owner-loss 전 미복사 원문의 읽기 전용 recovery다. actor에 authority lock/서명 callback을 옮기지 않는다. 실제 기존 observer/source 전달·ARM verifier/full context/x19/LR·worker/CPU/link/miss/closure/FD 정리는 환경/영향/권한·승인 범위를 대조한 뒤 적격화한다. 중앙에서 인증한 진단 송신자는 원래 native 키의 독립 인증이 아니며 `native_key_attested/native_history_complete/physical_authority=false`를 유지한다. NRI/LWS readiness를 진단 ACK로 대체하지 않는다.
+
+이후 같은 사용자GPU/LWS·독립 whole allocation/end/fence/host FD-VMA·기존 중앙 **비영** usage/release/원장/Credit·지원 다중노드→동일 설치P2→고정P3/RC·안정 source 전수/새 payload/같은 설치 수용이 남는다. 이번 실제 Spark/cluster/host/hook/GPU/DB35/정산/Unknown/source 조회·변경0·제품718/Unknown180/source196/oldGap 새 해제0이다. 로컬 수용과 실제 클러스터 수용을 구분하며 첫 배포판 미완료·V6/OS/전수 반복·선택 기능·보호/회계 우회0다.
+
+## v0.739 이력 — 내부 owned loader 구현·다음 공식actor/실제ARM·기존relay
 
 [계약/구현/시험/잔여](../../design/gsp-owned-origin-loader.md), [원문](../../evidence/gsp-owned-origin-loader-2026-10-19.json). 기존 loader/link/역순 FD 정리를 재사용하고 disarmed 설치→내구 Ready→한 word atomic arm→소비 Read/raw→원래 End/별도 Cleanup을 연결했다. 원래 S1/current/CAS·부분 실패·응답 유실·누락·철회 End COMMIT 실패·재설치/타 thread/fork 거절까지 구현했다. lease/journal 장애의 정리 차단3건을 재현·보정했으며 **최종 관련12파일797통과·신규107 포함·실패/오류/skip0·exit0**·legacy/raw/JUnit/source 감사0이다. 전체690파일22114는 수집만·중간793/795 가산0이며 source1731/보존45/원본11/SQL001..062/uv.lock 유지다.
 

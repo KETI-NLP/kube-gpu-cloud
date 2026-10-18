@@ -1,4 +1,14 @@
-# v0.739 현재 — 내부 owned GSP loader·관련797통과·실제ARM 미수용
+# v0.740 현재 — GSP 기존 relay/headACK/archive 연결·관련504통과
+
+[계약·구현·실패/재시작·잔여](gsp-observation-relay.md), [검증 원문](../evidence/gsp-observation-relay-2026-10-19.json). 원래 S1의 커밋된 진단 record를 기존 observer source/key·outbox·중앙 raw/receipt/archive/headACK에 연결했다. 별도 닫힌 진단 schema이며 NRI callback을 꾸미지 않는다. 동일 session의 schema 혼용·순서/서명/범위 변조는 거절/불변 Conflict로 보존하고, native 키의 독립 인증·전체 S1 전달·physical/정산 권위는 false다. 원래 journal→중앙 API의 같은 bytes·COMMIT 응답 유실·키 없는 outbox 재열기/lookup-before-retry·archive 회독/Hot과 Verified 구분·철회·사용자 LWS readiness 오용 거절·기존 비영 Credit/원장/예약 불변성을 확인했다.
+
+최종 **15파일504수집/실행/통과·신규96 포함·실패/오류/skip0·warning31·21개 명령 actual exit0**다. 전체 **693파일22210수집만·최신 전수 실행0**이다. source1736 전후SHA·이전1728불변/3보정·신규5·raw88참조/JUnit/원본11/보존45/SQL001..062/uv.lock과 이전 native 재생60조건 동등성을 audit0e4571 exit0으로 대조했다. 초기 unit77통과/2실패·stage159통과/1실패/2 TEST teardown 오류·중간 정적 실패는 보존·최종 가산0이다. 실제 crypto/SQLite/새 `/tmp` PostgreSQL/API/archive를 사용했고 kernel/cgroup/sensor는 TEST다.
+
+이번 실제 Spark/클러스터/host/hook/GPU/DB35/중앙 제품 정산/source/Unknown 조회·변경0·제품718/Unknown180/source196/oldGap 새 검증/해제0이다. 내부 publisher와 로컬 API 수용은 공식 actor/설치 또는 실제 ARM/GPU 수용이 아니다. 첫 배포판은 미완료다.
+
+다음 **P1-O3/R2**는 FD-only 원래 actor의 rendezvous와 caller S1 custody를 분리한 공식 설치 연결·전체 owner-loss 전 미복사 원문의 읽기 전용 recovery다. 이어 기존 observer 전달과 실제 ARM verifier/full pt_regs/x19/LR·CPU/worker/link/miss/FD 정리를 적격화한다. 새 OS-copy/cgroup/112byte/control RUN 영향은 실제 직전 현재 환경/workload/권한·기존 승인과 대조한다. 같은 사용자GPU/LWS·독립 whole allocation/end/fence/host FD-VMA·기존 중앙 **비영** 정산·지원 다중노드→동일 설치P2→고정P3/RC·안정 source 전수/새 payload/같은 설치 수용이 남는다. 완료 V6/OS/과거 전수 반복·보호 우회·Unknown/source 우회·선택 기능0이다.
+
+# v0.739 이력 — 내부 owned GSP loader·관련797통과·실제ARM 미수용
 
 [구현·실패/경쟁/재시작·잔여](gsp-owned-origin-loader.md), [검증 원문](../evidence/gsp-owned-origin-loader-2026-10-19.json). 원래 S1/current/cgroup/중앙 Owned와 pinned module/symbol을 확인하는 내부 loader를 기존 BPF/perf/owned link/역순 FD 정리에 연결했다. event/link 전에만 전체 map을 초기화하고 두 link의 Ready를 내구 COMMIT한 뒤 고정 private-map RUN의 armed 한 word CAS만 허용한다. 기존 End를 바꾸지 않는 Cleanup과 철회 End COMMIT 실패의 같은 원래 owner sticky loss를 추가했다. stale CAS/부분 설치/응답 유실/재설치·FD 채택/타 thread/fork는 안전 경계대로 거절한다.
 
