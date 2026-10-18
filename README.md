@@ -2,7 +2,13 @@
 
 ## 현재 상태
 
-## v0.722 현재
+## v0.724 현재
+
+[Spark V6 실제 설치·추가4hook 수용](docs/design/arm-v6-export-private-acceptance-v0724.md): 명시적 사용자 승인 뒤 같은 ARM capsule을 새 불변 경로에 공식 offline 설치했다. 설치39모듈 SHA·기존21경로/196source 보존, 실제4hook/5map/17FD·miss/error0·마지막 자기 참조의 같은 exporter-private 세대 free-return1·자기FD 정리를 확인했다. 임시 Pod/정책2개는 원래 UID로 삭제·부재 확인했고 새 설치는 보존했다. 제품718 Ready4/restart0·사용자TLS·Unknown180/예약/Credit은 불변이다.
+
+이번 새 pytest0이며 같은 source의 이전 전체21512수집/실행/통과를 합산하지 않는다. 짧은 자기 stat 측정은 부착 중 약28.32% 증가했으므로 전체 성능 수용이 아니다. 다음은 같은 승인 범위의 전체 V6 capture/pin·owner-loss·같은 keyless receipt 복구, 이어 실제 사용자GPU/독립 전체 inventory/end/fence/S1·기존 중앙 비영 정산·다중노드→동일 설치P2/P3/RC다. 물리 반환/정산·첫 배포판은 아직 미완료다. 이미 받은 전달/추가hook 승인을 다시 기다리지 않는다.
+
+## v0.722 이력
 
 다음 Spark 변경은 [공식 V6 전달·추가 hook의 명시적 범위 승인](docs/design/spark-v6-approval-scope.md)을 기다린다. 기존 pilot718은 유지하며 자동 목표 재개만으로 새 host 작업을 수행하지 않는다.
 

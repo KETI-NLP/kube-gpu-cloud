@@ -1,4 +1,12 @@
-# Spark V6 전달·관측 변경의 승인 대기 범위
+# Spark V6 전달·관측 변경의 승인 범위와 해소 기록
+
+## 현재 — 명시적 승인과 실제 설치·추가4hook 수용
+
+사용자 답변 **“Spark V6 캡슐 전달·새 경로 설치·추가 hook 4개 검증을 승인한다. 얼른 완성해보자고.”**로 아래 전달/새 설치/전역 hook 변경의 승인 대기는 해소됐다. 자동 목표 재개가 아니라 이 명시적 답변을 근거로 현재 환경/권한을 재검사하고 실제 실행했다. [v0.724 실제 결과](arm-v6-export-private-acceptance-v0724.md)와 [봉인 증거](../evidence/arm-v6-export-private-acceptance-v0724-2026-10-18.json)를 우선한다. 동일 범위 재승인 요청은 하지 않는다.
+
+새 공식 불변 prefix 설치·실제 추가4hook/5map/17FD·자기 마지막 참조 같은 private 세대free-return1·miss/error0·자기FD/임시2객체 정리가 완료됐다. 짧은 자기 stat는 부착 중1.2832배이며 전체 성능/SLA 수용은 아니다. 전체 V6 42hook/128pin·owner-loss·같은 keyless receipt 복구는 다음 실제 검증이며, 전체 물리 반환/fence/실제 사용자GPU/비영 중앙 정산을 이번 component 결과로 대체하지 않는다. 아래 제외 범위는 그대로 유지한다.
+
+## 이력 — 답변 전의 승인 대기 snapshot
 
 2026-10-18의 범위 대조 기록이다. 제품은 source5bdb283/image718이고 [실제 CPU 공급·기동](candidate718-pilot-acceptance-v0722.md)은 완료했다. [대조 근거](../evidence/spark-v6-approval-scope-2026-10-18.json). 이 문서는 실행 승인이나 실제 클러스터 검증 증거가 아니다. 이후 명시적 사용자 답변이 오면 그 답변과 실제 실행 직전 현재 환경·권한을 기준으로 다시 판단한다.
 

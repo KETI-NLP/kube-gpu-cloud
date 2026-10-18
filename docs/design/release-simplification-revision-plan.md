@@ -1,6 +1,12 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
-## v0.722 현재 — 재빌드 없이 같은 후보의 공식 공급·동일 설치 갱신
+## v0.724 현재 — 같은 공식 설치물의 실제 검증으로 승인 대기 해소
+
+[실제 근거·다음 단계](arm-v6-export-private-acceptance-v0724.md). 명시적 사용자가 승인한 동일 ARM capsule/새 prefix 설치·추가4hook을 현재 환경/권한 재검사 뒤 단회 실행했다. 실제 설치39 SHA·기존21prefix/196source·자기 duplicate-held/마지막 참조의 exporter-private free-return1·miss/error0·자기17FD 정리·임시2객체 원래 UID 정리/부재·제품718/사용자TLS/Unknown180/예약/Credit 보존을 확인했다. 새 production/TEST·pytest0·이전 전수21512 합산0이다. 자가stat28.32% 증가는 숨기지 않으며 전체 성능/물리 반환 수용으로 표시하지 않는다.
+
+동일 범위를 다시 승인 대기로 돌리거나 OS/설치/CPU/전수를 반복하지 않는다. 다음은 전체 V6 capture/128pin·owner-loss·keyless 같은 receipt 복구→실제 사용자GPU/독립 whole/end/fence/FD-VMA/S1/current·기존 중앙 비영 정산·지원 다중노드→동일 설치P2→고정 범위P3/RC다. exporter-private 메타데이터 free를 backing/client/device/전체 inventory 반환이나 Unknown 해제로 확대하지 않고 첫 배포판 종료 조건을 유지한다.
+
+## v0.722 이력 — 재빌드 없이 같은 후보의 공식 공급·동일 설치 갱신
 
 [Spark V6의 정확한 다음 변경](spark-v6-approval-scope.md)을 기존 승인/거절과 분리해 기록한다. 새 전역 hook/관측 코드 전달의 명시적 답변을 자동 목표 재개로 대신하지 않는다. 대기 중 완료한 CPU 반입/OS/전수·설치 준비나 선택 기능을 반복해 진척으로 세지 않는다. 승인 뒤 실제P1 GPU/독립 증거/중앙 정산·동일 설치P2/P3의 원래 종료 조건을 유지한다.
 

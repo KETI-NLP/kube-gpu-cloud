@@ -1,6 +1,12 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
-## v0.722 현재 — 동일 후보718 실제 공급·기동 완료
+## v0.724 현재 — 승인된 Spark V6 설치·추가hook 검증 완료
+
+[실제 결과·미완료 조건](../../design/arm-v6-export-private-acceptance-v0724.md). 명시적 승인 대기는 해소됐으며 같은 공식 ARM capsule/새 불변 prefix의 설치39 SHA·payload756/CLI27/layout29·기존21prefix/196source 보존을 실제 수용했다. 추가4hook/5map/17FD·새pin0·miss/error0·자기16KiB NO_MAP export의 duplicate-held pending1→마지막 자기 참조 같은 private 세대 free-return1/pending0·모든 자기FD 정리를 확인했다. 임시 Pod/정책2개 원래 UID 삭제/부재·원래 helper 독립 재검증·제품718 Ready4/restart0·사용자TLS/Unknown180/예약/Credit/DB/PVC 불변이다. 신규 pytest0·같은 source 이전 전수21512 합산0이다.
+
+짧은 자기 stat는871.938→1118.883→874.802ns/op로 부착 중28.32% 증가했다. 전체 성능/SLA나 GPU 물리 반환/fence/정산 수용이 아니며 backing/client/device/whole 권위 false를 유지한다. 다음 **P1-O3/R2**는 같은 승인 범위의 전체 V6 capture/128pin·owner-loss·keyless 같은 receipt 복구→실제 사용자GPU/독립 allocation/end/fence/전체 inventory/host FD-VMA/S1/raw/archive/headACK/current·기존 중앙 비영 정산·지원 다중노드/진척·ETA/중지/drain이다. 이어 동일 설치P2 공식 여정/복구→고정 범위P3 장애/upgrade/backup·restore/RPO·RTO/runbook/RC로 끝낸다. 이미 받은 승인 재요청·완료한 OS/설치/CPU/전수 반복·oldGap/Unknown180 해제0·첫 배포판 미완료다.
+
+## v0.722 이력 — 동일 후보718 실제 공급·기동 완료
 
 현재 P1-O3/R2의 다음 외부 변경은 [명시적 승인 대기 범위](../../design/spark-v6-approval-scope.md)다. 같은 ARM V6 캡슐의 Spark 전달/새 불변 설치와 추가4hook·전역 kfree 영향을 기존 승인과 구분한다. 자동 목표 재개는 승인으로 해석하지 않으며, 이전 거절 재포장/실제 실행·완료한 CPU/OS/전수 반복0이다. 사용자 답변 뒤 실제 시작 전 current/권한/영향을 다시 검증한다.
 

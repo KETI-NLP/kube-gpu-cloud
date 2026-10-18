@@ -1,4 +1,14 @@
-# v0.722 현재 — 후보718 실제 공급·동일 설치 기동 수용
+# v0.724 현재 — Spark 공식 V6 설치·추가4hook 실제 수용
+
+[실제 실행·성능 관측·남은 개발/시험](arm-v6-export-private-acceptance-v0724.md), [봉인 증거](../evidence/arm-v6-export-private-acceptance-v0724-2026-10-18.json). 사용자가 Spark V6 캡슐 전달·새 경로 설치·추가hook4 검증을 명시 승인하여 이전 승인 대기는 해소됐다. 같은 source5bdb283/구현4a64082/schema062·전수 통과 capsule138209280바이트/SHA를 재빌드 없이 새 불변 prefix에 단회 공식 offline 설치했다. payload756/의존31/CLI27·파일46/layout29·실제 설치39모듈 SHA·V6 profile·native version/config/reject 검증과 원래 helper의 독립 재검증을 완료했다.
+
+실제 exporter4hook/5map/17trace FD/새pin0·verifier/coverage·miss/error0이다. 자기16KiB NO_MAP sysmem export는 원래 FD를 닫고 duplicate를 유지할 때 pending1/destroy0, 마지막 자기 참조를 닫은 뒤 같은 private 세대 free-return1/pending0이다. 자기17FD 전부 close/EBADF·단회 관측0.636초·rearm0이며 backing/client/device/전체 inventory/물리 반환/fence/회계 권위는 모두 false다. 자기 stat 중앙값은871.938→1118.883→874.802ns/op(부착 중1.2832배)로 전체 노드 성능/SLA 수용이 아니다.
+
+임시 installer Pod/deny-all 정책2개를 원래 UID로 정리·최종 부재 확인하고 새 prefix/원문을 보존했다. 기존21prefix/196source·node boot/helper·제품718 Ready4/restart0/같은 UID·사용자TLS·DB/PVC/non-release·Unknown180/예약/Credit 차단 불변이다. 독립 감사 actual exit0·생산/TEST 변경0·새 pytest 수집/실행/통과0, 이전 같은 source 전체21512수집/call/종료/통과는 참조만 한다.
+
+다음 **P1-O3/R2:** 같은 승인 범위의 전체 V6 42hook/128pin capture·owner-loss·keyless 같은 receipt 재개를 실제 검증한다. 그 뒤 같은 사용자 GPU/독립 allocation/end/fence/전체 inventory/host FD-VMA/S1/raw/archive/headACK/current→기존 중앙 비영 usage/release/원장/Credit·지원 다중노드/진척·ETA/중지/drain→동일 설치P2 공식 여정/복구→고정 범위P3 장애/upgrade/backup·restore/RPO·RTO/runbook/RC다. 전체 V6·실제 사용자GPU/정산은 이번에 미수용이며 oldGap/Unknown180·697 철회·첫 배포판 미완료를 유지한다. 동일 범위 재승인·OS/설치/CPU/전수 반복이나 ELF 반출·Unknown 해제는 하지 않는다.
+
+# v0.722 이력 — 후보718 실제 공급·동일 설치 기동 수용
 
 **현재 착수 조건:** [Spark V6 전달·새 hook의 승인 범위](spark-v6-approval-scope.md)를 대조했다. 기존 요청이 제외했던 새 전역 hook과 관측 코드 전달에 대한 명시적 답변을 기다리며 실제 전달/설치/부착0이다. 자동 목표 재개를 승인으로 보지 않는다. 준비된 캡슐 bytes/SHA를 로컬 확인했고 CPU/OS/전수는 반복하지 않았다. 승인 뒤 현재 환경/권한 재검사→실제P1 수용으로 이어간다.
 

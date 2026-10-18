@@ -1,6 +1,12 @@
 # 05 — 개발·시험·빌드·증거 기록 실행 안내
 
-## v0.722 현재 — 후보718 실제 공급·기동·멱등성 검증
+## v0.724 현재 — 실제 ARM 설치·exporter4hook의 단회 검증
+
+[실제 명령·원문·해석 경계](../../design/arm-v6-export-private-acceptance-v0724.md). preflight29847/deploy65961/running-ready5641/advance39729/component8680/close77925/current25250 모두 actual exit0이며 token 준비/독립 감사도 exit0이다. 원래 writer/완료 handle은 재실행·재poll하지 않는다. 같은 source1713/동결45·capsule bytes/SHA·공식 설치39 SHA/CLI27/layout29·기존21prefix/196source·자기FD17 close/EBADF·miss/error0·같은 private 세대free-return1·임시 Pod/정책 원래 UID 삭제/최종 부재·독립 helper 재검증·사용자TLS/Unknown180/예약/Credit/DB/PVC 보존을 대조했다.
+
+자가16KiB NO_MAP 관측은 exporter-private 메타데이터 free에만 한정한다. 전체42hook/128pin·owner-loss/S1/전체 inventory/fence/사용자GPU/중앙 비영 정산은 미실행·미수용이다. stat3batch×2000ops의 전/부착/후 중앙값871.938/1118.883/874.802ns/op·부착1.2832배는 짧은 자기 진단이며 전체 성능/SLA 통과가 아니다. 생산/TEST 변경·새 pytest 수집/실행/통과0·같은 source 이전 전체21512수집/call/종료/통과 합산0이다. 다음 시험은 같은 승인 범위의 전체 V6 capture/pin·owner-loss·keyless 같은 receipt 복구와 실패 시 자기 객체 정리이며, 이후 실제P1/동일 설치P2/P3/RC를 검증한다.
+
+## v0.722 이력 — 후보718 실제 공급·기동·멱등성 검증
 
 [Spark 다음 변경 범위](../../design/spark-v6-approval-scope.md)는 로컬 bytes/SHA·기존 승인/거절 구분만 확인했다. 새 pytest/원격 실행0이며 제품1713·동결45/원본11 보존·문서 검증으로 기록한다. 실제 부착/verifier/성능·독립 권위가 검증됐다고 세지 않고, 명시적 답변 없이 캡슐을 전송하거나 준비된 설치/전체 회귀를 반복하지 않는다.
 
