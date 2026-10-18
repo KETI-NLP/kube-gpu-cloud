@@ -2,6 +2,8 @@
 
 ## v0.732 현재 — journal 초기화 경쟁 로컬 보정·최종 통합 대기
 
+**LOCAL 준비 완료/다음 작은 필수 계약:** [동일 source b43a185의 설치물](../../design/fixed-journal-offline-inputs.md). wheel7/ARM·AMD ELF각3/캡슐2·AMD fresh offline import39/CLI27/의존31·CPU LOCAL v732 RO/non-root/network-none smoke를 대조했다. 실제 제품718/cluster·GPU/정산0·새 pytest0이다. 공식 rollout은 v732를 아직 거절하므로 단일 allowlist literal과 현재 권한/CAS/네 대상 사전 검증/응답 유실·멱등 재시작/비정상 버전 거절을 묶어 보정한다. package/native 입력이 동등하다면 이 준비물을 다시 빌드하지 않고 해시로 검증 수준을 구분한다. 원래 전수 실제 종료/전체 감사·실패 보존·main 통합/최종 고정 소스 전수 후에만 다음 실제 수용으로 진행한다.
+
 [수정·시험·수용 경계](../../design/delete-journal-initialization-v0732.md). 빈 파일 노출 뒤 status/step의 scope 조회 경쟁2개를 결정적으로 재현하고 constructor 전에 기존 private directory의 비차단 SH/EX lock을 추가했다. 신규 실패/경쟁/프로세스 종료/명시적 fresh-CAS 재시작7통과·관련12파일148통과·다른1712source/보존 자료 불변이다. busy/불완전 crash 원문은 fail-closed·자동 DELETE/SQL 복구/Unknown 해제0이다. 수정 소스21532는 수집만이며 설치물/제품은 아직718이다. 원래 전수57080/source f6f698f의 실제 실패1을 보존하고 마지막 reader 종료 후 최종 감사→수정 통합/새 고정 전수·공식 설치물 준비를 먼저 마친다. 그 뒤 **P1-O3/R2**의 같은 실제 사용자GPU/LWS/source/S1/독립 적격 allocation/end/fence/전체 대상/FD-VMA·기존 중앙 비영 정산/다중노드→동일 설치P2→고정P3/RC다. 목표나 physical 권위를 축소하지 않는다.
 
 ## v0.731 이력 — 실제 환경 유지·지원 계약 적격화 미완료

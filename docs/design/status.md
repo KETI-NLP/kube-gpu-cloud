@@ -1,5 +1,7 @@
 # v0.732 현재 — DELETE journal 초기화 경쟁 보정·관련148통과
 
+**추가 LOCAL 설치물 준비:** [실제 빌드/로컬 검증·다음 계약 보정](fixed-journal-offline-inputs.md), [봉인 원문](../evidence/fixed-journal-offline-inputs-2026-10-18.json). source b43a185를 고정해 wheel7·ARM/AMD ELF각3·새 캡슐2개를 준비했다. native source38은 같아도 whole payload가 달라 새 ELF를 빌드했으며 이전 pair를 relabel하지 않았다. payload756/의존31/AMD fresh import39·CLI27과 LOCAL CPU 이미지의 RO/비-root/no-network/host mount0·pip check를 대조했다. 기존10이미지/캡슐2·source1714/보존 자료 유지·독립 audit exit0이다. 새 pytest/실제 배포·GPU·정산0·RC 미승격이다. LOCAL 이미지v732는 공식 rollout allowlist 미수용이므로 다음에는 단일 버전 계약과 실패/CAS/재시작·변형 거절을 보정한다. 원래 full57080/마지막 reader 종료 전 main 변경0·수정 소스21532는 여전히 수집만이며 첫 배포판 미완료다.
+
 [원인·수정·실패/경쟁/재시작 시험·다음 작업](delete-journal-initialization-v0732.md), [봉인 원문](../evidence/delete-journal-initialization-v0732-2026-10-18.json). 원래 전수의 scope 테이블 미생성 오류를 빈 파일 노출 뒤 status/step reader를 실행하는 결정적2사례로 재현했다. 초기화 전부터 검증까지 기존 private directory의 비차단 shared/exclusive lock으로 직렬화했다. busy는 명시 거절·외부 호출/자동 재시도0이며 현재 권한·CAS·최대1 DELETE·불변 이력/Unknown 비재시도·중앙 회계는 불변이다. crash 중 빈 원문은 삭제/초기화하지 않고 실패를 유지하며, commit 뒤 명시적 재시작은 새 current CAS를 요구한다.
 
 신규7수집/실행/통과·관련12파일 **148수집/148실행/148통과·실패/오류/skip0·actual exit0**·정적4명령 exit0이다. 초기 socket fixture 거절2건과 확장 시험의 오래된 CAS 거절1건은 원문 보존·제품 오류 해결로 가산0이다. 생산1/TEST1만 변경·다른1712source/SQL001..062/uv.lock/보존45/원본11 유지·실제 클러스터/GPU/DB35/예약/정산 변경0이다. 수정 소스 **682파일21532수집만·전수 통과0**이며 관련148/신규7은 합산하지 않는다.

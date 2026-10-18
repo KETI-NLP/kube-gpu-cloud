@@ -2,6 +2,8 @@
 
 ## v0.732 현재 — 결정적 초기화 경쟁·실패/재시작 시험
 
+**추가 LOCAL 산출물:** [구체 절차·검증 범위](../../design/fixed-journal-offline-inputs.md). `/tmp/gp737-local-candidate.YVCxJHMv`의 preflight46998·wheels57143·ARM native32882/캡슐56916·AMD native17691/캡슐35469·CPU82426·독립 audit75157은 모두 actual exit0이다. source1714/보존45·readonly build tools161/upstream1409/의존31·ELF/manifest/RECORD/metadata/payload756·AMD fresh import39/CLI27·CPU RO/비-root/no-network/host mount0·pip check/기존10이미지·캡슐2를 대조했다. 새 native6은 whole payload 변경 때문에 필요했고 원래 ELF를 relabel하지 않았다. 완료 writer/handle은 재실행하지 않는다. 새 pytest0·수정 소스21532수집만·원래 실패1 소급 통과0·실제 rollout/host/GPU/정산0이다. 새v732 공식 rollout allowlist/관련 실패·CAS·재시작 시험은 다음 미완료 계약이다.
+
 [원문·절차](../../design/delete-journal-initialization-v0732.md). `/tmp/gp735-journal-publication.sCt9wi86`의 red는 socket bind 환경 거절2건이며 red-local-socket만 같은 scope 오류2건 재현이다. green2통과 뒤 green-expanded6통과/1 stale-CAS 거절을 보존했고, TEST만 fresh status/CAS에 맞춘 green-verified7통과·related12파일148통과/actual exit0를 JUnit/collection/전후SHA와 대조했다. 양 성공 수는 더하지 않는다. static의 ruff/format/mypy/전체 collection4명령 exit0·수정 소스682파일21532수집만/전수 실행·통과0이다. 실제 DB35/클러스터/GPU0·로컬 fake API/새 `/tmp` SQLite/Unix socket만 사용했다.
 
 원래57080의 봉인 부분18874 call·종료/18873 call 통과/실패1·full7 exit1은 그대로다. 마지막 reader 종료까지 main 고정·이전 소스/관련 통과 가산0이다. 실제 종료 뒤8worker/raw/report/JUnit/source를 감사하고 수정 통합 후 새 고정 전수를 수행한다. crash로 남은 미초기화 journal은 원문 보존·자동 SQL/삭제/재실행하지 않는다. commit 뒤 외부 호출 전 실패의 명시적 재개도 새 status/current CAS가 필요하다.

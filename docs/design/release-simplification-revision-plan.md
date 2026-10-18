@@ -2,6 +2,8 @@
 
 ## v0.732 현재 — 관측된 journal 초기화 경쟁을 최소 보정
 
+**반복을 줄인 필수 준비:** [고정 source의 LOCAL offline 산출물](fixed-journal-offline-inputs.md). 원래 전수를 유지한 채 수정된 payload1파일로 wheel7/ELF6/캡슐2·CPU LOCAL v732를 준비·독립 대조했다. native source가 같아도 whole payload 입력이 달라 실제 새 빌드가 필요했으며, 이후 operator-only 변경은 payload 동등성을 확인해 재사용할 수 있다. 현재는 공식v732 rollout allowlist 미수용·RC/실제 배포 미승격이며 단일 닫힌 계약과 실패/경쟁/재시작 시험을 다음 구현으로 삼는다. 과거 전수 통과·LOCAL help/import·부분 capture를 실제 사용자GPU/물리 반환/정산/전체 제품 수용으로 합치지 않는다. main은 원래 reader 종료까지 고정한다.
+
 [결정적 재현·구현·시험](delete-journal-initialization-v0732.md). 같은 scope 오류2건을 재현하고 기존 private directory의 비차단 초기화 lock만 추가했다. 새 잠금 파일/daemon·sleep/retry·API/SQL/회계·Unknown 경로 변경0이다. 신규7/관련148통과·수정 소스21532수집만이며 원래57080의 실제 실패1을 소급 통과시키지 않는다. main 원래 reader를 그대로 유지한 격리 branch 구현·검토/커밋 후 최종8worker 감사→수정 통합/새 고정 전수·설치물로 이어간다. 미초기화 crash 원문은 그대로 실패/보존하고 자동 복구로 권위를 만들지 않는다. P1 실제 사용자GPU·독립 적격 증거/중앙 비영 정산·다중노드→동일 설치P2/P3/RC와 첫 배포판 종료 조건은 불변이다.
 
 ## v0.731 이력 — 실제 지원 경계를 확인하고 불필요한 OS 작업 제외
