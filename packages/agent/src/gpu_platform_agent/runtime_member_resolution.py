@@ -63,7 +63,8 @@ def _declaration(value, *, identity_pending):
         + (" driver release_sources" if bound == RELEASE_PROFILE else "")
         + (" sandbox_member_fields" if "sandbox_member_fields" in value else "")
         + (" create_member_fields" if "create_member_fields" in value else "")
-        + (" target_driver_observation" if "target_driver_observation" in value else ""),
+        + (" target_driver_observation" if "target_driver_observation" in value else "")
+        + (" gsp_origin_observation" if "gsp_origin_observation" in value else ""),
         # The only optional authoring recipe resolves before writable startup.
         # Full bound execution never accepts this field.
     )
@@ -76,6 +77,9 @@ def _declaration(value, *, identity_pending):
         )
     if not identity_pending:
         contract.selector(value["member_selector"])
+    from gpu_platform_agent.runtime_gsp_origin import opt_in
+
+    opt_in(value)
     shape(value["allocation_plan"], PLAN_FIELDS)
     allocation.resource_plan(value["allocation_plan"])
     rpc = value["rpc"]

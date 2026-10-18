@@ -1,6 +1,10 @@
 # GPT-5.6-Sol High 개발 인계서
 
-## v0.740 현재 — GSP 기존 observation relay 연결
+## v0.741 현재 — 원래 actor·공식 설치 연결
+
+[최신 status](../../design/status.md)와 [남은 필수 티켓](04-remaining-work.md), [원래 actor/설치 계약](../../design/gsp-original-actor-install.md)을 우선한다. 선택 선언은 고정 한 profile만 받고 같은 원래 actor에서 durable Open 후/native Create 전 진단을 설치한다. S1/현재 권한 검사는 호출자에 남기고 FD 작업만 rendezvous로 전달한다. 명시적 읽기·terminal cleanup과 worker restart를 구별하며 NRI/물리/정산 권위는 만들지 않는다. 실제 ARM·독립 전체 증거/사용자GPU/비영 정산·다중노드→동일 설치P2→고정P3/RC가 남고 첫 배포판은 미완료다. 아래 다음 작업 표기는 당시 이력이다.
+
+## v0.740 이력 — GSP 기존 observation relay 연결
 
 현재 구현과 실행 결과는 [status 상단](../../design/status.md), [남은 필수 티켓](04-remaining-work.md), [GSP relay 계약](../../design/gsp-observation-relay.md)을 우선한다. 아래 버전의 다음 작업·전수 대기·현재 표기는 당시 이력이며 반복 지시가 아니다. 원래 인계 기준/원본 문서와 보존 자료는 바꾸지 않는다.
 

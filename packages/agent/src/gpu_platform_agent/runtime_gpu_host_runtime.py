@@ -538,6 +538,7 @@ class OriginalGPUHostRuntime:
             capture = self._prepare_driver_lifecycle(node, issuer)
             issuer.allocate()
             if capture is not None:
+                self._prepare_gsp_origin(capture)
                 capture.retain()
             sources = self.owner.gpu_release_sources
             if sources is not None:
@@ -601,6 +602,39 @@ class OriginalGPUHostRuntime:
             check(capture.trace_pin_port is pin_options["trace_pin_port"])
         capture._current()
         return capture
+
+    def _prepare_gsp_origin(self, capture):
+        """Same official declaration/actor after durable Open, BEFORE Create.
+
+        This only arms prospective diagnostics. Sampling is an explicit typed
+        owner read later, never an eager empty read or repeated state polling.
+        """
+        from gpu_platform_agent.runtime_gsp_origin import OriginalGSPOriginCapture, opt_in
+        from gpu_platform_agent.runtime_target_driver import OriginalTargetDriverLifecycle
+
+        self._local()
+        execution = self.execution
+        check(execution is not None)
+        assert execution is not None
+        execution._local()
+        if not opt_in(execution.value):
+            return None
+        check(type(capture) is OriginalTargetDriverLifecycle and capture.threaded)
+        diagnostic = capture.gsp_origin
+        check(diagnostic is capture.gsp_origin_pin)
+        if diagnostic is None:
+            diagnostic = OriginalGSPOriginCapture(capture)
+            capture.gsp_origin = capture.gsp_origin_pin = (
+                diagnostic  # Retain BEFORE partial install.
+            )
+            diagnostic.start(expected_head=capture.authority.journal.state()["head"])
+        check(
+            type(diagnostic) is OriginalGSPOriginCapture and diagnostic.recorder.capture is capture
+        )
+        check(diagnostic.started and not diagnostic.closed)
+        diagnostic._current()
+        check("end" not in diagnostic.recorder._entry("allocation-request"))
+        return diagnostic
 
     def stop(self, *, timeout=10):
         """Explicit original metadata daemon stop only, no physical GPU return."""

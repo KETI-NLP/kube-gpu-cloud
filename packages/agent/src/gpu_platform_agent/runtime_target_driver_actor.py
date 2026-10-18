@@ -14,6 +14,7 @@ import threading
 from pathlib import Path
 from typing import TYPE_CHECKING
 
+from gpu_platform_agent.gsp_actor_port import FAILED, OPERATIONS, _ActorOrigin, _OriginPort
 from gpu_platform_agent.runtime_rm_cleanup_probe import _context, check
 from gpu_platform_agent.runtime_rm_root_lifecycle_probe import _compiled_profile, _loaded_profile
 from gpu_platform_agent.runtime_target_driver_trace import TargetTrace
@@ -83,6 +84,7 @@ class OriginalTargetTraceActor:
         self.thread_pin = self.thread
         self.attempted = self.failed = self.cleanup_failed = False
         self.traces, self.ports, self.closed = [], [], set()
+        self.origin = self.origin_pin = _ActorOrigin(self)
 
     def indices(self):
         if self.profile == EXPORTED_PROFILE:
@@ -98,6 +100,7 @@ class OriginalTargetTraceActor:
         )
         check(self.thread is self.thread_pin)
         check(self.transport_pin[0] is self.lock and self.transport_pin[1] is self.mailbox)
+        check(self.origin is self.origin_pin)
 
     def start(self):
         self._local()
@@ -187,6 +190,24 @@ class OriginalTargetTraceActor:
                 request = self.mailbox.get()
                 operation, index, done, response, gates, cancelled = request
                 self._local()
+                if operation == "gsp-origin":
+                    selected, payload = index
+
+                    def authorize_origin(gates=gates, cancelled=cancelled):
+                        check(not cancelled.is_set())
+                        current()
+                        answer: list[bool]
+                        event, answer = threading.Event(), []
+                        gates.put((event, answer))
+                        while not event.wait(0.01):
+                            check(not cancelled.is_set())
+                        check(not cancelled.is_set() and answer == [True])
+                        current()
+
+                    response.append(self.origin.dispatch(selected, payload, authorize_origin))
+                    done.set()
+                    request = None
+                    continue
                 if operation in {"describe-pins", "pin-objects"}:
                     from gpu_platform_agent.runtime_target_trace_pins import OriginalTargetTracePins
 
@@ -241,6 +262,8 @@ class OriginalTargetTraceActor:
             if request is not None and request[0] == "close":
                 self.cleanup_failed = True  # An idempotent second close cannot erase uncertainty.
         finally:
+            if self.origin_pin.attempted and self.origin_pin.close() is not True:
+                self.cleanup_failed = True
             for index, trace in reversed(list(enumerate(self.traces))):
                 try:
                     trace.close()
@@ -269,6 +292,21 @@ class OriginalTargetTraceActor:
             (port, declaration),
             before_io,
         )
+
+    def origin_call(self, port, operation, payload=None, *, before_io=None):
+        self._local()
+        check(type(port) is _OriginPort and port is self.origin.port)
+        check(type(operation) is str and operation in OPERATIONS)
+        check(operation in {"links", "close"} or callable(before_io))
+        if self.finished.is_set():
+            self.thread.join()
+            check(operation in {"links", "close"} and self.origin.close_result is not None)
+            result = self.origin.close_result if operation == "close" else self.origin.final
+            check(result is not None)
+            return result
+        result = self._exchange("gsp-origin", (operation, (port, payload)), before_io)
+        check(result is not FAILED)
+        return result
 
     def _exchange(self, operation, index, before_io=None):
         self._local()

@@ -13,10 +13,39 @@ from typing import cast
 from gpu_platform_agent import gsp_allocation_origin as origin
 from gpu_platform_agent.gsp_free_copy_program import _CopyProgram
 from gpu_platform_agent.gsp_raw_projection import project
-from gpu_platform_agent.runtime_rm_cleanup_probe import check
+from gpu_platform_agent.runtime_rm_cleanup_probe import _context, check
+from gpu_platform_agent.runtime_rm_root_lifecycle_probe import _compiled_profile
 from gpu_platform_agent.runtime_uvm_lifecycle_probe import _UVMTrace
 
 SYMBOL = b"os_mem_copy\0"
+
+
+def preflight(*, boot_id, current):
+    """Read-only exact compatibility BEFORE reserve, not verifier/FD authority."""
+    from gpu_platform_agent.runtime_gsp_origin import PROFILE
+
+    original, _, _ = _context(boot_id, current, driver=True)
+    compiled = _compiled_profile(original)
+    resolve_send(original)  # Private address discarded, never output.
+    found = 0
+    with Path("/sys/kernel/tracing/available_filter_functions").open() as stream:
+        for index, line in enumerate(stream):
+            check(index < 2_000_000 and len(line) < 4096)
+            if line.split() == ["os_mem_copy", "[nvidia]"]:
+                found += 1
+    check(found == 1)
+    original()
+    return dict(
+        profile=PROFILE,
+        compiled_profile=compiled,
+        readonly=True,
+        capture_ready=False,
+        ALL_readability_verified=False,
+        original_source_authenticated=False,
+        physical_authority=False,
+        accounting_eligible=False,
+        execution_enabled=False,
+    )
 
 
 def resolve_send(current):

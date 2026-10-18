@@ -1,6 +1,14 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
-## v0.739 현재 — 기존 owned loader 재사용·전체 map 재쓰기 경쟁 제거
+## v0.741 현재 — FD actor 재사용·초기 진단과 상태 polling/복구 분리
+
+[원래 actor/공식 설치](gsp-original-actor-install.md)는 새 worker/source/key/journal/회계기 대신 기존 retained FD 스레드와 rendezvous를 재사용한다. S1/현재 권한을 FD thread로 옮겨 lock을 뒤집지 않고 요청별 current 연결만 유지한다. 같은 선언에서 예약 전 읽기 전용 호환성을 확인하되 필수 ALL/실제 verifier·물리 조건을 낮추지 않는다. durable Open 후/native Create 전 arm하고, 이른 빈 관측을 자동 polling으로 소비하지 않는다.
+
+명시적 원문 읽기와 exact-owner terminal 정리는 다르다. journal/권한 발행 장애도 자기 observing FD 정리를 막지 않으며 기록하지 못한 성공을 만들지 않는다. worker restart는 원래 actor를 재사용하고 전체 owner-loss는 다른 recovery다. 기존 raw/relay·중앙 경로를 유지하며 실제 변경은 아직 없고 현재 cluster 메타데이터 읽기4개 명령만 수행했다. 최종 검증 수는 status를 따르고, 미복사 S1 recovery/실제 ARM·같은 사용자GPU/독립 whole/end/fence/기존 중앙 비영 정산·다중노드→동일 설치P2→고정P3/RC·최신 전수/새 payload 수용이 남는다. 선택 기능/완료 V6·OS·전수 반복/보호 우회/Unknown 해제0·첫 배포판 미완료다.
+
+[검증 원문](../evidence/gsp-original-actor-install-2026-10-19.json): 최종 관련20파일640통과·신규40 포함·실패/오류/skip0·26명령 exit0·원문/source/legacy 감사31b412 exit0이다. 전체697파일22250은 수집만이며 실제 kernel/GPU 수용이나 전수 통과가 아니다. source1741/기존1728불변·8보정·신규5·보존45/원본11/SQL001..062/uv.lock을 유지한다.
+
+## v0.739 이력 — 기존 owned loader 재사용·전체 map 재쓰기 경쟁 제거
 
 [내부 loader/원래 S1 연결](gsp-owned-origin-loader.md)은 새 회계기/source/journal/table 없이 기존 BPF/perf/link/FD cleanup을 사용한다. 관측 중 전체 map을 재초기화하는 경쟁을 없애고, 사전1회 초기화→내구 Ready→고정 control의 한 word CAS로만 arm한다. 기존 End는 그대로 두고 Cleanup을 append하며 실패한 numeric FD를 재시도하지 않는다. scope loss 뒤 End COMMIT까지 실패해도 같은 원래 owner의 새 wrapper가 loss를 지우지 못한다.
 

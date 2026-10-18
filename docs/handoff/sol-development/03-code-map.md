@@ -1,6 +1,16 @@
 # 03 — 코드·시험 수정 위치 지도
 
-## v0.740 현재 — GSP 원문과 기존 관측 전달
+## v0.741 현재 — 원래 actor와 공식 선언/설치
+
+- `gsp_actor_port.py`와 `runtime_target_driver_actor.py`: 고정 typed operation·요청별 rendezvous·같은 actor의 owned FD/실패 격리. S1/authority callback을 FD thread에서 실행하지 않는다.
+- `runtime_gsp_origin.py`와 `runtime_target_driver.py`: threaded 원래 capture·명시적 `retain_gsp_origin`·exact-owner terminal `_dispose`. 기존 local-thread/strict coverage/불변 S1를 유지한다.
+- `runtime_gpu_host_execution.py`, `runtime_member_resolution.py`, `runtime_gpu_host_runtime.py`: 고정 `gsp_origin_observation` 선언·같은 actor 선택·durable Open 후/native Create 전 설치·원래 실패 객체 보존.
+- `gsp_origin_trace.py`와 `scripts/runtime_first_driver_probe.py`: 예약 전 읽기 전용 module/symbol/traceable 대조. 주소를 버리고 필수 ALL 검사를 계속 수행하며 verifier/실제 권위로 승격하지 않는다.
+- 신규 TEST4파일은 actor/서명 S1/공식 시작 순서/사전 호환성·실패/경쟁/재시작·정리를 구분한다. 실제 kernel/pt_regs/GPU 입력은 TEST다.
+
+[상세 계약](../../design/gsp-original-actor-install.md), [최신 실제 결과/다음 작업](../../design/status.md)을 따른다. 실제 ARM/verifier·기존 source 전달·미복사 S1 recovery·전체 allocation/end/fence/중앙 비영 정산은 별도다.
+
+## v0.740 이력 — GSP 원문과 기존 관측 전달
 
 - evidence의 `gsp_observation.py`: 별도 닫힌 진단 schema·내부 서명/범위/원문/prefix 검증. `runtime_gsp_diagnostic.py`의 공유 continuation을 재사용하며 native Begin의 전체 S1 custody 검사를 대체하지 않는다.
 - agent의 `runtime_gsp_observation.py`: 원래 recorder/전체 S1→기존 `ObservationOutbox`로 같은 서명 원문만 복사. key 없는 existing-only outbox 재전송과 기존 archive remote를 그대로 쓴다.

@@ -1,6 +1,16 @@
 # 05 — 개발·시험·빌드·증거 기록 실행 안내
 
-## v0.740 현재 — 기존 observation relay의 고정 소스 로컬 수용
+## v0.741 현재 — 원래 actor·공식 설치의 고정 소스 검증
+
+[계약/잔여](../../design/gsp-original-actor-install.md), [봉인 참조](../../evidence/gsp-original-actor-install-2026-10-19.json). `/tmp/gp752-gsp-actor.XOA04W6C/final` source1741 전후 고정 runner38119는6680ac actual exit0·26명령 모두0이다. **관련20파일640수집/실행/통과·신규40 포함·실패/오류/skip0·warning41**, 전체697파일22250은 collection만이다. Ruff/format13·mypy9·design/원본11/diff0이며 과거 source 전수/이전504·중간33/3통과는 합산하지 않는다. 완료 runner/audit/동일 출력은 재실행하지 않는다.
+
+신규 actor13·실제 signed S1 결합6·공식 선언/순서15·사전 호환성6에 기존 actor/pins/시작/종료·GSP/raw·host/선언·중앙 member-resolution/API·필수 ALL 회귀를 포함했다. 정상 UID·자격 환경 제거·없는 kubeconfig·offline·새 `/tmp` S1/SQLite/TEST ELF/child와 새 `/tmp` PostgreSQL을 사용했다. kernel/cgroup/module/GPU/perf/map/RUN은 TEST다. 초기 stage28통과/3실패는 기존 fixture의 가상 TID와 실제 thread.native_id 혼동으로 TEST만 보정했고 보정 뒤3통과도 최종 source 수에 별도 가산하지 않는다. 초기 closure/optional 타입 정적 오류와 source 검토에서 발견한 설치-request rendezvous 보관 문제도 최종 전에 보정했다. 실행하지 않은 red를 실행한 실패로 꾸미지 않는다.
+
+`audit-result.json`의31b412 actual exit0은 JUnit 고유 ID/원문114참조/source1741·이전1728불변/8보정/신규5·보존45·원본11을 대조했다. 고정6548c29 기본 actor의 정상/state/current/부분 start/close5조건에서 event/결과/정리 상태가 정확히 같고, 두 scope의 GSP entry/return/arm/초기 map이 바이트 단위로 같았다. fake kernel/default mailbox·CPU bytecode 대조이지 actual ARM/GPU 수용이 아니다.
+
+실제 작업은 metadata/SSAR 읽기4개 명령만 수행·namespace/node/Spark boot/helper UID 일치·Ready3/exec yes다. 원문은 `current-environment.json`의 제한 metadata/tool chunk 전사이며 HTTP 요청 수/원자 allocation snapshot을 주장하지 않는다. 실제 exec/전달/host/hook/RPC 메모리/GPU/DB35/정산/Unknown/source 변경0이다. 다음은 미복사 기존 S1의 읽기 전용 owner-loss recovery와 새 payload/실제 ARM·source relay 적격화→실제P1·동일 설치P2·고정P3/RC다. 완료 V6/OS/전수 반복0·첫 배포판 미완료다.
+
+## v0.740 이력 — 기존 observation relay의 고정 소스 로컬 수용
 
 [절차/계약/잔여](../../design/gsp-observation-relay.md), [봉인 참조](../../evidence/gsp-observation-relay-2026-10-19.json). `/tmp/gp751-gsp-relay.zgoR0JCl/final`의 source1736 전후를 고정한 runner68726은d9c7ea actual exit0·21명령 모두0이다. **관련15파일504수집/실행/통과·신규96 포함·실패/오류/skip0·warning31**, 전체693파일22210은 collection만이다. Ruff/format8·mypy5·design/원본11/diff0이며 기존 전수·이전797·중간 통과를 합산하지 않는다. 완료 runner/audit/동일 출력은 재실행하지 않는다.
 

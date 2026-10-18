@@ -1,6 +1,14 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
-## v0.740 현재 — 기존 relay의 로컬 구현 완료·다음 공식actor/실제 설치 적격화
+## v0.741 현재 — 원래 actor/공식 설치 구현·다음 미복사 recovery와 실제ARM
+
+[계약/구현/시험/잔여](../../design/gsp-original-actor-install.md), [원문](../../evidence/gsp-original-actor-install-2026-10-19.json). 고정 공식 선언·예약 전 읽기 전용 호환성·기존 필수 ALL·원래 Open 후/native Create 전 GSP 설치·동일 actor의 명시적 읽기·terminal 정리를 연결했다. S1/권한은 대기 호출자에 남기고 요청별 rendezvous를 사용한다. **관련20파일640통과·신규40 포함·실패/오류/skip0·26명령 exit0**·전체697파일22250수집만이다. source1741/이전1728불변·8보정·신규5/보존45/원본11/SQL001..062/uv.lock·raw114/기본 actor5조건·두 scope bytecode/map 동등성 감사31b412 exit0이다. 초기/중간 실패·통과는 별도 보존·가산0이다.
+
+다음 **P1-O3/R2**는 owner-loss 전에 outbox로 복사하지 못한 기존 signed bootstrap/S1의 읽기 전용 recovery다. native key나 sensor를 재구성하지 않는다. 새 고정 코드의 실제 ARM verifier/full context/x19/LR·CPU/worker/link/miss/FD·기존 observer/source 전달은 현재 환경/권한/workload·OS-copy/cgroup/112byte/control RUN 영향과 승인 범위를 대조한 뒤 적격화한다. 메타데이터 조회4개 명령에서 같은 namespace/노드/Spark boot/helper·Ready3/exec SSAR yes를 확인했지만 loaded module·GPU/물리/정산 수용은 아니다.
+
+같은 사용자GPU/LWS·독립 whole allocation/end/fence/host FD-VMA·기존 중앙 **비영** usage/release/원장/Credit·지원 다중노드→동일 설치P2→고정P3/RC·안정 source 전수/새 payload/같은 설치 수용이 남는다. 실제 host/hook/GPU/DB35/제품 정산/Unknown/source 변경0·제품718/Unknown180/source196/oldGap 본체 새 해제0다. source 진단 전송·복사/ACK/cleanup을 독립 native 키 인증·성공/generation/physical로 바꾸지 않는다. 첫 배포판 미완료·완료 V6/OS/전수 반복·선택 기능·보호 우회0이다.
+
+## v0.740 이력 — 기존 relay의 로컬 구현 완료·다음 공식actor/실제 설치 적격화
 
 [계약/구현/시험/잔여](../../design/gsp-observation-relay.md), [원문](../../evidence/gsp-observation-relay-2026-10-19.json). 기존 source/key/outbox/raw/receipt/archive/headACK를 재사용해 원래 signed S1 진단의 중앙 전달·응답 유실/정확 재전송·키 없는 outbox 재시작·archive 검증·혼용/순서 거절·회계 불변성을 구현/검증했다. **관련15파일504통과·신규96 포함·실패/오류/skip0·21명령 exit0**, 전체693파일22210은 수집만이다. source1736/이전1728불변·3보정·신규5/보존45/원본11/SQL001..062/uv.lock·native 재생60조건 동등성·raw88참조 감사0e4571 exit0다. 초기 실패/중간/이전 통과 가산0이다.
 

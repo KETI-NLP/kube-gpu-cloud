@@ -402,7 +402,8 @@ def inputs(value):
             "profile binding allocation_plan start_before source permission kubernetes native sandbox gpu network caller rpc protected_majors"
             + (" infrastructure" if infrastructure else "")
             + (" driver release_sources" if releases else "")
-            + (" target_driver_observation" if "target_driver_observation" in value else ""),
+            + (" target_driver_observation" if "target_driver_observation" in value else "")
+            + (" gsp_origin_observation" if "gsp_origin_observation" in value else ""),
             # Driver and source identities are trusted startup inputs, never RPC facts.
         )
         check(value["profile"] in {PROFILE, INFRASTRUCTURE_PROFILE, RELEASE_PROFILE})
@@ -413,6 +414,9 @@ def inputs(value):
                 type(value["target_driver_observation"]) is str
                 and value["target_driver_observation"] in TARGET_DRIVERS
             )
+        from gpu_platform_agent.runtime_gsp_origin import opt_in
+
+        opt_in(value)
         binding = WorkloadBinding.model_validate(value["binding"])
         plan = allocation.intent_plan(value["allocation_plan"])
         check(

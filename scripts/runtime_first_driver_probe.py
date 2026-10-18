@@ -67,6 +67,13 @@ def probe_execution(execution, expected_scope, current):
     declaration(declared)
     check(declared["scope"] == expected_scope and callable(current))
     capture = None
+    diagnostic = None
+    from gpu_platform_agent.runtime_gsp_origin import opt_in
+
+    if opt_in(execution):
+        from gpu_platform_agent.gsp_origin_trace import preflight as gsp_preflight
+
+        diagnostic = gsp_preflight(boot_id=expected_scope["boot_id"], current=current)
     if "target_driver_observation" in execution:
         from gpu_platform_agent.runtime_target_driver_preflight import preflight
 
@@ -79,6 +86,9 @@ def probe_execution(execution, expected_scope, current):
     if capture is not None:
         check(current() is None)
         result["target_driver_preflight"] = capture
+    if diagnostic is not None:
+        check(current() is None)
+        result["gsp_origin_preflight"] = diagnostic
     return result
 
 

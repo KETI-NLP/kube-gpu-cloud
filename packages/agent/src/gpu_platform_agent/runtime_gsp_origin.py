@@ -13,12 +13,30 @@ from uuid import uuid4
 
 from gpu_platform_evidence import runtime_gsp_diagnostic as contract
 
+from gpu_platform_agent.gsp_actor_port import _OriginPort
 from gpu_platform_agent.gsp_origin_trace import _OriginTrace, resolve_send
 from gpu_platform_agent.runtime_gsp_raw import GSPRawStale, OriginalGSPRawJournal, check, closed
 from gpu_platform_agent.runtime_rm_cleanup_probe import _context
 from gpu_platform_agent.runtime_rm_root_lifecycle_probe import _compiled_profile
 
 MODE = "allocation-request"
+PROFILE = "runtime-original-gsp-allocation-origin/v1"
+
+
+def opt_in(value):
+    """Closed installation option, not an RPC provider or an authority bit."""
+    if "gsp_origin_observation" not in value:
+        return False
+    from gpu_platform_evidence.runtime_target_driver import PROFILES
+
+    check(
+        type(value["gsp_origin_observation"]) is str and value["gsp_origin_observation"] == PROFILE
+    )
+    check(
+        type(value.get("target_driver_observation")) is str
+        and value["target_driver_observation"] in PROFILES
+    )
+    return True
 
 
 class OriginalGSPOriginCapture:
@@ -26,6 +44,17 @@ class OriginalGSPOriginCapture:
     def __init__(self, capture):
         self.recorder = OriginalGSPRawJournal(capture)  # Exact original PID BEFORE locks.
         self.owner = (os.getpid(), threading.get_native_id())
+        self.threaded = self.threaded_pin = capture.threaded
+        check(type(self.threaded) is bool)
+        self.actor = self.actor_pin = None
+        if self.threaded:
+            from gpu_platform_agent.runtime_target_driver_actor import OriginalTargetTraceActor
+
+            check(
+                type(capture.actor) is OriginalTargetTraceActor
+                and capture.actor is capture.actor_pin
+            )
+            self.actor = self.actor_pin = capture.actor
         self.started = self.closed = False
         self.trace = None
         self.close_result = None
@@ -35,8 +64,12 @@ class OriginalGSPOriginCapture:
         return "OriginalGSPOriginCapture(<no source/physical/accounting authority>)"
 
     def _owned(self):
-        check(self.owner == (os.getpid(), threading.get_native_id()))
+        check(self.owner[0] == os.getpid() and self.threaded is self.threaded_pin)
+        check(self.threaded or self.owner[1] == threading.get_native_id())
         check(type(self.recorder) is OriginalGSPRawJournal)
+        check(self.actor is self.actor_pin)
+        if self.threaded:
+            check(self.recorder.capture.actor is self.actor)
 
     def _current(self):
         self._owned()
@@ -52,20 +85,33 @@ class OriginalGSPOriginCapture:
             r._cas(expected_head)
             # Read-only exact ARM/root/PIDns/module/hash/symbol checks BEFORE
             # consuming Begin or creating FDs. Addresses never leave Scope.
-            original, _, _ = _context(
-                r.journal.binding["boot_id"], self._current, driver=True, thread_bound=True
-            )
-            _compiled_profile(original)
-            send = resolve_send(original)
+            if self.threaded:
+                assert self.actor is not None
+                port = self.actor.origin.port
+                send = port.prepare(self._current)
+                original = None
+            else:
+                original, _, _ = _context(
+                    r.journal.binding["boot_id"], self._current, driver=True, thread_bound=True
+                )
+                _compiled_profile(original)
+                send = resolve_send(original)
             self.started = True  # No second attach after any uncertain install.
             try:
                 r.begin(MODE, str(uuid4()), expected_head=expected_head)
                 scope = r.origin_scope(send)
-                self.trace = _OriginTrace(original, scope)
-                self.trace.__enter__()  # Both links live, private map STILL disarmed.
+                if self.threaded:
+                    self.trace = port
+                    port.install(scope, self._current)
+                else:
+                    self.trace = _OriginTrace(original, scope)
+                    self.trace.__enter__()  # Both links live, private map STILL disarmed.
                 r.ready(MODE, self.trace.baseline_coverage, expected_head=r.journal.state()["head"])
                 self._current()
-                self.trace.arm()  # ONE atomic word transition only AFTER durable Ready.
+                if self.threaded:
+                    port.arm(self._current)
+                else:
+                    self.trace.arm()  # ONE atomic word transition only AFTER durable Ready.
                 self._current()
             except BaseException:
                 self._finish("Gap")
@@ -77,13 +123,19 @@ class OriginalGSPOriginCapture:
         self._owned()
         r = self.recorder
         with r.owner.metadata:
-            check(self.started and not self.closed and type(self.trace) is _OriginTrace)
+            check(
+                self.started and not self.closed and type(self.trace) in {_OriginTrace, _OriginPort}
+            )
             leased = False
             try:
                 with r.authority.lease(r.target, "state"):
                     leased = True
                     return r.retain(
-                        MODE, cast(_OriginTrace, self.trace).sample, expected_head=expected_head
+                        MODE,
+                        (lambda: cast(_OriginPort, self.trace).sample(self._current))
+                        if self.threaded
+                        else cast(_OriginTrace, self.trace).sample,
+                        expected_head=expected_head,
                     )
             except GSPRawStale:
                 raise  # A stale reader cannot stop someone else's live capture.
@@ -183,3 +235,16 @@ class OriginalGSPOriginCapture:
                     entry = state.get("gsp_diagnostics", {}).get(MODE)
                     check(entry is not None and "raw" in entry)
             return self._finish(reason)
+
+    @closed
+    def _dispose(self):
+        """Exact owner's terminal metadata cleanup, NEVER a Planned/GPU end.
+
+        Unlike the explicit reader CAS this cannot be selected by a stale RPC.
+        Receipt admission failure must not strand this owner's observing FDs.
+        """
+        self._owned()
+        r = self.recorder
+        with r.owner.metadata, r.authority.mutex:
+            check(r.pin == r._policy())
+            return self._finish("Gap")

@@ -49,6 +49,7 @@ class OriginalTargetDriverLifecycle:
     def __init__(self, node, *, threaded=False, profile=contract.PROFILE, trace_pin_port=None):
         self.traces, self.closed, self.failed = [], False, False
         self.actor = None
+        self.gsp_origin = self.gsp_origin_pin = None
         self.trace_pin_port = self.trace_pin_port_pin = trace_pin_port
         self.retained_pins = None
         check(type(threaded) is bool)
@@ -380,6 +381,7 @@ class OriginalTargetDriverLifecycle:
         check(self.threaded is self.threaded_pin)
         check(self.profile == self.profile_pin)
         check(self.trace_pin_port is self.trace_pin_port_pin)
+        check(self.gsp_origin is self.gsp_origin_pin)
         if hasattr(self, "actor_pin"):
             check(self.actor is self.actor_pin)
         if hasattr(self, "capture_pin"):
@@ -657,12 +659,28 @@ class OriginalTargetDriverLifecycle:
                 and r["capture_sha256"] == digest(json.loads(self.capture))
             ]
 
+    def retain_gsp_origin(self, *, expected_head):
+        """Explicit same-owner diagnostic read; not periodic state or GPU proof."""
+        from gpu_platform_agent.runtime_gsp_origin import OriginalGSPOriginCapture
+
+        check(os.getpid() == self.pid and self.gsp_origin is self.gsp_origin_pin)
+        check(type(self.gsp_origin) is OriginalGSPOriginCapture)
+        assert self.gsp_origin is not None
+        check(self.gsp_origin.recorder.capture is self)
+        return self.gsp_origin.retain(expected_head=expected_head)
+
     def close(self):
         check(os.getpid() == self.pid)
         check(self.threaded is self.threaded_pin)
         check(self.threaded or threading.get_native_id() == self.pid)
         self.closed = True
         failed = False
+        if self.gsp_origin is not None:
+            try:
+                check(self.gsp_origin is self.gsp_origin_pin)
+                self.gsp_origin._dispose()  # Local original FDs BEFORE signing admission.
+            except Exception:
+                failed = True
         if self.retained_pins is not None:
             try:
                 self.retained_pins.close()  # Candidate FDs only; originals/Unknown pins stay.

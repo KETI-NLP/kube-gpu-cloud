@@ -1,4 +1,14 @@
-# v0.740 현재 — GSP 기존 relay/headACK/archive 연결·관련504통과
+# v0.741 현재 — GSP 원래 actor/공식 설치 연결·관련640통과
+
+[계약·구현·실패/경쟁/재시작·잔여](gsp-original-actor-install.md), [검증 원문](../evidence/gsp-original-actor-install-2026-10-19.json). 기존 한 FD actor와 rendezvous를 재사용해 S1/현재 권한은 원래 호출자에 남기고 GSP 설치·arm·명시적 sample·정리를 연결했다. 공식 pending/독립/complete 선언은 고정 한 opt-in만 받으며 예약 전 읽기 전용 호환성→필수 ALL→원래 Open 후/native Create 전 prospective 설치를 따른다. 이른 빈 관측을 state polling으로 소비하지 않는다. worker 변경은 같은 actor를 유지하고 terminal owner cleanup은 journal/서명 admission 장애보다 자기 FD 정리를 먼저 한다. 새 source/key/table/journal/회계기와 physical 권위는 없다.
+
+최종 **20파일640수집/실행/통과·신규40 포함·실패/오류/skip0·warning41·26명령 actual exit0**다. 전체 **697파일22250수집만·최신 전수 실행0**이다. source1741 전후SHA·이전1728불변/8보정·신규5·raw114참조/JUnit/원본11/보존45/SQL001..062/uv.lock·기본 actor5조건 결과/정리와 두 scope의 entry/return/arm/초기 map 동등성을 audit31b412 exit0으로 대조했다. 초기33·stage28통과/3 TEST 실패·보정 뒤3통과와 정적 오류는 보존·최종 가산0이다. TEST의 가상 TID를 실제 thread.native_id와 구분해 보정했으며 소유권 검사를 완화하지 않았다.
+
+실제 클러스터는 읽기 전용 **4개 명령**만 수행했다. namespace/노드/Spark boot/helper UID·restart2가 이전 대상과 같고 Ready3·exec SSAR yes다. driver label/allocatable은 loaded module·idle·반환 증명이 아니다. 실제 exec/전달/host/hook/RPC 메모리/GPU/DB35/source/Unknown/제품 정산 변경0이며 제품718/Unknown180/source196/oldGap 본체 새 조회/해제0다. kernel/GPU 입력은 TEST·S1/SQLite/crypto/threads 및 새 `/tmp` PostgreSQL API 회귀는 실제 로컬이다. 공식 코드 연결을 실제 ARM/설치물/사용자GPU 수용으로 표시하지 않으며 첫 배포판은 미완료다.
+
+다음 **P1-O3/R2**는 전체 owner-loss 전 outbox에 복사하지 못한 기존 signed bootstrap/S1의 읽기 전용 recovery와 새 고정 코드의 실제 ARM verifier/full pt_regs/x19/LR·CPU/worker/link/miss/FD·기존 source 전달 적격화다. 실제 직전 현재 workload/환경·권한과 OS-copy/cgroup/112byte/control RUN 추가 영향을 승인 범위에 대조한다. 이어 같은 사용자GPU/LWS·독립 whole allocation/end/fence/host FD-VMA·기존 중앙 **비영** 정산·지원 다중노드→동일 설치P2→고정P3/RC·안정 source 전수/새 payload/같은 설치 수용이 남는다. 완료 V6/OS/과거 전수 반복·보호 우회·Unknown/source 우회·선택 기능0이다.
+
+# v0.740 이력 — GSP 기존 relay/headACK/archive 연결·관련504통과
 
 [계약·구현·실패/재시작·잔여](gsp-observation-relay.md), [검증 원문](../evidence/gsp-observation-relay-2026-10-19.json). 원래 S1의 커밋된 진단 record를 기존 observer source/key·outbox·중앙 raw/receipt/archive/headACK에 연결했다. 별도 닫힌 진단 schema이며 NRI callback을 꾸미지 않는다. 동일 session의 schema 혼용·순서/서명/범위 변조는 거절/불변 Conflict로 보존하고, native 키의 독립 인증·전체 S1 전달·physical/정산 권위는 false다. 원래 journal→중앙 API의 같은 bytes·COMMIT 응답 유실·키 없는 outbox 재열기/lookup-before-retry·archive 회독/Hot과 Verified 구분·철회·사용자 LWS readiness 오용 거절·기존 비영 Credit/원장/예약 불변성을 확인했다.
 
