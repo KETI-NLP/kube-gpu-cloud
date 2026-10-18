@@ -1,4 +1,14 @@
-# v0.751 현재 — 원래 actor 종료 경쟁·S1 정리 결과 보정·관련274통과
+# v0.752 현재 — 실제 GSP/V6 opt-in 호환 확인·추가 capture 승인 대기
+
+[실제 결과/승인 범위/잔여](gsp-v6-readonly-actual-preflight.md), [봉인 증거](../evidence/gsp-v6-readonly-actual-preflight-2026-10-19.json). v749의 driver-only 호출과 구분해 같은 실제 Spark/helper/boot/module에서 공식 GSP/V6 opt-in preflight를 단회 실행했다. **GSP→V6 readonly enter/return 통과→기존 ALL status2 거절** 순서를 실제 확인했다. current36/부모FD/profiler 복원·generic 오류0·actor 생성0이며 wrapper exit0은 거절 진단 수집 성공이다. capture Ready/원래 source/S1/전체 end/fence/사용자LWS/정산 권위는 false다.
+
+실제 사용 모듈8은 현재 source와 같지만 설치 payload770의 actor1파일은 v751 보정 전 bytes다. 차이와 호출0을 확인했고 최신 whole payload 배포로 표시하지 않았다. 새 hook/BPF map/RUN/권한/OS/driver/host설치/GPU application/S1/source/중앙 예약/DB35/제품 Unknown·정산 접근·변경0·Kubernetes11/11exit0·raw40/audit2d11fd exit0·source1751/SQL001..062/uv.lock/보존45/원본11 불변이다. 이번 새pytest/전체수집/전수0·이전274/22438가산0이다.
+
+**다음 실제 capture는 승인 대기:** 같은 Spark/helper의 global os_mem_copy entry/return2개·328byte private map·최대8관측FD·단회 arm RUN·선택 요청 prefix112byte의 진입/반환 관찰(최대224byte)은 완료 V6 추가4hook과 다른 영향이다. v750/v751/v752 연속 세 작업에서 같은 미확정 범위를 재대조했고, 독립 IPC/actor 보정/이번 실제 readonly를 완료했다. 새 admin config/OS가 필요한 것이 아니며 추가 수집을 기존4hook 승인으로 실행하지 않는다. 남은 필수 실제 수용을 합성으로 대체하지 않는다.
+
+승인 후에도 **P1-O3/R2** 원래 source/S1/module 실제capture/현재성/CPU·worker/link·miss/철회·FD/기존 raw/headACK/archive와 exact580의 적격 전체 inventory/독립 allocation/end/fence/FD-VMA, 같은 사용자GPU/LWS·기존 중앙 **비영** 정산/지원 다중노드→동일 설치P2→고정P3/RC·안정 source 전수/달라진 payload/같은 설치 수용이 남는다. Unknown/oldGap·중앙 경로/권한/CAS 보존·ALL 삭제/fallback/선택 기능0·첫 배포판 미완료다.
+
+# v0.751 이력 — 원래 actor 종료 경쟁·S1 정리 결과 보정·관련274통과
 
 [재현/구현/잔여](actor-terminal-cleanup-handoff.md), [봉인 기록](../evidence/actor-terminal-cleanup-handoff-2026-10-19.json). 원래 actor가 worker의 사전 검사와 mailbox mutex 사이에 종료하거나 마지막 trace 응답 뒤 finally 정리 중이면, 성공한 자기 FD 정리를 실패로 전달하고 S1 Planned를 Gap/cleanup false로 바꾸는 경쟁을 재현했다. 같은 mutex 안에서 원래 thread의 실제 terminal을 기다린 뒤 기존 links/close 결과만 인계한다. 새 요청/FD/스레드·source/epoch/회계기0·failed cleanup은 false 유지·reinstall/rearm/sample 거절이며 `_run`/live mailbox/나머지9메서드 AST는 같다. Planned는 관측 종료이지 native/GPU 반환·fence·정산이 아니다.
 

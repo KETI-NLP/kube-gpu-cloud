@@ -1,6 +1,12 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
-## v0.751 현재 — 새 복구기 없이 원래 terminal 결과의 경쟁만 보정
+## v0.752 현재 — 미수용 opt-in만 실제 확인·남은 capture 영향은 구분
+
+[공식 GSP/V6 readonly 실제 검증](gsp-v6-readonly-actual-preflight.md)·[봉인 원문](../evidence/gsp-v6-readonly-actual-preflight-2026-10-19.json). 앞선 driver-only actual과 구분해 미검증 opt-in만 단회 확인했다. GSP/V6 호환은 통과했지만 기존 ALL2 거절·Ready/source/물리 권위 false는 그대로다. 현재와 같은8모듈을 사용하고 actor1의 설치/current 차이와 생성0을 명시해 불필요한 whole rebuild·설치를 하지 않았다. 새 생산/TEST/pytest/전수0·기존274/22438가산0이다.
+
+독립 IPC/actor 보정/이번 readonly는 완료했다. 다음 실제 OS-copy2global hook/328byte/최대8FD/단회 RUN/선택 prefix112byte 전후 수집은 기존4hook과 다른 영향으로, 세 연속 작업에서 미확정 승인 범위를 재대조했다. 새 admin config/OS·더 많은 합성으로 실제 수용을 대신하지 않고 필요한 추가 영향만 확인받는다. Unknown/oldGap·권한/CAS·기존 중앙 회계·ALL gate는 낮추지 않는다. 원래 source 실제capture/전체 독립 증거·사용자GPU/LWS/비영 정산/다중노드→동일 설치P2→고정P3/RC·안정 source 전수/달라진 payload/같은 설치 수용이라는 종료 범위를 유지하며 첫 배포판 미완료다.
+
+## v0.751 이력 — 새 복구기 없이 원래 terminal 결과의 경쟁만 보정
 
 [원래 actor/S1 인계](actor-terminal-cleanup-handoff.md)·[봉인 기록](../evidence/actor-terminal-cleanup-handoff-2026-10-19.json): 종료된 actor를 재기동하거나 관측을 재시도하는 대신, 같은 mutex/원래 thread의 실제 종료 뒤 확정된 links/close만 반환한다. 마지막 trace 응답과 finally 완료를 구분해 처리되지 않을 mailbox 요청을 남기지 않는다. failed cleanup을 true로 바꾸거나 기존 Gap/Unknown을 지우지 않으며 Planned 관측 종료를 GPU 반환으로 확대하지 않는다. FD-thread/live mailbox·원래 source/권한/CAS/회계 경로는 같다.
 

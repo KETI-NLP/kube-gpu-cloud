@@ -1,6 +1,14 @@
 # 05 — 개발·시험·빌드·증거 기록 실행 안내
 
-## v0.751 현재 — 원래 actor terminal 경쟁의 red/green·고정 source 회귀
+## v0.752 현재 — 실제 GSP/V6 opt-in readonly와 후속 ALL 거절
+
+[실제 범위/다음](../../design/gsp-v6-readonly-actual-preflight.md), [봉인 기록](../../evidence/gsp-v6-readonly-actual-preflight-2026-10-19.json). private `/tmp/gp763-gsp-preflight.lXTrpZBY`를 보존한다. 4708/42f7ed exit0으로 같은 cluster/namespace/node/helper UID·boot·root·module/capability를 확인했다. v749의 driver-only 호출을 재실행하지 않고, 30749/7f7216 exit0에서 공식 GSP/V6 opt-in을 단회 실행했다. exact 두 함수 call/return을 parent profiler로 관찰했고 GSP→V6 readonly 통과→ALL status2 거절·current36/FD/profiler 복원·actor 생성0을 확인했다. wrapper0은 거절 진단 수집 성공이며 Ready/물리/정산 수용이 아니다.
+
+632774 exit0의 사후 환경이 동일하며 Kubernetes11명령 모두0이다. audit2d11fd exit0·raw40/source1751·모듈8 current SHA/actor1설치 차이·SQL001..062/uv.lock·보존45/원본11을 대조했다. 초기 로컬 read의 없는 glob/rg 결과 없음 exit1은 실제시험/11명령에 가산하지 않는다. 이번 새pytest/전체재수집/전수0·이전274통과/22438수집 가산0·whole latest payload 배포0·실제 새 hook/BPF map/RUN/GPU application/host/DB35/source/Unknown/정산 변경0이다.
+
+읽기 호환은 완료로 반복하지 않는다. 다음 실제 os_mem_copy2global hook/328byte/최대8FD/단회 arm RUN/선택112byte 진입·반환(최대224byte)은 기존 V64hook과 다른 미확정 승인 범위다. 답변을 가정하지 않으며 원래 source 실제capture·raw/headACK/archive/전체 독립 end/fence·사용자GPU/비영 정산/다중노드→P2→P3/RC·안정 source 전수/달라진 payload/같은 설치 수용이 남는다.
+
+## v0.751 이력 — 원래 actor terminal 경쟁의 red/green·고정 source 회귀
 
 [계약/다음](../../design/actor-terminal-cleanup-handoff.md), [봉인 원문](../../evidence/actor-terminal-cleanup-handoff-2026-10-19.json). private `/tmp/gp762-terminal-cleanup.EFf639gD`를 보존한다. 75553/47ef81 exit1은6실패/teardown1(JUnit event7·고유ID6), 89889/8a9967 exit0은 같은6건1차green이다. 10149/f614a7 exit1의 finally 진행 구간은2실패/2통과였고, 모든 원래 trace close 뒤에도 실제 thread 종료를 기다리도록 최종 보정했다. 실패/중간 통과는 최종에 가산하지 않는다.
 

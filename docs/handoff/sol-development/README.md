@@ -1,6 +1,10 @@
 # GPT-5.6-Sol High 개발 인계서
 
-## v0.751 현재 — 원래 actor/S1 정리 인계 경쟁 보정
+## v0.752 현재 — 실제 GSP/V6 readonly 수용·추가 capture 승인 대기
+
+[최신 status](../../design/status.md)·[필수 잔여](04-remaining-work.md)·[실제 opt-in 결과/범위](../../design/gsp-v6-readonly-actual-preflight.md)를 우선한다. 공식 GSP/V6 readonly를 실제 같은 Spark에서 통과한 뒤 기존 ALL status2 거절을 확인했다. current36/FD/profiler 복원·actor 생성0·모듈8 current SHA/설치 actor1차이 명시·whole 배포0·새pytest/수집/전수0·이전274/22438가산0이다. 다음 os_mem_copy2global hook/328byte/최대8FD/단회 RUN/선택112byte 진입·반환은 기존 V64hook과 다른 미확정 승인 범위다. 독립 IPC/actor 보정/readonly는 완료했고 추가 수집은 답변을 가정하지 않는다. 원래 source 실제capture·독립 전체 증거→사용자GPU/LWS/비영 정산/다중노드→동일 설치P2→고정P3/RC·최종 전수/달라진 payload/같은 설치 수용은 남는다. 첫 배포판 미완료다.
+
+## v0.751 이력 — 원래 actor/S1 정리 인계 경쟁 보정
 
 [최신 status](../../design/status.md)·[필수 잔여](04-remaining-work.md)·[실제 로컬 재현/보정](../../design/actor-terminal-cleanup-handoff.md)을 우선한다. 같은 원래 actor의 동시 종료가 S1에 불필요한 Gap/cleanup false를 남기는 경쟁을 재현하고, 같은 mutex/실제 thread 종료 뒤 기존 결과만 전달하도록 고쳤다. failed cleanup/권한/재arm 거절·기존 Gap은 그대로다. 신규16 포함 관련274통과·전체22438수집만·생산1/TEST2보정·실제 cluster/host/hook/GPU/DB35/제품 정산 접근0이다. 다음 원래 source 실제capture/독립 전체 증거→사용자GPU/LWS/비영 정산/다중노드→동일 설치P2→고정P3/RC·안정 source 전수/달라진 payload/같은 설치 수용이다. 완료 V6/OS 반복/선택 기능0·첫 배포판 미완료다.
 

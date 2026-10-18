@@ -1,6 +1,14 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
-## v0.751 현재 — 원래 actor/S1 terminal 인계 보정·실제 P1 잔여
+## v0.752 현재 — 실제 opt-in preflight 수용·추가 source capture 승인 대기
+
+[실제 순서/범위](../../design/gsp-v6-readonly-actual-preflight.md), [봉인 기록](../../evidence/gsp-v6-readonly-actual-preflight-2026-10-19.json). 같은 Spark/helper/boot/module의 공식 opt-in에서 GSP/V6 readonly 호환을 통과하고 그 뒤 기존 ALL status2 거절을 확인했다. v749 driver-only 검증과 다르며, capture Ready/원래 source/S1·전체 반환/fence·사용자LWS/정산 수용은 아니다. 모듈8은 current SHA가 같고 actor1파일은 이전 설치 bytes로 생성0/whole 배포0임을 명시했다. current36/parent FD/profiler 복원·Kubernetes11성공·생산/TEST 수정0·새pytest/수집/전수0·이전274/22438가산0이다.
+
+**승인 대기인 다음 실제 P1-O3/R2:** 같은 Spark/helper의 os_mem_copy2global hook·private328byte map·최대8FD·단회 arm RUN·선택 prefix112byte 진입/반환(최대224byte). params[]/다른 사용자 원문·Unknown/예약/Credit/호출 slot 변경0, 새 보호 우회/권한/driver 변경0이다. v750/v751/v752 세 작업에서 같은 범위를 대조했고 독립 로컬 구현/실제 IPC/readonly는 완료했다. 별도 답변 없이 기존 V64hook 승인으로 진행하지 않는다. 필요한 것은 추가 관측 영향 범위 확인이지 새 admin config/OS 작업이 아니다.
+
+그 뒤 원래 source/S1/module 실제capture·현재성/CPU/worker/link/miss/철회·raw/headACK/archive와 exact580 적격 전체 inventory/독립 allocation/end/fence/FD-VMA·같은 사용자GPU/LWS·기존 중앙 **비영** 정산/다중노드→동일 설치P2→고정P3/RC·안정 source 전수/달라진 payload/같은 설치 수용이다. schema062/SQL001..062/uv.lock/보존45/원본11·DB35/제품 source/Unknown/oldGap·현재 권한/CAS·중앙 회계 경계를 유지하며 선택 기능·완료 V6/OS 반복·ALL 삭제/fallback0·첫 배포판 미완료다.
+
+## v0.751 이력 — 원래 actor/S1 terminal 인계 보정·실제 P1 잔여
 
 [재현/실패/보정](../../design/actor-terminal-cleanup-handoff.md), [봉인 기록](../../evidence/actor-terminal-cleanup-handoff-2026-10-19.json). mutex 전 종료와 finally 진행 중의 같은 actor 경쟁을 실제 로컬 thread로 재현했다. 같은 원래 thread를 join해 terminal을 확인한 뒤 기존 links/close만 인계하며 새 mailbox·스레드·FD 재시도0·불확실 정리 false/재설치·재arm·재독 거절을 유지한다. S1의 불필요한 Planned→Gap/cleanup false를 고쳤지만 기존 Gap/Unknown 이력을 소급 변경하거나 물리 권위를 만들지 않았다.
 

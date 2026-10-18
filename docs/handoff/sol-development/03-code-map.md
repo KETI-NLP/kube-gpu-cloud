@@ -1,6 +1,12 @@
 # 03 — 코드·시험 수정 위치 지도
 
-## v0.751 현재 — 원래 actor terminal cleanup handoff
+## v0.752 현재 — 공식 GSP/V6 readonly 실제 경로
+
+- [실제 opt-in/잔여](../../design/gsp-v6-readonly-actual-preflight.md)·[봉인 증거](../../evidence/gsp-v6-readonly-actual-preflight-2026-10-19.json): 생산/TEST source1751은 불변·새pytest0이다.
+- `scripts/runtime_first_driver_probe.py::probe_execution`: 실제 GSP/V6 옵션을 함께 전달해 GSP readonly→V6 readonly→필수 ALL2 거절을 확인했다. production 함수/반환을 대체하지 않고 parent profiler에서 exact 두 함수의 안전한 call/return만 관찰했다.
+- `gsp_origin_trace.preflight`·`runtime_target_driver_preflight.preflight`와 관련8모듈은 실제 설치/현재 SHA가 같았다. v751 actor1bytes 차이는 생성0으로 구분했으며 새 hook/S1/source·latest whole 설치0이다. 다음 추가 OS-copy2hook capture 승인과 원래 source/전체 독립 증거·사용자LWS/비영 정산 수용이 남는다.
+
+## v0.751 이력 — 원래 actor terminal cleanup handoff
 
 - [재현/구현/실제 제한](../../design/actor-terminal-cleanup-handoff.md)·[봉인 증거](../../evidence/actor-terminal-cleanup-handoff-2026-10-19.json): 새 권위가 아닌 기존 같은 actor/S1 정리 인계 보정이다.
 - `runtime_target_driver_actor.py`의 `origin_call`/`_exchange`: mutex 안에서 원래 identity를 재검사하고 finished/선언 trace 모두 close면 같은 thread를 join해 terminal 결과만 반환한다. live mailbox·FD-thread `_run`/나머지9메서드는 AST 불변이며 새 FD/스레드·관측·프로필/회계기0이다.
