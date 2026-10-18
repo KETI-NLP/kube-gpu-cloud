@@ -1,4 +1,14 @@
-# v0.745 현재 — Free 진단 fork 상속 차단·관련570통과
+# v0.746 현재 — 실제 R580 context-less client 대조·부분 NVML 누락 확인
+
+[가설·실제 양성·실패·다음 구현](rm-contextless-client-visibility.md), [봉인 기록](../evidence/rm-contextless-client-visibility-2026-10-19.json). 현재 같은 Spark/helper UID·boot·root capability·kernel7.0.0-1019/loaded module580.178.04와 설치 RM 모듈/manifest를 확인했다. 같은 자기 child PID/birth를 유지한 채 metadata 생성 전/유지/정리 후 **CLASS/Subdevice 조회는 없음→있음→없음**, 유지 중 memory6필드0·birth 일치였다. NVML compute/graphics/MPS는 각각 status0이지만 모두 그 child를 놓쳤다. 따라서 부분 목록 합집합은 완전 inventory의 대안이 아니다. CLASS/Subdevice 후보는 이 양성1종을 포착했지만 NVML ALL580 동등성·전체 allocation/end/fence가 입증된 것은 아니다.
+
+최종 controlled-v3 actual exit0·자기 RM root/FD와 부모 FD집합 복원·두 임시 child exit0·세 RM metadata session close를 확인했다. NVML은 shutdown0 뒤에도 FD6개(anonymous2/기타4)가 남아 전용 임시 프로세스로 격리했다. 다른 숫자 FD를 강제 닫지 않았고 사용자GPU 반환으로 확대하지 않는다. 초기 HTTP414 remote 전 실패·두 번째 부모 FD집합 검사 실패는 보존/승격0·Kubernetes15명령 중13성공/2실패·audit8c4bcc exit0·raw54참조다. 전후 같은 namespace/node/helper UID·boot·Ready/restart2이며 new hook/pin·application GPU계산/VA/memory/channel·host파일/권한/driver/OS 변경0이다. 자기 transient metadata 내부 관리 효과는 있었다.
+
+이번 생산/TEST source 수정·pytest/전체 재수집/전수 실행0이다. source1749 전후/이전 v745 검증 소스·SQL001..062/uv.lock·보존45/원본11·공개 vendor archive/header/구현을 대조했다. 기존 관련570/전체22371수집은 이번 새 통과가 아니다. 보존35DB·제품718/Unknown180/source196/oldGap 본체·중앙 정산 새 조회/변경/해제0·새 source/key/epoch/table/회계기·physical 권위0·첫 배포판 미완료다.
+
+다음 **P1-O3/R2**는 exact580 CLASS/Subdevice의 **새 명시적 적격 계약 가능성**과 포화/MIG/개별 오류/PID churn·원래 memory/공유·위임·지연/GSP·실패/종료/독립 allocation/end/fence/host FD-VMA, 공식 preflight의 NVML metadata 프로세스/FD 수명 검증이다. 기존 RM diagnostic 승격·자동 fallback/ALL 삭제·unrelated global heap0 조건을 쓰지 않는다. 앞서 제시한 os_mem_copy2hook/328byte/최대8FD/112byte/control RUN 답변을 가정하지 않으며 원래 source/S1/module 실제capture/기존 raw/headACK/archive도 남는다. 같은 사용자GPU/LWS·중앙 비영 정산/다중노드→동일 설치P2→고정P3/RC·안정 source 전수/달라진 payload 수용·완료 V6/OS 반복/선택 기능0을 유지한다.
+
+# v0.745 이력 — Free 진단 fork 상속 차단·관련570통과
 
 [실제 로컬 재현·보정·잔여](gsp-free-session-process-owner.md), [봉인 검증](../evidence/gsp-free-session-process-owner-2026-10-19.json). 기존 offline Free TX/RX 세션의 생성 PID를 고정했다. 수정 전 실제 fork6사례에서 unlocked3개는 부모 TX/상태를 상속·진행했고 locked3개는 상속 mutex에서 멈췄다. 잠금 진입 전·current callback 전후·예외/GAP 변경 전 소유권 검사로 거절한다. callback 안의 fork2건도 추가했고, 자식 fresh session의 RX-only는 기존 GAP·부모/같은 PID worker의 CAS/재전송은 유지한다. qualified collector나 원래 source/physical 인증 기능은 아니다.
 

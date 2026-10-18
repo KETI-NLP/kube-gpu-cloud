@@ -1,6 +1,14 @@
 # 05 — 개발·시험·빌드·증거 기록 실행 안내
 
-## v0.745 현재 — 실제 local fork와 offline 회귀·ARM 재실행 분리
+## v0.746 현재 — 실제 metadata visibility·실패/FD 수명의 분리
+
+[계약/잔여](../../design/rm-contextless-client-visibility.md), [봉인 참조](../../evidence/rm-contextless-client-visibility-2026-10-19.json). `/tmp/gp757-rm-scope.dEYinoFG`의 controlled는HTTP414/exit1로 exec 전 실패, controlled-v2는 실제 비교 후 부모FD집합 검사/exit1로 종료돼 관측 성공에 합산0이다. controlled-v3의a8ccf4 actual exit0만 최종 실제 결과다. 같은 child를 PID/birth 변경 없이 metadata 전/중/후 유지했고 RM의 없음→있음→없음·부분NVML0/1/2의status0/모두미검출을 확인했다. ALL3은 재조회하지 않았다.
+
+자기 root/device/subdevice metadata3class/explicit-only VA mode2·닫힌 GET·같은 child root/FD 정리·부모FD집합 복원·두 child exit0이다. NVML 자체는 shutdown0 뒤 FD6개가 남아 전용 process로 격리했으며 arbitrary FD 닫기0·physical 반환 추정0이다. 27178의07d498 환경·f7091b 후속 GET·audit8c4bcc는 exit0, Kubernetes command15 중13성공/2실패·raw54해시를 보존했다. source1749/SQL001..062/uv.lock·보존45/원본11·public580 archive/header/구현 bytes 대조다.
+
+이번 생산/TEST 수정·pytest/전체 재수집/전수 실행은0이다. v745 관련570/전체22371수집 소스가 불변임을 대조했지 새 통과로 계산하지 않았다. DB35/제품 source/Unknown/oldGap/정산 접근0·새hook/pin/driver/OS/권한/host설치·applicationGPU0다. 완료 writer/actual metadata 관측을 재실행하지 않는다. 다음은 새 explicit exact580 계약의 실제 포괄 범위/원래 memory·공유/지연/GSP/오류·독립 전체 end/fence/FD-VMA와 공식 preflight FD수명, 원래 source/S1 제한capture/기존 relay→같은 사용자GPU·비영 정산/다중노드→동일 설치P2→고정P3/RC다.
+
+## v0.745 이력 — 실제 local fork와 offline 회귀·ARM 재실행 분리
 
 [계약·잔여](../../design/gsp-free-session-process-owner.md), [봉인 참조](../../evidence/gsp-free-session-process-owner-2026-10-19.json). `/tmp/gp756-free-session.vzYylmwS`를 보존한다. red8960의5c1548 exit1은 기존 세션의 fork6사례 모두 실패·callback2건 미선택이다.3개는 자식의 잘못된 상태/응답 수용,3개는 상속 mutex 대기였다. TEST 자신의 자식만 정리했다. green7910의048c31 exit0은 신규8/기존133을 합친141통과이며 최종에 가산하지 않는다.
 

@@ -1,6 +1,10 @@
 # GPT-5.6-Sol High 개발 인계서
 
-## v0.745 현재 — Free 세션의 fork 상속/잠금 차단·실제수용 잔여
+## v0.746 현재 — 실제 context-less client 범위 대조·다음 explicit 적격화
+
+[최신 status](../../design/status.md)·[필수 잔여](04-remaining-work.md)·[실제 RM/NVML 대조](../../design/rm-contextless-client-visibility.md)를 우선한다. 같은 자기 child PID/birth에서 RM CLASS/Subdevice는 metadata 전/중/후 없음→있음→없음이었지만 성공한 부분NVML3mode는 child를 놓쳤다. 부분 mode 합집합으로 ALL을 대체하지 않는다. exact580 후보의 실제 포괄 범위·독립 allocation/end/fence/FD-VMA·명시적 새 계약 적격화가 남고 기존 diagnostic 승격/자동 fallback은 없다. NVML metadata의 shutdown 뒤 FD수명도 임시 process로 분리해 검증했다. 이번 source1749 불변·새pytest0·기존570/전체22371 가산0이며 원래 source/S1 실제capture·같은 사용자GPU/LWS/비영 정산/다중노드→동일 설치P2→고정P3/RC는 미완료다.
+
+## v0.745 이력 — Free 세션의 fork 상속/잠금 차단·실제수용 잔여
 
 [최신 status](../../design/status.md)·[필수 잔여](04-remaining-work.md)·[fork 재시작 보정](../../design/gsp-free-session-process-owner.md)을 우선한다. 기존 offline Free-copy 세션의 생성 PID·잠금 전/callback 전후 소유권을 검사해 자식의 부모 TX 채택과 상속 mutex 대기를 차단했다. 신규8/관련570통과·전체22371수집만이며 원래 source/실제 collector·GPU/physical·정산 수용이 아니다. 기존 ARM5template bytes는 같아서 재로드하지 않았다. 추가 영향 범위의 실제 capture/기존 relay·지원 ALL/독립 전체 증거→같은 사용자GPU/LWS·비영 중앙 정산/다중노드→동일 설치P2→고정P3/RC가 남는다. 첫 배포판 미완료·Unknown/oldGap 보존·완료 V6/OS/전수 반복·선택 기능0이다.
 

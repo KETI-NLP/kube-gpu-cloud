@@ -1,6 +1,12 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
-## v0.745 현재 — 잠금 초기화/세션 재구성 없이 원래 PID 경계 보정
+## v0.746 현재 — API 이름 대신 실제 누락 양성·metadata와 물리 권위 분리
+
+[실제 scope 대조](rm-contextless-client-visibility.md): 같은 child PID/birth를 유지해 CLASS/Subdevice의 metadata 전/중/후 없음→있음→없음과 부분 NVML3mode의 성공/미검출을 확인했다. 따라서 부분 목록 합집합으로 조건을 낮추지 않는다. 동시에 ALL이라는 이름만으로 현재 지원 exact580 CLASS/Subdevice 후보를 무조건 배제하지 않고 새 명시적 계약의 포괄 범위·독립 end/fence/FD-VMA를 심사한다. legacy RM diagnostic 승격·ALL 삭제/자동 fallback·global heap0 추가는 없다.
+
+[봉인 기록](../evidence/rm-contextless-client-visibility-2026-10-19.json). NVML shutdown0 뒤 FD6개가 남은 실제 관측을 숨기지 않고 임시 process 격리·자기 root/FD와 부모FD집합 복원·child exit0으로 metadata 수명을 다뤘다. 사용자GPU 반환과는 구별한다. 생산/TEST source1749 불변·새pytest0·보존45/원본11/SQL001..062/uv.lock 유지·newhook/applicationGPU/host설치/DB35/Unknown/정산 변경0이다. 다음 명시적 exact580 적격화/공식 preflight FD수명·원래 source/S1 실제capture/기존 전달·같은 사용자GPU/LWS/비영 정산/다중노드→동일 설치P2→고정P3/RC를 유지한다. 완료 V6/OS/전수 반복·선택 기능0·첫 배포판 미완료다.
+
+## v0.745 이력 — 잠금 초기화/세션 재구성 없이 원래 PID 경계 보정
 
 [실제 fork 재현](gsp-free-session-process-owner.md)으로 기존 offline Free TX/RX 세션의 부모 요청 채택/상속 mutex 대기를 확인했다. 원래 PID 검사만 잠금 전·current callback 전후에 추가하고 자식의 inherited 상태/GAP 변경을 거절한다. 잠금 강제 초기화·부모 TX 채택·자동 resync·새 epoch/source/table/회계기를 만들지 않는다. 같은 PID의 worker 경쟁/CAS·정확 재전송·기존 decoder/wire는 유지한다.
 

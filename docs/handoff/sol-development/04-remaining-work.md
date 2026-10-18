@@ -1,6 +1,14 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
-## v0.745 현재 — Free 세션의 실제 fork 재시작 결함 보정·실제P1 잔여
+## v0.746 현재 — CLASS/Subdevice의 실제 양성·아직 full authority 아님
+
+[실제 범위·실패·다음 구현](../../design/rm-contextless-client-visibility.md), [봉인 기록](../../evidence/rm-contextless-client-visibility-2026-10-19.json). 기존 승인 metadata helper와 설치된 exact580 RM 모듈로 같은 자기 PID/birth의 metadata 전/중/후를 대조했다. RM은 없음→있음→없음, 부분 NVML3mode는 모두status0이나 그 child가 없었다. CLASS/Subdevice의 context-less 양성은 확인됐지만 전체 반환/fence와 ALL 동등성은 미입증이다. 자기 root/FD·부모 FD집합과 두 child exit0을 확인했고 NVML shutdown0 뒤 FD6개는 임시 프로세스 격리로 다뤘다. initial414/부모FD실패를 보존·최종actual/audit8c4bcc exit0·Kubernetes13성공/2실패다.
+
+다음 **P1-O3/R2**는 exact580의 새 명시적 적격 계약이 가능한지 원래 memory 양성/공유·위임·지연/GSP·포화/MIG/개별 오류/PID churn/실패·종료와 독립 allocation/end/fence/전체 FD-VMA로 심사한다. 기존 RM diagnostic을 승격하거나 ALL 삭제/자동 fallback·부분 mode합집합을 쓰지 않는다. 공식 preflight의 NVML metadata 프로세스/FD 수명도 검증한다. 추가 os_mem_copy2hook/328byte/최대8FD/112byte/control RUN 영향 답변은 가정하지 않으며 원래 source/S1/module 실제capture·기존 raw/headACK/archive가 남는다.
+
+이번 source1749/SQL001..062/uv.lock·보존45/원본11 불변·새 pytest/전수/전체수집0·기존570/22371 가산0이다. 새 hook/GPU application/host 설치/권한/driver/DB35/Unknown/source/정산 변경0·자기 metadata 내부 관리는 있었고 물리 권위는 없다. 같은 사용자GPU/LWS·중앙 비영 정산/다중노드→동일 설치P2→고정P3/RC·안정 source/달라진 payload 수용·첫 배포판 미완료를 유지한다.
+
+## v0.745 이력 — Free 세션의 실제 fork 재시작 결함 보정·실제P1 잔여
 
 [재현/구현/시험](../../design/gsp-free-session-process-owner.md), [봉인 기록](../../evidence/gsp-free-session-process-owner-2026-10-19.json). 기존 offline Free-copy 세션은 PID 검사 없이 부모 TX/상태를 자식에 상속하거나 잠금에서 멈췄다. 실제 fork6red를 보존하고 잠금 전·callback 전후 소유권 검사·foreign 예외의 불변 상태로 보정했다. 신규8 포함 **관련9파일570통과·실패/오류/skip0·15명령/audit189e49 exit0·전체702파일22371수집만**이다. source1749/이전1747불변·1보정/1신규·보존45/원본11/SQL001..062/uv.lock·동일PID36조건/나머지 선언 AST·기존 ARM5template bytes를 대조했다.
 
