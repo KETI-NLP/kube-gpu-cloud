@@ -1,0 +1,570 @@
+{
+  "profile": "driver-inventory-qualification-progress/v1",
+  "source_commit": "f6f698fa39264f74a431f30965c3f4f034e0a3fb",
+  "schema": 62,
+  "product_runtime_image": "718",
+  "installed_package_source": "5bdb28375728f9a0d23adef22404dd334d7c72f2",
+  "audit": {
+    "profile": "offline-exact580-inventory-qualification/v1",
+    "source_commit": "f6f698fa39264f74a431f30965c3f4f034e0a3fb",
+    "archive": {
+      "path": "/tmp/gp638.TKbNdDLO/nvidia-580.178.04.tar.gz",
+      "sha256": "f30d4c20feda9f570a69084573a72423067e1e2d46c50ca58c391664872a9e01"
+    },
+    "public_module": {
+      "path": "/tmp/gp-public-driver-abi.45qMZJBl/public-linux-modules-nvidia-580-open-7.0.0-1019-nvidia/lib/modules/7.0.0-1019-nvidia/kernel/nvidia-580-open/nvidia.ko",
+      "sha256": "b6ec4003f5cebfde5d45c21d94c0929a98bca89a28dd4ca326de32447da47719"
+    },
+    "files": [
+      {
+        "path": "/tmp/gp638.TKbNdDLO/open-gpu-kernel-modules-580.178.04/src/nvidia/src/kernel/gpu/mem_mgr/mem_mgr_ctrl.c",
+        "sha256": "b05581c89472c5b2890cfc49bb4143358aae560c3fd74c6de7a9df2c6a00616f",
+        "archive_bytes_equal": true
+      },
+      {
+        "path": "/tmp/gp638.TKbNdDLO/open-gpu-kernel-modules-580.178.04/src/common/sdk/nvidia/inc/ctrl/ctrl2080/ctrl2080fb.h",
+        "sha256": "81c5e1f398334679c32f6759a777dd533f7618a649078a239b29cf0f5c172177",
+        "archive_bytes_equal": true
+      },
+      {
+        "path": "/tmp/gp638.TKbNdDLO/open-gpu-kernel-modules-580.178.04/src/nvidia/src/kernel/gpu/gpu_rmapi.c",
+        "sha256": "a8d0b669cab4ea259156b2047bccc946171e781f7435d804074dddb0d62c87ff",
+        "archive_bytes_equal": true
+      },
+      {
+        "path": "/tmp/gp638.TKbNdDLO/open-gpu-kernel-modules-580.178.04/src/nvidia/src/kernel/rmapi/client_resource.c",
+        "sha256": "bea0ade8836094406ef9f73365c5884c2697878e54e9b7a8b057236847e25787",
+        "archive_bytes_equal": true
+      },
+      {
+        "path": "/tmp/gp638.TKbNdDLO/open-gpu-kernel-modules-580.178.04/src/nvidia/src/libraries/resserv/src/rs_server.c",
+        "sha256": "246b6011cc34230765eccbdda040ce5a305f4f429f57b759f74f830aaa41b2dd",
+        "archive_bytes_equal": true
+      },
+      {
+        "path": "/tmp/gp638.TKbNdDLO/open-gpu-kernel-modules-580.178.04/src/nvidia/src/libraries/resserv/src/rs_client.c",
+        "sha256": "6037c267cc6bbca8f511c9d0b3a6adbac1aa6eb8b176eaef6ca4d8e0045eb8c1",
+        "archive_bytes_equal": true
+      },
+      {
+        "path": "/tmp/gp638.TKbNdDLO/open-gpu-kernel-modules-580.178.04/kernel-open/nvidia/nv.c",
+        "sha256": "4f251e44dfd400d7611b57a029d0b38b6e8a67a30f4971085aad56029753aa40",
+        "archive_bytes_equal": true
+      },
+      {
+        "path": "/tmp/gp638.TKbNdDLO/open-gpu-kernel-modules-580.178.04/src/nvidia/arch/nvalloc/unix/src/osapi.c",
+        "sha256": "bbb08710a4674408530e40146913b2ea328e2ba921c61f2a05bc31f8593416aa",
+        "archive_bytes_equal": true
+      }
+    ],
+    "FB_allocation_API": {
+      "command": "0x20801349",
+      "preprocessing": [
+        {
+          "defined": null,
+          "actual_exit": 0,
+          "function_in_preprocessed_source": false
+        },
+        {
+          "defined": "DEBUG",
+          "actual_exit": 0,
+          "function_in_preprocessed_source": true
+        },
+        {
+          "defined": "DEVELOP",
+          "actual_exit": 0,
+          "function_in_preprocessed_source": true
+        },
+        {
+          "defined": "NV_VERIF_FEATURES",
+          "actual_exit": 0,
+          "function_in_preprocessed_source": true
+        },
+        {
+          "defined": "NV_MODS",
+          "actual_exit": 0,
+          "function_in_preprocessed_source": true
+        }
+      ],
+      "exact_public_module_function_defined": false,
+      "positive_symbol_controls": [
+        "gpuGetProcWithObject_IMPL",
+        "cliresCtrlCmdSystemGetClientDatabaseInfo_IMPL",
+        "serverFreeDisabledClients",
+        "nvidia_close"
+      ],
+      "selected_memory_classes": [
+        "NV01_MEMORY_HW_RESOURCES",
+        "NV01_MEMORY_LIST_FBMEM",
+        "NV01_MEMORY_LIST_OBJECT",
+        "NV01_MEMORY_LIST_SYSTEM",
+        "NV01_MEMORY_LOCAL_USER",
+        "NV01_MEMORY_SYSTEM"
+      ],
+      "production_or_whole_GPU_backend_qualified": false,
+      "actual_driver_API_called": false,
+      "physical_addresses_read_or_exported": false
+    },
+    "client_database_API": {
+      "command": "0x0000013d",
+      "aggregate_only": true,
+      "target_client_allocation_identity_or_completion_proof": false
+    },
+    "retained_root_or_close_not_sufficient": {
+      "RM_USER_excludes_internal_and_kernel": true,
+      "active_client_count_is_not_completion": true,
+      "root_destroy_follows_RPC_even_on_recorded_error": true,
+      "nvidia_close_can_defer_and_returns_zero": true,
+      "cleanup_can_fail_or_defer": true
+    },
+    "source_preprocessor_checks": 5,
+    "compiled_symbol_checks": 5,
+    "pytest_cases": 0,
+    "live_cluster_driver_GPU_or_DB35_access": false,
+    "ALL_gate_release_authority_accounting_or_Unknown_modified": false,
+    "first_release_complete": false
+  },
+  "full_regression_checkpoint": {
+    "observed_at": "2026-10-18T12:46:35.693441+00:00",
+    "source_commit": "f6f698fa39264f74a431f30965c3f4f034e0a3fb",
+    "source1713_SHA_unchanged": true,
+    "main_clean": true,
+    "original_tool_session": 57080,
+    "coordinator": {
+      "pid": 4182192,
+      "parent_pid": 165009,
+      "state": "S",
+      "start_ticks": 874793471
+    },
+    "workers": [
+      {
+        "partition": "full-1",
+        "process": {
+          "pid": 4182317,
+          "parent_pid": 4182192,
+          "state": "R",
+          "start_ticks": 874794778
+        },
+        "prefix_bytes": 3922,
+        "prefix_sha256": "1542b669370cfef3d2441a69d1722a853995c8f30ceaf64e34828cc85623b5c5",
+        "partial": {
+          "called": 6,
+          "call_passed": 6,
+          "closed": 6
+        }
+      },
+      {
+        "partition": "full-2",
+        "process": {
+          "pid": 4182321,
+          "parent_pid": 4182192,
+          "state": "R",
+          "start_ticks": 874794778
+        },
+        "prefix_bytes": 5124,
+        "prefix_sha256": "29b19748c1f235c418b072782e52ddcbf24cd848bf81dab8312fca367657cc76",
+        "partial": {
+          "called": 6,
+          "call_passed": 6,
+          "closed": 6
+        }
+      },
+      {
+        "partition": "full-3",
+        "process": {
+          "pid": 4182320,
+          "parent_pid": 4182192,
+          "state": "R",
+          "start_ticks": 874794778
+        },
+        "prefix_bytes": 4759,
+        "prefix_sha256": "02360f08c35809195004da62c8f28a5d646736278a71d2a3d3009065d8b373ff",
+        "partial": {
+          "called": 6,
+          "call_passed": 6,
+          "closed": 6
+        }
+      },
+      {
+        "partition": "full-4",
+        "process": {
+          "pid": 4182323,
+          "parent_pid": 4182192,
+          "state": "S",
+          "start_ticks": 874794779
+        },
+        "prefix_bytes": 6341,
+        "prefix_sha256": "df2abebf395ac5c2a7777a83bee030c039d9d868b9e494bb3fd4d32f420f273a",
+        "partial": {
+          "called": 9,
+          "call_passed": 9,
+          "closed": 9
+        }
+      },
+      {
+        "partition": "full-5",
+        "process": {
+          "pid": 4182322,
+          "parent_pid": 4182192,
+          "state": "D",
+          "start_ticks": 874794779
+        },
+        "prefix_bytes": 7247,
+        "prefix_sha256": "238bcce6a0e61c7729bb395052659bcf8175df16ae56c02070ecc38032dc67c7",
+        "partial": {
+          "called": 11,
+          "call_passed": 11,
+          "closed": 11
+        }
+      },
+      {
+        "partition": "full-6",
+        "process": {
+          "pid": 4182327,
+          "parent_pid": 4182192,
+          "state": "S",
+          "start_ticks": 874794779
+        },
+        "prefix_bytes": 12932,
+        "prefix_sha256": "53f5ba04f2c7c9f9fdd879cda00f88ac241823c1f31dd1b2bc1980cc7d022c63",
+        "partial": {
+          "called": 19,
+          "call_passed": 19,
+          "closed": 19
+        }
+      },
+      {
+        "partition": "full-7",
+        "process": {
+          "pid": 4182326,
+          "parent_pid": 4182192,
+          "state": "D",
+          "start_ticks": 874794779
+        },
+        "prefix_bytes": 8993,
+        "prefix_sha256": "99846756d468bca3a9f41281282063154e6734f13588daca465d2fe5356b5dc6",
+        "partial": {
+          "called": 14,
+          "call_passed": 14,
+          "closed": 14
+        }
+      },
+      {
+        "partition": "full-8",
+        "process": {
+          "pid": 4182328,
+          "parent_pid": 4182192,
+          "state": "S",
+          "start_ticks": 874794779
+        },
+        "prefix_bytes": 27886,
+        "prefix_sha256": "f20ac47116eff409541db20f0e4a8026cb2ad15ce95db9652b15e12dd0550e7a",
+        "partial": {
+          "called": 42,
+          "call_passed": 42,
+          "closed": 42
+        }
+      }
+    ],
+    "files": 681,
+    "collected": 21525,
+    "partial_counts": {
+      "called": 113,
+      "call_passed": 113,
+      "closed": 113
+    },
+    "final_result_present": false,
+    "final_cohort_accepted": false,
+    "prior_full21512_or_related442_added_as_new": 0,
+    "live_cluster_DB35_GPU_or_settlement_access": false,
+    "first_release_complete": false
+  },
+  "historical_v0728_actual_mode_codes": {
+    "workstation1_ALL3": 0,
+    "spark_ALL3": 2
+  },
+  "historical_results_are_not_new_cluster_test": true,
+  "current_increment_new_production_or_TEST_files": 0,
+  "new_pytest_cases": 0,
+  "source_preprocessor_checks": 5,
+  "compiled_symbol_checks": 5,
+  "whole_full_result_pending": true,
+  "partial_counts_are_not_final_acceptance": true,
+  "previous21512_or_related442_passes_adopted": 0,
+  "current_turn_live_cluster_driver_GPU_or_DB35_access": false,
+  "new_source_key_epoch_installation_authority_reserve_or_settlement": false,
+  "main_frozen_while_original57080_runs": true,
+  "documentation_branch_pending_main_integration": true,
+  "private_references": [
+    {
+        "path": "/tmp/gp702-telemetry.YTZf0vqy/gp702_fixed_report.py",
+        "bytes": 2668,
+        "sha256": "7044868d3f9668408c41787c26eb229da3f7d2bda4c0eb02d669f8fbbd1c92a0"
+    },
+    {
+        "path": "/tmp/gp701.DH6lcq9W/final/identity.py",
+        "bytes": 699,
+        "sha256": "e3f332fbfe8c8b5dd86c40eb5635c92cca5f082809dbb38a0d566c03473e5044"
+    },
+    {
+        "path": "/tmp/gp701.DH6lcq9W/uuid-id-audit-result.json",
+        "bytes": 12933,
+        "sha256": "283ef9d89547ed6723d9704d82716941ff0ed3ab2fd45624e2ddad9ec3a1a82f"
+    },
+    {
+        "path": "/tmp/gp718-candidate-contract.stCt5KtL/full-actual/shards.json",
+        "bytes": 32512,
+        "sha256": "c634749e667d55fc57a7d3f37f00670f94b6d241b69ae38b368c768158ba5f10"
+    },
+    {
+        "path": "/tmp/gp718-candidate-contract.stCt5KtL/full-actual/collection-nodeids.json",
+        "bytes": 23739276,
+        "sha256": "6beb5e82b58c32265751fd81ed8b1f7a9d32af40b7a83af6c61767036ee59423"
+    },
+    {
+        "path": "/tmp/gp728-preflight-status.lshKwiW1/related-final/source-after.json",
+        "bytes": 212073,
+        "sha256": "fc4f6a437dfb6e59be70ced7e3ca3ab213144cf6791cdecd0649c2e9ad3a8fa7"
+    },
+    {
+        "path": "/tmp/gp728-preflight-status.lshKwiW1/static-accepted/collection-nodeids.json",
+        "bytes": 23741147,
+        "sha256": "d10e14edf356997158a0068fa860419c165dcd7804da8be5c61bf660c5460476"
+    },
+    {
+        "path": "/tmp/gp728-preflight-status.lshKwiW1/review-committed.json",
+        "bytes": 841,
+        "sha256": "25176d62ce407ec82b9552953d798b558fbea74bf6204dacaa8275c5653c947a"
+    },
+    {
+      "path": "/tmp/gp729-qualified-inventory.lKflCfPy/source-audit.py",
+      "bytes": 6461,
+      "sha256": "1e413bfaa522025c33d436481cb1070fb639348b7f2883c4bc06266af7f4bb85"
+    },
+    {
+      "path": "/tmp/gp729-qualified-inventory.lKflCfPy/source-audit.json",
+      "bytes": 4563,
+      "sha256": "82fba98c33603c67b9b27821d1a58958451766a9d88fd91893eb6ab986389ec2"
+    },
+    {
+      "path": "/tmp/gp729-qualified-inventory.lKflCfPy/checkpoint.py",
+      "bytes": 3273,
+      "sha256": "07f7b6202425a560dd3eb5e6ab6979ead385644b6f262996c5488efd7efc31b1"
+    },
+    {
+      "path": "/tmp/gp729-qualified-inventory.lKflCfPy/live-checkpoint.json",
+      "bytes": 3838,
+      "sha256": "e5eb37dc63af2792ec684b20a9089b87fe39e4d1d98c59008a22a89e69e47c07"
+    },
+    {
+      "path": "/tmp/gp729-qualified-inventory.lKflCfPy/run-full.py",
+      "bytes": 9224,
+      "sha256": "158f54cdee132dfc75c46f8e4e556939094f0dad2d2b17d0d1dd4eb1ed156cef"
+    },
+    {
+      "path": "/tmp/gp729-qualified-inventory.lKflCfPy/preprocess-DEBUG.txt",
+      "bytes": 6103,
+      "sha256": "987f59f7a7457ecd999d88d01d2e1d3bfc4d2c4c7803f543285fa2fa2e314bd7"
+    },
+    {
+      "path": "/tmp/gp729-qualified-inventory.lKflCfPy/preprocess-DEVELOP.txt",
+      "bytes": 6103,
+      "sha256": "987f59f7a7457ecd999d88d01d2e1d3bfc4d2c4c7803f543285fa2fa2e314bd7"
+    },
+    {
+      "path": "/tmp/gp729-qualified-inventory.lKflCfPy/preprocess-NV_MODS.txt",
+      "bytes": 6103,
+      "sha256": "987f59f7a7457ecd999d88d01d2e1d3bfc4d2c4c7803f543285fa2fa2e314bd7"
+    },
+    {
+      "path": "/tmp/gp729-qualified-inventory.lKflCfPy/preprocess-NV_VERIF_FEATURES.txt",
+      "bytes": 6103,
+      "sha256": "987f59f7a7457ecd999d88d01d2e1d3bfc4d2c4c7803f543285fa2fa2e314bd7"
+    },
+    {
+      "path": "/tmp/gp729-qualified-inventory.lKflCfPy/preprocess-production.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/tmp/gp729-qualified-inventory.lKflCfPy/full-1-checkpoint.jsonl",
+      "bytes": 3922,
+      "sha256": "1542b669370cfef3d2441a69d1722a853995c8f30ceaf64e34828cc85623b5c5"
+    },
+    {
+      "path": "/tmp/gp729-qualified-inventory.lKflCfPy/full-2-checkpoint.jsonl",
+      "bytes": 5124,
+      "sha256": "29b19748c1f235c418b072782e52ddcbf24cd848bf81dab8312fca367657cc76"
+    },
+    {
+      "path": "/tmp/gp729-qualified-inventory.lKflCfPy/full-3-checkpoint.jsonl",
+      "bytes": 4759,
+      "sha256": "02360f08c35809195004da62c8f28a5d646736278a71d2a3d3009065d8b373ff"
+    },
+    {
+      "path": "/tmp/gp729-qualified-inventory.lKflCfPy/full-4-checkpoint.jsonl",
+      "bytes": 6341,
+      "sha256": "df2abebf395ac5c2a7777a83bee030c039d9d868b9e494bb3fd4d32f420f273a"
+    },
+    {
+      "path": "/tmp/gp729-qualified-inventory.lKflCfPy/full-5-checkpoint.jsonl",
+      "bytes": 7247,
+      "sha256": "238bcce6a0e61c7729bb395052659bcf8175df16ae56c02070ecc38032dc67c7"
+    },
+    {
+      "path": "/tmp/gp729-qualified-inventory.lKflCfPy/full-6-checkpoint.jsonl",
+      "bytes": 12932,
+      "sha256": "53f5ba04f2c7c9f9fdd879cda00f88ac241823c1f31dd1b2bc1980cc7d022c63"
+    },
+    {
+      "path": "/tmp/gp729-qualified-inventory.lKflCfPy/full-7-checkpoint.jsonl",
+      "bytes": 8993,
+      "sha256": "99846756d468bca3a9f41281282063154e6734f13588daca465d2fe5356b5dc6"
+    },
+    {
+      "path": "/tmp/gp729-qualified-inventory.lKflCfPy/full-8-checkpoint.jsonl",
+      "bytes": 27886,
+      "sha256": "f20ac47116eff409541db20f0e4a8026cb2ad15ce95db9652b15e12dd0550e7a"
+    },
+    {
+      "path": "/tmp/gp729-qualified-inventory.lKflCfPy/full-actual/context.json",
+      "bytes": 432,
+      "sha256": "0994614be6ed5454f4556dffb41701bc6f27bdaef9f7623ee0b19abc47cee994"
+    },
+    {
+      "path": "/tmp/gp729-qualified-inventory.lKflCfPy/full-actual/source-before.json",
+      "bytes": 212073,
+      "sha256": "fc4f6a437dfb6e59be70ced7e3ca3ab213144cf6791cdecd0649c2e9ad3a8fa7"
+    },
+    {
+      "path": "/tmp/gp729-qualified-inventory.lKflCfPy/full-actual/collection-nodeids.json",
+      "bytes": 23741147,
+      "sha256": "a57e60ad5fa90f3f959153afa557435237345cf5c79babefe5cafb27da874772"
+    },
+    {
+      "path": "/tmp/gp729-qualified-inventory.lKflCfPy/full-actual/shards.json",
+      "bytes": 32458,
+      "sha256": "58c4a79f1def7cb88e352ba01e24ed3a0286e3c71ce091865fcd44a9bcb568b0"
+    },
+    {
+      "path": "/tmp/gp729-qualified-inventory.lKflCfPy/full-actual/collection/stdout",
+      "bytes": 23632539,
+      "sha256": "d4e786d8453735a030ce26ba48656c614081854f07d8b066d0cbfa1feb811824"
+    },
+    {
+      "path": "/tmp/gp729-qualified-inventory.lKflCfPy/full-actual/collection/stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/tmp/gp729-qualified-inventory.lKflCfPy/full-actual/collection/started.json",
+      "bytes": 194,
+      "sha256": "9fca1943c713419e524a10665765581ee0f3a03dcbb254575c05a41a94913414"
+    },
+    {
+      "path": "/tmp/gp729-qualified-inventory.lKflCfPy/full-actual/collection/terminal.json",
+      "bytes": 20,
+      "sha256": "8f0c1c520d4343f54805dcdaa74287fb690f4d610186020a9343b1407654bdbd"
+    },
+    {
+      "path": "/tmp/gp729-qualified-inventory.lKflCfPy/full-actual/full-1/started.json",
+      "bytes": 4270,
+      "sha256": "b95b08af0bf4ef1e2efaaf764a8a3f0632fcf4616fae74615fd4aeff8b58ee01"
+    },
+    {
+      "path": "/tmp/gp729-qualified-inventory.lKflCfPy/full-actual/full-2/started.json",
+      "bytes": 4257,
+      "sha256": "83cdb630e1b04396bd505c20a3ceb5e1bf98feb07e7a4888a31bef9a88b3bede"
+    },
+    {
+      "path": "/tmp/gp729-qualified-inventory.lKflCfPy/full-actual/full-3/started.json",
+      "bytes": 4077,
+      "sha256": "e28a485af01aa3dedda7e84430e02479db2b7cd11ef11201a7527581b080c166"
+    },
+    {
+      "path": "/tmp/gp729-qualified-inventory.lKflCfPy/full-actual/full-4/started.json",
+      "bytes": 4110,
+      "sha256": "68fc8884497b3628f2e663983e284ebb3a49351d1662656636cf46972d4d589a"
+    },
+    {
+      "path": "/tmp/gp729-qualified-inventory.lKflCfPy/full-actual/full-5/started.json",
+      "bytes": 4264,
+      "sha256": "7cce7196c8373a12c9cbf2af3acbfbcf913717f31857f1f49f7602254ee9b622"
+    },
+    {
+      "path": "/tmp/gp729-qualified-inventory.lKflCfPy/full-actual/full-6/started.json",
+      "bytes": 4198,
+      "sha256": "36b8e45eb859e36cdd01b27ecba0b265abfc02e5fc968b0c637b4e2a05da7dba"
+    },
+    {
+      "path": "/tmp/gp729-qualified-inventory.lKflCfPy/full-actual/full-7/started.json",
+      "bytes": 4086,
+      "sha256": "02895baea481adb351a6c5cbcba1cf326453644af651667780a8b3d9ed25b718"
+    },
+    {
+      "path": "/tmp/gp729-qualified-inventory.lKflCfPy/full-actual/full-8/started.json",
+      "bytes": 4348,
+      "sha256": "4150da05540f6ca4588ebc9bbe8a313c905f05f224c14b463bc54a1e70447901"
+    },
+    {
+      "path": "/tmp/gp638.TKbNdDLO/nvidia-580.178.04.tar.gz",
+      "bytes": 23326723,
+      "sha256": "f30d4c20feda9f570a69084573a72423067e1e2d46c50ca58c391664872a9e01"
+    },
+    {
+      "path": "/tmp/gp-public-driver-abi.45qMZJBl/public-linux-modules-nvidia-580-open-7.0.0-1019-nvidia/lib/modules/7.0.0-1019-nvidia/kernel/nvidia-580-open/nvidia.ko",
+      "bytes": 19237726,
+      "sha256": "b6ec4003f5cebfde5d45c21d94c0929a98bca89a28dd4ca326de32447da47719"
+    },
+    {
+      "path": "/tmp/gp638.TKbNdDLO/open-gpu-kernel-modules-580.178.04/src/nvidia/src/kernel/gpu/mem_mgr/mem_mgr_ctrl.c",
+      "bytes": 28751,
+      "sha256": "b05581c89472c5b2890cfc49bb4143358aae560c3fd74c6de7a9df2c6a00616f"
+    },
+    {
+      "path": "/tmp/gp638.TKbNdDLO/open-gpu-kernel-modules-580.178.04/src/common/sdk/nvidia/inc/ctrl/ctrl2080/ctrl2080fb.h",
+      "bytes": 127106,
+      "sha256": "81c5e1f398334679c32f6759a777dd533f7618a649078a239b29cf0f5c172177"
+    },
+    {
+      "path": "/tmp/gp638.TKbNdDLO/open-gpu-kernel-modules-580.178.04/src/nvidia/src/kernel/gpu/gpu_rmapi.c",
+      "bytes": 39870,
+      "sha256": "a8d0b669cab4ea259156b2047bccc946171e781f7435d804074dddb0d62c87ff"
+    },
+    {
+      "path": "/tmp/gp638.TKbNdDLO/open-gpu-kernel-modules-580.178.04/src/nvidia/src/kernel/rmapi/client_resource.c",
+      "bytes": 181494,
+      "sha256": "bea0ade8836094406ef9f73365c5884c2697878e54e9b7a8b057236847e25787"
+    },
+    {
+      "path": "/tmp/gp638.TKbNdDLO/open-gpu-kernel-modules-580.178.04/src/nvidia/src/libraries/resserv/src/rs_server.c",
+      "bytes": 142802,
+      "sha256": "246b6011cc34230765eccbdda040ce5a305f4f429f57b759f74f830aaa41b2dd"
+    },
+    {
+      "path": "/tmp/gp638.TKbNdDLO/open-gpu-kernel-modules-580.178.04/src/nvidia/src/libraries/resserv/src/rs_client.c",
+      "bytes": 52215,
+      "sha256": "6037c267cc6bbca8f511c9d0b3a6adbac1aa6eb8b176eaef6ca4d8e0045eb8c1"
+    },
+    {
+      "path": "/tmp/gp638.TKbNdDLO/open-gpu-kernel-modules-580.178.04/kernel-open/nvidia/nv.c",
+      "bytes": 160285,
+      "sha256": "4f251e44dfd400d7611b57a029d0b38b6e8a67a30f4971085aad56029753aa40"
+    },
+    {
+      "path": "/tmp/gp638.TKbNdDLO/open-gpu-kernel-modules-580.178.04/src/nvidia/arch/nvalloc/unix/src/osapi.c",
+      "bytes": 174819,
+      "sha256": "bbb08710a4674408530e40146913b2ea328e2ba921c61f2a05bc31f8593416aa"
+    }
+  ],
+  "primary_sources": [
+    "https://github.com/NVIDIA/open-gpu-kernel-modules/blob/580.178.04/src/nvidia/src/kernel/gpu/mem_mgr/mem_mgr_ctrl.c",
+    "https://github.com/NVIDIA/open-gpu-kernel-modules/blob/580.178.04/src/common/sdk/nvidia/inc/ctrl/ctrl2080/ctrl2080fb.h",
+    "https://github.com/NVIDIA/open-gpu-kernel-modules/blob/580.178.04/src/nvidia/src/kernel/rmapi/client_resource.c",
+    "https://github.com/NVIDIA/open-gpu-kernel-modules/blob/580.178.04/src/nvidia/src/libraries/resserv/src/rs_client.c",
+    "https://github.com/NVIDIA/open-gpu-kernel-modules/blob/580.178.04/kernel-open/nvidia/nv.c",
+    "https://github.com/NVIDIA/open-gpu-kernel-modules/blob/580.178.04/src/nvidia/arch/nvalloc/unix/src/osapi.c",
+    "https://docs.nvidia.com/dgx/dgx-os-7-user-guide/release_notes.html"
+  ],
+  "first_release_complete": false
+}

@@ -1,6 +1,14 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
-## v0.728 현재 — P1 예약 전 driver 거절 원인 식별 보정
+## v0.729 현재 — 전체 회귀 진행·부적격 inventory 대안 제외
+
+[정적 근거·진행·잔여](../../design/driver-inventory-qualification-v0729.md). exact580 공개 source8파일/배포 module을 대조해 debug-only FB allocation·합계·root/close-only를 완전 반환 backend로 채택하지 않았다. 전처리5/symbol5는 정적 확인이며 새 production/TEST/pytest 사례·loaded API/GPU 수용0이다. 기존 ALL/physical/current/end/fence·중앙 회계를 완화하지 않는다.
+
+**CI:** main/source f6f698f/1713 고정 새 전수57080·681파일21525수집·원래8worker 실행 중이다.113 call/closed/call pass의 봉인 snapshot은 최종 전체 통과가 아니다. 같은 handle 실제 종료·phase/JUnit/source를 감사한다. 종료 전 별도 문서 작업트리만 검증/커밋·main 통합/승격0·이전21512/관련442 가산0이다.
+
+**P1-O3/R2:** 지원 driver의 대상/GSP·위임/공유/지연까지 구분하는 전체 inventory/독립 allocation/end/fence/FD-VMA 적격화가 남는다. 이어 실제 사용자GPU/LWS/source/S1/raw/archive/headACK/current·기존 중앙 비영 정산·지원 다중노드/진척·ETA/중지/drain→동일 설치P2/P3/RC다. 제품718/Unknown180은 v728 근거 참조·이번 새 cluster0·첫 배포판 미완료다.
+
+## v0.728 이력 — P1 예약 전 driver 거절 원인 식별 보정
 
 [구현·실제 대조·잔여](../../design/pre-reserve-driver-status-v0728.md). 공식 probe의 NVML 실패를 닫힌 API/숫자 상태로 구분하되 기존 ALL/ABI/현재성·동일 metadata 정리·physical source 거절은 유지했다. 현재 root 조회의 WS1/610.43.02 ALL3=0, Spark/580.178.04 ALL3=2이며 Spark의 보정 공식 probe도 V6 호환 검사 뒤 정확히2로 거절했다. 예약/S1/사용자GPU/새 source/key/권한·driver 변경0이다. 읽기 성공은 GPU 반환/정산이 아니다.
 

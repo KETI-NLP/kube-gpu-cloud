@@ -2,7 +2,13 @@
 
 ## 현재 상태
 
-## v0.728 현재
+## v0.729 현재
+
+[580 inventory 대안 적격성·고정 전수 착수](docs/design/driver-inventory-qualification-v0729.md): 공개 exact580 source/배포 module을 대조해 debug-only allocation API·client/resource 합계·root/close-only를 완전 반환 backend로 채택하지 않았다. 새 권위/회계기·ALL/current/end/fence 완화·driver/권한/source/예약/정산 변경0이다.
+
+고정 source f6f698f/1713의 새 전수57080은 **681파일21525수집·원래8worker 실행 중**이다.113건 부분 call/closed/pass는 최종 통과가 아니며 이전21512/관련442는 합산하지 않는다. main은 고정하고 문서만 별도 작업트리에서 검증/커밋·종료 전 통합0이다. 다음은 같은 전수 종료 감사와 P1 완전 대상/GSP 관측·독립 증거→실제 사용자GPU/LWS/기존 중앙 비영 정산·지원 다중노드→동일 설치P2/P3/RC다. 제품718/Unknown180은 v728의 실제 근거 참조·이번 새 actual cluster0·첫 배포판 미완료다.
+
+## v0.728 이력
 
 [예약 전 driver 오류 보고 보정·실제 노드 대조](docs/design/pre-reserve-driver-status-v0728.md): 공식 probe가 닫힌 NVML API 이름과 숫자 상태만 보고하도록 구현했다. ALL 필수 검사/현재 권한·동일 metadata session 정리는 유지하며 부분 모드 fallback은 없다. 현재 root 조회에서 WS1/610.43.02의 ALL3은0, Spark/580.178.04는2(Invalid Argument)다. 보정 probe는 Spark의 V6 readonly 호환 검사 뒤 ALL에서 정확히 거절했고 예약/S1/사용자GPU/정산0이다. 권한 추가나 source 회전으로 해결됐다고 표시하지 않는다.
 

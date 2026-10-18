@@ -1,6 +1,14 @@
 # 05 — 개발·시험·빌드·증거 기록 실행 안내
 
-## v0.728 현재 — 닫힌 API 상태 오류·실제 readonly 지원 대조
+## v0.729 현재 — 새 고정 전수 원래 handle 유지·정적 후보 대조
+
+[원문·집계·다음 시험](../../design/driver-inventory-qualification-v0729.md). main/source f6f698f/1713 고정 새 전수 **57080**·collection actual exit0/681파일21525건·원래8worker 실행 중이다. `/tmp/gp729-qualified-inventory.lKflCfPy/full-actual`의 원래 coordinator/worker PID·birth/명령과 complete-line phase prefix를 checkpoint로 보존했다.113 call/teardown/call pass·관측 실패/오류0은 부분 snapshot이지 최종 전수 통과가 아니다. 이전21512/관련442 가산0·실제 cluster/35DB 접근0·새 `/tmp` PostgreSQL fixture만 사용한다.
+
+같은57080을 관측하며 timeout을 종료/재시작 근거로 삼지 않는다. 실제 종료 뒤8개 exit·collection/raw/report/JUnit·source 전후SHA를 감사한다. 실행 중 main은 고정·별도 문서 작업트리만 검증/커밋·main 통합/승격0이다. source가 같다는 이유로 이전 소스 결과를 소급하지 않는다.
+
+새 공개580 archive8파일 대조/전처리5회 exit0·공개 pinned module symbol5 확인은 정적 적격성 검사이며 pytest 수에 합산하지 않는다. debug-only allocation/집계/root-free-only의 부적격 판정이지 실제 ioctl/GPU/반환 수용이 아니다. 이번 새 production/TEST/pytest 사례·driver/권한/source/예약/정산 변경0이다.
+
+## v0.728 이력 — 닫힌 API 상태 오류·실제 readonly 지원 대조
 
 [명령·실패 보존·경계](../../design/pre-reserve-driver-status-v0728.md). 최종 관련74247은 actual exit0·10파일442수집/call/종료/통과·신규13·실패/오류/skip0·경고2다. collection/raw phase/JUnit·source1713 전후SHA를 대조했고 예비35는 가산0이다. 실제 두 노드 read19052·보정 Spark probe18994·사용자TLS/current35037·독립 감사도 exit0이다. Spark probe의 내부 ALL status2/probe_accepted=false를 wrapper exit0/실행 권위로 바꾸지 않는다. 원래 종료 handle/O_EXCL writer는 재poll/재실행하지 않는다.
 

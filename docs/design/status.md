@@ -1,4 +1,12 @@
-# v0.728 현재 — 예약 전 NVML 실패의 안전한 식별·현재 두 노드 대조
+# v0.729 현재 — 580 inventory 후보 적격성 대조·고정 전수 실행 중
+
+[검토·원문·다음 개발/시험](driver-inventory-qualification-v0729.md), [봉인 정적 근거/진행 snapshot](../evidence/driver-inventory-qualification-v0729-2026-10-18.json). exact580 공개 archive8파일/배포 module을 대조했다. FB allocation API는 debug 조건부/선택6클래스이며 production 전처리·공개 배포 ELF에 해당 함수 정의가 없다. 전처리5/symbol5 정적 확인은 pytest·loaded API 수용이 아니다. client/resource 합계·root free 계수/close 복귀는 firmware RPC 실패/지연 정리를 구분하지 못해 완전 반환 backend로 채택하지 않았다. 새 production/TEST·fallback·driver/권한·source/key/epoch·예약/GPU/정산0이다.
+
+main/source **f6f698f/1713** 고정 새 전수 **57080**이 실행 중이다. collection exit0·681파일 **21525수집**, 원래8worker 생존·birth/명령을 대조했다. 봉인 snapshot의113 call/teardown/call pass는 부분 진행이며 최종 전체 통과가 아니다. 이전21512/관련442 가산0·actual cluster/35DB 접근0·LOCAL DB는 새 `/tmp`다. 기록은 별도 문서 작업트리만 검증/커밋하며 전수 종료 전 main 통합/승격0이다.
+
+다음은 같은57080 실제 종료·8worker/raw/JUnit/source 감사와 **P1-O3/R2** 지원 대상/GSP·전체 inventory·독립 allocation/end/fence/FD-VMA 적격화다. 부분 V6를 권위로 승격하지 않고 실제 사용자GPU/LWS/기존 중앙 비영 정산·지원 다중노드→동일 설치P2→고정P3/RC를 유지한다. 제품718/Unknown180은 v728 실제 근거 참조·이번 새 current 검증0·첫 배포판 미완료다.
+
+# v0.728 이력 — 예약 전 NVML 실패의 안전한 식별·현재 두 노드 대조
 
 [구현·실제 결과·다음 개발/시험](pre-reserve-driver-status-v0728.md), [봉인 원문](../evidence/pre-reserve-driver-status-v0728-2026-10-18.json). 기준b48eb07/schema062에서 공식 `runtime_first_driver_probe`의 오류를 닫힌6개 API 이름/비음수 uint32 상태로 검증하고 nonzero만 `NVMLCallRejected`로 보고한다. 잘못된 타입/임의 문자열은 기존 generic 오류다. 입력 신원/ELF SHA·현재 권한·고정 ALL3/ABI/배열·metadata shutdown과 원래 거절 경계는 불변이며 재시도/부분 모드 fallback·새 권위/회계기는 없다. 구현1/TEST2개만 변경·나머지1710파일/패키지payload756/native 입력은 같다.
 

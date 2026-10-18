@@ -1,6 +1,12 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
-## v0.728 현재 — 권한·지원 계약 실패 구분, 불필요한 재시도 방지
+## v0.729 현재 — 부적격 대안 반복을 줄이고 고정 전수 수행
+
+[새 정적 근거·진행](driver-inventory-qualification-v0729.md). debug-only FB allocation API·client/resource 합계·root/close 복귀만을 whole inventory/firmware 정리로 확대하는 대안을 제외했다. 전처리5/symbol5는 정적 확인이지 actual API/GPU/권위 수용이 아니다. 기존 ALL/current/독립 end/fence/전체 FD-VMA·중앙 회계·Unknown 보존은 불변이다. 구체적 지원 대상/GSP·공유/지연 완료 경계는 아직 필요하며 모든580 대안 불가능을 증명했다고 표시하지 않는다.
+
+직전 보정 source f6f698f/1713을 고정하고 새 전수57080/21525건을 시작했다. 기존681파일8분할/순서와 원래 phase/JUnit을 유지한다.113건 부분 call/closed/pass는 최종 통과가 아니다. 문서는 별도 작업트리만 검증/커밋·source reader 종료 전 main 통합/승격0이다. 실제P1/비영 중앙 정산/지원 다중노드→동일 설치P2→고정P3/RC를 축소하지 않으며 새 권위/회계기·driver 교체·설치 반복0이다.
+
+## v0.728 이력 — 권한·지원 계약 실패 구분, 불필요한 재시도 방지
 
 [구현·실제 근거](pre-reserve-driver-status-v0728.md). 같은 root에서도 WS1/610 ALL3=0·Spark/580 ALL3=2임을 확인하고 공식 예약 전 probe가 실패한 닫힌 API/숫자 상태만 안전하게 보고하도록 보정했다. ALL 필수 검사·현재 권한/ELF/ABI/metadata 정리·RM 부분 관측의 physical source 거절은 유지한다. 예약/S1/source 회전/새 권한·driver·설치·중앙 회계 변경0이며 package756/native 입력은 같다. 관련442/신규13·정적10명령/mypy680 통과, 최신 전체21525수집만/전수0이다. 이전 소스21512/예비35는 합산하지 않는다.
 
