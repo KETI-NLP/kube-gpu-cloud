@@ -2,6 +2,8 @@
 
 ## v0.731 현재 — GET-only 실제 현재성·공식 지원 근거·같은 전수 대기
 
+**추가 C 원문 모델:** [절차·경계·실패 원문](../../design/rm-census-source-cases.md). `/tmp/gp732-rm-source-cases.cwLbdgX0`의 source-cases.c는 초기 adapter compile exit1/실행0이고 source-cases-v2.c만 Heap typedef를 보정했다. vendor helper5개 bytes는 양 파일 모두 원문과 같다. strict compile/ASan/UBSan exit0 뒤 run.py의10개는 sandbox ptrace/LSan 거절로 수용0이었다. 같은 바이너리/설정/사례의 run-untraced.py 실제 exit0·10실행/10통과/stderr0을 raw와 SHA로 대조했다. 원문9파일/archive·독립 audit exit0이다. 초기10건·모델10건을 새 pytest/실제GPU/원래 전수 통과에 가산하지 않는다. 종료 writer/handle은 다시 실행하지 않는다.
+
 [원문/실패/지원 범위](../../design/pilot-scope-support-readback-v0731.md). 최초14008은6 GET 후 잘못된 helper namespace 가정에서 exit1·실제 원격 상실/변경으로 해석하지 않았다. 기존 v726 gpu-operator 범위와 제품 원래 UID/imageID 필터를 적용한44463은6 GET/exit0이다. 합계12 GET·원래 node2/boot/제품4/helper 유지·Secret/DB/host/GPU/변경0이다. 공식 OS8.1 릴리스/upgrade와 NVML API 문서는 HTTPS 원문/SHA로 보존했지만 실제 backend 적격성 증거가 아니다.
 
 새 생산/TEST/pytest0이며 문서 검증·source1713/보존45/원본11·원문 참조를 대조한다. 같은57080 coordinator/8worker 생존/PID·birth·명령과 부분 prefix 봉인·21525수집/2157실행·종료·통과는 최종 전수 통과가 아니다. main f6f698f 고정·재시작/이전 통과 가산·reader 종료 전 통합0이다. 다음은 지원580 query/대상 완료·실패/경쟁/공유/지연·독립 증거·실제 사용자GPU/중앙 비영 정산·다중노드와 같은 원래 전수 실제 종료 감사·동일 설치P2/P3/RC다.

@@ -1,5 +1,7 @@
 # v0.731 현재 — 실제 pilot 신원 유지·지원 범위·같은 전수 대기
 
+**추가 소스 경계 실험:** [원문 helper CPU 검증](rm-census-source-cases.md), [봉인 결과](../evidence/rm-census-source-cases-2026-10-18.json). exact580 archive9파일·helper5개 원문 bytes를 대조하고 MODEL adapter의10개 C 사례를 같은 ASan/UBSan/LSan 바이너리로 비추적 환경에서10실행/10통과·각 exit0/stderr0 확인했다. 초기 adapter compile 오류/LSan ptrace 거절10건은 보존·가산0이다. PID 변환 불가·OS_DESCRIPTOR 클래스 제외·shared-duped 별도 집계를 확인했지만 실제 driver/GPU/독립 end 뒤의 잔존 실측은 아니다. 새 생산/TEST/pytest0·RM/NVML/V6 원문 승격0이다. 다음은 이 구체적 누락·참조/지연 경계의 원래 실행 신원·독립 완료 출처 적격화이며 전체 kernel/global heap0 조건을 추가하지 않는다.
+
 [현재성/지원 근거·다음 개발·시험](pilot-scope-support-readback-v0731.md), [봉인 원문](../evidence/pilot-scope-support-readback-v0731-2026-10-18.json). 초기 검사기의 helper namespace 가정 오류/exit1을 보존했고 기존 gpu-operator 범위로 보정한6 GET/exit0까지 총12 GET이다. 같은 namespace/node UID/boot·노드2 Ready/uncordoned·제품718 원래4Pod UID/imageID·Ready/restart0·원래 helper Ready/restart2를 확인했다. host exec/driver·설치/TLS/DB/PVC/Unknown row 재검증·Secret/DB35·변경0이며 metadata Ready/capacity를 GPU 수용으로 표시하지 않는다.
 
 공식 OS8.1은 Spark 지원 릴리스/7.x upgrade 경로가 아니므로 임의 upgrade로 대체하지 않는다. NVML 문서의 Hopper 이상/running-process 지원 범위도 WS1 status0/610 정적 mapper와 구분하며 기존 ALL/RM 진단/물리 권위는 변경하지 않았다. 새 생산/TEST/pytest0·현재 source1713/보존 자료 불변이다.

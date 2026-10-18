@@ -2,6 +2,8 @@
 
 ## v0.731 현재 — 실제 지원 경계를 확인하고 불필요한 OS 작업 제외
 
+[추가 실행 근거](rm-census-source-cases.md): 정확580 helper5개를 수정 없이 CPU MODEL에 연결해10사례를 최종 sanitizer 유지 환경에서 통과시켰다. PID 누락/클래스 제외/duped와 owned 구분은 query0/이름만으로 반환을 만들 수 없는 구체적 경계다. 모델을 실제 driver 잔존이나 모든 대안 불가능으로 과장하지 않고, unrelated kernel/global heap0을 추가하지 않는다. 초기 adapter/LSan 거절을 보존했고 기존 diagnostic/회계 경계·main source·원래 전수는 불변이다. 진행 수치만을 위한 새 버전/전수·OS 재시작0이다.
+
 [실제 현재성·공식 지원 근거](pilot-scope-support-readback-v0731.md). 원래 helper namespace를 잘못 가정한 GET 검사기를 기존 gpu-operator 범위로 보정했다. 초기 exit1은 노드/helper 장애가 아니고 총12 GET·보정 exit0에서 원래 node boot/제품718/원래 helper 유지다. 제품/TEST·host/GPU/DB/Secret 변경0이다. 공식 OS8.1 preview/지원 대상/7.x upgrade 미지원과 NVML API 지원 범위를 대조해 임의 Spark upgrade나 WS1 status0의 전체 반환 승격을 하지 않는다.
 
 같은57080/8worker·source1713/main 고정·21525수집/봉인 부분2157통과는 최종 전수 통과가 아니다. 문서 branch만 검토/커밋·reader 종료 전 통합0이다. 다음은 지원580 query/오류·대상/GSP/공유/지연 완료·독립 증거 적격화/실제P1 중앙 비영 정산·다중노드→동일 설치P2/P3/RC·같은 전수 종료 감사다. Unknown/source 우회·완료한 OS/설치 반복0이다.

@@ -2,6 +2,8 @@
 
 ## v0.731 현재 — 실제 환경 유지·지원 계약 적격화 미완료
 
+**P1-O3/R2 추가 근거:** [exact580 helper CPU 실험](../../design/rm-census-source-cases.md)에서 PID 변환 불가·메모리 클래스 제외·owned/duped 차이를 원문5helper/9파일 대조와10개 MODEL 사례로 확인했다. 최종 같은 ASan/UBSan/LSan 바이너리의10실행/10통과·초기 adapter/ptrace 실패 보존·가산0·새 제품/TEST/pytest/실제GPU 수용0이다. 기존 ALL/RM 유사성만으로 새 backend를 켜지 않는다. 실제 대상이 독립 end/fence/FD-VMA 후에도 남는다는 실측은 아니며 원래 실행·위임/지연/GSP 완료 출처와 연결하는 적격 경로가 여전히 필요하다. 전수57080/21525건에 모델 통과를 가산하지 않는다.
+
 [현재 실제 근거·다음 개발/시험](../../design/pilot-scope-support-readback-v0731.md). GET-only 총12회·초기 namespace 가정 오류 exit1 보존/보정6 GET exit0이다. node UID/boot/Ready·제품718 원래4Pod UID/imageID·Ready/restart0·gpu-operator 원래 helper 유지다. host/driver/TLS/DB/PVC/Unknown 재검증·Secret/DB35/변경0·새 생산/TEST/pytest0이다. 공식 OS8.1은 Spark upgrade 대안이 아니고 NVML 지원 문서/WS1 status0/공개 정적 경로는 전체 반환 수용과 다르다.
 
 **P1-O3/R2** 지원580의 query/실패·경쟁/MIG·대상/GSP/공유/지연 완료와 원래 source/S1·독립 allocation/end/fence/전체 FD-VMA 적격화가 남는다. 이어 실제 같은 사용자GPU/LWS/기존 중앙 비영 정산·지원 다중노드→동일 설치P2→고정P3/RC다. **CI** 같은57080/8worker 실제 종료·전체 raw/JUnit/source 감사가 남는다.21525수집/봉인 부분2157통과는 최종 전수 통과가 아니며 main 고정·문서 branch만 검토/커밋·reader 종료 전 통합0·Unknown180/oldGap 보존·첫 배포판 미완료다.
