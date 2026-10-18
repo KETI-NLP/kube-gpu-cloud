@@ -2,6 +2,8 @@
 
 ## v0.731 현재 — 실제 환경 유지·지원 계약 적격화 미완료
 
+**새 우선순위·실제 V6 대조:** [같은 실행 대조/회귀 실패](../../design/paired-v6-census-comparison.md). actual55724 exit0·기존42hook/170FD·새 함수/권한/pin0·자기16KiB/metadata root4개·census2회다. census0인 import 유지 중에도 V6 private/page/DMA/import/SGT pending이 보이고 종료 뒤 같은 private free1/chain1을 확인했다. 사용자GPU/전체 물리 권위/정산은 아직 미수용이다. local MODEL6통과·기존설치/FD 정리 보존이다. 원래 전체57080은 봉인 부분14184 call 중14183통과/실패1이며 `same_head_competitors_issue_only_one_delete[0]`의 read-only journal `no such table: scope`를 먼저 보정해야 한다. main은 reader 종료까지 고정·원래 전체 종료 감사 후 초기 schema/scope publication의 결정적 경쟁 재현→durable publication 직렬화/실패·경쟁·재시작/DELETE 최대1회·Unknown 비재시도 회귀를 우선한다. 실제 GPU 수용을 통과시킬 목적으로 기존 진단을 승격하거나 경쟁 오류를 삼키지 않는다.
+
 **새 실제 근거:** [같은 실행의 census/import 비교](../../design/rm-census-import-live-comparison.md). 승인된 자기16KiB/기존 helper에서 단회6단계 census를 수집했다. source root 종료 뒤 import root를 아직 유지해도6필드0인 단계가 실제 있었다. 자기 root/FD 정리·기존22prefix/196source·제품718 current guard 보존·새 hook/설치/권한/driver/source/예약/정산0이다. local MODEL17통과와 실제6관측을 pytest21525/사용자GPU/물리 반환 수용에 가산하지 않는다. **P1-O3/R2**는 같은 실제 사용자 실행의 위임/import/지연 완료를 원래 source/S1·독립 allocation/end/fence/FD-VMA에 연결해야 한다. 이번에 없는 같은 실행 V6를 과거 v726으로 대체하지 않는다.
 
 **P1-O3/R2 추가 근거:** [exact580 helper CPU 실험](../../design/rm-census-source-cases.md)에서 PID 변환 불가·메모리 클래스 제외·owned/duped 차이를 원문5helper/9파일 대조와10개 MODEL 사례로 확인했다. 최종 같은 ASan/UBSan/LSan 바이너리의10실행/10통과·초기 adapter/ptrace 실패 보존·가산0·새 제품/TEST/pytest/실제GPU 수용0이다. 기존 ALL/RM 유사성만으로 새 backend를 켜지 않는다. 실제 대상이 독립 end/fence/FD-VMA 후에도 남는다는 실측은 아니며 원래 실행·위임/지연/GSP 완료 출처와 연결하는 적격 경로가 여전히 필요하다. 전수57080/21525건에 모델 통과를 가산하지 않는다.

@@ -2,6 +2,8 @@
 
 ## v0.731 현재 — GET-only 실제 현재성·공식 지원 근거·같은 전수 대기
 
+**추가 동일 실행 capture:** [정확한 절차/결과](../../design/paired-v6-census-comparison.md). `/tmp/gp734-paired-capture.uo93SZ47`에서 local pair MODEL6통과→사전검사64912 exit0(hook/메모리0)→actual55724 단회 exit0(기존42hook/170trace FD·자기16KiB·조회2)→4exec stderr0/전후 설치/FD 정리→독립 audit를 대조했다. 양쪽 census0과 V6 held pending1→closed private free1/SGT-DMA chain1은 순서 있는 동일 실행 증거이며 원자 동시/전체 반환은 아니다. 원래 전체57080의 complete-line prefix와 예외 원문을 snapshot으로 보존했다:21525수집/부분14184 call·teardown/14183 call 통과/실패1. scope 테이블 초기화 경쟁의 독립 결정적 재현은 아직 없으며 다음 수정/실패·경쟁·재시작 회귀 대상이다. 실제 도구/완료 writer는 재실행하지 않고 진행 중 전체만 원래 handle로 관측한다. 이전 무실패 snapshot을 현재로 채택하지 않는다.
+
 **추가 실제 자기 참조/census 비교:** [원문·수용 경계](../../design/rm-census-import-live-comparison.md). `/tmp/gp733-rm-live-scope.eJXroMUx`의 local MODEL17사례/전후 guard/actual6관측/독립 audit를 대조했다. 최초 loader __file__ 누락은 external 전에 exit1·보정 사전검사69125 exit0·실제 단회27117 exit0이다. actual/preflight/after exec 원문은 exit0/stderr0·자기 FD 집합 복귀/원래 parent·22prefix/196source를 확인했다. 새 hook/프로그램/pin·설치·source/중앙 예약/정산0·사용자GPU 계산0이다. 같은 실행의 V6 capture가 없으므로 v726과 결합하거나17MODEL/6관측을 pytest/물리 반환/정산 통과에 가산하지 않는다. 원래 종료 writer/handle은 재실행하지 않는다.
 
 **추가 C 원문 모델:** [절차·경계·실패 원문](../../design/rm-census-source-cases.md). `/tmp/gp732-rm-source-cases.cwLbdgX0`의 source-cases.c는 초기 adapter compile exit1/실행0이고 source-cases-v2.c만 Heap typedef를 보정했다. vendor helper5개 bytes는 양 파일 모두 원문과 같다. strict compile/ASan/UBSan exit0 뒤 run.py의10개는 sandbox ptrace/LSan 거절로 수용0이었다. 같은 바이너리/설정/사례의 run-untraced.py 실제 exit0·10실행/10통과/stderr0을 raw와 SHA로 대조했다. 원문9파일/archive·독립 audit exit0이다. 초기10건·모델10건을 새 pytest/실제GPU/원래 전수 통과에 가산하지 않는다. 종료 writer/handle은 다시 실행하지 않는다.
