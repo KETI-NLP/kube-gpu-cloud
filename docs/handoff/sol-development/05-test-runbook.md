@@ -1,6 +1,14 @@
 # 05 — 개발·시험·빌드·증거 기록 실행 안내
 
-## v0.726 현재 — 전체 V6의 실제 owner 종료·읽기 복구·정리
+## v0.728 현재 — 닫힌 API 상태 오류·실제 readonly 지원 대조
+
+[명령·실패 보존·경계](../../design/pre-reserve-driver-status-v0728.md). 최종 관련74247은 actual exit0·10파일442수집/call/종료/통과·신규13·실패/오류/skip0·경고2다. collection/raw phase/JUnit·source1713 전후SHA를 대조했고 예비35는 가산0이다. 실제 두 노드 read19052·보정 Spark probe18994·사용자TLS/current35037·독립 감사도 exit0이다. Spark probe의 내부 ALL status2/probe_accepted=false를 wrapper exit0/실행 권위로 바꾸지 않는다. 원래 종료 handle/O_EXCL writer는 재poll/재실행하지 않는다.
+
+정적10명령/mypy680·681파일21525수집은 모두 실제 종료0이다. 초기 static 도구 import 경로와 후속 감사의 UUID4 display ID raw 비교 오류는 exit1 원문 보존·제품 오류/테스트 통과로 합산0이다. 이미 끝난10명령/수집을 다시 돌리지 않고 source-proven11개 UUID4 TEST display 규칙만 기존 감사기로 정규화해 신규13/누락0을 확인했다. 최신 소스의 전체 전수 실행/통과0이며 이전 소스21512 통과를 소급하지 않는다.
+
+신규 실패코드1/2/3/4/13·init/shutdown·임의 operation/status redaction·거절 뒤 fresh current 재검사·기존32병렬 driver 조회/권한 상실·bootstrap/physical source 회귀를 포함한다. PostgreSQL이 필요한 LOCAL TEST는 새 /tmp fixture뿐이며 live GPU/반환 양성은 TEST다. 실제 metadata 조회는 driver init/shutdown만·사용자GPU/예약/source rotation/driver교체0이다. 다음은 완전 inventory/독립 end/fence 적격화와 실제 사용자GPU·중앙 정산·지원 다중노드, 동일 설치P2/P3/RC·최종 고정소스 전수다.
+
+## v0.726 이력 — 전체 V6의 실제 owner 종료·읽기 복구·정리
 
 [실제 절차·초기 실패·경계](../../design/installed-v6-owner-loss-acceptance-v0726.md). 현재 검사78360/실제 전체74024/최종정리25501/API32980·독립 감사 actual exit0이다. 설치39 SHA/원래 mount·44map/42program/42link/128pin·owner exit0/pidfd·같은 keyless receipt 복구·자기 import-held→exporter close/importer-held→모든 자기 참조 close·해제 연결1/private free-return1·miss/error0·128핀 planned retire/256이름 부재·임시 Pod/정책 원래 UID 정리·제품718/Unknown180 보존을 대조했다. 원래 종료 handle/O_EXCL writer를 재poll/재실행하지 않는다.
 

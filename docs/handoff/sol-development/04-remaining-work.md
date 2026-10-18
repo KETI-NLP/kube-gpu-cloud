@@ -1,6 +1,14 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
-## v0.726 현재 — 전체 V6 원래 owner-loss 복구·자기 참조 수용
+## v0.728 현재 — P1 예약 전 driver 거절 원인 식별 보정
+
+[구현·실제 대조·잔여](../../design/pre-reserve-driver-status-v0728.md). 공식 probe의 NVML 실패를 닫힌 API/숫자 상태로 구분하되 기존 ALL/ABI/현재성·동일 metadata 정리·physical source 거절은 유지했다. 현재 root 조회의 WS1/610.43.02 ALL3=0, Spark/580.178.04 ALL3=2이며 Spark의 보정 공식 probe도 V6 호환 검사 뒤 정확히2로 거절했다. 예약/S1/사용자GPU/새 source/key/권한·driver 변경0이다. 읽기 성공은 GPU 반환/정산이 아니다.
+
+관련10파일442수집/call/종료/통과·신규13·실패/오류/skip0·정적10명령/mypy680 통과다. 최신 전체681파일21525수집만·전수0이며 수정 전 소스21512/예비35를 합산하지 않는다. 제품718/설치39·22prefix/196source/Unknown180/예약/Credit·원본/동결은 보존했다.
+
+다음 **P1-O3/R2**는 현재 Spark 지원 driver의 완전 inventory와 독립 allocation/end/fence/host FD-VMA 적격화다. source 회전/재설치·관측 callback 수만 늘려 이 선행 조건을 대체하지 않는다. WS1 읽기 성공만으로 다중노드 요구를 줄이지 않으며 실제 사용자GPU/LWS/공식 source/S1/raw/archive/headACK/current·기존 중앙 비영 정산·지원 다중노드/진척·ETA/중지/drain→동일 설치P2/P3/RC를 완료해야 한다. first release 미완료·oldGap/Unknown 소급 해제0이다.
+
+## v0.726 이력 — 전체 V6 원래 owner-loss 복구·자기 참조 수용
 
 [실제 결과·남은 조건](../../design/installed-v6-owner-loss-acceptance-v0726.md). 기존 승인 helper에서42hook/44map/170FD·128핀의 실제 owner exit0/pidfd→같은 keyless 원래 receipt 복구·재부착0·자기16KiB NO_MAP import–SGT–DMA 해제 연결1/exporter-private free-return1·miss/error0·명시적128핀 retire/256이름 부재를 수용했다. 기존22prefix/196source·helper/boot·제품718 Ready4/restart0·사용자TLS·Unknown180/예약/Credit/DB/PVC 보존·임시 Pod/정책2개 원래 UID 정리다. 새 pytest/생산TEST 변경0·이전 source 동일 전수21512 합산0이다.
 

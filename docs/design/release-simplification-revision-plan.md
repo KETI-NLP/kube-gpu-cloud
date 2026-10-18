@@ -1,6 +1,12 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
-## v0.726 현재 — 권한을 늘리지 않고 기존 helper의 전체 복구 경로 검증
+## v0.728 현재 — 권한·지원 계약 실패 구분, 불필요한 재시도 방지
+
+[구현·실제 근거](pre-reserve-driver-status-v0728.md). 같은 root에서도 WS1/610 ALL3=0·Spark/580 ALL3=2임을 확인하고 공식 예약 전 probe가 실패한 닫힌 API/숫자 상태만 안전하게 보고하도록 보정했다. ALL 필수 검사·현재 권한/ELF/ABI/metadata 정리·RM 부분 관측의 physical source 거절은 유지한다. 예약/S1/source 회전/새 권한·driver·설치·중앙 회계 변경0이며 package756/native 입력은 같다. 관련442/신규13·정적10명령/mypy680 통과, 최신 전체21525수집만/전수0이다. 이전 소스21512/예비35는 합산하지 않는다.
+
+현재 지원 driver의 완전 inventory·독립 end/fence 적격화가 실제P1의 선행 조건이다. capsule/epoch/owner-loss 반복이나 부분 목록 합성·권한 확대·임의 driver 교체로 대신하지 않는다. WS1 읽기 성공만으로 전체 다중노드 목표를 줄이지 않고 실제 사용자GPU/LWS/기존 중앙 비영 정산→지원 다중노드→동일 설치P2→고정 범위P3/RC를 유지한다. helper metadata/균형 counter·404/Pod 종료·timeout으로 Unknown을 해제하지 않는다.
+
+## v0.726 이력 — 권한을 늘리지 않고 기존 helper의 전체 복구 경로 검증
 
 [실제 근거·다음 단계](installed-v6-owner-loss-acceptance-v0726.md). 일반 Pod의 V6 exporter 신원 검사가 CAP_SYSLOG 부재로 거절되는 실행 환경 차이를 읽기 대조했다. 권한/커널 설정을 완화하거나 실패 actor를 재시작하지 않고, 이미 승인된 기존 helper에서 별도 원래 전체42hook/128pin owner-loss·keyless 같은 receipt 복구·자기 import 해제 연결/private free·명시적 retire/정리를 실제 수용했다. 이 경로를 일반 Pod나 공식 사용자 S1 수용으로 대체하지 않는다. 초기 harness/기본값 처리 실패도 보존·통과 가산0이며 새 product/TEST·pytest0·기존 source1713/동결45/중앙 회계/Unknown180 불변이다.
 

@@ -2,7 +2,13 @@
 
 ## 현재 상태
 
-## v0.726 현재
+## v0.728 현재
+
+[예약 전 driver 오류 보고 보정·실제 노드 대조](docs/design/pre-reserve-driver-status-v0728.md): 공식 probe가 닫힌 NVML API 이름과 숫자 상태만 보고하도록 구현했다. ALL 필수 검사/현재 권한·동일 metadata session 정리는 유지하며 부분 모드 fallback은 없다. 현재 root 조회에서 WS1/610.43.02의 ALL3은0, Spark/580.178.04는2(Invalid Argument)다. 보정 probe는 Spark의 V6 readonly 호환 검사 뒤 ALL에서 정확히 거절했고 예약/S1/사용자GPU/정산0이다. 권한 추가나 source 회전으로 해결됐다고 표시하지 않는다.
+
+관련10파일 **442수집/실행/종료/통과·신규13·실패/오류/skip0**, 정적10명령/mypy680 통과다. 최신 전체681파일 **21525수집만·전수 실행/통과0**이며 이전 소스21512통과는 합산하지 않는다. 실제 제품718/설치39·22prefix/196source·사용자TLS/Unknown180/예약/Credit 보존이다. 다음 P1-O3/R2는 현재 지원 driver의 완전 inventory·독립 end/fence/FD-VMA 적격화→같은 실제 사용자GPU/LWS/중앙 비영 정산·지원 다중노드→동일 설치P2/P3/RC다. 첫 배포판은 미완료다.
+
+## v0.726 이력
 
 [실제 전체 V6 owner-loss·원래 객체 복구](docs/design/installed-v6-owner-loss-acceptance-v0726.md): 기존 승인 helper에서42hook/44map/170FD·128핀을 생성하고 owner 실제 exit0/pidfd 종료 뒤 같은 keyless 영수증으로 재부착 없이 복구했다. 자기16KiB NO_MAP import–SGT–DMA 해제 연결1·exporter-private free-return1·오류/누락0·128핀 명시적 종료/256이름 부재를 확인했다. 임시 Pod/정책2개 정리·기존 helper/22경로/196source·제품718 Ready4/restart0·사용자TLS/Unknown180/예약/Credit 보존이다.
 

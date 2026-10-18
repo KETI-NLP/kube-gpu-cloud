@@ -51,6 +51,8 @@ int nvmlDeviceGetRunningProcessDetailList(void *h,Detail *d){
  if(d->mode!=3 || d->version!=(24u|(1u<<24)) || d->count!=4096 || !d->processes)return 90;
  if(fault==7)return 13;
  if(fault==18)return 2; /* TEST legacy driver rejects ALL, not an empty list. */
+ if(fault==19)return 3; /* TEST not supported, never try a partial mode. */
+ if(fault==20)return 4; /* TEST no permission, distinct from invalid argument. */
  d->count=fault==8?4097:(fault==9?2:1);
  d->processes[0]=(Proc){observer,0,UINT32_MAX,UINT32_MAX,0};
  d->processes[1]=d->processes[0];

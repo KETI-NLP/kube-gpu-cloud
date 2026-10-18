@@ -16,11 +16,42 @@ from gpu_platform_evidence import canonical
 from gpu_platform_evidence.runtime_gpu_driver import physical_declaration as declaration
 
 PROFILE = "gpu-platform-first-nvml-all-readability/v1"
+NVML_CALLS = frozenset(
+    {
+        "nvmlInit_v2",
+        "nvmlShutdown",
+        "nvmlSystemGetDriverVersion",
+        "nvmlDeviceGetCount_v2",
+        "nvmlDeviceGetHandleByIndex_v2",
+        "nvmlDeviceGetRunningProcessDetailList",
+    }
+)
 
 
 def check(value):
     if not value:
         raise ValueError("FirstDriverALLReadabilityRejected")
+
+
+class NVMLCallRejected(ValueError):
+    """Closed API name/numeric status only, never library or remote error text.
+
+    A mode-3 invalid-argument is not a no-permission response or an empty ALL
+    inventory. No retry, alternate mode, readiness or authority is implied.
+    """
+
+    def __init__(self, operation, status):
+        check(type(operation) is str and operation in NVML_CALLS)
+        check(type(status) is int and 0 < status < 2**32)
+        self.operation, self.status = operation, status
+        super().__init__(f"FirstDriverALLReadabilityRejected:{operation}:{status}")
+
+
+def nvml_ok(operation, status):
+    check(type(operation) is str and operation in NVML_CALLS)
+    check(type(status) is int and 0 <= status < 2**32)
+    if status:
+        raise NVMLCallRejected(operation, status)
 
 
 def probe_execution(execution, expected_scope, current):
@@ -86,24 +117,31 @@ def probe(value, expected_scope, current):
         # cleanup of this SAME metadata session or authorize reconnect/retry.
         shutdown = functions["nvmlShutdown"]
         try:
-            check(functions["nvmlInit_v2"]() == 0)
+            nvml_ok("nvmlInit_v2", functions["nvmlInit_v2"]())
             original()
             version = ctypes.create_string_buffer(96)
-            check(functions["nvmlSystemGetDriverVersion"](version, 96) == 0)
+            nvml_ok(
+                "nvmlSystemGetDriverVersion", functions["nvmlSystemGetDriverVersion"](version, 96)
+            )
             check(version.value.decode("ascii") == value["driver_version"])
             count = U()
-            check(functions["nvmlDeviceGetCount_v2"](ctypes.byref(count)) == 0)
+            nvml_ok(
+                "nvmlDeviceGetCount_v2", functions["nvmlDeviceGetCount_v2"](ctypes.byref(count))
+            )
             check(0 < count.value <= 64)
             for index in range(count.value):
                 original()
                 handle = H()
-                check(functions["nvmlDeviceGetHandleByIndex_v2"](index, ctypes.byref(handle)) == 0)
+                nvml_ok(
+                    "nvmlDeviceGetHandleByIndex_v2",
+                    functions["nvmlDeviceGetHandleByIndex_v2"](index, ctypes.byref(handle)),
+                )
                 check(handle.value)
                 array = (_Process * 4096)()
                 body = _Detail(ctypes.sizeof(_Detail) | (1 << 24), 3, 4096, array)
-                check(
-                    functions["nvmlDeviceGetRunningProcessDetailList"](handle, ctypes.byref(body))
-                    == 0
+                nvml_ok(
+                    "nvmlDeviceGetRunningProcessDetailList",
+                    functions["nvmlDeviceGetRunningProcessDetailList"](handle, ctypes.byref(body)),
                 )
                 check(
                     body.version == ctypes.sizeof(_Detail) | (1 << 24)
@@ -113,12 +151,12 @@ def probe(value, expected_scope, current):
                 check(ctypes.addressof(body.processes.contents) == ctypes.addressof(array))
                 original()
             after = U()
-            check(
-                functions["nvmlDeviceGetCount_v2"](ctypes.byref(after)) == 0
-                and after.value == count.value
+            nvml_ok(
+                "nvmlDeviceGetCount_v2", functions["nvmlDeviceGetCount_v2"](ctypes.byref(after))
             )
+            check(after.value == count.value)
         finally:
-            check(shutdown() == 0)
+            nvml_ok("nvmlShutdown", shutdown())
         original()
     original()
     return dict(

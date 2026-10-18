@@ -1,4 +1,16 @@
-# v0.726 현재 — 기존 helper의 전체 V6 owner-loss·원래 핀 복구 수용
+# v0.728 현재 — 예약 전 NVML 실패의 안전한 식별·현재 두 노드 대조
+
+[구현·실제 결과·다음 개발/시험](pre-reserve-driver-status-v0728.md), [봉인 원문](../evidence/pre-reserve-driver-status-v0728-2026-10-18.json). 기준b48eb07/schema062에서 공식 `runtime_first_driver_probe`의 오류를 닫힌6개 API 이름/비음수 uint32 상태로 검증하고 nonzero만 `NVMLCallRejected`로 보고한다. 잘못된 타입/임의 문자열은 기존 generic 오류다. 입력 신원/ELF SHA·현재 권한·고정 ALL3/ABI/배열·metadata shutdown과 원래 거절 경계는 불변이며 재시도/부분 모드 fallback·새 권위/회계기는 없다. 구현1/TEST2개만 변경·나머지1710파일/패키지payload756/native 입력은 같다.
+
+같은 현재 node UID/boot/helper/제품718을 확인한 실제 root metadata 조회에서 **WS1/610.43.02는 mode0/1/2/3/4→0/0/0/0/2**, **Spark/580.178.04는0/0/0/2/2**다. 보정한 공식 probe를 Spark의 원래 설치39에서 메모리로 실행해 V6 readonly 호환 검사 뒤 `nvmlDeviceGetRunningProcessDetailList:2` 거절을 확인했다. wrapper exit0은 진단 성공이지 ALL 성공이 아니다. 새 hook/pin·권한/driver·source/key/epoch·예약/S1/사용자GPU/비영 정산0이다. WS1 ALL 읽기 성공도 idle/물리 반환 권위가 아니다.
+
+관련10파일 **442수집/call/종료/통과·신규13·실패/오류/skip0·actual exit0**, collection/raw/JUnit/source1713 전후SHA를 대조했다. 정적10명령·mypy680 통과·최신 전체681파일 **21525수집만·전수 실행/통과0**이다. 수정 전 소스의21512 전체 통과/예비35 통과를 가산하지 않는다. 정적 도구의 초기 import 경로 오류와 UUID4 TEST display ID 비교 오류는 보존했고 원래10명령/수집을 반복하지 않았다. source-proven11개 display 정규화만 기존 감사 규칙으로 대조했다.
+
+기존 제품718 Ready4/restart0/원래 UID·설치39 SHA·사용자TLS·DB/PVC/non-release·node/helper·22prefix/196source·Unknown180/예약/Credit 차단을 보존했다. DB35/수동SQL/기존 capsule 재설치·oldGap 소급 해제0이다. 현재 driver 경로가 막힌 채 source binding/epoch만 갱신하거나 bootstrap/사용자 예약을 반복하지 않았다.
+
+다음 **P1-O3/R2:** 현재 Spark 지원 driver에서 완전 inventory·독립 allocation/end/fence/host FD-VMA를 기존 physical fact/source/journal 경로로 적격화한다. WS1의 ALL 읽기와 Spark의 부분 RM/V6 복구를 합쳐 전체 반환으로 승격하거나 임의 driver 교체로 시험을 통과시키지 않는다. 그 뒤 같은 실제 사용자GPU/LWS의 공식 source/S1/raw/archive/headACK/replay/current→기존 중앙 비영 usage/release/원장/Credit·지원 다중노드/진척·ETA/중지/drain→동일 설치P2 공식 여정/복구→고정 범위P3/RC·최종 고정 소스 전수다. 실제 사용자GPU/정산·첫 배포판 미완료를 유지한다.
+
+# v0.726 이력 — 기존 helper의 전체 V6 owner-loss·원래 핀 복구 수용
 
 [실제 실패/성공·다음 개발/시험](installed-v6-owner-loss-acceptance-v0726.md), [봉인 원문](../evidence/installed-v6-owner-loss-acceptance-v0726-2026-10-18.json). source5bdb283/구현4a64082/schema062·같은 설치724/제품718을 유지했다. 일반 관측 Pod의 실제 actor는4포트 후 EXPORT factory 전에 거절됐고 pin 선언/영수증/GPU작업0이다. 별도 진단의 자기153FD close/EBADF·원래 actor 종료를 확인했다. 읽기 전용 대조에서 Pod CAP_SYSLOG=false/kptr_restrict1·text/symbol/ops 거절, 기존 helper CAP_SYSLOG=true·같은 검사 통과를 확인했다. 새 capability/sysctl/OS/driver/runtime/RBAC/CNI 변경0이며 일반 Pod의 V6 수용은 미완료다.
 

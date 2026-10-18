@@ -170,3 +170,64 @@ def test_reader_closes_on_ABI_rejection(probe, monkeypatch):
     with pytest.raises(ValueError):
         module.probe(declaration, SCOPE, current)
     assert closed == [True]
+
+
+@pytest.mark.parametrize(
+    ("fault", "operation", "status"),
+    [
+        (1, "nvmlInit_v2", 1),
+        (7, "nvmlDeviceGetRunningProcessDetailList", 13),
+        (18, "nvmlDeviceGetRunningProcessDetailList", 2),
+        (19, "nvmlDeviceGetRunningProcessDetailList", 3),
+        (20, "nvmlDeviceGetRunningProcessDetailList", 4),
+        (17, "nvmlShutdown", 1),
+    ],
+)
+def test_closed_numeric_API_failure_is_not_permission_empty_inventory_or_fallback(
+    probe, fault, operation, status
+):
+    declaration, current, lib, _, _ = probe
+    lib.TEST_set(fault, os.getpid())
+    with pytest.raises(module.NVMLCallRejected) as caught:
+        module.probe(declaration, SCOPE, current)
+    error = caught.value
+    assert (error.operation, error.status) == (operation, status)
+    assert str(error) == f"FirstDriverALLReadabilityRejected:{operation}:{status}"
+    assert declaration["library"] not in str(error) and declaration["library_sha256"] not in str(
+        error
+    )
+    assert lib.TEST_starts() == lib.TEST_stops() == 1
+
+
+@pytest.mark.parametrize(
+    ("operation", "status"),
+    [
+        ("TEST-secret-must-not-be-exported", 2),
+        (None, 2),
+        ("nvmlInit_v2", True),
+        ("nvmlInit_v2", -1),
+        ("nvmlInit_v2", 2**32),
+        ("nvmlInit_v2", "TEST-secret-must-not-be-exported"),
+    ],
+)
+def test_untrusted_diagnostic_fields_stay_generic_and_redacted(operation, status):
+    with pytest.raises(ValueError) as caught:
+        module.nvml_ok(operation, status)
+    assert type(caught.value) is ValueError
+    assert str(caught.value) == "FirstDriverALLReadabilityRejected"
+
+
+def test_fresh_read_after_failure_rechecks_current_and_never_adopts_old_readiness(probe):
+    declaration, current, lib, controls, _ = probe
+    lib.TEST_set(18, os.getpid())
+    with pytest.raises(module.NVMLCallRejected) as caught:
+        module.probe(declaration, SCOPE, current)
+    assert caught.value.status == 2
+    lib.TEST_set(0, os.getpid())
+    result = module.probe(declaration, SCOPE, current)
+    assert result["metadata_session_closed"] and not result["quiescence_verified"]
+    assert lib.TEST_starts() == lib.TEST_stops() == 2
+    controls["lost"] = True
+    with pytest.raises(OSError, match="TEST-original-current-lost"):
+        module.probe(declaration, SCOPE, current)
+    assert lib.TEST_starts() == lib.TEST_stops() == 2
