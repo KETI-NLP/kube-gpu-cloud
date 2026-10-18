@@ -2,6 +2,8 @@
 
 ## v0.734 현재 — 최신 전수 종료·독립 감사 완료
 
+**새 P1 후보 검증:** [원문·실패·수용 경계](../../design/gsp-queue-copy-boundary.md). `/tmp/gp745-rpc-copy-boundary.HAoW1gFi`의 read19811 actual exit0/dc7457은 GET6+기존 helper 읽기1·OS 후보/양성14/current module을 대조했다. 공개 ELF c1ba5c exit0/상대 branch 제어5·최초 compile93937 exit1(모델 adapter 타입/들여쓰기) 보존→adapter만 보정한 compile64122 exit0·run dabe07 exit0/20MODEL통과·audit41888 exit0다. source helper4·assert/Wall/Wextra/Werror/ASan/UBSan/LSan 유지·host ELF/주소/payload 반출0이다. 완료한 reader/model/audit/publish writer는 다시 실행하지 않는다. 새 pytest/실제 hook/메모리 수집/GPU/정산0이며 이20/5를 최신 전수21544에 합산하지 않는다. 다음은 제한 ABI decoder의 실패/경쟁/재시작 시험이고 실제 capture는 별도 영향 대조 후다.
+
 [실제 결과·감사·수용 경계](../../design/current-full-closure-v0734.md). 기존10037 실제 exit0/chunk d1d86c·8worker 모두0·21544수집/call/teardown/통과·실패/오류/skip0다. `/tmp/gp743-current-full-audit.VtXzznWP/session-observed-terminal.json`은 실제 tool 종료 뒤에만 생성했다. 준비 자료/기존90참조 해시 대조 뒤 `audit-current.py`를 한 번 실행했고72478 actual exit0/chunk1e7cf5·`final-audit.json`으로 raw/순서/phase/report/JUnit/source1714 전후·동결45를 대조했다. controls의 원래 실패1·RAM 변조8거절·premature 거절은 현재 통과에 합산하지 않는다.
 
 **완료 writer/handle 재실행 금지:** 10037/57080 재poll·`audit-current.py`/controls/negative-preflight/과거 publish·review writer 재실행0이다. 이 결과를 partial snapshot으로 되돌리거나 같은 source 전수를 새로 실행하지 않는다. 문서 검토·정상 통합 후 같은 c74 설치물과 실제 P1 적격화/사용자GPU/LWS/기존 중앙 비영 정산·다중노드→동일 설치P2→고정P3/RC로 진행한다. DB35/실제 cluster·GPU·정산 변경0·첫 배포판 미완료다. 아래 실행 중 표시는 당시 이력이다.

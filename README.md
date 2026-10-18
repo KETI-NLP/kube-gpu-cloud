@@ -4,6 +4,8 @@
 
 ## v0.734 현재
 
+[P1 새 관측 후보·다음 로컬 구현](docs/design/gsp-queue-copy-boundary.md): 고정 source/공개 ELF의 GSP 큐→OS copy 경로와 동일 Spark의 trace 적격성·helper4 MODEL20통과/ELF 제어5를 확인했다. 실제 hook/메모리 수집/GPU·정산0·새 physical profile 미수용이다. 다음은 실제 ABI/원래 실행 귀속·완전 frame/checksum/dual sequence/결과의 제한 decoder와 실패·경쟁·재시작 시험이다. 신규 collector 영향은 기존 V6 승인과 대조하며 완료한 전수/OS/설치를 반복하지 않는다.
+
 [최신 전수 종료·독립 감사·잔여](docs/design/current-full-closure-v0734.md): source c74f51a·1714 고정10037의682파일 **21544수집/실행/정리/통과·실패/오류/skip0·actual exit0**, 8worker 모두0·감사72478 exit0이다. 원문/순서/JUnit/source 전후SHA를 대조했고 원래 실패·관련353·MODEL22 합산0이다. 종료된 전수 재실행/재poll0·문서만 검토/통합하며 같은 source의 최신 LOCAL 설치물은 재빌드하지 않는다. 실제P1 GPU/LWS/독립 적격 증거/기존 중앙 비영 정산·다중노드→동일 설치P2→고정P3/RC가 남으며 첫 배포판 미완료다.
 
 ## v0.734 이력 — 설치물 준비·전수 실행 중

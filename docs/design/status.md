@@ -1,5 +1,7 @@
 # v0.734 현재 — 최신 고정 전수21544통과·실제P1 수용 잔여
 
+**P1-O3/R2 새 관측 후보:** [GSP 큐 복사 경계](gsp-queue-copy-boundary.md), [봉인 원문](../evidence/gsp-queue-copy-boundary-2026-10-19.json). 고정580 source와 공개 signed ELF에서 큐 송수신→port→`os_mem_copy` 직접 경로를 대조했고, 실제 동일 Spark 읽기1회/GET6·양성14에서 OS 경계가 trace 목록에 있음을 확인했다. 수정 없는 helper4개의 CPU MODEL20실행/20통과·ELF 제어5·독립 audit41888 exit0다. 복사와 유효 응답/최종 완료는 다르며 실제 hook·kernel memory capture·GPU·정산0/새 physical profile 미수용이다. 다음 로컬 구현은 실제 ABI/원래 실행 귀속·완전 frame/checksum·dual sequence/결과의 제한 decoder와 실패/경쟁/재시작 거절이다. 신규 고빈도 hook/RPC 접근 영향은 기존 V6 승인과 별도로 구체화·대조한다. 완료된 전수·V6/OS를 반복하지 않는다.
+
 [종료 결과·독립 감사·다음 작업](current-full-closure-v0734.md), [봉인 원문](../evidence/current-full-closure-v0734-2026-10-19.json). main443d691/source c74f51a·1714개 고정 전수10037은 **682파일21544수집/call/teardown/통과·실패/오류/skip0·actual exit0**, 8worker 모두0으로 종료됐다. 독립 감사72478 exit0으로 raw/순서/phase/JUnit/source 전후SHA를 대조했다. 원래21524통과/실패1·exit1과 관련353·MODEL22는 별도 보존·합산0이다. 종료된10037/57080 재poll·전수 재시작0이다.
 
 reader 고정 조건은 해소됐고 기록은 문서만 검토·커밋·정상 통합한다. 같은 source의 최신 LOCAL 설치물은 재빌드하지 않는다. 실제 cluster/GPU/DB35/정산 변경0·제품718/Unknown180/source196/oldGap 보존·첫 배포판 미완료다.

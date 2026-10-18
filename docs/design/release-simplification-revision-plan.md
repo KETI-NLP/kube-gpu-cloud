@@ -2,6 +2,8 @@
 
 ## v0.734 현재 — 고정 전수 통과·반복 없는 실제 수용으로 이동
 
+**관측 가능한 경계로 한정:** [GSP queue-copy 검증](gsp-queue-copy-boundary.md)은 보호 core 함수를 재부착하지 않고 공개 source/ELF의 OS 복사 경로·현재 Spark 적격성·helper4 MODEL20/ELF 제어5를 대조했다. 이 단계는 새 observer·physical source가 아니다. 다음은 실제 ABI/원래 실행 귀속·완전 frame/checksum/dual sequence/결과의 제한 decoder와 유실·경쟁·재시작 거절이다. generic copy/consume0을 반환으로 승격하거나 무제한 데이터 수집·기존 V6 승인 범위 확대를 추정하지 않는다. 완료한 전수/설치물/OS 반복과 새 회계기 없이 같은 실제 P1→동일 설치P2→고정P3/RC를 유지한다.
+
 [최종 전수·독립 감사·다음 필수 작업](current-full-closure-v0734.md). main443d691/source c74f51a·1714 고정10037은21544수집/실행/정리/통과·실패/오류/skip0·actual exit0이며 raw/순서/JUnit/8exit/source를 감사72478 exit0으로 대조했다. 원래 실패와 관련353·MODEL22를 보존하고 가산하지 않는다. 전수 대기 조건은 해소됐고 같은 source의 최신 LOCAL 설치물을 문서 갱신 때문에 다시 빌드하지 않는다.
 
 문서 검토·커밋·정상 통합 후 P1-O3/R2 공식 관측 가능한 완료 출처/동일 실행 귀속과 실제 사용자GPU/LWS·원래 source/S1·독립 전체 증거/기존 중앙 비영 정산·다중노드→동일 설치P2→고정P3/RC를 진행한다. notrace 우회·완료한 V6/OS/owner-loss 반복·Unknown/source/프로젝트 우회0·새 회계기/선택 기능0·첫 배포판 미완료다. 아래 부분 전수·대기 수치는 당시 이력이다.

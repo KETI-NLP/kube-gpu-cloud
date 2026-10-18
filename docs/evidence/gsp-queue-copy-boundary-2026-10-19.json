@@ -1,0 +1,895 @@
+{
+  "audit": {
+    "observed_at": "2026-10-18T17:05:30.127219+00:00",
+    "exact_public_source_and_loaded_module_chain": true,
+    "public_helpers_unmodified": 4,
+    "actual_readonly_queries": 1,
+    "actual_GET_guards": 6,
+    "positive_controls": 14,
+    "eligible_boundary": "os_mem_copy",
+    "actual_hook_or_kernel_memory_capture": false,
+    "public_ELF_named_edges": 6,
+    "public_relative_decoder_controls_passed": 5,
+    "MODEL_selected_executed_passed": 20,
+    "initial_adapter_failure_preserved": true,
+    "warnings_asserts_ASan_UBSan_LSan_maintained": true,
+    "source1714_frozen45_preserved": true,
+    "new_production_TEST_pytest_or_accounting": 0,
+    "new_physical_backend_qualified": false,
+    "actual_GPU_or_nonzero_settlement": false,
+    "first_release_complete": false,
+    "private_references": [
+      {
+        "path": "/tmp/gp745-rpc-copy-boundary.HAoW1gFi/inspect-public-elf.py",
+        "bytes": 5315,
+        "sha256": "ac3fd646f6a7751491d60e337c28b7e4e5152c3e91bdc93041964982deef5589"
+      },
+      {
+        "path": "/tmp/gp745-rpc-copy-boundary.HAoW1gFi/compile-v2.stderr",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "path": "/tmp/gp745-rpc-copy-boundary.HAoW1gFi/portMemCopy.original.c",
+        "bytes": 703,
+        "sha256": "d790de9d2a6b373b500bbeaf1320e49e6b41d458a822938410cc099cf3260cd3"
+      },
+      {
+        "path": "/tmp/gp745-rpc-copy-boundary.HAoW1gFi/queue-copy-source-model-v2.c",
+        "bytes": 24203,
+        "sha256": "a4e0a187365365e38a1308618d28604c49e0e18dfb7477bca7146ef1d8b0be64"
+      },
+      {
+        "path": "/tmp/gp745-rpc-copy-boundary.HAoW1gFi/public-elf-call-boundary.json",
+        "bytes": 1954,
+        "sha256": "836d8fdb29fda8ca52e6347806cdc82979757b48ee9a56a18ae78988b413ee06"
+      },
+      {
+        "path": "/tmp/gp745-rpc-copy-boundary.HAoW1gFi/run-model-result.json",
+        "bytes": 2438,
+        "sha256": "aa2a1c76666d202db62df4dbe0eade18fe4e5bfb9101f2db7ce729fe4a13fb21"
+      },
+      {
+        "path": "/tmp/gp745-rpc-copy-boundary.HAoW1gFi/prepare-model.py",
+        "bytes": 2860,
+        "sha256": "dcb92509b2ef68f4bb0b14ac3ac5fbda70039884af7062f65b013b36cb9db8ec"
+      },
+      {
+        "path": "/tmp/gp745-rpc-copy-boundary.HAoW1gFi/compile.stderr",
+        "bytes": 1471,
+        "sha256": "841339674da64d8a0952b681ed018e5cf39ccd00918b5b38c5b8eefe999da051"
+      },
+      {
+        "path": "/tmp/gp745-rpc-copy-boundary.HAoW1gFi/read-exec-terminal.json",
+        "bytes": 66,
+        "sha256": "533dbd0729eee44a30354f7693cb025e8d5c388f58671a8045e97b04ed37ca0d"
+      },
+      {
+        "path": "/tmp/gp745-rpc-copy-boundary.HAoW1gFi/prepare-model-v2-result.json",
+        "bytes": 2169,
+        "sha256": "171415a599c624233ce9c943a0951d8bc36e95ca42e307f68334abeb660fce67"
+      },
+      {
+        "path": "/tmp/gp745-rpc-copy-boundary.HAoW1gFi/GspMsgQueueSendCommand.original.c",
+        "bytes": 4909,
+        "sha256": "e7e48e0a6846aa948bdf1849ccfb4d99cba7a18b34416e94a4ec350b0e7e12de"
+      },
+      {
+        "path": "/tmp/gp745-rpc-copy-boundary.HAoW1gFi/compile.stdout",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "path": "/tmp/gp745-rpc-copy-boundary.HAoW1gFi/queue-copy-source-model-v2",
+        "bytes": 119800,
+        "sha256": "7725b1d1e1892ea4ac8fc650eaa55a9ea9ec4ea9834d3e6a77fb578faa056b41"
+      },
+      {
+        "path": "/tmp/gp745-rpc-copy-boundary.HAoW1gFi/model-cases.c",
+        "bytes": 5873,
+        "sha256": "1cdf48c8408cb7e1cc67646400a33ddfa9378fb9e79938aa226624ab39f83385"
+      },
+      {
+        "path": "/tmp/gp745-rpc-copy-boundary.HAoW1gFi/model-adapters.c",
+        "bytes": 4397,
+        "sha256": "3ada4025d8f0e7eda0afa29b3f883ce219222306d76682571fc3db8c21c35028"
+      },
+      {
+        "path": "/tmp/gp745-rpc-copy-boundary.HAoW1gFi/GspMsgQueueReceiveStatus.original.c",
+        "bytes": 6742,
+        "sha256": "e15697232bdeaa7a0ad04d818ed6ca244dffa0f8dd8b4b960e855cbedab5b7a6"
+      },
+      {
+        "path": "/tmp/gp745-rpc-copy-boundary.HAoW1gFi/read-intent.json",
+        "bytes": 2542,
+        "sha256": "b6f937dcf06d95fbf24de271582d2616f5f1609a157a7e7218512a9f3e767865"
+      },
+      {
+        "path": "/tmp/gp745-rpc-copy-boundary.HAoW1gFi/model-adapters-v2.c",
+        "bytes": 4431,
+        "sha256": "04c5261113d0cddbbbcf5541a8e0d2ec171e460760912890d1a6753ab29253a6"
+      },
+      {
+        "path": "/tmp/gp745-rpc-copy-boundary.HAoW1gFi/audit.py",
+        "bytes": 6376,
+        "sha256": "99df567322bce362d14825fbb417da855f14d8c3a79c6964377eb54c071a7fb9"
+      },
+      {
+        "path": "/tmp/gp745-rpc-copy-boundary.HAoW1gFi/read-eligibility.py",
+        "bytes": 7336,
+        "sha256": "b34b11ff6e450f1ab7eb969eaf32c74edd849dbed0e74c60a9ff9d7c6af946f3"
+      },
+      {
+        "path": "/tmp/gp745-rpc-copy-boundary.HAoW1gFi/prepare-model-v2.py",
+        "bytes": 2905,
+        "sha256": "4eff8d16171e1f48bfcd5aa7333e3478531ad368cebab1b874d5c1d2e07e2a11"
+      },
+      {
+        "path": "/tmp/gp745-rpc-copy-boundary.HAoW1gFi/read-result.json",
+        "bytes": 2062,
+        "sha256": "a1f703f10d88b8d83f94810952818eaefea5b49be1e20b9aafc1937cf0d13342"
+      },
+      {
+        "path": "/tmp/gp745-rpc-copy-boundary.HAoW1gFi/prepare-model-result.json",
+        "bytes": 2163,
+        "sha256": "542b2399f11467ac14fa3dca4f9eac0f5caa0215a3c118e4cdd90a3a3714a943"
+      },
+      {
+        "path": "/tmp/gp745-rpc-copy-boundary.HAoW1gFi/compile-v2.stdout",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "path": "/tmp/gp745-rpc-copy-boundary.HAoW1gFi/run-model.py",
+        "bytes": 1950,
+        "sha256": "c238002509e4fa23c4b5177692a3cf881a422bf5779f7da7f3d5f35a0b2ac5fd"
+      },
+      {
+        "path": "/tmp/gp745-rpc-copy-boundary.HAoW1gFi/actual-exits.json",
+        "bytes": 505,
+        "sha256": "53a620345ced574b2e81f4f36b45eb4742dc3f82a961536f2bde6368c48dd64d"
+      },
+      {
+        "path": "/tmp/gp745-rpc-copy-boundary.HAoW1gFi/queue-copy-source-model.c",
+        "bytes": 24169,
+        "sha256": "913a001be0d590564a019aff41729fb459ebb4b5bec8cf9a5a4c2c8c38fb2bd0"
+      },
+      {
+        "path": "/tmp/gp745-rpc-copy-boundary.HAoW1gFi/_checkSum32.original.c",
+        "bytes": 321,
+        "sha256": "8167eb5267846f213c3e66e3f3c5dbb658082784960c7436ac94d3c18857d18c"
+      },
+      {
+        "path": "/tmp/gp745-rpc-copy-boundary.HAoW1gFi/run-model/7.stdout",
+        "bytes": 50,
+        "sha256": "1da7d6c2cf59a4fef6f6c18640ca962f78d1e14122c6ce81728878af3cfead8e"
+      },
+      {
+        "path": "/tmp/gp745-rpc-copy-boundary.HAoW1gFi/run-model/14.stdout",
+        "bytes": 51,
+        "sha256": "d3143dcd55c4e8d57df322a8677ff4d6ead7a601c99581b05754006aef78db8d"
+      },
+      {
+        "path": "/tmp/gp745-rpc-copy-boundary.HAoW1gFi/run-model/3.stderr",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "path": "/tmp/gp745-rpc-copy-boundary.HAoW1gFi/run-model/17.stderr",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "path": "/tmp/gp745-rpc-copy-boundary.HAoW1gFi/run-model/15.stdout",
+        "bytes": 51,
+        "sha256": "e8c47650958b67b59930b289b0727859374284c64434a378a215f949b42ea27c"
+      },
+      {
+        "path": "/tmp/gp745-rpc-copy-boundary.HAoW1gFi/run-model/6.stderr",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "path": "/tmp/gp745-rpc-copy-boundary.HAoW1gFi/run-model/15.stderr",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "path": "/tmp/gp745-rpc-copy-boundary.HAoW1gFi/run-model/13.stderr",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "path": "/tmp/gp745-rpc-copy-boundary.HAoW1gFi/run-model/8.stdout",
+        "bytes": 50,
+        "sha256": "92e7ad9e8adae0da15eefcf33dc3533a9bf896ce48868eda999280157afdb790"
+      },
+      {
+        "path": "/tmp/gp745-rpc-copy-boundary.HAoW1gFi/run-model/12.stderr",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "path": "/tmp/gp745-rpc-copy-boundary.HAoW1gFi/run-model/18.stderr",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "path": "/tmp/gp745-rpc-copy-boundary.HAoW1gFi/run-model/18.stdout",
+        "bytes": 51,
+        "sha256": "ba1021ec19feead0360131c1d579bb4fc9be5ce783223fef58d9a8277fc5bf2d"
+      },
+      {
+        "path": "/tmp/gp745-rpc-copy-boundary.HAoW1gFi/run-model/19.stderr",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "path": "/tmp/gp745-rpc-copy-boundary.HAoW1gFi/run-model/12.stdout",
+        "bytes": 51,
+        "sha256": "d0fe2e6172b2484fd142a3fa9cfd8cb959d4491d137cccd5a6204281e061cdc4"
+      },
+      {
+        "path": "/tmp/gp745-rpc-copy-boundary.HAoW1gFi/run-model/14.stderr",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "path": "/tmp/gp745-rpc-copy-boundary.HAoW1gFi/run-model/5.stdout",
+        "bytes": 50,
+        "sha256": "4d1a07f74bd8f46384f1050e8b7eafd3707d2aff5aafa6215073b2425851c705"
+      },
+      {
+        "path": "/tmp/gp745-rpc-copy-boundary.HAoW1gFi/run-model/7.stderr",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "path": "/tmp/gp745-rpc-copy-boundary.HAoW1gFi/run-model/11.stdout",
+        "bytes": 51,
+        "sha256": "618456322336254c41e9d2fdda5fd6f20ccf9aa7f586d98807f8881bc151899e"
+      },
+      {
+        "path": "/tmp/gp745-rpc-copy-boundary.HAoW1gFi/run-model/1.stderr",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "path": "/tmp/gp745-rpc-copy-boundary.HAoW1gFi/run-model/2.stderr",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "path": "/tmp/gp745-rpc-copy-boundary.HAoW1gFi/run-model/17.stdout",
+        "bytes": 51,
+        "sha256": "e4136ae5db34c6ece44d5e514d931ad2a41c48585f85aa03a935966aa315ba3d"
+      },
+      {
+        "path": "/tmp/gp745-rpc-copy-boundary.HAoW1gFi/run-model/0.stderr",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "path": "/tmp/gp745-rpc-copy-boundary.HAoW1gFi/run-model/5.stderr",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "path": "/tmp/gp745-rpc-copy-boundary.HAoW1gFi/run-model/4.stdout",
+        "bytes": 50,
+        "sha256": "c99c8493fd99338021d0fefe3def1e36d90aa4ca6d911c9e0807ac340de2f05c"
+      },
+      {
+        "path": "/tmp/gp745-rpc-copy-boundary.HAoW1gFi/run-model/13.stdout",
+        "bytes": 51,
+        "sha256": "8756d55febd4612102dd9bf3307f09531488fca3355a56abb7afdb8536c1e70d"
+      },
+      {
+        "path": "/tmp/gp745-rpc-copy-boundary.HAoW1gFi/run-model/16.stdout",
+        "bytes": 51,
+        "sha256": "e6daf01d0f7ea51839a79516abb3e4a3d312027acc39a162ef2e4ea0c9c49c49"
+      },
+      {
+        "path": "/tmp/gp745-rpc-copy-boundary.HAoW1gFi/run-model/0.stdout",
+        "bytes": 50,
+        "sha256": "c18c801eb57e62ab5535dac861c9a14edc7bc95ab6f7b675df37f23a30fc5a6d"
+      },
+      {
+        "path": "/tmp/gp745-rpc-copy-boundary.HAoW1gFi/run-model/11.stderr",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "path": "/tmp/gp745-rpc-copy-boundary.HAoW1gFi/run-model/2.stdout",
+        "bytes": 50,
+        "sha256": "61264fdccf76370a445776ea6e8829c1f8c4f4a04fb4870b84bae71892ce8405"
+      },
+      {
+        "path": "/tmp/gp745-rpc-copy-boundary.HAoW1gFi/run-model/3.stdout",
+        "bytes": 50,
+        "sha256": "a957b2fefbcc7dbb52dc9a61037d33c449fd4d58e584988e59f2766604cb3daf"
+      },
+      {
+        "path": "/tmp/gp745-rpc-copy-boundary.HAoW1gFi/run-model/9.stdout",
+        "bytes": 50,
+        "sha256": "a53b56e6ff21b7841cfd05065ba012db6cc8d330e095b9fabebeb8a9492bb587"
+      },
+      {
+        "path": "/tmp/gp745-rpc-copy-boundary.HAoW1gFi/run-model/4.stderr",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "path": "/tmp/gp745-rpc-copy-boundary.HAoW1gFi/run-model/10.stderr",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "path": "/tmp/gp745-rpc-copy-boundary.HAoW1gFi/run-model/6.stdout",
+        "bytes": 50,
+        "sha256": "3be23f36269cb8e7a38fd9952147e84d50b70e22250eb4e5a74ef7790c104292"
+      },
+      {
+        "path": "/tmp/gp745-rpc-copy-boundary.HAoW1gFi/run-model/8.stderr",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "path": "/tmp/gp745-rpc-copy-boundary.HAoW1gFi/run-model/16.stderr",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "path": "/tmp/gp745-rpc-copy-boundary.HAoW1gFi/run-model/10.stdout",
+        "bytes": 51,
+        "sha256": "579ab1d65f67adff32e642741c0ecc9e9593947c6eddbac5530c106d016799a3"
+      },
+      {
+        "path": "/tmp/gp745-rpc-copy-boundary.HAoW1gFi/run-model/9.stderr",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "path": "/tmp/gp745-rpc-copy-boundary.HAoW1gFi/run-model/1.stdout",
+        "bytes": 50,
+        "sha256": "ea21aaf278b650fed8b9e1817ce43c78d2200d06a7c1f974c74f54ec8da3ebff"
+      },
+      {
+        "path": "/tmp/gp745-rpc-copy-boundary.HAoW1gFi/run-model/19.stdout",
+        "bytes": 51,
+        "sha256": "b71ee07c8c559d2395b0546323d8ba5300578644e8015d60a36e3c37793f40f9"
+      },
+      {
+        "path": "/tmp/gp638.TKbNdDLO/nvidia-580.178.04.tar.gz",
+        "bytes": 23326723,
+        "sha256": "f30d4c20feda9f570a69084573a72423067e1e2d46c50ca58c391664872a9e01"
+      },
+      {
+        "path": "/tmp/gp-public-driver-abi.45qMZJBl/public-linux-modules-nvidia-580-open-7.0.0-1019-nvidia/lib/modules/7.0.0-1019-nvidia/kernel/nvidia-580-open/nvidia.ko",
+        "bytes": 19237726,
+        "sha256": "b6ec4003f5cebfde5d45c21d94c0929a98bca89a28dd4ca326de32447da47719"
+      },
+      {
+        "path": "/tmp/gp638.TKbNdDLO/open-gpu-kernel-modules-580.178.04/src/nvidia/src/kernel/gpu/gsp/message_queue_cpu.c",
+        "bytes": 26512,
+        "sha256": "f467055426a899f345e5b31d64d9f262ba34837169dbc96df8d91394ab345d46"
+      },
+      {
+        "path": "/tmp/gp638.TKbNdDLO/open-gpu-kernel-modules-580.178.04/src/nvidia/inc/kernel/gpu/gsp/message_queue_priv.h",
+        "bytes": 5006,
+        "sha256": "cbb3aa6001524c75ba3f570dc0e92523f042a293aa6e3779ac00162c100a2980"
+      },
+      {
+        "path": "/tmp/gp638.TKbNdDLO/open-gpu-kernel-modules-580.178.04/src/nvidia/src/libraries/nvport/memory/memory_unix_kernel_os.c",
+        "bytes": 4454,
+        "sha256": "2b93c40514af9a987e7f9967953084a0dab00603e2a9bd899e525045d82e2b86"
+      },
+      {
+        "path": "/tmp/gp638.TKbNdDLO/open-gpu-kernel-modules-580.178.04/src/nvidia/arch/nvalloc/unix/src/gcc_helper.c",
+        "bytes": 1458,
+        "sha256": "141821e17c7ae5de1d2dce9c93de376d63ccd362c4b07d875c95e72cc3c849f3"
+      },
+      {
+        "path": "/tmp/gp638.TKbNdDLO/open-gpu-kernel-modules-580.178.04/kernel-open/nvidia/os-interface.c",
+        "bytes": 66773,
+        "sha256": "8a76a3a5dfbe8ac5be5036f3f187930930da9d1d29b0009e85f7bdd88ffebea0"
+      }
+    ]
+  },
+  "actual_exits": {
+    "read_only": {
+      "tool_session": 19811,
+      "actual_exit": 0,
+      "chunk_id": "dc7457"
+    },
+    "public_ELF": {
+      "actual_exit": 0,
+      "chunk_id": "c1ba5c",
+      "decoder_controls": 5
+    },
+    "initial_model_compile": {
+      "tool_session": 93937,
+      "actual_exit": 1,
+      "chunk_id": "c36d43"
+    },
+    "corrected_model_compile": {
+      "tool_session": 64122,
+      "actual_exit": 0,
+      "chunk_id": "a75dcf"
+    },
+    "model20": {
+      "actual_exit": 0,
+      "chunk_id": "dabe07",
+      "selected": 20,
+      "executed": 20,
+      "passed": 20
+    },
+    "actual_new_hooks_or_kernel_memory_capture_or_GPU_or_central_settlement": false
+  },
+  "actual_readonly": {
+    "observed_at": "2026-10-18T16:57:44.399327+00:00",
+    "cluster_uid": "6ed4093c-ef08-4bab-947c-d60283ac91d1",
+    "node": {
+      "uid": "3b7cf6ae-2634-45f6-9296-55f72f24035e",
+      "boot": "740756ad-e5bb-4547-8f43-85c3dba85604",
+      "kernel": "7.0.0-1019-nvidia",
+      "architecture": "arm64"
+    },
+    "helper_before": {
+      "uid": "5a209c69-1b17-49fe-bf2c-6e3d564e8750",
+      "node": "spark-6bd6",
+      "phase": "Running",
+      "deleting": null,
+      "containers": [
+        {
+          "name": "nvidia-container-toolkit-ctr",
+          "ready": true,
+          "restarts": 2,
+          "imageID": "nvcr.io/nvidia/k8s/container-toolkit@sha256:c927adbc9b7755c5cb90022fdcc5c1295f5fe5fe1f38200a2dc65e85632b029c"
+        }
+      ]
+    },
+    "helper_after": {
+      "uid": "5a209c69-1b17-49fe-bf2c-6e3d564e8750",
+      "node": "spark-6bd6",
+      "phase": "Running",
+      "deleting": null,
+      "containers": [
+        {
+          "name": "nvidia-container-toolkit-ctr",
+          "ready": true,
+          "restarts": 2,
+          "imageID": "nvcr.io/nvidia/k8s/container-toolkit@sha256:c927adbc9b7755c5cb90022fdcc5c1295f5fe5fe1f38200a2dc65e85632b029c"
+        }
+      ]
+    },
+    "observed": {
+      "loaded_module_identity_verified": true,
+      "candidate_in_ftrace": {
+        "os_mem_copy": true,
+        "portMemCopy": false,
+        "GspMsgQueueSendCommand": false,
+        "GspMsgQueueReceiveStatus": false,
+        "msgqTxSubmitBuffers": false,
+        "msgqRxMarkConsumed": false,
+        "memcpy": false,
+        "os_mem_copy_custom": false
+      },
+      "positive_controls": 14,
+      "kernel_options": {
+        "CONFIG_KPROBES": true,
+        "CONFIG_KPROBE_EVENTS": true,
+        "CONFIG_DYNAMIC_FTRACE": true,
+        "CONFIG_KPROBE_EVENTS_ON_NOTRACE": false
+      },
+      "config_sha256": "2f1e5c968baa001a34c47bf95dcf2b0b83e0cc93228c809637ef8035c5f50e23",
+      "hooks_created": 0,
+      "kernel_memory_or_payload_captured": false,
+      "GPU_ioctl_or_allocation": 0,
+      "completion_boundary_qualified": false,
+      "physical_authority": false
+    },
+    "actual_readonly_exec_exit": 0,
+    "new_hook_permission_or_physical_qualification": false
+  },
+  "private_references": [
+    {
+      "path": "/tmp/gp745-rpc-copy-boundary.HAoW1gFi/inspect-public-elf.py",
+      "bytes": 5315,
+      "sha256": "ac3fd646f6a7751491d60e337c28b7e4e5152c3e91bdc93041964982deef5589"
+    },
+    {
+      "path": "/tmp/gp745-rpc-copy-boundary.HAoW1gFi/compile-v2.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/tmp/gp745-rpc-copy-boundary.HAoW1gFi/portMemCopy.original.c",
+      "bytes": 703,
+      "sha256": "d790de9d2a6b373b500bbeaf1320e49e6b41d458a822938410cc099cf3260cd3"
+    },
+    {
+      "path": "/tmp/gp745-rpc-copy-boundary.HAoW1gFi/queue-copy-source-model-v2.c",
+      "bytes": 24203,
+      "sha256": "a4e0a187365365e38a1308618d28604c49e0e18dfb7477bca7146ef1d8b0be64"
+    },
+    {
+      "path": "/tmp/gp745-rpc-copy-boundary.HAoW1gFi/public-elf-call-boundary.json",
+      "bytes": 1954,
+      "sha256": "836d8fdb29fda8ca52e6347806cdc82979757b48ee9a56a18ae78988b413ee06"
+    },
+    {
+      "path": "/tmp/gp745-rpc-copy-boundary.HAoW1gFi/run-model-result.json",
+      "bytes": 2438,
+      "sha256": "aa2a1c76666d202db62df4dbe0eade18fe4e5bfb9101f2db7ce729fe4a13fb21"
+    },
+    {
+      "path": "/tmp/gp745-rpc-copy-boundary.HAoW1gFi/prepare-model.py",
+      "bytes": 2860,
+      "sha256": "dcb92509b2ef68f4bb0b14ac3ac5fbda70039884af7062f65b013b36cb9db8ec"
+    },
+    {
+      "path": "/tmp/gp745-rpc-copy-boundary.HAoW1gFi/compile.stderr",
+      "bytes": 1471,
+      "sha256": "841339674da64d8a0952b681ed018e5cf39ccd00918b5b38c5b8eefe999da051"
+    },
+    {
+      "path": "/tmp/gp745-rpc-copy-boundary.HAoW1gFi/read-exec-terminal.json",
+      "bytes": 66,
+      "sha256": "533dbd0729eee44a30354f7693cb025e8d5c388f58671a8045e97b04ed37ca0d"
+    },
+    {
+      "path": "/tmp/gp745-rpc-copy-boundary.HAoW1gFi/prepare-model-v2-result.json",
+      "bytes": 2169,
+      "sha256": "171415a599c624233ce9c943a0951d8bc36e95ca42e307f68334abeb660fce67"
+    },
+    {
+      "path": "/tmp/gp745-rpc-copy-boundary.HAoW1gFi/GspMsgQueueSendCommand.original.c",
+      "bytes": 4909,
+      "sha256": "e7e48e0a6846aa948bdf1849ccfb4d99cba7a18b34416e94a4ec350b0e7e12de"
+    },
+    {
+      "path": "/tmp/gp745-rpc-copy-boundary.HAoW1gFi/compile.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/tmp/gp745-rpc-copy-boundary.HAoW1gFi/queue-copy-source-model-v2",
+      "bytes": 119800,
+      "sha256": "7725b1d1e1892ea4ac8fc650eaa55a9ea9ec4ea9834d3e6a77fb578faa056b41"
+    },
+    {
+      "path": "/tmp/gp745-rpc-copy-boundary.HAoW1gFi/model-cases.c",
+      "bytes": 5873,
+      "sha256": "1cdf48c8408cb7e1cc67646400a33ddfa9378fb9e79938aa226624ab39f83385"
+    },
+    {
+      "path": "/tmp/gp745-rpc-copy-boundary.HAoW1gFi/model-adapters.c",
+      "bytes": 4397,
+      "sha256": "3ada4025d8f0e7eda0afa29b3f883ce219222306d76682571fc3db8c21c35028"
+    },
+    {
+      "path": "/tmp/gp745-rpc-copy-boundary.HAoW1gFi/GspMsgQueueReceiveStatus.original.c",
+      "bytes": 6742,
+      "sha256": "e15697232bdeaa7a0ad04d818ed6ca244dffa0f8dd8b4b960e855cbedab5b7a6"
+    },
+    {
+      "path": "/tmp/gp745-rpc-copy-boundary.HAoW1gFi/read-intent.json",
+      "bytes": 2542,
+      "sha256": "b6f937dcf06d95fbf24de271582d2616f5f1609a157a7e7218512a9f3e767865"
+    },
+    {
+      "path": "/tmp/gp745-rpc-copy-boundary.HAoW1gFi/model-adapters-v2.c",
+      "bytes": 4431,
+      "sha256": "04c5261113d0cddbbbcf5541a8e0d2ec171e460760912890d1a6753ab29253a6"
+    },
+    {
+      "path": "/tmp/gp745-rpc-copy-boundary.HAoW1gFi/audit.py",
+      "bytes": 6376,
+      "sha256": "99df567322bce362d14825fbb417da855f14d8c3a79c6964377eb54c071a7fb9"
+    },
+    {
+      "path": "/tmp/gp745-rpc-copy-boundary.HAoW1gFi/read-eligibility.py",
+      "bytes": 7336,
+      "sha256": "b34b11ff6e450f1ab7eb969eaf32c74edd849dbed0e74c60a9ff9d7c6af946f3"
+    },
+    {
+      "path": "/tmp/gp745-rpc-copy-boundary.HAoW1gFi/prepare-model-v2.py",
+      "bytes": 2905,
+      "sha256": "4eff8d16171e1f48bfcd5aa7333e3478531ad368cebab1b874d5c1d2e07e2a11"
+    },
+    {
+      "path": "/tmp/gp745-rpc-copy-boundary.HAoW1gFi/read-result.json",
+      "bytes": 2062,
+      "sha256": "a1f703f10d88b8d83f94810952818eaefea5b49be1e20b9aafc1937cf0d13342"
+    },
+    {
+      "path": "/tmp/gp745-rpc-copy-boundary.HAoW1gFi/prepare-model-result.json",
+      "bytes": 2163,
+      "sha256": "542b2399f11467ac14fa3dca4f9eac0f5caa0215a3c118e4cdd90a3a3714a943"
+    },
+    {
+      "path": "/tmp/gp745-rpc-copy-boundary.HAoW1gFi/compile-v2.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/tmp/gp745-rpc-copy-boundary.HAoW1gFi/run-model.py",
+      "bytes": 1950,
+      "sha256": "c238002509e4fa23c4b5177692a3cf881a422bf5779f7da7f3d5f35a0b2ac5fd"
+    },
+    {
+      "path": "/tmp/gp745-rpc-copy-boundary.HAoW1gFi/actual-exits.json",
+      "bytes": 505,
+      "sha256": "53a620345ced574b2e81f4f36b45eb4742dc3f82a961536f2bde6368c48dd64d"
+    },
+    {
+      "path": "/tmp/gp745-rpc-copy-boundary.HAoW1gFi/queue-copy-source-model.c",
+      "bytes": 24169,
+      "sha256": "913a001be0d590564a019aff41729fb459ebb4b5bec8cf9a5a4c2c8c38fb2bd0"
+    },
+    {
+      "path": "/tmp/gp745-rpc-copy-boundary.HAoW1gFi/_checkSum32.original.c",
+      "bytes": 321,
+      "sha256": "8167eb5267846f213c3e66e3f3c5dbb658082784960c7436ac94d3c18857d18c"
+    },
+    {
+      "path": "/tmp/gp745-rpc-copy-boundary.HAoW1gFi/run-model/7.stdout",
+      "bytes": 50,
+      "sha256": "1da7d6c2cf59a4fef6f6c18640ca962f78d1e14122c6ce81728878af3cfead8e"
+    },
+    {
+      "path": "/tmp/gp745-rpc-copy-boundary.HAoW1gFi/run-model/14.stdout",
+      "bytes": 51,
+      "sha256": "d3143dcd55c4e8d57df322a8677ff4d6ead7a601c99581b05754006aef78db8d"
+    },
+    {
+      "path": "/tmp/gp745-rpc-copy-boundary.HAoW1gFi/run-model/3.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/tmp/gp745-rpc-copy-boundary.HAoW1gFi/run-model/17.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/tmp/gp745-rpc-copy-boundary.HAoW1gFi/run-model/15.stdout",
+      "bytes": 51,
+      "sha256": "e8c47650958b67b59930b289b0727859374284c64434a378a215f949b42ea27c"
+    },
+    {
+      "path": "/tmp/gp745-rpc-copy-boundary.HAoW1gFi/run-model/6.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/tmp/gp745-rpc-copy-boundary.HAoW1gFi/run-model/15.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/tmp/gp745-rpc-copy-boundary.HAoW1gFi/run-model/13.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/tmp/gp745-rpc-copy-boundary.HAoW1gFi/run-model/8.stdout",
+      "bytes": 50,
+      "sha256": "92e7ad9e8adae0da15eefcf33dc3533a9bf896ce48868eda999280157afdb790"
+    },
+    {
+      "path": "/tmp/gp745-rpc-copy-boundary.HAoW1gFi/run-model/12.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/tmp/gp745-rpc-copy-boundary.HAoW1gFi/run-model/18.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/tmp/gp745-rpc-copy-boundary.HAoW1gFi/run-model/18.stdout",
+      "bytes": 51,
+      "sha256": "ba1021ec19feead0360131c1d579bb4fc9be5ce783223fef58d9a8277fc5bf2d"
+    },
+    {
+      "path": "/tmp/gp745-rpc-copy-boundary.HAoW1gFi/run-model/19.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/tmp/gp745-rpc-copy-boundary.HAoW1gFi/run-model/12.stdout",
+      "bytes": 51,
+      "sha256": "d0fe2e6172b2484fd142a3fa9cfd8cb959d4491d137cccd5a6204281e061cdc4"
+    },
+    {
+      "path": "/tmp/gp745-rpc-copy-boundary.HAoW1gFi/run-model/14.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/tmp/gp745-rpc-copy-boundary.HAoW1gFi/run-model/5.stdout",
+      "bytes": 50,
+      "sha256": "4d1a07f74bd8f46384f1050e8b7eafd3707d2aff5aafa6215073b2425851c705"
+    },
+    {
+      "path": "/tmp/gp745-rpc-copy-boundary.HAoW1gFi/run-model/7.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/tmp/gp745-rpc-copy-boundary.HAoW1gFi/run-model/11.stdout",
+      "bytes": 51,
+      "sha256": "618456322336254c41e9d2fdda5fd6f20ccf9aa7f586d98807f8881bc151899e"
+    },
+    {
+      "path": "/tmp/gp745-rpc-copy-boundary.HAoW1gFi/run-model/1.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/tmp/gp745-rpc-copy-boundary.HAoW1gFi/run-model/2.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/tmp/gp745-rpc-copy-boundary.HAoW1gFi/run-model/17.stdout",
+      "bytes": 51,
+      "sha256": "e4136ae5db34c6ece44d5e514d931ad2a41c48585f85aa03a935966aa315ba3d"
+    },
+    {
+      "path": "/tmp/gp745-rpc-copy-boundary.HAoW1gFi/run-model/0.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/tmp/gp745-rpc-copy-boundary.HAoW1gFi/run-model/5.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/tmp/gp745-rpc-copy-boundary.HAoW1gFi/run-model/4.stdout",
+      "bytes": 50,
+      "sha256": "c99c8493fd99338021d0fefe3def1e36d90aa4ca6d911c9e0807ac340de2f05c"
+    },
+    {
+      "path": "/tmp/gp745-rpc-copy-boundary.HAoW1gFi/run-model/13.stdout",
+      "bytes": 51,
+      "sha256": "8756d55febd4612102dd9bf3307f09531488fca3355a56abb7afdb8536c1e70d"
+    },
+    {
+      "path": "/tmp/gp745-rpc-copy-boundary.HAoW1gFi/run-model/16.stdout",
+      "bytes": 51,
+      "sha256": "e6daf01d0f7ea51839a79516abb3e4a3d312027acc39a162ef2e4ea0c9c49c49"
+    },
+    {
+      "path": "/tmp/gp745-rpc-copy-boundary.HAoW1gFi/run-model/0.stdout",
+      "bytes": 50,
+      "sha256": "c18c801eb57e62ab5535dac861c9a14edc7bc95ab6f7b675df37f23a30fc5a6d"
+    },
+    {
+      "path": "/tmp/gp745-rpc-copy-boundary.HAoW1gFi/run-model/11.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/tmp/gp745-rpc-copy-boundary.HAoW1gFi/run-model/2.stdout",
+      "bytes": 50,
+      "sha256": "61264fdccf76370a445776ea6e8829c1f8c4f4a04fb4870b84bae71892ce8405"
+    },
+    {
+      "path": "/tmp/gp745-rpc-copy-boundary.HAoW1gFi/run-model/3.stdout",
+      "bytes": 50,
+      "sha256": "a957b2fefbcc7dbb52dc9a61037d33c449fd4d58e584988e59f2766604cb3daf"
+    },
+    {
+      "path": "/tmp/gp745-rpc-copy-boundary.HAoW1gFi/run-model/9.stdout",
+      "bytes": 50,
+      "sha256": "a53b56e6ff21b7841cfd05065ba012db6cc8d330e095b9fabebeb8a9492bb587"
+    },
+    {
+      "path": "/tmp/gp745-rpc-copy-boundary.HAoW1gFi/run-model/4.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/tmp/gp745-rpc-copy-boundary.HAoW1gFi/run-model/10.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/tmp/gp745-rpc-copy-boundary.HAoW1gFi/run-model/6.stdout",
+      "bytes": 50,
+      "sha256": "3be23f36269cb8e7a38fd9952147e84d50b70e22250eb4e5a74ef7790c104292"
+    },
+    {
+      "path": "/tmp/gp745-rpc-copy-boundary.HAoW1gFi/run-model/8.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/tmp/gp745-rpc-copy-boundary.HAoW1gFi/run-model/16.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/tmp/gp745-rpc-copy-boundary.HAoW1gFi/run-model/10.stdout",
+      "bytes": 51,
+      "sha256": "579ab1d65f67adff32e642741c0ecc9e9593947c6eddbac5530c106d016799a3"
+    },
+    {
+      "path": "/tmp/gp745-rpc-copy-boundary.HAoW1gFi/run-model/9.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/tmp/gp745-rpc-copy-boundary.HAoW1gFi/run-model/1.stdout",
+      "bytes": 50,
+      "sha256": "ea21aaf278b650fed8b9e1817ce43c78d2200d06a7c1f974c74f54ec8da3ebff"
+    },
+    {
+      "path": "/tmp/gp745-rpc-copy-boundary.HAoW1gFi/run-model/19.stdout",
+      "bytes": 51,
+      "sha256": "b71ee07c8c559d2395b0546323d8ba5300578644e8015d60a36e3c37793f40f9"
+    },
+    {
+      "path": "/tmp/gp638.TKbNdDLO/nvidia-580.178.04.tar.gz",
+      "bytes": 23326723,
+      "sha256": "f30d4c20feda9f570a69084573a72423067e1e2d46c50ca58c391664872a9e01"
+    },
+    {
+      "path": "/tmp/gp-public-driver-abi.45qMZJBl/public-linux-modules-nvidia-580-open-7.0.0-1019-nvidia/lib/modules/7.0.0-1019-nvidia/kernel/nvidia-580-open/nvidia.ko",
+      "bytes": 19237726,
+      "sha256": "b6ec4003f5cebfde5d45c21d94c0929a98bca89a28dd4ca326de32447da47719"
+    },
+    {
+      "path": "/tmp/gp638.TKbNdDLO/open-gpu-kernel-modules-580.178.04/src/nvidia/src/kernel/gpu/gsp/message_queue_cpu.c",
+      "bytes": 26512,
+      "sha256": "f467055426a899f345e5b31d64d9f262ba34837169dbc96df8d91394ab345d46"
+    },
+    {
+      "path": "/tmp/gp638.TKbNdDLO/open-gpu-kernel-modules-580.178.04/src/nvidia/inc/kernel/gpu/gsp/message_queue_priv.h",
+      "bytes": 5006,
+      "sha256": "cbb3aa6001524c75ba3f570dc0e92523f042a293aa6e3779ac00162c100a2980"
+    },
+    {
+      "path": "/tmp/gp638.TKbNdDLO/open-gpu-kernel-modules-580.178.04/src/nvidia/src/libraries/nvport/memory/memory_unix_kernel_os.c",
+      "bytes": 4454,
+      "sha256": "2b93c40514af9a987e7f9967953084a0dab00603e2a9bd899e525045d82e2b86"
+    },
+    {
+      "path": "/tmp/gp638.TKbNdDLO/open-gpu-kernel-modules-580.178.04/src/nvidia/arch/nvalloc/unix/src/gcc_helper.c",
+      "bytes": 1458,
+      "sha256": "141821e17c7ae5de1d2dce9c93de376d63ccd362c4b07d875c95e72cc3c849f3"
+    },
+    {
+      "path": "/tmp/gp638.TKbNdDLO/open-gpu-kernel-modules-580.178.04/kernel-open/nvidia/os-interface.c",
+      "bytes": 66773,
+      "sha256": "8a76a3a5dfbe8ac5be5036f3f187930930da9d1d29b0009e85f7bdd88ffebea0"
+    },
+    {
+      "path": "/tmp/gp745-rpc-copy-boundary.HAoW1gFi/audit-result.json",
+      "bytes": 15408,
+      "sha256": "9fd101edc6c59858c25bd04788459cbaa988448f5b42601efed6403b9b6ca76b"
+    },
+    {
+      "path": "/tmp/gp745-rpc-copy-boundary.HAoW1gFi/audit-observed-terminal.json",
+      "bytes": 139,
+      "sha256": "d58feadeffb10d8c74e098ab907a3f5a734182ae27155a89a8bd938e75c5c807"
+    },
+    {
+      "path": "/tmp/gp745-rpc-copy-boundary.HAoW1gFi/publish.py",
+      "bytes": 1694,
+      "sha256": "f8ea757bc86336cdcc786ec75f9f0294e2295937ca54d4bf0c187ca46d4c2ac5"
+    }
+  ],
+  "audit_actual_exit": 0,
+  "audit_tool": 41888,
+  "new_production_TEST_pytest_or_accounting": 0,
+  "actual_kernel_memory_capture_or_new_hooks": false,
+  "new_physical_profile": false,
+  "actual_GPU_or_nonzero_settlement": false,
+  "latest_full_passed_unchanged": 21544,
+  "first_release_complete": false
+}
