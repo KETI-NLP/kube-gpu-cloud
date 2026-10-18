@@ -1,6 +1,12 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
-## v0.734 현재 — 고정 전수 통과·반복 없는 실제 수용으로 이동
+## v0.735 현재 — 실제 후보의 최소 parser 구현·회계/권위 분리
+
+[제한 decoder 구현·시험](gsp-free-copy-decoder.md)은 새 DB/프로토콜/회계기를 만들지 않고 필요한 Free96byte만 검사한다. label 인증/physical 완료는 주장하지 않으며 실제 backend에 연결하지 않았다. 재전송 타입 우회7사례를 보정한 신규133/관련587통과·C ABI 대조/원문 감사 exit0이고 전체21677은 수집만이다. 기존 전수21544·중간580을 최신 source 전수로 합치지 않는다.
+
+다음은 같은 P1-O3/R2 native caller/실행·queue 필터/유실·재시작 로컬 검증→정확 영향·현재성 확인 후 실제 수집이다. 완료한 V6/OS/owner-loss나 보존 설치물을 반복·재명명하지 않는다. 기존 중앙 usage/release·원장·Credit 및 Unknown/source/oldGap 보존, 실제 사용자GPU/LWS·독립 전체 증거/비영 정산·다중노드→동일 설치P2→고정P3/RC라는 첫 배포판 종료 범위를 유지한다. UI/선택 기능·전역 heap0 같은 조건을 추가하지 않는다.
+
+## v0.734 이력 — 고정 전수 통과·반복 없는 실제 수용으로 이동
 
 **관측 가능한 경계로 한정:** [GSP queue-copy 검증](gsp-queue-copy-boundary.md)은 보호 core 함수를 재부착하지 않고 공개 source/ELF의 OS 복사 경로·현재 Spark 적격성·helper4 MODEL20/ELF 제어5를 대조했다. 이 단계는 새 observer·physical source가 아니다. 다음은 실제 ABI/원래 실행 귀속·완전 frame/checksum/dual sequence/결과의 제한 decoder와 유실·경쟁·재시작 거절이다. generic copy/consume0을 반환으로 승격하거나 무제한 데이터 수집·기존 V6 승인 범위 확대를 추정하지 않는다. 완료한 전수/설치물/OS 반복과 새 회계기 없이 같은 실제 P1→동일 설치P2→고정P3/RC를 유지한다.
 

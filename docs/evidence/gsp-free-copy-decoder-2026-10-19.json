@@ -1,0 +1,107 @@
+{
+  "schema": "local-gsp-free-copy-decoder-v1",
+  "state": "local-implementation-reviewed",
+  "date_kst": "2026-10-19",
+  "design_version": "v0.735",
+  "database_schema": "062-unchanged",
+  "base_commit": "0867eec3df5250e91e3e2d120c8358145d551809",
+  "source_files": 1717,
+  "existing_source_files_preserved": 1714,
+  "frozen_files_preserved": 45,
+  "original_document_hashes_checked": 11,
+  "implementation": {
+    "decoder": "packages/agent/src/gpu_platform_agent/gsp_free_diagnostic.py",
+    "public_abi_oracle": "scripts/verify_gsp_free_decoder_abi.py",
+    "tests": "tests/test_gsp_free_diagnostic.py",
+    "maximum_frame_bytes": 96,
+    "queue_page_copy_label_bytes": 4096,
+    "identity_callsite_and_CC_labels_authenticated": false,
+    "central_usage_release_ledger_Credit_modified": false,
+    "new_journal_or_accountant": false,
+    "physical_profile_registered": false
+  },
+  "final_related": {
+    "files": 14,
+    "collected": 587,
+    "executed_passed": 587,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "actual_exit": 0,
+    "new_tests_included_not_added_again": 133,
+    "environment": "offline; fresh /tmp PostgreSQL Unix sockets; unavailable live kubeconfig"
+  },
+  "whole_current_source": {
+    "collected_files": 683,
+    "collected_cases": 21677,
+    "collection_exit": 0,
+    "whole_cohort_executed": 0,
+    "whole_cohort_passed": 0,
+    "earlier_source_whole_passes_adopted": 0
+  },
+  "public_native_abi": {
+    "pinned_public_source_files": 9,
+    "unchanged_declarations": 5,
+    "unchanged_checksum_helper": true,
+    "native_layout_static_assertions": 11,
+    "synthetic_C_frames_decoded": 2,
+    "compile_exit": 0,
+    "run_exit": 0,
+    "compiler_and_runtime_stderr_bytes": 0,
+    "assert_Wall_Wextra_Werror_ASan_UBSan_LSan_maintained": true,
+    "oracle_bytes_sha256": "40258c5af7d571cc892a8ef8ab35cdede3876bf4fc79e6a99595730ed732dc2c",
+    "loaded_ARM64_ABI_or_firmware_qualified": false,
+    "included_in_pytest_passes": false
+  },
+  "failures_and_intermediates_retained_not_added": {
+    "initial_unit": "tool204386 exit1: 117 passed/1 TEST helper KeyError; fixed before parser call",
+    "initial_mypy": "toolbd2839 exit1: two oracle positional unpack typing errors; changed to explicit keywords",
+    "initial_native_run": "tool9a2c23 exit1: LSan ptrace denial; preserved abi-first/run.stderr; no protection disabled",
+    "initial_related": "508 collected/504 passed/4 existing Go oracle setup errors/0 failures or skips; exit1",
+    "Go_environment_diagnosis": "empty default module cache refused GOPROXY=off; qualified offline cache exit0/stderr0; no product edit or online fetch",
+    "before_strict_retry_fix": "580 related passed/21670 whole collected on preceding source; not adopted as final-source whole pass",
+    "equal_value_wrong_type_red": "7 synthetic wrongly-idempotent retries, still no physical authority; corrected by decoding retries before equality; final tests include 7 regressions"
+  },
+  "static_checks": {
+    "ruff": 0,
+    "format": 0,
+    "mypy_new_production_sources": 0,
+    "design_and_original_hashes": 0,
+    "git_diff_check": 0
+  },
+  "raw_reconciliation": {
+    "actual_exit": 0,
+    "tool_chunk": "3ddb06",
+    "private_immutable_references": 103,
+    "root": "/tmp/gp746-free-decoder.4PLFOb0a",
+    "audit": {
+      "path": "/tmp/gp746-free-decoder.4PLFOb0a/audit-result.json",
+      "sha256": "3e469ec7555bc372c282964d9c965eb772f1509abd53d054fcf2f5f0edc6b0c2"
+    },
+    "JUnit": {
+      "path": "/tmp/gp746-free-decoder.4PLFOb0a/fixed/related.xml",
+      "sha256": "b9b8fdcce5f093d4ec7b579eec75d030ef5111c0503f9adb8a12586619ad2b55"
+    },
+    "whole_collection": {
+      "path": "/tmp/gp746-free-decoder.4PLFOb0a/fixed/collection.stdout",
+      "sha256": "59088d257ab3239007d0cf5718e20989540e5a5a7d86dd96c670d49cccd598e2"
+    },
+    "native_oracle": {
+      "path": "/tmp/gp746-free-decoder.4PLFOb0a/abi-fixed/result.json",
+      "sha256": "da685dedf6bdf8f54fb630154623aa4114de5a74897dd6b0110f9767faa99bed"
+    },
+    "source_manifest": {
+      "path": "/tmp/gp746-free-decoder.4PLFOb0a/source-final.json",
+      "sha256": "c7e7ea952143f857579c16a1705910164fbe2736d3c7a61b1781fb0eaff97bdb"
+    }
+  },
+  "next": "P1-O3/R2 native exact CALL/LR+original execution/client/queue filter and bounded loss/restart bytecode tests; then scope/current checks before actual capture, same-user GPU/LWS and original source/S1 with independent whole allocation/end/fence/FD-VMA and existing nonzero central settlement; same-install P2 then bounded P3/RC",
+  "actual_cluster_or_GPU": false,
+  "host_hook_kernel_memory_capture_or_install": false,
+  "DB35_accessed": false,
+  "actual_nonzero_settlement": false,
+  "Unknown_source_or_oldGap_bypassed": false,
+  "physical_authority": false,
+  "accounting_eligible": false,
+  "first_release_complete": false
+}

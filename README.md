@@ -2,7 +2,13 @@
 
 ## 현재 상태
 
-## v0.734 현재
+## v0.735 현재
+
+[GSP Free 제한 decoder 구현·다음 개발/시험](docs/design/gsp-free-copy-decoder.md): 정확 ABI/96byte·checksum·dual sequence·실행/generation label·현재성·CAS/재전송/GAP과 타입 우회7사례를 구현·보정했다. 관련14파일 **587수집/실행/통과(신규133 포함)**, C ABI 대조/원문 감사 exit0다. 최신 전체 **683파일21677은 수집만**이며 이전 source 전수21544를 합산하지 않는다. 실제 hook/GPU/정산·DB35 변경0·새 physical profile 미수용이다.
+
+다음은 native collector의 정확 caller/원래 실행·queue 필터·96byte·비소유 미출력/유실·재시작 로컬 검증→현재성/영향 확인 후 실제 수집→같은 사용자GPU/LWS·원래 source/S1·독립 전체 증거/기존 중앙 비영 정산·다중노드→동일 설치P2/P3/RC다. 기존 V6/OS/설치 반복이나 새 회계기 없이 진행하며 첫 배포판은 아직 미완료다.
+
+## v0.734 이력
 
 [P1 새 관측 후보·다음 로컬 구현](docs/design/gsp-queue-copy-boundary.md): 고정 source/공개 ELF의 GSP 큐→OS copy 경로와 동일 Spark의 trace 적격성·helper4 MODEL20통과/ELF 제어5를 확인했다. 실제 hook/메모리 수집/GPU·정산0·새 physical profile 미수용이다. 다음은 실제 ABI/원래 실행 귀속·완전 frame/checksum/dual sequence/결과의 제한 decoder와 실패·경쟁·재시작 시험이다. 신규 collector 영향은 기존 V6 승인과 대조하며 완료한 전수/OS/설치를 반복하지 않는다.
 

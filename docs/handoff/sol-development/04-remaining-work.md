@@ -1,6 +1,12 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
-## v0.734 현재 — 최신 전수 통과·다음 P1-O3/R2 실제 적격화
+## v0.735 현재 — 제한 decoder 완료·다음 native 수집 필터
+
+[구현/시험/잔여](../../design/gsp-free-copy-decoder.md), [원문](../../evidence/gsp-free-copy-decoder-2026-10-19.json). P1-O3/R2의 로컬 Free decoder는 실제 public ABI·96byte/길이/count/XOR checksum·dual sequence·client/object generation label·현재 전후 검사·CAS/멱등 재전송·GAP을 구현했다. 잘못된 타입의 equality 우회7사례 보정 포함 **신규133/관련14파일587통과·실패/오류/skip0·exit0**, C 선언5/정적11/합성2 대조·raw 감사 exit0다. 최신 전체683파일21677은 수집만이다. 이전 source 전수21544·중간580·실패를 합산하지 않는다.
+
+다음 개발/시험은 native collector의 정확 CALL/LR 정규화·원래 execution/client/queue generation 필터·최대96byte·entry/return 유실·비소유 미출력·재시작 GAP의 로컬 bytecode 검증이다. label equality/합성 입력을 원래 source 인증이나 actual completion으로 바꾸지 않는다. 실제 전역 OS copy hook/RPC 접근은 같은 node/boot/module/helper·영향을 재검사하고 기존 V6 승인과 구체적으로 대조한 뒤다. 실제 같은 사용자GPU/LWS/원래 source/S1·독립 전체 allocation/end/fence/FD-VMA·기존 중앙 비영 정산·지원 다중노드→동일 설치P2 사용자 여정/복구→고정P3/RC가 남는다. 실제 설치/GPU/DB35/Unknown 변경0·새 회계기/새 physical profile0·첫 배포판 미완료다.
+
+## v0.734 이력 — 최신 전수 통과·다음 P1-O3/R2 실제 적격화
 
 **다음 로컬 구현 구체화:** [GSP copy 후보](../../design/gsp-queue-copy-boundary.md). 공개 source/ELF 경로와 실제 동일 Spark의 `os_mem_copy` trace 적격성을 읽기 전용으로 확인했다. helper4 MODEL20통과·ELF 제어5는 실제 RPC/GPU 완료가 아니며 새 부착/권한/메모리 수집0이다. 실제 ABI·원래 실행/client/object generation·callsite/queue/boot·완전 frame/checksum/queue+RPC sequence/결과를 함께 심사하는 제한 decoder와 부분·stale/중복·오염·유실/재시작·owner/source 교체 거절을 먼저 구현/시험한다. 새 collector의 고빈도 hook·RPC 접근 영향은 정확히 제한해 기존 V6 승인과 대조하고, notrace 우회나 copy0/consume0의 physical 승격은 하지 않는다. 첫 배포판의 실제 P1/P2/P3 범위는 그대로다.
 

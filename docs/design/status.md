@@ -1,4 +1,12 @@
-# v0.734 현재 — 최신 고정 전수21544통과·실제P1 수용 잔여
+# v0.735 현재 — GSP Free 제한 decoder 구현·관련587통과
+
+[구현·계약·실패/경쟁/재시작·다음 시험](gsp-free-copy-decoder.md), [검증 원문](../evidence/gsp-free-copy-decoder-2026-10-19.json). 최대96byte의 정확 Free ABI/checksum/두 queue·RPC sequence·원래 실행/generation label/current 전후 검사와 CAS·정확 재전송·유실/재시작 GAP을 구현했다. label 일치는 신원 인증이 아니며 matched-copies도 firmware/physical 완료가 아니다. 재전송 equality의 잘못된 타입7사례를 재현·보정했고 새 회계기/physical profile/collector는 추가하지 않았다.
+
+최종 **14파일587수집/실행/통과·신규133 포함·실패/오류/skip0·actual exit0**다. 원문 선언5개/checksum의 C oracle·layout/상수11·합성 frame2와 Python 대조도 exit0·sanitizer 유지다. 최초 helper/LSan/Go fixture 실패와 중간580통과를 보존·합산0, 원문103참조/JUnit/source 감사3ddb06 exit0이다. 최신 전체 **683파일21677수집만·이번 source 전수 실행0**이며 이전21544통과를 옮기지 않는다. 기존1714source·동결45/원본11/SQL001..062/uv.lock 유지다.
+
+다음 **P1-O3/R2**는 native collector의 정확 CALL/LR·원래 실행/client/queue 필터·96byte 상한·비소유 미출력/유실·재시작의 로컬 bytecode 시험→영향/현재성 대조 후 실제 수집 적격화다. 이어 같은 사용자GPU/LWS·원래 source/S1·독립 전체 allocation/end/fence/FD-VMA·기존 중앙 비영 정산·다중노드→동일 설치P2→고정P3/RC다. 실제 host/hook/GPU/정산·DB35 변경0, 제품718/Unknown180/source196/oldGap을 새로 재검증하거나 해제하지 않았다. c74의 기존 LOCAL 설치물은 보존하되 새 decoder 설치물로 승격0·첫 배포판 미완료다.
+
+# v0.734 이력 — 최신 고정 전수21544통과·실제P1 수용 잔여
 
 **P1-O3/R2 새 관측 후보:** [GSP 큐 복사 경계](gsp-queue-copy-boundary.md), [봉인 원문](../evidence/gsp-queue-copy-boundary-2026-10-19.json). 고정580 source와 공개 signed ELF에서 큐 송수신→port→`os_mem_copy` 직접 경로를 대조했고, 실제 동일 Spark 읽기1회/GET6·양성14에서 OS 경계가 trace 목록에 있음을 확인했다. 수정 없는 helper4개의 CPU MODEL20실행/20통과·ELF 제어5·독립 audit41888 exit0다. 복사와 유효 응답/최종 완료는 다르며 실제 hook·kernel memory capture·GPU·정산0/새 physical profile 미수용이다. 다음 로컬 구현은 실제 ABI/원래 실행 귀속·완전 frame/checksum·dual sequence/결과의 제한 decoder와 실패/경쟁/재시작 거절이다. 신규 고빈도 hook/RPC 접근 영향은 기존 V6 승인과 별도로 구체화·대조한다. 완료된 전수·V6/OS를 반복하지 않는다.
 

@@ -1,6 +1,14 @@
 # 05 — 개발·시험·빌드·증거 기록 실행 안내
 
-## v0.734 현재 — 최신 전수 종료·독립 감사 완료
+## v0.735 현재 — decoder 관련 회귀·공개 ABI 원문 대조
+
+[계약/실행/실패와 다음 시험](../../design/gsp-free-copy-decoder.md), [봉인 참조](../../evidence/gsp-free-copy-decoder-2026-10-19.json). `/tmp/gp746-free-decoder.4PLFOb0a/fixed`의 최종14파일587수집/실행/통과·신규133 포함·실패/오류/skip0·actual exit0다. 전체 collection은683파일21677·exit0/실행0이다. raw/JUnit/선후 source1717·기존1714/동결45·103참조 감사3ddb06 exit0이다. 처음508의 Go setup 오류4/504통과·중간580·신규 초기 helper 실패·재전송 type red7은 별도 보존하며 최종 수에 합산하지 않는다.
+
+공개 ABI 대조기는 `scripts/verify_gsp_free_decoder_abi.py --source-root <고정580공개source> --output <아직없는private/tmp디렉터리>`로 재현한다. 입력9SHA/원문 선언5/checksum·native 정적11·C 합성2→Python 대조다. `abi-first`의 LSan ptrace 거절은 유지하고 비추적 로컬 `abi-fixed` compile/run exit0·stderr0/ASan·UBSan·LSan 유지로 확인했다. 실제 ARM64 firmware/GPU 시험이 아니다. 완료된 audit/runner의 출력은 다시 덮어쓰지 않는다. 기존 고정 Go 캐시·offline 플래그/새 `/tmp` PostgreSQL만 사용하고 DB35·실제 kubeconfig 접근0이다.
+
+다음 시험은 native collector exact caller/own execution·queue/client generation·96byte·비소유 미출력/유실·재시작 bytecode와 실제 수집 전 현재 환경/영향 대조다. 실제P1/LWS/중앙 비영 정산·동일 설치P2/P3와 새 source 전체 회귀/설치물 수용은 아직 남는다. 이전 전수21544를 최신21677의 통과로 표시하지 않는다.
+
+## v0.734 이력 — 최신 전수 종료·독립 감사 완료
 
 **새 P1 후보 검증:** [원문·실패·수용 경계](../../design/gsp-queue-copy-boundary.md). `/tmp/gp745-rpc-copy-boundary.HAoW1gFi`의 read19811 actual exit0/dc7457은 GET6+기존 helper 읽기1·OS 후보/양성14/current module을 대조했다. 공개 ELF c1ba5c exit0/상대 branch 제어5·최초 compile93937 exit1(모델 adapter 타입/들여쓰기) 보존→adapter만 보정한 compile64122 exit0·run dabe07 exit0/20MODEL통과·audit41888 exit0다. source helper4·assert/Wall/Wextra/Werror/ASan/UBSan/LSan 유지·host ELF/주소/payload 반출0이다. 완료한 reader/model/audit/publish writer는 다시 실행하지 않는다. 새 pytest/실제 hook/메모리 수집/GPU/정산0이며 이20/5를 최신 전수21544에 합산하지 않는다. 다음은 제한 ABI decoder의 실패/경쟁/재시작 시험이고 실제 capture는 별도 영향 대조 후다.
 
