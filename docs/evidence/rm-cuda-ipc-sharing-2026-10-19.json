@@ -1,0 +1,1119 @@
+{
+  "version": "0.750",
+  "date": "2026-10-19",
+  "schema": 62,
+  "scope": "P1-O3/R2 actual own CUDA IPC sharing; not original S1, whole allocation/end/fence, user LWS or central settlement acceptance",
+  "approval_scope": "Existing broad isolated-pilot GPU verification, not metadata-only approval. V6 transfer/new-prefix/four-hook work already completed and not repeated. Separate os_mem_copy two-hook approval is not assumed.",
+  "actual_GPU_terminal": {"session": 33963, "chunk": "c75e72", "actual_exit": 0},
+  "initial_GPU_runner_terminal": {"chunk": "4b9e47", "actual_exit": 1, "CUDA_worker_created": false},
+  "initial_local_terminal": {"session": 5424, "chunk": "116b16", "actual_exit": 1, "sandbox_setup_errors": 12},
+  "same_source_replacement_terminal": {"session": 68129, "chunk": "1bcdf3", "actual_exit": 0, "passed": 12},
+  "initial_audit_terminal": {"chunk": "9c901c", "actual_exit": 1, "reason": "uv.lock is not in source-code vector; corrected audit compares HEAD bytes for uv.lock and SQL001..062"},
+  "source_commit": "c62bf94b369427bd1ee9838d729b261cf7bb5443",
+  "private_root": "/tmp/gp761-cuda-ipc.tsmSK0oB",
+  "audit_script_sha256": "0d6d3f94447fd072f6a0833dd7ce5b137132f01d69b78e4640b22c348400cce5",
+  "audit_result_sha256": "3106163ce276ad165f8370f510e7263f9323f883678c19147f67af00033c38dd",
+  "audit_terminal": "f1886a",
+  "audit_actual_exit": 0,
+  "audit": {
+    "source_commit": "c62bf94b369427bd1ee9838d729b261cf7bb5443",
+    "production_changes": 0,
+    "test_files_modified": 1,
+    "new_synthetic_cases": 8,
+    "source_files": 1751,
+    "prior_source_changes": [
+      "tests/test_runtime_rm_cuda_lifecycle_contract.py"
+    ],
+    "source_frozen45_original11_SQL001_062_uv_lock_preserved": true,
+    "CUDA_inputs": {
+      "library_path": "/usr/lib/aarch64-linux-gnu/libcuda.so.580.178.04",
+      "library_sha256": "b11359b073ae9e49df81dc4f5c156378bd97fb9f6197ef64edc46e22c670bed4",
+      "library_identity": [
+        66306,
+        1312600,
+        0,
+        420
+      ],
+      "symbols": {
+        "cuInit": true,
+        "cuDriverGetVersion": true,
+        "cuDeviceGetCount": true,
+        "cuDeviceGet": true,
+        "cuDeviceGetUuid_v2": true,
+        "cuCtxCreate_v2": true,
+        "cuCtxSynchronize": true,
+        "cuMemGetInfo_v2": true,
+        "cuMemAlloc_v2": true,
+        "cuMemcpyHtoD_v2": true,
+        "cuMemcpyDtoH_v2": true,
+        "cuMemFree_v2": true,
+        "cuCtxDestroy_v2": true,
+        "cuIpcGetMemHandle": true,
+        "cuIpcOpenMemHandle_v2": true,
+        "cuIpcCloseMemHandle": true
+      },
+      "host_MemAvailable_at_least4GiB": true,
+      "CUDA_API_calls": 0,
+      "library_load_only": true,
+      "header_path": "/usr/local/cuda-13.0/targets/sbsa-linux/include/cuda.h",
+      "header_sha256": "64025f81a9d6d2b10e9e11654f3523e5b046d01b883f0b9ca474e463274b80d4",
+      "header_checks": {
+        "opaque64": true,
+        "open_v2": true,
+        "lazy_flag_one": true
+      }
+    },
+    "actual": {
+      "final": true,
+      "boot_id": "740756ad-e5bb-4547-8f43-85c3dba85604",
+      "driver": "580.178.04",
+      "manifest_sha256": "1e62b1e32f1d9f0a53fba3d5f3006b5f34eb0e018478e40ac6053d91a6916021",
+      "probe_sha256": "aee04ef1291ea8cc1064508bca542d4d19c3f003370618b2214534d97d84587a",
+      "CUDA_library_sha256": "b11359b073ae9e49df81dc4f5c156378bd97fb9f6197ef64edc46e22c670bed4",
+      "requested_bytes": 2097152,
+      "CUDA_completion": {
+        "phase": "complete",
+        "failure": null,
+        "calls": [
+          {
+            "operation": "cuInit",
+            "status": 0
+          },
+          {
+            "operation": "cuDriverGetVersion",
+            "status": 0
+          },
+          {
+            "operation": "cuDeviceGetCount",
+            "status": 0
+          },
+          {
+            "operation": "cuDeviceGet",
+            "status": 0
+          },
+          {
+            "operation": "cuDeviceGetUuid_v2",
+            "status": 0
+          },
+          {
+            "operation": "cuCtxCreate_v2",
+            "status": 0
+          },
+          {
+            "operation": "cuMemGetInfo_v2",
+            "status": 0
+          },
+          {
+            "operation": "cuMemAlloc_v2",
+            "status": 0
+          },
+          {
+            "operation": "cuMemcpyHtoD_v2",
+            "status": 0
+          },
+          {
+            "operation": "cuCtxSynchronize",
+            "status": 0
+          },
+          {
+            "operation": "cuIpcGetMemHandle",
+            "status": 0
+          },
+          {
+            "operation": "cuMemcpyDtoH_v2",
+            "status": 0
+          },
+          {
+            "operation": "cuCtxSynchronize",
+            "status": 0
+          },
+          {
+            "operation": "cuMemFree_v2",
+            "status": 0
+          },
+          {
+            "operation": "cuCtxDestroy_v2",
+            "status": 0
+          }
+        ],
+        "requested_bytes": 2097152,
+        "roundtrip_verified": true,
+        "free_status": 0,
+        "context_close_status": 0,
+        "peer_cleanup": {
+          "phase": "peer_closed",
+          "ever_mapped": true,
+          "ipc_close": 0,
+          "context_close": 0,
+          "pattern_verified": true,
+          "failure": null,
+          "calls": [
+            {
+              "operation": "cuInit",
+              "status": 0
+            },
+            {
+              "operation": "cuDriverGetVersion",
+              "status": 0
+            },
+            {
+              "operation": "cuDeviceGetCount",
+              "status": 0
+            },
+            {
+              "operation": "cuDeviceGet",
+              "status": 0
+            },
+            {
+              "operation": "cuDeviceGetUuid_v2",
+              "status": 0
+            },
+            {
+              "operation": "cuCtxCreate_v2",
+              "status": 0
+            },
+            {
+              "operation": "cuIpcOpenMemHandle_v2",
+              "status": 0
+            },
+            {
+              "operation": "cuMemcpyDtoH_v2",
+              "status": 0
+            },
+            {
+              "operation": "cuCtxSynchronize",
+              "status": 0
+            },
+            {
+              "operation": "cuIpcCloseMemHandle",
+              "status": 0
+            },
+            {
+              "operation": "cuCtxDestroy_v2",
+              "status": 0
+            }
+          ]
+        },
+        "peer_cleanup_proven": true,
+        "peer_exit": 0,
+        "kernel_launches": 0,
+        "authority": false
+      },
+      "phases": [
+        {
+          "phase": "waiting"
+        },
+        {
+          "phase": "context"
+        },
+        {
+          "phase": "exported",
+          "requested_bytes": 2097152,
+          "handle_exported": true
+        },
+        {
+          "phase": "peer_context"
+        },
+        {
+          "phase": "shared",
+          "pattern_verified": true
+        },
+        {
+          "phase": "peer_closed",
+          "recipient_cleanup": {
+            "phase": "peer_closed",
+            "ever_mapped": true,
+            "ipc_close": 0,
+            "context_close": 0,
+            "pattern_verified": true,
+            "failure": null,
+            "calls": [
+              {
+                "operation": "cuInit",
+                "status": 0
+              },
+              {
+                "operation": "cuDriverGetVersion",
+                "status": 0
+              },
+              {
+                "operation": "cuDeviceGetCount",
+                "status": 0
+              },
+              {
+                "operation": "cuDeviceGet",
+                "status": 0
+              },
+              {
+                "operation": "cuDeviceGetUuid_v2",
+                "status": 0
+              },
+              {
+                "operation": "cuCtxCreate_v2",
+                "status": 0
+              },
+              {
+                "operation": "cuIpcOpenMemHandle_v2",
+                "status": 0
+              },
+              {
+                "operation": "cuMemcpyDtoH_v2",
+                "status": 0
+              },
+              {
+                "operation": "cuCtxSynchronize",
+                "status": 0
+              },
+              {
+                "operation": "cuIpcCloseMemHandle",
+                "status": 0
+              },
+              {
+                "operation": "cuCtxDestroy_v2",
+                "status": 0
+              }
+            ]
+          },
+          "sender_data_still_valid": true
+        },
+        {
+          "phase": "freed"
+        },
+        {
+          "phase": "context_closed"
+        }
+      ],
+      "RM_stages": [
+        {
+          "phase": "before",
+          "sender_same_birth_alive": true,
+          "metadata_session_closed": true,
+          "participants": {
+            "sender": {
+              "visible": false,
+              "birth_matches": false,
+              "memory6_nonzero": null
+            }
+          }
+        },
+        {
+          "phase": "sender_context",
+          "sender_same_birth_alive": true,
+          "metadata_session_closed": true,
+          "participants": {
+            "sender": {
+              "visible": true,
+              "birth_matches": true,
+              "memory6_nonzero": [
+                true,
+                true,
+                false,
+                false,
+                false,
+                false
+              ]
+            }
+          }
+        },
+        {
+          "phase": "exported",
+          "sender_same_birth_alive": true,
+          "metadata_session_closed": true,
+          "participants": {
+            "sender": {
+              "visible": true,
+              "birth_matches": true,
+              "memory6_nonzero": [
+                true,
+                true,
+                false,
+                false,
+                false,
+                false
+              ]
+            }
+          }
+        },
+        {
+          "phase": "both_contexts",
+          "sender_same_birth_alive": true,
+          "metadata_session_closed": true,
+          "participants": {
+            "sender": {
+              "visible": true,
+              "birth_matches": true,
+              "memory6_nonzero": [
+                true,
+                true,
+                false,
+                false,
+                false,
+                false
+              ]
+            },
+            "receiver": {
+              "visible": true,
+              "birth_matches": true,
+              "memory6_nonzero": [
+                true,
+                true,
+                false,
+                false,
+                false,
+                false
+              ]
+            }
+          }
+        },
+        {
+          "phase": "shared",
+          "sender_same_birth_alive": true,
+          "metadata_session_closed": true,
+          "participants": {
+            "sender": {
+              "visible": true,
+              "birth_matches": true,
+              "memory6_nonzero": [
+                true,
+                true,
+                false,
+                false,
+                false,
+                false
+              ]
+            },
+            "receiver": {
+              "visible": true,
+              "birth_matches": true,
+              "memory6_nonzero": [
+                true,
+                true,
+                true,
+                false,
+                false,
+                false
+              ]
+            }
+          }
+        },
+        {
+          "phase": "peer_closed",
+          "sender_same_birth_alive": true,
+          "metadata_session_closed": true,
+          "participants": {
+            "sender": {
+              "visible": true,
+              "birth_matches": true,
+              "memory6_nonzero": [
+                true,
+                true,
+                false,
+                false,
+                false,
+                false
+              ]
+            },
+            "receiver": {
+              "visible": false,
+              "birth_matches": false,
+              "memory6_nonzero": null
+            }
+          }
+        },
+        {
+          "phase": "sender_freed",
+          "sender_same_birth_alive": true,
+          "metadata_session_closed": true,
+          "participants": {
+            "sender": {
+              "visible": true,
+              "birth_matches": true,
+              "memory6_nonzero": [
+                true,
+                true,
+                false,
+                false,
+                false,
+                false
+              ]
+            },
+            "receiver": {
+              "visible": false,
+              "birth_matches": false,
+              "memory6_nonzero": null
+            }
+          }
+        },
+        {
+          "phase": "sender_context_closed",
+          "sender_same_birth_alive": true,
+          "metadata_session_closed": true,
+          "participants": {
+            "sender": {
+              "visible": true,
+              "birth_matches": true,
+              "memory6_nonzero": [
+                false,
+                false,
+                false,
+                false,
+                false,
+                false
+              ]
+            },
+            "receiver": {
+              "visible": false,
+              "birth_matches": false,
+              "memory6_nonzero": null
+            }
+          }
+        },
+        {
+          "phase": "after_sender_exit",
+          "sender_same_birth_alive": false,
+          "metadata_session_closed": true,
+          "participants": {
+            "sender": {
+              "visible": false,
+              "birth_matches": false,
+              "memory6_nonzero": null
+            },
+            "receiver": {
+              "visible": false,
+              "birth_matches": false,
+              "memory6_nonzero": null
+            }
+          }
+        }
+      ],
+      "allocation_or_import_minus_context_at_least2MiB": {
+        "sender": [
+          false,
+          true,
+          false,
+          false,
+          false,
+          false
+        ],
+        "receiver": [
+          false,
+          false,
+          true,
+          false,
+          false,
+          false
+        ]
+      },
+      "stopped_early": false,
+      "controller_failure": null,
+      "CUDA_sender_exit": 0,
+      "parent_fd_set_restored": true,
+      "current_rechecks": 218,
+      "new_hook_host_files_driver_OS_DB_or_settlement_changes": 0,
+      "source_or_complete_inventory_or_physical_or_settlement_authority": false
+    },
+    "kubectl_commands": [
+      {
+        "path": "/tmp/gp761-cuda-ipc.tsmSK0oB/actual-ipc-v2.json",
+        "sha256": "a78e58500f2250879fa7b62e5e488a6d0e7f404283f79c0a9b93f4db89d6e2e5",
+        "actual_exit": 0
+      },
+      {
+        "path": "/tmp/gp761-cuda-ipc.tsmSK0oB/actual-ipc.json",
+        "sha256": "bd8ea1a61080ae1d64e95800480362ec3a3149cc6c12c4fa37d59d8d25629376",
+        "actual_exit": 1
+      },
+      {
+        "path": "/tmp/gp761-cuda-ipc.tsmSK0oB/before-ipc-helper.json",
+        "sha256": "8d2397876f8563d369df14e0522364d52215eb1377c52a19fad8665086348f2f",
+        "actual_exit": 0
+      },
+      {
+        "path": "/tmp/gp761-cuda-ipc.tsmSK0oB/before-ipc-v2-helper.json",
+        "sha256": "8d2397876f8563d369df14e0522364d52215eb1377c52a19fad8665086348f2f",
+        "actual_exit": 0
+      },
+      {
+        "path": "/tmp/gp761-cuda-ipc.tsmSK0oB/exec-access.json",
+        "sha256": "d60df0de13c7dcc51272a97127bde3a5dae3f1284aa7953135fafa87705f5776",
+        "actual_exit": 0
+      },
+      {
+        "path": "/tmp/gp761-cuda-ipc.tsmSK0oB/helper-current.json",
+        "sha256": "955eaa3c00900e5a729fada6aae1b55848404e5706ab8f97bb1b30d55f38cdfb",
+        "actual_exit": 0
+      },
+      {
+        "path": "/tmp/gp761-cuda-ipc.tsmSK0oB/helper.json",
+        "sha256": "9075496aa0a4598100bcf3fe61ff3701411c7fadf35d860b9589932edaa6f535",
+        "actual_exit": 0
+      },
+      {
+        "path": "/tmp/gp761-cuda-ipc.tsmSK0oB/ipc-inputs.json",
+        "sha256": "be20fe04acba4af160895b374bdd2901eaf853310d579fe794dd2b1320a5db1b",
+        "actual_exit": 0
+      },
+      {
+        "path": "/tmp/gp761-cuda-ipc.tsmSK0oB/namespaces.json",
+        "sha256": "d546667bb8c8444870041f9535c886ddb09ad13eb354d5022196e57cdf544d59",
+        "actual_exit": 0
+      },
+      {
+        "path": "/tmp/gp761-cuda-ipc.tsmSK0oB/nodes.json",
+        "sha256": "aff153635f221c4215d18564aefb38cd9575abd4c4a58fe79843e1e04d55e82b",
+        "actual_exit": 0
+      },
+      {
+        "path": "/tmp/gp761-cuda-ipc.tsmSK0oB/post-helper.json",
+        "sha256": "8d2397876f8563d369df14e0522364d52215eb1377c52a19fad8665086348f2f",
+        "actual_exit": 0
+      },
+      {
+        "path": "/tmp/gp761-cuda-ipc.tsmSK0oB/post-namespaces.json",
+        "sha256": "d546667bb8c8444870041f9535c886ddb09ad13eb354d5022196e57cdf544d59",
+        "actual_exit": 0
+      },
+      {
+        "path": "/tmp/gp761-cuda-ipc.tsmSK0oB/post-nodes.json",
+        "sha256": "9815ddb9ecc147b4afd62bf11521f70e3d0ebc20367d97d316e8e67f7c37dea1",
+        "actual_exit": 0
+      },
+      {
+        "path": "/tmp/gp761-cuda-ipc.tsmSK0oB/workloads.json",
+        "sha256": "02a403b1255d43741d3184fe3255cb2dd1ed134baa159623686325be07f54816",
+        "actual_exit": 0
+      }
+    ],
+    "kubectl_attempts": 14,
+    "kubectl_actual_exit0": 13,
+    "kubectl_actual_exit1": 1,
+    "initial_attempt_before_GPU_NameError_preserved": true,
+    "related_files": 6,
+    "related_collected": 210,
+    "related_executed": 210,
+    "related_passed": 210,
+    "related_final_failures_errors_skips": 0,
+    "initial_sandbox_setup_errors": 12,
+    "same_source_normal_environment_replacement_cases": 12,
+    "whole_files": 704,
+    "whole_collected": 22422,
+    "whole_executed": 0,
+    "whole_passed_not_claimed": true,
+    "final_selected_commands_actual_exit0": 11,
+    "new_hooks_pins_host_files_installs_RBAC_driver_OS_DB35_product_Unknown_source_oldGap_or_settlement_changes": 0,
+    "original_S1_user_LWS_whole_end_fence_or_nonzero_settlement_accepted": false,
+    "first_release_complete": false,
+    "raw_refs": {
+      "actual-ipc-v2.json": {
+        "path": "/tmp/gp761-cuda-ipc.tsmSK0oB/actual-ipc-v2.json",
+        "bytes": 188,
+        "sha256": "a78e58500f2250879fa7b62e5e488a6d0e7f404283f79c0a9b93f4db89d6e2e5"
+      },
+      "actual-ipc-v2.stderr": {
+        "path": "/tmp/gp761-cuda-ipc.tsmSK0oB/actual-ipc-v2.stderr",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "actual-ipc-v2.stdout": {
+        "path": "/tmp/gp761-cuda-ipc.tsmSK0oB/actual-ipc-v2.stdout",
+        "bytes": 8590,
+        "sha256": "f9bdefdfbe8c0e317709b9269ba282094d1a6cc4497804bb98d7cdc047dd768b"
+      },
+      "actual-ipc.json": {
+        "path": "/tmp/gp761-cuda-ipc.tsmSK0oB/actual-ipc.json",
+        "bytes": 188,
+        "sha256": "bd8ea1a61080ae1d64e95800480362ec3a3149cc6c12c4fa37d59d8d25629376"
+      },
+      "actual-ipc.stderr": {
+        "path": "/tmp/gp761-cuda-ipc.tsmSK0oB/actual-ipc.stderr",
+        "bytes": 280,
+        "sha256": "fef87e6fc90d10f5c5fe445da831576a8495abceba27133992ee16784ab928c3"
+      },
+      "actual-ipc.stdout": {
+        "path": "/tmp/gp761-cuda-ipc.tsmSK0oB/actual-ipc.stdout",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "audit.py": {
+        "path": "/tmp/gp761-cuda-ipc.tsmSK0oB/audit.py",
+        "bytes": 8783,
+        "sha256": "0d6d3f94447fd072f6a0833dd7ce5b137132f01d69b78e4640b22c348400cce5"
+      },
+      "before-ipc-helper.json": {
+        "path": "/tmp/gp761-cuda-ipc.tsmSK0oB/before-ipc-helper.json",
+        "bytes": 188,
+        "sha256": "8d2397876f8563d369df14e0522364d52215eb1377c52a19fad8665086348f2f"
+      },
+      "before-ipc-helper.stderr": {
+        "path": "/tmp/gp761-cuda-ipc.tsmSK0oB/before-ipc-helper.stderr",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "before-ipc-helper.stdout": {
+        "path": "/tmp/gp761-cuda-ipc.tsmSK0oB/before-ipc-helper.stdout",
+        "bytes": 135,
+        "sha256": "10c546da8648a455bdcfc1107998e5ba73c58271061aa0e2ce7099e03fe98f53"
+      },
+      "before-ipc-v2-helper.json": {
+        "path": "/tmp/gp761-cuda-ipc.tsmSK0oB/before-ipc-v2-helper.json",
+        "bytes": 188,
+        "sha256": "8d2397876f8563d369df14e0522364d52215eb1377c52a19fad8665086348f2f"
+      },
+      "before-ipc-v2-helper.stderr": {
+        "path": "/tmp/gp761-cuda-ipc.tsmSK0oB/before-ipc-v2-helper.stderr",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "before-ipc-v2-helper.stdout": {
+        "path": "/tmp/gp761-cuda-ipc.tsmSK0oB/before-ipc-v2-helper.stdout",
+        "bytes": 135,
+        "sha256": "10c546da8648a455bdcfc1107998e5ba73c58271061aa0e2ce7099e03fe98f53"
+      },
+      "common.py": {
+        "path": "/tmp/gp761-cuda-ipc.tsmSK0oB/common.py",
+        "bytes": 1067,
+        "sha256": "2771e16bdcac434e8466acb3caa1d0cc65e1419551d765009b26193bbfcc0a00"
+      },
+      "controller.py": {
+        "path": "/tmp/gp761-cuda-ipc.tsmSK0oB/controller.py",
+        "bytes": 5833,
+        "sha256": "42f6b38944001c0da04646b0b0e285220ca5b2216ca491de35ffc6e283b71b43"
+      },
+      "cuda-common.py": {
+        "path": "/tmp/gp761-cuda-ipc.tsmSK0oB/cuda-common.py",
+        "bytes": 3470,
+        "sha256": "1073322a49260ec7242a911499a74f05427b63d438098f00c15694f6c36b3e0c"
+      },
+      "environment.py": {
+        "path": "/tmp/gp761-cuda-ipc.tsmSK0oB/environment.py",
+        "bytes": 1746,
+        "sha256": "4e573fe1428baf0e583f257210e95115c48bd86ddff8aa9c598decfc792c1217"
+      },
+      "exec-access.json": {
+        "path": "/tmp/gp761-cuda-ipc.tsmSK0oB/exec-access.json",
+        "bytes": 188,
+        "sha256": "d60df0de13c7dcc51272a97127bde3a5dae3f1284aa7953135fafa87705f5776"
+      },
+      "exec-access.stderr": {
+        "path": "/tmp/gp761-cuda-ipc.tsmSK0oB/exec-access.stderr",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "exec-access.stdout": {
+        "path": "/tmp/gp761-cuda-ipc.tsmSK0oB/exec-access.stdout",
+        "bytes": 4,
+        "sha256": "5040625b1fb6fa4af07226683f6e6003b29e5e70b16f8cfb24be7a752393f0ee"
+      },
+      "final/collection.stderr": {
+        "path": "/tmp/gp761-cuda-ipc.tsmSK0oB/final/collection.stderr",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "final/collection.stdout": {
+        "path": "/tmp/gp761-cuda-ipc.tsmSK0oB/final/collection.stdout",
+        "bytes": 23823248,
+        "sha256": "5112159b52c94eff80053ab2e9cf8adc9ce870cdcd882182965f62a62e1f4261"
+      },
+      "final/collection.terminal.json": {
+        "path": "/tmp/gp761-cuda-ipc.tsmSK0oB/final/collection.terminal.json",
+        "bytes": 211,
+        "sha256": "abe06f13cafdbce9d37a3b6063a3a351ec6bb4c9aa0977476b1a0b1bc81396d0"
+      },
+      "final/design.stderr": {
+        "path": "/tmp/gp761-cuda-ipc.tsmSK0oB/final/design.stderr",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "final/design.stdout": {
+        "path": "/tmp/gp761-cuda-ipc.tsmSK0oB/final/design.stdout",
+        "bytes": 91,
+        "sha256": "2ee18b8f285264e175d55bf37d8df6827962bd88774e9fe542ec269361fa9bd0"
+      },
+      "final/design.terminal.json": {
+        "path": "/tmp/gp761-cuda-ipc.tsmSK0oB/final/design.terminal.json",
+        "bytes": 148,
+        "sha256": "dabc6c683039517e0e3783234fcf7d935628b78b0cdbd9b26369a01e9c6370ca"
+      },
+      "final/diff.stderr": {
+        "path": "/tmp/gp761-cuda-ipc.tsmSK0oB/final/diff.stderr",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "final/diff.stdout": {
+        "path": "/tmp/gp761-cuda-ipc.tsmSK0oB/final/diff.stdout",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "final/diff.terminal.json": {
+        "path": "/tmp/gp761-cuda-ipc.tsmSK0oB/final/diff.terminal.json",
+        "bytes": 97,
+        "sha256": "625aea47e2f8c27358f16e5c33815fcc612cc9a79ea710192eed41183d6f274a"
+      },
+      "final/format.stderr": {
+        "path": "/tmp/gp761-cuda-ipc.tsmSK0oB/final/format.stderr",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "final/format.stdout": {
+        "path": "/tmp/gp761-cuda-ipc.tsmSK0oB/final/format.stdout",
+        "bytes": 25,
+        "sha256": "fd2299c9f1c6dc869070883e281051bfe93aacf66c1a3b0069f45b4aa410ca50"
+      },
+      "final/format.terminal.json": {
+        "path": "/tmp/gp761-cuda-ipc.tsmSK0oB/final/format.terminal.json",
+        "bytes": 241,
+        "sha256": "a0d79b6ba85de9d51506f7d9e3519eb244fa95238a65a0038bdfd59fb27cbc82"
+      },
+      "final/related-00.stderr": {
+        "path": "/tmp/gp761-cuda-ipc.tsmSK0oB/final/related-00.stderr",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "final/related-00.stdout": {
+        "path": "/tmp/gp761-cuda-ipc.tsmSK0oB/final/related-00.stdout",
+        "bytes": 978,
+        "sha256": "d79e658bce2150f3b34a8708c1033b6d137310def0575326292ff99dc9845118"
+      },
+      "final/related-00.terminal.json": {
+        "path": "/tmp/gp761-cuda-ipc.tsmSK0oB/final/related-00.terminal.json",
+        "bytes": 372,
+        "sha256": "a4c0c13a1a261549651b556f0c4d49137138565c003d5907a32016ae1ce07ff2"
+      },
+      "final/related-00.xml": {
+        "path": "/tmp/gp761-cuda-ipc.tsmSK0oB/final/related-00.xml",
+        "bytes": 5965,
+        "sha256": "979a5213df64152fdbe7167b668021b678b1ea4f52092235a771374a87d8ac7f"
+      },
+      "final/related-01.stderr": {
+        "path": "/tmp/gp761-cuda-ipc.tsmSK0oB/final/related-01.stderr",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "final/related-01.stdout": {
+        "path": "/tmp/gp761-cuda-ipc.tsmSK0oB/final/related-01.stdout",
+        "bytes": 978,
+        "sha256": "79bcab805dff2b91e3e0c1029921775c74620b2c93c21bedb0982455e1964349"
+      },
+      "final/related-01.terminal.json": {
+        "path": "/tmp/gp761-cuda-ipc.tsmSK0oB/final/related-01.terminal.json",
+        "bytes": 361,
+        "sha256": "2e9244ea8abb7eeba117da66f3065befb0cd5255840fc914d7dea2553aa955d9"
+      },
+      "final/related-01.xml": {
+        "path": "/tmp/gp761-cuda-ipc.tsmSK0oB/final/related-01.xml",
+        "bytes": 6412,
+        "sha256": "19aa2ef617558983da8c2c80ba003f9567cf368af929cb6cef013cad4744f291"
+      },
+      "final/related-02.stderr": {
+        "path": "/tmp/gp761-cuda-ipc.tsmSK0oB/final/related-02.stderr",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "final/related-02.stdout": {
+        "path": "/tmp/gp761-cuda-ipc.tsmSK0oB/final/related-02.stdout",
+        "bytes": 978,
+        "sha256": "081f490047f463e22f7461e345e14bb1535504a609e6889762341cd2d75b91f3"
+      },
+      "final/related-02.terminal.json": {
+        "path": "/tmp/gp761-cuda-ipc.tsmSK0oB/final/related-02.terminal.json",
+        "bytes": 364,
+        "sha256": "fdd456557792d5d37a529b2ec87013bbfbc4016ec41e716025ffcff410bb3758"
+      },
+      "final/related-02.xml": {
+        "path": "/tmp/gp761-cuda-ipc.tsmSK0oB/final/related-02.xml",
+        "bytes": 7744,
+        "sha256": "3089604f9ae53e5bc3ffed04b01a4c92cd1fe0c8245d2230a6631019ffff1c66"
+      },
+      "final/related-03.stderr": {
+        "path": "/tmp/gp761-cuda-ipc.tsmSK0oB/final/related-03.stderr",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "final/related-03.stdout": {
+        "path": "/tmp/gp761-cuda-ipc.tsmSK0oB/final/related-03.stdout",
+        "bytes": 7313,
+        "sha256": "8630dbab37d3a27b127b490fecf88490aef724daa4c6093c426fe3ae1e763f9a"
+      },
+      "final/related-03.terminal.json": {
+        "path": "/tmp/gp761-cuda-ipc.tsmSK0oB/final/related-03.terminal.json",
+        "bytes": 367,
+        "sha256": "8ee33b696200f91deab1a9ab7763aa23b81c3312398d6631e7c95ed01aaaae54"
+      },
+      "final/related-03.xml": {
+        "path": "/tmp/gp761-cuda-ipc.tsmSK0oB/final/related-03.xml",
+        "bytes": 7563,
+        "sha256": "f5f7db15658a1fb98374918b420aaedb4a926ebf2851495ffcd6077df3333094"
+      },
+      "final/related-04.stderr": {
+        "path": "/tmp/gp761-cuda-ipc.tsmSK0oB/final/related-04.stderr",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "final/related-04.stdout": {
+        "path": "/tmp/gp761-cuda-ipc.tsmSK0oB/final/related-04.stdout",
+        "bytes": 979,
+        "sha256": "402617f347121ed980e249f72da5f9a2f6e52ca0e2fcb97a30697cef6d35a121"
+      },
+      "final/related-04.terminal.json": {
+        "path": "/tmp/gp761-cuda-ipc.tsmSK0oB/final/related-04.terminal.json",
+        "bytes": 356,
+        "sha256": "0d4e41be60292ffbce2003ef7d354b30538691f71de6803bff480b6e2da586c9"
+      },
+      "final/related-04.xml": {
+        "path": "/tmp/gp761-cuda-ipc.tsmSK0oB/final/related-04.xml",
+        "bytes": 6979,
+        "sha256": "73a55896a87bc2a401983d49eef955a79635d480d31ff27f38cc90ffa1a0c09c"
+      },
+      "final/related-05.stderr": {
+        "path": "/tmp/gp761-cuda-ipc.tsmSK0oB/final/related-05.stderr",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "final/related-05.stdout": {
+        "path": "/tmp/gp761-cuda-ipc.tsmSK0oB/final/related-05.stdout",
+        "bytes": 978,
+        "sha256": "9b65453ef7e24bf1906a6b4f2012da48d80ba386c8a6ece2739e45eaa379ddc6"
+      },
+      "final/related-05.terminal.json": {
+        "path": "/tmp/gp761-cuda-ipc.tsmSK0oB/final/related-05.terminal.json",
+        "bytes": 364,
+        "sha256": "285063c2c231ba89856e0f942dd9da2c3b4b8aa391c3c32e368ccc03bd5d7601"
+      },
+      "final/related-05.xml": {
+        "path": "/tmp/gp761-cuda-ipc.tsmSK0oB/final/related-05.xml",
+        "bytes": 5893,
+        "sha256": "e8a8ca2ef23df068a5e10dfd2aa14017221bab8670d93ca2bf307c849ff64718"
+      },
+      "final/result.json": {
+        "path": "/tmp/gp761-cuda-ipc.tsmSK0oB/final/result.json",
+        "bytes": 4254,
+        "sha256": "1bbd331b61c588180160061041b53118476a280f555975aea80f4d2fe8425e5a"
+      },
+      "final/ruff.stderr": {
+        "path": "/tmp/gp761-cuda-ipc.tsmSK0oB/final/ruff.stderr",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "final/ruff.stdout": {
+        "path": "/tmp/gp761-cuda-ipc.tsmSK0oB/final/ruff.stdout",
+        "bytes": 19,
+        "sha256": "82b3e6a6c090a57601d22943bd23fca9218d1031dbe5a7b754092f9a156b4f18"
+      },
+      "final/ruff.terminal.json": {
+        "path": "/tmp/gp761-cuda-ipc.tsmSK0oB/final/ruff.terminal.json",
+        "bytes": 223,
+        "sha256": "b96a58b3b332f4d26f0923f7f80c0e53f5358a61225d2c0211e95d79a57b8cfc"
+      },
+      "final/source-before.json": {
+        "path": "/tmp/gp761-cuda-ipc.tsmSK0oB/final/source-before.json",
+        "bytes": 216558,
+        "sha256": "b5a3446766972b9c1e4f3bd3097420ad28a06cbaf4f49406c4f05d33e6a725c9"
+      },
+      "final/source-final.json": {
+        "path": "/tmp/gp761-cuda-ipc.tsmSK0oB/final/source-final.json",
+        "bytes": 216558,
+        "sha256": "b5a3446766972b9c1e4f3bd3097420ad28a06cbaf4f49406c4f05d33e6a725c9"
+      },
+      "helper-current.json": {
+        "path": "/tmp/gp761-cuda-ipc.tsmSK0oB/helper-current.json",
+        "bytes": 188,
+        "sha256": "955eaa3c00900e5a729fada6aae1b55848404e5706ab8f97bb1b30d55f38cdfb"
+      },
+      "helper-current.stderr": {
+        "path": "/tmp/gp761-cuda-ipc.tsmSK0oB/helper-current.stderr",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "helper-current.stdout": {
+        "path": "/tmp/gp761-cuda-ipc.tsmSK0oB/helper-current.stdout",
+        "bytes": 308,
+        "sha256": "43c27f95f7e0beb56e019a73706133ba42b09fe0a5de9d7d1a3fd263ee95c321"
+      },
+      "helper.json": {
+        "path": "/tmp/gp761-cuda-ipc.tsmSK0oB/helper.json",
+        "bytes": 188,
+        "sha256": "9075496aa0a4598100bcf3fe61ff3701411c7fadf35d860b9589932edaa6f535"
+      },
+      "helper.stderr": {
+        "path": "/tmp/gp761-cuda-ipc.tsmSK0oB/helper.stderr",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "helper.stdout": {
+        "path": "/tmp/gp761-cuda-ipc.tsmSK0oB/helper.stdout",
+        "bytes": 139,
+        "sha256": "e3b92357a3189f1e786d0dbe0b4b574aaa81afb04eb711b87600e847132902d1"
+      },
+      "intent-v2.json": {
+        "path": "/tmp/gp761-cuda-ipc.tsmSK0oB/intent-v2.json",
+        "bytes": 525,
+        "sha256": "caac46403abde2efc74ccb4924d741a4b2bc15792521e75e991794dd055d2ec0"
+      },
+      "intent.json": {
+        "path": "/tmp/gp761-cuda-ipc.tsmSK0oB/intent.json",
+        "bytes": 525,
+        "sha256": "a24a52be1f6005d1ad4447d6a72e219b1267fb3a4288bbbdc9ce0b04bd628f2e"
+      },
+      "ipc-inputs.json": {
+        "path": "/tmp/gp761-cuda-ipc.tsmSK0oB/ipc-inputs.json",
+        "bytes": 188,
+        "sha256": "be20fe04acba4af160895b374bdd2901eaf853310d579fe794dd2b1320a5db1b"
+      },
+      "ipc-inputs.py": {
+        "path": "/tmp/gp761-cuda-ipc.tsmSK0oB/ipc-inputs.py",
+        "bytes": 1534,
+        "sha256": "d421e8f445b551c0f0d7c5ebe921e63bad4165d5aa699b767874c427e272f201"
+      },
+      "ipc-inputs.stderr": {
+        "path": "/tmp/gp761-cuda-ipc.tsmSK0oB/ipc-inputs.stderr",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "ipc-inputs.stdout": {
+        "path": "/tmp/gp761-cuda-ipc.tsmSK0oB/ipc-inputs.stdout",
+        "bytes": 938,
+        "sha256": "0b0519700f737607f49ca68d2458ed1adf9db66863523a5d62468ca0994cbec2"
+      },
+      "namespaces.json": {
+        "path": "/tmp/gp761-cuda-ipc.tsmSK0oB/namespaces.json",
+        "bytes": 188,
+        "sha256": "d546667bb8c8444870041f9535c886ddb09ad13eb354d5022196e57cdf544d59"
+      },
+      "namespaces.stderr": {
+        "path": "/tmp/gp761-cuda-ipc.tsmSK0oB/namespaces.stderr",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "namespaces.stdout": {
+        "path": "/tmp/gp761-cuda-ipc.tsmSK0oB/namespaces.stdout",
+        "bytes": 242,
+        "sha256": "453069f797b34f85634339852d7ad9847838ccf0189b8129d44ff30517ff9be7"
+      },
+      "nodes.json": {
+        "path": "/tmp/gp761-cuda-ipc.tsmSK0oB/nodes.json",
+        "bytes": 188,
+        "sha256": "aff153635f221c4215d18564aefb38cd9575abd4c4a58fe79843e1e04d55e82b"
+      },
+      "nodes.stderr": {
+        "path": "/tmp/gp761-cuda-ipc.tsmSK0oB/nodes.stderr",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "nodes.stdout": {
+        "path": "/tmp/gp761-cuda-ipc.tsmSK0oB/nodes.stdout",
+        "bytes": 505,
+        "sha256": "5faf5b387058319521dbb940af5a97473fcd881f56a39ce70708ca92a3e5a808"
+      },
+      "post-environment.py": {
+        "path": "/tmp/gp761-cuda-ipc.tsmSK0oB/post-environment.py",
+        "bytes": 725,
+        "sha256": "25879f110ebc3d99afcf7976830852bef9dd7ef613863779570b78668c7a8498"
+      },
+      "post-helper.json": {
+        "path": "/tmp/gp761-cuda-ipc.tsmSK0oB/post-helper.json",
+        "bytes": 188,
+        "sha256": "8d2397876f8563d369df14e0522364d52215eb1377c52a19fad8665086348f2f"
+      },
+      "post-helper.stderr": {
+        "path": "/tmp/gp761-cuda-ipc.tsmSK0oB/post-helper.stderr",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "post-helper.stdout": {
+        "path": "/tmp/gp761-cuda-ipc.tsmSK0oB/post-helper.stdout",
+        "bytes": 135,
+        "sha256": "10c546da8648a455bdcfc1107998e5ba73c58271061aa0e2ce7099e03fe98f53"
+      },
+      "post-namespaces.json": {
+        "path": "/tmp/gp761-cuda-ipc.tsmSK0oB/post-namespaces.json",
+        "bytes": 188,
+        "sha256": "d546667bb8c8444870041f9535c886ddb09ad13eb354d5022196e57cdf544d59"
+      },
+      "post-namespaces.stderr": {
+        "path": "/tmp/gp761-cuda-ipc.tsmSK0oB/post-namespaces.stderr",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "post-namespaces.stdout": {
+        "path": "/tmp/gp761-cuda-ipc.tsmSK0oB/post-namespaces.stdout",
+        "bytes": 242,
+        "sha256": "453069f797b34f85634339852d7ad9847838ccf0189b8129d44ff30517ff9be7"
+      },
+      "post-nodes.json": {
+        "path": "/tmp/gp761-cuda-ipc.tsmSK0oB/post-nodes.json",
+        "bytes": 188,
+        "sha256": "9815ddb9ecc147b4afd62bf11521f70e3d0ebc20367d97d316e8e67f7c37dea1"
+      },
+      "post-nodes.stderr": {
+        "path": "/tmp/gp761-cuda-ipc.tsmSK0oB/post-nodes.stderr",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "post-nodes.stdout": {
+        "path": "/tmp/gp761-cuda-ipc.tsmSK0oB/post-nodes.stdout",
+        "bytes": 473,
+        "sha256": "e85caba66f8518fdfc1ec6f9d0681df5cd64f9a0528f329ae0763e447274b437"
+      },
+      "receiver.py": {
+        "path": "/tmp/gp761-cuda-ipc.tsmSK0oB/receiver.py",
+        "bytes": 1465,
+        "sha256": "9a3f484899f2987c840ef7c609fab68d9a83863d96d79ad3114a7f0d27f14b86"
+      },
+      "retest.py": {
+        "path": "/tmp/gp761-cuda-ipc.tsmSK0oB/retest.py",
+        "bytes": 1243,
+        "sha256": "04b8427f2a07cb06d4e2f2f8ae6789c7915b62a2589dd10a70bfd327a11bd135"
+      },
+      "retest.stderr": {
+        "path": "/tmp/gp761-cuda-ipc.tsmSK0oB/retest.stderr",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "retest.stdout": {
+        "path": "/tmp/gp761-cuda-ipc.tsmSK0oB/retest.stdout",
+        "bytes": 979,
+        "sha256": "ad8a232f59243838ecffef3bc78ea0b0354ad9301d391a4e3bdf6c29d89898f6"
+      },
+      "retest.terminal.json": {
+        "path": "/tmp/gp761-cuda-ipc.tsmSK0oB/retest.terminal.json",
+        "bytes": 339,
+        "sha256": "667803f40f3e3a7954c1a15e84f6ca9fcf7b994af79fe73df4afb243efadebd7"
+      },
+      "retest.xml": {
+        "path": "/tmp/gp761-cuda-ipc.tsmSK0oB/retest.xml",
+        "bytes": 2164,
+        "sha256": "6c64d5caaa1c0085b4d45b6f142a32ded20775909b7f15506569ccda56dcb788"
+      },
+      "run-final.py": {
+        "path": "/tmp/gp761-cuda-ipc.tsmSK0oB/run-final.py",
+        "bytes": 2919,
+        "sha256": "3b71e1cbd44d93257a7b58752b102a1d39b9dfb76c1b61fdef8c5a18884250e6"
+      },
+      "run.py": {
+        "path": "/tmp/gp761-cuda-ipc.tsmSK0oB/run.py",
+        "bytes": 2401,
+        "sha256": "3b5d2f1869aeabf2f9ed935f84a54d6c045d28ea9a0e0c970a861bab4cdefa1c"
+      },
+      "sender.py": {
+        "path": "/tmp/gp761-cuda-ipc.tsmSK0oB/sender.py",
+        "bytes": 4278,
+        "sha256": "2709a23fd89c9494c1308a7fd1b639eb171bbc79b8837a71ae11930d8c278ea2"
+      },
+      "workloads.json": {
+        "path": "/tmp/gp761-cuda-ipc.tsmSK0oB/workloads.json",
+        "bytes": 188,
+        "sha256": "02a403b1255d43741d3184fe3255cb2dd1ed134baa159623686325be07f54816"
+      },
+      "workloads.stderr": {
+        "path": "/tmp/gp761-cuda-ipc.tsmSK0oB/workloads.stderr",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "workloads.stdout": {
+        "path": "/tmp/gp761-cuda-ipc.tsmSK0oB/workloads.stdout",
+        "bytes": 2429,
+        "sha256": "26cdcdf66bef603f2d60f0552ea76f06e25e720f159da19ad86f3593781f059d"
+      }
+    }
+  }
+}

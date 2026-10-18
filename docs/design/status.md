@@ -1,4 +1,12 @@
-# v0.749 현재 — 현재 ARM offline 실제 설치·공식 preflight 모듈 부재 해소
+# v0.750 현재 — 실제 CUDA IPC 공유·복제 메모리 관측·관련210통과
+
+[실제 범위/실패/다음](rm-cuda-ipc-sharing.md), [봉인 증거](../evidence/rm-cuda-ipc-sharing-2026-10-19.json). 같은 Spark GB10/boot/module580.178.04·v749 새 고정 설치물에서 자기2context/2MiB의 실제 IPC 공유와 full byte 일치를 확인했다. importer의 memSharedDuped 비영·자기 context 대비2MiB 증분, CloseMemHandle0/context destroy0/exit0 뒤 exporter 데이터 유지·Free0/context 종료를 대조했다. CUDA API26회 status0·자기 두 child exit0·RM9session close·parent FD복원/current218이다. memory0/종료/복사 성공을 전체 allocation/end/fence·원래 source/S1·사용자LWS/정산 권위로 바꾸지 않는다.
+
+합성 신규8 포함 **관련6파일210수집/실행/통과·실패/오류/skip0**, 전체 **704파일22422수집만·최신 전수 실행0**이다. 초기 sandbox198통과/12setup오류는 같은 source·동일12ID의 정상환경12통과로 대체했고 가산0이다. 첫 원격runner NameError는 CUDA worker 생성 전 실패·보정 뒤actual exit0이며 초기 감사의 lock/vector 포함 가정도 직접 HEAD bytes 검사로 보정했다. raw102/auditf1886a exit0·source1751중TEST1만 변경/생산0·보존45/원본11/SQL001..062/uv.lock 유지다. Kubernetes14중13성공/1실패·새 hook/pin/host설치/RBAC/OS/driver/DB35/제품 source/Unknown/oldGap/중앙 정산 변경0이다. 완료 V6/추가4hook·같은 설치는 반복0이다.
+
+다음 **P1-O3/R2**는 원래 source/S1/module 실제 제한capture·기존 raw/headACK/archive와 exact580의 명시적 포괄 범위·위임/지연/GSP·독립 전체 allocation/end/fence/FD-VMA다. 실제 IPC 한 사례로 전체 권위를 만들지 않으며 ALL 삭제/fallback·별도 OS-copy2hook 답변 가정0이다. 같은 사용자GPU/LWS·기존 중앙 **비영** 정산/지원 다중노드→동일 설치P2→고정P3/RC·안정 source 전수/같은 설치 수용이 남는다. 선택 기능0·첫 배포판 미완료다.
+
+# v0.749 이력 — 현재 ARM offline 실제 설치·공식 preflight 모듈 부재 해소
 
 [새 설치·actor 경계·실패·다음](current-arm-offline-preflight-install.md), [봉인 증거](../evidence/current-arm-offline-preflight-install-2026-10-19.json). sourcebf06c79/1751을 고정해 wheel7·ARM native3·새 V6 capsule을 offline 준비하고 새 prefix `runtime-pilot-5da5377f604ec26a70ca865e10177600`에 공식 설치자를 단회 실행했다. payload770/의존31/CLI27·regular46·새14모듈의 실제 경로/SHA를 확인했고, 원래 RO helper에서 공식 `probe_execution`이 ALL까지 도달했다. 구형 GSP module 부재는 해소됐지만 ALL status2 거절은 그대로다. 부모 current14회/FD 복원은 metadata 수용이지 사용자GPU·전체 end/fence·정산 수용이 아니다.
 

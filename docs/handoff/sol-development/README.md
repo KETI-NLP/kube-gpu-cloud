@@ -1,6 +1,10 @@
 # GPT-5.6-Sol High 개발 인계서
 
-## v0.749 현재 — 새 ARM 설치에서 GSP 누락 해소·P1 전체 권위 잔여
+## v0.750 현재 — 실제 IPC 공유 수용·원래 source/전체 권위 잔여
+
+[최신 status](../../design/status.md)·[필수 잔여](04-remaining-work.md)·[실제 IPC/회귀](../../design/rm-cuda-ipc-sharing.md)를 우선한다. 자기2context/2MiB의 실제 IPC byte 일치·importer memSharedDuped 증분·Close 전 원본 Free 금지·정리 뒤 exporter 데이터 유지와 API26회 status0/두 child·parent FD 정리를 확인했다. 원래 source/S1·전체 allocation/end/fence·사용자GPU/LWS·중앙 비영 정산 수용은 아니다. 신규 합성8 포함 관련210통과·전체22422수집만·생산0/TEST1보강이다. 완료 V6/OS/같은 설치는 반복하지 않는다. 다음 원래 source/capture·명시적 범위/독립 전체 증거→사용자GPU/LWS/정산/다중노드→동일 설치P2→고정P3/RC·안정 source 전수다. 첫 배포판 미완료다.
+
+## v0.749 이력 — 새 ARM 설치에서 GSP 누락 해소·P1 전체 권위 잔여
 
 [최신 status](../../design/status.md)·[필수 잔여](04-remaining-work.md)·[실제 새 설치/actor 대조](../../design/current-arm-offline-preflight-install.md)를 우선한다. sourcebf06c79/1751의 wheel7·fresh ARM3·770payload를 새 불변 prefix에 공식 설치하고 CLI27/14신규모듈·정리 뒤 SHA를 확인했다. 기존 helper에서 공식 entry가 ALL까지 도달해 구형 GSP 모듈 부재는 해소됐다. ALL status2·사용자GPU/S1/전체 end/fence/비영 정산은 별도 미완료다. installer EPERM1/init999를 권한 추가로 우회하지 않았다. 이번 새pytest/수집/전수0·이전252/22414가산0이며 같은 source 설치/V6/OS는 반복하지 않는다. 다음 원래 source/적격 범위/독립 전체 증거→사용자GPU/LWS/정산/다중노드→동일 설치P2→고정P3/RC다. 첫 배포판 미완료다.
 

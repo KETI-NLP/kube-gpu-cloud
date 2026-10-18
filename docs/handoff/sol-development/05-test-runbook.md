@@ -1,6 +1,14 @@
 # 05 — 개발·시험·빌드·증거 기록 실행 안내
 
-## v0.749 현재 — 현재 source ARM 실제 설치·공식 preflight와 actor 거절 분리
+## v0.750 현재 — 실제 CUDA IPC·동일 입력 로컬 회귀·원문 보존
+
+[범위/실패/다음](../../design/rm-cuda-ipc-sharing.md), [봉인 기록](../../evidence/rm-cuda-ipc-sharing-2026-10-19.json). private `/tmp/gp761-cuda-ipc.tsmSK0oB`를 보존한다. 첫4b9e47 exit1은 wrapper global 카운터의 NameError로 첫 current에서 CUDA child 생성 전 종료했다. nonlocal 보정 뒤33963/c75e72 exit0의 자기2context/2MiB 공유·byte 일치·API26 status0·importer Close/context0/exit0→exporter 데이터 유지→Free/context0/exit0·RM9session·부모FD/current218을 확인했다. kernel launch/새 hook/host설치/OS/driver/제품/DB 변경0·전체 physical/정산 권위0이다.
+
+5424/116b16 exit1은6파일198통과/12setup오류였다. 제품/TEST source와 상한을 변경하지 않고68129/1bcdf3 exit0의 정상 UID·새 `/tmp`에서 같은12개 ID를 대체했다. 최종 **6파일210수집/실행/통과·신규8 포함·실패/오류/skip0·warning12**, 전체 **704파일22422수집만·전수 실행0**이다. 초기에 거절한 안쪽 fixture 원인을 임의로 단정하지 않는다. 최종 선택11명령 actual exit0·중간/이전 가산0·기존 서명/S1/SQLite는 실제 로컬·RM/kernel/root/API는 TEST·이번 PostgreSQL/DB35 접근0이다.
+
+초기 audit9c901c exit1의 lock/vector 포함 가정은 HEAD lock/SQL001..062 bytes 직접 비교로 보정했다. 최종f1886a exit0은 raw102·고유 JUnit ID·source1751중TEST1변경/생산0·보존45/원본11/SQL001..062/uv.lock·actual phase9/26API를 대조했다. Kubernetes14중13성공/1실패·전후 UID/boot/Ready/restart2는 같다. 완료 writer/실제 IPC fixture를 반복하지 않고 다음 원래 source/S1 제한capture·기존 전달/독립 전체 end/fence·사용자GPU/비영 정산/다중노드→P2→P3/RC로 진행한다.
+
+## v0.749 이력 — 현재 source ARM 실제 설치·공식 preflight와 actor 거절 분리
 
 [범위/실패/다음](../../design/current-arm-offline-preflight-install.md), [봉인 기록](../../evidence/current-arm-offline-preflight-install-2026-10-19.json). private `/tmp/gp760-current-install.T16HSQYD`를 보존한다. sourcebf06c79/1751·tool161/upstream1409를 고정한92982/d03da3 exit0의 빌드10명령은 wheel7/metadata/770payload·fresh ARM3/새 pair·138250240byte capsule을 준비했다. 기존 capsule/ELF relabel0·네트워크/Docker0이다. CLI27·의존31·실제 root host Python/770payload와14신규 module 검증을 단회 공식 설치1553/fe8078 exit0으로 수행했다.
 

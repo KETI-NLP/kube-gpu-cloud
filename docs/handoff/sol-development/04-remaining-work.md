@@ -1,6 +1,14 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
-## v0.749 현재 — 새 고정 ARM 설치/공식 entry 수용·실제 P1 잔여
+## v0.750 현재 — 실제 IPC 공유 수용·원래 source/전체 end/fence 잔여
+
+[실제 결과/남은 범위](../../design/rm-cuda-ipc-sharing.md), [봉인 기록](../../evidence/rm-cuda-ipc-sharing-2026-10-19.json). 같은 Spark GB10/고정 새 설치물의 자기2context/2MiB IPC·byte 일치·API26회 status0을 확인했다. importer memSharedDuped 증분과 ordered Close→exporter 데이터 유지→Free/context 종료, 자기 child2/parent FD/RM9session 정리를 대조했다. 실제 공유 한 양성이지 전체 권위·원래 source/S1·사용자LWS·비영 정산 수용은 아니다.
+
+다음 **P1-O3/R2**는 원래 source/S1/module의 실제 제한capture·현재성/CPU/worker/link/miss/철회/FD·기존 raw/headACK/archive 및 exact580의 명시적 포괄 범위·위임/지연/GSP·독립 전체 allocation/end/fence/FD-VMA다. 별도 OS-copy2hook 요청을 완료 V64hook 승인으로 바꾸지 않는다. 이어 같은 사용자GPU/LWS·기존 중앙 **비영** 정산/지원 다중노드→동일 설치P2→고정P3/RC·안정 source 전수/같은 설치 수용으로 닫는다.
+
+신규 합성8/관련210통과·전체704파일22422수집만·생산0/TEST1보강·source1751/보존45/원본11/SQL001..062/uv.lock 유지다. 초기 원격GPU 전 NameError·sandbox12setup오류·감사 lock가정 실패는 보존/보정했고 이전/중간 가산0이다. 새 hook/host설치/권한/driver/OS/DB35/제품 source/Unknown/정산 변경0·ALL 삭제/fallback/diagnostic 승격·완료 V6/OS/같은 설치 반복·선택 기능0·첫 배포판 미완료다.
+
+## v0.749 이력 — 새 고정 ARM 설치/공식 entry 수용·실제 P1 잔여
 
 [설치·실패·남은 조건](../../design/current-arm-offline-preflight-install.md), [봉인 원문](../../evidence/current-arm-offline-preflight-install-2026-10-19.json). sourcebf06c79/1751의 새770payload·wheel7/의존31/ARM native3 capsule을 새 불변 prefix에 실제 설치했다. CLI27/신규14모듈/정리 뒤 SHA를 확인했고 원래 metadata helper에서 공식 entry가 ALL까지 도달해 구형 GSP 모듈 부재를 해소했다. ALL status2는 미해소·부모FD 복원은 metadata일 뿐 사용자GPU/전체 end/fence/정산 수용이 아니다. installer 자체는 device open EPERM1/init999로 거절돼 권한을 추가하지 않았다.
 

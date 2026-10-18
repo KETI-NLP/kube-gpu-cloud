@@ -1,6 +1,12 @@
 # 03 — 코드·시험 수정 위치 지도
 
-## v0.749 현재 — 현재 source의 새 ARM 설치·공식 entry 검증 위치
+## v0.750 현재 — 실제 IPC와 기존 diagnostic/physical 거절 회귀
+
+- [실제 공유/정리/잔여](../../design/rm-cuda-ipc-sharing.md)·[봉인 증거](../../evidence/rm-cuda-ipc-sharing-2026-10-19.json): 기존 v749 prefix의 고정 RM probe와 CUDA library로 자기2context/2MiB IPC·byte 일치·memSharedDuped 증분/정리 순서를 실제 검증했다. 새 생산 모듈/authority/회계기0이다.
+- `tests/test_runtime_rm_cuda_lifecycle_contract.py`: 두 역할 교환×4단계 합성8건을 추가했다. owner0/import잔여·import정리/owner잔여·Free0/context잔여는 diagnostic clear 거절, 양쪽 USER0도 physical 승격 거절·입력/기존 ioctl 이력 불변이다. 실제 GPU 공유를 원래 observer 신원으로 채택하지 않는다.
+- `runtime_rm_driver.user_clients_clear`·`runtime_gpu_driver.physical_declaration`와 기존 중앙 경로는 변경하지 않았다. 신규8 포함 관련210통과/전체22422수집만이며 원래 source/S1·독립 전체 end/fence·사용자LWS/비영 정산은 남는다.
+
+## v0.749 이력 — 현재 source의 새 ARM 설치·공식 entry 검증 위치
 
 - [새 설치/실제 actor/다음](../../design/current-arm-offline-preflight-install.md): 생산/TEST source1751은 불변이다. 기존 build/prepare/install 도구로 wheel7·fresh ARM3·770payload capsule을 만들고 새 prefix에 단회 설치했다. 기존 모듈/import 경로를 임시 driver로 대체하지 않는다.
 - `scripts/install_runtime_pilot_inputs.py`·`prepare_runtime_pilot_inputs.py`·`build_runtime_daemon_overlay.py`: 기존 공식 source walk·whole payload/native38 결속·exclusive 새 prefix/원래 host Python·offline 설치를 그대로 사용했다. CLI27/새14모듈·정리 뒤770SHA는 실제 ARM이다.

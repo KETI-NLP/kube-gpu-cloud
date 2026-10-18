@@ -1,6 +1,12 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
-## v0.749 현재 — 구형 설치 반복 대신 현재 bytes 설치·actor 경계 유지
+## v0.750 현재 — 필수 공유 양성 확인·중복 합산/새 권위 없이 기존 경로 유지
+
+[실제 IPC 검증](rm-cuda-ipc-sharing.md)·[봉인 기록](../evidence/rm-cuda-ipc-sharing-2026-10-19.json): 완료 V6/OS/같은 설치를 반복하지 않고 기존 미완료 범위인 프로세스 간 공유만 자기2context/2MiB로 확인했다. importer memSharedDuped와 exporter memSharedOwned를 실제 IPC byte 일치와 대조하되 둘을 더한 새 사용량/회계기·물리 권위를 만들지 않는다. importer Close 전에 exporter Free를 금지하고 자기 FD/context 정리와 제품 전체 end/fence를 분리한다.
+
+기존 생산 codec이 경계를 지켜 생산변경0/TEST1보강·합성8/관련210통과·전체22422수집만이다. sandbox12setup오류는 소스/검사를 낮추지 않고 같은12ID의 정상환경 통과로 대체했다. 원래 source/S1 실제capture·exact580 명시적 포괄 범위/독립 전체 allocation/end/fence·사용자GPU/LWS/비영 정산/다중노드→동일 설치P2→고정P3/RC·안정 source 전수라는 종료 범위를 유지한다. 새 조건/선택 기능·Unknown/source 우회·ALL 삭제/fallback0·첫 배포판 미완료다.
+
+## v0.749 이력 — 구형 설치 반복 대신 현재 bytes 설치·actor 경계 유지
 
 [새 ARM 설치 수용](current-arm-offline-preflight-install.md)은 이전 설치물의 GSP 모듈 부재를 고정 source1751/770payload의 새 공식 설치로 해소했다. 패키지 bytes가 달라져 whole frontend ARM3를 새로 빌드했으며 이전 ELF/capsule을 relabel하지 않았다. source/TEST 변경·새 pytest0·이전252/22414가산0·[실제 증거](../evidence/current-arm-offline-preflight-install-2026-10-19.json)다. 실제 CLI27/14신규모듈/정리 뒤770SHA는 테스트 합성이나 GPU 정산 수용과 구분한다.
 

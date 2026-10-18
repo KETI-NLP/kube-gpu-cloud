@@ -92,3 +92,58 @@ def test_all_six_memory_fields_remain_nonzero_denials_not_just_framebuffer(
     with pytest.raises(ValueError):
         physical.physical_declaration(value["declaration"])
     assert len(state["calls"]) == calls
+
+
+@pytest.mark.parametrize("sender_identity", ["observer", "infrastructure"])
+@pytest.mark.parametrize(
+    "phase,sender_memory,receiver_memory,clear",
+    [
+        # Synthetic values, NOT the actual Spark measurements. A retained
+        # imported mapping is busy even if the original owner's stats are 0.
+        ("owner_zero_import_still_retained", [0] * 6, [0, 0, 2097152, 0, 0, 0], False),
+        ("import_closed_owner_still_retained", [0, 2097152, 0, 0, 0, 0], [0] * 6, False),
+        (
+            "SDK_free_returned_contexts_alive",
+            [65536, 65536, 0, 0, 0, 0],
+            [65536, 65536, 0, 0, 0, 0],
+            False,
+        ),
+        ("both_USER_stats_zero_not_physical", [0] * 6, [0] * 6, True),
+    ],
+)
+def test_retained_IPC_import_is_not_hidden_by_owner_cleanup_or_counted_twice(
+    installed,  # noqa: F811
+    sender_identity,
+    phase,
+    sender_memory,
+    receiver_memory,
+    clear,
+):
+    value, owner, state = observed(installed, sender_identity, sender_memory)
+    sender_pid = (
+        value["observer_pid"]
+        if sender_identity == "observer"
+        else owner.gpu_infrastructure.TEST_declaration["participants"][0]["process"]["pid"]
+    )
+    rows = value["observation"]["user_clients"]
+    assert len(rows) == 2
+    receiver = next(r for r in rows if r["pid"] != sender_pid)
+    receiver["memory"] = list(receiver_memory)
+    before = deepcopy(value)
+    calls = len(state["calls"])
+    diagnostic.inventory(value)
+    participants = owner.gpu_infrastructure.declaration()
+    args = dict(creator_sha256=owner.creator_identity.sha256)
+    if clear:
+        assert diagnostic.user_clients_clear(value, participants, **args) == digest(value)
+    else:
+        with pytest.raises(ValueError):
+            diagnostic.user_clients_clear(value, participants, **args)
+    # No sum of SharedOwned/SharedDuped is a new usage or release authority.
+    with pytest.raises(ValueError):
+        physical.physical_declaration(value["declaration"])
+    with pytest.raises(ValueError):
+        physical.inventory(value)
+    assert value == before and len(state["calls"]) == calls
+    assert value["observation"]["physical_or_execution_or_accounting_authority"] is False
+    assert not hasattr(owner, "gpu_claims") and phase
