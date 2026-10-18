@@ -1,6 +1,12 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
-## v0.732 현재 — journal 초기화 경쟁 로컬 보정·최종 통합 대기
+## v0.733 현재 — v732 계약·journal 재열기 수용/최종 통합 대기
+
+**원래 CI 종료:** [모든8worker·독립 대조](../../design/original-full-closure-v0733.md). 57080 실제 exit1·원래21525실행/21524통과/실패1이며 raw/collection/순서/JUnit/source1713를 감사했다. 원래 reader 고정만 해소됐고 최신21544 전수 통과는 아니다. 종료된 handle을 다시 시작하지 않고 검토·커밋 후 정상 main 통합/고정 최신 전수·새 payload 설치물을 이어간다.
+
+[수정·원문·다음 시험](../../design/rollout-version-reopen-v0733.md). 닫힌 rollout732 literal 외 권한/CAS/Secret/응답 유실 계약은 그대로다. related351은 재열기 EX/barrier 교착을 발견해 local PID만 종료·통과 미수용했으며 결정적 재현 뒤 최초 생성EX/기존 재열기SH로 분리했다. 최신13파일353통과·신규12·journal9·최신21544수집만이다. 원래 전수57080의 실제8exit/raw/source 감사가 끝났으므로 수정 통합/고정 최신 전수·새 설치물을 진행한다. journal payload가 달라 이전 LOCAL732를 재사용/승격하지 않는다. 그 뒤 **P1-O3/R2** 사용자GPU/LWS/원래 source/S1/독립 전체 allocation-end-fence/FD-VMA·기존 중앙 비영 정산/다중노드→동일 설치P2→고정P3/RC다. oldGap/Unknown180·보존 자료를 임의 해제/재생성하지 않는다.
+
+## v0.732 이력 — journal 초기화 경쟁 로컬 보정·최종 통합 대기
 
 **LOCAL 준비 완료/다음 작은 필수 계약:** [동일 source b43a185의 설치물](../../design/fixed-journal-offline-inputs.md). wheel7/ARM·AMD ELF각3/캡슐2·AMD fresh offline import39/CLI27/의존31·CPU LOCAL v732 RO/non-root/network-none smoke를 대조했다. 실제 제품718/cluster·GPU/정산0·새 pytest0이다. 공식 rollout은 v732를 아직 거절하므로 단일 allowlist literal과 현재 권한/CAS/네 대상 사전 검증/응답 유실·멱등 재시작/비정상 버전 거절을 묶어 보정한다. package/native 입력이 동등하다면 이 준비물을 다시 빌드하지 않고 해시로 검증 수준을 구분한다. 원래 전수 실제 종료/전체 감사·실패 보존·main 통합/최종 고정 소스 전수 후에만 다음 실제 수용으로 진행한다.
 

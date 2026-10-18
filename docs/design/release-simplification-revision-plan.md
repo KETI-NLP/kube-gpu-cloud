@@ -1,6 +1,12 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
-## v0.732 현재 — 관측된 journal 초기화 경쟁을 최소 보정
+## v0.733 현재 — 최초 생성과 검증된 재열기의 조건 분리
+
+**원래 reader 대기 종료:** [full57080 실제 종료·실패 보존](original-full-closure-v0733.md). source f6f698f의21525실행/21524통과/실패1·actual exit1을 all8 raw/JUnit/source와 대조했다. 최신353통과로 소급 통과시키지 않는다. main을 고정하던 원래 reader는 끝났으므로 이제 검토·커밋/정상 통합·고정 최신 전수·새 payload 설치물로 진행하며 불필요한 원래 전수 재시작은 하지 않는다.
+
+[추가 재현·보정·검증](rollout-version-reopen-v0733.md). 기존 초기화 EX를 모든 재열기에 적용하면 유효한 두 writer의 동시 open도 거절할 수 있음을 관련 시험/결정적2사례로 확인했다. 최초 파일 생성만 EX·재열기는 SH로 구분하고 기존 SQLite/CAS/불변 이력/Unknown 처리는 바꾸지 않았다. 중단351은 수용하지 않고 코드 보정 후353통과/최신21544수집만을 기록한다. 닫힌 rollout732 literal 외 임의 버전 허용0이다. 최신 payload가 달라 이전 LOCAL732는 역사 보존/미수용·새 설치물이 필요하다. 원래57080/소스는 실제 종료까지 유지·이전 통과 소급/실제 제품 변경0이다. 고정 최신 전수·설치물 뒤 P1 실제GPU/독립 증거/중앙 비영 정산/다중노드→동일 설치P2/P3/RC를 완결하며 안전 경계나 목표를 낮추지 않는다.
+
+## v0.732 이력 — 관측된 journal 초기화 경쟁을 최소 보정
 
 **반복을 줄인 필수 준비:** [고정 source의 LOCAL offline 산출물](fixed-journal-offline-inputs.md). 원래 전수를 유지한 채 수정된 payload1파일로 wheel7/ELF6/캡슐2·CPU LOCAL v732를 준비·독립 대조했다. native source가 같아도 whole payload 입력이 달라 실제 새 빌드가 필요했으며, 이후 operator-only 변경은 payload 동등성을 확인해 재사용할 수 있다. 현재는 공식v732 rollout allowlist 미수용·RC/실제 배포 미승격이며 단일 닫힌 계약과 실패/경쟁/재시작 시험을 다음 구현으로 삼는다. 과거 전수 통과·LOCAL help/import·부분 capture를 실제 사용자GPU/물리 반환/정산/전체 제품 수용으로 합치지 않는다. main은 원래 reader 종료까지 고정한다.
 

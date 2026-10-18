@@ -1,4 +1,14 @@
-# v0.732 현재 — DELETE journal 초기화 경쟁 보정·관련148통과
+# v0.733 현재 — v732 닫힌 계약·journal 재열기 보정·관련353통과
+
+**원래 전수 종료 확인:** [최종 원문·수용 경계](original-full-closure-v0733.md), [봉인 감사](../evidence/original-full-closure-v0733-2026-10-18.json). 원래57080/all8worker 실제 종료·source f6f698f/681파일21525수집/call/teardown·21524통과/실패1/오류·skip0·actual exit1이다. 독립 감사83930 exit0으로 collection/파일·내부 순서/raw phase/report/JUnit/8exit/source1713 전후SHA를 대조했다. 감사 성공을 전수 성공으로 바꾸지 않는다. 원래 reader 고정 조건은 해소됐고 아래 최신353통과 수정/기록을 검토·커밋한 뒤 main 정상 통합·고정 최신 전수/새 payload 설치물로 이어간다. 종료된57080 재poll/재시작0·최신21544 전수 통과0이다.
+
+[원인·최소 보정·실패/경쟁/재시작 시험·다음 작업](rollout-version-reopen-v0733.md), [봉인 원문](../evidence/rollout-version-reopen-v0733-2026-10-18.json). rollout은 v0.732 한 literal만 허용하고 인접/변형은 계속 거절한다. 처음 관련351수집 실행에서 기존 mutable journal 재열기에도 EX를 요구해 한 constructor의 거절/다른 TEST barrier 대기가 가능한 경로를 발견했다. 자기 local pytest140703만 신원/fixture 확인 후 SIGTERM(-15)·미수용/원문 보존했으며 원래 전수/pilot에는 신호0이다. 결정적 재열기2건1통과/1실패를 재현한 뒤 SH 재열기·없는 journal 최초 생성만 EX로 분리했다. 기존 SQLite/권한/CAS/불변 이력/Unknown/중앙 회계는 그대로다.
+
+최종 관련13파일 **353수집/353실행/353통과·실패/오류/skip0·actual exit0**, 신규12건·journal9통과·정적4명령/mypy2 source exit0이다. source1714/다른1710/보존 자료 유지·최신 전체682파일 **21544수집만/전수 통과0**다. 중단351/기존148/최신353을 합치지 않는다. package journal1파일이 달라져 이전 LOCAL732는 최신용 미수용·역사 보존이며 새 wheel/native6/캡슐2/이미지가 필요하다. 실제 제품718/클러스터·GPU·정산 변경0이다.
+
+다음은 원래 실패를 보존한 수정 통합/고정 최신 전수·새 설치물→P1 실제 사용자GPU/LWS/source/S1/독립 적격 증거/중앙 비영 정산·다중노드→동일 설치P2/P3/RC다. 통합은 아직 미실시이며 원래 reader 종료·감사만 확인했다. oldGap/Unknown180/source196 보존·첫 배포판 미완료다.
+
+# v0.732 이력 — DELETE journal 초기화 경쟁 보정·관련148통과
 
 **추가 LOCAL 설치물 준비:** [실제 빌드/로컬 검증·다음 계약 보정](fixed-journal-offline-inputs.md), [봉인 원문](../evidence/fixed-journal-offline-inputs-2026-10-18.json). source b43a185를 고정해 wheel7·ARM/AMD ELF각3·새 캡슐2개를 준비했다. native source38은 같아도 whole payload가 달라 새 ELF를 빌드했으며 이전 pair를 relabel하지 않았다. payload756/의존31/AMD fresh import39·CLI27과 LOCAL CPU 이미지의 RO/비-root/no-network/host mount0·pip check를 대조했다. 기존10이미지/캡슐2·source1714/보존 자료 유지·독립 audit exit0이다. 새 pytest/실제 배포·GPU·정산0·RC 미승격이다. LOCAL 이미지v732는 공식 rollout allowlist 미수용이므로 다음에는 단일 버전 계약과 실패/CAS/재시작·변형 거절을 보정한다. 원래 full57080/마지막 reader 종료 전 main 변경0·수정 소스21532는 여전히 수집만이며 첫 배포판 미완료다.
 

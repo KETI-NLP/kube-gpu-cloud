@@ -13,6 +13,28 @@ from gpu_platform_agent import nri_s1_pilot_delete_journal as journal
 from test_nri_s1_pilot_rollback import run, setup, status
 
 
+@pytest.mark.parametrize("read_only", [False, True])
+def test_initialized_reopen_accepts_shared_directory_lock_without_mutation(tmp_path, read_only):
+    from test_nri_s1_pilot_delete import fixture
+
+    _, _, _, _, install, original, _ = fixture(tmp_path)
+    original.close()
+    directory = install.directory
+    before = {p.name: p.read_bytes() for p in directory.iterdir()}
+    lock = os.open(directory, os.O_RDONLY | os.O_DIRECTORY | os.O_CLOEXEC)
+    try:
+        fcntl.flock(lock, fcntl.LOCK_SH | fcntl.LOCK_NB)
+        reopened = journal.S1PilotDeleteJournal(install, read_only=read_only)
+        try:
+            assert reopened.snapshot()["intent_durable"] is False
+            assert {p.name: p.read_bytes() for p in directory.iterdir()} == before
+        finally:
+            reopened.close()
+    finally:
+        os.close(lock)
+        install.close()
+
+
 @pytest.mark.parametrize("reader", ["status", "step"])
 def test_reader_cannot_open_published_file_before_scope_commit(tmp_path, monkeypatch, reader):
     options, directory, api, factory, bound, _, _, kwargs = setup(tmp_path)
@@ -172,8 +194,6 @@ def test_readonly_constructor_shares_lock_without_journal_mutation(tmp_path):
             assert current["status"] == "VerifyJobChildren"
             kwargs["expected_operation_index"] = current["expected_operation_index"]
             kwargs["expected_event_head"] = current["rollback_event_head"]
-            with pytest.raises(ValueError, match="S1PilotDeleteInitializationBusy"):
-                run(options, kwargs)
             assert {p.name: p.read_bytes() for p in directory.iterdir()} == before
             assert len(factory.calls) == contacts and len(api.delete_calls) == 1
         finally:

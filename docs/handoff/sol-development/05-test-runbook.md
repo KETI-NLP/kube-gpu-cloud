@@ -1,6 +1,14 @@
 # 05 — 개발·시험·빌드·증거 기록 실행 안내
 
-## v0.732 현재 — 결정적 초기화 경쟁·실패/재시작 시험
+## v0.733 현재 — 생성/재열기 구분·닫힌 rollout732 계약
+
+**원래 전수 실제 종료:** [최종 감사 절차/원문](../../design/original-full-closure-v0733.md). 도구57080의 e57e8d actual exit1·full6 exit0와21525실행/종료·21524통과/실패1을 원래 결과로 보존했다. `/tmp/gp736-full-closure.zkhQ7a7y/audit.py final`의83930 actual exit0에서 모든8worker의 collection·파일/내부 순서·phase/event/report/JUnit·source 전후SHA를 독립 대조했다. final writer는 다시 실행하지 않으며 종료된57080은 재poll하지 않는다. 일관성 감사 성공과 전수 실패를 분리한다. 다음은 검토된 최신 수정 통합·source1714/보존 자료 대조 후 고정 최신21544 전수/새 설치물 준비다.
+
+[실행·중단·최종 수용 범위](../../design/rollout-version-reopen-v0733.md). `/tmp/gp738-version-contract.NjB7l7S0`에서 red14457은10건3통과/7거절, literal 추가 뒤 green78213은10통과다. 최초 related95682는351수집 뒤 기존 mutable EX/barrier 문제로 교착했다. 자기 PID140703/부모/명령/fixture를 재검사한95cc93 종료 명령만 수행해 child-15/coordinator1·JUnit 없음·통과 수용0·원문 보존이며 원래57080에는 신호/재시작0이다. reopen-red88276의2건1통과/1실패→SH 재열기 보정 뒤45326의2통과/76787의journal9통과다. 코드 안정화 후 related-final56341은13파일353수집/실행/통과·실패/오류/skip0·actual exit0, static-final10035는4명령/mypy2 source/682파일21544수집만이다. JUnit/collection/전후4source SHA·기존21532 유지/신규12만 추가·AST의 SQL/CAS/Unknown 불변을 audit-final로 대조했다.
+
+초기 audit.py/static의 operator-only payload 동등성 계획·중간21542는 최신 근거가 아니다. 최신 journal payload가 달라 앞선 LOCAL732 산출물은 보존하되 재사용/승격0이다. 완료 writer/handle은 재실행하지 않으며 원래57080의8worker/raw/JUnit/source 감사도 완료했다. 모든 최신 관련 시험은 fake runner/새 `/tmp` SQLite/Unix socket이며 실제 cluster/DB35/GPU/예약/정산0이다.
+
+## v0.732 이력 — 결정적 초기화 경쟁·실패/재시작 시험
 
 **추가 LOCAL 산출물:** [구체 절차·검증 범위](../../design/fixed-journal-offline-inputs.md). `/tmp/gp737-local-candidate.YVCxJHMv`의 preflight46998·wheels57143·ARM native32882/캡슐56916·AMD native17691/캡슐35469·CPU82426·독립 audit75157은 모두 actual exit0이다. source1714/보존45·readonly build tools161/upstream1409/의존31·ELF/manifest/RECORD/metadata/payload756·AMD fresh import39/CLI27·CPU RO/비-root/no-network/host mount0·pip check/기존10이미지·캡슐2를 대조했다. 새 native6은 whole payload 변경 때문에 필요했고 원래 ELF를 relabel하지 않았다. 완료 writer/handle은 재실행하지 않는다. 새 pytest0·수정 소스21532수집만·원래 실패1 소급 통과0·실제 rollout/host/GPU/정산0이다. 새v732 공식 rollout allowlist/관련 실패·CAS·재시작 시험은 다음 미완료 계약이다.
 

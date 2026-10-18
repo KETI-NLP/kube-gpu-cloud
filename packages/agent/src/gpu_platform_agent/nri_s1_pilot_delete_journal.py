@@ -109,12 +109,18 @@ class S1PilotDeleteJournal:
             else f"s1-pilot-delete-{operation_index + 1}.sqlite"
         )
         # A visible O_EXCL file is not yet a committed schema/scope. Coordinate
-        # both constructors BEFORE publication; a file-only lock is too late.
-        # Do not wait/retry or mistake an initializing journal for no history.
+        # constructors BEFORE publication; a file-only lock is too late.
+        # Existing mutable peers may reopen together: their original SQLite
+        # header/intent transactions remain the arbiter, not an EX open gate.
         parent = os.open(directory, os.O_RDONLY | os.O_DIRECTORY | os.O_NOFOLLOW | os.O_CLOEXEC)
         try:
             try:
-                fcntl.flock(parent, (fcntl.LOCK_SH if read_only else fcntl.LOCK_EX) | fcntl.LOCK_NB)
+                fcntl.flock(parent, fcntl.LOCK_SH | fcntl.LOCK_NB)
+                if not read_only:
+                    try:
+                        os.lstat(path)
+                    except FileNotFoundError:
+                        fcntl.flock(parent, fcntl.LOCK_EX | fcntl.LOCK_NB)
             except BlockingIOError:
                 raise ValueError("S1PilotDeleteInitializationBusy") from None
             _private_directory(directory)
