@@ -1,6 +1,12 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
-## v0.729 현재 — 전체 회귀 진행·부적격 inventory 대안 제외
+## v0.730 현재 — exact580 후보의 범위·완료 적격화
+
+[정적 대조·남은 계약/시험](../../design/nvml-rm-scope-comparison-v0730.md). 서명된 공개610 NVML의 non-vGPU ALL3 mapper/정적 table/control이 같은 Subdevice query 후보로 연결된다. internal/kernel 제외만으로 RM이 ALL보다 열등하다고 단정하지 않는다. 실제 dispatch/exact580·대상/GSP/공유/지연 완료는 미확정이고 기존 RM diagnostic의 physical 거절·ALL/current/독립 증거·중앙 회계는 그대로다. 정적24확인·새 생산/TEST/pytest·OS/driver/host 변경0이다.
+
+다음 **P1-O3/R2:** exact580 후보를 새 명시적 profile로 구현하기 위한 범위/오류/경쟁/MIG/공유/지연 계약·원래 source/S1/독립 allocation/end/fence/전체 FD-VMA를 확정한다. 기존 원문 승격/자동 fallback 없이 실제 같은 사용자GPU/LWS/중앙 비영 정산·지원 다중노드→동일 설치P2→고정P3/RC를 수용한다. **CI**는 같은57080/8worker 실제 종료·전체 raw/JUnit/source 감사다.21525수집·봉인 부분1552실행/종료/통과는 최종 통과가 아니다. main 고정·별도 문서 branch만 검토/커밋·reader 종료 전 통합0·Unknown180/oldGap 보존·첫 배포판 미완료다.
+
+## v0.729 이력 — 전체 회귀 진행·부적격 inventory 대안 제외
 
 [정적 근거·진행·잔여](../../design/driver-inventory-qualification-v0729.md). exact580 공개 source8파일/배포 module을 대조해 debug-only FB allocation·합계·root/close-only를 완전 반환 backend로 채택하지 않았다. 전처리5/symbol5는 정적 확인이며 새 production/TEST/pytest 사례·loaded API/GPU 수용0이다. 기존 ALL/physical/current/end/fence·중앙 회계를 완화하지 않는다.
 

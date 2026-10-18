@@ -1,6 +1,12 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
-## v0.729 현재 — 부적격 대안 반복을 줄이고 고정 전수 수행
+## v0.730 현재 — API 이름 대신 실제 조회 범위로 판단
+
+[공개 NVML·RM 대조](nvml-rm-scope-comparison-v0730.md). 서명된610 공개 ELF의 non-vGPU ALL3 mapper/정적 table/control에서 기존 RM Subdevice query 후보와의 연결을 확인했다. internal/kernel 제외만으로 ALL보다 더 약하다고 단정하거나 unrelated kernel/global heap0 조건을 추가하지 않는다. 반대로 실제 dispatch/exact580 동등성·대상/GSP/공유/지연 완료를 입증하지 않은 채 기존 RM diagnostic을 physical로 승격하지도 않는다. 정적24확인·생산/TEST/pytest/driver/host 변경0이다.
+
+같은57080/8worker·main f6f698f/source1713 고정·21525수집/봉인 부분1552실행·종료·통과는 최종 전수 통과가 아니다. 문서 branch만 검토/커밋·reader 종료 전 통합0이다. 다음은 exact580 명시적 profile의 범위/실패/경쟁/공유/지연 계약·독립 실제P1 증거/중앙 비영 정산·다중노드→동일 설치P2/P3/RC다. 완료한 V6/OS/설치 반복·Unknown/source 회전 우회0이다.
+
+## v0.729 이력 — 부적격 대안 반복을 줄이고 고정 전수 수행
 
 [새 정적 근거·진행](driver-inventory-qualification-v0729.md). debug-only FB allocation API·client/resource 합계·root/close 복귀만을 whole inventory/firmware 정리로 확대하는 대안을 제외했다. 전처리5/symbol5는 정적 확인이지 actual API/GPU/권위 수용이 아니다. 기존 ALL/current/독립 end/fence/전체 FD-VMA·중앙 회계·Unknown 보존은 불변이다. 구체적 지원 대상/GSP·공유/지연 완료 경계는 아직 필요하며 모든580 대안 불가능을 증명했다고 표시하지 않는다.
 

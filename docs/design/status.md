@@ -1,4 +1,12 @@
-# v0.729 현재 — 580 inventory 후보 적격성 대조·고정 전수 실행 중
+# v0.730 현재 — NVML ALL·RM 조회 범위 재대조
+
+[새 정적 근거·다음 개발/시험](nvml-rm-scope-comparison-v0730.md), [봉인 원문](../evidence/nvml-rm-scope-comparison-v0730-2026-10-18.json). 서명된 공개610 NVML을 설치/실행 없이 분석해 non-vGPU ALL3 mapper·같은 정적 table·Subdevice CLASS/GET_PIDS/GET_PID_INFO 후보 연결을 확인했다. internal/kernel 제외만으로 RM이 ALL보다 열등하다고 단정하지 않는다. 실제 dispatch 선택·exact580 동등성·대상/GSP/공유/지연 완료는 미확정이며 기존 RM 진단의 physical 거절/ALL/current/독립 end·fence·FD-VMA/중앙 회계는 불변이다. 정적 assertion24통과·새 production/TEST/pytest·driver/host/클러스터 변경0이다.
+
+같은57080/main f6f698f/source1713·원래8worker 실행 중이다. 전체681파일21525수집·봉인 부분1552 call/teardown/pass·관측 실패/오류0은 **최종 전수 통과가 아니다**. main clean/frozen·별도 문서 branch 검토/커밋·reader 실제 종료 전 통합0이다. 이미 수용한 V6 전달/설치/4hook/owner-loss 반복·Unknown180/source 회전0·첫 배포판 미완료다.
+
+다음 **P1-O3/R2:** 같은 후보의 exact580 범위·실패/경쟁/공유/지연 완료 계약을 확정하고 새 명시적 profile로 적격화한다. 기존 원문 승격/fallback 없이 실제 사용자 GPU/LWS·원래 source/S1·독립 allocation/end/fence/FD-VMA→기존 중앙 비영 정산·지원 다중노드→동일 설치P2→고정P3/RC를 완료한다. CI는 같은57080 실제 종료/전체 raw/JUnit/source 감사다.
+
+# v0.729 이력 — 580 inventory 후보 적격성 대조·고정 전수 실행 중
 
 [검토·원문·다음 개발/시험](driver-inventory-qualification-v0729.md), [봉인 정적 근거/진행 snapshot](../evidence/driver-inventory-qualification-v0729-2026-10-18.json). exact580 공개 archive8파일/배포 module을 대조했다. FB allocation API는 debug 조건부/선택6클래스이며 production 전처리·공개 배포 ELF에 해당 함수 정의가 없다. 전처리5/symbol5 정적 확인은 pytest·loaded API 수용이 아니다. client/resource 합계·root free 계수/close 복귀는 firmware RPC 실패/지연 정리를 구분하지 못해 완전 반환 backend로 채택하지 않았다. 새 production/TEST·fallback·driver/권한·source/key/epoch·예약/GPU/정산0이다.
 

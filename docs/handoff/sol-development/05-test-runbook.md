@@ -1,6 +1,12 @@
 # 05 — 개발·시험·빌드·증거 기록 실행 안내
 
-## v0.729 현재 — 새 고정 전수 원래 handle 유지·정적 후보 대조
+## v0.730 현재 — 공개 binary 정적 대조와 실제 전수 분리
+
+[원문/범위/다음 시험](../../design/nvml-rm-scope-comparison-v0730.md). NVIDIA 서명 index/package/공개 ARM NVML SHA→설치/로드/실행 없는 정적 decode→이름/FDE/branch/direct call/독립 RELA table·공개 ABI를 대조했다. 정적 assertion24통과는 pytest/현재 loaded dispatch/580 동등성/실제GPU 수용이 아니다. 초기 이웃 함수 가설·sandbox DNS 실패·문서 heading 불일치의 미적용 patch도 성공이나 pytest 통과로 가산하지 않는다. 기존 diagnostic/ALL/독립 권위 경계는 불변이며 새 production/TEST/pytest/host 변경0이다.
+
+같은57080/main f6f698f/source1713·원래8worker 생존/PID·birth·명령과 complete-line prefix를 새 snapshot에 보존했다.681파일21525수집·부분1552 call/teardown/call pass·관측 실패/오류0이며 최종 전수는 대기다. 기존 handle을 관측하고 실제 종료 후 raw/collection/report/JUnit/source를 감사한다. 재시작/신호·이전21512/관련442 가산·reader 종료 전 main 통합0이다. 다음 실제 시험은 exact580 명시적 profile의 범위/오류/경쟁/공유/지연·독립 allocation/end/fence/FD-VMA·원래 source/S1와 같은 사용자GPU/중앙 비영 정산·다중노드·동일 설치P2/P3/RC다.
+
+## v0.729 이력 — 새 고정 전수 원래 handle 유지·정적 후보 대조
 
 [원문·집계·다음 시험](../../design/driver-inventory-qualification-v0729.md). main/source f6f698f/1713 고정 새 전수 **57080**·collection actual exit0/681파일21525건·원래8worker 실행 중이다. `/tmp/gp729-qualified-inventory.lKflCfPy/full-actual`의 원래 coordinator/worker PID·birth/명령과 complete-line phase prefix를 checkpoint로 보존했다.113 call/teardown/call pass·관측 실패/오류0은 부분 snapshot이지 최종 전수 통과가 아니다. 이전21512/관련442 가산0·실제 cluster/35DB 접근0·새 `/tmp` PostgreSQL fixture만 사용한다.
 

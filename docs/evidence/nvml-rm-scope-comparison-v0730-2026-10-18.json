@@ -1,0 +1,650 @@
+{
+  "audit": {
+    "observed_at": "2026-10-18T13:07:58.552878+00:00",
+    "classification": "PUBLIC_STATIC_SCOPE_COMPARISON_NOT_BACKEND_ACCEPTANCE",
+    "package": {
+      "observed_at": "2026-10-18T12:58:39.576960+00:00",
+      "public_signature_valid": true,
+      "key_fingerprint": "EB693B3035CD5710E231E123A4B469963BF863CC",
+      "signed_Date": "Tue, 13 Oct 2026 15:03:02 +0000",
+      "InRelease_sha256": "8f906d94f304c1e21e7be192f6ed6b5efb54a5afc089bfd02c4fbdba76abde8a",
+      "Packages_gz_sha256": "c5ca308663b45e9729e38b7a19e04a22ec9764b032197802eea1ff3581fddde9",
+      "package": {
+        "name": "libnvidia-compute",
+        "version": "610.43.02-1ubuntu1",
+        "architecture": "arm64",
+        "URL": "https://developer.download.nvidia.com/compute/cuda/repos/ubuntu2404/sbsa/libnvidia-compute_610.43.02-1ubuntu1_arm64.deb",
+        "sha256": "ad1cebec7004324442987606fa1385fa8bb0e526994cce9ac269f8e8ef9201c0",
+        "bytes": 77036532
+      },
+      "library": {
+        "path": "/tmp/gp730-nvml-contract.Mf2ZmqV5/public-package/usr/lib/aarch64-linux-gnu/libnvidia-ml.so.610.43.02",
+        "bytes": 2583720,
+        "sha256": "93069270ffa587009eb1535d9b8ae31fa396c22da604f60e0215f310911c4454"
+      },
+      "static_input_only": true,
+      "library_loaded_or_executed": false,
+      "system_package_installation": false,
+      "pilot_host_or_credentials_access": false,
+      "RM_USER_equivalence_or_complete_return_proven": false
+    },
+    "checks_passed": [
+      "signed_public_input_not_loaded_or_installed",
+      "public_package_hash",
+      "public_library_hash",
+      "public_signed_index_hashes",
+      "signature_valid_status",
+      "mapper_name_xref",
+      "non_vgpu_class_id_type_zero",
+      "mode_three_selects_subdevice_class",
+      "mode_two_separate_mps_class",
+      "vgpu_branch_is_different_not_generalized",
+      "same_static_table_mode_slot24",
+      "same_static_table_device_slot40",
+      "same_static_table_RM_slot48",
+      "static_process_interface_pointer",
+      "device_dispatch_mode_slot24_and_RM_slot48",
+      "RM_detail_direct_get_pids_and_get_pid_info",
+      "get_pids_control_2080018d_size3812",
+      "get_pid_info_control_2080018e_size14408",
+      "NVML_owned_memory_sum_not_all_six_fields",
+      "public_610_header_same_controls_and_limits",
+      "public_610_header_subdevice_with_or_without_contexts",
+      "exact580_source_preserved",
+      "RM_diagnostic_still_rejects_physical_use",
+      "main_fixed1713_source_hashes"
+    ],
+    "static_checks": 24,
+    "private_references": [
+      {
+        "path": "/tmp/gp730-nvml-contract.Mf2ZmqV5/fetch.py",
+        "bytes": 4453,
+        "sha256": "5f7fe4c87ea5cb27a321da9df83d69d1d6d93312a27f0024e704f2758b09fca8"
+      },
+      {
+        "path": "/tmp/gp730-nvml-contract.Mf2ZmqV5/public-package.json",
+        "bytes": 1195,
+        "sha256": "2bb26710619cc45527369997a36a07a3c9850c749c367e225848689975dae839"
+      },
+      {
+        "path": "/tmp/gp730-nvml-contract.Mf2ZmqV5/InRelease",
+        "bytes": 1576,
+        "sha256": "8f906d94f304c1e21e7be192f6ed6b5efb54a5afc089bfd02c4fbdba76abde8a"
+      },
+      {
+        "path": "/tmp/gp730-nvml-contract.Mf2ZmqV5/Packages.gz",
+        "bytes": 1765353,
+        "sha256": "c5ca308663b45e9729e38b7a19e04a22ec9764b032197802eea1ff3581fddde9"
+      },
+      {
+        "path": "/tmp/gp730-nvml-contract.Mf2ZmqV5/cuda-key.asc",
+        "bytes": 1650,
+        "sha256": "7eb71103e32e813ea3e1c06bdb01b143f36feb8d83ecac2b0c11c9273f9e6822"
+      },
+      {
+        "path": "/tmp/gp730-nvml-contract.Mf2ZmqV5/cuda-key.gpg",
+        "bytes": 1134,
+        "sha256": "25100d6f2eccaee7d6719a70e3c0c6145064aa9edc2c32148f693ac4c524a376"
+      },
+      {
+        "path": "/tmp/gp730-nvml-contract.Mf2ZmqV5/Release.verified",
+        "bytes": 694,
+        "sha256": "ee87c63243cf755b758684c19ee28bb922737987dac521a37dc4a45cd8f1a821"
+      },
+      {
+        "path": "/tmp/gp730-nvml-contract.Mf2ZmqV5/signature.status",
+        "bytes": 376,
+        "sha256": "c0ec369b97cae02276cd9638e757246e1cfa382ab670d30afac936428aae67c1"
+      },
+      {
+        "path": "/tmp/gp730-nvml-contract.Mf2ZmqV5/signature.stderr",
+        "bytes": 187,
+        "sha256": "05439d09d8a21048e7ac5d6c5d76c58ef8feee1aa1e2dfa085d8cd3fa0fc97d9"
+      },
+      {
+        "path": "/tmp/gp730-nvml-contract.Mf2ZmqV5/download-terminal.json",
+        "bytes": 22,
+        "sha256": "6d74bcd02bca399356aa9e3f93029aa99cf108726e10762f35e28d8238bf49c7"
+      },
+      {
+        "path": "/tmp/gp730-nvml-contract.Mf2ZmqV5/download.stderr",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "path": "/tmp/gp730-nvml-contract.Mf2ZmqV5/extract.stderr",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "path": "/tmp/gp730-nvml-contract.Mf2ZmqV5/decode-public.py",
+        "bytes": 4441,
+        "sha256": "c7cb5e9ac568a6ff6a2c427f85634152fe40d6ae80e8948fb367d99599dcf9fe"
+      },
+      {
+        "path": "/tmp/gp730-nvml-contract.Mf2ZmqV5/public-functions.json",
+        "bytes": 49414,
+        "sha256": "0122319e40f0bee25645afe01ea7318f67705d9eda873994cfa321287ac5941c"
+      },
+      {
+        "path": "/tmp/gp730-nvml-contract.Mf2ZmqV5/decode-inner.py",
+        "bytes": 840,
+        "sha256": "1c82a47b37e42ec41b7ac56b40549416b0c2db5bb202df16eb13b607695cf82b"
+      },
+      {
+        "path": "/tmp/gp730-nvml-contract.Mf2ZmqV5/public-inner-functions.json",
+        "bytes": 11459,
+        "sha256": "85c2ae0a58e95b2228119aa364305f9ce09af790ab2f76fecc1a4ba5281062fd"
+      },
+      {
+        "path": "/tmp/gp730-nvml-contract.Mf2ZmqV5/decode-direct-closure.py",
+        "bytes": 1207,
+        "sha256": "9415babc9230d45e2e0deebca659d77e7f2e15aaefcf3a2df54bc48be1169a70"
+      },
+      {
+        "path": "/tmp/gp730-nvml-contract.Mf2ZmqV5/public-direct-closure.json",
+        "bytes": 17471,
+        "sha256": "94e74b7a6e0a87a759568dd1288757d46a729c236ca09f5edbeafb94c0c4a80f"
+      },
+      {
+        "path": "/tmp/gp730-nvml-contract.Mf2ZmqV5/scan-controls.py",
+        "bytes": 1635,
+        "sha256": "1c808dc00fa8434eb911fefeb6cf552cd5a7c6e173978a87f52e28028095654a"
+      },
+      {
+        "path": "/tmp/gp730-nvml-contract.Mf2ZmqV5/public-control-candidates.json",
+        "bytes": 10270167,
+        "sha256": "f019c84d272da301e6bb422ea0cddff6d1c5bc113dd2a386f4262420b1211132"
+      },
+      {
+        "path": "/tmp/gp730-nvml-contract.Mf2ZmqV5/resolve-static-xrefs.py",
+        "bytes": 2976,
+        "sha256": "89b282e89ace472659777753e161f103aa49e6ae8b3b3ef9aee4dc63a7ca5946"
+      },
+      {
+        "path": "/tmp/gp730-nvml-contract.Mf2ZmqV5/public-static-xrefs.json",
+        "bytes": 51817,
+        "sha256": "85a3e9254685b4569459651a419308603d93f7047e2f3127d7817efc7ed975ec"
+      },
+      {
+        "path": "/tmp/gp730-nvml-contract.Mf2ZmqV5/decode-mode-candidate.py",
+        "bytes": 594,
+        "sha256": "d411c120874fcdd2cc56b3a7a815aab240ea568b538bb09bd86ec5fe2f5eaf28"
+      },
+      {
+        "path": "/tmp/gp730-nvml-contract.Mf2ZmqV5/public-mode-candidate.json",
+        "bytes": 17976,
+        "sha256": "34fca91860b4cdf811d974d32180c5c087e952ad5dbd450c7d34cdada7452039"
+      },
+      {
+        "path": "/tmp/gp730-nvml-contract.Mf2ZmqV5/resolve-mode-xrefs.py",
+        "bytes": 2903,
+        "sha256": "f36052b603e02d3eeda8b0d3f5742481e3bab80af6e7bc09fa10263461fcde4e"
+      },
+      {
+        "path": "/tmp/gp730-nvml-contract.Mf2ZmqV5/public-mode-xrefs.json",
+        "bytes": 118029,
+        "sha256": "c4e51a00feaaf279d9ccd41b86722de96cd68eaaf7b5c4c01e942e8eaeaf2e02"
+      },
+      {
+        "path": "/tmp/gp730-nvml-contract.Mf2ZmqV5/resolve-registration.py",
+        "bytes": 2972,
+        "sha256": "4d6c250de17ae885125b04246b04b55fdefb537b3e14cb9fce33d760202d548d"
+      },
+      {
+        "path": "/tmp/gp730-nvml-contract.Mf2ZmqV5/public-registration.json",
+        "bytes": 483,
+        "sha256": "b0737f6800b1baa324bed86af74676d46ee85a640ce7744461eea86228368fa4"
+      },
+      {
+        "path": "/tmp/gp730-nvml-contract.Mf2ZmqV5/resolve-table.py",
+        "bytes": 663,
+        "sha256": "631fd7ae1f32e3b8adbc2b71517ce0f571509f6dc828d1fd8d9b5c6ce47641f0"
+      },
+      {
+        "path": "/tmp/gp730-nvml-contract.Mf2ZmqV5/public-process-table.json",
+        "bytes": 266,
+        "sha256": "4eb58d9e54b1ad3b5492de47b80b515ca71a6a0115e6e4f21cb3d2a23bde389b"
+      },
+      {
+        "path": "/tmp/gp730-nvml-contract.Mf2ZmqV5/public-610-ctrl2080gpu.h",
+        "bytes": 202492,
+        "sha256": "12e95d0a1b52523341074a78ae87aaa72a423cea72e6968d95517d906f28fafb"
+      },
+      {
+        "path": "/tmp/gp730-nvml-contract.Mf2ZmqV5/audit-contract.py",
+        "bytes": 7710,
+        "sha256": "d910fb2b9a63db974d02bb0b685371c3f45fe03dc9e4a582cba24e536131e1c7"
+      },
+      {
+        "path": "/tmp/gp730-nvml-contract.Mf2ZmqV5/public-package/usr/lib/aarch64-linux-gnu/libnvidia-ml.so.610.43.02",
+        "bytes": 2583720,
+        "sha256": "93069270ffa587009eb1535d9b8ae31fa396c22da604f60e0215f310911c4454"
+      },
+      {
+        "path": "/tmp/gp730-nvml-contract.Mf2ZmqV5/libnvidia-compute_610.43.02-1ubuntu1_arm64.deb",
+        "bytes": 77036532,
+        "sha256": "ad1cebec7004324442987606fa1385fa8bb0e526994cce9ac269f8e8ef9201c0"
+      },
+      {
+        "path": "/tmp/gp638.TKbNdDLO/open-gpu-kernel-modules-580.178.04/src/nvidia/src/kernel/gpu/gpu_rmapi.c",
+        "bytes": 39870,
+        "sha256": "a8d0b669cab4ea259156b2047bccc946171e781f7435d804074dddb0d62c87ff"
+      }
+    ],
+    "conclusion": "Non-vGPU mode3 mapper and default process table identify the same Subdevice CLASS/GET_PIDS/GET_PID_INFO candidate; not proof of selected live dispatch, exact580 equivalence or whole target release.",
+    "unresolved": [
+      "live dispatch selection and exact580 behavior",
+      "target/GSP/delegated/shared/preexisting/pool/deferred resources and cleanup failures",
+      "original allocation/end/fence/host FD-VMA and prospective source/S1",
+      "actual same-user GPU and nonzero central settlement"
+    ],
+    "host_ELF_export": false,
+    "public_library_loaded": false,
+    "GPU_ioctl_or_pilot_mutation": false,
+    "new_production_TEST_or_pytest": 0,
+    "physical_backend_qualified": false,
+    "old_RM_diagnostic_promoted": false,
+    "first_release_complete": false
+  },
+  "full_regression_checkpoint": {
+    "observed_at": "2026-10-18T13:08:14.672065+00:00",
+    "original_tool_session": 57080,
+    "coordinator": {
+      "pid": 4182192,
+      "parent_pid": 165009,
+      "start_ticks": 874793471,
+      "state": "S"
+    },
+    "workers": [
+      {
+        "partition": "full-1",
+        "process": {
+          "pid": 4182317,
+          "parent_pid": 4182192,
+          "start_ticks": 874794778,
+          "state": "S"
+        },
+        "partial": {
+          "called": 182,
+          "call_passed": 182,
+          "closed": 182
+        },
+        "prefix_bytes": 115097,
+        "prefix_sha256": "f17ca8c4777fe78bad64a245670ce2eb3dbae0711c79226712fe7c285709fc02"
+      },
+      {
+        "partition": "full-2",
+        "process": {
+          "pid": 4182321,
+          "parent_pid": 4182192,
+          "start_ticks": 874794778,
+          "state": "S"
+        },
+        "partial": {
+          "called": 179,
+          "call_passed": 179,
+          "closed": 179
+        },
+        "prefix_bytes": 120629,
+        "prefix_sha256": "8272280afd5cf1e9046eb942474fa8032e6654258ceda756fb93318721c1ca2f"
+      },
+      {
+        "partition": "full-3",
+        "process": {
+          "pid": 4182320,
+          "parent_pid": 4182192,
+          "start_ticks": 874794778,
+          "state": "S"
+        },
+        "partial": {
+          "called": 182,
+          "call_passed": 182,
+          "closed": 182
+        },
+        "prefix_bytes": 120300,
+        "prefix_sha256": "14e9bbb7bbe98e17224d7da787cc52005159e692360cd6ed081bce5e8afbc680"
+      },
+      {
+        "partition": "full-4",
+        "process": {
+          "pid": 4182323,
+          "parent_pid": 4182192,
+          "start_ticks": 874794779,
+          "state": "S"
+        },
+        "partial": {
+          "called": 197,
+          "call_passed": 197,
+          "closed": 197
+        },
+        "prefix_bytes": 127614,
+        "prefix_sha256": "956e23a8afadc89890edaeed8b5deed7e8aebdde1ea7f4e6da7bcb9311e2df2f"
+      },
+      {
+        "partition": "full-5",
+        "process": {
+          "pid": 4182322,
+          "parent_pid": 4182192,
+          "start_ticks": 874794779,
+          "state": "R"
+        },
+        "partial": {
+          "called": 176,
+          "call_passed": 176,
+          "closed": 176
+        },
+        "prefix_bytes": 115930,
+        "prefix_sha256": "dbef89e43cf130d0b28e99bee9dfdf12a1b7a9dd9fa2f00876efd7a53d8d580e"
+      },
+      {
+        "partition": "full-6",
+        "process": {
+          "pid": 4182327,
+          "parent_pid": 4182192,
+          "start_ticks": 874794779,
+          "state": "R"
+        },
+        "partial": {
+          "called": 199,
+          "call_passed": 199,
+          "closed": 199
+        },
+        "prefix_bytes": 138130,
+        "prefix_sha256": "f59e013523b0063ef10697420dc074119c8d3e4daf409cc907e6bc2a15aa3c21"
+      },
+      {
+        "partition": "full-7",
+        "process": {
+          "pid": 4182326,
+          "parent_pid": 4182192,
+          "start_ticks": 874794779,
+          "state": "D"
+        },
+        "partial": {
+          "called": 203,
+          "call_passed": 203,
+          "closed": 203
+        },
+        "prefix_bytes": 129332,
+        "prefix_sha256": "6c206618d275e27769afee5f59a8b65b236389df0cc6bd0ec285541eb7ef7557"
+      },
+      {
+        "partition": "full-8",
+        "process": {
+          "pid": 4182328,
+          "parent_pid": 4182192,
+          "start_ticks": 874794779,
+          "state": "R"
+        },
+        "partial": {
+          "called": 234,
+          "call_passed": 234,
+          "closed": 234
+        },
+        "prefix_bytes": 149699,
+        "prefix_sha256": "595b188ba80fb59dc3564af818ed6f2227afa12ece979c776ad58ca4bc52abd9"
+      }
+    ],
+    "source_commit": "f6f698fa39264f74a431f30965c3f4f034e0a3fb",
+    "files": 681,
+    "collected": 21525,
+    "partial_counts": {
+      "called": 1552,
+      "call_passed": 1552,
+      "closed": 1552
+    },
+    "final_result_present": false,
+    "final_cohort_accepted": false,
+    "prior_full21512_or_related442_added_as_new": 0
+  },
+  "private_references": [
+    {
+      "path": "/tmp/gp730-nvml-contract.Mf2ZmqV5/fetch.py",
+      "bytes": 4453,
+      "sha256": "5f7fe4c87ea5cb27a321da9df83d69d1d6d93312a27f0024e704f2758b09fca8"
+    },
+    {
+      "path": "/tmp/gp730-nvml-contract.Mf2ZmqV5/public-package.json",
+      "bytes": 1195,
+      "sha256": "2bb26710619cc45527369997a36a07a3c9850c749c367e225848689975dae839"
+    },
+    {
+      "path": "/tmp/gp730-nvml-contract.Mf2ZmqV5/InRelease",
+      "bytes": 1576,
+      "sha256": "8f906d94f304c1e21e7be192f6ed6b5efb54a5afc089bfd02c4fbdba76abde8a"
+    },
+    {
+      "path": "/tmp/gp730-nvml-contract.Mf2ZmqV5/Packages.gz",
+      "bytes": 1765353,
+      "sha256": "c5ca308663b45e9729e38b7a19e04a22ec9764b032197802eea1ff3581fddde9"
+    },
+    {
+      "path": "/tmp/gp730-nvml-contract.Mf2ZmqV5/cuda-key.asc",
+      "bytes": 1650,
+      "sha256": "7eb71103e32e813ea3e1c06bdb01b143f36feb8d83ecac2b0c11c9273f9e6822"
+    },
+    {
+      "path": "/tmp/gp730-nvml-contract.Mf2ZmqV5/cuda-key.gpg",
+      "bytes": 1134,
+      "sha256": "25100d6f2eccaee7d6719a70e3c0c6145064aa9edc2c32148f693ac4c524a376"
+    },
+    {
+      "path": "/tmp/gp730-nvml-contract.Mf2ZmqV5/Release.verified",
+      "bytes": 694,
+      "sha256": "ee87c63243cf755b758684c19ee28bb922737987dac521a37dc4a45cd8f1a821"
+    },
+    {
+      "path": "/tmp/gp730-nvml-contract.Mf2ZmqV5/signature.status",
+      "bytes": 376,
+      "sha256": "c0ec369b97cae02276cd9638e757246e1cfa382ab670d30afac936428aae67c1"
+    },
+    {
+      "path": "/tmp/gp730-nvml-contract.Mf2ZmqV5/signature.stderr",
+      "bytes": 187,
+      "sha256": "05439d09d8a21048e7ac5d6c5d76c58ef8feee1aa1e2dfa085d8cd3fa0fc97d9"
+    },
+    {
+      "path": "/tmp/gp730-nvml-contract.Mf2ZmqV5/download-terminal.json",
+      "bytes": 22,
+      "sha256": "6d74bcd02bca399356aa9e3f93029aa99cf108726e10762f35e28d8238bf49c7"
+    },
+    {
+      "path": "/tmp/gp730-nvml-contract.Mf2ZmqV5/download.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/tmp/gp730-nvml-contract.Mf2ZmqV5/extract.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/tmp/gp730-nvml-contract.Mf2ZmqV5/decode-public.py",
+      "bytes": 4441,
+      "sha256": "c7cb5e9ac568a6ff6a2c427f85634152fe40d6ae80e8948fb367d99599dcf9fe"
+    },
+    {
+      "path": "/tmp/gp730-nvml-contract.Mf2ZmqV5/public-functions.json",
+      "bytes": 49414,
+      "sha256": "0122319e40f0bee25645afe01ea7318f67705d9eda873994cfa321287ac5941c"
+    },
+    {
+      "path": "/tmp/gp730-nvml-contract.Mf2ZmqV5/decode-inner.py",
+      "bytes": 840,
+      "sha256": "1c82a47b37e42ec41b7ac56b40549416b0c2db5bb202df16eb13b607695cf82b"
+    },
+    {
+      "path": "/tmp/gp730-nvml-contract.Mf2ZmqV5/public-inner-functions.json",
+      "bytes": 11459,
+      "sha256": "85c2ae0a58e95b2228119aa364305f9ce09af790ab2f76fecc1a4ba5281062fd"
+    },
+    {
+      "path": "/tmp/gp730-nvml-contract.Mf2ZmqV5/decode-direct-closure.py",
+      "bytes": 1207,
+      "sha256": "9415babc9230d45e2e0deebca659d77e7f2e15aaefcf3a2df54bc48be1169a70"
+    },
+    {
+      "path": "/tmp/gp730-nvml-contract.Mf2ZmqV5/public-direct-closure.json",
+      "bytes": 17471,
+      "sha256": "94e74b7a6e0a87a759568dd1288757d46a729c236ca09f5edbeafb94c0c4a80f"
+    },
+    {
+      "path": "/tmp/gp730-nvml-contract.Mf2ZmqV5/scan-controls.py",
+      "bytes": 1635,
+      "sha256": "1c808dc00fa8434eb911fefeb6cf552cd5a7c6e173978a87f52e28028095654a"
+    },
+    {
+      "path": "/tmp/gp730-nvml-contract.Mf2ZmqV5/public-control-candidates.json",
+      "bytes": 10270167,
+      "sha256": "f019c84d272da301e6bb422ea0cddff6d1c5bc113dd2a386f4262420b1211132"
+    },
+    {
+      "path": "/tmp/gp730-nvml-contract.Mf2ZmqV5/resolve-static-xrefs.py",
+      "bytes": 2976,
+      "sha256": "89b282e89ace472659777753e161f103aa49e6ae8b3b3ef9aee4dc63a7ca5946"
+    },
+    {
+      "path": "/tmp/gp730-nvml-contract.Mf2ZmqV5/public-static-xrefs.json",
+      "bytes": 51817,
+      "sha256": "85a3e9254685b4569459651a419308603d93f7047e2f3127d7817efc7ed975ec"
+    },
+    {
+      "path": "/tmp/gp730-nvml-contract.Mf2ZmqV5/decode-mode-candidate.py",
+      "bytes": 594,
+      "sha256": "d411c120874fcdd2cc56b3a7a815aab240ea568b538bb09bd86ec5fe2f5eaf28"
+    },
+    {
+      "path": "/tmp/gp730-nvml-contract.Mf2ZmqV5/public-mode-candidate.json",
+      "bytes": 17976,
+      "sha256": "34fca91860b4cdf811d974d32180c5c087e952ad5dbd450c7d34cdada7452039"
+    },
+    {
+      "path": "/tmp/gp730-nvml-contract.Mf2ZmqV5/resolve-mode-xrefs.py",
+      "bytes": 2903,
+      "sha256": "f36052b603e02d3eeda8b0d3f5742481e3bab80af6e7bc09fa10263461fcde4e"
+    },
+    {
+      "path": "/tmp/gp730-nvml-contract.Mf2ZmqV5/public-mode-xrefs.json",
+      "bytes": 118029,
+      "sha256": "c4e51a00feaaf279d9ccd41b86722de96cd68eaaf7b5c4c01e942e8eaeaf2e02"
+    },
+    {
+      "path": "/tmp/gp730-nvml-contract.Mf2ZmqV5/resolve-registration.py",
+      "bytes": 2972,
+      "sha256": "4d6c250de17ae885125b04246b04b55fdefb537b3e14cb9fce33d760202d548d"
+    },
+    {
+      "path": "/tmp/gp730-nvml-contract.Mf2ZmqV5/public-registration.json",
+      "bytes": 483,
+      "sha256": "b0737f6800b1baa324bed86af74676d46ee85a640ce7744461eea86228368fa4"
+    },
+    {
+      "path": "/tmp/gp730-nvml-contract.Mf2ZmqV5/resolve-table.py",
+      "bytes": 663,
+      "sha256": "631fd7ae1f32e3b8adbc2b71517ce0f571509f6dc828d1fd8d9b5c6ce47641f0"
+    },
+    {
+      "path": "/tmp/gp730-nvml-contract.Mf2ZmqV5/public-process-table.json",
+      "bytes": 266,
+      "sha256": "4eb58d9e54b1ad3b5492de47b80b515ca71a6a0115e6e4f21cb3d2a23bde389b"
+    },
+    {
+      "path": "/tmp/gp730-nvml-contract.Mf2ZmqV5/public-610-ctrl2080gpu.h",
+      "bytes": 202492,
+      "sha256": "12e95d0a1b52523341074a78ae87aaa72a423cea72e6968d95517d906f28fafb"
+    },
+    {
+      "path": "/tmp/gp730-nvml-contract.Mf2ZmqV5/audit-contract.py",
+      "bytes": 7710,
+      "sha256": "d910fb2b9a63db974d02bb0b685371c3f45fe03dc9e4a582cba24e536131e1c7"
+    },
+    {
+      "path": "/tmp/gp730-nvml-contract.Mf2ZmqV5/public-package/usr/lib/aarch64-linux-gnu/libnvidia-ml.so.610.43.02",
+      "bytes": 2583720,
+      "sha256": "93069270ffa587009eb1535d9b8ae31fa396c22da604f60e0215f310911c4454"
+    },
+    {
+      "path": "/tmp/gp730-nvml-contract.Mf2ZmqV5/libnvidia-compute_610.43.02-1ubuntu1_arm64.deb",
+      "bytes": 77036532,
+      "sha256": "ad1cebec7004324442987606fa1385fa8bb0e526994cce9ac269f8e8ef9201c0"
+    },
+    {
+      "path": "/tmp/gp638.TKbNdDLO/open-gpu-kernel-modules-580.178.04/src/nvidia/src/kernel/gpu/gpu_rmapi.c",
+      "bytes": 39870,
+      "sha256": "a8d0b669cab4ea259156b2047bccc946171e781f7435d804074dddb0d62c87ff"
+    },
+    {
+      "path": "/tmp/gp730-nvml-contract.Mf2ZmqV5/contract-audit.json",
+      "bytes": 9915,
+      "sha256": "8be6f8d4e1d932dbfb0a85decf2d299c70741bd387238888587e7c4eca7fcf42"
+    },
+    {
+      "path": "/tmp/gp730-nvml-contract.Mf2ZmqV5/checkpoint.py",
+      "bytes": 2731,
+      "sha256": "efe840c261ba403eac4292d57da3d40c0b628e092c1158a130cc7a8f7d4949f1"
+    },
+    {
+      "path": "/tmp/gp730-nvml-contract.Mf2ZmqV5/live-checkpoint.json",
+      "bytes": 3743,
+      "sha256": "0f5b38c739414abfe2062323aa14b4b3132def9a10a78060588a28022c49856f"
+    },
+    {
+      "path": "/tmp/gp730-nvml-contract.Mf2ZmqV5/emit-proof.py",
+      "bytes": 1769,
+      "sha256": "685108f2e62a65784d3764bb1c38f7b37bc83a6069ff3d86113e39b8be6283c1"
+    },
+    {
+      "path": "/tmp/gp730-nvml-contract.Mf2ZmqV5/full-1-checkpoint.jsonl",
+      "bytes": 115097,
+      "sha256": "f17ca8c4777fe78bad64a245670ce2eb3dbae0711c79226712fe7c285709fc02"
+    },
+    {
+      "path": "/tmp/gp730-nvml-contract.Mf2ZmqV5/full-2-checkpoint.jsonl",
+      "bytes": 120629,
+      "sha256": "8272280afd5cf1e9046eb942474fa8032e6654258ceda756fb93318721c1ca2f"
+    },
+    {
+      "path": "/tmp/gp730-nvml-contract.Mf2ZmqV5/full-3-checkpoint.jsonl",
+      "bytes": 120300,
+      "sha256": "14e9bbb7bbe98e17224d7da787cc52005159e692360cd6ed081bce5e8afbc680"
+    },
+    {
+      "path": "/tmp/gp730-nvml-contract.Mf2ZmqV5/full-4-checkpoint.jsonl",
+      "bytes": 127614,
+      "sha256": "956e23a8afadc89890edaeed8b5deed7e8aebdde1ea7f4e6da7bcb9311e2df2f"
+    },
+    {
+      "path": "/tmp/gp730-nvml-contract.Mf2ZmqV5/full-5-checkpoint.jsonl",
+      "bytes": 115930,
+      "sha256": "dbef89e43cf130d0b28e99bee9dfdf12a1b7a9dd9fa2f00876efd7a53d8d580e"
+    },
+    {
+      "path": "/tmp/gp730-nvml-contract.Mf2ZmqV5/full-6-checkpoint.jsonl",
+      "bytes": 138130,
+      "sha256": "f59e013523b0063ef10697420dc074119c8d3e4daf409cc907e6bc2a15aa3c21"
+    },
+    {
+      "path": "/tmp/gp730-nvml-contract.Mf2ZmqV5/full-7-checkpoint.jsonl",
+      "bytes": 129332,
+      "sha256": "6c206618d275e27769afee5f59a8b65b236389df0cc6bd0ec285541eb7ef7557"
+    },
+    {
+      "path": "/tmp/gp730-nvml-contract.Mf2ZmqV5/full-8-checkpoint.jsonl",
+      "bytes": 149699,
+      "sha256": "595b188ba80fb59dc3564af818ed6f2227afa12ece979c776ad58ca4bc52abd9"
+    }
+  ],
+  "production_TEST_files_changed": 0,
+  "new_pytest_cases": 0,
+  "static_checks_passed": 24,
+  "actual_GPU_user_or_settlement_acceptance": false,
+  "exact580_backend_qualified": false,
+  "main_source_frozen": "f6f698fa39264f74a431f30965c3f4f034e0a3fb",
+  "source1713_unchanged": true,
+  "main_integration_pending_original_source_reader_exit": true,
+  "public_header_URL": "https://raw.githubusercontent.com/NVIDIA/open-gpu-kernel-modules/610.43.02/src/common/sdk/nvidia/inc/ctrl/ctrl2080/ctrl2080gpu.h",
+  "system_support_URL": "https://docs.nvidia.com/dgx/dgx-os-7-user-guide/additional_software.html",
+  "driver_upgrade_or_pilot_mutation": false,
+  "first_release_complete": false
+}

@@ -2,7 +2,13 @@
 
 ## 현재 상태
 
-## v0.729 현재
+## v0.730 현재
+
+[NVML ALL·RM 범위 재대조](docs/design/nvml-rm-scope-comparison-v0730.md): 서명된 공개610 라이브러리의 non-vGPU ALL3 mapper/정적 table/control은 같은 Subdevice query 후보를 가리킨다. RM의 internal/kernel 제외만으로 ALL보다 열등하다고 단정하지 않는다. 실제 dispatch/exact580/완전 대상 완료는 미확정·기존 physical 거절/독립 증거/중앙 회계 불변이다. 정적24확인·새 production/TEST/pytest/driver·host 변경0이다.
+
+같은57080/8worker·source1713/main f6f698f 고정,681파일21525수집·봉인 부분1552 call/closed/pass는 최종 통과가 아니다. 문서 branch만 검토/커밋·reader 실제 종료 전 main 통합0이다. 다음 P1-O3/R2는 exact580의 명시적 적격 profile·실제 독립 완료 증거→같은 사용자GPU/LWS/기존 중앙 비영 정산/다중노드→동일 설치P2/P3/RC다. V6 전달/4hook/owner-loss 반복·Unknown180 해제0·첫 배포판 미완료다.
+
+## v0.729 이력
 
 [580 inventory 대안 적격성·고정 전수 착수](docs/design/driver-inventory-qualification-v0729.md): 공개 exact580 source/배포 module을 대조해 debug-only allocation API·client/resource 합계·root/close-only를 완전 반환 backend로 채택하지 않았다. 새 권위/회계기·ALL/current/end/fence 완화·driver/권한/source/예약/정산 변경0이다.
 
