@@ -1,6 +1,12 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
-## v0.743 현재 — 같은 observer descriptor·worker 연결·로컬/네트워크 분리
+## v0.744 현재 — 실제 verifier 선행으로 죽은 명령1개만 보정
+
+[ARM 실제 결과](gsp-arm-load-verifier.md): 완료 V6 설치/4hook·OS를 반복하지 않고 attach/RUN 없는 최소 kernel-load부터 검사했다. CPU event interpreter가 놓친 Free return dead182를 실제 거절과 local CFG red로 재현하고 jump1개만 제거했다. 새 production validator/backend/권한/회계기·조건을 추가하지 않았다. 변경하지 않은4template은 재로드하지 않고 보정1개만 수용·owned FD 정리했다.32seed/64도달 CFG·entry bytes 동등성과 관련530통과/전체22363수집만을 구분한다.
+
+[봉인 원문](../evidence/gsp-arm-load-verifier-2026-10-19.json). source1748/보존45/원본11/SQL001..062/uv.lock 유지·actual GPU/host 설치/정산 변경0다. 다음 os_mem_copy2global hook·328byte/최대8FD/112byte/control RUN은 완료 V6와 다른 영향으로 구체화했고 답변을 임의로 가정하지 않는다. 원래 current/source/S1/module·driver ALL/독립 전체 증거·같은 사용자GPU/LWS/비영 정산/다중노드→동일 설치P2→고정P3/RC라는 종료 범위는 유지한다. verifier/copy/FD cleanup을 physical 권위로 바꾸거나 선택 기능을 추가하지 않는다.
+
+## v0.743 이력 — 같은 observer descriptor·worker 연결·로컬/네트워크 분리
 
 [공식 observer 연결](gsp-official-observer-binding.md)은 기존 recovery descriptor와 S1/outbox/headACK/archive를 재사용한다. 새 source/epoch/DB/회계기를 만들지 않고 같은 bootstrap/Open·actor에 결속한다. worker 사이 SQLite 연결을 넘기지 않으며 로컬 내구 보존과 명시적 network flush를 분리해 네트워크 장애를 hook/FD 정리의 새 조건으로 만들지 않는다. native Create 전 Begin/Ready local copy·현재 파일 검사는 유지하고 terminal outbox 장애보다 모든 owned observing FD 정리가 먼저다. 물리/정산 조건은 낮추지 않는다.
 

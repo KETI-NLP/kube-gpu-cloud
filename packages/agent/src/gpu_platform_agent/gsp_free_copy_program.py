@@ -297,7 +297,10 @@ def instructions(state_fd: int, seed: Seed, kind: str) -> bytes:
         b(0x05, "exit")
         p.label("unpaired-return")
         b(0x05, "error")  # active worker but lost/invalid depth
-    b(0x05, "exit")
+    if kind == "entry":
+        b(0x05, "exit")
+    # Every return path already branches. An additional jump here is dead
+    # code: Linux rejects it in CFG validation before symbolic verification.
     return p.finish()
 
 

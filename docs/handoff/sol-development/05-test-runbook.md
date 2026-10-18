@@ -1,6 +1,16 @@
 # 05 — 개발·시험·빌드·증거 기록 실행 안내
 
-## v0.743 현재 — 공식 observer의 고정 소스 로컬 수용
+## v0.744 현재 — actual ARM load-only와 로컬 회귀의 분리
+
+[실제 거절·보정·잔여](../../design/gsp-arm-load-verifier.md), [봉인 참조](../../evidence/gsp-arm-load-verifier-2026-10-19.json). `/tmp/gp755-arm-verifier.mJjQrolC`를 보존한다. actual-load-v2의5개 중4수용/Free return errno22, actual-diagnostic의 동일log SHA/unreachable182, actual-corrected의 보정186명령 수용을 순서대로 따른다. 원격 script는 synthetic labels의 map/create·program/load만 허용하고 raw verifier text/주소를 내보내지 않는다. attach/perf/link/map-update/RUN/pin/GPU/host 파일/DB·권한 변경0·총소유12FD/peak2·매번 원래 FD집합 복원이다.
+
+로컬 red48232는efd267 exit1·CFG1실패/6통과, 집중green66434는3f5026 exit0·7통과다. 최종 고정 source1748의85289는9562a4 actual exit0·16명령 모두0·**10파일530수집/실행/통과·신규7 포함·실패/오류/skip0·warning21**이다. 전체 **701파일22363은 수집만·전수 실행0**이다. 정상 UID·오프라인/없는 kubeconfig·필요시 새 `/tmp` PostgreSQL만 사용하며 보존35DB·실제 cluster 자격은 local regression에 넣지 않는다. 초기/집중/이전 회귀·전수는 가산하지 않는다.
+
+audit211b7f exit0: raw123/JUnit 고유 ID/source1748 전후SHA·이전1746불변/생산1보정/TEST1신규·보존45/원본11/SQL001..062/uv.lock·32seed old/new entry 동일/도달 CFG64비교·actual5template SHA 동일이다.64비교는 CPU 정적 대조이며 실제64회 ARM 실행이 아니다. Kubernetes terminal16 중15성공/최초jsonpath1오류·초기argv NUL remote 전 실패도 보존했다. 완료한85289/actual writer·같은 O_EXCL 출력을 재실행/덮어쓰지 않는다.
+
+다음 actual은 별도 영향으로 제시한 os_mem_copy2hook/328byte/최대8FD·112byte/control RUN·원래 source/module/S1/full registers·CPU/worker/link/miss/정리/기존 relay다. 원래 current/custody·지원 driver ALL/독립 whole allocation/end/fence/host FD-VMA는 유지하고 load 성공을 실행/정산 승인으로 쓰지 않는다. 이후 같은 사용자GPU/LWS·비영 중앙 정산/다중노드→동일 설치P2→고정P3/RC·고정 최신 전수/달라진 payload 수용이 남는다. 제품/Unknown/source/oldGap 본체 새 조회/해제0·완료 V6/OS 반복0·첫 배포판 미완료다.
+
+## v0.743 이력 — 공식 observer의 고정 소스 로컬 수용
 
 [계약/잔여](../../design/gsp-official-observer-binding.md), [봉인 참조](../../evidence/gsp-official-observer-binding-2026-10-19.json). `/tmp/gp754-official-gsp.2dPTIToP/final` source1747 전후 고정 runner97693은167559 actual exit0·21명령 모두0이다. **15파일429수집/실행/통과·신규23 포함·실패/오류/skip0·warning31**, 전체 **700파일22356은 수집만·전수 실행0**이다. Ruff/format9·mypy7·design/원본11/diff0이다. stage18/smoke10/이전491은 가산하지 않으며 완료 runner/같은 출력을 재실행하지 않는다.
 

@@ -1,4 +1,14 @@
-# v0.743 현재 — 공식 observer 결속·worker 안전 복사 연결·관련429통과
+# v0.744 현재 — 실제 ARM verifier 거절 보정·5template 수용·관련530통과
+
+[실제 거절·보정·잔여](gsp-arm-load-verifier.md), [봉인 검증 기록](../evidence/gsp-arm-load-verifier-2026-10-19.json). 현재 기존 Spark/helper UID·boot·root capability·loaded module580.178.04/kernel7.0.0-1019를 확인하고 **부착/RUN 없는** 실제 ARM program-load를 수행했다. 원래 요청 entry/return/arm·Free entry는 수용됐지만 Free return은 unreachable insn182/errno22로 거절됐다. 로컬 CFG도 같은182를 재현했고 dead jump1개만 제거했다. 보정된 return만 실제 재로드해 수용·자기 FD 정리를 확인했다. 변경하지 않은4개와 합쳐 현재 emitter의5개 합성 scope template이 verifier를 통과했다. 원래 source/GPU/physical 수용은 아니다.
+
+최종 **관련10파일530수집/실행/통과·신규7 포함·실패/오류/skip0·warning21·16명령 actual exit0**이다. 전체 **701파일22363수집만·최신 전수 실행0**이다. audit211b7f exit0은 raw123/JUnit/source1748·이전1746불변/생산1보정/TEST1신규·보존45/원본11/SQL001..062/uv.lock,32seed의 entry 동일/도달 CFG64비교·실제 template SHA를 대조했다. 초기 red1실패/6통과·집중green7·과거 회귀는 가산하지 않는다.
+
+실제 map7/load7·소유FD총12/peak2·모든 동일 FD집합 복원, attach/perf/link/pin/map-update/control RUN/GPU/host 파일·설치·권한/driver/DB 변경0이다. 합성 상수를 사용한 **실제 verifier**와 로컬 kernel/센서 **TEST**를 구분한다. verifier 원문/주소는 출력0·해시와 닫힌 오류만 보존했다. 전후 node/helper UID·boot·Ready/restart2는 같고 Kubernetes15성공/출력형식 오류1·argv NUL의 remote 전 실패를 보존했다. NVML ALL 재조회·제품718/Unknown180/source196/oldGap 본체/DB35/정산 조회·해제0·첫 배포판 미완료다.
+
+다음 **P1-O3/R2**는 원래 source/S1/module의 실제 os_mem_copy2global hook·328byte map·최대8FD·112byte 제한 capture/control RUN·CPU/worker/x19/LR/link/miss/정리·기존 raw/headACK/archive다. 이는 완료 V64hook과 다른 추가 영향이라 범위를 제시했고 답변을 임의로 가정하지 않는다. driver ALL/독립 전체 inventory·allocation/end/fence/host FD-VMA와 같은 사용자GPU/LWS·기존 중앙 **비영** 정산/지원 다중노드→동일 설치P2→고정P3/RC·안정 source 전수/달라진 payload/같은 설치 수용이 남는다. 완료 V6/OS/전수 반복·보호/Unknown/source/회계 우회·선택 기능0이다.
+
+# v0.743 이력 — 공식 observer 결속·worker 안전 복사 연결·관련429통과
 
 [계약·구현·실패/경쟁/재시작·잔여](gsp-official-observer-binding.md), [검증 원문](../evidence/gsp-official-observer-binding-2026-10-19.json). 공식 complete/pending/independent/bound 선언의 닫힌 `gsp_observer`를 기존 GSP opt-in에 연결했다. 원래 bootstrap SHA/Open→기존 S1 observer 결속→같은 actor Begin/설치/Ready/arm→로컬 Begin/Ready 보존·자격 재검사→native Create 순서다. Raw와 terminal End/Cleanup도 기존 outbox에 복사하고 SQLite 연결은 호출 worker에서 열고 닫는다. 명시적 network flush는 metadata lock 밖의 기존 head/receipt/ACK/archive만 쓴다. outbox 장애보다 모든 observing FD 정리가 먼저이며 새 source/key/epoch/table/journal/회계기·physical 권위는 없다.
 

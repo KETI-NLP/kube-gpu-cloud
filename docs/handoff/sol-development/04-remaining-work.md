@@ -1,6 +1,14 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
-## v0.743 현재 — 공식 observer 연결 완료(로컬)·다음 실제ARM/ALL 적격화
+## v0.744 현재 — 실제 ARM load-only 수용·다음 실제capture/독립 전체 증거
+
+[실제 실패·최소 보정·다음 시험](../../design/gsp-arm-load-verifier.md), [봉인 기록](../../evidence/gsp-arm-load-verifier-2026-10-19.json). 기존 Spark/helper/boot/module 대조 뒤 실제 unattached load5개 중 Free return만 unreachable182로 거절됐다. 같은 local CFG red를 추가하고 dead jump1개 제거·해당1개 ARM 재로드 수용/자기 FD 정리를 확인했다. **관련10파일530통과·신규7 포함·실패/오류/skip0·16명령/audit211b7f exit0·전체701파일22363수집만**이다. source1748/이전1746불변·1보정/1신규·보존45/원본11/SQL001..062/uv.lock을 유지했다.
+
+다음 **P1-O3/R2**는 원래 source/S1/module 아래 실제 os_mem_copy entry/return2global hook·328byte map·최대8FD/control RUN·112byte 제한 capture와 full pt_regs/x19/LR·CPU/worker/link/miss/철회/FD 정리·기존 raw/headACK/archive다. 완료 V6의4hook과 다른 영향이므로 추가 범위를 제시했고 답변을 임의로 가정하지 않는다. 이번 실제 attach/RUN/pin/GPU/host 설치/권한/driver/DB35/정산 변경0이며 합성 scope의 실제 verifier 통과를 원래 source/allocation/end/fence로 승격하지 않는다.
+
+현재 지원 driver ALL/독립 완전 inventory 조건은 남아 있고 이번 NVML matrix 재실행0이다. 부분 NVML/RM·copy/FD cleanup을 전체 반환으로 바꾸지 않는다. 같은 사용자GPU/LWS·독립 whole/end/fence/host FD-VMA·기존 중앙 비영 정산·지원 다중노드→동일 설치P2 공식 여정·복구→고정P3/RC·안정 source 전수/달라진 payload·같은 설치 수용을 진행한다. 제품718/Unknown180/source196/oldGap 본체 새 조회/해제0·선택 기능/완료 V6/OS/전수 반복0·첫 배포판 미완료다.
+
+## v0.743 이력 — 공식 observer 연결 완료(로컬)·다음 실제ARM/ALL 적격화
 
 [계약/구현/시험/잔여](../../design/gsp-official-observer-binding.md), [원문](../../evidence/gsp-official-observer-binding-2026-10-19.json). 같은 bootstrap/Open 뒤 원래 observer/source/epoch/outbox를 결속하고 같은 actor를 설치한다. Begin/Ready를 로컬 보존·재검사한 뒤 native Create로 진행하며 Raw/terminal prefix도 같은 outbox에 복사한다. worker 간 SQLite 연결을 넘기지 않고 명시적 network flush는 metadata lock 밖에서 기존 headACK/archive를 쓴다. **관련15파일429통과·신규23 포함·실패/오류/skip0·21명령 exit0**·전체700파일22356수집만이다. source1747/이전1738불변·7보정·신규2/보존45/원본11/SQL001..062/uv.lock·기본 native/close AST·descriptor79조건·raw81/JUnit 감사d189c2 exit0이다.
 

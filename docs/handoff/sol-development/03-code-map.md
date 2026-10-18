@@ -1,6 +1,12 @@
 # 03 — 코드·시험 수정 위치 지도
 
-## v0.743 현재 — 공식 observer 선언/기동과 worker 안전 전달
+## v0.744 현재 — Free 복귀 CFG와 실제 ARM load-only
+
+- `gsp_free_copy_program.py`: 모든 return 경로 뒤의 unreachable jump1개만 제거했다. entry bytes·도달 CFG·읽기/기존 CAS/phase/권위 조건은 유지한다.
+- `test_gsp_program_cfg.py`: LD_IMM64 continuation을 제외하고 조건 양쪽 edge의 도달 가능성을 확인하는 TEST 전용 회귀7건이다. 커널 verifier나 source/physical 인증기가 아니다.
+- [actual ARM/실패·대조 기록](../../design/gsp-arm-load-verifier.md): 기존 승인 helper의5template load-only·초기Free return182거절/보정수용·FD 정리와 관련530통과를 구분한다. 기존 raw/회계 경로는 변경하지 않았다. 다음 원래 source/module/S1 아래 실제 제한 capture/driver ALL·독립 전체 증거/사용자GPU·정산은 별도다.
+
+## v0.743 이력 — 공식 observer 선언/기동과 worker 안전 전달
 
 - `runtime_gsp_observer.py`: recovery와 같은 순수 descriptor validator·원래 bootstrap/등록/source/key/epoch/S1 결속·worker 별 기존 outbox open/close·로컬 복사/명시적 flush. 네트워크 동안 metadata lock을 잡지 않는다.
 - `runtime_gpu_host_execution.py`, `runtime_member_resolution.py`, `runtime_gsp_origin.py`: 닫힌 `gsp_observer`를 기존 GSP opt-in에만 허용하고 공식 pending/independent/bound/complete 선언/hash에서 보존한다.

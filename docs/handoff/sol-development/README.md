@@ -1,6 +1,10 @@
 # GPT-5.6-Sol High 개발 인계서
 
-## v0.743 현재 — 공식 observer 설정/결속과 같은 actor 연결
+## v0.744 현재 — 실제 ARM verifier 거절 보정·다음 실제capture/전체 증거
+
+[최신 status](../../design/status.md)·[필수 잔여](04-remaining-work.md)·[실제 ARM 결과](../../design/gsp-arm-load-verifier.md)를 우선한다. Free return dead jump의 실제 verifier 거절을 재현·보정하고 현재5template load-only 수용/자기 FD 정리를 확인했다. 관련530통과·신규7/전체22363수집만이며 원래 source/실제capture/GPU/physical·정산 수용과 구분한다. 다음은 추가 영향 범위의 os_mem_copy2hook·원래 S1/source/module/제한112byte·CPU/worker/link/miss/FD/기존 relay와 driver ALL/독립 전체 증거다. 같은 사용자GPU/LWS·비영 중앙 정산/다중노드→동일 설치P2→고정P3/RC가 남고 첫 배포판은 미완료다. 완료 V6/OS·과거 전수 반복·보호/회계 우회0이다.
+
+## v0.743 이력 — 공식 observer 설정/결속과 같은 actor 연결
 
 [최신 status](../../design/status.md)·[필수 잔여](04-remaining-work.md)·[공식 observer 계약](../../design/gsp-official-observer-binding.md)을 우선한다. 기존 observer descriptor를 공식 pending/independent/bound/complete 선언에 연결하고 Open→S1 결속→같은 actor 설치→로컬 Ready 보존 뒤 native Create를 수행한다. worker 별 기존 SQLite 연결·명시적 network flush와 terminal FD 정리/복사를 분리하며 새 source/회계기·physical 권위는 없다. 로컬429통과는 실제 ARM/GPU/정산 수용이 아니다. 실제 ARM/원래 source/ALL·같은 사용자GPU/독립 전체 증거/비영 정산·다중노드→동일 설치P2→고정P3/RC가 남고 첫 배포판은 미완료다.
 
