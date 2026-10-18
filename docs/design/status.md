@@ -1,4 +1,12 @@
-# v0.730 현재 — NVML ALL·RM 조회 범위 재대조
+# v0.731 현재 — 실제 pilot 신원 유지·지원 범위·같은 전수 대기
+
+[현재성/지원 근거·다음 개발·시험](pilot-scope-support-readback-v0731.md), [봉인 원문](../evidence/pilot-scope-support-readback-v0731-2026-10-18.json). 초기 검사기의 helper namespace 가정 오류/exit1을 보존했고 기존 gpu-operator 범위로 보정한6 GET/exit0까지 총12 GET이다. 같은 namespace/node UID/boot·노드2 Ready/uncordoned·제품718 원래4Pod UID/imageID·Ready/restart0·원래 helper Ready/restart2를 확인했다. host exec/driver·설치/TLS/DB/PVC/Unknown row 재검증·Secret/DB35·변경0이며 metadata Ready/capacity를 GPU 수용으로 표시하지 않는다.
+
+공식 OS8.1은 Spark 지원 릴리스/7.x upgrade 경로가 아니므로 임의 upgrade로 대체하지 않는다. NVML 문서의 Hopper 이상/running-process 지원 범위도 WS1 status0/610 정적 mapper와 구분하며 기존 ALL/RM 진단/물리 권위는 변경하지 않았다. 새 생산/TEST/pytest0·현재 source1713/보존 자료 불변이다.
+
+같은57080 coordinator/8worker 생존 확인·681파일21525수집·봉인 부분2157 call/closed/pass·관측 실패/오류0은 최종 통과가 아니다. main f6f698f clean/frozen·문서 branch만 검토/커밋·reader 실제 종료 전 통합0이다. 다음 P1-O3/R2는 지원580 query/대상/GSP/공유·지연 완료·원래 source/S1·독립 allocation/end/fence/FD-VMA 적격화→실제 같은 사용자GPU/LWS/기존 중앙 비영 정산·다중노드→동일 설치P2/P3/RC다. CI는 같은 원래 전수 실제 종료/감사·Unknown180/oldGap 보존·첫 배포판 미완료다.
+
+# v0.730 이력 — NVML ALL·RM 조회 범위 재대조
 
 [새 정적 근거·다음 개발/시험](nvml-rm-scope-comparison-v0730.md), [봉인 원문](../evidence/nvml-rm-scope-comparison-v0730-2026-10-18.json). 서명된 공개610 NVML을 설치/실행 없이 분석해 non-vGPU ALL3 mapper·같은 정적 table·Subdevice CLASS/GET_PIDS/GET_PID_INFO 후보 연결을 확인했다. internal/kernel 제외만으로 RM이 ALL보다 열등하다고 단정하지 않는다. 실제 dispatch 선택·exact580 동등성·대상/GSP/공유/지연 완료는 미확정이며 기존 RM 진단의 physical 거절/ALL/current/독립 end·fence·FD-VMA/중앙 회계는 불변이다. 정적 assertion24통과·새 production/TEST/pytest·driver/host/클러스터 변경0이다.
 

@@ -1,6 +1,12 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
-## v0.730 현재 — API 이름 대신 실제 조회 범위로 판단
+## v0.731 현재 — 실제 지원 경계를 확인하고 불필요한 OS 작업 제외
+
+[실제 현재성·공식 지원 근거](pilot-scope-support-readback-v0731.md). 원래 helper namespace를 잘못 가정한 GET 검사기를 기존 gpu-operator 범위로 보정했다. 초기 exit1은 노드/helper 장애가 아니고 총12 GET·보정 exit0에서 원래 node boot/제품718/원래 helper 유지다. 제품/TEST·host/GPU/DB/Secret 변경0이다. 공식 OS8.1 preview/지원 대상/7.x upgrade 미지원과 NVML API 지원 범위를 대조해 임의 Spark upgrade나 WS1 status0의 전체 반환 승격을 하지 않는다.
+
+같은57080/8worker·source1713/main 고정·21525수집/봉인 부분2157통과는 최종 전수 통과가 아니다. 문서 branch만 검토/커밋·reader 종료 전 통합0이다. 다음은 지원580 query/오류·대상/GSP/공유/지연 완료·독립 증거 적격화/실제P1 중앙 비영 정산·다중노드→동일 설치P2/P3/RC·같은 전수 종료 감사다. Unknown/source 우회·완료한 OS/설치 반복0이다.
+
+## v0.730 이력 — API 이름 대신 실제 조회 범위로 판단
 
 [공개 NVML·RM 대조](nvml-rm-scope-comparison-v0730.md). 서명된610 공개 ELF의 non-vGPU ALL3 mapper/정적 table/control에서 기존 RM Subdevice query 후보와의 연결을 확인했다. internal/kernel 제외만으로 ALL보다 더 약하다고 단정하거나 unrelated kernel/global heap0 조건을 추가하지 않는다. 반대로 실제 dispatch/exact580 동등성·대상/GSP/공유/지연 완료를 입증하지 않은 채 기존 RM diagnostic을 physical로 승격하지도 않는다. 정적24확인·생산/TEST/pytest/driver/host 변경0이다.
 

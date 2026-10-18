@@ -1,0 +1,467 @@
+{
+  "current": {
+    "observed_at": "2026-10-18T13:14:29.469967+00:00",
+    "cluster": {
+      "name": "kube-system",
+      "uid": "6ed4093c-ef08-4bab-947c-d60283ac91d1"
+    },
+    "product": {
+      "name": "gpu-platform-pilot-release-v0580",
+      "uid": "e34a1ccf-4afa-4200-ab54-66fa58582259"
+    },
+    "system": {
+      "name": "gpu-platform-pilot-system-v0201",
+      "uid": "1d01e9a3-f032-4b42-bdb7-26fa31961818"
+    },
+    "nodes": [
+      {
+        "name": "spark-6bd6",
+        "uid": "3b7cf6ae-2634-45f6-9296-55f72f24035e",
+        "boot_id": "740756ad-e5bb-4547-8f43-85c3dba85604",
+        "ready": "True",
+        "unschedulable": false,
+        "kernel": "7.0.0-1019-nvidia",
+        "architecture": "arm64",
+        "runtime": "containerd://2.2.3-k3s1",
+        "GPU_capacity": "1"
+      },
+      {
+        "name": "workstation1",
+        "uid": "cc37d04e-4cc6-4613-b278-7b1f5ee6bea2",
+        "boot_id": "b75565e4-29cf-4559-a17b-90371d0f177d",
+        "ready": "True",
+        "unschedulable": false,
+        "kernel": "6.8.0-134-generic",
+        "architecture": "amd64",
+        "runtime": "containerd://2.2.3-k3s1",
+        "GPU_capacity": "1"
+      }
+    ],
+    "product_pods": [
+      {
+        "name": "gpu-platform-api-9b96c7c66-9ktpp",
+        "uid": "a74fc53a-da6e-4e76-9ca4-8681e1f51dcd",
+        "ready": "True",
+        "containers": [
+          {
+            "name": "product",
+            "image": "docker.io/library/gpu-platform-pilot-runtime:local-v0718",
+            "ready": true,
+            "restart_count": 0
+          },
+          {
+            "name": "refresh-route-token",
+            "image": "docker.io/library/gpu-platform-pilot-runtime:local-v0718",
+            "ready": true,
+            "restart_count": 0
+          }
+        ]
+      },
+      {
+        "name": "gpu-platform-serving-scope-worker-557f5b46b5-55t2s",
+        "uid": "f9210c57-4c17-4bdb-aa45-2cf376fa3e6a",
+        "ready": "True",
+        "containers": [
+          {
+            "name": "product",
+            "image": "docker.io/library/gpu-platform-pilot-runtime:local-v0718",
+            "ready": true,
+            "restart_count": 0
+          },
+          {
+            "name": "refresh-route-token",
+            "image": "docker.io/library/gpu-platform-pilot-runtime:local-v0718",
+            "ready": true,
+            "restart_count": 0
+          }
+        ]
+      },
+      {
+        "name": "gpu-platform-user-serving-worker-56cd755d55-8nbd8",
+        "uid": "93b979d3-939a-46b1-b9bc-0aa0b2348d80",
+        "ready": "True",
+        "containers": [
+          {
+            "name": "product",
+            "image": "docker.io/library/gpu-platform-pilot-runtime:local-v0718",
+            "ready": true,
+            "restart_count": 0
+          },
+          {
+            "name": "refresh-route-token",
+            "image": "docker.io/library/gpu-platform-pilot-runtime:local-v0718",
+            "ready": true,
+            "restart_count": 0
+          }
+        ]
+      },
+      {
+        "name": "gpu-platform-worker-5d69c4746-g9klh",
+        "uid": "4539e7bf-7b38-4b49-8ec3-24a1e322f972",
+        "ready": "True",
+        "containers": [
+          {
+            "name": "product",
+            "image": "docker.io/library/gpu-platform-pilot-runtime:local-v0718",
+            "ready": true,
+            "restart_count": 0
+          }
+        ]
+      }
+    ],
+    "original_helper": {
+      "namespace": "gpu-operator",
+      "name": "nvidia-container-toolkit-daemonset-jg55w",
+      "uid": "5a209c69-1b17-49fe-bf2c-6e3d564e8750",
+      "node": "spark-6bd6",
+      "ready": "True",
+      "restarts": [
+        2
+      ]
+    },
+    "requests": [
+      {
+        "resource": "namespace",
+        "name": "kube-system",
+        "namespace": null,
+        "actual_exit": 0
+      },
+      {
+        "resource": "namespace",
+        "name": "gpu-platform-pilot-release-v0580",
+        "namespace": null,
+        "actual_exit": 0
+      },
+      {
+        "resource": "namespace",
+        "name": "gpu-platform-pilot-system-v0201",
+        "namespace": null,
+        "actual_exit": 0
+      },
+      {
+        "resource": "nodes",
+        "name": null,
+        "namespace": null,
+        "actual_exit": 0
+      },
+      {
+        "resource": "pods",
+        "name": null,
+        "namespace": "gpu-platform-pilot-release-v0580",
+        "actual_exit": 0
+      },
+      {
+        "resource": "pods",
+        "name": null,
+        "namespace": "gpu-operator",
+        "actual_exit": 0
+      }
+    ],
+    "GET_only": true,
+    "secret_DB_host_GPU_access": false,
+    "new_source_key_epoch_reserve_settlement_or_mutation": false,
+    "physical_authority": false,
+    "Unknown180_is_historical_not_requeried": true,
+    "first_release_complete": false,
+    "original_reader_sha256": "792f346ca32a2654a11faf796b8d38c291f4be9548ec35ffb9d5b04971ca3427"
+  },
+  "full_regression_checkpoint": {
+    "observed_at": "2026-10-18T13:15:16.258809+00:00",
+    "original_tool_session": 57080,
+    "coordinator": {
+      "pid": 4182192,
+      "parent_pid": 165009,
+      "start_ticks": 874793471,
+      "state": "S"
+    },
+    "workers": [
+      {
+        "partition": "full-1",
+        "process": {
+          "pid": 4182317,
+          "parent_pid": 4182192,
+          "start_ticks": 874794778,
+          "state": "S"
+        },
+        "partial": {
+          "called": 259,
+          "call_passed": 259,
+          "closed": 259
+        },
+        "prefix_bytes": 164879,
+        "prefix_sha256": "27d37b18c6774f596360519fb7d83a7dddae5b5f6096dd5a4876c3893b04e82e"
+      },
+      {
+        "partition": "full-2",
+        "process": {
+          "pid": 4182321,
+          "parent_pid": 4182192,
+          "start_ticks": 874794778,
+          "state": "D"
+        },
+        "partial": {
+          "called": 260,
+          "call_passed": 260,
+          "closed": 260
+        },
+        "prefix_bytes": 168681,
+        "prefix_sha256": "f803ad59976701311751d9ace42a4de0dff12cc45ac6a5f648a37c1934ffea5c"
+      },
+      {
+        "partition": "full-3",
+        "process": {
+          "pid": 4182320,
+          "parent_pid": 4182192,
+          "start_ticks": 874794778,
+          "state": "S"
+        },
+        "partial": {
+          "called": 253,
+          "call_passed": 253,
+          "closed": 253
+        },
+        "prefix_bytes": 164984,
+        "prefix_sha256": "31a9fd050e08b2108c1f83e88c91365f8d34be30d43d4eae6881caaec7999e86"
+      },
+      {
+        "partition": "full-4",
+        "process": {
+          "pid": 4182323,
+          "parent_pid": 4182192,
+          "start_ticks": 874794779,
+          "state": "S"
+        },
+        "partial": {
+          "called": 278,
+          "call_passed": 278,
+          "closed": 278
+        },
+        "prefix_bytes": 175757,
+        "prefix_sha256": "cba3d8df5ff8b1ec6465d28d1fbd3eadca7edb9d3090b2360d64f7a48728d0e9"
+      },
+      {
+        "partition": "full-5",
+        "process": {
+          "pid": 4182322,
+          "parent_pid": 4182192,
+          "start_ticks": 874794779,
+          "state": "S"
+        },
+        "partial": {
+          "called": 249,
+          "call_passed": 249,
+          "closed": 249
+        },
+        "prefix_bytes": 164503,
+        "prefix_sha256": "e102bb5cb128180e049bcc4093a1aa15056d2e10a7ab1043dfa47244bdffd614"
+      },
+      {
+        "partition": "full-6",
+        "process": {
+          "pid": 4182327,
+          "parent_pid": 4182192,
+          "start_ticks": 874794779,
+          "state": "S"
+        },
+        "partial": {
+          "called": 272,
+          "call_passed": 272,
+          "closed": 272
+        },
+        "prefix_bytes": 183326,
+        "prefix_sha256": "fa78c45c035b97e75135e1a311237600fd043d53e64f686dd8cdbab2414f744f"
+      },
+      {
+        "partition": "full-7",
+        "process": {
+          "pid": 4182326,
+          "parent_pid": 4182192,
+          "start_ticks": 874794779,
+          "state": "S"
+        },
+        "partial": {
+          "called": 279,
+          "call_passed": 279,
+          "closed": 279
+        },
+        "prefix_bytes": 175872,
+        "prefix_sha256": "e981aa5a7c87170eccfadb7aed5e49c4b139477979fc77b3737bd3cea462e6ea"
+      },
+      {
+        "partition": "full-8",
+        "process": {
+          "pid": 4182328,
+          "parent_pid": 4182192,
+          "start_ticks": 874794779,
+          "state": "D"
+        },
+        "partial": {
+          "called": 307,
+          "call_passed": 307,
+          "closed": 307
+        },
+        "prefix_bytes": 199956,
+        "prefix_sha256": "0f72b29ca2e70612bad2d58337f93c41b22e701e80aed82568f7eb2cec0fe42c"
+      }
+    ],
+    "source_commit": "f6f698fa39264f74a431f30965c3f4f034e0a3fb",
+    "files": 681,
+    "collected": 21525,
+    "partial_counts": {
+      "called": 2157,
+      "call_passed": 2157,
+      "closed": 2157
+    },
+    "final_result_present": false,
+    "final_cohort_accepted": false,
+    "prior_full21512_or_related442_added_as_new": 0
+  },
+  "private_references": [
+    {
+      "path": "/tmp/gp731-scope-readback.YPmBIgrr/current.py",
+      "bytes": 4141,
+      "sha256": "792f346ca32a2654a11faf796b8d38c291f4be9548ec35ffb9d5b04971ca3427"
+    },
+    {
+      "path": "/tmp/gp731-scope-readback.YPmBIgrr/current-v2.py",
+      "bytes": 1743,
+      "sha256": "c375bf9c1c5fa71e5bed182927151519863eaa08330020857a75c9403f19685c"
+    },
+    {
+      "path": "/tmp/gp731-scope-readback.YPmBIgrr/current-v2.json",
+      "bytes": 4507,
+      "sha256": "9c718f22e7831ec4dd3ea16880de486399f204b7423244fd1979613b55b9370b"
+    },
+    {
+      "path": "/tmp/gp731-scope-readback.YPmBIgrr/initial-reader-result.json",
+      "bytes": 602,
+      "sha256": "0dd5136c8bd86019644a44f0805663b7b8705e209393941c407208c808408d44"
+    },
+    {
+      "path": "/tmp/gp731-scope-readback.YPmBIgrr/checkpoint.py",
+      "bytes": 327,
+      "sha256": "ccf8c09268cd3826544101c82a310dc7d8246ee7ccf71f356f300ebec58e8401"
+    },
+    {
+      "path": "/tmp/gp731-scope-readback.YPmBIgrr/live-checkpoint.json",
+      "bytes": 3743,
+      "sha256": "08846982ef25509eefec35b541716b77fb608badff7d639aa9cbfbb78fa803c0"
+    },
+    {
+      "path": "/tmp/gp731-scope-readback.YPmBIgrr/os8-release.html",
+      "bytes": 36272,
+      "sha256": "bea2c9038328cc701ebf85c1d1eca669f918d1040d4bc96f34d9ec8e2639b5b3"
+    },
+    {
+      "path": "/tmp/gp731-scope-readback.YPmBIgrr/os8-upgrade.html",
+      "bytes": 33368,
+      "sha256": "df124f3669ae8b0372a9d4c6fdfe85df9636a39afb4f9e4fb9db06a906a77bde"
+    },
+    {
+      "path": "/tmp/gp731-scope-readback.YPmBIgrr/nvml-query.html",
+      "bytes": 931879,
+      "sha256": "8039ca413e8c8ab5b00b7344c39cf75e13f2bea9add4db95e2e7b54d3620e521"
+    },
+    {
+      "path": "/tmp/gp731-scope-readback.YPmBIgrr/emit-proof.py",
+      "bytes": 4059,
+      "sha256": "3ee1c5039c0cc2c2f6a94a5eb4145fcd64acf35826439151dbe9e6ae0a534fa5"
+    },
+    {
+      "path": "/tmp/gp731-scope-readback.YPmBIgrr/full-1-checkpoint.jsonl",
+      "bytes": 164879,
+      "sha256": "27d37b18c6774f596360519fb7d83a7dddae5b5f6096dd5a4876c3893b04e82e"
+    },
+    {
+      "path": "/tmp/gp731-scope-readback.YPmBIgrr/full-2-checkpoint.jsonl",
+      "bytes": 168681,
+      "sha256": "f803ad59976701311751d9ace42a4de0dff12cc45ac6a5f648a37c1934ffea5c"
+    },
+    {
+      "path": "/tmp/gp731-scope-readback.YPmBIgrr/full-3-checkpoint.jsonl",
+      "bytes": 164984,
+      "sha256": "31a9fd050e08b2108c1f83e88c91365f8d34be30d43d4eae6881caaec7999e86"
+    },
+    {
+      "path": "/tmp/gp731-scope-readback.YPmBIgrr/full-4-checkpoint.jsonl",
+      "bytes": 175757,
+      "sha256": "cba3d8df5ff8b1ec6465d28d1fbd3eadca7edb9d3090b2360d64f7a48728d0e9"
+    },
+    {
+      "path": "/tmp/gp731-scope-readback.YPmBIgrr/full-5-checkpoint.jsonl",
+      "bytes": 164503,
+      "sha256": "e102bb5cb128180e049bcc4093a1aa15056d2e10a7ab1043dfa47244bdffd614"
+    },
+    {
+      "path": "/tmp/gp731-scope-readback.YPmBIgrr/full-6-checkpoint.jsonl",
+      "bytes": 183326,
+      "sha256": "fa78c45c035b97e75135e1a311237600fd043d53e64f686dd8cdbab2414f744f"
+    },
+    {
+      "path": "/tmp/gp731-scope-readback.YPmBIgrr/full-7-checkpoint.jsonl",
+      "bytes": 175872,
+      "sha256": "e981aa5a7c87170eccfadb7aed5e49c4b139477979fc77b3737bd3cea462e6ea"
+    },
+    {
+      "path": "/tmp/gp731-scope-readback.YPmBIgrr/full-8-checkpoint.jsonl",
+      "bytes": 199956,
+      "sha256": "0f72b29ca2e70612bad2d58337f93c41b22e701e80aed82568f7eb2cec0fe42c"
+    },
+    {
+      "path": "/tmp/gp728-preflight-status.lshKwiW1/current.json",
+      "bytes": 11986,
+      "sha256": "1a2b7fdd120e7b6a432a7e55453b64243a101426cc2ba43fc5bb85b0f2a2a43e"
+    },
+    {
+      "path": "/tmp/gp726-v6-helper.BOI3u5is/scope.py",
+      "bytes": 1041,
+      "sha256": "d7ffe6e8d8cf847bd84053fc566cc12b73a713dbf6d68487d21fae6a2410d37a"
+    },
+    {
+      "path": "/tmp/gp730-nvml-contract.Mf2ZmqV5/checkpoint.py",
+      "bytes": 2731,
+      "sha256": "efe840c261ba403eac4292d57da3d40c0b628e092c1158a130cc7a8f7d4949f1"
+    }
+  ],
+  "initial_reader_failure": {
+    "tool_session": 14008,
+    "actual_exit": 1,
+    "GET_requests_completed_before_assertion": 6,
+    "exception": "AssertionError",
+    "site": "current.py:69 helper count",
+    "reason": "Reader incorrectly searched the product system namespace for an original helper whose accepted v726 scope is gpu-operator.",
+    "does_not_prove_original_helper_missing": true,
+    "request_kind": "GET-only",
+    "mutation_or_host_exec": false,
+    "subsequent_reader": "current-v2.py",
+    "subsequent_tool_session": 44463,
+    "subsequent_actual_exit": 0,
+    "original_helper_UID_verified": "5a209c69-1b17-49fe-bf2c-6e3d564e8750"
+  },
+  "official_support_sources": [
+    {
+      "URL": "https://docs.nvidia.com/dgx/dgx-os-8-user-guide/latest/release-notes.html",
+      "result": "OS8.1 technical preview supports only Vera Rubin NVL72, not a supported Spark upgrade solution"
+    },
+    {
+      "URL": "https://docs.nvidia.com/dgx/dgx-os-8-user-guide/latest/upgrading-the-os.html",
+      "result": "No OS7.x to OS8.1 upgrade path"
+    },
+    {
+      "URL": "https://docs.nvidia.com/deploy/nvml-api/latest/api/group__nvmlDeviceQueries.html",
+      "result": "Detail API documents Hopper-or-newer fully supported devices and running-process scope; WS1 actual status0 and static mapper do not alone qualify all supported-target release semantics"
+    }
+  ],
+  "vendor_documentation_is_not_live_backend_qualification": true,
+  "new_production_TEST_files": 0,
+  "new_pytest_cases": 0,
+  "actual_GET_requests": 12,
+  "initial_reader_GET_requests": 6,
+  "corrected_reader_GET_requests": 6,
+  "actual_host_GPU_driver_DB_Secret_queries": 0,
+  "actual_mutations": 0,
+  "old_RM_NVML_or_V6_evidence_promoted": false,
+  "main_source_frozen": "f6f698fa39264f74a431f30965c3f4f034e0a3fb",
+  "full_final_acceptance_pending": true,
+  "first_release_complete": false
+}

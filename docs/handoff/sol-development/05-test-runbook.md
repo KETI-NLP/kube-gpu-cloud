@@ -1,6 +1,12 @@
 # 05 — 개발·시험·빌드·증거 기록 실행 안내
 
-## v0.730 현재 — 공개 binary 정적 대조와 실제 전수 분리
+## v0.731 현재 — GET-only 실제 현재성·공식 지원 근거·같은 전수 대기
+
+[원문/실패/지원 범위](../../design/pilot-scope-support-readback-v0731.md). 최초14008은6 GET 후 잘못된 helper namespace 가정에서 exit1·실제 원격 상실/변경으로 해석하지 않았다. 기존 v726 gpu-operator 범위와 제품 원래 UID/imageID 필터를 적용한44463은6 GET/exit0이다. 합계12 GET·원래 node2/boot/제품4/helper 유지·Secret/DB/host/GPU/변경0이다. 공식 OS8.1 릴리스/upgrade와 NVML API 문서는 HTTPS 원문/SHA로 보존했지만 실제 backend 적격성 증거가 아니다.
+
+새 생산/TEST/pytest0이며 문서 검증·source1713/보존45/원본11·원문 참조를 대조한다. 같은57080 coordinator/8worker 생존/PID·birth·명령과 부분 prefix 봉인·21525수집/2157실행·종료·통과는 최종 전수 통과가 아니다. main f6f698f 고정·재시작/이전 통과 가산·reader 종료 전 통합0이다. 다음은 지원580 query/대상 완료·실패/경쟁/공유/지연·독립 증거·실제 사용자GPU/중앙 비영 정산·다중노드와 같은 원래 전수 실제 종료 감사·동일 설치P2/P3/RC다.
+
+## v0.730 이력 — 공개 binary 정적 대조와 실제 전수 분리
 
 [원문/범위/다음 시험](../../design/nvml-rm-scope-comparison-v0730.md). NVIDIA 서명 index/package/공개 ARM NVML SHA→설치/로드/실행 없는 정적 decode→이름/FDE/branch/direct call/독립 RELA table·공개 ABI를 대조했다. 정적 assertion24통과는 pytest/현재 loaded dispatch/580 동등성/실제GPU 수용이 아니다. 초기 이웃 함수 가설·sandbox DNS 실패·문서 heading 불일치의 미적용 patch도 성공이나 pytest 통과로 가산하지 않는다. 기존 diagnostic/ALL/독립 권위 경계는 불변이며 새 production/TEST/pytest/host 변경0이다.
 

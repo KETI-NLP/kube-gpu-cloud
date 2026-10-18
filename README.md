@@ -2,7 +2,13 @@
 
 ## 현재 상태
 
-## v0.730 현재
+## v0.731 현재
+
+[현재 pilot·지원 경계 재검증](docs/design/pilot-scope-support-readback-v0731.md): GET-only 총12회(초기 검사기 namespace 가정 오류 보존/보정)로 node UID/boot/Ready·제품718 원래4Pod UID/imageID/Ready/restart0·원래 helper를 확인했다. Secret/DB/host/GPU/변경0·새 구현/pytest0이며 metadata를 GPU 반환 수용으로 표시하지 않는다. 공식 OS8.1은 Spark 지원 upgrade 대안이 아니다.
+
+같은57080/8worker·main/source 고정·21525수집/봉인 부분2157실행·종료·통과는 최종 통과가 아니다. 문서 branch만 검토/커밋·reader 종료 전 통합0이다. 다음은 지원580의 query/대상 완료·독립 증거 적격화와 실제 사용자GPU/LWS/중앙 비영 정산·다중노드→동일 설치P2/P3/RC·같은 전수 종료 감사다. Unknown180/oldGap 보존·첫 배포판 미완료다.
+
+## v0.730 이력
 
 [NVML ALL·RM 범위 재대조](docs/design/nvml-rm-scope-comparison-v0730.md): 서명된 공개610 라이브러리의 non-vGPU ALL3 mapper/정적 table/control은 같은 Subdevice query 후보를 가리킨다. RM의 internal/kernel 제외만으로 ALL보다 열등하다고 단정하지 않는다. 실제 dispatch/exact580/완전 대상 완료는 미확정·기존 physical 거절/독립 증거/중앙 회계 불변이다. 정적24확인·새 production/TEST/pytest/driver·host 변경0이다.
 
