@@ -1,6 +1,16 @@
 # 05 — 개발·시험·빌드·증거 기록 실행 안내
 
-## v0.748 현재 — 실제 local exec/TEST ELF와 실제 Spark metadata의 분리
+## v0.749 현재 — 현재 source ARM 실제 설치·공식 preflight와 actor 거절 분리
+
+[범위/실패/다음](../../design/current-arm-offline-preflight-install.md), [봉인 기록](../../evidence/current-arm-offline-preflight-install-2026-10-19.json). private `/tmp/gp760-current-install.T16HSQYD`를 보존한다. sourcebf06c79/1751·tool161/upstream1409를 고정한92982/d03da3 exit0의 빌드10명령은 wheel7/metadata/770payload·fresh ARM3/새 pair·138250240byte capsule을 준비했다. 기존 capsule/ELF relabel0·네트워크/Docker0이다. CLI27·의존31·실제 root host Python/770payload와14신규 module 검증을 단회 공식 설치1553/fe8078 exit0으로 수행했다.
+
+첫 Ready/upload의 false readOnly 생략 비교·첫 installer verify·추가 원격진단·초기 post-cleanup/readback의 stage 부재 검사 실패는 보존한다. 보안이나 제품 권한을 낮추지 않았다. 후속77219/7f2bca exit0은 installer device open EPERM1/init999·부모FD 복원,28442/81c324 exit0은 기존 승인 metadata helper의 공식 entry→ALL status2/current14/부모FD 복원이다. 이는 전체 native 기동/사용자GPU/정산 수용이 아니다.70301/9a1c56 exit0은 ARM version3호출0/frontend missing-FD 거절2/config dump0이며 pytest5건이 아니다.
+
+Pod/정책은16736/818478·90001/307986 exit0의 원래 UID 전제조건으로 삭제했다.56782/88e525 exit0으로 root0755·비쓰기·빈 stage directory를 확인하고, 공식 empty 기준으로85912/ef16a9 exit0의 RO 독립 재개방에서 prefix0700/manifest/regular46·payload770 SHA를 확인했다. 빈 mount underlay는 보존·native키/원래 source로 채택0이다. 기존21manifest·parent121inode/owner/mode digest는 같다. kubectl318중316exit0/2exit1·audit59348/96baa1 exit0·command ledger318/artifact index96을 봉인했다.
+
+생산/TEST source 수정·새 pytest/전체재수집/전수 실행0이다. 같은 source의 이전252통과/704파일22414수집은 참조만·가산0이다. SQL001..062/uv.lock·원본11/보존45와 DB35/제품 source/Unknown/oldGap/정산 경계를 유지한다. 새 hook/권한/OS/driver/daemon/applicationGPU/제품rollout0·같은 설치를 재실행하지 않는다. 다음 실제 원래 source/독립 inventory/end/fence→사용자GPU/비영 정산/다중노드→P2→P3/RC다.
+
+## v0.748 이력 — 실제 local exec/TEST ELF와 실제 Spark metadata의 분리
 
 [설계/다음](../../design/nvml-preflight-process-lifetime.md), [봉인 증거](../../evidence/nvml-preflight-process-lifetime-2026-10-19.json). `/tmp/gp759-nvml-process.kben39Tg`를 보존한다. stage53692/3e153c exit1의10실패/45통과는 sandbox send EPERM, 정상33386/e58d31 exit0의55와85982/80b303 exit0의22는 중간/가산0이다. 신규23건은 실제 local exec/socket/ELF retained-FD·fork/thread를 쓰지만 root/library/NVML/GPU는 TEST다.
 

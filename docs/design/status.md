@@ -1,4 +1,14 @@
-# v0.748 현재 — 공식 preflight의 NVML 프로세스 격리·관련252통과
+# v0.749 현재 — 현재 ARM offline 실제 설치·공식 preflight 모듈 부재 해소
+
+[새 설치·actor 경계·실패·다음](current-arm-offline-preflight-install.md), [봉인 증거](../evidence/current-arm-offline-preflight-install-2026-10-19.json). sourcebf06c79/1751을 고정해 wheel7·ARM native3·새 V6 capsule을 offline 준비하고 새 prefix `runtime-pilot-5da5377f604ec26a70ca865e10177600`에 공식 설치자를 단회 실행했다. payload770/의존31/CLI27·regular46·새14모듈의 실제 경로/SHA를 확인했고, 원래 RO helper에서 공식 `probe_execution`이 ALL까지 도달했다. 구형 GSP module 부재는 해소됐지만 ALL status2 거절은 그대로다. 부모 current14회/FD 복원은 metadata 수용이지 사용자GPU·전체 end/fence·정산 수용이 아니다.
+
+설치 Pod는 GPU 장치 open EPERM1/NVML init999를 실제 거절했고 권한을 추가하지 않았다. 같은 승인 metadata helper와 구분한다. 보안/자원/mount는 기존 envelope이며 생략된 `readOnly:false`의 로컬 비교 보정만 했다. 임시 Pod/정책은 원래 UID 조건으로 삭제·부재 확인, 새 prefix/원문·root 소유 빈 staging directory는 보존했다. 정리 뒤 helper에서770payload를 재개방해 해시 검증했다. 기존21prefix manifest·parent121경로 inode/owner/mode digest는 동일하며 과거 서명/SQLite 전체 감사나 제품718/Unknown180/source196 본체 재검증은 아니다.
+
+이번 생산/TEST 수정·새 pytest/전체 수집/전수 실행0·이전 관련252/전체22414수집 가산0이다. source1751/보존45/원본11/SQL001..062/uv.lock·tools161/upstream1409 유지·빌드10명령 exit0·kubectl318명령316성공/2실패와 로컬 gate/진단/사후검사 실패를 보존했다. ARM version3호출0·frontend 보호FD 없음 거절2·config dump0·audit96baa1 exit0이다. 새 hook/source/key/layout/daemon/OS/driver/RBAC/제품rollout/GPU application/DB35/Unknown/정산 접근·해제0·첫 배포판 미완료다.
+
+다음 **P1-O3/R2**는 exact580 명시적 inventory 범위·공유/위임/지연/GSP·독립 전체 allocation/end/fence/FD-VMA와 원래 source/S1 실제capture/기존 raw/headACK/archive다. 같은 사용자GPU/LWS·중앙 비영 정산/다중노드→동일 설치P2→고정P3/RC·안정 source 전수/같은 설치 수용이 남는다. 같은 소스의 새 설치는 완료됐으므로 반복하지 않고 ALL 삭제/fallback·diagnostic 승격·Unknown/source 우회·선택 기능0을 유지한다.
+
+# v0.748 이력 — 공식 preflight의 NVML 프로세스 격리·관련252통과
 
 [계약·구현·실패·실제 제한](nvml-preflight-process-lifetime.md), [봉인 증거](../evidence/nvml-preflight-process-lifetime-2026-10-19.json). 공식 NVML metadata만 fresh exec로 옮기고 원래 caller PID/TID·현재 권한/custody callback은 순서 RPC로 부모 thread에 유지했다. 기존 low-level ALL/ABI/library pin·오류 whitelist·shutdown/report AST는 동일하며 child EOF/actual exit0 뒤에만 결과를 심사한다. fork/철회/timeout/오류는 재시도/fallback/반환 근거가 아니다. 새 권위/source/회계기0이다.
 

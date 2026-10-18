@@ -1,6 +1,12 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
-## v0.748 현재 — 원래 권한은 유지하고 metadata 정리만 프로세스로 분리
+## v0.749 현재 — 구형 설치 반복 대신 현재 bytes 설치·actor 경계 유지
+
+[새 ARM 설치 수용](current-arm-offline-preflight-install.md)은 이전 설치물의 GSP 모듈 부재를 고정 source1751/770payload의 새 공식 설치로 해소했다. 패키지 bytes가 달라져 whole frontend ARM3를 새로 빌드했으며 이전 ELF/capsule을 relabel하지 않았다. source/TEST 변경·새 pytest0·이전252/22414가산0·[실제 증거](../evidence/current-arm-offline-preflight-install-2026-10-19.json)다. 실제 CLI27/14신규모듈/정리 뒤770SHA는 테스트 합성이나 GPU 정산 수용과 구분한다.
+
+설치 Pod의 device EPERM1/init999와 기존 승인 metadata helper의 ALL status2/부모FD 복원을 분리했다. GPU 권한·노드 변경으로 덮지 않았다. Kubernetes의 false readOnly 생략은 같은 유효 bit로만 비교하고, 정리 후 staging 부재라는 불필요한 조건 대신 원래 공식 empty-directory/owner/비쓰기 기준을 확인해 빈 디렉터리를 보존했다. source/key/Unknown/물리 권위는 낮추지 않았다. 현재 source의 설치는 완료로 반복하지 않으며 다음 원래 source/독립 전체 증거·사용자GPU/LWS/비영 정산/다중노드→동일 설치P2→고정P3/RC·최종 안정 source 전수를 유지한다. 제품 rollout·새 hook/driver/OS/회계기·선택 기능0·첫 배포판 미완료다.
+
+## v0.748 이력 — 원래 권한은 유지하고 metadata 정리만 프로세스로 분리
 
 [NVML 수명 보정](nvml-preflight-process-lifetime.md)은 shutdown0을 모든 FD 정리로 간주하지 않고 전용 자기 metadata child exit와 부모 FD 복원을 요구한다. 원래 현재 권한/custody callback은 caller thread에 그대로 두며 ALL gate/오류/ABI·report AST는 같고 새 authority/회계기는 없다. 임의 FD 닫기·reset·fallback·과거 Unknown/source 우회는 하지 않는다. [봉인 증거](../evidence/nvml-preflight-process-lifetime-2026-10-19.json).
 

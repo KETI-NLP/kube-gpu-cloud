@@ -1,6 +1,10 @@
 # GPT-5.6-Sol High 개발 인계서
 
-## v0.748 현재 — NVML metadata 격리·공식 설치/전체 P1 잔여
+## v0.749 현재 — 새 ARM 설치에서 GSP 누락 해소·P1 전체 권위 잔여
+
+[최신 status](../../design/status.md)·[필수 잔여](04-remaining-work.md)·[실제 새 설치/actor 대조](../../design/current-arm-offline-preflight-install.md)를 우선한다. sourcebf06c79/1751의 wheel7·fresh ARM3·770payload를 새 불변 prefix에 공식 설치하고 CLI27/14신규모듈·정리 뒤 SHA를 확인했다. 기존 helper에서 공식 entry가 ALL까지 도달해 구형 GSP 모듈 부재는 해소됐다. ALL status2·사용자GPU/S1/전체 end/fence/비영 정산은 별도 미완료다. installer EPERM1/init999를 권한 추가로 우회하지 않았다. 이번 새pytest/수집/전수0·이전252/22414가산0이며 같은 source 설치/V6/OS는 반복하지 않는다. 다음 원래 source/적격 범위/독립 전체 증거→사용자GPU/LWS/정산/다중노드→동일 설치P2→고정P3/RC다. 첫 배포판 미완료다.
+
+## v0.748 이력 — NVML metadata 격리·공식 설치/전체 P1 잔여
 
 [최신 status](../../design/status.md)·[필수 잔여](04-remaining-work.md)·[실제 프로세스 수명 보정](../../design/nvml-preflight-process-lifetime.md)을 우선한다. 공식 preflight의 현재 권한은 원래 부모에 남기고 NVML만 fresh exec로 분리했다. 관련252통과/신규23·전체22414수집만·ALL/library/오류 low-level AST 동일다. 실제 Spark 직접 port의 ALL status2 거절·부모FD 복원은 확인했지만 공식 entry는 구형 capsule GSP 의존 모듈 부재로 실패했고 전체 기동 수용이 아니다. 다음 새 payload의 공식 preflight/원래 source/S1·exact580 명시적 범위/독립 전체 증거·사용자GPU/LWS/비영 정산/다중노드→동일 설치P2→고정P3/RC다. 첫 배포판 미완료·완료 V6/OS 반복/선택 기능0이다.
 

@@ -1,0 +1,251 @@
+{
+  "version": "0.749",
+  "schema": 62,
+  "date": "2026-10-19",
+  "scope": "Current fixed ARM offline installation and official preflight entry; not first-team RC or physical authority",
+  "audit_path": "/tmp/gp760-current-install.T16HSQYD/audit-result.json",
+  "audit_sha256": "539a991a8757dcbf200dbbac2267f25170d7e2a69df74c047472f73499a51831",
+  "terminals": {
+    "build": {
+      "session": 92982,
+      "chunk": "d03da3",
+      "actual_exit": 0
+    },
+    "preflight": {
+      "session": 45784,
+      "chunk": "aea799",
+      "actual_exit": 0
+    },
+    "deploy": {
+      "session": 52057,
+      "chunk": "9fcb02",
+      "actual_exit": 0
+    },
+    "initial_ready": {
+      "session": 65375,
+      "chunk": "a5f60e",
+      "actual_exit": 1
+    },
+    "initial_upload": {
+      "session": 5419,
+      "chunk": "c803ff",
+      "actual_exit": 1
+    },
+    "ready_corrected": {
+      "session": 98937,
+      "chunk": "d3a350",
+      "actual_exit": 0
+    },
+    "upload": {
+      "session": 56327,
+      "chunk": "13b291",
+      "actual_exit": 0
+    },
+    "install": {
+      "session": 1553,
+      "chunk": "fe8078",
+      "actual_exit": 0
+    },
+    "initial_verify": {
+      "session": 12818,
+      "chunk": "f93e22",
+      "actual_exit": 1
+    },
+    "diagnostic": {
+      "session": 85088,
+      "chunk": "9b5eb2",
+      "actual_exit": 0,
+      "semantic_verification_success": false
+    },
+    "additional_diagnostic": {
+      "session": 24154,
+      "chunk": "0989a5",
+      "actual_exit": 1
+    },
+    "installer_actor": {
+      "session": 77219,
+      "chunk": "7f2bca",
+      "actual_exit": 0
+    },
+    "helper_entry": {
+      "session": 28442,
+      "chunk": "81c324",
+      "actual_exit": 0
+    },
+    "native_smoke": {
+      "session": 70301,
+      "chunk": "9a1c56",
+      "actual_exit": 0
+    },
+    "cleanup_pod": {
+      "session": 16736,
+      "chunk": "818478",
+      "actual_exit": 0
+    },
+    "cleanup_policy": {
+      "session": 90001,
+      "chunk": "307986",
+      "actual_exit": 0
+    },
+    "initial_post_cleanup": {
+      "session": 73309,
+      "chunk": "fc3078",
+      "actual_exit": 1
+    },
+    "initial_readback": {
+      "session": 30112,
+      "chunk": "fc0569",
+      "actual_exit": 1
+    },
+    "stage_inspect": {
+      "session": 56782,
+      "chunk": "88e525",
+      "actual_exit": 0
+    },
+    "final_readback": {
+      "session": 85912,
+      "chunk": "ef16a9",
+      "actual_exit": 0
+    },
+    "audit": {
+      "session": 59348,
+      "chunk": "96baa1",
+      "actual_exit": 0
+    }
+  },
+  "audit": {
+    "source_commit": "bf06c793d3f8f56e47aef7d8380cf1589f83543b",
+    "source_files": 1751,
+    "production_or_TEST_changes": 0,
+    "source1751_frozen45_original11_SQL001_062_uv_lock_preserved": true,
+    "build_tool_files_preserved": 161,
+    "upstream_files_preserved": 1409,
+    "build_commands": 10,
+    "build_commands_actual_exit0": 10,
+    "product_wheels": 7,
+    "dependency_wheels": 31,
+    "payload_files": 770,
+    "console_entries": 27,
+    "new_ARM_ELFs_built": 3,
+    "native_input_files": 38,
+    "capsule_sha256": "4652182cebda7a086f9117a55954260a290c5dee4890e6bf1248e0b2a653401f",
+    "capsule_bytes": 138250240,
+    "manifest_sha256": "1e62b1e32f1d9f0a53fba3d5f3006b5f34eb0e018478e40ac6053d91a6916021",
+    "prefix": "/var/lib/gpu-platform/runtime-pilot-5da5377f604ec26a70ca865e10177600",
+    "actual_installer": {
+      "console_entry_points": 27,
+      "daemon_started": false,
+      "fresh_wheel_only_original_image_verified": true,
+      "payload_files": 770,
+      "source_native_allocation_fence_rights_created": false
+    },
+    "official_entry": {
+      "prefix": "/var/lib/gpu-platform/runtime-pilot-5da5377f604ec26a70ca865e10177600",
+      "manifest_sha256": "1e62b1e32f1d9f0a53fba3d5f3006b5f34eb0e018478e40ac6053d91a6916021",
+      "installed_payload_files": 770,
+      "regular_files": 46,
+      "new_modules_imported": 14,
+      "official_probe_execution_reached_ALL": true,
+      "mandatory_ALL_rejection": {
+        "operation": "nvmlDeviceGetRunningProcessDetailList",
+        "status": 2
+      },
+      "current_checks": 14,
+      "parent_FD_set_restored": true,
+      "new_source_keys_layout_or_hooks": false,
+      "daemon_started": false,
+      "source_or_GPU_or_settlement_authority": false
+    },
+    "installer_device_actor": {
+      "actor": "installer",
+      "new_prefix": "/var/lib/gpu-platform/runtime-pilot-5da5377f604ec26a70ca865e10177600",
+      "installed_GSP_module_imported": true,
+      "official_probe_execution_invoked": true,
+      "API_failure": {
+        "operation": "nvmlInit_v2",
+        "status": 999
+      },
+      "generic_error_type": null,
+      "readability_report_accepted": false,
+      "current_checks": 10,
+      "nvidiactl_is_character_device": true,
+      "nvidiactl_read_open_errno": 1,
+      "parent_FD_set_restored": true,
+      "new_hook_or_GPU_application_or_source_or_DB_or_settlement_authority": false
+    },
+    "actual_native_smoke": {
+      "versions": {
+        "containerd": {
+          "actual_exit": 0,
+          "stdout_sha256": "b4b9e5c5593fe09847bfc0fe228bcb731c14b66702cfc33b74d5069b04087e5c"
+        },
+        "containerd-shim-gpu-platform-v1": {
+          "actual_exit": 0,
+          "stdout_sha256": "c7c1f3f73e728da10c5f61dfbccddf350222f96115c95a424b4612a04b19518d"
+        },
+        "uv": {
+          "actual_exit": 0,
+          "stdout_sha256": "39dbb6cf9eaefb365f61786e09c509b6bca2f5de065ddc15a822d12f555697b1"
+        }
+      },
+      "frontend_missing_FD_rejection_exit": 2,
+      "config_dump_exit": 0,
+      "python_version": "3.12.3",
+      "daemon_started": false,
+      "new_layout_keys_source_hooks_GPU_or_DB": false
+    },
+    "old_prefix_manifests_preserved": 21,
+    "old_parent_entries_preserved": 121,
+    "temporary_installer_UID": "5aa442ea-4927-4ada-9a3b-3eb7d5878ff4",
+    "temporary_policy_UID": "44a86342-73d6-4eae-8324-5650b5d5de64",
+    "known_UID_objects_absent_in_post_readback": true,
+    "staging_directory_retained_empty_root_owned": true,
+    "post_readback": {
+      "prefix": "/var/lib/gpu-platform/runtime-pilot-5da5377f604ec26a70ca865e10177600",
+      "prefix_pin": {
+        "device": 66306,
+        "inode": 12582942,
+        "owner": 0,
+        "mode": 16832
+      },
+      "manifest_sha256": "1e62b1e32f1d9f0a53fba3d5f3006b5f34eb0e018478e40ac6053d91a6916021",
+      "payload_files": 770,
+      "regular_files": 46,
+      "post_UID_cleanup_reopened": true,
+      "read_only": true,
+      "retained_staging_directory_empty_root_owned": true,
+      "new_source_keys_hooks_daemon_GPU_or_DB": false
+    },
+    "kubectl_commands": 318,
+    "kubectl_actual_exit0": 316,
+    "kubectl_actual_exit1": 2,
+    "config_raw_token_material_saved_or_committed": false,
+    "preserved_local_failures": [
+      "initial readOnly:false mount omission gate: ready/upload",
+      "installer verify expected ALL mismatch: actual actor init999/openEPERM",
+      "additional remote diagnostic failed; no raw result invented",
+      "initial post-cleanup/readback incorrectly required staging absence; canonical empty-directory check restored"
+    ],
+    "new_pytest_collected": 0,
+    "new_pytest_executed": 0,
+    "new_pytest_passed": 0,
+    "new_whole_collection_or_full_regression": 0,
+    "prior_related252_whole22414_not_added": true,
+    "new_layout_keys_observer_hooks_OS_driver_RBAC_product_rollout_or_GPU_application": false,
+    "DB35_product_Unknown_source_oldGap_or_settlement_access": false,
+    "full_official_native_user_LWS_or_physical_fence_or_nonzero_settlement_accepted": false,
+    "first_release_complete": false,
+    "command_ledger": {
+      "path": "/tmp/gp760-current-install.T16HSQYD/command-ledger.json",
+      "sha256": "6dce2d1bd7ec49145e6ed51369d90caee3e5e39068767eb91c6d23f0d55a0287",
+      "bytes": 66726,
+      "records": 318
+    },
+    "artifact_index": {
+      "path": "/tmp/gp760-current-install.T16HSQYD/artifact-index.json",
+      "sha256": "6e9a4d404907ecd72885e460ad96344d5de47b649b99640990dea7c74feb8ab3",
+      "bytes": 17953,
+      "records": 96
+    }
+  }
+}

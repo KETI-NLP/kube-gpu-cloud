@@ -1,6 +1,14 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
-## v0.748 현재 — NVML metadata 수명 격리 구현·공식 설치/전체 증거 잔여
+## v0.749 현재 — 새 고정 ARM 설치/공식 entry 수용·실제 P1 잔여
+
+[설치·실패·남은 조건](../../design/current-arm-offline-preflight-install.md), [봉인 원문](../../evidence/current-arm-offline-preflight-install-2026-10-19.json). sourcebf06c79/1751의 새770payload·wheel7/의존31/ARM native3 capsule을 새 불변 prefix에 실제 설치했다. CLI27/신규14모듈/정리 뒤 SHA를 확인했고 원래 metadata helper에서 공식 entry가 ALL까지 도달해 구형 GSP 모듈 부재를 해소했다. ALL status2는 미해소·부모FD 복원은 metadata일 뿐 사용자GPU/전체 end/fence/정산 수용이 아니다. installer 자체는 device open EPERM1/init999로 거절돼 권한을 추가하지 않았다.
+
+다음 **P1-O3/R2**는 exact580 새 명시적 inventory 범위·포화/MIG/오류/PID churn·공유/위임/지연/GSP와 독립 전체 allocation/end/fence/FD-VMA, 원래 source/S1 제한capture·기존 raw/archive/headACK다. 별도 OS-copy2hook 요청을 V64hook 승인으로 바꾸지 않는다. 이어 같은 사용자GPU/LWS·기존 중앙 **비영** 정산/지원 다중노드→동일 설치P2→고정P3/RC·안정 source 전수/같은 설치 수용이다.
+
+생산/TEST 수정·이번 pytest/재수집/전수0·이전252/22414가산0·source1751/보존45/원본11/SQL001..062/uv.lock 유지다. 임시 Pod/정책 원래UID 정리·새 prefix/빈 root staging/원문·기존21manifest/parent121메타데이터 보존·DB35/제품 source/Unknown/oldGap/정산 접근0이다. 완료한 같은 설치/V6/OS 반복·권위 승격/ALL 삭제/fallback·선택 기능0·첫 배포판 미완료다.
+
+## v0.748 이력 — NVML metadata 수명 격리 구현·공식 설치/전체 증거 잔여
 
 [계약/실패/다음 시험](../../design/nvml-preflight-process-lifetime.md), [봉인 기록](../../evidence/nvml-preflight-process-lifetime-2026-10-19.json). 원래 caller current를 부모에 남기고 mandatory ALL metadata만 fresh exec로 격리했다. 신규23 포함 관련252통과·전체22414수집만·low-level probe/오류 AST 동일·source1751/이전1746불변/보존45/원본11/SQL001..062/uv.lock 유지다. 긴 TEST socket의2실패/26setup오류는 같은 소스의 짧은 새 `/tmp`28통과로 대체했고 이전/중간 가산0이다.
 

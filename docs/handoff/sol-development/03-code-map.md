@@ -1,6 +1,12 @@
 # 03 — 코드·시험 수정 위치 지도
 
-## v0.748 현재 — 공식 preflight의 metadata 프로세스 분리
+## v0.749 현재 — 현재 source의 새 ARM 설치·공식 entry 검증 위치
+
+- [새 설치/실제 actor/다음](../../design/current-arm-offline-preflight-install.md): 생산/TEST source1751은 불변이다. 기존 build/prepare/install 도구로 wheel7·fresh ARM3·770payload capsule을 만들고 새 prefix에 단회 설치했다. 기존 모듈/import 경로를 임시 driver로 대체하지 않는다.
+- `scripts/install_runtime_pilot_inputs.py`·`prepare_runtime_pilot_inputs.py`·`build_runtime_daemon_overlay.py`: 기존 공식 source walk·whole payload/native38 결속·exclusive 새 prefix/원래 host Python·offline 설치를 그대로 사용했다. CLI27/새14모듈·정리 뒤770SHA는 실제 ARM이다.
+- `scripts/runtime_first_driver_probe.py`의 공식 entry: 새 설치에서 GSP import 부재가 해소됐고 기존 승인 helper에서는 ALL status2·부모FD 복원이 확인됐다. 설치 Pod의 EPERM1/init999는 별도 actor 거절이며 권한을 늘리지 않았다. 사용자GPU/S1/전체 end/fence/정산 수용은 남는다.
+
+## v0.748 이력 — 공식 preflight의 metadata 프로세스 분리
 
 - `scripts/runtime_first_driver_probe.py`: 기존 low-level ALL probe는 그대로 유지하고 공식 entry만 isolated exec/순서 current RPC·닫힌 오류/결과·EOF/actual exit0·자기 Popen 정리로 연결한다. 부모 current 객체/lock은 child로 넘기지 않는다.
 - `scripts/runtime_original_native_frame.py`: 이미 검증한 같은 capsule code를 preflight namespace에 결속한다. journal/driver namespace의 타입 명시 외 기존 기동/정산 경로는 유지한다.
