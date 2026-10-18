@@ -1,0 +1,1505 @@
+{
+  "audit": {
+    "observed_at": "2026-10-18T16:49:28.842527+00:00",
+    "source_commit": "443d69148b1147b61ac81311419ba2c1755beef4",
+    "source_files": 1714,
+    "files": 682,
+    "all8_actual_exits": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "actual_tool_session": 10037,
+    "actual_tool_exit": 0,
+    "counts": {
+      "collected": 21544,
+      "called": 21544,
+      "closed": 21544,
+      "passed": 21544,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "shards": [
+      {
+        "partition": "full-1",
+        "exit_code": 0,
+        "collected": 2378,
+        "called": 2378,
+        "closed": 2378,
+        "passed": 2378,
+        "failures_by_phase": [],
+        "raw_collection_report_JUnit_exact": true,
+        "original_order_preserved": true
+      },
+      {
+        "partition": "full-2",
+        "exit_code": 0,
+        "collected": 2601,
+        "called": 2601,
+        "closed": 2601,
+        "passed": 2601,
+        "failures_by_phase": [],
+        "raw_collection_report_JUnit_exact": true,
+        "original_order_preserved": true
+      },
+      {
+        "partition": "full-3",
+        "exit_code": 0,
+        "collected": 2644,
+        "called": 2644,
+        "closed": 2644,
+        "passed": 2644,
+        "failures_by_phase": [],
+        "raw_collection_report_JUnit_exact": true,
+        "original_order_preserved": true
+      },
+      {
+        "partition": "full-4",
+        "exit_code": 0,
+        "collected": 2735,
+        "called": 2735,
+        "closed": 2735,
+        "passed": 2735,
+        "failures_by_phase": [],
+        "raw_collection_report_JUnit_exact": true,
+        "original_order_preserved": true
+      },
+      {
+        "partition": "full-5",
+        "exit_code": 0,
+        "collected": 2773,
+        "called": 2773,
+        "closed": 2773,
+        "passed": 2773,
+        "failures_by_phase": [],
+        "raw_collection_report_JUnit_exact": true,
+        "original_order_preserved": true
+      },
+      {
+        "partition": "full-6",
+        "exit_code": 0,
+        "collected": 2781,
+        "called": 2781,
+        "closed": 2781,
+        "passed": 2781,
+        "failures_by_phase": [],
+        "raw_collection_report_JUnit_exact": true,
+        "original_order_preserved": true
+      },
+      {
+        "partition": "full-7",
+        "exit_code": 0,
+        "collected": 3069,
+        "called": 3069,
+        "closed": 3069,
+        "passed": 3069,
+        "failures_by_phase": [],
+        "raw_collection_report_JUnit_exact": true,
+        "original_order_preserved": true
+      },
+      {
+        "partition": "full-8",
+        "exit_code": 0,
+        "collected": 2563,
+        "called": 2563,
+        "closed": 2563,
+        "passed": 2563,
+        "failures_by_phase": [],
+        "raw_collection_report_JUnit_exact": true,
+        "original_order_preserved": true
+      }
+    ],
+    "final_cohort_complete": true,
+    "final_cohort_passed": true,
+    "source_SHA_unchanged": true,
+    "raw_collection_order_phase_JUnit_reconciled": true,
+    "original681_file_order_preserved": true,
+    "original21525_cases_retained_new19_only": true,
+    "historical_or_related_passes_adopted": 0,
+    "actual_GPU_or_P1_P2_P3_or_central_settlement": false,
+    "first_release_complete": false,
+    "private_references": [
+      {
+        "path": "/tmp/gp740-fixed-regression.8IdofWBL/full-actual/full-1/started.json",
+        "bytes": 4266,
+        "sha256": "e0d4cee4300e2efc1600ff01ae4ca97a6c703131544b0afd9263537426b8d0d7"
+      },
+      {
+        "path": "/tmp/gp740-fixed-regression.8IdofWBL/full-actual/full-1/terminal.json",
+        "bytes": 20,
+        "sha256": "8f0c1c520d4343f54805dcdaa74287fb690f4d610186020a9343b1407654bdbd"
+      },
+      {
+        "path": "/tmp/gp740-fixed-regression.8IdofWBL/full-actual/full-1/result.json",
+        "bytes": 228,
+        "sha256": "62c8eac913b2d39247fe0e78f258f1cdca6cfac7085d57e8fb71478750a8d6ff"
+      },
+      {
+        "path": "/tmp/gp740-fixed-regression.8IdofWBL/full-actual/full-1/full-1-reports.json",
+        "bytes": 8049376,
+        "sha256": "862da71353ce7ece74e0b0dfbe0990e872b99b53f9c0e956206b605e9663d6b1"
+      },
+      {
+        "path": "/tmp/gp740-fixed-regression.8IdofWBL/full-actual/full-1/full-1-events.jsonl",
+        "bytes": 1898012,
+        "sha256": "0a47ae413c96531d49a453aa011d84afcc07f84cf2869c5f2811f9f9e6f9f280"
+      },
+      {
+        "path": "/tmp/gp740-fixed-regression.8IdofWBL/full-actual/full-1/full-1-progress.jsonl",
+        "bytes": 6213081,
+        "sha256": "bb3a441e36aa1fba1f075f7a36b04462d5fd99c1ca79523c9c60d415f5428d1d"
+      },
+      {
+        "path": "/tmp/gp740-fixed-regression.8IdofWBL/full-actual/full-1/full-1.xml",
+        "bytes": 4070581,
+        "sha256": "43979592066b2e0dd09fdef1f84514b96dbbfe57ec7cf4b40c854611dc6c79ed"
+      },
+      {
+        "path": "/tmp/gp740-fixed-regression.8IdofWBL/full-actual/full-1/stdout",
+        "bytes": 1855951,
+        "sha256": "b1affb1d34f7ac90419a7ecefb96a85d9f99c78c042e3fb9abdcabd1ab38d8b7"
+      },
+      {
+        "path": "/tmp/gp740-fixed-regression.8IdofWBL/full-actual/full-1/stderr",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "path": "/tmp/gp740-fixed-regression.8IdofWBL/full-actual/full-2/started.json",
+        "bytes": 4253,
+        "sha256": "9b2ea161b4dbdd4a401ca5a59eefee17b65186781dd26a278deabd2958700fa3"
+      },
+      {
+        "path": "/tmp/gp740-fixed-regression.8IdofWBL/full-actual/full-2/terminal.json",
+        "bytes": 20,
+        "sha256": "8f0c1c520d4343f54805dcdaa74287fb690f4d610186020a9343b1407654bdbd"
+      },
+      {
+        "path": "/tmp/gp740-fixed-regression.8IdofWBL/full-actual/full-2/result.json",
+        "bytes": 228,
+        "sha256": "532beacc190bb2a656191e03784d19f71f330657b2d5d4263bd22d162bb2aedc"
+      },
+      {
+        "path": "/tmp/gp740-fixed-regression.8IdofWBL/full-actual/full-2/full-2-reports.json",
+        "bytes": 2391073,
+        "sha256": "243e390837a7862fd7c5edad203ce9a0b7335adb7ab13db0a306fd893e952542"
+      },
+      {
+        "path": "/tmp/gp740-fixed-regression.8IdofWBL/full-actual/full-2/full-2-events.jsonl",
+        "bytes": 472608,
+        "sha256": "5a11dfcb1e43472338fc3315027addcf3865762355da0b7d770de67808935770"
+      },
+      {
+        "path": "/tmp/gp740-fixed-regression.8IdofWBL/full-actual/full-2/full-2-progress.jsonl",
+        "bytes": 1985980,
+        "sha256": "11be2021cc40e3d9f5edcc0b3cb65f91f6b332b72596d2b61bb63d32dded02bd"
+      },
+      {
+        "path": "/tmp/gp740-fixed-regression.8IdofWBL/full-actual/full-2/full-2.xml",
+        "bytes": 1249264,
+        "sha256": "d970b6eddd964e1495606288870efa5ec3ca8bb3d1b186af2ab5e6d6f96a5f7d"
+      },
+      {
+        "path": "/tmp/gp740-fixed-regression.8IdofWBL/full-actual/full-2/stdout",
+        "bytes": 429451,
+        "sha256": "5a6d0ca0a813c248d6f5174e427281b4a193fa04b3c5c051fc67dc4bbf3253d6"
+      },
+      {
+        "path": "/tmp/gp740-fixed-regression.8IdofWBL/full-actual/full-2/stderr",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "path": "/tmp/gp740-fixed-regression.8IdofWBL/full-actual/full-3/started.json",
+        "bytes": 4073,
+        "sha256": "00c7730b98f98066e748841485c3b1de2f789beb0319c97a9e05efbb0656511e"
+      },
+      {
+        "path": "/tmp/gp740-fixed-regression.8IdofWBL/full-actual/full-3/terminal.json",
+        "bytes": 20,
+        "sha256": "8f0c1c520d4343f54805dcdaa74287fb690f4d610186020a9343b1407654bdbd"
+      },
+      {
+        "path": "/tmp/gp740-fixed-regression.8IdofWBL/full-actual/full-3/result.json",
+        "bytes": 228,
+        "sha256": "2ce4fa31cc6f7c12f80348abf3aebe5e18664c683aeef42273dc7304b1c97fc5"
+      },
+      {
+        "path": "/tmp/gp740-fixed-regression.8IdofWBL/full-actual/full-3/full-3-reports.json",
+        "bytes": 2535460,
+        "sha256": "345156be832ba3116398e6a9910a8e7141d9e9abd2640abd493f7322eb92ddba"
+      },
+      {
+        "path": "/tmp/gp740-fixed-regression.8IdofWBL/full-actual/full-3/full-3-events.jsonl",
+        "bytes": 506898,
+        "sha256": "32929942b8c9ca2bb9d327407f1f01a189d6719f26b759e6863177cb454a4a6a"
+      },
+      {
+        "path": "/tmp/gp740-fixed-regression.8IdofWBL/full-actual/full-3/full-3-progress.jsonl",
+        "bytes": 2097195,
+        "sha256": "404747a88c7f2f2d82f035d4ea2a3d9d2245ec7769fce1c57b080dc90a511f72"
+      },
+      {
+        "path": "/tmp/gp740-fixed-regression.8IdofWBL/full-actual/full-3/full-3.xml",
+        "bytes": 1320066,
+        "sha256": "c781ff9af9ad3304a3a8fd4c6301005ac56eb1514b113b2ca583ffffeec324ea"
+      },
+      {
+        "path": "/tmp/gp740-fixed-regression.8IdofWBL/full-actual/full-3/stdout",
+        "bytes": 460563,
+        "sha256": "5195fe88c9514885472d914cd13a219bc98472653a3f6ea9bba6c2e5be8cbc8b"
+      },
+      {
+        "path": "/tmp/gp740-fixed-regression.8IdofWBL/full-actual/full-3/stderr",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "path": "/tmp/gp740-fixed-regression.8IdofWBL/full-actual/full-4/started.json",
+        "bytes": 4106,
+        "sha256": "cb172c524c88594232e5c2f209546f34ad3a2ab6abb2a4cb2a703e172773dc95"
+      },
+      {
+        "path": "/tmp/gp740-fixed-regression.8IdofWBL/full-actual/full-4/terminal.json",
+        "bytes": 20,
+        "sha256": "8f0c1c520d4343f54805dcdaa74287fb690f4d610186020a9343b1407654bdbd"
+      },
+      {
+        "path": "/tmp/gp740-fixed-regression.8IdofWBL/full-actual/full-4/result.json",
+        "bytes": 228,
+        "sha256": "6f55b76c9e271d17c283e97f5c456a063b256244ecf9da632842b04ef67fd00a"
+      },
+      {
+        "path": "/tmp/gp740-fixed-regression.8IdofWBL/full-actual/full-4/full-4-reports.json",
+        "bytes": 6384665,
+        "sha256": "0a62e6aec588873409184f822fb4fa9578eea8571faf6e60c2bc496d7261fcfc"
+      },
+      {
+        "path": "/tmp/gp740-fixed-regression.8IdofWBL/full-actual/full-4/full-4-events.jsonl",
+        "bytes": 1464317,
+        "sha256": "d6d3d608031df8df2279d01bccc79da08ac4b3c1cf6114f0ff9cd65f73870dd7"
+      },
+      {
+        "path": "/tmp/gp740-fixed-regression.8IdofWBL/full-actual/full-4/full-4-progress.jsonl",
+        "bytes": 4991347,
+        "sha256": "abf39b4bd884431736dac565746e3e05fdade662e0d22a9ab57a20673fc37256"
+      },
+      {
+        "path": "/tmp/gp740-fixed-regression.8IdofWBL/full-actual/full-4/full-4.xml",
+        "bytes": 3245818,
+        "sha256": "fb4e49dada0d168bfb21a71010c478d51bdac8397f211dda0cef757ca27e7d3a"
+      },
+      {
+        "path": "/tmp/gp740-fixed-regression.8IdofWBL/full-actual/full-4/stdout",
+        "bytes": 1416466,
+        "sha256": "7f850097e88a4ab4149cd794a0fbaf9a53293074430989542e450bcfad27e1ee"
+      },
+      {
+        "path": "/tmp/gp740-fixed-regression.8IdofWBL/full-actual/full-4/stderr",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "path": "/tmp/gp740-fixed-regression.8IdofWBL/full-actual/full-5/started.json",
+        "bytes": 4260,
+        "sha256": "57a9c3dffcefba0ba940c43a9b8972291fd28b2132c5b1f6f55d0eb264c1ae4f"
+      },
+      {
+        "path": "/tmp/gp740-fixed-regression.8IdofWBL/full-actual/full-5/terminal.json",
+        "bytes": 20,
+        "sha256": "8f0c1c520d4343f54805dcdaa74287fb690f4d610186020a9343b1407654bdbd"
+      },
+      {
+        "path": "/tmp/gp740-fixed-regression.8IdofWBL/full-actual/full-5/result.json",
+        "bytes": 228,
+        "sha256": "459c9e08b3dbe35f7a38652c2fdf8a55c23444d6d49ec3ac753afb5d8c8791de"
+      },
+      {
+        "path": "/tmp/gp740-fixed-regression.8IdofWBL/full-actual/full-5/full-5-reports.json",
+        "bytes": 2151665,
+        "sha256": "a83dcaba4e625e046d0e31f3de5441148d47c33ecf80f718008c283508c666fc"
+      },
+      {
+        "path": "/tmp/gp740-fixed-regression.8IdofWBL/full-actual/full-5/full-5-events.jsonl",
+        "bytes": 404080,
+        "sha256": "d4b051164b8015ecfbcc168490233b92bc4a191ba0bfe25a6d33ebff82e7eb25"
+      },
+      {
+        "path": "/tmp/gp740-fixed-regression.8IdofWBL/full-actual/full-5/full-5-progress.jsonl",
+        "bytes": 1819572,
+        "sha256": "12824dd6f1d9e922b2b0c2a8ec3525ca12ac028997c43a804cee6608076c3a59"
+      },
+      {
+        "path": "/tmp/gp740-fixed-regression.8IdofWBL/full-actual/full-5/full-5.xml",
+        "bytes": 1134539,
+        "sha256": "f4b90bffa8eb4d1a44c8d82b67d6d7de4bf5a411201b0ac565c1173497b987c7"
+      },
+      {
+        "path": "/tmp/gp740-fixed-regression.8IdofWBL/full-actual/full-5/stdout",
+        "bytes": 355466,
+        "sha256": "0d7472e95f29f8d3e29e26386edec9cb0499418914b47c54ace7c8850bf57269"
+      },
+      {
+        "path": "/tmp/gp740-fixed-regression.8IdofWBL/full-actual/full-5/stderr",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "path": "/tmp/gp740-fixed-regression.8IdofWBL/full-actual/full-6/started.json",
+        "bytes": 4194,
+        "sha256": "003d0257d267d8364a2eb35607d598eeca2c61ece57f48387fa17d7a0592fca7"
+      },
+      {
+        "path": "/tmp/gp740-fixed-regression.8IdofWBL/full-actual/full-6/terminal.json",
+        "bytes": 20,
+        "sha256": "8f0c1c520d4343f54805dcdaa74287fb690f4d610186020a9343b1407654bdbd"
+      },
+      {
+        "path": "/tmp/gp740-fixed-regression.8IdofWBL/full-actual/full-6/result.json",
+        "bytes": 228,
+        "sha256": "02a8ae0872f483a0e36243db5ff1f813b5ab9868b5597b3e37243983402d96d0"
+      },
+      {
+        "path": "/tmp/gp740-fixed-regression.8IdofWBL/full-actual/full-6/full-6-reports.json",
+        "bytes": 7683527,
+        "sha256": "4a519d8030ff8db2f998c3612a8f1934ca560844c36050e2da6a10b0e5cd6559"
+      },
+      {
+        "path": "/tmp/gp740-fixed-regression.8IdofWBL/full-actual/full-6/full-6-events.jsonl",
+        "bytes": 1786964,
+        "sha256": "28464919458458262e65a399f1f730c7da631bbbabecb9e116bc52b4a984872b"
+      },
+      {
+        "path": "/tmp/gp740-fixed-regression.8IdofWBL/full-actual/full-6/full-6-progress.jsonl",
+        "bytes": 5968758,
+        "sha256": "aa4ca4733b8d40bb2b01d2c1233fbd171f4753f7a35000bc04c62ef7eae7f018"
+      },
+      {
+        "path": "/tmp/gp740-fixed-regression.8IdofWBL/full-actual/full-6/full-6.xml",
+        "bytes": 3896513,
+        "sha256": "8ef253f6a0133947bf1b029aeb9ead7bae2f4ec40988202e94f1445826beb0a5"
+      },
+      {
+        "path": "/tmp/gp740-fixed-regression.8IdofWBL/full-actual/full-6/stdout",
+        "bytes": 1738148,
+        "sha256": "b0c63d6bb909c1e7918c831d862d40b53ca25426f1d421ce3e4bf6786ad17f25"
+      },
+      {
+        "path": "/tmp/gp740-fixed-regression.8IdofWBL/full-actual/full-6/stderr",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "path": "/tmp/gp740-fixed-regression.8IdofWBL/full-actual/full-7/started.json",
+        "bytes": 4135,
+        "sha256": "ec326ee93e5726c5518a5fc7b859a2ddd9f0dc4cebec90f9b55ebcbb31860a12"
+      },
+      {
+        "path": "/tmp/gp740-fixed-regression.8IdofWBL/full-actual/full-7/terminal.json",
+        "bytes": 20,
+        "sha256": "8f0c1c520d4343f54805dcdaa74287fb690f4d610186020a9343b1407654bdbd"
+      },
+      {
+        "path": "/tmp/gp740-fixed-regression.8IdofWBL/full-actual/full-7/result.json",
+        "bytes": 228,
+        "sha256": "60119fe13ea5226c64bc09cbaa20619a6b5ef7956dedc4c26d48a7e171088604"
+      },
+      {
+        "path": "/tmp/gp740-fixed-regression.8IdofWBL/full-actual/full-7/full-7-reports.json",
+        "bytes": 69780375,
+        "sha256": "d8e7e6b6241089c32ead9ebe8462856a8cc9ce6e1dea88dedcb943dd0d46a828"
+      },
+      {
+        "path": "/tmp/gp740-fixed-regression.8IdofWBL/full-actual/full-7/full-7-events.jsonl",
+        "bytes": 17296721,
+        "sha256": "c3646899bacb7e755cb7cee020fb23509652f0f1aa2c63dd1e72828553aa503e"
+      },
+      {
+        "path": "/tmp/gp740-fixed-regression.8IdofWBL/full-actual/full-7/full-7-progress.jsonl",
+        "bytes": 52563337,
+        "sha256": "d2692e4d6cda145cb5e4e0e9f48861aa4d2c88c96f11e13601f86b0710cecc50"
+      },
+      {
+        "path": "/tmp/gp740-fixed-regression.8IdofWBL/full-actual/full-7/full-7.xml",
+        "bytes": 34949550,
+        "sha256": "7b839ba070d3118eaacbef27078090aa38635fc8a41d38d53fef3589f4553a1a"
+      },
+      {
+        "path": "/tmp/gp740-fixed-regression.8IdofWBL/full-actual/full-7/stdout",
+        "bytes": 17242764,
+        "sha256": "ea52b2cfbf0d15461d9591d76acd3d561b657353ea0a6594d2d3c58ef1652813"
+      },
+      {
+        "path": "/tmp/gp740-fixed-regression.8IdofWBL/full-actual/full-7/stderr",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "path": "/tmp/gp740-fixed-regression.8IdofWBL/full-actual/full-8/started.json",
+        "bytes": 4344,
+        "sha256": "da1b409af5f55386616c7aed360c206f81b9b4b2cf77ae96e66fea3c7391297b"
+      },
+      {
+        "path": "/tmp/gp740-fixed-regression.8IdofWBL/full-actual/full-8/terminal.json",
+        "bytes": 20,
+        "sha256": "8f0c1c520d4343f54805dcdaa74287fb690f4d610186020a9343b1407654bdbd"
+      },
+      {
+        "path": "/tmp/gp740-fixed-regression.8IdofWBL/full-actual/full-8/result.json",
+        "bytes": 228,
+        "sha256": "9262d9d1fdac81c787e749318d981b8e8d348058bb79f3143834fdd024253787"
+      },
+      {
+        "path": "/tmp/gp740-fixed-regression.8IdofWBL/full-actual/full-8/full-8-reports.json",
+        "bytes": 2474670,
+        "sha256": "7c4367ae00a7e11765d6bbf2675e0b5745b618ad51adaa490b88610013b18870"
+      },
+      {
+        "path": "/tmp/gp740-fixed-regression.8IdofWBL/full-actual/full-8/full-8-events.jsonl",
+        "bytes": 495528,
+        "sha256": "19804270dd41a820a45a594b2ee2e846bac5edf7c2fea48368522b028470566b"
+      },
+      {
+        "path": "/tmp/gp740-fixed-regression.8IdofWBL/full-actual/full-8/full-8-progress.jsonl",
+        "bytes": 2045669,
+        "sha256": "6ce4af4b9b8317ff4a75fefb11957b25cffc4f27eeb6d52e008b045e612a77a5"
+      },
+      {
+        "path": "/tmp/gp740-fixed-regression.8IdofWBL/full-actual/full-8/full-8.xml",
+        "bytes": 1289412,
+        "sha256": "22f9d2d35982cf2798dc1ec4c4035fba914955a8054eac38f774c2ece33a52f5"
+      },
+      {
+        "path": "/tmp/gp740-fixed-regression.8IdofWBL/full-actual/full-8/stdout",
+        "bytes": 451052,
+        "sha256": "d036c8fd7ae269b6ab830ac106dc243c127a47f6482f91ddaf0d2a1b24329f9c"
+      },
+      {
+        "path": "/tmp/gp740-fixed-regression.8IdofWBL/full-actual/full-8/stderr",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "path": "/tmp/gp740-fixed-regression.8IdofWBL/full-actual/source-before.json",
+        "bytes": 212192,
+        "sha256": "626802f6faab1f61a7ff7cd38671118a5e1266e1d61a4db5fd3c7fac4785948c"
+      },
+      {
+        "path": "/tmp/gp740-fixed-regression.8IdofWBL/full-actual/source-after.json",
+        "bytes": 212192,
+        "sha256": "626802f6faab1f61a7ff7cd38671118a5e1266e1d61a4db5fd3c7fac4785948c"
+      },
+      {
+        "path": "/tmp/gp740-fixed-regression.8IdofWBL/full-actual/context.json",
+        "bytes": 437,
+        "sha256": "e3c63c1efba86fb3102f4c66ff82cc25561c106b51f9bf436fa2ec1c4d14ef5f"
+      },
+      {
+        "path": "/tmp/gp740-fixed-regression.8IdofWBL/full-actual/collection-nodeids.json",
+        "bytes": 23743442,
+        "sha256": "e0c72eaa8e0e306a6e3d19d51f4fb8c87e2d7f9ec98e7c5850242a409cfab6ef"
+      },
+      {
+        "path": "/tmp/gp740-fixed-regression.8IdofWBL/full-actual/shards.json",
+        "bytes": 32644,
+        "sha256": "baa4aa9dbd974125587d6f8e228df9a733845f1a7459b4019a89130642883e78"
+      },
+      {
+        "path": "/tmp/gp740-fixed-regression.8IdofWBL/full-actual/result.json",
+        "bytes": 2658,
+        "sha256": "916e7ca7f80b6dc2032783697c76a0d23430eac7b6153d77d5b9e0341d6fd2c0"
+      },
+      {
+        "path": "/tmp/gp740-fixed-regression.8IdofWBL/full-actual/collection/started.json",
+        "bytes": 192,
+        "sha256": "634d631ca760cac46308206aabff70058a0040801eee6e0036012f571871235e"
+      },
+      {
+        "path": "/tmp/gp740-fixed-regression.8IdofWBL/full-actual/collection/terminal.json",
+        "bytes": 20,
+        "sha256": "8f0c1c520d4343f54805dcdaa74287fb690f4d610186020a9343b1407654bdbd"
+      },
+      {
+        "path": "/tmp/gp740-fixed-regression.8IdofWBL/full-actual/collection/stdout",
+        "bytes": 23634738,
+        "sha256": "454afaec617b01bb6812bba8337d2eaa1d6669484bc0b925723dbff9ebe42836"
+      },
+      {
+        "path": "/tmp/gp740-fixed-regression.8IdofWBL/full-actual/collection/stderr",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "path": "/tmp/gp740-fixed-regression.8IdofWBL/run-full.py",
+        "bytes": 10042,
+        "sha256": "6deffd681fd474791cea54727bc2c2e1a09179d8df0d45101d91794675614fc5"
+      },
+      {
+        "path": "/tmp/gp743-current-full-audit.VtXzznWP/cohort_core.py",
+        "bytes": 3859,
+        "sha256": "a84156a33049331f357e39627a684d29b076860d24565bd74e13844e07af0ebb"
+      },
+      {
+        "path": "/tmp/gp743-current-full-audit.VtXzznWP/controls.py",
+        "bytes": 4657,
+        "sha256": "1ffedb558dfa44a6614652769ec00288c21a4f6b9eed9bb249053e40243cb418"
+      },
+      {
+        "path": "/tmp/gp743-current-full-audit.VtXzznWP/controls-result.json",
+        "bytes": 17505,
+        "sha256": "54b3164aca9edbfbb2fed2bd54e0a544b38e07ff9aa1da4af8b2fca44b34b771"
+      },
+      {
+        "path": "/tmp/gp743-current-full-audit.VtXzznWP/audit-current.py",
+        "bytes": 6824,
+        "sha256": "8ee04e5e330a00c019207878a54b367fe91b390e096068c170d1ffe6ec2e36ae"
+      },
+      {
+        "path": "/tmp/gp743-current-full-audit.VtXzznWP/session-observed-terminal.json",
+        "bytes": 289,
+        "sha256": "108cd7c9fc0e1d7b5326df5c029266c1b92b5146d15c27f0e33d3a05b1246bac"
+      },
+      {
+        "path": "/tmp/gp702-telemetry.YTZf0vqy/gp702_fixed_report.py",
+        "bytes": 2668,
+        "sha256": "7044868d3f9668408c41787c26eb229da3f7d2bda4c0eb02d669f8fbbd1c92a0"
+      },
+      {
+        "path": "/tmp/gp701.DH6lcq9W/final/identity.py",
+        "bytes": 699,
+        "sha256": "e3f332fbfe8c8b5dd86c40eb5635c92cca5f082809dbb38a0d566c03473e5044"
+      },
+      {
+        "path": "/tmp/gp701.DH6lcq9W/uuid-id-audit-result.json",
+        "bytes": 12933,
+        "sha256": "283ef9d89547ed6723d9704d82716941ff0ed3ab2fd45624e2ddad9ec3a1a82f"
+      }
+    ]
+  },
+  "actual_test_terminal": {
+    "tool_session": 10037,
+    "actual_exit": 0,
+    "chunk_id": "d1d86c",
+    "observation": "Actual write_stdin returned exit_code 0 after full-6 exit 0 and coordinator totals 21544 collected/called/closed/passed, zero failures/errors/skipped. Not inferred from a progress file or timeout."
+  },
+  "actual_audit_terminal": {
+    "tool_session": 72478,
+    "actual_exit": 0,
+    "chunk_id": "1e7cf5",
+    "pre_execution_hash_verification_chunk": "f51f40",
+    "pre_execution_references_verified": 90,
+    "scope": "Independent current full reconciliation, not actual GPU/P1/P2/P3 acceptance."
+  },
+  "private_references": [
+    {
+      "path": "/tmp/gp740-fixed-regression.8IdofWBL/full-actual/full-1/started.json",
+      "bytes": 4266,
+      "sha256": "e0d4cee4300e2efc1600ff01ae4ca97a6c703131544b0afd9263537426b8d0d7"
+    },
+    {
+      "path": "/tmp/gp740-fixed-regression.8IdofWBL/full-actual/full-1/terminal.json",
+      "bytes": 20,
+      "sha256": "8f0c1c520d4343f54805dcdaa74287fb690f4d610186020a9343b1407654bdbd"
+    },
+    {
+      "path": "/tmp/gp740-fixed-regression.8IdofWBL/full-actual/full-1/result.json",
+      "bytes": 228,
+      "sha256": "62c8eac913b2d39247fe0e78f258f1cdca6cfac7085d57e8fb71478750a8d6ff"
+    },
+    {
+      "path": "/tmp/gp740-fixed-regression.8IdofWBL/full-actual/full-1/full-1-reports.json",
+      "bytes": 8049376,
+      "sha256": "862da71353ce7ece74e0b0dfbe0990e872b99b53f9c0e956206b605e9663d6b1"
+    },
+    {
+      "path": "/tmp/gp740-fixed-regression.8IdofWBL/full-actual/full-1/full-1-events.jsonl",
+      "bytes": 1898012,
+      "sha256": "0a47ae413c96531d49a453aa011d84afcc07f84cf2869c5f2811f9f9e6f9f280"
+    },
+    {
+      "path": "/tmp/gp740-fixed-regression.8IdofWBL/full-actual/full-1/full-1-progress.jsonl",
+      "bytes": 6213081,
+      "sha256": "bb3a441e36aa1fba1f075f7a36b04462d5fd99c1ca79523c9c60d415f5428d1d"
+    },
+    {
+      "path": "/tmp/gp740-fixed-regression.8IdofWBL/full-actual/full-1/full-1.xml",
+      "bytes": 4070581,
+      "sha256": "43979592066b2e0dd09fdef1f84514b96dbbfe57ec7cf4b40c854611dc6c79ed"
+    },
+    {
+      "path": "/tmp/gp740-fixed-regression.8IdofWBL/full-actual/full-1/stdout",
+      "bytes": 1855951,
+      "sha256": "b1affb1d34f7ac90419a7ecefb96a85d9f99c78c042e3fb9abdcabd1ab38d8b7"
+    },
+    {
+      "path": "/tmp/gp740-fixed-regression.8IdofWBL/full-actual/full-1/stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/tmp/gp740-fixed-regression.8IdofWBL/full-actual/full-2/started.json",
+      "bytes": 4253,
+      "sha256": "9b2ea161b4dbdd4a401ca5a59eefee17b65186781dd26a278deabd2958700fa3"
+    },
+    {
+      "path": "/tmp/gp740-fixed-regression.8IdofWBL/full-actual/full-2/terminal.json",
+      "bytes": 20,
+      "sha256": "8f0c1c520d4343f54805dcdaa74287fb690f4d610186020a9343b1407654bdbd"
+    },
+    {
+      "path": "/tmp/gp740-fixed-regression.8IdofWBL/full-actual/full-2/result.json",
+      "bytes": 228,
+      "sha256": "532beacc190bb2a656191e03784d19f71f330657b2d5d4263bd22d162bb2aedc"
+    },
+    {
+      "path": "/tmp/gp740-fixed-regression.8IdofWBL/full-actual/full-2/full-2-reports.json",
+      "bytes": 2391073,
+      "sha256": "243e390837a7862fd7c5edad203ce9a0b7335adb7ab13db0a306fd893e952542"
+    },
+    {
+      "path": "/tmp/gp740-fixed-regression.8IdofWBL/full-actual/full-2/full-2-events.jsonl",
+      "bytes": 472608,
+      "sha256": "5a11dfcb1e43472338fc3315027addcf3865762355da0b7d770de67808935770"
+    },
+    {
+      "path": "/tmp/gp740-fixed-regression.8IdofWBL/full-actual/full-2/full-2-progress.jsonl",
+      "bytes": 1985980,
+      "sha256": "11be2021cc40e3d9f5edcc0b3cb65f91f6b332b72596d2b61bb63d32dded02bd"
+    },
+    {
+      "path": "/tmp/gp740-fixed-regression.8IdofWBL/full-actual/full-2/full-2.xml",
+      "bytes": 1249264,
+      "sha256": "d970b6eddd964e1495606288870efa5ec3ca8bb3d1b186af2ab5e6d6f96a5f7d"
+    },
+    {
+      "path": "/tmp/gp740-fixed-regression.8IdofWBL/full-actual/full-2/stdout",
+      "bytes": 429451,
+      "sha256": "5a6d0ca0a813c248d6f5174e427281b4a193fa04b3c5c051fc67dc4bbf3253d6"
+    },
+    {
+      "path": "/tmp/gp740-fixed-regression.8IdofWBL/full-actual/full-2/stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/tmp/gp740-fixed-regression.8IdofWBL/full-actual/full-3/started.json",
+      "bytes": 4073,
+      "sha256": "00c7730b98f98066e748841485c3b1de2f789beb0319c97a9e05efbb0656511e"
+    },
+    {
+      "path": "/tmp/gp740-fixed-regression.8IdofWBL/full-actual/full-3/terminal.json",
+      "bytes": 20,
+      "sha256": "8f0c1c520d4343f54805dcdaa74287fb690f4d610186020a9343b1407654bdbd"
+    },
+    {
+      "path": "/tmp/gp740-fixed-regression.8IdofWBL/full-actual/full-3/result.json",
+      "bytes": 228,
+      "sha256": "2ce4fa31cc6f7c12f80348abf3aebe5e18664c683aeef42273dc7304b1c97fc5"
+    },
+    {
+      "path": "/tmp/gp740-fixed-regression.8IdofWBL/full-actual/full-3/full-3-reports.json",
+      "bytes": 2535460,
+      "sha256": "345156be832ba3116398e6a9910a8e7141d9e9abd2640abd493f7322eb92ddba"
+    },
+    {
+      "path": "/tmp/gp740-fixed-regression.8IdofWBL/full-actual/full-3/full-3-events.jsonl",
+      "bytes": 506898,
+      "sha256": "32929942b8c9ca2bb9d327407f1f01a189d6719f26b759e6863177cb454a4a6a"
+    },
+    {
+      "path": "/tmp/gp740-fixed-regression.8IdofWBL/full-actual/full-3/full-3-progress.jsonl",
+      "bytes": 2097195,
+      "sha256": "404747a88c7f2f2d82f035d4ea2a3d9d2245ec7769fce1c57b080dc90a511f72"
+    },
+    {
+      "path": "/tmp/gp740-fixed-regression.8IdofWBL/full-actual/full-3/full-3.xml",
+      "bytes": 1320066,
+      "sha256": "c781ff9af9ad3304a3a8fd4c6301005ac56eb1514b113b2ca583ffffeec324ea"
+    },
+    {
+      "path": "/tmp/gp740-fixed-regression.8IdofWBL/full-actual/full-3/stdout",
+      "bytes": 460563,
+      "sha256": "5195fe88c9514885472d914cd13a219bc98472653a3f6ea9bba6c2e5be8cbc8b"
+    },
+    {
+      "path": "/tmp/gp740-fixed-regression.8IdofWBL/full-actual/full-3/stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/tmp/gp740-fixed-regression.8IdofWBL/full-actual/full-4/started.json",
+      "bytes": 4106,
+      "sha256": "cb172c524c88594232e5c2f209546f34ad3a2ab6abb2a4cb2a703e172773dc95"
+    },
+    {
+      "path": "/tmp/gp740-fixed-regression.8IdofWBL/full-actual/full-4/terminal.json",
+      "bytes": 20,
+      "sha256": "8f0c1c520d4343f54805dcdaa74287fb690f4d610186020a9343b1407654bdbd"
+    },
+    {
+      "path": "/tmp/gp740-fixed-regression.8IdofWBL/full-actual/full-4/result.json",
+      "bytes": 228,
+      "sha256": "6f55b76c9e271d17c283e97f5c456a063b256244ecf9da632842b04ef67fd00a"
+    },
+    {
+      "path": "/tmp/gp740-fixed-regression.8IdofWBL/full-actual/full-4/full-4-reports.json",
+      "bytes": 6384665,
+      "sha256": "0a62e6aec588873409184f822fb4fa9578eea8571faf6e60c2bc496d7261fcfc"
+    },
+    {
+      "path": "/tmp/gp740-fixed-regression.8IdofWBL/full-actual/full-4/full-4-events.jsonl",
+      "bytes": 1464317,
+      "sha256": "d6d3d608031df8df2279d01bccc79da08ac4b3c1cf6114f0ff9cd65f73870dd7"
+    },
+    {
+      "path": "/tmp/gp740-fixed-regression.8IdofWBL/full-actual/full-4/full-4-progress.jsonl",
+      "bytes": 4991347,
+      "sha256": "abf39b4bd884431736dac565746e3e05fdade662e0d22a9ab57a20673fc37256"
+    },
+    {
+      "path": "/tmp/gp740-fixed-regression.8IdofWBL/full-actual/full-4/full-4.xml",
+      "bytes": 3245818,
+      "sha256": "fb4e49dada0d168bfb21a71010c478d51bdac8397f211dda0cef757ca27e7d3a"
+    },
+    {
+      "path": "/tmp/gp740-fixed-regression.8IdofWBL/full-actual/full-4/stdout",
+      "bytes": 1416466,
+      "sha256": "7f850097e88a4ab4149cd794a0fbaf9a53293074430989542e450bcfad27e1ee"
+    },
+    {
+      "path": "/tmp/gp740-fixed-regression.8IdofWBL/full-actual/full-4/stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/tmp/gp740-fixed-regression.8IdofWBL/full-actual/full-5/started.json",
+      "bytes": 4260,
+      "sha256": "57a9c3dffcefba0ba940c43a9b8972291fd28b2132c5b1f6f55d0eb264c1ae4f"
+    },
+    {
+      "path": "/tmp/gp740-fixed-regression.8IdofWBL/full-actual/full-5/terminal.json",
+      "bytes": 20,
+      "sha256": "8f0c1c520d4343f54805dcdaa74287fb690f4d610186020a9343b1407654bdbd"
+    },
+    {
+      "path": "/tmp/gp740-fixed-regression.8IdofWBL/full-actual/full-5/result.json",
+      "bytes": 228,
+      "sha256": "459c9e08b3dbe35f7a38652c2fdf8a55c23444d6d49ec3ac753afb5d8c8791de"
+    },
+    {
+      "path": "/tmp/gp740-fixed-regression.8IdofWBL/full-actual/full-5/full-5-reports.json",
+      "bytes": 2151665,
+      "sha256": "a83dcaba4e625e046d0e31f3de5441148d47c33ecf80f718008c283508c666fc"
+    },
+    {
+      "path": "/tmp/gp740-fixed-regression.8IdofWBL/full-actual/full-5/full-5-events.jsonl",
+      "bytes": 404080,
+      "sha256": "d4b051164b8015ecfbcc168490233b92bc4a191ba0bfe25a6d33ebff82e7eb25"
+    },
+    {
+      "path": "/tmp/gp740-fixed-regression.8IdofWBL/full-actual/full-5/full-5-progress.jsonl",
+      "bytes": 1819572,
+      "sha256": "12824dd6f1d9e922b2b0c2a8ec3525ca12ac028997c43a804cee6608076c3a59"
+    },
+    {
+      "path": "/tmp/gp740-fixed-regression.8IdofWBL/full-actual/full-5/full-5.xml",
+      "bytes": 1134539,
+      "sha256": "f4b90bffa8eb4d1a44c8d82b67d6d7de4bf5a411201b0ac565c1173497b987c7"
+    },
+    {
+      "path": "/tmp/gp740-fixed-regression.8IdofWBL/full-actual/full-5/stdout",
+      "bytes": 355466,
+      "sha256": "0d7472e95f29f8d3e29e26386edec9cb0499418914b47c54ace7c8850bf57269"
+    },
+    {
+      "path": "/tmp/gp740-fixed-regression.8IdofWBL/full-actual/full-5/stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/tmp/gp740-fixed-regression.8IdofWBL/full-actual/full-6/started.json",
+      "bytes": 4194,
+      "sha256": "003d0257d267d8364a2eb35607d598eeca2c61ece57f48387fa17d7a0592fca7"
+    },
+    {
+      "path": "/tmp/gp740-fixed-regression.8IdofWBL/full-actual/full-6/terminal.json",
+      "bytes": 20,
+      "sha256": "8f0c1c520d4343f54805dcdaa74287fb690f4d610186020a9343b1407654bdbd"
+    },
+    {
+      "path": "/tmp/gp740-fixed-regression.8IdofWBL/full-actual/full-6/result.json",
+      "bytes": 228,
+      "sha256": "02a8ae0872f483a0e36243db5ff1f813b5ab9868b5597b3e37243983402d96d0"
+    },
+    {
+      "path": "/tmp/gp740-fixed-regression.8IdofWBL/full-actual/full-6/full-6-reports.json",
+      "bytes": 7683527,
+      "sha256": "4a519d8030ff8db2f998c3612a8f1934ca560844c36050e2da6a10b0e5cd6559"
+    },
+    {
+      "path": "/tmp/gp740-fixed-regression.8IdofWBL/full-actual/full-6/full-6-events.jsonl",
+      "bytes": 1786964,
+      "sha256": "28464919458458262e65a399f1f730c7da631bbbabecb9e116bc52b4a984872b"
+    },
+    {
+      "path": "/tmp/gp740-fixed-regression.8IdofWBL/full-actual/full-6/full-6-progress.jsonl",
+      "bytes": 5968758,
+      "sha256": "aa4ca4733b8d40bb2b01d2c1233fbd171f4753f7a35000bc04c62ef7eae7f018"
+    },
+    {
+      "path": "/tmp/gp740-fixed-regression.8IdofWBL/full-actual/full-6/full-6.xml",
+      "bytes": 3896513,
+      "sha256": "8ef253f6a0133947bf1b029aeb9ead7bae2f4ec40988202e94f1445826beb0a5"
+    },
+    {
+      "path": "/tmp/gp740-fixed-regression.8IdofWBL/full-actual/full-6/stdout",
+      "bytes": 1738148,
+      "sha256": "b0c63d6bb909c1e7918c831d862d40b53ca25426f1d421ce3e4bf6786ad17f25"
+    },
+    {
+      "path": "/tmp/gp740-fixed-regression.8IdofWBL/full-actual/full-6/stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/tmp/gp740-fixed-regression.8IdofWBL/full-actual/full-7/started.json",
+      "bytes": 4135,
+      "sha256": "ec326ee93e5726c5518a5fc7b859a2ddd9f0dc4cebec90f9b55ebcbb31860a12"
+    },
+    {
+      "path": "/tmp/gp740-fixed-regression.8IdofWBL/full-actual/full-7/terminal.json",
+      "bytes": 20,
+      "sha256": "8f0c1c520d4343f54805dcdaa74287fb690f4d610186020a9343b1407654bdbd"
+    },
+    {
+      "path": "/tmp/gp740-fixed-regression.8IdofWBL/full-actual/full-7/result.json",
+      "bytes": 228,
+      "sha256": "60119fe13ea5226c64bc09cbaa20619a6b5ef7956dedc4c26d48a7e171088604"
+    },
+    {
+      "path": "/tmp/gp740-fixed-regression.8IdofWBL/full-actual/full-7/full-7-reports.json",
+      "bytes": 69780375,
+      "sha256": "d8e7e6b6241089c32ead9ebe8462856a8cc9ce6e1dea88dedcb943dd0d46a828"
+    },
+    {
+      "path": "/tmp/gp740-fixed-regression.8IdofWBL/full-actual/full-7/full-7-events.jsonl",
+      "bytes": 17296721,
+      "sha256": "c3646899bacb7e755cb7cee020fb23509652f0f1aa2c63dd1e72828553aa503e"
+    },
+    {
+      "path": "/tmp/gp740-fixed-regression.8IdofWBL/full-actual/full-7/full-7-progress.jsonl",
+      "bytes": 52563337,
+      "sha256": "d2692e4d6cda145cb5e4e0e9f48861aa4d2c88c96f11e13601f86b0710cecc50"
+    },
+    {
+      "path": "/tmp/gp740-fixed-regression.8IdofWBL/full-actual/full-7/full-7.xml",
+      "bytes": 34949550,
+      "sha256": "7b839ba070d3118eaacbef27078090aa38635fc8a41d38d53fef3589f4553a1a"
+    },
+    {
+      "path": "/tmp/gp740-fixed-regression.8IdofWBL/full-actual/full-7/stdout",
+      "bytes": 17242764,
+      "sha256": "ea52b2cfbf0d15461d9591d76acd3d561b657353ea0a6594d2d3c58ef1652813"
+    },
+    {
+      "path": "/tmp/gp740-fixed-regression.8IdofWBL/full-actual/full-7/stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/tmp/gp740-fixed-regression.8IdofWBL/full-actual/full-8/started.json",
+      "bytes": 4344,
+      "sha256": "da1b409af5f55386616c7aed360c206f81b9b4b2cf77ae96e66fea3c7391297b"
+    },
+    {
+      "path": "/tmp/gp740-fixed-regression.8IdofWBL/full-actual/full-8/terminal.json",
+      "bytes": 20,
+      "sha256": "8f0c1c520d4343f54805dcdaa74287fb690f4d610186020a9343b1407654bdbd"
+    },
+    {
+      "path": "/tmp/gp740-fixed-regression.8IdofWBL/full-actual/full-8/result.json",
+      "bytes": 228,
+      "sha256": "9262d9d1fdac81c787e749318d981b8e8d348058bb79f3143834fdd024253787"
+    },
+    {
+      "path": "/tmp/gp740-fixed-regression.8IdofWBL/full-actual/full-8/full-8-reports.json",
+      "bytes": 2474670,
+      "sha256": "7c4367ae00a7e11765d6bbf2675e0b5745b618ad51adaa490b88610013b18870"
+    },
+    {
+      "path": "/tmp/gp740-fixed-regression.8IdofWBL/full-actual/full-8/full-8-events.jsonl",
+      "bytes": 495528,
+      "sha256": "19804270dd41a820a45a594b2ee2e846bac5edf7c2fea48368522b028470566b"
+    },
+    {
+      "path": "/tmp/gp740-fixed-regression.8IdofWBL/full-actual/full-8/full-8-progress.jsonl",
+      "bytes": 2045669,
+      "sha256": "6ce4af4b9b8317ff4a75fefb11957b25cffc4f27eeb6d52e008b045e612a77a5"
+    },
+    {
+      "path": "/tmp/gp740-fixed-regression.8IdofWBL/full-actual/full-8/full-8.xml",
+      "bytes": 1289412,
+      "sha256": "22f9d2d35982cf2798dc1ec4c4035fba914955a8054eac38f774c2ece33a52f5"
+    },
+    {
+      "path": "/tmp/gp740-fixed-regression.8IdofWBL/full-actual/full-8/stdout",
+      "bytes": 451052,
+      "sha256": "d036c8fd7ae269b6ab830ac106dc243c127a47f6482f91ddaf0d2a1b24329f9c"
+    },
+    {
+      "path": "/tmp/gp740-fixed-regression.8IdofWBL/full-actual/full-8/stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/tmp/gp740-fixed-regression.8IdofWBL/full-actual/source-before.json",
+      "bytes": 212192,
+      "sha256": "626802f6faab1f61a7ff7cd38671118a5e1266e1d61a4db5fd3c7fac4785948c"
+    },
+    {
+      "path": "/tmp/gp740-fixed-regression.8IdofWBL/full-actual/source-after.json",
+      "bytes": 212192,
+      "sha256": "626802f6faab1f61a7ff7cd38671118a5e1266e1d61a4db5fd3c7fac4785948c"
+    },
+    {
+      "path": "/tmp/gp740-fixed-regression.8IdofWBL/full-actual/context.json",
+      "bytes": 437,
+      "sha256": "e3c63c1efba86fb3102f4c66ff82cc25561c106b51f9bf436fa2ec1c4d14ef5f"
+    },
+    {
+      "path": "/tmp/gp740-fixed-regression.8IdofWBL/full-actual/collection-nodeids.json",
+      "bytes": 23743442,
+      "sha256": "e0c72eaa8e0e306a6e3d19d51f4fb8c87e2d7f9ec98e7c5850242a409cfab6ef"
+    },
+    {
+      "path": "/tmp/gp740-fixed-regression.8IdofWBL/full-actual/shards.json",
+      "bytes": 32644,
+      "sha256": "baa4aa9dbd974125587d6f8e228df9a733845f1a7459b4019a89130642883e78"
+    },
+    {
+      "path": "/tmp/gp740-fixed-regression.8IdofWBL/full-actual/result.json",
+      "bytes": 2658,
+      "sha256": "916e7ca7f80b6dc2032783697c76a0d23430eac7b6153d77d5b9e0341d6fd2c0"
+    },
+    {
+      "path": "/tmp/gp740-fixed-regression.8IdofWBL/full-actual/collection/started.json",
+      "bytes": 192,
+      "sha256": "634d631ca760cac46308206aabff70058a0040801eee6e0036012f571871235e"
+    },
+    {
+      "path": "/tmp/gp740-fixed-regression.8IdofWBL/full-actual/collection/terminal.json",
+      "bytes": 20,
+      "sha256": "8f0c1c520d4343f54805dcdaa74287fb690f4d610186020a9343b1407654bdbd"
+    },
+    {
+      "path": "/tmp/gp740-fixed-regression.8IdofWBL/full-actual/collection/stdout",
+      "bytes": 23634738,
+      "sha256": "454afaec617b01bb6812bba8337d2eaa1d6669484bc0b925723dbff9ebe42836"
+    },
+    {
+      "path": "/tmp/gp740-fixed-regression.8IdofWBL/full-actual/collection/stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/tmp/gp740-fixed-regression.8IdofWBL/run-full.py",
+      "bytes": 10042,
+      "sha256": "6deffd681fd474791cea54727bc2c2e1a09179d8df0d45101d91794675614fc5"
+    },
+    {
+      "path": "/tmp/gp743-current-full-audit.VtXzznWP/cohort_core.py",
+      "bytes": 3859,
+      "sha256": "a84156a33049331f357e39627a684d29b076860d24565bd74e13844e07af0ebb"
+    },
+    {
+      "path": "/tmp/gp743-current-full-audit.VtXzznWP/controls.py",
+      "bytes": 4657,
+      "sha256": "1ffedb558dfa44a6614652769ec00288c21a4f6b9eed9bb249053e40243cb418"
+    },
+    {
+      "path": "/tmp/gp743-current-full-audit.VtXzznWP/controls-result.json",
+      "bytes": 17505,
+      "sha256": "54b3164aca9edbfbb2fed2bd54e0a544b38e07ff9aa1da4af8b2fca44b34b771"
+    },
+    {
+      "path": "/tmp/gp743-current-full-audit.VtXzznWP/audit-current.py",
+      "bytes": 6824,
+      "sha256": "8ee04e5e330a00c019207878a54b367fe91b390e096068c170d1ffe6ec2e36ae"
+    },
+    {
+      "path": "/tmp/gp743-current-full-audit.VtXzznWP/session-observed-terminal.json",
+      "bytes": 289,
+      "sha256": "108cd7c9fc0e1d7b5326df5c029266c1b92b5146d15c27f0e33d3a05b1246bac"
+    },
+    {
+      "path": "/tmp/gp702-telemetry.YTZf0vqy/gp702_fixed_report.py",
+      "bytes": 2668,
+      "sha256": "7044868d3f9668408c41787c26eb229da3f7d2bda4c0eb02d669f8fbbd1c92a0"
+    },
+    {
+      "path": "/tmp/gp701.DH6lcq9W/final/identity.py",
+      "bytes": 699,
+      "sha256": "e3f332fbfe8c8b5dd86c40eb5635c92cca5f082809dbb38a0d566c03473e5044"
+    },
+    {
+      "path": "/tmp/gp701.DH6lcq9W/uuid-id-audit-result.json",
+      "bytes": 12933,
+      "sha256": "283ef9d89547ed6723d9704d82716941ff0ed3ab2fd45624e2ddad9ec3a1a82f"
+    },
+    {
+      "path": "/tmp/gp729-qualified-inventory.lKflCfPy/full-actual/collection-nodeids.json",
+      "bytes": 23741147,
+      "sha256": "a57e60ad5fa90f3f959153afa557435237345cf5c79babefe5cafb27da874772"
+    },
+    {
+      "path": "/tmp/gp729-qualified-inventory.lKflCfPy/full-actual/full-1/full-1-events.jsonl",
+      "bytes": 1898012,
+      "sha256": "77286a955eeb522065440094146f13cd8c89a8de78bb97b54081c649c30afe76"
+    },
+    {
+      "path": "/tmp/gp729-qualified-inventory.lKflCfPy/full-actual/full-1/full-1-progress.jsonl",
+      "bytes": 6213167,
+      "sha256": "18a5dd25ee94298c4175e4f758f5bf1d03e4ce197c7be3188dba155a4e4b17df"
+    },
+    {
+      "path": "/tmp/gp729-qualified-inventory.lKflCfPy/full-actual/full-1/full-1-reports.json",
+      "bytes": 8049462,
+      "sha256": "915d28cbe772ac9fc6b81d43422f2a4af56107fd6e74a11f45521cf8b86d1766"
+    },
+    {
+      "path": "/tmp/gp729-qualified-inventory.lKflCfPy/full-actual/full-1/full-1.xml",
+      "bytes": 4070581,
+      "sha256": "53436ffc62c63aed4e7d2271a3614da0a8d049a61f48751dad06e762c7213c3c"
+    },
+    {
+      "path": "/tmp/gp729-qualified-inventory.lKflCfPy/full-actual/full-1/result.json",
+      "bytes": 228,
+      "sha256": "62c8eac913b2d39247fe0e78f258f1cdca6cfac7085d57e8fb71478750a8d6ff"
+    },
+    {
+      "path": "/tmp/gp729-qualified-inventory.lKflCfPy/full-actual/full-1/started.json",
+      "bytes": 4270,
+      "sha256": "b95b08af0bf4ef1e2efaaf764a8a3f0632fcf4616fae74615fd4aeff8b58ee01"
+    },
+    {
+      "path": "/tmp/gp729-qualified-inventory.lKflCfPy/full-actual/full-1/stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/tmp/gp729-qualified-inventory.lKflCfPy/full-actual/full-1/stdout",
+      "bytes": 4142,
+      "sha256": "64f5aacec3bd554fde06c9c5cfef20582cf26a48820d3472e25907f11c26f201"
+    },
+    {
+      "path": "/tmp/gp729-qualified-inventory.lKflCfPy/full-actual/full-1/terminal.json",
+      "bytes": 20,
+      "sha256": "8f0c1c520d4343f54805dcdaa74287fb690f4d610186020a9343b1407654bdbd"
+    },
+    {
+      "path": "/tmp/gp729-qualified-inventory.lKflCfPy/full-actual/full-2/full-2-events.jsonl",
+      "bytes": 472608,
+      "sha256": "9d6185748b482704dbf4feb132f1d0ee44e38a5a95cf1f48de4126f4a0d44025"
+    },
+    {
+      "path": "/tmp/gp729-qualified-inventory.lKflCfPy/full-actual/full-2/full-2-progress.jsonl",
+      "bytes": 1985919,
+      "sha256": "6c2a141b5e8192e15ed9bc31143d2b456cbf915ce004c96e8c8e2eb17da8f7ce"
+    },
+    {
+      "path": "/tmp/gp729-qualified-inventory.lKflCfPy/full-actual/full-2/full-2-reports.json",
+      "bytes": 2391012,
+      "sha256": "1baa476d7e913123e782567bb7b0f827877e9a10543655ea877032eae885ddc7"
+    },
+    {
+      "path": "/tmp/gp729-qualified-inventory.lKflCfPy/full-actual/full-2/full-2.xml",
+      "bytes": 1249262,
+      "sha256": "e7aaa73526c3731d3bf512a0249d4ce81b643309fae43590b6566c59b8c87ded"
+    },
+    {
+      "path": "/tmp/gp729-qualified-inventory.lKflCfPy/full-actual/full-2/result.json",
+      "bytes": 228,
+      "sha256": "532beacc190bb2a656191e03784d19f71f330657b2d5d4263bd22d162bb2aedc"
+    },
+    {
+      "path": "/tmp/gp729-qualified-inventory.lKflCfPy/full-actual/full-2/started.json",
+      "bytes": 4257,
+      "sha256": "83cdb630e1b04396bd505c20a3ceb5e1bf98feb07e7a4888a31bef9a88b3bede"
+    },
+    {
+      "path": "/tmp/gp729-qualified-inventory.lKflCfPy/full-actual/full-2/stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/tmp/gp729-qualified-inventory.lKflCfPy/full-actual/full-2/stdout",
+      "bytes": 4654,
+      "sha256": "bba8cdf9237d0c188feb310fc0fe6e0d87f8a9d3c7b2eb1124310cdabf18660e"
+    },
+    {
+      "path": "/tmp/gp729-qualified-inventory.lKflCfPy/full-actual/full-2/terminal.json",
+      "bytes": 20,
+      "sha256": "8f0c1c520d4343f54805dcdaa74287fb690f4d610186020a9343b1407654bdbd"
+    },
+    {
+      "path": "/tmp/gp729-qualified-inventory.lKflCfPy/full-actual/full-3/full-3-events.jsonl",
+      "bytes": 506898,
+      "sha256": "32929942b8c9ca2bb9d327407f1f01a189d6719f26b759e6863177cb454a4a6a"
+    },
+    {
+      "path": "/tmp/gp729-qualified-inventory.lKflCfPy/full-actual/full-3/full-3-progress.jsonl",
+      "bytes": 2097247,
+      "sha256": "1c9420c3d3401ed9534f8bdf716bd1fe4019e07ec7c73870e2d4e75794a4fc35"
+    },
+    {
+      "path": "/tmp/gp729-qualified-inventory.lKflCfPy/full-actual/full-3/full-3-reports.json",
+      "bytes": 2535512,
+      "sha256": "5cbec621848f387d5ba983a902cc78f03cf5801f18d51c1ee24ebdea52e5da5f"
+    },
+    {
+      "path": "/tmp/gp729-qualified-inventory.lKflCfPy/full-actual/full-3/full-3.xml",
+      "bytes": 1320064,
+      "sha256": "f48db91d58fae4fc352c321680dfaafa62da02de33695b81fc0741b405989ba7"
+    },
+    {
+      "path": "/tmp/gp729-qualified-inventory.lKflCfPy/full-actual/full-3/result.json",
+      "bytes": 228,
+      "sha256": "2ce4fa31cc6f7c12f80348abf3aebe5e18664c683aeef42273dc7304b1c97fc5"
+    },
+    {
+      "path": "/tmp/gp729-qualified-inventory.lKflCfPy/full-actual/full-3/started.json",
+      "bytes": 4077,
+      "sha256": "e28a485af01aa3dedda7e84430e02479db2b7cd11ef11201a7527581b080c166"
+    },
+    {
+      "path": "/tmp/gp729-qualified-inventory.lKflCfPy/full-actual/full-3/stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/tmp/gp729-qualified-inventory.lKflCfPy/full-actual/full-3/stdout",
+      "bytes": 3873,
+      "sha256": "e4db32af32651ad1f5a55e4948c6ade3d86fa1c4de0810dcf8df49694813576e"
+    },
+    {
+      "path": "/tmp/gp729-qualified-inventory.lKflCfPy/full-actual/full-3/terminal.json",
+      "bytes": 20,
+      "sha256": "8f0c1c520d4343f54805dcdaa74287fb690f4d610186020a9343b1407654bdbd"
+    },
+    {
+      "path": "/tmp/gp729-qualified-inventory.lKflCfPy/full-actual/full-4/full-4-events.jsonl",
+      "bytes": 1462837,
+      "sha256": "fc5d5839157aa46274be1a5e1671ec5453e0fef198ccab760d11a3ac58594d94"
+    },
+    {
+      "path": "/tmp/gp729-qualified-inventory.lKflCfPy/full-actual/full-4/full-4-progress.jsonl",
+      "bytes": 4984862,
+      "sha256": "7c1acad872b4ad0ad96af8e54757720bb575858ee3fc81f033f8d99bf1e49b13"
+    },
+    {
+      "path": "/tmp/gp729-qualified-inventory.lKflCfPy/full-actual/full-4/full-4-reports.json",
+      "bytes": 6376960,
+      "sha256": "a27a077fdb773e57f61672de93939b65f0b89fc078b194fd1c7c2a9423b42f13"
+    },
+    {
+      "path": "/tmp/gp729-qualified-inventory.lKflCfPy/full-actual/full-4/full-4.xml",
+      "bytes": 3241649,
+      "sha256": "1c8d1735d5e9e8e632f8e0b33a9ca4e92eb69cb0bcfd1a908ffb12ae7a30ee75"
+    },
+    {
+      "path": "/tmp/gp729-qualified-inventory.lKflCfPy/full-actual/full-4/result.json",
+      "bytes": 228,
+      "sha256": "b688dab69f57ad93b6eec7a7bc8d308d2e2712a7a93e451fad873d21a6d0d862"
+    },
+    {
+      "path": "/tmp/gp729-qualified-inventory.lKflCfPy/full-actual/full-4/started.json",
+      "bytes": 4110,
+      "sha256": "68fc8884497b3628f2e663983e284ebb3a49351d1662656636cf46972d4d589a"
+    },
+    {
+      "path": "/tmp/gp729-qualified-inventory.lKflCfPy/full-actual/full-4/stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/tmp/gp729-qualified-inventory.lKflCfPy/full-actual/full-4/stdout",
+      "bytes": 4271,
+      "sha256": "1fbc49f324ac4e02e14468acae31c05e4b05a0acdfccbffd67312ddade6a3d7e"
+    },
+    {
+      "path": "/tmp/gp729-qualified-inventory.lKflCfPy/full-actual/full-4/terminal.json",
+      "bytes": 20,
+      "sha256": "8f0c1c520d4343f54805dcdaa74287fb690f4d610186020a9343b1407654bdbd"
+    },
+    {
+      "path": "/tmp/gp729-qualified-inventory.lKflCfPy/full-actual/full-5/full-5-events.jsonl",
+      "bytes": 404080,
+      "sha256": "db47cc1d45d4e91494e062b41389b235297b7496d68693c0322641c8e7bfe200"
+    },
+    {
+      "path": "/tmp/gp729-qualified-inventory.lKflCfPy/full-actual/full-5/full-5-progress.jsonl",
+      "bytes": 1819598,
+      "sha256": "3be1e95a18ee892137d1486543c7d33b50eb39127c62ae7d7a223fac3c3c6a0d"
+    },
+    {
+      "path": "/tmp/gp729-qualified-inventory.lKflCfPy/full-actual/full-5/full-5-reports.json",
+      "bytes": 2151691,
+      "sha256": "5e6bc0035ac62e1a7ac00dd52ad6ae563f74c863d336d8d06d58172954d72f63"
+    },
+    {
+      "path": "/tmp/gp729-qualified-inventory.lKflCfPy/full-actual/full-5/full-5.xml",
+      "bytes": 1134534,
+      "sha256": "dc08a967b67c9629f0303905ae5e222c4d5837a5ecde7f210feb9a9883de751e"
+    },
+    {
+      "path": "/tmp/gp729-qualified-inventory.lKflCfPy/full-actual/full-5/result.json",
+      "bytes": 228,
+      "sha256": "459c9e08b3dbe35f7a38652c2fdf8a55c23444d6d49ec3ac753afb5d8c8791de"
+    },
+    {
+      "path": "/tmp/gp729-qualified-inventory.lKflCfPy/full-actual/full-5/started.json",
+      "bytes": 4264,
+      "sha256": "7cce7196c8373a12c9cbf2af3acbfbcf913717f31857f1f49f7602254ee9b622"
+    },
+    {
+      "path": "/tmp/gp729-qualified-inventory.lKflCfPy/full-actual/full-5/stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/tmp/gp729-qualified-inventory.lKflCfPy/full-actual/full-5/stdout",
+      "bytes": 4033,
+      "sha256": "71af3dbe17a6a1ee840ba7d52175d06bca4b2327d7aff3d46fa9d522d3a6a076"
+    },
+    {
+      "path": "/tmp/gp729-qualified-inventory.lKflCfPy/full-actual/full-5/terminal.json",
+      "bytes": 20,
+      "sha256": "8f0c1c520d4343f54805dcdaa74287fb690f4d610186020a9343b1407654bdbd"
+    },
+    {
+      "path": "/tmp/gp729-qualified-inventory.lKflCfPy/full-actual/full-6/full-6-events.jsonl",
+      "bytes": 1786964,
+      "sha256": "28464919458458262e65a399f1f730c7da631bbbabecb9e116bc52b4a984872b"
+    },
+    {
+      "path": "/tmp/gp729-qualified-inventory.lKflCfPy/full-actual/full-6/full-6-progress.jsonl",
+      "bytes": 5968766,
+      "sha256": "c352035cdfca2a1ad8f75af4c530db51c5f0e29d559ba81f7bd28b717fc86420"
+    },
+    {
+      "path": "/tmp/gp729-qualified-inventory.lKflCfPy/full-actual/full-6/full-6-reports.json",
+      "bytes": 7683535,
+      "sha256": "e023cd108a810a84cc412a53877f8598f2bba61c64bc5491556e0c56d8468465"
+    },
+    {
+      "path": "/tmp/gp729-qualified-inventory.lKflCfPy/full-actual/full-6/full-6.xml",
+      "bytes": 3896501,
+      "sha256": "80add9bd26df2e0d8776d98f457ca0a71c70861fbd16d6549d3d42c342af5ff1"
+    },
+    {
+      "path": "/tmp/gp729-qualified-inventory.lKflCfPy/full-actual/full-6/result.json",
+      "bytes": 228,
+      "sha256": "02a8ae0872f483a0e36243db5ff1f813b5ab9868b5597b3e37243983402d96d0"
+    },
+    {
+      "path": "/tmp/gp729-qualified-inventory.lKflCfPy/full-actual/full-6/started.json",
+      "bytes": 4198,
+      "sha256": "36b8e45eb859e36cdd01b27ecba0b265abfc02e5fc968b0c637b4e2a05da7dba"
+    },
+    {
+      "path": "/tmp/gp729-qualified-inventory.lKflCfPy/full-actual/full-6/stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/tmp/gp729-qualified-inventory.lKflCfPy/full-actual/full-6/stdout",
+      "bytes": 4033,
+      "sha256": "8bda4dec2651b8e72a27a4929b0535cc10ddd675e0d629dbda59291a360b535f"
+    },
+    {
+      "path": "/tmp/gp729-qualified-inventory.lKflCfPy/full-actual/full-6/terminal.json",
+      "bytes": 20,
+      "sha256": "8f0c1c520d4343f54805dcdaa74287fb690f4d610186020a9343b1407654bdbd"
+    },
+    {
+      "path": "/tmp/gp729-qualified-inventory.lKflCfPy/full-actual/full-7/full-7-events.jsonl",
+      "bytes": 17295393,
+      "sha256": "b1105b5b0c3a7b0f9300661133bde3a74108f6e8ea8996aa06cc49ae9862ecd8"
+    },
+    {
+      "path": "/tmp/gp729-qualified-inventory.lKflCfPy/full-actual/full-7/full-7-exceptions.jsonl",
+      "bytes": 4545,
+      "sha256": "c6098711fb91854e2d66c5ecea67c39c7440d8b71d930ef19dd08f932b386594"
+    },
+    {
+      "path": "/tmp/gp729-qualified-inventory.lKflCfPy/full-actual/full-7/full-7-progress.jsonl",
+      "bytes": 52557422,
+      "sha256": "c74d7c87d87703f967b0e2d74a6681cb5a2edf1d0e7991a440eb9e9ae6671f8d"
+    },
+    {
+      "path": "/tmp/gp729-qualified-inventory.lKflCfPy/full-actual/full-7/full-7-reports.json",
+      "bytes": 69777910,
+      "sha256": "20be8b19b4a85123177f21b75f73a59255bff8a50ceff4392a868fd64d384cf7"
+    },
+    {
+      "path": "/tmp/gp729-qualified-inventory.lKflCfPy/full-actual/full-7/full-7.xml",
+      "bytes": 34947803,
+      "sha256": "3b5a18a72afc4bc6fb273307d1e8e8bb35bbb9c1d2beef0f6c1882f675804b70"
+    },
+    {
+      "path": "/tmp/gp729-qualified-inventory.lKflCfPy/full-actual/full-7/result.json",
+      "bytes": 1210,
+      "sha256": "2c9809267d1d1c2cd835e2c0fbfeda282baba116a80133dc67abdabf8824629c"
+    },
+    {
+      "path": "/tmp/gp729-qualified-inventory.lKflCfPy/full-actual/full-7/started.json",
+      "bytes": 4086,
+      "sha256": "02895baea481adb351a6c5cbcba1cf326453644af651667780a8b3d9ed25b718"
+    },
+    {
+      "path": "/tmp/gp729-qualified-inventory.lKflCfPy/full-actual/full-7/stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/tmp/gp729-qualified-inventory.lKflCfPy/full-actual/full-7/stdout",
+      "bytes": 6649,
+      "sha256": "b54d090d8176bbaa6349090619f3d781df6029a6878d1d5efd2033437ba71250"
+    },
+    {
+      "path": "/tmp/gp729-qualified-inventory.lKflCfPy/full-actual/full-7/terminal.json",
+      "bytes": 20,
+      "sha256": "953b9538e7e86b5237db3d2db46f7166ba7d2bfa599b53461f6440175b7783a1"
+    },
+    {
+      "path": "/tmp/gp729-qualified-inventory.lKflCfPy/full-actual/full-8/full-8-events.jsonl",
+      "bytes": 495528,
+      "sha256": "19804270dd41a820a45a594b2ee2e846bac5edf7c2fea48368522b028470566b"
+    },
+    {
+      "path": "/tmp/gp729-qualified-inventory.lKflCfPy/full-actual/full-8/full-8-progress.jsonl",
+      "bytes": 2045575,
+      "sha256": "9ec66812959c6962f586b81770a1795b73e70d3a0b992e4e2dd4c1878f9b0bf8"
+    },
+    {
+      "path": "/tmp/gp729-qualified-inventory.lKflCfPy/full-actual/full-8/full-8-reports.json",
+      "bytes": 2474576,
+      "sha256": "69cd20293e9096a41eb2a2b7d99058d2ca67ae09ea01a53cc5629aa8b12fad1c"
+    },
+    {
+      "path": "/tmp/gp729-qualified-inventory.lKflCfPy/full-actual/full-8/full-8.xml",
+      "bytes": 1289409,
+      "sha256": "a848eeec158b11f9f3e6317b5f815e8605c057e1c58baac4e2eb9ee7ea89bbad"
+    },
+    {
+      "path": "/tmp/gp729-qualified-inventory.lKflCfPy/full-actual/full-8/result.json",
+      "bytes": 228,
+      "sha256": "9262d9d1fdac81c787e749318d981b8e8d348058bb79f3143834fdd024253787"
+    },
+    {
+      "path": "/tmp/gp729-qualified-inventory.lKflCfPy/full-actual/full-8/started.json",
+      "bytes": 4348,
+      "sha256": "4150da05540f6ca4588ebc9bbe8a313c905f05f224c14b463bc54a1e70447901"
+    },
+    {
+      "path": "/tmp/gp729-qualified-inventory.lKflCfPy/full-actual/full-8/stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/tmp/gp729-qualified-inventory.lKflCfPy/full-actual/full-8/stdout",
+      "bytes": 4118,
+      "sha256": "1d0a75e85960363559e9ceda5a2ab54f2122f0bdc8c4162e19cc5a56a36e94f4"
+    },
+    {
+      "path": "/tmp/gp729-qualified-inventory.lKflCfPy/full-actual/full-8/terminal.json",
+      "bytes": 20,
+      "sha256": "8f0c1c520d4343f54805dcdaa74287fb690f4d610186020a9343b1407654bdbd"
+    },
+    {
+      "path": "/tmp/gp729-qualified-inventory.lKflCfPy/full-actual/result.json",
+      "bytes": 3757,
+      "sha256": "fd5f6f7a8f7bc50bea8335dabca3562e9fe549b84a0b9de775992cd4a3f8c4ba"
+    },
+    {
+      "path": "/tmp/gp729-qualified-inventory.lKflCfPy/full-actual/shards.json",
+      "bytes": 32458,
+      "sha256": "58c4a79f1def7cb88e352ba01e24ed3a0286e3c71ce091865fcd44a9bcb568b0"
+    },
+    {
+      "path": "/tmp/gp736-full-closure.zkhQ7a7y/final-audit.json",
+      "bytes": 20757,
+      "sha256": "b383b190145fcd1423aeb56eff67ec268867a18fa44f1564a5386978e3870875"
+    },
+    {
+      "path": "/tmp/gp743-current-full-audit.VtXzznWP/negative-premature.py",
+      "bytes": 1513,
+      "sha256": "baa59d34cfbc292bace14dd6d41f0b8ec3226489ee5090be6170397668b2ae87"
+    },
+    {
+      "path": "/tmp/gp743-current-full-audit.VtXzznWP/premature-control-result.json",
+      "bytes": 343,
+      "sha256": "23d7ffae8aa6e178099670e02c89441445f4ddea937bcd213959b527077178db"
+    },
+    {
+      "path": "/tmp/gp743-current-full-audit.VtXzznWP/premature-control.stderr",
+      "bytes": 908,
+      "sha256": "7af045cfc792785ca06dc2319f380d1508b9ccd752d454a3b916346bf24f2900"
+    },
+    {
+      "path": "/tmp/gp743-current-full-audit.VtXzznWP/premature-control.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/tmp/gp743-current-full-audit.VtXzznWP/prepare-review.py",
+      "bytes": 3026,
+      "sha256": "636ecca17fff0e675bf1a17eab0e5db2a199ccbba2937d049402495d9b7217b1"
+    },
+    {
+      "path": "/tmp/gp743-current-full-audit.VtXzznWP/final-audit.json",
+      "bytes": 21541,
+      "sha256": "c25eeb02c5359d29ec991ac3df46f5806e025e1560ea895c3688467313c91376"
+    },
+    {
+      "path": "/tmp/gp743-current-full-audit.VtXzznWP/audit-observed-terminal.json",
+      "bytes": 259,
+      "sha256": "b003e4651c496a5a1a584636719a64fc838aec6f4a53a19c158273548a7c4bf8"
+    },
+    {
+      "path": "/tmp/gp743-current-full-audit.VtXzznWP/preparation-review.json",
+      "bytes": 2273,
+      "sha256": "f68052e213ac9e27477ff421517ca9e65a48c8a08549ea44bfa35552bd69ec9e"
+    },
+    {
+      "path": "/tmp/gp744-full-closure.9S3fjZbH/publish.py",
+      "bytes": 2687,
+      "sha256": "62ea475c6574b011a5115d94bf44a1e6e93cb07730ab5eba07f61120e775aa8d"
+    }
+  ],
+  "audit_controls": {
+    "original8_shards_reconciled": true,
+    "original_failure_retained": true,
+    "RAM_corruptions_rejected": 8,
+    "premature_missing_receipt_denied": true
+  },
+  "original_source_cohort": {
+    "collected": 21525,
+    "passed": 21524,
+    "failures": 1,
+    "actual_exit": 1
+  },
+  "prior_or_related_passes_added": 0,
+  "new_test_invocations": 0,
+  "source_production_TEST_changes": 0,
+  "actual_cluster_GPU_DB35_or_settlement_changes": 0,
+  "current_full_acceptance": true,
+  "actual_P1_P2_P3_acceptance": false,
+  "first_release_complete": false
+}

@@ -4,6 +4,10 @@
 
 ## v0.734 현재
 
+[최신 전수 종료·독립 감사·잔여](docs/design/current-full-closure-v0734.md): source c74f51a·1714 고정10037의682파일 **21544수집/실행/정리/통과·실패/오류/skip0·actual exit0**, 8worker 모두0·감사72478 exit0이다. 원문/순서/JUnit/source 전후SHA를 대조했고 원래 실패·관련353·MODEL22 합산0이다. 종료된 전수 재실행/재poll0·문서만 검토/통합하며 같은 source의 최신 LOCAL 설치물은 재빌드하지 않는다. 실제P1 GPU/LWS/독립 적격 증거/기존 중앙 비영 정산·다중노드→동일 설치P2→고정P3/RC가 남으며 첫 배포판 미완료다.
+
+## v0.734 이력 — 설치물 준비·전수 실행 중
+
 [최신 소스 설치물·시험·다음 필수 작업](docs/design/reopen-fixed-offline-inputs-v0734.md): c74f51a의 wheel7/native6/캡슐2·새 LOCAL CPU732-reopen을 빌드/독립 검증했다. payload756/import39/CLI27/의존31·기존11이미지/캡슐4 보존·실제 host/cluster/GPU·정산 변경0이다. main443d691을 고정한 **682파일21544 전수10037은 실행 중**이며 봉인 부분95는 최종 통과가 아니다. 관련353통과와 원래21525의21524통과/실패1·exit1은 별도 보존한다. 이번 기록은 별도 branch에만 검토/커밋·main reader 종료 전 통합0이다. P1 실제 사용자GPU/LWS·적격 독립 증거/기존 중앙 비영 정산·지원 다중노드→동일 설치P2→고정P3/RC가 남으며 첫 배포판 미완료다.
 
 ## v0.733 이력

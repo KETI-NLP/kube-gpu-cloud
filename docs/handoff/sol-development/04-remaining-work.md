@@ -1,6 +1,12 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
-## v0.734 현재 — 새 payload 설치물 준비 완료·동일 최신 전수 대기
+## v0.734 현재 — 최신 전수 통과·다음 P1-O3/R2 실제 적격화
+
+[최종 결과·근거·잔여](../../design/current-full-closure-v0734.md). 같은10037은682파일21544수집/call/teardown/통과·실패/오류/skip0·actual exit0, 8worker 모두0으로 종료됐다. 독립 감사72478 exit0의 raw/순서/phase/JUnit/source1714 전후 대조 완료다. 이전 source21524통과/실패1·관련353·MODEL22 합산0·종료된 handle 재poll/재실행0이다.
+
+전수 대기는 해소됐다. 기록 검토·커밋·정상 통합 뒤 **P1-O3/R2**의 지원 범위 공식 완료 출처/동일 실행 귀속 적격화와 실제 사용자GPU/LWS·원래 source/S1·독립 전체 allocation/end/fence/FD-VMA·기존 중앙 비영 정산·지원 다중노드가 다음이다. 이어 동일 설치P2 사용자 여정·복구→고정P3/RC다. 로컬 통과를 실제 GPU/정산으로 승격하지 않으며 새 권한·notrace 우회·완료한 V6/OS 반복0, Unknown180/source196/oldGap 보존·첫 배포판 미완료다. 아래 전수 대기·부분 수치는 당시 이력이다.
+
+## v0.734 이력 — 새 payload 설치물 준비 완료·동일 최신 전수 대기
 
 **추가 P1-O3/R2 판정:** [GSP 완료 출처 검증](../../design/gsp-completion-source-cases.md). 원문5helper/1macro MODEL22통과는 transport/firmware 오류와 no-RPC0·RPC 실패 뒤 destructor·child 오류를 잃는 상위 drain0을 구별했다. 실제 Spark 읽기3회와 양성14/공개 symbol7 대조에서 정확 후보7개는 기존 notrace 적격성을 통과하지 못했다. 새 hook·capability·OS/driver 변경0이며 이 후보 부착/보호 우회는 다음 작업이 아니다. 현재 지원 범위의 다른 공식 완료 출처와 같은 실행 귀속을 확정해야 하고 적격 증거 없는 예약/source 반복0다. CI10037의 새 봉인 부분795실행/종료/call통과·관측 실패0는 최종 전수 통과가 아니다. 같은 실제 사용자GPU/LWS·독립 전체 증거/기존 중앙 비영 정산·지원 다중노드→동일 설치P2→고정P3/RC를 유지한다.
 

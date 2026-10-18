@@ -1,6 +1,12 @@
 # 05 — 개발·시험·빌드·증거 기록 실행 안내
 
-## v0.734 현재 — 최신 재열기 보정 설치물·전수 단회 실행
+## v0.734 현재 — 최신 전수 종료·독립 감사 완료
+
+[실제 결과·감사·수용 경계](../../design/current-full-closure-v0734.md). 기존10037 실제 exit0/chunk d1d86c·8worker 모두0·21544수집/call/teardown/통과·실패/오류/skip0다. `/tmp/gp743-current-full-audit.VtXzznWP/session-observed-terminal.json`은 실제 tool 종료 뒤에만 생성했다. 준비 자료/기존90참조 해시 대조 뒤 `audit-current.py`를 한 번 실행했고72478 actual exit0/chunk1e7cf5·`final-audit.json`으로 raw/순서/phase/report/JUnit/source1714 전후·동결45를 대조했다. controls의 원래 실패1·RAM 변조8거절·premature 거절은 현재 통과에 합산하지 않는다.
+
+**완료 writer/handle 재실행 금지:** 10037/57080 재poll·`audit-current.py`/controls/negative-preflight/과거 publish·review writer 재실행0이다. 이 결과를 partial snapshot으로 되돌리거나 같은 source 전수를 새로 실행하지 않는다. 문서 검토·정상 통합 후 같은 c74 설치물과 실제 P1 적격화/사용자GPU/LWS/기존 중앙 비영 정산·다중노드→동일 설치P2→고정P3/RC로 진행한다. DB35/실제 cluster·GPU·정산 변경0·첫 배포판 미완료다. 아래 실행 중 표시는 당시 이력이다.
+
+## v0.734 이력 — 최신 재열기 보정 설치물·전수 단회 실행
 
 **추가 GSP 검증 절차:** [원문/실패/실제 범위](../../design/gsp-completion-source-cases.md). `/tmp/gp742-gsp-completion.hvMzy5wX`의 최초 prepare53399 exit1은 MODEL NV_MIN/원문 unused parameter 진단을 보존했다. adapter 보정만 한 prepare-v2 69958 exit0·같은 ASan/UBSan/LSan의 run f07f18 actual exit0/22MODEL통과다. 실제 읽기78951/93815/96430 exit0에서 기존 helper/node/boot/module·양성14와 kernel notrace 설정을 확인했다. 첫 audit370b92의 macro를 ELF 함수로 본 가정 실패를 보존하고 generated header/실제 rpcRecvPoll_IMPL 대조 뒤 audit-v2 9655 exit0다. 부착/권한/host/GPU/DB 변경0이며 이22를 pytest에 합산하지 않는다. current-full299f80 exit0의 봉인795call/종료/call통과·관측 실패0는 진행 prefix뿐이다. 동일10037/main443d691 고정·최종8exit/raw/JUnit/source 대조가 남고 완료 writer/이전57080 재실행0다.
 

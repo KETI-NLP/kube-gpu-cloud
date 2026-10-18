@@ -1,4 +1,12 @@
-# v0.734 현재 — 최신 설치물 LOCAL 검증 완료·고정 전수 실행 중
+# v0.734 현재 — 최신 고정 전수21544통과·실제P1 수용 잔여
+
+[종료 결과·독립 감사·다음 작업](current-full-closure-v0734.md), [봉인 원문](../evidence/current-full-closure-v0734-2026-10-19.json). main443d691/source c74f51a·1714개 고정 전수10037은 **682파일21544수집/call/teardown/통과·실패/오류/skip0·actual exit0**, 8worker 모두0으로 종료됐다. 독립 감사72478 exit0으로 raw/순서/phase/JUnit/source 전후SHA를 대조했다. 원래21524통과/실패1·exit1과 관련353·MODEL22는 별도 보존·합산0이다. 종료된10037/57080 재poll·전수 재시작0이다.
+
+reader 고정 조건은 해소됐고 기록은 문서만 검토·커밋·정상 통합한다. 같은 source의 최신 LOCAL 설치물은 재빌드하지 않는다. 실제 cluster/GPU/DB35/정산 변경0·제품718/Unknown180/source196/oldGap 보존·첫 배포판 미완료다.
+
+다음은 **P1-O3/R2**의 공식 관측 가능한 GSP/공유·위임·지연 완료와 동일 실행 귀속 적격화→같은 사용자GPU/LWS·원래 source/S1·독립 전체 allocation/end/fence/FD-VMA·기존 중앙 비영 정산·지원 다중노드→동일 설치P2→고정P3/RC다. 현재 notrace 후보 부착/보호 우회·완료한 V6 전달/4hook/owner-loss·OS 작업을 반복하지 않는다. 아래 부분 전수·대기 표시는 당시 이력이며 이 최종 결과로 갱신된다.
+
+# v0.734 이력 — 최신 설치물 LOCAL 검증 완료·고정 전수 실행 중
 
 **추가 P1 완료 출처 대조:** [GSP 원문 MODEL·현재 notrace](gsp-completion-source-cases.md), [봉인 원문](../evidence/gsp-completion-source-cases-2026-10-19.json). exact580 helper5/macro1의 수정 없는 CPU MODEL22실행/22통과·sanitizer 유지와 실제 읽기3회/기존V6 양성14를 대조했다. 공개 모듈에 있는 정확7함수는 현재 notrace 보호 조건에 해당해 새 hook 후보에서 제외했다. 새 BPF/권한/host/GPU/DB/정산0·새 physical backend 미수용이다. 단순 추가 권한이나 free/drain0으로 해결하지 않는다. 같은10037의 새 봉인 부분795call/종료/call통과·관측 실패0는 최종21544통과가 아니다. 다음은 같은 전수 최종감사와 현재 지원 인터페이스의 실행 귀속/완료 출처 적격화이며 보호 우회·Unknown/source 우회·완료된 V6 반복0이다.
 
