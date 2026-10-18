@@ -1,6 +1,12 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
-## v0.724 현재 — 같은 공식 설치물의 실제 검증으로 승인 대기 해소
+## v0.726 현재 — 권한을 늘리지 않고 기존 helper의 전체 복구 경로 검증
+
+[실제 근거·다음 단계](installed-v6-owner-loss-acceptance-v0726.md). 일반 Pod의 V6 exporter 신원 검사가 CAP_SYSLOG 부재로 거절되는 실행 환경 차이를 읽기 대조했다. 권한/커널 설정을 완화하거나 실패 actor를 재시작하지 않고, 이미 승인된 기존 helper에서 별도 원래 전체42hook/128pin owner-loss·keyless 같은 receipt 복구·자기 import 해제 연결/private free·명시적 retire/정리를 실제 수용했다. 이 경로를 일반 Pod나 공식 사용자 S1 수용으로 대체하지 않는다. 초기 harness/기본값 처리 실패도 보존·통과 가산0이며 새 product/TEST·pytest0·기존 source1713/동결45/중앙 회계/Unknown180 불변이다.
+
+다음은 공식 prospective source/key/epoch/S1와 독립 whole inventory/allocation/end/fence/FD-VMA·실제 사용자GPU/LWS→기존 중앙 비영 정산·지원 다중노드→동일 설치P2→고정 범위P3/RC다. helper 진단의 균형 counter로 물리 반환을 추정하거나 정상 결과를 얻기 위한 OS/설치/전수/owner-loss 반복·새 권한 자동 추가·Unknown 소급 해제를 하지 않는다.
+
+## v0.724 이력 — 같은 공식 설치물의 실제 검증으로 승인 대기 해소
 
 [실제 근거·다음 단계](arm-v6-export-private-acceptance-v0724.md). 명시적 사용자가 승인한 동일 ARM capsule/새 prefix 설치·추가4hook을 현재 환경/권한 재검사 뒤 단회 실행했다. 실제 설치39 SHA·기존21prefix/196source·자기 duplicate-held/마지막 참조의 exporter-private free-return1·miss/error0·자기17FD 정리·임시2객체 원래 UID 정리/부재·제품718/사용자TLS/Unknown180/예약/Credit 보존을 확인했다. 새 production/TEST·pytest0·이전 전수21512 합산0이다. 자가stat28.32% 증가는 숨기지 않으며 전체 성능/물리 반환 수용으로 표시하지 않는다.
 

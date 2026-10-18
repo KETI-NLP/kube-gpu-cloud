@@ -1,6 +1,12 @@
 # 05 — 개발·시험·빌드·증거 기록 실행 안내
 
-## v0.724 현재 — 실제 ARM 설치·exporter4hook의 단회 검증
+## v0.726 현재 — 전체 V6의 실제 owner 종료·읽기 복구·정리
+
+[실제 절차·초기 실패·경계](../../design/installed-v6-owner-loss-acceptance-v0726.md). 현재 검사78360/실제 전체74024/최종정리25501/API32980·독립 감사 actual exit0이다. 설치39 SHA/원래 mount·44map/42program/42link/128pin·owner exit0/pidfd·같은 keyless receipt 복구·자기 import-held→exporter close/importer-held→모든 자기 참조 close·해제 연결1/private free-return1·miss/error0·128핀 planned retire/256이름 부재·임시 Pod/정책 원래 UID 정리·제품718/Unknown180 보존을 대조했다. 원래 종료 handle/O_EXCL writer를 재poll/재실행하지 않는다.
+
+초기 readonly tuple 비교/증거명 충돌·일반 Pod actor 거절·삭제 전 cleanup의 기본값 누락 중단은 실패로 보존한다. 일반 Pod는 CAP_SYSLOG=false/kptr_restrict1·ops 거절, 기존 helper는 CAP_SYSLOG=true·동일 검사 통과다. 새권한/sysctl0·실패 actor 재시작0이며 helper의 별도 operator 검증 성공을 일반 Pod나 실제 사용자 S1 수용으로 소급하지 않는다. 진단의 helper 구성요소5개/42hook·별도 actor의 자기153FD 정리는 독립 결과다. 새 pytest 수집/실행/통과0·생산/TEST 불변·같은 source 이전 전체21512통과 합산0이다. 다음 시험은 공식 source/key/epoch/current와 독립 whole/end/fence/FD-VMA·실제 사용자GPU/LWS/중앙 비영 정산·다중노드, 이후 동일 설치P2/P3/RC다. 성능/SLA·전체 반환은 미수용이다.
+
+## v0.724 이력 — 실제 ARM 설치·exporter4hook의 단회 검증
 
 [실제 명령·원문·해석 경계](../../design/arm-v6-export-private-acceptance-v0724.md). preflight29847/deploy65961/running-ready5641/advance39729/component8680/close77925/current25250 모두 actual exit0이며 token 준비/독립 감사도 exit0이다. 원래 writer/완료 handle은 재실행·재poll하지 않는다. 같은 source1713/동결45·capsule bytes/SHA·공식 설치39 SHA/CLI27/layout29·기존21prefix/196source·자기FD17 close/EBADF·miss/error0·같은 private 세대free-return1·임시 Pod/정책 원래 UID 삭제/최종 부재·독립 helper 재검증·사용자TLS/Unknown180/예약/Credit/DB/PVC 보존을 대조했다.
 

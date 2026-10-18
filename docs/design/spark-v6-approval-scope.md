@@ -1,6 +1,10 @@
 # Spark V6 전달·관측 변경의 승인 범위와 해소 기록
 
-## 현재 — 명시적 승인과 실제 설치·추가4hook 수용
+## 현재 — 승인 범위의 실제 전체 V6 복구와 남은 실행 환경 조건
+
+[v0.726 실제 결과](installed-v6-owner-loss-acceptance-v0726.md)를 우선한다. 같은 승인 범위의 전체42hook/128pin·owner-loss·같은 keyless receipt 복구·자기 import/종료·원래핀 정리를 기존 승인 helper에서 실제 완료했다. 새 capability/sysctl·driver/runtime/RBAC 변경0이다. 일반 관측 Pod는 CAP_SYSLOG 부재로 실제 실패했으므로 helper 수용을 일반 Pod 수용으로 표시하지 않는다. 실패 원문과 자기153FD 정리, 임시 Pod/정책 원래 UID 삭제/부재를 보존했다. 사용자GPU/공식 S1/독립 전체 inventory/end/fence/비영 중앙 정산·첫 배포판은 별도 미완료다. 승인된 설치/4hook/전체 operator 복구를 다시 승인 대기로 돌리지 않는다.
+
+## 이력 — 명시적 승인과 실제 설치·추가4hook 수용
 
 사용자 답변 **“Spark V6 캡슐 전달·새 경로 설치·추가 hook 4개 검증을 승인한다. 얼른 완성해보자고.”**로 아래 전달/새 설치/전역 hook 변경의 승인 대기는 해소됐다. 자동 목표 재개가 아니라 이 명시적 답변을 근거로 현재 환경/권한을 재검사하고 실제 실행했다. [v0.724 실제 결과](arm-v6-export-private-acceptance-v0724.md)와 [봉인 증거](../evidence/arm-v6-export-private-acceptance-v0724-2026-10-18.json)를 우선한다. 동일 범위 재승인 요청은 하지 않는다.
 

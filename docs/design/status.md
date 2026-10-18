@@ -1,4 +1,14 @@
-# v0.724 현재 — Spark 공식 V6 설치·추가4hook 실제 수용
+# v0.726 현재 — 기존 helper의 전체 V6 owner-loss·원래 핀 복구 수용
+
+[실제 실패/성공·다음 개발/시험](installed-v6-owner-loss-acceptance-v0726.md), [봉인 원문](../evidence/installed-v6-owner-loss-acceptance-v0726-2026-10-18.json). source5bdb283/구현4a64082/schema062·같은 설치724/제품718을 유지했다. 일반 관측 Pod의 실제 actor는4포트 후 EXPORT factory 전에 거절됐고 pin 선언/영수증/GPU작업0이다. 별도 진단의 자기153FD close/EBADF·원래 actor 종료를 확인했다. 읽기 전용 대조에서 Pod CAP_SYSLOG=false/kptr_restrict1·text/symbol/ops 거절, 기존 helper CAP_SYSLOG=true·같은 검사 통과를 확인했다. 새 capability/sysctl/OS/driver/runtime/RBAC/CNI 변경0이며 일반 Pod의 V6 수용은 미완료다.
+
+현재 권한/UID/boot·설치39 SHA·원래 mount를 재검사하고 이미 승인된 기존 helper에서 별도 새 owner로 원래 전체 V6를 단회 실행했다. **42hook/44map/170trace FD/128pin**, 실제 owner exit0/pidfd 종료→같은 keyless 원래 receipt RO 복구·재부착0→자기16KiB NO_MAP import 유지/종료를 확인했다. 최종 import–SGT–DMA 해제 연결1·같은 exporter-private 세대free-return1/pending0·오류/누락0이다. 명시적 자기128핀 retire·256원래/quarantine 이름 부재·임시 관측 Pod/정책2개 원래 UID 삭제/최종 부재를 확인했다. 계획된 관측 종료이며 S1 연속성·물리 반환/fence·사용자GPU·중앙 정산 수용은 아니다.
+
+기존 helper/boot·22prefix/196source·제품718 Ready4/restart0/설치39·사용자TLS·DB/PVC/non-release·Unknown180/예약/Credit 차단 불변이다. 실제 preflight78360/actual74024/최종cleanup25501/current32980·독립 감사 exit0이다. 초기 readonly tuple 비교/증거명 충돌·실제 일반 Pod 거절·기본값 생략을 처리 못 한 삭제 전 cleanup 중단을 모두 보존했다. 조건 완화·실패 actor 재시작/재부착·DELETE 재발행0이다. 생산/TEST·신규 pytest 수집/실행/통과0·같은 source의 이전681파일21512수집/call/종료/통과는 참조만 한다.
+
+다음 **P1-O3/R2:** 현재 V6의 공식 prospective source/key/epoch custody·raw/S1와 독립 전체 inventory/allocation/end/fence/host FD-VMA를 실제 사용자 GPU/LWS 범위로 연결한다. helper operator 진단을 일반 Pod·공식 사용자 S1/전체 물리 반환 권위로 확대하지 않는다. 이어 기존 중앙 비영 usage/release/원장/Credit·지원 다중노드/진척·ETA/중지/drain→동일 설치P2 공식 여정/복구→고정 범위P3 장애/upgrade/backup·restore/RPO·RTO/runbook/RC다. 기존 source196/oldGap 소급 바인딩·Unknown180 해제·완료한 OS/설치/전수/owner-loss 반복0·첫 배포판 미완료를 유지한다.
+
+# v0.724 이력 — Spark 공식 V6 설치·추가4hook 실제 수용
 
 [실제 실행·성능 관측·남은 개발/시험](arm-v6-export-private-acceptance-v0724.md), [봉인 증거](../evidence/arm-v6-export-private-acceptance-v0724-2026-10-18.json). 사용자가 Spark V6 캡슐 전달·새 경로 설치·추가hook4 검증을 명시 승인하여 이전 승인 대기는 해소됐다. 같은 source5bdb283/구현4a64082/schema062·전수 통과 capsule138209280바이트/SHA를 재빌드 없이 새 불변 prefix에 단회 공식 offline 설치했다. payload756/의존31/CLI27·파일46/layout29·실제 설치39모듈 SHA·V6 profile·native version/config/reject 검증과 원래 helper의 독립 재검증을 완료했다.
 

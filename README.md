@@ -2,7 +2,13 @@
 
 ## 현재 상태
 
-## v0.724 현재
+## v0.726 현재
+
+[실제 전체 V6 owner-loss·원래 객체 복구](docs/design/installed-v6-owner-loss-acceptance-v0726.md): 기존 승인 helper에서42hook/44map/170FD·128핀을 생성하고 owner 실제 exit0/pidfd 종료 뒤 같은 keyless 영수증으로 재부착 없이 복구했다. 자기16KiB NO_MAP import–SGT–DMA 해제 연결1·exporter-private free-return1·오류/누락0·128핀 명시적 종료/256이름 부재를 확인했다. 임시 Pod/정책2개 정리·기존 helper/22경로/196source·제품718 Ready4/restart0·사용자TLS/Unknown180/예약/Credit 보존이다.
+
+일반 관측 Pod는 CAP_SYSLOG 부재/kptr_restrict1로 exporter 신원 검사에 실제 실패했다. 권한/sysctl을 추가·완화하지 않았고 helper 수용을 일반 Pod나 공식 사용자 S1 수용으로 대신하지 않는다. 생산/TEST·새 pytest0·이전 같은 source 전체21512통과 합산0이다. 다음은 공식 현재 source/key/epoch·전체 inventory/독립 allocation/end/fence/FD-VMA→실제 사용자GPU/LWS·기존 중앙 비영 정산·지원 다중노드→동일 설치P2/P3/RC다. 물리 반환·정산·첫 배포판은 미완료다.
+
+## v0.724 이력
 
 [Spark V6 실제 설치·추가4hook 수용](docs/design/arm-v6-export-private-acceptance-v0724.md): 명시적 사용자 승인 뒤 같은 ARM capsule을 새 불변 경로에 공식 offline 설치했다. 설치39모듈 SHA·기존21경로/196source 보존, 실제4hook/5map/17FD·miss/error0·마지막 자기 참조의 같은 exporter-private 세대 free-return1·자기FD 정리를 확인했다. 임시 Pod/정책2개는 원래 UID로 삭제·부재 확인했고 새 설치는 보존했다. 제품718 Ready4/restart0·사용자TLS·Unknown180/예약/Credit은 불변이다.
 

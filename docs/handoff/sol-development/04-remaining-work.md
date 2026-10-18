@@ -1,6 +1,12 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
-## v0.724 현재 — 승인된 Spark V6 설치·추가hook 검증 완료
+## v0.726 현재 — 전체 V6 원래 owner-loss 복구·자기 참조 수용
+
+[실제 결과·남은 조건](../../design/installed-v6-owner-loss-acceptance-v0726.md). 기존 승인 helper에서42hook/44map/170FD·128핀의 실제 owner exit0/pidfd→같은 keyless 원래 receipt 복구·재부착0·자기16KiB NO_MAP import–SGT–DMA 해제 연결1/exporter-private free-return1·miss/error0·명시적128핀 retire/256이름 부재를 수용했다. 기존22prefix/196source·helper/boot·제품718 Ready4/restart0·사용자TLS·Unknown180/예약/Credit/DB/PVC 보존·임시 Pod/정책2개 원래 UID 정리다. 새 pytest/생산TEST 변경0·이전 source 동일 전수21512 합산0이다.
+
+일반 관측 Pod는 CAP_SYSLOG 부재/kptr_restrict1로 exporter 신원에 실제 실패했고 자기153FD 정리/종료를 확인했다. 새 capability/sysctl 부여0이며 helper 수용으로 일반 Pod/공식 S1·사용자GPU/물리 반환/fence/비영 정산을 대신하지 않는다. 다음 **P1-O3/R2**는 공식 prospective source/key/epoch/raw/S1 custody·독립 전체 inventory/allocation/end/fence/host FD-VMA를 현재 사용자GPU/LWS로 연결하는 것이다. 이어 기존 중앙 비영 usage/release/원장/Credit·지원 다중노드/진척·ETA/중지/drain→동일 설치P2 공식 여정/복구→고정 범위P3 장애/upgrade/backup·restore/RPO·RTO/runbook/RC를 수용한다. oldGap/Unknown180 소급 해제·완료한 OS/설치/전수/owner-loss 반복0·첫 배포판 미완료다.
+
+## v0.724 이력 — 승인된 Spark V6 설치·추가hook 검증 완료
 
 [실제 결과·미완료 조건](../../design/arm-v6-export-private-acceptance-v0724.md). 명시적 승인 대기는 해소됐으며 같은 공식 ARM capsule/새 불변 prefix의 설치39 SHA·payload756/CLI27/layout29·기존21prefix/196source 보존을 실제 수용했다. 추가4hook/5map/17FD·새pin0·miss/error0·자기16KiB NO_MAP export의 duplicate-held pending1→마지막 자기 참조 같은 private 세대 free-return1/pending0·모든 자기FD 정리를 확인했다. 임시 Pod/정책2개 원래 UID 삭제/부재·원래 helper 독립 재검증·제품718 Ready4/restart0·사용자TLS/Unknown180/예약/Credit/DB/PVC 불변이다. 신규 pytest0·같은 source 이전 전수21512 합산0이다.
 
