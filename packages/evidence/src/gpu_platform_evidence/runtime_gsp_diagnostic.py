@@ -1,0 +1,171 @@
+"""Bounded opaque GSP diagnostics in the EXISTING native S1 journal, no grants.
+
+Do not parse/checksum payload here: malformed captured bytes must remain durable
+before interpretation. Original S1/ready linkage is not kernel attestation or
+allocation/physical authority. No table, source/key, transport or accountant.
+"""
+
+import hashlib
+
+from gpu_platform_evidence import digest
+from gpu_platform_evidence.node_observation import require, sha, shape, uuid
+
+PROFILE = "runtime-original-gsp-diagnostic/v1"
+KINDS = frozenset(
+    {
+        "GSPDiagnosticBegin",
+        "GSPDiagnosticReady",
+        "GSPDiagnosticRead",
+        "GSPDiagnosticRaw",
+        "GSPDiagnosticEnd",
+    }
+)
+MODES = {"allocation-request": (112, 112), "free-copies": (96, 96)}
+FALSE = "accounting_eligible release_verified execution_enabled physical_authority original_source_authenticated generation_established all_target_GPU_resources_proven"
+BASE = "profile mode capture_epoch " + FALSE
+
+
+def record_id(binding, kind, value):
+    return digest({"scope": binding, "kind": kind, "payload": digest(value)})
+
+
+def links(rows, prior=None):
+    require(type(rows) is list and len(rows) == 2)
+    require([r.get("kind") if type(r) is dict else None for r in rows] == ["return", "entry"])
+    for index, row in enumerate(rows):
+        shape(row, "kind link_id program_id program_tag kernel_probe_missed BPF_recursion_missed")
+        for name in ("link_id", "program_id"):
+            require(type(row[name]) is int and 0 < row[name] < 2**32)
+        tag = row["program_tag"]
+        require(type(tag) is str and len(tag) == 16 and all(c in "0123456789abcdef" for c in tag))
+        for name in ("kernel_probe_missed", "BPF_recursion_missed"):
+            require(type(row[name]) is int and 0 <= row[name] < 2**64)
+            require(row[name] >= (prior[index][name] if prior else 0))
+        if prior:
+            require(
+                {k: v for k, v in row.items() if not k.endswith("missed")}
+                == {k: v for k, v in prior[index].items() if not k.endswith("missed")}
+            )
+    require(len({r["link_id"] for r in rows}) == len({r["program_id"] for r in rows}) == 2)
+
+
+def missed(rows):
+    return any(r["kernel_probe_missed"] or r["BPF_recursion_missed"] for r in rows)
+
+
+def capture_status(mode, value):
+    require(type(mode) is str and mode in MODES)
+    shape(
+        value,
+        "scope_matches armed phase depth errors pending_fields_clear last_copy_matches worker_ids",
+    )
+    for name in ("scope_matches", "armed", "pending_fields_clear", "last_copy_matches"):
+        require(type(value[name]) is bool)
+    for name, limit in (("phase", 4), ("depth", 8), ("errors", 1)):
+        require(type(value[name]) is int and 0 <= value[name] <= limit)
+    ids = value["worker_ids"]
+    require(type(ids) is list and len(ids) == (1 if mode == "allocation-request" else 2))
+    require(
+        all(
+            type(w) is int
+            and 0 <= w < 2**64
+            and (w >> 32) < 2**31
+            and (w & 0xFFFFFFFF) < 2**31
+            and (w == 0 or w >> 32 > 0 and w & 0xFFFFFFFF > 0)
+            for w in ids
+        )
+    )
+
+
+def complete_copy_metadata(mode, value):
+    capture_status(mode, value)
+    return (
+        all(
+            value[n] is True
+            for n in ("scope_matches", "armed", "pending_fields_clear", "last_copy_matches")
+        )
+        and value["phase"] == (2 if mode == "allocation-request" else 4)
+        and value["depth"] == value["errors"] == 0
+        and (mode != "allocation-request" or all(value["worker_ids"]))
+    )
+
+
+def replay_event(kind, value, binding, opened, ready, operations, states):
+    require(type(value) is dict and type(value.get("mode")) is str and value["mode"] in MODES)
+    mode = value["mode"]
+    require(value.get("profile") == PROFILE)
+    uuid(value.get("capture_epoch"))
+    require(all(value.get(k) is False for k in FALSE.split()))
+    if kind == "GSPDiagnosticBegin":
+        shape(value, BASE + " open_sha256 ready_sha256")
+        require(opened is not None and ready is not None and mode not in states)
+        require(
+            not operations.keys()
+            & {"create", "start", "terminate", "kill", "delete", "device-deny"}
+        )
+        require(not any(k.startswith("deadline-stop-") for k in operations))
+        require(value["open_sha256"] == digest(opened) and value["ready_sha256"] == digest(ready))
+        require(
+            {k: v for k, v in ready["capture"]["cgroup"].items() if k != "group"}
+            == opened["cgroup"]
+        )
+        require(
+            not any(s["begin"]["capture_epoch"] == value["capture_epoch"] for s in states.values())
+        )
+        states[mode] = {"begin": value}
+        return
+    require(mode in states)
+    entry = states[mode]
+    require(value["capture_epoch"] == entry["begin"]["capture_epoch"])
+    require(value.get("begin_sha256") == digest(entry["begin"]) and "end" not in entry)
+    if kind == "GSPDiagnosticReady":
+        shape(value, BASE + " begin_sha256 links")
+        require("ready" not in entry)
+        links(value["links"])
+        require(not missed(value["links"]))
+        for old in states.values():
+            if "ready" in old:
+                for name in ("link_id", "program_id"):
+                    require(
+                        {r[name] for r in value["links"]}.isdisjoint(
+                            r[name] for r in old["ready"]["links"]
+                        )
+                    )
+        entry["ready"] = value
+    elif kind == "GSPDiagnosticRead":
+        shape(value, BASE + " begin_sha256")
+        require("ready" in entry and "read" not in entry)
+        entry["read"] = value
+    elif kind == "GSPDiagnosticRaw":
+        shape(value, BASE + " begin_sha256 links frames raw_sha256 current_after_read status")
+        require("read" in entry and "raw" not in entry)
+        links(value["links"], entry["ready"]["links"])
+        require(type(value["current_after_read"]) is bool)
+        capture_status(mode, value["status"])
+        frames = value["frames"]
+        require(type(frames) is list and len(frames) == len(MODES[mode]))
+        for frame, size in zip(frames, MODES[mode], strict=True):
+            require(type(frame) is str and len(frame) == size * 2)
+            require(all(c in "0123456789abcdef" for c in frame))
+        sha(value["raw_sha256"])
+        require(
+            hashlib.sha256(b"".join(bytes.fromhex(f) for f in frames)).hexdigest()
+            == value["raw_sha256"]
+        )
+        if mode == "allocation-request" and value["status"]["last_copy_matches"]:
+            require(frames[0] == frames[1])
+        entry["raw"] = value
+    else:
+        require(kind == "GSPDiagnosticEnd")
+        shape(value, BASE + " begin_sha256 reason resources_closed links")
+        require(value["reason"] in {"Planned", "ScopeLost", "ReadFailed", "OwnerLost", "Gap"})
+        require(type(value["resources_closed"]) is bool)
+        if "ready" in entry:
+            links(value["links"], entry.get("raw", entry["ready"])["links"])
+        else:
+            require(value["links"] == [])
+        if value["reason"] == "Planned":
+            require("raw" in entry and entry["raw"]["current_after_read"] is True)
+            require(complete_copy_metadata(mode, entry["raw"]["status"]))
+            require(value["resources_closed"] is True and not missed(value["links"]))
+        entry["end"] = value

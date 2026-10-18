@@ -2,7 +2,15 @@
 
 ## 현재 상태
 
-## v0.737 현재
+## v0.738 현재
+
+최종 **관련11파일660수집/실행/통과·신규116 포함·실패/오류/skip0·각 명령 exit0**다. 전체 **688파일22007은 수집만**이며 최신 source 전수 통과는 아니다. source1727/보존45·원본11/SQL001..062/uv.lock·기존 replay 동일성 원문 감사도 exit0이다.
+
+[원래 S1의 GSP 진단 원문 보존](docs/design/gsp-original-raw-journal.md): 기존 signed journal에 Begin/Ready/소비 Read intent/제한 Raw/End를 연결했다. 해석 전 내구 저장·COMMIT 응답 유실의 동일 바이트 재생·불확실한 읽기의 비재독·CAS/원래 custody 재검사·fork 잠금 전 PID 거절을 구현했다. 새 journal/source/key/table/회계기·실제 hook은 만들지 않았다. [실제 최종 시험 수와 원문](docs/evidence/gsp-original-raw-journal-2026-10-19.json)을 별도 기록한다.
+
+다음 **P1-O3/R2**는 qualified owned loader/실제 context·FD 정리·원래 observer source 인증과 기존 archive/head·ACK의 재전송/재시작 연결이다. 원래 allocation source의 label을 observer 인증·성공/generation/전체 반환으로 승격하지 않는다. 실제 같은 사용자GPU/LWS·독립 전체 증거·기존 중앙 비영 정산·다중노드→동일 설치P2→고정P3/RC와 최신 고정 source 전수/설치물 수용이 남으며 첫 배포판 미완료다.
+
+## v0.737 이력
 
 [원래 cgroup의 GSP 할당 요청 메타데이터 포착](docs/design/gsp-allocation-origin.md): client/parent/object/actor를 수동 seed로 넣지 않고 선택 요청의112byte만 얻는 코드를 구현했다. 사용자 직렬화 인자는 읽지 않고 완료한 단일 요청은 동결한다. 신규95 포함 **관련8파일821수집/실행/통과**, 공개 C 선언/ELF·원문 감사 exit0다. 전체 **685파일21891은 수집만**이다. 실제 같은 Spark 읽기에서 RM core 후보는 notrace라 제외했으며 새 hook/메모리 수집/GPU/정산0이다.
 

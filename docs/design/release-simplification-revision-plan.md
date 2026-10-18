@@ -1,6 +1,14 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
-## v0.737 현재 — 수동 핸들 선행 요구 제거·보호 경계 유지
+## v0.738 현재 — 내구 경로 재사용·독립 진단과 기존 probe 건강 분리
+
+신규116 포함 **관련660통과·실패/오류/skip0·각 명령 exit0**·legacy/raw/JUnit/source 감사 exit0다. 전체22007은 수집만이며 source1727/보존45/원본11/SQL001..062/uv.lock 유지다. 초기 fixture/fork red와 이전 source의 통과를 합산하지 않는다.
+
+[원래 S1 raw 구현](gsp-original-raw-journal.md)은 기존 signed journal/table/key/CAS를 사용하며 새 회계기/collector source를 추가하지 않는다. 원문을 해석 전에 보존하고 불확실한 읽기를 재시도하지 않으며 응답만 잃은 COMMIT은 같은 bytes를 돌려준다. 원래 PID를 inherited lock 전에 검사해 fork deadlock을 보정했다. GSP 독립 진단에 관계없는 예전 RM/UVM probe 건강을 요구하지 않되 원래 custody/module/중앙 Owned와 oldGap은 유지한다. 불필요한 결합 제거와 physical 조건 완화는 다르다.
+
+원래 allocation source label을 observer 인증/현재 head·성공/generation으로 쓰지 않으며 모든 권위 false다. 다음 qualified owned loader·실제 context/FD 정리·원래 source/S1/NRI와 기존 archive/head·ACK/재전송/재시작→실제 같은 사용자GPU/LWS·독립 전체 증거/기존 중앙 비영 정산/다중노드→동일 설치P2→고정P3/RC다. 최신 source 고정 뒤 전수/새 payload/같은 설치 수용이 남는다. 이번 새 실제 hook/GPU/host/DB35/중앙 정산/Unknown/source 조회·변경0·완료 V6/OS/전수 반복/선택 기능0·첫 배포판 미완료다.
+
+## v0.737 이력 — 수동 핸들 선행 요구 제거·보호 경계 유지
 
 [원래 cgroup 요청 포착](gsp-allocation-origin.md)은 수동 client/object seed 대신 kernel의 실제 TX metadata 후보를 얻는다. 현재 notrace인 RM core 후보를 제외하고 mutable user ioctl readback을 독립 결과로 쓰지 않았다. 기존 OS 경계/cgroup helper·112byte metadata만 사용하고 params[]는 제외한다. 완료한 단일 요청을 동결해 다음 RPC 전에 detach해야 하는 경주를 없앴지만, 이를 연속 관측이나 allocation/generation 인증으로 확대하지 않는다.
 

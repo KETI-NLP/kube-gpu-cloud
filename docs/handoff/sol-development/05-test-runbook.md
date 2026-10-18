@@ -1,6 +1,16 @@
 # 05 — 개발·시험·빌드·증거 기록 실행 안내
 
-## v0.737 현재 — 원래 cgroup 요청 prefix·현재 trace 적격성
+## v0.738 현재 — 기존 S1 raw·주소 미출력·소비 읽기 재시작
+
+`final/result.json`의17개 명령 actual exit0·원래 runner29135 최종b43d44 exit0이다. **관련11파일660수집/실행/통과·신규116 포함·실패/오류/skip0·warning23**이며 전체 **688파일22007collection만**이다. `audit-final-result.json`의0eb174 exit0은 JUnit 고유 ID/전후source1727·보존45·raw 참조·fresh fixture의2 table/4불변 trigger·기존16기록×2의 옛 replay 바이트 동일성을 대조했다. Ruff/format7·mypy4·design/원본11/diff도0이다. 완료 runner/audit는 다시 실행하지 않는다.
+
+[계약·시험·잔여](../../design/gsp-original-raw-journal.md), [봉인 참조](../../evidence/gsp-original-raw-journal-2026-10-19.json). 최종 source 고정 runner는 `/tmp/gp749-gsp-raw.M9BKxI0l/run-final.py`이며 source/동결 SHA 전후 검사·서로 분리한 `/tmp` fixture11파일·최대3개 pytest subprocess·JUnit/명령별 실제 exit·전체 collection을 기록한다. 완료 writer/동일 출력은 재실행하지 않는다. 새3시험 파일은 기존 signed S1/SQLite+가짜 kernel/cgroup/sensor·CPU interpreter·순수 계약 MODEL이다. 기존 API 회귀의 PostgreSQL은 `tests/conftest.py`가 새 `/tmp/gputest-*`를 생성·Unix socket만 사용하고 종료·정리하는 fixture이며 보존35DB가 아니다.
+
+표준 sandbox의 root 소유65534 매핑으로 초기 setup 오류가 났다. 보안 검사를 낮추거나 source를 바꾸지 않고 정상 UID에서 credential 환경 제거·없는 kubeconfig·offline 조건으로 회귀한다. fork red/green·중간28/71 통과·초기 setup 오류는 원문 보존·최종 수 가산0이다. 원문은 origin112+112/Free96+96과 닫힌 비주소 문맥만이며 pending pointer/private stamp/map hash/function base는 export0이다. 내구 raw COMMIT 응답 유실·intent 불확실성·scope revoke/restore·miss/경쟁8·재서명 변조·signed restart/legacy replay를 대조한다.
+
+이 시험은 실제 kernel verifier/부착/사용자GPU·물리 반환/중앙 비영 정산 수용이 아니다. 다음은 qualified owned loader의 실제 context/link/miss/closure/FD 정리·원래 observer source 인증과 기존 archive/head·ACK·재전송/재시작이다. 새 전역 OS-copy/cgroup/112byte read 영향은 실제 직전 환경/권한·승인 범위와 대조한다. 실제P1→동일 설치P2→고정P3/RC·최신 source 고정 전수/설치물은 남는다.
+
+## v0.737 이력 — 원래 cgroup 요청 prefix·현재 trace 적격성
 
 [계약·원문·다음 시험](../../design/gsp-allocation-origin.md), [봉인 참조](../../evidence/gsp-allocation-origin-2026-10-19.json). `/tmp/gp748-user-binding.d2U5KhN9/fixed`의 **8파일821수집/실행/통과·신규95 포함·실패/오류/skip0·warning2·각 명령 exit0**, 전체685파일21891collection만이다. 실제 환경은 기존 같은 Spark/helper의 GET6+exec1 전후 동일/별도 node1·core2 후보 미적격/보호 변경0·새hook/메모리/GPU0이다. readonly reader와 완료 writer/handle은 다시 실행하지 않는다.
 

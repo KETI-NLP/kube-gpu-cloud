@@ -1,6 +1,14 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
-## v0.737 현재 — 수동 핸들 없는 요청 출처 포착·다음 qualified loader
+## v0.738 현재 — 원래 S1 내구 raw 구현·다음 owned loader/기존 relay
+
+최종 **관련11파일660통과·신규116 포함·실패/오류/skip0·각 명령 exit0**·raw/legacy/JUnit/source 감사 exit0다. 전체688파일22007은 수집만이며 최신 전수 실행0이다. 이전1720불변/기존1보정·신규6/source1727·보존45/원본11/SQL001..062/uv.lock 유지·초기 fixture/fork red/중간 통과 가산0이다.
+
+[구현/실패·경쟁·재시작/잔여](../../design/gsp-original-raw-journal.md), [원문](../../evidence/gsp-original-raw-journal-2026-10-19.json). 기존 S1 signed SQLite의 CAS/불변 이력/원래 custody를 재사용해 진단 Begin/Ready/소비 Read intent/Raw/End를 구현했다. RPC 해석 전 제한 raw·주소 없는 문맥을 저장하고 commit-response 유실은 동일 bytes만 재생한다. 읽기 불확실성/권한 상실/누락은 영구 GAP·재arm0이며 fork lock 문제도 보정했다. source label·복사·miss0·reported cleanup을 source 인증/성공/generation/물리·회계 권위로 쓰지 않는다. 새 source/key/table/journal/회계기는 없다.
+
+다음 **P1-O3/R2**는 원래 source/S1/NRI/cgroup과 qualified owned loader를 연결해 실제 full context/x19/LR·link/program/miss·철회/계획 종료/owned FD 정리를 대조하고, **기존 archive/head·ACK**로 원문 전달·응답 유실·재전송·재시작을 검증하는 것이다. 현재 내부 callback/SQLite replay만으로 이 실제 경로를 완료했다고 하지 않는다. 원래 요청 발행자→공유 handle 소유권·성공/generation·전체 inventory/독립 현재성은 별도다. 이후 실제 같은 사용자GPU/LWS·독립 전체 allocation/end/fence/FD-VMA·기존 중앙 비영 정산·지원 다중노드→동일 설치P2→고정P3/RC·최신 source 고정 전수/새 설치물 수용이다. 새 실제 hook/host/GPU/DB35/중앙 정산/Unknown/source 조회·변경0·완료 V6/OS/전수 반복0·첫 배포판 미완료다.
+
+## v0.737 이력 — 수동 핸들 없는 요청 출처 포착·다음 qualified loader
 
 [구현/실제 읽기/시험/잔여](../../design/gsp-allocation-origin.md), [원문](../../evidence/gsp-allocation-origin-2026-10-19.json). 현재 Spark의 RM core 후보는 notrace라 제외했다. 기존 OS-copy의 원래 ancestor cgroup·GSP103/첫 element/entry-return112byte 메타데이터로 원래 issuer/핸들 후보를 취득한다. params[] 수집0·완료한 한 요청 동결·원래 source 인증/성공/generation/전체 inventory/physical false다. 신규95 포함 **관련8파일821통과·실패/오류/skip0·exit0**, C/ELF/Free byte동일성·raw45감사 exit0다. 전체685파일21891은 수집만·최신 전수 실행0이다. 초기 TEST/checker 실패·중간/이전 source를 합산하지 않는다.
 

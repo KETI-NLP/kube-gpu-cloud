@@ -1,4 +1,14 @@
-# v0.737 현재 — 원래 issuer/할당 요청 핸들 포착 구현·관련821통과
+# v0.738 현재 — 기존 S1 journal의 GSP 원문 보존·재전송 구현
+
+최종 **11파일660수집/실행/통과·신규116 포함·실패/오류/skip0·warning23·각 명령 actual exit0**다. 전체 **688파일22007수집만·최신 source 전수 실행0**이다. raw/JUnit/collection/source·legacy16기록×2 동일성 감사0eb174 exit0·이전1721source 중1720불변/기존1보정·신규6/현재1727·보존45/원본11/SQL001..062/uv.lock 유지다. 초기 sandbox setup 오류28·fork red1실패/중간green·이전28/71통과·과거 전수는 보존하되 최신 통과에 더하지 않는다. 기존 API 회귀는 새 `/tmp` PostgreSQL만 사용·종료/정리했다.
+
+[계약·구현·실패/경쟁/재시작·잔여](gsp-original-raw-journal.md), [검증 원문](../evidence/gsp-original-raw-journal-2026-10-19.json). 기존 원래 owner/S1/cgroup/중앙 Owned/module custody에서 Begin→Ready→소비 Read intent→Raw→End를 내구 보존한다. 해석 전에 entry112+return112 또는 TX96+RX96와 주소 없는 닫힌 capture 문맥을 저장하며, COMMIT 응답 유실은 같은 저장 바이트만 재생하고 불확실한 읽기는 재독하지 않는다. fork 상속 lock에 멈추는 문제를 재현해 PID를 lock 전에 검사하도록 보정했다. 새 table/key/source/journal/회계기·private map 주소/stamp/hash export는 없다.
+
+원래 allocation source/attempt에서 유도한 label은 observer 인증·독립 현재 allocation/head·공유 handle 소유/성공/generation이 아니다. 관계없는 기존 probe 건강 조건은 분리하되 원래 custody/module과 oldGap 보존은 유지한다. 모든 physical/회계 권위 false이며 Planned는 local cleanup 보고일 뿐 실제 FD 정리/연속성/전체 end/fence가 아니다. 이번 실제 cluster/host/hook/GPU/DB35/source/Unknown/중앙 정산 접근0·제품718/Unknown180/source196/oldGap 새 조회/해제0이다.
+
+다음 **P1-O3/R2**는 qualified owned loader·원래 NRI/S1/cgroup/source/key/epoch·실제 full pt_regs/x19/LR/link/miss/closure·FD 정리와 기존 raw archive/head·ACK의 재전송/재시작이다. 내부 callback을 actual backend 수용으로 부르지 않는다. 이어 같은 사용자GPU/LWS·독립 전체 allocation/end/fence/host FD-VMA·기존 중앙 비영 정산·지원 다중노드→동일 설치P2→고정P3/RC·최신 고정 source 전수/새 payload/같은 설치 수용이 남는다. 완료한 V6/OS/전수 반복·선택 기능·보호 우회0·첫 배포판 미완료다.
+
+# v0.737 이력 — 원래 issuer/할당 요청 핸들 포착 구현·관련821통과
 
 [구현·실제 읽기·실패/경쟁/재시작·다음 시험](gsp-allocation-origin.md), [검증 원문](../evidence/gsp-allocation-origin-2026-10-19.json). 현재 동일 Spark/helper/module 읽기에서 `rm_ioctl/RmIoctl`은 notrace 후보로 제외했다. 보호 변경·user buffer 사후 읽기의 authority 승격 없이 기존 OS-copy 경계에서 원래 ancestor cgroup을 전후 검사하고 GSP103 요청의 client/parent/object/class/actor를 수동 seed 없이 포착하는 코드를 추가했다. prefix112byte만 읽고 params[]는 수집0·완료한 단일 요청은 불변 동결하며 연속 inventory/generation은 주장하지 않는다.
 

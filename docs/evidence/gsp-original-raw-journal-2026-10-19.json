@@ -1,0 +1,226 @@
+{
+  "schema": "local-gsp-original-raw-journal-v1",
+  "design_version": "v0.738",
+  "date_kst": "2026-10-19",
+  "database_schema": "062-unchanged",
+  "state": "local-original-custody-raw-journal-not-qualified-live-loader-or-headACK",
+  "base_commit": "79966033238baa0f501417292d129a34b31e175b",
+  "source_files": 1727,
+  "previous_source_unchanged": 1720,
+  "previous_source_modified": [
+    "packages/evidence/src/gpu_platform_evidence/runtime_dispatch.py"
+  ],
+  "new_source": [
+    "packages/agent/src/gpu_platform_agent/gsp_raw_projection.py",
+    "packages/agent/src/gpu_platform_agent/runtime_gsp_raw.py",
+    "packages/evidence/src/gpu_platform_evidence/runtime_gsp_diagnostic.py",
+    "tests/test_gsp_raw_projection.py",
+    "tests/test_runtime_gsp_diagnostic.py",
+    "tests/test_runtime_gsp_raw.py"
+  ],
+  "frozen_preserved": 45,
+  "original_document_hashes_checked": 11,
+  "implementation": {
+    "existing_signed_S1_journal_table_key_and_EXTRAsync_reused": true,
+    "new_journal_source_key_table_accountant": false,
+    "event_order": [
+      "Begin",
+      "Ready",
+      "consuming Read intent",
+      "Raw",
+      "End"
+    ],
+    "raw_committed_before_RPC_interpretation": true,
+    "allocation_request_raw_bytes": [
+      112,
+      112
+    ],
+    "free_copy_raw_bytes": [
+      96,
+      96
+    ],
+    "serialized_params_private_driver_structure_or_full_page_read": false,
+    "raw_digest": "SHA256 of concatenated bounded wire frames",
+    "context": "closed nonpointer scope/arm/phase/depth/error/pending-clear/copy-match/worker IDs and link/tag/miss counters",
+    "pending_pointer_function_base_private_stamp_or_map_hash_export": false,
+    "same_committed_raw_replay_without_sensor_resampling": true,
+    "uncertain_consuming_read_intent_never_resamples": true,
+    "current_original_owner_cgroup_central_Owned_module_checked": true,
+    "source_key_epoch_or_independent_allocation_head_authenticated": false,
+    "allocation_source_labels_derived_not_observer_identity_authority": true,
+    "independent_diagnostic_requires_unrelated_old_probe_health": false,
+    "old_GAPs_and_existing_capture_history_preserved": true,
+    "prelock_original_PID_check_fixes_inherited_fork_lock": true,
+    "Planned_End": "reported local closure only, not actual owned FD closure/continuity/GPU End/fence",
+    "real_owned_loader_program_link_attestation_or_actual_sensor_backend_qualified": false,
+    "archive_source_relay_headACK_integrated": false,
+    "original_source_authenticated": false,
+    "generation_established": false,
+    "whole_target_GPU_resources_proven": false,
+    "physical_authority": false,
+    "accounting_eligible": false,
+    "release_verified": false,
+    "execution_enabled": false
+  },
+  "final_related": {
+    "files": 11,
+    "collected": 660,
+    "executed_passed": 660,
+    "new_included_not_added_again": 116,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "warnings": 23,
+    "each_command_actual_exit": 0,
+    "environment": "normal UID; credential environment removed; unavailable kubeconfig; offline; fresh /tmp S1 SQLite/fake kernel/cgroup/sensors/CPU bytecode MODELS; existing API regression uses newly created /tmp PostgreSQL Unix-socket fixture and cleans it on teardown",
+    "per_file": [
+      {
+        "file": "tests/test_runtime_gsp_raw.py",
+        "passed": 34,
+        "warnings": 3
+      },
+      {
+        "file": "tests/test_runtime_gsp_diagnostic.py",
+        "passed": 56,
+        "warnings": 2
+      },
+      {
+        "file": "tests/test_gsp_raw_projection.py",
+        "passed": 26,
+        "warnings": 2
+      },
+      {
+        "file": "tests/test_gsp_allocation_origin.py",
+        "passed": 95,
+        "warnings": 2
+      },
+      {
+        "file": "tests/test_gsp_free_copy_program.py",
+        "passed": 119,
+        "warnings": 2
+      },
+      {
+        "file": "tests/test_gsp_free_diagnostic.py",
+        "passed": 133,
+        "warnings": 2
+      },
+      {
+        "file": "tests/test_runtime_allocation_recovery.py",
+        "passed": 33,
+        "warnings": 2
+      },
+      {
+        "file": "tests/test_runtime_target_capture_recovery.py",
+        "passed": 31,
+        "warnings": 2
+      },
+      {
+        "file": "tests/test_runtime_gpu_physical_fact.py",
+        "passed": 38,
+        "warnings": 2
+      },
+      {
+        "file": "tests/test_runtime_dispatch_journal.py",
+        "passed": 55,
+        "warnings": 2
+      },
+      {
+        "file": "tests/test_runtime_target_driver_capture.py",
+        "passed": 40,
+        "warnings": 2
+      }
+    ],
+    "observed_runner_terminal_chunk": "b43d44"
+  },
+  "whole_current_source": {
+    "files": 688,
+    "collected": 22007,
+    "collection_exit": 0,
+    "whole_cohort_executed": 0,
+    "previous_whole_passes_adopted": 0
+  },
+  "legacy_signed_replay": {
+    "original_prefixes": [
+      {
+        "mode": "allocation-request",
+        "legacy_prefix_records": 16,
+        "legacy_equal": true,
+        "tables": 2,
+        "immutable_triggers": 4,
+        "raw_before_parse": true,
+        "authenticated_allocation_or_physical_authority": false
+      },
+      {
+        "mode": "free-copies",
+        "legacy_prefix_records": 16,
+        "legacy_equal": true,
+        "tables": 2,
+        "immutable_triggers": 4,
+        "raw_before_parse": true,
+        "authenticated_allocation_or_physical_authority": false
+      }
+    ],
+    "pinned_old_commit": "79966033238baa0f501417292d129a34b31e175b",
+    "new_tables": 0,
+    "existing_immutable_triggers": 4,
+    "exact_legacy_output_without_new_diagnostics": true
+  },
+  "checks": {
+    "ruff_seven_files_exit": 0,
+    "format_seven_files_exit": 0,
+    "mypy_four_production_files_exit": 0,
+    "design_original_hashes_exit": 0,
+    "diff_check_exit": 0,
+    "raw_reconciliation_actual_exit": 0,
+    "raw_reconciliation_chunk": "0eb174"
+  },
+  "intermediates_retained_not_adopted": {
+    "initial_fixture": "28 setup errors/0 accepted: sandbox root-owner mapping to65534 rejected existing scoped executable security guard",
+    "ownership_correction": "normal UID environment only; no weakening of existing product checks",
+    "fork_red": "one failed/28 deselected; child blocked on inherited original owner RLock",
+    "fork_green": "one passed/28 deselected after PID-before-lock fix; intermediate source only",
+    "earlier_unit28_and_contract_projection71": "passed before final projection/status/currentness additions, not added to final totals"
+  },
+  "actual_cluster_host_hook_GPU_DB35_source_Unknown_central_accounting_operations": 0,
+  "product718_Unknown180_source196_oldGAP": "historical retained, not freshly queried or released",
+  "preserved": [
+    "SQL001..062",
+    "uv.lock",
+    "original11",
+    "frozen45",
+    "historical signed raw and oldGAP",
+    "existing central usage/release/ledger/Credit"
+  ],
+  "remaining": [
+    "qualified owned loader, actual full register/x19/LR/link/program/miss/closure and FD cleanup under original source/S1/NRI/cgroup custody",
+    "existing raw archive/source relay/headACK: lost reply, retransmission, restart and independently current source/key/epoch",
+    "request issuer vs shared handle ownership, successful allocation/reuse generation/full inventory/currentness",
+    "same-user actual GPU/LWS and independent whole allocation/end/fence/host FD-VMA, existing nonzero central settlement, supported multinode",
+    "same-install official P2 offline/TLS/split DB/migrate-owner bootstrap-check/API-CLI-worker/credentials/recovery",
+    "bounded P3 faults/concurrency/upgrade/sensitive backuprestore/source revoke/RPO-RTO/runbook and fixed-source whole regression/new payload/RC"
+  ],
+  "new_live_OS_copy_hook_scope": "not the previously completed V6extra4; compare current workload/environment/authority/impact and approval before real attach, no protection bypass",
+  "raw_reconciliation": {
+    "audit": {
+      "path": "/tmp/gp749-gsp-raw.M9BKxI0l/audit-final-result.json",
+      "sha256": "2c54aa4580416f3dcd6324fb559837d7f321efcff33ae0bcbd21aecbc3678c24",
+      "bytes": 16585
+    },
+    "runner": {
+      "path": "/tmp/gp749-gsp-raw.M9BKxI0l/final/result.json",
+      "sha256": "f26ec0d30682008bcd202d75e36bd611ef5b618ad4fee1ee2eae1f8440af9667",
+      "bytes": 8228
+    },
+    "source_manifest": {
+      "path": "/tmp/gp749-gsp-raw.M9BKxI0l/final/source-final.json",
+      "sha256": "cb225e0f112aa55cd2be6de373ec861c6acfffface394f77ffc5524dddf556fd",
+      "bytes": 213760
+    },
+    "legacy": {
+      "path": "/tmp/gp749-gsp-raw.M9BKxI0l/legacy-result.json",
+      "sha256": "b65fc5a83f8f7ffa076a4ee1181b17f2e3e3f0198101cd44a24f93c943f7fde3",
+      "bytes": 827
+    }
+  },
+  "first_release_complete": false
+}
