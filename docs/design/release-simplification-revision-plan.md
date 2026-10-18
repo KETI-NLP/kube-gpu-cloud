@@ -1,6 +1,12 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
-## v0.742 현재 — 미복사 원문 복구와 실행 권한 복구 분리
+## v0.743 현재 — 같은 observer descriptor·worker 연결·로컬/네트워크 분리
+
+[공식 observer 연결](gsp-official-observer-binding.md)은 기존 recovery descriptor와 S1/outbox/headACK/archive를 재사용한다. 새 source/epoch/DB/회계기를 만들지 않고 같은 bootstrap/Open·actor에 결속한다. worker 사이 SQLite 연결을 넘기지 않으며 로컬 내구 보존과 명시적 network flush를 분리해 네트워크 장애를 hook/FD 정리의 새 조건으로 만들지 않는다. native Create 전 Begin/Ready local copy·현재 파일 검사는 유지하고 terminal outbox 장애보다 모든 owned observing FD 정리가 먼저다. 물리/정산 조건은 낮추지 않는다.
+
+[검증 원문](../evidence/gsp-official-observer-binding-2026-10-19.json): 관련15파일429통과·신규23 포함·실패/오류/skip0·21명령/audit d189c2 exit0·전체22356수집만이다. 원래 native class/기본 close AST·공통 recovery descriptor79조건·source1747/이전1738불변·7보정·신규2·보존45/원본11/SQL001..062/uv.lock을 대조했다. metadata/SSAR4명령 외 실제 exec/host/hook/GPU/DB35/정산 변경0이다. 다음 실제 ARM/원래 source/ALL·같은 사용자GPU/독립 전체 증거/비영 정산·다중노드→동일 설치P2→고정P3/RC·최신 전수/새 payload/같은 설치 수용이 남으며 완료 V6/OS/과거 전수 반복·선택 기능0·첫 배포판 미완료다.
+
+## v0.742 이력 — 미복사 원문 복구와 실행 권한 복구 분리
 
 [원래 GSP raw 복구](gsp-original-raw-recovery.md)는 기존 signed bootstrap/S1의 읽기 전용 core·기존 observer outbox/서명/epoch·headACK/archive를 재사용한다. native key/센서/관측 timestamp나 없는 Raw/End를 만들지 않는다. source 일치를 잃은 뒤 같은 Pod라는 이유로 새 observer를 골라 복구하지 않고, 원래 owner가 소비 전에 결속한 전달 정책만 따른다. 이는 새 물리/정산 권위가 아니라 사후 신원 선택을 없애는 최소 정책이다.
 

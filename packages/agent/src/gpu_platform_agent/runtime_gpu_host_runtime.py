@@ -538,7 +538,7 @@ class OriginalGPUHostRuntime:
             capture = self._prepare_driver_lifecycle(node, issuer)
             issuer.allocate()
             if capture is not None:
-                self._prepare_gsp_origin(capture)
+                self._prepare_gsp_origin(capture, bootstrap_sha256=bootstrap_sha256)
                 capture.retain()
             sources = self.owner.gpu_release_sources
             if sources is not None:
@@ -603,7 +603,7 @@ class OriginalGPUHostRuntime:
         capture._current()
         return capture
 
-    def _prepare_gsp_origin(self, capture):
+    def _prepare_gsp_origin(self, capture, *, bootstrap_sha256=None):
         """Same official declaration/actor after durable Open, BEFORE Create.
 
         This only arms prospective diagnostics. Sampling is an explicit typed
@@ -627,11 +627,30 @@ class OriginalGPUHostRuntime:
             capture.gsp_origin = capture.gsp_origin_pin = (
                 diagnostic  # Retain BEFORE partial install.
             )
+            if "gsp_observer" in execution.value:
+                from gpu_platform_agent.runtime_gsp_observer import OriginalGSPObserverRelay
+
+                check(capture.gsp_relay is capture.gsp_relay_pin is None)
+                relay = OriginalGSPObserverRelay(
+                    diagnostic.recorder, execution.value["gsp_observer"], bootstrap_sha256
+                )
+                capture.gsp_relay = capture.gsp_relay_pin = relay
+                relay.bind(expected_head=capture.authority.journal.state()["head"])
             diagnostic.start(expected_head=capture.authority.journal.state()["head"])
         check(
             type(diagnostic) is OriginalGSPOriginCapture and diagnostic.recorder.capture is capture
         )
         check(diagnostic.started and not diagnostic.closed)
+        if "gsp_observer" in execution.value:
+            from gpu_platform_agent.runtime_gsp_observer import OriginalGSPObserverRelay
+
+            check(type(capture.gsp_relay) is OriginalGSPObserverRelay)
+            check(capture.gsp_relay is capture.gsp_relay_pin)
+            check(capture.gsp_relay.recorder is diagnostic.recorder)
+            check(canonical(capture.gsp_relay.value) == canonical(execution.value["gsp_observer"]))
+            capture.gsp_relay._owned()
+            check(capture.gsp_relay.bound is not None)
+            capture.gsp_relay.copy()  # Recheck local files; retain Ready BEFORE native Create.
         diagnostic._current()
         check("end" not in diagnostic.recorder._entry("allocation-request"))
         return diagnostic

@@ -1,4 +1,14 @@
-# v0.742 현재 — 원래 S1의 미복사 GSP 원문 복구·관련491통과
+# v0.743 현재 — 공식 observer 결속·worker 안전 복사 연결·관련429통과
+
+[계약·구현·실패/경쟁/재시작·잔여](gsp-official-observer-binding.md), [검증 원문](../evidence/gsp-official-observer-binding-2026-10-19.json). 공식 complete/pending/independent/bound 선언의 닫힌 `gsp_observer`를 기존 GSP opt-in에 연결했다. 원래 bootstrap SHA/Open→기존 S1 observer 결속→같은 actor Begin/설치/Ready/arm→로컬 Begin/Ready 보존·자격 재검사→native Create 순서다. Raw와 terminal End/Cleanup도 기존 outbox에 복사하고 SQLite 연결은 호출 worker에서 열고 닫는다. 명시적 network flush는 metadata lock 밖의 기존 head/receipt/ACK/archive만 쓴다. outbox 장애보다 모든 observing FD 정리가 먼저이며 새 source/key/epoch/table/journal/회계기·physical 권위는 없다.
+
+최종 **15파일429수집/실행/통과·신규23 포함·실패/오류/skip0·warning31·21명령 actual exit0**다. 전체 **700파일22356수집만·최신 전수 실행0**이다. audit d189c2 exit0으로 raw81/JUnit/source1747·이전1738불변/7보정/신규2·보존45/원본11/SQL001..062/uv.lock, 원래 capture class·기본 close AST 동일성과 복구 descriptor79조건 동등성을 대조했다. initial optional 타입3오류는 보정했고 stage18/smoke10/이전491은 최종에 가산하지 않는다. kernel/driver/BPF·HTTP 어댑터는 TEST, 서명/S1/SQLite·새 `/tmp` PostgreSQL/API/원자 커밋/archive·비영 Credit 불변은 실제 로컬이다.
+
+실제 클러스터는 제한 metadata/exec SSAR **4개 명령**만 수행했다. 기존 cluster/제품 namespace·node UID/boot와 같은 Spark helper Running/restart2·exec yes다. NodeInfo/SSAR는 loaded module·실제 capability/ARM verifier·GPU 현재성/반환 증거가 아니다. actual exec/새 payload/host/hook/GPU/DB35/Secret/제품 source/Unknown/정산 접근0·제품718/Unknown180/source196/oldGap 새 검증/해제0이다. 첫 배포판은 미완료다.
+
+다음 **P1-O3/R2**는 고정 새 코드의 실제 ARM verifier/full pt_regs/x19/LR·CPU/worker/link/miss/FD 및 원래 source 전달 적격화와 현재 driver ALL/독립 전체 inventory 조건 확인이다. 실제 직전 현재 helper/module/workload·권한/capability 및 OS-copy/cgroup/112byte/control RUN 추가 영향을 승인 범위에 대조한다. 이어 같은 사용자GPU/LWS·독립 whole allocation/end/fence/host FD-VMA·기존 중앙 **비영** 정산/지원 다중노드→동일 설치P2→고정P3/RC·안정 source 전수/새 payload/같은 설치 수용이다. 완료 V6/추가4hook·OS·과거 전수 반복/보호 우회/Unknown·source 우회/선택 기능0이다.
+
+# v0.742 이력 — 원래 S1의 미복사 GSP 원문 복구·관련491통과
 
 [계약·구현·실패/경쟁/재시작·잔여](gsp-original-raw-recovery.md), [검증 원문](../evidence/gsp-original-raw-recovery-2026-10-19.json). 원래 owner가 Open/Ready 후 소비·실행 전에 기존 observer/source/key/epoch·Pod·outbox inode·목적지를 기존 S1에 한 번 결속한다. 이후 원래 signed bootstrap/S1을 읽기 전용으로 검증해 커밋된 원문만 기존 outbox/headACK/archive에 복구한다. native key/센서/없는 Raw·End·새 source/epoch/table/회계기를 만들지 않는다. 결속 없는 과거 기록은 사후 채택하지 않으며 모든 physical/회계 권위 false다. 보존된 원래 파일의 owner-loss 복구이지 새 inode의 재해 복구 수용은 아니다.
 

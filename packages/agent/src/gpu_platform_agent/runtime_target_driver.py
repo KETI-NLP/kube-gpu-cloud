@@ -50,6 +50,7 @@ class OriginalTargetDriverLifecycle:
         self.traces, self.closed, self.failed = [], False, False
         self.actor = None
         self.gsp_origin = self.gsp_origin_pin = None
+        self.gsp_relay = self.gsp_relay_pin = None
         self.trace_pin_port = self.trace_pin_port_pin = trace_pin_port
         self.retained_pins = None
         check(type(threaded) is bool)
@@ -382,6 +383,7 @@ class OriginalTargetDriverLifecycle:
         check(self.profile == self.profile_pin)
         check(self.trace_pin_port is self.trace_pin_port_pin)
         check(self.gsp_origin is self.gsp_origin_pin)
+        check(self.gsp_relay is self.gsp_relay_pin)
         if hasattr(self, "actor_pin"):
             check(self.actor is self.actor_pin)
         if hasattr(self, "capture_pin"):
@@ -667,7 +669,24 @@ class OriginalTargetDriverLifecycle:
         check(type(self.gsp_origin) is OriginalGSPOriginCapture)
         assert self.gsp_origin is not None
         check(self.gsp_origin.recorder.capture is self)
-        return self.gsp_origin.retain(expected_head=expected_head)
+        result = self.gsp_origin.retain(expected_head=expected_head)
+        if self.gsp_relay is not None:
+            self.relay_gsp_origin()
+        return result
+
+    def relay_gsp_origin(self, *, flush=False):
+        """Explicit original diagnostic copy/flush; NEVER read/rearm a sensor."""
+        from gpu_platform_agent.runtime_gsp_observer import OriginalGSPObserverRelay
+        from gpu_platform_agent.runtime_gsp_origin import OriginalGSPOriginCapture
+
+        check(os.getpid() == self.pid and type(flush) is bool)
+        check(type(self.gsp_relay) is OriginalGSPObserverRelay)
+        check(type(self.gsp_origin) is OriginalGSPOriginCapture)
+        assert self.gsp_relay is not None and self.gsp_origin is not None
+        check(self.gsp_relay is self.gsp_relay_pin)
+        check(self.gsp_origin is self.gsp_origin_pin)
+        check(self.gsp_relay.recorder is self.gsp_origin.recorder)
+        return self.gsp_relay.flush() if flush else self.gsp_relay.copy()
 
     def close(self):
         check(os.getpid() == self.pid)
@@ -694,6 +713,11 @@ class OriginalTargetDriverLifecycle:
         if self.actor is not None:
             try:
                 self.actor.close()  # Also closes partially started actor traces.
+            except Exception:
+                failed = True
+        if self.gsp_relay is not None:
+            try:
+                self.relay_gsp_origin()  # Local copy AFTER ALL owned FD cleanup; no network.
             except Exception:
                 failed = True
         check(not failed)

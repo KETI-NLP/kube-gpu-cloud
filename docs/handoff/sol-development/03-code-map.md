@@ -1,6 +1,16 @@
 # 03 — 코드·시험 수정 위치 지도
 
-## v0.742 현재 — 원래 GSP raw 복구·기존 전달 경로
+## v0.743 현재 — 공식 observer 선언/기동과 worker 안전 전달
+
+- `runtime_gsp_observer.py`: recovery와 같은 순수 descriptor validator·원래 bootstrap/등록/source/key/epoch/S1 결속·worker 별 기존 outbox open/close·로컬 복사/명시적 flush. 네트워크 동안 metadata lock을 잡지 않는다.
+- `runtime_gpu_host_execution.py`, `runtime_member_resolution.py`, `runtime_gsp_origin.py`: 닫힌 `gsp_observer`를 기존 GSP opt-in에만 허용하고 공식 pending/independent/bound/complete 선언/hash에서 보존한다.
+- `runtime_gpu_host_runtime.py`: 기존 bootstrap SHA/Open 뒤 relay 객체 pin/bind→같은 actor 설치→Begin/Ready local copy·파일 재검사 후 native Create. 미확정 객체는 대체하지 않는다.
+- `runtime_target_driver.py`: Raw 뒤 local copy·typed `relay_gsp_origin`·모든 owned observing FD 정리 뒤 terminal prefix copy. `runtime_gsp_recovery.py`는 같은 descriptor validator만 재사용하며 원래 읽기 전용 복구는 유지한다.
+- `test_gsp_official_observer.py`와 `test_gsp_origin_startup.py`: 신규23 포함 선언/완전 prepare wiring·실제 S1/actor/outbox·worker/fork/실패/재시작·새 `/tmp` API/ACK/archive/철회·비영 회계 불변 시험이다. kernel/driver·전송 어댑터는 TEST다.
+
+[계약/잔여](../../design/gsp-official-observer-binding.md), [실제 최종 결과](../../design/status.md)를 따른다. 실제 ARM/원래 source/driver ALL·독립 전체 증거/사용자GPU·정산은 별도 수용한다.
+
+## v0.742 이력 — 원래 GSP raw 복구·기존 전달 경로
 
 - evidence의 `gsp_relay_binding.py`·`runtime_dispatch.py`: 기존 S1의 선택 `GSPRelayBound` 한 번·prospective Open/Ready/source/epoch/Pod/outbox/목적지 결속. 소비/실행 뒤 사후 결속·권위 상승을 거절하고 이전 replay shape를 유지한다.
 - agent의 `runtime_gsp_observation.py`: 원래 publisher의 `bind()`와 기존 prefix 복사 공통 함수. `observation_outbox.py`의 `existing_writer()`는 기존 observer signer만 사용하며 keyless `existing_only=True` 계약은 바꾸지 않는다.

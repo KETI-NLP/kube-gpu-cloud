@@ -1,6 +1,14 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
-## v0.742 현재 — 미복사 원문 recovery 구현·다음 공식 observer 결속/실제ARM
+## v0.743 현재 — 공식 observer 연결 완료(로컬)·다음 실제ARM/ALL 적격화
+
+[계약/구현/시험/잔여](../../design/gsp-official-observer-binding.md), [원문](../../evidence/gsp-official-observer-binding-2026-10-19.json). 같은 bootstrap/Open 뒤 원래 observer/source/epoch/outbox를 결속하고 같은 actor를 설치한다. Begin/Ready를 로컬 보존·재검사한 뒤 native Create로 진행하며 Raw/terminal prefix도 같은 outbox에 복사한다. worker 간 SQLite 연결을 넘기지 않고 명시적 network flush는 metadata lock 밖에서 기존 headACK/archive를 쓴다. **관련15파일429통과·신규23 포함·실패/오류/skip0·21명령 exit0**·전체700파일22356수집만이다. source1747/이전1738불변·7보정·신규2/보존45/원본11/SQL001..062/uv.lock·기본 native/close AST·descriptor79조건·raw81/JUnit 감사d189c2 exit0이다.
+
+다음 **P1-O3/R2**는 고정 새 코드의 실제 ARM verifier/full pt_regs/x19/LR·CPU/worker/link/miss/FD·원래 source 전달 및 현재 driver ALL/독립 전체 inventory 적격화다. 실제 직전 helper/module/workload·capability/현재 권한과 OS-copy/cgroup/112byte/control RUN 추가 영향을 승인 범위에 대조한다. 현재 metadata/exec SSAR4명령은 기존 UID/boot/helper/restart2·exec yes만 확인한 것이며 실제 loaded module·ARM/GPU/물리 권위가 아니다.
+
+같은 실제 사용자GPU/LWS·독립 whole allocation/end/fence/host FD-VMA·기존 중앙 **비영** usage/release/원장/Credit·지원 다중노드→동일 설치P2→고정P3/RC·안정 source 전수/새 payload/같은 설치 수용이 남는다. 새 exec/host/hook/GPU/DB35/제품 source/Unknown/정산 변경0·제품718/Unknown180/source196/oldGap 새 검증/해제0·첫 배포판 미완료다. 완료 V6/추가4hook·OS·과거 전수 반복·보호 우회·선택 기능0이다.
+
+## v0.742 이력 — 미복사 원문 recovery 구현·다음 공식 observer 결속/실제ARM
 
 [계약/구현/실패·경쟁·재시작](../../design/gsp-original-raw-recovery.md), [원문](../../evidence/gsp-original-raw-recovery-2026-10-19.json). 기존 S1에 원래 observer/source/epoch/outbox/목적지를 소비 전에 결속하고, owner 소실 뒤 기존 signed bootstrap/S1의 커밋 bytes만 읽기 전용으로 복구한다. 기존 head/receipt/ACK/archive·중앙 경로를 재사용하며 native key/센서·없는 Raw/End·새 source/회계기는 없다. **관련15파일491통과·신규83 포함·실패/오류/skip0·warning31·최종 선택21명령 exit0**·전체699파일22333수집만이다. source1745/이전1737불변·4보정·신규4/보존45/원본11/SQL001..062/uv.lock·106원문/JUnit/공통 reader AST·legacy34재생을 audit771dc9 exit0으로 대조했다. 초기 실패·중단/이전·중간 통과는 별도 보존·가산0이다.
 

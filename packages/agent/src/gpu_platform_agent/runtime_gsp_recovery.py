@@ -12,7 +12,6 @@ import sys
 import threading
 
 from gpu_platform_evidence import canonical, digest
-from gpu_platform_evidence import gsp_relay_binding as binding
 from gpu_platform_evidence.node_observation import public_key, sha, shape
 
 from gpu_platform_agent import runtime_bootstrap as bootstrap
@@ -24,6 +23,7 @@ from gpu_platform_agent.observation_outbox import (
 from gpu_platform_agent.observation_remote import ObservationRemote
 from gpu_platform_agent.runtime_allocation_recovery import _OriginalRawJournal
 from gpu_platform_agent.runtime_gsp_observation import bound_outbox, copy_rows, projection_rows
+from gpu_platform_agent.runtime_gsp_observer import inputs as observer_inputs
 from gpu_platform_agent.scoped_runc import (
     DirectoryPin,
     directory_identity,
@@ -54,28 +54,7 @@ def inputs(value):
         check(value["profile"] == PROFILE)
         path_parts(value["directory"])
         sha(value["bootstrap_sha256"])
-        observer = value["observer"]
-        shape(observer, "directory registration_file registration_sha256 key_file transport")
-        for name in ("directory", "registration_file", "key_file"):
-            path_parts(observer[name])
-        sha(observer["registration_sha256"])
-        transport = observer["transport"]
-        shape(
-            transport,
-            "server token_file"
-            + (" ca_file ca_sha256" if "ca_file" in transport or "ca_sha256" in transport else "")
-            + (" connect_address" if "connect_address" in transport else ""),
-        )
-        path_parts(transport["token_file"])
-        binding.destination(dict(server=transport["server"], ca_sha256=transport.get("ca_sha256")))
-        if transport["server"].startswith("https:"):
-            path_parts(transport["ca_file"])
-        else:
-            check(set(transport) == {"server", "token_file"})
-        if "connect_address" in transport:
-            import ipaddress
-
-            check(ipaddress.ip_address(transport["connect_address"]).is_loopback)
+        value["observer"] = observer_inputs(value["observer"])
         return value
     except Exception:
         raise GSPRecoveryError() from None

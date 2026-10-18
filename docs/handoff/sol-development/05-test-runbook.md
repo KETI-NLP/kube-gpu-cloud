@@ -1,6 +1,16 @@
 # 05 — 개발·시험·빌드·증거 기록 실행 안내
 
-## v0.742 현재 — 원문 recovery의 고정 입력·선택 재검증
+## v0.743 현재 — 공식 observer의 고정 소스 로컬 수용
+
+[계약/잔여](../../design/gsp-official-observer-binding.md), [봉인 참조](../../evidence/gsp-official-observer-binding-2026-10-19.json). `/tmp/gp754-official-gsp.2dPTIToP/final` source1747 전후 고정 runner97693은167559 actual exit0·21명령 모두0이다. **15파일429수집/실행/통과·신규23 포함·실패/오류/skip0·warning31**, 전체 **700파일22356은 수집만·전수 실행0**이다. Ruff/format9·mypy7·design/원본11/diff0이다. stage18/smoke10/이전491은 가산하지 않으며 완료 runner/같은 출력을 재실행하지 않는다.
+
+공식 선언/pending/independent/bound의 동일 descriptor·완전 prepare_native wiring·실제 signed S1 결속 선행→같은 actor 설치→Ready local copy→명시적 Raw→terminal FD 정리 후 복사를 검증했다. worker 별 SQLite open/close·정확 prefix 경쟁/반복·fork lock 전 거절·설정/등록/key/token/inode drift·미확정 bind 객체 보존/자동 attach 재시도 거절·outbox 장애가 FD 정리를 막지 않음을 확인했다. network IO 시 다른 thread의 metadata lock 취득도 확인했다. 기존 API의 ACK 유실/lookup-before-retry·archive 회독·source 철회와 비영 Credit/원장/예약 불변은 새 `/tmp` PostgreSQL만 사용했다. kernel/cgroup/driver/BPF와 urllib→ASGI 전송은 TEST이며 실제 pilot TLS/GPU 수용이 아니다.
+
+audit40841의d189c2 actual exit0은 raw81/JUnit 고유 ID/source1747·이전1738불변/7보정/신규2·보존45/원본11/SQL001..062/uv.lock을 대조했다. 고정f9324cd와 원래 native capture class·기본 close AST, 공통 recovery descriptor의79조건 accepted/rejected 결과·오류가 같았다. 초기 optional relay의 타입 축소3오류는 최종 전에 보정했으며 실행하지 않은 red 시험을 주장하지 않는다.
+
+실제 클러스터는 namespace/node/helper 제한 metadata·exec SSAR4명령만 수행했고50573은72a29b actual exit0으로 종료됐다. 같은 UID/boot/helper Running/restart2·exec yes지만 NodeInfo가 실제 loaded module/current GPU inventory를 증명하지 않는다. 실제 exec/host/hook/새 payload/GPU/DB35/Secret/제품 source/Unknown/정산 조회·변경0이다. 다음은 실제 ARM/원래 source/driver ALL 적격화→같은 사용자GPU/LWS/독립 전체 증거/기존 중앙 비영 정산/다중노드→동일 설치P2→고정P3/RC·최종 고정 전수/같은 설치 수용이다. 완료 V6/OS 반복0·첫 배포판 미완료다.
+
+## v0.742 이력 — 원문 recovery의 고정 입력·선택 재검증
 
 [계약/잔여](../../design/gsp-original-raw-recovery.md), [봉인 참조](../../evidence/gsp-original-raw-recovery-2026-10-19.json). `/tmp/gp753-gsp-recovery.T9JfjcwF`의 initial `final` runner72875는ed5707 actual exit1이다. 15파일 중 새 recovery TEST의 없는 directory 예외형 기대만 실패했고 그 파일27통과/1실패를 보존했다. 다른14파일의 생산/시험 입력 불변과 새 recovery 모듈을 import하지 않음을 대조한 뒤, 그 모듈의 native-key 경로 거절 보강·TEST 보정/추가2사례만 `verified` runner31892로 재검증했다. 59ed3c actual exit0·해당30통과이며 다른14파일을 반복하지 않았다.
 

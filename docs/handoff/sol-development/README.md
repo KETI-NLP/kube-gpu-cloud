@@ -1,6 +1,10 @@
 # GPT-5.6-Sol High 개발 인계서
 
-## v0.742 현재 — 원래 S1의 미복사 GSP 원문 복구
+## v0.743 현재 — 공식 observer 설정/결속과 같은 actor 연결
+
+[최신 status](../../design/status.md)·[필수 잔여](04-remaining-work.md)·[공식 observer 계약](../../design/gsp-official-observer-binding.md)을 우선한다. 기존 observer descriptor를 공식 pending/independent/bound/complete 선언에 연결하고 Open→S1 결속→같은 actor 설치→로컬 Ready 보존 뒤 native Create를 수행한다. worker 별 기존 SQLite 연결·명시적 network flush와 terminal FD 정리/복사를 분리하며 새 source/회계기·physical 권위는 없다. 로컬429통과는 실제 ARM/GPU/정산 수용이 아니다. 실제 ARM/원래 source/ALL·같은 사용자GPU/독립 전체 증거/비영 정산·다중노드→동일 설치P2→고정P3/RC가 남고 첫 배포판은 미완료다.
+
+## v0.742 이력 — 원래 S1의 미복사 GSP 원문 복구
 
 [최신 status](../../design/status.md)·[남은 필수 티켓](04-remaining-work.md)·[복구 계약](../../design/gsp-original-raw-recovery.md)을 우선한다. 기존 owner가 소비 전에 S1에 결속한 observer/source/epoch/outbox/목적지만 사용해 커밋된 원문을 읽기 전용 복구한다. native key·센서·없는 Raw/End를 재구성하지 않고 기존 head/ACK/archive 경로를 쓴다. 공식 observer 설정/실제 ARM·같은 사용자GPU/독립 whole/end/fence/기존 중앙 비영 정산·다중노드→동일 설치P2→고정P3/RC는 별도이며 첫 배포판은 미완료다. 완료된 V6 설치·추가4hook·OS는 반복하지 않는다.
 

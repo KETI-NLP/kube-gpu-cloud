@@ -1,0 +1,637 @@
+{
+  "schema": "local-official-gsp-observer-binding-v1",
+  "design_version": "v0.743",
+  "date_kst": "2026-10-19",
+  "database_schema": "062-unchanged",
+  "base_commit": "f9324cd047b6079f1092e0eb11b98a57f762bc4c",
+  "state": "official-original-observer-settings-and-S1-binding-locally-integrated-not-new-payload-or-actual-ARM-GPU-acceptance",
+  "source": {
+    "files": 1747,
+    "manifest": "/tmp/gp754-official-gsp.2dPTIToP/final/source-final.json",
+    "sha256": "1b1ec0a4d726b6448838e79951ff7d74d8e73c4a601192a24c145bf95469837a",
+    "previous_unchanged": 1738,
+    "previous_modified": [
+      "packages/agent/src/gpu_platform_agent/runtime_gpu_host_execution.py",
+      "packages/agent/src/gpu_platform_agent/runtime_gpu_host_runtime.py",
+      "packages/agent/src/gpu_platform_agent/runtime_gsp_origin.py",
+      "packages/agent/src/gpu_platform_agent/runtime_gsp_recovery.py",
+      "packages/agent/src/gpu_platform_agent/runtime_member_resolution.py",
+      "packages/agent/src/gpu_platform_agent/runtime_target_driver.py",
+      "tests/test_gsp_origin_startup.py"
+    ],
+    "new_files": [
+      "packages/agent/src/gpu_platform_agent/runtime_gsp_observer.py",
+      "tests/test_gsp_official_observer.py"
+    ],
+    "frozen_preserved": 45,
+    "original_documents": 11,
+    "SQL001_through_062_and_uv_lock_preserved": true
+  },
+  "implementation": {
+    "closed_official_field": "gsp_observer: existing observer descriptor only; requires original GSP/profile + target_driver_observation",
+    "pending_independent_bound_complete_preserved": true,
+    "shared_pure_recovery_descriptor_validator": true,
+    "startup": "same original bootstrap SHA + capture/Open -> retained relay object -> immutable S1 GSPRelayBound -> same actor Begin/install/Ready/arm -> local Begin/Ready copy and credential/inode check -> native Create",
+    "same_original_source_key_epoch_outbox_destination": true,
+    "native_key_path_guard": "all credential paths cannot name native key before credentials read; different observer public key; private files",
+    "no_network_required_for_local_binding_or_copy": true,
+    "same_worker_SQLite_open_close_no_connection_transfer": true,
+    "original_metadata_lock_for_S1_and_local_copy": true,
+    "explicit_network_flush_without_metadata_or_authority_lock": true,
+    "raw_retained_BEFORE_outbox_copy": true,
+    "uncertain_binding_or_install": "same original objects retained; no automatic reattach/native retry/source replacement/refund",
+    "explicit_copy_flush": "typed retain_gsp_origin copies committed Raw; relay_gsp_origin copies or explicitly flushes without sampler/provider/destination inputs",
+    "terminal_close": "all original GSP/traces/pins/actor FDs cleanup precedes local outbox copy; outbox failure cannot strand owned FD; no numeric FD retry",
+    "existing_central_usage_release_ledger_Credit_unchanged": true,
+    "new_source_key_journal_table_accountant": false,
+    "native_key_independently_attested": false,
+    "physical_authority": false,
+    "accounting_eligible": false,
+    "release_verified": false,
+    "execution_enabled": false,
+    "new_official_payload_deployed": false,
+    "actual_ARM_full_context_or_user_GPU_settlement_accepted": false
+  },
+  "final_related": {
+    "files": 15,
+    "collected": 429,
+    "executed_passed": 429,
+    "new_tests": 23,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "warnings": 31,
+    "per_file": [
+      {
+        "file": "tests/test_gsp_official_observer.py",
+        "passed": 19,
+        "warnings": 3
+      },
+      {
+        "file": "tests/test_gsp_origin_startup.py",
+        "passed": 19,
+        "warnings": 2
+      },
+      {
+        "file": "tests/test_runtime_gsp_recovery.py",
+        "passed": 30,
+        "warnings": 2
+      },
+      {
+        "file": "tests/test_runtime_gsp_actor.py",
+        "passed": 6,
+        "warnings": 2
+      },
+      {
+        "file": "tests/test_runtime_gsp_origin.py",
+        "passed": 24,
+        "warnings": 2
+      },
+      {
+        "file": "tests/test_runtime_gsp_observation.py",
+        "passed": 7,
+        "warnings": 2
+      },
+      {
+        "file": "tests/test_runtime_target_driver_close.py",
+        "passed": 24,
+        "warnings": 2
+      },
+      {
+        "file": "tests/test_runtime_target_driver_startup.py",
+        "passed": 59,
+        "warnings": 2
+      },
+      {
+        "file": "tests/test_runtime_gpu_host_runtime.py",
+        "passed": 27,
+        "warnings": 2
+      },
+      {
+        "file": "tests/test_runtime_gpu_host_execution.py",
+        "passed": 92,
+        "warnings": 2
+      },
+      {
+        "file": "tests/test_runtime_member_resolution.py",
+        "passed": 42,
+        "warnings": 2
+      },
+      {
+        "file": "tests/test_runtime_member_resolution_startup.py",
+        "passed": 26,
+        "warnings": 2
+      },
+      {
+        "file": "tests/test_runtime_gpu_host_prepare_native.py",
+        "passed": 22,
+        "warnings": 2
+      },
+      {
+        "file": "tests/test_observation_remote.py",
+        "passed": 22,
+        "warnings": 2
+      },
+      {
+        "file": "tests/test_gsp_observation_ingest.py",
+        "passed": 10,
+        "warnings": 2
+      }
+    ],
+    "commands_actual_exit_zero": 21,
+    "ruff_format_files": 9,
+    "mypy_production_files": 7
+  },
+  "whole_suite": {
+    "files": 700,
+    "collected_only": 22356,
+    "executed": 0,
+    "passed_not_claimed": true
+  },
+  "verification_layers": {
+    "real_local": [
+      "signed bootstrap/S1/SQLite/outbox/envelopes",
+      "original caller and FD-thread rendezvous",
+      "worker change without cross-thread SQLite connections",
+      "fork rejection before locks",
+      "fresh /tmp PostgreSQL/API atomic commits/archive readback",
+      "ACK-loss injection then receipt lookup before retry",
+      "source revocation/nonzero Credit-ledger-reservation invariance",
+      "network without held metadata lock",
+      "full prepare_native wiring with actual signed fixture"
+    ],
+    "TEST_only": [
+      "kernel/cgroup/BPF/driver/FD-positive inputs",
+      "urllib-to-ASGI adapter and injected network loss",
+      "native port wiring positives are not pilot authority"
+    ],
+    "actual_pilot_network_TLS_GPU_or_fence_validation": false
+  },
+  "audit": {
+    "path": "/tmp/gp754-official-gsp.2dPTIToP/audit-result.json",
+    "sha256": "f19213218b2df41171bc1374dc20d9056b46ecf78fddf125941174e1bb417658",
+    "session_id": 40841,
+    "final_chunk": "d189c2",
+    "actual_exit": 0,
+    "raw_refs": 81,
+    "native_capture_class_AST_unchanged": true,
+    "default_close_AST_unchanged": true,
+    "shared_recovery_descriptor_differential_cases": 79,
+    "comparison": "pinned f9324cd; same accepted/rejected values and errors; pure/CPU comparisons, not actual hardware"
+  },
+  "runner": {
+    "path": "/tmp/gp754-official-gsp.2dPTIToP/run-final.py",
+    "sha256": "9d56b5bb0a53868c7fb52225edd8135344f99f3534a8b8efce2c2fea9e6dbac2",
+    "session_id": 97693,
+    "final_chunk": "167559",
+    "actual_exit": 0
+  },
+  "audit_script": {
+    "path": "/tmp/gp754-official-gsp.2dPTIToP/audit.py",
+    "sha256": "b2a1ceb0a62cdfa3137bb8e931a7723afbb001945898068733c5d274b3b53129"
+  },
+  "nonfinal": {
+    "stage": {
+      "session_id": 20304,
+      "final_chunk": "485d83",
+      "actual_exit": 0,
+      "passed": 18,
+      "included_in_final_passed": false
+    },
+    "smoke": {
+      "session_id": 91932,
+      "final_chunk": "ec16bc",
+      "actual_exit": 0,
+      "passed": 10,
+      "deselected": 28,
+      "included_in_final_passed": false
+    },
+    "initial_mypy": {
+      "session_id": 13483,
+      "final_chunk": "aa06e2",
+      "actual_exit": 1,
+      "errors": 3,
+      "cause": "exact-type/non-None narrowing for optional relay fields; fixed before final source"
+    },
+    "executed_red_test_failures_claimed": 0,
+    "previous_491_or_intermediate_passes_added": false
+  },
+  "current_environment": {
+    "path": "/tmp/gp754-official-gsp.2dPTIToP/current-environment.json",
+    "sha256": "4a8a5b610125750f28eb9c70ba85c3355c0735e062861518b6c1960642317094",
+    "session_id": 50573,
+    "final_chunk": "72a29b",
+    "actual_exit": 0,
+    "commands": 4,
+    "kind": "limited metadata GETs and exec SSAR; not an atomic allocation snapshot or exact HTTP request count",
+    "same_cluster_and_product_namespace_UID_as_prior": true,
+    "spark": {
+      "node_uid": "3b7cf6ae-2634-45f6-9296-55f72f24035e",
+      "boot_id": "740756ad-e5bb-4547-8f43-85c3dba85604",
+      "nodeinfo_kernel": "7.0.0-1019-nvidia",
+      "architecture": "arm64",
+      "helper_uid": "5a209c69-1b17-49fe-bf2c-6e3d564e8750",
+      "helper_running": true,
+      "restarts": 2,
+      "exec_SSAR": "yes"
+    },
+    "nodeinfo_or_SSAR_is_not_loaded_module_capability_or_GPU_authority": true,
+    "actual_exec_host_hook_GPU_DB35_Secret_product_source_Unknown_or_settlement_access": false
+  },
+  "raw_references": {
+    "final/collection.stderr": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "final/collection.stdout": {
+      "sha256": "e70c825a35237b36e774617394fdfbba722b47888c71efba69bed8502568c4bc",
+      "bytes": 23748703
+    },
+    "final/collection.terminal.json": {
+      "sha256": "abe06f13cafdbce9d37a3b6063a3a351ec6bb4c9aa0977476b1a0b1bc81396d0",
+      "bytes": 211
+    },
+    "final/design.stderr": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "final/design.stdout": {
+      "sha256": "0d6ed9f37c5fdf242c2902fe78fcb5aa4171efceb50aa679452205967dac26f4",
+      "bytes": 91
+    },
+    "final/design.terminal.json": {
+      "sha256": "dabc6c683039517e0e3783234fcf7d935628b78b0cdbd9b26369a01e9c6370ca",
+      "bytes": 148
+    },
+    "final/diff.stderr": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "final/diff.stdout": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "final/diff.terminal.json": {
+      "sha256": "625aea47e2f8c27358f16e5c33815fcc612cc9a79ea710192eed41183d6f274a",
+      "bytes": 97
+    },
+    "final/format.stderr": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "final/format.stdout": {
+      "sha256": "2ce9758b9f8abd876ec3e76c589e099e8b05377b1e7ea2331e81ee80f07bdff8",
+      "bytes": 26
+    },
+    "final/format.terminal.json": {
+      "sha256": "18731b58d3d731368d42069a826749144f61c4dab994c340157fd61f98bc0af5",
+      "bytes": 765
+    },
+    "final/mypy.stderr": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "final/mypy.stdout": {
+      "sha256": "050c52a2b0c61e8b681ef5c485e0bc03340b8d55148e0acef27d744c8be42033",
+      "bytes": 43
+    },
+    "final/mypy.terminal.json": {
+      "sha256": "a4cd55fe989488c12ff5e344e37d3a519662b16c58346f05e572b53f7eda28ea",
+      "bytes": 651
+    },
+    "final/related-00.stderr": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "final/related-00.stdout": {
+      "sha256": "d2fab8d0809034c8f301905c2b6463ccc305de405d371ff1e1d34f0a4433699f",
+      "bytes": 1287
+    },
+    "final/related-00.terminal.json": {
+      "sha256": "a9e770fbfb438e8d048988d050aaf74c6bef963a7da4bd13dc4d0ffe65d492b9",
+      "bytes": 389
+    },
+    "final/related-00.xml": {
+      "sha256": "6da2af2120dc2e53ae8d0834103066f5fc5dad5f3db5813c676fa0c7a4e0a9b9",
+      "bytes": 3094
+    },
+    "final/related-01.stderr": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "final/related-01.stdout": {
+      "sha256": "71e9b379a0263dedbfbab5e2362da4ed6da9429812b5fd14d75b3a9616ca7c6e",
+      "bytes": 979
+    },
+    "final/related-01.terminal.json": {
+      "sha256": "3e4ad4be34c1b8b32f30758f7b6fd0f86dc681c7a4be292a1265d6fed5a5adfb",
+      "bytes": 386
+    },
+    "final/related-01.xml": {
+      "sha256": "2f0c751bb11bbda7bd2684764d5c746b8f164d78307b12d854a5af8a2b709640",
+      "bytes": 3482
+    },
+    "final/related-02.stderr": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "final/related-02.stdout": {
+      "sha256": "fac0446c864332ac0400f2578d84a5017f48aaf5f7569bca3933b29da970ad04",
+      "bytes": 990
+    },
+    "final/related-02.terminal.json": {
+      "sha256": "f24707989242bd2f8ce17bf4bd5e4c90c65ed23a12b21ccd2d3ca7ae7083934e",
+      "bytes": 388
+    },
+    "final/related-02.xml": {
+      "sha256": "8d34b1fe1b712ce69ffdaa81662d0285b03fbf356da21513787d5365ae92500f",
+      "bytes": 4931
+    },
+    "final/related-03.stderr": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "final/related-03.stdout": {
+      "sha256": "0783ece3e2ec29d5bb9da1a25623754c4d50c0e8f80476ebe2260afca812f5a1",
+      "bytes": 978
+    },
+    "final/related-03.terminal.json": {
+      "sha256": "4b2a4d5bc72d0669d0829c25994d63c6b24e67ba7f39b75c7268b7dd99275033",
+      "bytes": 385
+    },
+    "final/related-03.xml": {
+      "sha256": "1c961b5b3ec0a0cbec454f71b6ce661e804c30530291f18da31582a5187e8a45",
+      "bytes": 1228
+    },
+    "final/related-04.stderr": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "final/related-04.stdout": {
+      "sha256": "f943d9e456bf42305e38ae69952853d4cf1093cb718109b575fd70de3e058371",
+      "bytes": 990
+    },
+    "final/related-04.terminal.json": {
+      "sha256": "59c07210b089e98106f36c573423ac3a15d08ab34b633bf7528a9f51486b8ce3",
+      "bytes": 386
+    },
+    "final/related-04.xml": {
+      "sha256": "6b3810cc7dd3f20d4beace57b8ae1cbe51e1a887b024943bb1057d337627d100",
+      "bytes": 3996
+    },
+    "final/related-05.stderr": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "final/related-05.stdout": {
+      "sha256": "da2f00791b7b76a67d805c7e30598d7f874f79ceeb3cf63c7984f900d3f94e84",
+      "bytes": 978
+    },
+    "final/related-05.terminal.json": {
+      "sha256": "83c53272957b34c3679acb37b4c834cffc6b293106f956decef847e3fb7bc423",
+      "bytes": 391
+    },
+    "final/related-05.xml": {
+      "sha256": "daa3a4fd303baa2db91c27bc66fd58211b4f89935448dfde88b2f7a07484bc87",
+      "bytes": 1483
+    },
+    "final/related-06.stderr": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "final/related-06.stdout": {
+      "sha256": "b232c0c06b35c344eebd76ba300981a2b6326108ff9228229e4842ccb367b994",
+      "bytes": 990
+    },
+    "final/related-06.terminal.json": {
+      "sha256": "b7a392d05c5052b39154caa6c5891719c64265ba1a0bdc03fa12bfa8ec803fa0",
+      "bytes": 395
+    },
+    "final/related-06.xml": {
+      "sha256": "a4a63dbe61e752df0b5f5a12535253526d87df411adb25bf1a18f60e9560bc9f",
+      "bytes": 5353
+    },
+    "final/related-07.stderr": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "final/related-07.stdout": {
+      "sha256": "c5877835d81c390254d6104f1978b1c36deffb7faff217792c0a95e0c5c74fb0",
+      "bytes": 990
+    },
+    "final/related-07.terminal.json": {
+      "sha256": "068c6d97567eb88af67b7ead416486f3f42a52cd27c46d5a50a8de5551ef7b78",
+      "bytes": 397
+    },
+    "final/related-07.xml": {
+      "sha256": "9eb7eb38ee56c0e671b1baf195deb0e92023216d8344a6c04f99471098d541a4",
+      "bytes": 12020
+    },
+    "final/related-08.stderr": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "final/related-08.stdout": {
+      "sha256": "6729c94f86b6a0ee35a607e7dfab445fd449fab63df456f8460bba9eb7139e6f",
+      "bytes": 979
+    },
+    "final/related-08.terminal.json": {
+      "sha256": "24ef197d9bc41b1ce6d51681bb67386877ef42caf4d5fa2b854d3797d86decfd",
+      "bytes": 392
+    },
+    "final/related-08.xml": {
+      "sha256": "257ab01b1297c5eaf403b91b52ce3d8b4d5c3592678a2d6f404f42d5af5482af",
+      "bytes": 4547
+    },
+    "final/related-09.stderr": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "final/related-09.stdout": {
+      "sha256": "b65cced64dcb9d44acae4e5b25885fd448321445d0205e28b858c87334720a4a",
+      "bytes": 1058
+    },
+    "final/related-09.terminal.json": {
+      "sha256": "2e32dabddd8399fc98fabb942518c2427df4dab3857fbbd119a377bbe16d32e6",
+      "bytes": 394
+    },
+    "final/related-09.xml": {
+      "sha256": "77632ff8d5ae2c98a02dac90e9f8bfb214849539d3d401053e6549ab272959bd",
+      "bytes": 15651
+    },
+    "final/related-10.stderr": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "final/related-10.stdout": {
+      "sha256": "943c1797c097d531fd4d33e60cd6e227ac4ff6b023fbaa36e485e9300364a5bd",
+      "bytes": 990
+    },
+    "final/related-10.terminal.json": {
+      "sha256": "2dc533e2caea06fcf983f0396df43e7f724f03fe8ae22abc4536960b786a4b80",
+      "bytes": 393
+    },
+    "final/related-10.xml": {
+      "sha256": "4b92d7bf37097c3d574d162b75615375b802550885d16e3c27ba441086da9e99",
+      "bytes": 6819
+    },
+    "final/related-11.stderr": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "final/related-11.stdout": {
+      "sha256": "8c74d7eee4225746c851543e189f58e1070b42363f9dc08d6608f9ba833538d2",
+      "bytes": 978
+    },
+    "final/related-11.terminal.json": {
+      "sha256": "7b00ba31c3dda40f6141864e2b12f390fb81873c06792cfa087248b022b010f8",
+      "bytes": 401
+    },
+    "final/related-11.xml": {
+      "sha256": "38628f0806e2edc319311950b78045695937f037777c3d31c0328c86444482c8",
+      "bytes": 4468
+    },
+    "final/related-12.stderr": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "final/related-12.stdout": {
+      "sha256": "08574caef6e5e46fc20ef33039bc2f70f0ab487873eaf939a4f225236142654b",
+      "bytes": 989
+    },
+    "final/related-12.terminal.json": {
+      "sha256": "e66ac605ea75f0cf03a52cadcce8b711e0dbde6365706bc073d5da1ff3edc874",
+      "bytes": 399
+    },
+    "final/related-12.xml": {
+      "sha256": "b2bb7d538e40fa0ff74d6517d0386311d37eadeee0af47c6c4ce0d0e4f1c4774",
+      "bytes": 3862
+    },
+    "final/related-13.stderr": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "final/related-13.stdout": {
+      "sha256": "96a9ae491e4dc3ec7430d445a2c44af485a3d529d4acacc1b9aef008937d1792",
+      "bytes": 978
+    },
+    "final/related-13.terminal.json": {
+      "sha256": "15a7595340e4dbb1f69b9da009bb5c246a6d54a5e50a560668e293cd9034853e",
+      "bytes": 386
+    },
+    "final/related-13.xml": {
+      "sha256": "7897eef66b96052b74aacec3ae8e5f9fd7de63d291ec090ac98158ee7e71f4b0",
+      "bytes": 3570
+    },
+    "final/related-14.stderr": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "final/related-14.stdout": {
+      "sha256": "17513c9aa2095f8ca37ec21350794b3b74e267826ae74a225714082f1ecfd636",
+      "bytes": 979
+    },
+    "final/related-14.terminal.json": {
+      "sha256": "6e3a61e671a8cf46f8f8dc928d0bc83801ade9bc1e90b5612fc2d6a4402928c1",
+      "bytes": 390
+    },
+    "final/related-14.xml": {
+      "sha256": "a0c32e7a67cf0589c17e7f12286de5272fdd75d76201cf7c1354f6a278509e89",
+      "bytes": 1777
+    },
+    "final/result.json": {
+      "sha256": "8f2aa91e873c02c9b620516149b102d67658edf3e7057b66e07026c56b5f4247",
+      "bytes": 11434
+    },
+    "final/ruff.stderr": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "final/ruff.stdout": {
+      "sha256": "82b3e6a6c090a57601d22943bd23fca9218d1031dbe5a7b754092f9a156b4f18",
+      "bytes": 19
+    },
+    "final/ruff.terminal.json": {
+      "sha256": "f0816c3781eccd0baf7abe020a411cfdb00a32cf6014948ac555b8ef959eb55b",
+      "bytes": 747
+    },
+    "final/source-before.json": {
+      "sha256": "1b1ec0a4d726b6448838e79951ff7d74d8e73c4a601192a24c145bf95469837a",
+      "bytes": 216112
+    },
+    "final/source-final.json": {
+      "sha256": "1b1ec0a4d726b6448838e79951ff7d74d8e73c4a601192a24c145bf95469837a",
+      "bytes": 216112
+    }
+  },
+  "additional_references": {
+    "current-environment.json": {
+      "sha256": "4a8a5b610125750f28eb9c70ba85c3355c0735e062861518b6c1960642317094"
+    },
+    "read-environment.py": {
+      "sha256": "7ee1e7398b0accc9d157af6af96272e7d5b3c79e6e9b57e99ba043fe4e69fff7"
+    },
+    "stage.stdout": {
+      "sha256": "2a2789a656be9c89edfb9132fe0aba6b8b06d3bf1f5035bbc568f320138a012b"
+    },
+    "stage.stderr": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "stage.xml": {
+      "sha256": "54e0779a2f76d689726f76482bbc765a54f901f2afb4ef55c6d6be2e76d4b940"
+    },
+    "stage.terminal.json": {
+      "sha256": "d9251012adfaa12952488cc955eb9ff51e68ce6f9bc43d3ce536020b2e611eeb"
+    },
+    "smoke.stdout": {
+      "sha256": "ab8a88d0ab90c9fe82c863b0b469ff010eb258733ef3642eeb930bae44c72fe3"
+    },
+    "smoke.stderr": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "smoke.xml": {
+      "sha256": "b05e0c13cfd394959101c151cdc2e0ab7a3406b39a5ac204cd30b38bd4860956"
+    },
+    "smoke.terminal.json": {
+      "sha256": "056487736a7eacb41e8c20a5d57a2a29aa16fb7381a9497947d9f5b041049940"
+    },
+    "environment-exec-permission.stdout": {
+      "sha256": "5040625b1fb6fa4af07226683f6e6003b29e5e70b16f8cfb24be7a752393f0ee"
+    },
+    "environment-helper.stdout": {
+      "sha256": "b7c00c1ccafda3582d96bec0927139f99204070835c631e92717910ee35bc282"
+    },
+    "environment-namespaces.stdout": {
+      "sha256": "453069f797b34f85634339852d7ad9847838ccf0189b8129d44ff30517ff9be7"
+    },
+    "environment-nodes.stdout": {
+      "sha256": "014e75e44394a01a24707acd428aa1ee84f25fd3566fc9830ca67dcf60de0542"
+    },
+    "environment-exec-permission.stderr": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "environment-helper.stderr": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "environment-namespaces.stderr": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "environment-nodes.stderr": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  },
+  "historical_product": "718 / Unknown180 / source196 / oldGap not freshly queried/revalidated/released",
+  "first_release_complete": false,
+  "next": [
+    "P1-O3/R2 fixed payload and actual ARM verifier/full pt_regs/x19/LR/CPU/worker/link/miss/FD/original-source delivery qualification; validate current helper/module/workload/capabilities and OS-copy/cgroup/112-byte/control RUN impact against approval before actual action",
+    "verify current driver ALL/independent whole inventory and same user GPU/LWS whole allocation/end/fence/host FD-VMA with existing central nonzero settlement and supported multi-node results",
+    "same-install P2 offline/TLS/separate DB roles/migrate -> owner bootstrap -> check/API/CLI/worker/limited credentials/recovery",
+    "fixed P3 fault/upgrade/sensitive backup-restore/source revocation/RPO-RTO/runbook/RC, stable-source whole regression and same-install acceptance"
+  ],
+  "not_repeated": [
+    "completed V6 install/additional 4 hooks/owner-loss",
+    "completed OS/driver upgrade",
+    "historical full suites"
+  ],
+  "no_protection_bypass_or_Unknown_source_rekey": true
+}
