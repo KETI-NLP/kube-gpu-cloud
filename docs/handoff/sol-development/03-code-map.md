@@ -1,6 +1,12 @@
 # 03 — 코드·시험 수정 위치 지도
 
-## v0.744 현재 — Free 복귀 CFG와 실제 ARM load-only
+## v0.745 현재 — 기존 Free-copy 세션의 프로세스 소유권
+
+- `gsp_free_diagnostic.py`: 원래 PID 고정·state/observe/finish 잠금 전 검사·current callback 전후 검사·foreign 예외/GAP 변경 거절. 같은 PID의 mutex/CAS·정확 재전송은 유지한다. 새 physical/backend/회계기나 wire schema가 아니다.
+- `test_gsp_session_owner.py`: 실제 fork의3operation×locked/unlocked6건, decode 전/후 callback fork2건. 자식 fresh session RX는 GAP, 부모는 원래 상태와 정상 RX 처리 능력을 유지한다.
+- [실제 재현·기존 선언/ARM 바이트 대조·다음 수용](../../design/gsp-free-session-process-owner.md): 관련570통과/전체22371수집만·actual cluster/GPU/DB/정산0이다. 원래 source/실제 제한 capture·지원 driver ALL/독립 전체 증거는 별도 수용한다.
+
+## v0.744 이력 — Free 복귀 CFG와 실제 ARM load-only
 
 - `gsp_free_copy_program.py`: 모든 return 경로 뒤의 unreachable jump1개만 제거했다. entry bytes·도달 CFG·읽기/기존 CAS/phase/권위 조건은 유지한다.
 - `test_gsp_program_cfg.py`: LD_IMM64 continuation을 제외하고 조건 양쪽 edge의 도달 가능성을 확인하는 TEST 전용 회귀7건이다. 커널 verifier나 source/physical 인증기가 아니다.

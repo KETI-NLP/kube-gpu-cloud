@@ -1,6 +1,10 @@
 # GPT-5.6-Sol High 개발 인계서
 
-## v0.744 현재 — 실제 ARM verifier 거절 보정·다음 실제capture/전체 증거
+## v0.745 현재 — Free 세션의 fork 상속/잠금 차단·실제수용 잔여
+
+[최신 status](../../design/status.md)·[필수 잔여](04-remaining-work.md)·[fork 재시작 보정](../../design/gsp-free-session-process-owner.md)을 우선한다. 기존 offline Free-copy 세션의 생성 PID·잠금 전/callback 전후 소유권을 검사해 자식의 부모 TX 채택과 상속 mutex 대기를 차단했다. 신규8/관련570통과·전체22371수집만이며 원래 source/실제 collector·GPU/physical·정산 수용이 아니다. 기존 ARM5template bytes는 같아서 재로드하지 않았다. 추가 영향 범위의 실제 capture/기존 relay·지원 ALL/독립 전체 증거→같은 사용자GPU/LWS·비영 중앙 정산/다중노드→동일 설치P2→고정P3/RC가 남는다. 첫 배포판 미완료·Unknown/oldGap 보존·완료 V6/OS/전수 반복·선택 기능0이다.
+
+## v0.744 이력 — 실제 ARM verifier 거절 보정·다음 실제capture/전체 증거
 
 [최신 status](../../design/status.md)·[필수 잔여](04-remaining-work.md)·[실제 ARM 결과](../../design/gsp-arm-load-verifier.md)를 우선한다. Free return dead jump의 실제 verifier 거절을 재현·보정하고 현재5template load-only 수용/자기 FD 정리를 확인했다. 관련530통과·신규7/전체22363수집만이며 원래 source/실제capture/GPU/physical·정산 수용과 구분한다. 다음은 추가 영향 범위의 os_mem_copy2hook·원래 S1/source/module/제한112byte·CPU/worker/link/miss/FD/기존 relay와 driver ALL/독립 전체 증거다. 같은 사용자GPU/LWS·비영 중앙 정산/다중노드→동일 설치P2→고정P3/RC가 남고 첫 배포판은 미완료다. 완료 V6/OS·과거 전수 반복·보호/회계 우회0이다.
 

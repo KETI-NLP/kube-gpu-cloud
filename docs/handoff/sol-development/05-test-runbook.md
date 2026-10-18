@@ -1,6 +1,14 @@
 # 05 — 개발·시험·빌드·증거 기록 실행 안내
 
-## v0.744 현재 — actual ARM load-only와 로컬 회귀의 분리
+## v0.745 현재 — 실제 local fork와 offline 회귀·ARM 재실행 분리
+
+[계약·잔여](../../design/gsp-free-session-process-owner.md), [봉인 참조](../../evidence/gsp-free-session-process-owner-2026-10-19.json). `/tmp/gp756-free-session.vzYylmwS`를 보존한다. red8960의5c1548 exit1은 기존 세션의 fork6사례 모두 실패·callback2건 미선택이다.3개는 자식의 잘못된 상태/응답 수용,3개는 상속 mutex 대기였다. TEST 자신의 자식만 정리했다. green7910의048c31 exit0은 신규8/기존133을 합친141통과이며 최종에 가산하지 않는다.
+
+고정 source1749의98955는e4d30c actual exit0·15명령 모두0·**관련9파일570수집/실행/통과·신규8 포함·실패/오류/skip0·warning19**이다. 전체 **702파일22371은 수집만·전수 실행0**이다. 정상 UID·없는 kubeconfig/offline·새 `/tmp` PostgreSQL fixture만 썼다. fork8건은 실제 로컬이며 packet/current/cgroup/kernel/센서는 TEST다. 기존 정상 worker8경쟁·정확 재전송/CAS·순서/철회/누락/재시작·원문 보존/중앙 비영 회계 불변 회귀도 포함한다.
+
+audit189e49 exit0은 raw62/JUnit 고유 ID/source1749 전후SHA·이전1747불변/생산1보정/TEST1신규·보존45/원본11/SQL001..062/uv.lock·동일 PID old/new36결과·나머지 선언 AST·기존 ARM5template bytes 동일성을 대조했다. actual ARM/실행 cluster/host/GPU/DB35/source/Unknown/정산 접근0·같은 load/완료 reader/O_EXCL writer 재실행0이다. 다음 실제 제한 capture/기존 전달·지원 ALL/독립 전체 증거/같은 사용자GPU·비영 정산/다중노드→동일 설치P2→고정P3/RC·최종 고정 전수/달라진 payload 수용이 남는다.
+
+## v0.744 이력 — actual ARM load-only와 로컬 회귀의 분리
 
 [실제 거절·보정·잔여](../../design/gsp-arm-load-verifier.md), [봉인 참조](../../evidence/gsp-arm-load-verifier-2026-10-19.json). `/tmp/gp755-arm-verifier.mJjQrolC`를 보존한다. actual-load-v2의5개 중4수용/Free return errno22, actual-diagnostic의 동일log SHA/unreachable182, actual-corrected의 보정186명령 수용을 순서대로 따른다. 원격 script는 synthetic labels의 map/create·program/load만 허용하고 raw verifier text/주소를 내보내지 않는다. attach/perf/link/map-update/RUN/pin/GPU/host 파일/DB·권한 변경0·총소유12FD/peak2·매번 원래 FD집합 복원이다.
 

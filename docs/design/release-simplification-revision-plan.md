@@ -1,6 +1,12 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
-## v0.744 현재 — 실제 verifier 선행으로 죽은 명령1개만 보정
+## v0.745 현재 — 잠금 초기화/세션 재구성 없이 원래 PID 경계 보정
+
+[실제 fork 재현](gsp-free-session-process-owner.md)으로 기존 offline Free TX/RX 세션의 부모 요청 채택/상속 mutex 대기를 확인했다. 원래 PID 검사만 잠금 전·current callback 전후에 추가하고 자식의 inherited 상태/GAP 변경을 거절한다. 잠금 강제 초기화·부모 TX 채택·자동 resync·새 epoch/source/table/회계기를 만들지 않는다. 같은 PID의 worker 경쟁/CAS·정확 재전송·기존 decoder/wire는 유지한다.
+
+[봉인 기록](../evidence/gsp-free-session-process-owner-2026-10-19.json): 신규8/관련570통과·전체22371수집만·동일 PID36조건/다른 선언 AST·기존 ARM5template bytes 동일·source1749/보존45/원본11/SQL001..062/uv.lock 유지다. 이번 actual cluster/host/GPU/DB35/정산0·완료 ARM/V6/OS/과거 전수 반복0이다. 추가 영향 범위의 실제 capture/기존 전달·지원 ALL/독립 전체 증거·같은 사용자GPU/LWS/비영 정산/다중노드→동일 설치P2→고정P3/RC라는 종료 범위와 Unknown/oldGap 보존을 유지한다. 첫 배포판 미완료·선택 기능0이다.
+
+## v0.744 이력 — 실제 verifier 선행으로 죽은 명령1개만 보정
 
 [ARM 실제 결과](gsp-arm-load-verifier.md): 완료 V6 설치/4hook·OS를 반복하지 않고 attach/RUN 없는 최소 kernel-load부터 검사했다. CPU event interpreter가 놓친 Free return dead182를 실제 거절과 local CFG red로 재현하고 jump1개만 제거했다. 새 production validator/backend/권한/회계기·조건을 추가하지 않았다. 변경하지 않은4template은 재로드하지 않고 보정1개만 수용·owned FD 정리했다.32seed/64도달 CFG·entry bytes 동등성과 관련530통과/전체22363수집만을 구분한다.
 

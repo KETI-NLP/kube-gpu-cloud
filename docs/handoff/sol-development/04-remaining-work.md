@@ -1,6 +1,14 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
-## v0.744 현재 — 실제 ARM load-only 수용·다음 실제capture/독립 전체 증거
+## v0.745 현재 — Free 세션의 실제 fork 재시작 결함 보정·실제P1 잔여
+
+[재현/구현/시험](../../design/gsp-free-session-process-owner.md), [봉인 기록](../../evidence/gsp-free-session-process-owner-2026-10-19.json). 기존 offline Free-copy 세션은 PID 검사 없이 부모 TX/상태를 자식에 상속하거나 잠금에서 멈췄다. 실제 fork6red를 보존하고 잠금 전·callback 전후 소유권 검사·foreign 예외의 불변 상태로 보정했다. 신규8 포함 **관련9파일570통과·실패/오류/skip0·15명령/audit189e49 exit0·전체702파일22371수집만**이다. source1749/이전1747불변·1보정/1신규·보존45/원본11/SQL001..062/uv.lock·동일PID36조건/나머지 선언 AST·기존 ARM5template bytes를 대조했다.
+
+다음 **P1-O3/R2**는 원래 source/S1/module의 실제 os_mem_copy 제한 capture·full pt_regs/x19/LR/CPU/worker/link/miss/철회/FD 정리·기존 raw/headACK/archive 및 지원 driver ALL/독립 완전 inventory·allocation/end/fence/host FD-VMA다. 추가2hook/328byte/최대8FD/112byte/control RUN 범위는 이전에 제시했고 새 답변을 가정하지 않는다. 이번 actual cluster/helper/host/GPU/DB35/제품 source/Unknown/정산 접근0·ARM 재로드0이며 local fork 수용을 실제 collector/physical 수용으로 쓰지 않는다.
+
+같은 사용자GPU/LWS·기존 중앙 비영 usage/release/원장/Credit·지원 다중노드→동일 설치P2 공식 여정/복구→고정P3/RC·안정 source 전수/달라진 payload·같은 설치 수용이 남는다. 역사 Unknown/oldGap 보존·source/회계 우회/선택 기능/완료 V6·OS·과거 전수 반복0·첫 배포판 미완료다.
+
+## v0.744 이력 — 실제 ARM load-only 수용·다음 실제capture/독립 전체 증거
 
 [실제 실패·최소 보정·다음 시험](../../design/gsp-arm-load-verifier.md), [봉인 기록](../../evidence/gsp-arm-load-verifier-2026-10-19.json). 기존 Spark/helper/boot/module 대조 뒤 실제 unattached load5개 중 Free return만 unreachable182로 거절됐다. 같은 local CFG red를 추가하고 dead jump1개 제거·해당1개 ARM 재로드 수용/자기 FD 정리를 확인했다. **관련10파일530통과·신규7 포함·실패/오류/skip0·16명령/audit211b7f exit0·전체701파일22363수집만**이다. source1748/이전1746불변·1보정/1신규·보존45/원본11/SQL001..062/uv.lock을 유지했다.
 

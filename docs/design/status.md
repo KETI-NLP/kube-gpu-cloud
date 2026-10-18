@@ -1,4 +1,14 @@
-# v0.744 현재 — 실제 ARM verifier 거절 보정·5template 수용·관련530통과
+# v0.745 현재 — Free 진단 fork 상속 차단·관련570통과
+
+[실제 로컬 재현·보정·잔여](gsp-free-session-process-owner.md), [봉인 검증](../evidence/gsp-free-session-process-owner-2026-10-19.json). 기존 offline Free TX/RX 세션의 생성 PID를 고정했다. 수정 전 실제 fork6사례에서 unlocked3개는 부모 TX/상태를 상속·진행했고 locked3개는 상속 mutex에서 멈췄다. 잠금 진입 전·current callback 전후·예외/GAP 변경 전 소유권 검사로 거절한다. callback 안의 fork2건도 추가했고, 자식 fresh session의 RX-only는 기존 GAP·부모/같은 PID worker의 CAS/재전송은 유지한다. qualified collector나 원래 source/physical 인증 기능은 아니다.
+
+최종 **관련9파일570수집/실행/통과·신규8 포함·실패/오류/skip0·warning19·15명령 actual exit0**이다. 전체 **702파일22371수집만·최신 전수 실행0**이다. audit189e49 exit0은 raw62/JUnit/source1749 전후SHA·이전1747불변/생산1보정/TEST1신규·보존45/원본11/SQL001..062/uv.lock, 동일 PID old/new36조건·나머지 선언 AST·이전 ARM5template bytes 불변을 대조했다. 초기 red6실패/집중green141·과거 통과를 가산하지 않는다. fork는 실제 로컬이며 packet/current·kernel/cgroup/센서는 TEST, 필요한 S1/SQLite·API는 실제 새 `/tmp` PostgreSQL이다.
+
+이번 actual cluster/host/helper/GPU/DB35/제품 source/Unknown/정산 조회·변경0이며 이전 ARM load를 재실행하지 않았다. 과거 제품718/Unknown180/source196/oldGap 기록을 새 검증·해제로 표시하지 않는다. payload 설치·source 회전·새 table/회계기·물리 권위0·첫 배포판 미완료다.
+
+다음 **P1-O3/R2**는 원래 source/S1/module의 실제 제한 capture·full registers/CPU/worker/link/miss/철회/FD·기존 raw/headACK/archive와 현재 지원 driver ALL/독립 완전 inventory·allocation/end/fence/host FD-VMA다. 앞서 제시한 추가 os_mem_copy2hook/328byte/최대8FD/112byte/control RUN 범위는 답변을 임의로 가정하지 않는다. 같은 사용자GPU/LWS·기존 중앙 비영 정산/지원 다중노드→동일 설치P2→고정P3/RC·안정 source 전수/달라진 payload/같은 설치 수용을 유지하며 완료 V6/OS/과거 전수 반복·보호/Unknown/source 우회·선택 기능0이다.
+
+# v0.744 이력 — 실제 ARM verifier 거절 보정·5template 수용·관련530통과
 
 [실제 거절·보정·잔여](gsp-arm-load-verifier.md), [봉인 검증 기록](../evidence/gsp-arm-load-verifier-2026-10-19.json). 현재 기존 Spark/helper UID·boot·root capability·loaded module580.178.04/kernel7.0.0-1019를 확인하고 **부착/RUN 없는** 실제 ARM program-load를 수행했다. 원래 요청 entry/return/arm·Free entry는 수용됐지만 Free return은 unreachable insn182/errno22로 거절됐다. 로컬 CFG도 같은182를 재현했고 dead jump1개만 제거했다. 보정된 return만 실제 재로드해 수용·자기 FD 정리를 확인했다. 변경하지 않은4개와 합쳐 현재 emitter의5개 합성 scope template이 verifier를 통과했다. 원래 source/GPU/physical 수용은 아니다.
 

@@ -9,6 +9,7 @@ path; this module neither registers a physical profile nor persists replay state
 """
 
 import hashlib
+import os
 import struct
 import threading
 from collections.abc import Callable
@@ -184,8 +185,11 @@ class State:
 class FreeCopySession:
     """One pair, bounded RAM state and in-process CAS; no durable ACK or recovery.
 
-    A new instance has no prior TX: RX after restart becomes GAP. Replaying both
-    retained raw events can reproduce a diagnostic only, not current authority.
+    A new instance has no prior TX: RX after restart becomes GAP. Forked children
+    cannot inherit the original session, even with the same untrusted labels.
+    Check process ownership BEFORE every inherited lock and around callbacks.
+    Replaying both retained raw events can reproduce a diagnostic only, not
+    current authority.
     Queue anchors need a future qualified collector; taking observed numbers as
     anchors cannot establish complete queue history. Other traffic/interleaving
     and sequence wrap are unsupported, never silently skipped or resynchronized.
@@ -202,29 +206,38 @@ class FreeCopySession:
         self._state = State()
         self._last: Copy | None = None
         self._last_revision: int | None = None
+        self._pid = os.getpid()
         self._lock = threading.Lock()
+
+    def _owned(self) -> None:
+        _require(self._pid == os.getpid(), "session-owner")
 
     @property
     def state(self) -> State:
+        self._owned()
         with self._lock:
             return self._state
 
     def _gap(self, reason: str) -> None:
+        self._owned()
         self._state = State(self._state.revision + 1, "gap", reason)
         self._last = None
         self._last_revision = None
 
     def _current(self, current: Callable[[], Binding]) -> Binding:
+        self._owned()
         try:
             value = current()
         except Exception:
             raise DiagnosticError("current-reader-failed") from None
+        self._owned()
         _require(type(value) is Binding and value == self._binding, "current-binding")
         return value
 
     def observe(
         self, copy: Copy, *, expected_revision: int, current: Callable[[], Binding]
     ) -> State:
+        self._owned()
         with self._lock:
             _require(type(expected_revision) is int and expected_revision >= 0, "revision")
             _require(self._state.phase != "gap", "gap")
@@ -269,12 +282,14 @@ class FreeCopySession:
             except StaleRevision:
                 raise
             except Exception as error:
+                self._owned()  # A callback fork cannot mutate the inherited state.
                 reason = str(error) if type(error) is DiagnosticError else "current-reader-failed"
                 self._gap(reason)
                 raise DiagnosticError(reason) from None
 
     def finish(self, *, expected_revision: int) -> State:
         """Explicit stream end with no response remains GAP, never timeout release."""
+        self._owned()
         with self._lock:
             if type(expected_revision) is not int or expected_revision != self._state.revision:
                 raise StaleRevision("stale-revision")
