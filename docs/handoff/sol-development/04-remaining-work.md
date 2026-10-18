@@ -1,6 +1,14 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
-## v0.746 현재 — CLASS/Subdevice의 실제 양성·아직 full authority 아님
+## v0.747 현재 — 실제 CUDA memory 양성 완료·원래 사용자/전체 증거 잔여
+
+[실제 결과·다음 수용](../../design/rm-cuda-memory-visibility.md), [봉인 기록](../../evidence/rm-cuda-memory-visibility-2026-10-19.json). 현재 Spark GB10의 자기 context1개/16KiB 왕복 복사·API15회 status0·두 child exit0/부모FD 복원을 실제 확인했다. Free0 뒤 context memory 비영과 context 종료 뒤 PID 생존 중6필드0을 구별했다. **사용자 LWS/원래 source/S1·독립 전체 end/fence·비영 중앙 정산은 아직 수용되지 않았다.** 신규 합성20/관련202통과·전체22391수집만이며 생산0/TEST1신규·이전1749불변/현재1750·보존45/원본11/SQL001..062/uv.lock 유지·DB35/Unknown/source/oldGap/정산 접근0이다.
+
+다음 **P1-O3/R2**는 이 양성을 포함한 exact580 새 명시적 범위 계약 가능성·공유/위임/지연/GSP·포화/MIG/개별오류/PID churn·독립 전체 allocation/end/fence/host FD-VMA와 공식 preflight의 NVML metadata process/FD 수명이다. diagnostic 승격/ALL 삭제/자동 fallback은 없다. 원래 source/S1/module 제한capture·기존 raw/headACK/archive가 남으며 별도 OS-copy2hook 요청을 V6 추가4hook 승인으로 대체하지 않는다.
+
+이어 같은 사용자GPU/LWS·기존 중앙 **비영** 정산/지원 다중노드→동일 설치P2→고정P3/RC·안정 source 전수/새 payload/같은 설치 수용이다. 승인 V6 새 설치/4hook·전체 owner-loss는 v724/v726 완료로 반복0·새 hook/OS/driver/권한 변경0·선택 기능0·첫 배포판 미완료다.
+
+## v0.746 이력 — CLASS/Subdevice의 실제 양성·아직 full authority 아님
 
 [실제 범위·실패·다음 구현](../../design/rm-contextless-client-visibility.md), [봉인 기록](../../evidence/rm-contextless-client-visibility-2026-10-19.json). 기존 승인 metadata helper와 설치된 exact580 RM 모듈로 같은 자기 PID/birth의 metadata 전/중/후를 대조했다. RM은 없음→있음→없음, 부분 NVML3mode는 모두status0이나 그 child가 없었다. CLASS/Subdevice의 context-less 양성은 확인됐지만 전체 반환/fence와 ALL 동등성은 미입증이다. 자기 root/FD·부모 FD집합과 두 child exit0을 확인했고 NVML shutdown0 뒤 FD6개는 임시 프로세스 격리로 다뤘다. initial414/부모FD실패를 보존·최종actual/audit8c4bcc exit0·Kubernetes13성공/2실패다.
 

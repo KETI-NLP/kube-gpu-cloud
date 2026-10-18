@@ -1,6 +1,14 @@
 # 05 — 개발·시험·빌드·증거 기록 실행 안내
 
-## v0.746 현재 — 실제 metadata visibility·실패/FD 수명의 분리
+## v0.747 현재 — 실제 own CUDA와 합성 계약202건 분리
+
+[계약·범위·잔여](../../design/rm-cuda-memory-visibility.md), [봉인 증거](../../evidence/rm-cuda-memory-visibility-2026-10-19.json). private `/tmp/gp758-cuda-memory.MMK35Tz3`의 GPU53407/883683 actual exit0은 실제 context/16KiB HtoD/DtoH·API15회 status0이며 kernel launch/IPC export0이다. 단계별 같은 PID/birth·Free0 뒤 비영/context 종료 뒤0·두 child exit0·부모FD 복원·Kubernetes12성공을 확인했다. 새로운 사용자 LWS/whole allocation/end/fence/비영 정산으로 세지 않는다. 승인 V6 완료 범위를 재실행하지 않는다.
+
+로컬 최종 **6파일202수집/실행/통과·신규20 포함·실패/오류/skip0·warning12**이다. 전체 **703파일22391은 수집만**이다. 초기 stage.xml setup20오류는 누락 fixture import 보정, 이후 Ruff2진단은 noqa 위치만 보정했다. 역변환 SHA로 comment-only를 대조하고 보정64384/6ec832 exit0의 신규TEST20/Ruff/format과 입력 불변 나머지5파일182통과·collection을 선택했다. coordinator 외부 terminal exit는 미복구이므로 주장0·개별 terminal/result/JUnit/ID로 선택11명령 exit0을 확인했다. 중간/과거 통과 가산0이다. 관련 API/S1 DB는 새 `/tmp` fixture, kernel/driver는 TEST다.
+
+audit40a9ca exit0·SHA `a69ddaa44062fef8f55162d9742e9fc7e8bb1236bdd90594242966b0daa39a3c`·raw102/source1750·이전1749불변/TEST1신규·보존45/원본11/SQL001..062/uv.lock/public580 header를 대조했다. 완료된 실제 fixture/O_EXCL writer를 재시작하지 않는다. DB35/Unknown/oldGap/중앙 정산 접근0·다음 원래 source/적격 범위/독립 전체 증거·사용자GPU/LWS/비영 정산/다중노드→동일 설치P2→고정P3/RC다.
+
+## v0.746 이력 — 실제 metadata visibility·실패/FD 수명의 분리
 
 [계약/잔여](../../design/rm-contextless-client-visibility.md), [봉인 참조](../../evidence/rm-contextless-client-visibility-2026-10-19.json). `/tmp/gp757-rm-scope.dEYinoFG`의 controlled는HTTP414/exit1로 exec 전 실패, controlled-v2는 실제 비교 후 부모FD집합 검사/exit1로 종료돼 관측 성공에 합산0이다. controlled-v3의a8ccf4 actual exit0만 최종 실제 결과다. 같은 child를 PID/birth 변경 없이 metadata 전/중/후 유지했고 RM의 없음→있음→없음·부분NVML0/1/2의status0/모두미검출을 확인했다. ALL3은 재조회하지 않았다.
 

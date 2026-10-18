@@ -1,6 +1,12 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
-## v0.746 현재 — API 이름 대신 실제 누락 양성·metadata와 물리 권위 분리
+## v0.747 현재 — 완료 V6 반복 없이 최소 실제 CUDA 양성 대조
+
+[실제 memory 대조](rm-cuda-memory-visibility.md): 승인 V6 전달/추가4hook·전체 복구는 이미 완료됐으므로 반복하지 않았다. 현재 미완료인 실제 memory 양성만 자기 context1개/16KiB 왕복으로 확인했다. context 내부 부하는16KiB로 제한된다고 주장하지 않으며 Free0·PID 생존·memory0·전체 end/fence를 분리한다. index1은 memSharedOwned 통계이고 실제 IPC 공유 수용이 아니다.
+
+기존 생산 codec이 이 경계를 이미 지켜 생산변경0/합성TEST20 추가만 했다. 관련202통과·전체22391수집만·이전source1749불변/현재1750·보존45/원본11/SQL001..062/uv.lock 유지다. [봉인 증거](../evidence/rm-cuda-memory-visibility-2026-10-19.json). 새 조건/회계기·diagnostic 승격/ALL 삭제/fallback·새 hook/host 설치/OS/DB/Unknown 변경은 없다. 다음 exact580 적격 범위·원래 source/S1 capture·독립 전체 end/fence/FD-VMA·같은 사용자GPU/LWS/비영 정산/다중노드→동일 설치P2→고정P3/RC라는 종료 범위를 유지한다. 첫 배포판 미완료·선택 기능0이다.
+
+## v0.746 이력 — API 이름 대신 실제 누락 양성·metadata와 물리 권위 분리
 
 [실제 scope 대조](rm-contextless-client-visibility.md): 같은 child PID/birth를 유지해 CLASS/Subdevice의 metadata 전/중/후 없음→있음→없음과 부분 NVML3mode의 성공/미검출을 확인했다. 따라서 부분 목록 합집합으로 조건을 낮추지 않는다. 동시에 ALL이라는 이름만으로 현재 지원 exact580 CLASS/Subdevice 후보를 무조건 배제하지 않고 새 명시적 계약의 포괄 범위·독립 end/fence/FD-VMA를 심사한다. legacy RM diagnostic 승격·ALL 삭제/자동 fallback·global heap0 추가는 없다.
 

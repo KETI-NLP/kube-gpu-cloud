@@ -1,6 +1,10 @@
 # GPT-5.6-Sol High 개발 인계서
 
-## v0.746 현재 — 실제 context-less client 범위 대조·다음 explicit 적격화
+## v0.747 현재 — GB10 실제 memory 양성·사용자 LWS/전체 권위는 잔여
+
+[최신 status](../../design/status.md)·[필수 잔여](04-remaining-work.md)·[실제 CUDA/회귀](../../design/rm-cuda-memory-visibility.md)를 우선한다. 자기 CUDA context/16KiB 왕복·API15회 status0·두 child/부모FD 정리를 확인했다. Free0 뒤 context memory가 남고 context 종료 뒤 PID 생존 중0인 실제 양성이다. 전체 반환/fence·원래 source/S1·사용자 LWS/비영 정산 수용은 아니다. 신규 합성20 포함 관련202통과/전체22391수집만·생산변경0이다. 승인 V6 새 설치/추가4hook·전체 owner-loss는 v724/v726 완료로 반복하지 않는다. 다음 exact580 명시적 범위/원래 capture·독립 전체 증거·사용자GPU/LWS/정산/다중노드→동일 설치P2→고정P3/RC가 남고 첫 배포판은 미완료다.
+
+## v0.746 이력 — 실제 context-less client 범위 대조·다음 explicit 적격화
 
 [최신 status](../../design/status.md)·[필수 잔여](04-remaining-work.md)·[실제 RM/NVML 대조](../../design/rm-contextless-client-visibility.md)를 우선한다. 같은 자기 child PID/birth에서 RM CLASS/Subdevice는 metadata 전/중/후 없음→있음→없음이었지만 성공한 부분NVML3mode는 child를 놓쳤다. 부분 mode 합집합으로 ALL을 대체하지 않는다. exact580 후보의 실제 포괄 범위·독립 allocation/end/fence/FD-VMA·명시적 새 계약 적격화가 남고 기존 diagnostic 승격/자동 fallback은 없다. NVML metadata의 shutdown 뒤 FD수명도 임시 process로 분리해 검증했다. 이번 source1749 불변·새pytest0·기존570/전체22371 가산0이며 원래 source/S1 실제capture·같은 사용자GPU/LWS/비영 정산/다중노드→동일 설치P2→고정P3/RC는 미완료다.
 

@@ -1,6 +1,11 @@
 # 03 — 코드·시험 수정 위치 지도
 
-## v0.745 현재 — 기존 Free-copy 세션의 프로세스 소유권
+## v0.747 현재 — CUDA 단계의 기존 diagnostic 계약 회귀
+
+- `tests/test_runtime_rm_cuda_lifecycle_contract.py`: observer/infrastructure×4단계8건·신원2×memory6필드12건의 합성 회귀. 비영 diagnostic clear 거절/모두0은 digest만·모든 physical 승격 거절이다. 실제 CUDA를 부르지 않고 생산 코드 변경0·기존 source1749불변이다.
+- [실제 CUDA component·합성/로컬 분리·다음 티켓](../../design/rm-cuda-memory-visibility.md): 실제 GB10 context/16KiB HtoD/DtoH는 private 고정 fixture이며 신규20/관련202통과와 별개다. 원래 source/S1/사용자 LWS·전체 end/fence/정산을 수용한 backend가 아니다.
+
+## v0.745 이력 — 기존 Free-copy 세션의 프로세스 소유권
 
 - `gsp_free_diagnostic.py`: 원래 PID 고정·state/observe/finish 잠금 전 검사·current callback 전후 검사·foreign 예외/GAP 변경 거절. 같은 PID의 mutex/CAS·정확 재전송은 유지한다. 새 physical/backend/회계기나 wire schema가 아니다.
 - `test_gsp_session_owner.py`: 실제 fork의3operation×locked/unlocked6건, decode 전/후 callback fork2건. 자식 fresh session RX는 GAP, 부모는 원래 상태와 정상 RX 처리 능력을 유지한다.

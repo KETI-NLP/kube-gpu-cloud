@@ -1,0 +1,727 @@
+{
+  "version": "0.747",
+  "schema": 62,
+  "date": "2026-10-19",
+  "scope": "P1-O3/R2: actual own CUDA memory visibility, not user LWS/end/fence/settlement acceptance",
+  "audit_path": "/tmp/gp758-cuda-memory.MMK35Tz3/audit-result.json",
+  "audit_sha256": "a69ddaa44062fef8f55162d9742e9fc7e8bb1236bdd90594242966b0daa39a3c",
+  "audit_tool_terminal": {
+    "chunk": "40a9ca",
+    "actual_exit": 0
+  },
+  "actual_GPU_tool_terminal": {
+    "session": 53407,
+    "chunk": "883683",
+    "actual_exit": 0
+  },
+  "corrected_local_checks_terminal": {
+    "session": 64384,
+    "chunk": "6ec832",
+    "actual_exit": 0
+  },
+  "approval_scope": "Existing broad isolated-pilot GPU verification; not an expansion of metadata-only approval. V6 transfer/install/four-hook scope already completed at v0.724/v0.726; not repeated. Separate os_mem_copy two-hook request is not assumed answered.",
+  "audit": {
+    "base": "c814e19a88219692a6893abfc02c780e579e2a31",
+    "source_files": 1750,
+    "previous1749_unchanged": true,
+    "new_test_files": 1,
+    "production_changes": 0,
+    "frozen_preserved": 45,
+    "original_documents": 11,
+    "SQL001_062_and_uv_lock_preserved": true,
+    "source_manifest": "/tmp/gp758-cuda-memory.MMK35Tz3/source-final.json",
+    "source_manifest_sha256": "12982c47163e6623701b81e6021f419c5590687b440ee34052c07bd5b185cd61",
+    "current_environment": {
+      "boot_id": "740756ad-e5bb-4547-8f43-85c3dba85604",
+      "uid": 0,
+      "machine": "aarch64",
+      "kernel": "7.0.0-1019-nvidia",
+      "caps": {
+        "CapEff": "000001ffffffffff",
+        "CapBnd": "000001ffffffffff",
+        "NoNewPrivs": "0",
+        "Seccomp": "0"
+      },
+      "loaded_module_version": "580.178.04",
+      "online_cpus": "0-19",
+      "observation_only": true
+    },
+    "actual_GPU_component": {
+      "final": true,
+      "boot_id": "740756ad-e5bb-4547-8f43-85c3dba85604",
+      "driver": "580.178.04",
+      "manifest_sha256": "10119a167f574eaca5585a9827dc9ad0c403de1963ed2d20c1794ef4553c2a00",
+      "probe_sha256": "aee04ef1291ea8cc1064508bca542d4d19c3f003370618b2214534d97d84587a",
+      "CUDA_library_sha256": "b11359b073ae9e49df81dc4f5c156378bd97fb9f6197ef64edc46e22c670bed4",
+      "child_reports": [
+        {
+          "phase": "waiting"
+        },
+        {
+          "phase": "context",
+          "driver_API_version": 13000
+        },
+        {
+          "phase": "memory",
+          "requested_bytes": 16384,
+          "roundtrip_verified": true,
+          "pattern_sha256": "a1f259d4365ed4320c377ce26f5c8c56dcdc9a89e7b641bfd8eabfbbeac86654"
+        },
+        {
+          "phase": "freed",
+          "explicit_free_status": 0,
+          "context_still_alive": true
+        },
+        {
+          "phase": "closed",
+          "explicit_free_status": 0,
+          "context_destroy_status": 0
+        }
+      ],
+      "CUDA_completion": {
+        "phase": "complete",
+        "requested_bytes": 16384,
+        "roundtrip_verified": true,
+        "explicit_free_status": 0,
+        "context_destroy_status": 0,
+        "calls": [
+          {
+            "operation": "cuInit",
+            "status": 0
+          },
+          {
+            "operation": "cuDriverGetVersion",
+            "status": 0
+          },
+          {
+            "operation": "cuDeviceGetCount",
+            "status": 0
+          },
+          {
+            "operation": "cuDeviceGet",
+            "status": 0
+          },
+          {
+            "operation": "cuDeviceGetUuid_v2",
+            "status": 0
+          },
+          {
+            "operation": "cuCtxCreate_v2",
+            "status": 0
+          },
+          {
+            "operation": "cuMemGetInfo_v2",
+            "status": 0
+          },
+          {
+            "operation": "cuMemAlloc_v2",
+            "status": 0
+          },
+          {
+            "operation": "cuMemcpyHtoD_v2",
+            "status": 0
+          },
+          {
+            "operation": "cuCtxSynchronize",
+            "status": 0
+          },
+          {
+            "operation": "cuMemcpyDtoH_v2",
+            "status": 0
+          },
+          {
+            "operation": "cuCtxSynchronize",
+            "status": 0
+          },
+          {
+            "operation": "cuCtxSynchronize",
+            "status": 0
+          },
+          {
+            "operation": "cuMemFree_v2",
+            "status": 0
+          },
+          {
+            "operation": "cuCtxDestroy_v2",
+            "status": 0
+          }
+        ],
+        "kernel_launches": 0,
+        "shared_exports": 0,
+        "physical_authority": false,
+        "accounting_eligible": false
+      },
+      "RM_stages": [
+        {
+          "phase": "before",
+          "child_visible": false,
+          "birth_matches": false,
+          "memory_6_nonzero": null,
+          "any_memory_at_least16KiB": false
+        },
+        {
+          "phase": "context",
+          "child_visible": true,
+          "birth_matches": true,
+          "memory_6_nonzero": [
+            true,
+            true,
+            false,
+            false,
+            false,
+            false
+          ],
+          "any_memory_at_least16KiB": true
+        },
+        {
+          "phase": "memory",
+          "child_visible": true,
+          "birth_matches": true,
+          "memory_6_nonzero": [
+            true,
+            true,
+            false,
+            false,
+            false,
+            false
+          ],
+          "any_memory_at_least16KiB": true
+        },
+        {
+          "phase": "freed",
+          "child_visible": true,
+          "birth_matches": true,
+          "memory_6_nonzero": [
+            true,
+            true,
+            false,
+            false,
+            false,
+            false
+          ],
+          "any_memory_at_least16KiB": true
+        },
+        {
+          "phase": "closed_while_child_alive",
+          "child_visible": true,
+          "birth_matches": true,
+          "memory_6_nonzero": [
+            false,
+            false,
+            false,
+            false,
+            false,
+            false
+          ],
+          "any_memory_at_least16KiB": false
+        }
+      ],
+      "allocation_minus_context_at_least16KiB": [
+        false,
+        true,
+        false,
+        false,
+        false,
+        false
+      ],
+      "NVML_partial_modes": [
+        {
+          "mode": 0,
+          "status": 0,
+          "controlled_child_visible": true
+        },
+        {
+          "mode": 1,
+          "status": 0,
+          "controlled_child_visible": false
+        },
+        {
+          "mode": 2,
+          "status": 0,
+          "controlled_child_visible": false
+        }
+      ],
+      "NVML_child_exit": 0,
+      "CUDA_child_exit": 0,
+      "RM_child_visible_after_child_exit": false,
+      "parent_fd_set_restored": true,
+      "RM_metadata_sessions_closed": true,
+      "new_hook_pin_host_files_driver_OS_or_DB_changes": 0,
+      "source_or_complete_inventory_or_physical_or_settlement_authority": false
+    },
+    "memory_field_order": [
+      "memPrivate",
+      "memSharedOwned",
+      "memSharedDuped",
+      "protectedMemPrivate",
+      "protectedMemSharedOwned",
+      "protectedMemSharedDuped"
+    ],
+    "public_header_sha256": "1e9963a06da571064476c173eb2bdc7ce790aefae19425d8787c17615a2ba9cf",
+    "attempted_kubectl_commands": 12,
+    "successful_kubectl_commands": 12,
+    "related_files": 6,
+    "related_collected": 202,
+    "related_executed": 202,
+    "related_passed": 202,
+    "related_failures": 0,
+    "related_errors": 0,
+    "related_skipped": 0,
+    "new_tests": 20,
+    "selected_junit": [
+      {
+        "path": "/tmp/gp758-cuda-memory.MMK35Tz3/related-fixed.xml",
+        "tests": 20,
+        "sha256": "7441bde42af718a281b0311bc299f998e478090421dbcfad54376075bde8ec77"
+      },
+      {
+        "path": "/tmp/gp758-cuda-memory.MMK35Tz3/final/related-01.xml",
+        "tests": 42,
+        "sha256": "9d37673ad97263c67d38a1d55d262b10dda864f26752710e67773f254a569568"
+      },
+      {
+        "path": "/tmp/gp758-cuda-memory.MMK35Tz3/final/related-02.xml",
+        "tests": 48,
+        "sha256": "a5a5079374f821be6a6b2a22a86d17d0628eefb5c88dee9ca20167d78eecc2f3"
+      },
+      {
+        "path": "/tmp/gp758-cuda-memory.MMK35Tz3/final/related-03.xml",
+        "tests": 12,
+        "sha256": "efcda31c5e5c42d4c0e5da3da415c1f459efc52e1e631e6cfdafa95a6633f6ee"
+      },
+      {
+        "path": "/tmp/gp758-cuda-memory.MMK35Tz3/final/related-04.xml",
+        "tests": 45,
+        "sha256": "34fa1b62b9c0a50cf8a0f704337984a2d08429ec1695cf456580180f5db983ac"
+      },
+      {
+        "path": "/tmp/gp758-cuda-memory.MMK35Tz3/final/related-05.xml",
+        "tests": 35,
+        "sha256": "8994d0269c834da7c5594a261bcc94964dc78893e247e1c9e4eb5501735d1463"
+      }
+    ],
+    "whole_collection_files": 703,
+    "whole_collected": 22391,
+    "whole_executed": 0,
+    "initial_setup_errors": 20,
+    "initial_Ruff_failures": 2,
+    "prior_runs_not_added": true,
+    "selected_checks_actual_exit0": 11,
+    "initial_terminal_outer_exit_not_recovered": true,
+    "final_results_verified_from_per_command_terminals": true,
+    "actual_user_LWS_or_original_source_or_independent_end_fence_or_settlement_acceptance": false,
+    "DB35_product_source_Unknown_oldGap_or_accounting_access": false,
+    "new_hook_install_OS_driver_RBAC_changes": 0,
+    "first_release_complete": false,
+    "raw_refs": {
+      "audit.py": {
+        "sha256": "93c8d674521dab5b306bb9085a8a14d81cdd94d6c4126037dcd64d4b27349480",
+        "bytes": 8120
+      },
+      "before-cuda-helper.json": {
+        "sha256": "8d2397876f8563d369df14e0522364d52215eb1377c52a19fad8665086348f2f",
+        "bytes": 188
+      },
+      "before-cuda-helper.stderr": {
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0
+      },
+      "before-cuda-helper.stdout": {
+        "sha256": "10c546da8648a455bdcfc1107998e5ba73c58271061aa0e2ce7099e03fe98f53",
+        "bytes": 135
+      },
+      "check-final.py": {
+        "sha256": "5ee3d80030b8289acebb767ab210e79ebe13aac9a8cff8538fa27cf8b7db02cd",
+        "bytes": 2383
+      },
+      "checks-final.json": {
+        "sha256": "088f5bf0adb0b0502f7d5aed3cdc895f3f21f3fb5fa04677e027d7b15afbdc7a",
+        "bytes": 1145
+      },
+      "common.py": {
+        "sha256": "2771e16bdcac434e8466acb3caa1d0cc65e1419551d765009b26193bbfcc0a00",
+        "bytes": 1067
+      },
+      "controlled-cuda.json": {
+        "sha256": "815a385a4e4ddf1c87db9ac2aad3d4d9ba2c174d457265c1bee948b307321525",
+        "bytes": 188
+      },
+      "controlled-cuda.py": {
+        "sha256": "e49310e981470d3ca14a830c9a60b0e3dd0cc2d0f1b7a54576559fa8ee579872",
+        "bytes": 7736
+      },
+      "controlled-cuda.stderr": {
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0
+      },
+      "controlled-cuda.stdout": {
+        "sha256": "e8b3148345c6426d491b47083bfdcbdd0256f9f3b385eb2de33f030a56177a89",
+        "bytes": 3993
+      },
+      "cuda-child.py": {
+        "sha256": "6743269208c0d513e5334b207bca6e4292d370bf46ff28e8d3ff3e638a2df801",
+        "bytes": 5454
+      },
+      "cuda-inputs.json": {
+        "sha256": "3b764079db79a6b575d7b4e21af4b334d4940f6002c1d4907aff27fb2b8e4e44",
+        "bytes": 188
+      },
+      "cuda-inputs.py": {
+        "sha256": "6e0cf025da721df3a570e6d22c561e2010205c973d0eb1ef7f5822e82ca93d07",
+        "bytes": 1815
+      },
+      "cuda-inputs.stderr": {
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0
+      },
+      "cuda-inputs.stdout": {
+        "sha256": "b2e9b90f9a2d3b4f8d7fe1436610584d3418024ec7d33e6d1abc270eac1142bc",
+        "bytes": 616
+      },
+      "cuda-intent.json": {
+        "sha256": "59805dd1f76fd16c14452b4775450273dfd885c21fc93eb6774d0217e1537a18",
+        "bytes": 1292
+      },
+      "environment.py": {
+        "sha256": "4e573fe1428baf0e583f257210e95115c48bd86ddff8aa9c598decfc792c1217",
+        "bytes": 1746
+      },
+      "exec-access.json": {
+        "sha256": "d60df0de13c7dcc51272a97127bde3a5dae3f1284aa7953135fafa87705f5776",
+        "bytes": 188
+      },
+      "exec-access.stderr": {
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0
+      },
+      "exec-access.stdout": {
+        "sha256": "5040625b1fb6fa4af07226683f6e6003b29e5e70b16f8cfb24be7a752393f0ee",
+        "bytes": 4
+      },
+      "final/collection.stderr": {
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0
+      },
+      "final/collection.stdout": {
+        "sha256": "fb8e990cd00c8bfd8accac40832ba0d8495dedccf9e63d7cb2a94db246227eea",
+        "bytes": 23753216
+      },
+      "final/collection.terminal.json": {
+        "sha256": "abe06f13cafdbce9d37a3b6063a3a351ec6bb4c9aa0977476b1a0b1bc81396d0",
+        "bytes": 211
+      },
+      "final/design.stderr": {
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0
+      },
+      "final/design.stdout": {
+        "sha256": "0b9bcc91f7afddb4f3ff17bfc231c91dae5e4aabd520fbe67b8bd77a3322cfdc",
+        "bytes": 91
+      },
+      "final/design.terminal.json": {
+        "sha256": "dabc6c683039517e0e3783234fcf7d935628b78b0cdbd9b26369a01e9c6370ca",
+        "bytes": 148
+      },
+      "final/diff.stderr": {
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0
+      },
+      "final/diff.stdout": {
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0
+      },
+      "final/diff.terminal.json": {
+        "sha256": "625aea47e2f8c27358f16e5c33815fcc612cc9a79ea710192eed41183d6f274a",
+        "bytes": 97
+      },
+      "final/format.stderr": {
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0
+      },
+      "final/format.stdout": {
+        "sha256": "fd2299c9f1c6dc869070883e281051bfe93aacf66c1a3b0069f45b4aa410ca50",
+        "bytes": 25
+      },
+      "final/format.terminal.json": {
+        "sha256": "a0d79b6ba85de9d51506f7d9e3519eb244fa95238a65a0038bdfd59fb27cbc82",
+        "bytes": 241
+      },
+      "final/related-00.stderr": {
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0
+      },
+      "final/related-00.stdout": {
+        "sha256": "328e9ac62d628e00288e4355ca2baf7a1119beac329906bf212ac9985ea65268",
+        "bytes": 978
+      },
+      "final/related-00.terminal.json": {
+        "sha256": "da448f46bc5a7ca4685f3c4a61b2529b4fe6f5b851f6b023a0ea0131057775a1",
+        "bytes": 400
+      },
+      "final/related-00.xml": {
+        "sha256": "d7f39f14dea2e2ae5c0fd60cf648309e1c7dafcb63b08db326039e149fe79d06",
+        "bytes": 3985
+      },
+      "final/related-01.stderr": {
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0
+      },
+      "final/related-01.stdout": {
+        "sha256": "ea2788d32e760fa4c70c5b721b17dff7bacef87e436fae653cccccd2bcc4b88b",
+        "bytes": 978
+      },
+      "final/related-01.terminal.json": {
+        "sha256": "33cab641e53a4902160ea4d94b7adb2450d94e0e7c70c208b6316f0047a66592",
+        "bytes": 389
+      },
+      "final/related-01.xml": {
+        "sha256": "9d37673ad97263c67d38a1d55d262b10dda864f26752710e67773f254a569568",
+        "bytes": 6412
+      },
+      "final/related-02.stderr": {
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0
+      },
+      "final/related-02.stdout": {
+        "sha256": "0d1118c8f780ab0c4c1e40ea737d21f8f7c05a0fdfb0f18066de53af14a3cc57",
+        "bytes": 978
+      },
+      "final/related-02.terminal.json": {
+        "sha256": "507023fc93d072ee6b9b8aec8b92e681099f9d08b4e420dbe63b9587fe526834",
+        "bytes": 392
+      },
+      "final/related-02.xml": {
+        "sha256": "a5a5079374f821be6a6b2a22a86d17d0628eefb5c88dee9ca20167d78eecc2f3",
+        "bytes": 7744
+      },
+      "final/related-03.stderr": {
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0
+      },
+      "final/related-03.stdout": {
+        "sha256": "33f48443271af2bd6970f282ffe295b2b608e01d277decc98f7767d921496616",
+        "bytes": 979
+      },
+      "final/related-03.terminal.json": {
+        "sha256": "e378b19208b6e9f4034c2f40e5570a18b52332f20e9e3643d9618714ba863bf3",
+        "bytes": 395
+      },
+      "final/related-03.xml": {
+        "sha256": "efcda31c5e5c42d4c0e5da3da415c1f459efc52e1e631e6cfdafa95a6633f6ee",
+        "bytes": 2163
+      },
+      "final/related-04.stderr": {
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0
+      },
+      "final/related-04.stdout": {
+        "sha256": "4d05f7ad36dc96f524e2b7706194fa3c910d536343189037e340793e6a15ecf4",
+        "bytes": 979
+      },
+      "final/related-04.terminal.json": {
+        "sha256": "72ea448c2fa5693d213965571fd36fa09ce27f6f8d6fc6e58cc5d900984f5792",
+        "bytes": 384
+      },
+      "final/related-04.xml": {
+        "sha256": "34fa1b62b9c0a50cf8a0f704337984a2d08429ec1695cf456580180f5db983ac",
+        "bytes": 6979
+      },
+      "final/related-05.stderr": {
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0
+      },
+      "final/related-05.stdout": {
+        "sha256": "9b6296b88dfecb68bd0394a9e61fe2b28c6bee6c785b5784dc4ab6f4c16296ee",
+        "bytes": 978
+      },
+      "final/related-05.terminal.json": {
+        "sha256": "bfbf300bb6d01fe931b6a718c7164b5de2fbe19cc0c1ec9f9031ecbe35043c71",
+        "bytes": 392
+      },
+      "final/related-05.xml": {
+        "sha256": "8994d0269c834da7c5594a261bcc94964dc78893e247e1c9e4eb5501735d1463",
+        "bytes": 5893
+      },
+      "final/result.json": {
+        "sha256": "3e9504bfec7bd1e242bf04eeba1c1f8b6cf7c1aab38b05cd429687e4cc51e43b",
+        "bytes": 4378
+      },
+      "final/ruff.stderr": {
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0
+      },
+      "final/ruff.stdout": {
+        "sha256": "056a157e20b69260f7333479815517000332180ea80684ab4f7db85d68f0c09d",
+        "bytes": 1704
+      },
+      "final/ruff.terminal.json": {
+        "sha256": "7cfdd7dca0f8c2faa209cac64813b87bee86cb814f32734ef566e1ddd483201d",
+        "bytes": 223
+      },
+      "final/source-before.json": {
+        "sha256": "5c0bdf6043f3c62fc0a08b4736a7fa845cc31df7c4e242af12b36e584999db7a",
+        "bytes": 216442
+      },
+      "final/source-final.json": {
+        "sha256": "5c0bdf6043f3c62fc0a08b4736a7fa845cc31df7c4e242af12b36e584999db7a",
+        "bytes": 216442
+      },
+      "format-fixed.stderr": {
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0
+      },
+      "format-fixed.stdout": {
+        "sha256": "fd2299c9f1c6dc869070883e281051bfe93aacf66c1a3b0069f45b4aa410ca50",
+        "bytes": 25
+      },
+      "format-fixed.terminal.json": {
+        "sha256": "2bfd9f5b52ad80c80d72d894b73b90e76dcb45dbe74f21f0bb64f8be0548e52c",
+        "bytes": 247
+      },
+      "helper-current.json": {
+        "sha256": "955eaa3c00900e5a729fada6aae1b55848404e5706ab8f97bb1b30d55f38cdfb",
+        "bytes": 188
+      },
+      "helper-current.stderr": {
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0
+      },
+      "helper-current.stdout": {
+        "sha256": "43c27f95f7e0beb56e019a73706133ba42b09fe0a5de9d7d1a3fd263ee95c321",
+        "bytes": 308
+      },
+      "helper.json": {
+        "sha256": "9075496aa0a4598100bcf3fe61ff3701411c7fadf35d860b9589932edaa6f535",
+        "bytes": 188
+      },
+      "helper.stderr": {
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0
+      },
+      "helper.stdout": {
+        "sha256": "e3b92357a3189f1e786d0dbe0b4b574aaa81afb04eb711b87600e847132902d1",
+        "bytes": 139
+      },
+      "namespaces.json": {
+        "sha256": "d546667bb8c8444870041f9535c886ddb09ad13eb354d5022196e57cdf544d59",
+        "bytes": 188
+      },
+      "namespaces.stderr": {
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0
+      },
+      "namespaces.stdout": {
+        "sha256": "453069f797b34f85634339852d7ad9847838ccf0189b8129d44ff30517ff9be7",
+        "bytes": 242
+      },
+      "nodes.json": {
+        "sha256": "aff153635f221c4215d18564aefb38cd9575abd4c4a58fe79843e1e04d55e82b",
+        "bytes": 188
+      },
+      "nodes.stderr": {
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0
+      },
+      "nodes.stdout": {
+        "sha256": "5faf5b387058319521dbb940af5a97473fcd881f56a39ce70708ca92a3e5a808",
+        "bytes": 505
+      },
+      "post-environment.py": {
+        "sha256": "25879f110ebc3d99afcf7976830852bef9dd7ef613863779570b78668c7a8498",
+        "bytes": 725
+      },
+      "post-helper.json": {
+        "sha256": "8d2397876f8563d369df14e0522364d52215eb1377c52a19fad8665086348f2f",
+        "bytes": 188
+      },
+      "post-helper.stderr": {
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0
+      },
+      "post-helper.stdout": {
+        "sha256": "10c546da8648a455bdcfc1107998e5ba73c58271061aa0e2ce7099e03fe98f53",
+        "bytes": 135
+      },
+      "post-namespaces.json": {
+        "sha256": "d546667bb8c8444870041f9535c886ddb09ad13eb354d5022196e57cdf544d59",
+        "bytes": 188
+      },
+      "post-namespaces.stderr": {
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0
+      },
+      "post-namespaces.stdout": {
+        "sha256": "453069f797b34f85634339852d7ad9847838ccf0189b8129d44ff30517ff9be7",
+        "bytes": 242
+      },
+      "post-nodes.json": {
+        "sha256": "9815ddb9ecc147b4afd62bf11521f70e3d0ebc20367d97d316e8e67f7c37dea1",
+        "bytes": 188
+      },
+      "post-nodes.stderr": {
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0
+      },
+      "post-nodes.stdout": {
+        "sha256": "e85caba66f8518fdfc1ec6f9d0681df5cd64f9a0528f329ae0763e447274b437",
+        "bytes": 473
+      },
+      "related-fixed.stderr": {
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0
+      },
+      "related-fixed.stdout": {
+        "sha256": "cc46458e7cf009dd07dccda5498b44193ce26399a82dd92427a6c2cd4e45f4cc",
+        "bytes": 978
+      },
+      "related-fixed.terminal.json": {
+        "sha256": "c250594ce4f45db1a305527fbab04c0daa09849cb21d2440ae23215588314800",
+        "bytes": 402
+      },
+      "related-fixed.xml": {
+        "sha256": "7441bde42af718a281b0311bc299f998e478090421dbcfad54376075bde8ec77",
+        "bytes": 3985
+      },
+      "ruff-fixed.stderr": {
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0
+      },
+      "ruff-fixed.stdout": {
+        "sha256": "82b3e6a6c090a57601d22943bd23fca9218d1031dbe5a7b754092f9a156b4f18",
+        "bytes": 19
+      },
+      "ruff-fixed.terminal.json": {
+        "sha256": "cc245eedeb360b4f52ad24c6d4d206fc8462b76a52e7a38326cc31230b769024",
+        "bytes": 229
+      },
+      "run-final.py": {
+        "sha256": "ca3aeb16dd455124d370a415957c67668aef4263fd8396cbaedfa4d1c2a8a865",
+        "bytes": 3068
+      },
+      "source-final.json": {
+        "sha256": "12982c47163e6623701b81e6021f419c5590687b440ee34052c07bd5b185cd61",
+        "bytes": 216442
+      },
+      "stage-fixed.xml": {
+        "sha256": "8ba2eeba8c1b4713d00c13ade1cc234531a792379abe980132da523bc92d2726",
+        "bytes": 3985
+      },
+      "stage.xml": {
+        "sha256": "d71ff238f160f69921807ff5e67487ebcb1f5110ff2007472dc9bb3bd22e6eb1",
+        "bytes": 56042
+      },
+      "workloads.json": {
+        "sha256": "02a403b1255d43741d3184fe3255cb2dd1ed134baa159623686325be07f54816",
+        "bytes": 188
+      },
+      "workloads.stderr": {
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0
+      },
+      "workloads.stdout": {
+        "sha256": "26cdcdf66bef603f2d60f0552ea76f06e25e720f159da19ad86f3593781f059d",
+        "bytes": 2429
+      }
+    }
+  }
+}

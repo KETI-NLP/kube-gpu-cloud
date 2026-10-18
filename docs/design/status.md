@@ -1,4 +1,14 @@
-# v0.746 현재 — 실제 R580 context-less client 대조·부분 NVML 누락 확인
+# v0.747 현재 — 실제 GB10 CUDA 왕복·Free/context 수명 관측·관련202통과
+
+[실제 GPU·계약 회귀·잔여](rm-cuda-memory-visibility.md), [봉인 증거](../evidence/rm-cuda-memory-visibility-2026-10-19.json). 현재 같은 Spark/helper UID·boot·kernel7.0.0-1019/loaded module580.178.04에서 자기 CUDA context1개·명시적16KiB HtoD/DtoH byte 일치·API15회 status0·actual exit0을 확인했다. context 내부 VA/channel/메모리 효과는16KiB로 제한된다고 주장하지 않는다. 같은 child PID/birth의 context/할당/Free0 단계에서 memory 비영, context 종료 뒤 PID 생존 중6필드0, child exit 뒤 미검출이었다. Free0/통계0/exit를 전체 반환·fence로 확대하지 않는다. index1 증가는 memSharedOwned 통계이며 IPC 공유 시험이 아니다.
+
+CUDA/NVML 임시 child exit0·부모 FD집합 복원·RM session close·전후 환경 불변·Kubernetes12명령 성공이다. 기존 broad pilot GPU 승인 범위이며 metadata-only 승인을 확대하지 않았다. 승인된 V6 새 설치/추가4hook·전체 owner-loss는 v724/v726 완료여서 반복0·새 hook/pin/host설치/OS/driver/RBAC/DB 변경0이다. 별도 OS-copy2hook 요청의 답변은 가정하지 않는다.
+
+최종 **관련6파일202수집/실행/통과·신규20 포함·실패/오류/skip0·warning12**, 전체 **703파일22391수집만·최신 전수 실행0**이다. 합성20건은 기존 memory6필드/참여자 diagnostic clear·physical 승격 거절 회귀다. 생산 코드0/TEST1신규·이전source1749불변/현재1750·보존45/원본11/SQL001..062/uv.lock 유지다. 초기 setup20오류·Ruff2진단은 보존/가산0·첫 coordinator 외부 exit는 미복구이며 개별 terminal/JUnit과 보정 명령으로 선택11명령 exit0을 대조했다. raw102/audit40a9ca exit0이다. DB35/제품718/Unknown180/source196/oldGap 본체/중앙 정산 접근·해제0·첫 배포판 미완료다.
+
+다음 **P1-O3/R2**는 exact580 새 명시적 범위 계약·공유/위임/지연/GSP와 독립 allocation/end/fence/FD-VMA·공식 preflight FD수명·원래 source/S1 실제capture/기존 relay다. 이어 같은 사용자GPU/LWS·중앙 비영 정산/다중노드→동일 설치P2→고정P3/RC·안정 source 전수/달라진 payload 수용이다. diagnostic 자동 승격·ALL 삭제/fallback·Unknown/source 우회·선택 기능은 없다.
+
+# v0.746 이력 — 실제 R580 context-less client 대조·부분 NVML 누락 확인
 
 [가설·실제 양성·실패·다음 구현](rm-contextless-client-visibility.md), [봉인 기록](../evidence/rm-contextless-client-visibility-2026-10-19.json). 현재 같은 Spark/helper UID·boot·root capability·kernel7.0.0-1019/loaded module580.178.04와 설치 RM 모듈/manifest를 확인했다. 같은 자기 child PID/birth를 유지한 채 metadata 생성 전/유지/정리 후 **CLASS/Subdevice 조회는 없음→있음→없음**, 유지 중 memory6필드0·birth 일치였다. NVML compute/graphics/MPS는 각각 status0이지만 모두 그 child를 놓쳤다. 따라서 부분 목록 합집합은 완전 inventory의 대안이 아니다. CLASS/Subdevice 후보는 이 양성1종을 포착했지만 NVML ALL580 동등성·전체 allocation/end/fence가 입증된 것은 아니다.
 
