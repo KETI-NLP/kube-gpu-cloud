@@ -1,6 +1,14 @@
 # 05 — 개발·시험·빌드·증거 기록 실행 안내
 
-## v0.738 현재 — 기존 S1 raw·주소 미출력·소비 읽기 재시작
+## v0.739 현재 — 고정 소스 owned loader·같은 S1/cleanup·legacy 대조
+
+[절차/계약/잔여](../../design/gsp-owned-origin-loader.md), [봉인 참조](../../evidence/gsp-owned-origin-loader-2026-10-19.json). `/tmp/gp750-owned-gsp.Uy0Rvqf2/verified`의 source1731을 전후 고정한 runner62258은2c5600 actual exit0·18명령 모두0이다. **관련12파일797수집/실행/통과·신규107 포함·실패/오류/skip0·warning25**이며 전체690파일22114는 collection만이다. Ruff/format8·mypy5·design/원본11/diff0이다. 완료 runner/audit/동일 출력은 재실행하지 않는다.
+
+kernel/perf/map/control RUN은 전부 fake IO·CPU interpreter이며 signed S1/SQLite만 새 `/tmp`에서 실제 사용했다. 실제 cluster/ARM verifier/hook/RPC/GPU/DB fixture/DB35·중앙 정산0이다. 초기 loader TEST는 실제16단계를 넘은17..25번째 syscall 실패를 기대해9실패/73통과였다. TEST 범위를 보정하고 실제16단계를 명시했다. 추가 lease-red1실패/green1통과·cleanup-races-red2실패는 정리 차단 제품 결함 재현이며 보정 후 최종에 포함했다. 중간73/20/144와 이전793/795는 최종 수에 더하지 않는다.
+
+`audit-verified-result.json`의fbe3e5 exit0은 JUnit 고유 ID/collection/raw·source1731/이전1723불변/4보정/신규4·동결45·원래2 table/4불변 trigger를 대조했다. 고정47dc7ec의 기존 다섯 GSP event replay와 공유 strict coverage의 정상/누락/재귀miss/cookie/foreign program5조건을 독립 실행해 결과·syscall 순서가 정확히 같았다. actual kernel/controller 동등성으로 확대하지 않는다. 다음은 공식 actor/설치 연결·실제 ARM문맥/FD·기존 archive/head·ACK/observer source·현재성 검증이며 실제P1→동일 설치P2→고정P3/RC·고정 전수/새 설치물은 남는다.
+
+## v0.738 이력 — 기존 S1 raw·주소 미출력·소비 읽기 재시작
 
 `final/result.json`의17개 명령 actual exit0·원래 runner29135 최종b43d44 exit0이다. **관련11파일660수집/실행/통과·신규116 포함·실패/오류/skip0·warning23**이며 전체 **688파일22007collection만**이다. `audit-final-result.json`의0eb174 exit0은 JUnit 고유 ID/전후source1727·보존45·raw 참조·fresh fixture의2 table/4불변 trigger·기존16기록×2의 옛 replay 바이트 동일성을 대조했다. Ruff/format7·mypy4·design/원본11/diff도0이다. 완료 runner/audit는 다시 실행하지 않는다.
 

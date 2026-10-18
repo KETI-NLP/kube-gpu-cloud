@@ -1,0 +1,234 @@
+{
+  "schema": "local-gsp-owned-origin-loader-v1",
+  "design_version": "v0.739",
+  "date_kst": "2026-10-19",
+  "database_schema": "062-unchanged",
+  "state": "internal-owned-loader-implemented-local-TEST-IO-not-actual-ARM-qualified",
+  "base_commit": "47dc7ec5b628b32a82aba1e64afeb0fbbde9d54a",
+  "source_files": 1731,
+  "previous_source_unchanged": 1723,
+  "previous_source_modified": [
+    "packages/agent/src/gpu_platform_agent/runtime_gsp_raw.py",
+    "packages/agent/src/gpu_platform_agent/runtime_uvm_lifecycle_probe.py",
+    "packages/evidence/src/gpu_platform_evidence/runtime_gsp_diagnostic.py",
+    "tests/test_runtime_gsp_diagnostic.py"
+  ],
+  "new_source": [
+    "packages/agent/src/gpu_platform_agent/gsp_origin_trace.py",
+    "packages/agent/src/gpu_platform_agent/runtime_gsp_origin.py",
+    "tests/test_gsp_origin_trace.py",
+    "tests/test_runtime_gsp_origin.py"
+  ],
+  "frozen_preserved": 45,
+  "original_document_hashes_checked": 11,
+  "implementation": {
+    "existing_perf_BPF_loader_link_metadata_owned_reverse_cleanup_reused": true,
+    "observing_global_hooks": [
+      "os_mem_copy return",
+      "os_mem_copy entry"
+    ],
+    "map_bytes": 328,
+    "map_program_perf_link_FDs": 8,
+    "new_threads_or_worker_maps": 0,
+    "initial_full_map_write": "exactly once before any observing event or link",
+    "arm": "fixed socket-filter RUN repeat1 flags0 synthetic14 bytes, private-map guarded CAS64 armed0->1 only after durable S1 Ready",
+    "live_network_socket_interface_XDP_packet_side_effects": false,
+    "all41_map_words_guarded_and_changed_words_reject_without_reset": true,
+    "install_syscall_failure_sites_tested": 16,
+    "second_arm_or_mode_reinstall_or_FD_adoption": false,
+    "manual_handle_address_epoch_FD_input": false,
+    "actual_port_preflight": "original S1/cgroup/central Owned/current CAS plus ARM/root/PID namespace, pinned module hash/build/srcversion, exact unique loaded public NVIDIA send/port/copy symbols",
+    "symbol_addresses_private_not_exported": true,
+    "legacy_coverage": "strict pre/post current and CPU check plus zero miss unchanged; private owned metadata read extracted for diagnostic Gap retention",
+    "sample": "consuming Read intent before map sample; existing nonpointer projection/raw persistence before interpretation; post-read scope loss/nonzero misses retained without positive authority",
+    "uncertain_End": "observed scope loss is sticky in same original capture before End persistence, fresh raw wrapper cannot launder it",
+    "cleanup": "append one closed all-false report AFTER original immutable End; no current observation right needed for own FD cleanup; failed/unknown close sticky and numeric FDs never retried",
+    "existing_journal_table_key_source_accountant_reused": true,
+    "new_table_or_journal_or_key_or_source_or_accountant": false,
+    "official_actor_installation_port_integrated": false,
+    "archive_source_relay_headACK_integrated": false,
+    "actual_ARM_verifier_full_register_x19_LR_or_hook_scope_qualified": false,
+    "original_observer_source_authenticated": false,
+    "successful_allocation_or_generation_verified": false,
+    "whole_GPU_physical_fence_or_accounting_or_execution_authority": false,
+    "cleanup_independent_of_available_authority_lease_or_journal": true,
+    "cleanup_CAS": "one signed snapshot under original owner metadata -> journal mutex; stale valid CAS cannot stop live FDs; unavailable/corrupt journal closes local owned FDs but raises and never invents signed receipts",
+    "retain_lease_loss": "local cleanup before attempting End/Cleanup; receipt-only resume on SAME original owner never retries numeric FDs"
+  },
+  "final_related": {
+    "files": 12,
+    "collected": 797,
+    "executed_passed": 797,
+    "new_included_not_added_again": 107,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "warnings": 25,
+    "each_command_actual_exit": 0,
+    "observed_runner_terminal_chunk": "2c5600",
+    "environment": "normal UID to preserve existing executable security checks; credential environment removed, unavailable kubeconfig, offline; fresh /tmp S1 SQLite, fake kernel/cgroup/perf/BPF/map/control RUN, CPU bytecode interpreter; no actual pilot or DB fixture",
+    "per_file": [
+      {
+        "file": "tests/test_gsp_origin_trace.py",
+        "passed": 73,
+        "warnings": 2
+      },
+      {
+        "file": "tests/test_runtime_gsp_origin.py",
+        "passed": 24,
+        "warnings": 2
+      },
+      {
+        "file": "tests/test_runtime_gsp_raw.py",
+        "passed": 34,
+        "warnings": 3
+      },
+      {
+        "file": "tests/test_runtime_gsp_diagnostic.py",
+        "passed": 66,
+        "warnings": 2
+      },
+      {
+        "file": "tests/test_gsp_raw_projection.py",
+        "passed": 26,
+        "warnings": 2
+      },
+      {
+        "file": "tests/test_runtime_uvm_lifecycle_probe.py",
+        "passed": 78,
+        "warnings": 2
+      },
+      {
+        "file": "tests/test_gsp_allocation_origin.py",
+        "passed": 95,
+        "warnings": 2
+      },
+      {
+        "file": "tests/test_gsp_free_copy_program.py",
+        "passed": 119,
+        "warnings": 2
+      },
+      {
+        "file": "tests/test_runtime_dispatch_journal.py",
+        "passed": 55,
+        "warnings": 2
+      },
+      {
+        "file": "tests/test_runtime_target_driver_trace.py",
+        "passed": 117,
+        "warnings": 2
+      },
+      {
+        "file": "tests/test_runtime_uvm_release_trace.py",
+        "passed": 70,
+        "warnings": 2
+      },
+      {
+        "file": "tests/test_runtime_target_driver_capture.py",
+        "passed": 40,
+        "warnings": 2
+      }
+    ]
+  },
+  "whole_current_source": {
+    "files": 690,
+    "collected": 22114,
+    "collection_exit": 0,
+    "whole_cohort_executed": 0,
+    "previous_whole_passes_adopted": 0
+  },
+  "compatibility": {
+    "legacy_five_GSP_events_exact_equal": true,
+    "pinned_parent": "47dc7ec5b628b32a82aba1e64afeb0fbbde9d54a",
+    "legacy_strict_coverage_result_and_syscall_differential": [
+      {
+        "fault": null,
+        "exact_result_and_syscall_sequence_equal": true
+      },
+      {
+        "fault": "probe-miss",
+        "exact_result_and_syscall_sequence_equal": true
+      },
+      {
+        "fault": "recursion",
+        "exact_result_and_syscall_sequence_equal": true
+      },
+      {
+        "fault": "cookie",
+        "exact_result_and_syscall_sequence_equal": true
+      },
+      {
+        "fault": "foreign-prog",
+        "exact_result_and_syscall_sequence_equal": true
+      }
+    ],
+    "tables": 2,
+    "immutable_triggers": 4
+  },
+  "checks": {
+    "ruff_eight_files_exit": 0,
+    "format_eight_files_exit": 0,
+    "mypy_five_production_files_exit": 0,
+    "design_original11_hashes_exit": 0,
+    "diff_check_exit": 0,
+    "raw_reconciliation_actual_exit": 0,
+    "raw_reconciliation_chunk": "fbe3e5"
+  },
+  "intermediates_retained_not_adopted": {
+    "trace_first": "82 collected:73 passed9 failed; new TEST expected failures at nonexistent install syscall17..25, actual sequence16; corrected TEST and asserted actual startup count",
+    "trace_fixed": "73 passed, before final stable source acceptance; not added again",
+    "origin_unit": "20 passed, includes real signed S1 but kernel/FD IO FAKE; not added to final cohort again",
+    "contract_shared_unit": "144 passed; not added to final cohort again",
+    "initial_lint_and_typechecks": "unused imports and three annotations corrected; not runtime/cluster evidence",
+    "lease_cleanup_red": "one product failure reproduced 46eee5: unavailable lease gated FD cleanup; corrected and selected green1/actual exit0 1ed378",
+    "cleanup_races_red": "two product failures reproduced 378f57: retain lease-entry loss and second journal preflight after CAS gated FD cleanup; corrected before final cohort",
+    "cohorts793_and795": "before final cleanup/race correction; retained, not adopted or added to latest797"
+  },
+  "actual_running_cluster_Spark_host_BPF_RUN_hook_RPC_GPU_DB35_source_Unknown_central_accounting_queries_or_writes": 0,
+  "historical_state": "product718/Unknown180/source196/oldGap retained, not freshly queried or released",
+  "preserved": [
+    "SQL001..062",
+    "uv.lock",
+    "original11",
+    "frozen45",
+    "historical signed raw/oldGap",
+    "existing central usage/release/ledger/Credit"
+  ],
+  "primary_public_sources": [
+    "https://docs.kernel.org/bpf/map_array.html",
+    "https://docs.kernel.org/bpf/standardization/instruction-set.html",
+    "https://docs.kernel.org/bpf/bpf_prog_run.html"
+  ],
+  "remaining": [
+    "connect internal owned port to original actor/official install path, then actual ARM verifier/full pt_regs/x19/LR/CPU/worker/link/miss/closure/FD qualification",
+    "existing raw archive/source relay/headACK lost-reply/retransmission/restart and independent current source/key/epoch custody",
+    "Free binding: request issuer vs shared handle ownership, successful allocation/reuse generation/whole inventory/currentness",
+    "same original-user actual GPU/LWS, independent whole allocation/end/fence/host FD-VMA, existing nonzero central settlement, supported multinode",
+    "same-install official P2 offline/TLS/splitDB/migrate-owner bootstrap-check/API-CLI-worker/credentials/recovery",
+    "bounded P3 faults/concurrency/upgrade/sensitive backuprestore/source revoke/RPO-RTO/runbook and fixed-source whole regression/new payload/RC"
+  ],
+  "new_live_scope": "OS-copy entry/return/cgroup/112byte plus private-map control RUN differs from completed V6extra4; compare current environment/workload/authority/impact and approval before actual attach, no protection bypass",
+  "raw_reconciliation": {
+    "audit": {
+      "path": "/tmp/gp750-owned-gsp.Uy0Rvqf2/audit-verified-result.json",
+      "sha256": "5cfa339361e47356cea5318cbf41bf7ccefd5c2b226691b328299c5c8cfd5a90",
+      "bytes": 18575
+    },
+    "runner": {
+      "path": "/tmp/gp750-owned-gsp.Uy0Rvqf2/verified/result.json",
+      "sha256": "a219f00a94d063b18213a91412221895085308a528e1f45300be3d5e69994e5f",
+      "bytes": 9093
+    },
+    "source_manifest": {
+      "path": "/tmp/gp750-owned-gsp.Uy0Rvqf2/verified/source-final.json",
+      "sha256": "829a850df75b46ec8146ba62db3045983c890f9a002e0105e436ba4a1da56e5d",
+      "bytes": 214234
+    },
+    "builder": {
+      "path": "/tmp/gp750-owned-gsp.Uy0Rvqf2/build-verified-evidence.py",
+      "sha256": "fd90b2085bcae7ed5d8171ccfbbf9e17cd60184d89196d0778f9afcf8a3cb9df",
+      "bytes": 6925
+    }
+  },
+  "first_release_complete": false
+}

@@ -1,4 +1,14 @@
-# v0.738 현재 — 기존 S1 journal의 GSP 원문 보존·재전송 구현
+# v0.739 현재 — 내부 owned GSP loader·관련797통과·실제ARM 미수용
+
+[구현·실패/경쟁/재시작·잔여](gsp-owned-origin-loader.md), [검증 원문](../evidence/gsp-owned-origin-loader-2026-10-19.json). 원래 S1/current/cgroup/중앙 Owned와 pinned module/symbol을 확인하는 내부 loader를 기존 BPF/perf/owned link/역순 FD 정리에 연결했다. event/link 전에만 전체 map을 초기화하고 두 link의 Ready를 내구 COMMIT한 뒤 고정 private-map RUN의 armed 한 word CAS만 허용한다. 기존 End를 바꾸지 않는 Cleanup과 철회 End COMMIT 실패의 같은 원래 owner sticky loss를 추가했다. stale CAS/부분 설치/응답 유실/재설치·FD 채택/타 thread/fork는 안전 경계대로 거절한다.
+
+최종 **12파일797수집/실행/통과·신규107 포함·실패/오류/skip0·warning25·18개 명령 actual exit0**다. 전체 **690파일22114수집만·최신 전수 실행0**이다. raw/JUnit/source1731/보존45·기존5event replay/strict coverage5조건 결과·syscall 동등성 감사fbe3e5 exit0·이전1727 중1723불변/4보정·신규4·원본11/SQL001..062/uv.lock 유지다. 초기 TEST의 존재하지 않는 syscall17..25 실패 기대9건·중간73/20/144·보정 전793/795통과는 보존·최종 가산0이다. lease 소실/읽기 진입 실패/CAS 뒤 journal 검사 실패가 owned FD 정리를 막던 결함3건을 재현해 정리를 서명 발행 admission과 분리했다. journal이 없어도 자기 FD부터 정리하되 기록하지 못한 성공을 꾸미지 않는다.
+
+모든 kernel/perf/map/RUN IO는 TEST 대체다. 이번 실제 Spark/실행 클러스터/새hook/RPC/GPU/DB35/정산/source/Unknown 조회·변경0·제품718/Unknown180/source196/oldGap 새 검증/해제0이다. source 인증/성공/generation/whole GPU/physical·회계 권위는 false이며 내부 port를 실제 backend/공식 설치 수용으로 부르지 않는다.
+
+다음 **P1-O3/R2**는 원래 actor/공식 설치 연결·실제 ARM verifier/full pt_regs/x19/LR/CPU·worker/link/miss/closure·FD 적격화와 기존 raw archive/source relay/head·ACK·원래 observer source/key/epoch/현재성·전달/응답 유실/재전송/재시작이다. Free 소유/성공/generation·독립 전체 inventory는 별도다. 이어 같은 사용자GPU/LWS·독립 whole allocation/end/fence/host FD-VMA·기존 중앙 비영 정산·지원 다중노드→동일 설치P2→고정P3/RC·고정 source 전수/새 payload/같은 설치 수용이 남는다. 새로운 OS-copy/cgroup/112byte/control RUN 영향은 실제 직전 기존 승인과 대조하며 완료한 V6/OS/전수 반복·보호 우회·선택 기능0·첫 배포판 미완료다.
+
+# v0.738 이력 — 기존 S1 journal의 GSP 원문 보존·재전송 구현
 
 최종 **11파일660수집/실행/통과·신규116 포함·실패/오류/skip0·warning23·각 명령 actual exit0**다. 전체 **688파일22007수집만·최신 source 전수 실행0**이다. raw/JUnit/collection/source·legacy16기록×2 동일성 감사0eb174 exit0·이전1721source 중1720불변/기존1보정·신규6/현재1727·보존45/원본11/SQL001..062/uv.lock 유지다. 초기 sandbox setup 오류28·fork red1실패/중간green·이전28/71통과·과거 전수는 보존하되 최신 통과에 더하지 않는다. 기존 API 회귀는 새 `/tmp` PostgreSQL만 사용·종료/정리했다.
 

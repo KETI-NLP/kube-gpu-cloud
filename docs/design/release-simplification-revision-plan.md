@@ -1,6 +1,12 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
-## v0.738 현재 — 내구 경로 재사용·독립 진단과 기존 probe 건강 분리
+## v0.739 현재 — 기존 owned loader 재사용·전체 map 재쓰기 경쟁 제거
+
+[내부 loader/원래 S1 연결](gsp-owned-origin-loader.md)은 새 회계기/source/journal/table 없이 기존 BPF/perf/link/FD cleanup을 사용한다. 관측 중 전체 map을 재초기화하는 경쟁을 없애고, 사전1회 초기화→내구 Ready→고정 control의 한 word CAS로만 arm한다. 기존 End는 그대로 두고 Cleanup을 append하며 실패한 numeric FD를 재시도하지 않는다. scope loss 뒤 End COMMIT까지 실패해도 같은 원래 owner의 새 wrapper가 loss를 지우지 못한다.
+
+신규107 포함 **관련797통과·실패/오류/skip0·18명령 exit0**·기존 event/strict coverage/원문 감사0·전체22114수집만·source1731/보존45/원본11/SQL001..062/uv.lock 유지다. lease/journal 소실이 자기 FD 정리를 막던 결함3건을 재현해 local cleanup과 signed receipt admission을 분리했으며 이전793/795는 합산하지 않는다. 아직 IO는 TEST 대체이며 실제 source/성공/generation/physical 권위 false다. 다음은 공식 actor/설치 연결·실제 ARM문맥/FD·기존 archive/head·ACK/observer 현재성→실제 같은 사용자GPU/LWS/독립 whole 증거/기존 중앙 비영 정산/다중노드→동일 설치P2→고정P3/RC다. 새 실제 OS-hook/control 영향은 승인과 대조하며 완료한 V6/OS/전수·선택 기능·보호 우회0·첫 배포판 미완료다.
+
+## v0.738 이력 — 내구 경로 재사용·독립 진단과 기존 probe 건강 분리
 
 신규116 포함 **관련660통과·실패/오류/skip0·각 명령 exit0**·legacy/raw/JUnit/source 감사 exit0다. 전체22007은 수집만이며 source1727/보존45/원본11/SQL001..062/uv.lock 유지다. 초기 fixture/fork red와 이전 source의 통과를 합산하지 않는다.
 

@@ -1,0 +1,185 @@
+"""Original S1 -> owned prospective GSP origin FDs -> existing raw journal.
+
+Internal install port only, not an independent source authentication/physical
+profile or a CLI admission shortcut. No caller address/handle/epoch/FD inputs,
+pin/recovery/rearm, archive relay or accounting. Actual ARM kernel qualification
+is separate from CPU TEST syscall fixtures; raw remains diagnostic-only.
+"""
+
+import os
+import threading
+from typing import cast
+from uuid import uuid4
+
+from gpu_platform_evidence import runtime_gsp_diagnostic as contract
+
+from gpu_platform_agent.gsp_origin_trace import _OriginTrace, resolve_send
+from gpu_platform_agent.runtime_gsp_raw import GSPRawStale, OriginalGSPRawJournal, check, closed
+from gpu_platform_agent.runtime_rm_cleanup_probe import _context
+from gpu_platform_agent.runtime_rm_root_lifecycle_probe import _compiled_profile
+
+MODE = "allocation-request"
+
+
+class OriginalGSPOriginCapture:
+    @closed
+    def __init__(self, capture):
+        self.recorder = OriginalGSPRawJournal(capture)  # Exact original PID BEFORE locks.
+        self.owner = (os.getpid(), threading.get_native_id())
+        self.started = self.closed = False
+        self.trace = None
+        self.close_result = None
+        self.end_links = None
+
+    def __repr__(self):
+        return "OriginalGSPOriginCapture(<no source/physical/accounting authority>)"
+
+    def _owned(self):
+        check(self.owner == (os.getpid(), threading.get_native_id()))
+        check(type(self.recorder) is OriginalGSPRawJournal)
+
+    def _current(self):
+        self._owned()
+        self.recorder._current()
+
+    @closed
+    def start(self, *, expected_head):
+        self._owned()
+        r = self.recorder
+        with r.owner.metadata, r.authority.lease(r.target, "state"):
+            self._current()
+            check(not self.started and not self.closed and r._entry(MODE) is None)
+            r._cas(expected_head)
+            # Read-only exact ARM/root/PIDns/module/hash/symbol checks BEFORE
+            # consuming Begin or creating FDs. Addresses never leave Scope.
+            original, _, _ = _context(
+                r.journal.binding["boot_id"], self._current, driver=True, thread_bound=True
+            )
+            _compiled_profile(original)
+            send = resolve_send(original)
+            self.started = True  # No second attach after any uncertain install.
+            try:
+                r.begin(MODE, str(uuid4()), expected_head=expected_head)
+                scope = r.origin_scope(send)
+                self.trace = _OriginTrace(original, scope)
+                self.trace.__enter__()  # Both links live, private map STILL disarmed.
+                r.ready(MODE, self.trace.baseline_coverage, expected_head=r.journal.state()["head"])
+                self._current()
+                self.trace.arm()  # ONE atomic word transition only AFTER durable Ready.
+                self._current()
+            except BaseException:
+                self._finish("Gap")
+                raise
+            return r._entry(MODE)["ready"]
+
+    @closed
+    def retain(self, *, expected_head):
+        self._owned()
+        r = self.recorder
+        with r.owner.metadata:
+            check(self.started and not self.closed and type(self.trace) is _OriginTrace)
+            leased = False
+            try:
+                with r.authority.lease(r.target, "state"):
+                    leased = True
+                    return r.retain(
+                        MODE, cast(_OriginTrace, self.trace).sample, expected_head=expected_head
+                    )
+            except GSPRawStale:
+                raise  # A stale reader cannot stop someone else's live capture.
+            except BaseException:
+                if not leased:
+                    self._finish("Gap")  # Close locally BEFORE failed receipt admission.
+                    raise
+                try:
+                    entry = r._entry(MODE)
+                except BaseException:
+                    self._close_owned()  # Even a lost journal cannot gate local cleanup.
+                    raise
+                if (
+                    entry is not None
+                    and "raw" in entry
+                    and "end" not in entry
+                    and entry["raw"]["current_after_read"] is True
+                    and MODE not in r.capture.gsp_diagnostic_lost_modes
+                ):
+                    # Raw COMMIT response uncertainty: SAME owner may replay
+                    # the exact retained bytes without touching the sensor.
+                    raise
+                # No timer or resampling. Cleanup only original FDs even if
+                # current rights were revoked; preserve any original End/GAP.
+                self._finish("Gap")
+                raise
+
+    def _close_owned(self):
+        self._owned()
+        if self.close_result is None:
+            self.closed = True  # Consumed BEFORE any DISABLE/close syscall.
+            self.close_result = False
+            if self.trace is None:
+                self.end_links = []
+                self.close_result = True
+            else:
+                try:
+                    self.end_links = self.trace.final_links()
+                except Exception:
+                    self.end_links = None
+                try:
+                    self.trace.close()
+                    self.close_result = self.trace.close_result is True
+                except Exception:
+                    pass  # Signed false cleanup, never adopt/retry numeric FDs.
+
+    def _finish(self, reason):
+        r = self.recorder
+        self._close_owned()
+        entry = r._entry(MODE)
+        if entry is None:
+            return None
+        if "end" not in entry:
+            rows = self.end_links
+            if rows is None or not rows and "ready" in entry:
+                rows = entry.get("raw", entry.get("ready", {})).get("links", [])
+                reason = "Gap"  # Last retained metadata, not current final coverage.
+            if reason == "Planned":
+                try:
+                    self._current()
+                except Exception:
+                    reason = "ScopeLost"
+                if not self.close_result or contract.missed(rows):
+                    reason = "Gap"
+            r.end(
+                MODE,
+                reason=reason,
+                resources_closed=self.close_result,
+                links=rows,
+                expected_head=r.journal.state()["head"],
+            )
+        result = r.cleanup(
+            MODE, resources_closed=self.close_result, expected_head=r.journal.state()["head"]
+        )
+        check(self.close_result)
+        return result
+
+    @closed
+    def close(self, *, reason, expected_head):
+        self._owned()  # No inherited RLock/foreign FD touch in a fork/thread.
+        check(type(reason) is str and reason in {"Planned", "ScopeLost", "OwnerLost", "Gap"})
+        r = self.recorder
+        # Local owned cleanup MUST precede acquiring a potentially unavailable
+        # authority lease for signed End/Cleanup. Reuse the SAME metadata ->
+        # journal mutex order for CAS, without granting sampling/admission.
+        with r.owner.metadata, r.authority.mutex:
+            check(r.pin == r._policy())
+            if not self.closed:
+                try:
+                    state = r.journal.state()
+                except Exception:
+                    self._close_owned()  # Bad/unavailable journal is not a new FD-cleanup gate.
+                    raise
+                if expected_head != state["head"]:
+                    raise GSPRawStale()  # One signed snapshot under SAME mutex, no second preflight.
+                if reason == "Planned":
+                    entry = state.get("gsp_diagnostics", {}).get(MODE)
+                    check(entry is not None and "raw" in entry)
+            return self._finish(reason)

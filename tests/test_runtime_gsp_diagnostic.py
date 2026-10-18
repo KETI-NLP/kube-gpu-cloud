@@ -9,6 +9,48 @@ from gpu_platform_evidence import digest
 from gpu_platform_evidence import runtime_gsp_diagnostic as c
 
 
+@pytest.mark.parametrize("stage", ["begin", "ready", "read"])
+def test_cleanup_cannot_precede_an_original_End(stage):
+    states, base = prefix(stage)
+    with pytest.raises(ValueError):
+        event("GSPDiagnosticCleanup", base | dict(resources_closed=True), states)
+
+
+@pytest.mark.parametrize("closed", [False, True])
+def test_cleanup_is_append_only_report_after_Gap_not_a_changed_End_or_grant(closed):
+    states, base = prefix()
+    event("GSPDiagnosticRaw", raw(base), states)
+    ended = base | dict(reason="Gap", resources_closed=False, links=links())
+    event("GSPDiagnosticEnd", ended, states)
+    event("GSPDiagnosticCleanup", base | dict(resources_closed=closed), states)
+    entry = states[base["mode"]]
+    assert entry["end"] == ended and entry["cleanup"]["resources_closed"] is closed
+    assert all(entry["cleanup"][name] is False for name in c.FALSE.split())
+    with pytest.raises(ValueError):
+        event("GSPDiagnosticRaw", raw(base), states)
+    with pytest.raises(ValueError):
+        event("GSPDiagnosticCleanup", base | dict(resources_closed=closed), states)
+
+
+@pytest.mark.parametrize(
+    "field,value",
+    [
+        ("resources_closed", 1),
+        ("physical_authority", True),
+        ("accounting_eligible", True),
+        ("original_source_authenticated", True),
+        ("extra_kernel_pointer", "ffffffff81000000"),
+    ],
+)
+def test_even_validly_signed_cleanup_cannot_expand_closed_shape_or_authority(field, value):
+    states, base = prefix()
+    event(
+        "GSPDiagnosticEnd", base | dict(reason="Gap", resources_closed=False, links=links()), states
+    )
+    with pytest.raises(ValueError):
+        event("GSPDiagnosticCleanup", base | dict(resources_closed=True) | {field: value}, states)
+
+
 def links():
     return [
         dict(

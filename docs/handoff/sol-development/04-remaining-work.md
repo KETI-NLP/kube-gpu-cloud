@@ -1,6 +1,12 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
-## v0.738 현재 — 원래 S1 내구 raw 구현·다음 owned loader/기존 relay
+## v0.739 현재 — 내부 owned loader 구현·다음 공식actor/실제ARM·기존relay
+
+[계약/구현/시험/잔여](../../design/gsp-owned-origin-loader.md), [원문](../../evidence/gsp-owned-origin-loader-2026-10-19.json). 기존 loader/link/역순 FD 정리를 재사용하고 disarmed 설치→내구 Ready→한 word atomic arm→소비 Read/raw→원래 End/별도 Cleanup을 연결했다. 원래 S1/current/CAS·부분 실패·응답 유실·누락·철회 End COMMIT 실패·재설치/타 thread/fork 거절까지 구현했다. lease/journal 장애의 정리 차단3건을 재현·보정했으며 **최종 관련12파일797통과·신규107 포함·실패/오류/skip0·exit0**·legacy/raw/JUnit/source 감사0이다. 전체690파일22114는 수집만·중간793/795 가산0이며 source1731/보존45/원본11/SQL001..062/uv.lock 유지다.
+
+다음 **P1-O3/R2**는 이미 구현한 이 내부 port를 원래 actor/공식 설치에 연결하고 실제 ARM verifier/context/x19/LR·CPU/worker/link/miss/FD 정리를 적격화하는 것이다. 기존 raw archive/source relay/head·ACK의 응답 유실/재전송/재시작과 원래 observer source/key/epoch/독립 현재성도 남는다. Free의 소유·성공/generation/전체 inventory를 요청 copy로 대체하지 않는다. 실제 같은 사용자GPU/LWS·독립 whole allocation/end/fence/host FD-VMA·기존 중앙 비영 정산·지원 다중노드→동일 설치P2→고정P3/RC·고정 source 전수/새 설치물 수용이 남는다. 실제 새hook/control RUN/GPU/DB35/정산/Unknown/source 조회·변경0이며 kernel IO는 TEST 대체다. 새 영향은 기존 승인과 대조·oldGap/Unknown 보존·V6/OS/전수 반복/선택 기능0·첫 배포판 미완료다.
+
+## v0.738 이력 — 원래 S1 내구 raw 구현·다음 owned loader/기존 relay
 
 최종 **관련11파일660통과·신규116 포함·실패/오류/skip0·각 명령 exit0**·raw/legacy/JUnit/source 감사 exit0다. 전체688파일22007은 수집만이며 최신 전수 실행0이다. 이전1720불변/기존1보정·신규6/source1727·보존45/원본11/SQL001..062/uv.lock 유지·초기 fixture/fork red/중간 통과 가산0이다.
 

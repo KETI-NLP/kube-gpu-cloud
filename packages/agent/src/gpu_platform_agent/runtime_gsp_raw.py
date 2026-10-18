@@ -59,6 +59,14 @@ class OriginalGSPRawJournal:
         self.pin = self._policy()
         with self.owner.metadata, self.authority.lease(self.target, "state"):
             self._current()
+            if not hasattr(capture, "gsp_diagnostic_lost_modes"):
+                capture.gsp_diagnostic_lost_modes = frozenset()
+            check(type(capture.gsp_diagnostic_lost_modes) is frozenset)
+
+    def _scope_lost(self, mode):
+        # Sticky in the SAME original owner object before uncertain persistence.
+        # A fresh wrapper cannot launder an observed loss if End COMMIT failed.
+        self.capture.gsp_diagnostic_lost_modes |= frozenset({mode})
 
     def __repr__(self):
         return "OriginalGSPRawJournal(<no allocation or physical authority>)"
@@ -147,6 +155,7 @@ class OriginalGSPRawJournal:
         with self.owner.metadata, self.authority.lease(self.target, "state"):
             self._current()
             entry = self._entry(mode)
+            check(mode not in self.capture.gsp_diagnostic_lost_modes)
             check(entry is not None and "ready" in entry)
             if "raw" in entry:
                 check(entry["raw"]["current_after_read"] is True)
@@ -196,6 +205,7 @@ class OriginalGSPRawJournal:
                 self._current()
             except Exception:
                 current = False
+                self._scope_lost(mode)
             value = self._base(entry["begin"]) | dict(
                 begin_sha256=digest(entry["begin"]),
                 links=links,
@@ -233,6 +243,7 @@ class OriginalGSPRawJournal:
             try:
                 self._current()
             except Exception:
+                self._scope_lost(mode)
                 self._append(
                     "GSPDiagnosticEnd",
                     self._base(entry["begin"])
@@ -267,7 +278,31 @@ class OriginalGSPRawJournal:
             self._cas(expected_head)
             if reason == "Planned":
                 self._current()
+            if reason == "ScopeLost":
+                self._scope_lost(mode)
             self._append("GSPDiagnosticEnd", value)
+            return value
+
+    @closed
+    def cleanup(self, mode, *, resources_closed, expected_head):
+        """Append reported local cleanup AFTER End, never overwrite a GAP.
+
+        No fresh observation/admission rights, rearm, physical or continuity
+        grant. Failed/uncertain cleanup remains immutable and cannot retry FDs.
+        """
+        check(os.getpid() == self.pid)
+        with self.owner.metadata, self.authority.lease(self.target, "state"):
+            check(self.pin == self._policy() and self.authority.journal is self.journal)
+            entry = self._entry(mode)
+            check(entry is not None and "end" in entry)
+            value = self._base(entry["begin"]) | dict(
+                begin_sha256=digest(entry["begin"]), resources_closed=resources_closed
+            )
+            if "cleanup" in entry:
+                check(canonical(value) == canonical(entry["cleanup"]))
+                return entry["cleanup"]
+            self._cas(expected_head)
+            self._append("GSPDiagnosticCleanup", value)
             return value
 
     @closed

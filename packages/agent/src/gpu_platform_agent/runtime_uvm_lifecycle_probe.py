@@ -243,6 +243,18 @@ class _UVMTrace(_Trace):
 
     def coverage(self):
         self._fresh()
+        rows = self._coverage_rows()
+        check(all(row["kernel_probe_missed"] == row["BPF_recursion_missed"] == 0 for row in rows))
+        self._fresh()
+        return rows
+
+    def _coverage_rows(self):
+        """Owned-FD metadata only; caller supplies current/miss admission policy.
+
+        Diagnostic raw retention needs nonzero counters before rejecting a GAP.
+        Existing coverage() retains its exact strict pre/post-current/zero policy.
+        """
+        self._owned()
         rows = []
         for program_fd, link_fd, kind, cookie in self.links:
             program = c.create_string_buffer(216)
@@ -275,11 +287,7 @@ class _UVMTrace(_Trace):
                     BPF_recursion_missed=struct.unpack_from("=Q", prog, 208)[0],
                 )
             )
-        check(
-            len(rows) == len(self.kinds())
-            and all(row["kernel_probe_missed"] == row["BPF_recursion_missed"] == 0 for row in rows)
-        )
-        self._fresh()
+        check(len(rows) == len(self.kinds()))
         return rows
 
     def _fresh(self):

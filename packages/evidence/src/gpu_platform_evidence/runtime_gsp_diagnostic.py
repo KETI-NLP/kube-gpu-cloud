@@ -18,6 +18,7 @@ KINDS = frozenset(
         "GSPDiagnosticRead",
         "GSPDiagnosticRaw",
         "GSPDiagnosticEnd",
+        "GSPDiagnosticCleanup",
     }
 )
 MODES = {"allocation-request": (112, 112), "free-copies": (96, 96)}
@@ -117,7 +118,14 @@ def replay_event(kind, value, binding, opened, ready, operations, states):
     require(mode in states)
     entry = states[mode]
     require(value["capture_epoch"] == entry["begin"]["capture_epoch"])
-    require(value.get("begin_sha256") == digest(entry["begin"]) and "end" not in entry)
+    require(value.get("begin_sha256") == digest(entry["begin"]))
+    if kind == "GSPDiagnosticCleanup":
+        shape(value, BASE + " begin_sha256 resources_closed")
+        require("end" in entry and "cleanup" not in entry)
+        require(type(value["resources_closed"]) is bool)
+        entry["cleanup"] = value
+        return
+    require("end" not in entry)
     if kind == "GSPDiagnosticReady":
         shape(value, BASE + " begin_sha256 links")
         require("ready" not in entry)

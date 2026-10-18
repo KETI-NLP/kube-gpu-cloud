@@ -2,7 +2,15 @@
 
 ## 현재 상태
 
-## v0.738 현재
+## v0.739 현재
+
+[원래 S1의 owned GSP 요청 loader](docs/design/gsp-owned-origin-loader.md): 기존 BPF/perf/link/FD 정리를 재사용하는 내부 port를 구현했다. 두 link가 살아 있어도 Ready 내구 저장 전에는 disarmed이며, 고정 control RUN의 한 word CAS로만 arm한다. 소비 Read/제한 Raw·누락/철회·별도 Cleanup·응답 유실/부분 실패/재설치·타 thread/fork 거절을 시험했다. 실제 syscall IO는 TEST 대체이며 **실제 ARM/Spark 부착 수용은 아직 아니다.**
+
+최종 **관련12파일797수집/실행/통과·신규107 포함·실패/오류/skip0·각 명령 exit0**, 기존5event/strict coverage5조건의 결과·syscall 동일성/원문 감사 exit0다. 전체 **690파일22114는 수집만**이다. lease/journal 장애가 자기 FD 정리를 막던 결함3건을 재현·보정했고 중간793/795는 합산하지 않는다. source1731·이전1723불변/4보정·신규4·보존45/원본11/SQL001..062/uv.lock 유지다. [증거](docs/evidence/gsp-owned-origin-loader-2026-10-19.json).
+
+다음 **P1-O3/R2**는 원래 actor/공식 설치와 이 내부 port 연결·실제 ARM verifier/context/FD 적격화 및 기존 archive/head·ACK·원래 observer 신원/현재성의 재전송·재시작이다. Free 소유/성공/generation·같은 사용자GPU/LWS·독립 전체 증거/중앙 비영 정산·다중노드→동일 설치P2→고정P3/RC·최신 source 고정 전수/새 설치물 수용이 남으며 첫 배포판 미완료다.
+
+## v0.738 이력
 
 최종 **관련11파일660수집/실행/통과·신규116 포함·실패/오류/skip0·각 명령 exit0**다. 전체 **688파일22007은 수집만**이며 최신 source 전수 통과는 아니다. source1727/보존45·원본11/SQL001..062/uv.lock·기존 replay 동일성 원문 감사도 exit0이다.
 
