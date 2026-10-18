@@ -1,6 +1,10 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
-## v0.731 현재 — 실제 환경 유지·지원 계약 적격화 미완료
+## v0.732 현재 — journal 초기화 경쟁 로컬 보정·최종 통합 대기
+
+[수정·시험·수용 경계](../../design/delete-journal-initialization-v0732.md). 빈 파일 노출 뒤 status/step의 scope 조회 경쟁2개를 결정적으로 재현하고 constructor 전에 기존 private directory의 비차단 SH/EX lock을 추가했다. 신규 실패/경쟁/프로세스 종료/명시적 fresh-CAS 재시작7통과·관련12파일148통과·다른1712source/보존 자료 불변이다. busy/불완전 crash 원문은 fail-closed·자동 DELETE/SQL 복구/Unknown 해제0이다. 수정 소스21532는 수집만이며 설치물/제품은 아직718이다. 원래 전수57080/source f6f698f의 실제 실패1을 보존하고 마지막 reader 종료 후 최종 감사→수정 통합/새 고정 전수·공식 설치물 준비를 먼저 마친다. 그 뒤 **P1-O3/R2**의 같은 실제 사용자GPU/LWS/source/S1/독립 적격 allocation/end/fence/전체 대상/FD-VMA·기존 중앙 비영 정산/다중노드→동일 설치P2→고정P3/RC다. 목표나 physical 권위를 축소하지 않는다.
+
+## v0.731 이력 — 실제 환경 유지·지원 계약 적격화 미완료
 
 **새 우선순위·실제 V6 대조:** [같은 실행 대조/회귀 실패](../../design/paired-v6-census-comparison.md). actual55724 exit0·기존42hook/170FD·새 함수/권한/pin0·자기16KiB/metadata root4개·census2회다. census0인 import 유지 중에도 V6 private/page/DMA/import/SGT pending이 보이고 종료 뒤 같은 private free1/chain1을 확인했다. 사용자GPU/전체 물리 권위/정산은 아직 미수용이다. local MODEL6통과·기존설치/FD 정리 보존이다. 원래 전체57080은 봉인 부분14184 call 중14183통과/실패1이며 `same_head_competitors_issue_only_one_delete[0]`의 read-only journal `no such table: scope`를 먼저 보정해야 한다. main은 reader 종료까지 고정·원래 전체 종료 감사 후 초기 schema/scope publication의 결정적 경쟁 재현→durable publication 직렬화/실패·경쟁·재시작/DELETE 최대1회·Unknown 비재시도 회귀를 우선한다. 실제 GPU 수용을 통과시킬 목적으로 기존 진단을 승격하거나 경쟁 오류를 삼키지 않는다.
 

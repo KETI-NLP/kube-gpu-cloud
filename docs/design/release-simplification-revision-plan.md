@@ -1,6 +1,10 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
-## v0.731 현재 — 실제 지원 경계를 확인하고 불필요한 OS 작업 제외
+## v0.732 현재 — 관측된 journal 초기화 경쟁을 최소 보정
+
+[결정적 재현·구현·시험](delete-journal-initialization-v0732.md). 같은 scope 오류2건을 재현하고 기존 private directory의 비차단 초기화 lock만 추가했다. 새 잠금 파일/daemon·sleep/retry·API/SQL/회계·Unknown 경로 변경0이다. 신규7/관련148통과·수정 소스21532수집만이며 원래57080의 실제 실패1을 소급 통과시키지 않는다. main 원래 reader를 그대로 유지한 격리 branch 구현·검토/커밋 후 최종8worker 감사→수정 통합/새 고정 전수·설치물로 이어간다. 미초기화 crash 원문은 그대로 실패/보존하고 자동 복구로 권위를 만들지 않는다. P1 실제 사용자GPU·독립 적격 증거/중앙 비영 정산·다중노드→동일 설치P2/P3/RC와 첫 배포판 종료 조건은 불변이다.
+
+## v0.731 이력 — 실제 지원 경계를 확인하고 불필요한 OS 작업 제외
 
 **추가 실제 근거·CI 우선순위:** [동일 실행 V6/census](paired-v6-census-comparison.md)에서 승인된42hook/170FD·자기16KiB로 census0과 held pending1→closed private free1/SGT-DMA chain1을 연결했다. 실제 exit0·원래 FD/설치 보존·새 권한/함수/pin0이며 whole inventory/사용자GPU/중앙 정산 승격0이다. 원래 전체57080은 봉인 부분14184 call 중14183통과/실패1로 무실패 상태가 아니다. 경쟁 reader가 schema 전 파일을 볼 수 있는 delete-journal publication 경로를 원래 stack으로 확인했으며 결정적 재현은 미완료다. main/source 고정·원래 reader 실제 종료/전체 감사 후 이 경쟁/재시작 보정을 먼저 수행한다. sleep·예외 무시·조건 완화로 통과시키지 않고 DELETE 최대1회·Unknown 비재시도를 유지한다. 완료한 OS/설치/owner-loss를 반복하지 않는다.
 

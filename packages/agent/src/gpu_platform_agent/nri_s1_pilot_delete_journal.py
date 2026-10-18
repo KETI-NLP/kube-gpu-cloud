@@ -1,6 +1,7 @@
 """Private one-object pilot DELETE intent/reply journal; never proves cleanup."""
 
 import copy
+import fcntl
 import json
 import os
 import sqlite3
@@ -107,6 +108,28 @@ class S1PilotDeleteJournal:
             if operation_index == 0
             else f"s1-pilot-delete-{operation_index + 1}.sqlite"
         )
+        # A visible O_EXCL file is not yet a committed schema/scope. Coordinate
+        # both constructors BEFORE publication; a file-only lock is too late.
+        # Do not wait/retry or mistake an initializing journal for no history.
+        parent = os.open(directory, os.O_RDONLY | os.O_DIRECTORY | os.O_NOFOLLOW | os.O_CLOEXEC)
+        try:
+            try:
+                fcntl.flock(parent, (fcntl.LOCK_SH if read_only else fcntl.LOCK_EX) | fcntl.LOCK_NB)
+            except BlockingIOError:
+                raise ValueError("S1PilotDeleteInitializationBusy") from None
+            _private_directory(directory)
+            held, named = os.fstat(parent), os.lstat(directory)
+            check(
+                (held.st_dev, held.st_ino) == (named.st_dev, named.st_ino),
+                "S1PilotDeleteDirectoryChanged",
+            )
+            self._open_database(path)
+        finally:
+            os.close(parent)
+
+    def _open_database(self, path):
+        read_only = self.read_only
+        directory = path.parent
         if not read_only:
             try:
                 fd = os.open(

@@ -1,4 +1,12 @@
-# v0.731 현재 — 실제 pilot 신원 유지·지원 범위·같은 전수 대기
+# v0.732 현재 — DELETE journal 초기화 경쟁 보정·관련148통과
+
+[원인·수정·실패/경쟁/재시작 시험·다음 작업](delete-journal-initialization-v0732.md), [봉인 원문](../evidence/delete-journal-initialization-v0732-2026-10-18.json). 원래 전수의 scope 테이블 미생성 오류를 빈 파일 노출 뒤 status/step reader를 실행하는 결정적2사례로 재현했다. 초기화 전부터 검증까지 기존 private directory의 비차단 shared/exclusive lock으로 직렬화했다. busy는 명시 거절·외부 호출/자동 재시도0이며 현재 권한·CAS·최대1 DELETE·불변 이력/Unknown 비재시도·중앙 회계는 불변이다. crash 중 빈 원문은 삭제/초기화하지 않고 실패를 유지하며, commit 뒤 명시적 재시작은 새 current CAS를 요구한다.
+
+신규7수집/실행/통과·관련12파일 **148수집/148실행/148통과·실패/오류/skip0·actual exit0**·정적4명령 exit0이다. 초기 socket fixture 거절2건과 확장 시험의 오래된 CAS 거절1건은 원문 보존·제품 오류 해결로 가산0이다. 생산1/TEST1만 변경·다른1712source/SQL001..062/uv.lock/보존45/원본11 유지·실제 클러스터/GPU/DB35/예약/정산 변경0이다. 수정 소스 **682파일21532수집만·전수 통과0**이며 관련148/신규7은 합산하지 않는다.
+
+원래 전수57080/main f6f698f는 그대로 실행 중이다. 봉인 부분21525수집/18874 call·종료/18873 call 통과/실패1·full7 실제 exit1을 보존했다. 마지막 원래 reader 종료 전 main 통합/실제 설치물 승격0·구현은 격리 branch만 검토/커밋한다. 다음은 원래 전수 최종8worker/raw/JUnit/source 감사→수정 통합/새 고정 전수·설치물→실제P1 사용자GPU/source/S1/독립 적격 증거/기존 중앙 비영 정산·다중노드→동일 설치P2/P3/RC다. 제품718/Unknown180/oldGap·첫 배포판 미완료를 유지한다.
+
+# v0.731 이력 — 실제 pilot 신원 유지·지원 범위·같은 전수 대기
 
 **같은 실행 V6 대조·새 회귀 실패:** [실제 결과·다음 수정](paired-v6-census-comparison.md), [봉인 원문](../evidence/paired-v6-census-comparison-2026-10-18.json). 기존 승인42hook/170trace FD·새 함수/권한/pin0·자기16KiB로 RM 조회2시점 전후를 대조했다. 조회6필드는 양쪽 모두0이지만 import 유지 중 native private pending1/chain0→종료 뒤 pending0/free1/import–SGT–DMA chain1을 **동일 실행**에서 확인했다. actual55724 exit0·actor/자기 FD 종료·22prefix/196source/제품718 보존·local MODEL6통과다. 원자 동시/전체 inventory·사용자GPU/S1/물리 반환/중앙 정산 수용은 아니다. 원래 전체57080의 봉인 부분은21525수집/14184 call·종료/14183 call 통과/실패1이다. `same_head_competitors_issue_only_one_delete[0]`에서 delete journal의 scope 테이블 미생성 오류를 관측했다. 최종 전체 통과/재실행0·main/source 고정 유지·reader 종료 후 durable journal 초기 publication 경쟁의 결정적 재현/최소 보정·관련 경쟁/재시작 회귀를 우선한다. 아래 이전 부분 무실패 snapshot은 역사이며 현재 무실패 주장으로 사용하지 않는다.
 

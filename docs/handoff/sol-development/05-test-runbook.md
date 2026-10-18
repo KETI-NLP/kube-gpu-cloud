@@ -1,6 +1,12 @@
 # 05 — 개발·시험·빌드·증거 기록 실행 안내
 
-## v0.731 현재 — GET-only 실제 현재성·공식 지원 근거·같은 전수 대기
+## v0.732 현재 — 결정적 초기화 경쟁·실패/재시작 시험
+
+[원문·절차](../../design/delete-journal-initialization-v0732.md). `/tmp/gp735-journal-publication.sCt9wi86`의 red는 socket bind 환경 거절2건이며 red-local-socket만 같은 scope 오류2건 재현이다. green2통과 뒤 green-expanded6통과/1 stale-CAS 거절을 보존했고, TEST만 fresh status/CAS에 맞춘 green-verified7통과·related12파일148통과/actual exit0를 JUnit/collection/전후SHA와 대조했다. 양 성공 수는 더하지 않는다. static의 ruff/format/mypy/전체 collection4명령 exit0·수정 소스682파일21532수집만/전수 실행·통과0이다. 실제 DB35/클러스터/GPU0·로컬 fake API/새 `/tmp` SQLite/Unix socket만 사용했다.
+
+원래57080의 봉인 부분18874 call·종료/18873 call 통과/실패1·full7 exit1은 그대로다. 마지막 reader 종료까지 main 고정·이전 소스/관련 통과 가산0이다. 실제 종료 뒤8worker/raw/report/JUnit/source를 감사하고 수정 통합 후 새 고정 전수를 수행한다. crash로 남은 미초기화 journal은 원문 보존·자동 SQL/삭제/재실행하지 않는다. commit 뒤 외부 호출 전 실패의 명시적 재개도 새 status/current CAS가 필요하다.
+
+## v0.731 이력 — GET-only 실제 현재성·공식 지원 근거·같은 전수 대기
 
 **추가 동일 실행 capture:** [정확한 절차/결과](../../design/paired-v6-census-comparison.md). `/tmp/gp734-paired-capture.uo93SZ47`에서 local pair MODEL6통과→사전검사64912 exit0(hook/메모리0)→actual55724 단회 exit0(기존42hook/170trace FD·자기16KiB·조회2)→4exec stderr0/전후 설치/FD 정리→독립 audit를 대조했다. 양쪽 census0과 V6 held pending1→closed private free1/SGT-DMA chain1은 순서 있는 동일 실행 증거이며 원자 동시/전체 반환은 아니다. 원래 전체57080의 complete-line prefix와 예외 원문을 snapshot으로 보존했다:21525수집/부분14184 call·teardown/14183 call 통과/실패1. scope 테이블 초기화 경쟁의 독립 결정적 재현은 아직 없으며 다음 수정/실패·경쟁·재시작 회귀 대상이다. 실제 도구/완료 writer는 재실행하지 않고 진행 중 전체만 원래 handle로 관측한다. 이전 무실패 snapshot을 현재로 채택하지 않는다.
 
