@@ -1,4 +1,12 @@
-# v0.736 현재 — 제한 native copy 구현·TX CALL 오류 보정·관련726통과
+# v0.737 현재 — 원래 issuer/할당 요청 핸들 포착 구현·관련821통과
+
+[구현·실제 읽기·실패/경쟁/재시작·다음 시험](gsp-allocation-origin.md), [검증 원문](../evidence/gsp-allocation-origin-2026-10-19.json). 현재 동일 Spark/helper/module 읽기에서 `rm_ioctl/RmIoctl`은 notrace 후보로 제외했다. 보호 변경·user buffer 사후 읽기의 authority 승격 없이 기존 OS-copy 경계에서 원래 ancestor cgroup을 전후 검사하고 GSP103 요청의 client/parent/object/class/actor를 수동 seed 없이 포착하는 코드를 추가했다. prefix112byte만 읽고 params[]는 수집0·완료한 단일 요청은 불변 동결하며 연속 inventory/generation은 주장하지 않는다.
+
+최종 **8파일821수집/실행/통과·신규95 포함·실패/오류/skip0·warning2·actual exit0**, 공개 원문 declaration1/정적11/합성prefix1·sanitizer compile/run0·ELF29명령/RELA4·Free bytecode/initial state 동일·raw45감사 d77507 exit0다. 전체 **685파일21891수집만·이번 source 전수 실행0**이다. 최초 TEST callback22실패/176통과·checker 경로 오류·중간198/821은 보존·최종 수 가산0이다. 이전source1719 중 guard/TEST helper2보정·1717불변·신규2/최신1721·보존45/원본11/SQL001..062/uv.lock 유지다.
+
+source 인증/checksum/성공 allocation/generation/physical/회계 권위는 false다. 다음 **P1-O3/R2**는 원래 source/S1/cgroup custody의 qualified loader·owned link/누락/종료/철회·실제 full pt_regs/x19/원래 LR/정리와 기존 raw journal/archive/headACK 연결이다. 요청 발행자와 공유 handle 소유권·할당 성공/완전 inventory/독립 현재성은 별도 입증한다. 이후 같은 사용자GPU/LWS·독립 전체 allocation/end/fence/FD-VMA·기존 중앙 비영 정산·지원 다중노드→동일 설치P2→고정P3/RC다. 이번 실제 새hook/GPU/DB35/정산/Unknown 변경0·제품718/Unknown180/source196/oldGap 새 조회/해제0·첫 배포판 미완료다. 이미 완료한 V6/OS/전수를 반복하거나 기존 설치물을 최신 source로 재명명하지 않는다.
+
+# v0.736 이력 — 제한 native copy 구현·TX CALL 오류 보정·관련726통과
 
 [구현·실패/경쟁/재시작·다음 시험](gsp-free-native-capture.md), [검증 원문](../evidence/gsp-free-native-capture-2026-10-19.json). 공개 signed ELF의 인수/명령 의미까지 대조해 TX page CALL+292/LR+296과 CC AAD+500/4byte를 구별하고 기존 오류를 보정했다. 명령29/RELA4/변조제어3·x19 첫 element로 후속 page spoof를 거절하며, 대상4/20/96byte 제한·다른 cleanup worker·진입/반환 일치·CAS/철회/GAP을 구현했다. 이전 모델 통과는 실제 callsite 적격성 증거가 아니며 실제 부착 전 발견해 host 영향은 없다.
 

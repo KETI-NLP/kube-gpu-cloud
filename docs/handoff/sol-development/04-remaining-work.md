@@ -1,6 +1,12 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
-## v0.736 현재 — native 제한 수집 완료·다음 원래 신원/loader
+## v0.737 현재 — 수동 핸들 없는 요청 출처 포착·다음 qualified loader
+
+[구현/실제 읽기/시험/잔여](../../design/gsp-allocation-origin.md), [원문](../../evidence/gsp-allocation-origin-2026-10-19.json). 현재 Spark의 RM core 후보는 notrace라 제외했다. 기존 OS-copy의 원래 ancestor cgroup·GSP103/첫 element/entry-return112byte 메타데이터로 원래 issuer/핸들 후보를 취득한다. params[] 수집0·완료한 한 요청 동결·원래 source 인증/성공/generation/전체 inventory/physical false다. 신규95 포함 **관련8파일821통과·실패/오류/skip0·exit0**, C/ELF/Free byte동일성·raw45감사 exit0다. 전체685파일21891은 수집만·최신 전수 실행0이다. 초기 TEST/checker 실패·중간/이전 source를 합산하지 않는다.
+
+다음 **P1-O3/R2**는 원래 source/S1/cgroup custody를 확인하는 qualified loader와 기존 내구 raw journal/archive/headACK의 실패·경쟁·재시작 연결이다. 실제 full context/LR·owned links/miss/closure/철회/계획 종료·FD 정리를 검증하고 요청 발행자와 공유 handle 소유권·성공 allocation/재사용 generation·완전 inventory/독립 현재성을 별도 입증한다. 실제 부착 전 현재 환경·새 OS-hook/cgroup·112byte read 영향과 승인 범위를 대조한다. 이어 같은 사용자GPU/LWS·독립 전체 allocation/end/fence/FD-VMA·기존 중앙 비영 정산·지원 다중노드→동일 설치P2 사용자 여정/복구→고정P3/RC다. DB35/Unknown/source/oldGap 유지·새 회계기/보호 우회/완료한 V6·OS·전수 반복0·첫 배포판 미완료다.
+
+## v0.736 이력 — native 제한 수집 완료·다음 원래 신원/loader
 
 [구현/시험/잔여](../../design/gsp-free-native-capture.md), [원문](../../evidence/gsp-free-native-capture-2026-10-19.json). 공개 signed ELF의 실제 인수로 TX CALL+292/LR+296을 보정하고 CC+500/AAD4byte와 구별했다. x19 첫 element·target4/20/96byte·다른 cleanup worker/진입·반환·CAS/철회/유실/재시작 검사를 구현했다. 신규119 포함 **관련7파일726통과·실패/오류/skip0·exit0**, 공개 ELF29/4·변조3·C ABI·raw46감사 exit0다. 전체684파일21796은 수집만·최신 전수 실행0이다. 이전 통과·중간 source를 합산하지 않는다.
 

@@ -23,8 +23,10 @@ def seed(**changes):
 class VM:
     STATE, CONTEXT, STACK = 0x2000, 0x4000, 0x1000
 
-    def __init__(self, selected=None, **addresses):
+    def __init__(self, selected=None, *, program_module=m, **addresses):
+        self.module = program_module
         self.seed = selected or seed()
+        self.ancestor_group = getattr(self.seed, "group_id", 0)
         self.tx_page = addresses.get("tx_page", 0x3000000)
         self.rx_page = addresses.get("rx_page", 0x4000000)
         self.workspace = addresses.get("workspace", 0x5000000)
@@ -32,7 +34,7 @@ class VM:
         self.reads, self.helpers, self.atomics = [], [], []
         self.read_failure = self.missing_map = False
         self.before_read = self.before_cas = None
-        self.write(self.STATE, m.initial_state(self.seed))
+        self.write(self.STATE, self.module.initial_state(self.seed))
         self.set_state(8, 1)  # TEST-only explicit arm, not a qualified loader/authority
 
     def write(self, address, data):
@@ -56,10 +58,10 @@ class VM:
 
     @property
     def raw(self):
-        return self.read(self.STATE, m.STATE_BYTES)
+        return self.read(self.STATE, self.module.STATE_BYTES)
 
     def snapshot(self, **kwargs):
-        return m.decode_snapshot(
+        return self.module.decode_snapshot(
             self.seed, self.raw, current=kwargs.get("current", lambda: self.seed.binding)
         )
 
@@ -78,6 +80,7 @@ class VM:
         copy_head=True,
         result=None,
     ):
+        m = self.module
         s = self.seed
         src = (
             source
@@ -188,14 +191,22 @@ class VM:
                 elif imm == 1:
                     assert registers[1] == 17 and self.get(registers[2], 4) == 0
                     value = 0 if self.missing_map else self.STATE
+                elif imm == 123:
+                    assert registers[1] == s.level
+                    value = self.ancestor_group
                 else:
                     assert imm == 113
                     size, address = registers[2], registers[3]
-                    assert size in (4, 16, 60, 96)
+                    assert size in (4, 16, 48, 60, 96, 112)
                     assert (address, size) in (
-                        ((src + 60, 4), (src + 80, 16), (src, 60), (src + 64, 16))
+                        tuple(
+                            (src + off, amount)
+                            for off, amount in getattr(
+                                m, "ENTRY_READS", ((60, 4), (80, 16), (0, 60), (64, 16))
+                            )
+                        )
                         if kind == "entry"
-                        else ((dst, 96),)
+                        else ((dst, getattr(m, "PREFIX_BYTES", 96)),)
                     )
                     assert self.STACK - 128 <= registers[1] <= self.STACK - size
                     self.reads.append((address, size))

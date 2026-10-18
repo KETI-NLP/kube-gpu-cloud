@@ -1,0 +1,117 @@
+{
+  "schema": "local-gsp-allocation-origin-v1",
+  "design_version": "v0.737",
+  "date_kst": "2026-10-19",
+  "database_schema": "062-unchanged",
+  "state": "local-copied-request-discovery-not-authenticated-allocation",
+  "base_commit": "fd7cac67ac21afa1d0fe6e31084d4aa89e174822",
+  "source_files": 1721,
+  "previous_source_unchanged": 1717,
+  "previous_source_modified": [
+    "packages/agent/src/gpu_platform_agent/gsp_free_copy_program.py",
+    "tests/test_gsp_free_copy_program.py"
+  ],
+  "new_source": [
+    "packages/agent/src/gpu_platform_agent/gsp_allocation_origin.py",
+    "tests/test_gsp_allocation_origin.py"
+  ],
+  "frozen_preserved": 45,
+  "original_document_hashes_checked": 11,
+  "actual_readonly_eligibility": {
+    "environment": "same original Spark cluster/node/boot/helper UID, module build/srcversion, before/after ready/restart/image",
+    "GETs": 6, "execs": 1, "separate_initial_node_GETs": 1,
+    "actual_exec_exit": 0, "observed_terminal_chunk": "381c67",
+    "rm_ioctl_or_RmIoctl_in_ftrace": false,
+    "nvidia_unlocked_ioctl_in_ftrace": true,
+    "os_mem_copy_and_two_positive_controls_in_ftrace": true,
+    "CONFIG_KPROBE_EVENTS_ON_NOTRACE": false,
+    "pinned_public_module_both_core_symbols_present": true,
+    "public_symbol_names_only_check_chunk": "c247e1",
+    "new_hook_or_kernel_payload_GPU_or_host_changes": 0,
+    "direct_core_hook_selected_or_protection_bypass": false
+  },
+  "capture": {
+    "GSP_function": 103, "prefix_bytes": 112, "metadata_bytes": 32,
+    "entry_bytes": 112, "return_bytes": 112, "serialized_parameter_bytes_read": 0,
+    "other_RPC_read_bytes": 4, "foreign_subtree_or_caller_or_continuation_reads": 0,
+    "map_bytes": 328, "initially_disarmed": true, "depth_bound": 8,
+    "helpers": [1, 14, 113, 123],
+    "manual_handle_or_actor_seed": false,
+    "one_completed_request_immutable_not_continuous_inventory": true,
+    "rearm_or_rebind_or_new_generation_inference": false,
+    "original_source_authenticated": false, "checksum_verified": false,
+    "successful_allocation": false, "generation_established": false,
+    "physical_authority": false, "accounting_eligible": false,
+    "new_loader_journal_accountant_or_profile": false
+  },
+  "final_related": {
+    "files": 8, "collected": 821, "executed_passed": 821,
+    "new_included_not_added_again": 95,
+    "failures": 0, "errors": 0, "skipped": 0, "warnings": 2,
+    "actual_exit": 0, "observed_runner_terminal_chunk": "eb62ca",
+    "environment": "offline CPU interpreter and fake scope/packets, unavailable live kubeconfig; no DB fixture"
+  },
+  "whole_current_source": {
+    "files": 685, "collected": 21891, "collection_exit": 0,
+    "whole_cohort_executed": 0, "previous_whole_passes_adopted": 0
+  },
+  "public_source_C_and_regression": {
+    "archive_sha256": "f30d4c20feda9f570a69084573a72423067e1e2d46c50ca58c391664872a9e01",
+    "source_files_compared_with_archive": 8,
+    "unchanged_allocation_metadata_declarations": 1,
+    "C_static_assertions": 11, "synthetic_prefixes": 1,
+    "compile_exit": 0, "run_exit": 0, "stderr_bytes": 0,
+    "assert_Wall_Wextra_Werror_ASan_UBSan_LSan_maintained": true,
+    "actual_C_terminal_chunk": "ff519e",
+    "public_signed_ELF_instructions": 29, "named_RELA_edges": 4,
+    "previous_Free_entry_return_bytecode_and_initial_state_identical": true,
+    "actual_ARM64_probe_or_verifier_or_GPU_qualified": false,
+    "included_in_pytest_passes": false
+  },
+  "checks": {
+    "ruff_four_files_exit": 0, "format_four_files_exit": 0,
+    "mypy_two_production_files_exit": 0,
+    "design_original_hashes_exit": 0, "diff_check_exit": 0,
+    "raw_reconciliation_actual_exit": 0, "raw_reconciliation_chunk": "d77507"
+  },
+  "intermediates_retained_not_adopted": {
+    "initial_unit": "198 collected,176 passed,22 failed: new TEST used shared helper seed.binding callback for a Scope; corrected TEST callback, not product acceptance",
+    "initial_ruff": "TEST lambda loop binding diagnostics, explicitly bound before final source",
+    "198_fixed_unit": "passed, before added boundary cases and immutable completed-witness guard",
+    "first_821_and_audit": "final directory and audit-result.json preserved; predates completed-witness freeze, not adopted as final-source result",
+    "first_fixed_audit": "7d27d9 exit1: broad path replacement changed previous manifest path; bounded ROOT-only replacement in v2 passes; source/test unchanged by checker correction",
+    "previous_726_and_21544": "other source results, not current whole passes"
+  },
+  "raw_reconciliation": {
+    "root": "/tmp/gp748-user-binding.d2U5KhN9", "immutable_direct_references": 45,
+    "audit": {
+      "path": "/tmp/gp748-user-binding.d2U5KhN9/audit-fixed-v2-result.json",
+      "sha256": "0d09edc640188a7f576b7a89a52548100815d30145692e105c6925086dae9932"
+    },
+    "source_manifest": {
+      "path": "/tmp/gp748-user-binding.d2U5KhN9/fixed/source-final.json",
+      "sha256": "145f454a739056749a5f704df45d825064efffefb84e3693c05981e15dc39934"
+    },
+    "JUnit": {
+      "path": "/tmp/gp748-user-binding.d2U5KhN9/fixed/related.xml",
+      "sha256": "f40d495540c27f750918f3e2f95ff4cd15f5d6fdfbfc079fa09635c31f9b319b"
+    },
+    "whole_collection": {
+      "path": "/tmp/gp748-user-binding.d2U5KhN9/fixed/collection.stdout",
+      "sha256": "625bcd23b6cf78fad18f1237ad866367a4f9ea55e99f179786d25426c554fc03"
+    },
+    "public_C": {
+      "path": "/tmp/gp748-user-binding.d2U5KhN9/public-origin/result.json",
+      "sha256": "3e9b4ea85cc862c4afeb834a0ec2ac83b553a53a840d1086f468d1d8883871bf"
+    },
+    "actual_readonly": {
+      "path": "/tmp/gp748-user-binding.d2U5KhN9/read-result.json",
+      "sha256": "91b5feac4dce6038c4eef71ddcbb9f617b317e969cf496f7f5b2e48a0365a236"
+    }
+  },
+  "actual_new_hooks_or_GPU_or_accounting": 0,
+  "DB35_access": 0,
+  "product718_Unknown180_source196_freshly_requeried_or_released": false,
+  "first_release_complete": false,
+  "next_ticket": "P1-O3/R2 qualified loader with original S1/source/cgroup custody, actual context/LR/owned links/miss/closure, existing durable raw journal/archive/headACK; separately success/generation/whole inventory/currentness, actual GPU/LWS nonzero central settlement/multinode, same-install P2 and bounded P3/RC"
+}

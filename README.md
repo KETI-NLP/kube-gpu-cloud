@@ -2,7 +2,13 @@
 
 ## 현재 상태
 
-## v0.736 현재
+## v0.737 현재
+
+[원래 cgroup의 GSP 할당 요청 메타데이터 포착](docs/design/gsp-allocation-origin.md): client/parent/object/actor를 수동 seed로 넣지 않고 선택 요청의112byte만 얻는 코드를 구현했다. 사용자 직렬화 인자는 읽지 않고 완료한 단일 요청은 동결한다. 신규95 포함 **관련8파일821수집/실행/통과**, 공개 C 선언/ELF·원문 감사 exit0다. 전체 **685파일21891은 수집만**이다. 실제 같은 Spark 읽기에서 RM core 후보는 notrace라 제외했으며 새 hook/메모리 수집/GPU/정산0이다.
+
+다음 **P1-O3/R2**는 원래 S1/source/cgroup custody의 qualified loader와 기존 내구 raw journal/headACK 연결·실제 context/LR/누락/정리 검증이다. 요청 포착은 source 인증·할당 성공/generation·전체 inventory가 아니다. 같은 사용자GPU/LWS·독립 전체 증거/중앙 비영 정산·다중노드→동일 설치P2→고정P3/RC가 남으며 첫 배포판 미완료다.
+
+## v0.736 이력
 
 [GSP native 제한 수집·다음 개발/시험](docs/design/gsp-free-native-capture.md): 공개 signed ELF의 TX CALL 오류(+500→+292)를 보정하고 실제 명령29/RELA4·첫 element·worker별 진입/반환·4/20/96byte 제한·CAS/철회/GAP을 구현했다. 신규119 포함 **관련7파일726수집/실행/통과**, C ABI/ELF 제어/독립 원문 감사 exit0다. 전체 **684파일21796은 수집만**이다. 실제 hook/GPU/정산·DB35 변경0·물리 권위/queue 현재성 인증은 false다.
 

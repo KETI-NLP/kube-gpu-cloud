@@ -1,6 +1,14 @@
 # 05 — 개발·시험·빌드·증거 기록 실행 안내
 
-## v0.736 현재 — bytecode 모델·공개 호출 의미 대조
+## v0.737 현재 — 원래 cgroup 요청 prefix·현재 trace 적격성
+
+[계약·원문·다음 시험](../../design/gsp-allocation-origin.md), [봉인 참조](../../evidence/gsp-allocation-origin-2026-10-19.json). `/tmp/gp748-user-binding.d2U5KhN9/fixed`의 **8파일821수집/실행/통과·신규95 포함·실패/오류/skip0·warning2·각 명령 exit0**, 전체685파일21891collection만이다. 실제 환경은 기존 같은 Spark/helper의 GET6+exec1 전후 동일/별도 node1·core2 후보 미적격/보호 변경0·새hook/메모리/GPU0이다. readonly reader와 완료 writer/handle은 다시 실행하지 않는다.
+
+`public-origin/result.json`은 고정 공개 archive/source8개·원문 metadata 선언1/정적11/합성prefix1·C/Python112byte 일치/params[] 미수집·assert/Wall/Wextra/Werror/ASan·UBSan·LSan 유지·compile/run0/stderr0·실제ff519e exit0다. 기존 공개 ELF29/RELA4도 재대조했고 fd7cac6의 Free entry/return/initial-state 바이트 동등성을 확인했다. raw45/JUnit/collection/source1721·이전1717불변/2보정·동결45를 audit-fixed-v2 d77507 exit0으로 감사했다. Ruff/format4/mypy2·design/원본11/diff exit0이며 실제 kernel verifier/GPU 수용이 아니다.
+
+최초 unit198의 TEST callback22실패/176통과→Scope callback 보정 뒤198통과·중간821은 보존하지만 최종 source로 합산0이다. 첫 fixed 감사의 포괄 경로 치환 오류7d27d9도 보존하고 ROOT-only v2로 보정했다. 다음은 원래 source/S1/cgroup custody loader·기존 raw journal/headACK와 실제 context/LR/owned hook/miss/closure/철회/정리 시험이다. 단일 요청 포착을 allocation 성공/generation/전체 inventory로 쓰지 않는다. 실제P1→동일 설치P2→고정P3/RC·최신 source 전수/설치물 수용은 남는다. DB35·제품/Unknown/정산 접근0·이전21544 전수를 최신21891 통과로 옮기지 않는다.
+
+## v0.736 이력 — bytecode 모델·공개 호출 의미 대조
 
 [구현/근거/다음 시험](../../design/gsp-free-native-capture.md), [봉인 참조](../../evidence/gsp-free-native-capture-2026-10-19.json). `/tmp/gp747-native-copy.NM6jurXq/final`의 **7파일726수집/실행/통과·신규119 포함·실패/오류/skip0·warning2·각 명령 exit0**다. 전체684파일21796은 collection만이다. source1719/이전1714불변·명시3보정/동결45·raw46/JUnit/collection을 audit4aa9d0 exit0으로 대조했다. Ruff/format5·mypy3·design/원본11/diff도 exit0다. 원문705/706·초기 단일TID/수동queue 설계는 보존하되 최종 source로 채택하지 않는다.
 

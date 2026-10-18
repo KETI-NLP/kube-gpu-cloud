@@ -1,6 +1,12 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
-## v0.736 현재 — 필요한 제한 수집 구현·수동 queue 선행 요구 제거
+## v0.737 현재 — 수동 핸들 선행 요구 제거·보호 경계 유지
+
+[원래 cgroup 요청 포착](gsp-allocation-origin.md)은 수동 client/object seed 대신 kernel의 실제 TX metadata 후보를 얻는다. 현재 notrace인 RM core 후보를 제외하고 mutable user ioctl readback을 독립 결과로 쓰지 않았다. 기존 OS 경계/cgroup helper·112byte metadata만 사용하고 params[]는 제외한다. 완료한 단일 요청을 동결해 다음 RPC 전에 detach해야 하는 경주를 없앴지만, 이를 연속 관측이나 allocation/generation 인증으로 확대하지 않는다.
+
+신규95 포함 관련821/C 원문/ELF/Free byte동일성/raw감사 exit0·전체21891수집만·실제 새hook/GPU/정산0이다. 다음은 원래 source/S1/cgroup custody의 qualified loader·기존 내구 raw journal/headACK·실제 context/LR/누락/정리다. 기존 중앙 usage/release/원장/Credit·독립 전체 증거·Unknown/source/oldGap을 유지하며 실제P1 사용자GPU/LWS/비영 정산/다중노드→동일 설치P2→고정P3/RC로 끝낸다. 완료한 V6/OS/전수·새 회계기/선택 기능/보호 우회를 추가하지 않는다. 첫 배포판 미완료다.
+
+## v0.736 이력 — 필요한 제한 수집 구현·수동 queue 선행 요구 제거
 
 [native 구현·시험·잔여](gsp-free-native-capture.md). 공유 queue/workspace/번호를 capture 전에 수동 취득하도록 요구하지 않고 같은 TX 인수를 관측해 연결했다. 지연 cleanup도 가능하도록 단일 원래TID 필터 대신 exact caller/첫 element/대상·worker별 진입/반환을 쓴다. 관측 번호를 독립 현재성 anchor로 되넣지 않으며 권위 false/독립 인증 조건은 그대로다. 공개 ELF 인수 대조로 TX292와 CC500의 이전 분류 오류를 보정하고 명령29/RELA4·변조3·C ABI·관련726(신규119 포함)/raw감사를 확인했다. 전체21796은 수집만이다.
 

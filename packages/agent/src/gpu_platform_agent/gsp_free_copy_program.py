@@ -82,12 +82,15 @@ class _CopyProgram(_Program):
         self.emit(0, imm=signed(value >> 32))
 
     def guard(self, seed):
+        self.identity_guard(seed.epoch, _stamp(seed))
+
+    def identity_guard(self, epoch, stamp):
         e, b = self.emit, self.branch
         for offset, value in [
-            (0, seed.epoch),
+            (0, epoch),
             *[
                 (64 + 8 * index, word)
-                for index, (word,) in enumerate(struct.iter_unpack("<Q", _stamp(seed)))
+                for index, (word,) in enumerate(struct.iter_unpack("<Q", stamp))
             ],
         ]:
             e(0x79, dst=1, src=7, off=offset)
