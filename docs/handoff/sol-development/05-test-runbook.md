@@ -2,6 +2,8 @@
 
 ## v0.731 현재 — GET-only 실제 현재성·공식 지원 근거·같은 전수 대기
 
+**추가 실제 자기 참조/census 비교:** [원문·수용 경계](../../design/rm-census-import-live-comparison.md). `/tmp/gp733-rm-live-scope.eJXroMUx`의 local MODEL17사례/전후 guard/actual6관측/독립 audit를 대조했다. 최초 loader __file__ 누락은 external 전에 exit1·보정 사전검사69125 exit0·실제 단회27117 exit0이다. actual/preflight/after exec 원문은 exit0/stderr0·자기 FD 집합 복귀/원래 parent·22prefix/196source를 확인했다. 새 hook/프로그램/pin·설치·source/중앙 예약/정산0·사용자GPU 계산0이다. 같은 실행의 V6 capture가 없으므로 v726과 결합하거나17MODEL/6관측을 pytest/물리 반환/정산 통과에 가산하지 않는다. 원래 종료 writer/handle은 재실행하지 않는다.
+
 **추가 C 원문 모델:** [절차·경계·실패 원문](../../design/rm-census-source-cases.md). `/tmp/gp732-rm-source-cases.cwLbdgX0`의 source-cases.c는 초기 adapter compile exit1/실행0이고 source-cases-v2.c만 Heap typedef를 보정했다. vendor helper5개 bytes는 양 파일 모두 원문과 같다. strict compile/ASan/UBSan exit0 뒤 run.py의10개는 sandbox ptrace/LSan 거절로 수용0이었다. 같은 바이너리/설정/사례의 run-untraced.py 실제 exit0·10실행/10통과/stderr0을 raw와 SHA로 대조했다. 원문9파일/archive·독립 audit exit0이다. 초기10건·모델10건을 새 pytest/실제GPU/원래 전수 통과에 가산하지 않는다. 종료 writer/handle은 다시 실행하지 않는다.
 
 [원문/실패/지원 범위](../../design/pilot-scope-support-readback-v0731.md). 최초14008은6 GET 후 잘못된 helper namespace 가정에서 exit1·실제 원격 상실/변경으로 해석하지 않았다. 기존 v726 gpu-operator 범위와 제품 원래 UID/imageID 필터를 적용한44463은6 GET/exit0이다. 합계12 GET·원래 node2/boot/제품4/helper 유지·Secret/DB/host/GPU/변경0이다. 공식 OS8.1 릴리스/upgrade와 NVML API 문서는 HTTPS 원문/SHA로 보존했지만 실제 backend 적격성 증거가 아니다.

@@ -1,0 +1,454 @@
+{
+  "audit": {
+    "observed_at": "2026-10-18T13:36:43.983753+00:00",
+    "classification": "ACTUAL_OWN_METADATA_SYSMEM_IMPORT_CENSUS_NOT_USER_GPU_OR_RETURN",
+    "actual": {
+      "complete_target_or_firmware_inventory_proven": false,
+      "export_report": {
+        "ABI": {
+          "Export": 2608,
+          "allow_mmap": false,
+          "bytes": 16384,
+          "ioctl": 217
+        },
+        "Linux_DMA_BUF": true,
+        "exported": true,
+        "imported_or_peer_mapping_tested": false,
+        "own_duplicate_syscall_completed": true,
+        "owned_reference_FDs_closed": true,
+        "profile": "own-linux-DMA-BUF-export-references/v1",
+        "same_original_exporter_size_inode": true,
+        "whole_return_or_accounting_or_execution_authority": false
+      },
+      "hooks_created": 0,
+      "import_report": {
+        "ABI": {
+          "Parameters": 40,
+          "attr": 704643072,
+          "attr2": 8,
+          "bytes": 16384,
+          "descriptor_type": 4,
+          "flags": 32768,
+          "klass": 113
+        },
+        "original_FD_identity_checked": true,
+        "original_root_cleanup_consumed": true,
+        "profile": "own-linux-DMA-BUF-FD-import/v1",
+        "whole_return_or_accounting_or_execution_authority": false
+      },
+      "new_allocation_bytes": 16384,
+      "original_boot_id": "740756ad-e5bb-4547-8f43-85c3dba85604",
+      "original_driver": "580.178.04",
+      "own_FD_set_restored": true,
+      "owned_metadata_roots_created": 8,
+      "package_overlay_or_host_files_written": false,
+      "phases": [
+        {
+          "MIG_mode": 0,
+          "import_root_still_owned": true,
+          "own_export_FDs_closed": false,
+          "own_import_acknowledged": false,
+          "phase": "metadata_only",
+          "physical_backing_or_return_proven": false,
+          "query_class": 8320,
+          "query_metadata_session_closed": true,
+          "self_memory_six_fields": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "source_root_still_owned": true,
+          "user_client_rows": 7
+        },
+        {
+          "MIG_mode": 0,
+          "import_root_still_owned": true,
+          "own_export_FDs_closed": false,
+          "own_import_acknowledged": false,
+          "phase": "own_16KiB_allocated",
+          "physical_backing_or_return_proven": false,
+          "query_class": 8320,
+          "query_metadata_session_closed": true,
+          "self_memory_six_fields": [
+            16384,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "source_root_still_owned": true,
+          "user_client_rows": 7
+        },
+        {
+          "MIG_mode": 0,
+          "import_root_still_owned": true,
+          "own_export_FDs_closed": false,
+          "own_import_acknowledged": true,
+          "phase": "own_export_import_held",
+          "physical_backing_or_return_proven": false,
+          "query_class": 8320,
+          "query_metadata_session_closed": true,
+          "self_memory_six_fields": [
+            0,
+            16384,
+            0,
+            0,
+            0,
+            0
+          ],
+          "source_root_still_owned": true,
+          "user_client_rows": 7
+        },
+        {
+          "MIG_mode": 0,
+          "import_root_still_owned": true,
+          "own_export_FDs_closed": false,
+          "own_import_acknowledged": true,
+          "phase": "source_root_closed_export_FDs_held",
+          "physical_backing_or_return_proven": false,
+          "query_class": 8320,
+          "query_metadata_session_closed": true,
+          "self_memory_six_fields": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "source_root_still_owned": false,
+          "user_client_rows": 7
+        },
+        {
+          "MIG_mode": 0,
+          "import_root_still_owned": true,
+          "own_export_FDs_closed": true,
+          "own_import_acknowledged": true,
+          "phase": "export_FDs_closed_import_root_held",
+          "physical_backing_or_return_proven": false,
+          "query_class": 8320,
+          "query_metadata_session_closed": true,
+          "self_memory_six_fields": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "source_root_still_owned": false,
+          "user_client_rows": 7
+        },
+        {
+          "MIG_mode": 0,
+          "import_root_still_owned": false,
+          "own_export_FDs_closed": true,
+          "own_import_acknowledged": true,
+          "phase": "import_root_closed",
+          "physical_backing_or_return_proven": false,
+          "query_class": 8320,
+          "query_metadata_session_closed": true,
+          "self_memory_six_fields": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "source_root_still_owned": false,
+          "user_client_rows": 7
+        }
+      ],
+      "physical_or_fence_or_execution_or_settlement_authority": false,
+      "profile": "own-RM-census-reference-comparison/v1",
+      "query_count": 6,
+      "source_key_epoch_S1_reserve_changed": false
+    },
+    "own_source_import_same_run": true,
+    "actual_exec_exit": 0,
+    "own_census_samples": 6,
+    "local_composition_model_cases_passed": 17,
+    "new_pytest_cases": 0,
+    "preservation": {
+      "source_files": 196,
+      "old_prefixes": 22,
+      "host_parent_unchanged": true,
+      "original_helper_UID": true,
+      "product718_current_guard_passed": true,
+      "source1713_SHA_unchanged": true
+    },
+    "initial_local_module_metadata_failure_preserved": true,
+    "new_hook_pin_program_map_capability_Pod_install_OS_driver_changes": 0,
+    "actual_GPU_compute_S1_central_reserve_or_nonzero_settlement": false,
+    "same_run_V6_SGT_DMA_or_export_private_capture": false,
+    "prior_v726_capture_not_joined_as_same_run_proof": true,
+    "physical_or_fence_or_complete_inventory_or_settlement_qualified": false,
+    "first_release_complete": false,
+    "private_references": [
+      {
+        "path": "/tmp/gp733-rm-live-scope.eJXroMUx/actual-intent.json",
+        "bytes": 261,
+        "sha256": "ef1e0e49aa83f37d9bcbe30257b38b7b63e897b4a036d4d56718bd9f64643b55"
+      },
+      {
+        "path": "/tmp/gp733-rm-live-scope.eJXroMUx/actual-result.json",
+        "bytes": 3163,
+        "sha256": "a4d6a9e5eb3e4b9c3d611b26d4cbd49a050d214f0c6e5641a07dbd42d86f20d6"
+      },
+      {
+        "path": "/tmp/gp733-rm-live-scope.eJXroMUx/audit.py",
+        "bytes": 5348,
+        "sha256": "8d4b0a9844161d076ba2ab83c480cd48cd6a0d4a57eeab15dfa5521273bf2636"
+      },
+      {
+        "path": "/tmp/gp733-rm-live-scope.eJXroMUx/compare.py",
+        "bytes": 1233,
+        "sha256": "7786afc4691a1736b01bfa95f5242509028a7f06b80127ff828a6f7a08f75b2d"
+      },
+      {
+        "path": "/tmp/gp733-rm-live-scope.eJXroMUx/comparison-intent.json",
+        "bytes": 642,
+        "sha256": "154d4c09f6d33ee41f8cd9a6b611761d3796007b4ca7e5652f6b53db172bc162"
+      },
+      {
+        "path": "/tmp/gp733-rm-live-scope.eJXroMUx/current-after.json",
+        "bytes": 2305,
+        "sha256": "0e80eb139d1472dd5f0500a14eb9e2d0bdb811f70242ad66a46d163d9ae9bafc"
+      },
+      {
+        "path": "/tmp/gp733-rm-live-scope.eJXroMUx/current-before.json",
+        "bytes": 2305,
+        "sha256": "8612bce80965c860181cd77ac4ca340c3815f2f88436c1a0c183f757e790fd36"
+      },
+      {
+        "path": "/tmp/gp733-rm-live-scope.eJXroMUx/exec-actual-census-reference-comparison-terminal.json",
+        "bytes": 195,
+        "sha256": "02e2c312ed0d63921bdecce371305f6535f481dd72b57d2586095b0a00380ac8"
+      },
+      {
+        "path": "/tmp/gp733-rm-live-scope.eJXroMUx/exec-actual-census-reference-comparison.private.log",
+        "bytes": 3400,
+        "sha256": "5a0cc116061e41e2fa20fde96424095fc8e94060a1f9febd2368580346be2fce"
+      },
+      {
+        "path": "/tmp/gp733-rm-live-scope.eJXroMUx/exec-census-compare-after-terminal.json",
+        "bytes": 195,
+        "sha256": "c61bb62d60dbc8131becf91058bece58d65ecc58886dd2d56e18fd8699be1826"
+      },
+      {
+        "path": "/tmp/gp733-rm-live-scope.eJXroMUx/exec-census-compare-after.private.log",
+        "bytes": 20318,
+        "sha256": "9bff2b5d9b8435d0782efcace8bd282ec0694a8a1480bde7a4b6165b730e433a"
+      },
+      {
+        "path": "/tmp/gp733-rm-live-scope.eJXroMUx/exec-census-compare-preflight-terminal.json",
+        "bytes": 195,
+        "sha256": "c61bb62d60dbc8131becf91058bece58d65ecc58886dd2d56e18fd8699be1826"
+      },
+      {
+        "path": "/tmp/gp733-rm-live-scope.eJXroMUx/exec-census-compare-preflight.private.log",
+        "bytes": 20318,
+        "sha256": "9bff2b5d9b8435d0782efcace8bd282ec0694a8a1480bde7a4b6165b730e433a"
+      },
+      {
+        "path": "/tmp/gp733-rm-live-scope.eJXroMUx/host-after.json",
+        "bytes": 19057,
+        "sha256": "c7fbb20b4646de8a3b97552ec6f427e6526fac1194f44a0dea0306e734afb295"
+      },
+      {
+        "path": "/tmp/gp733-rm-live-scope.eJXroMUx/host-before.json",
+        "bytes": 19057,
+        "sha256": "c7fbb20b4646de8a3b97552ec6f427e6526fac1194f44a0dea0306e734afb295"
+      },
+      {
+        "path": "/tmp/gp733-rm-live-scope.eJXroMUx/local-tests.json",
+        "bytes": 1322,
+        "sha256": "d2d978e7ad066d543aed5d7764b1ef3211fde59abc73124237403661d777ae74"
+      },
+      {
+        "path": "/tmp/gp733-rm-live-scope.eJXroMUx/preflight-initial-failure.json",
+        "bytes": 308,
+        "sha256": "bae498783d31141123ec1077cec1f6087251bcbdb0b278d784e3683ea8219619"
+      },
+      {
+        "path": "/tmp/gp733-rm-live-scope.eJXroMUx/preflight.py",
+        "bytes": 1180,
+        "sha256": "6abc12642ee726b74323e610c1ec916b53d208a7ebea74ad4169504c5e3d8abd"
+      },
+      {
+        "path": "/tmp/gp733-rm-live-scope.eJXroMUx/remote.py",
+        "bytes": 6859,
+        "sha256": "3ec4ae295035efdd574a59914e288ca9efa91899ff2fc21e0c87d682b3241b22"
+      },
+      {
+        "path": "/tmp/gp733-rm-live-scope.eJXroMUx/run.py",
+        "bytes": 2377,
+        "sha256": "3c51256e468ee9738d4f979ad18f2a496d465b6fa2fb3325e30d7ae1ca80a129"
+      },
+      {
+        "path": "/tmp/gp733-rm-live-scope.eJXroMUx/scope.py",
+        "bytes": 1090,
+        "sha256": "3f56b0dfa27709a8d667e3088fd14dbd19d33e3edf9c004831ebc0f4fafaa826"
+      },
+      {
+        "path": "/tmp/gp733-rm-live-scope.eJXroMUx/test-compare.py",
+        "bytes": 3890,
+        "sha256": "909cc394c61bb183f94b64580bdd4db5becd445af8dc12a08819ecd621ba9c4f"
+      }
+    ]
+  },
+  "private_references": [
+    {
+      "path": "/tmp/gp733-rm-live-scope.eJXroMUx/actual-intent.json",
+      "bytes": 261,
+      "sha256": "ef1e0e49aa83f37d9bcbe30257b38b7b63e897b4a036d4d56718bd9f64643b55"
+    },
+    {
+      "path": "/tmp/gp733-rm-live-scope.eJXroMUx/actual-result.json",
+      "bytes": 3163,
+      "sha256": "a4d6a9e5eb3e4b9c3d611b26d4cbd49a050d214f0c6e5641a07dbd42d86f20d6"
+    },
+    {
+      "path": "/tmp/gp733-rm-live-scope.eJXroMUx/audit.py",
+      "bytes": 5348,
+      "sha256": "8d4b0a9844161d076ba2ab83c480cd48cd6a0d4a57eeab15dfa5521273bf2636"
+    },
+    {
+      "path": "/tmp/gp733-rm-live-scope.eJXroMUx/compare.py",
+      "bytes": 1233,
+      "sha256": "7786afc4691a1736b01bfa95f5242509028a7f06b80127ff828a6f7a08f75b2d"
+    },
+    {
+      "path": "/tmp/gp733-rm-live-scope.eJXroMUx/comparison-intent.json",
+      "bytes": 642,
+      "sha256": "154d4c09f6d33ee41f8cd9a6b611761d3796007b4ca7e5652f6b53db172bc162"
+    },
+    {
+      "path": "/tmp/gp733-rm-live-scope.eJXroMUx/current-after.json",
+      "bytes": 2305,
+      "sha256": "0e80eb139d1472dd5f0500a14eb9e2d0bdb811f70242ad66a46d163d9ae9bafc"
+    },
+    {
+      "path": "/tmp/gp733-rm-live-scope.eJXroMUx/current-before.json",
+      "bytes": 2305,
+      "sha256": "8612bce80965c860181cd77ac4ca340c3815f2f88436c1a0c183f757e790fd36"
+    },
+    {
+      "path": "/tmp/gp733-rm-live-scope.eJXroMUx/exec-actual-census-reference-comparison-terminal.json",
+      "bytes": 195,
+      "sha256": "02e2c312ed0d63921bdecce371305f6535f481dd72b57d2586095b0a00380ac8"
+    },
+    {
+      "path": "/tmp/gp733-rm-live-scope.eJXroMUx/exec-actual-census-reference-comparison.private.log",
+      "bytes": 3400,
+      "sha256": "5a0cc116061e41e2fa20fde96424095fc8e94060a1f9febd2368580346be2fce"
+    },
+    {
+      "path": "/tmp/gp733-rm-live-scope.eJXroMUx/exec-census-compare-after-terminal.json",
+      "bytes": 195,
+      "sha256": "c61bb62d60dbc8131becf91058bece58d65ecc58886dd2d56e18fd8699be1826"
+    },
+    {
+      "path": "/tmp/gp733-rm-live-scope.eJXroMUx/exec-census-compare-after.private.log",
+      "bytes": 20318,
+      "sha256": "9bff2b5d9b8435d0782efcace8bd282ec0694a8a1480bde7a4b6165b730e433a"
+    },
+    {
+      "path": "/tmp/gp733-rm-live-scope.eJXroMUx/exec-census-compare-preflight-terminal.json",
+      "bytes": 195,
+      "sha256": "c61bb62d60dbc8131becf91058bece58d65ecc58886dd2d56e18fd8699be1826"
+    },
+    {
+      "path": "/tmp/gp733-rm-live-scope.eJXroMUx/exec-census-compare-preflight.private.log",
+      "bytes": 20318,
+      "sha256": "9bff2b5d9b8435d0782efcace8bd282ec0694a8a1480bde7a4b6165b730e433a"
+    },
+    {
+      "path": "/tmp/gp733-rm-live-scope.eJXroMUx/host-after.json",
+      "bytes": 19057,
+      "sha256": "c7fbb20b4646de8a3b97552ec6f427e6526fac1194f44a0dea0306e734afb295"
+    },
+    {
+      "path": "/tmp/gp733-rm-live-scope.eJXroMUx/host-before.json",
+      "bytes": 19057,
+      "sha256": "c7fbb20b4646de8a3b97552ec6f427e6526fac1194f44a0dea0306e734afb295"
+    },
+    {
+      "path": "/tmp/gp733-rm-live-scope.eJXroMUx/local-tests.json",
+      "bytes": 1322,
+      "sha256": "d2d978e7ad066d543aed5d7764b1ef3211fde59abc73124237403661d777ae74"
+    },
+    {
+      "path": "/tmp/gp733-rm-live-scope.eJXroMUx/preflight-initial-failure.json",
+      "bytes": 308,
+      "sha256": "bae498783d31141123ec1077cec1f6087251bcbdb0b278d784e3683ea8219619"
+    },
+    {
+      "path": "/tmp/gp733-rm-live-scope.eJXroMUx/preflight.py",
+      "bytes": 1180,
+      "sha256": "6abc12642ee726b74323e610c1ec916b53d208a7ebea74ad4169504c5e3d8abd"
+    },
+    {
+      "path": "/tmp/gp733-rm-live-scope.eJXroMUx/remote.py",
+      "bytes": 6859,
+      "sha256": "3ec4ae295035efdd574a59914e288ca9efa91899ff2fc21e0c87d682b3241b22"
+    },
+    {
+      "path": "/tmp/gp733-rm-live-scope.eJXroMUx/run.py",
+      "bytes": 2377,
+      "sha256": "3c51256e468ee9738d4f979ad18f2a496d465b6fa2fb3325e30d7ae1ca80a129"
+    },
+    {
+      "path": "/tmp/gp733-rm-live-scope.eJXroMUx/scope.py",
+      "bytes": 1090,
+      "sha256": "3f56b0dfa27709a8d667e3088fd14dbd19d33e3edf9c004831ebc0f4fafaa826"
+    },
+    {
+      "path": "/tmp/gp733-rm-live-scope.eJXroMUx/test-compare.py",
+      "bytes": 3890,
+      "sha256": "909cc394c61bb183f94b64580bdd4db5becd445af8dc12a08819ecd621ba9c4f"
+    },
+    {
+      "path": "/tmp/gp728-preflight-status.lshKwiW1/sealed.py",
+      "bytes": 1961,
+      "sha256": "debc0f50c8b809274d71582ab510b5ea14fdb03021351081ad31ce89f09b05c0"
+    },
+    {
+      "path": "/tmp/gp728-preflight-status.lshKwiW1/scope.py",
+      "bytes": 375,
+      "sha256": "14bf25cdb12c678837cdb7848d9b19113e5c632aa1a44ce54a4fdeb26b01d52e"
+    },
+    {
+      "path": "/tmp/gp733-rm-live-scope.eJXroMUx/audit.json",
+      "bytes": 9925,
+      "sha256": "5c59c4c0880f6bdcb7d10ce81288040da75baa7d59dc8205b0ab52c0278bbd7d"
+    },
+    {
+      "path": "/tmp/gp733-rm-live-scope.eJXroMUx/emit-proof.py",
+      "bytes": 1902,
+      "sha256": "7a3555e55dc68c5b246c8bbb636cfacd485596f3ab5da1df72bf919ce74b0c91"
+    }
+  ],
+  "new_production_TEST_files": 0,
+  "new_pytest_cases": 0,
+  "actual_operator_comparison_runs": 1,
+  "actual_own_RM_census_phases": 6,
+  "local_composition_MODEL_selected_executed_passed": [
+    17,
+    17,
+    17
+  ],
+  "actual_user_GPU_S1_or_nonzero_central_settlement": false,
+  "same_run_V6_complete_inventory_or_physical_proof": false,
+  "previous_v726_capture_reused_as_current_authority": false,
+  "main_source_fixed": "f6f698fa39264f74a431f30965c3f4f034e0a3fb",
+  "same_original_full_regression": 57080,
+  "full_final_acceptance_pending": true,
+  "main_integration_before_reader_exit": false,
+  "first_release_complete": false
+}

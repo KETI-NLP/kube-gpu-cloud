@@ -2,6 +2,8 @@
 
 ## v0.731 현재 — 실제 지원 경계를 확인하고 불필요한 OS 작업 제외
 
+[새 실제 대조](rm-census-import-live-comparison.md)는 같은 승인 helper·같은 자기16KiB에서 census와 import root 수명을 한 실행으로 비교했다. source root 종료 뒤6필드0이면서 import root를 아직 유지하는 단계를 관측했다. 새 hook/OS/권한·source/회계기0·기존22prefix/196source/제품718 보존이다. 이 결과를 실제 backing 잔존/물리 반환이나 사용자GPU 수용으로 과장하지 않고, 같은 실행 원래 source·독립 완료 출처의 결합을 다음 구현 조건으로 유지한다. 과거 capture로 이번 실행의 빈 증거를 메우지 않는다.
+
 [추가 실행 근거](rm-census-source-cases.md): 정확580 helper5개를 수정 없이 CPU MODEL에 연결해10사례를 최종 sanitizer 유지 환경에서 통과시켰다. PID 누락/클래스 제외/duped와 owned 구분은 query0/이름만으로 반환을 만들 수 없는 구체적 경계다. 모델을 실제 driver 잔존이나 모든 대안 불가능으로 과장하지 않고, unrelated kernel/global heap0을 추가하지 않는다. 초기 adapter/LSan 거절을 보존했고 기존 diagnostic/회계 경계·main source·원래 전수는 불변이다. 진행 수치만을 위한 새 버전/전수·OS 재시작0이다.
 
 [실제 현재성·공식 지원 근거](pilot-scope-support-readback-v0731.md). 원래 helper namespace를 잘못 가정한 GET 검사기를 기존 gpu-operator 범위로 보정했다. 초기 exit1은 노드/helper 장애가 아니고 총12 GET·보정 exit0에서 원래 node boot/제품718/원래 helper 유지다. 제품/TEST·host/GPU/DB/Secret 변경0이다. 공식 OS8.1 preview/지원 대상/7.x upgrade 미지원과 NVML API 지원 범위를 대조해 임의 Spark upgrade나 WS1 status0의 전체 반환 승격을 하지 않는다.

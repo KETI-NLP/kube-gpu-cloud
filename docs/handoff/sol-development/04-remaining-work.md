@@ -2,6 +2,8 @@
 
 ## v0.731 현재 — 실제 환경 유지·지원 계약 적격화 미완료
 
+**새 실제 근거:** [같은 실행의 census/import 비교](../../design/rm-census-import-live-comparison.md). 승인된 자기16KiB/기존 helper에서 단회6단계 census를 수집했다. source root 종료 뒤 import root를 아직 유지해도6필드0인 단계가 실제 있었다. 자기 root/FD 정리·기존22prefix/196source·제품718 current guard 보존·새 hook/설치/권한/driver/source/예약/정산0이다. local MODEL17통과와 실제6관측을 pytest21525/사용자GPU/물리 반환 수용에 가산하지 않는다. **P1-O3/R2**는 같은 실제 사용자 실행의 위임/import/지연 완료를 원래 source/S1·독립 allocation/end/fence/FD-VMA에 연결해야 한다. 이번에 없는 같은 실행 V6를 과거 v726으로 대체하지 않는다.
+
 **P1-O3/R2 추가 근거:** [exact580 helper CPU 실험](../../design/rm-census-source-cases.md)에서 PID 변환 불가·메모리 클래스 제외·owned/duped 차이를 원문5helper/9파일 대조와10개 MODEL 사례로 확인했다. 최종 같은 ASan/UBSan/LSan 바이너리의10실행/10통과·초기 adapter/ptrace 실패 보존·가산0·새 제품/TEST/pytest/실제GPU 수용0이다. 기존 ALL/RM 유사성만으로 새 backend를 켜지 않는다. 실제 대상이 독립 end/fence/FD-VMA 후에도 남는다는 실측은 아니며 원래 실행·위임/지연/GSP 완료 출처와 연결하는 적격 경로가 여전히 필요하다. 전수57080/21525건에 모델 통과를 가산하지 않는다.
 
 [현재 실제 근거·다음 개발/시험](../../design/pilot-scope-support-readback-v0731.md). GET-only 총12회·초기 namespace 가정 오류 exit1 보존/보정6 GET exit0이다. node UID/boot/Ready·제품718 원래4Pod UID/imageID·Ready/restart0·gpu-operator 원래 helper 유지다. host/driver/TLS/DB/PVC/Unknown 재검증·Secret/DB35/변경0·새 생산/TEST/pytest0이다. 공식 OS8.1은 Spark upgrade 대안이 아니고 NVML 지원 문서/WS1 status0/공개 정적 경로는 전체 반환 수용과 다르다.
