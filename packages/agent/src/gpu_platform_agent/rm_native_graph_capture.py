@@ -1,0 +1,113 @@
+"""Original native + existing five typed histories, fixed compact safe Raw.
+
+Start dependencies prospectively, preserve all 1024 generations, reverse close.
+No new provider, accounting, offset choice, late source/FD adoption or authority.
+"""
+
+import ctypes as c
+import struct
+from contextlib import ExitStack
+
+from gpu_platform_agent import rm_native_graph_program as program
+from gpu_platform_agent.rm_allocation_descriptor_trace import _AllocationTrace
+from gpu_platform_agent.runtime_rm_cleanup_probe import check
+from gpu_platform_agent.runtime_rm_resource_graph import _DMA, _SGT, _Contiguous, _Import, _System
+
+
+class _NativeGraphCapture:
+    def __init__(self, current, scope):
+        self.native = _AllocationTrace(current, scope)
+        self.traces = []
+        self.stack = ExitStack()
+        self.closed = self.sample_attempted = False
+        self.started = False
+        self.close_result = None
+
+    def __enter__(self):
+        self.native._owned()
+        check(not self.started and not self.closed)
+        self.started = True
+        try:
+            self.stack.callback(self.native.close)
+            self.native.__enter__()
+            s = self.native.scope
+            for cls in (_System, _Contiguous, _Import, _SGT, _DMA):
+                trace = cls(
+                    self.native.current,
+                    s.group_id,
+                    s.level,
+                    thread_bound=True,
+                    native=self.native,
+                    native_graph=True,
+                    pages=tuple(self.traces[:2]) if cls is _DMA else None,
+                    imported=self.traces[2] if cls is _SGT else None,
+                    registered=self.traces[3] if cls is _DMA else None,
+                )
+                self.traces.append(trace)
+                self.stack.callback(trace.close)
+                trace.__enter__()
+            self.trace_pin = tuple(self.traces)
+            self.baseline_coverage = self.final_links()
+            return self
+        except BaseException:
+            self.close()
+            raise
+
+    def _fresh(self):
+        self.native._fresh()
+        check(not self.closed and tuple(self.traces) == self.trace_pin)
+        for trace in self.traces:
+            trace._fresh()
+
+    def arm(self):
+        self._fresh()
+        check(self.final_links() == self.baseline_coverage)
+        self.native.arm()
+
+    def seal(self):
+        self.native.seal()
+
+    def sample(self):
+        self.native._owned()
+        check(not self.sample_attempted)
+        self.sample_attempted = True
+        self._fresh()
+
+        def read(t, fd, index, size):
+            key, data = c.c_uint32(index), c.create_string_buffer(size)
+            t._bpf(1, struct.pack("=IIQQQ", fd, 0, c.addressof(key), c.addressof(data), 0))
+            return data.raw
+
+        before = [read(t, t.map_fd, 0, 64) for t in self.traces]
+        native, _ = self.native.sample()
+        safe = []
+        for t in self.traces:
+            # Full safe maps, including partial/orphan rows. Never synthesize
+            # a clean tail, enumerate private pointers or decode before COMMIT.
+            safe.append(b"".join(read(t, t.binding_fd, i, 8) for i in range(program.LIMIT + 1)))
+        after = [read(t, t.map_fd, 0, 64) for t in self.traces]
+        status = dict(native["status"])
+        status["stable"] = status["stable"] and before == after
+        return dict(
+            mode=program.MODE,
+            frames=(*native["frames"], *[a + b for a, b in zip(before, after, strict=True)], *safe),
+            status=status,
+        ), self.final_links()
+
+    def final_links(self):
+        self.native._owned()
+        rows = self.native.final_links()
+        for i, t in enumerate(self.traces):
+            rows += [dict(r, kind=f"{program.KINDS[i]}:{r['kind']}") for r in t._coverage_rows()]
+        return rows
+
+    def close(self):
+        self.native._owned()
+        if self.closed:
+            check(self.close_result is True)
+            return
+        try:
+            self.stack.close()
+        finally:
+            self.closed = True
+        self.close_result = True

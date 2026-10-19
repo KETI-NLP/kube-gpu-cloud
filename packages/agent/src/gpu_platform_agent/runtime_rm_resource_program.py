@@ -143,9 +143,22 @@ class _Resource(_Lifecycle, _Program):
 
 
 def resource_program(
-    generation, backings, kind, dma, imported, *, sgt=False, native_invocation=None
+    generation,
+    backings,
+    kind,
+    dma,
+    imported,
+    *,
+    sgt=False,
+    native_invocation=None,
+    native_graph=None,
 ):
-    if native_invocation is None:
+    p: _Resource
+    if native_graph is not None:
+        from gpu_platform_agent.rm_native_graph_program import _GraphResource
+
+        p = _GraphResource(native_graph)
+    elif native_invocation is None:
         p = _Resource()
     else:
         from gpu_platform_agent.rm_import_invocation_program import _BoundImportProgram

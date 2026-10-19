@@ -17,6 +17,27 @@ from test_observation_ingest import registration
 
 
 def coverage(mode=gsp.JOINT_MODE):
+    if mode == gsp.NATIVE_GRAPH_MODE:
+        kinds = (
+            "call-exit",
+            "call-entry",
+            *[
+                f"{resource}:{kind}"
+                for resource in ("system-pages", "contiguous-pages", "import", "SGT", "DMA")
+                for kind in ("destroy-return", "destroy-entry", "create-return", "create-entry")
+            ],
+        )
+        return [
+            dict(
+                kind=k,
+                link_id=801 + i,
+                program_id=901 + i,
+                program_tag="a" * 16,
+                kernel_probe_missed=0,
+                BPF_recursion_missed=0,
+            )
+            for i, k in enumerate(kinds)
+        ]
     if mode == gsp.IMPORT_INVOCATION_MODE:
         kinds = (
             "call-exit",

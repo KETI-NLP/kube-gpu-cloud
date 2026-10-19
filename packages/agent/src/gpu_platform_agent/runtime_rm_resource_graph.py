@@ -34,6 +34,7 @@ class _ResourceTrace(RMOSBlockTrace):
         registered=None,
         export_ops=None,
         native=None,
+        native_graph=False,
     ):
         check(type(self) in {_System, _Contiguous, _DMA, _Import, _SGT, _Export})
         check(
@@ -42,10 +43,13 @@ class _ResourceTrace(RMOSBlockTrace):
             else type(export_ops) is int and 2**32 <= export_ops < 2**64
         )
         self.export_ops = export_ops
+        check(type(native_graph) is bool and (not native_graph or native is not None))
+        check(not native_graph or type(self) in {_System, _Contiguous, _Import, _SGT, _DMA})
+        self.native_graph = native_graph
         if native is not None:
             from gpu_platform_agent.rm_allocation_descriptor_trace import _AllocationTrace
 
-            check(type(self) is _Import and type(native) is _AllocationTrace)
+            check((type(self) is _Import or native_graph) and type(native) is _AllocationTrace)
             native._fresh()
             check(native.started and not native.closed and not native.arm_attempted)
             check((group_id, level) == (native.scope.group_id, native.scope.level))
@@ -91,6 +95,13 @@ class _ResourceTrace(RMOSBlockTrace):
         )
         self.registered = registered
         self.pages = pages
+        if native_graph:
+            parents = (
+                *(pages or ()),
+                *(() if imported is None else (imported,)),
+                *(() if registered is None else (registered,)),
+            )
+            check(all(p.native is native and p.native_graph for p in parents))
         self.resource_pins = None
         self.io_pins = None
         super().__init__(current, group_id, level, thread_bound=thread_bound)
@@ -107,6 +118,8 @@ class _ResourceTrace(RMOSBlockTrace):
             getattr(self, "registered", None),
             getattr(self, "export_ops", None),
         )
+        if self.native_graph:
+            return (*result, self.native, True)
         return result if self.native is None else (*result, self.native)
 
     def _fresh(self):
@@ -116,7 +129,9 @@ class _ResourceTrace(RMOSBlockTrace):
             check(self.native.owner == self.owner and self.native.cpus == self.cpus)
             if self.binding_pin is not None:
                 check(
-                    self.native._identity(self.binding_fd, (2, 4, 32, LIMIT + 1, 0))
+                    self.native._identity(
+                        self.binding_fd, (2, 4, 8 if self.native_graph else 32, LIMIT + 1, 0)
+                    )
                     == self.binding_pin
                 )
         if self.resource_pins is not None:
@@ -149,8 +164,9 @@ class _ResourceTrace(RMOSBlockTrace):
         self.io_pins = (self.map_fd, self.threads_fd, *fds)
         check(len(set((self.map_fd, self.threads_fd, *fds))) == 5)
         if self.native is not None:
-            self.binding_fd = self._keep(self._bpf(0, struct.pack("=5I", 2, 4, 32, LIMIT + 1, 0)))
-            self.binding_pin = self.native._identity(self.binding_fd, (2, 4, 32, LIMIT + 1, 0))
+            size = 8 if self.native_graph else 32
+            self.binding_fd = self._keep(self._bpf(0, struct.pack("=5I", 2, 4, size, LIMIT + 1, 0)))
+            self.binding_pin = self.native._identity(self.binding_fd, (2, 4, size, LIMIT + 1, 0))
 
     def instructions(self, kind):
         return instructions(
@@ -172,13 +188,23 @@ class _ResourceTrace(RMOSBlockTrace):
             else None,
             rm_export_ops=getattr(self, "export_ops", None),
             rm_native_invocation=None
-            if self.native is None
+            if self.native is None or self.native_graph
             else (
                 self.native.scope,
                 self.native.map_fd,
                 self.native.records_fd,
                 self.native.active_fd,
                 self.binding_fd,
+            ),
+            rm_native_graph=None
+            if not self.native_graph
+            else (
+                self.native.scope,
+                self.native.map_fd,
+                self.native.records_fd,
+                self.native.active_fd,
+                self.binding_fd,
+                (_System, _Contiguous, _Import, _SGT, _DMA).index(type(self)) + 1,
             ),
         )
 

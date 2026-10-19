@@ -91,7 +91,11 @@ class VM(BaseVM):
             elif op == 0xDB:
                 if imm == 0xF1:
                     assert hasattr(self, "retirement")
-                    assert (off == 0 and regs[dst] in self.objects.values()) or (
+                    assert (
+                        off == 0
+                        and regs[dst]
+                        in (*self.objects.values(), *getattr(self, "extra_atomic_zero_rows", ()))
+                    ) or (
                         off == 16
                         and regs[dst]
                         in (*self.test_arrays[23].values(), *getattr(self, "extra_atomic_rows", ()))

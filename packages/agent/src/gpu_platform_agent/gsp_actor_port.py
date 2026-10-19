@@ -18,6 +18,7 @@ FAILED = object()
 
 if TYPE_CHECKING:
     from gpu_platform_agent.rm_import_invocation_capture import _ImportCapture
+    from gpu_platform_agent.rm_native_graph_capture import _NativeGraphCapture
 
 
 class _OriginPort:
@@ -52,7 +53,7 @@ class _ActorOrigin:
     def __init__(self, actor):
         self.actor = actor
         self.port = _OriginPort(self)
-        self.trace: _OriginTrace | _ImportCapture | None = None
+        self.trace: _OriginTrace | _ImportCapture | _NativeGraphCapture | None = None
         self.attempted = self.installed = self.failed = False
         self.send = self.final = self.close_result = None
         self.authorize: Callable[[], None] | None = None

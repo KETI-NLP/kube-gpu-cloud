@@ -18,6 +18,7 @@ from gpu_platform_agent.rm_dispatch_completion import Scope
 from gpu_platform_agent.rm_dispatch_history import _HistoryTrace
 from gpu_platform_agent.rm_gsp_call_trace import _JointTrace
 from gpu_platform_agent.rm_import_invocation_capture import _ImportCapture
+from gpu_platform_agent.rm_native_graph_capture import _NativeGraphCapture
 from gpu_platform_agent.runtime_rm_cleanup_probe import check
 from gpu_platform_agent.runtime_rm_root_lifecycle_probe import _compiled_profile
 
@@ -58,7 +59,7 @@ class _ActorHistory(_ActorOrigin):
     def __init__(self, actor):
         super().__init__(actor)
         self.port: _HistoryPort = _HistoryPort(self)
-        self.trace: _HistoryTrace | _ImportCapture | None = None
+        self.trace: _HistoryTrace | _ImportCapture | _NativeGraphCapture | None = None
 
     def dispatch(self, operation, request, current):
         try:
@@ -86,7 +87,9 @@ class _ActorHistory(_ActorOrigin):
                 return None
             if operation == "install":
                 check(self.attempted and not self.installed)
-                factory: type[_HistoryTrace] | type[_ImportCapture] = _HistoryTrace
+                factory: type[_HistoryTrace] | type[_ImportCapture] | type[_NativeGraphCapture] = (
+                    _HistoryTrace
+                )
                 if type(payload) is tuple:
                     check(
                         len(payload) == 2
@@ -100,6 +103,7 @@ class _ActorHistory(_ActorOrigin):
                             contract.QUEUE_INCARNATION_MODE,
                             contract.ALLOCATION_INVENTORY_MODE,
                             contract.IMPORT_INVOCATION_MODE,
+                            contract.NATIVE_GRAPH_MODE,
                         }
                     )
                     factory = (
@@ -117,6 +121,8 @@ class _ActorHistory(_ActorOrigin):
                         factory = _AllocationTrace
                     if payload[0] == contract.IMPORT_INVOCATION_MODE:
                         factory = _ImportCapture
+                    if payload[0] == contract.NATIVE_GRAPH_MODE:
+                        factory = _NativeGraphCapture
                     payload = payload[1]
                 check(type(payload) is Scope)
                 check(

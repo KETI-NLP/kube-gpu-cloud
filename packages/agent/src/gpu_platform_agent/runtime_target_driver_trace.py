@@ -42,6 +42,7 @@ def instructions(
     rm_import_backing=None,
     rm_sgt_backing=None,
     rm_native_invocation=None,
+    rm_native_graph=None,
 ):
     check(all(type(v) is int and 0 <= v < 2**31 for v in (state_fd, threads_fd, objects_fd)))
     check(type(group_id) is int and 0 < group_id < 2**63)
@@ -243,6 +244,24 @@ def instructions(
         and rm_import_backing not in (state_fd, threads_fd, *rm_resource_generation)
     )
     linked = rm_rw_link is not None or rm_retirement is not None or resource
+    if rm_native_graph is not None:
+        from gpu_platform_agent.rm_native_graph_program import validate
+
+        check(resource and rm_native_invocation is None)
+        validate(rm_native_graph, (state_fd, threads_fd, *rm_resource_generation))
+        check((group_id, level) == (rm_native_graph[0].group_id, rm_native_graph[0].level))
+        expected = (
+            1
+            if rm_system_pages
+            else 3
+            if rm_dmabuf_import
+            else 4
+            if rm_imported_sgt
+            else 5
+            if rm_dma
+            else 0
+        )
+        check(rm_native_graph[5] in ({1, 2} if expected == 1 else {expected}))
     if rm_native_invocation is not None:
         from gpu_platform_agent.rm_import_invocation_program import validate
 
@@ -267,6 +286,7 @@ def instructions(
             rm_dmabuf_import,
             sgt=rm_imported_sgt,
             native_invocation=rm_native_invocation,
+            native_graph=rm_native_graph,
         )
     elif rm_retirement is not None:
         from gpu_platform_agent.runtime_rm_retirement_program import retirement_program
@@ -293,7 +313,7 @@ def instructions(
             )
 
     e(0xBF, dst=6, src=1)
-    if rm_native_invocation is not None:
+    if rm_native_invocation is not None or rm_native_graph is not None:
         p.callback_init()
     e(0x62, dst=10, off=-4, imm=0)
     p.map(state_fd)
@@ -301,7 +321,7 @@ def instructions(
     e(0x85, imm=1)
     b(0x15, "exit", dst=0, imm=0)
     e(0xBF, dst=7, src=0)
-    if rm_native_invocation is not None:
+    if rm_native_invocation is not None or rm_native_graph is not None:
         p.admit()
     e(0x85, imm=14)
     if create:

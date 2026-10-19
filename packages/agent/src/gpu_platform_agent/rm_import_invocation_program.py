@@ -64,7 +64,7 @@ class _BoundImportProgram(_Resource):
         e(0x7A, dst=10, off=-312, imm=1)
         self.guard("error")
 
-    def invocation(self, *, entry):
+    def invocation(self, *, entry, memory_class=0x71):
         e, b = self.emit, self.branch
         self.guard("error")
         e(0x85, imm=14)
@@ -92,7 +92,8 @@ class _BoundImportProgram(_Resource):
         self.address(2, -284)
         e(0x85, imm=1)
         b(0x15, "error", dst=0, imm=0)
-        for offset, value in ((112, 1), (24, 0), (60, 0x71)):
+        checks = ((112, 1), (24, 0)) + (() if memory_class is None else ((60, memory_class),))
+        for offset, value in checks:
             e(0x61 if offset == 60 else 0x79, dst=1, src=0, off=offset)
             b(0x55, "error", dst=1, imm=value)
         e(0x79, dst=1, src=0, off=8)

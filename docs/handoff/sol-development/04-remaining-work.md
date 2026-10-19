@@ -1,6 +1,16 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
-## v0.775 현재 — P1-O3/R2-A 원래 import/native 결속 실제 교정, 외부 backing/SGT·DMA 결합 잔여
+## v0.776 현재 — P1-O3/R2-A typed/native 직접 연결 실제 교정, 외부 FD/process birth 결속 잔여
+
+[생산 계약·실제/로컬 구분·다음](../../design/original-native-resource-chains.md)·[봉인 증거](../../evidence/original-native-resource-chains-2026-10-19.json). exact580 기존5종 typed 세대를 원래 native 실행에 결속했다. page/import는 동일 active slot/arg-copy/worker를, SGT/DMA는 진입의 원래 부모 세대 stamp를 반환에서도 재검사한다. 같은 seal counter·원래 actor/S1 Raw COMMIT 후 decode/current·내구 전달/재시작·중앙 회계를 재사용한다. 종류별1024상한을 유지한 safe1025×8·Raw90904byte/23조각/28batch·기본20프로그램 byte 동일이며 새 source/key/table/회계기0·physical/ALL 경계 보존이다.
+
+동일 승인 Spark 읽기19+actual22명령exit0·current362·**native13/참조5·system-page1→DMA1, import1→SGT1→DMA2**·다섯 원래 자원 해제 반환·22link/miss0·tracingFD102·자기Root2단회Free/FD원복이다. contiguous-page 실제0은 CPU 양성과 구분한다. 기존5종 observer의 임시 통합이며 이전6hook/FD30 대비16hook/72FD 증가·19body private-memory 실행이다. 지속 host/RBAC/OS/driver/서비스/설치/제품DB 변경0·22prefix 불변이다. **whole 설치·원래 live product source/S1·외부 backing/process birth·physical/fence·GPU 비영 정산/다중노드 수용은 아니다.**
+
+최종 고정 source1859 **관련43파일1659수집/실행/통과·신규72 포함·실패/오류/skip0·warning17(3/3/3/8)**·415/415/415/414 terminal/JUnit/node ID/전후SHA·정적6/회귀4exit0·audit345c5a0d/resultcaf49edb/raw137다. 준비45/46/9 가산0·offline wheel324/76source/import3exit0·실제원문 LOCAL TEST 재생2회·실제19body byte도 최종과 같다. **전체772파일23845는 수집만·최신 전수0**이다. SQL001..062/lock/원본11/동결45/옛 Raw193·서명·DB35/Unknown180/source196/oldGap/Credit/slot 보존·자기 pytest/fixture PG 잔여0이다. 검토/커밋/main clean은 같은 root 기록을 따른다.
+
+**다음 개발·시험 P1-O3/R2-A:** 외부 FD 객체 birth·process birth·dup/import/위임 custody와 원래 typed/native 세대·source/S1/current 결속이다. PID/FD 재사용·close/dup/전달 경쟁·누락/실패/포화·재시작, 다른 constructor/MIG·독립 allocation/end/fence/FD-VMA·pool/firmware 지연 완료도 잔여다. 이후 실제 사용자GPU/LWS·기존 중앙 **비영 정산/지원 다중노드 → 동일 설치P2 → 고정P3/RC·최종 안정 source 전수**다. 같은 승인/ALL3/OS 반복·진단 승격·Unknown 소급·선택 기능 확장0·**첫 배포판 미완료**다.
+
+## v0.775 이력 — P1-O3/R2-A 원래 import/native 결속 실제 교정, 외부 backing/SGT·DMA 결합 잔여
 
 [구현·실제 범위·다음](../../design/original-native-import-generations.md)·[봉인 근거](../../evidence/original-native-import-generations-2026-10-19.json). exact580 기존 typed import의 생성 세대를 같은 native slot/arg-copy/worker에 진입부터 결속·반환 재검사한다. native seal callback counter/원래 actor/S1 COMMIT 후 decode/current·불변 Raw/Gap·기존 전달/복구/중앙 회계를 유지한다. 선택6hook·FD30·safe map 전체 복사·Raw82192byte/21조각/26batch이며 성공 import callback 누락은 Gap이다. 새 source/key/table/회계기0·기본 bytecode/physical/ALL 경계 보존이다.
 
