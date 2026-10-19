@@ -1,6 +1,14 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
-## v0.771 현재 — 불필요한 공용 queue-birth 선행 조건 분리
+## v0.772 현재 — 진단 mode 확장 대신 소유 관계 inventory 구성 요소 구현
+
+[구현·잔여·다음 시험](exact580-native-reference-inventory.md)·[봉인 근거](../evidence/exact580-native-reference-inventory-2026-10-19.json). exact580의 Root/객체 세대와 복제 계보를 기존 Raw에서 읽는 구성 요소를 생산 S1 COMMIT 후 경로에 연결했다. exporter Free 뒤 수신 참조 유지·재사용·slot/boundary clock 역전·INOUT·미확인 backing/위임/경쟁/재시작을 시험했다. 새 hook/GET API/observation mode/source/키/회계기는 없고 기존 physical/ALL 경계는 byte 그대로다. 파생 inventory는 현재 backend 적격성이 없으며 부분 목록/Free0/조용한 큐로 반환을 허가하지 않는다.
+
+최종 source1836 **관련447수집/실행/통과·신규45 포함·실패/오류/skip0·warning12**·네 disjoint 묶음/전후SHA·정적6/회귀4exit0·audit298853ca/resulta10b9cf4/raw142다. 초기 snapshot440과 단위23/24/private41은 가산0이다. 전체23619는 수집만이며 최종 wheel315/76source와 이전 실제 원문의 두 새 interpreter 재생은 신규 실제 클러스터/설치/physical/정산 수용이 아니다. 기존 SQL001..062/lock/원본11/동결45/옛 서명/22prefix·DB35/Unknown/oldGap/Credit/slot을 보존한다.
+
+다음 필수 **P1-O3/R2-A**는 원래 allocation descriptor·외부 backing/dup/import 신원과 prospective source/S1/current를 결속하는 producer, 완전 지원 범위·누락/실패/포화/MIG/PID birth·경쟁/재시작 및 독립 end/fence/FD-VMA·대상 firmware 완료다. 적격성 전 실행 거절을 유지하고 같은 승인·ALL3·OS·완료 설치를 반복하지 않는다. 이후 실제 사용자GPU/LWS·중앙 비영 정산/지원 다중노드 → 동일 설치P2 → 고정P3/RC·최종 안정 source 전체 회귀라는 첫 배포판 종료 범위를 유지한다. 선택 기능·Unknown 소급·새source 우회0·**첫 배포판 미완료**다.
+
+## v0.771 이력 — 불필요한 공용 queue-birth 선행 조건 분리
 
 [배포 필수 경로](first-release-critical-path.md)·[봉인 근거](../evidence/first-release-critical-path-2026-10-19.json). 사용자 실행마다 공용 GPU engine queue가 새로 생성된다고 전제하지 않는다. 현재 Spark의 persistence/GUI 등 GPU FD 보유와 공개580의 engine→RPC→queue 소유 경로를 대조했다. birth 양성을 위해 서비스 중지/reset을 먼저 요구하지 않는다. 실제 현재 library는 동일 R580 SHA이며 GUI 중지/재승인/같은 ALL3 반복으로 미지원 입력을 지원시킬 수 없다. 역할 이름의 자동 신뢰·FD 부재를 반환으로 보는 해석도 하지 않는다.
 

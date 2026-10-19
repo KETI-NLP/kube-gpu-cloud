@@ -1,4 +1,16 @@
-# v0.771 현재 — 배포 필수 경로 보정·관련252통과·생산 변경0
+# v0.772 현재 — exact580 native 소유 관계 inventory 구성 요소·관련447통과
+
+[계약·구현·미완료/다음](exact580-native-reference-inventory.md)·[봉인 증거](../evidence/exact580-native-reference-inventory-2026-10-19.json). P1-O3/R2-A의 첫 구성 요소로 Root/객체 세대·복제 계보·client별 native 참조 종료를 기존 원문에서 재구성한다. exporter Root/부모 Free가 다른 client의 참조를 지우지 않으며 같은 핸들 재사용은 새 세대다. import/일반 할당의 미확인 backing·공유 위임·모호한 source·실패/입력 변조·영향이 겹치는 호출은 unresolved다. slot ordinal은 시간 순서가 아니므로 별도 원문 boundary clock으로 생성/종료 관계를 검사한다. INOUT의 입력0→자동 출력 핸들도 구분했다.
+
+원래 actor/S1의 **Raw COMMIT 후** 재구성하고 현재 권한을 다시 검사한다. 실패 시 Raw를 보존하고 기존 Gap/정리 경로로 닫는다. 새 hook/GET API/observation mode/source/key/table/회계기0·기존 서명/Raw/전달 한도·physical/ALL guard byte 불변이다. 새 계약은 `backend_qualified=False`이며 native 종료/파생 flag로 physical backend를 활성화하지 않는다.
+
+최종 고정 source1836의 **관련13파일447수집/실행/통과·신규45 포함·실패/오류/skip0·warning12(2/2/6/2)**다. 겹치지 않는112/112/112/111·node ID/JUnit·전후SHA·정적6/회귀4명령exit0·audit298853ca/resulta10b9cf4/raw142를 대조했다. 최초 별도 snapshot440통과와 단위23/24·private 후보41은 최종 수에 가산하지 않는다. review에서 찾은 slot/clock 순서 및 ABI 구분 보완과 초기 annotation/import 정리·sandbox cache 거절을 보존했다. **전체758파일23619건은 수집만·최신 전수 실행0**이다.
+
+offline wheel315/76source와 import3명령exit0·이전 실제 Spark 원문 두 묶음의 새 interpreter2회 재생을 확인했다. native15/client3/참조6 및 두 thread8/2/4의 종료 표지는 같지만 **새 실제 클러스터 명령/원래 제품 source/S1·완전 inventory/physical/fence·비영 정산·설치 수용은0**이다. 두 thread는 다중노드가 아니다. SQL001..062/uv.lock/원본11/동결45/옛 Raw·서명/22prefix·보존DB35/Unknown180/source196/oldGap/Credit/slot을 유지하며 host/RBAC/OS/driver/제품DB 변경0·자기 pytest/fixture PG 잔여0이다. 검토·커밋·clean 기록은 같은 증거 root의 `review-result.json`/`postcommit.json`을 따른다.
+
+**다음 P1-O3/R2-A:** 원래 allocation descriptor·외부 backing/dup/import 신원을 같은 prospective source/S1/current에 결속하는 구체 producer와 포괄성·실패/포화/MIG/PID birth·경쟁/재시작 시험이다. 독립 allocation/end/fence/host FD-VMA·대상 firmware 완료가 충족되기 전에는 기존 실제 실행 거절을 유지한다. 이어 실제 사용자GPU/LWS·기존 중앙 **비영 정산/지원 다중노드 → 동일 설치P2 → 고정P3/RC·최종 안정 source 전수**다. 같은 승인/ALL3/OS 반복·진단 승격·Unknown 소급·선택 기능 확장 없이 진행한다. **첫 배포판 미완료**다.
+
+# v0.771 이력 — 배포 필수 경로 보정·관련252통과·생산 변경0
 
 [필수 경로와 공용 큐 연구 분리](first-release-critical-path.md)·[봉인 증거](../evidence/first-release-critical-path-2026-10-19.json). v770의 “실제 큐 생성 이전 관측”을 모든 사용자 실행의 필수 선행 조건으로 확대하지 않는다. 공개580 원문5개 call-chain assertion에서 collection이 GPU engine의 RPC infrastructure에 유지됨을 대조했고, 현재 Spark에는 persistence/Xorg/gnome-shell 등 GPU FD 보유자가 있었다. 공용 큐 birth 양성을 만들기 위한 무조건 서비스 중지/reset은 하지 않는다. FD 목록은 안정 census나 물리 반환 증거가 아니며 역할 이름을 신뢰 whitelist로 채택하지 않는다.
 

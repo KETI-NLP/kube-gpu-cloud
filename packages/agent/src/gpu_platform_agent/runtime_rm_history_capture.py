@@ -18,6 +18,7 @@ from gpu_platform_agent import gsp_reply_recognition as recognition
 from gpu_platform_agent import rm_dispatch_lineage as lineage
 from gpu_platform_agent import rm_gsp_call_decode as joint
 from gpu_platform_agent import rm_gsp_rpc_lifetimes as rpc_lifetimes
+from gpu_platform_agent import rm_resource_ownership as ownership
 from gpu_platform_agent.gsp_queue_incarnation_trace import _IncarnationTrace
 from gpu_platform_agent.gsp_queue_trace import _QueueTrace
 from gpu_platform_agent.gsp_queue_window_trace import _QueueWindowTrace
@@ -62,6 +63,7 @@ class OriginalRMHistoryCapture(OriginalGSPOriginCapture):
         self.last_recognition = None  # Same Raw/current; never persisted shadow authority.
         self.last_queues = None
         self.last_incarnation = None
+        self.last_resource_inventory = None  # Derived only after SAME original Raw COMMIT.
         super().__init__(capture)
 
     def __repr__(self):
@@ -199,6 +201,11 @@ class OriginalRMHistoryCapture(OriginalGSPOriginCapture):
                 else:
                     batch = lineage.decode(projection, self.scope, current=r.dispatch_scope)
                     self.last_diagnostic = lineage.lineage(batch)
+                if type(self.last_diagnostic) is joint.Batch:
+                    self.last_resource_inventory = ownership.replay(
+                        self.last_diagnostic, self.scope.capture_epoch
+                    )
+                self._current()
                 return value  # EXACT retained raw; no private handles in public output.
         except Exception:
             self._finish("Gap")  # Raw stays immutable; cleanup before failed admission.

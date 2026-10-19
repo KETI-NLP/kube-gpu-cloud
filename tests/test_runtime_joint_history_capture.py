@@ -155,6 +155,11 @@ def test_original_actor_S1_joint_Raw_committed_before_decode_and_same_retry_no_g
         and not s.last_diagnostic.physical_authority
     )
     assert not s.last_diagnostic.queue_lifetime_proven and not s.last_diagnostic.accounting_eligible
+    assert s.last_resource_inventory is not None
+    inventory = s.last_resource_inventory.record()
+    assert inventory["capture_epoch"] == s.scope.capture_epoch
+    assert not inventory["backend_qualified"] and inventory["blockers"]
+    assert "references" not in value and "backend_qualified" not in value
     before = list(sensor[1])
     assert s.retain(expected_head="0" * 64) == value and sensor[1] == before and len(calls) == 2
     s.close(reason="Planned", expected_head=s.recorder.journal.state()["head"])
@@ -173,6 +178,46 @@ def test_original_actor_S1_joint_Raw_committed_before_decode_and_same_retry_no_g
         assert publisher.copy() == result and sensor[1] == before
     finally:
         box.close()
+
+
+def test_reference_inventory_only_after_original_Raw_COMMIT_and_retry_has_no_new_effects(
+    sensor, monkeypatch
+):
+    s = start(sensor)
+    original = m.ownership.replay
+    calls = []
+
+    def rebuild(*args):
+        entry = s.recorder._entry(s.MODE)
+        assert "raw" in entry and "read" in entry
+        assert s.last_diagnostic is args[0]
+        calls.append(s.recorder.journal.state()["head"])
+        return original(*args)
+
+    monkeypatch.setattr(m.ownership, "replay", rebuild)
+    raw = s.retain(expected_head=s.recorder.journal.state()["head"])
+    inventory = s.last_resource_inventory.record()
+    before = list(sensor[1])
+    assert s.retain(expected_head="0" * 64) == raw
+    assert calls[0] == calls[1] and len(calls) == 2
+    assert s.last_resource_inventory.record() == inventory and sensor[1] == before
+
+
+def test_reference_inventory_failure_preserves_committed_Raw_and_closes_original_Gap(
+    sensor, monkeypatch
+):
+    s = start(sensor)
+
+    def fail(*args):
+        assert "raw" in s.recorder._entry(s.MODE)
+        raise ValueError("TEST inventory failure after Raw")
+
+    monkeypatch.setattr(m.ownership, "replay", fail)
+    with pytest.raises(GSPRawRejected):
+        s.retain(expected_head=s.recorder.journal.state()["head"])
+    entry = s.recorder._entry(s.MODE)
+    assert "raw" in entry and entry["end"]["reason"] == "Gap"
+    assert entry["cleanup"]["resources_closed"] and s.last_resource_inventory is None
 
 
 @pytest.mark.parametrize("field,value", [("profile", m.PROFILE), ("MODE", "rm-dispatch-history")])

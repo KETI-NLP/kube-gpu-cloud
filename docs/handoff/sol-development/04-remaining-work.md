@@ -1,6 +1,14 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
-## v0.771 현재 — P1-O3/R2의 필수 경로 보정
+## v0.772 현재 — P1-O3/R2-A native 참조 inventory 구성 요소 완료·전체 backend 잔여
+
+[구현 계약·다음](../../design/exact580-native-reference-inventory.md)·[봉인 증거](../../evidence/exact580-native-reference-inventory-2026-10-19.json). exact580 native Root/객체 세대와 복제 계보를 기존 original Raw에서 재구성한다. 다른 client의 참조는 exporter Free로 지우지 않으며 slot/clock·핸들 재사용·INOUT 출력을 구분한다. 미확인 backing/import·위임·경쟁/실패는 unresolved다. 기존 S1 COMMIT 후 해석/current 재검사·불변 Raw·Gap/정리/전달/중앙 회계를 재사용하고 새 hook/API/mode/source/key/table/회계기는 없다. **완전 driver inventory/physical backend 적격화는 아직 미완료**이며 기존 RM v1과 새 파생 record 모두 실행/반환 권한이 아니다.
+
+고정 source1836 **관련13파일447수집/실행/통과·신규45 포함·실패/오류/skip0·warning12**·112/112/112/111 node ID/JUnit/전후SHA·정적6/회귀4exit0·audit298853ca/resulta10b9cf4/raw142다. 최초 snapshot440·단위23/24/private41 가산0·전체758파일23619수집만/최신 전수0이다. 최종 offline wheel315/76source·import3exit0·이전 실제 원문 두 묶음의 로컬 새 interpreter2회 재생은 통과했지만 새 실제 명령/원래 제품 source/S1/physical/정산/설치 수용0이다. native 종료6/4는 반환 증거가 아니다. SQL001..062/lock/원본11/동결45/옛 서명·DB35/Unknown/oldGap/Credit/slot·22prefix 보존·host/RBAC/OS/driver/제품DB 변경0이다.
+
+**다음 개발·시험 P1-O3/R2-A:** 원래 allocation descriptor와 외부 backing/dup/import 신원 producer를 source/S1/current에 결속한다. native scalar 계보만으로 포괄성을 선언하지 않고 class/경로별 parameter·누락/실패/포화/MIG/PID birth·경쟁/재시작 및 독립 end/fence/FD-VMA·대상 firmware 완료를 닫는다. 적격성 이전 selector 활성화·ALL 삭제/부분 fallback·진단 승격·oldGap/Unknown 소급은 없다. 이후 실제 사용자GPU/LWS·기존 중앙 **비영 정산/지원 다중노드 → 동일 설치P2 공식 여정 → 고정P3/RC·최종 안정 source 전수**로 종료한다. 선택 기능을 추가하지 않으며 **첫 배포판 미완료**다.
+
+## v0.771 이력 — P1-O3/R2의 필수 경로 보정
 
 [현재 결정·코드 근거·다음 구현](../../design/first-release-critical-path.md)·[봉인 기록](../../evidence/first-release-critical-path-2026-10-19.json). 공용 GPU engine queue의 생성과 사용자 실행별 source/native 자원의 생성을 분리한다. v770의 queue-birth 연구를 모든 실행의 추가 필수 조건으로 확대하지 않는다. 기존 코드도 GSP/RM history를 opt-in으로 두며 physical driver와 독립 deadline/fence/physical source는 여전히 필수다. 선택한 실패 capture/oldGap 삭제·RM diagnostic 승격·ALL 삭제/부분 fallback은 없다.
 
