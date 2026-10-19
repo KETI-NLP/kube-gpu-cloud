@@ -261,7 +261,10 @@ def test_many_clients_objects_duplication_and_handle_reuse_have_distinct_epoch_s
             "accounting_eligible",
         ]
     )
-    assert "100" not in repr(result) and "11" not in repr(result.clients[0])
+    # These classes deliberately use the opaque object repr, not generated field
+    # repr. A numeric handle substring can occur in Python's unrelated heap address.
+    assert type(result).__repr__ is object.__repr__
+    assert type(result.clients[0]).__repr__ is object.__repr__
 
 
 def test_seal_is_one_way_no_more_reservations_and_no_error_reset():

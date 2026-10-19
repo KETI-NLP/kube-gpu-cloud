@@ -1,4 +1,14 @@
-# v0.763 현재 — 원래 actor/S1의 GSP 결속 원문·전달·복구 연결·관련802통과
+# v0.764 현재 — native/remote 수명과 lazy 재생성 분리·관련279통과
+
+[구현·한정 계약·다음](gsp-native-remote-lifetimes.md)·[봉인 증거](../evidence/gsp-native-remote-lifetimes-2026-10-19.json). 기존 native lineage와 원래 invocation stamp로 native client와 GSP remote client/object의 다른 세대를 추적한다. 같은 숫자라도 token 도메인은 다르며 lazy 생성→명시 TX/RX Free→재생성을 구분한다. 누락/부분/opaque·status·공유 client overlap·queue/RPC 재사용·wrap·불명확한 결속은 미해결이다. 같은 원래 S1의 Raw COMMIT/현재 lease·scope 재검사 뒤 순수 해석만 추가하고 wire/서명/한도·기존 전달·중앙 회계는 유지했다.
+
+source1784의 **관련7파일279수집/실행/통과·새사례49 포함·실패/오류/skip0·warning5(3+2)**다. 겹치지 않는140/139 실제 terminal·JUnit/nodeid·전후SHA, 정적7·검토2명령exit0·audit19db31/resultc95fc9/raw164·offline agent303source byte/import2exit0를 대조했다. **전체724파일23109수집만·최신 전수 실행0**이다. 초기 TEST 공개 오류 정규화 기대2실패·명시 중단·기존 repr 주소 우연성1실패를 보존/보정했고 중간 통과 가산0·생산 보호 조건 완화0이다.
+
+보존 actual69840byte의 **로컬 재해석**은 native15/copy36·18pair·native client3/remote client3(연결 native2)/remote object6·관측 metadata 미해결0이며 fresh interpreter2회도 같다. 새 live source/S1·queue 수명·firmware 소비·가변 params 전체·GPU/physical/정산 수용은 아니다. 새 cluster/host/RBAC/OS/driver/설치/DB35/Unknown/Credit/slot 변경0·새 source/key/table/journal/회계기0·기존1779source/SQL001..062/uv.lock/동결45/원본11/옛 서명 보존이다.
+
+다음 **P1-O3/R2**: 같은 승인 pilot의 실제 prospective 원래 source/S1·exact580 명시적 완전 지원·queue/비동기/공유/위임/지연·독립 allocation/end/fence/FD-VMA다. 이어 같은 사용자GPU/LWS·기존 중앙 **비영** 정산/지원 다중노드 → 동일 설치P2 → 고정P3/RC·최종 안정 소스 전수다. metadata closed의 전체 GPU/반환 권위 승격·같은 승인/완료 OS/ALL3 반복·partial fallback·Unknown/oldGap 소급·새source 우회·선택 기능0, **첫 배포판 미완료**다.
+
+# v0.763 이력 — 원래 actor/S1의 GSP 결속 원문·전달·복구 연결·관련802통과
 
 [구현·시험·잔여](original-gsp-joint-s1.md)·[봉인 증거](../evidence/original-gsp-joint-s1-2026-10-19.json). 새 명시 profile `runtime-original-rm-gsp-call-copies/v1`을 같은 원래 history 포트/actor/S1에 연결했다. 원래 Begin에서 mode/source/revision/attempt/cgroup을 유도하고 Ready→arm→Read intent→seal/sample→Raw commit 뒤에만 해석한다. 기존 8KiB 분할/outbox/API/archive/headACK·유실/철회/서명자 없는 재시작 복구·현재 권한/CAS·자체 FD 정리를 재사용한다. 기본 새 관측0·기존 mode/서명/크기/ALL gate·중앙 회계는 유지한다.
 

@@ -1,6 +1,16 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
-## v0.763 현재 — 원래 S1 joint mode와 기존 내구 전달/복구 연결·관련802통과
+## v0.764 현재 — native/remote의 다른 수명·lazy 재생성 분리·관련279통과
+
+[계약·구현·다음](../../design/gsp-native-remote-lifetimes.md)·[봉인 기록](../../evidence/gsp-native-remote-lifetimes-2026-10-19.json). 같은 원래 S1의 Raw COMMIT/현재성 뒤 기존 native lineage로 GSP remote client/object의 별도 token 도메인·lazy 생성/Free/재생성을 해석한다. 누락·부분·status·공유 client overlap·queue/RPC 재사용·wrap은 미해결이며 native parent-Free0·숫자만으로 remote 수명을 추정하지 않는다. 기존 wire/서명/한도·outbox/API/archive/headACK·중앙 회계는 유지한다.
+
+최종 source1784의 **관련7파일279수집/실행/통과·새사례49 포함·실패/오류/skip0·warning5**, **전체724파일23109수집만·최신 전수0**이다. 실제140/139 terminal/JUnit/nodeid/전후SHA·raw164/audit19db31/resultc95fc9·agent wheel303source byte/import를 대조했다. 초기 TEST 기대2실패·명시 중단·기존 repr 주소 우연성1실패와 중간 통과는 보존/가산0·생산 보호 완화0이다. 기존1779/SQL001..062/uv.lock/동결45/원본11/옛 서명 유지다.
+
+actual15native/36copy의 로컬 재해석에서 native client3와 remote client3(연결 native2)/object6을 구분했고 fresh interpreter2회가 같다. 새 실제 source/S1·queue/firmware 소비/전체params/GPU/physical·정산 수용은 아니다. 이번 cluster/host/권한/OS/driver/설치/DB35/Unknown/Credit/slot 변경0·새 source/key/journal/table/회계기0이다.
+
+다음 **P1-O3/R2**는 같은 승인 pilot의 prospective 원래 source/S1 실제 수용·exact580 명시적 완전 지원·queue 수명/비동기/공유/위임/지연·독립 allocation/end/fence/FD-VMA다. 이후 같은 사용자GPU/LWS·기존 중앙 **비영** 정산/지원 다중노드 → 동일 설치P2 공식 여정 → 고정P3/RC·최종 안정 소스 전수다. 같은 승인/완료 OS/ALL3 반복·진단 승격/부분 fallback·Unknown/oldGap 소급·새source 우회·선택 기능0·첫 배포판 미완료다.
+
+## v0.763 이력 — 원래 S1 joint mode와 기존 내구 전달/복구 연결·관련802통과
 
 [계약·구현·검증·다음](../../design/original-gsp-joint-s1.md)·[봉인 기록](../../evidence/original-gsp-joint-s1-2026-10-19.json). 명시 profile `runtime-original-rm-gsp-call-copies/v1`만 같은 원래 actor/history 포트/S1에 설치한다. 같은 Begin/source/attempt/cgroup·현재 권한/CAS·Ready 후 단회arm/Read 후 단회seal/sample·Raw commit 후 decode·원래 FD 정리와 기존 chunk/outbox/API/archive/headACK/복구를 재사용한다. 새 source/key/thread/table/journal/회계기0·기본 새 hook0·old mode/ALL gate/한도 불변이다.
 

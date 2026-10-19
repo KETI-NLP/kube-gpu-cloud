@@ -1,0 +1,187 @@
+{
+  "version": "0.764",
+  "schema": "062",
+  "date": "2026-10-19",
+  "ticket": "P1-O3/R2",
+  "base": "c5a788c3cdbbb299cd8adc09423cdfbd34207a8d",
+  "first_release_complete": false,
+  "contract": "docs/design/gsp-native-remote-lifetimes.md",
+  "source": {
+    "files": 1784,
+    "modified": [
+      "packages/agent/src/gpu_platform_agent/runtime_rm_history_capture.py",
+      "tests/test_rm_dispatch_history.py"
+    ],
+    "added": [
+      "packages/agent/src/gpu_platform_agent/rm_gsp_rpc_lifetimes.py",
+      "tests/test_rm_gsp_rpc_lifetimes.py",
+      "tests/test_joint_rpc_lifetimes_s1.py"
+    ],
+    "other1779_preserved": true
+  },
+  "audit": {
+    "script_path": "/tmp/gp776-rpc-lifetimes.WXq8DSm0/audit.py",
+    "script_sha256": "19db31fc60ce55b786c7fcf2db14a080c5e1a1efae14b21f98773a74305824e1",
+    "result_path": "/tmp/gp776-rpc-lifetimes.WXq8DSm0/audit-result.json",
+    "result_sha256": "c95fc9444ee0a4a41d024dd4d2d4e8382f60c05a5e7c276f8009a60b4ca65c0e",
+    "private_raw_refs": 164
+  },
+  "local": {
+    "related": {
+      "files": 7,
+      "collected": 279,
+      "executed": 279,
+      "passed": 279,
+      "new_cases": 49,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "warnings": 5
+    },
+    "whole": {
+      "files": 724,
+      "collected": 23109,
+      "executed": 0
+    },
+    "partitions": [
+      {
+        "label": "final-even",
+        "collected": 140,
+        "executed": 140,
+        "passed": 140,
+        "warnings": 3,
+        "terminal_summary": "140 passed, 3 warnings in 161.75s (0:02:41)"
+      },
+      {
+        "label": "final-odd",
+        "collected": 139,
+        "executed": 139,
+        "passed": 139,
+        "warnings": 2,
+        "terminal_summary": "139 passed, 2 warnings in 160.82s (0:02:40)"
+      }
+    ],
+    "static_commands_exit0": 7,
+    "kernel_native_current_and_GPU_inputs": "TEST only; local S1/SQLite/actor/API/fresh /tmp PostgreSQL/archive/keyless recovery are real"
+  },
+  "offline_agent_wheel": {
+    "commands": [
+      {
+        "name": "wheel-build",
+        "command": [
+          "/home/san/backup/gpu_platform/platform/.venv/bin/uv",
+          "build",
+          "--offline",
+          "--wheel",
+          "--out-dir",
+          "/tmp/gp776-rpc-lifetimes.WXq8DSm0/wheels",
+          "packages/agent"
+        ],
+        "actual_exit": 0
+      },
+      {
+        "name": "wheel-import",
+        "command": [
+          "/tmp/gp374.rfGGli80/devsafe/bin/python",
+          "-B",
+          "-c",
+          "from gpu_platform_agent import runtime_rm_history_capture as c,rm_gsp_rpc_lifetimes as r;assert all(m.__file__.startswith('/tmp/gp776-rpc-lifetimes.WXq8DSm0/wheels/gpu_platform_agent-0.1.0-py3-none-any.whl') for m in (c,r));assert c.rpc_lifetimes is r;assert r.RemoteClient.__dataclass_fields__[\"generation\"].type==tuple[str,tuple[str,int]];print(\"wheel-only new replay and original S1 binding imports; no native IO\")"
+        ],
+        "actual_exit": 0
+      }
+    ],
+    "source_files": 303,
+    "wheel": {
+      "path": "/tmp/gp776-rpc-lifetimes.WXq8DSm0/wheels/gpu_platform_agent-0.1.0-py3-none-any.whl",
+      "sha256": "71873ec2d0bf769a45a1b0f1aba2d6843aa63a9c73f7523b0a50cd2c2b96314d"
+    },
+    "source1784_and_lock_unchanged": true,
+    "all_source_bytes_equal": true,
+    "wheel_only_imports": true,
+    "actual_installation_cluster_GPU_or_DB_IO": false
+  },
+  "wheel_final303_agent_source_bytes_reverified_after_TEST_only_correction": true,
+  "frozen_actual_LOCAL_replay": {
+    "prior_raw_sha256": "f4c1b15f1b4eab5b4197602101993fbf4274d9fa748226e9a86052817fbbb9f1",
+    "prior_frame_sha256": "37078f723e1c1c87935baa1e172c0cf92b5b2e9b342fe1acaabe25ca0769c93a",
+    "preserved_frame_bytes": 69840,
+    "native_calls": 15,
+    "copies": 36,
+    "pairs": 18,
+    "native_clients": 3,
+    "remote_clients": 3,
+    "native_clients_with_remote_cycles": 2,
+    "remote_objects": 6,
+    "unresolved": 0,
+    "observed_RPC_metadata_closed": true,
+    "local_TEST_labels_not_source_authentication": true,
+    "new_actual_capture_original_S1_queue_lifetime_firmware_consumption_full_parameters_GPU_fence_or_accounting_authority": false,
+    "unchanged_original_collector": {
+      "packages/agent/src/gpu_platform_agent/rm_gsp_call_copies.py": "d0979fd12dfb0c568a375ce54be4236d290a51d456f26a4feb9e943f01c2a10a",
+      "packages/agent/src/gpu_platform_agent/rm_gsp_call_decode.py": "da8d134711cec4c74137711d453394c106f546aa3965c13cd15e2810cd94bb5c",
+      "packages/agent/src/gpu_platform_agent/rm_gsp_call_trace.py": "445e917905f1bb4ece6cddd09530466e31bf559b18c45450b4cb85c59900e472",
+      "packages/agent/src/gpu_platform_agent/rm_dispatch_windows.py": "216cc0b16ae6ad79cd046241b24fe6a91f4374d96d608635aef1684af52ba877",
+      "packages/agent/src/gpu_platform_agent/rm_dispatch_window_decode.py": "c032687037c21a8d0580119d35ef4f5724261aef8d36cb11ea39cd9c3d604373",
+      "packages/agent/src/gpu_platform_agent/rm_dispatch_lineage.py": "7d631d56d8a3f46f0cb772a1d8c8040475d81d2c64680205fc4e78ae689dcdc0",
+      "packages/agent/src/gpu_platform_agent/rm_dispatch_history.py": "889a8e534ae109386e5e90e225439609e9f98aaa9203d31e137ca45081665c4c",
+      "packages/agent/src/gpu_platform_agent/rm_dispatch_completion.py": "4a0e15c982019e481ca1a7dfb4adac2cc34bde14fe4678c63fc5d9d9e5c5368b",
+      "packages/agent/src/gpu_platform_agent/gsp_free_diagnostic.py": "c6738882590533ab2b2b780180d71f980681830887e4aea257e10c30dd0e6126"
+    }
+  },
+  "fresh_interpreter_restart": {
+    "commands": [
+      {
+        "command": [
+          "/tmp/gp374.rfGGli80/devsafe/bin/python",
+          "-B",
+          "/tmp/gp776-rpc-lifetimes.WXq8DSm0/replay-frozen.py",
+          "restart1"
+        ],
+        "actual_exit": 0
+      },
+      {
+        "command": [
+          "/tmp/gp374.rfGGli80/devsafe/bin/python",
+          "-B",
+          "/tmp/gp776-rpc-lifetimes.WXq8DSm0/replay-frozen.py",
+          "restart2"
+        ],
+        "actual_exit": 0
+      }
+    ],
+    "distinct_fresh_interpreters": 2,
+    "identical_observed_metadata_only": true,
+    "replay_result_sha256": "35296e491a4022afc42a440d4a8ab062e582fc12fcefe7751e3f03348e149a06",
+    "original_source_key_native_observer_journal_or_authority_resurrected": false
+  },
+  "preservation": {
+    "other1779_source": true,
+    "SQL001_062": true,
+    "uv_lock": true,
+    "frozen45": true,
+    "original11": true,
+    "historical_signed_raw": true,
+    "DB35_not_started_or_migrated": true
+  },
+  "diagnostics": {
+    "initial_lint_and_type_diagnostics_fixed": true,
+    "initial_TEST_internal_exception_expectation_two_failures_preserved_public_redaction_unchanged": true,
+    "known_failure_related1_explicit_SIGINT_preserved_not_timeout_restart": true,
+    "related2_one_old_repr_TEST_false_positive_reproduced_on_unchanged_baseline_and_fixed": true,
+    "default_object_repr_identity_can_contain_numeric_handle_text_not_metadata_exposure": true,
+    "redundant28_imported_TEST_cases_removed_existing_contract_coverage_kept": true,
+    "trial_intermediate_and_interrupted_passes_not_added_to_final279": true
+  },
+  "boundaries": {
+    "same_original_S1_after_Raw_COMMIT_current_lease_CAS_cleanup": true,
+    "original_wire_mode_profile_signature_limits_outbox_archive_head_ACK_unchanged": true,
+    "new_source_key_table_journal_or_accountant": false,
+    "new_cluster_host_RBAC_OS_driver_pilot_installation_DB35_Unknown_Credit_or_call_slot_changes": 0,
+    "original_source_queue_lifetime_firmware_consumption_full_parameters_generation_full_GPU_physical_or_accounting_authority": false
+  },
+  "next": [
+    "P1-O3/R2: actual prospective original source/S1 on the already approved pilot; qualify exact580 complete support and queue/async/shared/delegated/delayed cases with independent allocation/end/fence/FD-VMA.",
+    "Same user GPU/LWS and existing central nonzero usage/release/ledger/Credit settlement plus supported multinode.",
+    "Same-install P2 official journey, then fixed P3/RC and final stable-source whole regression; no optional feature expansion."
+  ]
+}

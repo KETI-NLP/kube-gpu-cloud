@@ -1,6 +1,14 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
-## v0.763 현재 — 새 회계/전달기를 만들지 않고 원래 actor/S1·중앙 경로 재사용
+## v0.764 현재 — 같은 원문에서 서로 다른 수명 분리·불필요한 TEST 실패 보정
+
+[native/remote 수명 계약](gsp-native-remote-lifetimes.md)·[실제 로컬 검증](../evidence/gsp-native-remote-lifetimes-2026-10-19.json). 기존 native lineage·원래 invocation·같은 S1/Raw COMMIT/현재 lease를 재사용했다. 숫자 재사용/lazy remote 재생성은 별도 token 도메인으로 구분하고 누락/부분·공유 overlap/queue wrap은 미해결로 남긴다. metadata closed는 전체 GPU/physical·정산 권위가 아니다. source/key/journal/table/회계기나 새 cluster/host/권한/OS/driver 변경은0이다.
+
+새사례49 포함 관련279수집/실행/통과·실패/오류/skip0·전체23109수집만이다. 초기 공개 오류 정규화 기대2실패는 기존 보호 계약에 맞췄고, 기존 TEST가 Python 객체 주소의 우연한 숫자를 handle 노출로 판정한1실패를 변경 전 코드에서도 재현해 표현 방식 검사로 보정했다. 생산 조건 완화0·중간/명시 중단 통과 가산0·고정 소스140/139 두 구간/JUnit/hash/raw164 대조·offline agent303source byte/import 수용이다.
+
+다음은 같은 승인 pilot의 실제 원래 source/S1·명시적 완전580지원/queue·독립 allocation/end/fence/FD-VMA, 이어 같은 사용자GPU/LWS·중앙 비영 정산/지원 다중노드 → 동일 설치P2 → 고정P3/RC·최종 안정 소스 전수다. 같은 승인/완료 OS/ALL3 반복·진단 승격/partial fallback·Unknown/oldGap 소급·새source 우회·선택 기능 확장 없이 첫 배포판 종료 조건을 따른다. 첫 배포판은 아직 미완료다.
+
+## v0.763 이력 — 새 회계/전달기를 만들지 않고 원래 actor/S1·중앙 경로 재사용
 
 [원래 joint S1 연결](original-gsp-joint-s1.md)·[실제 로컬 검증](../evidence/original-gsp-joint-s1-2026-10-19.json). 기존 history 포트/actor·원래 source/attempt/cgroup·S1의 단회 Raw·기존 chunk/outbox/API/archive/headACK/복구를 재사용했다. 새 명시 profile만 선택하며 old mode/서명/한도/ALL·현재 권한/CAS는 유지한다. 새 source/key/thread/table/journal/회계기·현재 cluster/host/OS/권한 변경0이다.
 

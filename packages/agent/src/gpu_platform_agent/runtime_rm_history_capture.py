@@ -12,6 +12,7 @@ from gpu_platform_evidence import runtime_gsp_diagnostic as contract
 
 from gpu_platform_agent import rm_dispatch_lineage as lineage
 from gpu_platform_agent import rm_gsp_call_decode as joint
+from gpu_platform_agent import rm_gsp_rpc_lifetimes as rpc_lifetimes
 from gpu_platform_agent.rm_dispatch_history import _HistoryTrace
 from gpu_platform_agent.rm_gsp_call_trace import _JointTrace
 from gpu_platform_agent.rm_history_actor_port import _HistoryPort
@@ -34,6 +35,7 @@ class OriginalRMHistoryCapture(OriginalGSPOriginCapture):
         self.MODE = PROFILES[profile]
         self.scope = self.scope_pin = None
         self.last_diagnostic = None  # No persisted shadow authority/state.
+        self.last_rpc_lifetimes = None  # Pure replay only; no extra journal or grants.
         super().__init__(capture)
 
     def __repr__(self):
@@ -128,6 +130,7 @@ class OriginalRMHistoryCapture(OriginalGSPOriginCapture):
                     self.last_diagnostic = joint.decode(
                         projection, self.scope, current=self._dispatch_scope
                     )
+                    self.last_rpc_lifetimes = rpc_lifetimes.replay(self.last_diagnostic)
                 else:
                     batch = lineage.decode(projection, self.scope, current=r.dispatch_scope)
                     self.last_diagnostic = lineage.lineage(batch)
