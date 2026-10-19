@@ -1,6 +1,16 @@
 # 05 — 개발·시험·빌드·증거 기록 실행 안내
 
-## v0.778 현재 — 원래 GPU process와 offline native oracle의 재현
+## v0.779 현재 — 원래 사용자/관측 창·새 Start 및 과거 서명 원문 회귀
+
+[계약·범위·다음](../../design/original-user-observation-binding.md)·[봉인 결과](../../evidence/original-user-observation-binding-2026-10-19.json). P1-O3/R2-A의 안정 source1871 관련42파일1471수집/실행/통과·신규10 포함·실패/오류/skip0·경고18이다.184×7/183의 실제 terminal/JUnit/node ID/전후SHA를 대조했다. 전체23953은 수집만이다. reader/중앙 AND·원문 순서·발행/응답 유실/저장 누락·현재성/종료·옛 원문/위조 참조·관측 참조·32경쟁을 다루며 새 actual pilot/GPU·신규 kind source/archive/headACK·physical/정산 수용은 아니다.
+
+기존 offline module cache `/tmp/gp313.SOURCE/go-mod`와 새 private build cache를 처음부터 지정했다. 환경 누락을 dependency fetch나 검사 완화로 덮지 않는다. 고정 소스 실행은 `/tmp/gp779-process-provenance.421YU7O2/run.py`의 `static-final`, `final-0`..`final-7` 및 원래 selection/result/JUnit을 따른다. static 첫 format 실패는 보존 후 새 디렉터리에서 재고정했다. 준비 fixture reader 순서·합성 OS 범위·미ACK·import/closure 보정과 예비2/8/2는 최종 통과에 합산0이다.
+
+CPU wire/record ID·기본40프로그램 byte·이전 원문142 보존과 **과거 LOCAL fixture journal1240**을 기존 public key로 재생한 기준/현재 parser 결과·파일 byte 동일을 대조했다. 읽기 전용 SQLite URI를 사용하며 보존35DB나 제품DB는 열지 않는다. package328/78source/3exit0·자체 시험/PG/helper 잔여0·보존 SQL62/lock/원본11/동결45·실제 클러스터/host 변경0이다.
+
+다음 P1-O3/R2-A는 원래 참조의 기존 source/S1·archive/headACK·재전송/keyless 전달과 실제 사용자 thread/FD/VMA/위임 수명이다. 뒤이어 실제 비영 정산/다중노드→동일 설치P2→고정P3/RC·최종 source 전수로 닫으며 **첫 배포판 미완료**다. 아래 v778의 offline 재현 명령과 환경 구분도 계속 적용한다.
+
+## v0.778 이력 — 원래 GPU process와 offline native oracle의 재현
 
 [계약·범위·다음](../../design/original-gpu-process-custody.md)·[최종 source/수집/실행/실패 기록](../../evidence/original-gpu-process-custody-2026-10-19.json). P1-O3/R2-A의 GPU 사용자 init·기존 CPU 공통 구현·설치/복구/중앙 권한·버퍼 회귀27파일을 다룬다. 고정 source1869의1000고유사례를 수용했지만 최초996통과/4Go setup오류→같은 source4재통과이며 단일1000 all-green은 아니다. 중간 cache 미지정 진단의2setup오류와 로그 충돌 internal-error1도 보존한다. 총1008선택·실제 사례 기록1006·합성 runner 행 포함JUnit1007·경고21이고 이전 source945/51실패/4setup오류·대표2/예비 통과는 합산하지 않는다. 전체23943은 수집만이다.
 

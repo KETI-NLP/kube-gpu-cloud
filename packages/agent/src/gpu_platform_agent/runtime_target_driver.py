@@ -13,6 +13,7 @@ from pathlib import Path
 from typing import TYPE_CHECKING, cast
 
 from gpu_platform_evidence import canonical, digest
+from gpu_platform_evidence import runtime_gpu_process_observation as process_contract
 from gpu_platform_evidence import runtime_target_driver as contract
 
 from gpu_platform_agent.runtime_gpu_allocation import OriginalGPUAllocationIssuer
@@ -54,6 +55,8 @@ class OriginalTargetDriverLifecycle:
         self.rm_history = self.rm_history_pin = None
         self.trace_pin_port = self.trace_pin_port_pin = trace_pin_port
         self.retained_pins = None
+        self.process_binding_pin = None
+        self.process_binding_attempted = False
         check(type(threaded) is bool)
         self.threaded = self.threaded_pin = threaded
         check(type(profile) is str and profile in contract.PROFILES)
@@ -402,6 +405,9 @@ class OriginalTargetDriverLifecycle:
             check(canonical(state.get("gpu_driver_capture_pin_intent")) == self.pin_intent_pin)
         if hasattr(self, "pins_pin"):
             check(canonical(state.get("gpu_driver_capture_pins")) == self.pins_pin)
+        if self.process_binding_pin is not None:
+            check(self.process_binding_attempted is True)
+            check(canonical(state.get("gpu_driver_process")) == self.process_binding_pin)
         closed = state.get("gpu_allocation_close")
         sampling = self.end_sampling
         check(
@@ -505,6 +511,76 @@ class OriginalTargetDriverLifecycle:
             cast("RetainedTargetTracePins", self.retained_pins).current()
         check(self.issuer.driver_lifecycle is self)
         check(self.owner.gpu_driver_captures.get(self.target.sha256) is self)
+
+    def _process_custody(self, reader):
+        from gpu_platform_agent.runtime_sandbox_process import OriginalNativeCurrentReader
+
+        check(type(reader) is OriginalNativeCurrentReader)
+        reader._check()
+        check(reader is self.authority.gpu_native_reader and reader.authority is self.authority)
+        check(reader.native is self.node.handler.native)
+        state = self.authority.journal.state()
+        check(state["operations"].get("create", {}).get("process_observation_required") is True)
+        raw = state.get("gpu_process")
+        check(type(raw) is dict)
+        held = reader._held(raw)
+        held.inspect()
+        return state, held
+
+    def bind_process(self, reader):
+        """Original Create callback only. No discovery, re-arm or new source."""
+        from gpu_platform_agent.runtime_sandbox_process import OriginalNativeCurrentReader
+        from gpu_platform_agent.scoped_runc import _CREATE_COMPLETION
+
+        check(os.getpid() == self.pid)
+        check(type(reader) is OriginalNativeCurrentReader)
+        check(reader.native._create_completion.get() is _CREATE_COMPLETION)
+        with self.owner.metadata, self.authority.lease(self.target, "state"):
+            check(not self.process_binding_attempted and self.process_binding_pin is None)
+            self.process_binding_attempted = True
+            self._ready()
+            state, held = self._process_custody(reader)
+            check(state.get("gpu_driver_process") is None)
+            value = dict(
+                profile=process_contract.PROFILE,
+                target_sha256=self.target.sha256,
+                capture_start_sha256=digest(state["gpu_driver_capture_start"]),
+                capture_ready_sha256=digest(state["gpu_driver_capture_ready"]),
+                process_sha256=digest(state["gpu_process"]),
+                **{k: False for k in process_contract.FALSE.split()},
+            )
+            process_contract.validate(
+                value,
+                self.authority.journal.binding,
+                state["gpu_driver_capture_start"],
+                state["gpu_driver_capture_ready"],
+                state["gpu_process"],
+                state["operations"]["create"],
+                state.get("deadline_kernel") or state.get("deadline_anchor"),
+            )
+            reader._base(self.target, "state")
+            self._ready()
+            held.inspect()
+            self.authority.journal.append(
+                process_contract.KIND,
+                process_contract.record_id(self.authority.journal.binding, value),
+                value,
+            )
+            self.process_binding_pin = canonical(value)
+            self.check_process(reader)
+
+    def check_process(self, reader):
+        """Deny-only fresh launch check; Owned cleanup never calls this."""
+        check(os.getpid() == self.pid)
+        with self.owner.metadata, self.authority.lease(self.target, "state"):
+            self._ready()
+            state, held = self._process_custody(reader)
+            check(self.process_binding_attempted and self.process_binding_pin is not None)
+            value = state.get("gpu_driver_process")
+            check(canonical(value) == self.process_binding_pin)
+            check(value["process_sha256"] == digest(state["gpu_process"]))
+            self._ready()
+            held.inspect()
 
     def retain_ended(self, *, retired):
         """Same live capture BEFORE Close, with positive ORIGINAL end readback.
@@ -621,6 +697,11 @@ class OriginalTargetDriverLifecycle:
                         else {}
                     ),
                     **({"RM_exports": export_private} if self.profile == contract.V6 else {}),
+                    **(
+                        {"process_binding_sha256": digest(state["gpu_driver_process"])}
+                        if state.get("gpu_driver_process") is not None
+                        else {}
+                    ),
                 )
                 if require_drained and not contract.objects_drained(value):
                     close = value["capture_closed"] = (

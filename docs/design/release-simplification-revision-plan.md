@@ -1,6 +1,14 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
-## v0.778 현재 — 기존 CPU 구현을 GPU 원래 사용자 process에 재사용
+## v0.779 현재 — 원래 사용자/관측 창을 같은 journal로 연결
+
+[계약·범위·다음](original-user-observation-binding.md)·[봉인 증거](../evidence/original-user-observation-binding-2026-10-19.json). P1-O3/R2-A의 원래 GPU Create 신원과 기존 관측 창의 start/ready를 prospective 참조로 결속했다. 새 Start에서 같은 사용자/actor/coverage/module/핀을 재검사하고 Unknown·불변 이력·단회 생성·Known/Owned 정리와 독립 진단을 보존한다. 새 source/key/journal/회계기·hook/map·실제 권한/노드 변경은 없으며 기존 중앙 usage/release/원장/Credit을 재사용한다.
+
+고정 source1871 **관련42파일1471수집/실행/통과·신규10 포함·실패/오류/skip0·경고18**·184×7/183·정적6/wheel328/78/3exit0·CPU wire/record ID 및40기본프로그램 동일·옛 LOCAL1240서명 재생/파일 동일·이전 원문142 보존을 대조했다. 준비 보정/실패와 예비2/8/2는 가산0이다. 원문164/auditf0689e92/resultda736f19·SQL001..062/lock/원본11/동결45 보존·자기 fixture 잔여0이며 **전체778파일23953은 수집만/최신 전수0**다. 실제 GPU/source/S1·신규 kind archive/headACK·physical/비영 정산/다중노드 수용0·DB35/Unknown/Credit/slot 보존이며 검토/커밋/clean은 같은 root 기록을 따른다.
+
+관측 domain 참조를 모든 누적 이벤트의 사용자 소유나 전체 process birth/FD-VMA 증명으로 바꾸지 않는다. **다음 P1-O3/R2-A:** 참조의 기존 source/S1·archive/headACK/재전송/keyless 전달과 사용자 thread/FD/VMA·dup/fork/shared table/위임의 실제 수명, 다른 constructor/MIG·완전 지원·독립 allocation/end/fence·지연 완료다. 이어 실제 사용자GPU/LWS의 기존 중앙 **비영 정산/지원 다중노드 → 동일 설치P2 → 고정P3/RC·최종 안정 source 전수**를 닫는다. 같은 승인/ALL3/OS 반복·진단 승격·Unknown 소급·새 source/project 우회·선택 기능0·**첫 배포판 미완료**다.
+
+## v0.778 이력 — 기존 CPU 구현을 GPU 원래 사용자 process에 재사용
 
 [계약·로컬 범위·다음](original-gpu-process-custody.md)·[봉인 증거](../evidence/original-gpu-process-custody-2026-10-19.json). P1-O3/R2-A에서 관측 worker와 실제 사용자 init을 구분했다. 같은 원래 Create 완료 안의 pidfd/cgroup·승인 nonroot UID·GID/namespace를 기존 signed dispatch journal에 기록하고 새 Start 전에 다시 검사한다. CPU 원문/record ID·기본40프로그램 byte·설치/current/중앙 AND·Known/Unknown·Owned 정리·중앙 usage/release/원장/Credit을 재사용한다. 새 회계기·source·표·journal·상주 observer나 실제 권한/노드 변경은 없다.
 

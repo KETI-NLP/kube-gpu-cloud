@@ -568,6 +568,13 @@ class _Lease:
                     )
                     else {}
                 ),
+                **(
+                    {"process_observation_profile": "original-gpu-observation-process/v1"}
+                    if self.operation == "create"
+                    and self.authority.gpu_native_reader is not None
+                    and journal.state().get("gpu_driver_capture_start") is not None
+                    else {}
+                ),
             },
         )
 

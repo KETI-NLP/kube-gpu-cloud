@@ -136,6 +136,7 @@ def replay(bundle, binding, journal_key, expected_head=None):
     first_gpu_anchor = None
     sandbox_process = None
     gpu_process = None
+    gpu_driver_process = None
     for number, record in enumerate(records, 1):
         body = verify_signed(record, journal_key, JOURNAL)
         shape(
@@ -351,6 +352,24 @@ def replay(bundle, binding, journal_key, expected_head=None):
                 gpu_process = payload
             else:
                 sandbox_process = payload
+        elif body["kind"] == "GPUDriverProcess":
+            from gpu_platform_evidence import runtime_gpu_process_observation as process_observation
+
+            require(
+                gpu_driver_process is None
+                and not operations.keys() & (NATIVE_OPERATIONS - {"create"})
+            )
+            process_observation.validate(
+                payload,
+                binding,
+                gpu_driver_capture_start,
+                gpu_driver_capture_ready,
+                gpu_process,
+                operations.get("create"),
+                deadline_kernel or deadline_anchor,
+            )
+            require(op == process_observation.record_id(binding, payload))
+            gpu_driver_process = payload
         elif body["kind"] in {"SandboxDeadlineAnchor", "GPUDeadlineAnchor"}:
             from gpu_platform_evidence import runtime_gpu_deadline_kernel as gpu_deadline
 
@@ -434,6 +453,15 @@ def replay(bundle, binding, journal_key, expected_head=None):
         elif body["kind"] == "GPUDriverObservation":
             from gpu_platform_evidence import runtime_rm_driver as rm_driver
             from gpu_platform_evidence import runtime_target_driver as target_driver
+
+            require(type(payload) is dict)
+            if "process_binding_sha256" in payload:
+                require(gpu_driver_process is not None)
+                require(payload["process_binding_sha256"] == digest(gpu_driver_process))
+            elif (
+                gpu_driver_process is not None and payload.get("profile") in target_driver.PROFILES
+            ):
+                require(False)  # Later observations cannot silently drop provenance.
 
             if (
                 type(payload) is dict
@@ -660,16 +688,30 @@ def replay(bundle, binding, journal_key, expected_head=None):
                     require(role in owner.get("invocations", {}))
             else:
                 process_required = "process_identity_profile" in payload
+                process_observation_required = "process_observation_profile" in payload
                 shape(
                     payload,
                     "operation target_sha256"
-                    + (" process_identity_profile" if process_required else ""),
+                    + (" process_identity_profile" if process_required else "")
+                    + (" process_observation_profile" if process_observation_required else ""),
                 )
                 if process_required:
                     require(
                         operation == "create"
                         and payload["process_identity_profile"]
                         in {PROCESS_PROFILE, GPU_PROCESS_PROFILE}
+                    )
+                if process_observation_required:
+                    from gpu_platform_evidence.runtime_gpu_process_observation import (
+                        PROFILE as OBSERVATION_PROCESS,
+                    )
+
+                    require(operation == "create" and process_required)
+                    require(payload["process_identity_profile"] == GPU_PROCESS_PROFILE)
+                    require(payload["process_observation_profile"] == OBSERVATION_PROCESS)
+                    require(
+                        gpu_driver_capture_start is not None
+                        and gpu_driver_capture_ready is not None
                     )
             require(
                 payload["target_sha256"] == binding["target_sha256"]
@@ -708,6 +750,8 @@ def replay(bundle, binding, journal_key, expected_head=None):
                 operations[operation]["process_identity_required"] = True
                 if payload["process_identity_profile"] == GPU_PROCESS_PROFILE:
                     operations[operation]["process_identity_profile"] = GPU_PROCESS_PROFILE
+                if process_observation_required:
+                    operations[operation]["process_observation_required"] = True
             if operation in DEVICE_OPERATIONS:
                 operations[operation].update(
                     plan_sha256=payload["plan_sha256"],
@@ -809,6 +853,8 @@ def replay(bundle, binding, journal_key, expected_head=None):
                     if entry.get("process_identity_profile") == GPU_PROCESS_PROFILE
                     else sandbox_process is not None
                 )
+                if entry.get("process_observation_required") is True:
+                    require(gpu_driver_process is not None)
             if operation in DEVICE_OPERATIONS:
                 require(
                     code == 0
@@ -888,4 +934,6 @@ def replay(bundle, binding, journal_key, expected_head=None):
         result["sandbox_process"] = sandbox_process
     if gpu_process is not None:
         result["gpu_process"] = gpu_process
+    if gpu_driver_process is not None:
+        result["gpu_driver_process"] = gpu_driver_process
     return result

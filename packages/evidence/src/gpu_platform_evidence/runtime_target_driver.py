@@ -72,7 +72,8 @@ def validate_record(
         + (" UVM_release" if v2 else "")
         + (" RM_generations" if generations else "")
         + (" RM_resources" if resources else "")
-        + (" RM_exports" if exported else ""),
+        + (" RM_exports" if exported else "")
+        + (" process_binding_sha256" if "process_binding_sha256" in value else ""),
     )
     require(
         type(value["profile"]) is str
@@ -80,6 +81,8 @@ def validate_record(
         and value["target_sha256"] == binding["target_sha256"]
     )
     require(all(value[k] is False for k in FALSE.split()))
+    if "process_binding_sha256" in value:
+        sha(value["process_binding_sha256"])
     require(type(value["capture_closed"]) is bool and opened is not None and deadline is not None)
     capture = value["capture"]
     shape(

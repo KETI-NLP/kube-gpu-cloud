@@ -1,6 +1,14 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
-## v0.778 현재 — P1-O3/R2-A 원래 GPU 사용자 init 결속, live source/FD·VMA 수명 잔여
+## v0.779 현재 — P1-O3/R2-A 사용자/관측 창 원문 연결, 신규 참조 전달·실제 FD/VMA 잔여
+
+[계약·한계·다음](../../design/original-user-observation-binding.md)·[봉인 증거](../../evidence/original-user-observation-binding-2026-10-19.json). 새 GPU intent에 관측 결속을 선언하고 같은 원래 journal의 `GPUProcess → GPUDriverProcess → 성공 Receipt`를 연결했다. capture-start/ready·사용자 원문을 SHA로 결속하고 이후 target 관측의 참조 누락/교체/미래 참조를 거절한다. 새 Start 현재성·단회 발행/경쟁·Unknown·비소모 callback을 검증하며 Known/Owned 정리/독립 legacy 진단은 새 사용자/source를 요구하지 않는다. 새 hook/map/권한/source/key/journal/회계기0·기존 중앙 경로 재사용이다.
+
+source1871 관련42파일 **1471수집/실행/통과·신규10 포함·실패/오류/skip0·경고18**,184×7/183의 terminal/JUnit/node ID/전후SHA·정적6/wheel328/78/3exit0이다. CPU 원문/record ID·40기본프로그램 동일·과거 LOCAL fixture journal1240 서명 재생/파일 동일·이전 원문142 보존·원문164/auditf0689e92/resultda736f19를 대조했다. 준비 보정/실패·예비2/8/2는 보존/가산0이다. **전체778파일23953은 수집만·최신 전수0**이다. 새 실제 pilot/GPU/source/S1/신규 kind archive/headACK/physical/정산 수용·지속 host/노드/RBAC/OS/driver/제품DB·DB35 변경0·보존 자료/Unknown/Credit/slot·자기 fixture 잔여0이며 검토/커밋/clean은 같은 root 기록을 따른다.
+
+**다음 P1-O3/R2-A 개발·시험:** 이 원래 참조를 기존 source/S1·archive/headACK·유실/재전송/keyless 복구에 전달하고 사용자 thread/FD/VMA·dup/fork/shared table/위임의 실제 수명과 결속한다. 누적 관측 domain 연관을 모든 이벤트 소유·전체 birth나 물리 반환으로 승격하지 않는다. 다른 constructor/MIG·exact580 완전 지원·독립 allocation/end/fence·지연 완료 뒤 실제 사용자GPU/LWS·기존 중앙 **비영 정산/지원 다중노드 → 동일 설치P2 → 고정P3/RC·최종 source 전수**로 끝낸다. 같은 승인/ALL3/OS 반복·Unknown 소급·선택 범위 확대0·**첫 배포판 미완료**다.
+
+## v0.778 이력 — P1-O3/R2-A 원래 GPU 사용자 init 결속, live source/FD·VMA 수명 잔여
 
 [계약·로컬 범위·다음](../../design/original-gpu-process-custody.md)·[봉인 증거](../../evidence/original-gpu-process-custody-2026-10-19.json). CPU의 기존 pidfd/cgroup·고정 Create 완료 구현을 GPU에 재사용했다. 원래 사용자 init의 PID/start/boot/승인 nonroot UID·GID/namespace/OCI cgroup을 같은 dispatch journal의 `GPUProcess`에 내구 기록하고 새 Start 전에 같은 신원·현재 권한을 재검사한다. 설치/중앙 AND·CAS/불변 이력·Known/Unknown 및 기존 Owned 정리를 유지한다. 새 source/key/table/journal/회계기0이며 중앙 usage/release·원장·Credit을 재사용한다.
 

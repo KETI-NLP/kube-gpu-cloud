@@ -1,4 +1,14 @@
-# v0.778 현재 — GPU 원래 Create 프로세스 결속·Start 재검사·관련1000고유사례수용
+# v0.779 현재 — 원래 사용자/관측 창 결속·새 Start 현재성·관련1471통과
+
+[계약·한계·다음](original-user-observation-binding.md)·[봉인 증거](../evidence/original-user-observation-binding-2026-10-19.json). P1-O3/R2-A에서 새 GPU Create intent에 prospective 관측 결속을 선언하고 `GPUProcess → GPUDriverProcess → 성공 Receipt`를 같은 원래 signed journal로 연결했다. 원래 capture-start/ready·사용자 원문을 SHA로 결속하며 이후 같은 target 관측의 참조 누락/교체/미래 참조를 거절한다. 새 Start는 같은 사용자 보유 신원·관측 actor/coverage/module·원래 핀을 재검사한다. 발행 유실/저장 누락은 Unknown을 유지하고 잘못된 callback은 시도를 소모하지 않는다. Known/Owned 정리와 독립 legacy 진단을 새 source 조건으로 막지 않는다. 새 hook/map/권한/source/key/journal/표/회계기0·기존 중앙 usage/release·원장·Credit 재사용이다.
+
+고정 source1871 **관련42파일1471수집/실행/통과·신규10 포함·실패/오류/skip0·경고18**·disjoint184×7/183 terminal/JUnit/node ID/전후SHA·정적6exit0·wheel328/78source/3exit0을 대조했다. CPU 원문/record ID·기본40프로그램 byte 동일·옛 LOCAL fixture journal1240의 서명 재생/파일 byte 동일·이전 원문142 보존이다. 원문164·auditf0689e92/resultda736f19·자기 시험/PG/helper 잔여0이다. 준비 fixture의 reader 순서/합성 OS 범위/미ACK/import/closure/format 오류를 보존하며 예비2/8/2 통과는 가산0이다. **전체778파일23953은 수집만·최신 전수 실행0**이다.
+
+이 참조는 사용자와 관측 domain의 연관이지 모든 누적 이벤트/FD의 사용자 소유·전체 birth/FD-VMA·물리 반환 권한이 아니다. 새 kind의 실제 source/archive/headACK 전달·live source/S1·실제 GPU/LWS 정산/다중노드·whole 설치 수용은 아직0이다. 새 pilot/클러스터·노드/RBAC/OS/driver/제품 설치/제품DB·DB35 변경0·SQL001..062/lock/원본11/동결45·Unknown180/source196/oldGap/Credit/slot 보존이다. 검토/커밋/main clean은 같은 root의 review/postcommit 기록을 따른다.
+
+**다음 개발·시험 P1-O3/R2-A:** 원래 사용자/관측 참조를 기존 source/S1·archive/headACK/유실·재전송·keyless 복구로 전달하고 사용자 thread/FD/VMA·dup/fork/shared table/위임의 실제 수명과 결속한다. 다른 constructor/MIG·exact580 완전 지원·독립 allocation/end/fence·지연 완료 뒤 실제 사용자GPU/LWS의 기존 중앙 **비영 정산/지원 다중노드 → 동일 설치P2 → 고정P3/RC·최종 안정 source 전수**다. 같은 승인/ALL3/OS 반복·진단 승격·Unknown 소급·새 source/project 우회·선택 기능0·**첫 배포판 미완료**다.
+
+# v0.778 이력 — GPU 원래 Create 프로세스 결속·Start 재검사·관련1000고유사례수용
 
 [계약·로컬 범위·다음](original-gpu-process-custody.md)·[봉인 증거](../evidence/original-gpu-process-custody-2026-10-19.json). P1-O3/R2-A에서 CPU의 기존 pidfd/cgroup·고정 Create 완료 구현을 GPU 사용자 실행에 재사용했다. 관측 worker가 아니라 원래 사용자 init의 PID/start/boot/승인 nonroot UID·GID/namespace/OCI cgroup을 같은 원래 dispatch journal의 `GPUProcess`에 기록하고 새 Start 전에 재검사한다. 설치 reader→프로세스 reader→중앙 권한 AND를 유지하며 Known/Unknown 복구·기존 Owned 정리는 새 사용자/source 채택 없이 가능하다. 새 source/key/table/journal/회계기0·기존 중앙 usage/release·원장·Credit 재사용이다.
 

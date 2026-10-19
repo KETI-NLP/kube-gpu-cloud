@@ -346,6 +346,19 @@ class OriginalNativeCurrentReader:
         validate_current(current, target, launch=False, now=self.clock())
         return current
 
+    def _observation_capture(self):
+        from gpu_platform_agent.runtime_gpu_allocation import OriginalGPUAllocationIssuer
+        from gpu_platform_agent.runtime_target_driver import OriginalTargetDriverLifecycle
+
+        self._check()
+        check(type(self.native.target) is RuntimeTarget)
+        issuer = self.authority.gpu_allocation_issuer
+        check(type(issuer) is OriginalGPUAllocationIssuer)
+        capture = issuer.driver_lifecycle
+        check(type(capture) is OriginalTargetDriverLifecycle)
+        check(capture.authority is self.authority and capture.node.handler.native is self.native)
+        return capture
+
     def _current(self, target, operation):
         self._check()
         check(target.sha256 == self.native.target.sha256)
@@ -371,9 +384,16 @@ class OriginalNativeCurrentReader:
             finally:
                 self.frame.active = False
             held.inspect()
+            bound = (
+                state["operations"].get("create", {}).get("process_observation_required") is True
+            )
+            if bound:
+                self._observation_capture().check_process(self)
             # State IO must not carry stale privileged source/fence/rights.
             final = self._base(target, operation)
             held.inspect()
+            if bound:
+                self._observation_capture().check_process(self)
             return final
         return current  # Before original first Create there is no process to adopt.
 
@@ -412,6 +432,8 @@ class OriginalNativeCurrentReader:
         raw = captured[0].record()
         journal.append(kind, dispatch.process_record_id(journal.binding, raw), raw)
         check(journal.state().get(key) == raw)
+        if entry.get("process_observation_required") is True:
+            self._observation_capture().bind_process(self)
 
     def close(self):
         if self.custody is not None:
