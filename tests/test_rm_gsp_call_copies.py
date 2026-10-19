@@ -113,6 +113,8 @@ class VM(NativeVM):
                 regs[dst] = imm & mask
             elif op == 0x07:
                 regs[dst] = (regs[dst] + imm) & mask
+            elif op == 0x27:
+                regs[dst] = (regs[dst] * imm) & mask
             elif op == 0x57:
                 regs[dst] &= imm & mask
             elif op == 0x47:
@@ -143,7 +145,7 @@ class VM(NativeVM):
                 else:
                     assert imm == 0
                     self.put(addr, previous + regs[src])
-            elif op in (0x05, 0x15, 0x55, 0x5D, 0x35, 0x1D, 0xAD, 0x25):
+            elif op in (0x05, 0x15, 0x55, 0x5D, 0x35, 0x1D, 0xAD, 0x25, 0x3D):
                 jump = (
                     op == 0x05
                     or op == 0x15
@@ -160,6 +162,8 @@ class VM(NativeVM):
                     and regs[dst] < regs[src]
                     or op == 0x25
                     and regs[dst] > imm
+                    or op == 0x3D
+                    and regs[dst] >= regs[src]
                 )
                 if jump:
                     pc += off

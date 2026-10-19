@@ -31,7 +31,16 @@ PARENT_UNCLASSIFIED, NATIVE_UNMATCHED = 1, 2
 
 
 def instructions(
-    master_fd, native_fd, active_fd, state_fd, records_fd, scope, targets, *, queue_maps=None
+    master_fd,
+    native_fd,
+    active_fd,
+    state_fd,
+    records_fd,
+    scope,
+    targets,
+    *,
+    queue_maps=None,
+    incarnation_maps=None,
 ):
     check(type(scope) is windows.Scope)
     fds = (master_fd, native_fd, active_fd, state_fd, records_fd)
@@ -42,6 +51,14 @@ def instructions(
         check(type(queue_maps) is tuple and len(queue_maps) == 2)
         check(all(type(fd) is int and 0 <= fd < 2**31 for fd in queue_maps))
         check(len(set((*fds, *queue_maps))) == 7)
+    if incarnation_maps is not None:
+        check(
+            queue_maps is not None
+            and type(incarnation_maps) is tuple
+            and len(incarnation_maps) == 2
+        )
+        check(all(type(fd) is int and 0 <= fd < 2**31 for fd in incarnation_maps))
+        check(len(set((*fds, *queue_maps, *incarnation_maps))) == 9)
     p = _CopyProgram()
     e, b = p.emit, p.branch
     e(0xBF, dst=6, src=1)
@@ -138,11 +155,14 @@ def instructions(
     e(0x79, dst=1, src=10, off=-32)
     p.constant(2, targets[1] + POLL_RETURN)
     b(0x5D, "other-parent", dst=1, src=2)
-    p.read(-32, 8, 8, 24)  # helper-saved caller x20 == expectedFunc
-    e(0x61, dst=1, src=10, off=-32)
-    e(0x63, dst=9, src=1, off=40)
-    e(0x61, dst=1, src=6, off=24 * 8)  # preserved expectedSequence
-    e(0x63, dst=9, src=1, off=44)
+    if incarnation_maps is None:
+        p.read(-32, 8, 8, 24)  # helper-saved caller x20 == expectedFunc
+        e(0x61, dst=1, src=10, off=-32)
+        e(0x63, dst=9, src=1, off=40)
+        e(0x61, dst=1, src=6, off=24 * 8)  # preserved expectedSequence
+        e(0x63, dst=9, src=1, off=44)
+    else:
+        e(0x7B, dst=10, src=8, off=-96)  # fixed helper FP, private scratch only
     e(0x62, dst=9, off=48, imm=1)
     if queue_maps is not None:
         # Exact public R580 compiler ABI: live x22 is 40 here, NOT pRpc.
@@ -178,6 +198,27 @@ def instructions(
         e(0x79, dst=1, src=10, off=-56)
         e(0xDB, dst=8, src=1, imm=0xF1)
         b(0x55, "error", dst=0, imm=0)
+        if incarnation_maps is not None:
+            from gpu_platform_agent.gsp_queue_incarnation_program import stamp
+
+            stamp(p, incarnation_maps, -56, -60, 0, 8, -72)
+            # Bracket the expected-response metadata with the SAME life word.
+            # A concurrent retirement/rebirth must not assign the new token
+            # to metadata sampled in the old incarnation.
+            e(0x79, dst=8, src=10, off=-96)
+            p.read(-32, 8, 8, 24)
+            e(0x61, dst=1, src=10, off=-32)
+            e(0x63, dst=9, src=1, off=40)
+            e(0x61, dst=1, src=6, off=24 * 8)
+            e(0x63, dst=9, src=1, off=44)
+            e(0x79, dst=1, src=10, off=-56)
+            e(0x07, dst=1, imm=-1)
+            e(0x63, dst=10, src=1, off=-72)
+            lookup(incarnation_maps[0], -72)
+            b(0x15, "error", dst=0, imm=0)
+            e(0x79, dst=1, src=0)
+            e(0x79, dst=2, src=10, off=-80)
+            b(0x5D, "error", dst=1, src=2)
     b(0x05, "parent-ready")
     p.label("other-parent")
     e(0x61, dst=1, src=9, off=52)

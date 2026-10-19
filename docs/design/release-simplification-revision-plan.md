@@ -1,6 +1,14 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
-## v0.769 현재 — 같은 승인에서 전역 전이의 원문 보존·Gap 연결
+## v0.770 현재 — 같은 hook·권한으로 관측 storage birth와 실행/S1 결속
+
+[구현·실제/로컬 구분·다음](gsp-observed-storage-incarnations.md)·[봉인 근거](../evidence/gsp-observed-storage-incarnations-2026-10-19.json). 같은7hook/기존 권한에서 private MQI key·관측 초기화/정리 entry와 copy/receipt를 CAS/불변 원문으로 연결했다. 기존 S1·현재 lease/CAS·Raw COMMIT 후 decode·archive/headACK·유실/keyless 복구·중앙 회계를 재사용한다. 새 observer 권한/설치/OS 승인을 반복하지 않았고 기존 mode/bytecode/서명·한도·보존 자료를 유지한다.
+
+고정 source1832 관련52파일 **1011수집/실행/통과·신규112 포함**, 실패/오류/skip0·warning17·전체23569는 수집만이다. 초기40/비고정trial50/중간67 가산0·trial 중 receipt bracket 보완 명시·offline wheel314/75source 및 원문90464byte의23조각/28batch·두 새 interpreter 재생을 대조했다. 같은 승인 Spark 단일15/36/18·두 thread8/24/12·7link/miss0·FD39/복원을 확인했지만 실제 storage birth0·incarnation54/36미해결이며 qualified 해석은 None이다. 로컬 양성 storage birth를 실제 큐 생성·물리/정산 권위로 승격하지 않는다.
+
+다음은 실제 큐 생성 이전의 원래 source/S1 연속성·성공 protocol 초기화·간접 allocator/reset/비동기/공유/위임/지연·exact580 완전 지원과 독립 allocation/end/fence/FD-VMA다. 이어 같은 사용자 GPU/LWS의 중앙 **비영 정산/지원 다중노드 → 동일 설치P2 → 고정P3/RC·최종 안정 소스 전수**로 끝낸다. 같은 승인/OS/ALL3 반복·partial 합집합/진단 승격·Unknown/oldGap 소급·새source/project 우회·선택 기능 확장0·첫 배포판 미완료다.
+
+## v0.769 이력 — 같은 승인에서 전역 전이의 원문 보존·Gap 연결
 
 [구현·실제 증거·다음](gsp-queue-transition-window.md)·[봉인 근거](../evidence/gsp-queue-transition-window-2026-10-19.json). OS entry2hook·집계 ARRAY32byte로 선택한 큐 전이가 다른 cgroup에서 일어나도 Raw를 보존하고 Gap으로 닫는다. 다른 worker의 PID·데이터 포인터·payload는 수집하지 않으며 기존5hook/6frame/서명/한도·원래 S1·전달·중앙 회계를 보존한다. 실제7hook/FD35·단일18/두 thread12건/overlap5·정리 오류0·같은 안정 소스 관련899수집/실행/통과를 한 증분으로 검증했다. 신규76은 그899에 포함하며 전체23457은 수집만이다. 신규 raw80224byte·20조각/25batch·offline wheel 검증도 재사용 경로다.
 

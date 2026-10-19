@@ -11,12 +11,14 @@ from uuid import uuid4
 from gpu_platform_evidence import runtime_gsp_diagnostic as contract
 
 from gpu_platform_agent import gsp_queue_custody as queues
+from gpu_platform_agent import gsp_queue_incarnation as incarnation
 from gpu_platform_agent import gsp_queue_window as queue_window
 from gpu_platform_agent import gsp_receipt_queue as receipt_queue
 from gpu_platform_agent import gsp_reply_recognition as recognition
 from gpu_platform_agent import rm_dispatch_lineage as lineage
 from gpu_platform_agent import rm_gsp_call_decode as joint
 from gpu_platform_agent import rm_gsp_rpc_lifetimes as rpc_lifetimes
+from gpu_platform_agent.gsp_queue_incarnation_trace import _IncarnationTrace
 from gpu_platform_agent.gsp_queue_trace import _QueueTrace
 from gpu_platform_agent.gsp_queue_window_trace import _QueueWindowTrace
 from gpu_platform_agent.gsp_receipt_queue_trace import _ReceiptQueueTrace
@@ -35,6 +37,7 @@ RECOGNITION_PROFILE = "runtime-original-rm-gsp-recognized-copies/v1"
 QUEUE_PROFILE = "runtime-original-rm-gsp-queue-custody/v1"
 RECEIPT_QUEUE_PROFILE = "runtime-original-rm-gsp-receipt-queue/v1"
 QUEUE_WINDOW_PROFILE = "runtime-original-rm-gsp-queue-window/v1"
+QUEUE_INCARNATION_PROFILE = "runtime-original-rm-gsp-queue-incarnation/v1"
 PROFILES = {
     PROFILE: contract.HISTORY_MODE,
     JOINT_PROFILE: contract.JOINT_MODE,
@@ -42,6 +45,7 @@ PROFILES = {
     QUEUE_PROFILE: contract.QUEUE_MODE,
     RECEIPT_QUEUE_PROFILE: contract.RECEIPT_QUEUE_MODE,
     QUEUE_WINDOW_PROFILE: contract.QUEUE_WINDOW_MODE,
+    QUEUE_INCARNATION_PROFILE: contract.QUEUE_INCARNATION_MODE,
 }
 
 
@@ -57,6 +61,7 @@ class OriginalRMHistoryCapture(OriginalGSPOriginCapture):
         self.last_rpc_lifetimes = None  # Pure replay only; no extra journal or grants.
         self.last_recognition = None  # Same Raw/current; never persisted shadow authority.
         self.last_queues = None
+        self.last_incarnation = None
         super().__init__(capture)
 
     def __repr__(self):
@@ -73,6 +78,8 @@ class OriginalRMHistoryCapture(OriginalGSPOriginCapture):
         return self.recorder.dispatch_scope(mode=self.MODE)
 
     def _trace_factory(self):
+        if self.MODE == contract.QUEUE_INCARNATION_MODE:
+            return _IncarnationTrace
         if self.MODE == contract.QUEUE_WINDOW_MODE:
             return _QueueWindowTrace
         if self.MODE == contract.RECEIPT_QUEUE_MODE:
@@ -155,7 +162,16 @@ class OriginalRMHistoryCapture(OriginalGSPOriginCapture):
                     frames=tuple(bytes.fromhex(frame) for frame in value["frames"]),
                     status=value["status"],
                 )
-                if self.MODE in {
+                if self.MODE == contract.QUEUE_INCARNATION_MODE:
+                    observed = incarnation.decode(
+                        projection, self.scope, current=self._dispatch_scope
+                    )
+                    self.last_incarnation = observed
+                    self.last_queues = observed.queues
+                    self.last_recognition = observed.queues.recognition
+                    self.last_diagnostic = observed.queues.recognition.native
+                    self.last_rpc_lifetimes = observed.queues.lifetimes
+                elif self.MODE in {
                     contract.QUEUE_MODE,
                     contract.RECEIPT_QUEUE_MODE,
                     contract.QUEUE_WINDOW_MODE,

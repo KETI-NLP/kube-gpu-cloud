@@ -1,6 +1,16 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
-## v0.769 현재 — global 큐 전이 무효화와 원래 Raw-before-Gap·관련899통과
+## v0.770 현재 — 관측 storage incarnation의 실행/S1/내구 경로 연결
+
+[계약·실제 근거·잔여](../../design/gsp-observed-storage-incarnations.md)·[봉인 증거](../../evidence/gsp-observed-storage-incarnations-2026-10-19.json). 같은7hook에서 MQI key와 관측한 초기화/정리 entry를 append-only event·단일 state CAS·copy/receipt immutable tag로 결속했다. 주소·RPC 번호 재사용을 birth 이벤트로 구분하고, 생성 이전 큐는 Unknown·불가능 전이/경쟁/부분 발행은 Gap이다. retired/dead는 free entry 표지이며 free 성공이나 물리 종료가 아니다. 원래 actor/S1·Raw-before-decode·현재 lease/CAS·기존23조각/28batch 전달·API/archive/headACK·keyless 복구·중앙 회계를 재사용한다. 기존 mode/bytecode/서명/상한 보존·새 source/key/table/journal/회계기0이다.
+
+source1832의 관련52파일 **1011수집/실행/통과·신규112 포함·실패/오류/skip0**, 겹치지 않는253/253/253/252·warning17·정적8/관련8명령exit0·audit8583510d/resultb616af4f/raw181이다. 전체756파일23569는 수집만이다. 초기40·비고정trial50·중간67은 가산0이며 trial 중 receipt bracket 보완을 보존했다. offline wheel agent314/evidence75source·실제 원문의 로컬 TEST 재생/새 interpreter2회도 byte 동일이다.
+
+같은 승인 Spark 읽기18+actual각22명령exit0·단일15/36/18·두 thread8/24/12/overlap5·관측FD39·각7link/miss0·자기Root/FD복원이다. 실제 storage event0·미해결 incarnation54/36·qualified None이므로 **실제 생성/reset 양성이나 원래 source/S1·GPU/정산 수용은 아니다**. 새 권한/RBAC/OS/driver/설치/제품DB/보존35DB/Unknown/Credit/slot 변경0·SQL001..062/lock/원본11/동결45/옛 서명·22prefix 보존이다. 최종 staged 검토·커밋·main/clean은 같은 root 기록을 따른다.
+
+다음 필수 **P1-O3/R2**는 실제 큐 생성 이전 원래 source/S1·성공 protocol 초기화·간접 allocator/reset/비동기/공유/위임/지연·exact580 명시적 완전 지원·독립 allocation/end/fence/FD-VMA다. 이어 같은 사용자 GPU/LWS·기존 중앙 **비영 정산/지원 다중노드 → 동일 설치P2 → 고정P3/RC·최종 안정 소스 전수**다. 같은 승인/OS/ALL3 반복·partial 합집합·진단 승격·Unknown180/source196/oldGap 소급·새source/project 우회·선택 기능0·첫 배포판 미완료다.
+
+## v0.769 이력 — global 큐 전이 무효화와 원래 Raw-before-Gap·관련899통과
 
 [현재 구현·검증·잔여](../../design/gsp-queue-transition-window.md)·[봉인 근거](../../evidence/gsp-queue-transition-window-2026-10-19.json). 다른 cgroup의 큐 초기화/실패 정리/최종 정리7개 LR을 OS2hook에서 집계하며 원래 master sticky error→Raw COMMIT→Gap/소유 cleanup을 연결했다. 새7-frame/7-link closed profile만 추가하며 기존 mode·한도·서명·현재 lease/CAS·원래 S1·기존 전달/복구/중앙 회계를 보존한다. 실제 같은 Spark 단일15/36/18·두 thread8/24/12/overlap5쌍·전이0·7link/miss0·FD복원·읽기18+actual각22명령exit0다. 실제 reset 양성/생성 세대·여러 큐·다중노드·whole 설치/원래 source live 수용은 아니다.
 

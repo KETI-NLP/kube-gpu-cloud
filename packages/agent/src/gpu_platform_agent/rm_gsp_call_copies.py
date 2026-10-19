@@ -29,7 +29,17 @@ PREFIX_BYTES = (80, 96, 112)
 
 
 def instructions(
-    state_fd, native_fd, active_fd, copies_fd, pending_fd, scope, targets, kind, *, queue_maps=None
+    state_fd,
+    native_fd,
+    active_fd,
+    copies_fd,
+    pending_fd,
+    scope,
+    targets,
+    kind,
+    *,
+    queue_maps=None,
+    incarnation_maps=None,
 ):
     check(type(scope) is completion.Scope and kind in {"copy-entry", "copy-return"})
     check(
@@ -44,6 +54,14 @@ def instructions(
         all_fds = (state_fd, native_fd, active_fd, copies_fd, pending_fd, *queue_maps)
         check(len(set(all_fds)) == 8)
         check(all(type(fd) is int and 0 <= fd < 2**31 for fd in all_fds))
+    if incarnation_maps is not None:
+        check(
+            queue_maps is not None
+            and type(incarnation_maps) is tuple
+            and len(incarnation_maps) == 2
+        )
+        check(all(type(fd) is int and 0 <= fd < 2**31 for fd in incarnation_maps))
+        check(len(set((*all_fds, *incarnation_maps))) == 10)
     check(type(targets) is tuple and len(targets) == 2 and len(set(targets)) == 2)
     check(
         all(
@@ -144,6 +162,10 @@ def instructions(
         b(0x55, "error", dst=1, imm=0)
         if queue_maps is not None:
             _queue_stamp(p, queue_maps)
+        if incarnation_maps is not None:
+            from gpu_platform_agent.gsp_queue_incarnation_program import stamp
+
+            stamp(p, incarnation_maps, -248, -4, 0, 16, -272)
         for at in range(-128, -16, 8):
             e(0x7A, dst=10, off=at, imm=0)
         e(0x7A, dst=10, off=-184, imm=0)  # prefix bytes, no unbounded reads
@@ -314,6 +336,15 @@ def instructions(
         e(0xB7, dst=1, imm=1)
         e(0xDB, dst=7, src=1, off=48, imm=0x40)
         p.label("no-copy-errors")
+        if incarnation_maps is not None:
+            assert queue_maps is not None
+            from gpu_platform_agent.gsp_queue_incarnation_program import stamp
+
+            lookup(queue_maps[2], -4)
+            b(0x15, "error", dst=0, imm=0)
+            e(0x79, dst=1, src=0)
+            e(0x7B, dst=10, src=1, off=-248)
+            stamp(p, incarnation_maps, -248, -4, 8, 24, -272)
         e(0xB7, dst=1, imm=1)
         e(0xDB, dst=7, src=1, off=40, imm=1)
         e(0x07, dst=1, imm=1)
@@ -369,6 +400,26 @@ def _queue_stamp(p, maps):
     p.label("queue-tx")
     e(0x79, dst=1, src=6, off=20 * 8)
     p.label("queue-selected")
+    _queue_identity(p, counter, identities)
+    p.map(records)
+    p.address(2, -4)
+    e(0x85, imm=1)
+    b(0x15, "error", dst=0, imm=0)
+    e(0xB7, dst=1, imm=0)
+    e(0x79, dst=2, src=10, off=-248)
+    e(0xBF, dst=8, src=0)
+    e(0xBF, dst=0, src=1)
+    e(0xDB, dst=8, src=2, imm=0xF1)
+    b(0x55, "error", dst=0, imm=0)
+
+
+def _queue_identity(p, counter, identities):
+    """Resolve private MQI in r1; retain only bounded ID at stack -248.
+
+    Same NOEXIST winner protocol for copy and lifecycle callbacks. No pointer
+    dereference, address export, eviction or generation inference.
+    """
+    e, b = p.emit, p.branch
     p.constant(2, 2**32)
     b(0xAD, "error", dst=1, src=2)
     e(0x7B, dst=10, src=1, off=-240)
@@ -408,16 +459,6 @@ def _queue_stamp(p, maps):
     b(0x15, "error", dst=1, imm=0)
     b(0x25, "error", dst=1, imm=LIMIT)
     e(0x7B, dst=10, src=1, off=-248)
-    p.map(records)
-    p.address(2, -4)
-    e(0x85, imm=1)
-    b(0x15, "error", dst=0, imm=0)
-    e(0xB7, dst=1, imm=0)
-    e(0x79, dst=2, src=10, off=-248)
-    e(0xBF, dst=8, src=0)
-    e(0xBF, dst=0, src=1)
-    e(0xDB, dst=8, src=2, imm=0xF1)
-    b(0x55, "error", dst=0, imm=0)
 
 
 def project(scope, before, native, copies, after):

@@ -1,4 +1,16 @@
-# v0.769 현재 — 큐 전이 전역 무효화 가드·실제7hook/FD복원·관련899통과
+# v0.770 현재 — 관측 저장 영역 세대·실행별 결속/S1·관련1011통과
+
+[계약·실제/로컬 구분·다음](gsp-observed-storage-incarnations.md)·[봉인 증거](../evidence/gsp-observed-storage-incarnations-2026-10-19.json). 같은7hook에서 고정 MQI 레지스터를 사적인 key로만 읽고 관측한 collection/shared/workarea 초기화·정리 entry를 CAS/불변 원문으로 연결했다. 같은 주소·RPC 번호 재사용도 birth 이벤트가 다르면 별도 저장 영역 세대다. copy entry/return과 receipt 메타데이터의 전이 경쟁을 검사하며 생성 이전 큐는 Unknown이다. 원래 actor/S1·Raw COMMIT 후 decode·현재 lease/CAS·기존 archive/headACK/재전송·keyless 복구·중앙 회계를 재사용한다. 기존 mode/서명/bytecode/상한은 보존한다.
+
+같은 승인 Spark의 읽기18+actual각22명령exit0·단일 native15/copy36/receipt18·두 thread8/24/12/overlap5쌍·각7link/miss0·관측FD39/native3/4·자기Root3/2단회Free·FD복원을 확인했다. map12→16/value108944byte·MQI 역참조/주소 출력·추가 PID/kernel memory 읽기0·최신22component private-memory 실행이다. 실제 storage event0이며 **54/36개 incarnation 결속은 미해결·qualified 해석 None**이다. 실제 큐 생성/reset 양성·다중노드·whole 설치/원래 제품 source/S1 live·GPU 반환/fence·정산 수용이 아니다. 생성/재사용/RPC 번호 재시작·양성 S1·실패/경쟁은 CPU/로컬 TEST 근거다.
+
+같은 고정 source1832의 **관련52파일1011수집/실행/통과·신규112 포함·실패/오류/skip0·warning17(8+2+3+4)**다.253/253/253/252 terminal/JUnit/nodeid·전후SHA·정적8/관련8명령exit0·audit8583510d/resultb616af4f/raw181을 대조했다. 초기40/비고정trial50/중간67은 중복 가산0이며 trial 중 receipt bracket 보완을 명시 보존했다. **전체756파일23569건은 수집만·최신 전수 실행0**이다.
+
+실제 원문90464byte의 로컬 TEST 재생23조각/28batch·새 interpreter2회·agent314/evidence75source offline wheel byte/import3exit0도 대조했다. SQL001..062/uv.lock/원본11/동결45/역사적 서명과 기존22prefix·보존DB35/Unknown/Credit/slot을 보존하며 새 host권한/RBAC/OS/driver/설치/제품DB 변경0이다. staged 검토·커밋·main fast-forward·clean 기록은 같은 증거 root의 `review-result.json`/`postcommit.json`에 남긴다.
+
+다음 **P1-O3/R2**는 실제 큐 생성 이전의 원래 source/S1 연속성·성공 protocol 초기화·간접 allocator/reset·비동기/공유/위임/지연·exact580 명시적 완전 지원·독립 allocation/end/fence/FD-VMA다. 이어 같은 사용자GPU/LWS의 기존 중앙 **비영 정산/지원 다중노드 → 동일 설치P2 → 고정P3/RC·최종 안정 소스 전체 회귀**로 닫는다. 같은 승인/완료OS/ALL3 반복·partial 합집합/진단 승격·Unknown180/source196/oldGap 소급·새source/project 우회·선택 기능0·**첫 배포판 미완료**다.
+
+# v0.769 이력 — 큐 전이 전역 무효화 가드·실제7hook/FD복원·관련899통과
 
 [계약·실제 범위·미완료·다음](gsp-queue-transition-window.md)·[봉인 증거](../evidence/gsp-queue-transition-window-2026-10-19.json). 공개 ELF의 큐 초기화/실패 정리/최종 정리7개 호출 지점을 LR만으로 집계하는 OS entry2개를 추가했다. 다른 cgroup 전이도 기존 master sticky Gap으로 닫으며 PID·데이터 포인터·payload·사용자 메모리를 추가로 읽지 않는다. 새로운 closed7-frame/7-link profile을 원래 actor/S1·Raw COMMIT 후 decode·현재 lease/CAS·기존20조각/25batch·유실/keyless 복구와 연결했다. 기존 mode/서명/한도·중앙 회계는 유지한다.
 
