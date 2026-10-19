@@ -9,7 +9,6 @@ whitelist, allocation, driver-context absence or physical-return witness.
 
 import hashlib
 import os
-import stat
 from dataclasses import asdict
 
 from gpu_platform_evidence import digest
@@ -26,7 +25,7 @@ from gpu_platform_agent.runtime_creator_lease import (
 from gpu_platform_agent.runtime_cri_peer import KernelProcessHandle
 from gpu_platform_agent.runtime_gpu_fd_policy import inspect as inspect_fd_policy
 from gpu_platform_agent.runtime_gpu_infrastructure import original_infrastructure
-from gpu_platform_agent.runtime_gpu_mappings import device_mappings
+from gpu_platform_agent.runtime_gpu_mappings import device_descriptors, device_mappings
 from gpu_platform_agent.runtime_gpu_slice import managed_parent
 from gpu_platform_agent.runtime_sandbox_kernel import CgroupHandle
 from gpu_platform_agent.scoped_runc import file_bytes, opened
@@ -211,27 +210,17 @@ class OriginalGPUKernelCustody:
                         and raw_group.endswith(b"\n")
                     )
                     group = raw_group[3:-1].decode("ascii")
-                    for name in os.listdir(base + "/fd"):
-                        check(name.isdecimal())
-                        examined += 1
-                        check(examined <= 1048576)
-                        try:
-                            info = os.stat(base + "/fd/" + name)
-                        except FileNotFoundError:
-                            continue
-                        if (
-                            not stat.S_ISCHR(info.st_mode)
-                            or os.major(info.st_rdev) not in protected
-                        ):
-                            continue
+                    held, count = device_descriptors(
+                        pid, tid, protected, remaining=1048576 - examined
+                    )
+                    examined += count
+                    for _name, _device, _inode, major, minor in held:
                         check(
                             pid in trusted
                             or owned_group is not None
                             and (group == owned_group or group.startswith(owned_group + "/"))
                             or infrastructure is not None
-                            and infrastructure.permits_FD(
-                                pid, tid, group, os.major(info.st_rdev), os.minor(info.st_rdev)
-                            )
+                            and infrastructure.permits_FD(pid, tid, group, major, minor)
                         )
                     mapped, count = device_mappings(
                         pid, tid, protected, remaining=1048576 - mappings

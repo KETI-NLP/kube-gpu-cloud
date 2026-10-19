@@ -3,12 +3,14 @@
 import hashlib
 import os
 import stat
+from contextlib import contextmanager
 from copy import deepcopy
 from types import SimpleNamespace
 from uuid import uuid4
 
 import pytest
 from gpu_platform_agent import runtime_gpu_kernel_custody as custody_mod
+from gpu_platform_agent import runtime_gpu_mappings
 from gpu_platform_agent.cgroup_device_boundary import DeviceBoundaryPolicy
 from gpu_platform_agent.cgroup_devices import BpfDeviceKernel, DevicePolicyError, ProgramPin
 from gpu_platform_agent.runtime_gpu_fd_policy import DENIED, fd_export_policy, inspect
@@ -98,14 +100,16 @@ def census(monkeypatch):
         if path == f"/proc/{data['pid']}/task/{data['pid']}/fd":
             if data["error"] is not None:
                 raise data["error"]
-            return ["4"]
+            return [] if data["closed"] else ["4"]
         return listdir(path)
 
     def info(path, *args, **kwargs):
         if path == f"/proc/{data['pid']}/task/{data['pid']}/fd/4":
             if data["closed"]:
                 raise FileNotFoundError()
-            return SimpleNamespace(st_mode=data["mode"], st_rdev=os.makedev(data["major"], 255))
+            return SimpleNamespace(
+                st_mode=data["mode"], st_rdev=os.makedev(data["major"], 255), st_dev=1, st_ino=2
+            )
         return os_stat(path, *args, **kwargs)
 
     def raw(path, *args, **kwargs):
@@ -120,6 +124,12 @@ def census(monkeypatch):
     monkeypatch.setattr(custody_mod.os, "listdir", ls)
     monkeypatch.setattr(custody_mod.os, "stat", info)
     monkeypatch.setattr(custody_mod, "bounded_read", raw)
+
+    @contextmanager
+    def descriptors(path):
+        yield iter(SimpleNamespace(name=n) for n in ls(path))
+
+    monkeypatch.setattr(runtime_gpu_mappings, "_descriptor_entries", descriptors)
     return custody, data
 
 
@@ -165,11 +175,11 @@ def test_gpu_pid_reuse_not_a_current_positive(census):
 def test_unreadable_process_not_absence_or_current(census, error):
     custody, data = census
     data["error"] = error
-    with pytest.raises(type(error)):
+    with pytest.raises(runtime_gpu_mappings.GPUDeviceMappingsError):
         custody._foreign_fds({195}, None)
 
 
-def test_closed_fd_is_no_return_or_settlement_result(census):
+def test_fd_closed_before_listing_is_no_return_or_settlement_result(census):
     custody, data = census
     data["closed"] = True
     assert custody._foreign_fds({195}, None) is None

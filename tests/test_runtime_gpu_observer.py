@@ -89,6 +89,8 @@ def idle(monkeypatch):
         return SimpleNamespace(
             st_mode=stat.S_IFCHR if protected else stat.S_IFREG,
             st_rdev=os.makedev(195, 255) if protected else 0,
+            st_dev=1,
+            st_ino=2,
         )
 
     def read(path):

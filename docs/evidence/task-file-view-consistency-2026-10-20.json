@@ -1,0 +1,81 @@
+{
+  "version": "v0.781",
+  "schema": 62,
+  "date": "2026-10-20",
+  "base": "2af707dbb731b7299cd7e32398e65735f562835d",
+  "ticket": "P1-O3/R2-A",
+  "private_root": "/tmp/gp781-fd-vma.v2MBILMu",
+  "source_files": 1874,
+  "contract": {
+    "existing_admission_End_observer_idle_paths_reused": true,
+    "two_task_FD_metadata_sweeps_same_names_and_backing": true,
+    "scandir_descriptor_held_during_resolution_including_SELF": true,
+    "listed_FD_stat_loss_not_suppressed_as_task_exit": true,
+    "same_VMA_address_changed_backing_metadata_rejected": true,
+    "old_task_FD_VMA_bounds_preserved": true,
+    "logical_entry_counts_not_double_sweep_syscall_counts": true,
+    "additional_transient_task_snapshot_memory_and_metadata_IO": true,
+    "original_namespace_creator_claim_root_member_anchor_current_CAS_rechecks": true,
+    "new_source_key_journal_table_accountant_hooks_maps_or_host_permissions": false,
+    "metadata_inode_rdev_is_open_file_description_birth_or_full_history": false,
+    "empty_FD_view_is_absent_queued_SCM_reference_or_physical_return": false,
+    "new_retry_loop_timeout_release_or_Unknown_backfill": false
+  },
+  "related_files": 18,
+  "related_collected": 736,
+  "related_executed": 736,
+  "related_passed": 736,
+  "related_failed": 0,
+  "related_errors": 0,
+  "related_skipped": 0,
+  "new_cases_included": 38,
+  "new_actual_LOCAL_OS_cases_included": 6,
+  "parts": [92,92,92,92,92,92,92,92],
+  "warnings": 18,
+  "static_commands_exit0": 6,
+  "whole": {"files": 780, "collected": 24026, "executed": 0},
+  "wheel": {"build_and_import_commands_exit0": 5, "source_counts": {"agent": 328, "evidence": 79, "server": 343}, "all_frozen_source_bytes_equal": true, "changed_FD_view_modules_wheel_only_imported": true},
+  "compatibility": {"CPU_snapshot_canonical_bytes_equal": true, "CPU_record_id_equal": true, "old_default_programs_byte_identical": 40},
+  "preparation": {
+    "preliminary_related_passed_not_added": 214,
+    "preliminary_actual_local_passed_not_added": 7,
+    "initial_mypy_diagnostic": "Nested metadata dictionary needed a type annotation; corrected before frozen-source regression. Diagnostic was in tool terminal, not a claimed private raw log.",
+    "fixture_change": "closed means absent before FD listing; listed-then-missing FD has explicit new rejection tests. Metadata ports include dev/inode and a scoped TEST scandir adapter, not actual GPU positives.",
+    "source_not_changed_during_final_regression": true,
+    "active_tests_interrupted_or_restarted": false,
+    "existing_offline_Go_cache_no_dependency_fetch": true
+  },
+  "actual_scope": "Actual LOCAL own child/thread /dev/null and /dev/zero metadata, dup, fork inheritance, same-slot replacement/close between two reads, queued SCM_RIGHTS send/close/receive and compiled CLONE_FILES/non-CLONE_FILES nonleader tables. Existing local mmap/unlinked/nonleader path tests are not actual GPU mapping acceptance. GPU/rdev195, root/OS/current, full-host census and VMA replacement positives use explicit TEST ports. Existing API/new /tmp PostgreSQL/archive regressions are local only.",
+  "actual_findings": {
+    "fork_inherited_reference_remains_after_parent_FD_close": true,
+    "same_TGID_can_have_thread_private_FD_tables": true,
+    "same_FD_number_different_device_between_reads_rejected": true,
+    "queued_SCM_reference_survives_empty_sender_FD_view": true,
+    "physical_authority_or_complete_FD_lifetime_established": false
+  },
+  "actual_cluster_product_DB_or_DB35_IO": 0,
+  "preservation": {
+    "SQL001_062_lock_original11_frozen45": true,
+    "old_raw_refs_unchanged": 120,
+    "physical_ALL_FD_export_policy_and_accounting_guards_unchanged": true,
+    "Unknown180_source196_oldGap_Credit_slot_changed": false,
+    "own_live_test_PG_or_helper_PIDs": [],
+    "persistent_host_node_RBAC_OS_driver_installation_changes": 0
+  },
+  "audit": {
+    "script": "/tmp/gp781-fd-vma.v2MBILMu/audit.py",
+    "script_sha256": "d326d4b0746d52064d207e17535581a0040b33b1176382ab2aba8530be797084",
+    "result": "/tmp/gp781-fd-vma.v2MBILMu/audit-result.json",
+    "result_sha256": "94e9e3c026d70d94fe5ab4db640c3bb8df4f2592aad858603a9d5783a193454e",
+    "raw_refs": 131
+  },
+  "acceptance": {
+    "actual_original_user_process_capture_live_source_S1": false,
+    "complete_process_open_file_description_birth_FD_VMA_delegation": false,
+    "independent_allocation_end_fence_physical_backend": false,
+    "actual_user_GPU_LWS_nonzero_settlement_multinode": false,
+    "same_installation_P2_P3_RC": false,
+    "first_release_complete": false
+  },
+  "next": "P1-O3/R2-A: original user process/open-file-description birth and dup/fork/shared-table/in-flight SCM/delegation event lineage tied to original native/typed generations/source/S1 under the unchanged supported FD-export profile; retain full inventory and independent physical requirements and accept original live source, then actual nonzero central settlement/multinode -> same-install P2 -> fixed P3/RC/final-source whole regression."
+}

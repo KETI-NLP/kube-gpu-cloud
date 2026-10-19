@@ -26,6 +26,51 @@ def check(value):
         raise GPUDeviceMappingsError()
 
 
+def _descriptor_entries(path):
+    return os.scandir(path)
+
+
+def _file_identity(info):
+    return info.st_dev, info.st_ino, info.st_mode, info.st_rdev
+
+
+def device_descriptors(pid, tid, protected, *, remaining):
+    """Two bounded metadata reads of ONE task's FD table, not file lifetimes.
+
+    Resolve entries while scandir's own descriptor is still held, including
+    SELF. Never suppress an unresolved FD as an exit. Matching inode/rdev is
+    NOT open-file-description identity, alias birth, or absence of queued SCM
+    references. Original process/cgroup/current brackets remain mandatory.
+    """
+    try:
+        check(all(type(v) is int and 0 < v < 2**31 for v in (pid, tid)))
+        check(type(protected) is set and protected)
+        check(all(type(v) is int and 0 < v < 2**32 for v in protected))
+        check(type(remaining) is int and 0 <= remaining <= 1048576)
+        base = f"/proc/{pid}/task/{tid}/fd"
+
+        def read():
+            rows: dict[str, tuple[int, int, int, int]] = {}
+            with _descriptor_entries(base) as entries:
+                for entry in entries:
+                    name = entry.name
+                    check(type(name) is str and re.fullmatch(r"0|[1-9][0-9]{0,9}", name))
+                    check(int(name) < 2**31 and name not in rows and len(rows) < remaining)
+                    rows[name] = _file_identity(os.stat(base + "/" + name))
+            return rows
+
+        before = read()
+        check(read() == before)
+        rows = [
+            (name, device, inode, os.major(rdev), os.minor(rdev))
+            for name, (device, inode, mode, rdev) in sorted(before.items())
+            if stat.S_ISCHR(mode) and os.major(rdev) in protected
+        ]
+        return rows, len(before)
+    except Exception:
+        raise GPUDeviceMappingsError() from None
+
+
 def device_mappings(pid, tid, protected, *, remaining):
     """Return protected rdev metadata and total entries examined for ONE task.
 
@@ -47,20 +92,27 @@ def device_mappings(pid, tid, protected, *, remaining):
         # The enclosing census brackets this read using /proc/PID/task/TID
         # birth/cgroup checks, binding the TID to its enumerated original TGID.
         base = f"/proc/{tid}/map_files"
-        names = os.listdir(base)
-        check(len(names) <= remaining and len(names) == len(set(names)))
-        rows = []
-        for name in sorted(names):
-            check(type(name) is str and re.fullmatch(r"[0-9a-f]{1,16}-[0-9a-f]{1,16}", name))
-            start, end = (int(v, 16) for v in name.split("-"))
-            check(0 <= start < end < 2**64)
-            info = os.stat(base + "/" + name)
-            if stat.S_ISCHR(info.st_mode) and os.major(info.st_rdev) in protected:
-                rows.append(
-                    (name, info.st_dev, info.st_ino, os.major(info.st_rdev), os.minor(info.st_rdev))
-                )
-        check(sorted(os.listdir(base)) == sorted(names))
-        return rows, len(names)
+
+        def read():
+            names = os.listdir(base)
+            check(len(names) <= remaining and len(names) == len(set(names)))
+            rows: dict[str, tuple[int, int, int, int]] = {}
+            for name in sorted(names):
+                check(type(name) is str and re.fullmatch(r"[0-9a-f]{1,16}-[0-9a-f]{1,16}", name))
+                start, end = (int(v, 16) for v in name.split("-"))
+                check(0 <= start < end < 2**64)
+                rows[name] = _file_identity(os.stat(base + "/" + name))
+            check(sorted(os.listdir(base)) == sorted(names))
+            return rows
+
+        before = read()
+        check(read() == before)
+        rows = [
+            (name, device, inode, os.major(rdev), os.minor(rdev))
+            for name, (device, inode, mode, rdev) in sorted(before.items())
+            if stat.S_ISCHR(mode) and os.major(rdev) in protected
+        ]
+        return rows, len(before)
     except Exception:
         # Do not leak FileNotFoundError to a caller's task-exit branch: an
         # incomplete mapping sweep is not an empty observation.
@@ -94,16 +146,9 @@ def observer_idle(original, protected):
                 check(birth == original.start_ticks)
             group = ("0::" + original.cgroup + "\n").encode("ascii")
             check(bounded_read(task + "/cgroup") == group)
-            # Keep the listing descriptor alive while resolving entries. A
-            # listdir of SELF includes its own just-closed directory FD; do
-            # not invent an FD-exit exception that could hide a real race.
-            with os.scandir(task + "/fd") as entries:
-                for entry in entries:
-                    check(entry.name.isdecimal())
-                    fds += 1
-                    check(fds <= 1048576)
-                    info = os.stat(task + "/fd/" + entry.name)
-                    check(not stat.S_ISCHR(info.st_mode) or os.major(info.st_rdev) not in protected)
+            held, count = device_descriptors(original.pid, tid, protected, remaining=1048576 - fds)
+            fds += count
+            check(not held)
             rows, count = device_mappings(
                 original.pid, tid, protected, remaining=1048576 - mappings
             )

@@ -1,6 +1,14 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
-## v0.780 현재 — 같은 source·내구 전달/복구 재사용, 실제 FD/VMA·물리 경계 보존
+## v0.781 현재 — 새 observer 대신 기존 host FD/VMA 경로의 일관성 보강
+
+[계약·비용·실제 한계·다음](task-file-view-consistency.md)·[봉인 증거](../evidence/task-file-view-consistency-2026-10-20.json). admission/End/observer의 기존 proc 읽기를 재사용해 열거 후 FD 손실과 같은 VMA 주소의 backing 변경을 거절한다. 새 hook/권한/source/key/journal/회계기·timeout/자동 해제는 없다. 기존 한도·FD-export 제한을 유지하고 두 transient metadata sweep의 비용을 명시한다. 권한/CAS/원래 root·member·pidfd 및 중앙 회계는 그대로다.
+
+고정 source1874 **관련18파일736수집/실행/통과·신규38·실패/오류/skip0·경고18**·8×92·정적6/wheel328/79/343/5exit0·CPU wire/40프로그램 동일·옛 Raw120/원문131·auditd326d4b0/result94e9e3c0다. 실제 로컬 OS6사례는 dup/fork/thread FD table·SCM queue·동일 slot 재사용/close이며 actual GPU/source/physical/정산 수용은 아니다. 예비214/7 가산0·전체24026수집만/최신 전수0·DB35/클러스터/제품DB·host 변경0·Unknown/Credit/slot 보존이다.
+
+빈 task FD view에도 SCM queue 참조가 생존하므로 메타데이터 일치를 전체 수명/반환으로 승격하지 않는다. **다음 P1-O3/R2-A:** 원래 process/open-file-description birth·dup/fork/shared table/queue/위임 사건과 native/typed/source 결속, 완전 inventory/다른 constructor/MIG·독립 end/fence·지연 완료·live source 수용이다. 이어 **실제 비영 중앙 정산/지원 다중노드 → 동일 설치P2 → 고정P3/RC·안정 source 최종 전수**로 닫는다. 같은 승인/ALL3/OS 반복·진단 승격·Unknown 소급·선택 기능0·**첫 배포판 미완료**다.
+
+## v0.780 이력 — 같은 source·내구 전달/복구 재사용, 실제 FD/VMA·물리 경계 보존
 
 [계약·범위·다음](native-process-provenance-delivery.md)·[봉인 증거](../evidence/native-process-provenance-delivery-2026-10-20.json). 사전 서명 source 정책·원래 사용자/관측 참조를 기존 observation outbox/API/archive/headACK·유실 재전송·keyless 복구로 전달했다. 새 source/key/표/journal/회계기·hook/host 권한은 없으며 기존 중앙 회계/현재 권한/불변 이력을 재사용한다. 새 결속이 없는 독립 옛 진단에는 전체 S1 조건을 추가하지 않는다.
 

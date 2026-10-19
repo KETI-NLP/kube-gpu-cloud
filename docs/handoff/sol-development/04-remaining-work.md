@@ -1,6 +1,14 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
-## v0.780 현재 — P1-O3/R2-A 참조의 내구 전달 완료(LOCAL), 실제 사용자 FD/VMA·live 수용 잔여
+## v0.781 현재 — P1-O3/R2-A task FD/VMA 일관성 보강, 원래 사건 계보·live 수용 잔여
+
+[구현·실제/TEST·다음](../../design/task-file-view-consistency.md)·[봉인 증거](../../evidence/task-file-view-consistency-2026-10-20.json). 같은 admission/End/observer 경로에서 두 metadata view를 비교하고 열거 후 FD 누락·동일 VMA 주소의 backing 교체를 거절한다. 원래 namespace/claim/root/member/pidfd/권한·CAS·중앙 회계를 보존하며 새 observer/hook/권한/source/회계기0이다. 기존 한도와 FD-export 정책을 유지하고 두 snapshot의 transient 메모리/읽기 비용을 명시했다.
+
+source1874 **관련18파일736수집/실행/통과·신규38·실패/오류/skip0·경고18**·8×92·정적6/wheel328/79/343/5exit0·CPU wire/40기본프로그램 동일·이전 Raw120/원문131·auditd326d4b0/result94e9e3c0다. 실제 LOCAL6사례는 dup/fork·동일 FD slot 교체/close·thread 개별/공유 table·소켓 queue의 생존 참조이며 GPU/특권/VMA 양성은 TEST다. 예비214/7 가산0·전체780파일24026수집만/최신 전수0·DB35/제품DB/클러스터/host 변경0·보존 자료/Unknown/Credit/slot·자기 fixture 잔여0이다.
+
+**다음 P1-O3/R2-A:** 원래 사용자 process/open-file-description birth·dup/fork/shared table/SCM queue/위임의 사건 계보를 native/typed/source/S1에 결속한다. 동일 inode와 두 시점 일치·빈 FD 목록은 전체 수명/반환이 아니다. FD-export 지원 제한을 지키며 다른 constructor/MIG·완전 inventory·독립 allocation/end/fence·지연 완료·원래 live source 실제 수용 뒤 같은 사용자GPU/LWS의 기존 중앙 **비영 정산/지원 다중노드 → 동일 설치P2 → 고정P3/RC·최종 source 전수**다. 반복 승인/ALL3/OS·oldGap/Unknown 소급·선택 확대0·**첫 배포판 미완료**다.
+
+## v0.780 이력 — P1-O3/R2-A 참조의 내구 전달 완료(LOCAL), 실제 사용자 FD/VMA·live 수용 잔여
 
 [계약·검증·다음](../../design/native-process-provenance-delivery.md)·[봉인 증거](../../evidence/native-process-provenance-delivery-2026-10-20.json). 기존 prospective source 정책과 원래 사용자/관측 결속 원문을 같은 outbox/API/archive/headACK·유실/재전송·원문/keyless 복구로 전달했다. 등록/Pod/capture-ready·native 서명/참조·현재 source 권한·불변 이력·중앙 회계 경계를 보존하며 새 source/회계기·hook/권한은 없다. 독립 옛 진단을 새 전체 S1 조건으로 막지 않는다.
 

@@ -7,12 +7,11 @@ is asserted. In particular, a missing process/FD alone never emits a Close.
 """
 
 import os
-import stat
 
 from gpu_platform_evidence import digest
 
 from gpu_platform_agent.oci_deadline import bounded_read, start_ticks
-from gpu_platform_agent.runtime_gpu_mappings import device_mappings
+from gpu_platform_agent.runtime_gpu_mappings import device_descriptors, device_mappings
 
 
 def check(value):
@@ -62,27 +61,14 @@ def census(protected, group, anchor_pid, *, infrastructure=None):
                 if member:
                     check(pid == tid == anchor_pid and current_group == group)
                     anchor_seen = True
-                names = os.listdir(base + "/fd")
-                for name in names:
-                    check(name.isdecimal())
-                    fds += 1
-                    check(fds <= 1048576)
-                    try:
-                        info = os.stat(base + "/fd/" + name)
-                    except FileNotFoundError:
-                        continue
-                    if stat.S_ISCHR(info.st_mode) and os.major(info.st_rdev) in protected:
-                        check(
-                            not member
-                            and infrastructure is not None
-                            and infrastructure.permits_FD(
-                                pid,
-                                tid,
-                                current_group,
-                                os.major(info.st_rdev),
-                                os.minor(info.st_rdev),
-                            )
-                        )
+                held, count = device_descriptors(pid, tid, protected, remaining=1048576 - fds)
+                fds += count
+                for _name, _device, _inode, major, minor in held:
+                    check(
+                        not member
+                        and infrastructure is not None
+                        and infrastructure.permits_FD(pid, tid, current_group, major, minor)
+                    )
                 mapped, count = device_mappings(pid, tid, protected, remaining=1048576 - mappings)
                 mappings += count
                 for _name, _device, _inode, major, minor in mapped:

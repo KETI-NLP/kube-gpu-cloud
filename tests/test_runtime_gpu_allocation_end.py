@@ -6,6 +6,7 @@ No actual GPU/driver return or kernel custody acceptance is asserted.
 import hashlib
 import os
 import stat
+from contextlib import contextmanager
 from copy import deepcopy
 from dataclasses import replace
 from types import SimpleNamespace
@@ -13,6 +14,7 @@ from types import SimpleNamespace
 import pytest
 from gpu_platform_agent import runtime_gpu_allocation_end as end
 from gpu_platform_agent import runtime_gpu_kernel_custody as custody_mod
+from gpu_platform_agent import runtime_gpu_mappings
 from gpu_platform_agent.cgroup_devices import BpfDeviceKernel, DevicePolicy, ProgramPin
 from gpu_platform_agent.runtime_cri_peer import KernelProcessHandle, ShimIdentity
 from gpu_platform_agent.runtime_gpu_deadline_kernel import (
@@ -90,6 +92,12 @@ def proc(monkeypatch):
     monkeypatch.setattr(end.os, "listdir", ls)
     monkeypatch.setattr(end.os, "stat", info)
     monkeypatch.setattr(end, "bounded_read", read)
+
+    @contextmanager
+    def descriptors(path):
+        yield iter(SimpleNamespace(name=n) for n in ls(path))
+
+    monkeypatch.setattr(runtime_gpu_mappings, "_descriptor_entries", descriptors)
     return tasks, controls
 
 

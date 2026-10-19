@@ -1,6 +1,18 @@
 # 05 — 개발·시험·빌드·증거 기록 실행 안내
 
-## v0.780 현재 — 사용자/source 참조·원래 내구 전달/복구·로컬 TLS 수용
+## v0.781 현재 — task FD/VMA 읽기·실제 로컬 alias/queue/thread 시험
+
+[계약·범위·비용·다음](../../design/task-file-view-consistency.md)·[봉인 결과](../../evidence/task-file-view-consistency-2026-10-20.json). `/tmp/gp781-fd-vma.v2MBILMu`의 고정 source1874 관련18파일 **736수집/실행/통과·신규38 포함·실패/오류/skip0·경고18**·8×92다. 실제 terminal/JUnit/같은 ID 집합/전후SHA·auditd326d4b0/result94e9e3c0·원문131을 대조했다. 전체780파일24026은 수집만/안정 RC 전 전수 실행0이다.
+
+`run.py static-final`, `final-0`..`final-7`은 종료된 불변 출력이므로 같은 목적지에 재실행/덮어쓰지 않는다. 기존 offline Go cache·없는 kubeconfig·새 짧은 `/tmp` fixture만 사용했다. 예비214통과·추가 actual-local 선택7통과는 가산0이고, mypy의 중첩 dict 타입 주석 보정 뒤 최종 source를 고정했다. fixture의 `closed`를 열거 전 부재로 명확히 하고 열거 후 ENOENT 거절은 새 사례로 고정했다. 실행 중 source 수정·시험 중단/재시작0이다.
+
+새 실제 LOCAL OS6사례는 `/dev/null`·`/dev/zero`, 자체 Python/C 자식의 dup/fork·SCM queue send/close/receive·동일 FD 번호 교체/close·같은 TGID nonleader의 `CLONE_FILES` 유무다. 두 task table의 차이와 queue의 숨은 생존 참조를 실제 kernel에서 확인하지만 GPU/전체 host/physical/정산 권한으로 쓰지 않는다. rdev195·특권·VMA 교체 양성은 명시 TEST다. 기존 mmap/unlink/nonleader 경로 시험도 GPU mapping 양성이 아니다.
+
+최신 source offline wheel agent328/evidence79/server343의3build/2import exit0·CPU wire/record ID·기본40프로그램 동일·옛 Raw120/SQL62/lock/원본11/동결45·자기 시험/PG/helper 잔여0이다. 실제 클러스터/제품DB/DB35·노드/RBAC/OS/driver/설치 변경0·Unknown/oldGap/Credit/slot 보존이다.
+
+**다음 개발·시험 P1-O3/R2-A:** 현재 view와 별개인 원래 사용자 process/open-file-description birth·dup/fork/shared table/SCM queue/위임의 사건을 native/typed/source/S1에 결속한다. 지원 FD-export 제한·완전 inventory/독립 allocation/end/fence·지연 완료·원래 live source 수용 뒤 실제 사용자GPU/LWS의 기존 중앙 비영 정산/지원 다중노드 → 동일 설치P2 → 고정P3/RC·안정 source 최종 전수다. 두 시점 일치·동일 inode·빈 FD/404/timeout을 반환으로 삼지 않으며 같은 OS/ALL3/승인 반복·선택 확대 없이 원래 첫 배포판 종료 조건을 유지한다.
+
+## v0.780 이력 — 사용자/source 참조·원래 내구 전달/복구·로컬 TLS 수용
 
 [계약·범위·다음](../../design/native-process-provenance-delivery.md)·[봉인 결과](../../evidence/native-process-provenance-delivery-2026-10-20.json). `/tmp/gp780-final-delivery.KZOIqzNN`의 고정 source1873 관련20파일 **496수집/실행/통과·신규35 포함·실패/오류/skip0·경고17**·8×62다. 각 terminal/result/JUnit/selection·전후 source SHA와 auditaf629047/resulta91a789a·원문120을 대조했다. 전체779파일23988은 수집만이며 안정 RC 이전 전수 실행0이다.
 
