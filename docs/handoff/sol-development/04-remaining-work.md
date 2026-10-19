@@ -1,6 +1,12 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
-## v0.790 현재 — P1-O3/R2-A Memory stage 전달 경계 구현·실제 검증
+## v0.791 현재 — P1-O3/R2-A 실제 준비 checkpoint/정상 종료, 사용자 실행 잔여
+
+[계약·실패·실제/로컬·다음](../../design/original-bootstrap-header-scope.md)·[봉인 증거](../../evidence/original-bootstrap-header-scope-2026-10-20.json). 실제 S1 헤더의 scope3개와 target 전체를 펼친 startup 검증의 불일치를 수정했다. 전체 선언/digest는 계속 결속한다. 관련8파일275수집/실행/통과·신규5·경고2·정적5exit0·전체 수집/실행0이다. 첫 실제 거절/입력 종료와 수정 후 정상 close는 구분한다. 원래 PID1/kubelet/primary·제한 SSAR22/GET5/ALL3의 준비→poll→close→FD/namespace/자격 정리→원래 exit0을 확인했다. source4 현재/session0·S1 빈 이력2개 보존·자기 UID 정리·825/46/28prefix/제품6 보존·API 업무 필드 동일이다. raw508/audit `b3841384`/result `95657b91`·이전 원문/SQL62/lock/원본11/동결45 보존·DB35 I/O0다.
+
+**다음 필수:** 기존 Unknown의 원래 S1/독립 allocation/end/fence 적격 복구 근거를 대조하고 현재 권한/scope와 구분한 whole native factory의 primary/Create·anchor·Start/exit·재시작·live 관측 source/S1을 수용한다. 전체 FD/VMA/위임·지원 inventory/지연 완료·같은 사용자 LWS 비영 중앙 정산/지원 다중노드 → 동일 설치P2 → 고정P3/RC·안정 source 전수가 남는다. 이번 준비는 사용자 실행/관측 source/S1·물리/정산 수용이 아니다. 기존 Unknown/만료 binding을 새 project/source로 우회하지 않는다. **첫 배포판 미완료**다.
+
+## v0.790 이력 — P1-O3/R2-A Memory stage 전달 경계 구현·실제 검증
 
 [계약·실제/TEST·다음](../../design/original-memory-credential-stage.md)·[봉인 증거](../../evidence/original-memory-credential-stage-2026-10-20.json). 기존 stage의 medium만 바꾸는 순수 계획과 공식 launch의 Memory/admitted spec 검사, 실제 pipe 첫 바이트 전 현재 Pod/RuntimeClass·SSAR·현재 readback을 연결했다. 원격 main은 모든 자격 파일 전에 root:root/0700·실제 tmpfs를 검사하고 원래 FD를 보유해 단회 쓰기 전후 pin/fstatfs를 확인한다. 경로 교체가 디스크 쓰기로 이어지지 않으며 부분 쓰기·Unknown·기존 중앙 회계는 우회하지 않는다.
 

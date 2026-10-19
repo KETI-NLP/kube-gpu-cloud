@@ -1,6 +1,14 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
-## v0.790 현재 — 자격 stage 선언과 실제 커널 저장소 검사 연결
+## v0.791 현재 — 실제 S1 헤더 계약 수정, 준비와 사용자 실행 수용 구분
+
+[계약·실제/로컬·실패·다음](original-bootstrap-header-scope.md)·[봉인 증거](../evidence/original-bootstrap-header-scope-2026-10-20.json). S1 헤더 최상위 scope3개와 target 전체를 펼치던 startup 해시의 불일치를 수정했다. 전체 선언/digest는 유지하며 검사를 완화하지 않았다. 관련8파일275수집/실행/통과·신규5·경고2·정적5exit0·전체 수집/실행0이다. 실제 source4 현재/session0, 수정 후 원래 PID1/kubelet/primary·SSAR22/GET5/ALL3 준비→같은 poll/명시 close→FD/namespace 복원/자격 제거→원래 exit0을 확인했다. 첫 실제 헤더 거절/원래 입력 종료는 정상 close로 가산하지 않았다. underlay/미조회 flag 한계도 명시했다.
+
+자기 UID Pod1/정책1 정리·빈 S1 2개/native root/underlay 보존·825/46/28prefix/제품6/중앙 업무 상태 보존·image718/rollout0·raw508/audit `b3841384`/result `95657b91`·이전 원문/SQL62/lock/원본11/동결45 보존·DB35 I/O0다. 준비 checkpoint는 최신 전체 설치/whole factory/live 관측 source/S1·사용자 GPU/물리/정산/P2/P3 수용이 아니다.
+
+**다음:** 기존 Unknown의 원래 S1·독립 allocation/end/fence 적격 복구 근거 대조와 현재 권한/scope를 구분한 whole native 사용자 Create·anchor·Start/exit·재시작·live 관측 source/S1 → 전체 FD/VMA/위임·지원 inventory/지연 완료·같은 LWS 비영 중앙 정산/지원 다중노드 → 동일 설치P2 → 고정P3/RC·안정 source 최종 전수다. 완료된 준비/Memory 반복·Unknown/만료/404·새 source/project 우회·선택 확대0·**첫 배포판 미완료**다.
+
+## v0.790 이력 — 자격 stage 선언과 실제 커널 저장소 검사 연결
 
 [계약·실제/TEST·다음](original-memory-credential-stage.md)·[봉인 증거](../evidence/original-memory-credential-stage-2026-10-20.json). 기존 stage의 medium만 바꾸는 순수 계획과 공식 launch의 Memory/admitted spec 검사, 실제 pipe 첫 바이트 전 현재 Pod/RuntimeClass·SSAR·현재 readback을 연결했다. 원격 main은 모든 자격 파일 전에 root:root/0700·실제 tmpfs를 검사하고 원래 FD를 보유해 단회 쓰기 전후 pin/fstatfs를 확인한다. 경로 교체가 디스크 쓰기로 이어지지 않으며 부분 쓰기·Unknown·기존 중앙 회계는 우회하지 않는다.
 

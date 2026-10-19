@@ -50,7 +50,7 @@ for line in sys.stdin.buffer:
 def factory():
     owned = []
 
-    def make(mode="normal", fault=None, *, legacy=False):
+    def make(mode="normal", fault=None, *, legacy=False, checkpoint=None):
         boot = str(uuid4())
         expected = dict(
             cluster_uid=str(uuid4()),
@@ -61,6 +61,16 @@ def factory():
             executor_subject="system:serviceaccount:TEST-user:agent-execution",
             attempt_id=str(uuid4()),
         )
+        if checkpoint is not None:
+            startup, _ = checkpoint
+            expected.update(
+                {
+                    k: startup["journal"]["host_bootstrap"]["target"][k]
+                    for k in ("cluster_uid", "node_uid", "boot_id")
+                }
+            )
+            expected["attempt_id"] = startup["journal"]["attempt_id"]
+            boot = expected["boot_id"]
 
         def process(pid):
             return asdict(
@@ -80,6 +90,7 @@ def factory():
                     attempt_id=expected["attempt_id"],
                     host_bootstrap=dict(
                         target={k: expected[k] for k in ("cluster_uid", "node_uid", "boot_id")}
+                        | dict(context="TEST-not-a-top-level-S1-field")
                     ),
                 )
             ),
@@ -99,7 +110,7 @@ def factory():
                 dict(
                     attempt_id=journal["attempt_id"],
                     manifest_digest=digest(journal["host_bootstrap"]),
-                    **journal["host_bootstrap"]["target"],
+                    **{k: expected[k] for k in ("cluster_uid", "node_uid", "boot_id")},
                     host_bootstrap=journal["host_bootstrap"],
                 )
             ),
@@ -107,6 +118,9 @@ def factory():
             runtime_attempted=False,
             allocation_fence_release_accounting_authority=False,
         )
+        if checkpoint is not None:
+            originals["startup"] = copy.deepcopy(checkpoint[0])
+            originals["bootstrap_journal"] = copy.deepcopy(checkpoint[1])
         report = dict(
             event="NativeExecutionBootstrapRetained",
             originals=originals,
@@ -129,6 +143,8 @@ def factory():
             "journal-path",
             "journal-pin",
             "journal-header",
+            "journal-expanded-target",
+            "journal-target-context",
             "journal-head",
             "journal-authority",
             "journal-runtime",
@@ -143,6 +159,18 @@ def factory():
                 receipt["directory_pin"]["mode"] = 0o40755
             if fault == "journal-header":
                 receipt["header_sha256"] = "e" * 64
+            if fault == "journal-expanded-target":
+                declared = originals["startup"]["journal"]
+                receipt["header_sha256"] = digest(
+                    dict(
+                        attempt_id=declared["attempt_id"],
+                        manifest_digest=digest(declared["host_bootstrap"]),
+                        **declared["host_bootstrap"]["target"],
+                        host_bootstrap=declared["host_bootstrap"],
+                    )
+                )
+            if fault == "journal-target-context":
+                originals["startup"]["journal"]["host_bootstrap"]["target"]["context"] = "foreign"
             if fault == "journal-head":
                 receipt["event_head"] = "Z" * 64
             if fault == "journal-authority":
@@ -264,6 +292,8 @@ def test_startup_timeout_keeps_same_pipe_partial_reply_and_never_resends(factory
         "journal-path",
         "journal-pin",
         "journal-header",
+        "journal-expanded-target",
+        "journal-target-context",
         "journal-head",
         "journal-authority",
         "journal-runtime",
@@ -277,6 +307,51 @@ def test_unbound_or_forged_startup_reply_rejects_without_restart_or_close(factor
         s.start.receive_ready()
     assert s.child.poll() is None and s.start.port.transport_rejected
     assert not s.child.stdin.closed and not s.child.stdout.closed
+
+
+@pytest.mark.parametrize("fault", [None, "journal-expanded-target", "journal-target-context"])
+def test_actual_S1_header_with_full_target_crosses_CPU_checkpoint_only(tmp_path, factory, fault):
+    from test_runtime_first_bootstrap_journal import case
+
+    startup, parent, pin = case(tmp_path)
+    original = module.bootstrap_journal.FirstBootstrapJournal(startup, pin, lambda: None)
+    receipt = original.receipt()
+    header = copy.deepcopy(original.reader.header)
+    original.close()
+    target = startup["journal"]["host_bootstrap"]["target"]
+    assert set(target) > {"cluster_uid", "node_uid", "boot_id"}
+    assert set(header) == {
+        "attempt_id",
+        "manifest_digest",
+        "cluster_uid",
+        "node_uid",
+        "boot_id",
+        "host_bootstrap",
+    }
+    assert receipt["header_sha256"] == digest(header)
+    directory = parent / startup["journal"]["attempt_id"]
+    before = {p.name: hashlib.sha256(p.read_bytes()).hexdigest() for p in directory.iterdir()}
+    # Only the header/receipt bytes are real local S1. The privileged directory
+    # and all process/current/namespace reports are TEST, never native authority.
+    receipt["directory_pin"] = dict(device=1, inode=2, owner=0, mode=0o40700)
+    s = factory(fault=fault, checkpoint=(startup, receipt))
+    s.start.send(module.packet(s.inputs))
+    if fault is None:
+        port = s.start.receive_ready()
+        assert s.start.ready["physical_or_settlement_authority"] is False
+        assert s.start.current_bootstrap()["activation_attempted"] is False
+        port.close()
+        s.child.wait(timeout=5)
+        assert port.observe_closed()["terminal_exit_code"] == 0
+    else:
+        with pytest.raises(ValueError):
+            s.start.receive_ready()
+        assert s.child.poll() is None and s.start.port.transport_rejected
+        with pytest.raises(ValueError):
+            s.start.port.bind({})
+    assert {
+        p.name: hashlib.sha256(p.read_bytes()).hexdigest() for p in directory.iterdir()
+    } == before
 
 
 @pytest.mark.parametrize("mode", ["EOF", "duplicate"])

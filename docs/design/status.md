@@ -1,4 +1,14 @@
-# v0.790 현재 — 자격 전달 전 Memory·원래 tmpfs FD 강제/실제 부정 시험
+# v0.791 현재 — 실제 S1 헤더 검증 결함 수정·원래 native 준비/정상 종료
+
+[계약·실제/TEST·실패·다음](original-bootstrap-header-scope.md)·[봉인 증거](../evidence/original-bootstrap-header-scope-2026-10-20.json). 실제 S1은 scope3개만 최상위에 넣지만 startup 검증은 target 전체를 펼치던 불일치를 수정했다. 전체 선언/digest 결속은 유지한다. 실제 /tmp S1→CPU pipe·확장 위조/target 교체 거절을 추가했고 source1913 **8파일275수집/실행/통과·신규5·경고2·실패/오류/skip0·정적5exit0·이번 전체 수집/실행0**다. 준비61은 가산하지 않았다.
+
+기존 WS1/source4 현재 신원·session0을 확인했다. 첫 실제 frame의 헤더 거절은 정상 close가 아니며 빈 S1 확인 뒤 원래 입력 종료·자기 실제 tmpfs7파일만 정리했다. 수정 후 원래 PID1/kubelet/primary 연결·제한 SA SSAR22/UID GET5/ALL3의 **실제 준비 checkpoint→같은 원래 poll/명시 close→FD·namespace 복원/자격 제거→Popen exit0**을 확인했다. bind/예약/activate/Create/Start0·빈 S1 2개/native root/route 준비 이력 보존·자기 Pod1/정책1 UID 정리·빈 underlay1 유지다. 초기 helper의 underlay/미조회 route flag는 증거에서 제외했다.
+
+payload825/regular46·기존28prefix/sibling·제품6 Pod 이전 기준 동일·image718/rollout0·API 전후 Unknown/scope/group/events/quota/policy/Credit(조회시각 제외) 동일이다. raw508/audit `b3841384`/result `95657b91`·옛259/338/657/22·SQL62/lock/원본11/동결45 보존·자기 live0·DB35 I/O0다. 최신 전체 설치/whole factory/live 관측 source/S1·사용자 GPU/비영 정산/P2/P3 수용은 아니다. 검토/커밋/main clean은 같은 root 후속 기록을 따른다.
+
+**다음 P1-O3/R2-A:** 기존 Unknown의 원래 S1/독립 allocation/end/fence 적격 복구 근거 대조와 현재 권한/scope를 구분한 **whole native factory/primary/Create·anchor·Start/exit·재시작·live 관측 source/S1** → 전체 FD/VMA/위임·지원 inventory/지연 완료·같은 사용자 LWS 비영 중앙 정산/지원 다중노드 → 동일 설치P2 → 고정P3/RC·안정 source 최종 전수다. 완료한 Memory/준비 checkpoint 반복·Unknown/만료/404·새 source/project 우회·선택 확대0·**첫 배포판 미완료**다.
+
+# v0.790 이력 — 자격 전달 전 Memory·원래 tmpfs FD 강제/실제 부정 시험
 
 [계약·실제/TEST·다음](original-memory-credential-stage.md)·[봉인 증거](../evidence/original-memory-credential-stage-2026-10-20.json). 기존 stage의 medium만 바꾸는 순수 계획과 공식 launch의 Memory/admitted spec 검사, 실제 pipe 첫 바이트 전 현재 Pod/RuntimeClass·SSAR·현재 readback을 연결했다. 원격 main은 모든 자격 파일 전에 root:root/0700·실제 tmpfs를 검사하고 원래 FD를 보유해 단회 쓰기 전후 pin/fstatfs를 확인한다. 경로 교체가 디스크 쓰기로 이어지지 않으며 부분 쓰기·Unknown·기존 중앙 회계는 우회하지 않는다.
 

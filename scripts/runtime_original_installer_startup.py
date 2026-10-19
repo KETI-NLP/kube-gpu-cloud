@@ -282,7 +282,7 @@ class OriginalInstallerStartup:
                 header = dict(
                     attempt_id=journal["attempt_id"],
                     manifest_digest=digest(journal["host_bootstrap"]),
-                    **target,
+                    **{k: target[k] for k in ("cluster_uid", "node_uid", "boot_id")},
                     host_bootstrap=journal["host_bootstrap"],
                 )
                 check(receipt["header_sha256"] == digest(header))

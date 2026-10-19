@@ -1,6 +1,14 @@
 # 05 — 개발·시험·빌드·증거 기록 실행 안내
 
-## v0.790 현재 — Memory·tmpfs/디스크 거절·단회 TEST 전달·최종270
+## v0.791 현재 — 실제 S1 헤더→원래 준비/정상 close·관련275
+
+[계약·실패·한계](../../design/original-bootstrap-header-scope.md)·[봉인 증거](../../evidence/original-bootstrap-header-scope-2026-10-20.json). `/tmp/gp791-native.rHlOF7xf`의 `source-after-fix.json`/`collect.stdout`/`related.xml`/terminal을 대조한다. **8파일275수집/실행/통과·신규5·경고2·정적5exit0·전체 수집/실행0**이다. 준비61은 가산하지 않는다. 실제 /tmp S1 헤더를 쓰더라도 root pin/프로세스/권한은 TEST다.
+
+`checkpoint-inspect.json`의 헤더/빈 S1만 첫 거절 근거다. helper의 stage는 underlay이며 그 빈 목록/미조회 route flag를 실제 Memory 정리로 읽지 않는다(`inspection-limitations.json`). 첫 원래 입력 종료 뒤 `clear-rejected-stage-result.json`의 실제 tmpfs7파일/다른 launcher 없음/route/빈 S1 확인과 수정 후 `accepted/native-001-ready.json`→poll→close→closed→`native-005-terminal.json` exit0을 구분한다. `accepted/final-check.json`은 실제 Memory 비움·route 불변·빈 S1 2개/native root 보존이다. API Credit의 `as_of` 변화는 조회시각이며 업무 필드는 전후 같다. `accepted/post-current.json`의825/46/28prefix/제품6 보존·UID 정리와 audit508/이전 원문 보존을 대조한다.
+
+실제 준비는 bind/예약/activate/Create/Start·live 관측 source/S1·물리/fence/정산 수용이 아니다. 다음은 기존 Unknown의 적격 복구 근거·whole native 사용자 실행/재시작/live source → 비영 중앙 정산/지원 다중노드 → 동일 설치P2 → 고정P3/RC·안정 source 전수다. DB35 I/O0·현재 권한/CAS/멱등/중앙 회계 유지·**첫 배포판 미완료**다.
+
+## v0.790 이력 — Memory·tmpfs/디스크 거절·단회 TEST 전달·최종270
 
 [계약·실제/TEST·다음](../../design/original-memory-credential-stage.md)·[봉인 증거](../../evidence/original-memory-credential-stage-2026-10-20.json). 기존 stage의 medium만 바꾸는 순수 계획과 공식 launch의 Memory/admitted spec 검사, 실제 pipe 첫 바이트 전 현재 Pod/RuntimeClass·SSAR·현재 readback을 연결했다. 원격 main은 모든 자격 파일 전에 root:root/0700·실제 tmpfs를 검사하고 원래 FD를 보유해 단회 쓰기 전후 pin/fstatfs를 확인한다. 경로 교체가 디스크 쓰기로 이어지지 않으며 부분 쓰기·Unknown·기존 중앙 회계는 우회하지 않는다.
 
