@@ -1,4 +1,16 @@
-# v0.768 현재 — 기대 응답의 직접 큐 결속18/12건·관련821통과+보정2재통과
+# v0.769 현재 — 큐 전이 전역 무효화 가드·실제7hook/FD복원·관련899통과
+
+[계약·실제 범위·미완료·다음](gsp-queue-transition-window.md)·[봉인 증거](../evidence/gsp-queue-transition-window-2026-10-19.json). 공개 ELF의 큐 초기화/실패 정리/최종 정리7개 호출 지점을 LR만으로 집계하는 OS entry2개를 추가했다. 다른 cgroup 전이도 기존 master sticky Gap으로 닫으며 PID·데이터 포인터·payload·사용자 메모리를 추가로 읽지 않는다. 새로운 closed7-frame/7-link profile을 원래 actor/S1·Raw COMMIT 후 decode·현재 lease/CAS·기존20조각/25batch·유실/keyless 복구와 연결했다. 기존 mode/서명/한도·중앙 회계는 유지한다.
+
+같은 승인 Spark의 읽기18+actual각22명령exit0·단일 native15/copy36/receipt18·두 thread native8/copy24/receipt12/overlap5쌍·각 미해결/정리 오류0·자기Root3/2단회Free·FD복원·7link/miss0다. 12map/value97680byte·관측FD35/native3/4·최신19component private-memory 실행이며 설치/권한/RBAC/OS/driver/제품DB 변경0이다. 실제 전이 집계는 각각0·실제 MQI 그룹1개다. **큐 생성/모든 reset 부재/주소 재사용 배제·원래 제품 source/S1 live·fullGPU/physical/정산 수용이 아니며 두 thread는 다중노드가 아니다.**
+
+같은 고정 source1822의 **관련46파일899수집/실행/통과·실패/오류/skip0·warning12(8+4)**, 겹치지 않는450/449 terminal/JUnit/nodeid·전후SHA·정적8/관련4명령exit0·audit d22aa8a0/result99363462/raw171을 대조했다. 신규76 포함·중간33/신규76의 중복 가산0이다. 초기 TEST scenario가 의도한 Gap을 자체 decode에서 먼저 거절한1실패는 TEST 보정/보존·생산 보호 완화0이다. **전체750파일23457건은 수집만·최신 전수 실행0**이다.
+
+actual 원문80224byte 로컬 TEST 재생/새 interpreter2회·agent311/evidence75source offline wheel3명령exit0와 최종 production byte를 대조했다. 기존1809source/SQL001..062/uv.lock/원본11/동결45/옛 서명·DB35/Unknown/Credit/slot은 보존한다. staged diff/문서 검토와 커밋·main fast-forward·clean 결과는 같은 증거 root의 `review-result.json`/`postcommit.json`에 기록한다.
+
+다음 **P1-O3/R2**는 큐 생성 이전 적격 원래 source에서 birth-bearing incarnation·재초기화·파괴와 실행/receipt를 직접 결속하는 것이다. 간접 allocator·누락 reset·비동기/공유/위임/지연·source/S1/current/내구 전달·exact580 명시적 완전 지원·독립 allocation/end/fence/FD-VMA가 남는다. 이어 같은 사용자GPU/LWS·기존 중앙 비영 정산/지원 다중노드 → 동일 설치P2 → 고정P3/RC·최종 안정 소스 전체 회귀다. 같은 승인/완료OS/ALL3 반복·partial 합집합·진단 승격·Unknown/oldGap 소급·새source/project 우회·선택 기능0·**첫 배포판 미완료**다.
+
+# v0.768 이력 — 기대 응답의 직접 큐 결속18/12건·관련821통과+보정2재통과
 
 [계약·구현·검증·다음](gsp-direct-receipt-queue.md)·[봉인 증거](../evidence/gsp-direct-receipt-queue-2026-10-19.json). 기존 copy MQI grouping에 더해 인식 receipt가 원래 pRpc의 공개 MQI 필드를 통해 같은 큐의 TX/RX에 직접 결속된다. live x22=40을 원래 포인터로 오해하지 않도록 고정 public ELF/compiler frame을 검증한다. 기존 mode/5frame/서명/한도는 보존하고 새 closed profile·6번째1024byte frame만 원래 actor/S1·Raw COMMIT/현재 lease·기존20조각/25batch·outbox/API/archive/headACK·keyless 복구에 연결했다. 새 회계기·source/key/table/journal은 없다.
 

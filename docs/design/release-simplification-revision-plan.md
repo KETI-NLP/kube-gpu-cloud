@@ -1,6 +1,12 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
-## v0.768 현재 — 같은 승인 범위에서 인식 receipt의 직접 큐 결속
+## v0.769 현재 — 같은 승인에서 전역 전이의 원문 보존·Gap 연결
+
+[구현·실제 증거·다음](gsp-queue-transition-window.md)·[봉인 근거](../evidence/gsp-queue-transition-window-2026-10-19.json). OS entry2hook·집계 ARRAY32byte로 선택한 큐 전이가 다른 cgroup에서 일어나도 Raw를 보존하고 Gap으로 닫는다. 다른 worker의 PID·데이터 포인터·payload는 수집하지 않으며 기존5hook/6frame/서명/한도·원래 S1·전달·중앙 회계를 보존한다. 실제7hook/FD35·단일18/두 thread12건/overlap5·정리 오류0·같은 안정 소스 관련899수집/실행/통과를 한 증분으로 검증했다. 신규76은 그899에 포함하며 전체23457은 수집만이다. 신규 raw80224byte·20조각/25batch·offline wheel 검증도 재사용 경로다.
+
+조용한 구간을 출생 세대나 완전 reset 부재로 승격하지 않는다. 다음 필수는 birth-bearing incarnation·재초기화·파괴/receipt와 원래 source/current/S1·내구 전달·exact580 완전 지원·독립 allocation/end/fence/FD-VMA, 이어 같은 사용자GPU/LWS·중앙 비영 정산/지원 다중노드 → 동일 설치P2 → 고정P3/RC·최종 안정 소스 전수다. 같은 승인/OS/ALL3 반복·partial 합집합·진단 승격·Unknown/oldGap 소급·새source/project 우회·선택 기능 확장 없이 첫 배포판 종료 조건을 유지한다.
+
+## v0.768 이력 — 같은 승인 범위에서 인식 receipt의 직접 큐 결속
 
 [현재 구현·검증·잔여](gsp-direct-receipt-queue.md)·[봉인 근거](../evidence/gsp-direct-receipt-queue-2026-10-19.json). 같은5hook·기존 권한에서 고정 프레임/공개 필드16byte와 private ARRAY1개로 인식의 큐를 직접 결속했다. 새로운 observer/설치/권한 승인을 반복하거나 기존 mode를 조용히 바꾸지 않았다. 실제18/12건·원래 S1·기존 전달/복구·실패/경쟁 시험을 같은 증분으로 검증했다. 관련823건 최초821통과/TEST2실패·TEST만 한 줄 보정 후2재통과이며 단일 최종 스냅샷823 all-green으로 과장하지 않는다. 실제 다중 큐·queue lifetime·fullGPU·물리/정산 수용으로 승격하지 않는다.
 

@@ -9,6 +9,7 @@ from gpu_platform_evidence import runtime_gsp_diagnostic as contract
 
 from gpu_platform_agent.gsp_actor_port import FAILED, _ActorOrigin, _OriginPort
 from gpu_platform_agent.gsp_queue_trace import _QueueTrace
+from gpu_platform_agent.gsp_queue_window_trace import _QueueWindowTrace
 from gpu_platform_agent.gsp_receipt_queue_trace import _ReceiptQueueTrace
 from gpu_platform_agent.gsp_reply_recognition_trace import _RecognitionTrace
 from gpu_platform_agent.rm_dispatch_completion import Scope
@@ -92,6 +93,7 @@ class _ActorHistory(_ActorOrigin):
                             contract.RECOGNITION_MODE,
                             contract.QUEUE_MODE,
                             contract.RECEIPT_QUEUE_MODE,
+                            contract.QUEUE_WINDOW_MODE,
                         }
                     )
                     factory = (
@@ -101,6 +103,8 @@ class _ActorHistory(_ActorOrigin):
                         factory = _QueueTrace
                     if payload[0] == contract.RECEIPT_QUEUE_MODE:
                         factory = _ReceiptQueueTrace
+                    if payload[0] == contract.QUEUE_WINDOW_MODE:
+                        factory = _QueueWindowTrace
                     payload = payload[1]
                 check(type(payload) is Scope)
                 check(

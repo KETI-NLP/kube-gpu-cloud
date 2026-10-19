@@ -1,6 +1,14 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
-## v0.768 현재 — 기대 응답 receipt의 직접 MQI 결속·821통과+보정2재통과
+## v0.769 현재 — global 큐 전이 무효화와 원래 Raw-before-Gap·관련899통과
+
+[현재 구현·검증·잔여](../../design/gsp-queue-transition-window.md)·[봉인 근거](../../evidence/gsp-queue-transition-window-2026-10-19.json). 다른 cgroup의 큐 초기화/실패 정리/최종 정리7개 LR을 OS2hook에서 집계하며 원래 master sticky error→Raw COMMIT→Gap/소유 cleanup을 연결했다. 새7-frame/7-link closed profile만 추가하며 기존 mode·한도·서명·현재 lease/CAS·원래 S1·기존 전달/복구/중앙 회계를 보존한다. 실제 같은 Spark 단일15/36/18·두 thread8/24/12/overlap5쌍·전이0·7link/miss0·FD복원·읽기18+actual각22명령exit0다. 실제 reset 양성/생성 세대·여러 큐·다중노드·whole 설치/원래 source live 수용은 아니다.
+
+같은 고정 source1822의 관련46파일899수집/실행/통과·실패/오류/skip0·warning12(8+4)다.450/449 실제 terminal/JUnit/nodeid/전후SHA·정적8/관련4명령exit0·audit d22aa8a0/result99363462/raw171을 대조했다. 신규76 포함·중간33/신규76 중복 가산0·초기 TEST 조기 decode1실패 보정/보존·보호 완화0이다. 전체750파일23457수집만/최신 전수0다. map12/FD35/value97680byte·추가 kernel payload/PID/포인터 역참조0·새 권한/OS/driver/설치/DB35/제품DB/Unknown/Credit/slot 변경0·SQL001..062/lock/원본11/동결45/옛 서명 보존이다.
+
+다음 **P1-O3/R2**는 birth-bearing 원래 queue incarnation·재초기화·파괴/receipt 결속과 간접 allocator/reset·비동기/공유/위임/지연·원래 source/S1/current·내구 전달·exact580 완전 지원·독립 allocation/end/fence/FD-VMA다. 전이0을 그 증명으로 바꾸지 않는다. 이후 같은 사용자GPU/LWS·중앙 비영 정산/지원 다중노드 → 동일 설치P2 → 고정P3/RC·최종 안정 소스 전수이며 선택 범위 확대·진단 승격·과거Gap/Unknown 소급·새source 우회 없이 첫 배포판을 닫는다. 현재 첫 배포판은 미완료다.
+
+## v0.768 이력 — 기대 응답 receipt의 직접 MQI 결속·821통과+보정2재통과
 
 [현재 계약·실제 범위·다음](../../design/gsp-direct-receipt-queue.md)·[봉인 근거](../../evidence/gsp-direct-receipt-queue-2026-10-19.json). 같은 호출/동번호의 여러 큐를 시간·last-RX로 합치지 않도록 공개 OBJRPC 필드와 원래 receipt slot을 직접 결속했다. 기존5hook에 map1/FD1·고정 읽기16byte만 추가하고 old mode/서명/한도·원래 actor/S1·Raw-before-decode·현재 lease/CAS·기존 전달/복구/중앙 회계를 보존한다.
 

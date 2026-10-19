@@ -17,6 +17,20 @@ from test_observation_ingest import registration
 
 
 def coverage(mode=gsp.JOINT_MODE):
+    if mode == gsp.QUEUE_WINDOW_MODE:
+        rows = coverage(gsp.RECEIPT_QUEUE_MODE)
+        kinds = ["queue-memset", "queue-free", *[r["kind"] for r in rows]]
+        return [
+            dict(
+                kind=k,
+                link_id=801 + i,
+                program_id=901 + i,
+                program_tag="a" * 16,
+                kernel_probe_missed=0,
+                BPF_recursion_missed=0,
+            )
+            for i, k in enumerate(kinds)
+        ]
     return [
         dict(
             kind=kind,
