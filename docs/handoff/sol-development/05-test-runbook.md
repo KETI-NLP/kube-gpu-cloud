@@ -1,6 +1,16 @@
 # 05 — 개발·시험·빌드·증거 기록 실행 안내
 
-## v0.796 현재 — 실제 pending event destroy·386 관련 회귀
+## v0.797 현재 — 실 CUDA native256 Gap·별도1024 interval/374 회귀
+
+[계약·범위·잔여](../../design/cuda-native-interval-capacity.md)·[봉인 증거](../../evidence/cuda-native-interval-capacity-2026-10-20.json). `/tmp/gp797-native-cuda.7b7Sry19/source-final2.json`·`staticfinal-collect.stdout`·`final.xml`/terminal의 literal ID를 대조한다. **13파일374수집/실행/통과·신규37·경고4·실패/오류/skip0·732.11초·정적5/wheel build1/import1 exit0·전체 수집/실행0**이다. 기존 Starlette2/명시 TEST fork2 경고·초기 mypy3/사적 wheel 준비 SyntaxError와 준비37은 별도 보존/가산0이다. 최종 source/기대값은 실행 중 바꾸거나 원래 핸들을 중단하지 않았다.
+
+`actual-*`의31hook·Raw20/92624·header256/error1·`rm-windows-gap`과 `history-*`의 별도 completion404/opaque63·Raw2/65616, `wide-*`의 별도 interval404/clock808/error0·Raw2/131184를 구분한다. 세 원문은각 파일/dir fsync→SHA ACK→해석 순서며 원래 child pidfd를 계속 보유했다. private file ACK는 제품 source/S1이 아니다. 세 CUDA25호출(0:22/600:3)·자기 정리/exit0/부모 FD·위치/자기 빈 cgroup 제거·probe miss0다. 모두 자식 생존 중 seal/read하고 관측 close 후 종료해 **exit callback 전체 수용은 아니다**.
+
+`compat-result.json`의 기존24 BPF 프로그램/state/projection byte 동일과 old Gap 불변을 확인한다. 새1024 native-only mode는 자동 factory/typed/task/GSP·S1/physical 승격이 없고 기존 wire/fragment 상한은 유지한다. offline wheel340 source 일치/import를 확인했으나 설치하지 않았다. `post-preservation.json`의770/46/22prefix/sibling·제품6/image718·raw254/audit `9284e015`/result `092162b7`·이전199/239/218/SQL62/lock/원본11/동결45·자기 live0·DB35 I/O0다.
+
+**다음:** native1024의 typed/S1 bounded frame·chunk 이식, opaque mapping/등록·원래 pidfd 종료/Raw 순서·독립 전체 증거·whole factory/live source/S1 → 사용자 GPU/LWS 비영 중앙 정산/다중노드 → 동일 설치P2 → 고정P3/RC·안정 source 전체 회귀다. 같은 실패나 세 실제 실험을 반복하지 않는다.
+
+## v0.796 이력 — 실제 pending event destroy·386 관련 회귀
 
 [계약·실패·한계](../../design/cuda-stream-completion-qualification.md)·[봉인 증거](../../evidence/cuda-stream-completion-qualification-2026-10-20.json). `/tmp/gp796-stream.9QTccrkM/source-final2.json`·`static-collect.stdout`·`related-final.xml`/terminal의 literal ID를 대조한다. **9파일386수집/실행/통과·신규49·경고2·실패/오류/skip0·정적5exit0·전체 수집/실행0·build/rollout0**이다. package/기존1917source·SQL/lock은 동일하며 새 설치/전수를 발명하지 않는다.
 

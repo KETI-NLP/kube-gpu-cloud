@@ -19,6 +19,8 @@ from gpu_platform_agent.runtime_rm_cleanup_probe import check
 Scope = completion.Scope
 MODE = "rm-dispatch-windows"
 LIMIT = 256
+LARGE_LIMIT = 1024
+LARGE_MODE = "rm-dispatch-windows-1024"
 RECORD_BYTES = 128
 ACTIVE_BYTES = 32
 STATE_BYTES = completion.STATE_BYTES
@@ -41,7 +43,11 @@ def instructions(
     allocation_fd=None,
     task_binding=None,
     task_incarnations=False,
+    capacity=LIMIT,
 ):
+    check(type(capacity) is int and capacity in {LIMIT, LARGE_LIMIT})
+    # Larger native intervals are NOT a port of the typed/task/GSP lanes.
+    check(capacity == LIMIT or allocation_fd is task_binding is None)
     check(type(task_incarnations) is bool and (not task_incarnations or task_binding is not None))
     check(type(scope) is Scope and type(kind) is str and kind in OFFSETS)
     check(all(type(fd) is int and 0 <= fd < 2**31 for fd in (state_fd, records_fd, active_fd)))
@@ -96,10 +102,10 @@ def instructions(
             e(op, dst=2, src=6, off=saved * 8)
             b(0x5D, "error", dst=1, src=2)
         e(0x79, dst=8, src=7, off=16)
-        b(0x35, "error", dst=8, imm=LIMIT)
+        b(0x35, "error", dst=8, imm=capacity)
         e(0xB7, dst=8, imm=1)
         e(0xDB, dst=7, src=8, off=16, imm=1)
-        b(0x35, "error", dst=8, imm=LIMIT)
+        b(0x35, "error", dst=8, imm=capacity)
         e(0x7B, dst=10, src=8, off=-24)
         e(0x63, dst=10, src=8, off=-4)
     else:
@@ -107,7 +113,7 @@ def instructions(
         e(0x79, dst=1, src=8, off=0)
         b(0x15, "error", dst=1, imm=0)
         e(0x07, dst=1, imm=-1)
-        b(0x35, "error", dst=1, imm=LIMIT)
+        b(0x35, "error", dst=1, imm=capacity)
         e(0x7B, dst=10, src=1, off=-24)
         e(0x63, dst=10, src=1, off=-4)
         for field, register, width in ((8, 20, 8), (16, 21, 4), (20, 23, 4)):
@@ -240,11 +246,12 @@ def instructions(
     return b"".join(p.code)
 
 
-def project(scope, before, records, after):
+def project(scope, before, records, after, *, capacity=LIMIT):
     """Raw scalar projection only; semantic validation must follow Raw COMMIT."""
     check(type(scope) is Scope and type(before) is type(after) is bytes)
+    check(type(capacity) is int and capacity in {LIMIT, LARGE_LIMIT})
     check(len(before) == len(after) == STATE_BYTES)
-    check(type(records) is bytes and len(records) == LIMIT * RECORD_BYTES)
+    check(type(records) is bytes and len(records) == capacity * RECORD_BYTES)
     for raw in (before, after):
         check(raw[96:] == bytes(232))
     matches = all(
@@ -252,7 +259,7 @@ def project(scope, before, records, after):
         for raw in (before, after)
     )
     return dict(
-        mode=MODE,
+        mode=MODE if capacity == LIMIT else LARGE_MODE,
         frames=(before[8:64] + after[8:64], records),
         status=dict(
             scope_matches=matches,
@@ -265,10 +272,22 @@ def project(scope, before, records, after):
 class _WindowTrace(history._HistoryTrace):
     """Same owned loader/one-way arm+seal; no old-mode or actor replacement."""
 
+    CAPACITY = LIMIT
+    records_fd: int | None
+    records_pin: tuple[int, int] | None
+
     def __init__(self, current, scope):
+        self.window_policy = type(self), self.CAPACITY
         self.active_fd = self.active_pin = None
         self.sample_attempted = False
         super().__init__(current, scope)
+
+    def _capacity(self):
+        self._owned()
+        check(self.window_policy == (type(self), self.CAPACITY))
+        check(type(self.CAPACITY) is int and self.CAPACITY in {LIMIT, LARGE_LIMIT})
+        check(self.CAPACITY == LIMIT or type(self) is _LargeWindowTrace)
+        return self.CAPACITY
 
     def kinds(self):
         return ("call-exit", "call-entry")  # all hooks live before explicit arm
@@ -289,22 +308,31 @@ class _WindowTrace(history._HistoryTrace):
         return fd, identity
 
     def _record_identity(self):
-        return self._identity(self.records_fd, (2, 4, RECORD_BYTES, LIMIT, 0))
+        return self._identity(self.records_fd, (2, 4, RECORD_BYTES, self._capacity(), 0))
 
     def _fresh(self):
+        capacity = self._capacity()  # Before inherited maps or any native IO.
         super()._fresh()
         if self.active_pin is not None:
-            check(self._identity(self.active_fd, (1, 8, ACTIVE_BYTES, LIMIT, 0)) == self.active_pin)
+            check(
+                self._identity(self.active_fd, (1, 8, ACTIVE_BYTES, capacity, 0)) == self.active_pin
+            )
 
     def create_threads_map(self):
+        capacity = self._capacity()
         check(self.active_fd is self.active_pin is None)
-        self.active_fd = self._keep(self._bpf(0, struct.pack("=5I", 1, 8, ACTIVE_BYTES, LIMIT, 0)))
-        self.active_pin = self._identity(self.active_fd, (1, 8, ACTIVE_BYTES, LIMIT, 0))
+        self.active_fd = self._keep(
+            self._bpf(0, struct.pack("=5I", 1, 8, ACTIVE_BYTES, capacity, 0))
+        )
+        self.active_pin = self._identity(self.active_fd, (1, 8, ACTIVE_BYTES, capacity, 0))
         return self.active_fd
 
     def extra_maps(self):
+        capacity = self._capacity()
         check(self.records_fd is None and self.records_pin is None)
-        self.records_fd = self._keep(self._bpf(0, struct.pack("=5I", 2, 4, RECORD_BYTES, LIMIT, 0)))
+        self.records_fd = self._keep(
+            self._bpf(0, struct.pack("=5I", 2, 4, RECORD_BYTES, capacity, 0))
+        )
         self.records_pin = self._record_identity()
         _OriginTrace.extra_maps(self)
         code = history.seal_instructions(self.map_fd, self.scope)
@@ -325,7 +353,14 @@ class _WindowTrace(history._HistoryTrace):
         self.seal_fd = self._keep(self._bpf(5, attr))
 
     def instructions(self, kind):
-        return instructions(self.map_fd, self.records_fd, self.active_fd, self.scope, kind)
+        return instructions(
+            self.map_fd,
+            self.records_fd,
+            self.active_fd,
+            self.scope,
+            kind,
+            capacity=self._capacity(),
+        )
 
     def sample(self):
         self._owned()
@@ -334,8 +369,9 @@ class _WindowTrace(history._HistoryTrace):
         self._fresh()
         before = self._map()
         reserved = struct.unpack_from("<Q", before, 16)[0]
-        records = bytearray(LIMIT * RECORD_BYTES)
-        for index in range(min(reserved, LIMIT)):
+        capacity = self._capacity()
+        records = bytearray(capacity * RECORD_BYTES)
+        for index in range(min(reserved, capacity)):
             key, value = c.c_uint32(index), c.create_string_buffer(RECORD_BYTES)
             self._bpf(
                 1,
@@ -345,4 +381,17 @@ class _WindowTrace(history._HistoryTrace):
         after = self._map()
         # Preserve copied bytes for the original owner's Raw -> ScopeLost
         # handling. No post-read admission may discard already observed raw.
-        return project(self.scope, before, bytes(records), after), self._coverage_rows()
+        return project(
+            self.scope, before, bytes(records), after, capacity=capacity
+        ), self._coverage_rows()
+
+
+class _LargeWindowTrace(_WindowTrace):
+    """Explicit 1024-call native-only lane, never fallback or legacy Raw upgrade.
+
+    Same two qualified points and one-way arm/seal/read. Typed resources,
+    task lineage, GSP and authenticated source/S1 require their OWN port; this
+    class does not widen their maps or change any existing profile/wire bytes.
+    """
+
+    CAPACITY = LARGE_LIMIT

@@ -1,6 +1,14 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
-## v0.796 현재 — 추가 승인·전역 안정성 조건 없이 실제 CUDA 지연 검증
+## v0.797 현재 — 실제 native 용량 병목 보정·기존 안전/호환 경계 유지
+
+[구현·실제/LOCAL·다음](cuda-native-interval-capacity.md)·[봉인 증거](../evidence/cuda-native-interval-capacity-2026-10-20.json). 실제 CUDA 첫 할당 전의 native256 포화를 확인한 뒤, 기존 completion1024로404개 규모를 측정하고 새 명시1024 interval lane에서404개를 수용했다. opaque63은 실제 실패63건이 아니며 첫256 Gap을 고쳐 쓰지 않았다. 기본/typed24 BPF vector는 byte 동일이다. **typed/task/GSP·공식 source/S1 선택은 아직 기존 경계**이고 새 회계기·권한·hook point/host 설치나 전역 heap/PID 안정성 조건은 없다.
+
+고정 source1920 관련374수집/실행/통과·신규37·경고4·정적5/wheel2exit0·전체 수집/실행0이다. 실제 private fsync ACK·원래 비특권 child/pidfd·자기 cgroup2GiB/64PID 정리/위치·FD복원은 제품 source/S1·exit callback·물리/정산 수용이 아니다. raw254/audit `9284e015`/result `092162b7`·770/46/22prefix/sibling/제품6/image718·이전199/239/218/SQL62/lock/원본11/동결45·자기 live0·DB35/Unknown/Credit/slot 쓰기0다. 준비37/타입3/사적 wheel 준비 오류는 별도 보존/가산0이다.
+
+**다음:** 완료한 세 CUDA/native 실험 반복 대신1024 용량을 typed 이력/같은 원래 source/S1 bounded frame·chunk에 이식한다. opaque mapping/등록·원래 pidfd 종료/Raw 순서·GPU kernel/deferred/GSP·전체 FD/VMA/위임·독립 allocation/end/fence·whole factory/live 관측 → 같은 사용자 GPU/LWS 비영 중앙 정산/지원 다중노드 → 동일 설치P2 → 고정P3/RC·안정 source 전체 회귀다. Unknown 우회·선택 확대0·**첫 팀 사용 배포판 미완료**다.
+
+## v0.796 이력 — 추가 승인·전역 안정성 조건 없이 실제 CUDA 지연 검증
 
 [구현·실제/LOCAL·다음](cuda-stream-completion-qualification.md)·[봉인 증거](../evidence/cuda-stream-completion-qualification-2026-10-20.json). 이미 승인된 Spark/helper에서 자기 원래 비특권 자식/pidfd만 사용해 pending recorded event destroy0≠후속 stream 완료를 실제 확인했다. 이어 gate 명시 진행·event0·16KiB 데이터 일치·자기 cleanup/exit0/부모 FD복원이다. 새 hook/권한/서비스/설치·global heap0·전체 PID 무변화 조건을 더하지 않았다. 명시적 시험 도구이지 새 제품 권위/회계기/source나 자동 fallback이 아니다.
 

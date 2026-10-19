@@ -65,14 +65,19 @@ def decode(projection, scope: windows.Scope, *, current: Callable[[], windows.Sc
         type(projection) is dict and set(projection) == {"mode", "frames", "status"},
         "rm-windows-shape",
     )
-    _check(projection["mode"] == windows.MODE, "rm-windows-mode")
+    _check(
+        type(projection["mode"]) is str
+        and projection["mode"] in {windows.MODE, windows.LARGE_MODE},
+        "rm-windows-mode",
+    )
+    capacity = windows.LARGE_LIMIT if projection["mode"] == windows.LARGE_MODE else windows.LIMIT
     frames, status = projection["frames"], projection["status"]
     _check(type(frames) is tuple and len(frames) == 2, "rm-windows-frames")
     header, raw = frames
     _check(
         type(header) is type(raw) is bytes
         and len(header) == 112
-        and len(raw) == windows.LIMIT * windows.RECORD_BYTES,
+        and len(raw) == capacity * windows.RECORD_BYTES,
         "rm-windows-frames",
     )
     _check(
@@ -87,18 +92,18 @@ def decode(projection, scope: windows.Scope, *, current: Callable[[], windows.Sc
     )
     _check(
         armed == 2
-        and reserved == completed <= windows.LIMIT
+        and reserved == completed <= capacity
         and callbacks == errors == open_calls == 0
         and clock == reserved * 2,
         "rm-windows-gap",
     )
-    calls, events = _decode_calls(raw, scope, reserved=reserved, clock=clock)
+    calls, events = _decode_calls(raw, scope, reserved=reserved, clock=clock, capacity=capacity)
     _check(events == set(range(1, clock + 1)), "rm-windows-clock")
     check_current()
     return Batch(calls)
 
 
-def _decode_calls(raw, scope, *, reserved, clock):
+def _decode_calls(raw, scope, *, reserved, clock, capacity=windows.LIMIT):
     """Shared closed scalar/interval checks; caller proves its WHOLE clock.
 
     Joint GSP observations legitimately occupy clock entries between native
@@ -106,11 +111,13 @@ def _decode_calls(raw, scope, *, reserved, clock):
     This returns metadata only, never source/GSP/generation authority.
     """
     _check(type(scope) is windows.Scope, "rm-windows-scope")
-    _check(type(reserved) is int and 0 <= reserved <= windows.LIMIT, "rm-windows-gap")
-    _check(type(clock) is int and 0 <= clock <= 4096, "rm-windows-clock")
     _check(
-        type(raw) is bytes and len(raw) == windows.LIMIT * windows.RECORD_BYTES, "rm-windows-frames"
+        type(capacity) is int and capacity in {windows.LIMIT, windows.LARGE_LIMIT},
+        "rm-windows-capacity",
     )
+    _check(type(reserved) is int and 0 <= reserved <= capacity, "rm-windows-gap")
+    _check(type(clock) is int and 0 <= clock <= 4096, "rm-windows-clock")
+    _check(type(raw) is bytes and len(raw) == capacity * windows.RECORD_BYTES, "rm-windows-frames")
     calls: list[Call] = []
     events: set[int] = set()
     workers: dict[int, list[tuple[int, int]]] = {}
@@ -155,7 +162,7 @@ def _decode_calls(raw, scope, *, reserved, clock):
         )
     _check(
         raw[reserved * windows.RECORD_BYTES :]
-        == bytes((windows.LIMIT - reserved) * windows.RECORD_BYTES),
+        == bytes((capacity - reserved) * windows.RECORD_BYTES),
         "rm-windows-tail",
     )
     return tuple(calls), events

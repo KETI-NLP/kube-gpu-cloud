@@ -1,6 +1,14 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
-## v0.796 현재 — P1-O3/R2-A 실제 CUDA stream 지연·완료 구성요소
+## v0.797 현재 — P1-O3/R2-A CUDA native 용량의 실제 원인/명시1024 lane
+
+[구현·실제/LOCAL·다음](../../design/cuda-native-interval-capacity.md)·[봉인 증거](../../evidence/cuda-native-interval-capacity-2026-10-20.json). 기존31hook/256 lane은 실제 CUDA 첫 할당 전에 포화됐다. 첫 Raw의 Gap은 보존하고 별도 completion1024·신규 interval1024에서 각각404개/opaque63을 수집·해석했다. 기본/typed24 BPF vector byte 동일·새 권한/hook point/회계기0다. **새 lane은 native-only이며 typed/task/GSP와 공식 source/S1 선택을 바꾸지 않았다.** private fsync ACK/자식 생존 중 Raw는 실제 제품 head/ACK·exit callback·물리/fence 권위가 아니다.
+
+관련13파일374수집/실행/통과·신규37·경고4·정적5/wheel2exit0·전체 수집/실행0이다. 자기 원래 pidfd/cgroup/UID65532·cap0·정리/exit0/FD·위치·controller/sibling 복원, 기존770/46/22prefix/제품6/image718 보존이다. raw254/audit `9284e015`/result `092162b7`·이전199/239/218/SQL62/lock/원본11/동결45·DB35/Unknown/Credit/slot 쓰기0·이번 Unknown 재조회0다. 준비37·타입3/사적 준비 오류는 별도/가산0이다.
+
+**다음 필수 개발·시험:**1024 native 용량을 typed descriptor/backing/file/task 및 **같은 원래 source/S1의 bounded frame/chunk 계약**으로 이식한다. opaque mapping/등록·원래 pidfd 양성 종료와 Raw 순서·GPU kernel/deferred/GSP·전체 FD/VMA/위임·독립 allocation/end/fence → whole factory Create·anchor·Start/exit·재시작/live 관측 → 같은 사용자 GPU/LWS 비영 중앙 정산/지원 다중노드 → 동일 설치P2 → 고정P3/RC·안정 source 전체 회귀다. 완료한 세 실험 반복/과거 Gap 재명명·Unknown 새 project/source 우회·선택 확대0·**첫 팀 사용 배포판 미완료**다.
+
+## v0.796 이력 — P1-O3/R2-A 실제 CUDA stream 지연·완료 구성요소
 
 [계약·실제/LOCAL·잔여](../../design/cuda-stream-completion-qualification.md)·[봉인 증거](../../evidence/cuda-stream-completion-qualification-2026-10-20.json). 같은 승인 Spark의 원래 비특권 자식/pidfd/birth에서 pending recorded event destroy0 뒤 두 번째 event의 NOT_READY600을 확인하고, 자기 gate 명시 진행 뒤 event 완료·실제16KiB 데이터·자기 자원 정리/exit0을 검증했다. GPU kernel/driver 내부 deferred destruction·전체 FD/VMA/위임·물리/fence/source/S1·사용자 정산 수용은 아니다. 새 권한/hook/설치/중앙 회계0이다.
 

@@ -17,11 +17,12 @@ from test_rm_dispatch_history import VM as Memory
 class VM(Memory):
     ACTIVE = 0x20000000
 
-    def __init__(self, selected=None):
+    def __init__(self, selected=None, *, capacity=w.LIMIT):
+        self.capacity = capacity
         self.scope = selected or scope()
         self.mem, self.hash, self.pointers = {}, {}, {}
         self.write(self.STATE, w.initial_state(self.scope))
-        self.write(self.RECORDS, bytes(w.LIMIT * w.RECORD_BYTES))
+        self.write(self.RECORDS, bytes(self.capacity * w.RECORD_BYTES))
         self.put(self.STATE + 8, 1)
         self.group = self.scope.group_id
         self.reads, self.helpers = [], []
@@ -35,10 +36,16 @@ class VM(Memory):
 
     @property
     def records(self):
-        return self.read(self.RECORDS, w.LIMIT * w.RECORD_BYTES)
+        return self.read(self.RECORDS, self.capacity * w.RECORD_BYTES)
 
     def projection(self, before=None, after=None):
-        return w.project(self.scope, before or self.state, self.records, after or self.state)
+        return w.project(
+            self.scope,
+            before or self.state,
+            self.records,
+            after or self.state,
+            capacity=self.capacity,
+        )
 
     def batch(self, **kw):
         return decode.decode(
@@ -78,7 +85,7 @@ class VM(Memory):
         return self.run(self.program(kind), worker)
 
     def program(self, kind):
-        return w.instructions(17, 18, 19, self.scope, kind)
+        return w.instructions(17, 18, 19, self.scope, kind, capacity=self.capacity)
 
     def begin(self, data=None, **kw):
         return self.event("call-entry", data, **kw)
@@ -92,7 +99,7 @@ class VM(Memory):
     def allowed(self, address, size, context=False):
         return (
             self.STATE <= address <= self.STATE + w.STATE_BYTES - size
-            or self.RECORDS <= address <= self.RECORDS + w.LIMIT * w.RECORD_BYTES - size
+            or self.RECORDS <= address <= self.RECORDS + self.capacity * w.RECORD_BYTES - size
             or self.STACK - 512 <= address <= self.STACK - size
             or any(base <= address <= base + w.ACTIVE_BYTES - size for base in self.hash.values())
             or any(
@@ -186,7 +193,7 @@ class VM(Memory):
                         value = 0 if self.missing_state else self.STATE
                     elif regs[1] == 18:
                         index = self.get(regs[2], 4)
-                        assert index < w.LIMIT
+                        assert index < self.capacity
                         value = 0 if self.missing_records else self.RECORDS + index * w.RECORD_BYTES
                     elif regs[1] in self.extra_arrays:
                         base, width, count = self.extra_arrays[regs[1]]
@@ -218,7 +225,7 @@ class VM(Memory):
                             else -17
                             if key in table
                             else -7
-                            if len(table) >= w.LIMIT
+                            if len(table) >= self.capacity
                             else 0
                         )
                         if value == 0:
@@ -236,7 +243,7 @@ class VM(Memory):
                         else -17
                         if key in self.hash
                         else -7
-                        if len(self.hash) >= w.LIMIT
+                        if len(self.hash) >= self.capacity
                         else 0
                     )
                     if value == 0:

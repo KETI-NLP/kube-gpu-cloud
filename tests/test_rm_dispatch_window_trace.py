@@ -14,13 +14,13 @@ from test_rm_dispatch_completion import alloc, scope
 from test_rm_dispatch_windows import VM, pair
 
 
-def loader(monkeypatch):
+def loader(monkeypatch, *, trace_type=None, capacity=w.LIMIT):
     monkeypatch.setattr(shared, "_cpus", lambda: (0, 19))
-    trace = w._WindowTrace(lambda: None, scope())
+    trace = (trace_type or w._WindowTrace)(lambda: None, scope())
     state = configure(monkeypatch, trace)
     old_bpf, old_extra = trace._bpf, trace._extra_call
     state.update(
-        records=bytes(w.LIMIT * w.RECORD_BYTES),
+        records=bytes(capacity * w.RECORD_BYTES),
         active_identity=500,
         record_identity=501,
         record_reads=[],
@@ -31,9 +31,9 @@ def loader(monkeypatch):
     def bpf(command, raw):
         if command == 0:
             shape = struct.unpack("=5I", raw)
-            if shape == (1, 8, w.ACTIVE_BYTES, w.LIMIT, 0):
+            if shape == (1, 8, w.ACTIVE_BYTES, capacity, 0):
                 return 500
-            if shape == (2, 4, w.RECORD_BYTES, w.LIMIT, 0):
+            if shape == (2, 4, w.RECORD_BYTES, capacity, 0):
                 return 501
         if command == 15 and struct.unpack_from("=I", raw)[0] in {500, 501}:
             selected, size, ptr = struct.unpack("=IIQ", raw)
@@ -43,7 +43,7 @@ def loader(monkeypatch):
                 state["active_identity" if selected == 500 else "record_identity"],
                 8 if selected == 500 else 4,
                 w.ACTIVE_BYTES if selected == 500 else w.RECORD_BYTES,
-                w.LIMIT,
+                capacity,
                 0,
             )
             c.memmove(ptr, data + bytes(size - len(data)), size)
@@ -51,7 +51,7 @@ def loader(monkeypatch):
         if command == 1 and struct.unpack_from("=I", raw)[0] == trace.records_fd:
             selected, zero, key, ptr, flags = struct.unpack("=IIQQQ", raw)
             index = c.c_uint32.from_address(key).value
-            assert selected == 501 and zero == flags == 0 and index < w.LIMIT
+            assert selected == 501 and zero == flags == 0 and index < capacity
             state["record_reads"].append(index)
             if index == state["read_failure"]:
                 raise OSError("TEST uncertain original record copy")
@@ -66,7 +66,7 @@ def loader(monkeypatch):
     def extra(command, raw):
         if command == 10 and struct.unpack_from("=I", raw)[0] == getattr(trace, "seal_fd", None):
             state["seal_runs"] += 1
-            vm = VM(trace.scope)
+            vm = VM(trace.scope, capacity=capacity)
             vm.write(vm.STATE, state["raw"])
             result = vm.seal()
             state["raw"] = vm.state

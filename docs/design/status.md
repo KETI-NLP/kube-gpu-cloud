@@ -1,4 +1,14 @@
-# v0.796 현재 — 실제 CUDA stream 대기·event destroy·완료 구분
+# v0.797 현재 — 실제 CUDA의 native256 포화 확인·명시1024 interval 구현
+
+[구현·실제/LOCAL·잔여](cuda-native-interval-capacity.md)·[봉인 증거](../evidence/cuda-native-interval-capacity-2026-10-20.json). 실제 CUDA를 기존31hook에 연결하자 첫 할당 전에 native256/error1로 포화됐고 원문20frame92624byte는 `rm-windows-gap`으로 거절됐다. 별도 기존 completion1024와 신규 명시적 native interval1024는 각각 **404개(opaque63)**를 수집·해석했다. opaque를 실패63건으로 세거나 독립 실행들을 합치지 않는다. 새 lane은 기존 두 지점·map3/값164168byte/FD11·상한/현재성/단회 수명을 재사용한다. **typed/task/GSP·제품 source/S1 factory는 아직256/기존 선택**이며 자동 fallback·새 권한/회계기0다.
+
+원래 pidfd/birth·비특권 자식/자기 cgroup2GiB·64PID에서 private Raw file/dir fsync ACK 뒤만 해석했다. 세 실행 모두 자기 CUDA 정상 완료/정리·child exit0/부모 FD·위치 복원/자기 빈 cgroup 제거·probe miss0이다. private ACK는 제품 source/S1/head/ACK가 아니며 **관측 close 뒤 exit callback은 미관측**이다. 기존256 Gap·기본/typed24개 BPF vector byte와 이전 원문은 보존했다.
+
+고정 source1920 **관련13파일374수집/실행/통과·신규37·경고4·실패/오류/skip0·732.11초·정적5/wheel build1/import1 exit0·전체 수집/실행0**다. 준비37 가산0·초기 타입3/사적 wheel 준비 SyntaxError 보존·실행 중 source 수정/중단0이다. raw254/audit `9284e015`/result `092162b7`·이전199/239/218·SQL62/lock/원본11/동결45·770/46/22prefix/sibling/제품6 보존·image718/rollout0·자기 live0·DB35/제품 source/Unknown/Credit/slot 쓰기0·이번 Unknown 재조회0다.
+
+**다음 P1-O3/R2-A:** 같은256 실패/completion404/wide404 반복 없이1024 native 용량을 **typed descriptor/backing/file/task와 원래 source/S1 bounded frame/chunk**로 이식한다. opaque mapping/등록·원래 pidfd 종료와 Raw 순서·GPU kernel/deferred/GSP·전체 FD/VMA/위임·독립 allocation/end/fence를 연결한다. whole factory/live 관측 → 같은 사용자 GPU/LWS 비영 중앙 정산/지원 다중노드 → 동일 설치P2 → 고정P3/RC·안정 source 전체 회귀가 남는다. Unknown 우회·전역 heap/PID 조건·선택 확대0·**첫 팀 사용 배포판 미완료**다.
+
+# v0.796 이력 — 실제 CUDA stream 대기·event destroy·완료 구분
 
 [계약·실제/LOCAL·한계·다음](cuda-stream-completion-qualification.md)·[봉인 증거](../evidence/cuda-stream-completion-qualification-2026-10-20.json). import 시 GPU 접근 없는 명시적 자기 CUDA 시험을 구현했다. 같은 승인 Spark의 **원래 pidfd/birth·비특권 UID65532/cap5종0** 자식에서 기록한 pending event query600→destroy0 뒤에도 두 번째 recorded event query600,600을 확인했다. 자기 CPU gate를 명시 진행한 뒤 synchronize0/query0·실제16KiB 데이터 일치·자기 자원 cleanup/exit0·부모 FD복원이다. event destroy0·RM 통계·PID 종료를 물리/fence·정산으로 올리지 않는다. 새 hook/권한/host 설치0·중앙 회계 변경0이다.
 
