@@ -135,14 +135,14 @@ class VM:
                 registers[dst_reg] = (registers[dst_reg] + imm) & mask
             elif op == 0x57:
                 registers[dst_reg] &= imm & mask
-            elif op in (0x62, 0x7A, 0x7B):
+            elif op in (0x62, 0x63, 0x7A, 0x7B):
                 address = registers[dst_reg] + off
-                size = 4 if op == 0x62 else 8
+                size = 4 if op in (0x62, 0x63) else 8
                 assert (
                     self.STATE <= address <= self.STATE + m.STATE_BYTES - size
                     or self.STACK - 512 <= address <= self.STACK - size
                 )
-                self.put(address, registers[src_reg] if op == 0x7B else imm, size)
+                self.put(address, registers[src_reg] if op in (0x63, 0x7B) else imm, size)
             elif op in (0x61, 0x79):
                 address = registers[src_reg] + off
                 size = 4 if op == 0x61 else 8
@@ -197,7 +197,9 @@ class VM:
                 else:
                     assert imm == 113
                     size, address = registers[2], registers[3]
-                    assert size in (4, 16, 48, 60, 96, 112)
+                    assert size in {4, 16, 48, 60, 96, 112} | {
+                        amount for _, amount in getattr(m, "ENTRY_READS", ())
+                    }
                     assert (address, size) in (
                         tuple(
                             (src + off, amount)

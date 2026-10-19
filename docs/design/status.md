@@ -1,4 +1,14 @@
-# v0.756 현재 — 실제 자기 root Free TX/RX 포착·다음 성공 generation 연결
+# v0.757 현재 — 실제 커널 RM 완료 출처·관련845통과·원래 세대 연결 잔여
+
+[구현/실제 커널 결과/다음](rm-kernel-dispatch-witness.md)·[봉인 기록](../evidence/rm-kernel-dispatch-witness-2026-10-19.json). mutable user ioctl readback은 계속 제외하고 공개 trace 가능 OS wrapper의 RM 호출 직후+1492에서 커널 scalar 헤더만 읽는 내부 collector를 구현했다. 고정 signed ARM ELF2080byte/SHA·CALL/RELA/8명령·수정 없는 NVOS 선언3/host C assertion15를 대조했다. 같은 Spark에서 두 offset 비활성 등록만 먼저 확인하고, 실제 자기 native root의 커널 dispatch/parameter0·반환 root/worker 일치를 포착했다.
+
+actual hook1/map328/관측FD5/nativeFD1/arm1/read1·kernel 읽기24/canonical32·포인터/params/user-memory 읽기0·current23/link/miss0·profiler/FD집합 복원·자기 Free0/exit0·22명령exit0이다. 별도 비활성 검사22명령exit0·보호/권한/host/OS/driver/whole설치/DB35/Unknown/중앙 정산 변경0이다. 단일 witness는 동결되며 원래 source/S1·완전 세대/연속 inventory/end/fence/LWS/정산 권위는 아니다. 기존 journal/회계기를 중복 구현하지 않는다.
+
+**관련12파일845수집/실행/통과·신규101·실패/오류/skip0·warning2**, 최신 source1755의 **706파일22638수집만·전수 실행0**이다. 정적7+관련2명령exit0·audit2809f9/결과110359/raw96·초기 import/runner 오류·GDB 잘못된 해석 보존·중간81/이전692 가산0이다. 기준1751/22448 원래전수는 session46489 유지·03:41:16UTC19536 닫힌통과/실패·skip0/2live·6terminal이며 최종/새소스 전수로 가산하지 않는다. main reader 종료/감사 전 별도 branch에서만 검토·커밋한다.
+
+다음 **P1-O3/R2**는 성공한 여러 root/client/object의 bounded 완전 native 이력/재사용 세대·다른 alloc/XFER/legacy/실패/공유/위임/지연/경쟁/유실/재시작→원래 source/S1/current·GSP/queue·기존 raw/headACK/archive 및 명시적580 완전 범위·독립 allocation/end/fence/FD-VMA다. 이어 같은 사용자GPU/LWS·중앙 **비영** 정산/다중노드→동일 설치P2→고정P3/RC·최종 고정소스 전수다. mutable readback/단일 root를 전체 권위로 승격·ALL삭제/부분fallback·같은 승인/OS 반복·Unknown 우회·선택 기능0·첫 배포판 미완료다.
+
+# v0.756 이력 — 실제 자기 root Free TX/RX 포착·다음 성공 generation 연결
 
 [실제 결과/다음 구현](gsp-free-actual-capture.md)·[봉인 증거](../evidence/gsp-free-actual-capture-2026-10-19.json). 같은 승인 Spark/helper에서 자기 정상 RM root/explicit-VA-only Device/Subdevice를 생성하고, 그 native root의 실제 GSP Free TX/RX96+96byte를 포착했다. checksum/RPC sequence/대상 일치·수신 status3개0·native 생성/Free0·실제 exit0이다. global2hook/private400byte/관측FD8/nativeFD2/arm1/map read1·링크/miss0/current40·profiler/원래FD집합 복원·22/22명령exit0이다. source/generation/queue label은 아직 미적격이며 물리 반환·fence·원래 source/S1·사용자LWS/정산 권위는 false다.
 

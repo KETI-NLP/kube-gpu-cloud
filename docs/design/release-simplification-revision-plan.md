@@ -1,6 +1,12 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
-## v0.756 현재 — 승인 범위 안 실제 Free 수집·성공 generation의 다음 경로 확인
+## v0.757 현재 — mutable 결과 재독 제외 유지·커널 결과 출처의 실제 수용
+
+[커널 RM 완료 witness](rm-kernel-dispatch-witness.md)·[봉인 기록](../evidence/rm-kernel-dispatch-witness-2026-10-19.json). v737의 사용자 버퍼 경로 제외를 재대조하고, 실제 커널 결과가 아직 user-copy 전인 공개 wrapper+1492를 exact ELF/C ABI로 특정했다. 같은 승인 환경에서 비활성 offset2개 등록·FD복원을 먼저 확인한 뒤 hook1·kernel scalar24byte로 자기 native root의 성공을 실제 포착했다. notrace/core 보호·권한/OS를 바꾸거나 단일 root/Free0을 전체 authority로 올리지 않았다.
+
+기존 emitter/owned FD·단회 arm/정리를 재사용하고 기본 offset0은 유지했다. 관련845통과·신규101·전체22638수집만·이전692/중간81 가산0이다. 실제 observer source/S1/원래 실행/전체 이력·generation/end/fence 수용은 남아 있으며 기존 중앙 회계·journal과 Unknown 경계는 같다. 다음 완전 bounded native 이력/원래 source/GSP/queue·기존 전달→사용자GPU/LWS·비영정산/다중노드→동일설치P2→고정P3/RC·최종안정소스전수로 닫는다. 같은580 ALL3·OS·단일 root/설치 반복/재승인·선택 기능0·첫 배포판 미완료다.
+
+## v0.756 이력 — 승인 범위 안 실제 Free 수집·성공 generation의 다음 경로 확인
 
 [실제 Free TX/RX](gsp-free-actual-capture.md)·[봉인 근거](../evidence/gsp-free-actual-capture-2026-10-19.json). 같은 dedicated 개발 클러스터 승인/observer envelope를 대조해 동일2hook·관측FD8·단회arm을 유지하고 map328→400/자기 Free96+96byte 차이를 구체화한 뒤 실행했다. 같은 범위의 승인·OS·설치를 반복하지 않았다. 자기 정상 native root의 실제 양방향 checksum/sequence/RX status0·FD복원을 확인했지만 caller generation/queue/source label을 인증하거나 정산 권위를 만들지는 않는다.
 

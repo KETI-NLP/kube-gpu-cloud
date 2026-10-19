@@ -93,7 +93,10 @@ def configure(monkeypatch, trace):
                     "ffffffff81000000 T GspMsgQueueSendCommand [nvidia]\nffffffff82000000 t portMemCopy [nvidia]\nffffffff83000000 T os_mem_copy [nvidia]\n"
                 )
             assert self.path == "/sys/kernel/tracing/available_filter_functions"
-            return StringIO("os_mem_copy [nvidia]\n" if state["fault"] != "notrace" else "")
+            names = sorted({trace.function(kind)[:-1].decode() for kind in trace.kinds()})
+            return StringIO(
+                "" if state["fault"] == "notrace" else "".join(n + " [nvidia]\n" for n in names)
+            )
 
     monkeypatch.setattr(m, "Path", TestPath)
     monkeypatch.setattr(shared, "Path", TestPath)
@@ -144,12 +147,13 @@ def configure(monkeypatch, trace):
             struct.pack_into("=I", data, 48, os.getuid())
             struct.pack_into("=Q", data, 208, int(state["fault"] == "recursion"))
         else:
-            program, (name, ret), cookie = state["links"][selected]
+            program, (name, ret, offset), cookie = state["links"][selected]
             nameptr = struct.unpack_from("=Q", c.string_at(ptr, size), 24)[0]
             c.memmove(nameptr, name + b"\0", len(name) + 1)
             data = bytearray(64)
             struct.pack_into("=III", data, 0, 7, selected, program)
             struct.pack_into("=I", data, 16, 4 if ret else 3)
+            struct.pack_into("=I", data, 36, offset + int(state["fault"] == "offset"))
             struct.pack_into("=Q", data, 40, 0xFEEDEADBEEF)
             struct.pack_into("=Q", data, 48, int(state["fault"] == "miss"))
             struct.pack_into("=Q", data, 56, cookie + int(state["fault"] == "cookie"))
@@ -197,9 +201,11 @@ def configure(monkeypatch, trace):
         assert struct.unpack_from("=Q", raw, 40)[0] == 1
         assert args[2].value == -1 and args[3].value == 0 and args[5].value == 8
         name = c.string_at(struct.unpack_from("=Q", raw, 56)[0])
-        assert name == b"os_mem_copy"
+        assert name in {trace.function(kind)[:-1] for kind in trace.kinds()}
+        offset = struct.unpack_from("=Q", raw, 64)[0]
+        assert offset in {trace.probe_offset(kind) for kind in trace.kinds()}
         result = fd()
-        state["events"][result] = (name, bool(struct.unpack_from("=Q", raw, 8)[0]))
+        state["events"][result] = (name, bool(struct.unpack_from("=Q", raw, 8)[0]), offset)
         return result
 
     def ioctl(selected, op, arg):

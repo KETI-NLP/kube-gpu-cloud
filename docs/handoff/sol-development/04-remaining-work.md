@@ -1,6 +1,14 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
-## v0.756 현재 — 실제 자기 Free쌍 완료·원래 성공 generation 연결 잔여
+## v0.757 현재 — 커널 완료 출처 실제 수용·완전 native 이력/S1 연결 잔여
+
+[구현/실제/다음 계약](../../design/rm-kernel-dispatch-witness.md)·[봉인 검증](../../evidence/rm-kernel-dispatch-witness-2026-10-19.json). 사용자 버퍼 반환 재독이 아니라 공개 trace 가능한 OS wrapper의 RM CALL 직후+1492에서 실제 kernel `arg_copy`의 scalar24byte만 읽었다. 자기 native root와 kernel dispatch/parameter0·반환 handle/worker 일치·1hook/map328/관측FD5/nativeFD1/단회 arm/read·current23·link/miss0·profiler/FD복원·Free0/exit0·22명령exit0이다. root 한 건의 성공 출처이며 원래 source/S1/세대/연속 inventory/physical/LWS/정산 수용은 아니다.
+
+**관련12파일845수집/실행/통과·신규101·실패/오류/skip0**, 전체 **706파일22638수집만·새전수 실행0**이다. 원문 C assertion15/합성3·정적7+관련2명령exit0·raw96감사·초기 오류/중간81 보존·이전692 가산0이다. source1755/나머지1750·보존45/원본11/SQL001..062/uv.lock 유지·DB35/Unknown/oldGap/기존 중앙 회계 변경0·같은 설치물은 보존/whole최신화0이다. 원래1751/22448전수는 같은46489 유지·03:41:16UTC19536 닫힌통과/관측실패·skip0/2live·6terminal이며 reader 종료/감사 전 main 통합0이다.
+
+다음 **P1-O3/R2**: 여러 root/client/object의 완전 bounded native 이력/재사용 세대·다른 alloc/XFER/legacy/오류/경쟁/공유/위임/지연·유실/상한/재시작을 구현·시험하고 원래 source/S1/current·GSP allocation/Free/queue custody→기존 내구 raw/headACK/archive·철회/응답유실에 연결한다. 단일 동결 witness를 완전 inventory로 바꾸거나 mutable user readback·notrace core hook을 되살리지 않는다. 명시적580 전체관측/독립 allocation/end/fence/FD-VMA→같은 사용자GPU/LWS/중앙 **비영** 정산/다중노드→동일 설치P2→고정P3/RC·최종 안정소스 전수로 종료한다. 같은580 ALL3/OS/단일 root 반복·새 config 질문·선택 기능0·첫 배포판 미완료다.
+
+## v0.756 이력 — 실제 자기 Free쌍 완료·원래 성공 generation 연결 잔여
 
 [실제 결과/계약/다음](../../design/gsp-free-actual-capture.md)·[봉인 기록](../../evidence/gsp-free-actual-capture-2026-10-19.json). 기존 loader로 같은 승인 Spark/helper의 자기 정상 root/Device/Subdevice→Free를 실제 실행했다. TX/RX96+96byte의 checksum/sequence/native 대상 일치·RX status3개0·native 호출/exit0·2hook/400byte/관측FD8/nativeFD2/arm1/read1/current40·link/miss0·profiler/FD집합 복원을 확인했다. capture22명령exit0·생산/TEST 변경0이며 원래 source/S1·완전 generation/queue·physical/end/fence/사용자LWS/정산 권위는 아니다.
 

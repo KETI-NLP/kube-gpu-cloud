@@ -196,6 +196,9 @@ class _UVMTrace(_Trace):
     def function(self, kind):
         return self.CREATE_FUNCTION if kind.startswith("create") else self.DESTROY_FUNCTION
 
+    def probe_offset(self, kind):
+        return 0  # Existing profiles remain exact function-entry/return probes.
+
     def initial_state(self):
         return dict(
             created_entries=0,
@@ -273,7 +276,10 @@ class _UVMTrace(_Trace):
             check(
                 link_type == 7 and identity > 0 and prog_id == struct.unpack_from("=I", prog, 4)[0]
             )
-            check(name.value == expected_name and struct.unpack_from("=I", data, 36)[0] == 0)
+            check(
+                name.value == expected_name
+                and struct.unpack_from("=I", data, 36)[0] == self.probe_offset(kind)
+            )
             check(struct.unpack_from("=I", data, 16)[0] == (4 if kind.endswith("return") else 3))
             check(struct.unpack_from("=Q", data, 56)[0] == cookie)
             # Runtime instruction address at offset40 is NEVER returned/logged.
@@ -357,6 +363,10 @@ class _UVMTrace(_Trace):
                     struct.pack_into("=IIQ", attr, 0, pmu, 128, int(kind.endswith("return")))
                     struct.pack_into("=Q", attr, 40, 1)
                     struct.pack_into("=Q", attr, 56, c.addressof(symbol))
+                    offset = self.probe_offset(kind)
+                    check(type(offset) is int and 0 <= offset < 2**20 and offset % 4 == 0)
+                    check(not kind.endswith("return") or offset == 0)
+                    struct.pack_into("=Q", attr, 64, offset)
                     data = c.create_string_buffer(bytes(attr), len(attr))
                     fd = self.libc.syscall(
                         c.c_long(self.perf_number),
