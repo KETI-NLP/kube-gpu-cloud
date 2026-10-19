@@ -1,6 +1,12 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
-## v0.760 현재 — 같은 actor/S1·공통 정리 재사용, 적격성 gate는 유지
+## v0.761 현재 — 같은 실제 kernel call로 전후 결속, 시간/handle 추정은 제외
+
+[커널 호출 구간](rm-kernel-call-windows.md)·[봉인 증거](../evidence/rm-kernel-call-windows-2026-10-19.json). 기존 완료 순번만으로 GSP/세대를 주장하지 않고 같은 public wrapper의 입력·출력/worker/arg_copy를 묶는 bounded 내부 collector를 추가했다. 별도 source·journal·회계기·권한·OS 변경 없이 단일 worker15쌍과 두 worker4쌍/실제 overlap2쌍·자체 정리/FD복원을 검증했다. 관련589통과·신규63·전체22864수집만·raw139·agent wheel299source byte/import2명령exit0이며 기존1767은 모두 그대로다.
+
+이는 GSP/queue나 original source/S1·물리/정산 권위의 대체물이 아니다. 다음 P1-O3/R2에서 **같은 활성 kernel invocation에 GSP copy를 실제 stamp**하고, asynchronous/unmatched·queue/client/object 수명·유실/위임/지연과 새 explicit S1 mode의 원문/복구를 닫는다. 기존 ALL gate 삭제/부분fallback이나 handle/TID/time-only join으로 쉽게 보이는 성공을 만들지 않는다. 명시적 완전 지원 범위/독립 allocation/end/fence→같은 사용자GPU/LWS·기존 중앙 비영 정산/다중노드→동일 설치P2→고정P3/RC·최종 고정 소스 전수 순서를 유지한다. 같은 승인/완료 OS 반복·Unknown/oldGap 소급·선택기능0이다.
+
+## v0.760 이력 — 같은 actor/S1·공통 정리 재사용, 적격성 gate는 유지
 
 [원래 history actor 연결](original-rm-history-actor.md). 새 worker/source/회계기를 만들지 않고 기존 actor/mailbox·원래 호출자의 권한 rendezvous·원래 S1의 CAS/원문/정리·기존 relay를 사용한다. 기본 설정은 새 hook0, 명시적 opt-in만 Create 전에 arm하며 Read intent 뒤 seal/sample·Raw commit 뒤 decode한다. 미commit Ready의 link를 종료 기록으로 만들지 않는 공통 정리 보정은 실제 신뢰 경계를 줄이지 않고 불필요한 정리 실패를 해소한다.
 

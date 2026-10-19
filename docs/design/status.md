@@ -1,4 +1,14 @@
-# v0.760 현재 — 원래 actor/S1의 단회 이력 연결·관련507통과
+# v0.761 현재 — 실제 커널 호출 전후 결속·두 worker 경쟁 수용·관련589통과
+
+[계약/실제/다음](rm-kernel-call-windows.md)·[봉인 증거](../evidence/rm-kernel-call-windows-2026-10-19.json). 기존 완료 순번을 인과관계로 해석하지 않고 공개 OS wrapper의 호출 직전1488/직후1492에서 같은 full pid_tgid·원래 kernel arg_copy·command/size를 대조한다. bounded ARRAY/HASH·단회 발행/arm/seal/read·미완성/재진입/누락/현재성/경쟁 Gap·자체 FD 정리를 구현했다. GSP copy의 같은 invocation stamp와 원래 source/S1의 새 explicit mode는 아직 잔여이며 옛 mode·ALL gate/회계기를 바꾸지 않는다.
+
+같은 승인 Spark에서 **단일 worker15개 native 입력/출력 쌍/30경계·자기 Root3**, 별도 **두 worker4쌍/8경계·실제 overlapping interval2쌍/자기 Root2**를 수용했다. parameter/native0·각 observingFD11/nativeFD3 또는2·arm1/seal1/sample1/current48 또는31·link/miss0·자기 단회Free/FD복원·actual exit0, preflight18+actual각22=62명령exit0다. host/권한/OS/driver/기존22prefix/제품/DB35/Unknown/정산 변경0·whole설치0·physical/정산 권위false다. 메타데이터 Free0·seal은 GPU 반환/fence가 아니다.
+
+**관련9파일589수집/실행/통과·신규63·실패/오류/skip0·warning2**, 최신1771의 **715파일22864수집만·최신 전수 실행0**이다. 정적7+관련2exit0·audit955ead/resultb12d7f/raw139·offline agent wheel299source byte/import2명령exit0·기존1767/SQL001..062/uv.lock/동결45/원본11 유지다. 초기 style/type 진단 보정·중간44/13/63 가산0이다.
+
+다음 **P1-O3/R2**: 같은 활성 kernel call에 실제 GSP copy를 stamp·queue/client/object 수명 및 비동기/unmatched/유실/위임/지연을 결속하고 원래 actor/source/S1·기존 chunk/outbox/API/archive/headACK에 새 explicit mode를 연결한다. completion order·handle/TID/time-only join은 하지 않는다. exact580 완전 지원 범위/독립 allocation/end/fence/FD-VMA→같은 사용자GPU/LWS·기존 중앙 **비영** 정산/지원 다중노드→동일 설치P2→고정P3/RC·최종 고정 소스 전수다. 같은 승인/완료 OS/ALL3 반복·Unknown/oldGap 소급/새source 우회·선택기능0·첫 배포판 미완료다.
+
+# v0.760 이력 — 원래 actor/S1의 단회 이력 연결·관련507통과
 
 [계약/구현/다음](original-rm-history-actor.md)·[봉인 증거](../evidence/original-rm-history-actor-2026-10-19.json). 기존 original actor/mailbox/권한 rendezvous에 고정 history port를 연결하고 같은 S1의 Begin→Ready→arm→Read intent→seal/sample→Raw commit→decode를 사용한다. 공식 선언의 명시적 opt-in만 native Create 전에 설치하며 기본 설정의 새 hook은0이다. 동일 source/attempt/cgroup 유도·기존 outbox/API/archive/headACK·현재 권한/CAS/불변 원문/정리 경계를 유지하고 source/key/table/journal/회계기를 추가하지 않는다.
 

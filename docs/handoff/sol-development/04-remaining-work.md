@@ -1,6 +1,14 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
-## v0.760 현재 — 같은 original actor/S1 연결 구현·관련507통과·actual 결속 잔여
+## v0.761 현재 — 실제 커널 호출 전후 구간·서로 겹친 두 worker 수용·GSP/S1 잔여
+
+[계약/실제/다음](../../design/rm-kernel-call-windows.md)·[봉인 기록](../../evidence/rm-kernel-call-windows-2026-10-19.json). 공개 wrapper1488/1492에서 full pid_tgid·같은 kernel arg_copy/command/size로 입력과 출력을 묶었다. 새 bounded map/단회 발행·arm/seal/read·source loss/재진입/미완성/누락/마지막 slot/원래 FD 정리를 검증했고, 완료 순번이나 reused handle을 RM/GSP 인과관계로 바꾸지 않는다. 기존 source/key/table/journal/회계기·옛 S1/wire/ALL gate 변경0이다.
+
+같은 승인 Spark의 단일 worker **15개 actual native 입력/출력 쌍/30경계/Root3**, 별도 두 worker **4쌍/8경계/actual cross-worker overlapping2쌍/Root2**다. observingFD11/nativeFD3 또는2·status0·arm/seal/sample각1·link/miss0·자기 단회Free/FD집합 복원·actual exit0·preflight18+actual22각2=62명령exit0이다. whole설치/host/권한/OS/driver/DB35/Unknown/중앙 정산 변경0이며 metadata 결과·seal은 GPU 반환/fence가 아니다. 관련9파일 **589수집/실행/통과·신규63·실패/오류/skip0·warning2**, 최신1771의 **715파일22864수집만·최신 전수 실행0**이다. 정적7+관련2/오프라인 agent wheel299source byte/import2명령exit0·audit955ead/resultb12d7f/raw139·기존1767/SQL001..062/lock/동결45/원본11 유지·중간 통과 가산0이다.
+
+다음 **P1-O3/R2**: 같은 활성 kernel call에서 실제 GSP copy의 invocation ID를 남기고 client/object·queue 수명·비동기/unmatched 응답·유실/위임/지연을 구분한다. 이 새 mode를 원래 actor/source/S1 및 기존 raw-before-decode/chunk/outbox/API/archive/headACK·철회/재시작에 결속해야 한다. 옛 actual 원문을 새 source/S1 수용으로 재명명하지 않는다. 이어 exact580 명시적 완전 지원 범위·독립 allocation/end/fence/FD-VMA→같은 사용자GPU/LWS·중앙 **비영** 정산/지원 다중노드→동일 설치P2→고정P3/RC·최종 안정 소스 전수다. 동일 승인/완료 OS/ALL3 반복·partial fallback/ALL삭제·Unknown/oldGap 소급/새source 우회·선택기능0·첫 배포판 미완료다.
+
+## v0.760 이력 — 같은 original actor/S1 연결 구현·관련507통과·actual 결속 잔여
 
 [계약/구현/다음](../../design/original-rm-history-actor.md)·[봉인 증거](../../evidence/original-rm-history-actor-2026-10-19.json). 기존 actor의 고정 history port와 원래 호출자 권한 rendezvous를 재사용해 Begin/Ready→단회 arm→Read intent→단회 seal/sample→Raw commit 후 decode를 연결했다. 공식 선언의 명시적 opt-in만 Create 전에 설치하고 기존 relay/outbox/API/archive/headACK를 사용한다. 원래 actor가 종료되면 같은 스레드 terminal을 join하고 final links/close metadata만 인계한다. 새 source/key/thread/table/journal/회계기는 없다.
 
