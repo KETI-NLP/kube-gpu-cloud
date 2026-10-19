@@ -1,6 +1,16 @@
 # 05 — 개발·시험·빌드·증거 기록 실행 안내
 
-## v0.795 현재 — 공개 RM 클래스 입력 guard·309 회귀/실제 단일 창
+## v0.796 현재 — 실제 pending event destroy·386 관련 회귀
+
+[계약·실패·한계](../../design/cuda-stream-completion-qualification.md)·[봉인 증거](../../evidence/cuda-stream-completion-qualification-2026-10-20.json). `/tmp/gp796-stream.9QTccrkM/source-final2.json`·`static-collect.stdout`·`related-final.xml`/terminal의 literal ID를 대조한다. **9파일386수집/실행/통과·신규49·경고2·실패/오류/skip0·정적5exit0·전체 수집/실행0·build/rollout0**이다. package/기존1917source·SQL/lock은 동일하며 새 설치/전수를 발명하지 않는다.
+
+`inputs-result.json`의 library/header SHA·19symbol·CUDA API0과 `actual-{intent,result,terminal}.json`의 단일 실제 실행을 확인한다. 원래 pidfd/birth·UID65532/cap5종0에서 기록한 pending event query600→destroy0·다음 event query600,600→gate 명시 진행→synchronize0/query0·16KiB SHA 일치다. 실제 CUDA API25(0:22/600:3)·cleanup 오류0/gate 만료0·자식 exit0/부모 FD복원이다. RM 비영 mask는 pending/complete에서 같지만 정확 수치 동등/전체 반환으로 해석하지 않는다. 기존 제품 source/S1·회계 경로에는 입력하지 않았다.
+
+준비43·초기 `related.xml`374통과/12 setup 오류·`retry.xml`12 setup 오류는 가산0이다. `failure-context-*`는 `/usr` root-owner 매핑 검사까지 원인을 추적한다. 원래 host 소유권 환경의 `final_verify`에서 source/기대값/검사 변경 없이386건 모두 통과했다. 초기 import 준비 실패2회는 원격 GPU 실행 전 종료다. local PG는 새 `/tmp` fixture만 사용했다.
+
+`post-preservation.json`의770/46/22prefix/sibling·제품6/image718·원문199/audit `87d0397b`/result `d1a0307b`·이전239/103/218/SQL62/lock/원본11/동결45·자기 live0/DB35 I/O0를 확인한다. 다음은 원래 composite capture의 GPU kernel/driver deferred/GSP·전체 FD/VMA/위임/독립 allocation/end/fence·whole factory/live source/S1 → 사용자 GPU/LWS 비영 중앙 정산·다중노드 → 동일 설치P2 → 고정P3/RC·안정 source 전체 회귀다.
+
+## v0.795 이력 — 공개 RM 클래스 입력 guard·309 회귀/실제 단일 창
 
 [계약·실패·한계](../../design/rm-public-class-query-scope.md)·[봉인 증거](../../evidence/rm-public-class-query-scope-2026-10-20.json). `/tmp/gp795-device.a5D58dnH/source-final.json`·`static-final-collect.stdout`·`related-final.xml`/terminal을 literal ID로 대조한다. **7파일309수집/실행/통과·신규23·경고2·실패/오류/skip0·정적5/wheel build1/import1 exit0·전체 수집/실행0**다. 기존 profile/wire/pids signature는 유지한다. 실험 Device 선택지와 그 source321통과는 출하/최종 가산0이며 기존 reader 종료 뒤에만 최종 코드를 고정했다.
 

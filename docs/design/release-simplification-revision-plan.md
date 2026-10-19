@@ -1,6 +1,14 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
-## v0.795 현재 — 잘못된 Device 선택지 제거·실제 클래스 범위로 판단
+## v0.796 현재 — 추가 승인·전역 안정성 조건 없이 실제 CUDA 지연 검증
+
+[구현·실제/LOCAL·다음](cuda-stream-completion-qualification.md)·[봉인 증거](../evidence/cuda-stream-completion-qualification-2026-10-20.json). 이미 승인된 Spark/helper에서 자기 원래 비특권 자식/pidfd만 사용해 pending recorded event destroy0≠후속 stream 완료를 실제 확인했다. 이어 gate 명시 진행·event0·16KiB 데이터 일치·자기 cleanup/exit0/부모 FD복원이다. 새 hook/권한/서비스/설치·global heap0·전체 PID 무변화 조건을 더하지 않았다. 명시적 시험 도구이지 새 제품 권위/회계기/source나 자동 fallback이 아니다.
+
+고정 source1919/기존1917동일·관련386수집/실행/통과·신규49·경고2·정적5exit0·전체 수집/실행0·build/rollout0이다. sandbox 소유권 때문에 생긴 초기374통과/12 setup 오류·재현12오류는 source/기대값/검사 완화 없이 원래 host 환경에서386건 전부 재검증했다. raw199/audit `87d0397b`/result `d1a0307b`·770/46/22prefix/제품6/image718·이전239/103/218/SQL62/lock/원본11/동결45·자기 live0·DB35/Unknown/Credit/slot 쓰기0다. 실제 CUDA API25회와 pytest 수는 구분한다.
+
+**다음:** 완료한 OS/V6/ALL·동기 CUDA/IPC/event 시험 반복이 아닌 exact580 composite inventory/원래 native capture의 GPU kernel·driver deferred/GSP·전체 FD/VMA/위임·독립 allocation/end/fence·원래 whole factory/live source/S1 → 같은 사용자 GPU/LWS 비영 중앙 정산/지원 다중노드 → 동일 설치P2 → 고정P3/RC·안정 source 전체 회귀다. Unknown 우회·선택 확대0·**첫 배포판 미완료**다.
+
+## v0.795 이력 — 잘못된 Device 선택지 제거·실제 클래스 범위로 판단
 
 [계약·실제/TEST·다음](rm-public-class-query-scope.md)·[봉인 증거](../evidence/rm-public-class-query-scope-2026-10-20.json). 범용 내부 함수의 Device 분기를 공개 ioctl 기능으로 해석하지 않는다. 실험 선택지를 제거하고 기존 Subdevice 요청의 닫힌 입력 guard만 보완했다. 같은 승인 Spark·원래 비특권 자식/pidfd·같은16KiB NO_MAP 유지 중 클래스 추가 전후의 false/false/true/false 가시성을 확인했지만 CUDA/전체 physical·정산으로 올리지 않는다. 불필요한 global heap0 조건이나 새 승인/hook/source/회계기는 추가하지 않는다.
 

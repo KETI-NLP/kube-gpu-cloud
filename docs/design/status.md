@@ -1,4 +1,14 @@
-# v0.795 현재 — 공개 RM 클래스 범위 보정·같은 메모리의 실제 대조
+# v0.796 현재 — 실제 CUDA stream 대기·event destroy·완료 구분
+
+[계약·실제/LOCAL·한계·다음](cuda-stream-completion-qualification.md)·[봉인 증거](../evidence/cuda-stream-completion-qualification-2026-10-20.json). import 시 GPU 접근 없는 명시적 자기 CUDA 시험을 구현했다. 같은 승인 Spark의 **원래 pidfd/birth·비특권 UID65532/cap5종0** 자식에서 기록한 pending event query600→destroy0 뒤에도 두 번째 recorded event query600,600을 확인했다. 자기 CPU gate를 명시 진행한 뒤 synchronize0/query0·실제16KiB 데이터 일치·자기 자원 cleanup/exit0·부모 FD복원이다. event destroy0·RM 통계·PID 종료를 물리/fence·정산으로 올리지 않는다. 새 hook/권한/host 설치0·중앙 회계 변경0이다.
+
+고정 source1919/기존1917동일 **관련9파일386수집/실행/통과·신규49·경고2·실패/오류/skip0·정적5exit0·전체 수집/실행0·build/rollout0**이다. 준비43·초기374통과/12 setup 오류·재현12오류는 가산0이다. `/usr` root→nobody sandbox 매핑 거절을 추적하고 source/기대값/검사 완화 없이 원래 host 소유권 환경에서386건 전부를 실행했다. 실제 CUDA API25회(0:22/예상600:3)는 pytest 수와 구분한다.
+
+Spark770/46/22prefix/sibling·제품6 이전 기준 보존·image718/rollout0·raw199/audit `87d0397b`/result `d1a0307b`·이전239/103/218/SQL62/lock/원본11/동결45·자기 live0·DB35/제품 source/Unknown/Credit/slot 쓰기0다. 이번 Unknown 업무 재조회0·최신 전체 설치/whole factory 수용은 아니다.
+
+**다음 P1-O3/R2-A:** 완료한 OS/V6/ALL·동기 CUDA/IPC·이번 event 실험 반복 없이 exact580 composite inventory·원래 native capture에 GPU kernel/driver deferred/GSP·전체 FD/VMA/위임·독립 allocation/end/fence·원래 source/S1를 연결한다. whole factory Create·anchor·Start/exit·재시작/live 제품 관측 → 같은 사용자 GPU/LWS 비영 중앙 정산/지원 다중노드 → 동일 설치P2 → 고정P3/RC·안정 source 전체 회귀가 남는다. 불필요한 global heap0/전체 PID 안정성·Unknown 우회·선택 확대0·**첫 배포판 미완료**다.
+
+# v0.795 이력 — 공개 RM 클래스 범위 보정·같은 메모리의 실제 대조
 
 [계약·실제/TEST·한계·다음](rm-public-class-query-scope.md)·[봉인 증거](../evidence/rm-public-class-query-scope-2026-10-20.json). 공개 GET_PIDS dispatch와 범용 내부 Device 분기가 다름을 확인했다. 실험용 Device 선택지는 제거하고 기존 CLASS0/Subdevice2080/count950/초기 배열0 입력만 current/ioctl 전에 검사한다. 기존 v1 wire/profile/current·source/S1·중앙 회계 유지·새 authority/source/회계기0이다.
 

@@ -1,6 +1,14 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
-## v0.795 현재 — P1-O3/R2-A RM 공개 dispatch와 실제 클래스 가시성
+## v0.796 현재 — P1-O3/R2-A 실제 CUDA stream 지연·완료 구성요소
+
+[계약·실제/LOCAL·잔여](../../design/cuda-stream-completion-qualification.md)·[봉인 증거](../../evidence/cuda-stream-completion-qualification-2026-10-20.json). 같은 승인 Spark의 원래 비특권 자식/pidfd/birth에서 pending recorded event destroy0 뒤 두 번째 event의 NOT_READY600을 확인하고, 자기 gate 명시 진행 뒤 event 완료·실제16KiB 데이터·자기 자원 정리/exit0을 검증했다. GPU kernel/driver 내부 deferred destruction·전체 FD/VMA/위임·물리/fence/source/S1·사용자 정산 수용은 아니다. 새 권한/hook/설치/중앙 회계0이다.
+
+관련9파일386수집/실행/통과·신규49·경고2·정적5exit0·전체 수집/실행0·build/rollout0다. 기존1917source 동일·초기374통과/12 setup 오류와 재현12오류는 sandbox root-owner 매핑으로 추적했고, source/기대값/검사 변경 없이 원래 host 환경에서 최종386건을 모두 실행했다. 실제 API25회(0:22/600:3)·원문199/audit `87d0397b`/result `d1a0307b`·770/46/22prefix/제품6 보존·image718·이전239/103/218/SQL62/lock/원본11/동결45·DB35/Unknown/Credit/slot 쓰기0·이번 Unknown 재조회0다.
+
+**다음 필수 개발·시험:** 완료한 OS/V6/ALL·동기 CUDA/IPC·event 실험 반복 대신 exact580 composite inventory/원래 native capture에 GPU kernel·driver deferred/GSP·전체 FD/VMA/위임과 독립 allocation/end/fence·원래 source/S1를 연결한다. whole factory Create·anchor·Start/exit·재시작/live 제품 관측 → 같은 사용자 GPU/LWS 비영 중앙 정산/지원 다중노드 → 동일 설치P2 공식 여정/복구 → 고정P3/RC·안정 source 전체 회귀다. Unknown 새 source/project 우회·불필요한 global heap0/전체 PID 안정성·선택 확대0·**첫 배포판 미완료**다.
+
+## v0.795 이력 — P1-O3/R2-A RM 공개 dispatch와 실제 클래스 가시성
 
 [계약·실제/TEST·잔여](../../design/rm-public-class-query-scope.md)·[봉인 증거](../../evidence/rm-public-class-query-scope-2026-10-20.json). 범용 Device 내부 분기는 공개 GET_PIDS의 Device query가 아니다. 실험용 선택지는 제거하고 지원 Subdevice 입력의 class/capacity/zero-row guard만 남겼다. 같은 Spark의 원래 비특권 자식/pidfd/birth에서 같은16KiB NO_MAP sysmem을 유지한 **가시성 false/false/true/false**를 각2회 확인했다. Subdevice 추가 전후의 자기 클래스 범위이며 전체 CUDA memory·물리/fence·정산 수용이 아니다. 새 unrelated global heap 조건도 추가하지 않는다.
 
