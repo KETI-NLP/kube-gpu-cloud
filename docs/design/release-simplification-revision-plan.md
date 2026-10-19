@@ -1,6 +1,14 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
-## v0.792 현재 — 예약 전 현재 권한 확인과 명시 정리의 조건 분리
+## v0.793 현재 — 기존 수집/회계를 재사용한 사용자 import 수명 연결
+
+[계약·실제/LOCAL·다음](original-user-import-lifetimes.md)·[봉인 증거](../evidence/original-user-import-lifetimes-2026-10-20.json). 기존 사용자 선택 view에 같은 원래 세대의 file/exporter callback을 불변 참조로 연결했다. 새 hook/profile/Raw 형식/source/key/table/회계기·승인 단계는 추가하지 않는다. 미해결 null·세대 불일치/역순 거절과 기존 원래 pidfd/cut·Raw COMMIT/재전송·중앙 회계를 유지한다. 같은 Spark의 독립 자기 SCM 큐 두 실행은 GPU/DMA FD 부재와 callback 반환의 차이를 확인하지만 전체 위임/물리/fence·비영 정산 권위는 아니다.
+
+관련249수집/실행/통과·신규16·경고11·정적5/wheel2exit0·전체 수집/실행0이다. 사적 interpreter/umask 오류를 보정한 최종 결과만 집계했다. 실제2건 정상 정리·Spark770/46/22prefix/sibling·제품6 이전 기준 동일·image718/rollout0·raw218/audit `c0e73686`/result `0f1e47dc`·이전 원문/SQL62/lock/원본11/동결45 보존·DB35/중앙/Unknown/Credit/slot 쓰기0이다. Unknown 업무 재감사·최신 전체 설치 수용은 하지 않았다.
+
+**다음:** 완료된 SCM/Memory/ALL/준비를 반복하지 않고 원래 whole factory Create·anchor·Start/exit·재시작·live 제품 source/S1·전체 FD/VMA/위임·지원 inventory/지연 완료·독립 allocation/end/fence → 같은 사용자 GPU/LWS 비영 중앙 정산/지원 다중노드 → 동일 설치P2 → 고정P3/RC·안정 source 전체 회귀다. 기존 Unknown 우회·선택 기능 확대0·**첫 배포판 미완료**다.
+
+## v0.792 이력 — 예약 전 현재 권한 확인과 명시 정리의 조건 분리
 
 [계약·실제/로컬·다음](original-native-current-access.md)·[봉인 증거](../evidence/original-native-current-access-2026-10-20.json). 초기와 같은 제한 SSAR/UID 정책을 원래 poll에 연결했다. 활성화 전 bootstrap current를 앞뒤로 검사하되 활성화 후 계획된 handoff와 close를 새 생성 권한으로 막지 않는다. 기존 중앙 회계/현재 권한/CAS를 재사용한다. 신규25 CPU/AST의 철회/경쟁/정리 시험을 포함해 관련9파일300수집/실행/통과·경고2·정적5exit0·전체 수집/실행0이다. 실제 원래 초기/poll SSAR22/GET5·정상 close/exit0을 확인했고 실제 RBAC 철회/확대는 하지 않았다.
 

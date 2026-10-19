@@ -1,4 +1,14 @@
-# v0.792 현재 — 예약 전 원래 poll의 현재 권한/UID 보완·기존 Unknown 입력 확인
+# v0.793 현재 — 사용자 import의 원래 파일·exporter 수명 연결/실제 SCM 큐 검증
+
+[계약·실제/LOCAL·잔여](original-user-import-lifetimes.md)·[봉인 증거](../evidence/original-user-import-lifetimes-2026-10-20.json). 기존 사용자 선택 view에 같은 capture epoch/세대의 import·file/exporter callback 결과를 연결했다. 미해결은 null·중복/교체/역순은 거절하며 두 callback을 구분한다. 원래 pidfd/cut·Raw COMMIT/재전송·중앙 회계를 유지하고 새 hook/source/key/회계기0·물리/정산 flags=false다.
+
+동일 승인 Spark의 독립 OCI 두 실행에서 **GPU/DMA FD가 보이지 않아도 자기 SCM 큐 참조가 남으면 callback false/false**, 별도 receive/FD·큐 정리 실행은 true/true를 확인했다. 같은 자식의 자기 큐·16KiB NO_MAP/ABI14회이며 CUDA 학습/추론·전체 위임/물리 권위가 아니다. 원래 init pidfd/Start 전 cut·fork 자식 관측·각 runc5 exit0·31hook/54map/150FD·정상 정리/기존 controls 보존이다. 각 Raw20frame92624byte·각2회 LOCAL 재생/24조각29batch는 live 제품 source/S1 수용이 아니다.
+
+고정 source1915 **관련16파일249수집/실행/통과·신규16·경고11(4 shard 합계)·실패/오류/skip0·정적5exit0·wheel build/import2exit0·이번 전체 수집/실행0**다. 초기16통과/29 setup 오류·다음178통과/71 setup 오류는 가산0이며 사적 interpreter/자식 umask만 보정했다. Spark payload770/regular46/22prefix/sibling·제품6 이전 기준 동일·image718/rollout0·원문218/audit `c0e73686`/result `0f1e47dc`·이전 원문/SQL62/lock/원본11/동결45 보존·자기 live0·DB35 I/O0다. 이번 기존 Unknown 업무 재감사0·제품 DB/source/예약/Credit/slot/정산 쓰기0다.
+
+**다음 P1-O3/R2-A:** 완료한 SCM/Memory/ALL/준비 반복 대신 원래 whole native factory Create·anchor·Start/exit·재시작·live 관측 source/S1을 수용한다. 전체 FD/VMA/위임·지원 inventory/지연 완료·독립 allocation/end/fence → 같은 사용자 GPU/LWS 비영 중앙 정산/지원 다중노드 → 동일 설치P2 → 고정P3/RC·안정 source 전체 회귀가 남는다. Unknown을 적격 근거 없이 해제/우회하지 않는다. **첫 배포판 미완료**다.
+
+# v0.792 이력 — 예약 전 원래 poll의 현재 권한/UID 보완·기존 Unknown 입력 확인
 
 [계약·실제/로컬·잔여](original-native-current-access.md)·[봉인 증거](../evidence/original-native-current-access-2026-10-20.json). 초기만 검사하던 제한 SSAR/UID를 같은 원래 TLS 포트의 poll에서도 재검사하도록 보완했다. SSR 전후 신원·정확한 bool/echo/denied 모순·GET name/UID/deletion과 활성화 전 bootstrap current를 확인한다. 권한 확대/철회·대상 교체는 예약 전에 거절하며 기존 handoff/명시 close·중앙 회계/current/CAS는 유지한다. 고정 source1914 **관련9파일300수집/실행/통과·신규25·경고2·실패/오류/skip0·정적5exit0·이번 전체 수집/실행0**다. 철회/경쟁/정리는 CPU/AST fixture이며 실제 RBAC 철회는 하지 않았다.
 

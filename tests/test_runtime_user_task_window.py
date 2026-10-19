@@ -145,6 +145,10 @@ def test_original_callback_cut_before_Start_and_only_post_cut_user_calls(window)
     assert view.process_sha256 == digest(state["gpu_process"])
     assert [i[1] for i in view.invocations] == [3, 4]
     assert len(view.imports) == 1 and view.imports[0].invocation[1] == 3
+    assert len(view.import_lifetimes) == 1
+    assert view.import_lifetimes[0].invocation == view.imports[0].invocation
+    assert view.import_lifetimes[0].file_release_callback_returned is True
+    assert view.import_lifetimes[0].exporter_release_callback_returned is True
     assert not view.accounting_eligible and not view.physical_authority
     # Known Raw/history is immutable and retransmittable after the user's exit.
     s["port"]["live"] = False

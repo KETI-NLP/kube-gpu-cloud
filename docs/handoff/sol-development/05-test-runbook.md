@@ -1,6 +1,14 @@
 # 05 — 개발·시험·빌드·증거 기록 실행 안내
 
-## v0.792 현재 — 같은 원래 poll의 권한 재검사·300개 관련 회귀
+## v0.793 현재 — 사용자 import 수명·249개 관련 회귀/독립 실제 SCM 두 건
+
+[계약·실패·한계](../../design/original-user-import-lifetimes.md)·[봉인 증거](../../evidence/original-user-import-lifetimes-2026-10-20.json). `/tmp/gp793-lifetime.VTpfg0OF/source.json`·`static-collect.stdout`와 `final0..3/selected.json`/XML/terminal의 정확한 ID 다중집합을 대조한다. **16파일249수집/실행/통과(63+62+62+62)·신규16·경고11(4+2+3+2)·실패/오류/skip0·정적5exit0·offline agent wheel340 source/build1/import1 exit0·전체 수집/실행0**다. 초기16통과/29 setup 오류·다음178통과/71 setup 오류를 가산하지 않는다. root-owned devsafe interpreter와 시험 자식 umask022만 보정했으며 사적 root0700/parent077·제품 신원/모드 비교는 유지했다. PG는 새 `/tmp` fixture만 사용했다.
+
+`queue-retained-stdout`·`queue-retained-safe-result.json`·`queue-retained-lifetime.json`과 대응 `received-and-closed-*`를 확인한다. 두 실제 capture의 epoch가 다르므로 전후 한 이력으로 결합하지 않는다. 첫 Raw 시점의 자기 GPU/DMA FD0·큐socket1·callback false/false와 두 번째 실행의 receive/FD·큐 close 후 true/true를 대조한다. 첫 실행의 최종 큐 정리는 observer close 뒤이며 첫 Raw를 바꾸지 않는다. 실제 원래 init pidfd/OCI runc5·자기 비특권 자식14 ABI·임시31hook/54map/150FD·정리/controls/sibling 보존은 구성요소 증거다. CUDA kernel/사용자 LWS·전체 위임/물리/정산 수용이 아니다.
+
+각 `*-replay1.json`/`*-replay2.json`은 fresh interpreter의 **LOCAL TEST scope/서명 wrapper** 결과다. 원래20frame92624byte·24조각29batch 동일을 검증하지만 live 제품 source/S1/현재 pidfd 권위는 아니다. `post-preservation.json`의 Spark770/46/22prefix/제품6 이전 기준 보존과 audit218·`c0e73686`/`0f1e47dc`·옛 원문/SQL62/lock/원본11/동결45·자기 live0/DB35 I/O0을 확인한다. 제품 image718/rollout0·이번 Unknown 업무 재감사0/중앙 변경0이다. 다음은 원래 whole factory/live source/S1·독립 전체 권위/사용자 LWS 비영 정산·다중노드 → 동일 설치P2 → 고정P3/RC·안정 source 전체 회귀다.
+
+## v0.792 이력 — 같은 원래 poll의 권한 재검사·300개 관련 회귀
 
 [계약·실제/로컬·한계](../../design/original-native-current-access.md)·[봉인 증거](../../evidence/original-native-current-access-2026-10-20.json). `/tmp/gp792-current.I5PhxuMd/source.json`/`collect.stdout`/`related.xml`/terminal의 정확한 ID를 대조한다. **9파일300수집/실행/통과·신규25·경고2·정적5exit0·전체 수집/실행0**이다. 준비25통과/초기 lint2건은 별도며 가산하지 않는다. CPU/AST fixture가 실제 poll/close 분기·권한 철회/확대·UID/echo/신원 변경·예약 전 경쟁 거절을 시험한 것이며 실제 RBAC를 철회하지 않았다.
 

@@ -46,6 +46,10 @@ def test_original_callback_seed_and_child_calls_use_same_committed_window(window
     assert [i[1] for i in view.invocations] == [3, 4]
     assert {i[1] for i in view.task_generations} == {2}
     assert all(c.worker >> 32 == 300 for c in h.last_task_generations.allocations.native.calls)
+    assert len(view.import_lifetimes) == len(view.imports) == 1
+    assert view.import_lifetimes[0].buffer_generation == view.imports[0].buffer_generation
+    assert view.import_lifetimes[0].file_release_callback_returned is True
+    assert view.import_lifetimes[0].exporter_release_callback_returned is True
     assert not view.physical_authority and not view.accounting_eligible
     window["port"]["live"] = False
     assert h.retain(expected_head="0" * 64) == raw and h.last_user_task_view is view
