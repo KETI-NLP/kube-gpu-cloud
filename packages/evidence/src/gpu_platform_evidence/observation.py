@@ -87,6 +87,7 @@ def batch(value, registered):
     if type(value) is dict and value.get("schema") in {
         "gsp-diagnostic-projection-v1",
         "gsp-diagnostic-chunks-v1",
+        "gsp-diagnostic-chunks-v2",
     }:
         from gpu_platform_evidence import gsp_observation
 

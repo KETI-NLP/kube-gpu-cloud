@@ -3,9 +3,14 @@
 import ctypes as c
 import struct
 
-from gpu_platform_evidence.runtime_gsp_diagnostic import TASK_LINEAGE_MODE
+from gpu_platform_evidence.runtime_gsp_diagnostic import TASK_LINEAGE_LARGE_MODE, TASK_LINEAGE_MODE
 
-from gpu_platform_agent.rm_task_file_capture import _TaskFileCapture, _TaskFileNative, _TaskGraph
+from gpu_platform_agent.rm_task_file_capture import (
+    _TaskFileCapture,
+    _TaskFileNative,
+    _TaskFileTrace,
+    _TaskGraph,
+)
 from gpu_platform_agent.runtime_rm_cleanup_probe import check
 
 
@@ -29,7 +34,13 @@ class _TaskLineageCapture(_TaskFileCapture):
 
     def _owned(self):
         super()._owned()
-        check(type(self) is _TaskLineageCapture and self.MODE == TASK_LINEAGE_MODE)
+        check(
+            (type(self), self.MODE)
+            in {
+                (_TaskLineageCapture, TASK_LINEAGE_MODE),
+                (_LargeTaskLineageCapture, TASK_LINEAGE_LARGE_MODE),
+            }
+        )
         check(self.TASK_ROW_BYTES == 24)
 
     def _graph_type(self):
@@ -61,3 +72,29 @@ class _TaskLineageCapture(_TaskFileCapture):
         check(super().boundary() == before and len(matches) == 1)
         self._current()
         return dict(before, origin_task=matches[0])
+
+
+class _LargeTaskLineageNative(_TaskLineageNative):
+    CAPACITY = 1024
+    MAP_SHAPES = ((1, 16, 16, 256, 0), (2, 4, 24, 256, 0), (2, 4, 4, 1024, 0))
+
+
+class _LargeLineageGraph(_LineageGraph):
+    def _native_type(self):
+        return _LargeTaskLineageNative
+
+
+class _LargeTaskFileTrace(_TaskFileTrace):
+    SHAPES = (*_TaskFileTrace.SHAPES[:3], (2, 4, 8, 1024, 0), *_TaskFileTrace.SHAPES[4:])
+
+
+class _LargeTaskLineageCapture(_TaskLineageCapture):
+    """Explicit fixed 1024 calls, SAME 256 tasks/1024 resource generations/hooks."""
+
+    MODE = TASK_LINEAGE_LARGE_MODE
+
+    def _graph_type(self):
+        return _LargeLineageGraph
+
+    def _trace_type(self):
+        return _LargeTaskFileTrace

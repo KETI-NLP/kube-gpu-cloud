@@ -12,6 +12,9 @@ MODE = "rm-native-file-custody"
 
 
 class _FileProgram(buffer._BufferProgram):
+    safe: int
+    objects: int
+
     files: int
     file_safe: int
     file_event: bool
@@ -128,6 +131,7 @@ def instructions(
     kind,
     *,
     _factory=_FileProgram,
+    capacity=256,
 ):
     check(event in {"birth", "get", "release", "file-release"} and len(shared) == 6)
     fds = (state, threads, *native, *shared, imported)
@@ -151,4 +155,5 @@ def instructions(
         "release" if event == "file-release" else event,
         kind,
         _factory=factory,
+        capacity=capacity,
     )

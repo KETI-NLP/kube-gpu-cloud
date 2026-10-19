@@ -39,7 +39,19 @@ class _TaskFileProgram(file._FileProgram):
 
 
 def instructions(
-    state, threads, scope, native, shared, imported, owner, ops, event, kind, task_binding
+    state,
+    threads,
+    scope,
+    native,
+    shared,
+    imported,
+    owner,
+    ops,
+    event,
+    kind,
+    task_binding,
+    *,
+    capacity=256,
 ):
     owned = (state, threads, *native, *shared, imported, *task_binding)
     check(len(shared) == 7 and len(task_binding) == 3)
@@ -63,4 +75,5 @@ def instructions(
         event,
         kind,
         _factory=factory,
+        capacity=capacity,
     )

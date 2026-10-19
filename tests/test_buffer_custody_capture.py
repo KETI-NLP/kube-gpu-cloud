@@ -51,7 +51,7 @@ def capture(monkeypatch):
         def __init__(self, current, selected, *, compact):
             assert compact is True
             self.current, self.scope = current, selected
-            self.native = SimpleNamespace(current=current, scope=selected)
+            self.native = SimpleNamespace(current=current, scope=selected, _capacity=lambda: 256)
             self.traces = [None, None, object()]
 
         def __enter__(self):

@@ -1,4 +1,16 @@
-# v0.797 현재 — 실제 CUDA의 native256 포화 확인·명시1024 interval 구현
+# v0.798 현재 — typed/task1024·원래 S1 전송 이식/실제 typed Gap 분리
+
+[계약·구현·실패·다음](typed-native-lineage-capacity.md)·[봉인 증거](../evidence/typed-native-lineage-capacity-2026-10-20.json). 명시1024 native를 descriptor·typed resource·file/task 이력과 기존 원래 S1/actor/현재성·archive/head/ACK 경로에 연결했다. 기본256/기존 wire는 유지하고 새 profile만 고정512KiB/64조각·cutv3를 사용한다. 기본210 BPF vector byte 동일·새 회계기/SQL/자동 fallback0이다.
+
+**최종26파일622수집/실행/통과·신규86·실패/오류/skip0·정적5·offline wheel build3/import1 exit0·전체 회귀 수집/실행0**이다. 네 shard의 literal ID 합집합을 대조했고 source1925를 고정했다. 경고는 반복 import/TEST fork를 포함한 shard별2/4/2/3회다. 초기20/25·48/6·67/9·587/10과 type/profile 연결·타입/사적 준비 오류는 별도 보존/가산0이다.
+
+같은 승인 Spark의31hook/54map/150FD·자기2GiB/64PID·비특권 원래 자식에서 Raw20frame249296byte, native404/clock808/error0·opaque63과 원래 task4세대/전부 root세대에 연결된404개를 확인했다. CUDA25 API(0:22/예상600:3)·자기 정리/exit0/부모 FD/cgroup 복원·probe miss0이다. **전체 typed chain은 pages 오류10/13 때문에 `rm-native-resource-chain`으로 거절됐고 UserView/물리/fence·제품 source/S1·정산 수용은 아니다.** private fsync ACK는 중앙 head/ACK가 아니며 관측기를 닫은 뒤 자식이 종료해 exit callback 전체도 미수용이다. 오류 원인을 현재 카운터로 발명하거나 누락을 지우지 않는다.
+
+raw364/audit `1575a32d`/result `e88dcc78`·기존770/46/22prefix/제품6/image718·이전254/199/239/218/SQL62/lock/원본11/동결45·자기 live0·DB35/제품 source/Unknown/Credit/slot/정산 쓰기0·이번 Unknown 재조회0이다. 실제 설치/rollout0이다.
+
+**다음 P1-O3/R2-A:** 기존 guard provenance를 재사용해 typed pages10/13의 원래 반환/실패 원인을 분리하고 원래 pidfd 양성 종료 뒤 최종 Raw 순서를 구현·실패/경쟁/재시작 시험한다. 같은 용량 실험을 반복하지 않는다. 이어 opaque ABI·독립 allocation/end/fence·whole factory/live source/S1 → 같은 사용자 GPU/LWS 비영 중앙 정산/지원 다중노드 → 동일 설치P2 → 고정P3/RC·안정 source 전체 회귀다. global heap0/전체 PID 안정성·Unknown 우회·선택 확대0·**첫 팀 사용 배포판 미완료**다.
+
+# v0.797 이력 — 실제 CUDA의 native256 포화 확인·명시1024 interval 구현
 
 [구현·실제/LOCAL·잔여](cuda-native-interval-capacity.md)·[봉인 증거](../evidence/cuda-native-interval-capacity-2026-10-20.json). 실제 CUDA를 기존31hook에 연결하자 첫 할당 전에 native256/error1로 포화됐고 원문20frame92624byte는 `rm-windows-gap`으로 거절됐다. 별도 기존 completion1024와 신규 명시적 native interval1024는 각각 **404개(opaque63)**를 수집·해석했다. opaque를 실패63건으로 세거나 독립 실행들을 합치지 않는다. 새 lane은 기존 두 지점·map3/값164168byte/FD11·상한/현재성/단회 수명을 재사용한다. **typed/task/GSP·제품 source/S1 factory는 아직256/기존 선택**이며 자동 fallback·새 권한/회계기0다.
 

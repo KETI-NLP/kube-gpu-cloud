@@ -35,17 +35,21 @@ class Inventory:
     accounting_eligible: bool = field(default=False, init=False)
 
 
-def decode(projection, scope, *, current):
+def decode(projection, scope, *, current, _capacity=256):
+    from gpu_platform_agent.rm_typed_capacity import frames as layouts
+
+    sizes = layouts("tasks", _capacity)
     check = allocation.check
     check(type(projection) is dict and set(projection) == {"mode", "frames", "status"})
     check(projection["mode"] == MODE)
     frames = projection["frames"]
     check(type(frames) is tuple and len(frames) == len(FRAME_SIZES))
-    check(all(type(f) is bytes and len(f) == s for f, s in zip(frames, FRAME_SIZES, strict=True)))
+    check(all(type(f) is bytes and len(f) == s for f, s in zip(frames, sizes, strict=True)))
     native = allocation.decode(
         dict(mode=allocation.MODE, frames=frames[:3], status=projection["status"]),
         scope,
         current=current,
+        _capacity=_capacity,
     )
     raw = frames[3]
     check(raw[:64] == raw[64:128])

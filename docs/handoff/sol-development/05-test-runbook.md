@@ -1,6 +1,16 @@
 # 05 — 개발·시험·빌드·증거 기록 실행 안내
 
-## v0.797 현재 — 실 CUDA native256 Gap·별도1024 interval/374 회귀
+## v0.798 현재 — typed/S1 고정1024·622 회귀/실제 pages Gap
+
+[계약·한계·다음](../../design/typed-native-lineage-capacity.md)·[봉인 증거](../../evidence/typed-native-lineage-capacity-2026-10-20.json). `/tmp/gp798-typed.ngGraNjU/source-final4.json`·`staticstable-collect.stdout`·`shard0..3.xml`과 각 terminal/result를 대조한다. **26파일622수집/실행/통과·신규86·실패/오류/skip0·정적5exit0·전체 수집/실행0**이다. shard별156/156/155/155건,493.72/537.98/499.75/435.49초다. 경고2/4/2/3회는 반복 Starlette import/명시 TEST fork를 포함하며 고유 장애11개를 뜻하지 않는다. 초기20/25·48/6·67/9·587/10과 타입/사적 준비 오류는 별도/가산0이다. 최종 source/기대값 변경·원래 프로세스 중단은 없었다.
+
+`compat-stable-result.json`의210개 기본 BPF byte 동일·기존 wire/reference 직렬화, `wheel-result.json`의agent341/evidence80/server343 source와 정확히 일치하는 offline build3/import1을 확인한다. 설치/rollout은0이다. 새512KiB/64조각 profile은 원래 S1 COMMIT 뒤 해석·typed cutv3·부분/유실 ACK·keyless restart·archive 원래 서명·현재 철회·경쟁 멱등·비영 Credit 불변을 검사한다. 기본256/v1/24조각은 유지한다. LOCAL native/kernel/process 양성은 TEST다.
+
+`actual-*`의 초기 type 거절/GPU0/자기 정리와 `typed-*`의 보완 후 단일 실제 CUDA를 구분한다. 후자는31hook·Raw20/249296·native404/clock808/error0·task4/root404·CUDA25(0:22/600:3)·probe miss0이다. private 파일/dir fsync→SHA ACK 이후 해석·원래 pidfd 보유·자식 exit0/부모 FD/cgroup/controller/sibling 복원이다. `analysis-result.json`의system/contiguous 오류10/13·`rm-native-resource-chain` 거절과 `components-result.json`의독립 native/task만의 유효성을 함께 확인한다. **전체 UserView/제품 source/S1/physical·fence/정산은 미수용**이다. private ACK와 관측 close 뒤 exit는 그 증거가 아니다.
+
+`post-preservation.json`·raw364/audit `1575a32d`/result `e88dcc78`에서770/46/22prefix/제품6/image718·이전254/199/239/218/SQL62/lock/원본11/동결45·자기 live0/DB35 I/O0를 확인한다. 다음은 기존 guard provenance를 재사용한 pages10/13 원인 분리·원래 pidfd 양성 종료/최종 Raw·실패/경쟁/재시작 → 독립 전체 권위/live source/S1 → 사용자 GPU/LWS 비영 정산/다중노드 → 동일 설치P2 → 고정P3/RC·안정 source 전체 회귀다. 같은 용량 실험이나 과거 Gap 수정은 하지 않는다.
+
+## v0.797 이력 — 실 CUDA native256 Gap·별도1024 interval/374 회귀
 
 [계약·범위·잔여](../../design/cuda-native-interval-capacity.md)·[봉인 증거](../../evidence/cuda-native-interval-capacity-2026-10-20.json). `/tmp/gp797-native-cuda.7b7Sry19/source-final2.json`·`staticfinal-collect.stdout`·`final.xml`/terminal의 literal ID를 대조한다. **13파일374수집/실행/통과·신규37·경고4·실패/오류/skip0·732.11초·정적5/wheel build1/import1 exit0·전체 수집/실행0**이다. 기존 Starlette2/명시 TEST fork2 경고·초기 mypy3/사적 wheel 준비 SyntaxError와 준비37은 별도 보존/가산0이다. 최종 source/기대값은 실행 중 바꾸거나 원래 핸들을 중단하지 않았다.
 

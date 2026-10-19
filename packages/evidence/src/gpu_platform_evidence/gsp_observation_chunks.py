@@ -3,7 +3,8 @@
 Fragments have observer authentication only. Verify the exact reassembled native
 signature/closed record BEFORE advancing its diagnostic FSM. Partial delivery
 may advance the transport head, never native completeness or physical authority.
-No new persistence, key, source, session adoption, accountant or size-limit lift.
+No new persistence, key, source, session adoption or accountant. Legacy v1
+limits stay fixed; v2 exclusively carries the explicit 1024-call typed lane.
 """
 
 import hashlib
@@ -20,7 +21,19 @@ CHUNK_BYTES = 8192
 MAX_RECORD_BYTES = 196608
 MAX_CHUNKS = MAX_RECORD_BYTES // CHUNK_BYTES
 MAX_SEQUENCE = 5 + MAX_CHUNKS
+LARGE_RECORD_BYTES = 524288
+LARGE_CHUNKS = LARGE_RECORD_BYTES // CHUNK_BYTES
+LARGE_SEQUENCE = 5 + LARGE_CHUNKS
 IDENTITY = "pod_uid scope journal_key"
+
+
+def _limits(schema):
+    require(type(schema) is str and schema in original.CHUNK_SCHEMAS)
+    return (
+        (LARGE_RECORD_BYTES, LARGE_SEQUENCE)
+        if schema == original.LARGE_CHUNK_SCHEMA
+        else (MAX_RECORD_BYTES, MAX_SEQUENCE)
+    )
 
 
 def _identity(item, registered, *, fragment):
@@ -33,11 +46,11 @@ def _identity(item, registered, *, fragment):
     sha(item["journal_key"])
 
 
-def _fragment(value):
+def _fragment(value, *, maximum=MAX_RECORD_BYTES):
     shape(value, "record_sha256 record_bytes offset data")
     sha(value["record_sha256"])
     total, offset, data = value["record_bytes"], value["offset"], value["data"]
-    require(type(total) is int and CHUNK_BYTES < total <= MAX_RECORD_BYTES)
+    require(type(total) is int and CHUNK_BYTES < total <= maximum)
     require(type(offset) is int and 0 <= offset < total and offset % CHUNK_BYTES == 0)
     require(type(data) is str and len(data) == 2 * min(CHUNK_BYTES, total - offset))
     require(all(ch in "0123456789abcdef" for ch in data))
@@ -48,7 +61,8 @@ def pieces(projection, registered):
     body = original.record(projection, registered)
     require(body["payload"]["mode"] in gsp.CHUNK_MODES)
     raw = canonical(projection["record"])
-    require(len(raw) <= MAX_RECORD_BYTES)
+    maximum, _ = _limits(original.chunk_schema(body["payload"]["mode"]))
+    require(len(raw) <= maximum)
     if len(raw) <= CHUNK_BYTES:
         return [projection]
     require(body["kind"] == "GSPDiagnosticRaw")
@@ -73,9 +87,10 @@ def batch(value, registered):
         value,
         "schema session_id sequence rpc_stream previous_hash kind projection origin wire_preserved accounting_eligible release_verified execution_enabled",
     )
-    require(value["schema"] == original.CHUNK_SCHEMA and value["kind"] == original.KIND)
+    maximum, sequence_limit = _limits(value["schema"])
+    require(value["kind"] == original.KIND)
     uuid(value["session_id"])
-    require(type(value["sequence"]) is int and 1 <= value["sequence"] <= MAX_SEQUENCE)
+    require(type(value["sequence"]) is int and 1 <= value["sequence"] <= sequence_limit)
     sha(value["previous_hash"])
     require(value["rpc_stream"] is None and value["origin"] == "signed-native-journal")
     require(
@@ -96,22 +111,27 @@ def batch(value, registered):
     fragment = "record_fragment" in item
     _identity(item, registered, fragment=fragment)
     if fragment:
-        _fragment(item["record_fragment"])
+        _fragment(item["record_fragment"], maximum=maximum)
     else:
         body = original.record(item, registered)
         require(body["payload"]["mode"] in gsp.CHUNK_MODES)
+        require(value["schema"] == original.chunk_schema(body["payload"]["mode"]))
         require(value["session_id"] == body["payload"]["capture_epoch"])
         require(len(canonical(item["record"])) <= CHUNK_BYTES)
 
 
 def prefix(rows, registered):
-    require(type(rows) is list and 1 <= len(rows) <= MAX_SEQUENCE)
+    require(type(rows) is list and len(rows) >= 1 and type(rows[0]) is dict)
+    schema = rows[0].get("schema")
+    _, sequence_limit = _limits(schema)
+    require(len(rows) <= sequence_limit)
     states: dict[str, dict] = {}
     previous, head, identity = None, "0" * 64, None
     pending, material = None, bytearray()
     mode = ""  # No session mode before the original signed Begin; cannot match a state.
     for sequence, row in enumerate(rows, 1):
         batch(row, registered)
+        require(row["schema"] == schema)
         require(row["sequence"] == sequence and row["previous_hash"] == head)
         item = row["projection"][0]
         fixed = {name: item[name] for name in IDENTITY.split()} | dict(session_id=row["session_id"])
@@ -153,6 +173,7 @@ def prefix(rows, registered):
             require(kind == "GSPDiagnosticBegin")
             mode = payload["mode"]
             require(mode in gsp.CHUNK_MODES)
+            require(schema == original.chunk_schema(mode))
             states[mode] = {"begin": payload}
         else:
             require(kind != "GSPDiagnosticBegin")

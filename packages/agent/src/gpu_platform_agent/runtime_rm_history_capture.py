@@ -42,7 +42,7 @@ from gpu_platform_agent.rm_import_invocation_capture import _ImportCapture
 from gpu_platform_agent.rm_native_graph_capture import _NativeGraphCapture
 from gpu_platform_agent.rm_task_file_capture import _TaskFileCapture
 from gpu_platform_agent.rm_task_generations_capture import _TaskCapture
-from gpu_platform_agent.rm_task_lineage_capture import _TaskLineageCapture
+from gpu_platform_agent.rm_task_lineage_capture import _LargeTaskLineageCapture, _TaskLineageCapture
 from gpu_platform_agent.runtime_gsp_origin import OriginalGSPOriginCapture
 from gpu_platform_agent.runtime_gsp_raw import check, closed
 from gpu_platform_agent.runtime_rm_cleanup_probe import _context
@@ -63,6 +63,7 @@ FILE_CUSTODY_PROFILE = "runtime-original-rm-file-custody/v1"
 TASK_GENERATIONS_PROFILE = "runtime-original-rm-task-generations/v1"
 TASK_FILE_PROFILE = "runtime-original-rm-task-file-custody/v1"
 TASK_LINEAGE_PROFILE = "runtime-original-rm-task-file-lineage/v1"
+TASK_LINEAGE_LARGE_PROFILE = "runtime-original-rm-task-file-lineage-1024/v1"
 PROFILES = {
     PROFILE: contract.HISTORY_MODE,
     JOINT_PROFILE: contract.JOINT_MODE,
@@ -79,11 +80,13 @@ PROFILES = {
     TASK_GENERATIONS_PROFILE: contract.TASK_GENERATIONS_MODE,
     TASK_FILE_PROFILE: contract.TASK_FILE_MODE,
     TASK_LINEAGE_PROFILE: contract.TASK_LINEAGE_MODE,
+    TASK_LINEAGE_LARGE_PROFILE: contract.TASK_LINEAGE_LARGE_MODE,
 }
 
 
 class OriginalRMHistoryCapture(OriginalGSPOriginCapture):
     MODE = contract.HISTORY_MODE
+    started: bool
 
     def __init__(self, capture, *, profile=PROFILE):
         check(type(profile) is str and profile in PROFILES)
@@ -121,6 +124,8 @@ class OriginalRMHistoryCapture(OriginalGSPOriginCapture):
         return self.recorder.dispatch_scope(mode=self.MODE)
 
     def _trace_factory(self):
+        if self.MODE == contract.TASK_LINEAGE_LARGE_MODE:
+            return _LargeTaskLineageCapture
         if self.MODE == contract.TASK_LINEAGE_MODE:
             return _TaskLineageCapture
         if self.MODE == contract.TASK_FILE_MODE:
@@ -208,11 +213,16 @@ class OriginalRMHistoryCapture(OriginalGSPOriginCapture):
     def _boundary(self, *, init_pid=None):
         self._current()
         check(
-            self.MODE in {contract.TASK_FILE_MODE, contract.TASK_LINEAGE_MODE}
+            self.MODE
+            in {
+                contract.TASK_FILE_MODE,
+                contract.TASK_LINEAGE_MODE,
+                contract.TASK_LINEAGE_LARGE_MODE,
+            }
             and self.started
             and not self.closed
         )
-        descendants = self.MODE == contract.TASK_LINEAGE_MODE
+        descendants = self.MODE in {contract.TASK_LINEAGE_MODE, contract.TASK_LINEAGE_LARGE_MODE}
         check(descendants or init_pid is None)
         if self.threaded:
             result = (
@@ -221,7 +231,7 @@ class OriginalRMHistoryCapture(OriginalGSPOriginCapture):
                 else cast(_HistoryPort, self.trace).boundary(self._current)
             )
         elif descendants:
-            check(type(self.trace) is _TaskLineageCapture)
+            check(type(self.trace) is self._trace_factory())
             result = cast(_TaskLineageCapture, self.trace).boundary(init_pid=init_pid)
         else:
             check(type(self.trace) is _TaskFileCapture)
@@ -232,6 +242,7 @@ class OriginalRMHistoryCapture(OriginalGSPOriginCapture):
     def process_window(self, reader):
         from gpu_platform_evidence import canonical, digest
         from gpu_platform_evidence.runtime_task_process_window import (
+            LARGE_LINEAGE_PROFILE,
             LINEAGE_PROFILE,
             PROFILE,
             before_create,
@@ -249,13 +260,19 @@ class OriginalRMHistoryCapture(OriginalGSPOriginCapture):
         check(entry is not None)
         held.inspect()
         result = dict(
-            profile=LINEAGE_PROFILE if self.MODE == contract.TASK_LINEAGE_MODE else PROFILE,
+            profile=(
+                LARGE_LINEAGE_PROFILE
+                if self.MODE == contract.TASK_LINEAGE_LARGE_MODE
+                else LINEAGE_PROFILE
+                if self.MODE == contract.TASK_LINEAGE_MODE
+                else PROFILE
+            ),
             mode=self.MODE,
             begin_sha256=digest(entry["begin"]),
             ready_sha256=digest(entry["ready"]),
             **(
                 self._boundary(init_pid=state["gpu_process"]["process"]["pid"])
-                if self.MODE == contract.TASK_LINEAGE_MODE
+                if self.MODE in {contract.TASK_LINEAGE_MODE, contract.TASK_LINEAGE_LARGE_MODE}
                 else self._boundary()
             ),
         )
@@ -278,7 +295,12 @@ class OriginalRMHistoryCapture(OriginalGSPOriginCapture):
 
         self._current()
         check(
-            self.MODE in {contract.TASK_FILE_MODE, contract.TASK_LINEAGE_MODE}
+            self.MODE
+            in {
+                contract.TASK_FILE_MODE,
+                contract.TASK_LINEAGE_MODE,
+                contract.TASK_LINEAGE_LARGE_MODE,
+            }
             and self.user_window_pin == canonical(value)
         )
         self.check_user_holder(reader)
@@ -290,13 +312,13 @@ class OriginalRMHistoryCapture(OriginalGSPOriginCapture):
         if live_window:
             now = (
                 self._boundary(init_pid=state["gpu_process"]["process"]["pid"])
-                if self.MODE == contract.TASK_LINEAGE_MODE
+                if self.MODE in {contract.TASK_LINEAGE_MODE, contract.TASK_LINEAGE_LARGE_MODE}
                 else self._boundary()
             )
             check(now["native_calls"] >= value["native_calls"])
             check(now["task_count"] >= value["task_count"])
             check(all(now[n] == value[n] for n in ("observer_worker", "observer_start_ticks")))
-            if self.MODE == contract.TASK_LINEAGE_MODE:
+            if self.MODE in {contract.TASK_LINEAGE_MODE, contract.TASK_LINEAGE_LARGE_MODE}:
                 check(now["origin_task"] == value["origin_task"])
         held.inspect()
         self._current()
@@ -317,10 +339,15 @@ class OriginalRMHistoryCapture(OriginalGSPOriginCapture):
                     frames=tuple(bytes.fromhex(frame) for frame in value["frames"]),
                     status=value["status"],
                 )
-                if self.MODE in {contract.TASK_FILE_MODE, contract.TASK_LINEAGE_MODE}:
+                if self.MODE in {
+                    contract.TASK_FILE_MODE,
+                    contract.TASK_LINEAGE_MODE,
+                    contract.TASK_LINEAGE_LARGE_MODE,
+                }:
                     task_decoder = (
                         task_lineage.decode
-                        if self.MODE == contract.TASK_LINEAGE_MODE
+                        if self.MODE
+                        in {contract.TASK_LINEAGE_MODE, contract.TASK_LINEAGE_LARGE_MODE}
                         else task_file.decode
                     )
                     combined = task_decoder(projection, self.scope, current=self._dispatch_scope)

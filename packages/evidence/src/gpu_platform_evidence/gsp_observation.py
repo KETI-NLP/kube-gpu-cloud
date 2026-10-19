@@ -15,6 +15,14 @@ from gpu_platform_evidence.node_observation import require, sha, shape, uuid
 
 SCHEMA = "gsp-diagnostic-projection-v1"
 CHUNK_SCHEMA = "gsp-diagnostic-chunks-v1"
+LARGE_CHUNK_SCHEMA = "gsp-diagnostic-chunks-v2"
+CHUNK_SCHEMAS = frozenset({CHUNK_SCHEMA, LARGE_CHUNK_SCHEMA})
+
+
+def chunk_schema(mode):
+    return LARGE_CHUNK_SCHEMA if mode == gsp.TASK_LINEAGE_LARGE_MODE else CHUNK_SCHEMA
+
+
 KIND = "NativeDiagnostic"
 FALSE = "native_key_attested native_history_complete physical_authority"
 
@@ -79,7 +87,11 @@ def record(projection, registered):
 
 
 def batch(value, registered):
-    if type(value) is dict and value.get("schema") == CHUNK_SCHEMA:
+    if (
+        type(value) is dict
+        and type(value.get("schema")) is str
+        and value["schema"] in CHUNK_SCHEMAS
+    ):
         from gpu_platform_evidence import gsp_observation_chunks
 
         return gsp_observation_chunks.batch(value, registered)
@@ -106,6 +118,7 @@ def batch(value, registered):
     )
     require(type(value["projection"]) is list and len(value["projection"]) == 1)
     body = record(value["projection"][0], registered)
+    require(body["payload"]["mode"] != gsp.TASK_LINEAGE_LARGE_MODE)
     require(value["session_id"] == body["payload"]["capture_epoch"])
 
 
@@ -119,7 +132,8 @@ def prefix(rows, registered):
         type(rows) is list
         and rows
         and type(rows[0]) is dict
-        and rows[0].get("schema") == CHUNK_SCHEMA
+        and type(rows[0].get("schema")) is str
+        and rows[0].get("schema") in CHUNK_SCHEMAS
     ):
         from gpu_platform_evidence import gsp_observation_chunks
 

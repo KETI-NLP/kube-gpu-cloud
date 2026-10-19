@@ -26,18 +26,22 @@ class Inventory:
     accounting_eligible: bool = field(default=False, init=False)
 
 
-def decode(projection, scope, *, current, _tasks=None):
+def decode(projection, scope, *, current, _tasks=None, _capacity=256):
+    from gpu_platform_agent.rm_typed_capacity import frames as layouts
+
+    sizes = layouts("file", _capacity)
     check = buffer.check
     check(type(projection) is dict and set(projection) == {"mode", "frames", "status"})
     check(projection["mode"] == MODE)
     frames = projection["frames"]
     check(type(frames) is tuple and len(frames) == len(FRAME_SIZES))
-    check(all(type(f) is bytes and len(f) == s for f, s in zip(frames, FRAME_SIZES, strict=True)))
+    check(all(type(f) is bytes and len(f) == s for f, s in zip(frames, sizes, strict=True)))
     original = buffer.decode(
         dict(mode=buffer.MODE, frames=frames[:17], status=projection["status"]),
         scope,
         current=current,
         _tasks=_tasks,
+        _capacity=_capacity,
     )
     check(frames[17][:64] == frames[17][64:])
     header = struct.unpack("<8Q", frames[17][:64])

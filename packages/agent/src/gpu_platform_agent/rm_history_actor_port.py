@@ -5,6 +5,8 @@ caller authorizes under its locks. No callback/journal/lease runs on the FD
 thread. No offset/address/bytecode, replacement actor or resampling interface.
 """
 
+from collections.abc import Callable
+
 from gpu_platform_evidence import runtime_gsp_diagnostic as contract
 
 from gpu_platform_agent.gsp_actor_port import FAILED, _ActorOrigin, _OriginPort
@@ -23,7 +25,7 @@ from gpu_platform_agent.rm_import_invocation_capture import _ImportCapture
 from gpu_platform_agent.rm_native_graph_capture import _NativeGraphCapture
 from gpu_platform_agent.rm_task_file_capture import _TaskFileCapture
 from gpu_platform_agent.rm_task_generations_capture import _TaskCapture
-from gpu_platform_agent.rm_task_lineage_capture import _TaskLineageCapture
+from gpu_platform_agent.rm_task_lineage_capture import _LargeTaskLineageCapture, _TaskLineageCapture
 from gpu_platform_agent.runtime_rm_cleanup_probe import check
 from gpu_platform_agent.runtime_rm_root_lifecycle_probe import _compiled_profile
 
@@ -65,6 +67,11 @@ class _HistoryPort(_OriginPort):
 
 class _ActorHistory(_ActorOrigin):
     """Same origin cleanup semantics; different fixed trace/typed operations."""
+
+    authorize: Callable[[], None] | None
+    failed: bool
+    attempted: bool
+    installed: bool
 
     def __init__(self, actor):
         super().__init__(actor)
@@ -130,6 +137,7 @@ class _ActorHistory(_ActorOrigin):
                             contract.TASK_GENERATIONS_MODE,
                             contract.TASK_FILE_MODE,
                             contract.TASK_LINEAGE_MODE,
+                            contract.TASK_LINEAGE_LARGE_MODE,
                         }
                     )
                     factory = (
@@ -159,6 +167,8 @@ class _ActorHistory(_ActorOrigin):
                         factory = _TaskFileCapture
                     if payload[0] == contract.TASK_LINEAGE_MODE:
                         factory = _TaskLineageCapture
+                    if payload[0] == contract.TASK_LINEAGE_LARGE_MODE:
+                        factory = _LargeTaskLineageCapture
                     payload = payload[1]
                 check(type(payload) is Scope)
                 check(
@@ -176,7 +186,7 @@ class _ActorHistory(_ActorOrigin):
             )
             assert self.trace is not None
             if operation == "boundary":
-                if type(self.trace) is _TaskLineageCapture:
+                if type(self.trace) in {_TaskLineageCapture, _LargeTaskLineageCapture}:
                     return self.trace.boundary(init_pid=payload)
                 check(payload is None)
                 check(type(self.trace) is _TaskFileCapture)

@@ -17,7 +17,7 @@ from test_observation_ingest import registration
 
 
 def coverage(mode=gsp.JOINT_MODE):
-    if mode in {gsp.TASK_FILE_MODE, gsp.TASK_LINEAGE_MODE}:
+    if mode in {gsp.TASK_FILE_MODE, gsp.TASK_LINEAGE_MODE, gsp.TASK_LINEAGE_LARGE_MODE}:
         return coverage(gsp.FILE_CUSTODY_MODE) + [
             dict(
                 kind="task-birth",

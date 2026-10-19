@@ -24,6 +24,8 @@ def validate(binding, owned):
 
 
 class _BoundImportProgram(_Resource):
+    NATIVE_CAPACITY = windows.LIMIT
+
     def __init__(self, binding):
         super().__init__()
         self.scope, self.native_state, self.native_rows, self.native_active, self.bindings = binding
@@ -86,7 +88,7 @@ class _BoundImportProgram(_Resource):
                 b(0x5D, "error", dst=1, src=2)
         e(0x79, dst=1, src=0, off=0)
         e(0x07, dst=1, imm=-1)
-        b(0x35, "error", dst=1, imm=windows.LIMIT)
+        b(0x35, "error", dst=1, imm=self.NATIVE_CAPACITY)
         e(0x63, dst=10, src=1, off=-284)
         self.map(self.native_rows)
         self.address(2, -284)

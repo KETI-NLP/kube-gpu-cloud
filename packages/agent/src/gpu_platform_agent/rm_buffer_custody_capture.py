@@ -127,7 +127,7 @@ class _BufferCapture:
         original, _ = self.graph.sample()
         counter = read(birth, birth.shared[0], 0, 8)
         rows = b"".join(read(birth, birth.shared[2], i, 4) for i in range(1025))
-        gets = b"".join(read(birth, birth.shared[3], i, 8) for i in range(256))
+        gets = b"".join(read(birth, birth.shared[3], i, 8) for i in range(self.native._capacity()))
         after = [read(t, t.map_fd, 0, 64) for t in self.traces]
         extra: tuple[bytes, ...] = ()
         if len(self.traces) == 4:

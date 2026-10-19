@@ -1,6 +1,14 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
-## v0.797 현재 — P1-O3/R2-A CUDA native 용량의 실제 원인/명시1024 lane
+## v0.798 현재 — P1-O3/R2-A typed/S1 용량 이식 완료·실제 원인 분리 계속
+
+[구현·실제/LOCAL·다음](../../design/typed-native-lineage-capacity.md)·[봉인 증거](../../evidence/typed-native-lineage-capacity-2026-10-20.json). 새 명시 profile의1024 native/descriptor/buffer-get/task binding과 기존 원래 S1/현재성·archive/head/ACK를 연결했다. task256·resource1024·기존256/v1 한도는 유지하며 새 전송은512KiB/64조각 고정이다. source1925 관련26파일622수집/실행/통과·신규86·정적5/wheel4exit0·기본210 vector byte 동일·전체 수집/실행0이다. 초기 실패는 봉인 자료에 별도 보존했다.
+
+실제 Spark31hook/Raw20·249296byte/native404/error0/task4/원래 root연결404는 확인했다. 전체 typed chain은 system/contiguous 오류10/13으로 거절됐으며 private ACK/관측 close 뒤 자식 exit0을 제품 source/S1·exit callback·physical/fence·정산 수용으로 올리지 않았다. CUDA25·probe miss0·자기 FD/cgroup/자식 정리·기존770/46/22prefix/제품6/image718 보존이다. raw364/audit `1575a32d`/result `e88dcc78`·이전254/199/239/218/SQL62/lock/원본11/동결45·DB35/Unknown/Credit/slot 쓰기0·이번 Unknown 재조회0·rollout0이다.
+
+**다음 필수 개발·시험:** typed pages10/13의 원래 callback 반환/phase 원인을 기존 guard provenance로 분리하고, 원래 pidfd 양성 종료와 최종 Raw 수집을 현재 실행 허가와 구분해 구현·실패/경쟁/재시작 검증한다. 정상 음성 반환인지 witness 실패인지 현재 원문만으로 결정하지 않는다. 완료한404 용량 실험 반복·기존 Gap 재명명·새 source/project로 Unknown 우회는 하지 않는다. 이어 opaque ABI/독립 전체 권위·whole factory/live source/S1 → 같은 사용자 GPU/LWS 비영 중앙 정산/다중노드 → 동일 설치P2 → 고정P3/RC·안정 source 전체 회귀다. **첫 배포판 미완료**다.
+
+## v0.797 이력 — P1-O3/R2-A CUDA native 용량의 실제 원인/명시1024 lane
 
 [구현·실제/LOCAL·다음](../../design/cuda-native-interval-capacity.md)·[봉인 증거](../../evidence/cuda-native-interval-capacity-2026-10-20.json). 기존31hook/256 lane은 실제 CUDA 첫 할당 전에 포화됐다. 첫 Raw의 Gap은 보존하고 별도 completion1024·신규 interval1024에서 각각404개/opaque63을 수집·해석했다. 기본/typed24 BPF vector byte 동일·새 권한/hook point/회계기0다. **새 lane은 native-only이며 typed/task/GSP와 공식 source/S1 선택을 바꾸지 않았다.** private fsync ACK/자식 생존 중 Raw는 실제 제품 head/ACK·exit callback·물리/fence 권위가 아니다.
 

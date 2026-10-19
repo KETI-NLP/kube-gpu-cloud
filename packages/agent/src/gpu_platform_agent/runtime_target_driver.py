@@ -35,7 +35,7 @@ if TYPE_CHECKING:
     from gpu_platform_agent.runtime_target_trace_pins import RetainedTargetTracePins
     from gpu_platform_agent.runtime_uvm_release_trace import TargetUVMReleaseTrace
 
-    _LocalTrace = (
+    type _LocalTrace = (
         TargetTrace
         | TargetUVMReleaseTrace
         | RMRetirementTrace
@@ -552,10 +552,15 @@ class OriginalTargetDriverLifecycle:
             if self.rm_history is not None:
                 from gpu_platform_agent.runtime_rm_history_capture import (
                     TASK_FILE_PROFILE,
+                    TASK_LINEAGE_LARGE_PROFILE,
                     TASK_LINEAGE_PROFILE,
                 )
 
-                if self.rm_history.profile in {TASK_FILE_PROFILE, TASK_LINEAGE_PROFILE}:
+                if self.rm_history.profile in {
+                    TASK_FILE_PROFILE,
+                    TASK_LINEAGE_PROFILE,
+                    TASK_LINEAGE_LARGE_PROFILE,
+                }:
                     value["task_window"] = self.rm_history.process_window(reader)
             process_contract.validate(
                 value,

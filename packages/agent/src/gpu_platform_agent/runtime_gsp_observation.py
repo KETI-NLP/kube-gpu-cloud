@@ -101,7 +101,11 @@ def projection_rows(bundle, pod_uid, registered):
             parts = [projection]
         for part in parts:
             body = dict(
-                schema=gsp_observation.CHUNK_SCHEMA if history else gsp_observation.SCHEMA,
+                schema=(
+                    gsp_observation.chunk_schema(record["body"]["payload"]["mode"])
+                    if history
+                    else gsp_observation.SCHEMA
+                ),
                 session_id=sid,
                 sequence=len(rows) + 1,
                 previous_hash=digest(rows[-1]) if rows else "0" * 64,

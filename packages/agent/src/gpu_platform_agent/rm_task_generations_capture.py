@@ -59,6 +59,8 @@ class _TaskNative(_AllocationTrace):
             allocation_fd=self.allocation_fd,
             task_binding=self.task_binding,
             task_incarnations=self.INCARNATIONS,
+            capacity=self._capacity(),
+            _typed=self._capacity() == windows.LARGE_LIMIT,
         )
 
 

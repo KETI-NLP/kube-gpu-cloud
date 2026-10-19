@@ -3,6 +3,7 @@
 import struct
 from dataclasses import dataclass, field
 
+from gpu_platform_evidence.runtime_gsp_diagnostic import TASK_LINEAGE_LARGE_MODE as LARGE_MODE
 from gpu_platform_evidence.runtime_gsp_diagnostic import TASK_LINEAGE_MODE as MODE
 
 from gpu_platform_agent import rm_task_file_decode as combined
@@ -38,12 +39,21 @@ class Inventory:
         return self.original.imports
 
 
+@dataclass(frozen=True, repr=False)
+class LargeInventory(Inventory):
+    """Distinct fixed-layout provenance; cannot consume an old 256-call cut."""
+
+
 def decode(projection, scope, *, current):
+    from gpu_platform_agent.rm_typed_capacity import frames as layouts
+
     check(type(projection) is dict and set(projection) == {"mode", "frames", "status"})
-    check(projection["mode"] == MODE)
+    check(type(projection["mode"]) is str and projection["mode"] in {MODE, LARGE_MODE})
+    capacity = 1024 if projection["mode"] == LARGE_MODE else 256
+    sizes = layouts("lineage", capacity)
     frames = projection["frames"]
     check(type(frames) is tuple and len(frames) == len(FRAME_SIZES))
-    check(all(type(f) is bytes and len(f) == s for f, s in zip(frames, FRAME_SIZES, strict=True)))
+    check(all(type(f) is bytes and len(f) == s for f, s in zip(frames, sizes, strict=True)))
     raw = frames[19]
     rows = tuple(struct.iter_unpack("<3Q", raw[128:6272]))
     # Pure derived legacy projection only. The original signed Raw is never
@@ -59,6 +69,7 @@ def decode(projection, scope, *, current):
         ),
         scope,
         current=current,
+        _capacity=capacity,
     )
     count = len(original.tasks.tasks)
     check(all(parent == 0 for _, _, parent in rows[count:]))
@@ -72,4 +83,4 @@ def decode(projection, scope, *, current):
             )
     fresh = current()
     check(type(fresh) is type(scope) and fresh == scope)
-    return Inventory(original, parents)
+    return (Inventory if capacity == 256 else LargeInventory)(original, parents)

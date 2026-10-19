@@ -53,12 +53,22 @@ class _ResourceTrace(RMOSBlockTrace):
             from gpu_platform_agent.rm_allocation_descriptor_trace import _AllocationTrace
             from gpu_platform_agent.rm_task_file_capture import _TaskFileNative
             from gpu_platform_agent.rm_task_generations_capture import _TaskNative
-            from gpu_platform_agent.rm_task_lineage_capture import _TaskLineageNative
+            from gpu_platform_agent.rm_task_lineage_capture import (
+                _LargeTaskLineageNative,
+                _TaskLineageNative,
+            )
 
             check(
                 (type(self) is _Import or native_graph)
                 and type(native)
-                in {_AllocationTrace, _TaskNative, _TaskFileNative, _TaskLineageNative}
+                in {
+                    _AllocationTrace,
+                    _TaskNative,
+                    _TaskFileNative,
+                    _TaskLineageNative,
+                    _LargeTaskLineageNative,
+                }
+                and (type(native) is not _LargeTaskLineageNative or native_graph and compact)
             )
             native._fresh()
             check(native.started and not native.closed and not native.arm_attempted)
@@ -217,6 +227,7 @@ class _ResourceTrace(RMOSBlockTrace):
                 self.binding_fd,
                 (_System, _Contiguous, _Import, _SGT, _DMA).index(type(self)) + 1,
                 *((4,) if self.compact else ()),
+                *((1024,) if self.native._capacity() == 1024 else ()),
             ),
         )
 

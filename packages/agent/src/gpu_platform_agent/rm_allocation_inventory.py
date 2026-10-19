@@ -83,25 +83,31 @@ class Inventory:
     accounting_eligible: bool = field(default=False, init=False)
 
 
-def decode(projection, scope, *, current):
+def decode(projection, scope, *, current, _capacity=256):
+    from gpu_platform_agent.rm_typed_capacity import frames as layouts
+
+    sizes = layouts("allocation", _capacity)
     check(type(projection) is dict and set(projection) == {"mode", "frames", "status"})
     check(projection["mode"] == MODE)
     frames = projection["frames"]
     check(type(frames) is tuple and len(frames) == 3)
     check(
         all(
-            type(raw) is bytes and len(raw) == size
-            for raw, size in zip(frames, FRAME_SIZES, strict=True)
+            type(raw) is bytes and len(raw) == size for raw, size in zip(frames, sizes, strict=True)
         )
     )
     # Same two native frames, same complete native-only clock. No rewritten
     # sequence/header or fabricated GSP frames needed for the common decoder.
     batch = window_decode.decode(
-        dict(mode=windows.MODE, frames=frames[:2], status=projection["status"]),
+        dict(
+            mode=windows.MODE if _capacity == 256 else windows.LARGE_MODE,
+            frames=frames[:2],
+            status=projection["status"],
+        ),
         scope,
         current=current,
     )
-    owned = ownership.replay(batch, scope.capture_epoch)
+    owned = ownership.replay(batch, scope.capture_epoch, _capacity=_capacity)
     references = {r[0] for r in owned.references}
     descriptors = []
     states = ("absent", "present-identity-unresolved", "unsupported-negative")
@@ -142,7 +148,7 @@ def decode(projection, scope, *, current):
         )
     check(
         frames[2][len(batch.calls) * program.RECORD_BYTES :]
-        == bytes((windows.LIMIT - len(batch.calls)) * program.RECORD_BYTES)
+        == bytes((_capacity - len(batch.calls)) * program.RECORD_BYTES)
     )
     obligations = _obligations(owned, descriptors, batch)
     fresh = current()

@@ -1,6 +1,14 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
-## v0.797 현재 — 실제 native 용량 병목 보정·기존 안전/호환 경계 유지
+## v0.798 현재 — 한 profile로 typed/S1 이식·실제 Gap과 수용 경계 구분
+
+[구현·실제/LOCAL·다음](typed-native-lineage-capacity.md)·[봉인 증거](../evidence/typed-native-lineage-capacity-2026-10-20.json).1024 native를 typed/file/task와 기존 원래 S1/현재성·archive/head/ACK로 연결했다. 기본256과 이전 wire는 유지하고 새 profile만 고정용량을 함께 선언한다. 새 회계기/SQL·권한/hook/host 설치·자동 fallback·global heap0 조건은 없다. 관련26파일622수집/실행/통과·신규86·정적5/wheel4exit0·기본210 BPF byte 동일·전체 수집/실행0이다.
+
+실제 CUDA/native404/task4/Raw20·249296byte와 자기 정리는 확인했으나 pages10/13 오류로 전체 typed chain은 거절됐다. 정상 음성 반환인지 관측 결함인지 현재 카운터로 발명하거나 Pod 종료/누락·private ACK로 GPU 반환/제품 source/S1/정산을 추정하지 않는다. 다음 최소 범위는 기존 guard provenance의 재사용과 원래 pidfd 종료 뒤 최종 Raw 순서다. 큰 권한을 다시 요청하거나 동일 용량 실험을 반복할 단계가 아니다.
+
+raw364/audit `1575a32d`/result `e88dcc78`·기존770/46/22prefix/제품6/image718·이전254/199/239/218/SQL62/lock/원본11/동결45·자기 live0·DB35/Unknown/Credit/slot 쓰기0·이번 Unknown 재조회0·rollout0이다. 초기 실패는 봉인 자료에 남겼다. 후속은 독립 allocation/end/fence·whole live source/S1 → 같은 사용자 GPU/LWS 비영 중앙 정산/다중노드 → 동일 설치P2 → 고정P3/RC·안정 source 전체 회귀이며 **첫 팀 사용 배포판 미완료**다.
+
+## v0.797 이력 — 실제 native 용량 병목 보정·기존 안전/호환 경계 유지
 
 [구현·실제/LOCAL·다음](cuda-native-interval-capacity.md)·[봉인 증거](../evidence/cuda-native-interval-capacity-2026-10-20.json). 실제 CUDA 첫 할당 전의 native256 포화를 확인한 뒤, 기존 completion1024로404개 규모를 측정하고 새 명시1024 interval lane에서404개를 수용했다. opaque63은 실제 실패63건이 아니며 첫256 Gap을 고쳐 쓰지 않았다. 기본/typed24 BPF vector는 byte 동일이다. **typed/task/GSP·공식 source/S1 선택은 아직 기존 경계**이고 새 회계기·권한·hook point/host 설치나 전역 heap/PID 안정성 조건은 없다.
 

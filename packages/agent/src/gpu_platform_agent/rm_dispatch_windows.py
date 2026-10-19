@@ -44,10 +44,19 @@ def instructions(
     task_binding=None,
     task_incarnations=False,
     capacity=LIMIT,
+    _typed=False,
 ):
     check(type(capacity) is int and capacity in {LIMIT, LARGE_LIMIT})
     # Larger native intervals are NOT a port of the typed/task/GSP lanes.
-    check(capacity == LIMIT or allocation_fd is task_binding is None)
+    check(type(_typed) is bool)
+    check(
+        not _typed
+        or capacity == LARGE_LIMIT
+        and allocation_fd is not None
+        and task_binding is not None
+        and task_incarnations is True
+    )
+    check(capacity == LIMIT or allocation_fd is task_binding is None or _typed)
     check(type(task_incarnations) is bool and (not task_incarnations or task_binding is not None))
     check(type(scope) is Scope and type(kind) is str and kind in OFFSETS)
     check(all(type(fd) is int and 0 <= fd < 2**31 for fd in (state_fd, records_fd, active_fd)))
@@ -286,7 +295,10 @@ class _WindowTrace(history._HistoryTrace):
         self._owned()
         check(self.window_policy == (type(self), self.CAPACITY))
         check(type(self.CAPACITY) is int and self.CAPACITY in {LIMIT, LARGE_LIMIT})
-        check(self.CAPACITY == LIMIT or type(self) is _LargeWindowTrace)
+        if self.CAPACITY != LIMIT:
+            from gpu_platform_agent.rm_task_lineage_capture import _LargeTaskLineageNative
+
+            check(type(self) in {_LargeWindowTrace, _LargeTaskLineageNative})
         return self.CAPACITY
 
     def kinds(self):

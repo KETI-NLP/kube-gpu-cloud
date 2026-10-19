@@ -47,7 +47,10 @@ class Inventory:
     accounting_eligible: bool = field(default=False, init=False)
 
 
-def decode(projection, scope, *, current, _tasks=None):
+def decode(projection, scope, *, current, _tasks=None, _capacity=256):
+    from gpu_platform_agent.rm_typed_capacity import frames as layouts
+
+    sizes = layouts("buffer", _capacity)
     check(
         type(projection) is dict
         and set(projection) == {"mode", "frames", "status"}
@@ -55,11 +58,7 @@ def decode(projection, scope, *, current, _tasks=None):
     )
     frames = projection["frames"]
     check(type(frames) is tuple and len(frames) == len(FRAME_SIZES))
-    check(
-        all(
-            type(f) is bytes and len(f) == size for f, size in zip(frames, FRAME_SIZES, strict=True)
-        )
-    )
+    check(all(type(f) is bytes and len(f) == size for f, size in zip(frames, sizes, strict=True)))
     expanded = (
         *frames[:8],
         *[
@@ -71,6 +70,7 @@ def decode(projection, scope, *, current, _tasks=None):
         dict(mode=native_graph.MODE, frames=expanded, status=projection["status"]),
         scope,
         current=current,
+        _capacity=_capacity,
     )
     if _tasks is not None:
         from gpu_platform_agent.rm_task_generations_decode import Inventory as Tasks

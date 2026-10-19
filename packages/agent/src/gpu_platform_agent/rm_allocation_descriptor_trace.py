@@ -13,6 +13,8 @@ from gpu_platform_agent.runtime_rm_cleanup_probe import check
 
 
 class _AllocationTrace(windows._WindowTrace):
+    sample_attempted: bool
+
     def __init__(self, current, scope):
         self.allocation_fd = self.allocation_pin = None
         super().__init__(current, scope)
@@ -21,17 +23,19 @@ class _AllocationTrace(windows._WindowTrace):
         super()._fresh()
         if self.allocation_pin is not None:
             check(
-                self._identity(self.allocation_fd, (2, 4, program.RECORD_BYTES, windows.LIMIT, 0))
+                self._identity(
+                    self.allocation_fd, (2, 4, program.RECORD_BYTES, self._capacity(), 0)
+                )
                 == self.allocation_pin
             )
 
     def extra_maps(self):
         check(self.allocation_fd is self.allocation_pin is None)
         self.allocation_fd = self._keep(
-            self._bpf(0, struct.pack("=5I", 2, 4, program.RECORD_BYTES, windows.LIMIT, 0))
+            self._bpf(0, struct.pack("=5I", 2, 4, program.RECORD_BYTES, self._capacity(), 0))
         )
         self.allocation_pin = self._identity(
-            self.allocation_fd, (2, 4, program.RECORD_BYTES, windows.LIMIT, 0)
+            self.allocation_fd, (2, 4, program.RECORD_BYTES, self._capacity(), 0)
         )
         super().extra_maps()
 
@@ -58,14 +62,14 @@ class _AllocationTrace(windows._WindowTrace):
             (self.records_fd, windows.RECORD_BYTES),
             (self.allocation_fd, program.RECORD_BYTES),
         ):
-            data = bytearray(windows.LIMIT * size)
-            for index in range(min(count, windows.LIMIT)):
+            data = bytearray(self._capacity() * size)
+            for index in range(min(count, self._capacity())):
                 key, value = c.c_uint32(index), c.create_string_buffer(size)
                 self._bpf(1, struct.pack("=IIQQQ", fd, 0, c.addressof(key), c.addressof(value), 0))
                 data[index * size : (index + 1) * size] = value.raw
             buffers.append(bytes(data))
         after = self._map()
-        value = windows.project(self.scope, before, buffers[0], after)
+        value = windows.project(self.scope, before, buffers[0], after, capacity=self._capacity())
         return dict(
             mode=program.MODE, frames=(*value["frames"], buffers[1]), status=value["status"]
         ), self._coverage_rows()

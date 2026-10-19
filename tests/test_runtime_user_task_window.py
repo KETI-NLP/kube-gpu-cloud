@@ -47,7 +47,14 @@ def material(scope):
 def window(linked, monkeypatch, request):
     s = linked
     descendants = getattr(request, "param", False)
-    mode = m.contract.TASK_LINEAGE_MODE if descendants else m.contract.TASK_FILE_MODE
+    large = descendants == "large"
+    mode = (
+        m.contract.TASK_LINEAGE_LARGE_MODE
+        if large
+        else m.contract.TASK_LINEAGE_MODE
+        if descendants
+        else m.contract.TASK_FILE_MODE
+    )
     control = dict(fault=None, after_read=lambda: None, boundaries=0)
 
     class Trace:
@@ -98,7 +105,11 @@ def window(linked, monkeypatch, request):
             self.check()
             assert not self.sample_attempted
             self.sample_attempted = True
-            if descendants:
+            if large:
+                from test_rm_large_task_lineage import material as large_material
+
+                raw = large_material(self.scope, count=4)
+            elif descendants:
                 from test_task_lineage_program import material as lineage_material
 
                 raw = lineage_material(self.scope)
@@ -113,14 +124,27 @@ def window(linked, monkeypatch, request):
         def close(self):
             self.close_result = True
 
-    trace_name = "_TaskLineageCapture" if descendants else "_TaskFileCapture"
+    trace_name = (
+        "_LargeTaskLineageCapture"
+        if large
+        else "_TaskLineageCapture"
+        if descendants
+        else "_TaskFileCapture"
+    )
     monkeypatch.setattr(m, trace_name, Trace)
     monkeypatch.setattr(actor, trace_name, Trace)
     monkeypatch.setattr(m, "_context", lambda boot, current, **kw: (current, None, None))
     monkeypatch.setattr(m, "_compiled_profile", lambda current: None)
     monkeypatch.setattr(actor, "_compiled_profile", lambda current: None)
     history = m.OriginalRMHistoryCapture(
-        s["capture"], profile=m.TASK_LINEAGE_PROFILE if descendants else m.TASK_FILE_PROFILE
+        s["capture"],
+        profile=(
+            m.TASK_LINEAGE_LARGE_PROFILE
+            if large
+            else m.TASK_LINEAGE_PROFILE
+            if descendants
+            else m.TASK_FILE_PROFILE
+        ),
     )
     s["capture"].rm_history = s["capture"].rm_history_pin = history
     history.start(expected_head=history.recorder.journal.state()["head"])

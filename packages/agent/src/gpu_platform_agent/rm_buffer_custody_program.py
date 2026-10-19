@@ -171,7 +171,7 @@ class _BufferProgram(_BoundImportProgram):
         self.label("unobserved-birth")
         e(0x79, dst=1, src=9, off=16)
         e(0x07, dst=1, imm=-1)
-        b(0x35, "error", dst=1, imm=256)
+        b(0x35, "error", dst=1, imm=self.NATIVE_CAPACITY)
         e(0x63, dst=10, src=1, off=-208)
         self.lookup(self.gets, -208)
         b(0x15, "error", dst=0, imm=0)
@@ -195,13 +195,16 @@ def instructions(
     kind,
     *,
     _factory=_BufferProgram,
+    capacity=256,
 ):
+    check(type(capacity) is int and capacity in {256, 1024})
     check(event in {"birth", "get", "release"} and kind in {"entry", "return"})
     check(type(owner) is int and 0 < owner < 2**63)
     fds = (state, threads, *native, *shared, imported)
     check(all(type(f) is int and 0 <= f < 2**31 for f in fds) and len(set(fds)) == len(fds))
     check(type(ops) is int and 2**32 <= ops < 2**64)
     p = _factory((scope, *native, shared[2]))
+    p.NATIVE_CAPACITY = capacity
     p.counter, p.objects, p.safe, p.gets = shared
     p.import_threads = imported
     e, b = p.emit, p.branch

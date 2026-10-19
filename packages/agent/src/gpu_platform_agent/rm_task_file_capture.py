@@ -39,6 +39,7 @@ class _TaskFileTrace(_FileTrace):
             self.event,
             kind.split("-")[-1],
             self.native.task_binding,
+            capacity=self.native._capacity(),
         )
 
 
@@ -108,12 +109,12 @@ class _TaskFileCapture(_FileCapture):
         assert self.native.task_binding is not None
         _, rows, calls = self.native.task_binding
         tasks = b"".join(read(rows, i, self.TASK_ROW_BYTES) for i in range(256))
-        bindings = b"".join(read(calls, i, 4) for i in range(256))
+        bindings = b"".join(read(calls, i, 4) for i in range(self.native._capacity()))
         births = b"".join(read(self.traces[0].shared[6], i, 4) for i in range(1025))
         after = read(birth.map_fd, 0, 64)
         status = dict(original["status"])
         status["stable"] = status["stable"] and before == after
-        # One packed extension fits the EXISTING24 fragment budget. No reduced limits.
+        # Packed once with the explicitly selected profile's fixed call capacity.
         return dict(
             mode=self.MODE,
             frames=(*original["frames"], before + after + tasks + bindings + births),
@@ -140,7 +141,7 @@ class _TaskFileCapture(_FileCapture):
         check(before[64:96] == _stamp(self.scope) and before[96:] == bytes(232))
         armed, count, completed, active, clock, errors, opened = struct.unpack("<7Q", before[8:64])
         head = struct.unpack("<8Q", birth)
-        check(armed == 1 and count == completed <= 256 and clock == count * 2)
+        check(armed == 1 and count == completed <= self.native._capacity() and clock == count * 2)
         check(active == errors == opened == 0)
         check(head[1] == head[2] <= 256 and all(head[i] == 0 for i in (0, 3, 4, 5, 6, 7)))
         check(self.birth._map() == birth and self.native._map() == before)

@@ -31,13 +31,15 @@ class Inventory:
     clients: tuple[tuple[int, int, int | None], ...] = field(repr=False)
     references: tuple[tuple[int, int, int, int, int, int, int | None], ...] = field(repr=False)
     unresolved: tuple[tuple[int, str], ...]
+    capacity: int = field(default=256, repr=False)
     backend_qualified: bool = field(default=False, init=False)
     physical_authority: bool = field(default=False, init=False)
     accounting_eligible: bool = field(default=False, init=False)
 
     def record(self):
+        check(type(self.capacity) is int and self.capacity in {256, 1024})
         value = dict(
-            profile=wire.PROFILE,
+            profile=wire.PROFILE if self.capacity == 256 else wire.LARGE_PROFILE,
             abi_driver=DRIVER,
             capture_epoch=self.capture_epoch,
             clients=[
@@ -70,7 +72,7 @@ class Inventory:
         return value
 
 
-def replay(batch, capture_epoch):
+def replay(batch, capture_epoch, *, _capacity=256):
     """Rebuild from one committed batch only; no restart adoption/checkpoint.
 
     Ordinals come from original call slots, NOT completion order. An interval
@@ -82,7 +84,8 @@ def replay(batch, capture_epoch):
         from gpu_platform_agent import rm_gsp_call_decode as joint
 
         supported = type(batch) is joint.Batch
-    check(supported and type(batch.calls) is tuple and len(batch.calls) <= wire.LIMIT)
+    check(type(_capacity) is int and _capacity in {256, 1024})
+    check(supported and type(batch.calls) is tuple and len(batch.calls) <= _capacity)
     calls = batch.calls
     check(
         all(
@@ -285,6 +288,7 @@ def replay(batch, capture_epoch):
             for r in sorted(refs, key=lambda r: r["generation"])
         ),
         tuple(sorted(issues)),
+        capacity=_capacity,
     )
     result.record()
     return result

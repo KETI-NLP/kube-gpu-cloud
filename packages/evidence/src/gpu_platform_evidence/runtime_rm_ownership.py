@@ -12,6 +12,7 @@ from gpu_platform_evidence.runtime_gpu_driver import number
 from gpu_platform_evidence.runtime_rm_driver import DRIVER
 
 PROFILE = "runtime-exact580-native-reference-inventory/v1"
+LARGE_PROFILE = "runtime-exact580-native-reference-inventory/v2"
 LIMIT = 256
 BLOCKERS = (
     "original-source-and-process-birth-not-attested-by-replay",
@@ -45,19 +46,24 @@ def validate(value):
         value,
         "profile abi_driver capture_epoch clients references unresolved blockers backend_qualified",
     )
-    require(value["profile"] == PROFILE and value["abi_driver"] == DRIVER)
+    require(
+        type(value["profile"]) is str
+        and value["profile"] in {PROFILE, LARGE_PROFILE}
+        and value["abi_driver"] == DRIVER
+    )
+    capacity = 1024 if value["profile"] == LARGE_PROFILE else LIMIT
     uuid(value["capture_epoch"])
     require(value["blockers"] == list(BLOCKERS) and value["backend_qualified"] is False)
     clients, refs, issues = value["clients"], value["references"], value["unresolved"]
-    require(all(type(rows) is list and len(rows) <= LIMIT for rows in (clients, refs)))
-    require(type(issues) is list and len(issues) <= LIMIT * len(REASONS))
-    require(len(clients) + len(refs) <= LIMIT)
+    require(all(type(rows) is list and len(rows) <= capacity for rows in (clients, refs)))
+    require(type(issues) is list and len(issues) <= capacity * len(REASONS))
+    require(len(clients) + len(refs) <= capacity)
     births: set[int] = set()
     clocks: set[int] = set()
     by_client: dict[int, dict[str, Any]] = {}
     for client in clients:
         shape(client, "generation created_at native_retired_at")
-        _generation(client, births, clocks)
+        _generation(client, births, clocks, capacity=capacity)
         by_client[client["generation"]] = client
     by_ref: dict[int, dict[str, Any]] = {}
     for ref in refs:
@@ -65,11 +71,11 @@ def validate(value):
             ref,
             "generation client_generation parent_generation origin_generation class_id created_at native_retired_at",
         )
-        _generation(ref, births, clocks)
+        _generation(ref, births, clocks, capacity=capacity)
         by_ref[ref["generation"]] = ref
     for ref in refs:
         for name in ("client_generation", "parent_generation", "origin_generation"):
-            number(ref[name], 1, LIMIT)
+            number(ref[name], 1, capacity)
         number(ref["class_id"], 1, 2**32 - 1)
         client = by_client.get(ref["client_generation"])
         require(client is not None and client["created_at"] < ref["created_at"])
@@ -114,15 +120,15 @@ def validate(value):
     found = []
     for issue in issues:
         shape(issue, "sequence reason")
-        number(issue["sequence"], 1, LIMIT)
+        number(issue["sequence"], 1, capacity)
         require(type(issue["reason"]) is str and issue["reason"] in REASONS)
         found.append((issue["sequence"], issue["reason"]))
     require(found == sorted(set(found)))
 
 
-def _generation(row, births, clocks):
+def _generation(row, births, clocks, *, capacity=LIMIT):
     generation, retired = row["generation"], row["native_retired_at"]
-    number(generation, 1, LIMIT)
+    number(generation, 1, capacity)
     require(generation not in births)
     births.add(generation)
     created = row["created_at"]

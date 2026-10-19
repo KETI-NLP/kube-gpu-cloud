@@ -34,22 +34,30 @@ pytestmark = pytest.mark.parametrize("installed", [False, V2], indirect=True)
 
 
 @pytest.fixture
-def sensor(installed, monkeypatch):
+def sensor(installed, monkeypatch, request):
     old, events, control, capture = original_sensor.__wrapped__(installed, monkeypatch)
     base = actor._JointTrace
+    large = getattr(request, "param", False)
+    mode = m.contract.TASK_LINEAGE_LARGE_MODE if large else m.contract.TASK_LINEAGE_MODE
+    material = lineage_material
+    if large:
+        from test_rm_large_task_lineage import material as large_material
+
+        def material(scope):
+            return large_material(scope, count=4)
 
     class Trace(base):
         def __init__(self, current, scope):
             super().__init__(current, scope)
             self.scope = scope
-            self.baseline_coverage = coverage(m.contract.TASK_LINEAGE_MODE)
+            self.baseline_coverage = coverage(mode)
 
         def seal(self):
             assert self.arm_attempted and not self.seal_attempted
             self.seal_attempted = True
             assert "read" in control["entry"] and "raw" not in control["entry"]
             self.call("seal")
-            self.raw = lineage_material(self.scope)
+            self.raw = material(self.scope)
             if control["fault"] == "hole":
                 frames = list(self.raw["frames"])
                 broken = bytearray(frames[19])
@@ -62,15 +70,17 @@ def sensor(installed, monkeypatch):
             self.sample_attempted = True
             self.call("sample")
             control["after_read"]()
-            return self.raw, coverage(m.contract.TASK_LINEAGE_MODE)
+            return self.raw, coverage(mode)
 
         def final_links(self):
             self.call("links", False)
-            return coverage(m.contract.TASK_LINEAGE_MODE)
+            return coverage(mode)
 
-    monkeypatch.setattr(m, "_TaskLineageCapture", Trace)
-    monkeypatch.setattr(actor, "_TaskLineageCapture", Trace)
-    s = m.OriginalRMHistoryCapture(capture, profile=m.TASK_LINEAGE_PROFILE)
+    name = "_LargeTaskLineageCapture" if large else "_TaskLineageCapture"
+    monkeypatch.setattr(m, name, Trace)
+    monkeypatch.setattr(actor, name, Trace)
+    profile = m.TASK_LINEAGE_LARGE_PROFILE if large else m.TASK_LINEAGE_PROFILE
+    s = m.OriginalRMHistoryCapture(capture, profile=profile)
     capture.rm_history = capture.rm_history_pin = s
     append = capture.authority.journal.append
 

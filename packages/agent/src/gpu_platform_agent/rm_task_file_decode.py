@@ -40,26 +40,32 @@ class Inventory:
     accounting_eligible: bool = field(default=False, init=False)
 
 
-def decode(projection, scope, *, current):
+def decode(projection, scope, *, current, _capacity=256):
+    from gpu_platform_agent.rm_typed_capacity import frames as layouts
+
+    sizes = layouts("task-file", _capacity)
+    task_size = layouts("tasks", _capacity)[3]
     check = file.buffer.check
     check(type(projection) is dict and set(projection) == {"mode", "frames", "status"})
     check(projection["mode"] == MODE)
     frames = projection["frames"]
     check(type(frames) is tuple and len(frames) == len(FRAME_SIZES))
-    check(all(type(f) is bytes and len(f) == s for f, s in zip(frames, FRAME_SIZES, strict=True)))
-    task_frame = frames[19][: tasks.FRAME_SIZES[3]]
+    check(all(type(f) is bytes and len(f) == s for f, s in zip(frames, sizes, strict=True)))
+    task_frame = frames[19][:task_size]
     original_tasks = tasks.decode(
         dict(mode=tasks.MODE, frames=(*frames[:3], task_frame), status=projection["status"]),
         scope,
         current=current,
+        _capacity=_capacity,
     )
     original_files = file.decode(
         dict(mode=file.MODE, frames=frames[:19], status=projection["status"]),
         scope,
         current=current,
         _tasks=original_tasks,
+        _capacity=_capacity,
     )
-    ordinals = [o for (o,) in struct.iter_unpack("<I", frames[19][tasks.FRAME_SIZES[3] :])]
+    ordinals = [o for (o,) in struct.iter_unpack("<I", frames[19][task_size:])]
     count = len(original_files.files)
     check(ordinals[0] == 0 and all(o == 0 for o in ordinals[count + 1 :]))
     births = []

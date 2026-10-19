@@ -2,7 +2,11 @@
 
 from dataclasses import dataclass, field
 
-from gpu_platform_evidence.runtime_task_process_window import LINEAGE_PROFILE, window
+from gpu_platform_evidence.runtime_task_process_window import (
+    LARGE_LINEAGE_PROFILE,
+    LINEAGE_PROFILE,
+    window,
+)
 
 from gpu_platform_agent import rm_task_file_decode as combined
 from gpu_platform_agent import rm_task_lineage_decode as lineage
@@ -57,10 +61,17 @@ def _import_lifetimes(inventory, imports):
 
 def select(inventory, cut, process, process_sha256):
     """Internal pure derivation; caller MUST hold original pidfd throughout read."""
-    check(type(inventory) in {combined.Inventory, lineage.Inventory})
+    check(type(inventory) in {combined.Inventory, lineage.Inventory, lineage.LargeInventory})
     window(cut)
-    descendant_mode = cut["profile"] == LINEAGE_PROFILE
-    check(descendant_mode == (type(inventory) is lineage.Inventory))
+    descendant_mode = cut["profile"] in {LINEAGE_PROFILE, LARGE_LINEAGE_PROFILE}
+    check(
+        (cut["profile"], type(inventory))
+        in {
+            (LINEAGE_PROFILE, lineage.Inventory),
+            (LARGE_LINEAGE_PROFILE, lineage.LargeInventory),
+            ("original-task-process-window/v1", combined.Inventory),
+        }
+    )
     check(type(process) is dict and type(process["pid"]) is int and process["pid"] > 1)
     check(inventory.files.buffers.worker == cut["observer_worker"])
     check(inventory.files.buffers.worker_start_ticks == cut["observer_start_ticks"])

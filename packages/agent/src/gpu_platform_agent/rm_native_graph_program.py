@@ -15,17 +15,19 @@ KINDS = ("system-pages", "contiguous-pages", "import", "SGT", "DMA")
 
 
 def validate(binding, owned):
-    check(type(binding) is tuple and len(binding) in {6, 7})
+    check(type(binding) is tuple and len(binding) in {6, 7, 8})
     import_validate(binding[:5], owned)
     check(type(binding[5]) is int and binding[5] in range(1, 6))
     check(len(binding) == 6 or type(binding[6]) is int and binding[6] == 4)
+    check(len(binding) != 8 or type(binding[7]) is int and binding[7] == 1024)
 
 
 class _GraphResource(_BoundImportProgram):
     def __init__(self, binding):
         super().__init__(binding[:5])
         self.graph_kind = binding[5]
-        self.word_bytes = 4 if len(binding) == 7 else 8
+        self.word_bytes = 4 if len(binding) >= 7 else 8
+        self.NATIVE_CAPACITY = binding[7] if len(binding) == 8 else 256
 
     def entry_frame(self, frame):
         _Resource.entry_frame(self, frame)
