@@ -233,8 +233,8 @@ def test_seal_race_preserves_partial_get_instead_of_reopening_admission():
     assert v.get(0x91040 + 16) == 1 and v.get(0x91040 + 24) == 0
 
 
-def scenario(selected=None):
-    traces = [GraphVM(i, selected, compact=True) if i != 3 else VM(selected) for i in range(1, 6)]
+def scenario(selected=None, *, _vm=VM):
+    traces = [GraphVM(i, selected, compact=True) if i != 3 else _vm(selected) for i in range(1, 6)]
     imported = traces[2]
     imported.birth()
     for v in traces[:3]:

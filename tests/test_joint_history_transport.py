@@ -17,6 +17,19 @@ from test_observation_ingest import registration
 
 
 def coverage(mode=gsp.JOINT_MODE):
+    if mode == gsp.FILE_CUSTODY_MODE:
+        rows = coverage(gsp.BUFFER_CUSTODY_MODE)
+        return rows + [
+            dict(
+                kind="buffer-file-release:" + k,
+                link_id=829 + i,
+                program_id=929 + i,
+                program_tag="a" * 16,
+                kernel_probe_missed=0,
+                BPF_recursion_missed=0,
+            )
+            for i, k in enumerate(("destroy-return", "destroy-entry"))
+        ]
     if mode == gsp.BUFFER_CUSTODY_MODE:
         rows = coverage(gsp.NATIVE_GRAPH_MODE)
         kinds = [

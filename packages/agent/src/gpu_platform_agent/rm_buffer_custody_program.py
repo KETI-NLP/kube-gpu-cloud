@@ -12,6 +12,7 @@ LIMIT = 1024
 
 
 class _BufferProgram(_BoundImportProgram):
+    RELEASE_ARGUMENT_OFFSET = 0
     safe: int
     objects: int
     gets: int
@@ -111,7 +112,12 @@ class _BufferProgram(_BoundImportProgram):
 
     def releasing(self, returning):
         e, b = self.emit, self.branch
-        e(0x79, dst=8, src=9 if returning else 6, off=0)
+        e(
+            0x79,
+            dst=8,
+            src=9 if returning else 6,
+            off=0 if returning else self.RELEASE_ARGUMENT_OFFSET,
+        )
         e(0x7B, dst=10, src=8, off=-16)
         self.lookup(self.objects, -16)
         b(0x15, "error" if returning else "exit", dst=0, imm=0)
@@ -166,13 +172,26 @@ class _BufferProgram(_BoundImportProgram):
         b(0x55, "error", dst=0, imm=0)
 
 
-def instructions(state, threads, scope, native, shared, imported, owner, ops, event, kind):
+def instructions(
+    state,
+    threads,
+    scope,
+    native,
+    shared,
+    imported,
+    owner,
+    ops,
+    event,
+    kind,
+    *,
+    _factory=_BufferProgram,
+):
     check(event in {"birth", "get", "release"} and kind in {"entry", "return"})
     check(type(owner) is int and 0 < owner < 2**63)
     fds = (state, threads, *native, *shared, imported)
     check(all(type(f) is int and 0 <= f < 2**31 for f in fds) and len(set(fds)) == len(fds))
     check(type(ops) is int and 2**32 <= ops < 2**64)
-    p = _BufferProgram((scope, *native, shared[2]))
+    p = _factory((scope, *native, shared[2]))
     p.counter, p.objects, p.safe, p.gets = shared
     p.import_threads = imported
     e, b = p.emit, p.branch

@@ -1,0 +1,130 @@
+{
+  "version": "v0.782",
+  "schema": 62,
+  "base_commit": "0069875ab1b47b7d2ba61c4b8eb2993a8d2c63dd",
+  "ticket": "P1-O3/R2-A",
+  "scope": "Prospective public DMA-BUF file-description generation bound to original native/typed import and S1 Raw; diagnostic only",
+  "private_evidence_root": "/tmp/gp782-file-description.CfxSep3M",
+  "source_files": 1881,
+  "related_files": 54,
+  "related_collected": 1953,
+  "related_executed": 1953,
+  "related_passed": 1953,
+  "related_failed": 0,
+  "related_errors": 0,
+  "related_skipped": 0,
+  "new_cases_included": 54,
+  "warnings": 27,
+  "shards": [
+    245,
+    244,
+    244,
+    244,
+    244,
+    244,
+    244,
+    244
+  ],
+  "same_node_IDs_and_source_SHA_before_after": true,
+  "whole": {
+    "files": 784,
+    "collected": 24080,
+    "executed": 0,
+    "not_an_RC_freeze": true
+  },
+  "static_commands_exit0": 6,
+  "offline_build_and_import_commands_exit0": 5,
+  "wheel_source_entries": {
+    "agent": 331,
+    "evidence": 79,
+    "server": 343
+  },
+  "compatibility": {
+    "CPU_wire_and_record_ID_equal": true,
+    "default_programs_byte_identical": 40,
+    "old_buffer_programs_byte_identical": 6,
+    "previous_raw_files_preserved": 131,
+    "SQL62_uv_lock_original11_frozen45_preserved": true
+  },
+  "actual_Spark": {
+    "read_only_preflight_commands_exit0": 22,
+    "probe_commands_exit0": 22,
+    "current_and_host_prefixes_unchanged": true,
+    "component_bodies_matching_final_source": 27,
+    "hooks": 30,
+    "previous_hooks": 28,
+    "program_loads": 32,
+    "maps": 48,
+    "previous_maps": 44,
+    "map_value_bytes": 558396,
+    "previous_map_value_bytes": 542968,
+    "kernel_overhead_included": false,
+    "observer_FDs": 141,
+    "previous_observer_FDs": 131,
+    "current_checks": 567,
+    "owned_NO_MAP_bytes": 16384,
+    "observed_buffer_births": 1,
+    "observed_file_births": 1,
+    "original_native_import_slot": 11,
+    "native_calls": 13,
+    "native_references": 5,
+    "typed_resource_generations": 5,
+    "file_callback_returned": true,
+    "NVIDIA_buffer_callback_returned": true,
+    "hook_misses": 0,
+    "own_roots_freed_once": 2,
+    "parent_FD_set_restored": true,
+    "cleanup_errors": 0,
+    "persistent_host_node_RBAC_OS_driver_service_installation_or_product_DB_changes": 0
+  },
+  "raw": {
+    "frames": 19,
+    "bytes": 81228,
+    "fragments": 21,
+    "batches": 26,
+    "pointers_exported": false,
+    "sha256": "5442e3a80c971ca199db92b69dd8803ed30559b96197487f8623462205904729"
+  },
+  "actual_raw_LOCAL_TEST_replay": {
+    "fresh_interpreters": 2,
+    "deterministic": true,
+    "bytes_identical": true,
+    "not_live_source_authentication": true
+  },
+  "preparation": {
+    "CPU_trial_passes": 56,
+    "local_S1_delivery_BTF_trial_passes": 26,
+    "additional_TEST_trial": {
+      "passed": 22,
+      "failed": 5,
+      "cause": "TEST integer key treated as bytes4 and unsupported TEST read-address injection1; terminal before TEST-only repair"
+    },
+    "TEST_repair_confirmation_passes": 27,
+    "initial_mypy_errors": 17,
+    "initial_import_order_errors": 1,
+    "initial_offline_build": "sandbox uv cache lock denied before build; fresh normal-host offline output succeeded",
+    "trial_passes_added": false,
+    "live_tests_interrupted_or_source_changed": false
+  },
+  "own_live_test_PG_or_helper_PIDs": 0,
+  "DB35_IO": 0,
+  "Unknown180_source196_oldGap_Credit_slot_preserved": true,
+  "audit": {
+    "script_sha256": "cbf43b9c00aa2b44367e4050e77fa6ee399ca89b459d8cf1c3b30389d770139f",
+    "result_sha256": "ffcbe80eb08847c069d8bce0c9c44d09f7b7bea311c5003f8d13d1506831bae1",
+    "raw_references": 189
+  },
+  "acceptance": {
+    "generic_process_birth": false,
+    "all_FD_VMA_SCM_delegation": false,
+    "original_live_product_source_S1": false,
+    "complete_GPU_inventory": false,
+    "independent_allocation_end_fence": false,
+    "user_GPU_LWS_nonzero_settlement": false,
+    "supported_multinode": false,
+    "same_install_P2": false,
+    "fixed_P3_RC": false,
+    "first_release_complete": false
+  },
+  "next": "Bind these original file generations to original user process/native/source/S1; close delegation/VMA and independent inventory/end/fence/deferred completion, then actual user GPU/LWS central nonzero settlement/multinode, same-install P2, fixed P3/RC/full frozen-source regression"
+}

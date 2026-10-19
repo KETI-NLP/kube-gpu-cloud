@@ -18,6 +18,15 @@ from gpu_platform_agent.runtime_sandbox_process import NativeProcessIdentity, _I
 
 
 class _BufferCapture:
+    MODE = program.MODE
+    EVENTS: tuple[str, ...] = ("birth", "get", "release")
+
+    def _trace_type(self):
+        return _BufferTrace
+
+    def _prepare(self):
+        pass
+
     def __init__(self, current, scope):
         self.upstream, self.scope, self.owner = (
             current,
@@ -57,11 +66,12 @@ class _BufferCapture:
             self.process_pin = self.process
             self.stack.callback(self.process.close)
             self._current()
+            self._prepare()
             self.stack.callback(self.graph.close)
             self.graph.__enter__()
             _, _, ops = _ops(self._current)
-            for event in ("birth", "get", "release"):
-                t = _BufferTrace(
+            for event in self.EVENTS:
+                t = self._trace_type()(
                     self.native,
                     self.graph.traces[2],
                     event,
@@ -116,6 +126,10 @@ class _BufferCapture:
         rows = b"".join(read(birth, birth.shared[2], i, 4) for i in range(1025))
         gets = b"".join(read(birth, birth.shared[3], i, 8) for i in range(256))
         after = [read(t, t.map_fd, 0, 64) for t in self.traces]
+        extra: tuple[bytes, ...] = ()
+        if len(self.traces) == 4:
+            file_rows = b"".join(read(birth, birth.shared[5], i, 4) for i in range(1025))
+            extra = (before[3] + after[3], file_rows)
         identity = self.identity
         assert identity is not None
         process = struct.pack(
@@ -131,13 +145,14 @@ class _BufferCapture:
         status = dict(original["status"])
         status["stable"] = status["stable"] and before == after
         return dict(
-            mode=program.MODE,
+            mode=self.MODE,
             frames=(
                 *original["frames"],
-                b"".join(a + b for a, b in zip(before, after, strict=True)) + counter,
+                b"".join(a + b for a, b in zip(before[:3], after[:3], strict=True)) + counter,
                 rows,
                 gets,
                 process,
+                *extra,
             ),
             status=status,
         ), self.final_links()

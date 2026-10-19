@@ -11,9 +11,16 @@ SHAPES = ((2, 4, 8, 1, 0), (1, 8, 8, 1024, 0), (2, 4, 4, 1025, 0), (2, 4, 8, 256
 
 class _BufferTrace(_UVMTrace):
     THREAD_VALUE_BYTES = 48
+    SHAPES: tuple[tuple[int, ...], ...] = SHAPES
+    PROGRAM = program
+    SYMBOLS = {
+        "birth": b"dma_buf_export\0",
+        "get": b"dma_buf_get\0",
+        "release": b"nv_dma_buf_release\0",
+    }
 
     def __init__(self, native, imported, event, ops, birth=None):
-        check(event in {"birth", "get", "release"} and (birth is None) == (event == "birth"))
+        check(event in self.SYMBOLS and (birth is None) == (event == "birth"))
         self.native, self.imported, self.event, self.ops, self.birth = (
             native,
             imported,
@@ -23,11 +30,7 @@ class _BufferTrace(_UVMTrace):
         )
         self.shared = self.shared_pin = None
         self.KERNEL_MODULE = "nvidia" if event == "release" else ""
-        self.symbol = {
-            "birth": b"dma_buf_export\0",
-            "get": b"dma_buf_get\0",
-            "release": b"nv_dma_buf_release\0",
-        }[event]
+        self.symbol = self.SYMBOLS[event]
         super().__init__(native.current, thread_bound=True)
         self.pin = (
             native,
@@ -44,7 +47,7 @@ class _BufferTrace(_UVMTrace):
     def kinds(self):
         return (
             ("destroy-return", "destroy-entry")
-            if self.event == "release"
+            if self.event in {"release", "file-release"}
             else ("create-return", "create-entry")
         )
 
@@ -76,7 +79,7 @@ class _BufferTrace(_UVMTrace):
             check(
                 tuple(
                     self.native._identity(fd, shape)
-                    for fd, shape in zip(self.shared, SHAPES, strict=True)
+                    for fd, shape in zip(self.shared, self.SHAPES, strict=True)
                 )
                 == self.shared_pin
             )
@@ -89,17 +92,20 @@ class _BufferTrace(_UVMTrace):
 
     def extra_maps(self):
         if self.birth is None:
-            self.shared = tuple(self._keep(self._bpf(0, struct.pack("=5I", *s))) for s in SHAPES)
+            self.shared = tuple(
+                self._keep(self._bpf(0, struct.pack("=5I", *s))) for s in self.SHAPES
+            )
         else:
             self.birth._fresh()
             self.shared = self.birth.shared
         self.shared_pin = tuple(
-            self.native._identity(fd, shape) for fd, shape in zip(self.shared, SHAPES, strict=True)
+            self.native._identity(fd, shape)
+            for fd, shape in zip(self.shared, self.SHAPES, strict=True)
         )
 
     def instructions(self, kind):
         check(kind in self.kinds() and self.shared is not None)
-        return program.instructions(
+        return self.PROGRAM.instructions(
             self.map_fd,
             self.threads_fd,
             self.native.scope,

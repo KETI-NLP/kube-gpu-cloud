@@ -1,6 +1,18 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
-## v0.781 현재 — P1-O3/R2-A task FD/VMA 일관성 보강, 원래 사건 계보·live 수용 잔여
+## v0.782 현재 — P1-O3/R2-A 원래 파일 세대 연결, 사용자/위임·live 수용 잔여
+
+[계약·실제/로컬 한계·다음](../../design/original-file-description-custody.md)·[봉인 증거](../../evidence/original-file-description-custody-2026-10-20.json). 원래 공개 DMA-BUF file 객체를 buffer/native/typed import 세대에 직접 결속했다. 숫자 FD/inode join 없이 공개 BTF file pointer만 검증하고 file release와 NVIDIA buffer release를 구분한다. 동일 pointer 재사용은 이전 같은 세대의 두 callback 반환 뒤에만 허용하며 부분 발행·교체·누락·seal 경쟁은 Gap이다. 기존 actor/S1 Raw COMMIT/current·archive/headACK·중앙 usage/release·원장·Credit을 재사용한다.
+
+같은 승인 Spark의 읽기22+actual22명령exit0·최신27body·**file/buffer birth1→실제 get→원래 native import slot11→SGT/DMA→같은 file/buffer callback 반환**을 확인했다. native13/참조5/typed5·30link/miss0·32program load·current567·관측FD141·자기Root2 단회 Free/부모FD복원·오류0이다. 이전28hook보다2hook/4map/15,428valuebyte/10FD 증가한 임시30hook·48map/value558,396byte(커널 overhead 제외)이며 새 capability/상주 observer·지속 host/노드/RBAC/OS/driver/설치/제품DB 변경0·22prefix 보존이다.
+
+고정 source1881 **관련54파일1953수집/실행/통과·신규54·실패/오류/skip0·경고27**,245+244×7·정적6exit0·wheel331/79/343source/5exit0·CPU wire/기본40/buffer6 byte 동일·실제 Raw81228byte/21조각/26batch의 LOCAL TEST 재생2회 동일이다. 초기56/26/보정27은 가산0·TEST 오류5와 타입/캐시 거절을 보존했다. 원문189/auditcbf43b9c/resultffcbe80e·옛 Raw131/SQL62/lock/원본11/동결45·자기 fixture 잔여0이다. **전체784파일24080은 수집만·최신 전수 실행0**이다.
+
+같은 파일 callback은 전체 사용자 process birth/FD/VMA·SCM 위임/독립 backing·physical/fence·원래 live 제품 source/S1이나 사용자GPU/LWS 비영 정산/다중노드·동일 설치P2/P3 수용이 아니다. 고정 authority flags false·DB35/Unknown180/source196/oldGap/Credit/slot 보존·검토/커밋/main clean은 같은 root 기록을 따른다.
+
+**다음 개발·시험 P1-O3/R2-A:** 이 원래 파일 세대를 원래 사용자 process/native/관측 source/S1에 결속하고 dup/fork/shared table·SCM queue/위임·VMA의 누락/경쟁/재시작을 닫는다. 지원 FD-export 제한·다른 constructor/MIG·완전 inventory/독립 allocation/end/fence·지연 완료·live source 실제 수용 뒤 같은 사용자GPU/LWS의 기존 중앙 **비영 정산/지원 다중노드 → 동일 설치P2 → 고정P3/RC·안정 source 최종 전수**다. 같은 승인/ALL3/OS 반복·진단 승격·Unknown 소급·새 source/project 우회·선택 기능0·**첫 배포판 미완료**다.
+
+## v0.781 이력 — P1-O3/R2-A task FD/VMA 일관성 보강, 원래 사건 계보·live 수용 잔여
 
 [구현·실제/TEST·다음](../../design/task-file-view-consistency.md)·[봉인 증거](../../evidence/task-file-view-consistency-2026-10-20.json). 같은 admission/End/observer 경로에서 두 metadata view를 비교하고 열거 후 FD 누락·동일 VMA 주소의 backing 교체를 거절한다. 원래 namespace/claim/root/member/pidfd/권한·CAS·중앙 회계를 보존하며 새 observer/hook/권한/source/회계기0이다. 기존 한도와 FD-export 정책을 유지하고 두 snapshot의 transient 메모리/읽기 비용을 명시했다.
 

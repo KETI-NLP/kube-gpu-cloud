@@ -16,7 +16,7 @@ from gpu_platform_agent.runtime_rm_resource_graph import _Export
 from gpu_platform_agent.runtime_rm_root_lifecycle_probe import _compiled_profile
 
 
-def _layout(raw):
+def _layout(raw, *, file_identity=False):
     """Bounded public BTF declaration, not object/private-memory introspection."""
     check(type(raw) is bytes and 24 <= len(raw) <= 64 * 1024**2)
     magic, version, flags, header, offset, size, strings, string_size = struct.unpack_from(
@@ -34,6 +34,8 @@ def _layout(raw):
         return table[index:end]
 
     position, end, found, count = header, header + size, [], 0
+    types = {}
+    file_type = None
     # Fixed Linux BTF kinds; no unknown-kind skip or type-layout guess.
     units = {
         1: 4,
@@ -63,7 +65,40 @@ def _layout(raw):
         check(kind in units)
         extra = units[kind] * (length if kind in {4, 5, 6, 13, 15, 19} else 1)
         check(position + 12 + extra <= end)
-        if kind == 4 and name(label) == b"dma_buf_export_info":
+        if file_identity:
+            types[count + 1] = (kind, amount, name(label))
+        if kind == 4 and name(label) == (b"dma_buf" if file_identity else b"dma_buf_export_info"):
+            if file_identity:
+                check(info >> 31 == 0 and amount == 232 and length == 16)
+                members = [
+                    struct.unpack_from("<III", raw, position + 12 + i * 12) for i in range(length)
+                ]
+                check(
+                    [(name(n), bits) for n, _, bits in members]
+                    == [
+                        (b"size", 0),
+                        (b"file", 64),
+                        (b"attachments", 128),
+                        (b"ops", 256),
+                        (b"vmapping_counter", 320),
+                        (b"vmap_ptr", 384),
+                        (b"exp_name", 512),
+                        (b"name", 576),
+                        (b"name_lock", 640),
+                        (b"owner", 704),
+                        (b"list_node", 768),
+                        (b"priv", 896),
+                        (b"resv", 960),
+                        (b"poll", 1024),
+                        (b"cb_in", 1216),
+                        (b"cb_out", 1536),
+                    ]
+                )
+                file_type = members[1][1]
+                found.append((232, 8, 184))
+                position += 12 + extra
+                count += 1
+                continue
             check(info >> 31 == 0 and amount == 56 and length == 7)
             fields = []
             for index in range(length):
@@ -86,10 +121,16 @@ def _layout(raw):
         position += 12 + extra
         count += 1
     check(position == end and len(found) == 1)
+    if file_identity:
+        check(type(file_type) is int)
+        assert isinstance(file_type, int)
+        check(file_type in types and types[file_type][0] == 2)
+        target = types[file_type][1]
+        check(target in types and types[target] == (4, 184, b"file"))
     return found[0]
 
 
-def _public_layout(current):
+def _public_layout(current, *, file_identity=False):
     check(current() is None)
     fd = os.open("/sys/kernel/btf/vmlinux", os.O_RDONLY | os.O_CLOEXEC | os.O_NOFOLLOW)
     try:
@@ -106,7 +147,7 @@ def _public_layout(current):
             (before.st_dev, before.st_ino, before.st_mode)
             == (after.st_dev, after.st_ino, after.st_mode)
         )
-        value = _layout(bytes(data))
+        value = _layout(bytes(data), file_identity=file_identity)
     finally:
         os.close(fd)
     check(current() is None)

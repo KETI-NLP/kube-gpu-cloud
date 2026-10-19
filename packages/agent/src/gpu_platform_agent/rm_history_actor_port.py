@@ -17,6 +17,7 @@ from gpu_platform_agent.rm_allocation_descriptor_trace import _AllocationTrace
 from gpu_platform_agent.rm_buffer_custody_capture import _BufferCapture
 from gpu_platform_agent.rm_dispatch_completion import Scope
 from gpu_platform_agent.rm_dispatch_history import _HistoryTrace
+from gpu_platform_agent.rm_file_custody_capture import _FileCapture
 from gpu_platform_agent.rm_gsp_call_trace import _JointTrace
 from gpu_platform_agent.rm_import_invocation_capture import _ImportCapture
 from gpu_platform_agent.rm_native_graph_capture import _NativeGraphCapture
@@ -111,6 +112,7 @@ class _ActorHistory(_ActorOrigin):
                             contract.IMPORT_INVOCATION_MODE,
                             contract.NATIVE_GRAPH_MODE,
                             contract.BUFFER_CUSTODY_MODE,
+                            contract.FILE_CUSTODY_MODE,
                         }
                     )
                     factory = (
@@ -132,6 +134,8 @@ class _ActorHistory(_ActorOrigin):
                         factory = _NativeGraphCapture
                     if payload[0] == contract.BUFFER_CUSTODY_MODE:
                         factory = _BufferCapture
+                    if payload[0] == contract.FILE_CUSTODY_MODE:
+                        factory = _FileCapture
                     payload = payload[1]
                 check(type(payload) is Scope)
                 check(
