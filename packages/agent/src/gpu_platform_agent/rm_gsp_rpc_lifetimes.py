@@ -55,6 +55,7 @@ class Pair:
     params_size: int
     flags: int
     reply_status: tuple[int, int, int]
+    queue: Token | None = None  # Capture-local observation, NOT queue lifetime/generation.
 
 
 @dataclass(frozen=True, repr=False)
@@ -96,7 +97,7 @@ class Lifetimes:
     accounting_eligible: bool = field(default=False, init=False)
 
 
-def replay(batch: joint.Batch) -> Lifetimes:
+def replay(batch: joint.Batch, *, queue_bindings=None) -> Lifetimes:
     """Only after original Raw COMMIT/strict joint decode/current admission.
 
     Endpoints delimit copied observations, not RM linearization. Shared-client
@@ -105,6 +106,21 @@ def replay(batch: joint.Batch) -> Lifetimes:
     """
     if type(batch) is not joint.Batch or len(batch.calls) > 256 or len(batch.copies) > 128:
         raise DiagnosticError("rm-rpc-batch")
+    if queue_bindings is not None:
+        if type(queue_bindings) is not dict or set(queue_bindings) != {
+            c.token for c in batch.copies
+        }:
+            raise DiagnosticError("rm-rpc-queue-bindings")
+        for copy in batch.copies:
+            token = queue_bindings[copy.token]
+            if (
+                type(token) is not tuple
+                or len(token) != 2
+                or token[0] != copy.token[0]
+                or type(token[1]) is not int
+                or not 0 < token[1] <= 128
+            ):
+                raise DiagnosticError("rm-rpc-queue-bindings")
     issues: list[Unresolved] = []
 
     def issue(kind, token, reason):
@@ -194,30 +210,32 @@ def replay(batch: joint.Batch) -> Lifetimes:
 
     pending: dict[tuple, tuple] = {}
     pairs: list[Pair] = []
-    sequences: dict[int, Token] = {}
-    last_rpc: tuple[int, Token] | None = None
-    last_queue: dict[str, tuple[int, Token]] = {}
+    sequences: dict[tuple, Token] = {}
+    last_rpc: dict[Token | None, tuple[int, Token]] = {}
+    last_queue: dict[tuple, tuple[int, Token]] = {}
     for copy in sorted(batch.copies, key=lambda c: c.begin):
         value = wire(copy)
         if value is None:
             continue
         function, seq, result, private, words, queue = value
-        prior_queue = last_queue.get(copy.direction)
+        domain = None if queue_bindings is None else queue_bindings[copy.token]
+        prior_queue = last_queue.get((domain, copy.direction))
         if prior_queue is not None and queue <= prior_queue[0]:
             issue("copy", prior_queue[1], "queue-wrap-reuse-or-multiple-unqualified-queues")
             issue("copy", copy.token, "queue-wrap-reuse-or-multiple-unqualified-queues")
-        last_queue[copy.direction] = queue, copy.token
-        key = copy.invocation, function, seq
+        last_queue[domain, copy.direction] = queue, copy.token
+        key = domain, copy.invocation, function, seq
         if copy.direction == "tx":
-            if last_rpc is not None and seq <= last_rpc[0]:
-                issue("copy", last_rpc[1], "RPC-wrap-reuse-or-unqualified-order")
+            previous_rpc = last_rpc.get(domain)
+            if previous_rpc is not None and seq <= previous_rpc[0]:
+                issue("copy", previous_rpc[1], "RPC-wrap-reuse-or-unqualified-order")
                 issue("copy", copy.token, "RPC-wrap-reuse-or-unqualified-order")
-            last_rpc = seq, copy.token
-            if seq in sequences:
-                issue("copy", sequences[seq], "RPC-sequence-reuse-without-queue-epoch")
+            last_rpc[domain] = seq, copy.token
+            if (domain, seq) in sequences:
+                issue("copy", sequences[domain, seq], "RPC-sequence-reuse-without-queue-epoch")
                 issue("copy", copy.token, "RPC-sequence-reuse-without-queue-epoch")
                 continue
-            sequences[seq] = copy.token
+            sequences[domain, seq] = copy.token
             if result != PENDING or private != PENDING or words[3 if function == 10 else 4] != 0:
                 issue("copy", copy.token, "request-status")
                 continue
@@ -256,6 +274,7 @@ def replay(batch: joint.Batch) -> Lifetimes:
                     0 if function == 10 else words[5],
                     0 if function == 10 else words[6],
                     (result, private, words[3 if function == 10 else 4]),
+                    domain,
                 )
             )
         else:
@@ -265,9 +284,9 @@ def replay(batch: joint.Batch) -> Lifetimes:
 
     clients: list[RemoteClient] = []
     objects: list[RemoteObject] = []
-    live: dict[Token, int] = {}
+    live: dict[tuple, int] = {}
     object_live: dict[tuple[RemoteToken, int], int] = {}
-    last_reply: dict[Token, int] = {}
+    last_reply: dict[tuple, int] = {}
 
     def visible(generation, retired, call):
         created = calls.get(generation)
@@ -299,25 +318,26 @@ def replay(batch: joint.Batch) -> Lifetimes:
             continue
         client = candidates[0]
         token = client.generation
-        if pair.begin <= last_reply.get(token, 0):
+        client_key = token, pair.queue
+        if pair.begin <= last_reply.get(client_key, 0):
             issue("pair", pair.request, "overlapping-client-RPCs")
             continue
-        last_reply[token] = pair.end
+        last_reply[client_key] = pair.end
         if pair.function == 103 and (pair.parent, pair.object, pair.klass) == (0, 0, 0):
             created = calls[client.generation]
             if created.kind not in {1, 2} or (pair.params_size, pair.flags) != created.after[4:6]:
                 issue("pair", pair.request, "remote-client-allocation-metadata")
                 continue
-            if token in live:
+            if client_key in live:
                 issue("pair", pair.request, "remote-client-reuse-without-Free-reply")
                 continue
-            live[token] = len(clients)
+            live[client_key] = len(clients)
             clients.append(RemoteClient(token, ("remote-client", pair.request), pair.reply))
             continue
-        if token not in live:
+        if client_key not in live:
             issue("pair", pair.request, "missing-observed-remote-client-alloc")
             continue
-        index = live[token]
+        index = live[client_key]
         remote = clients[index]
         object_key = remote.generation, pair.object
         if pair.function == 103:
@@ -360,7 +380,7 @@ def replay(batch: joint.Batch) -> Lifetimes:
                 issue("pair", pair.request, "remote-client-Free-with-live-objects")
                 continue
             clients[index] = replace(remote, free_request=pair.request, free_reply=pair.reply)
-            del live[token]
+            del live[client_key]
         elif object_key not in object_live:
             issue("pair", pair.request, "missing-observed-remote-object-alloc")
         else:

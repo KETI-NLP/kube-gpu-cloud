@@ -23,6 +23,7 @@ class VM(NativeVM):
         super().__init__()
         self.pending = {}
         self.extra_arrays = {}  # Optional fixed TEST map shapes; existing VM semantics unchanged.
+        self.extra_hashes = {}  # Optional TEST-only (table,limit,size,base,counter) shapes.
         self.storage["next_pending"] = 0
         self.write(self.COPIES, bytes(m.LIMIT * m.RECORD_BYTES))
 
@@ -50,6 +51,11 @@ class VM(NativeVM):
             or any(
                 base <= address <= base + stride * count - size
                 for base, stride, count in self.extra_arrays.values()
+            )
+            or any(
+                address0 <= address <= address0 + shape[2] - size
+                for shape in self.extra_hashes.values()
+                for address0 in shape[0].values()
             )
         )
 
@@ -137,19 +143,23 @@ class VM(NativeVM):
                 else:
                     assert imm == 0
                     self.put(addr, previous + regs[src])
-            elif op in (0x05, 0x15, 0x55, 0x5D, 0x35, 0x1D):
+            elif op in (0x05, 0x15, 0x55, 0x5D, 0x35, 0x1D, 0xAD, 0x25):
                 jump = (
                     op == 0x05
                     or op == 0x15
-                    and regs[dst] == imm
+                    and regs[dst] == (imm & (2**64 - 1))
                     or op == 0x55
-                    and regs[dst] != imm
+                    and regs[dst] != (imm & (2**64 - 1))
                     or op == 0x5D
                     and regs[dst] != regs[src]
                     or op == 0x35
                     and regs[dst] >= imm
                     or op == 0x1D
                     and regs[dst] == regs[src]
+                    or op == 0xAD
+                    and regs[dst] < regs[src]
+                    or op == 0x25
+                    and regs[dst] > imm
                 )
                 if jump:
                     pc += off
@@ -181,17 +191,21 @@ class VM(NativeVM):
                     elif fd == 20:
                         assert key < m.LIMIT
                         value = self.COPIES + key * m.RECORD_BYTES
+                    elif fd in self.extra_hashes:
+                        value = self.extra_hashes[fd][0].get(key, 0)
                     else:
                         assert fd in (19, 21)
                         value = (self.hash if fd == 19 else self.pending).get(key, 0)
                 elif imm in (2, 3):
                     fd, key = regs[1], self.get(regs[2])
-                    assert fd in (19, 21)
+                    assert fd in (19, 21) or fd in self.extra_hashes
                     table, limit, size, base, counter = (
                         (self.hash, native.LIMIT, native.ACTIVE_BYTES, self.ACTIVE, "next_active")
                         if fd == 19
                         else (self.pending, m.LIMIT, m.PENDING_BYTES, self.PENDING, "next_pending")
                     )
+                    if fd in self.extra_hashes:
+                        table, limit, size, base, counter = self.extra_hashes[fd]
                     if imm == 2:
                         assert regs[4] == 1
                         value = (

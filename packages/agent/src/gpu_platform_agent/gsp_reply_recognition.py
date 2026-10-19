@@ -217,7 +217,7 @@ class Recognition:
     accounting_eligible: bool = field(default=False, init=False)
 
 
-def decode(projection, scope, *, current):
+def decode(projection, scope, *, current, queue_bindings=None):
     def require(value):
         if not value:
             raise DiagnosticError("gsp-recognition-gap")
@@ -247,7 +247,7 @@ def decode(projection, scope, *, current):
         scope,
         current=current,
     )
-    pairs = lifetimes.replay(native).pairs
+    pairs = lifetimes.replay(native, queue_bindings=queue_bindings).pairs
     receipts, matched, unresolved, used = [], [], [], set()
     for index in range(reserved):
         row = extra[64 + index * RECORD_BYTES : 64 + (index + 1) * RECORD_BYTES]

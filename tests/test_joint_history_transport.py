@@ -27,7 +27,7 @@ def coverage(mode=gsp.JOINT_MODE):
             BPF_recursion_missed=0,
         )
         for i, kind in enumerate(
-            (("recognition-entry",) if mode == gsp.RECOGNITION_MODE else ())
+            (("recognition-entry",) if mode in {gsp.RECOGNITION_MODE, gsp.QUEUE_MODE} else ())
             + ("copy-return", "copy-entry", "call-exit", "call-entry")
         )
     ]

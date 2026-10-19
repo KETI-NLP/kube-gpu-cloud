@@ -28,7 +28,9 @@ TX, RX, OPAQUE, UNSUPPORTED, BIND_LOST, MISMATCH = 1, 2, 4, 8, 16, 32
 PREFIX_BYTES = (80, 96, 112)
 
 
-def instructions(state_fd, native_fd, active_fd, copies_fd, pending_fd, scope, targets, kind):
+def instructions(
+    state_fd, native_fd, active_fd, copies_fd, pending_fd, scope, targets, kind, *, queue_maps=None
+):
     check(type(scope) is completion.Scope and kind in {"copy-entry", "copy-return"})
     check(
         all(
@@ -37,6 +39,11 @@ def instructions(state_fd, native_fd, active_fd, copies_fd, pending_fd, scope, t
         )
     )
     check(len({state_fd, native_fd, active_fd, copies_fd, pending_fd}) == 5)
+    if queue_maps is not None:
+        check(type(queue_maps) is tuple and len(queue_maps) == 3)
+        all_fds = (state_fd, native_fd, active_fd, copies_fd, pending_fd, *queue_maps)
+        check(len(set(all_fds)) == 8)
+        check(all(type(fd) is int and 0 <= fd < 2**31 for fd in all_fds))
     check(type(targets) is tuple and len(targets) == 2 and len(set(targets)) == 2)
     check(
         all(
@@ -135,6 +142,8 @@ def instructions(state_fd, native_fd, active_fd, copies_fd, pending_fd, scope, t
         e(0xBF, dst=9, src=0)
         e(0x79, dst=1, src=9, off=272)
         b(0x55, "error", dst=1, imm=0)
+        if queue_maps is not None:
+            _queue_stamp(p, queue_maps)
         for at in range(-128, -16, 8):
             e(0x7A, dst=10, off=at, imm=0)
         e(0x7A, dst=10, off=-184, imm=0)  # prefix bytes, no unbounded reads
@@ -341,6 +350,74 @@ def instructions(state_fd, native_fd, active_fd, copies_fd, pending_fd, scope, t
         p.code[index] = struct.pack("=BBhi", op, dst | src << 4, p.labels[name] - index - 1, imm)
     check(len(p.code) < 512)
     return b"".join(p.code)
+
+
+def _queue_stamp(p, maps):
+    """Exact public callee-saved MQI register, NEVER dereference/export pointer.
+
+    Own fresh HASH/monotonic counter/immutable ARRAY. Concurrent insertion of
+    the same key resolves to its winner; unused IDs are not gaps in copy data.
+    No eviction/delete/rearm, no queue lifetime or pointer-reuse attestation.
+    r6/r7/r9 and existing stack slots/clock stay untouched.
+    """
+    counter, identities, records = maps
+    e, b = p.emit, p.branch
+    e(0x61, dst=1, src=10, off=-200)
+    b(0x15, "queue-tx", dst=1, imm=TX)
+    e(0x79, dst=1, src=6, off=21 * 8)
+    b(0x05, "queue-selected")
+    p.label("queue-tx")
+    e(0x79, dst=1, src=6, off=20 * 8)
+    p.label("queue-selected")
+    p.constant(2, 2**32)
+    b(0xAD, "error", dst=1, src=2)
+    e(0x7B, dst=10, src=1, off=-240)
+    e(0x57, dst=1, imm=7)
+    b(0x55, "error", dst=1, imm=0)
+    p.map(identities)
+    p.address(2, -240)
+    e(0x85, imm=1)
+    b(0x55, "queue-existing", dst=0, imm=0)
+    p.map(counter)
+    # The copy index is not zero; initialize a separate counter key.
+    e(0x62, dst=10, off=-260, imm=0)
+    p.address(2, -260)
+    e(0x85, imm=1)
+    b(0x15, "error", dst=0, imm=0)
+    e(0x79, dst=1, src=0)
+    b(0x35, "error", dst=1, imm=LIMIT)
+    e(0xB7, dst=1, imm=1)
+    e(0xDB, dst=0, src=1, imm=1)
+    b(0x35, "error", dst=1, imm=LIMIT)
+    e(0x07, dst=1, imm=1)
+    e(0x7B, dst=10, src=1, off=-248)
+    p.map(identities)
+    p.address(2, -240)
+    p.address(3, -248)
+    e(0xB7, dst=4, imm=1)  # NOEXIST, never replace a winner.
+    e(0x85, imm=2)
+    b(0x15, "queue-lookup", dst=0, imm=0)
+    b(0x55, "error", dst=0, imm=-17)  # Only EEXIST race may use its winner.
+    p.label("queue-lookup")
+    p.map(identities)
+    p.address(2, -240)
+    e(0x85, imm=1)
+    b(0x15, "error", dst=0, imm=0)
+    p.label("queue-existing")
+    e(0x79, dst=1, src=0)
+    b(0x15, "error", dst=1, imm=0)
+    b(0x25, "error", dst=1, imm=LIMIT)
+    e(0x7B, dst=10, src=1, off=-248)
+    p.map(records)
+    p.address(2, -4)
+    e(0x85, imm=1)
+    b(0x15, "error", dst=0, imm=0)
+    e(0xB7, dst=1, imm=0)
+    e(0x79, dst=2, src=10, off=-248)
+    e(0xBF, dst=8, src=0)
+    e(0xBF, dst=0, src=1)
+    e(0xDB, dst=8, src=2, imm=0xF1)
+    b(0x55, "error", dst=0, imm=0)
 
 
 def project(scope, before, native, copies, after):

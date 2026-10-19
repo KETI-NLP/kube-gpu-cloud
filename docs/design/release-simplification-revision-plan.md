@@ -1,6 +1,18 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
-## v0.766 현재 — 새 회계/복구기를 만들지 않고 같은 S1·내구 경로 연결
+## v0.767 현재 — 같은 hook·권한에서 실제 MQI 결속, 큐별 오결속 방지
+
+[MQI 결속 계약](gsp-queue-custody.md)·[실제/로컬 봉인 검증](../evidence/gsp-queue-custody-2026-10-19.json). 실제 copy slot의 MQI 인자를 고정 x20/x21에서 사적인 ordinal로 결속하고 기존 RPC pending/sequence·remote client 수명을 큐 domain별로 해석한다. MQI 포인터 역참조/주소 출력·새 payload 읽기는0이며 기본 mode bytecode는6개 고정 baseline hash와 같다. 새 closed queue profile을 같은 원래 actor/S1·Raw COMMIT/현재 lease·기존20조각/25batch 전달·유실/철회/keyless 복구에 연결했다. 기존 mode/서명/한도·mandatory ALL/전체 적격성·중앙 회계는 유지한다.
+
+같은 승인 Spark에서 실제 단일 **native15/copy36·MQI 결속36/인식18**, 두 worker **native8/copy24·결속24/인식12·overlap5쌍**을 수용했다. 각각 관측 MQI 그룹1·미해결/정리 오류0·관측FD27/native3/4·자기Root3/2단회Free/FD복원·5link/miss0·preflight18+actual각22명령exit0다. 새 hook0(총5), map7→10/value96624byte·raw79136byte다. **두 worker는 한 노드 두 thread, 여러 실제 큐/다중노드·원래 제품 source/S1·fullGPU/physical/정산 수용은 아님**을 구분한다.
+
+최종 고정 source1804의 **관련34파일752수집/실행/통과·신규72 포함·실패/오류/skip0·warning10(3+7)**, 겹치지 않는376/376 terminal/JUnit/nodeid·전후SHA·정적8/관련4명령exit0·auditd01f32/result99049f/raw220을 대조했다. **전체738파일23310수집만·최신 전수 실행0**이다. 초기 collection/TEST 음수 비교 실패·절대 경로 oracle 보정에 따른 명시 중단exit130/부분 통과·중간202는 보존/가산0·생산 보호 완화0이다. 초기 자기 `/tmp` PG2개만 정상 종료·data 보존·DB35 변경0이다.
+
+실제15component는 최종 production byte와 같고, 원문의 로컬 TEST 재생은20조각/25batch 뒤 byte 동일·fresh interpreter2회다. agent307/evidence75source offline wheel byte/import3exit0·기존1787/SQL001..062/uv.lock/동결45/원본11/옛 서명 보존이다. 새 host권한/RBAC/OS/driver/whole설치/제품DB/Unknown/Credit/slot·production source/key/journal/table/회계기 변경0이다. 큐 그룹을 queue 생성 세대·주소 재사용 배제·전체 수명으로 승격하지 않는다.
+
+다음 **P1-O3/R2**: 실제 queue 생성/파괴/reset·주소 재사용·직접 인식 귀속/동일 호출 다중 MQI fanout·비동기/공유/위임/지연을 원래 source/S1/current에 결속하고 exact580 명시적 완전 지원·독립 allocation/end/fence/FD-VMA를 닫는다. 이어 같은 사용자GPU/LWS·기존 중앙 **비영** 정산/지원 다중노드 → 동일 설치P2 공식 여정 → 고정P3/RC·최종 안정 소스 전수다. source/queue/전체GPU/physical/정산 권위는 false·첫 배포판 미완료이며 같은 승인/완료OS/ALL3 반복·partial/진단 승격·Unknown/oldGap 소급·새source 우회·선택 기능0이다.
+
+## v0.766 이력 — 새 회계/복구기를 만들지 않고 같은 S1·내구 경로 연결
 
 [원래 응답 인식 S1](original-recognition-s1.md)·[봉인 검증](../evidence/original-recognition-s1-2026-10-19.json). 새 명시 profile `runtime-original-rm-gsp-recognized-copies/v1`을 기존 원래 actor/S1에 연결했다. 원래 Begin의 source/revision/attempt/cgroup에서 scope를 유도하고 Ready→arm→Read intent→단회 seal/sample→Raw COMMIT→현재 lease/scope 재검사 뒤 응답 인식·기존 수명 해석을 수행한다. 기존8KiB fragment20개/총25batch·outbox/API/archive/headACK·유실/철회·원래 key 없는 복구를 재사용한다. 기본 opt-in/old mode bytes·서명·크기·ALL/전체 적격성 gate·중앙 회계를 유지한다.
 

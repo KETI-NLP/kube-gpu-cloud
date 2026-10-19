@@ -8,6 +8,7 @@ thread. No offset/address/bytecode, replacement actor or resampling interface.
 from gpu_platform_evidence import runtime_gsp_diagnostic as contract
 
 from gpu_platform_agent.gsp_actor_port import FAILED, _ActorOrigin, _OriginPort
+from gpu_platform_agent.gsp_queue_trace import _QueueTrace
 from gpu_platform_agent.gsp_reply_recognition_trace import _RecognitionTrace
 from gpu_platform_agent.rm_dispatch_completion import Scope
 from gpu_platform_agent.rm_dispatch_history import _HistoryTrace
@@ -84,11 +85,14 @@ class _ActorHistory(_ActorOrigin):
                 if type(payload) is tuple:
                     check(
                         len(payload) == 2
-                        and payload[0] in {contract.JOINT_MODE, contract.RECOGNITION_MODE}
+                        and payload[0]
+                        in {contract.JOINT_MODE, contract.RECOGNITION_MODE, contract.QUEUE_MODE}
                     )
                     factory = (
                         _JointTrace if payload[0] == contract.JOINT_MODE else _RecognitionTrace
                     )
+                    if payload[0] == contract.QUEUE_MODE:
+                        factory = _QueueTrace
                     payload = payload[1]
                 check(type(payload) is Scope)
                 check(
