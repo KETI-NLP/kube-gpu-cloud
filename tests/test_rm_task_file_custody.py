@@ -22,7 +22,8 @@ class VM(FileVM):
         self.task_current_pointer = TASK
         self.public_read_addresses.add(TASK + START_OFFSET)
         self.put(TASK + START_OFFSET, 100)
-        self.linked_tables[61] = ({TASK: 0xD0000}, 16)
+        self.incarnation_keys = {61}
+        self.linked_tables[61] = ({(TASK, 100): 0xD0000}, 16)
         self.put(0xD0000, 1)
         self.put(0xD0008, 100)
         self.test_arrays[62] = {i: 0xD1000 + i * 16 for i in range(256)}
@@ -108,6 +109,8 @@ def test_same_numeric_PID_cannot_create_file_for_missing_or_changed_task(fault):
         v.linked_tables[61][0].clear()
     elif fault == "new-pointer":
         v.task_current_pointer += 4096
+        v.public_read_addresses.add(v.task_current_pointer + START_OFFSET)
+        v.put(v.task_current_pointer + START_OFFSET, 101)
     elif fault == "start":
         v.put(TASK + START_OFFSET, 101)
     elif fault == "pid":
@@ -210,7 +213,7 @@ def test_file_pointer_reuse_keeps_each_original_creator_ordinal():
     v.release_buffer()
     second = TASK + 4096
     v.task_current_pointer = second
-    v.linked_tables[61][0][second] = 0xD0020
+    v.linked_tables[61][0][(second, 101)] = 0xD0020
     v.put(0xD0020, 2)
     v.put(0xD0028, 101)
     v.put(second + START_OFFSET, 101)

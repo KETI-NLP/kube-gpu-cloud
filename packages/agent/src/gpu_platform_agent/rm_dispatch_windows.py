@@ -32,8 +32,17 @@ def initial_state(scope):
 
 
 def instructions(
-    state_fd, records_fd, active_fd, scope, kind, *, allocation_fd=None, task_binding=None
+    state_fd,
+    records_fd,
+    active_fd,
+    scope,
+    kind,
+    *,
+    allocation_fd=None,
+    task_binding=None,
+    task_incarnations=False,
 ):
+    check(type(task_incarnations) is bool and (not task_incarnations or task_binding is not None))
     check(type(scope) is Scope and type(kind) is str and kind in OFFSETS)
     check(all(type(fd) is int and 0 <= fd < 2**31 for fd in (state_fd, records_fd, active_fd)))
     check(len({state_fd, records_fd, active_fd}) == 3)
@@ -68,7 +77,7 @@ def instructions(
         check(
             all(type(f) is int and 0 <= f < 2**31 for f in owned) and len(set(owned)) == len(owned)
         )
-        current_task(p, task_binding)
+        current_task(p, task_binding, incarnations=task_incarnations)
     e(0xB7, dst=1, imm=1)
     e(0xDB, dst=7, src=1, off=32)
     e(0x7A, dst=10, off=-136, imm=1)

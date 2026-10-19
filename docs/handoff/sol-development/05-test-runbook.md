@@ -1,6 +1,20 @@
 # 05 — 개발·시험·빌드·증거 기록 실행 안내
 
-## v0.785 현재 — 원래 보유 사용자창·실제 pidfd/cut·관련2178통과
+## v0.786 현재 — 실제 OCI 구성요소·고정 source 최종2204통과
+
+[계약·영향·실패/복구](../../design/original-task-object-incarnations.md)·[검증 결과](../../evidence/original-task-object-incarnations-2026-10-20.json). 고정 source1903 **관련71파일2204수집/실행/통과·신규26·실패/오류/skip0·경고29**·276×4+275×4다. 정적6exit0·offline wheel338/80/343source의3build/3import exit0·기존 CPU 원문/record ID·기본40/window4/buffer6/file8/옛wake1 byte·과거 LOCAL 서명1240 재생/파일 동일이다. **전체798파일24254는 수집만·최신 전수 실행0**이다.
+
+사적 root `/tmp/gp786-oci-window.xjeqx49P`의 `run-verified.py static-final2`, `verified-0`..`verified-7`은 종료한 불변 출력이다. 같은 ID 집합의 첫 짧은 ID를 끝으로 회전했고 terminal/JUnit/전후SHA를 대조했다. 정상 호스트 custody·offline Go cache·없는 kubeconfig·새 짧은 /tmp PostgreSQL만 사용했다. 이미 봉인한 목적지를 덮어쓰거나 살아 있는 시험을 중단하지 않는다.
+
+초기 `cpu-incarnations`69통과/2실패는 TEST key/공개 읽기 fixture 보정 뒤 `cpu-incarnations-fixed`92통과다. 구체 클래스 연결 전 `final-0`..`final-7`2194통과와 연결 후 `cpu-constructor-complete`49통과는 최종 가산0이다. 구체 클래스 누락·private wrapper syntax/indent·Create pipe timeout·controller 변화/정확한 복구·manifest 생성 전 wheel wrapper(build0) 실패도 남겼다. 제품 source는 모든 reader terminal 뒤에만 수정했다.
+
+`oci-cpu-wire`는 실제 CPU OCI5명령 성공/GPU·hook0이다. `oci-gpu-final`은 동일 승인 Spark에서 실제 runc Create 이전 arm→target cgroup에 배치된 원래 init pidfd 보유→native0/clock0/task23 cut→Start→동일 pidfd 생존 중 Raw 읽기를 확인했다. UID/GID65532·capability5종0·NoNewPrivs1·원래 wake29/사용자task1/native14/file birth1/import1·Root2 단회 Free·33program load·31link/miss0·부모/사용자FD복원·정리 오류0이다. 자기16KiB NO_MAP export/dup/import이며 CUDA kernel 실행은 아니다. runc5명령과 전후 검사22명령exit0·기존22prefix/Pod/helper controller/sibling 보존·자기 cgroup/fixture/tmpfs 제거를 확인했다. 기존31hook/54map/value572288byte/관측FD150는 같고 private task key만2048byte 증가한다(kernel overhead 제외). 두 interpreter의 `replay.py`는 같은 Raw bytes/조각을 보존하지만 LOCAL scope/서명이며 원래 live source/S1는 아니다. 권위 flags=false·별도 full 설치/LWS/physical/정산 수용으로 승격하지 않는다.
+
+사적 root `/tmp/gp786-oci-window.xjeqx49P`의 원문777·audit `217c248c`/result `4c1ebf9c`를 봉인했다. 옛 Raw265/SQL62/uv.lock/원본11/동결45 불변·자기 시험/PG/OCI 잔여0·DB35 I/O0·Unknown180/source196/oldGap/Credit/slot 보존이다. 검토/커밋/main clean은 같은 root의 review/postcommit 기록을 따른다.
+
+**다음 개발·시험 P1-O3/R2-A:** 이번 실제 OCI 구성요소를 원래 공식 GPUProcess/GPUDriverProcess Create·anchor·Start/exit·재시작·live 제품 source/S1로 수용한다. 전체 FD/VMA·dup/fork/shared table·SCM queue/위임·지원 inventory/다른 constructor/MIG·독립 allocation/end/fence·지연 완료도 잔여다. 이어 같은 사용자GPU/LWS의 기존 중앙 **비영 정산·지원 다중노드 → 동일 설치P2 공식 여정 → 고정P3/RC·안정 source 최종 전수**다. 같은 승인/ALL3/OS 반복·진단 승격·Unknown 소급·새 source/project 우회·선택 확대0·**첫 배포판 미완료**다.
+
+## v0.785 이력 — 원래 보유 사용자창·실제 pidfd/cut·관련2178통과
 
 [계약·실제/로컬 구분](../../design/original-user-task-window.md)·[검증 결과](../../evidence/original-user-task-window-2026-10-20.json). 고정 source1902 **관련70파일2178수집/실행/통과·신규44·실패/오류/skip0·경고29**·273×2+272×6이다. 정적6exit0·offline wheel338/80/343source의3build/3import exit0·CPU wire/record ID·기본40/window4/buffer6/file8/옛wake1프로그램 byte 및 과거 로컬 서명1240 재생/파일 동일이다. **전체797파일24228은 수집만·최신 전수 실행0**이다.
 

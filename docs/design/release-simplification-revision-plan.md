@@ -1,6 +1,20 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
-## v0.785 현재 — 같은 source/S1의 원래 보유 사용자창, 재채택·중복 경로 없음
+## v0.786 현재 — 실제 OCI 기동 결함 교정, 새 경로·재설치 없이 기존 계약 유지
+
+[계약·비용·실패/복구](original-task-object-incarnations.md)·[봉인 결과](../evidence/original-task-object-incarnations-2026-10-20.json). 정상적인 task 주소 재사용을 잘못 거절하던 pointer-only key를 원래 object/start pair로 교정했다. 새 source/인증 key/회계기·임의 subclass/provider·새 관측 hook을 추가하지 않는다. 기존 정확한 pidfd/cut·현재 권한·CAS·불변 이력·부분/중복/포화 Gap·기존 한도를 유지하며 private key 저장량만2048byte 증가한다.
+
+동일 승인 Spark에서 실제 runc Create 이전 arm→target cgroup에 배치된 원래 init pidfd 보유→native0/clock0/task23 cut→Start→동일 pidfd 생존 중 Raw 읽기를 확인했다. UID/GID65532·capability5종0·NoNewPrivs1·원래 wake29/사용자task1/native14/file birth1/import1·Root2 단회 Free·33program load·31link/miss0·부모/사용자FD복원·정리 오류0이다. 자기16KiB NO_MAP export/dup/import이며 CUDA kernel 실행은 아니다. runc5명령과 전후 검사22명령exit0·기존22prefix/Pod/helper controller/sibling 보존·자기 cgroup/fixture/tmpfs 제거를 확인했다. 기존31hook/54map/value572288byte/관측FD150는 같고 private task key만2048byte 증가한다(kernel overhead 제외).
+
+populated helper leaf의 controller 변화와 Create pipe 상속 timeout은 자기 init/3bits에 한정해 복구했고 이후 자기 빈 sibling branch/regular stderr를 사용한다. 원래 empty 추론과 최종 byte 직접 검사를 구분한다. 같은 권한·OS/driver 재승인/재설치 반복이나 새 source/project 우회 없이 같은 기존 경로를 고쳤다. 실제 OCI 구성요소·LOCAL cut/재생은 공식 full factory/live source/S1·LWS·물리/정산 수용이 아니다.
+
+고정 source1903 **관련71파일2204수집/실행/통과·신규26·실패/오류/skip0·경고29**·276×4+275×4다. 정적6exit0·offline wheel338/80/343source의3build/3import exit0·기존 CPU 원문/record ID·기본40/window4/buffer6/file8/옛wake1 byte·과거 LOCAL 서명1240 재생/파일 동일이다. **전체798파일24254는 수집만·최신 전수 실행0**이다.
+
+사적 root `/tmp/gp786-oci-window.xjeqx49P`의 원문777·audit `217c248c`/result `4c1ebf9c`를 봉인했다. 옛 Raw265/SQL62/uv.lock/원본11/동결45 불변·자기 시험/PG/OCI 잔여0·DB35 I/O0·Unknown180/source196/oldGap/Credit/slot 보존이다. 검토/커밋/main clean은 같은 root의 review/postcommit 기록을 따른다.
+
+**다음 개발·시험 P1-O3/R2-A:** 이번 실제 OCI 구성요소를 원래 공식 GPUProcess/GPUDriverProcess Create·anchor·Start/exit·재시작·live 제품 source/S1로 수용한다. 전체 FD/VMA·dup/fork/shared table·SCM queue/위임·지원 inventory/다른 constructor/MIG·독립 allocation/end/fence·지연 완료도 잔여다. 이어 같은 사용자GPU/LWS의 기존 중앙 **비영 정산·지원 다중노드 → 동일 설치P2 공식 여정 → 고정P3/RC·안정 source 최종 전수**다. 같은 승인/ALL3/OS 반복·진단 승격·Unknown 소급·새 source/project 우회·선택 확대0·**첫 배포판 미완료**다.
+
+## v0.785 이력 — 같은 source/S1의 원래 보유 사용자창, 재채택·중복 경로 없음
 
 [계약·비용·한계](original-user-task-window.md)·[봉인 결과](../evidence/original-user-task-window-2026-10-20.json). 기존 Create 완료·GPUProcess/GPUDriverProcess·task/file/typed·source/S1을 선택 native cut으로 연결했다. 새 record kind/source/key/table/journal/회계기나 별도 상시 observer를 만들지 않는다. 새 Start/Raw 해석의 현재성은 같은 원래 보유 pidfd로 확인하되 Known/Owned 정리·옛 CPU/비선택 경로·과거 원문 재전송에는 새 사용자 채택 조건을 추가하지 않는다. kernel ns와 proc ticks 근사 결합이나 관측 worker=사용자 추정도 하지 않는다.
 

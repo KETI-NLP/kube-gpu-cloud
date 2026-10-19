@@ -17,26 +17,34 @@ SHAPES = ((1, 8, 16, 256, 0), (2, 4, 16, 256, 0), (2, 4, 4, 256, 0))
 
 
 class _TaskNative(_AllocationTrace):
+    MAP_SHAPES = SHAPES
+    INCARNATIONS = False
+
     def __init__(self, current, scope):
+        self.task_layout_pin = self.MAP_SHAPES, self.INCARNATIONS
         self.task_binding = self.task_pin = None
         super().__init__(current, scope)
 
     def _fresh(self):
         super()._fresh()
+        check(self.task_layout_pin == (self.MAP_SHAPES, self.INCARNATIONS))
         if self.task_binding is not None:
             check(
                 tuple(
                     self._identity(fd, shape)
-                    for fd, shape in zip(self.task_binding, SHAPES, strict=True)
+                    for fd, shape in zip(self.task_binding, self.MAP_SHAPES, strict=True)
                 )
                 == self.task_pin
             )
 
     def extra_maps(self):
         check(self.task_binding is self.task_pin is None)
-        self.task_binding = tuple(self._keep(self._bpf(0, struct.pack("=5I", *s))) for s in SHAPES)
+        self.task_binding = tuple(
+            self._keep(self._bpf(0, struct.pack("=5I", *s))) for s in self.MAP_SHAPES
+        )
         self.task_pin = tuple(
-            self._identity(fd, shape) for fd, shape in zip(self.task_binding, SHAPES, strict=True)
+            self._identity(fd, shape)
+            for fd, shape in zip(self.task_binding, self.MAP_SHAPES, strict=True)
         )
         super().extra_maps()
 
@@ -50,6 +58,7 @@ class _TaskNative(_AllocationTrace):
             kind,
             allocation_fd=self.allocation_fd,
             task_binding=self.task_binding,
+            task_incarnations=self.INCARNATIONS,
         )
 
 
@@ -86,6 +95,7 @@ class _InitialWakeTrace(_UVMTrace):
             self.native.scope,
             (self.native.map_fd, self.native.records_fd, self.native.active_fd),
             **({"owner": self.owner[0]} if self.rooted else {}),
+            incarnations=self.native.INCARNATIONS,
         )
 
     def _map(self):

@@ -18,9 +18,10 @@ def _lookup(p, fd, key):
     p.emit(0x85, imm=1)
 
 
-def current_task(p, binding, *, stack=-224):
+def current_task(p, binding, *, stack=-224, incarnations=False):
     """Only a previously observed actual task + same exact start ns is selected."""
     check(stack in {-224, -336})
+    check(type(incarnations) is bool)
     ordinal, index, pointer, started, observed, worker = (
         stack,
         stack - 4,
@@ -33,7 +34,16 @@ def current_task(p, binding, *, stack=-224):
     e, b = p.emit, p.branch
     e(0x85, imm=35)  # get_current_task, private pointer only
     e(0x7B, dst=10, src=0, off=pointer)
-    _lookup(p, objects, pointer)
+    key = stack - 64 if incarnations else pointer
+    if incarnations:
+        e(0x7B, dst=10, src=0, off=key)
+        e(0xBF, dst=3, src=0)
+        e(0x07, dst=3, imm=START_OFFSET)
+        p.address(1, key + 8)
+        e(0xB7, dst=2, imm=8)
+        e(0x85, imm=113)
+        b(0x55, "error", dst=0, imm=0)
+    _lookup(p, objects, key)
     b(0x15, "exit", dst=0, imm=0)  # preexisting task is NOT adopted
     e(0x79, dst=1, src=0, off=0)
     b(0x15, "error", dst=1, imm=0)
@@ -80,7 +90,8 @@ def native_slot(p, binding, entry):
         b(0x5D, "error", dst=1, src=2)
 
 
-def instructions(state, objects, rows, scope, native, *, owner=None):
+def instructions(state, objects, rows, scope, native, *, owner=None, incarnations=False):
+    check(type(incarnations) is bool and (not incarnations or owner is not None))
     fds = (state, objects, rows, *native)
     check(len(native) == 3 and len(set(fds)) == len(fds))
     check(all(type(f) is int and 0 <= f < 2**31 for f in fds))
@@ -99,6 +110,13 @@ def instructions(state, objects, rows, scope, native, *, owner=None):
         b(0x15, "root-selected", dst=0, imm=owner)
         e(0x85, imm=35)
         e(0x7B, dst=10, src=0, off=-240)
+        if incarnations:
+            e(0xBF, dst=3, src=0)
+            e(0x07, dst=3, imm=START_OFFSET)
+            p.address(1, -232)
+            e(0xB7, dst=2, imm=8)
+            e(0x85, imm=113)
+            b(0x55, "exit", dst=0, imm=0)
         _lookup(p, objects, -240)
         b(0x15, "exit", dst=0, imm=0)  # Foreign births do not enter native admission.
         p.label("root-selected")
@@ -113,7 +131,7 @@ def instructions(state, objects, rows, scope, native, *, owner=None):
         e(0x85, imm=14)
         e(0x77, imm=32)
         b(0x15, "owned-parent", dst=0, imm=owner)
-        current_task(p, (objects, rows, 0))  # SAME previously observed parent object/start
+        current_task(p, (objects, rows, 0), incarnations=incarnations)
         p.label("owned-parent")
     e(0x79, dst=8, src=6, off=0)
     b(0x15, "error", dst=8, imm=0)
@@ -131,6 +149,9 @@ def instructions(state, objects, rows, scope, native, *, owner=None):
         b(0x35, "error", dst=1, imm=2**31 - 1)
     e(0x79, dst=1, src=10, off=-120)
     b(0x15, "error", dst=1, imm=0)
+    if incarnations:
+        e(0x7B, dst=10, src=1, off=-24)
+        e(0x7B, dst=10, src=8, off=-32)
     e(0xBF, dst=3, src=7)
     e(0x07, dst=3, imm=8)
     e(0xB7, dst=1, imm=1)
@@ -142,7 +163,7 @@ def instructions(state, objects, rows, scope, native, *, owner=None):
     e(0x79, dst=1, src=10, off=-120)
     e(0x7B, dst=10, src=1, off=-88)
     p.map(objects)
-    p.address(2, -16)
+    p.address(2, -32 if incarnations else -16)
     p.address(3, -96)
     e(0xB7, dst=4, imm=1)
     e(0x85, imm=2)

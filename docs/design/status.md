@@ -1,4 +1,20 @@
-# v0.785 현재 — 원래 보유 사용자·task/file 창 결속·실제 pidfd/cut·관련2178통과
+# v0.786 현재 — 실제 OCI 사용자 task 재사용 교정·관련2204통과
+
+[계약·실제/LOCAL·복구·다음](original-task-object-incarnations.md)·[봉인 증거](../evidence/original-task-object-incarnations-2026-10-20.json). 실제 runc 기동의 정상 task 주소 재사용이 pointer-only hash에 EEXIST를 내던 결함을 교정했다. task/file 선택 경로만 원래 pointer+정확한 start ns의 불변16byte key를 사용하며 동일 pair 중복·부분 발행·포화 Gap/256한도·원래 pidfd/current/CAS를 유지한다. typed 구체 클래스 연결도 명시 허용 목록으로 닫았다. 기존 source/S1·Raw COMMIT·archive/headACK·중앙 회계 재사용·새 source 자격/회계기0이다.
+
+동일 승인 Spark에서 실제 runc Create 이전 arm→target cgroup에 배치된 원래 init pidfd 보유→native0/clock0/task23 cut→Start→동일 pidfd 생존 중 Raw 읽기를 확인했다. UID/GID65532·capability5종0·NoNewPrivs1·원래 wake29/사용자task1/native14/file birth1/import1·Root2 단회 Free·33program load·31link/miss0·부모/사용자FD복원·정리 오류0이다. 자기16KiB NO_MAP export/dup/import이며 CUDA kernel 실행은 아니다. runc5명령과 전후 검사22명령exit0·기존22prefix/Pod/helper controller/sibling 보존·자기 cgroup/fixture/tmpfs 제거를 확인했다. 기존31hook/54map/value572288byte/관측FD150는 같고 private task key만2048byte 증가한다(kernel overhead 제외).
+
+실제 구성요소는 **공식 전체 factory/live 제품 source/S1·LWS·물리/fence·정산 수용이 아니다**. cut 해시는 LOCAL marker·권위 flags=false다. 실제 Raw90576byte/23조각28batch의 두 LOCAL 재생은 동일하다. 새 권한/OS/driver/서비스/제품DB 변경0이며 자기 private mount namespace/tmpfs와 빈 sibling cgroup만 사용했다. 초기 populated helper leaf controller 영향과 Create pipe 상속 timeout은 정확한 자기 init1 종료·관측한3bits 철회로 복구했다. 최초 empty는 domain/live 기록과 kernel 규칙의 추론이지 최초 byte 직접 관측이 아니다. 이후 최종 실행의 controller bytes는 전후 직접 비교했다.
+
+고정 source1903 **관련71파일2204수집/실행/통과·신규26·실패/오류/skip0·경고29**·276×4+275×4다. 정적6exit0·offline wheel338/80/343source의3build/3import exit0·기존 CPU 원문/record ID·기본40/window4/buffer6/file8/옛wake1 byte·과거 LOCAL 서명1240 재생/파일 동일이다. **전체798파일24254는 수집만·최신 전수 실행0**이다.
+
+초기 CPU69통과/2실패→92통과, 구체 클래스 연결 전2194통과·연결 후49통과는 준비 결과/최종 가산0이다. 구체 클래스 누락을 커널 verifier 실패와 구분해 수정했고 사적 wrapper 구문/indent·manifest 생성 전 wheel 호출(build0) 등 실패도 보존했다. 제품 source 실행 중 변경·살아 있는 시험 중단/재시작0이다.
+
+사적 root `/tmp/gp786-oci-window.xjeqx49P`의 원문777·audit `217c248c`/result `4c1ebf9c`를 봉인했다. 옛 Raw265/SQL62/uv.lock/원본11/동결45 불변·자기 시험/PG/OCI 잔여0·DB35 I/O0·Unknown180/source196/oldGap/Credit/slot 보존이다. 검토/커밋/main clean은 같은 root의 review/postcommit 기록을 따른다.
+
+**다음 개발·시험 P1-O3/R2-A:** 이번 실제 OCI 구성요소를 원래 공식 GPUProcess/GPUDriverProcess Create·anchor·Start/exit·재시작·live 제품 source/S1로 수용한다. 전체 FD/VMA·dup/fork/shared table·SCM queue/위임·지원 inventory/다른 constructor/MIG·독립 allocation/end/fence·지연 완료도 잔여다. 이어 같은 사용자GPU/LWS의 기존 중앙 **비영 정산·지원 다중노드 → 동일 설치P2 공식 여정 → 고정P3/RC·안정 source 최종 전수**다. 같은 승인/ALL3/OS 반복·진단 승격·Unknown 소급·새 source/project 우회·선택 확대0·**첫 배포판 미완료**다.
+
+# v0.785 이력 — 원래 보유 사용자·task/file 창 결속·실제 pidfd/cut·관련2178통과
 
 [계약·실제/로컬 범위·다음](original-user-task-window.md)·[봉인 증거](../evidence/original-user-task-window-2026-10-20.json). 원래 성공 Create callback의 보유 GPUProcess와 task/file/typed 창을 같은 GPUDriverProcess 선택 `task_window`로 결속했다. 원래 Begin/Ready·native counter/clock cut을 내구 기록하고 새 Start·Raw 해석 전후 같은 pidfd/namespace/cgroup·권한/current를 재검사한다. handle 상실 시 새 pidfd를 열기 전에 거절한다. cut 이전의 같은 PID 호출은 사용자 view에서 제외하되 전체 Raw는 유지한다. proc ticks와 task ns를 근사 결합하지 않으며 기존 source/S1·archive/headACK·중앙 usage/release·원장·Credit을 재사용한다. 새 source/key/table/journal/회계기0이다.
 

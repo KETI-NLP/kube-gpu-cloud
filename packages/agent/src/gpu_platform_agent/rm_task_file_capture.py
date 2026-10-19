@@ -11,9 +11,15 @@ from gpu_platform_agent.runtime_rm_cleanup_probe import check
 from gpu_platform_agent.runtime_rm_export_private import _public_layout
 
 
+class _TaskFileNative(_TaskNative):
+    # New immutable birth per object/start pair; the legacy task-only map stays8.
+    MAP_SHAPES = ((1, 16, 16, 256, 0), *_TaskNative.MAP_SHAPES[1:])
+    INCARNATIONS = True
+
+
 class _TaskGraph(_NativeGraphCapture):
     def _native_type(self):
-        return _TaskNative
+        return _TaskFileNative
 
 
 class _TaskFileTrace(_FileTrace):

@@ -192,7 +192,12 @@ class VM(Memory):
                         assert index < count
                         value = base + index * width
                     elif regs[1] in getattr(self, "task_hashes", {}):
-                        value = self.task_hashes[regs[1]][0].get(self.get(regs[2]), 0)
+                        key = (
+                            (self.get(regs[2]), self.get(regs[2] + 8))
+                            if regs[1] in getattr(self, "incarnation_keys", ())
+                            else self.get(regs[2])
+                        )
+                        value = self.task_hashes[regs[1]][0].get(key, 0)
                     else:
                         assert regs[1] == 19
                         value = self.hash.get(self.get(regs[2]), 0)
@@ -200,7 +205,11 @@ class VM(Memory):
                     if regs[1] in getattr(self, "task_hashes", {}):
                         assert regs[4] == 1
                         table, width = self.task_hashes[regs[1]]
-                        key = self.get(regs[2])
+                        key = (
+                            (self.get(regs[2]), self.get(regs[2] + 8))
+                            if regs[1] in getattr(self, "incarnation_keys", ())
+                            else self.get(regs[2])
+                        )
                         value = (
                             -12
                             if self.insert_failure

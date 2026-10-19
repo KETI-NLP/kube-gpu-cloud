@@ -12,7 +12,7 @@ class _TaskFileProgram(file._FileProgram):
     birth_tasks: int
 
     def select_actor(self, owner):
-        current_task(self, self.task_binding, stack=-336)
+        current_task(self, self.task_binding, stack=-336, incarnations=True)
 
     def actor_frame(self):
         self.emit(0x61, dst=1, src=10, off=-336)

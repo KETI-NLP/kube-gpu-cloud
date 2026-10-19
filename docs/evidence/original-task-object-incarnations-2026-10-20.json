@@ -1,0 +1,293 @@
+{
+  "base": "1b2c181b73623155e679f903116ddb244b47b1dd",
+  "source_files": 1903,
+  "source_updated": [
+    "packages/agent/src/gpu_platform_agent/rm_dispatch_windows.py",
+    "packages/agent/src/gpu_platform_agent/rm_task_file_capture.py",
+    "packages/agent/src/gpu_platform_agent/rm_task_file_program.py",
+    "packages/agent/src/gpu_platform_agent/rm_task_generations_capture.py",
+    "packages/agent/src/gpu_platform_agent/rm_task_generations_program.py",
+    "packages/agent/src/gpu_platform_agent/runtime_rm_resource_graph.py",
+    "tests/test_rm_dispatch_windows.py",
+    "tests/test_rm_task_file_custody.py",
+    "tests/test_runtime_target_driver_trace.py",
+    "tests/test_task_object_incarnations.py"
+  ],
+  "related_files": 71,
+  "related_collected": 2204,
+  "related_executed": 2204,
+  "related_passed": 2204,
+  "related_failed": 0,
+  "related_errors": 0,
+  "related_skipped": 0,
+  "new_cases_included": 26,
+  "parts": [
+    {
+      "label": "verified-0",
+      "cases": 276,
+      "warnings": 4
+    },
+    {
+      "label": "verified-1",
+      "cases": 276,
+      "warnings": 3
+    },
+    {
+      "label": "verified-2",
+      "cases": 276,
+      "warnings": 5
+    },
+    {
+      "label": "verified-3",
+      "cases": 276,
+      "warnings": 4
+    },
+    {
+      "label": "verified-4",
+      "cases": 275,
+      "warnings": 3
+    },
+    {
+      "label": "verified-5",
+      "cases": 275,
+      "warnings": 2
+    },
+    {
+      "label": "verified-6",
+      "cases": 275,
+      "warnings": 2
+    },
+    {
+      "label": "verified-7",
+      "cases": 275,
+      "warnings": 6
+    }
+  ],
+  "warnings": 29,
+  "whole": {
+    "files": 798,
+    "collected": 24254,
+    "executed": 0
+  },
+  "preparation_regression": {
+    "cases": 2194,
+    "parts": [
+      {
+        "label": "final-0",
+        "cases": 275,
+        "warnings": 4
+      },
+      {
+        "label": "final-1",
+        "cases": 275,
+        "warnings": 3
+      },
+      {
+        "label": "final-2",
+        "cases": 274,
+        "warnings": 5
+      },
+      {
+        "label": "final-3",
+        "cases": 274,
+        "warnings": 4
+      },
+      {
+        "label": "final-4",
+        "cases": 274,
+        "warnings": 3
+      },
+      {
+        "label": "final-5",
+        "cases": 274,
+        "warnings": 2
+      },
+      {
+        "label": "final-6",
+        "cases": 274,
+        "warnings": 2
+      },
+      {
+        "label": "final-7",
+        "cases": 274,
+        "warnings": 6
+      }
+    ],
+    "added_to_final": 0
+  },
+  "SQL62_lock_original11_frozen45_preserved": true,
+  "old_raw_refs_unchanged": 265,
+  "legacy_signed_local_DBs": 1240,
+  "actual_component": {
+    "kind": "result",
+    "error": null,
+    "stage": "delete",
+    "cleanup_errors": [],
+    "records": [
+      {
+        "operation": "create",
+        "exit_code": 0,
+        "stdout_bytes": 0
+      },
+      {
+        "operation": "state",
+        "exit_code": 0,
+        "stdout_bytes": 357
+      },
+      {
+        "operation": "start",
+        "exit_code": 0,
+        "stdout_bytes": 0
+      },
+      {
+        "operation": "state",
+        "exit_code": 0,
+        "stdout_bytes": 351
+      },
+      {
+        "operation": "delete",
+        "exit_code": 0,
+        "stdout_bytes": 0
+      }
+    ],
+    "observed": {
+      "host_init_pid": 3527351,
+      "container_pid": 1,
+      "uid": 65532,
+      "gid": 65532,
+      "cgroup_before_Start_and_after_exec_same": true,
+      "original_pidfd_before_Start_and_through_run": true,
+      "original_namespaces_same_after_Start": true,
+      "program_not_run_before_Start": true,
+      "original_pidfd_rejects_after_exit": true,
+      "runc_state_stopped": true,
+      "runc_delete": true,
+      "product_source_or_allocation_fence_or_settlement_authority": false
+    },
+    "user_report": {
+      "error": null,
+      "cleanup_errors": [],
+      "root_free_consumed_once": 2,
+      "FD_set_restored": true,
+      "current_checks": 31,
+      "uid": 65532,
+      "gid": 65532,
+      "container_pid": 1,
+      "security": {
+        "CapInh": "0000000000000000",
+        "CapPrm": "0000000000000000",
+        "CapEff": "0000000000000000",
+        "CapBnd": "0000000000000000",
+        "CapAmb": "0000000000000000",
+        "NoNewPrivs": "1"
+      },
+      "whole_return_or_accounting_authority": false
+    },
+    "decoded": {
+      "after_cut_user_calls": 14,
+      "task_generations": 29,
+      "selected_user_task_generations": 1,
+      "native_calls": 14,
+      "file_births": 1,
+      "imports": 1,
+      "actual_initial_wake_lineage_and_cgroup_move": true,
+      "user_UID65532": true,
+      "original_pidfd_held_before_Start_and_through_Raw": true,
+      "original_product_source_S1_or_physical_authority": false
+    },
+    "observer_links": 31,
+    "trace_closed": true,
+    "trace_close_result": true,
+    "own_fixture_removed": true,
+    "own_cgroup_removed": true,
+    "existing_Pod_and_helper_controls_preserved": true,
+    "existing_Pod_siblings_preserved": true,
+    "private_mount_namespace": true,
+    "own_tmpfs_removed": true,
+    "parent_FD_set_restored": true,
+    "product_DB_IO": 0,
+    "original_product_source_S1_or_physical_settlement_acceptance": false
+  },
+  "actual_resources": {
+    "kind": "temporary-observer-resources",
+    "maps": 54,
+    "value_bytes": 572288,
+    "private_task_key_bytes": 4096,
+    "private_task_extra_key_bytes": 2048,
+    "FDs": 150,
+    "key_size": 16,
+    "kernel_overhead_excluded": true
+  },
+  "actual_cut": {
+    "kind": "OCI-helper-cut",
+    "cut": {
+      "profile": "original-task-process-window/v1",
+      "mode": "rm-native-task-file-custody",
+      "begin_sha256": "1111111111111111111111111111111111111111111111111111111111111111",
+      "ready_sha256": "2222222222222222222222222222222222222222222222222222222222222222",
+      "native_calls": 0,
+      "native_clock": 0,
+      "task_count": 23,
+      "observer_worker": 15149406218474062,
+      "observer_start_ticks": 37744381
+    },
+    "host_init_pid": 3527351,
+    "uid": 65532,
+    "cgroup": "/kubepods.slice/kubepods-besteffort.slice/kubepods-besteffort-pod5a209c69_1b17_49fe_bf2c_6e3d564e8750.slice/gp786-a2c5484bd1db4862b6dd78b3904b2499/container-gp786-a2c5484bd1db4862b6dd78b3904b2499",
+    "original_product_source_or_S1": false
+  },
+  "actual_raw_replay": {
+    "same_task_file_import": true,
+    "file_release_callback_returned": true,
+    "helper_after_cut_invocations": 14,
+    "actual_stdout_sha256": "517264a3d3cf818e871cbc0289dce4fdc4a3373a51123bfab316b8b823ba2098",
+    "frame_sha256": "a1e0236dbd71bee3b45934c15602f677810b545d523de6353a6cccab2747517e",
+    "frame_bytes": 90576,
+    "initial_wake_tasks": 29,
+    "native_calls": 14,
+    "first_opaque_FD_registration_retained": true,
+    "all_calls_same_original_task": true,
+    "actual_OCI_component_not_official_factory": true,
+    "fragments": 23,
+    "batches": 28,
+    "reassembled_actual_Raw_identical": true,
+    "LOCAL_TEST_scope_and_signature_not_live_source_S1": true,
+    "user_process_physical_or_settlement_acceptance": false
+  },
+  "controller_recovery": {
+    "helper_original_domain_restored": true,
+    "helper_subtree_control_empty": true,
+    "controller_availability_unchanged": true,
+    "Pod_parent_controls_unchanged": true,
+    "original_before_empty_inferred_from_recorded_domain_with_live_process_and_kernel_rules_not_direct_bytes": true,
+    "existing_processes_signalled": 0,
+    "product_DB_GPU_or_Unknown_changes": 0
+  },
+  "own_live_test_PG_or_helper_PIDs": [],
+  "DB35_IO": 0,
+  "first_release_complete": false,
+  "actual_cgroup_evidence_limit": "Original wake lineage and same target-cgroup placement at completed Create/Start/Raw were verified. Task Raw has no birth-cgroup field and independently observed move syscall/transition is NOT established. The retained private wrapper boolean actual_initial_wake_lineage_and_cgroup_move=true is its placement/lineage interpretation, not independent move-event evidence; original bytes remain unchanged.",
+  "recovery_CPU_init_handle_limit": "The exact owned, unstarted CPU init was first observed during recovery after Create timeout and rechecked for pidfd cleanup. This cleanup-only handle was NOT held since original Create and was NOT adopted as product user identity or physical authority.",
+  "version": "v0.786",
+  "DB_schema": 62,
+  "private_root": "/tmp/gp786-oci-window.xjeqx49P",
+  "raw_reference_count": 777,
+  "audit_script_sha256": "217c248c6b51afdc249982077f351c3fd7ec417f31a1ad95100f7987f28a6d1a",
+  "audit_result_sha256": "4c1ebf9c46ed2bb53148f17e5e982da51cec263bf6cba1bc4bf2063dd24b763b",
+  "new_source_credentials_or_accountants": 0,
+  "actual_scope": "Same approved dedicated Spark, temporary own OCI nonroot GPU component; not full official factory/live product source/S1/LWS/physical settlement acceptance",
+  "preparation_failures_preserved": [
+    "CPU69passed2failed-old-composite-key-TEST-fixtures",
+    "ruff-import-sort",
+    "CPU-Create-inherited-pipe-timeout-owned-init-recovered",
+    "helper-three-controller-bits-restored-original-empty-inferred-not-first-byte-read",
+    "private-user-program-indentation",
+    "private-C-group-wrapper-syntax",
+    "task-pointer-only-key-EEXIST-before-user-Start",
+    "new-concrete-class-not-in-typed-whitelist-before-GPU",
+    "premature-wheel-wrapper-before-final-manifest-build0"
+  ],
+  "retained_unknown_credit_slot_unchanged": true,
+  "execution_source_edits_or_live_test_interruptions": 0,
+  "next_ticket": "P1-O3/R2-A official original GPUProcess/GPUDriverProcess Create/anchor/Start/exit/restart + original live source/S1; full supported inventory and independent allocation/end/fence; same-user LWS central nonzero settlement/multinode, same-install P2, fixed P3/RC and frozen-source full regression"
+}

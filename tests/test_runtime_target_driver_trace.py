@@ -168,7 +168,12 @@ class VM(BaseVM):
                     if hasattr(self, "test_arrays") and regs[1] in self.test_arrays:
                         result = self.test_arrays[regs[1]].get(self.get(regs[2], 4), 0)
                     elif hasattr(self, "linked_tables") and regs[1] in self.linked_tables:
-                        result = self.linked_tables[regs[1]][0].get(self.get(regs[2]), 0)
+                        key = (
+                            (self.get(regs[2]), self.get(regs[2] + 8))
+                            if regs[1] in getattr(self, "incarnation_keys", ())
+                            else self.get(regs[2])
+                        )
+                        result = self.linked_tables[regs[1]][0].get(key, 0)
                     elif hasattr(self, "linked_tables") and regs[1] in {21, 26}:
                         assert self.get(regs[2], 4) == 0
                         result = 0xF000 if regs[1] == 21 else 0x2100
