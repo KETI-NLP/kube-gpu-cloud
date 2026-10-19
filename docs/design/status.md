@@ -1,4 +1,14 @@
-# v0.755 현재 — Free owned-loader·외부 close 오염 보정·관련692통과
+# v0.756 현재 — 실제 자기 root Free TX/RX 포착·다음 성공 generation 연결
+
+[실제 결과/다음 구현](gsp-free-actual-capture.md)·[봉인 증거](../evidence/gsp-free-actual-capture-2026-10-19.json). 같은 승인 Spark/helper에서 자기 정상 RM root/explicit-VA-only Device/Subdevice를 생성하고, 그 native root의 실제 GSP Free TX/RX96+96byte를 포착했다. checksum/RPC sequence/대상 일치·수신 status3개0·native 생성/Free0·실제 exit0이다. global2hook/private400byte/관측FD8/nativeFD2/arm1/map read1·링크/miss0/current40·profiler/원래FD집합 복원·22/22명령exit0이다. source/generation/queue label은 아직 미적격이며 물리 반환·fence·원래 source/S1·사용자LWS/정산 권위는 false다.
+
+공개580 소스와 현재 읽기 전용 목록에서 `nvidia_unlocked_ioctl [nvidia]`의 존재/추적 가능성을 확인했다. 추가22/22명령exit0·새 hook/RUN/GPU ioctl0이며 native 성공 root generation을 원래 source에 결속할 다음 구현 진입점이지 완전 coverage 증거는 아니다. 초기 로컬 import 실패는 cluster 접근 전이며 보정·보존했다. audit25eab7/result4e1f8b·private raw56참조·생산/TEST 수정0/source1753·보존45/원본11/SQL001..062/uv.lock 유지·새 whole payload/host설치·권한/OS/driver/DB35/Unknown/중앙 회계 변경0이다.
+
+이번 새pytest/재수집/새전수0·이전 관련692/전체22537수집 가산0이다. 기준1751의 원래22448 전수는 동일8partition/session46489에서 계속한다. 03:25:48UTC13831 닫힌통과/관측실패·skip0/7live·1terminal 후 두 번째 partition exit0을 확인했다. 아직 전체/새1753 전수 통과가 아니며 실제 terminal/감사 전 main 고정HEAD/clean/source/frozen을 보존해 별도 branch만 검토·커밋한다.
+
+다음 **P1-O3/R2**는 공개 ioctl의 원래 실행 생성 전 entry/return·native status→성공 client/object 세대·queue/source/S1→기존 내구 raw/headACK/archive·철회/유실/재시작과 exact580 명시적 완전 범위·독립 allocation/end/fence/FD-VMA다. 이어 같은 사용자GPU/LWS·중앙 **비영** 정산/다중노드→동일 설치P2→고정P3/RC·최종 고정소스 전수다. 새 권한 재질문·같은580 ALL3/OS 반복·diagnostic 승격/부분fallback·Unknown 우회·선택 기능0·첫 배포판 미완료다.
+
+# v0.755 이력 — Free owned-loader·외부 close 오염 보정·관련692통과
 
 [구현/실제 verifier/다음](gsp-free-owned-loader.md)·[봉인 기록](../evidence/gsp-free-owned-loader-2026-10-19.json). 기존 Free parser/emitter/400byte ABI/projection을 기존 Origin의 FD/link/current/단회 arm/정리와 연결했다. 새 private `_FreeTrace`는 source/S1·세대·물리·정산 권위가 없으며 원래 실행/ALL 검사를 우회하지 않는다. 기존328byte arm은32입력에서 emitted bytes가 같다. 타 thread의 거절된 close가 원래 cleanup receipt를 false로 바꾸는 결함을 red로 재현해 상태 변경 전 PID/TID 검사 한 줄로 보정했다. 자기 실제 정리 실패는 sticky false·재시도0이다.
 

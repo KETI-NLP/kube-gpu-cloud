@@ -1,6 +1,14 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
-## v0.755 현재 — Free owned-loader·정리 receipt 소유권·관련692통과
+## v0.756 현재 — 실제 자기 Free쌍 완료·원래 성공 generation 연결 잔여
+
+[실제 결과/계약/다음](../../design/gsp-free-actual-capture.md)·[봉인 기록](../../evidence/gsp-free-actual-capture-2026-10-19.json). 기존 loader로 같은 승인 Spark/helper의 자기 정상 root/Device/Subdevice→Free를 실제 실행했다. TX/RX96+96byte의 checksum/sequence/native 대상 일치·RX status3개0·native 호출/exit0·2hook/400byte/관측FD8/nativeFD2/arm1/read1/current40·link/miss0·profiler/FD집합 복원을 확인했다. capture22명령exit0·생산/TEST 변경0이며 원래 source/S1·완전 generation/queue·physical/end/fence/사용자LWS/정산 권위는 아니다.
+
+다음 **P1-O3/R2**: exact580 공개 ioctl과 실제 읽기 전용 eligible 목록에서 확인한 `nvidia_unlocked_ioctl [nvidia]`를 바탕으로, 원래 실행 생성 전 entry/return·parameter status·성공 root/client/object generation·XFER/legacy/실패/경쟁/공유/위임/지연·전체 coverage를 구현/시험한다. 읽기 전용 추가22명령exit0·새 hook/RUN/GPU ioctl0이며 이 확인만으로 source 권위를 만들지 않는다. 기존 actor/S1/current→내구 raw/headACK/archive·철회/응답유실/재시작 및 명시적580 완전 관측/독립 allocation/end/fence/FD-VMA를 잇는다.
+
+같은 구현의 이전 관련692통과/22537전체수집은 이번 새통과가 아니다. 기준1751의22448 전수는 같은 원래8partition/session46489 유지·03:25:48UTC13831 닫힌통과/관측실패·skip0/7live·1terminal 뒤 두 번째 partition exit0을 확인했다. 실제 terminal/감사 전 main 고정 경계를 유지해 별도 branch 검토/커밋·통합 대기한다. 같은 사용자GPU/LWS·중앙 **비영** 정산/다중노드→동일 설치P2→고정P3/RC·최종 고정소스 전수로 종료한다. SQL/uv.lock/동결45/원본11·DB35/Unknown/oldGap/기존 중앙 회계 유지·같은 승인 재질문/ALL3·OS 반복/선택 기능0·첫 배포판 미완료다.
+
+## v0.755 이력 — Free owned-loader·정리 receipt 소유권·관련692통과
 
 [구현/실제 verifier/잔여](../../design/gsp-free-owned-loader.md)·[봉인 근거](../../evidence/gsp-free-owned-loader-2026-10-19.json). 기존 Free emitter/parser/raw projection을 같은 FD/link/current/atomic-arm/정리 경로와 연결했다. 새 source/key/epoch/table/회계기·원래 실행/physical 권위0이다. 타 thread/fork의 close 거절이 원래 cleanup receipt를 바꾸는 결함은 red로 재현하고 결과 변경 앞의 원래 PID/TID 검사로 보정했다. 기존328byte emitted arm은32입력에서 같다.
 

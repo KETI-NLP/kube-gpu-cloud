@@ -1,6 +1,12 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
-## v0.755 현재 — 기존 Free/FD/raw 경로 재사용·정리 receipt의 불필요한 오염 보정
+## v0.756 현재 — 승인 범위 안 실제 Free 수집·성공 generation의 다음 경로 확인
+
+[실제 Free TX/RX](gsp-free-actual-capture.md)·[봉인 근거](../evidence/gsp-free-actual-capture-2026-10-19.json). 같은 dedicated 개발 클러스터 승인/observer envelope를 대조해 동일2hook·관측FD8·단회arm을 유지하고 map328→400/자기 Free96+96byte 차이를 구체화한 뒤 실행했다. 같은 범위의 승인·OS·설치를 반복하지 않았다. 자기 정상 native root의 실제 양방향 checksum/sequence/RX status0·FD복원을 확인했지만 caller generation/queue/source label을 인증하거나 정산 권위를 만들지는 않는다.
+
+다음 원래 실행 성공 generation 연결은 공개/실제 eligible인 `nvidia_unlocked_ioctl` boundary에서 native return과 parameter status를 함께 관찰하는 경로로 구체화했다. 이번에는 목록만 읽고 추가 hook은 붙이지 않았다. 다른 allocation/transfer/공유/지연·coverage·원래 source/S1/기존 raw 전달과 독립 전체 end/fence를 닫기 전 legacy diagnostic 승격/ALL삭제·부분fallback은 없다. 생산/TEST 수정·새 pytest0·기존692통과/22537수집 가산0·원래 기준22448전수 유지·main freeze/별도 branch 검토/커밋이다. 사용자GPU/LWS·비영중앙정산/다중노드→동일설치P2→고정P3/RC·최종안정소스전수라는 종료 범위/Unknown·DB35·중앙 회계 경계를 유지하며 첫 배포판 미완료다.
+
+## v0.755 이력 — 기존 Free/FD/raw 경로 재사용·정리 receipt의 불필요한 오염 보정
 
 [Free owned-loader](gsp-free-owned-loader.md)·[봉인 기록](../evidence/gsp-free-owned-loader-2026-10-19.json). 기존 parser/emitter/400byte ABI/projection과 같은 Origin FD/link/current/단회 arm/정리를 재사용해 내부 port를 연결했다. source/S1·세대·전체 반환/정산을 caller label로 대체하지 않는다. 타 thread/fork의 거절된 close가 원래 receipt를 바꾸는 결함만 소유권 검사 순서로 보정·자기 실제 실패의 sticky false는 보존했다. 기존328byte arm의32입력 bytes는 같다.
 
