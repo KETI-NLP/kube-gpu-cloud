@@ -115,13 +115,26 @@ class _FileProgram(buffer._BufferProgram):
         super().releasing(returning)
 
 
-def instructions(state, threads, scope, native, shared, imported, owner, ops, event, kind):
+def instructions(
+    state,
+    threads,
+    scope,
+    native,
+    shared,
+    imported,
+    owner,
+    ops,
+    event,
+    kind,
+    *,
+    _factory=_FileProgram,
+):
     check(event in {"birth", "get", "release", "file-release"} and len(shared) == 6)
     fds = (state, threads, *native, *shared, imported)
     check(all(type(f) is int and 0 <= f < 2**31 for f in fds) and len(set(fds)) == len(fds))
 
     def factory(args):
-        p = _FileProgram(args)
+        p = _factory(args)
         p.files, p.file_safe = shared[4:]
         p.file_event = event == "file-release"
         return p

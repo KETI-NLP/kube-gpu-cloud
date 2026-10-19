@@ -147,10 +147,12 @@ class VM(BaseVM):
                 ):
                     pc += off
             elif op == 0x85:
-                assert imm in {1, 2, 3, 14, 67, 113, 123}
+                assert imm in {1, 2, 3, 14, 35, 67, 113, 123}
                 result = 0
                 if imm == 14:
                     result = pid << 32 | tid
+                elif imm == 35:
+                    result = self.task_current_pointer
                 elif imm == 123:
                     assert regs[1] == getattr(self, "cgroup_level", 4)
                     result = group

@@ -18,6 +18,16 @@ class _BufferProgram(_BoundImportProgram):
     gets: int
     import_threads: int
 
+    def select_actor(self, owner):
+        self.constant(1, owner)
+        self.branch(0x5D, "exit", dst=0, src=1)
+
+    def actor_frame(self):
+        pass
+
+    def actor_return(self):
+        pass
+
     def lookup(self, fd, slot):
         self.map(fd)
         self.address(2, slot)
@@ -206,8 +216,7 @@ def instructions(
     e(0x85, imm=14)
     e(0x7B, dst=10, src=0, off=-8)
     if event != "release":
-        p.constant(1, owner)
-        b(0x5D, "exit", dst=0, src=1)
+        p.select_actor(owner)
         e(0xB7, dst=1, imm=scope.level)
         e(0x85, imm=123)
         p.constant(1, scope.group_id)
@@ -237,6 +246,8 @@ def instructions(
             p.import_frame(False)
         else:
             p.releasing(False)
+        if event != "release":
+            p.actor_frame()
         e(0x7A, dst=10, off=-120, imm=1)
         p.map(threads)
         p.address(2, -8)
@@ -249,6 +260,8 @@ def instructions(
         b(0x15, "exit", dst=9, imm=0)
         e(0x79, dst=1, src=9, off=8)
         b(0x55, "error", dst=1, imm=1)
+        if event != "release":
+            p.actor_return()
         if event == "birth":
             p.born()
         elif event == "get":

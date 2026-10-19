@@ -21,6 +21,7 @@ from gpu_platform_agent.rm_file_custody_capture import _FileCapture
 from gpu_platform_agent.rm_gsp_call_trace import _JointTrace
 from gpu_platform_agent.rm_import_invocation_capture import _ImportCapture
 from gpu_platform_agent.rm_native_graph_capture import _NativeGraphCapture
+from gpu_platform_agent.rm_task_file_capture import _TaskFileCapture
 from gpu_platform_agent.rm_task_generations_capture import _TaskCapture
 from gpu_platform_agent.runtime_rm_cleanup_probe import check
 from gpu_platform_agent.runtime_rm_root_lifecycle_probe import _compiled_profile
@@ -121,6 +122,7 @@ class _ActorHistory(_ActorOrigin):
                             contract.BUFFER_CUSTODY_MODE,
                             contract.FILE_CUSTODY_MODE,
                             contract.TASK_GENERATIONS_MODE,
+                            contract.TASK_FILE_MODE,
                         }
                     )
                     factory = (
@@ -146,6 +148,8 @@ class _ActorHistory(_ActorOrigin):
                         factory = _FileCapture
                     if payload[0] == contract.TASK_GENERATIONS_MODE:
                         factory = _TaskCapture
+                    if payload[0] == contract.TASK_FILE_MODE:
+                        factory = _TaskFileCapture
                     payload = payload[1]
                 check(type(payload) is Scope)
                 check(

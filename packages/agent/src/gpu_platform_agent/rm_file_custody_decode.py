@@ -26,7 +26,7 @@ class Inventory:
     accounting_eligible: bool = field(default=False, init=False)
 
 
-def decode(projection, scope, *, current):
+def decode(projection, scope, *, current, _tasks=None):
     check = buffer.check
     check(type(projection) is dict and set(projection) == {"mode", "frames", "status"})
     check(projection["mode"] == MODE)
@@ -37,6 +37,7 @@ def decode(projection, scope, *, current):
         dict(mode=buffer.MODE, frames=frames[:17], status=projection["status"]),
         scope,
         current=current,
+        _tasks=_tasks,
     )
     check(frames[17][:64] == frames[17][64:])
     header = struct.unpack("<8Q", frames[17][:64])

@@ -51,8 +51,12 @@ class _ResourceTrace(RMOSBlockTrace):
         self.compact = compact
         if native is not None:
             from gpu_platform_agent.rm_allocation_descriptor_trace import _AllocationTrace
+            from gpu_platform_agent.rm_task_generations_capture import _TaskNative
 
-            check((type(self) is _Import or native_graph) and type(native) is _AllocationTrace)
+            check(
+                (type(self) is _Import or native_graph)
+                and type(native) in {_AllocationTrace, _TaskNative}
+            )
             native._fresh()
             check(native.started and not native.closed and not native.arm_attempted)
             check((group_id, level) == (native.scope.group_id, native.scope.level))

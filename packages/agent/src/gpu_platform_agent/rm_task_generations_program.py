@@ -18,40 +18,49 @@ def _lookup(p, fd, key):
     p.emit(0x85, imm=1)
 
 
-def current_task(p, binding):
+def current_task(p, binding, *, stack=-224):
     """Only a previously observed actual task + same exact start ns is selected."""
+    check(stack in {-224, -336})
+    ordinal, index, pointer, started, observed, worker = (
+        stack,
+        stack - 4,
+        stack - 16,
+        stack - 24,
+        stack - 32,
+        stack - 40,
+    )
     objects, rows, _ = binding
     e, b = p.emit, p.branch
     e(0x85, imm=35)  # get_current_task, private pointer only
-    e(0x7B, dst=10, src=0, off=-240)
-    _lookup(p, objects, -240)
+    e(0x7B, dst=10, src=0, off=pointer)
+    _lookup(p, objects, pointer)
     b(0x15, "exit", dst=0, imm=0)  # preexisting task is NOT adopted
     e(0x79, dst=1, src=0, off=0)
     b(0x15, "error", dst=1, imm=0)
     b(0x35, "error", dst=1, imm=LIMIT + 1)
-    e(0x63, dst=10, src=1, off=-224)
+    e(0x63, dst=10, src=1, off=ordinal)
     e(0x07, dst=1, imm=-1)
-    e(0x63, dst=10, src=1, off=-228)
+    e(0x63, dst=10, src=1, off=index)
     e(0x79, dst=1, src=0, off=8)
-    e(0x7B, dst=10, src=1, off=-248)
-    e(0x79, dst=3, src=10, off=-240)
+    e(0x7B, dst=10, src=1, off=started)
+    e(0x79, dst=3, src=10, off=pointer)
     e(0x07, dst=3, imm=START_OFFSET)
-    p.address(1, -256)
+    p.address(1, observed)
     e(0xB7, dst=2, imm=8)
     e(0x85, imm=113)
     b(0x55, "error", dst=0, imm=0)
-    e(0x79, dst=1, src=10, off=-248)
-    e(0x79, dst=2, src=10, off=-256)
+    e(0x79, dst=1, src=10, off=started)
+    e(0x79, dst=2, src=10, off=observed)
     b(0x5D, "error", dst=1, src=2)
-    _lookup(p, rows, -228)
+    _lookup(p, rows, index)
     b(0x15, "error", dst=0, imm=0)
     e(0x79, dst=1, src=0, off=8)
-    e(0x79, dst=2, src=10, off=-248)
+    e(0x79, dst=2, src=10, off=started)
     b(0x5D, "error", dst=1, src=2)
     e(0x79, dst=1, src=0, off=0)
-    e(0x7B, dst=10, src=1, off=-264)
+    e(0x7B, dst=10, src=1, off=worker)
     e(0x85, imm=14)
-    e(0x79, dst=1, src=10, off=-264)
+    e(0x79, dst=1, src=10, off=worker)
     b(0x5D, "error", dst=0, src=1)
 
 

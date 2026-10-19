@@ -24,6 +24,9 @@ class _BufferCapture:
     def _trace_type(self):
         return _BufferTrace
 
+    def _graph_type(self):
+        return _NativeGraphCapture
+
     def _prepare(self):
         pass
 
@@ -38,7 +41,7 @@ class _BufferCapture:
         self.closed = self.started = self.sample_attempted = False
         self.close_result = None
         self.stack = ExitStack()
-        self.graph = _NativeGraphCapture(self._current, scope, compact=True)
+        self.graph = self._graph_type()(self._current, scope, compact=True)
         self.native = self.graph.native
         self.traces = []
         self.pin = current, scope, self.owner, self.graph, self.native

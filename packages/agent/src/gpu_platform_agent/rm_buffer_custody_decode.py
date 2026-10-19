@@ -47,7 +47,7 @@ class Inventory:
     accounting_eligible: bool = field(default=False, init=False)
 
 
-def decode(projection, scope, *, current):
+def decode(projection, scope, *, current, _tasks=None):
     check(
         type(projection) is dict
         and set(projection) == {"mode", "frames", "status"}
@@ -72,6 +72,10 @@ def decode(projection, scope, *, current):
         scope,
         current=current,
     )
+    if _tasks is not None:
+        from gpu_platform_agent.rm_task_generations_decode import Inventory as Tasks
+
+        check(type(_tasks) is Tasks and _tasks.allocations == original.allocations)
     count = struct.unpack_from("<Q", frames[13], 384)[0]
     check(count <= program.LIMIT)
     headers = []
@@ -101,7 +105,11 @@ def decode(projection, scope, *, current):
             continue
         call = calls[index]
         check(value & 255 == 3 and value >> 8 <= count)
-        check(call.kind in {1, 2, 4, 5, 9} and call.before[3] == 0x71 and call.worker == worker)
+        check(call.kind in {1, 2, 4, 5, 9} and call.before[3] == 0x71)
+        if _tasks is None:
+            check(call.worker == worker)
+        else:
+            check(any(i.invocation == call.token for i in _tasks.invocations))
         number = value >> 8
         issues = [] if number else ["buffer-birth-not-observed"]
         if not call.successful:

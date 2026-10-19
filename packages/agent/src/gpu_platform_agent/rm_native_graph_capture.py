@@ -17,10 +17,13 @@ from gpu_platform_agent.runtime_rm_resource_graph import _DMA, _SGT, _Contiguous
 
 
 class _NativeGraphCapture:
+    def _native_type(self):
+        return _AllocationTrace
+
     def __init__(self, current, scope, *, compact=False):
         check(type(compact) is bool)
         self.word_bytes = 4 if compact else 8
-        self.native = _AllocationTrace(current, scope)
+        self.native = self._native_type()(current, scope)
         self.owner = os.getpid(), threading.get_native_id()
         self.traces = []
         self.stack = ExitStack()

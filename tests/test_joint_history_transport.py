@@ -17,6 +17,17 @@ from test_observation_ingest import registration
 
 
 def coverage(mode=gsp.JOINT_MODE):
+    if mode == gsp.TASK_FILE_MODE:
+        return coverage(gsp.FILE_CUSTODY_MODE) + [
+            dict(
+                kind="task-birth",
+                link_id=831,
+                program_id=931,
+                program_tag="a" * 16,
+                kernel_probe_missed=0,
+                BPF_recursion_missed=0,
+            )
+        ]
     if mode == gsp.TASK_GENERATIONS_MODE:
         rows = coverage(gsp.ALLOCATION_INVENTORY_MODE)
         return rows + [

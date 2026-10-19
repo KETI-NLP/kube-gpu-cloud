@@ -1,0 +1,238 @@
+{
+  "version": "v0.784",
+  "schema": 62,
+  "base_commit": "ca419b2c3c3c91659d954ed64775a4ab840fc133",
+  "ticket": "P1-O3/R2-A",
+  "scope": "Original prospective task object/start generation -> same file creation, actual import, native and typed generations; not yet original OCI user/live source authority",
+  "private_evidence_root": "/tmp/gp784-task-file.qW9Rqt4T",
+  "source_files": 1896,
+  "related_files": 63,
+  "related_collected": 2057,
+  "related_executed": 2057,
+  "related_passed": 2057,
+  "related_failed": 0,
+  "related_errors": 0,
+  "related_skipped": 0,
+  "new_cases_included": 44,
+  "shards": [
+    258,
+    257,
+    257,
+    257,
+    257,
+    257,
+    257,
+    257
+  ],
+  "whole": {
+    "files": 793,
+    "collected": 24184,
+    "executed": 0,
+    "not_an_RC_freeze": true
+  },
+  "static_commands_exit0": 6,
+  "offline_build_and_import_commands_exit0": 5,
+  "wheel_source_entries": {
+    "agent": 337,
+    "evidence": 79,
+    "server": 343
+  },
+  "compatibility": {
+    "CPU_wire_and_record_ID_equal": true,
+    "default_programs_byte_identical": 40,
+    "default_native_window_programs_byte_identical": 4,
+    "old_buffer_programs_byte_identical": 6,
+    "default_file_programs_byte_identical": 8,
+    "initial_wake_program_byte_identical": true,
+    "previous_raw_files_preserved": 347,
+    "SQL62_uv_lock_original11_frozen45_preserved": true
+  },
+  "actual_Spark": {
+    "read_only_preflight_commands_exit0": 22,
+    "final_probe_commands_exit0": 22,
+    "current_and_host_prefixes_unchanged": true,
+    "component_bodies_matching_final_source": 33,
+    "hooks": 31,
+    "program_loads": 33,
+    "maps": 54,
+    "map_value_bytes": 572288,
+    "kernel_overhead_included": false,
+    "observer_FDs": 150,
+    "observer_FD_components": {
+      "native": 15,
+      "typed": [
+        18,
+        18,
+        18,
+        18,
+        18
+      ],
+      "file": [
+        15,
+        8,
+        8,
+        8
+      ],
+      "wake": 5,
+      "process": 1
+    },
+    "IPC_pipe_FDs": 2,
+    "child_native_FDs": 2,
+    "child_inherited_observer_copies_closed": 150,
+    "parent_current_checks": 561,
+    "child_current_checks": 32,
+    "own_child_initial_wake_tasks": 1,
+    "own_NO_MAP_bytes": 16384,
+    "native_calls": 14,
+    "native_references": 5,
+    "file_birth_generations": 1,
+    "same_task_to_file_get_import": true,
+    "import_native_slot": 12,
+    "file_and_buffer_release_callbacks_returned": true,
+    "typed_resources": 5,
+    "contiguous_pages_observed": 0,
+    "hook_misses": 0,
+    "own_roots_freed_once": 2,
+    "exact_child_reaped": true,
+    "parent_child_FD_sets_restored": true,
+    "cleanup_errors": 0,
+    "persistent_host_node_RBAC_OS_driver_service_installation_or_product_DB_changes": 0,
+    "user_product_or_source_authority": false
+  },
+  "raw": {
+    "frames": 20,
+    "bytes": 90576,
+    "packed_task_and_creator_extension_bytes": 9348,
+    "fragments": 23,
+    "batches": 28,
+    "unchanged_fragment_limit": 24,
+    "unchanged_signed_record_bytes_limit": 196608,
+    "pointers_exported": false,
+    "sha256": "027ddea9314faded8f5f84a5798d3976ee4e9300213b53b17b78b4223f750883"
+  },
+  "actual_raw_LOCAL_TEST_replay": {
+    "fresh_interpreters": 2,
+    "deterministic": true,
+    "bytes_identical": true,
+    "not_live_source_authentication": true
+  },
+  "DB35_IO": 0,
+  "own_live_test_PG_or_helper_PIDs": 0,
+  "Unknown180_source196_oldGap_Credit_slot_preserved": true,
+  "acceptance": {
+    "original_OCI_user_process_bound": false,
+    "all_FD_VMA_SCM_delegation": false,
+    "original_live_product_source_S1": false,
+    "complete_GPU_inventory": false,
+    "independent_allocation_end_fence": false,
+    "user_GPU_LWS_nonzero_settlement": false,
+    "supported_multinode": false,
+    "same_install_P2": false,
+    "fixed_P3_RC": false,
+    "first_release_complete": false
+  },
+  "next": "Bind same original task/file/typed capture to retained GPUProcess/GPUDriverProcess identity, namespace/cgroup, permissions/current and original source/S1; verify actual OCI creation/movement/restart and delegation/VMA races. Independent supported inventory/end/fence/deferred completion, actual user GPU/LWS central nonzero settlement/multinode, same-install P2, fixed P3/RC/full frozen-source regression.",
+  "audit": {
+    "script_sha256": "18556093745cc869d69c6c9228816b866fffbf9df759ce53a074204996b0b7f6",
+    "result_sha256": "eba796d9f11ce4eff240ec77edde582740ff537da17c97f009c2bc10cc7a852d",
+    "raw_references": 249
+  },
+  "preparation": {
+    "CPU1": {
+      "actual_exit": 2,
+      "collection_errors": 1,
+      "cause": "New Inventory.tasks field shadowed imported module in eager type annotation; corrected using postponed annotations."
+    },
+    "CPU2": {
+      "actual_exit": 1,
+      "passed": 53,
+      "failed": 17,
+      "cause": "New TEST fixture imported alloc helper from production module instead of the existing TEST helper."
+    },
+    "CPU3": {
+      "actual_exit": 0,
+      "passed": 70,
+      "warnings": 2,
+      "added_to_final": false
+    },
+    "integration1": {
+      "actual_exit": 1,
+      "passed": 41,
+      "failed": 1,
+      "warnings": 3,
+      "cause": "TEST expected24 fragments/29batches; unchanged protocol serialized23/28. Current TEST asserts actual deterministic result; limits unchanged."
+    },
+    "initial_type_errors": 9,
+    "initial_static_final_lint_errors": 1,
+    "offline_build_sandbox": {
+      "actual_exit": 1,
+      "cause": "Existing uv cache is read-only in sandbox; failed before package build. Same source rebuilt on normal host in new output directory, no online fetch or source change."
+    },
+    "first_actual": {
+      "path": "actual",
+      "actual_exit": 1,
+      "stage": "install-before-arm",
+      "own_GPU_work": false,
+      "cause": "Private wrapper counted149 observing FDs but loader correctly retained150 including wake perf FD.",
+      "cleanup_errors": 0,
+      "parent_FD_set_restored": true,
+      "current_and_host_unchanged": true
+    },
+    "final_actual": {
+      "path": "actual-fixed",
+      "actual_exit": 0,
+      "same_production_source": true,
+      "no_new_hooks_or_permissions_after_first_install": true
+    },
+    "first_LOCAL_replay": {
+      "actual_exit": 1,
+      "cause": "LOCAL TEST scope used synthetic cgroup77 instead of unchanged actual file worker frame group. Decoder correctly rejected it. Wrapper now reads original group scalar; Raw and decoder unchanged."
+    },
+    "source_changed_while_readers_live": false,
+    "test_handles_interrupted_or_restarted": false,
+    "trial_passes_added_to_final": false
+  },
+  "warnings": 29,
+  "shard_results": [
+    {
+      "label": "final-0",
+      "cases": 258,
+      "warnings": 4
+    },
+    {
+      "label": "final-1",
+      "cases": 257,
+      "warnings": 3
+    },
+    {
+      "label": "final-2",
+      "cases": 257,
+      "warnings": 5
+    },
+    {
+      "label": "final-3",
+      "cases": 257,
+      "warnings": 4
+    },
+    {
+      "label": "final-4",
+      "cases": 257,
+      "warnings": 3
+    },
+    {
+      "label": "final-5",
+      "cases": 257,
+      "warnings": 2
+    },
+    {
+      "label": "final-6",
+      "cases": 257,
+      "warnings": 2
+    },
+    {
+      "label": "final-7",
+      "cases": 257,
+      "warnings": 6
+    }
+  ]
+}

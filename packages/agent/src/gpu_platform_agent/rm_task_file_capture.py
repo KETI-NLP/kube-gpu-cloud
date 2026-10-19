@@ -1,0 +1,114 @@
+"""One native seal for prospective task -> file/typed generations."""
+
+import ctypes as c
+import struct
+
+from gpu_platform_agent import rm_task_file_program as program
+from gpu_platform_agent.rm_file_custody_capture import _FileCapture, _FileTrace
+from gpu_platform_agent.rm_native_graph_capture import _NativeGraphCapture
+from gpu_platform_agent.rm_task_generations_capture import _InitialWakeTrace, _TaskNative
+from gpu_platform_agent.runtime_rm_cleanup_probe import check
+from gpu_platform_agent.runtime_rm_export_private import _public_layout
+
+
+class _TaskGraph(_NativeGraphCapture):
+    def _native_type(self):
+        return _TaskNative
+
+
+class _TaskFileTrace(_FileTrace):
+    SHAPES = (*_FileTrace.SHAPES, (2, 4, 4, 1025, 0))
+
+    def instructions(self, kind):
+        check(self.shared is not None and self.native.task_binding is not None)
+        return program.instructions(
+            self.map_fd,
+            self.threads_fd,
+            self.native.scope,
+            (self.native.map_fd, self.native.records_fd, self.native.active_fd),
+            self.shared,
+            self.imported.threads_fd,
+            self.owner[0] << 32 | self.owner[1],
+            self.ops,
+            self.event,
+            kind.split("-")[-1],
+            self.native.task_binding,
+        )
+
+
+class _TaskFileCapture(_FileCapture):
+    MODE = program.MODE
+
+    def __init__(self, current, scope):
+        self.birth: _InitialWakeTrace | None = None
+        self.task_read_attempted = False
+        super().__init__(current, scope)
+
+    def _graph_type(self):
+        return _TaskGraph
+
+    def _trace_type(self):
+        return _TaskFileTrace
+
+    def _prepare(self):
+        super()._prepare()
+        check(_public_layout(self._current, task_identity=True) == (8704, 1904, 2256))
+
+    def __enter__(self):
+        self._owned()
+        check(not self.started and not self.closed)
+        try:
+            super().__enter__()
+            self.birth = _InitialWakeTrace(self.native)
+            self.birth_pin = self.birth
+            self.stack.callback(self.birth.close)
+            self.birth.__enter__()
+            self.baseline_coverage = self.final_links()
+            return self
+        except BaseException:
+            self.close()
+            raise
+
+    def final_links(self):
+        rows = super().final_links()
+        if self.birth is not None:
+            check(self.birth is self.birth_pin and self.birth.native is self.native)
+            rows += self.birth._coverage_rows()
+        return rows
+
+    def arm(self):
+        check(self.birth is not None and self.birth is self.birth_pin)
+        assert self.birth is not None
+        self.birth._fresh()
+        super().arm()
+
+    def sample(self):
+        self._owned()
+        check(not self.task_read_attempted and not self.closed)
+        self.task_read_attempted = True
+        check(self.birth is not None and self.birth is self.birth_pin)
+        assert self.birth is not None
+        birth = self.birth
+        birth._fresh()
+
+        def read(fd, index, size):
+            key, data = c.c_uint32(index), c.create_string_buffer(size)
+            birth._bpf(1, struct.pack("=IIQQQ", fd, 0, c.addressof(key), c.addressof(data), 0))
+            return data.raw
+
+        before = read(birth.map_fd, 0, 64)
+        original, _ = super().sample()
+        assert self.native.task_binding is not None
+        _, rows, calls = self.native.task_binding
+        tasks = b"".join(read(rows, i, 16) for i in range(256))
+        bindings = b"".join(read(calls, i, 4) for i in range(256))
+        births = b"".join(read(self.traces[0].shared[6], i, 4) for i in range(1025))
+        after = read(birth.map_fd, 0, 64)
+        status = dict(original["status"])
+        status["stable"] = status["stable"] and before == after
+        # One packed extension fits the EXISTING24 fragment budget. No reduced limits.
+        return dict(
+            mode=self.MODE,
+            frames=(*original["frames"], before + after + tasks + bindings + births),
+            status=status,
+        ), self.final_links()

@@ -24,6 +24,7 @@ from gpu_platform_agent import rm_gsp_rpc_lifetimes as rpc_lifetimes
 from gpu_platform_agent import rm_import_invocation_decode as imports
 from gpu_platform_agent import rm_native_graph_decode as native_graph
 from gpu_platform_agent import rm_resource_ownership as ownership
+from gpu_platform_agent import rm_task_file_decode as task_file
 from gpu_platform_agent import rm_task_generations_decode as tasks
 from gpu_platform_agent.gsp_queue_incarnation_trace import _IncarnationTrace
 from gpu_platform_agent.gsp_queue_trace import _QueueTrace
@@ -38,6 +39,7 @@ from gpu_platform_agent.rm_gsp_call_trace import _JointTrace
 from gpu_platform_agent.rm_history_actor_port import _HistoryPort
 from gpu_platform_agent.rm_import_invocation_capture import _ImportCapture
 from gpu_platform_agent.rm_native_graph_capture import _NativeGraphCapture
+from gpu_platform_agent.rm_task_file_capture import _TaskFileCapture
 from gpu_platform_agent.rm_task_generations_capture import _TaskCapture
 from gpu_platform_agent.runtime_gsp_origin import OriginalGSPOriginCapture
 from gpu_platform_agent.runtime_gsp_raw import check, closed
@@ -57,6 +59,7 @@ NATIVE_GRAPH_PROFILE = "runtime-original-rm-resource-chains/v1"
 BUFFER_CUSTODY_PROFILE = "runtime-original-rm-buffer-custody/v1"
 FILE_CUSTODY_PROFILE = "runtime-original-rm-file-custody/v1"
 TASK_GENERATIONS_PROFILE = "runtime-original-rm-task-generations/v1"
+TASK_FILE_PROFILE = "runtime-original-rm-task-file-custody/v1"
 PROFILES = {
     PROFILE: contract.HISTORY_MODE,
     JOINT_PROFILE: contract.JOINT_MODE,
@@ -71,6 +74,7 @@ PROFILES = {
     BUFFER_CUSTODY_PROFILE: contract.BUFFER_CUSTODY_MODE,
     FILE_CUSTODY_PROFILE: contract.FILE_CUSTODY_MODE,
     TASK_GENERATIONS_PROFILE: contract.TASK_GENERATIONS_MODE,
+    TASK_FILE_PROFILE: contract.TASK_FILE_MODE,
 }
 
 
@@ -94,6 +98,7 @@ class OriginalRMHistoryCapture(OriginalGSPOriginCapture):
         self.last_buffer_custody = None
         self.last_file_custody = None
         self.last_task_generations = None
+        self.last_task_file_custody = None
         super().__init__(capture)
 
     def __repr__(self):
@@ -110,6 +115,8 @@ class OriginalRMHistoryCapture(OriginalGSPOriginCapture):
         return self.recorder.dispatch_scope(mode=self.MODE)
 
     def _trace_factory(self):
+        if self.MODE == contract.TASK_FILE_MODE:
+            return _TaskFileCapture
         if self.MODE == contract.TASK_GENERATIONS_MODE:
             return _TaskCapture
         if self.MODE == contract.FILE_CUSTODY_MODE:
@@ -206,7 +213,19 @@ class OriginalRMHistoryCapture(OriginalGSPOriginCapture):
                     frames=tuple(bytes.fromhex(frame) for frame in value["frames"]),
                     status=value["status"],
                 )
-                if self.MODE == contract.TASK_GENERATIONS_MODE:
+                if self.MODE == contract.TASK_FILE_MODE:
+                    combined = task_file.decode(
+                        projection, self.scope, current=self._dispatch_scope
+                    )
+                    self.last_task_file_custody = combined
+                    self.last_task_generations = combined.tasks
+                    self.last_file_custody = combined.files
+                    self.last_buffer_custody = combined.files.buffers
+                    self.last_native_graph = combined.files.buffers.graph
+                    self.last_allocation_inventory = combined.tasks.allocations
+                    self.last_resource_inventory = combined.tasks.allocations.references
+                    self.last_diagnostic = combined.tasks.allocations.native
+                elif self.MODE == contract.TASK_GENERATIONS_MODE:
                     task_result = tasks.decode(projection, self.scope, current=self._dispatch_scope)
                     self.last_task_generations = task_result
                     self.last_allocation_inventory = task_result.allocations
