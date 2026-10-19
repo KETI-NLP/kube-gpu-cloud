@@ -16,7 +16,7 @@ from test_gsp_observation import diagnostics, rechain
 from test_observation_ingest import registration
 
 
-def coverage():
+def coverage(mode=gsp.JOINT_MODE):
     return [
         dict(
             kind=kind,
@@ -26,20 +26,23 @@ def coverage():
             kernel_probe_missed=0,
             BPF_recursion_missed=0,
         )
-        for i, kind in enumerate(("copy-return", "copy-entry", "call-exit", "call-entry"))
+        for i, kind in enumerate(
+            (("recognition-entry",) if mode == gsp.RECOGNITION_MODE else ())
+            + ("copy-return", "copy-entry", "call-exit", "call-entry")
+        )
     ]
 
 
-def joint(reg, *, material=None):
+def joint(reg, *, material=None, mode=gsp.JOINT_MODE):
     _, old, key = diagnostics(reg)
-    frames = material or tuple(bytes(n) for n in gsp.frame_sizes(gsp.JOINT_MODE))
+    frames = material or tuple(bytes(n) for n in gsp.frame_sizes(mode))
     records, previous = [], "0" * 64
     for record in old["records"]:
         body = deepcopy(record["body"])
         value = body["payload"]
-        value["mode"] = gsp.JOINT_MODE
+        value["mode"] = mode
         if "links" in value:
-            value["links"] = coverage()
+            value["links"] = coverage(mode)
         if body["kind"] == "GSPDiagnosticBegin":
             begin = value
         else:

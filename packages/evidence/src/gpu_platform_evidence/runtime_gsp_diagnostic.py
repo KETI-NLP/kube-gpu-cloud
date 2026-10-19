@@ -24,7 +24,8 @@ KINDS = frozenset(
 MODES = {"allocation-request": (112, 112), "free-copies": (96, 96)}
 HISTORY_MODE = "rm-dispatch-history"
 JOINT_MODE = "rm-gsp-call-copies"
-CHUNK_MODES = frozenset({HISTORY_MODE, JOINT_MODE})
+RECOGNITION_MODE = "rm-gsp-recognized-copies"
+CHUNK_MODES = frozenset({HISTORY_MODE, JOINT_MODE, RECOGNITION_MODE})
 FALSE = "accounting_eligible release_verified execution_enabled physical_authority original_source_authenticated generation_established all_target_GPU_resources_proven"
 BASE = "profile mode capture_epoch " + FALSE
 
@@ -35,6 +36,8 @@ def record_id(binding, kind, value):
 
 def frame_sizes(mode):
     require(type(mode) is str and (mode in MODES or mode in CHUNK_MODES))
+    if mode == RECOGNITION_MODE:
+        return (208, 32768, 36864, 8256)
     if mode == JOINT_MODE:
         return (208, 32768, 36864)
     return (80, 65536) if mode == HISTORY_MODE else MODES[mode]
@@ -44,6 +47,8 @@ def links(rows, prior=None, *, mode=None):
     kinds = ["completion"] if mode == HISTORY_MODE else ["return", "entry"]
     if mode == JOINT_MODE:
         kinds = ["copy-return", "copy-entry", "call-exit", "call-entry"]
+    if mode == RECOGNITION_MODE:
+        kinds = ["recognition-entry", "copy-return", "copy-entry", "call-exit", "call-entry"]
     require(type(rows) is list and len(rows) == len(kinds))
     require([r.get("kind") if type(r) is dict else None for r in rows] == kinds)
     for index, row in enumerate(rows):

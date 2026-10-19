@@ -1,6 +1,16 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
-## v0.765 현재 — 기대 응답 인식의 실제 결속·관련335통과
+## v0.766 현재 — 원래 S1·내구 전달/복구의 인식 mode·관련512통과
+
+[계약·검증·다음](../../design/original-recognition-s1.md)·[봉인 기록](../../evidence/original-recognition-s1-2026-10-19.json). 새 명시 profile `runtime-original-rm-gsp-recognized-copies/v1`을 기존 원래 actor/S1에 연결했다. 원래 Begin의 source/revision/attempt/cgroup에서 scope를 유도하고 Ready→arm→Read intent→단회 seal/sample→Raw COMMIT→현재 lease/scope 재검사 뒤 응답 인식·기존 수명 해석을 수행한다. 기존8KiB fragment20개/총25batch·outbox/API/archive/headACK·유실/철회·원래 key 없는 복구를 재사용한다. 기본 opt-in/old mode bytes·서명·크기·ALL/전체 적격성 gate·중앙 회계를 유지한다.
+
+고정 source1795의 **관련24파일512수집/실행/통과·신규79 포함·실패/오류/skip0·warning9(3+6)**다. 겹치지 않는256/256 실제 terminal/JUnit/nodeid·전후SHA·정적7/관련4명령exit0·audit04cb54/result5afb86/raw66을 대조했다. **전체732파일23238수집만·최신 전수 실행0**이다. 중간79통과/초기 runner 파일명 assertion은 보존·최종 가산0·생산 보호 완화0이다.
+
+원래 S1/SQLite/actor/API/새 `/tmp` PostgreSQL/archive/복구는 실제 로컬이며 kernel/driver/권한 입력은 TEST다. 보존 actual78096byte·18건 인식은 **로컬 TEST 서명/라벨 재생**에서20조각/25batch byte 동일·fresh interpreter2회이며 새 live source/S1·GPU/physical/정산 수용이 아니다. agent305/evidence75source offline wheel byte/import3exit0·기존1785source/SQL001..062/uv.lock/동결45/원본11/옛 서명 보존·cluster/host/권한/OS/driver/설치/DB35/Unknown/Credit/slot 변경0·새 source/key/journal/table/회계기0이다.
+
+다음 **P1-O3/R2**: 같은 승인 pilot의 prospective 원래 source/S1/current·새 fixed mode 실제 내구 전달 수용, exact580 명시적 완전 지원·queue 수명/비동기/공유/위임/지연·독립 allocation/end/fence/FD-VMA다. 이어 같은 사용자GPU/LWS·기존 중앙 **비영** 정산/지원 다중노드 → 동일 설치P2 공식 여정 → 고정P3/RC·최종 안정 소스 전수로 종료한다.9개 source/queue/firmware/params/linearization/generation/전체GPU/physical/정산 권위는 false·첫 배포판 미완료다. 같은 승인/완료OS/ALL3 반복·partial fallback/진단 승격·Unknown/oldGap 소급·새source 우회·선택 기능0이다.
+
+## v0.765 이력 — 기대 응답 인식의 실제 결속·관련335통과
 
 [구현·검증·다음](../../design/gsp-expected-response-recognition.md)·[봉인 근거](../../evidence/gsp-expected-response-recognition-2026-10-19.json). 같은 승인 Spark의 적격 `os_get_system_time`에 고정 witness1개를 더해 RX copy 뒤 드라이버의 현재 기대 function/sequence 인식을 원래 active native invocation에 결속했다. 내부 notrace 함수 attach/보호 우회·private queue/history struct·가변 params/user memory 읽기는 없다. 원래 clock/3frame은 보존하고 recognition frame만 추가한다. 앞선 history/async 완료나 semantic RPC success를 추정하지 않는다.
 

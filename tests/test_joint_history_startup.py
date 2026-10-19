@@ -126,7 +126,7 @@ def test_official_startup_reuses_original_actor_starts_only_opt_in_before_native
             assert not self.closed
 
     class History(Origin):
-        MODE = "rm-gsp-call-copies"
+        MODE = history.PROFILES[history.JOINT_PROFILE]
 
         def __init__(self, capture, *, profile):
             assert profile == history.JOINT_PROFILE

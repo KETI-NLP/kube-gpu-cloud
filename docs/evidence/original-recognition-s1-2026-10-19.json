@@ -1,0 +1,219 @@
+{
+  "version": "0.766",
+  "schema": "062",
+  "date": "2026-10-19",
+  "ticket": "P1-O3/R2",
+  "base": "b3c4197d9d937b637060ded8a232ab591c9ae9da",
+  "first_release_complete": false,
+  "contract": "docs/design/original-recognition-s1.md",
+  "source": {
+    "files": 1795,
+    "added": [
+      "tests/test_recognition_s1_capture.py",
+      "tests/test_recognition_s1_ingest.py",
+      "tests/test_recognition_s1_recovery.py",
+      "tests/test_recognition_s1_startup.py",
+      "tests/test_recognition_s1_transport.py"
+    ],
+    "modified": [
+      "packages/agent/src/gpu_platform_agent/rm_history_actor_port.py",
+      "packages/agent/src/gpu_platform_agent/runtime_rm_history_capture.py",
+      "packages/evidence/src/gpu_platform_evidence/runtime_gsp_diagnostic.py",
+      "tests/test_joint_history_startup.py",
+      "tests/test_joint_history_transport.py"
+    ],
+    "other1785_preserved": true
+  },
+  "audit": {
+    "script_path": "/tmp/gp778-recognition-s1.IcSCxCV8/audit.py",
+    "script_sha256": "04cb549fcbbc5f4575c95d768db915f39e48c8029dff261c3e3138f8c684f31c",
+    "result_path": "/tmp/gp778-recognition-s1.IcSCxCV8/audit-result.json",
+    "result_sha256": "5afb86af5962a2448c30474f071cae9b4d121988094a053d132cba715e9a6401",
+    "private_raw_refs": 66
+  },
+  "contract_details": {
+    "explicit_profile": "runtime-original-rm-gsp-recognized-copies/v1",
+    "mode": "rm-gsp-recognized-copies",
+    "same_original_actor_S1_Read_Raw_commit_current_lease_CAS_cleanup": true,
+    "new_fixed_mode_frame_sizes": [
+      208,
+      32768,
+      36864,
+      8256
+    ],
+    "links": 5,
+    "fragment_bytes": 8192,
+    "fragments": 20,
+    "batches": 25,
+    "envelope_max_bytes_unchanged": 32768,
+    "record_max_bytes_unchanged": 196608,
+    "fragment_max_count_unchanged": 24,
+    "old_mode_bytes_and_signatures_preserved": true,
+    "central_usage_release_ledger_Credit_journal_reused_not_changed": true
+  },
+  "local": {
+    "related": {
+      "files": 24,
+      "collected": 512,
+      "executed": 512,
+      "passed": 512,
+      "new_cases": 79,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "warnings": 9
+    },
+    "partitions": [
+      {
+        "label": "related-even",
+        "collected": 256,
+        "executed": 256,
+        "passed": 256,
+        "warnings": 3,
+        "terminal_summary": "256 passed, 3 warnings in 768.03s (0:12:48)"
+      },
+      {
+        "label": "related-odd",
+        "collected": 256,
+        "executed": 256,
+        "passed": 256,
+        "warnings": 6,
+        "terminal_summary": "256 passed, 6 warnings in 771.27s (0:12:51)"
+      }
+    ],
+    "whole": {
+      "files": 732,
+      "collected": 23238,
+      "executed": 0
+    },
+    "static_commands_exit0": 7,
+    "related_commands_exit0": 4,
+    "kernel_producer_driver_permission_and_allocation_inputs": "TEST only; local original S1/SQLite/threads/signatures/API/fresh /tmp PostgreSQL/archive/recovery are real",
+    "initial_TEST_runner_filename_assertion_before_pytest": true,
+    "intermediate79_passes_not_added_to_final512": true
+  },
+  "frozen_actual_frames_LOCAL_TEST_wire_replay": {
+    "commands": [
+      {
+        "label": "replay1",
+        "command": [
+          "/tmp/gp374.rfGGli80/devsafe/bin/python",
+          "-B",
+          "/tmp/gp778-recognition-s1.IcSCxCV8/replay-child.py",
+          "replay1"
+        ],
+        "actual_exit": 0
+      },
+      {
+        "label": "replay2",
+        "command": [
+          "/tmp/gp374.rfGGli80/devsafe/bin/python",
+          "-B",
+          "/tmp/gp778-recognition-s1.IcSCxCV8/replay-child.py",
+          "replay2"
+        ],
+        "actual_exit": 0
+      }
+    ],
+    "fresh_interpreters": 2,
+    "result": {
+      "raw_stdout_sha256": "6364bf0cc94042e046b70455b77a07cf427d82868571fbcf147dfbe30c885f2e",
+      "frame_sha256": "c234198fd6a02387973e6793bc5ee4453dddffb25759ac019895dc7c02ccc01f",
+      "frame_bytes": 78096,
+      "calls": 15,
+      "copies": 36,
+      "recognized_pairs": 18,
+      "unresolved": 0,
+      "chunks": 20,
+      "batches": 25,
+      "local_TEST_labels_and_new_TEST_journal_signature_only": true,
+      "actual_frames_byte_identical_after_reassembly": true,
+      "old_original_signature_or_capture_epoch_not_reenrolled": true,
+      "new_live_S1_source_key_GPU_execution_or_physical_accounting_authority": false
+    },
+    "new_actual_capture": false
+  },
+  "offline_wheels": {
+    "commands": [
+      {
+        "name": "wheel-agent",
+        "command": [
+          "/home/san/backup/gpu_platform/platform/.venv/bin/uv",
+          "build",
+          "--offline",
+          "--wheel",
+          "--out-dir",
+          "/tmp/gp778-recognition-s1.IcSCxCV8/wheels",
+          "packages/agent"
+        ],
+        "actual_exit": 0
+      },
+      {
+        "name": "wheel-evidence",
+        "command": [
+          "/home/san/backup/gpu_platform/platform/.venv/bin/uv",
+          "build",
+          "--offline",
+          "--wheel",
+          "--out-dir",
+          "/tmp/gp778-recognition-s1.IcSCxCV8/wheels",
+          "packages/evidence"
+        ],
+        "actual_exit": 0
+      },
+      {
+        "name": "wheel-import",
+        "command": [
+          "/tmp/gp374.rfGGli80/devsafe/bin/python",
+          "-B",
+          "-c",
+          "from gpu_platform_agent import runtime_rm_history_capture as c,rm_history_actor_port as a,gsp_reply_recognition as r;from gpu_platform_evidence import runtime_gsp_diagnostic as e;assert all(\".whl/\" in m.__file__ for m in (c,a,r,e));assert c.PROFILES[c.RECOGNITION_PROFILE]==e.RECOGNITION_MODE==r.MODE;assert e.frame_sizes(r.MODE)==(208,32768,36864,8256);assert c._RecognitionTrace is a._RecognitionTrace;print(\"both wheel-only closed profile/actor/wire imports; no native IO\")"
+        ],
+        "actual_exit": 0
+      }
+    ],
+    "source_counts": {
+      "agent": 305,
+      "evidence": 75
+    },
+    "wheels": [
+      {
+        "path": "/tmp/gp778-recognition-s1.IcSCxCV8/wheels/gpu_platform_agent-0.1.0-py3-none-any.whl",
+        "sha256": "008f16b075ae0a520acf22c34892e10a271ff4133fc495fcc6fdb3262f3e29ac"
+      },
+      {
+        "path": "/tmp/gp778-recognition-s1.IcSCxCV8/wheels/gpu_platform_evidence-0.1.0-py3-none-any.whl",
+        "sha256": "7cec74f3c88e6cf22f9255bf1c44b9cde17f901d6595fd63431b6d118fdf4414"
+      }
+    ],
+    "source1795_unchanged": true,
+    "all_source_bytes_equal": true,
+    "wheel_only_imports": true,
+    "actual_installation_cluster_GPU_or_DB_IO": false
+  },
+  "preservation": {
+    "SQL001_062": true,
+    "uv_lock": true,
+    "original11": true,
+    "frozen45": true,
+    "historical_signed_raw": true,
+    "DB35_not_started_or_migrated": true
+  },
+  "new_cluster_host_RBAC_OS_driver_whole_installation_or_product_changes": 0,
+  "new_source_key_journal_table_accountant_DB35_Unknown_Credit_or_slot_changes": 0,
+  "new_actual_original_S1_GPU_physical_or_settlement_acceptance": false,
+  "recognition_nine_authority_flags_false_and_no_constructor_override": true,
+  "old_ALL_pre_reserve_full_support_and_independent_end_fence_gates_preserved": true,
+  "review_required_before_commit": {
+    "commands": 2,
+    "result_path": "/tmp/gp778-recognition-s1.IcSCxCV8/review-result.json",
+    "staged_files": 15,
+    "guarded_fast_forward_and_both_trees_clean": true
+  },
+  "next": [
+    "P1-O3/R2: actual prospective original source/S1/current and same durable raw/delivery for fixed recognition mode in already-approved pilot",
+    "exact580 explicit complete support; queue lifetime/asynchronous/shared/delegated/delayed; independent allocation/end/fence/FD-VMA",
+    "same user GPU/LWS existing central nonzero settlement and supported multinode",
+    "same-install P2 official offline/TLS/separate DB roles/API/CLI/worker journey, then frozen P3/RC and final stable-source full regression"
+  ]
+}

@@ -10,9 +10,11 @@ from uuid import uuid4
 
 from gpu_platform_evidence import runtime_gsp_diagnostic as contract
 
+from gpu_platform_agent import gsp_reply_recognition as recognition
 from gpu_platform_agent import rm_dispatch_lineage as lineage
 from gpu_platform_agent import rm_gsp_call_decode as joint
 from gpu_platform_agent import rm_gsp_rpc_lifetimes as rpc_lifetimes
+from gpu_platform_agent.gsp_reply_recognition_trace import _RecognitionTrace
 from gpu_platform_agent.rm_dispatch_history import _HistoryTrace
 from gpu_platform_agent.rm_gsp_call_trace import _JointTrace
 from gpu_platform_agent.rm_history_actor_port import _HistoryPort
@@ -23,7 +25,12 @@ from gpu_platform_agent.runtime_rm_root_lifecycle_probe import _compiled_profile
 
 PROFILE = "runtime-original-rm-dispatch-history/v1"
 JOINT_PROFILE = "runtime-original-rm-gsp-call-copies/v1"
-PROFILES = {PROFILE: contract.HISTORY_MODE, JOINT_PROFILE: contract.JOINT_MODE}
+RECOGNITION_PROFILE = "runtime-original-rm-gsp-recognized-copies/v1"
+PROFILES = {
+    PROFILE: contract.HISTORY_MODE,
+    JOINT_PROFILE: contract.JOINT_MODE,
+    RECOGNITION_PROFILE: contract.RECOGNITION_MODE,
+}
 
 
 class OriginalRMHistoryCapture(OriginalGSPOriginCapture):
@@ -36,6 +43,7 @@ class OriginalRMHistoryCapture(OriginalGSPOriginCapture):
         self.scope = self.scope_pin = None
         self.last_diagnostic = None  # No persisted shadow authority/state.
         self.last_rpc_lifetimes = None  # Pure replay only; no extra journal or grants.
+        self.last_recognition = None  # Same Raw/current; never persisted shadow authority.
         super().__init__(capture)
 
     def __repr__(self):
@@ -52,6 +60,8 @@ class OriginalRMHistoryCapture(OriginalGSPOriginCapture):
         return self.recorder.dispatch_scope(mode=self.MODE)
 
     def _trace_factory(self):
+        if self.MODE == contract.RECOGNITION_MODE:
+            return _RecognitionTrace
         return _HistoryTrace if self.MODE == contract.HISTORY_MODE else _JointTrace
 
     def _trace_types(self):
@@ -126,7 +136,14 @@ class OriginalRMHistoryCapture(OriginalGSPOriginCapture):
                     frames=tuple(bytes.fromhex(frame) for frame in value["frames"]),
                     status=value["status"],
                 )
-                if self.MODE == contract.JOINT_MODE:
+                if self.MODE == contract.RECOGNITION_MODE:
+                    result = recognition.decode(
+                        projection, self.scope, current=self._dispatch_scope
+                    )
+                    self.last_diagnostic = result.native
+                    self.last_rpc_lifetimes = rpc_lifetimes.replay(result.native)
+                    self.last_recognition = result
+                elif self.MODE == contract.JOINT_MODE:
                     self.last_diagnostic = joint.decode(
                         projection, self.scope, current=self._dispatch_scope
                     )
