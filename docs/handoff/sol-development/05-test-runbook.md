@@ -1,6 +1,20 @@
 # 05 — 개발·시험·빌드·증거 기록 실행 안내
 
-## v0.788 현재 — bootstrap 장치 view·현재 class/SSAR·실제 설치 검증
+## v0.789 현재 — 실제 host bootstrap·creator/빈 parent 복구와 최종466
+
+[계약·실제/TEST·실패·다음](../../design/bootstrap-orphan-parent-recovery.md)·[봉인 증거](../../evidence/bootstrap-orphan-parent-recovery-2026-10-20.json). WS1의 공식 layout29·원래 PID1 stream/native13·자기 parent/creator/containerd Known/Ready를 실제 확인했다. non-TTY 입력 상실 후 기존 S1의 정확한 creator StopUnit JobRemoved(done)로 복구했고, 완결 creator 결과+독립 효과 직전 empty 검사로 **빈 자기 bootstrap parent만** 정리하도록 보완했다. 기존 Exited0·CAS/멱등·불변 이력은 유지한다. GPU/root/member 이력·불완전 job·populated는 거절하며 daemon Exited0·물리/fence·정산을 만들지 않는다.
+
+실제 creator815350/parent815476 done·stage 자격 먼저 제거·자기 Pod1/정책1 UID 정리·빈 underlay1/설치/S1 보존이다. 수정 모듈은 새 복구 프로세스 메모리에만 적재했다. payload825/regular46·기존28prefix/sibling·제품6 Pod UID/image/Ready/restart 전후 동일·**image718/rollout0·최신 전체 설치/whole factory/live 관측 source/S1·사용자 GPU/비영 정산은 미완료**다. 현재 API의 ExecutionUnknown6·만료 Ready scope5는 강제 변경하지 않았다.
+
+최종 source1912 **관련8파일466수집/실행/통과·경고2·실패/오류/skip0**, 정적5exit0·**이번 전체 수집/실행0**이다. 타입 선언 전466통과/사적 실패는 가산0·raw338/audit `abad60c2`/result `d6836268`·이전657/22·SQL62/lock/원본11/동결45 보존·자기 자격 사용 live 프로세스0·DB35 및 제품DB/Secret/source/key/예약/Credit/slot/정산 쓰기0다. 검토/커밋/main clean은 같은 root 기록을 따른다.
+
+**자격 stage 주의:** 실제 emptyDir medium은 미지정(디스크)이며 Memory가 아니다. 파일 제거·Pod 정리와 저장매체 잔존 원문 제거·회전은 다르다. 다음 자격 전달 전에 Memory 선언/현재 admitted spec 강제 검사를 우선 보완한다.
+
+**다음 P1-O3/R2-A:** 공급/ALL/독립 host bootstrap 반복이 아니라 기존 Unknown의 적격 복구 근거·현재 권한과 구분한 원래 **whole factory/primary/Create·anchor·Start/exit·재시작·live 관측 source/S1**, 독립 allocation/end/fence·전체 FD/VMA/위임·지원 inventory/지연 완료 → 같은 사용자 LWS **비영 중앙 정산/지원 다중노드 → 동일 설치P2 → 고정P3/RC·최종 안정 source 전수**다. Unknown·만료/404·새 source/project 우회·선택 확대0·**첫 배포판 미완료**다.
+
+사적 `/tmp/gp789-original.7WxO2OiX`의 `final2-related.xml`/`final2-related-terminal.json`과 `static-collect.stdout`의 정확한466 ID·전후 source SHA를 대조한다. `related`의 이전466은 준비 결과다. `creator-recovery2-result.json`은 기존 공식 creator 복구, `parent-recovery-result.json`은 최신 모듈의 실제 메모리 적재/공식 parent 정리 결과다. `final-post-readback.json`은825/46/기존28/sibling/제품6 Pod 보존, `own-objects-absent.json`은 API 부재만 증명한다. non-TTY 입력이 닫힌 실패를 원문에 보존했으며 단순 timeout 재시작·FD/PID 재채택은 하지 않았다. 공개 primitive 양성의 TEST와 실제 host S1/JobRemoved를 구분하고, 새 parent 분기 이력을 옛 설치 reader가 읽었다고 주장하지 않는다.
+
+## v0.788 이력 — bootstrap 장치 view·현재 class/SSAR·실제 설치 검증
 
 [계약·실패·보존·잔여](../../design/original-bootstrap-gpu-device-view.md)·[봉인 증거](../../evidence/original-bootstrap-gpu-device-view-2026-10-20.json). actual root `/tmp/gp788-official.MauGCE2i`와 최종 검토 root `/tmp/gp788-review.pnGbRlAY`를 분리한다. 최종 `final`은 source1912의 관련6파일 **211수집/실행/통과·신규55·경고2·실패/오류/skip0**, `static`은 lint/format/mypy(`--explicit-package-bases`)/collection/diff5exit0이다. collection/JUnit exact·전후SHA를 확인했다. 보강 전 `gpu-access-final`205통과는 최신에 가산0이다. 같은 출력에 재실행/덮어쓰기하지 않는다. **이번 전체 수집/실행0**·이전24344 수집은 최신 전수가 아니다.
 

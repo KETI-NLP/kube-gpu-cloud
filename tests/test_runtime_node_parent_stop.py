@@ -19,10 +19,16 @@ from gpu_platform_evidence import canonical
 from test_runtime_gpu_host_bootstrap import inputs, journal_args, plan
 
 
-@pytest.fixture(params=["metadata-only-v1", "rootful-cni-v1"])
+@pytest.fixture(
+    params=[
+        (profile, termination)
+        for profile in ("metadata-only-v1", "rootful-cni-v1")
+        for termination in ("original-exit0", "recorded-creator-stop")
+    ]
+)
 def ready(tmp_path, monkeypatch, request):
     value = inputs(tmp_path)
-    value["daemon"]["execution_profile"] = request.param
+    value["daemon"]["execution_profile"], termination = request.param
     j = S1InstallJournal(**journal_args(value))
     p = plan(j)
     group = kernel.CgroupIdentity(17, 19, 0, 0, 0o40755)
@@ -50,11 +56,26 @@ def ready(tmp_path, monkeypatch, request):
     for phase, answer in [
         ("HostDaemonIntent", None),
         ("HostDaemonKnown", dict(daemon=asdict(daemon))),
-        ("HostDaemonStopIntent", None),
-        ("HostDaemonExited", dict(exit_code=0)),
     ]:
         j.host_daemon_event(p.record(), request, phase, answer)
     actor = replace(p.controller, start_ticks=200, cgroup="/TEST/external")
+    if termination == "original-exit0":
+        for phase, answer in [
+            ("HostDaemonStopIntent", None),
+            ("HostDaemonExited", dict(exit_code=0)),
+        ]:
+            j.host_daemon_event(p.record(), request, phase, answer)
+    else:
+        job = "/org/freedesktop/systemd1/job/901"
+        for phase, answer in [
+            ("HostCreatorStopIntent", None),
+            ("HostCreatorStopJob", dict(job=job)),
+            (
+                "HostCreatorStopResult",
+                dict(id=901, job=job, unit=p.creator_unit, result="done"),
+            ),
+        ]:
+            j.host_creator_stop_event(p.record(), asdict(actor), phase, answer)
     manager = object.__new__(PrivateSystemdManager)
     manager.plan = GPUHostRecoveryPlan(p, actor)
     manager._boot = lambda: None
@@ -139,6 +160,7 @@ def ready(tmp_path, monkeypatch, request):
             events=events,
             actor=actor,
             value=value,
+            termination=termination,
         )
     finally:
         owner.close()
@@ -297,9 +319,15 @@ def test_metadata_cleanup_never_accepts_GPU_or_other_lifecycle(ready, bad):
             else "metadata-only-v1"
         )
     elif bad == "live":
-        host["daemon"]["exited"] = False
+        if s.termination == "original-exit0":
+            host["daemon"]["exited"] = False
+        else:
+            host["creator_stop"]["response"] = None
     elif bad == "nonzero":
-        host["daemon"]["exit_code"] = 1
+        if s.termination == "original-exit0":
+            host["daemon"]["exit_code"] = 1
+        else:
+            host["creator_stop"]["response"]["result"] = "failed"
     elif bad == "unknown":
         host["daemon"]["response"] = None
     else:
@@ -327,6 +355,68 @@ def test_CAS_16_cleanup_intent_writers_one_winner_retains_unknown(ready):
         results = list(pool.map(write, range(16)))
     assert results.count("IntentDurable") == 1 and results.count("UnknownRequestOutcome") == 15
     assert s.journal.host_status()["unknown_request_outcome"] and s.controls["dispatched"] == 0
+
+
+@pytest.mark.parametrize(
+    "bad",
+    [
+        "no-job",
+        "wrong-job",
+        "wrong-unit",
+        "wrong-id",
+        "wrong-plan",
+        "wrong-actor",
+        "failed",
+        "timeout",
+        "canceled",
+        "dependency",
+        "skipped",
+        "daemon-stop",
+        "daemon-exit",
+        "stop-origin",
+    ],
+)
+def test_recorded_creator_stop_is_exact_done_not_invented_daemon_exit(ready, bad):
+    s = ready
+    host = copy.deepcopy(s.journal.host_status()["operations"])
+    if "creator_stop" not in host:
+        host["creator_stop"] = dict(
+            plan=s.plan.record(),
+            operator=asdict(s.actor),
+            job="/org/freedesktop/systemd1/job/901",
+            response=dict(
+                id=901,
+                job="/org/freedesktop/systemd1/job/901",
+                unit=s.plan.creator_unit,
+                result="done",
+            ),
+        )
+        host["daemon"].update(stop_requested=False, exited=False, exit_code=None, stop_origin=None)
+    module.prerequisites(host, s.journal.header)
+    stopped = host["creator_stop"]
+    if bad == "no-job":
+        stopped["job"] = None
+    elif bad == "wrong-job":
+        stopped["job"] = "/org/freedesktop/systemd1/job/902"
+    elif bad == "wrong-unit":
+        stopped["response"]["unit"] = s.plan.parent_unit
+    elif bad == "wrong-id":
+        stopped["response"]["id"] = 902
+    elif bad == "wrong-plan":
+        stopped["plan"]["attempt_id"] = "00000000-0000-0000-0000-000000000002"
+    elif bad == "wrong-actor":
+        stopped["operator"]["uid"] = 1000
+    elif bad == "daemon-stop":
+        host["daemon"]["stop_requested"] = True
+    elif bad == "daemon-exit":
+        host["daemon"].update(exited=True, exit_code=0)
+    elif bad == "stop-origin":
+        host["daemon"]["stop_origin"] = dict(origin_pid=1, pidfd_inode=2)
+    else:
+        stopped["response"]["result"] = bad
+    with pytest.raises(ValueError):
+        module.prerequisites(host, s.journal.header)
+    assert s.controls["dispatched"] == 0
 
 
 @pytest.mark.parametrize("stage", sorted(runtime.STARTUP_STAGES))

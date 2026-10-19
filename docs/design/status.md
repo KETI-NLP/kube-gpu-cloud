@@ -1,4 +1,16 @@
-# v0.788 현재 — 공식 bootstrap 장치 view 보완·최신 AMD64 실제 설치/ALL 성공
+# v0.789 현재 — 실제 native13 host bootstrap Ready·creator/빈 parent 복구 완료
+
+[계약·실제/TEST·실패·다음](bootstrap-orphan-parent-recovery.md)·[봉인 증거](../evidence/bootstrap-orphan-parent-recovery-2026-10-20.json). WS1의 공식 layout29·원래 PID1 stream/native13·자기 parent/creator/containerd Known/Ready를 실제 확인했다. non-TTY 입력 상실 후 기존 S1의 정확한 creator StopUnit JobRemoved(done)로 복구했고, 완결 creator 결과+독립 효과 직전 empty 검사로 **빈 자기 bootstrap parent만** 정리하도록 보완했다. 기존 Exited0·CAS/멱등·불변 이력은 유지한다. GPU/root/member 이력·불완전 job·populated는 거절하며 daemon Exited0·물리/fence·정산을 만들지 않는다.
+
+실제 creator815350/parent815476 done·stage 자격 먼저 제거·자기 Pod1/정책1 UID 정리·빈 underlay1/설치/S1 보존이다. 수정 모듈은 새 복구 프로세스 메모리에만 적재했다. payload825/regular46·기존28prefix/sibling·제품6 Pod UID/image/Ready/restart 전후 동일·**image718/rollout0·최신 전체 설치/whole factory/live 관측 source/S1·사용자 GPU/비영 정산은 미완료**다. 현재 API의 ExecutionUnknown6·만료 Ready scope5는 강제 변경하지 않았다.
+
+최종 source1912 **관련8파일466수집/실행/통과·경고2·실패/오류/skip0**, 정적5exit0·**이번 전체 수집/실행0**이다. 타입 선언 전466통과/사적 실패는 가산0·raw338/audit `abad60c2`/result `d6836268`·이전657/22·SQL62/lock/원본11/동결45 보존·자기 자격 사용 live 프로세스0·DB35 및 제품DB/Secret/source/key/예약/Credit/slot/정산 쓰기0다. 검토/커밋/main clean은 같은 root 기록을 따른다.
+
+**자격 stage 주의:** 실제 emptyDir medium은 미지정(디스크)이며 Memory가 아니다. 파일 제거·Pod 정리와 저장매체 잔존 원문 제거·회전은 다르다. 다음 자격 전달 전에 Memory 선언/현재 admitted spec 강제 검사를 우선 보완한다.
+
+**다음 P1-O3/R2-A:** 공급/ALL/독립 host bootstrap 반복이 아니라 기존 Unknown의 적격 복구 근거·현재 권한과 구분한 원래 **whole factory/primary/Create·anchor·Start/exit·재시작·live 관측 source/S1**, 독립 allocation/end/fence·전체 FD/VMA/위임·지원 inventory/지연 완료 → 같은 사용자 LWS **비영 중앙 정산/지원 다중노드 → 동일 설치P2 → 고정P3/RC·최종 안정 source 전수**다. Unknown·만료/404·새 source/project 우회·선택 확대0·**첫 배포판 미완료**다.
+
+# v0.788 이력 — 공식 bootstrap 장치 view 보완·최신 AMD64 실제 설치/ALL 성공
 
 [계약·실제 영향·실패·다음](original-bootstrap-gpu-device-view.md)·[봉인 증거](../evidence/original-bootstrap-gpu-device-view-2026-10-20.json). WS1의 CPU installer는 장치4 open EPERM/NVML init999, 같은 설치의 기존 helper는 ALL3 성공이었다. **기존 capability·mount를 유지한 지정 GPU UUID/nvidia RuntimeClass holder도 같은 ALL3에 성공**해 설치/라이브러리 문제와 bootstrap 장치 view 문제를 구분했다. 공개 operator 계획과 원래 transport의 현재 class UID/handler·SSAR 전후 재검사를 연결했다. 단일 UUID만 허용·all/index/추가 cap/GPU resource request 거절·새 source/회계기0·기존 native/current/S1·중앙 회계 유지다.
 

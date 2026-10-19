@@ -1,0 +1,83 @@
+{
+  "development_version": "v0.789",
+  "schema": 62,
+  "base_commit": "2812c167a0451eb0bc3fc0add1a02ab64476ac30",
+  "source_files": 1912,
+  "implementation": {
+    "module": "packages/agent/src/gpu_platform_agent/runtime_node_parent_stop.py",
+    "sha256": "521db838c65b3f46df058546e772fefa9eae70c5624812281108f4554c8d8da5",
+    "existing_S1_creator_done_and_independent_empty_parent": true,
+    "old_Exited0_path_preserved": true,
+    "new_accountant_source_table_journal": 0,
+    "daemon_exit_or_GPU_return_fabricated": false
+  },
+  "actual": {
+    "node": "workstation1",
+    "driver": "610.43.02",
+    "native13_original_PID1_host_bootstrap_ready": true,
+    "FIRST_layout_directories": 29,
+    "attempt_id": "6fb07e0b-b84a-4c4b-9528-10ff1a49c564",
+    "creator_stop_done_job": 815350,
+    "parent_stop_done_job": 815476,
+    "daemon_stop_requested": false,
+    "daemon_exited": false,
+    "daemon_exit_code": null,
+    "stage_CA_token_removed_before_parent_cleanup": true,
+    "stage_emptyDir_medium": "unspecified-disk-not-Memory",
+    "storage_secure_erasure_or_credential_rotation_proven": false,
+    "Memory_stage_contract_required_before_next_credential_transfer": true,
+    "current_module_loaded_in_memory_only": true,
+    "installed_payload_hash_preserved": 825,
+    "regular_files_hash_preserved": 46,
+    "old_prefixes_preserved": 28,
+    "old_sibling_pins_preserved": true,
+    "product_Pods_UID_image_ready_restart_equal": 6,
+    "known_UID_Pod_policy_cleaned": [
+      1,
+      1
+    ],
+    "empty_underlay_retained": 1,
+    "product_image": "v0.718",
+    "product_rollout": 0,
+    "full_current_source_installation_accepted": false,
+    "whole_factory_primary_user_Create_Start": false,
+    "live_observation_source_S1_accepted": false,
+    "GPU_physical_settlement_authority": false,
+    "API_read": {
+      "deployment_state": "ExecutionUnknown",
+      "deployment_revision": 6,
+      "scope_state": "Ready",
+      "scope_revision": 5,
+      "scope_expired": true
+    },
+    "product_DB_Secret_source_key_reservation_Unknown_Credit_slot_settlement_writes": 0,
+    "DB35_IO": 0
+  },
+  "tests": {
+    "files": 8,
+    "collected": 466,
+    "executed": 466,
+    "passed": 466,
+    "failed": 0,
+    "errors": 0,
+    "skipped": 0,
+    "warnings": 2,
+    "static_exit0": 5,
+    "pre_annotation466_added": 0,
+    "whole_collected": 0,
+    "whole_executed": 0
+  },
+  "preservation": {
+    "old_raw": 657,
+    "old_final_raw": 22,
+    "SQL": 62,
+    "uv_lock": true,
+    "original_documents": 11,
+    "frozen_material": 45
+  },
+  "private_root": "/tmp/gp789-original.7WxO2OiX",
+  "private_raw_references": 338,
+  "audit_script_sha256": "abad60c20160b5569f7cde748a51c4524fc3d6fc83ac56e43297acd728fa39e9",
+  "audit_result_sha256": "d68362689649ca73c9dc3b0b2a87b868423f9c2a450adb6ccc2d6cbf9fed892a",
+  "first_release_complete": false
+}

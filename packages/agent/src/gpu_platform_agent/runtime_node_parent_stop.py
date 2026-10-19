@@ -1,7 +1,9 @@
 """Empty stopped bootstrap parent cleanup, never GPU return/fence.
 
-Existing S1 CAS/hash chain and exact recorded PID1 stream/job custody. No
-creator absence inference, adopted owner, live GPU graph or arbitrary unit.
+Existing S1 CAS/hash chain and exact recorded PID1 stream/job custody. Either
+original daemon Exited0 or a recorded creator StopUnit JobRemoved(done), never
+creator absence, permits the independent effect-time EMPTY parent check. No
+adopted owner, live GPU graph, inferred daemon exit or arbitrary unit.
 """
 
 import json
@@ -32,17 +34,38 @@ def prerequisites(host, header):
     check("host_bootstrap" in header)
     # The daemon launch envelope is not evidence that a member ran. Both
     # concrete profiles can stop before any sandbox/GPU execution. Keep the
-    # exact host operation set, original Known/Exited0 request and effect-time
-    # empty parent checks; never use this path for a member/creator/root drain.
+    # exact host operation set, original Known request and effect-time empty
+    # parent checks; never use this path for a member/creator/root drain.
     check(
         header["host_bootstrap"]["daemon"]["execution_profile"]
         in {"metadata-only-v1", "rootful-cni-v1"}
     )
-    check(set(host) in ({"parent", "creator", "daemon"}, {"parent", "creator", "daemon", KEY}))
+    base = {"parent", "creator", "daemon"}
+    check(set(host) - {KEY} in (base, base | {"creator_stop"}))
     check(all(host[k]["response"] is not None for k in ("parent", "creator", "daemon")))
     daemon = host["daemon"]
     check(daemon["request"] == header["host_bootstrap"]["daemon"])
-    check(daemon["stop_requested"] and daemon["exited"] and daemon["exit_code"] == 0)
+    if "creator_stop" not in host:
+        check(daemon["stop_requested"] and daemon["exited"] and daemon["exit_code"] == 0)
+        return
+    # Whole installer loss cannot write its original Popen exit receipt. The
+    # existing recovery event is a distinct fact, NOT a fabricated daemon exit.
+    # Reject uncertain daemon stop attempts and any member/root history above.
+    check(
+        daemon["stop_requested"] is False
+        and daemon["exited"] is False
+        and daemon["exit_code"] is None
+        and daemon["stop_origin"] is None
+    )
+    stopped = host["creator_stop"]
+    shape(stopped, "plan operator job response")
+    check(stopped["plan"] == host["creator"]["plan"])
+    original = from_record(stopped["plan"])
+    GPUHostRecoveryPlan(original, identity(stopped["operator"]))
+    result = stopped["response"]
+    check(type(result) is dict)
+    job_value(original.creator_unit, result)
+    check(result["job"] == stopped["job"] and result["result"] == "done")
 
 
 def event(value, host, header):
@@ -72,6 +95,7 @@ def event(value, host, header):
 
 
 class OriginalNodeParentStop(OriginalGPUHostStop):
+    group: CgroupHandle | None
     state_key = KEY
     stop_role = "parent"
     phase_prefix = "NodeParentStop"
