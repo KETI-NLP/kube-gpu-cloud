@@ -1,6 +1,12 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
-## v0.758 현재 — 승인 범위 내 연속 이력 수용·기존 전달 경로의 크기 경계 명시
+## v0.759 현재 — 기존 S1/전달/복구 재사용·큰 원문의 크기 경계 해소
+
+[S1 원문과 분할 전달](rm-history-s1-chunks.md)·[봉인 증거](../evidence/rm-history-s1-chunks-2026-10-19.json). 같은 original S1에서 source/attempt/cgroup labels를 유도하고 큰 Raw를 온전히 먼저 commit한다. 기존32768byte envelope를 키우지 않고8KiB조각→전체 원래 서명 검증으로 같은 outbox/API/archive/headACK·원래 key 없는 recovery를 재사용했다. 새 table/journal/회계기·임의 source 회전·Unknown/oldGap 변경0이다. partial ACK는 transport이며 key/history/physical authority를 올리지 않는다.
+
+관련531통과·신규37·전체22734수집만이다. 기존 두 mode의 byte/signature 비교·과거 actual raw의 로컬 재생과 새 actual source 수용은 구별한다. 기준1751/22448전수의8구간 actual terminal/전체통과·감사 뒤에만 대기 v758까지 main을 통합했다. 최신1762 전수 성공이 아니며 실제 새 actor/S1·GSP causal/전체580 적격성·독립 end/fence→같은 사용자GPU/LWS·비영중앙정산/다중노드→동일설치P2→고정P3/RC·최종 고정소스 전수가 남는다. 같은 ALL3/OS/재승인 반복·진단 승격/선택기능0·첫 배포판 미완료다.
+
+## v0.758 이력 — 승인 범위 내 연속 이력 수용·기존 전달 경로의 크기 경계 명시
 
 [연속 native 이력/재사용 세대](rm-native-dispatch-history.md)·[봉인 검증](../evidence/rm-native-dispatch-history-2026-10-19.json). 같은 dedicated 개발 Spark/helper/권한에서 영향 차이를1hook 유지·map64KiB 추가·관측FD5→7/nativeFD3으로 구체화해 반복 승인 없이 진행했다. 여러 자기 root/object의15개 kernel 결과·재사용 세대를 실제 검증했고 정리/FD복원을 확인했다. 기존 collector 소유권/현재성/단회 arm/정리를 재사용하고 새 회계기나 강제 해제는 만들지 않았다.
 

@@ -1,4 +1,14 @@
-# v0.758 현재 — 실제 연속 native 이력·재사용 세대 구분·관련904통과
+# v0.759 현재 — 같은 S1의 큰 Raw·분할 전달/복구 구현·관련531통과
+
+[구현/계약/다음](rm-history-s1-chunks.md)·[봉인 증거](../evidence/rm-history-s1-chunks-2026-10-19.json). 같은 원래 S1에서 source/revision/attempt/cgroup을 유도하고 native 이력 frame80+65536byte를 단회 Read intent→Raw commit으로 보존한다. 전송만8KiB조각/최대24개로 나눠 같은 outbox/API/archive/headACK를 재사용한다. 중앙은 전체 재조립·원래 native 서명/FSM 검증 전에는 Raw/End를 인정하지 않으며 부분 ACK는 transport뿐이다. 기존32768byte 한도·6-step old mode wire·현재 권한/CAS/불변 원문·Unknown/중앙회계는 유지하고 새 table/journal/회계기는 없다.
+
+**관련17파일531수집/실행/통과·신규37·실패/오류/skip0·warning3**, source1762의 **710파일22734수집만·최신 전수 실행0**이다. 새 `/tmp` PostgreSQL/API/SQLite/서명/archive는 실제이고 kernel/권한은 TEST다. 같은 S1→API·intent/Raw/조각 commit 응답 유실·owner loss/원래 key 없는 재복구·순서 역전/경쟁중복/불변 ACK·철회·서명자 없는 outbox 재시작·비영 Credit hold/원장 불변을 검증했다. 정적7+관련2명령exit0·audit9afe58/result442066/raw45·초기fixture2실패/타입1진단·중간168/이전904 가산0이다. 기존1752/SQL001..062/uv.lock·동결45/원본11 유지다.
+
+과거 actual15dispatch frame의 **로컬 TEST wire 재생**은 record132613byte→17조각/22batch·최대 envelope17956byte/원문 일치다. 새 live source/S1/actor/physical 수용으로 재명명하지 않으며 이번 cluster/host/OS/권한/DB35/Unknown/정산 변경0·authority false다. 원래 **cd649fd/source1751 전수22448건 전부 통과**를 8구간 실제 terminal·nodeid/JUnit/소스/hash로 감사했다(audit95547b). Go 일반/race는 각각 같은 고유664통과다. 그 뒤만 대기 중 v758까지 main을 통합했으며 **최신1762 전수 성공이 아니다.**
+
+다음 **P1-O3/R2**: 기존 original actor의 고정 history port·단회 arm/seal/raw-before-decode/정리 인계를 같은 prospective S1에 실제 연결하고 GSP allocation/Free/queue와 causal 세대를 결속한다. 공식 actor/CLI의 새 live mode·전체580/DUP/SHARE/legacy/XFER/지연·독립 allocation/end/fence/FD-VMA는 미수용이다. 이어 같은 사용자GPU/LWS·기존 중앙 **비영** 정산/다중노드→동일 설치P2→고정P3/RC·최종 안정소스 전수로 닫는다. ALL gate 삭제/부분 fallback·oldGap/Unknown 소급·새source 우회·같은 승인/OS 반복/선택기능0·첫 배포판 미완료다.
+
+# v0.758 이력 — 실제 연속 native 이력·재사용 세대 구분·관련904통과
 
 [구현/실제/다음](rm-native-dispatch-history.md)·[봉인 기록](../evidence/rm-native-dispatch-history-2026-10-19.json). 같은 공개 wrapper1hook에 덮어쓰기 없는1024×64byte 이력과 단방향 seal을 구현했다. unknown 명령/ABI도 순번으로 보존·hole/포화/현재성/종료 경쟁은 Gap, token은 capture epoch+원래 sequence다. 기존1755생산/시험은 불변이며 새 source/key/원장/회계기0이다.
 

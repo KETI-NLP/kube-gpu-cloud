@@ -259,7 +259,7 @@ class Observations:
                 nxt = self._retained_body(sid, head + 1)
                 if nxt is None:
                     break
-            if nxt["schema"] == gsp_observation.SCHEMA:
+            if nxt["schema"] in {gsp_observation.SCHEMA, gsp_observation.CHUNK_SCHEMA}:
                 prefix = [
                     b if position == seq else self._retained_body(sid, position)
                     for position in range(1, head + 2)

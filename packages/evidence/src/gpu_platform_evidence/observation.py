@@ -79,7 +79,10 @@ def registration(value):
 
 
 def batch(value, registered):
-    if type(value) is dict and value.get("schema") == "gsp-diagnostic-projection-v1":
+    if type(value) is dict and value.get("schema") in {
+        "gsp-diagnostic-projection-v1",
+        "gsp-diagnostic-chunks-v1",
+    }:
         from gpu_platform_evidence import gsp_observation
 
         check(len(canonical(value)) <= MAX_BYTES)

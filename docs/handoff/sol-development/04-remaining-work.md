@@ -1,6 +1,14 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
-## v0.758 현재 — bounded native 이력 실제 수용·원래 S1/chunk 연결 잔여
+## v0.759 현재 — S1 원문/제한 chunk·로컬 중앙 연결/복구 완료·actual actor 잔여
+
+[구현/계약/다음](../../design/rm-history-s1-chunks.md)·[봉인 기록](../../evidence/rm-history-s1-chunks-2026-10-19.json). 기존 원래 S1의 source/attempt/cgroup 유도·Read intent/Raw 선 commit과 같은 outbox/API/archive/headACK로 큰 native 이력을 전달한다. 기존32768byte 한도·원래 native 서명/bytes를 유지하는8KiB분할·재조립 뒤만 Raw/FSM 검증·부분 ACK false 권위다. 새 source/key/table/journal/회계기를 만들거나 Unknown/oldGap을 해제하지 않는다.
+
+관련17파일 **531수집/실행/통과·신규37·실패/오류/skip0**, 최신1762의 **710파일22734수집만**이다. 같은 S1→실제 로컬API·새 `/tmp` DB/SQLite/서명/원래 key 없는 복구·조각/HTTP 응답 유실·순서/중복/철회/archive·기존 비영 hold/원장 불변을 검증했다. kernel/권한은 TEST다. 과거 실제65616byte의 로컬17조각/22batch 재생은 새 actual source/S1가 아니다. SQL001..062/uv.lock/동결45/원본11/기존1752 유지·정적7+관련2exit0·초기 오류/중간 통과 가산0이다. 기존1751/22448전수는8구간 actual terminal·전부통과/감사95547b 뒤 v758까지 main 통합했으며 최신1762 전수로 가산0이다.
+
+다음 **P1-O3/R2**: 같은 original actor의 고정 history port·단회 arm/seal/raw-before-decode·정리 인계와 prospective S1의 실제 결속, GSP allocation/Free/queue의 causal 세대·명시적580 전체 범위/DUP/SHARE/legacy/XFER/위임/지연·독립 allocation/end/fence/FD-VMA다. 새 live mode/전체 inventory/physical/사용자LWS·정산은 아직 미수용이다. 같은 사용자GPU/LWS·중앙 **비영** 정산/다중노드→같은 설치P2→고정P3/RC·최종 안정소스 전수로 종료한다. 기존 ALL gate/Unknown/DB35/현재 권한/CAS 경계 유지·동일 승인/OS/설치 재시험·선택기능0·첫 배포판 미완료다.
+
+## v0.758 이력 — bounded native 이력 실제 수용·원래 S1/chunk 연결 잔여
 
 [구현/실제/다음 계약](../../design/rm-native-dispatch-history.md)·[봉인 기록](../../evidence/rm-native-dispatch-history-2026-10-19.json). 덮어쓰기 없는1024×64byte·명령/ABI opaque 보존·CAS publication/단방향 seal·inflight/순서/포화/유실·로컬 epoch+sequence 세대를 구현했다. 기존source1755 불변/현재1758·새 source/key/회계기0이며 원래 source/S1·전체 GPU·physical·정산 권위는 없다.
 

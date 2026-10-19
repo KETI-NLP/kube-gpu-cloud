@@ -14,6 +14,7 @@ from gpu_platform_evidence.boundary_events import verify_signed
 from gpu_platform_evidence.node_observation import require, sha, shape, uuid
 
 SCHEMA = "gsp-diagnostic-projection-v1"
+CHUNK_SCHEMA = "gsp-diagnostic-chunks-v1"
 KIND = "NativeDiagnostic"
 FALSE = "native_key_attested native_history_complete physical_authority"
 
@@ -58,7 +59,7 @@ def record(projection, registered):
         sha(value.get("begin_sha256"))
         if kind == "GSPDiagnosticReady":
             shape(value, gsp.BASE + " begin_sha256 links")
-            gsp.links(value["links"])
+            gsp.links(value["links"], mode=value["mode"])
             require(not gsp.missed(value["links"]))
         elif kind == "GSPDiagnosticRead":
             shape(value, gsp.BASE + " begin_sha256")
@@ -70,7 +71,7 @@ def record(projection, registered):
             require(type(value["resources_closed"]) is bool)
             require(value["links"] == [] or type(value["links"]) is list)
             if value["links"]:
-                gsp.links(value["links"])
+                gsp.links(value["links"], mode=value["mode"])
         else:
             shape(value, gsp.BASE + " begin_sha256 resources_closed")
             require(type(value["resources_closed"]) is bool)
@@ -78,6 +79,10 @@ def record(projection, registered):
 
 
 def batch(value, registered):
+    if type(value) is dict and value.get("schema") == CHUNK_SCHEMA:
+        from gpu_platform_evidence import gsp_observation_chunks
+
+        return gsp_observation_chunks.batch(value, registered)
     # Observation.signed/verify supplies registration and outer byte bounds.
     shape(
         value,
@@ -110,6 +115,15 @@ def prefix(rows, registered):
     Non-GSP S1 records can interleave: their omitted history is not certified.
     Consecutive native positions still MUST retain their exact original chain.
     """
+    if (
+        type(rows) is list
+        and rows
+        and type(rows[0]) is dict
+        and rows[0].get("schema") == CHUNK_SCHEMA
+    ):
+        from gpu_platform_evidence import gsp_observation_chunks
+
+        return gsp_observation_chunks.prefix(rows, registered)
     require(type(rows) is list and 1 <= len(rows) <= 6)
     states, previous, head, identity = {}, None, "0" * 64, None
     for seq, row in enumerate(rows, 1):

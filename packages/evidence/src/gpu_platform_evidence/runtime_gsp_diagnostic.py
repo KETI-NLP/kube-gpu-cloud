@@ -22,6 +22,7 @@ KINDS = frozenset(
     }
 )
 MODES = {"allocation-request": (112, 112), "free-copies": (96, 96)}
+HISTORY_MODE = "rm-dispatch-history"
 FALSE = "accounting_eligible release_verified execution_enabled physical_authority original_source_authenticated generation_established all_target_GPU_resources_proven"
 BASE = "profile mode capture_epoch " + FALSE
 
@@ -30,9 +31,15 @@ def record_id(binding, kind, value):
     return digest({"scope": binding, "kind": kind, "payload": digest(value)})
 
 
-def links(rows, prior=None):
-    require(type(rows) is list and len(rows) == 2)
-    require([r.get("kind") if type(r) is dict else None for r in rows] == ["return", "entry"])
+def frame_sizes(mode):
+    require(type(mode) is str and (mode in MODES or mode == HISTORY_MODE))
+    return (80, 65536) if mode == HISTORY_MODE else MODES[mode]
+
+
+def links(rows, prior=None, *, mode=None):
+    kinds = ["completion"] if mode == HISTORY_MODE else ["return", "entry"]
+    require(type(rows) is list and len(rows) == len(kinds))
+    require([r.get("kind") if type(r) is dict else None for r in rows] == kinds)
     for index, row in enumerate(rows):
         shape(row, "kind link_id program_id program_tag kernel_probe_missed BPF_recursion_missed")
         for name in ("link_id", "program_id"):
@@ -47,7 +54,7 @@ def links(rows, prior=None):
                 {k: v for k, v in row.items() if not k.endswith("missed")}
                 == {k: v for k, v in prior[index].items() if not k.endswith("missed")}
             )
-    require(len({r["link_id"] for r in rows}) == len({r["program_id"] for r in rows}) == 2)
+    require(len({r["link_id"] for r in rows}) == len({r["program_id"] for r in rows}) == len(kinds))
 
 
 def missed(rows):
@@ -55,7 +62,11 @@ def missed(rows):
 
 
 def capture_status(mode, value):
-    require(type(mode) is str and mode in MODES)
+    frame_sizes(mode)
+    if mode == HISTORY_MODE:
+        shape(value, "scope_matches stable sealed")
+        require(all(type(v) is bool for v in value.values()))
+        return
     shape(
         value,
         "scope_matches armed phase depth errors pending_fields_clear last_copy_matches worker_ids",
@@ -80,6 +91,10 @@ def capture_status(mode, value):
 
 def complete_copy_metadata(mode, value):
     capture_status(mode, value)
+    if mode == HISTORY_MODE:
+        # Copy metadata only. Do NOT parse kernel bytes before durable Raw or
+        # mistake stable/sealed for full RM coverage, native or physical end.
+        return all(value.values())
     return (
         all(
             value[n] is True
@@ -92,7 +107,8 @@ def complete_copy_metadata(mode, value):
 
 
 def base(value):
-    require(type(value) is dict and type(value.get("mode")) is str and value["mode"] in MODES)
+    require(type(value) is dict)
+    frame_sizes(value.get("mode"))
     require(value.get("profile") == PROFILE)
     uuid(value.get("capture_epoch"))
     require(all(value.get(k) is False for k in FALSE.split()))
@@ -102,12 +118,12 @@ def raw_value(value, prior=None):
     base(value)
     mode = value["mode"]
     shape(value, BASE + " begin_sha256 links frames raw_sha256 current_after_read status")
-    links(value["links"], prior)
+    links(value["links"], prior, mode=mode)
     require(type(value["current_after_read"]) is bool)
     capture_status(mode, value["status"])
     frames = value["frames"]
-    require(type(frames) is list and len(frames) == len(MODES[mode]))
-    for frame, size in zip(frames, MODES[mode], strict=True):
+    require(type(frames) is list and len(frames) == len(frame_sizes(mode)))
+    for frame, size in zip(frames, frame_sizes(mode), strict=True):
         require(type(frame) is str and len(frame) == size * 2)
         require(all(c in "0123456789abcdef" for c in frame))
     sha(value["raw_sha256"])
@@ -165,7 +181,7 @@ def continuation(kind, value, states):
     if kind == "GSPDiagnosticReady":
         shape(value, BASE + " begin_sha256 links")
         require("ready" not in entry)
-        links(value["links"])
+        links(value["links"], mode=mode)
         require(not missed(value["links"]))
         for old in states.values():
             if "ready" in old:
@@ -190,7 +206,7 @@ def continuation(kind, value, states):
         require(value["reason"] in {"Planned", "ScopeLost", "ReadFailed", "OwnerLost", "Gap"})
         require(type(value["resources_closed"]) is bool)
         if "ready" in entry:
-            links(value["links"], entry.get("raw", entry["ready"])["links"])
+            links(value["links"], entry.get("raw", entry["ready"])["links"], mode=mode)
         else:
             require(value["links"] == [])
         if value["reason"] == "Planned":

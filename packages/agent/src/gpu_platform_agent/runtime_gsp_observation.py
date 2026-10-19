@@ -79,30 +79,37 @@ def projection_rows(bundle, pod_uid, registered):
             continue
         sid = record["body"]["payload"]["capture_epoch"]
         rows = sessions.setdefault(sid, [])
-        body = dict(
-            schema=gsp_observation.SCHEMA,
-            session_id=sid,
-            sequence=len(rows) + 1,
-            previous_hash=digest(rows[-1]) if rows else "0" * 64,
-            kind=gsp_observation.KIND,
-            rpc_stream=None,
-            projection=[
-                dict(
-                    pod_uid=pod_uid,
-                    scope=bundle["scope"],
-                    journal_key=bundle["journal_key"],
-                    record=record,
-                    **{name: False for name in gsp_observation.FALSE.split()},
-                )
-            ],
-            origin="signed-native-journal",
-            wire_preserved=False,
-            accounting_eligible=False,
-            release_verified=False,
-            execution_enabled=False,
+        projection = dict(
+            pod_uid=pod_uid,
+            scope=bundle["scope"],
+            journal_key=bundle["journal_key"],
+            record=record,
+            **{name: False for name in gsp_observation.FALSE.split()},
         )
-        rows.append(body)
-        gsp_observation.prefix(rows, registered)
+        history = record["body"]["payload"]["mode"] == gsp.HISTORY_MODE
+        if history:
+            from gpu_platform_evidence.gsp_observation_chunks import pieces
+
+            parts = pieces(projection, registered)
+        else:
+            parts = [projection]
+        for part in parts:
+            body = dict(
+                schema=gsp_observation.CHUNK_SCHEMA if history else gsp_observation.SCHEMA,
+                session_id=sid,
+                sequence=len(rows) + 1,
+                previous_hash=digest(rows[-1]) if rows else "0" * 64,
+                kind=gsp_observation.KIND,
+                rpc_stream=None,
+                projection=[part],
+                origin="signed-native-journal",
+                wire_preserved=False,
+                accounting_eligible=False,
+                release_verified=False,
+                execution_enabled=False,
+            )
+            rows.append(body)
+            gsp_observation.prefix(rows, registered)
     return json.loads(canonical(sessions))
 
 

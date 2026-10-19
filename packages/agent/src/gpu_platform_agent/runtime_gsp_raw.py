@@ -86,7 +86,7 @@ class OriginalGSPRawJournal:
         check(self.journal.state().get("gpu_allocation_open") is not None)
 
     def _entry(self, mode):
-        check(type(mode) is str and mode in contract.MODES)
+        contract.frame_sizes(mode)
         return self.journal.state().get("gsp_diagnostics", {}).get(mode)
 
     def _cas(self, expected_head):
@@ -180,14 +180,14 @@ class OriginalGSPRawJournal:
                 status = json.loads(canonical(projection["status"]))
                 links = json.loads(canonical(links))
                 contract.capture_status(mode, status)
-                check(type(frames) is tuple and len(frames) == len(contract.MODES[mode]))
+                check(type(frames) is tuple and len(frames) == len(contract.frame_sizes(mode)))
                 check(
                     all(
                         type(f) is bytes and len(f) == size
-                        for f, size in zip(frames, contract.MODES[mode], strict=True)
+                        for f, size in zip(frames, contract.frame_sizes(mode), strict=True)
                     )
                 )
-                contract.links(links, entry["ready"]["links"])
+                contract.links(links, entry["ready"]["links"], mode=mode)
             except Exception:
                 self._append(
                     "GSPDiagnosticEnd",
@@ -334,5 +334,39 @@ class OriginalGSPRawJournal:
                 send_function=send_function,
             )
             check(asdict(scope)["group_id"] == opened["cgroup"]["inode"])
+            self._current()
+            return scope
+
+    @closed
+    def dispatch_scope(self):
+        """Prospective labels from SAME original S1/current, never supplied JSON.
+
+        These labels bind a future native capture to its owner/execution. They
+        are not key attestation, whole inventory or permission to recover a
+        previous capture after owner loss.
+        """
+        from gpu_platform_agent.rm_dispatch_completion import Scope as DispatchScope
+
+        check(os.getpid() == self.pid)
+        with self.owner.metadata, self.authority.lease(self.target, "state"):
+            self._current()
+            entry = self._entry(contract.HISTORY_MODE)
+            check(entry is not None and "end" not in entry)
+            state = self.journal.state()
+            opened = state["gpu_allocation_open"]
+            registered = opened["registered"]["registration"]
+            capture = state["gpu_driver_capture_ready"]["capture"]
+            epoch = entry["begin"]["capture_epoch"]
+            scope = DispatchScope(
+                **{n: self.journal.binding[n] for n in ("cluster_uid", "node_uid", "boot_id")},
+                source_uid=registered["source_id"],
+                source_revision=registered["revision"],
+                execution_uid=opened["snapshot"]["allocation"]["attempt_id"],
+                capture_epoch=epoch,
+                epoch=(UUID(epoch).int & (2**64 - 1)) or 1,
+                group_id=capture["cgroup"]["inode"],
+                level=capture["ancestor_level"],
+            )
+            check(scope.group_id == opened["cgroup"]["inode"])
             self._current()
             return scope
