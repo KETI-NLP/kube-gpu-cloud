@@ -3,7 +3,7 @@
 import json
 from uuid import uuid4
 
-from gpu_platform_evidence import canonical, digest, gsp_observation
+from gpu_platform_evidence import canonical, digest, gsp_observation, native_process_observation
 from gpu_platform_evidence.observation import verify
 from psycopg.types.json import Jsonb
 
@@ -259,13 +259,22 @@ class Observations:
                 nxt = self._retained_body(sid, head + 1)
                 if nxt is None:
                     break
-            if nxt["schema"] in {gsp_observation.SCHEMA, gsp_observation.CHUNK_SCHEMA}:
+            if nxt["schema"] in {
+                gsp_observation.SCHEMA,
+                gsp_observation.CHUNK_SCHEMA,
+                native_process_observation.SCHEMA,
+            }:
                 prefix = [
                     b if position == seq else self._retained_body(sid, position)
                     for position in range(1, head + 2)
                 ]
                 try:
-                    entry = gsp_observation.prefix(prefix, source["body"])
+                    contract = (
+                        native_process_observation
+                        if nxt["schema"] == native_process_observation.SCHEMA
+                        else gsp_observation
+                    )
+                    entry = contract.prefix(prefix, source["body"])
                 except (ValueError, TypeError, KeyError):
                     conflict = True
                     break
@@ -275,7 +284,11 @@ class Observations:
                 head += 1
                 head_hash = digest(nxt)
                 # Local diagnostic closure is NOT a physical end or NRI Gap.
-                phase = "Closed" if "cleanup" in entry else "Observing"
+                # The signed reference package completes its TRANSPORT only; neither
+                # the process/capture nor any allocation is declared ended.
+                phase = (
+                    "Closed" if "cleanup" in entry or "process_provenance" in entry else "Observing"
+                )
                 continue
             allowed = nxt["kind"] == "Gap" or (
                 nxt["kind"] == "Configure"

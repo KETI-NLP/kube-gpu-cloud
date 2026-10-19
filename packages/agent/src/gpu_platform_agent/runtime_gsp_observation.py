@@ -10,7 +10,13 @@ import os
 import stat
 from dataclasses import asdict
 
-from gpu_platform_evidence import canonical, digest, gsp_observation, runtime_dispatch
+from gpu_platform_evidence import (
+    canonical,
+    digest,
+    gsp_observation,
+    native_process_observation,
+    runtime_dispatch,
+)
 from gpu_platform_evidence import gsp_relay_binding as relay
 from gpu_platform_evidence import runtime_gsp_diagnostic as gsp
 from gpu_platform_evidence.node_observation import public_key
@@ -110,7 +116,15 @@ def projection_rows(bundle, pod_uid, registered):
             )
             rows.append(body)
             gsp_observation.prefix(rows, registered)
-    return json.loads(canonical(sessions))
+    # Same full original replay, policy and immutable-copy path in live owner
+    # AND keyless native recovery. Do not retrofit an unbound old source.
+    provenance = (
+        native_process_observation.rows(bundle, pod_uid, registered)
+        if any(r["body"]["kind"] == "GPUDriverProcess" for r in bundle["records"])
+        else {}
+    )
+    check(not sessions.keys() & provenance.keys())
+    return json.loads(canonical(sessions | provenance))
 
 
 class OriginalGSPObservationPublisher:

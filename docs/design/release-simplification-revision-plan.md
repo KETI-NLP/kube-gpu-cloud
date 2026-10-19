@@ -1,6 +1,14 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
-## v0.779 현재 — 원래 사용자/관측 창을 같은 journal로 연결
+## v0.780 현재 — 같은 source·내구 전달/복구 재사용, 실제 FD/VMA·물리 경계 보존
+
+[계약·범위·다음](native-process-provenance-delivery.md)·[봉인 증거](../evidence/native-process-provenance-delivery-2026-10-20.json). 사전 서명 source 정책·원래 사용자/관측 참조를 기존 observation outbox/API/archive/headACK·유실 재전송·keyless 복구로 전달했다. 새 source/key/표/journal/회계기·hook/host 권한은 없으며 기존 중앙 회계/현재 권한/불변 이력을 재사용한다. 새 결속이 없는 독립 옛 진단에는 전체 S1 조건을 추가하지 않는다.
+
+고정 source1873 **관련20파일496수집/실행/통과·신규35·실패/오류/skip0·경고17**·8×62·정적6/wheel328/79/343/4exit0·CPU wire/40기본프로그램 동일·옛 Raw164/원문120/준비137·auditaf629047/resulta91a789a를 대조했다. 최초407call통과/89실패/teardown1오류는 helper 계약과 runner 종료 순서 보정 뒤 같은496을 전부 재실행했고 이전 통과는 합산0이다. 전체23988수집만/최신 전수0·실제 클러스터/제품DB/DB35·host 변경0·Unknown/oldGap/Credit/slot 보존이다.
+
+로컬 TLS/API/새 `/tmp` PG/archive·서명/복구의 수용이며 actual pilot/live source·전체 native history·physical/fence·GPU 비영 정산/다중노드는 미완료다. **다음 P1-O3/R2-A:** 실제 사용자 thread/FD/VMA·dup/fork/shared table/SCM_RIGHTS·위임과 원래 native/typed 세대의 직접 결속, 완전 inventory/다른 constructor/MIG·독립 end/fence·지연 완료·원래 source 실제 수용이다. 이어 **실제 비영 중앙 정산/지원 다중노드 → 동일 설치P2 → 고정P3/RC·안정 source 최종 전수**로 닫는다. 같은 승인/ALL3/OS 반복·진단 승격·Unknown 소급·선택 기능0·**첫 배포판 미완료**다.
+
+## v0.779 이력 — 원래 사용자/관측 창을 같은 journal로 연결
 
 [계약·범위·다음](original-user-observation-binding.md)·[봉인 증거](../evidence/original-user-observation-binding-2026-10-19.json). P1-O3/R2-A의 원래 GPU Create 신원과 기존 관측 창의 start/ready를 prospective 참조로 결속했다. 새 Start에서 같은 사용자/actor/coverage/module/핀을 재검사하고 Unknown·불변 이력·단회 생성·Known/Owned 정리와 독립 진단을 보존한다. 새 source/key/journal/회계기·hook/map·실제 권한/노드 변경은 없으며 기존 중앙 usage/release/원장/Credit을 재사용한다.
 

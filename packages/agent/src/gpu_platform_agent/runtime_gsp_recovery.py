@@ -1,4 +1,4 @@
-"""Copy original committed GSP raw after owner loss, NEVER resume a sensor.
+"""Copy original GSP raw/process provenance after loss, NEVER resume a sensor.
 
 Existing signed bootstrap/S1 and its exclusive writer lock are read-only.
 Only the prospectively bound observer/key/epoch/outbox/destination may deliver.

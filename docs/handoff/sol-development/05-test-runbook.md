@@ -1,6 +1,18 @@
 # 05 — 개발·시험·빌드·증거 기록 실행 안내
 
-## v0.779 현재 — 원래 사용자/관측 창·새 Start 및 과거 서명 원문 회귀
+## v0.780 현재 — 사용자/source 참조·원래 내구 전달/복구·로컬 TLS 수용
+
+[계약·범위·다음](../../design/native-process-provenance-delivery.md)·[봉인 결과](../../evidence/native-process-provenance-delivery-2026-10-20.json). `/tmp/gp780-final-delivery.KZOIqzNN`의 고정 source1873 관련20파일 **496수집/실행/통과·신규35 포함·실패/오류/skip0·경고17**·8×62다. 각 terminal/result/JUnit/selection·전후 source SHA와 auditaf629047/resulta91a789a·원문120을 대조했다. 전체779파일23988은 수집만이며 안정 RC 이전 전수 실행0이다.
+
+같은 root의 `run.py static-final`, `final-0`..`final-7`은 이미 종료한 불변 출력이므로 같은 목적지에 다시 실행/덮어쓰지 않는다. 기존 offline module/build cache와 없는 kubeconfig·새 짧은 `/tmp` DB만 사용했다. 정상 호스트 소유권에서 실행하며 sandbox의 `/usr` owner 매핑 거절을 검사 완화로 덮지 않는다. 너무 큰 JSON parameter의 `PYTEST_CURRENT_TEST`가 마지막 PG fixture 종료의 execve 한도를 넘지 않도록 **선택 집합은 그대로** 첫 짧은 node ID를 마지막으로 회전했다. 시험/상한을 제거하거나 실행 중 source를 수정하지 않았다.
+
+초기 `/tmp/gp780-provenance-delivery.z4ONstIK`의 default setup26/trace1오류·host 예비25통과/1기대실패·추가8통과·첫 고정 source407call통과/89실패/teardown1오류를 원문137로 보존했다. 첫 JUnit은496행이며 clean406·실패89·error1이고, pytest의407 call통과와 별개다. 진단-only projection helper에 잘못 추가한 전체 S1 요구를 새 `GPUDriverProcess`가 있을 때로 한정하고, 모든 초기 handle 종료 뒤 같은496 전체를 최신 source로 재검증했다. 초기/예비 통과의 최종 합산은0이다.
+
+실제 로컬 TLS/SNI/CA·API·새 PG/archive·서명/원문·ACK 유실·24경쟁/프로토콜 충돌·native key 없는 복구·observer signer 없는 재시작과 활성 Credit/예약/원장/quota 불변을 검증했다. 양성 GPU/OS/current는 TEST이며 **actual pilot TLS/GPU/LWS·원래 live source/전체 FD-VMA·physical/정산 수용이 아니다**. offline wheel agent328/evidence79/server343source·4exit0·CPU wire/40기본프로그램 동일·옛 Raw164/SQL62/lock/원본11/동결45를 대조했다. 자기 시험/PG/helper 잔여0·DB35/클러스터/제품DB·host 변경0이다.
+
+**다음 개발·시험 P1-O3/R2-A:** 실제 사용자 thread/FD/VMA·dup/fork/shared table/SCM_RIGHTS/위임 수명과 원래 native/typed/source 결속, 완전 inventory/독립 allocation/end/fence·지연 완료·원래 live source 실제 수용이다. 이어 같은 사용자GPU/LWS·기존 중앙 비영 정산/지원 다중노드 → 동일 설치P2 → 고정P3/RC·안정 source 최종 전수다. Closed/ACK/quiet/404를 반환으로 삼지 않고 oldGap/Unknown/slot을 보존하며 같은 OS/ALL3/승인 반복·선택 확대 없이 첫 배포판의 원래 종료 조건을 유지한다.
+
+## v0.779 이력 — 원래 사용자/관측 창·새 Start 및 과거 서명 원문 회귀
 
 [계약·범위·다음](../../design/original-user-observation-binding.md)·[봉인 결과](../../evidence/original-user-observation-binding-2026-10-19.json). P1-O3/R2-A의 안정 source1871 관련42파일1471수집/실행/통과·신규10 포함·실패/오류/skip0·경고18이다.184×7/183의 실제 terminal/JUnit/node ID/전후SHA를 대조했다. 전체23953은 수집만이다. reader/중앙 AND·원문 순서·발행/응답 유실/저장 누락·현재성/종료·옛 원문/위조 참조·관측 참조·32경쟁을 다루며 새 actual pilot/GPU·신규 kind source/archive/headACK·physical/정산 수용은 아니다.
 

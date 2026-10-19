@@ -1,4 +1,14 @@
-# v0.779 현재 — 원래 사용자/관측 창 결속·새 Start 현재성·관련1471통과
+# v0.780 현재 — 원래 사용자·관측·source 참조의 내구 전달·관련496통과
+
+[계약·범위·다음](native-process-provenance-delivery.md)·[봉인 증거](../evidence/native-process-provenance-delivery-2026-10-20.json). P1-O3/R2-A의 사전 서명 `GSPRelayBound → GPUProcess → GPUDriverProcess`를 기존 observation source/outbox/API/archive/headACK·복사 유실/재전송·native key 없는 원문 복구와 signer 없는 outbox 재시작으로 전달했다. 원래 서명/등록·Pod·capture-ready·순서를 검증하고 결정적 session/원문을 보존한다. 기존 독립 GSP 진단에는 전체 S1 조건을 새로 요구하지 않는다. 새 source/key/journal/표/회계기·hook/map/host 권한0·기존 중앙 usage/release·원장·Credit 재사용이다.
+
+고정 source1873 **관련20파일496수집/실행/통과·신규35 포함·실패/오류/skip0·경고17**,8×62의 terminal/JUnit/동일 ID 집합/전후SHA·정적6exit0·offline wheel328/79/343source·4exit0·CPU 원문/record ID와 기본40프로그램 동일·이전 원문164 보존을 대조했다. 로컬 실제 TLS/SNI/CA·중앙 COMMIT 뒤 ACK 유실·archive·24경쟁/프로토콜 충돌·활성 Credit/예약/원장/quota 불변을 검증했다. 첫 source의407call통과/89실패/teardown1오류(JUnit clean406)와 예비25/8은 보존·가산0이다. 실패는 진단-only helper에 잘못 추가한 전체 S1 요구와 과대 시험 ID의 fixture 종료 환경이며, 모두 종료 후 보정하고 같은496 전체를 재실행했다. 원문120/준비137·auditaf629047/resulta91a789a·자기 fixture 잔여0이다. **전체779파일23988은 수집만·최신 전수 실행0**이다.
+
+서명된 참조 전달은 생략된 전체 S1·native key/실제 사용자 thread/FD/VMA 소유·physical/fence/정산 권위가 아니다. 한 자료의 Closed/ACK를 사용자·관측 종료로 해석하지 않는다. 실제 pilot/원래 live source·GPU/LWS/비영 정산/다중노드·동일 설치P2/P3 수용은 아직0이다. 클러스터·노드/RBAC/OS/driver/제품 설치/제품DB·DB35 변경0·SQL001..062/lock/원본11/동결45·Unknown180/source196/oldGap/Credit/slot 보존이다. 검토/커밋/main clean은 같은 root의 review/postcommit 기록을 따른다.
+
+**다음 개발·시험 P1-O3/R2-A:** 이 참조와 원래 native/typed 세대에 실제 사용자 thread/FD/VMA·dup/fork/shared table/SCM_RIGHTS·위임 수명을 직접 결속한다. 다른 constructor/MIG·exact580 완전 지원·독립 allocation/end/fence·pool/firmware 지연 완료·원래 source/S1 실제 수용 뒤 같은 사용자 GPU/LWS의 기존 중앙 **비영 정산/지원 다중노드 → 동일 설치P2 → 고정P3/RC·최종 안정 source 전수**다. 같은 승인/ALL3/OS 반복·진단 승격·Unknown 소급·새 source/project 우회·선택 기능0·**첫 배포판 미완료**다.
+
+# v0.779 이력 — 원래 사용자/관측 창 결속·새 Start 현재성·관련1471통과
 
 [계약·한계·다음](original-user-observation-binding.md)·[봉인 증거](../evidence/original-user-observation-binding-2026-10-19.json). P1-O3/R2-A에서 새 GPU Create intent에 prospective 관측 결속을 선언하고 `GPUProcess → GPUDriverProcess → 성공 Receipt`를 같은 원래 signed journal로 연결했다. 원래 capture-start/ready·사용자 원문을 SHA로 결속하며 이후 같은 target 관측의 참조 누락/교체/미래 참조를 거절한다. 새 Start는 같은 사용자 보유 신원·관측 actor/coverage/module·원래 핀을 재검사한다. 발행 유실/저장 누락은 Unknown을 유지하고 잘못된 callback은 시도를 소모하지 않는다. Known/Owned 정리와 독립 legacy 진단을 새 source 조건으로 막지 않는다. 새 hook/map/권한/source/key/journal/표/회계기0·기존 중앙 usage/release·원장·Credit 재사용이다.
 

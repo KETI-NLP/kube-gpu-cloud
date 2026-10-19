@@ -79,6 +79,11 @@ def registration(value):
 
 
 def batch(value, registered):
+    if type(value) is dict and value.get("schema") == "native-process-provenance-v1":
+        from gpu_platform_evidence import native_process_observation
+
+        native_process_observation.batch(value, registered)
+        return
     if type(value) is dict and value.get("schema") in {
         "gsp-diagnostic-projection-v1",
         "gsp-diagnostic-chunks-v1",

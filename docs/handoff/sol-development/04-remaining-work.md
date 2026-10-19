@@ -1,6 +1,14 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
-## v0.779 현재 — P1-O3/R2-A 사용자/관측 창 원문 연결, 신규 참조 전달·실제 FD/VMA 잔여
+## v0.780 현재 — P1-O3/R2-A 참조의 내구 전달 완료(LOCAL), 실제 사용자 FD/VMA·live 수용 잔여
+
+[계약·검증·다음](../../design/native-process-provenance-delivery.md)·[봉인 증거](../../evidence/native-process-provenance-delivery-2026-10-20.json). 기존 prospective source 정책과 원래 사용자/관측 결속 원문을 같은 outbox/API/archive/headACK·유실/재전송·원문/keyless 복구로 전달했다. 등록/Pod/capture-ready·native 서명/참조·현재 source 권한·불변 이력·중앙 회계 경계를 보존하며 새 source/회계기·hook/권한은 없다. 독립 옛 진단을 새 전체 S1 조건으로 막지 않는다.
+
+source1873 **관련20파일496수집/실행/통과·신규35 포함·실패/오류/skip0·경고17**,8×62·정적6/wheel328/79/343/4exit0·CPU wire/40기본프로그램 동일·이전 Raw164·원문120/준비137·auditaf629047/resulta91a789a다. 초기407call통과/89실패/teardown1오류·예비25/8은 보존/가산0이며 모두 종료 뒤 같은496 전체를 보정 source로 재실행했다. 전체779파일23988수집만·최신 전수0이다. 실제 로컬 TLS/API/새 `/tmp` PG/archive/서명·restart 시험이지 실제 pilot/GPU/원래 live source·physical/정산 수용은 아니다. DB35/제품DB·host/클러스터 변경0·SQL62/lock/원본11/동결45·Unknown/Credit/slot 보존·자기 fixture 잔여0이다.
+
+**다음 P1-O3/R2-A:** 실제 사용자 thread/FD/VMA의 dup/fork/shared table/SCM_RIGHTS·위임 수명을 이 참조와 원래 native/typed 세대에 결속한다. Create 완료·worker/PID/FD 번호·누적 관측/ACK를 전체 birth나 반환으로 승격하지 않는다. 다른 constructor/MIG·완전 inventory·독립 allocation/end/fence·지연 완료와 원래 live source 수용 뒤 같은 사용자GPU/LWS·기존 중앙 **비영 정산/지원 다중노드 → 동일 설치P2 → 고정P3/RC·최종 source 전수**다. 반복 승인/ALL3/OS·oldGap/Unknown 소급·새 source/project 우회·선택 확대0·**첫 배포판 미완료**다.
+
+## v0.779 이력 — P1-O3/R2-A 사용자/관측 창 원문 연결, 신규 참조 전달·실제 FD/VMA 잔여
 
 [계약·한계·다음](../../design/original-user-observation-binding.md)·[봉인 증거](../../evidence/original-user-observation-binding-2026-10-19.json). 새 GPU intent에 관측 결속을 선언하고 같은 원래 journal의 `GPUProcess → GPUDriverProcess → 성공 Receipt`를 연결했다. capture-start/ready·사용자 원문을 SHA로 결속하고 이후 target 관측의 참조 누락/교체/미래 참조를 거절한다. 새 Start 현재성·단회 발행/경쟁·Unknown·비소모 callback을 검증하며 Known/Owned 정리/독립 legacy 진단은 새 사용자/source를 요구하지 않는다. 새 hook/map/권한/source/key/journal/회계기0·기존 중앙 경로 재사용이다.
 
