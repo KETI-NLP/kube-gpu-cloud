@@ -17,7 +17,12 @@ from test_observation_ingest import registration
 
 
 def coverage(mode=gsp.JOINT_MODE):
-    if mode in {gsp.TASK_FILE_MODE, gsp.TASK_LINEAGE_MODE, gsp.TASK_LINEAGE_LARGE_MODE}:
+    if mode in {
+        gsp.TASK_FILE_MODE,
+        gsp.TASK_LINEAGE_MODE,
+        gsp.TASK_LINEAGE_LARGE_MODE,
+        gsp.PAGE_GUARD_MODE,
+    }:
         return coverage(gsp.FILE_CUSTODY_MODE) + [
             dict(
                 kind="task-birth",
@@ -152,7 +157,7 @@ def coverage(mode=gsp.JOINT_MODE):
     ]
 
 
-def joint(reg, *, material=None, mode=gsp.JOINT_MODE):
+def joint(reg, *, material=None, mode=gsp.JOINT_MODE, end_reason="Planned"):
     _, old, key = diagnostics(reg)
     frames = material or tuple(bytes(n) for n in gsp.frame_sizes(mode))
     records, previous = [], "0" * 64
@@ -172,6 +177,8 @@ def joint(reg, *, material=None, mode=gsp.JOINT_MODE):
                 raw_sha256=hashlib.sha256(b"".join(frames)).hexdigest(),
                 status=dict(scope_matches=True, stable=True, sealed=True),
             )
+        if body["kind"] == "GSPDiagnosticEnd":
+            value["reason"] = end_reason
         body.update(
             previous_hash=previous,
             payload_sha256=digest(value),

@@ -245,6 +245,7 @@ def test_safe_guard_tables_read_inside_same_original_snapshot_without_decoding(u
     graph = object.__new__(_NativeGraphCapture)
     graph.native, graph.traces = native, [Trace() for _ in range(5)]
     graph.guard_pages = graph.guard_pin = True
+    graph.native_page_sites = graph.native_sites_pin = False
     graph.trace_pin = tuple(graph.traces)
     graph.closed = graph.sample_attempted = False
     graph.word_bytes = 4

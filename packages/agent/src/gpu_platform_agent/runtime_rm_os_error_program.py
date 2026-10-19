@@ -34,6 +34,7 @@ ENTRIES, VALUE_BYTES = 64, 24
 
 class _ErrorProgram(_Program):
     INSTRUCTION_LIMIT = 512
+    SITE_REASONS: tuple[str, ...] = REASONS
 
     def __init__(self, fd, kind, objects_fd):
         super().__init__()
@@ -50,7 +51,11 @@ class _ErrorProgram(_Program):
         return super().branch(op, name, dst=dst, src=src, imm=imm)
 
     def failure(self, op, reason, *, dst=0, src=0, imm=0, status=False, helper_errno=False):
-        check(reason in REASONS[:-1] and type(status) is type(helper_errno) is bool)
+        check(
+            reason in self.SITE_REASONS
+            and reason not in {"reserved", "native_reserved"}
+            and type(status) is type(helper_errno) is bool
+        )
         check(not (status and helper_errno))
         check(
             not status
@@ -64,7 +69,7 @@ class _ErrorProgram(_Program):
             and reason == "object_insert"
             and dst == 0
         )
-        slot = KINDS.index(self.kind) * 16 + REASONS.index(reason)
+        slot = KINDS.index(self.kind) * len(self.SITE_REASONS) + self.SITE_REASONS.index(reason)
         spec = status, helper_errno
         check(slot not in self.sites or self.sites[slot] == spec)
         self.sites[slot] = spec

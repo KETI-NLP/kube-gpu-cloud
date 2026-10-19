@@ -20,7 +20,7 @@ CHUNK_SCHEMAS = frozenset({CHUNK_SCHEMA, LARGE_CHUNK_SCHEMA})
 
 
 def chunk_schema(mode):
-    return LARGE_CHUNK_SCHEMA if mode == gsp.TASK_LINEAGE_LARGE_MODE else CHUNK_SCHEMA
+    return LARGE_CHUNK_SCHEMA if mode in gsp.LARGE_CHUNK_MODES else CHUNK_SCHEMA
 
 
 KIND = "NativeDiagnostic"
@@ -118,7 +118,7 @@ def batch(value, registered):
     )
     require(type(value["projection"]) is list and len(value["projection"]) == 1)
     body = record(value["projection"][0], registered)
-    require(body["payload"]["mode"] != gsp.TASK_LINEAGE_LARGE_MODE)
+    require(body["payload"]["mode"] not in gsp.LARGE_CHUNK_MODES)
     require(value["session_id"] == body["payload"]["capture_epoch"])
 
 

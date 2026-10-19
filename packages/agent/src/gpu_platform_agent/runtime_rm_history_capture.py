@@ -23,6 +23,7 @@ from gpu_platform_agent import rm_gsp_call_decode as joint
 from gpu_platform_agent import rm_gsp_rpc_lifetimes as rpc_lifetimes
 from gpu_platform_agent import rm_import_invocation_decode as imports
 from gpu_platform_agent import rm_native_graph_decode as native_graph
+from gpu_platform_agent import rm_page_guard_decode as page_guards
 from gpu_platform_agent import rm_resource_ownership as ownership
 from gpu_platform_agent import rm_task_file_decode as task_file
 from gpu_platform_agent import rm_task_generations_decode as tasks
@@ -42,7 +43,11 @@ from gpu_platform_agent.rm_import_invocation_capture import _ImportCapture
 from gpu_platform_agent.rm_native_graph_capture import _NativeGraphCapture
 from gpu_platform_agent.rm_task_file_capture import _TaskFileCapture
 from gpu_platform_agent.rm_task_generations_capture import _TaskCapture
-from gpu_platform_agent.rm_task_lineage_capture import _LargeTaskLineageCapture, _TaskLineageCapture
+from gpu_platform_agent.rm_task_lineage_capture import (
+    _LargeTaskLineageCapture,
+    _PageGuardS1Capture,
+    _TaskLineageCapture,
+)
 from gpu_platform_agent.runtime_gsp_origin import OriginalGSPOriginCapture
 from gpu_platform_agent.runtime_gsp_raw import check, closed
 from gpu_platform_agent.runtime_rm_cleanup_probe import _context
@@ -64,6 +69,7 @@ TASK_GENERATIONS_PROFILE = "runtime-original-rm-task-generations/v1"
 TASK_FILE_PROFILE = "runtime-original-rm-task-file-custody/v1"
 TASK_LINEAGE_PROFILE = "runtime-original-rm-task-file-lineage/v1"
 TASK_LINEAGE_LARGE_PROFILE = "runtime-original-rm-task-file-lineage-1024/v1"
+PAGE_GUARD_PROFILE = "runtime-original-rm-task-page-guards-1024/v1"
 PROFILES = {
     PROFILE: contract.HISTORY_MODE,
     JOINT_PROFILE: contract.JOINT_MODE,
@@ -81,6 +87,7 @@ PROFILES = {
     TASK_FILE_PROFILE: contract.TASK_FILE_MODE,
     TASK_LINEAGE_PROFILE: contract.TASK_LINEAGE_MODE,
     TASK_LINEAGE_LARGE_PROFILE: contract.TASK_LINEAGE_LARGE_MODE,
+    PAGE_GUARD_PROFILE: contract.PAGE_GUARD_MODE,
 }
 
 
@@ -94,6 +101,7 @@ class OriginalRMHistoryCapture(OriginalGSPOriginCapture):
         self.MODE = PROFILES[profile]
         self.scope = self.scope_pin = None
         self.last_diagnostic = None  # No persisted shadow authority/state.
+        self.last_page_guards = None  # Diagnostic only, never a user-window/authority.
         self.last_rpc_lifetimes = None  # Pure replay only; no extra journal or grants.
         self.last_recognition = None  # Same Raw/current; never persisted shadow authority.
         self.last_queues = None
@@ -124,6 +132,8 @@ class OriginalRMHistoryCapture(OriginalGSPOriginCapture):
         return self.recorder.dispatch_scope(mode=self.MODE)
 
     def _trace_factory(self):
+        if self.MODE == contract.PAGE_GUARD_MODE:
+            return _PageGuardS1Capture
         if self.MODE == contract.TASK_LINEAGE_LARGE_MODE:
             return _LargeTaskLineageCapture
         if self.MODE == contract.TASK_LINEAGE_MODE:
@@ -339,7 +349,23 @@ class OriginalRMHistoryCapture(OriginalGSPOriginCapture):
                     frames=tuple(bytes.fromhex(frame) for frame in value["frames"]),
                     status=value["status"],
                 )
-                if self.MODE in {
+                if self.MODE == contract.PAGE_GUARD_MODE:
+                    # Raw and both tables are already one immutable signed S1
+                    # record. Preserve the report even when the original typed
+                    # chain rejects and the SAME capture closes with Gap.
+                    original = dict(
+                        projection,
+                        mode=contract.TASK_LINEAGE_LARGE_MODE,
+                        frames=projection["frames"][:20],
+                    )
+                    self.last_page_guards = page_guards.diagnose_native(
+                        original,
+                        projection["frames"][20:],
+                        self.scope,
+                        current=self._dispatch_scope,
+                    )
+                    task_lineage.decode(original, self.scope, current=self._dispatch_scope)
+                elif self.MODE in {
                     contract.TASK_FILE_MODE,
                     contract.TASK_LINEAGE_MODE,
                     contract.TASK_LINEAGE_LARGE_MODE,

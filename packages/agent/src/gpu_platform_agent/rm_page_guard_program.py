@@ -18,3 +18,10 @@ class _PageGuardProgram(_GraphResource, _ErrorProgram):
     def __init__(self, binding, fd, kind, objects_fd):
         _GraphResource.__init__(self, binding)
         self.configure_errors(fd, kind, objects_fd)
+
+
+class _NativePageGuardProgram(_PageGuardProgram):
+    from gpu_platform_agent.rm_page_native_sites import SITE_REASONS
+
+    def native_guard(self, op, reason, *, dst=0, src=0, imm=0):
+        self.failure(op, reason, dst=dst, src=src, imm=imm)

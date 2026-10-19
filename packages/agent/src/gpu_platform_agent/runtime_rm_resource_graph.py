@@ -37,6 +37,7 @@ class _ResourceTrace(RMOSBlockTrace):
         native_graph=False,
         compact=False,
         guard_pages=False,
+        native_page_sites=False,
     ):
         check(type(self) in {_System, _Contiguous, _DMA, _Import, _SGT, _Export})
         check(
@@ -57,6 +58,8 @@ class _ResourceTrace(RMOSBlockTrace):
             )
         )
         self.guard_pages = guard_pages
+        check(type(native_page_sites) is bool and (not native_page_sites or guard_pages))
+        self.native_page_sites = native_page_sites
         self.failure_fd = self.failure_pin = None
         if native is not None:
             from gpu_platform_agent.rm_allocation_descriptor_trace import _AllocationTrace
@@ -153,6 +156,8 @@ class _ResourceTrace(RMOSBlockTrace):
             result = (
                 (*result, self.native, True, 4) if self.compact else (*result, self.native, True)
             )
+            if self.native_page_sites:
+                return (*result, "page-native-guard/v2")
             return (*result, "page-guard/v1") if self.guard_pages else result
         return result if self.native is None else (*result, self.native)
 
@@ -160,7 +165,12 @@ class _ResourceTrace(RMOSBlockTrace):
         super()._fresh()
         if self.failure_pin is not None:
             check(self.guard_pages and self.failure_fd == self.failure_pin[0])
-            check(self.native._identity(self.failure_fd, (2, 4, 24, 64, 0)) == self.failure_pin[1])
+            check(
+                self.native._identity(
+                    self.failure_fd, (2, 4, 24, 128 if self.native_page_sites else 64, 0)
+                )
+                == self.failure_pin[1]
+            )
         if self.native is not None:
             self.native._fresh()
             check(self.native.owner == self.owner and self.native.cpus == self.cpus)
@@ -206,7 +216,7 @@ class _ResourceTrace(RMOSBlockTrace):
             self.binding_fd = self._keep(self._bpf(0, struct.pack("=5I", 2, 4, size, LIMIT + 1, 0)))
             self.binding_pin = self.native._identity(self.binding_fd, (2, 4, size, LIMIT + 1, 0))
         if self.guard_pages:
-            shape = (2, 4, 24, 64, 0)
+            shape = (2, 4, 24, 128 if self.native_page_sites else 64, 0)
             self.failure_fd = self._keep(self._bpf(0, struct.pack("=5I", *shape)))
             self.failure_pin = self.failure_fd, self.native._identity(self.failure_fd, shape)
 
@@ -222,6 +232,7 @@ class _ResourceTrace(RMOSBlockTrace):
             **{self.MODE: True},
             rm_resource_generation=self.resource_pins,
             rm_error_sites_fd=self.failure_fd,
+            rm_native_page_sites=self.native_page_sites,
             rm_page_backings=None
             if self.pages is None
             else tuple(p.objects_fd for p in self.pages),

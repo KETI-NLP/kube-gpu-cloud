@@ -1,6 +1,14 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
-## v0.799 현재 — 추가 권한 없이 진입 오류/양성 종료 분리
+## v0.800 현재 — 진입 guard의 실제 원인 확인·중복 회계 없는 원문 결속
+
+[구현·한계·다음](native-page-guard-s1.md)·[봉인 증거](../evidence/native-page-guard-s1-2026-10-20.json). 실제 pages10/13은 해당 thread의 native active 행이 없는 진입이었다. 정상 경로/미관측 여부나 전체 소유권까지 단정하지 않는다. 새 명시 진단의 두 표를 기존 actor/원래 S1·archive/headACK에 같은22frame로 보존하고 기존 typed 검사가 실패하면 같은 Raw·End=Gap을 유지한다. 새로운 회계기/source/key·실행/physical 권위·권한/host 설치·전역 heap0 조건은 없다.
+
+기존31 hook/56 map/FD152·명시128행/guard6144byte, 기존512KiB v2 전송 그대로다. 최대 fixed-shape signed Raw518405byte로 상한을 늘리지 않았다. source1933 관련38파일1453수집/실행/통과·신규195·정적5/build3/import2 exit0·기본218 vector byte 동일·전체 수집/실행0이다. 두 실제 실행은 분리했고 최종22frame collector의 종료 후 원문/자기 정리와 LOCAL S1/DB 전송만 각각 수용했다. 실제 사용자 LWS 정산/물리/전체 제품 수용은 아니다.
+
+다음은 같은 원인 실험 반복이 아니라 active 없는 pages의 원래 task/실행 구간·전향적 소유/세대 계약과 원래 user pidfd 양성 종료 증거의 동일 S1 결속이다. 현재 권한 상실/404/handle 교체·복구/종료 경쟁은 실행용 live 검사와 구분한다. 후속 독립 전체 증거/whole live source → 사용자 GPU/LWS 비영 정산·다중노드 → 동일 설치P2 → 고정P3/RC·안정 source 전수다. raw295/옛238·보존 자료/기존 제품6·Unknown 불변·rollout0·첫 배포판 미완료다.
+
+## v0.799 이력 — 추가 권한 없이 진입 오류/양성 종료 분리
 
 [구현·실제·잔여](typed-page-guard-postexit.md)·[봉인 검증](../evidence/typed-page-guard-postexit-2026-10-20.json). 기존 OS guard와 native admission 정리를 재사용하고 같은31 hook에 map2/3072byte·FD2만 추가했다. 원래 pidfd로 양성 종료를 확인한 뒤 관측기를 닫기 전에 Raw를 보존한다. Start/live 권위·제품 source/S1·중앙 회계는 바꾸지 않았고 종료/phase27을 physical/fence로 올리지 않는다. 새 권한/host 설치·DB·global heap/PID 조건·선택 기능0이다.
 

@@ -40,6 +40,11 @@ class _BoundImportProgram(_Resource):
     def callback_init(self):
         self.emit(0x7A, dst=10, off=-312, imm=0)
 
+    def native_guard(self, op, reason, *, dst=0, src=0, imm=0):
+        # Default emits exactly the old rejection. Only the closed page
+        # diagnostic overrides this hook; no failure is converted to success.
+        self.branch(op, "error", dst=dst, src=src, imm=imm)
+
     def guard(self, destination):
         e, b = self.emit, self.branch
         e(0x79, dst=4, src=10, off=-304)
@@ -52,9 +57,20 @@ class _BoundImportProgram(_Resource):
         ]:
             e(0x79, dst=1, src=4, off=offset)
             self.constant(2, value)
-            b(0x5D, destination, dst=1, src=2)
+            if destination == "error":
+                self.native_guard(
+                    0x5D,
+                    "native_epoch_mismatch" if offset == 0 else "native_scope_mismatch",
+                    dst=1,
+                    src=2,
+                )
+            else:
+                b(0x5D, destination, dst=1, src=2)
         e(0x79, dst=1, src=4, off=8)
-        b(0x55, destination, dst=1, imm=1)
+        if destination == "error":
+            self.native_guard(0x55, "native_not_armed", dst=1, imm=1)
+        else:
+            b(0x55, destination, dst=1, imm=1)
 
     def admit(self):
         e, b = self.emit, self.branch
@@ -70,40 +86,54 @@ class _BoundImportProgram(_Resource):
         self.guard("error")
 
     def invocation(self, *, entry, memory_class=0x71):
-        e, b = self.emit, self.branch
+        e, f = self.emit, self.native_guard
         self.guard("error")
         e(0x85, imm=14)
         e(0x7B, dst=10, src=0, off=-280)
         if not entry:
             e(0x79, dst=1, src=9, off=88)
-            b(0x5D, "error", dst=0, src=1)
+            f(0x5D, "native_return_worker_changed", dst=0, src=1)
         self.map(self.native_active)
         self.address(2, -280)
         e(0x85, imm=1)
-        b(0x15, "error", dst=0, imm=0)
+        f(0x15, "native_active_missing", dst=0, imm=0)
         for off, saved in ((0, 72), (8, 80)):
             e(0x79, dst=1, src=0, off=off)
-            b(0x15, "error", dst=1, imm=0)
+            f(0x15, "native_ordinal_zero" if off == 0 else "native_generation_zero", dst=1, imm=0)
             if entry:
                 e(0x7B, dst=10, src=1, off=-128 + saved)
             else:
                 e(0x79, dst=2, src=9, off=saved)
-                b(0x5D, "error", dst=1, src=2)
+                f(
+                    0x5D,
+                    "native_ordinal_changed" if off == 0 else "native_generation_changed",
+                    dst=1,
+                    src=2,
+                )
         e(0x79, dst=1, src=0, off=0)
         e(0x07, dst=1, imm=-1)
-        b(0x35, "error", dst=1, imm=self.NATIVE_CAPACITY)
+        f(0x35, "native_ordinal_out_of_range", dst=1, imm=self.NATIVE_CAPACITY)
         e(0x63, dst=10, src=1, off=-284)
         self.map(self.native_rows)
         self.address(2, -284)
         e(0x85, imm=1)
-        b(0x15, "error", dst=0, imm=0)
+        f(0x15, "native_row_missing", dst=0, imm=0)
         checks = ((112, 1), (24, 0)) + (() if memory_class is None else ((60, memory_class),))
         for offset, value in checks:
             e(0x61 if offset == 60 else 0x79, dst=1, src=0, off=offset)
-            b(0x55, "error", dst=1, imm=value)
+            f(
+                0x55,
+                {
+                    112: "native_row_not_entered",
+                    24: "native_row_returned",
+                    60: "native_class_mismatch",
+                }[offset],
+                dst=1,
+                imm=value,
+            )
         e(0x79, dst=1, src=0, off=8)
         e(0x79, dst=2, src=10, off=-280)
-        b(0x5D, "error", dst=1, src=2)
+        f(0x5D, "native_row_worker_mismatch", dst=1, src=2)
         if entry:
             e(0x7B, dst=10, src=2, off=-40)
         self.guard("error")

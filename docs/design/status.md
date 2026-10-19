@@ -1,4 +1,18 @@
-# v0.799 현재 — pages 진입 guard 분리·원래 pidfd 종료 뒤 최종 원문
+# v0.800 현재 — native active 누락 원인 확인·원래 S1 진단 원문 결속
+
+[계약·실제/LOCAL·잔여](native-page-guard-s1.md)·[봉인 검증](../evidence/native-page-guard-s1-2026-10-20.json). pages10/13은 실제 **create-entry/native_active_missing**으로 분류됐다. 해당 thread의 active 행 부재를 뜻하며 정상 dispatch 바깥 할당인지 미관측 실행인지/전체 소유권은 아직 모른다. 오류를 무시하거나 늦게 다른 호출에 붙이지 않는다. 기존31 hook/56 map/FD152·명시128행 진단만 사용하며 새 권한/설치/회계기0이다.
+
+새 명시 `runtime-original-rm-task-page-guards-1024/v1`은 기존20frame와 guard2표를 같은22frame/255440byte로 기존 actor/원래 S1에 COMMIT한 뒤 해석한다. 보고서를 남겨도 기존 typed 검사를 통과하지 못하면 **같은 원래 Raw·End=Gap**을 보존한다. UserView/실행/physical·정산 권위는 추가하지 않는다. 기존 v2 전송512KiB/64조각·outer 한도 그대로이며 고정형 최대 signed Raw518405byte/여유5883byte다.
+
+고정 source1933 **관련38파일1453수집/실행/통과·신규195(guard162/S1 26/전송7)·실패/오류/skip0·정적5·offline build3/import2 exit0·전체 회귀 수집/실행0**이다. 기본210+기존pages8 BPF byte·기존 wire/reference 동일, literal ID 네 shard의 중복/누락0이다. 준비195/1/26/7·초기 lint35·사적 post source-guard/호환 wrapper 준비 실패는 별도 보존/가산0이다.
+
+실제 원인 확인20frame와 최종 source의22frame collector는 **독립 두 실행**이다. 최종 실행만 native404/error0/task4/root404·CUDA25(0:22/예상600:3)·원래 pidfd 양성 종료 뒤 Raw fsync ACK·관측 세대34/32/109 전부phase27·probe miss0·자기 FD/cgroup/정리를 확인했다. 두 실행의 이력을 합치지 않는다. **LOCAL S1/새 `/tmp` DB/API/archive/headACK 수용은 synthetic native이며, 실제 private ACK는 live 제품 source/S1·독립 allocation/end/fence·사용자 LWS 비영 정산 수용이 아니다.** 전체 typed chain은 여전히 거절되고 원래 user 종료 증거의 제품 S1 결속도 남는다.
+
+raw295/audit `a0354bb9`/result `abebfa7a`·옛238/SQL62/lock/원본11/동결45·기존770/46/22prefix/제품6/image718 보존·자기 live0·DB35/업무 source/Unknown/Credit/slot/정산 쓰기0·Unknown 재조회/설치/rollout0이다.
+
+**다음 P1-O3/R2-A:** native active 없는 pages의 원래 task/실행 구간·dispatch 바깥 경로를 전향적으로 관측·소유/세대 계약으로 연결하고, 원래 보유 user pidfd 양성 종료와 종료 후 원문을 동일 S1에 결속해 권한 상실/404/handle 교체/재시작/종료 경쟁과 실행용 live 검사를 분리한다. 이어 독립 전체 증거/whole live source/S1 → 사용자 GPU/LWS 비영 중앙 정산·다중노드 → 동일 설치P2 → 고정P3/RC·안정 source 전수다. Unknown 우회/global heap0/선택 기능0·**첫 배포판 미완료**다.
+
+# v0.799 이력 — pages 진입 guard 분리·원래 pidfd 종료 뒤 최종 원문
 
 [계약·실제 결과·잔여](typed-page-guard-postexit.md)·[봉인 검증](../evidence/typed-page-guard-postexit-2026-10-20.json). 기존 OS guard 진단과 native admission 정리를 명시적인 typed pages 진단에 재사용했다. 같은31 hook에 map2/3072byte·FD2만 추가했고 현재성/원래 map identity·단회 수명을 유지한다. 원래 pidfd 양성 종료 관측을 추가하되 Start/기존 권위는 계속 live `inspect()`를 요구한다. 새 제품 profile/S1·source·회계기/SQL·권한/설치·자동 fallback0이다.
 

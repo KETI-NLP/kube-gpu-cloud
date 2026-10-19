@@ -20,9 +20,13 @@ class _NativeGraphCapture:
     def _native_type(self):
         return _AllocationTrace
 
-    def __init__(self, current, scope, *, compact=False, guard_pages=False):
+    def __init__(
+        self, current, scope, *, compact=False, guard_pages=False, native_page_sites=False
+    ):
         check(type(compact) is type(guard_pages) is bool and (not guard_pages or compact))
         self.guard_pages = self.guard_pin = guard_pages
+        check(type(native_page_sites) is bool and (not native_page_sites or guard_pages))
+        self.native_page_sites = self.native_sites_pin = native_page_sites
         self.guard_rows = None
         self.word_bytes = 4 if compact else 8
         self.native = self._native_type()(current, scope)
@@ -51,7 +55,10 @@ class _NativeGraphCapture:
                     native_graph=True,
                     **({"compact": True} if self.word_bytes == 4 else {}),
                     **(
-                        {"guard_pages": True}
+                        {
+                            "guard_pages": True,
+                            **({"native_page_sites": True} if self.native_page_sites else {}),
+                        }
                         if self.guard_pages and cls in {_System, _Contiguous}
                         else {}
                     ),
@@ -74,6 +81,7 @@ class _NativeGraphCapture:
         check(
             not self.closed
             and self.guard_pages is self.guard_pin
+            and self.native_page_sites is self.native_sites_pin
             and tuple(self.traces) == self.trace_pin
         )
         for trace in self.traces:
@@ -111,7 +119,11 @@ class _NativeGraphCapture:
             )
         if self.guard_pages:
             self.guard_rows = tuple(
-                b"".join(read(t, t.failure_fd, i, 24) for i in range(64)) for t in self.traces[:2]
+                b"".join(
+                    read(t, t.failure_fd, i, 24)
+                    for i in range(128 if self.native_page_sites else 64)
+                )
+                for t in self.traces[:2]
             )
         after = [read(t, t.map_fd, 0, 64) for t in self.traces]
         status = dict(native["status"])

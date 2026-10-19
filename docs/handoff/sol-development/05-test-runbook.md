@@ -1,6 +1,18 @@
 # 05 — 개발·시험·빌드·증거 기록 실행 안내
 
-## v0.799 현재 — pages guard·원래 pidfd 종료 후 원문/1176 회귀
+## v0.800 현재 — native active 원인·원래 S1/Gap·1453 관련 회귀
+
+[계약·잔여](../../design/native-page-guard-s1.md)·[봉인 검증](../../evidence/native-page-guard-s1-2026-10-20.json). `/tmp/gp800-native-guard.WBG8VgX6/source-final2.json`·`staticfinal-collect.stdout`·`shard0..3.xml`/각 result의 literal ID 합집합을 대조한다. **38파일1453수집/실행/통과·신규195·실패/오류/skip0·정적5·전체 수집/실행0**이다. shard364/363/363/363건·590.01/639.04/582.49/499.65초·경고2/4/2/4회다. 준비195/1/26/7·초기 lint35·사적 post source-guard/compat wrapper 실패는 별도/최종 가산0이다. 원래 reader 실행 중 소스 변경/중단0이다.
+
+`compat-final-result.json`210과 `compat-page-final-result.json`8 BPF byte·old wire/reference 동일, offline agent344/evidence80/server343 source의 build3/combined import1/new profile import1을 확인한다. `budget-max-result.json`의31 u32 ID/62 u64 miss·sequence/time 상한·false metadata 최대 signed Raw518405byte≤524288도 확인한다. 기존 전송/outer 한도는 늘리지 않았다.
+
+`actual-*`는 S1 연결 전 private20frame 진단, `finalactual-*`는 최종 source48모듈의 실제22frame collector다. 두 epoch/호출을 합치지 않는다. 최종 Raw255440byte/guard6144byte·native404/error0/task4/root404·CUDA25(0:22/600:3)·관측34/32/109세대 phase27·probe miss0·원래 pidfd 양성 종료 후 file/dir fsync ACK·자기 정리를 확인한다. `components-final-result.json`은 같은 원문 재생이다. pages10/13이 **create-entry/native_active_missing**이며 전체 typed chain은 계속 거절한다.
+
+LOCAL 원래 S1/actor는 Raw COMMIT 뒤만 해석·동일 retry·불확실 commit·철회/CAS/fork/Gap을 검사했다. 새 `/tmp` PG/API/outbox/archive는 signed End=Gap 보존·유실 ACK/keyless restart·부분 ACK·경쟁 멱등/불변 receipt·현재 철회·비영 Credit/원장/예약/quota 불변을 검사했다. 실제 private ACK/live 중앙 source/S1·사용자 GPU/LWS·독립 physical/fence·비영 정산은 미수용이며 원래 user 양성 종료 증거의 제품 S1 결속도 남는다.
+
+raw295/audit `a0354bb9`/result `abebfa7a`·옛238/SQL62/lock/원본11/동결45·기존770/46/22prefix/제품6/image718·자기 live0·DB35/업무 source/Unknown/Credit/slot 쓰기0·Unknown 재조회/설치/rollout0이다. 다음 시험은 active 없는 할당의 원래 task/실행 구간·전향적 세대 계약과 동일 S1 양성 종료/현재성/복구 경쟁이다.
+
+## v0.799 이력 — pages guard·원래 pidfd 종료 후 원문/1176 회귀
 
 [계약·한계·다음](../../design/typed-page-guard-postexit.md)·[봉인 증거](../../evidence/typed-page-guard-postexit-2026-10-20.json). `/tmp/gp799-pages.OnJ35Z4t/source-final3.json`·`static-collect.stdout`의921 literal ID와 `shard0..3.xml`·별도 `addon.xml`255건의 중복 없는 합집합을 확인한다. **34파일1176수집/실행/통과·신규43·실패/오류/skip0·정적5exit0·전체 수집/실행0**이다. shard231/230/230/230건·497.96/540.51/509.25/442.79초·경고2/4/2/3회, addon255건/2.03초/경고2회다. 준비40/초기 lint5는 최종 수에 가산하지 않았다. 원래 reader 실행 중 소스 변경/중단0이다.
 

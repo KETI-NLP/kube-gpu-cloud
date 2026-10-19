@@ -1,0 +1,269 @@
+{
+  "profile": "native-page-guard-and-original-S1-qualification/v1",
+  "development_version": "v0.800",
+  "base": "8bc5c47f656ebea7d4bcb1cb29f9a659d2082b40",
+  "schema": 62,
+  "scope": "P1-O3/R2-A: identify original native-active absence and retain guard tables in existing S1/transport, not forgive Gap",
+  "contracts": {
+    "existing_hooks": 31,
+    "maps": 56,
+    "observer_FDs": 152,
+    "guard_rows_per_map": 128,
+    "guard_value_bytes_total": 6144,
+    "total_map_value_bytes_excluding_kernel_overhead": 761728,
+    "native_calls_limit": 1024,
+    "task_generations_limit": 256,
+    "resource_generations_limit": 1024,
+    "old64_row_diagnostic_preserved": true,
+    "new_explicit_profile": "runtime-original-rm-task-page-guards-1024/v1",
+    "new_mode": "rm-native-task-page-guards-1024",
+    "Raw_frames": 22,
+    "Raw_bytes": 255440,
+    "same_existing_source_S1_actor_outbox_archive_HEAD_ACK": true,
+    "Raw_COMMIT_before_semantic_interpretation": true,
+    "original_typed_Gap_retained": true,
+    "new_user_window_or_physical_or_accounting_authority": false,
+    "new_privilege_hook_node_setting_host_install_or_accountant": false
+  },
+  "bounded_transport": {
+    "schema": "gsp-diagnostic-chunks-v2",
+    "record_limit_bytes": 524288,
+    "fragment_bytes": 8192,
+    "max_fragments": 64,
+    "max_sequence": 69,
+    "outer_batch_limit_unchanged": true,
+    "maximum_fixed_shape_signed_Raw_bytes": 518405,
+    "remaining_bytes": 5883,
+    "old_wire_and_reference_unchanged": true
+  },
+  "final_local_validation": {
+    "source_files": 1933,
+    "source_snapshot": "source-final2.json",
+    "source_snapshot_sha256": "c3957ea00a5fccf31e593c0180d5d37ec9a953cba1cee9c1dc6940f19d03a32f",
+    "related_files": 38,
+    "collected": 1453,
+    "executed": 1453,
+    "passed": 1453,
+    "new_cases": 195,
+    "new_case_files": {
+      "tests.test_rm_page_native_guard": 162,
+      "tests.test_page_guard_s1": 26,
+      "tests.test_page_guard_delivery": 7
+    },
+    "failed": 0,
+    "errors": 0,
+    "skipped": 0,
+    "shards": [
+      {
+        "name": "shard0",
+        "executed": 364,
+        "passed": 364,
+        "warnings": 2,
+        "elapsed_seconds": 590.01
+      },
+      {
+        "name": "shard1",
+        "executed": 363,
+        "passed": 363,
+        "warnings": 4,
+        "elapsed_seconds": 639.04
+      },
+      {
+        "name": "shard2",
+        "executed": 363,
+        "passed": 363,
+        "warnings": 2,
+        "elapsed_seconds": 582.49
+      },
+      {
+        "name": "shard3",
+        "executed": 363,
+        "passed": 363,
+        "warnings": 4,
+        "elapsed_seconds": 499.65
+      }
+    ],
+    "static_exit0": 5,
+    "mypy_source_files": 14,
+    "offline_wheel_build3_combined_import1_new_profile_import1_exit0": true,
+    "wheel": {
+      "build_and_import_exit0": 4,
+      "packages": {
+        "agent": {
+          "source_files": 344,
+          "wheel_sha256": "b846b54e31d100217b53d66828d3e51d4a2899d8a37c0fe0db687a6a993f7d2c",
+          "all_source_bytes_equal": true
+        },
+        "evidence": {
+          "source_files": 80,
+          "wheel_sha256": "a8f5bf824fe53242c1390320fa2dd17a54798c185f89208be0f78c724c77abca",
+          "all_source_bytes_equal": true
+        },
+        "server": {
+          "source_files": 343,
+          "wheel_sha256": "8b771bae32c2d08b2f8a872eef536f15019ea04755e660bb05ccc37bebd55cf4",
+          "all_source_bytes_equal": true
+        }
+      },
+      "installation_performed": false
+    },
+    "default210_and_old_page8_BPF_vectors_identical": true,
+    "whole_collected": 0,
+    "whole_executed": 0,
+    "preliminary195_1_26_7_not_added": true,
+    "initial_ruff35_corrected_before_final": true,
+    "private_post_source_guard_and_compat_wrapper_failure_retained": true
+  },
+  "actual_Spark_components": [
+    {
+      "prefix": "actual",
+      "source_snapshot": "source.json",
+      "raw_frames": 20,
+      "raw_bytes": 249296,
+      "guard_bytes": 6144,
+      "raw_sha256": "fa0b658367fbb94d6db7345a31a675ecc92509c31afa1075d002c4ec85a9924a",
+      "native_calls": 404,
+      "page_errors_native_active_missing": [
+        10,
+        13
+      ],
+      "observed_generations_after_exit": [
+        {
+          "count": 34,
+          "all_observed_phase27": true
+        },
+        {
+          "count": 32,
+          "all_observed_phase27": true
+        },
+        {
+          "count": 0,
+          "all_observed_phase27": true
+        },
+        {
+          "count": 0,
+          "all_observed_phase27": true
+        },
+        {
+          "count": 109,
+          "all_observed_phase27": true
+        }
+      ],
+      "CUDA_API_counts": {
+        "0": 22,
+        "600_expected_pending": 3
+      },
+      "product_source_S1_or_physical_or_settlement": false
+    },
+    {
+      "prefix": "finalactual",
+      "source_snapshot": "source-final2.json",
+      "raw_frames": 22,
+      "raw_bytes": 255440,
+      "guard_bytes": 6144,
+      "raw_sha256": "e1d3e8a3f8ebba09488e0b3db03131c26edf84387de563bc86586454ef113dd4",
+      "native_calls": 404,
+      "page_errors_native_active_missing": [
+        10,
+        13
+      ],
+      "observed_generations_after_exit": [
+        {
+          "count": 34,
+          "all_observed_phase27": true
+        },
+        {
+          "count": 32,
+          "all_observed_phase27": true
+        },
+        {
+          "count": 0,
+          "all_observed_phase27": true
+        },
+        {
+          "count": 0,
+          "all_observed_phase27": true
+        },
+        {
+          "count": 109,
+          "all_observed_phase27": true
+        }
+      ],
+      "CUDA_API_counts": {
+        "0": 22,
+        "600_expected_pending": 3
+      },
+      "product_source_S1_or_physical_or_settlement": false
+    }
+  ],
+  "actual_runs_not_merged": true,
+  "final_actual": {
+    "private_Raw_sha256": "e1d3e8a3f8ebba09488e0b3db03131c26edf84387de563bc86586454ef113dd4",
+    "new22_frame_collector_current_source": true,
+    "native_calls": 404,
+    "opaque_calls": 63,
+    "recognized_native_nonzero": 1,
+    "original_task_generations": 4,
+    "all404_bound_to_original_cut_root": true,
+    "page_errors": {
+      "system-pages": 10,
+      "contiguous-pages": 13
+    },
+    "all_page_error_site": "create-entry/native_active_missing",
+    "what_it_proves": "same thread has no active native map row at those allocation entries",
+    "what_it_does_not_prove": "benign outside-dispatch allocation, complete execution coverage or ownership/physical release",
+    "observed_system_contiguous_DMA_generations": [
+      34,
+      32,
+      109
+    ],
+    "all_observed_phase27": true,
+    "original_pidfd_before_GPU_through_positive_exit_and_final_Raw": true,
+    "private_file_directory_fsync_ACK_before_decode": true,
+    "CUDA_API_counts": {
+      "0": 22,
+      "600_expected_pending": 3
+    },
+    "all_probe_misses_zero": true,
+    "own_cleanup_FD_group_controls_siblings_restored": true,
+    "full_typed_chain_decode": "rejected: rm-native-resource-chain",
+    "full_UserView": false,
+    "live_product_source_S1_central_head_ACK": false,
+    "positive_user_exit_witness_bound_to_product_S1": false,
+    "physical_fence_or_settlement": false
+  },
+  "local_product_path": {
+    "original_S1_actor_SQLite_failure_CAS_uncertain_commit_fork_revoke_restart": true,
+    "synthetic_native_bytes": true,
+    "new_tmp_PostgreSQL_API_outbox_archive_lost_ACK_retransmission_current_revoke_and_immutable_receipts": true,
+    "original_End_Gap_preserved": true,
+    "nonzero_Credit_reservation_quota_ledger_unchanged": true,
+    "not_actual_user_LWS_or_GPU_settlement": true
+  },
+  "preservation": {
+    "prior_v799_raw238_rehashed": true,
+    "SQL001_062_uvlock_original11_frozen45_preserved": true,
+    "installed_payload770_regular46_prefix22_product6_preserved": true,
+    "product_image": "v0.718",
+    "rollout": 0,
+    "DB35_IO": 0,
+    "product_source_Unknown_Credit_slot_or_settlement_mutations": 0,
+    "Unknown_requeries": 0,
+    "own_live_processes": 0
+  },
+  "sealed_private_evidence": {
+    "root": "/tmp/gp800-native-guard.WBG8VgX6",
+    "raw_references": 295,
+    "audit_script_sha256": "a0354bb998ae774d4ffa725800d8ecbdc470877e45e3f16ea90e9730024a9c96",
+    "audit_result_sha256": "abebfa7a36ca3196212406f8693f4ee48192175d0ad373689e6b49a959f133ec"
+  },
+  "remaining": [
+    "prospective original task/execution scope and generations for allocations without native-active rows; no late adoption or ignored guard",
+    "bind original held user pidfd positive exit and postexit Raw witness to same product S1; keep live Start/current auth separate; failure/restart/exit-race checks",
+    "independent allocation/end/fence, complete FD/VMA/delegation and opaque/deferred/GSP",
+    "whole factory/live source/S1, same user GPU/LWS nonzero central settlement and supported multinode",
+    "same installation P2 TLS/split DB/API/CLI/worker/recovery",
+    "fixed P3 operations/deploy/restore/RC and stable-source full regression"
+  ],
+  "first_release_complete": false
+}

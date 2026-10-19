@@ -18,6 +18,21 @@ PROFILE = "runtime-typed-page-guard-sites/v1"
 
 
 def diagnose(raw, guards, scope, *, current):
+    return _diagnose(raw, guards, scope, current=current, native=False)
+
+
+def diagnose_native(raw, guards, scope, *, current):
+    return _diagnose(raw, guards, scope, current=current, native=True)
+
+
+def _diagnose(raw, guards, scope, *, current, native):
+    from gpu_platform_agent import rm_page_native_sites as sites
+
+    entries, decoder, profile = (
+        (sites.ENTRIES, sites.decode_site, sites.PROFILE)
+        if native
+        else (ENTRIES, decode_site, PROFILE)
+    )
     check(current() == scope)
     check(type(raw) is dict and set(raw) == {"mode", "frames", "status"})
     check(raw["mode"] == TASK_LINEAGE_LARGE_MODE)
@@ -37,11 +52,11 @@ def diagnose(raw, guards, scope, *, current):
     for role, header, table in zip(
         ("system-pages", "contiguous-pages"), frames[3:5], guards, strict=True
     ):
-        check(type(table) is bytes and len(table) == ENTRIES * VALUE_BYTES)
+        check(type(table) is bytes and len(table) == entries * VALUE_BYTES)
         check(header[:64] == header[64:])
         total, sites = 0, []
-        for slot in range(ENTRIES):
-            count, _, row = decode_site(slot, table[slot * VALUE_BYTES : (slot + 1) * VALUE_BYTES])
+        for slot in range(entries):
+            count, _, row = decoder(slot, table[slot * VALUE_BYTES : (slot + 1) * VALUE_BYTES])
             total += count
             if count:
                 sites.append(row)
@@ -52,7 +67,7 @@ def diagnose(raw, guards, scope, *, current):
         )
     check(current() == scope)
     return dict(
-        profile=PROFILE,
+        profile=profile,
         resources=result,
         original_frames_sha256=[hashlib.sha256(f).hexdigest() for f in frames],
         guard_tables_sha256=[hashlib.sha256(f).hexdigest() for f in guards],

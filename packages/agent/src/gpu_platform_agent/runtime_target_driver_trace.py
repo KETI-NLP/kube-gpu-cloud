@@ -35,6 +35,7 @@ def instructions(
     rm_exported_private=False,
     rm_export_ops=None,
     rm_error_sites_fd=None,
+    rm_native_page_sites=False,
     rm_rw_link=None,
     rm_retirement=None,
     rm_resource_generation=None,
@@ -209,6 +210,15 @@ def instructions(
             and state_fd not in rm_retirement
         )
     )
+    check(
+        type(rm_native_page_sites) is bool
+        and (
+            not rm_native_page_sites
+            or rm_error_sites_fd is not None
+            and rm_system_pages
+            and rm_native_graph is not None
+        )
+    )
     resource = rm_resource_generation is not None
     check(
         not resource
@@ -301,6 +311,7 @@ def instructions(
             native_invocation=rm_native_invocation,
             native_graph=rm_native_graph,
             error_sites=rm_error_sites_fd,
+            native_page_sites=rm_native_page_sites,
         )
     elif rm_retirement is not None:
         from gpu_platform_agent.runtime_rm_retirement_program import retirement_program

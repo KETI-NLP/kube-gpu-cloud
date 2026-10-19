@@ -1,6 +1,14 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
-## v0.799 현재 — P1-O3/R2-A 진입 guard 세분화·같은 제품 S1 연결
+## v0.800 현재 — P1-O3/R2-A native active 없는 할당·원래 양성 종료 S1 결속
+
+[구현·실제/LOCAL·잔여](../../design/native-page-guard-s1.md)·[봉인 증거](../../evidence/native-page-guard-s1-2026-10-20.json). 실제 pages10/13을 create-entry/native_active_missing으로 확인했고 새 명시 진단22frame/255440byte를 기존 actor/원래 S1·bounded v2/archive/headACK에 연결했다. 기존 typed 실패는 같은 Raw·End=Gap으로 보존하며 새 user-window/authority/회계기0이다. source1933 관련38파일1453수집/실행/통과·신규195·정적5/build3/import2 exit0·기본218 byte 동일·전체 수집/실행0이다.
+
+최종 실제22frame collector의 원래 pidfd 종료 후 수집·native404/task4·CUDA25·세대34/32/109 phase27·자기 정리·기존 설치/제품6 보존과 LOCAL S1/DB/중앙 전송 수용은 구분한다. 실제 제품 source/S1·원래 user 종료 증거의 S1 결속·독립 physical/fence·UserView/LWS 정산은 미수용이다. active 행 부재가 정상 dispatch 바깥 경로인지 누락인지 아직 결정하지 않으며 오류를 지우지 않는다.
+
+**다음 필수 개발·시험:** 원래 task/실행 구간·dispatch 바깥 pages 생성/퇴역을 전향적인 소유·세대 계약으로 포괄한다. 늦은 native join·무시/자동 fallback은 없다. 원래 보유 user pidfd의 양성 종료와 종료 후 원문을 동일 S1에 결속하고, 현재 권한 상실·404·handle 교체·재시작·종료 경쟁과 실행용 live 검사를 분리한다. 이후 독립 allocation/end/fence·전체 FD/VMA/위임·opaque/deferred/GSP·whole factory/live source/S1 → 사용자 GPU/LWS 비영 중앙 정산/지원 다중노드 → 동일 설치P2 → 고정P3/RC·안정 source 전수다. **첫 배포판 미완료**다.
+
+## v0.799 이력 — P1-O3/R2-A 진입 guard 세분화·같은 제품 S1 연결
 
 [구현·계약·실제 한계](../../design/typed-page-guard-postexit.md)·[봉인 증거](../../evidence/typed-page-guard-postexit-2026-10-20.json). 기존 guard를 재사용한 map2/3072byte·FD2 진단과 원래 pidfd 양성 종료 관측을 구현했다. 고정 source1929 관련34파일1176수집/실행/통과·신규43·정적5/wheel4exit0·전체 수집/실행0이다. 기본210 bytecode·이전 wire/회계·현재성/원래 CAS는 유지한다.
 

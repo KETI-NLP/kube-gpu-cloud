@@ -3,7 +3,11 @@
 import ctypes as c
 import struct
 
-from gpu_platform_evidence.runtime_gsp_diagnostic import TASK_LINEAGE_LARGE_MODE, TASK_LINEAGE_MODE
+from gpu_platform_evidence.runtime_gsp_diagnostic import (
+    PAGE_GUARD_MODE,
+    TASK_LINEAGE_LARGE_MODE,
+    TASK_LINEAGE_MODE,
+)
 
 from gpu_platform_agent.rm_task_file_capture import (
     _TaskFileCapture,
@@ -40,6 +44,8 @@ class _TaskLineageCapture(_TaskFileCapture):
                 (_TaskLineageCapture, TASK_LINEAGE_MODE),
                 (_LargeTaskLineageCapture, TASK_LINEAGE_LARGE_MODE),
                 (_PageGuardLineageCapture, TASK_LINEAGE_LARGE_MODE),
+                (_NativePageGuardLineageCapture, TASK_LINEAGE_LARGE_MODE),
+                (_PageGuardS1Capture, PAGE_GUARD_MODE),
             }
         )
         check(self.TASK_ROW_BYTES == 24)
@@ -122,3 +128,26 @@ class _PageGuardLineageCapture(_LargeTaskLineageCapture):
         self._owned()
         check(self.task_read_attempted and self.graph.guard_rows is not None)
         return self.graph.guard_rows
+
+
+class _NativePageGuardGraph(_LargeLineageGraph):
+    def __init__(self, current, scope, *, compact=False):
+        check(compact is True)
+        super().__init__(current, scope, compact=True, guard_pages=True, native_page_sites=True)
+
+
+class _NativePageGuardLineageCapture(_PageGuardLineageCapture):
+    """Explicit v2 private diagnostic; original v1 64-row Raw stays unchanged."""
+
+    def _graph_type(self):
+        return _NativePageGuardGraph
+
+
+class _PageGuardS1Capture(_NativePageGuardLineageCapture):
+    """Same original S1/actor, native Raw and both tables retained together."""
+
+    MODE = PAGE_GUARD_MODE
+
+    def sample(self):
+        original, links = super().sample()
+        return dict(original, frames=(*original["frames"], *self.page_guard_raw())), links
