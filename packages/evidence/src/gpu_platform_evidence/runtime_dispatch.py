@@ -8,6 +8,8 @@ from gpu_platform_evidence.boundary_events import envelope as envelope
 from gpu_platform_evidence.boundary_events import signed as signed
 from gpu_platform_evidence.boundary_events import verify_signed
 from gpu_platform_evidence.node_observation import ZERO, require, sha, shape, uuid
+from gpu_platform_evidence.runtime_gpu_process import PROFILE as GPU_PROCESS_PROFILE
+from gpu_platform_evidence.runtime_gpu_process import snapshot as gpu_process_snapshot
 from gpu_platform_evidence.runtime_sandbox_kernel import ANCHOR_PROFILE, anchor_snapshot
 from gpu_platform_evidence.runtime_sandbox_kernel import snapshot as kernel_snapshot
 from gpu_platform_evidence.runtime_sandbox_process import PROFILE as PROCESS_PROFILE
@@ -93,7 +95,8 @@ def anchor_record_id(binding, value):
 
 
 def process_record_id(binding, value):
-    return digest({"scope": binding, "kind": "SandboxProcess", "snapshot": digest(value)})
+    kind = "GPUProcess" if value.get("profile") == GPU_PROCESS_PROFILE else "SandboxProcess"
+    return digest({"scope": binding, "kind": kind, "snapshot": digest(value)})
 
 
 def replay(bundle, binding, journal_key, expected_head=None):
@@ -132,6 +135,7 @@ def replay(bundle, binding, journal_key, expected_head=None):
     first_gpu_effect = None
     first_gpu_anchor = None
     sandbox_process = None
+    gpu_process = None
     for number, record in enumerate(records, 1):
         body = verify_signed(record, journal_key, JOURNAL)
         shape(
@@ -328,17 +332,25 @@ def replay(bundle, binding, journal_key, expected_head=None):
                 require(original_end == (deadline_kernel or deadline_anchor))
             require(op == close_record_id(binding, payload))
             gpu_allocation_close = payload
-        elif body["kind"] == "SandboxProcess":
-            process_snapshot(payload)
-            require(sandbox_process is None)
+        elif body["kind"] in {"SandboxProcess", "GPUProcess"}:
+            gpu = body["kind"] == "GPUProcess"
+            (gpu_process_snapshot if gpu else process_snapshot)(payload)
+            require(sandbox_process is None and gpu_process is None)
             require(payload["target_sha256"] == binding["target_sha256"])
             require(payload["custody_sha256"] == binding["custody_sha256"])
             require(payload["process"]["boot_id"] == binding["boot_id"])
             require(op == process_record_id(binding, payload))
             owner = operations.get("create", {})
             require(owner.get("process_identity_required") is True and owner["exit_code"] is None)
+            require(
+                owner.get("process_identity_profile", PROCESS_PROFILE)
+                == (GPU_PROCESS_PROFILE if gpu else PROCESS_PROFILE)
+            )
             require(not operations.keys() & (NATIVE_OPERATIONS - {"create"}))
-            sandbox_process = payload
+            if gpu:
+                gpu_process = payload
+            else:
+                sandbox_process = payload
         elif body["kind"] in {"SandboxDeadlineAnchor", "GPUDeadlineAnchor"}:
             from gpu_platform_evidence import runtime_gpu_deadline_kernel as gpu_deadline
 
@@ -656,7 +668,8 @@ def replay(bundle, binding, journal_key, expected_head=None):
                 if process_required:
                     require(
                         operation == "create"
-                        and payload["process_identity_profile"] == PROCESS_PROFILE
+                        and payload["process_identity_profile"]
+                        in {PROCESS_PROFILE, GPU_PROCESS_PROFILE}
                     )
             require(
                 payload["target_sha256"] == binding["target_sha256"]
@@ -684,10 +697,17 @@ def replay(bundle, binding, journal_key, expected_head=None):
                 if operation == "start":
                     require(operations.get("create", {}).get("exit_code") == 0)
                     if operations["create"].get("process_identity_required") is True:
-                        require(sandbox_process is not None)
+                        require(
+                            gpu_process is not None
+                            if operations["create"].get("process_identity_profile")
+                            == GPU_PROCESS_PROFILE
+                            else sandbox_process is not None
+                        )
             operations[operation] = {"operation_id": op, "exit_code": None}
             if operation == "create" and process_required:
                 operations[operation]["process_identity_required"] = True
+                if payload["process_identity_profile"] == GPU_PROCESS_PROFILE:
+                    operations[operation]["process_identity_profile"] = GPU_PROCESS_PROFILE
             if operation in DEVICE_OPERATIONS:
                 operations[operation].update(
                     plan_sha256=payload["plan_sha256"],
@@ -784,7 +804,11 @@ def replay(bundle, binding, journal_key, expected_head=None):
                 and code == 0
                 and entry.get("process_identity_required") is True
             ):
-                require(sandbox_process is not None)
+                require(
+                    gpu_process is not None
+                    if entry.get("process_identity_profile") == GPU_PROCESS_PROFILE
+                    else sandbox_process is not None
+                )
             if operation in DEVICE_OPERATIONS:
                 require(
                     code == 0
@@ -862,4 +886,6 @@ def replay(bundle, binding, journal_key, expected_head=None):
         result["deadline_anchor"] = deadline_anchor
     if sandbox_process is not None:
         result["sandbox_process"] = sandbox_process
+    if gpu_process is not None:
+        result["gpu_process"] = gpu_process
     return result

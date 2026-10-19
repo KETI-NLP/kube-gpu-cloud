@@ -144,6 +144,7 @@ class RuntimeDispatchAuthority:
         self.gpu_installation_reader = self.gpu_installation_reader_pin = None
         self.gpu_recovery_only = self.gpu_mode_pin = gpu_recovery_only
         self.sandbox_native_reader = None
+        self.gpu_native_reader = None
         self.sandbox_installation_reader = None
         self.sandbox_preparation = sandbox_preparation
         self.sandbox_recovery_only = sandbox_recovery_only
@@ -188,6 +189,8 @@ class RuntimeDispatchAuthority:
                     self.gpu_installation_reader_pin.close()
                 if self.sandbox_native_reader is not None:
                     self.sandbox_native_reader.close()
+                if self.gpu_native_reader is not None:
+                    self.gpu_native_reader.close()
                 if self.sandbox_installation_reader is not None:
                     self.sandbox_installation_reader.close()
                 if self.sandbox_kernel_custody is not None:
@@ -229,7 +232,7 @@ class RuntimeDispatchAuthority:
 
     def native_created(self, native):
         """Same fixed native transport's code-zero Create, before result receipt."""
-        reader = self.sandbox_native_reader
+        reader = self.sandbox_native_reader or self.gpu_native_reader
         if reader is not None:
             check(reader.native is native)
             reader.after_create()
@@ -313,12 +316,18 @@ class RuntimeDispatchAuthority:
             state = self.journal.state()  # retained history checked even for a fresh State
             if (
                 self.sandbox_native_reader is not None
+                or self.gpu_native_reader is not None
                 or state["operations"].get("create", {}).get("process_identity_required") is True
+                and not (self.gpu_recovery_only and type(target) is guard.RuntimeTarget)
             ):
                 from gpu_platform_agent.runtime_permission_reader import CentralRuntimePermissions
                 from gpu_platform_agent.runtime_sandbox_process import SandboxNativeCurrentReader
 
-                reader = self.sandbox_native_reader
+                reader = (
+                    self.sandbox_native_reader
+                    if type(target) is SandboxExecutionTarget
+                    else self.gpu_native_reader
+                )
                 check(type(reader) is SandboxNativeCurrentReader)
                 assert reader is not None
                 check(
@@ -327,6 +336,8 @@ class RuntimeDispatchAuthority:
                     and self.current_reader.original_reader is reader
                 )
                 reader._check()
+                if self.gpu_installation_reader is not None:
+                    check(reader.original_reader is self.gpu_installation_reader)
                 if self.sandbox_installation_reader is not None:
                     from gpu_platform_agent.runtime_sandbox_current import InstalledSandboxCurrent
 
@@ -543,9 +554,18 @@ class _Lease:
                 "operation": self.operation,
                 "target_sha256": self.target.sha256,
                 **(
-                    {"process_identity_profile": "original-sandbox-native-process/v1"}
+                    {
+                        "process_identity_profile": (
+                            "original-gpu-native-process/v1"
+                            if self.authority.gpu_native_reader is not None
+                            else "original-sandbox-native-process/v1"
+                        )
+                    }
                     if self.operation == "create"
-                    and self.authority.sandbox_native_reader is not None
+                    and (
+                        self.authority.sandbox_native_reader is not None
+                        or self.authority.gpu_native_reader is not None
+                    )
                     else {}
                 ),
             },

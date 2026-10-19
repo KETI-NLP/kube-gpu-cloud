@@ -748,6 +748,9 @@ def _create_node(
         native.authority = authority
         if installed_gpu:
             current_reader.bind(authority, native, bundle.plan)
+            from gpu_platform_agent.runtime_sandbox_process import OriginalNativeCurrentReader
+
+            OriginalNativeCurrentReader(authority, native, clock=clock)
         if permission_remote is not None:
             # Ongoing NewAdmission/Owned comes from the original history, not
             # the first-call phase. Wrap only the actual original reader.

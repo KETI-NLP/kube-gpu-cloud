@@ -1,4 +1,4 @@
-"""CPU native State/current composition in the original dispatch custody.
+"""CPU/GPU native State/current composition in the original dispatch custody.
 
 Only the original successful Create captures a PID. Restore uses signed original
 raw, not fresh State as a new genesis. Current permission/source/independent OS
@@ -13,6 +13,7 @@ import threading
 from dataclasses import asdict, dataclass
 
 from gpu_platform_evidence import runtime_dispatch as dispatch
+from gpu_platform_evidence import runtime_gpu_process as gpu_contract
 from gpu_platform_evidence import runtime_sandbox_process as contract
 
 from gpu_platform_agent.oci_deadline import bounded_read, start_ticks
@@ -22,7 +23,12 @@ from gpu_platform_agent.runtime_sandbox_execution import (
 )
 from gpu_platform_agent.runtime_sandbox_kernel import CgroupHandle, CgroupIdentity
 from gpu_platform_agent.scoped_runc import _CREATE_COMPLETION, ScopedRunc, opened
-from gpu_platform_agent.scoped_runtime_guard import RuntimeState, validate_current
+from gpu_platform_agent.scoped_runtime_guard import (
+    CurrentRuntime,
+    RuntimeState,
+    RuntimeTarget,
+    validate_current,
+)
 
 
 class SandboxProcessError(ValueError):
@@ -106,17 +112,17 @@ class SandboxProcessSnapshot:
 
     def __post_init__(self):
         check(type(self.process) is NativeProcessIdentity and type(self.cgroup) is CgroupIdentity)
-        contract.snapshot(self.record())
+        _snapshot_contract(type(self)).snapshot(self.record())
 
     def record(self):
         value = asdict(self)
         value["process"]["namespaces"] = [list(p) for p in self.process.namespaces]
-        return {"profile": contract.PROFILE, **value}
+        return {"profile": _snapshot_contract(type(self)).PROFILE, **value}
 
     @classmethod
     def from_record(cls, value):
         try:
-            contract.snapshot(value)
+            _snapshot_contract(cls).snapshot(value)
             process = dict(value["process"])
             process["namespaces"] = tuple(tuple(p) for p in process["namespaces"])
             return cls(
@@ -127,6 +133,42 @@ class SandboxProcessSnapshot:
             )
         except Exception:
             raise SandboxProcessError() from None
+
+
+@dataclass(frozen=True, repr=False)
+class GPUProcessSnapshot(SandboxProcessSnapshot):
+    """Same kernel identity fields, separately typed signed GPU record."""
+
+
+def _snapshot_contract(kind):
+    check(kind in {SandboxProcessSnapshot, GPUProcessSnapshot})
+    return gpu_contract if kind is GPUProcessSnapshot else contract
+
+
+def _process_policy(native):
+    """Closed native target selection, never a caller-supplied PID/provider."""
+    check(type(native) is ScopedRunc)
+    if type(native.target) is SandboxExecutionTarget:
+        return (
+            SandboxProcessSnapshot,
+            CurrentSandboxRuntime,
+            "sandbox_native_reader",
+            "sandbox_process",
+            "SandboxProcess",
+        )
+    check(type(native.target) is RuntimeTarget and native.sandbox_spec is None)
+    return GPUProcessSnapshot, CurrentRuntime, "gpu_native_reader", "gpu_process", "GPUProcess"
+
+
+def _process_group(native):
+    if type(native.target) is SandboxExecutionTarget:
+        parent = native.sandbox_spec.deadline_parent_group or "/gpu-platform"
+        return parent + "/pause-" + native.target.container_id
+    from gpu_platform_agent.oci_deadline import OCIDeadline
+
+    check(type(native.target) is RuntimeTarget and type(native.oci_deadline) is OCIDeadline)
+    check(native.oci_deadline.plan.target.sha256 == native.target.sha256)
+    return native.oci_deadline.group
 
 
 class _InitHandle:
@@ -191,11 +233,15 @@ class SandboxProcessCustody:
     def __init__(self, original, native):
         self.process = self.group = None
         try:
-            check(type(original) is SandboxProcessSnapshot and type(native) is ScopedRunc)
+            check(type(original) is _process_policy(native)[0])
             check(original.target_sha256 == native.target.sha256)
             check(original.custody_sha256 == native.custody_sha256)
-            parent = native.sandbox_spec.deadline_parent_group or "/gpu-platform"
-            check(original.process.cgroup == parent + "/pause-" + native.target.container_id)
+            check(original.process.cgroup == _process_group(native))
+            if type(native.target) is RuntimeTarget:
+                check(
+                    (original.process.uid, original.process.gid)
+                    == (native.target.binding.run_as_user, native.target.binding.run_as_group)
+                )
             check(original.process.boot_id == native.target.scope.boot_id)
             self.original, self.owner_pid = original, os.getpid()
             self.pin = original, self.owner_pid
@@ -225,7 +271,7 @@ class SandboxProcessCustody:
                 setattr(self, name, None)
 
 
-class SandboxNativeCurrentReader:
+class OriginalNativeCurrentReader:
     """Fresh State inside the SAME lease, with nonrecursive State permissions.
 
     Installed before the existing central AND wrapper. Nested State reads use
@@ -237,10 +283,12 @@ class SandboxNativeCurrentReader:
         from gpu_platform_agent.runtime_dispatch_journal import RuntimeDispatchAuthority
 
         check(type(authority) is RuntimeDispatchAuthority and type(native) is ScopedRunc)
-        check(type(native.target) is SandboxExecutionTarget and native.authority is authority)
+        check(native.authority is authority)
+        policy = _process_policy(native)
+        _process_group(native)
         check(callable(clock) and callable(authority.current_reader))
-        check(type(authority.current_reader) is not SandboxNativeCurrentReader)
-        check(authority.sandbox_native_reader is None)
+        check(type(authority.current_reader) is not OriginalNativeCurrentReader)
+        check(authority.sandbox_native_reader is None and authority.gpu_native_reader is None)
         self.authority, self.native, self.clock = authority, native, clock
         self.original_reader = authority.current_reader
         self.owner_pid, self.closed = os.getpid(), False
@@ -254,7 +302,7 @@ class SandboxNativeCurrentReader:
             self.owner_pid,
             native.custody_sha256,
         )
-        authority.sandbox_native_reader = self
+        setattr(authority, policy[2], self)
         authority.current_reader = self
 
     def _check(self):
@@ -271,13 +319,14 @@ class SandboxNativeCurrentReader:
             )
         )
         check(
-            self.authority.sandbox_native_reader is self and self.native.authority is self.authority
+            getattr(self.authority, _process_policy(self.native)[2]) is self
+            and self.native.authority is self.authority
         )
 
     def _held(self, raw):
         if self.custody is None:
             self.custody = SandboxProcessCustody(
-                SandboxProcessSnapshot.from_record(raw), self.native
+                _process_policy(self.native)[0].from_record(raw), self.native
             )
         check(self.custody.original.record() == raw)
         return self.custody
@@ -293,7 +342,7 @@ class SandboxNativeCurrentReader:
             current = self.original_reader(target, operation)
         finally:
             self.frame.base_active = False
-        check(type(current) is CurrentSandboxRuntime)
+        check(type(current) is _process_policy(self.native)[1])
         validate_current(current, target, launch=False, now=self.clock())
         return current
 
@@ -311,7 +360,7 @@ class SandboxNativeCurrentReader:
         entry = state["operations"].get(operation)
         if entry is not None and entry["exit_code"] is not None:
             return current  # Known does not need source or a surviving process.
-        raw = state.get("sandbox_process")
+        raw = state.get(_process_policy(self.native)[3])
         if operation == "start":
             check(raw is not None)
         if raw is not None:
@@ -332,9 +381,10 @@ class SandboxNativeCurrentReader:
         self._check()
         check(self.native._create_completion.get() is _CREATE_COMPLETION)
         journal = self.authority.journal
+        snapshot, _, _, key, kind = _process_policy(self.native)
         entry = journal.state()["operations"].get("create", {})
         check(entry.get("process_identity_required") is True and entry["exit_code"] is None)
-        check(journal.state().get("sandbox_process") is None and self.custody is None)
+        check(journal.state().get(key) is None and self.custody is None)
         captured = []
 
         def capture(state):
@@ -342,12 +392,11 @@ class SandboxNativeCurrentReader:
                 state.status == "created" and state.container_id == self.native.target.container_id
             )
             process = NativeProcessIdentity.inspect_kernel(state.pid)
-            parent = self.native.sandbox_spec.deadline_parent_group or "/gpu-platform"
-            check(process.cgroup == parent + "/pause-" + self.native.target.container_id)
+            check(process.cgroup == _process_group(self.native))
             group_path = "/sys/fs/cgroup" + process.cgroup
             with opened(group_path, directory=True) as fd:
                 group = read_cgroup(fd)
-            original = SandboxProcessSnapshot(
+            original = snapshot(
                 self.native.target.sha256, self.native.custody_sha256, process, group
             )
             held = SandboxProcessCustody(original, self.native)
@@ -361,11 +410,15 @@ class SandboxNativeCurrentReader:
         assert self.custody is not None
         self.custody.inspect()
         raw = captured[0].record()
-        journal.append("SandboxProcess", dispatch.process_record_id(journal.binding, raw), raw)
-        check(journal.state().get("sandbox_process") == raw)
+        journal.append(kind, dispatch.process_record_id(journal.binding, raw), raw)
+        check(journal.state().get(key) == raw)
 
     def close(self):
         if self.custody is not None:
             self.custody.close()
             self.custody = None
         self.closed = True
+
+
+# Existing CPU callers retain the same concrete implementation and record bytes.
+SandboxNativeCurrentReader = OriginalNativeCurrentReader

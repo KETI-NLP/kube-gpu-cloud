@@ -225,7 +225,11 @@ def retain(handler, *, key_file):
                 reader = authority.current_reader
                 check(
                     type(reader) is CentralRuntimePermissions
-                    and reader.original_reader is installed_gpu
+                    and (
+                        reader.original_reader is installed_gpu
+                        or reader.original_reader is authority.gpu_native_reader
+                        and authority.gpu_native_reader.original_reader is installed_gpu
+                    )
                 )
                 body["gpu_native_installation"] = installed_gpu.descriptor(
                     native, handler.installer.plan
@@ -607,6 +611,13 @@ def restore(
         native.authority = authority
         if installed_gpu:
             current_reader.bind(authority, native, plan)
+            if not owned_gpu:
+                from gpu_platform_agent.runtime_sandbox_process import OriginalNativeCurrentReader
+
+                # Never discover a new genesis for old/Unknown native Create.
+                # A legacy unmarked Known Create may be cleaned up, but this
+                # reader will deny a new Start without original process Raw.
+                OriginalNativeCurrentReader(authority, native, clock=clock)
             from gpu_platform_agent.runtime_permission_reader import CentralRuntimePermissions
 
             permissions = CentralRuntimePermissions(

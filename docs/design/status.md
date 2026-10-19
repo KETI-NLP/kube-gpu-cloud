@@ -1,4 +1,14 @@
-# v0.777 현재 — DMA-BUF birth/lookup·관측 worker pidfd 결속·실제28hook/FD원복·관련1853통과
+# v0.778 현재 — GPU 원래 Create 프로세스 결속·Start 재검사·관련1000고유사례수용
+
+[계약·로컬 범위·다음](original-gpu-process-custody.md)·[봉인 증거](../evidence/original-gpu-process-custody-2026-10-19.json). P1-O3/R2-A에서 CPU의 기존 pidfd/cgroup·고정 Create 완료 구현을 GPU 사용자 실행에 재사용했다. 관측 worker가 아니라 원래 사용자 init의 PID/start/boot/승인 nonroot UID·GID/namespace/OCI cgroup을 같은 원래 dispatch journal의 `GPUProcess`에 기록하고 새 Start 전에 재검사한다. 설치 reader→프로세스 reader→중앙 권한 AND를 유지하며 Known/Unknown 복구·기존 Owned 정리는 새 사용자/source 채택 없이 가능하다. 새 source/key/table/journal/회계기0·기존 중앙 usage/release·원장·Credit 재사용이다.
+
+고정 source1869 관련27파일 **1000고유사례 통과·신규34 포함**이다. 최초 수정 source의8×125는996통과/4Go setup오류였고 기존 offline cache를 지정한 같은 source4재시험이 통과했다. 중간 cache 미지정 진단은2setup오류/사적 로그 충돌 internal-error1을 보존했다. 총1008선택·실제 사례 기록1006·runner 행 포함JUnit1007·경고21이며 **단일1000 all-green 실행은 아니다**. 이전 source의945통과/51CPU분기 실패/4cache setup오류·대표2확인·예비 수는 가산0이다. 정적6exit0·wheel328/77source/3exit0·CPU 원문/record ID 및 기존40프로그램 byte 동일·원문142/준비90·옛 Raw165 보존을 대조했다. **전체777파일23943은 수집만·최신 전수 실행0**이다.
+
+새 실제 pilot/GPU 실행·원래 live source/S1·whole 설치·physical/fence·비영 정산/다중노드 수용은0이다. 새 hook/권한/노드/RBAC/OS/driver/제품 설치/제품DB·DB35 변경0·SQL001..062/lock/원본11/동결45·Unknown180/source196/oldGap/Credit/slot 보존·자기 pytest/fixture PG 잔여0이다. 검토/커밋/main clean은 증거 root의 review/postcommit 기록을 따른다.
+
+**다음 개발·시험 P1-O3/R2-A:** 이 원래 사용자 프로세스를 관측 provenance·source/S1/current와 FD/VMA·dup/fork/shared table·위임 수명에 직접 결속한다. Create 완료 신원을 전체 kernel process birth나 worker 관측으로 대체하지 않는다. 다른 constructor/MIG·exact580 완전 지원·독립 allocation/end/fence·지연 완료 뒤 실제 사용자GPU/LWS의 기존 중앙 **비영 정산/지원 다중노드 → 동일 설치P2 → 고정P3/RC·최종 안정 source 전수**다. 같은 승인/ALL3/OS 반복·진단 승격·Unknown 소급·선택 기능0·**첫 배포판 미완료**다.
+
+# v0.777 이력 — DMA-BUF birth/lookup·관측 worker pidfd 결속·실제28hook/FD원복·관련1853통과
 
 [계약·실제/로컬 구분·다음](original-buffer-custody.md)·[봉인 증거](../evidence/original-buffer-custody-2026-10-19.json). exact580의 공개 DMA-BUF 생성 반환→실제 import lookup→원래 typed/native 세대를 결속하고 기존 process incarnation/pidfd로 관측 worker를 pin한다. 같은 native seal counter·원래 actor/S1 Raw COMMIT 후 decode/current·archive/headACK/재전송/재시작·중앙 회계를 재사용한다. 종류별1024/native256 상한을 줄이지 않은4byte typed safe map·Raw77000byte/20조각/25batch·기존40프로그램 byte 동일이다. 새 source/key/table/회계기0·physical/ALL 경계 보존이다.
 

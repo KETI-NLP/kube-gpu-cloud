@@ -1,6 +1,14 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
-## v0.777 현재 — P1-O3/R2-A 원래 buffer birth/lookup 실제 교정, 사용자 process/전체 FD·VMA custody 잔여
+## v0.778 현재 — P1-O3/R2-A 원래 GPU 사용자 init 결속, live source/FD·VMA 수명 잔여
+
+[계약·로컬 범위·다음](../../design/original-gpu-process-custody.md)·[봉인 증거](../../evidence/original-gpu-process-custody-2026-10-19.json). CPU의 기존 pidfd/cgroup·고정 Create 완료 구현을 GPU에 재사용했다. 원래 사용자 init의 PID/start/boot/승인 nonroot UID·GID/namespace/OCI cgroup을 같은 dispatch journal의 `GPUProcess`에 내구 기록하고 새 Start 전에 같은 신원·현재 권한을 재검사한다. 설치/중앙 AND·CAS/불변 이력·Known/Unknown 및 기존 Owned 정리를 유지한다. 새 source/key/table/journal/회계기0이며 중앙 usage/release·원장·Credit을 재사용한다.
+
+고정 source1869 관련27파일 **1000고유사례 통과·신규34 포함**이다. 처음996통과/4Go cache setup오류→같은 source4재통과이며 중간2setup오류/진단 로그 internal-error1도 보존했다. 총1008선택·실제 사례 기록1006·runner 포함JUnit1007·경고21·**단일1000 all-green은 아니다**. 이전 source945통과/51CPU분기 실패/4cache setup오류와 대표2/예비 수는 가산0이다. 정적6exit0·wheel328/77/3exit0·CPU 원문/record ID·40기본프로그램 byte 동일·원문142/준비90/옛 Raw165를 대조했다. **전체777파일23943은 수집만·최신 전수0**이다. 새 실제 pilot/GPU·whole 설치/live source/S1·physical/fence·비영 정산/다중노드 수용0·지속 host/OS/driver/RBAC/제품DB·DB35 변경0·보존 자료/Unknown180/source196/oldGap/Credit/slot·자기 fixture 잔여0이다. 검토/커밋/clean은 같은 root 기록을 따른다.
+
+**다음 개발·시험 P1-O3/R2-A:** 원래 사용자 init을 관측 provenance/source/S1/current 및 FD/VMA·dup/fork/shared table/위임 수명에 직접 결속한다. Create 완료 신원을 전체 kernel process birth/worker 관측으로 승격하지 않는다. 다른 constructor/MIG·exact580 완전 지원·독립 allocation/end/fence·지연 완료도 잔여다. 이어 실제 사용자GPU/LWS의 기존 중앙 **비영 정산/지원 다중노드 → 동일 설치P2 → 고정P3/RC·최종 안정 source 전수**이며 같은 승인/ALL3/OS 반복·진단 승격·Unknown 소급·선택 범위 확대0·**첫 배포판 미완료**다.
+
+## v0.777 이력 — P1-O3/R2-A 원래 buffer birth/lookup 실제 교정, 사용자 process/전체 FD·VMA custody 잔여
 
 [계약·실제/로컬 구분·다음](../../design/original-buffer-custody.md)·[봉인 증거](../../evidence/original-buffer-custody-2026-10-19.json). exact580의 공개 DMA-BUF 생성 반환→실제 import lookup→원래 typed/native 세대를 결속하고 기존 process incarnation/pidfd로 관측 worker를 pin한다. 같은 native seal counter·원래 actor/S1 Raw COMMIT 후 decode/current·archive/headACK/재전송/재시작·중앙 회계를 재사용한다. 종류별1024/native256 상한을 줄이지 않은4byte typed safe map·Raw77000byte/20조각/25batch·기존40프로그램 byte 동일이다. 새 source/key/table/회계기0·physical/ALL 경계 보존이다.
 

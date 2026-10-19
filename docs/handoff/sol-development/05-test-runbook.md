@@ -1,6 +1,26 @@
 # 05 — 개발·시험·빌드·증거 기록 실행 안내
 
-## v0.753 현재 — 실제2hook 수집·root decoder red/green
+## v0.778 현재 — 원래 GPU process와 offline native oracle의 재현
+
+[계약·범위·다음](../../design/original-gpu-process-custody.md)·[최종 source/수집/실행/실패 기록](../../evidence/original-gpu-process-custody-2026-10-19.json). P1-O3/R2-A의 GPU 사용자 init·기존 CPU 공통 구현·설치/복구/중앙 권한·버퍼 회귀27파일을 다룬다. 고정 source1869의1000고유사례를 수용했지만 최초996통과/4Go setup오류→같은 source4재통과이며 단일1000 all-green은 아니다. 중간 cache 미지정 진단의2setup오류와 로그 충돌 internal-error1도 보존한다. 총1008선택·실제 사례 기록1006·합성 runner 행 포함JUnit1007·경고21이고 이전 source945/51실패/4setup오류·대표2/예비 통과는 합산하지 않는다. 전체23943은 수집만이다.
+
+원래 Go oracle을 쓰는 시험은 기존 준비 cache를 **명시**한다. 기본 `.local/runtime-native-go-mod`에 의존성이 없는 상태에서 `GOPROXY=off`만 지정하면 `module lookup disabled`로 setup이 실패한다. 이번에는 그 실제 stderr를 보존하고 아래 기존 cache와 새 private build cache로 같은 네 사례를 재시험했다. 네트워크/의존 다운로드·go/uv 잠금파일 수정·검사 완화·시험 제외는 하지 않는다. cache 경로가 없으면 기존 환경 복구 자료를 확인하며 온라인 fetch로 대체하지 않는다.
+
+```bash
+gp_test_cache=$(mktemp -d /tmp/gp-native-build.XXXXXXXX)
+GPU_PLATFORM_NATIVE_GO_MODCACHE=/tmp/gp313.SOURCE/go-mod \
+GPU_PLATFORM_NATIVE_GO_BUILD_CACHE="$gp_test_cache" \
+GOPROXY=off GOSUMDB=off GOTOOLCHAIN=local GOMAXPROCS=2 GOFLAGS=-p=2 \
+/tmp/gp374.rfGGli80/devsafe/bin/python -B -m pytest -q -p no:cacheprovider \
+  tests/test_runtime_gpu_process.py tests/test_runtime_sandbox_process.py \
+  tests/test_runtime_sandbox_deadline_install.py
+```
+
+DB 시험은 새 짧은 `/tmp` PostgreSQL fixture만 사용한다. 보존35DB·Unknown·Credit·slot·원본/동결 자료는 변경하지 않는다. 긴 시험은 중단/소스 교체 없이 종료를 확인한 뒤 재시험하며 node ID/실제 terminal/JUnit/전후 SHA를 대조한다. OS E2BIG는 pytest 시작 전 실패로 따로 기록하고 긴 node 목록은 파일로 읽어 전달한다. 실패한 사적 진단 출력도 덮어쓰지 않는다.
+
+새 실제 pilot/GPU·source/S1·physical/정산 수용은0이다. 다음은 P1-O3/R2-A의 원래 사용자 process→관측 provenance/source/S1·FD/VMA 수명, 이후 실제 비영 정산/다중노드→동일 설치P2→고정P3/RC·최종 source 전수다. **첫 배포판 미완료**이며 선택 범위를 늘리지 않는다.
+
+## v0.753 이력 — 실제2hook 수집·root decoder red/green
 
 [실제 범위/보정/다음](../../design/gsp-root-request-actual-capture.md)·[봉인 기록](../../evidence/gsp-root-request-actual-capture-2026-10-19.json). private `/tmp/gp764-gsp-live.9Pfs5kTV`를 보존한다. 전후 환경·자기 helper cgroup을 확인하고 승인된2hook/328byte/최대8FD/arm RUN1/선택224byte를 실행했다. 첫 capture는 실제 전후 일치 뒤 기존 decoder의 root class0 거절·exit1이며 FD복원/child EOF 정리만 확인했다. local red3실패/7통과 뒤 한정 보정했고, 최종 실제 capture exit0/stderr0·current32/link/miss0/FD복원·CUDA API15회0/16KiB 전체 왕복/Free/context/exit0을 확인했다. 두 attempt 원문448byte는 private로만 보존하며 params[]/kernel 주소·자격은 출력·커밋하지 않는다.
 

@@ -6,8 +6,12 @@ PROFILE = "original-sandbox-native-process/v1"
 
 
 def snapshot(value):
+    _snapshot(value, PROFILE)
+
+
+def _snapshot(value, profile, *, root=True):
     shape(value, "profile target_sha256 custody_sha256 process cgroup")
-    require(value["profile"] == PROFILE)
+    require(value["profile"] == profile)
     sha(value["target_sha256"])
     sha(value["custody_sha256"])
     process = value["process"]
@@ -16,7 +20,11 @@ def snapshot(value):
     require(type(process["start_ticks"]) is int and 0 < process["start_ticks"] < 2**63)
     uuid(process["boot_id"])
     require(type(process["uid"]) is int and type(process["gid"]) is int)
-    require(process["uid"] == process["gid"] == 0)
+    require(
+        process["uid"] == process["gid"] == 0
+        if root
+        else all(0 < process[n] < 2**31 for n in ("uid", "gid"))
+    )
     require(type(process["cgroup"]) is str and process["cgroup"].startswith("/"))
     require(all(p not in {"", ".", ".."} for p in process["cgroup"].split("/")[1:]))
     namespaces = process["namespaces"]

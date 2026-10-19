@@ -8,13 +8,19 @@ from gpu_platform_evidence import canonical
 
 def configure_process(s, monkeypatch):
     target = s["target"]
-    group = (s["policy"].deadline_parent_group or "/gpu-platform") + "/pause-" + target.container_id
+    group = (
+        s["adapter"].oci_deadline.group
+        if type(target) is p.RuntimeTarget
+        else (s["policy"].deadline_parent_group or "/gpu-platform")
+        + "/pause-"
+        + target.container_id
+    )
     original = p.NativeProcessIdentity(
         200,
         321,
         target.scope.boot_id,
-        0,
-        0,
+        target.binding.run_as_user if type(target) is p.RuntimeTarget else 0,
+        target.binding.run_as_group if type(target) is p.RuntimeTarget else 0,
         group,
         ((1, 2), (3, 4), (5, 6), (7, 8), (9, 10), (11, 12), (13, 14)),
     )

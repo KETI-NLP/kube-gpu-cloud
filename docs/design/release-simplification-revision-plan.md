@@ -1,6 +1,14 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
-## v0.777 현재 — 원래 DMA-BUF birth/lookup과 기존 process pidfd·S1 재사용
+## v0.778 현재 — 기존 CPU 구현을 GPU 원래 사용자 process에 재사용
+
+[계약·로컬 범위·다음](original-gpu-process-custody.md)·[봉인 증거](../evidence/original-gpu-process-custody-2026-10-19.json). P1-O3/R2-A에서 관측 worker와 실제 사용자 init을 구분했다. 같은 원래 Create 완료 안의 pidfd/cgroup·승인 nonroot UID·GID/namespace를 기존 signed dispatch journal에 기록하고 새 Start 전에 다시 검사한다. CPU 원문/record ID·기본40프로그램 byte·설치/current/중앙 AND·Known/Unknown·Owned 정리·중앙 usage/release/원장/Credit을 재사용한다. 새 회계기·source·표·journal·상주 observer나 실제 권한/노드 변경은 없다.
+
+source1869 관련27파일 **1000고유사례 통과·신규34 포함**이다. 996통과/4Go cache setup오류 뒤 같은 source4재통과다. 중간2setup오류/진단 로그 internal-error1까지 보존하며 총1008선택·사례 기록1006·JUnit1007·경고21·**단일1000 all-green 아님**을 명시한다. 이전 source의945/51CPU분기실패/4cache setup오류·대표2·예비 수는 합산0이다. 정적6·wheel328/77/3exit0·원문142/준비90·옛 Raw165·SQL001..062/lock/원본11/동결45 보존을 대조했다. **전체777파일23943은 수집만/최신 전수0**다. 새 실제 GPU/pilot·whole 설치/live source/S1·physical/fence·비영 정산/다중노드 수용0·DB35/Unknown180/source196/oldGap/Credit/slot 보존이며 검토/커밋/clean은 같은 root 기록을 따른다.
+
+**다음 P1-O3/R2-A:** 원래 사용자 프로세스를 관측 provenance/source/S1/current와 FD/VMA·dup/fork/shared table/위임 수명에 직접 연결한다. 다른 constructor/MIG·exact580 완전 지원·독립 allocation/end/fence·지연 완료 뒤 실제 사용자GPU/LWS·기존 중앙 **비영 정산/지원 다중노드 → 동일 설치P2 → 고정P3/RC·최종 안정 source 전수**를 닫는다. 관측 worker나 Create 완료를 전체 process birth로 승격하지 않으며 같은 승인/ALL3/OS 반복·Unknown 소급·새 source/project 우회·선택 UI/부가 기능0·**첫 배포판 미완료**다.
+
+## v0.777 이력 — 원래 DMA-BUF birth/lookup과 기존 process pidfd·S1 재사용
 
 [계약·실제/로컬 구분·다음](original-buffer-custody.md)·[봉인 증거](../evidence/original-buffer-custody-2026-10-19.json). exact580의 공개 DMA-BUF 생성 반환→실제 import lookup→원래 typed/native 세대를 결속하고 기존 process incarnation/pidfd로 관측 worker를 pin한다. 같은 native seal counter·원래 actor/S1 Raw COMMIT 후 decode/current·archive/headACK/재전송/재시작·중앙 회계를 재사용한다. 종류별1024/native256 상한을 줄이지 않은4byte typed safe map·Raw77000byte/20조각/25batch·기존40프로그램 byte 동일이다. 새 source/key/table/회계기0·physical/ALL 경계 보존이다.
 

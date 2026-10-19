@@ -213,7 +213,8 @@ def test_first_GPU_reader_before_node_signed_origin_and_original_deadline_withou
     node, receipt = create(s)
     h = node.handler
     assert type(h.authority.current_reader) is CentralRuntimePermissions
-    assert h.authority.current_reader.original_reader is s["reader"]
+    assert h.authority.current_reader.original_reader is h.authority.gpu_native_reader
+    assert h.authority.gpu_native_reader.original_reader is s["reader"]
     body, _, _, _ = bootstrap.load(str(h.authority.journal.directory), receipt)
     assert body["gpu_native_installation"] == s["reader"].descriptor(h.native, h.installer.plan)
     assert body["gpu_permissions"] == h.authority.current_reader.gpu_binding

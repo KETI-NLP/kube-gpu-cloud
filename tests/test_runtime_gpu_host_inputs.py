@@ -108,7 +108,8 @@ def test_final_spec_concrete_reader_before_first_node_preserves_original_member_
     config, h = r["config"], node.handler
     assert type(config.reader) is InstalledGPUCurrent and config.attempted
     assert type(h.authority.current_reader) is CentralRuntimePermissions
-    assert h.authority.current_reader.original_reader is config.reader
+    assert h.authority.current_reader.original_reader is h.authority.gpu_native_reader
+    assert h.authority.gpu_native_reader.original_reader is config.reader
     assert config.installation.target == r["s"]["bundle"].target
     assert config.reader.original_shim == shim
     body = bootstrap.load(str(h.authority.journal.directory), receipt)[0]

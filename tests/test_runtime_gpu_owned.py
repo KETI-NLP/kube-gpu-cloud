@@ -115,13 +115,21 @@ def retained(setup, tmp_path, monkeypatch, request):
                 "GPUKernelPin", boundary.record_id(journal.binding, "GPUKernelPin", value), value
             )
         original.close()  # TEST original owner loss; durable pin receipt retained.
-    if history in {"program", "ready", "link-ready", "pin-ready", "pin-program-only"}:
+    if history in {
+        "program",
+        "ready",
+        "link-ready",
+        "pin-ready",
+        "pin-program-only",
+        "process-known",
+        "process-unknown",
+    }:
         journal.append(
             "GPUKernelProgram",
             boundary.record_id(journal.binding, "GPUKernelProgram", payload),
             payload,
         )
-    if history in {"ready", "link-ready", "pin-ready"}:
+    if history in {"ready", "link-ready", "pin-ready", "process-known", "process-unknown"}:
         journal.append(
             "GPUKernelReady",
             boundary.record_id(journal.binding, "GPUKernelReady", payload),
@@ -173,6 +181,43 @@ def retained(setup, tmp_path, monkeypatch, request):
         node.device._append("DeviceProgram", op, dict(operation=op, program=asdict(app_pin)))
         node.device._append("Receipt", op, dict(operation=op, exit_code=0, program=asdict(app_pin)))
         flags["programs"][702] = app_pin
+    if history in {"process-known", "process-unknown"}:
+        from gpu_platform_agent.runtime_sandbox_process import (
+            CgroupIdentity,
+            GPUProcessSnapshot,
+            NativeProcessIdentity,
+        )
+        from gpu_platform_evidence import runtime_dispatch as dispatch
+        from gpu_platform_evidence.runtime_gpu_process import PROFILE
+
+        # Explicit signed historical fixture; no user process/OS/GPU effect.
+        op_id = dispatch.operation_id(journal.binding, "create")
+        journal.append(
+            "Dispatch",
+            op_id,
+            dict(
+                operation="create",
+                target_sha256=h.native.target.sha256,
+                process_identity_profile=PROFILE,
+            ),
+        )
+        if history == "process-known":
+            raw = GPUProcessSnapshot(
+                h.native.target.sha256,
+                h.native.custody_sha256,
+                NativeProcessIdentity(
+                    200,
+                    321,
+                    h.native.target.scope.boot_id,
+                    h.native.target.binding.run_as_user,
+                    h.native.target.binding.run_as_group,
+                    h.native.oci_deadline.group,
+                    ((1, 2),) * 7,
+                ),
+                CgroupIdentity(21, 23, 0, 0, 0o40755),
+            ).record()
+            journal.append("GPUProcess", dispatch.process_record_id(journal.binding, raw), raw)
+            journal.append("Receipt", op_id, dict(operation="create", exit_code=0))
     before = journal.bundle()
     directory = str(journal.directory)
     h.authority.close()
@@ -279,6 +324,22 @@ def restore(s, **changes):
 
 def request(node, op):
     return dict(operation=op, target_sha256=node.target_sha256, custody_sha256=node.custody_sha256)
+
+
+@pytest.mark.parametrize("retained", ["process-known", "process-unknown"], indirect=True)
+def test_original_gpu_process_marker_does_not_require_dead_user_or_new_source_for_owned_cleanup(
+    retained,
+):
+    s = retained
+    with restore(s) as node:
+        h = node.handler
+        assert h.authority.gpu_native_reader is None
+        assert h.authority.journal.bundle() == s["before"]
+        assert node.dispatch(request(node, "kill"))["native_invoked"]
+        with pytest.raises(node_mod.GPUNodeError):
+            node.dispatch(request(node, "start"))
+        assert h.authority.journal.state()["operations"]["create"]["process_identity_required"]
+        assert not h.authority.journal.state()["release_verified"]
 
 
 @pytest.mark.parametrize("retained", ["link-ready"], indirect=True)

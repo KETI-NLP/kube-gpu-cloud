@@ -325,11 +325,17 @@ class InstalledGPUCurrent:
             )
         )
         reader = self.authority.current_reader
-        check(
-            reader is self
-            or type(reader) is CentralRuntimePermissions
-            and reader.original_reader is self
+        from gpu_platform_agent.runtime_sandbox_process import OriginalNativeCurrentReader
+
+        native_reader = (
+            reader.original_reader if type(reader) is CentralRuntimePermissions else reader
         )
+        if type(native_reader) is OriginalNativeCurrentReader:
+            check(native_reader is self.authority.gpu_native_reader)
+            check(native_reader.original_reader is self)
+            native_reader._check()
+        else:
+            check(native_reader is self)
         if type(reader) is CentralRuntimePermissions:
             reader.check_gpu_binding()
         check(self.authority.allocation_head_reader is self.head)
