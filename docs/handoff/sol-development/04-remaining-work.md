@@ -1,6 +1,14 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
-## v0.757 현재 — 커널 완료 출처 실제 수용·완전 native 이력/S1 연결 잔여
+## v0.758 현재 — bounded native 이력 실제 수용·원래 S1/chunk 연결 잔여
+
+[구현/실제/다음 계약](../../design/rm-native-dispatch-history.md)·[봉인 기록](../../evidence/rm-native-dispatch-history-2026-10-19.json). 덮어쓰기 없는1024×64byte·명령/ABI opaque 보존·CAS publication/단방향 seal·inflight/순서/포화/유실·로컬 epoch+sequence 세대를 구현했다. 기존source1755 불변/현재1758·새 source/key/회계기0이며 원래 source/S1·전체 GPU·physical·정산 권위는 없다.
+
+같은 승인 Spark의1hook·state328+event64KiB·관측FD7/nativeFD3·arm1/seal1/batch1에서 **15개 kernel dispatch/root3·객체6세대/객체 숫자 재사용 구분/parameter·native0/current46/miss0/자기 root3단회Free/FD복원/exit0·22명령exit0**다. GPU application/host/권한/OS/driver/whole설치/DB35/Unknown/중앙정산 변경0이다. 관련13파일 **904수집/실행/통과·신규59·실패/오류/skip0**, 최신 전체 **707파일22697수집만**이다. 초기 오류/중간·이전 통과 가산0·보존45/원본11/SQL001..062/uv.lock 유지다. 기준1751/22448 원래전수는 같은46489·04:05:29UTC20993 닫힌통과/실패·skip0/7terminal·1live이며 실제 terminal/감사 전 main 통합0이다.
+
+다음 **P1-O3/R2**: 원래 actor/source/S1·GSP allocation/Free/queue의 causal 결속, 기존32768byte envelope에 대한 원문/원래 서명·순서 보존 chunk를 기존 journal/outbox/raw/archive/headACK에 연결·부분/중복/순서 역전/응답 유실/철회/재시작·상한 거절을 검증한다. 고정 raw65616byte를 그대로 넣거나 한도를 높여 우회하지 않는다. 실제 DUP/SHARE/legacy/XFER/지연·전체 범위 적격성/독립 allocation/end/fence/FD-VMA는 잔여다. 이어 같은 사용자GPU/LWS·중앙 **비영** 정산/다중노드→같은 설치P2→고정P3/RC·최종 안정소스 전수로 종료한다. 과거 Gap/Unknown 소급·새 source 우회·같은 ALL3/OS/재승인/선택기능0·첫 배포판 미완료다.
+
+## v0.757 이력 — 커널 완료 출처 실제 수용·완전 native 이력/S1 연결 잔여
 
 [구현/실제/다음 계약](../../design/rm-kernel-dispatch-witness.md)·[봉인 검증](../../evidence/rm-kernel-dispatch-witness-2026-10-19.json). 사용자 버퍼 반환 재독이 아니라 공개 trace 가능한 OS wrapper의 RM CALL 직후+1492에서 실제 kernel `arg_copy`의 scalar24byte만 읽었다. 자기 native root와 kernel dispatch/parameter0·반환 handle/worker 일치·1hook/map328/관측FD5/nativeFD1/단회 arm/read·current23·link/miss0·profiler/FD복원·Free0/exit0·22명령exit0이다. root 한 건의 성공 출처이며 원래 source/S1/세대/연속 inventory/physical/LWS/정산 수용은 아니다.
 

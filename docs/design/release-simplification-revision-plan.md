@@ -1,6 +1,12 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
-## v0.757 현재 — mutable 결과 재독 제외 유지·커널 결과 출처의 실제 수용
+## v0.758 현재 — 승인 범위 내 연속 이력 수용·기존 전달 경로의 크기 경계 명시
+
+[연속 native 이력/재사용 세대](rm-native-dispatch-history.md)·[봉인 검증](../evidence/rm-native-dispatch-history-2026-10-19.json). 같은 dedicated 개발 Spark/helper/권한에서 영향 차이를1hook 유지·map64KiB 추가·관측FD5→7/nativeFD3으로 구체화해 반복 승인 없이 진행했다. 여러 자기 root/object의15개 kernel 결과·재사용 세대를 실제 검증했고 정리/FD복원을 확인했다. 기존 collector 소유권/현재성/단회 arm/정리를 재사용하고 새 회계기나 강제 해제는 만들지 않았다.
+
+관련904통과·신규59·최신22697수집만·전체 원래22448 reader 유지다. 현재 source/S1가 이 batch를 수용한다고 표시하지 않는다. raw65616byte는 기존32768byte 서명 envelope를 넘으므로 다음 구현은 기존 journal/outbox/archive/headACK의 원문/원래 서명·순서 보존 chunk와 유실/중복/철회/재시작이다. 크기 제한 상향·진단 authority 승격·과거 Gap 소급이나 새source 우회는 없다. causal/전체 범위/독립 end/fence→동일 사용자GPU/LWS·비영정산/다중노드→동일설치P2→고정P3/RC·최종전수라는 첫 배포판 종료 범위를 유지하며 미완료다.
+
+## v0.757 이력 — mutable 결과 재독 제외 유지·커널 결과 출처의 실제 수용
 
 [커널 RM 완료 witness](rm-kernel-dispatch-witness.md)·[봉인 기록](../evidence/rm-kernel-dispatch-witness-2026-10-19.json). v737의 사용자 버퍼 경로 제외를 재대조하고, 실제 커널 결과가 아직 user-copy 전인 공개 wrapper+1492를 exact ELF/C ABI로 특정했다. 같은 승인 환경에서 비활성 offset2개 등록·FD복원을 먼저 확인한 뒤 hook1·kernel scalar24byte로 자기 native root의 성공을 실제 포착했다. notrace/core 보호·권한/OS를 바꾸거나 단일 root/Free0을 전체 authority로 올리지 않았다.
 

@@ -1,4 +1,14 @@
-# v0.757 현재 — 실제 커널 RM 완료 출처·관련845통과·원래 세대 연결 잔여
+# v0.758 현재 — 실제 연속 native 이력·재사용 세대 구분·관련904통과
+
+[구현/실제/다음](rm-native-dispatch-history.md)·[봉인 기록](../evidence/rm-native-dispatch-history-2026-10-19.json). 같은 공개 wrapper1hook에 덮어쓰기 없는1024×64byte 이력과 단방향 seal을 구현했다. unknown 명령/ABI도 순번으로 보존·hole/포화/현재성/종료 경쟁은 Gap, token은 capture epoch+원래 sequence다. 기존1755생산/시험은 불변이며 새 source/key/원장/회계기0이다.
+
+같은 승인 Spark에서 **15dispatch·root3/객체6세대·같은 객체 숫자 재사용 구분·parameter/native 모두0**, state328+event64KiB/관측FD7/nativeFD3/arm1·seal1/batch1(state2·event15읽기)/current46·link/miss0·자기 root Free3단회/FD집합 복원·actual exit0·Kubernetes22명령exit0다. GPU application·host 파일/권한/OS/driver/DB35/Unknown/정산 변경0·whole설치/API-worker rollout0이다. native 메타데이터 이력이며 원래 source/S1·전체 GPU·physical·정산 권위는 false다.
+
+**관련13파일904수집/실행/통과·신규59·실패/오류/skip0·warning2**, 최신 source1758의 **707파일22697수집만·최신 전수 실행0**이다. 정적7+관련2명령exit0·공개 C10layout/선언14 compile/run0(ARM/GPU 아님)·audit cafeab/결과087ea9/raw73이다. 초기 syntax/경쟁 기대/CPU fixture/타입 진단은 보정·중간30/52/59와 이전845는 가산0이다. SQL001..062/uv.lock/보존45/원본11 유지다. 원래1751/22448전수는 같은 session46489·04:05:29UTC20993 닫힌통과/실패·skip0/7terminal·1live이며 actual terminal/감사 전 main 고정·별도 branch 검토/커밋이다.
+
+다음 **P1-O3/R2**는 원래 actor/source/S1·GSP/queue의 causal 결속과 기존32768byte envelope에 맞는 원문/원래 서명 보존 chunk→기존 journal/outbox/raw/archive/headACK·유실/중복/순서/철회/재시작 시험이다. 현재 raw65616byte는 그대로 전달할 수 없으며 전역 한도 상향/새 source 우회·전체 관측 승격은 하지 않는다. 명시적580 완전 범위·독립 allocation/end/fence/FD-VMA→같은 사용자GPU/LWS·중앙 **비영** 정산/다중노드→동일 설치P2→고정P3/RC·최종 안정소스 전수다. 같은 승인/ALL3/OS/단일root 반복·선택기능0·첫 배포판 미완료다.
+
+# v0.757 이력 — 실제 커널 RM 완료 출처·관련845통과·원래 세대 연결 잔여
 
 [구현/실제 커널 결과/다음](rm-kernel-dispatch-witness.md)·[봉인 기록](../evidence/rm-kernel-dispatch-witness-2026-10-19.json). mutable user ioctl readback은 계속 제외하고 공개 trace 가능 OS wrapper의 RM 호출 직후+1492에서 커널 scalar 헤더만 읽는 내부 collector를 구현했다. 고정 signed ARM ELF2080byte/SHA·CALL/RELA/8명령·수정 없는 NVOS 선언3/host C assertion15를 대조했다. 같은 Spark에서 두 offset 비활성 등록만 먼저 확인하고, 실제 자기 native root의 커널 dispatch/parameter0·반환 root/worker 일치를 포착했다.
 
