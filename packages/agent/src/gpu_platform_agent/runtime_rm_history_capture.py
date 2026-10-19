@@ -19,6 +19,7 @@ from gpu_platform_agent import rm_allocation_inventory as allocation_inventory
 from gpu_platform_agent import rm_dispatch_lineage as lineage
 from gpu_platform_agent import rm_gsp_call_decode as joint
 from gpu_platform_agent import rm_gsp_rpc_lifetimes as rpc_lifetimes
+from gpu_platform_agent import rm_import_invocation_decode as imports
 from gpu_platform_agent import rm_resource_ownership as ownership
 from gpu_platform_agent.gsp_queue_incarnation_trace import _IncarnationTrace
 from gpu_platform_agent.gsp_queue_trace import _QueueTrace
@@ -29,6 +30,7 @@ from gpu_platform_agent.rm_allocation_descriptor_trace import _AllocationTrace
 from gpu_platform_agent.rm_dispatch_history import _HistoryTrace
 from gpu_platform_agent.rm_gsp_call_trace import _JointTrace
 from gpu_platform_agent.rm_history_actor_port import _HistoryPort
+from gpu_platform_agent.rm_import_invocation_capture import _ImportCapture
 from gpu_platform_agent.runtime_gsp_origin import OriginalGSPOriginCapture
 from gpu_platform_agent.runtime_gsp_raw import check, closed
 from gpu_platform_agent.runtime_rm_cleanup_probe import _context
@@ -42,6 +44,7 @@ RECEIPT_QUEUE_PROFILE = "runtime-original-rm-gsp-receipt-queue/v1"
 QUEUE_WINDOW_PROFILE = "runtime-original-rm-gsp-queue-window/v1"
 QUEUE_INCARNATION_PROFILE = "runtime-original-rm-gsp-queue-incarnation/v1"
 ALLOCATION_INVENTORY_PROFILE = "runtime-original-rm-allocation-inventory/v1"
+IMPORT_INVOCATION_PROFILE = "runtime-original-rm-import-generations/v1"
 PROFILES = {
     PROFILE: contract.HISTORY_MODE,
     JOINT_PROFILE: contract.JOINT_MODE,
@@ -51,6 +54,7 @@ PROFILES = {
     QUEUE_WINDOW_PROFILE: contract.QUEUE_WINDOW_MODE,
     QUEUE_INCARNATION_PROFILE: contract.QUEUE_INCARNATION_MODE,
     ALLOCATION_INVENTORY_PROFILE: contract.ALLOCATION_INVENTORY_MODE,
+    IMPORT_INVOCATION_PROFILE: contract.IMPORT_INVOCATION_MODE,
 }
 
 
@@ -69,6 +73,7 @@ class OriginalRMHistoryCapture(OriginalGSPOriginCapture):
         self.last_incarnation = None
         self.last_resource_inventory = None  # Derived only after SAME original Raw COMMIT.
         self.last_allocation_inventory = None
+        self.last_import_inventory = None
         super().__init__(capture)
 
     def __repr__(self):
@@ -85,6 +90,8 @@ class OriginalRMHistoryCapture(OriginalGSPOriginCapture):
         return self.recorder.dispatch_scope(mode=self.MODE)
 
     def _trace_factory(self):
+        if self.MODE == contract.IMPORT_INVOCATION_MODE:
+            return _ImportCapture
         if self.MODE == contract.ALLOCATION_INVENTORY_MODE:
             return _AllocationTrace
         if self.MODE == contract.QUEUE_INCARNATION_MODE:
@@ -171,7 +178,15 @@ class OriginalRMHistoryCapture(OriginalGSPOriginCapture):
                     frames=tuple(bytes.fromhex(frame) for frame in value["frames"]),
                     status=value["status"],
                 )
-                if self.MODE == contract.ALLOCATION_INVENTORY_MODE:
+                if self.MODE == contract.IMPORT_INVOCATION_MODE:
+                    observed_imports = imports.decode(
+                        projection, self.scope, current=self._dispatch_scope
+                    )
+                    self.last_import_inventory = observed_imports
+                    self.last_allocation_inventory = observed_imports.allocations
+                    self.last_resource_inventory = observed_imports.allocations.references
+                    self.last_diagnostic = observed_imports.allocations.native
+                elif self.MODE == contract.ALLOCATION_INVENTORY_MODE:
                     allocation_result = allocation_inventory.decode(
                         projection, self.scope, current=self._dispatch_scope
                     )

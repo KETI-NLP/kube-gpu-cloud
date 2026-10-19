@@ -1,4 +1,14 @@
-# v0.774 현재 — import backing 분류 누락 보정·복제 참조 연결·관련715통과
+# v0.775 현재 — 원래 import 생성/해제와 native 호출 결속·실제6hook/FD원복·관련1587통과
+
+[생산 계약·실제/로컬 구분·다음](original-native-import-generations.md)·[봉인 증거](../evidence/original-native-import-generations-2026-10-19.json). exact580 기존 typed import 생성 세대를 같은 native active slot/arg-copy/worker에 진입부터 결속하고 반환에서 다시 검사한다. 기존 generation CAS·native seal callback counter·원래 actor/S1 Raw COMMIT 후 decode/current·archive/headACK/재시작·중앙 회계를 재사용한다. 전체 안전 map을 복사해 부분 발행을 숨기지 않으며, 성공 class0x71 constructor의 원래 callback 누락은 Gap이다. 선택된6hook/10map/value178680byte·FD30·96byte frame·Raw82192byte/21조각/26batch다. FD/주소 번호·private driver field 출력0·새 source/key/table/journal/회계기0·기본 import bytecode/physical/ALL 경계 보존이다.
+
+같은 승인 Spark 읽기19+actual22명령exit0·current87·**native13/참조5/import1·원래 호출 slot11·같은 import 해제 반환**, link6/miss0·자기 Root2 단회 Free/export FD 정리·부모 FD 집합 복원을 확인했다. 자기16KiB NO_MAP/DMA-BUF export/dup/import와18component의 사적 메모리 실행이다. 임시 hook/메모리/FD의 커널 효과는 있었으나 지속 host/RBAC/OS/driver/서비스/제품 설치/제품DB 변경0·22prefix digest 불변이다. **whole 설치·원래 제품 live source/S1·외부 backing/process birth·완전 GPU/physical/fence·GPU 비영 정산/다중노드 수용은 아니다.** 실제 원문 로컬 TEST 재생2회도 이 경계를 유지한다.
+
+최종 고정 source1852 **관련39파일1587수집/실행/통과·신규61 포함·실패/오류/skip0·warning15(3/3/2/7)**·disjoint397/397/397/396 terminal/JUnit/node ID/전후SHA·정적6/회귀4exit0·auditf6dda592/result69c221cf/raw193다. 첫 회귀1365통과/222TEST 초기화누락 실패는 모두 종료/보존 후 TEST3줄만 보정했고, 520보정시험·준비20/12/43 등은 가산0이다. 실제18body와 wheel321/76source/import3exit0의 생산 byte는 최종과 같다. **전체768파일23773는 수집만·최신 전수 실행0**이다. SQL001..062/lock/원본11/동결45/옛 Raw76·서명/DB35/Unknown180/source196/oldGap/Credit/slot·자기 pytest/fixture PG 잔여0을 대조했다. 검토/커밋/clean은 같은 root 기록을 따른다.
+
+**다음 P1-O3/R2-A:** 이 원래 import 세대에 기존 prospective SGT/DMA 생성 세대를 직접 결합하고 외부 FD 객체/process birth·dup/import/위임 custody·원래 source/S1/current를 닫는다. 다른 constructor descriptor·실패/포화/MIG/경쟁/재시작·독립 allocation/end/fence/FD-VMA·대상 pool/firmware 지연 완료도 잔여다. 이어 실제 사용자GPU/LWS·기존 중앙 **비영 정산/지원 다중노드 → 동일 설치P2 → 고정P3/RC·최종 안정 source 전수**다. 같은 승인/ALL3/OS 반복·진단 승격·Unknown 소급·선택 기능 확장0·**첫 배포판 미완료**다.
+
+# v0.774 이력 — import backing 분류 누락 보정·복제 참조 연결·관련715통과
 
 [구현·미완료·다음](native-backing-obligations.md)·[봉인 증거](../evidence/native-backing-obligations-2026-10-19.json). P1-O3/R2-A의 exact580 일반 allocation 경로에서도 class0x3E/0x71 backing 미해결을 유지하도록 보정했다. 같은 original Raw의 메모리 origin/직접·전이 복제 참조 구간을 연결하고 exporter native Free 뒤 수신 참조를 지우지 않는다. descriptor 누락·FD/주소 존재는 외부 backing 신원이 아니며 모든 관측 참조가 종료되어도 외부 backing/FD-VMA/process birth/지연 완료는 미해결이다. 기존 S1 Raw COMMIT 후·최종 current 재검사/불변 전달·중앙 회계를 재사용한다. 새 hook/map/mode/source/key/journal/회계기0·기존 producer/physical/ALL guard byte 불변이다.
 

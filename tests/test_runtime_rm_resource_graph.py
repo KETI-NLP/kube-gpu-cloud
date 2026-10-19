@@ -447,6 +447,9 @@ def native(monkeypatch, cls, *, fail_at=None, fault=None):
     trace.__class__ = cls
     trace.group_id, trace.level, trace.rm = 77, 4, True
     trace.resource_pins = trace.io_pins = None
+    # This syscall fixture deliberately bypasses _ResourceTrace.__init__.
+    # Model the default (unbound) option explicitly, like the other pins.
+    trace.native = trace.binding_fd = trace.binding_pin = None
     trace.CREATE_FUNCTION, trace.DESTROY_FUNCTION = cls.FUNCTIONS
     trace.KERNEL_MODULE, trace.pages = "nvidia", None
     if cls is m._DMA:

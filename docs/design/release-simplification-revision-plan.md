@@ -1,6 +1,16 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
-## v0.774 현재 — 기존 경로의 import 미해결 누락 보정·새 진단/회계기 없이 복제 연결
+## v0.775 현재 — 기존 import 생산 세대·원래 native 호출·S1 결속과 실제 교정
+
+[계약·실제/로컬 구분·다음](original-native-import-generations.md)·[봉인 근거](../evidence/original-native-import-generations-2026-10-19.json). exact580 기존 typed import tracker를 재사용해 원래 native slot/arg-copy/worker를 진입부터 결속/반환 재검사한다. 같은 seal callback counter·원래 S1 COMMIT 후 decode/current·기존 내구 전달/재시작/중앙 journal·회계를 유지하며 새 추상 provider나 회계기로 대체하지 않았다. 선택6hook/FD30·전체 safe map 복사·기존 상한 안21조각/26batch·기본 import bytecode/physical/ALL 경계를 보존한다.
+
+동일 승인 Spark에서 자기16KiB NO_MAP/DMA-BUF export/dup/import를 native13/참조5/import1/원래 slot11·같은 import 해제 반환·6link/miss0·Root2단회Free/FD원복으로 교정했다. 읽기19+actual22명령exit0·current87·지속 설정/RBAC/서비스/설치/DB 변경0이다. 이는 whole 설치·원래 제품 live source/S1·외부 backing/process birth·physical/fence·GPU 비영 정산/다중노드 수용이 아니다. 로컬 실제원문 재생2회·wheel321/76source/import3exit0·실제18body도 최종 생산 byte와 대조한다.
+
+최종 source1852 **관련1587수집/실행/통과·신규61 포함·실패/오류/skip0·warning15**·정적6/회귀4exit0·auditf6dda592/result69c221cf/raw193다. 첫1365통과/222fixture 초기화누락 실패는 모두 종료/보존 후 TEST3줄 보정, 별도520·준비시험 가산0이다. 전체23773은 수집만이며 SQL001..062/lock/원본11/동결45/옛 Raw76/DB35/Unknown/oldGap/Credit/slot·자기 fixture 종료를 대조했다.
+
+다음 필수 **P1-O3/R2-A**는 원래 import와 기존 prospective SGT/DMA 생성 세대의 직접 결합 및 외부 FD 객체/process birth·복제/import/위임 custody·원래 source/current다. 누락/실패/MIG/경쟁/재시작·독립 allocation/end/fence/FD-VMA·pool/firmware 완료 후 실제 사용자GPU/LWS·중앙 비영 정산/지원 다중노드 → 동일 설치P2 → 고정P3/RC·최종 안정 source 전수로 끝낸다. 같은 승인/ALL3/OS 반복·진단 승격·Unknown 소급·선택 기능0·**첫 배포판 미완료**다.
+
+## v0.774 이력 — 기존 경로의 import 미해결 누락 보정·새 진단/회계기 없이 복제 연결
 
 [구현·증거 수준·다음](native-backing-obligations.md)·[봉인 근거](../evidence/native-backing-obligations-2026-10-19.json). exact580 일반 allocation constructor에서도 메모리 backing 미해결을 표시하고 같은 original Raw의 origin/alias 참조 구간을 연결했다. exporter Free가 수신 참조를 없애지 않으며 descriptor 부재·모든 관측 native 참조 종료도 외부 backing/물리 완료가 아니다. 원래 S1/current·전달/재시작·중앙 journal/회계를 재사용한다. 새 hook/map/mode/source/key/회계기0·producer/physical/ALL guard와 옛 Raw/서명 불변이다.
 

@@ -142,8 +142,15 @@ class _Resource(_Lifecycle, _Program):
         self.flags(11, 27)
 
 
-def resource_program(generation, backings, kind, dma, imported, *, sgt=False):
-    p = _Resource()
+def resource_program(
+    generation, backings, kind, dma, imported, *, sgt=False, native_invocation=None
+):
+    if native_invocation is None:
+        p = _Resource()
+    else:
+        from gpu_platform_agent.rm_import_invocation_program import _BoundImportProgram
+
+        p = _BoundImportProgram(native_invocation)
     p.counter, p.objects_fd, p.history_fd = generation
     p.backings, p.kind, p.dma, p.imported, p.rw = backings, kind, dma, imported, False
     p.sgt = sgt

@@ -33,6 +33,7 @@ class _ResourceTrace(RMOSBlockTrace):
         imported=None,
         registered=None,
         export_ops=None,
+        native=None,
     ):
         check(type(self) in {_System, _Contiguous, _DMA, _Import, _SGT, _Export})
         check(
@@ -41,6 +42,16 @@ class _ResourceTrace(RMOSBlockTrace):
             else type(export_ops) is int and 2**32 <= export_ops < 2**64
         )
         self.export_ops = export_ops
+        if native is not None:
+            from gpu_platform_agent.rm_allocation_descriptor_trace import _AllocationTrace
+
+            check(type(self) is _Import and type(native) is _AllocationTrace)
+            native._fresh()
+            check(native.started and not native.closed and not native.arm_attempted)
+            check((group_id, level) == (native.scope.group_id, native.scope.level))
+            self.THREAD_VALUE_BYTES = 96
+        self.native = native
+        self.binding_fd = self.binding_pin = None
         check(
             pages is None
             if self.MODE != "rm_dma"
@@ -87,7 +98,7 @@ class _ResourceTrace(RMOSBlockTrace):
         self.scope_pin = self._scope()
 
     def _scope(self):
-        return (
+        result = (
             *super()._scope(),
             self.MODE,
             self.FUNCTIONS,
@@ -96,9 +107,18 @@ class _ResourceTrace(RMOSBlockTrace):
             getattr(self, "registered", None),
             getattr(self, "export_ops", None),
         )
+        return result if self.native is None else (*result, self.native)
 
     def _fresh(self):
         super()._fresh()
+        if self.native is not None:
+            self.native._fresh()
+            check(self.native.owner == self.owner and self.native.cpus == self.cpus)
+            if self.binding_pin is not None:
+                check(
+                    self.native._identity(self.binding_fd, (2, 4, 32, LIMIT + 1, 0))
+                    == self.binding_pin
+                )
         if self.resource_pins is not None:
             check((self.counter_fd, self.objects_fd, self.history_fd) == self.resource_pins)
             check((self.map_fd, self.threads_fd, *self.resource_pins) == self.io_pins)
@@ -128,6 +148,9 @@ class _ResourceTrace(RMOSBlockTrace):
         self.counter_fd, self.objects_fd, self.history_fd = self.resource_pins = tuple(fds)
         self.io_pins = (self.map_fd, self.threads_fd, *fds)
         check(len(set((self.map_fd, self.threads_fd, *fds))) == 5)
+        if self.native is not None:
+            self.binding_fd = self._keep(self._bpf(0, struct.pack("=5I", 2, 4, 32, LIMIT + 1, 0)))
+            self.binding_pin = self.native._identity(self.binding_fd, (2, 4, 32, LIMIT + 1, 0))
 
     def instructions(self, kind):
         return instructions(
@@ -148,6 +171,15 @@ class _ResourceTrace(RMOSBlockTrace):
             if self.MODE == "rm_dma" and getattr(self, "registered", None) is not None
             else None,
             rm_export_ops=getattr(self, "export_ops", None),
+            rm_native_invocation=None
+            if self.native is None
+            else (
+                self.native.scope,
+                self.native.map_fd,
+                self.native.records_fd,
+                self.native.active_fd,
+                self.binding_fd,
+            ),
         )
 
     def _read(self, fd, key, words):

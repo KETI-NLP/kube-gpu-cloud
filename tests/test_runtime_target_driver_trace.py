@@ -92,7 +92,9 @@ class VM(BaseVM):
                 if imm == 0xF1:
                     assert hasattr(self, "retirement")
                     assert (off == 0 and regs[dst] in self.objects.values()) or (
-                        off == 16 and regs[dst] in self.test_arrays[23].values()
+                        off == 16
+                        and regs[dst]
+                        in (*self.test_arrays[23].values(), *getattr(self, "extra_atomic_rows", ()))
                     )
                     if hasattr(self, "before_atomic"):
                         self.before_atomic(regs[dst], off)
@@ -104,7 +106,9 @@ class VM(BaseVM):
                 elif hasattr(self, "linked_tables") and regs[dst] == 0xF000:
                     assert imm == 1 and off == 0
                 elif regs[dst] in (
-                    {0x2000, 0x2100} if hasattr(self, "linked_tables") else {0x2000}
+                    {0x2000, 0x2100, *getattr(self, "extra_atomic_states", ())}
+                    if hasattr(self, "linked_tables")
+                    else {0x2000}
                 ):
                     assert imm == 0 and off in {8, 16, 24, 32, 40, 48}
                 else:
@@ -140,7 +144,7 @@ class VM(BaseVM):
                 if imm == 14:
                     result = pid << 32 | tid
                 elif imm == 123:
-                    assert regs[1] == 4
+                    assert regs[1] == getattr(self, "cgroup_level", 4)
                     result = group
                 elif imm == 67:
                     assert regs[1] == 0x4000 and regs[3] == 64 and regs[4] == 0

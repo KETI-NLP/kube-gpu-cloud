@@ -17,6 +17,26 @@ from test_observation_ingest import registration
 
 
 def coverage(mode=gsp.JOINT_MODE):
+    if mode == gsp.IMPORT_INVOCATION_MODE:
+        kinds = (
+            "call-exit",
+            "call-entry",
+            "destroy-return",
+            "destroy-entry",
+            "create-return",
+            "create-entry",
+        )
+        return [
+            dict(
+                kind=k,
+                link_id=801 + i,
+                program_id=901 + i,
+                program_tag="a" * 16,
+                kernel_probe_missed=0,
+                BPF_recursion_missed=0,
+            )
+            for i, k in enumerate(kinds)
+        ]
     if mode == gsp.ALLOCATION_INVENTORY_MODE:
         return [row for row in coverage() if row["kind"] in {"call-exit", "call-entry"}]
     if mode in {gsp.QUEUE_WINDOW_MODE, gsp.QUEUE_INCARNATION_MODE}:

@@ -30,6 +30,7 @@ RECEIPT_QUEUE_MODE = "rm-gsp-receipt-queue"
 QUEUE_WINDOW_MODE = "rm-gsp-queue-window"
 QUEUE_INCARNATION_MODE = "rm-gsp-queue-incarnation"
 ALLOCATION_INVENTORY_MODE = "rm-native-allocation-descriptors"
+IMPORT_INVOCATION_MODE = "rm-native-import-generations"
 CHUNK_MODES = frozenset(
     {
         HISTORY_MODE,
@@ -40,6 +41,7 @@ CHUNK_MODES = frozenset(
         QUEUE_WINDOW_MODE,
         QUEUE_INCARNATION_MODE,
         ALLOCATION_INVENTORY_MODE,
+        IMPORT_INVOCATION_MODE,
     }
 )
 FALSE = "accounting_eligible release_verified execution_enabled physical_authority original_source_authenticated generation_established all_target_GPU_resources_proven"
@@ -52,6 +54,8 @@ def record_id(binding, kind, value):
 
 def frame_sizes(mode):
     require(type(mode) is str and (mode in MODES or mode in CHUNK_MODES))
+    if mode == IMPORT_INVOCATION_MODE:
+        return (112, 32768, 16384, 128, 32800)
     if mode == ALLOCATION_INVENTORY_MODE:
         return (112, 32768, 16384)
     if mode == QUEUE_INCARNATION_MODE:
@@ -73,6 +77,15 @@ def links(rows, prior=None, *, mode=None):
     kinds = ["completion"] if mode == HISTORY_MODE else ["return", "entry"]
     if mode == ALLOCATION_INVENTORY_MODE:
         kinds = ["call-exit", "call-entry"]
+    if mode == IMPORT_INVOCATION_MODE:
+        kinds = [
+            "call-exit",
+            "call-entry",
+            "destroy-return",
+            "destroy-entry",
+            "create-return",
+            "create-entry",
+        ]
     if mode == JOINT_MODE:
         kinds = ["copy-return", "copy-entry", "call-exit", "call-entry"]
     if mode in {RECOGNITION_MODE, QUEUE_MODE, RECEIPT_QUEUE_MODE}:

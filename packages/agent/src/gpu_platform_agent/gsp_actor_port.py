@@ -6,6 +6,7 @@ RM/UVM evidence. Private addresses/FDs never enter public diagnostic output.
 """
 
 from collections.abc import Callable
+from typing import TYPE_CHECKING
 
 from gpu_platform_agent.gsp_allocation_origin import Scope
 from gpu_platform_agent.gsp_origin_trace import _OriginTrace, resolve_send
@@ -14,6 +15,9 @@ from gpu_platform_agent.runtime_rm_root_lifecycle_probe import _compiled_profile
 
 OPERATIONS = frozenset({"prepare", "install", "arm", "sample", "links", "close"})
 FAILED = object()
+
+if TYPE_CHECKING:
+    from gpu_platform_agent.rm_import_invocation_capture import _ImportCapture
 
 
 class _OriginPort:
@@ -48,7 +52,7 @@ class _ActorOrigin:
     def __init__(self, actor):
         self.actor = actor
         self.port = _OriginPort(self)
-        self.trace: _OriginTrace | None = None
+        self.trace: _OriginTrace | _ImportCapture | None = None
         self.attempted = self.installed = self.failed = False
         self.send = self.final = self.close_result = None
         self.authorize: Callable[[], None] | None = None
