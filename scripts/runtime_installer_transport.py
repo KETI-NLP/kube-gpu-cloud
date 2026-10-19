@@ -25,7 +25,18 @@ def check(value):
 
 
 class OriginalInstallerTransport:
-    def __init__(self, base, pass_fds, holder, read_current, check_exec, prefix, directory):
+    def __init__(
+        self,
+        base,
+        pass_fds,
+        holder,
+        read_current,
+        check_exec,
+        prefix,
+        directory,
+        *,
+        read_gpu_runtime_class=None,
+    ):
         check(type(base) is tuple and base and all(type(v) is str and v for v in base))
         check(type(pass_fds) is tuple and all(type(fd) is int and fd >= 0 for fd in pass_fds))
         check(callable(read_current) and callable(check_exec))
@@ -36,6 +47,10 @@ class OriginalInstallerTransport:
         check(pod["kind"] == "Pod" and pod["apiVersion"] == "v1")
         check(len(pod["spec"]["containers"]) == 1)
         check(pod["spec"]["containers"][0]["name"] == "installer")
+        from scripts.runtime_installer_gpu_access import selected
+
+        check(callable(read_gpu_runtime_class) if selected(pod) else read_gpu_runtime_class is None)
+        self.read_gpu_runtime_class = read_gpu_runtime_class
         check(
             type(prefix) is str
             and re.fullmatch(r"/var/lib/gpu-platform/runtime-pilot-[a-z0-9-]{1,100}", prefix)
@@ -58,6 +73,7 @@ class OriginalInstallerTransport:
             id(self.read_current),
             id(self.check_exec),
             self.prefix,
+            id(self.read_gpu_runtime_class),
         )
 
     def _owner(self):
@@ -86,6 +102,11 @@ class OriginalInstallerTransport:
         check(type(container["restartCount"]) is int and container["restartCount"] == 0)
         check(set(container["state"]) == {"running"} and bool(container["state"]["running"]))
         check(container["imageID"] == self.holder["image_id"])
+        if self.read_gpu_runtime_class is not None:
+            from scripts.runtime_installer_gpu_access import readback
+
+            readback(row, self.read_gpu_runtime_class())
+            self._owner()
         return row
 
     def launch_once(self, fresh_identity, expected, *, timeout=30):

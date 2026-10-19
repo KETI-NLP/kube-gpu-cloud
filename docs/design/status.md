@@ -1,4 +1,16 @@
-# v0.787 현재 — GPU 없는 init의 실제 fork worker 연결·관련2294고유 통과 증거
+# v0.788 현재 — 공식 bootstrap 장치 view 보완·최신 AMD64 실제 설치/ALL 성공
+
+[계약·실제 영향·실패·다음](original-bootstrap-gpu-device-view.md)·[봉인 증거](../evidence/original-bootstrap-gpu-device-view-2026-10-20.json). WS1의 CPU installer는 장치4 open EPERM/NVML init999, 같은 설치의 기존 helper는 ALL3 성공이었다. **기존 capability·mount를 유지한 지정 GPU UUID/nvidia RuntimeClass holder도 같은 ALL3에 성공**해 설치/라이브러리 문제와 bootstrap 장치 view 문제를 구분했다. 공개 operator 계획과 원래 transport의 현재 class UID/handler·SSAR 전후 재검사를 연결했다. 단일 UUID만 허용·all/index/추가 cap/GPU resource request 거절·새 source/회계기0·기존 native/current/S1·중앙 회계 유지다.
+
+package source99dde11의825파일/wheel7/native ELF3/잠금 의존31을 새 `/var/lib/gpu-platform/runtime-pilot-0054fe1c80da3149c4d299e9885e0a34`에 실제 설치했다. local/실제 CLI 각각27·payload825/regular46·선택 모듈12와 정리 뒤 전부 해시를 확인했다. 새 operator script2/시험1은 package payload를 바꾸지 않았으며 불필요한 재빌드0이다. 실제 API/worker는 **image v0.718/Ready4·rollout0**이다. 전용 holder의 ALL current21/session 종료/FD복원·공식 읽기 FIRST 입력 수집도 성공했지만 **full native factory/live 제품 source/S1·GPU 실행/물리·정산 수용은 아니다**. metadata를 원래 native 수명 핸들로 채택하지 않는다.
+
+최종 검토에서 허용 두 변수 외의 명시 NVIDIA_* 제어를 거부했다. 실제 요청과 최종 계획 출력/archived spec은 같지만 **최종 코드의 새 live 재실행은 아니다**. 보강 전 actual657/205통과는 별도 보존·최신에 가산0이다. 최종 source1912 **관련6파일211수집/실행/통과·신규55·경고2·실패/오류/skip0**, 정적5/build10exit0이다. 초기61통과/TEST 기대1실패도 가산0이다. **이번 전체 수집/실행0**·이전24344 수집은 이력이며 같은 Spark580 ALL/OS/권한을 반복하지 않았다.
+
+자기 Pod2/정책2만 알려진 UID 조건으로 정리·API 부재 확인, 새 설치와 기존28개 prefix·원문 보존·빈 staging underlay2 유지다. NP 최초 UID receipt 누락 뒤 current UID/spec 대조는 정리/후속 Pod용이지 원래 생성/native/source custody가 아님을 명시했다. actual657/audit `76adfe96`/result `f03c5e0b`·최종 검토22/audit `7b6fa46d`/result `d29ed27a`·옛272/SQL62/lock/원본11/동결45 불변·자기 live 시험/전송0·DB35 I/O0·source/key/예약/정산/Unknown/Credit/slot 변경0이다. 검토·커밋/main clean은 최종 root의 review/postcommit 기록을 따른다.
+
+**다음 개발·시험 P1-O3/R2-A:** 재공급/같은 ALL 반복이 아니라 이번 설치의 원래 **native13 공식 bootstrap·manager/primary/Create·anchor·Start/exit·재시작·live source/S1**, 독립 allocation/end/fence·전체 FD/VMA/위임·지원 inventory/지연 완료다. 이어 같은 사용자GPU/LWS의 기존 중앙 **비영 정산·지원 다중노드 → 동일 설치P2 공식 여정 → 고정P3/RC·안정 source 최종 전수**다. Spark580 부분 fallback·Unknown 소급·새 source/project 우회·선택 확대0·**첫 배포판 미완료**다.
+
+# v0.787 이력 — GPU 없는 init의 실제 fork worker 연결·관련2294고유 통과 증거
 
 [계약·실제/LOCAL 구분·잔여](original-user-task-lineage.md)·[봉인 증거](../evidence/original-user-task-lineage-2026-10-20.json). init TGID만 고르던 관측에서 fork/multiprocessing GPU worker가 빠지는 문제를 새 명시 profile로 연결했다. 같은 최초 wake hook의 불변 initiator ordinal과 원래 init pidfd·Start 전 origin cut을 사용하고 기존 source/S1·Raw COMMIT·archive/headACK·중앙 회계 경로를 재사용한다. 새 source/key/table/journal/회계기·권한/hook0·관측/물리 권위 flags=false다.
 

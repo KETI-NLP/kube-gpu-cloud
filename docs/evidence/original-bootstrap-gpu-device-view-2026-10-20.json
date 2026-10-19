@@ -1,0 +1,297 @@
+{
+  "base": "99dde1109f4af8a9f24e728b2f471e5c9ffd7ed7",
+  "development_version": "v0.788",
+  "schema": 62,
+  "source_files": 1912,
+  "source_updated": [
+    "scripts/runtime_installer_gpu_access.py",
+    "scripts/runtime_installer_transport.py",
+    "tests/test_runtime_installer_gpu_access.py"
+  ],
+  "related_files": 6,
+  "related_collected": 211,
+  "related_executed": 211,
+  "related_passed": 211,
+  "new_cases_included": 55,
+  "related_failed": 0,
+  "related_errors": 0,
+  "related_skipped": 0,
+  "warnings": 2,
+  "whole_collected_this_increment": 0,
+  "whole_executed_this_increment": 0,
+  "previous_whole24344_not_claimed_current": true,
+  "static_commands_exit0": 5,
+  "package_payload_source": "99dde1109f4af8a9f24e728b2f471e5c9ffd7ed7",
+  "package_payload_files": 825,
+  "build_commands_exit0": 10,
+  "actual_run_before_final_vendor_control_review": true,
+  "actual_request_matches_final_plan": true,
+  "post_review_archived_validation_not_new_live_current": true,
+  "review_equivalence": {
+    "archived_actual_plan_output_identical": true,
+    "archived_actual_admitted_holder_valid": true,
+    "archived_validation_not_new_live_current": true,
+    "installed_package_payload_exact": 825,
+    "transport_source_unchanged": true,
+    "only_extra_vendor_control_denials_added": true,
+    "old_actual_operator_source": "4015330e85bca2099321c70c5840045b730255b47f9b8b1fe50f627c86fc7a82",
+    "final_operator_source": "0615add8713a751c6c7e0b469791ab2df843af2ba64756067706a3d421c42ccd"
+  },
+  "actual_prefix": "/var/lib/gpu-platform/runtime-pilot-0054fe1c80da3149c4d299e9885e0a34",
+  "actual_capsule": {
+    "contract": "gpu-platform-runtime-pilot-offline-input-capsule/v6",
+    "architecture": "amd64",
+    "capsule_sha256": "32f496a5000086daef054ad23bc2cca0776e39a778613ee48d776c57c1ef365c",
+    "capsule_bytes": 143861760,
+    "manifest_sha256": "759daa536c97db877c027691665281f8573e26c18a191d48b88c7901c405bcb0",
+    "regular_files": 46,
+    "product_wheels": 7,
+    "dependency_wheels": 31,
+    "current_source_wheel_payload_files": 825,
+    "credentials_keys_included": 0,
+    "actual_host_installation": false,
+    "execution_allocation_fence_GPU_authority": false
+  },
+  "actual_GPU_readability": {
+    "prefix": "/var/lib/gpu-platform/runtime-pilot-0054fe1c80da3149c4d299e9885e0a34",
+    "manifest_sha256": "759daa536c97db877c027691665281f8573e26c18a191d48b88c7901c405bcb0",
+    "installed_payload_files": 825,
+    "regular_files": 46,
+    "selected_modules_imported": 12,
+    "library_sha256": "2dc828b3f5027f98e05c7607c1d8129d11bd28de4c2091c5cd7e32dbc21ec172",
+    "driver": "610.43.02",
+    "official_probe_execution_ALL_readable": true,
+    "ALL_receipt": {
+      "ALL_mode": 3,
+      "device_count": 1,
+      "driver_version": "610.43.02",
+      "library_sha256": "2dc828b3f5027f98e05c7607c1d8129d11bd28de4c2091c5cd7e32dbc21ec172",
+      "metadata_session_closed": true,
+      "physical_or_execution_or_accounting_authority": false,
+      "profile": "gpu-platform-first-nvml-all-readability/v1",
+      "quiescence_verified": false,
+      "scope": {
+        "boot_id": "b75565e4-29cf-4559-a17b-90371d0f177d",
+        "cluster_uid": "6ed4093c-ef08-4bab-947c-d60283ac91d1",
+        "node_uid": "cc37d04e-4cc6-4613-b278-7b1f5ee6bea2"
+      }
+    },
+    "current_checks": 21,
+    "parent_FD_set_restored": true,
+    "new_source_keys_layout_or_hooks": false,
+    "daemon_started": false,
+    "official_full_factory_or_live_source_S1": false,
+    "physical_or_settlement_authority": false
+  },
+  "actual_transport_current": {
+    "original_Pod_UID": "4de89eb7-0c46-4ba9-87f5-0e43528c74c5",
+    "RuntimeClass_UID": "6b4538f2-f8ec-451c-b4ae-a37efb20f3f4",
+    "source": "4015330e85bca2099321c70c5840045b730255b47f9b8b1fe50f627c86fc7a82",
+    "transport": "6d82bf0cf44f23e554cb7f3645a8514a26689ee0e7fcbb64adaef58a902940a7",
+    "actual_current_readback": true,
+    "native_launch_attempted": false,
+    "source_or_allocation_or_physical_authority": false
+  },
+  "initial_CPU_installer_failure": {
+    "actual_exit": 1,
+    "locations": [
+      {
+        "file": "<string>",
+        "line": 1,
+        "function": "<module>"
+      },
+      {
+        "file": "<official-original-native-frame>",
+        "line": 42,
+        "function": "main"
+      },
+      {
+        "file": "<committed-driver-probe>",
+        "line": 94,
+        "function": "probe_execution"
+      },
+      {
+        "file": "<committed-driver-probe>",
+        "line": 220,
+        "function": "probe_isolated"
+      }
+    ],
+    "stderr_bytes": 391,
+    "stderr_sha256": "87f80e2189ccfdeace974c02c39a078d9b97946038bbfa3ae2def59e917e9b44",
+    "NVML_failure": {
+      "operation": "nvmlInit_v2",
+      "status": 999
+    }
+  },
+  "NVML_device_open_denied": [
+    {
+      "path": "/dev/nvidia0",
+      "exists": true,
+      "major": 195,
+      "minor": 0,
+      "mode": 438,
+      "owner": 0,
+      "opened": false,
+      "errno": 1
+    },
+    {
+      "path": "/dev/nvidiactl",
+      "exists": true,
+      "major": 195,
+      "minor": 255,
+      "mode": 438,
+      "owner": 0,
+      "opened": false,
+      "errno": 1
+    },
+    {
+      "path": "/dev/nvidia-uvm",
+      "exists": true,
+      "major": 235,
+      "minor": 0,
+      "mode": 438,
+      "owner": 0,
+      "opened": false,
+      "errno": 1
+    },
+    {
+      "path": "/dev/nvidia-uvm-tools",
+      "exists": true,
+      "major": 235,
+      "minor": 1,
+      "mode": 438,
+      "owner": 0,
+      "opened": false,
+      "errno": 1
+    }
+  ],
+  "prospective_inputs_not_native_custody": true,
+  "temporary_cleanup": {
+    "known_temporary_Pods_absent": 2,
+    "known_temporary_NetworkPolicies_absent": 2,
+    "installed_prefix_preserved": "/var/lib/gpu-platform/runtime-pilot-0054fe1c80da3149c4d299e9885e0a34",
+    "secure_erasure_or_GPU_return_inferred": false,
+    "policy_UID_reconciliation_not_original_creation_receipt": true
+  },
+  "post_cleanup_readback": {
+    "host": {
+      "boot": "b75565e4-29cf-4559-a17b-90371d0f177d",
+      "driver": "610.43.02",
+      "parent_pin": [
+        64512,
+        1851363,
+        0,
+        16877
+      ],
+      "old_parent_children_digest": "ef4d3d210f35246655e73edddf9616d25d4ed59e9d80652a7a1fa4f39d384401",
+      "old_parent_children": 223,
+      "old_manifests_digest": "9b0f17647e9a46aaa69b23cc30c2ce33d8a0d73ecdef41814566ce84d17565db",
+      "old_manifests": 28,
+      "prefix_present": true,
+      "stage_present": true,
+      "python_sha256": "e50d468e8b0adfb05733f5b87b3cff34829c4a8c1aea50c865aa8bdfe4bb150f"
+    },
+    "installed": {
+      "prefix": "/var/lib/gpu-platform/runtime-pilot-0054fe1c80da3149c4d299e9885e0a34",
+      "regular_files": 46,
+      "package_payload_files": 825,
+      "all_hashes_equal": true,
+      "underlays": [
+        {
+          "path": "/var/lib/gpu-platform/runtime-node-bootstrap-stage-v0788-amd64",
+          "mode": 493,
+          "empty": true,
+          "helper_mountpoint": false,
+          "retained": true
+        },
+        {
+          "path": "/var/lib/gpu-platform/runtime-node-bootstrap-stage-v0788-gpu",
+          "mode": 493,
+          "empty": true,
+          "helper_mountpoint": false,
+          "retained": true
+        }
+      ],
+      "source_keys_or_runtime_layout_created": false,
+      "native_or_GPU_or_physical_authority": false
+    },
+    "current_products": [
+      {
+        "name": "gpu-platform-api",
+        "uid": "5d19d560-6efe-41eb-9497-25458ad4f6b6",
+        "image": [
+          "gpu-platform-pilot-runtime:local-v0718",
+          "gpu-platform-pilot-runtime:local-v0718"
+        ],
+        "desired": 1,
+        "ready": 1
+      },
+      {
+        "name": "gpu-platform-worker",
+        "uid": "d53585df-55fd-44d7-a280-e9a9412b7e7e",
+        "image": [
+          "gpu-platform-pilot-runtime:local-v0718"
+        ],
+        "desired": 1,
+        "ready": 1
+      },
+      {
+        "name": "gpu-platform-user-serving-worker",
+        "uid": "49558fc0-e830-4702-9b0e-8a16ad2bc352",
+        "image": [
+          "gpu-platform-pilot-runtime:local-v0718",
+          "gpu-platform-pilot-runtime:local-v0718"
+        ],
+        "desired": 1,
+        "ready": 1
+      },
+      {
+        "name": "gpu-platform-serving-scope-worker",
+        "uid": "cf6795b6-2251-4bd5-ac77-b2b39c22ca44",
+        "image": [
+          "gpu-platform-pilot-runtime:local-v0718",
+          "gpu-platform-pilot-runtime:local-v0718"
+        ],
+        "desired": 1,
+        "ready": 1
+      }
+    ],
+    "product_rollout_or_DB_IO": 0
+  },
+  "SQL62_uvlock_original11_frozen45_preserved": true,
+  "old_actual_raw_refs_unchanged": 657,
+  "older_raw_refs_unchanged": 272,
+  "old_actual_audit_script_sha256": "76adfe962443eb35da83c086618e5d861a7848f1ae075d84767a72015dc23c2c",
+  "old_actual_audit_result_sha256": "f03c5e0b46eefb153c17a21376706150bba75fc8495fc258d87d76a257955c0a",
+  "old_actual_root": "/tmp/gp788-official.MauGCE2i",
+  "preparation": {
+    "passed": 61,
+    "failed": 1,
+    "fixture_uppercase_all_digit_UUID_was_unchanged": true,
+    "added_to_final": 0,
+    "mypy_namespace_recipe_failure": true,
+    "policy_empty_array_match_failure": true,
+    "policy_original_creation_UID_receipt_not_saved": true,
+    "readiness_before_Pod_create_failed": true,
+    "exclusive_label_collision_before_remote_effect": true,
+    "post_cleanup_absent_stage_expectations_failed": 2,
+    "empty_underlays_explicitly_retained": true,
+    "pre_review_related_passed": 205,
+    "pre_review_related_added_to_final": 0,
+    "post_actual_review_denies_unrequested_NVIDIA_controls": true
+  },
+  "own_live_test_PIDs": [],
+  "DB35_IO": 0,
+  "product_DB_or_source_credential_or_reservation_or_settlement_mutations": 0,
+  "actual_full_factory_or_live_source_S1": false,
+  "first_release_complete": false,
+  "evidence_root": "/tmp/gp788-review.pnGbRlAY",
+  "raw_reference_count": 22,
+  "audit_script_sha256": "7b6fa46d94efa197730aca3d90befa9eb07660dc75d8d9d16fe4d20ebadfdfc2",
+  "audit_result_sha256": "d29ed27ac1e213c418efd43da4817662895576657f637ae8d35a50c919104d4f",
+  "current_product_image": "v0.718",
+  "actual_node_CLI_verified": 27,
+  "local_fresh_CLI_verified": 27,
+  "actual_all_probe_source_unchanged": true,
+  "next_ticket": "P1-O3/R2-A original native13 bootstrap/manager/primary/source/S1; independent allocation/end/fence; same-user LWS nonzero central settlement/multinode then same-install P2 and fixed P3/RC"
+}

@@ -1,6 +1,18 @@
 # 05 — 개발·시험·빌드·증거 기록 실행 안내
 
-## v0.787 현재 — fork worker·실제/LOCAL 분리와 기대값 교정 검증
+## v0.788 현재 — bootstrap 장치 view·현재 class/SSAR·실제 설치 검증
+
+[계약·실패·보존·잔여](../../design/original-bootstrap-gpu-device-view.md)·[봉인 증거](../../evidence/original-bootstrap-gpu-device-view-2026-10-20.json). actual root `/tmp/gp788-official.MauGCE2i`와 최종 검토 root `/tmp/gp788-review.pnGbRlAY`를 분리한다. 최종 `final`은 source1912의 관련6파일 **211수집/실행/통과·신규55·경고2·실패/오류/skip0**, `static`은 lint/format/mypy(`--explicit-package-bases`)/collection/diff5exit0이다. collection/JUnit exact·전후SHA를 확인했다. 보강 전 `gpu-access-final`205통과는 최신에 가산0이다. 같은 출력에 재실행/덮어쓰기하지 않는다. **이번 전체 수집/실행0**·이전24344 수집은 최신 전수가 아니다.
+
+`gpu-access-preparation`의61통과/1실패는 숫자-only UUID를 upper()해도 같다는 잘못된 TEST 기대이며 보정 뒤 전체 관련205를 실행했다. 준비를 최종에 합산하지 않는다. namespace 미지정 mypy recipe·CPU installer init999/장치4 EPERM·사적 NP 빈 배열 matcher·생성 전 Ready/기존 exclusive label·staging 부재 기대2실패도 보존한다. GPU 정책 최초 응답 UID receipt 누락 뒤 GET current UID/spec을 정리/후속 생성용으로 확인했으며 원래 생성/native/source custody가 아니다. 정책 POST 반복0·Pod는 한 번 생성해 의미 검사 전에 UID를 저장했다.
+
+현재 source의 package825는99dde11과 같고 operator script2/시험1만 추가·변경했다. `build.py`의 fresh offline wheel7/native3/capsule10명령exit0·tools161/upstream1409/native38·의존31·lock export를 확인했다. local fresh CLI27 및 실제 WS1 CLI27·payload825/regular46/선택 import12·정리 뒤825/46 재검증이다. CPU installer는 init999, 같은 설치의 helper 및 **지정 UUID+nvidia RuntimeClass holder는 기존 공식 ALL3 성공/current21/session 종료/FD복원**이다. 실제 transport의 class/Pod current readback도 성공했지만 native launch0이다. 공식 FIRST 입력 수집은 root/node/kubelet/endpoint metadata만 읽었고 원래 native 수명 핸들이 아니다.
+
+최종 검토에서 MIG/IMEX/disable-require 등 미허용 NVIDIA_* 제어를 거부했다. 최종 plan 출력은 실제 요청과 같고 archived admitted spec도 유효하지만 최종 코드를 새 live source/current로 실행한 것은 아니다. 원래 UID Pod2/알려진 UID 정책2 API 부재·새/기존28prefix 보존·빈 root-owned/비-mount underlay2 유지를 확인했다. 지우려고 새 Pod를 만들지 않았고 API 부재를 안전 삭제/GPU 반환으로 해석하지 않는다. 현재 image718/Ready4/rollout0이다. actual657/audit `76adfe96`/result `f03c5e0b`·최종22/audit `7b6fa46d`/result `d29ed27a`·옛272/SQL62/uv.lock/원본11/동결45 보존·자기 live 시험/전송0·DB35/제품DB·source/key/예약/정산 변경0이다.
+
+**다음 필수 개발·시험:** 원래 native13 공식 bootstrap·manager/primary·Create/anchor/Start/exit/재시작·live source/S1, 독립 allocation/end/fence·전체 FD/VMA/위임·지원 inventory/지연 완료와 같은 사용자 LWS의 **비영 중앙 정산/지원 다중노드 → 동일 설치P2 → 고정P3/RC·안정 source 최종 전수**다. 같은 설치 공급/ALL·Spark580 실패/OS/승인 반복·부분 fallback·Unknown 소급·선택 확대0·첫 배포판 미완료다.
+
+## v0.787 이력 — fork worker·실제/LOCAL 분리와 기대값 교정 검증
 
 [계약·영향·실패·잔여](../../design/original-user-task-lineage.md)·[봉인 증거](../../evidence/original-user-task-lineage-2026-10-20.json). 사적 root `/tmp/gp787-official.e4N6rI9U`의 `static-final2`, `verified-0`..`verified-7`, `delivery-final`, `static-final3`는 종료한 불변 출력이다. **같은 목적지에 재실행/덮어쓰기하지 않는다.** 정상 호스트 custody·offline cache·없는 kubeconfig·새 짧은 /tmp PostgreSQL만 사용했고 DB35는 열지 않았다.
 

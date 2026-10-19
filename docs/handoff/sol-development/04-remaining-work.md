@@ -1,6 +1,16 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
-## v0.787 현재 — P1-O3/R2-A fork worker 관측 연결, 공식 수용 잔여
+## v0.788 현재 — P1-O3/R2-A bootstrap 장치 접근 보완·WS1 새 설치/ALL 성공
+
+[계약·범위·실패·다음](../../design/original-bootstrap-gpu-device-view.md)·[봉인 근거](../../evidence/original-bootstrap-gpu-device-view-2026-10-20.json). CPU installer의 GPU open4 EPERM/init999와 기존 helper의 같은 설치 ALL3 성공을 분리했다. 기존 capability/mount를 유지한 **지정 UUID+nvidia RuntimeClass holder에서도 ALL3 성공/current21/session 종료/FD복원**을 확인했다. 공개 순수 계획과 원래 transport의 current class UID/handler·SSAR 전후 검사를 추가했으며 all/index/다중 UUID·추가 cap/GPU resource request는 거절한다. source/회계기/권한 우회0이다.
+
+package source99dde11의825파일/wheel7/native ELF3/의존31을 WS1의 새 불변 prefix `0054fe1c80da3149c4d299e9885e0a34`에 설치·CLI27/payload825/regular46/모듈12·정리 뒤 해시 재검증했다. 기존28prefix 보존·제품 **v0.718/Ready4·rollout0**이다. 현재 FIRST 입력은 읽고 닫았고 native 수명 핸들로 채택하지 않았다. **full native factory/live source/S1·사용자 GPU·독립 반환/비영 정산은 미완료**다.
+
+검토에서 두 허용 변수 외의 명시 NVIDIA_* 제어를 거부했다. 최종 계획은 실제 요청/archived spec과 같으나 새 live 현재성 검증은 아니다. 보강 전 actual657/205통과는 별도 보존/최신 가산0이다. 최신 source1912 **관련6파일211수집/실행/통과·신규55·경고2·실패/오류/skip0**, 정적5/build10exit0이다. 초기61통과/TEST 기대1실패도 가산0이다. **이번 전체 수집/실행0**·이전24344 수집은 이력이다. 자기 Pod2/정책2 정리·빈 underlay2/설치/원문 보존, NP UID receipt 누락 후 current 대조의 제한과 사적 실패를 기록했다. actual657/audit `76adfe96`/result `f03c5e0b`·최종22/audit `7b6fa46d`/result `d29ed27a`·옛272/SQL62/lock/원본11/동결45 보존·DB35/제품DB·source/key/예약/정산 변경0이다.
+
+**다음 개발·시험 P1-O3/R2-A:** 이번 설치/ALL을 반복하지 않고 원래 **native13 공식 bootstrap/manager/primary/Create·anchor·Start/exit·재시작·live source/S1**를 수용한다. 독립 allocation/end/fence·전체 FD/VMA/위임·지원 inventory/지연 완료 뒤 같은 사용자GPU/LWS의 **비영 중앙 정산·지원 다중노드 → 동일 설치P2 API/CLI/worker 여정 → 고정P3/RC·안정 source 최종 전수**다. Spark580의 ALL 우회/부분 fallback·Unknown 소급·새 source/project 우회·선택 확대0·**첫 배포판 미완료**다.
+
+## v0.787 이력 — P1-O3/R2-A fork worker 관측 연결, 공식 수용 잔여
 
 [계약·영향·실제/LOCAL·다음](../../design/original-user-task-lineage.md)·[봉인 증거](../../evidence/original-user-task-lineage-2026-10-20.json). 원래 init TGID만 고르던 누락을 같은 wake hook의 관측 initiator 세대·원래 pidfd·Start 전 origin cut으로 연결했다. 새 명시 profile만 사용하고 기존 source/S1·Raw COMMIT·archive/headACK·중앙 usage/release·원장·Credit을 재사용한다. 권한/hook/새 source·키·회계기0·모든 물리/회계 권위 flags=false다.
 

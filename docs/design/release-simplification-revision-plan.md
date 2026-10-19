@@ -1,6 +1,16 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
-## v0.787 현재 — 같은 관측 경로로 fork worker 연결, 권한·설치 단계 추가0
+## v0.788 현재 — CPU 설치와 GPU bootstrap의 장치 접근 조건 분리
+
+[원인·계약·실제 범위](original-bootstrap-gpu-device-view.md)·[봉인 근거](../evidence/original-bootstrap-gpu-device-view-2026-10-20.json). WS1 CPU installer의 GPU open4 EPERM/init999를 확인했다. 같은 최신 설치의 helper 및 **지정 UUID/현재 nvidia RuntimeClass holder는 ALL3 성공/current21/session 종료/FD복원**이었다. host mount만으로 GPU 접근을 추정하지 않고 기존 capability/mount를 보존하는 공개 계획·현재 class UID/handler/SSAR 전후 검사로 연결했다. all/index/다중 UUID·추가 cap·GPU resource request 거절, 기존 native/S1/current·중앙 회계와 CPU-only 호출 유지다. 새 authority/회계기·재설치 단계 추가0이다.
+
+package source99dde11의825파일/wheel7/native3/의존31을 WS1 새 불변 prefix `0054fe1c80da3149c4d299e9885e0a34`에 설치·CLI27/825·46·모듈12/정리 뒤 해시 검증했다. 기존28prefix 보존·실제 제품 image718/Ready4/rollout0이다. operator 변경만 있으므로 package 재빌드는 반복하지 않았다. 현재 FIRST metadata는 읽고 닫았고 원래 native 수명·full factory/live source/S1·GPU 실행·물리/정산으로 올리지 않는다.
+
+최종 검토에서 미허용 NVIDIA_* 제어를 거부했다. 최종 계획은 실제 요청/archived spec과 같지만 새 live 기동/current는 아니다. 보강 전 actual657/205통과·초기61통과/TEST 기대1실패·사적 실패/NP UID receipt 누락 한계는 별도 보존/최신 가산0이다. **최종 관련211수집/실행/통과·신규55·경고2·정적5/build10exit0·source1912**다. 이번 전수 수집/실행0·이전24344 수집은 이력이다. 자기 Pod2/정책2 정리·빈 underlay2/새 설치/원문 보존·actual657/audit `76adfe96`/result `f03c5e0b`·최종22/audit `7b6fa46d`/result `d29ed27a`·옛272/SQL62/lock/원본11/동결45 유지·DB35/제품DB·source/key/예약/정산 변경0이다.
+
+**다음 P1-O3/R2-A 개발·시험:** 마친 공급/ALL 대신 원래 native13 공식 bootstrap/manager/primary/Create·anchor·Start/exit·재시작·live source/S1, 독립 allocation/end/fence·전체 FD/VMA/위임·지원 inventory/지연 완료다. 이어 같은 사용자GPU/LWS **비영 중앙 정산·지원 다중노드 → 동일 설치P2 공식 여정 → 고정P3/RC·안정 source 최종 전수**다. Spark580 부분 fallback·Unknown 소급·새 source/project 우회·선택 확대0·첫 배포판 미완료다.
+
+## v0.787 이력 — 같은 관측 경로로 fork worker 연결, 권한·설치 단계 추가0
 
 [계약·실제 영향·잔여](original-user-task-lineage.md)·[봉인 증거](../evidence/original-user-task-lineage-2026-10-20.json). init TGID만 고르던 실제 사용자 관측 누락을 기존 wake hook·불변 initiator 세대·원래 pidfd/origin cut으로 보완했다. 기존 source/S1·Raw COMMIT·전달/복구·중앙 회계를 재사용하고 새 source/key/table/journal/회계기·권한/hook·재설치 단계를 추가하지 않는다. 새 명시 profile만 사용하며 기존 형식과 CPU/bytecode/과거 LOCAL 서명은 유지한다.
 
