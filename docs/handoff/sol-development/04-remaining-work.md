@@ -1,6 +1,14 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
-## v0.798 현재 — P1-O3/R2-A typed/S1 용량 이식 완료·실제 원인 분리 계속
+## v0.799 현재 — P1-O3/R2-A 진입 guard 세분화·같은 제품 S1 연결
+
+[구현·계약·실제 한계](../../design/typed-page-guard-postexit.md)·[봉인 증거](../../evidence/typed-page-guard-postexit-2026-10-20.json). 기존 guard를 재사용한 map2/3072byte·FD2 진단과 원래 pidfd 양성 종료 관측을 구현했다. 고정 source1929 관련34파일1176수집/실행/통과·신규43·정적5/wheel4exit0·전체 수집/실행0이다. 기본210 bytecode·이전 wire/회계·현재성/원래 CAS는 유지한다.
+
+실제 한 실행에서 원래 child exit0 후에도 관측기를 유지해 system34/34·contiguous32/32·DMA109/109·전부phase27을 확인했다. pages10/13은 모두 create-entry/unclassified guard다. 할당 실패 반환이 이 오류 카운터의 원인은 아니지만, 정확한 진입 guard는 아직 모른다. 전체 typed chain은 거절하며 private Raw/종료/phase27을 제품 S1/physical/fence/정산으로 올리지 않는다. 기존 설치/제품6·SQL62/lock/원본/옛 원문과 Unknown/Credit/slot은 보존했다.
+
+**다음 필수 개발·시험:** 같은 용량/음성 반환 실험 반복 대신 native active·scope·worker·ordinal/row·세대/CAS guard를 세분화하고, 실제 CUDA 경로와의 계약 불일치를 보정한다. 진단 bytes/원래 양성 종료 증거를 같은 제품 source/S1에 결속해 실패·부분/유실 ACK·재전송·재시작·현재 철회·종료 경쟁을 검증한다. 새 source/project·오류 삭제로 우회하지 않는다. 이후 독립 allocation/end/fence·전체 FD/VMA/위임·opaque/deferred/GSP·whole factory/live source/S1 → 사용자 GPU/LWS 비영 중앙 정산/지원 다중노드 → 동일 설치P2 → 고정P3/RC·안정 source 전수다. **첫 배포판 미완료**다.
+
+## v0.798 이력 — P1-O3/R2-A typed/S1 용량 이식 완료·실제 원인 분리 계속
 
 [구현·실제/LOCAL·다음](../../design/typed-native-lineage-capacity.md)·[봉인 증거](../../evidence/typed-native-lineage-capacity-2026-10-20.json). 새 명시 profile의1024 native/descriptor/buffer-get/task binding과 기존 원래 S1/현재성·archive/head/ACK를 연결했다. task256·resource1024·기존256/v1 한도는 유지하며 새 전송은512KiB/64조각 고정이다. source1925 관련26파일622수집/실행/통과·신규86·정적5/wheel4exit0·기본210 vector byte 동일·전체 수집/실행0이다. 초기 실패는 봉인 자료에 별도 보존했다.
 

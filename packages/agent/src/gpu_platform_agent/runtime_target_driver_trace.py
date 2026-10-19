@@ -157,8 +157,13 @@ def instructions(
         and 0 <= rm_error_sites_fd < 2**31
         and rm_error_sites_fd not in {state_fd, threads_fd, objects_fd}
         and rm
-        and all_rm_blocks
-        and not any((rm_block_sizes, rm_block_callers, typed))
+        and (
+            all_rm_blocks
+            and not any((rm_block_sizes, rm_block_callers, typed))
+            or rm_system_pages
+            and rm_resource_generation is not None
+            and rm_native_graph is not None
+        )
     )
     check(
         rm_rw_link is None
@@ -216,7 +221,7 @@ def instructions(
         and sum((rm_system_pages, rm_dma, rm_dmabuf_import, rm_imported_sgt, rm_exported_private))
         == 1
         and not any((all_rm_blocks, rm_rwlock, rm_block_sizes, rm_block_callers))
-        and rm_rw_link is rm_retirement is rm_error_sites_fd is None
+        and rm_rw_link is rm_retirement is None
     )
     check(
         rm_page_backings is None
@@ -262,6 +267,14 @@ def instructions(
             else 0
         )
         check(rm_native_graph[5] in ({1, 2} if expected == 1 else {expected}))
+    if resource and rm_error_sites_fd is not None:
+        check(
+            rm_system_pages
+            and rm_native_graph is not None
+            and len(rm_native_graph) == 8
+            and rm_native_graph[5] in {1, 2}
+            and rm_error_sites_fd not in (*rm_resource_generation, *rm_native_graph[1:5])
+        )
     if rm_native_invocation is not None:
         from gpu_platform_agent.rm_import_invocation_program import validate
 
@@ -287,6 +300,7 @@ def instructions(
             sgt=rm_imported_sgt,
             native_invocation=rm_native_invocation,
             native_graph=rm_native_graph,
+            error_sites=rm_error_sites_fd,
         )
     elif rm_retirement is not None:
         from gpu_platform_agent.runtime_rm_retirement_program import retirement_program

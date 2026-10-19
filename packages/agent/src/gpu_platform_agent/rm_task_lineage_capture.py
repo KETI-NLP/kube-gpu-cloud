@@ -39,6 +39,7 @@ class _TaskLineageCapture(_TaskFileCapture):
             in {
                 (_TaskLineageCapture, TASK_LINEAGE_MODE),
                 (_LargeTaskLineageCapture, TASK_LINEAGE_LARGE_MODE),
+                (_PageGuardLineageCapture, TASK_LINEAGE_LARGE_MODE),
             }
         )
         check(self.TASK_ROW_BYTES == 24)
@@ -98,3 +99,26 @@ class _LargeTaskLineageCapture(_TaskLineageCapture):
 
     def _trace_type(self):
         return _LargeTaskFileTrace
+
+
+class _PageGuardGraph(_LargeLineageGraph):
+    def __init__(self, current, scope, *, compact=False):
+        check(compact is True)
+        super().__init__(current, scope, compact=True, guard_pages=True)
+
+
+class _PageGuardLineageCapture(_LargeTaskLineageCapture):
+    """Diagnostic ONLY: same 20-frame capture plus two separately retained maps.
+
+    Not registered in product PROFILES/wire: a consumer must durably retain
+    native Raw AND these two byte tables before calling the pure diagnostic.
+    The ordinary typed decoder still rejects every original error unchanged.
+    """
+
+    def _graph_type(self):
+        return _PageGuardGraph
+
+    def page_guard_raw(self):
+        self._owned()
+        check(self.task_read_attempted and self.graph.guard_rows is not None)
+        return self.graph.guard_rows

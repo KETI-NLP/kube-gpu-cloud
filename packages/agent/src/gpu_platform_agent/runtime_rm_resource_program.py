@@ -152,12 +152,18 @@ def resource_program(
     sgt=False,
     native_invocation=None,
     native_graph=None,
+    error_sites=None,
 ):
     p: _Resource
     if native_graph is not None:
         from gpu_platform_agent.rm_native_graph_program import _GraphResource
 
-        p = _GraphResource(native_graph)
+        if error_sites is None:
+            p = _GraphResource(native_graph)
+        else:
+            from gpu_platform_agent.rm_page_guard_program import _PageGuardProgram
+
+            p = _PageGuardProgram(native_graph, error_sites, kind, generation[1])
     elif native_invocation is None:
         p = _Resource()
     else:

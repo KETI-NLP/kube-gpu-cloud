@@ -1,6 +1,14 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
-## v0.798 현재 — 한 profile로 typed/S1 이식·실제 Gap과 수용 경계 구분
+## v0.799 현재 — 추가 권한 없이 진입 오류/양성 종료 분리
+
+[구현·실제·잔여](typed-page-guard-postexit.md)·[봉인 검증](../evidence/typed-page-guard-postexit-2026-10-20.json). 기존 OS guard와 native admission 정리를 재사용하고 같은31 hook에 map2/3072byte·FD2만 추가했다. 원래 pidfd로 양성 종료를 확인한 뒤 관측기를 닫기 전에 Raw를 보존한다. Start/live 권위·제품 source/S1·중앙 회계는 바꾸지 않았고 종료/phase27을 physical/fence로 올리지 않는다. 새 권한/host 설치·DB·global heap/PID 조건·선택 기능0이다.
+
+실제 pages10/13은 모두 create-entry/unclassified로, 반환 상태와 구분됐지만 정확한 guard는 아직 미분류다. 종료 후 관측한34/32/109세대는 전부phase27이며 전체 typed chain은 계속 거절한다. 다음은 같은 용량/드라이버 교체 반복이 아니라 native active/scope/worker/ordinal-row/세대-CAS의 실제 계약 불일치 세분화·보정과 같은 제품 source/S1의 종료 증거 결속이다. 후속 사용자 GPU/LWS 비영 정산·지원 다중노드→동일 설치P2→고정P3/RC·안정 source 전수를 유지한다.
+
+관련34파일1176수집/실행/통과·신규43·정적5/wheel4exit0·기본210 byte 동일·전체 수집/실행0이다. raw238/옛364·SQL62/lock/원본11/동결45·기존770/46/22prefix/제품6/image718 보존·자기 live0·DB35/Unknown/Credit/slot/정산 쓰기0·Unknown 재조회/rollout0·첫 배포판 미완료다.
+
+## v0.798 이력 — 한 profile로 typed/S1 이식·실제 Gap과 수용 경계 구분
 
 [구현·실제/LOCAL·다음](typed-native-lineage-capacity.md)·[봉인 증거](../evidence/typed-native-lineage-capacity-2026-10-20.json).1024 native를 typed/file/task와 기존 원래 S1/현재성·archive/head/ACK로 연결했다. 기본256과 이전 wire는 유지하고 새 profile만 고정용량을 함께 선언한다. 새 회계기/SQL·권한/hook/host 설치·자동 fallback·global heap0 조건은 없다. 관련26파일622수집/실행/통과·신규86·정적5/wheel4exit0·기본210 BPF byte 동일·전체 수집/실행0이다.
 

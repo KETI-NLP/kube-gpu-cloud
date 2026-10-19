@@ -9,6 +9,37 @@ from gpu_platform_agent.runtime_rm_os_error_program import ENTRIES, KINDS, REASO
 from gpu_platform_agent.runtime_target_driver_trace import instructions
 
 
+def decode_site(slot, raw):
+    """Pure bounded safe counters. Caller separately checks original error total."""
+    check(
+        type(slot) is int and 0 <= slot < ENTRIES and type(raw) is bytes and len(raw) == VALUE_BYTES
+    )
+    count, status_or, phase_mask = struct.unpack("=QQQ", raw)
+    kind, reason = KINDS[slot // 16], REASONS[slot % 16]
+    status = kind == "create-return" and reason == "allocation_status_nonzero"
+    helper_errno = kind == "create-return" and reason == "object_insert"
+    check(
+        count < 2**63
+        and status_or < (4096 if helper_errno else 2**32)
+        and (status or helper_errno or status_or == 0)
+    )
+    check(count > 0 or status_or == 0)
+    check(not (status or helper_errno) or (status_or > 0) == (count > 0))
+    check(phase_mask & ~14 == 0 and (helper_errno or phase_mask == 0))
+    check(count > 0 or phase_mask == 0)
+    check(reason != "reserved" or count == 0)
+    row = dict(phase=kind, reason=reason, count=count)
+    if status:
+        row.update(public_NV_STATUS_bitwise_OR=status_or, single_status_exact=count == 1)
+    if helper_errno:
+        row.update(
+            public_BPF_errno_bitwise_OR=status_or,
+            single_errno_exact=count == 1,
+            prior_owned_phase_mask=phase_mask,
+        )
+    return count, helper_errno, row
+
+
 class RMOSErrorTrace(RMOSBlockTrace):
     FAILURE_VALUE_BYTES = VALUE_BYTES
 
@@ -52,35 +83,11 @@ class RMOSErrorTrace(RMOSBlockTrace):
                 struct.pack("=IIQQQ", self.failure_fd, 0, c.addressof(key), c.addressof(value), 0),
             )
             self._fresh()
-            count, status_or, phase_mask = struct.unpack_from("=QQQ", value.raw)
-            kind, reason = KINDS[slot // 16], REASONS[slot % 16]
-            status = kind == "create-return" and reason == "allocation_status_nonzero"
-            helper_errno = kind == "create-return" and reason == "object_insert"
-            check(
-                count < 2**63
-                and status_or < (4096 if helper_errno else 2**32)
-                and (status or helper_errno or status_or == 0)
-            )
-            check(count > 0 or status_or == 0)
-            check(not (status or helper_errno) or (status_or > 0) == (count > 0))
-            check(phase_mask & ~14 == 0 and (helper_errno or phase_mask == 0))
-            check(count > 0 or phase_mask == 0)
-            check(reason != "reserved" or count == 0)
+            count, helper_errno, row = decode_site(slot, value.raw[:VALUE_BYTES])
             extra = self.extra_failure(value.raw, count, helper_errno)
             total += count
             if count:
-                row = dict(phase=kind, reason=reason, count=count)
                 row.update(extra)
-                if status:
-                    row.update(
-                        public_NV_STATUS_bitwise_OR=status_or, single_status_exact=count == 1
-                    )
-                if helper_errno:
-                    row.update(
-                        public_BPF_errno_bitwise_OR=status_or,
-                        single_errno_exact=count == 1,
-                        prior_owned_phase_mask=phase_mask,
-                    )
                 rows.append(row)
         check(before == self.sample() and total == before["errors"])
         return dict(

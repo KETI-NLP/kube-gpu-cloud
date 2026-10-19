@@ -217,6 +217,38 @@ class _InitHandle:
         except Exception:
             raise SandboxProcessError() from None
 
+    def observe_state(self):
+        """Diagnostic Live/Exited from this ORIGINAL open pidfd only.
+
+        Positive exit is not GPU release, fence, permission or native End.
+        Inspection/404/permission errors NEVER become an Exited observation.
+        Start and all existing authority consumers still require inspect().
+        """
+        try:
+            check(self.fd is not None and self.owner_pid == os.getpid())
+            check(self.pin == (self.original, self.owner_pid))
+            assert self.fd is not None
+            s = os.fstat(self.fd)
+            check((s.st_dev, s.st_ino, s.st_mode) == self.fd_identity)
+            poll = select.poll()
+            poll.register(self.fd, select.POLLIN)
+            events = poll.poll(0)
+            if not events:
+                self.inspect()
+                return "Live"
+            check(len(events) == 1 and events[0][0] == self.fd)
+            flags = events[0][1]
+            check(flags & select.POLLIN and not flags & ~(select.POLLIN | select.POLLHUP))
+            rows = bounded_read(f"/proc/self/fdinfo/{self.fd}").splitlines()
+            pids = [row.split(b":", 1)[1].strip() for row in rows if row.startswith(b"Pid:")]
+            check(pids in ([str(self.original.pid).encode()], [b"-1"]))
+            s = os.fstat(self.fd)
+            check((s.st_dev, s.st_ino, s.st_mode) == self.fd_identity)
+            check(poll.poll(0) == events)
+            return "Exited"
+        except Exception:
+            raise SandboxProcessError() from None
+
     def close(self):
         if self.fd is not None:
             fd, self.fd = self.fd, None

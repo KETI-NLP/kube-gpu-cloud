@@ -33,8 +33,13 @@ ENTRIES, VALUE_BYTES = 64, 24
 
 
 class _ErrorProgram(_Program):
+    INSTRUCTION_LIMIT = 512
+
     def __init__(self, fd, kind, objects_fd):
         super().__init__()
+        self.configure_errors(fd, kind, objects_fd)
+
+    def configure_errors(self, fd, kind, objects_fd):
         check(type(fd) is int and 0 <= fd < 2**31 and kind in KINDS)
         check(type(objects_fd) is int and 0 <= objects_fd < 2**31 and objects_fd != fd)
         self.fd, self.kind, self.objects_fd, self.sites = fd, kind, objects_fd, {}
@@ -69,6 +74,9 @@ class _ErrorProgram(_Program):
         pass
 
     def linked_count(self):
+        pass
+
+    def before_exit(self):
         pass
 
     def finish(self):
@@ -118,11 +126,12 @@ class _ErrorProgram(_Program):
         self.label("error")
         self.increment(48)  # Original guard remains a rejection.
         self.label("exit")
+        self.before_exit()
         self.emit(0xB7, imm=0)
         self.emit(0x95)
         for index, name, op, dst, src, imm in self.branches:
             self.code[index] = struct.pack(
                 "=BBhi", op, dst | src << 4, self.labels[name] - index - 1, imm
             )
-        check(len(self.code) < 512)
+        check(len(self.code) < self.INSTRUCTION_LIMIT)
         return b"".join(self.code)

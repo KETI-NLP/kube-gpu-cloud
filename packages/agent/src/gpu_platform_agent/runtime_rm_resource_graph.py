@@ -36,6 +36,7 @@ class _ResourceTrace(RMOSBlockTrace):
         native=None,
         native_graph=False,
         compact=False,
+        guard_pages=False,
     ):
         check(type(self) in {_System, _Contiguous, _DMA, _Import, _SGT, _Export})
         check(
@@ -49,6 +50,14 @@ class _ResourceTrace(RMOSBlockTrace):
         self.native_graph = native_graph
         check(type(compact) is bool and (not compact or native_graph))
         self.compact = compact
+        check(
+            type(guard_pages) is bool
+            and (
+                not guard_pages or type(self) in {_System, _Contiguous} and native_graph and compact
+            )
+        )
+        self.guard_pages = guard_pages
+        self.failure_fd = self.failure_pin = None
         if native is not None:
             from gpu_platform_agent.rm_allocation_descriptor_trace import _AllocationTrace
             from gpu_platform_agent.rm_task_file_capture import _TaskFileNative
@@ -71,10 +80,12 @@ class _ResourceTrace(RMOSBlockTrace):
                 and (type(native) is not _LargeTaskLineageNative or native_graph and compact)
             )
             native._fresh()
+            check(not guard_pages or type(native) is _LargeTaskLineageNative)
             check(native.started and not native.closed and not native.arm_attempted)
             check((group_id, level) == (native.scope.group_id, native.scope.level))
             self.THREAD_VALUE_BYTES = 96
         self.native = native
+        check(not guard_pages or native is not None)
         self.binding_fd = self.binding_pin = None
         check(
             pages is None
@@ -139,11 +150,17 @@ class _ResourceTrace(RMOSBlockTrace):
             getattr(self, "export_ops", None),
         )
         if self.native_graph:
-            return (*result, self.native, True, 4) if self.compact else (*result, self.native, True)
+            result = (
+                (*result, self.native, True, 4) if self.compact else (*result, self.native, True)
+            )
+            return (*result, "page-guard/v1") if self.guard_pages else result
         return result if self.native is None else (*result, self.native)
 
     def _fresh(self):
         super()._fresh()
+        if self.failure_pin is not None:
+            check(self.guard_pages and self.failure_fd == self.failure_pin[0])
+            check(self.native._identity(self.failure_fd, (2, 4, 24, 64, 0)) == self.failure_pin[1])
         if self.native is not None:
             self.native._fresh()
             check(self.native.owner == self.owner and self.native.cpus == self.cpus)
@@ -188,6 +205,10 @@ class _ResourceTrace(RMOSBlockTrace):
             size = 4 if self.compact else 8 if self.native_graph else 32
             self.binding_fd = self._keep(self._bpf(0, struct.pack("=5I", 2, 4, size, LIMIT + 1, 0)))
             self.binding_pin = self.native._identity(self.binding_fd, (2, 4, size, LIMIT + 1, 0))
+        if self.guard_pages:
+            shape = (2, 4, 24, 64, 0)
+            self.failure_fd = self._keep(self._bpf(0, struct.pack("=5I", *shape)))
+            self.failure_pin = self.failure_fd, self.native._identity(self.failure_fd, shape)
 
     def instructions(self, kind):
         return instructions(
@@ -200,6 +221,7 @@ class _ResourceTrace(RMOSBlockTrace):
             rm=True,
             **{self.MODE: True},
             rm_resource_generation=self.resource_pins,
+            rm_error_sites_fd=self.failure_fd,
             rm_page_backings=None
             if self.pages is None
             else tuple(p.objects_fd for p in self.pages),

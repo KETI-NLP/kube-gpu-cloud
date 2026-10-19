@@ -11,6 +11,7 @@ from gpu_platform_agent import rm_dispatch_completion as completion
 from gpu_platform_agent import rm_dispatch_windows as windows
 from gpu_platform_agent.runtime_rm_cleanup_probe import check
 from gpu_platform_agent.runtime_rm_resource_program import _Resource
+from gpu_platform_agent.runtime_uvm_lifecycle_probe import _Program
 
 LIMIT, RECORD_BYTES = 1024, 32
 MODE = "rm-native-import-generations"
@@ -27,7 +28,9 @@ class _BoundImportProgram(_Resource):
     NATIVE_CAPACITY = windows.LIMIT
 
     def __init__(self, binding):
-        super().__init__()
+        # These lifecycle bases have no initializer. Pin the original bytecode
+        # store also when the explicit diagnostic mixin follows them in MRO.
+        _Program.__init__(self)
         self.scope, self.native_state, self.native_rows, self.native_active, self.bindings = binding
 
     def constant(self, register, value):
@@ -160,10 +163,7 @@ class _BoundImportProgram(_Resource):
         super().finish_destroy()
         self.bridge(11, 27)
 
-    def finish(self):
-        self.label("error")
-        self.increment(48)
-        self.label("exit")
+    def before_exit(self):
         e, b = self.emit, self.branch
         e(0x79, dst=1, src=10, off=-312)
         b(0x15, "done", dst=1, imm=0)
@@ -171,6 +171,13 @@ class _BoundImportProgram(_Resource):
         e(0xB7, dst=1, imm=-1)
         e(0xDB, dst=2, src=1, off=32)
         self.label("done")
+
+    def finish(self):
+        self.label("error")
+        self.increment(48)
+        self.label("exit")
+        self.before_exit()
+        e = self.emit
         e(0xB7, imm=0)
         e(0x95)
         for index, name, op, dst, src, imm in self.branches:

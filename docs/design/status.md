@@ -1,4 +1,16 @@
-# v0.798 현재 — typed/task1024·원래 S1 전송 이식/실제 typed Gap 분리
+# v0.799 현재 — pages 진입 guard 분리·원래 pidfd 종료 뒤 최종 원문
+
+[계약·실제 결과·잔여](typed-page-guard-postexit.md)·[봉인 검증](../evidence/typed-page-guard-postexit-2026-10-20.json). 기존 OS guard 진단과 native admission 정리를 명시적인 typed pages 진단에 재사용했다. 같은31 hook에 map2/3072byte·FD2만 추가했고 현재성/원래 map identity·단회 수명을 유지한다. 원래 pidfd 양성 종료 관측을 추가하되 Start/기존 권위는 계속 live `inspect()`를 요구한다. 새 제품 profile/S1·source·회계기/SQL·권한/설치·자동 fallback0이다.
+
+고정 source1929 **관련34파일1176수집/실행/통과·신규43·실패/오류/skip0·정적5·offline wheel build3/import1 exit0·전체 회귀 수집/실행0**이다. 기본210 BPF vector·이전 wire/reference byte 동일이다. 네 shard921건과 중복 없는 공통 경로255건을 대조했다. 준비40·초기 lint5·구형 capsule 의존 import 실패/GPU0·사적 로그 충돌은 별도 보존/최종 가산0이다.
+
+같은 승인 Spark의 단일 실제 CUDA25(0:22/예상600:3)·native404/error0·원래 task4/root404를 확인했다. **GPU 이전부터 보유한 원래 pidfd 양성 종료→exit0 회수→관측 seal/sample→Raw20/249296byte+진단3072byte의 private file/dir fsync ACK→해석** 순서다. system34/34·contiguous32/32·DMA109/109/관측된 세대 모두phase27·probe miss0·자기 FD/cgroup/controller/sibling 복원이다.
+
+**pages10/13은 모두 create-entry/unclassified guard이며 공개 할당 실패 반환과 구분됐다. 정확한 진입 guard는 아직 미분류이고 전체 typed chain은 여전히 `rm-native-resource-chain` 거절이다.** private ACK/양성 PID 종료/phase27은 제품 source/S1·독립 physical/fence·UserView·사용자 LWS 정산 수용이 아니다. 기존770/46/22prefix/제품6/image718·이전raw364/SQL62/lock/원본11/동결45 보존·raw238/audit `3ce9eaf6`/result `1f15e568`·자기 live0·DB35/Unknown/Credit/slot/정산 쓰기0·Unknown 재조회0·rollout0이다.
+
+**다음 P1-O3/R2-A:** 진입 guard를 native active/scope/worker/ordinal-row/세대-CAS별로 세분화해 실제 계약 불일치를 보정하고, 진단 원문·원래 양성 종료를 같은 제품 source/S1에 결속해 실패/재전송/재시작/현재 철회/종료 경쟁을 검증한다. 이어 독립 allocation/end/fence·whole live source/S1 → 같은 사용자 GPU/LWS 비영 중앙 정산/지원 다중노드 → 동일 설치P2 → 고정P3/RC·안정 source 전수다. 같은 용량/반환 실패 실험 반복·global heap0·Unknown 우회·선택 기능0·**첫 배포판 미완료**다.
+
+# v0.798 이력 — typed/task1024·원래 S1 전송 이식/실제 typed Gap 분리
 
 [계약·구현·실패·다음](typed-native-lineage-capacity.md)·[봉인 증거](../evidence/typed-native-lineage-capacity-2026-10-20.json). 명시1024 native를 descriptor·typed resource·file/task 이력과 기존 원래 S1/actor/현재성·archive/head/ACK 경로에 연결했다. 기본256/기존 wire는 유지하고 새 profile만 고정512KiB/64조각·cutv3를 사용한다. 기본210 BPF vector byte 동일·새 회계기/SQL/자동 fallback0이다.
 

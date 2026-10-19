@@ -1,6 +1,16 @@
 # 05 — 개발·시험·빌드·증거 기록 실행 안내
 
-## v0.798 현재 — typed/S1 고정1024·622 회귀/실제 pages Gap
+## v0.799 현재 — pages guard·원래 pidfd 종료 후 원문/1176 회귀
+
+[계약·한계·다음](../../design/typed-page-guard-postexit.md)·[봉인 증거](../../evidence/typed-page-guard-postexit-2026-10-20.json). `/tmp/gp799-pages.OnJ35Z4t/source-final3.json`·`static-collect.stdout`의921 literal ID와 `shard0..3.xml`·별도 `addon.xml`255건의 중복 없는 합집합을 확인한다. **34파일1176수집/실행/통과·신규43·실패/오류/skip0·정적5exit0·전체 수집/실행0**이다. shard231/230/230/230건·497.96/540.51/509.25/442.79초·경고2/4/2/3회, addon255건/2.03초/경고2회다. 준비40/초기 lint5는 최종 수에 가산하지 않았다. 원래 reader 실행 중 소스 변경/중단0이다.
+
+기본210 vector byte·old wire/reference 동일과 offline agent343/evidence80/server343 source의 build3/import1을 확인한다. 실제 `guarded-*`는 import 단계 GPU0 실패, `guarded2-*`는 로그 충돌 준비 실패, **`guarded3-*`만 단일 실제 GPU 수용 원문**이다. 기존31 hook/56 map/FD152·자기 cgroup2GiB/64PID·비특권 원래 자식/pidfd·CUDA25(0:22/예상600:3)다. 원래 pidfd 양성 종료/exit0→seal/sample→Raw20/249296+guard3072의 file/dir fsync→SHA ACK 뒤 해석 순서·probe miss0·자기 정리를 확인한다.
+
+`components-result.json`의같은 원문 LOCAL 재생/native404/task4/root404·관측된34/32/109세대 전부phase27과 **create-entry/unclassified10/13·전체 typed 거절**을 함께 확인한다. 이 private 진단은 제품 S1/profile/새 authority가 아니다. `audit-result.json` raw238/audit `3ce9eaf6`/result `1f15e568`·옛364/SQL62/lock/원본11/동결45·기존770/46/22prefix/제품6/image718·자기 live0을 확인한다. DB35/업무 source/Unknown/Credit/slot 쓰기·Unknown 재조회·설치/rollout0이다.
+
+**다음 시험:** native active/scope/worker/ordinal-row/세대-CAS 진입 guard 세분화와 원래 제품 source/S1에 대한 진단 bytes·종료 증거 결속·실패/철회/재시작/종료 경쟁이다. 독립 전체 권위/사용자 GPU/LWS 비영 정산·다중노드→동일 설치P2→고정P3/RC·안정 source 전수는 여전히 별도다.
+
+## v0.798 이력 — typed/S1 고정1024·622 회귀/실제 pages Gap
 
 [계약·한계·다음](../../design/typed-native-lineage-capacity.md)·[봉인 증거](../../evidence/typed-native-lineage-capacity-2026-10-20.json). `/tmp/gp798-typed.ngGraNjU/source-final4.json`·`staticstable-collect.stdout`·`shard0..3.xml`과 각 terminal/result를 대조한다. **26파일622수집/실행/통과·신규86·실패/오류/skip0·정적5exit0·전체 수집/실행0**이다. shard별156/156/155/155건,493.72/537.98/499.75/435.49초다. 경고2/4/2/3회는 반복 Starlette import/명시 TEST fork를 포함하며 고유 장애11개를 뜻하지 않는다. 초기20/25·48/6·67/9·587/10과 타입/사적 준비 오류는 별도/가산0이다. 최종 source/기대값 변경·원래 프로세스 중단은 없었다.
 
