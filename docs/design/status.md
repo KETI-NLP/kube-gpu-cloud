@@ -1,4 +1,14 @@
-# v0.789 현재 — 실제 native13 host bootstrap Ready·creator/빈 parent 복구 완료
+# v0.790 현재 — 자격 전달 전 Memory·원래 tmpfs FD 강제/실제 부정 시험
+
+[계약·실제/TEST·다음](original-memory-credential-stage.md)·[봉인 증거](../evidence/original-memory-credential-stage-2026-10-20.json). 기존 stage의 medium만 바꾸는 순수 계획과 공식 launch의 Memory/admitted spec 검사, 실제 pipe 첫 바이트 전 현재 Pod/RuntimeClass·SSAR·현재 readback을 연결했다. 원격 main은 모든 자격 파일 전에 root:root/0700·실제 tmpfs를 검사하고 원래 FD를 보유해 단회 쓰기 전후 pin/fstatfs를 확인한다. 경로 교체가 디스크 쓰기로 이어지지 않으며 부분 쓰기·Unknown·기존 중앙 회계는 우회하지 않는다.
+
+같은 WS1/승인 native13/mount에서 Memory Pod1·deny-all 정책1만 사용했다. 실제 커널 tmpfs 쓰기/읽기·중복 거절·정리/FD복원과 디스크 main의 쓰기 전 거절, 공식 transport→send→원격 frame의 **단회 TEST 파일5개/0600**을 확인했다. manager 입력을 의도적으로 생략한 **예상 exit1은 native Ready가 아니다**. 실제 자격/CA 전송·새 source/key/S1/runtime/GPU/제품 DB/Secret/예약/Unknown/Credit/slot/정산 쓰기0다. 자기 UID Pod1/정책1 정리·빈 underlay1/설치/원문 보존·825/46/기존28prefix/sibling/제품6 Pod UID/image/Ready/restart 전후 동일·**image718/rollout0·최신 전체 설치/whole factory/live source/S1·GPU/비영 정산 미완료**다.
+
+최종 source1913 **8파일270수집/실행/통과·신규35·경고2·실패/오류/skip0**·정적5exit0·**이번 전체 수집/실행0**이다. 준비 lint/타입 오류는 보정/별도 보존·과거 통과 가산0·raw259/audit `4a028e86`/result `d9f66ae8`·이전338/657/22·SQL62/lock/원본11/동결45 보존·자기 자격 사용 live0·DB35 I/O0다. **과거 디스크 stage의 잔존 원문 제거/회전과 tmpfs swap/hibernation 부재는 검증하지 않았다.** 검토/커밋/main clean은 같은 root 기록을 따른다.
+
+**다음 P1-O3/R2-A:** 완료된 Memory 검사/공급/ALL/독립 bootstrap 반복이 아니라 현재 권한/scope/source와 기존 Unknown의 적격 복구 근거를 구분한 **whole native factory/primary/Create·anchor·Start/exit·재시작·live 관측 source/S1**, 독립 allocation/end/fence·전체 FD/VMA/위임·지원 inventory/지연 완료 → 같은 사용자 LWS **비영 중앙 정산/지원 다중노드 → 동일 설치P2 → 고정P3/RC·안정 source 최종 전수**다. Unknown·만료/404·새 source/project 우회·선택 확대0·**첫 배포판 미완료**다.
+
+# v0.789 이력 — 실제 native13 host bootstrap Ready·creator/빈 parent 복구 완료
 
 [계약·실제/TEST·실패·다음](bootstrap-orphan-parent-recovery.md)·[봉인 증거](../evidence/bootstrap-orphan-parent-recovery-2026-10-20.json). WS1의 공식 layout29·원래 PID1 stream/native13·자기 parent/creator/containerd Known/Ready를 실제 확인했다. non-TTY 입력 상실 후 기존 S1의 정확한 creator StopUnit JobRemoved(done)로 복구했고, 완결 creator 결과+독립 효과 직전 empty 검사로 **빈 자기 bootstrap parent만** 정리하도록 보완했다. 기존 Exited0·CAS/멱등·불변 이력은 유지한다. GPU/root/member 이력·불완전 job·populated는 거절하며 daemon Exited0·물리/fence·정산을 만들지 않는다.
 

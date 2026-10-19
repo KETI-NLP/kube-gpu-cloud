@@ -45,7 +45,7 @@ def test_native_closure_keeps_prepared_S1_distinct_from_runtime_attempts(tmp_pat
         if flags is None
         else SimpleNamespace(activation_attempted=flags[0], start_attempted=flags[1])
     )
-    main = ast.parse(inspect.getsource(native.main)).body[0]
+    main = ast.parse(inspect.getsource(native._main)).body[0]
     emission = main.body[-1]
     assert isinstance(emission, ast.Expr) and isinstance(emission.value, ast.Call)
     assert isinstance(emission.value.func, ast.Name) and emission.value.func.id == "print"

@@ -5,6 +5,7 @@ first driver own effects. No previous owner/FD adoption, restart, accounting,
 fixture authority or automatic release. Importing this module has no effects.
 """
 
+import ctypes
 import hashlib
 import json
 import os
@@ -12,7 +13,7 @@ import socket
 import stat
 import struct
 import sys
-from contextlib import ExitStack
+from contextlib import ExitStack, contextmanager
 from dataclasses import asdict
 from pathlib import Path
 from typing import Any
@@ -48,6 +49,80 @@ from gpu_platform_evidence import canonical, digest
 from gpu_platform_evidence.allocation_lifecycle import NodeScope
 
 
+def stage_check(value):
+    if not value:
+        raise ValueError("OriginalCredentialStageRejected")
+
+
+def stage_filesystem(fd):
+    """Kernel fstatfs on the SAME held directory; request medium is not proof."""
+    raw = ctypes.create_string_buffer(256)
+    stage_check(ctypes.CDLL(None, use_errno=True).fstatfs(ctypes.c_int(fd), ctypes.byref(raw)) == 0)
+    return ctypes.c_ulong.from_buffer(raw).value
+
+
+def stage_identity(fd):
+    info = os.fstat(fd)
+    stage_check(stat.S_ISDIR(info.st_mode) and info.st_uid == info.st_gid == 0)
+    stage_check(info.st_mode == 0o40700)
+    stage_check(stage_filesystem(fd) == 0x01021994)  # Linux TMPFS_MAGIC, not disk/overlay.
+    return info.st_dev, info.st_ino, info.st_uid, info.st_gid, info.st_mode
+
+
+def stage_current(path, fd, expected):
+    stage_check(stage_identity(fd) == expected)
+    with opened(str(path), directory=True) as current:
+        stage_check(stage_identity(current) == expected)
+
+
+@contextmanager
+def credential_stage(path):
+    with opened(str(path), directory=True) as fd:
+        expected = stage_identity(fd)
+        stage_current(path, fd, expected)
+        yield fd, expected
+
+
+def stage_write(path, fd, expected, leaf, data):
+    """Exclusive original-FD relative write; replacement can never redirect bytes to disk."""
+    stage_check(
+        leaf
+        in {
+            "bootstrap-ca.pem",
+            "bootstrap.token",
+            "operator.token",
+            "kube-ca.pem",
+            "kube.token",
+            "host-environment.json",
+            "prepared-template.json",
+        }
+    )
+    stage_check(type(data) is bytes and 0 < len(data) <= 2 * 1024**2)
+    stage_current(path, fd, expected)
+    file = os.open(
+        leaf, os.O_WRONLY | os.O_CREAT | os.O_EXCL | os.O_NOFOLLOW | os.O_CLOEXEC, 0o600, dir_fd=fd
+    )
+    try:
+        view = memoryview(data)
+        while view:
+            n = os.write(file, view)
+            stage_check(n > 0)
+            view = view[n:]
+        os.fsync(file)
+        info = os.fstat(file)
+        stage_check(
+            info.st_uid == info.st_gid == 0 and info.st_nlink == 1 and info.st_mode == 0o100600
+        )
+        stage_current(path, fd, expected)
+        os.fsync(fd)
+        return dict(
+            pin=dict(device=info.st_dev, inode=info.st_ino, owner=info.st_uid, mode=info.st_mode),
+            sha256=hashlib.sha256(data).hexdigest(),
+        )
+    finally:
+        os.close(file)
+
+
 def read_packet(stream, maximum):
     raw = stream.readline(maximum + 1)
     if not raw:
@@ -65,6 +140,11 @@ def main():
         raise ValueError("OriginalNativeOptimizedInterpreterRejected")
     v = read_packet(sys.stdin.buffer, 2 * 1024**2)
     assert v is not None
+    with credential_stage(v["stage"]) as (fd, expected):
+        _main(v, fd, expected)
+
+
+def _main(v, stage_fd, stage_pin):
     assert hashlib.sha256(v["first_driver_code"].encode()).hexdigest() == v["first_driver_sha256"]
     assert (
         hashlib.sha256(v["bootstrap_journal_code"].encode()).hexdigest()
@@ -89,20 +169,7 @@ def main():
     removed_pins = {}
 
     def write(leaf, data):
-        path = stage / leaf
-        fd = os.open(
-            path, os.O_WRONLY | os.O_CREAT | os.O_EXCL | os.O_NOFOLLOW | os.O_CLOEXEC, 0o600
-        )
-        try:
-            view = memoryview(data)
-            while view:
-                n = os.write(fd, view)
-                assert n > 0
-                view = view[n:]
-            os.fsync(fd)
-            removed_pins[leaf] = dict(pin=pin(path), sha256=hashlib.sha256(data).hexdigest())
-        finally:
-            os.close(fd)
+        removed_pins[leaf] = stage_write(stage, stage_fd, stage_pin, leaf, data)
 
     write("bootstrap-ca.pem", bytes.fromhex(v.pop("bootstrap_ca_hex")))
     write("bootstrap.token", v.pop("bootstrap_token").encode())
@@ -683,12 +750,13 @@ def main():
         initial.st_ino,
     )
     for leaf, want in removed_pins.items():
+        stage_current(stage, stage_fd, stage_pin)
         path = stage / leaf
         assert (
             pin(path) == want["pin"]
             and hashlib.sha256(path.read_bytes()).hexdigest() == want["sha256"]
         )
-        path.unlink()
+        os.unlink(leaf, dir_fd=stage_fd)
     print(
         json.dumps(
             dict(

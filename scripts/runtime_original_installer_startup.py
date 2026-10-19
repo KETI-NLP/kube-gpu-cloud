@@ -59,7 +59,21 @@ def packet(inputs):
 
 
 class OriginalInstallerStartup:
-    def __init__(self, child, fresh_identity, expected, *, timeout=30):
+    def __init__(
+        self,
+        child,
+        fresh_identity,
+        expected,
+        *,
+        timeout=30,
+        credential_stage=None,
+        before_send=None,
+    ):
+        check((credential_stage is None) == (before_send is None))
+        check(before_send is None or callable(before_send))
+        check(credential_stage is None or type(credential_stage) is str and bool(credential_stage))
+        self.credential_stage, self.before_send = credential_stage, before_send
+        self.stage_policy = credential_stage, id(before_send)
         check(
             type(expected) is dict
             and set(expected)
@@ -136,6 +150,12 @@ class OriginalInstallerStartup:
             }
         }
         check(packet(inputs) == raw)
+        check(self.stage_policy == (self.credential_stage, id(self.before_send)))
+        if self.before_send is not None:
+            check(value["stage"] == self.credential_stage)
+            self.before_send()
+            self.port._owner()
+            check(self.stage_policy == (self.credential_stage, id(self.before_send)))
         self.write_attempted = True
         fd = self.port.stdin.fileno()
         blocking = os.get_blocking(fd)
@@ -294,6 +314,7 @@ class OriginalInstallerStartup:
         """Fresh original poll plus SAME accepted checkpoint, never cached permission."""
         self.port._owner()
         check(self.ready is not None and canonical(self.ready) == self.ready_pin)
+        assert self.ready is not None
         check(canonical(self.expected) == self.pin)
         check(self.ready["event"] == "NativeExecutionBootstrapRetained")
         check(self.ready["bootstrap_journal_prepared"] is True)

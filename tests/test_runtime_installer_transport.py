@@ -21,7 +21,22 @@ def factory(tmp_path):
             apiVersion="v1",
             kind="Pod",
             metadata=dict(name="test-holder", namespace="test-system"),
-            spec=dict(nodeName="test-node", containers=[dict(name="installer", image="TEST-only")]),
+            spec=dict(
+                nodeName="test-node",
+                containers=[
+                    dict(
+                        name="installer",
+                        image="TEST-only",
+                        volumeMounts=[
+                            dict(
+                                name="stage",
+                                mountPath="/host/var/lib/gpu-platform/runtime-first-stage-test",
+                            )
+                        ],
+                    )
+                ],
+                volumes=[dict(name="stage", emptyDir=dict(medium="Memory", sizeLimit="256Mi"))],
+            ),
         )
         holder = dict(uid=str(uuid4()), object=pod, image_id="sha256:" + "a" * 64)
         row = dict(

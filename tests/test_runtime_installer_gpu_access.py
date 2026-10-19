@@ -48,12 +48,17 @@ def pod():
                         capabilities=dict(drop=["ALL"], add=sorted(m.CAPS)),
                     ),
                     volumeMounts=[
+                        dict(
+                            name="stage",
+                            mountPath="/host/var/lib/gpu-platform/runtime-first-stage-test",
+                        ),
                         dict(name="host", mountPath="/host", readOnly=True),
                         dict(name="parent", mountPath="/host/var/lib/gpu-platform"),
                     ],
                 )
             ],
             volumes=[
+                dict(name="stage", emptyDir=dict(medium="Memory", sizeLimit="256Mi")),
                 dict(name="host", hostPath=dict(path="/", type="Directory")),
                 dict(name="parent", hostPath=dict(path="/var/lib/gpu-platform", type="Directory")),
             ],

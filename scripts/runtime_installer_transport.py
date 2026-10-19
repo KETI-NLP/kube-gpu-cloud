@@ -24,6 +24,47 @@ def check(value):
         raise ValueError("OriginalInstallerTransportRejected")
 
 
+def credential_stage_path(pod, *, _planning=False):
+    """Exact private Memory mount request, not host tmpfs or execution proof."""
+    spec = pod["spec"]
+    check(len(spec["containers"]) == 1 and spec["containers"][0]["name"] == "installer")
+    check(not spec.get("initContainers") and not spec.get("ephemeralContainers"))
+    volumes = spec["volumes"]
+    check(type(volumes) is list and len({v["name"] for v in volumes}) == len(volumes))
+    stage = [v for v in volumes if v["name"] == "stage"]
+    check(len(stage) == 1 and set(stage[0]) == {"name", "emptyDir"})
+    directory = stage[0]["emptyDir"]
+    check(type(directory) is dict and set(directory) <= {"medium", "sizeLimit"})
+    check(directory.get("sizeLimit") == "256Mi")
+    check(
+        directory.get("medium", "") in ("", "Memory")
+        if _planning
+        else directory.get("medium") == "Memory"
+    )
+    mounts = spec["containers"][0]["volumeMounts"]
+    check(type(mounts) is list and len({m["name"] for m in mounts}) == len(mounts))
+    paths = [m["mountPath"] for m in mounts]
+    check(all(type(p) is str for p in paths) and len(set(paths)) == len(paths))
+    selected = [m for m in mounts if m["name"] == "stage"]
+    check(len(selected) == 1 and set(selected[0]) <= {"name", "mountPath", "readOnly"})
+    check(selected[0].get("readOnly", False) is False)
+    path = selected[0]["mountPath"]
+    check(re.fullmatch(r"/host/var/lib/gpu-platform/runtime-first-stage-[a-z0-9-]{1,100}", path))
+    check(not any(p.startswith(path + "/") for p in paths))
+    return path.removeprefix("/host")
+
+
+def plan_credential_stage(pod):
+    """Before Pod creation only: change one existing stage's medium, no new mounts."""
+    result = copy.deepcopy(pod)
+    credential_stage_path(result, _planning=True)
+    next(v for v in result["spec"]["volumes"] if v["name"] == "stage")["emptyDir"]["medium"] = (
+        "Memory"
+    )
+    credential_stage_path(result)
+    return result
+
+
 class OriginalInstallerTransport:
     def __init__(
         self,
@@ -130,6 +171,7 @@ class OriginalInstallerTransport:
         for key in ("cluster_uid", "node_uid", "boot_id", "namespace_uid", "attempt_id"):
             uuid(expected[key])
         self.current()
+        stage = credential_stage_path(self.holder["object"])
         check(self.check_exec() is True)  # current subject and pods/exec permission
         self._owner()
         self.current()  # UID/spec/restart race across access review
@@ -195,9 +237,22 @@ class OriginalInstallerTransport:
             )
         finally:
             os.close(error_fd)
+
         # Store original child before adapter validation; rejection must not
         # orphan/terminate it or permit a second launch.
+        def before_send():
+            self.current()
+            check(credential_stage_path(self.holder["object"]) == stage)
+            check(self.check_exec() is True)
+            self._owner()
+            self.current()
+
         self.startup = OriginalInstallerStartup(
-            self.child, fresh_identity, expected, timeout=timeout
+            self.child,
+            fresh_identity,
+            expected,
+            timeout=timeout,
+            credential_stage=stage,
+            before_send=before_send,
         )
         return self.startup
