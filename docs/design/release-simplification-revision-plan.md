@@ -1,6 +1,16 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
-## v0.764 현재 — 같은 원문에서 서로 다른 수명 분리·불필요한 TEST 실패 보정
+## v0.765 현재 — 같은 승인 안 실제 응답 인식까지, 기존 원문 경로 재사용이 다음
+
+[기대 응답 인식 계약](gsp-expected-response-recognition.md)·[실제 봉인 증거](../evidence/gsp-expected-response-recognition-2026-10-19.json). 같은 승인 Spark의 적격 `os_get_system_time`에 고정 witness1개를 더해 RX copy 뒤 드라이버의 현재 기대 function/sequence 인식을 원래 active native invocation에 결속했다. 내부 notrace 함수 attach/보호 우회·private queue/history struct·가변 params/user memory 읽기는 없다. 원래 clock/3frame은 보존하고 recognition frame만 추가한다. 앞선 history/async 완료나 semantic RPC success를 추정하지 않는다.
+
+실제 단일 native15/copy36의 **응답 인식18/18**, 두 worker native8/copy24의 **12/12·실제 overlap5쌍**, 미해결/정리 오류0·FD복원·자기Root3/2단회Free·관측FD24/native3/4다. preflight/적격확인66+actual22+22명령exit0이며 두 worker는 **한 노드의 두 thread, 다중노드 아님**이다. 기존4→5hook/7map/value94568byte·raw78096byte의 같은 승인 독립 메모리 실행이다. 새 host권한/RBAC/OS/driver/whole설치/제품DB/DB35/Unknown/Credit/slot 변경0·새 source/key/journal/table/회계기0·기존1783/SQL001..062/uv.lock/동결45/원본11/옛 서명 보존이다.
+
+고정 source1790의 **관련10파일335수집/실행/통과·새사례50 포함·실패/오류/skip0·warning2**, **전체727파일23159수집만·최신 전수 실행0**이다. 실제 terminal/JUnit/nodeid/전후SHA·정적8/관련2명령exit0·auditf27deb/result eae065/raw192·offline agent305source byte/import2exit0·fresh interpreter2회 동일 로컬 재해석을 대조했다. 초기 TEST byte-substring 우연 충돌1실패/중간50통과는 보존·최종 가산0·생산 보호 완화0이다.
+
+다음 **P1-O3/R2**: 이 fixed mode를 prospective 원래 actor/source/S1/current·Raw-before-decode·기존 chunk/outbox/API/archive/headACK·owner loss/유실/철회/서명자 없는 재시작에 연결한다. 새 mode의 **원래 S1 연결은 아직 잔여이고 기존 S1 unknown-mode 거절을 유지**한다. exact580 명시적 완전 지원·queue/비동기/공유/위임/지연·독립 allocation/end/fence/FD-VMA를 닫은 뒤 같은 사용자GPU/LWS·기존 중앙 **비영** 정산/지원 다중노드 → 동일 설치P2 → 고정P3/RC·최종 안정 소스 전수다.9개 source/queue/firmware/params/linearization/generation/전체GPU/physical/정산 권위는 false·첫 배포판 미완료다. 같은 승인/완료OS/ALL3 반복·진단 승격/partial fallback·Unknown/oldGap 소급·새source 우회·선택기능0이다.
+
+## v0.764 이력 — 같은 원문에서 서로 다른 수명 분리·불필요한 TEST 실패 보정
 
 [native/remote 수명 계약](gsp-native-remote-lifetimes.md)·[실제 로컬 검증](../evidence/gsp-native-remote-lifetimes-2026-10-19.json). 기존 native lineage·원래 invocation·같은 S1/Raw COMMIT/현재 lease를 재사용했다. 숫자 재사용/lazy remote 재생성은 별도 token 도메인으로 구분하고 누락/부분·공유 overlap/queue wrap은 미해결로 남긴다. metadata closed는 전체 GPU/physical·정산 권위가 아니다. source/key/journal/table/회계기나 새 cluster/host/권한/OS/driver 변경은0이다.
 

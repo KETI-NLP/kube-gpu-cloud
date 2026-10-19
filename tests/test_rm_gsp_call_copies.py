@@ -22,6 +22,7 @@ class VM(NativeVM):
     def __init__(self):
         super().__init__()
         self.pending = {}
+        self.extra_arrays = {}  # Optional fixed TEST map shapes; existing VM semantics unchanged.
         self.storage["next_pending"] = 0
         self.write(self.COPIES, bytes(m.LIMIT * m.RECORD_BYTES))
 
@@ -45,6 +46,10 @@ class VM(NativeVM):
             or self.COPIES <= address <= self.COPIES + m.LIMIT * m.RECORD_BYTES - size
             or any(
                 base <= address <= base + m.PENDING_BYTES - size for base in self.pending.values()
+            )
+            or any(
+                base <= address <= base + stride * count - size
+                for base, stride, count in self.extra_arrays.values()
             )
         )
 
@@ -154,8 +159,18 @@ class VM(NativeVM):
                 if self.before_helper:
                     self.before_helper(self, imm, regs)
                 if imm == 1:
-                    fd, key = regs[1], self.get(regs[2], 4 if regs[1] in (17, 18, 20) else 8)
-                    if fd == 17:
+                    fd, key = (
+                        regs[1],
+                        self.get(
+                            regs[2],
+                            4 if regs[1] in (17, 18, 20) or regs[1] in self.extra_arrays else 8,
+                        ),
+                    )
+                    if fd in self.extra_arrays:
+                        base, stride, count = self.extra_arrays[fd]
+                        assert key < count
+                        value = base + key * stride
+                    elif fd == 17:
                         assert key == 0
                         value = 0 if self.missing_state else self.STATE
                     elif fd == 18:

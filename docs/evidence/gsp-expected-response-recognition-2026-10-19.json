@@ -1,0 +1,398 @@
+{
+  "version": "0.765",
+  "schema": "062",
+  "date": "2026-10-19",
+  "ticket": "P1-O3/R2",
+  "base": "5cf48d84ac228102273ab4fc1bc8b0916eb6f712",
+  "first_release_complete": false,
+  "contract": "docs/design/gsp-expected-response-recognition.md",
+  "source": {
+    "files": 1790,
+    "added": [
+      "packages/agent/src/gpu_platform_agent/gsp_reply_recognition.py",
+      "packages/agent/src/gpu_platform_agent/gsp_reply_recognition_trace.py",
+      "scripts/verify_gsp_reply_recognition_abi.py",
+      "tests/test_gsp_reply_recognition.py",
+      "tests/test_gsp_reply_recognition_abi.py",
+      "tests/test_gsp_reply_recognition_trace.py"
+    ],
+    "modified": [
+      "tests/test_rm_gsp_call_copies.py"
+    ],
+    "other1783_preserved": true
+  },
+  "audit": {
+    "script_path": "/tmp/gp777-reply-custody.IWIy5xk7/audit.py",
+    "script_sha256": "f27deb7df0ad5e770a7961f88fc0651cbfbefa7e1e9a866ec99da82e9920771b",
+    "result_path": "/tmp/gp777-reply-custody.IWIy5xk7/audit-result.json",
+    "result_sha256": "eae065d3ffec23f5c4f0485bf4ea2aca37d24e7bf931fed58d2f6bf08198f912",
+    "private_raw_refs": 192
+  },
+  "local": {
+    "related": {
+      "files": 10,
+      "collected": 335,
+      "executed": 335,
+      "passed": 335,
+      "new_cases": 50,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "warnings": 2
+    },
+    "whole": {
+      "files": 727,
+      "collected": 23159,
+      "executed": 0
+    },
+    "static_commands_exit0": 8,
+    "related_commands_exit0": 2,
+    "kernel_and_loader_inputs": "TEST only; CPU/map/syscall failure and race tests, no local GPU authority",
+    "initial31_cases_one_TEST_cross_field_substring_false_positive_preserved": true,
+    "trial50_passes_not_added_to_final335": true
+  },
+  "public_ABI": {
+    "call_edges": [
+      [
+        "_kgspRpcRecvPoll",
+        276,
+        "_kgspCompleteRpcHistoryEntry"
+      ],
+      [
+        "_kgspCompleteRpcHistoryEntry",
+        40,
+        "osGetTimestamp"
+      ],
+      [
+        "osGetTimestamp",
+        20,
+        "os_get_system_time"
+      ]
+    ],
+    "fixed_frames": {
+      "helper_bytes": 48,
+      "helper_saved_x20": 24,
+      "parent_LR": 8,
+      "timestamp_bytes": 32
+    },
+    "fixed_kernel_read_bytes_per_selected_receipt": 32,
+    "functions": {
+      "_kgspCompleteRpcHistoryEntry": [
+        156,
+        "c0527c528dffaf3d521f9c3bd31cdbe408b99c1451f55e0edcfeda84adc2d283"
+      ],
+      "_kgspRpcRecvPoll": [
+        2156,
+        "2ec09f1770092f07cd136d8467918fe6615598e2b2889462051bb758faa8bc38"
+      ],
+      "osGetTimestamp": [
+        48,
+        "36a962903f64058e89eb5338c29117673af9d2ab7dbed2c9366121a911578501"
+      ]
+    },
+    "live_source_queue_lifetime_GPU_fence_or_accounting_authority": false,
+    "only_current_expected_response_not_prior_history_or_async_completion": true,
+    "poll_expected_function_saved_x20": true,
+    "poll_expected_sequence_preserved_x24": true,
+    "public_module_sha256": "b6ec4003f5cebfde5d45c21d94c0929a98bca89a28dd4ca326de32447da47719",
+    "successful_expected_response_branch_status": 65541
+  },
+  "public_source": {
+    "archive": {
+      "path": "/tmp/gp638.TKbNdDLO/nvidia-580.178.04.tar.gz",
+      "sha256": "f30d4c20feda9f570a69084573a72423067e1e2d46c50ca58c391664872a9e01"
+    },
+    "files": [
+      {
+        "path": "src/nvidia/src/kernel/gpu/gsp/kernel_gsp.c",
+        "sha256": "2bc6af6c6897dd337ab280b0f6e398b9c006aa13b34590bf8b256ceeac7be4a4",
+        "bytes": 193274,
+        "archive_bytes_equal": true
+      },
+      {
+        "path": "src/nvidia/src/kernel/gpu/gsp/message_queue_cpu.c",
+        "sha256": "f467055426a899f345e5b31d64d9f262ba34837169dbc96df8d91394ab345d46",
+        "bytes": 26512,
+        "archive_bytes_equal": true
+      },
+      {
+        "path": "src/nvidia/src/kernel/vgpu/rpc.c",
+        "sha256": "96f9dc11005de2d5092b9b220aab55d53389aa87ddff1228926dc1a9a63a6e66",
+        "bytes": 439738,
+        "archive_bytes_equal": true
+      },
+      {
+        "path": "src/common/shared/msgq/msgq.c",
+        "sha256": "9b3d0e2d63deff4a40d5c3cfb3183d11f7f6d1ad77a644f10b99dccf7f3a8664",
+        "bytes": 19403,
+        "archive_bytes_equal": true
+      },
+      {
+        "path": "src/nvidia/arch/nvalloc/unix/src/os.c",
+        "sha256": "fd675e9d0441ac8a09c9bfe4d21816d6bd7e3247070069cd1ca99d4b3f44e35b",
+        "bytes": 149437,
+        "archive_bytes_equal": true
+      }
+    ],
+    "original_public_source_only_not_ARM_GPU_or_physical_authority": true,
+    "complete_history_helper_marks_prior_entries_not_individual_async_completion": true,
+    "queue_copy_precedes_checksum_sequence_and_mark_consumed_success": true,
+    "qualified_witness_is_only_direct_expected_response_poll_branch": true
+  },
+  "current_readonly_compatibility_commands_exit0": 66,
+  "actual_cases": [
+    {
+      "label": "actual",
+      "commands_exit0": 22,
+      "safe": {
+        "error": null,
+        "cleanup_errors": [],
+        "current_checks": 64,
+        "observing_FD_peak": 24,
+        "native_FD_peak": 3,
+        "trace_closed": true,
+        "trace_close_result": true,
+        "parent_FD_set_restored": true,
+        "decoded": {
+          "kernel_driver_recognitions": 18,
+          "same_invocation_recognized_pairs": 18,
+          "recognition_unresolved": 0,
+          "fixed_kernel_stack_bytes_per_selected_recognition": 32,
+          "prior_async_history_inferred_completed": false,
+          "native_remote_metadata_closed": true,
+          "remote_clients": 3,
+          "remote_objects": 6,
+          "calls": 15,
+          "matched_kernel_input_output_pairs": 15,
+          "native_call_boundaries": 30,
+          "total_boundaries": 102,
+          "same_worker_and_kernel_arg_copy_enforced": true,
+          "all_parameter_and_native_status0": true,
+          "root_input_zero_output_nonzero_pairs": 3,
+          "original_call_tokens_distinct": true,
+          "per_worker_intervals_closed": true,
+          "original_source_authenticated": false,
+          "RM_linearization_proven": false,
+          "GSP_copies": 36,
+          "TX": 18,
+          "RX": 18,
+          "Free_prefixes": 18,
+          "allocation_prefixes": 18,
+          "opaque": 0,
+          "unsupported": 0,
+          "unmatched": 0,
+          "every_copy_original_active_invocation_stamped": true,
+          "queue_lifetime_proven": false,
+          "complete_GSP_response_coverage": false,
+          "generation_authority": false,
+          "complete_GPU_inventory": false,
+          "physical_authority": false,
+          "accounting_eligible": false
+        },
+        "own_actions": [
+          "root-alloc0",
+          "root-alloc0",
+          "device-alloc0",
+          "subdevice-alloc0",
+          "device-alloc0",
+          "subdevice-alloc0",
+          "device-subtree-free0",
+          "device-reuse-alloc0",
+          "subdevice-reuse-alloc0",
+          "root-free0",
+          "root-free0",
+          "new-root-generation0",
+          "root-free0"
+        ],
+        "roots_free_consumed_once": 3,
+        "all_own_native_roots_freed": true,
+        "sample_batches": 1,
+        "seal_RUN_calls": 1,
+        "extra_fixed_compiler_stack_word_bytes_per_selected_recognition": 32,
+        "embedded_pointer_or_user_parameter_array_or_user_memory_read_bytes": 0,
+        "installed_current_whole_payload": false,
+        "source_or_S1_or_whole_inventory_or_physical_or_accounting_authority": false
+      },
+      "raw_stdout_sha256": "6364bf0cc94042e046b70455b77a07cf427d82868571fbcf147dfbe30c885f2e",
+      "frame_sha256": "c234198fd6a02387973e6793bc5ee4453dddffb25759ac019895dc7c02ccc01f",
+      "frame_bytes": 78096,
+      "current13_components_source_bytes_equal": true,
+      "original_S1_or_full_GPU_or_physical_or_accounting_authority": false
+    },
+    {
+      "label": "concurrent",
+      "commands_exit0": 22,
+      "safe": {
+        "error": null,
+        "cleanup_errors": [],
+        "current_checks": 55,
+        "observing_FD_peak": 24,
+        "native_FD_peak": 4,
+        "trace_closed": true,
+        "trace_close_result": true,
+        "parent_FD_set_restored": true,
+        "decoded": {
+          "calls": 8,
+          "GSP_copies": 24,
+          "kernel_driver_recognitions": 12,
+          "same_invocation_recognized_pairs": 12,
+          "recognition_unresolved": 0,
+          "workers": 2,
+          "each_worker_owns_own_Root_Device_Subdevice_and_context": true,
+          "cross_worker_overlapping_interval_pairs": 5,
+          "all_parameter_and_native_status0": true,
+          "every_copy_original_active_invocation_stamped": true,
+          "remote_clients": 2,
+          "remote_objects": 4,
+          "native_remote_metadata_closed": true,
+          "queue_lifetime_proven": false,
+          "firmware_reply_consumed": false,
+          "prior_async_history_inferred_completed": false,
+          "original_source_authenticated": false,
+          "generation_authority": false,
+          "complete_GPU_inventory": false,
+          "physical_authority": false,
+          "accounting_eligible": false
+        },
+        "own_actions": [
+          "own-thread-root-device-subdevice-alloc0",
+          "own-thread-root-free0",
+          "own-thread-root-device-subdevice-alloc0",
+          "own-thread-root-free0"
+        ],
+        "roots_free_consumed_once": 2,
+        "all_own_native_roots_freed": true,
+        "sample_batches": 1,
+        "seal_RUN_calls": 1,
+        "extra_fixed_compiler_stack_word_bytes_per_selected_recognition": 32,
+        "embedded_pointer_or_user_parameter_array_or_user_memory_read_bytes": 0,
+        "installed_current_whole_payload": false,
+        "source_or_S1_or_whole_inventory_or_physical_or_accounting_authority": false
+      },
+      "raw_stdout_sha256": "e864e6abeeae01743f7fc3d538523cbaa4359573a33c98b8ced677bc58fafff8",
+      "frame_sha256": "2b088cd53dc53315d513e18f217903658689245ac417fd6ecfc3b74062054d95",
+      "frame_bytes": 78096,
+      "current13_components_source_bytes_equal": true,
+      "original_S1_or_full_GPU_or_physical_or_accounting_authority": false
+    }
+  ],
+  "actual_scope": "same approved dedicated development Spark/helper, driver580.178.04/moduleSHA pinned; one worker and two threads on ONE node, NOT multinode or user LWS",
+  "effect": {
+    "prior_hooks": 4,
+    "new_total_hooks": 5,
+    "new_fixed_entry": "os_get_system_time",
+    "fresh_total_maps": 7,
+    "observing_FD_cap": 24,
+    "native_FD_single": 3,
+    "native_FD_concurrent": 4,
+    "map_value_bytes": 94568,
+    "raw_frame_sizes": [
+      208,
+      32768,
+      36864,
+      8256
+    ],
+    "raw_total_bytes": 78096,
+    "kernel_frame_reads_per_selected_receipt_max_bytes": 32,
+    "other_osGetTimestamp_selection_read_may_use_bytes": 8,
+    "arbitrary_stack_walk_embedded_pointer_params_or_user_memory_reads": false,
+    "new_host_privilege_RBAC_OS_driver_persistent_installation_or_product_changes": 0
+  },
+  "fresh_interpreter_restart": {
+    "commands": [
+      {
+        "command": [
+          "/tmp/gp374.rfGGli80/devsafe/bin/python",
+          "-B",
+          "/tmp/gp777-reply-custody.IWIy5xk7/restart-child.py",
+          "restart1"
+        ],
+        "actual_exit": 0
+      },
+      {
+        "command": [
+          "/tmp/gp374.rfGGli80/devsafe/bin/python",
+          "-B",
+          "/tmp/gp777-reply-custody.IWIy5xk7/restart-child.py",
+          "restart2"
+        ],
+        "actual_exit": 0
+      }
+    ],
+    "fresh_interpreters": 2,
+    "same_original_raw_not_reobserved": true,
+    "result": {
+      "raw_stdout_sha256": "6364bf0cc94042e046b70455b77a07cf427d82868571fbcf147dfbe30c885f2e",
+      "frame_sha256": "c234198fd6a02387973e6793bc5ee4453dddffb25759ac019895dc7c02ccc01f",
+      "frame_bytes": 78096,
+      "calls": 15,
+      "copies": 36,
+      "recognized_pairs": 18,
+      "unresolved": 0,
+      "local_TEST_labels_only": true,
+      "original_S1_unknown_mode_still_rejected": true,
+      "original_observer_source_key_journal_or_GPU_execution_resurrected": false,
+      "queue_lifetime_firmware_consumption_generation_GPU_physical_fence_or_accounting_authority": false
+    }
+  },
+  "offline_agent_wheel": {
+    "commands": [
+      {
+        "name": "wheel-build",
+        "command": [
+          "/home/san/backup/gpu_platform/platform/.venv/bin/uv",
+          "build",
+          "--offline",
+          "--wheel",
+          "--out-dir",
+          "/tmp/gp777-reply-custody.IWIy5xk7/wheels",
+          "packages/agent"
+        ],
+        "actual_exit": 0
+      },
+      {
+        "name": "wheel-import",
+        "command": [
+          "/tmp/gp374.rfGGli80/devsafe/bin/python",
+          "-B",
+          "-c",
+          "from dataclasses import fields;from gpu_platform_agent import gsp_reply_recognition as r,gsp_reply_recognition_trace as t;assert all(m.__file__.startswith('/tmp/gp777-reply-custody.IWIy5xk7/wheels/gpu_platform_agent-0.1.0-py3-none-any.whl') for m in(r,t));assert t.recognition is r;assert len([f for f in fields(r.Recognition) if not f.init and f.default is False])==9;print(\"wheel-only recognition imports, no native IO or authority\")"
+        ],
+        "actual_exit": 0
+      }
+    ],
+    "agent_source_files": 305,
+    "wheel": {
+      "path": "/tmp/gp777-reply-custody.IWIy5xk7/wheels/gpu_platform_agent-0.1.0-py3-none-any.whl",
+      "sha256": "c6aa3feb134f1860bbc492cb5c2bae6fdb39fd6c3b3f82a8d40247da28bc9fa9"
+    },
+    "all_source_bytes_equal": true,
+    "wheel_only_imports": true,
+    "actual_installation_or_live_GPU_IO": false
+  },
+  "new_mode_not_integrated_in_original_actor_S1": true,
+  "old_S1_unknown_mode_rejection_and_original_profiles_wire_ALL_gate_unchanged": true,
+  "nine_authority_flags_false_and_not_constructor_settable": true,
+  "expected_response_recognition_not_semantic_RPC_success_or_prior_async_history_completion": true,
+  "preservation": {
+    "SQL001_062": true,
+    "uv_lock": true,
+    "original11": true,
+    "frozen45": true,
+    "historical_signed_raw": true,
+    "DB35_not_started_or_migrated": true
+  },
+  "new_source_key_journal_table_accountant_DB35_Unknown_Credit_or_slot_changes": 0,
+  "review_required_before_commit": {
+    "commands": 2,
+    "result_path": "/tmp/gp777-reply-custody.IWIy5xk7/review-result.json",
+    "exact_staged_files": 12,
+    "guarded_ff_and_both_trees_clean": true
+  },
+  "next": [
+    "P1-O3/R2: same prospective original actor/source/S1/current; recognized fixed mode Raw-before-decode, original chunks/outbox/archive/headACK and owner-loss/keyless recovery",
+    "exact580 explicit complete support; queue lifetime/asynchronous/shared/delegated/delayed and independent allocation/end/fence/FD-VMA",
+    "same user GPU/LWS with existing central nonzero usage/release/ledger/Credit settlement and supported multinode",
+    "same-install P2 official offline/TLS/separate DB roles/user journey then fixed P3/RC and final stable-source full regression"
+  ]
+}
