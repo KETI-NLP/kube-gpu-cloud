@@ -1,4 +1,14 @@
-# v0.770 현재 — 관측 저장 영역 세대·실행별 결속/S1·관련1011통과
+# v0.771 현재 — 배포 필수 경로 보정·관련252통과·생산 변경0
+
+[필수 경로와 공용 큐 연구 분리](first-release-critical-path.md)·[봉인 증거](../evidence/first-release-critical-path-2026-10-19.json). v770의 “실제 큐 생성 이전 관측”을 모든 사용자 실행의 필수 선행 조건으로 확대하지 않는다. 공개580 원문5개 call-chain assertion에서 collection이 GPU engine의 RPC infrastructure에 유지됨을 대조했고, 현재 Spark에는 persistence/Xorg/gnome-shell 등 GPU FD 보유자가 있었다. 공용 큐 birth 양성을 만들기 위한 무조건 서비스 중지/reset은 하지 않는다. FD 목록은 안정 census나 물리 반환 증거가 아니며 역할 이름을 신뢰 whitelist로 채택하지 않는다.
+
+현재 공식 선언은 GSP/RM-history 없이도 유효하되 physical driver·독립 deadline/fence/physical source를 요구한다. 생산 코드는 이미 이 구분을 지키므로 **생산 수정0·새 회귀5건**으로 고정했다. 선택 뒤 실패한 capture나 기존 Gap을 삭제할 수 없으며, RM diagnostic 승격·ALL 삭제/부분 fallback도 없다. 실제 library SHA `73708070…e01c53b`를 DATA로 재확인했고 같은 R580 ALL3 재호출·GPU/NVML·새 hook·서비스/권한/OS/설치/제품DB 변경0이다. 실제 읽기44명령exit0·기존22prefix 보존이다.
+
+고정 source1833(기존1832 모두 불변)의 **관련7파일252수집/실행/통과·신규5 포함·실패/오류/skip0·warning2**, 정적5+회귀1명령exit0·JUnit/nodeid/전후SHA·audit362d1613/resultbd0ae3d7/raw76을 대조했다. 초기 TEST source 항목명 오기2실패/3통과는 보존·최종 가산0이다. **전체757파일23574건은 수집만·최신 전수 실행0**이며 실제 GPU/source/S1/비영 정산 신규 수용0이다. SQL001..062/uv.lock/원본11/동결45/옛 서명·보존DB35/Unknown180/source196/oldGap/Credit/slot을 유지한다. 검토/커밋/main clean은 같은 root의 `review-result.json`/`postcommit.json`을 따른다.
+
+다음 **P1-O3/R2-A**는 진단 profile 추가가 아니라 **exact580 명시적 지원 inventory/소유권 계약과 구체 생산 경로**다. context-less·공유/복제/import/위임·기존 pool·지연/GSP·포화/MIG/PID birth 범위를 닫기 전에는 현재 실행 거절을 유지한다. 이어 같은 원래 실행의 native 효과 이전 source/S1/current·독립 allocation/end/fence/host FD-VMA → 실제 사용자GPU/LWS·기존 중앙 **비영 정산/지원 다중노드 → 동일 설치P2 → 고정P3/RC·최종 안정 source 전수**다. 공용 큐 연구는 이 후보의 명시된 공백을 닫을 때만 필수 경로에 투입하며 첫 배포판 범위나 반환 가드를 낮추지 않는다. **첫 배포판 미완료**다.
+
+# v0.770 이력 — 관측 저장 영역 세대·실행별 결속/S1·관련1011통과
 
 [계약·실제/로컬 구분·다음](gsp-observed-storage-incarnations.md)·[봉인 증거](../evidence/gsp-observed-storage-incarnations-2026-10-19.json). 같은7hook에서 고정 MQI 레지스터를 사적인 key로만 읽고 관측한 collection/shared/workarea 초기화·정리 entry를 CAS/불변 원문으로 연결했다. 같은 주소·RPC 번호 재사용도 birth 이벤트가 다르면 별도 저장 영역 세대다. copy entry/return과 receipt 메타데이터의 전이 경쟁을 검사하며 생성 이전 큐는 Unknown이다. 원래 actor/S1·Raw COMMIT 후 decode·현재 lease/CAS·기존 archive/headACK/재전송·keyless 복구·중앙 회계를 재사용한다. 기존 mode/서명/bytecode/상한은 보존한다.
 

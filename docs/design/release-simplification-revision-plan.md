@@ -1,6 +1,14 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
-## v0.770 현재 — 같은 hook·권한으로 관측 storage birth와 실행/S1 결속
+## v0.771 현재 — 불필요한 공용 queue-birth 선행 조건 분리
+
+[배포 필수 경로](first-release-critical-path.md)·[봉인 근거](../evidence/first-release-critical-path-2026-10-19.json). 사용자 실행마다 공용 GPU engine queue가 새로 생성된다고 전제하지 않는다. 현재 Spark의 persistence/GUI 등 GPU FD 보유와 공개580의 engine→RPC→queue 소유 경로를 대조했다. birth 양성을 위해 서비스 중지/reset을 먼저 요구하지 않는다. 실제 현재 library는 동일 R580 SHA이며 GUI 중지/재승인/같은 ALL3 반복으로 미지원 입력을 지원시킬 수 없다. 역할 이름의 자동 신뢰·FD 부재를 반환으로 보는 해석도 하지 않는다.
+
+기존 공식 선언은 GSP/RM history를 선택 항목으로 두며 physical driver·독립 source/end/fence는 그대로 필수다. 생산 경계를 완화하지 않고 새 회귀5건으로 이 구분을 고정했다. 관련252수집/실행/통과·전체23574수집만·source1833/기존1832불변·생산 수정0·실제 읽기44명령exit0·권한/host/DB/Unknown 변경0이다. 초기 TEST 항목명 오기2실패/3통과는 보존/가산0이다.
+
+**바로 다음 P1-O3/R2-A는 exact580 명시적 적격 inventory/소유권 계약과 구체 생산 경로**다. 원래 실행 신원·효과 이전 S1/current, 공유/복제/import/위임/지연/GSP·실패/상한 및 독립 allocation/end/fence/host FD-VMA가 충족되기 전에는 실행/physical backend를 활성화하지 않는다. 후보의 구체적인 공백과 무관한 진단 profile 확대는 필수 작업을 대신하지 않는다. 이후 실제 사용자GPU/LWS·중앙 비영 정산/지원 다중노드 → 동일 설치P2 → 고정P3/RC·최종 안정 source 전수라는 원래 전체 범위는 유지한다. ALL 삭제/partial fallback·진단 승격·oldGap/Unknown 소급·새source/project 우회·선택 기능0·첫 배포판 미완료다.
+
+## v0.770 이력 — 같은 hook·권한으로 관측 storage birth와 실행/S1 결속
 
 [구현·실제/로컬 구분·다음](gsp-observed-storage-incarnations.md)·[봉인 근거](../evidence/gsp-observed-storage-incarnations-2026-10-19.json). 같은7hook/기존 권한에서 private MQI key·관측 초기화/정리 entry와 copy/receipt를 CAS/불변 원문으로 연결했다. 기존 S1·현재 lease/CAS·Raw COMMIT 후 decode·archive/headACK·유실/keyless 복구·중앙 회계를 재사용한다. 새 observer 권한/설치/OS 승인을 반복하지 않았고 기존 mode/bytecode/서명·한도·보존 자료를 유지한다.
 

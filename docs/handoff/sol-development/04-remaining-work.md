@@ -1,6 +1,16 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
-## v0.770 현재 — 관측 storage incarnation의 실행/S1/내구 경로 연결
+## v0.771 현재 — P1-O3/R2의 필수 경로 보정
+
+[현재 결정·코드 근거·다음 구현](../../design/first-release-critical-path.md)·[봉인 기록](../../evidence/first-release-critical-path-2026-10-19.json). 공용 GPU engine queue의 생성과 사용자 실행별 source/native 자원의 생성을 분리한다. v770의 queue-birth 연구를 모든 실행의 추가 필수 조건으로 확대하지 않는다. 기존 코드도 GSP/RM history를 opt-in으로 두며 physical driver와 독립 deadline/fence/physical source는 여전히 필수다. 선택한 실패 capture/oldGap 삭제·RM diagnostic 승격·ALL 삭제/부분 fallback은 없다.
+
+**다음 P1-O3/R2-A:** exact580의 명시적 지원 inventory/소유권 계약과 구체 producer를 구현한다. context-less·공유/복제/import/위임·기존 pool·지연/GSP·실패/포화/MIG/PID birth를 실제 원래 실행에 대조하고, 효과 이전 source/S1/current·독립 allocation/end/fence/host FD-VMA를 함께 닫는다. 공용 큐 증거는 후보 backend의 특정 공백을 해결하는 경우에만 사용한다. 적격 backend가 없는 동안 공식 실제 실행은 계속 거절하며 같은 ALL3/OS/완료 설치 실험을 반복하지 않는다.
+
+현재 Spark 읽기44명령exit0·library 동일 SHA를 DATA로 재확인했다. persistence/Xorg/gnome-shell 등 FD 보유는 보였으나 안정 census/큐 수명/idle·물리/정산 증거가 아니다. 새 신뢰 whitelist·서비스 중지/reset·GPU 호출/hook·권한/OS/설치/제품DB 변경0이다. 생산 수정0·회귀 TEST1파일/5건 추가, source1833·관련7파일252수집/실행/통과·실패/오류/skip0·warning2·audit362d1613/resultbd0ae3d7/raw76이다. 초기 TEST 이름 오기2실패/3통과 가산0·전체757파일23574는 수집만이다. SQL001..062/lock/원본11/동결45/옛 서명·보존DB35/Unknown/Credit/slot·22prefix를 보존한다.
+
+이후 같은 실제 사용자GPU/LWS·기존 중앙 **비영 정산/지원 다중노드 → 동일 설치P2 공식 offline/TLS/분리DB/API·CLI·worker/복구 → 고정P3 운영·장애/upgrade/backup·source 회수/RPO·RTO/runbook/RC·최종 안정 source 전수**로 닫는다. 원래 전체 목표의 축소·새 회계기·Unknown/oldGap 소급·새source/project 우회·선택 기능 확장0·첫 배포판 미완료다.
+
+## v0.770 이력 — 관측 storage incarnation의 실행/S1/내구 경로 연결
 
 [계약·실제 근거·잔여](../../design/gsp-observed-storage-incarnations.md)·[봉인 증거](../../evidence/gsp-observed-storage-incarnations-2026-10-19.json). 같은7hook에서 MQI key와 관측한 초기화/정리 entry를 append-only event·단일 state CAS·copy/receipt immutable tag로 결속했다. 주소·RPC 번호 재사용을 birth 이벤트로 구분하고, 생성 이전 큐는 Unknown·불가능 전이/경쟁/부분 발행은 Gap이다. retired/dead는 free entry 표지이며 free 성공이나 물리 종료가 아니다. 원래 actor/S1·Raw-before-decode·현재 lease/CAS·기존23조각/28batch 전달·API/archive/headACK·keyless 복구·중앙 회계를 재사용한다. 기존 mode/bytecode/서명/상한 보존·새 source/key/table/journal/회계기0이다.
 
