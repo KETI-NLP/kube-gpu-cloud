@@ -1,4 +1,14 @@
-# v0.793 현재 — 사용자 import의 원래 파일·exporter 수명 연결/실제 SCM 큐 검증
+# v0.794 현재 — live source 준비/원문·Ready 어댑터의 원래 프로세스 경계
+
+[계약·로컬/실제 한계·잔여](original-observer-process-owner.md)·[봉인 증거](../evidence/original-observer-process-owner-2026-10-20.json). 기존 paired controller의 PID/thread 검사는 유지하고 하위 구체 어댑터5개에도 원래 PID를 묶었다. fork 자식이 private source·연결·journal 잠금·host exec에 접근하기 전에 거절한다. Known UID 정리는 여전히 live source/생성 current에 독립적이며 source 등록의 같은 key/CAS/audit·기존 중앙 회계를 유지한다. 새 source/key/epoch/회계기/상태 권위0·원격 reader/exec payload 동일이다.
+
+고정 source1916 **관련10파일378수집/실행/통과·신규20·기존 API 복구2건 보강·경고6·실패/오류/skip0·정적5exit0·전체 수집/실행0·build/rollout0**이다. LOCAL fork22검사와 새 `/tmp` PostgreSQL/API·SQLite로 최초 등록 전 거절/source0, COMMIT 뒤 응답 유실 시 자식 replay 거절/source1·부모의 원래 key 복구/audit1을 검증했다. Kubernetes/Ready/host 양성은 TEST이며 실제 pilot/source/S1·사용자 GPU/정산 수용이 아니다.
+
+CPU 준비20은 가산0·기존 타입3/초기 lint5 보정, 동적 UUID ID 선택 실패 exit4/실행0은 종료 후 해당 cohort만 현재 수집 선택으로 보정했다. 다른 live 시험과 source/기대값은 유지했다. 실제 literal ID/JUnit 및 단일 nonce 정규화 coverage를 대조했다. 사적 감사 AST 보정도 별도 기록했다. raw103/audit `8cced19c`/result `ca8157bf`·옛218/SQL62/lock/원본11/동결45 보존·자기 live0·DB35/실제 클러스터 I/O0·Unknown/Credit/slot/중앙 변경0이다.
+
+**다음 P1-O3/R2-A:** PID/SCM/Memory/ALL/준비 반복 대신 원래 whole factory Create·anchor·Start/exit·재시작·live 제품 관측 source/S1 통합을 수용한다. 전체 FD/VMA/위임·지원 inventory/지연 완료·독립 allocation/end/fence → 같은 사용자 GPU/LWS 비영 중앙 정산/지원 다중노드 → 동일 설치P2 → 고정P3/RC·안정 source 전체 회귀가 남는다. 기존 Unknown 적격 근거 없는 해제/우회·선택 확대0·**첫 배포판 미완료**다.
+
+# v0.793 이력 — 사용자 import의 원래 파일·exporter 수명 연결/실제 SCM 큐 검증
 
 [계약·실제/LOCAL·잔여](original-user-import-lifetimes.md)·[봉인 증거](../evidence/original-user-import-lifetimes-2026-10-20.json). 기존 사용자 선택 view에 같은 capture epoch/세대의 import·file/exporter callback 결과를 연결했다. 미해결은 null·중복/교체/역순은 거절하며 두 callback을 구분한다. 원래 pidfd/cut·Raw COMMIT/재전송·중앙 회계를 유지하고 새 hook/source/key/회계기0·물리/정산 flags=false다.
 

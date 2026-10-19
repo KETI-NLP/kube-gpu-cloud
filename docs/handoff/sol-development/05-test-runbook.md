@@ -1,6 +1,14 @@
 # 05 — 개발·시험·빌드·증거 기록 실행 안내
 
-## v0.793 현재 — 사용자 import 수명·249개 관련 회귀/독립 실제 SCM 두 건
+## v0.794 현재 — 원래 live source 프로세스 경계·378 관련 회귀
+
+[계약·실패·한계](../../design/original-observer-process-owner.md)·[봉인 증거](../../evidence/original-observer-process-owner-2026-10-20.json). `/tmp/gp794-owner.UdV6SQE0/source-final2.json`·`static3-collect.stdout`·`final0/actual-selected.json`/`part1/selected.json`과 각 XML/terminal을 대조한다. 고정 source1916 **10파일378수집/실행/통과·189+189·신규20/보강2·경고3+3=6·실패/오류/skip0·정적5exit0·전체 수집/실행0·build/rollout0**다. 각 실행의 literal ID/JUnit은 동일하며 합계 coverage는 기존 NRI 시험 한 parameter의 import 시 UUID nonce만 정규화한다. 첫 `part0` 선택 exit4/실행0을 최종에 가산하지 않는다. 다른 live cohort를 중단하지 않고 해당 실패만 collection 시 선택으로 보정했다.
+
+`tests/test_runtime_observer_process_owner.py`의20개와 기존 source API 두 보강은 실제 LOCAL fork22 검사다. TEST 자식의 inherited 접근 poison·정확한 오류와 원래 부모의 등록/응답 유실 key 복구/source1/audit1을 확인한다. 이때 DB/API/SQLite는 새 로컬 fixture, Kubernetes/Ready/host는 TEST다. Known UID 정리 독립·철회/current·GET-only reconcile·Unknown create 비재전송의 기존 회귀도 포함한다. 실제 pilot 권위·전체 factory/live 제품 source/S1 수용은 아니다.
+
+CPU 준비20·초기 lint5·기존 commit shadow 타입3/보정·감사기 AST 상수 선택 오류는 별도 보존/가산0이다. 최종 reader 실행 중 source 수정/timeout 중단·재시작0·원격 reader 함수/exec payload 동일이다. raw103/audit `8cced19c`/result `ca8157bf`·이전218/SQL62/lock/원본11/동결45·자기 fixture PG/live0·DB35/실제 클러스터 I/O0·중앙/Unknown 변경0을 확인한다. 다음은 원래 whole factory/live source/S1·독립 전체 증거/사용자 GPU/LWS 비영 정산·다중노드 → 동일 설치P2 → 고정P3/RC·안정 source 전체 회귀다.
+
+## v0.793 이력 — 사용자 import 수명·249개 관련 회귀/독립 실제 SCM 두 건
 
 [계약·실패·한계](../../design/original-user-import-lifetimes.md)·[봉인 증거](../../evidence/original-user-import-lifetimes-2026-10-20.json). `/tmp/gp793-lifetime.VTpfg0OF/source.json`·`static-collect.stdout`와 `final0..3/selected.json`/XML/terminal의 정확한 ID 다중집합을 대조한다. **16파일249수집/실행/통과(63+62+62+62)·신규16·경고11(4+2+3+2)·실패/오류/skip0·정적5exit0·offline agent wheel340 source/build1/import1 exit0·전체 수집/실행0**다. 초기16통과/29 setup 오류·다음178통과/71 setup 오류를 가산하지 않는다. root-owned devsafe interpreter와 시험 자식 umask022만 보정했으며 사적 root0700/parent077·제품 신원/모드 비교는 유지했다. PG는 새 `/tmp` fixture만 사용했다.
 

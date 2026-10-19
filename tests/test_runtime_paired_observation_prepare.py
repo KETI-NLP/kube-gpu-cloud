@@ -129,9 +129,14 @@ def prepare(p):
 
 
 def test_existing_actual_registration_first_before_stage_and_no_accounting(prepared):
+    from test_runtime_observer_process_owner import reject_in_child
+
     p = prepared
     prepare(p)
     assert not p.calls and not p.value.ready(p.s.group, p.s.pods, p.s.boots)
+    first = next(iter(p.value.nodes.values()))
+    reject_in_child(first.register_once, "ScheduledObservationFactoryRejected")
+    assert not p.calls and not query(p.h, "SELECT * FROM control.observation_sources")
     for uid, node in p.value.nodes.items():
         assert p.value.advance_once(uid) == "RegistrationConfirmed"
         assert node.registration_confirmed() and node.journal.snapshot()["created_count"] == 0
@@ -191,6 +196,8 @@ def test_ready_is_read_only_and_does_not_hide_missing_other_node(prepared, monke
 
 
 def test_registration_response_loss_replays_same_existing_operation_not_new_source(prepared):
+    from test_runtime_observer_process_owner import reject_in_child
+
     p = prepared
     prepare(p)
     uid = next(iter(p.value.nodes))
@@ -210,6 +217,8 @@ def test_registration_response_loss_replays_same_existing_operation_not_new_sour
     with pytest.raises(OSError):
         p.value.advance_once(uid)
     assert len(query(p.h, "SELECT * FROM control.observation_sources")) == 1
+    reject_in_child(node.reconcile_registration, "ScheduledObservationFactoryRejected")
+    assert len(p.calls) == 1 and not node.registration_confirmed()
     with pytest.raises(FileExistsError):
         p.value.advance_once(uid)
     assert len(p.calls) == 1

@@ -11,6 +11,7 @@ import copy
 import hashlib
 import inspect
 import json
+import os
 from pathlib import Path
 
 from gpu_platform_evidence import canonical, digest
@@ -40,8 +41,13 @@ class ObserverOutboxReader:
         self.url, self.token, self.ca, self.ca_sha256 = url, token, ca, ca_sha256
         self.code = inspect.getsource(publisher)
         self.publisher = None
+        self.pid = os.getpid()
+
+    def _owner(self):
+        check(self.pid == os.getpid())  # Before inherited SQLite/transport locks or exec.
 
     def bind_publisher(self, api, journal):
+        self._owner()
         check(self.publisher is None)
         check(canonical(journal.plan["registered"]) == self.registration_pin)
         check(journal.plan["target"]["relay_namespace"] == self.journal.target["system_namespace"])
@@ -58,6 +64,7 @@ class ObserverOutboxReader:
         self.publisher = (api, journal)
 
     def read(self, session, sequence, head_hash, *, published):
+        self._owner()
         check(type(published) is bool and canonical(self.registered) == self.registration_pin)
         check(self.code == inspect.getsource(publisher))
         head = self.journal.snapshot()["event_head"]
@@ -88,6 +95,7 @@ class ObserverOutboxReader:
         if published:
             self.initialized(session, sequence, head_hash)
             check(self.publisher is not None)
+            assert self.publisher is not None
             pub_api, pub_journal = self.publisher
             check(
                 publisher_lifecycle.running(
@@ -197,6 +205,7 @@ print(json.dumps(result))
         )
         check(type(result.get("uploaded")) is int and type(result.get("local_ACK_writes")) is int)
         check(canonical(self.registered) == self.registration_pin)
+        self._owner()
         return copy.deepcopy(result)
 
     def initialized(self, session, sequence, head_hash):

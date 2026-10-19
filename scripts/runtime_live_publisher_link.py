@@ -5,6 +5,8 @@ checks the actual user graph, NRI ready/plan and current published prefix.
 No automatic reservation, observer/native close, retries or refund.
 """
 
+import os
+
 from gpu_platform_evidence import canonical, digest
 
 from scripts import live_observation_publisher_lifecycle as lifecycle
@@ -38,9 +40,14 @@ class LivePublisherLink:
             read_runtime_ready,
         )
         self.pin = canonical(journal.plan)
+        self.pid = os.getpid()
         reader.bind_publisher(api, journal)
 
+    def _owner(self):
+        check(self.pid == os.getpid())  # Before any inherited journal/client lock.
+
     def current(self):
+        self._owner()
         lifecycle.relay.current_plan(self.journal)
         check(canonical(self.journal.plan) == self.pin)
         check(canonical(self.journal.plan["registered"]) == canonical(self.reader.registered))
@@ -99,4 +106,5 @@ class LivePublisherLink:
 
     def delete_next(self):
         # Known UID cleanup deliberately does not depend on live observer/source.
+        self._owner()
         return lifecycle.delete_next(self.api, self.journal, self.journal.snapshot()["event_head"])

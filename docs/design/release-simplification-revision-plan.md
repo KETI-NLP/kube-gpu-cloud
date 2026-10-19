@@ -1,6 +1,14 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
-## v0.793 현재 — 기존 수집/회계를 재사용한 사용자 import 수명 연결
+## v0.794 현재 — 추가 승인/서비스 없이 상속된 live source 어댑터 거절
+
+[계약·LOCAL/실제 한계·다음](original-observer-process-owner.md)·[봉인 증거](../evidence/original-observer-process-owner-2026-10-20.json). 기존 paired controller는 이미 소유자 검사가 있었고 하위 구체 어댑터5개에 원래 PID 거절만 보완했다. source 파일/연결/journal 잠금/host exec 전에 거절하며 Known UID 정리의 live source 독립·같은 등록 key/CAS/audit·원격 payload·중앙 회계를 유지한다. 새 승인 단계/source/key/epoch/권위/회계기·thread 제한0이다.
+
+LOCAL fork22·새 `/tmp` DB/API·SQLite의 관련378수집/실행/통과·신규20/보강2·경고6·정적5exit0·전체 수집/실행0·build/rollout0이다. Kubernetes/Ready/host는 TEST이고 실제 pilot/GPU/정산 수용은 아니다. 준비20·기존 타입3/lint5·동적 UUID 선택 exit4/실행0·사적 감사 AST 보정은 별도 보존/가산0이다. 실행 중 source·기대값/다른 live 시험은 유지했다. raw103/audit `8cced19c`/result `ca8157bf`·이전218/SQL62/lock/원본11/동결45·DB35/실제 클러스터 I/O0·Unknown/Credit/slot 변경0이다.
+
+**다음:** 완료한 PID/SCM/Memory/ALL/준비 반복 대신 원래 whole factory Create·anchor·Start/exit·재시작·live 제품 source/S1·전체 FD/VMA/위임·지원 inventory/지연 완료·독립 allocation/end/fence → 같은 사용자 GPU/LWS 비영 중앙 정산/지원 다중노드 → 동일 설치P2 → 고정P3/RC·안정 source 전체 회귀다. 기존 Unknown 우회·선택 확대0·**첫 배포판 미완료**다.
+
+## v0.793 이력 — 기존 수집/회계를 재사용한 사용자 import 수명 연결
 
 [계약·실제/LOCAL·다음](original-user-import-lifetimes.md)·[봉인 증거](../evidence/original-user-import-lifetimes-2026-10-20.json). 기존 사용자 선택 view에 같은 원래 세대의 file/exporter callback을 불변 참조로 연결했다. 새 hook/profile/Raw 형식/source/key/table/회계기·승인 단계는 추가하지 않는다. 미해결 null·세대 불일치/역순 거절과 기존 원래 pidfd/cut·Raw COMMIT/재전송·중앙 회계를 유지한다. 같은 Spark의 독립 자기 SCM 큐 두 실행은 GPU/DMA FD 부재와 callback 반환의 차이를 확인하지만 전체 위임/물리/fence·비영 정산 권위는 아니다.
 

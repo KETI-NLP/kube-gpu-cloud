@@ -60,15 +60,21 @@ class PreparedObservationNode:
     registered: dict
     publisher: object
     reads: LiveObservationReads
-    registration_api: object
+    registration_api: ObservationClient
     directory: Path
     values: dict
     key: str
 
     def __post_init__(self):
+        self.pid = os.getpid()
         self.pin = canonical((self.values, self.key, self.registered))
 
+    def _owner(self):
+        # Before inherited clients, journal locks or private source reads.
+        check(self.pid == os.getpid())
+
     def _current_registration_inputs(self):
+        self._owner()
         check(canonical((self.values, self.key, self.registered)) == self.pin)
         check(private_json(self.directory / "registration-request.json") == self.values)
         check(private_json(self.directory / "registration-key.json") == {"key": self.key})
@@ -120,6 +126,7 @@ class PreparedObservationNode:
         self._sync()
 
     def _sync(self):
+        self._owner()
         fd = os.open(self.directory, os.O_RDONLY | os.O_DIRECTORY | os.O_NOFOLLOW)
         try:
             os.fsync(fd)
@@ -182,6 +189,7 @@ class ScheduledObserverFactory:
         self.admission_directory = Path(admission_directory)
         self.product = copy.deepcopy(product)
         self.ca, self.ca_sha256 = ca, ca_sha256
+        self.pid = os.getpid()
         self.built = set()
         self.retained = {}
         self.pin = self._fingerprint()
@@ -210,6 +218,7 @@ class ScheduledObserverFactory:
         )
 
     def _current(self):
+        check(self.pid == os.getpid())  # Before fingerprint/provider/file/journal access.
         check(self._fingerprint() == self.pin)
 
     def preflight(self):

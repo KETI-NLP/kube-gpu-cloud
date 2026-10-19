@@ -1,6 +1,14 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
-## v0.793 현재 — P1-O3/R2-A 사용자 import 수명 연결·실제 SCM 큐 양상
+## v0.794 현재 — P1-O3/R2-A 구체 live source 어댑터의 fork 거절/원래 복구
+
+[계약·LOCAL/실제 한계·잔여](../../design/original-observer-process-owner.md)·[봉인 증거](../../evidence/original-observer-process-owner-2026-10-20.json). 기존 controller 소유 검사 아래 구체 어댑터5개에도 원래 PID를 연결해 상속된 source 파일/연결/journal/host exec 접근 전에 거절한다. Known UID 정리의 live source 독립·같은 등록 key/CAS/audit·원격 payload와 중앙 회계를 유지한다. 신규20/보강 API2를 포함한 관련10파일378수집/실행/통과·경고6·정적5exit0·전체 수집/실행0이다. 실제 LOCAL fork22·새 `/tmp` DB/API/SQLite 증거이며 Kubernetes/Ready/host는 TEST다. 실제 pilot/source/S1·사용자 GPU/정산 수용으로 올리지 않는다.
+
+초기 CPU20·기존 타입3/초기 lint5·동적 UUID 선택 exit4/실행0·사적 감사 AST 오류는 별도 보존/가산0이다. 종료한 선택 실패만 보정했고 다른 live 시험/source/기대값은 바꾸지 않았다. raw103/audit `8cced19c`/result `ca8157bf`·이전218/SQL62/lock/원본11/동결45·자기 live0·DB35/실제 클러스터 I/O0·Unknown/Credit/slot/중앙 변경0이다. 최신 전체 설치/전수 수용은 아니다.
+
+**다음 필수 개발·시험:** 완료된 PID/SCM/Memory/ALL/준비 검사를 반복하지 않고 원래 whole native factory의 Create·anchor·Start/exit·재시작·live 제품 source/S1을 통합 수용한다. 전체 FD/VMA/위임·지원 inventory/지연 완료·독립 allocation/end/fence와 같은 사용자 GPU/LWS 비영 중앙 정산/지원 다중노드 → 동일 설치P2 API/CLI/worker·제한 자격/복구 → 고정P3 운영/배포/복구/RC·안정 source 전체 회귀가 남는다. 기존 Unknown을 적격 근거 없이 해제하거나 새 project/source로 우회하지 않는다. **첫 배포판 미완료**다.
+
+## v0.793 이력 — P1-O3/R2-A 사용자 import 수명 연결·실제 SCM 큐 양상
 
 [계약·실제/LOCAL·잔여](../../design/original-user-import-lifetimes.md)·[봉인 증거](../../evidence/original-user-import-lifetimes-2026-10-20.json). 같은 원래 epoch/세대로 사용자 import와 file/exporter callback을 연결했다. 미해결 null·불일치/중복/역순 거절·원래 pidfd/cut·Raw COMMIT/재전송·중앙 회계 유지·새 권한/hook/source/회계기0이다. 같은 Spark의 독립 OCI 두 실행에서 자기 SCM 큐만 참조를 보유하면 GPU/DMA FD가 없어도 false/false, 별도 receive/close 실행은 true/true를 확인했다. 두 실행을 한 전후 이력으로 합치거나 callback을 물리/fence·회계 권위로 올리지 않는다. 자기 큐/metadata ABI 구성요소 검증이지 whole factory/live 제품 source/S1·사용자 LWS 수용이 아니다.
 

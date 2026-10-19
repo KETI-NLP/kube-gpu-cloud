@@ -7,6 +7,7 @@ This is a read adapter for the existing paired barrier, never a native owner.
 
 import copy
 import inspect
+import os
 import re
 
 from gpu_platform_evidence import canonical, digest
@@ -137,8 +138,13 @@ class RuntimeReadyFilesReader:
         self.prefix, self.manifest_sha256 = prefix, manifest_sha256
         self.pin = canonical((self.registered, self.helper, prefix, manifest_sha256))
         self.code = inspect.getsource(read_original_files)
+        self.pid = os.getpid()
+
+    def _owner(self):
+        check(self.pid == os.getpid())  # Before inherited journal locks or host exec.
 
     def _current_helper(self):
+        self._owner()
         check(
             canonical((self.registered, self.helper, self.prefix, self.manifest_sha256)) == self.pin
         )
@@ -197,6 +203,7 @@ class RuntimeReadyFilesReader:
         return canonical((h["metadata"]["uid"], h["spec_sha256"], status))
 
     def __call__(self):
+        self._owner()
         head = self.journal.snapshot()["event_head"]
         before = lifecycle.observe_session_ready(
             self.api,
