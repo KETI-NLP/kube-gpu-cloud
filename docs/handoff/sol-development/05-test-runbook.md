@@ -1,6 +1,14 @@
 # 05 — 개발·시험·빌드·증거 기록 실행 안내
 
-## v0.794 현재 — 원래 live source 프로세스 경계·378 관련 회귀
+## v0.795 현재 — 공개 RM 클래스 입력 guard·309 회귀/실제 단일 창
+
+[계약·실패·한계](../../design/rm-public-class-query-scope.md)·[봉인 증거](../../evidence/rm-public-class-query-scope-2026-10-20.json). `/tmp/gp795-device.a5D58dnH/source-final.json`·`static-final-collect.stdout`·`related-final.xml`/terminal을 literal ID로 대조한다. **7파일309수집/실행/통과·신규23·경고2·실패/오류/skip0·정적5/wheel build1/import1 exit0·전체 수집/실행0**다. 기존 profile/wire/pids signature는 유지한다. 실험 Device 선택지와 그 source321통과는 출하/최종 가산0이며 기존 reader 종료 뒤에만 최종 코드를 고정했다.
+
+`class-scope-{intent,result,terminal}.json`·`.stdout`의 단일 실제 실행에서 같은 child pidfd/birth·cap0/UID65532·같은16KiB NO_MAP 유지·Subdevice 생성 전후의 membership false/false/true/false(각2회)와 Root/FD 복원/자식 exit0을 대조한다. 첫 `actual` Model 거절과 두 번째 `targeted` ValueError/단계 미수집·자식 exit1은 성공에 가산하지 않는다. 사적 wheel 문자열 생성 실패와 sandbox cache lock 거절도 별도며 같은 offline cache 최종 결과만 수용했다. `vendor-result.json`은 공개 archive의 세 파일 byte/dispatch만 증명한다.
+
+`post-preservation.json`의 Spark770/46/22prefix/sibling·제품6 이전 기준 동일/image718/rollout0과 raw239/audit `09e7fb93`/result `c873497c`·이전103/218·SQL62/lock/원본11/동결45·자기 live0/DB35 I/O0를 확인한다. 실제 자기 sysmem/클래스 실험이지 CUDA/전체 inventory·source/S1·물리/fence·정산 수용이 아니다. unrelated global heap0 조건도 추가하지 않는다. 다음은 exact580 지원 범위의 composite 증거·원래 whole factory/live source/S1·사용자 GPU/LWS 비영 정산·다중노드 → 동일 설치P2 → 고정P3/RC·안정 source 전체 회귀다.
+
+## v0.794 이력 — 원래 live source 프로세스 경계·378 관련 회귀
 
 [계약·실패·한계](../../design/original-observer-process-owner.md)·[봉인 증거](../../evidence/original-observer-process-owner-2026-10-20.json). `/tmp/gp794-owner.UdV6SQE0/source-final2.json`·`static3-collect.stdout`·`final0/actual-selected.json`/`part1/selected.json`과 각 XML/terminal을 대조한다. 고정 source1916 **10파일378수집/실행/통과·189+189·신규20/보강2·경고3+3=6·실패/오류/skip0·정적5exit0·전체 수집/실행0·build/rollout0**다. 각 실행의 literal ID/JUnit은 동일하며 합계 coverage는 기존 NRI 시험 한 parameter의 import 시 UUID nonce만 정규화한다. 첫 `part0` 선택 exit4/실행0을 최종에 가산하지 않는다. 다른 live cohort를 중단하지 않고 해당 실패만 collection 시 선택으로 보정했다.
 

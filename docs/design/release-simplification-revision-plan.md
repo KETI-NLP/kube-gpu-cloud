@@ -1,6 +1,14 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
-## v0.794 현재 — 추가 승인/서비스 없이 상속된 live source 어댑터 거절
+## v0.795 현재 — 잘못된 Device 선택지 제거·실제 클래스 범위로 판단
+
+[계약·실제/TEST·다음](rm-public-class-query-scope.md)·[봉인 증거](../evidence/rm-public-class-query-scope-2026-10-20.json). 범용 내부 함수의 Device 분기를 공개 ioctl 기능으로 해석하지 않는다. 실험 선택지를 제거하고 기존 Subdevice 요청의 닫힌 입력 guard만 보완했다. 같은 승인 Spark·원래 비특권 자식/pidfd·같은16KiB NO_MAP 유지 중 클래스 추가 전후의 false/false/true/false 가시성을 확인했지만 CUDA/전체 physical·정산으로 올리지 않는다. 불필요한 global heap0 조건이나 새 승인/hook/source/회계기는 추가하지 않는다.
+
+최종309수집/실행/통과·신규23·경고2·정적5/wheel2exit0·전체 수집/실행0이다. 실험321과 Model/실험 exit1·단계 미수집·사적 build 실패는 별도/최종 가산0이다. 자기 정상 정리/exit0·770/46/22prefix/sibling·제품6 이전 기준 보존·image718/rollout0·raw239/audit `09e7fb93`/result `c873497c`·이전103/218/SQL62/lock/원본11/동결45·DB35/Unknown/Credit/slot 쓰기0다.
+
+**다음:** Device80/같은 ALL·OS/준비 반복이 아닌 exact580 지원 범위의 composite inventory·FD/VMA/위임·실제 CUDA/지연 완료·독립 allocation/end/fence·원래 whole factory/live source/S1 → 같은 사용자 GPU/LWS 비영 중앙 정산/지원 다중노드 → 동일 설치P2 → 고정P3/RC·안정 source 전체 회귀다. Unknown 우회·선택 확대0·**첫 배포판 미완료**다.
+
+## v0.794 이력 — 추가 승인/서비스 없이 상속된 live source 어댑터 거절
 
 [계약·LOCAL/실제 한계·다음](original-observer-process-owner.md)·[봉인 증거](../evidence/original-observer-process-owner-2026-10-20.json). 기존 paired controller는 이미 소유자 검사가 있었고 하위 구체 어댑터5개에 원래 PID 거절만 보완했다. source 파일/연결/journal 잠금/host exec 전에 거절하며 Known UID 정리의 live source 독립·같은 등록 key/CAS/audit·원격 payload·중앙 회계를 유지한다. 새 승인 단계/source/key/epoch/권위/회계기·thread 제한0이다.
 

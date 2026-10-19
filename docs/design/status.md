@@ -1,4 +1,14 @@
-# v0.794 현재 — live source 준비/원문·Ready 어댑터의 원래 프로세스 경계
+# v0.795 현재 — 공개 RM 클래스 범위 보정·같은 메모리의 실제 대조
+
+[계약·실제/TEST·한계·다음](rm-public-class-query-scope.md)·[봉인 증거](../evidence/rm-public-class-query-scope-2026-10-20.json). 공개 GET_PIDS dispatch와 범용 내부 Device 분기가 다름을 확인했다. 실험용 Device 선택지는 제거하고 기존 CLASS0/Subdevice2080/count950/초기 배열0 입력만 current/ioctl 전에 검사한다. 기존 v1 wire/profile/current·source/S1·중앙 회계 유지·새 authority/source/회계기0이다.
+
+같은 승인 Spark의 **원래 pidfd/birth·UID65532/cap5종0** 자식에서 같은16KiB NO_MAP sysmem을 유지하며, 자기 PID 가시성이 **생성 전 false → Device/메모리만 있으면 false → Subdevice 추가하면 true → Root/FD 정리 뒤 자식 생존 중 false**임을 각2회 확인했다. 원래 자식 exit0·부모/자식 FD복원·정리 오류0·새 hook/cgroup/mount/권한/설치0이다. 이 자기 클래스/OS sysmem 결과를 전체 CUDA 메모리·물리/fence·정산으로 확대하지 않고 unrelated global heap0 조건도 추가하지 않는다.
+
+고정 source1917 **관련7파일309수집/실행/통과·신규23·경고2·실패/오류/skip0·정적5/wheel2exit0·전체 수집/실행0**다. 실험용 source321통과는 가산0이다. 첫 Model 추정 거절/두 번째 실험 exit1·정확 단계 미수집·사적 wheel 생성/캐시 거절을 보존했다. 최종 단일 실행만 수용하며 다른 이력을 합치지 않는다. Spark770/46/22prefix/sibling·제품6 이전 기준 동일·image718/rollout0·raw239/audit `09e7fb93`/result `c873497c`·이전103/218/SQL62/lock/원본11/동결45·자기 live0·DB35/제품 source/Unknown/Credit/slot 변경0이다.
+
+**다음 P1-O3/R2-A:** Device80/같은 ALL·OS/준비 반복 없이 이번 범위를 반영한 exact580 composite inventory·전체 FD/VMA/위임·실제 CUDA/지연 완료·독립 allocation/end/fence·원래 source/S1를 적격화한다. whole factory Create·anchor·Start/exit·재시작/live 관측 → 같은 사용자 GPU/LWS 비영 중앙 정산/지원 다중노드 → 동일 설치P2 → 고정P3/RC·안정 source 전체 회귀가 남는다. 기존 Unknown 새 source/project 우회·선택 확대0·**첫 배포판 미완료**다.
+
+# v0.794 이력 — live source 준비/원문·Ready 어댑터의 원래 프로세스 경계
 
 [계약·로컬/실제 한계·잔여](original-observer-process-owner.md)·[봉인 증거](../evidence/original-observer-process-owner-2026-10-20.json). 기존 paired controller의 PID/thread 검사는 유지하고 하위 구체 어댑터5개에도 원래 PID를 묶었다. fork 자식이 private source·연결·journal 잠금·host exec에 접근하기 전에 거절한다. Known UID 정리는 여전히 live source/생성 current에 독립적이며 source 등록의 같은 key/CAS/audit·기존 중앙 회계를 유지한다. 새 source/key/epoch/회계기/상태 권위0·원격 reader/exec payload 동일이다.
 

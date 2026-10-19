@@ -211,6 +211,11 @@ class _Session:
             0x2080018E: (PidInfos, 0x1002),
         }
         check(self.root and allowed.get(command) == (type(body), obj))
+        if command == 0x2080018D:
+            # Public R580 ioctl dispatch is NOT the generic Device-class helper.
+            # Keep the supported v1 Subdevice request exact, never a fallback.
+            check(body.id_type == 0 and body.id == 0x2080 and body.count == 950)
+            check(all(pid == 0 for pid in body.pids))
         self.current()
         value = Control(self.root, obj, command, 0, c.addressof(body), c.sizeof(body), BAD)
         _ioctl(self.fd, 0x2A, value)

@@ -1,6 +1,14 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
-## v0.794 현재 — P1-O3/R2-A 구체 live source 어댑터의 fork 거절/원래 복구
+## v0.795 현재 — P1-O3/R2-A RM 공개 dispatch와 실제 클래스 가시성
+
+[계약·실제/TEST·잔여](../../design/rm-public-class-query-scope.md)·[봉인 증거](../../evidence/rm-public-class-query-scope-2026-10-20.json). 범용 Device 내부 분기는 공개 GET_PIDS의 Device query가 아니다. 실험용 선택지는 제거하고 지원 Subdevice 입력의 class/capacity/zero-row guard만 남겼다. 같은 Spark의 원래 비특권 자식/pidfd/birth에서 같은16KiB NO_MAP sysmem을 유지한 **가시성 false/false/true/false**를 각2회 확인했다. Subdevice 추가 전후의 자기 클래스 범위이며 전체 CUDA memory·물리/fence·정산 수용이 아니다. 새 unrelated global heap 조건도 추가하지 않는다.
+
+관련7파일309수집/실행/통과·신규23·경고2·정적5/wheel2exit0·전체 수집/실행0이다. 초기 실험321 가산0·첫 Model/두 번째 실험 exit1과 단계 미수집·사적 build 실패를 별도 보존했다. 최종 자기 자식 exit0/부모·자식 FD복원/정리 오류0·새 hook/host/cgroup/mount/권한0·770/46/22prefix/제품6 보존·image718/rollout0·raw239/audit `09e7fb93`/result `c873497c`·이전103/218/SQL62/lock/원본11/동결45·DB35/Unknown/Credit/slot 변경0이다. 새 실제 전체 설치/전수 수용은 아니다.
+
+**다음 필수:** Device80·같은 ALL/OS/준비 반복 대신 exact580의 지원 범위 composite inventory·전체 FD/VMA/위임·실제 CUDA/지연 완료·독립 allocation/end/fence·원래 source/S1를 적격화한다. whole factory Create·anchor·Start/exit·재시작/live 관측 → 같은 사용자 GPU/LWS 비영 중앙 정산/지원 다중노드 → 동일 설치P2 공식 여정/복구 → 고정P3/RC·안정 source 전체 회귀가 남는다. 기존 Unknown 해제/새 project·source 우회·선택 확대0·**첫 배포판 미완료**다.
+
+## v0.794 이력 — P1-O3/R2-A 구체 live source 어댑터의 fork 거절/원래 복구
 
 [계약·LOCAL/실제 한계·잔여](../../design/original-observer-process-owner.md)·[봉인 증거](../../evidence/original-observer-process-owner-2026-10-20.json). 기존 controller 소유 검사 아래 구체 어댑터5개에도 원래 PID를 연결해 상속된 source 파일/연결/journal/host exec 접근 전에 거절한다. Known UID 정리의 live source 독립·같은 등록 key/CAS/audit·원격 payload와 중앙 회계를 유지한다. 신규20/보강 API2를 포함한 관련10파일378수집/실행/통과·경고6·정적5exit0·전체 수집/실행0이다. 실제 LOCAL fork22·새 `/tmp` DB/API/SQLite 증거이며 Kubernetes/Ready/host는 TEST다. 실제 pilot/source/S1·사용자 GPU/정산 수용으로 올리지 않는다.
 
