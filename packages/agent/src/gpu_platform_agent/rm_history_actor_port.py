@@ -14,6 +14,7 @@ from gpu_platform_agent.gsp_queue_window_trace import _QueueWindowTrace
 from gpu_platform_agent.gsp_receipt_queue_trace import _ReceiptQueueTrace
 from gpu_platform_agent.gsp_reply_recognition_trace import _RecognitionTrace
 from gpu_platform_agent.rm_allocation_descriptor_trace import _AllocationTrace
+from gpu_platform_agent.rm_buffer_custody_capture import _BufferCapture
 from gpu_platform_agent.rm_dispatch_completion import Scope
 from gpu_platform_agent.rm_dispatch_history import _HistoryTrace
 from gpu_platform_agent.rm_gsp_call_trace import _JointTrace
@@ -59,7 +60,9 @@ class _ActorHistory(_ActorOrigin):
     def __init__(self, actor):
         super().__init__(actor)
         self.port: _HistoryPort = _HistoryPort(self)
-        self.trace: _HistoryTrace | _ImportCapture | _NativeGraphCapture | None = None
+        self.trace: _HistoryTrace | _ImportCapture | _NativeGraphCapture | _BufferCapture | None = (
+            None
+        )
 
     def dispatch(self, operation, request, current):
         try:
@@ -87,9 +90,12 @@ class _ActorHistory(_ActorOrigin):
                 return None
             if operation == "install":
                 check(self.attempted and not self.installed)
-                factory: type[_HistoryTrace] | type[_ImportCapture] | type[_NativeGraphCapture] = (
-                    _HistoryTrace
-                )
+                factory: (
+                    type[_HistoryTrace]
+                    | type[_ImportCapture]
+                    | type[_NativeGraphCapture]
+                    | type[_BufferCapture]
+                ) = _HistoryTrace
                 if type(payload) is tuple:
                     check(
                         len(payload) == 2
@@ -104,6 +110,7 @@ class _ActorHistory(_ActorOrigin):
                             contract.ALLOCATION_INVENTORY_MODE,
                             contract.IMPORT_INVOCATION_MODE,
                             contract.NATIVE_GRAPH_MODE,
+                            contract.BUFFER_CUSTODY_MODE,
                         }
                     )
                     factory = (
@@ -123,6 +130,8 @@ class _ActorHistory(_ActorOrigin):
                         factory = _ImportCapture
                     if payload[0] == contract.NATIVE_GRAPH_MODE:
                         factory = _NativeGraphCapture
+                    if payload[0] == contract.BUFFER_CUSTODY_MODE:
+                        factory = _BufferCapture
                     payload = payload[1]
                 check(type(payload) is Scope)
                 check(

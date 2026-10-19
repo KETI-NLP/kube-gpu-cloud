@@ -5,7 +5,9 @@ No new provider, accounting, offset choice, late source/FD adoption or authority
 """
 
 import ctypes as c
+import os
 import struct
+import threading
 from contextlib import ExitStack
 
 from gpu_platform_agent import rm_native_graph_program as program
@@ -15,8 +17,11 @@ from gpu_platform_agent.runtime_rm_resource_graph import _DMA, _SGT, _Contiguous
 
 
 class _NativeGraphCapture:
-    def __init__(self, current, scope):
+    def __init__(self, current, scope, *, compact=False):
+        check(type(compact) is bool)
+        self.word_bytes = 4 if compact else 8
         self.native = _AllocationTrace(current, scope)
+        self.owner = os.getpid(), threading.get_native_id()
         self.traces = []
         self.stack = ExitStack()
         self.closed = self.sample_attempted = False
@@ -39,6 +44,7 @@ class _NativeGraphCapture:
                     thread_bound=True,
                     native=self.native,
                     native_graph=True,
+                    **({"compact": True} if self.word_bytes == 4 else {}),
                     pages=tuple(self.traces[:2]) if cls is _DMA else None,
                     imported=self.traces[2] if cls is _SGT else None,
                     registered=self.traces[3] if cls is _DMA else None,
@@ -84,7 +90,11 @@ class _NativeGraphCapture:
         for t in self.traces:
             # Full safe maps, including partial/orphan rows. Never synthesize
             # a clean tail, enumerate private pointers or decode before COMMIT.
-            safe.append(b"".join(read(t, t.binding_fd, i, 8) for i in range(program.LIMIT + 1)))
+            safe.append(
+                b"".join(
+                    read(t, t.binding_fd, i, self.word_bytes) for i in range(program.LIMIT + 1)
+                )
+            )
         after = [read(t, t.map_fd, 0, 64) for t in self.traces]
         status = dict(native["status"])
         status["stable"] = status["stable"] and before == after
@@ -102,10 +112,12 @@ class _NativeGraphCapture:
         return rows
 
     def close(self):
-        self.native._owned()
         if self.closed:
-            check(self.close_result is True)
+            check(
+                self.owner == (os.getpid(), threading.get_native_id()) and self.close_result is True
+            )
             return
+        self.native._owned()
         try:
             self.stack.close()
         finally:

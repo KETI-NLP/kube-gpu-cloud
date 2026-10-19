@@ -1,4 +1,14 @@
-# v0.776 현재 — 원래 page/import·SGT/DMA 세대 직접 연결·실제22hook/FD원복·관련1659통과
+# v0.777 현재 — DMA-BUF birth/lookup·관측 worker pidfd 결속·실제28hook/FD원복·관련1853통과
+
+[계약·실제/로컬 구분·다음](original-buffer-custody.md)·[봉인 증거](../evidence/original-buffer-custody-2026-10-19.json). exact580의 공개 DMA-BUF 생성 반환→실제 import lookup→원래 typed/native 세대를 결속하고 기존 process incarnation/pidfd로 관측 worker를 pin한다. 같은 native seal counter·원래 actor/S1 Raw COMMIT 후 decode/current·archive/headACK/재전송/재시작·중앙 회계를 재사용한다. 종류별1024/native256 상한을 줄이지 않은4byte typed safe map·Raw77000byte/20조각/25batch·기존40프로그램 byte 동일이다. 새 source/key/table/회계기0·physical/ALL 경계 보존이다.
+
+같은 승인 Spark 읽기22+actual22명령exit0·current516·**buffer birth1→lookup1→같은 import/native slot11→SGT/DMA·같은 buffer release callback 반환**을 확인했다. native13/참조5/typed5세대·28link/miss0·30program load·FD131(own pidfd1 포함)·자기Root2단회Free/FD원복이다. 이전22hook 대비6hook/29FD 증가·23body 사적 메모리 실행·지속 host/RBAC/OS/driver/서비스/설치/제품DB 변경0·22prefix 불변이다. **관측 worker pin은 사용자 process birth/위임 custody가 아니며 whole 설치·원래 live 제품 source/S1·완전 GPU/physical/fence·GPU 비영 정산/다중노드 수용도 아니다.**
+
+최종 source1867 **관련49파일1853수집/실행/통과·신규64 포함·실패/오류/skip0·warning17(3/3/4/7)**·464/463/463/463 terminal/JUnit/node ID/전후SHA·정적6/회귀4exit0·auditb6ff454b/result079b0a57/raw165다. 준비 실패/오류·stack key 보정·가짜 group LOCAL 재생 거절을 보존하며 준비 통과 수는 가산0이다. 실제원문 LOCAL TEST 재생2회·wheel328/76source/import3exit0·실제23body 생산 byte도 최종과 같다. **전체776파일23909는 수집만·최신 전수0**이다. SQL001..062/lock/원본11/동결45/옛 Raw137·서명·DB35/Unknown180/source196/oldGap/Credit/slot 보존·자기 pytest/fixture PG 잔여0이다. 검토/커밋/main clean은 같은 root 기록을 따른다.
+
+**다음 개발·시험 P1-O3/R2-A:** 실제 FD/VMA 참조 수명을 dup/close·fork/shared table·SCM_RIGHTS/위임·재시작까지 닫고 사용자 실행의 원래 process birth·source/S1/current에 직접 결속한다. 관측 worker나 callback을 사용자 출처로 승격하지 않는다. 다른 constructor/MIG·독립 allocation/end/fence·pool/firmware 지연 완료 뒤 실제 사용자GPU/LWS·기존 중앙 **비영 정산/지원 다중노드 → 동일 설치P2 → 고정P3/RC·최종 안정 source 전수**다. 같은 승인/ALL3/OS 반복·진단 승격·Unknown 소급·선택 기능0·**첫 배포판 미완료**다.
+
+# v0.776 이력 — 원래 page/import·SGT/DMA 세대 직접 연결·실제22hook/FD원복·관련1659통과
 
 [생산 계약·실제/로컬 구분·다음](original-native-resource-chains.md)·[봉인 증거](../evidence/original-native-resource-chains-2026-10-19.json). exact580 기존5종 typed 세대를 원래 native 실행에 결속했다. page/import는 동일 active slot/arg-copy/worker를, SGT/DMA는 진입의 원래 부모 세대 stamp를 반환에서도 재검사한다. 같은 seal counter·원래 actor/S1 Raw COMMIT 후 decode/current·내구 전달/재시작·중앙 회계를 재사용한다. 종류별1024상한을 유지한 safe1025×8·Raw90904byte/23조각/28batch·기본20프로그램 byte 동일이며 새 source/key/table/회계기0·physical/ALL 경계 보존이다.
 

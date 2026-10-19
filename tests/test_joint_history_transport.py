@@ -17,6 +17,28 @@ from test_observation_ingest import registration
 
 
 def coverage(mode=gsp.JOINT_MODE):
+    if mode == gsp.BUFFER_CUSTODY_MODE:
+        rows = coverage(gsp.NATIVE_GRAPH_MODE)
+        kinds = [
+            f"buffer-{event}:{kind}"
+            for event in ("birth", "get", "release")
+            for kind in (
+                ("destroy-return", "destroy-entry")
+                if event == "release"
+                else ("create-return", "create-entry")
+            )
+        ]
+        return rows + [
+            dict(
+                kind=k,
+                link_id=823 + i,
+                program_id=923 + i,
+                program_tag="a" * 16,
+                kernel_probe_missed=0,
+                BPF_recursion_missed=0,
+            )
+            for i, k in enumerate(kinds)
+        ]
     if mode == gsp.NATIVE_GRAPH_MODE:
         kinds = (
             "call-exit",

@@ -16,6 +16,7 @@ from gpu_platform_agent import gsp_queue_window as queue_window
 from gpu_platform_agent import gsp_receipt_queue as receipt_queue
 from gpu_platform_agent import gsp_reply_recognition as recognition
 from gpu_platform_agent import rm_allocation_inventory as allocation_inventory
+from gpu_platform_agent import rm_buffer_custody_decode as buffer_custody
 from gpu_platform_agent import rm_dispatch_lineage as lineage
 from gpu_platform_agent import rm_gsp_call_decode as joint
 from gpu_platform_agent import rm_gsp_rpc_lifetimes as rpc_lifetimes
@@ -28,6 +29,7 @@ from gpu_platform_agent.gsp_queue_window_trace import _QueueWindowTrace
 from gpu_platform_agent.gsp_receipt_queue_trace import _ReceiptQueueTrace
 from gpu_platform_agent.gsp_reply_recognition_trace import _RecognitionTrace
 from gpu_platform_agent.rm_allocation_descriptor_trace import _AllocationTrace
+from gpu_platform_agent.rm_buffer_custody_capture import _BufferCapture
 from gpu_platform_agent.rm_dispatch_history import _HistoryTrace
 from gpu_platform_agent.rm_gsp_call_trace import _JointTrace
 from gpu_platform_agent.rm_history_actor_port import _HistoryPort
@@ -48,6 +50,7 @@ QUEUE_INCARNATION_PROFILE = "runtime-original-rm-gsp-queue-incarnation/v1"
 ALLOCATION_INVENTORY_PROFILE = "runtime-original-rm-allocation-inventory/v1"
 IMPORT_INVOCATION_PROFILE = "runtime-original-rm-import-generations/v1"
 NATIVE_GRAPH_PROFILE = "runtime-original-rm-resource-chains/v1"
+BUFFER_CUSTODY_PROFILE = "runtime-original-rm-buffer-custody/v1"
 PROFILES = {
     PROFILE: contract.HISTORY_MODE,
     JOINT_PROFILE: contract.JOINT_MODE,
@@ -59,6 +62,7 @@ PROFILES = {
     ALLOCATION_INVENTORY_PROFILE: contract.ALLOCATION_INVENTORY_MODE,
     IMPORT_INVOCATION_PROFILE: contract.IMPORT_INVOCATION_MODE,
     NATIVE_GRAPH_PROFILE: contract.NATIVE_GRAPH_MODE,
+    BUFFER_CUSTODY_PROFILE: contract.BUFFER_CUSTODY_MODE,
 }
 
 
@@ -79,6 +83,7 @@ class OriginalRMHistoryCapture(OriginalGSPOriginCapture):
         self.last_allocation_inventory = None
         self.last_import_inventory = None
         self.last_native_graph = None
+        self.last_buffer_custody = None
         super().__init__(capture)
 
     def __repr__(self):
@@ -95,6 +100,8 @@ class OriginalRMHistoryCapture(OriginalGSPOriginCapture):
         return self.recorder.dispatch_scope(mode=self.MODE)
 
     def _trace_factory(self):
+        if self.MODE == contract.BUFFER_CUSTODY_MODE:
+            return _BufferCapture
         if self.MODE == contract.NATIVE_GRAPH_MODE:
             return _NativeGraphCapture
         if self.MODE == contract.IMPORT_INVOCATION_MODE:
@@ -185,7 +192,16 @@ class OriginalRMHistoryCapture(OriginalGSPOriginCapture):
                     frames=tuple(bytes.fromhex(frame) for frame in value["frames"]),
                     status=value["status"],
                 )
-                if self.MODE == contract.NATIVE_GRAPH_MODE:
+                if self.MODE == contract.BUFFER_CUSTODY_MODE:
+                    buffer_result = buffer_custody.decode(
+                        projection, self.scope, current=self._dispatch_scope
+                    )
+                    self.last_buffer_custody = buffer_result
+                    self.last_native_graph = buffer_result.graph
+                    self.last_allocation_inventory = buffer_result.graph.allocations
+                    self.last_resource_inventory = buffer_result.graph.allocations.references
+                    self.last_diagnostic = buffer_result.graph.allocations.native
+                elif self.MODE == contract.NATIVE_GRAPH_MODE:
                     graph_result = native_graph.decode(
                         projection, self.scope, current=self._dispatch_scope
                     )

@@ -88,7 +88,7 @@ class VM(BaseVM):
             elif op == 0x63:
                 assert hasattr(self, "retirement")
                 self.put(regs[dst] + off, regs[src] & 0xFFFFFFFF, 4)
-            elif op == 0xDB:
+            elif op in {0xDB, 0xC3}:
                 if imm == 0xF1:
                     assert hasattr(self, "retirement")
                     assert (
@@ -102,12 +102,16 @@ class VM(BaseVM):
                     )
                     if hasattr(self, "before_atomic"):
                         self.before_atomic(regs[dst], off)
-                    old = self.get(regs[dst] + off)
+                    size = 4 if op == 0xC3 else 8
+                    old = self.get(regs[dst] + off, size)
                     if old == regs[0]:
-                        self.put(regs[dst] + off, regs[src])
+                        self.put(regs[dst] + off, regs[src], size)
                     regs[0] = old
                     continue
-                elif hasattr(self, "linked_tables") and regs[dst] == 0xF000:
+                elif hasattr(self, "linked_tables") and regs[dst] in (
+                    0xF000,
+                    *getattr(self, "extra_atomic_fetch_states", ()),
+                ):
                     assert imm == 1 and off == 0
                 elif regs[dst] in (
                     {0x2000, 0x2100, *getattr(self, "extra_atomic_states", ())}

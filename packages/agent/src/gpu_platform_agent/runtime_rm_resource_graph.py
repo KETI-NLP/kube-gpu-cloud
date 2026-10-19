@@ -35,6 +35,7 @@ class _ResourceTrace(RMOSBlockTrace):
         export_ops=None,
         native=None,
         native_graph=False,
+        compact=False,
     ):
         check(type(self) in {_System, _Contiguous, _DMA, _Import, _SGT, _Export})
         check(
@@ -46,6 +47,8 @@ class _ResourceTrace(RMOSBlockTrace):
         check(type(native_graph) is bool and (not native_graph or native is not None))
         check(not native_graph or type(self) in {_System, _Contiguous, _Import, _SGT, _DMA})
         self.native_graph = native_graph
+        check(type(compact) is bool and (not compact or native_graph))
+        self.compact = compact
         if native is not None:
             from gpu_platform_agent.rm_allocation_descriptor_trace import _AllocationTrace
 
@@ -119,7 +122,7 @@ class _ResourceTrace(RMOSBlockTrace):
             getattr(self, "export_ops", None),
         )
         if self.native_graph:
-            return (*result, self.native, True)
+            return (*result, self.native, True, 4) if self.compact else (*result, self.native, True)
         return result if self.native is None else (*result, self.native)
 
     def _fresh(self):
@@ -130,7 +133,8 @@ class _ResourceTrace(RMOSBlockTrace):
             if self.binding_pin is not None:
                 check(
                     self.native._identity(
-                        self.binding_fd, (2, 4, 8 if self.native_graph else 32, LIMIT + 1, 0)
+                        self.binding_fd,
+                        (2, 4, 4 if self.compact else 8 if self.native_graph else 32, LIMIT + 1, 0),
                     )
                     == self.binding_pin
                 )
@@ -164,7 +168,7 @@ class _ResourceTrace(RMOSBlockTrace):
         self.io_pins = (self.map_fd, self.threads_fd, *fds)
         check(len(set((self.map_fd, self.threads_fd, *fds))) == 5)
         if self.native is not None:
-            size = 8 if self.native_graph else 32
+            size = 4 if self.compact else 8 if self.native_graph else 32
             self.binding_fd = self._keep(self._bpf(0, struct.pack("=5I", 2, 4, size, LIMIT + 1, 0)))
             self.binding_pin = self.native._identity(self.binding_fd, (2, 4, size, LIMIT + 1, 0))
 
@@ -205,6 +209,7 @@ class _ResourceTrace(RMOSBlockTrace):
                 self.native.active_fd,
                 self.binding_fd,
                 (_System, _Contiguous, _Import, _SGT, _DMA).index(type(self)) + 1,
+                *((4,) if self.compact else ()),
             ),
         )
 

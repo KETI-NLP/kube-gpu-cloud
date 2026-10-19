@@ -15,15 +15,17 @@ KINDS = ("system-pages", "contiguous-pages", "import", "SGT", "DMA")
 
 
 def validate(binding, owned):
-    check(type(binding) is tuple and len(binding) == 6)
+    check(type(binding) is tuple and len(binding) in {6, 7})
     import_validate(binding[:5], owned)
     check(type(binding[5]) is int and binding[5] in range(1, 6))
+    check(len(binding) == 6 or type(binding[6]) is int and binding[6] == 4)
 
 
 class _GraphResource(_BoundImportProgram):
     def __init__(self, binding):
         super().__init__(binding[:5])
         self.graph_kind = binding[5]
+        self.word_bytes = 4 if len(binding) == 7 else 8
 
     def entry_frame(self, frame):
         _Resource.entry_frame(self, frame)
@@ -63,7 +65,7 @@ class _GraphResource(_BoundImportProgram):
     def cas(self):
         # R0 exact expected original word, R1 desired; no lookup adoption/retry.
         self.emit(0x7B, dst=10, src=0, off=-328)
-        self.emit(0xDB, dst=3, src=1, off=0, imm=0xF1)
+        self.emit(0xC3 if self.word_bytes == 4 else 0xDB, dst=3, src=1, off=0, imm=0xF1)
         self.emit(0x79, dst=2, src=10, off=-328)
         self.branch(0x5D, "error", dst=0, src=2)
 
@@ -95,7 +97,7 @@ class _GraphResource(_BoundImportProgram):
         _Resource.begin_destroy(self)
         self.row(entry=True)
         e, b = self.emit, self.branch
-        e(0x79, dst=0, src=3, off=0)
+        e(0x61 if self.word_bytes == 4 else 0x79, dst=0, src=3, off=0)
         e(0xBF, dst=1, src=0)
         e(0x57, dst=1, imm=255)
         b(0x55, "error", dst=1, imm=3)

@@ -1,0 +1,214 @@
+{
+  "version": "v0.777",
+  "schema": "062",
+  "base": "19e670f3422f9f5d2e60176e5f70863fe4b5c7b6",
+  "ticket": "P1-O3/R2-A",
+  "artifact_root": "/tmp/gp777-buffer-custody.S9PSh3d3",
+  "contract": {
+    "profile": "runtime-original-rm-buffer-custody/v1",
+    "mode": "rm-native-buffer-custody",
+    "original_export_return_birth_and_actual_import_lookup": true,
+    "same_original_import_frame_FD_slot_arg_copy_worker_entry_return": true,
+    "original_observer_process_pidfd_and_incarnation_held_before_arm": true,
+    "observer_worker_pin_is_not_user_process_or_live_source_authority": true,
+    "no_late_FD_inode_or_pointer_adoption": true,
+    "same_native_seal_callback_admission": true,
+    "typed_and_buffer_generation_limit": 1024,
+    "native_call_limit": 256,
+    "typed_safe_array_per_kind": [
+      1025,
+      4
+    ],
+    "original_private_64bit_generation_stamps_preserved": true,
+    "frame_sizes": [
+      112,
+      32768,
+      16384,
+      128,
+      128,
+      128,
+      128,
+      128,
+      4100,
+      4100,
+      4100,
+      4100,
+      4100,
+      392,
+      4100,
+      2048,
+      56
+    ],
+    "whole_safe_maps_copied_before_semantic_decode": true,
+    "after_original_S1_Raw_COMMIT_and_final_current_recheck": true,
+    "FD_numbers_or_pointers_or_private_driver_fields_exported": false,
+    "old_programs_byte_identical": 40,
+    "new_accountant_source_key_table_journal": 0,
+    "external_backing_or_complete_physical_backend_qualified": false
+  },
+  "source_files": 1867,
+  "related_files": 49,
+  "related_collected": 1853,
+  "related_executed": 1853,
+  "related_passed": 1853,
+  "related_failed": 0,
+  "related_errors": 0,
+  "related_skipped": 0,
+  "new_cases_included": 64,
+  "disjoint_selections": [
+    464,
+    463,
+    463,
+    463
+  ],
+  "warnings": 17,
+  "whole": {
+    "files": 776,
+    "collected": 23909,
+    "executed": 0
+  },
+  "static_commands_exit0": 6,
+  "final_related_commands_exit0": 4,
+  "initial_preparation": {
+    "trial": {
+      "cases": 17,
+      "failures": 17,
+      "errors": 0
+    },
+    "trial2": {
+      "cases": 17,
+      "failures": 4,
+      "errors": 0
+    },
+    "trial4": {
+      "cases": 83,
+      "failures": 58,
+      "errors": 8
+    }
+  },
+  "initial_TEST_map_initialization_and_method_bool_collision_corrected": true,
+  "initial_production_counter_stack_key_alias_corrected_before_freeze_and_actual": true,
+  "initial_local_replay_group_mismatch_preserved_and_TEST_wrapper_only_corrected": true,
+  "preliminary_passes_added_to_final_count": false,
+  "wheels": {
+    "agent_source_files": 328,
+    "evidence_source_files": 76,
+    "commands_exit0": 3,
+    "all_production_source_bytes_equal_final_source": true,
+    "installed": false
+  },
+  "actual": {
+    "preflight_commands_exit0": 22,
+    "public_symbol_module_readback": true,
+    "actual_phase_commands_exit0": 22,
+    "current_checks": 516,
+    "current_production_component_bodies": 23,
+    "all_component_bytes_equal_final_source": true,
+    "native_calls": 13,
+    "native_references": 5,
+    "resources": [
+      {
+        "kind": "system-pages",
+        "generation": 1,
+        "parent_kind": null,
+        "parent_generation": null,
+        "invocation_slot": 10,
+        "native_release_observed": true,
+        "unresolved": []
+      },
+      {
+        "kind": "import",
+        "generation": 1,
+        "parent_kind": null,
+        "parent_generation": null,
+        "invocation_slot": 11,
+        "native_release_observed": true,
+        "unresolved": []
+      },
+      {
+        "kind": "SGT",
+        "generation": 1,
+        "parent_kind": "import",
+        "parent_generation": 1,
+        "invocation_slot": 11,
+        "native_release_observed": true,
+        "unresolved": []
+      },
+      {
+        "kind": "DMA",
+        "generation": 1,
+        "parent_kind": "system-pages",
+        "parent_generation": 1,
+        "invocation_slot": 10,
+        "native_release_observed": true,
+        "unresolved": []
+      },
+      {
+        "kind": "DMA",
+        "generation": 2,
+        "parent_kind": "SGT",
+        "parent_generation": 1,
+        "invocation_slot": 11,
+        "native_release_observed": true,
+        "unresolved": []
+      }
+    ],
+    "buffer_birth_generations": 1,
+    "actual_original_import_lookup_generations": 1,
+    "lookup_to_original_buffer_generation": 1,
+    "same_buffer_release_callback_return": true,
+    "observer_worker_process_pidfd_held": true,
+    "actual_contiguous_page_generations": 0,
+    "link_count": 28,
+    "kernel_probe_or_recursion_misses": 0,
+    "programs_loaded": 30,
+    "tracing_maps": 44,
+    "map_value_bytes_excluding_kernel_overhead": 542968,
+    "observing_FDs_including_own_pidfd": 131,
+    "own_pidfd": 1,
+    "increase_from_previous": {
+      "temporary_links": 6,
+      "temporary_maps": 10,
+      "FDs": 29,
+      "map_value_bytes": 3256
+    },
+    "native_control_GPU_FDs": 2,
+    "own_Root_Free_consumed_once": 2,
+    "cleanup_errors": 0,
+    "parent_FD_set_restored": true,
+    "preflight_host_prefix_digest_preserved": true,
+    "persistent_host_RBAC_OS_driver_service_product_installation_DB_changes": 0,
+    "temporary_own_hook_memory_export_import_FD_kernel_effects": true,
+    "whole_installation_or_live_product_S1_or_physical_settlement_acceptance": false
+  },
+  "local_actual_Raw_replay": {
+    "fresh_interpreters_exit0": 2,
+    "frame_bytes": 77000,
+    "frame_sha256": "0c123bd47f87b4efdcb618df5e8f60e8049061cffacba6ba32ac3a2e0b4ee3a1",
+    "fragments": 20,
+    "batches": 25,
+    "reassembled_bytes_identical": true,
+    "LOCAL_TEST_scope_signature_not_original_live_source_S1": true
+  },
+  "audit": {
+    "script_sha256": "b6ff454b37d0be5674dbfd247eedb785cb45d35166790838ef7a7711712f002f",
+    "result_sha256": "079b0a572cfc42d3f309ff74e99b64751b8d03eb5f173bf1b506158565fb7a47",
+    "raw_refs": 165,
+    "previous_raw_refs_unchanged": 137,
+    "source_node_ID_JUnit_terminal_and_production_bytes_verified": true,
+    "SQL62_lock_original11_frozen45_preserved": true,
+    "own_live_pytest_or_fixture_PG": 0,
+    "DB35_start_signal_migrate_or_removal": 0
+  },
+  "acceptance": {
+    "full_external_backing_reference_custody": false,
+    "user_process_birth_or_delegated_FD_custody": false,
+    "original_live_product_source_S1": false,
+    "complete_GPU_inventory_or_physical_backend": false,
+    "independent_end_fence": false,
+    "actual_GPU_nonzero_central_settlement_or_multinode": false,
+    "same_install_P2_or_P3_RC": false,
+    "first_release_complete": false
+  },
+  "next": "P1-O3/R2-A: 실제 FD/VMA 참조 수명을 dup/close/fork/shared table/SCM_RIGHTS·위임·재시작까지 닫고 사용자 실행의 원래 process birth·source/S1/current에 직접 결속한다. 관측 worker pidfd·DMA-BUF callback을 사용자 출처나 물리 반환으로 승격하지 않는다. 다른 constructor/MIG·독립 allocation/end/fence/pool/firmware 뒤 실제 GPU/LWS 비영 정산/지원 다중노드 → 동일 설치P2 → 고정P3/RC·최종 안정 source 전수로 진행한다."
+}

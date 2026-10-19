@@ -11,8 +11,9 @@ from test_rm_import_invocation import VM as ImportVM
 
 
 class VM(ImportVM):
-    def __init__(self, role=3, selected=None):
+    def __init__(self, role=3, selected=None, *, compact=False):
         super().__init__(selected)
+        self.compact_words = compact
         self.role = role
         self.mode = {
             1: "rm_system_pages",
@@ -38,7 +39,15 @@ class VM(ImportVM):
             rm_page_backings=(24, 25) if self.role == 5 else None,
             rm_import_backing=24 if self.role == 4 else None,
             rm_sgt_backing=26 if self.role == 5 else None,
-            rm_native_graph=(self.scope, 30, 31, 32, 33, self.role),
+            rm_native_graph=(
+                self.scope,
+                30,
+                31,
+                32,
+                33,
+                self.role,
+                *((4,) if self.compact_words else ()),
+            ),
         )
 
     def enter(self, fd=5, **kw):
