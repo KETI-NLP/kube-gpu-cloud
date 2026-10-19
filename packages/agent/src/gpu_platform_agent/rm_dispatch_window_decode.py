@@ -92,6 +92,25 @@ def decode(projection, scope: windows.Scope, *, current: Callable[[], windows.Sc
         and clock == reserved * 2,
         "rm-windows-gap",
     )
+    calls, events = _decode_calls(raw, scope, reserved=reserved, clock=clock)
+    _check(events == set(range(1, clock + 1)), "rm-windows-clock")
+    check_current()
+    return Batch(calls)
+
+
+def _decode_calls(raw, scope, *, reserved, clock):
+    """Shared closed scalar/interval checks; caller proves its WHOLE clock.
+
+    Joint GSP observations legitimately occupy clock entries between native
+    call boundaries. Do not renumber native records or forge an old header.
+    This returns metadata only, never source/GSP/generation authority.
+    """
+    _check(type(scope) is windows.Scope, "rm-windows-scope")
+    _check(type(reserved) is int and 0 <= reserved <= windows.LIMIT, "rm-windows-gap")
+    _check(type(clock) is int and 0 <= clock <= 4096, "rm-windows-clock")
+    _check(
+        type(raw) is bytes and len(raw) == windows.LIMIT * windows.RECORD_BYTES, "rm-windows-frames"
+    )
     calls: list[Call] = []
     events: set[int] = set()
     workers: dict[int, list[tuple[int, int]]] = {}
@@ -128,7 +147,6 @@ def decode(projection, scope: windows.Scope, *, current: Callable[[], windows.Sc
         calls.append(
             Call((scope.capture_epoch, seq), worker, begin, end, command, size, kind, before, after)
         )
-    _check(events == set(range(1, clock + 1)), "rm-windows-clock")
     for intervals in workers.values():
         ordered = sorted(intervals)
         _check(
@@ -140,5 +158,4 @@ def decode(projection, scope: windows.Scope, *, current: Callable[[], windows.Sc
         == bytes((windows.LIMIT - reserved) * windows.RECORD_BYTES),
         "rm-windows-tail",
     )
-    check_current()
-    return Batch(tuple(calls))
+    return tuple(calls), events

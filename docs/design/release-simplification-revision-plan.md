@@ -1,6 +1,12 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
-## v0.761 현재 — 같은 실제 kernel call로 전후 결속, 시간/handle 추정은 제외
+## v0.762 현재 — 같은 승인에서 실제 GSP 결속까지 전진, 원래 수명 연결이 다음
+
+[같은 커널 호출/GSP 결속](gsp-native-call-binding.md)·[검증 근거](../evidence/gsp-native-call-binding-2026-10-19.json). 같은 개발 Spark/helper/권한에서 기존 native2hook에 승인된 copy2hook을 결합했다. 임시 map value86344byte/FD19·고정 prefix만 읽고 자기 메타데이터를 정리했다. 실제 native15개에 GSP36개(TX18/RX18)를 원래 active slot으로 결속했고 102clock·FD복원·exit0를 확인했다. 같은 승인/완료 OS를 다시 묻거나 설치하지 않았다.
+
+관련700수집/실행/통과·신규111·최신 전체22975수집만·raw135·wheel302source byte/import2exit0다. 초기 slot/scratch 충돌은 경쟁/상한 시험에서 찾아 actual 전에 보정했다. 이 제한 관측을 원래 source/S1·queue 수명·전체GPU/physical/비영 정산으로 승격하지 않는다. 다음은 원래 actor/S1의 새 명시 mode·기존 원문/전달/복구와 queue/전체지원/독립 end/fence이며, 같은 사용자GPU/LWS·중앙 비영 정산/다중노드→같은 설치P2→고정P3/RC·최종 고정소스 전수로 종료한다. ALL 삭제/partial fallback·Unknown/oldGap 소급·새source 우회·선택기능0이다.
+
+## v0.761 이력 — 같은 실제 kernel call로 전후 결속, 시간/handle 추정은 제외
 
 [커널 호출 구간](rm-kernel-call-windows.md)·[봉인 증거](../evidence/rm-kernel-call-windows-2026-10-19.json). 기존 완료 순번만으로 GSP/세대를 주장하지 않고 같은 public wrapper의 입력·출력/worker/arg_copy를 묶는 bounded 내부 collector를 추가했다. 별도 source·journal·회계기·권한·OS 변경 없이 단일 worker15쌍과 두 worker4쌍/실제 overlap2쌍·자체 정리/FD복원을 검증했다. 관련589통과·신규63·전체22864수집만·raw139·agent wheel299source byte/import2명령exit0이며 기존1767은 모두 그대로다.
 

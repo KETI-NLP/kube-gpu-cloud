@@ -1,4 +1,14 @@
-# v0.761 현재 — 실제 커널 호출 전후 결속·두 worker 경쟁 수용·관련589통과
+# v0.762 현재 — 실제 GSP36개를 원래 호출15개에 결속·관련700통과
+
+[구현·실제 검증·다음](gsp-native-call-binding.md)·[봉인 증거](../evidence/gsp-native-call-binding-2026-10-19.json). 기존 native entry/exit와 같은 active HASH를 GSP copy entry/return에서 대조해 원래 invocation을 직접 stamp한다. 사후 handle/TID/time-only join 없이 unmatched/opaque/unsupported·누락/경쟁/상한/현재성은 명시적으로 보존하거나 Gap으로 닫는다. 기존 loader·원문·정리 경로를 재사용하며 source/key/journal/회계기는 추가하지 않는다.
+
+같은 승인 Spark에서 **native15개·GSP copy36개(TX18/RX18, Free18/Allocation18)·총102경계**, unmatched/opaque/unsupported0·native status0·link/miss0·관측FD19/nativeFD3·arm1/seal1/sample1/current56·자기 Root3단회Free/FD복원·actual exit0를 확인했다. preflight18+actual22명령exit0·같은9component의 독립 메모리 실행이며 **whole 새 설치·원래 source/S1·queue 수명·전체GPU·physical·정산 수용은 아니다.** host/권한/OS/driver/기존22prefix/제품/DB35/Unknown/Credit/slot 변경0이다.
+
+관련 **11파일700수집/실행/통과·신규111·실패/오류/skip0·warning2**, 정적7+관련2명령exit0·source1776·auditfd23ff/resulta93e5a/raw135다. 최신 전체 **717파일22975수집만·최신 전수 실행0**. offline agent wheel302source byte/import2명령exit0·기존1770/SQL001..062/uv.lock/동결45/원본11 유지다. 초기 CPU slot/scratch 충돌을 실제 시험 전에 수정했고 TEST/style·sandbox/cache·wheel 검사기 진단 및 중간 통과는 보존/최종 가산0이다.
+
+다음 **P1-O3/R2**: 새 explicit mode를 **원래 actor/source/S1**의 prospective 수명·Raw-before-decode·기존 chunk/outbox/API/archive/headACK·응답 유실/철회/재시작에 결속하고 queue/client/object 수명·비동기/공유/위임/지연·완전580지원 범위/독립 allocation/end/fence/FD-VMA를 닫는다. 이어 같은 사용자GPU/LWS·기존 중앙 **비영** 정산/지원 다중노드 → 동일 설치P2 → 고정P3/RC·최종 고정 소스 전수다. 같은 승인/완료 OS/ALL3 반복·Unknown/oldGap 소급/새source 우회·선택기능0·첫 배포판 미완료다.
+
+# v0.761 이력 — 실제 커널 호출 전후 결속·두 worker 경쟁 수용·관련589통과
 
 [계약/실제/다음](rm-kernel-call-windows.md)·[봉인 증거](../evidence/rm-kernel-call-windows-2026-10-19.json). 기존 완료 순번을 인과관계로 해석하지 않고 공개 OS wrapper의 호출 직전1488/직후1492에서 같은 full pid_tgid·원래 kernel arg_copy·command/size를 대조한다. bounded ARRAY/HASH·단회 발행/arm/seal/read·미완성/재진입/누락/현재성/경쟁 Gap·자체 FD 정리를 구현했다. GSP copy의 같은 invocation stamp와 원래 source/S1의 새 explicit mode는 아직 잔여이며 옛 mode·ALL gate/회계기를 바꾸지 않는다.
 

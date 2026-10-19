@@ -1,0 +1,204 @@
+{
+  "version": "0.762",
+  "schema": "062",
+  "date": "2026-10-19",
+  "ticket": "P1-O3/R2",
+  "baseline": "b67a57c60e048934e4af74f0066b5467dbfe460a",
+  "first_release_complete": false,
+  "contract": "docs/design/gsp-native-call-binding.md",
+  "source": {
+    "files": 1776,
+    "modified": [
+      "packages/agent/src/gpu_platform_agent/rm_dispatch_window_decode.py"
+    ],
+    "added": [
+      "packages/agent/src/gpu_platform_agent/rm_gsp_call_copies.py",
+      "packages/agent/src/gpu_platform_agent/rm_gsp_call_decode.py",
+      "packages/agent/src/gpu_platform_agent/rm_gsp_call_trace.py",
+      "tests/test_rm_gsp_call_copies.py",
+      "tests/test_rm_gsp_call_trace.py"
+    ],
+    "other1770_preserved": true
+  },
+  "audit": {
+    "script_path": "/tmp/gp774-gsp-call-copies.s7wye1ut/audit.py",
+    "script_sha256": "fd23ffa2ae42c012cce29337637de2332c823efbf805df2f2e6d87dae0c2e4f1",
+    "result_path": "/tmp/gp774-gsp-call-copies.s7wye1ut/audit-result.json",
+    "result_sha256": "a93e5a4a104e46ed34e4b2c5566bd82d21f690d04e8854045af0eaa382d7aa43",
+    "private_raw_refs": 135
+  },
+  "local": {
+    "related": {
+      "files": 11,
+      "collected": 700,
+      "executed": 700,
+      "passed": 700,
+      "new": 111,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "warnings": 2
+    },
+    "whole": {
+      "files": 717,
+      "collected": 22975,
+      "executed": 0
+    },
+    "static_commands_exit0": 7,
+    "related_commands_exit0": 2,
+    "cpu_and_fake_syscall_tests_are_not_kernel_GPU_or_source_authority": true
+  },
+  "actual_environment": {
+    "same_approved_Spark_GB10": true,
+    "kernel": "7.0.0-1019-nvidia",
+    "driver": "580.178.04",
+    "preflight_commands_exit0": 18,
+    "actual_commands_exit0": 22,
+    "actual": {
+      "safe": {
+        "error": null,
+        "cleanup_errors": [],
+        "current_checks": 56,
+        "observing_FD_peak": 19,
+        "native_FD_peak": 3,
+        "trace_closed": true,
+        "trace_close_result": true,
+        "parent_FD_set_restored": true,
+        "decoded": {
+          "calls": 15,
+          "matched_kernel_input_output_pairs": 15,
+          "native_call_boundaries": 30,
+          "total_boundaries": 102,
+          "same_worker_and_kernel_arg_copy_enforced": true,
+          "all_parameter_and_native_status0": true,
+          "root_input_zero_output_nonzero_pairs": 3,
+          "original_call_tokens_distinct": true,
+          "per_worker_intervals_closed": true,
+          "original_source_authenticated": false,
+          "RM_linearization_proven": false,
+          "GSP_copies": 36,
+          "TX": 18,
+          "RX": 18,
+          "Free_prefixes": 18,
+          "allocation_prefixes": 18,
+          "opaque": 0,
+          "unsupported": 0,
+          "unmatched": 0,
+          "every_copy_original_active_invocation_stamped": true,
+          "queue_lifetime_proven": false,
+          "complete_GSP_response_coverage": false,
+          "generation_authority": false,
+          "complete_GPU_inventory": false,
+          "physical_authority": false,
+          "accounting_eligible": false
+        },
+        "own_actions": [
+          "root-alloc0",
+          "root-alloc0",
+          "device-alloc0",
+          "subdevice-alloc0",
+          "device-alloc0",
+          "subdevice-alloc0",
+          "device-subtree-free0",
+          "device-reuse-alloc0",
+          "subdevice-reuse-alloc0",
+          "root-free0",
+          "root-free0",
+          "new-root-generation0",
+          "root-free0"
+        ],
+        "roots_free_consumed_once": 3,
+        "all_own_native_roots_freed": true,
+        "sample_batches": 1,
+        "seal_RUN_calls": 1,
+        "embedded_pointer_or_user_parameter_array_or_user_memory_read_bytes": 0,
+        "installed_current_whole_payload": false,
+        "source_or_S1_or_whole_inventory_or_physical_or_accounting_authority": false
+      },
+      "raw_frame_bytes": 69840,
+      "raw_frame_sha256": "37078f723e1c1c87935baa1e172c0cf92b5b2e9b342fe1acaabe25ca0769c93a",
+      "SAME_active_native_invocation_stamps": 36,
+      "not_queue_lifetime_or_original_source_S1_or_GPU_authority": true
+    }
+  },
+  "offline_agent_wheel_only": {
+    "commands": [
+      {
+        "name": "wheel-build-qualified",
+        "argv": [
+          "/home/san/backup/gpu_platform/platform/.venv/bin/uv",
+          "build",
+          "--offline",
+          "--wheel",
+          "--out-dir",
+          "/tmp/gp774-gsp-call-copies.s7wye1ut/wheels-qualified",
+          "packages/agent"
+        ],
+        "actual_exit": 0
+      },
+      {
+        "name": "wheel-import-qualified",
+        "argv": [
+          "/tmp/gp374.rfGGli80/devsafe/bin/python",
+          "-B",
+          "-c",
+          "from gpu_platform_agent import rm_gsp_call_copies as p,rm_gsp_call_decode as c,rm_gsp_call_trace as t,runtime_target_driver_actor as a;assert all(m.__file__.startswith('/tmp/gp774-gsp-call-copies.s7wye1ut/wheels-qualified/gpu_platform_agent-0.1.0-py3-none-any.whl') for m in(p,c,t,a));assert p.MODE==\"rm-gsp-call-copies\";print(\"wheel-only joint copies, decoder and original actor imports verified; no GPU or observer IO\")"
+        ],
+        "actual_exit": 0
+      }
+    ],
+    "wheel": {
+      "path": "/tmp/gp774-gsp-call-copies.s7wye1ut/wheels-qualified/gpu_platform_agent-0.1.0-py3-none-any.whl",
+      "sha256": "e6fc4ba7518475ba80dacfea6bfb71ea4e0b39bd33e7b7210efddb87f6dfc55e"
+    },
+    "agent_payload_source_files": 302,
+    "all_agent_source_bytes_in_wheel_equal": true,
+    "new_actor_history_and_capture_imported_from_wheel_not_checkout": true,
+    "full_other_packages_dependency_install_or_actual_deployment_or_native_IO": false,
+    "source1776_and_lock_unchanged": true,
+    "network_or_backend_or_OS_install": false
+  },
+  "limits": {
+    "mode": "rm-gsp-call-copies",
+    "global_hooks": 4,
+    "observing_FD_cap": 19,
+    "native_FD_cap": 3,
+    "map_value_bytes": 86344,
+    "raw_frame_bytes": 69840,
+    "copy_slots": 128,
+    "copy_record_bytes": 288,
+    "public_prefix_bytes": [
+      80,
+      96,
+      112
+    ],
+    "user_or_embedded_pointer_or_parameter_array_reads": 0
+  },
+  "not_accepted": [
+    "original prospective actor/source/S1 new explicit mode",
+    "queue/client/object lifetime and asynchronous response coverage",
+    "complete exact580 qualified supported scope and independent end/fence/FD-VMA",
+    "user GPU/LWS and nonzero central settlement and supported multinode",
+    "same installation P2 and P3 release acceptance/final frozen-source whole regression"
+  ],
+  "preservation": {
+    "SQL001_062": true,
+    "uv_lock": true,
+    "frozen45": true,
+    "original11": true,
+    "historical_signatures": true,
+    "DB35_not_started_or_migrated": true,
+    "Unknown_Credit_slots_not_changed": true,
+    "new_source_key_table_journal_or_accountant": false,
+    "host_OS_driver_RBAC_or_old22prefix_changes": 0,
+    "whole_new_payload_installed": false
+  },
+  "initial_diagnostics": {
+    "CPU_slot_scratch_overlap_fixed_before_live": true,
+    "TEST_fixture_and_style_fixed": true,
+    "sandbox_network_and_cache_no_live_effect": true,
+    "wheel_checker_old_mode_fixed_not_source_change": true,
+    "intermediate_counts_not_added": true
+  },
+  "next": "P1-O3/R2 original actor/source/S1 explicit joint mode + queue lifecycle/complete scope; then real GPU/LWS nonzero existing-central settlement/multinode -> same-install P2 -> P3/RC"
+}
