@@ -1,6 +1,14 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
-## v0.754 현재 — 달라진 payload만 설치·불가능한 같은 ALL 재시험 종료
+## v0.755 현재 — 기존 Free/FD/raw 경로 재사용·정리 receipt의 불필요한 오염 보정
+
+[Free owned-loader](gsp-free-owned-loader.md)·[봉인 기록](../evidence/gsp-free-owned-loader-2026-10-19.json). 기존 parser/emitter/400byte ABI/projection과 같은 Origin FD/link/current/단회 arm/정리를 재사용해 내부 port를 연결했다. source/S1·세대·전체 반환/정산을 caller label로 대체하지 않는다. 타 thread/fork의 거절된 close가 원래 receipt를 바꾸는 결함만 소유권 검사 순서로 보정·자기 실제 실패의 sticky false는 보존했다. 기존328byte arm의32입력 bytes는 같다.
+
+관련14파일692통과·신규89, 새source1753의705파일22537은 수집만이다. 실제 새400byte map/216명령 arm의 verifier load만 수용·FD2/복원·hook/RUN/GPU/host 설치0이므로 완료 V6/OS/같은 payload를 반복하지 않았다. 기준1751/22448 원래8partition 전수는5141 닫힌통과/관측실패0의03:05:11UTC snapshot이며 새소스 전수로 가산0이다. reader의 main 고정 경계를 지켜 별도 구현 branch 검토/커밋·terminal 뒤만 통합한다.
+
+다음P1-O3/R2는 원래 성공 allocation/세대/queue custody의 실제 Free쌍·source/S1/raw/headACK/archive·적격580 전체관측/독립 end/fence다. 이어 동일 사용자GPU/LWS·비영중앙정산/다중노드→동일설치P2→고정P3/RC·최종안정소스전수다. 새로운 회계/선택기능·ALL삭제/부분fallback·같은승인 재질문/완료 OS 반복·Unknown/DB35 변경0·첫 배포판 미완료다.
+
+## v0.754 이력 — 달라진 payload만 설치·불가능한 같은 ALL 재시험 종료
 
 [현재 ARM 설치/버전 입력 제한](current-arm-r580-mode-diagnosis.md)·[봉인 근거](../evidence/current-arm-r580-mode-diagnosis-2026-10-19.json). actor/root decoder가 달라진 현재source1751의 새770payload를 같은 승인 범위에 실제 설치·정리 뒤 SHA 확인·기존22prefix 보존했다. API/worker rollout·source/S1·physical 수용으로 과장하지 않는다. 동일 범위의 재승인이나 빈 stage의 새cleanup 작업은 추가하지 않았다.
 

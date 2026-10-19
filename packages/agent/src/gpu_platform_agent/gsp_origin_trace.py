@@ -75,6 +75,15 @@ def resolve_send(current):
 def arm_instructions(state_fd, scope):
     """Fixed identity/zero-state guard + ONE CAS64(armed,0,1), no memory read."""
     check(type(state_fd) is int and 0 <= state_fd < 2**31 and type(scope) is origin.Scope)
+    return _arm_initial_state(state_fd, origin.initial_state(scope))
+
+
+def _arm_initial_state(state_fd, expected):
+    """Internal fixed copy-map arm; no caller bytecode, reset or mutable seeds."""
+    from gpu_platform_agent.gsp_free_copy_program import STATE_BYTES as FREE_STATE_BYTES
+
+    check(type(state_fd) is int and 0 <= state_fd < 2**31)
+    check(type(expected) is bytes and len(expected) in {origin.STATE_BYTES, FREE_STATE_BYTES})
     p = _CopyProgram()
     e, b = p.emit, p.branch
     e(0x62, dst=10, off=-4, imm=0)
@@ -83,7 +92,6 @@ def arm_instructions(state_fd, scope):
     e(0x85, imm=1)
     b(0x15, "rejected", dst=0, imm=0)
     e(0xBF, dst=7, src=0)
-    expected = origin.initial_state(scope)
     for offset, (word,) in enumerate(struct.iter_unpack("<Q", expected)):
         e(0x79, dst=1, src=7, off=offset * 8)
         p.constant(2, word)
@@ -147,12 +155,12 @@ class _OriginTrace(_UVMTrace):
     def extra_maps(self):
         check(not self.initialized and not self.events and not self.links)
         self.initialized = True  # Consumed BEFORE syscall, no reset/retry after uncertainty.
-        key, value = c.c_uint32(0), c.create_string_buffer(origin.initial_state(self.scope))
+        key, value = c.c_uint32(0), c.create_string_buffer(self.initial_state())
         self._extra_call(
             2, struct.pack("=IIQQQ", self.map_fd, 0, c.addressof(key), c.addressof(value), 0)
         )
         self._fresh()
-        code = arm_instructions(self.map_fd, self.scope)
+        code = self.arm_code()
         program, license = c.create_string_buffer(code), c.create_string_buffer(b"GPL\0")
         attr = struct.pack(
             "=IIQQIIQII16s",
@@ -171,6 +179,9 @@ class _OriginTrace(_UVMTrace):
 
     def initial_state(self):
         return origin.initial_state(self.scope)
+
+    def arm_code(self):
+        return arm_instructions(self.map_fd, self.scope)
 
     def _map(self):
         self._owned()
@@ -217,6 +228,7 @@ class _OriginTrace(_UVMTrace):
         if self.closed:
             check(self.close_result is True)
             return
+        self._owned()  # Foreign thread/fork must not poison the owner's cleanup receipt.
         try:
             super().close()
         except BaseException:

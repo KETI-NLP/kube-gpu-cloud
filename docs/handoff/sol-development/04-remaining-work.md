@@ -1,6 +1,16 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
-## v0.754 현재 — 최신 whole ARM payload·ALL 입력 거절 원인·전수 진행
+## v0.755 현재 — Free owned-loader·정리 receipt 소유권·관련692통과
+
+[구현/실제 verifier/잔여](../../design/gsp-free-owned-loader.md)·[봉인 근거](../../evidence/gsp-free-owned-loader-2026-10-19.json). 기존 Free emitter/parser/raw projection을 같은 FD/link/current/atomic-arm/정리 경로와 연결했다. 새 source/key/epoch/table/회계기·원래 실행/physical 권위0이다. 타 thread/fork의 close 거절이 원래 cleanup receipt를 바꾸는 결함은 red로 재현하고 결과 변경 앞의 원래 PID/TID 검사로 보정했다. 기존328byte emitted arm은32입력에서 같다.
+
+**관련14파일692수집/실행/통과·신규89·실패/오류/skip0·warning4**, 새 source1753의 전체 **705파일22537수집만·전수 실행0**이다. 초기8실패/close red1/fixture77오류·중간/이전/smoke162는 보존/가산0이다. 실제 같은 Spark/helper에서 새400byte private map/216명령 arm을 load만 수용·자기FD최대2/복원/current8·22/22명령exit0이며 hook/RUN/GPU·host 파일/권한·source/S1/정산 수용은 아니다. 새 whole payload 배포0·DB35/Unknown/oldGap·중앙 회계 변경0이다.
+
+기준cd649fd/1751의 원래22448 전수는 동일 session46489/8partition live다. 03:05:11UTC5141 닫힌통과/관측실패·skip0/8live·0terminal이며 **새1753 소스의 전수 통과가 아니다.** main 고정HEAD/clean/source/frozen45를 유지하려고 별도 구현 branch에서 검토/커밋·실제 terminal 뒤만 통합한다.
+
+다음 **P1-O3/R2**: 원래 성공 allocation/client/object 세대·queue custody→이 Free binding의 실제 TX/RX, 원래 source/S1/current→기존 내구 raw/headACK/archive·철회/응답유실/재시작, exact580 명시적 완전 범위·독립 allocation/end/fence/FD-VMA를 검증한다. 같은580 ALL3 반복·부분mode합집합/기존diagnostic 승격·Unknown 우회는 없다. 같은 사용자GPU/LWS·기존 중앙 **비영** 정산/지원 다중노드→동일 설치P2→고정P3/RC·최종 안정소스 전수로 닫는다. 선택 기능0·첫 배포판 미완료다.
+
+## v0.754 이력 — 최신 whole ARM payload·ALL 입력 거절 원인·전수 진행
 
 [설치/버전 원인/다음 구현](../../design/current-arm-r580-mode-diagnosis.md)·[봉인 증거](../../evidence/current-arm-r580-mode-diagnosis-2026-10-19.json). sourcecd649fd/1751의 actor/root decoder를 포함한770payload를 같은 승인 envelope의 새 불변 ARM prefix에 실제 설치·정리 뒤 해시 재검증했다. 기존22prefix·원문 보존·임시 Pod/정책 원래UID 정리·208/208명령exit0이다. 공식 GSP/V6 readonly→ALL2 거절/current36·부모FD 복원·actor생성0이며 API/worker rollout·source/S1·GPU/정산 수용은 아니다.
 

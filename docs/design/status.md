@@ -1,4 +1,14 @@
-# v0.754 현재 — 최신 ARM 설치·exact580 ALL 입력 한계 확정·전수 진행
+# v0.755 현재 — Free owned-loader·외부 close 오염 보정·관련692통과
+
+[구현/실제 verifier/다음](gsp-free-owned-loader.md)·[봉인 기록](../evidence/gsp-free-owned-loader-2026-10-19.json). 기존 Free parser/emitter/400byte ABI/projection을 기존 Origin의 FD/link/current/단회 arm/정리와 연결했다. 새 private `_FreeTrace`는 source/S1·세대·물리·정산 권위가 없으며 원래 실행/ALL 검사를 우회하지 않는다. 기존328byte arm은32입력에서 emitted bytes가 같다. 타 thread의 거절된 close가 원래 cleanup receipt를 false로 바꾸는 결함을 red로 재현해 상태 변경 전 PID/TID 검사 한 줄로 보정했다. 자기 실제 정리 실패는 sticky false·재시도0이다.
+
+최종 **관련14파일692수집/실행/통과·신규89 포함·실패/오류/skip0·warning4**, 새 source1753의 전체 **705파일22537수집만·전수 실행0**이다. 초기 TEST CPU설정8실패/close red1/fixture77오류를 보존·이전/중간/별도smoke162 가산0이다. 실제 같은 Spark/helper에서 새400byte map+216명령 arm 프로그램의 **load만** 수용·자기FD최대2·FD복원/current8·Kubernetes22/22exit0이다. hook/RUN/GPU/source/S1/host 파일·권한·OS/driver/DB 변경0·새 whole payload 설치0이다.
+
+기준cd649fd/1751의 원래22448 전수는 동일8partition/session46489에서 계속 실행 중이다. 03:05:11UTC **5141 닫힌통과·관측실패/skip0·8live/0terminal**이며 새1753 소스의 전수 통과로 가산하지 않는다. reader가 terminal이 되기 전 main HEAD/clean/source1751/frozen45를 보존하므로 구현은 별도 branch에서 검토·커밋하고 통합 대기한다.
+
+다음 **P1-O3/R2**는 원래 성공 allocation/client/object 세대·queue custody로 Free binding을 유도한 실제 TX/RX·기존 source/S1/current→내구 raw/headACK/archive·철회/유실/재시작과 exact580 명시적 완전 범위·독립 allocation/end/fence/FD-VMA다. 이어 같은 사용자GPU/LWS·중앙 **비영** 정산/다중노드→동일 설치P2→고정P3/RC·최종 고정소스 전수다. 같은580 ALL3·권한/OS 반복·diagnostic 승격/부분fallback·Unknown/DB35/중앙 회계 변경0·첫 배포판 미완료다.
+
+# v0.754 이력 — 최신 ARM 설치·exact580 ALL 입력 한계 확정·전수 진행
 
 [설치/원인/다음 구현](current-arm-r580-mode-diagnosis.md)·[봉인 기록](../evidence/current-arm-r580-mode-diagnosis-2026-10-19.json). sourcecd649fd/1751의 actor·root decoder를 포함한 새 offline ARM prefix를 같은 승인 envelope로 실제 설치했다.770payload/45regular+manifest를 정리 뒤 다시 해시 검증·기존22prefix 보존·임시 Pod/정책 원래UID 철회·Kubernetes208/208exit0이다. GSP/V6 readonly→기존 ALL2 거절/current36·부모FD 복원·actor생성0이며 API/worker rollout·source/S1·GPU/정산 수용은 아니다.
 

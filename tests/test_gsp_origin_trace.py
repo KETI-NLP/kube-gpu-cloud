@@ -70,7 +70,7 @@ def configure(monkeypatch, trace):
         links={},
         events={},
         nextfd=100,
-        raw=bytes(m.origin.STATE_BYTES),
+        raw=bytes(trace.STATE_BYTES),
         initializations=0,
         fault=None,
         fail_at=None,
@@ -110,7 +110,7 @@ def configure(monkeypatch, trace):
     def bpf(command, raw):
         operation(("bpf", command))
         if command == 0:
-            assert struct.unpack("=IIIII", raw) == (2, 4, 328, 1, 0)
+            assert struct.unpack("=IIIII", raw) == (2, 4, trace.STATE_BYTES, 1, 0)
             return fd()
         if command == 5:
             kind, n, ptr = struct.unpack_from("=IIQ", raw)
@@ -131,7 +131,7 @@ def configure(monkeypatch, trace):
                 and zero == flags == 0
                 and c.c_uint32.from_address(key).value == 0
             )
-            c.memmove(value, state["raw"], 328)
+            c.memmove(value, state["raw"], trace.STATE_BYTES)
             if trace.arm_attempted:
                 state["after_map"]()
             return 0
@@ -171,8 +171,8 @@ def configure(monkeypatch, trace):
                     and flags == 0
                     and c.c_uint32.from_address(key).value == 0
                 )
-                state["raw"] = c.string_at(value, 328)
-                assert state["raw"] == m.origin.initial_state(trace.scope)
+                state["raw"] = c.string_at(value, trace.STATE_BYTES)
+                assert state["raw"] == trace.initial_state()
                 state["initializations"] += 1
                 return 0
             assert command == 10
