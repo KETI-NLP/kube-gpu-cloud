@@ -275,8 +275,16 @@ def decode_snapshot(scope: Scope, raw: bytes, *, current: Callable[[], Scope]) -
         and gfid == 0,
         "origin-request-ABI",
     )
+    # R580 NV01_ROOT is class zero. Its initial client request can have a
+    # null parent/object; those observed zeros are not a lost copy. Retain
+    # only that closed root shape, not partial zero non-root identities.
+    root_request = parent == obj == klass == 0
     _check(
-        count > 0 and length >= 64 and client > 0 and obj > 0 and klass > 0 and reserved == 0,
+        count > 0
+        and length >= 64
+        and client > 0
+        and (root_request or obj > 0 and klass > 0)
+        and reserved == 0,
         "origin-metadata",
     )
     # Never validate a variable-size request's checksum over a truncated prefix,

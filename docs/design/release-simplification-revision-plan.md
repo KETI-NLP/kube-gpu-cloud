@@ -1,6 +1,12 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
-## v0.752 현재 — 미수용 opt-in만 실제 확인·남은 capture 영향은 구분
+## v0.753 현재 — 승인된 실제 수집 실행·발견된 decoder 한 곳만 보정
+
+[실제2hook 수집/보정](gsp-root-request-actual-capture.md)·[봉인 기록](../evidence/gsp-root-request-actual-capture-2026-10-19.json). 사용자의 승인으로 미확정 범위를 해소하고 실제 같은 Spark/helper에서 실행했다. 실제 원문은 포착됐지만 root class0을 가정하지 못한 decoder가 거절해, 공개580 ABI와 닫힌 root 형태만 한정 보정했다. 관측 bytecode/권한·기존 회계는 그대로고 실제 재시험에서224byte 일치/miss0/FD복원·자기CUDA 정리를 확인했다. 동일 범위의 승인 재요청·readonly/OS 반복을 하지 않는다.
+
+현재 decoder 함수만 메모리에서 검증했으므로 최신 whole 배포/원래 source/S1·전체 GPU object/generation/end/fence/정산 완료라고 표시하지 않는다. 다음 실제 source/S1/기존 raw/headACK/archive·철회/유실/재시작과 적격 전체 inventory→사용자GPU/LWS/중앙 비영 정산/다중노드→동일 설치P2→고정P3/RC·최종 전수/같은 설치 수용으로 종료한다. ALL 삭제/부분 fallback·Unknown 소급·보호 우회·선택 기능은 없다.
+
+## v0.752 이력 — 미수용 opt-in만 실제 확인·당시 capture 영향 구분
 
 [공식 GSP/V6 readonly 실제 검증](gsp-v6-readonly-actual-preflight.md)·[봉인 원문](../evidence/gsp-v6-readonly-actual-preflight-2026-10-19.json). 앞선 driver-only actual과 구분해 미검증 opt-in만 단회 확인했다. GSP/V6 호환은 통과했지만 기존 ALL2 거절·Ready/source/물리 권위 false는 그대로다. 현재와 같은8모듈을 사용하고 actor1의 설치/current 차이와 생성0을 명시해 불필요한 whole rebuild·설치를 하지 않았다. 새 생산/TEST/pytest/전수0·기존274/22438가산0이다.
 

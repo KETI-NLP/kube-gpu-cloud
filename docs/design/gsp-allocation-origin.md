@@ -1,5 +1,7 @@
 # GSP 할당 요청 출처 — 수동 핸들 seed 없는 제한 포착
 
+v0.753 보정: [실제 제한 수집과 NV01_ROOT 해석](gsp-root-request-actual-capture.md)을 우선한다. 승인 대기는 해소됐고 실제 첫 요청에서 parent/object/class 모두0의 root 형태를 확인했다. decoder는 이 닫힌 형태만 추가 보존하며 성공 allocation·GPU object/generation·source/physical/회계 권위는 여전히 false다. 아래 v737의 로컬 구현/당시 미수용 경계와 시험 수는 이력이다.
+
 2026-10-19 KST·v0.737·schema062. [기존 Free 수집](gsp-free-native-capture.md)의 다음 **P1-O3/R2** 증분이다. [검증 원문](../evidence/gsp-allocation-origin-2026-10-19.json). 원래 cgroup이 발행한 요청에서 핸들을 얻는 로컬 primitive까지 구현했다. **실제 사용자 할당 신원 인증·성공 allocation·전체 inventory·physical profile·중앙 정산 수용은 아니다.**
 
 ## 실제 환경 대조와 경로 선택

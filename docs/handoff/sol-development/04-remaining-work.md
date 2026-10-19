@@ -1,6 +1,14 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
-## v0.752 현재 — 실제 opt-in preflight 수용·추가 source capture 승인 대기
+## v0.753 현재 — 추가 수집 승인 해소·실제 root 요청 포착·다음은 원래 source 결속
+
+[실제 검증/보정](../../design/gsp-root-request-actual-capture.md)·[봉인 기록](../../evidence/gsp-root-request-actual-capture-2026-10-19.json). 승인된 같은 Spark/helper의2hook/328byte/최대8FD/arm RUN1/선택224byte를 실제 실행했다. root class0의 기존 decoder 거절을 공개580 원문과 대조해 한정 보정하고 실제 재시험에서 byte 일치/오류·miss0/FD복원·자기CUDA16KiB/API15회0·Free/context/exit0을 확인했다. 첫 실패도 보존했다. 추가 수집 승인 대기는 해소됐으며 같은 범위를 다시 질문하지 않는다.
+
+생산1/TEST1·신규10 포함 **관련11파일565수집/실행/통과·실패/오류/skip0**, 전체 **704파일22448수집만·전수 실행0**이다. 현재 decoder만 독립 메모리 namespace에서 시험했고 기존 설치물은 바꾸지 않았다. 원래 source/S1·whole 최신 payload·GPU object/성공 generation·전체 반환/fence/정산 수용은 아니다. 실제 시험과 합성·로컬 시험을 구분하고 DB35/Unknown/Credit/slot·현재 권한/CAS·기존 중앙 회계를 유지한다.
+
+다음 **P1-O3/R2**: 고정 새 payload의 원래 source/S1/module custody→실제 수집→기존 내구 raw/headACK/archive·철회/응답 유실/재시작; exact580 적격 전체 inventory·독립 allocation/end/fence/FD-VMA와 ALL status2 해소 조건. 이후 같은 사용자GPU/LWS·중앙 **비영** 정산/지원 다중노드→동일 설치P2→고정P3/RC·최종 전수/같은 설치 수용이다. root 요청/SDK Free0·miss0을 authority로 승격하지 않고 ALL 삭제/fallback·Unknown 소급·완료 OS 반복·선택 기능0·첫 배포판 미완료다.
+
+## v0.752 이력 — 실제 opt-in preflight 수용·당시 source capture 승인 대기
 
 [실제 순서/범위](../../design/gsp-v6-readonly-actual-preflight.md), [봉인 기록](../../evidence/gsp-v6-readonly-actual-preflight-2026-10-19.json). 같은 Spark/helper/boot/module의 공식 opt-in에서 GSP/V6 readonly 호환을 통과하고 그 뒤 기존 ALL status2 거절을 확인했다. v749 driver-only 검증과 다르며, capture Ready/원래 source/S1·전체 반환/fence·사용자LWS/정산 수용은 아니다. 모듈8은 current SHA가 같고 actor1파일은 이전 설치 bytes로 생성0/whole 배포0임을 명시했다. current36/parent FD/profiler 복원·Kubernetes11성공·생산/TEST 수정0·새pytest/수집/전수0·이전274/22438가산0이다.
 

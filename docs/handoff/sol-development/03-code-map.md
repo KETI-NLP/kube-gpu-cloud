@@ -1,6 +1,12 @@
 # 03 — 코드·시험 수정 위치 지도
 
-## v0.752 현재 — 공식 GSP/V6 readonly 실제 경로
+## v0.753 현재 — 실제 요청 포착에서 발견한 root 형태 보정
+
+- [실제 component/보정/잔여](../../design/gsp-root-request-actual-capture.md)·[봉인 증거](../../evidence/gsp-root-request-actual-capture-2026-10-19.json).
+- `gsp_allocation_origin.decode_snapshot`: 기존 ABI/current/CAS 결과 검사·client/count/length/reserved와 false 권위를 유지하면서 parent/object/class 모두0인 NV01_ROOT 요청만 추가 보존한다. 다른 선언/emitter/초기 map·loader·Free binding·중앙 회계는 불변이다.
+- `tests/test_gsp_allocation_origin.py`: 실제 비밀 없는 root shape 양성3/경계 거절7,224byte 상한/완료 기록 동결/false 권위. 실제 Spark 수집은 별도 private 증거이며 합성 시험을 source 인증으로 표시하지 않는다. 다음은 원래 source/S1/기존 relay의 실제 결속이다.
+
+## v0.752 이력 — 공식 GSP/V6 readonly 실제 경로
 
 - [실제 opt-in/잔여](../../design/gsp-v6-readonly-actual-preflight.md)·[봉인 증거](../../evidence/gsp-v6-readonly-actual-preflight-2026-10-19.json): 생산/TEST source1751은 불변·새pytest0이다.
 - `scripts/runtime_first_driver_probe.py::probe_execution`: 실제 GSP/V6 옵션을 함께 전달해 GSP readonly→V6 readonly→필수 ALL2 거절을 확인했다. production 함수/반환을 대체하지 않고 parent profiler에서 exact 두 함수의 안전한 call/return만 관찰했다.

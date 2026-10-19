@@ -1,6 +1,10 @@
 # GPT-5.6-Sol High 개발 인계서
 
-## v0.752 현재 — 실제 GSP/V6 readonly 수용·추가 capture 승인 대기
+## v0.753 현재 — 승인된 실제 수집·root 요청 해석 보정
+
+[최신 status](../../design/status.md)·[필수 잔여](04-remaining-work.md)·[실제 수집/보정](../../design/gsp-root-request-actual-capture.md)를 우선한다. 추가2hook 승인 대기는 해소됐고 같은 Spark/helper 자기 cgroup에서 실제224byte 전후 일치/오류·miss0/FD복원을 확인했다. NV01_ROOT class0의 기존 거절을 한정 보정했으며 자기CUDA16KiB/API15회0·Free/context/exit0도 확인했다. 현재 decoder 함수만 독립 메모리에서 시험·whole 설치0·원래 source/S1/전체 권위 false다. 신규10회귀와 최종 관련/전체 수집은 봉인 기록을 따른다. 다음 원래 source/S1/raw/headACK/archive·철회/재시작/적격 전체 증거→사용자GPU/LWS/비영 정산/다중노드→동일 설치P2→고정P3/RC·최종 전수/달라진 payload/같은 설치 수용이다. 같은 승인/완료 OS 반복·선택 기능0·첫 배포판 미완료다.
+
+## v0.752 이력 — 실제 GSP/V6 readonly 수용·당시 capture 승인 대기
 
 [최신 status](../../design/status.md)·[필수 잔여](04-remaining-work.md)·[실제 opt-in 결과/범위](../../design/gsp-v6-readonly-actual-preflight.md)를 우선한다. 공식 GSP/V6 readonly를 실제 같은 Spark에서 통과한 뒤 기존 ALL status2 거절을 확인했다. current36/FD/profiler 복원·actor 생성0·모듈8 current SHA/설치 actor1차이 명시·whole 배포0·새pytest/수집/전수0·이전274/22438가산0이다. 다음 os_mem_copy2global hook/328byte/최대8FD/단회 RUN/선택112byte 진입·반환은 기존 V64hook과 다른 미확정 승인 범위다. 독립 IPC/actor 보정/readonly는 완료했고 추가 수집은 답변을 가정하지 않는다. 원래 source 실제capture·독립 전체 증거→사용자GPU/LWS/비영 정산/다중노드→동일 설치P2→고정P3/RC·최종 전수/달라진 payload/같은 설치 수용은 남는다. 첫 배포판 미완료다.
 

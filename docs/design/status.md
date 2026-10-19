@@ -1,4 +1,12 @@
-# v0.752 현재 — 실제 GSP/V6 opt-in 호환 확인·추가 capture 승인 대기
+# v0.753 현재 — 승인된 실제 OS-copy 수집·NV01_ROOT 해석 보정
+
+[실제 결과/보정/잔여](gsp-root-request-actual-capture.md)·[봉인 증거](../evidence/gsp-root-request-actual-capture-2026-10-19.json). 사용자의 명시 승인으로 추가2hook 수집 대기를 해소했고 같은 Spark/helper에서 실제 실행했다. 첫 요청은 copy 전후112byte 일치에도 object/class0을 기존 decoder가 거절했다. 공개 R580의 NV01_ROOT=0과 대조해 parent/object/class가 모두0인 닫힌 root 요청만 보존하도록 보정했다. 부분 zero 조합/기존 권한·CAS·false 권위는 유지한다.
+
+최종 실제 capture는2hook·328byte map·최대8관측FD·단회 arm RUN·자기 cgroup/worker의 prefix224byte 일치·오류/miss0·current32·FD복원이다. 자기 CUDA16KiB byte 왕복·API15회0·Free0/context0/exit0을 확인했다. 최초 실패와 최종 성공은 별도 attempt이며 전체 private prefix448byte·동시FD최대8이다. 최신 decoder만 독립 메모리 namespace에서 실행했고 installed actor/decoder 차이·whole 배포0을 명시했다. 원래 source/S1·전체 GPU object/generation/반환/fence·정산 수용은 아니다.
+
+최종 **관련11파일565수집/실행/통과·신규10 포함·실패/오류/skip0·warning23**, 전체 **704파일22448수집만·이번 source 전수 실행0**이다. 고정17명령/audit e23884 exit0·raw126참조·초기actual1실패/local red3실패는 보존/가산0이다. 생산1/TEST1 보정·기존1751중나머지1749/SQL001..062/uv.lock/보존45/원본11 유지·DB35/제품 source/Unknown/oldGap/중앙 정산 변경0이다. 다음 **P1-O3/R2**는 원래 source/S1/module의 실제 수집·기존 raw/headACK/archive·철회/유실/재시작, 적격 전체 inventory/독립 allocation/end/fence/FD-VMA다. 이어 같은 사용자GPU/LWS·기존 중앙 **비영** 정산/다중노드→동일 설치P2→고정P3/RC·최종 전수/달라진 payload/같은 설치 수용이 남는다. 같은 승인·완료 readonly/OS 반복·ALL 삭제/fallback·선택 기능0·첫 배포판 미완료다.
+
+# v0.752 이력 — 실제 GSP/V6 opt-in 호환 확인·당시 capture 승인 대기
 
 [실제 결과/승인 범위/잔여](gsp-v6-readonly-actual-preflight.md), [봉인 증거](../evidence/gsp-v6-readonly-actual-preflight-2026-10-19.json). v749의 driver-only 호출과 구분해 같은 실제 Spark/helper/boot/module에서 공식 GSP/V6 opt-in preflight를 단회 실행했다. **GSP→V6 readonly enter/return 통과→기존 ALL status2 거절** 순서를 실제 확인했다. current36/부모FD/profiler 복원·generic 오류0·actor 생성0이며 wrapper exit0은 거절 진단 수집 성공이다. capture Ready/원래 source/S1/전체 end/fence/사용자LWS/정산 권위는 false다.
 

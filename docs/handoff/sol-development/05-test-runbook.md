@@ -1,6 +1,12 @@
 # 05 — 개발·시험·빌드·증거 기록 실행 안내
 
-## v0.752 현재 — 실제 GSP/V6 opt-in readonly와 후속 ALL 거절
+## v0.753 현재 — 실제2hook 수집·root decoder red/green
+
+[실제 범위/보정/다음](../../design/gsp-root-request-actual-capture.md)·[봉인 기록](../../evidence/gsp-root-request-actual-capture-2026-10-19.json). private `/tmp/gp764-gsp-live.9Pfs5kTV`를 보존한다. 전후 환경·자기 helper cgroup을 확인하고 승인된2hook/328byte/최대8FD/arm RUN1/선택224byte를 실행했다. 첫 capture는 실제 전후 일치 뒤 기존 decoder의 root class0 거절·exit1이며 FD복원/child EOF 정리만 확인했다. local red3실패/7통과 뒤 한정 보정했고, 최종 실제 capture exit0/stderr0·current32/link/miss0/FD복원·CUDA API15회0/16KiB 전체 왕복/Free/context/exit0을 확인했다. 두 attempt 원문448byte는 private로만 보존하며 params[]/kernel 주소·자격은 출력·커밋하지 않는다.
+
+중간105통과를 최종 관련 수에 더하지 않는다. 고정 source에서 **관련11파일565수집/실행/통과·신규10 포함·실패/오류/skip0·warning23**, 전체 **704파일22448수집만·전수 실행0**이다. final의17명령 모두0·audit e23884 exit0/raw126참조·source1751/보존45/원본11/SQL001..062/uv.lock을 대조했다. 합성 kernel/센서와 실제 로컬 signed S1/SQLite·새 `/tmp` PostgreSQL/API·이번 actual Spark component를 구분한다. 현재 decoder 함수만 별도 메모리 namespace에서 실행했고 원래 actor/S1/whole payload는 새로 설치하지 않았다. 동일 승인·완료 readonly/OS를 반복하지 않는다. 다음 원래 source/S1/내구 raw/headACK/archive/철회·유실·재시작과 적격 전체 증거→사용자GPU/LWS/비영 정산/다중노드→P2→P3/RC·안정 source 전수/같은 설치 수용이다.
+
+## v0.752 이력 — 실제 GSP/V6 opt-in readonly와 후속 ALL 거절
 
 [실제 범위/다음](../../design/gsp-v6-readonly-actual-preflight.md), [봉인 기록](../../evidence/gsp-v6-readonly-actual-preflight-2026-10-19.json). private `/tmp/gp763-gsp-preflight.lXTrpZBY`를 보존한다. 4708/42f7ed exit0으로 같은 cluster/namespace/node/helper UID·boot·root·module/capability를 확인했다. v749의 driver-only 호출을 재실행하지 않고, 30749/7f7216 exit0에서 공식 GSP/V6 opt-in을 단회 실행했다. exact 두 함수 call/return을 parent profiler로 관찰했고 GSP→V6 readonly 통과→ALL status2 거절·current36/FD/profiler 복원·actor 생성0을 확인했다. wrapper0은 거절 진단 수집 성공이며 Ready/물리/정산 수용이 아니다.
 

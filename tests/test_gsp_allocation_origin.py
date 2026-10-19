@@ -152,6 +152,60 @@ def test_copied_but_invalid_metadata_cannot_be_projected(field, value):
         vm.snapshot()
 
 
+@pytest.mark.parametrize("status,size", [(0, 120), (0xFFFFFFFF, 0), (1, 0xFFFFFFFF)])
+def test_root_client_request_zero_class_and_object_are_metadata_not_missing_capture(status, size):
+    # R580 NV01_ROOT is class zero. The actual initial CUDA request had
+    # parent/object/class all zero, length64 and paramsSize120; retain only its
+    # public shape here, never its real handles or claimed source identity.
+    raw = packet(parent=0, object=0, klass=0, length=64, size=size, status=status)
+    vm = VM()
+    vm.event("entry", raw=raw)
+    vm.event("return", raw=raw)
+    result = vm.snapshot()
+    assert result.parent == result.object == result.klass == 0
+    assert result.rpc_length == 64 and result.params_size == size
+    assert result.request_status == status and result.prefix == raw
+    assert result.copied_request_only
+    assert not any(
+        getattr(result, name)
+        for name in (
+            "original_source_authenticated",
+            "checksum_verified",
+            "successful_allocation",
+            "generation_established",
+            "physical_authority",
+            "accounting_eligible",
+        )
+    )
+    assert [size for _, size in vm.reads] == [4, 60, 48, 112]
+    before = vm.raw
+    vm.tx()
+    assert vm.raw == before  # no later request/generation adoption
+
+
+@pytest.mark.parametrize(
+    "changes",
+    [
+        {"client": 0},
+        {"parent": 1},
+        {"object": 1},
+        {"klass": 1},
+        {"count": 0},
+        {"length": 63},
+        {"reserved": 1},
+    ],
+)
+def test_root_shape_exception_does_not_allow_partial_or_invalid_identity(changes):
+    values = dict(parent=0, object=0, klass=0, length=64, size=120)
+    values.update(changes)
+    raw = packet(**values)
+    vm = VM()
+    vm.event("entry", raw=raw)
+    vm.event("return", raw=raw)
+    with pytest.raises(DiagnosticError, match="origin-metadata"):
+        vm.snapshot()
+
+
 @pytest.mark.parametrize("group", [0, 1233, 1235, 2**63])
 @pytest.mark.parametrize("when", ["entry", "after-read", "return"])
 def test_original_cgroup_rechecked_and_foreign_issuer_cannot_publish(group, when):
