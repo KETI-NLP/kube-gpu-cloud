@@ -13,6 +13,7 @@ from gpu_platform_agent.gsp_queue_trace import _QueueTrace
 from gpu_platform_agent.gsp_queue_window_trace import _QueueWindowTrace
 from gpu_platform_agent.gsp_receipt_queue_trace import _ReceiptQueueTrace
 from gpu_platform_agent.gsp_reply_recognition_trace import _RecognitionTrace
+from gpu_platform_agent.rm_allocation_descriptor_trace import _AllocationTrace
 from gpu_platform_agent.rm_dispatch_completion import Scope
 from gpu_platform_agent.rm_dispatch_history import _HistoryTrace
 from gpu_platform_agent.rm_gsp_call_trace import _JointTrace
@@ -96,6 +97,7 @@ class _ActorHistory(_ActorOrigin):
                             contract.RECEIPT_QUEUE_MODE,
                             contract.QUEUE_WINDOW_MODE,
                             contract.QUEUE_INCARNATION_MODE,
+                            contract.ALLOCATION_INVENTORY_MODE,
                         }
                     )
                     factory = (
@@ -109,6 +111,8 @@ class _ActorHistory(_ActorOrigin):
                         factory = _QueueWindowTrace
                     if payload[0] == contract.QUEUE_INCARNATION_MODE:
                         factory = _IncarnationTrace
+                    if payload[0] == contract.ALLOCATION_INVENTORY_MODE:
+                        factory = _AllocationTrace
                     payload = payload[1]
                 check(type(payload) is Scope)
                 check(

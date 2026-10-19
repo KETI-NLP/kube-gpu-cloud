@@ -1,4 +1,14 @@
-# v0.772 현재 — exact580 native 소유 관계 inventory 구성 요소·관련447통과
+# v0.773 현재 — allocation descriptor 생산 수집·실제13호출/FD원복·관련681통과
+
+[계약·실제 범위·미완료/다음](exact580-allocation-descriptors.md)·[봉인 증거](../evidence/exact580-allocation-descriptors-2026-10-19.json). P1-O3/R2-A의 native 참조 계보에 NVOS02 입력/출력 limit·포인터/FD 존재 상태를 같은 원래 호출 slot으로 결속했다. 기존 +1488/+1492 두 지점·선택 ARRAY16KiB·단회 CAS/arm/seal/sample·원래 actor/S1 Raw COMMIT 후 해석/current 재검사·기존13조각/18batch·API/archive/headACK·유실/중복/keyless 복구를 연결한다. 새 source/키/table/회계기0·기존 기본 bytecode/서명/한도와 physical/ALL 경계는 유지한다. 포인터/FD 번호는 새 원문에 저장/역참조/lookup하지 않으며 존재 상태는 backing 신원이 아니다.
+
+같은 승인 Spark의 읽기19+보정 실제22명령exit0·current47·native13/client2/참조5/descriptor1·2link/miss0·tracing FD12/native2·자기 Root 단회 Free2·부모 FD 복원을 확인했다. 자기16KiB NO_MAP 시스템 메모리/복제1개에서 limit16383→16383과 exporter native 종료 뒤 남는 수신 참조 계보가 관측됐다. 초기 준비 adapter NameError는 GPU FD/hook 전 실패·보존 후 wrapper scope/환경을 보정했다. current11body 사적 메모리 실행이며 **whole 설치·원래 제품 live source/S1·완전 backing/physical/fence·GPU 비영 정산/다중노드 수용은 아니다**. 지속 host/RBAC/OS/driver/설치/제품DB 변경0·기존22prefix 보존이다.
+
+최종 고정 source1844 **관련27파일681수집/실행/통과·신규59 포함·실패/오류/skip0·warning14(2/6/3/3)**·disjoint171/170/170/170·node ID/JUnit/전후SHA·정적6/회귀4exit0·audite20eb121/result8525a9b6/raw152다. 초기75/loader7/고정 전39는 가산0·초기 S1 TEST 이유 오기2실패/fixture누락1오류 보존이다. offline wheel318/76source·3명령exit0·실제 frame49264byte 로컬 TEST 재생2회는 동일 byte이며 live source 인증이 아니다. **전체763파일23678건은 수집만·최신 전수 실행0**이다. SQL001..062/lock/원본11/동결45/옛 Raw·서명·보존DB35/Unknown180/source196/oldGap/Credit/slot을 유지하고 자기 pytest/fixture PG 잔여0이다. 검토/커밋/clean은 같은 root 기록을 따른다.
+
+**다음 P1-O3/R2-A:** 외부 backing 객체/FD 세대·process birth·복제/import/위임 소유권, 다른 allocation 경로의 descriptor와 포괄성·누락/실패/포화/MIG/경쟁/재시작을 구현·시험한다. 원래 source/S1/current·독립 allocation/end/fence/FD-VMA·대상 firmware/pool/deferred 완료 없이는 새 physical selector를 활성화하지 않는다. 이어 실제 사용자GPU/LWS·기존 중앙 **비영 정산/지원 다중노드 → 동일 설치P2 → 고정P3/RC·최종 안정 source 전수**로 끝낸다. 같은 승인/ALL3/OS 반복·진단 승격·Unknown 소급·선택 기능 확장0·**첫 배포판 미완료**다.
+
+# v0.772 이력 — exact580 native 소유 관계 inventory 구성 요소·관련447통과
 
 [계약·구현·미완료/다음](exact580-native-reference-inventory.md)·[봉인 증거](../evidence/exact580-native-reference-inventory-2026-10-19.json). P1-O3/R2-A의 첫 구성 요소로 Root/객체 세대·복제 계보·client별 native 참조 종료를 기존 원문에서 재구성한다. exporter Root/부모 Free가 다른 client의 참조를 지우지 않으며 같은 핸들 재사용은 새 세대다. import/일반 할당의 미확인 backing·공유 위임·모호한 source·실패/입력 변조·영향이 겹치는 호출은 unresolved다. slot ordinal은 시간 순서가 아니므로 별도 원문 boundary clock으로 생성/종료 관계를 검사한다. INOUT의 입력0→자동 출력 핸들도 구분했다.
 

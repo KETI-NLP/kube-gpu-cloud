@@ -29,6 +29,9 @@ class VM(Memory):
         self.missing_state = self.missing_records = self.read_failure = False
         self.insert_failure = self.delete_failure = False
         self.storage = {"next_active": 0}
+        self.extra_arrays = {}
+        self.extra_reads = set()
+        self.read_stack_limit = -128
 
     @property
     def records(self):
@@ -72,7 +75,10 @@ class VM(Memory):
             **(aliases or {}),
         }.items():
             self.put(self.CONTEXT + register * 8, value)
-        return self.run(w.instructions(17, 18, 19, self.scope, kind), worker)
+        return self.run(self.program(kind), worker)
+
+    def program(self, kind):
+        return w.instructions(17, 18, 19, self.scope, kind)
 
     def begin(self, data=None, **kw):
         return self.event("call-entry", data, **kw)
@@ -89,6 +95,10 @@ class VM(Memory):
             or self.RECORDS <= address <= self.RECORDS + w.LIMIT * w.RECORD_BYTES - size
             or self.STACK - 512 <= address <= self.STACK - size
             or any(base <= address <= base + w.ACTIVE_BYTES - size for base in self.hash.values())
+            or any(
+                base <= address <= base + width * count - size
+                for base, width, count in self.extra_arrays.values()
+            )
             or context
             and self.CONTEXT <= address <= self.CONTEXT + 272 - size
         )
@@ -168,6 +178,11 @@ class VM(Memory):
                         index = self.get(regs[2], 4)
                         assert index < w.LIMIT
                         value = 0 if self.missing_records else self.RECORDS + index * w.RECORD_BYTES
+                    elif regs[1] in self.extra_arrays:
+                        base, width, count = self.extra_arrays[regs[1]]
+                        index = self.get(regs[2], 4)
+                        assert index < count
+                        value = base + index * width
                     else:
                         assert regs[1] == 19
                         value = self.hash.get(self.get(regs[2]), 0)
@@ -202,10 +217,10 @@ class VM(Memory):
                 else:
                     assert imm == 113
                     addr, size = regs[3], regs[2]
-                    assert (addr - self.pointer, size) in {
+                    assert (addr - self.pointer, size) in self.extra_reads | {
                         (s, n) for s, n, _ in old.SPECS[(self.command, self.parameter_bytes)][1]
                     }
-                    assert self.STACK - 128 <= regs[1] <= self.STACK - size
+                    assert self.STACK + self.read_stack_limit <= regs[1] <= self.STACK - size
                     self.reads.append((addr - self.pointer, size))
                     if self.before_read:
                         self.before_read(self, addr, size)

@@ -15,7 +15,6 @@ from gpu_platform_evidence import runtime_rm_ownership as wire
 from gpu_platform_evidence.runtime_rm_driver import DRIVER
 
 from gpu_platform_agent import rm_dispatch_window_decode as native
-from gpu_platform_agent import rm_gsp_call_decode as joint
 from gpu_platform_agent.gsp_free_diagnostic import DiagnosticError
 
 READS = frozenset({0x201, 0x205, 0x2080014A, 0x20800102, 0x2080018D, 0x2080018E})
@@ -78,9 +77,12 @@ def replay(batch, capture_epoch):
     race poisons all involved client handles for this replay, so a later Free
     cannot manufacture certainty about an unobserved side effect.
     """
-    check(
-        type(batch) is joint.Batch and type(batch.calls) is tuple and len(batch.calls) <= wire.LIMIT
-    )
+    supported = type(batch) is native.Batch
+    if not supported:
+        from gpu_platform_agent import rm_gsp_call_decode as joint
+
+        supported = type(batch) is joint.Batch
+    check(supported and type(batch.calls) is tuple and len(batch.calls) <= wire.LIMIT)
     calls = batch.calls
     check(
         all(

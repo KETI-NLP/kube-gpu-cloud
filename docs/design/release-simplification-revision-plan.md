@@ -1,6 +1,14 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
-## v0.772 현재 — 진단 mode 확장 대신 소유 관계 inventory 구성 요소 구현
+## v0.773 현재 — 원래 descriptor 수집과 기존 내구/복구 경로의 실제 교정
+
+[구현·검증 범위·다음](exact580-allocation-descriptors.md)·[봉인 근거](../evidence/exact580-allocation-descriptors-2026-10-19.json). 필수 자원 inventory 구성 요소로 NVOS02 descriptor를 같은 native call/참조 세대·원래 S1 COMMIT 후 경로에 결속했다. 기존 두 지점·추가16KiB map·포인터/FD 존재 bit·limit만 사용하며 주소/FD lookup·사용자 메모리·새 회계기/source는 없다. 공용 queue birth를 새 필수 조건으로 만들지 않고 기존 선택 선언/기본 bytecode/옛 Raw·서명/한도·physical/ALL 경계를 유지한다.
+
+같은 승인 Spark에서 자기16KiB NO_MAP/복제1개를 13native호출/descriptor1·current47·2link/miss0·12tracingFD/2nativeFD·자기Root2 단회정리/FD원복으로 검증했다. 최초 준비 NameError는 GPU/hook 전에 중단·보존/보정했다. whole 설치·원래 제품 source/S1·backing 신원/physical·정산 수용으로 올리지 않는다. 최종 source1844 **관련681수집/실행/통과·신규59 포함·실패/오류/skip0·warning14**·네 disjoint 묶음/전후SHA·정적6/회귀4exit0·audit/raw152다. 초기75/7/39 및 TEST2실패/fixture1오류는 가산하지 않으며 전체23678는 수집만이다. wheel318/76source·실제원문 로컬 TEST 재생2회·보존 SQL/lock/원본11/동결45/DB35/Unknown/oldGap/Credit도 대조했다.
+
+다음 필수 **P1-O3/R2-A**는 외부 backing 객체/FD 세대·process birth·dup/import/위임 소유권, 다른 allocation descriptor/경로 포괄성과 실패/경쟁/재시작 및 원래 source/S1/current·독립 end/fence/FD-VMA·대상 firmware/pool/deferred 완료다. 이어 실제 사용자GPU/LWS·중앙 비영 정산/지원 다중노드 → 동일 설치P2 → 고정P3/RC·최종 안정 source 전수로 끝낸다. 이미 허용된 같은 범위의 승인을 반복하지 않고 ALL3/OS/완료 설치도 반복하지 않는다. 진단 승격·Unknown 소급·새source 우회·선택 기능0·**첫 배포판 미완료**다.
+
+## v0.772 이력 — 진단 mode 확장 대신 소유 관계 inventory 구성 요소 구현
 
 [구현·잔여·다음 시험](exact580-native-reference-inventory.md)·[봉인 근거](../evidence/exact580-native-reference-inventory-2026-10-19.json). exact580의 Root/객체 세대와 복제 계보를 기존 Raw에서 읽는 구성 요소를 생산 S1 COMMIT 후 경로에 연결했다. exporter Free 뒤 수신 참조 유지·재사용·slot/boundary clock 역전·INOUT·미확인 backing/위임/경쟁/재시작을 시험했다. 새 hook/GET API/observation mode/source/키/회계기는 없고 기존 physical/ALL 경계는 byte 그대로다. 파생 inventory는 현재 backend 적격성이 없으며 부분 목록/Free0/조용한 큐로 반환을 허가하지 않는다.
 

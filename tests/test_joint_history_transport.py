@@ -17,6 +17,8 @@ from test_observation_ingest import registration
 
 
 def coverage(mode=gsp.JOINT_MODE):
+    if mode == gsp.ALLOCATION_INVENTORY_MODE:
+        return [row for row in coverage() if row["kind"] in {"call-exit", "call-entry"}]
     if mode in {gsp.QUEUE_WINDOW_MODE, gsp.QUEUE_INCARNATION_MODE}:
         rows = coverage(gsp.RECEIPT_QUEUE_MODE)
         kinds = ["queue-memset", "queue-free", *[r["kind"] for r in rows]]

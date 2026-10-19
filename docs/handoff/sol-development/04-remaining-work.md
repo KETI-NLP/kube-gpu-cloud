@@ -1,6 +1,16 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
-## v0.772 현재 — P1-O3/R2-A native 참조 inventory 구성 요소 완료·전체 backend 잔여
+## v0.773 현재 — P1-O3/R2-A 원래 allocation descriptor 수집·실제 교정 완료/전체 적격성 잔여
+
+[현재 계약·실제/로컬 구분·다음](../../design/exact580-allocation-descriptors.md)·[봉인 증거](../../evidence/exact580-allocation-descriptors-2026-10-19.json). 기존 native 호출의 NVOS02 descriptor를 원래 참조 세대와 결속했다. limit과 포인터/FD 존재 상태만 내보낸다. 주소·FD 번호는 원문에 보존하지 않고 주소 역참조·FD lookup·사용자 내용 읽기도 하지 않는다. 원래 S1 COMMIT 후 decode/current·actor/FD/CAS·기존 archive/headACK/재전송/keyless 복구·중앙 회계를 재사용한다. 기본 bytecode/옛 서명/한도 보존·새 source/key/table/회계기0이다. **descriptor 관측과 backing/physical 적격성은 구분**한다.
+
+고정 source1844 관련27파일 **681수집/실행/통과·신규59 포함·실패/오류/skip0·warning14**·171/170/170/170 node ID/JUnit/전후SHA·정적6/회귀4exit0·audite20eb121/result8525a9b6/raw152다. 초기75/7/39 가산0·TEST2실패/fixture1오류 및 실제 준비 adapter의 GPU/hook 전 NameError를 보존/보정했다. 전체763파일23678수집만/최신 전수0·offline wheel318/76source와 실제 frame49264byte의 로컬 TEST 재생2회도 대조했다.
+
+같은 Spark 읽기19+보정 actual22명령exit0·current47·13호출/참조5/descriptor1·limit16383·12tracingFD/2nativeFD·2link/miss0·자기Root2단회Free/FD원복이다. 자기 NO_MAP16KiB/복제1개의 native 계보이며 **whole 설치·원래 제품 live source/S1·backing/physical/fence·비영 GPU 정산/다중노드 수용은 아니다**. 지속 host/권한/RBAC/OS/driver/설치/제품DB 변경0·SQL001..062/lock/원본11/동결45/옛 Raw·서명/22prefix/DB35/Unknown/oldGap/Credit/slot을 보존한다.
+
+**다음 개발·시험 P1-O3/R2-A:** 외부 backing의 실제 객체/FD 세대·process birth·dup/import/위임 소유권과 다른 allocation 경로의 descriptor 포괄성을 닫는다. 원래 source/S1/current·실패/누락/포화/MIG/경쟁/재시작·독립 allocation/end/fence/FD-VMA·대상 firmware/pool/deferred 완료를 결합해야 하며, 존재 bit/limit/Free0/부분 NVML로 대체하지 않는다. 이후 실제 사용자GPU/LWS·기존 중앙 **비영 정산/지원 다중노드 → 동일 설치P2 → 고정P3/RC·최종 안정 source 전수**다. 새source 우회/Unknown 소급/선택 기능 확장 없이 **첫 배포판 미완료**를 유지한다.
+
+## v0.772 이력 — P1-O3/R2-A native 참조 inventory 구성 요소 완료·전체 backend 잔여
 
 [구현 계약·다음](../../design/exact580-native-reference-inventory.md)·[봉인 증거](../../evidence/exact580-native-reference-inventory-2026-10-19.json). exact580 native Root/객체 세대와 복제 계보를 기존 original Raw에서 재구성한다. 다른 client의 참조는 exporter Free로 지우지 않으며 slot/clock·핸들 재사용·INOUT 출력을 구분한다. 미확인 backing/import·위임·경쟁/실패는 unresolved다. 기존 S1 COMMIT 후 해석/current 재검사·불변 Raw·Gap/정리/전달/중앙 회계를 재사용하고 새 hook/API/mode/source/key/table/회계기는 없다. **완전 driver inventory/physical backend 적격화는 아직 미완료**이며 기존 RM v1과 새 파생 record 모두 실행/반환 권한이 아니다.
 

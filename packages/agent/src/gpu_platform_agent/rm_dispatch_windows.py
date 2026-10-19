@@ -31,10 +31,13 @@ def initial_state(scope):
     return completion.initial_state(scope)
 
 
-def instructions(state_fd, records_fd, active_fd, scope, kind):
+def instructions(state_fd, records_fd, active_fd, scope, kind, *, allocation_fd=None):
     check(type(scope) is Scope and type(kind) is str and kind in OFFSETS)
     check(all(type(fd) is int and 0 <= fd < 2**31 for fd in (state_fd, records_fd, active_fd)))
     check(len({state_fd, records_fd, active_fd}) == 3)
+    if allocation_fd is not None:
+        check(type(allocation_fd) is int and 0 <= allocation_fd < 2**31)
+        check(allocation_fd not in {state_fd, records_fd, active_fd})
     entry = kind == "call-entry"
     p = _CopyProgram()
     e, b = p.emit, p.branch
@@ -144,6 +147,10 @@ def instructions(state_fd, records_fd, active_fd, scope, kind):
         e(0x61, dst=1, src=9, off=40)
         e(0x61, dst=2, src=10, off=-144)
         b(0x5D, "error", dst=1, src=2)
+    if allocation_fd is not None:
+        from gpu_platform_agent.rm_allocation_descriptor_program import capture
+
+        capture(p, allocation_fd, entry)
     current()  # do not publish scalars after original scope/arm changed
     at = 48 if entry else 80
     for index in range(0, 32, 8):
