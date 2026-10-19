@@ -338,7 +338,7 @@ class OriginalGSPRawJournal:
             return scope
 
     @closed
-    def dispatch_scope(self):
+    def dispatch_scope(self, *, mode=contract.HISTORY_MODE):
         """Prospective labels from SAME original S1/current, never supplied JSON.
 
         These labels bind a future native capture to its owner/execution. They
@@ -348,9 +348,10 @@ class OriginalGSPRawJournal:
         from gpu_platform_agent.rm_dispatch_completion import Scope as DispatchScope
 
         check(os.getpid() == self.pid)
+        check(type(mode) is str and mode in contract.CHUNK_MODES)
         with self.owner.metadata, self.authority.lease(self.target, "state"):
             self._current()
-            entry = self._entry(contract.HISTORY_MODE)
+            entry = self._entry(mode)
             check(entry is not None and "end" not in entry)
             state = self.journal.state()
             opened = state["gpu_allocation_open"]

@@ -1,6 +1,16 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
-## v0.762 현재 — GSP 원래 호출 결속 실제 수용·원래 S1 새 mode가 다음
+## v0.763 현재 — 원래 S1 joint mode와 기존 내구 전달/복구 연결·관련802통과
+
+[계약·구현·검증·다음](../../design/original-gsp-joint-s1.md)·[봉인 기록](../../evidence/original-gsp-joint-s1-2026-10-19.json). 명시 profile `runtime-original-rm-gsp-call-copies/v1`만 같은 원래 actor/history 포트/S1에 설치한다. 같은 Begin/source/attempt/cgroup·현재 권한/CAS·Ready 후 단회arm/Read 후 단회seal/sample·Raw commit 후 decode·원래 FD 정리와 기존 chunk/outbox/API/archive/headACK/복구를 재사용한다. 새 source/key/thread/table/journal/회계기0·기본 새 hook0·old mode/ALL gate/한도 불변이다.
+
+관련 **26파일802수집/실행/통과·신규85 포함·실패/오류/skip0·warning8**, 같은 소스의 겹치지 않는85/717 실제 terminal/JUnit/nodeid/hash를 대조했다. 정적7+관련4명령exit0·source1781·audit3f611e/resulta0b076/raw81·offline agent302/evidence75source byte/import3exit0다. 최신 전체 **722파일23060수집만·전수 실행0**·초기 type/PG sandbox fixture54오류·중간20/31/이전 소스 가산0·기존1768/SQL001..062/uv.lock/동결45/원본11/옛 서명 보존이다.
+
+실제 로컬 S1/SQLite/API/새 `/tmp` PostgreSQL/archive·유실/철회/원래 key 없는 재복구·비영 hold 불변과 TEST kernel/권한을 구분한다. 직전 actual69840byte의 로컬 재생18조각/23batch를 새 source/S1로 재명명하지 않는다. native client가 살아 있는 사이 remote class0 생성/Free/재생성 RPC가 관측됐으므로 다음 모델은 두 세대를 분리해야 한다. 이 증분의 새 cluster/host/권한/OS/driver/제품/DB35/Unknown/Credit/slot 변경0이다.
+
+다음 **P1-O3/R2**: native/remote client 독립 세대·lazy 재생성·object/queue·비동기/공유/위임/지연과 새 mode의 실제 원래 source/S1·명시적580 완전 지원 범위/독립 allocation/end/fence/FD-VMA다. 같은 사용자GPU/LWS·기존 중앙 **비영** 정산/다중노드 → 같은 설치P2 → 고정P3/RC·최종 전수로 닫는다. 같은 승인/완료 OS/ALL3 반복·partial fallback·Unknown/oldGap 소급/새source 우회·선택기능0·첫 배포판 미완료다.
+
+## v0.762 이력 — GSP 원래 호출 결속 실제 수용·원래 S1 새 mode가 다음
 
 [계약·구현·실제·잔여](../../design/gsp-native-call-binding.md)·[봉인 기록](../../evidence/gsp-native-call-binding-2026-10-19.json). 같은 active native HASH에서 GSP copy 시점의 원래 slot/worker/phase를 읽고 반환/전체 clock을 대조한다. 사후 handle/TID/time-only join·새source/journal/회계기0이며 미결속/opaque/미지원과 누락/재진입/상한/현재성 실패를 숨기지 않는다.
 

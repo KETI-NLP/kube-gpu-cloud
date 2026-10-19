@@ -642,15 +642,28 @@ class OriginalGPUHostRuntime:
         )
         check(diagnostic.started and not diagnostic.closed)
         if "rm_history_observation" in execution.value:
+            from gpu_platform_agent.runtime_rm_history_capture import (
+                PROFILE as HISTORY_PROFILE,
+            )
+            from gpu_platform_agent.runtime_rm_history_capture import (
+                PROFILES as HISTORY_PROFILES,
+            )
             from gpu_platform_agent.runtime_rm_history_capture import OriginalRMHistoryCapture
 
             history = capture.rm_history
+            selected = execution.value["rm_history_observation"]
+            check(type(selected) is str and selected in HISTORY_PROFILES)
             check(history is capture.rm_history_pin)
             if history is None:
-                history = OriginalRMHistoryCapture(capture)
+                history = (
+                    OriginalRMHistoryCapture(capture)
+                    if selected == HISTORY_PROFILE
+                    else OriginalRMHistoryCapture(capture, profile=selected)
+                )
                 capture.rm_history = capture.rm_history_pin = history
                 history.start(expected_head=capture.authority.journal.state()["head"])
             check(type(history) is OriginalRMHistoryCapture and history.recorder.capture is capture)
+            check(history.MODE == HISTORY_PROFILES[selected])
             check(history.started and not history.closed)
             history._current()
             check("end" not in history.recorder._entry(history.MODE))

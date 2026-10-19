@@ -5,9 +5,12 @@ caller authorizes under its locks. No callback/journal/lease runs on the FD
 thread. No offset/address/bytecode, replacement actor or resampling interface.
 """
 
+from gpu_platform_evidence import runtime_gsp_diagnostic as contract
+
 from gpu_platform_agent.gsp_actor_port import FAILED, _ActorOrigin, _OriginPort
 from gpu_platform_agent.rm_dispatch_completion import Scope
 from gpu_platform_agent.rm_dispatch_history import _HistoryTrace
+from gpu_platform_agent.rm_gsp_call_trace import _JointTrace
 from gpu_platform_agent.runtime_rm_cleanup_probe import check
 from gpu_platform_agent.runtime_rm_root_lifecycle_probe import _compiled_profile
 
@@ -18,8 +21,12 @@ class _HistoryPort(_OriginPort):
     def prepare(self, current):
         return self.actor.history_call(self, "prepare", before_io=current)
 
-    def install(self, scope, current):
-        self.baseline_coverage = self.actor.history_call(self, "install", scope, before_io=current)
+    def install(self, scope, current, *, mode=contract.HISTORY_MODE):
+        check(type(mode) is str and mode in contract.CHUNK_MODES)
+        payload = scope if mode == contract.HISTORY_MODE else (mode, scope)
+        self.baseline_coverage = self.actor.history_call(
+            self, "install", payload, before_io=current
+        )
 
     def arm(self, current):
         return self.actor.history_call(self, "arm", before_io=current)
@@ -71,13 +78,18 @@ class _ActorHistory(_ActorOrigin):
                 _compiled_profile(current)
                 return None
             if operation == "install":
-                check(self.attempted and not self.installed and type(payload) is Scope)
+                check(self.attempted and not self.installed)
+                factory = _HistoryTrace
+                if type(payload) is tuple:
+                    check(len(payload) == 2 and payload[0] == contract.JOINT_MODE)
+                    factory, payload = _JointTrace, payload[1]
+                check(type(payload) is Scope)
                 check(
                     (payload.boot_id, payload.group_id, payload.level)
                     == (self.actor.boot_id, self.actor.group_id, self.actor.level)
                 )
                 self.installed = True
-                self.trace = _HistoryTrace(self._current, payload)
+                self.trace = factory(self._current, payload)
                 self.trace.__enter__()
                 return self.trace.baseline_coverage
             check(payload is None and self.installed and self.trace is not None)

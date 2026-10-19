@@ -1,6 +1,14 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
-## v0.762 현재 — 같은 승인에서 실제 GSP 결속까지 전진, 원래 수명 연결이 다음
+## v0.763 현재 — 새 회계/전달기를 만들지 않고 원래 actor/S1·중앙 경로 재사용
+
+[원래 joint S1 연결](original-gsp-joint-s1.md)·[실제 로컬 검증](../evidence/original-gsp-joint-s1-2026-10-19.json). 기존 history 포트/actor·원래 source/attempt/cgroup·S1의 단회 Raw·기존 chunk/outbox/API/archive/headACK/복구를 재사용했다. 새 명시 profile만 선택하며 old mode/서명/한도/ALL·현재 권한/CAS는 유지한다. 새 source/key/thread/table/journal/회계기·현재 cluster/host/OS/권한 변경0이다.
+
+관련802건(같은 소스·겹치지 않는85/717) 실제 수집/실행/통과·신규85 포함·전체23060수집만·raw81·offline agent/evidence wheel377source byte/import3exit0다. 초기 type/PG sandbox 오류·중간 통과는 보존하고 가산하지 않는다. 보존한 actual의 로컬 재생과 원래 source/S1 live 수용을 구분하며, native와 remote client의 서로 다른 lazy RPC 수명을 다음 모델에서 분리한다. 생성/Free RPC·ACK를 물리 반환으로 올리지 않는다.
+
+다음은 그 독립 세대/object/queue·새 mode 실제 원래 S1·명시적 완전580지원/독립 end/fence다. 이어 같은 사용자GPU/LWS·중앙 비영 정산/다중노드→같은 설치P2→고정P3/RC·최종 고정소스 전수로 종료한다. 같은 승인/완료 OS/ALL3 반복·ALL 삭제/partial fallback·Unknown/oldGap 소급·새source 우회·선택 기능0이다.
+
+## v0.762 이력 — 같은 승인에서 실제 GSP 결속까지 전진, 원래 수명 연결이 다음
 
 [같은 커널 호출/GSP 결속](gsp-native-call-binding.md)·[검증 근거](../evidence/gsp-native-call-binding-2026-10-19.json). 같은 개발 Spark/helper/권한에서 기존 native2hook에 승인된 copy2hook을 결합했다. 임시 map value86344byte/FD19·고정 prefix만 읽고 자기 메타데이터를 정리했다. 실제 native15개에 GSP36개(TX18/RX18)를 원래 active slot으로 결속했고 102clock·FD복원·exit0를 확인했다. 같은 승인/완료 OS를 다시 묻거나 설치하지 않았다.
 

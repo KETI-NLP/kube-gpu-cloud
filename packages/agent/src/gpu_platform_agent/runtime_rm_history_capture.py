@@ -11,7 +11,9 @@ from uuid import uuid4
 from gpu_platform_evidence import runtime_gsp_diagnostic as contract
 
 from gpu_platform_agent import rm_dispatch_lineage as lineage
+from gpu_platform_agent import rm_gsp_call_decode as joint
 from gpu_platform_agent.rm_dispatch_history import _HistoryTrace
+from gpu_platform_agent.rm_gsp_call_trace import _JointTrace
 from gpu_platform_agent.rm_history_actor_port import _HistoryPort
 from gpu_platform_agent.runtime_gsp_origin import OriginalGSPOriginCapture
 from gpu_platform_agent.runtime_gsp_raw import check, closed
@@ -19,12 +21,17 @@ from gpu_platform_agent.runtime_rm_cleanup_probe import _context
 from gpu_platform_agent.runtime_rm_root_lifecycle_probe import _compiled_profile
 
 PROFILE = "runtime-original-rm-dispatch-history/v1"
+JOINT_PROFILE = "runtime-original-rm-gsp-call-copies/v1"
+PROFILES = {PROFILE: contract.HISTORY_MODE, JOINT_PROFILE: contract.JOINT_MODE}
 
 
 class OriginalRMHistoryCapture(OriginalGSPOriginCapture):
     MODE = contract.HISTORY_MODE
 
-    def __init__(self, capture):
+    def __init__(self, capture, *, profile=PROFILE):
+        check(type(profile) is str and profile in PROFILES)
+        self.profile = self.profile_pin = profile
+        self.MODE = PROFILES[profile]
         self.scope = self.scope_pin = None
         self.last_diagnostic = None  # No persisted shadow authority/state.
         super().__init__(capture)
@@ -35,9 +42,18 @@ class OriginalRMHistoryCapture(OriginalGSPOriginCapture):
     def _owned(self):
         super()._owned()
         check(self.scope is self.scope_pin)
+        check(self.profile == self.profile_pin and PROFILES.get(self.profile) == self.MODE)
+
+    def _dispatch_scope(self):
+        if self.MODE == contract.HISTORY_MODE:
+            return self.recorder.dispatch_scope()
+        return self.recorder.dispatch_scope(mode=self.MODE)
+
+    def _trace_factory(self):
+        return _HistoryTrace if self.MODE == contract.HISTORY_MODE else _JointTrace
 
     def _trace_types(self):
-        return {_HistoryTrace, _HistoryPort}
+        return {self._trace_factory(), _HistoryPort}
 
     @closed
     def start(self, *, expected_head):
@@ -60,12 +76,12 @@ class OriginalRMHistoryCapture(OriginalGSPOriginCapture):
             self.started = True
             try:
                 r.begin(self.MODE, str(uuid4()), expected_head=expected_head)
-                self.scope = self.scope_pin = r.dispatch_scope()
+                self.scope = self.scope_pin = self._dispatch_scope()
                 if self.threaded:
                     self.trace = port
-                    port.install(self.scope, self._current)
+                    port.install(self.scope, self._current, mode=self.MODE)
                 else:
-                    self.trace = _HistoryTrace(original, self.scope)
+                    self.trace = self._trace_factory()(original, self.scope)
                     self.trace.__enter__()
                 r.ready(
                     self.MODE, self.trace.baseline_coverage, expected_head=r.journal.state()["head"]
@@ -101,15 +117,20 @@ class OriginalRMHistoryCapture(OriginalGSPOriginCapture):
         try:
             with r.owner.metadata, r.authority.lease(r.target, "state"):
                 self._current()
-                check(self.scope is not None and self.scope == r.dispatch_scope())
+                check(self.scope is not None and self.scope == self._dispatch_scope())
                 assert self.scope is not None
                 projection = dict(
                     mode=self.MODE,
                     frames=tuple(bytes.fromhex(frame) for frame in value["frames"]),
                     status=value["status"],
                 )
-                batch = lineage.decode(projection, self.scope, current=r.dispatch_scope)
-                self.last_diagnostic = lineage.lineage(batch)
+                if self.MODE == contract.JOINT_MODE:
+                    self.last_diagnostic = joint.decode(
+                        projection, self.scope, current=self._dispatch_scope
+                    )
+                else:
+                    batch = lineage.decode(projection, self.scope, current=r.dispatch_scope)
+                    self.last_diagnostic = lineage.lineage(batch)
                 return value  # EXACT retained raw; no private handles in public output.
         except Exception:
             self._finish("Gap")  # Raw stays immutable; cleanup before failed admission.

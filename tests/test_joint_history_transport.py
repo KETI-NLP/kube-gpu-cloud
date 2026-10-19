@@ -1,0 +1,198 @@
+"""Real signatures/fragment replay, synthetic opaque payload not kernel proof."""
+
+import hashlib
+from copy import deepcopy
+
+import pytest
+from gpu_platform_agent.runtime_gsp_observation import projection_rows
+from gpu_platform_evidence import canonical, digest, generate
+from gpu_platform_evidence import gsp_observation as original
+from gpu_platform_evidence import gsp_observation_chunks as chunks
+from gpu_platform_evidence import runtime_dispatch as native
+from gpu_platform_evidence import runtime_gsp_diagnostic as gsp
+from gpu_platform_evidence.boundary_events import signed as native_signed
+from gpu_platform_evidence.observation import MAX_BYTES, signed, verify
+from test_gsp_observation import diagnostics, rechain
+from test_observation_ingest import registration
+
+
+def coverage():
+    return [
+        dict(
+            kind=kind,
+            link_id=801 + i,
+            program_id=901 + i,
+            program_tag="a" * 16,
+            kernel_probe_missed=0,
+            BPF_recursion_missed=0,
+        )
+        for i, kind in enumerate(("copy-return", "copy-entry", "call-exit", "call-entry"))
+    ]
+
+
+def joint(reg, *, material=None):
+    _, old, key = diagnostics(reg)
+    frames = material or tuple(bytes(n) for n in gsp.frame_sizes(gsp.JOINT_MODE))
+    records, previous = [], "0" * 64
+    for record in old["records"]:
+        body = deepcopy(record["body"])
+        value = body["payload"]
+        value["mode"] = gsp.JOINT_MODE
+        if "links" in value:
+            value["links"] = coverage()
+        if body["kind"] == "GSPDiagnosticBegin":
+            begin = value
+        else:
+            value["begin_sha256"] = digest(begin)
+        if body["kind"] == "GSPDiagnosticRaw":
+            value.update(
+                frames=[f.hex() for f in frames],
+                raw_sha256=hashlib.sha256(b"".join(frames)).hexdigest(),
+                status=dict(scope_matches=True, stable=True, sealed=True),
+            )
+        body.update(
+            previous_hash=previous,
+            payload_sha256=digest(value),
+            operation_id=gsp.record_id(old["scope"], body["kind"], value),
+        )
+        copied = native_signed(key, native.JOURNAL, body)
+        records.append(copied)
+        previous = digest(copied)
+    bundle = old | dict(records=records)
+    (rows,) = projection_rows(bundle, reg["pod_uids"][0], reg).values()
+    return rows, bundle, key
+
+
+def test_joint_has_explicit_three_frames_and_four_links_never_old_mode_or_global_limit_lift():
+    observer, reg = registration()
+    rows, bundle, _ = joint(reg)
+    assert gsp.frame_sizes(gsp.JOINT_MODE) == (208, 32768, 36864)
+    assert gsp.frame_sizes(gsp.HISTORY_MODE) == (80, 65536)
+    assert len(rows) == 23 and chunks.MAX_CHUNKS == 24 and MAX_BYTES == 32768
+    assert all(
+        len(canonical(signed(observer, reg, row))) <= MAX_BYTES
+        and verify(signed(observer, reg, row), reg) == row
+        for row in rows
+    )
+    pieces = [
+        r["projection"][0]["record_fragment"]
+        for r in rows
+        if "record_fragment" in r["projection"][0]
+    ]
+    assert b"".join(bytes.fromhex(p["data"]) for p in pieces) == canonical(bundle["records"][3])
+    result = original.prefix(rows, reg)
+    assert result["raw"] == bundle["records"][3]["body"]["payload"]
+    assert result["end"]["reason"] == "Planned" and result["cleanup"]["resources_closed"]
+    assert all(result["raw"][name] is False for name in gsp.FALSE.split())
+
+
+def test_every_partial_piece_ACK_has_no_native_raw_or_end_and_keeps_same_capture():
+    _, reg = registration()
+    rows, *_ = joint(reg)
+    for stop in range(4, len(rows) - 2):
+        entry = original.prefix(rows[:stop], reg)
+        assert "transport_pending" in entry and not entry.keys() & {"raw", "end", "cleanup"}
+        assert entry["begin"]["mode"] == gsp.JOINT_MODE
+
+
+@pytest.mark.parametrize(
+    "fault",
+    [
+        "missing",
+        "duplicate",
+        "reorder",
+        "early-end",
+        "identity",
+        "cross-session",
+        "data",
+        "total",
+        "offset",
+        "hash",
+    ],
+)
+def test_loss_mix_reordering_and_tamper_cannot_complete_even_with_rechained_transport(fault):
+    _, reg = registration()
+    rows, *_ = joint(reg)
+    if fault == "missing":
+        del rows[4]
+    elif fault == "duplicate":
+        rows.insert(4, deepcopy(rows[3]))
+    elif fault == "reorder":
+        rows[3], rows[4] = rows[4], rows[3]
+    elif fault == "early-end":
+        rows[4] = deepcopy(rows[-2])
+    elif fault == "identity":
+        rows[4]["projection"][0]["journal_key"] = generate()[1]
+    elif fault == "cross-session":
+        rows[4]["session_id"] = "00000000-0000-0000-0000-000000000099"
+    else:
+        fragment = rows[4]["projection"][0]["record_fragment"]
+        if fault == "data":
+            fragment["data"] = ("00" if fragment["data"][:2] != "00" else "01") + fragment["data"][
+                2:
+            ]
+        elif fault == "total":
+            fragment["record_bytes"] += 1
+        elif fault == "offset":
+            fragment["offset"] = 0
+        else:
+            fragment["record_sha256"] = "a" * 64
+    with pytest.raises(ValueError):
+        original.prefix(rechain(rows), reg)
+
+
+def test_original_whole_signature_not_replaced_by_valid_observer_or_new_fragment_hash():
+    _, reg = registration()
+    rows, bundle, _ = joint(reg)
+    raw = deepcopy(bundle["records"][3])
+    raw["signature"] = "0" * 128
+    encoded = canonical(raw)
+    offset = 0
+    for row in rows:
+        part = row["projection"][0].get("record_fragment")
+        if part:
+            size = len(bytes.fromhex(part["data"]))
+            part.update(
+                record_sha256=hashlib.sha256(encoded).hexdigest(),
+                data=encoded[offset : offset + size].hex(),
+            )
+            offset += size
+    assert offset == len(encoded)
+    original.prefix(rechain(rows[:4]), reg)
+    with pytest.raises(ValueError, match="InvalidNativeDiagnosticSignature"):
+        original.prefix(rechain(rows), reg)
+
+
+@pytest.mark.parametrize(
+    "which",
+    [
+        "legacy-mode",
+        "legacy-frames",
+        "legacy-links",
+        "missing-link",
+        "duplicate-link",
+        "reordered-link",
+        "flag",
+    ],
+)
+def test_closed_new_shape_cannot_launder_legacy_or_attest_source(which):
+    _, reg = registration()
+    _, bundle, _ = joint(reg)
+    value = deepcopy(bundle["records"][3]["body"]["payload"])
+    if which == "legacy-mode":
+        value["mode"] = gsp.HISTORY_MODE
+    elif which == "legacy-frames":
+        value["frames"] = ["00" * 80, "00" * 65536]
+    elif which == "legacy-links":
+        value["links"] = value["links"][:1]
+        value["links"][0]["kind"] = "completion"
+    elif which == "missing-link":
+        value["links"].pop()
+    elif which == "duplicate-link":
+        value["links"][1]["link_id"] = value["links"][0]["link_id"]
+    elif which == "reordered-link":
+        value["links"].reverse()
+    else:
+        value["original_source_authenticated"] = True
+    with pytest.raises(ValueError):
+        gsp.raw_value(value)

@@ -86,7 +86,7 @@ def projection_rows(bundle, pod_uid, registered):
             record=record,
             **{name: False for name in gsp_observation.FALSE.split()},
         )
-        history = record["body"]["payload"]["mode"] == gsp.HISTORY_MODE
+        history = record["body"]["payload"]["mode"] in gsp.CHUNK_MODES
         if history:
             from gpu_platform_evidence.gsp_observation_chunks import pieces
 

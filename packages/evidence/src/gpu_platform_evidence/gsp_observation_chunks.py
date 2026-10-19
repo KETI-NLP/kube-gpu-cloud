@@ -46,7 +46,7 @@ def _fragment(value):
 def pieces(projection, registered):
     """Deterministic copies of ALREADY committed signed native bytes only."""
     body = original.record(projection, registered)
-    require(body["payload"]["mode"] == gsp.HISTORY_MODE)
+    require(body["payload"]["mode"] in gsp.CHUNK_MODES)
     raw = canonical(projection["record"])
     require(len(raw) <= MAX_RECORD_BYTES)
     if len(raw) <= CHUNK_BYTES:
@@ -99,7 +99,7 @@ def batch(value, registered):
         _fragment(item["record_fragment"])
     else:
         body = original.record(item, registered)
-        require(body["payload"]["mode"] == gsp.HISTORY_MODE)
+        require(body["payload"]["mode"] in gsp.CHUNK_MODES)
         require(value["session_id"] == body["payload"]["capture_epoch"])
         require(len(canonical(item["record"])) <= CHUNK_BYTES)
 
@@ -109,6 +109,7 @@ def prefix(rows, registered):
     states: dict[str, dict] = {}
     previous, head, identity = None, "0" * 64, None
     pending, material = None, bytearray()
+    mode = ""  # No session mode before the original signed Begin; cannot match a state.
     for sequence, row in enumerate(rows, 1):
         batch(row, registered)
         require(row["sequence"] == sequence and row["previous_hash"] == head)
@@ -117,7 +118,7 @@ def prefix(rows, registered):
         require(identity is None or identity == fixed)
         identity, head = fixed, digest(row)
         if "record_fragment" in item:
-            entry = states.get(gsp.HISTORY_MODE)
+            entry = states.get(mode)
             require(entry is not None and "read" in entry and not entry.keys() & {"raw", "end"})
             fragment = item["record_fragment"]
             meta = {name: fragment[name] for name in ("record_sha256", "record_bytes")}
@@ -136,9 +137,7 @@ def prefix(rows, registered):
             body = original.record(
                 projection, registered
             )  # WHOLE original signature, once complete
-            require(
-                body["kind"] == "GSPDiagnosticRaw" and body["payload"]["mode"] == gsp.HISTORY_MODE
-            )
+            require(body["kind"] == "GSPDiagnosticRaw" and body["payload"]["mode"] == mode)
             require(row["session_id"] == body["payload"]["capture_epoch"])
             pending, material = None, bytearray()
         else:
@@ -152,13 +151,15 @@ def prefix(rows, registered):
         kind, payload = body["kind"], body["payload"]
         if not states:
             require(kind == "GSPDiagnosticBegin")
-            states[gsp.HISTORY_MODE] = {"begin": payload}
+            mode = payload["mode"]
+            require(mode in gsp.CHUNK_MODES)
+            states[mode] = {"begin": payload}
         else:
             require(kind != "GSPDiagnosticBegin")
             gsp.continuation(kind, payload, states)
         previous = record
-    require(gsp.HISTORY_MODE in states)
-    result = dict(states[gsp.HISTORY_MODE])
+    require(mode in states)
+    result = dict(states[mode])
     if pending is not None:
         result["transport_pending"] = pending | dict(received_bytes=len(material))
     return result

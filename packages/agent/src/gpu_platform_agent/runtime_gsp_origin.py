@@ -42,10 +42,10 @@ def opt_in(value):
 
         inputs(value["gsp_observer"])
     if "rm_history_observation" in value:
-        from gpu_platform_agent.runtime_rm_history_capture import PROFILE as HISTORY_PROFILE
+        from gpu_platform_agent.runtime_rm_history_capture import PROFILES as HISTORY_PROFILES
 
         check(type(value["rm_history_observation"]) is str)
-        check(value["rm_history_observation"] == HISTORY_PROFILE)
+        check(value["rm_history_observation"] in HISTORY_PROFILES)
     return True
 
 

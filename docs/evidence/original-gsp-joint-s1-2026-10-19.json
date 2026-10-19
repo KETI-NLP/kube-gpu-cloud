@@ -1,0 +1,370 @@
+{
+  "version": "0.763",
+  "schema": "062",
+  "date": "2026-10-19",
+  "ticket": "P1-O3/R2",
+  "base": "6f142122b906167f37cd6837b951764fbd20b2a8",
+  "first_release_complete": false,
+  "contract": "docs/design/original-gsp-joint-s1.md",
+  "source": {
+    "files": 1781,
+    "modified": [
+      "packages/agent/src/gpu_platform_agent/rm_history_actor_port.py",
+      "packages/agent/src/gpu_platform_agent/runtime_gpu_host_runtime.py",
+      "packages/agent/src/gpu_platform_agent/runtime_gsp_observation.py",
+      "packages/agent/src/gpu_platform_agent/runtime_gsp_origin.py",
+      "packages/agent/src/gpu_platform_agent/runtime_gsp_raw.py",
+      "packages/agent/src/gpu_platform_agent/runtime_rm_history_capture.py",
+      "packages/evidence/src/gpu_platform_evidence/gsp_observation_chunks.py",
+      "packages/evidence/src/gpu_platform_evidence/runtime_gsp_diagnostic.py"
+    ],
+    "added": [
+      "tests/test_joint_history_ingest.py",
+      "tests/test_joint_history_recovery.py",
+      "tests/test_joint_history_startup.py",
+      "tests/test_joint_history_transport.py",
+      "tests/test_runtime_joint_history_capture.py"
+    ],
+    "other1768_preserved": true
+  },
+  "audit": {
+    "script_path": "/tmp/gp775-joint-s1.j2dA6XWx/audit.py",
+    "script_sha256": "3f611e6983d0059ddd1bcf6c97e84cf17f3330011236f2772f56a746a0871f16",
+    "result_path": "/tmp/gp775-joint-s1.j2dA6XWx/audit-result.json",
+    "result_sha256": "a0b076431ea92e60dfe338418241693f6386efd0644b34dd0b25eb72c4e70485",
+    "private_raw_refs": 81
+  },
+  "local": {
+    "related": {
+      "files": 26,
+      "collected": 802,
+      "executed": 802,
+      "passed": 802,
+      "new": 85,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "warnings": 8
+    },
+    "whole": {
+      "files": 722,
+      "collected": 23060,
+      "executed": 0
+    },
+    "partitions": [
+      {
+        "directory": "trial2",
+        "collected": 85,
+        "executed": 85,
+        "passed": 85,
+        "warnings": 3,
+        "terminal_summary": "85 passed, 3 warnings in 317.88s (0:05:17)",
+        "commands": [
+          {
+            "name": "imports",
+            "command": [
+              "/tmp/gp374.rfGGli80/devsafe/bin/python",
+              "-B",
+              "-c",
+              "from pathlib import Path;from gpu_platform_agent import runtime_rm_history_capture as c,rm_history_actor_port as d;from gpu_platform_evidence import runtime_gsp_diagnostic as t;assert all(Path(m.__file__).is_relative_to('/tmp/gp775-joint-s1.j2dA6XWx/worktree') for m in(c,d,t));print(\"candidate imports pinned\")"
+            ],
+            "actual_exit": 0
+          },
+          {
+            "name": "selected",
+            "command": [
+              "/tmp/gp374.rfGGli80/devsafe/bin/python",
+              "-B",
+              "-m",
+              "pytest",
+              "-q",
+              "--tb=short",
+              "-p",
+              "no:cacheprovider",
+              "--basetemp=/tmp/g7.xzcr9b9z",
+              "--junitxml=/tmp/gp775-joint-s1.j2dA6XWx/trial2/selected.xml",
+              "tests/test_joint_history_transport.py",
+              "tests/test_joint_history_ingest.py",
+              "tests/test_runtime_joint_history_capture.py",
+              "tests/test_joint_history_startup.py",
+              "tests/test_joint_history_recovery.py"
+            ],
+            "actual_exit": 0
+          }
+        ]
+      },
+      {
+        "directory": "regression",
+        "collected": 717,
+        "executed": 717,
+        "passed": 717,
+        "warnings": 5,
+        "terminal_summary": "717 passed, 5 warnings in 1173.17s (0:19:33)",
+        "commands": [
+          {
+            "name": "imports",
+            "command": [
+              "/tmp/gp374.rfGGli80/devsafe/bin/python",
+              "-B",
+              "-c",
+              "from pathlib import Path;from gpu_platform_agent import runtime_rm_history_capture as c,rm_history_actor_port as d;from gpu_platform_evidence import runtime_gsp_diagnostic as t;assert all(Path(m.__file__).is_relative_to('/tmp/gp775-joint-s1.j2dA6XWx/worktree') for m in(c,d,t));print(\"candidate imports pinned\")"
+            ],
+            "actual_exit": 0
+          },
+          {
+            "name": "selected",
+            "command": [
+              "/tmp/gp374.rfGGli80/devsafe/bin/python",
+              "-B",
+              "-m",
+              "pytest",
+              "-q",
+              "--tb=short",
+              "-p",
+              "no:cacheprovider",
+              "--basetemp=/tmp/g7.p94c5jw_",
+              "--junitxml=/tmp/gp775-joint-s1.j2dA6XWx/regression/selected.xml",
+              "tests/test_rm_history_s1.py",
+              "tests/test_rm_history_ingest.py",
+              "tests/test_rm_history_transport.py",
+              "tests/test_runtime_rm_history_capture.py",
+              "tests/test_rm_history_actor.py",
+              "tests/test_rm_history_startup.py",
+              "tests/test_runtime_gsp_raw.py",
+              "tests/test_runtime_gsp_origin.py",
+              "tests/test_runtime_gsp_observation.py",
+              "tests/test_runtime_gsp_recovery.py",
+              "tests/test_runtime_gsp_diagnostic.py",
+              "tests/test_gsp_observation.py",
+              "tests/test_gsp_actor_port.py",
+              "tests/test_runtime_target_driver_actor.py",
+              "tests/test_gsp_origin_startup.py",
+              "tests/test_gsp_official_observer.py",
+              "tests/test_runtime_gpu_host_execution.py",
+              "tests/test_runtime_target_driver_startup.py",
+              "tests/test_runtime_member_resolution_startup.py",
+              "tests/test_rm_gsp_call_copies.py",
+              "tests/test_rm_gsp_call_trace.py"
+            ],
+            "actual_exit": 0
+          }
+        ]
+      }
+    ],
+    "static_commands_exit0": 7,
+    "related_commands_exit0": 4,
+    "kernel_and_authority_inputs_TEST_only": true,
+    "real_local_components": [
+      "same original signed S1/SQLite",
+      "same original caller/FD actor thread and rendezvous",
+      "fresh /tmp PostgreSQL/API",
+      "original-keyless raw recovery",
+      "existing outbox/archive/head/ACK and unsigned outbox restart"
+    ],
+    "no_current_source_whole_execution": true
+  },
+  "explicit_profile": "runtime-original-rm-gsp-call-copies/v1",
+  "mode": "rm-gsp-call-copies",
+  "implementation": {
+    "same_original_actor_and_history_port": true,
+    "same_original_S1_source_revision_attempt_cgroup": true,
+    "Begin_Ready_arm_Read_seal_sample_Raw_commit_before_decode": true,
+    "one_shot_no_reinstall_rearm_reseal_resample": true,
+    "retained_original_raw_before_ScopeLost_or_semantic_Gap": true,
+    "old_modes_canonical_and_signed_bytes_unchanged": true,
+    "existing_observer_native_false_authority_and_current_lease_CAS_preserved": true,
+    "default_new_effects": 0
+  },
+  "limits": {
+    "frames": [
+      208,
+      32768,
+      36864
+    ],
+    "global_envelope_bytes": 32768,
+    "chunk_bytes": 8192,
+    "native_record_bytes": 196608,
+    "max_chunks": 24,
+    "signed_native_record_in_local_test": 141471,
+    "local_test_fragments": 18,
+    "local_test_batches": 23
+  },
+  "offline_agent_and_evidence_wheels_only": {
+    "commands": [
+      {
+        "name": "wheel-build-agent",
+        "command": [
+          "/home/san/backup/gpu_platform/platform/.venv/bin/uv",
+          "build",
+          "--offline",
+          "--wheel",
+          "--out-dir",
+          "/tmp/gp775-joint-s1.j2dA6XWx/wheels",
+          "packages/agent"
+        ],
+        "actual_exit": 0
+      },
+      {
+        "name": "wheel-build-evidence",
+        "command": [
+          "/home/san/backup/gpu_platform/platform/.venv/bin/uv",
+          "build",
+          "--offline",
+          "--wheel",
+          "--out-dir",
+          "/tmp/gp775-joint-s1.j2dA6XWx/wheels",
+          "packages/evidence"
+        ],
+        "actual_exit": 0
+      },
+      {
+        "name": "wheel-import",
+        "command": [
+          "/tmp/gp374.rfGGli80/devsafe/bin/python",
+          "-B",
+          "-c",
+          "from gpu_platform_agent import runtime_rm_history_capture as c,rm_history_actor_port as p;from gpu_platform_evidence import runtime_gsp_diagnostic as e,gsp_observation_chunks as t;assert all(any(m.__file__.startswith(w) for w in ['/tmp/gp775-joint-s1.j2dA6XWx/wheels/gpu_platform_agent-0.1.0-py3-none-any.whl', '/tmp/gp775-joint-s1.j2dA6XWx/wheels/gpu_platform_evidence-0.1.0-py3-none-any.whl']) for m in(c,p,e,t));assert c.PROFILES[c.JOINT_PROFILE]==e.JOINT_MODE;assert e.frame_sizes(e.JOINT_MODE)==(208,32768,36864);print(\"same-source agent/evidence wheel-only joint mode imports verified; no native IO\")"
+        ],
+        "actual_exit": 0
+      }
+    ],
+    "payload": {
+      "agent": {
+        "source_files": 302,
+        "wheel": {
+          "path": "/tmp/gp775-joint-s1.j2dA6XWx/wheels/gpu_platform_agent-0.1.0-py3-none-any.whl",
+          "sha256": "298bce5bb0992de9852347a7d0f9115ca39eebb1ee3f9a15277eedff471380d0"
+        }
+      },
+      "evidence": {
+        "source_files": 75,
+        "wheel": {
+          "path": "/tmp/gp775-joint-s1.j2dA6XWx/wheels/gpu_platform_evidence-0.1.0-py3-none-any.whl",
+          "sha256": "0a8fbfee56524447a7f0ef9c764e6ed78cacedef4d1068b548a95cc6092102bc"
+        }
+      }
+    },
+    "all_agent_and_evidence_source_bytes_equal": true,
+    "wheel_only_imports_not_checkout": true,
+    "source1781_and_lock_unchanged": true,
+    "actual_host_installation_cluster_GPU_IO_or_other_whole_dependencies": false
+  },
+  "prior_actual_bytes_LOCAL_TEST_replay": {
+    "prior_raw_sha256": "f4c1b15f1b4eab5b4197602101993fbf4274d9fa748226e9a86052817fbbb9f1",
+    "prior_frame_sha256": "37078f723e1c1c87935baa1e172c0cf92b5b2e9b342fe1acaabe25ca0769c93a",
+    "preserved_frame_bytes": 69840,
+    "TEST_native_signed_record_bytes": 141471,
+    "fragments": 18,
+    "batches": 23,
+    "maximum_TEST_signed_envelope_bytes": 17956,
+    "global_envelope_limit": 32768,
+    "all_original_frame_bytes_preserved": true,
+    "LOCAL_TEST_keys_not_enrolled": true,
+    "new_actual_capture_original_source_S1_or_physical_or_accounting_authority": false,
+    "new_cluster_host_RBAC_OS_driver_DB35_changes": 0
+  },
+  "prior_actual_prefix_lifetime_inspection": {
+    "prior_raw_sha256": "f4c1b15f1b4eab5b4197602101993fbf4274d9fa748226e9a86052817fbbb9f1",
+    "prior_frame_sha256": "37078f723e1c1c87935baa1e172c0cf92b5b2e9b342fe1acaabe25ca0769c93a",
+    "all36_prefixes_cover_their_declared_RPC_and_checksum_valid": true,
+    "prefix_shape_counts": [
+      {
+        "function": 10,
+        "direction": "rx",
+        "RPC_bytes": 48,
+        "copies": 9
+      },
+      {
+        "function": 10,
+        "direction": "tx",
+        "RPC_bytes": 48,
+        "copies": 9
+      },
+      {
+        "function": 103,
+        "direction": "rx",
+        "RPC_bytes": 64,
+        "copies": 9
+      },
+      {
+        "function": 103,
+        "direction": "tx",
+        "RPC_bytes": 64,
+        "copies": 9
+      }
+    ],
+    "native_root_create_calls": [
+      1,
+      2,
+      14
+    ],
+    "observed_remote_zero_object_class0_create_calls": [
+      5,
+      7,
+      10
+    ],
+    "remote_create_events": 3,
+    "distinct_native_clients_in_remote_create_events": 2,
+    "observed_remote_client_Free_calls": [
+      9,
+      12,
+      13
+    ],
+    "remote_client_Free_and_recreate_inside_same_still_live_native_client": true,
+    "native_root_creation_and_final_local_only_root_no_GSP_copies_observed": true,
+    "NEXT_must_not_equate_native_client_generation_and_remote_GSP_client_generation": true,
+    "NEW_capture_source_queue_lifetime_firmware_consumption_or_physical_or_accounting_authority": false
+  },
+  "legacy_wire_comparison": {
+    "base": "6f142122b906167f37cd6837b951764fbd20b2a8",
+    "baseline_chunks_sha256": "ee996c57e7091f77bf8eb0efaa498c25be95de84abdeb853a374b23229763828",
+    "baseline_projector_sha256": "d8a209b88656d48f6324acc52934e5cf14af4bd83f7a1abbe008a5d29cc6f33f",
+    "cases": [
+      {
+        "mode": "allocation-request",
+        "batches": 6,
+        "canonical_and_signed_envelopes_identical": true
+      },
+      {
+        "mode": "free-copies",
+        "batches": 6,
+        "canonical_and_signed_envelopes_identical": true
+      },
+      {
+        "mode": "rm-dispatch-history",
+        "batches": 22,
+        "canonical_and_signed_envelopes_identical": true
+      }
+    ],
+    "baseline_pieces_executed_not_current_fallback": true,
+    "LOCAL_TEST_only_no_source_or_physical_authority": true
+  },
+  "preservation": {
+    "SQL001_062": true,
+    "uv_lock": true,
+    "frozen45": true,
+    "original11": true,
+    "historical_signed_raw": true,
+    "DB35_not_started_or_migrated": true,
+    "Unknown_Credit_slots_unchanged": true,
+    "new_source_key_table_journal_or_accountant": false,
+    "new_cluster_host_RBAC_OS_driver_or_pilot_prefix_changes": 0,
+    "existing_ALL_gate_unchanged": true,
+    "current_unit_new_live_source_GPU_or_settlement_acceptance": false
+  },
+  "diagnostics": {
+    "initial_mypy_mode_type_inference_fixed": true,
+    "initial_sandbox_fresh_PG_setup_errors": 54,
+    "initial_sandbox_passes_not_added": 31,
+    "intermediate_pure20_not_added": true,
+    "final_related_disjoint85_and717_not_double_counted": true
+  },
+  "incomplete": [
+    "new original prospective source/S1 mode live pilot qualification",
+    "distinct native/remote client generation and lazy RPC rematerialization, object/queue lifetime and async/shared/delegated/deferred cases",
+    "exact580 explicit complete supported scope and independent allocation/end/fence/FD-VMA",
+    "actual user GPU/LWS and nonzero existing central settlement and supported multinode",
+    "same-install P2 official journey and P3/RC/final frozen-source whole regression"
+  ],
+  "next": "P1-O3/R2 distinct native and remote client generations/lazy RPC lifecycle + live original S1 and complete support/independent end/fence; then real GPU/LWS nonzero central settlement/multinode -> same-install P2 -> P3/RC"
+}

@@ -1,4 +1,14 @@
-# v0.762 현재 — 실제 GSP36개를 원래 호출15개에 결속·관련700통과
+# v0.763 현재 — 원래 actor/S1의 GSP 결속 원문·전달·복구 연결·관련802통과
+
+[구현·시험·잔여](original-gsp-joint-s1.md)·[봉인 증거](../evidence/original-gsp-joint-s1-2026-10-19.json). 새 명시 profile `runtime-original-rm-gsp-call-copies/v1`을 같은 원래 history 포트/actor/S1에 연결했다. 원래 Begin에서 mode/source/revision/attempt/cgroup을 유도하고 Ready→arm→Read intent→seal/sample→Raw commit 뒤에만 해석한다. 기존 8KiB 분할/outbox/API/archive/headACK·유실/철회/서명자 없는 재시작 복구·현재 권한/CAS·자체 FD 정리를 재사용한다. 기본 새 관측0·기존 mode/서명/크기/ALL gate·중앙 회계는 유지한다.
+
+고정 source1781의 **관련26파일802수집/실행/통과·신규85 포함·실패/오류/skip0·warning8(3+5)**. 같은 소스의 겹치지 않는85/717 두 구간 실제 terminal·nodeid/JUnit·전후 hash를 감사했다. 정적7+관련4명령exit0·audit3f611e/resulta0b076/raw81·offline agent302/evidence75source byte/import3명령exit0다. **전체722파일23060수집만·최신 전수 실행0**이다. 초기 type/PG sandbox fixture54오류·중간20/31/이전 통과는 보존/최종 가산0·기존1768/SQL001..062/uv.lock/동결45/원본11/옛 서명은 같다.
+
+S1/SQLite/스레드/API/새 `/tmp` PostgreSQL/archive/복구는 실제 로컬이며 kernel/권한 입력은 TEST다. 직전 actual69840byte의 로컬 wire 재생은18조각/23batch·원문 보존이고 새 live source가 아니다. 보존 actual 원문에서 native Root 생성과 다른 call의 remote class0 생성/Free/재생성 RPC를 확인했으므로 두 client 세대를 동일시하지 않는다. 이 증분의 새 cluster/host/RBAC/OS/driver/설치/제품/DB35/Unknown/Credit/slot 변경0·physical/정산 수용0이다.
+
+다음 **P1-O3/R2**: 서로 다른 native/remote client 세대와 lazy 재생성·object/queue·비동기/공유/위임/지연을 결속하고 새 mode의 실제 원래 source/S1·exact580 명시적 완전 지원 범위/독립 allocation/end/fence/FD-VMA를 수용한다. 이어 같은 사용자GPU/LWS·기존 중앙 **비영** 정산/지원 다중노드 → 동일 설치P2 → 고정P3/RC·최종 안정 소스 전수다. 같은 승인/완료 OS/ALL3 반복·부분 fallback·Unknown/oldGap 소급/새source 우회·선택 기능0·첫 배포판 미완료다.
+
+# v0.762 이력 — 실제 GSP36개를 원래 호출15개에 결속·관련700통과
 
 [구현·실제 검증·다음](gsp-native-call-binding.md)·[봉인 증거](../evidence/gsp-native-call-binding-2026-10-19.json). 기존 native entry/exit와 같은 active HASH를 GSP copy entry/return에서 대조해 원래 invocation을 직접 stamp한다. 사후 handle/TID/time-only join 없이 unmatched/opaque/unsupported·누락/경쟁/상한/현재성은 명시적으로 보존하거나 Gap으로 닫는다. 기존 loader·원문·정리 경로를 재사용하며 source/key/journal/회계기는 추가하지 않는다.
 
