@@ -1,6 +1,14 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
-## v0.767 현재 — 원래 copy의 MQI 실제 결속·큐별 해석·관련752통과
+## v0.768 현재 — 기대 응답 receipt의 직접 MQI 결속·821통과+보정2재통과
+
+[현재 계약·실제 범위·다음](../../design/gsp-direct-receipt-queue.md)·[봉인 근거](../../evidence/gsp-direct-receipt-queue-2026-10-19.json). 같은 호출/동번호의 여러 큐를 시간·last-RX로 합치지 않도록 공개 OBJRPC 필드와 원래 receipt slot을 직접 결속했다. 기존5hook에 map1/FD1·고정 읽기16byte만 추가하고 old mode/서명/한도·원래 actor/S1·Raw-before-decode·현재 lease/CAS·기존 전달/복구/중앙 회계를 보존한다.
+
+실제 단일18/두 thread12건의 직접 결속·미해결/정리 오류0·FD복원·5link/miss0, preflight18+actual각22명령exit0다. 실제 큐그룹은 각각1개이며 두 thread는 한 Spark이지 다중노드가 아니다. 관련40파일823건 최초821통과/TEST 대상2실패·한 줄 보정 후2재통과로 고유823사례를 충족했다. 총 선택825실행이며 최종 단일 스냅샷823 all-green은 아니다. runtime production/다른TEST byte 불변·source1813·JUnit/nodeid/SHA·audit c9ebc98/result9b5bb338/raw221을 대조했다. 신규71 초기69/2와 중간 통과는 보존/가산0이다. 전체744파일23381수집만·최신 전수0·SQL001..062/lock/원본11/동결45/옛 서명·DB35/Unknown 보존이다.
+
+남은 필수 **P1-O3/R2**: 실제 queue 생성/파괴/reset·주소 재사용·비동기/공유/위임/지연·원래 source/S1/current 내구 전달과 exact580 완전 지원·독립 allocation/end/fence/FD-VMA. 그 뒤 같은 사용자GPU/LWS·기존 중앙 **비영** 정산/지원 다중노드 → 동일 설치P2 → 고정P3/RC·최종 안정 소스 전수로 종료한다. 같은 승인/완료OS/ALL3 반복·partial 합집합·진단 승격·Unknown/oldGap 소급·새source/project 우회·선택 기능0이며 첫 배포판 미완료다.
+
+## v0.767 이력 — 원래 copy의 MQI 실제 결속·큐별 해석·관련752통과
 
 [구현·시험·다음](../../design/gsp-queue-custody.md)·[봉인 기록](../../evidence/gsp-queue-custody-2026-10-19.json). 실제 copy slot의 MQI 인자를 고정 x20/x21에서 사적인 ordinal로 결속하고 기존 RPC pending/sequence·remote client 수명을 큐 domain별로 해석한다. MQI 포인터 역참조/주소 출력·새 payload 읽기는0이며 기본 mode bytecode는6개 고정 baseline hash와 같다. 새 closed queue profile을 같은 원래 actor/S1·Raw COMMIT/현재 lease·기존20조각/25batch 전달·유실/철회/keyless 복구에 연결했다. 기존 mode/서명/한도·mandatory ALL/전체 적격성·중앙 회계는 유지한다.
 

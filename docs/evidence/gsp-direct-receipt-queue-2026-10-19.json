@@ -1,0 +1,281 @@
+{
+  "version": "v0.768",
+  "schema": 62,
+  "date": "2026-10-19",
+  "base": "273bc90264cb8a912ea1c2c7fbcc85211048dfe2",
+  "source_files": 1813,
+  "production_source_frozen_and_equal_to_actual": true,
+  "TEST_only_final_correction": [
+    "tests/test_receipt_queue_s1.py"
+  ],
+  "related_files": 40,
+  "related_distinct_collected": 823,
+  "first_execution": {
+    "executed": 823,
+    "passed": 821,
+    "failed": 2,
+    "warnings": 11,
+    "errors": 0,
+    "skipped": 0
+  },
+  "focused_final": {
+    "executed": 2,
+    "passed": 2,
+    "failed": 0,
+    "warnings": 2,
+    "errors": 0,
+    "skipped": 0
+  },
+  "distinct_cases_satisfied": 823,
+  "total_selected_invocations": 825,
+  "single_final_snapshot_823_all_green_run": false,
+  "partitions": [
+    {
+      "label": "final-even",
+      "collected": 412,
+      "executed": 412,
+      "passed": 411,
+      "failed": 1,
+      "terminal_exit": 1
+    },
+    {
+      "label": "final-odd",
+      "collected": 411,
+      "executed": 411,
+      "passed": 410,
+      "failed": 1,
+      "terminal_exit": 1
+    }
+  ],
+  "whole": {
+    "files": 744,
+    "collected": 23381,
+    "executed": 0
+  },
+  "actual": [
+    {
+      "label": "actual",
+      "commands_exit0": 22,
+      "summary": {
+        "error": null,
+        "cleanup_errors": [],
+        "current_checks": 70,
+        "observing_FD_peak": 28,
+        "native_FD_peak": 3,
+        "trace_closed": true,
+        "trace_close_result": true,
+        "parent_FD_set_restored": true,
+        "decoded": {
+          "kernel_driver_recognitions": 18,
+          "same_invocation_recognized_pairs": 18,
+          "recognition_unresolved": 0,
+          "fixed_kernel_stack_bytes_per_selected_recognition": 40,
+          "prior_async_history_inferred_completed": false,
+          "native_remote_metadata_closed": true,
+          "remote_clients": 3,
+          "remote_objects": 6,
+          "calls": 15,
+          "matched_kernel_input_output_pairs": 15,
+          "native_call_boundaries": 30,
+          "total_boundaries": 102,
+          "same_worker_and_kernel_arg_copy_enforced": true,
+          "all_parameter_and_native_status0": true,
+          "root_input_zero_output_nonzero_pairs": 3,
+          "original_call_tokens_distinct": true,
+          "per_worker_intervals_closed": true,
+          "original_source_authenticated": false,
+          "RM_linearization_proven": false,
+          "GSP_copies": 36,
+          "TX": 18,
+          "RX": 18,
+          "Free_prefixes": 18,
+          "allocation_prefixes": 18,
+          "opaque": 0,
+          "unsupported": 0,
+          "unmatched": 0,
+          "every_copy_original_active_invocation_stamped": true,
+          "queue_lifetime_proven": false,
+          "complete_GSP_response_coverage": false,
+          "generation_authority": false,
+          "complete_GPU_inventory": false,
+          "physical_authority": false,
+          "accounting_eligible": false,
+          "queue_observation_bindings": 36,
+          "observed_MQI_groups": 1,
+          "all_request_reply_queue_tokens_match": true,
+          "queue_pointer_reuse_excluded": false,
+          "queue_identity_derived_from_original_copy_slot": true,
+          "extra_kernel_payload_read_bytes_for_queue_identity": 8,
+          "direct_receipt_queue_bindings": 18,
+          "total_fixed_kernel_read_bytes_per_selected_recognition": 48
+        },
+        "own_actions": [
+          "root-alloc0",
+          "root-alloc0",
+          "device-alloc0",
+          "subdevice-alloc0",
+          "device-alloc0",
+          "subdevice-alloc0",
+          "device-subtree-free0",
+          "device-reuse-alloc0",
+          "subdevice-reuse-alloc0",
+          "root-free0",
+          "root-free0",
+          "new-root-generation0",
+          "root-free0"
+        ],
+        "roots_free_consumed_once": 3,
+        "all_own_native_roots_freed": true,
+        "sample_batches": 1,
+        "seal_RUN_calls": 1,
+        "extra_fixed_compiler_stack_word_bytes_per_selected_recognition": 40,
+        "installed_current_whole_payload": false,
+        "source_or_S1_or_whole_inventory_or_physical_or_accounting_authority": false
+      },
+      "frame_bytes": 80160,
+      "frame_sha256": "53c0a40f862881505d9efdcc9b6d11d10cb65edb848dac6502232a36040c02a6",
+      "raw_stdout_sha256": "a64b3eda6d2629280456e322bc5bc9f7a13a5043fa840c81a2a8c6ffd0d99f5c"
+    },
+    {
+      "label": "concurrent",
+      "commands_exit0": 22,
+      "summary": {
+        "error": null,
+        "cleanup_errors": [],
+        "current_checks": 61,
+        "observing_FD_peak": 28,
+        "native_FD_peak": 4,
+        "trace_closed": true,
+        "trace_close_result": true,
+        "parent_FD_set_restored": true,
+        "decoded": {
+          "calls": 8,
+          "GSP_copies": 24,
+          "kernel_driver_recognitions": 12,
+          "same_invocation_recognized_pairs": 12,
+          "recognition_unresolved": 0,
+          "workers": 2,
+          "each_worker_owns_own_Root_Device_Subdevice_and_context": true,
+          "cross_worker_overlapping_interval_pairs": 3,
+          "all_parameter_and_native_status0": true,
+          "every_copy_original_active_invocation_stamped": true,
+          "remote_clients": 2,
+          "remote_objects": 4,
+          "native_remote_metadata_closed": true,
+          "queue_lifetime_proven": false,
+          "firmware_reply_consumed": false,
+          "prior_async_history_inferred_completed": false,
+          "original_source_authenticated": false,
+          "generation_authority": false,
+          "complete_GPU_inventory": false,
+          "physical_authority": false,
+          "accounting_eligible": false,
+          "queue_observation_bindings": 24,
+          "observed_MQI_groups": 1,
+          "all_request_reply_queue_tokens_match": true,
+          "queue_pointer_reuse_excluded": false,
+          "queue_identity_derived_from_original_copy_slot": true,
+          "extra_kernel_payload_read_bytes_for_queue_identity": 8,
+          "direct_receipt_queue_bindings": 12,
+          "total_fixed_kernel_read_bytes_per_selected_recognition": 48
+        },
+        "own_actions": [
+          "own-thread-root-device-subdevice-alloc0",
+          "own-thread-root-free0",
+          "own-thread-root-device-subdevice-alloc0",
+          "own-thread-root-free0"
+        ],
+        "roots_free_consumed_once": 2,
+        "all_own_native_roots_freed": true,
+        "sample_batches": 1,
+        "seal_RUN_calls": 1,
+        "extra_fixed_compiler_stack_word_bytes_per_selected_recognition": 40,
+        "installed_current_whole_payload": false,
+        "source_or_S1_or_whole_inventory_or_physical_or_accounting_authority": false
+      },
+      "frame_bytes": 80160,
+      "frame_sha256": "9994c8c6ba1e6b6a92bf92d3a9534999747b2c0e1f3d5261f24946b9459c6914",
+      "raw_stdout_sha256": "36bd588fe15c5ef3d13316629252b1ec8b8734b8c027ae0d428b424df1bd04df"
+    }
+  ],
+  "preflight_commands_exit0": 18,
+  "offline_wheel_source_counts": {
+    "agent": 309,
+    "evidence": 75
+  },
+  "SQL62_lock_original11_frozen45_preserved": true,
+  "DB35_changes": 0,
+  "raw_reference_count": 221,
+  "evidence_root": "/tmp/gp768-receipt-queue.A4eTdh9v",
+  "audit": {
+    "script_sha256": "c9ebc98eddf5150c3183009070aa3be51b7668c2cc5c8ecb52c143f5764061d2",
+    "result_sha256": "9b5bb33808b495cbd4528447422f944b7275562f4b3c23037ee00f77d9ae3aa5",
+    "source_manifest_sha256": "dfd8920de94ef755d82b58d92bf3652817d839a247fdcede0b0552733131d662",
+    "terminal_exit": 0
+  },
+  "source_delta": {
+    "added": 9,
+    "modified": 5,
+    "unchanged_existing": 1799,
+    "runtime_production_and_all_other_tests_unchanged_after_broad_run": true,
+    "only_final_TEST_edit": "monkeypatch.setattr(m.queues, decode, checked) -> m.receipt_queue"
+  },
+  "verification_note": "Initial broad run was 821 pass + 2 TEST monitor-target failures. Only that one TEST statement changed; final two cases passed. Runtime production bytes and all other TEST bytes were verified identical. Do not label this a single final-snapshot 823 all-green run.",
+  "initial_excluded": {
+    "trial": {
+      "passed": 10,
+      "failed": 13,
+      "reason": "TEST VM payload-address range rejected new fixed word reads"
+    },
+    "intermediate": {
+      "passed": 23,
+      "failed": 0
+    },
+    "pure_initial": {
+      "passed": 29,
+      "failed": 1,
+      "reason": "TEST incorrectly expected sticky read bit for existing scope-loss exit path"
+    },
+    "pure_final": {
+      "passed": 30,
+      "failed": 0
+    },
+    "new_unit_initial": {
+      "passed": 69,
+      "failed": 2,
+      "reason": "same two TEST monitor-target failures"
+    },
+    "added_to_distinct_final_count": 0
+  },
+  "kernel_observer_delta": {
+    "hooks": 5,
+    "new_hooks": 0,
+    "maps_before": 10,
+    "maps_after": 11,
+    "observing_FD_before": 27,
+    "observing_FD_after": 28,
+    "map_value_bytes": 97648,
+    "prior_fixed_frame_bytes": 32,
+    "new_saved_RPC_frame_word_bytes": 8,
+    "new_public_OBJRPC_pointer_field_bytes": 8,
+    "total_fixed_read_bytes_per_classified_receipt": 48,
+    "MQI_dereference": false,
+    "pointer_export": false,
+    "variable_parameter_or_user_memory_reads": 0,
+    "note": "Legacy private raw report embedded_pointer...zero label does NOT mean zero pointer-word reads; the explicit fixed frame40/public field8 split above is authoritative for scope."
+  },
+  "acceptance": {
+    "actual_Spark_metadata_direct_receipt_queue_binding": true,
+    "actual_different_MQI_fanout": false,
+    "actual_multinode": false,
+    "original_product_source_S1_live": false,
+    "whole_current_installation": false,
+    "queue_lifetime_proven": false,
+    "queue_pointer_reuse_excluded": false,
+    "complete_GPU_inventory": false,
+    "physical_authority": false,
+    "accounting_eligible": false,
+    "first_release_complete": false
+  },
+  "next_ticket": "P1-O3/R2: queue birth/destruction/reset/address reuse and async/shared/delegated/delayed provenance in original source/S1/current/durable delivery; explicit complete exact580 support; independent allocation/end/fence/FD-VMA. Then same-user GPU/LWS central nonzero settlement/multinode -> same-install P2 -> P3/RC/final stable-source whole regression."
+}

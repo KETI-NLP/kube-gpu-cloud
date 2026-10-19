@@ -1,4 +1,16 @@
-# v0.767 현재 — 실제 MQI 결속36/24·큐별 해석/S1·관련752통과
+# v0.768 현재 — 기대 응답의 직접 큐 결속18/12건·관련821통과+보정2재통과
+
+[계약·구현·검증·다음](gsp-direct-receipt-queue.md)·[봉인 증거](../evidence/gsp-direct-receipt-queue-2026-10-19.json). 기존 copy MQI grouping에 더해 인식 receipt가 원래 pRpc의 공개 MQI 필드를 통해 같은 큐의 TX/RX에 직접 결속된다. live x22=40을 원래 포인터로 오해하지 않도록 고정 public ELF/compiler frame을 검증한다. 기존 mode/5frame/서명/한도는 보존하고 새 closed profile·6번째1024byte frame만 원래 actor/S1·Raw COMMIT/현재 lease·기존20조각/25batch·outbox/API/archive/headACK·keyless 복구에 연결했다. 새 회계기·source/key/table/journal은 없다.
+
+같은 승인 Spark에서 **단일 native15/copy36·직접 결속18**, **두 thread native8/copy24·직접 결속12·overlap3쌍**, 각 미해결/정리 오류0·5link/miss0·FD복원·자기Root3/2단회Free·관측FD28/native3/4·preflight18+actual각22명령exit0를 확인했다. 실제 MQI 그룹은 각1개다. 추가 hook0(총5), map10→11/value97648byte·선택 인식당 추가16byte(고정frame8+공개필드8), MQI 역참조/주소 출력0이다. 새 권한/RBAC/OS/driver/설치/제품DB/DB35/Unknown/Credit/slot 변경0이다.
+
+관련40파일823건 최초 실행은 **821통과·TEST 대상 오류2실패**, 해당 TEST 한 줄 보정 후 **같은2건 재통과**다. 선택 실행825회·고유823사례 충족·error/skip0이며, **최종 한 스냅샷의823건 단일 all-green 실행으로 표시하지 않는다.** 고정 runtime production·그 밖의 TEST byte는 그대로이며 수정은 새 S1 시험의 감시 대상을 이전 decoder에서 새 decoder로 바꾼 한 줄뿐이다. 신규71 초기69/2·중간 시험은 보존하고 가산하지 않는다. source1813·JUnit/nodeid·전후SHA·정적8명령exit0·audit c9ebc98/result9b5bb338/raw221을 대조했다. **전체744파일23381건은 수집만·최신 전수 실행0**이다.
+
+actual17component는 최종 production byte와 같고 agent309/evidence75source offline wheel3명령exit0·로컬 TEST 서명 실제 원문80160byte 재생/두 새 interpreter도 통과했다. 기존1799source/SQL001..062/uv.lock/원본11/동결45/옛 서명은 보존한다. 원래 source/S1 live·실제 다중 큐/다중노드·전체GPU/physical/정산 수용은 아니다. staged diff/문서 검토 후 커밋·main fast-forward·clean 상태는 같은 증거 root의 `review-result.json`/`postcommit.json`으로 기록한다.
+
+다음 **P1-O3/R2**는 queue 생성/파괴/reset·주소 재사용·비동기/공유/위임/지연의 원래 source/S1/current·내구 전달, exact580 명시적 완전 지원·독립 allocation/end/fence/FD-VMA다. 이어 같은 사용자GPU/LWS의 기존 중앙 **비영** 정산/지원 다중노드 → 동일 설치P2 공식 여정 → 고정P3/RC·최종 안정 소스 전체 회귀다. mandatory ALL/전체 적격성·Unknown/oldGap 경계를 유지하고 진단을 승격하지 않는다. **첫 배포판 미완료**다.
+
+# v0.767 이력 — 실제 MQI 결속36/24·큐별 해석/S1·관련752통과
 
 [계약·구현·검증·잔여](gsp-queue-custody.md)·[봉인 증거](../evidence/gsp-queue-custody-2026-10-19.json). 실제 copy slot의 MQI 인자를 고정 x20/x21에서 사적인 ordinal로 결속하고 기존 RPC pending/sequence·remote client 수명을 큐 domain별로 해석한다. MQI 포인터 역참조/주소 출력·새 payload 읽기는0이며 기본 mode bytecode는6개 고정 baseline hash와 같다. 새 closed queue profile을 같은 원래 actor/S1·Raw COMMIT/현재 lease·기존20조각/25batch 전달·유실/철회/keyless 복구에 연결했다. 기존 mode/서명/한도·mandatory ALL/전체 적격성·중앙 회계는 유지한다.
 

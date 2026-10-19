@@ -1,6 +1,12 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
-## v0.767 현재 — 같은 hook·권한에서 실제 MQI 결속, 큐별 오결속 방지
+## v0.768 현재 — 같은 승인 범위에서 인식 receipt의 직접 큐 결속
+
+[현재 구현·검증·잔여](gsp-direct-receipt-queue.md)·[봉인 근거](../evidence/gsp-direct-receipt-queue-2026-10-19.json). 같은5hook·기존 권한에서 고정 프레임/공개 필드16byte와 private ARRAY1개로 인식의 큐를 직접 결속했다. 새로운 observer/설치/권한 승인을 반복하거나 기존 mode를 조용히 바꾸지 않았다. 실제18/12건·원래 S1·기존 전달/복구·실패/경쟁 시험을 같은 증분으로 검증했다. 관련823건 최초821통과/TEST2실패·TEST만 한 줄 보정 후2재통과이며 단일 최종 스냅샷823 all-green으로 과장하지 않는다. 실제 다중 큐·queue lifetime·fullGPU·물리/정산 수용으로 승격하지 않는다.
+
+다음 필수는 실제 queue 생성/파괴/reset·재사용·비동기/공유/위임/지연·원래 source/S1/current와 exact580 완전 지원·독립 allocation/end/fence/FD-VMA, 이어 같은 사용자GPU/LWS·기존 중앙 비영 정산/지원 다중노드 → 동일 설치P2 → 고정P3/RC·최종 안정 소스 전수다. 선택 기능·새 회계기·새source 우회·ALL 삭제/partial 합집합 없이 첫 배포판의 종료 범위를 유지한다.
+
+## v0.767 이력 — 같은 hook·권한에서 실제 MQI 결속, 큐별 오결속 방지
 
 [MQI 결속 계약](gsp-queue-custody.md)·[실제/로컬 봉인 검증](../evidence/gsp-queue-custody-2026-10-19.json). 실제 copy slot의 MQI 인자를 고정 x20/x21에서 사적인 ordinal로 결속하고 기존 RPC pending/sequence·remote client 수명을 큐 domain별로 해석한다. MQI 포인터 역참조/주소 출력·새 payload 읽기는0이며 기본 mode bytecode는6개 고정 baseline hash와 같다. 새 closed queue profile을 같은 원래 actor/S1·Raw COMMIT/현재 lease·기존20조각/25batch 전달·유실/철회/keyless 복구에 연결했다. 기존 mode/서명/한도·mandatory ALL/전체 적격성·중앙 회계는 유지한다.
 

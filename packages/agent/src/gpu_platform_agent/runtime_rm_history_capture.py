@@ -11,11 +11,13 @@ from uuid import uuid4
 from gpu_platform_evidence import runtime_gsp_diagnostic as contract
 
 from gpu_platform_agent import gsp_queue_custody as queues
+from gpu_platform_agent import gsp_receipt_queue as receipt_queue
 from gpu_platform_agent import gsp_reply_recognition as recognition
 from gpu_platform_agent import rm_dispatch_lineage as lineage
 from gpu_platform_agent import rm_gsp_call_decode as joint
 from gpu_platform_agent import rm_gsp_rpc_lifetimes as rpc_lifetimes
 from gpu_platform_agent.gsp_queue_trace import _QueueTrace
+from gpu_platform_agent.gsp_receipt_queue_trace import _ReceiptQueueTrace
 from gpu_platform_agent.gsp_reply_recognition_trace import _RecognitionTrace
 from gpu_platform_agent.rm_dispatch_history import _HistoryTrace
 from gpu_platform_agent.rm_gsp_call_trace import _JointTrace
@@ -29,11 +31,13 @@ PROFILE = "runtime-original-rm-dispatch-history/v1"
 JOINT_PROFILE = "runtime-original-rm-gsp-call-copies/v1"
 RECOGNITION_PROFILE = "runtime-original-rm-gsp-recognized-copies/v1"
 QUEUE_PROFILE = "runtime-original-rm-gsp-queue-custody/v1"
+RECEIPT_QUEUE_PROFILE = "runtime-original-rm-gsp-receipt-queue/v1"
 PROFILES = {
     PROFILE: contract.HISTORY_MODE,
     JOINT_PROFILE: contract.JOINT_MODE,
     RECOGNITION_PROFILE: contract.RECOGNITION_MODE,
     QUEUE_PROFILE: contract.QUEUE_MODE,
+    RECEIPT_QUEUE_PROFILE: contract.RECEIPT_QUEUE_MODE,
 }
 
 
@@ -65,6 +69,8 @@ class OriginalRMHistoryCapture(OriginalGSPOriginCapture):
         return self.recorder.dispatch_scope(mode=self.MODE)
 
     def _trace_factory(self):
+        if self.MODE == contract.RECEIPT_QUEUE_MODE:
+            return _ReceiptQueueTrace
         if self.MODE == contract.QUEUE_MODE:
             return _QueueTrace
         if self.MODE == contract.RECOGNITION_MODE:
@@ -143,8 +149,9 @@ class OriginalRMHistoryCapture(OriginalGSPOriginCapture):
                     frames=tuple(bytes.fromhex(frame) for frame in value["frames"]),
                     status=value["status"],
                 )
-                if self.MODE == contract.QUEUE_MODE:
-                    result = queues.decode(projection, self.scope, current=self._dispatch_scope)
+                if self.MODE in {contract.QUEUE_MODE, contract.RECEIPT_QUEUE_MODE}:
+                    decoder = receipt_queue if self.MODE == contract.RECEIPT_QUEUE_MODE else queues
+                    result = decoder.decode(projection, self.scope, current=self._dispatch_scope)
                     self.last_queues = result
                     self.last_recognition = result.recognition
                     self.last_diagnostic = result.recognition.native

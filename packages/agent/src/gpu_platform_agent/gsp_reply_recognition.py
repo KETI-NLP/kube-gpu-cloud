@@ -5,6 +5,8 @@ direct synchronous poll caller is classified. History catch-up is NOT proof
 that all previous/async RPCs completed. Read four fixed compiler-frame words,
 never private history/queue structures, params or user memory. Parent addresses
 are compared privately and discarded. Reuse original active native invocation.
+Explicit receipt-queue mode additionally reads saved pRpc and its ONE public
+MQI pointer field; never dereferences MQI or exports either address.
 """
 
 import struct
@@ -28,12 +30,18 @@ TIMESTAMP_RETURN = 24
 PARENT_UNCLASSIFIED, NATIVE_UNMATCHED = 1, 2
 
 
-def instructions(master_fd, native_fd, active_fd, state_fd, records_fd, scope, targets):
+def instructions(
+    master_fd, native_fd, active_fd, state_fd, records_fd, scope, targets, *, queue_maps=None
+):
     check(type(scope) is windows.Scope)
     fds = (master_fd, native_fd, active_fd, state_fd, records_fd)
     check(len(set(fds)) == 5 and all(type(fd) is int and 0 <= fd < 2**31 for fd in fds))
     check(type(targets) is tuple and len(targets) == len(set(targets)) == 3)
     check(all(type(p) is int and 2**32 <= p < 2**64 - 1000 and p % 4 == 0 for p in targets))
+    if queue_maps is not None:
+        check(type(queue_maps) is tuple and len(queue_maps) == 2)
+        check(all(type(fd) is int and 0 <= fd < 2**31 for fd in queue_maps))
+        check(len(set((*fds, *queue_maps))) == 7)
     p = _CopyProgram()
     e, b = p.emit, p.branch
     e(0xBF, dst=6, src=1)
@@ -136,6 +144,40 @@ def instructions(master_fd, native_fd, active_fd, state_fd, records_fd, scope, t
     e(0x61, dst=1, src=6, off=24 * 8)  # preserved expectedSequence
     e(0x63, dst=9, src=1, off=44)
     e(0x62, dst=9, off=48, imm=1)
+    if queue_maps is not None:
+        # Exact public R580 compiler ABI: live x22 is 40 here, NOT pRpc.
+        # The helper saved poll's original x22 at FP+40. Read only that
+        # pointer and OBJRPC.pMessageQueueInfo at +1296. MQI is an opaque
+        # private lookup key; never dereference/export it or allocate an ID.
+        p.read(-48, 8, 8, 40)
+        e(0x79, dst=8, src=10, off=-48)
+        p.constant(1, 2**32)
+        b(0xAD, "error", dst=8, src=1)
+        e(0xBF, dst=1, src=8)
+        e(0x57, dst=1, imm=7)
+        b(0x55, "error", dst=1, imm=0)
+        p.read(-48, 8, 8, 1296)
+        e(0x79, dst=1, src=10, off=-48)
+        p.constant(2, 2**32)
+        b(0xAD, "error", dst=1, src=2)
+        e(0x57, dst=1, imm=7)
+        b(0x55, "error", dst=1, imm=0)
+        lookup(queue_maps[0], -48)
+        b(0x15, "error", dst=0, imm=0)
+        e(0x79, dst=1, src=0)
+        b(0x15, "error", dst=1, imm=0)
+        b(0x25, "error", dst=1, imm=LIMIT)
+        e(0x7B, dst=10, src=1, off=-56)
+        e(0x79, dst=1, src=9)
+        e(0x07, dst=1, imm=-1)
+        e(0x63, dst=10, src=1, off=-60)
+        lookup(queue_maps[1], -60)
+        b(0x15, "error", dst=0, imm=0)
+        e(0xBF, dst=8, src=0)
+        e(0xB7, imm=0)
+        e(0x79, dst=1, src=10, off=-56)
+        e(0xDB, dst=8, src=1, imm=0xF1)
+        b(0x55, "error", dst=0, imm=0)
     b(0x05, "parent-ready")
     p.label("other-parent")
     e(0x61, dst=1, src=9, off=52)
@@ -198,6 +240,7 @@ class Receipt:
     rpc_sequence: int
     poll_parent: bool
     flags: int
+    queue: tuple[str, int] | None = None
 
 
 @dataclass(frozen=True, repr=False)
@@ -217,7 +260,7 @@ class Recognition:
     accounting_eligible: bool = field(default=False, init=False)
 
 
-def decode(projection, scope, *, current, queue_bindings=None):
+def decode(projection, scope, *, current, queue_bindings=None, receipt_bindings=None):
     def require(value):
         if not value:
             raise DiagnosticError("gsp-recognition-gap")
@@ -240,6 +283,22 @@ def decode(projection, scope, *, current, queue_bindings=None):
     require(extra[:32] == extra[32:64])
     reserved, published, unmatched, padding = struct.unpack_from("<4Q", extra)
     require(reserved == published <= LIMIT and unmatched <= published and padding == 0)
+    if receipt_bindings is not None:
+        require(type(receipt_bindings) is dict and queue_bindings is not None)
+        require(set(receipt_bindings) == {(scope.capture_epoch, i + 1) for i in range(reserved)})
+        require(
+            all(
+                q is None
+                or (
+                    type(q) is tuple
+                    and len(q) == 2
+                    and q[0] == scope.capture_epoch
+                    and type(q[1]) is int
+                    and 0 < q[1] <= LIMIT
+                )
+                for q in receipt_bindings.values()
+            )
+        )
     # First three frames are EXACT existing joint projection; same clock is
     # only read by the extra hook. No synthesized old header or event IDs.
     native = joint.decode(
@@ -266,8 +325,13 @@ def decode(projection, scope, *, current, queue_bindings=None):
             require(original.worker == worker and original.begin <= before <= after < original.end)
             invocation = original.token
         token = "recognition", (scope.capture_epoch, seq)
+        queue = (
+            receipt_bindings[(scope.capture_epoch, seq)] if receipt_bindings is not None else None
+        )
+        if receipt_bindings is not None:
+            require(bool(parent) == (queue is not None))
         receipt = Receipt(
-            token, invocation, worker, before, after, function, rpc, bool(parent), flags
+            token, invocation, worker, before, after, function, rpc, bool(parent), flags, queue
         )
         receipts.append(receipt)
         candidates = [
@@ -278,6 +342,7 @@ def decode(projection, scope, *, current, queue_bindings=None):
             and p.rpc_sequence == rpc
             and p.worker == worker
             and p.end <= before
+            and (receipt_bindings is None or p.queue == queue)
         ]
         if flags or len(candidates) != 1 or candidates[0].reply in used:
             unresolved.append(token)
