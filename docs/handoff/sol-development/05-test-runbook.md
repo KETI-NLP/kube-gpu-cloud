@@ -1,6 +1,22 @@
 # 05 — 개발·시험·빌드·증거 기록 실행 안내
 
-## v0.782 현재 — 실제 Spark 파일 callback·고정 source 관련1953통과
+## v0.783 현재 — 실제 Spark task 기동·고정 source 관련2013통과
+
+[계약·환경·비용·다음](../../design/original-kernel-task-generations.md)·[봉인 결과](../../evidence/original-kernel-task-generations-2026-10-20.json). 고정 source1889 **관련59파일2013수집/실행/통과·신규60 포함·실패/오류/skip0·경고27**이다.252×5+251×3의 terminal/JUnit/동일 ID/전후SHA·정적6exit0·offline wheel334/79/343source의3build/2import exit0·CPU wire/기본40/buffer6/native window4프로그램 byte 동일을 확인했다. 실제 Raw4frame/54512byte·14조각/19batch의 LOCAL TEST 재생2회는 동일했고 원래 live source 인증과 구분한다. **전체789파일24140은 수집만·최신 전수 실행0**이다.
+
+사적 root `/tmp/gp783-task-birth.KAEkv3RJ`의 `run-fixed.py static-fixed`, `fixed-0`..`fixed-7`은 종료한 불변 출력이다. 같은 목적지에 재실행/덮어쓰지 않는다. 기존 offline Go cache·없는 kubeconfig·새 짧은 `/tmp` PostgreSQL만 사용했다. 실제 호스트 소유권에서 custody 시험을 실행했고 sandbox owner 매핑을 이유로 검사를 완화하지 않았다. 선택 집합은 그대로 첫 짧은 node ID를 끝으로 회전해 PG 종료 환경의 과대 parameter를 피했다.
+
+초기 관련2013의2001통과/12실패는 TEST map 보조 필드와 기존 GSP map의 이름/행 모양 충돌이었다. 모든 handle 종료 뒤 두 TEST 파일만 수정하고 동일2013 전부를 다시 통과시켰다. 생산30body/wheel byte는 동일하며 준비/확인75·옛 통과는 가산0이다. 앞선 실제 wrapper의 child scope 오기와13/14 기대 실패도 정리/원문과 함께 보존한다. 실행 중 source 변경·시험 중단/재시작0이다. 최초 `run.py static-final`/`final-0`..`final-7`의 실패와 `trial-task-fixture-fixed.xml` 확인75를 따로 보존한다. 초기 CPU24통과/2실패·S1 hook ID 충돌18실패/보정18통과·타입6오류와 private runner 경로 오기도 최종 통과에 더하지 않는다.
+
+같은 승인 Spark의 읽기22+actual22명령exit0·최신30body·**자기 자식의 초기 task 기동1 → 같은 task/start ns → 원래 native14호출**을 확인했다. 첫 opaque FD 등록201/4도 보존·import slot12/참조5·3link/miss0·5program load·current44+32·관측FD20(별도pipe2/native2)·자기Root2 단회 Free·정확한 자식 회수/부모·자식FD복원·정리 오류0이다. native profile에 임시wake hook1개를 더한 총3hook·9map/value67464byte(kernel overhead 제외)이며 새 capability/상주 observer·지속 host/노드/RBAC/OS/driver/서비스/설치/제품DB 변경0·22prefix 보존이다.
+
+`actual`과 `actual-fixed`는 실패한 private wrapper 원문이며 `actual-final`이 최종22명령exit0다. 원래 부모의 정리/자식 회수 증거를 보존했다. 현재 읽기22·공개 BTF 정확한 field type/offset·프로그램 설치 전 검사·같은 native seal/역순 cleanup을 유지한다. 실제 Raw의 `replay1.json`/`replay2.json`은 LOCAL TEST scope/서명이며 live 제품 source/S1 인증 또는 OCI 사용자 실행으로 승격하지 않는다. offline build/import·audit도 이미 봉인한 목적지에는 재실행하지 않는다.
+
+사적 root `/tmp/gp783-task-birth.KAEkv3RJ`의 원문347·audit8bf72d09/result84fb932c·옛 Raw189/SQL62/lock/원본11/동결45 불변·자기 시험/PG/helper 잔여0·DB35 I/O0이다. Unknown180/source196/oldGap/Credit/slot 보존·검토/커밋/main clean은 같은 root의 review/postcommit 기록을 따른다. 각 hash 전체와 실패 준비 내역은 위 JSON에 있다. head/ACK·관측 부재/404/종료·quiet·이 실제 task 연결만으로 physical/fence·Unknown 해제를 증명하지 않는다.
+
+**다음 개발·시험 P1-O3/R2-A:** 새 task 생성 map/native slot을 기존 file/typed 원래 세대와 같은 수집 창에 통합하고 원래 GPUProcess/GPUDriverProcess 보유 신원·권한/current·source/S1에 결속한다. dup/fork/shared table·SCM queue/위임·VMA의 누락/경쟁/재시작·완전 지원 inventory/독립 allocation/end/fence·pool/firmware 지연 완료·원래 live source 실제 수용이 잔여다. 이어 같은 사용자GPU/LWS의 기존 중앙 **비영 정산/지원 다중노드 → 동일 설치P2 → 고정P3/RC·안정 source 최종 전수**다. 같은 승인/ALL3/OS 반복·진단 승격·Unknown 소급·새 source/project 우회·선택 기능 확장0·**첫 배포판 미완료**다.
+
+## v0.782 이력 — 실제 Spark 파일 callback·고정 source 관련1953통과
 
 `/tmp/gp782-file-description.CfxSep3M`의 `run.py static-final`, `final-0`..`final-7`, `actual-run.py`, `replay.py`, `wheel-final-check.py`, `audit.py`는 종료한 불변 출력이다. 같은 목적지에 재실행/덮어쓰지 않는다. 관련 시험은 없는 kubeconfig·기존 offline Go cache·새 짧은 `/tmp` PostgreSQL만 사용했다. 실제 probe는 원래 helper/UID/부팅/권한을 재검사한 별도 단계이며 원문은 사적 경로에 보존했다.
 

@@ -34,6 +34,7 @@ IMPORT_INVOCATION_MODE = "rm-native-import-generations"
 NATIVE_GRAPH_MODE = "rm-native-resource-chains"
 BUFFER_CUSTODY_MODE = "rm-native-buffer-custody"
 FILE_CUSTODY_MODE = "rm-native-file-custody"
+TASK_GENERATIONS_MODE = "rm-native-task-generations"
 CHUNK_MODES = frozenset(
     {
         HISTORY_MODE,
@@ -48,6 +49,7 @@ CHUNK_MODES = frozenset(
         NATIVE_GRAPH_MODE,
         BUFFER_CUSTODY_MODE,
         FILE_CUSTODY_MODE,
+        TASK_GENERATIONS_MODE,
     }
 )
 FALSE = "accounting_eligible release_verified execution_enabled physical_authority original_source_authenticated generation_established all_target_GPU_resources_proven"
@@ -60,6 +62,8 @@ def record_id(binding, kind, value):
 
 def frame_sizes(mode):
     require(type(mode) is str and (mode in MODES or mode in CHUNK_MODES))
+    if mode == TASK_GENERATIONS_MODE:
+        return (*frame_sizes(ALLOCATION_INVENTORY_MODE), 5248)
     if mode == FILE_CUSTODY_MODE:
         return (*frame_sizes(BUFFER_CUSTODY_MODE), 128, 4100)
     if mode == BUFFER_CUSTODY_MODE:
@@ -111,6 +115,8 @@ def links(rows, prior=None, *, mode=None):
             kinds += ["buffer-file-release:destroy-return", "buffer-file-release:destroy-entry"]
     if mode == ALLOCATION_INVENTORY_MODE:
         kinds = ["call-exit", "call-entry"]
+    if mode == TASK_GENERATIONS_MODE:
+        kinds = ["call-exit", "call-entry", "task-birth"]
     if mode == IMPORT_INVOCATION_MODE:
         kinds = [
             "call-exit",

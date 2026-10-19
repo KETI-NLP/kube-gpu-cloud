@@ -16,8 +16,11 @@ from gpu_platform_agent.runtime_rm_resource_graph import _Export
 from gpu_platform_agent.runtime_rm_root_lifecycle_probe import _compiled_profile
 
 
-def _layout(raw, *, file_identity=False):
+def _layout(raw, *, file_identity=False, task_identity=False):
     """Bounded public BTF declaration, not object/private-memory introspection."""
+    check(
+        type(file_identity) is type(task_identity) is bool and not (file_identity and task_identity)
+    )
     check(type(raw) is bytes and 24 <= len(raw) <= 64 * 1024**2)
     magic, version, flags, header, offset, size, strings, string_size = struct.unpack_from(
         "<HBBIIIII", raw
@@ -36,6 +39,7 @@ def _layout(raw, *, file_identity=False):
     position, end, found, count = header, header + size, [], 0
     types = {}
     file_type = None
+    task_types: list[tuple[int, int]] = []
     # Fixed Linux BTF kinds; no unknown-kind skip or type-layout guess.
     units = {
         1: 4,
@@ -65,8 +69,28 @@ def _layout(raw, *, file_identity=False):
         check(kind in units)
         extra = units[kind] * (length if kind in {4, 5, 6, 13, 15, 19} else 1)
         check(position + 12 + extra <= end)
-        if file_identity:
+        if file_identity or task_identity:
             types[count + 1] = (kind, amount, name(label))
+        if task_identity and kind == 4 and name(label) == b"task_struct":
+            check(info >> 31 == 1 and amount == 8704)
+            members = [
+                struct.unpack_from("<III", raw, position + 12 + i * 12) for i in range(length)
+            ]
+            selected = [
+                (name(n), typ, bits)
+                for n, typ, bits in members
+                if name(n) in {b"pid", b"tgid", b"start_boottime"}
+            ]
+            check(
+                [(n, bits) for n, _, bits in selected]
+                == [(b"pid", 15232), (b"tgid", 15264), (b"start_boottime", 18048)]
+            )
+            task_types.extend((typ, 8 if n == b"start_boottime" else 4) for n, typ, _ in selected)
+            found.append((8704, 1904, 2256))
+        if task_identity:
+            position += 12 + extra
+            count += 1
+            continue
         if kind == 4 and name(label) == (b"dma_buf" if file_identity else b"dma_buf_export_info"):
             if file_identity:
                 check(info >> 31 == 0 and amount == 232 and length == 16)
@@ -127,10 +151,19 @@ def _layout(raw, *, file_identity=False):
         check(file_type in types and types[file_type][0] == 2)
         target = types[file_type][1]
         check(target in types and types[target] == (4, 184, b"file"))
+    if task_identity:
+        check(len(task_types) == 3)
+        for typ, width in task_types:
+            seen: set[int] = set()
+            while typ in types and types[typ][0] in {8, 9, 10, 11}:
+                check(typ not in seen and len(seen) < 16)
+                seen.add(typ)
+                typ = types[typ][1]
+            check(typ in types and types[typ][:2] == (1, width))
     return found[0]
 
 
-def _public_layout(current, *, file_identity=False):
+def _public_layout(current, *, file_identity=False, task_identity=False):
     check(current() is None)
     fd = os.open("/sys/kernel/btf/vmlinux", os.O_RDONLY | os.O_CLOEXEC | os.O_NOFOLLOW)
     try:
@@ -147,7 +180,7 @@ def _public_layout(current, *, file_identity=False):
             (before.st_dev, before.st_ino, before.st_mode)
             == (after.st_dev, after.st_ino, after.st_mode)
         )
-        value = _layout(bytes(data), file_identity=file_identity)
+        value = _layout(bytes(data), file_identity=file_identity, task_identity=task_identity)
     finally:
         os.close(fd)
     check(current() is None)

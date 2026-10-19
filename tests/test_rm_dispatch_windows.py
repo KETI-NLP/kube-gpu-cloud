@@ -99,6 +99,11 @@ class VM(Memory):
                 base <= address <= base + width * count - size
                 for base, width, count in self.extra_arrays.values()
             )
+            or any(
+                base <= address <= base + width - size
+                for table, width in getattr(self, "task_hashes", {}).values()
+                for base in table.values()
+            )
             or context
             and self.CONTEXT <= address <= self.CONTEXT + 272 - size
         )
@@ -108,7 +113,7 @@ class VM(Memory):
         regs[1], regs[10] = self.CONTEXT, self.STACK
         while pc < len(code) // 8:
             steps += 1
-            assert steps < 512
+            assert steps < (1024 if hasattr(self, "task_hashes") else 512)
             op, bits, off, imm = struct.unpack_from("=BBhi", code, pc * 8)
             pc += 1
             dst, src = bits & 15, bits >> 4
@@ -133,15 +138,16 @@ class VM(Memory):
                 size = 4 if op in (0x62, 0x63) else 8
                 assert self.allowed(regs[dst] + off, size)
                 self.put(regs[dst] + off, regs[src] if op in (0x63, 0x7B) else imm, size)
-            elif op == 0xDB:
+            elif op in {0xDB, 0xC3}:
                 addr = regs[dst] + off
-                assert self.allowed(addr, 8)
+                width = 4 if op == 0xC3 else 8
+                assert self.allowed(addr, width)
                 if self.before_atomic:
                     self.before_atomic(self, addr, imm)
-                previous = self.get(addr)
+                previous = self.get(addr, width)
                 if imm == 0xF1:
                     if previous == regs[0]:
-                        self.put(addr, regs[src])
+                        self.put(addr, regs[src], width)
                     regs[0] = previous
                 elif imm == 1:
                     self.put(addr, previous + regs[src])
@@ -183,10 +189,32 @@ class VM(Memory):
                         index = self.get(regs[2], 4)
                         assert index < count
                         value = base + index * width
+                    elif regs[1] in getattr(self, "task_hashes", {}):
+                        value = self.task_hashes[regs[1]][0].get(self.get(regs[2]), 0)
                     else:
                         assert regs[1] == 19
                         value = self.hash.get(self.get(regs[2]), 0)
                 elif imm == 2:
+                    if regs[1] in getattr(self, "task_hashes", {}):
+                        assert regs[4] == 1
+                        table, width = self.task_hashes[regs[1]]
+                        key = self.get(regs[2])
+                        value = (
+                            -12
+                            if self.insert_failure
+                            else -17
+                            if key in table
+                            else -7
+                            if len(table) >= w.LIMIT
+                            else 0
+                        )
+                        if value == 0:
+                            self.storage["next_active"] += 1
+                            base = self.ACTIVE + 0x100000 + self.storage["next_active"] * 64
+                            self.write(base, self.read(regs[3], width))
+                            table[key] = base
+                        regs[0], regs[1:6] = value & mask, [0] * 5
+                        continue
                     assert regs[1] == 19 and regs[4] == 1
                     key = self.get(regs[2])
                     value = (
@@ -214,10 +242,15 @@ class VM(Memory):
                     value = self.group
                 elif imm == 14:
                     value = worker
+                elif imm == 35:
+                    value = self.task_current_pointer
                 else:
                     assert imm == 113
                     addr, size = regs[3], regs[2]
-                    assert (addr - self.pointer, size) in self.extra_reads | {
+                    assert (addr, size) in getattr(self, "task_public_reads", set()) or (
+                        addr - self.pointer,
+                        size,
+                    ) in self.extra_reads | {
                         (s, n) for s, n, _ in old.SPECS[(self.command, self.parameter_bytes)][1]
                     }
                     assert self.STACK + self.read_stack_limit <= regs[1] <= self.STACK - size

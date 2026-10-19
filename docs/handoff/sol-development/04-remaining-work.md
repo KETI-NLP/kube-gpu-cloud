@@ -1,6 +1,20 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
-## v0.782 현재 — P1-O3/R2-A 원래 파일 세대 연결, 사용자/위임·live 수용 잔여
+## v0.783 현재 — P1-O3/R2-A 원래 task 기동 연결, 사용자/file/source 통합 잔여
+
+[원래 task 계약·미완료 경계](../../design/original-kernel-task-generations.md)·[검증 결과](../../evidence/original-kernel-task-generations-2026-10-20.json). 원래 kernel task 초기 기동을 공개 BTF의 실제 task 객체/start_boottime ns와 함께 수집하고 native 진입·반환의 같은 생성 ordinal에 결속했다. 숫자 PID/늦은 snapshot으로 관측 이전 task를 채택하지 않으며 pointer 재사용·부분 발행·누락·포화는 Gap이다. 명시 opt-in profile이며 기존 기본 경로는 그대로다. 기존 actor/S1 Raw COMMIT/current·archive/headACK와 중앙 usage/release·원장·Credit을 재사용한다. **file/typed·원래 OCI 사용자/live source와의 최종 통합 및 physical/정산 권위는 아직 아니다.**
+
+같은 승인 Spark의 읽기22+actual22명령exit0·최신30body·**자기 자식의 초기 task 기동1 → 같은 task/start ns → 원래 native14호출**을 확인했다. 첫 opaque FD 등록201/4도 보존·import slot12/참조5·3link/miss0·5program load·current44+32·관측FD20(별도pipe2/native2)·자기Root2 단회 Free·정확한 자식 회수/부모·자식FD복원·정리 오류0이다. native profile에 임시wake hook1개를 더한 총3hook·9map/value67464byte(kernel overhead 제외)이며 새 capability/상주 observer·지속 host/노드/RBAC/OS/driver/서비스/설치/제품DB 변경0·22prefix 보존이다.
+
+고정 source1889 **관련59파일2013수집/실행/통과·신규60 포함·실패/오류/skip0·경고27**이다.252×5+251×3의 terminal/JUnit/동일 ID/전후SHA·정적6exit0·offline wheel334/79/343source의3build/2import exit0·CPU wire/기본40/buffer6/native window4프로그램 byte 동일을 확인했다. 실제 Raw4frame/54512byte·14조각/19batch의 LOCAL TEST 재생2회는 동일했고 원래 live source 인증과 구분한다. **전체789파일24140은 수집만·최신 전수 실행0**이다.
+
+초기 관련2013의2001통과/12실패는 TEST map 보조 필드와 기존 GSP map의 이름/행 모양 충돌이었다. 모든 handle 종료 뒤 두 TEST 파일만 수정하고 동일2013 전부를 다시 통과시켰다. 생산30body/wheel byte는 동일하며 준비/확인75·옛 통과는 가산0이다. 앞선 실제 wrapper의 child scope 오기와13/14 기대 실패도 정리/원문과 함께 보존한다. 실행 중 source 변경·시험 중단/재시작0이다.
+
+사적 root `/tmp/gp783-task-birth.KAEkv3RJ`의 원문347·audit8bf72d09/result84fb932c·옛 Raw189/SQL62/lock/원본11/동결45 불변·자기 시험/PG/helper 잔여0·DB35 I/O0이다. Unknown180/source196/oldGap/Credit/slot 보존·검토/커밋/main clean은 같은 root의 review/postcommit 기록을 따른다.
+
+**다음 개발·시험 P1-O3/R2-A:** 새 task 생성 map/native slot을 기존 file/typed 원래 세대와 같은 수집 창에 통합하고 원래 GPUProcess/GPUDriverProcess 보유 신원·권한/current·source/S1에 결속한다. dup/fork/shared table·SCM queue/위임·VMA의 누락/경쟁/재시작·완전 지원 inventory/독립 allocation/end/fence·pool/firmware 지연 완료·원래 live source 실제 수용이 잔여다. 이어 같은 사용자GPU/LWS의 기존 중앙 **비영 정산/지원 다중노드 → 동일 설치P2 → 고정P3/RC·안정 source 최종 전수**다. 같은 승인/ALL3/OS 반복·진단 승격·Unknown 소급·새 source/project 우회·선택 기능 확장0·**첫 배포판 미완료**다.
+
+## v0.782 이력 — P1-O3/R2-A 원래 파일 세대 연결, 사용자/위임·live 수용 잔여
 
 [계약·실제/로컬 한계·다음](../../design/original-file-description-custody.md)·[봉인 증거](../../evidence/original-file-description-custody-2026-10-20.json). 원래 공개 DMA-BUF file 객체를 buffer/native/typed import 세대에 직접 결속했다. 숫자 FD/inode join 없이 공개 BTF file pointer만 검증하고 file release와 NVIDIA buffer release를 구분한다. 동일 pointer 재사용은 이전 같은 세대의 두 callback 반환 뒤에만 허용하며 부분 발행·교체·누락·seal 경쟁은 Gap이다. 기존 actor/S1 Raw COMMIT/current·archive/headACK·중앙 usage/release·원장·Credit을 재사용한다.
 

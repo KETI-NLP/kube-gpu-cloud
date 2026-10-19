@@ -31,7 +31,9 @@ def initial_state(scope):
     return completion.initial_state(scope)
 
 
-def instructions(state_fd, records_fd, active_fd, scope, kind, *, allocation_fd=None):
+def instructions(
+    state_fd, records_fd, active_fd, scope, kind, *, allocation_fd=None, task_binding=None
+):
     check(type(scope) is Scope and type(kind) is str and kind in OFFSETS)
     check(all(type(fd) is int and 0 <= fd < 2**31 for fd in (state_fd, records_fd, active_fd)))
     check(len({state_fd, records_fd, active_fd}) == 3)
@@ -58,6 +60,15 @@ def instructions(state_fd, records_fd, active_fd, scope, kind, *, allocation_fd=
         b(0x5D, "exit", dst=0, src=1)
 
     current()
+    if task_binding is not None:
+        from gpu_platform_agent.rm_task_generations_program import current_task
+
+        check(type(task_binding) is tuple and len(task_binding) == 3)
+        owned = (state_fd, records_fd, active_fd, allocation_fd, *task_binding)
+        check(
+            all(type(f) is int and 0 <= f < 2**31 for f in owned) and len(set(owned)) == len(owned)
+        )
+        current_task(p, task_binding)
     e(0xB7, dst=1, imm=1)
     e(0xDB, dst=7, src=1, off=32)
     e(0x7A, dst=10, off=-136, imm=1)
@@ -151,6 +162,10 @@ def instructions(state_fd, records_fd, active_fd, scope, kind, *, allocation_fd=
         from gpu_platform_agent.rm_allocation_descriptor_program import capture
 
         capture(p, allocation_fd, entry)
+    if task_binding is not None:
+        from gpu_platform_agent.rm_task_generations_program import native_slot
+
+        native_slot(p, task_binding, entry)
     current()  # do not publish scalars after original scope/arm changed
     at = 48 if entry else 80
     for index in range(0, 32, 8):
@@ -212,7 +227,7 @@ def instructions(state_fd, records_fd, active_fd, scope, kind, *, allocation_fd=
     e(0x95)
     for index, name, op, dst, src, imm in p.branches:
         p.code[index] = struct.pack("=BBhi", op, dst | src << 4, p.labels[name] - index - 1, imm)
-    check(len(p.code) < 512)
+    check(len(p.code) < (1024 if task_binding is not None else 512))
     return b"".join(p.code)
 
 
