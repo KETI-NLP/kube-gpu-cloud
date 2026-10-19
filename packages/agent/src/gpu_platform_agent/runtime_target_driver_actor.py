@@ -15,6 +15,7 @@ from pathlib import Path
 from typing import TYPE_CHECKING
 
 from gpu_platform_agent.gsp_actor_port import FAILED, OPERATIONS, _ActorOrigin, _OriginPort
+from gpu_platform_agent.rm_history_actor_port import HISTORY_OPERATIONS, _ActorHistory, _HistoryPort
 from gpu_platform_agent.runtime_rm_cleanup_probe import _context, check
 from gpu_platform_agent.runtime_rm_root_lifecycle_probe import _compiled_profile, _loaded_profile
 from gpu_platform_agent.runtime_target_driver_trace import TargetTrace
@@ -85,6 +86,7 @@ class OriginalTargetTraceActor:
         self.attempted = self.failed = self.cleanup_failed = False
         self.traces, self.ports, self.closed = [], [], set()
         self.origin = self.origin_pin = _ActorOrigin(self)
+        self.history = self.history_pin = _ActorHistory(self)
 
     def indices(self):
         if self.profile == EXPORTED_PROFILE:
@@ -101,6 +103,7 @@ class OriginalTargetTraceActor:
         check(self.thread is self.thread_pin)
         check(self.transport_pin[0] is self.lock and self.transport_pin[1] is self.mailbox)
         check(self.origin is self.origin_pin)
+        check(self.history is self.history_pin)
 
     def start(self):
         self._local()
@@ -190,7 +193,7 @@ class OriginalTargetTraceActor:
                 request = self.mailbox.get()
                 operation, index, done, response, gates, cancelled = request
                 self._local()
-                if operation == "gsp-origin":
+                if operation in {"gsp-origin", "rm-history"}:
                     selected, payload = index
 
                     def authorize_origin(gates=gates, cancelled=cancelled):
@@ -204,7 +207,8 @@ class OriginalTargetTraceActor:
                         check(not cancelled.is_set() and answer == [True])
                         current()
 
-                    response.append(self.origin.dispatch(selected, payload, authorize_origin))
+                    collector = self.origin if operation == "gsp-origin" else self.history
+                    response.append(collector.dispatch(selected, payload, authorize_origin))
                     done.set()
                     request = None
                     continue
@@ -264,6 +268,8 @@ class OriginalTargetTraceActor:
         finally:
             if self.origin_pin.attempted and self.origin_pin.close() is not True:
                 self.cleanup_failed = True
+            if self.history_pin.attempted and self.history_pin.close() is not True:
+                self.cleanup_failed = True
             for index, trace in reversed(list(enumerate(self.traces))):
                 try:
                     trace.close()
@@ -303,6 +309,16 @@ class OriginalTargetTraceActor:
         check(result is not FAILED)
         return result
 
+    def history_call(self, port, operation, payload=None, *, before_io=None):
+        self._local()
+        check(type(port) is _HistoryPort and port is self.history.port)
+        check(type(operation) is str and operation in HISTORY_OPERATIONS)
+        check(operation in {"links", "close"} or callable(before_io))
+        check(operation not in {"links", "close"} or payload is None)
+        result = self._exchange("rm-history", (operation, (port, payload)), before_io)
+        check(result is not FAILED)
+        return result
+
     def _exchange(self, operation, index, before_io=None):
         self._local()
         with self.lock:
@@ -314,15 +330,16 @@ class OriginalTargetTraceActor:
                 self.thread.join()
                 self._local()
                 check(self.finished.is_set())
-                if operation == "gsp-origin":
+                if operation in {"gsp-origin", "rm-history"}:
                     selected, (port, payload) = index
+                    collector = self.origin if operation == "gsp-origin" else self.history
                     check(
-                        port is self.origin.port
+                        port is collector.port
                         and selected in {"links", "close"}
                         and payload is None
-                        and self.origin.close_result is not None
+                        and collector.close_result is not None
                     )
-                    result = self.origin.close_result if selected == "close" else self.origin.final
+                    result = collector.close_result if selected == "close" else collector.final
                     check(result is not None)
                     return result
                 check(operation == "close" and not self.cleanup_failed)

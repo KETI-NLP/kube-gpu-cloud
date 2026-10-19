@@ -1,6 +1,12 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
-## v0.759 현재 — 기존 S1/전달/복구 재사용·큰 원문의 크기 경계 해소
+## v0.760 현재 — 같은 actor/S1·공통 정리 재사용, 적격성 gate는 유지
+
+[원래 history actor 연결](original-rm-history-actor.md). 새 worker/source/회계기를 만들지 않고 기존 actor/mailbox·원래 호출자의 권한 rendezvous·원래 S1의 CAS/원문/정리·기존 relay를 사용한다. 기본 설정은 새 hook0, 명시적 opt-in만 Create 전에 arm하며 Read intent 뒤 seal/sample·Raw commit 뒤 decode한다. 미commit Ready의 link를 종료 기록으로 만들지 않는 공통 정리 보정은 실제 신뢰 경계를 줄이지 않고 불필요한 정리 실패를 해소한다.
+
+최종 고정 소스 관련507건이 실제 수집/실행/통과했고 전체22801건은 수집만이다. [봉인 증거](../evidence/original-rm-history-actor-2026-10-19.json)는 정적7+관련2명령exit0·raw81·offline agent wheel297source byte/import2명령exit0와 초기/중간 결과 가산0을 구분한다. 로컬 구현/TEST sensor를 실제 source/전체GPU·physical/정산 권위로 승격하지 않는다. 다음 P1-O3/R2의 실제 original S1·GSP/queue causal 결속·완전 범위/독립 end/fence를 먼저 닫고, 같은 사용자GPU/LWS·기존 중앙 **비영** 정산/다중노드→동일 설치P2→고정P3/RC·최종 안정 소스 전수로 종료한다. 동일 승인/완료 OS 반복·ALL 삭제/부분fallback·Unknown/oldGap 소급·선택기능0이다.
+
+## v0.759 이력 — 기존 S1/전달/복구 재사용·큰 원문의 크기 경계 해소
 
 [S1 원문과 분할 전달](rm-history-s1-chunks.md)·[봉인 증거](../evidence/rm-history-s1-chunks-2026-10-19.json). 같은 original S1에서 source/attempt/cgroup labels를 유도하고 큰 Raw를 온전히 먼저 commit한다. 기존32768byte envelope를 키우지 않고8KiB조각→전체 원래 서명 검증으로 같은 outbox/API/archive/headACK·원래 key 없는 recovery를 재사용했다. 새 table/journal/회계기·임의 source 회전·Unknown/oldGap 변경0이다. partial ACK는 transport이며 key/history/physical authority를 올리지 않는다.
 

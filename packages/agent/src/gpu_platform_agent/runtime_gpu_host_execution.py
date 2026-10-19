@@ -404,6 +404,7 @@ def inputs(value):
             + (" driver release_sources" if releases else "")
             + (" target_driver_observation" if "target_driver_observation" in value else "")
             + (" gsp_origin_observation" if "gsp_origin_observation" in value else "")
+            + (" rm_history_observation" if "rm_history_observation" in value else "")
             + (" gsp_observer" if "gsp_observer" in value else ""),
             # Driver and source identities are trusted startup inputs, never RPC facts.
         )

@@ -51,6 +51,7 @@ class OriginalTargetDriverLifecycle:
         self.actor = None
         self.gsp_origin = self.gsp_origin_pin = None
         self.gsp_relay = self.gsp_relay_pin = None
+        self.rm_history = self.rm_history_pin = None
         self.trace_pin_port = self.trace_pin_port_pin = trace_pin_port
         self.retained_pins = None
         check(type(threaded) is bool)
@@ -384,6 +385,7 @@ class OriginalTargetDriverLifecycle:
         check(self.trace_pin_port is self.trace_pin_port_pin)
         check(self.gsp_origin is self.gsp_origin_pin)
         check(self.gsp_relay is self.gsp_relay_pin)
+        check(self.rm_history is self.rm_history_pin)
         if hasattr(self, "actor_pin"):
             check(self.actor is self.actor_pin)
         if hasattr(self, "capture_pin"):
@@ -688,12 +690,31 @@ class OriginalTargetDriverLifecycle:
         check(self.gsp_relay.recorder is self.gsp_origin.recorder)
         return self.gsp_relay.flush() if flush else self.gsp_relay.copy()
 
+    def retain_rm_history(self, *, expected_head):
+        """Same original actor, consuming Read/seal; not periodic state or a grant."""
+        from gpu_platform_agent.runtime_rm_history_capture import OriginalRMHistoryCapture
+
+        check(os.getpid() == self.pid and self.rm_history is self.rm_history_pin)
+        check(type(self.rm_history) is OriginalRMHistoryCapture)
+        assert self.rm_history is not None
+        check(self.rm_history.recorder.capture is self)
+        result = self.rm_history.retain(expected_head=expected_head)
+        if self.gsp_relay is not None:
+            self.relay_gsp_origin()  # SAME S1/outbox includes both diagnostic modes.
+        return result
+
     def close(self):
         check(os.getpid() == self.pid)
         check(self.threaded is self.threaded_pin)
         check(self.threaded or threading.get_native_id() == self.pid)
         self.closed = True
         failed = False
+        if self.rm_history is not None:
+            try:
+                check(self.rm_history is self.rm_history_pin)
+                self.rm_history._dispose()
+            except Exception:
+                failed = True
         if self.gsp_origin is not None:
             try:
                 check(self.gsp_origin is self.gsp_origin_pin)

@@ -641,6 +641,19 @@ class OriginalGPUHostRuntime:
             type(diagnostic) is OriginalGSPOriginCapture and diagnostic.recorder.capture is capture
         )
         check(diagnostic.started and not diagnostic.closed)
+        if "rm_history_observation" in execution.value:
+            from gpu_platform_agent.runtime_rm_history_capture import OriginalRMHistoryCapture
+
+            history = capture.rm_history
+            check(history is capture.rm_history_pin)
+            if history is None:
+                history = OriginalRMHistoryCapture(capture)
+                capture.rm_history = capture.rm_history_pin = history
+                history.start(expected_head=capture.authority.journal.state()["head"])
+            check(type(history) is OriginalRMHistoryCapture and history.recorder.capture is capture)
+            check(history.started and not history.closed)
+            history._current()
+            check("end" not in history.recorder._entry(history.MODE))
         if "gsp_observer" in execution.value:
             from gpu_platform_agent.runtime_gsp_observer import OriginalGSPObserverRelay
 

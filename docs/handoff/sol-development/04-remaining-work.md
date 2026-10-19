@@ -1,6 +1,14 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
-## v0.759 현재 — S1 원문/제한 chunk·로컬 중앙 연결/복구 완료·actual actor 잔여
+## v0.760 현재 — 같은 original actor/S1 연결 구현·관련507통과·actual 결속 잔여
+
+[계약/구현/다음](../../design/original-rm-history-actor.md)·[봉인 증거](../../evidence/original-rm-history-actor-2026-10-19.json). 기존 actor의 고정 history port와 원래 호출자 권한 rendezvous를 재사용해 Begin/Ready→단회 arm→Read intent→단회 seal/sample→Raw commit 후 decode를 연결했다. 공식 선언의 명시적 opt-in만 Create 전에 설치하고 기존 relay/outbox/API/archive/headACK를 사용한다. 원래 actor가 종료되면 같은 스레드 terminal을 join하고 final links/close metadata만 인계한다. 새 source/key/thread/table/journal/회계기는 없다.
+
+Ready 미commit의 link identity 때문에 정리 기록이 거절되던 공통 결함을 수정했다. 자체 FD는 먼저 닫고 미저장 Ready를 만들지 않고 Gap/빈 links만 기록한다. 권한 상실 때 서명 receipt 권한을 면제하지 않는다. 관련16파일 **507수집/실행/통과·신규67·실패/오류/skip0·warning5**, 최신1767의 **713파일22801수집만·최신 전수 실행0**이다. 실제 local S1/SQLite/서명/스레드/outbox와 TEST kernel/권한을 구분한다. 정적7+관련2exit0·terminal/수집/JUnit/해시 대조·audit556282/resulta281e0/raw81·기존1756/SQL001..062/uv.lock/동결45/원본11 유지다. offline agent wheel297source byte 일치/새 모듈 wheel import2명령exit0이며 전체 설치/GPU 수용이 아니다. 초기 실패/중간통과/의도 중단47/감사기 행 가정 보정은 보존·최종 가산0이다.
+
+다음 **P1-O3/R2**: 같은 승인 pilot의 prospective original actor/source/S1 live 수용·GSP allocation/Free/queue의 causal 결속·exact580 명시적 전체 범위(DUP/SHARE/legacy/XFER/위임/지연·실패/상한)·독립 allocation/end/fence/FD-VMA다. 완료 순서를 RM linearization으로 가정하지 않는다. 이어 같은 실제 사용자GPU/LWS·기존 중앙 **비영** 정산/지원 다중노드→동일 설치P2→고정P3/RC·최종 안정 소스 전수로 닫는다. SQL001..062/uv.lock/보존45/원본11/DB35/Unknown/oldGap·ALL gate는 유지하며 같은 승인/완료 OS 반복·새 source 우회·선택기능0·첫 배포판 미완료다.
+
+## v0.759 이력 — S1 원문/제한 chunk·로컬 중앙 연결/복구 완료·actual actor 잔여
 
 [구현/계약/다음](../../design/rm-history-s1-chunks.md)·[봉인 기록](../../evidence/rm-history-s1-chunks-2026-10-19.json). 기존 원래 S1의 source/attempt/cgroup 유도·Read intent/Raw 선 commit과 같은 outbox/API/archive/headACK로 큰 native 이력을 전달한다. 기존32768byte 한도·원래 native 서명/bytes를 유지하는8KiB분할·재조립 뒤만 Raw/FSM 검증·부분 ACK false 권위다. 새 source/key/table/journal/회계기를 만들거나 Unknown/oldGap을 해제하지 않는다.
 

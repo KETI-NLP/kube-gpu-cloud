@@ -26,7 +26,7 @@ PROFILE = "runtime-original-gsp-allocation-origin/v1"
 def opt_in(value):
     """Closed installation option, not an RPC provider or an authority bit."""
     if "gsp_origin_observation" not in value:
-        check("gsp_observer" not in value)
+        check("gsp_observer" not in value and "rm_history_observation" not in value)
         return False
     from gpu_platform_evidence.runtime_target_driver import PROFILES
 
@@ -41,10 +41,17 @@ def opt_in(value):
         from gpu_platform_agent.runtime_gsp_observer import inputs
 
         inputs(value["gsp_observer"])
+    if "rm_history_observation" in value:
+        from gpu_platform_agent.runtime_rm_history_capture import PROFILE as HISTORY_PROFILE
+
+        check(type(value["rm_history_observation"]) is str)
+        check(value["rm_history_observation"] == HISTORY_PROFILE)
     return True
 
 
 class OriginalGSPOriginCapture:
+    MODE = MODE
+
     @closed
     def __init__(self, capture):
         self.recorder = OriginalGSPRawJournal(capture)  # Exact original PID BEFORE locks.
@@ -86,7 +93,7 @@ class OriginalGSPOriginCapture:
         r = self.recorder
         with r.owner.metadata, r.authority.lease(r.target, "state"):
             self._current()
-            check(not self.started and not self.closed and r._entry(MODE) is None)
+            check(not self.started and not self.closed and r._entry(self.MODE) is None)
             r._cas(expected_head)
             # Read-only exact ARM/root/PIDns/module/hash/symbol checks BEFORE
             # consuming Begin or creating FDs. Addresses never leave Scope.
@@ -103,7 +110,7 @@ class OriginalGSPOriginCapture:
                 send = resolve_send(original)
             self.started = True  # No second attach after any uncertain install.
             try:
-                r.begin(MODE, str(uuid4()), expected_head=expected_head)
+                r.begin(self.MODE, str(uuid4()), expected_head=expected_head)
                 scope = r.origin_scope(send)
                 if self.threaded:
                     self.trace = port
@@ -111,7 +118,9 @@ class OriginalGSPOriginCapture:
                 else:
                     self.trace = _OriginTrace(original, scope)
                     self.trace.__enter__()  # Both links live, private map STILL disarmed.
-                r.ready(MODE, self.trace.baseline_coverage, expected_head=r.journal.state()["head"])
+                r.ready(
+                    self.MODE, self.trace.baseline_coverage, expected_head=r.journal.state()["head"]
+                )
                 self._current()
                 if self.threaded:
                     port.arm(self._current)
@@ -121,25 +130,31 @@ class OriginalGSPOriginCapture:
             except BaseException:
                 self._finish("Gap")
                 raise
-            return r._entry(MODE)["ready"]
+            return r._entry(self.MODE)["ready"]
+
+    def _trace_types(self):
+        return {_OriginTrace, _OriginPort}
+
+    def _sample(self):
+        return (
+            cast(_OriginPort, self.trace).sample(self._current)
+            if self.threaded
+            else cast(_OriginTrace, self.trace).sample()
+        )
 
     @closed
     def retain(self, *, expected_head):
         self._owned()
         r = self.recorder
         with r.owner.metadata:
-            check(
-                self.started and not self.closed and type(self.trace) in {_OriginTrace, _OriginPort}
-            )
+            check(self.started and not self.closed and type(self.trace) in self._trace_types())
             leased = False
             try:
                 with r.authority.lease(r.target, "state"):
                     leased = True
                     return r.retain(
-                        MODE,
-                        (lambda: cast(_OriginPort, self.trace).sample(self._current))
-                        if self.threaded
-                        else cast(_OriginTrace, self.trace).sample,
+                        self.MODE,
+                        self._sample,
                         expected_head=expected_head,
                     )
             except GSPRawStale:
@@ -149,7 +164,7 @@ class OriginalGSPOriginCapture:
                     self._finish("Gap")  # Close locally BEFORE failed receipt admission.
                     raise
                 try:
-                    entry = r._entry(MODE)
+                    entry = r._entry(self.MODE)
                 except BaseException:
                     self._close_owned()  # Even a lost journal cannot gate local cleanup.
                     raise
@@ -158,7 +173,7 @@ class OriginalGSPOriginCapture:
                     and "raw" in entry
                     and "end" not in entry
                     and entry["raw"]["current_after_read"] is True
-                    and MODE not in r.capture.gsp_diagnostic_lost_modes
+                    and self.MODE not in r.capture.gsp_diagnostic_lost_modes
                 ):
                     # Raw COMMIT response uncertainty: SAME owner may replay
                     # the exact retained bytes without touching the sensor.
@@ -190,12 +205,17 @@ class OriginalGSPOriginCapture:
     def _finish(self, reason):
         r = self.recorder
         self._close_owned()
-        entry = r._entry(MODE)
+        entry = r._entry(self.MODE)
         if entry is None:
             return None
         if "end" not in entry:
             rows = self.end_links
-            if rows is None or not rows and "ready" in entry:
+            if "ready" not in entry:
+                # Locally installed FDs are still closed above, but an
+                # uncommitted Ready cannot supply a signed link identity.
+                rows = []
+                reason = "Gap"
+            elif rows is None or not rows:
                 rows = entry.get("raw", entry.get("ready", {})).get("links", [])
                 reason = "Gap"  # Last retained metadata, not current final coverage.
             if reason == "Planned":
@@ -206,14 +226,14 @@ class OriginalGSPOriginCapture:
                 if not self.close_result or contract.missed(rows):
                     reason = "Gap"
             r.end(
-                MODE,
+                self.MODE,
                 reason=reason,
                 resources_closed=self.close_result,
                 links=rows,
                 expected_head=r.journal.state()["head"],
             )
         result = r.cleanup(
-            MODE, resources_closed=self.close_result, expected_head=r.journal.state()["head"]
+            self.MODE, resources_closed=self.close_result, expected_head=r.journal.state()["head"]
         )
         check(self.close_result)
         return result
@@ -237,7 +257,7 @@ class OriginalGSPOriginCapture:
                 if expected_head != state["head"]:
                     raise GSPRawStale()  # One signed snapshot under SAME mutex, no second preflight.
                 if reason == "Planned":
-                    entry = state.get("gsp_diagnostics", {}).get(MODE)
+                    entry = state.get("gsp_diagnostics", {}).get(self.MODE)
                     check(entry is not None and "raw" in entry)
             return self._finish(reason)
 

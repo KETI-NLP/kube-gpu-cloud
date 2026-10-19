@@ -1,0 +1,95 @@
+"""Fixed history work on the SAME original FD actor, never a new authority.
+
+Reuses its rendezvous and origin-owned close/handoff. Only the waiting original
+caller authorizes under its locks. No callback/journal/lease runs on the FD
+thread. No offset/address/bytecode, replacement actor or resampling interface.
+"""
+
+from gpu_platform_agent.gsp_actor_port import FAILED, _ActorOrigin, _OriginPort
+from gpu_platform_agent.rm_dispatch_completion import Scope
+from gpu_platform_agent.rm_dispatch_history import _HistoryTrace
+from gpu_platform_agent.runtime_rm_cleanup_probe import check
+from gpu_platform_agent.runtime_rm_root_lifecycle_probe import _compiled_profile
+
+HISTORY_OPERATIONS = frozenset({"prepare", "install", "arm", "seal", "sample", "links", "close"})
+
+
+class _HistoryPort(_OriginPort):
+    def prepare(self, current):
+        return self.actor.history_call(self, "prepare", before_io=current)
+
+    def install(self, scope, current):
+        self.baseline_coverage = self.actor.history_call(self, "install", scope, before_io=current)
+
+    def arm(self, current):
+        return self.actor.history_call(self, "arm", before_io=current)
+
+    def seal(self, current):
+        return self.actor.history_call(self, "seal", before_io=current)
+
+    def sample(self, current):
+        return self.actor.history_call(self, "sample", before_io=current)
+
+    def final_links(self):
+        return self.actor.history_call(self, "links")
+
+    def close(self):
+        self.close_result = self.actor.history_call(self, "close")
+        check(self.close_result is True)
+
+
+class _ActorHistory(_ActorOrigin):
+    """Same origin cleanup semantics; different fixed trace/typed operations."""
+
+    def __init__(self, actor):
+        super().__init__(actor)
+        self.port: _HistoryPort = _HistoryPort(self)
+        self.trace: _HistoryTrace | None = None
+
+    def dispatch(self, operation, request, current):
+        try:
+            check(self.authorize is None)
+            self.authorize = current
+            port, payload = request
+            check(port is self.port and port.owned is self and port.actor is self.actor)
+            check(operation in HISTORY_OPERATIONS)
+            if operation == "close":
+                check(payload is None)
+                return self.close()
+            if operation == "links":
+                check(payload is None)
+                if self.close_result is not None:
+                    check(self.final is not None)
+                    return self.final
+                check(self.trace is not None)
+                assert self.trace is not None
+                return self.trace.final_links()
+            check(not self.failed and self.close_result is None)
+            if operation == "prepare":
+                check(payload is None and not self.attempted)
+                self.attempted = True  # Consume BEFORE readonly native validation.
+                _compiled_profile(current)
+                return None
+            if operation == "install":
+                check(self.attempted and not self.installed and type(payload) is Scope)
+                check(
+                    (payload.boot_id, payload.group_id, payload.level)
+                    == (self.actor.boot_id, self.actor.group_id, self.actor.level)
+                )
+                self.installed = True
+                self.trace = _HistoryTrace(self._current, payload)
+                self.trace.__enter__()
+                return self.trace.baseline_coverage
+            check(payload is None and self.installed and self.trace is not None)
+            assert self.trace is not None
+            if operation in {"arm", "seal"}:
+                getattr(self.trace, operation)()
+                return None
+            # No post-sample admission: retain copied raw before ScopeLost.
+            return self.trace.sample()
+        except BaseException:
+            self.failed = True
+            self.close()
+            return FAILED
+        finally:
+            self.authorize = None

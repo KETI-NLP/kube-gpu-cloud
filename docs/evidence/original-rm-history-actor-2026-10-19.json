@@ -1,0 +1,144 @@
+{
+  "version": "v0.760",
+  "schema": "062",
+  "base": "d4332b122095564908b8b3ff7e55c6fccb516623",
+  "private_root": "/tmp/gp772-history-actor.GpEF7o09",
+  "audit": {
+    "script": "/tmp/gp772-history-actor.GpEF7o09/audit.py",
+    "script_sha256": "556282b1d1495877d1ff987475635217e6283f237627e92b1c9c6ede7362b020",
+    "result": "/tmp/gp772-history-actor.GpEF7o09/audit-result.json",
+    "result_sha256": "a281e06d290706749b1f11e2f33163abd1fd4c229956079720774a5c98cb97be",
+    "raw_references": 81,
+    "actual_exit": 0
+  },
+  "local": {
+    "source_files": 1767,
+    "existing_agent_source_modified": 6,
+    "new_agent_modules": 2,
+    "new_test_files": 3,
+    "other_source1756_preserved": true,
+    "related": {
+      "files": 16,
+      "collected": 507,
+      "executed": 507,
+      "passed": 507,
+      "new": 67,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "warnings": 5
+    },
+    "whole": {
+      "files": 713,
+      "collected": 22801,
+      "executed": 0
+    },
+    "related_actual_terminal_exit": 0,
+    "related_seconds": 1203.79,
+    "static_commands_exit0": 7,
+    "related_commands_exit0": 2,
+    "original_S1_SQLite_crypto_threads_rendezvous_and_outbox_are_real_local": true,
+    "kernel_sensor_native_scalar_coverage_and_authority_are_TEST": true,
+    "new_coordinator_same_S1_to_chunks_outbox_verified": true,
+    "existing_mode_S1_to_local_API_and_unsigned_restart_regressed": true,
+    "new_actor_history_live_cluster_API_delivery_or_physical_acceptance": false,
+    "waiting_owner_thread_authorizes_under_original_locks_not_FD_actor": true,
+    "Begin_Ready_arm_Read_seal_sample_Raw_COMMIT_then_decode_order_verified": true,
+    "uncertain_commit_no_reattach_rearm_reseal_resample": true,
+    "partial_uncommitted_Ready_closes_owned_FDs_and_records_Gap_without_invented_links": true,
+    "unavailable_lease_local_cleanup_does_not_bypass_signed_receipt_authorization": true,
+    "original_actor_terminal_handoff_joins_same_thread_and_fork_guard_precedes_locks": true,
+    "explicit_opt_in_before_Create_default_no_new_hooks_or_eager_sample": true,
+    "SQL001_062_uv_lock_frozen45_original11_preserved": true
+  },
+  "offline_agent_wheel_only": {
+    "commands": [
+      {
+        "name": "wheel-build",
+        "argv": [
+          "/home/san/backup/gpu_platform/platform/.venv/bin/uv",
+          "build",
+          "--offline",
+          "--wheel",
+          "--out-dir",
+          "/tmp/gp772-history-actor.GpEF7o09/wheels",
+          "packages/agent"
+        ],
+        "actual_exit": 0
+      },
+      {
+        "name": "wheel-import",
+        "argv": [
+          "/tmp/gp374.rfGGli80/devsafe/bin/python",
+          "-B",
+          "-c",
+          "from gpu_platform_agent import rm_history_actor_port as p,runtime_rm_history_capture as c,runtime_target_driver_actor as a;assert all(m.__file__.startswith('/tmp/gp772-history-actor.GpEF7o09/wheels/gpu_platform_agent-0.1.0-py3-none-any.whl') for m in(p,c,a));assert c.PROFILE==\"runtime-original-rm-dispatch-history/v1\";print(\"wheel-only new modules and original actor imports verified; no native IO\")"
+        ],
+        "actual_exit": 0
+      }
+    ],
+    "wheel": {
+      "path": "/tmp/gp772-history-actor.GpEF7o09/wheels/gpu_platform_agent-0.1.0-py3-none-any.whl",
+      "sha256": "c2289480687c9c993e59665aae05b1a6c2efa1423acf9c008b929234c94d2da1"
+    },
+    "agent_payload_source_files": 297,
+    "all_agent_source_bytes_in_wheel_equal": true,
+    "new_actor_history_and_capture_imported_from_wheel_not_checkout": true,
+    "full_other_packages_dependency_install_or_actual_deployment_or_native_IO": false,
+    "source1767_and_lock_unchanged": true,
+    "initial_devsafe_missing_backend_and_relative_uv_PATH_probes_not_builds": true
+  },
+  "diagnostics": {
+    "initial_trial": {
+      "tests": 67,
+      "pytest_call_passed": 56,
+      "failed": 11,
+      "teardown_errors": 2,
+      "junit_rows_without_failure_error_skip": 54,
+      "final_success": false
+    },
+    "second_trial": {
+      "tests": 67,
+      "passed": 60,
+      "failed_startup_expectations": 7,
+      "final_success": false
+    },
+    "prior_related": {
+      "passed_before_intentional_SIGINT": 47,
+      "actual_exit": 2,
+      "reason": "confirmed startup fixture omitted existing normal retain; not a timeout or test liveness failure",
+      "added_to_final": 0
+    },
+    "initial_actor61_and_other_intermediate_passes_added_to_final": 0,
+    "initial_auditor_JUnit_row_assumption_corrected_without_product_or_test_changes": true
+  },
+  "unchanged": {
+    "new_source_key_thread_journal_table_accountant": 0,
+    "server_evidence_contract_source_changes": 0,
+    "actual_cluster_host_hook_RBAC_OS_driver_rollout_DB35_Unknown_settlement_changes": 0,
+    "global_observation_MAX_BYTES": 32768,
+    "existing_current_auth_CAS_idempotency_immutable_history_atomic_accounting_audit": true,
+    "oldGap_and_Unknown_not_retrospectively_proved_or_released": true
+  },
+  "prior_baseline_whole": {
+    "source_commit": "cd649fd521fd72af5aeb3abef96237e610e8040f",
+    "source_files": 1751,
+    "python_collected_executed_passed": 22448,
+    "go_normal_and_race_same_unique_cases_each": 664,
+    "audit_result_sha256": "95547b00788ac3cb90f68ae90cc7af6bc8b7a4e59b5fcae518da162e29ed02ea",
+    "not_current1767_whole_success": true
+  },
+  "authority": {
+    "native_metadata_not_complete_RM_or_GPU_inventory": true,
+    "completion_sequence_not_RM_linearization": true,
+    "original_source_key_history_generation_physical_fence_accounting_release_execution_authority_granted": false
+  },
+  "next_required": [
+    "P1-O3/R2: same approved pilot prospective original actor/source/S1 live acceptance; causal GSP allocation/Free/queue custody",
+    "exact580 explicitly qualified complete supported scope including DUP/SHARE/legacy/XFER/delegated/deferred/failure/overflow; independent allocation/end/fence/FD-VMA",
+    "same real user GPU/LWS and existing central NONZERO usage/release/ledger/Credit plus supported multinode",
+    "same installation P2 official API/CLI/worker journey then fixed P3/RC and final stable-source whole"
+  ],
+  "same_approval_or_completed_OS_repetition_optional_UI_or_Unknown_bypass": 0,
+  "first_release_complete": false
+}

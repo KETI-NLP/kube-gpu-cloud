@@ -65,6 +65,7 @@ def _declaration(value, *, identity_pending):
         + (" create_member_fields" if "create_member_fields" in value else "")
         + (" target_driver_observation" if "target_driver_observation" in value else "")
         + (" gsp_origin_observation" if "gsp_origin_observation" in value else "")
+        + (" rm_history_observation" if "rm_history_observation" in value else "")
         + (" gsp_observer" if "gsp_observer" in value else ""),
         # The only optional authoring recipe resolves before writable startup.
         # Full bound execution never accepts this field.

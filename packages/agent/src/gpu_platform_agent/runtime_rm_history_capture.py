@@ -1,0 +1,116 @@
+"""Prospective original S1 -> SAME owned actor history -> committed raw.
+
+Reuse original origin cleanup/CAS/owner-loss paths, not another worker/source or
+accountant. Decode only after Raw COMMIT. All history remains diagnostic and
+cannot replace complete GPU inventory, independent end/fence or accounting.
+"""
+
+from typing import cast
+from uuid import uuid4
+
+from gpu_platform_evidence import runtime_gsp_diagnostic as contract
+
+from gpu_platform_agent import rm_dispatch_lineage as lineage
+from gpu_platform_agent.rm_dispatch_history import _HistoryTrace
+from gpu_platform_agent.rm_history_actor_port import _HistoryPort
+from gpu_platform_agent.runtime_gsp_origin import OriginalGSPOriginCapture
+from gpu_platform_agent.runtime_gsp_raw import check, closed
+from gpu_platform_agent.runtime_rm_cleanup_probe import _context
+from gpu_platform_agent.runtime_rm_root_lifecycle_probe import _compiled_profile
+
+PROFILE = "runtime-original-rm-dispatch-history/v1"
+
+
+class OriginalRMHistoryCapture(OriginalGSPOriginCapture):
+    MODE = contract.HISTORY_MODE
+
+    def __init__(self, capture):
+        self.scope = self.scope_pin = None
+        self.last_diagnostic = None  # No persisted shadow authority/state.
+        super().__init__(capture)
+
+    def __repr__(self):
+        return "OriginalRMHistoryCapture(<diagnostic; no physical/accounting authority>)"
+
+    def _owned(self):
+        super()._owned()
+        check(self.scope is self.scope_pin)
+
+    def _trace_types(self):
+        return {_HistoryTrace, _HistoryPort}
+
+    @closed
+    def start(self, *, expected_head):
+        self._owned()
+        r = self.recorder
+        with r.owner.metadata, r.authority.lease(r.target, "state"):
+            self._current()
+            check(not self.started and not self.closed and r._entry(self.MODE) is None)
+            r._cas(expected_head)
+            if self.threaded:
+                assert self.actor is not None
+                port = self.actor.history.port
+                port.prepare(self._current)
+                original = None
+            else:
+                original, _, _ = _context(
+                    r.journal.binding["boot_id"], self._current, driver=True, thread_bound=True
+                )
+                _compiled_profile(original)
+            self.started = True
+            try:
+                r.begin(self.MODE, str(uuid4()), expected_head=expected_head)
+                self.scope = self.scope_pin = r.dispatch_scope()
+                if self.threaded:
+                    self.trace = port
+                    port.install(self.scope, self._current)
+                else:
+                    self.trace = _HistoryTrace(original, self.scope)
+                    self.trace.__enter__()
+                r.ready(
+                    self.MODE, self.trace.baseline_coverage, expected_head=r.journal.state()["head"]
+                )
+                self._current()
+                if self.threaded:
+                    port.arm(self._current)
+                else:
+                    self.trace.arm()
+                self._current()
+            except BaseException:
+                self._finish("Gap")
+                raise
+            return r._entry(self.MODE)["ready"]
+
+    def _sample(self):
+        # Called ONLY after the original Read intent commits. An ambiguous
+        # seal or subsequent sample is consumed; never seal/sample again.
+        if self.threaded:
+            trace = cast(_HistoryPort, self.trace)
+            trace.seal(self._current)
+            return trace.sample(self._current)
+        native_trace = cast(_HistoryTrace, self.trace)
+        native_trace.seal()
+        return native_trace.sample()
+
+    @closed
+    def retain(self, *, expected_head):
+        # Let the inherited path distinguish stale CAS / uncertain Raw COMMIT
+        # BEFORE semantic checks. Only a fully committed Raw reaches us below.
+        value = super().retain(expected_head=expected_head)
+        r = self.recorder
+        try:
+            with r.owner.metadata, r.authority.lease(r.target, "state"):
+                self._current()
+                check(self.scope is not None and self.scope == r.dispatch_scope())
+                assert self.scope is not None
+                projection = dict(
+                    mode=self.MODE,
+                    frames=tuple(bytes.fromhex(frame) for frame in value["frames"]),
+                    status=value["status"],
+                )
+                batch = lineage.decode(projection, self.scope, current=r.dispatch_scope)
+                self.last_diagnostic = lineage.lineage(batch)
+                return value  # EXACT retained raw; no private handles in public output.
+        except Exception:
+            self._finish("Gap")  # Raw stays immutable; cleanup before failed admission.
+            raise

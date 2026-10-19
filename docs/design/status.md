@@ -1,4 +1,12 @@
-# v0.759 현재 — 같은 S1의 큰 Raw·분할 전달/복구 구현·관련531통과
+# v0.760 현재 — 원래 actor/S1의 단회 이력 연결·관련507통과
+
+[계약/구현/다음](original-rm-history-actor.md)·[봉인 증거](../evidence/original-rm-history-actor-2026-10-19.json). 기존 original actor/mailbox/권한 rendezvous에 고정 history port를 연결하고 같은 S1의 Begin→Ready→arm→Read intent→seal/sample→Raw commit→decode를 사용한다. 공식 선언의 명시적 opt-in만 native Create 전에 설치하며 기본 설정의 새 hook은0이다. 동일 source/attempt/cgroup 유도·기존 outbox/API/archive/headACK·현재 권한/CAS/불변 원문/정리 경계를 유지하고 source/key/table/journal/회계기를 추가하지 않는다.
+
+Ready commit 이전 실패에서 미저장 link identity가 End/Cleanup을 막던 공통 정리 결함을 보정했다. 자체 관측 FD를 먼저 단회 닫고 Ready가 없으면 링크 빈 목록/Gap만 기록한다. lease 상실은 local FD 정리와 서명 receipt의 권한 검사를 분리하며 권한 회복 뒤 같은 결과만 기록한다. actor 종료 경쟁/인계·fork guard·commit 응답 유실/현재성·원문 선 보존·기존 경로 회귀를 검증했다. 최신 source1767의 **관련16파일507수집/실행/통과·신규67·실패/오류/skip0·warning5**, **전체713파일22801수집만·최신 전수 실행0**이다. 정적7+관련2명령exit0·1203.79초 실제 terminal/JUnit/nodeid/소스 대조·audit556282/결과a281e0/raw81이다. 초기 실패/teardown 오류·중간60·의도 중단47·감사기의 JUnit 행 가정 보정은 보존/최종 가산0이다. offline agent wheel source297 byte 일치/import2명령exit0이며 whole 설치/GPU 시험이 아니다.
+
+이번 증분의 새 source/S1/커널 포착·host/OS/driver/RBAC/DB35/Unknown/정산 변경0이다. 실제 로컬 S1/SQLite/서명/스레드/outbox와 TEST kernel/권한을 구분한다. 다음 **P1-O3/R2**는 같은 승인 pilot에서 원래 prospective S1/actor의 live 연결과 GSP allocation/Free/queue의 causal 결속·명시적580 완전 범위/독립 allocation/end/fence/FD-VMA다. 이어 같은 사용자GPU/LWS·기존 중앙 **비영** 정산/지원 다중노드→동일 설치P2→고정P3/RC·최종 안정 소스 전수다. 기존 ALL gate/SQL001..062/uv.lock/동결45/원본11/Unknown/oldGap을 유지하며 같은 승인/완료 OS 반복·선택기능0·첫 배포판 미완료다.
+
+# v0.759 이력 — 같은 S1의 큰 Raw·분할 전달/복구 구현·관련531통과
 
 [구현/계약/다음](rm-history-s1-chunks.md)·[봉인 증거](../evidence/rm-history-s1-chunks-2026-10-19.json). 같은 원래 S1에서 source/revision/attempt/cgroup을 유도하고 native 이력 frame80+65536byte를 단회 Read intent→Raw commit으로 보존한다. 전송만8KiB조각/최대24개로 나눠 같은 outbox/API/archive/headACK를 재사용한다. 중앙은 전체 재조립·원래 native 서명/FSM 검증 전에는 Raw/End를 인정하지 않으며 부분 ACK는 transport뿐이다. 기존32768byte 한도·6-step old mode wire·현재 권한/CAS/불변 원문·Unknown/중앙회계는 유지하고 새 table/journal/회계기는 없다.
 
