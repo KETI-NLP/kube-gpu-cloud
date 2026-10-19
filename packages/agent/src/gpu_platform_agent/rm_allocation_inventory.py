@@ -43,10 +43,39 @@ class Descriptor:
 
 
 @dataclass(frozen=True, repr=False)
+class BackingObligation:
+    """One observed origin and its aliases, NOT an external object identity.
+
+    A duplicate keeps this obligation after its exporter's native Free. The
+    captured reference intervals do not cover Linux FD/VMA, unobserved imports,
+    process birth, driver pools or firmware. Never persist this as authority.
+    """
+
+    origin_generation: tuple[str, int]
+    class_id: int
+    descriptor_invocation: tuple[str, int] | None
+    reference_intervals: tuple[tuple[int, int, int | None], ...] = field(repr=False)
+    observed_through: int
+    unresolved: tuple[str, ...]
+    backing_identity_verified: bool = field(default=False, init=False)
+    physical_authority: bool = field(default=False, init=False)
+    accounting_eligible: bool = field(default=False, init=False)
+
+    def observed_references_at(self, boundary):
+        check(type(boundary) is int and 0 <= boundary <= self.observed_through)
+        return tuple(
+            (self.origin_generation[0], generation)
+            for generation, created, retired in self.reference_intervals
+            if created <= boundary and (retired is None or boundary < retired)
+        )
+
+
+@dataclass(frozen=True, repr=False)
 class Inventory:
     native: window_decode.Batch = field(repr=False)
     references: ownership.Inventory = field(repr=False)
     descriptors: tuple[Descriptor, ...] = field(repr=False)
+    backing_obligations: tuple[BackingObligation, ...] = field(repr=False)
     backing_identity_verified: bool = field(default=False, init=False)
     complete_GPU_inventory: bool = field(default=False, init=False)
     original_source_authenticated: bool = field(default=False, init=False)
@@ -115,6 +144,44 @@ def decode(projection, scope, *, current):
         frames[2][len(batch.calls) * program.RECORD_BYTES :]
         == bytes((windows.LIMIT - len(batch.calls)) * program.RECORD_BYTES)
     )
+    obligations = _obligations(owned, descriptors, batch)
     fresh = current()
     check(type(fresh) is windows.Scope and fresh == scope)
-    return Inventory(batch, owned, tuple(descriptors))
+    return Inventory(batch, owned, tuple(descriptors), obligations)
+
+
+def _obligations(owned, descriptors, batch):
+    # Rebuild solely from THIS decoded Raw. No numeric FD/pointer/limit match,
+    # caller-supplied identity edge, previous capture or restart checkpoint.
+    by_origin = {d.reference_generation: d for d in descriptors if d.reference_generation}
+    through = max((call.end for call in batch.calls), default=0)
+    result = []
+    for ref in owned.references:
+        generation, _, _, origin, klass, _, _ = ref
+        if generation != origin:
+            continue
+        token = (owned.capture_epoch, origin)
+        descriptor = by_origin.get(token)
+        if klass not in {0x3E, 0x71} and descriptor is None:
+            continue  # No claim to classify other allocation paths completely.
+        intervals = tuple((r[0], r[5], r[6]) for r in owned.references if r[3] == origin)
+        issues = {
+            "external-backing-identity-unresolved",
+            "source-process-birth-not-attested-by-replay",
+            "external-FD-VMA-and-deferred-completion-unresolved",
+        }
+        if descriptor is None:
+            issues.add("allocation-descriptor-not-observed")
+        else:
+            issues.update(descriptor.unresolved)
+        result.append(
+            BackingObligation(
+                token,
+                klass,
+                None if descriptor is None else descriptor.invocation,
+                intervals,
+                through,
+                tuple(sorted(issues)),
+            )
+        )
+    return tuple(result)

@@ -105,10 +105,15 @@ def test_original_Raw_commit_before_descriptor_decode_exact_retry_and_existing_A
     assert len(s.last_allocation_inventory.descriptors) == 1
     d = s.last_allocation_inventory.descriptors[0]
     assert d.reference_generation is not None and d.after.limit == 16383
+    obligations = s.last_allocation_inventory.backing_obligations
+    assert len(obligations) == 1 and obligations[0].descriptor_invocation == d.invocation
+    assert obligations[0].observed_references_at(8) == ()
+    assert "external-backing-identity-unresolved" in obligations[0].unresolved
     assert not s.last_allocation_inventory.physical_authority
     before = list(sensor[1])
     assert s.retain(expected_head="0" * 64) == raw and sensor[1] == before
     assert checked[0] == checked[1]
+    assert s.last_allocation_inventory.backing_obligations == obligations
     s.close(reason="Planned", expected_head=s.recorder.journal.state()["head"])
     box = box_for((s.recorder,), tmp_path)
     try:

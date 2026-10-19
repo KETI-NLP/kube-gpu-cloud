@@ -239,7 +239,10 @@ def replay(batch, capture_epoch):
                 poisoned |= touched(call)
                 continue
             origin, klass = source[0]["origin_generation"], source[0]["class_id"]
-        if call.kind == 4:
+        # Class0071 can arrive through the ordinary NVOS21/NVOS64 allocation
+        # wrappers too. ABI4 is not the complete list of memory constructors.
+        # Never let a missing descriptor make an import look fully owned.
+        if call.kind != 7 and (call.kind == 4 or klass in {0x3E, 0x71}):
             issue(
                 call,
                 "import-backing-unresolved" if klass == 0x71 else "allocation-backing-unresolved",

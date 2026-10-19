@@ -1,6 +1,14 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
-## v0.773 현재 — 원래 descriptor 수집과 기존 내구/복구 경로의 실제 교정
+## v0.774 현재 — 기존 경로의 import 미해결 누락 보정·새 진단/회계기 없이 복제 연결
+
+[구현·증거 수준·다음](native-backing-obligations.md)·[봉인 근거](../evidence/native-backing-obligations-2026-10-19.json). exact580 일반 allocation constructor에서도 메모리 backing 미해결을 표시하고 같은 original Raw의 origin/alias 참조 구간을 연결했다. exporter Free가 수신 참조를 없애지 않으며 descriptor 부재·모든 관측 native 참조 종료도 외부 backing/물리 완료가 아니다. 원래 S1/current·전달/재시작·중앙 journal/회계를 재사용한다. 새 hook/map/mode/source/key/회계기0·producer/physical/ALL guard와 옛 Raw/서명 불변이다.
+
+고정 source1845 **관련715수집/실행/통과·신규34 포함·실패/오류/skip0·warning15**·정적6/회귀4exit0·audit4738b558/resulta237d460/raw76·초기34 가산0·offline cache 거절 보존·wheel318/76source/import3exit0다. 전체23712는 수집만이다. 이전 실제 원문 native13/descriptor1/참조2를 로컬 TEST 두 interpreter에서 재생했으며 새 클러스터 명령/설치/원래 live source/S1·backing/physical/정산 수용은0이다. SQL001..062/lock/원본11/동결45/옛 Raw152/DB35/Unknown/oldGap/Credit/slot과 자체 fixture 종료를 대조했다.
+
+다음 필수 **P1-O3/R2-A**는 기존 import/SGT/DMA의 실제 생성 세대와 원래 native active slot·process/FD birth의 prospective 결속이다. 사후 숫자 join이나 새 추상 provider로 대체하지 않는다. 다른 constructor/위임·실패/경쟁/재시작·독립 allocation/end/fence/FD-VMA·대상 pool/firmware를 닫은 뒤 실제 사용자GPU/LWS·중앙 비영 정산/지원 다중노드 → 동일 설치P2 → 고정P3/RC·최종 안정 source 전수로 종료한다. 같은 승인/ALL3/OS 반복·진단 승격·Unknown 소급·선택 기능0·**첫 배포판 미완료**다.
+
+## v0.773 이력 — 원래 descriptor 수집과 기존 내구/복구 경로의 실제 교정
 
 [구현·검증 범위·다음](exact580-allocation-descriptors.md)·[봉인 근거](../evidence/exact580-allocation-descriptors-2026-10-19.json). 필수 자원 inventory 구성 요소로 NVOS02 descriptor를 같은 native call/참조 세대·원래 S1 COMMIT 후 경로에 결속했다. 기존 두 지점·추가16KiB map·포인터/FD 존재 bit·limit만 사용하며 주소/FD lookup·사용자 메모리·새 회계기/source는 없다. 공용 queue birth를 새 필수 조건으로 만들지 않고 기존 선택 선언/기본 bytecode/옛 Raw·서명/한도·physical/ALL 경계를 유지한다.
 

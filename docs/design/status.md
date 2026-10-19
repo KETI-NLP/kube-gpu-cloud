@@ -1,4 +1,14 @@
-# v0.773 현재 — allocation descriptor 생산 수집·실제13호출/FD원복·관련681통과
+# v0.774 현재 — import backing 분류 누락 보정·복제 참조 연결·관련715통과
+
+[구현·미완료·다음](native-backing-obligations.md)·[봉인 증거](../evidence/native-backing-obligations-2026-10-19.json). P1-O3/R2-A의 exact580 일반 allocation 경로에서도 class0x3E/0x71 backing 미해결을 유지하도록 보정했다. 같은 original Raw의 메모리 origin/직접·전이 복제 참조 구간을 연결하고 exporter native Free 뒤 수신 참조를 지우지 않는다. descriptor 누락·FD/주소 존재는 외부 backing 신원이 아니며 모든 관측 참조가 종료되어도 외부 backing/FD-VMA/process birth/지연 완료는 미해결이다. 기존 S1 Raw COMMIT 후·최종 current 재검사/불변 전달·중앙 회계를 재사용한다. 새 hook/map/mode/source/key/journal/회계기0·기존 producer/physical/ALL guard byte 불변이다.
+
+고정 source1845 **관련28파일715수집/실행/통과·신규34 포함·실패/오류/skip0·warning15(3/3/2/7)**·disjoint179/179/179/178의 terminal/JUnit/node ID/전후SHA·정적6/회귀4exit0·audit4738b558/resulta237d460/raw76다. 초기34 가산0·offline cache 잠금 거절은 보존/별도 결과 경로 보정·최종 wheel318/76source/import3exit0다. **전체764파일23712는 수집만·최신 전수 실행0**이다. 자체 pytest/fixture PG 잔여0·SQL001..062/lock/원본11/동결45/옛 Raw152·서명·DB35/Unknown180/source196/oldGap/Credit/slot 보존을 대조했다. 검토/커밋/clean은 같은 root 기록을 따른다.
+
+이전 실제 Spark 원문49264byte를 새 interpreter2회 **로컬 TEST 재생**해 native13/descriptor1/메모리 origin1/참조2·native 종료24→26의 잔존 참조와 기존13조각/18batch byte 동일을 확인했다. **새 실제 클러스터 시험·whole 설치·원래 live source/S1·완전 backing/physical/fence·GPU 비영 정산/다중노드 수용은0**이다.
+
+**다음 P1-O3/R2-A:** 기존 `_Import`/SGT/DMA 원래 생성 세대를 같은 prospective native active slot·process/FD birth에 결속하는 생산 경로다. 숫자 FD/주소의 사후 join 없이 다른 constructor descriptor·누락/실패/포화/MIG·경쟁/재시작과 독립 allocation/end/fence/FD-VMA·대상 pool/firmware 완료를 닫는다. 이후 실제 사용자GPU/LWS·중앙 **비영 정산/지원 다중노드 → 동일 설치P2 → 고정P3/RC·최종 안정 source 전수**다. 같은 승인/ALL3/OS 반복·진단 승격·Unknown 소급·선택 기능 확장0·**첫 배포판 미완료**다.
+
+# v0.773 이력 — allocation descriptor 생산 수집·실제13호출/FD원복·관련681통과
 
 [계약·실제 범위·미완료/다음](exact580-allocation-descriptors.md)·[봉인 증거](../evidence/exact580-allocation-descriptors-2026-10-19.json). P1-O3/R2-A의 native 참조 계보에 NVOS02 입력/출력 limit·포인터/FD 존재 상태를 같은 원래 호출 slot으로 결속했다. 기존 +1488/+1492 두 지점·선택 ARRAY16KiB·단회 CAS/arm/seal/sample·원래 actor/S1 Raw COMMIT 후 해석/current 재검사·기존13조각/18batch·API/archive/headACK·유실/중복/keyless 복구를 연결한다. 새 source/키/table/회계기0·기존 기본 bytecode/서명/한도와 physical/ALL 경계는 유지한다. 포인터/FD 번호는 새 원문에 저장/역참조/lookup하지 않으며 존재 상태는 backing 신원이 아니다.
 

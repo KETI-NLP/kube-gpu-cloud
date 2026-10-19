@@ -1,6 +1,14 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
-## v0.773 현재 — P1-O3/R2-A 원래 allocation descriptor 수집·실제 교정 완료/전체 적격성 잔여
+## v0.774 현재 — P1-O3/R2-A import 분류 누락 보정/복제 연결, 외부 신원 producer 잔여
+
+[계약·구현·잔여](../../design/native-backing-obligations.md)·[봉인 근거](../../evidence/native-backing-obligations-2026-10-19.json). exact580 일반 constructor의 메모리 class0x3E/0x71에도 backing/import 미해결을 유지했다. 같은 원래 Raw의 origin/alias 구간을 연결하고 exporter native Free 뒤 수신 참조를 유지한다. 입력 FD/주소/limit의 사후 일치로 객체를 합치지 않으며 descriptor 없는 NVOS21 import도 명시 미해결이다. S1 COMMIT 후 decode/current·기존 원문/ACK/복구/중앙 회계 재사용·새 hook/mode/source/키/회계기0·physical/ALL 경계 byte 불변이다.
+
+고정 source1845 **관련28파일715수집/실행/통과·신규34 포함·실패/오류/skip0·warning15**·179/179/179/178 terminal/JUnit/node ID/전후SHA·정적6/회귀4exit0·audit4738b558/resulta237d460/raw76다. 초기34 가산0·offline cache 거절 보존/별도 경로 빌드·wheel318/76source/import3exit0·전체764파일23712수집만/최신 전수0이다. 이전 실제 native13/descriptor1/참조2 원문을 로컬 TEST 두 번 재생한 것이며 **새 실제 source/S1·backing/physical/fence·GPU 비영 정산/다중노드 수용은 아니다**. SQL001..062/lock/원본11/동결45/옛 Raw152·서명/DB35/Unknown/oldGap/Credit/slot 보존·자기 pytest/fixture PG 잔여0이다.
+
+**다음 개발·시험 P1-O3/R2-A:** 기존 `_Import`/SGT/DMA 원래 세대를 같은 prospective native active slot과 process/FD birth에 연결한다. 다른 constructor descriptor·외부 dup/import/위임·누락/실패/포화/MIG·경쟁/재시작·독립 allocation/end/fence/FD-VMA·대상 pool/firmware 완료는 잔여다. 모든 관측 native 참조 종료나 현재 파생 의무를 외부 backing 신원/physical 적격성으로 승격하지 않는다. 이어 실제 사용자GPU/LWS·기존 중앙 **비영 정산/지원 다중노드 → 동일 설치P2 → 고정P3/RC·최종 안정 source 전수**로 끝낸다. 같은 승인/ALL3/OS 반복·Unknown 소급·새source 우회·선택 기능 확장 없이 **첫 배포판 미완료**를 유지한다.
+
+## v0.773 이력 — P1-O3/R2-A 원래 allocation descriptor 수집·실제 교정 완료/전체 적격성 잔여
 
 [현재 계약·실제/로컬 구분·다음](../../design/exact580-allocation-descriptors.md)·[봉인 증거](../../evidence/exact580-allocation-descriptors-2026-10-19.json). 기존 native 호출의 NVOS02 descriptor를 원래 참조 세대와 결속했다. limit과 포인터/FD 존재 상태만 내보낸다. 주소·FD 번호는 원문에 보존하지 않고 주소 역참조·FD lookup·사용자 내용 읽기도 하지 않는다. 원래 S1 COMMIT 후 decode/current·actor/FD/CAS·기존 archive/headACK/재전송/keyless 복구·중앙 회계를 재사용한다. 기본 bytecode/옛 서명/한도 보존·새 source/key/table/회계기0이다. **descriptor 관측과 backing/physical 적격성은 구분**한다.
 
