@@ -2,9 +2,10 @@
 
 from dataclasses import dataclass, field
 
-from gpu_platform_evidence.runtime_task_process_window import window
+from gpu_platform_evidence.runtime_task_process_window import LINEAGE_PROFILE, window
 
 from gpu_platform_agent import rm_task_file_decode as combined
+from gpu_platform_agent import rm_task_lineage_decode as lineage
 from gpu_platform_agent.runtime_rm_cleanup_probe import check
 
 
@@ -22,8 +23,10 @@ class UserView:
 
 def select(inventory, cut, process, process_sha256):
     """Internal pure derivation; caller MUST hold original pidfd throughout read."""
-    check(type(inventory) is combined.Inventory)
+    check(type(inventory) in {combined.Inventory, lineage.Inventory})
     window(cut)
+    descendant_mode = cut["profile"] == LINEAGE_PROFILE
+    check(descendant_mode == (type(inventory) is lineage.Inventory))
     check(type(process) is dict and type(process["pid"]) is int and process["pid"] > 1)
     check(inventory.files.buffers.worker == cut["observer_worker"])
     check(inventory.files.buffers.worker_start_ticks == cut["observer_start_ticks"])
@@ -33,7 +36,23 @@ def select(inventory, cut, process, process_sha256):
     check(len(calls) >= count)
     check(all(c.end <= cut["native_clock"] for c in calls[:count]))
     check(all(c.begin > cut["native_clock"] for c in calls[count:]))
-    selected = {c.token for c in calls[count:] if c.worker >> 32 == process["pid"]}
+    if descendant_mode:
+        origin = cut["origin_task"]
+        check(origin["worker"] == process["pid"] << 32 | process["pid"])
+        task = inventory.tasks.tasks[origin["ordinal"] - 1]
+        check(
+            (task.worker, task.start_boottime_ns) == (origin["worker"], origin["start_boottime_ns"])
+        )
+        owned = {origin["ordinal"]}
+        for ordinal, parent in enumerate(inventory.initiators, 1):
+            if parent in owned:
+                owned.add(ordinal)
+        tokens = {
+            i.invocation for i in inventory.tasks.invocations if i.task_generation[1] in owned
+        }
+        selected = {c.token for c in calls[count:] if c.token in tokens}
+    else:
+        selected = {c.token for c in calls[count:] if c.worker >> 32 == process["pid"]}
     bindings = tuple(i for i in inventory.tasks.invocations if i.invocation in selected)
     check(len(bindings) == len(selected))
     return UserView(

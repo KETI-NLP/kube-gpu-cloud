@@ -36,6 +36,7 @@ BUFFER_CUSTODY_MODE = "rm-native-buffer-custody"
 FILE_CUSTODY_MODE = "rm-native-file-custody"
 TASK_GENERATIONS_MODE = "rm-native-task-generations"
 TASK_FILE_MODE = "rm-native-task-file-custody"
+TASK_LINEAGE_MODE = "rm-native-task-file-lineage"
 CHUNK_MODES = frozenset(
     {
         HISTORY_MODE,
@@ -52,6 +53,7 @@ CHUNK_MODES = frozenset(
         FILE_CUSTODY_MODE,
         TASK_GENERATIONS_MODE,
         TASK_FILE_MODE,
+        TASK_LINEAGE_MODE,
     }
 )
 FALSE = "accounting_eligible release_verified execution_enabled physical_authority original_source_authenticated generation_established all_target_GPU_resources_proven"
@@ -64,6 +66,8 @@ def record_id(binding, kind, value):
 
 def frame_sizes(mode):
     require(type(mode) is str and (mode in MODES or mode in CHUNK_MODES))
+    if mode == TASK_LINEAGE_MODE:
+        return (*frame_sizes(FILE_CUSTODY_MODE), 11396)
     if mode == TASK_FILE_MODE:
         return (*frame_sizes(FILE_CUSTODY_MODE), 9348)
     if mode == TASK_GENERATIONS_MODE:
@@ -95,7 +99,13 @@ def frame_sizes(mode):
 
 def links(rows, prior=None, *, mode=None):
     kinds = ["completion"] if mode == HISTORY_MODE else ["return", "entry"]
-    if mode in {NATIVE_GRAPH_MODE, BUFFER_CUSTODY_MODE, FILE_CUSTODY_MODE, TASK_FILE_MODE}:
+    if mode in {
+        NATIVE_GRAPH_MODE,
+        BUFFER_CUSTODY_MODE,
+        FILE_CUSTODY_MODE,
+        TASK_FILE_MODE,
+        TASK_LINEAGE_MODE,
+    }:
         kinds = [
             "call-exit",
             "call-entry",
@@ -105,7 +115,7 @@ def links(rows, prior=None, *, mode=None):
                 for kind in ("destroy-return", "destroy-entry", "create-return", "create-entry")
             ],
         ]
-        if mode in {BUFFER_CUSTODY_MODE, FILE_CUSTODY_MODE, TASK_FILE_MODE}:
+        if mode in {BUFFER_CUSTODY_MODE, FILE_CUSTODY_MODE, TASK_FILE_MODE, TASK_LINEAGE_MODE}:
             kinds += [
                 f"buffer-{event}:{kind}"
                 for event in ("birth", "get", "release")
@@ -115,9 +125,9 @@ def links(rows, prior=None, *, mode=None):
                     else ("create-return", "create-entry")
                 )
             ]
-        if mode in {FILE_CUSTODY_MODE, TASK_FILE_MODE}:
+        if mode in {FILE_CUSTODY_MODE, TASK_FILE_MODE, TASK_LINEAGE_MODE}:
             kinds += ["buffer-file-release:destroy-return", "buffer-file-release:destroy-entry"]
-        if mode == TASK_FILE_MODE:
+        if mode in {TASK_FILE_MODE, TASK_LINEAGE_MODE}:
             kinds += ["task-birth"]
     if mode == ALLOCATION_INVENTORY_MODE:
         kinds = ["call-exit", "call-entry"]

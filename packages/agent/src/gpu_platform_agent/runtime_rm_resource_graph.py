@@ -53,10 +53,12 @@ class _ResourceTrace(RMOSBlockTrace):
             from gpu_platform_agent.rm_allocation_descriptor_trace import _AllocationTrace
             from gpu_platform_agent.rm_task_file_capture import _TaskFileNative
             from gpu_platform_agent.rm_task_generations_capture import _TaskNative
+            from gpu_platform_agent.rm_task_lineage_capture import _TaskLineageNative
 
             check(
                 (type(self) is _Import or native_graph)
-                and type(native) in {_AllocationTrace, _TaskNative, _TaskFileNative}
+                and type(native)
+                in {_AllocationTrace, _TaskNative, _TaskFileNative, _TaskLineageNative}
             )
             native._fresh()
             check(native.started and not native.closed and not native.arm_attempted)

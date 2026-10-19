@@ -550,9 +550,12 @@ class OriginalTargetDriverLifecycle:
                 **{k: False for k in process_contract.FALSE.split()},
             )
             if self.rm_history is not None:
-                from gpu_platform_agent.runtime_rm_history_capture import TASK_FILE_PROFILE
+                from gpu_platform_agent.runtime_rm_history_capture import (
+                    TASK_FILE_PROFILE,
+                    TASK_LINEAGE_PROFILE,
+                )
 
-                if self.rm_history.profile == TASK_FILE_PROFILE:
+                if self.rm_history.profile in {TASK_FILE_PROFILE, TASK_LINEAGE_PROFILE}:
                     value["task_window"] = self.rm_history.process_window(reader)
             process_contract.validate(
                 value,

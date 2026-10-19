@@ -44,14 +44,16 @@ def material(scope):
 
 
 @pytest.fixture
-def window(linked, monkeypatch):
+def window(linked, monkeypatch, request):
     s = linked
+    descendants = getattr(request, "param", False)
+    mode = m.contract.TASK_LINEAGE_MODE if descendants else m.contract.TASK_FILE_MODE
     control = dict(fault=None, after_read=lambda: None, boundaries=0)
 
     class Trace:
         def __init__(self, current, scope):
             self.current, self.scope, self.tid = current, scope, threading.get_native_id()
-            self.baseline_coverage = coverage(m.contract.TASK_FILE_MODE)
+            self.baseline_coverage = coverage(mode)
             self.arm_attempted = self.seal_attempted = self.sample_attempted = False
             self.close_result = None
 
@@ -68,19 +70,25 @@ def window(linked, monkeypatch):
             assert not self.arm_attempted
             self.arm_attempted = True
 
-        def boundary(self):
+        def boundary(self, *, init_pid=None):
             self.check()
             assert self.arm_attempted and not self.seal_attempted
             control["boundaries"] += 1
             if control["fault"] == "boundary":
                 raise OSError("TEST unstable boundary")
-            return dict(
+            value = dict(
                 native_calls=2,
                 native_clock=4,
-                task_count=1,
+                task_count=2 if descendants else 1,
                 observer_worker=41 << 32 | 42,
                 observer_start_ticks=1,
             )
+            if descendants:
+                assert init_pid == 200
+                value["origin_task"] = dict(ordinal=1, worker=200 << 32 | 200, start_boottime_ns=90)
+            else:
+                assert init_pid is None
+            return value
 
         def seal(self):
             self.check()
@@ -90,22 +98,30 @@ def window(linked, monkeypatch):
             self.check()
             assert not self.sample_attempted
             self.sample_attempted = True
-            raw = material(self.scope)
+            if descendants:
+                from test_task_lineage_program import material as lineage_material
+
+                raw = lineage_material(self.scope)
+            else:
+                raw = material(self.scope)
             control["after_read"]()
-            return raw, coverage(m.contract.TASK_FILE_MODE)
+            return raw, coverage(mode)
 
         def final_links(self):
-            return coverage(m.contract.TASK_FILE_MODE)
+            return coverage(mode)
 
         def close(self):
             self.close_result = True
 
-    monkeypatch.setattr(m, "_TaskFileCapture", Trace)
-    monkeypatch.setattr(actor, "_TaskFileCapture", Trace)
+    trace_name = "_TaskLineageCapture" if descendants else "_TaskFileCapture"
+    monkeypatch.setattr(m, trace_name, Trace)
+    monkeypatch.setattr(actor, trace_name, Trace)
     monkeypatch.setattr(m, "_context", lambda boot, current, **kw: (current, None, None))
     monkeypatch.setattr(m, "_compiled_profile", lambda current: None)
     monkeypatch.setattr(actor, "_compiled_profile", lambda current: None)
-    history = m.OriginalRMHistoryCapture(s["capture"], profile=m.TASK_FILE_PROFILE)
+    history = m.OriginalRMHistoryCapture(
+        s["capture"], profile=m.TASK_LINEAGE_PROFILE if descendants else m.TASK_FILE_PROFILE
+    )
     s["capture"].rm_history = s["capture"].rm_history_pin = history
     history.start(expected_head=history.recorder.journal.state()["head"])
     try:

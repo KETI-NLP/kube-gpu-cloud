@@ -23,6 +23,7 @@ from gpu_platform_agent.rm_import_invocation_capture import _ImportCapture
 from gpu_platform_agent.rm_native_graph_capture import _NativeGraphCapture
 from gpu_platform_agent.rm_task_file_capture import _TaskFileCapture
 from gpu_platform_agent.rm_task_generations_capture import _TaskCapture
+from gpu_platform_agent.rm_task_lineage_capture import _TaskLineageCapture
 from gpu_platform_agent.runtime_rm_cleanup_probe import check
 from gpu_platform_agent.runtime_rm_root_lifecycle_probe import _compiled_profile
 
@@ -51,8 +52,8 @@ class _HistoryPort(_OriginPort):
     def sample(self, current):
         return self.actor.history_call(self, "sample", before_io=current)
 
-    def boundary(self, current):
-        return self.actor.history_call(self, "boundary", before_io=current)
+    def boundary(self, current, *, init_pid=None):
+        return self.actor.history_call(self, "boundary", init_pid, before_io=current)
 
     def final_links(self):
         return self.actor.history_call(self, "links")
@@ -128,6 +129,7 @@ class _ActorHistory(_ActorOrigin):
                             contract.FILE_CUSTODY_MODE,
                             contract.TASK_GENERATIONS_MODE,
                             contract.TASK_FILE_MODE,
+                            contract.TASK_LINEAGE_MODE,
                         }
                     )
                     factory = (
@@ -155,6 +157,8 @@ class _ActorHistory(_ActorOrigin):
                         factory = _TaskCapture
                     if payload[0] == contract.TASK_FILE_MODE:
                         factory = _TaskFileCapture
+                    if payload[0] == contract.TASK_LINEAGE_MODE:
+                        factory = _TaskLineageCapture
                     payload = payload[1]
                 check(type(payload) is Scope)
                 check(
@@ -165,9 +169,16 @@ class _ActorHistory(_ActorOrigin):
                 self.trace = factory(self._current, payload)
                 self.trace.__enter__()
                 return self.trace.baseline_coverage
-            check(payload is None and self.installed and self.trace is not None)
+            check(
+                (payload is None or operation == "boundary")
+                and self.installed
+                and self.trace is not None
+            )
             assert self.trace is not None
             if operation == "boundary":
+                if type(self.trace) is _TaskLineageCapture:
+                    return self.trace.boundary(init_pid=payload)
+                check(payload is None)
                 check(type(self.trace) is _TaskFileCapture)
                 assert type(self.trace) is _TaskFileCapture
                 return self.trace.boundary()

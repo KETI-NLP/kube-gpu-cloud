@@ -1,4 +1,16 @@
-# v0.786 현재 — 실제 OCI 사용자 task 재사용 교정·관련2204통과
+# v0.787 현재 — GPU 없는 init의 실제 fork worker 연결·관련2294고유 통과 증거
+
+[계약·실제/LOCAL 구분·잔여](original-user-task-lineage.md)·[봉인 증거](../evidence/original-user-task-lineage-2026-10-20.json). init TGID만 고르던 관측에서 fork/multiprocessing GPU worker가 빠지는 문제를 새 명시 profile로 연결했다. 같은 최초 wake hook의 불변 initiator ordinal과 원래 init pidfd·Start 전 origin cut을 사용하고 기존 source/S1·Raw COMMIT·archive/headACK·중앙 회계 경로를 재사용한다. 새 source/key/table/journal/회계기·권한/hook0·관측/물리 권위 flags=false다.
+
+동일 승인 Spark의 실제 비특권 OCI에서 GPU 호출 없는 init1→fork 자식7의 native14/file birth1/import1을 확인했다. 원래 wake31·origin ordinal14/native0/clock0/task25 cut·동일 init pidfd 보유 중 Raw 읽기·UID/GID65532/capability5종0/NoNewPrivs1·Root2 단회 Free·자식 회수/FD복원/정리 오류0다. 38개 최신 body·33program load·기존31link/54map/FD150·value574336byte(+2048, kernel overhead 제외), runc5/전후22명령exit0·기존22prefix/Pod/helper controls/sibling 보존이다. **공식 전체 factory/live 제품 source/S1·LWS·physical/정산 수용은 아직 아니다.** 이동 syscall 독립 관측0·LOCAL cut marker다. Raw92624byte/24조각29batch의 두 LOCAL 재생은 동일하며 기존 상한을 유지한다.
+
+생산14파일은 최종 검증 동안 불변이다. 관련76파일2294개 첫 실행은 **2293통과/기대값1실패·경고30**다. 모든 reader 종료 뒤 독립 시험 기대 상수 한 줄(23→24조각)만 고쳤고 해당 파일6개 재시험 통과·경고2다. **고유2294개 최종 통과 증거·실제2300실행/2299통과/초기1실패/미해결0**이며 단일 시험 source snapshot8분할 전부 통과라고 주장하지 않는다. 최종 source1910·정적6exit0·offline wheel340/80/343source의3build/3import exit0·기존 CPU/bytecode·과거 LOCAL 서명1240 동일이다. **전체803파일24344는 수집만·최신 전수 실행0**이다.
+
+사적 root `/tmp/gp787-official.e4N6rI9U` 원문272·audit `7a489d32`/result `14b85fb7` 봉인·옛 원문777/SQL62/lock/원본11/동결45 불변·자기 시험/PG/OCI 잔여0·DB35 I/O0다. Unknown180/source196/oldGap/Credit/slot 쓰기0다. 초기 준비114/55통과·첫 타입4오류·Raw 재생 wrapper의 옛 조각 수 기대 실패는 별도 보존/최종 가산0이며 살아 있는 시험 중 소스 수정·중단/재시작0다. 검토·커밋/main clean은 같은 root의 review/postcommit 기록을 따른다.
+
+**다음 개발·시험 P1-O3/R2-A:** 원래 공식 Create/anchor/Start/exit·재시작·live source/S1, 전체 FD/VMA·dup/fork/shared table·SCM queue/위임·지원 inventory·독립 allocation/end/fence·지연 완료를 닫는다. 기존 필수 ALL 선행 조건을 우회하지 않고 같은 실패/OS를 반복하지 않는다. 이후 같은 사용자GPU/LWS의 기존 중앙 **비영 정산·지원 다중노드 → 동일 설치P2 공식 여정 → 고정P3/RC·안정 source 최종 전수**다. Unknown 소급·새 source/project 우회·선택 기능 확대0·**첫 배포판 미완료**다.
+
+# v0.786 이력 — 실제 OCI 사용자 task 재사용 교정·관련2204통과
 
 [계약·실제/LOCAL·복구·다음](original-task-object-incarnations.md)·[봉인 증거](../evidence/original-task-object-incarnations-2026-10-20.json). 실제 runc 기동의 정상 task 주소 재사용이 pointer-only hash에 EEXIST를 내던 결함을 교정했다. task/file 선택 경로만 원래 pointer+정확한 start ns의 불변16byte key를 사용하며 동일 pair 중복·부분 발행·포화 Gap/256한도·원래 pidfd/current/CAS를 유지한다. typed 구체 클래스 연결도 명시 허용 목록으로 닫았다. 기존 source/S1·Raw COMMIT·archive/headACK·중앙 회계 재사용·새 source 자격/회계기0이다.
 

@@ -1,0 +1,63 @@
+"""Same original wake hook, immutable initiator edges; no new authority."""
+
+import ctypes as c
+import struct
+
+from gpu_platform_evidence.runtime_gsp_diagnostic import TASK_LINEAGE_MODE
+
+from gpu_platform_agent.rm_task_file_capture import _TaskFileCapture, _TaskFileNative, _TaskGraph
+from gpu_platform_agent.runtime_rm_cleanup_probe import check
+
+
+class _TaskLineageNative(_TaskFileNative):
+    MAP_SHAPES = ((1, 16, 16, 256, 0), (2, 4, 24, 256, 0), (2, 4, 4, 256, 0))
+    LINEAGE = True
+
+    def _fresh(self):
+        super()._fresh()
+        check(self.LINEAGE is True)
+
+
+class _LineageGraph(_TaskGraph):
+    def _native_type(self):
+        return _TaskLineageNative
+
+
+class _TaskLineageCapture(_TaskFileCapture):
+    MODE = TASK_LINEAGE_MODE
+    TASK_ROW_BYTES = 24
+
+    def _owned(self):
+        super()._owned()
+        check(type(self) is _TaskLineageCapture and self.MODE == TASK_LINEAGE_MODE)
+        check(self.TASK_ROW_BYTES == 24)
+
+    def _graph_type(self):
+        return _LineageGraph
+
+    def boundary(self, *, init_pid=None):
+        """Only an original observed birth, while caller holds SAME init pidfd.
+
+        The initial main task must occur exactly once in the pre-cut rows.
+        PID reuse is ambiguous, never resolved by rounding proc start ticks.
+        This is a diagnostic lineage root, not a whole process-birth proof.
+        """
+        check(type(init_pid) is int and 1 < init_pid < 2**31)
+        before = super().boundary()
+        check(self.birth is not None and self.native.task_binding is not None)
+        assert self.birth is not None and self.native.task_binding is not None
+        rows = self.native.task_binding[1]
+        matches = []
+        for index in range(before["task_count"]):
+            key, data = c.c_uint32(index), c.create_string_buffer(self.TASK_ROW_BYTES)
+            self.birth._bpf(
+                1, struct.pack("=IIQQQ", rows, 0, c.addressof(key), c.addressof(data), 0)
+            )
+            worker, started, parent = struct.unpack("<3Q", data.raw)
+            check(0 <= parent < index + 1 and started > 0)
+            check(0 < worker >> 32 < 2**31 - 1 and 0 < worker & 0xFFFFFFFF < 2**31 - 1)
+            if worker == init_pid << 32 | init_pid:
+                matches.append(dict(ordinal=index + 1, worker=worker, start_boottime_ns=started))
+        check(super().boundary() == before and len(matches) == 1)
+        self._current()
+        return dict(before, origin_task=matches[0])

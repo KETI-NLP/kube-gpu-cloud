@@ -90,8 +90,11 @@ def native_slot(p, binding, entry):
         b(0x5D, "error", dst=1, src=2)
 
 
-def instructions(state, objects, rows, scope, native, *, owner=None, incarnations=False):
+def instructions(
+    state, objects, rows, scope, native, *, owner=None, incarnations=False, lineage=False
+):
     check(type(incarnations) is bool and (not incarnations or owner is not None))
+    check(type(lineage) is bool and (not lineage or incarnations and owner is not None))
     fds = (state, objects, rows, *native)
     check(len(native) == 3 and len(set(fds)) == len(fds))
     check(all(type(f) is int and 0 <= f < 2**31 for f in fds))
@@ -103,6 +106,8 @@ def instructions(state, objects, rows, scope, native, *, owner=None, incarnation
     _lookup(p, state, -4)
     b(0x15, "exit", dst=0, imm=0)
     e(0xBF, dst=7, src=0)
+    if lineage:
+        e(0x7A, dst=10, off=-328, imm=0)  # Trusted observer root, not a fake task row.
     if owner is not None:
         check(type(owner) is int and 1 < owner < 2**31)
         e(0x85, imm=14)
@@ -116,7 +121,13 @@ def instructions(state, objects, rows, scope, native, *, owner=None, incarnation
             p.address(1, -232)
             e(0xB7, dst=2, imm=8)
             e(0x85, imm=113)
-            b(0x55, "exit", dst=0, imm=0)
+            if lineage:
+                b(0x15, "parent-start-read", dst=0, imm=0)
+                p.admit()  # Unknown initiator read while armed is a Gap, not silent loss.
+                b(0x05, "error")
+                p.label("parent-start-read")
+            else:
+                b(0x55, "exit", dst=0, imm=0)
         _lookup(p, objects, -240)
         b(0x15, "exit", dst=0, imm=0)  # Foreign births do not enter native admission.
         p.label("root-selected")
@@ -132,6 +143,9 @@ def instructions(state, objects, rows, scope, native, *, owner=None, incarnation
         e(0x77, imm=32)
         b(0x15, "owned-parent", dst=0, imm=owner)
         current_task(p, (objects, rows, 0), incarnations=incarnations)
+        if lineage:
+            e(0x61, dst=1, src=10, off=-224)
+            e(0x7B, dst=10, src=1, off=-328)
         p.label("owned-parent")
     e(0x79, dst=8, src=6, off=0)
     b(0x15, "error", dst=8, imm=0)
@@ -173,6 +187,13 @@ def instructions(state, objects, rows, scope, native, *, owner=None, incarnation
     e(0xBF, dst=3, src=0)
     e(0x79, dst=1, src=3, off=8)
     b(0x55, "error", dst=1, imm=0)
+    if lineage:
+        e(0x79, dst=1, src=3, off=16)
+        b(0x55, "error", dst=1, imm=0)
+        e(0x79, dst=1, src=10, off=-328)
+        e(0x79, dst=2, src=10, off=-96)
+        b(0x3D, "error", dst=1, src=2)  # Initiator must precede this original birth.
+        e(0x7B, dst=3, src=1, off=16)
     e(0x79, dst=1, src=10, off=-120)
     e(0x7B, dst=3, src=1, off=8)
     e(0xB7, imm=0)

@@ -68,13 +68,16 @@ class _InitialWakeTrace(_UVMTrace):
     def __init__(self, native, *, rooted=False):
         check(type(rooted) is bool)
         self.rooted = rooted
+        self.lineage = getattr(native, "LINEAGE", False)
+        check(type(self.lineage) is bool and (not self.lineage or rooted))
         self.native = native
         super().__init__(native.current, thread_bound=True)
-        self.pin = native, self.owner, self.cpus, rooted
+        self.pin = native, self.owner, self.cpus, rooted, self.lineage
 
     def _fresh(self):
         super()._fresh()
-        check(self.pin == (self.native, self.owner, self.cpus, self.rooted))
+        check(self.pin == (self.native, self.owner, self.cpus, self.rooted, self.lineage))
+        check(self.lineage == getattr(self.native, "LINEAGE", False))
         self.native._fresh()
         check(self.native.owner == self.owner and self.native.cpus == self.cpus)
 
@@ -96,6 +99,7 @@ class _InitialWakeTrace(_UVMTrace):
             (self.native.map_fd, self.native.records_fd, self.native.active_fd),
             **({"owner": self.owner[0]} if self.rooted else {}),
             incarnations=self.native.INCARNATIONS,
+            lineage=self.lineage,
         )
 
     def _map(self):

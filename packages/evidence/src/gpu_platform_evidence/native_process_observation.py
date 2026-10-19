@@ -109,6 +109,9 @@ def projection(value, registered):
         from gpu_platform_evidence.runtime_task_process_window import window
 
         window(payload["task_window"])  # Full publisher S1 checks the omitted Begin/Ready.
+        if "origin_task" in payload["task_window"]:
+            pid = p["payload"]["process"]["pid"]
+            require(payload["task_window"]["origin_task"]["worker"] == pid << 32 | pid)
     return payload
 
 

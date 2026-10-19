@@ -1,6 +1,16 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
-## v0.786 현재 — 실제 OCI 기동 결함 교정, 새 경로·재설치 없이 기존 계약 유지
+## v0.787 현재 — 같은 관측 경로로 fork worker 연결, 권한·설치 단계 추가0
+
+[계약·실제 영향·잔여](original-user-task-lineage.md)·[봉인 증거](../evidence/original-user-task-lineage-2026-10-20.json). init TGID만 고르던 실제 사용자 관측 누락을 기존 wake hook·불변 initiator 세대·원래 pidfd/origin cut으로 보완했다. 기존 source/S1·Raw COMMIT·전달/복구·중앙 회계를 재사용하고 새 source/key/table/journal/회계기·권한/hook·재설치 단계를 추가하지 않는다. 새 명시 profile만 사용하며 기존 형식과 CPU/bytecode/과거 LOCAL 서명은 유지한다.
+
+같은 승인 Spark의 실제 비특권 init1→GPU fork 자식7 native14/file birth1/import1, 원래 wake31/origin14/native0/clock0/task25 cut·동일 pidfd·자기 자원 정리·기존 controls/prefix 보존을 확인했다. 38body·31hook/54map/value574336byte/FD150·Raw92624byte/24조각29batch다. 실제 구성요소와 LOCAL 서명 재생을 공식 full factory/live 제품 source/S1·LWS·물리/fence·비영 정산 수용으로 올리지 않는다. 이동 syscall 독립 관측0·권위 flags=false다.
+
+관련2294개 첫 실행2293통과/기대값1실패→모두 종료 뒤 독립 기대 한 줄만 교정→해당6개 통과다. **고유2294 최종 통과 증거·실제2300실행/2299통과/초기1실패/미해결0**, 생산14파일 불변이며 단일 시험 source snapshot 전부 통과라고 주장하지 않는다. 정적6exit0·wheel3build/3import·과거1240 동일·전체24344수집만/최신 전수0다. 원문272/audit `7a489d32`/result `14b85fb7`·옛777/SQL62/lock/원본11/동결45 보존·자기 잔여/DB35 I/O0·Unknown/Credit/slot 쓰기0다.
+
+**다음 개발·시험 P1-O3/R2-A:** 공식 Create/anchor/Start/exit·재시작/live source/S1와 전체 FD/VMA/위임·지원 inventory·독립 allocation/end/fence·지연 완료, 이어 같은 사용자GPU/LWS의 기존 중앙 **비영 정산·지원 다중노드 → 동일 설치P2 공식 여정 → 고정P3/RC·안정 source 최종 전수**다. 기존 필수 ALL 검사는 우회하지 않고 같은 실패/OS/승인을 반복하지 않는다. 선택 확대·Unknown 소급·새 source/project 우회0·첫 배포판 미완료다.
+
+## v0.786 이력 — 실제 OCI 기동 결함 교정, 새 경로·재설치 없이 기존 계약 유지
 
 [계약·비용·실패/복구](original-task-object-incarnations.md)·[봉인 결과](../evidence/original-task-object-incarnations-2026-10-20.json). 정상적인 task 주소 재사용을 잘못 거절하던 pointer-only key를 원래 object/start pair로 교정했다. 새 source/인증 key/회계기·임의 subclass/provider·새 관측 hook을 추가하지 않는다. 기존 정확한 pidfd/cut·현재 권한·CAS·불변 이력·부분/중복/포화 Gap·기존 한도를 유지하며 private key 저장량만2048byte 증가한다.
 

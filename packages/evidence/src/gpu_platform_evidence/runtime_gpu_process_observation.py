@@ -44,7 +44,15 @@ def validate(value, binding, started, ready, process, create, deadline, diagnost
     require(len(cid) == 64 and all(c in "0123456789abcdef" for c in cid))
     require(process["cgroup"]["device"] == deadline["cgroup"]["device"])
     require(process["cgroup"]["inode"] != deadline["cgroup"]["inode"])
+    from gpu_platform_evidence.runtime_gsp_diagnostic import TASK_LINEAGE_MODE
+
+    if type(diagnostics) is dict and TASK_LINEAGE_MODE in diagnostics:
+        require(type(value.get("task_window")) is dict)
+        require(value["task_window"].get("mode") == TASK_LINEAGE_MODE)
     if "task_window" in value:
         from gpu_platform_evidence.runtime_task_process_window import before_create
 
         before_create(value["task_window"], diagnostics)
+        if "origin_task" in value["task_window"]:
+            pid = process["process"]["pid"]
+            require(value["task_window"]["origin_task"]["worker"] == pid << 32 | pid)

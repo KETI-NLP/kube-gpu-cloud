@@ -44,6 +44,7 @@ class _TaskFileTrace(_FileTrace):
 
 class _TaskFileCapture(_FileCapture):
     MODE = program.MODE
+    TASK_ROW_BYTES = 16
 
     def __init__(self, current, scope):
         self.birth: _InitialWakeTrace | None = None
@@ -106,7 +107,7 @@ class _TaskFileCapture(_FileCapture):
         original, _ = super().sample()
         assert self.native.task_binding is not None
         _, rows, calls = self.native.task_binding
-        tasks = b"".join(read(rows, i, 16) for i in range(256))
+        tasks = b"".join(read(rows, i, self.TASK_ROW_BYTES) for i in range(256))
         bindings = b"".join(read(calls, i, 4) for i in range(256))
         births = b"".join(read(self.traces[0].shared[6], i, 4) for i in range(1025))
         after = read(birth.map_fd, 0, 64)

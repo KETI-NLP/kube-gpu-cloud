@@ -1,0 +1,290 @@
+{
+  "base": "0f420f872923ebccd2aa099f459f04e9a6a16dbf",
+  "source_files": 1910,
+  "source_updated": [
+    "packages/agent/src/gpu_platform_agent/rm_history_actor_port.py",
+    "packages/agent/src/gpu_platform_agent/rm_task_file_capture.py",
+    "packages/agent/src/gpu_platform_agent/rm_task_generations_capture.py",
+    "packages/agent/src/gpu_platform_agent/rm_task_generations_program.py",
+    "packages/agent/src/gpu_platform_agent/rm_task_lineage_capture.py",
+    "packages/agent/src/gpu_platform_agent/rm_task_lineage_decode.py",
+    "packages/agent/src/gpu_platform_agent/runtime_rm_history_capture.py",
+    "packages/agent/src/gpu_platform_agent/runtime_rm_resource_graph.py",
+    "packages/agent/src/gpu_platform_agent/runtime_rm_user_tasks.py",
+    "packages/agent/src/gpu_platform_agent/runtime_target_driver.py",
+    "packages/evidence/src/gpu_platform_evidence/native_process_observation.py",
+    "packages/evidence/src/gpu_platform_evidence/runtime_gpu_process_observation.py",
+    "packages/evidence/src/gpu_platform_evidence/runtime_gsp_diagnostic.py",
+    "packages/evidence/src/gpu_platform_evidence/runtime_task_process_window.py",
+    "tests/test_joint_history_transport.py",
+    "tests/test_rm_dispatch_windows.py",
+    "tests/test_runtime_user_task_window.py",
+    "tests/test_task_lineage_delivery.py",
+    "tests/test_task_lineage_program.py",
+    "tests/test_task_lineage_s1.py",
+    "tests/test_user_lineage_delivery.py",
+    "tests/test_user_lineage_window.py"
+  ],
+  "related_files": 76,
+  "related_collected": 2294,
+  "related_executed": 2300,
+  "related_actual_passed": 2299,
+  "related_initial_failed": 1,
+  "related_unresolved_failed": 0,
+  "related_unique_passed": 2294,
+  "related_errors": 0,
+  "related_skipped": 0,
+  "new_cases_included": 90,
+  "parts": [
+    {
+      "label": "verified-0",
+      "cases": 287,
+      "passed": 287,
+      "failed": 0,
+      "warnings": 4
+    },
+    {
+      "label": "verified-1",
+      "cases": 287,
+      "passed": 287,
+      "failed": 0,
+      "warnings": 3
+    },
+    {
+      "label": "verified-2",
+      "cases": 287,
+      "passed": 287,
+      "failed": 0,
+      "warnings": 5
+    },
+    {
+      "label": "verified-3",
+      "cases": 287,
+      "passed": 287,
+      "failed": 0,
+      "warnings": 4
+    },
+    {
+      "label": "verified-4",
+      "cases": 287,
+      "passed": 287,
+      "failed": 0,
+      "warnings": 4
+    },
+    {
+      "label": "verified-5",
+      "cases": 287,
+      "passed": 287,
+      "failed": 0,
+      "warnings": 2
+    },
+    {
+      "label": "verified-6",
+      "cases": 286,
+      "passed": 286,
+      "failed": 0,
+      "warnings": 2
+    },
+    {
+      "label": "verified-7",
+      "cases": 286,
+      "passed": 285,
+      "failed": 1,
+      "warnings": 6
+    }
+  ],
+  "warnings": 30,
+  "targeted_correction": {
+    "file": "tests/test_task_lineage_delivery.py",
+    "only_literal_expectation_changed": true,
+    "production_source_unchanged": true,
+    "cases": 6,
+    "actual_exit": 0,
+    "warnings": 2,
+    "duplicates_not_added_to_unique": 5,
+    "initial_failure_preserved": true,
+    "all_other_test_sources_unchanged": true
+  },
+  "single_whole_related_test_source_snapshot": false,
+  "whole": {
+    "files": 803,
+    "collected": 24344,
+    "executed": 0
+  },
+  "preparation": {
+    "cpu_passed": 114,
+    "fast_passed": 55,
+    "added_to_final": 0,
+    "static_first_mypy_errors": 4,
+    "first_replay_fixed_chunk_expectation_failed": true
+  },
+  "SQL62_lock_original11_frozen45_preserved": true,
+  "old_raw_refs_unchanged": 777,
+  "legacy_signed_local_DBs": 1240,
+  "actual_component": {
+    "kind": "result",
+    "error": null,
+    "stage": "delete",
+    "cleanup_errors": [],
+    "records": [
+      {
+        "operation": "create",
+        "exit_code": 0,
+        "stdout_bytes": 0
+      },
+      {
+        "operation": "state",
+        "exit_code": 0,
+        "stdout_bytes": 357
+      },
+      {
+        "operation": "start",
+        "exit_code": 0,
+        "stdout_bytes": 0
+      },
+      {
+        "operation": "state",
+        "exit_code": 0,
+        "stdout_bytes": 351
+      },
+      {
+        "operation": "delete",
+        "exit_code": 0,
+        "stdout_bytes": 0
+      }
+    ],
+    "observed": {
+      "host_init_pid": 3576980,
+      "container_pid": 1,
+      "uid": 65532,
+      "gid": 65532,
+      "cgroup_before_Start_and_after_exec_same": true,
+      "original_pidfd_before_Start_and_through_run": true,
+      "original_namespaces_same_after_Start": true,
+      "program_not_run_before_Start": true,
+      "original_pidfd_rejects_after_exit": true,
+      "runc_state_stopped": true,
+      "runc_delete": true,
+      "product_source_or_allocation_fence_or_settlement_authority": false
+    },
+    "user_report": {
+      "error": null,
+      "cleanup_errors": [],
+      "root_free_consumed_once": 2,
+      "FD_set_restored": true,
+      "current_checks": 31,
+      "uid": 65532,
+      "gid": 65532,
+      "container_pid": 7,
+      "security": {
+        "CapInh": "0000000000000000",
+        "CapPrm": "0000000000000000",
+        "CapEff": "0000000000000000",
+        "CapBnd": "0000000000000000",
+        "CapAmb": "0000000000000000",
+        "NoNewPrivs": "1"
+      },
+      "whole_return_or_accounting_authority": false
+    },
+    "decoded": {
+      "after_cut_user_calls": 14,
+      "task_generations": 31,
+      "selected_user_task_generations": 1,
+      "native_calls": 14,
+      "file_births": 1,
+      "imports": 1,
+      "original_wake_initiator_edges": true,
+      "target_cgroup_placement_verified": true,
+      "move_syscall_independently_observed": false,
+      "user_UID65532": true,
+      "original_pidfd_held_before_Start_and_through_Raw": true,
+      "init_made_native_calls": false,
+      "origin_task_ordinal": 14,
+      "call_TGIDs": [
+        3576997
+      ],
+      "original_product_source_S1_or_physical_authority": false
+    },
+    "observer_links": 31,
+    "trace_closed": true,
+    "trace_close_result": true,
+    "own_fixture_removed": true,
+    "own_cgroup_removed": true,
+    "existing_Pod_and_helper_controls_preserved": true,
+    "existing_Pod_siblings_preserved": true,
+    "private_mount_namespace": true,
+    "own_tmpfs_removed": true,
+    "parent_FD_set_restored": true,
+    "product_DB_IO": 0,
+    "original_product_source_S1_or_physical_settlement_acceptance": false
+  },
+  "actual_resources": {
+    "kind": "temporary-observer-resources",
+    "maps": 54,
+    "value_bytes": 574336,
+    "private_task_key_bytes": 4096,
+    "private_task_extra_value_bytes": 2048,
+    "FDs": 150,
+    "key_size": 16,
+    "kernel_overhead_excluded": true
+  },
+  "actual_cut": {
+    "kind": "OCI-helper-cut",
+    "cut": {
+      "profile": "original-task-process-window/v2",
+      "mode": "rm-native-task-file-lineage",
+      "begin_sha256": "1111111111111111111111111111111111111111111111111111111111111111",
+      "ready_sha256": "2222222222222222222222222222222222222222222222222222222222222222",
+      "native_calls": 0,
+      "native_clock": 0,
+      "task_count": 25,
+      "observer_worker": 15362513905816608,
+      "observer_start_ticks": 37985154,
+      "origin_task": {
+        "ordinal": 14,
+        "worker": 15363012122023060,
+        "start_boottime_ns": 379856361508825
+      }
+    },
+    "host_init_pid": 3576980,
+    "uid": 65532,
+    "cgroup": "/kubepods.slice/kubepods-besteffort.slice/kubepods-besteffort-pod5a209c69_1b17_49fe_bf2c_6e3d564e8750.slice/gp787-f6968ddff6604b21ae169017513f9f5b/container-gp787-f6968ddff6604b21ae169017513f9f5b",
+    "original_product_source_or_S1": false
+  },
+  "actual_raw_replay": {
+    "actual_stdout_sha256": "6d04161377da39322e6c92a6bbbdd8b7f3f7e3bd6ad629ea09de02403498a0b8",
+    "frame_sha256": "1a9782d400f86101dbe905e490e81f3dc7c76fed78263cbdcb0a58cc3a78b64b",
+    "frame_bytes": 92624,
+    "initial_wake_tasks": 31,
+    "origin_task_ordinal": 14,
+    "native_calls": 14,
+    "init_made_native_calls": false,
+    "after_cut_child_calls": 14,
+    "selected_child_tasks": 1,
+    "first_opaque_FD_registration_retained": true,
+    "fragments": 24,
+    "batches": 29,
+    "reassembled_actual_Raw_identical": true,
+    "LOCAL_TEST_scope_and_signature_not_live_source_S1": true,
+    "user_process_physical_or_settlement_acceptance": false
+  },
+  "own_live_test_PG_or_helper_PIDs": [],
+  "DB35_IO": 0,
+  "first_release_complete": false,
+  "version": "v0.787",
+  "db_schema": 62,
+  "evidence_root": "/tmp/gp787-official.e4N6rI9U",
+  "raw_reference_count": 272,
+  "audit_script_sha256": "7a489d32f51546a569fc1975f2a9202ff251509ade06a6c2e45dc93204c8a931",
+  "audit_result_sha256": "14b85fb77c8451bc6e6f40bf6a13c04469731787504e3b844915877142d625bc",
+  "actual_producer_modules": 38,
+  "actual_cgroup_evidence_limit": "Initial-wake initiators and completed Create/Start/Raw placement only; no independently captured move syscall",
+  "actual_original_factory_or_live_product_source_S1": false,
+  "physical_or_settlement_authority": false,
+  "offline_wheel_source_counts": {
+    "agent": 340,
+    "evidence": 80,
+    "server": 343
+  },
+  "next_ticket": "P1-O3/R2-A original official startup/source/S1 and independent allocation/end/fence; real user LWS nonzero central settlement/multinode then same-install P2 and fixed P3/RC"
+}

@@ -1,6 +1,16 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
-## v0.786 현재 — P1-O3/R2-A 실제 OCI 구성요소 통과, 공식 source/S1 수용 잔여
+## v0.787 현재 — P1-O3/R2-A fork worker 관측 연결, 공식 수용 잔여
+
+[계약·영향·실제/LOCAL·다음](../../design/original-user-task-lineage.md)·[봉인 증거](../../evidence/original-user-task-lineage-2026-10-20.json). 원래 init TGID만 고르던 누락을 같은 wake hook의 관측 initiator 세대·원래 pidfd·Start 전 origin cut으로 연결했다. 새 명시 profile만 사용하고 기존 source/S1·Raw COMMIT·archive/headACK·중앙 usage/release·원장·Credit을 재사용한다. 권한/hook/새 source·키·회계기0·모든 물리/회계 권위 flags=false다.
+
+같은 승인 Spark에서 **GPU 없는 비특권 init1→fork 자식7 native14/file birth1/import1**, 원래 wake31·origin14/native0/clock0/task25 cut·같은 pidfd 생존 중 Raw 읽기·Root2 단회 Free·FD/자식/trace/자기 cgroup/tmpfs 정리·기존 controls/prefix 보존을 확인했다. 실제38body·31hook/54map/value574336byte/FD150·Raw92624byte/24조각29batch다. 이는 실제 OCI 구성요소이며 공식 full factory/live 제품 source/S1·LWS·독립 allocation/end/fence·비영 정산 수용은 아니다. LOCAL marker/재생·exit/ACK·callback 반환으로 승격하지 않는다.
+
+관련76파일2294개 첫 실행2293통과/기대값1실패→독립 기대 상수 한 줄만 교정 후 해당6개 통과다. 생산14파일 불변·**고유2294 최종 통과 증거, 실제2300실행/2299통과/초기1실패/미해결0**·경고30+2다. 단일 시험 source snapshot 전부 통과와 구분한다. 최종 source1910·정적6exit0·wheel340/80/343source3build/3import·과거 LOCAL 서명1240/CPU/bytecode 동일이다. **전체803파일24344는 수집만/최신 전수0**이다. 원문272/audit `7a489d32`/result `14b85fb7`·옛777/SQL62/lock/원본11/동결45 보존·자기 잔여0·DB35 I/O0·Unknown/Credit/slot 쓰기0다.
+
+**다음 필수 개발·시험 P1-O3/R2-A:** 원래 공식 Create/anchor/Start/exit·재시작·live source/S1, 전체 FD/VMA·dup/fork/shared table·SCM queue/위임·지원 inventory/다른 constructor/MIG·독립 allocation/end/fence·지연 완료다. 기존 필수 ALL 선행 조건은 유지하며 같은 실패/OS/승인 반복으로 대체하지 않는다. 이어 같은 사용자GPU/LWS의 기존 중앙 **비영 정산·지원 다중노드 → 동일 설치P2 API/CLI/worker 여정 → 고정P3/RC·안정 source 최종 전수**다. Unknown 소급·새 source/project 우회·선택 기능 확대0·**첫 배포판 미완료**다.
+
+## v0.786 이력 — P1-O3/R2-A 실제 OCI 구성요소 통과, 공식 source/S1 수용 잔여
 
 [원래 task 재사용 계약·복구](../../design/original-task-object-incarnations.md)·[봉인 증거](../../evidence/original-task-object-incarnations-2026-10-20.json). pointer+정확한 start ns의 불변 key로 실제 runc 주소 재사용을 교정하고 엄격한 typed 구체 클래스 연결을 보강했다. 원래 pidfd/cut·current/CAS·256한도·중복/부분/포화 Gap과 기존 source/S1·전달·중앙 회계를 유지한다.
 

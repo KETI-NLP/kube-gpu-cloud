@@ -1,6 +1,18 @@
 # 05 — 개발·시험·빌드·증거 기록 실행 안내
 
-## v0.786 현재 — 실제 OCI 구성요소·고정 source 최종2204통과
+## v0.787 현재 — fork worker·실제/LOCAL 분리와 기대값 교정 검증
+
+[계약·영향·실패·잔여](../../design/original-user-task-lineage.md)·[봉인 증거](../../evidence/original-user-task-lineage-2026-10-20.json). 사적 root `/tmp/gp787-official.e4N6rI9U`의 `static-final2`, `verified-0`..`verified-7`, `delivery-final`, `static-final3`는 종료한 불변 출력이다. **같은 목적지에 재실행/덮어쓰기하지 않는다.** 정상 호스트 custody·offline cache·없는 kubeconfig·새 짧은 /tmp PostgreSQL만 사용했고 DB35는 열지 않았다.
+
+8분할은 관련76파일2294개를 전부 실행해2293통과/기대값1실패·경고30이다. 모든 reader 종료 후 `test_task_lineage_delivery.py`의 독립 시험 기대 한 줄만23조각/28batch→24조각/29batch로 교정했다. 같은 파일6개 재시험 통과·경고2, 다른 시험 source·생산14파일 불변·외부 import 없음과 JUnit/선택ID/전후SHA를 대조했다. **고유2294개 최종 통과 증거, 실제2300실행/2299통과/초기1실패/미해결0**이다. 수정 전후를 한 시험 source snapshot 전부 통과로 합치지 않는다. 중복5개와 준비114/55통과는 고유 수에 가산0이다. 초기 타입4오류·실제 Raw 재생 wrapper 조각 수 기대 실패도 보존했다.
+
+최종 source1910·정적6exit0·offline wheel340/80/343source의3build/3import exit0·CPU 원문/record ID·기본40/window4/buffer6/file8/옛wake1 및 rooted/incarnation wake3/bound native4 byte 동일·과거 LOCAL 서명1240 재생/파일 동일이다. **전체803파일24344는 수집만/최신 전수 실행0**이다.
+
+`preflight.py` 읽기22exit0 후 `actual-final-run.py`의 실제38body는 같은 승인 Spark/helper에서 GPU 없는 비특권 init1→fork 자식7의 native14/file birth1/import1과 원래 wake31/origin14/native0/clock0/task25 cut·원래 pidfd 보유를 검증했다. 임시31hook/54map/value574336byte/FD150·33program load/miss0·Root2 단회 Free·자식 회수/FD복원/정리 오류0·runc5/전후22명령exit0·기존22prefix/Pod/helper controls/sibling 보존이다. `replay-final.py`의 두 새 interpreter는 같은 Raw92624byte/24조각29batch를 동일 재생·재조립했다. 원문272/audit `7a489d32`/result `14b85fb7`·옛777/SQL62/lock/원본11/동결45 보존·자기 잔여0·DB35 I/O0다.
+
+실제 구성요소와 LOCAL cut/서명은 공식 full factory/live 제품 source/S1·LWS·physical/fence·비영 정산 수용이 아니다. 이동 syscall 독립 관측0·권위 flags=false, 기존 ALL 선행 검사를 우회하지 않는다. 다음 P1-O3/R2-A 공식 경로/current·전체 FD/VMA/위임·지원 inventory·독립 allocation/end/fence·지연 완료, 같은 사용자GPU/LWS **비영 중앙 정산/지원 다중노드 → 동일 설치P2 → 고정P3/RC·안정 source 최종 전수**를 개발·시험한다. 같은 실패/승인/OS 반복·Unknown 해제·선택 확대0·첫 배포판 미완료다.
+
+## v0.786 이력 — 실제 OCI 구성요소·고정 source 최종2204통과
 
 [계약·영향·실패/복구](../../design/original-task-object-incarnations.md)·[검증 결과](../../evidence/original-task-object-incarnations-2026-10-20.json). 고정 source1903 **관련71파일2204수집/실행/통과·신규26·실패/오류/skip0·경고29**·276×4+275×4다. 정적6exit0·offline wheel338/80/343source의3build/3import exit0·기존 CPU 원문/record ID·기본40/window4/buffer6/file8/옛wake1 byte·과거 LOCAL 서명1240 재생/파일 동일이다. **전체798파일24254는 수집만·최신 전수 실행0**이다.
 
