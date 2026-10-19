@@ -1,6 +1,16 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
-## v0.753 현재 — 추가 수집 승인 해소·실제 root 요청 포착·다음은 원래 source 결속
+## v0.754 현재 — 최신 whole ARM payload·ALL 입력 거절 원인·전수 진행
+
+[설치/버전 원인/다음 구현](../../design/current-arm-r580-mode-diagnosis.md)·[봉인 증거](../../evidence/current-arm-r580-mode-diagnosis-2026-10-19.json). sourcecd649fd/1751의 actor/root decoder를 포함한770payload를 같은 승인 envelope의 새 불변 ARM prefix에 실제 설치·정리 뒤 해시 재검증했다. 기존22prefix·원문 보존·임시 Pod/정책 원래UID 정리·208/208명령exit0이다. 공식 GSP/V6 readonly→ALL2 거절/current36·부모FD 복원·actor생성0이며 API/worker rollout·source/S1·GPU/정산 수용은 아니다.
+
+exact580의 실제 NVML SHA와 같은 Ubuntu 서명 공개 ELF를 DATA로 분석해 mode>2의 status2 거절이 GPU별 dispatch보다 앞선 입력 검사임을 확인했다. 공식header ABI와28정적 assertion을 대조·통과했다. **같은580 ALL3·권한 추가·OS/hook 반복은 다음 작업에서 제외한다.** partial mode 합집합·기존 RM diagnostic 승격이나 ALL삭제/자동fallback은 하지 않는다.
+
+Go 일반/race 각각 **고유664통과·실패/skip0**·계약검사4exit0다. Python **704파일22448수집 뒤 동일8partition 실제 실행 중**, 02:41:33UTC1587 닫힌 통과/실패·skip0·8live/0terminal snapshot이며 최종전수 아니다. reader의 main exactHEAD/clean/source1751/frozen45를 유지하기 위해 문서 전용 작업트리에서 검토·커밋하고 실제 terminal 전 main 통합0이다. 이전21492/21544/관련565가산0·관측timeout 재시작0이다.
+
+다음 **P1-O3/R2**: exact580 CLASS/Subdevice의 새 명시적 적격 계약·context-less/공유/위임/지연/GSP·포화/MIG/개별오류/PID경쟁·독립 allocation/end/fence/FD-VMA를 함께 검증한다. 원래 source/S1/current custody→실제capture→기존 내구 raw/headACK/archive·철회/응답유실/재시작을 잇는다. 그 뒤 동일 사용자GPU/LWS·기존 중앙 **비영** 정산/지원 다중노드→동일 설치P2→고정P3/RC 및 현재전수 terminal감사다. Unknown/DB35/중앙 회계·권한/CAS 경계 유지·첫 배포판 미완료다.
+
+## v0.753 이력 — 추가 수집 승인 해소·실제 root 요청 포착·다음은 원래 source 결속
 
 [실제 검증/보정](../../design/gsp-root-request-actual-capture.md)·[봉인 기록](../../evidence/gsp-root-request-actual-capture-2026-10-19.json). 승인된 같은 Spark/helper의2hook/328byte/최대8FD/arm RUN1/선택224byte를 실제 실행했다. root class0의 기존 decoder 거절을 공개580 원문과 대조해 한정 보정하고 실제 재시험에서 byte 일치/오류·miss0/FD복원·자기CUDA16KiB/API15회0·Free/context/exit0을 확인했다. 첫 실패도 보존했다. 추가 수집 승인 대기는 해소됐으며 같은 범위를 다시 질문하지 않는다.
 

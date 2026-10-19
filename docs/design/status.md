@@ -1,4 +1,14 @@
-# v0.753 현재 — 승인된 실제 OS-copy 수집·NV01_ROOT 해석 보정
+# v0.754 현재 — 최신 ARM 설치·exact580 ALL 입력 한계 확정·전수 진행
+
+[설치/원인/다음 구현](current-arm-r580-mode-diagnosis.md)·[봉인 기록](../evidence/current-arm-r580-mode-diagnosis-2026-10-19.json). sourcecd649fd/1751의 actor·root decoder를 포함한 새 offline ARM prefix를 같은 승인 envelope로 실제 설치했다.770payload/45regular+manifest를 정리 뒤 다시 해시 검증·기존22prefix 보존·임시 Pod/정책 원래UID 철회·Kubernetes208/208exit0이다. GSP/V6 readonly→기존 ALL2 거절/current36·부모FD 복원·actor생성0이며 API/worker rollout·source/S1·GPU/정산 수용은 아니다.
+
+현재 Spark NVML과 동일 SHA의 Ubuntu 서명 exact580 package를 DATA로 분석해 **mode>2가 GPU별 dispatch 전에 status2로 거절됨**을 확인했다.28정적 assertion 통과·공식580header의 host ABI24/offset4를 대조했다. 실제 branch trace가 아니며 partial mode 합집합/RM diagnostic을 physical로 승격하지 않는다. 같은580 ALL3·권한 추가·완료 OS/hook 재시험은 다음 작업이 아니다.
+
+Go 일반/race 각각 동일 **고유664통과·실패/skip0**·build/vet 포함5명령exit0·계약검사4exit0다. Python **704파일22448수집 후 원래8partition 실제 실행 중**, 02:41:33UTC snapshot **1587 닫힌 통과/관측실패·skip0/8live·0terminal**이며 최종 전수 통과가 아니다. 이전21492/21544/관련565가산0·source/HEAD/clean/frozen45 고정이므로 문서 전용 작업트리에 먼저 기록·커밋하며 원래 reader 종료 전 main 통합0이다.
+
+다음 **P1-O3/R2**는 exact580 CLASS/Subdevice의 새 명시적 적격 범위·실패/공유/위임/지연/GSP·독립 allocation/end/fence/FD-VMA와 원래 source/S1/current→기존 raw/headACK/archive·철회/유실/재시작이다. 이어 같은 사용자GPU/LWS·중앙 **비영** 정산/다중노드→동일 설치P2→고정P3/RC·현재 전수 최종감사다. 동일 승인 재질문·ALL삭제/자동fallback·Unknown/DB35/중앙 회계 변경0·첫 배포판 미완료다.
+
+# v0.753 이력 — 승인된 실제 OS-copy 수집·NV01_ROOT 해석 보정
 
 [실제 결과/보정/잔여](gsp-root-request-actual-capture.md)·[봉인 증거](../evidence/gsp-root-request-actual-capture-2026-10-19.json). 사용자의 명시 승인으로 추가2hook 수집 대기를 해소했고 같은 Spark/helper에서 실제 실행했다. 첫 요청은 copy 전후112byte 일치에도 object/class0을 기존 decoder가 거절했다. 공개 R580의 NV01_ROOT=0과 대조해 parent/object/class가 모두0인 닫힌 root 요청만 보존하도록 보정했다. 부분 zero 조합/기존 권한·CAS·false 권위는 유지한다.
 

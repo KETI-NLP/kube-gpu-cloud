@@ -1,6 +1,14 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
-## v0.753 현재 — 승인된 실제 수집 실행·발견된 decoder 한 곳만 보정
+## v0.754 현재 — 달라진 payload만 설치·불가능한 같은 ALL 재시험 종료
+
+[현재 ARM 설치/버전 입력 제한](current-arm-r580-mode-diagnosis.md)·[봉인 근거](../evidence/current-arm-r580-mode-diagnosis-2026-10-19.json). actor/root decoder가 달라진 현재source1751의 새770payload를 같은 승인 범위에 실제 설치·정리 뒤 SHA 확인·기존22prefix 보존했다. API/worker rollout·source/S1·physical 수용으로 과장하지 않는다. 동일 범위의 재승인이나 빈 stage의 새cleanup 작업은 추가하지 않았다.
+
+실제 Spark와 **동일 NVML SHA의 서명 공개580**에서 mode>2가 GPU별 dispatch 전에 오류2가 되는 입력 분기를28정적 assertion/공식header ABI로 확인했다. 같은580 ALL3를 권한·OS·hook 반복으로 해결하려는 경로는 중단한다. 기존 diagnostic 승격/부분mode 합집합/ALL삭제 대신 명시적580 적격 범위와 독립 allocation/end/fence·원래 source/S1를 함께 검증한다. 첫 배포판 범위·중앙 회계·Unknown 경계는 낮추지 않는다.
+
+Go 일반/race 각각 고유664통과, Python704파일22448은 동일 원래8partition 실제 실행 중이다. 02:41:33UTC1587 닫힌통과·실패/skip0은 snapshot이고 최종전수가 아니다. main reader의 fixedHEAD/clean/source/frozen guard 때문에 문서 전용 작업트리에 먼저 검증·커밋하고 terminal 전 통합하지 않는다. 다음 P1-O3/R2 원래 source/S1·적격 전체관측→동일 사용자GPU/LWS·비영중앙정산/다중노드→동일설치P2→고정P3/RC·전수최종감사이며 선택 기능0·첫 배포판 미완료다.
+
+## v0.753 이력 — 승인된 실제 수집 실행·발견된 decoder 한 곳만 보정
 
 [실제2hook 수집/보정](gsp-root-request-actual-capture.md)·[봉인 기록](../evidence/gsp-root-request-actual-capture-2026-10-19.json). 사용자의 승인으로 미확정 범위를 해소하고 실제 같은 Spark/helper에서 실행했다. 실제 원문은 포착됐지만 root class0을 가정하지 못한 decoder가 거절해, 공개580 ABI와 닫힌 root 형태만 한정 보정했다. 관측 bytecode/권한·기존 회계는 그대로고 실제 재시험에서224byte 일치/miss0/FD복원·자기CUDA 정리를 확인했다. 동일 범위의 승인 재요청·readonly/OS 반복을 하지 않는다.
 
