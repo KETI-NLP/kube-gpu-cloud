@@ -1,4 +1,14 @@
-# v0.791 현재 — 실제 S1 헤더 검증 결함 수정·원래 native 준비/정상 종료
+# v0.792 현재 — 예약 전 원래 poll의 현재 권한/UID 보완·기존 Unknown 입력 확인
+
+[계약·실제/로컬·잔여](original-native-current-access.md)·[봉인 증거](../evidence/original-native-current-access-2026-10-20.json). 초기만 검사하던 제한 SSAR/UID를 같은 원래 TLS 포트의 poll에서도 재검사하도록 보완했다. SSR 전후 신원·정확한 bool/echo/denied 모순·GET name/UID/deletion과 활성화 전 bootstrap current를 확인한다. 권한 확대/철회·대상 교체는 예약 전에 거절하며 기존 handoff/명시 close·중앙 회계/current/CAS는 유지한다. 고정 source1914 **관련9파일300수집/실행/통과·신규25·경고2·실패/오류/skip0·정적5exit0·이번 전체 수집/실행0**다. 철회/경쟁/정리는 CPU/AST fixture이며 실제 RBAC 철회는 하지 않았다.
+
+같은 승인 WS1/Memory holder에서 실제 **초기와 poll의 SSAR22/UID GET5·bootstrap current→같은 원래 close/FD·namespace 복원/자격 제거→Popen exit0**을 확인했다. bind/예약/activate/Create/Start0·새 빈 S1 준비1/기존 native root/route 보존·자기 Pod1/정책1 UID 정리·빈 underlay1 보존·825/46/28prefix/sibling/제품6 이전 기준 동일·image718/rollout0이다. API 업무 필드(Credit 조회시각 제외)는 전후 같다. 원문305/audit `853d8edd`/result `7010ec44`·옛508/259/338/657/22·SQL62/lock/원본11/동결45 보존·자기 live0·DB35 I/O0다.
+
+기존 Unknown180/exposure blocked/quota reserved_gpu2/cap2를 보존했다. 과거 원래 tool handle은 missing이며 terminal/물리 권위로 읽지 않았다. 확인한 WS1의 원래 host S1 부재·같은 pin/빈 native root·source4 원문/ACK/quarantine0·현재 registration4/session0을 읽기 전용/전후 SHA-stat 동일로 확인했다. 기존 committed-copy recovery는 호출하지 않았다. 빈 기록/404·새 source/Close로 소급 증명하지 않는다.
+
+**다음 P1-O3/R2-A:** 이번 감사/Memory/ALL/준비 poll 반복이 아니라 whole native factory의 Create·anchor·Start/exit·재시작·live 관측 source/S1·전체 FD/VMA/위임·지원 inventory/지연 완료·독립 allocation/end/fence를 구현/수용한다. 기존 Unknown은 적격 독립 복구 입력 없이 해제/우회하지 않는다. 같은 LWS 비영 중앙 정산/지원 다중노드 → 동일 설치P2 → 고정P3/RC·안정 source 전수가 남는다. 최신 전체 설치/사용자 GPU/정산 수용 아님·**첫 배포판 미완료**다.
+
+# v0.791 이력 — 실제 S1 헤더 검증 결함 수정·원래 native 준비/정상 종료
 
 [계약·실제/TEST·실패·다음](original-bootstrap-header-scope.md)·[봉인 증거](../evidence/original-bootstrap-header-scope-2026-10-20.json). 실제 S1은 scope3개만 최상위에 넣지만 startup 검증은 target 전체를 펼치던 불일치를 수정했다. 전체 선언/digest 결속은 유지한다. 실제 /tmp S1→CPU pipe·확장 위조/target 교체 거절을 추가했고 source1913 **8파일275수집/실행/통과·신규5·경고2·실패/오류/skip0·정적5exit0·이번 전체 수집/실행0**다. 준비61은 가산하지 않았다.
 

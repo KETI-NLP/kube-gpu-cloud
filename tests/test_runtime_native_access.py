@@ -1,0 +1,316 @@
+"""CPU/AST protocol tests only; no Kubernetes, host, GPU or authority positives."""
+
+import ast
+import copy
+import inspect
+from types import SimpleNamespace
+
+import pytest
+
+from scripts import runtime_first_serving as serving
+from scripts import runtime_original_native_frame as native
+
+SUBJECT = "system:serviceaccount:TEST-user:agent-execution"
+CHECKS = [
+    dict(attributes=dict(group="", resource="nodes", name="TEST-node", verb="get"), allowed=True),
+    dict(attributes=dict(group="", resource="namespaces", verb="list"), allowed=False),
+    dict(
+        attributes=dict(group="", resource="secrets", namespace="TEST-user", verb="get"),
+        allowed=False,
+    ),
+]
+GETS = [
+    dict(path="/api/v1/nodes/TEST-node", uid="TEST-node-uid"),
+    dict(path="/api/v1/namespaces/TEST-user", uid="TEST-namespace-uid"),
+]
+
+
+class TLSFixture:
+    def __init__(self, fault=None):
+        self.fault = fault
+        self.calls = []
+        self.identities = 0
+
+    def request(self, method, path, body=None):
+        self.calls.append((method, path, copy.deepcopy(body)))
+        if self.fault == "HTTP":
+            raise RuntimeError("TEST-unavailable")
+        if path.endswith("/selfsubjectreviews"):
+            self.identities += 1
+            subject = (
+                "foreign"
+                if self.fault == "subject"
+                or (self.fault == "late-subject" and self.identities % 2 == 0)
+                else SUBJECT
+            )
+            return dict(
+                apiVersion="authentication.k8s.io/v1",
+                kind="foreign" if self.fault == "identity-kind" else "SelfSubjectReview",
+                status=dict(userInfo=dict(username=subject)),
+            )
+        if path.endswith("/selfsubjectaccessreviews"):
+            attrs = copy.deepcopy(body["spec"]["resourceAttributes"])
+            allowed = next(c["allowed"] for c in CHECKS if c["attributes"] == attrs)
+            status = dict(allowed=allowed)
+            if self.fault == "revoked" and allowed:
+                status["allowed"] = False
+            if self.fault == "escalated" and not allowed:
+                status["allowed"] = True
+            if self.fault == "integer":
+                status["allowed"] = int(allowed)
+            if self.fault == "evaluation":
+                status["evaluationError"] = "TEST"
+            if self.fault == "contradiction":
+                status["denied"] = True
+            if self.fault == "denied-type":
+                status["denied"] = 0
+            if self.fault == "echo":
+                attrs["verb"] = "create"
+            if self.fault == "mutate-request":
+                body["spec"]["resourceAttributes"]["verb"] = "create"
+            if self.fault == "core-omitempty":
+                attrs.pop("group")
+            return dict(
+                apiVersion="foreign" if self.fault == "apiVersion" else "authorization.k8s.io/v1",
+                kind="foreign" if self.fault == "access-kind" else "SelfSubjectAccessReview",
+                spec=dict(resourceAttributes=attrs),
+                status=status,
+            )
+        expected = next(g for g in GETS if g["path"] == path)
+        metadata = dict(name=path.rsplit("/", 1)[1], uid=expected["uid"])
+        if self.fault == "UID":
+            metadata["uid"] = "foreign"
+        if self.fault == "name":
+            metadata["name"] = "foreign"
+        if self.fault == "deleting":
+            metadata["deletionTimestamp"] = "TEST"
+        return dict(metadata=metadata)
+
+
+@pytest.mark.parametrize("fault", [None, "core-omitempty"])
+def test_fresh_access_and_identity_bracket_exact_GET_only_policy(fault):
+    port = TLSFixture(fault)
+    before = copy.deepcopy((CHECKS, GETS))
+    assert native.review_native_access(port, SUBJECT, CHECKS, GETS) is None
+    assert (CHECKS, GETS) == before
+    assert len(port.calls) == 7 and port.identities == 2
+    assert port.calls[0][1].endswith("/selfsubjectreviews")
+    assert port.calls[-1][1].endswith("/selfsubjectreviews")
+    assert all(
+        method == "GET" or path.endswith(("/selfsubjectreviews", "/selfsubjectaccessreviews"))
+        for method, path, _ in port.calls
+    )
+
+
+@pytest.mark.parametrize(
+    "fault",
+    [
+        "HTTP",
+        "subject",
+        "late-subject",
+        "identity-kind",
+        "revoked",
+        "escalated",
+        "integer",
+        "evaluation",
+        "contradiction",
+        "denied-type",
+        "echo",
+        "mutate-request",
+        "apiVersion",
+        "access-kind",
+        "UID",
+        "name",
+        "deleting",
+    ],
+)
+def test_each_fresh_revocation_or_target_change_denies_without_mutating_policy(fault):
+    before = copy.deepcopy((CHECKS, GETS))
+    with pytest.raises((ValueError, RuntimeError)):
+        native.review_native_access(TLSFixture(fault), SUBJECT, CHECKS, GETS)
+    assert (CHECKS, GETS) == before
+
+
+def test_same_port_does_not_cache_success_or_negative_reply():
+    port = TLSFixture()
+    native.review_native_access(port, SUBJECT, CHECKS, GETS)
+    port.fault = "revoked"
+    with pytest.raises(ValueError):
+        native.review_native_access(port, SUBJECT, CHECKS, GETS)
+    port.fault = None
+    native.review_native_access(port, SUBJECT, CHECKS, GETS)
+    assert port.identities == 5
+
+
+def branch(operation):
+    tree = ast.parse(inspect.getsource(native._main))
+    found = [
+        n
+        for n in ast.walk(tree)
+        if isinstance(n, ast.If)
+        and isinstance(n.test, ast.Compare)
+        and isinstance(n.test.left, ast.Name)
+        and n.test.left.id == "op"
+        and len(n.test.comparators) == 1
+        and isinstance(n.test.comparators[0], ast.Constant)
+        and n.test.comparators[0].value == operation
+    ]
+    assert len(found) == 1
+    return compile(
+        ast.Module(body=found[0].body, type_ignores=[]), "<actual-native-branch-TEST>", "exec"
+    )
+
+
+def poll_environment(fault=None, *, activated=False):
+    calls = []
+    port = TLSFixture(fault)
+
+    def note(label):
+        return lambda *a, **k: calls.append((label, a, k))
+
+    env = dict(
+        driver=SimpleNamespace(activation_attempted=True, start_attempted=False)
+        if activated
+        else None,
+        normal=SimpleNamespace(current=note("normal")),
+        review_native_access=native.review_native_access,
+        upstream=port,
+        v=dict(executor_subject=SUBJECT),
+        checks=CHECKS,
+        gets=GETS,
+        custody=SimpleNamespace(current=note("custody")),
+        view=SimpleNamespace(current=note("view")),
+        manager_port=SimpleNamespace(_current=note("manager")),
+        primary=object(),
+        origin="TEST-origin",
+        primary_pin=lambda _: "TEST-origin",
+        kubelet=SimpleNamespace(inspect=note("kubelet")),
+        bootstrap_journal=SimpleNamespace(current=note("journal")),
+        answer=note("answer"),
+        op="poll",
+    )
+    return port, env, calls
+
+
+def test_actual_poll_rechecks_but_close_never_needs_fresh_creation_permission():
+    port, env, calls = poll_environment()
+    exec(branch("poll"), env)
+    assert [c[0] for c in calls] == [
+        "normal",
+        "custody",
+        "view",
+        "manager",
+        "kubelet",
+        "journal",
+        "normal",
+        "answer",
+    ]
+    assert len(port.calls) == 7
+    port.fault = "revoked"
+    calls.clear()
+    with pytest.raises(ValueError):
+        exec(branch("poll"), env)
+    assert [c[0] for c in calls] == ["normal"]
+    # Actual close branch ends in break, so compile it in a one-iteration loop.
+    tree = ast.parse(inspect.getsource(native._main))
+    close = next(
+        n
+        for n in ast.walk(tree)
+        if isinstance(n, ast.If)
+        and isinstance(n.test, ast.Compare)
+        and isinstance(n.test.left, ast.Name)
+        and n.test.left.id == "op"
+        and isinstance(n.test.comparators[0], ast.Constant)
+        and n.test.comparators[0].value == "close"
+    )
+    code = ast.fix_missing_locations(
+        ast.Module(
+            body=[ast.While(test=ast.Constant(True), body=close.body, orelse=[])], type_ignores=[]
+        )
+    )
+    before = len(port.calls)
+    env.update(op="close", restored=False)
+    calls.clear()
+    exec(compile(code, "<actual-close-branch-TEST>", "exec"), env)
+    assert env["closed"] and len(port.calls) == before and [c[0] for c in calls] == ["answer"]
+
+
+def test_post_activation_poll_keeps_original_handoff_guards_without_requiring_old_kubelet():
+    port, env, calls = poll_environment(activated=True)
+    exec(branch("poll"), env)
+    assert len(port.calls) == 7
+    assert [c[0] for c in calls] == ["custody", "view", "manager", "journal", "answer"]
+    assert calls[-2][2] == dict(require_empty=False)
+
+
+@pytest.mark.parametrize("late", [False, True])
+def test_revocation_before_admission_prevents_central_reserve_on_same_ports(
+    tmp_path, monkeypatch, late
+):
+    from uuid import uuid4
+
+    rows = [poll_environment() for _ in range(2)]
+    uids = [str(uuid4()), str(uuid4())]
+    calls = []
+    ports = {}
+    for uid, (_, env, _) in zip(uids, rows, strict=True):
+        port = SimpleNamespace(current=lambda env=env: exec(branch("poll"), env))
+        for name in (
+            "bind",
+            "activate",
+            "observe_activation",
+            "start",
+            "stop",
+            "restore",
+            "restored_ready",
+            "close",
+        ):
+            setattr(port, name, lambda: pytest.fail("unexpected effect"))
+        ports[uid] = port
+
+    def preflight():
+        calls.append("observer-readonly-preflight")
+        if late:
+            rows[1][0].fault = "revoked"
+
+    if not late:
+        rows[0][0].fault = "revoked"
+    observer = SimpleNamespace(preflight=preflight, prepare=lambda *a: None, ready=lambda *a: False)
+    seq = serving.OriginalServingSequence(
+        ports, observer, {u: str(uuid4()) for u in uids}, tmp_path / "sequence"
+    )
+    monkeypatch.setattr(
+        serving, "admit", lambda *a, **k: pytest.fail("central admission must not run")
+    )
+    with pytest.raises(ValueError):
+        seq.request_admission(
+            None,
+            None,
+            str(uuid4()),
+            str(uuid4()),
+            1,
+            {},
+            None,
+            None,
+            None,
+            network=None,
+            policy_hashes={},
+        )
+    assert seq.phase == "uncertain" and seq.group is None and not seq.closed
+    assert seq.originals == ports and len(calls) == int(late)
+
+
+def test_initial_and_poll_use_same_native_review_policy_before_runtime_effects():
+    tree = ast.parse(inspect.getsource(native._main))
+    reviews = [
+        n
+        for n in ast.walk(tree)
+        if isinstance(n, ast.Call)
+        and isinstance(n.func, ast.Name)
+        and n.func.id == "review_native_access"
+    ]
+    assert len(reviews) == 2
+    assert all(
+        [ast.unparse(a) for a in n.args] == ["upstream", "v['executor_subject']", "checks", "gets"]
+        for n in reviews
+    )

@@ -1,6 +1,14 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
-## v0.791 현재 — P1-O3/R2-A 실제 준비 checkpoint/정상 종료, 사용자 실행 잔여
+## v0.792 현재 — P1-O3/R2-A 예약 전 current 권한/UID 검사 보완
+
+[계약·실제/로컬·잔여](../../design/original-native-current-access.md)·[봉인 증거](../../evidence/original-native-current-access-2026-10-20.json). 초기와 같은 SSAR/UID 정책을 원래 poll에도 적용해 예약 뒤에야 권한 철회/대상 교체를 발견하는 빈틈을 보완했다. 생성 권한과 명시 close는 분리하고 기존 활성화 후 handoff/current·중앙 회계는 유지한다. 관련9파일300수집/실행/통과·신규25·경고2·정적5exit0·전체 수집/실행0이다. 실제 같은 원래 초기/poll SSAR22/GET5·정상 close/exit0, 자기 UID 정리·825/46/28prefix/제품6/업무 상태 보존을 확인했다. 실제 RBAC 철회/사용자 GPU/정산 수용은 아니다. raw305/audit `853d8edd`/result `7010ec44`·이전 원문/SQL62/lock/원본11/동결45·DB35 I/O0이다.
+
+기존 Unknown180·quota GPU2/2·exposure block을 보존했다. checked WS1 source4의 원문/ACK/quarantine0·원래 host S1 부재·native root 같은 pin/빈 상태·원래 tool handle missing이므로 committed-copy recovery를 실행하지 않았다. missing/빈 상태를 NeverAllocated/물리/fence로 해석하지 않으며 Spark/전체 group 재감사도 주장하지 않는다.
+
+**다음 필수:** 이번 readonly 감사/Memory/ALL/준비 반복을 피하고 whole factory의 Create·anchor·Start/exit·재시작·live 관측 source/S1·전체 FD/VMA/위임·지원 inventory/지연 완료·독립 allocation/end/fence를 수용한다. 적격 복구 입력 없이 과거 Unknown 해제나 새 project/source 우회를 하지 않는다. 같은 사용자 LWS 비영 중앙 정산/지원 다중노드 → 동일 설치P2 → 고정P3/RC·안정 source 전수가 남는다. **첫 배포판 미완료**다.
+
+## v0.791 이력 — P1-O3/R2-A 실제 준비 checkpoint/정상 종료, 사용자 실행 잔여
 
 [계약·실패·실제/로컬·다음](../../design/original-bootstrap-header-scope.md)·[봉인 증거](../../evidence/original-bootstrap-header-scope-2026-10-20.json). 실제 S1 헤더의 scope3개와 target 전체를 펼친 startup 검증의 불일치를 수정했다. 전체 선언/digest는 계속 결속한다. 관련8파일275수집/실행/통과·신규5·경고2·정적5exit0·전체 수집/실행0이다. 첫 실제 거절/입력 종료와 수정 후 정상 close는 구분한다. 원래 PID1/kubelet/primary·제한 SSAR22/GET5/ALL3의 준비→poll→close→FD/namespace/자격 정리→원래 exit0을 확인했다. source4 현재/session0·S1 빈 이력2개 보존·자기 UID 정리·825/46/28prefix/제품6 보존·API 업무 필드 동일이다. raw508/audit `b3841384`/result `95657b91`·이전 원문/SQL62/lock/원본11/동결45 보존·DB35 I/O0다.
 

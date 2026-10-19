@@ -1,6 +1,14 @@
 # 05 — 개발·시험·빌드·증거 기록 실행 안내
 
-## v0.791 현재 — 실제 S1 헤더→원래 준비/정상 close·관련275
+## v0.792 현재 — 같은 원래 poll의 권한 재검사·300개 관련 회귀
+
+[계약·실제/로컬·한계](../../design/original-native-current-access.md)·[봉인 증거](../../evidence/original-native-current-access-2026-10-20.json). `/tmp/gp792-current.I5PhxuMd/source.json`/`collect.stdout`/`related.xml`/terminal의 정확한 ID를 대조한다. **9파일300수집/실행/통과·신규25·경고2·정적5exit0·전체 수집/실행0**이다. 준비25통과/초기 lint2건은 별도며 가산하지 않는다. CPU/AST fixture가 실제 poll/close 분기·권한 철회/확대·UID/echo/신원 변경·예약 전 경쟁 거절을 시험한 것이며 실제 RBAC를 철회하지 않았다.
+
+`native-001-ready.json`→`native-002-poll.json`→close/closed→`native-005-terminal.json` exit0은 현재 코드로 같은 원래 초기/poll 권한·UID 재검사와 정상 종료를 수행한 실제 증거다. `final-check.json`의 Memory 비움/새 S1 operation0/native root·route 불변과 UID cleanup·`post-current.json`의825/46/28prefix/제품6 보존을 대조한다. `unknown-readonly-result.json`은 WS1의 기존 원문/ACK/quarantine0·원래 host S1 부재·pin/byte 동일만 증명한다. `original-handle-lookup.json`의 missing은 terminal/반환/fence가 아니다. API 업무 필드는 Credit `as_of` 외 동일하고 Unknown180/quota2/2는 보존됐다.
+
+원문305/audit `853d8edd`/result `7010ec44`·옛508/259/338/657/22·SQL62/lock/원본11/동결45·자기 live0·DB35 I/O0다. whole factory/live 관측 source/S1·사용자 GPU/독립 물리/비영 정산은 미완료다. 다음은 이 미수용 경로·동일 설치P2·고정P3/RC·안정 source 전수이며 완료한 감사/준비만 반복하지 않는다.
+
+## v0.791 이력 — 실제 S1 헤더→원래 준비/정상 close·관련275
 
 [계약·실패·한계](../../design/original-bootstrap-header-scope.md)·[봉인 증거](../../evidence/original-bootstrap-header-scope-2026-10-20.json). `/tmp/gp791-native.rHlOF7xf`의 `source-after-fix.json`/`collect.stdout`/`related.xml`/terminal을 대조한다. **8파일275수집/실행/통과·신규5·경고2·정적5exit0·전체 수집/실행0**이다. 준비61은 가산하지 않는다. 실제 /tmp S1 헤더를 쓰더라도 root pin/프로세스/권한은 TEST다.
 

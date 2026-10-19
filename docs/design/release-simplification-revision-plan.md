@@ -1,6 +1,14 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
-## v0.791 현재 — 실제 S1 헤더 계약 수정, 준비와 사용자 실행 수용 구분
+## v0.792 현재 — 예약 전 현재 권한 확인과 명시 정리의 조건 분리
+
+[계약·실제/로컬·다음](original-native-current-access.md)·[봉인 증거](../evidence/original-native-current-access-2026-10-20.json). 초기와 같은 제한 SSAR/UID 정책을 원래 poll에 연결했다. 활성화 전 bootstrap current를 앞뒤로 검사하되 활성화 후 계획된 handoff와 close를 새 생성 권한으로 막지 않는다. 기존 중앙 회계/현재 권한/CAS를 재사용한다. 신규25 CPU/AST의 철회/경쟁/정리 시험을 포함해 관련9파일300수집/실행/통과·경고2·정적5exit0·전체 수집/실행0이다. 실제 원래 초기/poll SSAR22/GET5·정상 close/exit0을 확인했고 실제 RBAC 철회/확대는 하지 않았다.
+
+기존 Unknown180/exposure block/quota2/2·WS1 원문4의0건/원래 host S1 부재를 확인했고 committed-copy recovery/새 사실/정산은 실행하지 않았다. handle missing과 빈 native root를 물리 권위로 읽지 않는다. 자기 UID 정리·825/46/28prefix/제품6/업무 상태 보존·image718/rollout0·raw305/audit `853d8edd`/result `7010ec44`·이전 원문/SQL62/lock/원본11/동결45·DB35 I/O0다.
+
+**다음:** 이번 감사/Memory/ALL/준비 반복이 아닌 whole native factory의 Create·anchor·Start/exit·재시작·live 관측 source/S1·전체 FD/VMA/위임·지원 inventory/지연 완료·독립 allocation/end/fence → 같은 LWS 비영 중앙 정산/지원 다중노드 → 동일 설치P2 → 고정P3/RC·안정 source 전수다. 적격 복구 입력 없는 과거 Unknown 해제·새 source/project 우회·선택 확대0·**첫 배포판 미완료**다.
+
+## v0.791 이력 — 실제 S1 헤더 계약 수정, 준비와 사용자 실행 수용 구분
 
 [계약·실제/로컬·실패·다음](original-bootstrap-header-scope.md)·[봉인 증거](../evidence/original-bootstrap-header-scope-2026-10-20.json). S1 헤더 최상위 scope3개와 target 전체를 펼치던 startup 해시의 불일치를 수정했다. 전체 선언/digest는 유지하며 검사를 완화하지 않았다. 관련8파일275수집/실행/통과·신규5·경고2·정적5exit0·전체 수집/실행0이다. 실제 source4 현재/session0, 수정 후 원래 PID1/kubelet/primary·SSAR22/GET5/ALL3 준비→같은 poll/명시 close→FD/namespace 복원/자격 제거→원래 exit0을 확인했다. 첫 실제 헤더 거절/원래 입력 종료는 정상 close로 가산하지 않았다. underlay/미조회 flag 한계도 명시했다.
 

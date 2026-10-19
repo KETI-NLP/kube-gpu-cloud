@@ -135,6 +135,62 @@ def read_packet(stream, maximum):
     return value
 
 
+def review_native_access(upstream, subject, checks, gets):
+    """Fresh deny-only reviews on the SAME TLS port, never cached Ready rights."""
+
+    def require(value):
+        if not value:
+            raise ValueError("OriginalNativeAccessRejected")
+
+    def identity_review():
+        value = upstream.request(
+            "POST",
+            "/apis/authentication.k8s.io/v1/selfsubjectreviews",
+            dict(apiVersion="authentication.k8s.io/v1", kind="SelfSubjectReview"),
+        )
+        require(
+            value.get("apiVersion") == "authentication.k8s.io/v1"
+            and value.get("kind") == "SelfSubjectReview"
+            and value["status"]["userInfo"]["username"] == subject
+        )
+
+    identity_review()
+    for check in checks:
+        attributes = json.loads(canonical(check["attributes"]))
+        expected = canonical(attributes)
+        want = check["allowed"]
+        require(type(want) is bool)
+        value = upstream.request(
+            "POST",
+            "/apis/authorization.k8s.io/v1/selfsubjectaccessreviews",
+            dict(
+                apiVersion="authorization.k8s.io/v1",
+                kind="SelfSubjectAccessReview",
+                spec=dict(resourceAttributes=attributes),
+            ),
+        )
+        require(canonical(attributes) == expected)
+        require(
+            value.get("apiVersion") == "authorization.k8s.io/v1"
+            and value.get("kind") == "SelfSubjectAccessReview"
+        )
+        echo = dict(value["spec"]["resourceAttributes"])
+        echo.setdefault("group", "")  # Kubernetes omits the empty core group.
+        require(canonical(echo) == expected)
+        status = value["status"]
+        require(status["allowed"] is want and not status.get("evaluationError"))
+        require("denied" not in status or type(status["denied"]) is bool)
+        require(not (want and status.get("denied")))
+    for expected in gets:
+        value = upstream.request("GET", expected["path"])
+        require(
+            value["metadata"]["uid"] == expected["uid"]
+            and value["metadata"]["name"] == expected["path"].rsplit("/", 1)[1]
+            and not value["metadata"].get("deletionTimestamp")
+        )
+    identity_review()
+
+
 def main():
     if sys.flags.optimize:
         raise ValueError("OriginalNativeOptimizedInterpreterRejected")
@@ -301,12 +357,6 @@ def _main(v, stage_fd, stage_pin):
             namespace_uid=runtime["namespace"]["uid"],
         )
         upstream = KubernetesHTTPS(kube)
-        ssr = upstream.request(
-            "POST",
-            "/apis/authentication.k8s.io/v1/selfsubjectreviews",
-            dict(apiVersion="authentication.k8s.io/v1", kind="SelfSubjectReview"),
-        )
-        assert ssr["status"]["userInfo"]["username"] == v["executor_subject"]
         checks = []
         for group, resource, name, namespace, verb, want in [
             ("", "namespaces", "kube-system", "", "get", True),
@@ -343,16 +393,6 @@ def _main(v, stage_fd, stage_pin):
                 attrs["name"] = name
             if namespace:
                 attrs["namespace"] = namespace
-            reply = upstream.request(
-                "POST",
-                "/apis/authorization.k8s.io/v1/selfsubjectaccessreviews",
-                dict(
-                    apiVersion="authorization.k8s.io/v1",
-                    kind="SelfSubjectAccessReview",
-                    spec=dict(resourceAttributes=attrs),
-                ),
-            )
-            assert reply["status"]["allowed"] == want and not reply["status"].get("evaluationError")
             checks.append(dict(attributes=attrs, allowed=want))
         gets = []
         for path, want in [
@@ -364,9 +404,8 @@ def _main(v, stage_fd, stage_pin):
                 runtime["runtime_class"]["object"]["uid"],
             ),
         ]:
-            row = upstream.request("GET", path)
-            assert row["metadata"]["uid"] == want and not row["metadata"].get("deletionTimestamp")
             gets.append(dict(path=path, uid=want))
+        review_native_access(upstream, v["executor_subject"], checks, gets)
         document = v["template"]
         old = Path(document["prefix"])
         document = json.loads(
@@ -610,6 +649,9 @@ def _main(v, stage_fd, stage_pin):
                         else {"operation"}
                     )
                     if op == "poll":
+                        if driver is None or not driver.activation_attempted:
+                            normal.current()
+                        review_native_access(upstream, v["executor_subject"], checks, gets)
                         custody.current()
                         view.current()
                         manager_port._current()
@@ -619,6 +661,8 @@ def _main(v, stage_fd, stage_pin):
                         bootstrap_journal.current(
                             require_empty=not bool(driver and driver.activation_attempted)
                         )
+                        if driver is None or not driver.activation_attempted:
+                            normal.current()
                         answer(
                             op,
                             activation_attempted=bool(driver and driver.activation_attempted),
