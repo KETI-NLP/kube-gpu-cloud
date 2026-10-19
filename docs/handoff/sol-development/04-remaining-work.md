@@ -1,6 +1,14 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
-## v0.784 현재 — P1-O3/R2-A task/file/typed 통합, 원래 사용자/source 수용 잔여
+## v0.785 현재 — P1-O3/R2-A 보유 사용자/cut 구현, 공식 OCI·live source 수용 잔여
+
+[원래 사용자창 계약](../../design/original-user-task-window.md)·[봉인 증거](../../evidence/original-user-task-window-2026-10-20.json). 원래 Create 완료의 보유 GPUProcess·같은 Begin/Ready/native cut을 기존 GPUDriverProcess와 source/S1에 결속했다. 새 Start/Raw 해석 전후 동일 pidfd/namespace/cgroup·권한/current를 검사하고 handle 상실의 재채택을 막는다. cut 이전 같은 PID 호출은 제외하되 Raw는 보존한다. 기존 전달/회계 재사용·새 source/key/table/journal/회계기0이며 물리/fence·정산 권위는 false다.
+
+고정 source1902 **관련70파일2178수집/실행/통과·신규44·실패/오류/skip0·경고29**·정적6exit0·offline3build/3import exit0·옛 CPU/프로그램 byte 및 로컬 서명1240 불변이다. **전체797파일24228은 수집만·전수 실행0**이다. 같은 Spark의 읽기22+actual22명령exit0·36body·31hook/54map/150관측FD를 유지하며 원래 자기 자식 pidfd를 GPU 전 cut부터 Raw 읽기까지 보유해 이후14호출·task/file/import/typed 연결·정리를 확인했다. 실제 OCI/LWS/live source나 독립 physical 수용은 아니다. 실제 cgroup 이동0·지속 host/RBAC/OS/제품DB·DB35 변경0·22prefix/Unknown180/source196/oldGap/Credit/slot 보존이다. 준비 실패·첫 옛 의존 import 실패도 보존했으며 원문265/audit `adf6b7dc`/result `732ce06e`·자기 fixture 잔여0이다.
+
+**다음 개발·시험:** 공식 기존 GPU runtime의 `rm_history_observation` 선택 경로를 사용해 원래 OCI 생성·anchor 이동·Start/exit·재시작과 live 제품 source/S1을 실제 수용한다. 전체 FD/VMA·dup/fork/shared table·SCM queue/위임, 지원 inventory/다른 constructor/MIG·독립 allocation/end/fence·지연 완료는 아직 닫지 않았다. 이후 같은 사용자GPU/LWS의 기존 중앙 **비영 정산·지원 다중노드 → 동일 설치P2 공식 여정 → 고정P3/RC·안정 source 최종 전수**로 끝낸다. 같은 승인/ALL3/OS 반복·Unknown 소급·새 source/project 우회·선택 기능 확장0·**첫 배포판 미완료**다.
+
+## v0.784 이력 — P1-O3/R2-A task/file/typed 통합, 원래 사용자/source 수용 잔여
 
 [원래 통합 계약·잔여](../../design/original-task-file-custody.md)·[봉인 결과](../../evidence/original-task-file-custody-2026-10-20.json). 원래 task 객체/start ns의 최초 기동을 같은 파일 생성·실제 get/import·typed/native 세대와 하나의 원래 native seal에 결속했다. 파일 생성자와 import 호출자는 별도로 보존하고 다르면 표시하며, 관측 worker/PID/FD/inode로 사용자 소유나 전달 종료를 추정하지 않는다. 기존 actor/S1 Raw COMMIT/current·archive/headACK·중앙 usage/release·원장·Credit을 재사용하고 새 source/key/table/journal/회계기0이다.
 

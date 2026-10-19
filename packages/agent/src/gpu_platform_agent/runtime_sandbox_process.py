@@ -377,6 +377,12 @@ class OriginalNativeCurrentReader:
         if operation == "start":
             check(raw is not None)
         if raw is not None:
+            if "task_window" in state.get("gpu_driver_process", {}):
+                capture = self._observation_capture()
+                check(
+                    capture.rm_history is not None and capture.rm_history is capture.rm_history_pin
+                )
+                capture.rm_history.check_user_holder(self)
             held = self._held(raw)
             self.frame.active = True
             try:

@@ -130,6 +130,8 @@ class VM(Memory):
                 regs[dst] = (regs[dst] + imm) & mask
             elif op == 0x57:
                 regs[dst] &= imm & mask
+            elif op == 0x77:
+                regs[dst] >>= imm
             elif op in (0x61, 0x79):
                 size = 4 if op == 0x61 else 8
                 assert self.allowed(regs[src] + off, size, True)

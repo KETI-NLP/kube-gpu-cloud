@@ -99,6 +99,8 @@ class OriginalRMHistoryCapture(OriginalGSPOriginCapture):
         self.last_file_custody = None
         self.last_task_generations = None
         self.last_task_file_custody = None
+        self.last_user_task_view = None
+        self.user_window_pin = self.user_holder = None
         super().__init__(capture)
 
     def __repr__(self):
@@ -197,6 +199,72 @@ class OriginalRMHistoryCapture(OriginalGSPOriginCapture):
         native_trace.seal()
         return native_trace.sample()
 
+    def _boundary(self):
+        self._current()
+        check(self.MODE == contract.TASK_FILE_MODE and self.started and not self.closed)
+        if self.threaded:
+            result = cast(_HistoryPort, self.trace).boundary(self._current)
+        else:
+            check(type(self.trace) is _TaskFileCapture)
+            result = cast(_TaskFileCapture, self.trace).boundary()
+        self._current()
+        return result
+
+    def process_window(self, reader):
+        from gpu_platform_evidence import canonical, digest
+        from gpu_platform_evidence.runtime_task_process_window import PROFILE, before_create
+
+        from gpu_platform_agent.scoped_runc import _CREATE_COMPLETION
+
+        self._current()
+        check(reader.native._create_completion.get() is _CREATE_COMPLETION)
+        check(self.user_window_pin is self.user_holder is None)
+        state, held = self.recorder.capture._process_custody(reader)
+        check(state["operations"]["create"]["exit_code"] is None)
+        check(state.get("gpu_driver_process") is None)
+        entry = self.recorder._entry(self.MODE)
+        check(entry is not None)
+        held.inspect()
+        result = dict(
+            profile=PROFILE,
+            mode=self.MODE,
+            begin_sha256=digest(entry["begin"]),
+            ready_sha256=digest(entry["ready"]),
+            **self._boundary(),
+        )
+        before_create(result, state["gsp_diagnostics"])
+        held.inspect()
+        reader._base(self.recorder.target, "state")
+        self._current()
+        self.user_holder = (reader, held, canonical(state["gpu_process"]))
+        self.user_window_pin = canonical(result)
+        return result
+
+    def check_user_holder(self, reader):
+        self._owned()  # BEFORE another State/reader could restore a replacement handle.
+        check(self.user_holder is not None and reader is self.user_holder[0])
+        assert self.user_holder is not None
+        check(reader.custody is self.user_holder[1])
+
+    def check_process_window(self, reader, value, *, live_window):
+        from gpu_platform_evidence import canonical
+
+        self._current()
+        check(self.MODE == contract.TASK_FILE_MODE and self.user_window_pin == canonical(value))
+        self.check_user_holder(reader)
+        assert self.user_holder is not None
+        state, held = self.recorder.capture._process_custody(reader)
+        check(self.user_holder == (reader, held, canonical(state["gpu_process"])))
+        held.inspect()
+        reader._base(self.recorder.target, "state")
+        if live_window:
+            now = self._boundary()
+            check(now["native_calls"] >= value["native_calls"])
+            check(now["task_count"] >= value["task_count"])
+            check(all(now[n] == value[n] for n in ("observer_worker", "observer_start_ticks")))
+        held.inspect()
+        self._current()
+
     @closed
     def retain(self, *, expected_head):
         # Let the inherited path distinguish stale CAS / uncertain Raw COMMIT
@@ -225,6 +293,23 @@ class OriginalRMHistoryCapture(OriginalGSPOriginCapture):
                     self.last_allocation_inventory = combined.tasks.allocations
                     self.last_resource_inventory = combined.tasks.allocations.references
                     self.last_diagnostic = combined.tasks.allocations.native
+                    state = r.journal.state()
+                    bound = state.get("gpu_driver_process", {})
+                    if "task_window" in bound and self.last_user_task_view is None:
+                        from gpu_platform_evidence import digest
+
+                        from gpu_platform_agent.runtime_rm_user_tasks import select
+
+                        reader = r.authority.gpu_native_reader
+                        self.check_process_window(reader, bound["task_window"], live_window=False)
+                        view = select(
+                            combined,
+                            bound["task_window"],
+                            state["gpu_process"]["process"],
+                            digest(state["gpu_process"]),
+                        )
+                        self.check_process_window(reader, bound["task_window"], live_window=False)
+                        self.last_user_task_view = view
                 elif self.MODE == contract.TASK_GENERATIONS_MODE:
                     task_result = tasks.decode(projection, self.scope, current=self._dispatch_scope)
                     self.last_task_generations = task_result

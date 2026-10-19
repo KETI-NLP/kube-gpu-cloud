@@ -1,4 +1,18 @@
-# v0.784 현재 — 원래 task·file·typed 단일 창·실제31hook·관련2057통과
+# v0.785 현재 — 원래 보유 사용자·task/file 창 결속·실제 pidfd/cut·관련2178통과
+
+[계약·실제/로컬 범위·다음](original-user-task-window.md)·[봉인 증거](../evidence/original-user-task-window-2026-10-20.json). 원래 성공 Create callback의 보유 GPUProcess와 task/file/typed 창을 같은 GPUDriverProcess 선택 `task_window`로 결속했다. 원래 Begin/Ready·native counter/clock cut을 내구 기록하고 새 Start·Raw 해석 전후 같은 pidfd/namespace/cgroup·권한/current를 재검사한다. handle 상실 시 새 pidfd를 열기 전에 거절한다. cut 이전의 같은 PID 호출은 사용자 view에서 제외하되 전체 Raw는 유지한다. proc ticks와 task ns를 근사 결합하지 않으며 기존 source/S1·archive/headACK·중앙 usage/release·원장·Credit을 재사용한다. 새 source/key/table/journal/회계기0이다.
+
+같은 승인 Spark의 읽기22+actual22명령exit0·최신36body로 **자기 자식의 GPU 작업 전 pidfd 보유 → native0/clock0/task1 cut → 동일 pidfd 보유 중 Raw 읽기 → 이후14호출·같은 task/file/import/typed 관계**를 확인했다. 임시31hook/54map/value572288byte/관측FD150는 그대로며 별도 IPC4FD·자식pidfd1을 사용했다. 33program load·miss0·부모current573/자식32·Root2 단회 Free·자식 회수·부모/자식FD복원·정리 오류0·22prefix 불변이다. 새 capability·cgroup 생성/이동·지속 host/노드/RBAC/OS/driver/서비스/설치/제품DB 변경0이다. 실제 helper와 LOCAL cut 해시는 원래 OCI 사용자/live 제품 source/S1이 아니며 물리/fence·정산 권위 flags는 false다.
+
+고정 source1902 **관련70파일2178수집/실행/통과·신규44 포함·실패/오류/skip0·경고29**·273×2+272×6이다. 정적6exit0·offline wheel338/80/343source의3build/3import exit0·CPU wire/record ID·기본40/window4/buffer6/file8/옛wake1프로그램 byte 동일·과거 로컬 서명1240 재생/파일 동일·실제 Raw90576byte/23조각28batch의 LOCAL TEST 재생2회 동일이다. **전체797파일24228은 수집만·최신 전수 실행0**이다.
+
+초기31통과/3실패와 CPU interpreter/시험 cgroup 기대 보정·전달 시험의 열 이름/유실 주입 위치 오류·format 실패를 보존했다. 첫 actual은 옛 설치 의존 모듈 상수 부재로 hook/GPU 이전 import 실패였고 최신 의존 모듈을 사적 메모리에 포함한 `actual-current`가 최종 성공이다. 생산 검사를 완화하거나 재설치하지 않았다. 준비59/4 통과는 최종에 가산0·실행 중 source 변경/시험 중단·재시작0이다.
+
+사적 root `/tmp/gp785-user-task.objaPpQX`의 원문265·audit `adf6b7dc`/result `732ce06e`를 봉인했다. 옛 Raw249/SQL62/uv.lock/원본11/동결45 불변·자기 시험/PG/helper 잔여0·DB35 I/O0·Unknown180/source196/oldGap/Credit/slot 보존이다. 검토/커밋/main clean은 같은 root의 review/postcommit 기록을 따른다.
+
+**다음 개발·시험 P1-O3/R2-A:** 이번 결속을 공식 원래 OCI 생성·anchor 이동·Start/exit·재시작과 원래 live 제품 source/S1에 실제 적용한다. 전체 FD/VMA·dup/fork/shared table·SCM queue/위임·지원 inventory/다른 constructor/MIG·독립 allocation/end/fence·지연 완료는 잔여다. 이어 같은 사용자GPU/LWS의 기존 중앙 **비영 정산·지원 다중노드 → 동일 설치P2 공식 여정 → 고정P3/RC·안정 source 최종 전수**다. 같은 승인/ALL3/OS 반복·진단 승격·Unknown 소급·새 source/project 우회·선택 기능 확장0·**첫 배포판 미완료**다.
+
+# v0.784 이력 — 원래 task·file·typed 단일 창·실제31hook·관련2057통과
 
 [계약·실제/로컬 한계·다음](original-task-file-custody.md)·[봉인 증거](../evidence/original-task-file-custody-2026-10-20.json). 원래 task 객체/start ns의 최초 기동을 같은 파일 생성·실제 get/import·typed/native 세대와 하나의 원래 native seal에 결속했다. 파일 생성자와 import 호출자는 별도로 보존하고 다르면 표시하며, 관측 worker/PID/FD/inode로 사용자 소유나 전달 종료를 추정하지 않는다. 기존 actor/S1 Raw COMMIT/current·archive/headACK·중앙 usage/release·원장·Credit을 재사용하고 새 source/key/table/journal/회계기0이다.
 

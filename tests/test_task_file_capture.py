@@ -51,7 +51,8 @@ def capture(monkeypatch):
         return dict(raw, frames=raw["frames"][:19]), None
 
     class Birth:
-        def __init__(self, native):
+        def __init__(self, native, *, rooted):
+            assert rooted is True
             self.native, self.map_fd = native, 40
 
         def __enter__(self):

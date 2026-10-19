@@ -26,7 +26,9 @@ from gpu_platform_agent.rm_task_generations_capture import _TaskCapture
 from gpu_platform_agent.runtime_rm_cleanup_probe import check
 from gpu_platform_agent.runtime_rm_root_lifecycle_probe import _compiled_profile
 
-HISTORY_OPERATIONS = frozenset({"prepare", "install", "arm", "seal", "sample", "links", "close"})
+HISTORY_OPERATIONS = frozenset(
+    {"prepare", "install", "arm", "seal", "sample", "links", "close", "boundary"}
+)
 
 
 class _HistoryPort(_OriginPort):
@@ -48,6 +50,9 @@ class _HistoryPort(_OriginPort):
 
     def sample(self, current):
         return self.actor.history_call(self, "sample", before_io=current)
+
+    def boundary(self, current):
+        return self.actor.history_call(self, "boundary", before_io=current)
 
     def final_links(self):
         return self.actor.history_call(self, "links")
@@ -162,6 +167,10 @@ class _ActorHistory(_ActorOrigin):
                 return self.trace.baseline_coverage
             check(payload is None and self.installed and self.trace is not None)
             assert self.trace is not None
+            if operation == "boundary":
+                check(type(self.trace) is _TaskFileCapture)
+                assert type(self.trace) is _TaskFileCapture
+                return self.trace.boundary()
             if operation in {"arm", "seal"}:
                 getattr(self.trace, operation)()
                 return None

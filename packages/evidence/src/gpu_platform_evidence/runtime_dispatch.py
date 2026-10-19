@@ -367,6 +367,7 @@ def replay(bundle, binding, journal_key, expected_head=None):
                 gpu_process,
                 operations.get("create"),
                 deadline_kernel or deadline_anchor,
+                diagnostics=gsp_diagnostics,
             )
             require(op == process_observation.record_id(binding, payload))
             gpu_driver_process = payload

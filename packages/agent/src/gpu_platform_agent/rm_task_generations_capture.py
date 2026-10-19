@@ -56,14 +56,16 @@ class _TaskNative(_AllocationTrace):
 class _InitialWakeTrace(_UVMTrace):
     KERNEL_MODULE = ""
 
-    def __init__(self, native):
+    def __init__(self, native, *, rooted=False):
+        check(type(rooted) is bool)
+        self.rooted = rooted
         self.native = native
         super().__init__(native.current, thread_bound=True)
-        self.pin = native, self.owner, self.cpus
+        self.pin = native, self.owner, self.cpus, rooted
 
     def _fresh(self):
         super()._fresh()
-        check(self.pin == (self.native, self.owner, self.cpus))
+        check(self.pin == (self.native, self.owner, self.cpus, self.rooted))
         self.native._fresh()
         check(self.native.owner == self.owner and self.native.cpus == self.cpus)
 
@@ -83,7 +85,15 @@ class _InitialWakeTrace(_UVMTrace):
             rows,
             self.native.scope,
             (self.native.map_fd, self.native.records_fd, self.native.active_fd),
+            **({"owner": self.owner[0]} if self.rooted else {}),
         )
+
+    def _map(self):
+        self._fresh()
+        key, value = c.c_uint32(0), c.create_string_buffer(64)
+        self._bpf(1, struct.pack("=IIQQQ", self.map_fd, 0, c.addressof(key), c.addressof(value), 0))
+        self._fresh()
+        return value.raw
 
 
 class _TaskCapture:

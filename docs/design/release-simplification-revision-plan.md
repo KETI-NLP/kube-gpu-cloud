@@ -1,6 +1,14 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
-## v0.784 현재 — 원래 task/file/typed의 단일 창·기존 한도/수명 유지
+## v0.785 현재 — 같은 source/S1의 원래 보유 사용자창, 재채택·중복 경로 없음
+
+[계약·비용·한계](original-user-task-window.md)·[봉인 결과](../evidence/original-user-task-window-2026-10-20.json). 기존 Create 완료·GPUProcess/GPUDriverProcess·task/file/typed·source/S1을 선택 native cut으로 연결했다. 새 record kind/source/key/table/journal/회계기나 별도 상시 observer를 만들지 않는다. 새 Start/Raw 해석의 현재성은 같은 원래 보유 pidfd로 확인하되 Known/Owned 정리·옛 CPU/비선택 경로·과거 원문 재전송에는 새 사용자 채택 조건을 추가하지 않는다. kernel ns와 proc ticks 근사 결합이나 관측 worker=사용자 추정도 하지 않는다.
+
+고정 source1902 관련70파일 **2178수집/실행/통과·신규44·실패/오류/skip0·경고29**·정적6/offline3build3import exit0·옛 서명1240 불변이다. 전체797파일24228은 수집만·전수 실행0이다. 같은 승인 Spark에서 기존31hook/54map/150관측FD와 별도 IPC4FD/pidfd1로 GPU 전 cut부터 Raw까지 원래 자기 자식을 보유해 이후14호출·같은 task/file/import/typed 관계·정리를 확인했다. 읽기22+actual22명령exit0·36body·miss0·current573/32·FD복원/정리 오류0·지속 host/권한/설치/제품DB 변경0이다. 첫 옛 의존 import 실패는 생산/host 변경 없이 사적 메모리 의존성만 보정했고 원문을 보존했다.
+
+사적 root `/tmp/gp785-user-task.objaPpQX`의 원문265/audit `adf6b7dc`/result `732ce06e`·SQL62/lock/원본11/동결45/옛 Raw249 불변·자기 fixture 잔여0·DB35 I/O0·Unknown/Credit/slot 보존이다. **다음 P1-O3/R2-A 개발·시험:** 같은 공식 OCI 생성/anchor 이동/Start·exit/재시작·원래 live source/S1 실제 수용 및 지원 inventory/독립 allocation/end/fence·전체 FD/VMA/위임·지연 완료를 닫는다. 이후 같은 사용자GPU/LWS의 **비영 중앙 정산·지원 다중노드 → 동일 설치P2 → 고정P3/RC·최종 전수**다. helper/LOCAL 증거를 물리 권위로 승격하거나 같은 승인/ALL3/OS를 반복하지 않는다. **첫 배포판 미완료**다.
+
+## v0.784 이력 — 원래 task/file/typed의 단일 창·기존 한도/수명 유지
 
 [계약·비용·한계](original-task-file-custody.md)·[검증 결과](../evidence/original-task-file-custody-2026-10-20.json). 원래 task 객체/start ns의 최초 기동을 같은 파일 생성·실제 get/import·typed/native 세대와 하나의 원래 native seal에 결속했다. 파일 생성자와 import 호출자는 별도로 보존하고 다르면 표시하며, 관측 worker/PID/FD/inode로 사용자 소유나 전달 종료를 추정하지 않는다. 기존 actor/S1 Raw COMMIT/current·archive/headACK·중앙 usage/release·원장·Credit을 재사용하고 새 source/key/table/journal/회계기0이다. 새 상시 수집기나 별도 회계를 추가하지 않고 기존 worker-only 프로파일은 유지한다.
 

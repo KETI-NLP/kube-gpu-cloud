@@ -1,6 +1,20 @@
 # 05 — 개발·시험·빌드·증거 기록 실행 안내
 
-## v0.784 현재 — 실제 task/file/typed·고정 source 관련2057통과
+## v0.785 현재 — 원래 보유 사용자창·실제 pidfd/cut·관련2178통과
+
+[계약·실제/로컬 구분](../../design/original-user-task-window.md)·[검증 결과](../../evidence/original-user-task-window-2026-10-20.json). 고정 source1902 **관련70파일2178수집/실행/통과·신규44·실패/오류/skip0·경고29**·273×2+272×6이다. 정적6exit0·offline wheel338/80/343source의3build/3import exit0·CPU wire/record ID·기본40/window4/buffer6/file8/옛wake1프로그램 byte 및 과거 로컬 서명1240 재생/파일 동일이다. **전체797파일24228은 수집만·최신 전수 실행0**이다.
+
+사적 root `/tmp/gp785-user-task.objaPpQX`의 `run.py static-final3`, `final-0`..`final-7`은 종료한 불변 출력이다. 기존 offline Go cache·없는 kubeconfig·새 짧은 `/tmp` PostgreSQL만 사용했다. 정상 호스트에서 custody를 검증하며 sandbox 소유권 검사를 완화하지 않았다. 각 분할은 같은 선택 ID 집합에서 첫 짧은 ID만 끝으로 회전했다. source를 실행 중 고치거나 살아 있는 시험을 중단/재시작하지 않았다. 이미 봉인한 목적지에 재실행/덮어쓰지 않는다.
+
+`first`의31통과/3실패, `root-diagnostic`1실패, `cpu-fixed`/`cpu-final` 각각58통과/1실패, `delivery-first`3실패, `delivery-corrected`3통과/1실패 및 `static-final2` format 실패를 보존한다. 원인은 TEST interpreter shift, 원래 scope와 겹친 TEST cgroup 값, 기존 DB 열 이름 및 loss injector의 body 위치다. `cpu-corrected`59통과와 `delivery-final`4통과는 준비 결과이며 최종에 가산0이다. 제품 계약/검사를 완화하거나 스키마를 바꾸지 않았다.
+
+실제 Spark는 읽기22+actual22명령exit0·36body·기존31hook/54map/value572288byte/관측FD150·별도IPC4FD/자식pidfd1이다. 자기 자식을 GPU 전에 멈추고 **원래 pidfd→native0/clock0/task1 cut→동일 pidfd 생존 중 Raw 읽기→이후14호출/task/file/import/typed**를 확인했다. 33program load·miss0·current573/32·Root2 단회 Free·자식 회수·부모/자식FD복원·정리 오류0·22prefix 불변이다. `actual`은 hook/GPU 전 옛 의존 모듈 import 실패, `actual-current`는 사적 메모리 의존성 보정 뒤 성공이다. host 재설치/새 권한/cgroup 생성·이동/지속 제품DB 변경0이다. `replay.py`의 두 새 interpreter 결과는 실제 Raw90576byte/23조각28batch를 보존하지만 LOCAL TEST scope/서명이며 실제 OCI/live 제품 source/S1 인증이 아니다.
+
+원문265·audit SHA256 `adf6b7dc97b56585236a62fe31a132fbf4bc5fb7894c5e79d86f54e83020af4a`·result `732ce06e6dece19f8803dd655174a9716f9a26bfeeadf78c984186cc86fa282c`를 봉인했다. 옛 Raw249/SQL62/lock/원본11/동결45 불변·자기 시험/PG/helper 잔여0·DB35 I/O0·Unknown180/source196/oldGap/Credit/slot 보존이다. 검토/커밋/main clean은 같은 root의 review/postcommit 기록을 따른다.
+
+**다음 개발·시험 P1-O3/R2-A:** 같은 공식 OCI 생성/anchor 이동/Start·exit/재시작·원래 live source/S1 실제 수용, 지원 inventory/독립 allocation/end/fence·전체 FD/VMA·위임·지연 완료다. 이후 같은 사용자GPU/LWS의 **비영 중앙 정산·지원 다중노드 → 동일 설치P2 → 고정P3/RC·안정 source 최종 전수**이며 같은 승인/ALL3/OS 반복·진단 승격·Unknown 소급·새 source/project 우회·선택 기능 확장0·**첫 배포판 미완료**다.
+
+## v0.784 이력 — 실제 task/file/typed·고정 source 관련2057통과
 
 [계약·환경·비용·다음](../../design/original-task-file-custody.md)·[검증 결과](../../evidence/original-task-file-custody-2026-10-20.json). 고정 source1896 **관련63파일2057수집/실행/통과·신규44 포함·실패/오류/skip0·경고29**·258+257×7이다. 정적6exit0·wheel337/79/343source의3build/2import exit0·CPU wire/기본40/window4/buffer6/file8/wake1프로그램 byte 동일·실제 Raw20frame90576byte의 LOCAL TEST 재생2회 동일을 확인했다. 전송은 실제23조각/28batch로 기존24조각 상한을 유지했다. **전체793파일24184는 수집만·최신 전수 실행0**이다.
 

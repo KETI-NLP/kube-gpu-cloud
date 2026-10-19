@@ -1,0 +1,203 @@
+{
+  "version": "v0.785",
+  "schema": 62,
+  "base_commit": "d4ed7e5e74ec279ac19aaad17d8dc016e12bf8db",
+  "ticket": "P1-O3/R2-A",
+  "scope": "Original held GPUProcess and original source/S1 task/file cut; actual helper pidfd/cut, not yet actual OCI/LWS/live product source or physical settlement acceptance",
+  "private_evidence_root": "/tmp/gp785-user-task.objaPpQX",
+  "source_files": 1902,
+  "source_updated": [
+    "packages/agent/src/gpu_platform_agent/rm_history_actor_port.py",
+    "packages/agent/src/gpu_platform_agent/rm_task_file_capture.py",
+    "packages/agent/src/gpu_platform_agent/rm_task_generations_capture.py",
+    "packages/agent/src/gpu_platform_agent/rm_task_generations_program.py",
+    "packages/agent/src/gpu_platform_agent/runtime_rm_history_capture.py",
+    "packages/agent/src/gpu_platform_agent/runtime_rm_user_tasks.py",
+    "packages/agent/src/gpu_platform_agent/runtime_sandbox_process.py",
+    "packages/agent/src/gpu_platform_agent/runtime_target_driver.py",
+    "packages/evidence/src/gpu_platform_evidence/native_process_observation.py",
+    "packages/evidence/src/gpu_platform_evidence/runtime_dispatch.py",
+    "packages/evidence/src/gpu_platform_evidence/runtime_gpu_process_observation.py",
+    "packages/evidence/src/gpu_platform_evidence/runtime_task_process_window.py",
+    "tests/test_rm_dispatch_windows.py",
+    "tests/test_rooted_task_generations.py",
+    "tests/test_runtime_user_task_window.py",
+    "tests/test_task_file_capture.py",
+    "tests/test_user_task_window_contract.py",
+    "tests/test_user_task_window_delivery.py"
+  ],
+  "related_files": 70,
+  "related_collected": 2178,
+  "related_executed": 2178,
+  "related_passed": 2178,
+  "related_failed": 0,
+  "related_errors": 0,
+  "related_skipped": 0,
+  "new_cases_included": 44,
+  "warnings": 29,
+  "whole": {
+    "files": 797,
+    "collected": 24228,
+    "executed": 0
+  },
+  "shards": [
+    273,
+    273,
+    272,
+    272,
+    272,
+    272,
+    272,
+    272
+  ],
+  "static_commands_exit0": 6,
+  "offline_wheel": {
+    "source_counts": {
+      "agent": 338,
+      "evidence": 80,
+      "server": 343
+    },
+    "builds_exit0": 3,
+    "imports_exit0": 3,
+    "actual_installation": false
+  },
+  "compatibility": {
+    "CPU_snapshot_and_record_ID_unchanged": true,
+    "default_programs": 40,
+    "native_window_programs": 4,
+    "buffer_programs": 6,
+    "file_programs": 8,
+    "old_initial_wake_programs": 1,
+    "all_bytes_identical": true,
+    "old_signed_local_fixture_journals_accepted_identically": 1240,
+    "old_signed_local_fixture_files_unchanged": true
+  },
+  "actual": {
+    "read_only_commands_exit0": 22,
+    "probe_commands_exit0": 22,
+    "component_bodies": 36,
+    "temporary_hooks": 31,
+    "maps": 54,
+    "map_value_bytes_excluding_kernel_overhead": 572288,
+    "observer_FDs": 150,
+    "separate_IPC_FDs": 4,
+    "separate_original_child_pidfd": 1,
+    "program_loads": 33,
+    "parent_current_checks": 573,
+    "child_current_checks": 32,
+    "cut": {
+      "native_calls": 0,
+      "native_clock": 0,
+      "task_count": 1
+    },
+    "original_pidfd_held_before_cut_and_through_Raw": true,
+    "after_cut_calls": 14,
+    "same_original_task_generations": 1,
+    "file_births": 1,
+    "imports": 1,
+    "typed_resources": 5,
+    "native_references": 5,
+    "first_opaque_FD_registration_preserved": true,
+    "misses": 0,
+    "own_Roots_freed_once": 2,
+    "parent_and_child_FD_sets_restored": true,
+    "child_reaped": true,
+    "cleanup_errors": 0,
+    "current_and_22_preserved_prefixes_unchanged": true,
+    "cgroup_creation_or_movement": 0,
+    "original_OCI_or_live_source_S1_authenticated": false,
+    "cut_begin_ready_hashes_are_LOCAL_wrapper_markers": true
+  },
+  "actual_raw_replay": {
+    "same_task_file_import": true,
+    "file_release_callback_returned": true,
+    "helper_after_cut_invocations": 14,
+    "actual_stdout_sha256": "818e812c2a1cefc0ade44d769f54ca119885ba2d2425aadd17c7393ccc6e9b48",
+    "frame_sha256": "97a40618cac5d9a275c80b74dc7541291eb47b27c090c9c2c1d75a5fc4e8d636",
+    "frame_bytes": 90576,
+    "initial_wake_tasks": 1,
+    "native_calls": 14,
+    "first_opaque_FD_registration_retained": true,
+    "all_calls_same_original_task": true,
+    "fragments": 23,
+    "batches": 28,
+    "reassembled_actual_Raw_identical": true,
+    "LOCAL_TEST_scope_and_signature_not_live_source_S1": true,
+    "user_process_physical_or_settlement_acceptance": false
+  },
+  "preparation": {
+    "final_counts_exclude_all_preparation": true,
+    "first": {
+      "passed": 31,
+      "failed": 3
+    },
+    "root_diagnostic": {
+      "failed": 1
+    },
+    "CPU_fixed_and_final_each": {
+      "passed": 58,
+      "failed": 1
+    },
+    "CPU_corrected": {
+      "passed": 59
+    },
+    "delivery_first": {
+      "failed": 3
+    },
+    "delivery_corrected": {
+      "passed": 3,
+      "failed": 1
+    },
+    "delivery_final": {
+      "passed": 4
+    },
+    "causes": [
+      "TEST interpreter missing right shift",
+      "TEST foreign cgroup coincided with original scope",
+      "TEST existing DB column names",
+      "TEST loss injector read outer record rather than body schema"
+    ],
+    "initial_static_format_exit": 1,
+    "first_actual": {
+      "exit_code": 1,
+      "stage": "ImportError before hook or GPU actions",
+      "cause": "old installed diagnostic dependency lacked TASK_FILE_MODE",
+      "original_output_preserved": true,
+      "corrected_only_private_memory_dependency_set": true,
+      "production_source_unchanged": true
+    }
+  },
+  "preserved": {
+    "SQL001_to_062": true,
+    "uv_lock": true,
+    "original_documents": 11,
+    "frozen_documents": 45,
+    "previous_raw_references": 249,
+    "DB35_IO": 0,
+    "own_live_test_PG_or_helper_PIDs": [],
+    "Unknown180_source196_oldGap_Credit_and_slots_unchanged": true
+  },
+  "new_source_key_journal_tables_accountants": 0,
+  "new_capabilities_persistent_host_node_RBAC_OS_driver_service_install_productDB_changes": 0,
+  "source_changes_while_final_readers_running": 0,
+  "authority_flags_fixed_false": true,
+  "acceptance": {
+    "complete_FD_VMA_or_delegation": false,
+    "independent_allocation_end_fence": false,
+    "actual_user_LWS_GPU_nonzero_central_settlement": false,
+    "supported_multinode": false,
+    "same_installation_P2": false,
+    "P3_RC_final_whole_regression": false,
+    "first_release_complete": false
+  },
+  "raw_reference_count": 265,
+  "audit_script_sha256": "adf6b7dc97b56585236a62fe31a132fbf4bc5fb7894c5e79d86f54e83020af4a",
+  "audit_result_sha256": "732ce06e6dece19f8803dd655174a9716f9a26bfeeadf78c984186cc86fa282c",
+  "review_and_postcommit": "Private review-result.json/postcommit-result.json; no push or PR",
+  "next": [
+    "P1-O3/R2-A: official original OCI creation/anchor movement/Start/exit/restart and original live source/S1 acceptance",
+    "Full supported inventory and independent allocation/end/fence, FD/VMA/delegation and delayed completion",
+    "Same user LWS/GPU nonzero central settlement and supported multinode",
+    "Same-installation P2 official journey, fixed P3/RC and final frozen-source whole execution"
+  ]
+}

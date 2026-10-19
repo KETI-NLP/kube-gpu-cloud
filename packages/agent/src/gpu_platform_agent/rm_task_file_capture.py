@@ -59,7 +59,7 @@ class _TaskFileCapture(_FileCapture):
         check(not self.started and not self.closed)
         try:
             super().__enter__()
-            self.birth = _InitialWakeTrace(self.native)
+            self.birth = _InitialWakeTrace(self.native, rooted=True)
             self.birth_pin = self.birth
             self.stack.callback(self.birth.close)
             self.birth.__enter__()
@@ -112,3 +112,36 @@ class _TaskFileCapture(_FileCapture):
             frames=(*original["frames"], before + after + tasks + bindings + births),
             status=status,
         ), self.final_links()
+
+    def boundary(self):
+        """Read-only cut while original user is held; never seal, arm or adopt."""
+        from gpu_platform_agent.rm_dispatch_completion import _stamp
+
+        self._current()
+        check(not self.task_read_attempted and not self.sample_attempted)
+        check(self.native.arm_attempted and not self.native.seal_attempted)
+        check(self.birth is not None and self.birth is self.birth_pin)
+        assert self.birth is not None and self.identity is not None
+        self.birth._fresh()
+        check(self.final_links() == self.baseline_coverage)
+        before = self.native._map()
+        birth = self.birth._map()
+        after = self.native._map()
+        check(type(birth) is bytes and len(birth) == 64 and before == after)
+        # Window map includes original scope stamp and a strict zero tail.
+        check(before[:8] == struct.pack("<Q", self.scope.epoch))
+        check(before[64:96] == _stamp(self.scope) and before[96:] == bytes(232))
+        armed, count, completed, active, clock, errors, opened = struct.unpack("<7Q", before[8:64])
+        head = struct.unpack("<8Q", birth)
+        check(armed == 1 and count == completed <= 256 and clock == count * 2)
+        check(active == errors == opened == 0)
+        check(head[1] == head[2] <= 256 and all(head[i] == 0 for i in (0, 3, 4, 5, 6, 7)))
+        check(self.birth._map() == birth and self.native._map() == before)
+        self._current()
+        return dict(
+            native_calls=count,
+            native_clock=clock,
+            task_count=head[2],
+            observer_worker=self.owner[0] << 32 | self.owner[1],
+            observer_start_ticks=self.identity.start_ticks,
+        )

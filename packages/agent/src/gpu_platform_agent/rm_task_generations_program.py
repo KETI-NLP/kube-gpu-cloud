@@ -80,7 +80,7 @@ def native_slot(p, binding, entry):
         b(0x5D, "error", dst=1, src=2)
 
 
-def instructions(state, objects, rows, scope, native):
+def instructions(state, objects, rows, scope, native, *, owner=None):
     fds = (state, objects, rows, *native)
     check(len(native) == 3 and len(set(fds)) == len(fds))
     check(all(type(f) is int and 0 <= f < 2**31 for f in fds))
@@ -92,11 +92,29 @@ def instructions(state, objects, rows, scope, native):
     _lookup(p, state, -4)
     b(0x15, "exit", dst=0, imm=0)
     e(0xBF, dst=7, src=0)
+    if owner is not None:
+        check(type(owner) is int and 1 < owner < 2**31)
+        e(0x85, imm=14)
+        e(0x77, imm=32)
+        b(0x15, "root-selected", dst=0, imm=owner)
+        e(0x85, imm=35)
+        e(0x7B, dst=10, src=0, off=-240)
+        _lookup(p, objects, -240)
+        b(0x15, "exit", dst=0, imm=0)  # Foreign births do not enter native admission.
+        p.label("root-selected")
     p.admit()
-    e(0xB7, dst=1, imm=scope.level)
-    e(0x85, imm=123)
-    p.constant(1, scope.group_id)
-    b(0x5D, "exit", dst=0, src=1)
+    if owner is None:
+        e(0xB7, dst=1, imm=scope.level)
+        e(0x85, imm=123)
+        p.constant(1, scope.group_id)
+        b(0x5D, "exit", dst=0, src=1)
+    else:
+        check(type(owner) is int and 1 < owner < 2**31)
+        e(0x85, imm=14)
+        e(0x77, imm=32)
+        b(0x15, "owned-parent", dst=0, imm=owner)
+        current_task(p, (objects, rows, 0))  # SAME previously observed parent object/start
+        p.label("owned-parent")
     e(0x79, dst=8, src=6, off=0)
     b(0x15, "error", dst=8, imm=0)
     e(0x7B, dst=10, src=8, off=-16)

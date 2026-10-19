@@ -12,10 +12,13 @@ def record_id(binding, value):
     return digest(dict(scope=binding, kind=KIND, payload=value))
 
 
-def validate(value, binding, started, ready, process, create, deadline):
+def validate(value, binding, started, ready, process, create, deadline, diagnostics=None):
+    require(type(value) is dict)
     shape(
         value,
-        "profile target_sha256 capture_start_sha256 capture_ready_sha256 process_sha256 " + FALSE,
+        "profile target_sha256 capture_start_sha256 capture_ready_sha256 process_sha256 "
+        + FALSE
+        + (" task_window" if "task_window" in value else ""),
     )
     require(value["profile"] == PROFILE and value["target_sha256"] == binding["target_sha256"])
     require(all(value[k] is False for k in FALSE.split()))
@@ -41,3 +44,7 @@ def validate(value, binding, started, ready, process, create, deadline):
     require(len(cid) == 64 and all(c in "0123456789abcdef" for c in cid))
     require(process["cgroup"]["device"] == deadline["cgroup"]["device"])
     require(process["cgroup"]["inode"] != deadline["cgroup"]["inode"])
+    if "task_window" in value:
+        from gpu_platform_evidence.runtime_task_process_window import before_create
+
+        before_create(value["task_window"], diagnostics)

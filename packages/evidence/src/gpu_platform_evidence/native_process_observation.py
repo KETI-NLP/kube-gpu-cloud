@@ -93,7 +93,8 @@ def projection(value, registered):
     shape(
         payload,
         "profile target_sha256 capture_start_sha256 capture_ready_sha256 process_sha256 "
-        + binding.FALSE,
+        + binding.FALSE
+        + (" task_window" if "task_window" in payload else ""),
     )
     require(
         payload["profile"] == binding.PROFILE and payload["target_sha256"] == scope["target_sha256"]
@@ -104,6 +105,10 @@ def projection(value, registered):
     require(payload["process_sha256"] == digest(p["payload"]))
     require(payload["capture_ready_sha256"] == delivery["ready_sha256"])
     require(b["operation_id"] == binding.record_id(scope, payload))
+    if "task_window" in payload:
+        from gpu_platform_evidence.runtime_task_process_window import window
+
+        window(payload["task_window"])  # Full publisher S1 checks the omitted Begin/Ready.
     return payload
 
 

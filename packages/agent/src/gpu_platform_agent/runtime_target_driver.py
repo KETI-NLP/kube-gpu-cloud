@@ -549,6 +549,11 @@ class OriginalTargetDriverLifecycle:
                 process_sha256=digest(state["gpu_process"]),
                 **{k: False for k in process_contract.FALSE.split()},
             )
+            if self.rm_history is not None:
+                from gpu_platform_agent.runtime_rm_history_capture import TASK_FILE_PROFILE
+
+                if self.rm_history.profile == TASK_FILE_PROFILE:
+                    value["task_window"] = self.rm_history.process_window(reader)
             process_contract.validate(
                 value,
                 self.authority.journal.binding,
@@ -557,6 +562,7 @@ class OriginalTargetDriverLifecycle:
                 state["gpu_process"],
                 state["operations"]["create"],
                 state.get("deadline_kernel") or state.get("deadline_anchor"),
+                diagnostics=state.get("gsp_diagnostics"),
             )
             reader._base(self.target, "state")
             self._ready()
@@ -579,6 +585,10 @@ class OriginalTargetDriverLifecycle:
             value = state.get("gpu_driver_process")
             check(canonical(value) == self.process_binding_pin)
             check(value["process_sha256"] == digest(state["gpu_process"]))
+            if "task_window" in value:
+                check(self.rm_history is not None and self.rm_history is self.rm_history_pin)
+                assert self.rm_history is not None
+                self.rm_history.check_process_window(reader, value["task_window"], live_window=True)
             self._ready()
             held.inspect()
 
