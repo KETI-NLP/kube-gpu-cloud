@@ -1,0 +1,302 @@
+{
+  "profile": "kernel-owned-inherited-policy-diagnostic-local-and-site-qualification/v1",
+  "development_version": "v0.804",
+  "base": "22082dc7ceed724c578e633efaca7b1015527d87",
+  "schema": 62,
+  "contract": {
+    "public_policy_bytes": 12,
+    "kernel_scalar_reads": [
+      8,
+      3
+    ],
+    "padding_byte11_never_read": true,
+    "original_native_slot_scope_worker_active_and_descriptor_maps": true,
+    "user_pointer_dereference": false,
+    "CAS_and_partial_failure_Gap": true,
+    "original_signed_Raw_Call_and_old_closed_Gap_unchanged": true,
+    "policy_control_not_READS": true,
+    "new_mode_registered_in_product_source_or_S1": false,
+    "all_physical_and_accounting_authority": false
+  },
+  "planned_impact": {
+    "same_approved_Spark_helper": true,
+    "existing_hooks": 31,
+    "additional_hooks": 2,
+    "maps_before": 56,
+    "maps_after": 57,
+    "FDs_before": 152,
+    "FDs_after": 159,
+    "extra_value_bytes": 64,
+    "same_original_native_active_and_descriptor_maps": true,
+    "Raw_frames": 22,
+    "Raw_bytes": 255440,
+    "new_object_worker_lookup_map": false,
+    "own_memory_max": 2147483648,
+    "own_pids_max": 64,
+    "own_CUDA_device_bytes": 16384,
+    "new_privilege_RBAC_host_install": false,
+    "move_only_self_and_new_child": true,
+    "retain_original_pidfd_through_exit_and_raw_fsync": true,
+    "DB35_IO": 0,
+    "product_source_S1_Unknown_Credit_slot_accounting_write": false,
+    "physical_authority": false,
+    "approval_basis": "Same dedicated development Spark and approved host observer/extra hook scope; two temporary exact inherited-policy handler entry/return hooks only; all owned resources reverse close."
+  },
+  "final_local_validation": {
+    "source_files": 1990,
+    "source_note": "1990 includes 40 additional non-doc tracked metadata/example/lock files versus v803 source1945; five new Python files",
+    "related_files": 53,
+    "related_collected": 1797,
+    "related_executed": 1797,
+    "related_passed": 1797,
+    "new_cases": 75,
+    "new_case_files": {
+      "tests.test_rm_share_policy_program": 60,
+      "tests.test_rm_share_policy_decode": 15
+    },
+    "shards": [
+      {
+        "name": "shard0",
+        "executed": 450,
+        "passed": 450,
+        "warnings": 3,
+        "elapsed_seconds": 884.96
+      },
+      {
+        "name": "shard1",
+        "executed": 449,
+        "passed": 449,
+        "warnings": 5,
+        "elapsed_seconds": 954.17
+      },
+      {
+        "name": "shard2",
+        "executed": 449,
+        "passed": 449,
+        "warnings": 3,
+        "elapsed_seconds": 944.31
+      },
+      {
+        "name": "shard3",
+        "executed": 449,
+        "passed": 449,
+        "warnings": 5,
+        "elapsed_seconds": 840.68
+      }
+    ],
+    "failed": 0,
+    "errors": 0,
+    "skipped": 0,
+    "static_exit0": 5,
+    "mypy_sources": 7,
+    "whole_collected": 0,
+    "whole_executed": 0,
+    "preliminary_53_15_75_not_added": true,
+    "old226_BPF_wire_reference_equal": true
+  },
+  "vendor": {
+    "archive_sha256": "f30d4c20feda9f570a69084573a72423067e1e2d46c50ca58c391664872a9e01",
+    "selected_files_exact_archive_bytes": {
+      "src/common/sdk/nvidia/inc/rs_access.h": {
+        "bytes": 9561,
+        "sha256": "ee3174aa565a08594f66c325b06d24bd8e798d933bf74ff12c803cf3614bb117"
+      },
+      "src/common/sdk/nvidia/inc/ctrl/ctrl0000/ctrl0000client.h": {
+        "bytes": 9322,
+        "sha256": "d058aa78a8e77b008581bc8e6da29e668951765936be0021ba2cf26584c7f43a"
+      },
+      "src/nvidia/src/kernel/rmapi/client_resource.c": {
+        "bytes": 181494,
+        "sha256": "bea0ade8836094406ef9f73365c5884c2697878e54e9b7a8b057236847e25787"
+      },
+      "src/nvidia/arch/nvalloc/unix/src/escape.c": {
+        "bytes": 30021,
+        "sha256": "dad7e4a427d6f045d2e11a60837e2f73567321426e24e399cf5b45d0bcf724a7"
+      },
+      "src/common/sdk/nvidia/inc/nvos.h": {
+        "bytes": 158869,
+        "sha256": "07f9f453afbf080750663abc9e04e2d3b55500887303ba03bd6855916d2405bd"
+      }
+    },
+    "public_policy_bytes": 12,
+    "read_bytes": [
+      8,
+      3
+    ],
+    "padding_byte11_never_read": true,
+    "kernel_handler": "cliresCtrlCmdClientSetInheritedSharePolicy_IMPL",
+    "not_user_NVOS54_params_pointer": true,
+    "not_read_only": true,
+    "recipient_and_delegation_not_yet_qualified": true,
+    "physical_authority": false
+  },
+  "offline_wheels": {
+    "build_and_import_exit0": 4,
+    "packages": {
+      "agent": {
+        "source_files": 350,
+        "wheel_sha256": "2c5f9b057e4a8096557304193fcddba7c81ceb922115d8ba37d629296ce55978",
+        "all_source_bytes_equal": true
+      },
+      "evidence": {
+        "source_files": 80,
+        "wheel_sha256": "384cebeed4f8560e28d5e0b4071d6ed3fdeb15721be33d86212ffb1a2fa2408e",
+        "all_source_bytes_equal": true
+      },
+      "server": {
+        "source_files": 343,
+        "wheel_sha256": "8b771bae32c2d08b2f8a872eef536f15019ea04755e660bb05ccc37bebd55cf4",
+        "all_source_bytes_equal": true
+      }
+    },
+    "installation_performed": false
+  },
+  "profile_and_diagnostic_import_exit0": true,
+  "actual_site_validation": {
+    "original_handler_present_but_not_ftrace": true,
+    "original_handler_disabled_probe": {
+      "result": {
+        "module_sha256_verified": true,
+        "exact_symbol_present": true,
+        "in_ftrace_list": false,
+        "probes": [
+          {
+            "kind": "entry",
+            "offset": 0,
+            "disabled": true,
+            "accepted": false,
+            "errno": 22
+          },
+          {
+            "kind": "return",
+            "offset": 0,
+            "disabled": true,
+            "accepted": false,
+            "errno": 22
+          }
+        ],
+        "all_owned_FDs_closed": true,
+        "BPF_programs_or_links": 0,
+        "enabled_events": 0,
+        "GPU_execution_or_payload_capture": false,
+        "host_config_changes": 0
+      },
+      "current_unchanged": true,
+      "host_unchanged": true,
+      "commands_exit0": 22
+    },
+    "known_page_positive_control": {
+      "result": {
+        "module_sha256_verified": true,
+        "exact_symbol_present": true,
+        "positive_control_known_existing_page_hook": true,
+        "probes": [
+          {
+            "kind": "entry",
+            "offset": 0,
+            "disabled": true,
+            "accepted": true,
+            "errno": 0
+          },
+          {
+            "kind": "return",
+            "offset": 0,
+            "disabled": true,
+            "accepted": true,
+            "errno": 0
+          }
+        ],
+        "all_owned_FDs_closed": true,
+        "BPF_programs_or_links": 0,
+        "enabled_events": 0,
+        "GPU_execution_or_payload_capture": false,
+        "host_config_changes": 0
+      },
+      "current_unchanged": true,
+      "host_unchanged": true,
+      "commands_exit0": 22
+    },
+    "public_kernel_copy_boundary": {
+      "result": {
+        "module_sha256_verified": true,
+        "exact_symbol_present": true,
+        "in_ftrace_list": true,
+        "probes": [
+          {
+            "kind": "entry",
+            "offset": 0,
+            "disabled": true,
+            "accepted": true,
+            "errno": 0
+          },
+          {
+            "kind": "return",
+            "offset": 0,
+            "disabled": true,
+            "accepted": true,
+            "errno": 0
+          }
+        ],
+        "all_owned_FDs_closed": true,
+        "BPF_programs_or_links": 0,
+        "enabled_events": 0,
+        "GPU_execution_or_payload_capture": false,
+        "host_config_changes": 0
+      },
+      "current_unchanged": true,
+      "host_unchanged": true,
+      "commands_exit0": 22
+    },
+    "first_preflight_rejected_before_BPF": true,
+    "BPF_programs_links_enabled_events_or_GPU_payload_capture": 0,
+    "new_policy_verifier_acceptance": false,
+    "not_fence_or_product_source_S1_or_settlement": true
+  },
+  "preservation": {
+    "prior_v803_raw_files": 296,
+    "SQL001_through_062_uvlock_original11_frozen45": true,
+    "installed_payload_files": 770,
+    "installed_regular_files": 46,
+    "existing_prefixes": 22,
+    "product_Pods": 6,
+    "product_image": "v0.718",
+    "installation_or_rollout": 0,
+    "DB35_IO": 0,
+    "product_source_Unknown_Credit_slot_settlement_writes": 0,
+    "Unknown_requeries": 0,
+    "own_live": 0
+  },
+  "sealed_private_evidence": {
+    "root": "/tmp/gp804-policy.oWxj81As",
+    "raw_files": 312,
+    "audit_script_sha256": "f6e6ff0a4613842195efe920e39221540ca5b9c68827f1c7976289046ca9ce19",
+    "audit_result_sha256": "fadbdd0199be14abe3bd77cd499e82b7909b66b792cdfa8a4181dbd48e1ec17f",
+    "source_snapshot_sha256": "22080848ce13d94bb1066b31208d1aa10dd25018aee3ec1bacdcd887c4ad6c8d"
+  },
+  "next_required": [
+    "Implement qualified os_memcpy_from_user original source/destination/size/slot entry and successful return kernel-destination observation; no user dereference or size/timing heuristic",
+    "Fresh actual copy/policy payload and failure/current/CAS/restart qualification; do not loosen denied handler qualification",
+    "Register exact original source/S1/Raw/head/ACK/restart only after actual compatibility; extend inherited policy/delegation semantics without whitelist",
+    "Original user cut/pidfd exit/resource intervals plus independent whole allocation/end/fence/live source; same-user LWS nonzero existing central settlement and supported multinode",
+    "Same-install P2 user/offline/TLS/split DB-role/recovery; fixed P3 scope/failure/restore/RC and stable full regression"
+  ],
+  "first_release_complete": false,
+  "public_copy_boundary_source": {
+    "archive_sha256": "f30d4c20feda9f570a69084573a72423067e1e2d46c50ca58c391664872a9e01",
+    "selected_files_exact_archive_bytes": {
+      "kernel-open/nvidia/os-interface.c": {
+        "bytes": 66773,
+        "sha256": "8a76a3a5dfbe8ac5be5036f3f187930930da9d1d29b0009e85f7bdd88ffebea0"
+      },
+      "src/nvidia/src/kernel/rmapi/param_copy.c": {
+        "bytes": 10531,
+        "sha256": "4d0c2c3b8a4e5b0f1302f6c17e75ea372f50c32ee04d039c5aea9d07bf0b110a"
+      }
+    },
+    "public_copy_signature": "to, from, NvU32 n",
+    "successful_return_zero": true,
+    "RMAPI_acquire_copies_original_user_params_into_kernel_buffer": true,
+    "proposed_platform_observation_only_after_successful_driver_copy": true,
+    "current_payload_not_collected": true
+  }
+}

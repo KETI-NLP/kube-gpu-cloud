@@ -1,6 +1,18 @@
 # 05 — 개발·시험·빌드·증거 기록 실행 안내
 
-## v0.803 현재 — root 출력/정책 경계·1722 관련 회귀/실제 수용
+## v0.804 현재 — 정책 CAS/원문·1797 관련 회귀/실제 disabled 지점 대조
+
+[계약·로컬 구현·실제 지점](../../design/inherited-policy-observation.md)·[봉인 검증](../../evidence/inherited-policy-observation-2026-10-20.json). 기존 native 호출/descriptor/private active 공간으로 kernel-owned 공유 정책11바이트(8+3, padding 제외)·반환을 결속하는 명시 진단 수집/해석을 구현했다. 1024 원래 호출·22frame/255440byte 그대로이며 CAS/현재성/누락/중첩/입력·반환 변경은 Gap·원래 Raw/닫힌 Gap 불변이다. control0xd04는 READS가 아니며 위임/참조·물리/회계 권위는 false다. **새 진단은 제품 source/S1 profile에 미등록**이다.
+
+source1990(기존 소스 집합에 metadata/example/lock40 추가 검증+신규 Python5) **관련53파일1797수집/실행/통과·신규75(program60/decode15)·실패/오류/skip0·정적5/mypy7·offline build3/import2 exit0·기존226 BPF/wire/reference 동일·전체 수집/실행0**이다. 준비53/15/75 가산0·최종 reader 중 source 변경/중단0이다.
+
+**실제 payload·새 BPF verifier 수용은 미완료**다. 같은 승인 Spark/module의 정확한 handler는 kallsyms에 있으나 ftrace에는 없고, disabled entry/return 등록도 각각 errno22로 거절됐다. 같은 속성의 기존 os_lock_user_pages는 모두 등록/정리에 성공했다. 따라서 ftrace 부재만을 근거로 막은 것이 아니라 실제 지점 제약을 대조했다. 공개 **os_memcpy_from_user는 ftrace 존재·disabled entry/return 등록/정리 모두 성공**했다. 이 시험은 BPF/link/enabled event/GPU/payload0이며 성공 사본이나 제품 source/S1·정산 증거가 아니다. 임의 offset·비슷한 함수·사용자 포인터 읽기 우회0이다.
+
+raw312/audit `f6e6ff0a`/result `fadbdd01`·옛296/SQL62/lock/원본11/동결45·770/46/22prefix/제품6/image718 보존·자기 live0·DB35/업무 source/Unknown/Credit/slot/정산 쓰기0·Unknown 재조회/제품 설치/rollout0이다. 계획 hook2/map1(64byte)/FD7은 새 정책 수집의 계획 영향이며 실제 설치 수치가 아니다.
+
+**다음 P1-O3/R2-A:** 실제 등록 가능한 공개 복사 경계의 원래 source/목적지/길이/slot을 entry에 private 결속하고 성공 반환 뒤 kernel-owned 목적지만 읽는다. 실패/부분 복사·다른 입력·중첩·세대/현재성/CAS·재시작·fresh actual payload를 검증한다. 이어 원래 source/S1·내구 Raw·head/ACK → 위임 이력 → user cut/각 자원 구간·원래 pidfd 종료·독립 전체 allocation/end/fence/whole live source → 동일 사용자 LWS 비영 중앙 정산/지원 다중노드 → 동일 설치P2 → 고정P3/RC·안정 source 전수다. **첫 팀 사용 배포판 미완료**이며 새 프로젝트/timeout/SQL Unknown 우회·선택 확대0이다.
+
+## v0.803 이력 — root 출력/정책 경계·1722 관련 회귀/실제 수용
 
 [계약·실제·잔여](../../design/public-root-class-normalization.md)·[봉인 검증](../../evidence/public-root-class-normalization-2026-10-20.json). 정확한 NVOS21/64 root 생성의 클래스0/1/0x41→0x41 출력 정규화를 원래 소유권 재생에 반영했다. 비교용 tuple만 바꾸고 원문·다른 입력·실패/overlap/live 재사용/duplicate·기존 생성 handle INOUT을 보존한다. 정확한 build-version query header만 비변경으로 구분하며 **공유 정책 변경0xd04는 READS에 넣지 않는다**. 새 hook/map/profile/전송/권한/회계기·설치0이다.
 
