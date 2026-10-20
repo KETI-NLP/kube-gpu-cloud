@@ -450,6 +450,8 @@ def native(monkeypatch, cls, *, fail_at=None, fault=None):
     # This syscall fixture deliberately bypasses _ResourceTrace.__init__.
     # Model the default (unbound) option explicitly, like the other pins.
     trace.native = trace.binding_fd = trace.binding_pin = None
+    trace.failure_fd = trace.failure_pin = None
+    trace.guard_pages = trace.native_page_sites = trace.task_page_origins = False
     trace.native_graph = False
     trace.compact = False
     trace.CREATE_FUNCTION, trace.DESTROY_FUNCTION = cls.FUNCTIONS

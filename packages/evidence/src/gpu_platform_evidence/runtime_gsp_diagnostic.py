@@ -42,6 +42,7 @@ PAGE_GUARD_MODE = "rm-native-task-page-guards-1024"
 TASK_PAGE_MODE = "rm-native-task-page-origins-1024"
 POLICY_COPY_MODE = "rm-native-task-inherited-policy-copy-1024"
 UNIX_REGISTRATION_MODE = "rm-native-task-unix-registration-1024"
+UNIX_FILE_MODE = "rm-native-task-unix-file-generations-1024"
 LARGE_CHUNK_MODES = frozenset(
     {
         TASK_LINEAGE_LARGE_MODE,
@@ -49,6 +50,7 @@ LARGE_CHUNK_MODES = frozenset(
         TASK_PAGE_MODE,
         POLICY_COPY_MODE,
         UNIX_REGISTRATION_MODE,
+        UNIX_FILE_MODE,
     }
 )
 CHUNK_MODES = frozenset(
@@ -73,6 +75,7 @@ CHUNK_MODES = frozenset(
         TASK_PAGE_MODE,
         POLICY_COPY_MODE,
         UNIX_REGISTRATION_MODE,
+        UNIX_FILE_MODE,
     }
 )
 FALSE = "accounting_eligible release_verified execution_enabled physical_authority original_source_authenticated generation_established all_target_GPU_resources_proven"
@@ -84,6 +87,8 @@ def record_id(binding, kind, value):
 
 
 def frame_sizes(mode):
+    if mode == UNIX_FILE_MODE:
+        return (*frame_sizes(UNIX_REGISTRATION_MODE), 64, 1024)
     if mode in {TASK_PAGE_MODE, POLICY_COPY_MODE, UNIX_REGISTRATION_MODE}:
         return frame_sizes(PAGE_GUARD_MODE)
     if mode == PAGE_GUARD_MODE:
@@ -136,6 +141,36 @@ def frame_sizes(mode):
 
 
 def links(rows, prior=None, *, mode=None):
+    if mode == UNIX_FILE_MODE:
+        require(type(rows) is list and len(rows) == 37)
+        require(prior is None or type(prior) is list and len(prior) == 37)
+        require(all(type(r) is dict for r in rows))
+        require(prior is None or all(type(r) is dict for r in prior))
+        links(rows[:33], None if prior is None else prior[:33], mode=UNIX_REGISTRATION_MODE)
+        base = [dict(r, kind="return" if i % 2 == 0 else "entry") for i, r in enumerate(rows[33:])]
+        old = (
+            None
+            if prior is None
+            else [
+                dict(r, kind="return" if i % 2 == 0 else "entry") for i, r in enumerate(prior[33:])
+            ]
+        )
+        for i, r in enumerate(rows[33:]):
+            require(
+                r.get("kind")
+                == (
+                    "unix-file-free:destroy-return",
+                    "unix-file-free:destroy-entry",
+                    "unix-file-open:open-return",
+                    "unix-file-open:open-entry",
+                )[i]
+            )
+            if prior is not None:
+                require(prior[33 + i].get("kind") == r.get("kind"))
+        links(base[:2], None if old is None else old[:2])
+        links(base[2:], None if old is None else old[2:])
+        require(len({r["program_id"] for r in rows}) == len({r["link_id"] for r in rows}) == 37)
+        return
     policy_copy = mode in {POLICY_COPY_MODE, UNIX_REGISTRATION_MODE}
     if policy_copy:
         mode = PAGE_GUARD_MODE

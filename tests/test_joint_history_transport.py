@@ -17,6 +17,25 @@ from test_observation_ingest import registration
 
 
 def coverage(mode=gsp.JOINT_MODE):
+    if mode == gsp.UNIX_FILE_MODE:
+        return coverage(gsp.UNIX_REGISTRATION_MODE) + [
+            dict(
+                kind=k,
+                link_id=850 + i,
+                program_id=950 + i,
+                program_tag="c" * 16,
+                kernel_probe_missed=0,
+                BPF_recursion_missed=0,
+            )
+            for i, k in enumerate(
+                (
+                    "unix-file-free:destroy-return",
+                    "unix-file-free:destroy-entry",
+                    "unix-file-open:open-return",
+                    "unix-file-open:open-entry",
+                )
+            )
+        ]
     if mode in {gsp.POLICY_COPY_MODE, gsp.UNIX_REGISTRATION_MODE}:
         return coverage(gsp.TASK_PAGE_MODE) + [
             dict(

@@ -10,7 +10,15 @@ MODE = "rm-native-allocation-descriptors"
 
 
 def capture(
-    p, fd, entry, *, share_policy=False, policy_copy=False, unix_registration=False, active_fd=None
+    p,
+    fd,
+    entry,
+    *,
+    share_policy=False,
+    policy_copy=False,
+    unix_registration=False,
+    active_fd=None,
+    unix_files=None,
 ):
     e, b = p.emit, p.branch
     e(0x7B, dst=10, src=9, off=-152)  # original native row pointer
@@ -24,7 +32,7 @@ def capture(
     if unix_registration:
         from gpu_platform_agent.rm_unix_registration_program import descriptor_branch
 
-        descriptor_branch(p, entry, active_fd)
+        descriptor_branch(p, entry, active_fd, generations=unix_files)
     if policy_copy:
         from gpu_platform_agent.rm_policy_copy_program import descriptor_branch
 

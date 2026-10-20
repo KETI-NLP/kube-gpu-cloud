@@ -43,6 +43,8 @@ class _TaskLineageCapture(_TaskFileCapture):
         from gpu_platform_agent.rm_policy_copy_capture import _CopyPolicyCapture
         from gpu_platform_agent.rm_share_policy_capture import MODE as POLICY_MODE
         from gpu_platform_agent.rm_share_policy_capture import _PolicyCapture
+        from gpu_platform_agent.rm_unix_file_capture import MODE as UNIX_FILE_MODE
+        from gpu_platform_agent.rm_unix_file_capture import _UnixFileCapture
         from gpu_platform_agent.rm_unix_registration_capture import MODE as REGISTRATION_MODE
         from gpu_platform_agent.rm_unix_registration_capture import _RegistrationCapture
 
@@ -58,6 +60,7 @@ class _TaskLineageCapture(_TaskFileCapture):
                 (_PolicyCapture, POLICY_MODE),
                 (_CopyPolicyCapture, COPY_MODE),
                 (_RegistrationCapture, REGISTRATION_MODE),
+                (_UnixFileCapture, UNIX_FILE_MODE),
             }
         )
         check(self.TASK_ROW_BYTES == 24)

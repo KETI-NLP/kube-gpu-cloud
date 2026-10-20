@@ -1,6 +1,24 @@
 # 05 — 개발·시험·빌드·증거 기록 실행 안내
 
-## v0.809 현재 — 2248 관련 회귀·새 실제 Spark 등록·실패/재시작
+## v0.810 현재 — 3131 관련 회귀·실제 파일34세대·실패/재전송/재시작
+
+[파일 세대·정리 반환 계약](../../design/original-unix-file-generations.md) · [검증 기록](../../evidence/original-unix-file-generations-2026-10-20.json).
+
+명시 Unix private-file mode를 **기존 actor/S1 COMMIT·v2 전송/archive/headACK**에 연결했다. 원래 성공 open만 새 세대를 만들고, 같은 공개 최종 정리 entry/return·전체 세대 CAS·재사용·held file 일치 및 모든 native 호출 출처를 연결한다. FD 숫자/kernel 주소를 내보내거나 늦게 객체를 채택하지 않는다. 공개4hook 추가로37hook/64map/FD178, map-value816224byte(커널 오버헤드 제외), private active64→80, Raw24frame256528byte다. 새 source/회계기·host 설치/RBAC/권한·전역 READS 확대·옛 Raw/닫힌 Gap 변경0이다.
+
+**관련84파일 3131건 수집·실행·통과, 신규111(program40/decode28/layout11/S1 18/전송·wire14), 실패/오류/skip0**이다. 고정 생산 source에서 주72파일2359건을 실행한 뒤, 해당 cohort 밖의 오래된 공유 TEST fixture 기본값만 보완하고 12파일772건을 추가 실행했다. 생산 구현·실제 수집65modules는 두 snapshot에서 동일하며, 보완한 helper의 native 함수는 주 cohort에서 호출하지 않는다. 초기37실패/65통과를 BASE에서도 그대로 재현했다. 최종 source2019, 정적5/mypy12·offline build3/import2·기존226+정책18+등록6 byte 호환·최대 signed Raw521802/524288(여유2486) 통과다. 준비 실행·초기 producer/VM/fixture/mapping/사적 검증 실패는 봉인하고 가산0이다. **전체 수집/실행0**, 첫 배포판 전수 수용은 남는다.
+
+LOCAL 합성 native로 S1 COMMIT/CAS·철회·fork·commit 불확실성·원래 Gap을, 새 `/tmp` PG/API/archive로 ACK 유실·키 없는 재시작·동시 중복·partial/revoked/missing/reorder/early-end·비영 Credit hold/예약/quota 불변을 검증했다. 합성 증거는 실제 source/fence/회계 권위가 아니다.
+
+같은 승인 Spark의 공개 archive7파일·BTF/file184/private_data+24·실제 최종 free disassembly를 대조했다. **새 실제 CUDA25(0:22/예상600:3)/16KiB**에서 native404/task4·private 세대34/최종 정리 반환34·native 출처404/404·등록9건/target세대2·miss0을 관측했다. 원래 pidfd를 GPU 전에 보유하고 양성 종료/exit0 뒤 private Raw file+directory fsync ACK를 받았다. 자기 FD/cgroup/controller/sibling 원복과 제품6/image718·설치770/46regular/기존22prefix 해시 보존을 다시 확인했다. 보호된 rm_cleanup 지점은 disabled errno22 거절을 보존하며 우회0이다.
+
+**private 저장소 정리 반환은 전체 Unix FD alias/참조 수명·cached ProcID·GPU 물리 반환·독립 fence·제품 source/S1·중앙 ACK·사용자 정산 완료가 아니다.** native reference2/퇴역 확정0·Free15 미확인 의무1/missing-object1·외부 수신자2·미분류 call21/control0x801402/3byte를 유지한다. DB35·제품 rollout/RBAC/host 설치·업무 source/Unknown/Credit/slot/정산 쓰기·Unknown 재조회0이다.
+
+raw447/audit `72a9c15c`/result `946852fd`·옛391/SQL62/uv.lock/원본11/동결45 보존·자기 live0이다.
+
+**다음 P1-O3/R2-A 개발·시험:** 이번 native/private 출처를 원래 root client 생성·clientOSInfo 선택·cached ProcID에 연결하고, FD alias/held reference·실패 rollback/동시 등록/close·OS-event/map·정확한0x801402를 검증한다. 이어 공식 같은 설치 source/S1/내구 Raw/headACK·원래 user cut/pidfd 종료 → 독립 전체 allocation/end/fence → 동일 사용자 LWS 비영 중앙 정산/지원 다중노드 → 동일 설치P2 → 고정P3/RC·안정 source 전수다. **첫 팀 사용 배포판 미완료**다.
+
+## v0.809 이력 — 2248 관련 회귀·새 실제 Spark 등록·실패/재시작
 
 [원래 등록 연결 계약](../../design/original-unix-registration.md) · [검증 기록](../../evidence/original-unix-registration-2026-10-20.json).
 

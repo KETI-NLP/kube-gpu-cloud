@@ -175,15 +175,15 @@ class VM(Memory):
                 jump = (
                     op == 0x05
                     or op == 0x15
-                    and regs[dst] == imm
+                    and regs[dst] == (imm & mask)
                     or op == 0x55
-                    and regs[dst] != imm
+                    and regs[dst] != (imm & mask)
                     or op == 0x3D
                     and regs[dst] >= regs[src]
                     or op == 0x5D
                     and regs[dst] != regs[src]
                     or op == 0x35
-                    and regs[dst] >= imm
+                    and regs[dst] >= (imm & mask)
                 )
                 if jump:
                     pc += off
@@ -258,6 +258,14 @@ class VM(Memory):
                         self.write(base, self.read(regs[3], active_bytes))
                         self.hash[key] = base
                 elif imm == 3:
+                    if regs[1] in getattr(self, "task_hashes", {}):
+                        table, _ = self.task_hashes[regs[1]]
+                        key = self.get(regs[2])
+                        value = -2 if self.delete_failure or key not in table else 0
+                        if value == 0:
+                            table.pop(key)
+                        regs[0], regs[1:6] = value & mask, [0] * 5
+                        continue
                     assert regs[1] == 19
                     key = self.get(regs[2])
                     value = -2 if self.delete_failure or key not in self.hash else 0

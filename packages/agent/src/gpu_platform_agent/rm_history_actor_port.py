@@ -32,6 +32,7 @@ from gpu_platform_agent.rm_task_lineage_capture import (
     _TaskLineageCapture,
     _TaskPageOriginCapture,
 )
+from gpu_platform_agent.rm_unix_file_capture import _UnixFileCapture
 from gpu_platform_agent.rm_unix_registration_capture import _RegistrationCapture
 from gpu_platform_agent.runtime_rm_cleanup_probe import check
 from gpu_platform_agent.runtime_rm_root_lifecycle_probe import _compiled_profile
@@ -149,6 +150,7 @@ class _ActorHistory(_ActorOrigin):
                             contract.TASK_PAGE_MODE,
                             contract.POLICY_COPY_MODE,
                             contract.UNIX_REGISTRATION_MODE,
+                            contract.UNIX_FILE_MODE,
                         }
                     )
                     factory = (
@@ -188,6 +190,8 @@ class _ActorHistory(_ActorOrigin):
                         factory = _CopyPolicyCapture
                     if payload[0] == contract.UNIX_REGISTRATION_MODE:
                         factory = _RegistrationCapture
+                    if payload[0] == contract.UNIX_FILE_MODE:
+                        factory = _UnixFileCapture
                     payload = payload[1]
                 check(type(payload) is Scope)
                 check(

@@ -16,10 +16,11 @@ from gpu_platform_agent.runtime_rm_resource_graph import _Export
 from gpu_platform_agent.runtime_rm_root_lifecycle_probe import _compiled_profile
 
 
-def _layout(raw, *, file_identity=False, task_identity=False):
+def _layout(raw, *, file_identity=False, task_identity=False, unix_file_identity=False):
     """Bounded public BTF declaration, not object/private-memory introspection."""
     check(
-        type(file_identity) is type(task_identity) is bool and not (file_identity and task_identity)
+        type(file_identity) is type(task_identity) is type(unix_file_identity) is bool
+        and sum((file_identity, task_identity, unix_file_identity)) <= 1
     )
     check(type(raw) is bytes and 24 <= len(raw) <= 64 * 1024**2)
     magic, version, flags, header, offset, size, strings, string_size = struct.unpack_from(
@@ -36,7 +37,8 @@ def _layout(raw, *, file_identity=False, task_identity=False):
         check(end >= index)
         return table[index:end]
 
-    position, end, found, count = header, header + size, [], 0
+    position, end, count = header, header + size, 0
+    found: list[tuple[int, ...]] = []
     types = {}
     file_type = None
     task_types: list[tuple[int, int]] = []
@@ -69,8 +71,23 @@ def _layout(raw, *, file_identity=False, task_identity=False):
         check(kind in units)
         extra = units[kind] * (length if kind in {4, 5, 6, 13, 15, 19} else 1)
         check(position + 12 + extra <= end)
-        if file_identity or task_identity:
+        if file_identity or task_identity or unix_file_identity:
             types[count + 1] = (kind, amount, name(label))
+        if unix_file_identity:
+            if kind == 4 and name(label) == b"file":
+                check(info >> 31 == 0 and amount == 184)
+                file_members = [
+                    struct.unpack_from("<III", raw, position + 12 + i * 12) for i in range(length)
+                ]
+                private_members = [
+                    (typ, bits) for n, typ, bits in file_members if name(n) == b"private_data"
+                ]
+                check(len(private_members) == 1 and private_members[0][1] == 192)
+                file_type = private_members[0][0]
+                found.append((184, 24))
+            position += 12 + extra
+            count += 1
+            continue
         if task_identity and kind == 4 and name(label) == b"task_struct":
             check(info >> 31 == 1 and amount == 8704)
             members = [
@@ -145,6 +162,8 @@ def _layout(raw, *, file_identity=False, task_identity=False):
         position += 12 + extra
         count += 1
     check(position == end and len(found) == 1)
+    if unix_file_identity:
+        check(file_type in types and types[file_type][:2] == (2, 0))
     if file_identity:
         check(type(file_type) is int)
         assert isinstance(file_type, int)
@@ -163,7 +182,11 @@ def _layout(raw, *, file_identity=False, task_identity=False):
     return found[0]
 
 
-def _public_layout(current, *, file_identity=False, task_identity=False):
+def _public_layout(current, *, file_identity=False, task_identity=False, unix_file_identity=False):
+    check(
+        type(file_identity) is type(task_identity) is type(unix_file_identity) is bool
+        and sum((file_identity, task_identity, unix_file_identity)) <= 1
+    )
     check(current() is None)
     fd = os.open("/sys/kernel/btf/vmlinux", os.O_RDONLY | os.O_CLOEXEC | os.O_NOFOLLOW)
     try:
@@ -180,7 +203,10 @@ def _public_layout(current, *, file_identity=False, task_identity=False):
             (before.st_dev, before.st_ino, before.st_mode)
             == (after.st_dev, after.st_ino, after.st_mode)
         )
-        value = _layout(bytes(data), file_identity=file_identity, task_identity=task_identity)
+        kwargs = dict(file_identity=file_identity, task_identity=task_identity)
+        if unix_file_identity:
+            kwargs["unix_file_identity"] = True
+        value = _layout(bytes(data), **kwargs)
     finally:
         os.close(fd)
     check(current() is None)

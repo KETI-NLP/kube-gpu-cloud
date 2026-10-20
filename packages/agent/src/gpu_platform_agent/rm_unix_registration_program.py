@@ -9,7 +9,7 @@ This is a link-state observation, NOT a complete Unix FD generation/lifetime.
 CTL_OFFSET, PRIV_OFFSET, TYPE_OFFSET = 88, 96, 104
 
 
-def descriptor_branch(p, entry, active_fd):
+def descriptor_branch(p, entry, active_fd, *, generations=None):
     e, b = p.emit, p.branch
     # REGISTER_FD has no parameter status: old native kind0 stays opaque.
     for register, value in ((21, 0xC9), (23, 4)):
@@ -26,7 +26,7 @@ def descriptor_branch(p, entry, active_fd):
         e(0x7B, dst=10, src=3, off=-72)
     else:
         e(0x79, dst=1, src=9, off=48)
-        b(0x55, "error", dst=1, imm=4)
+        b(0x55, "error", dst=1, imm=5 if generations is not None else 4)
         p.map(active_fd)
         p.address(2, -16)
         e(0x85, imm=1)
@@ -99,6 +99,10 @@ def descriptor_branch(p, entry, active_fd):
     e(0x7B, dst=9, src=2, off=8 if entry else 24)
     e(0x79, dst=1, src=10, off=-176)
     e(0x7B, dst=9, src=1, off=16 if entry else 32)
-    e(0x7A, dst=9, off=48, imm=4)
+    if generations is not None:
+        from gpu_platform_agent.rm_unix_file_program import bind
+
+        bind(p, entry, generations[0])
+    e(0x7A, dst=9, off=48, imm=5 if generations is not None else 4)
     b(0x05, "descriptor-publish")
     p.label("register-descriptor-done")
