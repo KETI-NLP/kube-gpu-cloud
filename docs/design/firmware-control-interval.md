@@ -1,5 +1,8 @@
 # 원래 BinaryApi 호출과 GSP 구간 관측 — v0.814
 
+v0.815의 실제 후속은 별도 [공개 control-prefix 복사 모드](original-control-copy-prefix.md)다.
+아래 RPC entrypoint 모드의 실제 미수용·errno22는 그대로이며, 새로운 성공으로 소급하지 않는다.
+
 ## 목적과 수용 경계
 
 v0.813의 다음 미분류는 원래 call34, class `0x2081`, command

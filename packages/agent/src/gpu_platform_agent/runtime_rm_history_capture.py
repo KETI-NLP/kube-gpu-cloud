@@ -18,6 +18,7 @@ from gpu_platform_agent import gsp_reply_recognition as recognition
 from gpu_platform_agent import rm_allocation_inventory as allocation_inventory
 from gpu_platform_agent import rm_buffer_custody_decode as buffer_custody
 from gpu_platform_agent import rm_client_context_decode as client_context
+from gpu_platform_agent import rm_control_copy_decode as control_copies
 from gpu_platform_agent import rm_dispatch_lineage as lineage
 from gpu_platform_agent import rm_file_custody_decode as file_custody
 from gpu_platform_agent import rm_firmware_control_decode as firmware_control
@@ -42,6 +43,7 @@ from gpu_platform_agent.gsp_reply_recognition_trace import _RecognitionTrace
 from gpu_platform_agent.rm_allocation_descriptor_trace import _AllocationTrace
 from gpu_platform_agent.rm_buffer_custody_capture import _BufferCapture
 from gpu_platform_agent.rm_client_context_capture import _ClientContextCapture
+from gpu_platform_agent.rm_control_copy_capture import _ControlCopyCapture
 from gpu_platform_agent.rm_dispatch_history import _HistoryTrace
 from gpu_platform_agent.rm_file_custody_capture import _FileCapture
 from gpu_platform_agent.rm_firmware_control_capture import _FirmwareControlCapture
@@ -88,6 +90,7 @@ UNIX_REGISTRATION_PROFILE = "runtime-original-rm-unix-registration-1024/v1"
 UNIX_FILE_PROFILE = "runtime-original-rm-unix-file-generations-1024/v1"
 CLIENT_CONTEXT_PROFILE = "runtime-original-rm-client-context-1024/v1"
 FIRMWARE_CONTROL_PROFILE = "runtime-original-rm-firmware-control-1024/v1"
+CONTROL_COPY_PROFILE = "runtime-original-rm-control-copies-1024/v1"
 PROFILES = {
     PROFILE: contract.HISTORY_MODE,
     JOINT_PROFILE: contract.JOINT_MODE,
@@ -112,6 +115,7 @@ PROFILES = {
     UNIX_FILE_PROFILE: contract.UNIX_FILE_MODE,
     CLIENT_CONTEXT_PROFILE: contract.CLIENT_CONTEXT_MODE,
     FIRMWARE_CONTROL_PROFILE: contract.FIRMWARE_CONTROL_MODE,
+    CONTROL_COPY_PROFILE: contract.CONTROL_COPY_MODE,
 }
 
 
@@ -145,6 +149,7 @@ class OriginalRMHistoryCapture(OriginalGSPOriginCapture):
         self.last_task_file_custody = None
         self.last_user_task_view = None
         self.last_firmware_control = None
+        self.last_control_copies = None
         self.user_window_pin = self.user_holder = None
         super().__init__(capture)
 
@@ -162,6 +167,8 @@ class OriginalRMHistoryCapture(OriginalGSPOriginCapture):
         return self.recorder.dispatch_scope(mode=self.MODE)
 
     def _trace_factory(self):
+        if self.MODE == contract.CONTROL_COPY_MODE:
+            return _ControlCopyCapture
         if self.MODE == contract.FIRMWARE_CONTROL_MODE:
             return _FirmwareControlCapture
         if self.MODE == contract.CLIENT_CONTEXT_MODE:
@@ -388,11 +395,20 @@ class OriginalRMHistoryCapture(OriginalGSPOriginCapture):
                 assert self.scope is not None
                 projection = dict(
                     mode=self.MODE,
-                    frames=tuple(bytes.fromhex(frame) for frame in value["frames"]),
+                    frames=contract.decode_frames(self.MODE, value["frames"]),
                     status=value["status"],
                 )
-                if self.MODE in {contract.CLIENT_CONTEXT_MODE, contract.FIRMWARE_CONTROL_MODE}:
-                    if self.MODE == contract.FIRMWARE_CONTROL_MODE:
+                if self.MODE in {
+                    contract.CLIENT_CONTEXT_MODE,
+                    contract.FIRMWARE_CONTROL_MODE,
+                    contract.CONTROL_COPY_MODE,
+                }:
+                    if self.MODE == contract.CONTROL_COPY_MODE:
+                        self.last_control_copies = control_copies.decode(
+                            projection, self.scope, current=self._dispatch_scope
+                        )
+                        self.last_client_context = self.last_control_copies.original
+                    elif self.MODE == contract.FIRMWARE_CONTROL_MODE:
                         self.last_firmware_control = firmware_control.decode(
                             projection, self.scope, current=self._dispatch_scope
                         )

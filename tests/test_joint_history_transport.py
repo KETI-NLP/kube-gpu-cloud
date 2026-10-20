@@ -17,6 +17,18 @@ from test_observation_ingest import registration
 
 
 def coverage(mode=gsp.JOINT_MODE):
+    if mode == gsp.CONTROL_COPY_MODE:
+        return coverage(gsp.CLIENT_CONTEXT_MODE) + [
+            dict(
+                kind="control-copy:" + kind,
+                link_id=890 + i,
+                program_id=990 + i,
+                program_tag="f" * 16,
+                kernel_probe_missed=0,
+                BPF_recursion_missed=0,
+            )
+            for i, kind in enumerate(("return", "entry"))
+        ]
     if mode == gsp.FIRMWARE_CONTROL_MODE:
         return coverage(gsp.CLIENT_CONTEXT_MODE) + [
             dict(
@@ -230,7 +242,7 @@ def joint(reg, *, material=None, mode=gsp.JOINT_MODE, end_reason="Planned"):
             value["begin_sha256"] = digest(begin)
         if body["kind"] == "GSPDiagnosticRaw":
             value.update(
-                frames=[f.hex() for f in frames],
+                frames=gsp.encode_frames(mode, frames),
                 raw_sha256=hashlib.sha256(b"".join(frames)).hexdigest(),
                 status=dict(scope_matches=True, stable=True, sealed=True),
             )

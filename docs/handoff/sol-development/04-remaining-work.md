@@ -1,6 +1,16 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
-## v0.814 현재 — P1-O3/R2-A RPC 거절 확인·공개 복사 연결이 다음
+## v0.815 현재 — P1-O3/R2-A 공개 control120 실제 연결·queue/전체 수용 잔여
+
+[구현 계약](../../design/original-control-copy-prefix.md) · [검증 기록](../../evidence/original-control-copy-prefix-2026-10-20.json).
+
+원래 native/task와 공개 복사2hook을 연결하고 S1 COMMIT 후 해석·전송/archive/headACK·canonical base64/legacy hex 호환을 구현했다. 구간 밖 entry는 미해결 metadata로 보존하며 늦은 채택·오류 무시·Core 확대·새 회계기는 없다. 고정 source2050에서 **관련106파일3751건 수집·실행·통과, 실패/오류/skip0**이다. 신규 전용123건, 정적5/mypy8·호환262·offline build3/import2·signed Raw516031/524288(여유8257) 통과, 전체 수집/실행0이다. 준비 sandbox3208통과/542오류/1실패는 별도 보존·가산0이다.
+
+새 실제 Spark는 native404/task4·bound240/control120:64/opaque80:176·unbound entry302·오류/miss0다. call34 TX/RX120/scalar/992/flags0/status0/reserved-zero와 CUDA25/16KiB·원래 pidfd 양성 종료·private fsync ACK·자기 정리를 확인했다. ARM64 C ABI12도 통과했다. 제품 source/S1·중앙 ACK·payload 전체/queue incarnation/reply 소비·GPU 반환/fence·LWS 정산 증거는 아니다. 두 초기 실패 Raw를 고치지 않고 보존했다. 제품6/image718·설치770/46/22prefix·옛577/SQL62/uv/원본11/동결45, DB35·Unknown 불변이다.
+
+**다음 필수 구현·시험:** P1-O3/R2-A의 원래 queue incarnation·reply consumer·전체 payload/불명확 효과·unbound302·FD alias/held reference/동시 close/OS-event/map/Host HAL/GSP 수명이다. 같은 공식 설치 실제 source/S1/내구 Raw/archive/headACK와 원래 사용자 종료 → 독립 allocation/end/fence → 같은 LWS 비영 중앙 정산/지원 다중노드 → 동일 설치P2 사용자 여정 → 고정P3/RC·전수 순서를 유지한다. 반복 승인·완료 OS/RPC 실패 재시도·선택 기능으로 우회하지 않는다. **P1/첫 배포판은 아직 닫지 않는다.**
+
+## v0.814 이력 — P1-O3/R2-A RPC 거절 확인·공개 복사 연결이 다음
 
 [구간 계약과 실제/로컬 경계](../../design/firmware-control-interval.md) · [검증 기록](../../evidence/firmware-control-interval-2026-10-20.json).
 

@@ -1,4 +1,18 @@
-# v0.814 현재 — BinaryApi 구간 계약·실제 RPC 거절/공개 복사 비교
+# v0.815 현재 — 원래 native에 결속한 공개 control120·실제 Spark 복사
+
+[구현 계약](original-control-copy-prefix.md) · [검증 기록](../evidence/original-control-copy-prefix-2026-10-20.json).
+
+명시 진단 모드를 기존 native/task/arg-copy·actor/S1 COMMIT 후 해석·archive/headACK/재전송 경로에 연결했다. 공개 복사2hook만 추가하고 RPC 거절/내부 offset을 우회하지 않는다. 새 mode만 canonical base64이며 legacy hex·원래 native1024/task256/active128·Core19·중앙 회계·불변 Gap은 유지한다. native 구간 밖의 entry를 오류나 늦은 호출 채택으로 뭉개지 않고 별도 미해결 metadata로 보존한다.
+
+최종 고정 source2050에서 **관련106파일3751건 수집·실행·통과, 실패/오류/skip0**이다. 8개 shard의 literal nodeid·JUnit을 대조했다. 신규 전용123건(program35/decode32/capture14/codec10/S1 18/delivery14), 전체 수집/실행0이다. 정적4+수집1/mypy8·기존 호환262·offline build3/import2·최대 signed Raw516031/524288(여유8257) 통과다. 첫 sandbox 실행3208통과/542setup오류/1실패와 준비 결과는 최종 수에 합산하지 않는다. `/usr` UID65534 매핑 거절과 실제 호스트 UID0를 대조했고 보안 검사를 완화하지 않았다.
+
+새 실제 Spark 수집은 native404/task4·bound copy240(opaque80:176/control120:64)·unbound entry302다. call34의 TX/RX 각각120byte/scalar 일치/992byte/flags0/status0/reserved-zero를 관측했다. CUDA25(0:22/예상600:3)/16KiB·원래 pidfd 양성 종료/exit0 뒤 private Raw file+directory fsync ACK를 받고 해석했다. native 오류·copy 거절·probe miss0, 자기 FD/cgroup/부모 controls·siblings 원복을 확인했다. 같은 Spark ARM64 공개 C ABI12도 별도 통과했다. source78모듈 memory overlay이며 제품 source/S1·중앙 ACK·전체 GPU/독립 fence·LWS 정산 수용이 아니다. 제품6/image718·payload770/regular46/기존22prefix와 옛577/SQL62/uv.lock/원본11/동결45를 보존했다. DB35·제품 rollout·업무 source/Unknown/Credit/slot/정산 쓰기·Unknown 재조회0이다.
+
+봉인520개/audit `d2299b1b`/result `42aee06f`와 source2050 SHA `d2f79fa5`를 감사 종료 후 재대조한다. 원래 실패 Raw/Gap은 그대로 보존하며 현재 자기 시험 live0이다.
+
+**다음 P1-O3/R2-A 개발·시험:** 원래 queue incarnation·reply consumer·전체 payload 효과와 unbound302의 수명/미해결 효과를 연결한다. header/status만으로 BinaryApi 조회·무효과를 선언하지 않는다. 이어 같은 공식 설치 실제 source/S1/내구 Raw/archive/headACK → 독립 allocation/end/fence → 같은 사용자 LWS 비영 중앙 정산/지원 다중노드 → 동일 설치P2 → 고정P3/RC·안정 source 전수다. **첫 팀 사용 배포판 미완료**다.
+
+# v0.814 이력 — BinaryApi 구간 계약·실제 RPC 거절/공개 복사 비교
 
 [원래 호출·GSP 구간 계약](firmware-control-interval.md) · [검증 기록](../evidence/firmware-control-interval-2026-10-20.json).
 

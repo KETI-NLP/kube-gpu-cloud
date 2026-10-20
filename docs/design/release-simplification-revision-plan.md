@@ -1,6 +1,16 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
-## v0.814 현재 — 같은 승인 범위의 실행·RPC 거절/공개 복사 비교
+## v0.815 현재 — 같은 승인 범위의 실제 공개 복사·미해결 관측 분리
+
+[구현 계약](original-control-copy-prefix.md) · [검증 기록](../evidence/original-control-copy-prefix-2026-10-20.json).
+
+같은 Spark/helper/boot/module·기존 caps/mount 범위를 재확인하고 반복 승인 없이 공개 복사2hook/CUDA16KiB를 검증했다. 실제240건의 원래 호출 연결과 unbound302를 분리했다. 원래 native 밖인 entry는 header/payload를 읽거나 완료로 채택하지 않고, 기존 binding 손실은 계속 Gap으로 거절한다. 초기 실패·실제 최종 성공과 제품 수용을 구분한다. RPC errno22 우회·더 높은 권한·새 회계기·Unknown 해제는 없다.
+
+고정 source2050에서 관련106파일3751건 수집·실행·통과, 실패/오류/skip0이다. 8개 literal shard/JUnit을 대조했고 준비3208통과/542setup오류/1실패를 합산하지 않았다. 정적5/mypy8·호환262·offline build3/import2·wire516031/524288·실제 ARM64 ABI12 통과다. 제품6/image718와 설치770/46/22prefix는 보존했다. 실제 private fsync ACK는 제품 source/S1·중앙 ACK·GPU 반환/fence·사용자 LWS 정산의 대체가 아니다. 전체 수집/실행0이며 첫 배포판 전수 수용은 남는다.
+
+다음은 P1-O3/R2-A의 원래 queue incarnation/reply consumer/payload·unbound 효과 검증과 실제 원래 source/S1/내구 Raw/headACK·독립 allocation/end/fence·같은 사용자 LWS 비영 중앙 정산/지원 다중노드다. 이어 동일 설치P2와 고정P3/RC·전수를 마친다. 새 선택 기능·완료 OS/같은 설치 반복으로 범위를 늘리지 않는다. **첫 팀 사용 배포판 미완료**다.
+
+## v0.814 이력 — 같은 승인 범위의 실행·RPC 거절/공개 복사 비교
 
 [구간 계약](firmware-control-interval.md) · [검증 기록](../evidence/firmware-control-interval-2026-10-20.json).
 

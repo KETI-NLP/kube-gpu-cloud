@@ -1,6 +1,20 @@
 # 05 — 개발·시험·빌드·증거 기록 실행 안내
 
-## v0.814 현재 — 고정 source469·실제 비활성 probe 비교·준비3626 분리
+## v0.815 현재 — 공개 control 복사·실제 원문과 S1/전송 회귀 구분
+
+[구현/실제 경계](../../design/original-control-copy-prefix.md) · [검증 기록](../../evidence/original-control-copy-prefix-2026-10-20.json).
+
+최종 고정 source2050에서 **관련106파일3751건 수집·실행·통과, 실패/오류/skip0**이다. 전용 신규123건은 `test_rm_control_copy_program.py`35/`test_rm_control_copy_decode.py`32/`test_rm_control_copy_capture.py`14/`test_control_copy_codec.py`10/`test_control_copy_s1.py`18/`test_control_copy_delivery.py`14다. 8개 literal nodeid shard·JUnit과 collection을 대조했고 전체 수집/실행0을 별도로 표시한다. 정적4+수집1/mypy8·호환262·offline build3/import2·최대 signed Raw516031/524288(여유8257) 통과다. 경고는 기존 deprecation 및 의도된 fork 경계 시험이며 원문 JUnit/로그에 남긴다.
+
+새 /tmp PG/API/archive에서는 Raw COMMIT 후 해석·ACK 유실/재전송·키 없는 재시작·동시 중복·철회/CAS·fork/commit 불확실성·닫힌 Gap·비영 Credit/예약/quota 불변을 검사한다. 새 mode27frame379536byte/canonical base64와 legacy mode의 원래 hex를 비교한다. 중첩·native/arg-copy/task 손실·부분 표·거절 site·unbound entry/tail/한도·reserved64 redaction·오염/serialization/continuation을 검사한다. 합성 자료는 실제 권위가 아니다.
+
+첫 sandbox cohort는3208통과/542setup오류/1실패였다. `/usr`의 UID65534 매핑으로 기존 native ancestry 검사가 거절된 것을 예외 위치로 확인했다. 실제 호스트의 UID0·umask022에서 같은 fixture1건은 통과했다. 보안 검사·시스템 소유권을 바꾸지 않고 정상 호스트 소유권 환경의 새 /tmp cohort로 재실행·통과했다. 앞선 개별 준비 성공/실패와 sandbox 결과는 최종 통과 수에 가산0이다. 비밀·커널 주소·private Raw를 출력하지 않는다.
+
+실제 같은 Spark ARM64 C ABI12를 압축/bounded stdin syntax 검사했다. 두 준비 CUDA 수집은 `native_active_missing` Gap과 cleanup 성공을 그대로 보존했다. 원래 구간 밖 entry와 열린 binding 손실을 구분한 최종 수집에서 native404/task4·bound240/control120:64/opaque80:176·unbound302, 오류/miss0을 확인했다. call34 TX/RX120/scalar/992/flags0/status0/reserved-zero다. CUDA25(0:22/예상600:3)/16KiB·원래 pidfd 양성 종료/exit0·private Raw file+directory fsync ACK 뒤 해석·자기 FD/cgroup/controls/siblings 원복이다. 새 source/S1·중앙 ACK·전체 GPU/fence·LWS 정산은 미수용이다.
+
+private `/tmp/gp815-control.jtyYQwaS`의 봉인520개/audit `d2299b1b`/result `42aee06f`에 source snapshot·literal nodeid·실패/최종 로그·원문·ABI·cleanup을 분리 보존했다. source2050 SHA는 `d2f79fa5`다. 감사 종료 뒤 동일 자료를 재대조한다. 재현은 새 private 디렉터리와 새 /tmp PG를 쓰며, 옛 봉인 로그·Raw를 덮어쓰지 않는다. 기존 SQL62/uv.lock/원본11/동결45·이전577과 제품6/image718·설치770/46/22prefix는 보존한다. 다음은 원래 queue/reply/payload·unbound 효과 → 동일 공식 설치 source/S1/Raw/archive/headACK·독립 allocation/end/fence·같은 사용자 LWS 비영 중앙 정산/지원 다중노드 → 동일 설치P2 → 고정P3/RC·전수다.
+
+## v0.814 이력 — 고정 source469·실제 비활성 probe 비교·준비3626 분리
 
 [계약/실행 경계](../../design/firmware-control-interval.md) · [검증 기록](../../evidence/firmware-control-interval-2026-10-20.json).
 

@@ -1,6 +1,10 @@
 # GPT-5.6-Sol High 개발 인계서
 
-## v0.753 현재 — 승인된 실제 수집·root 요청 해석 보정
+## v0.815 현재 — 실제 공개 control 복사·최신 티켓 우선
+
+[최신 status](../../design/status.md)·[필수 잔여](04-remaining-work.md)·[공개 복사 계약](../../design/original-control-copy-prefix.md)·[검증 기록](../../evidence/original-control-copy-prefix-2026-10-20.json)을 우선한다. 실제 Spark의 원래 native404/task4에 bound copy240을 연결하고 unbound entry302를 별도 미해결로 보존했다. call34 TX/RX 공개120byte header/scalar 일치는 payload 전체·firmware 완료·GPU 반환/fence 또는 제품 source/S1/중앙 ACK·LWS 정산이 아니다. 제품6/image718·설치770/46/22prefix·DB35/Unknown은 유지한다. 관련 회귀 실행/봉인은 최신 status를 따른다. 다음 P1-O3/R2-A queue/reply/payload·unbound 효과 → 같은 공식 설치 실제 source/S1/Raw/headACK·독립 allocation/end/fence·사용자 LWS 비영 중앙 정산/지원 다중노드 → 동일 설치P2 → 고정P3/RC·전수다. **첫 배포판 미완료**, 완료 OS/설치/RPC 거절 반복·선택 기능 추가0이다.
+
+## v0.753 이력 — 승인된 실제 수집·root 요청 해석 보정
 
 [최신 status](../../design/status.md)·[필수 잔여](04-remaining-work.md)·[실제 수집/보정](../../design/gsp-root-request-actual-capture.md)를 우선한다. 추가2hook 승인 대기는 해소됐고 같은 Spark/helper 자기 cgroup에서 실제224byte 전후 일치/오류·miss0/FD복원을 확인했다. NV01_ROOT class0의 기존 거절을 한정 보정했으며 자기CUDA16KiB/API15회0·Free/context/exit0도 확인했다. 현재 decoder 함수만 독립 메모리에서 시험·whole 설치0·원래 source/S1/전체 권위 false다. 신규10회귀와 최종 관련/전체 수집은 봉인 기록을 따른다. 다음 원래 source/S1/raw/headACK/archive·철회/재시작/적격 전체 증거→사용자GPU/LWS/비영 정산/다중노드→동일 설치P2→고정P3/RC·최종 전수/달라진 payload/같은 설치 수용이다. 같은 승인/완료 OS 반복·선택 기능0·첫 배포판 미완료다.
 

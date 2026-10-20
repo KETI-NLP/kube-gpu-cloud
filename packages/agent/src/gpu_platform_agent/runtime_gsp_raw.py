@@ -209,7 +209,7 @@ class OriginalGSPRawJournal:
             value = self._base(entry["begin"]) | dict(
                 begin_sha256=digest(entry["begin"]),
                 links=links,
-                frames=[f.hex() for f in frames],
+                frames=contract.encode_frames(mode, frames),
                 raw_sha256=hashlib.sha256(b"".join(frames)).hexdigest(),
                 current_after_read=current,
                 status=status,

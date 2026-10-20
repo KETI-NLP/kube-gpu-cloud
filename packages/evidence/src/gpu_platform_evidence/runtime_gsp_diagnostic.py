@@ -5,6 +5,8 @@ before interpretation. Original S1/ready linkage is not kernel attestation or
 allocation/physical authority. No table, source/key, transport or accountant.
 """
 
+import base64
+import binascii
 import hashlib
 
 from gpu_platform_evidence import digest
@@ -45,6 +47,7 @@ UNIX_REGISTRATION_MODE = "rm-native-task-unix-registration-1024"
 UNIX_FILE_MODE = "rm-native-task-unix-file-generations-1024"
 CLIENT_CONTEXT_MODE = "rm-native-task-client-context-1024"
 FIRMWARE_CONTROL_MODE = "rm-native-task-firmware-control-1024"
+CONTROL_COPY_MODE = "rm-native-task-control-copies-1024"
 LARGE_CHUNK_MODES = frozenset(
     {
         TASK_LINEAGE_LARGE_MODE,
@@ -55,6 +58,7 @@ LARGE_CHUNK_MODES = frozenset(
         UNIX_FILE_MODE,
         CLIENT_CONTEXT_MODE,
         FIRMWARE_CONTROL_MODE,
+        CONTROL_COPY_MODE,
     }
 )
 CHUNK_MODES = frozenset(
@@ -82,6 +86,7 @@ CHUNK_MODES = frozenset(
         UNIX_FILE_MODE,
         CLIENT_CONTEXT_MODE,
         FIRMWARE_CONTROL_MODE,
+        CONTROL_COPY_MODE,
     }
 )
 FALSE = "accounting_eligible release_verified execution_enabled physical_authority original_source_authenticated generation_established all_target_GPU_resources_proven"
@@ -93,6 +98,8 @@ def record_id(binding, kind, value):
 
 
 def frame_sizes(mode):
+    if mode == CONTROL_COPY_MODE:
+        return (*frame_sizes(CLIENT_CONTEXT_MODE), 128, 384 * 304, 384 * 16)
     if mode == FIRMWARE_CONTROL_MODE:
         return frame_sizes(CLIENT_CONTEXT_MODE)
     if mode == CLIENT_CONTEXT_MODE:
@@ -151,6 +158,26 @@ def frame_sizes(mode):
 
 
 def links(rows, prior=None, *, mode=None):
+    if mode == CONTROL_COPY_MODE:
+        require(type(rows) is list and len(rows) == 43)
+        require(prior is None or type(prior) is list and len(prior) == 43)
+        require(all(type(r) is dict for r in rows))
+        require(prior is None or all(type(r) is dict for r in prior))
+        links(rows[:41], None if prior is None else prior[:41], mode=CLIENT_CONTEXT_MODE)
+        kinds = ["control-copy:return", "control-copy:entry"]
+        require([r.get("kind") for r in rows[41:]] == kinds)
+        require(prior is None or [r.get("kind") for r in prior[41:]] == kinds)
+        normalized = [
+            dict(r, kind="return" if i == 0 else "entry") for i, r in enumerate(rows[41:])
+        ]
+        previous = (
+            None
+            if prior is None
+            else [dict(r, kind="return" if i == 0 else "entry") for i, r in enumerate(prior[41:])]
+        )
+        links(normalized, previous)
+        require(len({r["program_id"] for r in rows}) == len({r["link_id"] for r in rows}) == 43)
+        return
     if mode == FIRMWARE_CONTROL_MODE:
         require(type(rows) is list and len(rows) == 43)
         require(prior is None or type(prior) is list and len(prior) == 43)
@@ -383,6 +410,37 @@ def base(value):
     require(all(value.get(k) is False for k in FALSE.split()))
 
 
+def encode_frames(mode, frames):
+    """Closed lossless transport codec. Legacy modes stay byte-identical hex."""
+    sizes = frame_sizes(mode)
+    require(type(frames) is tuple and len(frames) == len(sizes))
+    require(all(type(f) is bytes and len(f) == n for f, n in zip(frames, sizes, strict=True)))
+    return [
+        base64.b64encode(f).decode("ascii") if mode == CONTROL_COPY_MODE else f.hex()
+        for f in frames
+    ]
+
+
+def decode_frames(mode, frames):
+    sizes = frame_sizes(mode)
+    require(type(frames) is list and len(frames) == len(sizes))
+    result = []
+    for frame, size in zip(frames, sizes, strict=True):
+        require(type(frame) is str)
+        if mode == CONTROL_COPY_MODE:
+            require(len(frame) == 4 * ((size + 2) // 3))
+            try:
+                raw = base64.b64decode(frame, validate=True)
+            except (ValueError, binascii.Error):
+                raise ValueError("InvalidControlCopyFrameEncoding") from None
+            require(len(raw) == size and base64.b64encode(raw).decode("ascii") == frame)
+        else:
+            require(len(frame) == size * 2 and all(c in "0123456789abcdef" for c in frame))
+            raw = bytes.fromhex(frame)
+        result.append(raw)
+    return tuple(result)
+
+
 def raw_value(value, prior=None):
     base(value)
     mode = value["mode"]
@@ -391,15 +449,9 @@ def raw_value(value, prior=None):
     require(type(value["current_after_read"]) is bool)
     capture_status(mode, value["status"])
     frames = value["frames"]
-    require(type(frames) is list and len(frames) == len(frame_sizes(mode)))
-    for frame, size in zip(frames, frame_sizes(mode), strict=True):
-        require(type(frame) is str and len(frame) == size * 2)
-        require(all(c in "0123456789abcdef" for c in frame))
+    decoded = decode_frames(mode, frames)
     sha(value["raw_sha256"])
-    require(
-        hashlib.sha256(b"".join(bytes.fromhex(f) for f in frames)).hexdigest()
-        == value["raw_sha256"]
-    )
+    require(hashlib.sha256(b"".join(decoded)).hexdigest() == value["raw_sha256"])
     if mode == "allocation-request" and value["status"]["last_copy_matches"]:
         require(frames[0] == frames[1])
 
