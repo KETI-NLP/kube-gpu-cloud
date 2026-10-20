@@ -22,6 +22,12 @@ SPECS = (
     (0x41, 0x215, 132, "core-ID-validation"),
     (0x41, 0x288, 3076, "core-resource-query"),
     (0x41, 0x202, 40, "core-resource-query"),
+    (0x80, 0x801402, 3, "core-resource-query"),
+    (0x80, 0x800292, 804, "core-resource-query"),
+    (0x80, 0x800280, 4, "core-resource-query"),
+    (0x80, 0x800289, 8, "core-resource-query"),
+    (0x80, 0x801307, 3, "core-resource-query"),
+    (0x80, 0x80170D, 24, "core-resource-query"),
     (0xCB33, 0xCB330101, 6, "core-resource-query"),
 )
 
@@ -83,6 +89,19 @@ def classify(call, class_id, resource_generation):
     unresolved: tuple[str, ...] = ("unix-FD-lifetime-and-registered-links-unobserved",)
     if meaning == "core-ID-validation":
         unresolved += ("unix-device-attachment-and-rollback-unobserved",)
+    if class_id == 0x80:
+        # Core resource-reference semantics, NOT a claim of kernel-wide no-op.
+        # Classlist may initialize a suppression cache. Channel lookup may
+        # return invalid IDs with NV_OK; neither payload is observed here.
+        unresolved += ("query-output-and-whole-GPU-inventory-not-observed",)
+        if call.before[2] == 0x801402:
+            # SOC uses sizeof(pointer), not sizeof(*params). No assumption
+            # about the selected HAL, backing-buffer extent or output safety.
+            unresolved += ("host-HAL-selection-and-SOC-pointer-width-clear-unobserved",)
+        if call.before[2] == 0x800292:
+            unresolved += ("class-suppression-cache-lifetime-unobserved",)
+        if call.before[2] == 0x80170D:
+            unresolved += ("channel-handle-results-and-completeness-unobserved",)
     return Control(
         call.token,
         resource_generation,

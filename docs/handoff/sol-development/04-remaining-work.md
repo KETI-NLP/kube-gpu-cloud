@@ -1,6 +1,22 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
-## v0.811 현재 — P1-O3/R2-A 저장된 client 출처 수용·전체 FD/GPU 잔여
+## v0.812 현재 — P1-O3/R2-A Device 계약·Subdevice/FD·물리 수용 잔여
+
+[Device Core 계약·예외](../../design/device-core-queries.md) · [검증 기록](../../evidence/device-core-queries-2026-10-20.json).
+
+원래 live Device class0x80와 정확한 NVOS54/32byte header·6개 command/payload ABI·성공/입력 불변 조건을 **기존 native/policy replay·actor/S1 COMMIT·전송/archive/headACK**에 연결했다. 전역 READS/새 source·회계기·hook·host 설치·권한·과거 Raw/닫힌 Gap 변경0이다. Core 참조 의미만 분류하며 출력/전체 GPU 수명을 추정하지 않는다. class-list 캐시 초기화, channel invalid-ID 성공 및 Host SOC의 sizeof(pointer) 초기화 예외를 명시한다. 실제 모듈 SOC 길이8은 정적 확인했으나, 실제 HAL/출력 backing 범위/안전성은 미관측이다.
+
+**관련92파일 3378건 수집·실행·통과, 신규143(Core60/Device51/S1 18/전송·wire14), 실패/오류/skip0**이다. source2030은 8개 literal shard·원문 재생·offline build에서 고정됐다. 정적5/mypy1·offline build3/import2·기존226+정책18+등록6+파일6 byte 호환·최대 signed Raw522603/524288(여유1685)을 통과했다. 기존 Core7 tuple 보존과 자동 parameter ID 순서 변경을 별도 검사했다. 준비229/초기 TEST descriptor·tuple/oracle·sandbox mapping·사적 helper 오류는 보존/가산0이며 **전체 수집/실행0**이다.
+
+LOCAL 합성으로 6계약의 class/ABI/실패·퇴역·재사용·겹친 정책·duplicate 참조, S1 COMMIT/CAS·철회·fork·commit 불확실성·닫힌 Gap을 검사했다. 새 /tmp PG/API/archive에서 ACK 유실·키 없는 재시작·동시 중복·비영 Credit hold/예약/quota 불변을 검증했다. SDK/header/dispatch/handler26파일·의존 header11개와 LOCAL/현재 Spark ARM64 C ABI 단언19개를 대조했다.
+
+**새 실제 CUDA 수집이 아니라 v0.811 봉인 실제 Raw의 재해석**이다. Core7→12는 Device call21/22/23 및 뒤의 기존 root query24/26이며, 원래 생성 call28/29를 처리해 진단 reference2→4(세대7/20/28/29)다. 퇴역 확정0·Free15 의무1/missing-object1·외부 수신자2·opaque/failed63·uncertain313·다음 미분류 call30/0x20801303/1028byte는 남는다. 실제 나머지 Device3계약·제품 source/S1·중앙 ACK·전체 FD/GPU allocation/end/fence·LWS 비영 정산 수용을 주장하지 않는다.
+
+현재 환경·권한·설치 해시의 읽기 전용 재검사와 제품6/image718·payload770/regular46/기존22prefix 보존을 확인했다. 새 GPU/BPF 실행·host/권한·업무 source/Unknown/Credit/slot/정산 쓰기·Unknown 재조회·DB35 접근0이다. Raw24frame256528byte·기존41hook/66map/FD192 형식은 그대로다. raw295/audit `a8f052c9`/result `cc9861b1`·옛438/SQL62/uv.lock/원본11/동결45 보존·자기 live0이다.
+
+**다음 P1-O3/R2-A 개발·시험:** Subdevice call30의0x20801303부터 이어지는 조회/상태 변경을 묶어 ABI·handler·GSP 경로·실패/경쟁/재시작을 검증한다. FD alias/held reference·실패 rollback/동시 등록/close·OS-event/map·Host HAL/output 미확인도 유지한다. 이어 같은 공식 설치 source/S1/내구 Raw/headACK·user cut/pidfd 종료 → 독립 전체 allocation/end/fence → 같은 사용자 LWS 비영 중앙 정산/지원 다중노드 → 동일 설치P2 → 고정P3/RC·안정 source 전수다. **첫 팀 사용 배포판 미완료**다.
+
+## v0.811 이력 — P1-O3/R2-A 저장된 client 출처 수용·전체 FD/GPU 잔여
 
 [원래 client 출처 계약](../../design/original-client-context.md) · [검증 기록](../../evidence/original-client-context-2026-10-20.json).
 

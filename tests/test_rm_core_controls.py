@@ -97,7 +97,7 @@ def test_no_nearby_ABI_class_flags_or_failed_control_whitelist(spec, fault):
     elif fault == "header-size":
         call = replace(call, parameter_bytes=48)
     elif fault == "class":
-        cls = 0x80
+        cls = 0x81 if spec[0] == 0x80 else 0x80
     else:
         a, b = list(call.before), list(call.after)
         if fault in {"flags", "padding", "payload-size"}:

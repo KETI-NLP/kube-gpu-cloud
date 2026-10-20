@@ -1,0 +1,272 @@
+{
+  "base": "e33deeadc3a989e843c6114f1d0a37c627a3ae6f",
+  "development_version": "v0.812",
+  "schema": 62,
+  "source_files": 2030,
+  "source_snapshot_sha256": "274e082c2f4ff61a96d10f495b9e82bd9f2287d1a7242b7753ad706e8af14521",
+  "all_source_fixed_across_final_cohort_actual_replay_and_build": true,
+  "related_files": 92,
+  "related_collected": 3378,
+  "related_executed": 3378,
+  "related_passed": 3378,
+  "new_cases": 143,
+  "new_case_counts": {
+    "tests/test_rm_core_controls.py": 60,
+    "tests/test_device_query_s1.py": 18,
+    "tests/test_rm_device_queries.py": 51,
+    "tests/test_device_query_delivery.py": 14
+  },
+  "shards": [
+    {
+      "name": "final0",
+      "collected": 423,
+      "executed": 423,
+      "passed": 423,
+      "warnings": 5,
+      "elapsed_seconds": 778.66
+    },
+    {
+      "name": "final1",
+      "collected": 423,
+      "executed": 423,
+      "passed": 423,
+      "warnings": 5,
+      "elapsed_seconds": 920.06
+    },
+    {
+      "name": "final2",
+      "collected": 422,
+      "executed": 422,
+      "passed": 422,
+      "warnings": 2,
+      "elapsed_seconds": 906.48
+    },
+    {
+      "name": "final3",
+      "collected": 422,
+      "executed": 422,
+      "passed": 422,
+      "warnings": 5,
+      "elapsed_seconds": 876.25
+    },
+    {
+      "name": "final4",
+      "collected": 422,
+      "executed": 422,
+      "passed": 422,
+      "warnings": 5,
+      "elapsed_seconds": 734.59
+    },
+    {
+      "name": "final5",
+      "collected": 422,
+      "executed": 422,
+      "passed": 422,
+      "warnings": 3,
+      "elapsed_seconds": 723.35
+    },
+    {
+      "name": "final6",
+      "collected": 422,
+      "executed": 422,
+      "passed": 422,
+      "warnings": 2,
+      "elapsed_seconds": 998.51
+    },
+    {
+      "name": "final7",
+      "collected": 422,
+      "executed": 422,
+      "passed": 422,
+      "warnings": 4,
+      "elapsed_seconds": 963.21
+    }
+  ],
+  "failed": 0,
+  "errors": 0,
+  "skipped": 0,
+  "static_exit0": 5,
+  "mypy_sources": 1,
+  "whole_collected": 0,
+  "whole_executed": 0,
+  "preparation_and_initial_failures_added_to_final": 0,
+  "preparation_failures_preserved": [
+    "private inspect.py name shadowed stdlib; renamed before source work",
+    "TEST query descriptor requires completed phase2 and reference origin tuple index3; production guards preserved",
+    "sandbox executable mapping rejected at LOCAL S1 setup; escalated new /tmp fixture used",
+    "private replay oracle expected only Device additions and old reference count; measured canonical original events now reachable before asserting"
+  ],
+  "actual_evidence_level": "reinterpretation of sealed v0.811 actual Raw, not a new GPU capture or reopened S1",
+  "actual_replay": {
+    "new_actual_capture": false,
+    "prior_actual_version": "v0.811",
+    "original_signed_or_Raw_bytes_unchanged": true,
+    "original_private_raw_sha256": "fbe321bdd04e573fba97ee6dc785a573fc2c23d40b42b93157dba141571bc5f4",
+    "old_Core_count": 7,
+    "new_Core_count": 12,
+    "new_Device_observations": [
+      {
+        "invocation": 21,
+        "class_id": "0x80",
+        "control": "0x801402",
+        "payload_bytes": 3,
+        "unresolved": [
+          "unix-FD-lifetime-and-registered-links-unobserved",
+          "query-output-and-whole-GPU-inventory-not-observed",
+          "host-HAL-selection-and-SOC-pointer-width-clear-unobserved"
+        ]
+      },
+      {
+        "invocation": 22,
+        "class_id": "0x80",
+        "control": "0x800292",
+        "payload_bytes": 804,
+        "unresolved": [
+          "unix-FD-lifetime-and-registered-links-unobserved",
+          "query-output-and-whole-GPU-inventory-not-observed",
+          "class-suppression-cache-lifetime-unobserved"
+        ]
+      },
+      {
+        "invocation": 23,
+        "class_id": "0x80",
+        "control": "0x800280",
+        "payload_bytes": 4,
+        "unresolved": [
+          "unix-FD-lifetime-and-registered-links-unobserved",
+          "query-output-and-whole-GPU-inventory-not-observed"
+        ]
+      }
+    ],
+    "previously_blocked_existing_Core_observations": [
+      {
+        "invocation": 24,
+        "class_id": "0x41",
+        "control": "0x202",
+        "payload_bytes": 40,
+        "unresolved": [
+          "unix-FD-lifetime-and-registered-links-unobserved"
+        ]
+      },
+      {
+        "invocation": 26,
+        "class_id": "0x41",
+        "control": "0x202",
+        "payload_bytes": 40,
+        "unresolved": [
+          "unix-FD-lifetime-and-registered-links-unobserved"
+        ]
+      }
+    ],
+    "refined_issues": {
+      "share-recipient-unresolved": 2,
+      "missing-object": 1,
+      "failed-or-opaque-call": 63,
+      "unclassified-control": 1,
+      "uncertain-client-history": 313
+    },
+    "old_native_references": 2,
+    "native_references": 4,
+    "original_reference_generations": [
+      7,
+      20,
+      28,
+      29
+    ],
+    "retired_native_references": 0,
+    "unobserved_free_obligation": 1,
+    "root_cached_contexts_preserved": 2,
+    "next_unclassified_control": {
+      "invocation": 30,
+      "class_id": "0x2080",
+      "control": "0x20801303",
+      "payload_bytes": 1028
+    },
+    "product_source_S1_HEAD_ACK": false,
+    "complete_FD_GPU_fence_or_settlement": false,
+    "old_closed_Gap_reopened": false
+  },
+  "read_only_current_ARM64_ABI_assertions": 19,
+  "public_vendor_files": 26,
+  "public_header_dependency_count": 11,
+  "qualified_Device_Core_reference_clauses": 6,
+  "host_SOC_pointer_width_clear_and_Hal_output_extent_unresolved": true,
+  "classlist_cache_not_kernel_noop": true,
+  "channel_invalid_ID_success_not_completeness": true,
+  "old226_plus_policy18_registration6_file6_BPF_wire_reference_equal": true,
+  "offline_build3_import2_exit0": true,
+  "budget": {
+    "maximum_fixed_shape_signed_Raw_bytes": 522603,
+    "maximum": 524288,
+    "remaining_bytes": 1685,
+    "all41_unique_ids_near_u32_max": true,
+    "all82_miss_counters_u64_max": true,
+    "record_sequence_and_time_at_limits": true,
+    "all_false_status_and_current_increases_size": true,
+    "scope_only_fixed_hashes_and_UUIDs": true,
+    "not_complete_evidence_or_new_custody": true
+  },
+  "prior_v811_raw438_preserved": true,
+  "SQL62_uvlock_original11_frozen45_preserved": true,
+  "DB35_IO": 0,
+  "new_GPU_BPF_hook_host_configuration_or_privilege_changes": 0,
+  "product_install_RBAC_source_Unknown_Credit_slot_settlement_writes": 0,
+  "Unknown_requeries": 0,
+  "product_live6_image718_payload770_regular46_prefix22_preserved": true,
+  "own_live": [],
+  "first_release_complete": false,
+  "host_SOC_static_clear_bytes": 8,
+  "actually_selected_Host_HAL_observed": false,
+  "remaining_contract_index": {
+    "commands": 62,
+    "archive_verified_files": 30,
+    "qualified_or_authority": false
+  },
+  "Core_tuple_set_preserved": true,
+  "Core_auto_parameter_order_changed": true,
+  "Core_added_contracts": [
+    [
+      128,
+      8393730,
+      3,
+      "core-resource-query"
+    ],
+    [
+      128,
+      8389266,
+      804,
+      "core-resource-query"
+    ],
+    [
+      128,
+      8389248,
+      4,
+      "core-resource-query"
+    ],
+    [
+      128,
+      8389257,
+      8,
+      "core-resource-query"
+    ],
+    [
+      128,
+      8393479,
+      3,
+      "core-resource-query"
+    ],
+    [
+      128,
+      8394509,
+      24,
+      "core-resource-query"
+    ]
+  ],
+  "sealed_private_evidence": {
+    "directory": "/tmp/gp812-device.yzlT3xo5",
+    "raw_references": 295,
+    "audit_script_sha256": "a8f052c99081b863bb6196f3469762b7b57fa52bcb2bdb9c2115c2c026cae804",
+    "audit_result_sha256": "cc9861b1570207e81bde57fc7bc5edd397360916b13f1eb9bc05695a4cf5f89e",
+    "all_references_rechecked_after_audit": true
+  }
+}
