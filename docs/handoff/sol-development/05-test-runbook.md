@@ -8,6 +8,8 @@
 
 종료된 shard6의3359실행/3357통과/TEST2실패를 원래 ID로 재현했다. 별도 작업트리 `run_worktree_task_file.py`는 그 작업트리의 생산 모듈을 import하고 원래 상대 TEST 경로8건/24phase/JUnit·exit0·source2065와 정적3을 대조했다. capacity 거절1건이 새 사례다. `audit_task_file_worktree.py`/result SHA `9fc65037`/`bbbe938d`는 종료된64자료를 확인하며 실행 중인 전체 자료는 봉인하지 않는다. 예비/최종 private 각8·재현2는 가산하지 않는다. 같은 private root의 배타적 결과 경로를 재실행·덮지 않고 재현은 새 root에서 한다.
 
+보정 commit `b70e7c8`의 `collect_fix_branch.py`는 작업트리의 생산 모듈과 전체 TEST를 명시 import해 **882파일26879수집만·실행/통과0**을 확인했다. 원래26878 대비 task-file capacity 실패1건만 추가됐고 다른881파일 수집 수는 같다. UUID parameter는 interpreter 사이에 정규화/동등 비교하지 않는다. `audit_fix_collection.py`는 literal ID·phase0·driver/pytest exit0·source2065·원래 PID 종료와 새 /tmp PG pidfile 잔여0을 대조했다. 종료14자료의 audit script/result SHA는 `035db6dc`/`669708aa`다. 배타적 경로 `worktree-whole-collect`를 덮거나 원래 main 전수와 합산/대체하지 않는다.
+
 다음 원래 전수 종료·감사/보정 통합/관련 재검증, 실제 적격 backend/source-S1/독립 물리 증거·사용자GPU/LWS 비영 정산·다중노드→동일 P2→고정P3/RC·최종 안정 source 전수가 남는다. TEST8통과·실제 read-only 환경15명령은 actual 수용이 아니며 DB35 접속/시작/migrate/신호0이다.
 
 ## v0.821 이력 — 현재 소스의 offline 빌드·CPU smoke·독립 감사

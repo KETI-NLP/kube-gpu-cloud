@@ -6,6 +6,8 @@
 
 main `d15e757`은 전수 독자 때문에 깨끗한 상태로 고정했다. 원래 전체882파일26878수집/8shard의 2026-10-20 19:54:10 UTC 관측은 **call23828통과/2실패·6worker 실행 중**이며 최종 결과가 아니다. 보정8과 옛 실패 재현을 전체에 합산하지 않는다. 이 후보의 main 통합은 원래 coordinator/watcher 종료·전체 감사 후다. 새 최종 source 전체 녹색/RC를 주장하지 않는다.
 
+보정 `b70e7c8`의 별도 전체는 **882파일26879건 수집만·실행/통과0**을 확인했다. capacity 실패1건만 추가되고 다른881파일의 수집 수·source2065는 그대로다. literal ID/phase0/driver·pytest exit0·종료14자료를 독립 감사했다(`035db6dc`/`669708aa`). 이 수집은 원래 진행 중인26878 전수를 대체하지 않는다.
+
 실제 pilot은 읽기 전용 identity/status15명령으로 같은 두 노드 Ready·제품4 Deployment/image718을 관측했을 뿐이다. 새 GPU/host/hook/권한/rollout·업무 source/Unknown/Credit/slot/정산 쓰기0·DB35 접근0이다. **다음:** 원래 전수 종료·감사→TEST 보정 통합/재검증, 이어 P1-O3/R2-A 실제 적격 backend·원래 source/S1/current/Raw/headACK·독립 allocation/end/fence/FD-VMA→같은 사용자 GPU/LWS 비영 중앙 정산/지원 다중노드→동일 P2→고정P3/RC·최종 안정 source 전수다. **첫 배포판 미완료**다.
 
 # v0.821 이력 — 최신 소스 offline 산출물 준비·미승격 LOCAL 검증

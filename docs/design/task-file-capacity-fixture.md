@@ -18,7 +18,9 @@ private `/tmp/gp822-regression.qvDPRpzx`의 `task-file-worktree-audit.json`은 �
 
 원래 main `d15e757`/source2065 SHA `a0fec873`에서 전체882파일26878건을 수집하고 고정8shard로 실행 중이다. 2026-10-20 19:54:10 UTC(한국21일04:54:10) 관측은 **call23828통과/2실패**이며6worker가 살아 있었다. shard6은3359실행/3357통과/2실패, shard7은3359통과로 종료했다. 이는 전체 최종 통과 수가 아니다. 원래 coordinator와 watcher가 실제 종료한 뒤 `audit_full.py`로 각 literal ID/3phase/JUnit/종료 코드·source·fixture 정리를 감사해야 한다. 조용함·소요 시간 때문에 재시작/신호를 보내지 않았다.
 
-전체의 옛2실패와 보정 후8통과는 서로 다른 TEST 소스다. 최종 전체가 녹색이라고 표기하거나 이8건을 전체 통과 수에 더하지 않는다. 새 사례를 포함한 전체 수집 수 역시 아직 재수집하지 않았다. main 통합·최종 안정 source 전체 회귀는 별도 잔여다.
+전체의 옛2실패와 보정 후8통과는 서로 다른 TEST 소스다. 최종 전체가 녹색이라고 표기하거나 이8건을 전체 통과 수에 더하지 않는다. main 통합·최종 안정 source 전체 회귀는 별도 잔여다.
+
+보정 commit `b70e7c8` 뒤 별도 작업트리에서 **전체882파일26879건을 새로 수집만** 했다. 생산 모듈도 작업트리에서 import했으며 source2065를 전후 대조했다. `test_task_file_capture.py`만7→8건이고 다른881파일의 사례 수는 같다. 각 interpreter의 literal ID를 보존하며 UUID 등 가변 parameter를 지우거나 서로 같은 ID로 정규화하지 않는다. phase0·pytest/driver exit0이며 **전체 실행/통과0**이다. private `fix-collection-audit.json`은 종료된14자료와 원래 PID 종료·새 /tmp fixture의 PG pidfile 잔여0을 대조했다. 감사 script SHA `035db6dc`/result `669708aa`다. 원래 진행 중인26878 전수를 대체·재시작하지 않는다.
 
 ## 실제 수용과 다음 개발·시험
 

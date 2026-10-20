@@ -74,7 +74,26 @@
   },
   "integration_requires_original_full_terminal_and_audit": true,
   "main_merge_completed": false,
-  "new_final_source_whole_suite_collected_or_passed": false,
+  "fixed_source_whole_collection": {
+    "commit": "b70e7c8409e8ef447401c5f3d138c2c093d71948",
+    "files": 882,
+    "collected": 26879,
+    "executed": 0,
+    "passed": 0,
+    "collection_exit": 0,
+    "task_file_cases_before_after": [7, 8],
+    "other881_file_counts_unchanged": true,
+    "source2065_pinned": true,
+    "literal_IDs_retained_without_cross_interpreter_normalization": true,
+    "collection_process_stopped": true,
+    "original_main_full26878_untouched": true,
+    "audit_script": "audit_fix_collection.py",
+    "audit_script_sha256": "035db6dc8ab3101ffb0a415fa7290e8b55bdd16fc498d2a981a61646c6ac7a01",
+    "audit_result": "fix-collection-audit.json",
+    "audit_result_sha256": "669708aa1ea9f17f01f2fb98e0917c2f9eeded370bec36d596ced967f589f802",
+    "closed_raw_reference_files": 14
+  },
+  "new_final_source_whole_suite_passed": false,
   "actual_P1_P2_P3_or_RC_accepted": false,
   "next": "Original full terminal/audit, integrate TEST-only fix and verify; required exact580 qualified backend/original actual source-S1/current/raw/archive/headACK/preclose witness/independent allocation-end-fence/full FD-VMA, same-user nonzero GPU-LWS central settlement/multinode, same-install P2, fixed P3/RC and stable-source full regression."
 }
