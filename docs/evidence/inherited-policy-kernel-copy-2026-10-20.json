@@ -1,0 +1,349 @@
+{
+  "profile": "original-kernel-policy-copy-and-S1-transport-qualification/v1",
+  "development_version": "v0.805",
+  "base": "547759360a1bfba33c90c66c2a7dce344281d75b",
+  "schema": 62,
+  "contract": {
+    "exact_public_boundary": "os_memcpy_from_user",
+    "original_NVOS54_control_root_object_flags0_size12_source_identity_required": true,
+    "user_pointer_comparison_only_no_user_read": true,
+    "only_successful_return_reads_kernel_destination": [
+      8,
+      3
+    ],
+    "failed_copy_payload_absent": true,
+    "padding_byte11_never_read": true,
+    "tag3_same_original_native_descriptor_and_private_active_maps": true,
+    "phase_CAS_scope_worker_missing_nested_or_stale_current_Gap": true,
+    "failed_copy_has_status_without_payload_or_policy_proof": true,
+    "outer_control_status_not_handler_status": true,
+    "legacy_mode_Raw_and_original_closed_S1_Gap_unchanged": true,
+    "source_profile": "runtime-original-rm-inherited-policy-copy-1024/v1",
+    "mode": "rm-native-task-inherited-policy-copy-1024",
+    "same_original_FD_actor_and_existing_journal_transport": true,
+    "policy_mutation_not_READS": true,
+    "all_physical_and_accounting_authority": false
+  },
+  "final_local_validation": {
+    "source_files": 1997,
+    "related_files": 57,
+    "related_collected": 1913,
+    "related_executed": 1913,
+    "related_passed": 1913,
+    "new_cases": 116,
+    "new_case_files": {
+      "tests.test_rm_policy_copy_program": 58,
+      "tests.test_rm_policy_copy_decode": 19,
+      "tests.test_policy_copy_s1": 32,
+      "tests.test_policy_copy_delivery": 7
+    },
+    "shards": [
+      {
+        "name": "shard0",
+        "executed": 479,
+        "passed": 479,
+        "warnings": 3,
+        "elapsed_seconds": 1010.08
+      },
+      {
+        "name": "shard1",
+        "executed": 478,
+        "passed": 478,
+        "warnings": 6,
+        "elapsed_seconds": 1064.63
+      },
+      {
+        "name": "shard2",
+        "executed": 478,
+        "passed": 478,
+        "warnings": 3,
+        "elapsed_seconds": 1068.46
+      },
+      {
+        "name": "shard3",
+        "executed": 478,
+        "passed": 478,
+        "warnings": 5,
+        "elapsed_seconds": 968.83
+      }
+    ],
+    "failed": 0,
+    "errors": 0,
+    "skipped": 0,
+    "static_exit0": 5,
+    "mypy_sources": 12,
+    "whole_collected": 0,
+    "whole_executed": 0,
+    "preliminary_58_16_4_116_not_added": true,
+    "old226_BPF_wire_reference_equal": true
+  },
+  "bounded_transport": {
+    "maximum_fixed_shape_signed_Raw_bytes": 518804,
+    "maximum": 524288,
+    "remaining_bytes": 5484,
+    "all33_unique_ids_near_u32_max": true,
+    "all66_miss_counters_u64_max": true,
+    "record_sequence_and_time_at_limits": true,
+    "all_false_status_and_current_increases_size": true,
+    "scope_only_fixed_hashes_and_UUIDs": true,
+    "not_complete_evidence_or_new_custody": true
+  },
+  "vendor": {
+    "archive_sha256": "f30d4c20feda9f570a69084573a72423067e1e2d46c50ca58c391664872a9e01",
+    "selected_files_exact_archive_bytes": {
+      "src/nvidia/src/kernel/rmapi/client_resource.c": {
+        "bytes": 181494,
+        "sha256": "bea0ade8836094406ef9f73365c5884c2697878e54e9b7a8b057236847e25787"
+      },
+      "src/nvidia/src/libraries/resserv/src/rs_access_map.c": {
+        "bytes": 21029,
+        "sha256": "a4468c06cfb94de2c186eedfd3e6f2f3dbd111b03cc4d26dfedbd5765f03b5f0"
+      },
+      "src/common/sdk/nvidia/inc/rs_access.h": {
+        "bytes": 9561,
+        "sha256": "ee3174aa565a08594f66c325b06d24bd8e798d933bf74ff12c803cf3614bb117"
+      },
+      "kernel-open/nvidia/os-interface.c": {
+        "bytes": 66773,
+        "sha256": "8a76a3a5dfbe8ac5be5036f3f187930930da9d1d29b0009e85f7bdd88ffebea0"
+      },
+      "src/nvidia/src/kernel/rmapi/param_copy.c": {
+        "bytes": 10531,
+        "sha256": "4d0c2c3b8a4e5b0f1302f6c17e75ea372f50c32ee04d039c5aea9d07bf0b110a"
+      }
+    },
+    "type4_PID_target_is_not_recipient_PID": true,
+    "target_comparison_only_type3_CLIENT_in_policy_equality": true,
+    "public_PID_rule": "source and destination RM client cached ProcID equality; parent+kernel privileged destination checks current process",
+    "observed_type4_requests_do_not_establish_client_process_birth_or_actual_recipients": true,
+    "next": "bind exact public rule and rights/actions to original native client/process histories; never whitelist mutation or trust target integer as recipient",
+    "physical_or_accounting_authority": false
+  },
+  "offline_wheels": {
+    "build_and_import_exit0": 4,
+    "packages": {
+      "agent": {
+        "source_files": 353,
+        "wheel_sha256": "1fd718270473b0a57f29c3e6393c8da05b16fffc8b7d6a4985518d0c621238a3",
+        "all_source_bytes_equal": true
+      },
+      "evidence": {
+        "source_files": 80,
+        "wheel_sha256": "9537ab22bfddccb76ee87923e6e26013e2dcd59bf61ad1449c22abfaf0903b8f",
+        "all_source_bytes_equal": true
+      },
+      "server": {
+        "source_files": 343,
+        "wheel_sha256": "8b771bae32c2d08b2f8a872eef536f15019ea04755e660bb05ccc37bebd55cf4",
+        "all_source_bytes_equal": true
+      }
+    },
+    "installation_performed": false
+  },
+  "new_profile_wheel_import_exit0": true,
+  "fresh_actual": {
+    "Raw_sha256": "1ddb6c94b172aa878067f6c7ab6ab2db6b7c66b1df4beadaf5d345262a49584f",
+    "source_modules": 57,
+    "hooks": 33,
+    "maps": 57,
+    "observer_FDs": 159,
+    "map_value_bytes_excluding_kernel_overhead": 761792,
+    "Raw_frames": 22,
+    "Raw_bytes": 255440,
+    "native_calls": 404,
+    "native_errors": 0,
+    "task_generations": 4,
+    "invocations_by_task": {
+      "1": 404
+    },
+    "full_typed_component_decode": true,
+    "resources": [
+      {
+        "kind": "system-pages",
+        "count": 44,
+        "observed_release_count": 44,
+        "native_invocations": 34,
+        "task_generations": {
+          "1": 10
+        },
+        "unresolved": {
+          "native-invocation-not-observed": 10
+        }
+      },
+      {
+        "kind": "contiguous-pages",
+        "count": 45,
+        "observed_release_count": 45,
+        "native_invocations": 32,
+        "task_generations": {
+          "1": 13
+        },
+        "unresolved": {
+          "native-invocation-not-observed": 13
+        }
+      },
+      {
+        "kind": "import",
+        "count": 0,
+        "observed_release_count": 0,
+        "native_invocations": 0,
+        "task_generations": {},
+        "unresolved": {}
+      },
+      {
+        "kind": "SGT",
+        "count": 0,
+        "observed_release_count": 0,
+        "native_invocations": 0,
+        "task_generations": {},
+        "unresolved": {}
+      },
+      {
+        "kind": "DMA",
+        "count": 109,
+        "observed_release_count": 109,
+        "native_invocations": 66,
+        "task_generations": {
+          "1": 23
+        },
+        "unresolved": {
+          "native-invocation-not-observed": 23,
+          "preexisting-or-unobserved-backing": 20
+        }
+      }
+    ],
+    "policies": [
+      {
+        "invocation": 5,
+        "request_present": true,
+        "type": 4,
+        "action": 0,
+        "access_mask": 1,
+        "copy_status": 0,
+        "control_status": 0,
+        "target_matches_invoking_tgid": false,
+        "target_matches_cut_init_tgid": false,
+        "unresolved": [
+          "policy-recipients-and-delegation-history-unresolved"
+        ]
+      },
+      {
+        "invocation": 6,
+        "request_present": true,
+        "type": 4,
+        "action": 4,
+        "access_mask": 4,
+        "copy_status": 0,
+        "control_status": 0,
+        "target_matches_invoking_tgid": false,
+        "target_matches_cut_init_tgid": false,
+        "unresolved": [
+          "policy-recipients-and-delegation-history-unresolved"
+        ]
+      }
+    ],
+    "PID_policy_target_integer_not_recipient": true,
+    "native_ownership": {
+      "clients": 2,
+      "references": 0,
+      "unresolved_counts": {
+        "unclassified-control": 1,
+        "uncertain-client-history": 336,
+        "failed-or-opaque-call": 63
+      },
+      "first_unresolved": [
+        [
+          5,
+          "unclassified-control"
+        ],
+        [
+          6,
+          "uncertain-client-history"
+        ],
+        [
+          7,
+          "uncertain-client-history"
+        ],
+        [
+          8,
+          "uncertain-client-history"
+        ],
+        [
+          9,
+          "uncertain-client-history"
+        ],
+        [
+          10,
+          "uncertain-client-history"
+        ]
+      ]
+    },
+    "virtual_routes": 18,
+    "route_references_all_None": true,
+    "CUDA_API_counts": {
+      "zero": 22,
+      "expected_pending600": 3
+    },
+    "CUDA_device_bytes": 16384,
+    "original_pidfd_before_GPU_and_positive_exit_before_Raw": true,
+    "private_file_directory_fsync_ACK_before_decode": true,
+    "probe_misses_zero": true,
+    "own_FDs_cgroup_controllers_siblings_restored_and_empty_group_removed": true,
+    "prior_epoch_not_merged": true,
+    "physical_fence_product_source_S1_HEAD_ACK_or_user_settlement": false
+  },
+  "failed_actual_pre_GPU_attempts": [
+    {
+      "attempt": 1,
+      "error": "ValueError",
+      "cause": "closed typed graph missing exact new native type",
+      "all_owned_cleanup_and_preservation": true,
+      "GPU_execution": false
+    },
+    {
+      "attempt": 2,
+      "error": "AssertionError",
+      "cause": "private fixture FD census omitted new tracer seven FDs after successful hook load",
+      "all_owned_cleanup_and_preservation": true,
+      "GPU_execution": false
+    }
+  ],
+  "evidence_levels": {
+    "local_S1_and_new_tmp_PG_API_archive": "synthetic native; original Raw COMMIT before decode, same retry/current/CAS/fork/uncertainty/Gap/ACK/keyless restart/archive/nonzero Credit invariance",
+    "actual": "fresh same-approved-Spark owned CUDA component and two successful copied PID policy requests",
+    "registered_development_profile_not_product_rollout": true,
+    "actual_product_source_S1_HEAD_ACK": false,
+    "complete_policy_recipient_or_delegation_history": false,
+    "positive_user_exit_in_same_product_S1": false,
+    "independent_full_GPU_allocation_fence_or_nonzero_user_LWS_multinode": false
+  },
+  "preservation": {
+    "prior_v804_raw_files": 312,
+    "SQL001_through_062_uvlock_original11_frozen45": true,
+    "installed_payload_files": 770,
+    "installed_regular_files": 46,
+    "existing_prefixes": 22,
+    "product_Pods": 6,
+    "product_image": "v0.718",
+    "installation_or_rollout": 0,
+    "DB35_IO": 0,
+    "product_source_Unknown_Credit_slot_settlement_writes": 0,
+    "Unknown_requeries": 0,
+    "own_live": 0
+  },
+  "sealed_private_evidence": {
+    "root": "/tmp/gp805-copy.jq4t1i0e",
+    "raw_files": 315,
+    "audit_script_sha256": "418e823290960de1d7212cb06a302bb5e8334ef87edf6d1295cae91f16de4ac3",
+    "audit_result_sha256": "a89e685e3ad70c4d806f84694dab31e1f3cf8ceddb5e1d1daa63277eedd991ac",
+    "source_snapshot_sha256": "1d1b522b1ad6c25f85613983e8ac20796f4a9eb3a900d52b8ce4c61b2b22acc0"
+  },
+  "next_required": [
+    "Model exact public PID policy rights/actions and original RM-client cached ProcID/process histories; do not treat target integer as recipient PID or policy control as read",
+    "Keep observed native reference generations/duplicate/retirement distinct from unresolved external delegation/FD/VMA/deferred lifetime; failure/current/concurrent/reuse/restart and fresh actual policy replay",
+    "Official same-install profile/source/S1/Raw/headACK, original user cut/resource intervals and held pidfd exit in same S1; no retrofit of historical Raw or Gap",
+    "Independent whole allocation/end/fence/live source; same-user LWS nonzero existing central usage/release/ledger/Credit settlement and supported multinode",
+    "Same-install P2 offline/TLS/split DB-role/API/CLI/worker/recovery; fixed P3 scope/failure/upgrade/backup/restore/RC and stable whole regression"
+  ],
+  "first_release_complete": false
+}

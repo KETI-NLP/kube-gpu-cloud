@@ -1,6 +1,20 @@
 # 05 — 개발·시험·빌드·증거 기록 실행 안내
 
-## v0.804 현재 — 정책 CAS/원문·1797 관련 회귀/실제 disabled 지점 대조
+## v0.805 현재 — 성공 copy/원문·1913 관련 회귀·새 실제 CUDA/정책2건
+
+[복사·S1 계약/실제/잔여](../../design/inherited-policy-kernel-copy.md)·[봉인 검증](../../evidence/inherited-policy-kernel-copy-2026-10-20.json). 실제 등록 가능한 공개 os_memcpy_from_user를 원래 NVOS54 control/source주소/길이/slot에 결속하고 성공 반환 뒤 kernel 목적지11바이트(8+3, padding 제외)만 수집한다. 실패 copy는 payload 부재·중첩/누락/현재성/CAS는 Gap·사용자 포인터는 비교만 한다. 기존 descriptor tag3/private active·22frame255440byte를 재사용하고 명시 개발 profile을 **기존 FD actor/S1·원문 COMMIT/해석·v2 전송/archive/headACK**에 연결했다. 새 회계기/권위0·옛 mode/Raw/닫힌 Gap 불변이다.
+
+고정 source1997 **관련57파일1913수집/실행/통과·신규116(program58/decode19/S1 32/전송7)·실패/오류/skip0·정적5/mypy12·offline build3/import2 exit0·기존226 BPF/wire/reference 동일·전체 수집/실행0**이다. 준비58/16/4/116 가산0·최종 reader 중 source 변경/중단0이다. 최대 signed Raw518804byte/한도524288/여유5484byte·33link/66 miss counter 상한도 통과했다. LOCAL S1/새 `/tmp` PG/API/archive/headACK의 native는 합성이다.
+
+새 실제 Spark 33hook/57map/FD159·map-value761792byte에서 **원래 정책 요청2건의 성공한 kernel copy**를 수집했다. native404/error0/task4·system44/contiguous45/DMA109·typed 구성요소·CUDA25(0:22/예상600:3)/16KiB·probe miss0·GPU 전 보유한 원래 pidfd 양성 종료/exit0 뒤 private Raw file+dir fsync ACK·자기 FD/cgroup/controller/sibling 정리를 확인했다. 실패한 초기 타입 연결/시험 FD 집계 두 시도는 GPU 전 종료/정리됐으며 별도 보존·가산0이다.
+
+두 요청은 원래 call5/6의 **PID type4·mask1/action0, mask4/action4**, copy/control status 모두0이다. 공개 source는 type4의 target 정수를 수신 PID로 쓰지 않고 source/destination RM client cached ProcID(특정 kernel destination은 current process)를 비교한다. target 숫자를 worker/cut PID에 매칭하거나 control0xd04를 READS로 넣지 않는다. **위임/소유권은 미완료**로 client2/reference0·unclassified-control1/후속 uncertain336/opaque-or-failed63·18 route 참조None·task출처23/DMA 미관측 backing20을 보존한다. 실제제품 source/S1·중앙 ACK·user window/종료 결속·물리/fence·LWS 비영 정산/다중노드 수용은 아니다.
+
+raw315/audit `418e8232`/result `a89e685e`·옛312/SQL62/lock/원본11/동결45·770/46/22prefix/제품6/image718 보존·자기 live0·DB35/업무 source/Unknown/Credit/slot/정산 쓰기0·Unknown 재조회/제품 설치/rollout0이다.
+
+**다음 P1-O3/R2-A:** 공개 PID 정책의 권리/action/REQUIRE/COMPOSE/REVOKE와 원래 RM client/process 신원을 모델링하고 native 참조 생성/duplicate/retirement와 미해결 외부 위임을 분리·실패/경쟁/재시작/같은 Raw/S1·실제2정책을 검증한다. 이어 공식 설치물의 원래 source/S1/headACK·user cut/각 자원 구간/원래 pidfd 종료 → 독립 전체 allocation/end/fence/whole live source → 동일 사용자 LWS 비영 중앙 정산/지원 다중노드 → 동일 설치P2 → 고정P3/RC·안정 source 전수다. Unknown 우회·선택 확대0·**첫 팀 사용 배포판 미완료**다.
+
+## v0.804 이력 — 정책 CAS/원문·1797 관련 회귀/실제 disabled 지점 대조
 
 [계약·로컬 구현·실제 지점](../../design/inherited-policy-observation.md)·[봉인 검증](../../evidence/inherited-policy-observation-2026-10-20.json). 기존 native 호출/descriptor/private active 공간으로 kernel-owned 공유 정책11바이트(8+3, padding 제외)·반환을 결속하는 명시 진단 수집/해석을 구현했다. 1024 원래 호출·22frame/255440byte 그대로이며 CAS/현재성/누락/중첩/입력·반환 변경은 Gap·원래 Raw/닫힌 Gap 불변이다. control0xd04는 READS가 아니며 위임/참조·물리/회계 권위는 false다. **새 진단은 제품 source/S1 profile에 미등록**이다.
 

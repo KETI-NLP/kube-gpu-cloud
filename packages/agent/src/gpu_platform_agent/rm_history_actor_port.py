@@ -23,6 +23,7 @@ from gpu_platform_agent.rm_file_custody_capture import _FileCapture
 from gpu_platform_agent.rm_gsp_call_trace import _JointTrace
 from gpu_platform_agent.rm_import_invocation_capture import _ImportCapture
 from gpu_platform_agent.rm_native_graph_capture import _NativeGraphCapture
+from gpu_platform_agent.rm_policy_copy_capture import _CopyPolicyCapture
 from gpu_platform_agent.rm_task_file_capture import _TaskFileCapture
 from gpu_platform_agent.rm_task_generations_capture import _TaskCapture
 from gpu_platform_agent.rm_task_lineage_capture import (
@@ -145,6 +146,7 @@ class _ActorHistory(_ActorOrigin):
                             contract.TASK_LINEAGE_LARGE_MODE,
                             contract.PAGE_GUARD_MODE,
                             contract.TASK_PAGE_MODE,
+                            contract.POLICY_COPY_MODE,
                         }
                     )
                     factory = (
@@ -180,6 +182,8 @@ class _ActorHistory(_ActorOrigin):
                         factory = _PageGuardS1Capture
                     if payload[0] == contract.TASK_PAGE_MODE:
                         factory = _TaskPageOriginCapture
+                    if payload[0] == contract.POLICY_COPY_MODE:
+                        factory = _CopyPolicyCapture
                     payload = payload[1]
                 check(type(payload) is Scope)
                 check(

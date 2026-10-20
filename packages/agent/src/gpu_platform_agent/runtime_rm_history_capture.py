@@ -24,6 +24,7 @@ from gpu_platform_agent import rm_gsp_rpc_lifetimes as rpc_lifetimes
 from gpu_platform_agent import rm_import_invocation_decode as imports
 from gpu_platform_agent import rm_native_graph_decode as native_graph
 from gpu_platform_agent import rm_page_guard_decode as page_guards
+from gpu_platform_agent import rm_policy_copy_decode as policy_copy
 from gpu_platform_agent import rm_resource_ownership as ownership
 from gpu_platform_agent import rm_task_file_decode as task_file
 from gpu_platform_agent import rm_task_generations_decode as tasks
@@ -42,6 +43,7 @@ from gpu_platform_agent.rm_gsp_call_trace import _JointTrace
 from gpu_platform_agent.rm_history_actor_port import _HistoryPort
 from gpu_platform_agent.rm_import_invocation_capture import _ImportCapture
 from gpu_platform_agent.rm_native_graph_capture import _NativeGraphCapture
+from gpu_platform_agent.rm_policy_copy_capture import _CopyPolicyCapture
 from gpu_platform_agent.rm_task_file_capture import _TaskFileCapture
 from gpu_platform_agent.rm_task_generations_capture import _TaskCapture
 from gpu_platform_agent.rm_task_lineage_capture import (
@@ -73,6 +75,7 @@ TASK_LINEAGE_PROFILE = "runtime-original-rm-task-file-lineage/v1"
 TASK_LINEAGE_LARGE_PROFILE = "runtime-original-rm-task-file-lineage-1024/v1"
 PAGE_GUARD_PROFILE = "runtime-original-rm-task-page-guards-1024/v1"
 TASK_PAGE_PROFILE = "runtime-original-rm-task-page-origins-1024/v1"
+POLICY_COPY_PROFILE = "runtime-original-rm-inherited-policy-copy-1024/v1"
 PROFILES = {
     PROFILE: contract.HISTORY_MODE,
     JOINT_PROFILE: contract.JOINT_MODE,
@@ -92,6 +95,7 @@ PROFILES = {
     TASK_LINEAGE_LARGE_PROFILE: contract.TASK_LINEAGE_LARGE_MODE,
     PAGE_GUARD_PROFILE: contract.PAGE_GUARD_MODE,
     TASK_PAGE_PROFILE: contract.TASK_PAGE_MODE,
+    POLICY_COPY_PROFILE: contract.POLICY_COPY_MODE,
 }
 
 
@@ -107,6 +111,7 @@ class OriginalRMHistoryCapture(OriginalGSPOriginCapture):
         self.last_diagnostic = None  # No persisted shadow authority/state.
         self.last_page_guards = None  # Diagnostic only, never a user-window/authority.
         self.last_task_pages = None
+        self.last_policy_copy = None
         self.last_rpc_lifetimes = None  # Pure replay only; no extra journal or grants.
         self.last_recognition = None  # Same Raw/current; never persisted shadow authority.
         self.last_queues = None
@@ -137,6 +142,8 @@ class OriginalRMHistoryCapture(OriginalGSPOriginCapture):
         return self.recorder.dispatch_scope(mode=self.MODE)
 
     def _trace_factory(self):
+        if self.MODE == contract.POLICY_COPY_MODE:
+            return _CopyPolicyCapture
         if self.MODE == contract.TASK_PAGE_MODE:
             return _TaskPageOriginCapture
         if self.MODE == contract.PAGE_GUARD_MODE:
@@ -356,7 +363,13 @@ class OriginalRMHistoryCapture(OriginalGSPOriginCapture):
                     frames=tuple(bytes.fromhex(frame) for frame in value["frames"]),
                     status=value["status"],
                 )
-                if self.MODE == contract.TASK_PAGE_MODE:
+                if self.MODE == contract.POLICY_COPY_MODE:
+                    self.last_policy_copy = policy_copy.decode(
+                        projection, self.scope, current=self._dispatch_scope
+                    )
+                    self.last_task_pages = self.last_policy_copy.original
+                    self.last_page_guards = self.last_task_pages.guard_diagnostic
+                elif self.MODE == contract.TASK_PAGE_MODE:
                     self.last_task_pages = task_pages.decode(
                         projection, self.scope, current=self._dispatch_scope
                     )

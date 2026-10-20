@@ -66,12 +66,15 @@ class _ResourceTrace(RMOSBlockTrace):
         self.failure_fd = self.failure_pin = None
         if native is not None:
             from gpu_platform_agent.rm_allocation_descriptor_trace import _AllocationTrace
+            from gpu_platform_agent.rm_policy_copy_capture import _CopyPolicyNative
             from gpu_platform_agent.rm_task_file_capture import _TaskFileNative
             from gpu_platform_agent.rm_task_generations_capture import _TaskNative
             from gpu_platform_agent.rm_task_lineage_capture import (
                 _LargeTaskLineageNative,
                 _TaskLineageNative,
             )
+
+            large_native_types = {_LargeTaskLineageNative, _CopyPolicyNative}
 
             check(
                 (type(self) is _Import or native_graph)
@@ -82,11 +85,12 @@ class _ResourceTrace(RMOSBlockTrace):
                     _TaskFileNative,
                     _TaskLineageNative,
                     _LargeTaskLineageNative,
+                    _CopyPolicyNative,
                 }
-                and (type(native) is not _LargeTaskLineageNative or native_graph and compact)
+                and (type(native) not in large_native_types or native_graph and compact)
             )
             native._fresh()
-            check(not guard_pages or type(native) is _LargeTaskLineageNative)
+            check(not guard_pages or type(native) in large_native_types)
             check(native.started and not native.closed and not native.arm_attempted)
             check((group_id, level) == (native.scope.group_id, native.scope.level))
             self.THREAD_VALUE_BYTES = 96

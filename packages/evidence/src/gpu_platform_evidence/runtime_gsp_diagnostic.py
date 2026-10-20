@@ -40,7 +40,10 @@ TASK_LINEAGE_MODE = "rm-native-task-file-lineage"
 TASK_LINEAGE_LARGE_MODE = "rm-native-task-file-lineage-1024"
 PAGE_GUARD_MODE = "rm-native-task-page-guards-1024"
 TASK_PAGE_MODE = "rm-native-task-page-origins-1024"
-LARGE_CHUNK_MODES = frozenset({TASK_LINEAGE_LARGE_MODE, PAGE_GUARD_MODE, TASK_PAGE_MODE})
+POLICY_COPY_MODE = "rm-native-task-inherited-policy-copy-1024"
+LARGE_CHUNK_MODES = frozenset(
+    {TASK_LINEAGE_LARGE_MODE, PAGE_GUARD_MODE, TASK_PAGE_MODE, POLICY_COPY_MODE}
+)
 CHUNK_MODES = frozenset(
     {
         HISTORY_MODE,
@@ -61,6 +64,7 @@ CHUNK_MODES = frozenset(
         TASK_LINEAGE_LARGE_MODE,
         PAGE_GUARD_MODE,
         TASK_PAGE_MODE,
+        POLICY_COPY_MODE,
     }
 )
 FALSE = "accounting_eligible release_verified execution_enabled physical_authority original_source_authenticated generation_established all_target_GPU_resources_proven"
@@ -72,7 +76,7 @@ def record_id(binding, kind, value):
 
 
 def frame_sizes(mode):
-    if mode == TASK_PAGE_MODE:
+    if mode in {TASK_PAGE_MODE, POLICY_COPY_MODE}:
         return frame_sizes(PAGE_GUARD_MODE)
     if mode == PAGE_GUARD_MODE:
         return (*frame_sizes(TASK_LINEAGE_LARGE_MODE), 3072, 3072)
@@ -124,6 +128,9 @@ def frame_sizes(mode):
 
 
 def links(rows, prior=None, *, mode=None):
+    policy_copy = mode == POLICY_COPY_MODE
+    if policy_copy:
+        mode = PAGE_GUARD_MODE
     if mode == TASK_PAGE_MODE:
         mode = PAGE_GUARD_MODE
     kinds = ["completion"] if mode == HISTORY_MODE else ["return", "entry"]
@@ -200,6 +207,8 @@ def links(rows, prior=None, *, mode=None):
             "call-exit",
             "call-entry",
         ]
+    if policy_copy:
+        kinds += ["policy-copy-return", "policy-copy-entry"]
     require(type(rows) is list and len(rows) == len(kinds))
     require([r.get("kind") if type(r) is dict else None for r in rows] == kinds)
     for index, row in enumerate(rows):

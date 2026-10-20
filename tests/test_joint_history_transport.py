@@ -17,6 +17,18 @@ from test_observation_ingest import registration
 
 
 def coverage(mode=gsp.JOINT_MODE):
+    if mode == gsp.POLICY_COPY_MODE:
+        return coverage(gsp.TASK_PAGE_MODE) + [
+            dict(
+                kind=k,
+                link_id=832 + i,
+                program_id=932 + i,
+                program_tag="b" * 16,
+                kernel_probe_missed=0,
+                BPF_recursion_missed=0,
+            )
+            for i, k in enumerate(("policy-copy-return", "policy-copy-entry"))
+        ]
     if mode == gsp.TASK_PAGE_MODE:
         return coverage(gsp.PAGE_GUARD_MODE)
     if mode in {

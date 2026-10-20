@@ -27,9 +27,10 @@ class _PolicyGraph(_TaskPageOriginGraph):
 
 class _PolicyTrace(_UVMTrace):
     KERNEL_MODULE = "nvidia"
+    NATIVE = _PolicyNative
 
     def __init__(self, native):
-        check(type(native) is _PolicyNative)
+        check(type(native) is self.NATIVE)
         self.native = native
         super().__init__(native.current, thread_bound=True)
         self.pin = native, self.owner, self.cpus
@@ -37,6 +38,7 @@ class _PolicyTrace(_UVMTrace):
     def _fresh(self):
         super()._fresh()
         check(self.pin == (self.native, self.owner, self.cpus))
+        check(type(self.native) is self.NATIVE)
         self.native._fresh()
         check(self.native.owner == self.owner and self.native.cpus == self.cpus)
 
@@ -68,10 +70,13 @@ class _PolicyCapture(_TaskPageOriginCapture):
     def _graph_type(self):
         return _PolicyGraph
 
+    def _policy_type(self):
+        return _PolicyTrace
+
     def __enter__(self):
         try:
             super().__enter__()
-            self.policy = self.policy_pin = _PolicyTrace(self.native)
+            self.policy = self.policy_pin = self._policy_type()(self.native)
             self.stack.callback(self.policy.close)
             self.policy.__enter__()
             self.baseline_coverage = self.final_links()

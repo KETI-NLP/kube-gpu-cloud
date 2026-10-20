@@ -39,6 +39,8 @@ class _TaskLineageCapture(_TaskFileCapture):
 
     def _owned(self):
         super()._owned()
+        from gpu_platform_agent.rm_policy_copy_capture import MODE as COPY_MODE
+        from gpu_platform_agent.rm_policy_copy_capture import _CopyPolicyCapture
         from gpu_platform_agent.rm_share_policy_capture import MODE as POLICY_MODE
         from gpu_platform_agent.rm_share_policy_capture import _PolicyCapture
 
@@ -52,6 +54,7 @@ class _TaskLineageCapture(_TaskFileCapture):
                 (_PageGuardS1Capture, PAGE_GUARD_MODE),
                 (_TaskPageOriginCapture, TASK_PAGE_MODE),
                 (_PolicyCapture, POLICY_MODE),
+                (_CopyPolicyCapture, COPY_MODE),
             }
         )
         check(self.TASK_ROW_BYTES == 24)

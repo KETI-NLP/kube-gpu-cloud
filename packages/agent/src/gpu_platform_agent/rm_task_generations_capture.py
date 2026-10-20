@@ -20,15 +20,24 @@ class _TaskNative(_AllocationTrace):
     MAP_SHAPES = SHAPES
     INCARNATIONS = False
     SHARE_POLICY = False
+    POLICY_COPY = False
 
     def __init__(self, current, scope):
-        self.task_layout_pin = self.MAP_SHAPES, self.INCARNATIONS, self.SHARE_POLICY
+        self.task_layout_pin = (
+            self.MAP_SHAPES,
+            self.INCARNATIONS,
+            self.SHARE_POLICY,
+            self.POLICY_COPY,
+        )
         self.task_binding = self.task_pin = None
         super().__init__(current, scope)
 
     def _fresh(self):
         super()._fresh()
-        check(self.task_layout_pin == (self.MAP_SHAPES, self.INCARNATIONS, self.SHARE_POLICY))
+        check(
+            self.task_layout_pin
+            == (self.MAP_SHAPES, self.INCARNATIONS, self.SHARE_POLICY, self.POLICY_COPY)
+        )
         if self.task_binding is not None:
             check(
                 tuple(
@@ -63,6 +72,7 @@ class _TaskNative(_AllocationTrace):
             capacity=self._capacity(),
             _typed=self._capacity() == windows.LARGE_LIMIT,
             _share_policy=self.SHARE_POLICY,
+            _policy_copy=self.POLICY_COPY,
         )
 
 
