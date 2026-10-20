@@ -1,6 +1,20 @@
 # 05 — 개발·시험·빌드·증거 기록 실행 안내
 
-## v0.801 현재 — 원래 task pages·1509 관련 회귀/실제 원문 재생
+## v0.802 현재 — NVOS02 route·1586 관련 회귀/새 실제 typed 수용
+
+[계약·실제·잔여](../../design/nvos02-os-descriptor-routing.md)·[봉인 증거](../../evidence/nvos02-os-descriptor-routing-2026-10-20.json). 공개580.178.04 source7파일/원 archive를 대조해 command0x27/56byte/kind4/클래스0x71의 **가상 주소 등록 요청**과 DMA-BUF import 의무를 분리했다. wrapper FD/포인터 존재만으로 backing를 동일시하지 않는다. 같은 task-page mode의 정확한 ABI만 분류하고, 다른 ABI/옛 mode의 import 완전성·알려진 경로의 모순/Gap은 유지한다. 참조 세대 미확립은None·기존 미해결 사유를 보존하며 새 실행/물리/fence/회계 권위·profile·권한·설치0이다.
+
+고정 source1942 **관련44파일1586수집/실행/통과·신규77(route40/S1 30/전송7)·실패/오류/skip0·정적5/mypy2·offline build3/import2 exit0·기존226 BPF/wire/reference 동일·전체 수집/실행0**이다. 준비37통과/2실패 두 회·39/51건과 새 참조 guard 순수 재생 거절은 별도 보존/가산0이다. 원래 독자 실행 중 source 변경/중단0·Raw 최대518406byte/여유5882byte 그대로다. LOCAL S1/새 `/tmp` PG/API/archive/headACK는 synthetic native이며, 고친 decoder로도 원래 닫힌 S1 Gap을 재개·재작성하지 못하도록 시험했다.
+
+새 source의 실제 단일 CUDA25(0:22/예상600:3)/16KiB에서 **typed 관측 구성요소 해석이 통과**했다. native404/error0·task4/root404·system44/contiguous45/DMA109·virtual-request18/import0·관측 세대 모두phase27·probe miss0·원래 pidfd 양성 종료/exit0 뒤 private Raw fsync ACK와 자기 정리를 확인했다. 기존31 hook/56map/FD152·22frame255440byte 그대로이며 옛 epoch와 합치지 않는다. phase27/종료/private ACK는 물리 반환·제품 source/S1·중앙 ACK·정산 수용이 아니다.
+
+**native 소유권과 전체 GPU 증거는 아직 미완료**다. 실제18 route의 참조 세대는None, client/reference0·changed-input2/uncertain-client339/opaque-or-failed63을 보존한다. sequence1/4 root 요청의 클래스0→0x41 정규화와 생성 handle 출력을 입력 변경으로 판정하고 있다. 공개 Unix source는 userspace root 클래스0/1/0x41을0x41로 정규화한다. task 출처23/DMA 미관측 backing20·user cut/양성 종료의 동일 제품 S1·독립 allocation/end/fence·사용자 LWS 비영 정산/다중노드는 이 typed 수용만으로 증명되지 않는다.
+
+raw265/audit `a059deb4`/result `4eb1b5fe`·옛295/SQL62/lock/원본11/동결45·770/46/22prefix/제품6/image718 보존·자기 live0·DB35/업무 source/Unknown/Credit/slot/정산 쓰기0·Unknown 재조회/설치/rollout0이다.
+
+**다음 P1-O3/R2-A:** 정확한 공개 root 클래스 정규화·생성 handle INOUT 계약을 원래 소유권 재생에 반영하고 임의 입력/클래스 변경·경쟁·재사용·실패/opaque·같은 Raw/S1/재시작/현재성을 시험한다. 이어 원래 user cut/각 자원 구간·원래 pidfd 종료의 동일 제품 S1 → 독립 전체 증거/whole live source → 같은 사용자 GPU/LWS 비영 중앙 정산/지원 다중노드 → 동일 설치P2 → 고정P3/RC·안정 source 전수다. Unknown 우회·전역 heap0·선택 확대0·**첫 팀 사용 배포판 미완료**다.
+
+## v0.801 이력 — 원래 task pages·1509 관련 회귀/실제 원문 재생
 
 [계약·실제·잔여](../../design/original-task-page-origins.md)·[봉인 증거](../../evidence/original-task-page-origins-2026-10-20.json). 새 명시 profile만 native 진입 출처와 기존 initial-wake의 정확한 task/birth 출처를 구분한다. task 진입·반환은 같은 ordinal/start/worker와 native 부재를 재검사하고, 기존 세대 CAS/실패·Gap을 유지한다. `invocation=None`·`native-invocation-not-observed`를 남기며 UserView/physical/fence/정산 권위는 추가하지 않는다. 기존31 hook/56 map/FD152·22frame255440byte·새 권한/설치/회계기0이다.
 

@@ -5,6 +5,7 @@ from dataclasses import dataclass, field
 
 from gpu_platform_agent import rm_allocation_inventory as allocation
 from gpu_platform_agent import rm_native_graph_program as program
+from gpu_platform_agent import rm_os_descriptor_routes as os_routes
 from gpu_platform_agent.gsp_free_diagnostic import DiagnosticError
 
 MODE = program.MODE
@@ -43,6 +44,11 @@ class Inventory:
     accounting_eligible: bool = field(default=False, init=False)
 
 
+@dataclass(frozen=True, repr=False)
+class RoutedInventory(Inventory):
+    os_descriptors: tuple[os_routes.Route, ...] = field(repr=False)
+
+
 def decode(projection, scope, *, current, _capacity=256, _task_origins=None):
     from gpu_platform_agent.rm_typed_capacity import frames as layouts
 
@@ -70,6 +76,10 @@ def decode(projection, scope, *, current, _capacity=256, _task_origins=None):
             and type(_task_origins) is Tasks
             and _task_origins.allocations == native
         )
+    # Only the explicit task-page lane has the corrected exact public route.
+    # Old modes/Raw/Gap are not silently reinterpreted or re-signed.
+    routes = () if _task_origins is None else os_routes.classify(native)
+    virtual_requests = {r.invocation for r in routes}
     tables: list[dict[int, Resource]] = []
     imports = set()
     for index, kind in enumerate(program.KINDS):
@@ -138,11 +148,13 @@ def decode(projection, scope, *, current, _capacity=256, _task_origins=None):
         check(sum(r.native_release_observed for r in table.values()) == freed)
     check(
         all(
-            c.token in imports
+            c.token in imports or c.token in virtual_requests
             for c in native.native.calls
             if c.successful and c.after[3] == 0x71 and c.kind in {1, 2, 4, 5, 9}
         )
     )
     fresh = current()
     check(type(fresh) is type(scope) and fresh == scope)
+    if _task_origins is not None:
+        return RoutedInventory(native, tuple(resources), routes)
     return Inventory(native, tuple(resources))
