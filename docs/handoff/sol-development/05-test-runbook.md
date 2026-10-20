@@ -1,6 +1,20 @@
 # 05 — 개발·시험·빌드·증거 기록 실행 안내
 
-## v0.817 현재 — 넓은 회귀와 TEST 보정 후 영향 회귀를 분리
+## v0.818 현재 — 보정 source227·구형 실패/중단 전수와 후보 결과 분리
+
+[최신 status](../../design/status.md) · [복구 계약](../../design/runtime-gpu-cri-recovery-v0401.md) · [검증](../../evidence/first-release-regression-2026-10-21.json).
+
+최종 source2063 SHA `22ca1d15`에서 `run_accepted.py`의 recovery42/related0 94/related1 91, **7파일227수집·실행·통과, 신규18, 실패/오류/skip0**이다. 각 child의 literal collection·setup/call/teardown·JUnit을 대조했고 driver3개와 child 모두 exit0, 전후 source가 같다. 원래17 실패 ID가 포함된다. lint/format/mypy3/설계/diff5검사를 통과했다. 새 전체880파일26839는 **수집만**이며 최종 source 전수 통과로 보고하지 않는다. Go는 변경 없는 native bytes의 보정 전 일반/race 동일664사례 각 통과로 별도 기록한다.
+
+구형 source `3e046061`의 원래 전수는26821수집 중 완료 call보고20354건(20337통과/17실패)이다. GPU CRI의 두 생산 구성 결함을 대표2건과 후보에서 확인한 뒤 `cancel_confirmed_recovery_defects.py`로 정확한 자기8pytest를 pidfd SIGINT 정상 정리했다. 지연/관측 timeout 때문이 아니다. 원래 세션74739/8driver의 종료와 새 /tmp PG 정리를 확인했고 `confirmed-defect-baseline-audit.json`에 부분 결과를 보존한다. 완료 call보고가 없는6467건에는 setup 통과 후 call결과가 없는5건도 있으므로, 모두 미착수라고 단정하거나 통과로 세지 않는다.
+
+최초 private 환경 실행의9922 call통과/115setup오류·Path mock/reporter 오류, 명시 SIGINT·사전7통과, 첫 복구 후보23통과/1실패·후속42통과를 보존했다. 후보의 마지막227 test child는 exit0이었지만 driver가 reporter 소유 `pytest-terminal.json`에 다시 쓰려다 실패했다. 원문은 덮지 않고 child/phase/JUnit/source를 독립 감사했다. 이후 실제 저장소 runner는 별도 driver 파일명으로227을 전부 정상 재실행했다. 어떤 준비/후보/반복 통과도 최종227에 합산하지 않는다. 기존 offline Go cache 환경을 명시하고 의존 fetch·lock 수정·TEST 제외·보안 완화0이다.
+
+재현은 새 private 폴더·새 /tmp fixture로 한다. 봉인 root의 파일을 덮거나 옛 BASE/source guard를 그대로 실행하지 않는다. 보정 전 helper `common.py`는 옛 source용이고, 보정 후 검증은 `accepted_common.py`와 `source-accepted.json`을 사용했다. `audit_accepted.py`가 현재227·이전 중단·원래17 ID 재실행·source4파일 차이·정리·보존1245개를 대조한다. 같은 original native guard를 bind 전에 설치하지만 새로운 process/raw/권위를 발견하거나 Unknown Create를 재실행하지 않는다.
+
+실제 작업은 보정 전 image718의 read-only39 kubectl명령·공식 TLS API GET이며 원래 group6GET의 Ineligible·meter/usage/link/settlement0을 보존한다. 임시 token4파일 제거는 원격 철회가 아니다. actual GPU/source-S1/physical/fence/LWS 정산·host/RBAC/rollout·Unknown/Credit/slot 쓰기·DB35 접근0이다. SQL62/uv.lock/원본11/동결45·옛602개·서명 Raw/Gap을 유지한다. 최종 문서 검증·검토·커밋 후 기록은 봉인 뒤 별도 생성한다. 다음은 P1-O3/R2-A 실제 적격 backend/독립 증거 → 사용자 GPU/LWS 비영 정산/지원 다중노드 → 동일 P2 → 고정P3/RC·최종 안정 source 전수다.
+
+## v0.817 이력 — 넓은 회귀와 TEST 보정 후 영향 회귀를 분리
 
 [구현 계약](../../design/derived-user-window-binding.md) · [검증 기록](../../evidence/derived-user-window-binding-2026-10-21.json).
 

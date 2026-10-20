@@ -1,4 +1,20 @@
-# v0.817 현재 — 파생 관측9모드의 원래 사용자 실행 연결 보정
+# v0.818 현재 — GPU CRI 복구의 원래 native guard·Unknown 구성 순서 보정
+
+[복구 계약](runtime-gpu-cri-recovery-v0401.md) · [검증 기록](../evidence/first-release-regression-2026-10-21.json).
+
+중앙 mask 아래의 원래 native-process guard를 옛 직접 연결로 오인해 정상 GPU CRI 복구를 거절하던 결함과, marked Unknown Create의 bind lease보다 guard를 늦게 구성하던 결함을 보정했다. **중앙 mask → 원래 등록된 native guard → 같은 InstalledGPUCurrent**를 정확히 확인하고 guard-before-bind 순서를 사용한다. lease·현재 권한·원래 pin을 생략하지 않으며 Unknown 재실행·새 PID/source 채택·중복 mask·새 회계기·권위는 없다. 생산3파일/TEST1파일만 변경했고 다른2059파일은 같다.
+
+최종 고정 source2063 SHA `22ca1d15`에서 **관련7파일227건 수집·실행·통과, 신규18 포함, 실패/오류/skip0**이다. 3개 원래 시험 driver exit0과 각 interpreter의 literal ID·setup/call/teardown·JUnit·전후 SHA를 대조했다. 기존17 실패 ID를 모두 실제 저장소에서 재실행했다. 기존 Unknown 재시작·16경쟁자·단일 mask·listener/이력·credential 회전 및 guard의 활성화 전/I/O 중/활성 owner 변조를 검사했다. lint/format/mypy3/설계/diff5검사 통과다. **새 전체880파일26839건은 수집만, 이 source의 전수 실행0**이다.
+
+원래 source `3e046061`의 전수는26821수집 후 완료 call보고20354건(20337통과/17실패)의 부분 baseline이다. 두 생산 연결 결함을 독립 재현하고 후보227건을 확인한 뒤 명시 SIGINT로 종료했다. 지연/timeout이 이유가 아니며8개 process 종료·새 /tmp 공유 PG fixture 잔여0을 확인했다. 나머지6467건은 완료 call보고가 없고, 이 중5건은 setup 통과 후 call결과가 없어 미착수와 구분한다. 초기 환경/보고기 오류9922통과·115setup오류, 첫 후보23통과/1실패, 후속 후보42통과·별도227통과와 private driver의 결과 파일명 충돌도 보존했다. 후보의 test child는 exit0/phase·JUnit227과 소스를 별도 감사했고, 실제 저장소 재실행의3driver는 모두 정상 종료했다. 이전·반복·다른 source의 통과를 합산하지 않는다. 기존 Go bytes의 일반/race 고유664사례 각 통과는 Python 보정 전 별도 검증이다.
+
+실제 pilot 작업은 보정 적용 전 같은 workstation1/helper와 image718의 **읽기 전용39개 kubectl 명령·공식 TLS API GET**이다. 원래 group의6GET에서 meter source/usage report/link/settlement0·현재 Ineligible를 확인했다. API/worker Ready를 정산 적격으로 해석하지 않고 Unknown180µC·6scope GPU quota2/2·issuer/key를 보존했다. 임시 로컬 token4파일 제거는 원격 철회가 아니다. 새 GPU/hook/host/RBAC/rollout·업무 source/Unknown/Credit/slot/정산 쓰기·DB35 접근0이다. 이 복구 회귀는 실제 GPU·전체 owner 복구·물리 반환/fence·LWS 비영 정산 수용이 아니다.
+
+private `/tmp/gp818-official.tsKdLK4z`의 봉인1245개/audit `e020576b`/result `6cbd2e93`에 source·준비/실패/취소·후보·실제 저장소 결과를 분리했다. 옛602개·SQL62/uv.lock/원본11/동결45·과거 Raw/Gap을 보존했고 자기 시험 잔여0이다. 최종 문서 검증·검토·커밋 후 대조는 봉인 뒤 별도 기록한다.
+
+**다음 P1-O3/R2-A 개발·시험:** exact580 적격 inventory/physical backend·원래 실제 source/S1/current/내구 Raw/archive/headACK·독립 allocation/end/fence/전체 FD-VMA → 같은 사용자 GPU/LWS 비영 중앙 정산·지원 실제 다중노드 → 동일 설치P2 → 고정P3/RC·최종 안정 source 전수다. 이번 metadata 복구·완료 OS/같은 ALL 거절을 반복하거나 선택 진단을 추가하지 않는다. **첫 팀 사용 배포판 미완료**다.
+
+# v0.817 이력 — 파생 관측9모드의 원래 사용자 실행 연결 보정
 
 [구현 계약](derived-user-window-binding.md) · [검증 기록](../evidence/derived-user-window-binding-2026-10-21.json).
 

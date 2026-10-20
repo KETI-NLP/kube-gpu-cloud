@@ -1,6 +1,16 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
-## v0.817 현재 — 선택 기능 확대 없이 공식 사용자 연결 누락 보정
+## v0.818 현재 — 새 조건 대신 기존 native guard와 복구 구성 순서 보정
+
+[최신 status](status.md) · [필수 잔여](../handoff/sol-development/04-remaining-work.md) · [복구 계약](runtime-gpu-cri-recovery-v0401.md) · [검증](../evidence/first-release-regression-2026-10-21.json).
+
+GPU CRI 복구가 기존 원래 native guard를 인식하지 못하던 연결과 Unknown의 guard/bind 순서 결함을 보정했다. 중앙 mask는 한 개이며 기존 구체 guard·lease·current/pin을 유지한다. 새로운 승인·host/관측 조건·상태 권위·회계기를 추가하거나 guard를 지워 성공시키지 않는다. 생산3/TEST1파일·source2063 SHA `22ca1d15`, 나머지2059파일은 동일하다.
+
+관련7파일227건(신규18)을 안정 source에서 실제 실행·통과했고 실패/오류/skip0이다. 구형 source의 전수는 확인된 두 생산 결함 때문에 부분20337통과/17실패 뒤 명시 종료했다. 지연만으로 재시작한 것이 아니며 원래 결과·초기 오류·후보 보고기 파일명 충돌을 보존하고 반복을 합산하지 않는다. 새 전체880파일26839는 수집만이다. 실제 GPU/독립 전체 증거·사용자 LWS 비영 정산·same-install P2/P3·최종 RC 전수는 아직 별도 미완료다.
+
+실제 read-only에서 확인한 원래 Ineligible·증거0과 기존 Unknown180µC/6scope GPU2/2를 보존한다. 전체 과거 Unknown 강제 해제를 종료 조건으로 추가하거나 새 source/프로젝트로 우회하지 않는다. **다음 필수 개발·시험:** P1-O3/R2-A exact580 적격 inventory/physical backend·원래 source/S1/current/내구 Raw/archive/headACK·독립 allocation/end/fence → 사용자 GPU/LWS 비영 중앙 정산/지원 다중노드 → 동일 P2 → 고정P3/RC·최종 안정 source 전수다. 이번 metadata 복구·완료 OS/ALL 거절·선택 진단을 반복하지 않는다. **첫 팀 사용 배포판 미완료**다.
+
+## v0.817 이력 — 선택 기능 확대 없이 공식 사용자 연결 누락 보정
 
 [구현 계약](derived-user-window-binding.md) · [검증 기록](../evidence/derived-user-window-binding-2026-10-21.json).
 

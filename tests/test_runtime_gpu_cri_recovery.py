@@ -22,6 +22,10 @@ from gpu_platform_agent.runtime_permission_reader import (
     CentralRuntimePermissions,
     RuntimePermissionRemote,
 )
+from gpu_platform_agent.runtime_sandbox_process import (
+    OriginalNativeCurrentReader,
+    SandboxProcessError,
+)
 from gpu_platform_evidence import digest
 from test_runtime_cri_recovery import retained_listener
 
@@ -146,7 +150,14 @@ def test_gpu_node_restore_forwards_only_explicit_original_permission_remote(reta
             clock=factory["clock"],
         ) as node:
             p = node.handler.authority.current_reader
-            assert type(p) is CentralRuntimePermissions and p.original_reader is with_reader
+            assert type(p) is CentralRuntimePermissions
+            native_reader = p.original_reader
+            assert type(native_reader) is OriginalNativeCurrentReader
+            assert native_reader is node.handler.authority.gpu_native_reader
+            assert native_reader.authority is node.handler.authority
+            assert native_reader.native is node.handler.native
+            assert native_reader.original_reader is with_reader
+            native_reader._check()
             assert p.remote is factory["permission_remote"]
             fact = p(p.target, "state")
             assert fact.permission_current and fact.ownership_current
@@ -175,7 +186,10 @@ def test_two_GPU_service_restores_reuse_one_mask_and_original_history_no_recaptu
             with restored(r, i) as owner:
                 h = owner.node.handler
                 assert owner.authorizer.permissions is h.authority.current_reader is count[-1]
-                assert type(count[-1].original_reader) is current.InstalledGPUCurrent
+                native_reader = count[-1].original_reader
+                assert type(native_reader) is OriginalNativeCurrentReader
+                assert native_reader is h.authority.gpu_native_reader
+                assert type(native_reader.original_reader) is current.InstalledGPUCurrent
                 assert owner._resolve(h.native.target.container_id) is h
                 assert h.authority.journal.bundle() == r["history"]
                 owner.stop.set()
@@ -367,4 +381,98 @@ def test_current_central_denial_prevents_service_activation_without_claim_releas
             pytest.fail("central denial was bypassed")
         assert len(os.listdir("/proc/self/fd")) == before
         assert not r["authorizers"] and i[0].fileno() >= 0
+    unchanged(r)
+
+
+NATIVE_CHAIN_FAULTS = (
+    "bare-reader",
+    "inner-reader",
+    "native-authority",
+    "native-object",
+    "native-slot",
+    "native-closed",
+)
+
+
+def break_native_chain(p, owned, mutation):
+    native_reader = p.original_reader
+    assert type(native_reader) is OriginalNativeCurrentReader
+    assert native_reader is p.authority.gpu_native_reader
+    if mutation == "bare-reader":
+        p.original_reader = owned
+    elif mutation == "inner-reader":
+        native_reader.original_reader = lambda *_: True
+    elif mutation == "native-authority":
+        native_reader.authority = None
+    elif mutation == "native-object":
+        native_reader.native = copy(native_reader.native)
+    elif mutation == "native-slot":
+        p.authority.gpu_native_reader = None
+    else:
+        assert mutation == "native-closed"
+        native_reader.closed = True
+
+
+@pytest.mark.parametrize("stage", ["before-activation", "activation-IO"])
+@pytest.mark.parametrize("mutation", NATIVE_CHAIN_FAULTS)
+def test_original_native_guard_chain_cannot_be_omitted_or_replaced_during_GPU_recovery(
+    retained, monkeypatch, stage, mutation
+):
+    r = retained
+    owned = reader(r)
+    observed = []
+    queries = []
+
+    def query(_):
+        queries.append(stage)
+        if stage == "activation-IO":
+            break_native_chain(owned.authority.current_reader, owned, mutation)
+            observed.append(mutation)
+
+    r["s"]["factory"]["permission_remote"].transport.http.hook = query
+    if stage == "before-activation":
+        original_restore = gpu_node.restore
+
+        @contextmanager
+        def altered(*args, **kwargs):
+            with original_restore(*args, **kwargs) as node:
+                break_native_chain(node.handler.authority.current_reader, owned, mutation)
+                observed.append(mutation)
+                yield node
+
+        monkeypatch.setattr(gpu_node, "restore", altered)
+    with retained_listener() as installation:
+        before = len(os.listdir("/proc/self/fd"))
+        with (
+            pytest.raises(recovery.CRIRecoveryError),
+            restored(r, installation, current_reader=owned),
+        ):
+            pytest.fail("missing/replacement native guard activated")
+        assert observed == [mutation]
+        assert queries == ([] if stage == "before-activation" else [stage])
+        assert not r["authorizers"] and installation[0].fileno() >= 0
+        assert len(os.listdir("/proc/self/fd")) == before
+    unchanged(r)
+
+
+@pytest.mark.parametrize("mutation", NATIVE_CHAIN_FAULTS)
+def test_active_GPU_recovery_keeps_nested_original_native_guard_current(retained, mutation):
+    r = retained
+    with retained_listener() as installation:
+        with restored(r, installation) as owner:
+            handler = owner.node.handler
+            p = owner.authorizer.permissions
+            owned = p.original_reader.original_reader
+            history = handler.authority.journal.bundle()
+            break_native_chain(p, owned, mutation)
+            with pytest.raises(
+                (
+                    recovery.CRIRecoveryError,
+                    current.GPUCurrentError,
+                    SandboxProcessError,
+                )
+            ):
+                owner._resolve(handler.native.target.container_id)
+            assert handler.authority.journal.bundle() == history
+            assert installation[0].fileno() >= 0
     unchanged(r)

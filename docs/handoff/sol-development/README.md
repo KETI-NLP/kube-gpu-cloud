@@ -1,6 +1,14 @@
 # GPT-5.6-Sol High 개발 인계서
 
-## v0.817 현재 — 최신 사용자 연결 보정·검증 수준 우선
+## v0.818 현재 — 원래 native guard를 보존한 GPU CRI 복구 보정
+
+[최신 status](../../design/status.md) · [필수 잔여](04-remaining-work.md) · [실행 안내](05-test-runbook.md) · [복구 계약](../../design/runtime-gpu-cri-recovery-v0401.md) · [검증](../../evidence/first-release-regression-2026-10-21.json).
+
+생산3/TEST1파일의 정확한 guard chain·Unknown guard-before-bind 순서를 보정했다. source2063 SHA `22ca1d15`, 실제 저장소 관련7파일227수집·실행·통과/신규18·실패/오류/skip0이다. 구형 전수의 부분20337통과/17실패와 후보·초기 오류를 보존하고 합산하지 않는다. 새 전체880파일26839는 수집만이며 첫 배포판/전수 완료가 아니다.
+
+실제 원래 실행의 read-only6GET은 meter/usage/link/settlement0·Ineligible다. 기존 Unknown180µC·GPU quota2/2·issuer/key·DB35를 변경하지 않았으며 local CRI 복구를 실제 GPU/physical/fence·정산 수용으로 해석하지 않는다. 다음은 P1-O3/R2-A 적격 exact580 backend·원래 실제 source/S1/Raw/headACK·독립 allocation/end/fence → 사용자 GPU/LWS 비영 정산/지원 다중노드 → 동일 설치P2 → 고정P3/RC·최종 안정 source 전수다. **첫 배포판 미완료**다.
+
+## v0.817 이력 — 최신 사용자 연결 보정·검증 수준 우선
 
 [최신 status](../../design/status.md) · [필수 잔여](04-remaining-work.md) · [구현 계약](../../design/derived-user-window-binding.md) · [검증 기록](../../evidence/derived-user-window-binding-2026-10-21.json).
 

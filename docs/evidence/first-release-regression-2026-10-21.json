@@ -1,0 +1,141 @@
+{
+  "development_version": "v0.818",
+  "schema": 62,
+  "base_commit": "aefc83841352e0b918a8618c18775390518035eb",
+  "contract": "../design/runtime-gpu-cri-recovery-v0401.md",
+  "source": {
+    "files": 2063,
+    "before_sha256": "3e046061ecae3bb4a5a4644d0f98ba8d06b1a74d8f410a214b1d8657c5bd6524",
+    "accepted_sha256": "22ca1d15f972688a732dce9fa0b143131df369a46cf8eff5b9edf84de7af87cf",
+    "production_changed": 3,
+    "TEST_changed": 1,
+    "other2059_unchanged": true,
+    "repository_correction_applied": true,
+    "new_installation_or_rollout": false
+  },
+  "implementation": {
+    "single_central_mask_original_native_guard_same_installed_reader": true,
+    "exact_concrete_type_authority_native_registered_slot_pin_checked": true,
+    "native_guard_before_original_bind_lease": true,
+    "Unknown_metadata_restore_without_Create_reexecution": true,
+    "missing_original_process_Raw_Start_denied": true,
+    "Owned_CPU_legacy_boundaries_preserved": true,
+    "new_source_journal_authority_accountant_or_host_requirements": 0
+  },
+  "tests": {
+    "final_related": {
+      "files": 7,
+      "collected": 227,
+      "executed": 227,
+      "passed": 227,
+      "new_cases": 18,
+      "failed": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "all17_failed_literal_ids_reexecuted_and_passed": true,
+    "same_interpreter_literal_collection_phase_JUnit_source_verified": true,
+    "final_drivers_and_children_exit0": 3,
+    "static_checks_exit0": 5,
+    "mypy_sources": 3,
+    "accepted_whole": {
+      "files": 880,
+      "collected": 26839,
+      "whole_suite_executions": 0,
+      "whole_suite_pass_claimed": false
+    },
+    "old_confirmed_defect_baseline": {
+      "files": 880,
+      "collected": 26821,
+      "completed_call_reports": 20354,
+      "call_passed": 20337,
+      "call_failed": 17,
+      "reported_setup_teardown_errors": 0,
+      "skipped": 0,
+      "without_completed_call_report": 6467,
+      "passed_setup_without_call_report": 5,
+      "inflight_or_not_started_cases_not_counted_as_passed": true,
+      "all_cases_executed": false,
+      "all8_driver_processes_terminal": true,
+      "cancelled_after_confirmed_product_defects": true,
+      "quiet_or_timeout_restart": false
+    },
+    "initial_environment_attempt": {
+      "call_passed": 9922,
+      "setup_errors": 115,
+      "offline_cache_environment_and_TEST_path_mock_reporter_errors_preserved": true
+    },
+    "first_private_recovery_candidate": {
+      "collected": 24,
+      "passed": 23,
+      "failed": 1,
+      "remaining_Unknown_restart_case_reproduced": true
+    },
+    "second_private_candidate42_passed": true,
+    "private_fixed_candidate227_passed": true,
+    "private_driver_exit1_report_name_collision_preserved": true,
+    "private_children_exit0_and227_phase_JUnit_source_independently_audited": true,
+    "actual_repository_replay227_normal_driver_exit0": true,
+    "initial_cancelled_candidate_and_repeated_passes_added": 0,
+    "native_Go": {
+      "stage": "before Python correction; same unchanged native Go bytes",
+      "commands_exit0": 5,
+      "unique_cases": 664,
+      "normal_passed": 664,
+      "race_passed": 664,
+      "failed": 0,
+      "skipped_cases": 0,
+      "test_packages": 8,
+      "no_test_packages": 2,
+      "normal_race_not_summed_as_distinct_cases": true
+    }
+  },
+  "actual_pilot": {
+    "stage": "read-only before local Python correction, not corrected-source installation acceptance",
+    "kubectl_commands_exit0": 39,
+    "image": "gpu-platform-pilot-runtime:local-v0718",
+    "ready_deployments": 4,
+    "original_group_evidence_GETs": 6,
+    "deployment_state": "ExecutionUnknown",
+    "metering_sources": 0,
+    "latest_usage_report_present": false,
+    "observation_links": 0,
+    "settlement_requests": 0,
+    "all_queried_pages_terminal": true,
+    "assessment": "Ineligible",
+    "accounting_eligible": false,
+    "release_verified": false,
+    "credit_enforced": true,
+    "credit_exposure_blocked": true,
+    "held_microcredits": "180",
+    "quota_scopes": 6,
+    "each_scope_reserved_gpu": 2,
+    "each_scope_gpu_cap": 2,
+    "evidence_elsewhere_globally_absent_claimed": false,
+    "own_temporary_local_token_files_removed": 4,
+    "original_issuer_and_keys_unchanged": true,
+    "remote_token_revocation_claimed": false,
+    "new_GPU_hooks_host_RBAC_rollout_or_source_claim_report_Unknown_Credit_quota_slot_settlement_writes": 0,
+    "corrected_source_S1_GPU_fence_and_LWS_settlement_accepted": false,
+    "DB35_IO": 0
+  },
+  "preserved": {
+    "previous_sealed_files602": true,
+    "SQL001_062_uv_lock_original11_frozen45": true,
+    "historical_signed_Raw_Gap_and_central_accounting": true,
+    "own_matching_test_processes_remaining": 0,
+    "known_fresh_fixture_PG_pidfiles_remaining": 0
+  },
+  "seal": {
+    "private_directory": "/tmp/gp818-official.tsKdLK4z",
+    "files": 1245,
+    "audit_file": "audit_accepted.py",
+    "audit_sha256": "e020576b66ec17af070bfc3ec866c47fa01d04438a3937d6356a2fd07c831af6",
+    "result_file": "audit-accepted-result.json",
+    "result_sha256": "6cbd2e932c72107ce414f38d96aa2b183d56bd9a5eaf0cf8b3624b06a26f91c3",
+    "final_document_review_and_postcommit_records_separate_after_seal": true
+  },
+  "release_candidate": false,
+  "first_release_complete": false,
+  "next_ticket": "P1-O3/R2-A qualified exact580 inventory/physical backend, original actual source/S1/current/durable Raw/archive/headACK and independent allocation/end/fence/full FD-VMA; same-user GPU/LWS nonzero central settlement and supported multi-node; same-install P2 then fixed P3/RC and final stable-source whole regression. Do not repeat corrected metadata recovery, completed OS/same ALL denial, or optional diagnostics."
+}

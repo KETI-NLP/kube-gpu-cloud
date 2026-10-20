@@ -1,5 +1,17 @@
 # v0.401 — 원래 GPU current의 운영 CRI 복구 연결
 
+## v0.818 보정 — 원래 native guard 유지·Unknown metadata 복구 순서
+
+[최신 status](status.md) · [현재 검증 기록](../evidence/first-release-regression-2026-10-21.json). 아래 v0.401의 시험 수와 다음 작업은 당시 이력이며 현재 작업을 지시하지 않는다.
+
+현재 marked GPU 복구의 정확한 연결은 `CentralRuntimePermissions → OriginalNativeCurrentReader → 같은 InstalledGPUCurrent`다. CRI 복구가 옛 직접 연결만 요구하던 결함을 보정했다. 중앙 mask는 여전히 한 개이며 native reader의 concrete type·authority의 원래 등록 slot·같은 authority/native·같은 installed reader와 자체 pin을 검사한다. bare callback이나 임의 중첩 reader를 허용해 성공시키지 않는다. 기존 현재 중앙 권한 I/O 전후 policy pin과 같은 held shim·origin/ref/peer/program/GPU binding 대조는 유지한다.
+
+보존된 marked Create의 `process_identity_required`가 참이면 bind의 원래 `state` lease부터 native guard가 필요하다. bootstrap은 이 guard를 bind 전에 설치하고, `InstalledGPUCurrent.bind`는 원래 등록된 guard만 정확히 한 단계 확인해 같은 자기 reader에 연결한다. lease 검사를 생략하거나 Unknown 이력을 무표시 상태로 고치지 않는다. 이 순서로 Unknown metadata/CRI 서비스를 복원해도 Create 재실행·관측 Raw 없는 Start·allocation/fence/물리 반환·정산을 허용하지 않는다. guard 생성은 새 PID/process/source/claim의 발견이나 과거 누락 원문 복원이 아니다.
+
+기존 전용24건의 직접 연결 기대2곳을 정확한 guard chain 검증으로 바꾸고, 서비스 활성화 전·중앙 I/O 중·활성 owner에서 bare/inner reader·authority/native·등록 slot·closed 변조18건을 추가했다. 기존 Unknown 재시작·16 경쟁자·동일 listener/이력·단일 mask·credential 회전·중앙 거절 시험을 유지한다. `/tmp` 후보227건과 실제 저장소 보정 뒤 회귀를 구분하며 최신 실행 수·미완료 조건·원래 실패/중단 기록은 검증 JSON을 따른다. CPU/legacy/Owned-only 경로·SQL/lock·원래 서명/Gap·중앙 회계는 바꾸지 않는다. 실제 GPU/LWS 비영 정산 및 첫 배포판 수용은 여전히 미완료다.
+
+## v0.401 이력
+
 기준 `1d2c8bb617adc468328222d42797d174a1416083`/DB schema062.
 [현재 상태](status.md)/[검증](../evidence/runtime-gpu-cri-recovery-v0401-2026-10-07.json).
 

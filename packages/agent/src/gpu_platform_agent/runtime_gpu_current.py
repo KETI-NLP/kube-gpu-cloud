@@ -284,7 +284,15 @@ class InstalledGPUCurrent:
         check(self.owner_pid == os.getpid())
         with self.creation_lease.owner.metadata, self.lock, authority.lease(native.target, "state"):
             self._check()
-            check(self.authority is None and authority.current_reader is self)
+            from gpu_platform_agent.runtime_sandbox_process import OriginalNativeCurrentReader
+
+            reader = authority.current_reader
+            if type(reader) is OriginalNativeCurrentReader:
+                check(reader is authority.gpu_native_reader)
+                check(reader.authority is authority and reader.native is native)
+                reader._check()
+                reader = reader.original_reader
+            check(self.authority is None and reader is self)
             check(native.authority is authority)
             self.creation_lease._target(native.target)
             self.os_reader(plan)

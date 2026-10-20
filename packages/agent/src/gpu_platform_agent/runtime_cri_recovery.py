@@ -22,6 +22,7 @@ from gpu_platform_agent.runtime_permission_reader import (
     CentralRuntimePermissions,
     RuntimePermissionRemote,
 )
+from gpu_platform_agent.runtime_sandbox_process import OriginalNativeCurrentReader
 from gpu_platform_agent.scoped_runc import DirectoryPin, opened
 
 
@@ -197,7 +198,17 @@ def restore(
                 if installed_gpu:
                     p = h.authority.current_reader
                     check(type(p) is CentralRuntimePermissions)
-                    check(p.authority is h.authority and p.original_reader is current_reader)
+                    check(p.authority is h.authority)
+                    # Preserve the original native-process guard restored BELOW
+                    # the single central AND mask; never accept a bare callback.
+                    native_reader = p.original_reader
+                    check(type(native_reader) is OriginalNativeCurrentReader)
+                    check(native_reader is h.authority.gpu_native_reader)
+                    check(
+                        native_reader.authority is h.authority and native_reader.native is h.native
+                    )
+                    check(native_reader.original_reader is current_reader)
+                    native_reader._check()
                     check(p.remote is permission_remote and p.peer_sha256 == original.sha256)
                     check(p.target == h.native.target and p.program is h.native.gpu_spec.program)
                     p.check_gpu_binding()

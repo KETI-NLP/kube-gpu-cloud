@@ -610,7 +610,6 @@ def restore(
             lock_bound(current, authority.journal)
         native.authority = authority
         if installed_gpu:
-            current_reader.bind(authority, native, plan)
             if not owned_gpu:
                 from gpu_platform_agent.runtime_sandbox_process import OriginalNativeCurrentReader
 
@@ -618,6 +617,10 @@ def restore(
                 # A legacy unmarked Known Create may be cleaned up, but this
                 # reader will deny a new Start without original process Raw.
                 OriginalNativeCurrentReader(authority, native, clock=clock)
+            # Retained marked Create history already requires its native guard
+            # inside bind's original lease. Install the guard first, never
+            # weaken the lease to reconstruct an Unknown native invocation.
+            current_reader.bind(authority, native, plan)
             from gpu_platform_agent.runtime_permission_reader import CentralRuntimePermissions
 
             permissions = CentralRuntimePermissions(

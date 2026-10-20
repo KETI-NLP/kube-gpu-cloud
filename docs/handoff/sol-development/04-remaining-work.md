@@ -1,6 +1,16 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
-## v0.817 현재 — P1-O3/R2-A 필수 사용자 연결 보정·실제 수용 잔여
+## v0.818 현재 — 복구 연결 보정 완료·P1 실제 적격 backend와 정산 잔여
+
+[최신 status](../../design/status.md) · [복구 계약](../../design/runtime-gpu-cri-recovery-v0401.md) · [검증](../../evidence/first-release-regression-2026-10-21.json).
+
+GPU CRI의 중앙 mask/원래 native guard/같은 installed reader 연결과 Unknown의 guard-before-bind 순서를 보정했다. 생산3/TEST1파일·source2063 SHA `22ca1d15`, 다른2059파일은 동일하다. 실제 저장소 관련7파일227수집·실행·통과(신규18), 실패/오류/skip0이다. 원래 실패17 ID를 모두 재실행했다. 새 전체880파일26839는 수집만이며 전수 완료가 아니다.
+
+구형 source의 실패 baseline은26821수집 중 완료 call보고20354건(20337통과/17실패)으로 보존하고 확인된 결함 때문에 명시 종료했다. 진입 후 중단/미착수 사례와 후보·초기 환경/보고기 실패·반복 통과를 최종227에 가산하지 않는다. local metadata 복구는 실제 GPU/원래 source-S1/독립 physical/fence·LWS 정산 수용과 다르다. 실제 원래 group의 공식6GET은 meter/usage/link/settlement0·Ineligible였고 Unknown180µC·6scope GPU2/2를 보존했다. 기존 모든 Unknown의 강제 해제를 새 종료 조건으로 삼거나 새 프로젝트/source로 우회하지 않는다.
+
+**다음 P1-O3/R2-A 개발·시험:** exact580 적격 inventory/physical backend의 공유/위임/지연·전체 FD/VMA와 독립 allocation/end/fence, 같은 공식 설치의 원래 source/S1/current·내구 Raw/archive/headACK를 실제 수용한다. 이어 같은 사용자 GPU/LWS 비영 중앙 정산·지원 실제 다중노드 → 동일 설치P2 공식 사용자 여정 → 고정P3/RC·최종 안정 source 전수다. 완료 OS/ALL 거절·이번 metadata 복구·선택 진단을 반복하지 않는다. **첫 배포판 미완료**다.
+
+## v0.817 이력 — P1-O3/R2-A 필수 사용자 연결 보정·실제 수용 잔여
 
 [구현 계약](../../design/derived-user-window-binding.md) · [검증 기록](../../evidence/derived-user-window-binding-2026-10-21.json).
 
