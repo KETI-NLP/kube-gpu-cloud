@@ -1,0 +1,55 @@
+{
+  "development_version": "v0.819",
+  "schema": 62,
+  "base_commit": "ccc3f14e7e51e5ca8b23426b79bf49840f4b3916",
+  "implementation": "Preserve the exact original native guard during normal settled claim release and recheck the same chain before and after central I/O; reuse existing receipt, independent producers, immutable intent/CAS/result.",
+  "source_files": 2063,
+  "changed_production_files": ["packages/agent/src/gpu_platform_agent/runtime_gpu_claim_release.py"],
+  "changed_test_files": ["tests/test_runtime_gpu_claim_release.py"],
+  "other_source_files_unchanged": 2061,
+  "source_manifest_sha256": "fcdb80a6323190885a1f8ae6afda9835d21034a5186ee7cfc7cee5ae1d15ad46",
+  "final_related": {
+    "files": 9,
+    "collected": 235,
+    "executed": 235,
+    "passed": 235,
+    "failed": 0,
+    "errors": 0,
+    "skipped": 0,
+    "new_cases": 14,
+    "groups": {"claim": 45, "current": 55, "recovery": 42, "central": 93},
+    "literal_collection_setup_call_teardown_JUnit_exact": true,
+    "original_drivers_exit0": 4,
+    "source_before_after_identical": true,
+    "warnings_retained_in_original_logs": true
+  },
+  "whole_collection": {"files": 880, "collected": 26853, "whole_suite_executions": 0},
+  "static_checks": {"commands": 5, "all_exit0": true, "mypy_explicit_sources": 1},
+  "separate_results_not_added_to_final": {
+    "prior_source_return_fence_deadline": {"collected": 163, "executed": 163, "passed": 163, "failed": 0},
+    "private_candidate": {"collected": 45, "executed": 45, "passed": 45, "failed": 0},
+    "original_guard_chain_reproducer": {"executed": 1, "failed": 1, "fixed_in_this_increment": true},
+    "late_inventory_reproducer": {
+      "executed": 1,
+      "failed": 1,
+      "fixed_in_this_increment": false,
+      "interpretation": "LOCAL rejection-expectation failure: current contract permits a first driver inventory after logical Close to attest released_at equal to the earlier ended_at. Not evidence of an actual late GPU return or incorrect pilot settlement.",
+      "next_required_ticket": "P1-O3/R2-A prospective release-time evidence"
+    }
+  },
+  "private_evidence": {
+    "root": "/tmp/gp819-release.imLQZq90",
+    "sealed_files": 86,
+    "audit": "audit.py",
+    "audit_sha256": "0afeed65f80f196e23db3b4c3c67baf2198b09b12918e72c468b1b761d10dd59",
+    "result": "audit-result.json",
+    "result_sha256": "ff6aef70eb50a5c8790ed6274870782b6d81d801cfb94576858ae9d5fcee4505",
+    "final_document_checks_review_postcommit": "Separate post-seal records in the same private root; not retroactively included in the 86-file seal."
+  },
+  "preservation": {"prior_sealed_files": 1245, "SQL_migrations": 62, "uv_lock": true, "original_documents": 11, "frozen_files": 45, "historical_signed_raw_gap_unchanged": true},
+  "actual": {"cluster_writes": 0, "GPU_execution": 0, "host_changes": 0, "rollout": 0, "business_Unknown_Credit_slot_settlement_writes": 0, "preserved_DB35_start_connect_migrate_signal": 0, "source_S1_physical_fence_LWS_settlement_accepted": false},
+  "cleanup": {"own_matching_processes_remaining": 0, "known_fresh_PG_pidfiles_remaining": 0},
+  "next": "Fix prospective release-time evidence and failure/race/restart/reply-loss behavior without rewriting old signed history; qualify exact580 physical inventory and original actual source/S1/current/raw/archive/headACK, independent allocation/end/fence/full FD-VMA; actual same-user GPU/LWS nonzero central settlement and supported multi-node, then same-install P2, fixed P3/RC and final stable-source whole regression.",
+  "first_release_complete": false,
+  "release_candidate": false
+}

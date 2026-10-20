@@ -1,6 +1,14 @@
 # GPT-5.6-Sol High 개발 인계서
 
-## v0.818 현재 — 원래 native guard를 보존한 GPU CRI 복구 보정
+## v0.819 현재 — 정상 claim 회수 연결 보정·반환 시각 공백 잔여
+
+[최신 status](../../design/status.md) · [필수 잔여](04-remaining-work.md) · [실행 안내](05-test-runbook.md) · [계약](../../design/runtime-gpu-claim-release-v0454.md) · [검증](../../evidence/claim-release-native-guard-2026-10-21.json).
+
+생산1/TEST1파일에서 중앙→원래 native guard→같은 installed reader 연결을 유지하도록 정상 claim 회수를 보정했다. 최종 source2063 manifest SHA `fcdb80a6`, 관련9파일235수집·실행·통과(신규14)/실패·오류·skip0·정적5통과다. 전체880파일26853는 수집만이다. 구형163/후보45와 단일 실패 재현을 합산하지 않는다. 실제 cluster/GPU/host/업무 Unknown·Credit·정산 쓰기0이며 새 /tmp PG만 사용했다.
+
+다음은 반환 시각 이전 원래 적격 관측의 내구 S1 결속과 늦은 관측/누락·실패/경쟁/재시작 보정이다. 이번 LOCAL 재현은 계약 공백이지 실제 잘못된 GPU 정산 증거가 아니다. 이어 exact580 적격 backend/원래 source-S1/독립 end·fence·전체 FD-VMA→사용자 GPU/LWS 비영 정산/지원 다중노드→동일 P2→고정 P3/RC·최종 안정 source 전수다. **첫 배포판 미완료**다.
+
+## v0.818 이력 — 원래 native guard를 보존한 GPU CRI 복구 보정
 
 [최신 status](../../design/status.md) · [필수 잔여](04-remaining-work.md) · [실행 안내](05-test-runbook.md) · [복구 계약](../../design/runtime-gpu-cri-recovery-v0401.md) · [검증](../../evidence/first-release-regression-2026-10-21.json).
 

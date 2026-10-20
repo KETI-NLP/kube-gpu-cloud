@@ -1,4 +1,18 @@
-# v0.818 현재 — GPU CRI 복구의 원래 native guard·Unknown 구성 순서 보정
+# v0.819 현재 — 정상 정산 후 claim 회수의 native guard 연결 보정
+
+[계약·다음 공백](runtime-gpu-claim-release-v0454.md) · [검증 기록](../evidence/claim-release-native-guard-2026-10-21.json).
+
+정상 `claim-release`도 실제 bootstrap의 **중앙 권한 → 원래 등록된 native guard → 같은 InstalledGPUCurrent**를 직접 연결로 오인해 거절하고 있었다. 원래 연결을 보존하고 중앙 I/O 전후에 같은 guard/native/authority/slot/inner reader/pin을 재검사하도록 보정했다. 기존 receipt·독립 producer·현재 권한·intent→CAS→result·멱등 복구를 재사용하며 새로운 회계기·권위·host 조건은 없다. 생산1/TEST1파일만 변경했고 source2063 중 다른2061파일은 같다.
+
+최종 고정 source manifest SHA `fcdb80a6`에서 **관련9파일235건 수집·실행·통과, 신규14 포함, 실패/오류/skip0**이다. 실제 저장소의 claim45/current55/CRI42/중앙 receipt93을 각 interpreter의 literal ID·3phase·JUnit·driver exit0·전후 source로 대조했다. 정상 회수·32경쟁·intent/result 유실·SQLite 재열기·철회·완료 history/foreign claim 보존과 실행 전/중앙 응답 중 guard 변조를 검사했다. 정적5검사 통과다. **전체880파일26853건은 수집만이며 이 source의 전수 실행은 아직 없다.**
+
+보정 전 반환/fence/deadline 관련163통과, 별도 후보45통과와 두 단일 실패 재현을 보존하고 최종235에 합산하지 않았다. guard 재현은 이번에 보정했다. 다른 LOCAL 재현은 논리 Close 뒤에 처음 관측한 inventory로 과거 `ended_at`를 물리 `released_at`로 쓰는 계약 공백을 드러냈다. **이 반환 시각 선행 증거 공백은 미해결**이며 실제 GPU의 늦은 반환/잘못된 pilot 정산을 관측했다는 뜻은 아니다. 과거 Close/Raw/Gap을 수정하거나 새 관측으로 소급 증명하지 않는다.
+
+이번 실제 클러스터/GPU/host/제품 rollout·업무 source/Unknown/Credit/slot/정산 쓰기0, 보존35DB 시작/접속/migrate/신호0이다. 시험은 새 /tmp PG와 TEST GPU/native·중앙 포트로 수행했고 실제 physical/fence·LWS 비영 정산 수용이 아니다. private `/tmp/gp819-release.imLQZq90`의 봉인86개/audit `0afeed65`/result `ff6aef70`, 기존 봉인1245개·SQL62/uv.lock/원본11/동결45 보존과 자기 시험 종료/새 PG pidfile 잔여0을 대조했다.
+
+**다음 P1-O3/R2-A 개발·시험:** 반환 시각 이전의 원래 적격 관측을 내구 S1에 결속하고 늦은 관측/누락/실패·경쟁·재시작·응답 유실을 보정한다. 이어 exact580 적격 inventory/physical backend·원래 실제 source/S1/current/Raw/archive/headACK·독립 allocation/end/fence/전체 FD-VMA → 같은 사용자 GPU/LWS 비영 중앙 정산·지원 실제 다중노드 → 동일 설치P2 → 고정P3/RC·최종 안정 source 전수다. 완료 guard 보정·OS/같은 ALL 거절·선택 진단을 반복하지 않는다. **첫 팀 사용 배포판 미완료**다.
+
+# v0.818 이력 — GPU CRI 복구의 원래 native guard·Unknown 구성 순서 보정
 
 [복구 계약](runtime-gpu-cri-recovery-v0401.md) · [검증 기록](../evidence/first-release-regression-2026-10-21.json).
 

@@ -1,4 +1,18 @@
-# v0.454 정상 original claim lifecycle·기존 S1 intent/result·CAS
+# v0.819 — claim 회수의 원래 native guard 연결 보정
+
+현재 구현은 실제 bootstrap과 같은 **CentralRuntimePermissions → 원래 등록된 OriginalNativeCurrentReader → 같은 InstalledGPUCurrent**를 요구한다. v454의 직접 reader 가정이 정상 연결을 거절하던 결함을 보정했다. guard를 제거하거나 임의 wrapper를 풀지 않는다. 같은 authority/native/등록 slot/inner reader/원래 pin을 중앙 I/O 전후의 기존 `bound` 검사에서 다시 확인한다. bare reader·닫힌 guard·같은 타입의 복제 객체도 회수 권한이 아니다.
+
+기존 중앙 Approved receipt·독립 deadline/fence/physical producer·원래 custody/claim·현재 권한·metadata→S1 잠금·불변 intent→CAS→result를 그대로 사용한다. 완료 history 재조회는 새 fact/CAS를 만들지 않고 새 foreign claim을 보존한다. 새 계정·회계기·API·SQL·host 변경은 없다. TEST fixture의 직접 연결도 실제 concrete guard 구성으로 바꾸었으며 GPU/OS/중앙 양성 포트는 여전히 합성이다. [최신 검증 기록](../evidence/claim-release-native-guard-2026-10-21.json)을 따른다.
+
+## 다음 P1-O3/R2-A — 반환 시각의 선행 증거 공백
+
+별도 LOCAL 재현에서 논리 Close 뒤에 처음 만들어진 driver reader의 늦은 양성 inventory만으로, 과거 Close의 `ended_at`를 `released_at`로 쓰는 fact를 발행할 수 있었다. 이것은 **현재 계약이 해당 패턴을 허용한다는 재현**이지 실제 GPU가 늦게 반환됐거나 pilot에서 잘못 정산됐다는 증거는 아니다. 이번 guard 보정으로 해결됐다고 표시하지 않는다.
+
+다음 증분은 같은 원래 실행의 종료 시각 이전 적격 관측을 내구 S1에 결속하고, 늦은 관측·원래 witness 누락·재시작·응답 유실·경쟁을 검사해야 한다. 과거 서명 Close/fact/Gap은 고치지 않으며 새로운 관측으로 과거를 소급하지 않는다. 논리 종료와 물리 반환을 계속 구분하고, 원래 R580 backend의 적격성 및 독립 end/fence/FD-VMA를 대체하지 않는다. 이 공백과 실제 적격 backend가 닫히기 전 실제 반환·LWS 정산 수용을 선언하지 않는다. 선택 GSP/공용 queue 관측을 모든 실행의 새 필수로 바꾸지 않는다.
+
+아래 v454의 시험 수와 다음 작업은 당시 이력이다. 현재 순서는 최신 status/04를 우선한다.
+
+# v0.454 이력 — 정상 original claim lifecycle·기존 S1 intent/result·CAS
 
 기준 `32a3f2ccf7a4a32f7f24f52727f74990c624d017`/schema062.
 [검증](../evidence/runtime-gpu-claim-release-v0454-2026-10-08.json)을 따른다.

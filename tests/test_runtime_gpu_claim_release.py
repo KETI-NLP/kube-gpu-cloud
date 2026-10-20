@@ -8,7 +8,7 @@ import io
 import json
 import os
 from concurrent.futures import ThreadPoolExecutor
-from copy import deepcopy
+from copy import copy, deepcopy
 from uuid import uuid4
 
 import pytest
@@ -20,6 +20,7 @@ from gpu_platform_agent.runtime_permission_reader import (
     CentralRuntimePermissions,
     RuntimePermissionRemote,
 )
+from gpu_platform_agent.runtime_sandbox_process import OriginalNativeCurrentReader
 from gpu_platform_evidence import digest
 from gpu_platform_evidence import runtime_dispatch as dispatch
 from gpu_platform_evidence import runtime_gpu_claim_release as contract
@@ -57,6 +58,8 @@ def ready(installed, monkeypatch):
     current = authority.gpu_installation_reader
     monkeypatch.setattr(InstalledGPUCurrent, "__call__", lambda self, t, op: original(t, op))
     authority.current_reader = current
+    # Same concrete composition as bootstrap; OS/GPU positives remain TEST.
+    OriginalNativeCurrentReader(authority, node.handler.native, clock=node.handler.clock)
     snapshot = values()[1]["snapshot"]
     target = issuer.target
     snapshot.update(group_id=target.group_id, attempt_id=str(target.binding.attempt_id))
@@ -117,6 +120,51 @@ def ready(installed, monkeypatch):
 
 def kinds(node):
     return [r["body"]["kind"] for r in node.handler.authority.journal.bundle()["records"]]
+
+
+@pytest.mark.parametrize("stage", ["before", "response"])
+@pytest.mark.parametrize(
+    "fault", ["bare", "inner", "installed-copy", "authority", "native-copy", "slot", "closed"]
+)
+def test_claim_release_requires_same_original_native_chain_through_central_IO(ready, stage, fault):
+    native, wire, _, settlement, central = ready
+    _, node, issuer, owner, *_ = native
+    authority = node.handler.authority
+    guard = central.original_reader
+    installed = guard.original_reader
+    assert type(guard) is OriginalNativeCurrentReader
+    assert guard is authority.gpu_native_reader
+    claims = dict(owner.gpu_claims)
+    history = authority.journal.bundle()
+    changed = []
+
+    def mutate():
+        changed.append(fault)
+        if fault == "bare":
+            central.original_reader = installed
+        elif fault == "inner":
+            guard.original_reader = lambda *_: True
+        elif fault == "installed-copy":
+            guard.original_reader = copy(installed)
+        elif fault == "authority":
+            guard.authority = None
+        elif fault == "native-copy":
+            guard.native = copy(guard.native)
+        elif fault == "slot":
+            authority.gpu_native_reader = None
+        else:
+            guard.closed = True
+
+    if stage == "before":
+        mutate()
+    else:
+        wire["after"] = mutate
+    with pytest.raises(GPUAllocationError):
+        issuer.release_claim(settlement)
+    assert changed == [fault]
+    assert authority.journal.bundle() == history and owner.gpu_claims == claims
+    assert issuer.claim_release_thread is None
+    assert len(wire["calls"]) == (0 if stage == "before" else 1)
 
 
 def test_same_original_claim_release_records_once_and_never_regrants_or_accounts(ready):

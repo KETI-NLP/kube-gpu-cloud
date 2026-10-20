@@ -18,6 +18,7 @@ from gpu_platform_agent.runtime_gpu_deadline_fact import OriginalGPUDeadlineFact
 from gpu_platform_agent.runtime_gpu_fence_fact import OriginalGPULaunchFenceFactIssuer
 from gpu_platform_agent.runtime_gpu_physical_fact import OriginalGPUPhysicalReleaseFactIssuer
 from gpu_platform_agent.runtime_permission_reader import CentralRuntimePermissions, reference
+from gpu_platform_agent.runtime_sandbox_process import OriginalNativeCurrentReader
 
 
 def release(issuer, settlement_id):
@@ -31,9 +32,20 @@ def release(issuer, settlement_id):
             state = authority.journal.state()
             central = authority.current_reader
             check(type(central) is CentralRuntimePermissions)
-            check(type(central.original_reader) is InstalledGPUCurrent)
+            # Match the installed bootstrap chain. Do not remove the original
+            # process guard to make a settled claim eligible for normal CAS.
+            native_reader = central.original_reader
+            check(type(native_reader) is OriginalNativeCurrentReader)
+            check(native_reader is authority.gpu_native_reader)
             check(
-                central.original_reader
+                native_reader.authority is authority
+                and native_reader.native is issuer.node.handler.native
+            )
+            native_reader._check()
+            installed = native_reader.original_reader
+            check(type(installed) is InstalledGPUCurrent)
+            check(
+                installed
                 is authority.gpu_installation_reader_pin
                 is authority.gpu_installation_reader
             )
@@ -44,8 +56,14 @@ def release(issuer, settlement_id):
                 issuer._binding()
                 issuer.creation_lease.current()
                 check(authority.current_reader is central)
+                check(central.original_reader is native_reader)
+                check(native_reader is authority.gpu_native_reader)
+                check(native_reader.authority is authority)
+                check(native_reader.native is issuer.node.handler.native)
+                check(native_reader.original_reader is installed)
+                native_reader._check()
                 central.check_gpu_binding()
-                central.original_reader.check_binding()
+                installed.check_binding()
                 check(central.ref == reference(target, issuer.node.custody_sha256, central.program))
 
             old = state.get("gpu_claim_release_intent")

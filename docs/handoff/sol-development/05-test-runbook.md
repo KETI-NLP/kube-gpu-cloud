@@ -1,6 +1,18 @@
 # 05 — 개발·시험·빌드·증거 기록 실행 안내
 
-## v0.818 현재 — 보정 source227·구형 실패/중단 전수와 후보 결과 분리
+## v0.819 현재 — claim 회수 guard·최종235·미해결 시각 재현 분리
+
+[계약](../../design/runtime-gpu-claim-release-v0454.md) · [검증](../../evidence/claim-release-native-guard-2026-10-21.json).
+
+최종 고정 source2063 manifest SHA `fcdb80a6`에서 `run_final.py`의 claim45/current55/recovery42/central93, **관련9파일235수집·실행·통과(신규14)/실패·오류·skip0**다. 4개 driver exit0·각 interpreter의 literal collection/3phase/JUnit·전후 SHA를 대조했다. 정적5검사와 전체880파일26853수집이 통과했으며 전수 실행은 아직 없다. 경고는 각 원문/JUnit에 보존했다.
+
+구형 반환/fence/deadline163통과·별도 후보45통과와 단일 재현2실패는 각각 분리한다. guard 정상 연결의 회수 거절은 보정 후 실제 저장소45건에서 재검증했다. 나머지 재현은 논리 Close 뒤 inventory로 과거 반환 시각을 증명하는 패턴의 거절 기대 실패이며 **미해결**이다. 실제 pilot 실패나 전체 회귀 실패로 과장하지 않고 다음 필수 계약 보정으로 남긴다. 이전/후보/반복 결과를 최종235에 가산하지 않는다.
+
+재현은 **새 private root·새 /tmp PostgreSQL**에서 한다. `/tmp/gp819-release.imLQZq90`의 `run_tests.py`는 보정 전163, `run_candidate.py`는 private 후보45, `run_final.py`는 고정 실제 저장소4묶음/정적/수집이다. `audit.py`는 봉인86개·정확한 literal ID/phase/JUnit·두 source 차이·SQL62/uv.lock/원본11/동결45·이전 봉인1245·자기 시험 종료/새 PG pidfile 잔여0을 대조한다. 기존 root를 덮거나 옛 BASE/guard를 현재 HEAD에 그대로 실행하지 않는다. offline Go cache를 명시하고 의존 fetch·lock·보안 검사 완화0이다.
+
+이번 실제 cluster/GPU/host/제품 rollout·업무 Unknown/Credit/slot/정산 쓰기0·보존35DB 시작/접속/migrate/신호0이다. 로컬 native/driver/중앙 양성 TEST는 실제 물리 반환/fence·LWS 비영 정산 권위가 아니다. 다음은 선행 시각 증거/S1·실패/경쟁/재시작 보정→exact580 적격 backend·실제 원래 source/S1/독립 증거·사용자 비영 정산/지원 다중노드→동일 P2→고정P3/RC·최종 안정 source 전수다.
+
+## v0.818 이력 — 보정 source227·구형 실패/중단 전수와 후보 결과 분리
 
 [최신 status](../../design/status.md) · [복구 계약](../../design/runtime-gpu-cri-recovery-v0401.md) · [검증](../../evidence/first-release-regression-2026-10-21.json).
 

@@ -1,6 +1,16 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
-## v0.818 현재 — 복구 연결 보정 완료·P1 실제 적격 backend와 정산 잔여
+## v0.819 현재 — 정상 claim 회수 보정·P1 반환 시각 선행 증거가 다음
+
+[최신 status](../../design/status.md) · [계약과 미해결 공백](../../design/runtime-gpu-claim-release-v0454.md) · [검증](../../evidence/claim-release-native-guard-2026-10-21.json).
+
+정상 회수의 중앙→원래 native guard→같은 InstalledGPUCurrent 구성을 보정했다. 생산1/TEST1파일·다른2061 source 불변, 최종 관련9파일235수집·실행·통과(신규14)/실패·오류·skip0·정적5통과다. 전체880파일26853는 수집만이다. 구형163/후보45 통과·실패 재현과 합산하지 않는다. 현재 회수 보정은 실제 GPU/physical/fence/비영 LWS 정산 수용이 아니다.
+
+**다음 P1-O3/R2-A 필수 증분:** 논리 Close 뒤의 늦은 inventory만으로 과거 `ended_at`를 `released_at`로 사용하는 LOCAL 계약 공백을 보정한다. 같은 원래 실행의 종료 시각 이전 적격 관측을 내구 S1에 결속하고 누락/늦은 관측/실패·경쟁·재시작·응답 유실을 검사한다. 과거 signed Close/fact/Gap은 수정하지 않으며 현재 관측으로 소급하지 않는다. LOCAL의 거절 기대 실패는 실제 GPU의 늦은 반환이나 잘못된 정산을 관측한 증거가 아니다.
+
+이어서 exact580 적격 inventory/physical backend·독립 allocation/end/fence/전체 FD-VMA·원래 실제 source/S1/current/Raw/archive/headACK→같은 사용자 GPU/LWS 비영 중앙 정산·지원 실제 다중노드→동일 설치P2→고정P3/RC·최종 안정 source 전수를 수용한다. 기존 Unknown180·quota·Credit·slot을 SQL/timeout/새 프로젝트로 우회하지 않는다. 이번 actual 쓰기0·보존35DB 시작/접속/migrate/신호0이며 보존 자료와 옛 봉인1245개를 대조했다. 완료 guard/OS/ALL 거절·선택 진단 반복0, **첫 배포판 미완료**다.
+
+## v0.818 이력 — 복구 연결 보정 완료·P1 실제 적격 backend와 정산 잔여
 
 [최신 status](../../design/status.md) · [복구 계약](../../design/runtime-gpu-cri-recovery-v0401.md) · [검증](../../evidence/first-release-regression-2026-10-21.json).
 

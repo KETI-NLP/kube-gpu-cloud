@@ -1,6 +1,14 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
-## v0.818 현재 — 새 조건 대신 기존 native guard와 복구 구성 순서 보정
+## v0.819 현재 — 원래 guard를 제거하지 않고 정상 claim 회수 연결 보정
+
+[계약](runtime-gpu-claim-release-v0454.md) · [검증](../evidence/claim-release-native-guard-2026-10-21.json) · [최신 status](status.md).
+
+`claim-release`의 옛 직접 reader 가정을 실제 중앙→원래 native guard→같은 installed reader 구성으로 보정했다. 기존 현재 권한·독립 증거·중앙 receipt·불변 intent/CAS/result는 유지한다. 생산1/TEST1파일, 최종 관련9파일235수집·실행·통과(신규14)/실패·오류·skip0·정적5통과다. 전체880파일26853는 수집만이며 구형163/후보45 통과와 실패 재현을 합산하지 않는다. 실제 cluster/GPU/정산 수용은0이다.
+
+다음 필수 P1-O3/R2-A는 LOCAL에서 드러난 반환 시각 선행 증거 공백이다. 늦은 inventory로 이미 기록된 논리 Close 시각을 물리 반환 시각으로 소급하지 않도록 같은 원래 실행의 선행 관측/S1·재시작·실패/경쟁을 결속한다. 옛 서명 이력은 보존한다. 선택 queue/GSP 관측을 모든 실행의 새 조건으로 바꾸지 않는다. 이어 exact580 적격 backend/독립 end·fence·FD-VMA/원래 source-S1→실제 사용자 GPU/LWS 비영 정산/지원 다중노드→동일 P2→고정 P3/RC·최종 안정 source 전수다. 반복 승인·새 프로젝트/SQL/예산 우회로 대체하지 않는다. **첫 배포판 미완료**다.
+
+## v0.818 이력 — 새 조건 대신 기존 native guard와 복구 구성 순서 보정
 
 [최신 status](status.md) · [필수 잔여](../handoff/sol-development/04-remaining-work.md) · [복구 계약](runtime-gpu-cri-recovery-v0401.md) · [검증](../evidence/first-release-regression-2026-10-21.json).
 
