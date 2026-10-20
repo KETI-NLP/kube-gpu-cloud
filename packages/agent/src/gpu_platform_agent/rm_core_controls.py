@@ -2,7 +2,7 @@
 
 Successful resource queries can retain a device-FD reference in escape.c.
 Core 0x215 validates IDs; Unix 0xd4 does the actual FD device attachment.
-The six entries take RmGetDeviceFd's default skip-device-ref branch. This
+The closed entries take RmGetDeviceFd's default skip-device-ref branch. This
 does not cover existing FD/registered links or other attachment ioctls.
 Only an already observed live resource generation can select a Core entry.
 No payload, cached ProcID, GPU ID, FD or external absence is inferred here.
@@ -21,6 +21,7 @@ SPECS = (
     (0x41, 0xA04, 2244, "core-resource-query"),
     (0x41, 0x215, 132, "core-ID-validation"),
     (0x41, 0x288, 3076, "core-resource-query"),
+    (0x41, 0x202, 40, "core-resource-query"),
     (0xCB33, 0xCB330101, 6, "core-resource-query"),
 )
 

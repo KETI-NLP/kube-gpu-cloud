@@ -1,0 +1,698 @@
+{
+  "base": "4ddcc09a215976aa2844a10bba40ad9e692efeac",
+  "development_version": "v0.809",
+  "schema": 62,
+  "previous_goal_turn": "progress",
+  "source_files": 2011,
+  "source_snapshot_sha256": "0d8c24660687db9940ce5f5b5b4bc9efb4eba96b22d22b6fdae0c94e091851b2",
+  "related_files": 67,
+  "related_collected": 2248,
+  "related_executed": 2248,
+  "related_passed": 2248,
+  "new_cases": 75,
+  "new_case_counts": {
+    "tests/test_rm_unix_registration_decode.py": 24,
+    "tests/test_rm_unix_registration_program.py": 16,
+    "tests/test_unix_registration_delivery.py": 7,
+    "tests/test_unix_registration_s1.py": 18,
+    "tests/test_rm_core_controls.py": 10
+  },
+  "expanded_existing_cases": 26,
+  "shards": [
+    {
+      "name": "final0",
+      "collected": 281,
+      "executed": 281,
+      "passed": 281,
+      "warnings": 2,
+      "elapsed_seconds": 682.94
+    },
+    {
+      "name": "final1",
+      "collected": 281,
+      "executed": 281,
+      "passed": 281,
+      "warnings": 5,
+      "elapsed_seconds": 712.39
+    },
+    {
+      "name": "final2",
+      "collected": 281,
+      "executed": 281,
+      "passed": 281,
+      "warnings": 6,
+      "elapsed_seconds": 663.54
+    },
+    {
+      "name": "final3",
+      "collected": 281,
+      "executed": 281,
+      "passed": 281,
+      "warnings": 3,
+      "elapsed_seconds": 619.58
+    },
+    {
+      "name": "final4",
+      "collected": 281,
+      "executed": 281,
+      "passed": 281,
+      "warnings": 3,
+      "elapsed_seconds": 693.94
+    },
+    {
+      "name": "final5",
+      "collected": 281,
+      "executed": 281,
+      "passed": 281,
+      "warnings": 3,
+      "elapsed_seconds": 771.84
+    },
+    {
+      "name": "final6",
+      "collected": 281,
+      "executed": 281,
+      "passed": 281,
+      "warnings": 2,
+      "elapsed_seconds": 781.59
+    },
+    {
+      "name": "final7",
+      "collected": 281,
+      "executed": 281,
+      "passed": 281,
+      "warnings": 4,
+      "elapsed_seconds": 715.41
+    }
+  ],
+  "failed": 0,
+  "errors": 0,
+  "skipped": 0,
+  "static_exit0": 5,
+  "mypy_sources": 12,
+  "whole_collected": 0,
+  "whole_executed": 0,
+  "preparation2248_with_weak_worker_oracle_not_added": true,
+  "preparation_source_sha256": "ce3d4e03f48ea9abc6ab44ce31337f346b7decd0586f4af18cadaa21461f6194",
+  "final_source_only_test_oracle_change": true,
+  "production_unchanged_from_actual_and_preparation": true,
+  "preparation121_and51_and1_not_added": true,
+  "preparation_VM_worker_and_mode_fixtures_sandbox_mapping_errors_preserved": true,
+  "initial_proof_expected_ref1_instead_of2_and_offline_cache_sandbox_failure_preserved": true,
+  "actual_component": {
+    "new_actual_capture": true,
+    "raw_sha256": "55b83d91beaacf061ee9bc4c9a04d7bed62e1c84c8468b31364b7304299ed018",
+    "mode": "rm-native-task-unix-registration-1024",
+    "resources": {
+      "kind": "resources",
+      "hooks": 33,
+      "maps": 57,
+      "observer_FDs": 159,
+      "value_bytes": 794560,
+      "kernel_overhead_excluded": true,
+      "memory_max": 2147483648,
+      "pids_max": 64
+    },
+    "source_modules": 62,
+    "native_calls": 404,
+    "task_generations": 4,
+    "registrations": {
+      "kind": "registration-observations",
+      "count": 9,
+      "rows": [
+        {
+          "invocation": 18,
+          "task_generation": 1,
+          "selector_state": "nonnegative-identity-unresolved",
+          "before": [
+            false,
+            0,
+            false
+          ],
+          "after": [
+            true,
+            2,
+            true
+          ],
+          "equal_at_boundaries": [
+            false,
+            false,
+            false
+          ],
+          "rm_status": 0,
+          "meaning": "successful-original-registration-link-transition",
+          "unresolved": [
+            "original-source-and-target-FD-generations-unobserved",
+            "close-deferred-and-held-file-reference-lifetime-unresolved",
+            "registered-clientOSInfo-and-cached-ProcID-unresolved"
+          ],
+          "FD_generation_established": false,
+          "physical_authority": false,
+          "accounting_eligible": false
+        },
+        {
+          "invocation": 27,
+          "task_generation": 1,
+          "selector_state": "nonnegative-identity-unresolved",
+          "before": [
+            false,
+            0,
+            false
+          ],
+          "after": [
+            true,
+            2,
+            true
+          ],
+          "equal_at_boundaries": [
+            false,
+            false,
+            false
+          ],
+          "rm_status": 0,
+          "meaning": "successful-original-registration-link-transition",
+          "unresolved": [
+            "original-source-and-target-FD-generations-unobserved",
+            "close-deferred-and-held-file-reference-lifetime-unresolved",
+            "registered-clientOSInfo-and-cached-ProcID-unresolved"
+          ],
+          "FD_generation_established": false,
+          "physical_authority": false,
+          "accounting_eligible": false
+        },
+        {
+          "invocation": 49,
+          "task_generation": 1,
+          "selector_state": "nonnegative-identity-unresolved",
+          "before": [
+            false,
+            0,
+            false
+          ],
+          "after": [
+            true,
+            2,
+            true
+          ],
+          "equal_at_boundaries": [
+            false,
+            false,
+            false
+          ],
+          "rm_status": 0,
+          "meaning": "successful-original-registration-link-transition",
+          "unresolved": [
+            "original-source-and-target-FD-generations-unobserved",
+            "close-deferred-and-held-file-reference-lifetime-unresolved",
+            "registered-clientOSInfo-and-cached-ProcID-unresolved"
+          ],
+          "FD_generation_established": false,
+          "physical_authority": false,
+          "accounting_eligible": false
+        },
+        {
+          "invocation": 192,
+          "task_generation": 1,
+          "selector_state": "nonnegative-identity-unresolved",
+          "before": [
+            false,
+            0,
+            false
+          ],
+          "after": [
+            true,
+            2,
+            true
+          ],
+          "equal_at_boundaries": [
+            false,
+            false,
+            false
+          ],
+          "rm_status": 0,
+          "meaning": "successful-original-registration-link-transition",
+          "unresolved": [
+            "original-source-and-target-FD-generations-unobserved",
+            "close-deferred-and-held-file-reference-lifetime-unresolved",
+            "registered-clientOSInfo-and-cached-ProcID-unresolved"
+          ],
+          "FD_generation_established": false,
+          "physical_authority": false,
+          "accounting_eligible": false
+        },
+        {
+          "invocation": 231,
+          "task_generation": 1,
+          "selector_state": "nonnegative-identity-unresolved",
+          "before": [
+            false,
+            0,
+            false
+          ],
+          "after": [
+            true,
+            2,
+            true
+          ],
+          "equal_at_boundaries": [
+            false,
+            false,
+            false
+          ],
+          "rm_status": 0,
+          "meaning": "successful-original-registration-link-transition",
+          "unresolved": [
+            "original-source-and-target-FD-generations-unobserved",
+            "close-deferred-and-held-file-reference-lifetime-unresolved",
+            "registered-clientOSInfo-and-cached-ProcID-unresolved"
+          ],
+          "FD_generation_established": false,
+          "physical_authority": false,
+          "accounting_eligible": false
+        },
+        {
+          "invocation": 266,
+          "task_generation": 1,
+          "selector_state": "nonnegative-identity-unresolved",
+          "before": [
+            false,
+            0,
+            false
+          ],
+          "after": [
+            true,
+            2,
+            true
+          ],
+          "equal_at_boundaries": [
+            false,
+            false,
+            false
+          ],
+          "rm_status": 0,
+          "meaning": "successful-original-registration-link-transition",
+          "unresolved": [
+            "original-source-and-target-FD-generations-unobserved",
+            "close-deferred-and-held-file-reference-lifetime-unresolved",
+            "registered-clientOSInfo-and-cached-ProcID-unresolved"
+          ],
+          "FD_generation_established": false,
+          "physical_authority": false,
+          "accounting_eligible": false
+        },
+        {
+          "invocation": 269,
+          "task_generation": 1,
+          "selector_state": "nonnegative-identity-unresolved",
+          "before": [
+            false,
+            0,
+            false
+          ],
+          "after": [
+            true,
+            2,
+            true
+          ],
+          "equal_at_boundaries": [
+            false,
+            false,
+            false
+          ],
+          "rm_status": 0,
+          "meaning": "successful-original-registration-link-transition",
+          "unresolved": [
+            "original-source-and-target-FD-generations-unobserved",
+            "close-deferred-and-held-file-reference-lifetime-unresolved",
+            "registered-clientOSInfo-and-cached-ProcID-unresolved"
+          ],
+          "FD_generation_established": false,
+          "physical_authority": false,
+          "accounting_eligible": false
+        },
+        {
+          "invocation": 272,
+          "task_generation": 1,
+          "selector_state": "nonnegative-identity-unresolved",
+          "before": [
+            false,
+            0,
+            false
+          ],
+          "after": [
+            true,
+            2,
+            true
+          ],
+          "equal_at_boundaries": [
+            false,
+            false,
+            false
+          ],
+          "rm_status": 0,
+          "meaning": "successful-original-registration-link-transition",
+          "unresolved": [
+            "original-source-and-target-FD-generations-unobserved",
+            "close-deferred-and-held-file-reference-lifetime-unresolved",
+            "registered-clientOSInfo-and-cached-ProcID-unresolved"
+          ],
+          "FD_generation_established": false,
+          "physical_authority": false,
+          "accounting_eligible": false
+        },
+        {
+          "invocation": 275,
+          "task_generation": 1,
+          "selector_state": "nonnegative-identity-unresolved",
+          "before": [
+            false,
+            0,
+            false
+          ],
+          "after": [
+            true,
+            2,
+            true
+          ],
+          "equal_at_boundaries": [
+            false,
+            false,
+            false
+          ],
+          "rm_status": 0,
+          "meaning": "successful-original-registration-link-transition",
+          "unresolved": [
+            "original-source-and-target-FD-generations-unobserved",
+            "close-deferred-and-held-file-reference-lifetime-unresolved",
+            "registered-clientOSInfo-and-cached-ProcID-unresolved"
+          ],
+          "FD_generation_established": false,
+          "physical_authority": false,
+          "accounting_eligible": false
+        }
+      ],
+      "physical_authority": false,
+      "product_source_S1": false
+    },
+    "core_control_count": 7,
+    "core_semantics": {
+      "kind": "Core-semantics",
+      "native_references": 2,
+      "native_retired_references": 0,
+      "classified": [
+        {
+          "invocation": 8,
+          "class_id": 65,
+          "control": 496,
+          "payload_bytes": 4,
+          "meaning": "core-resource-query",
+          "public_wrapper_route": "RmGetDeviceFd-default-skip-device-ref",
+          "unresolved": [
+            "unix-FD-lifetime-and-registered-links-unobserved"
+          ]
+        },
+        {
+          "invocation": 9,
+          "class_id": 65,
+          "control": 532,
+          "payload_bytes": 384,
+          "meaning": "core-resource-query",
+          "public_wrapper_route": "RmGetDeviceFd-default-skip-device-ref",
+          "unresolved": [
+            "unix-FD-lifetime-and-registered-links-unobserved"
+          ]
+        },
+        {
+          "invocation": 10,
+          "class_id": 65,
+          "control": 2564,
+          "payload_bytes": 2244,
+          "meaning": "core-resource-query",
+          "public_wrapper_route": "RmGetDeviceFd-default-skip-device-ref",
+          "unresolved": [
+            "unix-FD-lifetime-and-registered-links-unobserved"
+          ]
+        },
+        {
+          "invocation": 11,
+          "class_id": 65,
+          "control": 533,
+          "payload_bytes": 132,
+          "meaning": "core-ID-validation",
+          "public_wrapper_route": "RmGetDeviceFd-default-skip-device-ref",
+          "unresolved": [
+            "unix-FD-lifetime-and-registered-links-unobserved",
+            "unix-device-attachment-and-rollback-unobserved"
+          ]
+        },
+        {
+          "invocation": 12,
+          "class_id": 52019,
+          "control": 3409117441,
+          "payload_bytes": 6,
+          "meaning": "core-resource-query",
+          "public_wrapper_route": "RmGetDeviceFd-default-skip-device-ref",
+          "unresolved": [
+            "unix-FD-lifetime-and-registered-links-unobserved"
+          ]
+        },
+        {
+          "invocation": 13,
+          "class_id": 65,
+          "control": 648,
+          "payload_bytes": 3076,
+          "meaning": "core-resource-query",
+          "public_wrapper_route": "RmGetDeviceFd-default-skip-device-ref",
+          "unresolved": [
+            "unix-FD-lifetime-and-registered-links-unobserved"
+          ]
+        },
+        {
+          "invocation": 17,
+          "class_id": 65,
+          "control": 514,
+          "payload_bytes": 40,
+          "meaning": "core-resource-query",
+          "public_wrapper_route": "RmGetDeviceFd-default-skip-device-ref",
+          "unresolved": [
+            "unix-FD-lifetime-and-registered-links-unobserved"
+          ]
+        }
+      ],
+      "physical_authority": false,
+      "product_source_S1": false
+    },
+    "copied_policies": 2,
+    "unobserved_free_obligations": 1,
+    "legacy": {
+      "clients": 2,
+      "references": 0,
+      "issues": {
+        "unclassified-control": 1,
+        "uncertain-client-history": 336,
+        "failed-or-opaque-call": 63
+      }
+    },
+    "refined": {
+      "clients": 2,
+      "references": 2,
+      "retired_references": 0,
+      "issues": {
+        "share-recipient-unresolved": 2,
+        "missing-object": 1,
+        "failed-or-opaque-call": 63,
+        "unclassified-control": 1,
+        "uncertain-client-history": 321
+      }
+    },
+    "original_cuda_calls": 25,
+    "CUDA_status_counts": {
+      "0": 22,
+      "600_expected_pending": 3
+    },
+    "CUDA_bytes": 16384,
+    "raw_frames": 22,
+    "raw_bytes": 255440,
+    "misses_zero": true,
+    "positive_original_pidfd_and_private_Raw_fsync_ACK": true,
+    "own_cleanup_preserved": true,
+    "actual_FD_generations": false,
+    "complete_Unix_FD_lifetime": false,
+    "product_source_S1_HEAD_ACK": false,
+    "whole_GPU_physical_fence": false,
+    "user_LWS_settlement": false,
+    "new_accountant": false
+  },
+  "public_ABI": {
+    "archive_sha256": "f30d4c20feda9f570a69084573a72423067e1e2d46c50ca58c391664872a9e01",
+    "vendor_files": {
+      "kernel-open/common/inc/nv.h": {
+        "bytes": 55753,
+        "sha256": "bc5802ef5a0e47be045cac9b74e61a0092f0bb96fc1ede05e2361d164e3b7787"
+      },
+      "kernel-open/common/inc/nv-linux.h": {
+        "bytes": 61378,
+        "sha256": "f42689de8a2608926ec792325d8f383b9e87c567be0e640860156b68456fd253"
+      },
+      "src/common/sdk/nvidia/inc/ctrl/ctrl0000/ctrl0000gpu.h": {
+        "bytes": 45485,
+        "sha256": "955d3f33157b516870bfa514bbcf613f705c990f0145a473a29e4cad97292b32"
+      },
+      "src/nvidia/arch/nvalloc/unix/src/escape.c": {
+        "bytes": 30021,
+        "sha256": "dad7e4a427d6f045d2e11a60837e2f73567321426e24e399cf5b45d0bcf724a7"
+      },
+      "kernel-open/common/inc/nv-ioctl.h": {
+        "bytes": 4790,
+        "sha256": "65778345a796fce81827bbc63bd26fe80c60dbe970007009ae902f0a7f6e730f"
+      },
+      "src/nvidia/src/kernel/rmapi/client_resource.c": {
+        "bytes": 181494,
+        "sha256": "bea0ade8836094406ef9f73365c5884c2697878e54e9b7a8b057236847e25787"
+      },
+      "src/nvidia/src/kernel/gpu_mgr/gpu_mgr.c": {
+        "bytes": 139373,
+        "sha256": "f1cb0a8cd08a3c64b2c1277ebe68dab56535c4597b166b4b2b316ae1baee9293"
+      }
+    },
+    "exact_extracted_nvfp_body_sha256": "cf748ac05956a1bccb813f1b5e16df42936a26aa46fd1bc68888444fae0bed1e",
+    "local_and_actual_ARM64_C_assertions": 7,
+    "nvfp_size": 120,
+    "offsets": {
+      "ctl_nvfp": 88,
+      "ctl_nvfp_priv": 96,
+      "register_or_refcount": 104
+    },
+    "ID_INFO_size": 40,
+    "nv_linux_file_private_starts_with_nvfp": true,
+    "remote": {
+      "ARM64": true,
+      "syntax_only_exit": 0,
+      "source_sha256": "e44419cde20cca78736bd8292d147e2f092072fe4bc0e68517a8517b3c537577",
+      "GPU_BPF_or_host_configuration_changes": 0
+    },
+    "current_and_host_unchanged": true,
+    "commands_exit0": 22
+  },
+  "next_contract": {
+    "original_raw_sha256": "55b83d91beaacf061ee9bc4c9a04d7bed62e1c84c8468b31364b7304299ed018",
+    "next_unclassified": {
+      "invocation": 21,
+      "control": "0x801402",
+      "payload_bytes": 3
+    },
+    "new_classification": false,
+    "whole_Unix_FD_lifetime": false,
+    "observed_ref2_not_retired": true,
+    "next_required": [
+      "Original Unix FD generations/open-close/deferred and cached ProcID/OS-event/map; next exact control0x801402",
+      "Official installed source/S1/headACK and independent full GPU/end/fence",
+      "Same-user LWS nonzero central settlement/multinode/P2/P3/whole regression"
+    ]
+  },
+  "old226_BPF_wire_reference_equal": true,
+  "offline_build3_import2_exit0": true,
+  "wheel": {
+    "build_and_import_exit0": 4,
+    "packages": {
+      "agent": {
+        "source_files": 358,
+        "wheel_sha256": "e2d2c0e3800dc1fc79e4f6787ae6937d73e27999d3fb2c7258995af8ea68b15c",
+        "all_source_bytes_equal": true
+      },
+      "evidence": {
+        "source_files": 80,
+        "wheel_sha256": "854f8f3641f3e98b763d96b7f81399651f2663baaf60c596231f4efbe84e462e",
+        "all_source_bytes_equal": true
+      },
+      "server": {
+        "source_files": 343,
+        "wheel_sha256": "8b771bae32c2d08b2f8a872eef536f15019ea04755e660bb05ccc37bebd55cf4",
+        "all_source_bytes_equal": true
+      }
+    },
+    "installation_performed": false
+  },
+  "budget": {
+    "maximum_fixed_shape_signed_Raw_bytes": 518800,
+    "maximum": 524288,
+    "remaining_bytes": 5488,
+    "all33_unique_ids_near_u32_max": true,
+    "all66_miss_counters_u64_max": true,
+    "record_sequence_and_time_at_limits": true,
+    "all_false_status_and_current_increases_size": true,
+    "scope_only_fixed_hashes_and_UUIDs": true,
+    "not_complete_evidence_or_new_custody": true
+  },
+  "prior_v808_raw150_preserved": true,
+  "SQL62_uvlock_original11_frozen45_preserved": true,
+  "DB35_IO": 0,
+  "product_install_RBAC_host_source_Unknown_Credit_slot_settlement_writes": 0,
+  "Unknown_requeries": 0,
+  "product_live6_image718_payload770_regular46_prefix22_preserved": true,
+  "first_release_complete": false,
+  "next_vendor_contract": {
+    "archive_sha256": "f30d4c20feda9f570a69084573a72423067e1e2d46c50ca58c391664872a9e01",
+    "name": "NV0080_CTRL_CMD_HOST_GET_CAPS_V2",
+    "class_hex": "0x80",
+    "command_hex": "0x801402",
+    "public_inline_payload_bytes": 3,
+    "public_header_and_two_handler_variants_located": true,
+    "actual_handler_variant_not_inferred": true,
+    "new_replay_rule": false,
+    "new_capture": false,
+    "FD_lifetime_or_physical_authority": false,
+    "vendor_files": {
+      "src/common/sdk/nvidia/inc/ctrl/ctrl0080/ctrl0080host.h": {
+        "bytes": 3552,
+        "sha256": "976e0fa354dd6780a1862cad3e6bd8df19e7991142568067729c0b5cacd62596"
+      },
+      "src/nvidia/src/kernel/gpu/bus/kern_bus_ctrl.c": {
+        "bytes": 26673,
+        "sha256": "0d805fd507d201fefc6a5323c4df449a4dabb07df1e472d58c6f6bdd9c51fd09"
+      },
+      "src/nvidia/generated/g_device_nvoc.c": {
+        "bytes": 88890,
+        "sha256": "1345e90c249ea2d32451ba0da2eeaee6113fef984f2634d50cf823c297b34f0c"
+      },
+      "src/nvidia/arch/nvalloc/unix/src/escape.c": {
+        "bytes": 30021,
+        "sha256": "dad7e4a427d6f045d2e11a60837e2f73567321426e24e399cf5b45d0bcf724a7"
+      }
+    }
+  },
+  "additional_old_policy18_BPF_vectors_equal": true,
+  "final_model_preparation40_not_added": true,
+  "initial_oracle_projection_mode_mismatch_1_failed39_passed_preserved": true,
+  "profile": "original-Unix-REGISTER_FD-link-observation/v1",
+  "contract": {
+    "explicit_original_mode_only": true,
+    "exact_Core0x202_class41_size40": true,
+    "original_kernel_nvfp_and_argcopy": true,
+    "new_registration_rows_contain_selector_categories_presence_enum_and_equality_only": true,
+    "original_pointer_and_type_equality_not_interval_identity": true,
+    "private_active32_to64_only": true,
+    "original_COMMIT_CAS_revocation_fork_ambiguous_commit_Gap_preserved": true,
+    "old_raw_not_retrofitted": true,
+    "native_opaque_history_retained": true,
+    "no_new_accountant": true,
+    "complete_FD_generation_lifetime": false,
+    "physical_authority": false,
+    "accounting_eligible": false
+  },
+  "sealed_private_evidence": {
+    "root": "/tmp/gp809-unix.KrNa5oaO",
+    "raw_files": 391,
+    "audit_script_sha256": "119edf5b2beaadd094e8ae7b5671121a51ce14f9f3102cd326a6030ee071ce7c",
+    "audit_result_sha256": "185051948e5b236f1baeb9763a4b57302a7748e9c64bc68bb6a8b842c86229c0"
+  },
+  "own_live": 0,
+  "preparation_worker_oracle_review": {
+    "test_attribute_shadowing_found": true,
+    "production_native_missing_worker_rejected": true,
+    "valid_projection_before_decode": true,
+    "exact_rejection": "rm-windows-gap",
+    "production_change_needed": false,
+    "test_fix_pending_after_original_readers_exit": true
+  },
+  "worker_oracle_test_corrected_and_all_final2248_verified": true
+}

@@ -17,7 +17,7 @@ from test_observation_ingest import registration
 
 
 def coverage(mode=gsp.JOINT_MODE):
-    if mode == gsp.POLICY_COPY_MODE:
+    if mode in {gsp.POLICY_COPY_MODE, gsp.UNIX_REGISTRATION_MODE}:
         return coverage(gsp.TASK_PAGE_MODE) + [
             dict(
                 kind=k,

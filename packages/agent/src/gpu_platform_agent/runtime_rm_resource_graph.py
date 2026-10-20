@@ -73,8 +73,9 @@ class _ResourceTrace(RMOSBlockTrace):
                 _LargeTaskLineageNative,
                 _TaskLineageNative,
             )
+            from gpu_platform_agent.rm_unix_registration_capture import _RegistrationNative
 
-            large_native_types = {_LargeTaskLineageNative, _CopyPolicyNative}
+            large_native_types = {_LargeTaskLineageNative, _CopyPolicyNative, _RegistrationNative}
 
             check(
                 (type(self) is _Import or native_graph)
@@ -86,6 +87,7 @@ class _ResourceTrace(RMOSBlockTrace):
                     _TaskLineageNative,
                     _LargeTaskLineageNative,
                     _CopyPolicyNative,
+                    _RegistrationNative,
                 }
                 and (type(native) not in large_native_types or native_graph and compact)
             )

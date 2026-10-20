@@ -190,7 +190,13 @@ def test_private_key_shape_and_mode_are_rechecked_not_replaced(monkeypatch):
     from gpu_platform_agent.rm_allocation_descriptor_trace import _AllocationTrace
 
     native = object.__new__(_TaskFileNative)
-    native.task_layout_pin = native.MAP_SHAPES, native.INCARNATIONS
+    native.task_layout_pin = (
+        native.MAP_SHAPES,
+        native.INCARNATIONS,
+        native.SHARE_POLICY,
+        native.POLICY_COPY,
+        native.UNIX_REGISTRATION,
+    )
     native.task_binding = None
     monkeypatch.setattr(_AllocationTrace, "_fresh", lambda self: None)
     native._fresh()

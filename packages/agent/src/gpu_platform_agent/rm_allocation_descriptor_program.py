@@ -9,7 +9,9 @@ RECORD_BYTES = 64
 MODE = "rm-native-allocation-descriptors"
 
 
-def capture(p, fd, entry, *, share_policy=False, policy_copy=False):
+def capture(
+    p, fd, entry, *, share_policy=False, policy_copy=False, unix_registration=False, active_fd=None
+):
     e, b = p.emit, p.branch
     e(0x7B, dst=10, src=9, off=-152)  # original native row pointer
     p.map(fd)
@@ -19,6 +21,10 @@ def capture(p, fd, entry, *, share_policy=False, policy_copy=False):
     e(0xBF, dst=9, src=0)
     e(0x79, dst=1, src=9, off=56)
     b(0x55, "error", dst=1, imm=0 if entry else 1)
+    if unix_registration:
+        from gpu_platform_agent.rm_unix_registration_program import descriptor_branch
+
+        descriptor_branch(p, entry, active_fd)
     if policy_copy:
         from gpu_platform_agent.rm_policy_copy_program import descriptor_branch
 

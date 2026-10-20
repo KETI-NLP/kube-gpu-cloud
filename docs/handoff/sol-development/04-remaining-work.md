@@ -1,6 +1,22 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
-## v0.808 현재 — P1-O3/R2-A Free 의무 보존·0x202/Unix 수명 잔여
+## v0.809 현재 — P1-O3/R2-A 등록 연결 관측·FD 전체 수명 잔여
+
+[원래 등록 연결 계약](../../design/original-unix-registration.md) · [검증 기록](../../evidence/original-unix-registration-2026-10-20.json).
+
+정확한 root class0x41/0x202/40바이트 조회를 기존 native replay에 연결하고, **명시 Unix registration mode**를 기존 actor/S1 COMMIT·v2 전송/archive/headACK에 연결했다. 원래 kernel nvfp/argcopy의 entry/return에서 selector 분류·ctl/held file 존재·type·정확한 경계값 일치만 보존한다. FD 숫자/포인터를 내보내거나 늦게 FD를 채택하지 않는다. 기존33hook/57map/FD159·22frame255440byte이며 private active 값만32→64(+32768byte), map-value794560byte(커널 오버헤드 제외)다. 새 권한/host 설치/source/회계기·전역 READS 확대·옛 원문/닫힌 Gap 변경0이다.
+
+고정 source2011에서 **관련67파일2248건 수집·실행·통과, 신규75(program16/decode24/S1 18/전송7/Core10)와 기존 추가 회귀26, 실패/오류/skip0**이다. 합성 S1 COMMIT/CAS·철회·fork·commit 불확실성·불변 Gap, 새 /tmp PG/API/archive의 ACK 유실·키 없는 재시작·동시 중복·비영 Credit hold/예약/quota 불변을 검사했다. 정적5/mypy12·offline build3/import2·기존226 BPF/wire/reference 비교·최대 signed Raw518800/524288(여유5488)도 통과했다. 준비2248·121/51/1과 worker oracle 형식 조기 거절 보강·초기 VM/MODE fixture·sandbox mapping/cache·사적 검증 예상 참조 수 오류는 별도 보존/가산0이다. **전체 수집/실행0**이며 first-release 전수 수용은 남는다.
+
+공개 archive7파일·실제 module/disassembly와 LOCAL/실제 ARM64 C ABI 단언7개를 대조했다. **새 실제 Spark 단일 CUDA25(0:22/예상600:3)/16KiB**에서 source62modules·native404/task4·등록 연결9건·Core7·copied 정책2와 probe miss0을 검증했다. 원래 pidfd를 GPU 전에 보유하고 양성 종료/exit0 뒤 private Raw file+dir fsync ACK를 받았다. 자기 FD/cgroup/controller/sibling 원복과 제품6/image718·설치770/46/22prefix 보존을 확인했다.
+
+관측 native reference2/퇴역 확정0·Free15 미확인 의무1/missing-object1·외부 수신자2·opaque-or-failed63/uncertain321을 유지한다. **등록9건은 완전한 FD generation/close-deferred·cached ProcID 증거가 아니며**, 다음 미분류는 call21/control0x801402/3바이트다. native release/프로세스 종료/private ACK는 제품 live source/S1·중앙 ACK·전체 GPU/독립 fence·사용자 정산 수용이 아니다. DB35·제품 rollout/RBAC/host 설치·업무 source/Unknown/Credit/slot/정산 쓰기·Unknown 재조회0이다.
+
+raw391/audit `119edf5b`/result `18505194`· 옛150/SQL62/uv.lock/원본11/동결45 보존·자기 live0이다.
+
+**다음 P1-O3/R2-A 개발·시험:** 원래 Unix FD generation/open-close/held reference/deferred cleanup·clientOSInfo/cached ProcID·OS-event/map과 정확한0x801402 계약을 연결하고 실패/rollback·동시 등록/close·FD 재사용·재시작/현재성·필요한 실제 수집을 검증한다. 이어 공식 같은 설치 source/S1/내구 Raw/headACK·원래 user cut/pidfd 종료 → 독립 전체 allocation/end/fence → 동일 사용자 LWS 비영 중앙 정산/지원 다중노드 → 동일 설치P2 → 고정P3/RC·안정 source 전수다. **첫 팀 사용 배포판 미완료**다.
+
+## v0.808 이력 — P1-O3/R2-A Free 의무 보존·0x202/Unix 수명 잔여
 
 [미관측 Free 계약](../../design/unobserved-native-free.md) · [검증 기록](../../evidence/unobserved-native-free-2026-10-20.json).
 

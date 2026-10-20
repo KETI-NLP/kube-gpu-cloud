@@ -41,8 +41,15 @@ TASK_LINEAGE_LARGE_MODE = "rm-native-task-file-lineage-1024"
 PAGE_GUARD_MODE = "rm-native-task-page-guards-1024"
 TASK_PAGE_MODE = "rm-native-task-page-origins-1024"
 POLICY_COPY_MODE = "rm-native-task-inherited-policy-copy-1024"
+UNIX_REGISTRATION_MODE = "rm-native-task-unix-registration-1024"
 LARGE_CHUNK_MODES = frozenset(
-    {TASK_LINEAGE_LARGE_MODE, PAGE_GUARD_MODE, TASK_PAGE_MODE, POLICY_COPY_MODE}
+    {
+        TASK_LINEAGE_LARGE_MODE,
+        PAGE_GUARD_MODE,
+        TASK_PAGE_MODE,
+        POLICY_COPY_MODE,
+        UNIX_REGISTRATION_MODE,
+    }
 )
 CHUNK_MODES = frozenset(
     {
@@ -65,6 +72,7 @@ CHUNK_MODES = frozenset(
         PAGE_GUARD_MODE,
         TASK_PAGE_MODE,
         POLICY_COPY_MODE,
+        UNIX_REGISTRATION_MODE,
     }
 )
 FALSE = "accounting_eligible release_verified execution_enabled physical_authority original_source_authenticated generation_established all_target_GPU_resources_proven"
@@ -76,7 +84,7 @@ def record_id(binding, kind, value):
 
 
 def frame_sizes(mode):
-    if mode in {TASK_PAGE_MODE, POLICY_COPY_MODE}:
+    if mode in {TASK_PAGE_MODE, POLICY_COPY_MODE, UNIX_REGISTRATION_MODE}:
         return frame_sizes(PAGE_GUARD_MODE)
     if mode == PAGE_GUARD_MODE:
         return (*frame_sizes(TASK_LINEAGE_LARGE_MODE), 3072, 3072)
@@ -128,7 +136,7 @@ def frame_sizes(mode):
 
 
 def links(rows, prior=None, *, mode=None):
-    policy_copy = mode == POLICY_COPY_MODE
+    policy_copy = mode in {POLICY_COPY_MODE, UNIX_REGISTRATION_MODE}
     if policy_copy:
         mode = PAGE_GUARD_MODE
     if mode == TASK_PAGE_MODE:

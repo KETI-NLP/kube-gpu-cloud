@@ -47,12 +47,14 @@ def instructions(
     _typed=False,
     _share_policy=False,
     _policy_copy=False,
+    _unix_registration=False,
 ):
     check(type(capacity) is int and capacity in {LIMIT, LARGE_LIMIT})
     # Larger native intervals are NOT a port of the typed/task/GSP lanes.
     check(type(_typed) is bool)
     check(type(_share_policy) is bool and (not _share_policy or _typed))
     check(type(_policy_copy) is bool and (not _policy_copy or _share_policy))
+    check(type(_unix_registration) is bool and (not _unix_registration or _policy_copy))
     check(
         not _typed
         or capacity == LARGE_LIMIT
@@ -189,7 +191,20 @@ def instructions(
     if allocation_fd is not None:
         from gpu_platform_agent.rm_allocation_descriptor_program import capture
 
-        capture(p, allocation_fd, entry, share_policy=_share_policy, policy_copy=_policy_copy)
+        if entry and _unix_registration:
+            # New explicit lane only: private original nvfp/FD/entry snapshot.
+            # None of these extra active-map bytes are exported as Raw.
+            for at in range(-72, -32, 8):
+                e(0x7A, dst=10, off=at, imm=0)
+        capture(
+            p,
+            allocation_fd,
+            entry,
+            share_policy=_share_policy,
+            policy_copy=_policy_copy,
+            unix_registration=_unix_registration,
+            active_fd=active_fd,
+        )
     if task_binding is not None:
         from gpu_platform_agent.rm_task_generations_program import native_slot
 
@@ -214,7 +229,8 @@ def instructions(
             e(0x61, dst=1, src=6, off=register * 8)
             e(0x63, dst=10, src=1, off=offset)
             e(0x63, dst=9, src=1, off=32 + (offset + 80))
-        e(0x7A, dst=10, off=-72, imm=0)
+        if not _unix_registration:
+            e(0x7A, dst=10, off=-72, imm=0)
         e(0x79, dst=1, src=10, off=-16)
         e(0x7B, dst=9, src=1, off=8)
         e(0x61, dst=1, src=10, off=-144)
@@ -286,18 +302,22 @@ class _WindowTrace(history._HistoryTrace):
     """Same owned loader/one-way arm+seal; no old-mode or actor replacement."""
 
     CAPACITY = LIMIT
+    ACTIVE_RECORD_BYTES = ACTIVE_BYTES
     records_fd: int | None
     records_pin: tuple[int, int] | None
 
     def __init__(self, current, scope):
-        self.window_policy = type(self), self.CAPACITY
+        self.window_policy = type(self), self.CAPACITY, self.ACTIVE_RECORD_BYTES
         self.active_fd = self.active_pin = None
         self.sample_attempted = False
         super().__init__(current, scope)
 
     def _capacity(self):
         self._owned()
-        check(self.window_policy == (type(self), self.CAPACITY))
+        check(self.window_policy == (type(self), self.CAPACITY, self.ACTIVE_RECORD_BYTES))
+        from gpu_platform_agent.rm_unix_registration_capture import _RegistrationNative
+
+        check(self.ACTIVE_RECORD_BYTES == (64 if type(self) is _RegistrationNative else 32))
         check(type(self.CAPACITY) is int and self.CAPACITY in {LIMIT, LARGE_LIMIT})
         if self.CAPACITY != LIMIT:
             from gpu_platform_agent.rm_policy_copy_capture import _CopyPolicyNative
@@ -306,7 +326,13 @@ class _WindowTrace(history._HistoryTrace):
 
             check(
                 type(self)
-                in {_LargeWindowTrace, _LargeTaskLineageNative, _PolicyNative, _CopyPolicyNative}
+                in {
+                    _LargeWindowTrace,
+                    _LargeTaskLineageNative,
+                    _PolicyNative,
+                    _CopyPolicyNative,
+                    _RegistrationNative,
+                }
             )
         return self.CAPACITY
 
@@ -336,16 +362,19 @@ class _WindowTrace(history._HistoryTrace):
         super()._fresh()
         if self.active_pin is not None:
             check(
-                self._identity(self.active_fd, (1, 8, ACTIVE_BYTES, capacity, 0)) == self.active_pin
+                self._identity(self.active_fd, (1, 8, self.ACTIVE_RECORD_BYTES, capacity, 0))
+                == self.active_pin
             )
 
     def create_threads_map(self):
         capacity = self._capacity()
         check(self.active_fd is self.active_pin is None)
         self.active_fd = self._keep(
-            self._bpf(0, struct.pack("=5I", 1, 8, ACTIVE_BYTES, capacity, 0))
+            self._bpf(0, struct.pack("=5I", 1, 8, self.ACTIVE_RECORD_BYTES, capacity, 0))
         )
-        self.active_pin = self._identity(self.active_fd, (1, 8, ACTIVE_BYTES, capacity, 0))
+        self.active_pin = self._identity(
+            self.active_fd, (1, 8, self.ACTIVE_RECORD_BYTES, capacity, 0)
+        )
         return self.active_fd
 
     def extra_maps(self):

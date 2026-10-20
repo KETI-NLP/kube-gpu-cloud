@@ -101,7 +101,12 @@ class VM(Memory):
             self.STATE <= address <= self.STATE + w.STATE_BYTES - size
             or self.RECORDS <= address <= self.RECORDS + self.capacity * w.RECORD_BYTES - size
             or self.STACK - 512 <= address <= self.STACK - size
-            or any(base <= address <= base + w.ACTIVE_BYTES - size for base in self.hash.values())
+            or any(
+                base
+                <= address
+                <= base + getattr(self, "active_record_bytes", w.ACTIVE_BYTES) - size
+                for base in self.hash.values()
+            )
             or any(
                 base <= address <= base + width * count - size
                 for base, width, count in self.extra_arrays.values()
@@ -248,8 +253,9 @@ class VM(Memory):
                     )
                     if value == 0:
                         self.storage["next_active"] += 1
-                        base = self.ACTIVE + self.storage["next_active"] * w.ACTIVE_BYTES
-                        self.write(base, self.read(regs[3], w.ACTIVE_BYTES))
+                        active_bytes = getattr(self, "active_record_bytes", w.ACTIVE_BYTES)
+                        base = self.ACTIVE + self.storage["next_active"] * active_bytes
+                        self.write(base, self.read(regs[3], active_bytes))
                         self.hash[key] = base
                 elif imm == 3:
                     assert regs[1] == 19
@@ -271,7 +277,10 @@ class VM(Memory):
                         addr - self.pointer,
                         size,
                     ) in self.extra_reads | {
-                        (s, n) for s, n, _ in old.SPECS[(self.command, self.parameter_bytes)][1]
+                        (s, n)
+                        for s, n, _ in old.SPECS.get((self.command, self.parameter_bytes), (0, ()))[
+                            1
+                        ]
                     }
                     assert self.STACK + self.read_stack_limit <= regs[1] <= self.STACK - size
                     self.reads.append((addr - self.pointer, size))
