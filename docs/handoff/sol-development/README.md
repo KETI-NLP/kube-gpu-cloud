@@ -1,6 +1,14 @@
 # GPT-5.6-Sol High 개발 인계서
 
-## v0.820 현재 — 종료 전 driver witness 결속·실제 적격 backend 잔여
+## v0.821 현재 — 최신 소스 offline 산출물·미승격 LOCAL 검증
+
+[현재 status](../../design/status.md) · [잔여](04-remaining-work.md) · [시험](05-test-runbook.md) · [산출물](../../design/current-source-offline-candidate-v0821.md) · [증거](../../evidence/current-source-offline-candidate-2026-10-21.json).
+
+제품 소스 `9e6d4f9`/schema062/source2065 SHA `f3e948b8`는 그대로다. 최신 보정을 담은 wheel7·양 아키텍처 native6·capsule2/각46regular·payload858·잠금 의존31과 LOCAL CPU 이미지821을 준비·독립 대조했다. AMD fresh offline/CPU image 각각 import39·CLI27·별도 핵심5 installed import가 통과했다. ARM 실행·실제 cluster/host/GPU/rollout/정산·DB35 접근0, 후보 미승격이다. 신규 pytest0이며 직전394통과·전체26878수집만 기록을 반복 통과로 가산하지 않는다. 봉인211개와 이전73개/SQL62/uv.lock/원본11/동결45를 보존했다.
+
+다음은 P1-O3/R2-A exact580 적격 backend·원래 실제 source/S1/current/Raw/archive/headACK/선행 witness·독립 allocation/end/fence/전체 FD-VMA→같은 사용자 GPU/LWS 비영 중앙 정산/지원 실제 다중노드→동일 P2→고정 P3/RC·최종 안정 source 전수다. 공급·승격 전 같은 제품 소스 전수 및 현재 환경/권한/영향 대조가 남는다. 이번 LOCAL 준비를 실제 수용으로 쓰거나 완료 OS/ALL 거절을 반복하지 않는다. **첫 배포판 미완료**다.
+
+## v0.820 이력 — 종료 전 driver witness 결속·실제 적격 backend 잔여
 
 [현재 status](../../design/status.md) · [잔여](04-remaining-work.md) · [시험](05-test-runbook.md) · [계약](../../design/runtime-gpu-physical-fact-v0450.md) · [증거](../../evidence/preclose-driver-witness-2026-10-21.json).
 

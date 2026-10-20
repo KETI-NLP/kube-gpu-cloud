@@ -1,6 +1,16 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
-## v0.820 현재 — 기존 Close/S1에 선행 driver 증거 결속
+## v0.821 현재 — 승인 범위의 독립 offline 준비·지원 경계 유지
+
+[현재 산출물과 잔여](current-source-offline-candidate-v0821.md) · [검증](../evidence/current-source-offline-candidate-2026-10-21.json) · [현재 상태](status.md).
+
+반복 승인 없이 독립적으로 가능한 최신 source `9e6d4f9`의 wheel7/native6/capsule2/LOCAL CPU 이미지 준비를 완료했다. payload858·의존31·현재 lock·ELF/tar/stage SHA, AMD fresh offline/CPU image 각각 import39·CLI27과 핵심5 installed import를 확인했다. 생산/TEST 변경·새 pytest·ARM 실행·actual cluster/host/GPU/정산·DB35 접근0이다. 이전394통과와 전체26878수집만 결과를 새 통과로 합산하지 않으며 후보는 미승격이다.
+
+공식 Spark의 R580 지원 범위를 다른 제품의 최신 driver 권고로 대체하지 않는다. 추가 공개0xd05 조회는 caller-client 자식 범위이므로 전체 allocation/물리 완료를 증명하지 않는다. 새 driver·reset·observer·hook·queue/GSP 전역 조건·회계기를 추가하지 않았고 기존 Unknown/과거 Raw/Gap을 보존했다. LOCAL 준비는 막힌 실제 수용을 숨기는 대체 완료가 아니다.
+
+다음은 P1-O3/R2-A exact580 적격 backend와 원래 실제 source/S1/current/Raw/archive/headACK/선행 witness·독립 end/fence/FD-VMA→같은 사용자 GPU/LWS 비영 정산/지원 실제 다중노드→동일 설치P2→고정P3/RC·최종 안정 source 전수다. 후보 공급·승격 전 같은 제품 소스 전수와 현재 환경·권한·영향 대조를 수행한다. 완료 OS/ALL 거절·선택 진단·이번 빌드의 relabel 반복으로 종료를 미루지 않는다. **첫 배포판 미완료**다.
+
+## v0.820 이력 — 기존 Close/S1에 선행 driver 증거 결속
 
 [계약](runtime-gpu-physical-fact-v0450.md) · [검증](../evidence/preclose-driver-witness-2026-10-21.json) · [현재 상태](status.md).
 

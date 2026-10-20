@@ -1,6 +1,16 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
-## v0.820 현재 — P1 선행 시각 증거 LOCAL 보정·실제 backend 수용 잔여
+## v0.821 현재 — 최신 offline 후보 준비 완료·실제 backend/수용 잔여
+
+[현재 status](../../design/status.md) · [준비물과 수용 경계](../../design/current-source-offline-candidate-v0821.md) · [검증](../../evidence/current-source-offline-candidate-2026-10-21.json).
+
+제품 `9e6d4f9`/schema062/source2065를 변경하지 않고 wheel7·양 아키텍처 native6·새 capsule2·LOCAL CPU 이미지821을 준비했다. payload858·capsule 각45+manifest/46regular·의존31·ELF/tar/stage/lock SHA를 대조했다. AMD fresh offline 및 CPU image의 각각 import39/CLI27·핵심5 installed import가 통과했다. ARM 실행·cluster/host 설치·node import/rollout·actual GPU/정산·DB35 접근0이다. **미승격 LOCAL 준비이지 P2 설치 수용 완료가 아니다.** 신규 pytest0이며 직전394통과·전체26878수집만 결과를 재실행으로 가산하지 않는다.
+
+**다음 필수 P1-O3/R2-A:** exact580 적격 inventory/physical backend와 원래 실제 source/S1/current/Raw/archive/headACK·선행 witness·독립 allocation/end/fence·전체 FD-VMA를 수용한다. 공식 Spark R580 지원 경계를 보존하고 caller-client 자식 조회0xd05를 전체 반환 권위로 승격하지 않는다. 이 후보 조회와 상위 driver 문서 확인은 실제 API/OS/ALL 재시험이 아니다. 모든 대안 불가능이나 새 전역 GSP/queue 선행 조건도 선언하지 않는다.
+
+이후 같은 사용자 GPU/LWS 비영 중앙 정산·지원 실제 다중노드→동일 설치P2의 완전 offline/TLS/분리DB/migrate→owner bootstrap→check/API·CLI·worker 사용자 여정→고정P3/RC·최종 안정 source 전수를 완결한다. 후보 공급·승격 전 같은 제품 소스 전수 회귀와 실제 환경/권한/영향 대조가 남아 있다. Unknown·Credit·quota·slot을 SQL/timeout/새 프로젝트/source로 우회하지 않는다. 선택 기능·완료 OS/같은 ALL 거절을 반복하지 않으며 **첫 배포판 미완료**다.
+
+## v0.820 이력 — P1 선행 시각 증거 LOCAL 보정·실제 backend 수용 잔여
 
 [현재 status](../../design/status.md) · [계약](../../design/runtime-gpu-physical-fact-v0450.md) · [검증](../../evidence/preclose-driver-witness-2026-10-21.json).
 

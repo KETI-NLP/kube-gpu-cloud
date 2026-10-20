@@ -1,0 +1,58 @@
+{
+  "development_version": "v0.821",
+  "schema": 62,
+  "product_source_commit": "9e6d4f96c99b75d89957a6cad1158ee316d87683",
+  "source_files": 2065,
+  "source_manifest_sha256": "f3e948b8a9c0053a4294beb51b15c8cfff348ed4f25c057c42eb56c0460cb42d",
+  "production_and_test_changes": 0,
+  "evidence_level": "LOCAL unreleased offline preparation; not actual P1/P2/P3 acceptance",
+  "builds": {
+    "product_wheels": 7,
+    "source_wheel_payload_files": 858,
+    "native_executables": 6,
+    "native_architectures": ["amd64", "arm64"],
+    "per_architecture": ["containerd", "containerd-shim-gpu-platform-v1", "gpu-platform-kubelet-frontend"],
+    "offline": true,
+    "ARM_execution": 0,
+    "current_source_payload_ELF_machine_size_SHA_pair_inputs_verified": true
+  },
+  "capsules": [
+    {"architecture": "amd64", "profile": "v6", "bytes": 143943680, "sha256": "abdb1773d362addc24476415acb4e714610f27677f709fe67b384a7c7049ffca", "files": 45, "regular_files_including_manifest": 46, "dependency_wheels": 31, "minimum_glibc": "2.34", "fresh_offline_install_smoke": true},
+    {"architecture": "arm64", "profile": "v6", "bytes": 138475520, "sha256": "ce24a6cabbc7d2859d3f085a9cfb38469398560137f3243130f4566d850894a2", "files": 45, "regular_files_including_manifest": 46, "dependency_wheels": 31, "minimum_glibc": "2.27", "fresh_offline_install_smoke": false}
+  ],
+  "AMD_fresh_offline_smoke": {"python": "3.12.3", "product_wheels": 7, "product_modules": 7, "runtime_imports": 39, "CLI_entry_points": 27, "dependency_wheels": 31, "development_dependency_bridge": false, "live_cluster_or_managed_database_contacted": false},
+  "local_CPU_image": {
+    "reference": "gpu-platform-pilot-runtime:local-v0821",
+    "config_id": "sha256:fdc30472f2791013108e78d551ad608e3f364ca99472393e7fd130bde24865dc",
+    "registry_manifest_digest": false,
+    "python": "3.12.14", "architecture": "amd64",
+    "product_wheels": 7, "payload_files": 858, "runtime_imports": 39, "CLI_entry_points": 27, "dependency_wheels": 31,
+    "critical_current_installed_modules_imported": 5,
+    "critical_features": ["preclose witness", "physical fact v2 plus retained v1", "original native guard"],
+    "network": "none", "read_only_rootfs": true, "host_mounts": 0, "uid": "10001:10001", "cap_drop": "ALL", "no_new_privileges": true, "pip_check_passed": true,
+    "tar_bytes": 314107904, "tar_sha256": "4e03b2dbaedc176b2ad4f71fa2479ef56f8cf1ba6c389cc8b94fd9e36eb1f70a",
+    "gzip_bytes": 131867019, "gzip_sha256": "3cfb3c13bfacf6713663d54a80c439876ca90491e328f1674e064444461304f5",
+    "existing_transfer_maximum_bytes": 134217728, "margin_bytes": 2350709,
+    "tar_manifest_config_and_gzip_contents_verified": true, "previous_image_refs_preserved": 32,
+    "transferred_or_imported_to_node": false, "product_rollout": false, "RC_promoted": false
+  },
+  "regression_accounting": {"new_pytest_collected": 0, "new_pytest_executed": 0, "new_pytest_passed": 0, "prior_same_source_related_passed": 394, "prior_whole_files": 882, "prior_whole_collected_only": 26878, "whole_suite_executions_for_this_source": 0, "prior_or_smoke_counts_not_added_as_new_pytest": true, "whole_regression_pending": true},
+  "support_check": {
+    "official_urls": ["https://docs.nvidia.com/dgx/dgx-os-7-user-guide/additional_software.html", "https://docs.nvidia.com/dgx/dgx-spark/release-notes.html"],
+    "finding": "OS guide explicitly requires R580 for Spark. Other-product newer-driver advice and release-note table are not current host validation.",
+    "additional_public_candidate": "CLIENT_GET_CHILD_HANDLE/0xd05: child-of-type under caller-client parent; not complete allocation inventory or physical completion barrier",
+    "pinned580_archive_sha256": "f30d4c20feda9f570a69084573a72423067e1e2d46c50ca58c391664872a9e01",
+    "candidate_driver_API_invocations": 0, "qualified_backend": false, "all_alternatives_impossible_claimed": false, "driver_or_OS_changes": 0
+  },
+  "preparation_failures": [
+    {"scope": "private image metadata preparation", "exception": "TypeError from wrong keyword before Docker build", "preserved": true, "product_changed": false},
+    {"scope": "independent private audit attempt1", "exception": "AssertionError requiring private stage0700 to equal tar manifest0755", "correction": "Audit checks tar mode and umask077 private stage separately", "preserved": true, "capsule_or_product_changed": false, "builders_restarted": false}
+  ],
+  "private_evidence": {"root": "/tmp/gp821-release.HIGvXP5C", "sealed_files": 211, "audit": "audit.py", "audit_sha256": "956219ec305ddd6966cfa2c585d0af0f6eb6a2a5390c3fcb779825fbe2f64ad6", "result": "audit-result.json", "result_sha256": "3d0a30ec857f0f3207be1125c690a4903e3483c823690784bdeff15cf9cde429", "final_document_checks_review_postcommit": "Separate post-seal records; never retroactively added to the 211-file seal"},
+  "preserved": {"prior_sealed_files": 73, "native_upstream_files": 1409, "read_only_build_tool_files": 161, "SQL_migrations": 62, "uv_lock": true, "original_documents": 11, "frozen_files": 45, "historical_signed_raw_gap": true},
+  "actual": {"cluster_read_or_write": 0, "host_installation": 0, "GPU_execution": 0, "new_hooks_or_privileges": 0, "business_source_Unknown_Credit_slot_settlement_writes": 0, "preserved_DB35_start_connect_migrate_signal": 0, "source_S1_physical_fence_LWS_settlement_accepted": false},
+  "cleanup": {"own_matching_builders_remaining": 0},
+  "next": "P1-O3/R2-A qualified exact580 backend and original actual source/S1/current/raw/archive/headACK/preclose witness plus independent allocation/end/fence/full FD-VMA, same-user GPU/LWS nonzero central settlement and supported multi-node, same-install P2, fixed P3/RC and final stable-source whole regression. Before candidate supply/promotion, reconcile current source whole regression and actual environment/authority/impact.",
+  "first_release_complete": false,
+  "release_candidate_promoted": false
+}

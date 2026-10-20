@@ -1,4 +1,18 @@
-# v0.820 현재 — 종료 전 driver witness·물리 fact v2로 소급 패턴 보정
+# v0.821 현재 — 최신 소스 offline 산출물 준비·미승격 LOCAL 검증
+
+[산출물·수용 경계](current-source-offline-candidate-v0821.md) · [검증](../evidence/current-source-offline-candidate-2026-10-21.json) · [필수 잔여](../handoff/sol-development/04-remaining-work.md).
+
+제품 소스는 `9e6d4f9` / schema062 / source2065 SHA `f3e948b8` 그대로다. 최신 preclose witness·physical v2·native guard 보정을 포함한 wheel7개와 AMD64/ARM64 containerd·shim·frontend 각3개를 offline 빌드하고, 새 v6 capsule2개를 만들었다. 각 capsule은 파일45+manifest/regular46·제품 payload858·잠금 의존31이며 실제 tar/stage/ELF/SHA·현재 lock export를 대조했다. ARM64는 실행0이고 `/var/lib` 설치 예정 경로를 실제 host에 만들지 않았다.
+
+AMD64 fresh offline 환경과 새 LOCAL CPU 이미지에서 각각 import39·CLI27·의존31을 실행했다. CPU 이미지는 무네트워크·RO rootfs·비특권·host mount0/pip check와 최신 핵심5모듈 installed import를 통과했다. `local-v0821` config ID는 `sha256:fdc30472f2791013108e78d551ad608e3f364ca99472393e7fd130bde24865dc`이며 registry digest가 아니다. gzip131867019바이트는 기존 전송 상한 이내이나 **전달·node import·rollout·RC 승격은0**이다. 기존 이미지32개·upstream1409·build tools161·옛 봉인73개·SQL62/uv.lock/원본11/동결45를 보존했다.
+
+이번 신규 pytest 수집/실행/통과는0이다. 같은 제품 소스의 직전394통과와 전체882파일26878수집만 기록을 재실행·전수 통과로 가산하지 않는다. private `/tmp/gp821-release.HIGvXP5C` 봉인211개/audit `956219ec`/result `3d0a30ec`에 실제 build/smoke·초기 이미지 준비 TypeError·감사의 private umask 비교 오류를 분리 보존했다. 제품/TEST 변경0·실제 cluster 접촉/host 설치/GPU 실행·업무 source/Unknown/Credit/slot/정산 쓰기0·보존35DB 시작/접속/migrate/신호0이다. 과거 마지막 image718 관측을 이번 현재 상태로 재표기하지 않는다.
+
+공식 OS 안내는 여전히 Spark에 R580을 명시한다. 일반적인 상위 driver 권고나 release-note 버전 표를 이 host의 현재 설치·지원 증거로 쓰지 않는다. 추가 공개 후보 `CLIENT_GET_CHILD_HANDLE/0xd05`는 caller client 아래의 자식 조회여서 전체 allocation/물리 완료 backend로 수용하지 않았다. API 호출·driver 교체·OS 작업·같은 ALL 거절 반복0이며 R580 대안 전부가 불가능하다는 주장도 아니다. [NVIDIA 공식 OS 안내](https://docs.nvidia.com/dgx/dgx-os-7-user-guide/additional_software.html).
+
+**다음 P1-O3/R2-A 개발·시험:** exact580 적격 inventory/physical backend·원래 실제 source/S1/current/내구 Raw/archive/headACK·선행 witness·독립 allocation/end/fence/전체 FD-VMA → 같은 사용자 GPU/LWS 비영 중앙 정산·지원 실제 다중노드 → 동일 설치P2 → 고정P3/RC다. 후보 공급·승격 전에는 같은 제품 source의 전수 회귀와 실제 환경·권한·영향 범위를 대조하고, 최종 안정 source 전수도 수용한다. 이번 packaging/CPU smoke는 실제 P1/P2/P3 수용이 아니며 완료 OS·선택 진단을 반복하지 않는다. **첫 팀 사용 배포판 미완료**다.
+
+# v0.820 이력 — 종료 전 driver witness·물리 fact v2로 소급 패턴 보정
 
 [물리 fact 계약](runtime-gpu-physical-fact-v0450.md) · [Close 계약](runtime-gpu-allocation-close-v0442.md) · [검증](../evidence/preclose-driver-witness-2026-10-21.json).
 

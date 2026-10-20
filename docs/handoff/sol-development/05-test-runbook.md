@@ -1,6 +1,18 @@
 # 05 — 개발·시험·빌드·증거 기록 실행 안내
 
-## v0.820 현재 — 선행 driver witness·최종394·원문 호환 검증
+## v0.821 현재 — 현재 소스의 offline 빌드·CPU smoke·독립 감사
+
+[산출물·수용 경계](../../design/current-source-offline-candidate-v0821.md) · [증거](../../evidence/current-source-offline-candidate-2026-10-21.json).
+
+private `/tmp/gp821-release.HIGvXP5C`의 `wheels.py`는 현재 source2065/wheel payload858·읽기 전용 build tools161을 고정해7wheel을 실제 빌드한다. `native.py`는 원래 upstream1409/현재 native 입력38·전체 frontend payload를 대조하고6ELF를 offline 빌드한다. `capsule.py amd64|arm64`는 새 v6 tar2개와 private stage만 생성해 각45파일+manifest·의존31·현재 uv.lock export를 검증한다. AMD minimum glibc2.34/ARM2.27, ARM 실행0이다. `/var/lib` 예정 경로 생성/daemon 시작·실제 설치0이다.
+
+AMD fresh offline 설치는 제품7wheel/모듈7/import39/CLI27·의존31, CPU 이미지 smoke는 payload858/import39/CLI27·의존31/pip check다. `image.py`의 최종 산출물은 `image-attempt2`에 있으며 localhost Docker/no-pull/network-none build·RO rootfs/cap-drop ALL/no-new-privileges/user10001/host mount0으로 실행했다. 최신 preclose/physical v2/native guard 핵심5모듈도 image의 site-packages에서 import했다. config ID와 registry digest는 구분하며 tar/gzip을 실제 bytes로 검증했다. 원격 cluster/managed DB/GPU·node import/rollout0이다.
+
+`audit.py`는 source·zip payload·6ELF/tar/stage SHA/mode·lock export·이미지 label/base layer/기존32ref·upstream1409/tools161/이전73봉인·SQL62/uv.lock/원본11/동결45·자기 builder 잔여0을 독립 대조했다. 최종 봉인211개/audit `956219ec`/result `3d0a30ec`다. 초기 image metadata 인자 TypeError(빌드 전)와 audit stage0755/0700 비교 오류는 각각 원래 script/설명으로 보존했다. private umask077과 tar mode를 구분하도록 감사만 보정했으며 제품/installer/capsule을 바꾸거나 빌드를 재시작하지 않았다.
+
+신규 pytest 수집/실행/통과0이다. 같은 제품 source의 v0.820 관련394통과/전체882파일26878수집만 기록은 이전 검증이며 이번 실행으로 합산하지 않는다. 재현은 **새 private root**에서 현재 pin/캐시·템플릿을 확인해 수행한다. 봉인 root·이미 존재하는 tag/stage/capsule을 덮거나 옛 BASE guard를 현재 HEAD에서 재실행하지 않는다. 후보 공급·승격 전 같은 제품 소스 전수와 실제 환경/권한/영향 대조, 이후 actual P1→same-install P2→고정P3/RC·최종 안정 source 전수가 남는다. DB35 시작/접속/migrate/신호0·첫 배포판 미완료다.
+
+## v0.820 이력 — 선행 driver witness·최종394·원문 호환 검증
 
 [계약](../../design/runtime-gpu-physical-fact-v0450.md) · [증거](../../evidence/preclose-driver-witness-2026-10-21.json).
 
