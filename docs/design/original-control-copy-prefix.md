@@ -1,3 +1,5 @@
+> v0.816 후속: [원래 MQI·CPU poll 연결](original-control-queue-receipt.md)이 새 명시 모드/실제 수집을 추가했다. 아래 v0.815의 원래 계약·Raw와 실패 기록은 그대로 유지한다.
+
 # 원래 호출에 결속한 공개 control-prefix 복사 — v0.815
 
 ## 목적과 경계

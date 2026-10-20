@@ -48,6 +48,8 @@ UNIX_FILE_MODE = "rm-native-task-unix-file-generations-1024"
 CLIENT_CONTEXT_MODE = "rm-native-task-client-context-1024"
 FIRMWARE_CONTROL_MODE = "rm-native-task-firmware-control-1024"
 CONTROL_COPY_MODE = "rm-native-task-control-copies-1024"
+CONTROL_QUEUE_MODE = "rm-native-task-control-queue-1024"
+BASE64_MODES = frozenset({CONTROL_COPY_MODE, CONTROL_QUEUE_MODE})
 LARGE_CHUNK_MODES = frozenset(
     {
         TASK_LINEAGE_LARGE_MODE,
@@ -59,6 +61,7 @@ LARGE_CHUNK_MODES = frozenset(
         CLIENT_CONTEXT_MODE,
         FIRMWARE_CONTROL_MODE,
         CONTROL_COPY_MODE,
+        CONTROL_QUEUE_MODE,
     }
 )
 CHUNK_MODES = frozenset(
@@ -87,6 +90,7 @@ CHUNK_MODES = frozenset(
         CLIENT_CONTEXT_MODE,
         FIRMWARE_CONTROL_MODE,
         CONTROL_COPY_MODE,
+        CONTROL_QUEUE_MODE,
     }
 )
 FALSE = "accounting_eligible release_verified execution_enabled physical_authority original_source_authenticated generation_established all_target_GPU_resources_proven"
@@ -98,6 +102,8 @@ def record_id(binding, kind, value):
 
 
 def frame_sizes(mode):
+    if mode == CONTROL_QUEUE_MODE:
+        return (*frame_sizes(CONTROL_COPY_MODE)[:26], 512 * 8, 16, 384 * 4, 64, 64, 128 * 24)
     if mode == CONTROL_COPY_MODE:
         return (*frame_sizes(CLIENT_CONTEXT_MODE), 128, 384 * 304, 384 * 16)
     if mode == FIRMWARE_CONTROL_MODE:
@@ -158,6 +164,24 @@ def frame_sizes(mode):
 
 
 def links(rows, prior=None, *, mode=None):
+    if mode == CONTROL_QUEUE_MODE:
+        require(type(rows) is list and len(rows) == 46 and all(type(r) is dict for r in rows))
+        require(prior is None or type(prior) is list and len(prior) == 46)
+        require(prior is None or all(type(r) is dict for r in prior))
+        links(rows[:43], None if prior is None else prior[:43], mode=CONTROL_COPY_MODE)
+        names = ["control-queue:" + k for k in ("recognition-entry", "queue-memset", "queue-free")]
+        require([r.get("kind") for r in rows[43:]] == names)
+        require(prior is None or [r.get("kind") for r in prior[43:]] == names)
+        for i in range(43, 46):
+            pair = [dict(rows[41], kind="return"), dict(rows[i], kind="entry")]
+            old = (
+                None
+                if prior is None
+                else [dict(prior[41], kind="return"), dict(prior[i], kind="entry")]
+            )
+            links(pair, old)
+        require(len({r["program_id"] for r in rows}) == len({r["link_id"] for r in rows}) == 46)
+        return
     if mode == CONTROL_COPY_MODE:
         require(type(rows) is list and len(rows) == 43)
         require(prior is None or type(prior) is list and len(prior) == 43)
@@ -416,8 +440,7 @@ def encode_frames(mode, frames):
     require(type(frames) is tuple and len(frames) == len(sizes))
     require(all(type(f) is bytes and len(f) == n for f, n in zip(frames, sizes, strict=True)))
     return [
-        base64.b64encode(f).decode("ascii") if mode == CONTROL_COPY_MODE else f.hex()
-        for f in frames
+        base64.b64encode(f).decode("ascii") if mode in BASE64_MODES else f.hex() for f in frames
     ]
 
 
@@ -427,7 +450,7 @@ def decode_frames(mode, frames):
     result = []
     for frame, size in zip(frames, sizes, strict=True):
         require(type(frame) is str)
-        if mode == CONTROL_COPY_MODE:
+        if mode in BASE64_MODES:
             require(len(frame) == 4 * ((size + 2) // 3))
             try:
                 raw = base64.b64decode(frame, validate=True)

@@ -1,6 +1,22 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
-## v0.815 현재 — 같은 승인 범위의 실제 공개 복사·미해결 관측 분리
+## v0.816 현재 — 반복 승인 없이 실행·출력 metadata 오판 보정·필수 경로 유지
+
+[구현 계약](original-control-queue-receipt.md) · [검증 기록](../evidence/original-control-queue-receipt-2026-10-20.json).
+
+원래 native/task·공개 copy120에 private MQI ordinal·직접 CPU expected-poll을 연결했다. 새 명시 mode를 기존 actor/S1 COMMIT 후 해석·archive/headACK·재전송·철회/CAS·불변 Gap에 통합했다. 전역 guard2hook은 기존7개 LR-only site를 재사용하며 queue birth·모든 reset 부재를 인증하지 않는다. 직접 sample의 첫 추가 head read 실패도 시도를 소비하게 보강했다. 기본 profile·Core19·회계·옛 Raw/Gap은 유지한다.
+
+고정 source2059에서 **관련113파일3880건 수집·실행·통과, 실패/오류/skip0**이다. 주 회귀112파일3875건의8개 literal shard/JUnit과 별도 필수 경계1파일5건을 대조했다. 신규 전용123건(program21/decode41/capture19/codec10/S1 18/delivery14)과 기존 copy의 초기 read-failure1건을 추가했다. 정적4+주 수집1/mypy9·기존 byte 호환268·offline build3/import2·최대 signed Raw520273/524288(여유4015) 통과다. **전체 수집/실행0**이며 준비/취소 결과와 과거 회귀를 합산하지 않는다.
+
+새 최종 실제 Spark: native404/task4·copy240·관측 MQI1·bound poll120·control 응답 metadata32다. call34의 TX9/RX10/receipt5와 RPC/control status0·반환 rmctrlFlags66056/accessRight0을 연결했다. 공개 rpc.c의 TX zero 초기화/RX 반환 cache metadata 사용을 대조해 잘못된 출력-field 동등 비교를 고쳤다. 입력 scalar·paramsSize·rmapiRpcFlags 비교는 유지하고 출력 metadata를 권한/조회/무효과로 해석하지 않는다. unbound448(TX151/RX151/poll146)과 다른 function receipt88은 미해결이다. 첫 후보 Raw와32건 거절, 준비/중단 로그를 보존했다.
+
+CUDA25(0:22/예상600:3)/16KiB·원래 pidfd 양성 Exited/waitpid exit0 뒤 seal·private Raw file+directory fsync ACK 후 해석·오류/miss0·자기 FD/cgroup/controls/siblings 원복을 확인했다. source92모듈 memory overlay이며 제품 source/S1·중앙 ACK·payload 전체/queue incarnation·firmware/GPU 반환·독립 fence·LWS 정산 수용이 아니다. 제품6/image718·설치770/46/22prefix·이전520/SQL62/uv.lock/원본11/동결45를 보존했다. DB35·host 설정/RBAC/권한·제품 rollout·업무 source/Unknown/Credit/slot/정산 쓰기·Unknown 재조회0이다.
+
+봉인445개/audit `36242e0a`/result `4a51774c`·source2059 SHA `80fa45a7`를 감사 종료 후 재대조한다. private `/tmp/gp816-queue.UcXwJYE9`에 literal nodeid/JUnit·준비/취소·원문·ABI·정리·최종 검토와 커밋 후 상태를 구분해 보존한다. 자기 시험 live0이다.
+
+**다음 P1-O3/R2-A 개발·시험:** exact580 inventory/physical backend의 원래 효과·unbound/payload 공백과 native 실행 전 실제 source/S1/current를 결속한다. 이번 CPU consumer 연결을 반복하지 않는다. 공용 queue birth는 선택 backend의 구체 공백에 필요할 때만 요구하며 모든 사용자 실행의 새 선행 조건으로 추가하지 않는다(기존 경계5건 재확인). 독립 allocation/end/fence·FD/VMA → 같은 사용자 LWS 비영 중앙 정산/지원 다중노드 → 동일 설치P2 → 고정P3/RC·안정 source 전수를 완결한다. 선택 진단 확대·완료 OS/같은 ALL/RPC 거절 반복으로 종료를 미루지 않는다. **첫 팀 사용 배포판 미완료**다.
+
+## v0.815 이력 — 같은 승인 범위의 실제 공개 복사·미해결 관측 분리
 
 [구현 계약](original-control-copy-prefix.md) · [검증 기록](../evidence/original-control-copy-prefix-2026-10-20.json).
 

@@ -13,7 +13,7 @@ def test_new_fixed_shape_lossless_codec_and_legacy_mode_bytes_unchanged():
     value = gsp.encode_frames(gsp.CONTROL_COPY_MODE, frames)
     assert gsp.decode_frames(gsp.CONTROL_COPY_MODE, value) == frames
     assert len(frames) == 27 and sum(map(len, frames)) == 379536
-    for mode in gsp.CHUNK_MODES - {gsp.CONTROL_COPY_MODE}:
+    for mode in gsp.CHUNK_MODES - gsp.BASE64_MODES:
         old = tuple(bytes(n) for n in gsp.frame_sizes(mode))
         assert gsp.encode_frames(mode, old) == [f.hex() for f in old]
         assert gsp.decode_frames(mode, [f.hex() for f in old]) == old

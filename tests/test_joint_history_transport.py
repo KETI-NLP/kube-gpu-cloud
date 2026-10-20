@@ -17,6 +17,18 @@ from test_observation_ingest import registration
 
 
 def coverage(mode=gsp.JOINT_MODE):
+    if mode == gsp.CONTROL_QUEUE_MODE:
+        return coverage(gsp.CONTROL_COPY_MODE) + [
+            dict(
+                kind="control-queue:" + kind,
+                link_id=1090 + i,
+                program_id=1190 + i,
+                program_tag="e" * 16,
+                kernel_probe_missed=0,
+                BPF_recursion_missed=0,
+            )
+            for i, kind in enumerate(("recognition-entry", "queue-memset", "queue-free"))
+        ]
     if mode == gsp.CONTROL_COPY_MODE:
         return coverage(gsp.CLIENT_CONTEXT_MODE) + [
             dict(

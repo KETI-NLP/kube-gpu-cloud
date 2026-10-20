@@ -33,6 +33,7 @@ def _available(current):
 class _ControlCopyTrace(_UVMTrace):
     KERNEL_MODULE = "nvidia"
     THREAD_VALUE_BYTES = program.PENDING_BYTES
+    UNBOUND_BYTES, UNBOUND_LIMIT = program.UNBOUND_BYTES, program.LIMIT
 
     def __init__(self, native, targets):
         check(type(native) is _ClientContextNative)
@@ -54,7 +55,7 @@ class _ControlCopyTrace(_UVMTrace):
             self._bpf(0, struct.pack("=5I", 2, 4, program.RECORD_BYTES, program.LIMIT, 0))
         )
         self.unbound_fd = self._keep(
-            self._bpf(0, struct.pack("=5I", 2, 4, program.UNBOUND_BYTES, program.LIMIT, 0))
+            self._bpf(0, struct.pack("=5I", 2, 4, self.UNBOUND_BYTES, self.UNBOUND_LIMIT, 0))
         )
         self.maps_pin = self._map_identities()
 
@@ -72,7 +73,7 @@ class _ControlCopyTrace(_UVMTrace):
                 (self.map_fd, (2, 4, 64, 1, 0)),
                 (self.threads_fd, (1, 8, program.PENDING_BYTES, 64, 0)),
                 (self.rows_fd, (2, 4, program.RECORD_BYTES, program.LIMIT, 0)),
-                (self.unbound_fd, (2, 4, program.UNBOUND_BYTES, program.LIMIT, 0)),
+                (self.unbound_fd, (2, 4, self.UNBOUND_BYTES, self.UNBOUND_LIMIT, 0)),
             )
         )
 
@@ -118,6 +119,7 @@ class _ControlCopyCapture(_ClientContextCapture):
     MODE = MODE
 
     def __init__(self, current, scope):
+        self.copy_read_attempted = False
         self.copy_trace: _ControlCopyTrace | None = None
         self.copy_pin: _ControlCopyTrace | None = None
         self.targets = None
@@ -129,10 +131,26 @@ class _ControlCopyCapture(_ClientContextCapture):
         self.targets = _targets(self._current)
         _available(self._current)
 
+    def _copy_type(self):
+        if type(self) is _ControlCopyCapture and self.MODE == MODE:
+            return _ControlCopyTrace
+        from gpu_platform_agent.rm_control_queue_capture import MODE as QUEUE_MODE
+        from gpu_platform_agent.rm_control_queue_capture import (
+            _ControlQueueCapture,
+            _ControlQueueTrace,
+        )
+
+        check(type(self) is _ControlQueueCapture and self.MODE == QUEUE_MODE)
+        return _ControlQueueTrace
+
+    def _new_copy_trace(self):
+        return _ControlCopyTrace(self.native, self.targets)
+
     def __enter__(self):
         try:
             super().__enter__()
-            trace = _ControlCopyTrace(self.native, self.targets)
+            trace = self._new_copy_trace()
+            check(type(trace) is self._copy_type())
             self.stack.callback(trace.close)
             trace.__enter__()
             self.copy_trace = self.copy_pin = trace
@@ -147,7 +165,7 @@ class _ControlCopyCapture(_ClientContextCapture):
         check(self.copy_trace is self.copy_pin)
         if self.copy_trace is not None:
             check(
-                type(self.copy_trace) is _ControlCopyTrace
+                type(self.copy_trace) is self._copy_type()
                 and self.copy_trace.native is self.native
                 and self.copy_trace.targets is self.targets
             )
@@ -158,13 +176,16 @@ class _ControlCopyCapture(_ClientContextCapture):
         return rows
 
     def arm(self):
-        check(type(self.copy_trace) is _ControlCopyTrace and self.copy_trace is self.copy_pin)
+        check(not self.copy_read_attempted)
+        check(type(self.copy_trace) is self._copy_type() and self.copy_trace is self.copy_pin)
         assert self.copy_trace is not None
         self.copy_trace._fresh()
         super().arm()
 
     def sample(self):
-        check(type(self.copy_trace) is _ControlCopyTrace and self.copy_trace is self.copy_pin)
+        check(not self.copy_read_attempted and not self.closed)
+        self.copy_read_attempted = True
+        check(type(self.copy_trace) is self._copy_type() and self.copy_trace is self.copy_pin)
         assert self.copy_trace is not None
         trace = self.copy_trace
         trace._fresh()
@@ -176,7 +197,7 @@ class _ControlCopyCapture(_ClientContextCapture):
             trace.read(trace.rows_fd, i, program.RECORD_BYTES) for i in range(program.LIMIT)
         )
         unbound = b"".join(
-            trace.read(trace.unbound_fd, i, program.UNBOUND_BYTES) for i in range(program.LIMIT)
+            trace.read(trace.unbound_fd, i, trace.UNBOUND_BYTES) for i in range(trace.UNBOUND_LIMIT)
         )
         after = trace.read(trace.map_fd, 0, 64)
         status = dict(original["status"])

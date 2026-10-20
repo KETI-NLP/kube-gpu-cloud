@@ -48,9 +48,14 @@ class _Copy(_BoundImportProgram):
         self.emit(0x63, dst=10, src=1, off=-392)
 
 
-def instructions(scope, native, tasks, state, rows, pending, unbound, targets, kind):
+def instructions(
+    scope, native, tasks, state, rows, pending, unbound, targets, kind, *, queues=None
+):
     check(kind in {"entry", "return"})
     fds = (*native, *tasks, state, rows, pending, unbound)
+    if queues is not None:
+        check(type(queues) is tuple and len(queues) == 3)
+        fds = (*fds, *queues)
     check(all(type(f) is int and 0 <= f < 2**31 for f in fds) and len(set(fds)) == len(fds))
     check(type(targets) is tuple and len(targets) == 2 and len(set(targets)) == 2)
     check(all(type(v) is int and 2**32 <= v < 2**64 - 1000 and v % 4 == 0 for v in targets))
@@ -102,6 +107,13 @@ def instructions(scope, native, tasks, state, rows, pending, unbound, targets, k
     current_task(p, tasks, incarnations=True, missing="error")
     e(0x61, dst=1, src=10, off=-224)
     e(0x7B, dst=10, src=1, off=-360)
+    if kind == "entry" and queues is not None:
+        from gpu_platform_agent.rm_control_queue_program import select_queue
+
+        e(0x79, dst=1, src=10, off=-416)
+        b(0x55, "queue-nested", dst=1, imm=0)
+        select_queue(p, queues, create=True)
+        p.label("queue-nested")
     if kind == "entry":
         lookup(native[2], -352)
         b(0x55, "bound-copy", dst=0, imm=0)
@@ -113,20 +125,25 @@ def instructions(scope, native, tasks, state, rows, pending, unbound, targets, k
         e(0xBF, dst=7, src=0)
         e(0xB7, dst=1, imm=1)
         e(0xDB, dst=7, src=1, off=56, imm=1)
-        b(0x35, "error", dst=1, imm=LIMIT)
+        b(0x35, "error", dst=1, imm=LIMIT if queues is None else 512)
         e(0x63, dst=10, src=1, off=-4)
         lookup(unbound)
         b(0x15, "error", dst=0, imm=0)
         e(0xBF, dst=9, src=0)
-        for at in (0, 8):
+        for at in (0, 8) if queues is None else (0,):
             e(0x79, dst=1, src=9, off=at)
             b(0x55, "error", dst=1, imm=0)
         p.guard("error")
-        e(0x79, dst=1, src=10, off=-352)
-        e(0x7B, dst=9, src=1)
-        for at, stack in ((8, -360), (12, -392)):
-            e(0x61, dst=1, src=10, off=stack)
-            e(0x63, dst=9, src=1, off=at)
+        if queues is None:
+            e(0x79, dst=1, src=10, off=-352)
+            e(0x7B, dst=9, src=1)
+            for at, stack in ((8, -360), (12, -392)):
+                e(0x61, dst=1, src=10, off=stack)
+                e(0x63, dst=9, src=1, off=at)
+        else:
+            from gpu_platform_agent.rm_control_queue_program import unbound_value
+
+            unbound_value(p)
         b(0x05, "exit")  # retained entry ONLY, never a late/native/return adoption
         p.label("bound-copy")
     p.invocation(entry=True, memory_class=None)
@@ -173,6 +190,10 @@ def instructions(scope, native, tasks, state, rows, pending, unbound, targets, k
         for at in (0, 56):
             e(0x79, dst=1, src=9, off=at)
             b(0x55, "error", dst=1, imm=0)
+        if queues is not None:
+            from gpu_platform_agent.rm_control_queue_program import stamp_copy
+
+            stamp_copy(p, queues[2], entry=True)
         for at in range(-128, -8, 8):
             e(0x7A, dst=10, off=at, imm=0)
         e(0x7A, dst=10, off=-384, imm=0)
@@ -281,6 +302,11 @@ def instructions(scope, native, tasks, state, rows, pending, unbound, targets, k
             b(0x5D, "error", dst=1, src=2)
         e(0x79, dst=1, src=9, off=56)
         b(0x55, "error", dst=1, imm=1)
+        if queues is not None:
+            from gpu_platform_agent.rm_control_queue_program import select_queue, stamp_copy
+
+            select_queue(p, queues, create=False)
+            stamp_copy(p, queues[2], entry=False)
         for at in range(-128, -8, 8):
             e(0x7A, dst=10, off=at, imm=0)
         e(0x79, dst=1, src=10, off=-384)
@@ -337,13 +363,29 @@ def instructions(scope, native, tasks, state, rows, pending, unbound, targets, k
         e(0x61, dst=1, src=10, off=-392)
         e(0x57, dst=1, imm=MISMATCH | BIND_LOST)
         b(0x55, "error", dst=1, imm=0)
+    return finish(p, state, kind)
+
+
+def finish(p, state, kind):
+    e, b = p.emit, p.branch
+
+    def lookup(fd):
+        p.map(fd)
+        p.address(2, -4)
+        e(0x85, imm=1)
+
     b(0x05, "exit")
     # Preserve the FIRST rejected instruction and a rejection count without
     # exporting task/kernel pointers or forgiving the original sticky Gap.
     # The site is meaningful only with this exact program/source hash.
     for label, site in p.copy_errors:
         p.label(label)
-        e(0x7A, dst=10, off=-432, imm=site | (0x10000 if kind == "return" else 0))
+        e(
+            0x7A,
+            dst=10,
+            off=-432,
+            imm=site | {"entry": 0, "return": 0x10000, "receipt": 0x20000}[kind],
+        )
         _BoundImportProgram.branch(p, 0x05, "error")
     p.label("error")
     e(0x62, dst=10, off=-4, imm=0)

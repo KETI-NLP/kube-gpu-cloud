@@ -46,6 +46,30 @@ def test_derived_types_cannot_claim_the_closed_original_capture(monkeypatch):
         empty_capture(monkeypatch, Derived)._owned()
 
 
+def test_failed_first_copy_header_read_cannot_retry_or_rearm_before_parent_sample(monkeypatch):
+    value = empty_capture(monkeypatch)
+    trace = object.__new__(capture._ControlCopyTrace)
+    value.copy_trace = value.copy_pin = trace
+    trace.map_fd = 61
+    seen = []
+    monkeypatch.setattr(capture._ControlCopyTrace, "_fresh", lambda _: seen.append("fresh"))
+
+    def failed(*_):
+        seen.append("read")
+        raise ValueError("TEST-first-header-read")
+
+    trace.read = failed
+    with pytest.raises(ValueError):
+        value.sample()
+    assert value.copy_read_attempted and not value.task_read_attempted
+    before = list(seen)
+    with pytest.raises(ValueError):
+        value.sample()
+    with pytest.raises(ValueError):
+        value.arm()
+    assert seen == before
+
+
 @pytest.mark.parametrize(
     "listing",
     ["", "os_mem_copy [other]\n", "os_mem_copy\n", "os_mem_copy [nvidia]\n" * 2, "x" * 4096],

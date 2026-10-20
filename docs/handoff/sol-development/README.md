@@ -1,6 +1,10 @@
 # GPT-5.6-Sol High 개발 인계서
 
-## v0.815 현재 — 실제 공개 control 복사·최신 티켓 우선
+## v0.816 현재 — 원래 큐/CPU consumer 실제 연결·필수 경로 우선
+
+[최신 status](../../design/status.md)·[필수 잔여](04-remaining-work.md)·[새 계약](../../design/original-control-queue-receipt.md)·[검증 기록](../../evidence/original-control-queue-receipt-2026-10-20.json)을 우선한다. 같은 승인 Spark에서404 native/240copy/120bound poll/32control 응답 metadata를 확인했다. 관련113파일3880수집·실행·통과와 전체 수집/실행0, 준비/취소/실제 private 증거를 구분한다. 공용 queue birth를 모든 사용자 실행에 새 필수로 추가하지 않고, payload/GPU/fence·제품 source/S1/중앙 ACK·LWS 정산 완료로 해석하지 않는다. **다음 P1-O3/R2-A 개발·시험:** exact580 inventory/physical backend의 원래 효과·unbound/payload 공백과 native 실행 전 실제 source/S1/current를 결속한다. 이번 CPU consumer 연결을 반복하지 않는다. 공용 queue birth는 선택 backend의 구체 공백에 필요할 때만 요구하며 모든 사용자 실행의 새 선행 조건으로 추가하지 않는다(기존 경계5건 재확인). 독립 allocation/end/fence·FD/VMA → 같은 사용자 LWS 비영 중앙 정산/지원 다중노드 → 동일 설치P2 → 고정P3/RC·안정 source 전수를 완결한다. 선택 진단 확대·완료 OS/같은 ALL/RPC 거절 반복으로 종료를 미루지 않는다. **첫 팀 사용 배포판 미완료**다.
+
+## v0.815 이력 — 실제 공개 control 복사·최신 티켓 우선
 
 [최신 status](../../design/status.md)·[필수 잔여](04-remaining-work.md)·[공개 복사 계약](../../design/original-control-copy-prefix.md)·[검증 기록](../../evidence/original-control-copy-prefix-2026-10-20.json)을 우선한다. 실제 Spark의 원래 native404/task4에 bound copy240을 연결하고 unbound entry302를 별도 미해결로 보존했다. call34 TX/RX 공개120byte header/scalar 일치는 payload 전체·firmware 완료·GPU 반환/fence 또는 제품 source/S1/중앙 ACK·LWS 정산이 아니다. 제품6/image718·설치770/46/22prefix·DB35/Unknown은 유지한다. 관련 회귀 실행/봉인은 최신 status를 따른다. 다음 P1-O3/R2-A queue/reply/payload·unbound 효과 → 같은 공식 설치 실제 source/S1/Raw/headACK·독립 allocation/end/fence·사용자 LWS 비영 중앙 정산/지원 다중노드 → 동일 설치P2 → 고정P3/RC·전수다. **첫 배포판 미완료**, 완료 OS/설치/RPC 거절 반복·선택 기능 추가0이다.
 

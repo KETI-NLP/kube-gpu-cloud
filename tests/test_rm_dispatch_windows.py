@@ -177,13 +177,17 @@ class VM(Memory):
                 else:
                     assert imm == 0
                     self.put(addr, previous + regs[src], width)
-            elif op in (0x05, 0x15, 0x1D, 0x55, 0x5D, 0x35, 0x3D):
+            elif op in (0x05, 0x15, 0x1D, 0x55, 0x5D, 0x25, 0x35, 0x3D, 0xAD):
                 jump = (
                     op == 0x05
                     or op == 0x15
                     and regs[dst] == (imm & mask)
                     or op == 0x1D
                     and regs[dst] == regs[src]
+                    or op == 0x25
+                    and regs[dst] > (imm & mask)
+                    or op == 0xAD
+                    and regs[dst] < regs[src]
                     or op == 0x55
                     and regs[dst] != (imm & mask)
                     or op == 0x3D
