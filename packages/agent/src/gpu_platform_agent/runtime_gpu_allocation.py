@@ -437,6 +437,9 @@ class OriginalGPUAllocationIssuer:
                         # Keep original Open/time/claim/actor. A later completed
                         # sample must PRECEDE a fresh immutable Close timestamp.
                         return publisher._status() | {"driver_observation_pending": True}
+                driver, witness = self._preclose_driver_witness(opened)
+                if witness is not None:
+                    proof = inspect(self.node)  # Whole-host end after driver session cleanup.
                 current = lease.current()
                 now = aware(self.node.handler.clock())
                 check(now >= before)
@@ -444,6 +447,7 @@ class OriginalGPUAllocationIssuer:
                 self._binding()
                 self._claimed()
                 check(self._observation_capture() is capture)
+                check(self.creation_lease.owner.gpu_driver_inventory is driver)
                 previous = rows[-1]["snapshot"]
                 check(previous["allocation"] == opened["snapshot"]["allocation"])
                 check(now >= datetime.fromisoformat(previous["observed_at"]))
@@ -461,6 +465,8 @@ class OriginalGPUAllocationIssuer:
                     "registered": self.reader.box.registered,
                     "snapshot": value,
                 }
+                if witness is not None:
+                    payload["driver_witness"] = witness
                 self.authority.journal.append(
                     "GPUAllocationClose",
                     contract.close_record_id(self.authority.journal.binding, payload),
@@ -469,6 +475,32 @@ class OriginalGPUAllocationIssuer:
                 return publisher._recover()
         except Exception:
             raise GPUAllocationError() from None
+
+    def _preclose_driver_witness(self, opened):
+        from gpu_platform_evidence import runtime_gpu_driver as driver_contract
+
+        from gpu_platform_agent.runtime_gpu_driver import OriginalGPUDriverInventory
+
+        owner = self.creation_lease.owner
+        driver = owner.gpu_driver_inventory
+        if driver is None:
+            return None, None  # Logical end only; cannot enable a fresh physical fact.
+        check(type(driver) is OriginalGPUDriverInventory and driver.owner is owner)
+        if driver.is_rm:
+            return driver, None  # Explicit diagnostic profile, not an ALL fallback.
+        check(driver.mapping == self.node.handler.native.gpu_spec.mapping)
+        for name in ("current", "quiescent", "inventory", "_local", "_call", "_processes"):
+            check(getattr(driver, name).__func__ is getattr(OriginalGPUDriverInventory, name))
+        driver.current()
+        witness = dict(
+            profile=driver_contract.PRECLOSE,
+            inventory=driver.quiescent(),
+            infrastructure=driver.infrastructure.declaration(),
+        )
+        driver_contract.preclose_witness(witness, self.authority.journal.binding, opened)
+        driver.current()
+        check(owner.gpu_driver_inventory is driver)
+        return driver, witness
 
     def _device_live(self):
         # No DeviceInstaller.inspect/current recursion: this reader owns the

@@ -1,4 +1,18 @@
-# v0.819 현재 — 정상 정산 후 claim 회수의 native guard 연결 보정
+# v0.820 현재 — 종료 전 driver witness·물리 fact v2로 소급 패턴 보정
+
+[물리 fact 계약](runtime-gpu-physical-fact-v0450.md) · [Close 계약](runtime-gpu-allocation-close-v0442.md) · [검증](../evidence/preclose-driver-witness-2026-10-21.json).
+
+원래 driver의 적격 ALL 관측을 종료 시각 전에 읽고 같은 signed Close의 `driver_witness`에 원자적으로 보존한다. 새 physical v2 fact와 fresh claim CAS는 그 witness와 같은 원래 provider의 현재 end/driver/FD-VMA/current 검사를 함께 요구한다. 늦은 관측으로 옛 logical Close를 물리 반환 시각으로 소급하던 LOCAL 패턴은 이제 거절한다. driver 부재/명시 RM 진단의 logical end와 역사적 v1 raw는 보존하되 새 반환 권위로 승격하지 않는다. 기존 중앙 회계·현재 권한·CAS·불변 이력·원문 복구를 재사용하며 새 hook/host 조건·GSP 필수화는 없다.
+
+최종 source2065 manifest SHA `f3e948b8`에서 **관련14파일394건 수집·실행·통과(신규25), 실패/오류/skip0**다. new25/physical125/claim45/raw95/target104의 원래5driver exit0·literal collection/3phase/JUnit·동일 소스를 대조했다. 늦은 관측 거절·legacy replay·원래 witness 보존/유실·32경쟁·slot 교체·기존 Close/retired-end·원문 회수·claim·선택 capture를 확인했다. 정적5검사/mypy5 통과, **전체882파일26878건은 수집만·전수 실행0**이다. 예비 smoke2·이전 소스 통과를 합산하지 않는다.
+
+생산5/TEST3파일(신규2)이며 이전2063 중 다른2057파일은 같다. 이번 실제 cluster/host/GPU/rollout·업무 source/Unknown/Credit/slot/정산 쓰기0·보존35DB 시작/접속/migrate/신호0이다. 새 /tmp fixture만 사용했고 자기 시험/PG pidfile 잔여0이다. 실제 physical/fence·제품 source/S1·LWS 비영 정산 수용은 아니다. private `/tmp/gp820-preclose.bGt5aTzE` 봉인73개/audit `d188294c`/result `a6a1ac74`, 이전 봉인86개·SQL62/uv.lock/원본11/동결45를 대조했다. 문서 검증·검토·커밋 후 확인은 봉인 뒤 별도 기록한다.
+
+**다음 P1-O3/R2-A 개발·시험:** exact580 적격 inventory/physical backend와 원래 실제 source/S1/current/내구 Raw/archive/headACK·선행 witness·독립 allocation/end/fence/전체 FD-VMA를 실제 수용한다. 이어 같은 사용자 GPU/LWS 비영 중앙 정산·지원 실제 다중노드 → 동일 설치P2 → 고정P3/RC·최종 안정 source 전수다. 이번 LOCAL 시각/guard 보정·완료 OS/같은 ALL 거절·선택 진단을 반복하지 않는다. **첫 팀 사용 배포판 미완료**다.
+
+봉인 뒤 별도 확인에서 v819의 원래 TEST S1 24개 서명 record를 **SQLite read-only/immutable**로 재생했다. witness 없는 Close·v1 physical fact·완료 claim 이력이 현재 codec에서 검증되고 원래 DB bytes SHA는 불변이었다. 빈 보조 journal을 먼저 선택한 준비 오류도 보존했으며 pytest394에 가산하지 않는다. 이 구형 TEST 이력은 실제 반환/정산 권위가 아니다.
+
+# v0.819 이력 — 정상 정산 후 claim 회수의 native guard 연결 보정
 
 [계약·다음 공백](runtime-gpu-claim-release-v0454.md) · [검증 기록](../evidence/claim-release-native-guard-2026-10-21.json).
 

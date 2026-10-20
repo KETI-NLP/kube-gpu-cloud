@@ -1,6 +1,14 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
-## v0.819 현재 — 원래 guard를 제거하지 않고 정상 claim 회수 연결 보정
+## v0.820 현재 — 기존 Close/S1에 선행 driver 증거 결속
+
+[계약](runtime-gpu-physical-fact-v0450.md) · [검증](../evidence/preclose-driver-witness-2026-10-21.json) · [현재 상태](status.md).
+
+Close 전에 원래 ALL 관측을 읽고 같은 Close에 witness/종료 시각을 원자 기록한다. 새 physical v2·fresh claim CAS는 그 witness와 현재 독립 증거를 요구하며, late inventory/옛 Close를 소급 반환으로 쓰지 않는다. logical end/legacy raw 회수와 fresh 반환 권한을 분리한다. 이미 committed된 원문을 새로 관측하거나 고치지 않으며 기존 중앙 회계/권한/CAS/감사를 유지한다. 새 host observer·hook·전역 GSP/queue 조건·회계기는 없다.
+
+고정 source2065·생산5/TEST3파일, 관련14파일394수집·실행·통과(신규25)/실패·오류·skip0·정적5/mypy5 통과다. 전체882파일26878는 수집만이다. actual cluster/GPU/정산 수용0이며 이전/예비 결과와 합산하지 않는다. 다음은 exact580 적격 backend·원래 실제 source/S1/선행 witness/독립 end·fence·FD-VMA→사용자 GPU/LWS 비영 정산/지원 다중노드→동일 P2→고정 P3/RC·최종 안정 source 전수다. **첫 배포판 미완료**다.
+
+## v0.819 이력 — 원래 guard를 제거하지 않고 정상 claim 회수 연결 보정
 
 [계약](runtime-gpu-claim-release-v0454.md) · [검증](../evidence/claim-release-native-guard-2026-10-21.json) · [최신 status](status.md).
 

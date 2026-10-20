@@ -39,7 +39,6 @@ image_native = fixtures.image_native
 inputs = fixtures.inputs
 prepared = fixtures.prepared
 setup = fixtures.setup
-ended = fixtures.ended
 certificates = fixtures.certificates
 deadline_installed = fixtures.deadline_installed
 fence_installed = fixtures.installed
@@ -61,12 +60,11 @@ def target(tmp_path, request):
     return value
 
 
-@pytest.fixture
-def installed(fence_installed, tmp_path, monkeypatch):
-    setup, fence_source, fence, samples, _, controls, *_ = fence_installed
-    owner = fence.creation_lease.owner
+def TEST_driver(setup, monkeypatch):
+    owner = setup[2].creation_lease.owner
     driver = object.__new__(OriginalGPUDriverInventory)
     driver.owner, driver.closed = owner, False
+    driver.is_rm = False
     mapping = setup[1].handler.native.gpu_spec.mapping
     driver.mapping = mapping
     infrastructure = infrastructure_declaration()
@@ -75,16 +73,16 @@ def installed(fence_installed, tmp_path, monkeypatch):
         p["process"]["boot_id"] = owner.scope.boot_id
     driver.infrastructure = SimpleNamespace(declaration=lambda: deepcopy(infrastructure))
     owner.gpu_driver_inventory = driver
-    driver_samples = []
+    driver.TEST_samples, driver.TEST_controls = [], {}
 
     def TEST_current(self):
         assert self is driver
-        if self.closed or controls.get("driver_fault"):
+        if self.closed or self.TEST_controls.get("driver_fault"):
             raise OSError("TEST original driver unavailable")
 
     def TEST_inventory(self):
         TEST_current(self)
-        driver_samples.append("TEST ALL driver query")
+        self.TEST_samples.append("TEST ALL driver query")
         value = dict(
             profile=driver_contract.INVENTORY,
             declaration=dict(
@@ -100,9 +98,9 @@ def installed(fence_installed, tmp_path, monkeypatch):
             mode=3,
             devices=[dict(uuid=g, major=195, minor=n, processes=[]) for g, n in mapping.gpus],
         )
-        if controls.get("driver_changing"):
+        if self.TEST_controls.get("driver_changing"):
             value["mapping_sha256"] = digest(
-                ("TEST changed retained inventory", len(driver_samples))
+                ("TEST changed retained inventory", len(self.TEST_samples))
             )
         return value
 
@@ -116,6 +114,28 @@ def installed(fence_installed, tmp_path, monkeypatch):
     monkeypatch.setattr(OriginalGPUDriverInventory, "current", TEST_current)
     monkeypatch.setattr(OriginalGPUDriverInventory, "inventory", TEST_inventory)
     monkeypatch.setattr(OriginalGPUDriverInventory, "quiescent", TEST_quiescent)
+    return driver
+
+
+@pytest.fixture
+def ended(setup, monkeypatch):
+    value = fixtures.ended.__wrapped__(setup, monkeypatch)
+    # Same original TEST provider exists BEFORE Close, not retroactive proof.
+    TEST_driver(setup, monkeypatch)
+    return value
+
+
+@pytest.fixture
+def installed(fence_installed, tmp_path, monkeypatch):
+    setup, fence_source, fence, samples, _, controls, *_ = fence_installed
+    owner = fence.creation_lease.owner
+    driver = owner.gpu_driver_inventory
+    if driver is None:
+        # Explicit legacy/late-provider negative fixture; cannot issue v2 facts.
+        driver = TEST_driver(setup, monkeypatch)
+    driver.TEST_preclose_samples = driver.TEST_samples
+    driver_samples = driver.TEST_samples = []
+    driver.TEST_controls = controls
     key, pub = generate()
     registered = deepcopy(fence_source.box.registered)
     registered["registration"].update(

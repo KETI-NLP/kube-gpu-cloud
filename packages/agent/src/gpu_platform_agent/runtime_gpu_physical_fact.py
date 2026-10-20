@@ -6,6 +6,7 @@ driver/readback/unknown process/partial inventory denies fresh publication.
 
 from gpu_platform_evidence import canonical
 from gpu_platform_evidence import runtime_gpu_allocation as allocation
+from gpu_platform_evidence import runtime_gpu_driver as driver_contract
 
 from gpu_platform_agent.runtime_gpu_current import InstalledGPUCurrent
 from gpu_platform_agent.runtime_gpu_deadline_kernel import GPUDeadlineKernelCustody
@@ -116,6 +117,12 @@ class OriginalGPUPhysicalReleaseFactIssuer(_OriginalGPUReleaseFactIssuer):
             and original.boot_id == self.target.boot_id
         )
         state = self.authority.journal.state()
+        # A later current inventory cannot date physical return at an older
+        # logical Close. Require the same original witness retained IN Close.
+        witness = state["gpu_allocation_close"].get("driver_witness")
+        driver_contract.preclose_witness(
+            witness, self.authority.journal.binding, state["gpu_allocation_open"]
+        )
         held = self.authority.gpu_deadline_kernel_custody
         check(type(held) is GPUDeadlineKernelCustody and held.reader is reader)
         check(held.original.record() == state["deadline_kernel"])
@@ -132,6 +139,9 @@ class OriginalGPUPhysicalReleaseFactIssuer(_OriginalGPUReleaseFactIssuer):
         check(inspect.__func__ is getattr(OriginalGPUKernelCustody, name))
         first = inspect(self.node)
         inventory = driver.quiescent()
+        driver_contract.same_preclose_driver(
+            witness, inventory, driver.infrastructure.declaration()
+        )
         second = inspect(self.node)  # Root/claim/end after slow driver I/O.
 
         def stable(p):

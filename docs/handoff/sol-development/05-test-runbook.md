@@ -1,6 +1,20 @@
 # 05 — 개발·시험·빌드·증거 기록 실행 안내
 
-## v0.819 현재 — claim 회수 guard·최종235·미해결 시각 재현 분리
+## v0.820 현재 — 선행 driver witness·최종394·원문 호환 검증
+
+[계약](../../design/runtime-gpu-physical-fact-v0450.md) · [증거](../../evidence/preclose-driver-witness-2026-10-21.json).
+
+최종 source2065 SHA `f3e948b8`의 관련14파일 **394수집·실행·통과(신규25)/실패·오류·skip0**다. new25/physical125/claim45/raw95/target104의 같은 interpreter literal collection·setup/call/teardown·JUnit·5driver exit0와 전후 소스를 대조했다. lint/format/mypy5/설계/diff5검사가 통과했다. 전체882파일26878는 수집만·전수 실행0이다. 예비 smoke2 및 이전 source 결과는 합산하지 않으며 경고는 원문/JUnit에 보존한다.
+
+신규 시험은 TEST ELF/닫힌 metadata 계약16건과 real local S1/잠금/원문을 쓰는 TEST GPU/native 경계9건이다. 늦은 inventory 거절·부적격/교체·Open/claim 보존·새 종료 시각·32경쟁·Close commit 전후 응답 유실·legacy v1 읽기를 검사한다. 기존 물리/end/retired·claim 회수·원문 재시작/ACK·선택 capture/필수 경계도 확인했다. 이 LOCAL 양성을 실제 GPU/independent source/정산 권위로 취급하지 않는다.
+
+재현은 새 private 폴더·새 /tmp PostgreSQL에서 한다. `/tmp/gp820-preclose.bGt5aTzE/run_final.py`의 new/physical, `run_additional.py`의 claim/raw/target/collect, `static.py`가 실행 기록이다. `audit.py`는 source2065·원래 literal ID/3phase/JUnit·394/전체 수집·보존 SQL62/uv.lock/원본11/동결45/옛 봉인86개·시험 종료와 새 PG pidfile 잔여0을 감사한다. 봉인73개/audit `d188294c`/result `a6a1ac74`를 유지한다. 기존 root를 덮거나 옛 BASE/source guard를 현재 HEAD에 그대로 실행하지 않는다. 필요한 offline Go cache를 명시하고 fetch·lock·보안 완화0이다.
+
+이번 actual cluster/host/GPU/rollout·업무 source/Unknown/Credit/slot/정산 쓰기0·보존35DB 시작/접속/migrate/신호0이다. 다음은 exact580 적격 backend·원래 실제 source/S1/선행 witness/독립 allocation/end/fence·FD-VMA→사용자 GPU/LWS 비영 중앙 정산/지원 다중노드→동일 P2→고정 P3/RC·최종 안정 source 전수다.
+
+봉인 뒤 `postseal_legacy_replay.py`는 v819의 원래 TEST `planned-journal`을 SQLite read-only/immutable로 읽어24개 서명 record를 검증했다. witness 없는 Close/v1 fact/완료 claim 이력과 DB bytes SHA 불변을 확인했다. 처음 빈 보조 journal을 선택한 준비 KeyError는 `postseal-legacy-preparation.json`에 보존했다. pytest 추가0이며 actual 권위로 승격하지 않는다.
+
+## v0.819 이력 — claim 회수 guard·최종235·미해결 시각 재현 분리
 
 [계약](../../design/runtime-gpu-claim-release-v0454.md) · [검증](../../evidence/claim-release-native-guard-2026-10-21.json).
 

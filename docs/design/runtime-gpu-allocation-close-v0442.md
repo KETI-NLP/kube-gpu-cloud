@@ -1,4 +1,10 @@
-# v0.442 — 원래 GPU allocator의 정상 종료 원문
+# v0.820 — Close 시각 이전 driver 관측 결속
+
+[현재 물리 fact 계약](runtime-gpu-physical-fact-v0450.md)을 따른다. 원래 NVML ALL provider가 있는 fresh Close는 driver 관측·cleanup 후 host end·현재 권한을 확인하고, 그 이후 시각과 `driver_witness`를 같은 기존 S1 Close에 원자적으로 기록한다. observer/creator/scope/GPUMap/ALL/infrastructure와 원래 provider slot을 대조한다. 원문 응답 유실은 새 관측이나 새 종료 시각 없이 복구한다.
+
+driver 부재/명시 RM 진단의 logical end와 과거 witness 없는 Close는 기존 계약대로 보존한다. 그것으로 새 physical v2 fact나 fresh claim CAS를 허용하지 않으며, 늦은 관측으로 옛 Close를 고치지 않는다. claim·Unknown·예약/Credit/slot 해제, 새 source/key/SQL/회계기·host 변경은 없다. 아래 v442의 지원 한계/다음 작업은 당시 이력이며 최신 status/04를 우선한다.
+
+# v0.442 이력 — 원래 GPU allocator의 정상 종료 원문
 
 기준 `9c67a4275b8bc111f8b165d72885fc47c6722a7f`/개발442/schema062.
 [status](status.md)/[검증](../evidence/runtime-gpu-allocation-close-v0442-2026-10-08.json).

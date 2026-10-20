@@ -17,7 +17,8 @@ from gpu_platform_evidence.runtime_gpu_allocation import (
 )
 from gpu_platform_evidence.runtime_gpu_deadline_fact import source_policy as _source_policy
 
-PROFILE = "runtime-gpu-physical-release-fact/v1"
+LEGACY_PROFILE = "runtime-gpu-physical-release-fact/v1"
+PROFILE = "runtime-gpu-physical-release-fact/v2"
 
 
 def source_policy(source, binding, opened):
@@ -30,7 +31,7 @@ def record_id(binding, value):
 
 def validate(value, binding, operations, opened, closed, kernel, previous):
     shape(value, "profile source fact kernel_sha256 end driver infrastructure")
-    require(value["profile"] == PROFILE)
+    require(value["profile"] in {PROFILE, LEGACY_PROFILE})
     source_policy(value["source"], binding, opened)
     require(closed is not None and closed["profile"] in {CLOSE_PROFILE, RETIRED_PROFILE})
     require(kernel is not None and kernel["target_sha256"] == binding["target_sha256"])
@@ -82,6 +83,11 @@ def validate(value, binding, operations, opened, closed, kernel, previous):
         == {k: binding[k] for k in ("cluster_uid", "node_uid", "boot_id")}
     )
     require(set(raw["allocation"]["device_uuids"]) <= {d["uuid"] for d in inventory["devices"]})
+    if value["profile"] == PROFILE:
+        # Legacy signed history remains replayable, not new native authority.
+        witness = closed.get("driver_witness")
+        driver.preclose_witness(witness, binding, opened)
+        driver.same_preclose_driver(witness, inventory, value["infrastructure"])
     require(
         raw["evidence"]
         == {

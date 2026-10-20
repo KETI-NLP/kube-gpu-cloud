@@ -1,6 +1,14 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
-## v0.819 현재 — 정상 claim 회수 보정·P1 반환 시각 선행 증거가 다음
+## v0.820 현재 — P1 선행 시각 증거 LOCAL 보정·실제 backend 수용 잔여
+
+[현재 status](../../design/status.md) · [계약](../../design/runtime-gpu-physical-fact-v0450.md) · [검증](../../evidence/preclose-driver-witness-2026-10-21.json).
+
+종료 전 원래 ALL inventory를 같은 signed Close에 결속하고, 새 physical v2/fresh claim CAS가 그 witness와 현재 독립 증거를 확인하도록 구현했다. late inventory/옛 logical Close의 소급 패턴은 거절한다. 기존 Close/v1 raw는 원문대로 replay하지만 새 반환 권위가 아니다. 관련14파일394수집·실행·통과(신규25)/실패·오류·skip0·정적5/mypy5 통과다. source2065·이전2057파일 불변, 전체882파일26878는 수집만이다. 실제 cluster/GPU/정산 수용0·보존35DB 시작/접속/migrate/신호0이다.
+
+**다음 P1-O3/R2-A 필수 증분:** exact580의 적격 inventory/physical backend와 원래 실제 source/S1/current/내구 Raw/archive/headACK·선행 witness·독립 allocation/end/fence/전체 FD-VMA를 실제 수용한다. 합성 포트/ACK/Pod 종료/옛 서명/늦은 source를 actual 권위로 승격하지 않는다. 이후 같은 사용자 GPU/LWS 비영 중앙 정산·지원 실제 다중노드→동일 설치P2 공식 여정→고정P3/RC·최종 안정 source 전수다. Unknown·Credit·quota·slot을 SQL/timeout/새 프로젝트로 우회하지 않는다. 이번 시각 보정·guard/OS/같은 ALL 거절·선택 진단 반복0, **첫 배포판 미완료**다.
+
+## v0.819 이력 — 정상 claim 회수 보정·P1 반환 시각 선행 증거가 다음
 
 [최신 status](../../design/status.md) · [계약과 미해결 공백](../../design/runtime-gpu-claim-release-v0454.md) · [검증](../../evidence/claim-release-native-guard-2026-10-21.json).
 

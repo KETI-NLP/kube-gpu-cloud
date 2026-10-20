@@ -1,6 +1,14 @@
 # GPT-5.6-Sol High 개발 인계서
 
-## v0.819 현재 — 정상 claim 회수 연결 보정·반환 시각 공백 잔여
+## v0.820 현재 — 종료 전 driver witness 결속·실제 적격 backend 잔여
+
+[현재 status](../../design/status.md) · [잔여](04-remaining-work.md) · [시험](05-test-runbook.md) · [계약](../../design/runtime-gpu-physical-fact-v0450.md) · [증거](../../evidence/preclose-driver-witness-2026-10-21.json).
+
+늦은 inventory로 과거 Close 시각을 물리 반환으로 쓰던 LOCAL 패턴을 보정했다. 원래 ALL 관측과 새 종료 시각을 기존 S1 Close에 원자 기록하고 새 physical v2/fresh claim CAS에서 선행 witness와 현재 독립 증거를 대조한다. legacy raw/logical end를 보존하지만 새 반환 권위로 승격하지 않는다. 고정 source2065 SHA `f3e948b8`, 관련14파일394수집·실행·통과(신규25)/실패·오류·skip0·정적5 통과다. 전체882파일26878는 수집만이며 actual GPU/정산 수용은0이다.
+
+다음은 exact580 적격 backend·원래 실제 source/S1/current/Raw/archive/headACK·선행 witness/독립 allocation/end/fence/FD-VMA→사용자 GPU/LWS 비영 정산/지원 실제 다중노드→동일 P2→고정 P3/RC·최종 안정 source 전수다. 같은 시각/guard 보정·완료 OS/ALL 거절을 반복하지 않는다. **첫 배포판 미완료**다.
+
+## v0.819 이력 — 정상 claim 회수 연결 보정·반환 시각 공백 잔여
 
 [최신 status](../../design/status.md) · [필수 잔여](04-remaining-work.md) · [실행 안내](05-test-runbook.md) · [계약](../../design/runtime-gpu-claim-release-v0454.md) · [검증](../../evidence/claim-release-native-guard-2026-10-21.json).
 

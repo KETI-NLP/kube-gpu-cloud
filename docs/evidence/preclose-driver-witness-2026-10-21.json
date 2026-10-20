@@ -1,0 +1,53 @@
+{
+  "development_version": "v0.820",
+  "schema": 62,
+  "base_commit": "4902fb9007f56dfc40683df42e1cae1606704852",
+  "implementation": "Sample the same original qualified ALL driver before assigning a fresh Close time; atomically retain driver_witness inside the existing signed Close. Fresh physical v2/native claim-CAS checks require this witness and current original proofs. Never attach late evidence to old Close.",
+  "compatibility": {
+    "legacy_Close_and_physical_v1_signed_history_readable": true,
+    "legacy_raw_recovery_is_not_new_native_authority": true,
+    "logical_end_without_driver_or_with_explicit_RM_remains_supported": true,
+    "central_release_wire_registration_SQL_and_accounting_unchanged": true,
+    "new_hooks_host_privileges_or_global_GSP_requirement": false
+  },
+  "source_files": 2065,
+  "changed_old_files": 6,
+  "added_test_files": 2,
+  "other_old_files_unchanged": 2057,
+  "production_files": 5,
+  "test_files": 3,
+  "source_manifest_sha256": "f3e948b8a9c0053a4294beb51b15c8cfff348ed4f25c057c42eb56c0460cb42d",
+  "final_related": {
+    "files": 14, "collected": 394, "executed": 394, "passed": 394,
+    "failed": 0, "errors": 0, "skipped": 0, "new_cases": 25,
+    "groups": {"new": 25, "physical": 125, "claim": 45, "raw": 95, "target": 104},
+    "literal_collection_3phase_JUnit_source_exact": true,
+    "original_drivers_exit0": 5,
+    "warnings_preserved_in_original_logs": true
+  },
+  "whole_collection": {"files": 882, "collected": 26878, "whole_suite_executions": 0},
+  "static": {"commands": 5, "all_exit0": true, "mypy_explicit_sources": 5},
+  "preliminary_smoke": {"passed": 2, "not_added_to_final": true},
+  "supplemental_postseal_legacy_replay": {
+    "original_v0819_TEST_signed_records": 24,
+    "SQLite_read_only_immutable": true,
+    "physical_v1_without_preclose_witness_and_completed_claim_history_verified": true,
+    "original_file_sha256": "b0bb7560c678d0652715d530d1de4817e948ab682aedb0fd86c3300d5f3f2b80",
+    "original_bytes_unchanged": true,
+    "pytest_cases_added": 0,
+    "preparation": "First selection was an empty auxiliary journal; KeyError and corrected selection are preserved separately. No product source or original journal was changed.",
+    "actual_native_or_settlement_authority": false
+  },
+  "private_evidence": {
+    "root": "/tmp/gp820-preclose.bGt5aTzE", "sealed_files": 73,
+    "audit": "audit.py", "audit_sha256": "d188294c3fe2e1540812e297e91e7bd672c566163cd42deeeedead838b400847",
+    "result": "audit-result.json", "result_sha256": "a6a1ac7486d649eda03a2823acff232781365555d9bef8d225d0eeaa8927e64b",
+    "final_document_checks_review_postcommit": "Separate post-seal records; not retroactively added to the 73-file seal."
+  },
+  "preserved": {"prior_sealed_files": 86, "SQL_migrations": 62, "uv_lock": true, "original_documents": 11, "frozen_files": 45, "historical_signed_raw_gap_unchanged": true},
+  "actual": {"cluster_read_or_write": 0, "host_changes": 0, "GPU_execution": 0, "rollout": 0, "business_Unknown_Credit_slot_settlement_writes": 0, "preserved_DB35_start_connect_migrate_signal": 0, "source_S1_physical_fence_LWS_settlement_accepted": false},
+  "cleanup": {"own_matching_processes_remaining": 0, "known_fresh_PG_pidfiles_remaining": 0},
+  "next": "Qualify exact580 inventory/physical backend and original actual source/S1/current/raw/archive/headACK/preclose witness, independent allocation/end/fence/full FD-VMA; actual same-user GPU/LWS nonzero central settlement and supported multi-node; same-install P2; fixed P3/RC and final stable-source whole regression.",
+  "first_release_complete": false,
+  "release_candidate": false
+}

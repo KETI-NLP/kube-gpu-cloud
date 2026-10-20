@@ -120,11 +120,17 @@ def validate_close(value, binding, operations, opened, previous):
 
     from gpu_platform_evidence.runtime_dispatch import device_program
 
-    shape(value, "profile target_sha256 open_sha256 proof registered snapshot")
+    fields = "profile target_sha256 open_sha256 proof registered snapshot"
+    witnessed = type(value) is dict and "driver_witness" in value
+    shape(value, fields + (" driver_witness" if witnessed else ""))
     require(value["profile"] in {CLOSE_PROFILE, RETIRED_PROFILE})
     retired = value["profile"] == RETIRED_PROFILE
     require(value["target_sha256"] == binding["target_sha256"])
     require(value["open_sha256"] == digest(opened))
+    if witnessed:
+        from gpu_platform_evidence.runtime_gpu_driver import preclose_witness
+
+        preclose_witness(value["driver_witness"], binding, opened)
     close_prerequisites(operations, retired=retired)
     proof = value["proof"]
     shape(

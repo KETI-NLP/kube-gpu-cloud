@@ -1,4 +1,8 @@
-# v0.819 — claim 회수의 원래 native guard 연결 보정
+# v0.820 — 반환 시각 선행 증거 결속과 claim 회수
+
+[현재 physical v2 계약](runtime-gpu-physical-fact-v0450.md)이 v819에서 남긴 LOCAL 소급 패턴을 보정한다. fresh physical 검사와 아직 완료되지 않은 claim CAS에는 Close 안의 원래 선행 driver witness가 필요하다. 기존 중앙 receipt·현재 권한·독립 source·원래 guard·intent/CAS/result는 유지하며 과거 Close/서명 fact를 고치지 않는다. 완료 이력 재조회는 새 CAS가 아니고, legacy raw replay는 새 반환 권위가 아니다. 실제 qualified backend/사용자 LWS 정산 수용은 여전히 별도다. 아래 v819의 미해결/다음 작업은 당시 이력이며 최신 status/04를 우선한다.
+
+# v0.819 이력 — claim 회수의 원래 native guard 연결 보정
 
 현재 구현은 실제 bootstrap과 같은 **CentralRuntimePermissions → 원래 등록된 OriginalNativeCurrentReader → 같은 InstalledGPUCurrent**를 요구한다. v454의 직접 reader 가정이 정상 연결을 거절하던 결함을 보정했다. guard를 제거하거나 임의 wrapper를 풀지 않는다. 같은 authority/native/등록 slot/inner reader/원래 pin을 중앙 I/O 전후의 기존 `bound` 검사에서 다시 확인한다. bare reader·닫힌 guard·같은 타입의 복제 객체도 회수 권한이 아니다.
 

@@ -1,4 +1,24 @@
-# v0.450 — original ALL driver·독립 physical 원문·공식 세 source 연결
+# v0.820 — 종료 전 driver witness와 물리 fact v2
+
+v819의 LOCAL 재현은 Close 이후 처음 확인한 inventory로 과거 Close의 `ended_at`를 물리 `released_at`로 쓰는 패턴을 허용했다. 실제 GPU의 늦은 반환이나 잘못된 pilot 정산을 관측한 증거는 아니다. 새 생산 경로는 이 소급을 거절한다. 기존 중앙 wire/usage/release·원장/Credit·SQL062·현재 권한·독립 source·CAS는 바꾸지 않는다.
+
+## 종료 시각 이전 관측의 내구 결속
+
+같은 original allocator가 기존 end/deny/claim/현재 권한을 확인한 뒤, 등록된 concrete `OriginalGPUDriverInventory`의 ALL quiescent 관측을 읽는다. 같은 owner·GPUMap·원래 method·provider slot을 검사하고 driver session cleanup 이후 전체 host end를 다시 읽는다. 마지막 현재 권한/slot 검사를 거쳐 **그 이후 시각**으로 Close를 만든다. `driver_witness`는 `profile=runtime-gpu-preclose-driver-witness/v1`, `inventory`, `infrastructure`의 닫힌 객체이며 같은 signed `GPUAllocationClose` payload 안에 원자적으로 commit된다. witness만의 성공 flag·외부 caller fact·시각 입력은 없다.
+
+witness codec은 원래 Open의 creator SHA, scope, 해당 실행의 device coverage 및 기존 ALL quiescent 조건을 대조한다. 불완전/지원 안 됨/읽기 실패/교체이면 fresh Close를 기록하지 않고 원래 Open·claim·시간·이력을 유지한다. 실패 뒤 새 관측이 적격해지면 그 관측 이후 새 Close 시각을 사용한다. journal commit 전 실패와 commit 후 응답 유실을 구분하며, 이미 commit된 Close는 새 driver 호출 없이 witness·시각·원문 그대로 복구한다.
+
+driver가 없거나 명시 RM 진단인 기존 logical Close는 여전히 가능하다. 그 Close에는 witness를 나중에 덧붙이지 않으며 새 물리 fact를 만들 수 없다. 새 host observer·hook·driver reset·권한·GSP/global queue 필수화를 추가하지 않는다. 선택한 기존 capture의 불완전 관측을 버리거나 반환 권위로 승격하지도 않는다.
+
+## 물리 fact v2·역사 원문 호환
+
+새 concrete 생산자는 `runtime-gpu-physical-release-fact/v2`를 기록한다. Close 안의 선행 witness가 필수이며, 새 current inventory가 같은 declaration/library SHA·mapping SHA·observer PID/creator SHA·infrastructure 정책인지 검사한다. 기존 독립 end/fence/전체 FD-VMA/current/native 검사를 계속 수행한다. 안전한 외부 host census 변화는 기존처럼 허용하고 global host freeze를 요구하지 않는다. S1 내부 profile만 버전이 올라가며 중앙 `release-authority-fact-v1` wire와 독립 physical source 등록 profile은 그대로다.
+
+역사적 v1 physical fact와 witness 없는 Close의 signed bytes는 수정하지 않고 replay/committed-raw 회수할 수 있다. replay·ACK는 새 live/native 권위가 아니다. 새 fact와 아직 완료되지 않은 claim CAS의 fresh physical 검사에는 선행 witness가 필요하다. 이미 완료된 claim result의 멱등 이력 재조회는 새 CAS나 fact가 아니다. 새 source/epoch/프로젝트로 옛 누락을 소급하거나 Unknown·Credit을 해제하지 않는다.
+
+아래 v450 시험/제품 버전/다음 작업은 이력이다. 실제 수용 수준과 현재 순서는 최신 status/04를 우선한다. 이번 LOCAL 보정은 exact580 backend의 실제 적격성·원래 실제 source/S1·독립 반환/fence·사용자 LWS 비영 정산 수용이 아니다.
+
+# v0.450 이력 — original ALL driver·독립 physical 원문·공식 세 source 연결
 
 기준 `275fc4e449c5d0bf9a23613269797ba755325de5`/개발450/schema062.
 [현재 상태](status.md)/[검증](../evidence/runtime-gpu-physical-fact-v0450-2026-10-08.json).

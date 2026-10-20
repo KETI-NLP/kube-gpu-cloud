@@ -8,6 +8,7 @@ from gpu_platform_evidence.node_observation import require, sha, shape, uuid
 
 PROFILE = "gpu-platform-original-nvml-all-processes/v1"
 INVENTORY = "runtime-gpu-driver-all-inventory/v1"
+PRECLOSE = "runtime-gpu-preclose-driver-witness/v1"
 
 
 def declaration(value):
@@ -100,3 +101,33 @@ def quiescent(value, infrastructure, *, creator_sha256):
             require(len(matches) == 1)
             require([device["major"], device["minor"]] in matches[0]["devices"])
     return digest(value)
+
+
+def preclose_witness(value, binding, opened):
+    """Retained before Close, never reconstructed from a later empty census."""
+    shape(value, "profile inventory infrastructure")
+    require(value["profile"] == PRECLOSE and opened is not None)
+    observed = value["inventory"]
+    quiescent(
+        observed, value["infrastructure"], creator_sha256=opened["boundary"]["creator_sha256"]
+    )
+    require(
+        observed["declaration"]["scope"]
+        == {k: binding[k] for k in ("cluster_uid", "node_uid", "boot_id")}
+    )
+    require(
+        set(opened["snapshot"]["allocation"]["device_uuids"])
+        <= {d["uuid"] for d in observed["devices"]}
+    )
+
+
+def same_preclose_driver(witness, inventory, infrastructure):
+    """Same original provider/policy; harmless foreign-host census churn is OK."""
+    original = witness["inventory"]
+    require(
+        all(
+            original[k] == inventory[k]
+            for k in ("declaration", "mapping_sha256", "observer_pid", "observer_sha256")
+        )
+    )
+    require(witness["infrastructure"] == infrastructure)
