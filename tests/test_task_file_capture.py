@@ -16,14 +16,21 @@ from test_rm_task_file_custody import scenario
 @pytest.fixture
 def capture(monkeypatch):
     raw = scenario()[1]
-    events, fault = [], {"value": None}
+    events, fault = [], {"value": None, "capacity_reads": 0}
 
     def initialize(self, current, selected):
         self.upstream, self.scope = current, selected
         self.owner = os.getpid(), threading.get_native_id()
         self.started = self.closed = self.sample_attempted = False
         self.close_result = None
-        self.native = SimpleNamespace(task_binding=(30, 31, 32))
+
+        def capacity():
+            fault["capacity_reads"] += 1
+            if fault["value"] == "capacity":
+                raise ValueError("TEST original capacity rejected")
+            return m._TaskFileNative.CAPACITY
+
+        self.native = SimpleNamespace(task_binding=(30, 31, 32), _capacity=capacity)
         self.traces = [SimpleNamespace(shared=(0, 0, 0, 0, 0, 0, 33))]
         from contextlib import ExitStack
 
@@ -99,13 +106,14 @@ def capture(monkeypatch):
 
 
 def test_same_native_file_task_read_and_original_reverse_close(capture):
-    factory, events, _, expected = capture
+    factory, events, control, expected = capture
     t = factory().__enter__()
     t.arm()
     raw, links = t.sample()
     t.close()
     t.close()
     assert raw == expected and len(links) == 31
+    assert control["capacity_reads"] == 1
     assert events == ["file-enter", "wake-enter", "arm", "file-sample", "wake-close", "file-close"]
 
 
@@ -121,7 +129,7 @@ def test_partial_install_uses_only_original_reverse_cleanup(capture, fault):
     assert ("wake-close" in events) == (fault == "wake")
 
 
-@pytest.mark.parametrize("fault", ["read", "current"])
+@pytest.mark.parametrize("fault", ["read", "current", "capacity"])
 def test_failed_original_read_consumed_once_but_owned_cleanup_survives(capture, fault):
     factory, events, control, _ = capture
     t = factory().__enter__()
@@ -134,6 +142,7 @@ def test_failed_original_read_consumed_once_but_owned_cleanup_survives(capture, 
         t.sample()
     t.close()
     assert events[-2:] == ["wake-close", "file-close"] and events.count("file-sample") <= 1
+    assert control["capacity_reads"] == (0 if fault == "current" else 1)
 
 
 def test_duplicate_entry_cannot_close_live_capture(capture):

@@ -1,6 +1,14 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
-## v0.821 현재 — 승인 범위의 독립 offline 준비·지원 경계 유지
+## v0.822 후보 — 원래 전수 보존·독립 TEST 보정
+
+[구현과 경계](task-file-capacity-fixture.md) · [검증](../evidence/task-file-capacity-fixture-2026-10-21.json) · [현재 상태](status.md).
+
+추가 승인 없이 전수를 진행하며 확인된 TEST adapter 누락만 별도 작업트리에서 보정했다. 원래 생산 capacity guard는 유지하고 TEST8건(신규 거절1)/정적3통과·종료된 원문64개를 확인했다. main `d15e757`/source2065는 원래 전수882파일26878의 독자 때문에 고정한다. 조용함/소요 시간에 따른 재시작·전체 미종료 중 통합·옛 실패의 녹색 재표기0이다.
+
+다음 원래 전수 종료·감사→TEST 통합/관련 재검증을 수행하고 P1-O3/R2-A 실제 backend·원래 source/S1/current/독립 allocation/end/fence·GPU/LWS 비영 중앙 정산/다중노드→동일 P2→고정P3/RC·최종 안정 source 전수를 완료한다. 이미 승인된 환경 관측15read를 GPU 수용으로 쓰지 않으며 새 observer/권한/회계기·완료 OS/ALL 거절·선택 진단 반복은 없다. **첫 배포판 미완료**다.
+
+## v0.821 이력 — 승인 범위의 독립 offline 준비·지원 경계 유지
 
 [현재 산출물과 잔여](current-source-offline-candidate-v0821.md) · [검증](../evidence/current-source-offline-candidate-2026-10-21.json) · [현재 상태](status.md).
 

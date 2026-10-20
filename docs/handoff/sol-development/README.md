@@ -1,6 +1,12 @@
 # GPT-5.6-Sol High 개발 인계서
 
-## v0.821 현재 — 최신 소스 offline 산출물·미승격 LOCAL 검증
+## v0.822 후보 — TEST adapter 보정·main 전수 고정
+
+[현재 status](../../design/status.md) · [구현·실제 경계](../../design/task-file-capacity-fixture.md) · [증거](../../evidence/task-file-capacity-fixture-2026-10-21.json).
+
+별도 저장소 작업트리의 TEST1파일만 보정해 원래8건 수집·실행·통과(신규 capacity 거절1)/정적3 통과다. 생산 guard·다른2064 source는 같다. main `d15e757` 원래882파일26878 전수는 계속 실행 중이며 통합은 종료·감사 뒤다. 보정8을 전수에 합산하거나 전수 녹색으로 쓰지 않는다. actual15명령은 읽기 전용 환경 관측이지 GPU/정산 수용이 아니다. 다음 전수 감사/통합→P1-O3/R2-A 적격 backend·원래 실제 source/S1/독립 물리 증거·GPU/LWS 비영 정산/다중노드→동일 P2→고정P3/RC·안정 source 전수다. **첫 배포판 미완료**다.
+
+## v0.821 이력 — 최신 소스 offline 산출물·미승격 LOCAL 검증
 
 [현재 status](../../design/status.md) · [잔여](04-remaining-work.md) · [시험](05-test-runbook.md) · [산출물](../../design/current-source-offline-candidate-v0821.md) · [증거](../../evidence/current-source-offline-candidate-2026-10-21.json).
 

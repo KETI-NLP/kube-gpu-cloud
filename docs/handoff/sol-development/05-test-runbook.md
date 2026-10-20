@@ -1,6 +1,16 @@
 # 05 — 개발·시험·빌드·증거 기록 실행 안내
 
-## v0.821 현재 — 현재 소스의 offline 빌드·CPU smoke·독립 감사
+## v0.822 후보 — 원래 전수와 별도 TEST 보정의 증거 분리
+
+[원인·구현·다음 시험](../../design/task-file-capacity-fixture.md) · [증거](../../evidence/task-file-capacity-fixture-2026-10-21.json).
+
+원래 main `d15e757`/source2065에서 전체882파일26878을 수집해 고정8shard로 실행 중이다. 원래 session49733·watcher61142를 유지하며 소요 시간/조용함 때문에 재시작하지 않는다. main 수정·commit·통합은 원래 실행 종료·`audit_full.py` 감사 뒤다. watcher도 자연 종료 후 감사하여 자기 process 잔여 검사를 지킨다. 중간 call 통과/실패·setup/teardown·전체 수집을 구분한다.
+
+종료된 shard6의3359실행/3357통과/TEST2실패를 원래 ID로 재현했다. 별도 작업트리 `run_worktree_task_file.py`는 그 작업트리의 생산 모듈을 import하고 원래 상대 TEST 경로8건/24phase/JUnit·exit0·source2065와 정적3을 대조했다. capacity 거절1건이 새 사례다. `audit_task_file_worktree.py`/result SHA `9fc65037`/`bbbe938d`는 종료된64자료를 확인하며 실행 중인 전체 자료는 봉인하지 않는다. 예비/최종 private 각8·재현2는 가산하지 않는다. 같은 private root의 배타적 결과 경로를 재실행·덮지 않고 재현은 새 root에서 한다.
+
+다음 원래 전수 종료·감사/보정 통합/관련 재검증, 실제 적격 backend/source-S1/독립 물리 증거·사용자GPU/LWS 비영 정산·다중노드→동일 P2→고정P3/RC·최종 안정 source 전수가 남는다. TEST8통과·실제 read-only 환경15명령은 actual 수용이 아니며 DB35 접속/시작/migrate/신호0이다.
+
+## v0.821 이력 — 현재 소스의 offline 빌드·CPU smoke·독립 감사
 
 [산출물·수용 경계](../../design/current-source-offline-candidate-v0821.md) · [증거](../../evidence/current-source-offline-candidate-2026-10-21.json).
 

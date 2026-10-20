@@ -1,4 +1,14 @@
-# v0.821 현재 — 최신 소스 offline 산출물 준비·미승격 LOCAL 검증
+# v0.822 후보 — TEST capacity adapter 보정·원래 전수 실행 중
+
+[원인·구현·다음 시험](task-file-capacity-fixture.md) · [증거](../evidence/task-file-capacity-fixture-2026-10-21.json) · [필수 잔여](../handoff/sol-development/04-remaining-work.md).
+
+생산 소스 `9e6d4f9`/schema062를 유지하고 TEST1파일의 옛 `_capacity` interface 누락을 보정했다. 원래 실패2건을 독립 재현했고, 별도 저장소 작업트리의 원래 시험 **8건 수집·실행·통과(신규1), 실패/오류/skip0·정적3 통과**다. source2065 중 다른2064파일은 같다. capacity 거절 뒤 재시도 차단·원래 역순 정리를 검사하며 생산 guard를 완화하지 않는다. 종료된 관련 원문64개를 감사했다.
+
+main `d15e757`은 전수 독자 때문에 깨끗한 상태로 고정했다. 원래 전체882파일26878수집/8shard의 2026-10-20 19:54:10 UTC 관측은 **call23828통과/2실패·6worker 실행 중**이며 최종 결과가 아니다. 보정8과 옛 실패 재현을 전체에 합산하지 않는다. 이 후보의 main 통합은 원래 coordinator/watcher 종료·전체 감사 후다. 새 최종 source 전체 녹색/RC를 주장하지 않는다.
+
+실제 pilot은 읽기 전용 identity/status15명령으로 같은 두 노드 Ready·제품4 Deployment/image718을 관측했을 뿐이다. 새 GPU/host/hook/권한/rollout·업무 source/Unknown/Credit/slot/정산 쓰기0·DB35 접근0이다. **다음:** 원래 전수 종료·감사→TEST 보정 통합/재검증, 이어 P1-O3/R2-A 실제 적격 backend·원래 source/S1/current/Raw/headACK·독립 allocation/end/fence/FD-VMA→같은 사용자 GPU/LWS 비영 중앙 정산/지원 다중노드→동일 P2→고정P3/RC·최종 안정 source 전수다. **첫 배포판 미완료**다.
+
+# v0.821 이력 — 최신 소스 offline 산출물 준비·미승격 LOCAL 검증
 
 [산출물·수용 경계](current-source-offline-candidate-v0821.md) · [검증](../evidence/current-source-offline-candidate-2026-10-21.json) · [필수 잔여](../handoff/sol-development/04-remaining-work.md).
 

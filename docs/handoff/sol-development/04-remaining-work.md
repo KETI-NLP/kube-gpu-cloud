@@ -1,6 +1,14 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
-## v0.821 현재 — 최신 offline 후보 준비 완료·실제 backend/수용 잔여
+## v0.822 후보 — 전수 발견 TEST 보정·실제 필수 티켓 유지
+
+[현재 status](../../design/status.md) · [구현·다음 시험](../../design/task-file-capacity-fixture.md) · [증거](../../evidence/task-file-capacity-fixture-2026-10-21.json).
+
+원래 전수에서 TEST `_capacity` adapter 누락2건을 재현했다. 별도 저장소 작업트리 TEST1파일만 보정 후8건 수집·실행·통과(신규1)/정적3통과이며 생산 guard는 유지했다. 원래 main `d15e757`의882파일26878 전수는 실행 중이다. 다음은 원래 coordinator/watcher 종료·전체 감사→보정 통합/관련 재검증이다. 서로 다른 소스의 통과를 합산하거나 전체 녹색으로 쓰지 않는다.
+
+필수 **P1-O3/R2-A** exact580 적격 backend·원래 실제 source/S1/current/Raw/archive/headACK/선행 witness·독립 allocation/end/fence/전체 FD-VMA→같은 사용자 GPU/LWS 비영 중앙 정산·지원 다중노드→동일 설치P2→고정P3/RC·최종 안정 source 전수는 남는다. 실제 환경15read와 TEST8통과는 이 수용을 대체하지 않는다. 기존 Unknown/Credit/quota/slot·DB35·보존 자료를 유지하고 완료 OS/ALL 거절·선택 진단을 반복하지 않는다. **첫 배포판 미완료**다.
+
+## v0.821 이력 — 최신 offline 후보 준비 완료·실제 backend/수용 잔여
 
 [현재 status](../../design/status.md) · [준비물과 수용 경계](../../design/current-source-offline-candidate-v0821.md) · [검증](../../evidence/current-source-offline-candidate-2026-10-21.json).
 

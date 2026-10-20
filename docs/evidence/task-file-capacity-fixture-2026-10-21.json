@@ -1,0 +1,80 @@
+{
+  "version": "v0.822 candidate",
+  "scope": "TEST adapter correction in isolated existing-repository worktree; main frozen for original full regression",
+  "base_commit": "d15e75782afb3df6e31dd96ac3ee59f2f5b94572",
+  "production_source_commit": "9e6d4f96c99b75d89957a6cad1158ee316d87683",
+  "schema": "062",
+  "branch": "codex/task-file-fixture-v0822",
+  "changed_TEST_files": ["tests/test_task_file_capture.py"],
+  "changed_production_files": 0,
+  "source_files": 2065,
+  "other_source_files_unchanged": 2064,
+  "worktree_source_manifest_sha256": "4c772e773db1c9fa39830c817e031dafb53975fc79af5971270c23dac2519890",
+  "repository_file_tests": {
+    "collected": 8,
+    "executed": 8,
+    "passed": 8,
+    "failed": 0,
+    "errors": 0,
+    "skipped": 0,
+    "new_capacity_failure_case": 1,
+    "literal_repository_ID_3phase_JUnit_exact": true,
+    "production_imports_from_fix_worktree": true,
+    "pytest_exit": 0,
+    "driver_exit": 0,
+    "static_checks_passed": ["lint", "format", "diff"]
+  },
+  "confirmed_original_failure": {
+    "kind": "TEST adapter missing original _capacity interface; production guard unchanged",
+    "original_literal_IDs": [
+      "tests/test_task_file_capture.py::test_same_native_file_task_read_and_original_reverse_close",
+      "tests/test_task_file_capture.py::test_failed_original_read_consumed_once_but_owned_cleanup_survives[read]"
+    ],
+    "original_reproduction_collected": 2,
+    "original_reproduction_failed": 2,
+    "reproduction_not_added_to_full_failure_count": true,
+    "private_preliminary8_and_final8_not_added_to_repository_or_full": true
+  },
+  "original_full_regression_checkpoint_not_final": {
+    "session": 49733,
+    "observed_UTC": "2026-10-20T19:54:10.703896+00:00",
+    "collected_files": 882,
+    "collected_tests": 26878,
+    "completed_call_passed": 23828,
+    "completed_call_failed": 2,
+    "live_workers": [0, 1, 2, 3, 4, 5],
+    "coordinator_live_same_birth": true,
+    "source2065_unchanged": true,
+    "full_final_audit_completed": false,
+    "full_restarted_or_signalled": false,
+    "fixed8_not_added_to_original_full": true
+  },
+  "closed_correction_audit": {
+    "private_root": "/tmp/gp822-regression.qvDPRpzx",
+    "script": "audit_task_file_worktree.py",
+    "script_sha256": "9fc65037277f41039a2cdb84d2c0bfb4f1a7de253cae3940331618782f89ec48",
+    "result": "task-file-worktree-audit.json",
+    "result_sha256": "bbbe938df42026d1762a3312d859d93b09ba8c0be669d7191850ff85e653fa73",
+    "closed_raw_reference_files": 64,
+    "test_process_stopped": true,
+    "own_fixture_postmaster_pidfiles": 0,
+    "live_full_files_not_sealed": true
+  },
+  "actual_environment_observation": {
+    "read_only_identity_status_commands": 15,
+    "cluster_UID": "6ed4093c-ef08-4bab-947c-d60283ac91d1",
+    "nodes_observed_Ready": ["workstation1", "spark-6bd6"],
+    "product_namespace": "gpu-platform-pilot-release-v0580",
+    "product_deployments_desired_ready1": 4,
+    "observed_product_image": "718",
+    "new_loaded_GPU_driver_check": false,
+    "business_group_state_refreshed": false,
+    "Secret_raw_or_host_exec_or_GPU_or_rollout_or_business_writes": 0,
+    "DB35_start_connect_migrate_signal": 0
+  },
+  "integration_requires_original_full_terminal_and_audit": true,
+  "main_merge_completed": false,
+  "new_final_source_whole_suite_collected_or_passed": false,
+  "actual_P1_P2_P3_or_RC_accepted": false,
+  "next": "Original full terminal/audit, integrate TEST-only fix and verify; required exact580 qualified backend/original actual source-S1/current/raw/archive/headACK/preclose witness/independent allocation-end-fence/full FD-VMA, same-user nonzero GPU-LWS central settlement/multinode, same-install P2, fixed P3/RC and stable-source full regression."
+}
