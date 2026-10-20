@@ -50,6 +50,7 @@ def instructions(
     _unix_registration=False,
     _unix_files=None,
     _client_context=False,
+    _firmware_control=False,
 ):
     check(type(capacity) is int and capacity in {LIMIT, LARGE_LIMIT})
     # Larger native intervals are NOT a port of the typed/task/GSP lanes.
@@ -58,6 +59,7 @@ def instructions(
     check(type(_policy_copy) is bool and (not _policy_copy or _share_policy))
     check(type(_unix_registration) is bool and (not _unix_registration or _policy_copy))
     check(type(_client_context) is bool and (not _client_context or _unix_files is not None))
+    check(type(_firmware_control) is bool and (not _firmware_control or _client_context))
     if _unix_files is not None:
         check(_unix_registration and type(_unix_files) is tuple and len(_unix_files) == 3)
         owned_files = (
@@ -222,6 +224,7 @@ def instructions(
             unix_registration=_unix_registration,
             active_fd=active_fd,
             unix_files=_unix_files,
+            firmware_control=_firmware_control,
         )
     if task_binding is not None:
         from gpu_platform_agent.rm_task_generations_program import native_slot
@@ -353,6 +356,7 @@ class _WindowTrace(history._HistoryTrace):
         self._owned()
         check(self.window_policy == (type(self), self.CAPACITY, self.ACTIVE_RECORD_BYTES))
         from gpu_platform_agent.rm_client_context_capture import _ClientContextNative
+        from gpu_platform_agent.rm_firmware_control_capture import _FirmwareNative
         from gpu_platform_agent.rm_unix_file_capture import _UnixFileNative
         from gpu_platform_agent.rm_unix_registration_capture import _RegistrationNative
 
@@ -360,7 +364,7 @@ class _WindowTrace(history._HistoryTrace):
             self.ACTIVE_RECORD_BYTES
             == (
                 128
-                if type(self) is _ClientContextNative
+                if type(self) in {_ClientContextNative, _FirmwareNative}
                 else 80
                 if type(self) is _UnixFileNative
                 else 64
@@ -384,6 +388,7 @@ class _WindowTrace(history._HistoryTrace):
                     _RegistrationNative,
                     _UnixFileNative,
                     _ClientContextNative,
+                    _FirmwareNative,
                 }
             )
         return self.CAPACITY

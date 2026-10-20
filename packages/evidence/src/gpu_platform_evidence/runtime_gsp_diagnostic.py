@@ -44,6 +44,7 @@ POLICY_COPY_MODE = "rm-native-task-inherited-policy-copy-1024"
 UNIX_REGISTRATION_MODE = "rm-native-task-unix-registration-1024"
 UNIX_FILE_MODE = "rm-native-task-unix-file-generations-1024"
 CLIENT_CONTEXT_MODE = "rm-native-task-client-context-1024"
+FIRMWARE_CONTROL_MODE = "rm-native-task-firmware-control-1024"
 LARGE_CHUNK_MODES = frozenset(
     {
         TASK_LINEAGE_LARGE_MODE,
@@ -53,6 +54,7 @@ LARGE_CHUNK_MODES = frozenset(
         UNIX_REGISTRATION_MODE,
         UNIX_FILE_MODE,
         CLIENT_CONTEXT_MODE,
+        FIRMWARE_CONTROL_MODE,
     }
 )
 CHUNK_MODES = frozenset(
@@ -79,6 +81,7 @@ CHUNK_MODES = frozenset(
         UNIX_REGISTRATION_MODE,
         UNIX_FILE_MODE,
         CLIENT_CONTEXT_MODE,
+        FIRMWARE_CONTROL_MODE,
     }
 )
 FALSE = "accounting_eligible release_verified execution_enabled physical_authority original_source_authenticated generation_established all_target_GPU_resources_proven"
@@ -90,6 +93,8 @@ def record_id(binding, kind, value):
 
 
 def frame_sizes(mode):
+    if mode == FIRMWARE_CONTROL_MODE:
+        return frame_sizes(CLIENT_CONTEXT_MODE)
     if mode == CLIENT_CONTEXT_MODE:
         return frame_sizes(UNIX_FILE_MODE)
     if mode == UNIX_FILE_MODE:
@@ -146,6 +151,26 @@ def frame_sizes(mode):
 
 
 def links(rows, prior=None, *, mode=None):
+    if mode == FIRMWARE_CONTROL_MODE:
+        require(type(rows) is list and len(rows) == 43)
+        require(prior is None or type(prior) is list and len(prior) == 43)
+        require(all(type(r) is dict for r in rows))
+        require(prior is None or all(type(r) is dict for r in prior))
+        links(rows[:41], None if prior is None else prior[:41], mode=CLIENT_CONTEXT_MODE)
+        names = ["firmware-control:return", "firmware-control:entry"]
+        require([r.get("kind") for r in rows[41:]] == names)
+        require(prior is None or [r.get("kind") for r in prior[41:]] == names)
+        normalized = [
+            dict(r, kind="return" if i == 0 else "entry") for i, r in enumerate(rows[41:])
+        ]
+        old = (
+            None
+            if prior is None
+            else [dict(r, kind="return" if i == 0 else "entry") for i, r in enumerate(prior[41:])]
+        )
+        links(normalized, old)
+        require(len({r["program_id"] for r in rows}) == len({r["link_id"] for r in rows}) == 43)
+        return
     if mode == CLIENT_CONTEXT_MODE:
         require(type(rows) is list and len(rows) == 41)
         require(prior is None or type(prior) is list and len(prior) == 41)

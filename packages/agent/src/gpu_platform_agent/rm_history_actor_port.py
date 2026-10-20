@@ -21,6 +21,7 @@ from gpu_platform_agent.rm_client_context_capture import _ClientContextCapture
 from gpu_platform_agent.rm_dispatch_completion import Scope
 from gpu_platform_agent.rm_dispatch_history import _HistoryTrace
 from gpu_platform_agent.rm_file_custody_capture import _FileCapture
+from gpu_platform_agent.rm_firmware_control_capture import _FirmwareControlCapture
 from gpu_platform_agent.rm_gsp_call_trace import _JointTrace
 from gpu_platform_agent.rm_import_invocation_capture import _ImportCapture
 from gpu_platform_agent.rm_native_graph_capture import _NativeGraphCapture
@@ -153,6 +154,7 @@ class _ActorHistory(_ActorOrigin):
                             contract.UNIX_REGISTRATION_MODE,
                             contract.UNIX_FILE_MODE,
                             contract.CLIENT_CONTEXT_MODE,
+                            contract.FIRMWARE_CONTROL_MODE,
                         }
                     )
                     factory = (
@@ -196,6 +198,8 @@ class _ActorHistory(_ActorOrigin):
                         factory = _UnixFileCapture
                     if payload[0] == contract.CLIENT_CONTEXT_MODE:
                         factory = _ClientContextCapture
+                    if payload[0] == contract.FIRMWARE_CONTROL_MODE:
+                        factory = _FirmwareControlCapture
                     payload = payload[1]
                 check(type(payload) is Scope)
                 check(

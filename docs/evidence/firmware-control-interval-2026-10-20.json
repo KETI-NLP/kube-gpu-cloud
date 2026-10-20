@@ -1,0 +1,361 @@
+{
+  "base": "249bb0ec5986de6470b09e47c38d77efacbacb01",
+  "development_version": "v0.814",
+  "schema": 62,
+  "source_files": 2041,
+  "source_snapshot_sha256": "4e824e7f0a7919f1c762aa85ca3f6575ab9a058c010badd6c6ff3f71456afc46",
+  "final_source_fixed": true,
+  "related_files": 17,
+  "related_collected": 469,
+  "related_executed": 469,
+  "related_passed": 469,
+  "new_cases": 93,
+  "new_case_counts": {
+    "test_rm_firmware_control_program": 27,
+    "test_rm_firmware_control_decode": 16,
+    "test_rm_firmware_control_capture": 18,
+    "test_firmware_control_s1": 18,
+    "test_firmware_control_delivery": 14
+  },
+  "failed": 0,
+  "errors": 0,
+  "skipped": 0,
+  "shards": [
+    {
+      "name": "current0",
+      "collected": 59,
+      "executed": 59,
+      "passed": 59,
+      "warnings": 2,
+      "elapsed_seconds": 142.93
+    },
+    {
+      "name": "current1",
+      "collected": 59,
+      "executed": 59,
+      "passed": 59,
+      "warnings": 2,
+      "elapsed_seconds": 120.62
+    },
+    {
+      "name": "current2",
+      "collected": 59,
+      "executed": 59,
+      "passed": 59,
+      "warnings": 3,
+      "elapsed_seconds": 121.73
+    },
+    {
+      "name": "current3",
+      "collected": 59,
+      "executed": 59,
+      "passed": 59,
+      "warnings": 2,
+      "elapsed_seconds": 111.19
+    },
+    {
+      "name": "current4",
+      "collected": 59,
+      "executed": 59,
+      "passed": 59,
+      "warnings": 2,
+      "elapsed_seconds": 107.83
+    },
+    {
+      "name": "current5",
+      "collected": 58,
+      "executed": 58,
+      "passed": 58,
+      "warnings": 2,
+      "elapsed_seconds": 168.56
+    },
+    {
+      "name": "current6",
+      "collected": 58,
+      "executed": 58,
+      "passed": 58,
+      "warnings": 4,
+      "elapsed_seconds": 169.46
+    },
+    {
+      "name": "current7",
+      "collected": 58,
+      "executed": 58,
+      "passed": 58,
+      "warnings": 2,
+      "elapsed_seconds": 139.52
+    }
+  ],
+  "static_checks": 5,
+  "mypy_sources": 10,
+  "whole_collected": 0,
+  "whole_executed": 0,
+  "broad_preparation": {
+    "files": 100,
+    "collected": 3626,
+    "executed": 3626,
+    "passed": 3626,
+    "failed": 0,
+    "errors": 0,
+    "skipped": 0,
+    "source_sha256": "c60c7b101e3fefff74b05f6860930b80d9f991ef6ed1c4d052fbac523991a536",
+    "source_files": 2041,
+    "shards": [
+      {
+        "name": "final0",
+        "selected": 454,
+        "passed": 454
+      },
+      {
+        "name": "final1",
+        "selected": 454,
+        "passed": 454
+      },
+      {
+        "name": "final2",
+        "selected": 453,
+        "passed": 453
+      },
+      {
+        "name": "final3",
+        "selected": 453,
+        "passed": 453
+      },
+      {
+        "name": "final4",
+        "selected": 453,
+        "passed": 453
+      },
+      {
+        "name": "final5",
+        "selected": 453,
+        "passed": 453
+      },
+      {
+        "name": "final6",
+        "selected": 453,
+        "passed": 453
+      },
+      {
+        "name": "final7",
+        "selected": 453,
+        "passed": 453
+      }
+    ],
+    "scope": "broad preparation before capture guard review fix; not latest source pass count",
+    "whole_collected": 0,
+    "whole_executed": 0
+  },
+  "broad_to_final_changed_paths": [
+    "packages/agent/src/gpu_platform_agent/rm_firmware_control_capture.py",
+    "packages/agent/src/gpu_platform_agent/rm_task_lineage_capture.py",
+    "tests/test_rm_firmware_control_capture.py"
+  ],
+  "broad_results_added_to_current_passes": 0,
+  "preparation_failures_preserved": true,
+  "legacy_compatibility_vectors": 262,
+  "offline_build3_import2": true,
+  "budget": {
+    "maximum_fixed_shape_signed_Raw_bytes": 523004,
+    "maximum": 524288,
+    "remaining_bytes": 1284,
+    "all43_unique_ids_near_u32_max": true,
+    "all86_miss_counters_u64_max": true,
+    "record_sequence_and_time_at_limits": true,
+    "all_false_status_and_current_increases_size": true,
+    "scope_only_fixed_hashes_and_UUIDs": true,
+    "not_complete_evidence_or_new_custody": true
+  },
+  "local_RPC_C_ABI5_and_same_Spark_ARM64_ABI5": true,
+  "local_public_copy_control_prefix_ABI12": true,
+  "copy_control_prefix_ARM64_attempts": 2,
+  "copy_control_prefix_ARM64_attempts_timed_out": 2,
+  "copy_control_prefix_ARM64_passed": 0,
+  "subsequent_original_helper_exec_quiescent": true,
+  "public_vendor_RPC_files269_and_copy_files268": true,
+  "actual_symbols": {
+    "value": {
+      "profile_module_sha256": "b6ec4003f5cebfde5d45c21d94c0929a98bca89a28dd4ca326de32447da47719",
+      "symbols": {
+        "rpcRmApiControl_GSP": {
+          "kernel_symbol_occurrences": 1,
+          "exact_text_module": true,
+          "ftrace_exact": false
+        },
+        "rpcRmApiControl_dce": {
+          "kernel_symbol_occurrences": 1,
+          "exact_text_module": true,
+          "ftrace_exact": false
+        },
+        "os_mem_copy": {
+          "kernel_symbol_occurrences": 1,
+          "exact_text_module": true,
+          "ftrace_exact": true
+        },
+        "GspMsgQueueSendCommand": {
+          "kernel_symbol_occurrences": 1,
+          "exact_text_module": true,
+          "ftrace_exact": false
+        },
+        "GspMsgQueueReceiveStatus": {
+          "kernel_symbol_occurrences": 1,
+          "exact_text_module": true,
+          "ftrace_exact": false
+        },
+        "_gpuRmApiControl": {
+          "kernel_symbol_occurrences": 1,
+          "exact_text_module": true,
+          "ftrace_exact": false
+        }
+      },
+      "kprobe_blacklist_readable": true,
+      "named_blacklist_entries": {
+        "rpcRmApiControl_GSP": false,
+        "rpcRmApiControl_dce": false,
+        "os_mem_copy": false,
+        "GspMsgQueueSendCommand": false,
+        "GspMsgQueueReceiveStatus": false,
+        "_gpuRmApiControl": false
+      },
+      "prior_helper_exec_quiescent": true,
+      "blacklist_range_containment_verified": false,
+      "kprobe_permission_or_registration_proven": false,
+      "new_GPU_BPF_or_configuration_changes": 0
+    },
+    "current_and_host_unchanged": true,
+    "commands_exit0": 22
+  },
+  "actual_RPC_disabled_perf": {
+    "value": {
+      "module_sha256": "b6ec4003f5cebfde5d45c21d94c0929a98bca89a28dd4ca326de32447da47719",
+      "blacklist_ranges_checked": 768,
+      "exact_symbol_outside_blacklist_ranges": true,
+      "events": [
+        {
+          "returning": false,
+          "registered_disabled": false,
+          "errno": 22
+        }
+      ],
+      "all_own_FDs_closed": true,
+      "enabled_events": 0,
+      "BPF_attachments": 0,
+      "GPU_operations": 0,
+      "changes_to_host_settings_or_privileges": 0
+    },
+    "current_and_host_unchanged": true,
+    "commands_exit0": 22
+  },
+  "actual_copy_disabled_perf": {
+    "value": {
+      "module_sha256": "b6ec4003f5cebfde5d45c21d94c0929a98bca89a28dd4ca326de32447da47719",
+      "blacklist_ranges_checked": 768,
+      "exact_symbol_outside_blacklist_ranges": true,
+      "events": [
+        {
+          "returning": false,
+          "registered_disabled": true,
+          "errno": 0
+        },
+        {
+          "returning": true,
+          "registered_disabled": true,
+          "errno": 0
+        }
+      ],
+      "all_own_FDs_closed": true,
+      "enabled_events": 0,
+      "BPF_attachments": 0,
+      "GPU_operations": 0,
+      "changes_to_host_settings_or_privileges": 0
+    },
+    "current_and_host_unchanged": true,
+    "commands_exit0": 22
+  },
+  "actual_evidence_level": "same-module public ABI/read-only qualification and own disabled perf registration comparison; no fresh GPU or BPF capture",
+  "RPC_kernel_errno22_preserved_no_offset_or_protected_point_bypass": true,
+  "opaque_BinaryApi_not_Core_query_or_payload_semantics": true,
+  "explicit_local_diagnostic_not_product_default_or_new_source": true,
+  "physical_and_accounting_authority": false,
+  "actual_source_S1_ACK_GPU_fence_and_LWS_settlement_accepted": false,
+  "prior_raw271_preserved": true,
+  "SQL62_uvlock_original11_frozen45_preserved": true,
+  "DB35_IO": 0,
+  "enabled_perf_events_BPF_attachments_GPU_operations": 0,
+  "persistent_host_settings_RBAC_privilege_changes": 0,
+  "product_rollout_source_Unknown_Credit_slot_settlement_writes": 0,
+  "Unknown_requeries": 0,
+  "product6_image718_payload770_regular46_prior22prefixes_preserved": true,
+  "own_live": [],
+  "first_release_complete": false,
+  "next_ticket": "P1-O3/R2-A original public-copy control-prefix120 and native/queue lineage, then actual original source/S1/archive/headACK and independent allocation/end/fence, same-user LWS nonzero central settlement; P2 same official install; P3 fixed RC and whole regression",
+  "private_audit": {
+    "directory": "/tmp/gp814-rpc.Sm5ERZ9v",
+    "script_sha256": "f29f3d2f48d6e36fad44f1da0a5ce8462081e9ac7ecfe124dcd569d8730eb7c7",
+    "result_sha256": "b739c6299e90e8dfb8ceaf1bb67687221563f4272b309985e6a1000e2d77a4b4",
+    "raw_reference_count": 577,
+    "post_process_all_references_rechecked": true
+  },
+  "selected_raw_references": {
+    "source.json": {
+      "bytes": 250517,
+      "sha256": "4e824e7f0a7919f1c762aa85ca3f6575ab9a058c010badd6c6ff3f71456afc46"
+    },
+    "current-cohort-source.json": {
+      "bytes": 250517,
+      "sha256": "4e824e7f0a7919f1c762aa85ca3f6575ab9a058c010badd6c6ff3f71456afc46"
+    },
+    "broad-preparation-audit.json": {
+      "bytes": 1033,
+      "sha256": "ee2d8e73d1a92a04ceb17214108f91e9188aded7480f816280dee3286c9e4058"
+    },
+    "static-current-result.json": {
+      "bytes": 227,
+      "sha256": "904a1e271c32f4e1710796754fae5d8e0be6120eab76259a608e79cb42695e5a"
+    },
+    "current-result.json": {
+      "bytes": 546,
+      "sha256": "a0ed2e36fad8b923195592dce43c7fde93b27b6a266d38d2cd992d3caf118441"
+    },
+    "current-contracts-result.json": {
+      "bytes": 518,
+      "sha256": "2cd3e3decc4c02628ba75d1b1a687e2042228bf21a224f3af6720ed465699ea8"
+    },
+    "current-budget-final-result.json": {
+      "bytes": 374,
+      "sha256": "be6c0015941edefbc801ea93345e8b834c39203872e3088a459a9e39048d6e17"
+    },
+    "RPC-abi-ARM64-result.json": {
+      "bytes": 449,
+      "sha256": "4664a74410187f1d59b0f69e79abbeeac02050f4984d4fc3ca9642345199ba6c"
+    },
+    "RPC-symbols-actual-result.json": {
+      "bytes": 1552,
+      "sha256": "2d0b0fb87726667192523a5fd9407312ec269ee20274c6f7fb85f1904087f3a1"
+    },
+    "disabled-RPC-result.json": {
+      "bytes": 540,
+      "sha256": "deb40fcb1005fa1c27e46008575a4e218dadf3847e2080147b5d64eea00f48f7"
+    },
+    "disabled-copy-result.json": {
+      "bytes": 638,
+      "sha256": "07b1daecc773def52d3a2a58121d8a21f19bce0d5f4da519bfc510d226be5be4"
+    },
+    "readback-final-result.json": {
+      "bytes": 1372,
+      "sha256": "d27839461a2e730fe8b1fd5120db49131215d5bdd842313998b4db97661d75f5"
+    },
+    "current-preserve-result.json": {
+      "bytes": 149,
+      "sha256": "b7e4d5e990621ae41173e107f1feae15c3338f369239826dac401a971307c57e"
+    },
+    "wheel-result.json": {
+      "bytes": 619,
+      "sha256": "e94e185d96211da45f9bcbac6830df71321928d823cc7cbe04b3ecc5d5b0b0a1"
+    },
+    "wheel-new-result.json": {
+      "bytes": 92,
+      "sha256": "cb34462d2eebeea8461777f57dae80676b7e2fe146e565f2b1b43c636c83181e"
+    }
+  }
+}

@@ -1,6 +1,16 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
-## v0.813 현재 — Subdevice6·기존 경로와 엄격 실패 경계
+## v0.814 현재 — 같은 승인 범위의 실행·RPC 거절/공개 복사 비교
+
+[구간 계약](firmware-control-interval.md) · [검증 기록](../evidence/firmware-control-interval-2026-10-20.json).
+
+반복 승인 없이 동일 개발 클러스터·helper/boot/module 범위를 확인하여 진행했다. 기존 native/actor/S1·전송/archive/headACK를 재사용하는 명시 BinaryApi 구간 진단을 로컬 구현하고, 원래 current·closed type·설치 전 거절을 보강했다. 새 회계기/기본 제품 profile·과거 Raw/Gap/Unknown 변경0이다. 최종17파일469건 수집/실행/통과(신규93), 정적5/mypy10·호환262·offline build3/import2이며 준비100파일3626통과와 분리한다. 전체 수집/실행0이다.
+
+불필요한 조건인지 확인하기 위해 ftrace 목록 누락과 kprobe 금지를 구분하고 실제 symbol·blacklist768범위·동일 자기 PID 등록을 대조했다. RPC 비활성 entry는 errno22 거절, 공개 `os_mem_copy` entry/return은 성공 후 FD 정리됐다. enable/BPF/GPU·영구 host/권한/RBAC·제품 rollout·업무 source/정산 쓰기0이다. 커널 거절은 우회하지 않는다. LOCAL/실제 RPC ABI5와 LOCAL 공개 prefix ABI12를 구분하며 후자의 실제 ARM642 timeout은 성공으로 세지 않는다.
+
+다음 필수 작업은 실제 등록 가능한 공개 복사 경로의120byte prefix와 원래 호출·queue 수명 연결 및 실패/경쟁/재시작·wire/실제 수집이다. 이어 같은 공식 설치 source/S1/내구 Raw/headACK → 독립 allocation/end/fence → 같은 사용자 LWS 비영 중앙 정산/지원 다중노드 → 동일 설치P2 → 고정P3/RC·전수를 완결한다. 선택 기능으로 범위를 늘리지 않으며 **현재 진단 모드 실제 수집과 첫 배포판은 미수용**이다.
+
+## v0.813 이력 — Subdevice6·기존 경로와 엄격 실패 경계
 
 [Subdevice Core 계약·우회 차단](subdevice-core-queries.md) · [검증 기록](../evidence/subdevice-core-queries-2026-10-20.json).
 

@@ -1,6 +1,18 @@
 # 05 — 개발·시험·빌드·증거 기록 실행 안내
 
-## v0.813 현재 — 585 관련 회귀·Subdevice ABI·legacy 우회 거절
+## v0.814 현재 — 고정 source469·실제 비활성 probe 비교·준비3626 분리
+
+[계약/실행 경계](../../design/firmware-control-interval.md) · [검증 기록](../../evidence/firmware-control-interval-2026-10-20.json).
+
+최종 source2041에서17파일469건을8개 literal shard로 수집·실행·통과했다. 신규93(program27/decode16/capture18/S1 18/delivery14), 실패/오류/skip0이다. 보강 전100파일3626건은 별도 준비 snapshot이며 최신 통과 수에 합산하지 않는다. 검토 보강은 capture의 원래 current/설치 전 검사·closed owner/type 등록과 해당 시험3파일에 한정된다. 최종 정적5/mypy10·기존 BPF/wire/reference262·offline build3/import2·최대 Raw523004/524288(여유1284) 통과다. 전체 수집/실행0이다.
+
+새 /tmp PG/API/archive로 재전송·ACK 유실·키 없는 재시작·동시 중복·철회·CAS/commit 불확실성·불변 Gap·비영 Credit/예약/quota 불변을 검사했다. 초기 VM fixture·잘못된 S1 decoder monkeypatch 실패, 로컬 helper/로그 라벨 오류와 부분 성공은 보존하고 최종 수에 가산0이다. 재현 시 새 private 결과 디렉터리와 새 /tmp PG를 쓰며, 기존 봉인 로그를 덮어쓰거나 같은 live 시험을 timeout으로 재시작하지 않는다.
+
+실제 검사는 동일 node/boot/helper/module·승인 영향 범위를 확인하고 수행했다. RPC C ABI5는 LOCAL/실제 ARM64, 공개 copy/control prefix ABI12는 LOCAL만 통과했다. 후자의 실제 ARM642시도는 timeout(성공0)이며 후속 원래 helper exec 잔여0 확인 후 다음 검사를 했다. symbol/ftrace/blacklist768범위 대조 뒤 자기 PID·비활성 RPC entry 등록은 errno22 거절, `os_mem_copy` entry/return은 성공했다. 자기 FD를 닫고 enable/BPF 부착/GPU 실행0을 확인했다. 이 비교는 실제 GPU 반환·firmware 완료·제품 source/S1·정산 수용이 아니다.
+
+private `/tmp/gp814-rpc.Sm5ERZ9v`의 audit `f29f3d2f`, result `b739c629`, 봉인자료577개를 감사 종료 후 다시 대조했다. 이는 새 실제 GPU Raw 수가 아니다. 옛271·SQL62/uv.lock·원본11/동결45, 제품6/image718·payload770/regular46/기존22prefix 보존·자기 시험 live0이다. 다음은 공개 복사120byte/원래 호출/queue 결속의 실패·경쟁·재시작 및 실제 수집 → 동일 source/S1/headACK·독립 전체 allocation/end/fence·같은 사용자 LWS 비영 정산 → 동일 설치P2 → 고정P3/RC·전수다.
+
+## v0.813 이력 — 585 관련 회귀·Subdevice ABI·legacy 우회 거절
 
 [Subdevice Core 계약·우회 차단](../../design/subdevice-core-queries.md) · [검증 기록](../../evidence/subdevice-core-queries-2026-10-20.json).
 

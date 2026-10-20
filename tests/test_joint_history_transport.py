@@ -17,6 +17,18 @@ from test_observation_ingest import registration
 
 
 def coverage(mode=gsp.JOINT_MODE):
+    if mode == gsp.FIRMWARE_CONTROL_MODE:
+        return coverage(gsp.CLIENT_CONTEXT_MODE) + [
+            dict(
+                kind="firmware-control:" + kind,
+                link_id=880 + i,
+                program_id=980 + i,
+                program_tag="e" * 16,
+                kernel_probe_missed=0,
+                BPF_recursion_missed=0,
+            )
+            for i, kind in enumerate(("return", "entry"))
+        ]
     if mode == gsp.CLIENT_CONTEXT_MODE:
         return coverage(gsp.UNIX_FILE_MODE) + [
             dict(

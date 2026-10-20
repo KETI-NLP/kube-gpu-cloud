@@ -35,6 +35,7 @@ def resolve(current):
 
 class _ClientContextNative(_UnixFileNative):
     ACTIVE_RECORD_BYTES = 128
+    FIRMWARE_CONTROL = False
 
     def instructions(self, kind):
         check(self.file_maps is not None and self.task_binding is not None)
@@ -54,6 +55,7 @@ class _ClientContextNative(_UnixFileNative):
             _unix_registration=True,
             _unix_files=self.file_maps,
             _client_context=True,
+            **({"_firmware_control": True} if self.FIRMWARE_CONTROL else {}),
         )
 
 
@@ -73,9 +75,10 @@ class _ClientFileTrace(_UnixFileTrace):
 class _ClientTrace(_UVMTrace):
     KERNEL_MODULE = "nvidia"
     THREAD_VALUE_BYTES = 16
+    NATIVE = _ClientContextNative
 
     def __init__(self, native):
-        check(type(native) is _ClientContextNative)
+        check(type(native) is self.NATIVE)
         self.native = native
         self.returns = resolve(native.current)
         super().__init__(native.current, thread_bound=True)
@@ -111,6 +114,9 @@ class _ClientTrace(_UVMTrace):
 class _ClientContextCapture(_UnixFileCapture):
     MODE = MODE
 
+    def _context_trace_type(self):
+        return _ClientTrace
+
     def __init__(self, current, scope):
         self.context_trace: _ClientTrace | None = None
         self.context_trace_pin: _ClientTrace | None = None
@@ -128,7 +134,7 @@ class _ClientContextCapture(_UnixFileCapture):
     def __enter__(self):
         try:
             super().__enter__()
-            trace = _ClientTrace(self.native)
+            trace = self._context_trace_type()(self.native)
             self.stack.callback(trace.close)
             trace.__enter__()
             self.context_trace = self.context_trace_pin = trace
@@ -143,7 +149,7 @@ class _ClientContextCapture(_UnixFileCapture):
         check(self.context_trace is self.context_trace_pin)
         if self.context_trace is not None:
             check(
-                type(self.context_trace) is _ClientTrace
+                type(self.context_trace) is self._context_trace_type()
                 and self.context_trace.native is self.native
             )
             rows += [
@@ -153,14 +159,14 @@ class _ClientContextCapture(_UnixFileCapture):
         return rows
 
     def arm(self):
-        check(type(self.context_trace) is _ClientTrace)
+        check(type(self.context_trace) is self._context_trace_type())
         check(self.context_trace is self.context_trace_pin)
         assert self.context_trace is not None
         self.context_trace._fresh()
         super().arm()
 
     def sample(self):
-        check(type(self.context_trace) is _ClientTrace)
+        check(type(self.context_trace) is self._context_trace_type())
         check(self.context_trace is self.context_trace_pin)
         assert self.context_trace is not None
         self.context_trace._fresh()

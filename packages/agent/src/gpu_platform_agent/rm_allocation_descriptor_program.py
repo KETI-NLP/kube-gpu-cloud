@@ -19,6 +19,7 @@ def capture(
     unix_registration=False,
     active_fd=None,
     unix_files=None,
+    firmware_control=False,
 ):
     e, b = p.emit, p.branch
     e(0x7B, dst=10, src=9, off=-152)  # original native row pointer
@@ -33,6 +34,10 @@ def capture(
         from gpu_platform_agent.rm_unix_registration_program import descriptor_branch
 
         descriptor_branch(p, entry, active_fd, generations=unix_files)
+    if firmware_control:
+        from gpu_platform_agent.rm_firmware_control_program import descriptor_branch
+
+        descriptor_branch(p, entry)
     if policy_copy:
         from gpu_platform_agent.rm_policy_copy_program import descriptor_branch
 

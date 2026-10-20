@@ -1,4 +1,16 @@
-# v0.813 현재 — Subdevice6·엄격 READS 우회 차단·실제 Core16
+# v0.814 현재 — BinaryApi 구간 계약·실제 RPC 거절/공개 복사 비교
+
+[원래 호출·GSP 구간 계약](firmware-control-interval.md) · [검증 기록](../evidence/firmware-control-interval-2026-10-20.json).
+
+원래 call34/`0x20810108`/992byte를 조회로 허용하지 않고, native/task/arg-copy에 결속하는 명시 진단 모드와 기존 actor/S1 원문 COMMIT→해석·archive/headACK·재전송 경로를 연결했다. 중첩·누락·중복·CAS·현재성 손실을 거절한다. 검토에서 closed type 등록과 원래 current/설치 전 검사를 보강했다. 기본 제품 profile·Core/READS·회계 경로·과거 Raw/Gap 변경0이다. **이 진단 모드는 현재 Spark 실제 수집 미수용**이다.
+
+최종 고정 source2041에서 **관련17파일469건 수집·실행·통과, 신규93, 실패/오류/skip0**이다. 보강 전100파일3626통과는 준비 회귀로 별도 보존하며 최신 통과 수에 가산0이다. 전체 수집/실행0이다. 8개 shard/JUnit·정적5/mypy10·기존 BPF/wire/reference262 비교·offline build3/import2를 확인했다. 최대 signed Raw523004/524288(여유1284), Raw24frame256528byte다. 새 /tmp PG/API/archive에서 ACK 유실·재전송·키 없는 재시작·중복·철회·불변 Gap·비영 Credit/예약/quota 불변을 시험했다.
+
+LOCAL/같은 Spark ARM64 RPC C ABI5를 확인했다. 공개 control-prefix/copy ABI12는 LOCAL만 통과했고 ARM64 추가2시도는 timeout으로 성공 가산0이다. 후속 검사에서 이전 원래 helper exec 잔여0을 확인했다. 실제 모듈에 RPC/GSP/DCE symbol은 존재하지만 ftrace 목록과 kprobe 제한은 구분했다. blacklist768범위 밖인 RPC의 **자기 PID·비활성 entry 등록은 errno22 거절**, 동일 조건의 `os_mem_copy` entry/return은 성공했다. 모두 자기 FD를 닫았고 enable/BPF 부착/GPU 실행0이다. 커널 거절 지점·내부 offset 우회0이다. 제품6/image718·설치770/46regular·기존22prefix 보존, DB35·업무 source/Unknown/Credit/slot/정산 쓰기·Unknown 재조회0이다.
+
+봉인자료577개/audit `f29f3d2f`/result `b739c629` 및 옛271/SQL62/uv.lock/원본11/동결45를 보존했다. **다음 P1-O3/R2-A 개발·시험:** 실제 등록 가능한 공개 복사 경로의 queue48+RPC32+control40=120byte를 원래 native 호출·queue incarnation에 연결한다. 기존112byte 관측을 완전한 control header로 오인하지 않고 serialization/continuation·실패/경쟁·wire 한도를 검사한다. 이어 실제 원래 source/S1/내구 Raw/headACK → 독립 allocation/end/fence → 같은 사용자 LWS 비영 중앙 정산/지원 다중노드 → 동일 설치P2 → 고정P3/RC·전수다. **첫 팀 사용 배포판 미완료**다.
+
+# v0.813 이력 — Subdevice6·엄격 READS 우회 차단·실제 Core16
 
 [Subdevice Core 계약·우회 차단](subdevice-core-queries.md) · [검증 기록](../evidence/subdevice-core-queries-2026-10-20.json).
 

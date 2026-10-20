@@ -1,6 +1,16 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
-## v0.813 현재 — P1-O3/R2-A Subdevice 계약·BinaryApi/FD·물리 수용 잔여
+## v0.814 현재 — P1-O3/R2-A RPC 거절 확인·공개 복사 연결이 다음
+
+[구간 계약과 실제/로컬 경계](../../design/firmware-control-interval.md) · [검증 기록](../../evidence/firmware-control-interval-2026-10-20.json).
+
+BinaryApi call34의 원래 native/task/arg-copy·중첩/CAS·COMMIT 후 해석·기존 전송/archive/headACK 연결을 로컬 구현했다. 최종 source2041 관련17파일469건 수집/실행/통과(신규93), 실패/오류/skip0이다. 보강 전100파일3626통과는 준비 결과로만 보존한다. 전체 수집/실행0, offline build3/import2·호환262·정적5/mypy10 통과다. Raw523004/524288, 여유1284다. 원래 opaque/Gap·Unknown과 중앙 회계는 그대로다.
+
+실제 같은 Spark의 RPC 비활성 entry 등록은 errno22로 거절됐고, 동일 조건의 공개 `os_mem_copy` entry/return 등록은 성공 후 FD 정리됐다. ftrace 누락만을 커널 금지로 해석하지 않고 symbol·blacklist768범위·실제 등록을 대조했다. enable/BPF/GPU·영구 host/RBAC/권한·제품 rollout/정산 변경0이다. RPC ABI5는 LOCAL/실제 ARM64, 공개 copy/control-prefix ABI12는 LOCAL만 통과했다(ARM64 추가2 timeout, 가산0). 제품6/image718·기존 설치 및 Raw·SQL62/uv/원본11/동결45 보존이다.
+
+**다음 필수 구현·시험:** P1-O3/R2-A의 공개 복사120byte prefix와 원래 호출/queue 수명 결속, serialization·continuation·오류/경쟁/재시작·wire 한도 및 승인 범위의 실제 수집이다. 현재 RPC 진단 모드는 실제 수집 미수용이며 거절 지점을 재시도/offset 우회하지 않는다. 같은 공식 설치 source/S1/내구 Raw/headACK와 원래 사용자 종료 → 독립 allocation/end/fence → 같은 LWS 비영 중앙 정산/지원 다중노드 → 동일 설치P2 사용자 여정 → 고정P3/RC·전수를 계속한다. 이 증분으로 P1 또는 첫 배포판을 닫지 않는다.
+
+## v0.813 이력 — P1-O3/R2-A Subdevice 계약·BinaryApi/FD·물리 수용 잔여
 
 [Subdevice Core 계약·우회 차단](../../design/subdevice-core-queries.md) · [검증 기록](../../evidence/subdevice-core-queries-2026-10-20.json).
 
