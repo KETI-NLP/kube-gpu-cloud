@@ -6,6 +6,7 @@ thread. No offset/address/bytecode, replacement actor or resampling interface.
 """
 
 from collections.abc import Callable
+from typing import cast
 
 from gpu_platform_evidence import runtime_gsp_diagnostic as contract
 
@@ -19,7 +20,10 @@ from gpu_platform_agent.rm_allocation_descriptor_trace import _AllocationTrace
 from gpu_platform_agent.rm_buffer_custody_capture import _BufferCapture
 from gpu_platform_agent.rm_client_context_capture import _ClientContextCapture
 from gpu_platform_agent.rm_control_copy_capture import _ControlCopyCapture
-from gpu_platform_agent.rm_control_queue_capture import _ControlQueueCapture
+from gpu_platform_agent.rm_control_queue_capture import (
+    _CompactControlQueueCapture,
+    _ControlQueueCapture,
+)
 from gpu_platform_agent.rm_dispatch_completion import Scope
 from gpu_platform_agent.rm_dispatch_history import _HistoryTrace
 from gpu_platform_agent.rm_file_custody_capture import _FileCapture
@@ -159,6 +163,7 @@ class _ActorHistory(_ActorOrigin):
                             contract.FIRMWARE_CONTROL_MODE,
                             contract.CONTROL_COPY_MODE,
                             contract.CONTROL_QUEUE_MODE,
+                            contract.CONTROL_QUEUE_COMPACT_MODE,
                         }
                     )
                     factory = (
@@ -208,6 +213,8 @@ class _ActorHistory(_ActorOrigin):
                         factory = _ControlCopyCapture
                     if payload[0] == contract.CONTROL_QUEUE_MODE:
                         factory = _ControlQueueCapture
+                    if payload[0] == contract.CONTROL_QUEUE_COMPACT_MODE:
+                        factory = _CompactControlQueueCapture
                     payload = payload[1]
                 check(type(payload) is Scope)
                 check(
@@ -237,8 +244,9 @@ class _ActorHistory(_ActorOrigin):
                     _FirmwareControlCapture,
                     _ControlCopyCapture,
                     _ControlQueueCapture,
+                    _CompactControlQueueCapture,
                 }:
-                    return self.trace.boundary(init_pid=payload)
+                    return cast(_TaskLineageCapture, self.trace).boundary(init_pid=payload)
                 check(payload is None)
                 check(type(self.trace) is _TaskFileCapture)
                 assert type(self.trace) is _TaskFileCapture

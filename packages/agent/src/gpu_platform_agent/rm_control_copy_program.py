@@ -21,12 +21,12 @@ class _Copy(_BoundImportProgram):
     NATIVE_CAPACITY = 1024
     copy_errors: list[tuple[str, int]]
 
-    def branch(self, op, name, **kwargs):
+    def branch(self, op, name, dst=0, src=0, imm=0):
         if name == "error":
             site = len(self.code) + 1
             name = "copy-error-" + str(site)
             self.copy_errors.append((name, site))
-        super().branch(op, name, **kwargs)
+        super().branch(op, name, dst, src, imm)
 
     def read(self, size, register, offset=0):
         self.emit(0xBF, dst=3, src=register)
@@ -49,9 +49,21 @@ class _Copy(_BoundImportProgram):
 
 
 def instructions(
-    scope, native, tasks, state, rows, pending, unbound, targets, kind, *, queues=None
+    scope,
+    native,
+    tasks,
+    state,
+    rows,
+    pending,
+    unbound,
+    targets,
+    kind,
+    *,
+    queues=None,
+    compact=False,
 ):
     check(kind in {"entry", "return"})
+    check(type(compact) is bool and (not compact or queues is not None))
     fds = (*native, *tasks, state, rows, pending, unbound)
     if queues is not None:
         check(type(queues) is tuple and len(queues) == 3)
@@ -125,13 +137,13 @@ def instructions(
         e(0xBF, dst=7, src=0)
         e(0xB7, dst=1, imm=1)
         e(0xDB, dst=7, src=1, off=56, imm=1)
-        b(0x35, "error", dst=1, imm=LIMIT if queues is None else 512)
+        b(0x35, "error", dst=1, imm=LIMIT if queues is None else 1024 if compact else 512)
         e(0x63, dst=10, src=1, off=-4)
         lookup(unbound)
         b(0x15, "error", dst=0, imm=0)
         e(0xBF, dst=9, src=0)
         for at in (0, 8) if queues is None else (0,):
-            e(0x79, dst=1, src=9, off=at)
+            e(0x61 if compact else 0x79, dst=1, src=9, off=at)
             b(0x55, "error", dst=1, imm=0)
         p.guard("error")
         if queues is None:
@@ -143,7 +155,7 @@ def instructions(
         else:
             from gpu_platform_agent.rm_control_queue_program import unbound_value
 
-            unbound_value(p)
+            unbound_value(p, compact=compact)
         b(0x05, "exit")  # retained entry ONLY, never a late/native/return adoption
         p.label("bound-copy")
     p.invocation(entry=True, memory_class=None)

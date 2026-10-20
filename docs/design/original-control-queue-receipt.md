@@ -1,4 +1,12 @@
-# 원래 호출의 MQI·CPU poll 소비 연결 — v0.816
+# v0.824 현재 — 같은 4KiB 안에서 전체 unbound 관측 보존
+
+[명시 v2 계약·실제 결과·회귀](compact-original-queue-capture.md) · [검증](../evidence/compact-original-queue-capture-2026-10-21.json).
+
+실제 pending exit86의574개 관측에서512개 mixed/384개 파생 TX-RX 한계를 확인해, 명시 v2의1024×4 형식으로 전체 이벤트를 유지했다. v1·Raw·Gap과 기본 선택은 그대로다. 같은46hook/76map/217FD·Raw32frame382240byte·전송 한도를 유지하며 새 hook·권한·회계기는 없다. 실제 **unbound574(TX193/RX193/poll188)**·native283/task4·control metadata27이다. 미해결621/reference4·퇴역0을 물리 권위로 쓰지 않는다. 관련451통과/전체26970수집만·offline build3/import1·상세 준비 실패와 다음 Root/close/deferred/firmware 결속은 위 문서를 따른다.
+
+---
+
+# 원래 호출의 MQI·CPU poll 소비 연결 — v0.816 이력
 
 ## 범위와 권위
 

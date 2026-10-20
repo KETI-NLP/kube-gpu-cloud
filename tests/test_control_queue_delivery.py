@@ -10,13 +10,22 @@ from gpu_platform_evidence import canonical, digest, gsp_observation
 from gpu_platform_evidence import runtime_dispatch as native
 from gpu_platform_evidence import runtime_gsp_diagnostic as gsp
 from gpu_platform_evidence.boundary_events import signed
+from test_compact_control_queue_decode import material as compact_material
 from test_joint_history_transport import joint
 from test_observation_ingest import obs, registration
 from test_rm_control_queue_decode import material
 
 
-def history(reg):
-    return joint(reg, material=material()["frames"], mode=gsp.CONTROL_QUEUE_MODE)
+def history(reg, *, compact=False):
+    raw = compact_material(obligations=((1, 1),) * 574) if compact else material()
+    return joint(reg, material=raw["frames"], mode=raw["mode"])
+
+
+@pytest.fixture(params=[False, True], ids=["v1", "v2"], autouse=True)
+def encoding(request, monkeypatch):
+    original = history
+    monkeypatch.setitem(globals(), "history", lambda reg: original(reg, compact=request.param))
+    return gsp.CONTROL_QUEUE_COMPACT_MODE if request.param else gsp.CONTROL_QUEUE_MODE
 
 
 def test_same_original_control_copy_Raw_46_links_never_physical_promotion():
@@ -56,10 +65,10 @@ def test_fixed_shape_signed_Raw_budget_with_maximum_ids_misses_time_and_sequence
 
 
 @pytest.mark.parametrize("fault", ["missing", "order", "duplicate", "changed", "regressed", "kind"])
-def test_all_46_original_links_and_current_identities_required(fault):
+def test_all_46_original_links_and_current_identities_required(fault, encoding):
     from test_joint_history_transport import coverage
 
-    rows = coverage(gsp.CONTROL_QUEUE_MODE)
+    rows = coverage(encoding)
     previous = deepcopy(rows)
     if fault == "missing":
         rows.pop()
@@ -74,7 +83,7 @@ def test_all_46_original_links_and_current_identities_required(fault):
     elif fault == "kind":
         del rows[42]["kind"]
     with pytest.raises(ValueError):
-        gsp.links(rows, previous, mode=gsp.CONTROL_QUEUE_MODE)
+        gsp.links(rows, previous, mode=encoding)
 
 
 def test_control_copy_duplicate_receipts_nonzero_Credit_quota_unchanged(

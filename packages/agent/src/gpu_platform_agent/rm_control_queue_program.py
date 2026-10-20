@@ -11,6 +11,7 @@ from gpu_platform_agent.rm_task_generations_program import current_task, native_
 from gpu_platform_agent.runtime_rm_cleanup_probe import check
 
 UNBOUND_LIMIT, UNBOUND_BYTES = 512, 8
+COMPACT_UNBOUND_LIMIT, COMPACT_UNBOUND_BYTES = 1024, 4
 RECEIPT_LIMIT, RECEIPT_BYTES = 128, 24
 UNBOUND_RECEIPT, OTHER_PARENT = 4, 8
 
@@ -76,9 +77,25 @@ def stamp_copy(p, fd, *, entry):
         b(0x5D, "error", dst=0, src=2)
 
 
-def unbound_value(p):
+def unbound_value(p, *, compact=False):
     """r9 owned eight-byte slot; task identity already checked in original maps."""
     e = p.emit
+    if compact:
+        # Exact task[1..256], kind{1,2,4,8}, qid[0..128]. No truncation,
+        # dictionary/eviction or omitted events: all fields fit in 21 bits.
+        b = p.branch
+        e(0x61, dst=1, src=10, off=-360)
+        b(0x15, "error", dst=1, imm=0)
+        b(0x25, "error", dst=1, imm=256)
+        e(0x79, dst=2, src=10, off=-440)
+        b(0x25, "error", dst=2, imm=128)
+        e(0x67, dst=2, imm=13)
+        e(0x0F, dst=1, src=2)
+        e(0x61, dst=2, src=10, off=-392)
+        e(0x67, dst=2, imm=9)
+        e(0x0F, dst=1, src=2)
+        e(0x63, dst=9, src=1)
+        return
     e(0x61, dst=1, src=10, off=-360)
     e(0x63, dst=9, src=1)
     e(0x79, dst=1, src=10, off=-440)
@@ -88,7 +105,10 @@ def unbound_value(p):
     e(0x63, dst=9, src=1, off=4)
 
 
-def receipt(scope, native, tasks, copy_state, unbound, identities, state, records, targets):
+def receipt(
+    scope, native, tasks, copy_state, unbound, identities, state, records, targets, *, compact=False
+):
+    check(type(compact) is bool)
     fds = (*native, *tasks, copy_state, unbound, identities, state, records)
     check(len(set(fds)) == len(fds) and all(type(f) is int and 0 <= f < 2**31 for f in fds))
     check(type(targets) is tuple and len(targets) == len(set(targets)) == 3)
@@ -252,14 +272,14 @@ def receipt(scope, native, tasks, copy_state, unbound, identities, state, record
     e(0xBF, dst=8, src=0)
     e(0xB7, dst=1, imm=1)
     e(0xDB, dst=8, src=1, off=56, imm=1)
-    b(0x35, "error", dst=1, imm=UNBOUND_LIMIT)
+    b(0x35, "error", dst=1, imm=COMPACT_UNBOUND_LIMIT if compact else UNBOUND_LIMIT)
     e(0x63, dst=10, src=1, off=-4)
     lookup(p, unbound)
     b(0x15, "error", dst=0, imm=0)
     e(0xBF, dst=9, src=0)
-    e(0x79, dst=1, src=9)
+    e(0x61 if compact else 0x79, dst=1, src=9)
     b(0x55, "error", dst=1, imm=0)
-    unbound_value(p)
+    unbound_value(p, compact=compact)
     e(0x62, dst=10, off=-4, imm=0)
     lookup(p, state)
     b(0x15, "error", dst=0, imm=0)

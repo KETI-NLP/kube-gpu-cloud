@@ -17,7 +17,7 @@ def cut(mode):
 
 @pytest.mark.parametrize("mode", sorted(MATERIALS))
 def test_every_explicit_derived_mode_has_a_closed_v4_root_and_same_1024_256_limits(mode):
-    assert set(MATERIALS) == m.DERIVED_MODES and len(m.DERIVED_MODES) == 9
+    assert set(MATERIALS) == m.DERIVED_MODES and len(m.DERIVED_MODES) == 10
     assert m.WINDOW_PROFILES[mode] == m.DERIVED_LINEAGE_PROFILE
     assert mode in m.DESCENDANT_MODES
     value = cut(mode)
@@ -70,6 +70,7 @@ def test_derived_committed_lineage_keeps_exact_root_and_all_unselected_Raw(mode)
             wire.FIRMWARE_CONTROL_MODE: history.firmware_control,
             wire.CONTROL_COPY_MODE: history.control_copies,
             wire.CONTROL_QUEUE_MODE: history.control_queue,
+            wire.CONTROL_QUEUE_COMPACT_MODE: history.control_queue,
         }[mode]
         value = module.decode(raw, scope, current=lambda: scope)
         while type(value) is not history.task_pages.Inventory:

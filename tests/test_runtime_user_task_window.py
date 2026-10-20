@@ -142,6 +142,7 @@ def window(linked, monkeypatch, request):
             m.contract.FIRMWARE_CONTROL_MODE: "_FirmwareControlCapture",
             m.contract.CONTROL_COPY_MODE: "_ControlCopyCapture",
             m.contract.CONTROL_QUEUE_MODE: "_ControlQueueCapture",
+            m.contract.CONTROL_QUEUE_COMPACT_MODE: "_CompactControlQueueCapture",
         }[mode]
         if derived
         else "_LargeTaskLineageCapture"

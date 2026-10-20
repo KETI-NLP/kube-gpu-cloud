@@ -1,6 +1,18 @@
 # GPT-5.6-Sol High 개발 인계서
 
-## v0.823 현재 — 실제 pending exit86·로컬 중단 회귀 완료
+## v0.824 현재 — 명시 v2 압축·실제 원문 해석·451 회귀 완료
+
+[계약·실제 결과·다음 시험](../../design/compact-original-queue-capture.md) · [검증](../../evidence/compact-original-queue-capture-2026-10-21.json).
+
+기존46hook/권한으로 pending exit86을 native/GSP에 연결하니 unbound574개가 v1의512개 한도를 넘겨 sticky Gap이었다. 같은4096byte의 명시 v2(1024×4)와 전체 TX/RX 파생 뷰를 구현했다. v1 바이트·옛 Raw/Gap·기존 actor/S1/전송·중앙 회계를 유지한다. 새 hook·권한/host 설치·rollout·업무/Unknown/Credit/slot·DB35 변경0이다.
+
+새 실제 Spark는 **native283/task4·bound copy148·unbound574·receipt74·control metadata27**, 원문 file+directory fsync 뒤 해석·오류/miss0·자기 FD/cgroup/controls/siblings 원복을 확인했다. **미해결621·native reference4/퇴역0은 유지**한다. private-file34 정리 반환·ACK·exit86은 전체 firmware/GPU 반환/fence·제품 source/S1·LWS 정산 수용이 아니다.
+
+고정 source2067 SHA `6f3284cc`에서 **관련451 선택·수집·실행·통과(신규89)/실패·오류·skip0**다. 계획619 중 다른 기존 derived 변형168은 이번 선택 범위 밖이다. 전체884파일26970은 수집만·전수 실행0이다. 준비157/36통과·unsafe interpreter/umask 오류·반복 결과를 합산하지 않는다. offline wheel3/source byte/import1·정적검사/mypy10파일을 확인했고 설치0이다. 생산10/TEST10파일·다른2047 source 및 SQL62/lock/원본11/동결45/옛179·20·211·106을 보존했다. 종료327+이전90자료/audit `3f405ed7`/result `cca039e7`이다.
+
+**다음 P1-O3/R2-A:** 원래 Root/client·private-file을 대상별 close/deferred 구간·typed firmware Root-Free 응답에 결속한다. 공개 함수 존재만 읽었으며 새 hook 등록/적격화는 아직0이다. 이어 exact580 적격 backend·원래 source/S1/current/Raw/archive/headACK·선행 witness·독립 allocation/end/fence/전체 FD-VMA → 같은 사용자 GPU/LWS 비영 중앙 정산/지원 다중노드 → 동일 설치P2 → 고정P3/RC·최종 안정 source 전수다. bare exit/census·이번 용량 보정·완료 OS/ALL 거절 반복이나 진단 승격·새 전역 queue/heap 조건은 없다. **첫 배포판 미완료**다.
+
+## v0.823 이력 — 실제 pending exit86·로컬 중단 회귀 완료
 
 [계약·실제 결과·다음 시험](../../design/cuda-stream-completion-qualification.md) · [검증](../../evidence/pending-stream-abrupt-exit-2026-10-21.json).
 

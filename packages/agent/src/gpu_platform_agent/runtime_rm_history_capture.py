@@ -46,7 +46,10 @@ from gpu_platform_agent.rm_allocation_descriptor_trace import _AllocationTrace
 from gpu_platform_agent.rm_buffer_custody_capture import _BufferCapture
 from gpu_platform_agent.rm_client_context_capture import _ClientContextCapture
 from gpu_platform_agent.rm_control_copy_capture import _ControlCopyCapture
-from gpu_platform_agent.rm_control_queue_capture import _ControlQueueCapture
+from gpu_platform_agent.rm_control_queue_capture import (
+    _CompactControlQueueCapture,
+    _ControlQueueCapture,
+)
 from gpu_platform_agent.rm_dispatch_history import _HistoryTrace
 from gpu_platform_agent.rm_file_custody_capture import _FileCapture
 from gpu_platform_agent.rm_firmware_control_capture import _FirmwareControlCapture
@@ -95,6 +98,7 @@ CLIENT_CONTEXT_PROFILE = "runtime-original-rm-client-context-1024/v1"
 FIRMWARE_CONTROL_PROFILE = "runtime-original-rm-firmware-control-1024/v1"
 CONTROL_COPY_PROFILE = "runtime-original-rm-control-copies-1024/v1"
 CONTROL_QUEUE_PROFILE = "runtime-original-rm-control-queue-1024/v1"
+CONTROL_QUEUE_COMPACT_PROFILE = "runtime-original-rm-control-queue-1024/v2"
 PROFILES = {
     PROFILE: contract.HISTORY_MODE,
     JOINT_PROFILE: contract.JOINT_MODE,
@@ -121,6 +125,7 @@ PROFILES = {
     FIRMWARE_CONTROL_PROFILE: contract.FIRMWARE_CONTROL_MODE,
     CONTROL_COPY_PROFILE: contract.CONTROL_COPY_MODE,
     CONTROL_QUEUE_PROFILE: contract.CONTROL_QUEUE_MODE,
+    CONTROL_QUEUE_COMPACT_PROFILE: contract.CONTROL_QUEUE_COMPACT_MODE,
 }
 
 
@@ -173,6 +178,8 @@ class OriginalRMHistoryCapture(OriginalGSPOriginCapture):
         return self.recorder.dispatch_scope(mode=self.MODE)
 
     def _trace_factory(self):
+        if self.MODE == contract.CONTROL_QUEUE_COMPACT_MODE:
+            return _CompactControlQueueCapture
         if self.MODE == contract.CONTROL_QUEUE_MODE:
             return _ControlQueueCapture
         if self.MODE == contract.CONTROL_COPY_MODE:
@@ -426,8 +433,9 @@ class OriginalRMHistoryCapture(OriginalGSPOriginCapture):
                     contract.FIRMWARE_CONTROL_MODE,
                     contract.CONTROL_COPY_MODE,
                     contract.CONTROL_QUEUE_MODE,
+                    contract.CONTROL_QUEUE_COMPACT_MODE,
                 }:
-                    if self.MODE == contract.CONTROL_QUEUE_MODE:
+                    if self.MODE in contract.CONTROL_QUEUE_MODES:
                         self.last_control_queue = control_queue.decode(
                             projection, self.scope, current=self._dispatch_scope
                         )

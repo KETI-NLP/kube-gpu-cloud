@@ -5,6 +5,7 @@ from gpu_platform_evidence.node_observation import require, sha, shape
 from gpu_platform_evidence.runtime_gsp_diagnostic import (
     CLIENT_CONTEXT_MODE,
     CONTROL_COPY_MODE,
+    CONTROL_QUEUE_COMPACT_MODE,
     CONTROL_QUEUE_MODE,
     FIRMWARE_CONTROL_MODE,
     PAGE_GUARD_MODE,
@@ -34,6 +35,7 @@ DERIVED_MODES = frozenset(
         FIRMWARE_CONTROL_MODE,
         CONTROL_COPY_MODE,
         CONTROL_QUEUE_MODE,
+        CONTROL_QUEUE_COMPACT_MODE,
     }
 )
 WINDOW_PROFILES = {

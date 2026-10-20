@@ -14,6 +14,7 @@ MATERIALS = {
     wire.FIRMWARE_CONTROL_MODE: "test_rm_firmware_control_decode",
     wire.CONTROL_COPY_MODE: "test_rm_control_copy_decode",
     wire.CONTROL_QUEUE_MODE: "test_rm_control_queue_decode",
+    wire.CONTROL_QUEUE_COMPACT_MODE: "test_compact_control_queue_decode",
 }
 
 

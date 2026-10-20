@@ -6,12 +6,14 @@ it is not a rewritten legacy Raw or a new signature over historical evidence.
 
 import struct
 from collections import Counter
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
 
 from gpu_platform_evidence.runtime_gsp_diagnostic import (
     CLIENT_CONTEXT_MODE,
     CONTROL_COPY_MODE,
+    CONTROL_QUEUE_COMPACT_MODE,
     CONTROL_QUEUE_MODE,
+    CONTROL_QUEUE_MODES,
     frame_sizes,
 )
 
@@ -84,7 +86,8 @@ class Inventory:
 
 def decode(projection, scope, *, current):
     check(type(projection) is dict and set(projection) == {"mode", "frames", "status"})
-    check(projection["mode"] == CONTROL_QUEUE_MODE)
+    check(projection["mode"] in CONTROL_QUEUE_MODES)
+    compact = projection["mode"] == CONTROL_QUEUE_COMPACT_MODE
     fs = projection["frames"]
     check(type(fs) is tuple and all(type(f) is bytes for f in fs))
     check(tuple(map(len, fs)) == frame_sizes(CONTROL_QUEUE_MODE))
@@ -96,8 +99,10 @@ def decode(projection, scope, *, current):
     check(fs[24][:64] == fs[24][64:])
     head = list(struct.unpack_from("<8Q", fs[24]))
     count, mixed = head[0], head[7]
-    check(count <= copying.LIMIT and mixed <= program.UNBOUND_LIMIT)
-    check(fs[26][mixed * 8 :] == bytes((program.UNBOUND_LIMIT - mixed) * 8))
+    limit = program.COMPACT_UNBOUND_LIMIT if compact else program.UNBOUND_LIMIT
+    width = program.COMPACT_UNBOUND_BYTES if compact else program.UNBOUND_BYTES
+    check(count <= copying.LIMIT and mixed <= limit)
+    check(fs[26][mixed * width :] == bytes((limit - mixed) * width))
     context = copies.context.decode(
         dict(mode=CLIENT_CONTEXT_MODE, frames=fs[:24], status=projection["status"]),
         scope,
@@ -112,9 +117,15 @@ def decode(projection, scope, *, current):
     derived = bytearray(copying.LIMIT * copying.UNBOUND_BYTES)
     nentries, nobligations = 0, 0
     events = []
+    unbound_copies = []
     for i in range(mixed):
-        task_id, flags = struct.unpack_from("<2I", fs[26], i * 8)
-        kind, qid = flags & 255, flags >> 8
+        if compact:
+            packed = struct.unpack_from("<I", fs[26], i * 4)[0]
+            check(packed >> 21 == 0)
+            task_id, kind, qid = packed & 511, (packed >> 9) & 15, (packed >> 13) & 255
+        else:
+            task_id, flags = struct.unpack_from("<2I", fs[26], i * 8)
+            kind, qid = flags & 255, flags >> 8
         check(0 < task_id <= len(tasks.tasks))
         check(kind in {copying.TX, copying.RX, program.UNBOUND_RECEIPT, program.OTHER_PARENT})
         task = tasks.tasks[task_id - 1]
@@ -124,8 +135,17 @@ def decode(projection, scope, *, current):
         else:
             q = queue(qid)
         if kind in {copying.TX, copying.RX}:
-            check(nentries < copying.LIMIT)
-            struct.pack_into("<Q2I", derived, nentries * 16, task.worker, task_id, kind)
+            if compact:
+                unbound_copies.append(
+                    copies.UnboundEntry(
+                        (scope.capture_epoch, nentries + 1),
+                        task.generation,
+                        "tx" if kind == copying.TX else "rx",
+                    )
+                )
+            else:
+                check(nentries < copying.LIMIT)
+                struct.pack_into("<Q2I", derived, nentries * 16, task.worker, task_id, kind)
             nentries += 1
             meaning = "tx-entry" if kind == copying.TX else "rx-entry"
         else:
@@ -140,7 +160,10 @@ def decode(projection, scope, *, current):
                 ("control-queue-unbound", (scope.capture_epoch, i + 1)), task.generation, meaning, q
             )
         )
-    head[7] = nentries
+    # v2 validates EVERY mixed entry above without imposing the older copy-only
+    # 384-row projection limit. Its complete immutable TX/RX view is attached
+    # after strict bound-copy decode; no entry is dropped or reclassified.
+    head[7] = 0 if compact else nentries
     parent_header = struct.pack("<8Q", *head)
     original = copies.decode(
         dict(
@@ -151,6 +174,8 @@ def decode(projection, scope, *, current):
         scope,
         current=current,
     )
+    if compact:
+        original = replace(original, unbound_entries=tuple(unbound_copies))
     check(fs[28][count * 4 :] == bytes((copying.LIMIT - count) * 4))
     bindings = []
     for i in range(count):
@@ -238,6 +263,8 @@ def decode(projection, scope, *, current):
                 (receipt.token, "control-scalars-or-serialization-changed-between-TX-RX")
             )
             continue
+        check(rx.control_status is not None)
+        assert rx.control_status is not None
         provisional.append(
             ExpectedResponse(
                 receipt.token,

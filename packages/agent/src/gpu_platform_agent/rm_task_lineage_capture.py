@@ -43,8 +43,12 @@ class _TaskLineageCapture(_TaskFileCapture):
         from gpu_platform_agent.rm_client_context_capture import _ClientContextCapture
         from gpu_platform_agent.rm_control_copy_capture import MODE as CONTROL_COPY_MODE
         from gpu_platform_agent.rm_control_copy_capture import _ControlCopyCapture
+        from gpu_platform_agent.rm_control_queue_capture import (
+            COMPACT_MODE,
+            _CompactControlQueueCapture,
+            _ControlQueueCapture,
+        )
         from gpu_platform_agent.rm_control_queue_capture import MODE as CONTROL_QUEUE_MODE
-        from gpu_platform_agent.rm_control_queue_capture import _ControlQueueCapture
         from gpu_platform_agent.rm_firmware_control_capture import MODE as FIRMWARE_MODE
         from gpu_platform_agent.rm_firmware_control_capture import _FirmwareControlCapture
         from gpu_platform_agent.rm_policy_copy_capture import MODE as COPY_MODE
@@ -72,6 +76,7 @@ class _TaskLineageCapture(_TaskFileCapture):
                 (_ClientContextCapture, CLIENT_MODE),
                 (_ControlCopyCapture, CONTROL_COPY_MODE),
                 (_ControlQueueCapture, CONTROL_QUEUE_MODE),
+                (_CompactControlQueueCapture, COMPACT_MODE),
                 (_FirmwareControlCapture, FIRMWARE_MODE),
             }
         )

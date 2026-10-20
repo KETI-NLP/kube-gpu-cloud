@@ -3,6 +3,7 @@
 import struct
 from pathlib import Path
 
+from gpu_platform_evidence.runtime_gsp_diagnostic import CONTROL_QUEUE_COMPACT_MODE as COMPACT_MODE
 from gpu_platform_evidence.runtime_gsp_diagnostic import CONTROL_QUEUE_MODE as MODE
 
 from gpu_platform_agent import gsp_queue_window as window
@@ -15,6 +16,7 @@ from gpu_platform_agent.runtime_rm_cleanup_probe import check
 
 
 class _ControlQueueTrace(_ControlCopyTrace):
+    COMPACT = False
     UNBOUND_BYTES, UNBOUND_LIMIT = program.UNBOUND_BYTES, program.UNBOUND_LIMIT
     SHAPES = (
         (2, 4, 8, 1, 0),
@@ -29,6 +31,7 @@ class _ControlQueueTrace(_ControlCopyTrace):
         self.receipt_targets, self.window_targets = receipt, lifetime
         self.extra_fds = self.extra_pins = None
         self.targets_pin = receipt, lifetime
+        self.layout_pin = self.COMPACT, self.UNBOUND_BYTES, self.UNBOUND_LIMIT
         super().__init__(native, targets)
 
     def kinds(self):
@@ -53,6 +56,7 @@ class _ControlQueueTrace(_ControlCopyTrace):
 
     def _fresh(self):
         super()._fresh()
+        check(self.layout_pin == (self.COMPACT, self.UNBOUND_BYTES, self.UNBOUND_LIMIT))
         check(self.targets_pin == (self.receipt_targets, self.window_targets))
         if self.extra_pins is not None:
             check(type(self.extra_fds) is tuple and len(self.extra_fds) == 6)
@@ -83,6 +87,7 @@ class _ControlQueueTrace(_ControlCopyTrace):
                 self.targets,
                 kind,
                 queues=(counter, identities, qids),
+                compact=self.COMPACT,
             )
         if kind == "recognition-entry":
             return program.receipt(
@@ -95,8 +100,14 @@ class _ControlQueueTrace(_ControlCopyTrace):
                 state,
                 records,
                 self.receipt_targets,
+                compact=self.COMPACT,
             )
         return window.instructions(n.map_fd, guard, n.scope, self.window_targets, kind)
+
+
+class _CompactControlQueueTrace(_ControlQueueTrace):
+    COMPACT = True
+    UNBOUND_BYTES, UNBOUND_LIMIT = program.COMPACT_UNBOUND_BYTES, program.COMPACT_UNBOUND_LIMIT
 
 
 class _ControlQueueCapture(_ControlCopyCapture):
@@ -124,7 +135,7 @@ class _ControlQueueCapture(_ControlCopyCapture):
         check(found == [["[nvidia]"]] and self._current() is None)
 
     def _new_copy_trace(self):
-        return _ControlQueueTrace(
+        return self._copy_type()(
             self.native, self.targets, self.receipt_targets, self.window_targets
         )
 
@@ -139,8 +150,8 @@ class _ControlQueueCapture(_ControlCopyCapture):
         check(not self.queue_read_attempted and not self.closed)
         self.queue_read_attempted = True
         trace = self.copy_trace
-        check(type(trace) is _ControlQueueTrace and trace is self.copy_pin)
-        assert trace is not None and trace.extra_fds is not None
+        check(type(trace) is self._copy_type() and trace is self.copy_pin)
+        assert isinstance(trace, _ControlQueueTrace) and trace.extra_fds is not None
         trace._fresh()
         counter, _, qids, guard, state, receipts = trace.extra_fds
         a = trace.read(counter, 0, 8)
@@ -161,3 +172,7 @@ class _ControlQueueCapture(_ControlCopyCapture):
             frames=(*original["frames"], a + z, qraw, w + wz, r + rz, rraw),
             status=status,
         ), self.final_links()
+
+
+class _CompactControlQueueCapture(_ControlQueueCapture):
+    MODE = COMPACT_MODE

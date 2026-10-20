@@ -49,7 +49,9 @@ CLIENT_CONTEXT_MODE = "rm-native-task-client-context-1024"
 FIRMWARE_CONTROL_MODE = "rm-native-task-firmware-control-1024"
 CONTROL_COPY_MODE = "rm-native-task-control-copies-1024"
 CONTROL_QUEUE_MODE = "rm-native-task-control-queue-1024"
-BASE64_MODES = frozenset({CONTROL_COPY_MODE, CONTROL_QUEUE_MODE})
+CONTROL_QUEUE_COMPACT_MODE = "rm-native-task-control-queue-1024-v2"
+CONTROL_QUEUE_MODES = frozenset({CONTROL_QUEUE_MODE, CONTROL_QUEUE_COMPACT_MODE})
+BASE64_MODES = frozenset({CONTROL_COPY_MODE, *CONTROL_QUEUE_MODES})
 LARGE_CHUNK_MODES = frozenset(
     {
         TASK_LINEAGE_LARGE_MODE,
@@ -62,6 +64,7 @@ LARGE_CHUNK_MODES = frozenset(
         FIRMWARE_CONTROL_MODE,
         CONTROL_COPY_MODE,
         CONTROL_QUEUE_MODE,
+        CONTROL_QUEUE_COMPACT_MODE,
     }
 )
 CHUNK_MODES = frozenset(
@@ -91,6 +94,7 @@ CHUNK_MODES = frozenset(
         FIRMWARE_CONTROL_MODE,
         CONTROL_COPY_MODE,
         CONTROL_QUEUE_MODE,
+        CONTROL_QUEUE_COMPACT_MODE,
     }
 )
 FALSE = "accounting_eligible release_verified execution_enabled physical_authority original_source_authenticated generation_established all_target_GPU_resources_proven"
@@ -102,7 +106,7 @@ def record_id(binding, kind, value):
 
 
 def frame_sizes(mode):
-    if mode == CONTROL_QUEUE_MODE:
+    if mode in CONTROL_QUEUE_MODES:
         return (*frame_sizes(CONTROL_COPY_MODE)[:26], 512 * 8, 16, 384 * 4, 64, 64, 128 * 24)
     if mode == CONTROL_COPY_MODE:
         return (*frame_sizes(CLIENT_CONTEXT_MODE), 128, 384 * 304, 384 * 16)
@@ -164,7 +168,7 @@ def frame_sizes(mode):
 
 
 def links(rows, prior=None, *, mode=None):
-    if mode == CONTROL_QUEUE_MODE:
+    if mode in CONTROL_QUEUE_MODES:
         require(type(rows) is list and len(rows) == 46 and all(type(r) is dict for r in rows))
         require(prior is None or type(prior) is list and len(prior) == 46)
         require(prior is None or all(type(r) is dict for r in prior))

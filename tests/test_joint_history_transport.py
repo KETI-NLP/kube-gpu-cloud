@@ -17,7 +17,7 @@ from test_observation_ingest import registration
 
 
 def coverage(mode=gsp.JOINT_MODE):
-    if mode == gsp.CONTROL_QUEUE_MODE:
+    if mode in gsp.CONTROL_QUEUE_MODES:
         return coverage(gsp.CONTROL_COPY_MODE) + [
             dict(
                 kind="control-queue:" + kind,

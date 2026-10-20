@@ -8,6 +8,7 @@ import test_unix_registration_s1 as prior
 from gpu_platform_agent import rm_history_actor_port as actor
 from gpu_platform_agent import runtime_rm_history_capture as m
 from gpu_platform_agent.runtime_gsp_raw import GSPRawRejected
+from test_compact_control_queue_decode import material as compact_material
 from test_policy_copy_s1 import (
     elf,
     gpu_setup,
@@ -28,17 +29,30 @@ from test_runtime_rm_history_capture import start
 pytestmark = pytest.mark.parametrize("installed", [False, policy.V2], indirect=True)
 
 
+@pytest.fixture(params=[False, True], ids=["v1", "v2"])
+def compact(request):
+    return request.param
+
+
 @pytest.fixture
-def sensor(installed, monkeypatch):
+def sensor(installed, monkeypatch, compact):
     _, events, control, capture = policy.sensor.__wrapped__(installed, monkeypatch)
-    monkeypatch.setattr(policy, "material", material)
+    selected = (
+        (lambda scope: compact_material(scope, obligations=((1, 1),) * 574))
+        if compact
+        else material
+    )
+    monkeypatch.setattr(policy, "material", selected)
     trace = m._CopyPolicyCapture
     # The fake trace's existing mode is selected at its factory call only.
     coverage = policy.coverage
-    monkeypatch.setattr(policy, "coverage", lambda _: coverage(m.contract.CONTROL_QUEUE_MODE))
-    monkeypatch.setattr(m, "_ControlQueueCapture", trace)
-    monkeypatch.setattr(actor, "_ControlQueueCapture", trace)
-    value = m.OriginalRMHistoryCapture(capture, profile=m.CONTROL_QUEUE_PROFILE)
+    mode = m.contract.CONTROL_QUEUE_COMPACT_MODE if compact else m.contract.CONTROL_QUEUE_MODE
+    monkeypatch.setattr(policy, "coverage", lambda _: coverage(mode))
+    factory = "_CompactControlQueueCapture" if compact else "_ControlQueueCapture"
+    monkeypatch.setattr(m, factory, trace)
+    monkeypatch.setattr(actor, factory, trace)
+    profile = m.CONTROL_QUEUE_COMPACT_PROFILE if compact else m.CONTROL_QUEUE_PROFILE
+    value = m.OriginalRMHistoryCapture(capture, profile=profile)
     capture.rm_history = capture.rm_history_pin = value
     append = capture.authority.journal.append
 

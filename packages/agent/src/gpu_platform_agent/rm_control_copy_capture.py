@@ -136,10 +136,17 @@ class _ControlCopyCapture(_ClientContextCapture):
             return _ControlCopyTrace
         from gpu_platform_agent.rm_control_queue_capture import MODE as QUEUE_MODE
         from gpu_platform_agent.rm_control_queue_capture import (
+            _CompactControlQueueCapture,
+            _CompactControlQueueTrace,
             _ControlQueueCapture,
             _ControlQueueTrace,
         )
 
+        if type(self) is _CompactControlQueueCapture:
+            from gpu_platform_evidence.runtime_gsp_diagnostic import CONTROL_QUEUE_COMPACT_MODE
+
+            check(self.MODE == CONTROL_QUEUE_COMPACT_MODE)
+            return _CompactControlQueueTrace
         check(type(self) is _ControlQueueCapture and self.MODE == QUEUE_MODE)
         return _ControlQueueTrace
 

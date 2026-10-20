@@ -58,6 +58,25 @@ def test_derived_capture_cannot_install_as_an_original_source(monkeypatch):
         empty_capture(monkeypatch, Derived)._owned()
 
 
+def test_compact_type_is_explicit_same_hooks_FDs_and_raw_budget_not_fallback(monkeypatch):
+    value = object.__new__(history.OriginalRMHistoryCapture)
+    value.MODE = wire.CONTROL_QUEUE_COMPACT_MODE
+    assert history.PROFILES[history.CONTROL_QUEUE_COMPACT_PROFILE] == value.MODE
+    assert value._trace_factory() is m._CompactControlQueueCapture
+    assert value._trace_types() == {_HistoryPort, m._CompactControlQueueCapture}
+    capture = empty_capture(monkeypatch, m._CompactControlQueueCapture)
+    assert capture._copy_type() is m._CompactControlQueueTrace
+    assert (capture._copy_type().UNBOUND_BYTES, capture._copy_type().UNBOUND_LIMIT) == (4, 1024)
+    assert wire.frame_sizes(capture.MODE) == wire.frame_sizes(wire.CONTROL_QUEUE_MODE)
+    trace = object.__new__(m._CompactControlQueueTrace)
+    old = object.__new__(m._ControlQueueTrace)
+    assert trace.kinds() == old.kinds()
+    assert [trace.function(k) for k in trace.kinds()] == [old.function(k) for k in old.kinds()]
+    capture.MODE = wire.CONTROL_QUEUE_MODE
+    with pytest.raises(ValueError):
+        capture._owned()
+
+
 @pytest.mark.parametrize("fault", ["fd", "identity", "target"])
 def test_every_extra_map_and_original_target_is_rechecked_before_data_read(monkeypatch, fault):
     trace = object.__new__(m._ControlQueueTrace)
@@ -65,6 +84,7 @@ def test_every_extra_map_and_original_target_is_rechecked_before_data_read(monke
     trace.extra_pins = tuple((fd, fd + 100) for fd in trace.extra_fds)
     trace.receipt_targets, trace.window_targets = (16, 32, 48), (64, 80, 96)
     trace.targets_pin = trace.receipt_targets, trace.window_targets
+    trace.layout_pin = trace.COMPACT, trace.UNBOUND_BYTES, trace.UNBOUND_LIMIT
     monkeypatch.setattr(prior._ControlCopyTrace, "_fresh", lambda _: None)
     trace._identity = lambda fd, shape: (fd, fd + 101 if fault == "identity" else fd + 100)
     if fault == "fd":
@@ -103,11 +123,12 @@ def test_all_target_resolution_and_availability_precede_inherited_hook_effects(
 
 
 @pytest.mark.parametrize("failure", [False, "early", "rows"])
+@pytest.mark.parametrize("cls", [m._ControlQueueCapture, m._CompactControlQueueCapture])
 def test_sample_retains_fixed_partial_tables_without_semantics_and_consumes_parent_first(
-    monkeypatch, failure
+    monkeypatch, failure, cls
 ):
-    capture = empty_capture(monkeypatch)
-    trace = object.__new__(m._ControlQueueTrace)
+    capture = empty_capture(monkeypatch, cls)
+    trace = object.__new__(capture._copy_type())
     trace.extra_fds = (61, 62, 63, 64, 65, 66)
     capture.copy_trace = capture.copy_pin = trace
     seen = []
@@ -147,6 +168,18 @@ def test_sample_retains_fixed_partial_tables_without_semantics_and_consumes_pare
     with pytest.raises(ValueError):
         capture.sample()
     assert seen == before
+
+
+@pytest.mark.parametrize(
+    "field,value", [("COMPACT", False), ("UNBOUND_BYTES", 8), ("UNBOUND_LIMIT", 512)]
+)
+def test_compact_original_map_layout_is_pinned_before_any_extra_read(monkeypatch, field, value):
+    trace = object.__new__(m._CompactControlQueueTrace)
+    trace.layout_pin = trace.COMPACT, trace.UNBOUND_BYTES, trace.UNBOUND_LIMIT
+    monkeypatch.setattr(prior._ControlCopyTrace, "_fresh", lambda _: None)
+    setattr(trace, field, value)
+    with pytest.raises(ValueError):
+        trace._fresh()
 
 
 @pytest.mark.parametrize("fault", ["missing", "order", "duplicate", "program", "miss", "kind"])
