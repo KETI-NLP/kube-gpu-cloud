@@ -17,6 +17,18 @@ from test_observation_ingest import registration
 
 
 def coverage(mode=gsp.JOINT_MODE):
+    if mode == gsp.OUTER_CLOSE_MODE:
+        return coverage(gsp.CLOSE_SPAN_MODE) + [
+            dict(
+                kind="file-close:" + kind,
+                link_id=1490 + i,
+                program_id=1590 + i,
+                program_tag="b" * 16,
+                kernel_probe_missed=0,
+                BPF_recursion_missed=0,
+            )
+            for i, kind in enumerate(("destroy-return", "destroy-entry"))
+        ]
     if mode == gsp.CLOSE_SPAN_MODE:
         return coverage(gsp.CONTROL_QUEUE_COMPACT_MODE) + [
             dict(

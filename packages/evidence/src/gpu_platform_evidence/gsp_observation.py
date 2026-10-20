@@ -21,7 +21,7 @@ CHUNK_SCHEMAS = frozenset({CHUNK_SCHEMA, LARGE_CHUNK_SCHEMA, LINK_CHUNK_SCHEMA})
 
 
 def chunk_schema(mode):
-    if mode == gsp.CLOSE_SPAN_MODE:
+    if mode in gsp.CLOSE_SPAN_MODES:
         return LINK_CHUNK_SCHEMA
     return LARGE_CHUNK_SCHEMA if mode in gsp.LARGE_CHUNK_MODES else CHUNK_SCHEMA
 

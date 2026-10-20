@@ -1,6 +1,14 @@
 # GPT-5.6-Sol High 개발 인계서
 
-## v0.825 현재 — 원래 close span·전송 v3·control Root 잔여
+## v0.826 현재 — 외부 close34/34와 Root 연결·firmware 응답 잔여
+
+[현재 계약·실제 결과·다음 시험](../../design/original-outer-close-root.md) · [검증](../../evidence/original-outer-close-root-2026-10-21.json).
+
+원래 file/private 쌍의 외부 close를 구현하고 같은 승인 Spark에서34/34 진입·반환·Root 호출1/4의 source/client private1/2 연결을 확인했다. 이전 callback12/미관측22·미해결621·reference4/퇴역0은 유지한다. 관련849는 고정 source에서 수집·실행·통과/실패·오류·skip0이며 전체27234은 수집만이다. source96 메모리 overlay/Raw fsync·close 반환은 제품 source/S1·firmware/GPU 물리/fence·LWS 정산 수용이 아니다. 최신 status와 위 자료를 우선한다.
+
+다음은 이번 원래 Root/private close의 typed firmware Root-Free 요청·기대 응답·consumer/status 결속 → 원래 source/S1/선행 witness/독립 allocation/end·fence·전체 FD-VMA/사용자 GPU·LWS 비영 정산/지원 실제 다중노드 → 동일 P2 → 고정 P3/RC·최종 안정 source 전수다. 완료 OS·bare 진단 반복·새 전역 완전성 조건은 없다. **첫 배포판 미완료**다.
+
+## v0.825 이력 — 원래 close span·전송 v3·control Root 잔여
 
 [현재 계약·실제 결과·다음 시험](../../design/original-private-close-span.md) · [검증](../../evidence/original-private-close-span-2026-10-21.json).
 

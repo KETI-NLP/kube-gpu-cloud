@@ -1,6 +1,14 @@
 # 05 — 개발·시험·빌드·증거 기록 실행 안내
 
-## v0.825 현재 — 실제 close와 회귀710/TEST 보정 후15의 분리
+## v0.826 현재 — 고정 source849 회귀와 실제 외부 close34/34
+
+[구현·시험·다음 티켓](../../design/original-outer-close-root.md) · [종료 감사](../../evidence/original-outer-close-root-2026-10-21.json).
+
+고정 source2080 `6179e3ad`의 관련33파일 계획1017 중849를 선택·수집·실행해 모두 통과했다. 다른 기존 derived 변형168은 제외했다. literal ID/2547 setup·call·teardown/JUnit·원래8driver exit0·전후 source를 대조했고 실패/오류/skip0·새 /tmp PG pidfile 잔여0이다. 실제 원래 process 종료를 확인했으며 시간/조용함에 따른 중단·재시작0이다. 전체893파일27234은 수집만·전수 실행0, 준비46/76 및 TEST syntax 수집 전 오류는 별도다. 정적4/mypy11·offline wheel3/source byte/import1 통과·설치0이다. 원문/시험 종료204자료와 이전238+244/327+Gap90·SQL62/lock/원본11/동결45를 보존했다.
+
+공개 outer file/private 쌍·control 분기에서 내부 callback 없음·정상 nested callback·deferred 반환 phase3/7·주소 재사용·foreign alias/중복/경쟁/map 실패·변조/clock/current 거절을 로컬에서 검증한다. 원래 S1 CAS/fork/uncertain Read·Raw COMMIT 선행·동일 Raw 재전송/keyless 재시작·불변 Gap·비영 Credit 보존과 두 mode의 v3 metadata 제한도 검사했다. 실제 Spark는34/34 모두 반환 시phase27/status0이며 Root1/2 연결·Raw fsync 후 live 해석·probe miss/정리 오류0이다. 로컬 deferred 성공을 실제 deferred 관측으로 쓰거나 이 진단을 제품 source/S1/central ACK·firmware/GPU 반환/fence·정산으로 승격하지 않는다. DB35 접근0이다.
+
+## v0.825 이력 — 실제 close와 회귀710/TEST 보정 후15의 분리
 
 [구현·시험 범위·실제 결과](../../design/original-private-close-span.md) · [증거와 다음 시험](../../evidence/original-private-close-span-2026-10-21.json).
 

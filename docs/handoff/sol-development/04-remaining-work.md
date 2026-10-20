@@ -1,6 +1,14 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
-## v0.825 현재 — close12/34와 control-Root 공백·전송 보정
+## v0.826 현재 — 외부 close·Root 연결 완료, typed firmware 응답 잔여
+
+[계약·실제 결과·다음 시험](../../design/original-outer-close-root.md) · [검증](../../evidence/original-outer-close-root-2026-10-21.json).
+
+원래 file/private 세대를 함께 검사하는 외부 close를 구현하고 같은 승인 Spark에서34/34 진입·반환과 Root 호출1/4의 source/client private1/2 연결을 확인했다. 반환 당시 phase3/7/27을 보존하고 반환0을 deferred/firmware 성공으로 쓰지 않는다. 이전 callback12/미관측22·미해결621·reference4/퇴역0·옛 Raw/Gap/Unknown은 그대로다. 관련849수집·실행·통과/오류·실패·skip0이며 전체27234은 수집만이다. 제품 source/S1·physical/fence·LWS 정산·첫 배포판 완료가 아니다.
+
+**다음 P1-O3/R2-A 개발·시험:** 이번 원래 Root/private close에 typed firmware Root-Free 요청·기대 응답·consumer/status를 allocation generation으로 결속한다. 시간/sequence·숫자 handle만으로 unbound RPC를 뒤늦게 채택하지 않는다. 기존 Raw 한도 안에서 실패/경쟁/재시작과 실제 관측을 묶는다. 이어 원래 source/S1/current/내구 Raw/archive/headACK·선행 witness·독립 allocation/end/fence/전체 FD-VMA → 같은 사용자 GPU/LWS 비영 중앙 정산/지원 실제 다중노드 → 동일 설치P2 → 고정P3/RC·최종 안정 source 전수다. 같은 승인 안에서는 재승인을 기다리지 않으며 현재 신원·영향 확인은 유지한다. 완료 OS/ALL 거절·bare 진단/전역 완전성 조건·선택 기능 추가는 없다.
+
+## v0.825 이력 — close12/34와 control-Root 공백·전송 보정
 
 [계약·실제 결과·다음 시험](../../design/original-private-close-span.md) · [검증](../../evidence/original-private-close-span-2026-10-21.json).
 

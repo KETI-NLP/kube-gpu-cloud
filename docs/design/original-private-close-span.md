@@ -1,5 +1,7 @@
 # v0.825 — 원래 private-file 세대의 공개 close 구간
 
+후속 v0.826의 [원래 외부 close·Root 연결](original-outer-close-root.md)과 [검증](../evidence/original-outer-close-root-2026-10-21.json)이 현재 상태다. 아래 v1 Raw/12관측·22미관측/시험 이력은 수정하지 않는다. 새 v2는 원래 file/private 쌍으로 외부34개와 Root1/2를 관측했지만 typed firmware 완료/물리 반환 수용은 아직 아니다.
+
 기준 `3141f54`/schema062. [현재 상태](status.md) · [검증 기록](../evidence/original-private-close-span-2026-10-21.json) · [기존 원문 계약](compact-original-queue-capture.md).
 
 P1-O3/R2-A의 대상별 정리 연결을 구현한다. 이미 승인된 개발 Spark/helper에서 `nvidia_close_callback`·`nvidia_close_deferred`의 entry/return 및 기존 비교 함수의 비활성 등록 6건이 모두 성공했다. 함수 목록 존재와 실제 등록 가능 여부를 구분했다. 그 뒤 공개 callback 2개만 기존 수집에 추가했다. 새로운 capability/RBAC·드라이버/OS 변경·설치·회계기는 없다.

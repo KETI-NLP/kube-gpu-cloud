@@ -51,8 +51,10 @@ CONTROL_COPY_MODE = "rm-native-task-control-copies-1024"
 CONTROL_QUEUE_MODE = "rm-native-task-control-queue-1024"
 CONTROL_QUEUE_COMPACT_MODE = "rm-native-task-control-queue-1024-v2"
 CLOSE_SPAN_MODE = "rm-native-task-private-close-span-1024"
+OUTER_CLOSE_MODE = "rm-native-task-private-close-span-1024-v2"
+CLOSE_SPAN_MODES = frozenset({CLOSE_SPAN_MODE, OUTER_CLOSE_MODE})
 CONTROL_QUEUE_MODES = frozenset({CONTROL_QUEUE_MODE, CONTROL_QUEUE_COMPACT_MODE})
-BASE64_MODES = frozenset({CONTROL_COPY_MODE, CLOSE_SPAN_MODE, *CONTROL_QUEUE_MODES})
+BASE64_MODES = frozenset({CONTROL_COPY_MODE, *CLOSE_SPAN_MODES, *CONTROL_QUEUE_MODES})
 LARGE_CHUNK_MODES = frozenset(
     {
         TASK_LINEAGE_LARGE_MODE,
@@ -67,6 +69,7 @@ LARGE_CHUNK_MODES = frozenset(
         CONTROL_QUEUE_MODE,
         CONTROL_QUEUE_COMPACT_MODE,
         CLOSE_SPAN_MODE,
+        OUTER_CLOSE_MODE,
     }
 )
 CHUNK_MODES = frozenset(
@@ -98,6 +101,7 @@ CHUNK_MODES = frozenset(
         CONTROL_QUEUE_MODE,
         CONTROL_QUEUE_COMPACT_MODE,
         CLOSE_SPAN_MODE,
+        OUTER_CLOSE_MODE,
     }
 )
 FALSE = "accounting_eligible release_verified execution_enabled physical_authority original_source_authenticated generation_established all_target_GPU_resources_proven"
@@ -109,6 +113,8 @@ def record_id(binding, kind, value):
 
 
 def frame_sizes(mode):
+    if mode == OUTER_CLOSE_MODE:
+        return (*frame_sizes(CLOSE_SPAN_MODE), 64, 512)
     if mode == CLOSE_SPAN_MODE:
         return (*frame_sizes(CONTROL_QUEUE_COMPACT_MODE), 64, 1024)
     if mode in CONTROL_QUEUE_MODES:
@@ -173,6 +179,21 @@ def frame_sizes(mode):
 
 
 def links(rows, prior=None, *, mode=None):
+    if mode == OUTER_CLOSE_MODE:
+        require(type(rows) is list and len(rows) == 50 and all(type(r) is dict for r in rows))
+        require(prior is None or type(prior) is list and len(prior) == 50)
+        require(prior is None or all(type(r) is dict for r in prior))
+        links(rows[:48], None if prior is None else prior[:48], mode=CLOSE_SPAN_MODE)
+        names = ["file-close:destroy-return", "file-close:destroy-entry"]
+        require([r.get("kind") for r in rows[48:]] == names)
+        require(prior is None or [r.get("kind") for r in prior[48:]] == names)
+
+        def outer_normalized(values):
+            return [dict(r, kind=k) for r, k in zip(values, ("return", "entry"), strict=True)]
+
+        links(outer_normalized(rows[48:]), None if prior is None else outer_normalized(prior[48:]))
+        require(len({r["program_id"] for r in rows}) == len({r["link_id"] for r in rows}) == 50)
+        return
     if mode == CLOSE_SPAN_MODE:
         require(type(rows) is list and len(rows) == 48 and all(type(r) is dict for r in rows))
         require(prior is None or type(prior) is list and len(prior) == 48)

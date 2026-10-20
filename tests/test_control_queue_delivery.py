@@ -15,11 +15,14 @@ from test_joint_history_transport import joint
 from test_observation_ingest import obs, registration
 from test_rm_close_span_decode import material as close_material
 from test_rm_control_queue_decode import material
+from test_rm_outer_close_decode import material as outer_material
 
 
 def history(reg, *, compact=False):
     raw = (
-        close_material()
+        outer_material()
+        if compact == "outer"
+        else close_material()
         if compact == "close"
         else compact_material(obligations=((1, 1),) * 574)
         if compact
@@ -28,12 +31,16 @@ def history(reg, *, compact=False):
     return joint(reg, material=raw["frames"], mode=raw["mode"])
 
 
-@pytest.fixture(params=[False, True, "close"], ids=["v1", "v2", "close"], autouse=True)
+@pytest.fixture(
+    params=[False, True, "close", "outer"], ids=["v1", "v2", "close", "outer"], autouse=True
+)
 def encoding(request, monkeypatch):
     original = history
     monkeypatch.setitem(globals(), "history", lambda reg: original(reg, compact=request.param))
     return (
-        gsp.CLOSE_SPAN_MODE
+        gsp.OUTER_CLOSE_MODE
+        if request.param == "outer"
+        else gsp.CLOSE_SPAN_MODE
         if request.param == "close"
         else gsp.CONTROL_QUEUE_COMPACT_MODE
         if request.param
@@ -45,7 +52,9 @@ def test_same_original_control_copy_Raw_46_links_never_physical_promotion(encodi
     _, reg = registration()
     rows, bundle, _ = history(reg)
     value = gsp_observation.prefix(rows, reg)
-    assert len(value["raw"]["links"]) == (48 if encoding == gsp.CLOSE_SPAN_MODE else 46)
+    assert len(value["raw"]["links"]) == (
+        50 if encoding == gsp.OUTER_CLOSE_MODE else 48 if encoding == gsp.CLOSE_SPAN_MODE else 46
+    )
     assert len(value["raw"]["frames"]) == len(gsp.frame_sizes(encoding))
     assert value["raw"] == bundle["records"][3]["body"]["payload"]
     assert all(value["raw"][k] is False for k in gsp.FALSE.split())

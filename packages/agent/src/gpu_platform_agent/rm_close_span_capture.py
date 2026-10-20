@@ -5,6 +5,7 @@ import struct
 from pathlib import Path
 
 from gpu_platform_evidence.runtime_gsp_diagnostic import CLOSE_SPAN_MODE as MODE
+from gpu_platform_evidence.runtime_gsp_diagnostic import OUTER_CLOSE_MODE
 
 from gpu_platform_agent import rm_close_span_program as program
 from gpu_platform_agent.rm_client_context_capture import _ClientContextNative
@@ -17,6 +18,7 @@ class _CloseSpanTrace(_UVMTrace):
     KERNEL_MODULE = "nvidia"
 
     def __init__(self, native):
+        check(type(self) in {_CloseSpanTrace, _OuterCloseTrace})
         check(type(native) is _ClientContextNative)
         self.native = native
         self.extra_fds: tuple[int, ...] | None = None
@@ -29,7 +31,11 @@ class _CloseSpanTrace(_UVMTrace):
 
     def function(self, kind):
         check(kind in self.kinds())
-        return program.SYMBOL
+        return program.OUTER_SYMBOL if type(self) is _OuterCloseTrace else program.SYMBOL
+
+    def _shapes(self):
+        check(type(self) in {_CloseSpanTrace, _OuterCloseTrace})
+        return program.OUTER_SHAPES if type(self) is _OuterCloseTrace else program.SHAPES
 
     def _identity(self, fd, shape):
         raw = c.create_string_buffer(88)
@@ -41,7 +47,7 @@ class _CloseSpanTrace(_UVMTrace):
     def extra_maps(self):
         check(self.extra_fds is self.extra_pins is None)
         self.extra_fds = tuple(
-            self._keep(self._bpf(0, struct.pack("=5I", *s))) for s in program.SHAPES
+            self._keep(self._bpf(0, struct.pack("=5I", *s))) for s in self._shapes()
         )
         self.extra_pins = self._map_identities()
 
@@ -51,7 +57,7 @@ class _CloseSpanTrace(_UVMTrace):
             self._identity(fd, s)
             for fd, s in zip(
                 (self.map_fd, self.threads_fd, *self.extra_fds),
-                ((2, 4, 64, 1, 0), (1, 8, 8, 64, 0), *program.SHAPES),
+                ((2, 4, 64, 1, 0), (1, 8, 8, 64, 0), *self._shapes()),
                 strict=True,
             )
         )
@@ -81,6 +87,7 @@ class _CloseSpanTrace(_UVMTrace):
             self.extra_fds[1],
             n.task_binding[2],
             kind.endswith("return"),
+            outer=type(self) is _OuterCloseTrace,
         )
 
     def read(self, fd, index, size):
@@ -159,4 +166,84 @@ class _CloseSpanCapture(_CompactControlQueueCapture):
         status["stable"] = status["stable"] and before == after
         return dict(
             mode=MODE, frames=(*original["frames"], before + after, items), status=status
+        ), self.final_links()
+
+
+class _OuterCloseTrace(_CloseSpanTrace):
+    """Original public file entry/return, including the control-device branch."""
+
+
+class _OuterCloseCapture(_CloseSpanCapture):
+    MODE = OUTER_CLOSE_MODE
+
+    def __init__(self, current, scope):
+        self.outer_trace: _OuterCloseTrace | None = None
+        self.outer_pin: _OuterCloseTrace | None = None
+        self.outer_read_attempted = False
+        super().__init__(current, scope)
+
+    def _prepare(self):
+        super()._prepare()
+        found = []
+        with Path("/sys/kernel/tracing/available_filter_functions").open() as stream:
+            for i, line in enumerate(stream):
+                check(i < 2_000_000 and len(line) < 4096)
+                fields = line.split()
+                if fields and fields[0] == "nvidia_close":
+                    found.append(fields[1:])
+        check(found == [["[nvidia]"]] and self._current() is None)
+
+    def __enter__(self):
+        try:
+            super().__enter__()
+            trace = _OuterCloseTrace(self.native)
+            self.stack.callback(trace.close)
+            trace.__enter__()
+            self.outer_trace = self.outer_pin = trace
+            self.baseline_coverage = self.final_links()
+            return self
+        except BaseException:
+            self.close()
+            raise
+
+    def final_links(self):
+        rows = super().final_links()
+        check(self.outer_trace is self.outer_pin)
+        if self.outer_trace is not None:
+            check(
+                type(self.outer_trace) is _OuterCloseTrace
+                and self.outer_trace.native is self.native
+            )
+            rows += [
+                dict(r, kind="file-close:" + r["kind"]) for r in self.outer_trace._coverage_rows()
+            ]
+        return rows
+
+    def arm(self):
+        check(not self.outer_read_attempted and self.outer_trace is self.outer_pin)
+        check(type(self.outer_trace) is _OuterCloseTrace)
+        assert self.outer_trace is not None
+        self.outer_trace._fresh()
+        super().arm()
+
+    def sample(self):
+        check(not self.outer_read_attempted and not self.closed)
+        self.outer_read_attempted = True
+        trace = self.outer_trace
+        check(type(trace) is _OuterCloseTrace and trace is self.outer_pin)
+        assert trace is not None
+        trace._fresh()
+        check(trace.extra_fds is not None)
+        assert trace.extra_fds is not None
+        counters, rows = trace.extra_fds
+        before = trace.read(counters, 0, 32)
+        original, _ = super().sample()
+        items = b"".join(trace.read(rows, i, 8) for i in range(program.LIMIT))
+        after = trace.read(counters, 0, 32)
+        status = dict(original["status"])
+        status["stable"] = status["stable"] and before == after
+        return dict(
+            mode=OUTER_CLOSE_MODE,
+            frames=(*original["frames"], before + after, items),
+            status=status,
         ), self.final_links()

@@ -1,4 +1,14 @@
-# v0.825 현재 — 원래 close 구간·전송 v3 구현과 영향 재검증 완료
+# v0.826 현재 — 외부 close34/34·원래 Root1/2 연결 완료
+
+[계약·실제 결과·다음 시험](original-outer-close-root.md) · [검증](../evidence/original-outer-close-root-2026-10-21.json).
+
+원래 성공한 open의 **file와 private 세대를 함께** 검사하는 공개 `nvidia_close` entry/return을 구현했다. 같은 승인 Spark에서50hook/84map/237FD·Raw36frame383904byte로 **34세대 모두 외부 close 진입·반환**, Root 생성호출1/4의 source/client private1/2 연결을 확인했다. 반환 당시 phase와 실제 int status를 보존하므로 반환0을 deferred/firmware 완료로 취급하지 않는다. 이전 내부 callback12/미관측22·원래 미해결621/native reference4·퇴역0은 그대로다. full Scope/원문 fsync 뒤 live 해석·miss/정리 오류0·자기 FD/cgroup/controls/siblings 원복이다. source96 메모리 overlay이며 제품 설치/source/S1·physical/fence·LWS 정산 수용은 아니다.
+
+고정 source2080 SHA `6179e3ad`에서 **관련33파일 계획1017 중849 선택·수집·실행·통과/실패·오류·skip0**다. 다른 기존 derived 변형168은 이번 선택 밖이다. literal ID/2547 phase/JUnit·8driver 종료·전후 source를 대조했다. **전체893파일27234은 수집만·전수 실행0**이다. 준비46/76·초기 TEST 수집 전 syntax 오류를 합산하지 않는다. 생산11/TEST12·다른 기존2057source·옛 v1 BPF golden2·SQL62/lock/원본11/동결45를 보존했다. offline wheel3/source byte/import1·정적4/mypy11 통과, 종료204자료/audit `fea29e17`/result `fc507377` 및 이전238+244/327+Gap90자료를 대조했다. 설치/rollout·업무/Unknown/Credit/slot/DB35 변경0이다.
+
+**다음 P1-O3/R2-A:** 이번 원래 Root/private close에 typed firmware Root-Free 요청·기대 응답·consumer/status를 원래 allocation generation으로 결속한다. 외부 반환0이나 시간/sequence만으로 unbound RPC를 승격하지 않는다. 이어 exact580 적격 backend·원래 source/S1/current/선행 witness·독립 allocation/end/fence/전체 FD-VMA → 같은 사용자 GPU/LWS 비영 중앙 정산/지원 실제 다중노드 → 동일 설치P2 → 고정P3/RC·최종 안정 source 전수다. 완료 OS/ALL 거절·bare 진단 반복·새 전역 queue/heap 조건·선택 기능 추가는 없다. **첫 배포판 미완료**다.
+
+# v0.825 이력 — 원래 close 구간·전송 v3 구현과 영향 재검증 완료
 
 [계약·실제 결과·다음 시험](original-private-close-span.md) · [검증](../evidence/original-private-close-span-2026-10-21.json).
 

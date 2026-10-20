@@ -1,6 +1,12 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
-## v0.825 현재 — 기존 승인 안에서 대상 close와 원문 전송 보정
+## v0.826 현재 — 기존 승인 안에서 외부 close34/34·Root 연결
+
+[계약·실제 결과·다음 시험](original-outer-close-root.md) · [검증](../evidence/original-outer-close-root-2026-10-21.json).
+
+반복 승인이나 모든 전역 queue/heap 관측이라는 새 조건 없이 원래 file/private 쌍의 외부 close를 구현했다. 같은 승인 Spark에서34/34 진입·반환과 Root1/2 연결을 확인했으며 기존 callback12/미관측22·원래 미해결621·Unknown은 보존한다. 반환 당시 상태와 실제 status를 유지해 반환0을 deferred/firmware 완료로 쓰지 않는다. 관련849수집·실행·통과/실패·오류·skip0, 전체27234수집만이다. 제품 설치/source/S1·physical/fence·정산 수용은 아니다. 다음은 typed firmware Root-Free 요청/기대 응답/consumer/status의 원래 generation 결속이며 P1→동일P2→고정P3/RC 종료 범위를 바꾸지 않는다. **첫 배포판 미완료**다.
+
+## v0.825 이력 — 기존 승인 안에서 대상 close와 원문 전송 보정
 
 [계약·실제 결과·다음 시험](original-private-close-span.md) · [검증](../evidence/original-private-close-span-2026-10-21.json).
 

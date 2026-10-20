@@ -12,12 +12,14 @@ from test_gsp_observation import rechain
 from test_joint_history_transport import joint
 from test_observation_ingest import registration
 from test_rm_close_span_decode import material
+from test_rm_outer_close_decode import material as outer_material
 
 
-@pytest.fixture(scope="module")
-def packet():
+@pytest.fixture(scope="module", params=sorted(gsp.CLOSE_SPAN_MODES))
+def packet(request):
     _, reg = registration()
-    rows, bundle, key = joint(reg, material=material()["frames"], mode=gsp.CLOSE_SPAN_MODE)
+    raw = outer_material() if request.param == gsp.OUTER_CLOSE_MODE else material()
+    rows, bundle, key = joint(reg, material=raw["frames"], mode=request.param)
     return rows, bundle, key, reg
 
 

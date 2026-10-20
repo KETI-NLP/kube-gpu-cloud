@@ -144,6 +144,7 @@ def window(linked, monkeypatch, request):
             m.contract.CONTROL_QUEUE_MODE: "_ControlQueueCapture",
             m.contract.CONTROL_QUEUE_COMPACT_MODE: "_CompactControlQueueCapture",
             m.contract.CLOSE_SPAN_MODE: "_CloseSpanCapture",
+            m.contract.OUTER_CLOSE_MODE: "_OuterCloseCapture",
         }[mode]
         if derived
         else "_LargeTaskLineageCapture"
