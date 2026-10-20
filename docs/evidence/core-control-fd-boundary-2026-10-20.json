@@ -1,0 +1,649 @@
+{
+  "profile": "exact-Core-resource-semantics-and-Unix-FD-boundary/v1",
+  "development_version": "v0.807",
+  "base": "2700e0f2540c46c395484b80b9d44ac1ab9ed69e",
+  "schema": 62,
+  "contract": {
+    "six_exact_Core_class_control_size_entries": true,
+    "original_live_resource_generation_required": true,
+    "no_late_or_retired_numeric_handle_adoption": true,
+    "both_success_statuses_exact_NVOS54_flags_padding_and_scalar_comparison": true,
+    "global_READS_not_widened": true,
+    "same_existing_native_reference_replay": true,
+    "RmGetDeviceFd_default_skip_for_only_these_six": true,
+    "other_device_ref_commands": [
+      "0xfd0104",
+      "0xe00101"
+    ],
+    "Core0x215_validation_not_Unix0xd4_attachment": true,
+    "existing_Unix_FD_registered_links_and_close_deferred_unresolved": true,
+    "original_S1_COMMIT_before_decode_current_CAS_Gap_preserved": true,
+    "no_Raw_profile_frame_or_journal_protocol_change": true,
+    "physical_and_accounting_authority": false
+  },
+  "final_local_validation": {
+    "source_files": 2002,
+    "source_snapshot_sha256": "528588eb3d48c067580072420d10ab2d9f91377cbaec93ef30eadf0a7563e597",
+    "related_files": 60,
+    "related_collected": 2082,
+    "related_executed": 2082,
+    "related_passed": 2082,
+    "new_cases": 76,
+    "new_Core_S1_cases": 4,
+    "shards": [
+      {
+        "name": "shard0",
+        "collected": 521,
+        "executed": 521,
+        "passed": 521,
+        "warnings": 3,
+        "elapsed_seconds": 1151.24
+      },
+      {
+        "name": "shard1",
+        "collected": 521,
+        "executed": 521,
+        "passed": 521,
+        "warnings": 5,
+        "elapsed_seconds": 1259.15
+      },
+      {
+        "name": "shard2",
+        "collected": 520,
+        "executed": 520,
+        "passed": 520,
+        "warnings": 4,
+        "elapsed_seconds": 1122.73
+      },
+      {
+        "name": "shard3",
+        "collected": 520,
+        "executed": 520,
+        "passed": 520,
+        "warnings": 6,
+        "elapsed_seconds": 1004.09
+      }
+    ],
+    "failed": 0,
+    "errors": 0,
+    "skipped": 0,
+    "static_exit0": 5,
+    "mypy_sources": 3,
+    "whole_collected": 0,
+    "whole_executed": 0,
+    "preliminary154_twice_not_added": true,
+    "initial_fixture_metadata_and_log_failures_preserved": true,
+    "old226_BPF_wire_reference_equal": true
+  },
+  "vendor": {
+    "archive_sha256": "f30d4c20feda9f570a69084573a72423067e1e2d46c50ca58c391664872a9e01",
+    "exact_archive_files": {
+      "src/nvidia/src/kernel/rmapi/client_resource.c": {
+        "bytes": 181494,
+        "sha256": "bea0ade8836094406ef9f73365c5884c2697878e54e9b7a8b057236847e25787"
+      },
+      "src/nvidia/src/kernel/gpu_mgr/gpu_mgr.c": {
+        "bytes": 139373,
+        "sha256": "f1cb0a8cd08a3c64b2c1277ebe68dab56535c4597b166b4b2b316ae1baee9293"
+      },
+      "src/nvidia/src/kernel/power/gpu_boost_mgr.c": {
+        "bytes": 26483,
+        "sha256": "b50959a12d24f7e2f782f45c4f3470b490d36320c93fd10a6a818c30d74f6a79"
+      },
+      "src/nvidia/src/kernel/gpu/conf_compute/conf_compute_api.c": {
+        "bytes": 19016,
+        "sha256": "4c204b4068ddfa53b244642f48b40ad0d34603e8a837c89b24654677ea39aca5"
+      },
+      "src/nvidia/arch/nvalloc/unix/src/escape.c": {
+        "bytes": 30021,
+        "sha256": "dad7e4a427d6f045d2e11a60837e2f73567321426e24e399cf5b45d0bcf724a7"
+      },
+      "kernel-open/nvidia/nv.c": {
+        "bytes": 160285,
+        "sha256": "4f251e44dfd400d7611b57a029d0b38b6e8a67a30f4971085aad56029753aa40"
+      },
+      "kernel-open/common/inc/nv-ioctl-numbers.h": {
+        "bytes": 2095,
+        "sha256": "7f449a019521f2f858a2d485eed1ee0fa4a8ffc82c9aecd484be5d3f6821f87d"
+      },
+      "src/common/sdk/nvidia/inc/ctrl/ctrl0000/ctrl0000system.h": {
+        "bytes": 151083,
+        "sha256": "a0026d3c25deaf9d3be726d1b3487a30c2db0e751da6962ef72c42b00ae49295"
+      },
+      "src/common/sdk/nvidia/inc/ctrl/ctrl0000/ctrl0000gpu.h": {
+        "bytes": 45485,
+        "sha256": "955d3f33157b516870bfa514bbcf613f705c990f0145a473a29e4cad97292b32"
+      },
+      "src/common/sdk/nvidia/inc/ctrl/ctrl0000/ctrl0000syncgpuboost.h": {
+        "bytes": 4644,
+        "sha256": "173c0ccbc907c1fe8e3acf2f996c60bac873ece2e510587e7114613cb371102d"
+      },
+      "src/common/sdk/nvidia/inc/ctrl/ctrlcb33.h": {
+        "bytes": 17227,
+        "sha256": "178de9b80f335dd9dc371f1593afc2daf34fd6abbc591acb087f66412f34d033"
+      },
+      "src/common/sdk/nvidia/inc/ctrl/ctrl00fd.h": {
+        "bytes": 8687,
+        "sha256": "b4e3ad9d60711ea345419528ea030ff5ee30ab7a856604186fc835d8c1c713b8"
+      },
+      "src/common/sdk/nvidia/inc/ctrl/ctrl00e0.h": {
+        "bytes": 5297,
+        "sha256": "650690cf8de7c3c0c55e9d436e5fae70472821aaf1fb01d64bcb975f007246b1"
+      }
+    },
+    "public_C_header_ABI_sizes": [
+      [
+        496,
+        4
+      ],
+      [
+        532,
+        384
+      ],
+      [
+        2564,
+        2244
+      ],
+      [
+        533,
+        132
+      ],
+      [
+        648,
+        3076
+      ],
+      [
+        3409117441,
+        6
+      ]
+    ],
+    "host_compile_fixed_width_no_pointer_payload_structures": true,
+    "actual_module_ABI_checked_separately": true,
+    "RmGetDeviceFd_body_sha256": "d8920e0a93aa833313cd60670cd5b3bf58ddb5f79c0343be09d86c8996ab5450",
+    "wrapper_device_ref_commands": [
+      "0xfd0104",
+      "0xe00101"
+    ],
+    "six_catalog_commands_use_default_skip": true,
+    "Core0x215_validation_not_Unix0xd4_attachment": true,
+    "Unix2A_status_failure_may_leave_refcount_type_until_FD_close": true,
+    "whole_Unix_FD_lifetime_or_physical_authority": false
+  },
+  "offline_wheels": {
+    "build_and_import_exit0": 4,
+    "packages": {
+      "agent": {
+        "source_files": 355,
+        "wheel_sha256": "30865f1eb66be473bae5e808a06f4a09a433ad42c95c3901ad5f56cdfe75ed90",
+        "all_source_bytes_equal": true
+      },
+      "evidence": {
+        "source_files": 80,
+        "wheel_sha256": "9537ab22bfddccb76ee87923e6e26013e2dcd59bf61ad1449c22abfaf0903b8f",
+        "all_source_bytes_equal": true
+      },
+      "server": {
+        "source_files": 343,
+        "wheel_sha256": "8b771bae32c2d08b2f8a872eef536f15019ea04755e660bb05ccc37bebd55cf4",
+        "all_source_bytes_equal": true
+      }
+    },
+    "installation_performed": false
+  },
+  "offline_new_profile_import_exit0": true,
+  "bounded_signed_Raw": {
+    "maximum_fixed_shape_signed_Raw_bytes": 518804,
+    "maximum": 524288,
+    "remaining_bytes": 5484,
+    "all33_unique_ids_near_u32_max": true,
+    "all66_miss_counters_u64_max": true,
+    "record_sequence_and_time_at_limits": true,
+    "all_false_status_and_current_increases_size": true,
+    "scope_only_fixed_hashes_and_UUIDs": true,
+    "not_complete_evidence_or_new_custody": true
+  },
+  "fresh_actual": {
+    "new_actual_Raw_sha256": "c0e3f1decf598d0953fffd3556cc6feb60d9b668a844f8735deae4b7b871bf33",
+    "source_modules": 59,
+    "source_snapshot_sha256": "528588eb3d48c067580072420d10ab2d9f91377cbaec93ef30eadf0a7563e597",
+    "native_calls": 404,
+    "tasks": 4,
+    "policies": 2,
+    "legacy": {
+      "clients": 2,
+      "references": 0,
+      "issues": {
+        "unclassified-control": 1,
+        "uncertain-client-history": 336,
+        "failed-or-opaque-call": 63
+      }
+    },
+    "refined": {
+      "clients": 2,
+      "references": 1,
+      "retired_references": 0,
+      "issues": {
+        "share-recipient-unresolved": 2,
+        "missing-object": 1,
+        "uncertain-client-history": 326,
+        "failed-or-opaque-call": 63
+      }
+    },
+    "core_controls": [
+      {
+        "invocation": 8,
+        "resource_generation": 4,
+        "class_id": 65,
+        "control": "0x1f0",
+        "payload_bytes": 4,
+        "meaning": "core-resource-query",
+        "wrapper": "RmGetDeviceFd-default-skip-device-ref",
+        "unresolved": [
+          "unix-FD-lifetime-and-registered-links-unobserved"
+        ]
+      },
+      {
+        "invocation": 9,
+        "resource_generation": 4,
+        "class_id": 65,
+        "control": "0x214",
+        "payload_bytes": 384,
+        "meaning": "core-resource-query",
+        "wrapper": "RmGetDeviceFd-default-skip-device-ref",
+        "unresolved": [
+          "unix-FD-lifetime-and-registered-links-unobserved"
+        ]
+      },
+      {
+        "invocation": 10,
+        "resource_generation": 4,
+        "class_id": 65,
+        "control": "0xa04",
+        "payload_bytes": 2244,
+        "meaning": "core-resource-query",
+        "wrapper": "RmGetDeviceFd-default-skip-device-ref",
+        "unresolved": [
+          "unix-FD-lifetime-and-registered-links-unobserved"
+        ]
+      },
+      {
+        "invocation": 11,
+        "resource_generation": 4,
+        "class_id": 65,
+        "control": "0x215",
+        "payload_bytes": 132,
+        "meaning": "core-ID-validation",
+        "wrapper": "RmGetDeviceFd-default-skip-device-ref",
+        "unresolved": [
+          "unix-FD-lifetime-and-registered-links-unobserved",
+          "unix-device-attachment-and-rollback-unobserved"
+        ]
+      },
+      {
+        "invocation": 12,
+        "resource_generation": 7,
+        "class_id": 52019,
+        "control": "0xcb330101",
+        "payload_bytes": 6,
+        "meaning": "core-resource-query",
+        "wrapper": "RmGetDeviceFd-default-skip-device-ref",
+        "unresolved": [
+          "unix-FD-lifetime-and-registered-links-unobserved"
+        ]
+      },
+      {
+        "invocation": 13,
+        "resource_generation": 4,
+        "class_id": 65,
+        "control": "0x288",
+        "payload_bytes": 3076,
+        "meaning": "core-resource-query",
+        "wrapper": "RmGetDeviceFd-default-skip-device-ref",
+        "unresolved": [
+          "unix-FD-lifetime-and-registered-links-unobserved"
+        ]
+      }
+    ],
+    "first_unresolved": [
+      {
+        "invocation": 5,
+        "reason": "share-recipient-unresolved",
+        "kind": 6,
+        "command": "0x2a",
+        "control": "0xd04",
+        "payload_bytes": 12
+      },
+      {
+        "invocation": 6,
+        "reason": "share-recipient-unresolved",
+        "kind": 6,
+        "command": "0x2a",
+        "control": "0xd04",
+        "payload_bytes": 12
+      },
+      {
+        "invocation": 15,
+        "reason": "missing-object",
+        "kind": 3,
+        "command": "0x29",
+        "control": null,
+        "payload_bytes": null
+      },
+      {
+        "invocation": 16,
+        "reason": "uncertain-client-history",
+        "kind": 6,
+        "command": "0x2a",
+        "control": "0x201",
+        "payload_bytes": 128
+      },
+      {
+        "invocation": 17,
+        "reason": "uncertain-client-history",
+        "kind": 6,
+        "command": "0x2a",
+        "control": "0x202",
+        "payload_bytes": 40
+      },
+      {
+        "invocation": 18,
+        "reason": "failed-or-opaque-call",
+        "kind": 0,
+        "command": "0xc9",
+        "control": null,
+        "payload_bytes": null
+      },
+      {
+        "invocation": 19,
+        "reason": "uncertain-client-history",
+        "kind": 6,
+        "command": "0x2a",
+        "control": "0x205",
+        "payload_bytes": 32
+      },
+      {
+        "invocation": 20,
+        "reason": "uncertain-client-history",
+        "kind": 2,
+        "command": "0x2b",
+        "control": null,
+        "payload_bytes": null
+      }
+    ],
+    "resources": [
+      {
+        "kind": "system-pages",
+        "count": 44,
+        "release_observed": 44,
+        "unresolved": {
+          "native-invocation-not-observed": 10
+        }
+      },
+      {
+        "kind": "contiguous-pages",
+        "count": 45,
+        "release_observed": 45,
+        "unresolved": {
+          "native-invocation-not-observed": 13
+        }
+      },
+      {
+        "kind": "import",
+        "count": 0,
+        "release_observed": 0,
+        "unresolved": {}
+      },
+      {
+        "kind": "SGT",
+        "count": 0,
+        "release_observed": 0,
+        "unresolved": {}
+      },
+      {
+        "kind": "DMA",
+        "count": 109,
+        "release_observed": 109,
+        "unresolved": {
+          "native-invocation-not-observed": 23,
+          "preexisting-or-unobserved-backing": 20
+        }
+      }
+    ],
+    "descriptors": 18,
+    "descriptor_references": 0,
+    "virtual_routes": 18,
+    "virtual_route_references": 0,
+    "client_origins_cached_ProcID_observed": false,
+    "complete_Unix_FD_lifetime": false,
+    "physical_authority": false,
+    "accounting_eligible": false,
+    "product_source_S1_HEAD_ACK": false,
+    "first_release_complete": false,
+    "observer_hook_set_unchanged_but_reloaded_in_fresh_execution": true,
+    "new_Unix_FD_capture": false,
+    "hooks": 33,
+    "maps": 57,
+    "observer_FDs": 159,
+    "map_value_bytes_excluding_kernel_overhead": 761792,
+    "Raw_frames": 22,
+    "Raw_bytes": 255440,
+    "probe_misses_zero": true,
+    "CUDA_API_counts": {
+      "zero": 22,
+      "expected_pending600": 3
+    },
+    "CUDA_device_bytes": 16384,
+    "original_pidfd_held_before_GPU_and_positive_exit_before_Raw": true,
+    "private_file_directory_fsync_ACK_before_decode": true,
+    "owned_FDs_original_group_controllers_siblings_restored_own_empty_group_removed": true,
+    "product_source_S1_HEAD_ACK_or_user_settlement": false
+  },
+  "Unix_disabled_qualification": {
+    "sites": [
+      {
+        "symbol": "nvidia_ioctl",
+        "exact_module_symbol_types": [],
+        "ftrace": false,
+        "probes": []
+      },
+      {
+        "symbol": "nvidia_open",
+        "exact_module_symbol_types": [
+          "t"
+        ],
+        "ftrace": true,
+        "probes": [
+          {
+            "kind": "entry",
+            "offset": 0,
+            "disabled": true,
+            "accepted": true,
+            "errno": 0
+          },
+          {
+            "kind": "return",
+            "offset": 0,
+            "disabled": true,
+            "accepted": true,
+            "errno": 0
+          }
+        ]
+      },
+      {
+        "symbol": "nvidia_close",
+        "exact_module_symbol_types": [
+          "t"
+        ],
+        "ftrace": true,
+        "probes": [
+          {
+            "kind": "entry",
+            "offset": 0,
+            "disabled": true,
+            "accepted": true,
+            "errno": 0
+          },
+          {
+            "kind": "return",
+            "offset": 0,
+            "disabled": true,
+            "accepted": true,
+            "errno": 0
+          }
+        ]
+      },
+      {
+        "symbol": "nvidia_dev_get",
+        "exact_module_symbol_types": [
+          "t"
+        ],
+        "ftrace": true,
+        "probes": [
+          {
+            "kind": "entry",
+            "offset": 0,
+            "disabled": true,
+            "accepted": true,
+            "errno": 0
+          },
+          {
+            "kind": "return",
+            "offset": 0,
+            "disabled": true,
+            "accepted": true,
+            "errno": 0
+          }
+        ]
+      },
+      {
+        "symbol": "nvidia_dev_put",
+        "exact_module_symbol_types": [
+          "t"
+        ],
+        "ftrace": true,
+        "probes": [
+          {
+            "kind": "entry",
+            "offset": 0,
+            "disabled": true,
+            "accepted": true,
+            "errno": 0
+          },
+          {
+            "kind": "return",
+            "offset": 0,
+            "disabled": true,
+            "accepted": true,
+            "errno": 0
+          }
+        ]
+      },
+      {
+        "symbol": "RmGetDeviceFd",
+        "exact_module_symbol_types": [],
+        "ftrace": false,
+        "probes": []
+      },
+      {
+        "symbol": "nvidia_unlocked_ioctl",
+        "exact_module_symbol_types": [
+          "t"
+        ],
+        "ftrace": true,
+        "probes": [
+          {
+            "kind": "entry",
+            "offset": 0,
+            "disabled": true,
+            "accepted": true,
+            "errno": 0
+          },
+          {
+            "kind": "return",
+            "offset": 0,
+            "disabled": true,
+            "accepted": true,
+            "errno": 0
+          }
+        ]
+      }
+    ],
+    "exact_sites_present_and_both_entry_return_accepted": 5,
+    "absent_exact_symbols": [
+      "nvidia_ioctl",
+      "RmGetDeviceFd"
+    ],
+    "all_owned_FDs_closed": true,
+    "BPF_programs_or_links": 0,
+    "enabled_events": 0,
+    "payload_or_GPU_execution": false,
+    "host_configuration_changes": 0
+  },
+  "next_Free_contract": {
+    "exact_archive_files": {
+      "src/nvidia/Makefile": {
+        "bytes": 7002,
+        "sha256": "0d1ee1b8c69dad2e0668fbb23c8dcf88dc59b0c9e1bfa4c26cec998dccc807b2"
+      },
+      "src/nvidia/src/libraries/resserv/src/rs_server.c": {
+        "bytes": 142802,
+        "sha256": "246b6011cc34230765eccbdda040ce5a305f4f429f57b759f74f830aaa41b2dd"
+      },
+      "src/nvidia/src/kernel/rmapi/alloc_free.c": {
+        "bytes": 54430,
+        "sha256": "4484ff47993b078565e4077a0e9dad63920a92090a3d42cdf52531e2c824432d"
+      },
+      "kernel-open/nvidia/nv.c": {
+        "bytes": 160285,
+        "sha256": "4f251e44dfd400d7611b57a029d0b38b6e8a67a30f4971085aad56029753aa40"
+      }
+    },
+    "actual_first_missing_native_object_invocation": 15,
+    "compatibility_mode_enabled_in_public_build": true,
+    "missing_resource_may_return_NV_OK": true,
+    "actual_resource_absence_not_proven_by_status": true,
+    "no_missing_object_or_Credit_released": true,
+    "native_unobserved_free_should_not_be_silently_adopted_or_assumed_corruption": true,
+    "next": "Model exact native unobserved/idempotent Free with persistent external obligation; no assertion that missing object was absent or physically returned; then exact0x202 and REGISTER_FD/OS-event/map lifetimes",
+    "outer_Unix_ioctl": "nvidia_unlocked_ioctl calls possibly inlined nvidia_ioctl",
+    "physical_or_accounting_authority": false
+  },
+  "evidence_levels": {
+    "local_Core_S1": "synthetic native, same COMMIT/current/CAS/fork/restart/closed Gap path",
+    "C_ABI": "actual archive headers compiled on host for fixed-width no-pointer structures; separate from actual ARM64 module/call checks",
+    "actual": "fresh approved Spark owned CUDA, two original copied policies and six Core controls, same hook set and private durable Raw",
+    "Unix_sites": "disabled register/close only, not enabled FD history",
+    "actual_product_source_S1_HEAD_ACK": false,
+    "original_cached_ProcID_or_complete_Unix_FD_lifetime": false,
+    "full_GPU_independent_allocation_end_fence": false,
+    "same_user_nonzero_LWS_settlement_or_multinode": false
+  },
+  "preservation": {
+    "prior_v806_raw_files": 157,
+    "SQL001_through_062_uvlock_original11_frozen45": true,
+    "installed_payload_files": 770,
+    "installed_regular_files": 46,
+    "existing_prefixes": 22,
+    "product_Pods": 6,
+    "product_image": "v0.718",
+    "DB35_IO": 0,
+    "installation_or_rollout": 0,
+    "new_RBAC_privilege_or_host_service": 0,
+    "product_source_Unknown_Credit_slot_settlement_writes": 0,
+    "Unknown_requeries": 0,
+    "own_live": 0
+  },
+  "sealed_private_evidence": {
+    "root": "/tmp/gp807-control.VYs2y7CE",
+    "raw_files": 310,
+    "audit_script_sha256": "33c0364b7e2031ce08532ff530a209c6f9e731209434fe75fb0d328e9a447391",
+    "audit_result_sha256": "7ff4a8fb728a8bc68178f2098dd5a287bdb3369e684fcaa56725a1189adbe9ab"
+  },
+  "next_required": [
+    "Model exact native unobserved/idempotent Free at call15 using public compatibility branch; successful Free does not prove object absence or physical return; persist unresolved external obligations without over-poisoning unrelated observed references",
+    "Exact0x202 then REGISTER_FD/OS-event/map and Unix nvidia_unlocked_ioctl/open/close/device get-put generations, failure rollback and close/deferred lifetime; actual original client cached ProcID not worker number",
+    "Official same-installed source/S1/durable Raw/headACK, same user cut/resource intervals/original held pidfd positive exit, independent full allocation/end/fence/whole GPU live source",
+    "Same-user LWS nonzero existing usage/release/ledger/Credit and supported multinode; same-install P2; fixed P3/RC with stable whole regression"
+  ],
+  "first_release_complete": false
+}

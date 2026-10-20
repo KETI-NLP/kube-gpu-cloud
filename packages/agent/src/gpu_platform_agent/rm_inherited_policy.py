@@ -8,6 +8,7 @@ uncertain native history. No source, state store, journal or accountant.
 
 from dataclasses import dataclass, field
 
+from gpu_platform_agent import rm_core_controls as core
 from gpu_platform_agent.runtime_rm_cleanup_probe import check
 
 
@@ -86,6 +87,7 @@ class History:
     changes: tuple[Change, ...] = field(repr=False)
     client_origins: tuple[ClientOrigin, ...] = field(repr=False)
     unmodeled_invocations: tuple[tuple[str, int], ...]
+    core_controls: tuple[core.Control, ...] = field(repr=False)
     complete_policy_or_delegation_history: bool = field(default=False, init=False)
     cached_client_process_identity_verified: bool = field(default=False, init=False)
     global_policy_and_cached_rights_verified: bool = field(default=False, init=False)
@@ -125,6 +127,7 @@ class _Replay:
         self.states: dict[int, State] = {}
         self.changes: list[Change] = []
         self.origins: list[ClientOrigin] = []
+        self.core_controls: list[core.Control] = []
         self.started = self.closed = False
 
     def begin(self, batch):
@@ -165,4 +168,13 @@ class _Replay:
             tuple(self.changes),
             tuple(self.origins),
             tuple(sorted(set(self.policies) - consumed)),
+            tuple(self.core_controls),
         )
+
+    def core_control(self, call, class_id, resource_generation):
+        check(self.started and not self.closed)
+        item = core.classify(call, class_id, resource_generation)
+        if item is None:
+            return False
+        self.core_controls.append(item)
+        return True

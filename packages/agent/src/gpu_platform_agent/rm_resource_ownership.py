@@ -182,6 +182,29 @@ def replay(batch, capture_epoch, *, _capacity=256, _inherited=None):
                     # Free. External recipients/cached ProcID stay unresolved.
                     issue(call, "share-recipient-unresolved")
                     continue
+            if _inherited is not None:
+                # Resolve the ORIGINAL live root/object, never a class or
+                # handle discovered later. Core queries can still retain
+                # Unix device-FD references: that obligation is NOT retired.
+                client = live.get((pid, root))
+                resource = None
+                if client is not None:
+                    if parent == root:
+                        resource = (0x41, client["generation"])
+                    else:
+                        found = [
+                            r
+                            for r in refs
+                            if r["client_generation"] == client["generation"]
+                            and r["handle"] == parent
+                            and r["native_retired_at"] is None
+                        ]
+                        if len(found) == 1:
+                            resource = (found[0]["class_id"], found[0]["generation"])
+                if resource is not None and _inherited.core_control(
+                    call, resource[0], (capture_epoch, resource[1])
+                ):
+                    continue
             # Exact legacy GET_BUILD_VERSION header; no payload/pointers read.
             # SET_INHERITED_SHARE_POLICY (0xd04) is deliberately NOT a read.
             version_query = (

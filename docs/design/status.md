@@ -1,4 +1,20 @@
-# v0.806 현재 — PID 정책 상태와 native 참조 수명 분리
+# v0.807 현재 — 실제 Core6 분류·Unix FD 경계·미관측 Free 잔여
+
+[Core/Unix FD 경계 설계](core-control-fd-boundary.md) · [검증 기록](../evidence/core-control-fd-boundary-2026-10-20.json).
+
+원래 live root/object generation과 정확한 class/control/payload ABI에 결속한 **Core6건의 query/ID-validation 분류**를 기존 native replay에 연결했다. 전역 READS를 늘리지 않고 실패·입력 변경·퇴역/늦은 채택·겹친 정책·이전 불확실성을 보존한다. 여섯 명령은 RmGetDeviceFd의 기본 skip 경로이며 별도 device-ref 명령0xfd0104/0xe00101과 구분한다. Core0x215 검증은 Unix0xd4의 실제 FD 부착이 아니다. 기존 FD/REGISTER_FD 링크·close/deferred·cached ProcID·physical/accounting 권위는 여전히 미확립이다.
+
+고정 source2002에서 **관련60파일2082건 수집·실행·통과, 신규76(Core S1 4 포함), 실패/오류/skip0**이다. 정적5·mypy3·offline build3/import2·기존226 BPF/wire/reference 비교도 통과했다. SDK archive13파일/실제 C header ABI6개를 대조했다. 최대 signed Raw518804/한도524288·여유5484byte는 그대로다. 준비154 두 번/초기 include·fixture 메타데이터·로그 충돌은 보존하고 최종 통과에 가산0, **전체 수집/실행0**이다.
+
+같은 승인 Spark/node/helper/boot/module·권한/mount를 재확인한 **새 실제 실행**에서 source59 modules·기존33hook/57map/FD159·map-value761792byte·CUDA25(0:22/예상600:3)/16KiB를 검증했다. 원래 pidfd를 GPU 전에 보유하고 양성 종료/exit0 뒤 Raw22frame255440byte·private file+directory fsync ACK 후 해석했다. 자기 FD/cgroup/controller/sibling 원복·정확한 자기 빈 cgroup 제거와 제품6/image718·설치770/46/기존22prefix 보존을 확인했다. 초기 두 준비 시도는 로그 이름 충돌로 GPU 전 종료됐다. 제품 source/S1/중앙 ACK·물리 반환·비영 정산 수용은 아니다.
+
+native404/task4·정책2건과 Core6건(call8..13)을 결속했다. **관측 reference1/퇴역 확정0**이며 call15 성공 Free의 `missing-object`·후속 uncertain326/opaque-or-failed63을 보존한다. descriptor18/참조0·virtual route18/참조0·system44/contiguous45/DMA109의 native release 표시는 전체 GPU/물리 권위가 아니다. Unix disabled qualification에서는 open/close/dev_get/dev_put와 outer `nvidia_unlocked_ioctl`의 entry/return 등록·FD 정리가 성공했다. 정확한 이름 nvidia_ioctl/RmGetDeviceFd는 symbol/ftrace에 없었다. 추가 Unix BPF/link/활성 sample·FD 수집은0이다.
+
+raw310/audit `33c0364b`/result `7ff4a8fb`·옛157/SQL62/lock/원본11/동결45 보존·자기 live0·DB35/제품 설치/rollout/RBAC/새 host service/업무 source/Unknown/Credit/slot/정산 쓰기0이다.
+
+**다음 P1-O3/R2-A 개발·시험:** 공개 build RS_COMPATABILITY_MODE=1의 미관측/idempotent Free(call15)를 모델링한다. 없는 resource도 NV_OK일 수 있으므로 상태 성공을 부재/물리 반환으로 해석하지 않되, 관측 참조와 미확인 외부 의무를 분리해 불필요한 전체 오염도 줄인다. 중복 Free·재사용·실패·경쟁·현재성·재시작·원래 Gap을 시험한다. 이어 정확한0x202/REGISTER_FD/OS-event/map·실제 Unix FD generation/rollback/close-deferred·cached ProcID와 필요한 새 실제 수집 → 공식 같은 설치 source/S1/Raw/headACK·user cut/원래 pidfd 종료 → 독립 전체 allocation/end/fence → 같은 사용자 LWS 비영 중앙 정산/지원 다중노드 → 동일 설치P2 → 고정P3/RC·안정 source 전수다. **첫 팀 사용 배포판 미완료**다.
+
+# v0.806 이력 — PID 정책 상태와 native 참조 수명 분리
 
 [PID 정책·참조 계약](inherited-policy-replay.md) · [검증 기록](../evidence/inherited-policy-replay-2026-10-20.json).
 
