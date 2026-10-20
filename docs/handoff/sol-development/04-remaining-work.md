@@ -1,10 +1,10 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
-## v0.822 후보 — 전수 발견 TEST 보정·실제 필수 티켓 유지
+## v0.822 현재 — 전수 감사·TEST 보정 완료·실제 필수 티켓 유지
 
 [현재 status](../../design/status.md) · [구현·다음 시험](../../design/task-file-capacity-fixture.md) · [증거](../../evidence/task-file-capacity-fixture-2026-10-21.json).
 
-원래 전수에서 TEST `_capacity` adapter 누락2건을 재현했다. 별도 저장소 작업트리 TEST1파일만 보정 후8건 수집·실행·통과(신규1)/정적3통과이며 생산 guard는 유지했다. 원래 main `d15e757`의882파일26878 전수는 실행 중이다. 다음은 원래 coordinator/watcher 종료·전체 감사→보정 통합/관련 재검증이다. 서로 다른 소스의 통과를 합산하거나 전체 녹색으로 쓰지 않는다.
+원래 main `d15e757`의 **882파일26878수집·실행은26876통과/TEST2실패·오류/skip0**으로 모두 종료·감사했다. 실패2건은 TEST `_capacity` adapter 누락으로, 생산 guard를 유지하고 TEST1파일만 보정했다. 전수·watcher 종료/원문179봉인·실패 ID 대조 뒤 main `2963b82`에 통합해 원래 저장소 **8건 수집·실행·통과(신규1)/정적3통과**를 확인했다. 다른2064 source는 같다. 보정 소스 전체882파일26879는 수집만·전수 실행0이다. 서로 다른 소스/반복 통과를 합산하거나 옛 전수를 녹색으로 바꾸지 않는다. 이 전수 감사·보정/통합은 완료했으므로 다음 구현으로 반복하지 않는다.
 
 필수 **P1-O3/R2-A** exact580 적격 backend·원래 실제 source/S1/current/Raw/archive/headACK/선행 witness·독립 allocation/end/fence/전체 FD-VMA→같은 사용자 GPU/LWS 비영 중앙 정산·지원 다중노드→동일 설치P2→고정P3/RC·최종 안정 source 전수는 남는다. 실제 환경15read와 TEST8통과는 이 수용을 대체하지 않는다. 기존 Unknown/Credit/quota/slot·DB35·보존 자료를 유지하고 완료 OS/ALL 거절·선택 진단을 반복하지 않는다. **첫 배포판 미완료**다.
 

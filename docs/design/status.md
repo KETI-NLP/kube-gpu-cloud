@@ -1,14 +1,14 @@
-# v0.822 후보 — TEST capacity adapter 보정·원래 전수 실행 중
+# v0.822 현재 — 원래 전수 감사·TEST 보정 main 통합 완료
 
 [원인·구현·다음 시험](task-file-capacity-fixture.md) · [증거](../evidence/task-file-capacity-fixture-2026-10-21.json) · [필수 잔여](../handoff/sol-development/04-remaining-work.md).
 
-생산 소스 `9e6d4f9`/schema062를 유지하고 TEST1파일의 옛 `_capacity` interface 누락을 보정했다. 원래 실패2건을 독립 재현했고, 별도 저장소 작업트리의 원래 시험 **8건 수집·실행·통과(신규1), 실패/오류/skip0·정적3 통과**다. source2065 중 다른2064파일은 같다. capacity 거절 뒤 재시도 차단·원래 역순 정리를 검사하며 생산 guard를 완화하지 않는다. 종료된 관련 원문64개를 감사했다.
+생산 소스 `9e6d4f9`/schema062를 유지하고 TEST1파일의 옛 `_capacity` interface 누락을 보정했다. 원래 실패2건을 독립 재현하고 `b70e7c8`로 보정했다. 원래 전수와 watcher의 실제 종료·감사 뒤 `2963b82`를 main에 fast-forward 통합했다. 통합 main의 원래 시험 **8건 수집·실행·통과(신규1), 실패/오류/skip0·정적3 통과**다. source2065 SHA `4c772e77` 중 TEST1파일만 다르고 다른2064파일은 같다. capacity 거절 뒤 재시도 차단·원래 역순 정리를 검사하며 생산 guard를 완화하지 않는다.
 
-main `d15e757`은 전수 독자 때문에 깨끗한 상태로 고정했다. 원래 전체882파일26878수집/8shard의 2026-10-20 19:54:10 UTC 관측은 **call23828통과/2실패·6worker 실행 중**이며 최종 결과가 아니다. 보정8과 옛 실패 재현을 전체에 합산하지 않는다. 이 후보의 main 통합은 원래 coordinator/watcher 종료·전체 감사 후다. 새 최종 source 전체 녹색/RC를 주장하지 않는다.
+main `d15e757`을 원래 reader 종료까지 고정한 **전체882파일26878건 수집·실행의 최종 결과는26876통과/TEST2실패·오류/skip0**다. 각 literal ID/3phase/JUnit·8개 원래 driver exit를 대조했고 추가 실패는 없었다. 실패2건은 위 보정 대상과 정확히 일치한다. 예비7·이전394·실패 재현·private/브랜치/통합 후8 반복을 전체에 합산하지 않는다. **옛 전수를 녹색으로 바꾸거나 새 최종 source 전체 통과로 쓰지 않는다.**
 
-보정 `b70e7c8`의 별도 전체는 **882파일26879건 수집만·실행/통과0**을 확인했다. capacity 실패1건만 추가되고 다른881파일의 수집 수·source2065는 그대로다. literal ID/phase0/driver·pytest exit0·종료14자료를 독립 감사했다(`035db6dc`/`669708aa`). 이 수집은 원래 진행 중인26878 전수를 대체하지 않는다.
+보정 소스의 별도 전체는 **882파일26879건 수집만·전수 실행/통과0**이다. capacity 실패1건만 추가되고 다른881파일의 사례 수는 같다. 원래 전수 봉인179개(`0a3511a4`), 통합 후 감사20자료(`6e605f75`/`1d3c267e`)와 이전211봉인을 대조했다. SQL62/uv.lock 실제 bytes·원본11/동결45를 보존했고 감사 시점 관련 process/새 /tmp PG pidfile 잔여0이다. 원래 전수·watcher·postmerge 시험은 모두 실제 종료했으며 재시작/신호0이다.
 
-실제 pilot은 읽기 전용 identity/status15명령으로 같은 두 노드 Ready·제품4 Deployment/image718을 관측했을 뿐이다. 새 GPU/host/hook/권한/rollout·업무 source/Unknown/Credit/slot/정산 쓰기0·DB35 접근0이다. **다음:** 원래 전수 종료·감사→TEST 보정 통합/재검증, 이어 P1-O3/R2-A 실제 적격 backend·원래 source/S1/current/Raw/headACK·독립 allocation/end/fence/FD-VMA→같은 사용자 GPU/LWS 비영 중앙 정산/지원 다중노드→동일 P2→고정P3/RC·최종 안정 source 전수다. **첫 배포판 미완료**다.
+이번 실제 pilot은 읽기 전용 identity/status15명령의 두 노드 Ready·제품4 Deployment/image718 관측뿐이다. 새 GPU/host/hook/권한/rollout·업무 source/Unknown/Credit/slot/정산 쓰기0·DB35 시작/접속/migrate/신호0이다. **다음 P1-O3/R2-A:** exact580 적격 backend·원래 실제 source/S1/current/Raw/archive/headACK·선행 witness·독립 allocation/end/fence/전체 FD-VMA→같은 사용자 GPU/LWS 비영 중앙 정산/지원 실제 다중노드→동일 설치P2→고정P3/RC·최종 안정 source 전수다. 완료 OS/같은 ALL 거절·선택 진단은 반복하지 않는다. **첫 배포판 미완료**다.
 
 # v0.821 이력 — 최신 소스 offline 산출물 준비·미승격 LOCAL 검증
 

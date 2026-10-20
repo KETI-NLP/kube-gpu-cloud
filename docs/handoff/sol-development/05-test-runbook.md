@@ -1,16 +1,18 @@
 # 05 — 개발·시험·빌드·증거 기록 실행 안내
 
-## v0.822 후보 — 원래 전수와 별도 TEST 보정의 증거 분리
+## v0.822 현재 — 종료된 전수·통합 후8·전체 수집의 증거 분리
 
 [원인·구현·다음 시험](../../design/task-file-capacity-fixture.md) · [증거](../../evidence/task-file-capacity-fixture-2026-10-21.json).
 
-원래 main `d15e757`/source2065에서 전체882파일26878을 수집해 고정8shard로 실행 중이다. 원래 session49733·watcher61142를 유지하며 소요 시간/조용함 때문에 재시작하지 않는다. main 수정·commit·통합은 원래 실행 종료·`audit_full.py` 감사 뒤다. watcher도 자연 종료 후 감사하여 자기 process 잔여 검사를 지킨다. 중간 call 통과/실패·setup/teardown·전체 수집을 구분한다.
+원래 main `d15e757`/source2065의 **전체882파일26878수집·실행은26876통과/TEST2실패·오류/skip0**으로 실제 종료했다. 원래 session49733은 exit1, watcher61142는 자연 exit0이다. 소요 시간/조용함에 따른 재시작/신호0이며 원래 literal ID/3phase/JUnit/8driver exit와 보존·정리를 감사했다. 두 종료된 handle을 다시 시작/대기하지 않는다. 원래 실패를 보정 후 통과로 덮거나 중간 snapshot·예비7/과거394/반복8을 합산하지 않는다.
 
-종료된 shard6의3359실행/3357통과/TEST2실패를 원래 ID로 재현했다. 별도 작업트리 `run_worktree_task_file.py`는 그 작업트리의 생산 모듈을 import하고 원래 상대 TEST 경로8건/24phase/JUnit·exit0·source2065와 정적3을 대조했다. capacity 거절1건이 새 사례다. `audit_task_file_worktree.py`/result SHA `9fc65037`/`bbbe938d`는 종료된64자료를 확인하며 실행 중인 전체 자료는 봉인하지 않는다. 예비/최종 private 각8·재현2는 가산하지 않는다. 같은 private root의 배타적 결과 경로를 재실행·덮지 않고 재현은 새 root에서 한다.
+종료된 shard6의3359실행/3357통과/TEST2실패를 원래 ID로 재현했다. 별도 작업트리 `run_worktree_task_file.py`는 그 작업트리의 생산 모듈을 import하고 원래 상대 TEST 경로8건/24phase/JUnit·exit0·source2065와 정적3을 대조했다. capacity 거절1건이 새 사례다. `audit_task_file_worktree.py`/result SHA `9fc65037`/`bbbe938d`는 종료된64자료만 먼저 확인했다. 그때 실행 중이던 전체는 이후 종료 뒤 별도로 봉인했다. 예비/최종 private 각8·재현2는 가산하지 않는다. 같은 private root의 배타적 결과 경로를 재실행·덮지 않고 재현은 새 root에서 한다.
 
 보정 commit `b70e7c8`의 `collect_fix_branch.py`는 작업트리의 생산 모듈과 전체 TEST를 명시 import해 **882파일26879수집만·실행/통과0**을 확인했다. 원래26878 대비 task-file capacity 실패1건만 추가됐고 다른881파일 수집 수는 같다. UUID parameter는 interpreter 사이에 정규화/동등 비교하지 않는다. `audit_fix_collection.py`는 literal ID·phase0·driver/pytest exit0·source2065·원래 PID 종료와 새 /tmp PG pidfile 잔여0을 대조했다. 종료14자료의 audit script/result SHA는 `035db6dc`/`669708aa`다. 배타적 경로 `worktree-whole-collect`를 덮거나 원래 main 전수와 합산/대체하지 않는다.
 
-다음 원래 전수 종료·감사/보정 통합/관련 재검증, 실제 적격 backend/source-S1/독립 물리 증거·사용자GPU/LWS 비영 정산·다중노드→동일 P2→고정P3/RC·최종 안정 source 전수가 남는다. TEST8통과·실제 read-only 환경15명령은 actual 수용이 아니며 DB35 접속/시작/migrate/신호0이다.
+종료 뒤 `audit_full.py`(`d463bde0`/result `9c40a21c`)→`seal_full.py`(봉인179/result `0a3511a4`)→`check_integration_gate.py`가 실제 통과한 후에만 `2963b82`를 main에 통합했다. `verify_integrated_task_file.py`로 main 모듈을 import해 원래 저장소8건/24phase/JUnit·exit0·source2065/정적3 통과를 확인했다. `audit_integrated.py`는 종료20자료와 원래179/이전211·SQL62/uv.lock actual bytes/원본11/동결45·자기 process/새 PG pidfile 잔여0을 대조했다(`6e605f75`/result `1d3c267e`). 이 배타적 결과 경로와 옛 HEAD guard를 현재 HEAD에서 그대로 재실행하지 않는다. 구형 reader를 위해 main을 고정하는 단계는 완료했다.
+
+다음은 P1-O3/R2-A 실제 적격 backend/source-S1/current/Raw/archive/headACK·선행 witness·독립 allocation/end/fence/전체 FD-VMA·사용자GPU/LWS 비영 중앙 정산·지원 다중노드→동일 P2→고정P3/RC·최종 안정 source 전수다. 보정 소스26879의 전수 녹색을 주장하지 않는다. TEST8통과·실제 read-only 환경15명령은 actual 수용이 아니며 DB35 접속/시작/migrate/신호0이다.
 
 ## v0.821 이력 — 현재 소스의 offline 빌드·CPU smoke·독립 감사
 

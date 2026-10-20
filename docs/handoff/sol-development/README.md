@@ -1,10 +1,12 @@
 # GPT-5.6-Sol High 개발 인계서
 
-## v0.822 후보 — TEST adapter 보정·main 전수 고정
+## v0.822 현재 — 원래 전수 감사·TEST 보정 통합 완료
 
 [현재 status](../../design/status.md) · [구현·실제 경계](../../design/task-file-capacity-fixture.md) · [증거](../../evidence/task-file-capacity-fixture-2026-10-21.json).
 
-별도 저장소 작업트리의 TEST1파일만 보정해 원래8건 수집·실행·통과(신규 capacity 거절1)/정적3 통과다. 생산 guard·다른2064 source는 같다. main `d15e757` 원래882파일26878 전수는 계속 실행 중이며 통합은 종료·감사 뒤다. 보정8을 전수에 합산하거나 전수 녹색으로 쓰지 않는다. actual15명령은 읽기 전용 환경 관측이지 GPU/정산 수용이 아니다. 다음 전수 감사/통합→P1-O3/R2-A 적격 backend·원래 실제 source/S1/독립 물리 증거·GPU/LWS 비영 정산/다중노드→동일 P2→고정P3/RC·안정 source 전수다. **첫 배포판 미완료**다.
+원래 main `d15e757`의 **882파일26878수집·실행은26876통과/TEST2실패·오류/skip0**으로 종료·감사했다. 실패2건을 보정한 `2963b82`를 감사·봉인 뒤 main에 통합하고 원래 저장소 **8건 수집·실행·통과(신규1)/정적3통과**를 확인했다. 생산 guard·다른2064 source는 같다. 보정 소스 전체882파일26879는 수집만·전수 실행0이며 반복8/옛 실패를 합산·녹색 재표기하지 않는다. 봉인179·통합 후20자료·이전211과 SQL62/uv.lock/원본11/동결45·감사 시점 자기 process/새 PG pidfile 잔여0을 대조했다.
+
+actual15명령은 읽기 전용 환경 관측이지 GPU/정산 수용이 아니다. 다음 P1-O3/R2-A 적격 backend·원래 실제 source/S1/current/Raw/archive/headACK/선행 witness·독립 allocation/end/fence/전체 FD-VMA·GPU/LWS 비영 중앙 정산/지원 다중노드→동일 P2→고정P3/RC·최종 안정 source 전수다. 완료 OS/ALL 거절·선택 진단을 반복하지 않는다. **첫 배포판 미완료**다.
 
 ## v0.821 이력 — 최신 소스 offline 산출물·미승격 LOCAL 검증
 
