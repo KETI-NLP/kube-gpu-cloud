@@ -1,6 +1,14 @@
 # GPT-5.6-Sol High 개발 인계서
 
-## v0.816 현재 — 원래 큐/CPU consumer 실제 연결·필수 경로 우선
+## v0.817 현재 — 최신 사용자 연결 보정·검증 수준 우선
+
+[최신 status](../../design/status.md) · [필수 잔여](04-remaining-work.md) · [구현 계약](../../design/derived-user-window-binding.md) · [검증 기록](../../evidence/derived-user-window-binding-2026-10-21.json).
+
+기존9모드의 공식 Create/Start·사용자 cut/S1 연결 누락을 보정했다. 생산코드 고정 넓은 회귀132파일4629실행은4625통과/4건 TEST 이름 충돌 실패였고, TEST1파일만 수정한 최종 영향5파일96건과 별도 동일 실행 LOCAL 통합1건이 통과했다. 전체 수집/실행0이며 서로 다른 source와 반복 결과를 합산하지 않는다. 실제 cluster 작업은 read-only22+27명령이고 새 GPU·물리/fence·제품 source/S1·LWS 정산 수용이 아니다. 봉인602개·기존 SQL62/uv/원본11/동결45/옛445와 제품·설치를 보존했다.
+
+**다음 P1-O3/R2-A 개발·시험:** exact580 적격 inventory/physical backend의 미해결 효과·공유/위임/지연·전체 FD/VMA와 독립 allocation/end/fence를 닫고, 같은 공식 설치의 원래 source/S1/current·native 실행 경계·내구 Raw/archive/headACK를 실제 수용한다. 이어 같은 사용자 GPU/LWS 비영 중앙 정산·지원 실제 다중노드 → 동일 설치P2 → 고정P3/RC·최종 안정 source 전체 회귀다. 이번9모드 연결·완료 OS/같은 ALL 거절을 반복하거나 선택 진단을 추가하지 않는다. 공용 queue birth를 모든 실행의 새 필수로 강제하지 않는다. **첫 팀 사용 배포판 미완료**다.
+
+## v0.816 이력 — 원래 큐/CPU consumer 실제 연결·필수 경로 우선
 
 [최신 status](../../design/status.md)·[필수 잔여](04-remaining-work.md)·[새 계약](../../design/original-control-queue-receipt.md)·[검증 기록](../../evidence/original-control-queue-receipt-2026-10-20.json)을 우선한다. 같은 승인 Spark에서404 native/240copy/120bound poll/32control 응답 metadata를 확인했다. 관련113파일3880수집·실행·통과와 전체 수집/실행0, 준비/취소/실제 private 증거를 구분한다. 공용 queue birth를 모든 사용자 실행에 새 필수로 추가하지 않고, payload/GPU/fence·제품 source/S1/중앙 ACK·LWS 정산 완료로 해석하지 않는다. **다음 P1-O3/R2-A 개발·시험:** exact580 inventory/physical backend의 원래 효과·unbound/payload 공백과 native 실행 전 실제 source/S1/current를 결속한다. 이번 CPU consumer 연결을 반복하지 않는다. 공용 queue birth는 선택 backend의 구체 공백에 필요할 때만 요구하며 모든 사용자 실행의 새 선행 조건으로 추가하지 않는다(기존 경계5건 재확인). 독립 allocation/end/fence·FD/VMA → 같은 사용자 LWS 비영 중앙 정산/지원 다중노드 → 동일 설치P2 → 고정P3/RC·안정 source 전수를 완결한다. 선택 진단 확대·완료 OS/같은 ALL/RPC 거절 반복으로 종료를 미루지 않는다. **첫 팀 사용 배포판 미완료**다.
 

@@ -13,6 +13,7 @@ from dataclasses import replace
 from gpu_platform_evidence import digest
 from gpu_platform_evidence import runtime_dispatch as contract
 from gpu_platform_evidence.node_observation import sha
+from gpu_platform_evidence.runtime_gpu_process_observation import intent_profile
 
 from gpu_platform_agent import scoped_runtime_guard as guard
 from gpu_platform_agent.boundary_journal import SignedDispatchJournal
@@ -569,7 +570,11 @@ class _Lease:
                     else {}
                 ),
                 **(
-                    {"process_observation_profile": "original-gpu-observation-process/v1"}
+                    {
+                        "process_observation_profile": intent_profile(
+                            journal.state().get("gsp_diagnostics", {})
+                        )
+                    }
                     if self.operation == "create"
                     and self.authority.gpu_native_reader is not None
                     and journal.state().get("gpu_driver_capture_start") is not None

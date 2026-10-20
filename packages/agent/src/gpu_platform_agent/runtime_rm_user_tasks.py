@@ -3,6 +3,7 @@
 from dataclasses import dataclass, field
 
 from gpu_platform_evidence.runtime_task_process_window import (
+    DERIVED_LINEAGE_PROFILE,
     LARGE_LINEAGE_PROFILE,
     LINEAGE_PROFILE,
     window,
@@ -63,12 +64,17 @@ def select(inventory, cut, process, process_sha256):
     """Internal pure derivation; caller MUST hold original pidfd throughout read."""
     check(type(inventory) in {combined.Inventory, lineage.Inventory, lineage.LargeInventory})
     window(cut)
-    descendant_mode = cut["profile"] in {LINEAGE_PROFILE, LARGE_LINEAGE_PROFILE}
+    descendant_mode = cut["profile"] in {
+        LINEAGE_PROFILE,
+        LARGE_LINEAGE_PROFILE,
+        DERIVED_LINEAGE_PROFILE,
+    }
     check(
         (cut["profile"], type(inventory))
         in {
             (LINEAGE_PROFILE, lineage.Inventory),
             (LARGE_LINEAGE_PROFILE, lineage.LargeInventory),
+            (DERIVED_LINEAGE_PROFILE, lineage.LargeInventory),
             ("original-task-process-window/v1", combined.Inventory),
         }
     )

@@ -225,7 +225,19 @@ class _ActorHistory(_ActorOrigin):
             )
             assert self.trace is not None
             if operation == "boundary":
-                if type(self.trace) in {_TaskLineageCapture, _LargeTaskLineageCapture}:
+                if type(self.trace) in {
+                    _TaskLineageCapture,
+                    _LargeTaskLineageCapture,
+                    _PageGuardS1Capture,
+                    _TaskPageOriginCapture,
+                    _CopyPolicyCapture,
+                    _RegistrationCapture,
+                    _UnixFileCapture,
+                    _ClientContextCapture,
+                    _FirmwareControlCapture,
+                    _ControlCopyCapture,
+                    _ControlQueueCapture,
+                }:
                     return self.trace.boundary(init_pid=payload)
                 check(payload is None)
                 check(type(self.trace) is _TaskFileCapture)

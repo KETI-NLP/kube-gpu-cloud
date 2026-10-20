@@ -1,6 +1,22 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
-## v0.816 현재 — 반복 승인 없이 실행·출력 metadata 오판 보정·필수 경로 유지
+## v0.817 현재 — 선택 기능 확대 없이 공식 사용자 연결 누락 보정
+
+[구현 계약](derived-user-window-binding.md) · [검증 기록](../evidence/derived-user-window-binding-2026-10-21.json).
+
+기존 page guard부터 control queue까지9개 파생 관측이 공식 Create callback의 원래 사용자 cut에 연결되지 않던 누락을 보정했다. native Create 전 명시 v2 intent, 원래 pidfd/task를 유지한 callback 안의 v4 cut COMMIT, 새 Start의 현재성 재검사, Raw COMMIT 이후 사용자 뷰를 기존 source/S1·publisher/outbox/API/archive/headACK 경로로 연결했다. 구버전 cut 누락 이력은 보존하고 새 Start만 거절하며 Owned 정리는 유지한다. 새 hook·Raw mode·source·회계기는 없다.
+
+생산코드가 고정된 넓은 회귀는 **132파일4629건 수집·실행, 4625통과/4건 TEST fixture 실패, 오류/skip0**이다. 파생 fixture 안의 `material` 지역 import가 구형 task-file 생성 함수를 가린 이름 충돌이었다. 이후 변경은 TEST1파일의 import/호출 이름 두 곳뿐이고 다른2062파일·생산9파일은 같다. 수정 후 **영향5파일96건 수집·실행·통과, 별도 동일 실행 LOCAL 통합1건 통과**, 실패/오류/skip0이다. 기존 실패4 literal nodeid를 모두 재실행했다. 신규 전용205건(계약37/S1 162/전송6)은 넓은 회귀에서 모두 통과했고 재실행과 합산하지 않는다. **새 최종 source에서4629건 전부 녹색 또는 전체 회귀 완료라고 주장하지 않는다. 전체 수집/실행0**이다.
+
+정적4+영향 수집1/mypy9·기존 BPF/wire/reference 호환268·구형 window27·동일 생산 bytes의 offline build3/import2·signed Raw520273/524288(여유4015)를 확인했다. 먼저 발견한 무결속 진단의 공통 뷰 노출 회귀는 producer에서 수정했다. 초기 후보723통과/13실패의 부분 실행·명시 SIGINT 취소, TEST capacity helper와 고정3묶음 전송 기대값 보정, 재현 실패·준비 로그는 보존하고 최종 통과에 가산하지 않았다.
+
+실제 클러스터 작업은 같은 Spark/helper·권한/mount·기존 설치/제품의 **읽기 전용22+27명령**이다. 제품6/image718·payload770/regular46/기존22prefix·옛 봉인445/SQL62/uv.lock/원본11/동결45를 보존했다. 새 GPU/hook/host 설치·설정/RBAC·제품 rollout·업무 source/Unknown/Credit/slot/정산 쓰기·Unknown 재조회·DB35 접근0이다. LOCAL의 Ready→Create→v2/v4 binding→Start→32-frame Raw→사용자 뷰→API ACK 유실/keyless 재시작·window archive·비영 Credit 불변은 실제 GPU 반환/fence·제품 source/S1·LWS 정산 수용이 아니다. 구형 image718을 새 v2/v4 설치 수용으로 재표기하지 않는다.
+
+최종 source2063 SHA `3e046061`(넓은 회귀 `82e67a8c`)·봉인602개/audit `5751b6ca`/result `b9936428`이다. private `/tmp/gp817-window.l5jEz682`에 source pin·literal nodeid/JUnit·준비/실패/취소·검토·커밋 후 대조를 구분해 보존한다. 자기 시험 live0이다.
+
+**다음 P1-O3/R2-A 개발·시험:** exact580 적격 inventory/physical backend의 미해결 효과·공유/위임/지연·전체 FD/VMA와 독립 allocation/end/fence를 닫고, 같은 공식 설치의 원래 source/S1/current·native 실행 경계·내구 Raw/archive/headACK를 실제 수용한다. 이어 같은 사용자 GPU/LWS 비영 중앙 정산·지원 실제 다중노드 → 동일 설치P2 → 고정P3/RC·최종 안정 source 전체 회귀다. 이번9모드 연결·완료 OS/같은 ALL 거절을 반복하거나 선택 진단을 추가하지 않는다. 공용 queue birth를 모든 실행의 새 필수로 강제하지 않는다. **첫 팀 사용 배포판 미완료**다.
+
+## v0.816 이력 — 반복 승인 없이 실행·출력 metadata 오판 보정·필수 경로 유지
 
 [구현 계약](original-control-queue-receipt.md) · [검증 기록](../evidence/original-control-queue-receipt-2026-10-20.json).
 

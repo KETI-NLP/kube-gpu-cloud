@@ -124,7 +124,9 @@ def test_readonly_boundary_rejects_unstable_or_active_state_without_sealing(faul
             struct.pack_into("<Q", v, 16, 3)
         return bytes(v)
 
-    native = SimpleNamespace(arm_attempted=True, seal_attempted=False, _map=read)
+    native = SimpleNamespace(
+        arm_attempted=True, seal_attempted=False, _map=read, _capacity=lambda: 256
+    )
     birth = SimpleNamespace(_fresh=lambda: None, _map=lambda: bytes(born))
     t = object.__new__(capture._TaskFileCapture)
     t._current = lambda: None

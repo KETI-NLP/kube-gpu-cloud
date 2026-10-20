@@ -97,7 +97,9 @@ def projection(value, registered):
         + (" task_window" if "task_window" in payload else ""),
     )
     require(
-        payload["profile"] == binding.PROFILE and payload["target_sha256"] == scope["target_sha256"]
+        type(payload["profile"]) is str
+        and payload["profile"] in {binding.PROFILE, binding.DERIVED_PROFILE}
+        and payload["target_sha256"] == scope["target_sha256"]
     )
     require(all(payload[n] is False for n in binding.FALSE.split()))
     for n in ("capture_start_sha256", "capture_ready_sha256", "process_sha256"):
@@ -106,12 +108,21 @@ def projection(value, registered):
     require(payload["capture_ready_sha256"] == delivery["ready_sha256"])
     require(b["operation_id"] == binding.record_id(scope, payload))
     if "task_window" in payload:
-        from gpu_platform_evidence.runtime_task_process_window import window
+        from gpu_platform_evidence.runtime_task_process_window import (
+            DERIVED_LINEAGE_PROFILE,
+            window,
+        )
 
         window(payload["task_window"])  # Full publisher S1 checks the omitted Begin/Ready.
+        require(
+            (payload["profile"] == binding.DERIVED_PROFILE)
+            == (payload["task_window"]["profile"] == DERIVED_LINEAGE_PROFILE)
+        )
         if "origin_task" in payload["task_window"]:
             pid = p["payload"]["process"]["pid"]
             require(payload["task_window"]["origin_task"]["worker"] == pid << 32 | pid)
+    if payload["profile"] == binding.DERIVED_PROFILE:
+        require(type(payload.get("task_window")) is dict)
     return payload
 
 

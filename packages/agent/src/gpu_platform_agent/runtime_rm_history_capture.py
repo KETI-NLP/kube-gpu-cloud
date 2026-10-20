@@ -9,6 +9,7 @@ from typing import cast
 from uuid import uuid4
 
 from gpu_platform_evidence import runtime_gsp_diagnostic as contract
+from gpu_platform_evidence import runtime_task_process_window as process_windows
 
 from gpu_platform_agent import gsp_queue_custody as queues
 from gpu_platform_agent import gsp_queue_incarnation as incarnation
@@ -278,17 +279,8 @@ class OriginalRMHistoryCapture(OriginalGSPOriginCapture):
 
     def _boundary(self, *, init_pid=None):
         self._current()
-        check(
-            self.MODE
-            in {
-                contract.TASK_FILE_MODE,
-                contract.TASK_LINEAGE_MODE,
-                contract.TASK_LINEAGE_LARGE_MODE,
-            }
-            and self.started
-            and not self.closed
-        )
-        descendants = self.MODE in {contract.TASK_LINEAGE_MODE, contract.TASK_LINEAGE_LARGE_MODE}
+        check(self.MODE in process_windows.WINDOW_PROFILES and self.started and not self.closed)
+        descendants = self.MODE in process_windows.DESCENDANT_MODES
         check(descendants or init_pid is None)
         if self.threaded:
             result = (
@@ -307,12 +299,6 @@ class OriginalRMHistoryCapture(OriginalGSPOriginCapture):
 
     def process_window(self, reader):
         from gpu_platform_evidence import canonical, digest
-        from gpu_platform_evidence.runtime_task_process_window import (
-            LARGE_LINEAGE_PROFILE,
-            LINEAGE_PROFILE,
-            PROFILE,
-            before_create,
-        )
 
         from gpu_platform_agent.scoped_runc import _CREATE_COMPLETION
 
@@ -326,23 +312,17 @@ class OriginalRMHistoryCapture(OriginalGSPOriginCapture):
         check(entry is not None)
         held.inspect()
         result = dict(
-            profile=(
-                LARGE_LINEAGE_PROFILE
-                if self.MODE == contract.TASK_LINEAGE_LARGE_MODE
-                else LINEAGE_PROFILE
-                if self.MODE == contract.TASK_LINEAGE_MODE
-                else PROFILE
-            ),
+            profile=process_windows.WINDOW_PROFILES[self.MODE],
             mode=self.MODE,
             begin_sha256=digest(entry["begin"]),
             ready_sha256=digest(entry["ready"]),
             **(
                 self._boundary(init_pid=state["gpu_process"]["process"]["pid"])
-                if self.MODE in {contract.TASK_LINEAGE_MODE, contract.TASK_LINEAGE_LARGE_MODE}
+                if self.MODE in process_windows.DESCENDANT_MODES
                 else self._boundary()
             ),
         )
-        before_create(result, state["gsp_diagnostics"])
+        process_windows.before_create(result, state["gsp_diagnostics"])
         held.inspect()
         reader._base(self.recorder.target, "state")
         self._current()
@@ -360,13 +340,11 @@ class OriginalRMHistoryCapture(OriginalGSPOriginCapture):
         from gpu_platform_evidence import canonical
 
         self._current()
+        process_windows.window(value)
         check(
-            self.MODE
-            in {
-                contract.TASK_FILE_MODE,
-                contract.TASK_LINEAGE_MODE,
-                contract.TASK_LINEAGE_LARGE_MODE,
-            }
+            self.MODE in process_windows.WINDOW_PROFILES
+            and value["mode"] == self.MODE
+            and value["profile"] == process_windows.WINDOW_PROFILES[self.MODE]
             and self.user_window_pin == canonical(value)
         )
         self.check_user_holder(reader)
@@ -378,16 +356,54 @@ class OriginalRMHistoryCapture(OriginalGSPOriginCapture):
         if live_window:
             now = (
                 self._boundary(init_pid=state["gpu_process"]["process"]["pid"])
-                if self.MODE in {contract.TASK_LINEAGE_MODE, contract.TASK_LINEAGE_LARGE_MODE}
+                if self.MODE in process_windows.DESCENDANT_MODES
                 else self._boundary()
             )
             check(now["native_calls"] >= value["native_calls"])
             check(now["task_count"] >= value["task_count"])
             check(all(now[n] == value[n] for n in ("observer_worker", "observer_start_ticks")))
-            if self.MODE in {contract.TASK_LINEAGE_MODE, contract.TASK_LINEAGE_LARGE_MODE}:
+            if self.MODE in process_windows.DESCENDANT_MODES:
                 check(now["origin_task"] == value["origin_task"])
         held.inspect()
         self._current()
+
+    def _retain_task_result(self, combined):
+        """Same committed derived lineage and ORIGINAL held-user cut only.
+
+        No new sensor read, pre-cut/PID adoption, source or authority. Existing
+        journals without a cut remain diagnostic; they cannot gain one later.
+        """
+        r = self.recorder
+        state = r.journal.state()
+        bound = state.get("gpu_driver_process", {})
+        if self.MODE in process_windows.DERIVED_MODES and "task_window" not in bound:
+            # Preserve the existing unbound diagnostic API: its explicit typed
+            # view remains available, but no generic user/custody view is made
+            # merely because a derived decoder exposed the same lineage.
+            return
+        self.last_task_file_custody = combined
+        self.last_task_generations = combined.tasks
+        self.last_file_custody = combined.files
+        self.last_buffer_custody = combined.files.buffers
+        self.last_native_graph = combined.files.buffers.graph
+        self.last_allocation_inventory = combined.tasks.allocations
+        self.last_resource_inventory = combined.tasks.allocations.references
+        self.last_diagnostic = combined.tasks.allocations.native
+        if "task_window" in bound and self.last_user_task_view is None:
+            from gpu_platform_evidence import digest
+
+            from gpu_platform_agent.runtime_rm_user_tasks import select
+
+            reader = r.authority.gpu_native_reader
+            self.check_process_window(reader, bound["task_window"], live_window=False)
+            view = select(
+                combined,
+                bound["task_window"],
+                state["gpu_process"]["process"],
+                digest(state["gpu_process"]),
+            )
+            self.check_process_window(reader, bound["task_window"], live_window=False)
+            self.last_user_task_view = view
 
     @closed
     def retain(self, *, expected_head):
@@ -477,7 +493,10 @@ class OriginalRMHistoryCapture(OriginalGSPOriginCapture):
                         self.scope,
                         current=self._dispatch_scope,
                     )
-                    task_lineage.decode(original, self.scope, current=self._dispatch_scope)
+                    combined = task_lineage.decode(
+                        original, self.scope, current=self._dispatch_scope
+                    )
+                    self._retain_task_result(combined)
                 elif self.MODE in {
                     contract.TASK_FILE_MODE,
                     contract.TASK_LINEAGE_MODE,
@@ -490,31 +509,7 @@ class OriginalRMHistoryCapture(OriginalGSPOriginCapture):
                         else task_file.decode
                     )
                     combined = task_decoder(projection, self.scope, current=self._dispatch_scope)
-                    self.last_task_file_custody = combined
-                    self.last_task_generations = combined.tasks
-                    self.last_file_custody = combined.files
-                    self.last_buffer_custody = combined.files.buffers
-                    self.last_native_graph = combined.files.buffers.graph
-                    self.last_allocation_inventory = combined.tasks.allocations
-                    self.last_resource_inventory = combined.tasks.allocations.references
-                    self.last_diagnostic = combined.tasks.allocations.native
-                    state = r.journal.state()
-                    bound = state.get("gpu_driver_process", {})
-                    if "task_window" in bound and self.last_user_task_view is None:
-                        from gpu_platform_evidence import digest
-
-                        from gpu_platform_agent.runtime_rm_user_tasks import select
-
-                        reader = r.authority.gpu_native_reader
-                        self.check_process_window(reader, bound["task_window"], live_window=False)
-                        view = select(
-                            combined,
-                            bound["task_window"],
-                            state["gpu_process"]["process"],
-                            digest(state["gpu_process"]),
-                        )
-                        self.check_process_window(reader, bound["task_window"], live_window=False)
-                        self.last_user_task_view = view
+                    self._retain_task_result(combined)
                 elif self.MODE == contract.TASK_GENERATIONS_MODE:
                     task_result = tasks.decode(projection, self.scope, current=self._dispatch_scope)
                     self.last_task_generations = task_result
@@ -597,6 +592,8 @@ class OriginalRMHistoryCapture(OriginalGSPOriginCapture):
                 else:
                     batch = lineage.decode(projection, self.scope, current=r.dispatch_scope)
                     self.last_diagnostic = lineage.lineage(batch)
+                if self.MODE in process_windows.DERIVED_MODES and self.last_task_pages is not None:
+                    self._retain_task_result(self.last_task_pages.lineage)
                 if type(self.last_diagnostic) is joint.Batch:
                     self.last_resource_inventory = ownership.replay(
                         self.last_diagnostic, self.scope.capture_epoch

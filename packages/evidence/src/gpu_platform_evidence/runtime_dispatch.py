@@ -703,13 +703,22 @@ def replay(bundle, binding, journal_key, expected_head=None):
                         in {PROCESS_PROFILE, GPU_PROCESS_PROFILE}
                     )
                 if process_observation_required:
-                    from gpu_platform_evidence.runtime_gpu_process_observation import (
-                        PROFILE as OBSERVATION_PROCESS,
+                    from gpu_platform_evidence import (
+                        runtime_gpu_process_observation as process_policy,
                     )
 
                     require(operation == "create" and process_required)
                     require(payload["process_identity_profile"] == GPU_PROCESS_PROFILE)
-                    require(payload["process_observation_profile"] == OBSERVATION_PROCESS)
+                    require(
+                        type(payload["process_observation_profile"]) is str
+                        and payload["process_observation_profile"]
+                        in {process_policy.PROFILE, process_policy.DERIVED_PROFILE}
+                    )
+                    if payload["process_observation_profile"] == process_policy.DERIVED_PROFILE:
+                        require(
+                            process_policy.intent_profile(gsp_diagnostics)
+                            == process_policy.DERIVED_PROFILE
+                        )
                     require(
                         gpu_driver_capture_start is not None
                         and gpu_driver_capture_ready is not None
@@ -753,6 +762,10 @@ def replay(bundle, binding, journal_key, expected_head=None):
                     operations[operation]["process_identity_profile"] = GPU_PROCESS_PROFILE
                 if process_observation_required:
                     operations[operation]["process_observation_required"] = True
+                    if payload["process_observation_profile"] == process_policy.DERIVED_PROFILE:
+                        operations[operation]["process_observation_profile"] = (
+                            process_policy.DERIVED_PROFILE
+                        )
             if operation in DEVICE_OPERATIONS:
                 operations[operation].update(
                     plan_sha256=payload["plan_sha256"],

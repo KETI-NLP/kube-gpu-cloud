@@ -1,0 +1,127 @@
+{
+  "development_version": "v0.817",
+  "schema": 62,
+  "contract": "../design/derived-user-window-binding.md",
+  "validation_dates_KST": [
+    "2026-10-20",
+    "2026-10-21"
+  ],
+  "base_commit": "eecd556ca1d4e96934d4d1cb6ce097243fc6dec8",
+  "source": {
+    "files": 2063,
+    "final_sha256": "3e046061ecae3bb4a5a4644d0f98ba8d06b1a74d8f410a214b1d8657c5bd6524",
+    "wide_sha256": "82e67a8c110c93bb588f77a7e72366d03fe4a48116dab45bed5b6334af46a6c7",
+    "post_wide_changed_files": [
+      "tests/test_runtime_user_task_window.py"
+    ],
+    "exact_two_TEST_alias_changes_verified": true,
+    "other2062_and_all_production_bytes_unchanged": true
+  },
+  "implementation": {
+    "existing_derived_modes": 9,
+    "window": "original-task-process-window/v4",
+    "prospective_Create_intent_and_binding": "original-gpu-observation-process/v2",
+    "original_callback_pidfd_task_before_Start": true,
+    "current_authority_CAS_idempotency_immutable_history_preserved": true,
+    "Raw_COMMIT_before_view": true,
+    "old_v1_v2_v3_window_and_v1_binding_replay_preserved": true,
+    "old_missing_cut_new_Start_denied_Owned_cleanup_preserved": true,
+    "unbound_generic_custody_view_remains_absent": true,
+    "no_late_PID_task_cut_source_adoption": true,
+    "new_source_journal_accountant_Raw_mode_hooks": 0,
+    "physical_and_accounting_authority": false
+  },
+  "tests": {
+    "wide": {
+      "files": 132,
+      "collected": 4629,
+      "executed": 4629,
+      "passed": 4625,
+      "failed_TEST_fixture": 4,
+      "errors": 0,
+      "skipped": 0
+    },
+    "final_impact": {
+      "files": 5,
+      "collected": 96,
+      "executed": 96,
+      "passed": 96,
+      "failed": 0,
+      "errors": 0,
+      "skipped": 0,
+      "all4_failed_literal_nodeids_reexecuted": true
+    },
+    "supplementary_LOCAL_same_execution": {
+      "collected": 1,
+      "executed": 1,
+      "passed": 1,
+      "original_Create_Start_Raw_user_view_API_ACK_loss_keyless_restart_window_archive_nonzero_Credit_unchanged": true
+    },
+    "new_dedicated_in_wide": {
+      "contract": 37,
+      "S1": 162,
+      "delivery": 6,
+      "all205_passed": true
+    },
+    "whole": {
+      "collected": 0,
+      "executed": 0
+    },
+    "single_final_snapshot_wide4629_green_claimed": false,
+    "repeated_or_cross_snapshot_passes_summed": false,
+    "static_checks": 5,
+    "mypy_sources": 9,
+    "legacy_BPF_wire_reference_vectors": 268,
+    "legacy_window_vectors": 27,
+    "offline_build3_import2_same_production_bytes": true,
+    "signed_Raw_maximum_bytes": 520273,
+    "limit_bytes": 524288,
+    "remaining_bytes": 4015,
+    "real_concrete_types9_inherit_original_boundary": true
+  },
+  "failures_preserved": {
+    "first_cancelled_candidate": {
+      "reported": 736,
+      "passed": 723,
+      "failed": 13,
+      "producer_unbound_view_contract_fixed": true,
+      "explicit_SIGINT_fixture_cleanup_not_quiet_timeout_restart": true
+    },
+    "wide_TEST_material_local_shadowing_fixed": true,
+    "TEST_capacity_helper_fixed": true,
+    "supplement_fixed3_batch_oracle_corrected_to_all_retained": true,
+    "preparation_cancelled_and_failed_results_added_to_final_passes": 0
+  },
+  "actual": {
+    "level": "read-only current/caps/mount/installed/product checks only; TEST kernel/OCI and LOCAL API are not actual GPU/source-S1 acceptance",
+    "preflight_commands_exit0": 22,
+    "readback_commands_exit0": 27,
+    "ready_product_pods": 6,
+    "image": "gpu-platform-pilot-runtime:local-v0718",
+    "installed_package_payload_files": 770,
+    "installed_regular_files": 46,
+    "prior_prefixes_preserved": 22,
+    "new_GPU_runs_hooks_host_installs_settings_RBAC_privilege_changes": 0,
+    "product_rollouts_or_source_Unknown_Credit_slot_settlement_writes": 0,
+    "Unknown_requeries": 0,
+    "DB35_IO": 0,
+    "actual_source_S1_GPU_fence_and_LWS_settlement_accepted": false
+  },
+  "preserved": {
+    "prior_evidence_files445": true,
+    "SQL001_062_uv_lock_original11_frozen45": true,
+    "old_signed_Raw_Gap_and_central_accounting": true,
+    "own_test_processes_remaining": 0
+  },
+  "seal": {
+    "private_directory": "/tmp/gp817-window.l5jEz682",
+    "files": 602,
+    "audit_file": "audit_final.py",
+    "audit_sha256": "5751b6cac605d73a4e9b6259b50c6dc35b0b1f82e93a54783d6fe6b519199349",
+    "result_file": "audit-final-result.json",
+    "result_sha256": "b9936428267906f887881f968f573aafbe589a822b77a55b8ab4f05103011e66",
+    "review_and_postcommit_records_are_separate_after_seal": true
+  },
+  "first_release_complete": false,
+  "next_ticket": "P1-O3/R2-A exact580 eligible inventory/physical backend and independent allocation/end/fence, fresh original actual source/S1/current/Raw/archive/headACK on same official installation; same-user GPU/LWS nonzero central settlement and supported multi-node; same-install P2 then fixed P3/RC/final stable-source whole regression; no repeated binding or optional diagnostics."
+}

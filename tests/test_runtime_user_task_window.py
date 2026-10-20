@@ -47,9 +47,12 @@ def material(scope):
 def window(linked, monkeypatch, request):
     s = linked
     descendants = getattr(request, "param", False)
-    large = descendants == "large"
+    derived = type(descendants) is str and descendants in contract.DERIVED_MODES
+    large = descendants == "large" or derived
     mode = (
-        m.contract.TASK_LINEAGE_LARGE_MODE
+        descendants
+        if derived
+        else m.contract.TASK_LINEAGE_LARGE_MODE
         if large
         else m.contract.TASK_LINEAGE_MODE
         if descendants
@@ -105,7 +108,11 @@ def window(linked, monkeypatch, request):
             self.check()
             assert not self.sample_attempted
             self.sample_attempted = True
-            if large:
+            if derived:
+                from derived_user_window_fixtures import material as derived_material
+
+                raw = derived_material(mode, self.scope)
+            elif large:
                 from test_rm_large_task_lineage import material as large_material
 
                 raw = large_material(self.scope, count=4)
@@ -125,7 +132,19 @@ def window(linked, monkeypatch, request):
             self.close_result = True
 
     trace_name = (
-        "_LargeTaskLineageCapture"
+        {
+            m.contract.PAGE_GUARD_MODE: "_PageGuardS1Capture",
+            m.contract.TASK_PAGE_MODE: "_TaskPageOriginCapture",
+            m.contract.POLICY_COPY_MODE: "_CopyPolicyCapture",
+            m.contract.UNIX_REGISTRATION_MODE: "_RegistrationCapture",
+            m.contract.UNIX_FILE_MODE: "_UnixFileCapture",
+            m.contract.CLIENT_CONTEXT_MODE: "_ClientContextCapture",
+            m.contract.FIRMWARE_CONTROL_MODE: "_FirmwareControlCapture",
+            m.contract.CONTROL_COPY_MODE: "_ControlCopyCapture",
+            m.contract.CONTROL_QUEUE_MODE: "_ControlQueueCapture",
+        }[mode]
+        if derived
+        else "_LargeTaskLineageCapture"
         if large
         else "_TaskLineageCapture"
         if descendants
@@ -139,7 +158,9 @@ def window(linked, monkeypatch, request):
     history = m.OriginalRMHistoryCapture(
         s["capture"],
         profile=(
-            m.TASK_LINEAGE_LARGE_PROFILE
+            next(p for p, value in m.PROFILES.items() if value == mode)
+            if derived
+            else m.TASK_LINEAGE_LARGE_PROFILE
             if large
             else m.TASK_LINEAGE_PROFILE
             if descendants

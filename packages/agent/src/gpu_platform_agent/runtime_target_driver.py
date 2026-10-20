@@ -527,6 +527,19 @@ class OriginalTargetDriverLifecycle:
         held.inspect()
         return state, held
 
+    def _task_history(self):
+        from gpu_platform_evidence.runtime_task_process_window import WINDOW_PROFILES
+
+        from gpu_platform_agent.runtime_rm_history_capture import OriginalRMHistoryCapture
+
+        history = self.rm_history
+        check(history is self.rm_history_pin)
+        if history is None:
+            return None
+        check(type(history) is OriginalRMHistoryCapture and history.recorder.capture is self)
+        history._owned()
+        return history if history.MODE in WINDOW_PROFILES else None
+
     def bind_process(self, reader):
         """Original Create callback only. No discovery, re-arm or new source."""
         from gpu_platform_agent.runtime_sandbox_process import OriginalNativeCurrentReader
@@ -542,26 +555,18 @@ class OriginalTargetDriverLifecycle:
             state, held = self._process_custody(reader)
             check(state.get("gpu_driver_process") is None)
             value = dict(
-                profile=process_contract.PROFILE,
+                profile=state["operations"]["create"].get(
+                    "process_observation_profile", process_contract.PROFILE
+                ),
                 target_sha256=self.target.sha256,
                 capture_start_sha256=digest(state["gpu_driver_capture_start"]),
                 capture_ready_sha256=digest(state["gpu_driver_capture_ready"]),
                 process_sha256=digest(state["gpu_process"]),
                 **{k: False for k in process_contract.FALSE.split()},
             )
-            if self.rm_history is not None:
-                from gpu_platform_agent.runtime_rm_history_capture import (
-                    TASK_FILE_PROFILE,
-                    TASK_LINEAGE_LARGE_PROFILE,
-                    TASK_LINEAGE_PROFILE,
-                )
-
-                if self.rm_history.profile in {
-                    TASK_FILE_PROFILE,
-                    TASK_LINEAGE_PROFILE,
-                    TASK_LINEAGE_LARGE_PROFILE,
-                }:
-                    value["task_window"] = self.rm_history.process_window(reader)
+            history = self._task_history()
+            if history is not None:
+                value["task_window"] = history.process_window(reader)
             process_contract.validate(
                 value,
                 self.authority.journal.binding,
@@ -593,10 +598,12 @@ class OriginalTargetDriverLifecycle:
             value = state.get("gpu_driver_process")
             check(canonical(value) == self.process_binding_pin)
             check(value["process_sha256"] == digest(state["gpu_process"]))
-            if "task_window" in value:
-                check(self.rm_history is not None and self.rm_history is self.rm_history_pin)
-                assert self.rm_history is not None
-                self.rm_history.check_process_window(reader, value["task_window"], live_window=True)
+            history = self._task_history()
+            # Older bindings without the selected mode's cut remain immutable,
+            # but cannot authorize a fresh Start after upgrading this code.
+            check(("task_window" in value) == (history is not None))
+            if history is not None:
+                history.check_process_window(reader, value["task_window"], live_window=True)
             self._ready()
             held.inspect()
 

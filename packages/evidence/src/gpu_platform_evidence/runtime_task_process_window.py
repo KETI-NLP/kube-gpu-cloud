@@ -3,31 +3,67 @@
 from gpu_platform_evidence import digest
 from gpu_platform_evidence.node_observation import require, sha, shape
 from gpu_platform_evidence.runtime_gsp_diagnostic import (
+    CLIENT_CONTEXT_MODE,
+    CONTROL_COPY_MODE,
+    CONTROL_QUEUE_MODE,
+    FIRMWARE_CONTROL_MODE,
+    PAGE_GUARD_MODE,
+    POLICY_COPY_MODE,
     TASK_FILE_MODE,
     TASK_LINEAGE_LARGE_MODE,
     TASK_LINEAGE_MODE,
+    TASK_PAGE_MODE,
+    UNIX_FILE_MODE,
+    UNIX_REGISTRATION_MODE,
 )
 
 PROFILE = "original-task-process-window/v1"
 LINEAGE_PROFILE = "original-task-process-window/v2"
 LARGE_LINEAGE_PROFILE = "original-task-process-window/v3"
+DERIVED_LINEAGE_PROFILE = "original-task-process-window/v4"
+# Explicit, closed inherited 1024-native/256-task layouts. Never extend v1..v3
+# acceptance or label a new capture with an old signed window's mode.
+DERIVED_MODES = frozenset(
+    {
+        PAGE_GUARD_MODE,
+        TASK_PAGE_MODE,
+        POLICY_COPY_MODE,
+        UNIX_REGISTRATION_MODE,
+        UNIX_FILE_MODE,
+        CLIENT_CONTEXT_MODE,
+        FIRMWARE_CONTROL_MODE,
+        CONTROL_COPY_MODE,
+        CONTROL_QUEUE_MODE,
+    }
+)
+WINDOW_PROFILES = {
+    TASK_FILE_MODE: PROFILE,
+    TASK_LINEAGE_MODE: LINEAGE_PROFILE,
+    TASK_LINEAGE_LARGE_MODE: LARGE_LINEAGE_PROFILE,
+    **dict.fromkeys(DERIVED_MODES, DERIVED_LINEAGE_PROFILE),
+}
+DESCENDANT_MODES = frozenset(WINDOW_PROFILES) - {TASK_FILE_MODE}
 COUNTERS = "native_calls native_clock task_count observer_worker observer_start_ticks"
 FIELDS = "profile mode begin_sha256 ready_sha256 " + COUNTERS
 
 
 def window(value):
-    large = type(value) is dict and value.get("profile") == LARGE_LINEAGE_PROFILE
+    large = (
+        type(value) is dict
+        and type(value.get("profile")) is str
+        and value["profile"]
+        in {
+            LARGE_LINEAGE_PROFILE,
+            DERIVED_LINEAGE_PROFILE,
+        }
+    )
     lineage = large or type(value) is dict and value.get("profile") == LINEAGE_PROFILE
     shape(value, FIELDS + (" origin_task" if lineage else ""))
     require(
-        (value["profile"], value["mode"])
-        == (
-            (LARGE_LINEAGE_PROFILE, TASK_LINEAGE_LARGE_MODE)
-            if large
-            else (LINEAGE_PROFILE, TASK_LINEAGE_MODE)
-            if lineage
-            else (PROFILE, TASK_FILE_MODE)
-        )
+        type(value["mode"]) is str
+        and type(value["profile"]) is str
+        and value["mode"] in WINDOW_PROFILES
+        and value["profile"] == WINDOW_PROFILES[value["mode"]]
     )
     for n in ("begin_sha256", "ready_sha256"):
         sha(value[n])
