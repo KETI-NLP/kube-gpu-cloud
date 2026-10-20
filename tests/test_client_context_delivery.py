@@ -1,0 +1,113 @@
+"""Fresh /tmp PG, HTTP and archive/restart; synthetic Raw, not physical proof."""
+
+# ruff: noqa: F401,F811
+
+from copy import deepcopy
+
+import pytest
+import test_rm_history_ingest as prior
+from gpu_platform_evidence import canonical, digest, gsp_observation
+from gpu_platform_evidence import runtime_dispatch as native
+from gpu_platform_evidence import runtime_gsp_diagnostic as gsp
+from gpu_platform_evidence.boundary_events import signed
+from test_joint_history_transport import joint
+from test_observation_ingest import obs, registration
+from test_rm_client_context_decode import material
+
+
+def history(reg):
+    return joint(reg, material=material()["frames"], mode=gsp.CLIENT_CONTEXT_MODE)
+
+
+def test_same_original_context_Raw_41_links_never_physical_promotion():
+    _, reg = registration()
+    rows, bundle, _ = history(reg)
+    value = gsp_observation.prefix(rows, reg)
+    assert len(value["raw"]["links"]) == 41 and len(value["raw"]["frames"]) == 24
+    assert value["raw"] == bundle["records"][3]["body"]["payload"]
+    assert all(value["raw"][k] is False for k in gsp.FALSE.split())
+    assert len(canonical(bundle["records"][3])) <= 524288
+
+
+def test_fixed_shape_signed_Raw_budget_with_maximum_ids_misses_time_and_sequence():
+    _, reg = registration()
+    _, bundle, key = history(reg)
+    body = deepcopy(bundle["records"][3]["body"])
+    value = body["payload"]
+    value["current_after_read"] = False
+    value["status"] = {k: False for k in value["status"]}
+    for i, r in enumerate(value["links"]):
+        r["link_id"] = r["program_id"] = 2**32 - 1 - i
+        r["kernel_probe_missed"] = r["BPF_recursion_missed"] = 2**64 - 1
+    body["observed_ns"] = 2**63 - 1
+    body["sequence"] = native.MAX_RECORDS
+    body["payload_sha256"] = digest(value)
+    body["operation_id"] = gsp.record_id(bundle["scope"], "GSPDiagnosticRaw", value)
+    record = signed(key, native.JOURNAL, body)
+    projection = dict(
+        pod_uid=reg["pod_uids"][0],
+        scope=bundle["scope"],
+        journal_key=bundle["journal_key"],
+        record=record,
+        **{k: False for k in gsp_observation.FALSE.split()},
+    )
+    assert gsp_observation.record(projection, reg) == body
+    assert len(canonical(record)) <= 524288
+
+
+@pytest.mark.parametrize("fault", ["missing", "order", "duplicate", "changed", "regressed", "kind"])
+def test_all_41_original_links_and_current_identities_required(fault):
+    from test_joint_history_transport import coverage
+
+    rows = coverage(gsp.CLIENT_CONTEXT_MODE)
+    previous = deepcopy(rows)
+    if fault == "missing":
+        rows.pop()
+    elif fault == "order":
+        rows[37], rows[39] = rows[39], rows[37]
+    elif fault == "duplicate":
+        rows[40]["link_id"] = rows[0]["link_id"]
+    elif fault == "changed":
+        rows[40]["program_id"] += 1
+    elif fault == "regressed":
+        previous[40]["kernel_probe_missed"] = 1
+    elif fault == "kind":
+        del rows[40]["kind"]
+    with pytest.raises(ValueError):
+        gsp.links(rows, previous, mode=gsp.CLIENT_CONTEXT_MODE)
+
+
+def test_context_duplicate_receipts_nonzero_Credit_quota_unchanged(h, obs, submit, monkeypatch):
+    monkeypatch.setattr(prior, "history", history)
+    prior.test_out_of_order_chunk_head_concurrent_duplicates_immutable_receipts_no_accounting(
+        h,
+        obs,
+        submit,
+    )
+
+
+def test_context_lost_ACK_keyless_restart_same_original_archive(h, obs, tmp_path, monkeypatch):
+    monkeypatch.setattr(prior, "history", history)
+    prior.test_lost_fragment_HTTP_ACK_unsigned_outbox_restart_and_archive_replay_exact_native_signature(
+        h,
+        obs,
+        tmp_path,
+    )
+
+
+def test_context_partial_ACK_current_revocation(h, obs, monkeypatch):
+    monkeypatch.setattr(prior, "history", history)
+    prior.test_partial_chunk_ACK_does_not_close_or_supply_Raw_and_revocation_stops_next_chunk(
+        h,
+        obs,
+    )
+
+
+@pytest.mark.parametrize("fault", ["missing", "reorder", "early-end"])
+def test_original_context_Gap_receipt_is_immutable(h, obs, monkeypatch, fault):
+    monkeypatch.setattr(prior, "history", history)
+    prior.test_valid_outer_signatures_do_not_hide_invalid_chunk_prefix_or_rewrite_old_ACK(
+        h,
+        obs,
+        fault,
+    )

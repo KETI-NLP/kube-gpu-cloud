@@ -49,6 +49,7 @@ def instructions(
     _policy_copy=False,
     _unix_registration=False,
     _unix_files=None,
+    _client_context=False,
 ):
     check(type(capacity) is int and capacity in {LIMIT, LARGE_LIMIT})
     # Larger native intervals are NOT a port of the typed/task/GSP lanes.
@@ -56,6 +57,7 @@ def instructions(
     check(type(_share_policy) is bool and (not _share_policy or _typed))
     check(type(_policy_copy) is bool and (not _policy_copy or _share_policy))
     check(type(_unix_registration) is bool and (not _unix_registration or _policy_copy))
+    check(type(_client_context) is bool and (not _client_context or _unix_files is not None))
     if _unix_files is not None:
         check(_unix_registration and type(_unix_files) is tuple and len(_unix_files) == 3)
         owned_files = (
@@ -229,6 +231,10 @@ def instructions(
         from gpu_platform_agent.rm_unix_file_program import origin
 
         origin(p, entry, active_fd, _unix_files[0])
+    if _client_context and not entry:
+        from gpu_platform_agent.rm_client_context_program import finish
+
+        finish(p, active_fd, _unix_files[0])
     current()  # do not publish scalars after original scope/arm changed
     at = 48 if entry else 80
     for index in range(0, 32, 8):
@@ -256,15 +262,19 @@ def instructions(
         e(0x61, dst=1, src=10, off=-144)
         e(0x63, dst=9, src=1, off=40)
         if _unix_files is not None:
+            active_base = -480 if _client_context else -400
             for source in range(-96, -32, 8):
                 e(0x79, dst=1, src=10, off=source)
-                e(0x7B, dst=10, src=1, off=-400 + source + 96)
-            for source, destination in ((-320, -336), (-312, -328)):
+                e(0x7B, dst=10, src=1, off=active_base + source + 96)
+            for source, destination in ((-320, active_base + 64), (-312, active_base + 72)):
                 e(0x79, dst=1, src=10, off=source)
                 e(0x7B, dst=10, src=1, off=destination)
+            if _client_context:
+                for at in range(active_base + 80, active_base + 128, 8):
+                    e(0x7A, dst=10, off=at, imm=0)
         p.map(active_fd)
         p.address(2, -16)
-        p.address(3, -400 if _unix_files is not None else -96)
+        p.address(3, -480 if _client_context else -400 if _unix_files is not None else -96)
         e(0xB7, dst=4, imm=1)  # NOEXIST: no replacement or numeric worker adoption
         e(0x85, imm=2)
         b(0x55, "error", dst=0, imm=0)
@@ -342,13 +352,16 @@ class _WindowTrace(history._HistoryTrace):
     def _capacity(self):
         self._owned()
         check(self.window_policy == (type(self), self.CAPACITY, self.ACTIVE_RECORD_BYTES))
+        from gpu_platform_agent.rm_client_context_capture import _ClientContextNative
         from gpu_platform_agent.rm_unix_file_capture import _UnixFileNative
         from gpu_platform_agent.rm_unix_registration_capture import _RegistrationNative
 
         check(
             self.ACTIVE_RECORD_BYTES
             == (
-                80
+                128
+                if type(self) is _ClientContextNative
+                else 80
                 if type(self) is _UnixFileNative
                 else 64
                 if type(self) is _RegistrationNative
@@ -370,6 +383,7 @@ class _WindowTrace(history._HistoryTrace):
                     _CopyPolicyNative,
                     _RegistrationNative,
                     _UnixFileNative,
+                    _ClientContextNative,
                 }
             )
         return self.CAPACITY

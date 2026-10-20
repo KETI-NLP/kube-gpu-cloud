@@ -140,6 +140,10 @@ class VM(Memory):
                 regs[dst] = imm & mask
             elif op == 0x07:
                 regs[dst] = (regs[dst] + imm) & mask
+            elif op == 0x0F:
+                regs[dst] = (regs[dst] + regs[src]) & mask
+            elif op == 0x67:
+                regs[dst] = (regs[dst] << imm) & mask
             elif op == 0x57:
                 regs[dst] &= imm & mask
             elif op == 0x77:
@@ -164,13 +168,13 @@ class VM(Memory):
                         self.put(addr, regs[src], width)
                     regs[0] = previous
                 elif imm == 1:
-                    self.put(addr, previous + regs[src])
+                    self.put(addr, previous + regs[src], width)
                     regs[src] = previous
                 elif imm == 0x40:
-                    self.put(addr, previous | regs[src])
+                    self.put(addr, previous | regs[src], width)
                 else:
                     assert imm == 0
-                    self.put(addr, previous + regs[src])
+                    self.put(addr, previous + regs[src], width)
             elif op in (0x05, 0x15, 0x55, 0x5D, 0x35, 0x3D):
                 jump = (
                     op == 0x05

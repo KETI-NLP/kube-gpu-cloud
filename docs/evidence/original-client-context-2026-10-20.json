@@ -1,0 +1,213 @@
+{
+  "base": "f8fefb66c81a7963e1310692e0c685c6b5ae37c9",
+  "development_version": "v0.811",
+  "schema": 62,
+  "source_files": 2027,
+  "source_snapshot_sha256": "3383de0ef25e12971638021f2a05bee3f6698c4c4bcac80f24fa8f659e921dd2",
+  "all_source_fixed_across_final_cohort_actual_and_build": true,
+  "related_files": 89,
+  "related_collected": 3235,
+  "related_executed": 3235,
+  "related_passed": 3235,
+  "new_cases": 104,
+  "new_case_counts": {
+    "tests/test_rm_client_context_program.py": 36,
+    "tests/test_client_context_s1.py": 18,
+    "tests/test_rm_client_context_decode.py": 22,
+    "tests/test_client_context_delivery.py": 14,
+    "tests/test_rm_client_context_capture.py": 14
+  },
+  "shards": [
+    {
+      "name": "final0",
+      "collected": 405,
+      "executed": 405,
+      "passed": 405,
+      "warnings": 4,
+      "elapsed_seconds": 824.11
+    },
+    {
+      "name": "final1",
+      "collected": 405,
+      "executed": 405,
+      "passed": 405,
+      "warnings": 4,
+      "elapsed_seconds": 926.43
+    },
+    {
+      "name": "final2",
+      "collected": 405,
+      "executed": 405,
+      "passed": 405,
+      "warnings": 4,
+      "elapsed_seconds": 922.18
+    },
+    {
+      "name": "final3",
+      "collected": 404,
+      "executed": 404,
+      "passed": 404,
+      "warnings": 3,
+      "elapsed_seconds": 838.77
+    },
+    {
+      "name": "final4",
+      "collected": 404,
+      "executed": 404,
+      "passed": 404,
+      "warnings": 5,
+      "elapsed_seconds": 869.47
+    },
+    {
+      "name": "final5",
+      "collected": 404,
+      "executed": 404,
+      "passed": 404,
+      "warnings": 5,
+      "elapsed_seconds": 855.85
+    },
+    {
+      "name": "final6",
+      "collected": 404,
+      "executed": 404,
+      "passed": 404,
+      "warnings": 2,
+      "elapsed_seconds": 945.67
+    },
+    {
+      "name": "final7",
+      "collected": 404,
+      "executed": 404,
+      "passed": 404,
+      "warnings": 3,
+      "elapsed_seconds": 992.69
+    }
+  ],
+  "failed": 0,
+  "errors": 0,
+  "skipped": 0,
+  "static_exit0": 5,
+  "mypy_sources": 10,
+  "whole_collected": 0,
+  "whole_executed": 0,
+  "preparation_and_initial_failures_added_to_final": 0,
+  "preparation_failures_preserved": [
+    "initial full public ABI include/PORT definition/duplicate header selection",
+    "initial ROOT import and TEST original task selection",
+    "TEST atomic32 width wrote adjacent selected-depth word; fixed width and added six sentinels",
+    "TEST stale scope used unchanged epoch and synthetic lineage worker differed from model; negative scope/PID checks preserved",
+    "mypy Optional trace pin assertion",
+    "TEST profile oracle used nonexistent convenience function",
+    "sandbox uv cache read-only build rejected; new named offline artifacts passed with escalation"
+  ],
+  "actual_component": {
+    "new_actual_capture": true,
+    "mode": "rm-native-task-client-context-1024",
+    "raw_sha256": "fbe321bdd04e573fba97ee6dc785a573fc2c23d40b42b93157dba141571bc5f4",
+    "source_modules": 68,
+    "resources": {
+      "kind": "resources",
+      "hooks": 41,
+      "maps": 66,
+      "observer_FDs": 192,
+      "value_bytes": 866464,
+      "kernel_overhead_excluded": true,
+      "memory_max": 2147483648,
+      "pids_max": 64
+    },
+    "native_calls": 404,
+    "task_generations": 4,
+    "actual_original_root_contexts": [
+      {
+        "invocation": 1,
+        "task_generation": 1,
+        "source_private_generation": 1,
+        "clientOSInfo_private_generation": 1,
+        "original_pointer_equal_to_source": true,
+        "cached_ProcID_observed": true,
+        "cached_ProcID_matches_original_worker": true,
+        "root_creation_succeeded": true,
+        "unresolved": [
+          "all-client-updates-FD-aliases-external-delegation-and-GPU-fence-unresolved"
+        ]
+      },
+      {
+        "invocation": 4,
+        "task_generation": 1,
+        "source_private_generation": 2,
+        "clientOSInfo_private_generation": 2,
+        "original_pointer_equal_to_source": true,
+        "cached_ProcID_observed": true,
+        "cached_ProcID_matches_original_worker": true,
+        "root_creation_succeeded": true,
+        "unresolved": [
+          "all-client-updates-FD-aliases-external-delegation-and-GPU-fence-unresolved"
+        ]
+      }
+    ],
+    "actual_private_NVFP_generations": 34,
+    "returned_private_storage_cleanup": 34,
+    "all_native_original_private_origins": 404,
+    "registrations": 9,
+    "Core_controls": 7,
+    "copied_policies": 2,
+    "native_references": 2,
+    "retired_references": 0,
+    "unobserved_free_obligations": 1,
+    "refined_issues": {
+      "share-recipient-unresolved": 2,
+      "missing-object": 1,
+      "failed-or-opaque-call": 63,
+      "unclassified-control": 1,
+      "uncertain-client-history": 321
+    },
+    "original_cuda_calls": 25,
+    "CUDA_status_counts": {
+      "0": 22,
+      "600_expected_pending": 3
+    },
+    "CUDA_bytes": 16384,
+    "raw_frames": 24,
+    "raw_bytes": 256528,
+    "misses_zero": true,
+    "positive_original_pidfd_and_private_Raw_fsync_ACK": true,
+    "own_cleanup_preserved": true,
+    "complete_cached_client_lifetime": false,
+    "complete_Unix_FD_lifetime": false,
+    "product_source_S1_HEAD_ACK": false,
+    "whole_GPU_physical_fence": false,
+    "user_LWS_settlement": false,
+    "new_accountant": false
+  },
+  "public_ABI_assertions": 6,
+  "public_unmodified_header_dependency_count": 97,
+  "public_vendor_files": 100,
+  "old226_plus_policy18_registration6_file6_BPF_wire_reference_equal": true,
+  "offline_build3_import2_exit0": true,
+  "budget": {
+    "maximum_fixed_shape_signed_Raw_bytes": 522603,
+    "maximum": 524288,
+    "remaining_bytes": 1685,
+    "all41_unique_ids_near_u32_max": true,
+    "all82_miss_counters_u64_max": true,
+    "record_sequence_and_time_at_limits": true,
+    "all_false_status_and_current_increases_size": true,
+    "scope_only_fixed_hashes_and_UUIDs": true,
+    "not_complete_evidence_or_new_custody": true
+  },
+  "prior_v810_raw447_preserved": true,
+  "SQL62_uvlock_original11_frozen45_preserved": true,
+  "DB35_IO": 0,
+  "product_install_RBAC_host_source_Unknown_Credit_slot_settlement_writes": 0,
+  "Unknown_requeries": 0,
+  "product_live6_image718_payload770_regular46_prefix22_preserved": true,
+  "own_live": [],
+  "first_release_complete": false,
+  "sealed_private_evidence": {
+    "directory": "/tmp/gp811-client.i9PFSShc",
+    "raw_references": 438,
+    "audit_script_sha256": "5ac353717590a506ca5c76286c48e9b10431eca78cf4c2de1a79400fc5009db5",
+    "audit_result_sha256": "5cde97260b7453f006c01fcd2287df0af8c7557b5820a1752ab9d1374dcdd586",
+    "all_references_rechecked_after_audit": true
+  }
+}

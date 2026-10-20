@@ -1,6 +1,22 @@
 # 05 — 개발·시험·빌드·증거 기록 실행 안내
 
-## v0.810 현재 — 3131 관련 회귀·실제 파일34세대·실패/재전송/재시작
+## v0.811 현재 — 3235 관련 회귀·실제 cached 필드·동일 코드 검증
+
+[원래 client 출처 계약](../../design/original-client-context.md) · [검증 기록](../../evidence/original-client-context-2026-10-20.json).
+
+명시 client-context mode를 기존 actor/S1 COMMIT·v2 전송/archive/headACK에 연결했다. 보호된 constructor를 우회하지 않고 공개 getter 4hook에서 **실제로 저장된 ProcID와 clientOSInfo**를 원래 native/root/task/start 및 private-file 세대에 결속한다. 중첩 depth/선택·phase CAS, 재검사, 실패·누락·변조 Gap과 늦은 채택 금지를 유지한다. 새 source/회계기·host 설치/RBAC/권한·전역 READS 확대·옛 Raw/닫힌 Gap 변경0이다.
+
+**관련89파일 3235건 수집·실행·통과, 신규104(program36/decode22/resolver·profile14/S1 18/전송·wire14), 실패/오류/skip0**이다. source2027은 8개 literal shard·실제 수집68modules·offline build에 걸쳐 고정됐다. 정적5/mypy10·offline build3/import2·기존226+정책18+등록6+파일6 byte 호환을 통과했다. Raw24frame256528byte는 그대로이며,41hook/66map/FD192·map-value866464byte(커널 오버헤드 제외)·private active80→128이다. 최대 signed Raw522603/524288(여유1685)다. 준비 실패/부분 성공·초기 ABI/VM/oracle/mypy·sandbox build 오류는 보존/가산0, **전체 수집/실행0**이다.
+
+새 실제 Spark CUDA25(0:22/예상600:3)/16KiB에서 root 생성1/4의 저장된 PID가 원래 worker와 일치하고, pOSInfo/source가 각각 private 세대1/2에 결속됨을 확인했다. native404/task4·private34/정리 반환34·등록9·Core7·copied 정책2·miss0이다. 원래 pidfd 양성 종료/exit0 뒤 private Raw file+directory fsync ACK 후 해석했다. 자기 FD/cgroup/controller/sibling 원복과 제품6/image718·설치770/46regular/기존22prefix 해시 보존을 확인했다.
+
+LOCAL 합성 S1 COMMIT/CAS·철회·fork·commit 불확실성·닫힌 Gap과 새 /tmp PG/API/archive의 ACK 유실·키 없는 재시작·동시 중복·비영 Credit hold/예약/quota 불변을 검증했다. **실제 private ACK와 cached 필드 관측은 제품 source/S1·중앙 ACK·전체 cached-client/FD/GPU 수명·독립 fence·사용자 LWS 정산 완료가 아니다.** reference2/퇴역 확정0·Free15 미확인 의무1/missing-object1·미분류 call21/control0x801402/3byte를 유지한다. DB35·업무 source/Unknown/Credit/slot/정산 쓰기·Unknown 재조회0이다.
+
+raw438/audit `5ac35371`/result `5cde9726`·옛447/SQL62/uv.lock/원본11/동결45 보존·자기 live0이다.
+
+**다음 P1-O3/R2-A 개발·시험:** 정확한 Device class0x80/control0x801402의 양쪽 handler·inline3byte ABI·wrapper와 실패/퇴역/재사용/경쟁 replay를 검증하고, FD alias/held reference·실패 rollback/동시 등록/close·OS-event/map 수명을 연결한다. 이어 같은 공식 설치물 source/S1/내구 Raw/headACK·원래 user cut/pidfd 종료 → 독립 전체 allocation/end/fence → 동일 사용자 LWS 비영 중앙 정산/지원 다중노드 → 동일 설치P2 → 고정P3/RC·안정 source 전수다. **첫 팀 사용 배포판 미완료**다.
+
+## v0.810 이력 — 3131 관련 회귀·실제 파일34세대·실패/재전송/재시작
 
 [파일 세대·정리 반환 계약](../../design/original-unix-file-generations.md) · [검증 기록](../../evidence/original-unix-file-generations-2026-10-20.json).
 

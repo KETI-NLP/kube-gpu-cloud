@@ -17,6 +17,7 @@ from gpu_platform_agent import gsp_receipt_queue as receipt_queue
 from gpu_platform_agent import gsp_reply_recognition as recognition
 from gpu_platform_agent import rm_allocation_inventory as allocation_inventory
 from gpu_platform_agent import rm_buffer_custody_decode as buffer_custody
+from gpu_platform_agent import rm_client_context_decode as client_context
 from gpu_platform_agent import rm_dispatch_lineage as lineage
 from gpu_platform_agent import rm_file_custody_decode as file_custody
 from gpu_platform_agent import rm_gsp_call_decode as joint
@@ -39,6 +40,7 @@ from gpu_platform_agent.gsp_receipt_queue_trace import _ReceiptQueueTrace
 from gpu_platform_agent.gsp_reply_recognition_trace import _RecognitionTrace
 from gpu_platform_agent.rm_allocation_descriptor_trace import _AllocationTrace
 from gpu_platform_agent.rm_buffer_custody_capture import _BufferCapture
+from gpu_platform_agent.rm_client_context_capture import _ClientContextCapture
 from gpu_platform_agent.rm_dispatch_history import _HistoryTrace
 from gpu_platform_agent.rm_file_custody_capture import _FileCapture
 from gpu_platform_agent.rm_gsp_call_trace import _JointTrace
@@ -82,6 +84,7 @@ TASK_PAGE_PROFILE = "runtime-original-rm-task-page-origins-1024/v1"
 POLICY_COPY_PROFILE = "runtime-original-rm-inherited-policy-copy-1024/v1"
 UNIX_REGISTRATION_PROFILE = "runtime-original-rm-unix-registration-1024/v1"
 UNIX_FILE_PROFILE = "runtime-original-rm-unix-file-generations-1024/v1"
+CLIENT_CONTEXT_PROFILE = "runtime-original-rm-client-context-1024/v1"
 PROFILES = {
     PROFILE: contract.HISTORY_MODE,
     JOINT_PROFILE: contract.JOINT_MODE,
@@ -104,6 +107,7 @@ PROFILES = {
     POLICY_COPY_PROFILE: contract.POLICY_COPY_MODE,
     UNIX_REGISTRATION_PROFILE: contract.UNIX_REGISTRATION_MODE,
     UNIX_FILE_PROFILE: contract.UNIX_FILE_MODE,
+    CLIENT_CONTEXT_PROFILE: contract.CLIENT_CONTEXT_MODE,
 }
 
 
@@ -122,6 +126,7 @@ class OriginalRMHistoryCapture(OriginalGSPOriginCapture):
         self.last_policy_copy = None
         self.last_unix_registration = None
         self.last_unix_files = None
+        self.last_client_context = None
         self.last_rpc_lifetimes = None  # Pure replay only; no extra journal or grants.
         self.last_recognition = None  # Same Raw/current; never persisted shadow authority.
         self.last_queues = None
@@ -152,6 +157,8 @@ class OriginalRMHistoryCapture(OriginalGSPOriginCapture):
         return self.recorder.dispatch_scope(mode=self.MODE)
 
     def _trace_factory(self):
+        if self.MODE == contract.CLIENT_CONTEXT_MODE:
+            return _ClientContextCapture
         if self.MODE == contract.UNIX_FILE_MODE:
             return _UnixFileCapture
         if self.MODE == contract.UNIX_REGISTRATION_MODE:
@@ -377,7 +384,16 @@ class OriginalRMHistoryCapture(OriginalGSPOriginCapture):
                     frames=tuple(bytes.fromhex(frame) for frame in value["frames"]),
                     status=value["status"],
                 )
-                if self.MODE == contract.UNIX_FILE_MODE:
+                if self.MODE == contract.CLIENT_CONTEXT_MODE:
+                    self.last_client_context = client_context.decode(
+                        projection, self.scope, current=self._dispatch_scope
+                    )
+                    self.last_unix_files = self.last_client_context.original
+                    self.last_unix_registration = self.last_unix_files.original
+                    self.last_policy_copy = self.last_unix_registration.original
+                    self.last_task_pages = self.last_policy_copy.original
+                    self.last_page_guards = self.last_task_pages.guard_diagnostic
+                elif self.MODE == contract.UNIX_FILE_MODE:
                     self.last_unix_files = unix_files.decode(
                         projection, self.scope, current=self._dispatch_scope
                     )

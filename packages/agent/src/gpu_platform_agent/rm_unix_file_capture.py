@@ -83,9 +83,10 @@ class _UnixFilePolicy(_RegistrationTrace):
 class _UnixFileTrace(_UVMTrace):
     KERNEL_MODULE = "nvidia"
     THREAD_VALUE_BYTES = 16
+    NATIVE = _UnixFileNative
 
     def __init__(self, native, event):
-        check(type(native) is _UnixFileNative and event in program.SYMBOLS)
+        check(type(native) is self.NATIVE and event in program.SYMBOLS)
         self.native, self.event = native, event
         self.symbol = program.SYMBOLS[event]
         super().__init__(native.current, thread_bound=True)
@@ -107,7 +108,7 @@ class _UnixFileTrace(_UVMTrace):
         check(self.pin == (self.native, self.event, self.symbol, self.owner, self.cpus))
         self.native._fresh()
         check(
-            type(self.native) is _UnixFileNative
+            type(self.native) is self.NATIVE
             and self.native.owner == self.owner
             and self.native.cpus == self.cpus
         )
@@ -140,6 +141,9 @@ class _UnixFileCapture(_RegistrationCapture):
     def _policy_type(self):
         return _UnixFilePolicy
 
+    def _file_trace_type(self):
+        return _UnixFileTrace
+
     def _prepare(self):
         super()._prepare()
         check(_public_layout(self._current, unix_file_identity=True) == (184, 24))
@@ -149,7 +153,7 @@ class _UnixFileCapture(_RegistrationCapture):
             super().__enter__()
             values = []
             for event in ("free", "open"):
-                trace = _UnixFileTrace(self.native, event)
+                trace = self._file_trace_type()(self.native, event)
                 self.stack.callback(trace.close)
                 trace.__enter__()
                 values.append(trace)

@@ -66,6 +66,7 @@ class _ResourceTrace(RMOSBlockTrace):
         self.failure_fd = self.failure_pin = None
         if native is not None:
             from gpu_platform_agent.rm_allocation_descriptor_trace import _AllocationTrace
+            from gpu_platform_agent.rm_client_context_capture import _ClientContextNative
             from gpu_platform_agent.rm_policy_copy_capture import _CopyPolicyNative
             from gpu_platform_agent.rm_task_file_capture import _TaskFileNative
             from gpu_platform_agent.rm_task_generations_capture import _TaskNative
@@ -81,6 +82,7 @@ class _ResourceTrace(RMOSBlockTrace):
                 _CopyPolicyNative,
                 _RegistrationNative,
                 _UnixFileNative,
+                _ClientContextNative,
             }
 
             check(
@@ -95,6 +97,7 @@ class _ResourceTrace(RMOSBlockTrace):
                     _CopyPolicyNative,
                     _RegistrationNative,
                     _UnixFileNative,
+                    _ClientContextNative,
                 }
                 and (type(native) not in large_native_types or native_graph and compact)
             )

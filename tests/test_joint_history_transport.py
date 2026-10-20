@@ -17,6 +17,18 @@ from test_observation_ingest import registration
 
 
 def coverage(mode=gsp.JOINT_MODE):
+    if mode == gsp.CLIENT_CONTEXT_MODE:
+        return coverage(gsp.UNIX_FILE_MODE) + [
+            dict(
+                kind="client-process:" + kind,
+                link_id=870 + i,
+                program_id=970 + i,
+                program_tag="d" * 16,
+                kernel_probe_missed=0,
+                BPF_recursion_missed=0,
+            )
+            for i, kind in enumerate(("pid-return", "pid-entry", "name-return", "name-entry"))
+        ]
     if mode == gsp.UNIX_FILE_MODE:
         return coverage(gsp.UNIX_REGISTRATION_MODE) + [
             dict(

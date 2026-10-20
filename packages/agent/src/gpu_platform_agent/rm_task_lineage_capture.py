@@ -39,6 +39,8 @@ class _TaskLineageCapture(_TaskFileCapture):
 
     def _owned(self):
         super()._owned()
+        from gpu_platform_agent.rm_client_context_capture import MODE as CLIENT_MODE
+        from gpu_platform_agent.rm_client_context_capture import _ClientContextCapture
         from gpu_platform_agent.rm_policy_copy_capture import MODE as COPY_MODE
         from gpu_platform_agent.rm_policy_copy_capture import _CopyPolicyCapture
         from gpu_platform_agent.rm_share_policy_capture import MODE as POLICY_MODE
@@ -61,6 +63,7 @@ class _TaskLineageCapture(_TaskFileCapture):
                 (_CopyPolicyCapture, COPY_MODE),
                 (_RegistrationCapture, REGISTRATION_MODE),
                 (_UnixFileCapture, UNIX_FILE_MODE),
+                (_ClientContextCapture, CLIENT_MODE),
             }
         )
         check(self.TASK_ROW_BYTES == 24)
