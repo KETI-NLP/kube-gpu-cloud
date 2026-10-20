@@ -1,6 +1,14 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
-## v0.826 현재 — 외부 close·Root 연결 완료, typed firmware 응답 잔여
+## v0.827 현재 — 대상 Root-Free 대응 관측 완료·기존 S1/current 통합 잔여
+
+[계약·실제 결과·다음 시험](../../design/original-close-bound-root-free.md) · [검증](../../evidence/original-close-bound-root-free-2026-10-21.json).
+
+기존 public hook 안의 shared collector를 구현했다. 실제 Spark는 Free94/expected-poll47 중 Root 호출4/private2의 TX/RX·consumer/status0을 연결했고 기존 native/close·오류0·자기 원복을 유지했다. 별도 kretprobe 후보의 native Gap은 보존했다. 관련496수집·실행·통과/실패·오류·skip0, 전체27296수집만이다. 추가 private Raw의 별도 live/source 심사·제품 S1·physical/fence·LWS 비영 정산은 미완료다.
+
+**다음 P1-O3/R2-A 개발·시험:** 이 대상별 Root-Free 관측을 기존 product S1/source/current·내구 Raw/archive/headACK·응답 유실·재전송·재시작에 통합한다. 추가 decoder의 Scope-label callback을 실제 원래 current/권한 검사로 연결하고 필요한 provenance와 기존 Raw 한도를 유지한다. Root1/모든 child Free·진단 미해결231/621개를 일괄 완료하는 새 필수 gate는 만들지 않는다. 이어 exact580 적격 backend·선행 witness·독립 allocation/end/fence/전체 FD-VMA → 같은 사용자 GPU/LWS 비영 중앙 정산/지원 실제 다중노드 → 동일 설치P2 → 고정P3/RC·최종 안정 source 전수다. 동일 승인 범위는 재승인 없이 현재 신원·영향을 확인해 진행한다. 완료 OS/ALL 거절·bare 진단 반복·선택 기능 확대는 없다.
+
+## v0.826 이력 — 외부 close·Root 연결 완료, typed firmware 응답 잔여
 
 [계약·실제 결과·다음 시험](../../design/original-outer-close-root.md) · [검증](../../evidence/original-outer-close-root-2026-10-21.json).
 

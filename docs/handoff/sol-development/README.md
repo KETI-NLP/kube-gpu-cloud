@@ -1,6 +1,14 @@
 # GPT-5.6-Sol High 개발 인계서
 
-## v0.826 현재 — 외부 close34/34와 Root 연결·firmware 응답 잔여
+## v0.827 현재 — 공유 hook의 실제 Root-Free pair/consumer·S1 통합 잔여
+
+[최신 계약·실제 결과·다음 시험](../../design/original-close-bound-root-free.md) · [검증](../../evidence/original-close-bound-root-free-2026-10-21.json).
+
+추가 return probe의 간섭을 보정해 기존50hook에서 native admission을 공유한다. 실제 Free94/expected-poll47 중 Root4/private2 pair·consumer/status0이 연결됐고 기존 native/close 수집·오류0·자기 원복을 유지했다. 관련496수집·실행·통과, 전체27296수집만이다. 추가 표는 private Raw/Scope label 단계로서 제품 S1·별도 live/source 심사·firmware/GPU 물리/fence·LWS 정산 수용이 아니다. 후보 Gap과 옛 원문을 그대로 보존한다.
+
+다음은 기존 product S1/source/current/내구 Raw/archive/headACK·유실/재시작 통합 → 적격 backend·선행 witness·독립 allocation/end/fence/전체 FD-VMA·같은 사용자 GPU/LWS 비영 중앙 정산/지원 실제 다중노드 → 동일 P2 → 고정P3/RC·최종 안정 source 전수다. 진단 미해결 전체를 새 배포 gate로 만들지 않는다. **첫 배포판 미완료**다.
+
+## v0.826 이력 — 외부 close34/34와 Root 연결·firmware 응답 잔여
 
 [현재 계약·실제 결과·다음 시험](../../design/original-outer-close-root.md) · [검증](../../evidence/original-outer-close-root-2026-10-21.json).
 

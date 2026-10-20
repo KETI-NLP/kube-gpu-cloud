@@ -132,6 +132,13 @@ class _ControlCopyCapture(_ClientContextCapture):
         _available(self._current)
 
     def _copy_type(self):
+        from gpu_platform_agent.rm_close_free_trace import _CloseFreeCapture, _CloseFreeQueueTrace
+
+        if type(self) is _CloseFreeCapture:
+            from gpu_platform_evidence.runtime_gsp_diagnostic import OUTER_CLOSE_MODE
+
+            check(self.MODE == OUTER_CLOSE_MODE)
+            return _CloseFreeQueueTrace
         if type(self) is _ControlCopyCapture and self.MODE == MODE:
             return _ControlCopyTrace
         from gpu_platform_agent.rm_close_span_capture import _CloseSpanCapture, _OuterCloseCapture

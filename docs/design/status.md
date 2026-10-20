@@ -1,4 +1,16 @@
-# v0.826 현재 — 외부 close34/34·원래 Root1/2 연결 완료
+# v0.827 현재 — 기존 hook 공유·실제 Root-Free 요청/응답/consumer 연결
+
+[계약·실제 결과·다음 시험](original-close-bound-root-free.md) · [검증](../evidence/original-close-bound-root-free-2026-10-21.json).
+
+원래 close private 세대 안의 typed Free와 expected-poll을 관측하는 명시 capture를 구현했다. 별도 return probe가 기존 수집을 Gap으로 만든 후보는 보존하고, **기존50hook 안에서 두 부분 내내 같은 native admission을 유지**하는 방식으로 보정했다. 새 hook0/private map6·FD6이며 실제 Spark50hook/90map/243FD에서 **Free 복사94/반환94·expected-poll47 중 Root 생성호출4/private2의 TX/RX 한 쌍·consumer와 RPC/parameter status0**을 연결했다. 기존 native283/task4·copy148/unbound574·receipt74·metadata27·outer34/inner12·미해결621/reference4·퇴역0을 유지했고 오류/miss/자기 정리0이다.
+
+source99 메모리 overlay·별도 private 추가 Raw3frame89216byte이며 제품 설치/S1·physical/fence·LWS 정산 수용이 아니다. 원래 outer는 live current로 재검사했으나 **추가 표의 decoder callback은 보존 Scope label만 반환**했으므로 추가 표의 별도 live/source 심사도 미완료다. Root1 Free 부재와 다른 child Free를 Root 성공으로 채우지 않는다. 추가 미해결231개를 새 배포 필수 gate로 만들지 않는다.
+
+고정 source2086 SHA `ffd6323d`의 **관련14파일496 선택·수집·실행·통과/실패·오류·skip0**, literal ID/1488 phase/JUnit·8driver 종료를 대조했다. **전체896파일27296은 수집만·전수 실행0**이다. 후보492/495 통과·두 native Gap·GPU 전 실패·준비 실패/반복을 최종 결과와 합산하지 않는다. 생산5/TEST3파일·다른 기존2078 source·SQL62/lock/원본11/동결45 보존, offline wheel3/source byte/import1·정적4/mypy5 통과다. 종료205자료/audit `43c5863a`/result `a6d8324f`와 이전204/후보201·105·212봉인을 대조했다. 설치/rollout·업무/Unknown/Credit/slot/DB35 변경0이다.
+
+**다음 P1-O3/R2-A:** 이 대상별 관측을 기존 product S1/source/current/내구 Raw/archive/headACK·유실/재시작에 통합한다. 필요한 provenance·원문·기존 한도를 보존하고 typed 응답을 곧바로 물리 권위로 쓰지 않는다. 이어 exact580 적격 backend·선행 witness·독립 allocation/end/fence/전체 FD-VMA → 같은 사용자 GPU/LWS 비영 중앙 정산/지원 실제 다중노드 → 동일 설치P2 → 고정P3/RC·최종 안정 source 전수다. 완료 OS/ALL·bare 진단 반복/전역 queue·heap 조건/선택 기능 확대는 없다. **첫 배포판 미완료**다.
+
+# v0.826 이력 — 외부 close34/34·원래 Root1/2 연결 완료
 
 [계약·실제 결과·다음 시험](original-outer-close-root.md) · [검증](../evidence/original-outer-close-root-2026-10-21.json).
 

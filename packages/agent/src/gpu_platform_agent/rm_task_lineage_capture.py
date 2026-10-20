@@ -43,6 +43,7 @@ class _TaskLineageCapture(_TaskFileCapture):
 
         from gpu_platform_agent.rm_client_context_capture import MODE as CLIENT_MODE
         from gpu_platform_agent.rm_client_context_capture import _ClientContextCapture
+        from gpu_platform_agent.rm_close_free_trace import _CloseFreeCapture
         from gpu_platform_agent.rm_close_span_capture import MODE as CLOSE_SPAN_MODE
         from gpu_platform_agent.rm_close_span_capture import _CloseSpanCapture, _OuterCloseCapture
         from gpu_platform_agent.rm_control_copy_capture import MODE as CONTROL_COPY_MODE
@@ -83,6 +84,7 @@ class _TaskLineageCapture(_TaskFileCapture):
                 (_CompactControlQueueCapture, COMPACT_MODE),
                 (_CloseSpanCapture, CLOSE_SPAN_MODE),
                 (_OuterCloseCapture, OUTER_CLOSE_MODE),
+                (_CloseFreeCapture, OUTER_CLOSE_MODE),
                 (_FirmwareControlCapture, FIRMWARE_MODE),
             }
         )

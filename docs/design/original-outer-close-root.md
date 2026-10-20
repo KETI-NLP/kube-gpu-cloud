@@ -1,5 +1,7 @@
 # v0.826 — 원래 file/private 세대의 외부 close와 Root 결속
 
+후속 v0.827의 [원래 close-bound Root-Free](original-close-bound-root-free.md)와 [검증](../evidence/original-close-bound-root-free-2026-10-21.json)이 최신 상태다. 아래 v2 원문/시험 이력은 변경하지 않는다. 새 shared 관측은 Root4/private2의 typed pair/consumer를 관측했지만 추가 표의 별도 live/source·product S1·물리/정산 수용은 아직 아니다.
+
 기준 `1ba8a1f`/schema062. [현재 상태](status.md) · [검증 기록](../evidence/original-outer-close-root-2026-10-21.json) · [이전 callback 계약](original-private-close-span.md).
 
 P1-O3/R2-A에서 빠져 있던 control-Root의 원래 private-file 세대를 공개 `nvidia_close` entry/return에 연결했다. 기존 승인 개발 Spark/helper에서 권한·영향·UID/boot/module을 먼저 대조했고, 같은 승인 안에서 실행했다. 추가 승인 대기·RBAC/capability 확장·host 설치·OS/driver 변경·새 회계기는 없다. 이 증분은 실제 firmware 완료/물리 반환 수용을 완료했다는 뜻이 아니다.

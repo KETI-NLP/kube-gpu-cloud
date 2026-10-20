@@ -1,6 +1,14 @@
 # 05 — 개발·시험·빌드·증거 기록 실행 안내
 
-## v0.826 현재 — 고정 source849 회귀와 실제 외부 close34/34
+## v0.827 현재 — 공유 hook·고정 source496 회귀와 Root-Free 실제 관측
+
+[구현·실패·다음 시험](../../design/original-close-bound-root-free.md) · [종료 감사](../../evidence/original-close-bound-root-free-2026-10-21.json).
+
+source2086 `ffd6323d`에서 관련14파일 **496수집·실행·통과/실패·오류·skip0**, literal ID/1488 setup·call·teardown/JUnit·8driver exit0·전후 source/새 /tmp PG pidfile 잔여0을 대조했다. 전체896파일27296은 수집만·전수 실행0이다. 이전 후보492/495통과·decoder 준비13통과/23실패·35통과/1실패·보정 재현·단위 반복을 합산하지 않는다. 정적4/mypy5·offline wheel3/source byte/import1 통과·설치0, 종료205자료/audit `43c5863a`/result `a6d8324f`다.
+
+원래 close/동일 private 선택·native 없는 Free·foreign/중복/중첩·변조/overflow·partial return·중복 sequence/receipt·잘못된 Root/늦은 poll·동일 map/current·Raw 불변성을 시험한다. shared composer는 정확한 old tail/context-register만 받아 native admission을 두 부분 사이에서 떨어뜨리지 않으며 원래 copy/poll 의무도 보존한다. 실제50hook/90map/243FD에서94copy/47poll·Root4/private2 pair/consumer/status0·기존148copy/74receipt·native 오류0·자기 정리를 확인했다. 실제 private Raw 두 개의 fsync와 제품 S1/central ACK를 구분한다. **추가 decoder callback은 Scope label 검사뿐이며 별도 live/source 인증으로 쓰지 않는다.** 기존/후보 Gap·원문·SQL62/lock/원본11/동결45를 보존하고 DB35 접근0이다.
+
+## v0.826 이력 — 고정 source849 회귀와 실제 외부 close34/34
 
 [구현·시험·다음 티켓](../../design/original-outer-close-root.md) · [종료 감사](../../evidence/original-outer-close-root-2026-10-21.json).
 

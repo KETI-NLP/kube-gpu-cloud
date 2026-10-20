@@ -1,6 +1,12 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
-## v0.826 현재 — 기존 승인 안에서 외부 close34/34·Root 연결
+## v0.827 현재 — 중복 return probe 제거·기존 hook에서 대상 증거 연결
+
+[계약·실제 결과·다음 시험](original-close-bound-root-free.md) · [검증](../evidence/original-close-bound-root-free-2026-10-21.json).
+
+별도 return probe가 기존 관측을 Gap으로 만든 후보를 보존하고 같은50hook에서 관측을 합쳤다. native admission·기존 guard·회계 경로를 유지했고 실제 Free94/poll47 중 Root4/private2 pair/consumer/status0·기존 native 오류0을 확인했다. 관련496통과·전체27296수집만이다. 추가 표의 Scope-label 해석을 제품 S1/live source·physical/fence·정산 수용으로 쓰지 않는다. 다음은 기존 S1/current/내구 전송에 이 대상별 관측을 연결하는 단계다. 진단231/621개나 모든 Root/child Free를 새 전역 수용 조건으로 추가하지 않으며 P1→동일P2→고정P3/RC 종료 범위를 유지한다. **첫 배포판 미완료**다.
+
+## v0.826 이력 — 기존 승인 안에서 외부 close34/34·Root 연결
 
 [계약·실제 결과·다음 시험](original-outer-close-root.md) · [검증](../evidence/original-outer-close-root-2026-10-21.json).
 
