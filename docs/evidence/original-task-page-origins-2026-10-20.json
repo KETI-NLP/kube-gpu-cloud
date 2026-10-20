@@ -1,0 +1,309 @@
+{
+  "profile": "original-task-page-origins-qualification/v1",
+  "development_version": "v0.801",
+  "base": "c298322c7e23056ee466291f21c48fc4e1450055",
+  "schema": 62,
+  "scope": "P1-O3/R2-A: original observed task-page generations, same original S1/transport, no native or physical promotion",
+  "contracts": {
+    "explicit_profile": "runtime-original-rm-task-page-origins-1024/v1",
+    "mode": "rm-native-task-page-origins-1024",
+    "native_entry_keeps_original_native_branch": true,
+    "task_pointer_and_exact_start_ns_same_at_entry_and_return": true,
+    "late_native_join_or_PID_adoption": false,
+    "task_tags": [
+      1025,
+      1280
+    ],
+    "native_tags": [
+      1,
+      1024
+    ],
+    "import_tags_allowed": false,
+    "original_generation_publication_free_CAS": true,
+    "unresolved_native_fact": "native-invocation-not-observed",
+    "user_window_or_physical_or_accounting_authority": false,
+    "hooks": 31,
+    "maps": 56,
+    "observer_FDs": 152,
+    "map_value_bytes_excluding_kernel_overhead": 761728,
+    "new_map_hook_privilege_node_install_or_accountant": false,
+    "Raw_frames": 22,
+    "Raw_bytes": 255440,
+    "Raw_COMMIT_before_decode": true
+  },
+  "bounded_transport": {
+    "maximum_fixed_shape_signed_Raw_bytes": 518406,
+    "maximum": 524288,
+    "remaining_bytes": 5882,
+    "all31_unique_ids_near_u32_max": true,
+    "all62_miss_counters_u64_max": true,
+    "record_sequence_and_time_at_limits": true,
+    "all_false_status_and_current_increases_size": true,
+    "scope_only_fixed_hashes_and_UUIDs": true,
+    "not_complete_evidence_or_new_custody": true
+  },
+  "final_local_validation": {
+    "source_files": 1938,
+    "source_snapshot": "source-final2.json",
+    "source_snapshot_sha256": "56773172b155e4dc1f562779f524c4036b0f54cfc406e35b007ebec30485ff19",
+    "related_files": 41,
+    "collected": 1509,
+    "executed": 1509,
+    "passed": 1509,
+    "new_cases": 56,
+    "new_case_files": {
+      "tests.test_rm_task_page_origins": 21,
+      "tests.test_task_page_s1": 28,
+      "tests.test_task_page_delivery": 7
+    },
+    "failed": 0,
+    "errors": 0,
+    "skipped": 0,
+    "shards": [
+      {
+        "name": "shard0",
+        "executed": 378,
+        "passed": 378,
+        "warnings": 2,
+        "elapsed_seconds": 662.22
+      },
+      {
+        "name": "shard1",
+        "executed": 377,
+        "passed": 377,
+        "warnings": 5,
+        "elapsed_seconds": 701.37
+      },
+      {
+        "name": "shard2",
+        "executed": 377,
+        "passed": 377,
+        "warnings": 2,
+        "elapsed_seconds": 696.78
+      },
+      {
+        "name": "shard3",
+        "executed": 377,
+        "passed": 377,
+        "warnings": 4,
+        "elapsed_seconds": 620.7
+      }
+    ],
+    "static_exit0": 5,
+    "mypy_source_files": 16,
+    "whole_collected": 0,
+    "whole_executed": 0,
+    "preliminary_21_and_35_not_added": true,
+    "preliminary_collection_and_VM_setup_failures_retained": true,
+    "initial_lint7_fixed_before_final": true,
+    "source_edits_or_reader_kill_during_final": 0,
+    "old_BPF_vectors_byte_equal": 226,
+    "old_wire_and_reference_equal": true
+  },
+  "offline_wheels": {
+    "build_and_import_exit0": 4,
+    "packages": {
+      "agent": {
+        "source_files": 346,
+        "wheel_sha256": "abc250e34e3f32740da162307937938601ee35513c140c79a3b39f44afadbb75",
+        "all_source_bytes_equal": true
+      },
+      "evidence": {
+        "source_files": 80,
+        "wheel_sha256": "384cebeed4f8560e28d5e0b4071d6ed3fdeb15721be33d86212ffb1a2fa2408e",
+        "all_source_bytes_equal": true
+      },
+      "server": {
+        "source_files": 343,
+        "wheel_sha256": "8b771bae32c2d08b2f8a872eef536f15019ea04755e660bb05ccc37bebd55cf4",
+        "all_source_bytes_equal": true
+      }
+    },
+    "installation_performed": false
+  },
+  "new_profile_wheel_import_exit0": true,
+  "actual": {
+    "original_raw_sha256": "27b6a9b82b334610c36dd33283c803c262c947fae0020798d62bb42c118fde80",
+    "source_modules": 50,
+    "raw_frames": 22,
+    "raw_bytes": 255440,
+    "native_calls": 404,
+    "native_errors": 0,
+    "opaque_calls": 63,
+    "recognized_native_nonzero": 1,
+    "task_generations": 4,
+    "initiator_ordinals": [
+      0,
+      1,
+      1,
+      1
+    ],
+    "invocations_by_task_generation": {
+      "1": 404
+    },
+    "resources": [
+      {
+        "kind": "system-pages",
+        "count": 44,
+        "all_observed_phase27": true,
+        "task_origin_ordinals": {
+          "1": 10
+        },
+        "native_origin_count": 34,
+        "errors": 0,
+        "not_independent_physical_return": true
+      },
+      {
+        "kind": "contiguous-pages",
+        "count": 45,
+        "all_observed_phase27": true,
+        "task_origin_ordinals": {
+          "1": 13
+        },
+        "native_origin_count": 32,
+        "errors": 0,
+        "not_independent_physical_return": true
+      },
+      {
+        "kind": "import",
+        "count": 0,
+        "all_observed_phase27": true,
+        "task_origin_ordinals": {},
+        "native_origin_count": null,
+        "errors": 0,
+        "not_independent_physical_return": true
+      },
+      {
+        "kind": "SGT",
+        "count": 0,
+        "all_observed_phase27": true,
+        "task_origin_ordinals": {},
+        "native_origin_count": null,
+        "errors": 0,
+        "not_independent_physical_return": true
+      },
+      {
+        "kind": "DMA",
+        "count": 109,
+        "all_observed_phase27": true,
+        "task_origin_ordinals": {},
+        "native_origin_count": null,
+        "errors": 0,
+        "not_independent_physical_return": true
+      }
+    ],
+    "CUDA_API_counts": {
+      "zero": 22,
+      "expected_pending600": 3
+    },
+    "CUDA_device_bytes": 16384,
+    "original_pidfd_before_GPU_and_positive_exit_before_seal": true,
+    "private_file_and_directory_fsync_ACK_before_decode": true,
+    "probe_misses_zero": true,
+    "own_FDs_cgroup_controllers_and_siblings_restored": true,
+    "own_empty_group_removed": true,
+    "full_typed_chain_accepted": false,
+    "full_typed_chain_rejection": {
+      "type": "DiagnosticError",
+      "reason": "rm-native-resource-chain",
+      "locations": [
+        {
+          "file": "components.py",
+          "line": 24,
+          "function": "<module>"
+        },
+        {
+          "file": "rm_task_page_decode.py",
+          "line": 36,
+          "function": "decode"
+        },
+        {
+          "file": "rm_task_lineage_decode.py",
+          "line": 61,
+          "function": "decode"
+        },
+        {
+          "file": "rm_task_file_decode.py",
+          "line": 61,
+          "function": "decode"
+        },
+        {
+          "file": "rm_file_custody_decode.py",
+          "line": 39,
+          "function": "decode"
+        },
+        {
+          "file": "rm_buffer_custody_decode.py",
+          "line": 72,
+          "function": "decode"
+        },
+        {
+          "file": "rm_native_graph_decode.py",
+          "line": 139,
+          "function": "decode"
+        },
+        {
+          "file": "rm_native_graph_decode.py",
+          "line": 16,
+          "function": "check"
+        }
+      ]
+    },
+    "import_rule_candidates": 18,
+    "import_rows": 0,
+    "import_candidate_public_classes": [
+      {
+        "kind": 4,
+        "entry_class": 113,
+        "exit_class": 113,
+        "count": 18
+      }
+    ],
+    "same_raw_descriptor_presence": [
+      {
+        "entry_pointer_present": true,
+        "entry_fd_state": "absent",
+        "exit_pointer_present": true,
+        "exit_fd_state": "absent",
+        "count": 18
+      }
+    ],
+    "old_v800_epoch_not_merged": true,
+    "initial_preparation_import_order_failure_before_BPF_cgroup_GPU_retained": true,
+    "product_source_S1_HEAD_ACK_or_physical_or_settlement": false
+  },
+  "evidence_levels": {
+    "local_original_S1_and_new_tmp_PG_API_archive": "synthetic native fixtures; current/CAS/commit uncertainty/fork/Gaps/lost ACK/duplicate/restart/archive/nonzero Credit invariant",
+    "actual": "same approved Spark self-owned CUDA component; private ACK only",
+    "positive_user_exit_witness_bound_to_product_S1": false,
+    "latest_whole_factory_installation_or_user_LWS_nonzero_settlement": false
+  },
+  "preservation": {
+    "prior_v800_raw_files": 295,
+    "SQL001_through_062_uvlock_original11_frozen45": true,
+    "existing_payload_files": 770,
+    "existing_regular_files": 46,
+    "existing_prefixes": 22,
+    "existing_product_Pods": 6,
+    "product_image_version": "v0.718",
+    "installation_or_rollout": 0,
+    "DB35_IO": 0,
+    "product_source_Unknown_Credit_slot_settlement_mutations": 0,
+    "Unknown_requeries": 0,
+    "local_owned_live": 0
+  },
+  "sealed_private_evidence": {
+    "root": "/tmp/gp801-task-pages.h8fEpeCB",
+    "raw_files": 295,
+    "audit_script_sha256": "e9a394f6154b8289f6302061a5f9dae64b581b58b1790c1e593a78c4cba85004",
+    "audit_result_sha256": "c61f750f57189da9502042c018c2c4dc832e0f1e331cdd0fc38c466a975cda51"
+  },
+  "next_required": [
+    "Qualify public OS_DESCRIPTOR pointer/FD backing versus original DMA-BUF import path; preserve unresolved backing and strict completeness",
+    "Bind per-resource original user-cut interval and held original pidfd positive-exit/postexit Raw to same product S1; failure/current/CAS/restart races",
+    "Independent allocation/end/fence and complete supported custody/deferred/GSP; whole factory/live source/S1",
+    "Same-user GPU/LWS nonzero central settlement and supported multinode",
+    "Same offline/TLS/split-role DB/API/CLI/worker recovery P2, fixed operations/deployment/restore/RC P3, stable whole regression"
+  ],
+  "first_release_complete": false
+}

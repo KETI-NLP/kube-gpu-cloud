@@ -29,6 +29,7 @@ from gpu_platform_agent.rm_task_lineage_capture import (
     _LargeTaskLineageCapture,
     _PageGuardS1Capture,
     _TaskLineageCapture,
+    _TaskPageOriginCapture,
 )
 from gpu_platform_agent.runtime_rm_cleanup_probe import check
 from gpu_platform_agent.runtime_rm_root_lifecycle_probe import _compiled_profile
@@ -143,6 +144,7 @@ class _ActorHistory(_ActorOrigin):
                             contract.TASK_LINEAGE_MODE,
                             contract.TASK_LINEAGE_LARGE_MODE,
                             contract.PAGE_GUARD_MODE,
+                            contract.TASK_PAGE_MODE,
                         }
                     )
                     factory = (
@@ -176,6 +178,8 @@ class _ActorHistory(_ActorOrigin):
                         factory = _LargeTaskLineageCapture
                     if payload[0] == contract.PAGE_GUARD_MODE:
                         factory = _PageGuardS1Capture
+                    if payload[0] == contract.TASK_PAGE_MODE:
+                        factory = _TaskPageOriginCapture
                     payload = payload[1]
                 check(type(payload) is Scope)
                 check(

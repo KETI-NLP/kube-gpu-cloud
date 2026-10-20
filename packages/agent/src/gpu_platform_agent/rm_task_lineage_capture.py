@@ -7,6 +7,7 @@ from gpu_platform_evidence.runtime_gsp_diagnostic import (
     PAGE_GUARD_MODE,
     TASK_LINEAGE_LARGE_MODE,
     TASK_LINEAGE_MODE,
+    TASK_PAGE_MODE,
 )
 
 from gpu_platform_agent.rm_task_file_capture import (
@@ -46,6 +47,7 @@ class _TaskLineageCapture(_TaskFileCapture):
                 (_PageGuardLineageCapture, TASK_LINEAGE_LARGE_MODE),
                 (_NativePageGuardLineageCapture, TASK_LINEAGE_LARGE_MODE),
                 (_PageGuardS1Capture, PAGE_GUARD_MODE),
+                (_TaskPageOriginCapture, TASK_PAGE_MODE),
             }
         )
         check(self.TASK_ROW_BYTES == 24)
@@ -151,3 +153,23 @@ class _PageGuardS1Capture(_NativePageGuardLineageCapture):
     def sample(self):
         original, links = super().sample()
         return dict(original, frames=(*original["frames"], *self.page_guard_raw())), links
+
+
+class _TaskPageOriginGraph(_LargeLineageGraph):
+    def __init__(self, current, scope, *, compact=False):
+        check(compact is True)
+        super().__init__(
+            current,
+            scope,
+            compact=True,
+            guard_pages=True,
+            native_page_sites=True,
+            task_page_origins=True,
+        )
+
+
+class _TaskPageOriginCapture(_PageGuardS1Capture):
+    MODE = TASK_PAGE_MODE
+
+    def _graph_type(self):
+        return _TaskPageOriginGraph

@@ -40,7 +40,7 @@ class Inventory:
     accounting_eligible: bool = field(default=False, init=False)
 
 
-def decode(projection, scope, *, current, _capacity=256):
+def decode(projection, scope, *, current, _capacity=256, _task_pages=False):
     from gpu_platform_agent.rm_typed_capacity import frames as layouts
 
     sizes = layouts("task-file", _capacity)
@@ -64,6 +64,7 @@ def decode(projection, scope, *, current, _capacity=256):
         current=current,
         _tasks=original_tasks,
         _capacity=_capacity,
+        _task_pages=_task_pages,
     )
     ordinals = [o for (o,) in struct.iter_unpack("<I", frames[19][task_size:])]
     count = len(original_files.files)

@@ -38,6 +38,7 @@ class _ResourceTrace(RMOSBlockTrace):
         compact=False,
         guard_pages=False,
         native_page_sites=False,
+        task_page_origins=False,
     ):
         check(type(self) in {_System, _Contiguous, _DMA, _Import, _SGT, _Export})
         check(
@@ -60,6 +61,8 @@ class _ResourceTrace(RMOSBlockTrace):
         self.guard_pages = guard_pages
         check(type(native_page_sites) is bool and (not native_page_sites or guard_pages))
         self.native_page_sites = native_page_sites
+        check(type(task_page_origins) is bool and (not task_page_origins or native_page_sites))
+        self.task_page_origins = task_page_origins
         self.failure_fd = self.failure_pin = None
         if native is not None:
             from gpu_platform_agent.rm_allocation_descriptor_trace import _AllocationTrace
@@ -89,6 +92,7 @@ class _ResourceTrace(RMOSBlockTrace):
             self.THREAD_VALUE_BYTES = 96
         self.native = native
         check(not guard_pages or native is not None)
+        check(not task_page_origins or native.task_binding is not None)
         self.binding_fd = self.binding_pin = None
         check(
             pages is None
@@ -157,7 +161,11 @@ class _ResourceTrace(RMOSBlockTrace):
                 (*result, self.native, True, 4) if self.compact else (*result, self.native, True)
             )
             if self.native_page_sites:
-                return (*result, "page-native-guard/v2")
+                return (
+                    (*result, "page-native-guard/v2", "task-origins/v1")
+                    if self.task_page_origins
+                    else (*result, "page-native-guard/v2")
+                )
             return (*result, "page-guard/v1") if self.guard_pages else result
         return result if self.native is None else (*result, self.native)
 
@@ -233,6 +241,7 @@ class _ResourceTrace(RMOSBlockTrace):
             rm_resource_generation=self.resource_pins,
             rm_error_sites_fd=self.failure_fd,
             rm_native_page_sites=self.native_page_sites,
+            rm_page_tasks=self.native.task_binding if self.task_page_origins else None,
             rm_page_backings=None
             if self.pages is None
             else tuple(p.objects_fd for p in self.pages),

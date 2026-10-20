@@ -21,12 +21,21 @@ class _NativeGraphCapture:
         return _AllocationTrace
 
     def __init__(
-        self, current, scope, *, compact=False, guard_pages=False, native_page_sites=False
+        self,
+        current,
+        scope,
+        *,
+        compact=False,
+        guard_pages=False,
+        native_page_sites=False,
+        task_page_origins=False,
     ):
         check(type(compact) is type(guard_pages) is bool and (not guard_pages or compact))
         self.guard_pages = self.guard_pin = guard_pages
         check(type(native_page_sites) is bool and (not native_page_sites or guard_pages))
         self.native_page_sites = self.native_sites_pin = native_page_sites
+        check(type(task_page_origins) is bool and (not task_page_origins or native_page_sites))
+        self.task_page_origins = self.task_origins_pin = task_page_origins
         self.guard_rows = None
         self.word_bytes = 4 if compact else 8
         self.native = self._native_type()(current, scope)
@@ -58,6 +67,7 @@ class _NativeGraphCapture:
                         {
                             "guard_pages": True,
                             **({"native_page_sites": True} if self.native_page_sites else {}),
+                            **({"task_page_origins": True} if self.task_page_origins else {}),
                         }
                         if self.guard_pages and cls in {_System, _Contiguous}
                         else {}
@@ -82,6 +92,7 @@ class _NativeGraphCapture:
             not self.closed
             and self.guard_pages is self.guard_pin
             and self.native_page_sites is self.native_sites_pin
+            and self.task_page_origins is self.task_origins_pin
             and tuple(self.traces) == self.trace_pin
         )
         for trace in self.traces:

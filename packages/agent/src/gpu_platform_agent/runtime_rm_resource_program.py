@@ -154,6 +154,7 @@ def resource_program(
     native_graph=None,
     error_sites=None,
     native_page_sites=False,
+    page_tasks=None,
 ):
     p: _Resource
     if native_graph is not None:
@@ -167,8 +168,13 @@ def resource_program(
                 _PageGuardProgram,
             )
 
-            cls = _NativePageGuardProgram if native_page_sites else _PageGuardProgram
-            p = cls(native_graph, error_sites, kind, generation[1])
+            if page_tasks is None:
+                cls = _NativePageGuardProgram if native_page_sites else _PageGuardProgram
+                p = cls(native_graph, error_sites, kind, generation[1])
+            else:
+                from gpu_platform_agent.rm_task_page_program import _TaskPageProgram
+
+                p = _TaskPageProgram(native_graph, error_sites, kind, generation[1], page_tasks)
     elif native_invocation is None:
         p = _Resource()
     else:

@@ -1,6 +1,20 @@
 # 05 — 개발·시험·빌드·증거 기록 실행 안내
 
-## v0.800 현재 — native active 원인·원래 S1/Gap·1453 관련 회귀
+## v0.801 현재 — 원래 task pages·1509 관련 회귀/실제 원문 재생
+
+[계약·실제·잔여](../../design/original-task-page-origins.md)·[봉인 증거](../../evidence/original-task-page-origins-2026-10-20.json). 새 명시 profile만 native 진입 출처와 기존 initial-wake의 정확한 task/birth 출처를 구분한다. task 진입·반환은 같은 ordinal/start/worker와 native 부재를 재검사하고, 기존 세대 CAS/실패·Gap을 유지한다. `invocation=None`·`native-invocation-not-observed`를 남기며 UserView/physical/fence/정산 권위는 추가하지 않는다. 기존31 hook/56 map/FD152·22frame255440byte·새 권한/설치/회계기0이다.
+
+고정 source1938 **관련41파일1509수집/실행/통과·신규56(세대21/S1 28/전송7)·실패/오류/skip0·정적5/mypy16·offline build3/import2 exit0·기존226 BPF/wire/reference 동일·전체 수집/실행0**이다. 준비21/35·초기 collection/VM fixture 오류·lint7·원격 import 준비 실패/GPU0는 별도 보존/가산0이다. 원래 독자 실행 중 source 변경/중단0·v2 고정 최대 Raw518406byte/여유5882byte다.
+
+같은 승인 Spark의 실제 단일 CUDA25(0:22/예상600:3)/16KiB·native404/error0·task4/root404에서 system44(native34/task1 출처10)·contiguous45(native32/task1 출처13)·DMA109·pages guard error0·관측 세대 모두phase27·probe miss0을 확인했다. 원래 pidfd 양성 종료/exit0 후 Raw fsync ACK·자기 FD/cgroup/controller/sibling 복원이다. 과거 epoch와 합치지 않으며 phase27/종료는 물리 반환이 아니다.
+
+**전체 typed chain은 여전히 import 완전성 조건에서 거절**된다. kind4/클래스0x71 후보18개·import0개이며, 같은 Raw의18 descriptor는 pointer-present/FD-absent다. 클래스만으로 DMA-BUF import라고 단정하거나 검사 제거로 성공 처리하지 않는다. 실제 private ACK는 제품 source/S1·중앙 head/ACK가 아니고, LOCAL S1/새 `/tmp` DB 전송은 synthetic native다. 사용자 LWS 비영 정산/전체 제품 수용도 아니다.
+
+raw295/audit `e9a394f6`/result `c61f750f`·옛295/SQL62/lock/원본11/동결45·770/46/22prefix/제품6/image718 보존·자기 live0·DB35/업무 source/Unknown/Credit/slot/정산 쓰기0·Unknown 재조회/설치/rollout0이다.
+
+**다음 P1-O3/R2-A:** OS_DESCRIPTOR의 공개 pointer/FD backing와 실제 import 경로를 구분하는 완전성 계약·실패/경쟁 시험 → 원래 user cut/각 자원 구간·원래 pidfd 양성 종료의 동일 제품 S1 결속/재시작·현재성 경쟁 → 독립 전체 allocation/end/fence·whole live source/S1 → 같은 사용자 GPU/LWS 비영 중앙 정산/지원 다중노드 → 동일 설치P2 → 고정P3/RC·안정 source 전수다. Unknown 우회·전역 heap0·선택 확대0·**첫 배포판 미완료**다.
+
+## v0.800 이력 — native active 원인·원래 S1/Gap·1453 관련 회귀
 
 [계약·잔여](../../design/native-page-guard-s1.md)·[봉인 검증](../../evidence/native-page-guard-s1-2026-10-20.json). `/tmp/gp800-native-guard.WBG8VgX6/source-final2.json`·`staticfinal-collect.stdout`·`shard0..3.xml`/각 result의 literal ID 합집합을 대조한다. **38파일1453수집/실행/통과·신규195·실패/오류/skip0·정적5·전체 수집/실행0**이다. shard364/363/363/363건·590.01/639.04/582.49/499.65초·경고2/4/2/4회다. 준비195/1/26/7·초기 lint35·사적 post source-guard/compat wrapper 실패는 별도/최종 가산0이다. 원래 reader 실행 중 소스 변경/중단0이다.
 

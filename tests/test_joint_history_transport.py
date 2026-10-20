@@ -17,6 +17,8 @@ from test_observation_ingest import registration
 
 
 def coverage(mode=gsp.JOINT_MODE):
+    if mode == gsp.TASK_PAGE_MODE:
+        return coverage(gsp.PAGE_GUARD_MODE)
     if mode in {
         gsp.TASK_FILE_MODE,
         gsp.TASK_LINEAGE_MODE,

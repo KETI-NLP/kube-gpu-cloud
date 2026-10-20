@@ -36,6 +36,7 @@ def instructions(
     rm_export_ops=None,
     rm_error_sites_fd=None,
     rm_native_page_sites=False,
+    rm_page_tasks=None,
     rm_rw_link=None,
     rm_retirement=None,
     rm_resource_generation=None,
@@ -285,6 +286,19 @@ def instructions(
             and rm_native_graph[5] in {1, 2}
             and rm_error_sites_fd not in (*rm_resource_generation, *rm_native_graph[1:5])
         )
+    if rm_page_tasks is not None:
+        check(rm_native_page_sites and resource and rm_system_pages and rm_native_graph is not None)
+        check(type(rm_page_tasks) is tuple and len(rm_page_tasks) == 3)
+        owned = (
+            state_fd,
+            threads_fd,
+            *rm_resource_generation,
+            *rm_native_graph[1:5],
+            rm_error_sites_fd,
+            *rm_page_tasks,
+        )
+        check(all(type(fd) is int and 0 <= fd < 2**31 for fd in owned))
+        check(len(set(owned)) == len(owned))
     if rm_native_invocation is not None:
         from gpu_platform_agent.rm_import_invocation_program import validate
 
@@ -312,6 +326,7 @@ def instructions(
             native_graph=rm_native_graph,
             error_sites=rm_error_sites_fd,
             native_page_sites=rm_native_page_sites,
+            page_tasks=rm_page_tasks,
         )
     elif rm_retirement is not None:
         from gpu_platform_agent.runtime_rm_retirement_program import retirement_program

@@ -44,7 +44,7 @@ class LargeInventory(Inventory):
     """Distinct fixed-layout provenance; cannot consume an old 256-call cut."""
 
 
-def decode(projection, scope, *, current):
+def decode(projection, scope, *, current, _task_pages=False):
     from gpu_platform_agent.rm_typed_capacity import frames as layouts
 
     check(type(projection) is dict and set(projection) == {"mode", "frames", "status"})
@@ -70,6 +70,7 @@ def decode(projection, scope, *, current):
         scope,
         current=current,
         _capacity=capacity,
+        _task_pages=_task_pages,
     )
     count = len(original.tasks.tasks)
     check(all(parent == 0 for _, _, parent in rows[count:]))

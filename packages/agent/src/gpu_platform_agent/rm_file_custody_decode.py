@@ -26,7 +26,7 @@ class Inventory:
     accounting_eligible: bool = field(default=False, init=False)
 
 
-def decode(projection, scope, *, current, _tasks=None, _capacity=256):
+def decode(projection, scope, *, current, _tasks=None, _capacity=256, _task_pages=False):
     from gpu_platform_agent.rm_typed_capacity import frames as layouts
 
     sizes = layouts("file", _capacity)
@@ -42,6 +42,7 @@ def decode(projection, scope, *, current, _tasks=None, _capacity=256):
         current=current,
         _tasks=_tasks,
         _capacity=_capacity,
+        _task_pages=_task_pages,
     )
     check(frames[17][:64] == frames[17][64:])
     header = struct.unpack("<8Q", frames[17][:64])

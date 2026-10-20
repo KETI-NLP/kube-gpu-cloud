@@ -39,7 +39,8 @@ TASK_FILE_MODE = "rm-native-task-file-custody"
 TASK_LINEAGE_MODE = "rm-native-task-file-lineage"
 TASK_LINEAGE_LARGE_MODE = "rm-native-task-file-lineage-1024"
 PAGE_GUARD_MODE = "rm-native-task-page-guards-1024"
-LARGE_CHUNK_MODES = frozenset({TASK_LINEAGE_LARGE_MODE, PAGE_GUARD_MODE})
+TASK_PAGE_MODE = "rm-native-task-page-origins-1024"
+LARGE_CHUNK_MODES = frozenset({TASK_LINEAGE_LARGE_MODE, PAGE_GUARD_MODE, TASK_PAGE_MODE})
 CHUNK_MODES = frozenset(
     {
         HISTORY_MODE,
@@ -59,6 +60,7 @@ CHUNK_MODES = frozenset(
         TASK_LINEAGE_MODE,
         TASK_LINEAGE_LARGE_MODE,
         PAGE_GUARD_MODE,
+        TASK_PAGE_MODE,
     }
 )
 FALSE = "accounting_eligible release_verified execution_enabled physical_authority original_source_authenticated generation_established all_target_GPU_resources_proven"
@@ -70,6 +72,8 @@ def record_id(binding, kind, value):
 
 
 def frame_sizes(mode):
+    if mode == TASK_PAGE_MODE:
+        return frame_sizes(PAGE_GUARD_MODE)
     if mode == PAGE_GUARD_MODE:
         return (*frame_sizes(TASK_LINEAGE_LARGE_MODE), 3072, 3072)
     if mode == TASK_LINEAGE_LARGE_MODE:
@@ -120,6 +124,8 @@ def frame_sizes(mode):
 
 
 def links(rows, prior=None, *, mode=None):
+    if mode == TASK_PAGE_MODE:
+        mode = PAGE_GUARD_MODE
     kinds = ["completion"] if mode == HISTORY_MODE else ["return", "entry"]
     if mode in {
         NATIVE_GRAPH_MODE,

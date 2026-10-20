@@ -28,6 +28,11 @@ class Resource:
 
 
 @dataclass(frozen=True, repr=False)
+class TaskResource(Resource):
+    task_generation: tuple[str, int] | None = None
+
+
+@dataclass(frozen=True, repr=False)
 class Inventory:
     allocations: allocation.Inventory = field(repr=False)
     resources: tuple[Resource, ...] = field(repr=False)
@@ -38,7 +43,7 @@ class Inventory:
     accounting_eligible: bool = field(default=False, init=False)
 
 
-def decode(projection, scope, *, current, _capacity=256):
+def decode(projection, scope, *, current, _capacity=256, _task_origins=None):
     from gpu_platform_agent.rm_typed_capacity import frames as layouts
 
     sizes = layouts("graph", _capacity)
@@ -57,6 +62,14 @@ def decode(projection, scope, *, current, _capacity=256):
         _capacity=_capacity,
     )
     resources = []
+    if _task_origins is not None:
+        from gpu_platform_agent.rm_task_generations_decode import Inventory as Tasks
+
+        check(
+            _capacity == 1024
+            and type(_task_origins) is Tasks
+            and _task_origins.allocations == native
+        )
     tables: list[dict[int, Resource]] = []
     imports = set()
     for index, kind in enumerate(program.KINDS):
@@ -79,15 +92,22 @@ def decode(projection, scope, *, current, _capacity=256):
             invocation = None
             pk = None
             pg = None
+            task_generation = None
             if index < 3:
-                check(parent_kind == 0 and 1 <= parent <= len(native.native.calls))
-                call = native.native.calls[parent - 1]
-                invocation = call.token
-                if index == 2:
-                    check(call.kind in {1, 2, 4, 5, 9} and call.before[3] == 0x71)
-                    imports.add(call.token)
-                if not call.successful:
-                    issues.append("native-call-failed")
+                check(parent_kind == 0)
+                if parent > 1024 and _task_origins is not None:
+                    check(index < 2 and 1 <= parent - 1024 <= len(_task_origins.tasks))
+                    task_generation = _task_origins.tasks[parent - 1025].generation
+                    issues.append("native-invocation-not-observed")
+                else:
+                    check(1 <= parent <= len(native.native.calls))
+                    call = native.native.calls[parent - 1]
+                    invocation = call.token
+                    if index == 2:
+                        check(call.kind in {1, 2, 4, 5, 9} and call.before[3] == 0x71)
+                        imports.add(call.token)
+                    if not call.successful:
+                        issues.append("native-call-failed")
             else:
                 check(parent_kind in ({0, 3} if index == 3 else {0, 1, 2, 3}))
                 check((parent_kind == 0) == (parent == 0))
@@ -99,8 +119,11 @@ def decode(projection, scope, *, current, _capacity=256):
                     check(source is not None)
                     assert source is not None
                     pk, pg, invocation = source.kind, source.generation, source.invocation
+                    task_generation = (
+                        source.task_generation if type(source) is TaskResource else None
+                    )
                     issues.extend(source.unresolved)
-            row = Resource(
+            args = (
                 kind,
                 (scope.capture_epoch, token),
                 pk,
@@ -109,6 +132,7 @@ def decode(projection, scope, *, current, _capacity=256):
                 phase == 27,
                 tuple(sorted(set(issues))),
             )
+            row = Resource(*args) if _task_origins is None else TaskResource(*args, task_generation)
             table[token] = row
             resources.append(row)
         check(sum(r.native_release_observed for r in table.values()) == freed)

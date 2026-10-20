@@ -18,10 +18,11 @@ def _lookup(p, fd, key):
     p.emit(0x85, imm=1)
 
 
-def current_task(p, binding, *, stack=-224, incarnations=False):
+def current_task(p, binding, *, stack=-224, incarnations=False, missing="exit"):
     """Only a previously observed actual task + same exact start ns is selected."""
     check(stack in {-224, -336})
     check(type(incarnations) is bool)
+    check(missing in {"exit", "error"})
     ordinal, index, pointer, started, observed, worker = (
         stack,
         stack - 4,
@@ -44,7 +45,7 @@ def current_task(p, binding, *, stack=-224, incarnations=False):
         e(0x85, imm=113)
         b(0x55, "error", dst=0, imm=0)
     _lookup(p, objects, key)
-    b(0x15, "exit", dst=0, imm=0)  # preexisting task is NOT adopted
+    b(0x15, missing, dst=0, imm=0)  # preexisting task is NOT adopted
     e(0x79, dst=1, src=0, off=0)
     b(0x15, "error", dst=1, imm=0)
     b(0x35, "error", dst=1, imm=LIMIT + 1)
