@@ -253,6 +253,24 @@ def replay(batch, capture_epoch, *, _capacity=256, _inherited=None):
                 del live[key]
             elif handle not in owned:
                 issue(call, "missing-object")
+                # NVOS00's public compatibility branch may return NV_OK for
+                # an absent resource. Do not invent a reference/retirement,
+                # or erase this unresolved obligation. In the explicit lane
+                # only, keep unrelated observed native generations usable.
+                # Prior poison/races/failures already stopped above.
+                earlier_retired = tuple(
+                    sorted(
+                        r["generation"]
+                        for r in refs
+                        if r["client_generation"] == client["generation"]
+                        and r["handle"] == handle
+                        and r["native_retired_at"] is not None
+                    )
+                )
+                if _inherited is not None and _inherited.unobserved_free(
+                    call, client["generation"], earlier_retired
+                ):
+                    continue
                 poisoned |= touched(call)
             else:
                 retired = {owned[handle]["generation"]}

@@ -1,6 +1,20 @@
 # 05 — 개발·시험·빌드·증거 기록 실행 안내
 
-## v0.807 현재 — 2082 관련 회귀·새 실제 CUDA/Core6·Unix disabled 지점
+## v0.808 현재 — 2147 관련 회귀·Free 재전송/재시작·기존 실제 원문 재해석
+
+[미관측 Free 계약](../../design/unobserved-native-free.md) · [검증 기록](../../evidence/unobserved-native-free-2026-10-20.json).
+
+기존 copied-policy mode의 같은 native replay에서 **성공한 미관측 NVOS00 Free를 별도 미확인 의무로 기록**한다. 원래 live client·정확한0x29/16바이트·성공 status 두 개·불변 scalar·nonroot 조건에만 적용한다. 기존 `missing-object`는 삭제하지 않으며, 앞선 퇴역 generation은 후보일 뿐 현재 객체로 채택하지 않는다. 나중 root Free 뒤에도 의무가 남는다. 실패·입력 변경·이전 opaque·겹친 변경은 기존 차단을 유지한다. 미관측 Free만으로 무관한 관측 참조 전체를 오염시키지 않되, 캐시 무효화 가능성이 있으므로 read/no-op·객체 부재·물리 반환으로도 취급하지 않는다. 전역 READS/Raw/wire·새 source/회계기·과거 원문/Gap 변경0이다.
+
+고정 source2004에서 **관련62파일2147건 수집·실행·통과, 신규65(Free58/전송7), 실패/오류/skip0**이다. 같은 합성 S1 COMMIT/CAS·철회·commit 불확실성·fork·닫힌 Gap, 전송/API/archive의 ACK 유실·키 없는 재시작·동시 중복·비영 Credit hold/예약/quota 불변을 새 /tmp fixture로 시험했다. 별도 합성 변형4096/삽입 Free85930은 native generation/parent/origin/퇴역 시계와 잔여 의무를 대조했으며 pytest 수에 가산0이다. 정적5·mypy2·offline build3/import2·기존226 BPF/wire/reference 비교·signed Raw518804/한도524288도 통과했다. 준비193/7·초기 mypy tuple/set 변수명 충돌을 별도 보존하며 **전체 수집/실행0**이다.
+
+공개 archive7파일의 NVOS00 wrapper·compatibility NULL-resource 분기·object별 캐시 무효화를 대조했다. **새 실제 수집이 아닌 v0.807 Spark 원문의 재해석**에서 call15 의무1과 기존 missing-object1을 보존하고 call16 재생 뒤 **다음 미분류 call17/0x202/40바이트**를 확인했다. 관측 참조1/퇴역 확정0·Core6·외부 수신자2·후속 uncertain324/opaque-or-failed63을 유지한다. 실제 source/S1/headACK·cached ProcID·Unix FD·전체 GPU/독립 fence·정산 수용이 아니다. 이번 cluster GET/쓰기·설치/rollout/host/RBAC·업무 source/Unknown/Credit/slot/정산 쓰기·DB35 접근0이며 제품 live 상태는 재조회하지 않았다.
+
+raw150/audit `49ecf44b`/result `8c2d5fb8`· 옛310/SQL62/uv.lock/원본11/동결45 보존·자기 live0이다.
+
+**다음 P1-O3/R2-A 개발·시험:** 정확한0x202 class/ABI/handler, REGISTER_FD/OS-event/map과 실제 Unix FD generation·refcount/실패 rollback·close-deferred·cached ProcID 출처를 연결하고 실패·경쟁·재사용·재시작·필요한 새 실제 수집을 시험한다. 이어 공식 같은 설치 source/S1/내구 Raw/headACK·사용자 cut/원래 pidfd 종료 → 독립 전체 allocation/end/fence → 동일 사용자 LWS 비영 중앙 정산/지원 다중노드 → 동일 설치P2 → 고정P3/RC·안정 source 전수다. **첫 팀 사용 배포판 미완료**다.
+
+## v0.807 이력 — 2082 관련 회귀·새 실제 CUDA/Core6·Unix disabled 지점
 
 [Core/Unix FD 경계 설계](../../design/core-control-fd-boundary.md) · [검증 기록](../../evidence/core-control-fd-boundary-2026-10-20.json).
 

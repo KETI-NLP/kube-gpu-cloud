@@ -83,11 +83,36 @@ class ClientOrigin:
 
 
 @dataclass(frozen=True, repr=False)
+class UnobservedFree:
+    """Successful exact NVOS00, not evidence of an absent or freed object.
+
+    Earlier retired generations are candidates only, never an adoption of
+    the unobserved object. This obligation survives a later native root Free.
+    """
+
+    invocation: tuple[str, int]
+    client_generation: tuple[str, int]
+    earlier_retired_generations: tuple[tuple[str, int], ...]
+    unresolved: tuple[str, ...] = field(
+        default=(
+            "unobserved-object-or-idempotent-Free",
+            "external-backing-and-Unix-FD-lifetime-unresolved",
+        ),
+        init=False,
+    )
+    native_object_absence_verified: bool = field(default=False, init=False)
+    complete_Unix_FD_lifetime: bool = field(default=False, init=False)
+    physical_authority: bool = field(default=False, init=False)
+    accounting_eligible: bool = field(default=False, init=False)
+
+
+@dataclass(frozen=True, repr=False)
 class History:
     changes: tuple[Change, ...] = field(repr=False)
     client_origins: tuple[ClientOrigin, ...] = field(repr=False)
     unmodeled_invocations: tuple[tuple[str, int], ...]
     core_controls: tuple[core.Control, ...] = field(repr=False)
+    unobserved_frees: tuple[UnobservedFree, ...] = field(repr=False)
     complete_policy_or_delegation_history: bool = field(default=False, init=False)
     cached_client_process_identity_verified: bool = field(default=False, init=False)
     global_policy_and_cached_rights_verified: bool = field(default=False, init=False)
@@ -128,6 +153,7 @@ class _Replay:
         self.changes: list[Change] = []
         self.origins: list[ClientOrigin] = []
         self.core_controls: list[core.Control] = []
+        self.unobserved_frees: list[UnobservedFree] = []
         self.started = self.closed = False
 
     def begin(self, batch):
@@ -169,7 +195,48 @@ class _Replay:
             tuple(self.origins),
             tuple(sorted(set(self.policies) - consumed)),
             tuple(self.core_controls),
+            tuple(self.unobserved_frees),
         )
+
+    def unobserved_free(self, call, client, retired):
+        """Only after the existing replay found a LIVE client, no live object.
+
+        The public compatibility branch can return NV_OK without finding a
+        resource. Cache invalidation and external/deferred references remain
+        unresolved. hObjectParent is ignored by Nv01FreeWithSecInfo, but its
+        original scalar must still be unchanged. Never handle root/client
+        absence, failed calls, races or already poisoned history here.
+        """
+        check(self.started and not self.closed)
+        if (
+            type(call.kind) is not int
+            or call.kind != 3
+            or type(call.command) is not int
+            or call.command != 0x29
+            or type(call.parameter_bytes) is not int
+            or call.parameter_bytes != 16
+            or not call.successful
+            or call.before[:6] != call.after[:6]
+            or call.before[3:6] != (0, 0, 0)
+            or not call.before[0]
+            or not call.before[2]
+            or call.before[0] == call.before[2]
+        ):
+            return False
+        check(type(client) is int and client in self.states)
+        check(
+            type(retired) is tuple
+            and all(type(g) is int and 0 < g <= 1024 for g in retired)
+            and tuple(sorted(set(retired))) == retired
+        )
+        self.unobserved_frees.append(
+            UnobservedFree(
+                call.token,
+                (call.token[0], client),
+                tuple((call.token[0], generation) for generation in retired),
+            )
+        )
+        return True
 
     def core_control(self, call, class_id, resource_generation):
         check(self.started and not self.closed)
