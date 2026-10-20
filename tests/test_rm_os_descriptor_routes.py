@@ -105,11 +105,11 @@ class RequestVM(AllocationVM):
         return super().event(kind, data, **kw)
 
 
-def material(scope=None, *, task_tag=True):
+def material(scope=None, *, task_tag=True, _vm=RequestVM):
     scope = scope or tracescope()
     raw = task_material(scope)
     frames = list(raw["frames"])
-    v = RequestVM(scope)
+    v = _vm(scope)
     v.parents()
     v.pair(request(), command=0x27)
     v.close_root()

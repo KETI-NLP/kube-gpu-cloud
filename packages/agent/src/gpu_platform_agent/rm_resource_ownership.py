@@ -148,6 +148,16 @@ def replay(batch, capture_epoch, *, _capacity=256):
             continue
         before = call.before[:6]
         expected = call.after[:6]
+        # The public Unix NV_ESC_RM_ALLOC branch forces userspace root
+        # classes 0/1/0x41 to NV01_ROOT_CLIENT. Only this exact root request
+        # may normalize that field; all other scalar comparisons stay pinned.
+        if (
+            (call.kind, call.command, call.parameter_bytes) in {(1, 0x2B, 32), (2, 0x2B, 48)}
+            and before[0] == before[1] == expected[0] == expected[1] == 0
+            and before[3] in {0, 1, 0x41}
+            and expected[3] == 0x41
+        ):
+            before = (*before[:3], 0x41, *before[4:])
         # Public allocation/duplicate handles are INOUT: zero can request a
         # generated output handle. Owner/parent/class/source inputs stay pinned.
         if call.kind in {1, 2, 5, 7, 9} and before[2] == 0:
@@ -157,7 +167,15 @@ def replay(batch, capture_epoch, *, _capacity=256):
             poisoned |= touched(call) | {call.before[0]}
             continue
         if call.kind == 6:
-            if handle not in READS:
+            # Exact legacy GET_BUILD_VERSION header; no payload/pointers read.
+            # SET_INHERITED_SHARE_POLICY (0xd04) is deliberately NOT a read.
+            version_query = (
+                call.command == 0x2A
+                and call.parameter_bytes == 32
+                and root == parent
+                and (handle, klass, aux, flags) == (0x101, 0, 40, 0)
+            )
+            if handle not in READS and not version_query:
                 issue(call, "unclassified-control")
                 poisoned |= touched(call)
             continue

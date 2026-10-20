@@ -1,6 +1,20 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
-## v0.802 현재 — P1-O3/R2-A 실제 typed 수용·root 정규화 계약 잔여
+## v0.803 현재 — P1-O3/R2-A root client 인식·공유 정책 관측 잔여
+
+[계약·실제·잔여](../../design/public-root-class-normalization.md)·[봉인 검증](../../evidence/public-root-class-normalization-2026-10-20.json). 정확한 NVOS21/64 root 생성의 클래스0/1/0x41→0x41 출력 정규화를 원래 소유권 재생에 반영했다. 비교용 tuple만 바꾸고 원문·다른 입력·실패/overlap/live 재사용/duplicate·기존 생성 handle INOUT을 보존한다. 정확한 build-version query header만 비변경으로 구분하며 **공유 정책 변경0xd04는 READS에 넣지 않는다**. 새 hook/map/profile/전송/권한/회계기·설치0이다.
+
+고정 source1945 **관련51파일1722수집/실행/통과·신규81(root/query44·S1 30·전송7)·기존 backing/S1/startup 추가 회귀55·실패/오류/skip0·정적5/mypy1·offline build3/import2 exit0·기존226 BPF/wire/reference 동일·전체 수집/실행0**이다. 준비78통과/1실패(TEST 중복 clock)·79/85/55건은 가산0이다. 원래 reader 실행 중 source 변경/중단0·Raw 한도/최대518406byte/여유5882byte 그대로다.
+
+새 실제 Spark CUDA25(0:22/예상600:3)/16KiB에서 root client 세대1/4 두 개와 초기 client의 native retirement를 인식했다. native404/error0·task4/root404·system44/contiguous45/DMA109·virtual18/import0·typed 해석·probe miss0·원래 pidfd 양성 종료/exit0 뒤 private Raw fsync ACK·자기 FD/cgroup/controller/sibling 정리를 확인했다. 기존31hook/56map/FD152·22frame255440byte 그대로이며 다른 epoch와 합치지 않는다.
+
+**참조·위임/전체 GPU 수용은 아직 미완료**다. 공유 정책 control1/그 후 uncertain-client336/opaque-or-failed63·reference0·18 route의 참조None·task출처23/DMA 미관측 backing20을 유지한다. 실제0xd04/12byte 요청은 client의 상속 공유 정책을 바꾸며 payload 대상/동작은 아직 관측하지 않았다. 성공/header/누락만으로 이를 무해한 query나 위임 종료로 해석하지 않는다. native Free·phase27·PID 종료/private ACK도 물리/fence·제품 source/S1·중앙 ACK·사용자 정산이 아니다.
+
+LOCAL S1/새 `/tmp` PG/API/archive/headACK는 synthetic native이며, 보정된 순수 replay로 원래 닫힌 S1 Gap을 재개·재작성하지 못하도록 검증했다. raw296/audit `990cc3bb`/result `9808592f`·옛265/SQL62/lock/원본11/동결45·770/46/22prefix/제품6/image718 보존·자기 live0·DB35/업무 source/Unknown/Credit/slot/정산 쓰기0·Unknown 재조회/설치/rollout0이다.
+
+**다음 P1-O3/R2-A:** 동일 원래 호출의 kernel-owned 공유 정책 payload·반환·현재성을 전향적으로 관측하고 기존 위임 이력과 연결·실패/경쟁/재시작 시험한다. user 포인터나 query whitelist로 우회하지 않는다. 이어 원래 user cut/각 자원 구간·원래 pidfd 종료의 동일 제품 S1 → 독립 전체 allocation/end/fence/whole live source → 같은 사용자 GPU/LWS 비영 중앙 정산/지원 다중노드 → 동일 설치P2 → 고정P3/RC·안정 source 전수다. Unknown 우회·전역 heap0·선택 확대0·**첫 팀 사용 배포판 미완료**다.
+
+## v0.802 이력 — P1-O3/R2-A 실제 typed 수용·root 정규화 계약 잔여
 
 [계약·실제·잔여](../../design/nvos02-os-descriptor-routing.md)·[봉인 증거](../../evidence/nvos02-os-descriptor-routing-2026-10-20.json). 공개580.178.04 source7파일/원 archive를 대조해 command0x27/56byte/kind4/클래스0x71의 **가상 주소 등록 요청**과 DMA-BUF import 의무를 분리했다. wrapper FD/포인터 존재만으로 backing를 동일시하지 않는다. 같은 task-page mode의 정확한 ABI만 분류하고, 다른 ABI/옛 mode의 import 완전성·알려진 경로의 모순/Gap은 유지한다. 참조 세대 미확립은None·기존 미해결 사유를 보존하며 새 실행/물리/fence/회계 권위·profile·권한·설치0이다.
 
