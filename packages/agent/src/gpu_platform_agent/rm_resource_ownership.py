@@ -72,7 +72,7 @@ class Inventory:
         return value
 
 
-def replay(batch, capture_epoch, *, _capacity=256):
+def replay(batch, capture_epoch, *, _capacity=256, _inherited=None):
     """Rebuild from one committed batch only; no restart adoption/checkpoint.
 
     Ordinals come from original call slots, NOT completion order. An interval
@@ -107,6 +107,11 @@ def replay(batch, capture_epoch, *, _capacity=256):
         )
     )
     check(all(type(v) is int and 0 <= v < 2**32 for c in calls for v in (*c.before, *c.after)))
+    if _inherited is not None:
+        from gpu_platform_agent.rm_inherited_policy import _Replay
+
+        check(type(_inherited) is _Replay and _capacity == 1024)
+        _inherited.begin(batch)
     clients: list[dict[str, Any]] = []
     refs: list[dict[str, Any]] = []
     live: dict[tuple[int, int], dict[str, Any]] = {}
@@ -126,7 +131,10 @@ def replay(batch, capture_epoch, *, _capacity=256):
     for i, left in enumerate(calls):
         for right in calls[i + 1 :]:
             if left.begin < right.end and right.begin < left.end:
-                if left.kind == right.kind == 6:
+                if left.kind == right.kind == 6 and (
+                    _inherited is None
+                    or not (_inherited.is_policy(left) or _inherited.is_policy(right))
+                ):
                     continue
                 shared = touched(left) & touched(right)
                 if shared:
@@ -167,6 +175,13 @@ def replay(batch, capture_epoch, *, _capacity=256):
             poisoned |= touched(call) | {call.before[0]}
             continue
         if call.kind == 6:
+            if _inherited is not None and _inherited.is_policy(call):
+                client = live.get((pid, root))
+                if client is not None and _inherited.control(call, client["generation"]):
+                    # Known inherited-list mutation is not an allocation or
+                    # Free. External recipients/cached ProcID stay unresolved.
+                    issue(call, "share-recipient-unresolved")
+                    continue
             # Exact legacy GET_BUILD_VERSION header; no payload/pointers read.
             # SET_INHERITED_SHARE_POLICY (0xd04) is deliberately NOT a read.
             version_query = (
@@ -194,6 +209,8 @@ def replay(batch, capture_epoch, *, _capacity=256):
             created = dict(generation=seq, created_at=call.end, native_retired_at=None)
             clients.append(created)
             live[key] = created
+            if _inherited is not None:
+                _inherited.root(call, seq)
             continue
         client = live.get(key)
         if client is None:

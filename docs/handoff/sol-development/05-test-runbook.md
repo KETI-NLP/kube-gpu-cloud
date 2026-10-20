@@ -1,6 +1,22 @@
 # 05 — 개발·시험·빌드·증거 기록 실행 안내
 
-## v0.805 현재 — 성공 copy/원문·1913 관련 회귀·새 실제 CUDA/정책2건
+## v0.806 현재 — 2006 관련 회귀·16384 C 비교·기존 실제 Raw 재해석
+
+[PID 정책·참조 계약](../../design/inherited-policy-replay.md) · [검증 기록](../../evidence/inherited-policy-replay-2026-10-20.json).
+
+원래 성공한 copied-policy mode에서만 PID 상속 목록의 교체·COMPOSE·REQUIRE·REVOKE를 해석하고 **기존 native reference replay**에 연결했다. 초기 미관측 목록은 빈 목록과 구분하며, target 숫자는 수신 PID가 아니다. REQUIRE는 권리를 부여하지 않고 조건부 allow mask도 실제 권한은 아니다. 알려진 목록 변경과 native 생성/duplicate/retirement를 분리하되 실패·미지원·이전 opaque·겹친 변경의 불확실성은 유지한다. 원래 root 호출의 task generation/start 출처를 기록하지만 cached ProcID·process birth를 증명하지 않는다. `0xd04` READS 추가/새 회계기/새 hook·host 설치/과거 Raw·닫힌 Gap 변경0이다.
+
+고정 source2000에서 **관련59파일2006건 수집·실행·통과, 신규93(정책/참조59·모델링된 S1 34), 실패/오류/skip0**이다. 정적5·mypy3·offline wheel build3/import2·기존226 BPF/wire/reference 비교도 통과했다. 준비117/153 및 초기 수집 오류·C harness 초기 빌드 오류·sandbox cache 접근 실패는 보존하되 최종 통과 수에 가산하지 않았다. **전체 수집/실행0**이다.
+
+공개 archive8파일·함수 본문8개를 대조한 성공 경로 C/Python 비교16384회 중 알려진 목록16141회가 일치했고, 미확인 초기 상속243회는 미확인으로 유지했다. 권한/컨테이너 stub을 사용하는 로컬 비교이지 실제 커널 실행은 아니다. 같은 원래 S1의 COMMIT/CAS·철회·commit 불확실성·재시작·fork·원래 Gap 보존은 합성 native fixture로 검증했다.
+
+**새 실제 수집이 아닌 v0.805 Spark 원문의 재해석**에서 call5/6의 PID allow mask1→5와 client generation4의 변경을 확인했다. legacy client2/reference0은 그대로 보존하고 refined client2/reference1(퇴역 미확인)·외부 수신자 unresolved2를 별도로 보고한다. 다음 call8 `SYSTEM_GET_FEATURES(0x1f0)`부터 여전히 미분류/불확실하며 descriptor18/참조0·virtual route18/참조0을 유지한다. cached ProcID·global/cached rights·외부 위임/FD/VMA·전체 GPU·실제 source/S1/headACK·물리/fence·비영 정산 수용은 아니다.
+
+raw157/audit `9a523da8`/result `2e6e20e8`·옛315/SQL62/lock/원본11/동결45 보존·자기 live0이다. 이 증분의 cluster GET/쓰기·설치/rollout·host 권한 변경·DB35·업무 source/Unknown/Credit/slot/정산 쓰기0이다. 기존 제품 live 상태는 재조회하지 않았다.
+
+**다음 P1-O3/R2-A 개발·시험:** 정확한 control ABI/구현과 원래 client/process 관측을 연결한다. call8의 조회 후보를 근거로 분류하고, call11 **Core0x215의 ID 검증과 실제 FD 부착 Unix0xd4를 구분한다.** Core 반환/0xd4 누락으로 부착 부재나 fence를 추정하지 않는다. 부착/분리·참조/지연 수명·실패 원복과 cached ProcID 출처를 모델링하고 실패·경쟁·재사용·재시작·필요한 새 실제 수집을 검증한다. 이어 공식 같은 설치 source/S1/Raw/headACK·user cut/원래 pidfd 종료 → 독립 전체 allocation/end/fence/whole live source → 같은 사용자 LWS 비영 중앙 정산/지원 다중노드 → 동일 설치P2 → 고정P3/RC·안정 source 전수다. **첫 팀 사용 배포판 미완료**다.
+
+## v0.805 이력 — 성공 copy/원문·1913 관련 회귀·새 실제 CUDA/정책2건
 
 [복사·S1 계약/실제/잔여](../../design/inherited-policy-kernel-copy.md)·[봉인 검증](../../evidence/inherited-policy-kernel-copy-2026-10-20.json). 실제 등록 가능한 공개 os_memcpy_from_user를 원래 NVOS54 control/source주소/길이/slot에 결속하고 성공 반환 뒤 kernel 목적지11바이트(8+3, padding 제외)만 수집한다. 실패 copy는 payload 부재·중첩/누락/현재성/CAS는 Gap·사용자 포인터는 비교만 한다. 기존 descriptor tag3/private active·22frame255440byte를 재사용하고 명시 개발 profile을 **기존 FD actor/S1·원문 COMMIT/해석·v2 전송/archive/headACK**에 연결했다. 새 회계기/권위0·옛 mode/Raw/닫힌 Gap 불변이다.
 

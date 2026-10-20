@@ -1,7 +1,7 @@
 """Original committed copied-request bytes, NOT applied-policy/recipient proof."""
 
 import struct
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
 
 from gpu_platform_evidence.runtime_gsp_diagnostic import (
     POLICY_COPY_MODE,
@@ -9,8 +9,12 @@ from gpu_platform_evidence.runtime_gsp_diagnostic import (
     frame_sizes,
 )
 
+from gpu_platform_agent import rm_allocation_inventory as allocation
 from gpu_platform_agent import rm_dispatch_window_decode as windows
 from gpu_platform_agent import rm_dispatch_windows as native
+from gpu_platform_agent import rm_inherited_policy as inherited
+from gpu_platform_agent import rm_os_descriptor_routes as os_routes
+from gpu_platform_agent import rm_resource_ownership as ownership
 from gpu_platform_agent import rm_task_page_decode as pages
 from gpu_platform_agent.runtime_rm_cleanup_probe import check
 
@@ -28,6 +32,9 @@ class Policy:
 class Inventory:
     original: pages.Inventory = field(repr=False)
     policies: tuple[Policy, ...] = field(repr=False)
+    allocations: allocation.Inventory = field(repr=False)
+    policy_history: inherited.History = field(repr=False)
+    os_descriptors: tuple[os_routes.Route, ...] = field(repr=False)
     complete_policy_or_delegation_history: bool = field(default=False, init=False)
     physical_authority: bool = field(default=False, init=False)
     accounting_eligible: bool = field(default=False, init=False)
@@ -79,6 +86,31 @@ def decode(projection, scope, *, current):
         scope,
         current=current,
     )
+    # Legacy component interpretation stays available and unchanged. This
+    # explicit copied-policy lane refines native reference intervals through
+    # the SAME replay, never by whitelisting control0xd04 as a READ.
+    prior = original.lineage.tasks.allocations
+    context = inherited._Replay(prior.native, tuple(policies), original.lineage.tasks)
+    refs = ownership.replay(prior.native, scope.capture_epoch, _capacity=1024, _inherited=context)
+    history = context.finish()
+    observed = {r[0] for r in refs.references}
+    descriptors = tuple(
+        replace(
+            d,
+            reference_generation=d.invocation,
+            unresolved=tuple(r for r in d.unresolved if r != "reference-not-established"),
+        )
+        if d.invocation[1] in observed
+        else d
+        for d in prior.descriptors
+    )
+    refined = replace(
+        prior,
+        references=refs,
+        descriptors=descriptors,
+        backing_obligations=allocation._obligations(refs, descriptors, prior.native),
+    )
+    routes = os_routes.classify(refined)
     fresh = current()
     check(type(fresh) is type(scope) and fresh == scope)
-    return Inventory(original, tuple(policies))
+    return Inventory(original, tuple(policies), refined, history, routes)
