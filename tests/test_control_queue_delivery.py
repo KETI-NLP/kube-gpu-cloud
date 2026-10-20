@@ -13,26 +13,40 @@ from gpu_platform_evidence.boundary_events import signed
 from test_compact_control_queue_decode import material as compact_material
 from test_joint_history_transport import joint
 from test_observation_ingest import obs, registration
+from test_rm_close_span_decode import material as close_material
 from test_rm_control_queue_decode import material
 
 
 def history(reg, *, compact=False):
-    raw = compact_material(obligations=((1, 1),) * 574) if compact else material()
+    raw = (
+        close_material()
+        if compact == "close"
+        else compact_material(obligations=((1, 1),) * 574)
+        if compact
+        else material()
+    )
     return joint(reg, material=raw["frames"], mode=raw["mode"])
 
 
-@pytest.fixture(params=[False, True], ids=["v1", "v2"], autouse=True)
+@pytest.fixture(params=[False, True, "close"], ids=["v1", "v2", "close"], autouse=True)
 def encoding(request, monkeypatch):
     original = history
     monkeypatch.setitem(globals(), "history", lambda reg: original(reg, compact=request.param))
-    return gsp.CONTROL_QUEUE_COMPACT_MODE if request.param else gsp.CONTROL_QUEUE_MODE
+    return (
+        gsp.CLOSE_SPAN_MODE
+        if request.param == "close"
+        else gsp.CONTROL_QUEUE_COMPACT_MODE
+        if request.param
+        else gsp.CONTROL_QUEUE_MODE
+    )
 
 
-def test_same_original_control_copy_Raw_46_links_never_physical_promotion():
+def test_same_original_control_copy_Raw_46_links_never_physical_promotion(encoding):
     _, reg = registration()
     rows, bundle, _ = history(reg)
     value = gsp_observation.prefix(rows, reg)
-    assert len(value["raw"]["links"]) == 46 and len(value["raw"]["frames"]) == 32
+    assert len(value["raw"]["links"]) == (48 if encoding == gsp.CLOSE_SPAN_MODE else 46)
+    assert len(value["raw"]["frames"]) == len(gsp.frame_sizes(encoding))
     assert value["raw"] == bundle["records"][3]["body"]["payload"]
     assert all(value["raw"][k] is False for k in gsp.FALSE.split())
     assert len(canonical(bundle["records"][3])) <= 524288

@@ -1,6 +1,14 @@
 # 05 — 개발·시험·빌드·증거 기록 실행 안내
 
-## v0.824 현재 — 고정 source451 통과와 전체26970 수집만 분리
+## v0.825 현재 — 실제 close와 회귀710/TEST 보정 후15의 분리
+
+[구현·시험 범위·실제 결과](../../design/original-private-close-span.md) · [증거와 다음 시험](../../evidence/original-private-close-span-2026-10-21.json).
+
+고정 source2075 `acca73e6`의 관련28파일710은 **709통과/TEST1실패·오류/skip0**으로8driver가 종료했고, literal ID/2130 phase/JUnit·전후 source를 대조했다. v3의 전체 서명·FSM·metadata16384/sequence71 및 옛 v1/v2 한도를 함께 검증한다. 그 뒤 TEST1파일의3행 상수를 v3의4행으로 고쳤다. 다른2074소스/제품13파일이 같은 최종 `0bcd9fcd`에서 **두 영향 파일15수집·실행·통과/45 phase·4driver 종료**, 원래 실패 ID 재실행이다. 이 결과를 합산해 최종710 녹색으로 표시하지 않는다. **전체889파일27098은 최종 source에서도 수집만**이다. 앞선554의 완료 call381통과/8실패·명시 중단, 준비/환경 오류와 private 보고기 수집 전 실패0실행은 분리 보존했다. 종료238+이전후보244자료 및 실제 종료는 위 증거를 따른다.
+
+실제95 overlay는 전송 보정 후에도 동일 byte다. 전체 Scope를 보존한 Raw의 private fsync/live 해석과 이후 구조 재생을 제품 source/S1·실제 중앙 ACK·physical/fence·LWS 정산으로 승격하지 않는다. 다른 worker·주소 재사용·중복/중첩·부분 반환·CAS/철회·불변 Gap·전송 유실/keyless 재시작·비영 Credit 보존을 로컬 시험과 실제 관측으로 구분한다. 새 /tmp PG만 사용하며 DB35는 시작/접속/migrate/신호하지 않는다.
+
+## v0.824 이력 — 고정 source451 통과와 전체26970 수집만 분리
 
 [계약·실제 결과·다음 시험](../../design/compact-original-queue-capture.md) · [검증](../../evidence/compact-original-queue-capture-2026-10-21.json).
 

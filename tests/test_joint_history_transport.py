@@ -17,6 +17,18 @@ from test_observation_ingest import registration
 
 
 def coverage(mode=gsp.JOINT_MODE):
+    if mode == gsp.CLOSE_SPAN_MODE:
+        return coverage(gsp.CONTROL_QUEUE_COMPACT_MODE) + [
+            dict(
+                kind="close-span:" + kind,
+                link_id=1290 + i,
+                program_id=1390 + i,
+                program_tag="a" * 16,
+                kernel_probe_missed=0,
+                BPF_recursion_missed=0,
+            )
+            for i, kind in enumerate(("destroy-return", "destroy-entry"))
+        ]
     if mode in gsp.CONTROL_QUEUE_MODES:
         return coverage(gsp.CONTROL_COPY_MODE) + [
             dict(

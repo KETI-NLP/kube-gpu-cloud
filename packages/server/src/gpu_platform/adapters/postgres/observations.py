@@ -263,6 +263,7 @@ class Observations:
                 gsp_observation.SCHEMA,
                 gsp_observation.CHUNK_SCHEMA,
                 gsp_observation.LARGE_CHUNK_SCHEMA,
+                gsp_observation.LINK_CHUNK_SCHEMA,
                 native_process_observation.SCHEMA,
             }:
                 prefix = [

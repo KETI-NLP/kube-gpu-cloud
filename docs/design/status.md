@@ -1,4 +1,14 @@
-# v0.824 현재 — 실제 비정상 종료의 수집 용량 보정·적격화 계속
+# v0.825 현재 — 원래 close 구간·전송 v3 구현과 영향 재검증 완료
+
+[계약·실제 결과·다음 시험](original-private-close-span.md) · [검증](../evidence/original-private-close-span-2026-10-21.json).
+
+성공한 원래 open의 private-file 세대에만 공개 close entry/return을 CAS로 연결했다. 주소 재사용 전후와 deferred worker를 구분하며 기존 actor/S1·원래 사용자 cut·중앙 전송/회계를 재사용한다. 같은 승인 Spark의48hook/80map/227FD에서 **private-file34 중 close12 진입·반환, 미관측22**·native283/task4·Raw34frame383328byte를 보존했다. Root의 원래 private 세대1/2는 close 미관측이며 기존 미해결621/reference4·퇴역0은 그대로다. fsync 뒤 해석·miss/정리 오류0·자기 FD/cgroup 원복이다. 제품 source/S1·물리 반환/fence·LWS 정산 수용이 아니다.
+
+48link의 Ready/End가8192byte를 넘어 드러난 전송 공백도 새 mode 전용 v3 분할로 보정했다. 기존 한도·v1/v2·서명·CAS·archive/headACK·Credit은 유지하며 부분 metadata는 native 완료가 아니다. 제품 고정 source `acca73e6`의 **관련28파일710 수집·실행은709통과/TEST1실패·오류/skip0**으로 종료했다. 이후 TEST1파일의3→4행 상수만 고쳤고, 다른2074소스/제품13파일이 같은 최종 `0bcd9fcd`에서 **두 영향 파일15수집·실행·통과**·원래 실패 재실행을 확인했다. 두 결과를 합산하거나 최종710 녹색으로 표시하지 않는다. **전체889파일27098은 최종 source에서도 수집만·전수 실행0**이다. offline wheel3/source byte/import1·정적4/mypy13 통과, 종료238+이전후보244자료/audit `0de8d051`/result `bd2d0ab8`이다. 설치/rollout·업무/Unknown/Credit/slot/DB35 변경0이다.
+
+**다음 P1-O3/R2-A:** 공개 `nvidia_close`의 원래 file/private-data로 Root 세대1/2·control 분기를 포괄하고, 외부 close 반환과 deferred 완료를 구분해 typed firmware Root-Free에 결속한다. 후보 비활성 등록2건은 성공했지만 active 구현/수용은 아직0이다. 이어 exact580 적격 backend·원래 source/S1/current/선행 witness·독립 allocation/end/fence/전체 FD-VMA → 같은 사용자 GPU/LWS 비영 정산/지원 다중노드 → 동일 설치P2 → 고정P3/RC·최종 안정 source 전수다. 새 전역 queue/heap 완전성 조건·완료 OS/ALL 거절·bare 진단 반복은 없다. **첫 배포판 미완료**다.
+
+# v0.824 이력 — 실제 비정상 종료의 수집 용량 보정·적격화 계속
 
 [계약·실제 결과·다음 시험](compact-original-queue-capture.md) · [검증](../evidence/compact-original-queue-capture-2026-10-21.json).
 

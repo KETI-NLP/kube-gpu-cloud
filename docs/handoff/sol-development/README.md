@@ -1,6 +1,14 @@
 # GPT-5.6-Sol High 개발 인계서
 
-## v0.824 현재 — 명시 v2 압축·실제 원문 해석·451 회귀 완료
+## v0.825 현재 — 원래 close span·전송 v3·control Root 잔여
+
+[현재 계약·실제 결과·다음 시험](../../design/original-private-close-span.md) · [검증](../../evidence/original-private-close-span-2026-10-21.json).
+
+공개 close2hook을 원래 private 세대에만 결속하고 같은 S1/전송/중앙 회계를 재사용했다. 실제 Spark는34세대 중12 close 진입·반환,22 미관측이며 Root1/2는 미해결이다. 새 mode 전용 Ready/End 분할은 기존 v1/v2와 크기/서명/원자 회계를 유지한다. 관련710은709통과/TEST1실패로 종료한 뒤 TEST1파일만 보정·다른2074소스/제품13파일을 유지한 최종 source에서 영향15건이 통과했다. 합산/최종710 녹색 표시는 없다. 전체27098은 최종 source 수집만이다. source95 overlay/Raw는 제품 설치·source/S1·GPU 물리/fence·LWS 정산 수용이 아니다. 최신 status와 위 자료를 우선한다.
+
+다음은 `nvidia_close` control 분기의 원래 file/private 세대·typed Root-Free 연결 → 원래 source/S1/선행 witness/독립 end·fence·FD-VMA/사용자 GPU·LWS 비영 정산/지원 다중노드 → 동일 P2 → 고정 P3/RC·최종 안정 source 전수다. 완료 OS나 bare 진단을 반복하지 않는다. **첫 배포판 미완료**다.
+
+## v0.824 이력 — 명시 v2 압축·실제 원문 해석·451 회귀 완료
 
 [계약·실제 결과·다음 시험](../../design/compact-original-queue-capture.md) · [검증](../../evidence/compact-original-queue-capture-2026-10-21.json).
 

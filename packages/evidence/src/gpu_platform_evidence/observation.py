@@ -88,6 +88,7 @@ def batch(value, registered):
         "gsp-diagnostic-projection-v1",
         "gsp-diagnostic-chunks-v1",
         "gsp-diagnostic-chunks-v2",
+        "gsp-diagnostic-chunks-v3",
     }:
         from gpu_platform_evidence import gsp_observation
 

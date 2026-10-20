@@ -24,11 +24,16 @@ MAX_SEQUENCE = 5 + MAX_CHUNKS
 LARGE_RECORD_BYTES = 524288
 LARGE_CHUNKS = LARGE_RECORD_BYTES // CHUNK_BYTES
 LARGE_SEQUENCE = 5 + LARGE_CHUNKS
+LINK_RECORD_BYTES = 16384
+# Begin/Read/Cleanup1 each, Ready/End2 each, Raw64. Legacy v1/v2 unchanged.
+LINK_SEQUENCE = 7 + LARGE_CHUNKS
 IDENTITY = "pod_uid scope journal_key"
 
 
 def _limits(schema):
     require(type(schema) is str and schema in original.CHUNK_SCHEMAS)
+    if schema == original.LINK_CHUNK_SCHEMA:
+        return LARGE_RECORD_BYTES, LINK_SEQUENCE
     return (
         (LARGE_RECORD_BYTES, LARGE_SEQUENCE)
         if schema == original.LARGE_CHUNK_SCHEMA
@@ -65,7 +70,12 @@ def pieces(projection, registered):
     require(len(raw) <= maximum)
     if len(raw) <= CHUNK_BYTES:
         return [projection]
-    require(body["kind"] == "GSPDiagnosticRaw")
+    require(
+        body["kind"] == "GSPDiagnosticRaw"
+        or body["payload"]["mode"] == gsp.CLOSE_SPAN_MODE
+        and body["kind"] in {"GSPDiagnosticReady", "GSPDiagnosticEnd"}
+        and len(raw) <= LINK_RECORD_BYTES
+    )
     metadata = {name: projection[name] for name in (*IDENTITY.split(), *original.FALSE.split())}
     hashed = hashlib.sha256(raw).hexdigest()
     return [
@@ -139,8 +149,11 @@ def prefix(rows, registered):
         identity, head = fixed, digest(row)
         if "record_fragment" in item:
             entry = states.get(mode)
-            require(entry is not None and "read" in entry and not entry.keys() & {"raw", "end"})
+            allowed = _fragment_kinds(mode, entry)
+            require(bool(allowed))
             fragment = item["record_fragment"]
+            if "GSPDiagnosticRaw" not in allowed:
+                require(fragment["record_bytes"] <= LINK_RECORD_BYTES)
             meta = {name: fragment[name] for name in ("record_sha256", "record_bytes")}
             require(pending is None or pending == meta)
             pending = meta
@@ -157,7 +170,8 @@ def prefix(rows, registered):
             body = original.record(
                 projection, registered
             )  # WHOLE original signature, once complete
-            require(body["kind"] == "GSPDiagnosticRaw" and body["payload"]["mode"] == mode)
+            require(body["kind"] in allowed and body["payload"]["mode"] == mode)
+            require(body["kind"] == "GSPDiagnosticRaw" or len(material) <= LINK_RECORD_BYTES)
             require(row["session_id"] == body["payload"]["capture_epoch"])
             pending, material = None, bytearray()
         else:
@@ -184,3 +198,20 @@ def prefix(rows, registered):
     if pending is not None:
         result["transport_pending"] = pending | dict(received_bytes=len(material))
     return result
+
+
+def _fragment_kinds(mode, entry):
+    """Partial bytes advance transport only, never Ready/Raw/End native state."""
+    if entry is None or "end" in entry:
+        return frozenset()
+    if mode != gsp.CLOSE_SPAN_MODE:
+        return (
+            frozenset({"GSPDiagnosticRaw"})
+            if "read" in entry and "raw" not in entry
+            else frozenset()
+        )
+    if "ready" not in entry:
+        return frozenset({"GSPDiagnosticReady", "GSPDiagnosticEnd"})
+    if "read" in entry and "raw" not in entry:
+        return frozenset({"GSPDiagnosticRaw", "GSPDiagnosticEnd"})
+    return frozenset({"GSPDiagnosticEnd"})

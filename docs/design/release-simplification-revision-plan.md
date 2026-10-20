@@ -1,6 +1,12 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
-## v0.824 현재 — 이벤트 생략 없이 같은 전송 한도의 실제 용량 보정
+## v0.825 현재 — 기존 승인 안에서 대상 close와 원문 전송 보정
+
+[계약·실제 결과·다음 시험](original-private-close-span.md) · [검증](../evidence/original-private-close-span-2026-10-21.json).
+
+추가 승인 대기나 전역 관측 조건을 만들지 않고 원래 private 세대의 공개 close2hook·새 mode의 Ready/End 분할을 구현했다. 실제12/34 close와 Root1/2 미관측을 구분하고 원래 Raw/Gap/Unknown을 유지한다. 관련710은709통과/TEST1실패로 종료한 뒤 TEST1파일만 고쳐 제품13/다른2074소스가 같은 최종 source에서 영향15건이 통과했다. 두 결과를 합산하지 않으며 전체27098은 최종 source 수집만이다. 내구 ACK/close 반환을 실제 source/S1·physical/fence·LWS 정산으로 쓰지 않는다. 다음은 control Root의 원래 file/private 연결·typed firmware 응답이고 기존 P1→동일P2→고정P3/RC 종료 범위를 바꾸지 않는다. **첫 배포판 미완료**다.
+
+## v0.824 이력 — 이벤트 생략 없이 같은 전송 한도의 실제 용량 보정
 
 [계약·실제 결과·다음 시험](compact-original-queue-capture.md) · [검증](../evidence/compact-original-queue-capture-2026-10-21.json).
 

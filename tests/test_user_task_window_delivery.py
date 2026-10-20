@@ -74,7 +74,10 @@ def test_same_signed_window_survives_Copy_response_loss_and_no_new_sampling(deli
     assert len(stored) == 1
     monkeypatch.setattr(s["history"], "_sample", lambda: pytest.fail("no resampling"))
     s["port"]["live"] = False
-    assert s["publisher"].copy()["retained"] == 3
+    from gpu_platform_evidence.runtime_gsp_diagnostic import CLOSE_SPAN_MODE
+
+    # v3's original Ready occupies two bounded metadata fragments, not one.
+    assert s["publisher"].copy()["retained"] == (4 if s["history"].MODE == CLOSE_SPAN_MODE else 3)
     assert (
         s["box"].c.execute("SELECT raw,envelope FROM batches WHERE session=?", (sid,)).fetchall()
         == stored
@@ -133,8 +136,11 @@ def test_actual_local_API_ACK_loss_archive_and_keyless_outbox_keep_Credit(
         return append(envelope)
 
     monkeypatch.setattr(remote, "append_batch", only_other_sessions)
-    assert s["box"].flush(remote)["delivered"] == 3 - acknowledged
-    assert s["box"].status()["acknowledged"] == 3
+    from gpu_platform_evidence.runtime_gsp_diagnostic import CLOSE_SPAN_MODE
+
+    expected = 4 if s["history"].MODE == CLOSE_SPAN_MODE else 3
+    assert s["box"].flush(remote)["delivered"] == expected - acknowledged
+    assert s["box"].status()["acknowledged"] == expected
     assert (
         query(h, "SELECT received_at FROM control.observation_sessions WHERE id=%s", (sid,))
         == received

@@ -19,6 +19,7 @@ from gpu_platform_agent.gsp_reply_recognition_trace import _RecognitionTrace
 from gpu_platform_agent.rm_allocation_descriptor_trace import _AllocationTrace
 from gpu_platform_agent.rm_buffer_custody_capture import _BufferCapture
 from gpu_platform_agent.rm_client_context_capture import _ClientContextCapture
+from gpu_platform_agent.rm_close_span_capture import _CloseSpanCapture
 from gpu_platform_agent.rm_control_copy_capture import _ControlCopyCapture
 from gpu_platform_agent.rm_control_queue_capture import (
     _CompactControlQueueCapture,
@@ -164,6 +165,7 @@ class _ActorHistory(_ActorOrigin):
                             contract.CONTROL_COPY_MODE,
                             contract.CONTROL_QUEUE_MODE,
                             contract.CONTROL_QUEUE_COMPACT_MODE,
+                            contract.CLOSE_SPAN_MODE,
                         }
                     )
                     factory = (
@@ -215,6 +217,8 @@ class _ActorHistory(_ActorOrigin):
                         factory = _ControlQueueCapture
                     if payload[0] == contract.CONTROL_QUEUE_COMPACT_MODE:
                         factory = _CompactControlQueueCapture
+                    if payload[0] == contract.CLOSE_SPAN_MODE:
+                        factory = _CloseSpanCapture
                     payload = payload[1]
                 check(type(payload) is Scope)
                 check(
@@ -245,6 +249,7 @@ class _ActorHistory(_ActorOrigin):
                     _ControlCopyCapture,
                     _ControlQueueCapture,
                     _CompactControlQueueCapture,
+                    _CloseSpanCapture,
                 }:
                     return cast(_TaskLineageCapture, self.trace).boundary(init_pid=payload)
                 check(payload is None)

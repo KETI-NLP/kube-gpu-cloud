@@ -134,6 +134,7 @@ class _ControlCopyCapture(_ClientContextCapture):
     def _copy_type(self):
         if type(self) is _ControlCopyCapture and self.MODE == MODE:
             return _ControlCopyTrace
+        from gpu_platform_agent.rm_close_span_capture import _CloseSpanCapture
         from gpu_platform_agent.rm_control_queue_capture import MODE as QUEUE_MODE
         from gpu_platform_agent.rm_control_queue_capture import (
             _CompactControlQueueCapture,
@@ -142,10 +143,20 @@ class _ControlCopyCapture(_ClientContextCapture):
             _ControlQueueTrace,
         )
 
-        if type(self) is _CompactControlQueueCapture:
-            from gpu_platform_evidence.runtime_gsp_diagnostic import CONTROL_QUEUE_COMPACT_MODE
+        if type(self) in {_CompactControlQueueCapture, _CloseSpanCapture}:
+            from gpu_platform_evidence.runtime_gsp_diagnostic import (
+                CLOSE_SPAN_MODE,
+                CONTROL_QUEUE_COMPACT_MODE,
+            )
 
-            check(self.MODE == CONTROL_QUEUE_COMPACT_MODE)
+            check(
+                self.MODE
+                == (
+                    CLOSE_SPAN_MODE
+                    if type(self) is _CloseSpanCapture
+                    else CONTROL_QUEUE_COMPACT_MODE
+                )
+            )
             return _CompactControlQueueTrace
         check(type(self) is _ControlQueueCapture and self.MODE == QUEUE_MODE)
         return _ControlQueueTrace

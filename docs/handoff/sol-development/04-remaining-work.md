@@ -1,6 +1,14 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
-## v0.824 현재 — 원래 native/GSP 연결·574개 보존·Root 완료 증거 잔여
+## v0.825 현재 — close12/34와 control-Root 공백·전송 보정
+
+[계약·실제 결과·다음 시험](../../design/original-private-close-span.md) · [검증](../../evidence/original-private-close-span-2026-10-21.json).
+
+원래 private-file CAS close span과 새 mode 전용 Ready/End 분할을 구현했다. 실제 Spark는34세대 중12 close 진입·반환,22 미관측이다. Root source 세대1/2는 여전히 이 callback 밖이며 원래 Raw/미해결621·Unknown을 보완/해제하지 않는다. 관련710은709통과/TEST1실패로 종료·감사했고, TEST1파일의3→4행만 고친 뒤 다른2074소스/제품13파일이 같은 최종 source에서 영향15건을 모두 통과했다. 두 결과는 합산하지 않는다. 전체27098은 최종 source 수집만이다. 실제 제품 source/S1·physical/fence·LWS 정산·첫 배포판 완료가 아니다.
+
+**다음 P1-O3/R2-A 개발·시험:** 비활성 등록을 확인한 공개 `nvidia_close`의 file/private-data를 원래 세대에 결속해 control 분기·Root1/2를 먼저 포괄한다. 반환0만으로 deferred 정리를 확정하지 않고 기존 private-free/close span·typed firmware Root-Free의 allocation generation/응답/consumer/status를 연결한다. 이어 원래 source/S1/current/Raw/archive/headACK·선행 witness·독립 end/fence/FD-VMA와 같은 사용자 GPU/LWS 비영 중앙 정산/지원 실제 다중노드 → 동일 설치P2 → 고정P3/RC·최종 안정 source 전수다. 이미 승인된 동일 범위는 재승인 없이 진행하며 scope/영향/현재성 확인은 유지한다.
+
+## v0.824 이력 — 원래 native/GSP 연결·574개 보존·Root 완료 증거 잔여
 
 [계약·실제 결과·다음 시험](../../design/compact-original-queue-capture.md) · [검증](../../evidence/compact-original-queue-capture-2026-10-21.json).
 

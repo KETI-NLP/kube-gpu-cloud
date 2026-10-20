@@ -1,4 +1,10 @@
-# v0.824 현재 — 같은 4KiB 안에서 전체 unbound 관측 보존
+# v0.825 현재 — 원래 close span·새 mode metadata 분할
+
+[대상별 close 계약·실제 관측·다음 시험](original-private-close-span.md) · [검증](../evidence/original-private-close-span-2026-10-21.json).
+
+기존 compact v2를 그대로 내포한 명시 close profile과48hook의 Ready/End 전용 v3 분할을 추가했다. 기존 actor/S1/사용자 cut·archive/headACK·한도·서명·회계는 보존한다. 실제 close12/34·Root1/2 미관측과 기존 unbound574/미해결621을 그대로 남긴다. 관련710은709통과/TEST1실패로 종료하고 TEST1파일만 고친 뒤 다른2074소스/제품13파일이 같은 최종 source에서 영향15건이 통과했다. 합산하지 않으며 전체27098은 최종 source 수집만이다. 실제 제품 source/S1·physical/fence·GPU/LWS 정산 수용이 아니다. 다음 control Root/typed Free 연결은 위 최신 계약을 따른다.
+
+# v0.824 이력 — 같은 4KiB 안에서 전체 unbound 관측 보존
 
 [명시 v2 계약·실제 결과·회귀](compact-original-queue-capture.md) · [검증](../evidence/compact-original-queue-capture-2026-10-21.json).
 

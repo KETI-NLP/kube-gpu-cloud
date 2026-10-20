@@ -50,8 +50,9 @@ FIRMWARE_CONTROL_MODE = "rm-native-task-firmware-control-1024"
 CONTROL_COPY_MODE = "rm-native-task-control-copies-1024"
 CONTROL_QUEUE_MODE = "rm-native-task-control-queue-1024"
 CONTROL_QUEUE_COMPACT_MODE = "rm-native-task-control-queue-1024-v2"
+CLOSE_SPAN_MODE = "rm-native-task-private-close-span-1024"
 CONTROL_QUEUE_MODES = frozenset({CONTROL_QUEUE_MODE, CONTROL_QUEUE_COMPACT_MODE})
-BASE64_MODES = frozenset({CONTROL_COPY_MODE, *CONTROL_QUEUE_MODES})
+BASE64_MODES = frozenset({CONTROL_COPY_MODE, CLOSE_SPAN_MODE, *CONTROL_QUEUE_MODES})
 LARGE_CHUNK_MODES = frozenset(
     {
         TASK_LINEAGE_LARGE_MODE,
@@ -65,6 +66,7 @@ LARGE_CHUNK_MODES = frozenset(
         CONTROL_COPY_MODE,
         CONTROL_QUEUE_MODE,
         CONTROL_QUEUE_COMPACT_MODE,
+        CLOSE_SPAN_MODE,
     }
 )
 CHUNK_MODES = frozenset(
@@ -95,6 +97,7 @@ CHUNK_MODES = frozenset(
         CONTROL_COPY_MODE,
         CONTROL_QUEUE_MODE,
         CONTROL_QUEUE_COMPACT_MODE,
+        CLOSE_SPAN_MODE,
     }
 )
 FALSE = "accounting_eligible release_verified execution_enabled physical_authority original_source_authenticated generation_established all_target_GPU_resources_proven"
@@ -106,6 +109,8 @@ def record_id(binding, kind, value):
 
 
 def frame_sizes(mode):
+    if mode == CLOSE_SPAN_MODE:
+        return (*frame_sizes(CONTROL_QUEUE_COMPACT_MODE), 64, 1024)
     if mode in CONTROL_QUEUE_MODES:
         return (*frame_sizes(CONTROL_COPY_MODE)[:26], 512 * 8, 16, 384 * 4, 64, 64, 128 * 24)
     if mode == CONTROL_COPY_MODE:
@@ -168,6 +173,21 @@ def frame_sizes(mode):
 
 
 def links(rows, prior=None, *, mode=None):
+    if mode == CLOSE_SPAN_MODE:
+        require(type(rows) is list and len(rows) == 48 and all(type(r) is dict for r in rows))
+        require(prior is None or type(prior) is list and len(prior) == 48)
+        require(prior is None or all(type(r) is dict for r in prior))
+        links(rows[:46], None if prior is None else prior[:46], mode=CONTROL_QUEUE_COMPACT_MODE)
+        names = ["close-span:destroy-return", "close-span:destroy-entry"]
+        require([r.get("kind") for r in rows[46:]] == names)
+        require(prior is None or [r.get("kind") for r in prior[46:]] == names)
+
+        def close_normalized(values):
+            return [dict(r, kind=k) for r, k in zip(values, ("return", "entry"), strict=True)]
+
+        links(close_normalized(rows[46:]), None if prior is None else close_normalized(prior[46:]))
+        require(len({r["program_id"] for r in rows}) == len({r["link_id"] for r in rows}) == 48)
+        return
     if mode in CONTROL_QUEUE_MODES:
         require(type(rows) is list and len(rows) == 46 and all(type(r) is dict for r in rows))
         require(prior is None or type(prior) is list and len(prior) == 46)

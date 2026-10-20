@@ -16,10 +16,13 @@ from gpu_platform_evidence.node_observation import require, sha, shape, uuid
 SCHEMA = "gsp-diagnostic-projection-v1"
 CHUNK_SCHEMA = "gsp-diagnostic-chunks-v1"
 LARGE_CHUNK_SCHEMA = "gsp-diagnostic-chunks-v2"
-CHUNK_SCHEMAS = frozenset({CHUNK_SCHEMA, LARGE_CHUNK_SCHEMA})
+LINK_CHUNK_SCHEMA = "gsp-diagnostic-chunks-v3"
+CHUNK_SCHEMAS = frozenset({CHUNK_SCHEMA, LARGE_CHUNK_SCHEMA, LINK_CHUNK_SCHEMA})
 
 
 def chunk_schema(mode):
+    if mode == gsp.CLOSE_SPAN_MODE:
+        return LINK_CHUNK_SCHEMA
     return LARGE_CHUNK_SCHEMA if mode in gsp.LARGE_CHUNK_MODES else CHUNK_SCHEMA
 
 

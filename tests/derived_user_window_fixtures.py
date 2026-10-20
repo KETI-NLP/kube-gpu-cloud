@@ -15,6 +15,7 @@ MATERIALS = {
     wire.CONTROL_COPY_MODE: "test_rm_control_copy_decode",
     wire.CONTROL_QUEUE_MODE: "test_rm_control_queue_decode",
     wire.CONTROL_QUEUE_COMPACT_MODE: "test_compact_control_queue_decode",
+    wire.CLOSE_SPAN_MODE: "test_rm_close_span_decode",
 }
 
 

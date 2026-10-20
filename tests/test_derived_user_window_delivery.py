@@ -3,6 +3,7 @@
 # ruff: noqa: F401
 import pytest
 from gpu_platform_evidence.runtime_gsp_diagnostic import (
+    CLOSE_SPAN_MODE,
     CONTROL_QUEUE_COMPACT_MODE,
     CONTROL_QUEUE_MODE,
     TASK_PAGE_MODE,
@@ -28,5 +29,7 @@ from test_user_task_window_delivery import (
 )
 
 pytestmark = pytest.mark.parametrize(
-    "window", [TASK_PAGE_MODE, CONTROL_QUEUE_MODE, CONTROL_QUEUE_COMPACT_MODE], indirect=True
+    "window",
+    [TASK_PAGE_MODE, CONTROL_QUEUE_MODE, CONTROL_QUEUE_COMPACT_MODE, CLOSE_SPAN_MODE],
+    indirect=True,
 )
