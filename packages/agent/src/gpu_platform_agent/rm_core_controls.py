@@ -28,6 +28,12 @@ SPECS = (
     (0x80, 0x800289, 8, "core-resource-query"),
     (0x80, 0x801307, 3, "core-resource-query"),
     (0x80, 0x80170D, 24, "core-resource-query"),
+    (0x2080, 0x20801303, 1028, "core-resource-query"),
+    (0x2080, 0x2080014A, 268, "core-resource-query"),
+    (0x2080, 0x20800102, 564, "core-resource-query"),
+    (0x2080, 0x20801701, 16, "core-resource-query"),
+    (0x2080, 0x20801801, 16, "core-resource-query"),
+    (0x2080, 0x20801803, 200, "core-resource-query"),
     (0xCB33, 0xCB330101, 6, "core-resource-query"),
 )
 
@@ -102,6 +108,18 @@ def classify(call, class_id, resource_generation):
             unresolved += ("class-suppression-cache-lifetime-unobserved",)
         if call.before[2] == 0x80170D:
             unresolved += ("channel-handle-results-and-completeness-unobserved",)
+    if class_id == 0x2080:
+        # This is host Core reference classification only. Payload selectors,
+        # outputs and selected HAL/firmware execution are not captured here.
+        # In particular BUS_GET_INFO_V2 (0x20801823) also accepts CLEAR
+        # selectors: NEVER add it merely because its name says GET.
+        unresolved += ("query-output-and-whole-GPU-inventory-not-observed",)
+        if call.before[2] in {0x20801303, 0x20800102}:
+            unresolved += ("query-selectors-HAL-and-firmware-output-unobserved",)
+        if call.before[2] == 0x2080014A:
+            unresolved += ("GID-cache-initialization-and-selected-HAL-unobserved",)
+        if call.before[2] in {0x20801801, 0x20801803}:
+            unresolved += ("PCI-metadata-not-device-availability-or-return",)
     return Control(
         call.token,
         resource_generation,

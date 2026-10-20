@@ -66,7 +66,12 @@ def test_exact_resource_class_and_ABI_keeps_Unix_FD_obligation(spec):
     assert value.clients[0][2] == 2 * retired and not value.unresolved and s.calls == before
     assert not value.physical_authority and not history.complete_policy_or_delegation_history
     legacy = owned.replay(s.batch(), EPOCH, _capacity=1024)
-    assert legacy.clients[0][2] is None and (q, "unclassified-control") in legacy.unresolved
+    if spec[1] in owned.READS:
+        # GID/GPU queries already had number-only legacy classification.
+        # Preserve that record; the explicit path now binds class and ABI.
+        assert legacy.clients[0][2] == 2 * retired and not legacy.unresolved
+    else:
+        assert legacy.clients[0][2] is None and (q, "unclassified-control") in legacy.unresolved
 
 
 @pytest.mark.parametrize("spec", m.SPECS)

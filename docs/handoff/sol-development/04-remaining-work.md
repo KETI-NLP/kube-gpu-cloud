@@ -1,6 +1,20 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
-## v0.812 현재 — P1-O3/R2-A Device 계약·Subdevice/FD·물리 수용 잔여
+## v0.813 현재 — P1-O3/R2-A Subdevice 계약·BinaryApi/FD·물리 수용 잔여
+
+[Subdevice Core 계약·우회 차단](../../design/subdevice-core-queries.md) · [검증 기록](../../evidence/subdevice-core-queries-2026-10-20.json).
+
+원래 live class0x2080와 정확한 ABI에 결속한 6계약을 기존 native/policy replay·S1 COMMIT·전송/archive/headACK에 연결했다. 명시 replay의 class/ABI 거절 뒤 legacy READS fallback도 차단했다. 전역 READS·별도 legacy record와 기존 Core13 tuple은 보존한다. **BUS_GET_INFO_V2의 CLEAR selector와 불명확한 BinaryApi를 조회로 허용하지 않는다.** GID 캐시 초기화·FB/GPU_INFO의 선택 HAL/firmware 출력 미관측을 명시했다. 새 source·회계기·hook·wire·host/권한 변경0이다.
+
+고정 source2033에서 **관련14파일585건 수집·실행·통과, 신규157(Core60/Subdevice65/S1 18/전송14), 실패·오류·skip0**이다. 8개 literal shard의 JUnit과 선택 nodeid를 대조했다. 정적6/mypy3·offline build3/import2·기존 BPF/wire/reference256 비교·최대 signed Raw522603/524288(여유1685) 통과다. 전체 수집/실행0이며 v0.812의3378건을 최신 통과 수에 합산하지 않는다. 준비257통과/2실패와 별도 focused17통과/2실패는 legacy 비교 기대값 오류로 보존/가산0이다. 새 /tmp PG/API/archive에서 재전송·ACK 유실·키 없는 재시작·동시 중복·철회·불변 Gap·비영 Credit/예약/quota 불변을 검증했다.
+
+공개 archive30파일과 LOCAL/같은 Spark ARM64 C ABI19단언을 대조했다. ARM64는 읽기 전용 stdin syntax 검사이며 local fallback 보강 전 수행됐다. 같은 preprocessed SDK bytes를 사용하며 새 GPU/BPF 수집은 아니다. 현재 환경·권한/mount와 제품6/image718·payload770/regular46/기존22prefix 해시 보존을 확인했다. DB35·Unknown 재조회·제품 rollout/RBAC·업무 source/Unknown/Credit/slot/정산 쓰기0이다.
+
+**봉인 v0.811 실제 Raw의 파생 재생**에서 Core12→16(FB30/31·GID32·기존 Device33)을 확인했다. reference4/퇴역 확정0·Free15 의무1/missing-object1·외부 수신자2·opaque/failed63·uncertain309은 남는다. 다음 미분류는 **call34/class0x2081/control0x20810108/992byte BinaryApi**다. 나머지 신규4계약의 실제 실행, 전체 FD/GPU/fence·제품 source/S1/중앙 ACK·LWS 비영 정산 수용은 주장하지 않는다. 원본 Raw/닫힌 Gap을 변경하지 않았다. raw271/audit `d20ad968`/result `e2a2abe7`·옛295/SQL62/uv.lock/원본11/동결45 보존·자기 live0이다.
+
+**다음 P1-O3/R2-A 개발·시험:** BinaryApi call34의 원래 입력 출처·payload/dispatch·공개/firmware 경계를 검증한다. 미확인 효과는 건너뛰지 않고 BUS CLEAR도 원래 selector 없이 승격하지 않는다. FD alias/held reference·동시 등록/close·rollback·OS-event/map·Host HAL/output 및 전체 cached-client/GSP 수명도 잔여다. 이어 같은 공식 설치 source/S1/내구 Raw/headACK·user cut/pidfd 종료 → 독립 allocation/end/fence → 같은 사용자 LWS 비영 중앙 정산/지원 다중노드 → 동일 설치P2 → 고정P3/RC·안정 source 전수다. **첫 팀 사용 배포판 미완료**다.
+
+## v0.812 이력 — P1-O3/R2-A Device 계약·Subdevice/FD·물리 수용 잔여
 
 [Device Core 계약·예외](../../design/device-core-queries.md) · [검증 기록](../../evidence/device-core-queries-2026-10-20.json).
 

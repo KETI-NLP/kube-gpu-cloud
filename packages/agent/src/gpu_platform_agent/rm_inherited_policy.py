@@ -163,6 +163,15 @@ class _Replay:
     def is_policy(self, call):
         return call.token in self.policies
 
+    def requires_core(self, call):
+        """A qualified command cannot fall back to the legacy number-only READS.
+
+        A missing/retired/wrong-class object or rejected ABI stays unknown in
+        this explicit replay. The separate legacy inventory remains unchanged.
+        """
+        check(self.started and not self.closed)
+        return any(spec[1] == call.before[2] for spec in core.SPECS)
+
     def root(self, call, generation):
         check(self.started and not self.closed and generation not in self.states)
         bindings = {i.invocation: i.task_generation for i in self.tasks.invocations}

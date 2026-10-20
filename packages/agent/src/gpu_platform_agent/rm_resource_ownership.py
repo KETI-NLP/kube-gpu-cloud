@@ -213,7 +213,10 @@ def replay(batch, capture_epoch, *, _capacity=256, _inherited=None):
                 and root == parent
                 and (handle, klass, aux, flags) == (0x101, 0, 40, 0)
             )
-            if handle not in READS and not version_query:
+            legacy_read = handle in READS and not (
+                _inherited is not None and _inherited.requires_core(call)
+            )
+            if not legacy_read and not version_query:
                 issue(call, "unclassified-control")
                 poisoned |= touched(call)
             continue
