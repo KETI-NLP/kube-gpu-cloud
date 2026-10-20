@@ -1,4 +1,38 @@
-# v0.796 — CUDA stream 대기·event destroy·실제 완료의 분리
+# v0.823 — 대기 중 자기 실행의 비정상 종료 검증
+
+[현재 상태](status.md) · [증거](../evidence/pending-stream-abrupt-exit-2026-10-21.json).
+
+기준 main `28865bc`/schema062. 생산 소스 `9e6d4f9`와 CUDA fixture를 바꾸지 않고, P1-O3/R2-A의 미검증 실패 경계인 **pending 상태에서 Python/CUDA 정리 없이 자기 프로세스가 종료되는 경우**를 실제 Spark에서 검사했다. 새 관측 모드·hook·physical profile·source·회계기는 없다. 아래 v796 정상 정리 시험을 다시 수용한 것으로 세지 않는다.
+
+## 실제 실행과 해석
+
+같은 승인 cluster/namespace·subject·Spark node UID/boot·helper UID/restart2/Ready·driver580.178.04·kernel7.0.0-1019-nvidia·compiled module SHA `b6ec4003`·CUDA library SHA `b11359b0`·기존22prefix를 직전/직후 대조했다. 기존 helper/root가 부모 metadata를 읽고, 자기 자식만 UID/GID65532·capability5종0·NoNewPrivs1로 실행했다. GPU 전에 원래 pidfd/birth를 보유했다. 새 권한/host 설정/설치·외부 PID 신호·제품 rollout·업무 source/DB/Unknown/Credit/slot 변경은0이다. DB35 시작/접속/migrate/신호0이다.
+
+기존 fixture의 context1/stream1/event2·명시적16KiB memset을 사용했다. 이는 driver 내부 VA/channel 등을 포함한 총 GPU 영향이16KiB라는 뜻이 아니다. 첫 pending event destroy0 뒤 다음 기록 event의 NOT_READY600을 확인했다. 부모가 같은 살아 있는 pidfd/birth로 pending과 RM memory6의 비영 상태를 검사한 뒤, 자식이 명시적으로 **`os._exit(86)`** 했다. timeout kill·다른 PID signal·재시도·정상 CUDA cleanup 성공을 만들지 않았다.
+
+원래 pidfd의 양성 종료를 확인한 뒤 자식을 **reap하지 않은 상태로** 세 단계×두 번 RM 조회했다. 이 동안 PID는 재사용될 수 없고 birth도 같았다. 여섯 번 모두 원래 자식 PID는 없었다. 그 뒤 원래 waitpid가86을 반환했고 부모의 자기 RM Root 단회 정리·FD집합 복원이 성공했다. cleanup 오류0이다. 자식의 memory free/context destroy/stream sync 반환은 관측하지 않았다.
+
+**이 결과는 비정상 종료 뒤 RM USER PID가 사라질 수 있음을 보인 구성요소 시험이다.** 지연 worker의 전체 완료·firmware 성공·전체 FD/VMA/위임 부재·독립 physical/end/fence·제품 source/S1·중앙 ACK·LWS 정산을 증명하지 않는다. 통계/PID 부재를 반환 권위로 승격하거나 이전 Unknown/Gap을 소급 해제하지 않는다. 공개 소스의 deferred cleanup 가능성도 이 시험으로 반증되지 않는다.
+
+## 로컬 구현·실패 경계와 결과
+
+[기존 TEST 파일](../../tests/test_cuda_stream_completion_fixture.py)에 두 회귀를 추가했다. 실제 fork/원래 pidfd·pipe handshake를 사용하지만 CUDA port는 **synthetic**이다. GPU 시작 전 부모 승인, pending에서 exit86으로 모든 Python 정리 우회, 부모 EOF 때 원래 fixture의 gate/자원 정리와 실패 결과 유지를 검사한다. 명시한 exit86을 성공한 CUDA cleanup으로 바꾸지 않고 complete/closed 단계를 만들지 않는다. 새 child/PID로 옛 실행을 복구하거나 숫자 PID로 신호를 보내지 않는다.
+
+최종 안정 TEST 소스에서 **1파일51건 수집·실행·통과(신규2), 실패/오류/skip0·기존 경고2**, lint/format/설계/diff4검사 통과다. 생산 변경0·다른2064 source 불변이다. **이번 전체 수집/실행0**이며 이전 전체26879 수집만 결과나 원래26876통과/2실패를 새 녹색 전수로 표시하지 않는다. 반복51은 합산하지 않는다.
+
+첫 로컬 실행은 os.pidfd_open 미제공으로49통과/신규2실패였다. 기존 제품과 같은 libc 인터페이스로 TEST만 보정했다. 첫 실제 준비는 GID NUL 처리 오류로 GPU 시작 전에 실패했고 부모 metadata/자식/FD 정리를 확인했다. 다음 runner의 배타적 기록 이름 충돌도 host/GPU 실행 전에 멈췄다. 이 원문과 보정 전후 script를 보존하고 최종 성공에 가산하지 않는다. 첫 metadata session 자체를 무효과라고 표시하지 않는다.
+
+private `/tmp/gp823-abrupt.yOhLbWAd`의 종료 자료106개를 `audit.py` SHA `963fbcf4`/`audit-result.json` SHA `149935f7`로 대조했다. SQL62·uv.lock·원본11·동결45·옛 봉인179/통합20/후보211을 보존했다. 새 DB fixture·build·image/capsule 공급은0이다.
+
+## 다음 필수 구현·시험
+
+P1-O3/R2-A에서 **같은 abrupt 실행을 기존 원래 native/GSP capture와 대상별 deferred cleanup/firmware 완료에 결속**해 남은 증거 공백을 닫는다. 이번 bare exit/census를 반복하거나 RM 진단을 이름만 바꿔 physical로 쓰지 않는다. 전역 queue birth/heap0·관련 없는 kernel client 부재를 새 필수 조건으로 추가하지 않는다.
+
+이어 exact580 적격 backend·원래 실제 source/S1/current/내구 Raw/archive/headACK·선행 witness·독립 allocation/end/fence/전체 FD-VMA → 같은 사용자 GPU/LWS 비영 중앙 정산/지원 실제 다중노드 → 동일 설치P2 → 고정P3/RC·최종 안정 source 전수를 수용한다. **첫 배포판 미완료**다.
+
+---
+
+# v0.796 이력 — CUDA stream 대기·event destroy·실제 완료의 분리
 
 기준 `a5d670e`/v0.795/schema062. [봉인 검증](../evidence/cuda-stream-completion-qualification-2026-10-20.json). P1-O3/R2-A의 **실제 CUDA 지연/완료 구성요소 검증**이다. 첫 배포판·전체 inventory·원래 제품 source/S1·allocation/end/fence·사용자 LWS/비영 중앙 정산 수용은 아니다.
 

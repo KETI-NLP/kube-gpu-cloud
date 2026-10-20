@@ -1,6 +1,16 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
-## v0.822 현재 — 원래 전수 감사·보정 통합·안전 경계 유지
+## v0.823 현재 — 기존 승인으로 실패 경계 검증·권위 승격 없음
+
+[계약·실제 결과·다음 시험](cuda-stream-completion-qualification.md) · [검증](../evidence/pending-stream-abrupt-exit-2026-10-21.json).
+
+생산 `9e6d4f9`/schema062를 유지하고 TEST1파일에 중단 회귀2건을 추가했다. 같은 승인 Spark580.178.04에서 GPU 전 원래 pidfd/birth를 보유한 UID65532 자기 자식을 pending event600 상태에서 의도적으로 exit86시켰다. unreaped 상태의 이후 RM6조회에서 자기 PID가 없었고 원래 waitpid86·부모 자기 Root/FD 정리 오류0·기존22prefix 보존을 확인했다. **RM PID 부재·비정상 종료는 firmware 완료/physical/fence·원래 제품 source/S1·LWS 정산 수용이 아니다.** 새 hook·권한/host 설치·rollout·업무/Unknown/Credit/slot·DB35 변경0이다.
+
+최종 관련1파일 **51수집·실행·통과(신규2)/실패·오류·skip0·정적4통과**, 다른2064 source·SQL62/lock/원본11/동결45/옛179·20·211봉인을 보존했다. 이번 전체 수집/실행0이며 옛 전수를 새 녹색으로 표시하지 않는다. 초기49통과/2실패·GPU 전 준비 오류·반복51을 분리 보존했다. 종료106자료/audit `963fbcf4`/result `149935f7`이다.
+
+**다음 P1-O3/R2-A:** 같은 abrupt 실행을 기존 원래 native/GSP capture·대상별 deferred cleanup/firmware 완료에 결속하고 exact580 적격 backend·원래 source/S1/current/Raw/archive/headACK·선행 witness·독립 allocation/end/fence/전체 FD-VMA를 수용한다. bare exit/census 반복·진단 승격·새 전역 queue/heap 조건은 없다. 이어 같은 사용자 GPU/LWS 비영 중앙 정산/지원 다중노드→동일 설치P2→고정P3/RC·최종 안정 source 전수다. **첫 배포판 미완료**다.
+
+## v0.822 이력 — 원래 전수 감사·보정 통합·안전 경계 유지
 
 [구현과 경계](task-file-capacity-fixture.md) · [검증](../evidence/task-file-capacity-fixture-2026-10-21.json) · [현재 상태](status.md).
 

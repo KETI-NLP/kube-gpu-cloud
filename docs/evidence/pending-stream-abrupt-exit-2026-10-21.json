@@ -1,0 +1,83 @@
+{
+  "development_version": "0.823",
+  "base_commit": "28865bc144e5ce35df5a4a145643a5f7e3e864b4",
+  "schema": "062",
+  "production_source_commit": "9e6d4f96c99b75d89957a6cad1158ee316d87683",
+  "scope": "P1-O3/R2-A: pending-stream abrupt-exit qualification, not physical acceptance",
+  "private_root": "/tmp/gp823-abrupt.yOhLbWAd",
+  "related": {
+    "files": 1,
+    "collected": 51,
+    "executed": 51,
+    "passed": 51,
+    "new": 2,
+    "failed": 0,
+    "errors": 0,
+    "skipped": 0,
+    "warnings": 2
+  },
+  "whole": {
+    "collected": 0,
+    "executed": 0
+  },
+  "production_changes": 0,
+  "test_files_changed": 1,
+  "other_source_files_preserved": 2064,
+  "actual": {
+    "node": "spark-6bd6",
+    "node_uid": "3b7cf6ae-2634-45f6-9296-55f72f24035e",
+    "boot_id": "740756ad-e5bb-4547-8f43-85c3dba85604",
+    "driver": "580.178.04",
+    "kernel": "7.0.0-1019-nvidia",
+    "compiled_module_sha256": "b6ec4003f5cebfde5d45c21d94c0929a98bca89a28dd4ca326de32447da47719",
+    "CUDA_library_sha256": "b11359b073ae9e49df81dc4f5c156378bd97fb9f6197ef64edc46e22c670bed4",
+    "unprivileged_child_uid": 65532,
+    "capabilities_zero": true,
+    "original_pidfd_before_GPU": true,
+    "pending_event_destroy_status": 0,
+    "following_recorded_event_status": 600,
+    "deliberate_exitcode": 86,
+    "normal_CUDA_cleanup_return_observed": false,
+    "post_exit_RM_reads": 6,
+    "post_exit_own_PID_visible": false,
+    "original_child_kept_unreaped_during_reads": true,
+    "parent_own_cleanup_errors": 0,
+    "parent_FD_set_restored": true,
+    "existing_installation_prefixes_preserved": 22,
+    "new_hooks": 0,
+    "new_privileges": 0,
+    "host_install_or_settings_changes": 0,
+    "foreign_PID_signals": 0,
+    "product_rollout": 0,
+    "product_source_S1_or_central_ACK_acceptance": false,
+    "firmware_completion_or_physical_release_or_fence_acceptance": false,
+    "LWS_nonzero_central_settlement_acceptance": false
+  },
+  "preparation_failures": {
+    "local_first_run": {
+      "passed": 49,
+      "failed": 2,
+      "cause": "TEST os.pidfd_open unavailable; corrected to existing libc interface"
+    },
+    "first_actual": {
+      "CUDA_work_started": false,
+      "parent_own_RM_metadata_session": true,
+      "child_reaped": true,
+      "parent_FD_set_restored": true,
+      "cause": "private runner GID NUL stripping error"
+    },
+    "second_runner_preparation": "exclusive command-record name collision before host/GPU execution; preserved original records",
+    "repeated_passes_not_added": true
+  },
+  "audit": {
+    "script_sha256": "963fbcf4f5365eeb74ccaf7a59a4fc34a2c63a7d9bb45608a8fbd2fa10f9d8ad",
+    "result_sha256": "149935f7c9e5750be69f28b825d1438af023141f47efddc1532f7c8dfbcc02aa",
+    "closed_raw_files": 106,
+    "static_checks": 4,
+    "SQL62_uvlock_original11_frozen45_old179_old20_prior211_preserved": true,
+    "DB35_contact": 0
+  },
+  "remaining": "Qualified exact580 inventory/physical backend with original source/S1/current/durable Raw/archive/headACK/preclose witness and independent allocation/end/fence/full FD-VMA; same-user nonzero GPU/LWS central settlement and supported multinode; same-install P2; fixed P3/RC and final stable-source full regression",
+  "next_test": "Bind the pending-exit case to original existing native/GSP capture and target-specific deferred cleanup/firmware completion; do not repeat bare exit/census as physical proof, add global queue conditions, or relabel diagnostic profiles",
+  "first_release_complete": false
+}

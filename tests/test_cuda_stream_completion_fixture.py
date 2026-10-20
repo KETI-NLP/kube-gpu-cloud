@@ -1,6 +1,9 @@
 """LOCAL synthetic CUDA ports only; no device, real CUDA or release authority."""
 
 import ctypes as c
+import json
+import os
+import select
 import threading
 from types import SimpleNamespace
 from uuid import UUID
@@ -10,6 +13,112 @@ import pytest
 from scripts import cuda_stream_completion_fixture as fixture
 
 GPU = "GPU-11111111-1111-1111-1111-111111111111"
+
+
+@pytest.mark.parametrize("interrupt", ["exit", "parent-eof"])
+def test_original_child_interruption_at_pending_is_not_completed_cleanup(interrupt):
+    """Real process/pidfd protocol, SYNTHETIC CUDA: no GPU or return authority."""
+    pidfd_open = c.CDLL(None, use_errno=True).pidfd_open
+    pidfd_open.argtypes, pidfd_open.restype = [c.c_int, c.c_uint], c.c_int
+    command_read, command_write = os.pipe2(os.O_CLOEXEC)
+    report_read, report_write = os.pipe2(os.O_CLOEXEC)
+    child = os.fork()
+    if child == 0:
+        os.close(command_write)
+        os.close(report_read)
+        status = 1
+        try:
+
+            def report(row):
+                raw = json.dumps(row).encode() + b"\n"
+                assert len(raw) < 4096 and os.write(report_write, raw) == len(raw)
+
+            report({"ready": True})
+            assert os.read(command_read, 1) == b"S"  # Before any synthetic CUDA.
+            backend = Backend()
+
+            def checkpoint(row):
+                report({"phase": row, "calls": [n for n, _ in backend.calls]})
+                command = os.read(command_read, 1)
+                if row["phase"] == "pending" and command == b"E":
+                    os._exit(86)  # Deliberately bypass all Python/CUDA cleanup.
+                if command != b"C":
+                    raise EOFError("TEST parent disappeared")
+
+            result = run(backend, checkpoint=checkpoint)
+            report({"terminal": result})
+        except BaseException:
+            pass
+        finally:
+            os.close(command_read)
+            os.close(report_write)
+            os._exit(status)
+
+    os.close(command_read)
+    os.close(report_write)
+    pidfd = None
+    reaped = False
+
+    def receive():
+        raw = bytearray()
+        while not raw.endswith(b"\n"):
+            assert select.select([report_read], [], [], 10)[0]
+            byte = os.read(report_read, 1)
+            assert byte and len(raw) < 32768
+            raw.extend(byte)
+        return json.loads(raw)
+
+    try:
+        opened_pidfd = pidfd_open(child, 0)
+        assert opened_pidfd >= 0
+        pidfd = opened_pidfd
+        assert receive() == {"ready": True}
+        assert not select.select([pidfd], [], [], 0)[0]
+        assert os.write(command_write, b"S") == 1
+        allocated = receive()
+        assert allocated["phase"]["phase"] == "allocated"
+        assert os.write(command_write, b"C") == 1
+        pending = receive()
+        assert pending["phase"] == {
+            "phase": "pending",
+            "pending_event_destroy_status": 0,
+            "following_recorded_event_status": fixture.NOT_READY,
+        }
+        assert not select.select([pidfd], [], [], 0)[0]
+        assert "cuMemFree_v2" not in pending["calls"]
+        assert "cuCtxDestroy_v2" not in pending["calls"]
+        if interrupt == "exit":
+            assert os.write(command_write, b"E") == 1
+        else:
+            os.close(command_write)
+            command_write = None
+            terminal = receive()["terminal"]
+            assert not terminal["success"] and terminal["error"] == "EOFError"
+            assert not terminal["cleanup_errors"]
+            assert [p["phase"] for p in terminal["phases"]] == ["allocated", "pending"]
+            assert not terminal["physical_or_execution_or_accounting_authority"]
+            assert not terminal["whole_factory_live_source_S1_or_settlement_accepted"]
+            assert sum(r["operation"] == "cuCtxDestroy_v2" for r in terminal["calls"]) == 1
+        assert select.select([pidfd], [], [], 10)[0]
+        waited, status = os.waitpid(child, 0)
+        reaped = True
+        assert waited == child and os.waitstatus_to_exitcode(status) == (
+            86 if interrupt == "exit" else 1
+        )
+        # No "complete"/"closed" or successful cleanup can be invented for exit86.
+        assert os.read(report_read, 1) == b""
+    finally:
+        if command_write is not None:
+            os.close(command_write)
+        if not reaped and pidfd is not None:
+            # EOF lets only our own fixture unwind. Never kill/retry by numeric PID.
+            assert select.select([pidfd], [], [], 10)[0]
+            os.waitpid(child, 0)
+        elif not reaped:
+            os.waitpid(child, 0)  # Start was never sent; EOF exits the child.
+        if pidfd is not None:
+            os.close(pidfd)
+        os.close(report_read)
 
 
 class Function:
