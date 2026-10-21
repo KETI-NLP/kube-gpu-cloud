@@ -1,6 +1,14 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
-## v0.829 현재 — 공급 계약 고정 후 전수·동일 설치 실제 수용
+## v0.829 현재 — 실제 사전 검증 완료·전수 환경 보정 후 동일 설치 수용
+
+[실제 결과·원인·다음 시험](../../design/candidate-offline-preflight-v0829.md) · [증거](../../evidence/candidate-offline-preflight-v0829-2026-10-21.json).
+
+공식 server dry-run5/같은 Spark helper 읽기1·Secret1/Deployment4/기존22개 manifest 보존을 확인했다. 실제 적용/설치/GPU/업무/DB35 변경0이다. private Go cache 입력 누락으로 전체27374의 call330통과·setup 오류27을 관측했고 구체적 재현 뒤 자기8driver 명시 중단·실제 종료·shutdown 오류3/옛 봉인을 보존했다. 제품/TEST/SQL/lock 불변의 입력 복구 후 관련35건·105 phase·2driver exit0이다. 새 전수 최종 수용과 actual 설치/source-S1·physical·LWS 정산은 미완료다.
+
+**다음 P1-O3/R2-A 필수 증분:** 기록 검토·커밋 후 같은 후보829/source2093의901/27374 전수를 보정 환경에서 고정 실행한다. 각 원래 pytest의 실제 cache 입력·setup/call/teardown 전체 결과·literal child ID/JUnit/exit·정리를 감사한다. 이후 같은 공식 설치 actual source/S1/current/내구 Raw/archive/headACK·exact580 적격 backend·선행 witness·독립 allocation/end/fence/전체 FD-VMA·같은 사용자 GPU/LWS 비영 중앙 정산/지원 실제 다중노드→동일P2→고정P3/RC·복구·최종 안정 source 전수다. Unknown/Credit/slot/oldGap 우회나 완료 OS/ALL·선택 기능 반복은 없다. **첫 배포판 미완료**다.
+
+## v0.829 공급 계약 보정 이력 — 전수·동일 설치 실제 수용
 
 [최신 계약·검증·다음 시험](../../design/candidate-rollout-contract-v0829.md) · [증거](../../evidence/candidate-rollout-contract-v0829-2026-10-21.json).
 

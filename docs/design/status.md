@@ -1,4 +1,16 @@
-# v0.829 현재 — 새 후보의 공식 공급 계약 보정·전수 재고정 준비
+# v0.829 현재 — 실제 공급 사전 검증·offline 전수 환경 복구
+
+[실제 결과·원인·보정·다음 시험](candidate-offline-preflight-v0829.md) · [검증](../evidence/candidate-offline-preflight-v0829-2026-10-21.json).
+
+공식 Secret1/Deployment4 server dry-run5건이 통과했고 UID·Secret/비 release 설정·Deployment 전후 해시가 같다. 같은 승인 Spark helper 읽기1건에서 기존22개 manifest/parent 보존·새 payload867 설치 경로 부재를 확인했다. 실제 적용/전달/설치/hook/GPU·업무/Unknown/Credit/slot/DB35 변경0이다. private FD 전달·auth query 분류 오류도 별도 보존했다. 실제 source/S1/physical/LWS 수용은 아니다.
+
+`55dfcc5`/source2093 `e4d3a5ed`의 전체901파일27374 실행에서 **call330통과·setup 오류27·1049 phase**를 확인했다. 원인은 private harness의 기존 offline Go module/build cache 입력2개 누락이다. 같은 build의 기본 경로 exit1/원래 잠금 경로 exit0·오류1건 독립 재현 뒤 정확한 자기8driver에 pidfd SIGINT를 한 번씩 요청했다. 시간/조용함 때문이 아니며 pytest8개 exit2·그 중3driver interrupt StashKey shutdown 오류/exit1도 보존했다. 모두 실제 종료·자기 자식/새 PG pidfile 잔여0이다. 전수 통과가 아니며 미착수·중단·재현은 통과0이다.
+
+제품/TEST/SQL/lock 바이트를 바꾸지 않고 입력만 복원한 **관련27+8=35건 수집·실행·통과/실패·오류·skip0·105 phase/literal ID/JUnit·2driver exit0**을 대조했다. source2093·payload867·산출물 bytes·SQL62/원본11/동결45와 이전 봉인을 보존했다. 감사36/오류127/사전40·65자료를 보존하며 중첩 reference를 시험 수에 더하지 않는다. **보정 환경의 새 전수 최종 수용은 아직 대기**다.
+
+**다음 P1-O3/R2-A:** 기록 검토·커밋 후 같은 후보829/제품 소스 전체901/27374를 고정 실행하고 각 원래 pytest의 cache 입력 전달·모든 phase/exit/정리를 감사한다. 이후 같은 공식 설치 actual source/S1/current/Raw/archive/headACK·적격 backend/선행 witness/독립 allocation/end/fence/전체 FD-VMA·같은 사용자 GPU/LWS 비영 정산/지원 다중노드→동일P2→고정P3/RC·복구·최종 안정 source 전수다. 완료 OS/ALL·bare 진단·새 전역 queue/heap 조건/선택 기능은 반복하지 않는다. **첫 배포판 미완료**다.
+
+# v0.829 공급 계약 보정 이력 — 전수 재고정 준비
 
 [원인·최소 보정·산출물·다음 시험](candidate-rollout-contract-v0829.md) · [검증](../evidence/candidate-rollout-contract-v0829-2026-10-21.json).
 

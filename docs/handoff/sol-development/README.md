@@ -1,6 +1,14 @@
 # GPT-5.6-Sol High 개발 인계서
 
-## v0.829 현재 — 새 후보 공급 계약 보정·동일 소스 전수 재고정
+## v0.829 현재 — 실제 공급 사전 검증·offline 전수 입력 복구
+
+[현재 계약·실제 결과·다음 시험](../../design/candidate-offline-preflight-v0829.md) · [증거](../../evidence/candidate-offline-preflight-v0829-2026-10-21.json).
+
+실제 server dry-run5·같은 Spark helper 읽기1에서 Secret1/Deployment4 보존과 기존22개 manifest/새 경로 부재를 확인했다. 지속 쓰기/설치/GPU/업무/DB35 변경0이다. private 전수 환경의 Go cache 입력 누락으로27374 중 call330통과·setup 오류27을 관측했고, 빌드 대조 뒤 자기8driver를 명시 중단해 실제 종료·shutdown 오류3도 보존했다. 입력만 복구한 같은2093 소스의 관련27+8=35건/105 phase·2driver exit0을 수용했다. 새 전수 성공이 아니며 source/payload867·보호 자료와 옛 봉인은 같다.
+
+다음은 기록 커밋→같은 후보829/소스의 보정 전수901/27374·원래 process cache 입력/모든 phase/종료 감사→동일 설치 실제 source/S1/current/archive/headACK·적격 독립 증거·GPU/LWS 비영 정산/지원 다중노드→동일P2→고정P3/RC·복구다. **첫 배포판 미완료**다.
+
+## v0.829 공급 계약 보정 이력 — 동일 소스 전수 재고정
 
 [최신 계약·실제 결과·다음 시험](../../design/candidate-rollout-contract-v0829.md) · [검증](../../evidence/candidate-rollout-contract-v0829-2026-10-21.json).
 

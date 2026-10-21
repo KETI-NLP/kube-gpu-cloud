@@ -1,0 +1,102 @@
+{
+  "version": "0.829",
+  "date": "2026-10-21",
+  "base_commit": "55dfcc5e9e81788a803cbf6c49f37a37f6a580d5",
+  "schema": 62,
+  "scope": "actual read-only/server-dry-run preflight; private offline regression harness repair without product or TEST changes",
+  "source": {
+    "files": 2093,
+    "manifest_sha256": "e4d3a5edc7f7bfc728533f1d2e312f652dc634ff47ff8d61cb932396bf57ed32",
+    "product_payload_files": 867,
+    "product_TEST_SQL_lock_changes": 0,
+    "existing_candidate_artifacts_unchanged": true
+  },
+  "actual_pilot": {
+    "official_server_dry_run_replaces": 5,
+    "Secret": 1,
+    "Deployments": 4,
+    "original_UIDs_and_nonrelease_material_preserved": true,
+    "subject_cluster_namespace_node_boot_rechecked": true,
+    "same_approved_Spark_helper_host_read_exec": 1,
+    "old_host_manifests_preserved": 22,
+    "new_payload_addressed_prefix_absent": true,
+    "persistent_cluster_or_host_writes": 0,
+    "transfer_install_hook_GPU_DB35_changes": 0,
+    "raw_secret_config_token_DSN_or_kernel_pointer_output": false,
+    "physical_fence_source_S1_LWS_settlement_acceptance": false
+  },
+  "invalid_harness_whole_run": {
+    "files": 901,
+    "collected": 27374,
+    "completed_call_passed": 330,
+    "setup_errors": 27,
+    "call_failed_skipped": 0,
+    "phase_reports": 1049,
+    "independent_single_reproduction_setup_errors": 1,
+    "missing_inputs": ["GPU_PLATFORM_NATIVE_GO_MODCACHE", "GPU_PLATFORM_NATIVE_GO_BUILD_CACHE"],
+    "default_offline_Go_build_exit": 1,
+    "original_locked_cache_Go_build_exit": 0,
+    "exact_owned_pidfd_SIGINT_once": 8,
+    "all_pytest_exit2": true,
+    "interrupt_StashKey_shutdown_driver_exit1": 3,
+    "all_original_drivers_and_owned_children_terminal": true,
+    "new_PG_pidfile_residue": 0,
+    "coordinator_foreign_node_GPU_or_DB35_signals": 0,
+    "not_timeout_quietness_or_observation_expiry": true,
+    "source_fixed_until_actual_terminal": true,
+    "final_whole_pass": false
+  },
+  "corrected_related_tests": {
+    "metadata_file_collected_executed_passed": 27,
+    "native_root_and_fresh_PG_readiness_collected_executed_passed": 8,
+    "selected_collected_executed_passed": 35,
+    "failures_errors_skips": 0,
+    "phase_reports": 105,
+    "original_driver_exit0": 2,
+    "literal_child_collection_phase_JUnit_exact": true,
+    "original_drivers_terminal": true,
+    "new_PG_pidfile_residue": 0,
+    "previous588_interrupted330_or_reproduction_not_added": true,
+    "TEST_kernel_OCI_inputs_not_cluster_authority": true
+  },
+  "preserved": {
+    "SQL_migrations": 62,
+    "uv_lock_bytes": 89377,
+    "uv_lock_sha256": "f19e81dbed89e9337392736fd4bb0322f34c470755bd359e51253a4b9a1f1f91",
+    "original_documents": 11,
+    "frozen_materials": 45,
+    "historical_Raw_Gap_seals": true,
+    "DB35_start_connect_migrate_signal": 0,
+    "business_Unknown_Credit_slot_writes": 0
+  },
+  "private_references": [
+    {
+      "path": "/tmp/gp829-fixed.HQFvM5yP/readiness-audit-result.json",
+      "sha256": "dfd36877c3746a3612fb897899cec4ee101c987d549b1ff26bbc23a5669fdbd6",
+      "bytes": 7735,
+      "nested_references": 36
+    },
+    {
+      "path": "/tmp/gp829-full.eTUP7WpO/invalid-harness-audit-result.json",
+      "sha256": "47946574b6acfe04c138f5adeeb85d2fa5ce1fcafde9005ec26c2afa4f8bb410",
+      "bytes": 20871,
+      "nested_references": 127
+    },
+    {
+      "path": "/tmp/gp829-full.eTUP7WpO/preflight-audit-result.json",
+      "sha256": "9e1711cc01bafa0d5972f3a6e0b568ce517cea91bdcd93793bf5940661f8715c",
+      "bytes": 7351,
+      "nested_references": 40
+    },
+    {
+      "path": "/tmp/gp829-full.eTUP7WpO/dryrun-audit-result.json",
+      "sha256": "5c26a9c2ddaa640488eadf808b13b43708df4d088b8a279e360585b39b8d312b",
+      "bytes": 10923,
+      "nested_references": 65
+    }
+  ],
+  "readiness_auditor_sha256": "e3730b2c8354cc5b0048314ebcd8ac8ea78a501198544c7eb411f27655192ab8",
+  "next": "commit documentation, freeze the same candidate/source and run corrected whole901/27374 with original process cache-input evidence; then same-install actual product source/S1/current/archive/headACK, qualified independent physical/preclose/allocation/end/fence/fullFDVMA, same-user nonzero GPU/LWS settlement and supported multinode, P2, P3/RC/recovery/final regression",
+  "first_release_complete": false,
+  "RC_promoted": false
+}

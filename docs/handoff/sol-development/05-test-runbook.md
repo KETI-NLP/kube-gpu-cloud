@@ -1,6 +1,20 @@
 # 05 — 개발·시험·빌드·증거 기록 실행 안내
 
-## v0.829 현재 — 공식 후보829의 red10→관련588·원래 전수 중단 보존
+## v0.829 현재 — offline Go 입력 복구·관련35·실제 사전 검증
+
+[원인·실제 결과·다음 시험](../../design/candidate-offline-preflight-v0829.md) · [종료 감사](../../evidence/candidate-offline-preflight-v0829-2026-10-21.json).
+
+고정 source2093 `e4d3a5ed`에서 원래 metadata 파일27과 native source/root guard7·새 /tmp PostgreSQL bootstrap1의 **35건 수집·실행·통과/오류·실패·skip0·105 phase·2driver exit0**을 literal collection/JUnit·실제 종료·자기 PG 정리와 대조했다. 제품/TEST/SQL/lock 수정0이다. 이는 원래 Go module/build cache 입력 두 개를 복구한 관련 회귀이며 이전588·call330·오류 재현과 합산하지 않는다. kernel/OCI 양성 fixture는 실제 GPU authority가 아니다.
+
+원래27374 전수는 private harness가 `GPU_PLATFORM_NATIVE_GO_MODCACHE`/`GPU_PLATFORM_NATIVE_GO_BUILD_CACHE`를 빠뜨려 metadata oracle offline build가 실패했다. call330통과/setup 오류27/1049 phase, 독립1건 setup 오류·기본cache build exit1/원래 잠금 cache build exit0을 보존했다. 구체적인 필수 입력 누락 확인 뒤 자기8driver만 pidfd SIGINT 한 번씩 요청했으며 timeout/관측 만료 때문이 아니다. pytest8개 exit2/그 중3driver interrupt tmp_path/StashKey shutdown 오류·exit1도 남긴다. 모든 원래 driver/해당 private root 자식 종료·새 PG pidfile 잔여0이며 중단/미착수는 통과0이다.
+
+전수 전에는 현재 고정 Go/잠금 module·build cache 입력을 명시하고, 실제 native oracle·root guard·새 PG preflight를 확인한다. 이번 원래 cache는 `/tmp/gp313.SOURCE/go-mod`와 `/tmp/gp652.ZWnY7bx4/go-build`다. 다른 환경에서 이 경로를 임의 생성해 빈 cache를 적격화하지 않는다. 원래 각 pytest의 실제 environ에서 두 입력 전달을 확인하고 진행 기록에 setup/call/teardown 전체 outcome을 남긴다. 성공 조건·production guard·offline 정책은 완화하지 않는다.
+
+실제 server dry-run5는 Secret1/Deployment4 설정/UID 보존을, 같은 Spark host 읽기1은 기존22개 manifest/parent·새 경로 부재를 확인했다. persistent 쓰기·전달/설치/hook/GPU·Unknown/Credit/slot/DB35 변경0이다. private wrapper의 FD 전달 오류와 `auth can-i` 분류 오류도 보존하며 Kubernetes 권한 거절로 쓰지 않는다. 감사36/오류127/사전40·65 및 이전 산출물169/계약70·SQL62/lock/원본11/동결45를 대조했다.
+
+다음은 기록 커밋 뒤 같은 후보829/제품 소스901/27374의 보정 전수 고정 실행·실제 종료 감사다. 아직 새 전수 최종 통과/실제 source-S1·physical/fence/LWS 정산 수용은 아니다. 이어 동일 설치 P1→P2→고정P3/RC·복구·최종 안정 source 전수이며 문서 보정만으로 후보 label이나 산출물 bytes를 바꾸지 않는다.
+
+## v0.829 공급 계약 보정 이력 — red10→관련588·원래 전수 중단 보존
 
 [계약·원인·다음 시험](../../design/candidate-rollout-contract-v0829.md) · [종료 감사](../../evidence/candidate-rollout-contract-v0829-2026-10-21.json).
 

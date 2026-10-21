@@ -1,6 +1,16 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
-## v0.829 현재 — 실제 공급 계약을 먼저 닫아 전수 반복 방지
+## v0.829 현재 — 실제 사전 검증·offline 필수 입력 복구
+
+[실제 결과·환경 원인·다음 시험](candidate-offline-preflight-v0829.md) · [검증](../evidence/candidate-offline-preflight-v0829-2026-10-21.json).
+
+같은 승인 범위에서 공식 server dry-run5·Spark host 읽기1을 수행해 Secret1/Deployment4 설정·UID와 기존22개 manifest/새 경로 부재를 확인했다. 실제 적용/설치/GPU/업무/DB35 변경0이다. 권한을 다시 요청하거나 wrapper 준비 실패를 cluster 권한 거절로 표시하지 않는다.
+
+27374 전수의 call330통과·setup 오류27은 private harness의 원래 offline Go cache 입력 누락이었다. 구체적인 빌드 대조 뒤 자기8driver 정상 중단 요청·실제 종료와 interrupt shutdown 오류3도 보존했다. 입력만 복구한 관련35건/105 phase·2driver exit0을 수용했으며 생산/TEST guard와 source2093·payload867은 같다. 전수 시작 전 실제 native oracle·root guard·새 PG를 확인하고 원래8pytest의 실제 cache 입력 전달 및 setup/call/teardown 전체 outcome을 기록한다. 시간/조용함만으로 재시작하지 않는다.
+
+같은 후보829/제품 소스의 보정 전수 종료 감사→동일 설치 실제 P1→동일P2→고정P3/RC·복구/최종 안정 source 전수 순서를 유지한다. 관련35/이전588·중단330·독립 재현을 새 전수 통과로 합산하지 않는다. 문서 갱신만으로 새 후보 label/재빌드를 만들지 않는다. **첫 배포판 미완료**다.
+
+## v0.829 공급 계약 보정 이력 — 실제 공급 계약을 먼저 닫기
 
 [계약 누락·최소 보정·실제 결과](candidate-rollout-contract-v0829.md) · [검증](../evidence/candidate-rollout-contract-v0829-2026-10-21.json).
 
