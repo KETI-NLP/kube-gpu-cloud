@@ -1,6 +1,14 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
-## v0.829 후속 현재 — 시험의 불필요한 watchdog0 조건 제거·제출/종료 실제 사례 수용
+## v0.829 후속 현재 — 진단 추가 대신 제품 host census 경쟁 보정
+
+[변경·비용·한계](host-census-membership.md) · [검증](../evidence/host-census-membership-2026-10-22.json).
+
+late process/thread 누락4실패를 두 제품 경로에서 재현해 원래 membership/birth/cgroup 전후 cut을 공유했다. 소멸을 exit로 채우지 않고 FD/VMA·인프라 현재성까지 대조한다. metadata 비용/churn 거절을 명시하며 자동 재시도나 새 권위0이다. 두 cut은 원자 history·짧은 fork/ABA·queued 위임/물리 반환 증거가 아니다.
+
+생산3/TEST3(신규파일1)·최종 관련341/신규32·1023 phase·실패/오류/skip0·exit0·정적4다. 좁은 proc의 real child/pidfd 포함1·full-host/GPU 수용0이다. 초기4실패·251/5/57·중간338·첫 감사 오류는 보존·합산0, 감사57/다른2093 source/보호 자료/옛 actual211+failed201 유지·전체0·image829 변경0이다. 다음은 원래 host/driver/end/fence 적격화→실제 source-S1/중앙 정산/다중노드→동일P2→고정P3/RC다. 완료 ALL/OS/진단 반복·Unknown 우회0·첫 배포판 미완료다.
+
+## v0.829 후속 이력 — 시험의 불필요한 watchdog0 조건 제거·제출/종료 실제 사례 수용
 
 [최소 구현·실패 보존·다음 경로](queued-kernel-exit-qualification.md) · [검증](../evidence/queued-kernel-exit-qualification-2026-10-22.json).
 

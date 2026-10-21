@@ -17,7 +17,7 @@ from gpu_platform_agent.cgroup_device_boundary import DeviceBoundaryPolicy
 from gpu_platform_agent.cgroup_device_infrastructure import InfrastructureDeviceBoundaryPolicy
 from gpu_platform_agent.cgroup_device_link import OriginalCgroupDeviceLink
 from gpu_platform_agent.cgroup_devices import BpfDeviceKernel, DevicePolicy, ProgramPin
-from gpu_platform_agent.oci_deadline import bounded_read
+from gpu_platform_agent.oci_deadline import bounded_read, start_ticks
 from gpu_platform_agent.runtime_creator_lease import (
     OriginalGPUCreationLease,
     OriginalGPUPlanCreationLease,
@@ -25,7 +25,11 @@ from gpu_platform_agent.runtime_creator_lease import (
 from gpu_platform_agent.runtime_cri_peer import KernelProcessHandle
 from gpu_platform_agent.runtime_gpu_fd_policy import inspect as inspect_fd_policy
 from gpu_platform_agent.runtime_gpu_infrastructure import original_infrastructure
-from gpu_platform_agent.runtime_gpu_mappings import device_descriptors, device_mappings
+from gpu_platform_agent.runtime_gpu_mappings import (
+    device_descriptors,
+    device_mappings,
+    host_task_inventory,
+)
 from gpu_platform_agent.runtime_gpu_slice import managed_parent
 from gpu_platform_agent.runtime_sandbox_kernel import CgroupHandle
 from gpu_platform_agent.scoped_runc import file_bytes, opened
@@ -187,63 +191,53 @@ class OriginalGPUKernelCustody:
         # Full ORIGINAL host PID namespace is mandatory above. No PID/cgroup
         # reconstruction is returned as an allocation or historical release.
         infrastructure = original_infrastructure(self.lease.owner, self.policy)
-        entries = os.listdir("/proc")
-        pids = [int(v) for v in entries if v.isdecimal()]
-        check(len(pids) <= 65536)
+        inventory = host_task_inventory()
         trusted = {self.lease.owner.creator_identity.pid, self.lease.owner.daemon_identity.pid}
         examined, tasks, mappings = 0, 0, 0
-        for pid in pids:
+        for (pid, tid), identity in inventory.items():
+            tasks += 1
+            check(tasks <= 65536)
             try:
-                tids = [int(v) for v in os.listdir(f"/proc/{pid}/task") if v.isdecimal()]
+                base = f"/proc/{pid}/task/{tid}"
+                before = bounded_read(base + "/stat")
+                raw_group = bounded_read(base + "/cgroup")
+                check((start_ticks(before, tid), raw_group) == identity)
+                check(
+                    raw_group.startswith(b"0::/")
+                    and raw_group.count(b"\n") == 1
+                    and raw_group.endswith(b"\n")
+                )
+                group = raw_group[3:-1].decode("ascii")
+                held, count = device_descriptors(pid, tid, protected, remaining=1048576 - examined)
+                examined += count
+                for _name, _device, _inode, major, minor in held:
+                    check(
+                        pid in trusted
+                        or owned_group is not None
+                        and (group == owned_group or group.startswith(owned_group + "/"))
+                        or infrastructure is not None
+                        and infrastructure.permits_FD(pid, tid, group, major, minor)
+                    )
+                mapped, count = device_mappings(pid, tid, protected, remaining=1048576 - mappings)
+                mappings += count
+                for _name, _device, _inode, major, minor in mapped:
+                    check(
+                        pid in trusted
+                        or owned_group is not None
+                        and (group == owned_group or group.startswith(owned_group + "/"))
+                        or infrastructure is not None
+                        and infrastructure.permits_FD(pid, tid, group, major, minor)
+                    )
+                after = bounded_read(base + "/stat")
+                check(
+                    before.rpartition(b") ")[2].split()[19]
+                    == after.rpartition(b") ")[2].split()[19]
+                )
+                check(bounded_read(base + "/cgroup") == raw_group)
             except FileNotFoundError:
-                continue
-            for tid in tids:
-                tasks += 1
-                check(tasks <= 65536)
-                try:
-                    base = f"/proc/{pid}/task/{tid}"
-                    before = bounded_read(base + "/stat")
-                    raw_group = bounded_read(base + "/cgroup")
-                    check(
-                        raw_group.startswith(b"0::/")
-                        and raw_group.count(b"\n") == 1
-                        and raw_group.endswith(b"\n")
-                    )
-                    group = raw_group[3:-1].decode("ascii")
-                    held, count = device_descriptors(
-                        pid, tid, protected, remaining=1048576 - examined
-                    )
-                    examined += count
-                    for _name, _device, _inode, major, minor in held:
-                        check(
-                            pid in trusted
-                            or owned_group is not None
-                            and (group == owned_group or group.startswith(owned_group + "/"))
-                            or infrastructure is not None
-                            and infrastructure.permits_FD(pid, tid, group, major, minor)
-                        )
-                    mapped, count = device_mappings(
-                        pid, tid, protected, remaining=1048576 - mappings
-                    )
-                    mappings += count
-                    for _name, _device, _inode, major, minor in mapped:
-                        check(
-                            pid in trusted
-                            or owned_group is not None
-                            and (group == owned_group or group.startswith(owned_group + "/"))
-                            or infrastructure is not None
-                            and infrastructure.permits_FD(pid, tid, group, major, minor)
-                        )
-                    after = bounded_read(base + "/stat")
-                    check(
-                        before.rpartition(b") ")[2].split()[19]
-                        == after.rpartition(b") ")[2].split()[19]
-                    )
-                    check(bounded_read(base + "/cgroup") == raw_group)
-                except FileNotFoundError:
-                    # Exit is NOT return; root gate denies new foreign opens.
-                    continue
+                check(False)  # Incomplete sweep, not an observed exit.
         original_infrastructure(self.lease.owner, self.policy)
+        check(host_task_inventory() == inventory)
 
     def inspect(self, node, *, before_grant=False):
         try:

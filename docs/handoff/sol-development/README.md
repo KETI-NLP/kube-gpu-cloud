@@ -1,6 +1,14 @@
 # GPT-5.6-Sol High 개발 인계서
 
-## v0.829 후속 현재 — CPU gate 없는 제출/exit86·시험의 불필요한 가정 제거
+## v0.829 후속 현재 — 제품 host FD/VMA census의 늦은 task 누락 보정
+
+[최신 계약·다음 작업](../../design/host-census-membership.md) · [검증](../../evidence/host-census-membership-2026-10-22.json).
+
+최초 PID/TID 뒤 생긴 process/thread 누락4실패를 재현하고 원래 membership/birth/cgroup cut의 전·중·후 대조와 소멸 거절을 두 제품 경로에 반영했다. 결과/journal/회계·원래 kernel/현재 권한은 유지한다. metadata 비용·churn 거절을 명시하며 두 cut을 원자 history나 full 물리 증거로 쓰지 않는다. **관련6파일341 수집·실행·통과/신규32·1023 phase·실패/오류/skip0·exit0·정적4**다. real child/pidfd 포함1은 제한 proc fixture이며 GPU/pilot 수용0이다. 감사57·초기4실패/251·5·57/중간338/감사 오류·다른2093 source/보호 자료/옛 actual211+failed201 보존·전체0·image829/DB35/Unknown 변경0이다.
+
+다음은 원래 host census 실제 대조와 Root/descriptor·위임/지연·독립 end/fence/backend 적격화→실제 source-S1/Raw/archive/headACK·유실/재전송/재시작→같은 사용자 GPU/LWS 비영 중앙 정산/지원 다중노드→동일P2/P3/RC·최종 안정 source 전수다. 완료 kernel/capture·ALL/OS/공급 반복·동일 승인 재요청·Unknown 우회0·첫 배포판 미완료다.
+
+## v0.829 후속 이력 — CPU gate 없는 제출/exit86·시험의 불필요한 가정 제거
 
 [최신 계약·다음 작업](../../design/queued-kernel-exit-qualification.md) · [검증](../../evidence/queued-kernel-exit-qualification-2026-10-22.json).
 

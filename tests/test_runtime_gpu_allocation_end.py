@@ -92,6 +92,7 @@ def proc(monkeypatch):
     monkeypatch.setattr(end.os, "listdir", ls)
     monkeypatch.setattr(end.os, "stat", info)
     monkeypatch.setattr(end, "bounded_read", read)
+    monkeypatch.setattr(runtime_gpu_mappings, "bounded_read", read)
 
     @contextmanager
     def descriptors(path):
@@ -108,8 +109,8 @@ def test_only_original_anchor_without_device_FDs_can_remain(proc):
     assert "physical_release_verified" not in value
 
 
-def test_proc_sweep_is_not_atomic_member_absence_after_fork_exit(proc, monkeypatch):
-    """TEST: a late child is not in the initial /proc enumeration."""
+def test_proc_sweep_rejects_incomplete_member_inventory_after_fork_exit(proc, monkeypatch):
+    """TEST: no disappearance may complete coverage of the late child."""
     tasks, _ = proc
     tasks[(200, 200)]["group"] = "/managed/member"
     original = end.os.listdir
@@ -125,9 +126,9 @@ def test_proc_sweep_is_not_atomic_member_absence_after_fork_exit(proc, monkeypat
         return original(path)
 
     monkeypatch.setattr(end.os, "listdir", fork_exit)
-    value = end.census({195}, "/managed/member", 100)
-    assert value["tasks_examined"] == 1 and (300, 300) in tasks
-    assert "physical_release_verified" not in value
+    with pytest.raises(ValueError):
+        end.census({195}, "/managed/member", 100)
+    assert (300, 300) in tasks
 
 
 @pytest.mark.parametrize(
@@ -161,7 +162,7 @@ def test_missing_anchor_moving_task_or_PID_reuse_not_absence(proc, fault):
 def test_unreadable_proc_is_not_empty(proc, error):
     _, controls = proc
     controls["error"] = error
-    with pytest.raises(type(error)):
+    with pytest.raises(runtime_gpu_mappings.GPUDeviceMappingsError):
         end.census({195}, "/managed/member", 100)
 
 

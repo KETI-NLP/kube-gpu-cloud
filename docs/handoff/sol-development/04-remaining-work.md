@@ -1,6 +1,14 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
-## v0.829 후속 현재 — 제출 작업/exit86 실제 검증·적격 backend/원래 source-S1 잔여
+## v0.829 후속 현재 — 제품 host census 경쟁 보정·실제 backend/source-S1 잔여
+
+[구현·한계·비용](../../design/host-census-membership.md) · [검증](../../evidence/host-census-membership-2026-10-22.json).
+
+late process/thread 누락4실패를 재현하고 원래 membership/birth/cgroup cut의 전·중·후 대조를 생산3/TEST3에 반영했다. 소멸을 exit로 skip하지 않고 결과/journal/권한·kernel guard·중앙 회계는 유지한다. 최종341/신규32·1023 phase/exit0·정적4·감사57, 제한 proc의 real child/pidfd 포함1·full-host/GPU/pilot0이다. 초기 실패/중간 통과/감사 오류는 보존·합산0, 다른2093 source/보호 자료/옛 actual211+failed201·image829/DB35/Unknown 보존·전체0이다.
+
+**다음 개발·시험 P1-O3/R2-A:** 원래 host census 실제 대조와 Root/descriptor·위임/지연 수명·독립 end/fence를 결속해 적격 backend를 연결한다. 두 cut을 원자 history/모든 transient fork·ABA·queued 위임 부재로 해석하지 않는다. 적격 원래 실행의 공식 Begin/Ready/Create cut/Start current/retain/relay→실제 source-S1/내구 Raw/archive/headACK·유실/재전송/재시작→같은 사용자 GPU/LWS 비영 정산·지원 실제 다중노드/진척·ETA/중지/drain→동일P2→고정P3/RC·RPO/RTO·최종 안정 source 전수다. 완료 kernel/capture·ALL/OS/공급 반복·같은 승인 재요청·Unknown의 새 source/project/tenant/SQL/timeout 우회0·**첫 배포판 미완료**다.
+
+## v0.829 후속 이력 — 제출 작업/exit86 실제 검증·적격 backend/원래 source-S1 잔여
 
 [구현·실패·경계](../../design/queued-kernel-exit-qualification.md) · [검증](../../evidence/queued-kernel-exit-qualification-2026-10-22.json).
 

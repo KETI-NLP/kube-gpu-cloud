@@ -1,0 +1,59 @@
+{
+  "version": "0.829-followup",
+  "date": "2026-10-22",
+  "base_commit": "4339e33",
+  "schema": 62,
+  "ticket": "P1-O3/R2-A original host FD-VMA census membership drift",
+  "evidence_level": "LOCAL synthetic proc and original controller regression; real child/pidfd in a narrow proc fixture. NOT actual full-host/GPU/pilot/source-S1 or settlement acceptance",
+  "implementation": {
+    "production_files_changed": 3, "existing_TEST_files_changed": 2, "new_TEST_files": 1,
+    "entrypoints": ["OriginalGPUKernelCustody._foreign_fds", "runtime_gpu_allocation_end.census"],
+    "shared_original_host_task_inventory": true,
+    "checks_membership_birth_cgroup_before_during_after_FD_VMA_and_infrastructure": true,
+    "missing_metadata_skipped_as_exit": false,
+    "internal_retry_or_device_effect_or_new_authority": false,
+    "existing_end_wire_journal_accounting_and_kernel_guards_preserved": true,
+    "atomic_history_transient_fork_ABA_queued_reference_or_physical_proof": false
+  },
+  "source": {
+    "files": 2099, "other_existing_files_unchanged": 2093,
+    "manifest_sha256": "5f1bafdc7d8f3790857f0e1705dc303d2bb37112405dccd025a1dfdd0700838c",
+    "SQL001_062_uv_lock_original11_frozen45_preserved": true,
+    "prior_actual211_and_failed201_leaf_hashes_unchanged": true,
+    "deployed_image829_changed": false
+  },
+  "final_related": {
+    "files": 6, "collected": 341, "executed": 341, "passed": 341,
+    "new_cases": 32, "existing_cases": 309,
+    "failed": 0, "errors": 0, "skipped": 0, "warnings": 2,
+    "phase_reports": 1023, "pytest_exit": 0, "driver_exit": 0,
+    "literal_ID_phase_JUnit_source_and_terminal_matched": true,
+    "static_four_exit0": true, "mypy_production_files": 3,
+    "real_child_metadata_pidfd_case_included_not_added": 1
+  },
+  "preparatory_history_not_added": {
+    "before_fix_regression": {"collected": 4, "failed": 4, "exit": 1},
+    "first_candidate": {"collected": 313, "passed": 251, "failed": 5, "setup_errors": 57, "exit": 1},
+    "first_candidate_reasons": ["three old expectations for sanitized error types", "sandbox original PID visibility: two failures and 57 setup errors"],
+    "second_candidate": {"passed": 338, "exit": 0},
+    "initial_mypy_missing_annotation_fixed": true,
+    "first_audit_copy_timing_assertion_exit1_preserved": true,
+    "baseline_TEST_SHA_verified_by_reversing_only_fixture_import_cosmetic_line": true
+  },
+  "audit": {
+    "file": "/tmp/gp833-census.G4Y2U8pE/audit-result.json",
+    "sha256": "5af3303347d948ecbd1a64fe46f08e8a9c787fcfff4958c0e5c34441c6a424e2",
+    "references": 57, "exit": 0
+  },
+  "whole_project_collection_and_execution_this_increment": 0,
+  "actual_full_host_GPU_cluster_source_S1_or_central_settlement_accepted": false,
+  "new_cluster_host_hook_privilege_driver_or_product_rollout": 0,
+  "production_DB35_Unknown_Credit_slot_or_manual_SQL_writes": 0,
+  "remaining": [
+    "Fresh actual original host census and qualified Root/descriptor/delegated/deferred lifetime with independent end/fence/full FD-VMA; not atomic history from two cuts",
+    "Existing official original execution source-S1/current/durable Raw/archive/headACK/loss/replay/restart",
+    "Same-user nonzero central GPU/LWS settlement and supported real multinode/progress/ETA/stop/drain",
+    "Same-install P2 official user/recovery and fixed P3/RC/RPO-RTO/final stable-source full regression"
+  ],
+  "first_release_complete": false
+}

@@ -1,6 +1,14 @@
 # 03 — 코드·시험 수정 위치 지도
 
-## v0.829 후속 현재 — 고정 finite queued kernel과 종료 실패 사례
+## v0.829 후속 현재 — 원래 host task cut의 제품 공유
+
+[계약·비용·한계](../../design/host-census-membership.md) · [증거](../../evidence/host-census-membership-2026-10-22.json).
+
+- `runtime_gpu_mappings.py`: 고정 `/proc`의 bounded `host_task_inventory`. 원래 PID/TID·birth/cgroup·구성 대조, 비공개 오류이며 device 효과/자동 재시도/authority0이다.
+- `runtime_gpu_kernel_custody.py`, `runtime_gpu_allocation_end.py`: 같은 inventory를 허용 전/종료 FD/VMA 검사 전·중·인프라 현재성 검사 후 대조한다. mid-read 소멸을 exit로 skip하지 않는다. 기존 결과/journal·current/kernel guard는 유지한다.
+- 신규 `test_runtime_gpu_census_membership.py`32개·기존 fixture2개 보정. 관련6파일341/1023 phase/exit0·정적4, 실제 child/pidfd1은 제한 proc fixture이며 full host/GPU가 아니다. source2099/다른2093·보호 해시 보존·전체0·설치 image829 미반영이다. 적격 Root/descriptor·독립 end/fence·실제 source-S1/정산은 남는다.
+
+## v0.829 후속 이력 — 고정 finite queued kernel과 종료 실패 사례
 
 [계약·실제 범위](../../design/queued-kernel-exit-qualification.md) · [증거](../../evidence/queued-kernel-exit-qualification-2026-10-22.json).
 

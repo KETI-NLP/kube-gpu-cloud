@@ -1,4 +1,14 @@
-# v0.829 후속 현재 — 불필요한 시험 조건 제거·CPU gate 없는 제출/exit86 실제 검증
+# v0.829 후속 현재 — 제품 FD/VMA census의 late task 경쟁 보정
+
+[제품 변경·비용·남은 범위](host-census-membership.md) · [검증](../evidence/host-census-membership-2026-10-22.json).
+
+허용 전/종료 census가 최초 PID/TID 뒤의 process/thread를 놓치던4개 사례를 재현하고 생산3/기존TEST2/신규TEST1로 보정했다. 원래 host task의 membership/birth/cgroup cut을 FD/VMA 읽기 전·중·infrastructure 검사 후 대조하며 소멸/읽기 실패를 exit로 건너뛰지 않는다. 내부 자동 재시도·장치 효과·새 권위/회계0이다. 추가 metadata 비용/churn 거절을 명시하며 두 cut도 원자 이력/모든 일시 fork·ABA·queued 위임 부재는 아니다.
+
+**최종 관련6파일341 수집·실행·통과(신규32)/1023 phase·실패/오류/skip0·원래 pytest/driver exit0·정적4**다. 실제 로컬 child/pidfd1은 제한 proc fixture이며 full-host/GPU/pilot 수용이 아니다. 수정 전4실패·첫 후보251통과/5실패/57오류·중간338·감사 복사 시점 단언1실패는 별도 보존한다. 감사57/다른2093 source·SQL62/lock/원본11/동결45·옛 actual211/failed201 보존·전체0·image829/DB35/Unknown 변경0이다.
+
+**다음 P1-O3/R2-A 개발·시험:** 원래 host census 실제 대조와 Root/descriptor·위임/지연 수명·독립 end/fence의 backend 적격화→기존 공식 실제 source-S1/current/Raw/archive/headACK·유실/재전송/재시작→같은 사용자 GPU/LWS 비영 정산/지원 다중노드→동일P2 사용자/복구→고정P3/RC·RPO/RTO·최종 안정 source 전수다. 이번 census를 full 물리 반환으로 승격하거나 완료 kernel/capture·ALL/OS/공급을 반복하지 않는다. 같은 승인 재요청·새 source/project/tenant/SQL/timeout의 Unknown 우회0·**첫 배포판 미완료**다.
+
+# v0.829 후속 이력 — 불필요한 시험 조건 제거·CPU gate 없는 제출/exit86 실제 검증
 
 [구현·실패 보존·다음 작업](queued-kernel-exit-qualification.md) · [검증](../evidence/queued-kernel-exit-qualification-2026-10-22.json).
 

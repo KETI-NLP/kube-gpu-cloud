@@ -34,6 +34,50 @@ def _file_identity(info):
     return info.st_dev, info.st_ino, info.st_mode, info.st_rdev
 
 
+def host_task_inventory():
+    """Bounded original-host membership/birth/cgroup cut for a metadata sweep.
+
+    Compare another complete cut AFTER FD/VMA and infrastructure checks. A
+    disappearing task is incomplete coverage, not a proven exit. These cuts
+    detect membership drift, not every transient fork/ABA or queued reference;
+    original kernel gates, custody and independent driver proof remain required.
+    No retry, task adoption, device access or physical-return claim occurs here.
+    """
+    try:
+
+        def identifiers(path):
+            values = [name for name in os.listdir(path) if name.isdecimal()]
+            check(len(values) <= 65536 and len(values) == len(set(values)))
+            check(all(re.fullmatch(r"[1-9][0-9]{0,9}", name) for name in values))
+            result = sorted(map(int, values))
+            check(all(pid < 2**31 for pid in result))
+            return result
+
+        pids = identifiers("/proc")
+        result: dict[tuple[int, int], tuple[int, bytes]] = {}
+        membership = {}
+        for pid in pids:
+            tids = identifiers(f"/proc/{pid}/task")
+            check(tids and len(result) + len(tids) <= 65536)
+            membership[pid] = tids
+            for tid in tids:
+                base = f"/proc/{pid}/task/{tid}"
+                birth = start_ticks(bounded_read(base + "/stat"), tid)
+                group = bounded_read(base + "/cgroup")
+                check(
+                    group.startswith(b"0::/") and group.count(b"\n") == 1 and group.endswith(b"\n")
+                )
+                check(start_ticks(bounded_read(base + "/stat"), tid) == birth)
+                check(bounded_read(base + "/cgroup") == group)
+                result[pid, tid] = birth, group
+        for pid, tids in membership.items():
+            check(identifiers(f"/proc/{pid}/task") == tids)
+        check(identifiers("/proc") == pids)
+        return result
+    except Exception:
+        raise GPUDeviceMappingsError() from None
+
+
 def device_descriptors(pid, tid, protected, *, remaining):
     """Two bounded metadata reads of ONE task's FD table, not file lifetimes.
 

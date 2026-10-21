@@ -124,6 +124,7 @@ def census(monkeypatch):
     monkeypatch.setattr(custody_mod.os, "listdir", ls)
     monkeypatch.setattr(custody_mod.os, "stat", info)
     monkeypatch.setattr(custody_mod, "bounded_read", raw)
+    monkeypatch.setattr(runtime_gpu_mappings, "bounded_read", raw)
 
     @contextmanager
     def descriptors(path):
@@ -167,7 +168,7 @@ def test_sibling_prefix_is_not_member(census):
 def test_gpu_pid_reuse_not_a_current_positive(census):
     custody, data = census
     data.update(pid=700001, birth=True)
-    with pytest.raises(custody_mod.GPUKernelCustodyError):
+    with pytest.raises(runtime_gpu_mappings.GPUDeviceMappingsError):
         custody._foreign_fds({195}, None)
 
 

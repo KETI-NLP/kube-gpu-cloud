@@ -1,6 +1,16 @@
 # 05 — 개발·시험·빌드·증거 기록 실행 안내
 
-## v0.829 후속 현재 — LOCAL96·실제 queued 정상/exit86·실패 기록 분리
+## v0.829 후속 현재 — host census membership 재현·최종 제품 회귀
+
+[계약·한계](../../design/host-census-membership.md) · [검증](../../evidence/host-census-membership-2026-10-22.json).
+
+최종 source2099의 관련6파일341 수집·실행·통과/신규32·1023 phase·실패/오류/skip0·경고2·원래 pytest/driver exit0·정적4다. 신뢰 Python·고정 offline cache/umask022·별도 /tmp root에서 `test_runtime_gpu_census_membership.py`, `test_runtime_gpu_allocation_end.py`, `test_runtime_gpu_kernel_custody.py`, `test_runtime_gpu_mappings.py`, `test_runtime_gpu_infrastructure.py`, `test_runtime_gpu_allocation.py`를 실행했다. 새 PG pidfile0·DB35 접근0이며 whole project 수집/실행은0이다.
+
+초기4실패는 수정 전 late process/thread 두 경로 재현이다. 첫 후보313수집/251통과/5실패/57setup오류의3실패는 비공개 오류 타입 기대,2실패/57오류는 sandbox PID 가시성이다. 중간338은 최종에 더하지 않는다. 첫 감사의 baseline 복사 시점 단언 오류도 남겼고 import 표기 한 줄의 역변환 bytes가 원래 SHA와 같음을 대조했다. 최종은 원래 PID 신원 검사가 가능한 로컬 실행이며 검사 완화는 없다. 제한 proc fixture의 실제 child/pidfd1은 신규32 중1이지 full-host/GPU/클러스터 수용이 아니다.
+
+감사57/`5af3303347d948ecbd1a64fe46f08e8a9c787fcfff4958c0e5c34441c6a424e2`, 다른2093 source·SQL62/lock/원본11/동결45·옛 actual211/failed201 해시를 대조했다. 다음은 원래 host/driver/end/fence 적격화와 실제 source-S1/Raw/archive/headACK·같은 사용자 중앙 정산/다중노드다. 완료한 kernel/capture·ALL/OS/공급 반복이나 Unknown 우회0·설치 image829 변경0이다.
+
+## v0.829 후속 이력 — LOCAL96·실제 queued 정상/exit86·실패 기록 분리
 
 [절차·영향·다음 시험](../../design/queued-kernel-exit-qualification.md) · [감사](../../evidence/queued-kernel-exit-qualification-2026-10-22.json).
 
