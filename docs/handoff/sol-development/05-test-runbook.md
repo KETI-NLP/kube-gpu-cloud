@@ -1,6 +1,16 @@
 # 05 — 개발·시험·빌드·증거 기록 실행 안내
 
-## v0.829 후속 현재 — 실제 반입/CAS/설치 역할·API 보존 검증
+## v0.829 후속 현재 — 실제 rollback/replay·worker 교체·상태 지문 비교
+
+[실제 절차·해석 경계](../../design/pilot-authority-default.md#후속-실제-rollback과-worker-pod-교체-보존) · [검증](../../evidence/pilot-rollback-restart-2026-10-22.json).
+
+이번은 실제 동일 설치 검증이다. 기존 image2/ref-content 확인→공식 rollback/재적용 server-dry-run10/CAS10/각 Ready4→동일 재적용 요청 replay/replace 금지·쓰기0→idle control-worker3 원래 UID/RV 조건부 교체/새 UID Ready를 확인했다. API Pod·Deployment/ReplicaSet·비release/OIDC는 보존했다. 관측32.345845/33.179404/31.646224초를 RTO/SLA나 in-flight crash/physical fence 수용으로 부르지 않는다.
+
+기존 설치 `restore_database_audit._audit`의 REPEATABLE READ READ ONLY/UTC·statement/lock timeout·schema 검증/원장·Credit 재계산을 진단에 재사용했다. 실제 endpoint를 고정하고 raw row/DSN 대신143table+6sequence 지문만 저장했으며4개 snapshot이 동일했다. 이 모듈의 복구용 메타데이터를 live quarantine/activation 권위로 사용하지 않는다. closed interval/ledger0·Unknown hold1인 현재 DB의 보존 시험이지 비영 정산 시험이 아니다. rollback/reapply/restart의 역할 검사4×3=12, 같은 사용자/운영자 GET16×4=64는 pytest가 아니다.
+
+생성·관찰의 full release pin과 원래 UID 정리의 current 주체/namespace/boot·Secret UID/비release pin을 private 어댑터에서 분리했고 LOCAL 조건6개를 실행했다. 외부 IO0/제품 pytest0인6개와 실제 클러스터 검증을 합산하지 않는다. 제품 pytest 수집/실행/통과0·전체0·직전350 재실행0이다. 임시 원래 Job/Pod8 UID를 정리·별도 GET 부재/Ready4 확인, source2107 중 README1문서 외2106/제품867/SQL62/lock/원본11/동결45/직전435 봉인 보존·실제1317자료 감사다. 다음은 민감 backup·새 /tmp 격리 restore이며 GPU/S1/비영 정산·동시/in-flight 장애/최종 안정 전수는 남는다.
+
+## v0.829 후속 이력 — 실제 반입/CAS/설치 역할·API 보존 검증
 
 [실제 실행 범위](../../design/pilot-authority-default.md#후속-실제-반입과-공식-cas-배포-수용) · [검증](../../evidence/pilot-authority-rollout-2026-10-22.json).
 

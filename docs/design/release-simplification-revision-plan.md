@@ -1,6 +1,14 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
-## v0.829 후속 현재 — 과거 Unknown과 독립적인 실제 공급/CAS 배포 완료
+## v0.829 후속 현재 — 같은 설치 rollback·재적용/idle worker 보존 완료
+
+[실제 범위·운영 절차](pilot-authority-default.md#후속-실제-rollback과-worker-pod-교체-보존) · [검증](../evidence/pilot-rollback-restart-2026-10-22.json).
+
+이미 cache에 있는 두 image로 공식 rollback→재적용 CAS10/각 Ready4·같은 요청 replay 쓰기0을 검증했다. idle control-worker3개 교체·실제 역할12/API64·143table/6sequence를 포함한 READ ONLY DB snapshot4개의 전체 hash/원장/Credit·Unknown 보존과 임시 UID8개 정리를 확인했다. 재빌드/반입0·새 authority/회계0이다. private 어댑터의 생성/관찰 release pin을 원래 UID 정리에 무조건 적용하지 않게 분리했고 LOCAL 조건6개로 현재 권한/boot·UID/비release 보호를 확인했다. 제품 pytest/전체0·이전350 합산0이며 in-flight crash/GPU fence/RTO-SLA 수용은 아니다.
+
+다음 독립 P3는 같은 managed DB의 민감 backup/private 목적지 대조→새 /tmp PG 격리 restore·원장/Credit/Unknown/외부 source·격리/RPO-RTO다. live DB중단·migrate·복구 activation을 앞세우지 않는다. P1 원래 적격 복구/구체 공유 물리 위험 분리·실제 source-S1/GPU/비영 정산/지원 다중노드와 동일P2 공식 사용자/복구·고정P3 동시/in-flight 장애/최종 전수는 남는다. 완료 rollback/공급/OS/ALL/같은 승인 반복·Unknown 우회0·첫 배포판 미완료다.
+
+## v0.829 후속 이력 — 과거 Unknown과 독립적인 실제 공급/CAS 배포 완료
 
 [실제 범위·다음 검증](pilot-authority-default.md#후속-실제-반입과-공식-cas-배포-수용) · [검증](../evidence/pilot-authority-rollout-2026-10-22.json).
 

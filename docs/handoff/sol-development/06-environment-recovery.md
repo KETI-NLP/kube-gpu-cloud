@@ -1,6 +1,14 @@
 # 06 — 환경·보존·실제 시험·장애 복구 인계
 
-## v0.829 후속 현재 — 실제 runtime 자격 격리와 관리 검사 경계
+## v0.829 후속 현재 — 현재 이미지와 실제 rollback/worker 교체 수용 경계
+
+[최신 실제 복구 범위](../../design/pilot-authority-default.md#후속-실제-rollback과-worker-pod-교체-보존) · [검증](../../evidence/pilot-rollback-restart-2026-10-22.json) · [남은 작업](04-remaining-work.md)을 우선한다. 현재 pilot image는 `gpu-platform-pilot-runtime:local-v0829-authority-5947e17`이다. 아래의 이전 image/다음 작업은 이력이다.
+
+같은 namespace/기존 DB/schema062에서 이미 반입된 이전 image rollback→현재 image 재적용을 공식 CAS10/각 Ready4로 확인했다. 같은 요청 replay는 쓰기0이다. idle control-worker Pod3개만 원래 UID/RV로 교체했고 API Pod·같은 Deployment/ReplicaSet·비release/OIDC를 보존했다. 이것은 실행 중 명령의 crash 복구·GPU fencing이 아니다. 운영자는 생성/관찰의 release pin을 옛 release의 원래 UID 정리에 불필요하게 요구하지 않되 현재 권한/namespace/boot·원래 UID·비release pin은 유지한다.
+
+읽기 전용 DB 감사4개는143table/6sequence 지문과 원장/Credit/state hash가 같고 Unknown180/차단도 유지했다. 정산/restore activation·새 source 회전·DB migrate/GRANT/호스트·GPU 변경0이다. 임시 Job/Pod8 UID 정리·독립 부재 및 최종 Ready4를 확인했다. source2107 중 README문서1 외2106·제품867/보호 자료·DB35를 보존한다. 다음은 동일 managed DB의 민감 backup 목적지를 기존 승인과 대조한 뒤 새 /tmp PG에만 격리 restore·custody/원장/Credit/Unknown/외부 source·RPO-RTO를 검증하는 것이다. 보존35DB를 시작·접속·migrate·신호하지 않는다.
+
+## v0.829 후속 이력 — 실제 runtime 자격 격리와 관리 검사 경계
 
 [현재 상태](../../design/status.md) · [실제 공급/복구 검사 증거](../../evidence/pilot-runtime-database-rollout-2026-10-22.json)를 우선한다. 아래706 등 과거의 다음 작업을 현재 작업으로 반복하지 않는다.
 

@@ -178,3 +178,56 @@ Unknown/원장/Credit 보존이다. 실제 P1 원래 적격 복구 또는 구체
 동일 원래 live frame의 source-S1/Raw/archive/headACK·유실/재시작·실제 사용자 GPU/비영 정산·
 지원 다중노드, 동일P2 공식 사용자/복구와 고정P3 동시·장애·backup/RPO-RTO·최종 안정 source 전수는
 여전히 미완료다. 완료 공급/키/layout/CNI/OS/ALL·같은 승인·구체 새 자료 없는 journal 탐색을 반복하지 않는다.
+
+## 후속 실제 rollback과 worker Pod 교체 보존
+
+2026-10-22 / 기준 `f5c1419` / 최종 실제 image source `5947e17` / schema062.
+[검증](../evidence/pilot-rollback-restart-2026-10-22.json).
+
+같은 승인 pilot의 현재 주체·namespace/node UID/boot·권한과 명시 중앙 provider를 다시 확인했다.
+기존 이전/current image의 containerd ref/content와 원래 manifest digest를 확인했고 새 빌드/반입은 없다.
+공식 `update_release_pilot_runtime`의 server dry-run5→CAS5로 이전 schema062 이미지에 rollback하고
+같은 방식5→5로 현재 authority image를 재적용했다. 각 단계 Ready4·Secret/Deployment UID·비release
+자격·OIDC UID/spec/generation은 보존됐다. 이후 같은 요청을 replay했으며 private runner가 replace를
+금지한 상태에서 Ready4/지속 쓰기0으로 수용됐다. 실제 응답 유실을 주입한 시험은 아니다.
+
+진행 명령0을 관측한 상태에서 일반·user-serving·scope control-worker Pod3개를 한 개씩
+원래 UID/RV 조건부로 삭제했다. host/PID/GPU 자원이 없는 control Pod만 대상으로 했고 요청은 각각1회다.
+같은 Deployment/ReplicaSet의 새 Pod UID/Ready와 원래 API UID 불변·spec/비release 설정 불변을 확인했다.
+소요32.345845/33.179404/31.646224초는 이 제어된 시나리오의 관측치이며 RTO/SLA가 아니다.
+Pod API 부재는 논리 교체 확인이지 GPU 반환/fence 또는 원래 OS 프로세스 custody의 증명이 아니다.
+실행 중 명령/동시 workload의 crash 복구를 이 결과로 수용하지 않는다.
+
+baseline/rollback/reapply/restart의 네 관리 Job에서 설치된 기존 `restore_database_audit._audit`를
+READ ONLY 진단에 재사용했다. 실제 pilot endpoint/verify-full을 고정했고 REPEATABLE READ READ ONLY,
+UTC·statement/lock timeout·schema 검사·기존 원장/Credit 재계산을 유지했다. raw row·Secret·DSN은
+내보내지 않고 **143table/6sequence=149지문**을 저장했다. 네 state hash는 모두
+`d96f7b7de5b9d5357917a59f4e659aba205f6f61b2740e7b3194ab67ab7bd171`이었다.
+원장/Credit 재계산도 같지만 closed interval/ledger segment는0이며 실제 비영 정산의 증거는 아니다.
+모듈의 복구용 quarantine/activation metadata는 제거·비권위 진단으로 표시했으며 live DB 격리·복원은 없다.
+
+rollback/reapply/restart의 runtime4개씩12개 역할 검사에서 own DSN0600/다른4 DSN 부재·TLS role/schema062를
+확인했다. rollback에는 이전 이미지에 없는 새 selector 함수를 요구하지 않으며 실제 명시 중앙 provider는
+유지했다. 같은 기존 주체의 GET16×4=64에서 `as_of` 외 scope/policy/quota·Unknown6/held180µC/charged0/
+차단·원래 group/event9·사용/관측/정산 공백을 보존했다. 여러 endpoint GET 자체는 원자 snapshot이 아니다.
+
+private 감사 Job 어댑터에서 생성·관찰은 full release pin을 확인하고 정리는 현재 주체/namespace/boot,
+원래 Job/Pod UID·Secret UID/비release pin으로 분리했다. release만 바뀌어도 정리는 가능하지만 외국 UID나
+비release drift는 거절하는 LOCAL6개를 실행했다. 제품 코드/TEST 변경이나 새 권위가 아니다. 네 Job/Pod
+8UID를 조건부 정리하고 독립 GET의 부재·최종 Ready4/역할·현재 image를 확인했다. 교체된 원래 worker3
+API UID도 부재이며 이미지/이력/원문/DB/PVC/source는 삭제하지 않았다. 계획/이력을 private 경로에 보존했다.
+
+운영자는 이미지마다 기존 공식 CLI `scripts/update_release_pilot_runtime.py`에 현재 주체/namespace/node
+UID/boot·Secret/Deployment4 UID·현재/목표 image 및 manifest를 명시하고 `--dry-run` 뒤
+`--apply --receipt-output`으로 실행한다. 재호출은 새 receipt 목적지를 쓰고 이미 desired 상태이면 쓰기0인지
+확인한다. worker 교체는 현재 Deployment/ReplicaSet ownership을 확인한 Pod의 UID/RV DELETE 한 요청 뒤
+같은 원래 요청/새 Ready를 관찰한다. timeout만으로 새 요청/Pod/환경을 만들거나 과거 Unknown을 해제하지 않는다.
+
+이번 제품 pytest 수집/실행/통과0·전체0이며 LOCAL private 보조조건6과 실제 역할12/API64를 pytest에
+합산하지 않는다. 생산/TEST/SQL 변경0·제품867 불변, source2107 중 root README 문서1 외2106·SQL62/
+uv.lock/원본11/동결45·직전435 봉인 보존이다. 실제 자료1317 감사 SHA는
+`9ddbe94a92ee915fcc1a595ed38c1b7fef2beee56e393d3f1b4781d6fa3a9e19`다.
+다음은 동일 managed DB의 민감 backup/private 목적지 대조와 새 /tmp PG 격리 restore·원장/Credit/
+Unknown/외부 source·격리/RPO-RTO다. P1 적격 원래 복구 또는 구체 공유 물리 위험 분리·현재 scope,
+실제 source-S1/GPU/비영 정산/다중노드, 동일P2 공식 사용자/자격/복구와 고정P3 동시/in-flight 장애/
+최종 안정 source 전수는 남는다. 완료 rollback/공급/OS/ALL·같은 승인을 반복하지 않으며 첫 배포판은 미완료다.

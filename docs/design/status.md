@@ -1,4 +1,18 @@
-# v0.829 후속 현재 — 실제 이미지 반입·제품 CAS 배포·설치/역할 검증 완료
+# v0.829 후속 현재 — 실제 rollback/재적용·worker 교체와 DB 상태 보존 검증
+
+[실제 범위·운영 절차·잔여](pilot-authority-default.md#후속-실제-rollback과-worker-pod-교체-보존) · [검증](../evidence/pilot-rollback-restart-2026-10-22.json).
+
+현재 대상/주체/UID/boot/권한·명시 중앙 provider와 기존 cache의 두 이미지 ref/content를 대조했다. 빌드/반입0으로 이전 schema062 image rollback→현재 authority image 재적용을 공식 dry-run10/CAS10·각 Ready4로 수용했다. 같은 재적용 요청 replay는 runner에서 replace를 금지한 상태로 Ready4/지속 쓰기0이었다. 최종 image는 `local-v0829-authority-5947e17`이다.
+
+진행 명령0을 관측한 조건에서 CPU-only control-worker Pod3개만 순차 UID/RV 조건부 삭제·같은 Deployment/ReplicaSet의 새 UID Ready를 확인했다. API Pod·Deployment/spec/Secret 비release/OIDC는 그대로였다. 관측 소요는32.345845/33.179404/31.646224초며 실행 중 명령 crash·GPU fence·RTO/SLA 수용은 아니다. 세 단계 actual DSN 격리/role/schema 검사12와 같은 주체 GET16×4=64에서 원래 Unknown6/held180µC/charged0/차단·quota/group/event9/관측·정산 공백을 보존했다.
+
+설치된 기존 READ ONLY DB 감사의4개 일관 snapshot에서 **테이블143·시퀀스6=149지문과 전체 state hash·원장/Credit 재계산 결과가 모두 같았다.** closed usage/ledger segment0이므로 비영 정산 증거는 아니다. 복구 감사 모듈을 진단에 재사용했을 뿐 live DB quarantine/restore/activation은 없다. 임시 감사 Job/Pod 원래 UID8개를 정리하고 별도 GET의 부재·제품 Ready4·원래 worker API UID3개 부재를 확인했다. 이미지/원문/이력·DB35 보존이다.
+
+private 어댑터의 생성/관찰은 full release pin을 유지하고 정리는 원래 UID·현재 권한/boot·Secret UID/비release pin으로 분리했다. LOCAL 보조 조건6개는 통과했지만 제품 pytest가 아니다. 이번 pytest 수집/실행/통과0·전체0·이전350 합산0, 생산/TEST/SQL 변경0·제품867 불변·source2107 중 README 문서1 외2106 보존·SQL62/lock/원본11/동결45·직전435 봉인 보존·감사1317이다. 첫 배포판/RC는 미완료다.
+
+**다음 독립 P3 개발·시험:** 같은 managed DB의 민감 backup을 승인된 private 목적지와 대조하고 새 /tmp PostgreSQL에만 격리 복원해 원장/Credit/Unknown·격리·외부 source/자격 의존과 RPO/RTO를 검증한다. live DB 중단/migrate나 복구 활성화부터 하지 않는다. **P1-O3/R2-A:** 적격 원래 복구 또는 구체 공유 물리 위험 분리·현재 scope→동일 원래 live frame의 source-S1/Raw/archive/headACK·유실/재시작→같은 사용자 실제 GPU/LWS 비영 정산/다중노드가 남는다. 동일P2 공식 사용자·제한 자격/복구와 고정P3 동시/실행 중 장애/최종 안정 source 전수도 별도 미완료다. 완료 rollback/공급/준비/OS/ALL·같은 승인·새 자료 없는 journal 탐색 반복과 Unknown 우회0이다.
+
+# v0.829 후속 이력 — 실제 이미지 반입·제품 CAS 배포·설치/역할 검증 완료
 
 [실제 범위·다음 작업](pilot-authority-default.md#후속-실제-반입과-공식-cas-배포-수용) · [검증](../evidence/pilot-authority-rollout-2026-10-22.json).
 

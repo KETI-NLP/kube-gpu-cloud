@@ -1,6 +1,12 @@
 # GPT-5.6-Sol High 개발 인계서
 
-## v0.829 후속 현재 — 실제 pilot 배포 반영 완료
+## v0.829 후속 현재 — 실제 rollback·재적용·worker 교체 보존 수용
+
+[현재 범위·다음 작업](../../design/pilot-authority-default.md#후속-실제-rollback과-worker-pod-교체-보존) · [검증](../../evidence/pilot-rollback-restart-2026-10-22.json).
+
+같은 설치의 기존 두 이미지로 rollback→재적용 CAS10/각 Ready4·동일 요청 replay 쓰기0, idle control-worker Pod3 교체·역할12/API64·Unknown/Credit 보존을 수용했다. 설치된 READ ONLY DB 감사4회의 테이블143/시퀀스6·전체 state hash/원장/Credit이 같고 임시 UID8개를 정리했다. 제품 pytest/전체0·LOCAL private 보조조건6·제품867/보호 자료/DB35 보존이다. 현재 image는 그대로 authority-5947e17이며 in-flight crash/GPU fence·비영 정산·전체P2/P3/RC는 미완료다. 다음은 [04의 동일 DB backup/격리 복구 티켓](04-remaining-work.md)이다.
+
+## v0.829 후속 이력 — 실제 pilot 배포 반영 완료
 
 [실제 범위·다음 작업](../../design/pilot-authority-default.md#후속-실제-반입과-공식-cas-배포-수용) · [검증](../../evidence/pilot-authority-rollout-2026-10-22.json).
 

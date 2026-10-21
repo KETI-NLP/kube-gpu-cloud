@@ -4,6 +4,8 @@
 
 현재 개발 기준과 실제 수용 범위는 [최신 status](docs/design/status.md)와 [남은 필수 티켓](docs/handoff/sol-development/04-remaining-work.md)을 우선한다. v0.829 후속의 현재 pilot은 `local-v0829-authority-5947e17`이다. 실제 TLS/import/CPU smoke·제품4개 CAS/Ready·역할 격리/공식 설치 check·배포 전후 API32/Unknown 보존을 수용했다. [검증](docs/evidence/pilot-authority-rollout-2026-10-22.json). 실제 사용자 GPU/S1·비영 정산·다중노드와 동일P2/P3/RC는 미완료다. 아래 버전별 다음 작업은 과거 이력이며 현재 착수점으로 반복하지 않는다.
 
+후속 [실제 rollback·재적용/worker 교체 검증](docs/evidence/pilot-rollback-restart-2026-10-22.json)에서 CAS10·동일 요청 replay 쓰기0·worker Pod3 교체/역할12·API64, 읽기 전용 감사4회의 테이블143/시퀀스6 지문·Unknown/Credit 보존을 확인했다. 진행 명령0을 관측한 제어된 교체이며 실행 중 crash/GPU fence·비영 정산·RTO/SLA 수용은 아니다. 다음은 동일 managed DB의 민감 backup/새 /tmp 격리 복구 검증이며 완료한 이미지 빌드/반입/rollback을 반복하지 않는다.
+
 ## v0.739 이력
 
 [원래 S1의 owned GSP 요청 loader](docs/design/gsp-owned-origin-loader.md): 기존 BPF/perf/link/FD 정리를 재사용하는 내부 port를 구현했다. 두 link가 살아 있어도 Ready 내구 저장 전에는 disarmed이며, 고정 control RUN의 한 word CAS로만 arm한다. 소비 Read/제한 Raw·누락/철회·별도 Cleanup·응답 유실/부분 실패/재설치·타 thread/fork 거절을 시험했다. 실제 syscall IO는 TEST 대체이며 **실제 ARM/Spark 부착 수용은 아직 아니다.**

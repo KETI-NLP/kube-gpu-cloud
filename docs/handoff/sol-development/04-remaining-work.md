@@ -1,6 +1,14 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
-## v0.829 후속 현재 — 실제 공급·공식 CAS 배포·역할/설치 검사 수용
+## v0.829 후속 현재 — 기존 CAS rollback/replay·idle worker 교체 보존 완료
+
+[절차·실제 한계](../../design/pilot-authority-default.md#후속-실제-rollback과-worker-pod-교체-보존) · [검증](../../evidence/pilot-rollback-restart-2026-10-22.json).
+
+기존 cache2/ref-content와 현재 권한으로 rollback→재적용 dry-run10/CAS10·각 Ready4, 동일 요청 replay 쓰기0을 수용했다. 진행 명령0 관측 조건의 control-worker Pod3개 교체·동일 Deployment/ReplicaSet/new UID Ready/API Pod 불변, 역할12/API64·Unknown/held180/차단 보존과4회 READ ONLY DB snapshot의143table/6sequence·원장/Credit/state hash 동일을 확인했다. 임시 감사 UID8 정리·독립 부재, 최종 authority image/Ready4를 유지했다. 제품 pytest/전체0·LOCAL private 보조조건6·생산/TEST/SQL0·제품867/보호 자료/직전435 봉인 보존·감사1317이다. in-flight crash/GPU fence/비영 사용·정산/RTO-SLA 수용이 아니다.
+
+**다음 독립 P3:** 동일 managed DB 민감 backup/private 목적지 범위 대조→새 /tmp PostgreSQL 격리 restore·원장/Credit/Unknown/외부 source/자격·격리/RPO-RTO를 확인한다. live DB 중단·migrate·복구 activation을 선행하지 않는다. **P1-O3/R2-A:** 적격 원래 복구 또는 구체 공유 물리 위험 분리·현재 scope→동일 원래 frame source-S1/Raw/archive/headACK·유실/재시작→같은 사용자 실제 GPU/LWS 비영 정산·다중노드, 동일P2 공식 사용자/자격/복구와 고정P3 동시/실행 중 장애/최종 전수는 남는다. 완료 rollback/공급/준비/OS/ALL·같은 승인 반복/새 source-tenant 우회0·DB35 보존·첫 배포판 미완료다.
+
+## v0.829 후속 이력 — 실제 공급·공식 CAS 배포·역할/설치 검사 수용
 
 [범위·잔여](../../design/pilot-authority-default.md#후속-실제-반입과-공식-cas-배포-수용) · [검증](../../evidence/pilot-authority-rollout-2026-10-22.json).
 
