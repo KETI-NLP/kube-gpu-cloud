@@ -2,7 +2,9 @@
 
 import copy
 import json
+import os
 from concurrent.futures import ThreadPoolExecutor
+from threading import Event
 from types import SimpleNamespace
 from uuid import uuid4
 
@@ -211,6 +213,76 @@ def test_sixteen_competing_executors_issue_only_one_POST_and_keep_original_recor
         results = list(pool.map(lambda _: install.execute(env.args), range(16)))
     assert sum(r["POST"] for r in results) == 1 and env.runtime.post_number == 1
     assert len({r["uid"] for r in results}) == 1
+
+
+def test_contender_can_lock_original_inode_before_creator_writes_sentinel(env, monkeypatch):
+    prepare(env)
+    path = env.args.directory / "runtime-class.lock"
+    created, resume = Event(), Event()
+    original_open = os.open
+
+    def paused_open(candidate, flags, *args, **kwargs):
+        descriptor = original_open(candidate, flags, *args, **kwargs)
+        if candidate == path and flags & os.O_EXCL:
+            created.set()
+            if not resume.wait(10):
+                os.close(descriptor)
+                raise AssertionError("TEST lock creator was not resumed")
+        return descriptor
+
+    monkeypatch.setattr(install.owner.os, "open", paused_open)
+    with ThreadPoolExecutor(max_workers=2) as pool:
+        creator = pool.submit(install.execute, env.args)
+        try:
+            assert created.wait(10)
+            assert path.stat().st_size == 0
+            contender = pool.submit(install.execute, env.args)
+            first = contender.result(timeout=10)
+        finally:
+            resume.set()
+        second = creator.result(timeout=10)
+    assert sum(row["POST"] for row in (first, second)) == env.runtime.post_number == 1
+    assert first["uid"] == second["uid"]
+    assert path.read_bytes() == b"{}\n"
+    records = {p.name: p.read_bytes() for p in env.args.directory.iterdir()}
+    assert install.execute(env.args)["POST"] == 0
+    assert {p.name: p.read_bytes() for p in env.args.directory.iterdir()} == records
+
+
+def test_empty_lock_is_not_an_empty_authoritative_record(env):
+    prepare(env)
+    path = env.args.directory / "runtime-class.lock"
+    path.touch(mode=0o600)
+    with pytest.raises(ValueError, match="ExactArtifactPrivateFileRequired"):
+        install.owner.read_private(path, maximum=64)
+    result = install.execute(env.args)
+    assert result["POST"] == env.runtime.post_number == 1
+    assert path.read_bytes() == b""
+    assert install.execute(env.args)["POST"] == 0
+
+
+@pytest.mark.parametrize("change", ["mode", "symlink", "hardlink", "oversized", "parent_mode"])
+def test_lock_sentinel_keeps_owner_private_file_guards(env, change):
+    prepare(env)
+    path = env.args.directory / "runtime-class.lock"
+    path.write_bytes(b"{}\n")
+    path.chmod(0o600)
+    if change == "mode":
+        path.chmod(0o644)
+    elif change == "symlink":
+        target = env.args.directory / "foreign-lock"
+        path.rename(target)
+        path.symlink_to(target)
+    elif change == "hardlink":
+        os.link(path, env.args.directory / "lock-alias")
+    elif change == "oversized":
+        path.write_bytes(b"x" * 65)
+    else:
+        env.args.directory.chmod(0o755)
+    with pytest.raises(ValueError):
+        install.execute(env.args)
+    assert env.runtime.post_number == 0
+    assert not (env.args.directory / install.INTENT).exists()
 
 
 def test_revoke_original_UID_does_not_require_new_boot_or_live_product(env):

@@ -1,6 +1,14 @@
 # GPT-5.6-Sol High 개발 인계서
 
-## v0.829 현재 — 실제 공급 사전 검증·offline 전수 입력 복구
+## v0.829 현재 — 전수 종료·RuntimeClass lock 경쟁 보정
+
+[계약·실제 결과·다음 시험](../../design/runtime-class-lock-publication.md) · [증거](../../evidence/runtime-class-lock-publication-2026-10-21.json).
+
+원래901/27374 전수는27373통과/본문 실패1·오류/skip0으로 모두 실제 종료했다. 16-way metadata lock의 빈 inode 게시 경쟁을 재현해 생산 한 곳만 보정했고 관련6파일362/신규7·1086 phase·exit0을 감사했다. 최종901/27381은 수집만·전수 실행0이며 옛 실패를 녹색으로 바꾸거나 합산하지 않는다. 다른2091 source/제품867/native/capsule/image/보호 자료는 같다.
+
+다음은 검토·커밋→최종27381 고정 전수다. 승인된 비활성 새 경로의 캡슐 전달/offline 설치만 독립 병행하며 API/worker 활성화는 새 전수 통과 뒤 현재 UID/CAS로 진행한다. Unknown6/held180·GPU quota2/2/만료 Ready와 원래 signed 복구 입력 공백을 설치로 우회하지 않는다. 실제 P1 source/S1/독립 증거·GPU/LWS 비영 정산/지원 다중노드→동일P2→고정P3/RC·복구/최종 안정 source 전수는 남는다. **첫 배포판 미완료**다.
+
+## v0.829 이력 — 실제 공급 사전 검증·offline 전수 입력 복구
 
 [현재 계약·실제 결과·다음 시험](../../design/candidate-offline-preflight-v0829.md) · [증거](../../evidence/candidate-offline-preflight-v0829-2026-10-21.json).
 

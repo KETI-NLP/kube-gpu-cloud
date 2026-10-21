@@ -1,6 +1,16 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
-## v0.829 현재 — 실제 사전 검증·offline 필수 입력 복구
+## v0.829 현재 — 전수 실패의 최소 보정·비활성 설치와 활성화 분리
+
+[실제 결과·원인·계약·다음 시험](runtime-class-lock-publication.md) · [검증](../evidence/runtime-class-lock-publication-2026-10-21.json).
+
+원래27374 전수를 중단/재시작하지 않고 끝까지 유지해27373통과/생산 lock 경쟁 실패1·오류/skip0을 감사했다. `O_EXCL` 뒤 빈 inode를 권위 원문처럼 거절한 한 곳만 고쳤으며 공통 guard·현재 권한/CAS·이력/회계·Unknown은 바꾸지 않았다. 신규7을 포함한 관련362/1086 phase가 통과했고 최종27381은 수집만이다. 옛 전수 실패를 녹색으로 바꾸거나 관련 결과를 합산하지 않는다.
+
+제품867/native/capsule/image bytes가 같고 수정 script는 capsule 밖이다. 따라서 새 고정 전수와 **승인된 비활성 불변 prefix의 전달/offline 설치만 독립 병행**해 불필요한 대기를 줄인다. 현재 신원/UID/boot·helper/쓰기 경로·기존 설치 보존 검사는 유지한다. 기존 runtime/config·API/worker/observer 활성화·source/key 생성·GPU 실행은 병행 범위가 아니며 **API/worker rollout은 새 전수 통과 후**다. 부분 설치를 재호출/덮어쓰지 않는다. 새 label/재빌드는 하지 않는다.
+
+실제 GET7의 Unknown6/held180·6범위 GPU quota2/2·만료 Ready와 원래 signed S1 공백은 이 수정으로 풀리지 않는다. 기존 적격 증거/복구·현재 admission 조건 없이 새 source/project/tenant/SQL/timeout으로 우회하지 않는다. P1 실제 원래 source/S1·독립 물리 증거/같은 사용자 비영 정산·지원 다중노드→동일P2→고정P3/RC·복구/최종 안정 source 전수의 완료 범위를 유지한다. **첫 배포판 미완료**다.
+
+## v0.829 이력 — 실제 사전 검증·offline 필수 입력 복구
 
 [실제 결과·환경 원인·다음 시험](candidate-offline-preflight-v0829.md) · [검증](../evidence/candidate-offline-preflight-v0829-2026-10-21.json).
 

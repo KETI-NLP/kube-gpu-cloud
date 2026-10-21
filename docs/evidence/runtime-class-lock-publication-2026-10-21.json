@@ -1,0 +1,82 @@
+{
+  "version": "0.829",
+  "date": "2026-10-21",
+  "base_commit": "f15d148aaa2ef663d7b09cd84f2ac3e94bcefb01",
+  "schema": 62,
+  "scope": "terminal whole regression audit and one metadata lock inode publication race fix; no actual cluster acceptance",
+  "source": {
+    "files": 2093,
+    "manifest_sha256": "8ad815c4b64fc8b2d6de2263288a709cde7edbef01760c8daf0bbdf3b250b29e",
+    "changed_files": ["scripts/runtime_class_install.py", "tests/test_runtime_class_install.py"],
+    "other_source_files_unchanged": 2091,
+    "runtime_class_install_sha256": "6e1b580814de82046d0ee38a8e6bf4f8140e0baf2d10671e70d977ac98ea0442",
+    "runtime_class_test_sha256": "29cbceef364a07ecf9557675672db909c15d92c43594c4c851a51db1d66916b2",
+    "package_payload_files": 867,
+    "package_native_capsule_and_image_bytes_unchanged": true
+  },
+  "original_whole_actual": {
+    "exec_session": 18178,
+    "files": 901,
+    "collected": 27374,
+    "executed": 27374,
+    "passed": 27373,
+    "failed": 1,
+    "errors": 0,
+    "skipped": 0,
+    "phase_reports": 82122,
+    "driver_exit0": 7,
+    "driver_exit1": 1,
+    "all_original_drivers_terminal": true,
+    "whole_green": false,
+    "signals_or_restarts_for_quietness_timeout_or_observation_expiry": 0,
+    "literal_child_collection_phase_JUnit_exit_and_parent_file_coverage_exact": true,
+    "all_original_native_cache_inputs_verified": true,
+    "fresh_fixture_PG_pidfile_residue": 0
+  },
+  "failure_and_fix": {
+    "original_failed_nodeid": "tests/test_runtime_class_install.py::test_sixteen_competing_executors_issue_only_one_POST_and_keep_original_records",
+    "cause": "O_EXCL publishes the owner-private lock inode before its sentinel bytes are written; competing nonempty=True read rejects the legitimate empty lock",
+    "production_fix": "nonempty=False only for the flock sentinel; authoritative records and shared private_fd defaults unchanged",
+    "new_tests": 7,
+    "red": {"collected": 8, "executed": 8, "passed": 6, "failed": 2, "errors": 0, "skipped": 0, "exit": 1},
+    "final_related": {"files": 6, "collected": 362, "executed": 362, "passed": 362, "failed": 0, "errors": 0, "skipped": 0, "phase_reports": 1086, "exit": 0},
+    "owner_mode_nofollow_inode_nlink_size_current_authorization_CAS_and_original_history_preserved": true,
+    "red_previous_whole_and_related_runs_not_added": true,
+    "synthetic_Kubernetes_not_actual_authority": true
+  },
+  "final_whole": {"files": 901, "collected": 27381, "executed": 0, "passed": 0, "green": false},
+  "static_actual": {"ruff_check": "passed", "ruff_format_check": "passed", "git_diff_check": "passed", "mypy_files": 1, "mypy": "passed"},
+  "preserved": {
+    "SQL_migrations": 62,
+    "uv_lock_sha256": "f19e81dbed89e9337392736fd4bb0322f34c470755bd359e51253a4b9a1f1f91",
+    "original_documents": 11,
+    "frozen_materials": 45,
+    "historical_Raw_Gap_and_seals": true,
+    "DB35_start_connect_migrate_signal": 0,
+    "actual_cluster_host_GPU_business_Unknown_Credit_slot_changes": 0
+  },
+  "actual_API_bounds_observed_during_original_whole": {
+    "as_of": "2026-10-21T01:29:08.247452Z",
+    "official_GETs": 7,
+    "Unknown_revision": 6,
+    "Credit_held_microcredits": "180",
+    "Credit_exposure_blocked": true,
+    "full_GPU_quota_scopes": 6,
+    "reserved_GPU_each": 2,
+    "cap_GPU_each": 2,
+    "Ready_scope_expired": true,
+    "not_new_admission_or_release_authority": true,
+    "external_original_signed_archive_presence_unknown": true
+  },
+  "private_references": [
+    {"path": "/tmp/gp829-act.o4Bhp96v/whole-audit-result.json", "sha256": "ad44909183aeccd2719be6206d4051ccba8ea60c7738736029679deee3239a3c", "nested_references": 101},
+    {"path": "/tmp/gp829-lockfix.NUxsNSKE/audit.py", "sha256": "4ef75fd817b979d5b524c6186f2451c6ad315e56f7aeeb5dc70217bf13bc8f20"},
+    {"path": "/tmp/gp829-lockfix.NUxsNSKE/audit-result.json", "sha256": "568fba3406b6e7b9b09c2ee7eaa411599a098e68b564d4f227f4d2a8d401345f", "nested_references": 35},
+    {"path": "/tmp/gp829-candidate.vPhUK2SH/artifact-audit-result.json", "sha256": "8a973e8d704ec26fbbdc5cf575cdbfd87f606a06d218e3dde92b7ca78e66a1a6", "nested_references": 169},
+    {"path": "/tmp/gp829-act.o4Bhp96v/current-api-audit-result.json", "sha256": "04a276a3700dfc1a7e58996f4455358d4d3825adc4a6b345801d1f77e10d3942", "nested_references": 21},
+    {"path": "/tmp/gp829-act.o4Bhp96v/recovery-index-review-result.json", "sha256": "8853e0a1118ca1be75b244692c9d2b689fc3b52fa0cfc964bc1b5a7da1f02d23"}
+  ],
+  "next": "commit the reviewed correction; run fixed-source27381 full regression; independently allow only already-approved inactive immutable capsule install while it runs; activate API/workers only after full green and fresh current UID/CAS checks; preserve legacy Unknown and require qualified evidence before new GPU admission; then actual P1, same-install P2 and fixed P3/RC",
+  "actual_P1_GPU_source_S1_physical_fence_LWS_settlement_or_P2_P3_acceptance": false,
+  "first_release_complete": false
+}

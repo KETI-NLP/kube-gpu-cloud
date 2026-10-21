@@ -188,7 +188,11 @@ def locked(directory):
         identity.save(directory, "runtime-class.lock", {})
     except FileExistsError:
         pass
-    fd, _ = owner.private_fd(directory / "runtime-class.lock", maximum=64)
+    # Only the inode carries flock ownership, not the sentinel's JSON content.
+    # O_EXCL publishes that inode before save() writes: a contender (or a
+    # restart after that point) must also be able to lock the empty sentinel.
+    # Authoritative plan/intent/pin/receipt reads still require nonempty files.
+    fd, _ = owner.private_fd(directory / "runtime-class.lock", maximum=64, nonempty=False)
     try:
         fcntl.flock(fd, fcntl.LOCK_EX)
         yield directory

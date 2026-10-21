@@ -1,4 +1,14 @@
-# v0.829 현재 — 실제 공급 사전 검증·offline 전수 환경 복구
+# v0.829 현재 — 전수 종료·RuntimeClass lock 생성 경쟁 보정
+
+[원인·최소 보정·실제 결과·다음 시험](runtime-class-lock-publication.md) · [증거](../evidence/runtime-class-lock-publication-2026-10-21.json).
+
+원래 고정 source2093 전수는 **901파일27374 수집·실행,27373통과/본문 실패1/오류·skip0·82122 phase**, 7driver exit0/1driver exit1로 모두 실제 종료했다. literal collection/phase/JUnit/원래 cache 입력·새 PG 정리/보존을 감사했고 시간/조용함에 따른 신호·재시작0이다. 전수 통과로 바꾸지 않는다.
+
+RuntimeClass 16-way의 lock inode 게시와 내용 기록 사이 경쟁을 결정적으로 재현했다. lock 한 곳만 빈 sentinel을 허용하고 inode/소유자/권한/하드링크·상태 원문의 비어 있음 거절·현재 권한/CAS/원래 이력은 유지한다. red8은6통과/2실패로 보존하고, 최종 **관련6파일362수집·실행·통과/실패·오류·skip0·1086 phase·신규7**을 수용했다. 생산1/TEST1만 변경·다른2091 source/제품867/native/capsule/image/SQL62/lock/원본11/동결45 불변이다. 최종 전체 **901파일27381은 수집만·실행0**이며 옛 전수나362를 합산하지 않는다.
+
+**다음 P1-O3/R2-A:** 검토·커밋 후 같은 후보829/최종source27381 전수를 고정 실행한다. 이미 승인된 **비활성 새 불변 prefix의 캡슐 전달·offline 설치만 독립 병행**하고 기존 runtime/observer/source/key/GPU는 바꾸지 않는다. 제품 API/worker 활성화는 새 전수 통과 후 현재 UID/CAS로 진행한다. 전수 중 GET7 시점의 Unknown6·held180/tenant 차단·GPU quota6범위2/2·Ready 만료와 원래 signed 복구 원문 공백은 별도 미해결이다. 새 설치나 lock 보정으로 우회하지 않는다. 이어 실제 동일 source/S1/current/Raw/archive/headACK·적격 독립 allocation/end/fence/FD-VMA·같은 사용자 GPU/LWS 비영 중앙 정산/지원 실제 다중노드→동일P2→고정P3/RC·복구/최종 안정 source 전수다. **첫 배포판 미완료**다.
+
+# v0.829 이력 — 실제 공급 사전 검증·offline 전수 환경 복구
 
 [실제 결과·원인·보정·다음 시험](candidate-offline-preflight-v0829.md) · [검증](../evidence/candidate-offline-preflight-v0829-2026-10-21.json).
 

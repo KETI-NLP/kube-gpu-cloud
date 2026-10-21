@@ -1,6 +1,18 @@
 # 05 — 개발·시험·빌드·증거 기록 실행 안내
 
-## v0.829 현재 — offline Go 입력 복구·관련35·실제 사전 검증
+## v0.829 현재 — 원래 전수 종료·lock 게시 경쟁 red/green
+
+[계약·재현·실제 결과](../../design/runtime-class-lock-publication.md) · [종료 감사](../../evidence/runtime-class-lock-publication-2026-10-21.json).
+
+원래 session18178/8driver는 고정 source2093에서 끝까지 실행했다. 901파일27374수집·실행,27373통과/본문 실패1/오류·skip0·82122 phase·7driver exit0/1driver exit1이다. literal 자식 collection/phase/JUnit/원래 cache 입력·부모 파일별 coverage·실제 종료/새 PG 정리와 SQL62/lock/원본11/동결45·옛 봉인을 감사했다. timeout/조용함에 따른 중단·재시작0이며 옛 결과를 녹색으로 재표기하지 않는다.
+
+실패는 RuntimeClass의16-way 실행이다. `O_EXCL`이 반환되기 전 Event로 생성자를 정지해 빈 inode를 다른 실행이 먼저 여는 순서를 결정적으로 재현했다. 생산 보정 전 red8은6통과/2실패·24 phase/exit1이다. lock 한 곳의 `nonempty=False` 보정 후 관련6파일362수집·실행·통과/1086 phase/exit0·신규7, 실패·오류·skip0이다. blank 상태 원문은 여전히 거절하고 mode/symlink/hardlink/size/부모 mode 음성5건과 원래 권한/UID·응답 유실/철회·한 번 POST/원문 불변도 확인한다. 실제 cluster/GPU authority 시험이 아니다.
+
+최종 source2093 `8ad815c4`의 전체901/27381은 **수집만·전수 실행0**이다. red/362/옛27373·이전35/588을 합산하지 않는다. 보정 audit35자료/result `568fba34`와 원래 전수101자료/result `ad449091`·산출물169를 보존했다. 이후 원래 collector/telemetry·cache 두 입력을 유지한 새 고정 전수를 커밋 후 실행하고 실제 종료/정리를 감사한다. 이미 완료된 writer 결과 경로를 재사용하지 않는다.
+
+같은 package867/native/capsule bytes를 재빌드하지 않는다. 전수 중 독립 병행 가능한 실제 작업은 이미 승인된 비활성 새 불변 prefix 전달/offline 설치뿐이다. 현재 UID/boot/helper/권한·정확한 경로·원래 설치 보존을 다시 확인하고 source/key/observer/GPU·활성 runtime/config를 바꾸지 않는다. API/worker rollout은 새 전수 통과 후다. 원래 Unknown/held180/quota2/2·만료 Ready/누락 signed 원문을 새 설치로 우회하지 않는다. 실제 P1→동일P2→고정P3/RC·복구/최종 안정 source 전수는 별도 남는다.
+
+## v0.829 이력 — offline Go 입력 복구·관련35·실제 사전 검증
 
 [원인·실제 결과·다음 시험](../../design/candidate-offline-preflight-v0829.md) · [종료 감사](../../evidence/candidate-offline-preflight-v0829-2026-10-21.json).
 

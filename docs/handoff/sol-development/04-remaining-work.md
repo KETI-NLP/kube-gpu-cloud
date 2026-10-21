@@ -1,6 +1,16 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
-## v0.829 현재 — 실제 사전 검증 완료·전수 환경 보정 후 동일 설치 수용
+## v0.829 현재 — 전수 실패 최소 보정·같은 후보 실제 수용 계속
+
+[실제 결과·계약·다음 시험](../../design/runtime-class-lock-publication.md) · [증거](../../evidence/runtime-class-lock-publication-2026-10-21.json).
+
+원래901/27374 전수를27373통과/본문 실패1·오류/skip0·82122 phase로 실제 종료·감사했다. RuntimeClass lock inode 생성 뒤 빈 내용 경쟁을 한 곳의 sentinel 계약으로 보정했고 현재 권한/CAS·원래 이력·공통 원문 guard는 유지한다. 관련6파일362/신규7·1086 phase가 통과했고 최종901/27381은 수집만·실행0이다. 생산1/TEST1 외2091 source·제품867/native/산출물·SQL62/lock/원본11/동결45/옛 봉인은 같다.
+
+**다음 P1-O3/R2-A 필수 증분:** 검토·커밋 후 최종27381 전수 고정/종료 감사를 수행한다. 기존 승인 Spark의 비활성 불변 prefix 전달/offline 설치만 독립 병행하고 runtime/config·API/worker/observer 활성화·source/key·GPU는 바꾸지 않는다. API/worker rollout은 새 전수 통과 후 현재 UID/CAS·non-release 보존을 확인한다. 전수 중 GET7 시점의 Unknown6·held180/차단·6범위 GPU quota2/2/만료 Ready와 원래 signed S1/bootstrap 공백은 적격 복구나 위험 분리 수용 대상 검토 없이는 해결되지 않는다. 새 source/project/tenant/SQL/timeout으로 우회하지 않는다.
+
+이어 동일 공식 설치 actual 원래 source/S1/current/내구 Raw/archive/headACK·적격 backend/선행 witness/독립 allocation/end/fence/전체 FD-VMA·같은 사용자 GPU/LWS 비영 중앙 정산/지원 실제 다중노드→동일P2→고정P3/RC·복구/최종 안정 source 전수다. 완료 OS/ALL·bare 진단·선택 기능으로 종료를 미루지 않는다. **첫 배포판 미완료**다.
+
+## v0.829 이력 — 실제 사전 검증 완료·전수 환경 보정 후 동일 설치 수용
 
 [실제 결과·원인·다음 시험](../../design/candidate-offline-preflight-v0829.md) · [증거](../../evidence/candidate-offline-preflight-v0829-2026-10-21.json).
 
