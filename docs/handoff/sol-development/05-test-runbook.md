@@ -1,6 +1,16 @@
 # 05 — 개발·시험·빌드·증거 기록 실행 안내
 
-## v0.829 후속 현재 — 실제 rollout·runtime4·관리 CLI5·원래 UID 정리
+## v0.829 후속 현재 — LOCAL72·실제 kernel1/4096값·원래 정리 대조
+
+[도구·영향·다음 시험](../../design/cuda-kernel-qualification.md) · [감사](../../evidence/cuda-kernel-qualification-2026-10-22.json).
+
+고정 source2097에서 기존 stream51+신규 kernel21=72를 수집/실행/통과했다.216 setup/call/teardown·literal ID/JUnit·원래 pytest/driver exit0·실패/오류/skip0·경고2·정적4와 새 PG pidfile0을 감사114자료로 대조했다. 실제 CUDA port가 아닌 합성이다. 첫 준비70/정적 추론 오류4개 보정 전 자료·직전419/기준27404는 합산0·이번 전체0이다.
+
+실제 current subject/namespace·Spark/helper UID/boot/module/library/header·host23·제품4/Secret/Deployment UID·전체/비-release 해시 선확인→symbol23(CUDA API0)→GPU 전 원래 child pidfd/birth→UID65532/cap5종0/NNP1→고정 PTX kernel1회·pending query600/event destroy0·명시 완료/전체4096값 대조→module/memory/stream/context 단회 정리→자식 exit0/부모 FD집합 복원→host/제품 전후 동일을 확인했다. 실제 CUDA28=status0 25+예상600 3은 pytest28건이 아니다. JIT cache를 끄며 명시16KiB가 driver/JIT 총 영향 상한이라는 주장은 없다.
+
+다음은 이 kernel의 GPU 전 original capture/user cut·같은 native/GSP 세대·실제 product source/S1/current/Raw/archive/headACK와 독립 allocation/end/fence/전체 FD-VMA 결속이다. 이번 bare 결과/SDK 정리·memory0을 physical/fence/LWS 정산으로 쓰지 않는다. 제품 rollout·새 권한/hook/host/OS·DB35/Unknown/Credit/slot 쓰기는0이다.
+
+## v0.829 후속 공급 이력 — 실제 rollout·runtime4·관리 CLI5·원래 UID 정리
 
 [절차·범위](../../design/pilot-runtime-database-projection.md) · [최종 감사](../../evidence/pilot-runtime-database-rollout-2026-10-22.json).
 

@@ -1,6 +1,14 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
-## v0.829 후속 현재 — 같은 승인으로 실제 제품·자격/관리 검사 수용
+## v0.829 후속 현재 — 반복 진단 대신 미검증 kernel 실행 경로 수용
+
+[최소 구현·실제 경계](cuda-kernel-qualification.md) · [검증](../evidence/cuda-kernel-qualification-2026-10-22.json).
+
+기존 memset/복사 시험을 다시 전체 GPU 실행으로 부르지 않는다. 같은 stream 도구의 명시 bool kernel 경로에만 module/launch ABI4·고정 PTX/4096값·원래 단회 정리를 연결했다. 기본19 ABI·상한16KiB·원래 오류/권한/cleanup 경계·기존 회계/physical guard를 유지한다. 최종 관련72/신규21·216 phase·실패/오류/skip0·정적4/exit0와 같은 승인 Spark 실제 kernel1회·4096값·자식 exit0/자기 정리·전후 host/제품 보존을 수용했다. 새 hook/권한/OS/설치/공급·DB35/Unknown 변경0이다.
+
+다음은 GPU 전 original capture/user cut부터 같은 kernel의 native/GSP 세대·실제 source/S1/current/Raw/archive/headACK·적격 독립 allocation/end/fence/전체 FD-VMA 결속이다. 이번 bare kernel 반복·옛 Raw 소급 인증·모든 전역 Root/queue/heap0이라는 새 조건은 없다. 같은 사용자 비영 GPU/LWS 정산/다중노드→동일P2 사용자/복구→고정P3/RC/RPO-RTO·최종 안정 source 전수 범위를 유지하며 첫 배포판 미완료다.
+
+## v0.829 후속 공급 이력 — 같은 승인으로 실제 제품·자격/관리 검사 수용
 
 [실제 결과·다음 필수 작업](pilot-runtime-database-projection.md) · [감사](../evidence/pilot-runtime-database-rollout-2026-10-22.json).
 

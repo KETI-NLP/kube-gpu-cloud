@@ -1,0 +1,77 @@
+{
+  "version": "0.829-followup",
+  "date": "2026-10-22",
+  "base_commit": "ab6a9aeb02a23d85af452fd4bb8bafc4f3bf0d3c",
+  "schema": 62,
+  "ticket": "P1-O3/R2-A explicit actual CUDA kernel lifecycle qualification component",
+  "evidence_level": "LOCAL synthetic CUDA port and actual bounded own GPU kernel on approved Spark. NOT product source-S1, independent physical/end/fence, user LWS nonzero settlement or first-release acceptance",
+  "source": {
+    "files": 2097,
+    "changed_tool_files": ["scripts/cuda_stream_completion_fixture.py"],
+    "new_TEST_files": ["tests/test_cuda_kernel_completion_fixture.py"],
+    "other_existing_source_files_unchanged": 2095,
+    "product_payload867_unchanged": true,
+    "SQL001_062_lock_original11_frozen45_historical_raw_preserved": true
+  },
+  "final_related": {
+    "files": 2, "collected": 72, "executed": 72, "passed": 72,
+    "new_cases": 21, "existing_cases": 51,
+    "failed": 0, "errors": 0, "skipped": 0, "warnings": 2,
+    "phase_reports": 216, "pytest_exit": 0, "driver_exit": 0,
+    "literal_collection_phase_JUnit_matched": true,
+    "synthetic_CUDA_only": true,
+    "fresh_PG_pidfiles_remaining": 0,
+    "static_four_exit0": true
+  },
+  "preparatory70_not_added": true,
+  "static_inference_errors_four_corrected_before_final_tests": true,
+  "actual": {
+    "node": "spark-6bd6", "GPU": "NVIDIA GB10",
+    "driver": "580.178.04", "kernel": "7.0.0-1019-nvidia",
+    "same_current_UID_boot_helper_and_approved_scope_verified": true,
+    "library_sha256": "b11359b073ae9e49df81dc4f5c156378bd97fb9f6197ef64edc46e22c670bed4",
+    "CUDA_symbols_checked": 23,
+    "CUDA_API_calls_in_preflight": 0,
+    "original_child_pidfd_before_GPU": true,
+    "child_uid_gid": 65532, "child_capabilities_all_zero": true, "NoNewPrivs": 1,
+    "fixed_kernel_launches": 1,
+    "PTX_sha256": "82242d8a39cb467139797304799db2170ba0c0fa6891e8fe356fe6133af7b301",
+    "JIT_cache_disabled": true,
+    "grid": [16, 1, 1], "block": [256, 1, 1],
+    "requested_device_bytes": 16384,
+    "context_module_JIT_internal_effects_NOT_bounded_by16384": true,
+    "output_uint32_elements": 4096,
+    "output_formula": "3*i+7",
+    "output_sha256": "a2bf0efeb4449ec91644e757b0fb262eb43b68d6c39730661010781386c3cc43",
+    "all_output_elements_match": true,
+    "CUDA_calls": 28, "status0": 25, "expected_NOT_READY600": 3,
+    "explicit_module_memory_stream_context_cleanup": true,
+    "cleanup_errors": 0, "callback_expired": false,
+    "original_child_exit": 0, "parent_FD_set_restored": true,
+    "host_manifest_count": 23,
+    "host_parent_manifests_and_product_UIDs_material_before_after_equal": true,
+    "no_source_or_physical_or_execution_or_accounting_authority": true
+  },
+  "preservation": {
+    "new_hook_privilege_RBAC_host_install_service_or_OS_change": 0,
+    "product_rollout_or_new_GPU_admission": 0,
+    "DB35_Unknown_Credit_slot_or_business_writes": 0,
+    "previous_rollout264_leaf_hashes_exact": true,
+    "credentials_or_kernel_addresses_committed": false
+  },
+  "private_audit": {
+    "file": "/tmp/gp830-kernel-final.EEdxVy8E/audit-result.json",
+    "sha256": "bf1a55b872bcd98f6a5fae073fa424dd1f3fa95c8f038c0735c3171bc882bf05",
+    "references": 114,
+    "exit": 0
+  },
+  "whole_collection_and_execution_this_increment": 0,
+  "prior_related419_baseline_full27404_and_preparatory70_not_added": true,
+  "remaining": [
+    "Bind this kernel from original pre-GPU capture/user cut to same native/GSP generations and actual product source/S1/current/durable Raw/archive/headACK",
+    "Qualified independent allocation/end/fence/full FD-VMA and same-user nonzero central GPU/LWS settlement",
+    "Supported actual multinode training/inference/progress/ETA/stop/drain",
+    "Same-install complete P2 user/recovery and fixed P3/RC/RPO-RTO/final stable-source full"
+  ],
+  "first_release_complete": false
+}

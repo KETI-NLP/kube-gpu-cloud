@@ -1,6 +1,14 @@
 # GPT-5.6-Sol High 개발 인계서
 
-## v0.829 후속 현재 — 실제 제품 자격 격리·관리 CLI5역할 검증 완료
+## v0.829 후속 현재 — 실제 CUDA kernel 결과·종료 구성요소 검증
+
+[최신 계약·다음 작업](../../design/cuda-kernel-qualification.md) · [LOCAL/실제 증거](../../evidence/cuda-kernel-qualification-2026-10-22.json).
+
+기존 stream 도구의 기본19 ABI/memset 경로를 유지한 명시 kernel 모드다. 최종 관련2파일72/신규21·216 phase·실패/오류/skip0·exit0·정적4, 준비70/옛419/전수는 합산0·이번 전체0이다. 같은 승인 Spark에서 실제 kernel1회/4096값 일치·CUDA28(0:25/600:3)·원래 pidfd/UID65532/cap0/NNP1·module/context 단회 정리·자식 exit0/부모 FD 원복을 확인했다. host 설치23/제품4·UID/Secret 전체/비-release·제품867/다른 기존2095 source/보호 자료 보존·감사114다. source2097 중 도구1/TEST1 변경이며 제품 rollout/DB35/Unknown/Credit/slot 쓰기0이다.
+
+다음은 같은 kernel의 GPU 전 original capture/user cut·native/GSP 세대·실제 source/S1/current/Raw/archive/headACK 결속→적격 독립 allocation/end/fence/전체 FD-VMA·같은 사용자 GPU/LWS 비영 정산/다중노드→동일P2/P3/RC·최종 안정 source 전수다. bare 계산/SDK 정리를 물리·정산 권위로 쓰거나 이번 시험을 다시 반복하지 않는다. **첫 배포판 미완료**다.
+
+## v0.829 후속 공급 이력 — 실제 제품 자격 격리·관리 CLI5역할 검증 완료
 
 [최신 상태·계약](../../design/pilot-runtime-database-projection.md) · [실제 증거](../../evidence/pilot-runtime-database-rollout-2026-10-22.json).
 

@@ -1,4 +1,14 @@
-# v0.829 후속 현재 — 실제 제품 DB 자격 격리·설치 checker/관리5역할 수용
+# v0.829 후속 현재 — P1 실제 CUDA kernel 계산·대기/완료 구성요소 검증
+
+[구현·실제 범위·다음 작업](cuda-kernel-qualification.md) · [검증](../evidence/cuda-kernel-qualification-2026-10-22.json).
+
+기존 실제 CUDA 검증의 memset/복사와 사용자 kernel 실행 공백을 구분하고 기존 도구에 명시 `kernel=True`만 추가했다. 기본19 ABI/memset 계약·회계/physical gate는 유지한다. 고정 PTX·module/함수/launch/unload4 ABI·기존16KiB·4096uint32 계산과 단회 원래 정리다. 최종 **2파일72 수집·실행·통과(신규21/기존51)/실패·오류·skip0·216 phase·exit0·정적4**이며 합성 CUDA 시험이다. 준비70은 더하지 않고 전체 수집/실행0이다.
+
+같은 승인 Spark580.178.04/원래 UID·boot/helper에서 새 권한/hook/host 설치 없이 **실제 고정 kernel1회·4096개 `3*i+7` 값 일치·CUDA28회(status0 25/예상600 3)**를 수용했다. GPU 전 원래 pidfd/birth·UID65532/cap0/NNP1, pending/명시 완료·module/memory/stream/context 정리·자식 exit0·부모 FD 원복·정리 오류0이다. 16KiB는 driver/JIT 내부 총 영향 상한이 아니다. 기존 host 설치23·제품4/Secret/Deployment UID·전체/비-release 해시 전후 일치, source2097 중 도구1/TEST1 외 기존2095·제품867/보호 자료/옛264 봉인 보존·최종 감사114/exit0이다.
+
+**미완료·다음 P1-O3/R2-A:** 이 kernel을 GPU 전 원래 capture/user cut부터 같은 native/GSP 자원 세대·실제 제품 source/S1/current/Raw/archive/headACK에 결속한다. 이번 계산 결과/SDK 정리·RM memory0을 physical/fence/정산으로 승격하지 않는다. 이어 적격 독립 allocation/end/fence/전체 FD-VMA·같은 사용자 GPU/LWS 비영 중앙 정산/지원 다중노드·진척/ETA/중지/drain→동일P2 전체 사용자/복구→고정P3/RC·RPO/RTO·최종 안정 source 전수다. 새 tenant/project/source/SQL/timeout 우회·완료 ALL/OS/DB 공급/이번 bare kernel 반복0·DB35 접근0·**첫 배포판 미완료**다.
+
+# v0.829 후속 공급 이력 — 실제 제품 DB 자격 격리·설치 checker/관리5역할 수용
 
 [계약·실제 결과·다음 작업](pilot-runtime-database-projection.md) · [최신 실제 증거](../evidence/pilot-runtime-database-rollout-2026-10-22.json).
 

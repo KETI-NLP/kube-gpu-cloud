@@ -1,6 +1,13 @@
 # 03 — 코드·시험 수정 위치 지도
 
-## v0.753 현재 — 실제 요청 포착에서 발견한 root 형태 보정
+## v0.829 후속 현재 — opt-in CUDA kernel 구성요소 시험
+
+[계약·실제 범위](../../design/cuda-kernel-qualification.md) · [증거](../../evidence/cuda-kernel-qualification-2026-10-22.json).
+
+- `scripts/cuda_stream_completion_fixture.py`: `run(..., kernel=True)`의 고정 PTX·4096uint32 출력·module/함수/launch/unload4 ABI, 원래 context/stream/event/16KiB·pid/thread 소유·현재성·불확실 cleanup 단회 소비. 기본 `kernel=False`의19 ABI/memset과 기존 결과 계약은 유지한다. 실제 runner가 대상/library를 먼저 고정하고 원래 child pidfd를 GPU 전에 보유해야 하며 import 자체는 CUDA를 로드하지 않는다.
+- `tests/test_cuda_kernel_completion_fixture.py`: 신규21개 합성 회귀. module/launch/unload 오류·데이터 불일치·현재 철회/checkpoint 유실·원래 pending child exit86/부모 EOF·잘못된 선택/누락 symbol·기본 ABI 보존. 기존 stream51과 합친72/216 phase가 최종 관련 수다. 실제 Spark kernel1회/4096값·정리는 별도 증거이며 제품 source-S1/physical/fence/정산 권위가 아니다.
+
+## v0.753 이력 — 실제 요청 포착에서 발견한 root 형태 보정
 
 - [실제 component/보정/잔여](../../design/gsp-root-request-actual-capture.md)·[봉인 증거](../../evidence/gsp-root-request-actual-capture-2026-10-19.json).
 - `gsp_allocation_origin.decode_snapshot`: 기존 ABI/current/CAS 결과 검사·client/count/length/reserved와 false 권위를 유지하면서 parent/object/class 모두0인 NV01_ROOT 요청만 추가 보존한다. 다른 선언/emitter/초기 map·loader·Free binding·중앙 회계는 불변이다.

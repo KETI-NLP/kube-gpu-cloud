@@ -1,5 +1,7 @@
 # v0.823 — 대기 중 자기 실행의 비정상 종료 검증
 
+후속 [실제 명시 CUDA kernel 실행 구성요소](cuda-kernel-qualification.md)는 기존 memset 경로를 유지한 별도 opt-in 검증이다. 아래 실제 abrupt/memset 이력을 kernel 실행이나 physical/fence·정산 수용으로 소급하지 않는다.
+
 [현재 상태](status.md) · [증거](../evidence/pending-stream-abrupt-exit-2026-10-21.json).
 
 기준 main `28865bc`/schema062. 생산 소스 `9e6d4f9`와 CUDA fixture를 바꾸지 않고, P1-O3/R2-A의 미검증 실패 경계인 **pending 상태에서 Python/CUDA 정리 없이 자기 프로세스가 종료되는 경우**를 실제 Spark에서 검사했다. 새 관측 모드·hook·physical profile·source·회계기는 없다. 아래 v796 정상 정리 시험을 다시 수용한 것으로 세지 않는다.

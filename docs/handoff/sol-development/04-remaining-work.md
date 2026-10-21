@@ -1,6 +1,14 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
-## v0.829 후속 현재 — 실제 자격 격리·관리5역할 완료, 실제 P1 잔여
+## v0.829 후속 현재 — 실제 kernel 구성요소 완료·original capture 결속 잔여
+
+[구현·실제 범위](../../design/cuda-kernel-qualification.md) · [검증](../../evidence/cuda-kernel-qualification-2026-10-22.json).
+
+memset/복사와 명시 사용자 kernel 검증의 차이를 닫았다. 기존 stream 도구의 명시 kernel 모드·단회 module 수명·기존16KiB/4096값 계약을 추가하고 최종 관련72/신규21·216 phase·실패/오류/skip0·정적4/exit0이다. 같은 Spark에서 실제 고정 kernel1회·4096값 일치·CUDA28(0:25/600:3)·원래 자식 pidfd/권한 축소/exit0·자기 자원 정리와 부모 FD 복원을 확인했다. 제품 source-S1/physical/중앙 정산 수용은 아니다. host23·제품4·UID/Secret/비-release·제품867/기존2095 source·보호 자료/옛264 봉인을 보존했다. source2097·전체0이며 준비70/다른 회귀를 합산하지 않는다.
+
+**다음 개발·시험 P1-O3/R2-A:** 이번 kernel 실행을 GPU 전 원래 capture/user cut부터 같은 native/GSP 세대와 제품 source/S1/current/내구 Raw/archive/headACK에 결속해 실제 module/kernel 수명을 대조한다. bare kernel/RM memory0/SDK 정리를 독립 물리·fence로 승격하거나 source를 소급 채택하지 않는다. 이어 exact580 적격 독립 allocation/end/fence/전체 FD-VMA·같은 사용자 GPU/LWS 비영 중앙 정산/지원 실제 다중노드·진척/ETA/중지/drain→동일P2 사용자/복구→고정P3/RC·RPO/RTO/최종 안정 source 전수다. Unknown의 새 source/tenant/project/SQL/timeout 우회·완료 ALL/OS/공급/이번 bare 시험 반복0·DB35 보존·**첫 배포판 미완료**다.
+
+## v0.829 후속 공급 이력 — 실제 자격 격리·관리5역할 완료, 실제 P1 잔여
 
 [실제 적용·실패 보존·경계](../../design/pilot-runtime-database-projection.md) · [검증](../../evidence/pilot-runtime-database-rollout-2026-10-22.json).
 
