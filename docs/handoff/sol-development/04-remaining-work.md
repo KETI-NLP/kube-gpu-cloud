@@ -1,6 +1,14 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
-## v0.829 후속 현재 — host census 실제 대조 완료·독립 driver/end/fence 잔여
+## v0.829 후속 현재 — 실제 original cgroup 종료 판독 완료·원래 driver/end/fence 잔여
+
+[제품 보정·실제 한계](../../design/original-cgroup-deleted-end.md) · [검증](../../evidence/original-cgroup-deleted-end-2026-10-22.json).
+
+실제 kernfs nlink2/양성 삭제 표시와 LOCAL1실패를 확인해 원래 held FD의 identity/표시/policy 대조를 추가했다. nlink0·현재 권한/Close/중앙 회계는 유지한다. 최종 관련253/신규23·759 phase/exit0·정적4, 실제 자기 cgroup/제한 자식의 live 거절·같은 pidfd 종료·Empty→Retired·경로 재생성/FD 교체 미채택·원복과 host23/제품4/Secret 보존이다. 첫 trial/controller1·조기 terminal0 오류·감사124+67·다른2098 source/보호 자료/옛106+91 보존·전체0·image829/GPU/기존 host/DB35/Unknown 변경0이다.
+
+**다음 개발·시험 P1-O3/R2-A:** 완료 host metadata·원래 kernel-object 종료를 original claim/current 및 원래 Root/descriptor·위임/지연 수명·독립 적격 driver/end/fence와 결속한다. 실제 공식 Begin/Ready/Create cut/Start current/retain/relay→source-S1/내구 Raw/archive/headACK·유실/재전송/재시작→같은 사용자 GPU/LWS 비영 중앙 정산·지원 실제 다중노드/진척·ETA/중지/drain→동일P2→고정P3/RC·RPO/RTO·최종 안정 source 전수다. 이번 Retired만으로 물리 반환을 발행하거나 끝난 지원 검사/ALL/OS/kernel/공급을 반복하지 않는다. 같은 승인 재요청·새 source/project/tenant/SQL/timeout Unknown 우회0·**첫 배포판 미완료**다.
+
+## v0.829 후속 이력 — host census 실제 대조 완료·독립 driver/end/fence 잔여
 
 [제품 보정·실제 한계](../../design/host-census-kernel-birth.md) · [검증](../../evidence/host-census-kernel-birth-2026-10-22.json).
 

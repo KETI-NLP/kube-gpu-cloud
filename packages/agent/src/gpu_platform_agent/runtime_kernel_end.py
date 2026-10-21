@@ -62,17 +62,27 @@ def pidfd_exit(handle):
 
 
 def cgroup_end(handle):
-    """Positive held kernfs unlink OR still-owned recursively empty cgroup2."""
+    """Positive held kernfs unlink OR still-owned recursively empty cgroup2.
+
+    kernfs can report a deleted directory's nlink as subdirs+2. Its SAME held
+    FD's exact kernel d_path deletion marker is positive dentry unlink, not a
+    missing/recreated pathname. Keep original cgroup2/inode and policy checks;
+    neither this marker nor an empty cgroup establishes GPU physical return.
+    """
     check(type(handle) is CgroupHandle and handle.owner_pid == os.getpid())
     check(
         handle.fd is not None and (handle.group, handle.original, handle.owner_pid) == handle.policy
     )
     fd, original = handle.fd, handle.original
+    policy = handle.policy
     check(CgroupIdentity.read(fd) == original)
     before = os.fstat(fd)
-    if before.st_nlink == 0:
+    path = "/sys/fs/cgroup" + (handle.group if handle.group != "/" else "")
+    link = None if before.st_nlink == 0 else os.readlink(f"/proc/self/fd/{fd}")
+    if before.st_nlink == 0 or link == path + " (deleted)":
         state = "Retired"  # Original kernel inode unlink, NOT missing pathname.
     else:
+        check(link == path)
         check(handle.inspect() == original)
         file = os.open("cgroup.events", os.O_RDONLY | os.O_CLOEXEC | os.O_NOFOLLOW, dir_fd=fd)
         try:
@@ -91,6 +101,13 @@ def cgroup_end(handle):
         state = "Empty"
     check(CgroupIdentity.read(fd) == original)
     check(os.fstat(fd).st_nlink == before.st_nlink and handle.fd == fd)
+    if link is not None:
+        check(os.readlink(f"/proc/self/fd/{fd}") == link)
+    check(
+        handle.fd == fd
+        and handle.policy == policy
+        and (handle.group, handle.original, handle.owner_pid) == policy
+    )
     return {"state": state, "identity": original.__dict__.copy()}
 
 

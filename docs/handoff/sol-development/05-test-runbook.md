@@ -1,6 +1,16 @@
 # 05 — 개발·시험·빌드·증거 기록 실행 안내
 
-## v0.829 후속 현재 — kernel tick0 재현·실제 host metadata·최종429
+## v0.829 후속 현재 — original cgroup 삭제 판독·최종253·실제 원복
+
+[계약·실제 범위](../../design/original-cgroup-deleted-end.md) · [검증](../../evidence/original-cgroup-deleted-end-2026-10-22.json).
+
+고정 source2101의 관련7파일253 수집·실행·통과/신규23·759 phase·실패/오류/skip0·경고2·원래 pytest/driver exit0·정적4다. 신뢰 Python·offline/원래 cache·umask022·새 /tmp root에서 `test_runtime_cgroup_deleted_end.py`, `test_runtime_kernel_end.py`, `test_runtime_anchor_only.py`, `test_runtime_gpu_allocation_retired.py`, `test_runtime_gpu_allocation_end.py`, `test_runtime_gpu_fence_fact.py`, `test_runtime_gpu_physical_fact.py`를 실행했다. PostgreSQL은 새 /tmp fixture만·종료 후 pidfile0·DB35 접근0이며 whole project 수집/실행0이다. 수정 전1실패와 이전429는 합산하지 않는다.
+
+첫 실제 trial은 live/pidfd/Empty 뒤 harness nlink0 단언에서 controller1이며, 조기 terminal JSON0을 성공으로 쓰지 않는다. 별도 빈 cgroup의 전후 nlink2·원래 FD/inode/cgroup2·정확한 커널 삭제 표시를 보존했다. 보정 실제는 자기 cgroup 경로2inode/제한 자식1의 원래 pidfd·Empty→Retired·경로/FD 교체 거절/같은 duplicate 복원·자기 자원 원복과 host23/제품4/Secret 전후 보존, 원래 tool/controller/remote exit0를 대조했다. 장치/GPU API/hook/권한/기존 host/제품/DB 변경0이다. 이것을 product claim/S1/GPU fence/물리/정산 수용으로 표시하지 않는다.
+
+감사124+67/SHA `f544170e082ea1d0d79de6ff36e435a186ea8672a235879129cefaa2b6403059`, 다른2098 source·SQL62/lock/원본11/동결45·옛106+91 봉인을 대조했다. 다음은 original claim/current·원래 driver/end/fence 결속과 실제 source-S1/Raw/archive/headACK·같은 사용자 중앙 정산/다중노드다. 완료 판독/ALL/OS/공급 반복·Unknown 우회0·설치 image829 변경0이다.
+
+## v0.829 후속 이력 — kernel tick0 재현·실제 host metadata·최종429
 
 [계약·실제 범위](../../design/host-census-kernel-birth.md) · [검증](../../evidence/host-census-kernel-birth-2026-10-22.json).
 

@@ -1,6 +1,14 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
-## v0.829 후속 현재 — 실제 census를 막은 kernel tick0 가정 보정
+## v0.829 후속 현재 — 삭제 객체를 nlink0으로만 판정하던 가정 보정
+
+[변경·실제 범위·한계](original-cgroup-deleted-end.md) · [검증](../evidence/original-cgroup-deleted-end-2026-10-22.json).
+
+현재 kernel의 unlink 뒤 nlink2·같은 held FD의 커널 삭제 표시를 실제 진단했다. 기존 nlink0은 보존하고 원래 cgroup2/inode/정확한 표시·FD/policy 전후 일치로만 Retired를 읽는다. 경로 부재·실패를 양성으로 채우거나 새 MainPID/경로를 채택하지 않는다. 생산1/TEST2·최종 관련253/신규23·759 phase/exit0·정적4다. 실제 자기 cgroup/제한 자식에서 live→Empty→Retired·경로/FD 교체 거절과 원복을 수용했다.
+
+첫 trial의 단언 실패/controller1과 조기 terminal0 오류·LOCAL1실패는 별도 보존한다. 감사124+67·다른2098 source/보호 자료/옛106+91·host23/제품4/Secret 보존·전체0·image829 변경0이다. 다음은 original claim/current·원래 driver/end/fence 결속→실제 source-S1/중앙 정산/다중노드→동일P2→고정P3/RC다. 완료 metadata/retired 판독·ALL/OS/공급 반복·Unknown 우회0·첫 배포판 미완료다.
+
+## v0.829 후속 이력 — 실제 census를 막은 kernel tick0 가정 보정
 
 [변경·실제 범위·한계](host-census-kernel-birth.md) · [검증](../evidence/host-census-kernel-birth-2026-10-22.json).
 

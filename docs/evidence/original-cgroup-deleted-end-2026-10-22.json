@@ -1,0 +1,78 @@
+{
+  "version": "0.829-followup", "date": "2026-10-22", "base_commit": "ae45347", "schema": 62,
+  "ticket": "P1-O3/R2-A original held cgroup2 FD unlink and retained pidfd actual components",
+  "evidence_level": "LOCAL synthetic cgroup/BPF/driver and original process/DB regression; actual approved own Spark cgroup/child typed kernel-object lifecycle. NOT original product claim/source-S1, independent GPU fence/physical return or LWS settlement",
+  "source": {
+    "files": 2101, "production_files_changed": 1, "existing_TEST_files_changed": 1, "new_TEST_files": 1,
+    "other_existing_files_unchanged": 2098,
+    "manifest_sha256": "dc3a0352bc6dad529ffc9a4d53015fa8b13be3b3add3531e12fb8113fcf0a3dd",
+    "SQL001_062_uv_lock_original11_frozen45_and_prior106_plus91_seal_preserved": true,
+    "deployed_image829_changed": false
+  },
+  "contract": {
+    "legacy_nlink0_positive_preserved": true,
+    "nonzero_nlink_requires_same_held_cgroup2_inode_and_exact_original_kernel_deleted_marker": true,
+    "original_FD_identity_link_and_policy_bracketed": true,
+    "missing_path_or_ENOENT_or_new_PID_adoption_is_success": false,
+    "same_Retired_Empty_wire_and_existing_current_journal_accounting": true,
+    "GPU_driver_fence_physical_or_accounting_authority_from_marker": false
+  },
+  "final_related": {
+    "files": 7, "collected": 253, "executed": 253, "passed": 253,
+    "new_cases": 23, "existing_cases": 230, "failed": 0, "errors": 0, "skipped": 0,
+    "warnings": 2, "phase_reports": 759, "pytest_exit": 0, "driver_exit": 0,
+    "literal_ID_phase_JUnit_source_terminal_matched": true, "static_four_exit0": true
+  },
+  "before_fix_preserved": {
+    "local_regression_collected": 1, "local_regression_failed": 1, "local_regression_exit": 1,
+    "first_actual_success": false, "first_actual_stage": "original-unlink",
+    "first_actual_error": "AssertionError", "first_actual_original_child_exit": 0,
+    "first_actual_live_pidfd_and_Empty_checks_passed": true,
+    "first_actual_harness_nlink_assert_preceded_product_retired_read": true,
+    "first_failure_exact_scalar_not_retained_not_reconstructed": true,
+    "first_actual_controller_exit": 1, "first_actual_remote_command_exit": 0,
+    "premature_first_terminal_JSON_controller_exit0_NOT_trusted": true,
+    "separate_own_empty_cgroup_diagnostic": {
+      "before_nlink": 2, "after_nlink": 2, "identity_equal": true,
+      "same_FD_exact_deleted_marker": true, "fstatfs_return": 0, "fstatfs_magic": 1667723888,
+      "events_open_errno": 2, "ENOENT_is_NOT_positive_authority": true,
+      "own_cgroup_removed": true
+    },
+    "earlier429_failed1_and_partial_actual_not_added": true
+  },
+  "actual_fixed": {
+    "node": "spark-6bd6", "driver": "580.178.04", "kernel": "7.0.0-1019-nvidia",
+    "same_current_UID_boot_helper_subject_and_approved_scope_verified": true,
+    "success": true, "controller_and_remote_exit": 0,
+    "own_child_processes": 1, "own_cgroup_path_incarnations": 2,
+    "memory_max": 2147483648, "pids_max": 64,
+    "child_UID_GID": 65532, "child_capabilities_all_zero": true, "NoNewPrivs": true,
+    "typed_original_cgroup_and_pidfd_held_before_exit": true,
+    "live_anchor_only_and_live_pidfd_populated_end_rejection": true,
+    "original_child_exit": 0, "same_pidfd_positive_after_reap_and_cgroup_Empty": true,
+    "unlinked_original_nlink": 2, "same_FD_exact_kernel_deleted_marker_and_Retired": true,
+    "same_path_new_inode_NOT_adopted": true,
+    "replaced_cgroup_FD_and_pidfd_rejected": true,
+    "only_same_retained_duplicates_restore_original_objects": true,
+    "own_child_FDs_cgroups_and_parent_controls_siblings_restored": true,
+    "host23_product4_UID_Secret_full_nonrelease_hashes_preserved": true,
+    "source_modules_in_memory_only": 4,
+    "GPU_device_API_hook_privilege_existing_host_product_DB35_or_foreign_task_signals": 0,
+    "automatic_retry_or_timeout_kill": false
+  },
+  "audit": {
+    "file": "/tmp/gp835-original-end.mjYUFExo/audit-result.json",
+    "sha256": "f544170e082ea1d0d79de6ff36e435a186ea8672a235879129cefaa2b6403059",
+    "local_and_original_trial_diagnostic_references": 124, "actual_fixed_references": 67, "exit": 0
+  },
+  "whole_project_collection_and_execution_this_increment": 0, "new_pg_pidfiles": 0,
+  "production_DB35_Unknown_Credit_slot_or_manual_SQL_writes": 0,
+  "original_product_claim_source_S1_independent_GPU_fence_physical_or_settlement_accepted": false,
+  "remaining": [
+    "Bind actual host metadata and original kernel-object end components to original claim/current, qualified Root/descriptor/delegated/deferred driver lifetime and independent GPU end/fence",
+    "Official original execution source-S1/durable Raw/archive/headACK/loss/replay/restart",
+    "Same-user nonzero central GPU/LWS settlement and supported real multinode/progress/ETA/stop/drain",
+    "Same-install P2 official user/recovery and fixed P3/RC/RPO-RTO/final stable-source full regression"
+  ],
+  "first_release_complete": false
+}

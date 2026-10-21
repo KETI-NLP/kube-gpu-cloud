@@ -1,6 +1,14 @@
 # GPT-5.6-Sol High 개발 인계서
 
-## v0.829 후속 현재 — kernel tick0 보정·실제 host census 완료 범위
+## v0.829 후속 현재 — 원래 cgroup 삭제 판독·실제 retained FD 종료 수용 범위
+
+[최신 계약·다음 작업](../../design/original-cgroup-deleted-end.md) · [검증](../../evidence/original-cgroup-deleted-end-2026-10-22.json).
+
+삭제 뒤에도 nlink2인 실제 kernfs 특성을 확인해 원래 held cgroup2 FD의 정확한 커널 삭제 표시/identity/policy 대조를 추가했다. legacy nlink0·wire/Close/current/회계는 유지하며 경로 부재/ENOENT를 성공으로 삼지 않는다. **최종 관련7파일253 수집·실행·통과/신규23·759 phase·실패/오류/skip0·exit0·정적4**다. 같은 승인 Spark 자기 cgroup/제한 자식의 live 거절·원래 pidfd 종료·Empty→Retired·경로/FD 교체 미채택·자기 자원 원복과 host23/제품4/Secret 보존을 실제 확인했다. 첫 trial/controller1·조기 terminal0 오류/LOCAL1실패·감사124+67·source2101/보호 자료 보존·전체0·image829/GPU/기존 host/DB35/Unknown 변경0이다.
+
+다음은 완료 host metadata·kernel-object 종료를 original claim/current·원래 Root/descriptor·위임/지연·독립 driver/end/fence와 결속→실제 source-S1/Raw/archive/headACK·유실/재전송/재시작→같은 사용자 GPU/LWS 비영 중앙 정산/지원 다중노드→동일P2/P3/RC·최종 안정 source 전수다. Retired만으로 물리 반환을 추정하지 않는다. 완료 판독/ALL/OS/공급 반복·동일 승인 재요청·Unknown 우회0·첫 배포판 미완료다.
+
+## v0.829 후속 이력 — kernel tick0 보정·실제 host census 완료 범위
 
 [최신 계약·다음 작업](../../design/host-census-kernel-birth.md) · [검증](../../evidence/host-census-kernel-birth-2026-10-22.json).
 

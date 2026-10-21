@@ -96,6 +96,7 @@ def group(monkeypatch):
         )
 
     monkeypatch.setattr(end.os, "fstat", stat)
+    monkeypatch.setattr(end.os, "readlink", lambda _: "/sys/fs/cgroup" + held.group)
     monkeypatch.setattr(end.os, "open", lambda *args, **kwargs: 124)
     monkeypatch.setattr(end.os, "close", lambda _: None)
     reads = []

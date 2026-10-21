@@ -1,6 +1,14 @@
 # 03 — 코드·시험 수정 위치 지도
 
-## v0.829 후속 현재 — runtime 신원과 host kernel birth parser 분리
+## v0.829 후속 현재 — 같은 cgroup FD의 양성 삭제 표시
+
+[계약·실제 범위](../../design/original-cgroup-deleted-end.md) · [증거](../../evidence/original-cgroup-deleted-end-2026-10-22.json).
+
+- `runtime_kernel_end.py::cgroup_end`: legacy nlink0 유지·원래 cgroup2/inode/owner/mode와 정확한 held FD magiclink의 삭제 표시를 전후 대조한다. live는 원래 경로/empty events 유지, 마지막 FD/owner/group/original/policy도 확인한다. wire/회계/새 권위0이다.
+- 신규 `test_runtime_cgroup_deleted_end.py`23개·기존 kernel-end fixture1보정. 관련7파일253/759 phase/exit0·정적4, 실제 Spark 자기 cgroup/제한 자식의 원래 pidfd·Empty/Retired·경로/FD 교체 거절은 kernel-object 구성요소이며 GPU/fence/S1/정산 수용이 아니다.
+- source2101 중 생산1/기존TEST1/신규TEST1 외2098·보호 자료/옛106+91 보존·전체0·설치 image829 미반영이다. 다음은 original claim/current·원래 driver/end/fence·실제 source-S1/중앙 정산 결속이다.
+
+## v0.829 후속 이력 — runtime 신원과 host kernel birth parser 분리
 
 [계약·실제 범위](../../design/host-census-kernel-birth.md) · [증거](../../evidence/host-census-kernel-birth-2026-10-22.json).
 

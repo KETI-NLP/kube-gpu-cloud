@@ -1,4 +1,14 @@
-# v0.829 후속 현재 — kernel tick0 오거절 보정·실제 host FD/VMA 대조 완료
+# v0.829 후속 현재 — 원래 cgroup 삭제 판독 보정·실제 Empty/Retired와 FD 교체 거절
+
+[제품 변경·실제 범위·다음 작업](original-cgroup-deleted-end.md) · [검증](../evidence/original-cgroup-deleted-end-2026-10-22.json).
+
+현재 Spark kernfs는 unlink 뒤에도 nlink2를 보존했다. 첫 실제 trial의 live/원래 pidfd 종료/Empty 성공 뒤 harness nlink0 단언 실패·controller1/remote0·조기 terminal JSON0 오류를 보존했다. 별도 빈 cgroup 진단의 같은 FD/inode/cgroup2·정확한 커널 삭제 표시와 LOCAL1실패로 결함을 대조했다. 생산1/기존TEST1/신규TEST1로 기존 nlink0은 유지하고 같은 원래 FD의 정확한 삭제 표시/identity/policy 전후 대조를 추가했다. path404/ENOENT·새 PID/경로 채택·회계/물리 가드 변경0이다.
+
+**최종 관련7파일253 수집·실행·통과(신규23)/759 phase·실패/오류/skip0·원래 pytest/driver exit0·정적4**다. 같은 승인 pod의 자기 cgroup 경로2순차inode/제한 자식1에서 live 거절·자식0/같은 pidfd 양성 종료·Empty→Retired(nlink2)·경로 재생성 미채택·cgroup FD/pidfd 교체 거절을 실제 확인했다. 자기 자원/부모 FD/controls/siblings 원복·host23/제품4/Secret 전후 보존, GPU/장치/hook/권한/기존 host/제품/DB35/Unknown 변경0이다. 감사124+67·source2101 중 다른2098/보호 자료/옛106+91 봉인 보존·전체0·image829 미반영이다.
+
+**다음 P1-O3/R2-A 개발·시험:** 완료한 host metadata·원래 kernel-object 종료 구성요소를 original claim/current·원래 Root/descriptor/위임/지연 수명·적격 독립 driver/end/fence와 결속한다. 실제 사용자 source-S1/Raw/archive/headACK·유실/재전송/재시작→같은 사용자 GPU/LWS 비영 중앙 정산/지원 다중노드→동일P2→고정P3/RC·RPO/RTO·최종 안정 source 전수다. 이번 Retired를 GPU 물리 반환으로 승격하지 않고 지원 여부/완료 ALL/OS/kernel/capture/공급 반복·동일 승인 재요청·Unknown 우회0·**첫 배포판 미완료**다.
+
+# v0.829 후속 이력 — kernel tick0 오거절 보정·실제 host FD/VMA 대조 완료
 
 [제품 변경·실제 범위·다음 작업](host-census-kernel-birth.md) · [검증](../evidence/host-census-kernel-birth-2026-10-22.json).
 

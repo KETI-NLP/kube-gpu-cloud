@@ -1,5 +1,9 @@
 # v0.443 — original pidfd·cgroup kernel 종료와 기존 Close 재사용
 
+2026-10-22 후속: [원래 cgroup FD의 삭제 판독](original-cgroup-deleted-end.md)에서 현재 pilot의
+nlink2/커널 삭제 표시와 실제 Empty→Retired·경로/FD 교체 거절을 검증했다. 아래443의 nlink0 전용
+구현과 실제 kernel 미수용 설명은 이력이다. 새로운 GPU 물리/source-S1/정산 수용을 뜻하지 않는다.
+
 기준 `e1f737061dfec53d7716838e7b771e8a586caf8e`/개발443/schema062.
 [status](status.md)/[검증](../evidence/runtime-gpu-allocation-retired-v0443-2026-10-08.json).
 actual 제품435·AMD capsule436은 직전 확인 이력이다. 이번 actual 연결/배포/host 변경은 없다.
