@@ -1,6 +1,16 @@
 # 05 — 개발·시험·빌드·증거 기록 실행 안내
 
-## v0.829 현재 — 원래 전수 종료·fork FD TEST 경쟁·설치 기록
+## v0.829 현재 — 고정 전수27381 통과·실제 공급/적용 검증
+
+[실제 절차·실패/수용 경계](../../design/candidate829-live-supply.md) · [종료 감사](../../evidence/candidate829-live-supply-2026-10-21.json).
+
+원래 session65345/observer29866은 source2093 `31528b1e`를 고정한 채 실제 exit0으로 종료했다.901/27381 수집·실행·통과/실패·오류·skip0·82143 phase/8driver exit0·원래 cache 입력·literal child collection/JUnit·새 PG pidfile0·보호 해시를 감사10045 exit0/100자료에서 대조했다. 시간/조용함에 따른 신호·재시작0이며 옛 실패/관련/LOCAL을 합산하지 않는다.
+
+현재 대상 GET31→새 private 자격/계획·dry-run4→**원래 TLS PID/birth/소유 LISTEN 확인 후 Pod 생성**→원래 서버/Pod 실제 종료→전송/ref-content→nonroot/no-hostPath CPU smoke→원래 journal의 상태 기반 UID 정리/receipt→제품 dry-run5/CAS replace5/Ready4·일반7/init7/restart0·non-release 보존→새 API TLS GET7을 수용했다. 첫 서버/Pod 순서 오류와 원래 UID4 정리 후 새 attempt, 조기 verify/receipt·완료 뒤 추가 DeleteNext·private 기록 오류를 보존한다. 임시 UID9/API 부재는 물리 반환이나 Credit 권위가 아니다. 성공한 import receipt를 부분 생성 정리의 전제로 추가하지 않되 현재 권한/UID/head CAS·UnknownCreate/교체 보호는 유지한다. 공급 신규 pytest0이며 LOCAL11/40·실제312자료를 시험 수에 더하지 않는다.
+
+실제 API 관측09:22:14Z의 Unknown rev6/held180/tenant 차단·quota6범위2/2·만료 Ready와 원래 signed 입력 공백은 미해결이다. 다음은 같은 설치의 실제 source-S1/독립 물리 증거/같은 사용자 GPU·LWS 비영 정산·지원 다중노드→동일P2→고정P3/RC·복구/최종 안정 source 전수다. 문서-only 기록으로 후보 label/이미지를 재빌드하거나 완료 전수를 반복하지 않는다. 실제 제품 코드가 바뀌면 관련 및 최종 안정 source 전수를 새 결과로 수행한다. **첫 배포판 미완료**다.
+
+## v0.829 이력 — 원래 전수 종료·fork FD TEST 경쟁·설치 기록
 
 [원인·직접 재현·실제 결과](../../design/task-file-fork-fixture.md) · [종료 감사](../../evidence/task-file-fork-fixture-2026-10-21.json).
 

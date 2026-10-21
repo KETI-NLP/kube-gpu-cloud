@@ -1,6 +1,14 @@
 # GPT-5.6-Sol High 개발 인계서
 
-## v0.829 현재 — 전수 종료·fork FD 시험 보정·실제 비활성 설치 기록
+## v0.829 현재 — 전수27381 통과·실제 공급·제품829 적용
+
+[실제 결과·수용 경계·다음 티켓](../../design/candidate829-live-supply.md) · [증거](../../evidence/candidate829-live-supply-2026-10-21.json).
+
+고정2657/source2093 `31528b1e`의901/27381 수집·실행·통과/실패·오류·skip0·82143 phase/8driver·coordinator·observer exit0·새 PG 정리와 보호 해시를 감사했다. 시험 신호/중단/재시작0이며 옛 실패/관련/LOCAL 결과를 합산하지 않는다. 같은 이미지의 실제 TLS/import/ref-content·nonroot/no-hostPath CPU smoke·원래 임시 UID9 정리 뒤 최신 dry-run5/CAS replace5로 제품829 Ready4/일반7·init7/restart0·기존 UID/non-release 보존을 확인했다. 첫 연결 거절·private/조기 검증 오류는 봉인312에 보존한다. 공급 신규 pytest0·제품 bytes/후보 label 변경0이다.
+
+새 API GET7 시점09:22:14Z의 Unknown rev6/held180·tenant 차단/GPU quota6범위2/2/만료 Ready는 그대로다. 다음 P1-O3/R2-A는 원래 signed 복구 입력/적격 위험 분리 경로·실제 원래 source/S1/current/Raw/archive/headACK·독립 물리 증거·같은 사용자 GPU/LWS 비영 중앙 정산/지원 다중노드→동일P2→고정P3/RC·복구/최종 안정 source 전수다. 새 source/project/tenant/SQL/timeout/fixture로 우회하거나 설치/OS/ALL을 반복하지 않는다. **첫 배포판 미완료**다.
+
+## v0.829 이력 — 전수 종료·fork FD 시험 보정·실제 비활성 설치 기록
 
 [실제 결과·보정·다음 시험](../../design/task-file-fork-fixture.md) · [증거](../../evidence/task-file-fork-fixture-2026-10-21.json).
 

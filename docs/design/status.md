@@ -1,4 +1,16 @@
-# v0.829 현재 — 전수 종료·fork FD 시험 보정·비활성 설치 기록
+# v0.829 현재 — 전수27381 통과·실제 이미지 공급·API/worker 적용
+
+[실제 결과·실패 보존·다음 티켓](candidate829-live-supply.md) · [검증](../evidence/candidate829-live-supply-2026-10-21.json).
+
+고정 `2657e1d`/source2093 `31528b1e`의 **901파일27381 수집·실행·통과/실패·오류·skip0·82143 phase·8driver/coordinator/observer exit0**를 독립 감사했다. 원래 ID/입력/JUnit/새 PG 정리·보호 해시를 대조했고 시험 신호/중단/재시작0이다. 옛 실패27380·관련193·LOCAL2를 합산하지 않는다.
+
+같은 승인 workstation1에서 실제 TLS/archive·원래 import Pod Succeeded/exit0·ref/content·nonroot/no-hostPath CPU smoke를 수용했다. 첫 서버/Pod 순서 오류·연결 거절·조기 verify/receipt·완료 뒤 추가 정리 거절·private 기록 오류를 보존하고, 원래 UID4 정리 뒤 서버 LISTEN 선확인의 새 attempt로 재시도했다. 전체 임시 UID9 모두 정리/부재 receipt를 남겼다. 최신 server dry-run5와 공식 CAS replace5 후 **제품 Ready4/일반 컨테이너7·init7/restart0/image829**, 기존 UID와 DB/OIDC/TLS/archive 비-release material 보존을 확인했다. 봉인312/audit5714 exit0이며 공급 신규 pytest0·생산/TEST/산출물 bytes·새 label 변경0이다.
+
+새 API TLS GET7의 `2026-10-21T09:22:14.322712Z` 현재는 기존 **ExecutionUnknown/rev6·held180µC/charged0·tenant 차단·GPU quota6범위2/2·만료 Ready**다. 이미지 적용/CPU/404는 물리/fence/사용자 GPU·LWS 정산 권위가 아니다. DB35·임의 SQL/Unknown 해제·새 RBAC/host hook·완료 Spark prefix 재설치/OS·ALL 반복0이다.
+
+**다음 P1-O3/R2-A:** 원래 signed 복구 입력 또는 구체적인 위험 분리/적격 복구 경로를 현재 상태와 대조하고, 실제 원래 source/S1/current/Raw/archive/headACK·유실/재전송/재시작·독립 allocation/end/fence/전체 FD-VMA·같은 사용자 GPU/LWS 비영 중앙 정산/지원 다중노드→동일P2→고정P3/RC·복구/최종 안정 source 전수를 수용한다. 새 source/project/tenant/SQL/timeout/fixture로 현재 차단을 우회하지 않는다. **첫 배포판 미완료**다.
+
+# v0.829 이력 — 전수 종료·fork FD 시험 보정·비활성 설치 기록
 
 [원인·실제 결과·설치 경계·다음 시험](task-file-fork-fixture.md) · [증거](../evidence/task-file-fork-fixture-2026-10-21.json).
 

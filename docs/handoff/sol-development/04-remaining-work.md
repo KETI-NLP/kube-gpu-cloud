@@ -1,6 +1,14 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
-## v0.829 현재 — 전수 종료·TEST 준비 경쟁 보정·실제 수용 잔여
+## v0.829 현재 — 전수와 실제 공급 완료·P1 실제 권위/정산 잔여
+
+[실제 결과·실패 보존·현재 경계](../../design/candidate829-live-supply.md) · [증거](../../evidence/candidate829-live-supply-2026-10-21.json).
+
+고정2657/source2093 `31528b1e`의901/27381 수집·실행·통과/실패·오류·skip0·82143 phase/8driver exit0·실제 종료/새 PG/보호 해시를 감사했다. 같은 승인 대상의 TLS/import/ref-content·CPU smoke·원래 UID9 정리·최신 dry-run5/공식 CAS replace5와 제품829 Ready4/컨테이너7·init7/restart0·기존 UID/non-release 보존을 수용했다. 첫 연결 거절·private 기록/조기 검증·정리 거절을 보존했으며 봉인312/공급 pytest0·생산/TEST/산출물 bytes 변경0이다. 이 전수/반입/API 반영을 다시 다음 작업으로 반복하지 않는다.
+
+**다음 P1-O3/R2-A 필수 증분:** 현재 Unknown rev6/held180µC·tenant 차단·GPU quota6범위2/2/만료 Ready와 원래 signed bootstrap/S1 입력 공백을 적격 복구 입력 또는 구체적으로 위험 분리된 수용 경로와 대조한다. 승인 자체를 누락 원문/물리 authority로 쓰지 않는다. 실제 원래 source/S1/current/내구 Raw/archive/headACK·유실/재전송/재시작·적격 독립 allocation/end/fence/전체 FD-VMA·같은 사용자 GPU/LWS 비영 중앙 정산/지원 다중노드→동일 설치P2 사용자·복구 여정→고정P3/RC·RPO/RTO·최종 안정 source 전수가 남는다. 새 source/project/tenant/SQL/timeout/fixture로 차단을 우회하지 않고 완료 OS/ALL·Spark prefix 설치·bare 진단·선택 기능을 반복하지 않는다. **첫 배포판 미완료**다.
+
+## v0.829 이력 — 전수 종료·TEST 준비 경쟁 보정·실제 수용 잔여
 
 [원인·실제 결과·설치 경계](../../design/task-file-fork-fixture.md) · [증거](../../evidence/task-file-fork-fixture-2026-10-21.json).
 

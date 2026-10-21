@@ -1,6 +1,16 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
-## v0.829 현재 — TEST 준비 경쟁만 보정·실제 설치와 제품 수용 구분
+## v0.829 현재 — 같은 산출물 실제 공급·부분 정리와 성공 조건 분리
+
+[실제 결과·실패 보존·다음 시험](candidate829-live-supply.md) · [증거](../evidence/candidate829-live-supply-2026-10-21.json).
+
+고정2657/source2093의 전수901/27381·3phase82143/8driver·coordinator·observer exit0를 끝까지 유지·감사했다. 같은 이미지829를 재빌드/재label 없이 실제 TLS/import/ref-content·CPU smoke·원래 UID9 정리 후 최신 dry-run5/공식 CAS replace5로 제품 Ready4/일반7·init7/restart0에 반영했다. 원래 UID와 DB/OIDC/TLS/archive 비-release 설정을 보존했다. 공급 신규 pytest0·생산/TEST bytes 변경0이다.
+
+기존 공식 부분 생성 정리는 성공한 import receipt가 아니라 원래 journal/current authority/알려진 UID/head CAS를 근거로 한다. private adapter의 불필요한 성공 전제만 제거했고 UnknownCreate·교체 보호는 그대로다. 첫 서버/Pod 순서 오류를 실패로 보존·알려진 UID 정리 후, 새 attempt에서 자기 서버 LISTEN을 확인하고 실행했다. 조기 검증/receipt·완료 뒤 추가 정리 거절·로컬 기록 오류도 남긴다. bare 종료/404·LOCAL11/40·실제 공급312자료를 물리/fence/정산 권위로 승격하지 않는다.
+
+새 API GET7 현재 Unknown rev6/held180µC·tenant 차단·quota6범위2/2/만료 Ready·원래 signed 복구 입력 공백은 공급 성공으로 풀리지 않는다. 다음 P1-O3/R2-A 적격 원래 입력/위험 분리 복구·실제 source-S1/독립 증거·같은 사용자 GPU/LWS 비영 정산/지원 다중노드→동일P2→고정P3/RC·복구/최종 안정 source 전수 범위를 유지한다. 새 source/project/tenant/SQL/timeout 우회·완료 OS/ALL·설치/전수 반복·선택 기능 확대는 없다. **첫 배포판 미완료**다.
+
+## v0.829 이력 — TEST 준비 경쟁만 보정·실제 설치와 제품 수용 구분
 
 [실제 결과·최소 보정·다음 시험](task-file-fork-fixture.md) · [검증](../evidence/task-file-fork-fixture-2026-10-21.json).
 
