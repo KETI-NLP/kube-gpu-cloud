@@ -1,6 +1,16 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
-## v0.829 후속 현재 — 기존 CAS rollback/replay·idle worker 교체 보존 완료
+## v0.829 후속 현재 — 기존 승인 실제 백업의 격리 복원·현재성 한계 확인
+
+[실제 복구 범위·절차](../../design/pilot-authority-default.md#후속-기존-승인-백업의-실제-데이터-격리-복원) · [검증](../../evidence/pilot-existing-backup-restore-2026-10-22.json).
+
+기존 private719449byte archive를 새 /tmp PG에만 실제 복원했다. schema062/149지문·원장/Credit/Unknown 보존, 계획 재시작·손상 헤더 거절 뒤 동일 hash·fixture 정상 종료를 확인했다. 실제 원본 READ ONLY snapshot2개의149지문은 같고 제품Ready4/PG UID·PVC·비release/OIDC도 유지했다. 임시 감사 UID4 정리·독립 부재다. 관련5파일56수집/실행/통과·168 phase/exit0·전체0·생산/TEST/SQL0이다. 합성 TEST의 populated graph를 실제 비영 정산으로 취급하지 않는다.
+
+**독립 P3 잔여:** 현재 DB의 새 private dump 목적지가 자동 보안 검토에서 별도 명시 승인 대상으로 거절돼 새 dump는0이다. 기존 승인 archive는 현재 source 등록/감사/멱등성6개 지문과 달라 최신 백업으로 수용하지 않는다. 새 목적지 명시 승인 후 같은 source UID의 READ ONLY dump→별도 새 /tmp restore→동일 시점149지문/원장/Credit/Unknown 일치와 외부 archive/spool·키/epoch/cursor/TLS/OIDC custody를 검증한다. 기존 archive 원복·임의 role/ACL 생성/activation·DB35 접촉0이다. RPO/RTO·provider WAL/PITR/서비스 복구는 이번 미수용이다.
+
+**P1-O3/R2-A 및 첫 배포판 잔여:** 적격 원래 복구 또는 구체 공유 물리 위험 분리·현재 scope→같은 원래 live frame의 source-S1/Raw/archive/headACK·유실/재시작→같은 사용자 실제 GPU/LWS 비영 정산·지원 다중노드, 동일P2 공식 사용자/제한 자격/복구와 고정P3 동시/in-flight 장애/최종 안정 source 전수다. 완료 image 공급/rollback/idle worker/기존 archive 복원·OS/ALL/동일 승인 반복과 새 source-tenant/SQL/timeout Unknown 우회0·첫 배포판 미완료다.
+
+## v0.829 후속 이력 — 기존 CAS rollback/replay·idle worker 교체 보존 완료
 
 [절차·실제 한계](../../design/pilot-authority-default.md#후속-실제-rollback과-worker-pod-교체-보존) · [검증](../../evidence/pilot-rollback-restart-2026-10-22.json).
 

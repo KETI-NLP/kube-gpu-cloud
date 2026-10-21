@@ -1,4 +1,16 @@
-# v0.829 후속 현재 — 실제 rollback/재적용·worker 교체와 DB 상태 보존 검증
+# v0.829 후속 현재 — 기존 승인 백업의 실제 데이터 격리 복원·원본 보존
+
+[범위·운영 절차·잔여](pilot-authority-default.md#후속-기존-승인-백업의-실제-데이터-격리-복원) · [검증](../evidence/pilot-existing-backup-restore-2026-10-22.json).
+
+기존 승인 private 백업719449bytes를 보존한 채 새 /tmp PostgreSQL에만 복원했다. custom archive/선택 TOC1291·pg_restore exit0/schema062·143table+6sequence=149지문·기존 원장/Credit 재계산을 확인했다. 계획된 fixture 재시작과 손상 헤더 거절 후에도 복원 DB의149지문/전체 hash가 같았다. Unix socket만 사용·상위/소켓0700·원래 LOGIN role/owner/ACL 재생성0·API/worker/issuer 기동0이며 fixture는 정상 종료하고 데이터를 private 보존했다. 이 격리는 해당 로컬 복원 범위이며 제품 restore activation·외부 custody 수용이 아니다.
+
+실제 원본의 설치된 READ ONLY 감사 전후2개 snapshot은149지문/state hash·원장/Credit/Unknown이 같고 직전 수용 상태와도 같다. 제품 Ready4/원래 Pod·Secret 비release/OIDC·PG Pod/container/PVC UID를 보존했고 임시 감사 Job/Pod 원래 UID4개를 조건부 정리·독립 부재 확인했다. old archive와 현재 DB는 source 등록/감사/멱등성6개 지문이 다르므로 **최신 백업/복원 일치 증거로 승격하지 않는다.** 원장/Credit/Unknown 진단은 같지만 closed interval/ledger0이므로 비영 정산도 아니다.
+
+새 private 경로의 현재 DB dump는 자동 보안 검토가 목적지 별도 승인을 요구해 실행 전 거절했다. 새 dump0/파일 없음·우회0이며 기존 승인 archive의 복원은 독립 진행했다. 최초 sandbox Unix socket bind 거절/driver exit1도 보존했고 source 접촉 없이 명시 새 fixture만 호스트 실행으로 검증했다. **관련5파일56수집/실제 call56/통과56·168 phase·167.481초·실패/오류/skip0·경고2·원래 pytest/driver exit0**다. TEST 합성 fixture와 실제 데이터 복원·클러스터 보존 검증을 합산하지 않는다. 전체 프로젝트 수집/실행0·생산/TEST/SQL 변경0·source2107 중 README문서1 외2106/제품867/SQL62/lock/원본11/동결45/직전1317 봉인 보존·감사122다. 첫 배포판/RC는 미완료다.
+
+**다음 개발·시험:** 새 민감 목적지의 명시 승인 후 동일 source UID의 최신 READ ONLY dump→별도 새 /tmp restore→동일 시점149지문/Credit/Unknown 비교를 끝낸다. 외부 원문/archive/spool·서명 키/epoch·cursor/TLS/OIDC custody 및 실제 복구 활성화 경계·고정P3 동시/in-flight 장애/RPO-RTO·최종 안정 source 전수는 별도 필요하다. 과거 archive 재복원·완료 rollback/공급/OS/ALL·동일 승인 반복0이다. P1-O3/R2-A의 적격 원래 복구 또는 구체 공유 물리 위험 분리·현재 scope→실제 source-S1/GPU/LWS 비영 정산/지원 다중노드와 동일P2 공식 사용자 여정은 여전히 남는다. DB35/Unknown 우회0이다.
+
+# v0.829 후속 이력 — 실제 rollback/재적용·worker 교체와 DB 상태 보존 검증
 
 [실제 범위·운영 절차·잔여](pilot-authority-default.md#후속-실제-rollback과-worker-pod-교체-보존) · [검증](../evidence/pilot-rollback-restart-2026-10-22.json).
 

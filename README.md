@@ -4,7 +4,7 @@
 
 현재 개발 기준과 실제 수용 범위는 [최신 status](docs/design/status.md)와 [남은 필수 티켓](docs/handoff/sol-development/04-remaining-work.md)을 우선한다. v0.829 후속의 현재 pilot은 `local-v0829-authority-5947e17`이다. 실제 TLS/import/CPU smoke·제품4개 CAS/Ready·역할 격리/공식 설치 check·배포 전후 API32/Unknown 보존을 수용했다. [검증](docs/evidence/pilot-authority-rollout-2026-10-22.json). 실제 사용자 GPU/S1·비영 정산·다중노드와 동일P2/P3/RC는 미완료다. 아래 버전별 다음 작업은 과거 이력이며 현재 착수점으로 반복하지 않는다.
 
-후속 [실제 rollback·재적용/worker 교체 검증](docs/evidence/pilot-rollback-restart-2026-10-22.json)에서 CAS10·동일 요청 replay 쓰기0·worker Pod3 교체/역할12·API64, 읽기 전용 감사4회의 테이블143/시퀀스6 지문·Unknown/Credit 보존을 확인했다. 진행 명령0을 관측한 제어된 교체이며 실행 중 crash/GPU fence·비영 정산·RTO/SLA 수용은 아니다. 다음은 동일 managed DB의 민감 backup/새 /tmp 격리 복구 검증이며 완료한 이미지 빌드/반입/rollback을 반복하지 않는다.
+후속 [실제 rollback·재적용/worker 교체 검증](docs/evidence/pilot-rollback-restart-2026-10-22.json)의 CAS10·replay 쓰기0·worker Pod3 교체/역할12·API64/Unknown 보존도 완료했다. [기존 승인 백업의 격리 복원](docs/evidence/pilot-existing-backup-restore-2026-10-22.json)은719449byte 실제 archive→새 /tmp PG/schema062/149지문·원장/Credit·계획 재시작 보존·손상 헤더 거절과 실제 원본 전후149지문 동일/Ready4·임시 UID4 정리까지 확인했다. 관련56수집/실행/통과·전체0이다. 이 archive는 현재 source와6개 지문이 달라 최신 백업/서비스 RPO-RTO·activation 수용은 아니다. 새 private live dump는 자동 보안 검토의 목적지 명시 승인 요구로 실행0이다. 다음은 최신 dump/별도 새 /tmp restore·동일 시점 비교와 외부 custody이며 완료한 공급/rollback/기존 archive 복원을 반복하지 않는다.
 
 ## v0.739 이력
 

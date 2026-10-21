@@ -1,6 +1,14 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
-## v0.829 후속 현재 — 같은 설치 rollback·재적용/idle worker 보존 완료
+## v0.829 후속 현재 — 기존 승인 데이터 복구는 진행·현재성/승인 경계 분리
+
+[실제 절차·잔여](pilot-authority-default.md#후속-기존-승인-백업의-실제-데이터-격리-복원) · [검증](../evidence/pilot-existing-backup-restore-2026-10-22.json).
+
+새 민감 목적지의 자동 보안 거절을 제품/Kubernetes 권한 부족으로 설명하지 않는다. 새 live dump는 실행하지 않았지만 이미 승인된719449byte archive의 새 /tmp 실제 복원·schema062/149지문·재시작 지속성·손상 헤더 거절을 완료했다. 기존 감사/원장/Credit 경로만 재사용했고 원본 READ ONLY 전후2개149지문·Unknown 및 Ready4/PG UID·PVC/비release/OIDC를 보존·임시 UID4 정리했다. 관련5파일56수집/실행/통과·168 phase/exit0·전체0다.
+
+이 archive는 현재 DB와 source 등록/감사/멱등성6개 지문이 다르다. 오래된 실제 데이터의 성공적인 로컬 복원, 최신 source와 일치하는 백업, 외부 custody/권한 회전, 서비스 복구 활성화/RPO-RTO를 각각 구별한다. 추가 조건을 만들어 P1 실행을 대신하지 않으며 TEST fixture의 source/키/anchor를 실제 수용에 끼우지 않는다. 다음은 새 목적지 명시 승인 후 최신 READ ONLY dump/별도 새 /tmp restore·동일 시점 지문 대조 및 실제 외부 custody다. P1 적격 복구/구체 공유 물리 위험 분리·실제 source-S1/GPU/비영 정산/다중노드·동일P2 공식 사용자·고정P3 장애/최종 전수는 남는다. 완료 작업 반복/Unknown 우회0·첫 배포판 미완료다.
+
+## v0.829 후속 이력 — 같은 설치 rollback·재적용/idle worker 보존 완료
 
 [실제 범위·운영 절차](pilot-authority-default.md#후속-실제-rollback과-worker-pod-교체-보존) · [검증](../evidence/pilot-rollback-restart-2026-10-22.json).
 

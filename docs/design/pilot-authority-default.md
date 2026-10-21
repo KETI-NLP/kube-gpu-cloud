@@ -231,3 +231,28 @@ uv.lock/원본11/동결45·직전435 봉인 보존이다. 실제 자료1317 감�
 Unknown/외부 source·격리/RPO-RTO다. P1 적격 원래 복구 또는 구체 공유 물리 위험 분리·현재 scope,
 실제 source-S1/GPU/비영 정산/다중노드, 동일P2 공식 사용자/자격/복구와 고정P3 동시/in-flight 장애/
 최종 안정 source 전수는 남는다. 완료 rollback/공급/OS/ALL·같은 승인을 반복하지 않으며 첫 배포판은 미완료다.
+
+## 후속 기존 승인 백업의 실제 데이터 격리 복원
+
+기준 commit273a190·현재 제품 image는 authority-5947e17/schema062다. 현재 subject/cluster/namespace/node UID·boot와 PG Pod/container/PVC, 기존 Secret 비release/OIDC·Ready4를 확인했다. 기존 승인 범위의 source/수신 개발 호스트/용도는 유지하되 과거 dump를 덮어쓰지 않으려고 새 private 경로를 선택했다. 자동 보안 검토가 이 새 민감 목적지의 명시 승인을 요구해 현재 dump 명령을 실행 전 거절했다. 이는 Kubernetes RBAC 부족이나 제품 기능 실패가 아니다. 새 dump0/파일 없음·간접 우회0이며 기존 승인 archive의 복원은 별도 진행했다. 새 경로에 대한 질문과 제품 개발·로컬 검증을 분리한다.
+
+### 실제로 실행한 범위
+
+1. 기존 승인 /tmp/gp625.27xsvzI5/maintenance-database.dump의 소유자·정규 파일·mode0600/부모0700·PGDMP header·719449bytes/SHA를 고정하고 원본은 보존했다. --list의 선택 TOC는1291개다. archive의 pg_dump/source는16.14이고 복원 도구는16.2다. 이번 구체 archive의 성공이지 임의 버전 조합 보장은 아니다.
+2. 기존 LocalPostgres를 **명시 새 /tmp/gp-restore.YT03dG7A**에만 사용했다. 첫 sandbox Unix socket bind는 Operation not permitted/driver exit1·서버 shutdown/pidfile 부재였고 원본 DB 접촉0이다. 이 정확한 새 fixture의 Unix-only 실행을 허용한 뒤 기존 initdb 데이터를 이어 사용했다. 보존35DB 기본 CLI·기존 운영 DB·다른 PG는 시작/접속/신호하지 않았다.
+3. 빈 drill DB에 --exit-on-error --single-transaction --no-owner --no-privileges로 복원했다. pg_restore 원래 exit0·2.341771837323904초, 복원+최초 진단 2.67903102748096초다. 파일/소켓 부모0700·listen_addresses 빈 값·원래 LOGIN role 없음·원본 role/자격/owner/ACL 재생성0·API/worker/issuer 기동0이다. 원래 권한/ACL 복구 동등성은 이번 수용 대상이 아니다.
+4. 기존 restore_database_audit._audit의 schema062/checksum 검증·REPEATABLE READ READ ONLY/UTC·143table+6sequence 지문·기존 중앙 원장/Credit 재계산을 재사용했다. 원문 행/자격은 출력/커밋하지 않았다. 계획 stop→start 뒤149지문/전체 state hash가 같았다. 16byte header-only 손상 파생 파일은 --list가 DB 접속 없이 거절했고 그 뒤 복원 상태도 같았다. 이는 archive body의 모든 손상 형태를 시험한 주장이 아니다.
+5. 자기 fixture만 원래 PID/birth로 정상 종료하고 private 데이터를 보존했다. 로컬 정상 복원 DB에 남은 Unknown hold1/Unknown execution2·원래 차단은 풀지 않았다. closed usage interval/ledger segment0이므로 비영 정산/실제 GPU 시험은0이다. 기존 감사가 반환하는 복구용 메타데이터를 live DB quarantine/실행 권위로 사용하지 않았다.
+6. 실제 source의 설치된 기존 감사 Job2개는 READ ONLY snapshot만 취했다. 전후149지문/전체 hash d96f7b7de5b9d5357917a59f4e659aba205f6f61b2740e7b3194ab67ab7bd171·원장/Credit/Unknown이 같고 직전 수용 snapshot과도 같다. PG Pod/container/PVC·제품Ready4/원래 Pod·Secret 비release/OIDC가 그대로였다. 임시 원래 Job/Pod UID4개를 조건부 정리하고 독립 API 부재를 확인했다. 이 API 부재는 물리 반환 증거가 아니다.
+
+### 현재성·권한·복구 수용의 구분
+
+복원 상태 hash는92ed1f67d405a717de3e44655a63ef55b1694d42e0e7a2e1a6503e89b55575ab다. 기존 archive와 현재 source 사이에는 control.allocation_authority_registrations, control.allocation_authority_sources, control.audit, control.idempotency, control.release_authority_registrations, control.release_authority_sources의6개 지문 차이가 있다. 나머지143지문과 원장/Credit/Unknown 진단은 같지만 전체 상태는 다르다. archive 해시는 이번 최초 확인 이후의 불변성이며 dump 당시 source snapshot/시각/WAL의 독립 증거가 아니다. 오래된 백업을 현재 전체 복원 일치·RPO 수용으로 바꾸지 않는다.
+
+DB custom dump만으로 외부 node raw/archive/spool·서명 키/epoch·cursor/TLS/OIDC custody·철회/재발급/제한 자격 복구를 증명할 수 없다. 합성 외부 anchor를 생성해 실제 custody를 채우지 않았고 제품 restore activation0이다. 위 로컬 소요시간은 서비스 RTO/SLA가 아니며 provider WAL/LSN/PITR·RPO/RTO 수용0이다.
+
+### 실제 시험·기록과 다음 티켓
+
+기존 복구 관련5파일56개를 새 /tmp TEST fixture만으로 수집/실행/통과했다(168 phase/167.481초·실패/오류/skip0·경고2·원래 pytest/driver exit0). source2107 전후·원래 PID/birth·수집/JUnit/phase/terminal을 대조했다. 이 TEST의 합성 populated graph·tamper/원자 출력/동시 생성·중단/재시작은 실제 사용자 source/GPU/nonzero settlement 권위가 아니다. 전체 프로젝트 수집/실행0·이전350/210 합산0이다. 생산/TEST/SQL 변경0·제품867·SQL001..062/uv.lock/원본11/동결45·직전1317 참조 봉인 보존이다. private /tmp/gp-pilot-backup.DvNr1xk7의 감사122참조와 명시 외부 private3참조를 대조했으며 원문/자격 출력·커밋0이다. [공개 검증](../evidence/pilot-existing-backup-restore-2026-10-22.json).
+
+다음 독립 P3는 새 민감 목적지 명시 승인 후 같은 source UID의 최신 READ ONLY dump→별도 새 /tmp restore→동일 시점149지문·원장/Credit/Unknown 대조와 실제 외부 custody다. 기존 archive 복원·rollback/공급/idle worker·OS/ALL/동일 승인을 반복하지 않는다. P1-O3/R2-A의 적격 원래 복구 또는 구체 공유 물리 위험 분리·현재 scope→원래 live source-S1/Raw/archive/headACK·유실/재시작→같은 사용자 GPU/LWS 비영 정산/지원 다중노드, 동일P2 공식 사용자/복구·고정P3 동시/in-flight 장애/최종 안정 source 전수는 남는다. 첫 배포판/RC 미완료다.

@@ -1,6 +1,12 @@
 # GPT-5.6-Sol High 개발 인계서
 
-## v0.829 후속 현재 — 실제 rollback·재적용·worker 교체 보존 수용
+## v0.829 후속 현재 — 기존 실제 백업의 격리 복원·원본 보존 검증
+
+[현재 범위·다음 개발/시험](../../design/pilot-authority-default.md#후속-기존-승인-백업의-실제-데이터-격리-복원) · [검증](../../evidence/pilot-existing-backup-restore-2026-10-22.json) · [미완료 티켓](04-remaining-work.md).
+
+기존 승인719449byte archive를 새 /tmp PG에만 복원해 schema062/149지문·원장/Credit/Unknown과 계획 재시작 뒤 동일 상태를 확인했다. 실제 원본 READ ONLY snapshot2개도149지문 동일·Ready4/PG/PVC/비release/OIDC 보존·임시 UID4 정리다. 관련5파일56수집/실행/통과·전체0·제품867/보호 자료/DB35 보존이다. 새 live dump는 목적지 자동 보안 거절로 실행0이며, 기존 archive와 현재 source의6개 지문 차이 때문에 최신 백업/복구 일치나 activation/RPO-RTO를 주장하지 않는다. 다음은 새 목적지 명시 승인 후 최신 dump/별도 새 /tmp restore·동일 시점 비교와 외부 custody다. P1 실제 GPU/S1/비영 정산·다중노드/동일P2/P3/RC는 미완료다.
+
+## v0.829 후속 이력 — 실제 rollback·재적용·worker 교체 보존 수용
 
 [현재 범위·다음 작업](../../design/pilot-authority-default.md#후속-실제-rollback과-worker-pod-교체-보존) · [검증](../../evidence/pilot-rollback-restart-2026-10-22.json).
 

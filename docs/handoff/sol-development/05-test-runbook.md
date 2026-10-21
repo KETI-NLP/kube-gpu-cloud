@@ -1,6 +1,16 @@
 # 05 — 개발·시험·빌드·증거 기록 실행 안내
 
-## v0.829 후속 현재 — 실제 rollback/replay·worker 교체·상태 지문 비교
+## v0.829 후속 현재 — 실제 기존 archive 복원과 복구 회귀 시험
+
+[운영 절차·해석 경계](../../design/pilot-authority-default.md#후속-기존-승인-백업의-실제-데이터-격리-복원) · [검증](../../evidence/pilot-existing-backup-restore-2026-10-22.json).
+
+실제 source/Pod UID·container/PVC·현재 권한을 확인한 READ ONLY 감사2회와 기존 승인 archive의 실제 데이터 복원을 구별한다. custom archive719449bytes/SHA 고정→pg_restore --list/선택1291→새 /tmp Unix-only PG의 빈 drill DB→--exit-on-error --single-transaction --no-owner --no-privileges 복원 exit0→기존 감사의schema062/149지문/원장/Credit/Unknown→계획 stop/start 뒤 동일 상태→16byte 손상 헤더 --list 거절/DB 접속0→복원 상태 동일→자기 fixture 정상 종료다. 부모/소켓0700·archive0600·원래 LOGIN role/자격/owner/ACL 재생성0·API/worker/issuer 기동0·원본/DB35 접촉0이다.
+
+**관련5파일56수집/실제 call56/통과56·168 phase·167.481초·실패/오류/skip0·경고2·원래 pytest/driver exit0**다. 대상은 test_restore_database_audit.py·test_restore_quarantine.py·test_isolated_restore_drill.py·test_pilot_backup_custody.py·test_pilot_restore_drill_handoff.py다. 모든 TEST PostgreSQL은 별도 새 /tmp fixture·원래 process terminal/source 전후를 대조했다. 합성 fixture의 populated graph/동시 생성·tamper/중단·재시작을 실제 GPU·비영 정산·서비스 장애 수용에 합산하지 않는다. 전체 프로젝트 수집/실행0이다.
+
+현재 원본 snapshot2개와 직전 수용 상태는 동일149지문이며 기존 archive 복원본은 등록/감사/멱등성6개 지문이 다르다. archive 해시는 이번 확인 이후의 불변성이지 당시 원본 snapshot/시점·WAL·RPO 증거가 아니다. 새 목적지 live dump의 자동 보안 거절/실행0과 최초 sandbox socket bind 실패/driver1은 보존하며 우회·성공 합산0이다. 임시 감사 Job/Pod 원래 UID4 정리·독립 부재/Ready4 확인·복원/TEST PG pidfile0·보호 자료/직전1317봉인 보존·감사122다. 다음은 최신 dump/별도 새 /tmp 비교·외부 custody와 남은 실제P1/P2/P3/RC다.
+
+## v0.829 후속 이력 — 실제 rollback/replay·worker 교체·상태 지문 비교
 
 [실제 절차·해석 경계](../../design/pilot-authority-default.md#후속-실제-rollback과-worker-pod-교체-보존) · [검증](../../evidence/pilot-rollback-restart-2026-10-22.json).
 

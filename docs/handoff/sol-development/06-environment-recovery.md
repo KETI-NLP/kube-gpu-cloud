@@ -1,6 +1,16 @@
 # 06 — 환경·보존·실제 시험·장애 복구 인계
 
-## v0.829 후속 현재 — 현재 이미지와 실제 rollback/worker 교체 수용 경계
+## v0.829 후속 현재 — 기존 승인 archive의 격리 복원과 최신 백업 미수용
+
+[실제 운영 절차·경계](../../design/pilot-authority-default.md#후속-기존-승인-백업의-실제-데이터-격리-복원) · [검증](../../evidence/pilot-existing-backup-restore-2026-10-22.json) · [남은 작업](04-remaining-work.md).
+
+기존 /tmp/gp625.27xsvzI5/maintenance-database.dump는719449bytes/mode0600/SHA227ec33e9dc692d89d1036effc252f58ec6da9593ceab87fce1cab6c51791f20로 보존했다. 새 /tmp/gp-restore.YT03dG7A에만 Unix socket/0700·원래 role/ACL/owner 미복원으로 실제 복원했다. schema062/149지문·원장/Credit/Unknown·계획 재시작 지속성과 손상 헤더 거절을 검증하고 정상 종료·private 데이터 보존했다. 이 fixture를 운영 API/worker/issuer에 연결하거나 과거 epoch/자격을 활성화하지 않는다. 외부 키·원문/archive/spool/cursor/TLS/OIDC custody·서비스 RPO/RTO는 미수용이다.
+
+실제 원본 전후 READ ONLY snapshot2개는149지문 동일·PG Pod/container/PVC UID·제품Ready4/원래 Pod/Secret 비release/OIDC 보존이며 임시 UID4 정리·별도 부재 확인이다. archive 복원본과 현재 source는6개 등록/감사/멱등성 지문이 달라 최신 복구 일치가 아니다. 현재 DB의 /tmp/gp-pilot-backup.DvNr1xk7/database.dump 반출은 자동 보안 검토의 새 목적지 명시 승인 요구로 실행 전 거절·파일 없음이며 우회하지 않았다. 기존 승인 복원은 독립 진행했다.
+
+다음은 새 목적지 명시 승인 후 동일 source UID의 READ ONLY dump·별도 새 /tmp restore/동일 시점 지문 대조와 실제 외부 custody다. 도구 sandbox의 Unix socket 생성 제한은 해당 새 fixture만 호스트 실행으로 해소했고 최초 실패도 보존했다. 보존35DB를 시작/접속/migrate/신호하거나 Unknown/Credit을 SQL/timeout으로 풀지 않는다. 관련5파일56통과/전체0·원문/보호 자료/DB35 보존·첫 배포판 미완료다.
+
+## v0.829 후속 이력 — 현재 이미지와 실제 rollback/worker 교체 수용 경계
 
 [최신 실제 복구 범위](../../design/pilot-authority-default.md#후속-실제-rollback과-worker-pod-교체-보존) · [검증](../../evidence/pilot-rollback-restart-2026-10-22.json) · [남은 작업](04-remaining-work.md)을 우선한다. 현재 pilot image는 `gpu-platform-pilot-runtime:local-v0829-authority-5947e17`이다. 아래의 이전 image/다음 작업은 이력이다.
 
