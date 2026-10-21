@@ -1,6 +1,16 @@
 # 05 — 개발·시험·빌드·증거 기록 실행 안내
 
-## v0.829 후속 현재 — source current296·native-key28·실제 기존 신원/196파일 보존
+## v0.829 후속 현재 — 기존 CNI60 회귀·실제 원래 인증/공급6/정리 검증
+
+[계약·실제 범위](../../design/original-cni-first-supply.md) · [검증](../../evidence/original-cni-first-supply-2026-10-22.json).
+
+고정 source2105/신뢰 Python/offline 환경·새 /tmp fixture에서 기존 `test_probe_runtime_cni_current.py`, `test_runtime_pilot_cni_supply.py` **2파일60 수집·실행·통과(신규0)/180 phase·10.61초·실패/오류/skip0·경고2·원래 pytest/driver exit0**를 확인했다. literal ID/모든 phase/JUnit·원래 PID 종료·소스 불변·PG pidfile0·정적4다. 32경쟁·TLS/원본 교체 거절·부분 쓰기/새 프로세스 비채택을 포함하며 이전296/28과 합산하지 않는다. 전체 프로젝트 수집/실행0이다.
+
+실제는 TEST 없이 원래 Canal CA/native TLS SelfSubjectReview201/주체·현재 고정 파일 검증→승인보다 좁은 cap1/정확한 prefix RW/통신 차단 임시 Pod에서 공식 CLI의6파일81,979,425bytes FIRST 공급→원래 UID2개 조건부 정리/부재→독립 RO의 원래 layout30/키2/CNI6 pin/hash·host23/제품4+OIDC1 보존이다. credential 미복사·공급 CNI/서비스/GPU/정산 실행0이며 설치payload770/image829는 같다. 검사 시점 인증을 미래 기동 권위로 캐시하지 않는다.
+
+감사58+81+30/SHA `cc253a5018366f31487b1cc65ddce3b67dc1edca29b9fb9b102ac6e5ebb8b4ec`, source SHA `94398722649f869469e4a9a28dde55a9940f7577adc6413edbf54406447a3e70`·SQL62/lock/원본11/동결45/직전 봉인 보존이다. 다음은 원래 startup/Begin/Ready·member S1/Raw/archive/ACK 및 적격 반환/정산 검증이며 완료 공급·동일 승인을 반복하지 않는다. DB35/Unknown 쓰기0·첫 배포판 미완료다.
+
+## v0.829 후속 이력 — source current296·native-key28·실제 기존 신원/196파일 보존
 
 [계약·공식 CLI](../../design/allocation-source-current.md) · [검증](../../evidence/allocation-source-current-2026-10-22.json).
 

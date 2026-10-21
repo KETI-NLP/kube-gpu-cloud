@@ -1,6 +1,14 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
-## v0.829 후속 현재 — 현재성 누락 보정·신규 source 대신 기존 신원 재사용
+## v0.829 후속 현재 — 기존 승인으로 실제 CNI FIRST 공급 진행
+
+[실제 범위·다음 작업](original-cni-first-supply.md) · [검증](../evidence/original-cni-first-supply-2026-10-22.json).
+
+동일 승인 안에서 현재 Canal CA/native TLS를 인증하고 기존 공식 CLI로 비활성 prefix에 CNI6파일을 공급했다. 새 권한/자격 복사·공급 CNI 실행/네트워크 설정·서비스·회계 변경0이며 정확한 prefix RW/cap1/통신 차단·원래 UID2개 정리와 독립 RO pin 검증을 완료했다. 생산/TEST 변경0·기존 관련60/180 phase/exit0·정적4다. 소스/보호 자료/옛 봉인·host23/제품4+OIDC1 보존·전체0다.
+
+다음은 원래 operator/runtime/kubelet/source/키/layout/CNI의 actual startup/S1·Raw/archive/ACK 결속과 적격 독립 반환·같은 사용자 정산/다중노드→동일P2/P3/RC다. 완료 source/키/layout/CNI 공급·OS/ALL·동일 승인은 반복하지 않으며 Unknown과 누락 이력은 새 tenant/project/source로 우회하지 않는다. 첫 배포판 미완료다.
+
+## v0.829 후속 이력 — 현재성 누락 보정·신규 source 대신 기존 신원 재사용
 
 [계약](allocation-source-current.md) · [검증](../evidence/allocation-source-current-2026-10-22.json).
 

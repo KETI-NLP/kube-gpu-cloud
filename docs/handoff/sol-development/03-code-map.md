@@ -1,6 +1,14 @@
 # 03 — 코드·시험 수정 위치 지도
 
-## v0.829 후속 현재 — allocation source local current와 명시 remote 점검 분리
+## v0.829 후속 현재 — 기존 공식 CNI 도구의 실제 FIRST 적용
+
+[계약·실제 경계](../../design/original-cni-first-supply.md) · [검증](../../evidence/original-cni-first-supply-2026-10-22.json).
+
+- `probe_runtime_pre_reservation_inputs.capture_file`와 `probe_runtime_cni_current.project`: 고정 원래 파일/ELF5·credential metadata를 실제 수집하고 원래 CA/native TLS Canal 주체·후속 current를 대조했다. token/CA 내용 반출0이다.
+- `install_runtime_pilot_inputs.py prepare-cni`: 원래 manifest/prefix/CNI dir3 pin·빈 목적지와 원본 전체를 검사한 공식 CLI로6파일을 exclusive copy/fsync했다. credential은 원래 RO 경로이고 공급 CNI 실행/daemon/권위/회계 변경0이다.
+- 생산/TEST 수정0·기존 두 시험파일60/180 phase/exit0다. 임시 UID2개 정리 뒤 원래 layout30/키2/CNI6 pin/hash를 별도 RO로 확인했다. 다음은 원래 operator/runtime/kubelet/source로 actual startup/S1·Raw/ACK를 연결하는 작업이며 공급을 반복하지 않는다.
+
+## v0.829 후속 이력 — allocation source local current와 명시 remote 점검 분리
 
 [계약](../../design/allocation-source-current.md) · [검증](../../evidence/allocation-source-current-2026-10-22.json).
 

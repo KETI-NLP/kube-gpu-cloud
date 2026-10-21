@@ -1,6 +1,14 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
-## v0.829 후속 현재 — 기존 source 현재성 보정·원래 source/key 입력 준비 완료 범위
+## v0.829 후속 현재 — 실제 원래 Canal 인증·CNI FIRST 공급 완료 범위
+
+[실제 계약·경계](../../design/original-cni-first-supply.md) · [검증](../../evidence/original-cni-first-supply-2026-10-22.json).
+
+기존 source/key/layout을 재생성하지 않고 실제 Canal CA/native TLS 주체·고정 config/ELF5개를 인증해 공식 `prepare-cni`로 정확한 비활성 prefix에6파일을 공급·보존했다. credential 미복사·공급 CNI 미실행·서비스/GPU/회계 효과0이다. cap1/정확한 prefix RW/통신 차단 임시 UID2개 정리·독립 RO의 원래30dir/키2/CNI6 pin/hash·host23/제품4+OIDC1 보존이다. 기존 관련60/180 phase·exit0·정적4·source2105불변·전체0이며 설치payload770/image829는 바꾸지 않았다.
+
+**다음 개발·시험 P1-O3/R2-A:** 원래 operator 정책·현재 runtime/kubelet/source/키/layout/CNI 입력으로 original FIRST startup/서명 Begin/Ready→실제 member Create cut/Start current→같은 recorder source-S1/내구 Raw/archive/headACK·유실/재전송/재시작을 수용한다. 적격 Unknown 복구 또는 구체 물리 위험 분리·독립 driver/end/fence/전체 FD-VMA·같은 사용자 GPU/LWS 비영 정산/지원 다중노드→동일P2/P3/RC·최종 전수가 남는다. source/project/tenant/SQL/timeout 우회0·DB35 보존·완료 source/키/layout/CNI/OS/ALL·같은 승인 반복0·**첫 배포판 미완료**다.
+
+## v0.829 후속 이력 — 기존 source 현재성 보정·원래 source/key 입력 준비 완료 범위
 
 [계약·경계](../../design/allocation-source-current.md) · [검증](../../evidence/allocation-source-current-2026-10-22.json).
 

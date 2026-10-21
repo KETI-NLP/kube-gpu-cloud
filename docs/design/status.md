@@ -1,4 +1,14 @@
-# v0.829 후속 현재 — allocation source 현재성 보정·기존 신원 실제 재사용
+# v0.829 후속 현재 — 실제 Canal 인증·공식 FIRST CNI6 공급 완료
+
+[실제 범위·다음 작업](original-cni-first-supply.md) · [검증](../evidence/original-cni-first-supply-2026-10-22.json).
+
+같은 승인 Spark/boot·현재 권한에서 실제 Canal의 원래 CA/native TLS 주체를 인증하고, 수정 없는 공식 `prepare-cni`로 비활성 prefix에 실행 파일5개/설정1개 **81,979,425bytes**를 공급·보존했다. credential 미복사·공급 CNI 미실행·host 네트워크/daemon/source/권위/회계 변경0이다. 정확한 prefix만 RW·cap1/통신 차단 임시 Pod/정책의 원래 UID2개 정리·부재와 독립 RO의 **원래 layout30/키2/CNI6 pin/hash**, host23·제품4+OIDC1 UID/spec/Ready 보존을 확인했다. controller/사후 점검 exit0이며 설치payload770/image829는 같다.
+
+생산/TEST 코드 변경0·**기존 관련2파일60 수집·실행·통과/180 phase·10.61초·실패/오류/skip0·경고2·원래 pytest/driver exit0·정적4**다. source2105/SQL62/lock/원본11/동결45·직전 봉인 보존·감사58+81+30·새 PG pidfile0·전체 프로젝트 수집/실행0이다. 직전 Unknown GET 시각과 이번 조회0을 구분한다. 실제 S1/Begin/Ready·GPU/정산은 이번0·DB35/Unknown 쓰기0이다.
+
+**다음 P1-O3/R2-A 개발·시험:** 원래 operator 정책·현재 runtime/kubelet/source/키/layout/CNI를 original FIRST startup/서명 Begin/Ready→실제 member Create cut/Start current→같은 recorder source-S1/내구 Raw/archive/headACK·유실/재전송/재시작에 결속한다. 적격 Unknown 복구/구체 물리 위험 분리·독립 driver/end/fence/전체 FD-VMA·같은 사용자 GPU/LWS 비영 정산/지원 다중노드→동일P2/P3/RC·최종 안정 전수가 남는다. 완료 등록/키/layout/CNI 공급·OS/ALL·같은 승인 요청을 반복하지 않는다. **첫 배포판 미완료**다.
+
+# v0.829 후속 이력 — allocation source 현재성 보정·기존 신원 실제 재사용
 
 [계약·다음 작업](allocation-source-current.md) · [검증](../evidence/allocation-source-current-2026-10-22.json).
 

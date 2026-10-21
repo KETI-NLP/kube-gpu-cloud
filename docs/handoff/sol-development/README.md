@@ -1,6 +1,14 @@
 # GPT-5.6-Sol High 개발 인계서
 
-## v0.829 후속 현재 — 기존 allocation source 현재성·실제 원래 신원 재사용
+## v0.829 후속 현재 — 실제 원래 Canal 인증·CNI 공급
+
+[최신 실제 범위·다음 작업](../../design/original-cni-first-supply.md) · [검증](../../evidence/original-cni-first-supply-2026-10-22.json).
+
+실제 native TLS/원래 CA·Canal 주체를 인증하고 공식 FIRST로 비활성 prefix에 CNI6파일을 공급·보존했다. credential 미복사/공급 CNI 미실행·cap1/정확한 prefix RW/통신 차단·원래 UID2개 정리·독립 RO의 layout30/키2/CNI6 pin/hash·host23/제품4+OIDC1 보존이다. 생산/TEST변경0·기존 관련60/180 phase/exit0·정적4·source2105/보호 자료/옛 봉인 보존·전체0다. 실제 S1/GPU/정산 수용은 아직0이며 DB35/Unknown 불변이다.
+
+다음은 원래 operator/runtime/kubelet/source 입력의 actual startup/Begin/Ready·member Raw/archive/ACK와 적격 독립 반환·같은 사용자 GPU/LWS 정산/다중노드→동일P2/P3/RC다. 완료 source/키/layout/CNI 공급·같은 승인 요청은 반복하지 않는다. 첫 배포판 미완료다.
+
+## v0.829 후속 이력 — 기존 allocation source 현재성·실제 원래 신원 재사용
 
 [최신 계약·다음 작업](../../design/allocation-source-current.md) · [검증](../../evidence/allocation-source-current-2026-10-22.json).
 
