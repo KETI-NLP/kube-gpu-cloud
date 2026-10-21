@@ -1,6 +1,14 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
-## v0.829 후속 현재 — 명시 기동 asset 선택 결속 보정·실제 입력 검증
+## v0.829 후속 현재 — current 전체 node cohort 수용·새 기동 대상 고정
+
+[원인·실제 경계](../../design/current-node-cohort.md) · [검증](../../evidence/current-node-cohort-2026-10-22.json).
+
+legacy770의 필수 모듈 부재와 보존867/current manifest의12파일 차이를 구분했다. source2106불변·생산/TEST 변경0으로 전체 wheel7/867·두 architecture ELF6/capsule2를 만들었고 관련226/678 phase/exit0·최종 정적4다. 실제 Spark의 새 prefix `runtime-pilot-b4f91b5603e8eedac9b49d45e8834530` FIRST 설치·원래 UID2개 정리·독립 전체 hash/import9·ARM CPU smoke를 확인했다. 기존 host24/제품4+OIDC1/키·원문·stage underlay 보존, image829 rollout·S1/GPU/정산0·전체0이다. 현재 GET9는 만료 Ready5/Unknown6/held180·차단을 확인했으며 초기 harness/timeout/정적 명령 실패는 별도 보존한다.
+
+**다음 개발·시험 P1-O3/R2-A:** 새 current prefix의 필수 FIRST layout/native-root/CNI에 원래 source4/key2/외부 archive를 현재 재검사·결속한다(재발급0). 같은 원래 live FIRST current/custody·서명 Begin/Ready→actual member Create cut/Start current→source-S1/내구 Raw/archive/headACK·유실/재전송/재시작을 수용한다. 만료 scope/Unknown은 새 source/tenant/project로 우회하지 않는다. 적격 복구 또는 구체 물리 위험 분리·독립 driver/end/fence/전체 FD-VMA·같은 사용자 GPU/LWS 비영 정산/지원 다중노드→동일P2/P3/RC·최종 전수다. 완료 cohort/옛 prefix 공급·OS/ALL·같은 승인/닫힌 owner 반복0·DB35 보존·**첫 배포판 미완료**다.
+
+## v0.829 후속 이력 — 명시 기동 asset 선택 결속 보정·실제 입력 검증
 
 [원인·범위](../../design/original-selected-asset-binding.md) · [검증](../../evidence/original-selected-asset-binding-2026-10-22.json).
 

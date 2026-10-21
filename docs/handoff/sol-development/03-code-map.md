@@ -1,6 +1,14 @@
 # 03 — 코드·시험 수정 위치 지도
 
-## v0.829 후속 현재 — 공식 frame의 명시 native key/image 선택 결속
+## v0.829 후속 현재 — 실제 기동 대상의 whole source cohort
+
+[실제 원인·경계](../../design/current-node-cohort.md) · [검증](../../evidence/current-node-cohort-2026-10-22.json).
+
+- 생산/TEST 변경0. 기존 `source_payload`, `_runtime_payload`, `frontend_inventory`, overlay `generate/build_pair`, `prepare_runtime_pilot_inputs`와 공식 installer만 재사용했다. source2106/wheel7/payload867·두 architecture3 ELF씩·capsule2가 정확히 같은 current source다.
+- legacy770의 Root-Free module 직접 부재와 별도 보존867/current manifest의12파일 차이를 구분한다. 새 current prefix는 `runtime-pilot-b4f91b5603e8eedac9b49d45e8834530`이며 old source/key/원문은 재발급하지 않았다.
+- 실제 전체 설치/해시/import9·UID2개 정리·readonly readback·ARM CPU smoke는 원래 full native/S1/GPU 권위가 아니다. 관련6파일226/678 phase/exit0·최종 정적4이며 다음은 이 prefix의 필수 FIRST layout/CNI와 같은 원래 live startup/current/source-S1/Raw/ACK 연결이다.
+
+## v0.829 후속 이력 — 공식 frame의 명시 native key/image 선택 결속
 
 [계약·실제 경계](../../design/original-selected-asset-binding.md) · [검증](../../evidence/original-selected-asset-binding-2026-10-22.json).
 

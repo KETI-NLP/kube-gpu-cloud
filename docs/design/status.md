@@ -1,4 +1,16 @@
-# v0.829 후속 현재 — 공식 기동의 명시 키·이미지 선택 누락 보정
+# v0.829 후속 현재 — 전체 current node cohort 실제 설치·기동 대상 정합
+
+[원인·실제 범위·다음 작업](current-node-cohort.md) · [검증](../evidence/current-node-cohort-2026-10-22.json).
+
+조립 대상이 legacy770 prefix여서 필수 Root-Free 모듈의 직접 파일/spec/manifest가 없었다. 별도 보존867 설치도 확인했고 실제 원래 manifest와 현재 소스는12개 선언 파일이 달랐다. 부분 모듈 패치 없이 source2106을 고정해 wheel7/payload867·AMD64/ARM64 pair2/ELF6·V6 capsule2를 offline으로 만들고 로컬 전체 stage/새 AMD wheel·console27을 검증했다. 생산/TEST 변경0·**관련6파일226 수집·실행·통과/678 phase·15.68초·실패/오류/skip0·경고2·원래 pytest/driver exit0·최종 정적4**다. 전체 프로젝트 수집/실행0이다.
+
+같은 승인 Spark에 새 current prefix **`runtime-pilot-b4f91b5603e8eedac9b49d45e8834530`**만 FIRST 설치했다. cap1·host RO/승인 parent RW·통신 차단/Memory stage·자격0이며 원래 UID2개 정리 후 독립 RO로 전체867/산출물 SHA·중요 import9를 재검증했다. 기존 host24/제품4+OIDC1·원래 stage underlay·원문/키 보존이다. actual ARM 버전3 exit0/frontend 보호FD 거절2/config dump0이고 daemon/S1/GPU/정산0·제품image829 rollout0이다. 이 새 prefix의 state/keys/native/CNI는 아직 없다. 새 PG pidfile0·보호 자료/옛 봉인·감사197+199+165 보존이다.
+
+GET9 시각 `2026-10-21T20:46:25.331995Z`의 기존 Ready5는 만료·Unknown6/held180/charged0/차단·quota2/2다. 첫 namespace 혼동/옛 Absent GET·readonly 큰 wire timeout·별도 imports 거절·첫 mypy namespace 명령 오류는 보존하고 성공에 합산하지 않는다. timeout의 유일 원인은 미증명이며 남은 동일 readonly 작업0을 확인했다.
+
+**다음 P1-O3/R2-A 개발·시험:** 새 current prefix의 필수 FIRST layout/native-root/CNI를 원래 source4·key2·외부 archive와 결속한다(재발급0). 같은 원래 live frame의 full current/custody·서명 Begin/Ready→actual member Create cut/Start current→같은 recorder source-S1/내구 Raw/archive/headACK·유실/재전송/재시작을 수용한다. 만료 scope/Unknown을 우회하지 않고 적격 복구/구체 물리 위험 분리·독립 driver/end/fence/전체 FD-VMA·같은 사용자 GPU/LWS 비영 정산/지원 다중노드→동일P2/P3/RC·최종 전수를 잇는다. 완료 cohort/OS/ALL·옛 prefix 공급/같은 승인/닫힌 owner 반복0·DB35 보존·**첫 배포판 미완료**다.
+
+# v0.829 후속 이력 — 공식 기동의 명시 키·이미지 선택 누락 보정
 
 [원인·실제 범위·다음 작업](original-selected-asset-binding.md) · [검증](../evidence/original-selected-asset-binding-2026-10-22.json).
 

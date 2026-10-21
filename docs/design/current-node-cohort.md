@@ -1,0 +1,93 @@
+# P1-O3/R2-A — 실제 기동 대상의 전체 소스 cohort 정합
+
+2026-10-22 / 기준 `6e699ac` / 개발 v0.829 후속 / schema062.
+[현재 상태](status.md) · [검증](../evidence/current-node-cohort-2026-10-22.json).
+
+## 확인한 불일치와 보존한 실패
+
+원래 기동 조립에서 참조하던 prefix `runtime-pilot-e93c629ff0f63a8eb922a918a988f84a`는 payload770이었다.
+현재 Root-Free 경로가 요구하는 `gpu_platform_agent.runtime_rm_history_capture`의 직접 파일·import spec·
+원래 manifest entry가 모두 없음을 실제 readonly로 확인했다. GSP/V6 상수 존재만으로 전체 최신 경로를
+실행할 수 있다고 추정하지 않았다. 이 prefix의 기존 key2/layout30/CNI6은 삭제·재생성하지 않았다.
+
+별도로 이미 보존된 최신867 설치 `runtime-pilot-97c136058d6f0931768d1dbe7e96aa63`도 있었다. 따라서
+클러스터 전체에 모듈이 없다고 판단하지 않았다. 실제 원래867 manifest와 현재 전체 source manifest를
+대조하면 **12개 선언 파일**이 다르다. database/main, allocation current, kernel end/custody·host mappings,
+RM decoder·release/end/fence 경로의 후속 보정이다. 기존 설치의 손상이나 물리 권위 변경이라는 뜻은 아니다.
+
+기존 scope/placement 조립도 현재 자료로 다시 대조했다. 첫 private harness는 제품 namespace와 사용자
+namespace를 혼동해 효과 전 단언 실패했고, 다음은 과거 Absent scope namespace GET에서 거절됐다.
+v614의 보정/새 namespace를 다시 만들지 않았다. 같은 issuer/사용자의 메모리 자격·loopback TLS로
+GET9를 수행해 현재 Ready5 scope/원래 namespace UID·placement를 확인했다. 해당 scope는 이미
+만료됐고 Unknown6/held180µC·charged0/차단·quota6범위2/2다. 확인 시각은
+`2026-10-21T20:46:25.331995Z`이며 준비 metadata를 실행 허가로 사용하지 않았다. tunnel도 종료했다.
+
+첫 큰 readonly 조립 요청은60초 관찰 timeout으로 전체 결과가 기록되지 않았다. 후속 readonly 점검에서
+같은 interpreter/argv의 잔존 작업0을 확인했으며 owner로 채택/재시작하지 않았다. 별도 작은 진단은
+`Phase:imports` 뒤 remote exit1이었고 직접 모듈 부재를 독립 확인했다. **앞선 timeout의 유일한 원인까지
+증명한 것은 아니다.** 이 시도를 전체 compiler·Begin/Ready 성공으로 보고하지 않는다.
+
+## 현재 소스 전체 offline 산출물
+
+모듈 하나를 기존 설치에 덮어쓰지 않고 같은 source2106을 고정해 기존 공식 build/capsule 도구를 사용했다.
+생산/TEST source 변경0이다. cached build tool161과 upstream1409를 전후 대조하고 network download/
+lock 변경 없이 다음을 완료했다.
+
+- 제품 wheel7개: 전체 payload867·RECORD·metadata/dependency/console27 선언을 현재 source와 정확히 대조.
+- AMD64/ARM64 각각 containerd/shim/whole frontend3개, 총 ELF6개와 current pair2개.
+- architecture별 V6 capsule2개·각 explicit local stage 전체 파일 검증. 두 target은 같은 source content prefix다.
+- fresh AMD64 offline 환경에서 wheel7/dependency31 설치·console27 실행·현재 모듈 import. 개발 dependency
+  bridge·실제 cluster/managed DB 접촉·RC 수용은 없다. ARM64 실행으로 합산하지 않는다.
+
+current prefix는 **`/var/lib/gpu-platform/runtime-pilot-b4f91b5603e8eedac9b49d45e8834530`**이다.
+ARM capsule138,506,240bytes/SHA `269f4fef9541aa4dafd2cb8b0ffc7ebf3fac63134946a6b5e5c71ed7ef31a2eb`,
+manifest SHA `90dd0c269e9bd9f53d42f8a56a7752efbdb7b2a5098d94000f64ba7a142608ab`다.
+AMD capsule은 로컬 검증뿐이며 이번 workstation1 반입/설치는0이다.
+
+## 실제 Spark FIRST 설치와 독립 재검증
+
+현재 cluster/subject·system namespace·Spark/helper UID·boot·이미지 참조/기존 helper image ID·권한을 확인했다.
+기존 승인된 platform-parent RW보다 권한을 늘리지 않고 SYS_CHROOT1/hostPID/Unconfined·host root RO·
+privileged false/SA token false·통신 차단의 임시 CPU Pod1/정책1을 사용했다. 부모 RW에서는 공식 installer의
+미존재 content prefix 한 곳만 FIRST 작성했다. 다른 prefix·OS/driver·kubelet·RBAC·서비스는 변경하지 않았다.
+
+원래 빈 stage underlay의 신원을 먼저 읽고, Pod 안에서만 private Memory emptyDir를 겹쳐 capsule/installer
+2파일을 exclusive/hash/fsync 수신했다. 자격·key·raw는 넣지 않았다. 고정 installer/capsule/host Python SHA·
+새 prefix 부재와 공간을 재검사해 공식 전체 offline 설치를 한 번 실행했다. payload867/console27·
+전체 파일 SHA·중요 import9가 통과했고 daemon/source/권위 생성 false였다. 부분/응답 유실 재채택은 없다.
+
+원래 UID 조건으로 Pod/정책을 순서대로 정리·부재 확인한 뒤, 별도 readonly helper에서 새 설치를 다시
+열어 전체867/산출물 해시·중요 import9를 확인했다. 원래 stage underlay inode/owner/mode/empty는
+그대로이며 Memory 반입물만 Pod 수명과 함께 제거됐다. 원래 로컬 capsule은 보존한다. 기존 host manifest
+**24개와 parent entry metadata**, 제품 core4+OIDC1의 UID/spec/Ready5를 전후 대조했다.
+
+실제 ARM CPU smoke는 containerd/shim/uv 버전3호출 exit0, frontend의 보호FD 없음 거절 exit2,
+config dump exit0·Python3.12.3이다. version/구성 확인을 daemon·전체 native 기동이나 GPU 수용으로
+해석하지 않는다. 새 prefix의 state/keys/native/CNI는 아직 생성하지 않았다. 기존 키·source·raw는 보존했고
+제품 API/worker **image829는 rollout하지 않았다.** DB35/manual SQL/migrate·Unknown/Credit/slot 쓰기0이다.
+
+## 시험·감사·수용 수준
+
+고정 source2106에서 기존 capsule/설치·원래 startup 관련 **6파일226 수집·실행·통과(신규0),678 phase·
+15.68초·실패/오류/skip0·경고2·원래 pytest/driver exit0**다. literal ID·모든 phase·JUnit·원래 PID 종료와
+전후 source 불변을 대조했다. native build6·local console27·actual version3은 pytest 수에 더하지 않는다.
+전체 프로젝트 수집/실행0이며 이전242/60·다른 source의 전수를 합산하지 않는다.
+
+최종 정적4 exit0다. 첫 mypy 묶음의 중복 module-name 진단과 초기 감사 실패를 보존했고 명시
+`--explicit-package-bases`로 검사 명령만 교정했다. source 수정은 없다. 새 /tmp fixture/PG pidfile0,
+SQL001..062/uv.lock/원본11/동결45·직전 봉인129+36+33을 보존했다. source manifest SHA는
+`39c881efb8016a32f66aeb3292b76501216687b29612f37850f8dcff086c6c00`, 감사197+199+165 SHA는
+`6dd3eca0dc1a5f1ced0b5d7cbc807489ffecb2db6df21c1d967610b851a6e2a8`다.
+
+## 다음 개발·시험
+
+이 **새 current prefix**를 원래 기동 대상으로 사용한다. 필요한 FIRST layout/native-root/CNI는 이 새
+prefix에 정확히 결속해야 하며, 옛 prefix의 준비를 새 경로의 완료로 표시하지 않는다. 기존 source4개·
+원래 native key2개·외부 사용자 archive는 명시 입력과 현재 신원/해시로 재사용하고 재발급하지 않는다.
+cohort/OS/ALL 재시험·같은 승인 요청·닫힌 owner 재채택을 반복하지 않는다.
+
+이후 같은 원래 live frame의 전체 operator/current/custody·서명 Begin/Ready→실제 member Create cut/
+Start current→동일 recorder source-S1/내구 Raw/archive/headACK·응답 유실/재전송/재시작을 수용한다.
+만료 scope와 Unknown의 현재 중앙 판단을 우회하지 않으며 적격 복구 또는 구체 물리 위험 분리가 필요하다.
+독립 driver/end/fence/전체 FD-VMA·같은 사용자 GPU/LWS 비영 정산·지원 다중노드→동일 설치P2의
+공식 사용자/복구→고정P3/RC·RPO/RTO·최종 안정 source 전수는 남는다. **첫 배포판 미완료**다.

@@ -1,6 +1,14 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
-## v0.829 후속 현재 — 명시 입력을 무시하던 기동 조립 누락 보정
+## v0.829 후속 현재 — 옛 조립 대상과 최신 source cohort 불일치 해소
+
+[실제 원인·현재 설치·다음 작업](current-node-cohort.md) · [검증](../evidence/current-node-cohort-2026-10-22.json).
+
+legacy770의 필수 모듈 부재와 별도 보존867/current12파일 차이를 실제 manifest로 대조했다. 부분 모듈 패치나 옛 prefix 덮어쓰기 대신 current867 전체를 두 architecture로 offline build·검증하고 Spark의 새 content prefix에 FIRST 설치했다. 관련226/678 phase/exit0·최종 정적4, 원래 UID2개 정리·독립 full SHA/import9·ARM CPU smoke·기존 host24/제품4+OIDC1/키·원문 보존이다. 새 권한/Source·S1/GPU/회계·image829 rollout0다. 초기 namespace 혼동/옛scope GET/timeout·imports/정적 명령 실패는 별도 보존한다.
+
+다음은 이 새 current prefix의 필수 FIRST 경로/CNI에 원래 source/key/외부 archive를 결속한 같은 원래 live startup/Begin/Ready·member/source-S1/Raw/archive/ACK와 적격 독립 반환·같은 사용자 정산/다중노드→동일P2/P3/RC다. 만료 Ready/Unknown을 새 namespace/source/project/tenant로 우회하지 않는다. 완료 cohort/옛 prefix 공급/OS/ALL·같은 승인/닫힌 owner 반복0·첫 배포판 미완료다.
+
+## v0.829 후속 이력 — 명시 입력을 무시하던 기동 조립 누락 보정
 
 [원인·최소 보정·실제 검증](original-selected-asset-binding.md) · [검증](../evidence/original-selected-asset-binding-2026-10-22.json).
 

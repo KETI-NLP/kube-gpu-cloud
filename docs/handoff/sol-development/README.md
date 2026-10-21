@@ -1,6 +1,14 @@
 # GPT-5.6-Sol High 개발 인계서
 
-## v0.829 후속 현재 — 공식 기동 asset 선택 누락 보정
+## v0.829 후속 현재 — 전체 current node cohort 실제 설치
+
+[최신 실제 범위·다음 작업](../../design/current-node-cohort.md) · [검증](../../evidence/current-node-cohort-2026-10-22.json).
+
+옛770 조립 대상과 별도 보존867 설치를 구분했고, 현재 소스와12파일 차이가 있어 전체 current867/wheel7·두 architecture capsule을 offline으로 만들었다. 관련226/678 phase/exit0·최종 정적4다. 실제 Spark의 새 `runtime-pilot-b4f91b5603e8eedac9b49d45e8834530` FIRST 설치·UID2개 정리·독립 full hash/import9·ARM CPU smoke를 확인했다. host24/제품4+OIDC1·키/원문 보존이며 image829 rollout/S1/GPU/정산0다. 새 prefix의 state/keys/native/CNI는 아직 없다.
+
+다음은 새 current prefix의 필수 FIRST 경로/CNI에 기존 source4/key2/외부 archive를 결속한 같은 원래 live startup/Begin/Ready·actual source-S1/Raw/ACK와 적격 반환·같은 사용자 GPU/LWS 정산/다중노드→동일P2/P3/RC다. 만료 Ready5/Unknown6·held180 차단 우회0·완료 cohort/옛 prefix 공급·OS/ALL·같은 승인 반복0·전체0·DB35 보존·첫 배포판 미완료다.
+
+## v0.829 후속 이력 — 공식 기동 asset 선택 누락 보정
 
 [최신 구현·실제 경계·다음 작업](../../design/original-selected-asset-binding.md) · [검증](../../evidence/original-selected-asset-binding-2026-10-22.json).
 

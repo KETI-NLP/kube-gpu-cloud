@@ -1,6 +1,16 @@
 # 05 — 개발·시험·빌드·증거 기록 실행 안내
 
-## v0.829 후속 현재 — asset binding242·현재 실제 입력/이미지 대조
+## v0.829 후속 현재 — whole cohort226·actual 설치/정리/full readback
+
+[범위·실패 보존](../../design/current-node-cohort.md) · [검증](../../evidence/current-node-cohort-2026-10-22.json).
+
+source2106 고정에서 기존 `test_runtime_pilot_inputs.py`, `test_runtime_pilot_install.py`, `test_runtime_pilot_content_install.py`, `test_runtime_first_observation_preflight.py`, `test_runtime_original_installer_startup.py`, `test_runtime_original_asset_binding.py` **6파일226 수집·실행·통과(신규0)/678 phase·15.68초·실패/오류/skip0·경고2·원래 pytest/driver exit0**다. literal ID/모든 phase/JUnit·원래 PID 종료·전후 source·새 /tmp PG pidfile0를 확인했다. 전체 수집/실행0·이전242/60·build ELF6/CLI27/actual버전3 합산0이다. 첫 mypy 중복 module-name 명령을 보존하고 `--explicit-package-bases`로 명령만 보정해 최종 정적4 exit0다.
+
+offline wheel7/payload867·cached tool161/upstream1409·AMD64/ARM64 pair2/capsule2/local stage 전체 hash·새 AMD 환경 wheel7/dependency31/console27을 확인했다. 실제 Spark 새 prefix의 최초 설치·전체 hash/import9·원래 UID2개 정리/부재·독립 재개방·원래 stage underlay/host24/제품4+OIDC1 보존을 수용했다. ARM version3 exit0/frontend 보호FD 거절2/config dump0·Python3.12.3이다. cap1/통신차단/Memory staging에 credential/key/raw0·새 source/S1/daemon/GPU/정산·제품image829 rollout0다. 큰 readonly wire timeout의 원인은 미증명이며 잔존 동일 작업0·작은 진단 imports 거절/legacy770 모듈 직접 부재와 별도로 기록한다.
+
+감사197+199+165/SHA `6dd3eca0dc1a5f1ced0b5d7cbc807489ffecb2db6df21c1d967610b851a6e2a8`·source SHA `39c881efb8016a32f66aeb3292b76501216687b29612f37850f8dcff086c6c00`, SQL62/lock/원본11/동결45/옛 봉인 보존이다. 다음은 새 current prefix의 필수 FIRST 경로/CNI·같은 원래 live source-S1/Raw/archive/ACK·적격 반환/중앙 정산이다. 만료 scope/Unknown 우회와 완료 cohort/OS/ALL/동일 승인 반복0·DB35 보존·첫 배포판 미완료다.
+
+## v0.829 후속 이력 — asset binding242·현재 실제 입력/이미지 대조
 
 [계약·실제 범위](../../design/original-selected-asset-binding.md) · [검증](../../evidence/original-selected-asset-binding-2026-10-22.json).
 
