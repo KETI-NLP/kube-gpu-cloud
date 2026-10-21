@@ -8,10 +8,10 @@ import sys
 import tempfile
 from pathlib import Path
 from typing import Annotated
-from urllib.parse import urlsplit
 from uuid import UUID
 
 import typer
+from gpu_platform_contracts.access_gateway import gateway_origin
 
 from gpu_platform_cli.credentials import CredentialManager
 
@@ -41,15 +41,9 @@ def options(ctx, lease, attempt):
     UUID(lease)
     UUID(attempt)
     url = ctx.obj["url"]
-    parsed = urlsplit(url)
-    if (
-        parsed.scheme != "https"
-        or parsed.hostname != "127.0.0.1"
-        or not parsed.port
-        or url != f"https://127.0.0.1:{parsed.port}"
-        or ctx.obj.get("ca_file") is None
-    ):
-        raise ValueError("Explicit development HTTPS origin and CA file required")
+    gateway_origin(url)
+    if ctx.obj.get("ca_file") is None or ctx.obj.get("connect_address") is not None:
+        raise ValueError("Routable configured HTTPS origin and CA required for client-go")
     if ctx.obj.get("credential_context") is not None:
         CredentialManager(ctx.obj["credential_context"]).access_token()
     else:

@@ -160,6 +160,7 @@ class _Projection:
                 "reader_provider",
                 "log_provider",
                 "cluster_issuer",
+                "gateway_tls",
                 "user_serving_catalog",
             }
             self.value["cursor_secret_file"] = self.external(
@@ -168,6 +169,8 @@ class _Projection:
             self.value["api_tls"]["private_key_file"] = self.external(
                 "api-private-key", self.value["api_tls"]["private_key_file"]
             )
+            if self.value.get("gateway_tls"):
+                self.value["gateway_tls"]["key_file"] = self.value["api_tls"]["private_key_file"]
             for kind in ("access_issuer", "cluster_issuer"):
                 if kind in self.value:
                     self.adapter(kind, "key_file")
@@ -191,6 +194,7 @@ class _Projection:
             "reader_provider",
             "log_provider",
             "cluster_issuer",
+            "gateway_tls",
             "user_serving_catalog",
             "serving_scope_provisioner",
         ):

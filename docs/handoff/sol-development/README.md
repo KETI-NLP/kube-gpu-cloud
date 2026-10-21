@@ -1,6 +1,12 @@
 # GPT-5.6-Sol High 개발 인계서
 
-## v0.829 후속 현재 — 기존 실제 백업의 격리 복원·원본 보존 검증
+## v0.829 후속 현재 — pilot 제한 접근 TLS 계약·offline 설치물 보정
+
+[현재 구현·다음 개발/시험](../../design/pilot-access-gateway-tls.md) · [검증](../../evidence/pilot-access-gateway-tls-2026-10-22.json) · [필수 잔여](04-remaining-work.md).
+
+현재 실제 pilot의 접근 issuer/reader/gateway는 미구성이며 실제 GET3회에서 해당 project inventory scope 항목0이다. 같은 API TLS까지 무조건 거절하던 pilot loader를 보정했고 고정 HTTPS/cert SHA/키/listener·API-only 설정·owner/세션/철회/CLI binding을 유지했다. 생산7/TEST2·관련334수집/실행/통과(신규46)/전체0, wheel3재빌드/4재사용·전체868/의존31/CLI27이다. 현재 실제 image는 여전히 authority-5947e17/867·rollout/발급/RBAC/host/GPU/DB 변경0이다. 다음은 공식 Kubernetes API-only 공급·전용 GET-only reader 신원과 같은 설치의 실제 제한 접근 발급/거절/철회/재시작이다. 실제 P1 GPU/S1/비영 정산·다중노드와 P3 최신 백업/외부 custody/고정 장애/RC는 남는다.
+
+## v0.829 후속 이력 — 기존 실제 백업의 격리 복원·원본 보존 검증
 
 [현재 범위·다음 개발/시험](../../design/pilot-authority-default.md#후속-기존-승인-백업의-실제-데이터-격리-복원) · [검증](../../evidence/pilot-existing-backup-restore-2026-10-22.json) · [미완료 티켓](04-remaining-work.md).
 

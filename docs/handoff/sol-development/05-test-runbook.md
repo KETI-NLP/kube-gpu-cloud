@@ -1,6 +1,16 @@
 # 05 — 개발·시험·빌드·증거 기록 실행 안내
 
-## v0.829 후속 현재 — 실제 기존 archive 복원과 복구 회귀 시험
+## v0.829 후속 현재 — pilot gateway TLS·제한 접근 회귀와 offline 설치물
+
+[계약·실행 범위](../../design/pilot-access-gateway-tls.md) · [검증](../../evidence/pilot-access-gateway-tls-2026-10-22.json).
+
+**최종9파일334수집/실제 call334/통과334·신규46/기존288·1002 phase·550.473초·실패/오류/skip0·경고2·원래 pytest/driver exit0**다. 대상은 test_pilot_access_gateway_tls.py·test_pilot_deployment.py·test_pilot_service_accounts.py·test_kubernetes_gateway.py·test_cluster_sessions.py·test_reader_provider_https.py·test_reader_providers.py·test_client_loopback_tls.py·test_pilot_serving_authority_default.py다. 모든 DB는 새 /tmp이며 source2109 전후/수집·phase/JUnit/terminal·원래 PID/birth 종료와 PG pidfile0을 대조했다. 후보43은 별도 이력·합산0이다. 전체 프로젝트 수집/실행0이다.
+
+새46은 기존 같은 API TLS의 무조건 거절 재현 후 고정 origin·cert/key/port/digest 불일치, 잘못된 TLS hostname·CA 변경, API-only 키/계정 projection, direct build의 외부 구성 전 거절, 기존 API listener 보존,16개 동시 current·재구성, TEST owner/서버·CA binding/철회를 검증한다. 기존 local process/kubectl 재시작·세션·현재 권한/중앙 검증 회귀도 실행한다. 합성 Kubernetes/권한/DB seed는 실제 pilot 발급·GPU/S1/물리 반환/정산 권위가 아니다.
+
+contracts/CLI/server3개 offline 재빌드·기존4개 SHA 재사용·wheel7의 전체868 payload/RECORD/metadata·새 독립 환경 의존31/CLI27을 검증했다. native/image/실제 반입·rollout0이며 새 module은 wheel에 포함돼도 현 pilot image에는 없다. 정적6검사·SQL62/uv.lock/원본11/동결45/직전122+외부3 봉인 보존·감사114다. 다음은 공식 API-only 공급 및 실제 제한 접근 여정이고 최신 dump/외부 custody·P1/P3/최종 전수는 별도다.
+
+## v0.829 후속 이력 — 실제 기존 archive 복원과 복구 회귀 시험
 
 [운영 절차·해석 경계](../../design/pilot-authority-default.md#후속-기존-승인-백업의-실제-데이터-격리-복원) · [검증](../../evidence/pilot-existing-backup-restore-2026-10-22.json).
 

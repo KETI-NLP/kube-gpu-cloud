@@ -484,8 +484,6 @@ def load(path: Path, process: str):
     if not isinstance(value["oidc"], dict):
         raise ValueError("explicit OIDC configuration required")
     OidcConfig(**value["oidc"])
-    if value.get("gateway_tls"):
-        raise ValueError("pilot gateway TLS requires the private-adapter acceptance contract")
     authority = serving_authority_contract(value.get("serving_authority"), profile="pilot")
     archive = value.get("observation_archive")
     if archive is not None:
@@ -526,6 +524,10 @@ def load(path: Path, process: str):
         if len(cursor) < 32:
             raise ValueError("owner-private cursor secret of at least 32 characters required")
         api_tls = _api_tls(value["api_tls"])
+        if value.get("gateway_tls") is not None:
+            from gpu_platform.adapters.gateway_tls import GatewayTLS
+
+            GatewayTLS.load(value["gateway_tls"], pilot_api_tls=api_tls)
     adapters = {}
     if process in {"api", "check"}:
         for kind in ("access_issuer", "reader_provider", "log_provider", "cluster_issuer"):
@@ -539,6 +541,8 @@ def load(path: Path, process: str):
             value["serving_scope_provisioner"]
         )
     result = {key: item for key, item in value.items() if key not in {"database", "release"}}
+    if process not in {"api", "openapi", "check"}:
+        result.pop("gateway_tls", None)
     for kind in (
         "access_issuer",
         "reader_provider",

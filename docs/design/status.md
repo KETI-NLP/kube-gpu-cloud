@@ -1,4 +1,16 @@
-# v0.829 후속 현재 — 기존 승인 백업의 실제 데이터 격리 복원·원본 보존
+# v0.829 후속 현재 — pilot 제한 접근 gateway의 API TLS 결속·offline 설치물
+
+[계약·구현·범위·다음 작업](pilot-access-gateway-tls.md) · [검증](../evidence/pilot-access-gateway-tls-2026-10-22.json).
+
+현재 승인 pilot을 변경 없이 조회했다. access issuer/cluster issuer/reader/log/gateway 설정은 모두 없었다. 같은 원래 주체의 실제 API GET3회에서 해당 project inventory scope 항목0도 확인했다(전역 agent 부재/실행 권위가 아님). 별도 LOCAL 동일 API TLS 설정은 기존 pilot loader의 무조건 gateway 거절에 막혔다. 이 두 사실은 원래 Unknown/GPU 차단 원인과 구별하며 이번 보정이 현 pilot 접근 기능을 이미 활성화했다는 주장은 없다.
+
+생산7/TEST2(기존1·신규1)로 pilot gateway를 같은 API 인증서 SHA·키 경로/listener port와 결속했다. 정규 고정 HTTPS origin만 사용하며 API TLS/listener를 대체하지 않는다. local의 기존 loopback 계약·현재 권한/CAS·세션/철회·중앙 usage/release/원장/Credit은 그대로다. API 외 process는 gateway 키를 읽지 않고 설정도 전달하지 않으며 계정 분리 projection은 API의 기존 키 자격만 재사용한다. CA/공개 인증서의 root/owner non-writable 허용과 owner-private key/token은 분리했다. CLI의 고정 origin/CA·client-go exact binding을 유지하고 client-go가 승계하지 않는 제품 전용 connect-address를 조용히 누락하지 않는다.
+
+**최종 관련9파일334수집/실제 call334/통과334(신규46/기존288)·1002 phase·550.473초·실패/오류/skip0·경고2·원래 pytest/driver exit0**다. 새 /tmp DB의 합성 권한/owner 거절·잘못된 binding·철회·재구성/기존 실제 process 재시작 회귀, LOCAL HTTPS의 정상 hostname/잘못된 hostname 거절을 구별한다. 전체 프로젝트 수집/실행0·후보43/이전56 합산0이다. contracts/CLI/server wheel3 offline 재빌드·원래4개 재사용, 전체868 payload/RECORD/metadata·새 환경 wheel7/의존31/CLI27을 검증했다. 실제 image는 authority-5947e17/867로 보존·반입/rollout/자격 발급/새 RBAC/host/GPU/SQL 변경0이다. source2109 고정·문서 README1 외2108·SQL62/lock/원본11/동결45·직전122+외부3 봉인 보존·감사114다. 첫 배포판/RC 미완료다.
+
+**다음 P2 개발·시험:** 공식 Kubernetes 공급 경로에 API-only issuer/reader/gateway 입력과 worker에 없는 private material을 연결한다. 실제 사용자 실행의 scope/source/attempt와 제한 접근 target 결속(현재 project inventory scope0) 및 전용 GET-only reader 신원·현재 권한을 확인해 같은 설치에서 공식 API/CLI의 요청→승인→소유자 발급/조회→비소유자·주소/CA 변조 거절→철회·재시작을 수용한다. route의 쓰기 권한을 reader로 재사용하지 않는다. 키/권한/대상 변경분은 구체 계획으로 기존 승인과 대조하고 준비만으로 실제 수용을 표시하지 않는다. P1 적격 원래 복구/구체 공유 물리 위험 분리·현재 scope→실제 S1/GPU/LWS 비영 정산·다중노드, P3 최신 dump 목적지 승인/동일 시점 복원·외부 custody/고정 장애·RPO-RTO/최종 안정 전수는 남는다. 완료 작업/같은 승인 반복·DB35/Unknown 우회0이다.
+
+# v0.829 후속 이력 — 기존 승인 백업의 실제 데이터 격리 복원·원본 보존
 
 [범위·운영 절차·잔여](pilot-authority-default.md#후속-기존-승인-백업의-실제-데이터-격리-복원) · [검증](../evidence/pilot-existing-backup-restore-2026-10-22.json).
 

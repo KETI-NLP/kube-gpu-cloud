@@ -1,6 +1,16 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
-## v0.829 후속 현재 — 기존 승인 실제 백업의 격리 복원·현재성 한계 확인
+## v0.829 후속 현재 — P2 pilot gateway의 API TLS 결속 보정 완료
+
+[구현·실제 한계·다음 작업](../../design/pilot-access-gateway-tls.md) · [검증](../../evidence/pilot-access-gateway-tls-2026-10-22.json).
+
+실제 pilot은 접근 issuer/reader/gateway 미구성이고 실제 GET3회에서 해당 project inventory scope 항목0이다. 별도 같은 API TLS의 LOCAL 설정까지 거절하던 loader를 보정했고 API cert SHA/키/listener port 결속·정규 HTTPS origin·API-only projection·현재 세션/소유자/철회·CLI exact server/CA 검증을 유지했다. 최종 관련334수집/실행/통과(신규46)/1002phase/exit0·전체0, wheel3 재빌드/4재사용·전체868/의존31/CLI27이다. TEST 합성 권한과 LOCAL TLS는 실제 restricted cluster access/GPU/정산 수용이 아니다. 현재 실제 image5947e17/867·Secret/키/RBAC/host/DB·Unknown은 변경0이다.
+
+**다음 P2:** 먼저 기존 serving scope/실행 graph와 agent 기반 접근 경계의 결속을 확인하며 가짜 agent나 새 source로 항목0을 채우지 않는다. 공식 Kubernetes bundle/materializer에 API-only 접근 입력·기존 TLS/gateway/issuer/reader를 연결하고 worker에는 private 접근 키를 공급하지 않는다. 실제 사용자 실행의 scope/source/attempt와 제한 접근 target·전용 GET-only reader의 current 신원/권한을 확인한 뒤 같은 설치의 공식 API/CLI 요청·승인·소유자 발급/조회·비소유자/주소·CA 변조 거절·철회/재시작을 검증한다. 쓰기 route identity를 reader로 대신하지 않으며 필요한 권한/키/대상 변경은 구체 기존 승인 대조 후 수행한다.
+
+P1-O3/R2-A의 적격 원래 복구 또는 구체 공유 물리 위험 분리·현재 scope→동일 원래 live frame source-S1/Raw/archive/headACK·유실/재시작→같은 사용자 실제 GPU/LWS 비영 정산·지원 다중노드, 동일P2 실행 여정과 P3 최신 dump 목적지 승인/동일 시점 복원·외부 custody·고정 동시/in-flight 장애/RPO-RTO·최종 안정 source 전수는 남는다. 기존 archive 복원/rollback/공급/OS/ALL/같은 승인 반복·DB35/Unknown 우회0·첫 배포판 미완료다.
+
+## v0.829 후속 이력 — 기존 승인 실제 백업의 격리 복원·현재성 한계 확인
 
 [실제 복구 범위·절차](../../design/pilot-authority-default.md#후속-기존-승인-백업의-실제-데이터-격리-복원) · [검증](../../evidence/pilot-existing-backup-restore-2026-10-22.json).
 

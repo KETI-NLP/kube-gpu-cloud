@@ -1,0 +1,146 @@
+{
+  "base_commit": "55ba79c3be78c32926ff78b117ba1d02fc983b62",
+  "development": "v0.829 follow-up",
+  "schema": 62,
+  "evidence_level": "REAL pilot configuration presence inspection and 3 GET-only API calls. LOCAL pinned API TLS/hostname and offline installation. TEST synthetic owner/reader/attempt/authority fixtures and related process/kubectl restart regressions. NOT actual pilot restricted credential acceptance, GPU/S1/nonzero settlement, current backup/restore equivalence, full P2/P3 or RC.",
+  "actual": {
+    "optional_access_adapters_configured": {
+      "access_issuer": false,
+      "cluster_issuer": false,
+      "reader_provider": false,
+      "log_provider": false,
+      "gateway_tls": false
+    },
+    "current_UID_Secret_nonrelease_OIDC_checked": true,
+    "application_API_GETs": 3,
+    "application_non_GETs": 0,
+    "project_inventory_scope_items": 0,
+    "not_global_agent_absence_or_source_authority": true,
+    "current_API_Pod_UID_and_image_preserved": true,
+    "original_temporary_tunnel_terminal": true,
+    "direct_DB_calls": 0,
+    "kubernetes_changes": 0,
+    "actual_fix_rollout_or_credentials_issuance": false
+  },
+  "implementation": {
+    "production_files_changed_or_added": 7,
+    "existing_TEST_files_changed": 1,
+    "new_TEST_files": 1,
+    "existing_pilot_gateway_unconditional_rejection_reproduced": true,
+    "same_API_certificate_SHA_key_paths_and_listener_port_bound": true,
+    "legacy_local_loopback_unchanged": true,
+    "pilot_API_listener_or_certificate_override": false,
+    "new_configured_origin_is_pure_validation_not_discovery_or_authority": true,
+    "non_API_process_gateway_private_read_or_config_exposure": false,
+    "isolated_API_reuses_existing_key_credential": true,
+    "pinned_public_root_or_owner_CA_does_not_relax_private_key_or_provider_token_owner": true,
+    "CLI_exact_descriptor_server_and_CA_binding": true,
+    "CLI_silently_omits_product_only_tunnel_option_from_client_go": false,
+    "issuer_source_schema_or_accounting_authority_added": false,
+    "new_schemas_or_API_endpoints": 0,
+    "existing_central_usage_release_current_auth_CAS_owner_revocation_atomic_audit_preserved": true
+  },
+  "related": {
+    "files": 9,
+    "collected": 334,
+    "executed": 334,
+    "passed": 334,
+    "new_cases": 46,
+    "existing_cases": 288,
+    "phases": 1002,
+    "seconds": 550.473,
+    "failed": 0,
+    "errors": 0,
+    "skipped": 0,
+    "pytest_exit": 0,
+    "driver_exit": 0,
+    "synthetic_authority_fixtures_not_actual_acceptance": true
+  },
+  "TEST_warnings": 2,
+  "LOCAL": {
+    "actual_loopback_HTTPS_handshake_with_normal_hostname_verification": true,
+    "wrong_hostname_rejected_without_insecure_or_SNI_override": true,
+    "ambient_proxy_not_used": true,
+    "concurrent_current_calls": 16,
+    "reconstruction_and_CA_drift_fail_closed": true,
+    "new_pilot_TEST_owner_and_bound_server_revoke_after_reconstruction": true,
+    "TEST_synthetic_credentials_not_actual_pilot_issuance": true,
+    "existing_process_and_kubectl_restart_regressions_separate_from_real_pilot": true
+  },
+  "offline": {
+    "wheels_rebuilt": 3,
+    "exact_unchanged_wheels_reused": 4,
+    "payload": 868,
+    "product_wheels": 7,
+    "dependencies": 31,
+    "console_entrypoints": 27,
+    "native_image_build_or_actual_rollout": false
+  },
+  "actual_deployed_image": "gpu-platform-pilot-runtime:local-v0829-authority-5947e17",
+  "actual_deployed_payload_files": 867,
+  "actual_new_image_build_import_rollout_or_host_install": false,
+  "preliminary": {
+    "candidate43_passes_not_summed": true,
+    "first_private_inspect_module_collision_before_external_IO": true
+  },
+  "whole_project": {
+    "collected": 0,
+    "executed": 0
+  },
+  "previous_43_or_56_or_350_or_210_summed": 0,
+  "preservation": {
+    "source_files_before_docs": 2109,
+    "source_manifest_README_only_documentation_delta": true,
+    "other2108_fixed_source_files_unchanged": true,
+    "SQL001_062_uv_lock_original11_frozen45_preserved": true,
+    "previous122_and_external_private3_references_preserved": true,
+    "DB35_contact": 0,
+    "node_native_or_source_epoch_or_Unknown_mutations": 0,
+    "sensitive_values_committed": false
+  },
+  "checks": {
+    "ruff": {
+      "exit": 0,
+      "stdout_bytes": 19,
+      "stderr_bytes": 0
+    },
+    "format": {
+      "exit": 0,
+      "stdout_bytes": 26,
+      "stderr_bytes": 0
+    },
+    "mypy": {
+      "exit": 0,
+      "stdout_bytes": 43,
+      "stderr_bytes": 0
+    },
+    "design": {
+      "exit": 0,
+      "stdout_bytes": 91,
+      "stderr_bytes": 0
+    },
+    "OpenAPI": {
+      "exit": 0,
+      "stdout_bytes": 26,
+      "stderr_bytes": 0
+    },
+    "diff": {
+      "exit": 0,
+      "stdout_bytes": 0,
+      "stderr_bytes": 0
+    }
+  },
+  "private_audit": {
+    "path": "/tmp/gp-access-journey.KFUwnsjz/audit-result.json",
+    "sha256": "19bd13ca170d1723ab38a4df1e489b40dd8d171bbe40354c0bcfd143b6b69bb7",
+    "raw_references": 114
+  },
+  "next": [
+    "Verify the real user execution scope/source/attempt-to-restricted-access target binding against existing serving scope/graph; do not fill missing project inventory with a synthetic agent/source.",
+    "Connect existing issuer/reader/gateway and API-only private material through the official Kubernetes supply path; verify dedicated GET-only reader identity and compare concrete changes with existing approvals.",
+    "Same-install official API/CLI request, approval, owner-only issue/read, wrong owner/server/CA denial, revocation and restart acceptance; no reuse of write-capable route identity as reader.",
+    "P1 qualified original recovery or concrete shared-physical-risk isolation, current scope and real original S1/GPU/LWS nonzero centralized settlement and supported multinode.",
+    "P3 explicit new backup-destination authority, current-snapshot restore equivalence, genuine external custody, fixed failures/RPO-RTO/final stable-source full regression/RC."
+  ],
+  "first_release_complete": false
+}

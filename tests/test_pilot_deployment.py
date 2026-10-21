@@ -262,7 +262,7 @@ def test_release_manifest_and_offline_plan_are_deterministic_and_secret_free(tmp
         "private_key_file": value["api_tls"]["private_key_file"],
     }
     config.write_text(json.dumps(value))
-    with pytest.raises(ValueError, match="private-adapter acceptance"):
+    with pytest.raises(ValueError, match="gateway_tls requires"):
         load(config, "api")
 
     unexpected = wheel_dir / "unexpected-1.whl"

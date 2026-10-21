@@ -92,6 +92,14 @@ def build(config, enable_access_issuer=True):
         or not config.get("api_tls")
     ):
         raise ValueError("Pilot requires OIDC, API TLS and registered-agent-only runtime")
+    gateway = (
+        GatewayTLS.load(
+            config["gateway_tls"],
+            pilot_api_tls=config["api_tls"] if config["profile"] == "pilot" else None,
+        )
+        if enable_access_issuer and config.get("gateway_tls")
+        else None
+    )
     verifier = OidcVerifier(OidcConfig(**config["oidc"])) if config.get("oidc") else None
     signer = (
         LocalAccessSigner.load(config["access_issuer"])
@@ -122,11 +130,6 @@ def build(config, enable_access_issuer=True):
     cluster_signer = (
         LocalClusterSigner.load(config["cluster_issuer"])
         if enable_access_issuer and config.get("cluster_issuer")
-        else None
-    )
-    gateway = (
-        GatewayTLS.load(config["gateway_tls"])
-        if enable_access_issuer and config.get("gateway_tls")
         else None
     )
     validate_cluster_signers(signer, cluster_signer)
@@ -315,7 +318,7 @@ def main():
             if control:
                 host, port = "0.0.0.0", control.binding.control_plane.listen_port
                 tls = {"ssl_certfile": control.cert_file, "ssl_keyfile": control.key_file}
-            if config.get("gateway_tls"):
+            if config.get("gateway_tls") and config["profile"] != "pilot":
                 gateway = GatewayTLS.load(config["gateway_tls"])
                 if gateway.origin != f"https://127.0.0.1:{port}":
                     raise ValueError("Gateway origin must match the API listener port")

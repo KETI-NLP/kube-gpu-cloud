@@ -1,6 +1,16 @@
 # 06 — 환경·보존·실제 시험·장애 복구 인계
 
-## v0.829 후속 현재 — 기존 승인 archive의 격리 복원과 최신 백업 미수용
+## v0.829 후속 현재 — 제한 접근 gateway는 기존 pilot API TLS를 그대로 사용
+
+[운영 계약·잔여](../../design/pilot-access-gateway-tls.md) · [검증](../../evidence/pilot-access-gateway-tls-2026-10-22.json) · [남은 작업](04-remaining-work.md).
+
+pilot의 gateway_tls는 고정 정규 HTTPS origin과 ca_file/cert_file/key_file을 갖는다. cert_file/key_file은 기존 api_tls의 certificate_file/private_key_file과 같고 cert SHA와 listener port를 결속한다. 별도 loopback TLS로 API cert/listener를 덮어쓰지 않는다. 주소 SAN/CA/hostname의 정상 TLS 검증을 생략하지 않는다. 공개 CA/인증서는 non-writable root/owner를 허용하지만 private key·reader token의 owner-private 조건은 낮추지 않는다. API 외 process는 gateway 설정/키를 읽지 않으며 계정 분리 bundle은 API의 기존 key 자격을 재사용한다.
+
+CLI client-go export는 서버 descriptor와 고정 HTTPS origin/CA를 정확 대조한다. 제품 API 전용 connect-address는 kubectl에 승계되지 않으므로 그 옵션을 넣은 kubeconfig export를 명시 거절한다. 임의 proxy-url/tls-server-name/insecure·issuer credential 내장/전달을 허용하지 않는다. local의 기존 loopback 경로는 유지된다.
+
+현재 actual pilot은 issuer/reader/gateway 미구성이며 실제 image5947e17/867·기존 Secret/키/RBAC/host·Unknown을 변경하지 않았다. 보정된 소스는 관련334통과·새 wheel7/868·31의존/27CLI까지 LOCAL 수용이다. 다음은 공식 Kubernetes API-only material 공급과 전용 reader/current 권한·같은 설치의 실제 발급/거절/철회/재시작이다. dump 새 목적지의 자동 보안 거절은 우회하지 않으며 DB35/운영 Unknown을 SQL/timeout으로 풀지 않는다. 첫 배포판/RC는 미완료다.
+
+## v0.829 후속 이력 — 기존 승인 archive의 격리 복원과 최신 백업 미수용
 
 [실제 운영 절차·경계](../../design/pilot-authority-default.md#후속-기존-승인-백업의-실제-데이터-격리-복원) · [검증](../../evidence/pilot-existing-backup-restore-2026-10-22.json) · [남은 작업](04-remaining-work.md).
 

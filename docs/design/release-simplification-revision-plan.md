@@ -1,6 +1,14 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
-## v0.829 후속 현재 — 기존 승인 데이터 복구는 진행·현재성/승인 경계 분리
+## v0.829 후속 현재 — P2의 무조건 gateway 거절을 실제 TLS 결속으로 대체
+
+[계약·구현·다음 수용](pilot-access-gateway-tls.md) · [검증](../evidence/pilot-access-gateway-tls-2026-10-22.json).
+
+실제 pilot의 issuer/reader/gateway 미구성·GET3회의 해당 project inventory scope0과 LOCAL의 무조건 거절을 구별했다. 기존 API의 cert SHA/키/listener를 그대로 사용하는 pilot gateway도 차단하던 조건을 구체 TLS 결속으로 대체했다. 새 issuer/회계/권한 권위는 없고 현재 owner/세션/철회/CAS·exact 서버/CA·중앙 usage/release를 유지한다. API 이외 process의 키 읽기/설정 전파를 분리하고 계정 projection은 이미 있는 API key 자격을 재사용한다. 제품 API 터널 연결 옵션을 client-go에 전달한 것처럼 보이는 export는 명시 거절한다.
+
+관련9파일334수집/실행/통과·신규46/1002phase/exit0·전체0, 현재 wheel3 재빌드/원래4재사용·868 payload/31의존/27CLI를 검증했다. 실제 제품 변경·RBAC/키/host/GPU/정산0이며 원래 Unknown 문제를 이 변경으로 해결했다고 표시하지 않는다. 다음은 공식 Kubernetes API-only 공급과 전용 read-only 신원·같은 설치의 요청/승인/발급/거절/철회/재시작 실제 수용이다. P1/P3의 적격 증거·최신 백업/custody/고정 장애/최종 전수를 반복 문서나 합성 통과로 대체하지 않는다. 첫 배포판은 미완료다.
+
+## v0.829 후속 이력 — 기존 승인 데이터 복구는 진행·현재성/승인 경계 분리
 
 [실제 절차·잔여](pilot-authority-default.md#후속-기존-승인-백업의-실제-데이터-격리-복원) · [검증](../evidence/pilot-existing-backup-restore-2026-10-22.json).
 

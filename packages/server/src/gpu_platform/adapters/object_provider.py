@@ -25,14 +25,16 @@ SSR = "/apis/authentication.k8s.io/v1/selfsubjectreviews"
 SSAR = "/apis/authorization.k8s.io/v1/selfsubjectaccessreviews"
 
 
-def private_read(path, limit, private=True):
+def private_read(path, limit, private=True, *, pinned_public=False):
     fd = os.open(Path(path), os.O_RDONLY | os.O_NOFOLLOW | os.O_NONBLOCK)
     try:
         info = os.fstat(fd)
         if (
             not stat.S_ISREG(info.st_mode)
-            or info.st_uid != os.getuid()
+            or info.st_uid
+            not in ({0, os.getuid()} if pinned_public and not private else {os.getuid()})
             or (private and info.st_mode & 0o077)
+            or (pinned_public and info.st_mode & 0o022)
             or info.st_size > limit
         ):
             raise ValueError("invalid provider file")
