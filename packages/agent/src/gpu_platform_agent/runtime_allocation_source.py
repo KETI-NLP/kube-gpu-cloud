@@ -5,15 +5,17 @@ occurs while opening. Existing custody must serialize readers/writers and drain
 borrowers before close. A source/head is not allocation or fence authority.
 """
 
+import argparse
 import json
 import os
 import stat
+import sys
 from datetime import timedelta
 from urllib.parse import urlsplit
 
 from gpu_platform_evidence import canonical, digest
 from gpu_platform_evidence.allocation_authority import registration
-from gpu_platform_evidence.node_observation import public_key, sha, uuid
+from gpu_platform_evidence.node_observation import public_key, sha, shape, uuid
 
 from gpu_platform_agent.allocation_outbox import AllocationOutbox
 from gpu_platform_agent.authority_relay import AuthorityRemote, read_registration, read_token
@@ -21,7 +23,8 @@ from gpu_platform_agent.pinned_https import literal_address
 from gpu_platform_agent.runtime_allocation_head import RuntimeAllocationHeadInputs
 from gpu_platform_agent.runtime_allocation_publish import RuntimeAllocationPublisher
 from gpu_platform_agent.runtime_bootstrap import key_at
-from gpu_platform_agent.scoped_runc import DirectoryPin, opened, path_parts
+from gpu_platform_agent.scoped_runc import DirectoryPin, file_bytes, opened, path_parts
+from gpu_platform_agent.strict_json import decode_json
 
 PROFILE = "gpu-platform-runtime-allocation-source/v1"
 
@@ -120,6 +123,7 @@ class RuntimeAllocationSource:
         box = None
         try:
             value = inputs(value)
+            self._value, self._policy = value, canonical(value)
             self.directory, self.pin = value["directory"], DirectoryPin(**value["directory_pin"])
             self._directory_policy = self.directory, self.pin
             self.pid, self.closed = os.getpid(), False
@@ -127,6 +131,7 @@ class RuntimeAllocationSource:
             registered = read_registration(value["registration_file"])
             registration(registered)
             check(digest(registered) == value["registration_sha256"])
+            self._registered = registered
             key = key_at(value["key_file"])
             check(public_key(key) == registered["registration"]["public_key"])
             transport = value["transport"]
@@ -156,6 +161,8 @@ class RuntimeAllocationSource:
                 timedelta(microseconds=value["max_age_us"]),
             )
             self._box, self._head, self._key = self.box, self.head_inputs, key
+            self._token = self.remote.token
+            self._destination = (self.remote.kind, self.remote.server, self.remote.connect_address)
             self.current()
         except Exception:
             if box is not None:
@@ -170,17 +177,72 @@ class RuntimeAllocationSource:
             self.pin.matches(fd)
 
     def current(self):
+        """Original local custody, NOT fresh remote authorization or a head grant."""
         try:
             check(self.pid == os.getpid() and not self.closed)
+            check(canonical(self._value) == self._policy)
             check(self.box is self._box and self.head_inputs is self._head)
             check(type(self.directory) is str and self.directory == self._directory_policy[0])
             check(self.pin is self._directory_policy[1])
             check(self.remote is self.head_inputs.remote)
+            check(
+                (self.remote.kind, self.remote.server, self.remote.connect_address)
+                == self._destination
+            )
             self._directory()
+            for path in (
+                self._value["registration_file"],
+                self._value["key_file"],
+                self._value["transport"]["token_file"],
+            ):
+                with opened(path, directory=False):
+                    pass
             self.box.current()
-            check(self.box.private_key == self._key)
+            check(read_registration(self._value["registration_file"]) == self._registered)
+            check(key_at(self._value["key_file"]) == self.box.private_key == self._key)
+            check(
+                read_token(self._value["transport"]["token_file"])
+                == self.remote.token
+                == self._token
+            )
             check(not self.box.status()["quarantined"])
             self.head_inputs.current()
+        except Exception:
+            raise AllocationSourceError() from None
+
+    def inspect_current(self):
+        """Explicit GET-only registration check around the existing catalog read.
+
+        Counts are observations, not an atomic head/ACK or readiness receipt.
+        Used/nonempty history is reported unchanged, never reset or flushed.
+        Existing-mode SQLite may do its normal connection housekeeping.
+        """
+        from gpu_platform_agent.runtime_allocation_source_install import _registered
+
+        try:
+            self.current()
+            _registered(self.remote, self._registered)
+            self.current()
+            catalog = self.remote.list_sessions()
+            shape(catalog, "items")
+            check(type(catalog["items"]) is list)
+            check(all(type(item) is dict for item in catalog["items"]))
+            self.current()
+            _registered(self.remote, self._registered)
+            self.current()
+            r = self._registered["registration"]
+            return self.box.status() | dict(
+                source_id=r["source_id"],
+                epoch=r["epoch"],
+                revision=r["revision"],
+                scope=json.loads(canonical(r["scope"])),
+                registration_digest=digest(self._registered),
+                current_registration_verified=True,
+                central_session_count=len(catalog["items"]),
+                accounting_eligible=False,
+                release_verified=False,
+                execution_enabled=False,
+            )
         except Exception:
             raise AllocationSourceError() from None
 
@@ -200,3 +262,29 @@ class RuntimeAllocationSource:
         if not self.closed:
             self.box.close()
             self.closed = True
+
+
+def main(argv=None):
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--source", required=True, metavar="PINNED_PRIVATE_CONFIG")
+    parser.add_argument("--check-registration", action="store_true")
+    args = parser.parse_args(argv)
+    source = None
+    try:
+        with opened(args.source, directory=False) as fd:
+            value = decode_json(file_bytes(fd, 32768), "existing allocation source")
+        source = RuntimeAllocationSource(value)
+        result = source.inspect_current() if args.check_registration else source.box.status()
+        source.current()
+    except Exception:
+        print("RuntimeAllocationSourceRejected", file=sys.stderr)
+        return 1
+    finally:
+        if source is not None:
+            source.close()
+    print(json.dumps(result, sort_keys=True))
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

@@ -1,6 +1,16 @@
 # 05 — 개발·시험·빌드·증거 기록 실행 안내
 
-## v0.829 후속 현재 — source 조립264·FIRST 준비50·실제30 pin/UID 정리
+## v0.829 후속 현재 — source current296·native-key28·실제 기존 신원/196파일 보존
+
+[계약·공식 CLI](../../design/allocation-source-current.md) · [검증](../../evidence/allocation-source-current-2026-10-22.json).
+
+신뢰 Python/offline Go cache·umask022·새 /tmp fixture로 신규 `test_runtime_allocation_source_current.py`와 기존 `test_runtime_allocation_source.py`, `test_runtime_allocation_source_native.py`, `test_runtime_allocation_source_install.py`, `test_runtime_allocation_material.py`, `test_runtime_allocation_head.py`, `test_runtime_allocation_head_api.py`, `test_allocation_outbox_existing.py`를 고정 소스에서 실행했다. **8파일296 수집·실행·통과/신규33·888 phase·168.74초·실패/오류/skip0·경고2·원래 pytest/driver exit0**다. 별도 기존 `test_runtime_pilot_native_keys.py`28/84 phase·6.48초도 각 exit0이며 ID가 겹치지 않는다. 수정 전4실패·이전264/50은 합산하지 않는다. source2105/다른2103·SQL62/lock/원본11/동결45/옛 봉인·새 PG pidfile0·정적4·전체 프로젝트 수집/실행0이다.
+
+실제 공개 metadata56개 중 현재 boot 신원4개를 찾아 새 등록/회전0으로 allocation 원래 source.json/hash·revision3/epoch·scope를 재사용했다. 새 공식 checker1개만 메모리에서 실행해 TLS GET3/current 인증·retained/ACK/central session0·source/material196파일 전후 동일을 확인했다. cap1/API-only egress의 승인된 system Pod에서 정확한 prefix와 outbox만 RW·material은 RO다. 기존 공식 FIRST로 native journal key2개만 준비했고 원래 UID2개 정리 뒤 독립 RO에서 key2/layout30 pin·host23·제품4+OIDC1 보존을 대조했다. native/source 사실 발행·S1/Begin/Ready/GPU/정산 수용은0이다. 같은 발급자 user/operator GET7과 TLS tunnel 정리도 완료했고 Unknown6/held180/차단·quota2/2는 그대로다.
+
+source manifest `94398722649f869469e4a9a28dde55a9940f7577adc6413edbf54406447a3e70`, 감사74+161+28/SHA `1440cc8b6685bd2ea0c7975b9570eee04eb4c36bfaead90f2685762ef650de50`다. API 정상 DB 읽기와 수동 SQL/DB35 접근0을 구분한다. 다음은 이 원래 source/key/layout의 필수 입력→original startup/S1·Raw/archive/ACK와 적격 반환/중앙 정산이며 완료 등록/키 준비를 반복하지 않는다.
+
+## v0.829 후속 이력 — source 조립264·FIRST 준비50·실제30 pin/UID 정리
 
 [계약](../../design/first-observation-preflight.md#공식-source-조립과-실제-first-준비-후속) · [검증](../../evidence/original-observation-source-binding-2026-10-22.json).
 

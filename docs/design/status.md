@@ -1,4 +1,14 @@
-# v0.829 후속 현재 — v2 source 조립 결함 보정·실제 FIRST 경로 준비
+# v0.829 후속 현재 — allocation source 현재성 보정·기존 신원 실제 재사용
+
+[계약·다음 작업](allocation-source-current.md) · [검증](../evidence/allocation-source-current-2026-10-22.json).
+
+열린 allocation source가 디스크 key/registration/token 교체를 놓치던3개 사례와 inspection 공백을 LOCAL4실패로 재현했다. 생산1/신규TEST1로 원래 policy·파일·token/목적지를 재검사하고 기존 경로의 명시 GET-only inspection/module CLI를 연결했다. local current/close는 local이고 새 source·회계·권위·fallback은 없다. **관련8파일296 수집·실행·통과(신규33)/888 phase·168.74초**, 별도 기존 native-key **28/84 phase·6.48초**, 실패/오류/skip0·원래 pytest/driver exit0·정적4다. 전체 프로젝트 수집/실행0·baseline4는 합산0이다.
+
+실제 현재 boot의 기존 source4개를 찾아 재등록/회전하지 않았다. 기존 allocation revision3/원래 epoch·scope·TLS GET3/retained·ACK·central session0과 source/material196파일 보존을 확인했다. 승인보다 좁은 system namespace cap1/정확한 prefix+outbox RW·material RO/API-only egress Pod에서 새 점검 모듈1개만 메모리 실행했고 설치 모듈/image829는 바꾸지 않았다. 기존 공식 FIRST로 **native journal 키2개만** 준비·보존했다. source 키는 불변이며 원래 UID2개 정리·부재/독립 RO의 key2/layout30 pin·host23/제품4+OIDC1 보존을 확인했다. 후속 GET7은 Unknown6/held180·charged0/차단·quota6범위2/2다. source2105/다른2103·보호 자료/옛 봉인·새 /tmp PG 정리·DB35/Unknown 보존이다.
+
+**다음 P1-O3/R2-A 개발·시험:** 이 기존 source와 실제 원래 key/layout에 필수 operator/CNI/런타임 입력을 결속해 원래 FIRST startup·서명 Begin/Ready→실제 member Create cut/Start current→동일 recorder Raw/archive/headACK·유실/재전송/재시작을 수용한다. 적격 Unknown 복구/구체 위험 분리·독립 driver/end/fence/전체 FD-VMA·같은 사용자 GPU/LWS 비영 중앙 정산/지원 다중노드→동일P2/P3/RC·최종 전수는 남는다. 이번 source 인증/키 준비를 S1·GPU·물리/정산 권위로 승격하거나 완료 등록/키/OS/ALL을 반복하지 않는다. **첫 배포판 미완료**다.
+
+# v0.829 후속 이력 — v2 source 조립 결함 보정·실제 FIRST 경로 준비
 
 [계약·실제 범위](first-observation-preflight.md#공식-source-조립과-실제-first-준비-후속) · [검증](../evidence/original-observation-source-binding-2026-10-22.json).
 

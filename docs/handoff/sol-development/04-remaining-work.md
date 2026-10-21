@@ -1,6 +1,14 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
-## v0.829 후속 현재 — v2 source 조립 보정·실제 FIRST 입력/경로 준비 완료 범위
+## v0.829 후속 현재 — 기존 source 현재성 보정·원래 source/key 입력 준비 완료 범위
+
+[계약·경계](../../design/allocation-source-current.md) · [검증](../../evidence/allocation-source-current-2026-10-22.json).
+
+source의 열린 뒤 파일/key/token 교체 누락을 보정하고 명시 GET-only inspection/CLI를 연결했다. local current/close·기존 head/publisher/회계는 유지한다. 관련296/신규33와 별도 기존 key28·각 exit0·정적4다. 실제 현재 boot source4개를 찾아 신규 등록/회전 없이 allocation revision3/원래 epoch·scope/TLS GET3·196파일을 보존했다. native journal 키2개만 FIRST 준비·보존, 임시 UID2개 정리·독립 RO에서 key2/layout30 pin·host23/제품4+OIDC1을 확인했다. checker1개 메모리 실행일 뿐 새 설치/image829 전체 반영은 아니다.
+
+**다음 개발·시험 P1-O3/R2-A:** 기존 source와 원래 key/layout에 필수 operator/CNI/런타임 입력을 결속해 original FIRST startup/서명 Begin/Ready→실제 member Create cut/Start current→동일 recorder Raw/archive/headACK·유실/재전송/재시작을 수용한다. 기존 Unknown6/held180/차단·quota2/2의 적격 원래 복구 또는 구체 위험 분리는 별도 필요하고 새 source/project/tenant/SQL/timeout 우회0이다. 독립 적격 driver/end/fence/전체 FD-VMA·같은 사용자 GPU/LWS 비영 정산/지원 다중노드→동일P2/P3/RC·최종 안정 전수를 완료해야 한다. 완료 source 등록/키 준비·OS/ALL을 반복하지 않으며 실제 S1/GPU/정산·전체 회귀는 이번0·DB35 보존·**첫 배포판 미완료**다.
+
+## v0.829 후속 이력 — v2 source 조립 보정·실제 FIRST 입력/경로 준비 완료 범위
 
 [계약·경계](../../design/first-observation-preflight.md#공식-source-조립과-실제-first-준비-후속) · [검증](../../evidence/original-observation-source-binding-2026-10-22.json).
 

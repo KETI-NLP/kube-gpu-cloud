@@ -1,6 +1,14 @@
 # GPT-5.6-Sol High 개발 인계서
 
-## v0.829 후속 현재 — 공식 v2 source 조립 보정·실제 FIRST 준비
+## v0.829 후속 현재 — 기존 allocation source 현재성·실제 원래 신원 재사용
+
+[최신 계약·다음 작업](../../design/allocation-source-current.md) · [검증](../../evidence/allocation-source-current-2026-10-22.json).
+
+allocation의 열린 뒤 디스크 credential/registration 교체 누락을 생산1/신규TEST1로 보정하고 명시 GET-only inspection/CLI를 연결했다. local current/close·기존 publisher/회계는 유지한다. 관련296/신규33·888 phase와 별도 기존 native-key28/84 phase·각 exit0·정적4다. 실제 기존 boot source4개 중 allocation revision3/원래 epoch·scope/TLS GET3와196파일을 보존했다. 새 source/등록/회전0이며 native journal 키2개만 FIRST 준비했다. UID2개 정리·독립 RO의 key2/layout30 pin·host23·제품4+OIDC1 보존이다. 새 checker1개는 메모리에서만 실행했고 image829/설치 모듈은 미변경이다.
+
+다음은 이 기존 source/원래 key/layout에 필수 입력을 결속한 original startup/S1·Raw/archive/ACK·적격 독립 반환/같은 사용자 GPU/LWS 중앙 정산→동일P2/P3/RC다. GET7 현재 Unknown6/held180/차단·quota2/2를 우회하지 않는다. 전체 회귀0·실제 S1/GPU/정산 수용0·DB35 보존·첫 배포판 미완료다.
+
+## v0.829 후속 이력 — 공식 v2 source 조립 보정·실제 FIRST 준비
 
 [최신 계약·다음 작업](../../design/first-observation-preflight.md#공식-source-조립과-실제-first-준비-후속) · [검증](../../evidence/original-observation-source-binding-2026-10-22.json).
 

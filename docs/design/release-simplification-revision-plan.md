@@ -1,6 +1,14 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
-## v0.829 후속 현재 — source 조립의 남은 순환 의존 제거·실제 설치 준비
+## v0.829 후속 현재 — 현재성 누락 보정·신규 source 대신 기존 신원 재사용
+
+[계약](allocation-source-current.md) · [검증](../evidence/allocation-source-current-2026-10-22.json).
+
+기존 allocation current의 file/key/token 교체 누락을 보정하고 공식 명시 GET-only 점검을 연결했다. local current/close에 네트워크 조건을 추가하지 않았고 count를 Ready/head/ACK 권위로 쓰지 않는다. 관련296/신규33·별도 기존 native-key28·각 exit0·정적4다. 실제 기존 boot source4개를 찾아 새 등록/회전0·allocation revision3/TLS GET3·196파일을 보존했다. 정확한 prefix/outbox만 RW·cap1/API-only의 승인 범위에서 native journal 키2개만 준비하고 UID2개를 정리했다. source 키·등록은 불변이다.
+
+다음은 기존 source/원래 key/layout의 필수 입력→원래 startup/S1·실제 Raw/ACK와 적격 반환·같은 사용자 중앙 정산이다. 완료 공급/등록/키 준비를 반복하지 않는다. 기존 Unknown은 새 source/project/tenant로 우회하지 않고 동일P2/P3/RC·최종 전수까지 첫 배포판 목표를 유지한다.
+
+## v0.829 후속 이력 — source 조립의 남은 순환 의존 제거·실제 설치 준비
 
 [계약](first-observation-preflight.md#공식-source-조립과-실제-first-준비-후속) · [검증](../evidence/original-observation-source-binding-2026-10-22.json).
 

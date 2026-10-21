@@ -1,6 +1,14 @@
 # 03 — 코드·시험 수정 위치 지도
 
-## v0.829 후속 현재 — 공식 source 조립·FIRST 실제 준비
+## v0.829 후속 현재 — allocation source local current와 명시 remote 점검 분리
+
+[계약](../../design/allocation-source-current.md) · [검증](../../evidence/allocation-source-current-2026-10-22.json).
+
+- `runtime_allocation_source.py::RuntimeAllocationSource.current`: 원래 canonical policy/registration/key/token·목적지와 세 파일 경로/내용을 재검사한다. local current/close에 새 network 의존을 넣지 않는다.
+- `inspect_current`/module `main --source ... --check-registration`: existing loader와 기존 `_registered`·TLS remote를 재사용해 registration/catalog/registration GET만 수행한다. create/flush/append/ACK·새 권위/회계는 없고 사용된 history도 보고만 한다. 기본 CLI는 local status다.
+- 신규 `test_runtime_allocation_source_current.py`33건과 관련296/별도 기존 key28·exit0다. 실제 기존 source revision3/current 인증·196파일 보존, 기존 공식 native journal key2 FIRST/독립 RO 대조·UID2개 정리는 S1/GPU/정산 수용과 구분한다. 다음은 기존 source/원래 key/layout의 actual startup/Raw/ACK 결속이다.
+
+## v0.829 후속 이력 — 공식 source 조립·FIRST 실제 준비
 
 [계약](../../design/first-observation-preflight.md#공식-source-조립과-실제-first-준비-후속) · [증거](../../evidence/original-observation-source-binding-2026-10-22.json).
 
