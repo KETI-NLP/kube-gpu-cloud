@@ -1,6 +1,14 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
-## v0.829 후속 현재 — original retired fence 로컬 연결 완료·실제 결속 잔여
+## v0.829 후속 현재 — 기존 v2 관측 preflight 연결 완료·실제 원래 source 결속 잔여
+
+[변경·검증 범위](../../design/first-observation-preflight.md) · [검증](../../evidence/first-observation-preflight-2026-10-22.json).
+
+공식 startup이 정상 v2에도 v3 driver/ALL을 요구하던 결함을 보정했다. 전체 독립 template·scope 재검사 뒤 명시 v2 관측/v3 ALL을 나누며 새 실행/driver/권위 profile·fallback·물리/권한/회계 완화0이다. 새 tag는 readonly 보고 구분뿐이다. 관련245/신규27·735 phase/exit0·정적4다. 혼합 TEST 정책+실제 ARM readonly metadata의 GSP/V6·current27/효과0·전후 보존은 actual source-S1/GPU/정산 수용이 아니다. 후보/loader/owner 실패·감사80+44+44+43·다른2099/보호 자료/옛34 보존·전체0·DB35/Unknown 변경0이다.
+
+**다음 개발·시험 P1-O3/R2-A:** 실제 독립 operator 입력·현재 권한으로 기존 v2 original startup→원래 signed Begin/Ready→Create user cut/Start holder-current→동일 recorder 실제 source-S1/내구 Raw/archive/headACK·유실/재전송/재시작을 수용한다. 같은 실행의 적격 독립 driver/end/fence/전체 FD-VMA·현재 중앙 심사·같은 사용자 GPU/LWS 비영 정산·지원 다중노드/진척·ETA/중지/drain→동일 설치P2 사용자/복구→고정P3/RC·RPO/RTO·최종 안정 source 전수다. v2 관측은 v3 반환 수용의 대체물이 아니다. 완료 kernel/OS/ALL/metadata/공급·동일 승인 반복과 새 source/project/tenant/SQL/timeout Unknown 우회0·**첫 배포판 미완료**다.
+
+## v0.829 후속 이력 — original retired fence 로컬 연결 완료·실제 결속 잔여
 
 [변경·검증 범위](../../design/original-retired-launch-fence.md) · [검증](../../evidence/original-retired-launch-fence-2026-10-22.json).
 

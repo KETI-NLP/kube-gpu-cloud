@@ -506,11 +506,11 @@ def test_packet_seals_current_native_and_first_driver_sources():
 
 def test_opt_in_compatibility_and_ALL_preflight_precede_bootstrap_and_ready():
     code = inspect.getsource(native)
-    compatibility = code.index('probe_namespace["probe_execution"](')
+    compatibility = code.index('probe_namespace["probe_template"](')
     bootstrap = code.index('journal_namespace["FirstBootstrapJournal"](')
     ready = code.index('report("NativeExecutionBootstrapRetained")')
     assert compatibility < bootstrap < ready
-    assert 'document["execution"],' in code[compatibility:bootstrap]
+    assert "\n            document,\n" in code[compatibility:bootstrap]
 
 
 def test_legacy_ready_is_readable_but_not_new_bootstrap_checkpoint(factory):

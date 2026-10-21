@@ -1,6 +1,16 @@
 # 05 — 개발·시험·빌드·증거 기록 실행 안내
 
-## v0.829 후속 현재 — Retired fence 결함 재현·관련230·실제 수용과 구분
+## v0.829 후속 현재 — 관측/반환 preflight 분리·관련245·혼합 metadata 경계
+
+[계약·범위](../../design/first-observation-preflight.md) · [검증](../../evidence/first-observation-preflight-2026-10-22.json).
+
+신뢰 Python·offline/원래 Go cache·umask022·새 /tmp fixture/짧은 socket basetemp로 `test_runtime_first_observation_preflight.py`, `test_runtime_first_driver_probe.py`, `test_runtime_first_driver_process.py`, `test_runtime_original_installer_startup.py`, `test_runtime_first_bootstrap_journal.py`, `test_runtime_member_prepare.py`, `test_runtime_gpu_release_sources.py`를 실행했다. **7파일245 수집·실행·통과/신규27·735 phase·실패/오류/skip0·경고2·원래 pytest/driver exit0·33.35초·정적4**다. 원래2실패·후보235/10·243/2·이전230은 합산하지 않는다. 새 PG pidfile0·DB35 접근0·전체 수집/실행0이다.
+
+실제 같은 helper/boot/subject/exec 권한·host23/제품4/UID/Secret을 대조했다. TEST 정책+실제 ARM readonly metadata는 private loader resource 누락·root가 foreign TEST owner1000을 거절한 두 실패/controller1을 보존한 뒤, 명시 TEST owner13개 조정·GSP/V6 네 phase/current27·효과0·FD/profile 복원·전후 보존/controller0를 확인했다. remote0는 결과 JSON 전달일 뿐 actual source/멤버/Begin/Ready/GPU/정산 수용이 아니다. 메모리478모듈만 사용하고 설치·hook·예약·새 source/DB 변경0이다.
+
+manifest SHA `e1edc56e3c2d2eddf595fa84628823da38ea238f031813dd150f96a1eaa8cac3`, 감사80+44+44+43/SHA `25b0f98f4a9b9e7f4551239b3d6d950d402b2b0a9e81f8399c3de54beed9c52e`다. 다른2099/SQL62/lock/원본11/동결45·옛34 봉인을 보존했다. 다음은 실제 독립 operator 입력·원래 v2 startup/source-S1/Raw/archive/headACK와 적격 독립 반환·같은 사용자 중앙 정산이다. v3 필수 ALL·현재 권한/회계는 유지하며 완료 사례/설치/OS/ALL·같은 승인을 반복하지 않는다.
+
+## v0.829 후속 이력 — Retired fence 결함 재현·관련230·실제 수용과 구분
 
 [계약·범위](../../design/original-retired-launch-fence.md) · [검증](../../evidence/original-retired-launch-fence-2026-10-22.json).
 

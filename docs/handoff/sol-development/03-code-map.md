@@ -1,6 +1,15 @@
 # 03 — 코드·시험 수정 위치 지도
 
-## v0.829 후속 현재 — original installation과 live/retired fence 분리
+## v0.829 후속 현재 — 전체 template 기준의 관측/반환 준비 분리
+
+[계약·범위](../../design/first-observation-preflight.md) · [증거](../../evidence/first-observation-preflight-2026-10-22.json).
+
+- `scripts/runtime_first_driver_probe.py::probe_template`: 기존 전체 prepare compiler·expected GPUMap scope를 재검사한다. 명시 v2는 Root-Free 관측 compatibility만, v3는 원래 ALL 경로다. 새 실행/driver/권위 profile·실패 fallback은 없고 새 tag는 readonly 보고 구분뿐이다.
+- `_capture_preflight`: 기존 capture 검사 본문만 공유한다. low-level probe/isolated child/ABI/mode/error AST는 그대로다.
+- `scripts/runtime_original_native_frame.py`: 부분 execution 대신 전체 원래 document를 넘긴다. bootstrap/예약/기동과 모든 기존 current/claim/권한 경계는 유지한다.
+- 신규 `test_runtime_first_observation_preflight.py`27개·기존 startup TEST의 함수/인수 기대 보정. 관련245/735 phase/exit0·정적4·source2103/다른2099 보존이다. 혼합 TEST 정책+실제 ARM metadata는 actual source/멤버 수용이 아니며 다음은 실제 원래 operator/source-S1·독립 반환·중앙 정산 결속이다.
+
+## v0.829 후속 이력 — original installation과 live/retired fence 분리
 
 [계약·범위](../../design/original-retired-launch-fence.md) · [증거](../../evidence/original-retired-launch-fence-2026-10-22.json).
 

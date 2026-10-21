@@ -525,8 +525,8 @@ def _main(v, stage_fd, stage_pin):
             "__committed_probe_code__": probe_code,
         }
         exec(compile(probe_code, "<committed-driver-probe>", "exec"), probe_namespace)
-        originals["driver_api_preflight"] = probe_namespace["probe_execution"](
-            document["execution"],
+        originals["driver_api_preflight"] = probe_namespace["probe_template"](
+            document,
             {k: v["target"][k] for k in ("cluster_uid", "node_uid", "boot_id")},
             current,
         )

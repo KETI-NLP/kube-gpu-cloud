@@ -1,4 +1,14 @@
-# v0.829 후속 현재 — 원래 종료와 재실행 차단 fact 연결 보정
+# v0.829 후속 현재 — 공식 관측 준비 v2와 반환 준비 v3 조건 분리
+
+[구현·범위·다음 작업](first-observation-preflight.md) · [검증](../evidence/first-observation-preflight-2026-10-22.json).
+
+기존 v2는 driver/release_sources가 없는데 공식 frame이 언제나 v3 ALL 함수를 호출하던 KeyError를 LOCAL2실패로 재현했다. script2/기존TEST1/신규TEST1로 전체 template 재검증·GPUMap scope 대조 뒤 명시 v2 관측 compatibility와 v3 필수 ALL을 분리했다. 새 실행/driver/권위 profile·실패 fallback·RM 승격·기존 admission/current/claim/Root/회계 변경0이며 새 tag는 readonly 보고 구분뿐이다.
+
+**고정 source2103 관련7파일245 수집·실행·통과(신규27/기존218)/735 phase·실패/오류/skip0·경고2·원래 pytest/driver exit0·정적4**다. 후보235/10·243/2는 보존·합산0이다. 같은 실제 helper/boot/권한·host23/제품 Ready4/UID/Secret을 대조했다. 별도 **TEST 정책+실제 ARM readonly metadata**는 loader 누락/잘못된 TEST owner 거절을 보존한 뒤 GSP/V6 네 phase·current27·guarded 효과0·FD/profile 복원·전후 보존을 확인했다. 이는 actual operator/source-S1/GPU/정산 수용이 아니다. 감사80+44+44+43·다른2099 source/보호 자료/옛34 보존·새 PG pidfile0·전체0·image829/host/제품/DB35/Unknown 변경0이다.
+
+**다음 P1-O3/R2-A 개발·시험:** 실제 독립 operator 입력·현재 권한으로 기존 v2 original startup→signed Begin/Ready→Create user cut/Start holder-current→동일 recorder의 실제 source-S1/Raw/archive/headACK·유실/재전송/재시작을 수용한다. 이어 같은 실행의 적격 독립 driver/end/fence/전체 FD-VMA·중앙 심사·같은 사용자 GPU/LWS 비영 정산·지원 다중노드/진척·ETA/중지/drain→동일P2→고정P3/RC·RPO/RTO·최종 안정 source 전수다. v2 관측을 반환용 v3의 대체물로 삼지 않고 완료 kernel/OS/ALL/metadata/공급·동일 승인 반복/Unknown 우회0·**첫 배포판 미완료**다.
+
+# v0.829 후속 이력 — 원래 종료와 재실행 차단 fact 연결 보정
 
 [계약·범위·다음 작업](original-retired-launch-fence.md) · [검증](../evidence/original-retired-launch-fence-2026-10-22.json).
 

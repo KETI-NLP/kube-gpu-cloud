@@ -1,0 +1,79 @@
+{
+  "version": "0.829-followup", "date": "2026-10-22", "base_commit": "c8eca07", "schema": 62,
+  "ticket": "P1-O3/R2-A existing observation v2 versus physical/release v3 startup preconditions",
+  "evidence_level": "LOCAL full TEST operator template and exec/FD/bootstrap regression; separate mixed LOCAL TEST policy plus actual approved ARM R580 GSP/V6 readonly metadata. NOT actual operator/member/source-S1, GPU or settlement acceptance",
+  "source": {
+    "files": 2103, "production_files_changed": 2, "existing_TEST_files_changed": 1, "new_TEST_files": 1,
+    "other_existing_files_unchanged": 2099,
+    "manifest_sha256": "e1edc56e3c2d2eddf595fa84628823da38ea238f031813dd150f96a1eaa8cac3",
+    "SQL001_062_uv_lock_original11_frozen45_and_prior34_seal_preserved": true,
+    "deployed_image829_changed": false
+  },
+  "contract": {
+    "existing_execution_profiles_only_no_new_driver_or_authority_profile": true,
+    "new_readonly_report_tag_only": "gpu-platform-first-observation-readability/v1",
+    "whole_operator_template_revalidated_and_detached_before_mode_selection": true,
+    "GPUMap_cluster_node_boot_scope_matches_current_expected_scope": true,
+    "future_member_node_boot_not_invented_in_pre_reservation_resource_plan": true,
+    "v2_explicit_original_GSP_target_and_Root_Free_history_observation_only": true,
+    "v2_rejects_driver_and_release_source_fields": true,
+    "v3_keeps_exact_mandatory_ALL_no_failure_fallback": true,
+    "low_level_probe_isolated_child_errors_ABI_ALL_mode_and_capture_AST_preserved": true,
+    "capture_source_native_quiescence_and_physical_accounting_authority_from_preflight": false,
+    "existing_admission_current_claim_root_FD_VMA_journal_and_central_accounting_unchanged": true
+  },
+  "final_related": {
+    "files": 7, "collected": 245, "executed": 245, "passed": 245,
+    "new_cases": 27, "existing_cases": 218, "failed": 0, "errors": 0, "skipped": 0,
+    "warnings": 2, "phase_reports": 735, "pytest_exit": 0, "driver_exit": 0,
+    "duration_seconds": 33.35, "literal_ID_phase_JUnit_source_and_original_terminal_matched": true,
+    "static_four_exit0": true, "new_PostgreSQL_pidfiles_after_tests": 0
+  },
+  "prior_failures_not_added": {
+    "baseline_collected_failed": 2, "baseline_exit": 1,
+    "first_candidate_collected": 245, "first_candidate_passed": 235, "first_candidate_failed": 10,
+    "first_candidate_cause": "future node/boot key misuse and old TEST call expectation",
+    "second_candidate_collected": 245, "second_candidate_passed": 243, "second_candidate_failed": 2,
+    "second_candidate_cause": "TEST authoring privilege rejection assumption and old document argument expectation",
+    "production_privilege_or_admission_conditions_relaxed": false,
+    "earlier230_not_added": true
+  },
+  "actual_current_readonly": {
+    "same_approved_cluster_node_helper_UID_boot_subject_and_access_verified": true,
+    "host_manifests": 23, "product_Ready": 4,
+    "original_Deployment_UIDs_Secret_full_nonrelease_material_preserved": true,
+    "ALL_GPU_API_or_host_product_DB_writes": 0
+  },
+  "mixed_hardware_component": {
+    "policy_is_LOCAL_TEST_not_actual_operator_member_or_authenticated_source": true,
+    "actual_component": "same approved Spark R580.178.04 GSP/V6 readonly metadata only",
+    "source_overlay_modules": 478, "source_overlay_in_memory_only": true,
+    "first_attempt_error_before_metadata": "FileNotFoundError: private loader resource reader absent",
+    "private_loader_failure_reproduced_locally_original_CRI_data_bytes_equal_after_fix": true,
+    "second_attempt_error_before_metadata": "AllocationSourceError: TEST directory owner1000 correctly rejected by root guard",
+    "third_attempt_TEST_owner_pin_label_adaptations": 13,
+    "TEST_labels_are_NOT_real_filesystem_pin_or_source_authentication": true,
+    "first_second_controller_exit": 1, "third_controller_exit": 0, "all_remote_JSON_transport_exit": 0,
+    "success_metadata_phases": ["gsp-enter", "gsp-return", "V6-enter", "V6-return"],
+    "success_current_checks": 27,
+    "guarded_ALL_actor_hook_Begin_calls": 0,
+    "original_FDs_and_profile_restored": true,
+    "host23_product4_UID_Secret_before_after_exact": true,
+    "actual_Begin_Ready_Create_Start_source_S1_archive_GPU_or_settlement_accepted": false
+  },
+  "audit": {
+    "directory": "/tmp/gp837-r580-execution.PvuI9xWB",
+    "result_sha256": "25b0f98f4a9b9e7f4551239b3d6d950d402b2b0a9e81f8399c3de54beed9c52e",
+    "raw_references": 80, "mixed_component_reference_counts": [44, 44, 43],
+    "whole_project_collected": 0, "whole_project_executed": 0
+  },
+  "GPU_ALL_hook_actor_source_reservation_host_privilege_product_DB35_Unknown_Credit_or_slot_writes": 0,
+  "remaining": [
+    "actual independent operator inputs and current permission through original v2 startup Begin Ready Create user cut Start current",
+    "same original recorder actual source-S1 durable Raw archive head ACK loss retransmission and restart",
+    "qualified independent driver/end/fence full FD/VMA and current central review, not a v2 observation substitute",
+    "same user nonzero GPU/LWS central settlement and supported actual multinode progress ETA stop drain",
+    "same installation P2 user recovery and fixed P3 RC RPO RTO final stable-source whole regression"
+  ],
+  "first_release_complete": false
+}

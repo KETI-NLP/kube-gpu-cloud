@@ -1,6 +1,14 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
-## v0.829 후속 현재 — 종료한 원래 실행에 live timer를 요구하던 조건 분리
+## v0.829 후속 현재 — 관측 준비에 반환용 ALL을 중복 요구하던 공식 경로 분리
+
+[구현·검증 범위](first-observation-preflight.md) · [검증](../evidence/first-observation-preflight-2026-10-22.json).
+
+새 실행/driver/권위 profile을 늘리지 않고 기존 v2/v3 계약을 재사용했다. 전체 operator template를 다시 검사해 v2는 명시 관측 readonly compatibility, v3는 기존 필수 ALL이다. 새 readonly 보고 tag는 실행 모드가 아니다. 실패 fallback·diagnostic 승격·admission/권한/물리/회계 완화0이다. 관측 준비가 물리 반환 권위에 먼저 의존하는 순환을 공식 startup 한 곳에서 분리했다.
+
+관련245/신규27·735 phase/exit0·정적4, 혼합 TEST 정책+실제 ARM metadata의 GSP/V6·current27·효과0·host/제품 보존을 대조했다. 실제 source-S1/사용자 정산은 아직0이다. 후보/loader/owner 실패·감사80+44+44+43·다른2099/보호 자료/옛34를 보존한다. 다음은 실제 독립 operator 입력→원래 source/S1/Raw/ACK·적격 반환·같은 사용자 중앙 정산→동일P2/P3/RC다. v2를 첫 배포판 종료 조건의 대체물로 삼지 않는다.
+
+## v0.829 후속 이력 — 종료한 원래 실행에 live timer를 요구하던 조건 분리
 
 [구현·검증 범위](original-retired-launch-fence.md) · [검증](../evidence/original-retired-launch-fence-2026-10-22.json).
 

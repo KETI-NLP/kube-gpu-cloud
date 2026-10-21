@@ -1,6 +1,14 @@
 # GPT-5.6-Sol High 개발 인계서
 
-## v0.829 후속 현재 — 원래 종료와 fence fact 연결
+## v0.829 후속 현재 — 공식 관측용 v2/반환용 v3 preflight 분리
+
+[최신 계약·다음 작업](../../design/first-observation-preflight.md) · [검증](../../evidence/first-observation-preflight-2026-10-22.json).
+
+기존 v2에 없는 driver를 공식 frame이 요구하던 결함을 보정했다. 전체 독립 template 재검증·GPUMap scope 대조 후 명시 v2 관측과 v3 필수 ALL을 선택하며 fallback·새 실행/driver/권위 profile/회계·물리 가드 완화0이다. 새 tag는 readonly 보고 구분뿐이다. **관련7파일245 수집·실행·통과/신규27·735 phase·exit0·정적4**다.
+
+동일 실제 helper/boot/권한·host23/제품4/UID/Secret을 확인했다. TEST 정책+실제 ARM readonly metadata의 GSP/V6·current27·효과0·FD/profile 원복은 혼합 component이며 actual source-S1/GPU/정산 수용이 아니다. 후보/loader/owner 실패·감사80+44+44+43·다른2099/보호 자료/옛34·새 /tmp PG 정리를 보존했다. 전체0·image829/host/제품/DB35/Unknown 변경0이다. 다음은 실제 operator 입력과 원래 v2 Begin/Ready/Create cut/Start current→실제 source/S1/Raw/archive/headACK·적격 독립 반환·같은 사용자 GPU/LWS 정산/다중노드→동일P2/P3/RC·최종 전수다. 첫 배포판 미완료다.
+
+## v0.829 후속 이력 — 원래 종료와 fence fact 연결
 
 [최신 계약·다음 작업](../../design/original-retired-launch-fence.md) · [검증](../../evidence/original-retired-launch-fence-2026-10-22.json).
 

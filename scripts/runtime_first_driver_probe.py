@@ -22,6 +22,7 @@ from gpu_platform_evidence import canonical
 from gpu_platform_evidence.runtime_gpu_driver import physical_declaration as declaration
 
 PROFILE = "gpu-platform-first-nvml-all-readability/v1"
+OBSERVATION_PROFILE = "gpu-platform-first-observation-readability/v1"
 NVML_CALLS = frozenset(
     {
         "nvmlInit_v2",
@@ -60,18 +61,7 @@ def nvml_ok(operation, status):
         raise NVMLCallRejected(operation, status)
 
 
-def probe_execution(execution, expected_scope, current):
-    """Trusted prepared installation, not incoming tenant-selected providers.
-
-    Compatibility of opt-in capture is checked before reserve/S1/bootstrap.
-    Existing ALL preflight is still mandatory; neither report is a grant.
-    The original native capture repeats its own exact checks AFTER reserve.
-    """
-    execution = json.loads(canonical(execution))
-    check(type(execution) is dict)
-    declared = execution["driver"]
-    declaration(declared)
-    check(declared["scope"] == expected_scope and callable(current))
+def _capture_preflight(execution, expected_scope, current):
     capture = None
     diagnostic = None
     from gpu_platform_agent.runtime_gsp_origin import opt_in
@@ -88,6 +78,72 @@ def probe_execution(execution, expected_scope, current):
             profile=execution["target_driver_observation"],
             current=current,
         )
+    return capture, diagnostic
+
+
+def probe_template(document, expected_scope, current):
+    """Validate the WHOLE operator template before selecting an existing mode.
+
+    v2 observation has no driver/release-source inputs or physical producer.
+    v3 still requires its exact ALL query: never fallback after a failed query.
+    This is read-only compatibility, not Begin/Ready, admission or release.
+    """
+    from gpu_platform_agent.runtime_gpu_host_execution import (
+        INFRASTRUCTURE_PROFILE,
+        RELEASE_PROFILE,
+    )
+    from gpu_platform_agent.runtime_member_compile import prepare_template
+    from gpu_platform_agent.runtime_rm_history_capture import ROOT_FREE_PROFILE
+    from gpu_platform_evidence import digest
+    from gpu_platform_evidence.allocation_lifecycle import NodeScope
+
+    check(callable(current) and current() is None)
+    NodeScope(**expected_scope)
+    document = prepare_template(document)  # Detached, full original policy checks; no IO.
+    execution = document["execution"]
+    check(execution["gpu"]["mapping"]["scope"] == expected_scope)
+    # The independent resource plan deliberately has no future member/node
+    # identity yet. Its original GPUMap carries the checked host scope here;
+    # normal post-reservation member binding still supplies node/boot later.
+    check(current() is None)
+    if execution["bound_profile"] == RELEASE_PROFILE:
+        return probe_execution(execution, expected_scope, current)
+    check(execution["bound_profile"] == INFRASTRUCTURE_PROFILE)
+    # Existing v2 cannot carry driver/release_sources (the full compiler above
+    # rejects them). Only the explicitly selected original observation is read.
+    from gpu_platform_agent.runtime_gsp_origin import opt_in
+
+    check(opt_in(execution) and execution.get("rm_history_observation") == ROOT_FREE_PROFILE)
+    capture, diagnostic = _capture_preflight(execution, expected_scope, current)
+    check(capture is not None and diagnostic is not None and current() is None)
+    return dict(
+        profile=OBSERVATION_PROFILE,
+        bound_profile=INFRASTRUCTURE_PROFILE,
+        scope=json.loads(canonical(expected_scope)),
+        template_sha256=digest(document),
+        target_driver_preflight=capture,
+        gsp_origin_preflight=diagnostic,
+        driver_query_required=False,
+        capture_started=False,
+        source_authenticated=False,
+        native_invoked=False,
+        quiescence_verified=False,
+        physical_or_execution_or_accounting_authority=False,
+    )
+
+
+def probe_execution(execution, expected_scope, current):
+    """Legacy v3 driver preflight: exact ALL is mandatory, never a fallback.
+
+    No incoming tenant-selected providers. Capture compatibility precedes ALL;
+    neither report is a grant. Native capture repeats exact checks after reserve.
+    """
+    execution = json.loads(canonical(execution))
+    check(type(execution) is dict)
+    declared = execution["driver"]
+    declaration(declared)
+    check(declared["scope"] == expected_scope and callable(current))
+    capture, diagnostic = _capture_preflight(execution, expected_scope, current)
     source = globals().get("__committed_probe_code__")
     if source is None:
         source = inspect.getsource(sys.modules[__name__])
