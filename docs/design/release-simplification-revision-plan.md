@@ -1,6 +1,14 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
-## v0.829 후속 현재 — 관측 준비에 반환용 ALL을 중복 요구하던 공식 경로 분리
+## v0.829 후속 현재 — source 조립의 남은 순환 의존 제거·실제 설치 준비
+
+[계약](first-observation-preflight.md#공식-source-조립과-실제-first-준비-후속) · [검증](../evidence/original-observation-source-binding-2026-10-22.json).
+
+v2에도 반환 source3개를 요구하던 공식 조립 loop를 기존 v2/v3에 맞췄다. v3 선언/driver/독립 source·전체 compiler/current/ALL·중앙 회계는 그대로다. 관련264/신규19와 별도 기존 준비50·각 exit0·정적4다. 실제 Unknown 차단과 read-only host mount를 구분했다. 같은 승인보다 좁은 prefix RW·cap1·통신 차단으로 공식 빈 디렉터리30개를 준비하고 UID2개를 정리했다. 최종 readonly가30 pin·host23·제품4+OIDC1/UID/spec/Ready5 보존을 확인했다. wrapper의5/4 계수 실패와 readonly 실패는 별도 보존한다.
+
+추가 승인·권한 증설 없이 독립 구현과 실제 FIRST 준비를 진행했다. 다음은 원래 source/startup·실제 Raw/archive/ACK와 적격 반환·중앙 LWS 정산이다. 빈 경로나 새 source를 Unknown 우회·권위로 사용하지 않는다. 동일P2/P3/RC·최종 전수는 남으며 첫 배포판 미완료다.
+
+## v0.829 후속 이력 — 관측 준비에 반환용 ALL을 중복 요구하던 공식 경로 분리
 
 [구현·검증 범위](first-observation-preflight.md) · [검증](../evidence/first-observation-preflight-2026-10-22.json).
 

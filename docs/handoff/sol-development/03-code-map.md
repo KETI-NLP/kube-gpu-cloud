@@ -1,6 +1,14 @@
 # 03 — 코드·시험 수정 위치 지도
 
-## v0.829 후속 현재 — 전체 template 기준의 관측/반환 준비 분리
+## v0.829 후속 현재 — 공식 source 조립·FIRST 실제 준비
+
+[계약](../../design/first-observation-preflight.md#공식-source-조립과-실제-first-준비-후속) · [증거](../../evidence/original-observation-source-binding-2026-10-22.json).
+
+- `scripts/runtime_original_native_frame.py::bind_original_release_sources`: detached 명시 v2에 release 필드가 있으면 거절하고 반환 source를 읽지 않는다. v3는 원래 driver/선언·독립 source3개·고유 session을 재검사한다. 공식 `_main`의 unconditional loop만 이 함수 호출로 바꿨고 이후 전체 compiler/current/기동은 같다.
+- 신규 `tests/test_runtime_original_source_binding.py`19건: 원래 loop 실패·v2 불필요 source 미접근/혼합 거절·v3 부분/중복/오염 거절·16동시·반복 비재사용·전체 compiler/관측 preflight 결속이다. 관련264/별도 기존 준비50·exit0이며 새 권위/회계0이다.
+- 기존 `install_runtime_pilot_inputs.py::prepare_layout`와 `prepare_runtime_native_root.py`를 수정 없이 실제 승인 prefix에 적용했다. 임시 Pod는 그 prefix만 RW·cap1/통신 차단이며 원래 UID2개를 정리했다. 실제30 pin은 준비 metadata일 뿐 source/실행 권위가 아니다. 다음은 원래 source-S1/current/Raw/ACK 결속이다.
+
+## v0.829 후속 이력 — 전체 template 기준의 관측/반환 준비 분리
 
 [계약·범위](../../design/first-observation-preflight.md) · [증거](../../evidence/first-observation-preflight-2026-10-22.json).
 

@@ -1,4 +1,14 @@
-# v0.829 후속 현재 — 공식 관측 준비 v2와 반환 준비 v3 조건 분리
+# v0.829 후속 현재 — v2 source 조립 결함 보정·실제 FIRST 경로 준비
+
+[계약·실제 범위](first-observation-preflight.md#공식-source-조립과-실제-first-준비-후속) · [검증](../evidence/original-observation-source-binding-2026-10-22.json).
+
+preflight 분리 뒤에도 공식 frame이 v2에 없는 반환 source3개를 무조건 읽던 결함을 실제 원래 loop/LOCAL2실패로 확인했다. 생산1/신규TEST1로 명시 v2만 source 조립을 생략하고 v3 driver·원래 선언/독립 source3개·전체 compiler/current/ALL은 유지했다. 새 mode·권위·fallback·회계 변경0이다. **관련8파일264 수집·실행·통과(신규19)/792 phase**, 별도 기존 FIRST 준비 **2파일50 수집·실행·통과/150 phase**, 실패/오류/skip0·각 원래 pytest/driver exit0·정적4다. 전체 프로젝트 수집/실행0이며 후보263/1·수정 전2는 합산하지 않는다.
+
+실제 GET7에서 Unknown rev6/held180µC·charged0/차단·quota6범위2/2를 재확인했다. TEST 없이 실제 설치/kubelet/socket 입력을 수집했고 미생성 state를 확인했다. 진단 helper의 read-only host mount 거절은 별도 보존했다. 기존 승인보다 좁은 **정확한 비활성 prefix만 RW·SYS_CHROOT1·통신 차단 임시 Pod**로 공식 layout29/native-root1을 준비·보존했다. 원래30 pin·host23·제품4+OIDC1/UID/spec/Ready5 보존·임시 UID2개 부재를 최종 readonly로 확인했다. 첫 부모 읽기 실패·readonly 거절·OIDC를 포함한5개를4개로 센 wrapper exit1도 보존하며 생성/정리를 재실행하지 않았다. source2104/다른2102·SQL62/lock/원본11/동결45/옛 봉인·새 /tmp PG 정리 보존·제품 rollout/GPU/DB35/Unknown 변경0이다.
+
+**다음 개발·시험 P1-O3/R2-A:** 이 실제 FIRST 입력에 관측용 source 설정과 원래 startup/Begin/Ready를 결속하고, 실제 member Create cut/Start current→동일 recorder Raw/archive/headACK·유실/재전송/재시작을 수용한다. 기존 Unknown은 원래 적격 복구 또는 구체적 위험 분리 없이 새 source/project/tenant로 우회하지 않는다. 적격 독립 driver/end/fence/전체 FD-VMA·같은 사용자 GPU/LWS 비영 중앙 정산/지원 다중노드→동일P2→고정P3/RC·최종 안정 source 전수는 남는다. 이번 빈 디렉터리는 source 인증·실행·GPU 반환·정산 권위가 아니며 **첫 배포판 미완료**다.
+
+# v0.829 후속 이력 — 공식 관측 준비 v2와 반환 준비 v3 조건 분리
 
 [구현·범위·다음 작업](first-observation-preflight.md) · [검증](../evidence/first-observation-preflight-2026-10-22.json).
 

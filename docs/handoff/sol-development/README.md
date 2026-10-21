@@ -1,6 +1,14 @@
 # GPT-5.6-Sol High 개발 인계서
 
-## v0.829 후속 현재 — 공식 관측용 v2/반환용 v3 preflight 분리
+## v0.829 후속 현재 — 공식 v2 source 조립 보정·실제 FIRST 준비
+
+[최신 계약·다음 작업](../../design/first-observation-preflight.md#공식-source-조립과-실제-first-준비-후속) · [검증](../../evidence/original-observation-source-binding-2026-10-22.json).
+
+v2의 불필요한 반환 source3개 요구를 생산1/신규TEST1로 제거했다. v3/전체 compiler/current/ALL·회계는 유지하며 관련264/신규19·792 phase와 별도 기존 FIRST 준비50/150 phase·각 exit0·정적4다. 실제 GET7은 Unknown6/held180/차단·quota2/2다. TEST 없는 host 입력 확보 후 read-only helper와 승인된 쓰기 scope를 구분해 정확한 비활성 prefix만 RW/cap1인 임시 Pod에서 공식 layout29/native-root1을 준비했다. 원래30 pin·host23·제품4+OIDC1 보존·임시 UID2개 부재를 readonly로 확인했다. wrapper5/4 계수 오류/readonly 실패는 보존·재생성0이다.
+
+다음은 원래 관측 source/startup/Begin/Ready·실제 member Raw/archive/ACK·유실/재전송/재시작과 적격 독립 반환/같은 사용자 GPU/LWS 중앙 정산→동일P2/P3/RC다. 기존 Unknown 우회0·source 인증/사용자/GPU 수용0·전체 회귀0·DB35 보존·첫 배포판 미완료다.
+
+## v0.829 후속 이력 — 공식 관측용 v2/반환용 v3 preflight 분리
 
 [최신 계약·다음 작업](../../design/first-observation-preflight.md) · [검증](../../evidence/first-observation-preflight-2026-10-22.json).
 

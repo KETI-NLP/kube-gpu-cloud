@@ -1,6 +1,16 @@
 # 05 — 개발·시험·빌드·증거 기록 실행 안내
 
-## v0.829 후속 현재 — 관측/반환 preflight 분리·관련245·혼합 metadata 경계
+## v0.829 후속 현재 — source 조립264·FIRST 준비50·실제30 pin/UID 정리
+
+[계약](../../design/first-observation-preflight.md#공식-source-조립과-실제-first-준비-후속) · [검증](../../evidence/original-observation-source-binding-2026-10-22.json).
+
+앞선 관련7파일에 신규 `test_runtime_original_source_binding.py`를 더해 **8파일264 수집·실행·통과/신규19·792 phase·실패/오류/skip0·경고2·원래 pytest/driver exit0·33.90초**다. 별도 기존 `test_prepare_runtime_native_root.py`20/60 phase·0.28초와 `test_runtime_pilot_layout.py`30/90 phase·6.29초도 각 원래 exit0이다. literal ID/모든 phase/JUnit/소스 전후를 감사했고 세 최종 실행의 case는 겹치지 않는다. baseline2실패·후보263/1(tuple/list TEST 비교 오용)·이전245·전체 프로젝트 실행을 합산하지 않는다. source2104·신뢰 Python/offline Go cache/umask022·새 /tmp PG만 사용·pidfile0·정적4다.
+
+실제 GET7·TEST 없는 host 입력 수집을 먼저 했다. 미생성 state 부모 읽기 실패와 helper read-only 거절은 생성 전이며 readonly 진단에서 경로4개 부재를 확인했다. 같은 승인보다 좁은 prefix RW/SYS_CHROOT1·통신 차단 Pod/Policy를 단회 만들어 기존 공식 layout29/native-root1을 생성·fsync했다. 원래 UID2개 조건부 정리와 부재 뒤 wrapper는 OIDC 포함5개를4개로 잘못 세어 exit1이었다. 생성/정리를 반복하지 않고 readonly 재검증에서 원래30 pin·파일0·native-root empty·host23·제품4+OIDC1/UID/spec/Ready5 보존·임시 UID2개 부재/exit0를 확인했다. 이를 원래 controller exit0로 바꾸지 않는다.
+
+manifest `48cb21e6bf2d6fc04eabdc0c88aafb858a0c3638591db955fdfa26ffc353a08a`, 감사 `8a640cfb41b9eb45ad55840bfb5240ffce886691d7fabe47417560208ac974af`다. SQL62/lock/원본11/동결45/옛 봉인 보존·전체0·제품 rollout/GPU/DB35/Unknown 변경0이다. 다음은 실제 원래 source/startup·member Raw/archive/ACK와 적격 반환·중앙 정산이다. 준비 디렉터리/metadata를 source나 물리 권위로 승격하지 않는다.
+
+## v0.829 후속 이력 — 관측/반환 preflight 분리·관련245·혼합 metadata 경계
 
 [계약·범위](../../design/first-observation-preflight.md) · [검증](../../evidence/first-observation-preflight-2026-10-22.json).
 

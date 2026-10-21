@@ -74,3 +74,64 @@ Create user cut/Start holder-current→동일 recorder의 Raw/archive/headACK·�
 최종 안정 source 전수다. **v2 관측 준비를 반환용 v3 수용의 대체물로 삼지 않는다.**
 완료 kernel/OS/ALL/metadata/공급 반복·동일 승인 재요청·새 source/project/tenant/SQL/timeout의
 Unknown 우회0이며 **첫 배포판 미완료**다.
+
+## 공식 source 조립과 실제 FIRST 준비 후속
+
+2026-10-22 / 기준 `eda295c` / [후속 검증](../evidence/original-observation-source-binding-2026-10-22.json).
+
+preflight 앞의 공식 조립에도 별도의 무조건 v3 의존이 남아 있었다. `_main`은 정상 v2에서도
+independent_deadline/launch_fence/physical_release 입력을 읽고 release_sources에 넣었다.
+원래 loop 자체를 실행해 allocation-only v2의 KeyError를 재현했다. 이는 중앙 Unknown 차단이나
+새 Kubernetes 승인이 필요한 문제가 아니라 공식 실행 연결 결함이다.
+
+생산 script1의 `bind_original_release_sources()`로 이 loop만 대체한다. 입력을 canonical JSON으로
+분리하고 명시 v2는 driver/release_sources 혼합을 거절한 뒤 반환용 입력을 읽지 않는다. 명시 v3는
+원래 driver·원래 release 선언·새 독립 source3개의 기존 strict decoder를 모두 통과해야 하며 고유
+session을 부여한다. 누락·중복·오염·미지원 mode를 관측으로 바꾸지 않는다. source 발급/파일 IO/
+권한 부여가 아니고, 후속 전체 template/current/권한/native/ALL·기존 중앙 회계는 유지한다.
+AST 대조에서 `_main`은 loop→함수 호출/결과 연결 두 문장 외 동일하고 기존 다른 함수도 동일하다.
+
+관련 **8파일264 수집·실행·통과(신규19/기존245),792 phase·실패/오류/skip0·경고2·원래 pytest와
+driver exit0·33.90초**다. v2 전체 compiler→관측 preflight·불필요 source 미접근·혼합 거절, v3 전체
+compiler·driver/source3개 보존·부분/중복/오염 거절·16동시와 반복 후 입력 유실 거절을 확인했다.
+기존 startup의 실패/응답 유실/재시작 경계도 같은 관련 묶음으로 재검사했다. baseline2실패와 후보
+263통과/1실패는 별도 보존한다. 후보는 detached JSON의 tuple/list를 직접 비교한 TEST 오류였고,
+canonical 비교로만 보정했다. 실행 로직은 후보 뒤 변경하지 않았다. 별도 기존 FIRST root20건/60 phase와
+layout30건/90 phase도 각 수집·실행·통과/exit0다. 전체 프로젝트 회귀는 실행하지 않았다.
+
+### 실제 준비와 차단 종류의 구분
+
+동일 pilot의 GET7로 Unknown revision6/held180µC·charged0/exposure 차단·quota6범위2/2를 확인했다.
+같은 발급자/원래 사용자 token만 메모리에서 단기 갱신했고 issuer/자격 변경이나 비밀 저장0이다.
+원래 임시 TLS tunnel도 종료했다. 이는 현재 상태 확인이지 예약·반환 권한이 아니다.
+
+TEST 정책 없이 실제 승인 Spark의 설치770개 payload/manifest·실행 파일·kubelet·PID1·socket을
+읽었다. original lifetime FD는 보유하지 않는 pre-reserve metadata다. 이 비활성 prefix에는 state 부모도
+없었고 첫 부모 읽기는 생성 전 실패했다. 기존 GPU toolkit helper의 host root는 read-only였다.
+공식 layout이 거절된 뒤, 모든 mkdir를 syscall 전에 차단한 readonly 진단으로 입력 검증은 첫 mkdir까지
+도달하고 state/root/native/cni 네 경로가 여전히 부재임을 확인했다. 자동 재시도/부분 경로 채택은 없다.
+
+이미 승인된 hostPID/AppArmor/read-only host root/RW platform-parent 범위보다 좁게 임시 Pod1과
+ingress/egress 차단 NetworkPolicy1을 만들었다. **정확한 비활성 설치 prefix만 RW**이며 capability는
+SYS_CHROOT1뿐이다(SYS_PTRACE/SYS_ADMIN0, privileged0, SA token mount0, GPU 요청0).
+원래 prefix/manifest·미생성 경로를 재검사한 공식 `prepare_layout()`가29개, 기존
+`prepare_runtime_native_root.prepare()`가1개를 root0700으로 만들고 fsync했다. 키/source/CNI 설정/
+서비스·daemon·GPU·DB/회계는 시작하지 않았다. 기존 설치23개/제품 배포물도 바꾸지 않았다.
+
+원래 UID 조건부 삭제로 임시 Pod/Policy를 정리하고 부재를 확인했다. 이후 private wrapper가 OIDC까지
+포함한 deployment5개를4개로 잘못 세어 controller exit1이었다. 생성·정리를 반복하거나 controller를
+성공으로 덮지 않았다. 별도 readonly 최종 검증은 원래30 directory pin·새 파일0/native-root empty·
+host23·제품4+OIDC1/UID/spec/Ready5·임시 UID2개 부재를 확인하고 exit0으로 종료했다. 새30경로는 보존한다.
+
+고정 source2104 중 다른 기존2102·SQL001..062/uv.lock/원본11/동결45·옛 봉인과 새 /tmp PG 정리를
+대조했다. manifest SHA는 `48cb21e6bf2d6fc04eabdc0c88aafb858a0c3638591db955fdfa26ffc353a08a`,
+감사 SHA는 `8a640cfb41b9eb45ad55840bfb5240ffce886691d7fabe47417560208ac974af`다.
+
+### 다음 개발과 시험
+
+이번 실제 FIRST 경로/입력에 관측용 source 설정과 원래 startup/Begin/Ready를 결속하고, 실제 member의
+Create user cut/Start current부터 같은 recorder의 Raw/archive/headACK·유실/재전송/재시작을 수용한다.
+기존 Unknown의 적격 원래 복구 또는 구체적 위험 분리는 별도 필요하다. 새 경로/source/project/tenant로
+같은 예약을 우회하지 않는다. 적격 독립 driver/end/fence/전체 FD-VMA·같은 사용자 GPU/LWS 비영 중앙
+정산/지원 다중노드→동일P2→고정P3/RC·최종 안정 source 전수는 남는다. v2 관측/빈 경로/새 metadata를
+source 인증·물리 반환·fence·정산 수용으로 쓰지 않는다. **첫 배포판 미완료**다.

@@ -1,6 +1,14 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
-## v0.829 후속 현재 — 기존 v2 관측 preflight 연결 완료·실제 원래 source 결속 잔여
+## v0.829 후속 현재 — v2 source 조립 보정·실제 FIRST 입력/경로 준비 완료 범위
+
+[계약·경계](../../design/first-observation-preflight.md#공식-source-조립과-실제-first-준비-후속) · [검증](../../evidence/original-observation-source-binding-2026-10-22.json).
+
+공식 v2의 반환 source3개 무조건 요구를 보정했고 v3/current/전체 compiler/ALL·회계를 유지했다. 관련264/신규19와 별도 기존 준비50·각 exit0·정적4다. 실제 입력 수집과 Unknown6/held180/차단·quota2/2 확인 뒤, read-only helper와 쓰기 scope를 구분해 정확한 비활성 prefix만 RW/cap1인 승인 방식으로 공식 layout29/native-root1을 준비했다. 원래30 pin·host23·제품4+OIDC1/UID/spec/Ready5와 임시 UID2개 부재를 readonly로 확인했다. 초기 읽기/readonly 거절·wrapper의5/4 계수 실패는 보존한다. 이 경로 준비를 다음 티켓으로 반복하지 않는다.
+
+**다음 개발·시험 P1-O3/R2-A:** 실제 FIRST 입력에 관측용 source 설정·원래 startup/Begin/Ready를 결속하고 실제 member Create cut/Start current→동일 recorder Raw/archive/headACK·유실/재전송/재시작을 수용한다. 옛 Unknown의 원래 적격 복구 또는 구체적 위험 분리는 여전히 필요하며 새 source/project/tenant/SQL/timeout 우회0이다. 적격 독립 driver/end/fence/전체 FD-VMA·같은 사용자 GPU/LWS 비영 중앙 정산/지원 다중노드→동일P2 사용자/복구→고정P3/RC·최종 안정 source 전수를 완료해야 한다. source/실행/물리 수용과 전체 회귀는 이번0·DB35 보존·**첫 배포판 미완료**다.
+
+## v0.829 후속 이력 — 기존 v2 관측 preflight 연결 완료·실제 원래 source 결속 잔여
 
 [변경·검증 범위](../../design/first-observation-preflight.md) · [검증](../../evidence/first-observation-preflight-2026-10-22.json).
 

@@ -49,6 +49,40 @@ from gpu_platform_evidence import canonical, digest
 from gpu_platform_evidence.allocation_lifecycle import NodeScope
 
 
+def bind_original_release_sources(execution, sources):
+    """Detached mode-specific composition, never source issuance or authority.
+
+    Observation v2 has no release producers. Explicit v3 still requires the
+    original driver and all three independently declared sources; failure never
+    switches modes. Full template/current/native checks remain subsequent.
+    """
+    from gpu_platform_agent.runtime_gpu_host_execution import (
+        INFRASTRUCTURE_PROFILE,
+        RELEASE_PROFILE,
+    )
+    from gpu_platform_agent.runtime_gpu_release_sources import CLASSES
+    from gpu_platform_agent.runtime_gpu_release_sources import inputs as release_inputs
+    from gpu_platform_evidence.runtime_gpu_driver import declaration as driver_declaration
+
+    value = json.loads(canonical(execution))
+    if value["bound_profile"] == INFRASTRUCTURE_PROFILE:
+        if "driver" in value or "release_sources" in value:
+            raise ValueError("OriginalNativeSourceBindingRejected")
+        return value
+    if value["bound_profile"] != RELEASE_PROFILE:
+        raise ValueError("OriginalNativeSourceBindingRejected")
+    driver_declaration(value["driver"])
+    declared = release_inputs(value["release_sources"])
+    value["release_sources"] = release_inputs(
+        dict(profile=declared["profile"])
+        | {
+            kind: dict(session_id=str(uuid4()), source=sources[kind]["source"])
+            for kind, _, _ in CLASSES
+        }
+    )
+    return value
+
+
 def stage_check(value):
     if not value:
         raise ValueError("OriginalCredentialStageRejected")
@@ -428,10 +462,8 @@ def _main(v, stage_fd, stage_pin):
         execution["infrastructure"] = v["static"]["infrastructure"]
         execution["gpu"]["mapping"] = v["static"]["GPU_mapping"]
         execution["allocation_plan"]["allocation_id"] = str(uuid4())
-        for kind in ["independent_deadline", "launch_fence", "physical_release"]:
-            execution["release_sources"][kind] = dict(
-                session_id=str(uuid4()), source=x["source_inputs"][kind]["source"]
-            )
+        execution = bind_original_release_sources(execution, x["source_inputs"])
+        document["execution"] = execution
         native_root = prefix / "state/native-runc"
         with opened(str(native_root), directory=True) as existing:
             i = os.fstat(existing)
