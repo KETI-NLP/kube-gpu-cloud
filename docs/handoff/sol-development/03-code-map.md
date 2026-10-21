@@ -1,6 +1,15 @@
 # 03 — 코드·시험 수정 위치 지도
 
-## v0.829 후속 현재 — 실제 기동 대상의 whole source cohort
+## v0.829 후속 현재 — pilot authority 선택의 기존 중앙 경로 고정
+
+[계약](../../design/pilot-authority-default.md) · [검증](../../evidence/pilot-authority-default-2026-10-22.json).
+
+- `entrypoints/deployment_config.py::serving_authority_contract/load`: pilot 누락/null을 기존 Postgres provider로 정규화한다. local fixture의 None은 유지하고 미지원 타입/값은 거절한다.
+- `entrypoints/main.py::build`: issuer/DB 구성 전 같은 순수 선택기를 사용하고 기존 `serving_authority_adapters`에 전달한다. usage/release/current-head·회계·accepted profile·SQL은 변경하지 않는다.
+- 신규 `test_pilot_serving_authority_default.py`46개와 기존11파일: 최종210/630 phase/exit0·정적5. 새 /tmp PG/API의 누락/null·사후 서명 보고 거절/동일·다른 key·hold/예약 보존, 모든 loader role·local 호환·외부 구성 전 잘못된 값 거절을 포함한다. 실제 GPU 권위가 아니다.
+- source2107/생산2/신규TEST1·서버 wheel1 재빌드/기존6 재사용·전체867·새 offline CLI27이다. actual image829·기존 node/native/source/key는 변경하지 않았다.
+
+## v0.829 후속 이력 — 실제 기동 대상의 whole source cohort
 
 [실제 원인·경계](../../design/current-node-cohort.md) · [검증](../../evidence/current-node-cohort-2026-10-22.json).
 

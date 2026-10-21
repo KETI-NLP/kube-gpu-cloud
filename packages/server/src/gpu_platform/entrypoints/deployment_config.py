@@ -27,6 +27,7 @@ PROCESS_ROLES = (
     "serving-scope-worker",
 )
 MAX_CONFIG = 4 * 1024 * 1024
+SERVING_AUTHORITY = "postgres-current-head-v1"
 RELEASE_PACKAGES = {
     "gpu-platform-agent",
     "gpu-platform-cli",
@@ -36,6 +37,19 @@ RELEASE_PACKAGES = {
     "gpu-platform-server",
     "gpu-platform-training-sdk",
 }
+
+
+def serving_authority_contract(value, *, profile):
+    """Pilot never opts out of central evidence validation on a missing setting.
+
+    Preserve the legacy local-only fixture composition. This selects existing
+    transactional providers, not a new authority, source or settlement grant.
+    """
+    if value is None:
+        return SERVING_AUTHORITY if profile == "pilot" else None
+    if type(value) is not str or value != SERVING_AUTHORITY:
+        raise ValueError("unsupported serving authority provider")
+    return value
 
 
 def _private_bytes(path: Path, maximum: int):
@@ -472,8 +486,7 @@ def load(path: Path, process: str):
     OidcConfig(**value["oidc"])
     if value.get("gateway_tls"):
         raise ValueError("pilot gateway TLS requires the private-adapter acceptance contract")
-    if value.get("serving_authority") not in {None, "postgres-current-head-v1"}:
-        raise ValueError("unsupported serving authority provider")
+    authority = serving_authority_contract(value.get("serving_authority"), profile="pilot")
     archive = value.get("observation_archive")
     if archive is not None:
         _exact(archive, {"root", "store_id"})
@@ -545,6 +558,7 @@ def load(path: Path, process: str):
                 key: conninfo_to_dict(item)["user"] for key, item in dsns.items()
             },
             "release": release,
+            "serving_authority": authority,
             **adapters,
         }
     )

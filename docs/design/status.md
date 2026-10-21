@@ -1,4 +1,16 @@
-# v0.829 후속 현재 — 새 설치의 FIRST 준비·실제 전체 기동 설정 검증 완료
+# v0.829 후속 현재 — pilot 중앙 검증기 안전 기본값·원래 Unknown 증거 공백 확인
+
+[계약·실패 재현·실제 경계](pilot-authority-default.md) · [검증](../evidence/pilot-authority-default-2026-10-22.json).
+
+실제 GET16에서 원래 group은 ApiAbsent/기존 LWS UID·event9, 연결된 meter publisher0/latest usage 없음·observation link0/settlement0이었다. Unknown6/held180µC·charged0·exposure blocked는 유지됐다. 이는 해당 group의 중앙 연결 범위이며 모든 노드의 원문 부재 증거가 아니다. 새 source나 현재 API404로 과거 사용/물리 반환을 채우지 않는다. 원래 API Pod mount와 Secret UID/hash를 대조한 현재 image829는 이미 명시적 중앙 provider를 사용하므로 아래 결함이 현 pilot 차단의 원인이라는 주장은 없다.
+
+별도 LOCAL 실패2에서 pilot `serving_authority` 누락/null이 중앙 adapter를 None으로 만들어, 원래 NRI/allocation 없는 사후 TEST 서명 보고를200으로 받는 결함을 재현했다. 생산2/신규TEST1로 pilot은 기존 `postgres-current-head-v1`을 기본 사용하고 local fixture는 유지한다. 미지원 값은 DB/issuer 생성 전 거절한다. 새로운 설정 조건·authority·회계·SQL·API endpoint0이다. **관련12파일210 수집/실행/통과(신규46/기존164)·630 phase·335.55초·실패/오류/skip0·경고2·원래 pytest/driver exit0·정적/OpenAPI5**다. 전체 프로젝트 수집/실행0이다.
+
+서버 wheel1만 offline 재빌드·기존6개 재사용, 전체867 payload/RECORD/metadata/console27 선언·새 로컬 환경 wheel7/dependency31/CLI27을 검증했다. native/image 재빌드·실제 rollout/S1/GPU/정산0이다. 초기 TEST 비UTC 거절4와 후보160통과/fixture socket 경로 오류1은 별도 보존하며 합산하지 않는다. 짧은 새 /tmp 경로에서 최종210을 실행했다. source2107·다른2104/SQL62/lock/원본11/동결45·직전310 봉인·감사114·새 PG pidfile0 보존이다.
+
+**다음 P1-O3/R2-A/P2 개발·시험:** 현재 증거 공백을 단순 재전송/설정 변경으로 복구했다고 표시하지 않는다. 원래 적격 driver/end/fence·전체 FD-VMA/위임 수명에 의한 중앙 복구 또는 구체 공유 물리 위험 분리·현재 scope→하나의 원래 live frame에서 Begin/Ready·실제 member Create/Start·동일 recorder source-S1/Raw/archive/headACK·유실/재전송/재시작→같은 사용자 GPU/LWS 비영 정산/지원 다중노드→동일P2/P3/RC·최종 안정 source 전수다. 완료 준비/OS/ALL/같은 승인·새 source/project 우회0·DB35 보존·**첫 배포판 미완료**다. 이번 서버 보정의 실제 설치 반영도 아직 남는다.
+
+# v0.829 후속 이력 — 새 설치의 FIRST 준비·실제 전체 기동 설정 검증 완료
 
 [실제 범위·남은 차단·다음 작업](current-node-cohort.md#후속-새-current-prefix의-first-준비와-전체-설정-결속) · [검증](../evidence/current-startup-binding-2026-10-22.json).
 

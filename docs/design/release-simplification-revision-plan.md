@@ -1,6 +1,14 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
-## v0.829 후속 현재 — 기동 설정 불일치 해소와 중앙 실행 차단 구분
+## v0.829 후속 현재 — 설정 누락에 의한 중앙 증거 검증 비활성화 제거
+
+[최소 보정·실제 경계](pilot-authority-default.md) · [검증](../evidence/pilot-authority-default-2026-10-22.json).
+
+새 설정 조건을 늘리지 않고 pilot의 누락/null도 기존 Postgres current-head 검증기를 기본 사용하게 했다. local fixture는 유지하며 미지원 선택만 외부 구성 전에 거절한다. LOCAL200 실패2→생산2/신규TEST1·관련210/신규46·630 phase/exit0·정적5·서버 wheel1+기존6/전체867·새 offline CLI27이다. 기존 현재 권한/CAS/독립 source/원자 회계·서명 이력은 같다.
+
+실제 원래 group의 publisher/사용 보고/link/settlement 공백은 단순 재전송의 근거가 아니며, 새 source로 소급 증명하지 않는다. 현재 image829는 이미 명시적 중앙 provider여서 이 결함이 현 차단의 원인이라고 주장하지 않는다. 실제 변경/rollout·Unknown 해제0이다. 다음은 적격 원래 driver/end/fence·전체 FD-VMA/위임 수명에 의한 복구 또는 구체 공유 물리 위험 분리→현재 scope/한 원래 live frame의 source-S1/GPU/LWS 비영 중앙 정산/다중노드→동일P2/P3/RC·최종 안정 전수다. 완료 설치/OS/ALL·같은 승인·새 tenant 우회·선택 기능 확대0·첫 배포판 미완료다.
+
+## v0.829 후속 이력 — 기동 설정 불일치 해소와 중앙 실행 차단 구분
 
 [실제 결과·다음 작업](current-node-cohort.md#후속-새-current-prefix의-first-준비와-전체-설정-결속) · [검증](../evidence/current-startup-binding-2026-10-22.json).
 

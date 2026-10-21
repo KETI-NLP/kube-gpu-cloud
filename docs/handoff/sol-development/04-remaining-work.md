@@ -1,6 +1,14 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
-## v0.829 후속 현재 — current FIRST 준비와 전체 실제 기동 설정 결속 완료
+## v0.829 후속 현재 — pilot authority 기본값 보정·원래 실행의 연결 증거 공백
+
+[계약·실제 경계](../../design/pilot-authority-default.md) · [검증](../../evidence/pilot-authority-default-2026-10-22.json).
+
+실제 GET16은 해당 group ApiAbsent/기존 UID·event9·publisher0/사용 보고 없음·link0/settlement0, Unknown6/held180·차단을 확인했다. 모든 노드 원문의 부재나 물리 반환 증거는 아니다. 현재 image829의 mount/원래 Secret은 이미 명시적 중앙 provider를 사용한다. 별도 LOCAL200 실패2에서 발견한 누락/null의 검증기 비활성화는 생산2/신규TEST1로 pilot 기본값을 기존 중앙 provider에 고정해 보정했다. local 호환·현재 권한/CAS/중앙 회계는 유지한다. 관련12파일210 수집/실행/통과·신규46·630 phase/exit0·정적5·서버 wheel1+기존6/전체867·새 offline CLI27, source2107/다른2104·보호 자료 보존·전체0다. 후보160/fixture 경로 실패1·초기 TEST 비UTC4는 별도 보존한다. 실제 설치 반영·S1/GPU/정산0이다.
+
+**다음 P1-O3/R2-A/P2 개발·시험:** 단순 정산 재시도·새 source 생성으로 공백을 복구하지 않는다. 원래 적격 driver/end/fence·전체 FD-VMA/위임 수명에 의한 중앙 복구 또는 구체 공유 물리 위험 분리와 현재 scope가 필요하다. 하나의 원래 live frame에서 Begin/Ready→actual member Create/Start→동일 recorder source-S1/Raw/archive/headACK·응답 유실/재전송/재시작→같은 사용자 GPU/LWS 비영 정산/지원 다중노드→동일P2/P3/RC·최종 안정 전수다. 서버 보정의 실제 설치 반영은 남으며 node/native 코드가 바뀌지 않은 이번 변경으로 기존 node 준비/OS/ALL·같은 승인을 반복하지 않는다. DB35/Unknown 보존·**첫 배포판 미완료**다.
+
+## v0.829 후속 이력 — current FIRST 준비와 전체 실제 기동 설정 결속 완료
 
 [실제 경계·남은 차단](../../design/current-node-cohort.md#후속-새-current-prefix의-first-준비와-전체-설정-결속) · [검증](../../evidence/current-startup-binding-2026-10-22.json).
 

@@ -1,6 +1,18 @@
 # 05 — 개발·시험·빌드·증거 기록 실행 안내
 
-## v0.829 후속 현재 — whole cohort226·actual 설치/정리/full readback
+## v0.829 후속 현재 — pilot 기본 중앙 검증기210·offline wheel·실제 GET-only 범위
+
+[계약·실패 보존](../../design/pilot-authority-default.md) · [검증](../../evidence/pilot-authority-default-2026-10-22.json).
+
+고정 source2107에서 신규 `test_pilot_serving_authority_default.py`와 기존 `test_authority_source_transport.py`, `test_pilot_deployment.py`, `test_pilot_archive_config.py`, `test_user_serving_unknown_recovery_audit.py`, `test_user_serving_object_recovery.py`, `test_serving_release_candidate_adapter.py`, `test_serving_usage_candidate_adapter.py`, `test_serving_settlement_bridge.py`, `test_pilot_runtime_database_projection.py`, `test_user_serving_worker_config.py`, `test_release_pilot_kubernetes_bundle.py`를 실행했다. **12파일210 수집/실행/통과(신규46/기존164)·630 phase·335.55초·실패/오류/skip0·경고2·원래 pytest/driver exit0**다. literal ID/JUnit/all phases/원래 PID 종료·전후 source와 새 PG 정리를 대조했다. 전체 프로젝트 수집/실행0이며 과거 통과·실제 API/CLI 호출을 시험 수에 합산하지 않는다.
+
+사전 LOCAL2는 기존 생산 코드에서 누락/null의 사후 TEST 서명 보고200을 확인한 실패다. 그 전4실패는 TEST PG 시각을 UTC로 바꾸기 전의 진단이다. 첫 후보161은160통과/로컬 PG Unix socket107byte 경로 한계1실패였고, 원래 과정을 종료시키지 않았다. 같은 제품/TEST 소스로 짧은 새 `/tmp/g844t.uljkRf7u/related` 경로에서 최종210을 실행했다. fixture 경로 문제를 제품 결함이나 성공으로 합산하지 않는다. 최종 Ruff/format/mypy/OpenAPI/diff5 exit0다.
+
+서버 wheel1만 offline 재빌드하고 기존 wheel6개의 SHA를 보존해7개 전체867/RECORD/metadata/console27 선언을 대조했다. 기존 공식 설치 검증기의 새 로컬 환경에서 wheel7/dependency31·CLI27을 실행했다. 개발 dependency bridge·실제 cluster/managed DB 접촉·native/image build·rollout·RC 수용0이다. 실제 GET16은 원래 group의 연결 증거 공백을 읽었고, 별도 원래 API Pod mount/Secret UID/hash는 이미 명시적 중앙 provider임을 확인했다. raw Secret·원문·사용자 argv 저장0·최신 설치 반영/GPU/정산0이다.
+
+source manifest SHA `3d53a9a9565110f7b58c6591b6da0026161aebfce80d53e79151bd66f131928c`, 감사114 SHA `cd1b518d2581feafa3e07a7b92e25f3dab3593fb8bc423fa0ef6bee11e5e1c43`·SQL62/lock/원본11/동결45/직전310 보존·새 PG pidfile0다. 다음은 적격 원래 복구 또는 구체 공유 물리 위험 분리→같은 원래 frame의 실제 source-S1/Raw/ACK·GPU/중앙 정산→동일P2/P3/RC·최종 전수다. 완료 준비/OS/ALL·같은 승인·새 source/project의 Unknown 우회0·첫 배포판 미완료다.
+
+## v0.829 후속 이력 — whole cohort226·actual 설치/정리/full readback
 
 [범위·실패 보존](../../design/current-node-cohort.md) · [검증](../../evidence/current-node-cohort-2026-10-22.json).
 

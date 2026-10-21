@@ -1,6 +1,12 @@
 # GPT-5.6-Sol High 개발 인계서
 
-## v0.829 후속 현재 — 새 설치 FIRST·전체 실제 기동 설정 검증
+## v0.829 후속 현재 — pilot 중앙 검증기 기본값 보정
+
+[계약·실제 증거·다음 작업](../../design/pilot-authority-default.md) · [검증](../../evidence/pilot-authority-default-2026-10-22.json).
+
+pilot 설정 누락/null이 중앙 검증기를 끄던 LOCAL200 실패2를 보정했다. 생산2/신규TEST1·관련210 수집/실행/통과(신규46)·630 phase/exit0·정적5다. 서버 wheel1 재빌드+기존6/전체867·새 offline CLI27을 확인했고 실제 rollout은0이다. 실제 GET16의 원래 group 연결 publisher/사용 보고/link/settlement 공백과 Unknown 차단은 별도이며, 현재 pilot의 provider 설정은 이미 정상이다. source2107/보호 자료·DB35/Unknown 보존·전체0·첫 배포판 미완료다. 다음은 [04의 최신 필수 티켓](04-remaining-work.md)을 따른다.
+
+## v0.829 후속 이력 — 새 설치 FIRST·전체 실제 기동 설정 검증
 
 [최신 실제 범위·남은 차단·다음 작업](../../design/current-node-cohort.md#후속-새-current-prefix의-first-준비와-전체-설정-결속) · [검증](../../evidence/current-startup-binding-2026-10-22.json).
 

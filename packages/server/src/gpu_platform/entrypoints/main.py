@@ -39,7 +39,11 @@ from gpu_platform.application.serving_usage_candidates import ServingUsageCandid
 from gpu_platform.application.user_serving_routes import RegisteredUserServingWorker
 from gpu_platform.application.worker import Worker
 from gpu_platform.domain.models import Problem
-from gpu_platform.entrypoints.deployment_config import PROCESS_ROLES, load
+from gpu_platform.entrypoints.deployment_config import (
+    PROCESS_ROLES,
+    load,
+    serving_authority_contract,
+)
 from gpu_platform.transport.api import create_app
 
 
@@ -74,6 +78,9 @@ def serving_authority_adapters(uow, contract):
 def build(config, enable_access_issuer=True):
     if config.get("profile") not in {"local", "pilot"}:
         raise RuntimeError("Unknown deployment profile")
+    authority = serving_authority_contract(
+        config.get("serving_authority"), profile=config["profile"]
+    )
     auth_mode = config.get("auth_mode", "local-development")
     if auth_mode not in {"local-development", "oidc-access-token"}:
         raise ValueError("Unknown authentication mode")
@@ -151,9 +158,7 @@ def build(config, enable_access_issuer=True):
     if user_catalog:
         user_catalog.uow = db.uow
         user_catalog.control_binding = control.binding.model_dump(mode="json") if control else None
-    usage_candidates, release_candidates = serving_authority_adapters(
-        db.uow, config.get("serving_authority")
-    )
+    usage_candidates, release_candidates = serving_authority_adapters(db.uow, authority)
     app = create_app(
         Service(db.uow),
         db.run,
