@@ -1,4 +1,14 @@
-# v0.829 후속 현재 — 전체27404 통과·실제 반입·runtime DB 자격 격리 통합
+# v0.829 후속 현재 — 실제 제품 DB 자격 격리·설치 checker/관리5역할 수용
+
+[계약·실제 결과·다음 작업](pilot-runtime-database-projection.md) · [최신 실제 증거](../evidence/pilot-runtime-database-rollout-2026-10-22.json).
+
+통합 `917b487`/source2096·관련419와 기준54449 전수27404·실제 TLS/import/CPU/정리 봉인을 고정해 최신 server dry-run5→공식 CAS replace5를 완료했다. **제품 Ready4/일반7·init7/restart0·기존 UID/DB/OIDC/TLS/archive 비-release 보존**이다. 실제 UID10001 runtime4의 자기 DSN/0600·다른4 부재·설치 checker/원래 자격의 TLS 읽기 전용 schema062 검사가 통과했다. 관리 check도 기존 route 투영을 포함한 공식 구성으로 **설치 CLI 역할5/schema062·원래 Job/Pod exit0**를 수용했다. 첫 private wrapper 구성 exit2·원래 UID 정리/이력은 보존한다.
+
+이번 임시 원래 UID9(반입5+관리4) 부재·API GET7·임시 tunnel 실제 종료까지 감사264자료/exit0이다. API 현재 `2026-10-21T16:39:28.923072Z`의 Unknown rev6/held180·charged0/차단·GPU quota6범위2/2는 그대로다. 공급 신규 pytest0, 관련419/1257 phase와 기준901/27404·82212 phase는 별개다. 새 source 전수 실행0·제품867 불변·SQL62/lock/원본11/동결45/옛 봉인·DB35 보존이며 새 RBAC/host/GPU 조건·회계기0이다.
+
+**다음 P1-O3/R2-A 개발·시험:** 적격 원래 복구 입력 또는 구체 위험 분리 경로에서 실제 원래 source/S1/current/내구 Raw/archive/headACK·유실/재전송/재시작·독립 allocation/end/fence/전체 FD-VMA·같은 사용자 GPU/LWS 비영 중앙 정산/지원 다중노드를 수용한다. 새 tenant/project/source/SQL/timeout/fixture로 Unknown을 우회하지 않는다. 이어 동일 설치 P2 전체 API/CLI/worker 사용자·복구 여정→고정P3/RC·RPO/RTO·최종 안정 source 전수다. 끝난 반입/자격 검사를 반복하거나 동일 승인 재요청으로 멈추지 않는다. **첫 배포판 미완료**다.
+
+# v0.829 후속 통합 시점 이력 — 전체27404 통과·실제 반입·runtime DB 자격 격리 통합
 
 [계약·실제 결과·다음 작업](pilot-runtime-database-projection.md) · [검증](../evidence/pilot-runtime-database-projection-2026-10-22.json).
 

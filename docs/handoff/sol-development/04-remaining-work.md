@@ -1,6 +1,14 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
-## v0.829 후속 현재 — runtime DB 자격 격리 통합·공식 제품 적용 잔여
+## v0.829 후속 현재 — 실제 자격 격리·관리5역할 완료, 실제 P1 잔여
+
+[실제 적용·실패 보존·경계](../../design/pilot-runtime-database-projection.md) · [검증](../../evidence/pilot-runtime-database-rollout-2026-10-22.json).
+
+통합917b487/관련419·기준 전수27404·실제 TLS/import/CPU를 고정해 dry-run5/CAS replace5·Ready4/일반7/init7/restart0·원래 UID/non-release 보존을 수용했다. 실제 runtime4 자기 DSN/0600·다른4 부재·설치 checker schema062와 관리 CLI5역할·원래 Job/Pod exit0까지 완료했다. 첫 wrapper route 투영 누락 exit2와 UID 정리는 보존하며 이번 임시 UID9/tunnel 정리·감사264/exit0다. API GET7 현재 Unknown6/held180/charged0/차단·quota6범위2/2는 유지된다. 공급 pytest0·새 전수0이며419와54449의27404를 합산하지 않는다.
+
+**다음 개발·시험 P1-O3/R2-A:** 적격 원래 복구 또는 구체적 위험 분리 수용 경로에서 원래 source/S1/current/Raw/archive/headACK·유실/재전송/재시작·독립 allocation/end/fence/전체 FD-VMA·같은 사용자 GPU/LWS 비영 중앙 정산/지원 다중노드를 검증한다. Unknown을 새 source/project/tenant/SQL/timeout/fixture로 우회하지 않는다. 이어 동일 설치P2 전체 사용자/복구→고정P3/RC·RPO/RTO·최종 안정 source 전수다. 완료한 반입/자격 검사를 다시 티켓으로 삼지 않는다. DB35/보호 자료 보존·같은 범위 재승인 요청0·**첫 배포판 미완료**다.
+
+## v0.829 후속 통합 이력 — runtime DB 자격 격리 통합·공식 제품 적용 잔여
 
 [계약·검증 경계](../../design/pilot-runtime-database-projection.md) · [증거](../../evidence/pilot-runtime-database-projection-2026-10-22.json).
 

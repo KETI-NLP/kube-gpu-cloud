@@ -41,11 +41,27 @@ node ref/content·nonroot/no-hostPath CPU smoke/exit0를 확인했다. 임시 �
 성공함을 확인했다. 제품 코드·시험 제외·시간 제한을 바꾸지 않고 새 `/tmp` root에서 같은419를 재실행했다.
 첫 실패와 scratch419·red17/12실패·과거402·전체27404를 최종 관련419에 합산하지 않는다.
 
-## 배포·다음 개발과 시험
+## 실제 제품 적용·관리 검사 완료
 
-현재 이 증분의 실제 제품 적용은 아직0이다. 커밋된 통합 소스/관련419와 기준 전수·실제 반입/CPU/정리 봉인을 고정한 뒤,
-현재 대상·Secret 비-release material·기존 Deployment UID를 다시 검사해 공식 dry-run→CAS rollout을 진행한다.
-실제 새 runtime UID10001의 자기 DSN 가독/다른4 DSN 부재와 설치된 check·관리5역할 경로를 확인한다.
+통합 commit `917b487`·관련419·기준 전수·실제 반입/CPU/정리 봉인을 고정하고 최신 현재 대상·UID/boot·비-release 보존을
+다시 확인했다. server dry-run5→공식 CAS replace5로 제품 Ready4/일반7·init7/restart0를 수용했다. 기존 Secret/Deployment
+UID와 DB/OIDC/TLS/archive 자격·설정은 보존했다. 같은 payload867을 사용하며 native/capsule/image 재빌드0이다.
+
+실제 runtime4의 UID10001 자기 DSN 가독/0600·다른4 DSN 부재와 설치 checker module hash를 확인하고 각 원래 역할 credential로
+TLS SELECT-only 역할/schema062 검사를 통과했다(68명령/exit0). 별도 관리 check Job은 원래 create-only installer를 재사용했다.
+첫 private wrapper가 기존 route-token 투영을 빠뜨려 구성 단계 exit2로 실패했다. 실패 원래 Job/Pod UID2 정리·이력 보존 뒤
+기존 공식 route 구성을 사용한 새 attempt에서 **설치 CLI 역할5/schema062·원래 Job/Pod exit0**를 확인하고 그 UID2도 정리했다.
+실패 정리를 성공 receipt로 막지 않았으며 삭제 요청 뒤 관측 대기에는 delete를 재발행하지 않았다. 제품 코드/RBAC 추가 변경0이다.
+
+배포 뒤 같은 발급자/사용자의 TLS API GET7은 `2026-10-21T16:39:28.923072Z` 현재 **Unknown rev6·held180/charged0·exposure 차단·
+GPU quota6범위2/2**를 확인했다. 원문 자격/전체 응답 저장0·비GET0·원래 임시 tunnel 종료다. 이번 임시 UID는 반입5+관리4=9개 모두
+정리했다. 실제 공급 감사264자료 SHA `9fc13274f37c9371a62be4bac747bfd2d0a8417e0be5c26908cd25778dcdfe23`와
+[후속 증거](../evidence/pilot-runtime-database-rollout-2026-10-22.json)를 따른다. 공급 신규 pytest0이며 관련419·기준27404·실패를
+합산/새 전체로 표시하지 않는다. DB35 접근/Unknown 해제/새 GPU 발행0이다.
+
+## 다음 개발과 시험
+
+완료된 전수·같은 이미지 반입·runtime 자격 격리·관리5역할 검사를 다시 다음 작업으로 반복하지 않는다.
 이 operator-only 증분의 관련419를 새 전체 회귀로 부르지 않으며 최종 안정 RC 전체 회귀는 남긴다.
 
 P1-O3/R2-A의 원래 source/S1/current/내구 Raw/archive/headACK·유실/재전송/재시작과 적격 독립 allocation/end/fence/전체 FD-VMA,

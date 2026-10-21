@@ -1,6 +1,14 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
-## v0.829 후속 현재 — 같은 승인으로 실제 반입·독립 자격 격리 통합
+## v0.829 후속 현재 — 같은 승인으로 실제 제품·자격/관리 검사 수용
+
+[실제 결과·다음 필수 작업](pilot-runtime-database-projection.md) · [감사](../evidence/pilot-runtime-database-rollout-2026-10-22.json).
+
+통합917b487/419·기준27404와 실제 반입을 고정해 dry-run5/기존 CAS replace5·Ready4와 UID/non-release 보존, runtime4 자기 DSN·설치 checker/schema062 및 관리 CLI5역할/원래 Job·Pod exit0를 완료했다. 첫 private wrapper의 기존 route 투영 누락은 실패로 보존·원래 UID 정리 뒤 공식 구성으로 보정했으며 새 권한/DB 변경은 없었다. 이번 임시 UID9/tunnel 정리·감사264/exit0·API GET7의 기존 Unknown/Credit/quota 유지까지 확인했다. 공급 신규 pytest0이며 완료 전수/반입/자격 검사를 반복하지 않는다.
+
+실제 P1 원래 source/S1/current/Raw/archive/headACK·적격 독립 allocation/end/fence/전체 FD-VMA·같은 사용자 비영 GPU/LWS 정산/다중노드→동일P2 전체 사용자/복구→고정P3/RC·RPO/RTO/최종 안정 전수는 남는다. 이 안전 경계와 로컬 sandbox/검증 wrapper 오류를 구분하고 동일 승인 재요청으로 중단하지 않는다. 선택 기능/새 회계·GPU 조건0·DB35/보호 자료 보존·첫 배포판 미완료다.
+
+## v0.829 후속 통합 이력 — 같은 승인으로 실제 반입·독립 자격 격리 통합
 
 [계약·결과](pilot-runtime-database-projection.md) · [증거](../evidence/pilot-runtime-database-projection-2026-10-22.json).
 

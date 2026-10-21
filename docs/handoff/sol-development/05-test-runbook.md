@@ -1,6 +1,16 @@
 # 05 — 개발·시험·빌드·증거 기록 실행 안내
 
-## v0.829 후속 현재 — 기준 전수 종료·반입/CPU/UID 정리·통합419
+## v0.829 후속 현재 — 실제 rollout·runtime4·관리 CLI5·원래 UID 정리
+
+[절차·범위](../../design/pilot-runtime-database-projection.md) · [최종 감사](../../evidence/pilot-runtime-database-rollout-2026-10-22.json).
+
+917b487/통합419 고정→기준54449 전수27404와 실제반입/CPU/정리 봉인 대조→최신 dry-run5→official CAS replace5→Ready4/일반7/init7/restart0·UID/비-release 보존→현재 Pod/container/image 재확인→UID10001 runtime4 자기 DSN/0600·다른4 부재와 설치 모듈 hash/원래 credential TLS SELECT-only schema062(68명령/exit0)→관리 CLI 역할5/schema062·원래 Job/Pod exit0→실패·성공 관리 UID4 조건부 정리→같은 발급자/사용자 TLS API GET7/원래 임시 tunnel 종료를 실제 수용했다. 반입UID5와 합쳐 이번 임시9개 부재·감사264/exit0다.
+
+첫 private 관리 wrapper는 공식 `_prepare_check_route_identity`와 달리 투영을 누락해 구성 단계 exit2였다. 실패/원래 create-only 이력을 보존·UID2 정리 뒤 기존 공식 route 구성으로 새 attempt를 실행했다. 성공 receipt를 실패 정리의 전제로 쓰거나 모르는 CREATE를 재발행하지 않는다. 추가 read wrapper의 FD 전달/중복 인자 오류도 cluster 권한 실패가 아니다. 새 권한·DB 변경으로 해결한 것이 아니다.
+
+공급 신규 pytest0·통합419/1257 phase와 기준901/27404/82212 phase는 별도·새source2096 전수 실행0이다. API16:39:28Z 현재 Unknown6/held180/charged0/차단·quota6범위2/2를 보존했다. 다음 실제 P1 source-S1/독립 물리/GPU-LWS 비영·다중노드→동일P2 사용자/복구→고정P3/RC/RPO-RTO·최종 안정 source 전수이며 DB35는 접근하지 않는다.
+
+## v0.829 후속 통합 이력 — 기준 전수 종료·반입/CPU/UID 정리·통합419
 
 [절차·현재 경계](../../design/pilot-runtime-database-projection.md) · [종료 감사](../../evidence/pilot-runtime-database-projection-2026-10-22.json).
 

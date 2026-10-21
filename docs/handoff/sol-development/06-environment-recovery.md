@@ -1,6 +1,16 @@
 # 06 — 환경·보존·실제 시험·장애 복구 인계
 
-## v0.706 현재 — 원전수 실패2 보존·보정 main 통합
+## v0.829 후속 현재 — 실제 runtime 자격 격리와 관리 검사 경계
+
+[현재 상태](../../design/status.md) · [실제 공급/복구 검사 증거](../../evidence/pilot-runtime-database-rollout-2026-10-22.json)를 우선한다. 아래706 등 과거의 다음 작업을 현재 작업으로 반복하지 않는다.
+
+실제 제품은 `gpu-platform-pilot-runtime:local-v0829-dbrole-54449a3`, schema062·Ready4/일반7/init7/restart0이다. 기존 product namespace/Secret/Deployment UID와 DB/OIDC/TLS/archive 비-release material을 유지했다. runtime4의 `/runtime`에는 자기 역할 DSN0600만 있고 다른4개는 없다. runtime API에서 관리5역할 check를 실행하거나 관리 DSN을 복사해 넣지 않는다.
+
+관리 migrate/bootstrap/check는 기존 별도 관리 spec의 다섯 자격 경로를 사용한다. 현재 private serving catalog가 있는 관리 check에는 공식 `_prepare_check_route_identity`의 기존 `gpu-platform-route` 투영도 필요하며 perpetual sidecar는 없다. 첫 private wrapper의 투영 누락 구성 exit2·원래 UID2 정리, 기존 공식 구성의 새 Job/Pod exit0·역할5/schema062와 UID2 정리를 실제 확인했다. 이를 권한 부족으로 해석해 새 RBAC/host 권한을 만들거나 check 대신 migrate/GRANT로 우회하지 않는다.
+
+기준54449 전수27404·통합917b487 관련419/기존 제품867 불변·실제 반입UID5/관리UID4 정리와264자료 봉인을 보존한다. 완료 DB/OS/이미지 반입/자격 검사를 반복하지 않는다. DB35는 시작·접속·migrate·신호하지 않으며 로컬 DB는 새 /tmp fixture만 사용한다. 기존 Unknown6/held180·charged0/차단·quota6범위2/2는 API GET7 시점에도 유지됐다. 실제 GPU 물리/fence·원래 source/S1·같은 사용자 비영 정산/다중노드→동일P2/P3·RPO/RTO·최종 안정 전수는 별도 미완료다.
+
+## v0.706 통합 이력 — 원전수 실패2 보존·보정 main 통합
 
 검토와 커밋 후 재검토를 거쳐 **e4917da main 정상 fast-forward 통합 완료**다. branch/main source1711 SHA·이전 검증 원문과 보존45·SQL001..062/uv.lock을 대조했다. [실제 통합 기록](../../evidence/v0706-main-integration-2026-10-17.json). 통합은 새 시험 통과·제품 배포가 아니며 CRI 원인 미확정/보정 source 전수 미실행·첫 배포판 미완료를 유지한다.
 

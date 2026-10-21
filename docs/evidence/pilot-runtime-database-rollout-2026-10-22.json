@@ -1,0 +1,90 @@
+{
+  "version": "0.829-followup",
+  "date": "2026-10-22",
+  "implementation_commit": "917b487a870a4024ab78e3a6faad7932452113fc",
+  "schema": 62,
+  "ticket": "P2-D1 / P3-V2 reviewed supply and actual installed credential checks",
+  "evidence_level": "Actual existing dedicated pilot TLS/image/CAS/installed runtime and administrative CLI checks; NOT physical GPU/fence/source-S1/nonzero GPU-LWS settlement or complete P2/P3 acceptance",
+  "source_unchanged_since_integrated_related419": true,
+  "actual_rollout": {
+    "server_dry_run": 5,
+    "CAS_replaces": 5,
+    "product_Ready": 4,
+    "containers": 7,
+    "init_containers": 7,
+    "restarts": 0,
+    "image": "gpu-platform-pilot-runtime:local-v0829-dbrole-54449a3",
+    "image_id": "sha256:ed3789a67406495c6400f6a1fa50069110df2488e86e41ee52356b3923d02e9a",
+    "original_Secret_Deployment_UIDs_and_nonrelease_material_preserved": true,
+    "new_native_capsule_image_rebuild": false
+  },
+  "actual_installed_runtime_checks": {
+    "roles": 4,
+    "runtime_uid": 10001,
+    "own_DSN_readable_mode0600_other_four_absent": true,
+    "installed_checker_module_hash_matched": true,
+    "own_credential_TLS_read_only_role_metadata_schema": 62,
+    "commands": 68,
+    "all_command_exits_zero": true,
+    "overlay_or_remote_file_write": false
+  },
+  "actual_installed_administrative_check": {
+    "CLI_database_roles_ready": 5,
+    "schema": 62,
+    "original_Job_Pod_terminal_exit": 0,
+    "existing_projected_route_identity_used": true,
+    "read_only_metadata_not_migration_bootstrap_or_GRANT": true,
+    "first_attempt": {
+      "terminal_exit": 2,
+      "cause": "Private wrapper omitted existing official administrative route-token projection; CLI rejected configuration before DB check",
+      "original_failure_and_create_only_history_preserved": true,
+      "original_Job_Pod_UIDs_absent": 2
+    },
+    "successful_attempt_original_Job_Pod_UIDs_absent": 2,
+    "failed_cleanup_does_not_require_success_receipt": true,
+    "unknown_create_not_reissued_replacement_not_adopted": true
+  },
+  "current_API": {
+    "GET_requests": 7,
+    "non_GET_requests": 0,
+    "as_of": "2026-10-21T16:39:28.923072Z",
+    "Unknown_state": "ExecutionUnknown",
+    "Unknown_revision": 6,
+    "held_microcredits": "180",
+    "charged_microcredits": "0",
+    "exposure_blocked": true,
+    "GPU_quota_scopes": 6,
+    "each_GPU_cap_and_reserved": 2,
+    "temporary_original_loopback_tunnel_terminal": true,
+    "raw_token_key_config_DSN_full_response_saved": false
+  },
+  "test_counts": {
+    "new_pytest_during_supply": 0,
+    "prior_integrated_related_collected_executed_passed": 419,
+    "baseline54449_full_collected_executed_passed": 27404,
+    "counts_not_added_or_relabelled": true,
+    "current_integrated_full_executed": 0
+  },
+  "preservation": {
+    "SQL001_062_lock_original11_frozen45_prior_seals": true,
+    "DB35_actions": 0,
+    "explicit_Unknown_Credit_slot_mutation_or_new_GPU_admission": 0,
+    "new_RBAC_host_node_or_privileged_observer_change": 0,
+    "import_UIDs_absent": 5,
+    "administrative_UIDs_absent": 4,
+    "temporary_UIDs_absent_total_this_increment": 9
+  },
+  "actual_audit": {
+    "file": "/tmp/gp829-db-rollout.gV3Dnpck/rollout-audit-result.json",
+    "sha256": "9fc13274f37c9371a62be4bac747bfd2d0a8417e0be5c26908cd25778dcdfe23",
+    "references": 264,
+    "exit": 0
+  },
+  "next": [
+    "P1-O3/R2-A qualified original recovery or concrete risk-separated physical acceptance path without new tenant/project/source/SQL/timeout bypass",
+    "Actual original source/S1/current/durable Raw/archive/headACK and loss/replay/restart, independent allocation/end/fence/full FD-VMA",
+    "Same-user nonzero central GPU/LWS settlement and supported actual multinode",
+    "Same-install P2 complete API/CLI/worker user and recovery journey, fixed P3/RC operations/RPO-RTO/final stable-source full"
+  ],
+  "first_release_complete": false
+}

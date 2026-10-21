@@ -1,6 +1,14 @@
 # GPT-5.6-Sol High 개발 인계서
 
-## v0.829 후속 현재 — 기준 전수27404·실제 반입·runtime 자격 격리 통합
+## v0.829 후속 현재 — 실제 제품 자격 격리·관리 CLI5역할 검증 완료
+
+[최신 상태·계약](../../design/pilot-runtime-database-projection.md) · [실제 증거](../../evidence/pilot-runtime-database-rollout-2026-10-22.json).
+
+917b487/통합419·기준54449 전수27404·실제 반입을 고정해 최신 dry-run5/CAS replace5·Ready4/일반7/init7/restart0·기존 UID/non-release 보존을 확인했다. UID10001 runtime4 자기 DSN/0600·다른4 부재·설치 checker/원래 credential TLS schema062와 관리 CLI 역할5/원래 Job/Pod exit0를 수용했다. 첫 private wrapper의 route 투영 누락 exit2는 원래 UID 정리 뒤 기존 공식 구성으로 보정했다. 이번 임시 UID9와 tunnel 모두 정리·실제 감사264/exit0다. API GET7 현재 Unknown rev6/held180/charged0/차단·quota6범위2/2는 그대로다.
+
+공급 pytest0·관련419/기준27404를 합산하지 않고 새source2096 전수 실행0·보호 자료/DB35 보존이다. 다음 실제 P1-O3/R2-A의 적격 원래 복구/구체 위험 분리·source/S1/독립 allocation/end/fence/FD-VMA·같은 사용자 비영 GPU/LWS 정산/지원 다중노드→동일P2 사용자/복구→고정P3/RC/RPO-RTO·최종 안정 전수다. 끝난 반입/자격 검사를 반복하거나 같은 범위 재승인을 요구하지 않는다. **첫 배포판 미완료**다.
+
+## v0.829 후속 통합 이력 — 기준 전수27404·실제 반입·runtime 자격 격리 통합
 
 [최신 계약·다음 작업](../../design/pilot-runtime-database-projection.md) · [검증](../../evidence/pilot-runtime-database-projection-2026-10-22.json).
 
