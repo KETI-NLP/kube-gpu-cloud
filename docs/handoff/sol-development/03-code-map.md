@@ -1,6 +1,14 @@
 # 03 — 코드·시험 수정 위치 지도
 
-## v0.829 후속 현재 — 원래 host task cut의 제품 공유
+## v0.829 후속 현재 — runtime 신원과 host kernel birth parser 분리
+
+[계약·실제 범위](../../design/host-census-kernel-birth.md) · [증거](../../evidence/host-census-kernel-birth-2026-10-22.json).
+
+- `oci_deadline.py`: 공통 raw 검증 분리·`host_start_ticks` 추가. 같은 stat의 유효 PF_KTHREAD일 때 비-PID1 tick0을 보존하며 generic `start_ticks`의 기존 거절은 유지한다.
+- `runtime_gpu_mappings.py`, `runtime_gpu_allocation_end.py`, `runtime_gpu_kernel_custody.py`: original host cut/허용 전/종료 census에만 host parser를 연결한다. observer/runtime 신원·journal/회계·새 권위는 바꾸지 않는다.
+- 신규 `test_runtime_host_start_ticks.py`42개. 최종 관련8파일429/1287 phase/exit0·정적4, 실제 Spark major195/499 task2132/FD51230/VMA113338·전후 cut 동일은 metadata 수용이며 physical/S1/정산이 아니다. source2100/다른2095·보호 해시 보존·전체0·설치 image829 미반영이다.
+
+## v0.829 후속 이력 — 원래 host task cut의 제품 공유
 
 [계약·비용·한계](../../design/host-census-membership.md) · [증거](../../evidence/host-census-membership-2026-10-22.json).
 

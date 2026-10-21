@@ -1,6 +1,16 @@
 # 05 — 개발·시험·빌드·증거 기록 실행 안내
 
-## v0.829 후속 현재 — host census membership 재현·최종 제품 회귀
+## v0.829 후속 현재 — kernel tick0 재현·실제 host metadata·최종429
+
+[계약·실제 범위](../../design/host-census-kernel-birth.md) · [검증](../../evidence/host-census-kernel-birth-2026-10-22.json).
+
+고정 source2100의 최종 관련8파일429 수집·실행·통과/신규42·1287 phase·실패/오류/skip0·경고2·원래 pytest/driver exit0·정적4다. 직전6파일에 `test_runtime_host_start_ticks.py`와 `test_oci_deadline.py`를 더해 신뢰 Python·offline/원래cache·umask022·새 /tmp root에서 수행했다. 수정 전2실패와 이전341은 합산0·전체 수집/실행0·새 PG pidfile0·DB35 접근0이다.
+
+실제 첫 remote/controller exit0는 first cut 거절을 전달한 것이며 성공이 아니다. 원래 거절을 유지한 진단의 비-PID1 tick0/flags2129984를 보존했다. 보정 source의 별도 실제 metadata 단회는 task2132/FD51230/VMA113338·전후 cut 동일·선택 major195/499 링크601/399·1.121140초다. hostPID/PID·cgroup namespace 일치와 helper mount namespace 차이, host23/제품4/Secret 전후 보존을 확인했다. 장치/GPU API/hook/권한/host 변경·rollout0이다. 고유 자원 수나 independent end/fence/S1/정산 성공으로 표시하지 않는다.
+
+감사106+91/SHA `b22de81249693f0bbb2d62cca67a8f0b7eca5d01c8d9aeeb7b066a4b28048942`, 다른2095 source·SQL62/lock/원본11/동결45·옛57 봉인을 대조했다. 다음은 원래 driver/end/fence 적격화와 실제 source-S1/Raw/archive/headACK·같은 사용자 중앙 정산/다중노드다. 완료 census·kernel/capture·ALL/OS/공급 반복이나 Unknown 우회0·설치 image829 변경0이다.
+
+## v0.829 후속 이력 — host census membership 재현·최종 제품 회귀
 
 [계약·한계](../../design/host-census-membership.md) · [검증](../../evidence/host-census-membership-2026-10-22.json).
 

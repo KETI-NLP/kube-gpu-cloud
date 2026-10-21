@@ -13,7 +13,7 @@ import os
 import re
 import stat
 
-from gpu_platform_agent.oci_deadline import bounded_read, start_ticks
+from gpu_platform_agent.oci_deadline import bounded_read, host_start_ticks, start_ticks
 
 
 class GPUDeviceMappingsError(ValueError):
@@ -62,12 +62,12 @@ def host_task_inventory():
             membership[pid] = tids
             for tid in tids:
                 base = f"/proc/{pid}/task/{tid}"
-                birth = start_ticks(bounded_read(base + "/stat"), tid)
+                birth = host_start_ticks(bounded_read(base + "/stat"), tid)
                 group = bounded_read(base + "/cgroup")
                 check(
                     group.startswith(b"0::/") and group.count(b"\n") == 1 and group.endswith(b"\n")
                 )
-                check(start_ticks(bounded_read(base + "/stat"), tid) == birth)
+                check(host_start_ticks(bounded_read(base + "/stat"), tid) == birth)
                 check(bounded_read(base + "/cgroup") == group)
                 result[pid, tid] = birth, group
         for pid, tids in membership.items():

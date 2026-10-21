@@ -1,6 +1,14 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
-## v0.829 후속 현재 — 진단 추가 대신 제품 host census 경쟁 보정
+## v0.829 후속 현재 — 실제 census를 막은 kernel tick0 가정 보정
+
+[변경·실제 범위·한계](host-census-kernel-birth.md) · [검증](../evidence/host-census-kernel-birth-2026-10-22.json).
+
+전체 host에 generic runtime의 비-PID1 tick0 거절을 적용하던 결함을 실제 거절/원인 진단·2실패로 확인했다. host 전용 parser는 같은 stat의 PF_KTHREAD를 확인해0을 보존하고 일반 runtime 정책·현재 권한/커널/회계는 유지한다. 생산4/신규TEST1·최종429/신규42·1287 phase/exit0·정적4다. 같은 승인 Spark에서 task2132/FD51230/VMA113338·전후 cut 일치·선택 major195/499 링크601/399를1.121140초에 확인했다. 고유 자원/물리 반환 증거가 아니며 역할/허용 범위를 자동 확장하지 않는다.
+
+감사106+91·다른2095 source/보호 자료/옛57 봉인·host23/제품4/Secret 보존·전체0·image829 변경0이다. 이미 끝난 metadata census·ALL/OS/kernel/공급을 새 선행조건으로 반복하지 않는다. 다음은 적격 원래 driver/end/fence→실제 source-S1/중앙 정산/다중노드→동일P2→고정P3/RC다. Unknown 우회0·첫 배포판 미완료다.
+
+## v0.829 후속 이력 — 진단 추가 대신 제품 host census 경쟁 보정
 
 [변경·비용·한계](host-census-membership.md) · [검증](../evidence/host-census-membership-2026-10-22.json).
 

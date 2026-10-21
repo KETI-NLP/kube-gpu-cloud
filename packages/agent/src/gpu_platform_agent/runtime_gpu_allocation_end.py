@@ -10,7 +10,7 @@ import os  # noqa: F401 — retained original OS port for instrumentation
 
 from gpu_platform_evidence import digest
 
-from gpu_platform_agent.oci_deadline import bounded_read, start_ticks
+from gpu_platform_agent.oci_deadline import bounded_read, host_start_ticks
 from gpu_platform_agent.runtime_gpu_mappings import (
     device_descriptors,
     device_mappings,
@@ -50,7 +50,7 @@ def census(protected, group, anchor_pid, *, infrastructure=None):
         base = f"/proc/{pid}/task/{tid}"
         try:
             before = bounded_read(base + "/stat")
-            birth = start_ticks(before, tid)
+            birth = host_start_ticks(before, tid)
             raw_group = bounded_read(base + "/cgroup")
             check((birth, raw_group) == identity)
             check(raw_group.startswith(b"0::/") and raw_group.count(b"\n") == 1)
@@ -76,7 +76,7 @@ def census(protected, group, anchor_pid, *, infrastructure=None):
                     and infrastructure is not None
                     and infrastructure.permits_FD(pid, tid, current_group, major, minor)
                 )
-            check(start_ticks(bounded_read(base + "/stat"), tid) == birth)
+            check(host_start_ticks(bounded_read(base + "/stat"), tid) == birth)
             check(bounded_read(base + "/cgroup") == raw_group)
             rows.append((pid, tid, birth, current_group, mapped))
         except FileNotFoundError:

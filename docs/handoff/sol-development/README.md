@@ -1,6 +1,14 @@
 # GPT-5.6-Sol High 개발 인계서
 
-## v0.829 후속 현재 — 제품 host FD/VMA census의 늦은 task 누락 보정
+## v0.829 후속 현재 — kernel tick0 보정·실제 host census 완료 범위
+
+[최신 계약·다음 작업](../../design/host-census-kernel-birth.md) · [검증](../../evidence/host-census-kernel-birth-2026-10-22.json).
+
+실제 첫 cut의 kernel thread tick0 거절과 수정 전2실패를 보존하고 host 전용 parser만 분리했다. 일반 creator/runtime의 거절 정책과 kernel/current/회계는 유지한다. **최종 관련8파일429 수집·실행·통과/신규42·1287 phase·실패/오류/skip0·exit0·정적4**다. 같은 Spark의 실제 task2132/FD51230/VMA113338·전후 cut 동일·major195/499 링크601/399·1.121140초다. 고유 자원/물리 반환이 아니다. hostPID/PID·cgroup namespace와 기존 helper mount 차이·host23/제품4/Secret 보존, 메모리 모듈2·host/GPU API/rollout/DB35/Unknown 변경0·전체0·감사106+91/보호 해시 유지다.
+
+다음은 원래 Root/descriptor·위임/지연·독립 end/fence/backend 적격화→실제 source-S1/Raw/archive/headACK·유실/재전송/재시작→같은 사용자 GPU/LWS 비영 정산/지원 다중노드→동일P2/P3/RC·최종 안정 source 전수다. 완료 metadata census·kernel/capture·ALL/OS/공급 반복·동일 승인 재요청·Unknown 우회0·첫 배포판 미완료다.
+
+## v0.829 후속 이력 — 제품 host FD/VMA census의 늦은 task 누락 보정
 
 [최신 계약·다음 작업](../../design/host-census-membership.md) · [검증](../../evidence/host-census-membership-2026-10-22.json).
 

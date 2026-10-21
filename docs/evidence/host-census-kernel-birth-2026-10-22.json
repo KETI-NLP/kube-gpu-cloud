@@ -1,0 +1,68 @@
+{
+  "version": "0.829-followup", "date": "2026-10-22", "base_commit": "f356699", "schema": 62,
+  "ticket": "P1-O3/R2-A kernel zero birth metadata and fresh actual host census",
+  "evidence_level": "LOCAL synthetic/runtime regression plus actual read-only Spark host task/FD/VMA metadata for majors195/499. NOT original product execution source-S1, independent GPU end/fence or central settlement",
+  "source": {
+    "files": 2100, "production_files_changed": 4, "new_TEST_files": 1,
+    "other_existing_files_unchanged": 2095,
+    "manifest_sha256": "b8700895fc613fb214883c9d1a29630b9ba0ce2803f5f78c4094be975623f7a1",
+    "SQL001_062_uv_lock_original11_frozen45_and_prior57_seal_preserved": true,
+    "deployed_image829_changed": false
+  },
+  "contract": {
+    "generic_runtime_start_ticks_policy_unchanged": true,
+    "host_only_non_PID1_zero_requires_same_stat_PF_KTHREAD32_bit": true,
+    "raw_bytes_or_birth_value_rewritten": false,
+    "name_parent_role_whitelist_or_missing_value_fallback": false,
+    "new_driver_physical_source_accounting_or_execution_authority": false
+  },
+  "final_related": {
+    "files": 8, "collected": 429, "executed": 429, "passed": 429,
+    "new_cases": 42, "existing_cases": 387, "failed": 0, "errors": 0, "skipped": 0,
+    "warnings": 2, "phase_reports": 1287, "pytest_exit": 0, "driver_exit": 0,
+    "literal_ID_phase_JUnit_source_terminal_matched": true, "static_four_exit0": true,
+    "mypy_production_files": 4
+  },
+  "preserved_before_fix": {
+    "actual_success": false, "actual_stage": "first-task-cut", "FD_VMA_tasks_completed": 0,
+    "remote_and_controller_exit": 0,
+    "remote_exit0_does_NOT_mean_census_success": true,
+    "diagnostic_original_rejection_preserved": true,
+    "diagnostic_start_ticks": 0, "diagnostic_flags": 2129984,
+    "diagnostic_is_PID1": false, "diagnostic_valid_PID_prefix": true, "diagnostic_field_count": 50,
+    "local_regression_collected": 2, "local_regression_failed": 2, "local_regression_exit": 1,
+    "earlier341_or_failed2_not_added": true
+  },
+  "actual": {
+    "node": "spark-6bd6", "GPU": "NVIDIA GB10", "driver": "580.178.04", "kernel": "7.0.0-1019-nvidia",
+    "current_UID_boot_helper_subject_and_same_approved_scope_checked": true,
+    "success": true, "elapsed_seconds": 1.121140,
+    "host_tasks": 2132, "FD_entries": 51230, "VMA_entries": 113338,
+    "protected_majors": [195, 499], "protected_FD_links": 601, "protected_VMA_links": 399,
+    "per_major": {"195": {"FD_links": 513, "VMA_links": 399}, "499": {"FD_links": 88, "VMA_links": 0}},
+    "counts_are_NOT_unique_resources_or_contexts_or_absence": true,
+    "before_after_membership_birth_cgroup_equal": true,
+    "source_modules_overlaid_in_memory_only": 2,
+    "hostPID_and_host_init_PID_cgroup_namespaces_verified": true,
+    "mount_namespace_matches_host_init": false,
+    "host23_product4_UID_and_Secret_full_nonrelease_hashes_preserved": true,
+    "device_open_IOCTL_CUDA_NVML_hooks_privilege_host_or_product_writes": 0,
+    "automatic_retry_or_discovered_participant_adoption": false
+  },
+  "audit": {
+    "file": "/tmp/gp834-host-census.1jgaKxKD/audit-result.json",
+    "sha256": "b22de81249693f0bbb2d62cca67a8f0b7eca5d01c8d9aeeb7b066a4b28048942",
+    "local_and_original_rejection_references": 106, "actual_fixed_references": 91, "exit": 0
+  },
+  "whole_project_collection_and_execution_this_increment": 0,
+  "new_pg_pidfiles": 0,
+  "production_DB35_Unknown_Credit_slot_or_manual_SQL_writes": 0,
+  "original_product_execution_source_S1_independent_GPU_end_fence_or_settlement_accepted": false,
+  "remaining": [
+    "Qualified original Root/descriptor/delegated/deferred driver lifetime with independent GPU end/fence and original host custody; never infer authority from observed links or counts",
+    "Original official execution source-S1/current/durable Raw/archive/headACK/loss/replay/restart",
+    "Same-user nonzero central GPU/LWS settlement and supported real multinode/progress/ETA/stop/drain",
+    "Same-install P2 official user/recovery; fixed P3/RC/RPO-RTO/final stable-source full regression"
+  ],
+  "first_release_complete": false
+}

@@ -1,4 +1,14 @@
-# v0.829 후속 현재 — 제품 FD/VMA census의 late task 경쟁 보정
+# v0.829 후속 현재 — kernel tick0 오거절 보정·실제 host FD/VMA 대조 완료
+
+[제품 변경·실제 범위·다음 작업](host-census-kernel-birth.md) · [검증](../evidence/host-census-kernel-birth-2026-10-22.json).
+
+실제 첫 census는 정상 kernel thread의 start tick0을 PID1 외에는 거절해 FD/VMA 전에 막혔다. 원래 거절/flags2129984와 수정 전2실패를 보존했다. 일반 runtime/creator의 기존 정책은 유지하고, host 전용 parser가 같은 stat의 유효한 PF_KTHREAD flags일 때만 정확한0을 보존하도록 생산4/신규TEST1을 보정했다. raw/시각/역할 채택·회계·물리 가드 변경0이다.
+
+**최종 관련8파일429 수집·실행·통과(신규42)/1287 phase·실패/오류/skip0·원래 pytest/driver exit0·정적4**다. 같은 승인 Spark의 실제 metadata 단회1.121140초·task2132/FD51230/VMA113338·전후 cut 동일, 보호 major195/499의 FD 링크601/VMA399를 관측했다. thread 중복 링크 수이며 고유 자원/idle/반환이 아니다. hostPID/PID·cgroup namespace 일치·기존 helper mount namespace 차이를 확인했다. host23/제품4/Secret 전후 보존·메모리 모듈2만 사용·GPU API/장치/hook/host/제품/DB35/Unknown 변경0이다. 감사106+91·다른2095 source/보호 자료/옛57 봉인 보존·전체0·image829 미반영이다.
+
+**다음 P1-O3/R2-A 개발·시험:** 완료한 major195/499 host metadata 검사를 반복하거나 보호 링크를 자동 허용하지 않는다. 원래 Root/descriptor·위임/지연 수명과 독립 end/fence의 적격 backend→공식 원래 실행의 실제 source-S1/current/Raw/archive/headACK·유실/재전송/재시작→같은 사용자 GPU/LWS 비영 정산/지원 다중노드→동일P2 사용자/복구→고정P3/RC·RPO/RTO·최종 안정 source 전수다. 완료 kernel/capture·ALL/OS/공급 반복·동일 승인 재요청·새 source/project/tenant/SQL/timeout의 Unknown 우회0·**첫 배포판 미완료**다.
+
+# v0.829 후속 이력 — 제품 FD/VMA census의 late task 경쟁 보정
 
 [제품 변경·비용·남은 범위](host-census-membership.md) · [검증](../evidence/host-census-membership-2026-10-22.json).
 

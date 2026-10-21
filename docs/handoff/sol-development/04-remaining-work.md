@@ -1,6 +1,14 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
-## v0.829 후속 현재 — 제품 host census 경쟁 보정·실제 backend/source-S1 잔여
+## v0.829 후속 현재 — host census 실제 대조 완료·독립 driver/end/fence 잔여
+
+[제품 보정·실제 한계](../../design/host-census-kernel-birth.md) · [검증](../../evidence/host-census-kernel-birth-2026-10-22.json).
+
+실제 first cut의 kernel tick0 거절/진단·2실패를 보존하고 host 전용 parser를 분리했다. generic runtime/creator 정책과 kernel/current/중앙 회계는 유지한다. 최종 관련429/신규42·1287 phase/exit0·정적4, 같은 승인 Spark metadata task2132/FD51230/VMA113338·전후 cut 일치·major195/499 링크601/399를1.121140초에 확인했다. 고유 자원/idle/반환은 아니다. 감사106+91·다른2095 source/보호 자료/옛57 봉인·host23/제품4/Secret 보존·전체0·image829/DB35/Unknown 변경0이다.
+
+**다음 개발·시험 P1-O3/R2-A:** 완료 metadata census를 반복하거나 발견한 보호 링크를 신뢰 목록에 자동 채택하지 않는다. 원래 Root/descriptor·위임/지연 수명·독립 end/fence의 적격 backend→공식 원래 Begin/Ready/Create cut/Start current/retain/relay→실제 source-S1/내구 Raw/archive/headACK·유실/재전송/재시작→같은 사용자 GPU/LWS 비영 정산·지원 실제 다중노드/진척·ETA/중지/drain→동일P2→고정P3/RC·RPO/RTO·최종 안정 source 전수다. 완료 kernel/capture·ALL/OS/공급 반복·같은 승인 재요청·Unknown의 새 source/project/tenant/SQL/timeout 우회0·**첫 배포판 미완료**다.
+
+## v0.829 후속 이력 — 제품 host census 경쟁 보정·실제 backend/source-S1 잔여
 
 [구현·한계·비용](../../design/host-census-membership.md) · [검증](../../evidence/host-census-membership-2026-10-22.json).
 

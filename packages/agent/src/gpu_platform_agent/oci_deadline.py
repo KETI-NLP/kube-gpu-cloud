@@ -123,16 +123,38 @@ def members(scope, *, read=bounded_read):
         raise OCIError() from None
 
 
-def start_ticks(raw, expected_pid):
+def _start_ticks(raw, expected_pid):
     check(type(raw) is bytes and len(raw) <= 65536)
     prefix, separator, tail = raw.rpartition(b") ")
     check(separator and prefix.startswith(str(expected_pid).encode() + b" ("))
     fields = tail.split()
     check(len(fields) >= 20 and re.fullmatch(rb"[0-9]+", fields[19]))
     value = int(fields[19])
+    check(0 <= value < 2**64)
+    return value, fields
+
+
+def start_ticks(raw, expected_pid):
+    value, _ = _start_ticks(raw, expected_pid)
     # Original host PID1 can start in clock tick zero (observed on ARM pilot).
     # Preserve that exact value, never use zero as a missing-identity sentinel.
     check(0 <= value < 2**64 and (value > 0 or expected_pid == 1))
+    return value
+
+
+def host_start_ticks(raw, expected_pid):
+    """Read-only host census, NOT a relaxation of runtime process custody.
+
+    Early boot kernel threads can also have tick zero. Preserve that exact
+    value only with the SAME kernel stat's PF_KTHREAD flag. A kernel name,
+    supplied role, parent PID or missing value is never a substitute.
+    Generic creator/runtime identity readers retain start_ticks' old policy.
+    """
+    value, fields = _start_ticks(raw, expected_pid)
+    if value == 0 and expected_pid != 1:
+        check(re.fullmatch(rb"[0-9]+", fields[6]))
+        flags = int(fields[6])
+        check(0 <= flags < 2**32 and flags & 0x00200000)  # Linux PF_KTHREAD.
     return value
 
 

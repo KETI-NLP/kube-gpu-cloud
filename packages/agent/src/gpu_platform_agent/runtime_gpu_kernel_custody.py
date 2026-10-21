@@ -17,7 +17,7 @@ from gpu_platform_agent.cgroup_device_boundary import DeviceBoundaryPolicy
 from gpu_platform_agent.cgroup_device_infrastructure import InfrastructureDeviceBoundaryPolicy
 from gpu_platform_agent.cgroup_device_link import OriginalCgroupDeviceLink
 from gpu_platform_agent.cgroup_devices import BpfDeviceKernel, DevicePolicy, ProgramPin
-from gpu_platform_agent.oci_deadline import bounded_read, start_ticks
+from gpu_platform_agent.oci_deadline import bounded_read, host_start_ticks
 from gpu_platform_agent.runtime_creator_lease import (
     OriginalGPUCreationLease,
     OriginalGPUPlanCreationLease,
@@ -201,7 +201,7 @@ class OriginalGPUKernelCustody:
                 base = f"/proc/{pid}/task/{tid}"
                 before = bounded_read(base + "/stat")
                 raw_group = bounded_read(base + "/cgroup")
-                check((start_ticks(before, tid), raw_group) == identity)
+                check((host_start_ticks(before, tid), raw_group) == identity)
                 check(
                     raw_group.startswith(b"0::/")
                     and raw_group.count(b"\n") == 1
