@@ -1,4 +1,14 @@
-# v0.829 후속 현재 — 독립 로컬 개발 재개·설치/복구 DB 역할 검사 보정
+# v0.829 후속 현재 — 전체27404 통과·실제 반입·runtime DB 자격 격리 통합
+
+[계약·실제 결과·다음 작업](pilot-runtime-database-projection.md) · [검증](../evidence/pilot-runtime-database-projection-2026-10-22.json).
+
+기준54449a3의 **901파일27404 수집·실행·통과/실패·오류·skip0·82212 phase/원래8driver·coordinator exit0**와 새 PG/보호 해시를 감사91자료로 수용했다. 같은 승인 대상의 새 checker 이미지 TLS/ACK·원래 import Pod exit0·node ref/content·CPU smoke exit0·임시 원래 UID5 정리까지 감사120자료로 완료했다. **제품 Deployment에는 아직 적용0**이다.
+
+실제 API가 migration DSN도 읽던 문제를 보정했다. 기존 renderer/runtime4는 자기 DSN만, 관리 migrate/bootstrap/check는5역할을 유지한다. 기존 공식 CAS rollout에 명시 option을 연결하고 정확한 Kubernetes 기본값3개만 비교 정규화·요청 보존한다. operator2/TEST3 통합·다른 기존2091 source/제품867/보호 자료 보존, 최종 **관련7파일419 수집·실행·통과(신규75)/1257 phase/실패·오류·skip0·exit0/정적4**다. 첫 sandbox PG setup11오류/408통과와 scratch/red/옛 전수는 합산하지 않는다. 통합 source2096의 전체 실행은0이며 기준 전수를 새 전수로 재표기하지 않는다.
+
+**다음 개발·시험:** 커밋된 통합 소스·419 결과 고정→최신 현재 대상/비-release 보존 dry-run→반입한 같은 이미지의 공식 CAS rollout→runtime UID10001 자기 DSN/다른4 부재·설치 check/관리5역할 확인이다. 이후 실제 P1-O3/R2-A의 적격 원래 복구/위험 분리·source/S1/current/Raw/archive/headACK·독립 allocation/end/fence/전체 FD-VMA·같은 사용자 GPU/LWS 비영 정산/지원 다중노드→동일P2→고정P3/RC·복구/RPO-RTO·최종 안정 source 전수를 수용한다. DB35/Unknown/Credit/slot 변경0·동일 승인 재요청/새 회계·GPU 조건 추가0. **첫 배포판 미완료**다.
+
+# v0.829 후속 이력 — 독립 로컬 개발 재개·설치/복구 DB 역할 검사 보정
 
 [재현·계약·구현·다음 작업](pilot-database-role-check.md) · [검증](../evidence/pilot-database-role-check-2026-10-21.json).
 

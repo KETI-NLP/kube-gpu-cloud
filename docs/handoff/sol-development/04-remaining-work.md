@@ -1,6 +1,14 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
-## v0.829 후속 현재 — P2-D1/V2 독립 로컬 보정·실제 P1 수용은 별도
+## v0.829 후속 현재 — runtime DB 자격 격리 통합·공식 제품 적용 잔여
+
+[계약·검증 경계](../../design/pilot-runtime-database-projection.md) · [증거](../../evidence/pilot-runtime-database-projection-2026-10-22.json).
+
+기준54449의901/27404 전수/82212 phase·원래 전부 exit0와 실제 checker 이미지 TLS/ACK/import/ref-content·CPU smoke/원래 UID5 정리는 완료했다. 다시 다음 작업으로 반복하지 않는다. API의 migration DSN 가독 문제는 runtime4 자기 DSN 투영·관리5역할 유지와 기존 official CAS option으로 통합했다. 최종 관련7파일419/신규75·1257 phase·실패/오류/skip0·정적4/exit0, 새 PG 정리·제품867/다른2091 source/보호 자료 보존이다. 통합source2096 전체 실행0이며 첫 sandbox11오류/408통과·scratch·기준 전수와 합산하지 않는다.
+
+**다음 개발·시험:** 통합 소스/419 기록 커밋→최신 대상·기존 UID/비-release 보존 dry-run→반입된 같은 이미지 official CAS rollout→실제 runtime UID10001의 자기 DSN/다른4 부재·설치 check와 관리5역할이다. 제품 적용은 현재0이다. 실제 P1-O3/R2-A의 적격 원래 복구/위험 분리·source/S1/current/Raw/archive/headACK·독립 allocation/end/fence/전체 FD-VMA·같은 사용자 GPU/LWS 비영 중앙 정산/지원 다중노드→동일P2 사용자/복구→고정P3/RC·RPO/RTO·최종 안정 source 전수는 그대로 남는다. Unknown/Credit/slot/DB35 우회·변경0·동일 범위 재승인 요구0이다. **첫 배포판 미완료**다.
+
+## v0.829 후속 이력 — P2-D1/V2 독립 로컬 보정·실제 P1 수용은 별도
 
 [계약·실패 재현·결과](../../design/pilot-database-role-check.md) · [증거](../../evidence/pilot-database-role-check-2026-10-21.json).
 

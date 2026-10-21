@@ -233,6 +233,7 @@ def prepare_deployment(
     release: str,
     manifest_sha256: str,
     resume_paused_deployment: bool = False,
+    isolate_runtime_database_role: bool = False,
 ) -> tuple[dict, dict]:
     metadata = current.get("metadata", {})
     spec = current.get("spec")
@@ -257,6 +258,13 @@ def prepare_deployment(
         and template_metadata.get("annotations", {}).get("gpu-platform.dev/release-manifest-sha256")
         == manifest_sha256
     )
+    projection = None
+    if isolate_runtime_database_role:
+        projection = _database_role_projection(spec, name)
+        check(
+            not (images == {desired_image} and desired_marker) or projection["already_isolated"],
+            "PilotDeploymentProjectionDrift",
+        )
     check(
         spec.get("replicas") == 1
         or (
@@ -276,6 +284,8 @@ def prepare_deployment(
     desired_spec["replicas"] = 1
     for field, index, _image in rows:
         desired_spec["template"]["spec"][field][index]["image"] = desired_image
+    if projection is not None:
+        desired_spec["template"]["spec"]["initContainers"][0]["command"] = projection["command"]
     desired_spec["template"].setdefault("metadata", {}).setdefault("labels", {})[
         "gpu-platform.example/release"
     ] = release
@@ -303,7 +313,7 @@ def prepare_deployment(
         "spec": desired_spec,
     }
     request["metadata"]["labels"] = labels
-    return request, {
+    summary = {
         "name": name,
         "uid": deployment_uid,
         "resource_version": metadata["resourceVersion"],
@@ -313,6 +323,68 @@ def prepare_deployment(
         "desired_image": desired_image,
         "desired_image_id": desired_image_id,
     }
+    if projection is not None:
+        summary["runtime_database_role_isolated"] = True
+    return request, summary
+
+
+def _database_role_projection(spec: dict, name: str) -> dict:
+    """Upgrade only the known materializer, preserving all other pod fields."""
+    from scripts.release_pilot_kubernetes_bundle import _volume_materializer
+
+    check(name in DEPLOYMENTS, "PilotDeploymentProjectionDrift")
+    role = DEPLOYMENTS[name]
+    pod = spec.get("template", {}).get("spec", {})
+    containers = pod.get("containers", [])
+    initializers = pod.get("initContainers", [])
+    volumes = pod.get("volumes", [])
+    check(
+        isinstance(containers, list)
+        and bool(containers)
+        and isinstance(containers[0], dict)
+        and containers[0].get("name") == "product"
+        and containers[0].get("command")
+        == ["gpu-platform-server", role, "--config", "/runtime/config.json"]
+        and isinstance(initializers, list)
+        and bool(initializers)
+        and isinstance(initializers[0], dict),
+        "PilotDeploymentProjectionDrift",
+    )
+    check(isinstance(volumes, list), "PilotDeploymentProjectionDrift")
+    check(
+        [v for v in volumes if isinstance(v, dict) and v.get("name") == "private-inputs"]
+        == [{"name": "private-inputs", "secret": {"secretName": SECRET, "defaultMode": 0o440}}]
+        and [v for v in volumes if isinstance(v, dict) and v.get("name") == "runtime"]
+        == [{"name": "runtime", "emptyDir": {"medium": "Memory", "sizeLimit": "16Mi"}}],
+        "PilotDeploymentProjectionDrift",
+    )
+    for container in containers:
+        check(isinstance(container, dict), "PilotDeploymentProjectionDrift")
+        mounts = container.get("volumeMounts", [])
+        check(
+            isinstance(mounts, list)
+            and all(isinstance(m, dict) and m.get("name") != "private-inputs" for m in mounts),
+            "PilotDeploymentProjectionDrift",
+        )
+    current = initializers[0]
+    check(isinstance(current.get("image"), str), "PilotDeploymentProjectionDrift")
+    desired = _volume_materializer(current["image"], SECRET, database_role=role)
+    previous = _volume_materializer(current["image"], SECRET)
+    legacy = copy.deepcopy(previous)
+    legacy["command"][2] = previous["command"][2].replace(
+        "cp --no-preserve=mode /input/* /runtime/;", "cp /input/* /runtime/;", 1
+    )
+    normalized = copy.deepcopy(current)
+    for field, value in (
+        ("resources", {}),
+        ("terminationMessagePath", "/dev/termination-log"),
+        ("terminationMessagePolicy", "File"),
+    ):
+        if field in normalized:
+            check(normalized[field] == value, "PilotDeploymentProjectionDrift")
+            del normalized[field]
+    check(normalized in (legacy, previous, desired), "PilotDeploymentProjectionDrift")
+    return {"command": desired["command"], "already_isolated": normalized == desired}
 
 
 def _whoami(base: list[str], expected: str, *, runner) -> None:
@@ -539,6 +611,8 @@ def _current_target(base, args, *, runner):
 
 
 def run(args, *, runner=subprocess.run, sleeper=time.sleep) -> dict:
+    isolate = getattr(args, "isolate_runtime_database_role", False)
+    check(type(isolate) is bool, "PilotRolloutInputInvalid")
     kubeconfig = Path(args.kubeconfig)
     info = kubeconfig.lstat()
     check(
@@ -643,6 +717,7 @@ def run(args, *, runner=subprocess.run, sleeper=time.sleep) -> dict:
             release=args.release,
             manifest_sha256=manifest_sha256,
             resume_paused_deployment=name in resume,
+            isolate_runtime_database_role=isolate,
         )
         summaries.append(summary)
         requests.append((name, request, summary))
@@ -761,6 +836,7 @@ def main():
     parser.add_argument("--secret-uid", required=True)
     parser.add_argument("--deployment", action="append", required=True)
     parser.add_argument("--resume-deployment", action="append", default=[])
+    parser.add_argument("--isolate-runtime-database-role", action="store_true")
     parser.add_argument("--release-manifest", required=True)
     parser.add_argument("--expected-current-release-sha256", required=True)
     parser.add_argument("--expected-current-image", required=True)

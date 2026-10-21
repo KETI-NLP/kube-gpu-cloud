@@ -1,0 +1,72 @@
+{
+  "version": "0.829-followup",
+  "date": "2026-10-22",
+  "base_commit": "54449a36be7029b5e5c4f75e073c9b88a01c952a",
+  "schema": 62,
+  "ticket": "P2-D1 / P3-V2 independent runtime credential isolation and reviewed supply",
+  "baseline_full": {
+    "files": 901, "collected": 27404, "executed": 27404, "passed": 27404,
+    "failed": 0, "errors": 0, "skipped": 0, "phases": 82212,
+    "original_eight_drivers_and_coordinator_exit0": true,
+    "fresh_PG_pidfiles_remaining": 0,
+    "audit": "/tmp/gp829-rf.kLasmRMN/whole-audit-result.json",
+    "sha256": "3e0daa0e28e7dc64f0d2d4b85edacf449af1fb16a25d79115ed43bcebdf44fc9",
+    "references": 91
+  },
+  "actual_import": {
+    "image": "gpu-platform-pilot-runtime:local-v0829-dbrole-54449a3",
+    "image_id": "sha256:ed3789a67406495c6400f6a1fa50069110df2488e86e41ee52356b3923d02e9a",
+    "TLS_ACK_original_Pod_exit0_ref_content_CPU_smoke_verified": true,
+    "temporary_original_UIDs_absent": 5,
+    "node_image_preserved": true,
+    "product_CAS_replaces": 0,
+    "physical_or_accounting_authority": false,
+    "audit": "/tmp/gp829-db-import.qaUO06jz/import-audit-result.json",
+    "sha256": "4f9f230aabe90e46a7acce2e48344a7048b0870227455427328d5c205b9775cf",
+    "references": 120
+  },
+  "integrated_related": {
+    "files": 7, "source_files": 2096,
+    "collected": 419, "executed": 419, "passed": 419,
+    "failed": 0, "errors": 0, "skipped": 0, "phases": 1257,
+    "new_cases": 75, "existing_cases": 344, "exit": 0,
+    "not_overlay": true, "static_four_exit0": true,
+    "fresh_PG_pidfiles_remaining": 0,
+    "audit": "/tmp/gp829-main-related.ypX2KdSw/audit-result.json",
+    "sha256": "98aa7eb635aaf233b3aa42b571a1e32ad41a2bd10f5fe2ab31b58c3f1ece9e0f",
+    "references": 21
+  },
+  "initial_environment_failure_preserved": {
+    "root": "/tmp/gp829-integrated.KHASCeev",
+    "collected": 419, "passed": 408, "setup_errors": 11, "exit": 1,
+    "sandbox_Unix_socket_bind_errno": 1,
+    "same_code_fresh_tmp_root_permitted_socket_rerun": true,
+    "added_to_final_pass_count": false
+  },
+  "implementation": {
+    "existing_operator_files_changed": 2, "new_test_files": 3,
+    "other_existing_source_files_unchanged": 2091,
+    "product_payload867_unchanged": true,
+    "runtime_roles_own_DSN_only_administration_five_roles": true,
+    "interrupted_copy_mode0600_foreign_DSN_or_symlink_refused": true,
+    "existing_UID_CAS_current_checks_response_loss_reused": true,
+    "only_exact_Kubernetes_three_defaults_normalized_request_values_preserved": true,
+    "all_four_targets_validated_before_first_write": true,
+    "new_accounting_or_GPU_guard_or_journal": false
+  },
+  "preservation": {
+    "SQL001_062_lock_original11_frozen45_prior_seals": true,
+    "DB35_actions": 0,
+    "Unknown_Credit_slot_mutations": 0,
+    "credentials_or_DSN_committed": false
+  },
+  "current_integrated_full_regression_executed": 0,
+  "baseline_full_not_relabelled_for_new_source": true,
+  "next": [
+    "Commit reviewed integrated operator/tests/docs, fresh current-target dry-run and official CAS rollout of imported same867 build",
+    "Actual runtime UID10001 own DSN readability and other four DSNs absent, installed check and administrative five-role acceptance",
+    "P1-O3/R2-A qualified original recovery or concrete risk-separated actual source/S1 and independent physical proof",
+    "Same-user nonzero central GPU/LWS settlement and supported actual multinode, same-install P2 and fixed P3/RC recovery/RPO-RTO/final stable-source full"
+  ],
+  "first_release_complete": false
+}

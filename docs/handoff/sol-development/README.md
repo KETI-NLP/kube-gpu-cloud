@@ -1,6 +1,14 @@
 # GPT-5.6-Sol High 개발 인계서
 
-## v0.829 후속 현재 — 설치·복구 DB 역할 검사·관련143 통과
+## v0.829 후속 현재 — 기준 전수27404·실제 반입·runtime 자격 격리 통합
+
+[최신 계약·다음 작업](../../design/pilot-runtime-database-projection.md) · [검증](../../evidence/pilot-runtime-database-projection-2026-10-22.json).
+
+54449의901/27404 수집·실행·통과/82212 phase/원래8driver·coordinator exit0·새 PG/보호 자료를 감사91로 확인했다. 같은 승인 새 checker 이미지의 실제 TLS/import/ref-content·CPU smoke/exit0·원래 임시 UID5 정리도 감사120으로 완료했다. 기존 renderer/operator2와 TEST3의 runtime 자기 DSN 투영·관리5역할·공식 CAS 보정을 통합해 관련7파일419/신규75·1257 phase·실패/오류/skip0·정적4/exit0이다. 첫 sandbox PG setup11오류/408통과와 scratch 결과는 별도 보존한다. 다른 기존2091 source/제품867/보호 자료는 같다.
+
+다음은 커밋된 통합 소스에서 최신 현재 대상/비-release 보존 dry-run→기존 공식 CAS rollout→실제 UID10001 자기 DSN/다른4 부재·설치 check/관리5역할이다. 현재 제품 적용0·새source2096 전체 실행0이며 기준 전체를 새 전수로 재표기하지 않는다. 실제 P1 원래 source/S1/독립 물리 증거·같은 사용자 비영 정산/다중노드→동일P2→고정P3/RC·최종 안정 전수는 남는다. **첫 배포판 미완료**다.
+
+## v0.829 후속 이력 — 설치·복구 DB 역할 검사·관련143 통과
 
 [계약·재현·다음 작업](../../design/pilot-database-role-check.md) · [검증](../../evidence/pilot-database-role-check-2026-10-21.json).
 

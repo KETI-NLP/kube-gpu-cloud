@@ -1,6 +1,14 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
-## v0.829 후속 현재 — 외부 수용과 독립 개발의 중단 범위 분리
+## v0.829 후속 현재 — 같은 승인으로 실제 반입·독립 자격 격리 통합
+
+[계약·결과](pilot-runtime-database-projection.md) · [증거](../evidence/pilot-runtime-database-projection-2026-10-22.json).
+
+기준901/27404 전수와 같은 승인 actual TLS/import/ref-content·CPU/원래 UID5 정리를 끝냈다. API의 관리 DSN 노출을 기존 renderer·official CAS로 최소 보정해 본 저장소 관련419/신규75·실패/오류/skip0·1257 phase·정적4/exit0를 수용했다. Kubernetes 정확한 기본값3개만 비교 정규화·요청 보존하고 새 journal/회계/GPU 조건은 만들지 않는다. 첫 sandbox PG11오류는 제품/클러스터 권한 실패와 구분하며 소켓 허용 환경의 새 /tmp 시험을 사용했다. 같은 승인 범위는 반복 질문하지 않는다.
+
+제품867이 같으므로 native/capsule/image를 재빌드하거나 끝난 기준 전수를 반복하지 않는다. 통합 source2096의419를 기준27404와 합산/새 전수로 부르지 않는다. 다음 커밋→현재 대상 dry-run/official CAS rollout→실제 자격 격리/설치 check·관리5역할이며 최종 안정 RC 전수는 유지한다. 실제 P1 원래 source/S1/독립 물리/같은 사용자 비영 정산·다중노드→동일P2→고정P3/RC는 남고 Unknown/DB35 우회0·첫 배포판 미완료다.
+
+## v0.829 후속 이력 — 외부 수용과 독립 개발의 중단 범위 분리
 
 [구현과 검증](pilot-database-role-check.md) · [증거](../evidence/pilot-database-role-check-2026-10-21.json).
 

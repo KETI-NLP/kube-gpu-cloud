@@ -1,6 +1,16 @@
 # 05 — 개발·시험·빌드·증거 기록 실행 안내
 
-## v0.829 후속 현재 — DB 역할 보정의 실제 로컬 회귀와 전체 수집 분리
+## v0.829 후속 현재 — 기준 전수 종료·반입/CPU/UID 정리·통합419
+
+[절차·현재 경계](../../design/pilot-runtime-database-projection.md) · [종료 감사](../../evidence/pilot-runtime-database-projection-2026-10-22.json).
+
+기준54449a3의901/27404는 실제 전부 통과/82212 phase/원래8driver·coordinator exit0·새 PG0이며 감사91자료를 대조했다. 같은 HEAD로 실제 TLS 서버 원래 PID/birth/소유 LISTEN 확인→import 원래 Pod exit0→수신 ACK/ref-content→nonroot/no-hostPath CPU smoke exit0→원래 journal UID5 정리/receipt를 감사120에서 확인했다. 공급 pytest0·제품 적용0이다.
+
+이후 operator2/TEST3을 통합한 source2096의 관련7파일419 수집·실행·통과/신규75·1257 phase·실패/오류/skip0·exit0·정적4·새 PG pidfile0이다. 첫 sandbox 실행419수집/408통과/11setup오류와 Unix socket bind errno1, 허용 환경 bind 성공을 보존했다. 제품 변경 없이 새 /tmp root에서 같은419를 수행했으며 첫408·scratch419·기준27404를 합산하지 않는다. 전체source2096 실행0·최종 안정 RC 전수는 남는다.
+
+다음은 커밋된 통합 소스/419·기준 전수·반입/정리 봉인을 고정하고 최신 현재 대상·UID/비-release 보존 dry-run→공식 CAS rollout→실제 자기 DSN/다른4 부재·설치 check/관리5역할 확인이다. 실제 P1/GPU/LWS/P2/P3 수용과 구분하며 DB35는 시작/접속/migrate/신호하지 않는다.
+
+## v0.829 후속 이력 — DB 역할 보정의 실제 로컬 회귀와 전체 수집 분리
 
 [계약·재현·실행 범위](../../design/pilot-database-role-check.md) · [감사 증거](../../evidence/pilot-database-role-check-2026-10-21.json).
 

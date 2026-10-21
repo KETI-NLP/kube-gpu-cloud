@@ -217,7 +217,23 @@ def _list(items: list[dict]):
     return {"apiVersion": "v1", "kind": "List", "items": items}
 
 
-def _volume_materializer(image: str, input_secret: str):
+def _volume_materializer(image: str, input_secret: str, *, database_role: str | None = None):
+    _check(
+        database_role is None or database_role in PROCESS_ROLES[1:],
+        "runtime database role required",
+    )
+    copy_inputs = (
+        "cp --no-preserve=mode /input/* /runtime/; "
+        if database_role is None
+        else (
+            "for pilot_existing in /runtime/*.dsn; do "
+            '[ -e "$pilot_existing" ] || [ -L "$pilot_existing" ] || continue; '
+            f'[ ! -L "$pilot_existing" ] && [ "$pilot_existing" = "/runtime/{database_role}.dsn" ] || exit 1; '
+            'done; for pilot_input in /input/*; do case "$pilot_input" in '
+            f'/input/{database_role}.dsn) cp --no-preserve=mode "$pilot_input" /runtime/ ;; '
+            '/input/*.dsn) ;; *) cp --no-preserve=mode "$pilot_input" /runtime/ ;; esac; done; '
+        )
+    )
     return {
         "name": "materialize-private-inputs",
         "image": image,
@@ -233,7 +249,7 @@ def _volume_materializer(image: str, input_secret: str):
         "command": [
             "/bin/sh",
             "-ec",
-            "umask 077; cp /input/* /runtime/; : > /runtime/route.token; "
+            "umask 077; " + copy_inputs + ": > /runtime/route.token; "
             "chmod 0600 /runtime/*; "
             "chmod 0644 /runtime/release.json "
             "/runtime/db-ca.pem /runtime/cluster-ca.pem /runtime/oidc-ca.pem /runtime/api.crt",
@@ -296,7 +312,12 @@ def _product_pod_spec(
     restart="Never",
     route_identity: str | None = None,
     observation_archive: bool = False,
+    database_role: str | None = None,
 ):
+    _check(
+        database_role is None or command[:2] == ["gpu-platform-server", database_role],
+        "runtime database role does not match process",
+    )
     value = {
         "automountServiceAccountToken": False,
         "nodeName": "workstation1",
@@ -309,7 +330,7 @@ def _product_pod_spec(
             "fsGroupChangePolicy": "OnRootMismatch",
             "seccompProfile": {"type": "RuntimeDefault"},
         },
-        "initContainers": [_volume_materializer(image, input_secret)],
+        "initContainers": [_volume_materializer(image, input_secret, database_role=database_role)],
         "containers": [
             {
                 "name": "product",
@@ -1198,6 +1219,7 @@ EOSQL
             runtime_secret["metadata"]["name"],
             ["gpu-platform-server", process, "--config", "/runtime/config.json"],
             restart="Always",
+            database_role=process,
             route_identity=(
                 "gpu-platform-scope-provisioner"
                 if process == "serving-scope-worker"
