@@ -1,6 +1,14 @@
 # 03 — 코드·시험 수정 위치 지도
 
-## v0.829 후속 현재 — 같은 Raw의 Root별 관측 요약
+## v0.829 후속 현재 — 고정 finite queued kernel과 종료 실패 사례
+
+[계약·실제 범위](../../design/queued-kernel-exit-qualification.md) · [증거](../../evidence/queued-kernel-exit-qualification-2026-10-22.json).
+
+- `scripts/cuda_stream_completion_fixture.py`: 명시 `kernel=True, queued=True`의 고정4M LCG·CPU callback0·4096값 전체 대조. 기본19/kernel23 ABI와 기본 형식은 유지하고 queued만 attribute 포함24 ABI다. attribute17은 알려진0/1 정보이며 unknown은 context 전에 거절한다. ACK 중 완료를 허용하고 원래 PID/thread 정리·모든 false 권위를 유지한다. 장치 시작/exit 때 계속 실행을 event600에서 추정하지 않는다.
+- `tests/test_cuda_queued_kernel_fixture.py`: 신규24개. 독립 예상값·watchdog0/1·unknown/잘못된 선택·누락 symbol·native 실패/단회 cleanup·현재 철회·ACK 완료 경쟁·원래 자식 exit86/부모 EOF다. 기존72와 최종96/288 phase·정적4/exit0이며 수정 전94/실제 GPU와 합산하지 않는다.
+- 실제 정상/실패는 기존48hook/80map/227FD/동일16KiB·자기 cgroup의 단일 Raw31씩이다. 생산 package867·기존 decoder·회계·driver/backend·wire 변경0이며 source-S1/physical/LWS 정산 수용이 아니다.
+
+## v0.829 후속 이력 — 같은 Raw의 Root별 관측 요약
 
 [계약·실제 경계](../../design/kernel-root-free-capture.md) · [증거](../../evidence/kernel-root-free-capture-2026-10-22.json).
 

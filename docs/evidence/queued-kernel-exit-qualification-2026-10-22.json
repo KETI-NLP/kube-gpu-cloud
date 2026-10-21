@@ -1,0 +1,105 @@
+{
+  "version": "0.829-followup",
+  "date": "2026-10-22",
+  "base_commit": "7038474ff5b2d042c72948235365627c097d6a1e",
+  "schema": 62,
+  "ticket": "P1-O3/R2-A finite queued kernel normal and original exit86 qualification components",
+  "evidence_level": "LOCAL synthetic CUDA and original process protocol; actual approved Spark normal/exit86 captures. NOT actual product source-S1, independent full physical/end/fence, LWS settlement or release acceptance",
+  "source": {
+    "files": 2098,
+    "manifest_sha256": "421568a923205a9f6a8ef77da30a14b3baf9c8b790a01a5fcd4b19770d651e14",
+    "tool_files_changed": 1, "new_TEST_files": 1,
+    "other_existing_source_files_unchanged": 2096,
+    "product_payload867_SQL001_062_lock_original11_frozen45_and_old26_seal_preserved": true,
+    "deployed_image829_changed": false
+  },
+  "final_related": {
+    "files": 3, "collected": 96, "executed": 96, "passed": 96,
+    "new_cases": 24, "existing_cases": 72,
+    "failed": 0, "errors": 0, "skipped": 0, "warnings": 2,
+    "phase_reports": 288, "pytest_exit": 0, "driver_exit": 0,
+    "literal_ID_phase_JUnit_and_stable_source_matched": true,
+    "static_four_exit0": true,
+    "actual_GPU_cluster_or_DB35_access": 0
+  },
+  "preparatory_history": {
+    "old_94_not_added": true,
+    "failed_actual_attempts": 2,
+    "controller_exit_codes": [1, 1],
+    "original_first_child_failure_detail_not_retained_and_not_reconstructed": true,
+    "diagnostic_second_calls": 5,
+    "diagnostic_second_calls_all_status0": true,
+    "diagnostic_second_nonzero_attribute_rejected_before_context_or_kernel": true,
+    "private_harness_missing_child_failure_result_recording_corrected": true,
+    "no_Raw_or_physical_or_source_authority_from_these_failures": true,
+    "own_cgroups_FDs_host_and_product_preserved": true,
+    "failed_history_references": 201
+  },
+  "actual_common": {
+    "node": "spark-6bd6", "GPU": "NVIDIA GB10",
+    "driver": "580.178.04", "kernel": "7.0.0-1019-nvidia",
+    "same_current_UID_boot_helper_and_approval_verified": true,
+    "existing_hooks": 48, "maps": 80, "observer_FDs": 227,
+    "own_cgroup_memory_max": 2147483648, "own_cgroup_pids_max": 64,
+    "child_uid_gid": 65532, "capabilities_all_zero": true, "NoNewPrivs": 1,
+    "original_arm_pidfd_and_native0_user_cut_before_GPU": true,
+    "CUDA_symbols_verified": 24, "CUDA_calls_in_inputs_preflight": 0,
+    "queued_kernel_has_CPU_host_gate": false,
+    "fixed_requested_output_bytes": 16384, "output_elements": 4096,
+    "fixed_LCG_steps_per_element": 4194304,
+    "no_caller_shader_work_count_grid_or_time": true,
+    "no_runtime_fallback_or_watchdog_configuration_change": true,
+    "context_module_JIT_total_effect_NOT_bounded_by16384": true,
+    "fixed_PTX_sha256": "10f86bd9bb4de5a66d600941e8190194e1db75aebcd90afae4566b0454b5e9d9",
+    "private_file_directory_fsync_ACK_before_decode": true,
+    "live_original_current_checks_per_case": 28,
+    "probe_misses_decode_and_observer_cleanup_errors": 0,
+    "parent_FDs_group_controls_siblings_restored_own_cgroup_removed": true,
+    "host23_product4_UID_Secret_full_and_nonrelease_hashes_before_after_equal": true,
+    "native_references_per_case": 4, "native_retired_references_per_case": 0,
+    "Root4_private2_unique_RX_expected_consumer_RPC_and_parameter_status0": true,
+    "outer_close_spans_per_case": 34, "inner_close_spans_per_case": 12,
+    "SM_start_at_pending_or_continued_execution_at_exit_verified": false,
+    "unqualified_labels_and_private_ACK_are_NOT_product_source_S1": true,
+    "source_firmware_physical_and_accounting_authority": false
+  },
+  "actual_cases": {
+    "normal": {
+      "original_child_exit": 0, "controller_exit": 0,
+      "SDK_cleanup_and_all4096_outputs_verified": true,
+      "CUDA_calls": 27, "status0": 25, "expected600": 2,
+      "kernel_exec_timeout_attribute": 1,
+      "output_sha256": "7bd060ae7942b95d774f510d9c13cdca121f3318b72e6f34dbe37e91cb64edb1",
+      "native_calls": 405, "tasks": 3,
+      "Raw_frames": 31, "Raw_bytes": 347408,
+      "private_Raw_file_sha256": "9181b39f5392593deda21bfa07935660030d23d29916ce25781ca1f3d8cdc760",
+      "Free_copies": 12, "receipts": 6, "unresolved_preserved": 94
+    },
+    "exit86_after_pending_observation": {
+      "original_child_exit": 86, "controller_exit": 0,
+      "checkpoint_phases": ["allocated", "pending"],
+      "SDK_normal_cleanup_or_output_completion_claimed": false,
+      "CUDA_completion_result": null,
+      "native_calls": 284, "tasks": 3,
+      "Raw_frames": 31, "Raw_bytes": 347408,
+      "private_Raw_file_sha256": "679b327a0a64d73953543438fdc80b28f5e6150bf662f8b93c88ab5e66641886",
+      "Free_copies": 94, "receipts": 47, "unresolved_preserved": 299
+    }
+  },
+  "audit": {
+    "file": "/tmp/gp832-final.6WJWEETp/audit-result.json",
+    "sha256": "a3358daa0c0a14f3aa163eb3f6ae0c30e50ade952672a19351ebe6b5319ec750",
+    "references": 211, "failed_history_references": 201, "exit": 0
+  },
+  "actual_product_DB35_Unknown_Credit_slot_or_business_writes": 0,
+  "new_hook_types_privileges_node_configuration_or_product_rollout": 0,
+  "whole_collection_and_execution_this_increment": 0,
+  "actual_first_factory_product_source_S1_started": false,
+  "remaining": [
+    "Qualify original Root/descriptor/delegated/deferred lifetime with independent end/fence/full FD-VMA; do not relabel observed Free or RM USER census as quiescence",
+    "Use existing official original Begin/Ready/Create cut/Start current/retain/relay with actual product source-S1 and durable Raw/archive/headACK/loss/replay/restart",
+    "Same-user nonzero central GPU/LWS settlement and supported real multinode training/inference/progress/ETA/stop/drain",
+    "Same-install full P2 official user/recovery and fixed P3/RC/RPO-RTO/final stable-source full regression"
+  ],
+  "first_release_complete": false
+}

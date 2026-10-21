@@ -1,6 +1,14 @@
 # GPT-5.6-Sol High 개발 인계서
 
-## v0.829 후속 현재 — kernel의 original capture 결속·Root별 관측 요약
+## v0.829 후속 현재 — CPU gate 없는 제출/exit86·시험의 불필요한 가정 제거
+
+[최신 계약·다음 작업](../../design/queued-kernel-exit-qualification.md) · [검증](../../evidence/queued-kernel-exit-qualification-2026-10-22.json).
+
+같은 도구의 명시 queued 모드·고정4M LCG/16KiB/4096값·CPU gate0만 추가했다. watchdog0 강제는 새 시험의 가정이었으며 실제 metadata5/status0 뒤 거절을 확인했다. 설정을 끄지 않고 알려진0/1을 기록·unknown은 context 전 거절한다. 실패2/수정 전94는 별도 보존한다. **관련3파일96 수집·실행·통과/신규24·288 phase·실패·오류·skip0·exit0·정적4**다. 실제 정상 native405·값/SDK 정리·자식0과 pending 뒤 자식86/native284·SDK 완료 없음의 두 Raw31을 각각 fsync/current28로 검증했다. Root4 응답0·host23/제품4·자기 정리는 확인했지만 source/physical/정산 권위는 false다. 감사211/실패201·다른2096 source/제품867/보호 자료·옛26 봉인 보존·전체0·image829 변경0이다.
+
+다음은 원래 Root/descriptor·위임/지연 수명·독립 end/fence/전체 FD-VMA를 대조한 backend 적격화→기존 공식 실제 source-S1/current/Raw/archive/headACK·유실/재전송/재시작→같은 사용자 GPU/LWS 비영 정산/지원 다중노드→동일P2/P3/RC·최종 안정 source 전수다. 이벤트600·Root Free/SDK cleanup만으로 반환을 추정하거나 과거 Unknown을 우회하지 않는다. 완료 사례/OS/ALL/공급/같은 승인 재요청0·**첫 배포판 미완료**다.
+
+## v0.829 후속 이력 — kernel의 original capture 결속·Root별 관측 요약
 
 [최신 계약·다음 작업](../../design/kernel-root-free-capture.md) · [검증](../../evidence/kernel-root-free-capture-2026-10-22.json).
 

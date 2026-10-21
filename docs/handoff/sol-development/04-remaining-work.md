@@ -1,6 +1,14 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
-## v0.829 후속 현재 — original kernel/capture 구성요소 완료·실제 제품 source-S1 잔여
+## v0.829 후속 현재 — 제출 작업/exit86 실제 검증·적격 backend/원래 source-S1 잔여
+
+[구현·실패·경계](../../design/queued-kernel-exit-qualification.md) · [검증](../../evidence/queued-kernel-exit-qualification-2026-10-22.json).
+
+기존 CPU gate pending과 구분되는 명시 queued kernel을 구현했다. 고정4M LCG·4096값/16KiB·CPU gate0이며 watchdog0 강제라는 시험의 불필요한 가정은 제거했다. 실제1 readback을 정보로 기록하고 노드 watchdog/driver/권한은 바꾸지 않았다. 최종96/신규24·288 phase/exit0·정적4, 실제 정상 native405/값/SDK 정리/자식0과 pending 뒤 native284/자식86/SDK 완료 없음의 독립 Raw31·fsync/current28·Root4 응답/consumer0를 확인했다. 정상 unresolved94/실패299·native ref4/retired0와 모든 false 권위를 유지한다. 실패2/수정 전94·실제211/실패201 감사와 보호 자료를 보존하며 전체0·제품/DB35/Unknown 변경0이다.
+
+**다음 개발·시험 P1-O3/R2-A:** 원래 Root/descriptor·위임/지연 수명을 독립 end/fence/전체 FD-VMA와 대조하고 적격 backend를 연결한다. 선택된 first 준비 ALL 검사나 original Open/capture·current를 label/서명/Root 응답으로 우회하지 않는다. 적격해진 원래 실행의 공식 Begin/Ready/Create cut/Start current/retain/relay→실제 source-S1/Raw/archive/headACK·유실/재전송/재시작→같은 사용자 GPU/LWS 비영 정산·지원 실제 다중노드/진척·ETA/중지/drain→동일P2 사용자/복구→고정P3/RC·RPO/RTO·최종 안정 source 전수다. 이번 두 사례/OS/ALL/DB 공급 반복·새 회계기·Unknown 우회0·**첫 배포판 미완료**다.
+
+## v0.829 후속 이력 — original kernel/capture 구성요소 완료·실제 제품 source-S1 잔여
 
 [구현·실제 경계](../../design/kernel-root-free-capture.md) · [검증](../../evidence/kernel-root-free-capture-2026-10-22.json).
 

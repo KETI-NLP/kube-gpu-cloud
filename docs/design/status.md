@@ -1,4 +1,14 @@
-# v0.829 후속 현재 — 실제 kernel→original capture 결속·Root 관측 요약
+# v0.829 후속 현재 — 불필요한 시험 조건 제거·CPU gate 없는 제출/exit86 실제 검증
+
+[구현·실패 보존·다음 작업](queued-kernel-exit-qualification.md) · [검증](../evidence/queued-kernel-exit-qualification-2026-10-22.json).
+
+기존 pending의 CPU callback gate와 GPU 제출 작업을 구분했다. 도구의 명시 queued kernel만 추가해 같은16KiB/4096값·고정4194304회 LCG·CPU gate0로 정상/exit86을 검증했다. 새 시험의 watchdog0 강제 가정은 실제 metadata5호출/status0 뒤 거절된 원인으로 확인했고, 노드 설정을 끄지 않고 알려진0/1을 정보로 기록한다. unknown은 context 전 거절하며 자동 workload fallback·driver/물리 gate 완화는 없다. 수정 전94·실패2(첫 자식 상세 미보존/두 번째 context 전 거절)를 별도201자료로 보존한다.
+
+**최종 관련3파일96 수집·실행·통과(신규24/기존72)/288 phase·실패·오류·skip0·exit0·정적4**다. 같은 승인 Spark의 실제 정상은 native405/task3·CUDA27(0:25/600:2)·4096값/명시 정리·자식0, 실패는 native284/task3·pending 뒤 자식86·SDK 정상 cleanup/완료 결과 없음이다. 각각 Raw31/347408bytes·fsync ACK/current28·Root4 RX/consumer/status0·observer 정리/부모FD/cgroup 원복·host23/제품4/Secret 전후 보존이다. 정상 Free12/receipt6/unresolved94와 실패94/47/299·native ref4/retired0를 합치거나 권위로 승격하지 않는다. 감사211/실패201·다른2096 source/제품867·SQL62/lock/원본11/동결45/옛26 봉인 보존·전체0·image829 변경0이다.
+
+**다음 P1-O3/R2-A 개발·시험:** 선택된 first 준비의 ALL 검사와 원래 Open/capture 의존을 우회하지 않는다. 원래 Root/descriptor·위임/지연 수명을 독립 end/fence/전체 FD-VMA와 대조해 적격 backend를 연결하고, 적격한 원래 실행의 공식 Begin/Ready/Create cut/Start current/retain/relay→실제 source-S1/Raw/archive/headACK·유실/재전송/재시작→같은 사용자 GPU/LWS 비영 정산/지원 다중노드→동일P2→고정P3/RC·RPO/RTO·최종 안정 source 전수다. 이번 component·event600/Root Free/SDK 정리를 full 물리 반환이나 signed source로 바꾸지 않는다. 완료 사례/OS/ALL/공급 반복·같은 승인 재요청·새 source/project/tenant/SQL/timeout의 Unknown 우회0·**첫 배포판 미완료**다.
+
+# v0.829 후속 이력 — 실제 kernel→original capture 결속·Root 관측 요약
 
 [구현·실제 범위·다음 작업](kernel-root-free-capture.md) · [검증](../evidence/kernel-root-free-capture-2026-10-22.json).
 

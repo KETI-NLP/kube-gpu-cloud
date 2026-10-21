@@ -1,6 +1,18 @@
 # 05 — 개발·시험·빌드·증거 기록 실행 안내
 
-## v0.829 후속 현재 — 실제 kernel/capture와 LOCAL S1/Root 요약 분리 검증
+## v0.829 후속 현재 — LOCAL96·실제 queued 정상/exit86·실패 기록 분리
+
+[절차·영향·다음 시험](../../design/queued-kernel-exit-qualification.md) · [감사](../../evidence/queued-kernel-exit-qualification-2026-10-22.json).
+
+고정source2098에서 stream/kernel/queued3파일96 수집·실행·통과(신규24/기존72)·288 phase/원래 ID/JUnit·pytest/driver exit0·실패/오류/skip0·경고2·정적4/exit0다. 실제 GPU/cluster·DB35 접근0인 합성 CUDA/원래 자식-pidfd 시험이며 새 PG 실행도0이다. 수정 전94와 실패2·옛127/전수를 합산하지 않고 이번 전체 수집/실행0이다.
+
+실제 current 대상/승인/helper UID·boot·host23/제품4/Secret·libcuda24 symbol(CUDA0)→기존48hook/80map/227FD·자기2GiB/pids64·GPU 전 arm/원래 pidfd/user cut→UID65532/cap5종0/NNP1·고정4M LCG/16KiB·CPU gate0→정상27CUDA/4096값/명시 정리/자식0 또는 pending 두 event600·첫 destroy0 뒤 원래 자식86→각 단일 Raw31/347408bytes fsync/current28→자기 observer 정리·FD/cgroup/기존 controls/siblings와 host/제품 전후 일치를 대조했다. 정상405/task3/Free12·receipt6/미해결94와 실패284/3/94·47/299를 각각 기록한다. 실패에 SDK 정상 cleanup/출력 대조를 만들지 않는다.
+
+첫 후보의 watchdog0 강제는 metadata 호출 성공 뒤 막던 시험 가정이었다. 첫 자식 상세는 소급하지 않고, 기록을 보정한 별도 시도의 CUDA5/status0·context 전 거절과 Raw 없음·자식1/자기 자원 보존을 남겼다. 최종은 고정 workload를 줄인 별도 source이며 장치별 runtime fallback이 아니다. actual readback1을 정보로만 보존·unknown 거절, 노드 watchdog 설정 변경0이다. 감사211과 수정 전/실패201 자료·다른2096 source/제품867·SQL/lock/원본/동결/옛26 봉인을 대조했다.
+
+다음은 원래 Root/descriptor/위임·지연 수명·독립 end/fence/전체 FD-VMA와 backend 적격성→공식 실제 source-S1/current/Raw/archive/headACK·유실/재전송/재시작→같은 사용자 GPU/LWS 비영 정산/지원 다중노드→동일P2/P3/RC·최종 안정 source 전수다. event600·typed Root Free/exit/ACK를 권위로 승격하거나 완료 사례/OS/ALL/공급·같은 승인을 반복하지 않는다.
+
+## v0.829 후속 이력 — 실제 kernel/capture와 LOCAL S1/Root 요약 분리 검증
 
 [계약·영향·다음 시험](../../design/kernel-root-free-capture.md) · [감사](../../evidence/kernel-root-free-capture-2026-10-22.json).
 

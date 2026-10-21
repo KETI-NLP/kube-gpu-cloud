@@ -1,6 +1,14 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
-## v0.829 후속 현재 — 원래 kernel/capture 실제 결속·관측과 권위의 표시 분리
+## v0.829 후속 현재 — 시험의 불필요한 watchdog0 조건 제거·제출/종료 실제 사례 수용
+
+[최소 구현·실패 보존·다음 경로](queued-kernel-exit-qualification.md) · [검증](../evidence/queued-kernel-exit-qualification-2026-10-22.json).
+
+실제 kernel의 기존 pending이 CPU callback gate였다는 공백을 구분했다. 같은 도구에 고정4M LCG·CPU gate0·같은16KiB/4096값만 추가했다. 초기 watchdog0 강제가 metadata5호출 성공 뒤 막던 시험 가정임을 확인해 노드 설정 변경 대신 알려진0/1을 정보로 기록한다. unknown은 context 전 거절하고 자동 fallback·제품/물리 gate 완화는 없다. 실패2와 수정 전94를 별도201자료로 보존했다. 최종96/신규24·288 phase·exit0·정적4, 같은 승인 실제 정상405/자식0/값/SDK 정리와 실패284/자식86/SDK 완료 없음의 두 Raw31·current28·자기 정리/host·제품 보존을 감사211로 확인했다. 다른2096 source/제품867/보호 자료·옛26 봉인·전체0·image829 변경0이다.
+
+다음은 원래 Root/descriptor·위임/지연 수명·독립 end/fence/전체 FD-VMA를 대조한 적격 backend 연결→기존 공식 실제 source-S1/Raw/archive/headACK·유실/재전송/재시작→같은 사용자 비영 GPU/LWS 정산/지원 다중노드→동일P2 사용자/복구→고정P3/RC·RPO/RTO·최종 안정 source 전수다. event600/Root Free/SDK 정리를 물리·source 권위로 바꾸거나 원래 Open/current·ALL 검사를 우회하지 않는다. 완료 사례/OS/ALL/공급·같은 승인 재요청·새 회계/선택 기능/Unknown 우회0·첫 배포판 미완료다.
+
+## v0.829 후속 이력 — 원래 kernel/capture 실제 결속·관측과 권위의 표시 분리
 
 [구현·다음 필수 경로](kernel-root-free-capture.md) · [검증](../evidence/kernel-root-free-capture-2026-10-22.json).
 
