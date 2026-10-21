@@ -152,7 +152,9 @@ try:
   elif op=='fork':
    reader,writer=os.pipe(); child=os.fork()
    if child==0:
-    os.close(writer);os.read(reader,1);os._exit(0)
+    # Keep the inherited table stable after the parent publishes this PID.
+    # The parent sends an explicit byte, not EOF; exit closes both pipe ends.
+    os.read(reader,1);os._exit(0)
    os.close(reader);control=writer;emit(dict(pid=child))
   elif op=='queue':
    left.sendmsg([b'x'],[(socket.SOL_SOCKET,socket.SCM_RIGHTS,array.array('i',[next(iter(aliases))]))])

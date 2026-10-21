@@ -1,6 +1,18 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
-## v0.829 현재 — 전수 실패 최소 보정·같은 후보 실제 수용 계속
+## v0.829 현재 — 전수 종료·TEST 준비 경쟁 보정·실제 수용 잔여
+
+[원인·실제 결과·설치 경계](../../design/task-file-fork-fixture.md) · [증거](../../evidence/task-file-fork-fixture-2026-10-21.json).
+
+원래901/27381 전수를27380통과/TEST1실패·오류/skip0·82143 phase로 실제 종료·감사했다. fork 뒤 child pipe close가 첫 FD 관측과 경쟁하는 TEST 한 곳만 보정했다. 관련4파일193/579 phase가 통과했고 최종901/27381은 새 수집만·실행0이다. 생산 guard·현재 권한/CAS/회계/Unknown은 같으며 TEST1 외2092 source/제품867/기존 산출물·보호 자료를 유지한다. 옛 실패를 새 통과로 합산하지 않는다.
+
+독립 병행한 승인 Spark 비활성 새 prefix 설치·동일 inode 재개방·원래 UID 정리는 완료했다. 실제 설치281과 LOCAL 반입 준비9자료를 제품 source-S1/물리·fence/정산 수용으로 승격하지 않는다. 기존 전체23manifest/parent125·역사22 subset·private wrapper 오류2와 당시 제품718 불변을 구분해 기록했다. 완료 설치/OS/ALL은 반복하지 않는다.
+
+**다음 P1-O3/R2-A 필수 증분:** 이 보정을 검토·커밋한 동일 코드 전수27381 고정/종료 감사 → 실제 통과 뒤 현재 UID/boot/권한/CAS·non-release/DB/archive 보존으로 기존 이미지 반입/ref-content/CPU smoke/원래 UID 정리·공식 API/worker 반영이다. 옛 실패 source26b의 준비 adapter를 그대로 녹색으로 재사용하지 않는다. Unknown6/held180·6범위 GPU quota2/2/만료 Ready와 원래 signed 원문 공백은 별도 미해결이다.
+
+이어 실제 원래 source/S1/current/내구 Raw/archive/headACK/재전송·적격 독립 allocation/end/fence/전체 FD-VMA·같은 사용자 GPU/LWS 비영 중앙 정산/지원 다중노드→동일 설치P2→고정P3/RC·복구·최종 안정 source 전수다. fixture·새 source/project/tenant/SQL/timeout으로 우회하지 않으며 **첫 배포판 미완료**다.
+
+## v0.829 이력 — 전수 실패 최소 보정·같은 후보 실제 수용 계속
 
 [실제 결과·계약·다음 시험](../../design/runtime-class-lock-publication.md) · [증거](../../evidence/runtime-class-lock-publication-2026-10-21.json).
 

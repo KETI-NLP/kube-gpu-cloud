@@ -1,6 +1,16 @@
 # GPT-5.6-Sol High 개발 인계서
 
-## v0.829 현재 — 전수 종료·RuntimeClass lock 경쟁 보정
+## v0.829 현재 — 전수 종료·fork FD 시험 보정·실제 비활성 설치 기록
+
+[실제 결과·보정·다음 시험](../../design/task-file-fork-fixture.md) · [증거](../../evidence/task-file-fork-fixture-2026-10-21.json).
+
+원래901/27381 전수는27380통과/TEST1실패·오류/skip0·82143 phase로 모두 실제 종료·감사했다. fork 후 child의 pipe close와 첫 FD 관측 경쟁을 LOCAL2변형으로 재현하고 TEST helper 한 호출만 없앴다. 생산 관측/current/CAS/회계는 같다. 최종 관련4파일193/579 phase·exit0이며 최종 전체901/27381은 새로 수집만·실행0이다. TEST1 외2092 source/제품867/기존 산출물·보호 자료는 같다. 원래 실패와 관련/LOCAL 결과를 합산하지 않는다.
+
+승인 Spark 새 불변 prefix97c의 실제 offline 설치·동일 inode 재개방·원래 임시 UID 정리를 완료했다. 기존 전체23manifest/parent125와 역사22 subset을 구분하고 private wrapper 오류2·제품 당시718/Ready4 불변을 보존한다. 설치281/다음 import LOCAL 준비9자료는 제품 source-S1·물리/fence/LWS 정산 수용이 아니다. 기존 prefix를 재설치하지 않는다.
+
+다음 P1-O3/R2-A는 검토·커밋→같은 소스 전수27381→실제 통과 뒤 현재 UID/CAS로 기존 이미지 반입/API·worker 반영이다. Unknown6/held180/quota2/2/만료 Ready·원래 signed 입력 공백은 새 source/project/tenant/SQL/timeout으로 우회하지 않는다. 실제 P1→동일P2→고정P3/RC·복구/최종 안정 source 전수는 남으며 **첫 배포판 미완료**다.
+
+## v0.829 이력 — 전수 종료·RuntimeClass lock 경쟁 보정
 
 [계약·실제 결과·다음 시험](../../design/runtime-class-lock-publication.md) · [증거](../../evidence/runtime-class-lock-publication-2026-10-21.json).
 

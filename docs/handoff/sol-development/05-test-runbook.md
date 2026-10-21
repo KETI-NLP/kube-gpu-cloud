@@ -1,6 +1,20 @@
 # 05 — 개발·시험·빌드·증거 기록 실행 안내
 
-## v0.829 현재 — 원래 전수 종료·lock 게시 경쟁 red/green
+## v0.829 현재 — 원래 전수 종료·fork FD TEST 경쟁·설치 기록
+
+[원인·직접 재현·실제 결과](../../design/task-file-fork-fixture.md) · [종료 감사](../../evidence/task-file-fork-fixture-2026-10-21.json).
+
+원래 session79083/8driver는 source2093 `8ad815c4`에서 끝까지 실행했다. **901/27381수집·실행,27380통과/본문 실패1/오류·skip0·82143 phase·7driver exit0/1driver exit1**이다. 실제 coordinator/session·observer 종료 뒤 literal 자식 ID/phase/JUnit/exit/원래 cache 입력·부모 파일 coverage/새 PG pidfile0을 감사했다. 시험 신호·중단·재시작0이며 이 전수는 실패로 보존한다.
+
+실패212행은 fork 직후 child FD 관측이다. LOCAL gate/ready pipe로 두 관측 사이 writer close를 강제하면 기존 complete-view guard가 거절한다. child writer를 exit까지 유지한 비교 변형은 dup/fork/parent close/실제 child 종료 거절까지 통과했다. 이는 직접 검증2건/pytest0·GPU authority0이다. private helper의 ruff B023 지적8건/exit1을 보존하고 제품 정적 성공으로 표시하지 않는다. TEST worker에서 close 한 호출만 없애고 명시 byte/exit 정리를 유지하며 생산 관측 거절·현재성/CAS/회계는 바꾸지 않았다.
+
+최종 `31528b1e`의 task-file38/mappings62/allocation-end36/kernel-custody57, **관련4파일193수집·실행·통과/579 phase/exit0·실패·오류·skip0**을 대조했다. 새 전체901/27381은 collect-only·본문 실행0이다. 원래/관련/직접·이전362를 합산하지 않는다. 같은 원래 telemetry/신뢰 Python·pytest umask022·offline Go cache 두 입력·고유 `/tmp` job/새 PG 경로를 사용하며 이미 완료된 결과 경로를 재사용하지 않는다. source2093 중 TEST1만 다르고 나머지2092/SQL62/lock/원본11/동결45·봉인은 같다.
+
+같은 전수 중 실제 비활성 ARM 설치281자료도 별도 수용했다. payload867/CLI27/regular46/import9·동일 inode·원래 임시 UID 정리/기존23manifest를 확인했으나 source/key/observer/GPU·제품 활성화는0이다. 역사22 subset/sidecar 수를 잘못 해석한 private wrapper 오류2와 원래 GET을 보존했다. LOCAL 반입 준비9는 자격/서버/cluster 생성0·pytest0이다. 기존 prefix에 재설치하거나 실패 source26b adapter를 새 성공으로 사용하지 않는다.
+
+다음은 보정 커밋→동일 소스 전수27381 고정/실제 종료 감사→실제 통과 뒤 현재 UID/CAS/non-release 보존의 기존 이미지 반입·API/worker 반영이다. 실제 P1→동일P2→고정P3/RC·복구/최종 안정 source 전수와 원래 Unknown/held180/quota2/2/만료 Ready·signed 입력 공백은 별도 남는다. 시험·설치·ACK·404/종료를 반환/fence 권위로 쓰지 않는다.
+
+## v0.829 이력 — 원래 전수 종료·lock 게시 경쟁 red/green
 
 [계약·재현·실제 결과](../../design/runtime-class-lock-publication.md) · [종료 감사](../../evidence/runtime-class-lock-publication-2026-10-21.json).
 

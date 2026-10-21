@@ -1,6 +1,16 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
-## v0.829 현재 — 전수 실패의 최소 보정·비활성 설치와 활성화 분리
+## v0.829 현재 — TEST 준비 경쟁만 보정·실제 설치와 제품 수용 구분
+
+[실제 결과·최소 보정·다음 시험](task-file-fork-fixture.md) · [검증](../evidence/task-file-fork-fixture-2026-10-21.json).
+
+원래27381 전수는27380통과/TEST1실패·오류/skip0으로 끝까지 유지·감사했다. fork 후 child가 pipe를 닫는 TEST 준비 경쟁을 LOCAL에서 강제 재현하고 해당 close 한 호출만 없앴다. timeout/retry·시험 제외·생산 관측 거절/현재성/CAS·중앙 회계 완화0이다. 관련193/579 phase가 통과했고 보정 전체27381은 수집만이다. TEST1 외2092 source·제품867/기존 산출물 bytes를 유지하며 새 후보 label/재빌드는 하지 않는다.
+
+이미 승인된 비활성 Spark 새 prefix의 실제 설치·재개방·원래 UID 정리는 완료했다. 기존 전체23manifest와 역사22 subset을 구분하고 private wrapper 오류2·제품 당시 image718/Ready4 불변을 보존했다. 비활성 설치281자료와 다음 import의 LOCAL 준비9자료를 actual source-S1/물리·fence/LWS 정산 또는 배포 완료로 쓰지 않는다. 기존 prefix 재설치/완료 OS·ALL 반복은 하지 않는다.
+
+이 보정 커밋→같은 코드 전수27381 실제 종료 감사→전수 통과 뒤 현재 UID/CAS·non-release 보존의 기존 이미지 반입/API·worker 반영을 진행한다. Unknown/Credit/quota/slot·원래 signed 입력 공백을 새 source/project/tenant/SQL/timeout으로 우회하지 않는다. 실제 P1→동일P2→고정P3/RC·복구/최종 안정 source 전수의 범위는 그대로이며 **첫 배포판 미완료**다.
+
+## v0.829 이력 — 전수 실패의 최소 보정·비활성 설치와 활성화 분리
 
 [실제 결과·원인·계약·다음 시험](runtime-class-lock-publication.md) · [검증](../evidence/runtime-class-lock-publication-2026-10-21.json).
 

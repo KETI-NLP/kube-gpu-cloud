@@ -1,4 +1,16 @@
-# v0.829 현재 — 전수 종료·RuntimeClass lock 생성 경쟁 보정
+# v0.829 현재 — 전수 종료·fork FD 시험 보정·비활성 설치 기록
+
+[원인·실제 결과·설치 경계·다음 시험](task-file-fork-fixture.md) · [증거](../evidence/task-file-fork-fixture-2026-10-21.json).
+
+고정 `26b278e`/source2093의 원래 전수는 **901파일27381 수집·실행,27380통과/TEST 본문 실패1/오류·skip0·82143 phase·7driver exit0/1driver exit1**로 모두 실제 종료·감사했다. 신호/중단/재시작0이며 옛 결과를 녹색으로 바꾸지 않는다. fork 뒤 첫 자식 FD 관측 중 pipe writer close가 가능한 TEST helper 경쟁을 LOCAL 두 변형으로 재현하고, 명시 byte/실제 exit 프로토콜을 유지한 채 child close 한 호출만 없앴다. 생산 FD/VMA/current/CAS·중앙 회계는 변경0이다.
+
+최종 source2093 `31528b1e`의 **관련4파일193 수집·실행·통과/실패·오류·skip0·579 phase·exit0**을 감사했다. TEST1 외 다른2092 source/제품867/native/capsule/image bytes가 같다. 최종 전체 **901/27381은 새로 수집만·실행0**이며 LOCAL2/관련193/옛27380을 합산하지 않는다. 원래 전수100·관련15·별도 collection/옛 봉인·SQL62/lock/원본11/동결45를 보존했다.
+
+같은 전수 중 승인된 Spark 새 불변 prefix97c의 실제 offline 설치도 완료했다. payload867/CLI27/regular46/import9·같은 inode 재개방과 원래 임시 UID2 정리·기존 전체23manifest/parent125·작업 시점 Secret/제품 Ready4/container7/image718 보존을 감사했다. 역사22 subset/sidecar 수를 잘못 해석한 private read-only wrapper 오류2도 보존한다. 설치281자료는 제품 source-S1·물리/fence·GPU/LWS 정산 수용이 아니다. 다음 import의 로컬 준비9자료는 실제 반입/자격 생성0이며 옛 실패 source guard를 새 녹색으로 우회하지 않는다.
+
+**다음 P1-O3/R2-A:** 이 보정을 검토·커밋한 같은 코드의 전체27381 고정 실행/종료 감사 → 실제 전수 통과 뒤 현재 UID/boot/권한/CAS·non-release/DB/archive 보존으로 기존 이미지 반입·검증·API/worker 반영이다. 설치된 새 prefix를 덮어쓰거나 완료 OS/ALL·bare 진단을 반복하지 않는다. Unknown6/held180·6범위 quota2/2/만료 Ready 및 원래 signed 복구 원문 공백은 별도 미해결이며 fixture/새 source/project/tenant/SQL/timeout으로 우회하지 않는다. 실제 원래 source/S1/current/Raw/archive/headACK·적격 독립 allocation/end/fence/전체 FD-VMA·같은 사용자 GPU/LWS 비영 정산/지원 다중노드 → 동일P2 → 고정P3/RC·복구/최종 안정 source 전수는 남는다. **첫 배포판 미완료**다.
+
+# v0.829 이력 — 전수 종료·RuntimeClass lock 생성 경쟁 보정
 
 [원인·최소 보정·실제 결과·다음 시험](runtime-class-lock-publication.md) · [증거](../evidence/runtime-class-lock-publication-2026-10-21.json).
 
