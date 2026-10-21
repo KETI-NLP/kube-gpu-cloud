@@ -1,4 +1,14 @@
-# v0.829 후속 현재 — P1 실제 CUDA kernel 계산·대기/완료 구성요소 검증
+# v0.829 후속 현재 — 실제 kernel→original capture 결속·Root 관측 요약
+
+[구현·실제 범위·다음 작업](kernel-root-free-capture.md) · [검증](../evidence/kernel-root-free-capture-2026-10-22.json).
+
+같은 승인 Spark에서 GPU 전 capture arm·원래 child pidfd/user cut→kernel1회/4096값 일치→native404/task4·단일 Raw31frame/347408bytes를 수집했다. 개발 호스트 private 파일/디렉터리 fsync ACK 뒤 같은 원래 current28검사·Free12/receipt6·Root4/private2의 고유 RX/기대 consumer/status0를 확인했다. 원래 자식 exit0·links/FD/cgroup 단회 정리·부모 FD/controls/siblings 원복·probe miss/정리 오류0, host23/제품4·UID/Secret 전체/비-release 해시 전후 일치다. 추가 hook 종류/권한·설치/OS/제품 rollout·DB35/Unknown/Credit/slot 쓰기0이다.
+
+적격 firmware 미해결과 실제 RX 관측을 혼동하지 않도록 생산1/TEST3만 보정했다. 불변 Root별 matched RX/consumer/성공 status 관측을 같은 원문 객체에 연결하고 기존 unresolved94·source/firmware/physical/accounting false를 유지한다. 실제 capture는 기준4785ea4이고 새 decoder의 저장 Raw 재해석은 CPU-only이며 새 live 인증이 아니다. **최종 관련8파일127 수집·실행·통과(신규9)/381 phase·실패·오류·skip0·exit0·정적4**다. 9파일 지정 중231개 deselect·실제6파일인 수정 전65/후보16·18은 합산하지 않는다. source2097 중 다른2093·SQL62/lock/원본11/동결45/옛 봉인 보존, 실제108/최종26자료 감사·새 PG pidfile0, 전체 수집·실행0·설치 image829 미반영이다.
+
+**다음 P1-O3/R2-A 개발·시험:** 기존 공식 runtime의 Begin/Ready/arm→원래 Create의 user cut→Start 전 holder/current 검사→같은 recorder retain/relay를 실제 제품 source/S1/current/Raw/archive/headACK·유실/재전송/재시작에 결속한다. 이번 private label/fsync ACK·kernel/SDK 정리를 제품 source 인증·독립 end/fence/full FD-VMA·물리 반환으로 승격하지 않는다. 이어 적격 독립 증거/현재 중앙 심사·같은 사용자 GPU/LWS 비영 정산/지원 실제 다중노드→동일P2 사용자/복구→고정P3/RC·RPO/RTO·최종 안정 source 전수다. 완료 kernel/capture·OS/ALL/DB 공급 반복이나 Unknown의 새 source/tenant/project/SQL/timeout 우회0·**첫 배포판 미완료**다.
+
+# v0.829 후속 이력 — P1 실제 CUDA kernel 계산·대기/완료 구성요소 검증
 
 [구현·실제 범위·다음 작업](cuda-kernel-qualification.md) · [검증](../evidence/cuda-kernel-qualification-2026-10-22.json).
 

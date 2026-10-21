@@ -1,6 +1,14 @@
 # GPT-5.6-Sol High 개발 인계서
 
-## v0.829 후속 현재 — 실제 CUDA kernel 결과·종료 구성요소 검증
+## v0.829 후속 현재 — kernel의 original capture 결속·Root별 관측 요약
+
+[최신 계약·다음 작업](../../design/kernel-root-free-capture.md) · [검증](../../evidence/kernel-root-free-capture-2026-10-22.json).
+
+승인 Spark의 GPU 전 arm/원래 pidfd·user cut부터 kernel1/4096값→native404/task4·단일 Raw31/347408bytes·private fsync ACK/current28·Root4 Free RX/기대 consumer/status0까지 연결했다. 자기 자원 정리/exit0·host23/제품4/UID/Secret 전후 보존이며 제품 source-S1/물리/정산 수용은 아니다. 생산1/TEST3의 불변 관측 요약은 원래 Root/세대·고유 RX를 재사용하고 unresolved94/false 권위를 유지한다. **최종 관련8파일127 수집·실행·통과(신규9)/381 phase·실패·오류·skip0·exit0·정적4**다. 지정9파일/231 deselect와 실제8파일을 구분하며 수정 전65/후보16·18/옛 전수는 합산0·이번 전체0이다. source2097/다른2093·보호 자료·새 PG 정리·실제108/최종26자료 감사·image829 미반영이다.
+
+다음은 기존 공식 Begin/Ready/Create user cut/Start current/retain/relay의 실제 제품 source-S1·archive/headACK/유실·재전송·재시작 결속→적격 독립 allocation/end/fence/full FD-VMA·같은 사용자 GPU/LWS 비영 정산/다중노드→동일P2/P3/RC·최종 안정 source 전수다. 완료 capture/OS/공급 반복·같은 승인 재요청·Unknown 우회0·**첫 배포판 미완료**다.
+
+## v0.829 후속 이력 — 실제 CUDA kernel 결과·종료 구성요소 검증
 
 [최신 계약·다음 작업](../../design/cuda-kernel-qualification.md) · [LOCAL/실제 증거](../../evidence/cuda-kernel-qualification-2026-10-22.json).
 

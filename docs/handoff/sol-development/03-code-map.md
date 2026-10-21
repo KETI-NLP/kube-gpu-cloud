@@ -1,6 +1,15 @@
 # 03 — 코드·시험 수정 위치 지도
 
-## v0.829 후속 현재 — opt-in CUDA kernel 구성요소 시험
+## v0.829 후속 현재 — 같은 Raw의 Root별 관측 요약
+
+[계약·실제 경계](../../design/kernel-root-free-capture.md) · [증거](../../evidence/kernel-root-free-capture-2026-10-22.json).
+
+- `rm_root_free_decode.py`: 기존 `RootBinding`을 상속하는 불변 `RootObservation`과 같은 decoder가 검증한 RX 객체 참조. 원래 invocation/private 세대·고유 TX/RX에 결속하며 typed RX/기대 consumer/성공 consumed RX 관측을 분리한다. 기존 unresolved와 inherited firmware/physical/accounting false, 최종 current를 유지한다. wire·회계·센서 추가0이다.
+- `test_rm_root_free_decode.py`: 기존 양성 강화와 신규9회귀. 다른 private·누락/늦은/중복 poll·중복 TX/RX·RPC/parameter 비영 status·최종 current 철회를 구분한다. 합성 새 Raw만 변형하며 실제 저장 Raw는 바꾸지 않는다.
+- `test_root_free_s1.py`, `test_root_free_delivery.py`: 원래 COMMIT 뒤 객체 동일성과 관측 요약/false 권위·기존 API/archive exact Raw/중앙 회계 보존. **최종 관련8파일127 수집·실행·통과/381 phase·실패·오류·skip0·exit0·정적4**이며 지정9파일 중231 deselect/신규9·기준65/후보16·18을 구분한다.
+- 실제 kernel/원래 native capture는 기준4785ea4의 기존 도구·profile을 사용했다. 새 decoder의 같은 원문 CPU 재해석은 제품 source-S1/새 live current가 아니다. image829 미반영이다.
+
+## v0.829 후속 이력 — opt-in CUDA kernel 구성요소 시험
 
 [계약·실제 범위](../../design/cuda-kernel-qualification.md) · [증거](../../evidence/cuda-kernel-qualification-2026-10-22.json).
 

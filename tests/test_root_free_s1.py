@@ -69,6 +69,11 @@ def test_Root_Free_decodes_only_same_original_COMMIT_with_real_dispatch_current(
     monkeypatch.setattr(m.root_free, "decode", decode)
     raw = s.retain(expected_head=s.recorder.journal.state()["head"])
     assert s.last_root_free.copies[1].expected_consumer_observed
+    root = s.last_root_free.roots[0]
+    assert root.matched_responses[0] is s.last_root_free.copies[1]
+    assert root.successful_consumed_response_observed
+    assert not root.firmware_completion_verified and not root.physical_authority
+    assert "typed-firmware-root-free-response-unresolved" in root.unresolved
     assert s.last_root_free.original is s.last_client_context and s.last_user_task_view is None
     assert (
         not s.last_root_free.physical_authority

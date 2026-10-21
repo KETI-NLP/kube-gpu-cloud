@@ -1,6 +1,14 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
-## v0.829 후속 현재 — 실제 kernel 구성요소 완료·original capture 결속 잔여
+## v0.829 후속 현재 — original kernel/capture 구성요소 완료·실제 제품 source-S1 잔여
+
+[구현·실제 경계](../../design/kernel-root-free-capture.md) · [검증](../../evidence/kernel-root-free-capture-2026-10-22.json).
+
+GPU 전 arm·원래 user cut/pidfd와 실제 kernel1/4096값·native404/task4·단일 Raw31/347408bytes·private fsync/current28·Root4 고유 Free RX/consumer/status0를 연결했다. Free12/receipt6/outer34·unresolved94·native ref4/retired0와 모든 false 권위를 유지한다. 자기 정리/exit0·host23/제품4/UID/Secret/비-release 전후 보존이다. Root별 관측을 분리한 생산1/TEST3은 **최종 관련8파일127 수집·실행·통과(신규9)/381 phase·실패·오류·skip0·exit0·정적4**다. 9파일 지정/231 deselect·수정 전65/후보16·18은 합산하지 않는다. source2097/다른2093·보호 자료·새 PG 정리·실제108/최종26자료 감사, 전체0·image829 미반영·DB35/Unknown 변경0이다.
+
+**다음 개발·시험 P1-O3/R2-A:** 기존 `OriginalRMHistoryCapture.start`의 Begin/Ready/arm→원래 Create 완료 `bind_process`/`process_window`→Start 전 `check_process_window`→동일 recorder `retain_rm_history`/relay 경로를 실제 제품 source 신원/S1/current/내구 Raw/archive/headACK·유실/재전송/재시작에 결속한다. private scope label·fsync ACK·소급 Raw는 signed 제품 source가 아니다. 이어 적격 독립 allocation/end/fence/전체 FD-VMA·같은 사용자 GPU/LWS 비영 중앙 정산/지원 실제 다중노드·진척/ETA/중지/drain→동일P2 사용자/복구→고정P3/RC·RPO/RTO/최종 안정 source 전수다. 동일 capture/OS/ALL/DB 공급 반복·새 조건/회계기·Unknown 우회0·**첫 배포판 미완료**다.
+
+## v0.829 후속 이력 — 실제 kernel 구성요소 완료·original capture 결속 잔여
 
 [구현·실제 범위](../../design/cuda-kernel-qualification.md) · [검증](../../evidence/cuda-kernel-qualification-2026-10-22.json).
 

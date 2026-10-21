@@ -1,6 +1,14 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
-## v0.829 후속 현재 — 반복 진단 대신 미검증 kernel 실행 경로 수용
+## v0.829 후속 현재 — 원래 kernel/capture 실제 결속·관측과 권위의 표시 분리
+
+[구현·다음 필수 경로](kernel-root-free-capture.md) · [검증](../evidence/kernel-root-free-capture-2026-10-22.json).
+
+같은 승인으로 GPU 전 원래 capture/user cut·pidfd부터 실제 kernel1/4096값·native404/Raw31·private fsync/current28·Root4 Free RX/consumer/status0와 자기 정리/host·제품 보존을 확인했다. 추가 hook 종류/권한/host 설치/OS/제품 공급·DB35/Unknown 변경0이다. 생산1/TEST3에서 기존 미해결을 지우지 않고 같은 Raw의 Root별 RX/consumer/성공 status 관측만 분리했다. **최종 관련8파일127 수집·실행·통과/신규9·381 phase·실패·오류·skip0·exit0·정적4**이며 지정9파일/231 deselect와 옛65/후보16·18/전체 회귀를 합산하지 않는다. 다른2093 source·새 PG 정리·실제108/최종26자료 감사·새 전체0·image829 미반영이다.
+
+다음은 기존 공식 source/S1 Begin/Ready→원래 Create의 cut→Start current→동일 recorder retain/relay·archive/headACK·유실/재전송/재시작의 실제 수용이다. 가짜 marker/소급 인증·SDK 정리의 물리 승격·새 회계기/모든 전역 Root/heap0 조건을 추가하지 않는다. 적격 독립 allocation/end/fence/full FD-VMA·같은 사용자 비영 GPU/LWS 정산/다중노드→동일P2 사용자/복구→고정P3/RC/RPO-RTO·최종 안정 source 전수 범위는 유지하며 첫 배포판 미완료다.
+
+## v0.829 후속 이력 — 반복 진단 대신 미검증 kernel 실행 경로 수용
 
 [최소 구현·실제 경계](cuda-kernel-qualification.md) · [검증](../evidence/cuda-kernel-qualification-2026-10-22.json).
 

@@ -87,6 +87,12 @@ def test_original_S1_Raw_publisher_API_and_archive_keep_exact_Root_frames(delive
     history.retain(expected_head=history.recorder.journal.state()["head"])
     original = history.recorder._entry(ROOT_FREE_MODE)["raw"]
     assert history.last_root_free and history.last_user_task_view
+    root = history.last_root_free.roots[0]
+    assert root.matched_responses[0] is history.last_root_free.copies[1]
+    assert root.typed_response_observed and root.expected_consumer_observed
+    assert root.successful_consumed_response_observed
+    assert not root.firmware_completion_verified and not root.physical_authority
+    assert "typed-firmware-root-free-response-unresolved" in root.unresolved
     history.close(reason="Planned", expected_head=history.recorder.journal.state()["head"])
     s["publisher"].copy()
     retained = [json.loads(row[0]) for row in s["box"].c.execute("SELECT raw FROM batches")]

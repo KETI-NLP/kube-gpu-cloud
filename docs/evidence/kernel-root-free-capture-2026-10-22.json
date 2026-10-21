@@ -1,0 +1,111 @@
+{
+  "version": "0.829-followup",
+  "date": "2026-10-22",
+  "base_commit": "4785ea42fcd6bb43a471f3a45ce208c480ce3559",
+  "schema": 62,
+  "ticket": "P1-O3/R2-A original pre-GPU kernel capture and per-Root observed response summary",
+  "evidence_level": "Actual bounded kernel/native capture on approved Spark; LOCAL synthetic native S1/API/archive regression and CPU replay. NOT actual product source-S1, independent physical/end/fence, user LWS settlement or first-release acceptance",
+  "source": {
+    "files": 2097,
+    "manifest_sha256": "1ab6ddb68d8892078500dbd98476896632b21ad0ed6330d4af0a65a63a300e9b",
+    "production_files_changed": 1,
+    "TEST_files_changed": 3,
+    "other_source_files_unchanged": 2093,
+    "product_payload_files_changed_in_development": 1,
+    "deployed_image829_changed": false,
+    "SQL001_062_lock_original11_frozen45_historical_raw_preserved": true
+  },
+  "final_related": {
+    "requested_files": 9, "selected_files": 8,
+    "collected_selected": 127, "executed": 127, "passed": 127,
+    "new_cases": 9, "existing_cases": 118,
+    "deselected_not_added": 231,
+    "failed": 0, "errors": 0, "skipped": 0, "warnings": 3,
+    "phase_reports": 381, "pytest_exit": 0, "driver_exit": 0,
+    "literal_collection_phase_JUnit_and_stable_source_matched": true,
+    "synthetic_native_LOCAL_S1_API_archive_and_fresh_tmp_PG": true,
+    "fresh_PG_pidfiles_remaining": 0,
+    "static_four_exit0": true,
+    "actual_GPU_or_cluster_or_DB35_calls": 0
+  },
+  "pre_change_related": {
+    "requested_files": 7, "selected_files": 6,
+    "collected_selected": 65, "executed": 65, "passed": 65,
+    "deselected": 231, "phase_reports": 195,
+    "pytest_exit": 0, "driver_exit": 0,
+    "not_added_to_final127": true
+  },
+  "actual_before_summary_change": {
+    "source_commit": "4785ea42fcd6bb43a471f3a45ce208c480ce3559",
+    "node": "spark-6bd6", "GPU": "NVIDIA GB10",
+    "driver": "580.178.04", "kernel": "7.0.0-1019-nvidia",
+    "same_current_UID_boot_helper_and_approved_scope_verified": true,
+    "current_modules_in_memory": 101,
+    "existing_approved_hooks": 48, "maps": 80, "observer_FDs": 227,
+    "own_cgroup_memory_max": 2147483648, "own_cgroup_pids_max": 64,
+    "original_capture_arm_and_pidfd_user_cut_before_GPU": true,
+    "child_uid_gid": 65532, "child_capabilities_all_zero": true, "NoNewPrivs": 1,
+    "fixed_kernel_launches": 1, "output_uint32_elements": 4096,
+    "PTX_sha256": "82242d8a39cb467139797304799db2170ba0c0fa6891e8fe356fe6133af7b301",
+    "output_sha256": "a2bf0efeb4449ec91644e757b0fb262eb43b68d6c39730661010781386c3cc43",
+    "all_3i_plus7_output_elements_match": true,
+    "CUDA_calls": 28, "status0": 25, "expected_NOT_READY600": 3,
+    "requested_device_output_bytes": 16384,
+    "context_module_JIT_total_effect_NOT_bounded_by16384": true,
+    "JIT_cache_disabled": true,
+    "native_calls": 404, "task_generations": 4,
+    "single_Raw_frames": 31, "Raw_bytes": 347408,
+    "private_dev_host_file_and_directory_fsync_ACK_before_decode": true,
+    "original_pidfd_held_through_ACK": true,
+    "live_original_current_checks": 28,
+    "Free_copies": 12, "consumer_receipts": 6,
+    "Root4_private2_unique_typed_RX_expected_consumer_status0": true,
+    "Root1_typed_Free_NOT_inferred": true,
+    "outer_close_spans": 34, "unresolved_preserved": 94,
+    "native_references": 4, "native_retired_references": 0,
+    "probe_misses": 0, "decode_error": null, "cleanup_errors": 0,
+    "original_child_exit": 0, "parent_FD_set_restored": true,
+    "own_links_FDs_and_cgroup_closed": true,
+    "existing_group_controls_and_siblings_preserved": true,
+    "host_manifests": 23,
+    "product4_UID_Secret_full_and_nonrelease_hashes_before_after_exact": true,
+    "scope_labels_are_unqualified_NOT_product_source_identity": true,
+    "private_fsync_ACK_is_NOT_product_archive_headACK": true,
+    "product_source_S1_or_physical_or_settlement_accepted": false
+  },
+  "saved_Raw_replay_after_change": {
+    "CPU_only": true,
+    "saved_raw_sha256": "057beb7802a118c5dba17d5e78da9c954e325d0b005fd287aeb8e25841b8ffa6",
+    "decoder_sha256": "2deb6f7f4705a29726a8125b609c03a6268b12d2610ee5dbd3999f2406820db4",
+    "Root_summary_references_same_decoder_RX_objects_without_second_packet_parse": true,
+    "Root4_observed_RX_and_consumer_status0": true,
+    "Root1_not_adopted": true,
+    "old_Raw_hash_and_unresolved94_preserved": true,
+    "firmware_physical_accounting_and_source_flags_remain_false": true,
+    "new_live_current_product_source_S1_attestation": false,
+    "new_GPU_or_cluster_calls": 0
+  },
+  "private_audits": {
+    "actual_and_pre_change65": {
+      "file": "/tmp/gp831-kernel-capture.X6sPGmon/audit-result.json",
+      "sha256": "7fa186a28cfd801782866332ec0b53bc6eb3c789e962f1f0ae27369ebef28e0c",
+      "references": 108, "exit": 0
+    },
+    "final127_and_CPU_replay": {
+      "file": "/tmp/gp831-root-summary.UViyKGzJ/audit-result.json",
+      "sha256": "4257112359a76d0d093592f8d0f549cb8cdcce15600d8ad5fa81eb19435c4ae7",
+      "references": 26, "exit": 0
+    }
+  },
+  "new_hook_types_privilege_RBAC_host_install_OS_or_product_rollout": 0,
+  "actual_product_DB35_Unknown_Credit_slot_or_business_writes": 0,
+  "whole_collection_and_execution_this_increment": 0,
+  "pre_change65_scratch16_18_and_prior_full_not_added": true,
+  "remaining": [
+    "Use existing official Begin/Ready/arm, original Create bind_process/process_window, Start current holder and retain/relay with actual product source-S1/current/durable Raw/archive/headACK/loss/replay/restart",
+    "Qualified independent allocation/end/fence/full FD-VMA and same-user nonzero central GPU/LWS settlement",
+    "Supported actual multinode training/inference/progress/ETA/stop/drain",
+    "Same-install full P2 official user/recovery and fixed P3/RC/RPO-RTO/final stable-source full regression"
+  ],
+  "first_release_complete": false
+}

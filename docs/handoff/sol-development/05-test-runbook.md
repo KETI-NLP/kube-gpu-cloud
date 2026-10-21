@@ -1,6 +1,16 @@
 # 05 — 개발·시험·빌드·증거 기록 실행 안내
 
-## v0.829 후속 현재 — LOCAL72·실제 kernel1/4096값·원래 정리 대조
+## v0.829 후속 현재 — 실제 kernel/capture와 LOCAL S1/Root 요약 분리 검증
+
+[계약·영향·다음 시험](../../design/kernel-root-free-capture.md) · [감사](../../evidence/kernel-root-free-capture-2026-10-22.json).
+
+실제 current 대상/helper UID·boot·권한·host23/제품4·Secret 전체/비-release 선확인→기존48hook/80map/227FD와 자기2GiB/pids64 cgroup→GPU 전 arm/원래 child pidfd/user cut→UID65532/cap0/NNP1·kernel1/4096값·정리/exit0→단일 Raw31/347408bytes 파일·디렉터리 fsync ACK→원래 live current28/Root4 typed RX/consumer/status0→자기 links/FD/cgroup 정리·기존 controls/siblings와 host/제품 전후 일치를 확인했다. private ACK/label은 제품 source-S1/물리/정산 수용이 아니다. 실제자료108 감사와 기준 소스의 관련65/195 phase/exit0를 보존한다.
+
+보정 source2097에서 9파일 지정/실제8파일127개 수집·실행·통과(신규9)·231개 deselect·381 phase/JUnit·원래 pytest/driver exit0·실패/오류/skip0·경고3·정적4를 최종26자료로 감사했다. 경고는 기존 의존성2/의도적인 fork 경계 TEST1이며 uv.lock을 바꾸지 않았다. trusted3.12 interpreter·고정 offline Go cache·원래 phase descriptor/ID/JUnit·새 `/tmp` PG만 사용했고 PG pidfile0·다른2093 source 보존이다. 이 로컬 실행의 실제 GPU/cluster·DB35 접근0이며 조용하거나 긴 원래 시험의 kill/restart0이다. 수정 전65와 후보16/18·옛 전수는 합산하지 않으며 이번 전체 수집/실행0이다. 같은 실제 Raw의 새 decoder CPU-only replay는 Root4 관측·Root1 미관측·unresolved94/hash 보존과 false 권위를 검사하며 새 live current라 부르지 않는다.
+
+다음은 기존 공식 Begin/Ready/Create user cut/Start holder-current/retain/relay의 실제 제품 source-S1/Raw/archive/headACK·유실·재전송·재시작→적격 독립 allocation/end/fence/전체 FD-VMA·같은 사용자 GPU/LWS 비영 정산/다중노드→동일P2/P3/RC·최종 안정 source 전수다. 완료 capture/OS/ALL/공급·같은 승인 재요청·Unknown 우회는 반복하지 않는다.
+
+## v0.829 후속 이력 — LOCAL72·실제 kernel1/4096값·원래 정리 대조
 
 [도구·영향·다음 시험](../../design/cuda-kernel-qualification.md) · [감사](../../evidence/cuda-kernel-qualification-2026-10-22.json).
 
