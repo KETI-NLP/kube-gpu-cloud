@@ -1,0 +1,101 @@
+{
+  "base_commit": "5985167",
+  "development": "v0.829 follow-up",
+  "source_schema": 63,
+  "actual_last_known_schema": 62,
+  "actual_schema_requeried": false,
+  "evidence_level": "Synthetic TEST/new tmp PostgreSQL and isolated offline wheels. Existing central LWS approval, local probe and recorded UID diagnostics; NOT native Kubernetes LWS reader acceptance, live schema migration, physical return or accounting authority.",
+  "implementation": {
+    "production_files": 23,
+    "TEST_files": 8,
+    "new_TEST_cases": 31,
+    "new_migration": "063_serving_access_targets.sql",
+    "existing_approval_credential_audit_lifecycle_reused": true,
+    "fake_agent_source_or_new_accounting_paths": 0,
+    "central_group_attempt_LWS_cluster_namespace_UID_pins": true,
+    "current_principal_membership_approver_expiry_rechecked": true,
+    "recorded_LWS_and_latest_Pod_UIDs_not_Job_or_rank_inference": true,
+    "latest_empty_Pod_list_does_not_revert_to_stale_history": true,
+    "native_agent_session_explicitly_refuses_central_target": true,
+    "central_native_LWS_reader_or_gateway_completed": false,
+    "source_null_does_not_claim_NRI_observation_absence": true,
+    "source063_installer_and_restore053_to063_aligned": true,
+    "runtime_updater_reports_schema_upgrade_but_does_not_migrate": true,
+    "legacy_hash_normalization_only_after_new_columns_all_NULL": true
+  },
+  "related": {
+    "files": 21,
+    "collected": 790,
+    "executed": 790,
+    "passed": 790,
+    "new_cases": 31,
+    "existing_cases": 759,
+    "phases": 2370,
+    "seconds": 1057.118,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "pytest_exit": 0,
+    "driver_exit": 0
+  },
+  "TEST_warnings": 2,
+  "preliminary_not_summed": {
+    "candidate": {"collected": 25, "executed": 25, "passed": 21, "failed": 4, "exit": 1},
+    "candidate2": {"collected": 790, "executed": 93, "passed": 91, "failed": 2, "exit": 2},
+    "smoke": {"collected": 3, "executed": 2, "passed": 2, "setup_errors": 1, "exit": 1},
+    "smoke2": {"collected": 3, "executed": 3, "passed": 3, "exit": 0},
+    "first_final": {"collected": 790, "executed": 13, "passed": 13, "exit": 2},
+    "smoke3": {"collected": 3, "executed": 3, "passed": 3, "exit": 0},
+    "candidate2_and_first_final_SIGINT_after_confirmed_defects_not_timeout": true
+  },
+  "whole_project": {"collected": 0, "executed": 0},
+  "offline": {
+    "server_wheels_rebuilt": 1,
+    "exact_unchanged_wheels_reused": 6,
+    "payload_files": 871,
+    "product_wheels": 7,
+    "dependency_wheels": 31,
+    "CLI_entrypoints": 27,
+    "runtime_modules": 39,
+    "latest_source_payload_RECORD_metadata_dependencies_entrypoints_exact": true,
+    "server_wheel_sha256": "11ea91ed85ddf72c1d6d2b1e3aa98dea3229816b9f69106f66e8559a5a1b26ec",
+    "native_image_build_import_or_rollout": 0
+  },
+  "actual": {
+    "cluster_API_or_live_DB_calls": 0,
+    "live_schema_migrations_or_rollouts": 0,
+    "agent_source_key_RBAC_or_host_changes": 0,
+    "GPU_Unknown_or_accounting_changes": 0,
+    "native_LWS_reader_or_actual_CLI_journey_accepted": false,
+    "last_known_image": "local-v0829-authority-5947e17",
+    "last_known_product_payload_files": 867,
+    "new_sensitive_dump_destination_denial_not_retried_or_bypassed": true
+  },
+  "preservation": {
+    "source_files_pinned_before_documentation": 3935,
+    "source_before_after_identical": true,
+    "new_tmp_PostgreSQL_pidfiles_after_final": 0,
+    "SQL001_062_uv_lock_original11_frozen45": true,
+    "previous_audit_SHA_and_56_references": true,
+    "DB35_not_started_connected_or_migrated": true
+  },
+  "static_checks": {
+    "ruff": 0,
+    "format": 0,
+    "mypy_server_15_files": 0,
+    "mypy_scripts_7_files_module_mode_imports_silent": 0,
+    "mypy_scripts_7_files_standalone_mode_imports_silent": 0,
+    "design": 0,
+    "OpenAPI": 0,
+    "diff": 0,
+    "whole_repository_typecheck_claimed": false,
+    "initial_dual_import_no_redef_diagnostics_not_summed": 4
+  },
+  "private_audit": {
+    "path": "/tmp/gp-serving-access.EE0rX8bG/audit-result.json",
+    "sha256": "5801ec84f42b775614bc536b5db8cbb670a149dae691bd82b9d9adafd608fe43",
+    "raw_references": 140
+  },
+  "next": "P2 dedicated read-only central LWS/StatefulSet/Pod UID-chain provider/current identity and native gateway, then same-install official API/CLI request/approve/issue/actual read/deny/revoke/restart. P1 actual original source-S1/GPU/nonzero central settlement/multinode and P3 current backup/custody/fixed failure/RPO-RTO/final stable full regression remain.",
+  "first_release_complete": false
+}

@@ -1,4 +1,4 @@
-"""Exact schema053 dump/restore and resumable migration to schema062."""
+"""Exact schema053 dump/restore and resumable migration to schema063."""
 
 # ruff: noqa: F811
 import hashlib
@@ -68,6 +68,7 @@ def migrate_to_053(dsn):
 def copy_pre_054_data(source_dsn, target_dsn, dump):
     excluded = [
         "public.schema_migrations",
+        "control.access_leases",
         *sorted(NEW_EMPTY_TABLES),
         *(name.removeprefix("sequence:") for name in sorted(NEW_SEQUENCES)),
     ]
@@ -95,6 +96,47 @@ def copy_pre_054_data(source_dsn, target_dsn, dump):
         capture_output=True,
     )
     assert restored.returncode == 0, restored.stderr.decode()
+    # This is constructed historical TEST data, not an old pilot archive. The
+    # current table has two new nullable columns absent in schema053. Copy only
+    # the actual historical column set, never turn a central target into an agent.
+    with psycopg.connect(source_dsn) as source, psycopg.connect(target_dsn) as target:
+        assert (
+            source.execute(
+                "SELECT 1 FROM control.access_leases WHERE serving_group_id IS NOT NULL "
+                "OR serving_lws_uid IS NOT NULL LIMIT 1"
+            ).fetchone()
+            is None
+        )
+        columns = [
+            row[0]
+            for row in target.execute(
+                "SELECT column_name FROM information_schema.columns "
+                "WHERE table_schema='control' AND table_name='access_leases' ORDER BY ordinal_position"
+            )
+        ]
+        names = sql.SQL(",").join(sql.Identifier(name) for name in columns)
+        export = sql.SQL("COPY control.access_leases ({}) TO STDOUT (FORMAT BINARY)").format(names)
+        restore_rows = sql.SQL("COPY control.access_leases ({}) FROM STDIN (FORMAT BINARY)").format(
+            names
+        )
+        with (
+            source.cursor().copy(export) as outgoing,
+            target.cursor().copy(restore_rows) as incoming,
+        ):
+            for block in outgoing:
+                incoming.write(block)
+        sequence = source.execute(
+            "SELECT last_value,is_called FROM control.access_leases_position_seq"
+        ).fetchone()
+        target.execute("SELECT setval('control.access_leases_position_seq',%s,%s)", sequence)
+        assert (
+            source.execute(
+                "SELECT last_value,is_called FROM control.access_leases_position_seq"
+            ).fetchone()
+            == target.execute(
+                "SELECT last_value,is_called FROM control.access_leases_position_seq"
+            ).fetchone()
+        )
 
 
 @pytest.fixture
@@ -131,7 +173,7 @@ def test_actual_historical_restore_resume_concurrency_and_idempotency(
     snapshot = tmp_path / "historical.json"
     before = historical_database_snapshot(source_credential, snapshot)
     assert before["contract"] == UPGRADE_SNAPSHOT_CONTRACT
-    assert before["source_schema_version"] == 53 and before["target_schema_version"] == 62
+    assert before["source_schema_version"] == 53 and before["target_schema_version"] == 63
     assert before["ledger_recomputed"] and before["credit_recomputed"]
     assert before["balance_recomputed"] and before["risk_blocker_count"] >= 6
     assert not before["normal_process_start_allowed"]
@@ -172,7 +214,7 @@ def test_actual_historical_restore_resume_concurrency_and_idempotency(
             restored_credential, snapshot, before["snapshot_sha256"]
         )
         assert verified["historical_state_preserved"]
-        assert verified["migrations_appended"] == 9
+        assert verified["migrations_appended"] == 10
         assert verified["new_empty_table_count"] == 21
         assert verified["ledger_recomputed"] and verified["credit_recomputed"]
         assert verified["balance_recomputed"] and verified["risk_blocker_count"] >= 6

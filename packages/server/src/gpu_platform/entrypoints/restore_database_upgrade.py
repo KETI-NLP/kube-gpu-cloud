@@ -1,4 +1,4 @@
-"""Fail-closed schema 053 to 062 restore-upgrade reconciliation."""
+"""Fail-closed schema 053 to 063 restore-upgrade reconciliation."""
 
 from pathlib import Path
 
@@ -19,7 +19,7 @@ from gpu_platform.entrypoints.restore_database_audit import (
 from gpu_platform.entrypoints.restore_quarantine import _canonical, _file, _json, _sha
 
 SOURCE_SCHEMA_VERSION = 53
-TARGET_SCHEMA_VERSION = 62
+TARGET_SCHEMA_VERSION = 63
 UPGRADE_SNAPSHOT_CONTRACT = "gpu-platform-restore-database-upgrade-snapshot/v1"
 NEW_EMPTY_TABLES = frozenset(
     {
@@ -224,7 +224,7 @@ def _current_audit(dsn):
         if readonly is None or readonly["transaction_read_only"] != "on":
             raise RuntimeError("upgraded restore audit transaction is not read-only")
         migrations = verify_schema_connection(connection)
-        tables = _table_state(connection)
+        tables = _table_state(connection, legacy_access_targets=True)
         ledger = _ledger(connection)
         credit = _credit(connection)
         graph = _graph(connection)

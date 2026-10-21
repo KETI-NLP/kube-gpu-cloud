@@ -1,6 +1,16 @@
 # 06 — 환경·보존·실제 시험·장애 복구 인계
 
-## v0.829 후속 현재 — 기존 신원 보존 접근 공급과 runtime 마운트 경계
+## v0.829 후속 현재 — 개발schema063와 실제062를 분리한 LWS 접근 대상
+
+[운영·복원·다음 검증](../../design/serving-access-targets.md) · [검증](../../evidence/serving-access-targets-2026-10-22.json) · [남은 작업](04-remaining-work.md).
+
+이번 실제 클러스터/API/live DB 조회·DDL·자격/키/RBAC/host/GPU/Unknown 변경0이다. 마지막 실제 설치는 schema062/imageauthority-5947e17/payload867이며 재조회한 값이 아니다. 새 소스는063/871payload·서버wheel1+기존6을 검증했지만 반입/rollout0이다. 기존062 bundle을 최신 수용으로 재사용하지 않는다. 실제 변경 전 현재 주체/대상 UID·영향과 기존 승인을 대조하고 승인된 DB-owner migrate→check로063을 확인해야 한다. runtime updater는061/062/063→063 설정을 표현할 뿐 DB migration을 수행하지 않는다. API-only/자기 DSN projection은 유지한다.
+
+053→063 복원 TEST는10개 append와 원래 열/identity sequence를 비교한다. 역사 비교만 새 대상 열 두 개의 모든 NULL을 먼저 확인해 제외하고, 새 중앙 대상이 있으면 거절한다. 일반 전체 감사는 새 열까지 hash한다. 합성 fixture 통과는 실제 archive/최신 백업·activation 수용이 아니다. 보존35DB·기존 승인 archive·옛 원문/키·새 민감 목적지 보안 거절은 그대로며 우회0이다. 모든 DB TEST는 새 /tmp만 사용·종료 pidfile0·790통과·전체0이다.
+
+원래 LWS 승인/기록 조회는 기존 이력 진단용이며 admission/scope가 만료되어도 물리 반환/재실행 허가가 아니다. native session은 중앙 대상503을 유지한다. 다음은 전용 GET-only 현재 LWS/StatefulSet/Pod chain·native gateway와 같은 설치 공식 발급/실조회/거절/철회·재시작이다. P1 실제 S1/GPU/비영 정산·다중노드와 P3 최신 backup/custody·고정 장애/RPO-RTO·최종 전체 회귀·첫 배포판은 미완료다.
+
+## v0.829 후속 이력 — 기존 신원 보존 접근 공급과 runtime 마운트 경계
 
 [운영 명령·경계](../../design/pilot-api-access-inputs.md) · [검증](../../evidence/pilot-api-access-inputs-2026-10-22.json) · [남은 작업](04-remaining-work.md).
 

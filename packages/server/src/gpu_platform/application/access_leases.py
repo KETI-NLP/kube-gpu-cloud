@@ -33,6 +33,8 @@ class AccessLeaseService:
     def request(self, token, values, key):
         with self.uow() as u:
             actor = self.actor(u, token, True)
+            if "serving_group_id" in values:
+                return self.request_serving(u, actor, values, key)
             agent = u.agents.get(actor, values["agent_id"])
             if str(agent["project_id"]) != values["project_id"]:
                 raise Problem("NotFound", 404, "해당 project의 agent가 아닙니다.")
@@ -54,6 +56,26 @@ class AccessLeaseService:
             u.commit()
             return result
 
+    def request_serving(self, u, actor, values, key):
+        u.identity.project_exists(actor, values["project_id"])
+        authority = u.access_leases.authority(actor, values["project_id"], actor.id)
+        group = u.access_leases.serving_target(actor, values)
+        if (
+            any(str(group["binding"][k]) != values[k] for k in ("cluster_uid", "namespace_uid"))
+            or values["profile"] == "workload-observer"
+            and group["owner_id"] != actor.id
+        ):
+            raise Problem("AccessTargetMismatch", 409, "현재 사용자 LWS 대상 pin이 다릅니다.")
+        action = "access.request"
+        old = u.identity.admin_replay(actor, action, key, Service.digest(values))
+        if old is not None:
+            return u.access_leases.view(u.access_leases.get(actor, old["id"]))
+        row = u.access_leases.create_serving(actor, group, authority, values)
+        self.record(u, actor, row, action, key, values["reason"])
+        result = u.access_leases.view(row)
+        u.commit()
+        return result
+
     @staticmethod
     def record(u, actor, row, action, key, reason):
         u.identity.admin_remember(actor, action, key, {"id": str(row["id"])})
@@ -64,6 +86,12 @@ class AccessLeaseService:
             row["id"],
             {
                 "lease_id": str(row["id"]),
+                "serving_group_id": str(row["serving_group_id"])
+                if row.get("serving_group_id")
+                else None,
+                "serving_lws_uid": str(row["serving_lws_uid"])
+                if row.get("serving_lws_uid")
+                else None,
                 "profile": row["profile"],
                 "profile_version": row["profile_version"],
                 "revision": row["revision"],

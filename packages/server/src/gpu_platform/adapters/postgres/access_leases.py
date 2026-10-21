@@ -41,7 +41,7 @@ class AccessLeases:
             "a.revision AS agent_revision,a.source_id,a.cluster_uid,a.namespace,s.namespace_uid,"
             "ap.disabled AS approver_disabled,ap.policy_admin AS approver_admin,"
             "ap.revision AS approver_revision,clock_timestamp() AS evaluated_at "
-            "FROM control.principals p JOIN control.agents a ON a.id=%s "
+            "FROM control.principals p LEFT JOIN control.agents a ON a.id=%s "
             "LEFT JOIN control.memberships m ON m.tenant_id=p.tenant_id "
             "AND m.principal_id=p.id AND m.project_id=%s "
             "LEFT JOIN control.inventory_scopes s ON s.agent_id=a.id "
@@ -55,15 +55,26 @@ class AccessLeases:
             or any(current[k] != row[k] for k in ("principal_revision", "membership_revision"))
         ):
             reason = "AuthorityChanged"
+        elif row.get("serving_group_id") is not None:
+            from gpu_platform.adapters.postgres.serving_access_targets import current as target
+
+            try:
+                target(self.c, row)
+            except Problem:
+                reason = "TargetChanged"
         elif current["agent_disabled"] or any(
             current[k] != row[k]
             for k in ("agent_revision", "source_id", "cluster_uid", "namespace", "namespace_uid")
         ):
             reason = "TargetChanged"
-        elif row["approved_by"] and (
-            current["approver_disabled"]
-            or not current["approver_admin"]
-            or current["approver_revision"] != row["approver_revision"]
+        if (
+            reason is None
+            and row["approved_by"]
+            and (
+                current["approver_disabled"]
+                or not current["approver_admin"]
+                or current["approver_revision"] != row["approver_revision"]
+            )
         ):
             reason = "ApproverChanged"
         effective = row["state"]
@@ -83,6 +94,11 @@ class AccessLeases:
 
     def event(self, row, actor: Actor, kind, reason):
         body = {
+            "target_kind": "serving-group" if row.get("serving_group_id") else "agent",
+            "serving_group_id": str(row["serving_group_id"])
+            if row.get("serving_group_id")
+            else None,
+            "serving_lws_uid": str(row["serving_lws_uid"]) if row.get("serving_lws_uid") else None,
             "state": row["state"],
             "profile": row["profile"],
             "profile_version": row["profile_version"],
@@ -126,6 +142,48 @@ class AccessLeases:
         ).fetchone()
         self.event(row, actor, "Requested", values["reason"])
         return row
+
+    def create_serving(self, actor, group, authority, values):
+        binding = group["binding"]
+        row = self.c.execute(
+            "INSERT INTO control.access_leases(id,tenant_id,project_id,principal_id,"
+            "serving_group_id,serving_lws_uid,cluster_uid,namespace,namespace_uid,"
+            "principal_revision,membership_revision,profile,requested_ttl_seconds,"
+            "expires_at,max_expires_at,reason) VALUES "
+            "(%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,"
+            "clock_timestamp()+make_interval(secs=>%s),clock_timestamp()+interval '24 hours',%s) "
+            "RETURNING *",
+            (
+                uuid4(),
+                actor.tenant_id,
+                group["project_id"],
+                actor.id,
+                group["id"],
+                group["lws_uid"],
+                binding["cluster_uid"],
+                binding["namespace"],
+                binding["namespace_uid"],
+                authority["principal_revision"],
+                authority["membership_revision"],
+                values["profile"],
+                values["ttl_seconds"],
+                values["ttl_seconds"],
+                values["reason"],
+            ),
+        ).fetchone()
+        self.event(row, actor, "Requested", values["reason"])
+        return row
+
+    def serving_target(self, actor, values):
+        from gpu_platform.adapters.postgres.serving_access_targets import target
+
+        return target(
+            self.c,
+            actor.tenant_id,
+            values["project_id"],
+            values["serving_group_id"],
+            values["lws_uid"],
+        )
 
     def change(self, row, actor: Actor, action, values):
         state = {

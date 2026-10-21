@@ -21,6 +21,12 @@ class ClusterSessionService:
         return self.signer.binding(), self.provider.descriptor()
 
     def current(self, u, lease):
+        if lease.get("serving_group_id") is not None:
+            raise Problem(
+                "ServingClusterReaderUnavailable",
+                503,
+                "LWS 전용 현재 reader 검증이 필요하며 agent reader를 재사용하지 않습니다.",
+            )
         issuer, binding = self.configured()
         u.access_credentials.require_issuer(lease["tenant_id"], issuer)
         provider = u.reader_providers.get(lease["tenant_id"], binding["id"])

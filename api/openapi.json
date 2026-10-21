@@ -142,13 +142,27 @@
       "AccessLeaseView": {
         "properties": {
           "agent_id": {
-            "format": "uuid",
-            "title": "Agent Id",
-            "type": "string"
+            "anyOf": [
+              {
+                "format": "uuid",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Agent Id"
           },
           "agent_revision": {
-            "title": "Agent Revision",
-            "type": "integer"
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Agent Revision"
           },
           "approved_by": {
             "anyOf": [
@@ -314,10 +328,41 @@
             "title": "Revocation Generation",
             "type": "integer"
           },
+          "serving_group_id": {
+            "anyOf": [
+              {
+                "format": "uuid",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Serving Group Id"
+          },
+          "serving_lws_uid": {
+            "anyOf": [
+              {
+                "format": "uuid",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Serving Lws Uid"
+          },
           "source_id": {
-            "format": "uuid",
-            "title": "Source Id",
-            "type": "string"
+            "anyOf": [
+              {
+                "format": "uuid",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Source Id"
           },
           "state": {
             "enum": [
@@ -422,10 +467,41 @@
             "title": "Revocation Generation",
             "type": "integer"
           },
+          "serving_group_id": {
+            "anyOf": [
+              {
+                "format": "uuid",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Serving Group Id"
+          },
+          "serving_lws_uid": {
+            "anyOf": [
+              {
+                "format": "uuid",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Serving Lws Uid"
+          },
           "source_id": {
-            "format": "uuid",
-            "title": "Source Id",
-            "type": "string"
+            "anyOf": [
+              {
+                "format": "uuid",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Source Id"
           },
           "tenant_id": {
             "format": "uuid",
@@ -3526,6 +3602,12 @@
       },
       "ExecutionObjectEvidence": {
         "properties": {
+          "accounting_authority": {
+            "const": false,
+            "default": false,
+            "title": "Accounting Authority",
+            "type": "boolean"
+          },
           "attempt_id": {
             "format": "uuid",
             "title": "Attempt Id",
@@ -3545,7 +3627,14 @@
           },
           "items": {
             "items": {
-              "$ref": "#/components/schemas/ExecutionObjectView"
+              "anyOf": [
+                {
+                  "$ref": "#/components/schemas/ExecutionObjectView"
+                },
+                {
+                  "$ref": "#/components/schemas/ServingExecutionObjectView"
+                }
+              ]
             },
             "title": "Items",
             "type": "array"
@@ -3583,9 +3672,49 @@
             "title": "Project Id",
             "type": "string"
           },
+          "serving_group_id": {
+            "anyOf": [
+              {
+                "format": "uuid",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Serving Group Id"
+          },
+          "serving_lws_uid": {
+            "anyOf": [
+              {
+                "format": "uuid",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Serving Lws Uid"
+          },
           "source_id": {
-            "format": "uuid",
-            "title": "Source Id",
+            "anyOf": [
+              {
+                "format": "uuid",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Source Id"
+          },
+          "target_kind": {
+            "default": "agent",
+            "enum": [
+              "agent",
+              "serving-group"
+            ],
+            "title": "Target Kind",
             "type": "string"
           },
           "workload_id": {
@@ -10549,6 +10678,69 @@
         "title": "SecretReference",
         "type": "object"
       },
+      "ServingAccessRequest": {
+        "additionalProperties": false,
+        "properties": {
+          "cluster_uid": {
+            "format": "uuid",
+            "title": "Cluster Uid",
+            "type": "string"
+          },
+          "lws_uid": {
+            "format": "uuid",
+            "title": "Lws Uid",
+            "type": "string"
+          },
+          "namespace_uid": {
+            "format": "uuid",
+            "title": "Namespace Uid",
+            "type": "string"
+          },
+          "profile": {
+            "default": "workload-observer",
+            "enum": [
+              "workload-observer",
+              "project-observer"
+            ],
+            "title": "Profile",
+            "type": "string"
+          },
+          "project_id": {
+            "format": "uuid",
+            "title": "Project Id",
+            "type": "string"
+          },
+          "reason": {
+            "maxLength": 256,
+            "minLength": 1,
+            "pattern": "\\S",
+            "title": "Reason",
+            "type": "string"
+          },
+          "serving_group_id": {
+            "format": "uuid",
+            "title": "Serving Group Id",
+            "type": "string"
+          },
+          "ttl_seconds": {
+            "maximum": 3600.0,
+            "minimum": 60.0,
+            "title": "Ttl Seconds",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "reason",
+          "ttl_seconds",
+          "project_id",
+          "serving_group_id",
+          "lws_uid",
+          "cluster_uid",
+          "namespace_uid"
+        ],
+        "title": "ServingAccessRequest",
+        "type": "object"
+      },
       "ServingBackendView": {
         "properties": {
           "created_at": {
@@ -11087,6 +11279,62 @@
           "reason"
         ],
         "title": "ServingEngineProfileRevocation",
+        "type": "object"
+      },
+      "ServingExecutionObjectView": {
+        "properties": {
+          "event_kind": {
+            "enum": [
+              "CommandReceipt",
+              "ObjectUidRecovered",
+              "UidGraphObserved"
+            ],
+            "title": "Event Kind",
+            "type": "string"
+          },
+          "group_id": {
+            "format": "uuid",
+            "title": "Group Id",
+            "type": "string"
+          },
+          "lws_uid": {
+            "format": "uuid",
+            "title": "Lws Uid",
+            "type": "string"
+          },
+          "object_uid": {
+            "format": "uuid",
+            "title": "Object Uid",
+            "type": "string"
+          },
+          "observation_position": {
+            "title": "Observation Position",
+            "type": "integer"
+          },
+          "received_at": {
+            "format": "date-time",
+            "title": "Received At",
+            "type": "string"
+          },
+          "resource": {
+            "enum": [
+              "leaderworkersets",
+              "pods"
+            ],
+            "title": "Resource",
+            "type": "string"
+          }
+        },
+        "required": [
+          "resource",
+          "object_uid",
+          "lws_uid",
+          "group_id",
+          "observation_position",
+          "event_kind",
+          "received_at"
+        ],
+        "title": "ServingExecutionObjectView",
         "type": "object"
       },
       "ServingGatewayBinding": {
@@ -16652,7 +16900,15 @@
           "content": {
             "application/json": {
               "schema": {
-                "$ref": "#/components/schemas/AccessRequest"
+                "anyOf": [
+                  {
+                    "$ref": "#/components/schemas/AccessRequest"
+                  },
+                  {
+                    "$ref": "#/components/schemas/ServingAccessRequest"
+                  }
+                ],
+                "title": "Body"
               }
             }
           },

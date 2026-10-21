@@ -77,6 +77,10 @@ class ExecutionObjects:
                     )
 
     def read(self, lease, attempt_id):
+        if lease.get("serving_group_id") is not None:
+            from gpu_platform.adapters.postgres.serving_access_objects import read
+
+            return read(self.c, lease, attempt_id)
         attempt = self.c.execute(
             "SELECT a.id,a.workload_id,w.submitter_id FROM control.attempts a "
             "JOIN control.workloads w ON w.id=a.workload_id "

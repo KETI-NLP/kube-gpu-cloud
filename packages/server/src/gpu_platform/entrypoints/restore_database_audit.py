@@ -33,7 +33,7 @@ def _dsn(path: Path):
     return value
 
 
-def _table_state(connection):
+def _table_state(connection, *, legacy_access_targets=False):
     tables = connection.execute(
         """SELECT n.nspname AS schema_name,c.relname AS table_name
         FROM pg_class c JOIN pg_namespace n ON n.oid=c.relnamespace
@@ -44,10 +44,22 @@ def _table_state(connection):
     result = {}
     for item in tables:
         name = f"{item['schema_name']}.{item['table_name']}"
+        projection = "to_jsonb(t)"
+        if legacy_access_targets and name == "control.access_leases":
+            if connection.execute(
+                "SELECT 1 FROM control.access_leases WHERE serving_group_id IS NOT NULL "
+                "OR serving_lws_uid IS NOT NULL LIMIT 1"
+            ).fetchone():
+                raise ValueError("new access targets were created during legacy restore upgrade")
+            projection = "(to_jsonb(t)-'serving_group_id'-'serving_lws_uid')"
         rows = connection.execute(
             sql.SQL(
-                "SELECT to_jsonb(t)::text AS body FROM {}.{} AS t ORDER BY to_jsonb(t)::text"
-            ).format(sql.Identifier(item["schema_name"]), sql.Identifier(item["table_name"]))
+                "SELECT {projection}::text AS body FROM {schema}.{table} AS t ORDER BY {projection}::text"
+            ).format(
+                projection=sql.SQL(projection),
+                schema=sql.Identifier(item["schema_name"]),
+                table=sql.Identifier(item["table_name"]),
+            )
         ).fetchall()
         digest = hashlib.sha256()
         for row in rows:

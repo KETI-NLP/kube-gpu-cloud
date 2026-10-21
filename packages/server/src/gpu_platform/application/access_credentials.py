@@ -21,13 +21,15 @@ class AccessGrant:
     lease_id: UUID
     lease_revision: int
     revocation_generation: int
-    source_id: UUID
+    source_id: UUID | None
     cluster_uid: str
     namespace: str
     namespace_uid: str
     profile: str
     expires_at: datetime
     audience: str
+    serving_group_id: UUID | None = None
+    serving_lws_uid: UUID | None = None
 
 
 class AccessCredentialService:
@@ -144,5 +146,7 @@ class AccessCredentialService:
                 lease["profile"],
                 min(lease["expires_at"], issuance["expires_at"]),
                 signer.audience,
+                lease.get("serving_group_id"),
+                lease.get("serving_lws_uid"),
             )
             return consume(grant)

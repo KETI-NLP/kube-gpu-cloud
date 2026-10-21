@@ -1,6 +1,14 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
-## v0.829 후속 현재 — 신원 재생성 없이 접근 입력 공급·worker 비밀 격리
+## v0.829 후속 현재 — 가짜 agent 없는 중앙 LWS 접근 대상 연결
+
+[구현·경계·다음 개발/시험](serving-access-targets.md) · [검증](../evidence/serving-access-targets-2026-10-22.json).
+
+agent 필수 계약에 중앙 LWS를 억지로 맞추지 않고 기존 lease/현재 권한·CAS/멱등/감사·local probe에 중앙 group/attempt/LWS UID를 결속했다. SQL063은 기존 테이블의 배타적 대상/불변 pin만 추가하며 새 회계기/권위/가짜 source0이다. 기록된 최신 Pod 목록(빈 목록 포함)과 실시간 존재를 구별한다. 기존 Job/Pod native session을 잘못 열지 않도록 중앙 대상503·native LWS reader 미완료를 명시한다. 관련21파일790수집/call/통과(신규31)/2370phase/exit0·전체0·871payload/서버wheel1+기존6/새 offline CLI27을 검증했다. 실제 조회/DDL/rollout0·마지막actual062/image5947e17/867 보존이다.
+
+다음은 전용 GET-only LWS/StatefulSet/Pod 현재 UID chain·native gateway와 같은 설치 공식 API/CLI 발급/실조회/거절/철회·재시작이다. 실제063 전환은 기존 승인/대상/영향·DB-owner migrate/check와 대조한다. 초기 실패·확인된 결함 뒤 중단과 최종 통과를 분리하며 반복 준비/승인이나 합성 fixture를 실제 수용으로 치환하지 않는다. P1 실제 S1/GPU/비영 정산·다중노드와 P3 최신 backup/custody·고정 장애/RPO-RTO·최종 안정 전체 회귀·첫 배포판/RC는 미완료다. DB35/Unknown/새 source-tenant 우회0이다.
+
+## v0.829 후속 이력 — 신원 재생성 없이 접근 입력 공급·worker 비밀 격리
 
 [구현·운영 경계](pilot-api-access-inputs.md) · [검증](../evidence/pilot-api-access-inputs-2026-10-22.json).
 

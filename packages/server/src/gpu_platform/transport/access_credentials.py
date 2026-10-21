@@ -43,7 +43,9 @@ class AccessProbe(BaseModel):
     lease_id: UUID
     lease_revision: int
     revocation_generation: int
-    source_id: UUID
+    source_id: UUID | None
+    serving_group_id: UUID | None = None
+    serving_lws_uid: UUID | None = None
     cluster_uid: str
     namespace: str
     namespace_uid: UUID

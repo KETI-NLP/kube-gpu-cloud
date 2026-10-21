@@ -66,22 +66,31 @@ class AccessCredentials:
             "SELECT l.* FROM control.access_leases l "
             "JOIN control.principals p ON p.id=l.principal_id "
             "JOIN control.memberships m ON m.tenant_id=l.tenant_id AND m.project_id=l.project_id AND m.principal_id=p.id "
-            "JOIN control.agents a ON a.id=l.agent_id "
-            "JOIN control.inventory_scopes s ON s.agent_id=a.id "
+            "LEFT JOIN control.agents a ON a.id=l.agent_id "
+            "LEFT JOIN control.inventory_scopes s ON s.agent_id=a.id "
             "JOIN control.principals ap ON ap.id=l.approved_by "
             "WHERE l.tenant_id=%s AND l.id=%s AND l.state='Approved' "
             "AND l.expires_at>clock_timestamp() AND l.policy_version=1 AND l.profile_version=1 "
             "AND NOT p.disabled AND p.revision=l.principal_revision "
             "AND m.active AND m.revision=l.membership_revision "
-            "AND NOT a.disabled AND a.revision=l.agent_revision "
+            "AND (l.serving_group_id IS NOT NULL OR (NOT a.disabled AND a.revision=l.agent_revision "
             "AND a.project_id=l.project_id AND a.tenant_id=l.tenant_id "
             "AND a.source_id=l.source_id AND a.cluster_uid=l.cluster_uid AND a.namespace=l.namespace "
-            "AND s.namespace_uid=l.namespace_uid AND NOT ap.disabled AND ap.policy_admin "
+            "AND s.namespace_uid=l.namespace_uid)) AND NOT ap.disabled AND ap.policy_admin "
             "AND ap.revision=l.approver_revision",
             (tenant_id, lease_id),
         ).fetchone()
         if not row or (principal_id is not None and row["principal_id"] != principal_id):
             raise Problem("AccessLeaseUnavailable", 403, "현재 접근 승인이 필요합니다.")
+        if row["serving_group_id"] is not None:
+            from gpu_platform.adapters.postgres.serving_access_targets import current
+
+            try:
+                current(self.c, row)
+            except Problem:
+                raise Problem(
+                    "AccessLeaseUnavailable", 403, "현재 LWS 접근 승인이 필요합니다."
+                ) from None
         return row
 
     def issue(self, row, binding, token_hash):

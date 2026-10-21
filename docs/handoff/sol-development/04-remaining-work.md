@@ -1,6 +1,14 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
-## v0.829 후속 현재 — API 접근 공급 완료·다음은 LWS 제한 target 연결
+## v0.829 후속 현재 — 중앙 LWS 승인/기록 target 완료·다음은 native reader
+
+[구현·운영·경계](../../design/serving-access-targets.md) · [검증](../../evidence/serving-access-targets-2026-10-22.json).
+
+P2 중앙 target의 독립 로컬 구현은 완료했다. 기존 승인·권한 재검사/CAS/멱등/감사·local probe에 group/attempt/LWS/namespace UID를 연결하고 SQL063의 배타적 대상·불변 pin을 적용했다. 기록된 receipt/최신 Pod 목록만 투영하며 가짜 agent/source·회계기·Job/rank·실시간 존재/반환 추정0이다. legacy native session은 중앙 대상503·**실제 LWS reader/gateway 여정은 미완료**다. 관련21파일790수집/call/통과·신규31/2370phase/exit0·전체0·871payload/offline CLI27/보호 자료 보존이다. 개발063과 마지막실제062/image5947e17/867을 구별하며 이번 실제 조회/DDL/rollout0이다.
+
+**다음 P2:** 전용 GET-only 신원의 LWS/StatefulSet/Pod 현재 UID chain·reader/provider·DB session/native gateway→같은 설치 공식 API/CLI 요청/승인/발급/실제 조회/비소유자·주소/CA·UID 교체 거절/철회·재시작이다. 쓰기 route 신원·합성 reader를 대체 수용하지 않는다. 실제063 설치 전 기존 승인·대상/UID/영향과 DB-owner migrate/check를 검증한다. **남은 필수 P1/P3:** 적격 원래 복구 또는 구체 공유 물리 위험 분리 경계의 원래 source-S1/GPU/LWS 비영 중앙 정산·지원 다중노드, 최신 백업/custody·고정 동시/in-flight 장애/RPO-RTO·최종 안정 전체 회귀다. 기존 승인/완료 작업 반복·DB35/Unknown/새 tenant-source 우회0·첫 배포판 미완료다.
+
+## v0.829 후속 이력 — API 접근 공급 완료·다음은 LWS 제한 target 연결
 
 [구현·운영·경계](../../design/pilot-api-access-inputs.md) · [검증](../../evidence/pilot-api-access-inputs-2026-10-22.json).
 

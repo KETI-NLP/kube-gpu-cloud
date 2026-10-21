@@ -20,6 +20,16 @@ class ExecutionObjectView(BaseModel):
     command_hash: str
 
 
+class ServingExecutionObjectView(BaseModel):
+    resource: Literal["leaderworkersets", "pods"]
+    object_uid: UUID
+    lws_uid: UUID
+    group_id: UUID
+    observation_position: int
+    event_kind: Literal["CommandReceipt", "ObjectUidRecovered", "UidGraphObserved"]
+    received_at: datetime
+
+
 class ExecutionObjectEvidence(BaseModel):
     lease_id: UUID
     lease_revision: int
@@ -27,13 +37,17 @@ class ExecutionObjectEvidence(BaseModel):
     workload_id: UUID
     project_id: UUID
     principal_id: UUID
-    source_id: UUID
+    source_id: UUID | None
+    serving_group_id: UUID | None = None
+    serving_lws_uid: UUID | None = None
+    target_kind: Literal["agent", "serving-group"] = "agent"
+    accounting_authority: Literal[False] = False
     cluster_uid: str
     namespace: str
     namespace_uid: UUID
     evidence_state: Literal["Recorded", "Unavailable"]
     live_observation: Literal[False]
-    items: list[ExecutionObjectView]
+    items: list[ExecutionObjectView | ServingExecutionObjectView]
 
 
 def register_execution_objects(app, service, run, token):

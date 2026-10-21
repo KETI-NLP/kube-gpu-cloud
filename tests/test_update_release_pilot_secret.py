@@ -13,7 +13,7 @@ def encoded(value):
     return base64.b64encode(value).decode()
 
 
-def config(*, release="old", oidc="old", api="old", schema_version=62):
+def config(*, release="old", oidc="old", api="old", schema_version=63):
     return {
         "contract": "gpu-platform-pilot-deployment/v1",
         "schema_version": schema_version,
@@ -29,7 +29,7 @@ def objects():
     namespace = "pilot"
     uid = str(uuid4())
     old = config()
-    new = config(release="new", oidc="new", api="new", schema_version=62)
+    new = config(release="new", oidc="new", api="new", schema_version=63)
     current = {
         "apiVersion": "v1",
         "kind": "Secret",
@@ -81,7 +81,7 @@ def test_prepare_replaces_only_auth_release_tls_and_removes_static_route_token()
     assert data["db-ca.pem"] == current["data"]["db-ca.pem"]
     assert data["migration.dsn"] == current["data"]["migration.dsn"]
     assert data["cursor.secret"] == current["data"]["cursor.secret"]
-    assert merged["schema_version"] == 62
+    assert merged["schema_version"] == 63
     assert "route.token" not in data
     assert summary["database_ca_preserved"] is True
     assert summary["dsn_values_preserved"] is True

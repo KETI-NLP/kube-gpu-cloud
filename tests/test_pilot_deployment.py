@@ -166,7 +166,7 @@ def deployment(tmp_path):
         "contract": PILOT_CONTRACT,
         "profile": "pilot",
         "deployment_id": str(uuid4()),
-        "schema_version": 62,
+        "schema_version": 63,
         "auth_mode": "oidc-access-token",
         "oidc": {
             "issuer": "https://identity.example.test/realm/gpu",
@@ -558,9 +558,9 @@ def test_cli_deployment_error_redacts_database_credentials(tmp_path):
 
 
 def test_schema_verification_readiness_and_registered_only_fallback(h):
-    assert verify_schema(h.dsn) == 62
+    assert verify_schema(h.dsn) == 63
     with psycopg.connect(h.dsn, row_factory=dict_row) as connection:
-        assert verify_schema_connection(connection) == 62
+        assert verify_schema_connection(connection) == 63
         connection.execute(
             "UPDATE public.schema_migrations SET checksum='tampered' WHERE name='057_operating_bootstrap.sql'"
         )
@@ -615,7 +615,7 @@ def test_pilot_database_roles_are_distinct_idempotent_and_cannot_use_fake_runtim
         )
     for role in PROCESS_ROLES[1:]:
         dsn = h.dsn + f" user={principals[role]} dbname={database} password=password-{suffix}"
-        assert verify_schema(dsn) == 62
+        assert verify_schema(dsn) == 63
         with psycopg.connect(dsn) as connection:
             assert connection.execute("SELECT count(*) FROM control.tenants").fetchone()[0] == 0
             assert (
@@ -673,15 +673,15 @@ def test_pilot_role_check_is_read_only_repeatable_concurrent_and_current(pilot_r
     with ThreadPoolExecutor(max_workers=8) as pool:
         assert (
             list(pool.map(lambda n: verify_pilot_role(dsns["api"], principals, "api"), range(16)))
-            == [62] * 16
+            == [63] * 16
         )
     for role, dsn in dsns.items():
-        assert verify_pilot_role(dsn, principals, role) == 62
+        assert verify_pilot_role(dsn, principals, role) == 63
         assert (
             verify_pilot_role(
                 dsn + " options='-c default_transaction_read_only=on'", principals, role
             )
-            == 62
+            == 63
         )
     with pytest.raises(ValueError, match="identity or role separation"):
         verify_pilot_role(dsns["worker"], principals, "api")
@@ -717,7 +717,7 @@ def test_pilot_role_check_rejects_effective_privilege_drift_without_repair(
 ):
     admin, _, principals = pilot_role_database
     dsn = admin + f" user={principals['api']}"
-    assert verify_pilot_role(dsn, principals, "api") == 62
+    assert verify_pilot_role(dsn, principals, "api") == 63
     with psycopg.connect(admin) as connection:
         connection.execute(sql.SQL(drift).format(sql.Identifier(principals["api"])))
     # A fresh connection / repeated check must still reject, not provision grants.
@@ -800,13 +800,13 @@ def test_restored_data_match_does_not_hide_stripped_runtime_grants(pilot_role_da
         candidate_credential = private(tmp_path / "restored.dsn", candidate)
         data = verify_restored_database(candidate_credential, snapshot, before["snapshot_sha256"])
         assert data["restore_quarantined"] and not data["normal_process_start_allowed"]
-        assert verify_schema(candidate) == 62
+        assert verify_schema(candidate) == 63
         api = admin + f" dbname={name} user={principals['api']}"
         with pytest.raises((ValueError, psycopg.errors.InsufficientPrivilege)):
             verify_pilot_role(api, principals, "api")
         # An explicit existing owner provisioning step, never an automatic check repair.
         provision_pilot_roles(candidate, principals)
-        assert verify_pilot_role(api, principals, "api") == 62
+        assert verify_pilot_role(api, principals, "api") == 63
         assert verify_restored_database(candidate_credential, snapshot, before["snapshot_sha256"])
     finally:
         with psycopg.connect(admin, autocommit=True) as connection:
@@ -902,7 +902,7 @@ def test_pilot_migrate_and_check_use_verify_full_tls_and_distinct_roles(tmp_path
             return json.loads(result.stdout)
 
         migrated = command("migrate")
-        assert migrated["schema_version"] == 62 and migrated["runtime_roles_verified"] == 4
+        assert migrated["schema_version"] == 63 and migrated["runtime_roles_verified"] == 4
         spec_file = private(tmp_path / "bootstrap.json", json.dumps(bootstrap))
         applied = subprocess.run(
             [

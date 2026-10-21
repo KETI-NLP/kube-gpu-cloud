@@ -2,7 +2,9 @@
 
 ## 현재 상태
 
-최신 [API 접근 자격 공급·runtime 비밀 격리](docs/design/pilot-api-access-inputs.md)는 기존 bundle/신원을 보존한 private 사본과 역할별 Secret 마운트를 구현했다. 관련8파일463수집/실행/통과(신규41)·전체0·실제 변경0이며 초기 관리자 Job의 full mount는 유지한다. 기존 wheel7/868 payload는 동일해 재빌드하지 않았다. 다음은 가짜 agent 없는 중앙 LWS 제한 target 연결·같은 설치의 공급/CAS와 실제 발급/조회/거절/철회·재시작이다. [검증](docs/evidence/pilot-api-access-inputs-2026-10-22.json). 첫 배포판/RC는 미완료다.
+최신 [중앙 사용자 LWS 접근 대상 연결](docs/design/serving-access-targets.md)은 가짜 agent/source 없이 기존 승인·현재 권한·CAS/감사·local probe와 기록된 LWS/Pod UID 진단을 연결했다. 개발 schema063/전체871 payload·서버 wheel1 재빌드/기존6재사용·새 offline CLI27, 관련21파일790수집/call/통과(신규31)/2370phase·전체0이다. 실제 재조회/DB DDL/rollout0·마지막 실제 schema062/image5947e17/867은 보존하며 **native LWS reader는 미완료**다. 다음은 전용 GET-only 신원의 LWS/StatefulSet/Pod 현재 UID chain·native gateway와 같은 설치의 공식 API/CLI 발급/실제 조회/거절/철회·재시작 수용이다. [검증](docs/evidence/serving-access-targets-2026-10-22.json). P1 실제 S1/GPU/비영 정산·다중노드와 P3/최종 전체 회귀·첫 배포판/RC는 미완료다.
+
+직전 [API 접근 자격 공급·runtime 비밀 격리](docs/design/pilot-api-access-inputs.md)는 기존 bundle/신원을 보존한 private 사본과 역할별 Secret 마운트를 구현했다. 관련8파일463수집/실행/통과(신규41)·전체0·실제 변경0이며 초기 관리자 Job의 full mount는 유지한다. 당시 wheel7/868 payload는 동일해 재빌드하지 않았다. [검증](docs/evidence/pilot-api-access-inputs-2026-10-22.json).
 
 현재 개발 기준과 실제 수용 범위는 [최신 status](docs/design/status.md)와 [남은 필수 티켓](docs/handoff/sol-development/04-remaining-work.md)을 우선한다. v0.829 후속의 현재 pilot은 `local-v0829-authority-5947e17`이다. 실제 TLS/import/CPU smoke·제품4개 CAS/Ready·역할 격리/공식 설치 check·배포 전후 API32/Unknown 보존을 수용했다. [검증](docs/evidence/pilot-authority-rollout-2026-10-22.json). 실제 사용자 GPU/S1·비영 정산·다중노드와 동일P2/P3/RC는 미완료다. 아래 버전별 다음 작업은 과거 이력이며 현재 착수점으로 반복하지 않는다.
 

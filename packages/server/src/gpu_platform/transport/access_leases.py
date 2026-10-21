@@ -30,20 +30,31 @@ class AccessRequest(AccessRenew):
     ] = "workload-observer"
 
 
+class ServingAccessRequest(AccessRenew):
+    project_id: UUID
+    serving_group_id: UUID
+    lws_uid: UUID
+    cluster_uid: UUID
+    namespace_uid: UUID
+    profile: Literal["workload-observer", "project-observer"] = "workload-observer"
+
+
 class AccessLeaseView(BaseModel):
     id: UUID
     position: int
     tenant_id: UUID
     project_id: UUID
     principal_id: UUID
-    agent_id: UUID
-    source_id: UUID
+    agent_id: UUID | None
+    source_id: UUID | None
+    serving_group_id: UUID | None = None
+    serving_lws_uid: UUID | None = None
     cluster_uid: str
     namespace: str
     namespace_uid: UUID
     principal_revision: int
     membership_revision: int
-    agent_revision: int
+    agent_revision: int | None
     profile: Literal[
         "workload-observer", "project-observer", "workload-log-reader", "project-log-reader"
     ]
@@ -109,7 +120,7 @@ def register_access_leases(app, service, run, token, key, sessions=None):
 
     @app.post(path, response_model=AccessLeaseView, status_code=201)
     def request(
-        body: AccessRequest,
+        body: AccessRequest | ServingAccessRequest,
         response: Response,
         authorization: str | None = Header(default=None),
         idempotency_key: str | None = Header(default=None),

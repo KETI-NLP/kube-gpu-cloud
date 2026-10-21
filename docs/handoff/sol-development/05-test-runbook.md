@@ -1,6 +1,16 @@
 # 05 — 개발·시험·빌드·증거 기록 실행 안내
 
-## v0.829 후속 현재 — 접근 입력 공급·mount 격리/중단·경쟁·재시작 회귀
+## v0.829 후속 현재 — 중앙 LWS 승인·UID 진단/설치063·복원 회귀
+
+[계약·시험 상세](../../design/serving-access-targets.md) · [검증](../../evidence/serving-access-targets-2026-10-22.json).
+
+**최종21파일790수집/실제 call790/통과790(신규31·기존759)·2370phase·1057.118초·실패/오류/skip0·경고2·원래 pytest/driver exit0**다. 새 /tmp/g89t.IeYmzq4e PostgreSQL만 사용했고 종료 postmaster.pid0·source3935 전후 동일이다. collection/모든phase/JUnit/종료 기록·파일 목록은 private 감사140참조로 봉인했다. 신규31은 test_serving_access_targets.py의 lifecycle/local probe·권한 drift/철회·재구성·잘못된 대상/혼합 입력·8개 동시 요청/승인CAS·불변 대상/최신 빈 목록·기형 UID/기한·별도 project 승인·legacy native 거절/역사 mask 금지다. 기존 access/credential/object/session/user-LWS/restore/설치·공급/role/TLS759개와 실행했다. 전체 프로젝트 수집/실행0이다.
+
+candidate25수집/21통과/4실패, candidate2 790수집/93call/91통과/2실패·exit2, smoke는3수집/2통과/1setup오류, smoke2 3통과, 첫final790수집/13call/13통과·exit2, smoke3 3통과를 최종에 합산하지 않는다. candidate2는 확인된 실패 뒤, 첫final은 역사 dump TOC의 sequence 누락 확인 뒤 SIGINT이며 관측 timeout 중단이 아니다. fixture UPDATE 도우미·현재 회원 준비·최대 수명 clamp·역사 열/sequence를 보정한 후 final2가790통과다.
+
+ruff/format·서버15 mypy·스크립트7의 module/standalone scoped mypy(imported body silent)·design/OpenAPI/diff 각0이며 저장소 전체 typecheck 주장은 없다. 서버wheel1 재빌드/기존6 SHA재사용·871payload/RECORD/metadata·새 offline 제품7/의존31/CLI27/모듈39를 검증했다. 실제 Kubernetes/native/image/DB DDL·GPU 수용0·마지막actual062는 보존하며 합성063 시험과 구별한다. 다음 시험은 전용 현재 UID-chain reader/native gateway·같은 설치 공식 API/CLI 실조회/거절/철회/재시작이고 P1/P3/최종 전체 회귀는 별도다.
+
+## v0.829 후속 이력 — 접근 입력 공급·mount 격리/중단·경쟁·재시작 회귀
 
 [계약·명령·범위](../../design/pilot-api-access-inputs.md) · [검증](../../evidence/pilot-api-access-inputs-2026-10-22.json).
 

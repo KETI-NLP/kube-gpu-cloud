@@ -1,4 +1,14 @@
-# v0.829 후속 현재 — API 접근 자격 공급·runtime Secret 마운트 격리 구현
+# v0.829 후속 현재 — 중앙 사용자 LWS 접근 대상·기존 승인/기록 조회 연결
+
+[계약·구현·다음 개발/시험](serving-access-targets.md) · [검증](../evidence/serving-access-targets-2026-10-22.json).
+
+agent 없는 중앙 user-lws-v1 group/attempt/LWS·namespace UID를 기존 접근 승인·현재 주체/회원/승인자·단기 local probe·CAS/멱등/불변 감사에 연결했다. 가짜 agent/source·회계기·물리 권위는 만들지 않는다. SQL063은 기존 lease의 배타적 대상·불변 pin만 추가한다. 원래 receipt/최신 Pod UID(빈 목록 포함)의 **기록 진단**이며 Job/rank/실시간 존재·반환을 추정하지 않는다. 기존 agent session의 중앙 대상은 명시503·native LWS reader는 미완료다.
+
+생산23/TEST8/OpenAPI·**최종 관련21파일790수집/실제 call790/통과790(신규31·기존759)·2370phase·1057.118초·실패/오류/skip0·경고2·원래 pytest/driver exit0**다. 신규 경쟁/철회·재구성/현재 권한·대상 변조와 기존 설치/복구/역할/TLS를 새 /tmp PostgreSQL에서 검증했다. 전체 수집/실행0·초기 실패/확인된 결함 뒤 SIGINT와 smoke 합산0이다. source3935 전후 동일·871 payload/서버wheel1+기존6/새 offline 제품7·의존31·CLI27, SQL001..062/lock/원본11/동결45·직전56/감사140 보존이다. 개발063 설치·053→063 복원/NULL 열 비교를 맞췄지만 **실제 재조회/DDL/rollout0·마지막 actual062/image5947e17/867**이다. updater는 migration을 수행하지 않는다. DB35/Unknown·키/host/GPU 변경0·첫 배포판/RC 미완료다.
+
+**다음 P2 개발·시험:** 전용 GET-only 신원의 중앙 LWS/StatefulSet/Pod 현재 UID chain·reader/provider·DB session/native gateway→같은 설치 공식 API/CLI 요청/승인/발급/실제 조회/비소유자·주소/CA·UID 교체 거절/철회·재시작이다. 쓰기 route 신원이나 합성 reader로 대체하지 않는다. 실제 전환 전 기존 승인·대상/UID/영향·DB-owner migrate/check를 대조한다. P1 원래 source-S1/GPU/LWS 비영 중앙 정산·다중노드와 P3 최신 백업/custody·고정 장애/RPO-RTO·최종 안정 전체 회귀는 남는다. 완료 작업/같은 승인 반복·새 source/tenant/SQL/timeout Unknown 우회0이다.
+
+# v0.829 후속 이력 — API 접근 자격 공급·runtime Secret 마운트 격리 구현
 
 [계약·운영·다음 티켓](pilot-api-access-inputs.md) · [검증](../evidence/pilot-api-access-inputs-2026-10-22.json).
 

@@ -92,7 +92,7 @@ def fixture_secret(tls):
     config = {
         "contract": "gpu-platform-pilot-deployment/v1",
         "profile": "pilot",
-        "schema_version": 62,
+        "schema_version": 63,
         "release": {"manifest_sha256": "a" * 64},
         "database": {
             "ca_sha256": hashlib.sha256(b"fixture-db-ca").hexdigest(),
