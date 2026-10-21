@@ -1,4 +1,14 @@
-# v0.829 후속 현재 — pilot 중앙 검증기 안전 기본값·원래 Unknown 증거 공백 확인
+# v0.829 후속 현재 — 안전 기본값의 offline 이미지 완성·원래 journal 범위 확인
+
+[범위·다음 개발/시험](pilot-authority-default.md#후속-offline-이미지와-양-노드-보존-journal-확인) · [검증](../evidence/pilot-authority-image-2026-10-22.json).
+
+추가 승인을 기다리지 않고 같은 개발 클러스터의 현재 주체/노드 UID·boot/helper/exec 권한을 확인했다. 양 노드의 명시 `/var/lib/gpu-platform` 보존 범위에서 journal108개/282행을 read-only로 대조했고 원래 attempt/group/workload/deployment/LWS UUID 일치는0이었다. payload/cache/rootfs 제외·링크 미추적·외부 archive 미조사이므로 모든 원문의 부재나 물리 반환/정산 권위가 아니다. 파일 전후 SHA·두 조회 간 SHA 일치, 쓰기/새 source/재전송/GPU/PG 접촉0이다. 이전 중앙 GET 공백을 다시 전체 노드 부재로 확대하지 않는다.
+
+직전 수정의 현재 wheel7/제품867을 기존 base만으로 network=none/pull=false 빌드했다. 새 image `local-v0829-authority-5947e17`/config ID `bce96d73715dc9245fcb7f03271fd5434bd744cddae643bd1af3066c039f03ed`에서 전체 payload·dependency31/CLI27·설치된 안전 기본값/중요 import 검증을 통과했다. 기존 image35를 보존했고 반입/rollout은0이다. **관련4파일350 수집/실제 call350/통과350·1050 phase·20.87초·실패/오류/skip0·경고2·원래 pytest/driver exit0**다. 최초 runner 부모 경로 누락은 별도35통과/315setup오류로 보존·합산0이다. source2107 불변·생산/TEST 변경0·SQL62/lock/원본11/동결45/직전114 봉인 보존·새 PG pidfile0·감사207이다. 전체 프로젝트 수집/실행0·RC/첫 배포판 미완료다.
+
+**다음 독립 P2 공급·시험:** 새 이미지를 기존 승인 TLS→workstation1 containerd→ref/content/CPU smoke 경로로 반입하고 기존 공식 Secret/four-Deployment CAS로 반영한다. 같은 설치의 실제 분리 DB 역할/check·API/CLI/worker 회귀·원래 UID·기존 Unknown/Credit 보존을 검증한다. 이 공급 작업을 원래 Unknown 복구나 신규 GPU admission에 종속시키지 않는다. **P1-O3/R2-A:** 적격 원래 자료 또는 구체 공유 물리 위험 분리를 수용해야 실제 source-S1/GPU/비영 정산·다중노드로 진행할 수 있다. 구체 새 보관 위치/상태 변화 없이 완료한 journal 탐색·node 준비/OS/ALL·같은 승인을 반복하지 않는다. 이후 동일P2 사용자/복구→고정P3/RC·최종 안정 source 전수다. DB35/Unknown 우회0이다.
+
+# v0.829 후속 이력 — pilot 중앙 검증기 안전 기본값·원래 Unknown 증거 공백 확인
 
 [계약·실패 재현·실제 경계](pilot-authority-default.md) · [검증](../evidence/pilot-authority-default-2026-10-22.json).
 

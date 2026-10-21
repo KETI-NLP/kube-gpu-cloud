@@ -1,6 +1,12 @@
 # GPT-5.6-Sol High 개발 인계서
 
-## v0.829 후속 현재 — pilot 중앙 검증기 기본값 보정
+## v0.829 후속 현재 — 수정의 offline 이미지 검증 완료
+
+[현재 범위·다음 개발/시험](../../design/pilot-authority-default.md#후속-offline-이미지와-양-노드-보존-journal-확인) · [검증](../../evidence/pilot-authority-image-2026-10-22.json).
+
+현재 wheel7/867·기존 base로 새 image `local-v0829-authority-5947e17`를 offline 빌드·전체 payload/CLI27·설치된 authority 기본값을 검증했다. 기존 image35 보존·관련350 수집/call/통과·1050 phase/exit0다. 최초 runner setup 오류는 별도 보존·합산0, 전체/실제 반입/rollout/RC0이다. 양 노드의 명시 보존 journal108/282행에서 원래 실행 UUID를 찾지 못했지만 모든 경로 부재나 반환 증거는 아니다. source/보호 자료/DB35/Unknown 보존·생산/TEST 변경0이다. 다음은 P1 과거 복구와 독립적으로 기존 승인 TLS/import/CPU smoke·공식 CAS rollout/실제 설치·역할/API/worker 보존을 수용한다. P1 실제 source-S1/GPU/비영 정산·다중노드와 동일P2/P3/RC는 남으며 [04 최신 티켓](04-remaining-work.md)을 따른다.
+
+## v0.829 후속 이력 — pilot 중앙 검증기 기본값 보정
 
 [계약·실제 증거·다음 작업](../../design/pilot-authority-default.md) · [검증](../../evidence/pilot-authority-default-2026-10-22.json).
 

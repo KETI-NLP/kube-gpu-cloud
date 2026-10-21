@@ -1,6 +1,16 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
-## v0.829 후속 현재 — pilot authority 기본값 보정·원래 실행의 연결 증거 공백
+## v0.829 후속 현재 — offline 이미지 검증 완료·다음은 독립 실제 공급
+
+[범위·미완료](../../design/pilot-authority-default.md#후속-offline-이미지와-양-노드-보존-journal-확인) · [검증](../../evidence/pilot-authority-image-2026-10-22.json).
+
+현재 source2107/제품867·wheel7의 새 offline image `local-v0829-authority-5947e17`를 완성했다. network none/pull false·전체 설치 payload/dependency31/CLI27·설치된 authority 기본값 검증·기존 image35 보존, 관련4파일350 수집/call/통과·1050 phase·20.87초·exit0다. 최초 runner 경로 setup315오류/35통과는 별도 보존한다. 생산/TEST 변경0·전체 수집/실행0·실제 반입/rollout/RC0이다.
+
+같은 승인 두 노드의 보존 journal108/282행을 readonly로 확인했으나 원래 실행 UUID 일치0이다. 명시 제외 경로/외부 archive까지 부재로 주장하거나 현재 기록을 소급 서명하지 않는다. 새 source·host/DB/GPU/Unknown 변경0·보호 자료/직전114 봉인 보존·감사207이다.
+
+**다음 P2 독립 공급:** 기존 승인 TLS 전송→workstation1 containerd import→ref/content/CPU smoke→기존 공식 Secret/제품4개 CAS rollout→실제 분리 DB 역할·설치 check/API/CLI/worker·UID/Unknown 보존을 수용한다. 이 작업은 P1 과거 복구를 기다릴 이유가 없다. **P1-O3/R2-A:** 적격 원래 복구 또는 구체 공유 물리 위험 분리·현재 scope→하나의 원래 live frame/source-S1/Raw/archive/headACK·유실/재시작→같은 사용자 실제 GPU/LWS 비영 정산/다중노드가 남는다. 구체 새 자료/상태 변화 없는 동일 journal 탐색·준비/OS/ALL·승인 반복0·DB35/Unknown 우회0·첫 배포판 미완료다. 이후 동일P2 사용자/복구→고정P3/RC·최종 안정 source 전수다.
+
+## v0.829 후속 이력 — pilot authority 기본값 보정·원래 실행의 연결 증거 공백
 
 [계약·실제 경계](../../design/pilot-authority-default.md) · [검증](../../evidence/pilot-authority-default-2026-10-22.json).
 

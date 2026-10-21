@@ -1,6 +1,16 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
-## v0.829 후속 현재 — 설정 누락에 의한 중앙 증거 검증 비활성화 제거
+## v0.829 후속 현재 — 완료한 탐색 종료·독립 배포 공급 경로 계속
+
+[범위·후속 계획](pilot-authority-default.md#후속-offline-이미지와-양-노드-보존-journal-확인) · [검증](../evidence/pilot-authority-image-2026-10-22.json).
+
+양 노드의 명시 보존 journal108/282행에서 원래 실행 UUID를 찾지 못했다. 이 범위의 같은 탐색을 반복하거나 새 서명을 과거 증거로 만들지 않는다. 추가 승인 문제가 아닌 P1의 원래 적격 증거/구체 공유 물리 위험 분리 문제와 독립적인 서버 공급을 구분한다.
+
+직전 수정의 현재 wheel7/867·기존 base만으로 offline image `local-v0829-authority-5947e17`를 완성하고 전체 설치 payload/dependency31/CLI27·설치된 기본값·관련350 수집/call/통과·1050 phase/exit0를 확인했다. 기존 image35/source2107·보호 자료/직전114 봉인 보존, 첫 runner 경로 setup 오류는 별도다. 생산/TEST 변경0·전체/반입/rollout/RC0이다.
+
+다음은 P1 과거 복구를 선행조건으로 추가하지 않고 기존 승인 TLS/containerd import/ref-content/CPU smoke→공식 Secret/제품4개 CAS rollout→실제 역할/check/API/CLI/worker·UID/Unknown 보존을 수용한다. P1 실제 source-S1/GPU/비영 정산·다중노드→동일P2 사용자/복구→고정P3/RC·최종 안정 전수는 별도 미완료다. 같은 승인/완료 준비·OS/ALL 반복, 새 회계·선택 기능·Unknown/DB35 우회0이다.
+
+## v0.829 후속 이력 — 설정 누락에 의한 중앙 증거 검증 비활성화 제거
 
 [최소 보정·실제 경계](pilot-authority-default.md) · [검증](../evidence/pilot-authority-default-2026-10-22.json).
 

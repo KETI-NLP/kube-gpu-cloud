@@ -72,3 +72,50 @@ prefix를 바꾸거나 새 서버 wheel을 그 prefix에 덮어쓰지 않았다.
 source-S1/Raw/archive/headACK·응답 유실/재전송/재시작→같은 사용자 GPU/LWS 비영 중앙 정산·지원 다중노드→
 동일 설치P2 공식 사용자/복구→고정P3/RC·RPO/RTO·최종 안정 source 전수를 수용한다. 완료한 node 준비/
 OS/ALL·같은 승인·닫힌 owner 시험을 반복하지 않으며 첫 팀 배포판은 미완료다.
+
+## 후속 offline 이미지와 양 노드 보존 journal 확인
+
+2026-10-22 / 기준 `5947e17` / 생산·TEST 소스 변경0.
+[후속 검증](../evidence/pilot-authority-image-2026-10-22.json).
+
+이전 group GET의 연결 공백과 노드 전체 원문 부재를 구분하기 위해 같은 승인 범위에서 현재
+주체·cluster/namespace/node/helper UID·boot·exec 권한을 확인했다. 기존 helper의 read-only host mount로
+`/var/lib/gpu-platform` 아래 최대 깊이7의 보존 경로를 읽었다. 링크는 따라가지 않았고 Python/설치
+payload·이미지/rootfs·CNI/native·uv-cache 등 명시 목록은 제외했다. 최종 탐색의 한계 도달/읽기 실패는0이다.
+workstation1은752디렉터리/1786파일 중 journal79/242행, Spark는634/1283 중29/40행이었다.
+SQLite는 mode=ro/query_only/trusted_schema=OFF·DELETE journal·sidecar 부재·전후 pin/bytes/SHA를
+대조하고 알려진 scope/identity/records/events/snapshots/acks/quarantine/facts/batches/archive_witnesses만
+조회했다. 두 순차 조회의108 SHA도 일치했다. 최종 미검사 테이블0이며 raw/자격 값은 출력·보존하지 않았다.
+
+원래 attempt/group/workload/deployment/LWS의5 UUID가 알려진 원문·envelope·scope·receipt 열에서
+발견되지 않았다. 이는 진단 검색이지 모든 JSON 의미/서명의 검증, 제외 경로·외부 archive 부재나
+NeverAllocated/driver/end/fence/반환 권위가 아니다. 재전송/새 source/과거 서명·host/GPU/PG/제품 변경0이다.
+이번에 group/Credit GET을 다시 수행하지 않았으므로 이전 GET 시각의 상태를 새로운 조회로 부르지 않는다.
+초기 도구 이름과 표준 inspect 모듈 충돌, 상세 stderr를 보존하지 못한 최초 원격 exit1,
+후속 캐시 탐색 한계와 legacy archive 테이블의 초기 거절을 구분했다. 최초 원격 실패의 유일 원인은
+확정하지 않았으며, 최초 불완전 탐색의0을 부재 근거로 쓰지 않았다.
+
+직전 검증 wheel7을 재빌드하지 않고 기존 검토 base config ID를 확인해 공식 Containerfile로
+network=none/pull=false 이미지를 빌드했다. 현재 source2107·설치payload867은 그대로이며
+`gpu-platform-pilot-runtime:local-v0829-authority-5947e17`의 config ID는
+`sha256:bce96d73715dc9245fcb7f03271fd5434bd744cddae643bd1af3066c039f03ed`다.
+이는 registry digest/실제 rollout/RC가 아니다. 공식 이미지 검증기는 nonroot10001·read-only rootfs·
+cap-drop ALL/NoNewPrivs·host mount0·network none에서 전체 payload/dependency31·CLI27·pip check를
+통과했다. 설치된 selector의 pilot 누락/명시값·local null·미지원값 거절과 중요 모듈을 확인했고
+이전 image35를 보존했다. tar314394624bytes/gzip131966589bytes를 내보내 SHA·config·태그·gzip 원문을 대조했다.
+
+같은 고정 source의 이미지·offline 설치·CAS rollout 관련4파일은350 수집/실제 call350/통과350·
+1050 phase·20.87초·실패/오류/skip0·경고2·원래 pytest/driver exit0다. literal collection/모든 phase/
+JUnit/source 전후 일치·새 PG pidfile0을 확인했다. 최초 runner의 미생성 부모 경로는 수집350 중
+call35통과/315setup오류·exit1이며 같은 소스의 새 mktemp 부모 경로에서 정정했다. 두 cohort를 합산하지
+않는다. 전체 프로젝트 수집/실행0이고 native/capsule/클러스터 반입·rollout/S1/GPU/정산0이다.
+Dockerfile의 기존 InvalidDefaultArgInFrom 경고1은 보존했으며 실제 명시 base ID/레이어 검사는 통과했다.
+
+보호 자료·이전114봉인·현재 source2107을 보존한 후속 감사207의 SHA는
+`8f49cc5955289fe0111e8c2106fb5c4c6976f44c4b624c44a605a71964b07b5f`다.
+다음 독립 작업은 기존 승인 TLS/import/CPU smoke와 공식 Secret/four-Deployment CAS rollout·
+같은 설치의 실제 역할/check/API/CLI/worker 및 기존 Unknown 보존이다. 과거 실행 복구를 공급의
+선행조건으로 추가하지 않는다. P1 실제 admission은 여전히 적격 원래 복구 또는 구체 공유 물리 위험 분리가
+필요하며 이를 새 source/project로 우회하지 않는다. 구체 새 자료/상태 변화 없이 같은 journal 탐색·완료
+설치 준비·OS/ALL·승인을 반복하지 않는다. P1 실제 source-S1/GPU/비영 정산/다중노드→동일P2 사용자/복구→
+고정P3/RC·최종 안정 source 전수는 미완료다.

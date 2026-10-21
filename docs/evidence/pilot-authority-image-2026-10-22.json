@@ -1,0 +1,77 @@
+{
+  "base_commit": "5947e17c98b36373674af91ffd1618a0e34722f3",
+  "development": "v0.829 follow-up",
+  "schema": 62,
+  "evidence_level": "REAL readonly bounded retained journal diagnostics on two approved nodes; LOCAL offline image and related regression. NOT physical/fence authority, import/rollout, GPU/S1/nonzero settlement, release candidate or first release acceptance.",
+  "source": {
+    "files": 2107,
+    "production_or_TEST_changes": 0,
+    "manifest_sha256": "3d53a9a9565110f7b58c6591b6da0026161aebfce80d53e79151bd66f131928c"
+  },
+  "actual_readonly": {
+    "scope": "/var/lib/gpu-platform, depth <= 7, no symlink traversal, explicit installation payload/cache/rootfs exclusions",
+    "nodes": [
+      {"node": "workstation1", "directories": 752, "files": 1786, "journals": 79, "rows": 242},
+      {"node": "spark-6bd6", "directories": 634, "files": 1283, "journals": 29, "rows": 40}
+    ],
+    "journals": 108,
+    "rows": 282,
+    "matching_original_attempt_group_workload_deployment_LWS_UUID_rows": 0,
+    "final_incomplete_or_uninspected_tables": 0,
+    "sqlite_readonly_query_only_DELETE_no_sidecars": true,
+    "before_after_pins_bytes_SHA_and_between_reads_SHA_equal": true,
+    "current_subject_UID_boot_helper_and_exec_permission_checked": true,
+    "raw_or_credential_values_exported": false,
+    "signature_or_all_paths_absence_or_physical_or_fence_authority": false,
+    "host_writes_cluster_mutations_source_issuance_relay_GPU_PostgreSQL_connections": 0,
+    "group_or_Credit_GETs_this_increment": 0
+  },
+  "offline_image": {
+    "reference": "gpu-platform-pilot-runtime:local-v0829-authority-5947e17",
+    "config_id": "sha256:bce96d73715dc9245fcb7f03271fd5434bd744cddae643bd1af3066c039f03ed",
+    "registry_digest": false,
+    "previous_images_preserved": 35,
+    "network": "none",
+    "pull": false,
+    "product_wheels": 7,
+    "installed_payload_files": 867,
+    "dependency_packages": 31,
+    "console_entry_points_executed": 27,
+    "installed_authority_selector_and_critical_imports": true,
+    "nonroot_readonly_cap_drop_ALL_NoNewPrivs_host_mounts0": true,
+    "tar": {"bytes": 314394624, "sha256": "5104ff390623bb28e96231f2b75eb6d7aefdc6dc2c44ca8d34a2323dfd22598d"},
+    "gzip": {"bytes": 131966589, "sha256": "33e3a0fd6f4debc4871ab12a41d9cf921c0fcb3be0954dafeedffa4404ede63c"},
+    "existing_Dockerfile_default_ARG_warning": 1,
+    "node_import_or_rollout_or_RC": false
+  },
+  "related": {
+    "files": ["tests/test_release_runtime_image.py", "tests/test_release_install_smoke.py", "tests/test_update_release_pilot_runtime.py", "tests/test_pilot_runtime_database_projection_rollout.py"],
+    "collected": 350,
+    "executed_call": 350,
+    "passed": 350,
+    "phases": 1050,
+    "failed": 0,
+    "errors": 0,
+    "skipped": 0,
+    "warnings": 2,
+    "seconds": 20.87,
+    "original_pytest_exit": 0,
+    "original_driver_exit": 0,
+    "literal_collection_phases_JUnit_source_exact": true
+  },
+  "preliminary_not_summed": {
+    "collected": 350,
+    "executed_call": 35,
+    "passed": 35,
+    "setup_errors": 315,
+    "runner_missing_parent_path_only": true,
+    "product_source_unchanged": true,
+    "initial_scan_tool_errors_and_incomplete_bounds_retained": true
+  },
+  "whole_project": {"collected": 0, "executed": 0},
+  "document_validation": {"design_exit": 0, "OpenAPI_exit": 0, "diff_exit": 0, "private_review": "/tmp/gp-authority-image.tslWVQo6/review-result-final.json"},
+  "preservation": {"SQL001_062_uv_lock_original11_frozen45_previous114": true, "new_PG_pidfiles_remaining": 0, "DB35_contact": false, "Unknown_Credit_or_business_mutation": false},
+  "private_audit": {"path": "/tmp/gp-authority-image.tslWVQo6/audit-result.json", "sha256": "8f49cc5955289fe0111e8c2106fb5c4c6976f44c4b624c44a605a71964b07b5f", "raw_references": 207},
+  "next": "Independent approved TLS/containerd import/ref-content/CPU smoke and official Secret/four-Deployment CAS rollout with role/check/API/CLI/worker and Unknown preservation; P1 original qualified recovery or concrete shared physical risk isolation remains separate. Do not repeat this bounded scan without concrete new location/state.",
+  "first_release_complete": false
+}
