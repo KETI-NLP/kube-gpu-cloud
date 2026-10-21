@@ -1,6 +1,14 @@
 # 05 — 개발·시험·빌드·증거 기록 실행 안내
 
-## v0.829 후속 현재 — pilot gateway TLS·제한 접근 회귀와 offline 설치물
+## v0.829 후속 현재 — 접근 입력 공급·mount 격리/중단·경쟁·재시작 회귀
+
+[계약·명령·범위](../../design/pilot-api-access-inputs.md) · [검증](../../evidence/pilot-api-access-inputs-2026-10-22.json).
+
+**최종8파일463수집/실제 call463/통과463(신규41·기존422)·1389phase·160.644초·실패/오류/skip0·경고2·원래 pytest/driver exit0**다. 대상은 test_pilot_api_access_inputs.py·test_release_pilot_kubernetes_bundle.py·test_install_release_pilot_bundle.py·test_update_release_pilot_runtime.py·test_pilot_runtime_database_projection_rollout.py·test_pilot_access_gateway_tls.py·test_pilot_deployment.py·test_pilot_service_accounts.py다. collection/각 setup-call-teardown/JUnit/원래 PID·terminal과3929파일 전후 hash, 새 /tmp PG pidfile0을 대조했다. 후보32·초기 sandbox462수집/433통과·2실패/27setup오류(exit1)는 합산하지 않는다. TLS socket EPERM 확인 뒤 별도 호스트 실행의 새 /tmp fixture/loopback으로 재검증했다. 전체 프로젝트 수집/실행0이다.
+
+공급 fixture는 원래 신원·key/token 보존·5/7파일 선택·domain 분리·mount/materializer 역할 격리·잘못된 입력/원본/경로 변조·동시8개 단일 생성·중단/새 목적지 재시작·rollout replay/drift·CLI 오류 비밀 미출력을 검증한다. 관리자 Job full mount는 명시 유지하며 합성 reader/agent/권한을 실제 LWS target/물리 권위로 승격하지 않는다. 실제 클러스터/API/DB 변경0·정적6검사 exit0·868 payload/기존wheel7 일치·재빌드0·보호 자료/직전114·감사56 보존이다. 다음은 중앙 LWS 제한 target·같은 설치의 실제 공급/발급/철회 시험이며 P1/P3/최종 전수는 별도다.
+
+## v0.829 후속 이력 — pilot gateway TLS·제한 접근 회귀와 offline 설치물
 
 [계약·실행 범위](../../design/pilot-access-gateway-tls.md) · [검증](../../evidence/pilot-access-gateway-tls-2026-10-22.json).
 

@@ -330,7 +330,11 @@ def prepare_deployment(
 
 def _database_role_projection(spec: dict, name: str) -> dict:
     """Upgrade only the known materializer, preserving all other pod fields."""
-    from scripts.release_pilot_kubernetes_bundle import _volume_materializer
+    from scripts.pilot_api_access_inputs import CLUSTER_FILES, PROBE_FILES
+    from scripts.release_pilot_kubernetes_bundle import (
+        _runtime_secret_projection,
+        _volume_materializer,
+    )
 
     check(name in DEPLOYMENTS, "PilotDeploymentProjectionDrift")
     role = DEPLOYMENTS[name]
@@ -351,9 +355,22 @@ def _database_role_projection(spec: dict, name: str) -> dict:
         "PilotDeploymentProjectionDrift",
     )
     check(isinstance(volumes, list), "PilotDeploymentProjectionDrift")
+    accepted_secrets = [
+        {"secretName": SECRET, "defaultMode": 0o440},
+        _runtime_secret_projection(SECRET, role),
+    ]
+    if role == "api":
+        accepted_secrets.extend(
+            _runtime_secret_projection(SECRET, role, tuple(keys))
+            for keys in (CLUSTER_FILES, CLUSTER_FILES | PROBE_FILES)
+        )
+    private_volumes = [
+        v for v in volumes if isinstance(v, dict) and v.get("name") == "private-inputs"
+    ]
     check(
-        [v for v in volumes if isinstance(v, dict) and v.get("name") == "private-inputs"]
-        == [{"name": "private-inputs", "secret": {"secretName": SECRET, "defaultMode": 0o440}}]
+        len(private_volumes) == 1
+        and set(private_volumes[0]) == {"name", "secret"}
+        and private_volumes[0]["secret"] in accepted_secrets
         and [v for v in volumes if isinstance(v, dict) and v.get("name") == "runtime"]
         == [{"name": "runtime", "emptyDir": {"medium": "Memory", "sizeLimit": "16Mi"}}],
         "PilotDeploymentProjectionDrift",

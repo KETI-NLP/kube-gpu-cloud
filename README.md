@@ -2,6 +2,8 @@
 
 ## 현재 상태
 
+최신 [API 접근 자격 공급·runtime 비밀 격리](docs/design/pilot-api-access-inputs.md)는 기존 bundle/신원을 보존한 private 사본과 역할별 Secret 마운트를 구현했다. 관련8파일463수집/실행/통과(신규41)·전체0·실제 변경0이며 초기 관리자 Job의 full mount는 유지한다. 기존 wheel7/868 payload는 동일해 재빌드하지 않았다. 다음은 가짜 agent 없는 중앙 LWS 제한 target 연결·같은 설치의 공급/CAS와 실제 발급/조회/거절/철회·재시작이다. [검증](docs/evidence/pilot-api-access-inputs-2026-10-22.json). 첫 배포판/RC는 미완료다.
+
 현재 개발 기준과 실제 수용 범위는 [최신 status](docs/design/status.md)와 [남은 필수 티켓](docs/handoff/sol-development/04-remaining-work.md)을 우선한다. v0.829 후속의 현재 pilot은 `local-v0829-authority-5947e17`이다. 실제 TLS/import/CPU smoke·제품4개 CAS/Ready·역할 격리/공식 설치 check·배포 전후 API32/Unknown 보존을 수용했다. [검증](docs/evidence/pilot-authority-rollout-2026-10-22.json). 실제 사용자 GPU/S1·비영 정산·다중노드와 동일P2/P3/RC는 미완료다. 아래 버전별 다음 작업은 과거 이력이며 현재 착수점으로 반복하지 않는다.
 
 최신 개발 소스의 [pilot 접근 gateway TLS 보정](docs/design/pilot-access-gateway-tls.md)은 같은 API cert/key·listener에 결속해 무조건 거절을 제거했다. 생산7/TEST2·관련334수집/실행/통과(신규46)·전체0이며 wheel3재빌드/4재사용·전체868/의존31/CLI27을 검증했다. 현 actual image는 여전히5947e17/867이고 접근 issuer/reader/gateway 미구성·실제 GET3회의 해당 project inventory scope 항목0이다. 실제 발급/rollout/키/RBAC/host/GPU/DB 변경0이다. 다음은 실제 사용자 실행 scope/source/attempt와 제한 접근 target 결속 확인·공식 Kubernetes API-only 공급·같은 설치의 실제 발급/거절/철회/재시작 수용이다.

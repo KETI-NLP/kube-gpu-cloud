@@ -15,6 +15,7 @@ import os
 import re
 import secrets
 import stat
+import sys
 import time
 from collections.abc import Mapping
 from datetime import UTC, datetime, timedelta
@@ -27,6 +28,9 @@ from cryptography import x509
 from cryptography.hazmat.primitives import hashes, serialization
 from cryptography.hazmat.primitives.asymmetric import rsa
 from cryptography.x509.oid import NameOID
+
+if __package__ in (None, ""):
+    sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 CONTRACT = "gpu-platform-release-pilot-kubernetes-bundle/v1"
 SCHEMA_VERSION = 62
@@ -304,6 +308,40 @@ def _route_token_materializer(image: str, *, sidecar: bool) -> dict:
     return value
 
 
+def _runtime_secret_projection(input_secret, database_role, api_private_keys=()):
+    """Exclude other-role DSNs and API private material at the Secret mount itself."""
+    from scripts.pilot_api_access_inputs import CLUSTER_FILES, PROBE_FILES
+
+    private = frozenset(api_private_keys)
+    _check(
+        not private
+        or database_role == "api"
+        and private in {CLUSTER_FILES, CLUSTER_FILES | PROBE_FILES},
+        "API-only complete access material required",
+    )
+    _check(len(private) == len(api_private_keys), "duplicate access input filename")
+    value = {"secretName": input_secret, "defaultMode": 0o440}
+    if database_role is not None:
+        _check(database_role in PROCESS_ROLES[1:], "runtime database role required")
+        common = {
+            "config.json",
+            "release.json",
+            "db-ca.pem",
+            "cluster-ca.pem",
+            "oidc-ca.pem",
+            "api.crt",
+            database_role + ".dsn",
+        }
+        extra = {
+            "api": {"api-ca.pem", "api.key", "cursor.secret", "serving-catalog.json", *private},
+            "worker": set(),
+            "user-serving-worker": {"serving-catalog.json"},
+            "serving-scope-worker": {"scope-provisioner.json"},
+        }[database_role]
+        value["items"] = [{"key": name, "path": name} for name in sorted(common | extra)]
+    return value
+
+
 def _product_pod_spec(
     image: str,
     input_secret: str,
@@ -313,6 +351,7 @@ def _product_pod_spec(
     route_identity: str | None = None,
     observation_archive: bool = False,
     database_role: str | None = None,
+    api_private_keys=(),
 ):
     _check(
         database_role is None or command[:2] == ["gpu-platform-server", database_role],
@@ -355,7 +394,7 @@ def _product_pod_spec(
         "volumes": [
             {
                 "name": "private-inputs",
-                "secret": {"secretName": input_secret, "defaultMode": 0o440},
+                "secret": _runtime_secret_projection(input_secret, database_role, api_private_keys),
             },
             {"name": "runtime", "emptyDir": {"medium": "Memory", "sizeLimit": "16Mi"}},
         ],

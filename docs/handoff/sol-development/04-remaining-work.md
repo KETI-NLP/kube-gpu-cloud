@@ -1,6 +1,14 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
-## v0.829 후속 현재 — P2 pilot gateway의 API TLS 결속 보정 완료
+## v0.829 후속 현재 — API 접근 공급 완료·다음은 LWS 제한 target 연결
+
+[구현·운영·경계](../../design/pilot-api-access-inputs.md) · [검증](../../evidence/pilot-api-access-inputs-2026-10-22.json).
+
+기존 bundle/bootstrap/DB/TLS/OIDC 신원을 보존한 접근 입력 사본·runtime 역할별 Secret.items·legacy/새 projection rollout 보존을 구현했다. 관리자 Job full mount는 기존대로이고 worker runtime에 API 키/접근 파일/다른 역할 DSN을 주지 않는다. 스크립트4/신규TEST1·관련8파일463수집/call/통과(신규41)·1389phase/exit0·전체0,3929파일 고정·runtime868/기존wheel7·보호 자료/직전114/감사56을 확인했다. 후보·초기 sandbox 실패 합산0·실제 공급/키·agent·RBAC/host/GPU/DB/rollout0이다.
+
+**다음 P2:** agent-backed Job/Pod 접근 계약과 agent 없는 중앙 LWS graph의 제한 target 연결→같은 설치의 공급/CAS·전용 reader 현재 신원/GET-only 권한→공식 API/CLI 요청/승인/발급·조회/비소유자·주소/CA 변조 거절/철회·재시작이다. 가짜 agent/source 생성이나 설치된 namespace에 준비 사본 재설치로 우회하지 않는다. P1 실제 S1/GPU/LWS 비영 정산·다중노드, P3 최신 백업/외부 custody·고정 장애/RPO-RTO·최종 안정 전수도 남는다. 기존 승인/완료 작업 반복·DB35/Unknown 우회0·첫 배포판 미완료다.
+
+## v0.829 후속 이력 — P2 pilot gateway의 API TLS 결속 보정 완료
 
 [구현·실제 한계·다음 작업](../../design/pilot-access-gateway-tls.md) · [검증](../../evidence/pilot-access-gateway-tls-2026-10-22.json).
 

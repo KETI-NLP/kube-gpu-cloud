@@ -1,4 +1,14 @@
-# v0.829 후속 현재 — pilot 제한 접근 gateway의 API TLS 결속·offline 설치물
+# v0.829 후속 현재 — API 접근 자격 공급·runtime Secret 마운트 격리 구현
+
+[계약·운영·다음 티켓](pilot-api-access-inputs.md) · [검증](../evidence/pilot-api-access-inputs-2026-10-22.json).
+
+기존 bundle/bootstrap/DB/TLS/OIDC/key/token을 재생성하지 않고 공급된 접근 어댑터를 붙인 create-only private 사본을 구현했다. runtime4개는 자기 DSN만, API만 접근 파일5/7개·API 개인 키를 Secret.items로 마운트한다. worker3개의 노출은 복사 이전 mount부터 제외한다. 초기 관리자 Job의 전체 mount는 유지한다. 기존 rollout은 legacy/정확한 projection을 보존하며 현재 권한/CAS·중앙 usage/release/원장/Credit·SQL은 그대로다.
+
+스크립트4/신규TEST1·**관련8파일463수집/실제 call463/통과463(신규41·기존422)·1389phase·160.644초·실패/오류/skip0·경고2·원래 pytest/driver exit0**다. 동시8개 생성/중단·재시작/원본·경로·권한 drift/로컬 materializer/CLI 비밀 미출력과 기존 새 /tmp DB/TLS 회귀를 검증했다. 전체 수집/실행0·후보32/초기 sandbox433통과·2실패·27setup오류 합산0이다. 최종3929파일 전후 고정·runtime868/기존wheel7·SQL62/lock/원본11/동결45·직전114자료/감사56 보존이다. 실제 클러스터/API/운영 DB 조회·변경/새 자격·agent·RBAC/host/GPU/rollout0·첫 배포판/RC 미완료다.
+
+**다음 P2 개발·시험:** 중앙 LWS scope/attempt/member UID graph와 제한 조회 target을 연결한다. 현재 agent-backed Job/Pod lease에 가짜 agent를 붙이지 않는다. 같은 설치의 공급/CAS·전용 GET-only reader 현재 신원/권한→공식 요청/승인/소유자 발급·조회/비소유자·주소/CA 변조 거절/철회·재시작을 수용한다. 이번 준비는 live LWS 수용이 아니다. P1 실제 source-S1/GPU/LWS 비영 정산·다중노드와 P3 최신 백업/custody·고정 장애/RPO-RTO/최종 안정 전수도 남는다. 기존 승인/완료 작업 반복·Unknown/DB35 우회0이다.
+
+# v0.829 후속 이력 — pilot 제한 접근 gateway의 API TLS 결속·offline 설치물
 
 [계약·구현·범위·다음 작업](pilot-access-gateway-tls.md) · [검증](../evidence/pilot-access-gateway-tls-2026-10-22.json).
 

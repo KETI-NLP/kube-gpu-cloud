@@ -1,6 +1,14 @@
 # 06 — 환경·보존·실제 시험·장애 복구 인계
 
-## v0.829 후속 현재 — 제한 접근 gateway는 기존 pilot API TLS를 그대로 사용
+## v0.829 후속 현재 — 기존 신원 보존 접근 공급과 runtime 마운트 경계
+
+[운영 명령·경계](../../design/pilot-api-access-inputs.md) · [검증](../../evidence/pilot-api-access-inputs-2026-10-22.json) · [남은 작업](04-remaining-work.md).
+
+prepare_pilot_access_bundle은 검증된 기존 bundle·기존 issuer/reader JSON과 키/token을 새 private /tmp 사본에 붙인다. source·bootstrap/DB/TLS/OIDC/key/token 원문·만료는 그대로고 새 key/agent/source/RBAC 생성/활성화·실제 적용0이다. 경로 우회/기존 목적지를 거절하고 receipt를 마지막에 쓴다. 중단된 사본을 덮어쓰지 말고 새 목적지에서 재시작한다. 이미 설치된 namespace에 사본을 재설치해 현재 상태를 덮어쓰지 않는다. 초기 attach는 키 회전이나 live Secret/Deployment CAS 적용의 대체가 아니다.
+
+runtime은 자기 DSN만 받고 API만 접근 파일5/7개·개인 키를 마운트한다. 초기 migrate/bootstrap/check 관리자 Job의 전체 mount는 유지한다. 기존 updater는 legacy/정확한 projection을 보존하며 실제 등록/GET-only reader 권한은 기존 중앙 심사가 필요하다. 실제 운영 DB/DB35·host/GPU/Unknown 변경0, 새 dump 목적지 우회0이다. 관련463통과·전체0·868 payload/기존wheel7 일치·보호 자료/감사56은 로컬 구현 검증이며 실제 LWS/GPU 수용이 아니다. 다음은 LWS scope/attempt/member UID target 연결과 같은 설치 공급/CAS·발급/거절/철회·재시작이다. P1/P3/RC·첫 배포판은 미완료다.
+
+## v0.829 후속 이력 — 제한 접근 gateway는 기존 pilot API TLS를 그대로 사용
 
 [운영 계약·잔여](../../design/pilot-access-gateway-tls.md) · [검증](../../evidence/pilot-access-gateway-tls-2026-10-22.json) · [남은 작업](04-remaining-work.md).
 

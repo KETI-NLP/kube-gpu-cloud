@@ -1,0 +1,68 @@
+{
+  "base_commit": "d3335f10ba94baf97d51dd8be2483820ff037905",
+  "development": "v0.829 follow-up",
+  "schema": 62,
+  "evidence_level": "TEST synthetic private supply, local materializer, race/interruption/restart and rollout/CAS; related TLS and new /tmp PostgreSQL regression. NOT actual pilot credential issuance, LWS target acceptance or GPU/accounting authority.",
+  "implementation": {
+    "scripts_changed_or_added": 4,
+    "new_TEST_files": 1,
+    "original_bundle_bootstrap_DB_TLS_OIDC_bytes_preserved": true,
+    "new_keys_agents_sources_RBAC_or_accounting_paths": 0,
+    "create_only_private_copy_receipt_last": true,
+    "runtime_API_only_access_material_and_own_DSN_mounts": true,
+    "initial_administrative_jobs_keep_full_input_mount": true,
+    "legacy_and_exact_projection_rollout_replay_preserved": true,
+    "serving_LWS_restricted_target_bridge_completed": false
+  },
+  "related": {
+    "files": 8,
+    "collected": 463,
+    "executed": 463,
+    "passed": 463,
+    "new_cases": 41,
+    "existing_cases": 422,
+    "phases": 1389,
+    "seconds": 160.644,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "pytest_exit": 0,
+    "driver_exit": 0
+  },
+  "TEST_warnings": 2,
+  "preliminary_not_summed": {
+    "candidate_collected_and_passed": 32,
+    "sandbox_collected": 462,
+    "sandbox_passed": 433,
+    "sandbox_failed": 2,
+    "sandbox_setup_errors": 27,
+    "sandbox_original_exit": 1,
+    "loopback_TLS_socket_EPERM_confirmed": true,
+    "final_new_tmp_DB_and_loopback_host_execution": true
+  },
+  "whole_project": {"collected": 0, "executed": 0},
+  "actual": {
+    "cluster_or_API_or_DB_calls": 0,
+    "key_or_agent_or_RBAC_creation": 0,
+    "host_GPU_or_Unknown_changes": 0,
+    "live_rollout": 0,
+    "LWS_restricted_target_acceptance": false
+  },
+  "preservation": {
+    "tracked_plus_new_files_pinned_before_documentation": 3929,
+    "runtime_source_payload_files": 868,
+    "source_payload_matches_previous_sealed_wheels": true,
+    "wheel_native_image_rebuilds": 0,
+    "previous_audit_SHA_and_114_references_preserved": true,
+    "SQL62_uv_lock_original11_frozen45_preserved": true,
+    "DB35_not_started_or_migrated": true
+  },
+  "static_checks": {"ruff": 0, "format": 0, "mypy": 0, "design": 0, "OpenAPI": 0, "diff": 0},
+  "private_audit": {
+    "path": "/tmp/gp-access-inputs.j58jo2FI/audit-result.json",
+    "sha256": "ec11e4515abf57ce43941b5ee673d02704c0125ad9175223ca654b9ba10ffb4d",
+    "raw_references": 56
+  },
+  "next": "P2 central LWS scope/attempt/member UID target bridge, existing-install supply/CAS, real reader identity/authorization and official issue/read/deny/revoke/restart journey. P1 actual source-S1/GPU/nonzero central settlement/multinode and P3 current backup/custody/fixed failure/RPO-RTO/final full regression remain.",
+  "first_release_complete": false
+}

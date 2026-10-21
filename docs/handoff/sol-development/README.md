@@ -1,6 +1,12 @@
 # GPT-5.6-Sol High 개발 인계서
 
-## v0.829 후속 현재 — pilot 제한 접근 TLS 계약·offline 설치물 보정
+## v0.829 후속 현재 — API 접근 입력 공급·runtime 비밀 격리
+
+[구현·다음 개발/시험](../../design/pilot-api-access-inputs.md) · [검증](../../evidence/pilot-api-access-inputs-2026-10-22.json) · [필수 잔여](04-remaining-work.md).
+
+기존 private bundle/신원·DB/TLS/OIDC 자료를 재생성하지 않는 접근 입력 사본과 runtime 역할별 Secret 마운트·rollout 보존을 구현했다. 관리자 Job full mount는 유지한다. 관련8파일463수집/call/통과(신규41)·1389phase/exit0·전체0·실제 변경0이다. 기존868 payload/wheel7·SQL62/lock/원본11/동결45/직전114자료·감사56을 확인했다. 다음은 중앙 LWS scope/attempt/member UID의 제한 target 연결과 같은 설치 공급/CAS·실제 reader 권한/발급·조회·거절·철회·재시작이다. 준비를 실제 GPU/LWS 수용으로 표시하지 않으며 P1/P3/RC·첫 배포판은 미완료다.
+
+## v0.829 후속 이력 — pilot 제한 접근 TLS 계약·offline 설치물 보정
 
 [현재 구현·다음 개발/시험](../../design/pilot-access-gateway-tls.md) · [검증](../../evidence/pilot-access-gateway-tls-2026-10-22.json) · [필수 잔여](04-remaining-work.md).
 

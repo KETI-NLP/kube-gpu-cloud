@@ -1,6 +1,14 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
-## v0.829 후속 현재 — P2의 무조건 gateway 거절을 실제 TLS 결속으로 대체
+## v0.829 후속 현재 — 신원 재생성 없이 접근 입력 공급·worker 비밀 격리
+
+[구현·운영 경계](pilot-api-access-inputs.md) · [검증](../evidence/pilot-api-access-inputs-2026-10-22.json).
+
+기존 bundle을 다시 render하는 대신 원래 bootstrap/DB/TLS/OIDC·보조 key/token을 그대로 보존한 private 사본에 기존 접근 어댑터만 붙인다. 새 key/agent/source/RBAC/authority/회계0이다. runtime4개는 자기 DSN, API만 접근 파일·개인 키를 mount하며 초기 관리자 Job의 full mount는 유지한다. 기존 updater는 legacy/정확한 projection을 보존한다. 관련8파일463수집/call/통과·신규41/1389phase/exit0·전체0·실제 변경0·runtime868/기존wheel7·보호 자료 보존이다. 초기 sandbox 실패는 별도 기록한다.
+
+다음은 agent-backed Job/Pod 제한 접근과 별도인 중앙 LWS scope/attempt/member UID target 연결→같은 설치 공급/CAS·전용 reader 현재 신원/권한·공식 발급/거절/철회·재시작이다. 가짜 agent·새 tenant·Unknown 해제로 연결하지 않는다. P1 실제 GPU/S1·비영 정산·다중노드와 P3 최신 백업/custody·고정 장애/RPO-RTO·최종 전수는 별도 미완료다. 기존 승인/완료 공급 반복 없이 진행하며 첫 배포판 미완료다.
+
+## v0.829 후속 이력 — P2의 무조건 gateway 거절을 실제 TLS 결속으로 대체
 
 [계약·구현·다음 수용](pilot-access-gateway-tls.md) · [검증](../evidence/pilot-access-gateway-tls-2026-10-22.json).
 
