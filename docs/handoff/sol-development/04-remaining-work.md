@@ -1,6 +1,14 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
-## v0.828 현재 — 단일 S1/current·LOCAL API/archive 연결 완료·실제 설치 수용 잔여
+## v0.829 현재 — 공급 계약 고정 후 전수·동일 설치 실제 수용
+
+[최신 계약·검증·다음 시험](../../design/candidate-rollout-contract-v0829.md) · [증거](../../evidence/candidate-rollout-contract-v0829-2026-10-21.json).
+
+새 후보829의 공식 rollout 거절을 외부 I/O 전에 재현하고 정확한 한 literal만 보정했다. 관련588/신규10 수집·실행·통과, 전체27374은 수집만이다. 원래27364은 이 누락 확인 후 명시 중단한 call181통과·shutdown 오류4/종료 자료를 보존하며 새 전수 통과로 합산하지 않는다. 제품867/native 입력과 준비된 wheel/native/capsule/CPU image bytes는 같지만 actual 설치/source-S1/physical/LWS 정산 수용은 아니다.
+
+**다음 P1-O3/R2-A 필수 증분:** 공급 계약·문서를 먼저 커밋해 같은 source 전수27374를 고정 실행하고 실제 종료/phase/JUnit/보존을 감사한다. 이후 같은 공식 설치 actual 원래 source/S1/current·내구 Raw/archive/headACK와 exact580 적격 backend·선행 witness·독립 allocation/end/fence/전체 FD-VMA·같은 사용자 GPU/LWS 비영 중앙 정산/지원 실제 다중노드→동일 설치P2→고정P3/RC·복구·최종 안정 source 전수다. Unknown·Credit·slot/oldGap을 SQL/timeout/새 source/project/옛 ACK로 우회하지 않는다. 완료 OS·동일 ALL 거절·선택 기능을 반복하지 않는다. **첫 배포판 미완료**다.
+
+## v0.828 이력 — 단일 S1/current·LOCAL API/archive 연결 완료·실제 설치 수용 잔여
 
 [계약·실제 결과·다음 시험](../../design/original-root-free-s1.md) · [검증](../../evidence/original-root-free-s1-2026-10-21.json).
 

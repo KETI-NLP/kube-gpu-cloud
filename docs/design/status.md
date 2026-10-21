@@ -1,4 +1,16 @@
-# v0.828 현재 — Root-Free 단일 S1·실제 현재성·기존 API/archive 연결
+# v0.829 현재 — 새 후보의 공식 공급 계약 보정·전수 재고정 준비
+
+[원인·최소 보정·산출물·다음 시험](candidate-rollout-contract-v0829.md) · [검증](../evidence/candidate-rollout-contract-v0829-2026-10-21.json).
+
+실제 공급 준비에서 공식 rollout 도구가 새 `v0.829`를 외부 I/O 전에 거절하는 계약 누락을 재현했다. 정확한 한 literal만 추가하고 기존 현재 권한/UID/boot·CAS·멱등성·non-release 자격/DSN/archive 보존을 유지했다. 생산1/TEST1·다른2091 source·제품 payload867/native 입력 불변이다. 고정2093 `e4d3a5ed`의 **관련11파일588 수집·실행·통과(신규10)/실패·오류·skip0·1764 phase/JUnit·4driver exit0**·정적4/mypy1을 확인했다. red10의3통과/7실패는 별도다.
+
+원래 `27c38a7`의 전체27364 실행은 **이 계약 누락 때문에 자기8driver에 pidfd SIGINT 한 번씩 요청한 명시 중단**이다. timeout/조용함 때문이 아니며 source는 모두 종료할 때까지 고정했다. call181통과/547보고·8pytest exit2, 그 중4driver의 interrupt `tmp_path/StashKey` shutdown 오류/exit1도 보존했다. 전수 성공이 아니며 미착수/중단을 통과에 넣지 않는다. 자식 literal collection/파일 coverage와 import UUID4 차이11·모든 driver 종료/새 PG pidfile0·중단164자료를 감사했다. **보정 source 전체901파일27374는 현재 수집만·전수 실행0**이다.
+
+새 wheel7·native6·v6 capsule2/각45+manifest·제품867·의존31·AMD import39/CLI27·로컬 CPU image829의 installed 핵심9 import를 검증했다. gzip131953016byte·기존 이미지33 보존이며 ARM 실행/host 설치/node import/제품 rollout0이다. 제품 source27c와 package/native bytes가 같음을 확인했지만 이를 실제 제품 source-S1/physical/fence/LWS 정산 수용으로 쓰지 않는다. 산출물169·관련70자료/audit `c31b80e1`/result `a3c9f63d`·SQL62/lock/원본11/동결45/옛 봉인을 보존했다. 업무/Unknown/Credit/slot/DB35 변경0이다.
+
+**다음 P1-O3/R2-A:** 공식 후보 계약·문서를 커밋한 같은 source의 전수27374를 고정 실행·종료 감사한 뒤 동일 공식 설치의 실제 원래 source/S1/current/Raw/archive/headACK·적격 backend/선행 witness/독립 allocation/end/fence/FD-VMA·같은 사용자 GPU/LWS 비영 정산/지원 실제 다중노드→동일P2→고정P3/RC·복구·최종 안정 source 전수를 수용한다. 완료 OS/ALL 거절·bare 진단·새 전역 queue/heap 조건·선택 기능은 반복하지 않는다. **첫 배포판 미완료**다.
+
+# v0.828 이력 — Root-Free 단일 S1·실제 현재성·기존 API/archive 연결
 
 [계약·실제 결과·다음 시험](original-root-free-s1.md) · [검증](../evidence/original-root-free-s1-2026-10-21.json).
 

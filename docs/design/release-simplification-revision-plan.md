@@ -1,6 +1,14 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
-## v0.828 현재 — 필수 Root provenance의 한 S1·기존 회계/전송 재사용
+## v0.829 현재 — 실제 공급 계약을 먼저 닫아 전수 반복 방지
+
+[계약 누락·최소 보정·실제 결과](candidate-rollout-contract-v0829.md) · [검증](../evidence/candidate-rollout-contract-v0829-2026-10-21.json).
+
+최신 후보829가 기존 공식 rollout의 닫힌 집합 밖인 것을 공급 준비에서 재현했다. 정확한 한 literal만 추가하고 현재 권한/UID/boot/CAS·멱등·비 release 보존은 유지한다. 관련588/신규10 수집·실행·통과이며 제품867/native는 같다. 원래27364 전수는 이 계약 누락 때문에 명시 중단했고 call181과 interrupt shutdown 오류4를 보존한다. 시간/조용함 때문에 다시 시작한 것이 아니며 최신 전수 성공으로 바꾸지 않는다.
+
+후보829 공급에 필요한 계약·문서를 **먼저** 커밋한 동일 source로27374 전수를 고정하고 종료 감사 후 actual 공급한다. LOCAL 산출물과 실제 설치/source-S1·physical/fence·비영 정산은 분리한다. 이 보정 뒤 완료 OS/ALL 거절·bare 진단·새 전역 queue/heap 조건/선택 기능 반복 없이 P1 실제 GPU/같은 사용자 정산·지원 다중노드→동일P2→고정P3/RC·복구·최종 안정 source 전수로 종료한다. **첫 배포판 미완료**다.
+
+## v0.828 이력 — 필수 Root provenance의 한 S1·기존 회계/전송 재사용
 
 [계약·실제 결과·다음 시험](original-root-free-s1.md) · [검증](../evidence/original-root-free-s1-2026-10-21.json).
 

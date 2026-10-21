@@ -1,6 +1,14 @@
 # GPT-5.6-Sol High 개발 인계서
 
-## v0.828 현재 — 원래 Root-Free 단일 S1/current·기존 전송 연결
+## v0.829 현재 — 새 후보 공급 계약 보정·동일 소스 전수 재고정
+
+[최신 계약·실제 결과·다음 시험](../../design/candidate-rollout-contract-v0829.md) · [검증](../../evidence/candidate-rollout-contract-v0829-2026-10-21.json).
+
+공식 rollout의 새 후보829 거절을 재현해 한 literal만 추가했다. 관련588 수집·실행·통과·신규10·정적4/mypy1이다. 제품867/native 입력은 같고 offline wheel7/native6/capsule2/CPU image829를 검증했으나 설치/rollout/RC 수용은 아니다. 원래27364 전수는 계약 누락으로 명시 중단한 call181통과와 shutdown 오류4를 보존하며 전수 통과가 아니다. 보정 source27374은 수집만이다. 모든 원래 driver 종료·새 PG 잔여0·보호 자료/DB35 불변을 확인했다.
+
+다음은 후보 계약·문서 커밋→동일 source 전수27374 종료 감사→같은 공식 설치 actual source/S1/current/archive/headACK·적격 독립 물리 증거·GPU/LWS 비영 정산/지원 다중노드→동일P2→고정P3/RC·복구다. **첫 배포판 미완료**다.
+
+## v0.828 이력 — 원래 Root-Free 단일 S1/current·기존 전송 연결
 
 [최신 계약·실제 결과·다음 시험](../../design/original-root-free-s1.md) · [검증](../../evidence/original-root-free-s1-2026-10-21.json).
 

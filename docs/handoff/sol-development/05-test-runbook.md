@@ -1,6 +1,16 @@
 # 05 — 개발·시험·빌드·증거 기록 실행 안내
 
-## v0.828 현재 — 고정983 회귀·추가 API11·실제 단일 Raw/current
+## v0.829 현재 — 공식 후보829의 red10→관련588·원래 전수 중단 보존
+
+[계약·원인·다음 시험](../../design/candidate-rollout-contract-v0829.md) · [종료 감사](../../evidence/candidate-rollout-contract-v0829-2026-10-21.json).
+
+공식 runtime rollout이829를 거절하는 누락을 synthetic target/no-network runner에서 재현했다. 기존 parameterized TEST에10조건 추가→red3통과/7실패→생산 한 literal 추가 후 source2093 `e4d3a5ed`의11파일588 선택·수집·실행·통과/1764 phase·4driver exit0·실패/오류/skip0이다. 새 양성7은 응답 유실·schema062 dry-run/apply·foreign 마지막 target·중간 subject/boot/namespace 철회를, 음성3은828/830/개행829의 I/O 전 거절을 검사한다. 다른2091 source·제품867/native 입력 불변·정적4/mypy1 통과다. red/예비/옛 통과는 합산하지 않는다.
+
+원래 전체27364은 누락 확인 뒤 정확한 자기 PID/start/UID/부모/argv와 pidfd를 확인해8driver에 SIGINT를 한 번씩 보낸 명시 중단이다. timeout/관측 만료에 따른 재시작0·coordinator/foreign/node/DB35 신호0이다. source는 원래 reader 모두 종료까지 유지했다. 결과 call181통과·547보고(setup185/call181/teardown181), pytest8개 exit2/그 중4driver interrupt tmp_path/StashKey shutdown 오류 exit1을 그대로 보존했다. 전수 통과가 아니며 중단/미착수는 통과0이다. 부모·자식 import UUID4 parameter11 차이는5 TEST의 생성값이며 자식 literal ID·phase는 원문대로, 파일별 coverage는27364로 대조한다. 최초 감사의 부모 UUID 동일성 단언 실패도 남긴다. 모든 원래 driver 종료·새 /tmp PG pidfile 잔여0·중단164/산출물169/관련70자료·SQL62/lock/원본11/동결45 보존·DB35 접촉0이다.
+
+보정 source **901파일27374은 수집만·전수 실행0**이다. 후보 공급 전에 공식 계약/문서까지 커밋한 같은 source를 고정해 다시 전체를 실행한다. 각 자식 collection/3phase/JUnit/driver exit·실제 오류와 자기 fixture 정리까지 감사하며 단지 조용하거나 관측이 만료됐다는 이유로 원래 실행을 재시작하지 않는다. offline wheel7/native6/capsule2/AMD import39·CLI27/로컬 image 핵심9 검증은 actual GPU/source-S1/physical/fence·정산이나 전수 통과가 아니다.
+
+## v0.828 이력 — 고정983 회귀·추가 API11·실제 단일 Raw/current
 
 [계약·실패·다음 시험](../../design/original-root-free-s1.md) · [종료 감사](../../evidence/original-root-free-s1-2026-10-21.json).
 
