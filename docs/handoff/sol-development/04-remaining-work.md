@@ -1,6 +1,14 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
-## v0.829 후속 현재 — 실제 원래 Canal 인증·CNI FIRST 공급 완료 범위
+## v0.829 후속 현재 — 명시 기동 asset 선택 결속 보정·실제 입력 검증
+
+[원인·범위](../../design/original-selected-asset-binding.md) · [검증](../../evidence/original-selected-asset-binding-2026-10-22.json).
+
+공식 frame이 독립 key/image 선택을 무시하던2실패를 재현해 생산1/신규TEST1로 순수 binding·호출1개를 연결했다. 전체 compiler/current/native/journal/회계는 유지하며 관련242/신규21·726 phase/exit0·정적4다. 실제 현재 runtime/GPU mapping/명시 infrastructure3/kubelet resource-security 입력과 원래 key2·외부 사용자 이미지/현재 pause를 검증하고 최종 binder를 메모리 적용했다. 옛 파일이 존재하는 것을 확인했으며 외부 archive를 금지/재복사하지 않는다. 첫 readonly harness 문법 실패·후보 TEST 비교 오류는 별도 보존한다. host23/제품4+OIDC1/설치payload770/image829·보호 자료/옛 봉인 보존·host 쓰기0·전체0다.
+
+**다음 개발·시험 P1-O3/R2-A:** 이 현재 operator/runtime/kubelet/source/키/layout/CNI/이미지를 같은 원래 live FIRST startup/서명 Begin/Ready→실제 member Create cut/Start current→동일 recorder source-S1/내구 Raw/archive/headACK·유실/재전송/재시작에 결속한다. 이번 actual 전체 native startup/S1/GPU/정산0이다. 적격 Unknown 복구 또는 구체 물리 위험 분리·독립 driver/end/fence/전체 FD-VMA·같은 사용자 GPU/LWS 비영 정산/지원 다중노드→동일P2/P3/RC·최종 전수가 남는다. 새 source/tenant/project 우회·옛 owner 재채택·완료 공급/OS/ALL/같은 승인 반복0·DB35 보존·**첫 배포판 미완료**다.
+
+## v0.829 후속 이력 — 실제 원래 Canal 인증·CNI FIRST 공급 완료 범위
 
 [실제 계약·경계](../../design/original-cni-first-supply.md) · [검증](../../evidence/original-cni-first-supply-2026-10-22.json).
 

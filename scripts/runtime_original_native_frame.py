@@ -49,6 +49,49 @@ from gpu_platform_evidence import canonical, digest
 from gpu_platform_evidence.allocation_lifecycle import NodeScope
 
 
+def bind_original_assets(execution, selected):
+    """Bind explicit independent asset selection, not template-prefix guesses.
+
+    Pure detached composition only. Original archive/key loaders and all
+    current/custody/member checks still own byte validation and effects. An
+    external read-only archive need not live in the new runtime prefix.
+    """
+    from gpu_platform_agent.runtime_sandbox_user import SandboxUserPolicy
+    from gpu_platform_agent.scoped_runc import path_parts
+    from gpu_platform_evidence.node_observation import sha
+
+    value = json.loads(canonical(execution))
+    selected = json.loads(canonical(selected))
+    keys = {kind: selected["keys"]["keys"][kind]["path"] for kind in ("sandbox", "gpu")}
+    pause = selected["pause"]
+    archive = selected["user_archive"]["destination"]
+    for path in (*keys.values(), pause["archive"], archive):
+        path_parts(path)
+    if keys["sandbox"] == keys["gpu"]:
+        raise ValueError("OriginalNativeAssetBindingRejected")
+    reference = pause["reference"]
+    if type(reference) is not str or "@sha256:" not in reference:
+        raise ValueError("OriginalNativeAssetBindingRejected")
+    sha(reference.rsplit("@sha256:", 1)[1])
+    user = {
+        name: pause[name]
+        for name in ("image_user", "run_as_user", "run_as_group", "supplemental_groups")
+    }
+    if type(user["supplemental_groups"]) is not list:
+        raise ValueError("OriginalNativeAssetBindingRejected")
+    SandboxUserPolicy.validate_fields(
+        user["image_user"],
+        user["run_as_user"],
+        user["run_as_group"],
+        tuple(user["supplemental_groups"]),
+    )
+    for kind in ("sandbox", "gpu"):
+        value[kind]["key_file"] = keys[kind]
+    value["sandbox"].update(archive=pause["archive"], reference=reference, user=user)
+    value["gpu"]["archive"] = archive
+    return value
+
+
 def bind_original_release_sources(execution, sources):
     """Detached mode-specific composition, never source issuance or authority.
 
@@ -462,6 +505,7 @@ def _main(v, stage_fd, stage_pin):
         execution["infrastructure"] = v["static"]["infrastructure"]
         execution["gpu"]["mapping"] = v["static"]["GPU_mapping"]
         execution["allocation_plan"]["allocation_id"] = str(uuid4())
+        execution = bind_original_assets(execution, x)
         execution = bind_original_release_sources(execution, x["source_inputs"])
         document["execution"] = execution
         native_root = prefix / "state/native-runc"

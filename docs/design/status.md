@@ -1,4 +1,14 @@
-# v0.829 후속 현재 — 실제 Canal 인증·공식 FIRST CNI6 공급 완료
+# v0.829 후속 현재 — 공식 기동의 명시 키·이미지 선택 누락 보정
+
+[원인·실제 범위·다음 작업](original-selected-asset-binding.md) · [검증](../evidence/original-selected-asset-binding-2026-10-22.json).
+
+실제 Spark의 원래 runtime/ELF·GPU mapping/명시 infrastructure3·kubelet 자원/보안 입력을 확인했다. 옛 외부 파일은 존재했지만 공식 frame은 별도 선택한 key/image를 무시하고 template prefix만 치환했다. 원래 식의 LOCAL2실패 후 생산1/신규TEST1로 순수 명시 asset binding·호출1개를 연결했다. 외부 공유 archive는 허용하고 전체 compiler/current/custody/v2-v3 preflight/journal/native/회계는 유지한다. **관련7파일242 수집·실행·통과(신규21)/726 phase·31.88초·실패/오류/skip0·경고2·원래 pytest/driver exit0·정적4**다. 후보240/TEST1 비교 실패·baseline2는 별도 보존한다.
+
+최종 frame을 실제 helper 메모리에서만 사용해 원래 key2 pin/bytes/hash·외부 사용자 이미지47,185,920bytes/manifest-tree-config·현재 pause를 검증하고 명시 선택 결속을 대조했다. host 쓰기/복사·새 key/source/Pod/RBAC·제품 rollout0, host23·제품4+OIDC1 UID/spec/Ready·payload770/image829 보존이다. 첫 readonly kubelet harness SyntaxError/remote1은 별도 원본·교정 기록으로 보존했다. source2106/다른2104·SQL62/lock/원본11/동결45·직전 봉인·새 PG pidfile0·감사129+36+33·전체 프로젝트 수집/실행0이다.
+
+**다음 P1-O3/R2-A 개발·시험:** 이 현재 operator/runtime/kubelet/source/키/layout/CNI/이미지를 같은 원래 live FIRST frame의 서명 Begin/Ready→실제 member Create cut/Start current→같은 recorder source-S1/내구 Raw/archive/headACK·유실/재전송/재시작에 결속한다. 이번은 전체 native startup/S1/GPU/정산 수용0·Unknown API 재조회0/쓰기0다. 적격 Unknown 복구/구체 물리 위험 분리·독립 driver/end/fence/전체 FD-VMA·같은 사용자 GPU/LWS 비영 정산/지원 다중노드→동일P2/P3/RC·최종 안정 전수가 남는다. 완료 공급·OS/ALL·같은 승인 반복/옛 owner 재채택0·**첫 배포판 미완료**다.
+
+# v0.829 후속 이력 — 실제 Canal 인증·공식 FIRST CNI6 공급 완료
 
 [실제 범위·다음 작업](original-cni-first-supply.md) · [검증](../evidence/original-cni-first-supply-2026-10-22.json).
 

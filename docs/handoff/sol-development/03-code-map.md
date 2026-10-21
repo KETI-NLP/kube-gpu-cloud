@@ -1,6 +1,14 @@
 # 03 — 코드·시험 수정 위치 지도
 
-## v0.829 후속 현재 — 기존 공식 CNI 도구의 실제 FIRST 적용
+## v0.829 후속 현재 — 공식 frame의 명시 native key/image 선택 결속
+
+[계약·실제 경계](../../design/original-selected-asset-binding.md) · [검증](../../evidence/original-selected-asset-binding-2026-10-22.json).
+
+- `runtime_original_native_frame.py::bind_original_assets`: 원래 독립 `keys/pause/user_archive`가 명시한 key/archive/reference/user만 순수 detached 결속한다. 외부 공유 archive 허용·복사/새 권위0·실패 fallback0이며 원래 파일/이미지 loaders가 실제 bytes/current를 재검사한다.
+- `_main`: 원래 source 조립 전에 호출1개만 추가한다. 이후 전체 compiler/current/선택된 v2-v3 preflight/journal/native/회계와 다른 helper는 AST 불변이다.
+- 신규 `test_runtime_original_asset_binding.py`21건·관련242/726 phase/exit0다. 실제 최종 binder 메모리 적용과 key2/이미지2·현재 infrastructure/kubelet metadata는 전체 native startup/S1/GPU 수용과 구분한다. 다음은 같은 원래 live frame과 실제 source-S1/Raw/ACK 결속이다.
+
+## v0.829 후속 이력 — 기존 공식 CNI 도구의 실제 FIRST 적용
 
 [계약·실제 경계](../../design/original-cni-first-supply.md) · [검증](../../evidence/original-cni-first-supply-2026-10-22.json).
 

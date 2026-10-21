@@ -1,6 +1,16 @@
 # 05 — 개발·시험·빌드·증거 기록 실행 안내
 
-## v0.829 후속 현재 — 기존 CNI60 회귀·실제 원래 인증/공급6/정리 검증
+## v0.829 후속 현재 — asset binding242·현재 실제 입력/이미지 대조
+
+[계약·실제 범위](../../design/original-selected-asset-binding.md) · [검증](../../evidence/original-selected-asset-binding-2026-10-22.json).
+
+고정 source2106에서 신규 `test_runtime_original_asset_binding.py`와 기존 `test_runtime_original_source_binding.py`, `test_runtime_original_installer_startup.py`, `test_runtime_member_prepare.py`, `test_runtime_first_observation_preflight.py`, `test_runtime_pilot_native_keys.py`, `test_runtime_pilot_cni_supply.py` **7파일242 수집·실행·통과(신규21)/726 phase·31.88초·실패/오류/skip0·경고2·원래 pytest/driver exit0·정적4**다. literal ID/모든 phase/JUnit·원래 PID 종료·새 /tmp PG pidfile0·소스 불변을 대조했다. 수정 전2실패·첫 후보240통과/TEST1 tuple-list 비교 실패·직전60을 합산하지 않는다. 최종 생산 코드는 첫 후보와 같다. 전체 프로젝트 수집/실행0이다.
+
+실제 현재 runtime/ELF·GPU mapping/명시 infrastructure3·kubelet PID-birth/configz/MemoryQoS0/hugepage/swap/DNS/SELinux·기존 자원/보안 작성기를 대조했다. 첫 readonly harness remote1은 중첩 regex SyntaxError line16/실행 전이며 원래 script·command exit/출력 길이만 보존하고 교정본을 별도 경로에서 실행했다. 최종 frame을 메모리에서만 사용해 원래 key2 pin/hash·외부 사용자 archive47,185,920bytes/manifest-tree-config·현재 pause 및 명시 선택 결속을 확인했다. host 쓰기/복사·기동/S1/GPU/정산0·host23/제품4+OIDC1·payload770/image829 보존이다.
+
+manifest `39c881efb8016a32f66aeb3292b76501216687b29612f37850f8dcff086c6c00`, 감사129+36+33/SHA `e5570273b7b42394540c23d8745a40d8f32cba0c0e9b29b51fd06c9442cb3809`·SQL62/lock/원본11/동결45/옛 봉인 보존이다. 다음은 같은 원래 live FIRST startup/서명 Begin/Ready·actual member/source-S1/Raw/ACK 및 적격 반환/중앙 정산이다. 완료 공급/OS/ALL·같은 승인 반복0·DB35/Unknown 쓰기0·첫 배포판 미완료다.
+
+## v0.829 후속 이력 — 기존 CNI60 회귀·실제 원래 인증/공급6/정리 검증
 
 [계약·실제 범위](../../design/original-cni-first-supply.md) · [검증](../../evidence/original-cni-first-supply-2026-10-22.json).
 

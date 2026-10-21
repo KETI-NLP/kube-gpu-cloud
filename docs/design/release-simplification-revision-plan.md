@@ -1,6 +1,14 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
-## v0.829 후속 현재 — 기존 승인으로 실제 CNI FIRST 공급 진행
+## v0.829 후속 현재 — 명시 입력을 무시하던 기동 조립 누락 보정
+
+[원인·최소 보정·실제 검증](original-selected-asset-binding.md) · [검증](../evidence/original-selected-asset-binding-2026-10-22.json).
+
+옛 외부 파일이 존재하는 것을 확인하고 다른 prefix를 막는 조건을 만들지 않았다. 공식 frame의 prefix 치환만으로는 별도 명시 key/image 선택이 연결되지 않아2실패를 재현했다. 기존 선택을 순수 결속하는 생산1/호출1개만 추가했고 전체 compiler/current/custody/native/중앙 회계는 유지한다. 관련242/신규21·exit0·정적4다. 실제 현재 runtime/infrastructure/kubelet·원래 key2/이미지2 검증과 최종 binder 메모리 적용은 host 쓰기/복사·기동·권위0이다. 임시 harness/TEST 오류는 별도 보존한다.
+
+다음은 이 현재 입력을 같은 원래 live FIRST frame의 Begin/Ready·member/source-S1/Raw/archive/ACK와 적격 반환·같은 사용자 중앙 정산/다중노드에 연결하는 것이다. 완료 source/키/layout/CNI 공급·OS/ALL·같은 승인·옛 owner 채택을 반복하지 않고 Unknown 우회0·동일P2/P3/RC·최종 전수까지 목표를 유지한다. 첫 배포판 미완료다.
+
+## v0.829 후속 이력 — 기존 승인으로 실제 CNI FIRST 공급 진행
 
 [실제 범위·다음 작업](original-cni-first-supply.md) · [검증](../evidence/original-cni-first-supply-2026-10-22.json).
 

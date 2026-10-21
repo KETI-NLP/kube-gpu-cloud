@@ -1,6 +1,14 @@
 # GPT-5.6-Sol High 개발 인계서
 
-## v0.829 후속 현재 — 실제 원래 Canal 인증·CNI 공급
+## v0.829 후속 현재 — 공식 기동 asset 선택 누락 보정
+
+[최신 구현·실제 경계·다음 작업](../../design/original-selected-asset-binding.md) · [검증](../../evidence/original-selected-asset-binding-2026-10-22.json).
+
+현재 실제 입력과 대조해 별도 key/image 선택을 무시하던 공식 frame의 누락을 보정했다. 순수 binding/호출1개·생산1/신규TEST1이며 전체 compiler/current/native/중앙 회계는 같다. 관련242/신규21·726 phase/exit0·정적4다. 실제 runtime/GPU mapping/infrastructure3/kubelet 사실 및 원래 key2·기존 사용자 이미지/현재 pause 검증 뒤 최종 binder를 메모리 적용했다. host 쓰기·복사·새 source/기동0·host23/제품4+OIDC1/payload770/image829 보존이다. readonly harness와 후보 TEST 오류는 별도 보존한다.
+
+다음은 이 현재 입력의 같은 원래 live startup/Begin/Ready·actual source-S1/Raw/archive/ACK와 적격 반환·같은 사용자 GPU/LWS 정산/다중노드→동일P2/P3/RC다. 완료 공급·같은 승인·OS/ALL 반복/옛 owner 채택0·전체0·DB35/Unknown 쓰기0·첫 배포판 미완료다.
+
+## v0.829 후속 이력 — 실제 원래 Canal 인증·CNI 공급
 
 [최신 실제 범위·다음 작업](../../design/original-cni-first-supply.md) · [검증](../../evidence/original-cni-first-supply-2026-10-22.json).
 
