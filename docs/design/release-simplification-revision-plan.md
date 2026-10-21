@@ -1,6 +1,14 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
-## v0.829 후속 현재 — 옛 조립 대상과 최신 source cohort 불일치 해소
+## v0.829 후속 현재 — 기동 설정 불일치 해소와 중앙 실행 차단 구분
+
+[실제 결과·다음 작업](current-node-cohort.md#후속-새-current-prefix의-first-준비와-전체-설정-결속) · [검증](../evidence/current-startup-binding-2026-10-22.json).
+
+이미 승인된 범위로 새 current prefix에 공식30dir/CNI6를 준비·보존하고 UID2개를 정리했다. 기존 source/key/archive를 재사용한 실제 full operator/resource/kubelet compiler가 통과했으며 관련110/330 phase/exit0·정적4다. 공급/키 재발급·권한 증설·같은 승인 질문 없이 옛770 참조 문제를 해소했다. 생산/TEST 변경0·전체0·기존 host24/제품4+OIDC1/image829/보호 자료 보존이다.
+
+최신 GET9의 Unknown6/held180·차단·quota2/2와 만료 Ready5는 설정 검사와 별개다. 기동 준비가 됐다고 중앙 admission을 우회하지 않으며, 실행 가능 조건 없이 새 native owner를 열었다 닫는 검증도 반복하지 않았다. 다음은 원래 적격 driver/end/fence·전체 FD-VMA/위임 수명으로 중앙 복구 또는 구체 공유 물리 위험 분리→현재 scope·하나의 원래 live frame에서 actual source-S1/사용자 GPU/LWS 비영 정산/다중노드→동일P2/P3/RC·최종 전수다. 새 선택 기능/회계/강제 해제0·첫 배포판 미완료다.
+
+## v0.829 후속 이력 — 옛 조립 대상과 최신 source cohort 불일치 해소
 
 [실제 원인·현재 설치·다음 작업](current-node-cohort.md) · [검증](../evidence/current-node-cohort-2026-10-22.json).
 

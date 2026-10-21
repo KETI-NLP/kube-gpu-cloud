@@ -1,6 +1,16 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
-## v0.829 후속 현재 — current 전체 node cohort 수용·새 기동 대상 고정
+## v0.829 후속 현재 — current FIRST 준비와 전체 실제 기동 설정 결속 완료
+
+[실제 경계·남은 차단](../../design/current-node-cohort.md#후속-새-current-prefix의-first-준비와-전체-설정-결속) · [검증](../../evidence/current-startup-binding-2026-10-22.json).
+
+같은 승인으로 새 current867 경로의 공식 layout29/native-root1/CNI6를 준비했고 UID2개 정리·독립 RO30dir/6파일/기존 외부 key2 검증을 마쳤다. 실제 runtime/caller/kubelet·명시 infrastructure3·GPU mapping/기존 source revision3·원래 키/이미지로 full operator/resource/kubelet compiler가 통과했다. 별도 신원 재발급·native startup/S1/GPU/정산0·기존 host24/제품4+OIDC1/image829/원문 보존이다. source2106불변·생산/TEST 변경0·관련4파일110 수집/실행/통과·330 phase·17.25초·exit0·정적4·전체0다.
+
+현재 GET9(`2026-10-21T21:09:06.593580Z`)의 만료 Ready5와 Unknown6/held180·charged0·차단·quota6범위2/2는 기동 설정과 별도 문제다. 준비 완료를 admission 허가로 표시하지 않는다.
+
+**다음 개발·시험 P1-O3/R2-A:** 완료 FIRST/layout/CNI/설치·OS/ALL·같은 승인/닫힌 owner 검증을 반복하지 않는다. 적격 원래 driver/end/fence·전체 FD-VMA/위임 수명의 중앙 복구 또는 구체 공유 위험 분리와 현재 scope→한 원래 live frame의 signed Begin/Ready·실제 member Create/Start→동일 recorder source-S1/Raw/archive/headACK·응답 유실/재전송/재시작→같은 사용자 GPU/LWS 비영 중앙 정산/지원 다중노드→동일P2/P3/RC·최종 안정 source 전수를 수용한다. SQL/timeout/새 source/project/tenant로 Unknown을 우회하지 않고 DB35 보존·**첫 배포판 미완료**다.
+
+## v0.829 후속 이력 — current 전체 node cohort 수용·새 기동 대상 고정
 
 [원인·실제 경계](../../design/current-node-cohort.md) · [검증](../../evidence/current-node-cohort-2026-10-22.json).
 

@@ -3,6 +3,48 @@
 2026-10-22 / 기준 `6e699ac` / 개발 v0.829 후속 / schema062.
 [현재 상태](status.md) · [검증](../evidence/current-node-cohort-2026-10-22.json).
 
+## 후속: 새 current prefix의 FIRST 준비와 전체 설정 결속
+
+기준 `e1ddf35` / [후속 검증](../evidence/current-startup-binding-2026-10-22.json).
+아래 첫 설치 당시의 state/native/CNI 미생성과 다음 작업은 이 후속으로 갱신한다.
+
+동일 Spark/boot·subject·system/helper UID·현재 권한을 확인하고 **새 current867 prefix만** RW인
+cap SYS_CHROOT1·hostPID/Unconfined·host RO·privileged false/SA token false·통신 차단 임시 CPU Pod를
+사용했다. 기존 공식 함수로 layout29→native-root1→원래 CNI6파일을 각각 한 번 준비했다.
+기존 Canal 원본/CA의 native TLS SSR 인증을 먼저 확인했고81,979,425bytes의 config1/ELF5만 복사했다.
+원래 credential은 복사하지 않았고 공급 CNI/daemon/GPU·host network 설정을 실행하지 않았다.
+
+원래 UID 조건으로 Pod/정책2개를 정리·부재 확인한 뒤 독립 RO로30dir pin·CNI6 SHA·외부 원래 native key2의
+pin/32bytes/SHA를 확인했다. 새 prefix의 keys는 없고 native-root는 비어 있다. 기존 key/source 재발급0이다.
+다른 host manifest24개·parent entry metadata·제품 core4+OIDC1 UID/spec/Ready5가 전후 같고
+제품 API/worker image829는 그대로다. DB35·수동 SQL·Unknown/Credit/slot 쓰기는 없다.
+
+새 설치의 공식 readonly capture는 payload867·중요 binary/caller·원래 PID1/kubelet/socket 사실을 확인했다.
+명시 infrastructure3/GPU mapping·현재 runc/NVML/CUDA·현재 사용자 namespace/placement metadata와
+기존 allocation source revision3의 인증 GET2·원래 key2/사용자 archive/현재 pause를 결속해
+**실제 Spark에서 전체 operator/resource/kubelet compiler가 통과**했다. 별도로 새 kubelet facts/config/MemoryQoS를
+읽어 compiler에 사용한 독립 입력과 같음을 대조했다. 이는 metadata·설정 검증이며 살아 있는 native owner/
+custody FD·서명 Begin/Ready·member Create/Start·source-S1/Raw/ACK·GPU/정산 수용은 아니다.
+
+current source2106 불변·생산/TEST 변경0이다. 관련 layout/native-root/CNI의 **4파일110 수집·실행·통과,
+330 phase·17.25초·실패/오류/skip0·경고2·원래 pytest/driver exit0**를 literal ID/JUnit/all phases/원래 PID
+종료와 대조했다. 신규0·전체 프로젝트 수집/실행0이며 과거226/242를 합산하지 않는다. 정적4 exit0,
+SQL62/lock/원본11/동결45·직전197+199+165 봉인·새 /tmp PG pidfile0 보존이다.
+후속 감사310자료 SHA는 `7f1d2b29dc6ffea235f7d9fe21b0ef3a59d2dff3fc75fd864e88f7616e98f035`다.
+
+같은 issuer/사용자의 메모리 자격·loopback TLS GET9를 새로 수행했다. 시각
+`2026-10-21T21:09:06.593580Z`에 Ready scope revision5는 이미 만료됐으며,
+ExecutionUnknown revision6/held180µC·charged0·exposure blocked·quota6범위 reserved/cap2/2다.
+**권한 부족·설정 준비 부족과 중앙 실행 차단을 구분한다.** 만료 갱신만으로 Unknown 보호가 풀리지 않으며
+새 source/project/tenant로 우회하지 않는다. 이번에는 admission을 시도하지 않았으므로 새 admission 거절을
+실측했다고도 보고하지 않는다. 실행 가능 조건 없는 새 owner를 열었다 닫는 별도 검증은 하지 않았다.
+
+**다음 개발·시험 P1-O3/R2-A:** 완료한 설치/layout/CNI·OS/ALL·같은 승인·닫힌 owner 시험을 반복하지 않는다.
+원래 Unknown의 적격 driver/end/fence·전체 FD-VMA/위임 수명의 중앙 복구 또는 구체 공유 물리 위험 분리와
+현재 scope가 필요하다. 이어 하나의 원래 live frame에서 signed Begin/Ready→actual member Create/Start→
+동일 recorder source-S1/내구 Raw/archive/headACK·유실/재전송/재시작→같은 사용자 GPU/LWS 비영 중앙 정산·
+지원 다중노드→동일P2/P3/RC·최종 안정 source 전수다. 첫 배포판은 미완료다.
+
 ## 확인한 불일치와 보존한 실패
 
 원래 기동 조립에서 참조하던 prefix `runtime-pilot-e93c629ff0f63a8eb922a918a988f84a`는 payload770이었다.
@@ -63,7 +105,7 @@ privileged false/SA token false·통신 차단의 임시 CPU Pod1/정책1을 사
 
 실제 ARM CPU smoke는 containerd/shim/uv 버전3호출 exit0, frontend의 보호FD 없음 거절 exit2,
 config dump exit0·Python3.12.3이다. version/구성 확인을 daemon·전체 native 기동이나 GPU 수용으로
-해석하지 않는다. 새 prefix의 state/keys/native/CNI는 아직 생성하지 않았다. 기존 키·source·raw는 보존했고
+해석하지 않는다. 이 첫 설치 직후에는 새 prefix의 state/keys/native/CNI가 없었다. 기존 키·source·raw는 보존했고
 제품 API/worker **image829는 rollout하지 않았다.** DB35/manual SQL/migrate·Unknown/Credit/slot 쓰기0이다.
 
 ## 시험·감사·수용 수준
@@ -79,7 +121,9 @@ SQL001..062/uv.lock/원본11/동결45·직전 봉인129+36+33을 보존했다. s
 `39c881efb8016a32f66aeb3292b76501216687b29612f37850f8dcff086c6c00`, 감사197+199+165 SHA는
 `6dd3eca0dc1a5f1ced0b5d7cbc807489ffecb2db6df21c1d967610b851a6e2a8`다.
 
-## 다음 개발·시험
+## 첫 설치 당시 다음 작업 이력
+
+현재 다음 작업은 위 후속을 따른다. 아래 FIRST layout/native-root/CNI 결속은 후속에서 완료했다.
 
 이 **새 current prefix**를 원래 기동 대상으로 사용한다. 필요한 FIRST layout/native-root/CNI는 이 새
 prefix에 정확히 결속해야 하며, 옛 prefix의 준비를 새 경로의 완료로 표시하지 않는다. 기존 source4개·

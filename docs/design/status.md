@@ -1,4 +1,16 @@
-# v0.829 후속 현재 — 전체 current node cohort 실제 설치·기동 대상 정합
+# v0.829 후속 현재 — 새 설치의 FIRST 준비·실제 전체 기동 설정 검증 완료
+
+[실제 범위·남은 차단·다음 작업](current-node-cohort.md#후속-새-current-prefix의-first-준비와-전체-설정-결속) · [검증](../evidence/current-startup-binding-2026-10-22.json).
+
+기존 승인 안에서 Spark의 current867 prefix에 공식 layout29/native-root1·원래 CNI6파일(81,979,425bytes)을 준비했다. cap1·정확한 prefix만 RW/host RO·통신 차단/SA token 없음이며 원래 UID2개 정리 뒤 독립 RO로30dir/CNI6/외부 원래 key2 pin·해시를 확인했다. 기존 key/source 재발급0·공급 CNI 실행0·기존 host manifest24/제품4+OIDC1·image829 보존이다.
+
+새 설치의 실제 runtime/caller/kubelet·명시 infrastructure3·GPU mapping·기존 source revision3의 인증 GET2와 원래 키/이미지를 결속한 **전체 operator/resource/kubelet compiler가 실제 Spark에서 통과**했다. 예전770 경로/모듈 불일치를 반복하지 않는다. 새로 읽은 kubelet 사실과 사용한 독립 입력의 일치도 대조했다. 이것은 설정 검증이며 native startup·서명 Begin/Ready·S1·사용자 GPU·정산 수용은0이다. 생산/TEST 변경0·source2106불변·**관련4파일110 수집/실행/통과·330 phase·17.25초·실패/오류/skip0·경고2·원래 pytest/driver exit0·정적4**다. 전체 프로젝트 수집/실행0·310자료 감사/보호 자료·옛 봉인 보존이다.
+
+최신 GET9(`2026-10-21T21:09:06.593580Z`)는 만료 Ready5·ExecutionUnknown6/held180µC·charged0·exposure blocked·quota6범위2/2를 확인했다. **권한 부족이나 새 설치 준비 부족과 구별되는 중앙 실행 차단**이다. scope 만료만 갱신하거나 새 source/project로 우회하지 않았다. 추가 승인 질문·새 owner를 열었다 닫는 시험0이다.
+
+**다음 P1-O3/R2-A 개발·시험:** 준비/설치/OS/ALL을 반복하지 않는다. 원래 Unknown의 적격 driver/end/fence·전체 FD-VMA/위임 수명에 의한 복구 또는 구체적인 공유 물리 위험 분리를 기존 중앙 경로로 수용하고 현재 scope를 확보한다. 그 뒤 하나의 원래 live frame에서 서명 Begin/Ready→actual member Create/Start→같은 recorder source-S1/Raw/archive/headACK·유실/재전송/재시작→같은 사용자 GPU/LWS 비영 중앙 정산·지원 다중노드→동일P2/P3/RC·최종 안정 source 전수다. DB35/Unknown 임의 변경0·**첫 배포판 미완료**다.
+
+# v0.829 후속 이력 — 전체 current node cohort 실제 설치·기동 대상 정합
 
 [원인·실제 범위·다음 작업](current-node-cohort.md) · [검증](../evidence/current-node-cohort-2026-10-22.json).
 

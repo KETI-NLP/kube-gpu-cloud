@@ -1,6 +1,14 @@
 # GPT-5.6-Sol High 개발 인계서
 
-## v0.829 후속 현재 — 전체 current node cohort 실제 설치
+## v0.829 후속 현재 — 새 설치 FIRST·전체 실제 기동 설정 검증
+
+[최신 실제 범위·남은 차단·다음 작업](../../design/current-node-cohort.md#후속-새-current-prefix의-first-준비와-전체-설정-결속) · [검증](../../evidence/current-startup-binding-2026-10-22.json).
+
+새 current867 경로에 공식30dir/CNI6를 준비하고 원래 UID2개 정리·독립 RO/기존 key2 검증을 완료했다. 실제 전체 operator/resource/kubelet compiler 통과·관련4파일110 수집/실행/통과·330 phase/exit0·정적4다. 기동 설정 불일치는 해소됐지만 native startup/S1/GPU/정산 수용은0이다. GET9의 만료 Ready5·Unknown6/held180·차단/quota2/2는 별도 중앙 실행 조건이다. 기존 host24/제품4+OIDC1/image829·원문·키·DB35 보존·전체0·첫 배포판 미완료다.
+
+다음은 완료 준비/같은 승인을 반복하지 않고 원래 Unknown의 적격 중앙 복구 또는 구체 공유 물리 위험 분리→현재 scope·한 원래 live frame의 Begin/Ready/Create/Start·같은 source-S1/Raw/ACK·유실/재전송/재시작→비영 GPU/LWS 정산/다중노드→동일P2/P3/RC다. 최신 상세 티켓은 [04](04-remaining-work.md)를 따른다.
+
+## v0.829 후속 이력 — 전체 current node cohort 실제 설치
 
 [최신 실제 범위·다음 작업](../../design/current-node-cohort.md) · [검증](../../evidence/current-node-cohort-2026-10-22.json).
 
