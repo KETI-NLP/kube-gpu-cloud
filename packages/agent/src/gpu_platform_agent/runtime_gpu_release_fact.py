@@ -87,9 +87,11 @@ def _mode(issuer):
 class _OriginalGPUReleaseFactIssuer:
     """Journal BEFORE original outbox, under the SAME creator/runtime lease.
 
-    Independent registered source/key/principal and independently armed root
-    OS timer are required. Cryptographic replay is NOT installation provenance.
-    Fresh facts require the live original kernel/manager/current permissions;
+    Independent registered source/key/principal and original installation are
+    required. Live deadline/fence facts also require an armed root OS timer;
+    a retired fence requires positive original end, not a fabricated live timer.
+    Cryptographic replay is NOT installation provenance. Fresh facts require
+    the original kernel/manager/current permissions;
     recover/flush copy already committed raw without regrant or fresh facts.
     """
 
@@ -210,7 +212,7 @@ class _OriginalGPUReleaseFactIssuer:
     def _native(self):
         raise GPUReleaseFactError()  # Closed concrete classes only, never a positive default.
 
-    def _armed_native(self):
+    def _installed_native(self):
         """No metadata-only provider or generic callback can enter here."""
         self._binding()
         current = self.authority.gpu_installation_reader_pin
@@ -239,12 +241,17 @@ class _OriginalGPUReleaseFactIssuer:
         check(group == reader.plan.anchor_group)
         for owner_group in (original.cgroup, current.installation.controller.cgroup):
             check(owner_group != group and not owner_group.startswith(group + "/"))
-        check(held.inspect(self.target).record() == state["deadline_kernel"])
         self.issuer.custody._original()
         # Publication after Open/Close is NOT a new admission. Do not reuse
         # gate.inspect's start_before/expires_at launch window here.
         check(gate.original_kernel_custody is held)
         check(gate.target_sha256 == self.target.sha256 and gate.plan_sha256 == reader.plan.sha256)
+        return current, reader, manager, held
+
+    def _armed_native(self):
+        current, reader, manager, held = self._installed_native()
+        state = self.authority.journal.state()
+        check(held.inspect(self.target).record() == state["deadline_kernel"])
         result = reader.inspect(
             held.original.service_invocation,
             held.original.timer_invocation,

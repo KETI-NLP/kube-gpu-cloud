@@ -1,6 +1,15 @@
 # 03 — 코드·시험 수정 위치 지도
 
-## v0.829 후속 현재 — 같은 cgroup FD의 양성 삭제 표시
+## v0.829 후속 현재 — original installation과 live/retired fence 분리
+
+[계약·범위](../../design/original-retired-launch-fence.md) · [증거](../../evidence/original-retired-launch-fence-2026-10-22.json).
+
+- `runtime_gpu_release_fact.py`: `_installed_native`는 원래 설치/Root/descriptor/manager/kernel custody·claim 검사를 공유하고 `_armed_native`만 기존 live kernel/timer를 검사한다. 공통 권한·불변 journal/outbox는 유지한다.
+- agent `runtime_gpu_fence_fact.py`: immutable Retired Close에서만 concrete `inspect_retired_end`와 전후 installation 검사를 사용한다. live 실패 fallback이나 caller positive는 없다.
+- evidence `runtime_gpu_fence_fact.py`: v2 Retired/null readback·원래 end identity와 기존 strict retired proof를 결속한다. v1 live 원래 digest replay·기존 effective_until/false 회계 flags는 유지한다.
+- 신규 `test_runtime_gpu_retired_fence.py`41개. 관련6파일230/690 phase/exit0·정적4·설명 문장만 후속 정정(실행 로직 동일)·source2102/다른2098 보존이다. 실제 pilot/GPU·전체 시험0이며 source-S1/독립 반환/LWS 정산 결속이 다음이다.
+
+## v0.829 후속 이력 — 같은 cgroup FD의 양성 삭제 표시
 
 [계약·실제 범위](../../design/original-cgroup-deleted-end.md) · [증거](../../evidence/original-cgroup-deleted-end-2026-10-22.json).
 

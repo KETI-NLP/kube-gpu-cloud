@@ -1,6 +1,14 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
-## v0.829 후속 현재 — 삭제 객체를 nlink0으로만 판정하던 가정 보정
+## v0.829 후속 현재 — 종료한 원래 실행에 live timer를 요구하던 조건 분리
+
+[구현·검증 범위](original-retired-launch-fence.md) · [검증](../evidence/original-retired-launch-fence-2026-10-22.json).
+
+생성과 종료 조건 분리를 기존 fence에 적용했다. immutable Retired Close만 양성 원래 pidfd/cgroup 종료를 사용하고 live는 기존 armed 검사를 유지한다. 원래 full kernel custody/Root/current/claim·권한·journal/outbox/회계는 그대로며 live 실패 fallback·유효기간 연장·물리 반환 추정0이다. v2 readback null과 기존 v1 원래 digest replay를 분리했다.
+
+LOCAL2실패 재현 뒤 생산3/신규TEST1·관련230/신규41·690 phase/exit0·정적4다. 시험 뒤 class 설명 한 문장만 정정·실행 로직 변경0을 대조했다. 감사34/다른2098 source·보호 자료/옛124+67 보존·전체/actual GPU0·image829/host/제품/DB35/Unknown 변경0이다. 다음은 원래 적격 driver/end/fence와 실제 source-S1·중앙 GPU/LWS 정산→동일P2→고정P3/RC다. 불필요한 live 조건은 제거하되 안전 경계·완료 범위는 유지하며 첫 배포판은 미완료다.
+
+## v0.829 후속 이력 — 삭제 객체를 nlink0으로만 판정하던 가정 보정
 
 [변경·실제 범위·한계](original-cgroup-deleted-end.md) · [검증](../evidence/original-cgroup-deleted-end-2026-10-22.json).
 

@@ -1,4 +1,14 @@
-# v0.829 후속 현재 — 원래 cgroup 삭제 판독 보정·실제 Empty/Retired와 FD 교체 거절
+# v0.829 후속 현재 — 원래 종료와 재실행 차단 fact 연결 보정
+
+[계약·범위·다음 작업](original-retired-launch-fence.md) · [검증](../evidence/original-retired-launch-fence-2026-10-22.json).
+
+Retired Close 뒤에도 live anchor/armed timer를 요구하던 결함을 LOCAL2실패로 재현해 생산3/신규TEST1로 보정했다. immutable Close profile로만 경로를 분리하며 원래 full kernel custody·Root/descriptor/manager·Closed claim·현재 권한·세 번 native/remote 재검사를 유지한다. v2 Retired는 readback null/원래 양성 pidfd·cgroup 종료이고 live는 기존 armed 검사다. v1 원래 digest replay·원래 deadline 유지·기존 journal/outbox/중앙 회계, live 실패 fallback/물리 반환 추정/Unknown 해제0이다.
+
+**관련6파일230 수집·실행·통과(신규41/기존189)/690 phase·실패/오류/skip0·경고2·원래 pytest/driver exit0·정적4**다. 응답 유실·16경쟁 recovery·동일 creator source reopen/권한 철회·기존 deadline/fence/physical 및 새 /tmp PostgreSQL/API를 확인했다. native PID1/BPF/end 양성은 TEST이며 실제 pilot/GPU 시험0이다. 시험 후에는 class 설명 한 문장만 정정했고 실행 로직 변경0을 정확한 bytes 대조로 감사했다. source2102 중 다른2098/SQL62/lock/원본11/동결45·옛124+67 봉인 보존·감사34/새 PG pidfile0·전체0·image829/host/제품/DB35/Unknown 변경0이다.
+
+**다음 P1-O3/R2-A 개발·시험:** 같은 원래 실행의 Root/descriptor·위임/지연 수명·적격 독립 driver/end/fence/전체 FD-VMA→실제 제품 source-S1/내구 Raw/archive/headACK·유실/재전송/재시작→같은 사용자 GPU/LWS 비영 중앙 정산·지원 실제 다중노드/진척·ETA/중지/drain→동일P2→고정P3/RC·RPO/RTO·최종 안정 source 전수다. 이번 LOCAL fence를 actual 권위로 승격하거나 완료 kernel/OS/metadata/ALL/공급·같은 승인을 반복하지 않는다. **첫 배포판 미완료**다.
+
+# v0.829 후속 이력 — 원래 cgroup 삭제 판독 보정·실제 Empty/Retired와 FD 교체 거절
 
 [제품 변경·실제 범위·다음 작업](original-cgroup-deleted-end.md) · [검증](../evidence/original-cgroup-deleted-end-2026-10-22.json).
 

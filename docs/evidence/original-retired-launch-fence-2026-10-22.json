@@ -1,0 +1,88 @@
+{
+  "version": "0.829-followup",
+  "date": "2026-10-22",
+  "base_commit": "ef4cad5",
+  "schema": 62,
+  "ticket": "P1-O3/R2-A original retired launch-fence integration",
+  "evidence_level": "LOCAL signed journal/outbox and fresh PostgreSQL/API regression; PID1/BPF/original kernel end positives are TEST. NOT actual pilot independent GPU fence, physical return, product source-S1 or LWS settlement",
+  "source": {
+    "files": 2102,
+    "production_files_changed": 3,
+    "new_TEST_files": 1,
+    "other_existing_files_unchanged": 2098,
+    "final_manifest_sha256": "9426f03280a0e6a7a6f6ed5ecd4d7cfe32ebc6eb0625b22c59954f616d10dab8",
+    "after_tests_only_exact_class_docstring_correction_no_execution_logic_change": true,
+    "tested_manifest_sha256": "b2c70468260b42246c990f01879aaf4b204fe261210970b899b0a8c199071458",
+    "SQL001_062_uv_lock_original11_frozen45_and_prior124_plus67_seal_preserved": true,
+    "deployed_image829_changed": false
+  },
+  "contract": {
+    "profile": "runtime-gpu-launch-fence-fact/v2",
+    "legacy_v1_live_replay_and_original_digest_preserved": true,
+    "immutable_retired_Close_selects_original_positive_end_no_live_failure_fallback": true,
+    "retired_readback_is_null_not_fabricated_armed_timer": true,
+    "same_original_full_kernel_custody_root_descriptor_manager_claim_and_current_permissions": true,
+    "Empty_requires_current_member_deny_Retired_requires_positive_original_cgroup_end": true,
+    "installation_rechecked_after_slow_census_and_registration_IO": true,
+    "original_target_deadline_not_extended": true,
+    "anchor_only_history_adopted_or_deadline_after_expiry_extended": false,
+    "existing_journal_before_outbox_and_no_new_accountant": true,
+    "physical_release_or_settlement_from_end_fence_or_ACK": false
+  },
+  "before_fix": {
+    "collected": 2,
+    "failed": 2,
+    "pytest_exit": 1,
+    "driver_exit": 1,
+    "cause": "retired Empty/Retired path demanded live anchor inspect before fence profile selection",
+    "actual_pilot_failure_claimed": false
+  },
+  "related": {
+    "files": 6,
+    "collected": 230,
+    "executed": 230,
+    "passed": 230,
+    "new_cases": 41,
+    "existing_cases": 189,
+    "failed": 0,
+    "errors": 0,
+    "skipped": 0,
+    "warnings": 2,
+    "phase_reports": 690,
+    "pytest_exit": 0,
+    "driver_exit": 0,
+    "duration_seconds": 735.35,
+    "literal_ID_phase_JUnit_and_original_terminal_matched": true,
+    "static_four_exit0": true,
+    "coverage": [
+      "original positive Empty/Retired end without live timer assertion",
+      "claim current installation manager permission ownership end and callback rejection",
+      "original exit member identity kernel boundary deny state readback time and authority drift rejection",
+      "journal-before-outbox response loss and 16 racing recoveries",
+      "same creator source reopen committed bytes without fresh native observation",
+      "fresh fact rejected after permission revocation or original deadline expiry",
+      "v1 live replay with its original fence digest",
+      "existing deadline retired Close native end fence physical and fresh PostgreSQL/API regressions"
+    ]
+  },
+  "audit": {
+    "directory": "/tmp/gp836-retired-fence.o0lurPwP",
+    "result_sha256": "c3317216fdce1f81075100ffb81c3c789a492ac4c0ebb393af83e41b252eecf7",
+    "raw_references": 34,
+    "prior_local124_actual67_leaf_hashes_preserved": true,
+    "new_PostgreSQL_pidfiles_after_tests": 0,
+    "whole_project_collected": 0,
+    "whole_project_executed": 0,
+    "earlier253_and_red2_not_added": true
+  },
+  "actual_pilot_or_GPU_tests_this_increment": 0,
+  "cluster_host_privilege_product_DB35_Unknown_Credit_or_slot_changes": 0,
+  "remaining": [
+    "same original execution qualified independent driver/end/fence and full FD/VMA integration",
+    "actual product source-S1 durable Raw archive head ACK loss retransmission and restart",
+    "same user nonzero central GPU/LWS settlement and supported actual multinode progress ETA stop drain",
+    "same installation P2 official user access recovery journey",
+    "fixed P3 RC RPO RTO and final stable-source whole regression"
+  ],
+  "first_release_complete": false
+}

@@ -1,6 +1,14 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
-## v0.829 후속 현재 — 실제 original cgroup 종료 판독 완료·원래 driver/end/fence 잔여
+## v0.829 후속 현재 — original retired fence 로컬 연결 완료·실제 결속 잔여
+
+[변경·검증 범위](../../design/original-retired-launch-fence.md) · [검증](../../evidence/original-retired-launch-fence-2026-10-22.json).
+
+종료한 원래 anchor를 다시 live로 요구하던 fence 결함을 보정했다. immutable Retired Close만 원래 양성 end를 사용하며 live armed/current/Root/claim·권한/회계·원래 deadline은 유지한다. v2 null readback·v1 원래 digest replay, 관련230/신규41·690 phase/exit0·정적4다. 시험 뒤 설명 문장만 정정·실행 로직 동일을 대조했다. 감사34/다른2098/보호 자료/옛124+67 보존·새 /tmp PG 정리·전체/actual GPU0·제품/DB35/Unknown 변경0이다.
+
+**다음 개발·시험 P1-O3/R2-A:** 같은 원래 실행의 Root/descriptor·위임/지연 수명·적격 독립 driver/end/fence/전체 FD-VMA를 실제로 결속한다. 공식 source-S1/내구 Raw/archive/headACK·유실/재전송/재시작→같은 사용자 GPU/LWS 비영 중앙 정산·지원 실제 다중노드/진척·ETA/중지/drain→동일 설치P2 사용자/복구→고정P3/RC·RPO/RTO·최종 안정 source 전수 순서다. LOCAL end/fence·ACK를 actual 물리 권위로 승격하지 않는다. 완료 kernel/OS/metadata/ALL/공급 반복·동일 승인 재요청·새 source/project/tenant/SQL/timeout Unknown 우회0·**첫 배포판 미완료**다.
+
+## v0.829 후속 이력 — 실제 original cgroup 종료 판독 완료·원래 driver/end/fence 잔여
 
 [제품 보정·실제 한계](../../design/original-cgroup-deleted-end.md) · [검증](../../evidence/original-cgroup-deleted-end-2026-10-22.json).
 

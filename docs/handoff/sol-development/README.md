@@ -1,6 +1,14 @@
 # GPT-5.6-Sol High 개발 인계서
 
-## v0.829 후속 현재 — 원래 cgroup 삭제 판독·실제 retained FD 종료 수용 범위
+## v0.829 후속 현재 — 원래 종료와 fence fact 연결
+
+[최신 계약·다음 작업](../../design/original-retired-launch-fence.md) · [검증](../../evidence/original-retired-launch-fence-2026-10-22.json).
+
+Retired Close 뒤 live anchor/timer 요구를 LOCAL2실패로 재현해 original installation 검사와 live armed 검사를 분리했다. Retired만 원래 양성 pidfd/cgroup 종료를 쓰고 v2 readback null로 기록한다. 원래 full kernel/Root/current/Closed claim·권한·기존 회계·원래 deadline은 유지하고 v1 digest replay도 보존한다. fallback·물리 반환 추정0이다.
+
+**관련6파일230 수집·실행·통과/신규41·690 phase·실패/오류/skip0·exit0·정적4**다. 시험 후 class 설명만 정정·실행 로직 변경0을 대조했다. 감사34·다른2098 source/보호 자료/옛124+67·새 /tmp PG 정리, 전체/actual GPU0·image829/host/제품/DB35/Unknown 변경0이다. 다음은 원래 적격 driver/end/fence→실제 source-S1/Raw/archive/headACK·유실/재전송/재시작→같은 사용자 GPU/LWS 비영 중앙 정산/다중노드→동일P2/P3/RC·최종 전수다. 같은 승인 재요청이나 완료 kernel/OS/metadata 반복 없이 진행하며 첫 배포판은 미완료다.
+
+## v0.829 후속 이력 — 원래 cgroup 삭제 판독·실제 retained FD 종료 수용 범위
 
 [최신 계약·다음 작업](../../design/original-cgroup-deleted-end.md) · [검증](../../evidence/original-cgroup-deleted-end-2026-10-22.json).
 

@@ -1,6 +1,16 @@
 # 05 — 개발·시험·빌드·증거 기록 실행 안내
 
-## v0.829 후속 현재 — original cgroup 삭제 판독·최종253·실제 원복
+## v0.829 후속 현재 — Retired fence 결함 재현·관련230·실제 수용과 구분
+
+[계약·범위](../../design/original-retired-launch-fence.md) · [검증](../../evidence/original-retired-launch-fence-2026-10-22.json).
+
+신뢰 Python·offline/원래 Go cache·umask022·새 /tmp fixture로 `test_runtime_gpu_retired_fence.py`, `test_runtime_gpu_deadline_fact.py`, `test_runtime_gpu_allocation_retired.py`, `test_runtime_gpu_fence_fact.py`, `test_runtime_gpu_physical_fact.py`, `test_runtime_gpu_allocation_end.py`를 실행했다. **6파일230 수집·실행·통과/신규41·690 phase·실패/오류/skip0·경고2·원래 pytest/driver exit0·735.35초**다. 수정 전 Empty/Retired2실패는 별도 보존·합산0이다. native PID1/BPF/end는 TEST이며 실제 pilot/GPU 수용0이다.
+
+응답 유실·16경쟁 recovery·동일 creator source reopen·권한 철회·deadline 미연장·v1 digest/변조 거절과 기존 새 /tmp PostgreSQL/API의 회계 비발생을 검사했다. 새 PG pidfile0·DB35 접근0이다. 시험 후 class 설명 문장만 정정했고 시험 bytes와 정확한 치환 대조로 실행 로직 변경0을 확인했다. 정적4/exit0·최종 manifest `9426f03280a0e6a7a6f6ed5ecd4d7cfe32ebc6eb0625b22c59954f616d10dab8`, 감사34/SHA `c3317216fdce1f81075100ffb81c3c789a492ac4c0ebb393af83e41b252eecf7`다. 다른2098 source·SQL62/lock/원본11/동결45·옛124+67 봉인 보존·전체0·image829/host/제품/Unknown 변경0이다.
+
+다음은 같은 원래 실행의 실제 적격 driver/end/fence와 source-S1/Raw/archive/headACK·유실/재전송/재시작→같은 사용자 GPU/LWS 중앙 정산·지원 다중노드→동일P2/P3/RC다. 이번 LOCAL을 actual authority로 올리거나 완료 kernel/OS/metadata/공급·승인 확인을 반복하지 않는다.
+
+## v0.829 후속 이력 — original cgroup 삭제 판독·최종253·실제 원복
 
 [계약·실제 범위](../../design/original-cgroup-deleted-end.md) · [검증](../../evidence/original-cgroup-deleted-end-2026-10-22.json).
 
