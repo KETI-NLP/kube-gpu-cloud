@@ -1,4 +1,18 @@
-# v0.827 현재 — 기존 hook 공유·실제 Root-Free 요청/응답/consumer 연결
+# v0.828 현재 — Root-Free 단일 S1·실제 현재성·기존 API/archive 연결
+
+[계약·실제 결과·다음 시험](original-root-free-s1.md) · [검증](../evidence/original-root-free-s1-2026-10-21.json).
+
+명시 `runtime-original-rm-root-free-1024/v1`을 기존 actor/원래 사용자 cut·S1·publisher·v3 전송/archive/headACK에 연결했다. 원래 native/task/file/client-Root provenance24+inner2/outer2/Free3의 **단일31frame347408byte**이며 native1024/task256/Freecopy384/receipt128·signed Raw524288을 유지한다. 별도 control/queue profile·옛 Raw/Gap은 그대로다. 한 Raw COMMIT 뒤 같은 `_dispatch_scope` bound method로 검사하며 기본 profile/fallback·중앙 회계·SQL은 바꾸지 않았다.
+
+같은 승인 Spark의 source101 메모리 overlay·48hook/80map/227FD에서 원문 file+directory fsync 뒤 원래 boot/cgroup/controls/native/pidfd를28회 live 재검사했다. **native283/task4·Free94/expected-poll47·Root4/private2 TX/RX·consumer/status0**, outer34/inner12·미관측22/reference4·퇴역0·오류/miss/자기 원복0이다. 합계 미해결299(close68+Free231)와 옛 queue621을 지우거나 새 배포 gate로 삼지 않는다. 실제 Scope는 아직 비적격 capture label이며 **제품 설치/source-S1/중앙 ACK·physical/fence·LWS 비영 정산 수용은 아니다**.
+
+고정 source2092 `d4a480e7`의 **관련41파일 계획1151 중983 선택·수집·실행·통과**다. 원래8driver 종료 뒤 기존2092바이트를 모두 유지한 TEST1파일만 추가해 최종2093 `11d0603f`에서 **API11 수집·실행·통과**를 별도 확인했다. 2949+33 phase/JUnit/9driver·실패/오류/skip0을 대조했다. 실제 LOCAL S1→publisher→API→archive 원문 복원·동시 중복/CAS·유실/keyless 재시작/현재 철회·비영 Credit/원장/quota 보존이며 커널/OCI 입력은 합성이다. 준비/반복은 합산하지 않는다. **전체901파일27364은 수집만·전수 실행0**이다.
+
+생산12/TEST11·다른 기존2070 source·SQL62/lock/원본11/동결45·옛 봉인을 보존했다. 정적4/mypy12·offline wheel3/source byte/import1 통과·설치0, 종료254자료/audit `b75315d4`/result `734f43c0`·준비42자료를 대조했다. 업무/Unknown/Credit/slot/DB35 접근·변경0이다.
+
+**다음 P1-O3/R2-A:** 같은 공식 설치의 실제 원래 source/S1/current·내구 Raw/archive/headACK와 exact580 적격 backend·선행 witness·독립 allocation/end/fence/전체 FD-VMA를 수용한다. 이어 같은 사용자 GPU/LWS 비영 중앙 정산·지원 실제 다중노드 → 동일 설치P2 → 고정P3/RC·복구·최종 안정 source 전수다. 완료 OS/ALL 거절·bare 진단 반복·새 전역 queue/heap 조건·선택 기능 확대는 없다. **첫 배포판 미완료**다.
+
+# v0.827 이력 — 기존 hook 공유·실제 Root-Free 요청/응답/consumer 연결
 
 [계약·실제 결과·다음 시험](original-close-bound-root-free.md) · [검증](../evidence/original-close-bound-root-free-2026-10-21.json).
 

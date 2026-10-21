@@ -33,6 +33,7 @@ from gpu_platform_agent.rm_gsp_call_trace import _JointTrace
 from gpu_platform_agent.rm_import_invocation_capture import _ImportCapture
 from gpu_platform_agent.rm_native_graph_capture import _NativeGraphCapture
 from gpu_platform_agent.rm_policy_copy_capture import _CopyPolicyCapture
+from gpu_platform_agent.rm_root_free_capture import _RootFreeCapture
 from gpu_platform_agent.rm_task_file_capture import _TaskFileCapture
 from gpu_platform_agent.rm_task_generations_capture import _TaskCapture
 from gpu_platform_agent.rm_task_lineage_capture import (
@@ -167,6 +168,7 @@ class _ActorHistory(_ActorOrigin):
                             contract.CONTROL_QUEUE_COMPACT_MODE,
                             contract.CLOSE_SPAN_MODE,
                             contract.OUTER_CLOSE_MODE,
+                            contract.ROOT_FREE_MODE,
                         }
                     )
                     factory = (
@@ -222,6 +224,8 @@ class _ActorHistory(_ActorOrigin):
                         factory = _CloseSpanCapture
                     if payload[0] == contract.OUTER_CLOSE_MODE:
                         factory = _OuterCloseCapture
+                    if payload[0] == contract.ROOT_FREE_MODE:
+                        factory = _RootFreeCapture
                     payload = payload[1]
                 check(type(payload) is Scope)
                 check(
@@ -254,6 +258,7 @@ class _ActorHistory(_ActorOrigin):
                     _CompactControlQueueCapture,
                     _CloseSpanCapture,
                     _OuterCloseCapture,
+                    _RootFreeCapture,
                 }:
                     return cast(_TaskLineageCapture, self.trace).boundary(init_pid=payload)
                 check(payload is None)

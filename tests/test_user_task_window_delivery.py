@@ -74,10 +74,10 @@ def test_same_signed_window_survives_Copy_response_loss_and_no_new_sampling(deli
     assert len(stored) == 1
     monkeypatch.setattr(s["history"], "_sample", lambda: pytest.fail("no resampling"))
     s["port"]["live"] = False
-    from gpu_platform_evidence.runtime_gsp_diagnostic import CLOSE_SPAN_MODES
+    from gpu_platform_evidence.runtime_gsp_diagnostic import LINK_CHUNK_MODES
 
     # v3's original Ready occupies two bounded metadata fragments, not one.
-    assert s["publisher"].copy()["retained"] == (4 if s["history"].MODE in CLOSE_SPAN_MODES else 3)
+    assert s["publisher"].copy()["retained"] == (4 if s["history"].MODE in LINK_CHUNK_MODES else 3)
     assert (
         s["box"].c.execute("SELECT raw,envelope FROM batches WHERE session=?", (sid,)).fetchall()
         == stored
@@ -136,9 +136,9 @@ def test_actual_local_API_ACK_loss_archive_and_keyless_outbox_keep_Credit(
         return append(envelope)
 
     monkeypatch.setattr(remote, "append_batch", only_other_sessions)
-    from gpu_platform_evidence.runtime_gsp_diagnostic import CLOSE_SPAN_MODES
+    from gpu_platform_evidence.runtime_gsp_diagnostic import LINK_CHUNK_MODES
 
-    expected = 4 if s["history"].MODE in CLOSE_SPAN_MODES else 3
+    expected = 4 if s["history"].MODE in LINK_CHUNK_MODES else 3
     assert s["box"].flush(remote)["delivered"] == expected - acknowledged
     assert s["box"].status()["acknowledged"] == expected
     assert (

@@ -72,7 +72,7 @@ def pieces(projection, registered):
         return [projection]
     require(
         body["kind"] == "GSPDiagnosticRaw"
-        or body["payload"]["mode"] in gsp.CLOSE_SPAN_MODES
+        or body["payload"]["mode"] in gsp.LINK_CHUNK_MODES
         and body["kind"] in {"GSPDiagnosticReady", "GSPDiagnosticEnd"}
         and len(raw) <= LINK_RECORD_BYTES
     )
@@ -204,7 +204,7 @@ def _fragment_kinds(mode, entry):
     """Partial bytes advance transport only, never Ready/Raw/End native state."""
     if entry is None or "end" in entry:
         return frozenset()
-    if mode not in gsp.CLOSE_SPAN_MODES:
+    if mode not in gsp.LINK_CHUNK_MODES:
         return (
             frozenset({"GSPDiagnosticRaw"})
             if "read" in entry and "raw" not in entry

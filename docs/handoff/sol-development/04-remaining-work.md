@@ -1,6 +1,14 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
-## v0.827 현재 — 대상 Root-Free 대응 관측 완료·기존 S1/current 통합 잔여
+## v0.828 현재 — 단일 S1/current·LOCAL API/archive 연결 완료·실제 설치 수용 잔여
+
+[계약·실제 결과·다음 시험](../../design/original-root-free-s1.md) · [검증](../../evidence/original-root-free-s1-2026-10-21.json).
+
+새 명시 Root-Free profile은 원래 provenance를 모두 같은31frame347408byte S1에 보존하고 Raw COMMIT 뒤 실제 `_dispatch_scope`로 검사한다. 기존 actor/cut·v3/publisher/archive/headACK·중앙 회계를 재사용하며 별도 진단/옛 원문·한도는 유지한다. 실제 Spark는 단일 Raw fsync 뒤28회 live 검사·Root4/private2 Free pair/consumer/status0·자기 원복/오류0을 확인했다. 관련983 및 TEST만 추가한 동일 생산 source의 API11은 별도 수집·실행·통과, 전체27364은 수집만이다. 이 결과는 설치된 제품 source/S1·physical/fence·LWS 정산 수용이 아니다.
+
+**다음 P1-O3/R2-A 필수 개발·시험:** 동일 공식 설치에서 실제 원래 source/S1/current·내구 Raw/archive/headACK와 exact580 적격 backend·선행 witness·독립 allocation/end/fence/전체 FD-VMA를 수용한다. 합성/ACK/exit·typed 응답만을 권위로 쓰거나 Unknown·Credit·slot을 새 source/project/SQL/timeout으로 우회하지 않는다. 이어 같은 사용자 GPU/LWS 비영 중앙 정산·지원 실제 다중노드 → 동일 설치P2 offline/TLS·분리 DB 역할·API/CLI/worker → 고정P3/RC·복구·최종 안정 source 전수다. 완료 OS·bare 진단·모든 미해결을 강제하는 새 gate·선택 기능을 반복/추가하지 않는다. **첫 배포판 미완료**다.
+
+## v0.827 이력 — 대상 Root-Free 대응 관측 완료·기존 S1/current 통합 잔여
 
 [계약·실제 결과·다음 시험](../../design/original-close-bound-root-free.md) · [검증](../../evidence/original-close-bound-root-free-2026-10-21.json).
 

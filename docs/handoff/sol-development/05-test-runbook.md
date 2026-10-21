@@ -1,6 +1,18 @@
 # 05 — 개발·시험·빌드·증거 기록 실행 안내
 
-## v0.827 현재 — 공유 hook·고정 source496 회귀와 Root-Free 실제 관측
+## v0.828 현재 — 고정983 회귀·추가 API11·실제 단일 Raw/current
+
+[계약·실패·다음 시험](../../design/original-root-free-s1.md) · [종료 감사](../../evidence/original-root-free-s1-2026-10-21.json).
+
+source2092 `d4a480e7`에서41파일 계획1151 중983을 선택·수집·실행해 모두 통과했다. 다른 기존 derived168은 제외했다. 원래8driver가 종료한 뒤 기존2092파일을 바꾸지 않고 `test_root_free_delivery.py`만 추가한 최종2093 `11d0603f`에서11건을 별도 수집·실행·통과했다. 2949+33 setup/call/teardown·literal ID/JUnit·9driver exit0·전후 SHA를 대조했고 실패/오류/skip0이다. **전체901파일27364은 수집만·전수 실행0**이다. 준비 S1 4/API3·9/publisher2·기타 예비·fixture import 수집 전 오류·static 보정 전 후보·sandbox uv cache lock 실패와 반복을 합산하지 않는다. 정적4/mypy12·offline wheel3/source byte/import1 통과·설치0이다.
+
+LOCAL 새 /tmp PG에서 같은 S1의 Create/Start→단일 Raw COMMIT→현재 bound method→publisher/API→archive 전체 복원, 현재성/CAS/fork·holder 상실·uncertain Read/Copy/ACK·불변 Gap·동시 중복·부분 prefix·자격 철회·keyless 재시작·비영 Credit/원장/quota 보존을 검사한다. 커널/OCI 양성 입력은 합성이다. 최대 고정 길이31frame을 모두0xff로 채운 malformed 바이트도 압축 없이 그대로 전송하되 의미/권위로 승인하지 않는다.
+
+실제는 같은 승인 Spark/helper·boot/module/22prefix/권한/영향 재검사 뒤 source101 메모리 overlay·자기 UID65532/cap0/NNP1 child16KiB pending→의도적 exit86이다.48hook/80map/227FD·단일 Raw31frame347408byte를 private file+directory fsync한 뒤 원래 boot/cgroup/controls/native/pidfd를28회 live 검사했다. native283/task4·Free94/expected-poll47·Root4/private2 pair/consumer/status0·오류/miss/자기 정리0이다. 추후 구조 replay의 Scope label callback과 실제 live 검사를 구분한다. 제품 설치/source-S1·중앙 ACK·physical/fence·LWS 비영 정산 수용은 아니다. 종료254자료·준비42·옛205/204 및 후보 봉인·SQL62/lock/원본11/동결45를 보존하고 DB35 시작/접속/migrate/신호0이다.
+
+다음 필수 시험은 동일 공식 설치의 실제 원래 source/S1/current/archive/headACK·적격 backend/선행 witness/독립 allocation/end/fence/전체 FD-VMA·같은 사용자 GPU/LWS 비영 정산/지원 실제 다중노드 → 동일 P2 → 고정P3/RC·복구·최종 안정 source 전수다.
+
+## v0.827 이력 — 공유 hook·고정 source496 회귀와 Root-Free 실제 관측
 
 [구현·실패·다음 시험](../../design/original-close-bound-root-free.md) · [종료 감사](../../evidence/original-close-bound-root-free-2026-10-21.json).
 

@@ -39,7 +39,7 @@ class _TaskLineageCapture(_TaskFileCapture):
 
     def _owned(self):
         super()._owned()
-        from gpu_platform_evidence.runtime_gsp_diagnostic import OUTER_CLOSE_MODE
+        from gpu_platform_evidence.runtime_gsp_diagnostic import OUTER_CLOSE_MODE, ROOT_FREE_MODE
 
         from gpu_platform_agent.rm_client_context_capture import MODE as CLIENT_MODE
         from gpu_platform_agent.rm_client_context_capture import _ClientContextCapture
@@ -58,6 +58,7 @@ class _TaskLineageCapture(_TaskFileCapture):
         from gpu_platform_agent.rm_firmware_control_capture import _FirmwareControlCapture
         from gpu_platform_agent.rm_policy_copy_capture import MODE as COPY_MODE
         from gpu_platform_agent.rm_policy_copy_capture import _CopyPolicyCapture
+        from gpu_platform_agent.rm_root_free_capture import _RootFreeCapture
         from gpu_platform_agent.rm_share_policy_capture import MODE as POLICY_MODE
         from gpu_platform_agent.rm_share_policy_capture import _PolicyCapture
         from gpu_platform_agent.rm_unix_file_capture import MODE as UNIX_FILE_MODE
@@ -85,6 +86,7 @@ class _TaskLineageCapture(_TaskFileCapture):
                 (_CloseSpanCapture, CLOSE_SPAN_MODE),
                 (_OuterCloseCapture, OUTER_CLOSE_MODE),
                 (_CloseFreeCapture, OUTER_CLOSE_MODE),
+                (_RootFreeCapture, ROOT_FREE_MODE),
                 (_FirmwareControlCapture, FIRMWARE_MODE),
             }
         )

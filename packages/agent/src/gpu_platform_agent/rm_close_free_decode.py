@@ -52,6 +52,16 @@ class Inventory:
 
 
 def decode(projection, frames, scope, *, current):
+    original = parent.decode(projection, scope, current=current)
+    context = original.original.original.original.original
+    result = records(
+        frames, scope, context, original.spans, original.original.spans, current=current
+    )
+    return Inventory(original, *result)
+
+
+def records(frames, scope, context, outer_spans, inner_spans, *, current):
+    """Interpret only already-COMMITted tables with the original Root context."""
     check(type(frames) is tuple and all(type(f) is bytes for f in frames))
     check(tuple(map(len, frames)) == FRAME_SIZES and frames[0][:64] == frames[0][64:])
     count, returned, error, clock, errors, pending, error_count, receipts = struct.unpack_from(
@@ -63,16 +73,14 @@ def decode(projection, frames, scope, *, current):
         and clock == count + returned
         and receipts <= program.RECEIPTS
     )
-    original = parent.decode(projection, scope, current=current)
-    context = original.original.original.original.original
     pages = context.original.original.original.original
     native = pages.lineage.tasks.allocations.native
     calls = {c.token: c for c in native.calls}
     # Every Root candidate comes from the SAME successful original native
     # allocation AND its constructor-observed source/client private generations.
     roots = [r for r in context.roots if r.root_creation_succeeded]
-    outer = {s.private_generation: s for s in original.spans}
-    inner = {s.private_generation: s for s in original.original.spans}
+    outer = {s.private_generation: s for s in outer_spans}
+    inner = {s.private_generation: s for s in inner_spans}
     check(
         frames[1][count * program.ROW_BYTES :] == bytes((program.LIMIT - count) * program.ROW_BYTES)
     )
@@ -234,4 +242,4 @@ def decode(projection, frames, scope, *, current):
             replace(row, typed_response_matched=matched, expected_consumer_observed=consumer)
         )
     check(current() == scope)
-    return Inventory(original, tuple(result), tuple(polls), tuple(unresolved))
+    return tuple(result), tuple(polls), tuple(unresolved)

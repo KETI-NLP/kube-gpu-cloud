@@ -11,8 +11,8 @@ from test_rm_outer_close_decode import material as parent
 from test_rm_task_page_origins import tracescope
 
 
-def material(*, private=1, poll=True, status=0, duplicate_tx=False, duplicate_rx=False):
-    scope = tracescope()
+def material(scope=None, *, private=1, poll=True, status=0, duplicate_tx=False, duplicate_rx=False):
+    scope = scope or tracescope()
     original = parent(scope)
     rows = bytearray(m.program.LIMIT * m.program.ROW_BYTES)
     directions = ["tx", "rx"] + (["tx"] if duplicate_tx else []) + (["rx"] if duplicate_rx else [])

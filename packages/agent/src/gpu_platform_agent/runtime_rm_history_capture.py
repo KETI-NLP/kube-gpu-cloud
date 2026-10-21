@@ -33,6 +33,7 @@ from gpu_platform_agent import rm_outer_close_decode as outer_close
 from gpu_platform_agent import rm_page_guard_decode as page_guards
 from gpu_platform_agent import rm_policy_copy_decode as policy_copy
 from gpu_platform_agent import rm_resource_ownership as ownership
+from gpu_platform_agent import rm_root_free_decode as root_free
 from gpu_platform_agent import rm_task_file_decode as task_file
 from gpu_platform_agent import rm_task_generations_decode as tasks
 from gpu_platform_agent import rm_task_lineage_decode as task_lineage
@@ -61,6 +62,7 @@ from gpu_platform_agent.rm_history_actor_port import _HistoryPort
 from gpu_platform_agent.rm_import_invocation_capture import _ImportCapture
 from gpu_platform_agent.rm_native_graph_capture import _NativeGraphCapture
 from gpu_platform_agent.rm_policy_copy_capture import _CopyPolicyCapture
+from gpu_platform_agent.rm_root_free_capture import _RootFreeCapture
 from gpu_platform_agent.rm_task_file_capture import _TaskFileCapture
 from gpu_platform_agent.rm_task_generations_capture import _TaskCapture
 from gpu_platform_agent.rm_task_lineage_capture import (
@@ -104,6 +106,7 @@ CONTROL_QUEUE_PROFILE = "runtime-original-rm-control-queue-1024/v1"
 CONTROL_QUEUE_COMPACT_PROFILE = "runtime-original-rm-control-queue-1024/v2"
 CLOSE_SPAN_PROFILE = "runtime-original-rm-private-close-span-1024/v1"
 OUTER_CLOSE_PROFILE = "runtime-original-rm-private-close-span-1024/v2"
+ROOT_FREE_PROFILE = "runtime-original-rm-root-free-1024/v1"
 PROFILES = {
     PROFILE: contract.HISTORY_MODE,
     JOINT_PROFILE: contract.JOINT_MODE,
@@ -133,6 +136,7 @@ PROFILES = {
     CONTROL_QUEUE_COMPACT_PROFILE: contract.CONTROL_QUEUE_COMPACT_MODE,
     CLOSE_SPAN_PROFILE: contract.CLOSE_SPAN_MODE,
     OUTER_CLOSE_PROFILE: contract.OUTER_CLOSE_MODE,
+    ROOT_FREE_PROFILE: contract.ROOT_FREE_MODE,
 }
 
 
@@ -170,6 +174,7 @@ class OriginalRMHistoryCapture(OriginalGSPOriginCapture):
         self.last_control_queue = None
         self.last_close_spans = None
         self.last_outer_closes = None
+        self.last_root_free = None
         self.user_window_pin = self.user_holder = None
         super().__init__(capture)
 
@@ -187,6 +192,8 @@ class OriginalRMHistoryCapture(OriginalGSPOriginCapture):
         return self.recorder.dispatch_scope(mode=self.MODE)
 
     def _trace_factory(self):
+        if self.MODE == contract.ROOT_FREE_MODE:
+            return _RootFreeCapture
         if self.MODE == contract.OUTER_CLOSE_MODE:
             return _OuterCloseCapture
         if self.MODE == contract.CLOSE_SPAN_MODE:
@@ -449,8 +456,14 @@ class OriginalRMHistoryCapture(OriginalGSPOriginCapture):
                     contract.CONTROL_QUEUE_COMPACT_MODE,
                     contract.CLOSE_SPAN_MODE,
                     contract.OUTER_CLOSE_MODE,
+                    contract.ROOT_FREE_MODE,
                 }:
-                    if self.MODE == contract.OUTER_CLOSE_MODE:
+                    if self.MODE == contract.ROOT_FREE_MODE:
+                        self.last_root_free = root_free.decode(
+                            projection, self.scope, current=self._dispatch_scope
+                        )
+                        self.last_client_context = self.last_root_free.original
+                    elif self.MODE == contract.OUTER_CLOSE_MODE:
                         self.last_outer_closes = outer_close.decode(
                             projection, self.scope, current=self._dispatch_scope
                         )

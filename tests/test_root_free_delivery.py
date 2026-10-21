@@ -1,0 +1,122 @@
+"""LOCAL API/archive/keyless replay with synthetic original Root-Free kernel IO."""
+
+# ruff: noqa: F401,F811
+import json
+from uuid import uuid4
+
+import pytest
+import test_native_process_observation_delivery as provenance
+import test_rm_history_ingest as ingest
+from conftest import h, postgres, query, submit
+from gpu_platform.adapters.observation_archive_store import LocalObservationArchive
+from gpu_platform_evidence import gsp_observation
+from gpu_platform_evidence.runtime_gsp_diagnostic import ROOT_FREE_MODE
+from test_joint_history_transport import joint
+from test_observation_archive import export, verify
+from test_observation_archive_outbox import ArchiveRemote
+from test_observation_ingest import obs
+from test_rm_root_free_decode import material
+from test_runtime_gpu_process_observation import invoke
+from test_user_task_window_delivery import (
+    delivery,
+    elf,
+    gpu_setup,
+    handler_setup,
+    head,
+    image_native,
+    inputs,
+    installed,
+    linked,
+    native_os,
+    native_setup,
+    prepared,
+    setup,
+    target,
+    test_actual_local_API_ACK_loss_archive_and_keyless_outbox_keep_Credit,
+    test_same_signed_window_survives_Copy_response_loss_and_no_new_sampling,
+    window,
+)
+
+pytestmark = pytest.mark.parametrize("window", [ROOT_FREE_MODE], indirect=True)
+
+
+def history(reg):
+    raw = material()
+    return joint(reg, material=raw["frames"], mode=ROOT_FREE_MODE)
+
+
+@pytest.fixture
+def raw_delivery(monkeypatch, window):
+    monkeypatch.setattr(ingest, "history", history)
+
+
+def test_Root_Raw_concurrent_duplicate_CAS_receipts_keep_nonzero_Credit(
+    raw_delivery, h, obs, submit
+):
+    ingest.test_out_of_order_chunk_head_concurrent_duplicates_immutable_receipts_no_accounting(
+        h, obs, submit
+    )
+
+
+def test_Root_Raw_lost_ACK_keyless_restart_archive_exact_bytes(raw_delivery, h, obs, tmp_path):
+    ingest.test_lost_fragment_HTTP_ACK_unsigned_outbox_restart_and_archive_replay_exact_native_signature(
+        h, obs, tmp_path
+    )
+
+
+def test_Root_partial_Raw_never_completes_and_current_revocation_stops_next_chunk(
+    raw_delivery, h, obs
+):
+    ingest.test_partial_chunk_ACK_does_not_close_or_supply_Raw_and_revocation_stops_next_chunk(
+        h, obs
+    )
+
+
+@pytest.mark.parametrize("fault", ["missing", "reorder", "early-end"])
+def test_Root_invalid_prefix_never_rewrites_original_ACK(raw_delivery, h, obs, fault):
+    ingest.test_valid_outer_signatures_do_not_hide_invalid_chunk_prefix_or_rewrite_old_ACK(
+        h, obs, fault
+    )
+
+
+@pytest.mark.parametrize("installed", [False, True], indirect=True)
+def test_original_S1_Raw_publisher_API_and_archive_keep_exact_Root_frames(delivery, h, tmp_path):
+    s = delivery
+    history = s["history"]
+    assert invoke(s, "start")["native_invoked"]
+    history.retain(expected_head=history.recorder.journal.state()["head"])
+    original = history.recorder._entry(ROOT_FREE_MODE)["raw"]
+    assert history.last_root_free and history.last_user_task_view
+    history.close(reason="Planned", expected_head=history.recorder.journal.state()["head"])
+    s["publisher"].copy()
+    retained = [json.loads(row[0]) for row in s["box"].c.execute("SELECT raw FROM batches")]
+    rows = sorted(
+        (row for row in retained if row["schema"] == gsp_observation.LINK_CHUNK_SCHEMA),
+        key=lambda row: row["sequence"],
+    )
+    assert rows and gsp_observation.prefix(rows, s["box"].registered)["raw"] == original
+    registered = provenance.register(h, s)
+    h.db.archive_store = LocalObservationArchive(tmp_path / "full-Root-archive", str(uuid4()))
+    remote = ArchiveRemote(h, registered)
+    tables = ("ledger", "credit_holds", "reservations", "quota_buckets")
+    before = {table: query(h, f"SELECT * FROM control.{table}") for table in tables}
+    assert s["box"].flush(remote, verify_archives=True)["acknowledged"] == len(retained)
+    stored = [
+        json.loads(bytes(row["raw"]))
+        for row in query(
+            h,
+            "SELECT raw FROM control.observation_batches WHERE session_id=%s ORDER BY sequence",
+            (rows[0]["session_id"],),
+        )
+    ]
+    assert stored == rows
+    archived = registered, rows, h.db.archive_store
+    restored = []
+    for row in rows:
+        assert verify(h, archived, row["sequence"])["state"] == "ArchiveVerified"
+        response = export(h, archived, row["sequence"])
+        assert response.status_code == 200
+        restored.append(response.json()["envelope"]["body"]["batch"])
+    assert restored == rows
+    assert gsp_observation.prefix(restored, s["box"].registered)["raw"] == original
+    assert {table: query(h, f"SELECT * FROM control.{table}") for table in tables} == before

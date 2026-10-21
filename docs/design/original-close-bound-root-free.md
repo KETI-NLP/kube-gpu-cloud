@@ -1,5 +1,7 @@
 # v0.827 — 원래 close 구간의 typed Root-Free 관측기
 
+후속 [v0.828 단일 S1·현재성·기존 전송 연결](original-root-free-s1.md)을 함께 참조한다. 아래 별도 관측 API/옛 Raw/Gap과 당시 추가 표의 Scope-label-only 한계는 그대로 보존한다. 새 profile의 구현을 이 옛 실제 관측의 제품 source 인증으로 소급하지 않는다.
+
 기준 `4b1e93f`/schema062. [외부 close와 Root](original-outer-close-root.md) · [현재 상태](status.md) · [검증](../evidence/original-close-bound-root-free-2026-10-21.json).
 
 P1-O3/R2-A에서 다음에 필요한 것은 close 반환0이 아니라, 원래 Root allocation 세대에 대응하는 firmware Free 요청·응답과 실제 기대 응답 consumer다. 기존 native 호출 밖의 cleanup RPC를 숫자 handle·시각으로 채택하지 않고, **이미 관측한 원래 file/private close의 live worker map**을 소비하는 관측기를 구현한다. 새 source·회계기·DB table·호스트 권한은 없다.

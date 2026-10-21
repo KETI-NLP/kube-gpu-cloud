@@ -62,9 +62,6 @@ def decode(projection, scope, *, current):
     fs = projection["frames"]
     check(type(fs) is tuple and all(type(f) is bytes for f in fs))
     check(tuple(map(len, fs)) == frame_sizes(OUTER_CLOSE_MODE))
-    check(fs[-2][:32] == fs[-2][32:])
-    count, clock, pending, returned = struct.unpack_from("<4Q", fs[-2])
-    check(returned <= count <= 64 and pending == count - returned and clock == count + returned)
     original = parent.decode(
         dict(mode=CLOSE_SPAN_MODE, frames=fs[:-2], status=projection["status"]),
         scope,
@@ -72,7 +69,19 @@ def decode(projection, scope, *, current):
     )
     context = original.original.original.original
     files = context.original.files
-    rows = list(struct.iter_unpack("<2I", fs[-1]))
+    spans, unresolved = tables(fs[-2], fs[-1], files, scope, current=current)
+    roots = bindings(spans, context)
+    check(current() == scope)
+    return Inventory(original, spans, roots, unresolved)
+
+
+def tables(head, raw, files, scope, *, current):
+    """Original outer table, never later completion or a fabricated parent view."""
+    check(type(head) is type(raw) is bytes and len(head) == 64 and len(raw) == 512)
+    check(head[:32] == head[32:])
+    count, clock, pending, returned = struct.unpack_from("<4Q", head)
+    check(returned <= count <= 64 and pending == count - returned and clock == count + returned)
+    rows = list(struct.iter_unpack("<2I", raw))
     check(all(row == (0, 0) for row in rows[len(files) :]))
     spans: list[OuterClose] = []
     events: list[int] = []
@@ -102,6 +111,11 @@ def decode(projection, scope, *, current):
         unresolved.append((file.generation, "typed-firmware-root-free-response-unresolved"))
     check(len(spans) == count and sum(s.returned is not None for s in spans) == returned)
     check(len(events) == len(set(events)) == clock and set(events) == set(range(1, clock + 1)))
+    check(current() == scope)
+    return tuple(spans), tuple(unresolved)
+
+
+def bindings(spans, context):
     by_file = {s.private_generation: s for s in spans}
     roots = []
     for root in context.roots:
@@ -124,5 +138,4 @@ def decode(projection, scope, *, current):
                 tuple(problems),
             )
         )
-    check(current() == scope)
-    return Inventory(original, tuple(spans), tuple(roots), tuple(unresolved))
+    return tuple(roots)

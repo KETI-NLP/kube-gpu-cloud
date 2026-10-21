@@ -1,6 +1,14 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
-## v0.827 현재 — 중복 return probe 제거·기존 hook에서 대상 증거 연결
+## v0.828 현재 — 필수 Root provenance의 한 S1·기존 회계/전송 재사용
+
+[계약·실제 결과·다음 시험](original-root-free-s1.md) · [검증](../evidence/original-root-free-s1-2026-10-21.json).
+
+원래 native/task/file/client-Root를 보존한 명시 profile을 단일 S1/current·기존 cut/publisher/API/archive/headACK에 연결했다. 별도 control/queue 진단과 옛 Raw/Gap은 유지하고 사후 절단·압축/한도 확대·용량 축소·중복 회계기는 도입하지 않는다. 관련983·TEST만 추가한 동일 생산 소스의 API11을 별도로 수집·실행·통과했고 전체27364은 수집만이다. 실제 단일 Raw fsync 뒤 live28검사·Root4 pair/consumer·자기 원복은 설치된 제품 source/S1·physical/fence·LWS 정산 수용과 다르다.
+
+다음은 동일 공식 설치의 실제 원래 source/S1/current/archive/headACK와 적격 backend·선행 witness·독립 allocation/end/fence/전체 FD-VMA를 수용하는 것이다. 이어 같은 사용자 GPU/LWS 비영 중앙 정산·지원 실제 다중노드→동일 P2→고정P3/RC·복구·최종 안정 source 전수로 종료한다. 미해결299/옛621 전체·모든 child Free·전역 queue/heap 완전성을 새 배포 gate로 만들지 않는다. 완료 OS/같은 ALL 거절·bare 진단/선택 기능 반복은 없다. **첫 배포판 미완료**다.
+
+## v0.827 이력 — 중복 return probe 제거·기존 hook에서 대상 증거 연결
 
 [계약·실제 결과·다음 시험](original-close-bound-root-free.md) · [검증](../evidence/original-close-bound-root-free-2026-10-21.json).
 

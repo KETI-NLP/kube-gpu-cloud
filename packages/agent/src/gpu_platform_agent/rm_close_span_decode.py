@@ -41,16 +41,23 @@ def decode(projection, scope, *, current):
     fs = projection["frames"]
     check(type(fs) is tuple and all(type(f) is bytes for f in fs))
     check(tuple(map(len, fs)) == frame_sizes(CLOSE_SPAN_MODE))
-    check(fs[-2][:32] == fs[-2][32:])
-    count, clock, pending, returned = struct.unpack_from("<4Q", fs[-2])
-    check(returned <= count <= 64 and pending == count - returned and clock == count + returned)
     original = parent.decode(
         dict(mode=CONTROL_QUEUE_COMPACT_MODE, frames=fs[:-2], status=projection["status"]),
         scope,
         current=current,
     )
     files = original.original.original.original.files
-    rows = list(struct.iter_unpack("<4I", fs[-1]))
+    spans, unresolved = tables(fs[-2], fs[-1], files, scope, current=current)
+    return Inventory(original, spans, unresolved)
+
+
+def tables(head, raw, files, scope, *, current):
+    """Same committed original private tables, reusable without queue diagnostics."""
+    check(type(head) is type(raw) is bytes and len(head) == 64 and len(raw) == 1024)
+    check(head[:32] == head[32:])
+    count, clock, pending, returned = struct.unpack_from("<4Q", head)
+    check(returned <= count <= 64 and pending == count - returned and clock == count + returned)
+    rows = list(struct.iter_unpack("<4I", raw))
     check(all(row == (0, 0, 0, 0) for row in rows[len(files) :]))
     spans: list[CloseSpan] = []
     events: list[int] = []
@@ -72,4 +79,4 @@ def decode(projection, scope, *, current):
     check(len(spans) == count and sum(s.returned is not None for s in spans) == returned)
     check(len(events) == len(set(events)) == clock and set(events) == set(range(1, clock + 1)))
     check(current() == scope)
-    return Inventory(original, tuple(spans), tuple(unresolved))
+    return tuple(spans), tuple(unresolved)

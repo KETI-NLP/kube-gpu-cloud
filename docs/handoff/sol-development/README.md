@@ -1,6 +1,14 @@
 # GPT-5.6-Sol High 개발 인계서
 
-## v0.827 현재 — 공유 hook의 실제 Root-Free pair/consumer·S1 통합 잔여
+## v0.828 현재 — 원래 Root-Free 단일 S1/current·기존 전송 연결
+
+[최신 계약·실제 결과·다음 시험](../../design/original-root-free-s1.md) · [검증](../../evidence/original-root-free-s1-2026-10-21.json).
+
+원래 provenance를 보존한 명시31frame347408byte profile을 기존 S1/current·사용자 cut·publisher/API/archive/headACK에 연결했다. 고정983 회귀와 기존2092바이트 불변의 TEST1추가 후 API11을 별도로 수집·실행·통과했다. 전체27364은 수집만이다. 실제 Spark의 단일 Raw fsync 뒤28회 live 재검사·Root pair/consumer·자기 원복을 확인했지만 설치된 제품 source-S1·physical/fence·LWS 정산 수용은 아니다. 옛 진단/Raw/Gap·SQL62/lock/원본11/동결45를 유지하며 DB35 접근0이다.
+
+다음은 동일 공식 설치의 실제 source/S1/current/archive/headACK·적격 backend/선행 witness/독립 allocation/end/fence/FD-VMA → 같은 사용자 GPU/LWS 비영 정산·지원 실제 다중노드 → 동일 P2 → 고정P3/RC·복구·최종 안정 source 전수다. **첫 배포판 미완료**다.
+
+## v0.827 이력 — 공유 hook의 실제 Root-Free pair/consumer·S1 통합 잔여
 
 [최신 계약·실제 결과·다음 시험](../../design/original-close-bound-root-free.md) · [검증](../../evidence/original-close-bound-root-free-2026-10-21.json).
 

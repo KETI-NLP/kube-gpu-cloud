@@ -52,9 +52,11 @@ CONTROL_QUEUE_MODE = "rm-native-task-control-queue-1024"
 CONTROL_QUEUE_COMPACT_MODE = "rm-native-task-control-queue-1024-v2"
 CLOSE_SPAN_MODE = "rm-native-task-private-close-span-1024"
 OUTER_CLOSE_MODE = "rm-native-task-private-close-span-1024-v2"
+ROOT_FREE_MODE = "rm-native-task-root-free-1024"
 CLOSE_SPAN_MODES = frozenset({CLOSE_SPAN_MODE, OUTER_CLOSE_MODE})
+LINK_CHUNK_MODES = frozenset({*CLOSE_SPAN_MODES, ROOT_FREE_MODE})
 CONTROL_QUEUE_MODES = frozenset({CONTROL_QUEUE_MODE, CONTROL_QUEUE_COMPACT_MODE})
-BASE64_MODES = frozenset({CONTROL_COPY_MODE, *CLOSE_SPAN_MODES, *CONTROL_QUEUE_MODES})
+BASE64_MODES = frozenset({CONTROL_COPY_MODE, *LINK_CHUNK_MODES, *CONTROL_QUEUE_MODES})
 LARGE_CHUNK_MODES = frozenset(
     {
         TASK_LINEAGE_LARGE_MODE,
@@ -70,6 +72,7 @@ LARGE_CHUNK_MODES = frozenset(
         CONTROL_QUEUE_COMPACT_MODE,
         CLOSE_SPAN_MODE,
         OUTER_CLOSE_MODE,
+        ROOT_FREE_MODE,
     }
 )
 CHUNK_MODES = frozenset(
@@ -102,6 +105,7 @@ CHUNK_MODES = frozenset(
         CONTROL_QUEUE_COMPACT_MODE,
         CLOSE_SPAN_MODE,
         OUTER_CLOSE_MODE,
+        ROOT_FREE_MODE,
     }
 )
 FALSE = "accounting_eligible release_verified execution_enabled physical_authority original_source_authenticated generation_established all_target_GPU_resources_proven"
@@ -113,6 +117,8 @@ def record_id(binding, kind, value):
 
 
 def frame_sizes(mode):
+    if mode == ROOT_FREE_MODE:
+        return (*frame_sizes(CLIENT_CONTEXT_MODE), 64, 1024, 64, 512, 128, 384 * 224, 128 * 24)
     if mode == OUTER_CLOSE_MODE:
         return (*frame_sizes(CLOSE_SPAN_MODE), 64, 512)
     if mode == CLOSE_SPAN_MODE:
@@ -179,6 +185,34 @@ def frame_sizes(mode):
 
 
 def links(rows, prior=None, *, mode=None):
+    if mode == ROOT_FREE_MODE:
+        require(type(rows) is list and len(rows) == 48 and all(type(r) is dict for r in rows))
+        require(
+            prior is None
+            or type(prior) is list
+            and len(prior) == 48
+            and all(type(r) is dict for r in prior)
+        )
+        links(rows[:41], None if prior is None else prior[:41], mode=CLIENT_CONTEXT_MODE)
+        names = [
+            "close-span:destroy-return",
+            "close-span:destroy-entry",
+            "file-close:destroy-return",
+            "file-close:destroy-entry",
+            "root-free:return",
+            "root-free:entry",
+            "root-free:receipt",
+        ]
+        require([r.get("kind") for r in rows[41:]] == names)
+        require(prior is None or [r.get("kind") for r in prior[41:]] == names)
+        for i in range(41, 48):
+            links(
+                [dict(rows[i], kind="completion")],
+                None if prior is None else [dict(prior[i], kind="completion")],
+                mode=HISTORY_MODE,
+            )
+        require(len({r["program_id"] for r in rows}) == len({r["link_id"] for r in rows}) == 48)
+        return
     if mode == OUTER_CLOSE_MODE:
         require(type(rows) is list and len(rows) == 50 and all(type(r) is dict for r in rows))
         require(prior is None or type(prior) is list and len(prior) == 50)
