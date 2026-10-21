@@ -1,6 +1,14 @@
 # 05 — 개발·시험·빌드·증거 기록 실행 안내
 
-## v0.829 현재 — 고정 전수27381 통과·실제 공급/적용 검증
+## v0.829 후속 현재 — DB 역할 보정의 실제 로컬 회귀와 전체 수집 분리
+
+[계약·재현·실행 범위](../../design/pilot-database-role-check.md) · [감사 증거](../../evidence/pilot-database-role-check-2026-10-21.json).
+
+신뢰 Python/원래 두 Go cache·offline 환경·pytest umask022·새 `/tmp` PG·literal phase/JUnit 프로토콜로 최종 관련6파일143 수집·실행·통과/429 phase/exit0를 확인했다. 신규23·정적4/exit0·원래 process 종료/새 PG pidfile0·SQL62/lock/원본11/동결45 및 옛 전수100/공급312 leaf hash를 감사68자료로 대조했다. 재현1실패·긴 Unix socket 경로의 private PG 시작1실패·중간48 통과는 별도이며 최종 통과에 더하지 않는다. test 신호/중단/재시작0이다.
+
+실제 새 fixture에서 API 권한 철회, 16동시/read-only/재접속, owner/member/권한 drift, custom dump→ACL 없는 복원→데이터 일치/역할 거절→명시 owner provisioning 후 재검증을 수행했다. 운영 pilot dump·managed DB 역할/ACL 수용이나 복구 활성화가 아니다. cluster/host/제품DB/DB35/Unknown/Credit/slot 변경0이다. 전체901/27404는 collect-only·본문 실행0이며 옛 소스27381 통과는 유지하되 새 코드 전수로 표시하지 않는다. 다음은 고정 최종 소스 전수와 검토된 공급이며 배포 image829에는 이번 후속 변경이 아직 없다.
+
+## v0.829 공급 이력 — 고정 전수27381 통과·실제 공급/적용 검증
 
 [실제 절차·실패/수용 경계](../../design/candidate829-live-supply.md) · [종료 감사](../../evidence/candidate829-live-supply-2026-10-21.json).
 

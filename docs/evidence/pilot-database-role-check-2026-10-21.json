@@ -1,0 +1,89 @@
+{
+  "version": "0.829-followup",
+  "date": "2026-10-21",
+  "base_commit": "aa734f369e24de602686dc8e9a4e4f5b86d3f3fa",
+  "schema": 62,
+  "ticket": "P2-D1 / P3-V2 independent local implementation under revision-plan R4/R5",
+  "evidence_level": "LOCAL real disposable PostgreSQL roles, loopback TLS/SCRAM and custom dump/restore; TEST permission drift/concurrency/reconnection. NOT live managed DB, GPU/source-S1/physical/fence/nonzero settlement or complete P2/P3 acceptance.",
+  "source": {
+    "files": 2093,
+    "manifest_sha256": "286d5f4bdafffd4fb1c0e1b76d133ea28ddfdf3bd4c6b1cde775a0e1eda8c86f",
+    "production_changed": [
+      "packages/server/src/gpu_platform/adapters/postgres/database.py",
+      "packages/server/src/gpu_platform/entrypoints/main.py"
+    ],
+    "TEST_changed": ["tests/test_pilot_deployment.py"],
+    "other_source_files_unchanged": 2090,
+    "SQL001_062_lock_original11_frozen45_preserved": true,
+    "new_image_build_or_candidate_label": false,
+    "deployed_image829_includes_this_change": false
+  },
+  "reproduction": {
+    "collected": 1,
+    "executed": 1,
+    "passed": 0,
+    "failed": 1,
+    "exit": 1,
+    "cause": "Original check incorrectly succeeded with database_roles_ready=5 after API INSERT was revoked"
+  },
+  "private_harness_failure_preserved": {
+    "collected": 1,
+    "executed": 1,
+    "failed": 1,
+    "exit": 1,
+    "cause": "Fresh fixture Unix socket pathname exceeded PostgreSQL's 107-byte limit; startup failed, not a product or cluster rejection",
+    "correction": "Use a shorter new owned job pathname; no product timeout, permission or test exclusion changes"
+  },
+  "intermediate_not_added": {"collected": 48, "executed": 48, "passed": 48, "exit": 0},
+  "final_related": {
+    "files": 6,
+    "collected": 143,
+    "executed": 143,
+    "passed": 143,
+    "failed": 0,
+    "errors": 0,
+    "skipped": 0,
+    "new_tests": 23,
+    "phase_reports": 429,
+    "exit": 0,
+    "literal_collection_phases_JUnit_matched": true,
+    "original_process_terminal": true,
+    "fresh_PG_pidfiles_remaining": 0,
+    "test_signal_restart_or_interruption": false
+  },
+  "full_current": {"files": 901, "collected": 27404, "executed": 0, "collection_exit": 0},
+  "prior_full27381_pass_not_claimed_for_changed_source": true,
+  "static": {"ruff_exit": 0, "format_exit": 0, "mypy_two_source_files_exit": 0, "diff_check_exit": 0},
+  "verified": [
+    "Existing migrate/owner bootstrap/check through loopback TLS/SCRAM with distinct credentials",
+    "Current/session identity, database owner and existing five-role flags",
+    "Actual effective schema/table/sequence/function privileges and schema-history read-only access",
+    "Direct owner/cross-process membership with INHERIT FALSE rejected",
+    "Sixteen concurrent read-only checks, default read-only connections and fresh repeated rejection",
+    "Actual custom dump restored with ownership/ACL restoration suppressed: data equal but runtime role rejected",
+    "Explicit existing owner provisioning restores role readiness without changing audited data or opening restore activation",
+    "Existing populated accounting audit, historical upgrade, recovery journey and credential rotation regressions"
+  ],
+  "preservation": {
+    "prior_whole_audit100_and_supply_audit312_leaf_hashes_exact": true,
+    "cluster_host_product_DB_or_DB35_actions": 0,
+    "new_GPU_admissions_or_Unknown_Credit_slot_mutations": 0,
+    "raw_credentials_committed": false,
+    "snapshot_v1_or_restore_quarantine_changed": false
+  },
+  "private_audit": {
+    "root": "/tmp/gp829-db-role-check.0E10yUYY",
+    "file": "audit-result.json",
+    "sha256": "5971186b42f0b0ff18e24bc1aea73c1bc15b093fa1518ff1e8318f8543a22412",
+    "references": 68,
+    "exit": 0
+  },
+  "remaining": [
+    "Fixed full regression on this final source before reviewed supply",
+    "P1-O3/R2-A original source/S1/current/durable Raw/archive/headACK and loss/replay/restart acceptance",
+    "Qualified original recovery or concrete risk-separated acceptance path without bypassing existing Unknown",
+    "Independent allocation/end/fence/full FD-VMA and same-user nonzero central GPU/LWS settlement with supported multinode",
+    "Same-install P2 user/recovery journey, fixed P3/RC operational recovery and RPO/RTO acceptance"
+  ],
+  "first_release_complete": false
+}

@@ -1,4 +1,14 @@
-# v0.829 현재 — 전수27381 통과·실제 이미지 공급·API/worker 적용
+# v0.829 후속 현재 — 독립 로컬 개발 재개·설치/복구 DB 역할 검사 보정
+
+[재현·계약·구현·다음 작업](pilot-database-role-check.md) · [검증](../evidence/pilot-database-role-check-2026-10-21.json).
+
+옛 Unknown의 실제 GPU 수용 공백과 독립 로컬 개발을 분리했다. API INSERT를 철회해도 기존 `check`가 역할5 준비 완료로 성공하는 결함을 재현하고, 같은 CLI 경로에 읽기 전용 현재 신원/owner·역할 분리·기존 필수 권한 검사를 연결했다. 자동 GRANT/migration/복구 활성화·새 회계기·GPU 조건 추가0이다. 생산2/TEST1만 변경·다른2090 source/SQL62/lock/원본11/동결45와 이전 전수100/공급312 봉인을 보존했다.
+
+최종 **관련6파일143 수집·실행·통과(신규23)/실패·오류·skip0·429 phase·exit0**, 정적4/exit0·감사68/새 PG pidfile0이다. 실제 새 `/tmp` DB/TLS/SCRAM·권한 drift/16동시/재접속·custom dump/ACL 없는 복원과 기존 회계·복구·자격 회전을 시험했다. 기존 오류 재현1·private socket 경로 실패1·중간48은 합산하지 않는다. **전체901/27404는 수집만·실행0**이며 옛 소스의27381 통과를 새 결과로 바꾸지 않는다.
+
+이번 cluster/host/제품DB·DB35/Unknown/Credit/slot 변경0이며 **배포된 image829에는 이 후속 변경이 아직 없다**. 다음은 최종 소스 고정 전체 회귀→검토된 공급 반영이다. 실제 P1-O3/R2-A의 적격 복구/구체 위험 분리·원래 source/S1/current/Raw/archive/headACK·독립 allocation/end/fence/전체 FD-VMA·같은 사용자 GPU/LWS 비영 중앙 정산/지원 다중노드→동일P2→고정P3/RC·복구/RPO-RTO 수용은 남는다. 기존 Unknown의 새 tenant/project/source/SQL/timeout 우회는 하지 않는다. **첫 배포판 미완료**다.
+
+# v0.829 공급 이력 — 전수27381 통과·실제 이미지 공급·API/worker 적용
 
 [실제 결과·실패 보존·다음 티켓](candidate829-live-supply.md) · [검증](../evidence/candidate829-live-supply-2026-10-21.json).
 

@@ -1,6 +1,14 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
-## v0.829 현재 — 전수와 실제 공급 완료·P1 실제 권위/정산 잔여
+## v0.829 후속 현재 — P2-D1/V2 독립 로컬 보정·실제 P1 수용은 별도
+
+[계약·실패 재현·결과](../../design/pilot-database-role-check.md) · [증거](../../evidence/pilot-database-role-check-2026-10-21.json).
+
+Unknown의 적격 실제 복구 공백이 모든 로컬 구현의 선행조건은 아니다. 기존 P2-D1/P3-V2·수정계획 R4/R5에서 누락된 DB 역할 검사를 구현했다. schema 이력 읽기가 남아 있으면 API INSERT 철회를 기존 check가 놓쳤다. 별도 실제 dump/ACL 없는 복원은 데이터 대조와 역할 검사가 다른 범위임을 확인했다. 기존 CLI에 현재 credential/DB-owner·역할 분리·필수 권한의 읽기 전용 검사를 연결했고 자동 수리/새 회계/권위는 추가하지 않았다. 최종 관련6파일143/신규23·429 phase·실패/오류/skip0·exit0/정적4·감사68, 다른2090 source/보호 자료/옛 봉인 보존이다.
+
+**다음 개발·시험:** 이번 최종 소스 전체901/27404 고정 실행·종료 감사→검토된 공급 반영. 현재는 전체 수집만·본문 실행0이며 배포된829에는 후속 코드 미포함이다. 기존27381 통과/중간48/실패를 합산하지 않는다. 실제 P1-O3/R2-A는 원래 source/S1/current/Raw/archive/headACK·유실/재전송/재시작·독립 allocation/end/fence/전체 FD-VMA·같은 사용자 GPU/LWS 비영 중앙 정산/지원 다중노드, 옛 Unknown의 적격 복구 또는 구체적 위험 분리 경로가 남는다. 새 tenant/project/source/SQL/timeout 우회 없이 동일 설치P2→고정P3/RC·복구/RPO-RTO로 이어간다. **첫 배포판 미완료**다.
+
+## v0.829 공급 이력 — 전수와 실제 공급 완료·P1 실제 권위/정산 잔여
 
 [실제 결과·실패 보존·현재 경계](../../design/candidate829-live-supply.md) · [증거](../../evidence/candidate829-live-supply-2026-10-21.json).
 

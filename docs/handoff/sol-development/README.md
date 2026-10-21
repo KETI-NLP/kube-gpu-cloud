@@ -1,6 +1,14 @@
 # GPT-5.6-Sol High 개발 인계서
 
-## v0.829 현재 — 전수27381 통과·실제 공급·제품829 적용
+## v0.829 후속 현재 — 설치·복구 DB 역할 검사·관련143 통과
+
+[계약·재현·다음 작업](../../design/pilot-database-role-check.md) · [검증](../../evidence/pilot-database-role-check-2026-10-21.json).
+
+옛 Unknown의 GPU 수용과 독립 로컬 개발을 분리했다. 권한 철회 뒤에도 성공하던 schema-only check를 기존 CLI의 읽기 전용 신원/owner·분리 역할/필수 권한 검사로 보완했다. 생산2/TEST1·다른2090 source/보호 자료/옛 전수·공급 봉인 보존, 관련6파일143 수집·실행·통과/429 phase/exit0·정적4·새 PG pidfile0이다. 새 실제 로컬 dump/ACL 없는 복원·현재 권한·16동시/재접속과 회계/복구/자격 회전을 검증했으며 cluster/host/DB35/Unknown/Credit/slot 변경0이다.
+
+전체901/27404는 수집만·실행0이다. 이전27381·중간48을 합산하지 않고 배포 image829에 이번 소스가 있다고 표시하지 않는다. 다음은 최종 소스 고정 전수→검토된 공급이다. 실제 P1의 적격 복구/위험 분리·source/S1/독립 물리 증거·같은 사용자 비영 GPU/LWS 정산/지원 다중노드→동일P2→고정P3/RC는 남는다. **첫 배포판 미완료**다.
+
+## v0.829 공급 이력 — 전수27381 통과·실제 공급·제품829 적용
 
 [실제 결과·수용 경계·다음 티켓](../../design/candidate829-live-supply.md) · [증거](../../evidence/candidate829-live-supply-2026-10-21.json).
 

@@ -233,6 +233,107 @@ def verify_schema(dsn: str):
         return verify_schema_connection(connection)
 
 
+def verify_pilot_role(dsn: str, principals: dict[str, str], role: str):
+    """Check the existing pilot privilege contract without repairing restored grants.
+
+    This is installation readiness, not restore activation or execution authority.
+    Always use the process's own credential, including after credential rotation.
+    """
+    if (
+        set(principals)
+        != {"migration", "api", "worker", "user-serving-worker", "serving-scope-worker"}
+        or len(set(principals.values())) != len(principals)
+        or role not in principals
+    ):
+        raise ValueError("exact distinct pilot database principals required")
+    with psycopg.connect(dsn, connect_timeout=3) as connection:
+        connection.execute("SET TRANSACTION ISOLATION LEVEL REPEATABLE READ READ ONLY")
+        connection.execute("SET LOCAL lock_timeout='2s'")
+        connection.execute("SET LOCAL statement_timeout='20s'")
+        count = verify_schema_connection(connection)
+        identity = connection.execute(
+            "SELECT current_user,session_user,pg_get_userbyid(datdba) "
+            "FROM pg_database WHERE datname=current_database()"
+        ).fetchone()
+        flags = connection.execute(
+            "SELECT rolname,rolsuper,rolinherit,rolcreaterole,rolcreatedb,rolcanlogin,"
+            "rolreplication,rolbypassrls FROM pg_roles WHERE rolname=ANY(%s)",
+            (list(principals.values()),),
+        ).fetchall()
+        if (
+            identity != (principals[role], principals[role], principals["migration"])
+            or {row[0] for row in flags} != set(principals.values())
+            or any(row[1:] != (False, True, False, False, True, False, False) for row in flags)
+        ):
+            raise ValueError("pilot database identity or role separation differs")
+        if role == "migration":
+            return count
+        # MEMBER also detects NOINHERIT membership usable through SET ROLE.
+        # Separate passwords alone do not establish an independent owner boundary.
+        membership = connection.execute(
+            "SELECT EXISTS (SELECT FROM pg_roles WHERE rolname=ANY(%s) "
+            "AND pg_has_role(current_user,oid,'MEMBER'))",
+            ([value for key, value in principals.items() if key != role],),
+        ).fetchone()
+        if membership is None or membership[0]:
+            raise ValueError("pilot runtime can assume another deployment role")
+        schema = connection.execute(
+            "SELECT has_schema_privilege(current_user,'control','USAGE'),"
+            "has_schema_privilege(current_user,'control','CREATE'),"
+            "has_schema_privilege(current_user,'public','CREATE'),"
+            "has_schema_privilege(current_user,'fake_runtime','USAGE'),"
+            "has_schema_privilege(current_user,'fake_runtime','CREATE'),"
+            "has_database_privilege(current_user,current_database(),'CREATE')"
+        ).fetchone()
+        if schema != (True, False, False, False, False, False):
+            raise ValueError("pilot runtime schema privileges differ")
+        tables = connection.execute(
+            "SELECT pg_get_userbyid(c.relowner),"
+            "has_table_privilege(current_user,c.oid,'SELECT'),"
+            "has_table_privilege(current_user,c.oid,'INSERT'),"
+            "has_table_privilege(current_user,c.oid,'UPDATE'),"
+            "has_table_privilege(current_user,c.oid,'DELETE'),"
+            "has_table_privilege(current_user,c.oid,'TRUNCATE'),"
+            "has_table_privilege(current_user,c.oid,'REFERENCES'),"
+            "has_table_privilege(current_user,c.oid,'TRIGGER') "
+            "FROM pg_class c JOIN pg_namespace n ON n.oid=c.relnamespace "
+            "WHERE n.nspname='control' AND c.relkind IN ('r','p')"
+        ).fetchall()
+        history = connection.execute(
+            "SELECT has_table_privilege(current_user,'public.schema_migrations','SELECT'),"
+            "has_table_privilege(current_user,'public.schema_migrations','INSERT'),"
+            "has_table_privilege(current_user,'public.schema_migrations','UPDATE'),"
+            "has_table_privilege(current_user,'public.schema_migrations','DELETE'),"
+            "has_table_privilege(current_user,'public.schema_migrations','TRUNCATE'),"
+            "has_table_privilege(current_user,'public.schema_migrations','REFERENCES'),"
+            "has_table_privilege(current_user,'public.schema_migrations','TRIGGER')"
+        ).fetchone()
+        sequences = connection.execute(
+            "SELECT has_sequence_privilege(current_user,c.oid,'USAGE'),"
+            "has_sequence_privilege(current_user,c.oid,'SELECT'),"
+            "has_sequence_privilege(current_user,c.oid,'UPDATE') "
+            "FROM pg_class c JOIN pg_namespace n ON n.oid=c.relnamespace "
+            "WHERE n.nspname='control' AND c.relkind='S'"
+        ).fetchall()
+        functions = connection.execute(
+            "SELECT has_function_privilege(current_user,p.oid,'EXECUTE') "
+            "FROM pg_proc p JOIN pg_namespace n ON n.oid=p.pronamespace "
+            "WHERE n.nspname='control'"
+        ).fetchall()
+        if (
+            not tables
+            or any(
+                row != (principals["migration"], True, True, True, True, False, False, False)
+                for row in tables
+            )
+            or history != (True, False, False, False, False, False, False)
+            or any(row != (True, True, True) for row in sequences)
+            or any(row != (True,) for row in functions)
+        ):
+            raise ValueError("pilot runtime object privileges differ")
+        return count
+
+
 def provision_pilot_roles(dsn: str, principals: dict[str, str]):
     runtime = {key: value for key, value in principals.items() if key != "migration"}
     if set(principals) != {

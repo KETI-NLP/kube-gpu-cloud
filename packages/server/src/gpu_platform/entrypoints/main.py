@@ -25,7 +25,7 @@ from gpu_platform.adapters.postgres.database import (
     Database,
     migrate,
     provision_pilot_roles,
-    verify_schema,
+    verify_pilot_role,
 )
 from gpu_platform.adapters.postgres.release_authority import PostgresReleaseFactProvider
 from gpu_platform.adapters.serving_control_tls import ServingControlTLS
@@ -251,7 +251,7 @@ def main():
             provision_pilot_roles(config["database_url"], config["database_principals"])
             for role in PROCESS_ROLES[1:]:
                 role_config = load(args.config, role)
-                verify_schema(role_config["database_url"])
+                verify_pilot_role(role_config["database_url"], config["database_principals"], role)
         except Exception as error:
             parser.error(type(error).__name__ + ": pilot migration failed")
         print(
@@ -270,7 +270,9 @@ def main():
             parser.error("The deployment check requires the explicit pilot profile")
         try:
             checked = {
-                role: verify_schema(load(args.config, role)["database_url"])
+                role: verify_pilot_role(
+                    load(args.config, role)["database_url"], config["database_principals"], role
+                )
                 for role in PROCESS_ROLES
             }
         except Exception as error:

@@ -7,6 +7,7 @@ import subprocess
 import sys
 from concurrent.futures import ThreadPoolExecutor
 from datetime import UTC, datetime, timedelta
+from importlib.util import find_spec
 from ipaddress import ip_address
 from pathlib import Path
 from uuid import uuid4
@@ -21,6 +22,7 @@ from fastapi.testclient import TestClient
 from gpu_platform.adapters.postgres.database import (
     migrate,
     provision_pilot_roles,
+    verify_pilot_role,
     verify_schema,
     verify_schema_connection,
 )
@@ -635,6 +637,182 @@ def test_pilot_database_roles_are_distinct_idempotent_and_cannot_use_fake_runtim
             connection.rollback()
 
 
+@pytest.fixture
+def pilot_role_database(postgres):
+    suffix = uuid4().hex[:8]
+    principals = {
+        role: "rolecheck_" + str(index) + suffix for index, role in enumerate(PROCESS_ROLES)
+    }
+    database = "rolecheck_" + suffix
+    with psycopg.connect(postgres, autocommit=True) as connection:
+        for principal in principals.values():
+            connection.execute(sql.SQL("CREATE ROLE {} LOGIN").format(sql.Identifier(principal)))
+        connection.execute(
+            sql.SQL("CREATE DATABASE {} OWNER {}").format(
+                sql.Identifier(database), sql.Identifier(principals["migration"])
+            )
+        )
+    admin = postgres + f" dbname={database}"
+    owner = admin + f" user={principals['migration']}"
+    try:
+        migrate(owner)
+        provision_pilot_roles(owner, principals)
+        yield admin, owner, principals
+    finally:
+        with psycopg.connect(postgres, autocommit=True) as connection:
+            connection.execute(sql.SQL("DROP DATABASE {}").format(sql.Identifier(database)))
+            for principal in principals.values():
+                connection.execute(sql.SQL("DROP ROLE {}").format(sql.Identifier(principal)))
+
+
+def test_pilot_role_check_is_read_only_repeatable_concurrent_and_current(pilot_role_database):
+    admin, owner, principals = pilot_role_database
+    dsns = {role: admin + f" user={principal}" for role, principal in principals.items()}
+    with psycopg.connect(owner) as connection:
+        before = connection.execute("SELECT count(*) FROM control.audit").fetchone()
+    with ThreadPoolExecutor(max_workers=8) as pool:
+        assert (
+            list(pool.map(lambda n: verify_pilot_role(dsns["api"], principals, "api"), range(16)))
+            == [62] * 16
+        )
+    for role, dsn in dsns.items():
+        assert verify_pilot_role(dsn, principals, role) == 62
+        assert (
+            verify_pilot_role(
+                dsn + " options='-c default_transaction_read_only=on'", principals, role
+            )
+            == 62
+        )
+    with pytest.raises(ValueError, match="identity or role separation"):
+        verify_pilot_role(dsns["worker"], principals, "api")
+    with psycopg.connect(owner) as connection:
+        assert connection.execute("SELECT count(*) FROM control.audit").fetchone() == before
+
+
+@pytest.mark.parametrize(
+    "drift",
+    [
+        "REVOKE INSERT ON control.tenants FROM {}",
+        "REVOKE USAGE ON SCHEMA control FROM {}",
+        "GRANT CREATE ON SCHEMA control TO {}",
+        "GRANT CREATE ON SCHEMA public TO PUBLIC",
+        "GRANT USAGE ON SCHEMA fake_runtime TO PUBLIC",
+        "GRANT UPDATE ON public.schema_migrations TO {}",
+        "GRANT TRUNCATE ON control.tenants TO {}",
+        "GRANT REFERENCES ON control.tenants TO {}",
+        "GRANT TRIGGER ON control.tenants TO {}",
+        "REVOKE EXECUTE ON ALL FUNCTIONS IN SCHEMA control FROM PUBLIC, {}",
+        "REVOKE USAGE ON ALL SEQUENCES IN SCHEMA control FROM {}",
+        "ALTER TABLE control.tenants OWNER TO {}",
+        "ALTER ROLE {} SUPERUSER",
+        "ALTER ROLE {} CREATEDB",
+        "ALTER ROLE {} CREATEROLE",
+        "ALTER ROLE {} REPLICATION",
+        "ALTER ROLE {} BYPASSRLS",
+        "ALTER ROLE {} NOINHERIT",
+    ],
+)
+def test_pilot_role_check_rejects_effective_privilege_drift_without_repair(
+    pilot_role_database, drift
+):
+    admin, _, principals = pilot_role_database
+    dsn = admin + f" user={principals['api']}"
+    assert verify_pilot_role(dsn, principals, "api") == 62
+    with psycopg.connect(admin) as connection:
+        connection.execute(sql.SQL(drift).format(sql.Identifier(principals["api"])))
+    # A fresh connection / repeated check must still reject, not provision grants.
+    for _ in range(2):
+        with pytest.raises(ValueError, match="pilot"):
+            verify_pilot_role(dsn, principals, "api")
+
+
+@pytest.mark.parametrize("other", ["migration", "worker"])
+def test_pilot_role_check_rejects_set_role_owner_or_cross_process_membership(
+    pilot_role_database, other
+):
+    admin, _, principals = pilot_role_database
+    with psycopg.connect(admin) as connection:
+        connection.execute(
+            sql.SQL("GRANT {} TO {} WITH INHERIT FALSE").format(
+                sql.Identifier(principals[other]), sql.Identifier(principals["api"])
+            )
+        )
+    with pytest.raises(ValueError, match="assume another"):
+        verify_pilot_role(admin + f" user={principals['api']}", principals, "api")
+
+
+def test_pilot_role_check_rejects_wrong_database_owner(pilot_role_database):
+    admin, _, principals = pilot_role_database
+    with psycopg.connect(admin) as connection:
+        name = connection.execute("SELECT current_database()").fetchone()[0]
+        connection.execute(
+            sql.SQL("ALTER DATABASE {} OWNER TO {}").format(
+                sql.Identifier(name), sql.Identifier(principals["worker"])
+            )
+        )
+    with pytest.raises(ValueError, match="identity or role separation"):
+        verify_pilot_role(admin + f" user={principals['api']}", principals, "api")
+
+
+def test_restored_data_match_does_not_hide_stripped_runtime_grants(pilot_role_database, tmp_path):
+    from gpu_platform.entrypoints.restore_database_audit import (
+        database_snapshot,
+        verify_restored_database,
+    )
+
+    admin, owner, principals = pilot_role_database
+    package = find_spec("pgserver")
+    assert package is not None and package.origin is not None
+    binaries = Path(package.origin).parent / "pginstall/bin"
+    with psycopg.connect(owner) as connection:
+        connection.execute("INSERT INTO control.tenants(id) VALUES (%s)", (uuid4(),))
+    credential = private(tmp_path / "source.dsn", owner)
+    snapshot = tmp_path / "source.json"
+    before = database_snapshot(credential, snapshot)
+    dump = private(tmp_path / "backup.dump", "")
+    subprocess.run(
+        [str(binaries / "pg_dump"), "--format=custom", "--file", str(dump), owner],
+        check=True,
+        capture_output=True,
+    )
+    name = "restore_rolecheck_" + uuid4().hex[:8]
+    candidate = admin + f" dbname={name} user={principals['migration']}"
+    with psycopg.connect(admin, autocommit=True) as connection:
+        connection.execute(
+            sql.SQL("CREATE DATABASE {} OWNER {}").format(
+                sql.Identifier(name), sql.Identifier(principals["migration"])
+            )
+        )
+    try:
+        subprocess.run(
+            [
+                str(binaries / "pg_restore"),
+                "--exit-on-error",
+                "--no-owner",
+                "--no-privileges",
+                "--dbname",
+                candidate,
+                str(dump),
+            ],
+            check=True,
+            capture_output=True,
+        )
+        candidate_credential = private(tmp_path / "restored.dsn", candidate)
+        data = verify_restored_database(candidate_credential, snapshot, before["snapshot_sha256"])
+        assert data["restore_quarantined"] and not data["normal_process_start_allowed"]
+        assert verify_schema(candidate) == 62
+        api = admin + f" dbname={name} user={principals['api']}"
+        with pytest.raises((ValueError, psycopg.errors.InsufficientPrivilege)):
+            verify_pilot_role(api, principals, "api")
+        # An explicit existing owner provisioning step, never an automatic check repair.
+        provision_pilot_roles(candidate, principals)
+        assert verify_pilot_role(api, principals, "api") == 62
+        assert verify_restored_database(candidate_credential, snapshot, before["snapshot_sha256"])
+    finally:
+        with psycopg.connect(admin, autocommit=True) as connection:
+            connection.execute(sql.SQL("DROP DATABASE {}").format(sql.Identifier(name)))
+
+
 def test_pilot_migrate_and_check_use_verify_full_tls_and_distinct_roles(tmp_path):
     from test_operating_bootstrap import specification
 
@@ -747,6 +925,37 @@ def test_pilot_migrate_and_check_use_verify_full_tls_and_distinct_roles(tmp_path
         assert suffix not in applied.stdout + applied.stderr
         checked = command("check")
         assert checked["database_roles_ready"] == 5 and checked["profile"] == "pilot"
+        # An exact schema is not proof of usable, separated restored DB roles.
+        # This drift used to pass `check` even though the API could not write.
+        with psycopg.connect(owner_dsn + f" dbname=pilot_{suffix}") as connection:
+            connection.execute(
+                sql.SQL("REVOKE INSERT ON control.tenants FROM {}").format(
+                    sql.Identifier(principals["api"])
+                )
+            )
+        rejected = subprocess.run(
+            [
+                sys.executable,
+                "-m",
+                "gpu_platform.entrypoints.main",
+                "check",
+                "--config",
+                str(config),
+            ],
+            cwd=ROOT,
+            capture_output=True,
+            text=True,
+            timeout=60,
+        )
+        assert rejected.returncode != 0
+        assert suffix not in rejected.stdout + rejected.stderr
+        with psycopg.connect(owner_dsn + f" dbname=pilot_{suffix}") as connection:
+            connection.execute(
+                sql.SQL("GRANT INSERT ON control.tenants TO {}").format(
+                    sql.Identifier(principals["api"])
+                )
+            )
+        assert command("check")["database_roles_ready"] == 5
         assert len(proxy.events) >= 10
         assert all(event["tls"] in {"TLSv1.2", "TLSv1.3"} for event in proxy.events)
     finally:

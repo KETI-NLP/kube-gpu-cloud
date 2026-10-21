@@ -1,6 +1,14 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
-## v0.829 현재 — 같은 산출물 실제 공급·부분 정리와 성공 조건 분리
+## v0.829 후속 현재 — 외부 수용과 독립 개발의 중단 범위 분리
+
+[구현과 검증](pilot-database-role-check.md) · [증거](../evidence/pilot-database-role-check-2026-10-21.json).
+
+Unknown의 적격 복구 근거 부족을 프로젝트 전체의 구현 중단으로 확장하지 않는다. 기존 R4/R5·P2-D1/P3-V2 안에서, 권한을 잃어도 schema-only `check`가 성공하던 실제 결함을 재현·보정했다. 별도 도구 대신 기존 check/migrate 후 검사를 재사용하고 읽기 전용 현재 credential/owner/역할·기존 권한 계약만 대조한다. 자동 수리·새 회계·물리 조건/선택 기능 확대0이다.
+
+최종 관련143/429 phase/exit0·정적4·감사68·새 PG 정리를 수용했다. 전체901/27404는 collect-only이며 이전27381 전수·중간48·재현/환경 실패를 합산하지 않는다. 제품 source2/TEST1 외2090 source·보호 자료/옛 봉인을 보존했고 실제 제품829에는 후속 소스를 아직 반영하지 않았다. 다음 고정 전수→검토된 공급과 실제 P1→동일P2→고정P3/RC 종료 범위를 유지한다. Unknown의 새 tenant/project/source 우회는 허용하지 않는다. **첫 배포판 미완료**다.
+
+## v0.829 공급 이력 — 같은 산출물 실제 공급·부분 정리와 성공 조건 분리
 
 [실제 결과·실패 보존·다음 시험](candidate829-live-supply.md) · [증거](../evidence/candidate829-live-supply-2026-10-21.json).
 
