@@ -1,6 +1,16 @@
 # 05 — 개발·시험·빌드·증거 기록 실행 안내
 
-## v0.829 후속 현재 — pilot 기본 중앙 검증기210·offline wheel·실제 GET-only 범위
+## v0.829 후속 현재 — 실제 반입/CAS/설치 역할·API 보존 검증
+
+[실제 실행 범위](../../design/pilot-authority-default.md#후속-실제-반입과-공식-cas-배포-수용) · [검증](../../evidence/pilot-authority-rollout-2026-10-22.json).
+
+이번은 **실제 개발 클러스터 수용**이다. 기존 승인 endpoint의 정확 TLS131966589bytes/ACK·원래 importer exit0·containerd ref/content·no-hostPath CPU smoke를 확인했다. `update_release_pilot_runtime` 공식 server dry-run5→기존 UID/RV CAS replace5→Ready4/컨테이너7/restart0, actual runtime4 own-DSN/mode0600/다른4 DSN 부재·설치된 selector와 DB role/schema062·공식 관리 CLI Job5역할/schema062/원래 Job·Pod exit0를 대조했다. 기존 관리 DSN을 runtime에 노출하거나 migrate/DB-owner를 실행하지 않았다.
+
+배포 전후 같은 issuer/기존 두 주체의 loopback TLS GET16+16을 수행했다. source-S1/사용자 GPU/정산을 실행한 시험은 아니며 원래 Unknown/held180·차단·group/event9/usage·observation·settlement·quota/policy/scope의 `as_of` 외 동일성만 증명한다. GET 묶음은 원자 snapshot이 아니다. 임시 원래 UID7개를 기존 journal/조건부 삭제로 정리하고 독립 GET의 부재와 제품4개 spec/Ready·OIDC/비release Secret 보존을 확인했다. 원래 전송 서버와 두 임시 터널은 종료됐으며 제품/런타임 프로세스를 관찰 timeout으로 재시작하지 않았다.
+
+첫 OIDC 이름 추정 조회 실패·원래 importer Running 중 검증 거절·smoke 삭제 후 API 부재 기록 전 receipt 거절을 별도 보존했다. 뒤 관찰에서 같은 UID의 실제 terminal/부재를 확인했으며 이를 제품 결함/성공 회수에 합산하지 않는다. 이번 pytest 수집/실행/통과0·전체0, 직전 같은 제품 소스의 관련350은 이전 실행이다. source 인덱스2107 중 root README 문서1만 갱신하고2106/제품867/SQL62/lock/원본11/동결45·직전207 봉인/DB35를 보존한다. 실제 자료435 감사와 문서/design/OpenAPI/diff 검증을 기록한다. 다음은 같은 설치의 기존 CAS rollback/재적용·worker 재시작 보존, 이후 P1 실제 GPU/독립 증거/중앙 정산 및 동일P2/P3/RC·최종 안정 전수다.
+
+## v0.829 후속 이력 — pilot 기본 중앙 검증기210·offline wheel·실제 GET-only 범위
 
 [계약·실패 보존](../../design/pilot-authority-default.md) · [검증](../../evidence/pilot-authority-default-2026-10-22.json).
 

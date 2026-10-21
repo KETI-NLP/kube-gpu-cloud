@@ -1,6 +1,14 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
-## v0.829 후속 현재 — offline 이미지 검증 완료·다음은 독립 실제 공급
+## v0.829 후속 현재 — 실제 공급·공식 CAS 배포·역할/설치 검사 수용
+
+[범위·잔여](../../design/pilot-authority-default.md#후속-실제-반입과-공식-cas-배포-수용) · [검증](../../evidence/pilot-authority-rollout-2026-10-22.json).
+
+새 image `local-v0829-authority-5947e17`을 기존 승인 TLS/원래 import Pod exit0/ref-content/CPU smoke로 수용했다. server dry-run5·공식 CAS replace5·제품 Ready4/컨테이너7/restart0·기존 UID/비release/OIDC 보존, 실제 runtime4개의 DSN 격리/설치된 기본값/읽기 전용 role-schema062와 공식 CLI 관리 Job의5역할/exit0를 확인했다. 전후 API GET32의 원래 Unknown/held180/charged0/차단·quota/group/event·사용/관측/정산 공백은 `as_of` 외 동일하다. 임시 원래 UID7개 정리·독립 부재 확인 완료다. 생산/TEST/SQL 변경0·이번 pytest/전체0·직전350 합산0·제품867/DB35/보호 자료/직전207 봉인 보존·감사435다. root README만 source 인덱스의 문서1개로 갱신한다.
+
+**다음 독립 P2/P3 검증:** 같은 설치의 기존 공식 CAS rollback→재적용과 worker 재시작에서 역할/설정·Unknown/원장/Credit 보존을 확인한다. **P1-O3/R2-A:** 적격 원래 복구 또는 구체 공유 물리 위험 분리·현재 scope→동일 원래 live frame의 source-S1/Raw/archive/headACK·유실/재시작→같은 사용자 실제 GPU/LWS 비영 정산/지원 다중노드가 남는다. 동일P2 공식 사용자 여정·격리 복구, 고정P3 동시/DB-worker 장애/backup/RPO-RTO·최종 안정 source 전수는 아직 별도 미완료다. 완료 공급/OS/ALL/키/준비·같은 승인·새 자료 없는 journal 탐색 반복과 Unknown/DB35 우회0·첫 배포판 미완료다.
+
+## v0.829 후속 이력 — offline 이미지 검증 완료·다음은 독립 실제 공급
 
 [범위·미완료](../../design/pilot-authority-default.md#후속-offline-이미지와-양-노드-보존-journal-확인) · [검증](../../evidence/pilot-authority-image-2026-10-22.json).
 

@@ -119,3 +119,62 @@ Dockerfile의 기존 InvalidDefaultArgInFrom 경고1은 보존했으며 실제 �
 필요하며 이를 새 source/project로 우회하지 않는다. 구체 새 자료/상태 변화 없이 같은 journal 탐색·완료
 설치 준비·OS/ALL·승인을 반복하지 않는다. P1 실제 source-S1/GPU/비영 정산/다중노드→동일P2 사용자/복구→
 고정P3/RC·최종 안정 source 전수는 미완료다.
+
+## 후속 실제 반입과 공식 CAS 배포 수용
+
+2026-10-22 / 기준 `3ae23d6` / 실제 제품 소스 `5947e17` / schema062.
+[검증](../evidence/pilot-authority-rollout-2026-10-22.json).
+
+기존 승인 대상 workstation1/원래 boot·system/trial/product namespace와 현재 주체/접근을 확인했다.
+새 권한/host/노드/GPU 설정 변경 없이 기존 `materialize_nri_s1_pilot_credentials`·TLS 전송·secure-import
+공식 함수를 재사용했다. 전송/점검 자격은 승인된 private 디렉터리0700/파일0600에만 보관했고
+authority source의 key/epoch는 회전하지 않았다. 제품 Secret/DSN 원문·기존 issuer key는 메모리에서만
+다뤘으며 출력·커밋하지 않았다. 실제 신원/권한의 검사는 API404나 Pod 종료에서 권위를 추정하지 않는다.
+
+정확 gzip131966589bytes/SHA·ACK·원래 서버 자연 종료0와 동일 importer Pod의 Succeeded/exit0를 확인했다.
+공식 검사에서 containerd의 ref/platform content·OCI index manifest
+`sha256:bb91f774f9f76b181f0732539bf6587ae674922e5d98bbdce66e7fc2ef950d1d`를 확인했다.
+image config ID `sha256:bce96d73715dc9245fcb7f03271fd5434bd744cddae643bd1af3066c039f03ed`와
+manifest digest는 구분한다. 원래 no-hostPath CPU smoke도 같은 image ID/marker/exit0로 수용됐다.
+node GPU/native/source-S1 실행이나 물리 반환 검증은 아니다. 새 native/capsule/image 재빌드0이다.
+
+기존 `update_release_pilot_runtime.run`의 server dry-run5에서 지속 변경0·전후 fingerprint 일치를
+확인한 뒤 Secret1/제품 Deployment4를 원래 UID/RV로 CAS replace5했다. 공식 receipt
+`2eda5401d4d7fee0505995821a11fffedf2b74cf5435f9eeb0b5b403ea2163f5`는 Ready4/컨테이너7/restart0다.
+기존 Deployment UID·Secret UID·DB/route 등 비release 값은 같고 새 Pod UID로 정상 교체됐다.
+새 설치나 새 tenant/source가 아니며 원래 OIDC Deployment UID/spec/generation/Ready도 보존했다.
+현재 pilot reference는 `gpu-platform-pilot-runtime:local-v0829-authority-5947e17`이다.
+
+새 실제 runtime4개에서 설치된 module·config/release/CA/own DSN SHA를 대조하고 own DSN만 읽을 수
+있으며 다른4 DSN이 없고 mode0600임을 확인했다. 설치된 pilot selector 기본값·각자 role의 TLS
+verify-full DB 메타데이터/schema062 검사도 통과했다. 별도 create-only 관리 check Job은
+설치된 `gpu-platform-server check`를 실행해5역할/schema062/같은 release manifest를 반환했고
+원래 Job/Pod exit0를 확인했다. migrate/DB-owner bootstrap·SQL 보정/권한 변경·개인 제품 overlay0이다.
+
+같은 issuer/기존 사용자·운영자의 실제 GET16+16에서 `as_of`만 제외하면 scope/policy/quota와
+ExecutionUnknown6·held180µC/charged0/exposure blocked가 동일했다. 같은 group UID/LWS UID와
+event9·publisher0/사용 보고 없음·observation link0·settlement0도 같았다. Credit 조회 시각은
+전 `2026-10-21T21:44:18.419683Z`, 후 `2026-10-21T21:48:20.629079Z`다. 다중 endpoint GET은
+원자 snapshot·신규 admission/복구/물리 반환 권위가 아니다. 사용자 GPU 실행·비영 정산 시험0이다.
+
+임시 import4/CPU smoke1/관리 Job·Pod2의 원래 UID7개를 기존 lifecycle/installer·UID/RV 조건부
+삭제로 정리했다. 별도 읽기 전용 점검에서7개 부재·제품4개 예상 spec/image/Pod UID/restart0·
+OIDC·비release Secret 불변과 원래 서버/터널 종료를 확인했다. 삭제한 것은 이번 임시 API 객체이며
+이력/계획을 private 경로에 보존해 필요 시 새 UID의 정상 설치를 할 수 있다. 새 image·원문·기존
+pilot/DB/PVC/source는 삭제하지 않았다. API 부재는 이 임시 객체 정리 증거일 뿐 GPU 반환 증거가 아니다.
+
+첫 OIDC 이름 추정 조회는 쓰기 전에 실패했다. 실제 목록으로 수정했고 원래 importer Running 중
+이른 검증과 smoke 비동기 삭제의 부재 기록 전 이른 receipt 거절을 보존했다. 같은 원래 handle/UID에서
+뒤의 실제 terminal/부재를 관찰했으며 재생성·전송 재시작·Unknown 해제로 처리하지 않았다.
+
+이번 pytest 수집/실행/통과0·전체0이다. 같은 제품 소스의 직전350·1050phase/exit0를 재실행하거나
+새 통과에 합산하지 않았다. 생산/TEST/SQL 변경0·제품payload867 불변이며 root README의 오래된
+현재 표기만 source 인덱스2107 중 문서1개로 정정했다. 다른2106/SQL001..062/uv.lock/원본11/동결45·
+직전207 봉인/DB35를 보존했다. 실제 자료435 감사 SHA는
+`4d6f8961d371422e1b776abd8d1bcb182caacef4b8f77eafbf9476934eec66f3`다.
+
+다음 독립 검증은 같은 설치의 기존 공식 CAS rollback→재적용 및 worker 재시작에서 역할/설정·
+Unknown/원장/Credit 보존이다. 실제 P1 원래 적격 복구 또는 구체 공유 물리 위험 분리·현재 scope,
+동일 원래 live frame의 source-S1/Raw/archive/headACK·유실/재시작·실제 사용자 GPU/비영 정산·
+지원 다중노드, 동일P2 공식 사용자/복구와 고정P3 동시·장애·backup/RPO-RTO·최종 안정 source 전수는
+여전히 미완료다. 완료 공급/키/layout/CNI/OS/ALL·같은 승인·구체 새 자료 없는 journal 탐색을 반복하지 않는다.

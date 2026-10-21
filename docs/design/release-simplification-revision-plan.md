@@ -1,6 +1,14 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
-## v0.829 후속 현재 — 완료한 탐색 종료·독립 배포 공급 경로 계속
+## v0.829 후속 현재 — 과거 Unknown과 독립적인 실제 공급/CAS 배포 완료
+
+[실제 범위·다음 검증](pilot-authority-default.md#후속-실제-반입과-공식-cas-배포-수용) · [검증](../evidence/pilot-authority-rollout-2026-10-22.json).
+
+추가 승인/원래 Unknown 복구를 공급 선행조건으로 늘리지 않고 실제 TLS/import/ref-content/CPU smoke→공식 dry-run5/CAS5/Ready4→실제 DSN 격리4/설치 check5/schema062→전후 API32/Unknown 보존과 임시 UID7개 정리를 끝냈다. 기존 중앙 보호/현재 주체/UID/RV·비release/OIDC·DB35는 유지했다. private wrapper는 기존 공식 transport/lifecycle/CAS/installer 함수를 호출하며 제품 코드 overlay나 새 권위/회계는 없다. 최초 조회 추정/이른 terminal·부재 확인 실패는 보존했다.
+
+다음 독립 수용은 같은 설치의 기존 공식 rollback→재적용·worker 재시작 때 역할/설정·Unknown/원장/Credit 보존이다. 같은 공급/준비/OS/ALL/승인을 반복하거나 이를 P1 GPU 완료로 바꾸지 않는다. P1 적격 원래 복구/구체 공유 물리 위험 분리·실제 source-S1/GPU/비영 정산/다중노드, 동일P2 공식 사용자/복구와 고정P3 동시·장애·backup/RPO-RTO/최종 안정 전수는 남는다. 선택 기능 확대·Unknown 우회0·첫 배포판 미완료다.
+
+## v0.829 후속 이력 — 완료한 탐색 종료·독립 배포 공급 경로 계속
 
 [범위·후속 계획](pilot-authority-default.md#후속-offline-이미지와-양-노드-보존-journal-확인) · [검증](../evidence/pilot-authority-image-2026-10-22.json).
 

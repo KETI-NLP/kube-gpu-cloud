@@ -1,4 +1,16 @@
-# v0.829 후속 현재 — 안전 기본값의 offline 이미지 완성·원래 journal 범위 확인
+# v0.829 후속 현재 — 실제 이미지 반입·제품 CAS 배포·설치/역할 검증 완료
+
+[실제 범위·다음 작업](pilot-authority-default.md#후속-실제-반입과-공식-cas-배포-수용) · [검증](../evidence/pilot-authority-rollout-2026-10-22.json).
+
+같은 승인 대상·현재 주체/UID/boot/권한에서 `local-v0829-authority-5947e17`을 TLS로 workstation1에 반입했다. gzip131966589bytes·동일 SHA/ACK·원래 import Pod exit0·containerd ref/content·no-hostPath CPU smoke를 수용했다. 공식 server dry-run5→기존 Secret1/제품4개 CAS replace5→Ready4/컨테이너7/restart0, 기존 Deployment/Secret UID와 비release 값·OIDC UID/spec/generation/Ready는 유지됐다. 새 실제 Pod4개의 own-DSN-only/mode0600·다른4 DSN 부재·설치된 authority 기본값·TLS 읽기 전용 DB role/schema062를 확인했다. 공식 관리 check Job/Pod도 역할5/schema062/exit0다. 제품 코드 overlay·DB migrate/owner·새 RBAC/host/authority source·GPU 변경0이다.
+
+배포 전후 실제 API GET16+16에서 원래 group/event9·publisher/사용 보고/link/정산 공백, Unknown6/held180µC/charged0/차단·quota·scope·정책이 `as_of` 외 동일했다. cross-endpoint GET은 원자 스냅샷/새 admission이나 반환 권위가 아니다. 임시 import4/CPU smoke1/관리 Job·Pod2의 원래 UID7개를 조건부 정리하고 독립 부재·제품 Ready/원래 spec/image 재검증을 끝냈다. 이미지·원문/이력은 보존했다. 첫 OIDC 이름 추정 GET 실패·Running 중 이른 import 검증·비동기 삭제 전 이른 receipt 거절은 보존했고 재생성/전송 재시작으로 처리하지 않았다.
+
+이번 pytest 수집/실행/통과0·전체0이며 직전 동일 제품 소스의350을 새 통과에 합산하지 않는다. 문서만 갱신하며 root README의 오래된 현재 표기도 바로잡았다(source 인덱스2107 중 문서1 외2106·제품payload867 불변). 보호 SQL62/lock/원본11/동결45·직전207 봉인·DB35 보존, 감사435다. 전송/점검 자격은 기존 승인 private0700/0600 경로에만 보존했고 제품 Secret/DSN 원문 출력·저장/커밋0이다. 실제 첫 배포판/RC·GPU 정산 수용은 미완료다.
+
+**다음 독립 P2/P3 개발·시험:** 같은 설치의 기존 공식 CAS rollback→재적용과 worker 재시작 때 역할/설정·Unknown/원장/Credit 보존을 검증한다. 완료한 공급/키/layout/CNI/OS/ALL·같은 승인·journal 탐색을 반복하지 않는다. **P1-O3/R2-A:** 적격 원래 복구 또는 구체 공유 물리 위험 분리·현재 scope→한 원래 live frame의 source-S1/Raw/archive/headACK·유실/재전송/재시작→같은 사용자 실제 GPU/LWS 비영 정산·지원 다중노드가 여전히 필요하다. 이후 동일P2 공식 사용자/복구·고정P3 동시/장애/backup/RPO-RTO·최종 안정 source 전수로 닫는다. 새 tenant/source/SQL/timeout으로 Unknown 우회0이다.
+
+# v0.829 후속 이력 — 안전 기본값의 offline 이미지 완성·원래 journal 범위 확인
 
 [범위·다음 개발/시험](pilot-authority-default.md#후속-offline-이미지와-양-노드-보존-journal-확인) · [검증](../evidence/pilot-authority-image-2026-10-22.json).
 

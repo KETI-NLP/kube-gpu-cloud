@@ -1,6 +1,12 @@
 # GPT-5.6-Sol High 개발 인계서
 
-## v0.829 후속 현재 — 수정의 offline 이미지 검증 완료
+## v0.829 후속 현재 — 실제 pilot 배포 반영 완료
+
+[실제 범위·다음 작업](../../design/pilot-authority-default.md#후속-실제-반입과-공식-cas-배포-수용) · [검증](../../evidence/pilot-authority-rollout-2026-10-22.json).
+
+현재 pilot은 `local-v0829-authority-5947e17`이다. 실제 TLS/import/ref-content/CPU smoke·공식 CAS5/Ready4·DSN 격리4/공식 설치 check 역할5/schema062/exit0·전후 API32/Unknown 보존·임시 UID7개 정리/독립 부재를 수용했다. 이번 pytest/전체0이며 직전350을 합산하지 않는다. 생산/TEST/SQL·GPU/DB35/authority source 변경0·제품867/보호 자료 보존이다. 다음은 같은 설치의 기존 rollback/재적용·worker 재시작 보존 검증이며, P1 실제 source-S1/GPU/비영 정산/다중노드와 동일P2/P3/RC는 남는다. [04 최신 티켓](04-remaining-work.md)을 따른다.
+
+## v0.829 후속 이력 — 수정의 offline 이미지 검증 완료
 
 [현재 범위·다음 개발/시험](../../design/pilot-authority-default.md#후속-offline-이미지와-양-노드-보존-journal-확인) · [검증](../../evidence/pilot-authority-image-2026-10-22.json).
 
