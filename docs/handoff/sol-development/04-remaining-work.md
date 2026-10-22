@@ -1,10 +1,12 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
-## v0.829 후속 현재 — P1 실제 차단 원인 확정·운영 재개 결정 잔여
+## v0.829 후속 현재 — P1 차단·유지보수 범위 축소 근거 확인
 
 [실측·회귀·두 노드 영향·다음 개발/시험](../../design/p1-current-admission-boundary.md) · [검증](../../evidence/p1-current-admission-boundary-2026-10-23.json).
 
 노드 Ready2/GPU1씩·제품4·DB149지문 보존, Unknown1/180µCredit·tenant uncertain=true·원래 그룹 ApiAbsent/기한 초과·중앙 raw/usage/settlement0이다. 예산 추가/다른 프로젝트 후에도 Unknown·회계7테이블을 보존하는 신규4·관련20수집/20실행/20통과·전체0·실제 mutation0이다. workstation1 비종료 Pod62/PVC Pod6·Spark 비종료14이므로 노드 유지보수는 제품 외 서비스 영향도 있다.
+
+후속 실제 READ ONLY에서 Rancher Ready4 모두WS1·Longhorn6 degraded/목표3중running2·instance-manager PDB2 중단허용0·Spark graphics2와 gdm/Ollama active를 확인했다. 양쪽 SSH boot·제품4/DB UID 보존·mutation0·이번 pytest0·직전20 재실행0이다. 다음 변경 창은 Spark gdm/Ollama만의 정상 quiesce/원복 검토로 좁히고, RKE2/runtime/storage/DB·drain/재부팅은 제외한다. 아직 창 답변/중지0이며 이는 Unknown·전체 fence 해결이 아니다.
 
 다음 필수는 원래 적격 signed 복구 입력 또는 구체 유지보수/재진입 차단·물리/제어/예산 분리와 수용 대상 변경 결정이다. 이미 독립 설치한580을 또 설치하거나 새 tenant/source·예산 추가·재부팅만으로 Unknown을 우회하지 않는다. 결정 뒤 예약 전 관측/custody→실제 동일 LWS/GPU 비영 정산·다중노드/P2 live→P3 운영 공동 복구·동시/in-flight·최종 전수/RC다. source365/과거235 공동 복구는 현재580 S1의 대체가 아니며 **첫 배포판 미완료**다.
 

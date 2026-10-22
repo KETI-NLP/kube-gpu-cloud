@@ -60,6 +60,34 @@
     "read_audit_references": 38,
     "prior294_and_tools161_preserved": true
   },
+  "maintenance_preflight": {
+    "base_commit": "daac713bb1153bc7200a647ec25fc55d5e84a525",
+    "actual_read_only": true,
+    "both_SSH_boots_match_current_node_before_and_after": true,
+    "Rancher_Ready_and_endpoints": 4,
+    "Rancher_endpoints_all_workstation1": true,
+    "PVCs_PVs_and_Longhorn_volumes_each": 6,
+    "volumes_all_attached_workstation1_and_degraded": true,
+    "desired_replicas_per_volume": 3,
+    "running_replicas_per_volume": 2,
+    "replica_running_not_engine_RW_or_data_equality": true,
+    "PDBs": 4,
+    "instance_manager_PDBs_with_disruptionsAllowed0": 2,
+    "compute_process_rows_both_nodes": 0,
+    "Spark_graphics_process_rows": 2,
+    "Spark_gdm_and_Ollama_active": true,
+    "full_GPU_kernel_FD_inventory_or_fence": false,
+    "product4_and_original_DB_UID_preserved": true,
+    "cluster_host_DB_credential_writes": 0,
+    "next_change_window": "Spark gdm/Ollama only, no node drain/reboot or rke2/docker/containerd/storage/DB changes; not yet executed",
+    "pytest": {"collected": 0, "executed": 0, "passed": 0, "prior20_not_rerun_or_added": true},
+    "audit": {
+      "path": "/tmp/gp-maintenance-impact.9PCkrAyX/audit-result.json",
+      "sha256": "50281615d462f3efe8eba79876aad72d7d44b0363ebc12b32eec9d9bb515d941",
+      "raw_references": 78,
+      "prior79_and_tools161_preserved": true
+    }
+  },
   "required_operational_input": "original eligible signed recovery artifact, or explicit maintenance/isolation and acceptance-target decision with prior pilot/Unknown preserved",
   "first_release_complete": false
 }

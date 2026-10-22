@@ -1,10 +1,10 @@
-# v0.829 후속 현재 — P1 차단 실측·예산/프로젝트 우회 금지 회귀
+# v0.829 후속 현재 — P1 차단·실제 유지보수 영향 확인
 
 [원인·두 노드 영향·재개 결정·다음 개발/시험](p1-current-admission-boundary.md) · [검증](../evidence/p1-current-admission-boundary-2026-10-23.json).
 
 실제 두 GPU 노드는 Ready/GPU1씩이며 권한·제품4/DB149지문은 보존됐다. 현재 Unknown hold는1건·180µCredit이고 기존 tenant 불확정 검사는 true다. 원래 그룹은 UID known/ApiAbsent·기한 초과, allocation/release session·관측 raw·usage/settlement/ledger0이다. 예산 추가·다른 프로젝트·DB/노드 재시작만으로 해결되지 않는다. 실제 쓰기/새 설치/원문 반출0이다.
 
-새 /tmp 회귀4개를 보강해 관련20수집/20실행/20통과·전체0·원래 pytest/driver exit0·PG 종료를 확인했다. workstation1 비종료 Pod62/PVC Pod6·Spark 비종료14이며 GPU 요청0은 host GPU 유휴 증거가 아니다. 새 권위/정산 구현이나 P1 수용 성공으로 표시하지 않는다.
+직전daac713의 새 /tmp 회귀4/관련20통과·전체0은 그대로이며 이번 후속 수집/실행0이다. 후속 GET/기존 SSH에서 Rancher Ready4 모두WS1·Longhorn6 degraded/목표3중running2·instance-manager PDB2의중단허용0과 Spark graphics2/gdm·Ollama active를 확인했다. 두 SSH boot/제품4·DB UID 보존·서비스/노드/원문 변경0이다. compute0/화면Disabled도 GPU 유휴 증거가 아니다. 두 노드 일괄 유지보수 대신 Spark gdm/Ollama만의 정상 중지·원복 창을 먼저 검토하며 RKE2/runtime/storage/DB·재부팅은 제외한다. 해당 창 답변/실제 quiesce는 아직 없고 Unknown 복구/전체 fence를 대신하지 않는다.
 
 다음은 원래 적격 signed 복구 입력 또는 기존 두 노드의 서비스 중지/재진입 차단·물리/제어/예산 격리 및 수용 대상 변경에 대한 구체 운영 결정이다. 현재580도 이미 독립 설치 이력이므로 또 새 tenant/설치로 우회하지 않는다. 결정 뒤 예약 전 S1/custody 준비→실제 동일 LWS/GPU·비영 중앙 정산·다중노드/P2 live→P3 운영 복구/동시·in-flight·최종 전수/RC를 진행한다. **첫 배포판 미완료**다.
 

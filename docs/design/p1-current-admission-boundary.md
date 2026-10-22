@@ -1,6 +1,6 @@
 # P1 현재 실행 차단 원인과 재개 결정
 
-기준 `ab17714` / schema064 / 현재 배포 image f542c21e. [검증](../evidence/p1-current-admission-boundary-2026-10-23.json). 이번은 실제 읽기 전용 진단과 회귀 시험 보강이다. 새 물리 복구 구현·GPU 수용 완료가 아니다.
+최초 진단 기준 `ab17714`, 유지보수 영향 후속 기준 `daac713` / schema064 / 현재 배포 image f542c21e. [검증](../evidence/p1-current-admission-boundary-2026-10-23.json). 최초 증분은 실제 읽기 전용 진단과 회귀 시험 보강이며, 후속 증분은 실제 읽기 전용 영향 조사/문서만이다. 새 물리 복구 구현·GPU 수용 완료가 아니다.
 
 ## 실제 확인한 원인
 
@@ -21,7 +21,21 @@
 | workstation1 | 65 | 62 | 6 | 0 |
 | spark-6bd6 | 18 | 14 | 0 | 0 |
 
-종료 Pod를 포함한 단일 시점 집계이며 Ready Pod 개수가 아니다. GPU 요청0은 host 서비스·FD/VMA·GPU 사용 부재를 보장하지 않는다. workstation1 재부팅은 현재 제품/DB 및 다른 저장소 사용 서비스에 영향을 줄 수 있다. 전체 host client/storage/PDB/복구 접근 조사·서비스 소유자/중지 범위·현재 권한·원복 수단 확인 없이 drain/재부팅하지 않는다. 이번에 host 프로세스 census·eviction·중지·재부팅은 하지 않았다.
+종료 Pod를 포함한 단일 시점 집계이며 Ready Pod 개수가 아니다. GPU 요청0은 host 서비스·FD/VMA·GPU 사용 부재를 보장하지 않는다. workstation1 재부팅은 현재 제품/DB 및 다른 저장소 사용 서비스에 영향을 줄 수 있다. 최초 진단에서는 host 프로세스 census·eviction·중지·재부팅을 하지 않았다. 전체 host client/storage/PDB/복구 접근 조사·서비스 소유자/중지 범위·현재 권한·원복 수단 확인 없이 drain/재부팅하지 않는다.
+
+### 후속 실제 영향 조사 — 두 노드 전체 재부팅 대신 변경 범위 축소
+
+`daac713`의 깨끗한 작업 트리와 원래 현재 공급 이력에서 GET/기존 SSH만 사용했다. 두 SSH boot가 Kubernetes node UID/boot와 전후 일치하며 제품4 UID/spec/Ready·DB UID는 보존됐다. root/sudo·서비스 조작·새 host observer·dump/원문 반출0이다.
+
+- **Rancher Ready4/endpoint4가 모두 workstation1**에 있다. 과거 Spark에3/WS1에1이던 배치를 현재 상태로 재사용하면 안 된다. 지금 workstation1을 비우기 전에 별도 관리 접속/배치와 storage 보호가 필요하며 Ready4가 노드 분산/장애 수용을 증명하지 않는다.
+- PVC/PV/Longhorn volume은 각6개(235/457/580의 DB와 archive)다. volume6 모두 workstation1에 attached/degraded이고 목표 replica3 중 WS1/Spark에서 running 각1, 나머지는 미배치다. CR의 running은 engine RW/데이터 일치·복구 가능성까지 증명하지 않는다. 동시 양 노드 중단이나 임의 replica 목표 감소·복제본 삭제를 하지 않는다.
+- PDB4 중 양 노드 Longhorn instance-manager의2개는 각각 `disruptionsAllowed=0`이다. 일반 drain이 성공할 수 있다고 단정하거나 PDB 우회·강제 eviction을 하지 않는다.
+- 기존 SSH의 NVIDIA compute query는 양쪽0행/exit0이지만, 별도 `nvidia-smi -q -x`의 Spark process 목록은 **Xorg/gnome-shell의 graphics2행**이다. 실제 driver는 WS1 610.43.02/Spark580.178.04다. `display_active=Disabled`나 compute0도 graphics 사용 부재를 뜻하지 않는다. XML 전체는 저장하지 않고 선택된 process 메타데이터만 private 보존했다. 이 목록은 kernel client/FD/VMA 전체 inventory·미래 실행 차단·반환 권위가 아니다.
+- Spark의 gdm/Ollama는 active이고 WS1에는 두 unit이 없다. 양쪽 rke2-agent/docker/containerd는 active다. Ollama active가 현재 GPU 사용 중이라는 증거는 아니며, 서비스의 향후 GPU 사용 가능성과 현재 graphics2를 구분한다.
+
+따라서 먼저 검토할 변경 창은 **Spark의 gdm 및 Ollama 정상 중지/원복**으로 좁힌다. 그래픽/원격 그래픽 세션 및 Ollama API가 중단될 수 있다. rke2-agent/docker/containerd·Longhorn/Rancher·DB/PVC는 중지/수정 대상이 아니며, 이 단계는 drain/재부팅도 아니다. 창이 정해지면 현재 boot/unit/권한을 재검사하고 원래 active 상태를 기록한 뒤 정상 quiesce→읽기 전용 재관측→합의한 창 종료 시 원복을 수행한다. PID kill·자동 driver 교체·새 수용 설치를 추가하지 않는다. **아직 창 답변이 없어 실제 중지/원복은0**이다.
+
+이 범위 축소는 GPU 관측 전제의 외부 간섭을 조사하기 위한 것이며 기존 Unknown 차단을 해결하지 않는다. 원래 적격 복구 입력 또는 수용 대상/재진입/물리·예산 분리 결정은 여전히 별도로 필요하다. GUI 중지를 전체 fence/물리 반환 수용으로 승격하지 않는다. 이번 후속 pytest 수집/실행/통과는0/0/0이며 직전20은 재실행/합산하지 않았다. 실제 증거는 별도 private 감사78참조로 봉인했고 문서 검증을 수행한다.
 
 ## 기존 승인과 재개 경로
 

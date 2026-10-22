@@ -8,6 +8,8 @@
 
 다음은 원래 적격 signed 복구 입력 또는 구체 위험 분리 운영 결정이며, 또 새 설치/tenant·보조 검증기/공급 반복으로 대체하지 않는다. 그 뒤 예약 전 S1/custody와 동일 실행의 실제 LWS/GPU 비영 정산·다중노드/P2 live→P3 최종 수용 순서를 유지한다. 이번은 회귀/진단 증분이지 차단 해제·첫 배포판 완료가 아니다.
 
+후속 실제 영향 조사에서 Rancher4 모두WS1·Longhorn6의양노드복제/PDB중단허용0·Spark graphics2를 확인해, 두 노드 전체 중단이 아니라 Spark gdm/Ollama만의 정상 quiesce/원복 창을 먼저 검토하도록 좁혔다. RKE2/runtime/storage/DB·drain/재부팅 제외·실제중지0·pytest0/직전20합산0이다. 불필요한 driver 교체나 광역 disruption을 추가하지 않으며, 이 축소 범위도 Unknown 복구/독립 fence를 대신하지 않는다.
+
 ## v0.829 후속 이력 — R4 기존 역할 복원의 직접 catalog 대조·개인 호출 제거
 
 [구현·실제 결과·다음 개발/시험](pilot-database-privilege-audit.md) · [검증](../evidence/pilot-database-privilege-audit-2026-10-23.json).
