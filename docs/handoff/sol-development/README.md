@@ -1,6 +1,12 @@
 # GPT-5.6-Sol High 개발 인계서
 
-## v0.829 후속 현재 — 실제 DB 재시작/복구·새870초·관련370
+## v0.829 후속 현재 — 실제064 사본의 로컬 역할/ACL 복원·관련147
+
+[계약·입력/실행 구분·다음 개발/시험](../../design/local-database-role-restore.md) · [검증](../../evidence/local-database-role-restore-2026-10-23.json).
+
+보존된 실제064 capture를 새 `/tmp` DB에 소유권/ACL 포함 복원→기존 역할5/149지문→실제 로컬 DB 재시작 일치를 검증했다. 관련147수집/call/통과(신규19)/전체0·source4003 동일/fixture 종료·감사31/직전426+외부14 보존이다. 클러스터/원래 DB·보존35DB/Unknown·제품 활성화 변경0이다. 운영 DB·전역 자격/외부 원문·키 공동 복구·GPU 비영 정산/RPO-RTO 수용은 아니다. 다음은 P1 적격 원래 복구/구체 위험 분리·실제 LWS/GPU 정산·다중노드/P2 live 여정, P3 외부 공동 복구·동시/in-flight·custody/RPO-RTO·최종 전수/RC다. 첫 배포판 미완료다.
+
+## v0.829 후속 이력 — 실제 DB 재시작/복구·새870초·관련370
 
 [계약·실제 결과·실패/보정·다음 개발/시험](../../design/pilot-database-restart.md) · [검증](../../evidence/pilot-database-restart-2026-10-23.json).
 

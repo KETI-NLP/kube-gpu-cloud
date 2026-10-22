@@ -1,6 +1,14 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
-## v0.829 후속 현재 — DB 정상 재시작/새870초 수용·실제 실행/운영 잔여
+## v0.829 후속 현재 — 실제064 사본의 로컬 역할 복원·운영 공동 복구 잔여
+
+[계약·실제 입력/로컬 실행·다음 개발/시험](../../design/local-database-role-restore.md) · [검증](../../evidence/local-database-role-restore-2026-10-23.json).
+
+P3-V2의 독립 로컬 공백인 소유권/ACL 포함 복원→기존 역할5/전체149지문→실제 로컬 DB 재시작 재검증을 완료했다. 관련147수집/call/통과(신규19)·전체0·클러스터/Unknown 변경0다. 전역 role/password/membership·운영 TLS 자격·외부 artifact/키 공동 복구·RPO-RTO 수용은 아니다. 완료 데이터 전용 복원·DB 정상 재시작/870초·이번 로컬 역할 복원을 반복하지 않는다.
+
+다음 필수는 P1 원래 적격 물리 복구 또는 구체 공유 위험 분리→실제 source-S1/raw/headACK/current·독립 allocation/end/fence/FD-VMA·같은 LWS/GPU 비영 중앙 정산·지원 다중노드와 P2 live 전체 사용자 여정이다. 과거 signed Close/FD 공백·tenant 차단을 새 tenant/source/SQL로 우회하지 않는다. P3는 외부 원문·키/epoch·철회·미결 명령 공동 복구/현재 권한·회계 대조, 지원 규모 고정·동시/in-flight 장애·운영 자격/custody/RPO-RTO·최종 전체 회귀/runbook/RC가 남는다. 첫 배포판 미완료다.
+
+## v0.829 후속 이력 — DB 정상 재시작/새870초 수용·실제 실행/운영 잔여
 
 [실제 수용·한계·다음 개발/시험](../../design/pilot-database-restart.md) · [검증](../../evidence/pilot-database-restart-2026-10-23.json).
 

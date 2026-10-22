@@ -1,6 +1,14 @@
 # 05 — 개발·시험·빌드·증거 기록 실행 안내
 
-## v0.829 후속 현재 — DB/R3 복구·최신 관련370
+## v0.829 후속 현재 — 역할/소유권·ACL 로컬 복원·관련147
+
+[계약·실패/경쟁/재시작·실제 입력과 로컬 검증](../../design/local-database-role-restore.md) · [검증](../../evidence/local-database-role-restore-2026-10-23.json).
+
+최신6파일147수집/147 call/147통과(신규19/기존128)·441phase·JUnit413.082초·실패/오류/skip0·경고2·원래 pytest/driver exit0다. `/tmp/gp-acl-restore.SekpJw4g/final/command.json`의 정확한 argv·collection/phases/JUnit·source4003 전후 동일·새 `/tmp/gact.Cvkl4hft` pidfile0·임시 gpacl fixture 제거를 대조했다. 후보12는 pytest exit0이어도 import 정규화 중 source 고정 실패/driver exit1이므로 제외한다. 전체 수집/실행0이다.
+
+신규19는 실제 로컬 restart·누락 권한/역할명/데이터/중단/재시작 후 실패/원본 변경·입력/예산 거절·O_EXCL 예약 원시연산 경쟁과 재시도다. 전체 함수의 동시 multi-process 수용을 주장하지 않는다. 기존 owner/migrate/check·capture·audit·격리 복원6파일 회귀와 별도 실제064 dump의 로컬 역할5/149지문 일치 receipt를 구분한다. 다음은 P1 실제 LWS/GPU 비영 정산·P2 live 전체 여정·P3 외부 원문/키 공동 복구·in-flight·custody/RPO-RTO·최종 전체 회귀다. 보존35DB는 쓰지 않는다.
+
+## v0.829 후속 이력 — DB/R3 복구·최신 관련370
 
 [계약·실패/경쟁/재시작·실제 관찰·다음 시험](../../design/pilot-database-restart.md) · [검증](../../evidence/pilot-database-restart-2026-10-23.json).
 

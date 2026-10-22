@@ -1,4 +1,12 @@
-# v0.829 후속 현재 — 현재064 사본·DB 재시작·870초 복구 관찰
+# v0.829 후속 현재 — 실제064 사본의 로컬 역할·소유권/ACL 복원
+
+[계약·한계·실패/경쟁/재시작·다음 개발/시험](local-database-role-restore.md) · [검증](../evidence/local-database-role-restore-2026-10-23.json).
+
+보존된 실제064 capture를 새 `/tmp` Unix-socket DB에 소유권·ACL 포함 복원했다. 기존 역할5 검사·전체149지문은 실제 로컬 stop/start 뒤에도 일치했다. 자동 GRANT 수리·원래 자격/전역 membership import·제품 활성화0이며 클러스터·원래 DB/보존35DB·host/GPU·Unknown 변경0이다. 실제 사본의 로컬 검증이지 managed DB 운영 복구·외부 원문/키 공동 복구·GPU 비영 정산/RPO-RTO 수용이 아니다.
+
+최신6파일 **147수집/147 call/147통과**(신규19/기존128)·441phase·JUnit413.082초·실패/오류/skip0·경고2·원래 exit0·source4003 동일/새 fixture 종료다. 후보12는 import 정규화 중 source 고정 실패로 제외했다. 전체 수집/실행0·SQL/lock/package/image 변경0·신규 감사31/직전426+외부14 보존이다. 다음은 P1 원래 적격 복구/구체 위험 분리→실제 source-S1/LWS/GPU 비영 중앙 정산·다중노드/P2 live 전체 여정, P3 외부 원문·키/epoch·철회 공동 복구/현재 권한·회계 대조·동시/in-flight·custody/RPO-RTO·최종 전체 회귀/RC다. 완료 DB 정상 재시작/870초·이번 로컬 역할 복원을 반복하지 않으며 **첫 배포판 미완료**다.
+
+# v0.829 후속 이력 — 현재064 사본·DB 재시작·870초 복구 관찰
 
 [계약·실제 범위·실패/보정·다음 개발/시험](pilot-database-restart.md) · [검증](../evidence/pilot-database-restart-2026-10-23.json).
 

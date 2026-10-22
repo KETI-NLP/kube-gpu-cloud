@@ -1,6 +1,14 @@
 # 06 — 환경·보존·실제 시험·장애 복구 인계
 
-## v0.829 후속 현재 — DB 새 UID/같은 PVC·worker restart2/870초 복구
+## v0.829 후속 현재 — 실제 사본의 격리 역할 복원·운영 환경 변경0
+
+[복원 계약·미수용 조건·다음 개발/시험](../../design/local-database-role-restore.md) · [검증](../../evidence/local-database-role-restore-2026-10-23.json).
+
+이번 클러스터 조회/변경0이며 아래 DB UID06a7eb90·worker restart2는 직전 실제 기록이다. 새 현재성 증명으로 갱신하지 않았다. 보존된 실제064 capture manifest d24909d8/dump14770355를 새 private `/tmp` Unix-socket fixture에만 소유권/ACL 포함 복원했고 역할5/149지문·실제 로컬 stop/start 재검증 뒤 종료·fixture 제거했다. 원본 capture와 직전 raw426/외부14참조는 hash 동일하다. 원래 DB·보존35DB·자격/전역 membership·Unknown 변경0이다.
+
+성공 receipt `/tmp/gp-acl-restore.SekpJw4g/actual-receipt.json`과 intent는 보존한다. 완료 `actual.py`를 재실행하지 않는다. 새 필요 시 검토된 동일 capture/배포 역할명을 입력으로 새 private output을 쓰며, 기존 실패/성공 intent를 지우거나 같은 복원 DB를 임의 채택하지 않는다. 감사31자료 SHA `7bcf1802107fbbd6dfc35f07b2da0e42867e0d8099b9310c574d7dcfe0630f75`·관련147/전체0다. 이 receipt는 제품/issuer/worker 재개 권한이 아니다. 다음은 원래 P1 위험 분리/물리 증거·LWS/GPU/P2 여정 및 P3 외부 원문·키/epoch·철회 공동 복구·in-flight·운영 자격/custody/RPO-RTO·최종 전수/RC다.
+
+## v0.829 후속 이력 — DB 새 UID/같은 PVC·worker restart2/870초 복구
 
 [현재 환경·같은 intent 조정·실제 범위·다음 개발/시험](../../design/pilot-database-restart.md) · [검증](../../evidence/pilot-database-restart-2026-10-23.json).
 

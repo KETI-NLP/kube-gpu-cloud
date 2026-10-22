@@ -2,6 +2,12 @@
 
 ## 현재 상태
 
+최신 [실제064 사본의 로컬 역할 복원](docs/design/local-database-role-restore.md)은 새 `/tmp` DB의 소유권/ACL 포함 복원과 기존 역할5·149객체 지문을 실제 로컬 재시작 후까지 검증했다. 관련 **147수집/call/통과**(신규19)·전체0다. 클러스터·원래 DB/Unknown·제품 활성화 변경0이며 운영 DB·외부 원문/키 공동 복구·RPO/RTO 수용은 아니다. [검증](docs/evidence/local-database-role-restore-2026-10-23.json).
+
+다음은 P1 원래 적격 복구/구체 위험 분리→실제 LWS/GPU 비영 정산·다중노드/P2 live 전체 여정과 P3 외부 원문·키/epoch·철회 공동 복구·동시/in-flight·custody/RPO-RTO·최종 전체 회귀/RC다. **첫 배포판은 미완료다.**
+
+## 직전 DB 정상 재시작 이력
+
 최신 [DB 재시작·복구 검증](docs/design/pilot-database-restart.md)은 현재064 사본/격리 복원149지문·DB UID/RV 교체1회·TLS200과 새870초/59표본의 추가 재시작0을 수용했다. 기존 worker restart2는 지우지 않았고, API/worker UID·Secret/PVC·전체149지문/역할5·Credit/Unknown을 보존했다. 관련 **370수집/call/통과**·전체0이다. [검증](docs/evidence/pilot-database-restart-2026-10-23.json).
 
 **Idle·정상 grace DB 재시작은 실제 LWS/GPU·in-flight/전원상실·운영 RPO/RTO 수용이 아니다.** 다음은 원래 적격 복구/구체 위험 분리·LWS/GPU/비영 정산·P2 전체 여정과 P3 지원 범위/동시·in-flight·공동 복구/custody/RPO-RTO다. native token은 만료 상태다. P1/P2/P3·최종 전체 회귀·첫 배포판은 미완료다.

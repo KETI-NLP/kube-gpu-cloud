@@ -29,7 +29,8 @@ from gpu_platform.entrypoints.restore_quarantine import (
     _sha,
     verify_restore_quarantine_bundle,
 )
-from local_postgres import LocalPostgres
+
+from scripts.local_postgres import LocalPostgres
 
 CONTRACT = "gpu-platform-local-disposable-restore-execution/v1"
 MAX_DUMP_BYTES = 1024**3
