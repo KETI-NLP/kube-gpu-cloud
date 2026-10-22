@@ -1,6 +1,14 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
-## v0.829 후속 현재 — 동일 snapshot 수집 구현 완료·실제062 보호/적용은 잔여
+## v0.829 후속 현재 — 최신 실제062 data-only 수집/복원 수용·운영 전환은 잔여
+
+[실제 범위·실패/복구·보존·다음 개발/시험](../../design/pilot-current062-backup-restore.md) · [검증](../../evidence/pilot-current062-backup-restore-2026-10-22.json).
+
+이번 수용: 승인된 실제 READ ONLY 동일 snapshot dump1,389,834bytes→새 /tmp 복원062/migration62·149지문(sequence6)·원장/Credit/Unknown·계획 fixture 재시작 일치다. 전달 실패의 부분2파일을 보존하고 같은 승인 목적지의 새 출력·기존 unprivileged SSH·verify-full TLS로 완료했다. 관련53수집/call/통과·전체0·원본 DB/PVC/worker/Unknown/host/RBAC 변경0·DB35 접촉0이다. 이 data-only 보호를 미완료로 반복하지 않으며 owner/ACL·외부 custody/RPO-RTO/운영 복구 활성화 수용으로 확대하지 않는다.
+
+**다음 구현·시험 순서:** 전환 시점 source/backup freshness·쓰기 영향/원복 접근·해당 승인 대조→같은 pilot062→064 DB-owner migrate/check·역할 보존→공식 API-only 접근 파일 공급/CAS→중앙 provider/epoch·같은 설치 공식 사용자 요청/승인/발급/조회/거절/철회·제품 재시작이다. 이번 백업 승인 자체는 운영 DDL·worker 정지·rollout 허가가 아니다. P1 실제 LWS root UID chain/사용자 실행·원래 source-S1/Raw/archive/headACK/현재성·독립 물리 증거/GPU/비영 중앙 정산·지원 다중노드, P3 고정 동시/in-flight 장애·외부 custody/실제 RPO-RTO·최종 안정 전체 회귀가 남는다. 선택 기능 추가·Unknown SQL/timeout/새 source-tenant 우회0·첫 배포판/RC 미완료다.
+
+## v0.829 후속 이력 — 동일 snapshot 수집 구현 완료·실제062 보호/적용은 잔여
 
 [계약·실행·실제 한계·다음 개발/시험](../../design/database-backup-capture.md) · [검증](../../evidence/database-backup-capture-2026-10-22.json).
 

@@ -1,6 +1,14 @@
 # 05 — 개발·시험·빌드·증거 기록 실행 안내
 
-## v0.829 후속 현재 — backup capture/실패·경쟁·재시작과 기존 복구 회귀
+## v0.829 후속 현재 — 실제062 최신 백업/격리 복원과 관련53 회귀
+
+[실제 실행·실패/복구·재현 경계·다음 시험](../../design/pilot-current062-backup-restore.md) · [검증](../../evidence/pilot-current062-backup-restore-2026-10-22.json).
+
+실제 pilot 공식 capture/verify exit0·dump1,389,834bytes·새 /tmp pg_restore exit0·149지문/원장/Credit/Unknown·계획 재시작 일치다. manifest SHA 변조/잘린 dump offline 거절2개·원본 dump 보존·fixture 정상 종료/pidfile0이다. 첫 실제 전달 실패 exit2는 부분2파일만 남겼고 별도 새 출력에 수집했다. 원래 DB/worker/Unknown/host/RBAC·DB35를 변경하지 않는다.
+
+기존 test_database_backup_capture.py/test_restore_database_upgrade_062.py 두 파일 **53수집/53 call/53통과**·159phase·JUnit135.781초·실패/오류/skip0·원래 pytest/driver exit0이다. 별도 새 /tmp fixture와 명시 LOCAL TLS 도구를 썼으며 실제 pilot 증거와 구분한다. 첫 TEST telemetry cache 환경 누락은 수집 전 exit1·수집/call0이고 합산하지 않는다. 전체 프로젝트 수집/실행0·고정 source3961 동일·최종 시험 fixture pidfile0·직전396/신규191 private 참조 보존이다. 다음 시험은 실제062→064 owner/check·역할 보존·API-only CAS/중앙 사용자 발급·조회/거절/철회/제품 재시작이며 P1/P3/최종 전체 회귀는 남는다.
+
+## v0.829 후속 이력 — backup capture/실패·경쟁·재시작과 기존 복구 회귀
 
 [계약·실행·실제 한계·다음 개발/시험](../../design/database-backup-capture.md) · [검증](../../evidence/database-backup-capture-2026-10-22.json).
 

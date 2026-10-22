@@ -1,6 +1,14 @@
 # GPT-5.6-Sol High 개발 인계서
 
-## v0.829 후속 현재 — 공식 백업 수집과 실제 로컬 recovery 검증
+## v0.829 후속 현재 — 최신 실제062 백업·새 /tmp 복원 일치
+
+[실제 범위·실패/복구·보존·다음 개발/시험](../../design/pilot-current062-backup-restore.md) · [검증](../../evidence/pilot-current062-backup-restore-2026-10-22.json).
+
+승인된 실제 pilot READ ONLY 동일 snapshot dump1,389,834bytes·공식 capture/verify exit0·새 /tmp 복원062/149지문(sequence6)·원장/Credit/Unknown/계획 재시작 일치다. 첫 전달 실패 부분2파일은 보존하고 같은 승인 목적지 내부의 새 출력·기존 SSH·verify-full TLS로 완료했다. 원본 DB/PVC/worker/Unknown·host/RBAC 변경0·DB35 접촉0·복구 activation/off-host custody/RPO-RTO 미수용이다. 관련 기존2파일53수집/call/통과·전체0·source3961 동일·직전396/신규191 private 참조 보존이다.
+
+다음은 전환 시점 보호/영향 대조→같은 pilot062→064 owner migrate/check·역할 보존→API-only 공급/CAS·중앙 provider/epoch·공식 사용자 요청/승인/발급/조회/거절/철회·제품 재시작이다. 이번 수집 승인을 운영 쓰기로 확대하지 않는다. 완료 data-only 백업/복원 반복·Unknown 우회0이며 P1 실제 S1/GPU/비영 정산·다중노드와 P3 최종 배포 수용은 남는다. 첫 배포판/RC 미완료다.
+
+## v0.829 후속 이력 — 공식 백업 수집과 실제 로컬 recovery 검증
 
 [계약·실행·실제 한계·다음 개발/시험](../../design/database-backup-capture.md) · [검증](../../evidence/database-backup-capture-2026-10-22.json).
 

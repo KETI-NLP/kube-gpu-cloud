@@ -2,6 +2,12 @@
 
 ## 현재 상태
 
+최신 [실제062 백업·격리 복원](docs/design/pilot-current062-backup-restore.md)은 승인된 pilot의 READ ONLY 동일 snapshot dump **1,389,834bytes**를 새 /tmp DB에 복원해149지문·원장/Credit/Unknown과 계획 재시작 일치를 확인했다. 최초 전달 실패의 부분 파일은 보존하고 같은 승인 목적지 내부 새 출력/기존 SSH·verify-full TLS로 완료했다. 관련 기존2파일 **53수집/call/통과**·전체0·원본 DB/worker/Unknown 변경0·보존35DB 접촉0이다. [검증](docs/evidence/pilot-current062-backup-restore-2026-10-22.json).
+
+다음은 전환 시점 보호/영향 대조→같은 pilot062→064 owner migrate/check→공식 API-only 공급/CAS·중앙 사용자 접근 여정이다. 실제 GPU/비영 정산·지원 다중노드·외부 custody/RPO-RTO·최종 전체 회귀와 첫 배포판은 미완료다.
+
+## 직전 동일 snapshot 수집 구현 이력
+
 최신 [동일 snapshot 공식 백업 수집](docs/design/database-backup-capture.md)은 기존 감사/원장/Credit과 pg_dump를 같은 exported snapshot에 연결한다. 최종 관련10파일 **176수집/176 call/176통과**(신규31·기존145)·528phase·JUnit377.582초·실패/오류/skip0·경고2·원래 pytest/driver exit0이다. source3959 전후 동일·새 `/tmp/g95t.IoiDcrub` fixture 종료 pidfile0을 확인했다. 전체 프로젝트 수집/실행0·후보/실패 합산0·정적8 exit0·875payload/서버wheel1+기존6·새 offline 제품7/의존31/CLI27/import40·SQL001..064/lock/원본11/동결45/도구161/직전72·감사396 보존이다. 별도 새 offline 설치의 공식 recovery verifier도 exit0·역할5/schema064/LOCAL TLS36·같은 수집→기존 custody/quarantine→실제 격리 restore/재시작 일치·복구 단계 회계 변경0이었다. 외부 anchor/journal/ENOSPC는 합성이다. Ubuntu client/libpq16.15 두 archive는 keyring→cached InRelease→Packages→deb→native 파일3개를 대조해 /tmp에만 사용·패키지 설치0이다. 번들 도구의 TLS 미지원 때문에 TLS를 끄지 않았다. 이번 actual cluster/API/live DB 재조회·새 민감 dump·실행 host/GPU/Unknown/rollout0이다. 개발 호스트의 공개 APT 자료/임시 도구 검증과 실제 pilot 수용을 구별한다. 기존 거절된 민감 목적지 export는 재시도/우회하지 않았다. 마지막 실제062/image5947e17/867과 개발064/875·LOCAL 테스트를 구별하며 actual custody/RPO-RTO/운영 복구 활성화는 미수용이다. [검증](docs/evidence/database-backup-capture-2026-10-22.json).
 
 **다음 개발·시험:** 승인된 민감 목적지의 최신 실제062 수집→별도 새 /tmp 실제 restore·같은 snapshot의 원장/Credit/Unknown 비교·복구 보호→같은 pilot 실제062→064 owner migrate/check·공식 API-only 공급/CAS·중앙 provider/epoch·같은 설치 공식 사용자 요청/승인/발급/조회·거절/철회·제품 재시작이다. source062 snapshot은 기존 명시 upgrade 검증으로 다루고 current064 custody/quarantine 입력으로 가장하지 않는다. 실제 LWS root UID chain/실행, P1 원래 source-S1/독립 물리 증거/GPU/LWS 비영 중앙 정산·다중노드와 P3 고정 동시/in-flight 장애/외부 custody/RPO-RTO·최종 안정 전체 회귀는 남는다. 완료 reader 공급/인증·OS/과거 archive 복원 반복·DB35/Unknown/새 source-tenant/timeout 우회0·**첫 배포판/RC 미완료**다.

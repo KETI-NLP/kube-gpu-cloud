@@ -1,6 +1,16 @@
 # 06 — 환경·보존·실제 시험·장애 복구 인계
 
-## v0.829 후속 현재 — 공식 capture/verify·부분 출력 보존과 도구/TLS 경계
+## v0.829 후속 현재 — 실제062 새 백업 보존·격리 복원 완료
+
+[실제 범위·실패/복구·보존·다음 작업](../../design/pilot-current062-backup-restore.md) · [검증](../../evidence/pilot-current062-backup-restore-2026-10-22.json).
+
+승인된 목적지 `/tmp/gp-pilot-backup.DvNr1xk7/current062-capture`에는 첫 port-forward 실패의 intent/빈 passfile을 그대로 보존했다. 완결 bundle5파일은 같은 목적지 내부의 새 `tls-ssh-attempt-2`다. 새 dump1,389,834bytes/SHA `00cfa5be2501ba4ecc4c9974a7eca5aa0b0001c3ce20494def37b5950fef81f2`·manifest SHA `5390968d26653b8f91810c2eb37804a3f6310c6f917b173f386c1978f059ee22`다. parent0700/민감 파일0600·원래 부분2파일 불변·기존 archive 불변이며 자격/원문 출력·커밋/외부 전송0이다.
+
+`/tmp/gp-current062.9DkNYj8y/restore-fixture`에만 data-only 복원062/149지문·원장/Credit/Unknown·계획 재시작 일치를 검증하고 정상 종료/pidfile0·private 데이터를 보존했다. 원래 LOGIN/owner/ACL·운영 서비스는 복원/활성화하지 않았다. 직접 소유한 임시 전달 process만 종료했고 원본 DB/PVC/worker·host/RBAC/Unknown·DB35는 변경하지 않았다. 실제 DB TLS1.3/verify-full·현재 신원은 전후 일치했다. private 감사191참조/SHA와 정확한 경로는 연결 설계/검증에 있다.
+
+이는 /tmp data-only 복원 수용이며 외부 custody/WAL/PITR/실제 RPO-RTO·운영 원복 전체 수용이 아니다. 다음은 전환 시점 backup freshness·쓰기 영향/원복 접근·해당 승인 대조 후 실제062→064 owner/check·API-only CAS/중앙 사용자 여정이다. 완료 수집/복원을 반복하거나 부분 bundle을 resume/덮어쓰지 않는다. P1/P3·최종 전체 회귀·첫 배포판/RC는 미완료다.
+
+## v0.829 후속 이력 — 공식 capture/verify·부분 출력 보존과 도구/TLS 경계
 
 [계약·실행·실제 한계·다음 개발/시험](../../design/database-backup-capture.md) · [검증](../../evidence/database-backup-capture-2026-10-22.json).
 

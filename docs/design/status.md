@@ -1,4 +1,16 @@
-# v0.829 후속 현재 — 동일 snapshot 공식 백업 수집·offline 복구 연결
+# v0.829 후속 현재 — 최신 실제062 백업·동일 snapshot 격리 복원 수용
+
+[실제 범위·전송 실패/복구·결과·다음 개발/시험](pilot-current062-backup-restore.md) · [검증](../evidence/pilot-current062-backup-restore-2026-10-22.json).
+
+명시 승인한 기존 pilot postgres-0의 최신 READ ONLY 백업을 공식 capture/verify exit0으로 수집했다. 원래 Pod/PVC·Secret·제품4 UID/spec/Ready를 전후 대조했고 source062·verify-full TLS1.3을 재확인했다. **1,389,834bytes의 실제 dump→새 /tmp 복원062/migration62→149지문(sequence6)·원장/Credit/Unknown 일치→계획 fixture 재시작 일치**다. 변조 manifest/잘린 dump 거절2개도 확인했다. 실제 GPU/제품 재시작·운영 DDL/새 RBAC·host 설정/원본 DB·worker·Unknown 변경·보존35DB 접촉은0이다.
+
+첫 Pod port-forward의 stream reset으로 공식 capture exit2·부분2파일만 남았으며 dump는 없었다. 부분 파일은 그대로 보존했다. 원인을 확인한 뒤 같은 승인 목적지 내부의 새 디렉터리에 기존 workstation1 unprivileged SSH/loopback·원래 DB DNS/CA TLS로 수집했다. host 변경/부분 resume·덮어쓰기는 없고 직접 소유한 전달 process와 새 fixture만 종료했다. capture manifest의 restore/activation 금지는 유지하며 실제 복원 일치는 별도 증거다. off-host custody·WAL/PITR·실제 RPO/RTO·owner/ACL 복구 수용은 아니다.
+
+관련 기존2파일 **53수집/53 call/53통과**,159phase·JUnit135.781초·실패/오류/skip0·경고2·원래 pytest/driver exit0·고정 source3961 전후 동일·정적3검사 exit0이다. 전체 프로젝트 수집/실행0이다. 초기 TEST telemetry 환경값 누락은 수집 전 exit1·시험0이며 합산하지 않는다. 제품 코드/SQL/lock·원본11·동결45·도구/wheel 변경0·직전396/신규191 private 참조를 보존했다. 실제 설치는062/기존 image ref, 개발은064/875payload이며 이번 이미지 content/payload 재검증·빌드/rollout0이다.
+
+**다음 개발·시험:** 전환 시점 backup freshness·쓰기 영향/원복 범위를 대조→같은 pilot 실제062→064 owner migrate/check·기존 역할 보존→공식 API-only 접근 파일 공급/CAS→중앙 provider/epoch·같은 설치 사용자 요청/승인/발급/조회/거절/철회·제품 재시작이다. 최신062 data-only 수집/복원은 이번 수용으로 갱신하며 이유 없이 반복하지 않는다. 이번 읽기 전용 승인을 운영 변경 승인으로 확대하지 않는다. P1 실제 LWS root UID chain/사용자 실행·원래 source-S1/독립 물리 증거/GPU/비영 중앙 정산·지원 다중노드, P3 고정 장애/외부 custody/RPO-RTO·최종 안정 전체 회귀는 남는다. DB35/Unknown 우회0·**첫 배포판/RC 미완료**다.
+
+# v0.829 후속 이력 — 동일 snapshot 공식 백업 수집·offline 복구 연결
 
 [계약·실행·실제 한계·다음 개발/시험](database-backup-capture.md) · [검증](../evidence/database-backup-capture-2026-10-22.json).
 

@@ -1,6 +1,14 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
-## v0.829 후속 현재 — 독립 snapshot/dump 경쟁을 기존 경로 재사용으로 제거
+## v0.829 후속 현재 — 최신 실제062 data-only 백업/복원 수용
+
+[실제 범위·전송 실패/복구·결과·다음 개발/시험](pilot-current062-backup-restore.md) · [검증](../evidence/pilot-current062-backup-restore-2026-10-22.json).
+
+최신 실제062의 동일 snapshot dump1,389,834bytes·새 /tmp149지문/원장/Credit/Unknown·계획 재시작 일치를 수용했다. 실패한 port-forward 부분2파일은 보존하고 동일 승인 목적지의 새 출력/기존 unprivileged SSH·원래 DNS/CA TLS로 완료했다. 관련53수집/call/통과·전체0·원본 DB/worker/Unknown/host/권한 변경0·DB35 접촉0이다. 새 기능 추가가 아니라 기존 공식 수집/복원 경로의 실제 검증이며 off-host custody/RPO-RTO/운영 활성화는 아니다.
+
+다음은 같은 pilot062→064 owner migrate/check·역할 보존→API-only 공급/CAS·중앙 사용자 여정이다. 적용 시점의 현재성·쓰기 영향/원복·승인 범위를 대조하고, 완료한 data-only 복원을 이유 없이 반복하지 않는다. P1 실제 source-S1/GPU/비영 정산·다중노드와 P3 장애/custody/최종 회귀는 남는다. 첫 배포판/RC 미완료다.
+
+## v0.829 후속 이력 — 독립 snapshot/dump 경쟁을 기존 경로 재사용으로 제거
 
 [계약·실행·실제 한계·다음 개발/시험](database-backup-capture.md) · [검증](../evidence/database-backup-capture-2026-10-22.json).
 
