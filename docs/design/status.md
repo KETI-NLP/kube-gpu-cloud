@@ -1,4 +1,14 @@
-# v0.829 후속 현재 — 복구 image 실제 반입·CPU 수용
+# v0.829 후속 현재 — API-only projection 업그레이드 준비 보정
+
+[실제 원인·보정/미실행 경계·다음 개발/시험](pilot-access-runtime-projection.md) · [검증](../evidence/pilot-access-runtime-projection-2026-10-23.json).
+
+현재 제품의 읽기 대조에서 worker3 준비는 성공하고 API만 기존 API-only materializer를 인식하지 못해 거절하는 결함을 확인했다. 초기 공급의 정확한 merge/copy helper를 재사용해 API-only Secret projection/mount를 보존하도록 보정했고, 같은 현재 입력의4개 메모리 준비 성공을 확인했다. 임의 구문·다른/중복 Secret·RW/노출 mount·worker/sidecar/init 직접 접근은 거절한다. 실제 서버 dry-run/CAS/Secret/제품·DB/GPU/Unknown·민감 원문 변경0이다.
+
+최종6파일 **413수집/413 call/413통과**(신규24/기존389)·1239phase·JUnit121.783초·실패/오류/skip0·경고2·원래 pytest/driver exit0·source4017 동일·전용 /tmp fixture pidfile0다. 보정 전108/시험 driver syntax exit1(수집0) 합산0·전체 수집/실행0·scripts3/TEST1 변경이다. suffix bytes/877 packaged payload가 같아 wheel/image 재빌드0·감사78 SHA `81ed2bd58b59616b7246093e53d09bf9a41a2e36424c877c8aa5f84ad1ab12de`·직전152/도구161 보존이다.
+
+다음은 완료 reader 공급의 원래 parent/head/Secret UID에 runtime release 전환을 결속하고, 정확한 CAS·유실 재조정/경쟁/재시작·후속 reader 세대/Ready를 검증하는 것이다. 기존 plan의 source/spec/image 결속을 완화하거나 과거 이력을 편집하지 않으며 이 연결 전 실제 제품 전환은 하지 않는다. 이후 같은 설치의 서버 dry-run/공식 rollout·역할/Unknown 보존을 수용한다. source365 명시 반출 승인/과거235 공동 복구·P1 실제 LWS/GPU 비영 중앙 정산·다중노드/P2 live 여정·P3 운영 공동 복구/custody/RPO-RTO·최종 전수/RC는 남는다. **첫 배포판 미완료**다.
+
+# v0.829 후속 이력 — 복구 image 실제 반입·CPU 수용
 
 [실제 수용·경계·다음 개발/시험](pilot-recovery-image.md) · [검증](../evidence/pilot-recovery-image-2026-10-23.json).
 

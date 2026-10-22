@@ -15,6 +15,7 @@ import copy
 import hashlib
 import json
 import os
+import re
 import stat
 import subprocess
 import sys
@@ -382,7 +383,10 @@ def _database_role_projection(spec: dict, name: str) -> dict:
         mounts = container.get("volumeMounts", [])
         check(
             isinstance(mounts, list)
-            and all(isinstance(m, dict) and m.get("name") != "private-inputs" for m in mounts),
+            and all(
+                isinstance(m, dict) and m.get("name") not in {"private-inputs", "api-access-inputs"}
+                for m in mounts
+            ),
             "PilotDeploymentProjectionDrift",
         )
     current = initializers[0]
@@ -402,6 +406,53 @@ def _database_role_projection(spec: dict, name: str) -> dict:
         if field in normalized:
             check(normalized[field] == value, "PilotDeploymentProjectionDrift")
             del normalized[field]
+    access = [v for v in volumes if isinstance(v, dict) and v.get("name") == "api-access-inputs"]
+    if access:
+        from scripts.pilot_api_access_inputs import access_materializer
+
+        check(
+            name == "gpu-platform-api"
+            and len(access) == 1
+            and set(access[0]) == {"name", "secret"}
+            and isinstance(access[0]["secret"], dict),
+            "PilotDeploymentProjectionDrift",
+        )
+        secret = access[0]["secret"]
+        check(
+            set(secret) == {"secretName", "defaultMode", "items"}
+            and isinstance(secret["secretName"], str)
+            and re.fullmatch(
+                r"gpu-platform-api-access-(?:inputs|[a-f0-9]{24})", secret["secretName"]
+            )
+            and type(secret["defaultMode"]) is int
+            and secret["defaultMode"] == 0o440
+            and secret["items"]
+            in (
+                [dict(key=k, path=k) for k in sorted(CLUSTER_FILES | {"adapter-config.json"})],
+                [
+                    dict(key=k, path=k)
+                    for k in sorted(CLUSTER_FILES | PROBE_FILES | {"adapter-config.json"})
+                ],
+            ),
+            "PilotDeploymentProjectionDrift",
+        )
+        desired["command"] = access_materializer(desired["command"])
+        desired["volumeMounts"].append(
+            dict(name="api-access-inputs", mountPath="/access", readOnly=True)
+        )
+        check(
+            _digest(normalized) == _digest(desired)
+            and all(
+                isinstance(c, dict)
+                and isinstance(c.get("volumeMounts", []), list)
+                and all(
+                    isinstance(m, dict) and m.get("name") != "api-access-inputs"
+                    for m in c.get("volumeMounts", [])
+                )
+                for c in initializers[1:]
+            ),
+            "PilotDeploymentProjectionDrift",
+        )
     check(normalized in (legacy, previous, desired), "PilotDeploymentProjectionDrift")
     return {"command": desired["command"], "already_isolated": normalized == desired}
 

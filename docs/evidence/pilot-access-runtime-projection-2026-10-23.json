@@ -1,0 +1,79 @@
+{
+  "date": "2026-10-23",
+  "base_commit": "679aea4ed1cc194b7ee79a1bc0f92ab461be52ee",
+  "schema": 64,
+  "scope": "현재 API-only materializer를 보존하는 업그레이드 준비 결함 보정; 실제 CAS 미실행",
+  "changes": {
+    "scripts": 3,
+    "tests": 1,
+    "new_cases": 24,
+    "shared_suffix_bytes_unchanged": true,
+    "source_or_authority_or_accounting_created": false,
+    "packaged_payload_unchanged": 877,
+    "new_wheel_image_build_or_import": false
+  },
+  "related": {
+    "files": 6,
+    "collected": 413,
+    "executed": 413,
+    "passed": 413,
+    "new_cases": 24,
+    "existing_cases": 389,
+    "phases": 1239,
+    "junit_seconds": 121.783,
+    "failed": 0,
+    "errors": 0,
+    "skipped": 0,
+    "warnings": 2,
+    "pytest_exit": 0,
+    "driver_exit": 0,
+    "source_files": 4017,
+    "source_unchanged": true
+  },
+  "whole_project": {
+    "collected": 0,
+    "executed": 0
+  },
+  "excluded": {
+    "candidate108_not_added": true,
+    "pretest_private_driver_syntax_exit": 1,
+    "pretest_pytest_collected": 0,
+    "pretest_failure_is_not_pytest_failure": true
+  },
+  "actual": {
+    "current_target_permissions_verified": true,
+    "read_only": true,
+    "before_worker_preparations": 3,
+    "before_API_projection_rejected": true,
+    "after_all_deployment_preparations": 4,
+    "after_API_projection_preserved": true,
+    "reader_plan_sha256": "20b36550b751d0d20c626406bf7bbcf468ef5bfcdf76e39638e458aee1728931",
+    "parent_current_spec_and_shared_data_preserved": true,
+    "private_input_or_Secret_bytes_exported": false,
+    "server_dryrun": false,
+    "CAS_or_rollout": false,
+    "DB_GPU_Unknown_changes": false,
+    "source365_export": false
+  },
+  "unfinished": {
+    "runtime_release_bound_to_completed_reader_parent_history": false,
+    "role_and_GPU_accounting_acceptance": false,
+    "first_release_complete": false
+  },
+  "audit": {
+    "path": "/tmp/gp-access-rollout.q1i9df26/audit-result.json",
+    "sha256": "81ed2bd58b59616b7246093e53d09bf9a41a2e36424c877c8aa5f84ad1ab12de",
+    "raw_references": 78,
+    "prior152_preserved": true,
+    "tools161_preserved": true,
+    "fixture_pidfiles": 0,
+    "preserved35DB_contact": false
+  },
+  "next": [
+    "완료 reader parent/head/Secret UID와 새 runtime release 전환 결속·CAS/유실/경쟁/재시작·후속 reader 세대 검증",
+    "연결 완료 뒤 동일 설치 서버 dry-run/공식 rollout·역할/Unknown 보존",
+    "명시 승인 후 source365 실제 custody/과거235 공동 복구",
+    "P1 실제 LWS/GPU 비영 중앙 정산·다중노드/P2 live 여정·P3 운영 복구/동시/in-flight/최종 전수/RC"
+  ],
+  "first_release_complete": false
+}

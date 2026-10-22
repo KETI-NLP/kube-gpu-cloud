@@ -1,6 +1,12 @@
 # GPT-5.6-Sol High 개발 인계서
 
-## v0.829 후속 현재 — 복구 image 실제 반입/CPU·관련275
+## v0.829 후속 현재 — API-only projection 업그레이드 준비·관련413
+
+[실제 원인·보정/미실행 경계·다음 개발/시험](../../design/pilot-access-runtime-projection.md) · [검증](../../evidence/pilot-access-runtime-projection-2026-10-23.json).
+
+현재 API-only 구문을 거절하던 준비 검사를 정확한 기존 helper/projection 보존으로 보정했다. 관련413(신규24)/전체0·실제 현재4개 메모리 준비 성공/실제 CAS0다. 다음은 완료 reader 공급의 원래 parent/head/Secret UID에 runtime release 전환을 결속하고, 정확한 CAS·유실 재조정/경쟁/재시작·후속 reader 세대/Ready를 검증하는 것이다. 기존 plan의 source/spec/image 결속을 완화하거나 과거 이력을 편집하지 않으며 이 연결 전 실제 제품 전환은 하지 않는다. 이후 같은 설치의 서버 dry-run/공식 rollout·역할/Unknown 보존을 수용한다. source365 명시 반출 승인/과거235 공동 복구·P1 실제 LWS/GPU 비영 중앙 정산·다중노드/P2 live 여정·P3 운영 공동 복구/custody/RPO-RTO·최종 전수/RC는 남는다. **첫 배포판 미완료**다.
+
+## v0.829 후속 이력 — 복구 image 실제 반입/CPU·관련275
 
 [실제 수용·경계·다음 개발/시험](../../design/pilot-recovery-image.md) · [검증](../../evidence/pilot-recovery-image-2026-10-23.json).
 

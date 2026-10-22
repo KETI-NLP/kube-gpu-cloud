@@ -26,6 +26,8 @@ from gpu_platform_evidence import canonical, digest  # noqa: E402
 from scripts import update_release_pilot_runtime as runtime  # noqa: E402
 from scripts.exact_artifact_files import read_private  # noqa: E402
 from scripts.install_release_pilot_bundle import Installer, accepted, object_key  # noqa: E402
+from scripts.pilot_api_access_inputs import MERGE as MERGE  # noqa: E402
+from scripts.pilot_api_access_inputs import access_materializer as access_materializer  # noqa: E402
 from scripts.pilot_api_access_inputs import prepare  # noqa: E402
 from scripts.release_pilot_kubernetes_bundle import (  # noqa: E402
     _private_output_directory,
@@ -61,27 +63,6 @@ TARGET_KEYS = {
     "runtime_image_id",
 }
 ACCESS_CONFIG = {"cluster_issuer", "reader_provider", "access_issuer", "gateway_tls"}
-MERGE = (
-    "import json,pathlib,sys; p=pathlib.Path('/runtime/config.json'); "
-    "c=json.loads(p.read_bytes()); a=json.loads(pathlib.Path('/access/adapter-config.json').read_bytes()); "
-    "(set(a) in ({'cluster_issuer','reader_provider','gateway_tls'}, "
-    "{'cluster_issuer','reader_provider','gateway_tls','access_issuer'}) and not set(a)&set(c)) "
-    "or sys.exit('AccessConfigInvalid'); "
-    "c.update(a); p.write_text(json.dumps(c,sort_keys=True))"
-)
-
-
-def access_materializer(command):
-    import shlex
-
-    result = command[:]
-    result[2] += (
-        "; /usr/local/bin/python3.12 -c "
-        + shlex.quote(MERGE)
-        + "; for access_input in /access/access-*; do "
-        'cp --no-preserve=mode "$access_input" /runtime/; done; chmod 0600 /runtime/access-*'
-    )
-    return result
 
 
 def validate_target(target):

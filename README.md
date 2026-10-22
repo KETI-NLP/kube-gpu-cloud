@@ -2,6 +2,12 @@
 
 ## 현재 상태
 
+최신 [API-only projection 업그레이드 준비 보정](docs/design/pilot-access-runtime-projection.md)은 이미 설치된 자격 구문·Secret projection/mount를 정확히 보존한다. 관련 **413수집/call/통과**(신규24)·전체0이며 현재 클러스터 입력의4개 메모리 준비만 확인했다. 실제 CAS/제품·DB/GPU/Unknown 변경0이다. [검증](docs/evidence/pilot-access-runtime-projection-2026-10-23.json).
+
+다음은 완료 reader 공급 parent/head/Secret UID와 runtime release 전환의 불변 이력 결속·실패/경쟁/재시작/후속 세대 검증이다. 연결 전 실제 rollout은 하지 않으며 P1/P2/P3와 **첫 배포판은 미완료**다.
+
+## 직전 복구 image 반입/CPU 이력
+
 최신 [복구 image 실제 반입·CPU 검증](docs/design/pilot-recovery-image.md)은 기존 wheel7/877 payload의 새 image를 workstation1 containerd에 실제 반입하고 동일 ID의 no-hostPath/no-GPU CPU 시험·임시5개 UID 정리/별도 부재를 수용했다. 관련 **275수집/call/통과**·전체0다. 제품4의 기존 image/UID/spec/Ready·DB/Unknown은 변경하지 않았고 민감 원문 반출0이다. [검증](docs/evidence/pilot-recovery-image-2026-10-23.json).
 
 다음은 명시 반출 승인 후 같은 source365 실제 custody/과거235 공동 복구와 P1/P2 실제 LWS/GPU 비영 정산·다중노드/사용자 여정, P3 장애/운영 공동 복구·최종 전수다. 후보 image는 제품 rollout/RC가 아니며 **첫 배포판 미완료**다.

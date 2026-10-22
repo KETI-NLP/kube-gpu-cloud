@@ -23,6 +23,29 @@ CLUSTER_FILES = frozenset(
 )
 PROBE_FILES = frozenset({"access-probe.json", "access-probe.key"})
 
+MERGE = (
+    "import json,pathlib,sys; p=pathlib.Path('/runtime/config.json'); "
+    "c=json.loads(p.read_bytes()); a=json.loads(pathlib.Path('/access/adapter-config.json').read_bytes()); "
+    "(set(a) in ({'cluster_issuer','reader_provider','gateway_tls'}, "
+    "{'cluster_issuer','reader_provider','gateway_tls','access_issuer'}) and not set(a)&set(c)) "
+    "or sys.exit('AccessConfigInvalid'); "
+    "c.update(a); p.write_text(json.dumps(c,sort_keys=True))"
+)
+
+
+def access_materializer(command):
+    """The same exact API-only suffix for initial supply and image upgrades."""
+    import shlex
+
+    result = command[:]
+    result[2] += (
+        "; /usr/local/bin/python3.12 -c "
+        + shlex.quote(MERGE)
+        + "; for access_input in /access/access-*; do "
+        'cp --no-preserve=mode "$access_input" /runtime/; done; chmod 0600 /runtime/access-*'
+    )
+    return result
+
 
 def _path(value):
     if (

@@ -1,6 +1,7 @@
 """Synthetic rollout/CAS coverage for the actual existing-install repair path."""
 
 import copy
+from concurrent.futures import ThreadPoolExecutor
 from uuid import uuid4
 
 import pytest
@@ -10,6 +11,7 @@ from test_release_pilot_kubernetes_bundle import manifest as source_manifest
 
 from scripts import release_pilot_kubernetes_bundle as bundle
 from scripts import update_release_pilot_runtime as runtime
+from scripts.pilot_api_access_inputs import CLUSTER_FILES, PROBE_FILES, access_materializer
 
 
 @pytest.fixture
@@ -199,4 +201,150 @@ def test_nondefault_or_unknown_materializer_fields_still_refused(prepared, key, 
     before = copy.deepcopy(current)
     with pytest.raises(ValueError, match="PilotDeploymentProjectionDrift"):
         runtime.prepare_deployment(current, **options(current))
+    assert current == before
+
+
+def installed_access(prepared, *, probe=True, generation=True):
+    current = original(prepared, "gpu-platform-api", "isolated")
+    pod = current["spec"]["template"]["spec"]
+    materializer = pod["initContainers"][0]
+    materializer["command"] = access_materializer(materializer["command"])
+    materializer["volumeMounts"].append(
+        dict(name="api-access-inputs", mountPath="/access", readOnly=True)
+    )
+    materializer.update(
+        resources={},
+        terminationMessagePath="/dev/termination-log",
+        terminationMessagePolicy="File",
+    )
+    files = CLUSTER_FILES | {"adapter-config.json"} | (PROBE_FILES if probe else set())
+    pod["volumes"].append(
+        dict(
+            name="api-access-inputs",
+            secret=dict(
+                secretName="gpu-platform-api-access-" + "a" * 24
+                if generation
+                else "gpu-platform-api-access-inputs",
+                defaultMode=0o440,
+                items=[dict(key=k, path=k) for k in sorted(files)],
+            ),
+        )
+    )
+    return current
+
+
+@pytest.mark.parametrize("probe", [False, True])
+@pytest.mark.parametrize("generation", [False, True])
+def test_exact_API_access_projection_preserved_in_upgrade_and_lost_response_replay(
+    prepared, probe, generation
+):
+    current = installed_access(prepared, probe=probe, generation=generation)
+    before = copy.deepcopy(current)
+    kwargs = options(current)
+    request, summary = runtime.prepare_deployment(current, **kwargs)
+    expected, _ = runtime.prepare_deployment(
+        current, **(kwargs | {"isolate_runtime_database_role": False})
+    )
+    assert current == before and request == expected
+    assert summary["runtime_database_role_isolated"] is True
+    assert (
+        request["spec"]["template"]["spec"]["volumes"]
+        == before["spec"]["template"]["spec"]["volumes"]
+    )
+    applied = copy.deepcopy(request)
+    applied["metadata"]["resourceVersion"] = "43"
+    replay, state = runtime.prepare_deployment(applied, **kwargs)
+    assert replay == applied and state["state"] == "desired"
+    assert state["desired_spec_sha256"] == summary["desired_spec_sha256"]
+    # Credential merge/copy is preserved once, never appended a second time.
+    command = replay["spec"]["template"]["spec"]["initContainers"][0]["command"][2]
+    assert command.count("AccessConfigInvalid") == 1
+
+
+@pytest.mark.parametrize(
+    "fault",
+    [
+        "suffix",
+        "missing-mount",
+        "rw-mount",
+        "numeric-bool",
+        "extra-mount",
+        "worker",
+        "secret-name",
+        "duplicate",
+        "missing-item",
+        "item-path",
+        "extra-item",
+        "world-readable",
+        "numeric-mode",
+        "optional",
+        "product-mount",
+        "sidecar-mount",
+        "initializer-mount",
+        "missing-wrapper",
+        "wrong-role",
+    ],
+)
+def test_API_access_upgrade_refuses_unreviewed_or_leaking_shape(prepared, fault):
+    current = installed_access(prepared)
+    pod = current["spec"]["template"]["spec"]
+    init = pod["initContainers"][0]
+    secret = pod["volumes"][-1]["secret"]
+    if fault == "suffix":
+        init["command"][2] += "; echo TEST_unreviewed"
+    elif fault == "missing-mount":
+        init["volumeMounts"].pop()
+    elif fault in {"rw-mount", "numeric-bool"}:
+        init["volumeMounts"][-1]["readOnly"] = False if fault == "rw-mount" else 1
+    elif fault == "extra-mount":
+        init["volumeMounts"].append(dict(name="api-access-inputs", mountPath="/extra"))
+    elif fault == "worker":
+        current["metadata"]["name"] = "gpu-platform-worker"
+        pod["containers"][0]["command"][1] = "worker"
+        init["command"] = access_materializer(
+            bundle._volume_materializer("runtime:old", runtime.SECRET, database_role="worker")[
+                "command"
+            ]
+        )
+    elif fault == "secret-name":
+        secret["secretName"] = "foreign-secret"
+    elif fault == "duplicate":
+        pod["volumes"].append(copy.deepcopy(pod["volumes"][-1]))
+    elif fault == "missing-item":
+        secret["items"].pop()
+    elif fault == "item-path":
+        secret["items"][0]["path"] = "../foreign"
+    elif fault == "extra-item":
+        secret["items"].append(dict(key="owner.dsn", path="owner.dsn"))
+    elif fault in {"world-readable", "numeric-mode"}:
+        secret["defaultMode"] = 0o444 if fault == "world-readable" else float(0o440)
+    elif fault == "optional":
+        secret["optional"] = True
+    elif fault in {"product-mount", "sidecar-mount", "initializer-mount"}:
+        container = (
+            pod["initContainers"][-1]
+            if fault == "initializer-mount"
+            else pod["containers"][0 if fault == "product-mount" else -1]
+        )
+        container["volumeMounts"].append(dict(name="api-access-inputs", mountPath="/access"))
+    elif fault == "missing-wrapper":
+        init["command"] = bundle._volume_materializer(
+            "runtime:old", runtime.SECRET, database_role="api"
+        )["command"]
+    else:
+        pod["containers"][0]["command"][1] = "worker"
+    before = copy.deepcopy(current)
+    with pytest.raises(ValueError, match="PilotDeploymentProjectionDrift"):
+        runtime.prepare_deployment(current, **options(current))
+    assert current == before
+
+
+def test_API_access_projection_preparation_is_read_only_under_concurrent_callers(prepared):
+    current = installed_access(prepared)
+    before = copy.deepcopy(current)
+    with ThreadPoolExecutor(max_workers=8) as workers:
+        results = list(
+            workers.map(lambda _: runtime.prepare_deployment(current, **options(current)), range(8))
+        )
+    assert all(result == results[0] for result in results)
     assert current == before
