@@ -1,6 +1,14 @@
 # 05 — 개발·시험·빌드·증거 기록 실행 안내
 
-## v0.829 후속 현재 — 실제 client-go/경계·최신 관련196
+## v0.829 후속 현재 — idle worker 복구·최신 관련322
+
+[계약·실패/경쟁/재시작·실제 수용·다음 시험](../../design/pilot-worker-recovery.md) · [검증](../../evidence/pilot-worker-recovery-2026-10-22.json).
+
+최신6파일322수집/322 call/322통과(신규23/기존299)·966phase·JUnit78.665초·실패/오류/skip0·경고2·원래 pytest/driver exit0다. `/tmp/gp-worker-recovery.pCdQCleI/final-recovery/command.json`·collection/phases/JUnit/source3995 전후 동일·새 `/tmp/g111t.vrXd49au` fixture pidfile0을 보존한다. 후보20/이전321·수집 전 파일명 오류 exit4·효과 전 실제 readonly worker 이름 오류는 합산/최신으로 재사용하지 않는다. 전체 수집/실행0이다.
+
+신규23은 기존 runtime target3·UID/RV/guard/권한·유실/timeout/변조/경쟁·내구 실패·원래 intent 읽기 전용 재개와 실제 child exit73 두 사례다. 새 DB의 명시 fake 효과 commit→새 process claim/effect1은 LOCAL이며 실제 Unknown/회계 반환이 아니다. 별도 actual은 idle 명령 확인→worker3 순차 교체/읽기 조정→old UID3 부재/Ready4·금융18테이블/명령 상태 수 보존이다. 다음은 P1 실제 실행/독립 증거/비영 정산·P2 전체 여정·P3 지원 범위/동시·in-flight/DB·worker 장애/복구/최종 전체 회귀다. DB35는 쓰지 않는다.
+
+## v0.829 후속 이력 — 실제 client-go/경계·최신 관련196
 
 [계약·실패/같은 대상 복구·실제 수용·다음 시험](../../design/pilot-client-go.md) · [검증](../../evidence/pilot-client-go-2026-10-22.json).
 

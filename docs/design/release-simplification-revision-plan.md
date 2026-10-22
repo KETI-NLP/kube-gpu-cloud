@@ -1,6 +1,14 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
-## v0.829 후속 현재 — 우회 없는 client-go·실제 초기화 결함의 같은 대상 복구
+## v0.829 후속 현재 — 원래 intent 재사용 worker 복구·P1 차단 우회 없음
+
+[구현·실제 결과·다음 개발/시험](pilot-worker-recovery.md) · [검증](../evidence/pilot-worker-recovery-2026-10-22.json).
+
+P1의 원래 signed Close/FD 부재를 새 source/tenant로 우회하지 않고 독립 P3 idle worker3 복구를 수용했다. 기존 공급 guard/lock/journal·정확 UID/RV DELETE1회·같은 intent 읽기 전용 재개를 재사용한다. 새 Ready는 기존 조건을 만족해 restart 정책을 완화하지 않았다. 제품 API/Secret/DB/PVC·금융18테이블 보존·최신322통과/전체0다. LOCAL child crash/replay와 actual idle 교체를 실제 in-flight·GPU 정산·DB 장애 수용으로 확대하지 않는다.
+
+완료 접근/세대/API·idle worker 교체를 반복하지 않는다. P1 적격 복구/구체 공유 위험 분리·실제 LWS/GPU 비영 정산·다중노드/P2 전체 사용자 여정, P3 지원 범위/동시·in-flight·DB/worker 장애·민감 복구/custody/RPO-RTO·최종 전체 회귀/RC는 남는다. 첫 배포판 미완료다.
+
+## v0.829 후속 이력 — 우회 없는 client-go·실제 초기화 결함의 같은 대상 복구
 
 [구현·실제 결과·다음 개발/시험](pilot-client-go.md) · [검증](../evidence/pilot-client-go-2026-10-22.json).
 

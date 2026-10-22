@@ -3,6 +3,8 @@
 2026-10-22 / 기준 `b271b40` / v0.829 후속 / 같은 schema064·image85c34049.
 [현재 상태](status.md) · [검증](../evidence/pilot-client-go-2026-10-22.json) · [직전 동일 MAC/API 재시작](pilot-same-mac-restart.md).
 
+후속 [worker 복구](pilot-worker-recovery.md)·[검증](../evidence/pilot-worker-recovery-2026-10-22.json)에서 idle worker3 Pod를 교체했다. 아래 worker3 UID 보존은 당시 client-go 수용 범위이며, 현재 worker UID는 후속 기록을 따른다. API/Secret·Deployment spec·DB/PVC는 보존됐고 live LWS/GPU·in-flight 장애 수용은 남는다.
+
 ## 수용한 범위와 남은 범위
 
 비특권 CPU probe에서 **같은 설치의 정상 Service DNS/8443 TLS → 설치된 공식 CLI kubeconfig/exec → 실제 kubectl v1.35.3 → 제한 discovery3종**을 수용했다. loopback 전달·임시 DNS/hosts·SNI/proxy/인증서 우회로 client-go를 통과시킨 결과가 아니다. server·CA 바이트·attempt UID를 바꾼 kubeconfig는 실제 client-go exec가 발급 전에 거절했다. 별도로 현재 native API에서 UID3종 불일치와 다른 CA의 실제 TLS 인증서 거절을 확인했다.

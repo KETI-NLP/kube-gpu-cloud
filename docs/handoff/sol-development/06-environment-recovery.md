@@ -1,6 +1,16 @@
 # 06 — 환경·보존·실제 시험·장애 복구 인계
 
-## v0.829 후속 현재 — client-go probe 정리·같은 Pod/lease 복구·bounded token 만료
+## v0.829 후속 현재 — worker3 새 Pod·동일 intent 읽기 재개
+
+[실제 범위·원래 intent 복구·다음 개발/시험](../../design/pilot-worker-recovery.md) · [검증](../../evidence/pilot-worker-recovery-2026-10-22.json).
+
+같은064/image85c34049·원래 API Pod b6a74479/공급 plan20b36550/head2c701b90·Secret/reader5/Service/정책6/DB/PVC는 같다. worker Pod만 일반3bf95ca1→1275e504·사용자4838cb3c→f81fc94f·scope6ae3e099→7a2c8d16으로 바뀌었고 같은 Deployment/ReplicaSet/spec/image·Ready4/old UID3 부재다. 새 Pod는 현재 제품이며 삭제/원복 대상이 아니다. 금융18테이블/원장/Credit/Unknown·명령3종 상태 수는 보존했다.
+
+각 원래 `intent-worker-pod-restart.json`은 `/tmp/gp-worker-recovery.pCdQCleI/actual/{worker,user-serving-worker,serving-scope-worker}`에 있다. 응답 유실·관찰 기한/프로세스 종료는 새 DELETE를 허용하지 않는다. 기존 공급 plan/UID/current 권한을 다시 확인해 같은 intent의 observe 모드로 읽기만 한다. 효과 미발행/원래 Pod 잔존도 재DELETE 근거가 아니다. source 검증 어댑터는 종료 당시 HEAD/소스를 pin하므로 완료 attempt를 다시 실행하지 않는다. API404/Pod 부재를 GPU 반환·Unknown 해제 증거로 쓰지 않는다.
+
+감사 `/tmp/gp-worker-recovery.pCdQCleI/audit-result.json` SHA `6fba7b0b816c84c042b25e1c36d3a7afb0311ef341d816f4d2b5c6f2706e3e8b`/165참조·직전646/도구161·최신322/source3995/새 fixture 종료다. 소유 READ ONLY transport2개 종료·새 dump/자격/키·RBAC/host/GPU/DB 재시작/SQL 쓰기/DB35 접촉0이다. native reader token은 만료 상태/이번 재공급0이며 다음 reader 작업 전에 기존 공식 세대 절차가 필요하다. 다음 P1 적격 복구/구체 위험 분리·실제 실행/정산·P2 전체 여정·P3 in-flight/DB·worker 장애·custody/RPO-RTO/전체 회귀는 남는다.
+
+## v0.829 후속 이력 — client-go probe 정리·같은 Pod/lease 복구·bounded token 만료
 
 [실제 범위·복구/만료·다음 개발/시험](../../design/pilot-client-go.md) · [검증](../../evidence/pilot-client-go-2026-10-22.json).
 

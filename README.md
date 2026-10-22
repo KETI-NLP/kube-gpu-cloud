@@ -2,9 +2,9 @@
 
 ## 현재 상태
 
-최신 [실제 Service DNS/TLS/client-go·경계 검증](docs/design/pilot-client-go.md)은 비특권 CPU probe의 정상8443/exec discovery3종과 server/CA 바이트/attempt UID 변조 거절, 별도 native UID3종/다른 CA TLS 거절을 수용했다. 같은 Pod/lease로 복구·명시 철회했고 임시2개 UID 정리·제품/금융18테이블을 보존했다. 관련 **196수집/call/통과**(신규19)·전체0이다. [검증](docs/evidence/pilot-client-go-2026-10-22.json).
+최신 [worker 복구 검증](docs/design/pilot-worker-recovery.md)은 같은 pilot의 실제 idle worker3을 UID/RV 조건으로 순차 교체하고 같은 intent의 읽기 전용 재개·Ready4·old UID3 부재를 수용했다. API/Secret/DB/PVC·금융18테이블·명령 상태 수는 보존했다. 관련 **322수집/call/통과**(신규23)·전체0이다. [검증](docs/evidence/pilot-worker-recovery-2026-10-22.json).
 
-**Discovery는 실제 LWS/GPU 수용이 아니며** 원래 LWS 부재/ApiAbsent는 GPU 반환/Unknown 해제가 아니다. 다음은 원래 적격 물리 복구/구체 위험 분리·LWS/GPU/정산·실제 native 요약과 P3 DB/worker 장애·복구 수용이다. native token14:14:59Z는 현재 만료돼 다음 조회에는 기존 공식 재공급이 필요하다. P1/P2/P3·최종 전체 회귀·첫 배포판은 미완료다.
+**Idle worker 복구·직전 discovery는 실제 LWS/GPU·in-flight 장애 수용이 아니다.** 다음은 원래 적격 물리 복구/구체 위험 분리·LWS/GPU/정산·실제 native 요약과 P3 지원 범위/동시·DB/worker 장애·복구 수용이다. native token은 현재 만료돼 다음 조회에는 기존 공식 재공급이 필요하다. P1/P2/P3·최종 전체 회귀·첫 배포판은 미완료다.
 
 ## 직전 같은 pilot 실제064 전환 이력
 

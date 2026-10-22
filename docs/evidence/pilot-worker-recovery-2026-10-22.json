@@ -1,0 +1,51 @@
+{
+  "contract": "gpu-platform-pilot-worker-recovery-evidence/v1",
+  "date": "2026-10-22",
+  "base_commit": "722460762248d458b2e749f20b33978b73096c42",
+  "schema": 64,
+  "source_files": 3995,
+  "new_source_operator_files": 1,
+  "new_TEST_files": 1,
+  "product_package_SQL_lock_image_wheel_changes": 0,
+  "related": {"files": 6, "collected": 322, "executed": 322, "passed": 322, "new_cases": 23, "existing_cases": 299, "phases": 966, "seconds": 78.665, "failures": 0, "errors": 0, "skipped": 0, "warnings": 2, "pytest_exit": 0, "driver_exit": 0},
+  "whole_project": {"collected": 0, "executed": 0},
+  "review_checks_exit": {"ruff": 0, "format": 0, "mypy": 0, "design": 0, "OpenAPI": 0, "diff": 0},
+  "actual": {
+    "namespace": "gpu-platform-pilot-release-v0580",
+    "node": "workstation1",
+    "single_replica_worker_roles": 3,
+    "idle_before_effect": true,
+    "UID_RV_DELETEs": 3,
+    "same_intent_read_only_reconciliations": 3,
+    "old_Pod_UIDs_absent": 3,
+    "same_Deployment_ReplicaSet_image_spec": true,
+    "Ready": 4,
+    "API_Pod_Secret_supply_head_reader5_Service_policies6_DB_PVC_preserved": true,
+    "financial_reservation_quota_tables_preserved": 18,
+    "ledger_Credit_balance_equal_original062_backup": true,
+    "command_state_counts_before_equal_after": true,
+    "command_row_hash_preservation_claimed": false,
+    "in_flight_acceptance": false,
+    "DB_restart_or_GPU_or_physical_return_acceptance": false,
+    "explicit_resource_CREATEs_or_TokenRequest_or_key_epoch_rotation": 0,
+    "new_worker_Pods_retained_as_current_product": true,
+    "owned_READ_ONLY_transports_terminal": true
+  },
+  "local": {
+    "native_DELETE_child_exit73_then_new_process_read_only_reconcile": true,
+    "worker_child_exit73_after_fake_effect_commit_then_new_process_reclaim": true,
+    "command_lease_expiry_is_not_Unknown_release": true,
+    "fake_effect_count": 1,
+    "reclaimed_command_lease_epoch": 2
+  },
+  "preliminary": {
+    "candidate20_and_earlier321_not_summed_or_reused_for_latest": true,
+    "missing_TEST_filename_exit4_before_collection": true,
+    "actual_read_only_preflight_wrong_worker_name_rejected_before_effect": true,
+    "existing_runtime_names_reused_after_fix": true
+  },
+  "private_audit": {"path": "/tmp/gp-worker-recovery.pCdQCleI/audit-result.json", "sha256": "6fba7b0b816c84c042b25e1c36d3a7afb0311ef341d816f4d2b5c6f2706e3e8b", "raw_references": 165},
+  "previous_audit646_and_tools161_preserved": true,
+  "preserved35DB_contact": false,
+  "first_release_complete": false
+}

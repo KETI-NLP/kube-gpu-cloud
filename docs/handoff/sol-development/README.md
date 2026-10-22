@@ -1,6 +1,14 @@
 # GPT-5.6-Sol High 개발 인계서
 
-## v0.829 후속 현재 — 정상 Service DNS/TLS/client-go와 native 경계 실제 수용
+## v0.829 후속 현재 — 실제 idle worker3 복구·관련322
+
+[구현·실제 결과·원래 intent 재개·다음 개발/시험](../../design/pilot-worker-recovery.md) · [검증](../../evidence/pilot-worker-recovery-2026-10-22.json).
+
+같은064/image85c34049의 worker3을 정확 UID/RV DELETE로 순차 교체하고 같은 intent의 읽기 전용 조정·Ready4·old UID3 부재를 수용했다. API b6a74479/공급 head·Secret·reader5/Service/정책6/DB/PVC·금융18테이블·명령 상태 수 보존이다. 새 worker UID는 일반1275e504·사용자f81fc94f·scope7a2c8d16으로 현재 제품이다. 최신322수집/call/통과(신규23/기존299)·전체0·source3995/새 fixture 종료·직전646/신규165/도구161 보존이다.
+
+LOCAL child exit73/replay와 actual idle 교체는 실제 in-flight·GPU/정산·DB 장애/RPO-RTO 수용이 아니다. P1 signed Close/FD 부재·tenant 차단을 우회하지 않았고 적격 복구/구체 위험 분리→실제 LWS/GPU/비영 정산·다중노드/P2 live 여정이 남는다. P3 지원 범위/동시·in-flight·DB/worker 장애·민감 복구/custody/최종 전체 회귀/RC도 남는다. 완료 접근/API/idle worker 교체를 반복하지 않으며 첫 배포판 미완료다.
+
+## v0.829 후속 이력 — 정상 Service DNS/TLS/client-go와 native 경계 실제 수용
 
 [구현·실제 결과·같은 대상 복구·다음 개발/시험](../../design/pilot-client-go.md) · [검증](../../evidence/pilot-client-go-2026-10-22.json).
 

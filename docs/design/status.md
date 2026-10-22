@@ -1,4 +1,14 @@
-# v0.829 후속 현재 — 정상 Service DNS/TLS/client-go·CA/주소/UID 경계 실제 수용
+# v0.829 후속 현재 — 실제 idle worker3 복구·원래 intent 읽기 전용 재개
+
+[계약·실제 범위·실패/재시작·다음 개발/시험](pilot-worker-recovery.md) · [검증](../evidence/pilot-worker-recovery-2026-10-22.json).
+
+기존 supply guard/lock/내구 intent/UID-RV DELETE·Ready를 재사용한 source 검증 함수를 구현했다. 같은064/image85c34049 pilot의 실제 idle worker3을 순차 교체해 같은 Deployment/ReplicaSet/image/spec·새 Ready와 원래 intent의 읽기 전용 재조정을 수용했다. 새 제품 Pod UID는 일반1275e504·사용자f81fc94f·scope7a2c8d16이며 old UID3 부재를 별도 확인했다. API Pod b6a74479·공급 head/Secret·reader5/Service/정책6·원래 DB/container/restart/PVC·금융18테이블/원장/Credit·명령3종 상태 수를 보존했다. 새 worker는 현재 제품으로 보존했고 소유 RO transport는 종료했다.
+
+최신6파일 **322수집/322 call/322통과**(신규23/기존299)·966phase·JUnit78.665초·실패/오류/skip0·경고2·원래 exit0·source3995 동일/새 fixture 종료다. LOCAL 실제 child exit73→새 process·명령 lease 회수/effect1과 actual idle 교체를 구별한다. 후보20/이전321·수집 전 파일명 오타 exit4·효과 전 readonly 이름 오류는 합산하지 않는다. 전체 수집/실행0·package/SQL/lock/image/wheel 변경0·직전646/신규165/도구161 보존·DB35/Unknown 강제 해제0이다.
+
+P1은 원래 signed Close/보유 FD 부재·tenant 차단으로 적격 복구/구체 공유 위험 분리가 여전히 필요하다. 새 source/tenant/SQL로 우회하지 않는다. **이번 idle worker 교체는 실제 in-flight 장애·GPU 반환/정산·DB 장애·운영 RPO/RTO 수용이 아니다.** native reader token도 이번 재공급0/현재 만료다. 다음은 P1 실제 source-S1/독립 권위/LWS/GPU 비영 정산·다중노드와 P2 live 요약/전체 사용자 여정, P3 지원 범위 고정·동시/in-flight·DB/worker 장애·민감 복구/custody/RPO-RTO·최종 안정 전체 회귀/runbook/RC다. 완료 client-go/경계·동일 MAC/API 재시작·idle 교체를 반복하지 않으며 **첫 배포판 미완료**다.
+
+# v0.829 후속 이력 — 정상 Service DNS/TLS/client-go·CA/주소/UID 경계 실제 수용
 
 [구현·실제 범위·실패/같은 대상 복구·다음 개발/시험](pilot-client-go.md) · [검증](../evidence/pilot-client-go-2026-10-22.json).
 

@@ -1,6 +1,14 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
-## v0.829 후속 현재 — 실제 client-go/경계 수용·LWS/GPU 요약·정산 잔여
+## v0.829 후속 현재 — idle worker 복구 수용·실제 실행/장애 잔여
+
+[구현·실제 수용·한계·다음 개발/시험](../../design/pilot-worker-recovery.md) · [검증](../../evidence/pilot-worker-recovery-2026-10-22.json).
+
+P3의 독립 idle worker3 교체/원래 intent 읽기 전용 조정·old UID3 부재·Ready4를 수용했다. API/Secret/DB/PVC·금융18테이블·명령 상태 수 보존·관련322통과/전체0다. 실제 in-flight 또는 GPU/DB 장애 수용이 아니다. 완료 client-go/경계·동일 MAC/API 재시작·idle worker 교체는 반복하지 않는다.
+
+다음 필수는 P1 원래 적격 물리 복구 또는 구체 공유 위험 분리→실제 source-S1/원문/headACK/current·독립 allocation/end/fence/FD-VMA·같은 LWS/GPU 비영 정산·지원 다중노드, P2 live 요약/전체 사용자 여정이다. signed Close/FD 부재·tenant 차단을 새 tenant/source/SQL로 우회하지 않는다. P3 지원 범위 고정·동시/in-flight·DB/worker 장애·민감 backup/restore·외부 source/key/epoch 회수/custody/RPO-RTO·최종 안정 전체 회귀/runbook/RC가 남는다. 첫 배포판 미완료다.
+
+## v0.829 후속 이력 — 실제 client-go/경계 수용·LWS/GPU 요약·정산 잔여
 
 [실제 수용·실패/복구·다음 개발/시험](../../design/pilot-client-go.md) · [검증](../../evidence/pilot-client-go-2026-10-22.json).
 
