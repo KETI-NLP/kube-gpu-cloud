@@ -1,6 +1,14 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
-## v0.829 후속 현재 — 복구 offline 설치 수용·실제 custody 잔여
+## v0.829 후속 현재 — 복구 image 반입/CPU 완료·실제 custody 잔여
+
+[실제 수용·경계·다음 개발/시험](../../design/pilot-recovery-image.md) · [검증](../../evidence/pilot-recovery-image-2026-10-23.json).
+
+직전 wheel7을 재빌드하지 않고 새877 image f542c21e를 offline으로 검증·TLS 전송한 뒤 workstation1 실제 containerd ref/content와 동일 image의 no-hostPath/no-GPU CPU smoke를 수용했다. 개발 호스트 image에서는 제품7/의존31/import42/console27/복구 help3을 검사했고, cluster CPU는 기존 canary import/동일 ID marker다. 제품4의 옛 image85c34049·UID/spec/Ready는 보존했다. 임시 전송 Secret1 CREATE/정리와 별개로 제품 rollout·제품 DB/Secret·GPU/Unknown 변경 및 민감 source365 반출은0이다.
+
+관련275/전체0·원래 UID5 정리/별도 부재·감사152다. 다음은 정확 두 파일/지정 목적지의 명시 반출 승인→source365 실제 custody·같은 과거235 DB/archive/key reference·epoch/철회 계보 공동 복구다. 자동 목표 계속을 반출 승인으로 취급하지 않는다. 필요한 제품 전환은 현재 공급 head/역할/schema064/Unknown과 후보 image를 대조한 기존 공식 CAS 경로다. 완료 image 반입/CPU를 반복하지 않는다. P1 적격 원래 복구/구체 위험 분리→실제 LWS/GPU 비영 중앙 정산·다중노드/P2 live 여정과 P3 동시/in-flight·운영 공동 복구/custody/RPO-RTO·최종 전수/runbook/RC는 남으며 **첫 배포판 미완료**다.
+
+## v0.829 후속 이력 — 복구 offline 설치 수용·실제 custody 잔여
 
 [구현·증거 구분·다음 개발/시험](../../design/recovery-offline-install.md) · [검증](../../evidence/recovery-offline-install-2026-10-23.json).
 

@@ -2,6 +2,12 @@
 
 ## 현재 상태
 
+최신 [복구 image 실제 반입·CPU 검증](docs/design/pilot-recovery-image.md)은 기존 wheel7/877 payload의 새 image를 workstation1 containerd에 실제 반입하고 동일 ID의 no-hostPath/no-GPU CPU 시험·임시5개 UID 정리/별도 부재를 수용했다. 관련 **275수집/call/통과**·전체0다. 제품4의 기존 image/UID/spec/Ready·DB/Unknown은 변경하지 않았고 민감 원문 반출0이다. [검증](docs/evidence/pilot-recovery-image-2026-10-23.json).
+
+다음은 명시 반출 승인 후 같은 source365 실제 custody/과거235 공동 복구와 P1/P2 실제 LWS/GPU 비영 정산·다중노드/사용자 여정, P3 장애/운영 공동 복구·최종 전수다. 후보 image는 제품 rollout/RC가 아니며 **첫 배포판 미완료**다.
+
+## 직전 복구 offline 설치 이력
+
 최신 [복구 CLI offline 설치 검증](docs/design/recovery-offline-install.md)은 정확한 deploy dispatcher·현재42import/하위3help를 기존 설치 검사에 연결했다. 실제 새 venv에 제품7/의존31을 offline 설치해27console/3help·877 payload를 대조했다. 관련 **195수집/call/통과**(신규12)·전체0다. 새 image/실제 배포0·실제 source 반출은 자동 검토 거절로 미실행이다. [검증](docs/evidence/recovery-offline-install-2026-10-23.json).
 
 다음은 정확한 두 파일/목적지 반출 승인→같은 source 실제 custody/과거235 공동 복구, 검토 image/CPU·P1/P2 live·P3 장애/최종 전수다. **첫 배포판 미완료**다.

@@ -1,0 +1,97 @@
+{
+  "date": "2026-10-23",
+  "product_source": "c34b29e212055272927e6041798e06a44aa32dc5",
+  "development_schema": 64,
+  "last_confirmed_product_schema": 64,
+  "product_schema_requeried": false,
+  "scope": "복구 CLI 포함 후보 image의 실제 containerd 반입·CPU 검증; 제품 rollout 아님",
+  "image": {
+    "reference": "gpu-platform-pilot-runtime:local-v0829-recovery-c34b29e",
+    "config_id": "sha256:f542c21eda0bc6076c6260ce0a42ac3db3491f36cba4779a2ef7f756f1e5865e",
+    "imported_OCI_index_manifest": "sha256:322723a5c6d3795000ea06a581c7099729f3391116179f152b59a91d049f3ab8",
+    "python": "3.12.14",
+    "architecture": "amd64",
+    "payload": 877,
+    "product_wheels": 7,
+    "dependencies": 31,
+    "imports": 42,
+    "console_help": 27,
+    "recovery_help": 3,
+    "old_local_refs_preserved": 37,
+    "network": "none",
+    "host_mounts": 0,
+    "nonroot": true,
+    "read_only": true
+  },
+  "archive": {
+    "tar_bytes": 314611712,
+    "tar_sha256": "24d680f613dba36fa8e8c1972b068b81d794faa7b71010c8c0ea29c21ca55435",
+    "gzip_bytes": 132051500,
+    "gzip_sha256": "b04fdcdca414babd8bcb789128daf72677ee1c7df32e948792db87d0aedba563"
+  },
+  "related": {
+    "files": 11,
+    "collected": 275,
+    "executed": 275,
+    "passed": 275,
+    "phases": 825,
+    "junit_seconds": 37.86,
+    "failed": 0,
+    "errors": 0,
+    "skipped": 0,
+    "warnings": 2,
+    "pytest_exit": 0,
+    "driver_exit": 0,
+    "source_files": 4015,
+    "source_unchanged": true
+  },
+  "whole_project": {
+    "collected": 0,
+    "executed": 0
+  },
+  "earlier119_and_prior195_not_added": true,
+  "actual": {
+    "current_subject_target_permissions_verified": true,
+    "dryrun_accepted": 4,
+    "import_attempt": "37f12fa8-2647-4229-ba95-f7e5ccfb9262",
+    "import_pod_UID": "4cb9a62b-ed61-4bb0-8783-00ae63aca133",
+    "import_exit": 0,
+    "import_restarts": 0,
+    "node_ref_and_content_verified": true,
+    "transfer_original_Popen_exit": 0,
+    "CPU_pod_UID": "52558f0f-69df-4f2c-ac80-565731d0fe92",
+    "CPU_accepted": true,
+    "CPU_scope": "기존 canary import/동일 image ID marker; 복구 데이터 처리·LWS·GPU 아님",
+    "CPU_hostPath": false,
+    "CPU_GPU": false,
+    "temporary_UIDs_cleaned_and_independently_absent": 5,
+    "postcheck_GET_commands": 13,
+    "product_UID_spec_Ready_preserved": 4,
+    "product_rollout": false,
+    "product_DB_Secret_schema_or_business_requery": false,
+    "GPU_or_Unknown_mutations": false,
+    "sensitive_observation_export": false
+  },
+  "source_changes": {
+    "production": 0,
+    "tests": 0,
+    "new_wheels": 0,
+    "reused_wheels": 7
+  },
+  "audit": {
+    "path": "/tmp/gp-recovery-image.GO3fY0GM/audit-result.json",
+    "sha256": "e760a0bdce64360b681840ea42bd4e542967a32ee09a530c6e4be5e2d95bbc3a",
+    "raw_references": 152,
+    "prior146_external31_preserved": true,
+    "tools_preserved": 161,
+    "original_wheels_preserved": 7,
+    "preserved35DB_contact": false
+  },
+  "next": [
+    "source365 정확 두 파일/목적지 반출 승인→현재 검사·실제 custody/같은 과거235 계보 공동 복구",
+    "필요한 제품 전환은 기존 공급 head/Unknown·역할/schema064 대조와 공식 CAS 경로",
+    "P1 적격 원래 복구/구체 위험 분리→실제 LWS/GPU 비영 중앙 정산·다중노드 및 P2 live 여정",
+    "P3 운영 공동 복구·동시/in-flight/custody/RPO-RTO·최종 전체 회귀/runbook/RC"
+  ],
+  "first_release_complete": false
+}

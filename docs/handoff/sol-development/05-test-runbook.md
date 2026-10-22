@@ -1,6 +1,14 @@
 # 05 — 개발·시험·빌드·증거 기록 실행 안내
 
-## v0.829 후속 현재 — 복구 offline 설치·관련195
+## v0.829 후속 현재 — 실제 image 반입/CPU·관련275
+
+[실제 수용·경계·다음 개발/시험](../../design/pilot-recovery-image.md) · [검증](../../evidence/pilot-recovery-image-2026-10-23.json).
+
+고정 source4015의 기존11파일 **275수집/275 call/275통과**·825phase·JUnit37.86초·실패/오류/skip0·경고2·원래 pytest/driver exit0·source 동일이다. 초기119/직전195 합산0·전체 수집/실행0·생산/TEST 변경0다. TLS 서버는 원래 Popen 자연 종료0이며 import/CPU 원래 UID·exit0/restart0를 각각 검증했다. 임시5개 UID 조건 정리 뒤 별도GET13회 부재·제품4 보존을 확인했다. 감사152 SHA `e760a0bdce64360b681840ea42bd4e542967a32ee09a530c6e4be5e2d95bbc3a`·직전146/외부31·옛local ref37/도구161/옛wheel7 보존이다.
+
+`/tmp/gp-recovery-image.GO3fY0GM/final/command.json`·collection/phases/JUnit·source 전후와 새 `/tmp/grimaget.G35UiHCU` PG pidfile0을 확인했다. 합성 import/CPU 응답·유실/경쟁/재시작·LOCAL TLS와 별도 actual import/CPU를 구별한다. 실제 GPU/LWS·정산·관리 DB 복구·전체 회귀 성공으로 표시하지 않는다. 다음은 정확 두 파일/지정 목적지의 명시 반출 승인→source365 실제 custody·같은 과거235 DB/archive/key reference·epoch/철회 계보 공동 복구다. 자동 목표 계속을 반출 승인으로 취급하지 않는다. 필요한 제품 전환은 현재 공급 head/역할/schema064/Unknown과 후보 image를 대조한 기존 공식 CAS 경로다. 완료 image 반입/CPU를 반복하지 않는다. P1 적격 원래 복구/구체 위험 분리→실제 LWS/GPU 비영 중앙 정산·다중노드/P2 live 여정과 P3 동시/in-flight·운영 공동 복구/custody/RPO-RTO·최종 전수/runbook/RC는 남으며 **첫 배포판 미완료**다.
+
+## v0.829 후속 이력 — 복구 offline 설치·관련195
 
 [구현·증거 구분·다음 개발/시험](../../design/recovery-offline-install.md) · [검증](../../evidence/recovery-offline-install-2026-10-23.json).
 
