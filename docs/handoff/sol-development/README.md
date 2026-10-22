@@ -1,6 +1,14 @@
 # GPT-5.6-Sol High 개발 인계서
 
-## v0.829 후속 현재 — 중앙 reader의 API-only 준비 수용·실제 설치 공급은 잔여
+## v0.829 후속 현재 — 초기 API 공급 operator 수용·같은 pilot 실제 전환 잔여
+
+[구현·공식 명령·실제 경계·다음 개발/시험](../../design/pilot-access-supply.md) · [검증](../../evidence/pilot-access-supply-2026-10-22.json).
+
+공식 prepare/inspect/apply/verify·전용 immutable 접근 Secret1개+원래 API CAS·기존 CREATE 이력/내구 intent/hash-chain을 수용했다. 공유 Secret/worker3개/DB/TLS/release 원본 보존·새 키/회계/중앙 활성화0이다. 관련511수집/call/통과(신규39)·전체0·정적7·기존wheel7/875payload·새 offline CLI27/import40·source3974/fixture 종료·직전81/감사130 보존이다. 실제 RO7명령·Ready 노드2/제품4/image ref5947e17·full mount4이며 운영 Secret/DB/host/GPU/Unknown/DB35 변경·접촉/rollout0이다.
+
+다음은 같은 pilot 보정 image·실제062→064 owner/check·공식 초기 공급 실제 CREATE/API CAS/verify·중앙 실제 LWS/API/CLI 사용자 여정이다. 준비나 simulator/LOCAL TLS·Ready를 실제 GPU/정산/중앙 활성화로 확대하지 않는다. 완료 작업/승인 반복·새 source/tenant/SQL/timeout Unknown 우회0·P1/P3·최종 전체 회귀·첫 배포판/RC 미완료다.
+
+## v0.829 후속 이력 — 중앙 reader의 API-only 준비 수용·실제 설치 공급은 잔여
 
 [계약·로컬/실제 경계·다음 개발/시험](../../design/pilot-serving-access-inputs.md) · [검증](../../evidence/pilot-serving-access-inputs-2026-10-22.json).
 

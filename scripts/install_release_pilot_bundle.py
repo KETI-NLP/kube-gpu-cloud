@@ -222,7 +222,14 @@ class Installer:
                 )
                 require(
                     event.get("type")
-                    in {"Session", "CreateIntent", "Created", "PhaseComplete", "JobTerminal"},
+                    in {
+                        "Session",
+                        "CreateIntent",
+                        "Created",
+                        "ReplaceIntent",
+                        "PhaseComplete",
+                        "JobTerminal",
+                    },
                     "HistoryCorrupt",
                 )
                 self.events.append(event)

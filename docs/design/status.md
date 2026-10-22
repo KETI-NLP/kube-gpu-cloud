@@ -1,4 +1,16 @@
-# v0.829 후속 현재 — 중앙 LWS reader의 API-only 입력 연결·관련467 회귀 수용
+# v0.829 후속 현재 — 기존 설치의 API-only 초기 공급 operator·관련511 회귀 수용
+
+[구현·명령·실제 경계·다음 개발/시험](pilot-access-supply.md) · [검증](../evidence/pilot-access-supply-2026-10-22.json).
+
+공식 prepare/inspect/apply/verify를 연결했다. 기존 공유 Secret에 새 키를 넣지 않고 **전용 immutable 접근 Secret1개+원래 API1개 CAS**만 수행하는 경로다. 접근 파일/설정 조각만 분리하고 DB/TLS/release는 기존 원본을 계속 읽는다. worker3개·공유 Secret·DB/RBAC/host/Unknown은 쓰지 않는다. 기존 CREATE 이력/lock·내구 CAS intent를 재사용하고 같은 hash-chain의 ReplaceIntent로 변조를 결속한다. 새 SQL/회계/자격·중앙 활성화0·Ready는 실제 사용자 수용이 아니다.
+
+최종8파일 **511수집/511 call/511통과**(신규39·기존472)·1533phase·JUnit137.673초·실패/오류/skip0·경고2·원래 pytest/driver exit0이다. native-response simulator·실제 materializer/CLI·유실4종/같은 CAS 버전·이력 변조/경쟁8/실제 child 중단·별도 process 재시작, 기존 새 /tmp DB/LOCAL TLS/중앙 API 회귀를 검증했다. 전체 프로젝트 수집/실행0·후보 합산0·source3974 전후 동일/fixture 종료·정적7·wheel7 재사용/875payload·새 offline 제품7/의존31/CLI27/import40·직전81/도구161/감사130 보존이다.
+
+실제 RO7명령으로 endpoint/CA·주체/namespace/제품 UID·Ready 노드2/제품4·image ref5947e17·네 full mount를 대조했다. **운영 Secret/DB/exec·schema/image content 검증·image build/import/apply/rollout·GPU/Unknown/DB35 변경·접촉0**이며 마지막 실제062/867과 개발064/875를 구분한다. worker projection 선행 후 공유 Secret에 키를 넣자는 직전 제안은 옛 Pod의 물리 종료를 추정하지 않는 전용 Secret 방식으로 대체했다.
+
+**다음 개발·시험:** 같은 pilot의 보정875 image 공급·전환 시점 보호/쓰기 영향/원복·기존 승인 대조→실제062→064 owner migrate/check·역할 보존→이번 공식 초기 공급의 실제 CREATE/API CAS/native verify→중앙 provider/epoch·실제 LWS chain·같은 설치 공식 API/CLI 발급/조회/거절/철회·제품 재시작이다. 완료 준비/backup/reader 인증 반복이나 새 tenant/source로 Unknown 우회0이다. P1 실제 독립 증거/GPU/비영 중앙 정산·다중노드, P3 고정 장애/외부 key·epoch 회수·custody/RPO-RTO·최종 안정 전체 회귀와 **첫 배포판/RC는 미완료**다.
+
+# v0.829 후속 이력 — 중앙 LWS reader의 API-only 입력 연결·관련467 회귀 수용
 
 [계약·실행/실패·실제 경계·다음 개발/시험](pilot-serving-access-inputs.md) · [검증](../evidence/pilot-serving-access-inputs-2026-10-22.json).
 

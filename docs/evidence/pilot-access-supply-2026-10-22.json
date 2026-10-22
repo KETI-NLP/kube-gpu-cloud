@@ -1,0 +1,74 @@
+{
+  "base_commit": "dbab73a", "development_schema": 64, "last_known_actual_schema": 62,
+  "production_scripts": 3, "TEST_files": 1, "new_SQL_or_authority_or_accounting": 0,
+  "source_files": 3974,
+  "related": {
+    "files": 8, "collected": 511, "executed": 511, "passed": 511,
+    "new_cases": 39, "existing_cases": 472, "phases": 1533, "seconds": 137.673,
+    "failures": 0, "errors": 0, "skipped": 0, "warnings": 2, "pytest_exit": 0, "driver_exit": 0
+  },
+  "whole_project": {"collected": 0, "executed": 0},
+  "preliminary": {
+    "candidate1": {"collected": 25, "executed": 25, "passed": 24, "failed": 1, "exit": 1},
+    "candidate2": {"collected": 33, "executed": 33, "passed": 31, "failed": 2, "exit": 1},
+    "candidate3": {"collected": 33, "executed": 33, "passed": 33, "exit": 0},
+    "candidate4": {"collected": 38, "executed": 38, "passed": 36, "failed": 2, "exit": 1},
+    "candidate5": {"collected": 38, "executed": 38, "passed": 38, "exit": 0},
+    "intermediate_before_first_CAS_refresh": {"collected": 510, "executed": 510, "passed": 510, "exit": 0},
+    "not_summed": true
+  },
+  "implementation": {
+    "initial_API_only_immutable_Secret": "gpu-platform-api-access-inputs",
+    "API_Deployment_CAS_targets": 1, "shared_Secret_or_worker_writes": 0,
+    "fragment_only_no_copied_DB_TLS_or_release": true,
+    "CREATE_journal_and_CAS_intent_reused": true,
+    "ReplaceIntent_digest_bound_to_existing_hash_chain": true,
+    "new_SQLite_tables_or_triggers": 0,
+    "inspect_verify_do_not_require_write_permissions": true,
+    "runtime_ready_not_central_activation": true
+  },
+  "proof": {
+    "native_Kubernetes_responses_simulated": true,
+    "real_materializer_shell": true, "current_base_DSN_reload": true,
+    "real_child_exit73_and_separate_process_restart": true,
+    "same_lock_contenders": 8, "response_loss_cases": 4,
+    "CAS_intent_hash_chain_tamper_cases": 3,
+    "first_CAS_refresh_after_CREATE_status_version_change": true,
+    "actual_cluster_apply": false, "actual_runtime_key_rotation_acceptance": false
+  },
+  "static": {"ruff": 0, "format": 0, "mypy_module": 0, "mypy_standalone": 0, "design": 0, "OpenAPI": 0, "diff": 0},
+  "offline": {
+    "rebuilt_wheels": 0, "reused_wheels": 7, "payload_files": 875,
+    "RECORD_metadata_dependencies_entry_points_exact": true,
+    "fresh_products": 7, "dependencies": 31, "console_entry_points": 27, "runtime_imports": 40,
+    "complete_offline_install": true, "development_dependency_bridge_used": false
+  },
+  "actual": {
+    "read_only_commands": 7, "endpoint_CA_subject_cluster_namespace_product_UIDs_match": true,
+    "ready_nodes": 2, "ready_product_deployments": 4,
+    "image_ref": "gpu-platform-pilot-runtime:local-v0829-authority-5947e17",
+    "private_input_full_mounts_observed": 4,
+    "live_schema_or_image_content_requeried": false,
+    "Secret_DB_exec_RBAC_host_GPU_Unknown_or_rollout_mutations": 0,
+    "raw_kubeconfig_saved_or_printed": false
+  },
+  "preservation": {
+    "source_before_after_identical": true, "TEST_fixture_pidfiles": 0,
+    "SQL001_064_lock_original11_frozen45": true, "previous_private_audit_references": 96,
+    "earlier_reader_staging_audit81_preserved": true,
+    "build_tool_pins": 161, "preserved35DB_contact": false
+  },
+  "private_audit": {
+    "path": "/tmp/gp-access-supply.Mt2BS0tZ/release/audit-result.json",
+    "sha256": "1931550bf78714bf1257e52383999636e61b4c5f84de5cd2b18aa287e2a63556",
+    "raw_references": 130
+  },
+  "next_required": [
+    "same-pilot-corrected875-image-supply-current-protection-owner062-to064-migrate-check",
+    "official-initial-access-actual-Secret-CREATE-API-CAS-and-native-verify",
+    "same-install-central-provider-real-LWS-chain-official-API-CLI-revoke-restart",
+    "P1-independent-physical-GPU-nonzero-settlement-multinode",
+    "P3-fixed-failures-external-key-epoch-recovery-custody-RPO-RTO-final-regression"
+  ],
+  "first_release_complete": false, "release_candidate_accepted": false
+}

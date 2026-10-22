@@ -2,6 +2,12 @@
 
 ## 현재 상태
 
+최신 [기존 설치 API-only 초기 공급](docs/design/pilot-access-supply.md)은 전용 immutable 접근 Secret+원래 API CAS를 기존 이력/현재 권한에 연결한다. 공유 Secret·worker3개·DB/TLS/release 원본을 보존하며 새 자격·회계·중앙 활성화는 만들지 않는다. 관련 **511수집/call/통과**(신규39)·전체0·정적7·기존wheel7/875payload다. 실제 RO로 Ready 노드2/제품4·image ref5947e17을 확인했으며 운영 적용/DB/Unknown 변경0이다. [검증](docs/evidence/pilot-access-supply-2026-10-22.json).
+
+다음은 **같은 pilot의 보정 image/실제064 owner-check 전환→공식 초기 공급의 실제 CREATE/API CAS/verify→중앙 API/CLI 사용자 여정**이다. P1 실제 GPU/독립 증거/비영 정산·다중노드와 P3 최종 수용·전체 회귀·첫 배포판은 미완료다.
+
+## 직전 중앙 reader 준비 이력
+
 최신 [중앙 LWS reader의 API-only 입력 연결](docs/design/pilot-serving-access-inputs.md)은 기존 provider factory로 원래 target·키/epoch·DB/TLS/bootstrap을 보존해 준비한다. drift/경쟁/실제 child 중단·새 CLI 재시작·LOCAL API 발급/조회/철회·재시작을 검증했다. 관련 **467수집/call/통과**(신규24)·전체0·정적7·기존wheel7/875payload·실제 pilot 변경0이다. [검증](docs/evidence/pilot-serving-access-inputs-2026-10-22.json).
 
 다음은 **기존 installed Secret/API 초기 access CAS**와 worker projection 선행·응답 유실/경쟁 시험, 같은 pilot064 owner/check·보정 image 공급·실제 중앙 사용자 여정이다. 준비·합성 LWS/LOCAL TLS는 실제 적용/GPU 수용이 아니다. P1/P3·최종 전체 회귀·첫 배포판은 미완료다.

@@ -1,6 +1,16 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
-## v0.829 후속 현재 — 중앙 reader 준비 수용·설치된 Secret/API의 초기 CAS 공급 잔여
+## v0.829 후속 현재 — 초기 API 공급 구현 수용·보정 image/같은 pilot 실제 전환 잔여
+
+[구현·공식 명령·경계·다음 개발/시험](../../design/pilot-access-supply.md) · [검증](../../evidence/pilot-access-supply-2026-10-22.json).
+
+기존 설치의 prepare/inspect/apply/verify를 구현했다. 전용 immutable 접근 Secret1개+원래 API CAS만 쓰며 공유 Secret/worker3개/DB/RBAC/host/Unknown은 변경하지 않는다. DB/TLS/release 원본 유지·access-only 조각 병합·기존 CREATE 이력/내구 CAS intent/hash-chain·현재 권한/UID/spec·응답 유실/변조/중단·새 process 재시작이다. 관련511수집/call/통과(신규39)·전체0·정적7·기존wheel7/875payload·새 offline CLI27/import40이다. 실제 native-response는 합성이며 운영 CREATE/CAS는 아직 미실행이다.
+
+실제 RO7명령은 현재 endpoint/CA·주체/제품 UID·Ready 노드2/제품4·image ref5947e17·full mount4를 확인했다. live Secret/DB/exec/schema·image content 재검증/운영 변경0·DB35 접촉0이다. 기존 worker full mount에 키를 먼저 넣지 않도록 **공유 Secret 무변경·전용 API Secret**으로 직전 적용 제안을 대체했다.
+
+**다음 구현·시험 순서:** 같은 pilot 보정875 image 공급·전환 시점 backup 보호/쓰기 영향/원복·기존 승인 대조→실제062→064 owner/check·역할 보존→공식 초기 access CREATE/API CAS/native verify→중앙 provider/epoch·실제 LWS chain·같은 설치 API/CLI 요청/승인/발급/조회/거절/철회/제품 재시작이다. 완료 operator/준비/backup/reader 인증 반복0이다. P1 실제 원래 source-S1/독립 물리 증거/GPU/비영 중앙 정산·다중노드, P3 고정 장애/외부 key·epoch 회수·custody/RPO-RTO·최종 안정 전체 회귀·첫 배포판/RC는 남는다. fixture/404/Pod 종료/ACK·새 tenant/source/SQL/timeout Unknown 우회0이다.
+
+## v0.829 후속 이력 — 중앙 reader 준비 수용·설치된 Secret/API의 초기 CAS 공급 잔여
 
 [계약·검증 경계·다음 개발/시험](../../design/pilot-serving-access-inputs.md) · [검증](../../evidence/pilot-serving-access-inputs-2026-10-22.json).
 

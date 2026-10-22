@@ -1,6 +1,14 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
-## v0.829 후속 현재 — 기존 중앙 reader 재사용으로 설치 준비의 불필요한 agent 한정 제거
+## v0.829 후속 현재 — 공유 Secret 키 발행/worker 재시작 대신 API-only 초기 공급
+
+[설계 판단·구현·시험·다음 개발/시험](pilot-access-supply.md) · [검증](../evidence/pilot-access-supply-2026-10-22.json).
+
+실제 RO 확인에서 네 역할 모두 공유 입력 full mount였다. Pod API 부재를 물리 종료로 해석하며 공유 Secret에 키를 발행하지 않는다. 접근 파일/설정 조각만 전용 immutable Secret으로 분리하고 원래 API1개 CAS·기존 materializer에 연결했다. 공유 Secret/worker3개/DB/TLS/release 원본은 그대로이며 불필요한 worker 정지/복구 조건을 추가하지 않는다. DB/TLS/release 원본은 매 기동 다시 읽으므로 자격 사본을 만들지 않는다. 기존 CREATE 이력/단일 writer·CAS intent/hash-chain을 재사용하며 새 권위/회계/키·중앙 활성화는 없다.
+
+관련511통과·전체0·정적7·875payload/재빌드0·실제 RO7/Ready 노드2·제품4/image ref5947e17이다. 실제 CREATE/API CAS 수용은 아니다. 다음은 같은 pilot 보정 image/064 owner-check 실제 전환→이 공식 공급 실제 적용→중앙 사용자 여정이다. P1 실제 GPU/독립 증거/비영 정산·다중노드와 P3 외부 key/epoch 회수·장애/복구/최종 전체 회귀·첫 배포판은 남는다. 완료 작업/승인 반복·선택 기능 확장0이다.
+
+## v0.829 후속 이력 — 기존 중앙 reader 재사용으로 설치 준비의 불필요한 agent 한정 제거
 
 [계약·로컬 검증·다음 개발/시험](pilot-serving-access-inputs.md) · [검증](../evidence/pilot-serving-access-inputs-2026-10-22.json).
 

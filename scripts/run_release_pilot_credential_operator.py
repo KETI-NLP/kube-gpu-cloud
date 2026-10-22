@@ -285,10 +285,10 @@ def _lock(directory):
         os.close(fd)
 
 
-def _intent(directory, value, step, body=None):
+def _intent(directory, value, step, body=None, *, contract=CONTRACT):
     path = directory / f"intent-{step}.json"
     record = {
-        "contract": CONTRACT,
+        "contract": contract,
         "operator_plan_sha256": value["plan_sha256"],
         "step": step,
         "body": body,

@@ -1,6 +1,12 @@
 # P2 — 기존 pilot 접근 자격 공급과 runtime 비밀 격리
 
-## 현재064 — 중앙 LWS reader 준비 연결 수용
+## 현재064 — 준비와 기존 설치 초기 공급 operator
+
+[현재 installed 공급 계약·공식 명령·시험](pilot-access-supply.md) · [검증](../evidence/pilot-access-supply-2026-10-22.json).
+
+기존 설치에는 공유 Secret의 access 키 추가가 아니라 전용 immutable 접근 Secret+원래 API CAS를 쓴다. legacy worker full mount/옛 Pod의 물리 종료를 추정하지 않고 원래 공유 Secret/worker3개를 보존한다. 전용 Secret은 접근5/선택7파일과 access-only 설정 조각만 포함한다. API는 기존 DB/TLS/release/config를 계속 읽고 fragment만 병합한다. 기존 CREATE 이력·내구 CAS intent/hash-chain·UID/resourceVersion·현재 권한·응답 유실/재시작을 재사용한다. 관련511통과·전체0·실제 운영 apply/rollout0이다. 같은 pilot064/image 전환 뒤 공식 실제 공급/verify·중앙 사용자 여정이 다음이다. 아래 초기 bundle 준비/당시 미구현 상태는 이력이다.
+
+## 직전064 — 중앙 LWS reader 준비 연결 수용 이력
 
 [현재 계약·실행 증거·다음 개발/시험](pilot-serving-access-inputs.md) · [검증](../evidence/pilot-serving-access-inputs-2026-10-22.json).
 

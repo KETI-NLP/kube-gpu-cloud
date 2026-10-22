@@ -3,6 +3,8 @@
 2026-10-22 / 기준 `5aada06` / v0.829 후속 / 개발 schema064.
 [현재 상태](status.md) · [검증](../evidence/pilot-serving-access-inputs-2026-10-22.json).
 
+후속 [기존 설치 초기 API 공급](pilot-access-supply.md)·[검증](../evidence/pilot-access-supply-2026-10-22.json)에서 공식 operator/관련511 회귀를 수용했다. 이 문서의 준비 수용은 그대로이며, 당시 다음 티켓의 공유 Secret 키 추가/worker projection 선행 제안은 **공유 Secret·worker 무변경/전용 API 접근 Secret+API CAS**로 대체했다. 실제 image/064 전환·운영 적용/중앙 사용자 여정은 아직 미수용이다. 아래는 직전 준비 증분의 계약·증거 이력이다.
+
 ## 수용 범위
 
 기존 중앙 LWS reader는 구현되어 있었지만 공식 설치 입력 준비가 agent-backed `restricted-reader-v1`로 한정되어 있었다. 기존 provider factory를 재사용해 `restricted-serving-reader-v1`도 준비한다. 새 agent/source·namespace·프로젝트·키·토큰·권한·회계기를 만들지 않는다. 중앙 usage/release·원장/Credit·현재 권한/CAS/멱등성/불변 감사와 SQL은 변경하지 않았다.

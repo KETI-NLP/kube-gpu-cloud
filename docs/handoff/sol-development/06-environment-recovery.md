@@ -1,6 +1,14 @@
 # 06 — 환경·보존·실제 시험·장애 복구 인계
 
-## v0.829 후속 현재 — 중앙 reader 입력 사본·부분 출력 보존과 installed CAS 잔여
+## v0.829 후속 현재 — 전용 접근 Secret/원래 API CAS·불명 CREATE/부분 이력 보존
+
+[구현·명령·복구 경계·다음 개발/시험](../../design/pilot-access-supply.md) · [검증](../../evidence/pilot-access-supply-2026-10-22.json).
+
+새 공식 operator는 기존 공유 Secret/worker3개를 건드리지 않고 같은 namespace의 immutable `gpu-platform-api-access-inputs` CREATE와 원래 API CAS만 수행한다. 접근 파일+설정 조각만 분리하고 DB/TLS/release는 기존 원본에서 읽는다. history/plan/intent를 보존하고 불명 CREATE의 API 부재를 이유로 재생성하지 않는다. CAS 유실은 정확한 UID/desired spec·원래 hash-chain을 읽으며 before-effect 유실은 같은 resourceVersion만 명시 재전송한다. 새 버전 rebase/foreign 이력 채택/자동 delete·rollback/Unknown 해제0이다. 읽기 전용 verify의 native Ready는 별도이며 중앙 활성화/사용자 수용을 대신하지 않는다.
+
+최종511통과·source3974/새 fixture 종료·정적7·기존wheel7/875payload·새 offline CLI27/import40이다. private `/tmp/gp-access-supply.Mt2BS0tZ/release/audit-result.json` SHA `1931550bf78714bf1257e52383999636e61b4c5f84de5cd2b18aa287e2a63556`/130참조·직전81/도구161/보호 SQL001..064/lock/원본11/동결45 보존이다. 실제 RO7은 Ready 노드2/제품4·원래 UID/image ref5947e17/full mount4를 확인했지만 Secret/DB/exec/schema·image content 검증/운영 apply/rollout·host/GPU/Unknown/DB35 변경·접촉0이다. 마지막 실제062/867·개발064/875를 구별한다. 다음은 같은 pilot image/064 owner-check 전환·이 공급 실제 적용·중앙 사용자 여정, P1/P3·최종 전체 회귀·첫 배포판이다.
+
+## v0.829 후속 이력 — 중앙 reader 입력 사본·부분 출력 보존과 installed CAS 잔여
 
 [계약·경계·다음 개발/시험](../../design/pilot-serving-access-inputs.md) · [검증](../../evidence/pilot-serving-access-inputs-2026-10-22.json).
 

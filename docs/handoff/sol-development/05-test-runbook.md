@@ -1,6 +1,16 @@
 # 05 — 개발·시험·빌드·증거 기록 실행 안내
 
-## v0.829 후속 현재 — 중앙 reader 입력·실제 materializer/LOCAL API·최종467 관련 회귀
+## v0.829 후속 현재 — 초기 API 공급·기존 설치/자격 회귀·최종511
+
+[계약·공식 명령·초기 실패·다음 개발/시험](../../design/pilot-access-supply.md) · [검증](../../evidence/pilot-access-supply-2026-10-22.json).
+
+최종8파일511수집/call/통과(신규39·기존472)·1533phase·JUnit137.673초·실패/오류/skip0·경고2·원래 pytest/driver exit0이다. source3974 전후 동일·새 /tmp/g101t.EvYIZjAA fixture pidfile0·전체 수집/실행0이다. private `/tmp/gp-access-supply.Mt2BS0tZ/release/final/command.json`의 실제8파일 argv·collection/phases/JUnit/terminal을 보존했다. 새 재현은 새 private root/새 /tmp DB를 쓰며 보존 DB35/기존 출력은 재사용하지 않는다.
+
+합성 native 응답의 실제 adapter/CREATE/CAS·유실4종·same-version CAS/intent hash-chain 변조·동시 lock8/foreign 이력·실제 child exit73/별도 process 재시작·module/직접 CLI prepare와 실제 materializer/기존 DSN 재독을 확인했다. 자격 복구/설치 이력/역할 projection/기존 LOCAL API·새 /tmp DB/TLS 회귀도 포함한다. 후보24통과/1실패·31통과/2실패·33통과·36통과/2실패·38통과는 최종에 합산하지 않는다. 정적7·wheel7/875payload·새 offline CLI27/import40·실제 RO7/Ready 노드2·제품4는 별도 증거이며 운영 apply/GPU/정산 수용이 아니다.
+
+다음 시험은 같은 pilot 보정 image/실제064 owner-check→공식 초기 공급 실제 CREATE/API CAS/native verify→중앙 provider/LWS chain·공식 API/CLI 발급/조회/거절/철회·제품 재시작이다. P1/P3·최종 안정 전체 회귀·첫 배포판/RC는 남는다.
+
+## v0.829 후속 이력 — 중앙 reader 입력·실제 materializer/LOCAL API·최종467 관련 회귀
 
 [계약·실패·실행 명령·다음 시험](../../design/pilot-serving-access-inputs.md) · [검증](../../evidence/pilot-serving-access-inputs-2026-10-22.json).
 
