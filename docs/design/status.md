@@ -1,4 +1,16 @@
-# v0.829 후속 현재 — 동일 만료 전 MAC의 철회·API 재시작 거절 실제 수용
+# v0.829 후속 현재 — 정상 Service DNS/TLS/client-go·CA/주소/UID 경계 실제 수용
+
+[구현·실제 범위·실패/같은 대상 복구·다음 개발/시험](pilot-client-go.md) · [검증](../evidence/pilot-client-go-2026-10-22.json).
+
+같은 설치/기존 image의 **비특권 CPU Pod1+전용 egress 정책1**에서 정상 Service DNS/8443 TLS·설치 CLI kubeconfig/exec·실제 kubectl v1.35.3 discovery3종을 수용했다. client-go에 proxy/SNI/hosts/loopback 우회0·credential 없는 kubeconfig·MAC 외부 출력/파일 cache 노출0이며 server/parseable CA 바이트/attempt UID 변조는 exec 발급 전 거절했다. ExecCredential stdout은 client-go 내부 protocol pipe로만 소비한다. 별도 native는 같은 endpoint/자격의 positive2·UID3종 mismatch 거절·다른 CA의 bearer 없는 실제 TLS 인증서 거절(code19)·reader5 보존이다. **Discovery는 live LWS/Pod 요약 성공이나 GPU 권위가 아니다.**
+
+첫 dry-run의 빈 ingress 생략 차이와 실제 fsGroup2700 초기화 실패를 보정했다. 생성/권한 matcher를 완화하지 않고 policyTypes Ingress 유지·소유자 private700/2700만 확인→RAM의 SGID만 제거했다. 같은 Pod/같은 원래 사용자 LWS 진단 lease0b4cdf6a로 재개해 Revoked로 끝냈다. 임시2개는 원래 UID/RV 정리·별도 부재, manifest/이력 보존이다. Ready4/API Pod b6a74479·공급 head/Secret·worker3/reader5·Service/기존 정책6·DB/PVC·금융18테이블/원장/Credit을 보존했다. 새 RBAC/host/GPU/수동 SQL/Unknown 해제·DB35 접촉0이다.
+
+최신7파일 **196수집/196 call/196통과**(신규19/기존177)·588phase·JUnit178.406초·실패/오류/skip0·경고2·원래 exit0·source3991 동일/새 fixture 종료다. 후보18/이전 두195는 합산·최신 소스 통과로 재사용하지 않는다. 전체 수집/실행0·제품 package/SQL/lock/image/wheel 변경0·직전151/도구161·신규 감사646 보존이다. native token은 예정된14:14:59Z에 **현재 만료**됐다. 다음 native 작업은 원래 SA/키·부모 이력을 보존하는 기존 공식 재공급/현재 검증이 필요하며 영구 Active가 아니다.
+
+**다음 개발·시험:** P1 원래 적격 물리 복구 또는 구체 위험 분리→실제 LWS UID chain/GPU/비영 중앙 정산·지원 다중노드와 P2 실제 LWS/StatefulSet/Pod 요약 성공이다. 완료 fixed-origin/client-go·CA/주소/UID·동일 MAC/API 재시작을 반복하지 않는다. P3 고정 규모/동시/in-flight·DB/worker 장애·외부 source/key/epoch 회수/custody/RPO-RTO·최종 안정 전체 회귀/runbook/RC는 남는다. **첫 배포판 미완료**다.
+
+# v0.829 후속 이력 — 동일 만료 전 MAC의 철회·API 재시작 거절 실제 수용
 
 [구현·실제 범위·실패·다음 개발/시험](pilot-same-mac-restart.md) · [검증](../evidence/pilot-same-mac-restart-2026-10-22.json).
 

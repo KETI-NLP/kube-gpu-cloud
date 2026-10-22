@@ -1,6 +1,14 @@
 # 05 — 개발·시험·빌드·증거 기록 실행 안내
 
-## v0.829 후속 현재 — 동일 MAC/API 재시작·관련198
+## v0.829 후속 현재 — 실제 client-go/경계·최신 관련196
+
+[계약·실패/같은 대상 복구·실제 수용·다음 시험](../../design/pilot-client-go.md) · [검증](../../evidence/pilot-client-go-2026-10-22.json).
+
+최신7파일196수집/196 call/196통과(신규19/기존177)·588phase·JUnit178.406초·실패/오류/skip0·경고2·원래 pytest/driver exit0다. `/tmp/gp-clientgo.YQYviyxt/final-recovery/command.json`의 argv/collection/phases/JUnit·source3991 전후 동일·새 `/tmp/g110t.i3PH5hGU` fixture pidfile0을 보존한다. 전체 수집/실행0·후보18/이전 두 소스195 합산·최신으로 재사용0이다. renderer omitempty와 실제 fsGroup2700 실패→소유자/private 경계 유지 보정·19번째 재현 시험→같은 Pod/lease 재개를 구분한다.
+
+신규19는 CPU/GPU0/SA0/host0·정확 egress·입력/기존 파일/비밀 미출력·같은 CLI·음성 protocol·SGID 초기화·실제 child 수신의 크기/hash/부분/재실행 거절이다. 기존 LOCAL TLS/새 DB/로컬 kubectl·gateway/reader/공급 현재 권한·경쟁/유실/재시작 회귀를 포함하며 합성 결과는 실제 권위가 아니다. 별도 actual은 정상 Service DNS/8443 client-go exec discovery3종·server/parseable CA/attempt UID 거절·native UID3종/다른 CA TLS 거절·동일 lease Revoked·임시2개 UID 정리/원래 정책6·금융18테이블 보존이다. 다음은 P1 실제 LWS/GPU/정산·P2 live 요약 성공·P3 장애/복구·최종 전체 회귀다. 만료 token의 정상 재공급은 기존 절차이며 보존35DB는 쓰지 않는다.
+
+## v0.829 후속 이력 — 동일 MAC/API 재시작·관련198
 
 [계약·실패·실제 수용·다음 시험](../../design/pilot-same-mac-restart.md) · [검증](../../evidence/pilot-same-mac-restart-2026-10-22.json).
 

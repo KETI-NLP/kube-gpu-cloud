@@ -1,6 +1,18 @@
 # 06 — 환경·보존·실제 시험·장애 복구 인계
 
-## v0.829 후속 현재 — 같은 공급 세대/새 API Pod·동일 MAC 철회 수용
+## v0.829 후속 현재 — client-go probe 정리·같은 Pod/lease 복구·bounded token 만료
+
+[실제 범위·복구/만료·다음 개발/시험](../../design/pilot-client-go.md) · [검증](../../evidence/pilot-client-go-2026-10-22.json).
+
+같은064/image85c34049·API Pod b6a74479/공급 plan20b36550/head2c701b90·원래 키/Secret·worker3/reader5/Service/정책6/DB/PVC·금융18테이블을 보존했다. 임시 CPU Pod d1c93a7f/정책bdc53bad는 원래 UID/RV로 정리·별도 부재다. RAM 실행 상태는 백업 복구 대상으로 삼지 않고 manifest/5event CREATE headbfed1a51·정리 intent/이력은 `/tmp/gp-clientgo.YQYviyxt/actual/corrected`에 보존한다. 같은 원래 사용자/LWS 진단 lease0b4cdf6a는 Revoked다.
+
+최초 dry-run의 ingress 생략 실패는 생성 전이었다. 이후 fsGroup2700 실패는 credential 파일 쓰기 전이어서 원래 Pod/도구를 유지했고, 소유자/private700/2700 확인→RAM SGID만 제거하는 보정 후 같은 lease/session을 현재 revision으로 재구성해 성공했다. 부분 출력/옛 plan·오류를 지우거나 새 Pod/lease로 우회하지 않는다. 새 시도라며 기존 CREATE/cleanup intent를 덮지 말고 원래 UID/현재 객체부터 읽는다. API 부재/관찰 timeout은 GPU 물리 반환이 아니다.
+
+native token14:14:59Z는 기록 시 이미 만료됐고 수용 시 proof 만료14:16:22Z와 별개다. 다음 실제 reader 작업에는 기존 공식 세대 재공급→현재 native/중앙 검증이 필요하다. 원래 SA/키/완료 부모 plan을 보존하며 새 issuer/source로 대신하지 않는다. 이번 source 검증/생성·정리 adapter는 종료 당시 HEAD/입력을 pin하므로 완료 attempt를 다시 실행하지 않는다.
+
+감사 `/tmp/gp-clientgo.YQYviyxt/audit-result.json` SHA `1d489329ed22757c80d31e3f4ba4041ce877a86ac36f0084badec2bf46efe923`/646참조·최신196/source3991/fixture 종료·직전151/도구161 보존이다. 관리자/native reader/DB 자격·키를 probe에 공급하지 않았고 bounded user OIDC만 RAM에서 사용·제거했다. MAC은 공식 exec가 발급해 client-go 내부 pipe로만 소비했다. host OIDC4파일 제거/소유 tunnel 종료는 서버 OIDC 철회 증거가 아니다. 제품 spec/새 RBAC/host/GPU/수동 SQL·Unknown 해제/DB35 접촉0이다. 다음은 P1 물리 복구/LWS/GPU/정산·P2 live 요약·P3 장애/복구·최종 전체 회귀/첫 배포판이다.
+
+## v0.829 후속 이력 — 같은 공급 세대/새 API Pod·동일 MAC 철회 수용
 
 [실제 적용·복구·다음 개발/시험](../../design/pilot-same-mac-restart.md) · [검증](../../evidence/pilot-same-mac-restart-2026-10-22.json).
 

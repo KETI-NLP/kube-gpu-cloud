@@ -3,6 +3,8 @@
 2026-10-22 / 기준 `9daf034` / v0.829 후속 / 실제 schema064·image85c34049 유지.
 [현재 상태](status.md) · [검증](../evidence/pilot-same-mac-restart-2026-10-22.json) · [직전 세대 재공급](pilot-reader-generation.md).
 
+후속 [실제 fixed-origin/client-go·CA/주소/UID](pilot-client-go.md)·[검증](../evidence/pilot-client-go-2026-10-22.json)에서 정상 Service DNS/TLS/exec discovery와 경계 거절을 수용했다. 아래는 당시 동일 MAC/API-only 재시작 기록이며 실제 LWS/GPU 요약·정산·P3 수용은 여전히 남는다.
+
 ## 구현과 수용 경계
 
 `scripts/verify_pilot_cluster_revocation.py`에 재사용 가능한 source 검증 함수 `verify`와 API-only native helper `restart_api`/`ready`를 추가했다. 새 console entrypoint나 제품 권위/회계기가 아니다. 공식 SDK Client와 원래 승인된 공급 guard/history를 사용하고 API/CLI의 현재 승인·세션·CAS·멱등 key·원자 감사 경로를 그대로 호출한다. 새 SQL/package/image/wheel·키/issuer/epoch·tenant/agent/source·GPU 실행을 만들지 않는다.

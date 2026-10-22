@@ -1,6 +1,14 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
-## v0.829 후속 현재 — 만료/장애와 철회 거절을 분리한 동일 MAC/API 재시작 수용
+## v0.829 후속 현재 — 우회 없는 client-go·실제 초기화 결함의 같은 대상 복구
+
+[구현·실제 결과·다음 개발/시험](pilot-client-go.md) · [검증](../evidence/pilot-client-go-2026-10-22.json).
+
+기존 image/공식 CLI·installer/guard/journal을 재사용해 정상 Service DNS/TLS/client-go와 CA/주소/UID 경계를 실제 수용했다. 새 권위·회계/host/RBAC·제품 spec 변경0이다. 빈 ingress의 API 생략과 fsGroup SGID 초기화를 필요한 위치에서만 보정했고 private 모드·matcher를 낮추지 않았다. 실패를 숨기거나 새 Pod/lease/tenant로 대체하지 않고 같은 대상으로 재개했다. 임시2개 UID 정리·제품/금융18테이블 보존·최신196통과/전체0다.
+
+완료된 client-go/경계·동일 MAC/API 재시작을 반복하지 않는다. native token 만료 뒤 재공급은 기존 bounded 운영 경로로 처리한다. P1 적격 물리 복구/구체 위험 분리·실제 LWS/GPU/비영 정산·다중노드, P2 live 요약 성공, P3 고정 장애/복구·최종 전체 회귀/첫 배포판은 남는다. discovery를 실제 실행/반환/정산 권위로 승격하지 않는다.
+
+## v0.829 후속 이력 — 만료/장애와 철회 거절을 분리한 동일 MAC/API 재시작 수용
 
 [구현·실제 결과·다음 개발/시험](pilot-same-mac-restart.md) · [검증](../evidence/pilot-same-mac-restart-2026-10-22.json).
 

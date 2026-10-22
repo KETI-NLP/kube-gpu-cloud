@@ -1,6 +1,14 @@
 # GPT-5.6-Sol High 개발 인계서
 
-## v0.829 후속 현재 — 동일 MAC의 만료 전 철회·API 재시작 거절 수용
+## v0.829 후속 현재 — 정상 Service DNS/TLS/client-go와 native 경계 실제 수용
+
+[구현·실제 결과·같은 대상 복구·다음 개발/시험](../../design/pilot-client-go.md) · [검증](../../evidence/pilot-client-go-2026-10-22.json).
+
+기존 image의 비특권 CPU probe에서 정상 DNS/8443/설치 CLI/실제 kubectl exec discovery3종과 server/CA 바이트/attempt UID 변조 거절을 수용했다. 별도 native는 positive2·UID3종 mismatch와 다른 CA의 실제 TLS 거절이다. 빈 ingress 생략/fsGroup SGID 초기화 실패를 보정한 최신196수집/call/통과(신규19/기존177)·전체0다. 같은 Pod·lease0b4cdf6a로 재개해 Revoked로 종료하고 임시 Pod/정책2개는 원래 UID 정리/별도 부재·이력 보존했다. Ready4/API/Secret/worker3/reader5/Service/정책6/DB/PVC·금융18테이블 보존·source3991/fixture 종료·직전151/신규646/도구161 보존이다.
+
+Discovery는 실제 LWS/Pod 요약·GPU 반환/정산이 아니다. native token14:14:59Z는 현재 만료돼 다음 조회 전 기존 공식 재공급이 필요하다. 다음은 P1 적격 물리 복구/구체 위험 분리·실제 LWS UID chain/GPU/비영 정산·다중노드, P2 live 요약 성공, P3 고정 장애/DB·worker 복구·외부 key/epoch 회수/custody/RPO-RTO·최종 전체 회귀다. 완료 client-go/경계·동일 MAC/API 재시작을 반복하지 않으며 첫 배포판/RC는 미완료다.
+
+## v0.829 후속 이력 — 동일 MAC의 만료 전 철회·API 재시작 거절 수용
 
 [계약·실제 결과·보존·다음 개발/시험](../../design/pilot-same-mac-restart.md) · [검증](../../evidence/pilot-same-mac-restart-2026-10-22.json).
 

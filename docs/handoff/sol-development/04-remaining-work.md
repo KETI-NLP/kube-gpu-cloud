@@ -1,6 +1,14 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
-## v0.829 후속 현재 — 동일 MAC/API 재시작 수용·실제 LWS/GPU·native/client-go 잔여
+## v0.829 후속 현재 — 실제 client-go/경계 수용·LWS/GPU 요약·정산 잔여
+
+[실제 수용·실패/복구·다음 개발/시험](../../design/pilot-client-go.md) · [검증](../../evidence/pilot-client-go-2026-10-22.json).
+
+P2 정상 Service DNS/8443 TLS·설치 CLI/실제 client-go discovery3종과 server/CA 바이트/attempt UID exec 거절, 별도 native UID3종/다른 CA TLS 거절을 수용했다. 같은 Pod/같은 진단 lease를 보존해 초기화 실패를 복구했고 최종 Revoked·임시2개 UID 정리·제품/회계 보존이다. 최신196통과/전체0다. 완료 client-go·CA/주소/UID 경계·동일 MAC/API 재시작을 반복 개발하지 않는다. 만료된 bounded native token은 다음 실제 작업 전에 기존 공식 세대 절차로 재공급한다.
+
+**다음 필수:** (1) P1 원래 적격 물리 복구 또는 구체 공유 위험 분리→현재 LWS UID chain·GPU/LWS 비영 중앙 정산·지원 다중노드다. 원래 signed Close/FD 공백을 새 서명/반복 검색·새 tenant/source로 채우지 않는다. (2) P2 실제 LWS/StatefulSet/Pod 요약 성공을 위 실제 실행·현재 권위와 연결한다. discovery/ApiAbsent·예약 미해제는 실제 실행/반환이 아니다. (3) P3 지정 규모/시간·동시/in-flight·DB/worker 장애·외부 source/key/epoch 회수/custody/RPO-RTO·최종 안정 전체 회귀/runbook/RC다. 첫 배포판은 미완료다.
+
+## v0.829 후속 이력 — 동일 MAC/API 재시작 수용·실제 LWS/GPU·native/client-go 잔여
 
 [구현·실제 수용·한계·다음 개발/시험](../../design/pilot-same-mac-restart.md) · [검증](../../evidence/pilot-same-mac-restart-2026-10-22.json).
 
