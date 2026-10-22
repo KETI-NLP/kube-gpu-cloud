@@ -1,6 +1,14 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
-## v0.829 후속 현재 — 원본 Secret export 제거·실제 API-only 공급/중앙 연결
+## v0.829 후속 현재 — 기존 CREATE/CAS 재사용으로 reader 세대 재공급
+
+[구현·실제 적용·경계·다음 개발/시험](pilot-reader-generation.md) · [검증](../evidence/pilot-reader-generation-2026-10-22.json).
+
+새 권위/회계/임의 Secret 수정 대신 완료된 부모 plan/head와 원래 Secret UID를 결속하고 새 immutable Secret/API 참조1곳만 전환한다. token/새 epoch 외 키·대상·CA·reader ID·worker/공유 Secret은 보존한다. 이전 token 만료/API NotReady에도 복구 준비를 허용하되 불명 CREATE·CAS rebase 보호는 유지한다. 관련295통과·실제 같은 pilot 재공급/Ready·중앙 verify/activate·API 교체 후 기존 철회 lease 발급403·금융18테이블 보존을 수용했다. 새 image/SQL/host/RBAC·DB35/Unknown 변경0이다.
+
+동일 옛 MAC의 재시작 후 거절·native/client-go/LWS/GPU·비영 정산·P3/전체 회귀/첫 배포판은 남는다. 원래 signed Close/FD 공백을 새 서명·반복 검색으로 채우지 않으며 P1 적격 복구 또는 구체 위험 분리를 먼저 해결한다. 완료 초기 공급/이번 세대 재공급은 반복하지 않는다.
+
+## v0.829 후속 이력 — 원본 Secret export 제거·실제 API-only 공급/중앙 연결
 
 [구현·실제 여정·한계·다음 개발/시험](pilot-access-actual.md) · [검증](../evidence/pilot-access-actual-2026-10-22.json).
 

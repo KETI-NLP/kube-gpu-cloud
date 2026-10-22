@@ -1,6 +1,14 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
-## v0.829 후속 현재 — 초기 접근 공급/중앙 연결 완료·현재 LWS/GPU·재시작/자격 재공급 잔여
+## v0.829 후속 현재 — bounded reader 세대 공급 수용·실제 LWS/GPU·동일 MAC 재시작 잔여
+
+[구현·실제 수용·한계·다음 개발/시험](../../design/pilot-reader-generation.md) · [검증](../../evidence/pilot-reader-generation-2026-10-22.json).
+
+P2의 독립 필수 세대 공급은 구현/실패·경쟁·프로세스 재시작24사례와 실제 같은 pilot TokenRequest1·새 immutable Secret/API 참조 CAS·Ready·동일 head 재생·중앙 verify/activate로 수용했다. 이전 Secret/이력·원래 키·reader ID/binding·공유 Secret/worker3/reader5/DB/PVC·금융18테이블을 보존했다. API 교체 후 기존 Revoked lease의 소유자/비소유자 신규 발급403이며 동일 MAC의 거절을 대신하지 않는다. 관련295통과/전체0다. 완료 image/064/초기 공급/이번 세대 공급을 반복하지 않는다.
+
+**다음 필수:** (1) P1 원래 signed Close/보유 FD 부재의 계약 한계를 유지하며 원래 적격 물리 복구 또는 구체 공유 위험 분리→실제 LWS UID chain·GPU/LWS 비영 중앙 정산·지원 다중노드다. 같은 journal 검색/새 서명으로 과거 공백을 채우지 않는다. (2) P2 실제 native 요약·CA/주소/UID 교체 거절·고정 origin/client-go·유효한 동일 MAC의 철회 후 제품 재시작 거절이다. 실제 원래 LWS는 부재/ApiAbsent·예약 미해제이며 새 tenant/source/SQL 우회0이다. (3) P3 고정 규모·동시/in-flight 장애·외부 key/epoch 회수/custody/RPO-RTO·최종 안정 전체 회귀/첫 배포판이다. 현재 proof300초/token3600초를 영구 활성으로 취급하지 않는다.
+
+## v0.829 후속 이력 — 초기 접근 공급/중앙 연결 완료·현재 LWS/GPU·재시작/자격 재공급 잔여
 
 [실제 수용·실패·구현·다음 개발/시험](../../design/pilot-access-actual.md) · [검증](../../evidence/pilot-access-actual-2026-10-22.json).
 

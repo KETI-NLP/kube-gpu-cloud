@@ -3,6 +3,8 @@
 2026-10-22 / v0.829 후속 / 기준 `9929ebf` / 실제 schema064·image source `f1f40f3`.
 [현재 상태](status.md) · [검증](../evidence/pilot-access-actual-2026-10-22.json) · [초기 공급 계약](pilot-access-supply.md) · [직전 실제 DB 전환](pilot-live064-upgrade.md).
 
+후속 [reader 세대 재공급](pilot-reader-generation.md)·[검증](../evidence/pilot-reader-generation-2026-10-22.json)에서 원래 키/부모 Secret/이력을 보존한 token/new epoch 공급·새 Secret/API CAS·중앙 검증/활성화와 API 교체 후 이 기존 Revoked lease의 신규 발급403을 수용했다. 아래는 최초 공급 당시 기록이다. 동일 옛 MAC 재시작 거절·실제 native LWS/client-go/GPU 수용은 여전히 남는다.
+
 ## 완료한 것과 미수용한 것
 
 같은 `gpu-platform-pilot-release-v0580`에 **전용 immutable 접근 Secret1개 CREATE·원래 API1개 CAS·공식 native verify**를 실제 적용했다. 동일 plan/history apply 재생은 같은 Secret UID와 event head를 반환했다. 별도21개 RO 명령으로 Ready4·원래 worker3 UID/spec·공유 Secret UID/data·reader5 UID/정확 RBAC·원래 DB Pod/container/restart/PVC 보존을 확인했다. 새 접근 키는 공유 Secret/worker에 넣지 않았다.

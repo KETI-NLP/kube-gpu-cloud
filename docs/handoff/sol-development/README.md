@@ -1,6 +1,14 @@
 # GPT-5.6-Sol High 개발 인계서
 
-## v0.829 후속 현재 — API-only 공급/중앙 연결·원래 사용자 lease 철회·native503 잔여
+## v0.829 후속 현재 — reader 세대 재공급·API 교체 후 기존 철회 유지
+
+[계약·실제 적용·실패/재시작·다음 개발/시험](../../design/pilot-reader-generation.md) · [검증](../../evidence/pilot-reader-generation-2026-10-22.json).
+
+완료된 부모 plan/head/Secret UID를 결속해 token+새 epoch만 새 immutable Secret으로 공급하고 API 참조1곳 CAS·Ready·같은 이력 재생을 실제 수용했다. 원래 issuer key/epoch·reader ID/binding/CA·이전 Secret/이력·worker3/공유 Secret/reader5/DB/PVC·금융18테이블을 보존했다. 같은 reader 중앙 verify/activate·멱등 재생·API 교체 뒤 기존 Revoked lease의 신규 발급403이다. 관련10파일295수집/call/통과(신규24/기존271)·전체0·source3983/fixture 종료·직전358/신규223/도구161 보존이다. package/SQL/image/wheel 변경0·DB35/Unknown 접촉·해제0이다.
+
+다음은 P1 원래 적격 물리 복구 또는 구체 위험 분리→실제 LWS UID chain/GPU/비영 정산·다중노드, P2 native/client-go·CA/주소/UID 거절·유효한 동일 MAC의 철회 후 제품 재시작 거절, P3 장애/key·epoch 회수/custody/RPO-RTO·최종 전체 회귀다. 원래 LWS 부재/ApiAbsent·예약 미해제와 짧은 proof/token 만료를 유지한다. 완료 초기/이번 세대 공급을 반복하지 않으며 첫 배포판/RC는 미완료다.
+
+## v0.829 후속 이력 — API-only 공급/중앙 연결·원래 사용자 lease 철회·native503 잔여
 
 [구현·실제 CLI/보존·다음 개발/시험](../../design/pilot-access-actual.md) · [검증](../../evidence/pilot-access-actual-2026-10-22.json).
 

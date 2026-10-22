@@ -3,6 +3,8 @@
 2026-10-22 / 기준 `dbab73a` / v0.829 후속 / 개발 schema064.
 [현재 상태](status.md) · [검증](../evidence/pilot-access-supply-2026-10-22.json).
 
+후속 [reader 세대 재공급](pilot-reader-generation.md)은 완료된 초기/세대 plan과 원래 history를 부모로 받아 token+새 epoch만 새 immutable Secret에 공급한다. 기존 CREATE/CAS를 재사용하며 초기 계약은 유지한다. 같은 pilot 실제 수용과 관련295 결과는 [검증](../evidence/pilot-reader-generation-2026-10-22.json)을 따른다. 아래 최초 수용/경계 기록은 보존한다.
+
 후속 [같은 설치 실제 접근 공급/중앙 연결/제한 사용자 여정](pilot-access-actual.md)·[검증](../evidence/pilot-access-actual-2026-10-22.json)에서 전용 Secret/API CAS/native verify·issuer/reader·원래 lease 요청/승인/자격/철회/거절을 수용했다. 새 `prepare-live`는 원본 DB/TLS/bootstrap Secret을 파일로 내보내지 않는다. 현재 native 요약503/LWS 부재·제품 재시작·proof/token/epoch 재공급은 미수용이다. 아래 최초511/당시 환경을 보존하며 완료 image/064/초기 공급을 반복하지 않는다.
 
 ## 구현과 설계 판단

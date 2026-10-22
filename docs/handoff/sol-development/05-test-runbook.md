@@ -1,6 +1,14 @@
 # 05 — 개발·시험·빌드·증거 기록 실행 안내
 
-## v0.829 후속 현재 — prepare-live/실제 공급·원래 사용자 제한 여정·관련429
+## v0.829 후속 현재 — reader 세대 공급/실제 API 교체·관련295
+
+[계약·실패·실제 수용·다음 시험](../../design/pilot-reader-generation.md) · [검증](../../evidence/pilot-reader-generation-2026-10-22.json).
+
+최종10파일295수집/295 call/295통과(신규24/기존271)·885phase·JUnit193.781초·실패/오류/skip0·경고2·원래 pytest/driver exit0다. `/tmp/gp-reader-rotation.maS2AA1a/final/command.json`의 argv/collection/phases/JUnit과 source3983 전후 동일을 보존한다. 새 `/tmp/g108t.ib3x0zYN` fixture pidfile0·전체 수집/실행0이다. 초기 helper/lock 검사 후보 각40통과+19/20 setup오류·보정21/78 통과는 합산하지 않는다. 첫 mypy 이중 module 이름 호출 exit2와 최종 module/standalone 성공도 구별한다.
+
+신규24는 token/epoch 한정·부모 head/UID·키/CA/binding/spec/권한 drift 거절·NotReady 복구 준비·응답 유실4종/원래 RV 재전송·rebase 거절·동시8 publication·실제 child exit73/새 process 재개·세대 연쇄다. LOCAL TLS/새 DB 중앙 reader 회귀는 실제 클러스터 증거가 아니다. 별도 actual은 TokenRequest1/공식 native probe·prepare/inspect/apply/verify/동일 head 재생·Ready4·중앙 reader 새 epoch verify/activate·활성화 재생·API 교체 후 기존 철회 lease 신규 발급403·금융18테이블 보존이다. 동일 옛 MAC 재시작 거절/native LWS/client-go/GPU 수용은 남는다. 다음은 위 P2 잔여·P1 물리 복구/실제 LWS/GPU/정산·P3 최종 전체 회귀다. 새 재현은 새 /tmp root/DB만 쓴다.
+
+## v0.829 후속 이력 — prepare-live/실제 공급·원래 사용자 제한 여정·관련429
 
 [계약·실행·초기 실패·다음 시험](../../design/pilot-access-actual.md) · [검증](../../evidence/pilot-access-actual-2026-10-22.json).
 

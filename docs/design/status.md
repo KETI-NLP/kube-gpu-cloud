@@ -1,4 +1,16 @@
-# v0.829 후속 현재 — API-only 실제 공급·중앙 연결·사용자 철회 수용/현재 객체 조회는503
+# v0.829 후속 현재 — reader 세대 실제 재공급·API 교체 후 철회 유지
+
+[계약·실제 적용·실패/재시작·다음 개발/시험](pilot-reader-generation.md) · [검증](../evidence/pilot-reader-generation-2026-10-22.json).
+
+완료된 부모 plan/head/Secret UID를 결속한 새 공식 세대 operator를 구현했다. 기존 CREATE/CAS 이력과 중앙 경로를 재사용하며 **token+새 epoch만 교체**, 원래 key/issuer epoch·reader ID/binding/CA·worker3·공유 Secret을 보존한다. NotReady/이전 token 만료가 복구 준비를 막지 않으며 불명 CREATE·새 RV rebase·foreign 채택은 거절한다. 신규24를 포함한 최종10파일 **295수집/295 call/295통과**·885phase·JUnit193.781초·실패/오류/skip0·경고2·원래 exit0·source3983 동일/새 fixture 종료다. 전체 수집/실행0·package/SQL/lock·image/wheel 변경0이다.
+
+같은064 pilot에서 현재 범위 대조→TokenRequest1/3600초·공식 native probe→prepare/inspect→새 immutable 접근 Secret1 CREATE/API 참조1 CAS→native Ready·동일 plan/head 재생→같은 reader ID/new epoch 중앙 verify/activate·활성화 재생을 **실제 수용**했다. 원래 issuer revision1/키·이전 Secret/이력·Ready4·worker3/공유 Secret/reader5 exact RBAC·원래 DB/PVC·금융18테이블/원장/Credit을 보존했다. 새 API Pod에서도 기존 Revoked lease의 소유자/비소유자 발급403이다. 동일 옛 MAC의 재시작 후 거절이나 옛 native SA bearer 즉시 철회 증거는 아니다. proof는13:22:27Z/native token은14:14:59Z까지며 영구 Active가 아니다.
+
+P1 원래 signed Close/보유 FD 부재의 복구 한계를 대조했고 새 서명/반복 journal 검색으로 과거 공백을 채우지 않았다. 원래 LWS 부재·ApiAbsent/예약 미해제는 그대로다. Unknown/timeout/SQL·새 tenant/source 우회0·DB35 접촉0·직전 감사358/도구161·신규 감사223 보존이다.
+
+**다음 개발·시험:** P1 원래 적격 물리 복구 증거 또는 구체 위험 분리→현재 LWS UID chain/GPU/비영 중앙 정산·다중노드, P2 실제 native 요약·CA/주소/UID 거절·고정 origin/client-go·유효한 동일 MAC 철회 후 제품 재시작 거절, P3 고정 장애/key·epoch 회수/custody/RPO-RTO·최종 안정 전체 회귀/첫 배포판이다. 완료 image/064/초기 공급/이번 세대 공급을 반복하지 않는다. **첫 배포판/RC 미완료**다.
+
+# v0.829 후속 이력 — API-only 실제 공급·중앙 연결·사용자 철회 수용/현재 객체 조회는503
 
 [구현·실제 CLI/실패·보존·다음 개발/시험](pilot-access-actual.md) · [검증](../evidence/pilot-access-actual-2026-10-22.json).
 

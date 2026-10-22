@@ -248,11 +248,18 @@ class AccessGuard(KubectlGuard):
     access_inputs: str
     action: str
 
+    @property
+    def secret_name(self):
+        return SECRET
+
+    def expected_plan(self, source):
+        return prepare_plan(source, snapshots(self.value), self.target, self.access_inputs)
+
     def current(self):
         runtime._current_target(self.base, SimpleNamespace(**self.target), runner=self._run)
         permissions = [
             ("get", f"secret/{runtime.SECRET}"),
-            ("get", f"secret/{SECRET}"),
+            ("get", f"secret/{self.secret_name}"),
             *(("get", f"deployment.apps/{name}") for name in runtime.DEPLOYMENTS),
         ]
         if self.action == "apply":
@@ -277,8 +284,7 @@ class AccessGuard(KubectlGuard):
             digest(source["data"]) == self.value["source_data_sha256"], "AccessSupplySourceChanged"
         )
         check(
-            prepare_plan(source, snapshots(self.value), self.target, self.access_inputs)
-            == self.value,
+            self.expected_plan(source) == self.value,
             "AccessSupplyInputChanged",
         )
         result = {}
@@ -311,7 +317,10 @@ class AccessGuard(KubectlGuard):
             )
 
     def authorize(self, key):
-        check(key == ["Secret", self.target["namespace"], SECRET], "AccessSupplyResourceInvalid")
+        check(
+            key == ["Secret", self.target["namespace"], self.secret_name],
+            "AccessSupplyResourceInvalid",
+        )
         self.current()
 
     def get(self, key):
@@ -321,7 +330,7 @@ class AccessGuard(KubectlGuard):
                 *self.base,
                 "get",
                 "secret",
-                SECRET,
+                self.secret_name,
                 "-n",
                 self.target["namespace"],
                 "--ignore-not-found",
@@ -378,7 +387,7 @@ def execute(api, history, value, *, action):
             == digest(value["deployments"][API]["desired"]),
             "AccessSupplyIntentChanged",
         )
-        _intent(history.directory, value, "api-access", intent["body"], contract=CONTRACT)
+        _intent(history.directory, value, "api-access", intent["body"], contract=value["contract"])
         check(
             history.rows("ReplaceIntent", intent_key)
             == [
@@ -394,7 +403,7 @@ def execute(api, history, value, *, action):
         check(not complete, "AccessSupplyCompletedDeploymentChanged")
     if action == "inspect":
         return dict(
-            contract=CONTRACT,
+            contract=value["contract"],
             API_state=state,
             cluster_mutation_performed=False,
             source_and_workers_preserved=True,
@@ -434,7 +443,7 @@ def execute(api, history, value, *, action):
                 request_sha256=digest(request),
                 desired_spec_sha256=digest(request["spec"]),
             ),
-            contract=CONTRACT,
+            contract=value["contract"],
         )
         event = dict(type="ReplaceIntent", key=intent_key, intent_sha256=digest(intent))
         previous = history.rows("ReplaceIntent", intent_key)
@@ -474,7 +483,7 @@ def execute(api, history, value, *, action):
         check(ready is not None, "AccessSupplyRuntimeNotReady")
         api.guard(history.events)
     return dict(
-        contract=CONTRACT,
+        contract=value["contract"],
         API_state="desired",
         secret_uid=secret["metadata"]["uid"],
         event_head=history.head,

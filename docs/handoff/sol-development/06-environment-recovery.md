@@ -1,6 +1,16 @@
 # 06 — 환경·보존·실제 시험·장애 복구 인계
 
-## v0.829 후속 현재 — API-only 접근 Secret/이력·기한부 자격 보존·원래 실행 미해제
+## v0.829 후속 현재 — 새 reader 세대/부모 이력 보존·API 교체 후 철회 유지
+
+[실제 적용·복구·다음 개발/시험](../../design/pilot-reader-generation.md) · [검증](../../evidence/pilot-reader-generation-2026-10-22.json).
+
+현재 같은064/image85c34049 API는 새 immutable Secret UID70a62758·새 Pod UID07bd9558/generation17을 수용했다. 원래 issuer key/epoch·reader ID/binding/CA·이전 접근 Secret UID18529736/이력·공유 Secret/worker3/reader5/DB/PVC·금융18테이블은 보존한다. 원래 lease871b592e는 API 교체 후에도 Revoked/신규 발급403이며 동일 MAC 시험을 대신하지 않는다. 원래 LWS 부재/ApiAbsent·예약 미해제는 그대로다.
+
+`/tmp/gp-reader-rotation.maS2AA1a/actual`의 새 identity/plan/history/CAS intent와 부모 `/tmp/gp-access-actual.QsHxsExS/supply`를 함께 보존한다. 새 plan SHA20b36550·head2c701b90·reader epoch5b956617/revision6이다. proof 만료13:22:27Z/token 만료14:14:59Z는 수용 시점 값이며 현재성을 다시 확인한다. 다음 세대는 이번 완료 plan을 부모로 같은 공식 rotation CLI를 쓰며 원래 Secret/이력을 지우지 않는다. 불명 CREATE는 부재만으로 재생성하지 않고, 미완료 세대/원래 CAS RV를 먼저 조정한다. 옛 SA bearer의 즉시 서버 철회나 자동 갱신은 수용하지 않았다.
+
+감사 `/tmp/gp-reader-rotation.maS2AA1a/audit-result.json` SHA `c513a348e51654bf642a1387e63d4cb899b27633bd03f723b2ca33e836bb5a26`/223참조·관련295/source3983/fixture 종료·직전358/도구161 보존이다. 임시 OIDC 파일1개 제거/소유 tunnel 종료·원본 DB/TLS/bootstrap 사본 export0·새 dump/SQL/DB35/host/RBAC/GPU/Unknown 변경·접촉0이다. 완료 attempt/옛 HEAD guard는 재실행하지 않는다. 다음은 원래 적격 물리 복구/구체 위험 분리와 실제 LWS/GPU/정산·native/client-go/동일 MAC 재시작 거절·P3/전체 회귀/첫 배포판이다.
+
+## v0.829 후속 이력 — API-only 접근 Secret/이력·기한부 자격 보존·원래 실행 미해제
 
 [실제 수용·복구/만료 경계·다음 개발/시험](../../design/pilot-access-actual.md) · [검증](../../evidence/pilot-access-actual-2026-10-22.json).
 

@@ -2,9 +2,9 @@
 
 ## 현재 상태
 
-최신 [API-only 실제 공급·제한 사용자 여정](docs/design/pilot-access-actual.md)은 전용 접근 Secret/API CAS·공식 verify·issuer/reader 중앙 연결·같은 사용자 lease 요청/승인/자격/철회와 발급403을 수용했다. 공유 Secret/worker3/DB/PVC·금융18테이블은 보존했다. 관련 **429수집/call/통과**(신규15)·전체0이다. [검증](docs/evidence/pilot-access-actual-2026-10-22.json).
+최신 [bounded reader 세대 재공급](docs/design/pilot-reader-generation.md)은 이전 이력과 키를 보존한 새 immutable Secret/API 참조 CAS·Ready·중앙 verify/activate·멱등 재생을 실제 수용했다. API 교체 뒤에도 기존 Revoked lease는 신규 발급403이다. 공유 Secret/worker3/reader5/DB/PVC·금융18테이블은 보존했다. 관련 **295수집/call/통과**(신규24)·전체0이다. [검증](docs/evidence/pilot-reader-generation-2026-10-22.json).
 
-**실제 native 객체 조회는503**이며 원래 LWS가 없다. 과거 receipt/ApiAbsent는 GPU 반환/Unknown 해제가 아니다. 다음은 원래 source/독립 물리 증거·실제 LWS/GPU/정산과 사용자 native 조회·제품 재시작·bounded reader token/epoch 재공급 검증이다. P1/P2/P3·최종 전체 회귀·첫 배포판은 미완료다.
+**실제 LWS/GPU 수용은 남았으며** 원래 LWS 부재/ApiAbsent는 GPU 반환/Unknown 해제가 아니다. 다음은 원래 적격 물리 복구/구체 위험 분리·LWS/GPU/정산, 실제 native/client-go·동일 MAC의 철회 후 재시작 거절과 P3 수용이다. bounded proof/token은 만료 후 현재성 재검증이 필요하다. P1/P2/P3·최종 전체 회귀·첫 배포판은 미완료다.
 
 ## 직전 같은 pilot 실제064 전환 이력
 
