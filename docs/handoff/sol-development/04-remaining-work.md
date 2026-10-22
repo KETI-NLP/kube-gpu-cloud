@@ -1,6 +1,14 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
-## v0.829 후속 현재 — 초기 API 공급 구현 수용·보정 image/같은 pilot 실제 전환 잔여
+## v0.829 후속 현재 — 보정 image 실제 반입/CPU 수용·같은 pilot062→064 잔여
+
+[실제 범위·보존·명령/다음 개발·시험](../../design/pilot-schema064-image.md) · [검증](../../evidence/pilot-schema064-image-2026-10-22.json).
+
+보정875 image의 local 검증/기존36 보존·실제 TLS→containerd ref/content→같은 ID CPU smoke exit0를 수용했다. 임시5개 원래 UID/RV 정리/별도 부재·제품4 UID/spec/Ready/옛 ref 보존이다. 관련399수집/call/통과·전체0·소스3974 고정/fixture 종료·제품/TEST 변경0이다. 기존 제품·DB·제품 Secret·Unknown·DB35 변경·접촉0이며 live schema 재조회0·마지막 실제062/867과 후보064/875를 구분한다.
+
+**다음 실제 순서:** 완료 image 공급은 반복하지 않는다. 현재 source/backup freshness·owner/분리5역할·쓰기 영향/원복·기존 승인 대조→보정 image의 공식 migrate/원래 bootstrap 필요 시 멱등 재생/check로 **같은 pilot062→064** 수용→Secret/제품4 CAS rollout/역할 보존→공식 API-only 공급의 실제 immutable Secret/API CAS/native verify→중앙 reader/provider·실제 LWS chain·같은 설치 API/CLI 사용자 요청/승인/발급/조회/거절/철회·제품 재시작이다. 새 namespace/tenant/DB bootstrap으로 기존 Unknown을 우회하지 않는다. P1 원래 S1/독립 물리 증거/GPU/LWS 비영 정산·다중노드, P3 고정 장애·key/epoch 회수·custody/RPO-RTO·최종 안정 전체 회귀와 첫 배포판은 남는다.
+
+## v0.829 후속 이력 — 초기 API 공급 구현 수용·보정 image/같은 pilot 실제 전환 잔여
 
 [구현·공식 명령·경계·다음 개발/시험](../../design/pilot-access-supply.md) · [검증](../../evidence/pilot-access-supply-2026-10-22.json).
 

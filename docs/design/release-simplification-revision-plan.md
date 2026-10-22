@@ -1,6 +1,14 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
-## v0.829 후속 현재 — 공유 Secret 키 발행/worker 재시작 대신 API-only 초기 공급
+## v0.829 후속 현재 — 보정 image 실제 반입 수용·완료 build/import 반복 없이 DB 전환
+
+[실제 수용·경계·다음 개발/시험](pilot-schema064-image.md) · [검증](../evidence/pilot-schema064-image-2026-10-22.json).
+
+기존 wheel/Containerfile·전송/import/CPU/UID 정리 lifecycle을 재사용해875 image의 실제 공급을 끝냈다. local이전 이미지36 보존·실제 node ref/content·동일 ID CPU exit0·임시5개 정리/제품4 보존·관련399통과·전체0다. 새로운 권위/회계/host observer/노드 설정·제품/DB/Unknown 변경0이다. ACK와 CPU 성공은 물리 반환/실제 GPU·DB064/제품 rollout 수용이 아니다.
+
+다음은 같은 pilot의 현재 source/backup·owner/5역할·영향/원복 대조 후 공식 CLI062→064 migrate/check·원래 bootstrap 보존, 제품 CAS·API-only 공급 실제 수용·같은 설치 사용자 여정이다. 완료 image/backup/OS/reader 인증을 이유 없이 반복하거나 새 source/tenant/SQL로 Unknown을 해제하지 않는다. P1/P3·최종 전체 회귀·첫 배포판 미완료다.
+
+## v0.829 후속 이력 — 공유 Secret 키 발행/worker 재시작 대신 API-only 초기 공급
 
 [설계 판단·구현·시험·다음 개발/시험](pilot-access-supply.md) · [검증](../evidence/pilot-access-supply-2026-10-22.json).
 

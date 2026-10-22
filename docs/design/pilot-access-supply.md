@@ -3,6 +3,8 @@
 2026-10-22 / 기준 `dbab73a` / v0.829 후속 / 개발 schema064.
 [현재 상태](status.md) · [검증](../evidence/pilot-access-supply-2026-10-22.json).
 
+후속 [보정064 image 실제 반입/CPU 수용](pilot-schema064-image.md)·[검증](../evidence/pilot-schema064-image-2026-10-22.json)에서875 image 공급을 완료했다. 다음은 같은 pilot 실제062→064 owner/check·제품 rollout 후 이 공식 초기 공급의 실제 적용이다. 아래 구현/로컬 시험은 그대로 보존하며 당시 image 공급 잔여를 현재 미완료로 반복하지 않는다.
+
 ## 구현과 설계 판단
 
 공식 `scripts/run_pilot_access_supply.py`가 offline prepare→inspect→명시 apply→별도 verify를 제공한다. 효과 범위는 **같은 제품 namespace의 전용 immutable Secret1개 CREATE와 원래 API Deployment1개 UID/resourceVersion CAS**다. 기존 공유 Secret·worker3개·DB/PVC·RBAC·host·GPU·Unknown은 변경하지 않는다. 새 자격/프로젝트/agent/source·중앙 활성화·회계 경로를 만들지 않는다.

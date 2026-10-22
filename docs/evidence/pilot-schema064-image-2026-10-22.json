@@ -1,0 +1,57 @@
+{
+  "product_build_source": "f1f40f35baf0a25617b5dc24801773f2d75ebc2a",
+  "development_schema": 64, "last_known_product_schema": 62, "live_schema_requeried": false,
+  "source_files": 3974, "production_or_TEST_source_changes": 0,
+  "related": {
+    "files": 6, "collected": 399, "executed": 399, "passed": 399,
+    "phases": 1197, "seconds": 124.432, "failures": 0, "errors": 0,
+    "skipped": 0, "warnings": 2, "pytest_exit": 0, "driver_exit": 0
+  },
+  "whole_project": {"collected": 0, "executed": 0},
+  "image": {
+    "reference": "gpu-platform-pilot-runtime:local-v0829-schema064-f1f40f3",
+    "config_id": "sha256:85c340494f6cab11123afa68af543319efe2c20515469c89e83a777bec19fa43",
+    "imported_manifest_digest": "sha256:da0c7231c0802a9d295a372d52fde183faa4f2057c393ac8c2132428ead7b56f",
+    "imported_media_type": "application/vnd.oci.image.index.v1+json",
+    "config_id_is_registry_digest": false,
+    "previous_local_images_preserved": 36, "new_wheels_built": 0, "wheels_reused": 7,
+    "payload_files": 875, "runtime_dependencies": 31, "CLI": 27, "runtime_imports": 40,
+    "Python": "3.12.14", "architecture": "amd64", "uid_gid": "10001:10001",
+    "network": "none", "pull": false, "host_mounts": 0, "read_only_rootfs": true,
+    "cap_drop_ALL_NoNewPrivs": true, "pip_check": true,
+    "current064_owner_serving_reader_backup_installed_imports": true,
+    "existing_InvalidDefaultArgInFrom_warning": 1,
+    "tar": {"bytes": 314564096, "sha256": "e622f3a81a6a54eacd12fef7bb8df5ca793c35c94ff33dd86643f37b085acb93"},
+    "gzip": {"bytes": 132036842, "sha256": "d395d0af99b7eb7d7eeaba419f190e5b5db11871c0a39a2e42c71bb3fb062de7"}
+  },
+  "actual": {
+    "node": "workstation1", "current_target_subject_UID_boot_helper_permissions_verified": true,
+    "preflight_read_only_commands": 21, "server_dry_run_objects": 4,
+    "import_objects_created": 4, "transfer_endpoint": "10.1.92.1:18766",
+    "allowed_receiver": "10.1.92.11/32", "exact_TLS_transfer_ACK": true,
+    "original_server_Popen_terminal_exit": 0,
+    "same_import_Pod_Succeeded_exit0_restart0": true,
+    "node_ref_and_current_platform_content_verified": true,
+    "CPU_smoke": {"Pod_uid": "a324ed59-4442-4fe3-b7a4-4a2998883112", "same_image_marker_and_exit0": true, "no_hostPath": true, "no_GPU": true, "nonroot": true},
+    "temporary_objects_cleaned_by_original_UID_RV": 5,
+    "independent_postcheck_commands": 13, "original_UIDs_absent": 5,
+    "product_UID_spec_Ready_preserved": 4,
+    "product_image_ref": "gpu-platform-pilot-runtime:local-v0829-authority-5947e17",
+    "product_rollout": false, "DB_migration_or_check": false,
+    "product_DB_Secret_exec_or_business_requery": false,
+    "new_dump_RBAC_host_configuration_or_GPU_changes": 0,
+    "Unknown_or_Credit_or_slot_forced_release": false,
+    "source_S1_physical_fence_GPU_nonzero_settlement_acceptance": false,
+    "source_credential_printed_or_committed": false
+  },
+  "preservation": {"source_before_after_identical": true, "TEST_fixture_pidfiles": 0, "SQL001_064_lock_original11_frozen45": true, "build_tool_pins": 161, "previous_private_audit_references": 130, "preserved35DB_contact": false},
+  "private_audit": {"path": "/tmp/gp064-image.fKRBDHk2/audit-result.json", "sha256": "4ac0cc9044c66dec28d1f50c01a9d9cf69e8e525492451a45b7db46c5138ee4a", "raw_references": 133},
+  "next_required": [
+    "same-pilot-current-protection-actual-owner062-to064-migrate-original-bootstrap-check",
+    "official-current064-product-rollout-and-role-preservation",
+    "actual-API-only-access-supply-and-same-install-reader-user-journey",
+    "P1-independent-physical-GPU-nonzero-settlement-multinode",
+    "P3-fixed-failures-external-key-epoch-recovery-custody-RPO-RTO-final-regression"
+  ],
+  "first_release_complete": false, "release_candidate_accepted": false
+}

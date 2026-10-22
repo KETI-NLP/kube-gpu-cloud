@@ -1,6 +1,14 @@
 # 06 — 환경·보존·실제 시험·장애 복구 인계
 
-## v0.829 후속 현재 — 전용 접근 Secret/원래 API CAS·불명 CREATE/부분 이력 보존
+## v0.829 후속 현재 — 보정 image/ref/원문 보존·임시5 정리·같은 pilot DB 전환 잔여
+
+[실제 범위·image/manifest·다음 개발/시험](../../design/pilot-schema064-image.md) · [검증](../../evidence/pilot-schema064-image-2026-10-22.json).
+
+sourcef1f40f3의 `local-v0829-schema064-f1f40f3`은875 payload·config ID85c34049·OCI index manifest da0c7231로 실제 반입/CPU 수용됐다. `/tmp/gp064-image.fKRBDHk2/image-current`의 tar314564096bytes/gzip132036842bytes·release.json·검증, `supply`의현재 target/transfer/import/CPU/원래 UID 정리 이력을 보존한다. 임시5개는 조건부 정리/독립 부재이며 image·원문/journal·local이전36개는 삭제하지 않았다. 원래 server는 자연 종료0·재시작0이다. 옛 source guard/완료 attempt를 다시 실행하지 않는다.
+
+감사 `/tmp/gp064-image.fKRBDHk2/audit-result.json` SHA `4ac0cc9044c66dec28d1f50c01a9d9cf69e8e525492451a45b7db46c5138ee4a`/133참조·관련399통과·source3974/fixture 종료·직전130/SQL001..064/lock/원본11/동결45/도구161 보존이다. 현재 제품4 UID/spec/Ready/옛 ref는 유지됐고 제품 DB/schema/Secret·제품 rollout/GPU/Unknown/DB35 변경·접촉0이다. 마지막 실제062/867과 후보064/875를 구분한다. 다음은 같은 pilot backup 현재성/owner/역할·쓰기 영향/원복 대조→공식062→064 migrate/check·원래 bootstrap→제품 CAS·API-only 공급 실제 수용/사용자 여정이며 P1/P3·첫 배포판은 남는다.
+
+## v0.829 후속 이력 — 전용 접근 Secret/원래 API CAS·불명 CREATE/부분 이력 보존
 
 [구현·명령·복구 경계·다음 개발/시험](../../design/pilot-access-supply.md) · [검증](../../evidence/pilot-access-supply-2026-10-22.json).
 

@@ -1,6 +1,14 @@
 # GPT-5.6-Sol High 개발 인계서
 
-## v0.829 후속 현재 — 초기 API 공급 operator 수용·같은 pilot 실제 전환 잔여
+## v0.829 후속 현재 — 보정875 image 실제 공급 완료·다음은 같은 pilot DB064
+
+[실제 수용·보존·다음 개발/시험](../../design/pilot-schema064-image.md) · [검증](../../evidence/pilot-schema064-image-2026-10-22.json).
+
+공식 Containerfile/wheel7·TLS/import/ref/content/동일 ID CPU smoke·원래 UID 정리로 실제875 image 공급을 수용했다. local36 이미지·원문/이력 보존·임시5개 부재·제품4 UID/spec/Ready/기존 image5947e17 보존이다. 관련399수집/call/통과·전체0·source3974/fixture 종료·직전130/감사133·도구161 보존이다. 제품 DB/Secret/schema·제품 rollout/GPU/Unknown/DB35 변경·접촉0·마지막 실제062/867과 후보064/875를 구분한다.
+
+다음은 같은 pilot 전환 시점 보호/owner/5역할·공식062→064 migrate/check·원래 bootstrap 보존→제품 CAS/역할→API-only 초기 공급의 실제 CREATE/API CAS/native verify→중앙 reader/LWS·같은 설치 사용자 API/CLI 여정이다. 완료 image/backup/OS/reader 인증 반복·새 source/tenant/SQL/timeout Unknown 우회0·P1/P3·최종 전체 회귀·첫 배포판 미완료다.
+
+## v0.829 후속 이력 — 초기 API 공급 operator 수용·같은 pilot 실제 전환 잔여
 
 [구현·공식 명령·실제 경계·다음 개발/시험](../../design/pilot-access-supply.md) · [검증](../../evidence/pilot-access-supply-2026-10-22.json).
 

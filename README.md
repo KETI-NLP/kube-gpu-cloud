@@ -2,6 +2,12 @@
 
 ## 현재 상태
 
+최신 [보정 schema064 image 실제 반입](docs/design/pilot-schema064-image.md)은 검증된875 payload image의 TLS/containerd ref·content·같은 ID CPU smoke를 수용했다. 임시5개는 원래 UID로 정리했고 제품4 UID/spec/Ready·기존 ref는 보존했다. 관련 **399수집/call/통과**·전체0·제품/TEST 코드0·실제 DB/제품 rollout/GPU·Unknown 변경0이다. [검증](docs/evidence/pilot-schema064-image-2026-10-22.json).
+
+다음은 **같은 pilot 실제062→064 owner migrate/check → 제품 CAS rollout → API-only 공급 실제 적용·사용자 API/CLI 여정**이다. image 반입은 DB064/실제 GPU·정산 수용이 아니며 P1/P3·최종 전체 회귀·첫 배포판은 남는다.
+
+## 직전 API 초기 공급 구현 이력
+
 최신 [기존 설치 API-only 초기 공급](docs/design/pilot-access-supply.md)은 전용 immutable 접근 Secret+원래 API CAS를 기존 이력/현재 권한에 연결한다. 공유 Secret·worker3개·DB/TLS/release 원본을 보존하며 새 자격·회계·중앙 활성화는 만들지 않는다. 관련 **511수집/call/통과**(신규39)·전체0·정적7·기존wheel7/875payload다. 실제 RO로 Ready 노드2/제품4·image ref5947e17을 확인했으며 운영 적용/DB/Unknown 변경0이다. [검증](docs/evidence/pilot-access-supply-2026-10-22.json).
 
 다음은 **같은 pilot의 보정 image/실제064 owner-check 전환→공식 초기 공급의 실제 CREATE/API CAS/verify→중앙 API/CLI 사용자 여정**이다. P1 실제 GPU/독립 증거/비영 정산·다중노드와 P3 최종 수용·전체 회귀·첫 배포판은 미완료다.

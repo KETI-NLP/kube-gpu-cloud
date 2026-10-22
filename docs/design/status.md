@@ -1,4 +1,16 @@
-# v0.829 후속 현재 — 기존 설치의 API-only 초기 공급 operator·관련511 회귀 수용
+# v0.829 후속 현재 — 보정064 image 실제 반입·CPU 수용·다음은 같은 pilot DB 전환
+
+[실제 범위·image/manifest·시험·다음 개발/시험](pilot-schema064-image.md) · [검증](../evidence/pilot-schema064-image-2026-10-22.json).
+
+기존 wheel7을 재빌드하지 않고 공식 Containerfile/network none/pull false로 `local-v0829-schema064-f1f40f3`을 만들었다.875payload·제품7/의존31/CLI27/import40·Python3.12.14/nonroot/read-only/cap-drop/host mount0·current064 owner/reader/backup import를 검증하고 이전 local 이미지36개를 보존했다. 현재 주체/UID/boot/helper/권한 대조→실제 dry-run4→TLS/정확 archive/ACK·원래 server exit0→같은 importer Pod exit0와 containerd ref/content→같은 ID의 no-hostPath/no-GPU CPU smoke exit0를 수용했다. 임시5개는 원래 UID/RV로 정리하고 별도 GET으로 부재·제품4 UID/spec/Ready/옛 image ref를 확인했다.
+
+관련 기존6파일 **399수집/399 call/399통과**·1197phase·JUnit124.432초·실패/오류/skip0·경고2·원래 pytest/driver exit0·source3974 동일/새 fixture 종료다. 전체 프로젝트 수집/실행0·제품/TEST 코드0·SQL001..064/lock/원본11/동결45·도구161·직전130/감사133 보존이다. 빌드 ARG 경고1은 기존 경고다. 새 ref의 config ID85c34049와 OCI index manifest da0c7231을 구별한다.
+
+**실제 반입/CPU 수용은 제품 rollout·DB064 수용이 아니다.** 제품4개는 image5947e17·마지막 확인 schema062/867이고 live DB/schema/제품 Secret·원장/Credit/Unknown은 이번 재조회하지 않았다. 기존 helper의 containerd 검증 exec 외 제품/DB exec·DDL/새 dump·RBAC/host 설정/GPU/workload/DB35 변경·접촉0이다. 개발064/875와 실제 제품 상태를 분리한다.
+
+**다음 개발·시험:** image 공급을 반복하지 않고 보존 ref/manifest/receipt를 현재 대상과 대조→같은 pilot source/backup 현재성·실제 owner/5역할·쓰기 영향/원복 대조→공식 migrate/같은 원래 bootstrap 필요 시 멱등 재생/check의 실제062→064→제품 CAS rollout·역할 보존→API-only 초기 공급 실제 CREATE/API CAS/native verify→중앙 reader/LWS chain·같은 설치 사용자 API/CLI 발급/조회/거절/철회·제품 재시작이다. P1 원래 S1/독립 물리 증거/GPU/비영 중앙 정산·다중노드와 P3 고정 장애/key·epoch 회수/custody/RPO-RTO·최종 안정 전체 회귀·첫 배포판은 남는다. 완료 backup/OS/reader 인증 반복·fixture/404/ACK·새 source/tenant/SQL/timeout Unknown 우회0이다.
+
+# v0.829 후속 이력 — 기존 설치의 API-only 초기 공급 operator·관련511 회귀 수용
 
 [구현·명령·실제 경계·다음 개발/시험](pilot-access-supply.md) · [검증](../evidence/pilot-access-supply-2026-10-22.json).
 

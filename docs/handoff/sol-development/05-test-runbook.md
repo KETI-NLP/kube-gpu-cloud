@@ -1,6 +1,14 @@
 # 05 — 개발·시험·빌드·증거 기록 실행 안내
 
-## v0.829 후속 현재 — 초기 API 공급·기존 설치/자격 회귀·최종511
+## v0.829 후속 현재 — 실제064 image 공급/CPU와 관련399 회귀
+
+[실제 명령·시험·해석 경계·다음 개발/시험](../../design/pilot-schema064-image.md) · [검증](../../evidence/pilot-schema064-image-2026-10-22.json).
+
+기존6파일399수집/399 call/399통과·1197phase·JUnit124.432초·실패/오류/skip0·경고2·원래 pytest/driver exit0이다. source3974 전후 동일·새 /tmp/g102t.nkuwcrv8 fixture pidfile0·전체 수집/실행0·제품/TEST 코드0다. `/tmp/gp064-image.fKRBDHk2/final/command.json`의 image/install/CAS/projection/owner/이전 import 사례다. native/image/actual CPU와 합성 TEST·LOCAL TLS/새 /tmp DB를 구분한다. 보존 DB35/완료 출력 재사용0이다.
+
+별도 실제 image 검증은875 payload·의존31/CLI27/import40·비특권/read-only/network none/host mount0·owner/reader/backup import다. 실제 단계는 dry-run4·TLS/ACK/server exit0·원래 import Pod exit0/현재 containerd ref/content·같은 ID CPU exit0·임시5 UID/RV 정리/독립 부재·제품4 UID/spec/Ready/옛 ref 보존이다. 운영 DB/schema/제품 rollout·GPU/정산 수용은 아니다. 다음은 같은 pilot 실제062→064 owner/check·제품 CAS·API-only 공급/중앙 사용자 여정이며 P1/P3·최종 전체 회귀·첫 배포판은 남는다.
+
+## v0.829 후속 이력 — 초기 API 공급·기존 설치/자격 회귀·최종511
 
 [계약·공식 명령·초기 실패·다음 개발/시험](../../design/pilot-access-supply.md) · [검증](../../evidence/pilot-access-supply-2026-10-22.json).
 
