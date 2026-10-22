@@ -1,6 +1,16 @@
 # 06 — 환경·보존·실제 시험·장애 복구 인계
 
-## v0.829 후속 현재 — 기존 archive의064 전환 수용·live 전환과 분리
+## v0.829 후속 현재 — 공식 offline upgrade 절차·실제 pilot 적용 경계
+
+[운영·재현·결과](../../design/installed-pilot-upgrade.md) · [검증](../../evidence/installed-pilot-upgrade-2026-10-22.json) · [남은 작업](04-remaining-work.md).
+
+공식 설치 verifier의 기존 wheel/uv/python/project-root/dependency-requirements/dependency-wheelhouse/output 인자에 `--upgrade-from-wheel-dir`의 보존062 wheel set만 추가한다. 다른 journey depth와 배타적이며 새 /tmp DB·test TLS·분리역할5를 생성한다. 제품 migrate/bootstrap/check·snapshot/verifier는 실제 이전/현재 설치물의 CLI만 실행한다. 기존 Credit을 새로 생성하지 않고 구버전 check·계획 DB 재시작/지문·역할 보존을 검사한다. actual DSN/키/DB 주소를 이 fixture 명령에 넣지 않는다.
+
+provision_pilot_roles는 기존 migrator의 세션 잠금을 재사용한다. owner/role 검사를 건너뛰거나 check에서 권한을 수리하지 않는다. DDL/GRANT 각각의 직렬화이며 CLI 전체 단일 transaction·복구 activation이 아니다. 관련226통과/전체0·별도 installed CLI 전환1회·보호 자료/직전83봉인·감사90 보존이다. 이번 실제 클러스터/host/live DB 재조회·변경·새 dump/반입/rollout0·마지막 실제062/image5947e17/867이다. 직전 승인 실제 archive/그064 격리 복원 데이터는 재시작/덮어쓰기하지 않았다.
+
+다음은 최신 backup/custody·동일 시점 복구 보호→같은 pilot 실제062→064 owner migrate/check·API-only 공급/CAS·실제 LWS reader 발급/실조회/거절/철회·재시작이다. 기존 민감 dump 목적지 거절은 재시도/우회하지 않는다. P1 실제 source-S1/GPU/비영 정산·다중노드와 P3 고정 장애/외부 custody/RPO-RTO/최종 전체 회귀는 남는다. DB35 시작/접속/migrate/신호·Unknown SQL/timeout 해제0·첫 배포판 미완료다.
+
+## v0.829 후속 이력 — 기존 archive의064 전환 수용·live 전환과 분리
 
 [운영·복원 계약·결과](../../design/restore-database-upgrade.md) · [검증](../../evidence/restore-database-upgrade-062-2026-10-22.json) · [남은 작업](04-remaining-work.md).
 

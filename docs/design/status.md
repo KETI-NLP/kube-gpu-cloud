@@ -1,4 +1,14 @@
-# v0.829 후속 현재 — 실제 기존062 백업의064 격리 전환·보존 검증 완료
+# v0.829 후속 현재 — 공식 offline062→064 설치 전환·역할 경쟁 보정 수용
+
+[구현·운영·실제 경계·다음 개발/시험](installed-pilot-upgrade.md) · [검증](../evidence/installed-pilot-upgrade-2026-10-22.json).
+
+기존 공식 설치 verifier에 명시062 wheel set의 upgrade journey를 연결했다. 각각 새 offline 환경의 이전/현재 CLI로 owner migrate/bootstrap/check→source snapshot→동시 migrate2→보존·구버전 check 거절→같은 bootstrap/Credit 재생→역할5/check·DB 재시작을 검증한다. DDL 잠금 밖의 역할 provisioning 우회를 red1로 재현하고 기존 migrator 세션 잠금을 재사용했다. 새 상태/회계/권위/SQL0·현재 owner 검사/readonly check/불변 이력·원자 회계 경계는 유지한다.
+
+**최종 관련10파일226수집/실제 call226/통과226(신규36·기존190)·678phase·347.887초·실패/오류/skip0·경고2·원래 pytest/driver exit0**다. 별도 실제 설치 두 버전의 공식 CLI 전환1회도 exit0·source/wheel SHA 불변·역할5/경쟁2/기존 bootstrap·Credit 중복0/계획 DB 재시작 보존·LOCAL TLS76이다. 합성 fixture/로컬 설치 수용이며 managed DB/운영 GPU·비영 사용량 정산이 아니다. 전체 수집/실행0·후보/red/99통과 합산0·정적8 exit0·source3946 고정/874payload·서버wheel1+기존6·SQL001..064/lock/원본11/동결45/직전83·감사90 보존이다. 이번 actual 재조회/DB/host/GPU/RBAC/Unknown/rollout/새 dump0·마지막 실제062/image5947e17/867 보존이다.
+
+**다음 개발·시험:** 최신 backup/custody·동일 시점 복구 보호→같은 pilot 실제062→064 DB-owner migrate/check·API-only 공급/CAS→전용 reader 현재 신원/권한·LWS UID chain·공식 API/CLI 발급/실조회/거절/철회·재시작이다. 기존 민감 dump 목적지 거절은 우회/재시도하지 않았다. P1 원래 source-S1/GPU/LWS 비영 중앙 정산·지원 다중노드와 P3 고정 규모/동시·in-flight 장애·외부 custody/RPO-RTO·최종 안정 전체 회귀는 남는다. 완료 archive/같은 승인 반복·DB35/Unknown 우회0·**첫 배포판/RC 미완료**다.
+
+# v0.829 후속 이력 — 실제 기존062 백업의064 격리 전환·보존 검증 완료
 
 [계약·구현·실제 경계·다음 개발/시험](restore-database-upgrade.md) · [검증](../evidence/restore-database-upgrade-062-2026-10-22.json).
 

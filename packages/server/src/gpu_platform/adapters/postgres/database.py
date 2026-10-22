@@ -344,7 +344,10 @@ def provision_pilot_roles(dsn: str, principals: dict[str, str]):
         "serving-scope-worker",
     } or len(set(principals.values())) != len(principals):
         raise ValueError("exact distinct pilot database principals required")
-    with psycopg.connect(dsn, autocommit=True) as connection:
+    # Reuse the migrator's session lock: concurrent migration CLIs must not
+    # interleave catalog GRANT/REVOKE/default-privilege updates with each other
+    # or DDL. Owner/current-role checks below still precede every mutation.
+    with migration_connection(dsn) as connection:
         roles = connection.execute(
             "SELECT rolname,rolsuper,rolinherit,rolcreaterole,rolcreatedb,rolcanlogin,rolreplication,rolbypassrls "
             "FROM pg_roles WHERE rolname=ANY(%s)",

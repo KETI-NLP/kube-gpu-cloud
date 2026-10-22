@@ -13,7 +13,9 @@ import socket
 import struct
 import subprocess
 import tempfile
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
+from typing import cast
 from uuid import uuid4
 
 if __package__:
@@ -32,6 +34,57 @@ PROCESS_ROLES = (
     "serving-scope-worker",
 )
 MAX_OUTPUT = 1024 * 1024
+
+INSTALLED_SCHEMA = """import json
+from gpu_platform.adapters.postgres.database import expected_migrations
+from gpu_platform.entrypoints.deployment_config import SCHEMA_VERSION
+print(json.dumps(dict(schema_version=SCHEMA_VERSION,migrations=expected_migrations())))
+"""
+
+
+def _validate_previous_profile(profile):
+    from gpu_platform.entrypoints.restore_database_upgrade import _source_migrations
+
+    if (
+        not isinstance(profile, dict)
+        or set(profile) != {"schema_version", "migrations"}
+        or type(profile["schema_version"]) is not int
+        or profile["schema_version"] != 62
+        or profile["migrations"] != _source_migrations(62)
+    ):
+        raise ValueError("exact installed schema062 migration profile required")
+
+
+def _validate_upgrade(result):
+    denied = (
+        "normal_process_start_allowed",
+        "credential_issuance_allowed",
+        "execution_dispatch_allowed",
+        "unknown_state_release_authorized",
+        "cluster_contacted",
+        "host_changed",
+        "support_accepted",
+    )
+    if (
+        result.get("source_schema_version") != 62
+        or result.get("target_schema_version") != 64
+        or result.get("migrations_appended") != 2
+        or result.get("new_empty_table_count") != 0
+        or any(
+            result.get(key) is not True
+            for key in (
+                "historical_state_preserved",
+                "ledger_recomputed",
+                "credit_recomputed",
+                "balance_recomputed",
+                "restore_quarantined",
+                "database_read_only",
+            )
+        )
+        or any(result.get(key) is not False for key in denied)
+    ):
+        raise ValueError("installed upgrade preservation or quarantine contract changed")
+
 
 CERTIFICATE_SCRIPT = r"""import os,sys
 from datetime import UTC,datetime,timedelta
@@ -126,7 +179,17 @@ def _write(path: Path, value: bytes | str, mode: int = 0o600) -> Path:
     return path
 
 
-def _run(command, *, env, success=True, private=()):
+def _run(command, *, env, success=True, private=(), phase="database"):
+    if phase not in {
+        "database",
+        "upgrade.previous.migrate",
+        "upgrade.previous.bootstrap",
+        "upgrade.previous.check",
+        "upgrade.snapshot",
+        "upgrade.current.migrate",
+        "upgrade.verify",
+    }:
+        raise ValueError("invalid database journey phase")
     try:
         result = subprocess.run(
             [str(item) for item in command],
@@ -142,12 +205,12 @@ def _run(command, *, env, success=True, private=()):
     if len(output) > MAX_OUTPUT or any(value.encode() in output for value in private):
         raise ValueError("installed pilot database subprocess output was unsafe")
     if (result.returncode == 0) is not success:
-        raise ValueError("installed pilot database subprocess result changed")
+        raise ValueError("installed pilot database subprocess result changed: " + phase)
     return result.stdout
 
 
-def _json_command(command, *, env, private=()):
-    raw = _run(command, env=env, private=private)
+def _json_command(command, *, env, private=(), phase="database"):
+    raw = _run(command, env=env, private=private, phase=phase)
     try:
         value = json.loads(raw)
     except (UnicodeDecodeError, json.JSONDecodeError):
@@ -361,6 +424,8 @@ def verify_release_pilot_database_journey(
     include_process=False,
     include_host=False,
     include_recovery=False,
+    previous_environment=None,
+    previous_manifest=None,
 ):
     environment = Path(environment).resolve()
     root = Path(root).resolve()
@@ -376,6 +441,15 @@ def verify_release_pilot_database_journey(
     server = environment / "bin/gpu-platform-server"
     bootstrap_command = environment / "bin/gpu-platform-bootstrap"
     deploy = environment / "bin/gpu-platform-deploy"
+    if (previous_environment is None) != (previous_manifest is None):
+        raise ValueError("previous environment and manifest must be supplied together")
+    previous = Path(previous_environment).resolve() if previous_environment is not None else None
+    if previous is not None:
+        if previous == environment:
+            raise ValueError("separate previous and current installations required")
+        _validate_previous_profile(
+            _json_command([previous / "bin/python", "-c", INSTALLED_SCHEMA], env=env)
+        )
     ca = root / "database-ca.pem"
     key = root / "database.key"
     _run([installed_python, "-c", CERTIFICATE_SCRIPT, ca, key], env=env)
@@ -386,6 +460,7 @@ def verify_release_pilot_database_journey(
     database_fixture = tempfile.TemporaryDirectory(prefix="gp-pilot-db-", dir="/tmp")
     postgres = LocalPostgres(Path(database_fixture.name))
     owner_dsn = postgres.start()
+    postgres_started = True
     proxy = None
     sentinel = None
     try:
@@ -536,14 +611,114 @@ def verify_release_pilot_database_journey(
         config = _write(root / "pilot.json", json.dumps(config_value, sort_keys=True))
         spec = _write(root / "operating-bootstrap.json", json.dumps(_bootstrap_spec(issuer)))
         plan = _json_command([deploy, "plan", "--config", config], env=env, private=private_values)
+        upgrade = None
+        if previous is not None:
+            old_manifest = _write(
+                root / "previous-release.json", json.dumps(previous_manifest, sort_keys=True), 0o644
+            )
+            old_config = {
+                **config_value,
+                "schema_version": 62,
+                "release": {
+                    **cast(dict[str, str], config_value["release"]),
+                    "manifest_file": str(old_manifest),
+                    "manifest_sha256": hashlib.sha256(old_manifest.read_bytes()).hexdigest(),
+                },
+            }
+            previous_config = _write(root / "previous-pilot.json", json.dumps(old_config))
+            old_server = previous / "bin/gpu-platform-server"
+            old_bootstrap = previous / "bin/gpu-platform-bootstrap"
+            old_migrated = _json_command(
+                [old_server, "migrate", "--config", previous_config],
+                env=env,
+                private=private_values,
+                phase="upgrade.previous.migrate",
+            )
+            if old_migrated.get("schema_version") != 62:
+                raise ValueError("previous installed migration did not produce schema062")
+            bootstrap = _json_command(
+                [old_bootstrap, "apply", "--config", previous_config, "--spec", spec],
+                env=env,
+                private=private_values,
+                phase="upgrade.previous.bootstrap",
+            )
+            old_checked = _json_command(
+                [old_server, "check", "--config", previous_config],
+                env=env,
+                private=private_values,
+                phase="upgrade.previous.check",
+            )
+            if (
+                old_checked.get("schema_version") != 62
+                or old_checked.get("database_roles_ready") != 5
+            ):
+                raise ValueError("previous installed database roles were not ready")
+            snapshot = root / "upgrade-source.json"
+            before = _json_command(
+                [
+                    deploy,
+                    "restore-database-upgrade-snapshot",
+                    "--source-schema-version",
+                    "62",
+                    "--database-credential",
+                    dsn_files["migration"],
+                    "--output",
+                    snapshot,
+                ],
+                env=env,
+                private=private_values,
+                phase="upgrade.snapshot",
+            )
+            _run(
+                [server, "check", "--config", config],
+                env=env,
+                success=False,
+                private=private_values,
+            )
+            with ThreadPoolExecutor(max_workers=2) as pool:
+                results = list(
+                    pool.map(
+                        lambda _: _json_command(
+                            [server, "migrate", "--config", config],
+                            env=env,
+                            private=private_values,
+                            phase="upgrade.current.migrate",
+                        ),
+                        range(2),
+                    )
+                )
+            if results[0] != results[1]:
+                raise ValueError("concurrent installed migrators returned different results")
+            verify_command = [
+                deploy,
+                "verify-restored-database-upgrade",
+                "--database-credential",
+                dsn_files["migration"],
+                "--snapshot",
+                snapshot,
+                "--snapshot-sha256",
+                before["snapshot_sha256"],
+            ]
+            preserved = _json_command(
+                verify_command, env=env, private=private_values, phase="upgrade.verify"
+            )
+            _validate_upgrade(preserved)
+            _run(
+                [old_server, "check", "--config", previous_config],
+                env=env,
+                success=False,
+                private=private_values,
+            )
+            upgrade = (verify_command, preserved)
         migrated = _json_command(
             [server, "migrate", "--config", config], env=env, private=private_values
         )
-        bootstrap = _json_command(
-            [bootstrap_command, "apply", "--config", config, "--spec", spec],
-            env=env,
-            private=private_values,
-        )
+        if previous is None:
+            bootstrap = _json_command(
+                [bootstrap_command, "apply", "--config", config, "--spec", spec],
+                env=env,
+                private=private_values,
+            )
         replay = _json_command(
             [bootstrap_command, "apply", "--config", config, "--spec", spec],
             env=env,
@@ -587,6 +762,32 @@ def verify_release_pilot_database_journey(
             ),
         }
         _validate(plan, migrated, bootstrap, replay, checked, probe, stable)
+        if upgrade is not None:
+            verify_command, preserved = upgrade
+            if _json_command(verify_command, env=env, private=private_values) != preserved:
+                raise ValueError("installed upgrade state changed after bootstrap replay")
+            original_pid = int((postgres.data / "postmaster.pid").read_text().splitlines()[0])
+            postgres.stop()
+            postgres_started = False
+            postgres.start()
+            postgres_started = True
+            restarted_pid = int((postgres.data / "postmaster.pid").read_text().splitlines()[0])
+            if restarted_pid == original_pid:
+                raise ValueError("planned fixture restart did not replace PostgreSQL")
+            if (
+                _json_command(verify_command, env=env, private=private_values) != preserved
+                or _json_command(
+                    [server, "check", "--config", config], env=env, private=private_values
+                )
+                != checked
+                or _json_command(
+                    [installed_python, "-c", DATABASE_PROBE, probe_input],
+                    env=env,
+                    private=private_values,
+                )
+                != probe
+            ):
+                raise ValueError("installed upgrade state or roles changed across restart")
         with socket.create_connection(("127.0.0.1", proxy.port), timeout=3) as connection:
             connection.sendall(struct.pack("!II", 8, 196608))
             if connection.recv(1) != b"":
@@ -621,6 +822,24 @@ def verify_release_pilot_database_journey(
             "cluster_contacted": False,
             "gpu_execution_attempted": False,
         }
+        if upgrade is not None:
+            result = {
+                **result,
+                "contract": "gpu-platform-release-pilot-upgrade-journey/v1",
+                "source_schema_version": 62,
+                "previous_release_manifest_sha256": hashlib.sha256(
+                    old_manifest.read_bytes()
+                ).hexdigest(),
+                "previous_installed_migration_bootstrap_check": True,
+                "current_check_rejected_before_upgrade": True,
+                "old_check_rejected_after_upgrade": True,
+                "installed_concurrent_migrators": 2,
+                "historical_state_preserved_before_and_after_bootstrap_replay": True,
+                "bootstrap_and_credit_not_recreated_on_upgrade": True,
+                "planned_database_restart_verified": True,
+                "restore_activation": False,
+                "unknown_state_release_authorized": False,
+            }
         if include_process or include_host or include_recovery:
             if __package__:
                 from scripts.release_pilot_process_journey import (
@@ -663,7 +882,8 @@ def verify_release_pilot_database_journey(
             sentinel.close()
         if proxy is not None:
             proxy.close()
-        postgres.stop()
+        if postgres_started:
+            postgres.stop()
         database_fixture.cleanup()
 
 

@@ -1,6 +1,16 @@
 # 05 — 개발·시험·빌드·증거 기록 실행 안내
 
-## v0.829 후속 현재 — 명시062 복원 upgrade·실제 기존 archive 보존
+## v0.829 후속 현재 — 공식 두 설치물 upgrade·역할 경쟁/재시작 회귀
+
+[계약·재현·실제/합성 경계](../../design/installed-pilot-upgrade.md) · [검증](../../evidence/installed-pilot-upgrade-2026-10-22.json).
+
+**최종10파일226수집/실제 call226/통과226(신규36·기존190)·678phase·JUnit347.887초·실패/오류/skip0·경고2·원래 pytest/driver exit0**다. 전체 수집/실행0이다. 신규 test_release_pilot_upgrade_journey.py와 기존 release_pilot_database_journey/release_install_smoke/pilot_deployment/restore_database_upgrade_062/restore_database_upgrade/restore_database_audit/release_pilot_process_journey/release_pilot_host_journey/release_pilot_recovery_journey를 실행했다. source3946 전후 동일·새 /tmp/g92t.KVLwQu2m fixture 종료 pidfile0이다.
+
+별도 공식 CLI `scripts/verify_release_install.py --upgrade-from-wheel-dir …`1회는 이전062/현재064를 각각 offline 설치한 뒤 역할5·동시 migrator2·snapshot/지문 보존·기존 bootstrap/Credit 중복0·전환 전후 잘못된 버전 check 거절·계획 DB 재시작·LOCAL TLS76을 검증했다. 실제 이전 코드/SQL001..062를 사용했고 합성 현재 코드를 과거 코드로 치환하지 않았다. 이는 새 /tmp 합성 운영 bootstrap의 로컬 설치 수용이며 actual managed DB/GPU/비영 사용량 정산 수용이 아니다. pytest226과 합산하지 않는다.
+
+잠금 우회 red1실패·보정 candidate99통과·초기 installed 후보2실패(두 번째 current.migrate/source pin false)는 별도 보존·합산0이다. 최종 정적8 exit0·서버wheel1/기존6 SHA·874payload/RECORD/metadata/deps/CLI·SQL001..064/lock/원본11/동결45/직전83·감사90을 대조했다. 이번 actual 호출/변경0이다. 다음 시험은 최신 backup 보호와 실제 owner migrate/check·공식 공급/CAS·LWS reader API/CLI 여정, P1/P3 실제 수용·최종 안정 전체 회귀다. DB35/Unknown 우회0이다.
+
+## v0.829 후속 이력 — 명시062 복원 upgrade·실제 기존 archive 보존
 
 [계약·시험 목록·실제/합성 경계](../../design/restore-database-upgrade.md) · [검증](../../evidence/restore-database-upgrade-062-2026-10-22.json).
 

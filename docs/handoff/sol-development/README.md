@@ -1,6 +1,12 @@
 # GPT-5.6-Sol High 개발 인계서
 
-## v0.829 후속 현재 — 실제 기존062 백업의064 격리 upgrade 수용
+## v0.829 후속 현재 — 공식 offline062→064 설치 전환과 역할 잠금 보정
+
+[구현·실제 경계·다음 개발/시험](../../design/installed-pilot-upgrade.md) · [검증](../../evidence/installed-pilot-upgrade-2026-10-22.json) · [필수 잔여](04-remaining-work.md).
+
+기존 설치 verifier의 `--upgrade-from-wheel-dir`로 두 실제 설치물의 CLI→새 /tmp DB·역할5/동시 migrate2/기존 bootstrap·Credit 중복0/구버전 check 거절/재시작을 수용했다. 역할 provisioning은 기존 migrator 잠금을 재사용하며 별도 권위/회계/SQL0이다. 관련10파일226수집/call/통과(신규36)·678phase/exit0·전체0·별도 installed CLI 전환1회·874payload/서버wheel1+기존6·보호 자료/감사90이다. 실제 pilot/managed DB 호출·변경0·마지막 실제062/image5947e17/867 보존이다. 다음은 최신 backup 보호→실제062→064 owner migrate/check·공식 공급/CAS·같은 설치 LWS reader 발급/실조회/거절/철회·재시작이다. P1/P3·최종 전체 회귀·첫 배포판은 미완료다.
+
+## v0.829 후속 이력 — 실제 기존062 백업의064 격리 upgrade 수용
 
 [구현·실제 경계·다음 개발/시험](../../design/restore-database-upgrade.md) · [검증](../../evidence/restore-database-upgrade-062-2026-10-22.json) · [필수 잔여](04-remaining-work.md).
 

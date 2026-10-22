@@ -396,6 +396,57 @@ def _write_new(path, value):
         os.close(descriptor)
 
 
+def _install_previous_release(
+    directory, root, uv, python, requirements, dependencies, dependency_manifest, env
+):
+    """Stage supplied old wheels by hash; never substitute current source as old code."""
+    manifest = wheel_manifest(directory)
+    if manifest["python_version"] != platform.python_version():
+        raise ValueError("previous release Python version changed")
+    staged = root / "previous-wheels"
+    wheels = _stage_wheels(sorted(directory.glob("*.whl")), staged, manifest["packages"].values())
+    environment = root / "previous-venv"
+    _run([uv, "venv", "--python", python, environment], env=env)
+    installed_python = environment / "bin/python"
+    _run(
+        [
+            uv,
+            "pip",
+            "install",
+            "--offline",
+            "--no-index",
+            "--find-links",
+            dependencies,
+            "--require-hashes",
+            "--no-deps",
+            "--python",
+            installed_python,
+            "--requirements",
+            requirements,
+        ],
+        env=env,
+    )
+    _run(
+        [uv, "pip", "install", "--offline", "--no-deps", "--python", installed_python, *wheels],
+        env=env,
+    )
+    raw = _run([installed_python, "-c", PROBE, json.dumps(MODULES, sort_keys=True), ""], env=env)
+    try:
+        probe = json.loads(raw)
+    except (UnicodeDecodeError, json.JSONDecodeError):
+        raise ValueError("invalid previous release install probe output") from None
+    entries = _validate_probe(probe, manifest, dependency_manifest)
+    _validate_runtime_wheel_imports(probe, staged)
+    _run([uv, "pip", "check", "--python", installed_python], env=env)
+    for entry in entries:
+        executable = environment / "bin" / entry
+        _regular_executable(executable)
+        _run([executable, "--help"], env=env)
+    if wheel_manifest(directory) != manifest:
+        raise ValueError("previous release wheels changed during install")
+    return environment, manifest
+
+
 def verify_release_install(
     wheel_dir,
     uv,
@@ -412,6 +463,7 @@ def verify_release_install(
     run_pilot_recovery_journey=False,
     run_populated_recovery_journey=False,
     run_disposition_recovery_journey=False,
+    upgrade_from_wheel_dir=None,
 ):
     wheel_dir = Path(wheel_dir).resolve()
     uv = Path(uv).resolve()
@@ -432,6 +484,7 @@ def verify_release_install(
         run_pilot_recovery_journey,
         run_populated_recovery_journey,
         run_disposition_recovery_journey,
+        upgrade_from_wheel_dir is not None,
     )
     if any(journey_depths) and not complete_wheelhouse:
         raise ValueError("release journey requires the complete dependency wheelhouse")
@@ -448,6 +501,12 @@ def verify_release_install(
     if dependency_site is not None and not dependency_site.is_dir():
         raise ValueError("release dependency site is unavailable")
     source_wheels = sorted(wheel_dir.glob("*.whl"))
+    previous_directory = (
+        Path(upgrade_from_wheel_dir).resolve() if upgrade_from_wheel_dir is not None else None
+    )
+    if previous_directory == wheel_dir:
+        raise ValueError("separate previous and current wheel directories required")
+    previous_manifest = None
     journey = None
     with tempfile.TemporaryDirectory(prefix="gpu-platform-release-install-", dir="/tmp") as raw:
         root = Path(raw)
@@ -546,6 +605,18 @@ def verify_release_install(
             executable = environment / "bin" / entry
             _regular_executable(executable)
             _run([executable, "--help"], env=smoke_env)
+        previous_environment = None
+        if previous_directory is not None:
+            previous_environment, previous_manifest = _install_previous_release(
+                previous_directory,
+                root,
+                uv,
+                python,
+                staged_requirements,
+                staged_dependency_wheelhouse,
+                dependency_manifest,
+                command_env,
+            )
         if (
             run_user_journey
             or run_execution_journey
@@ -576,6 +647,7 @@ def verify_release_install(
             or run_pilot_process_journey
             or run_pilot_host_journey
             or run_pilot_recovery_journey
+            or previous_environment is not None
         ):
             if __package__:
                 from scripts.release_pilot_database_journey import (
@@ -598,7 +670,14 @@ def verify_release_install(
                 ),
                 include_host=run_pilot_host_journey or run_pilot_recovery_journey,
                 include_recovery=run_pilot_recovery_journey,
+                previous_environment=previous_environment,
+                previous_manifest=previous_manifest,
             )
+        if (
+            previous_directory is not None
+            and wheel_manifest(previous_directory) != previous_manifest
+        ):
+            raise ValueError("previous release wheels changed during upgrade verification")
         if (
             complete_wheelhouse
             and _bounded_regular(project_root / "uv.lock", MAX_REQUIREMENTS, allow_group_write=True)
@@ -634,7 +713,10 @@ def verify_release_install(
         "release_candidate_accepted": False,
     }
     if journey is not None:
-        if run_disposition_recovery_journey:
+        if previous_directory is not None:
+            journey_contract = "gpu-platform-installed-release-pilot-upgrade-journey/v1"
+            journey_key = "pilot_upgrade_journey"
+        elif run_disposition_recovery_journey:
             journey_contract = "gpu-platform-installed-release-disposition-recovery-journey/v1"
             journey_key = "disposition_recovery_journey"
         elif run_populated_recovery_journey:
@@ -687,6 +769,11 @@ def main():
     parser.add_argument("--run-pilot-recovery-journey", action="store_true")
     parser.add_argument("--run-populated-recovery-journey", action="store_true")
     parser.add_argument("--run-disposition-recovery-journey", action="store_true")
+    parser.add_argument(
+        "--upgrade-from-wheel-dir",
+        type=Path,
+        help="Offline schema062 wheel set for the same fixture upgrade journey",
+    )
     parser.add_argument("--output", type=Path)
     args = parser.parse_args()
     if args.runtime_image_id:
@@ -695,7 +782,13 @@ def main():
             for key, value in vars(args).items()
             if key.startswith("run_")
             or key
-            in {"python", "dependency_site", "dependency_requirements", "dependency_wheelhouse"}
+            in {
+                "python",
+                "dependency_site",
+                "dependency_requirements",
+                "dependency_wheelhouse",
+                "upgrade_from_wheel_dir",
+            }
         ):
             parser.error("runtime image requires project-root and excludes venv/journey options")
         result = verify_release_runtime_image(
@@ -720,6 +813,7 @@ def main():
             run_pilot_recovery_journey=args.run_pilot_recovery_journey,
             run_populated_recovery_journey=args.run_populated_recovery_journey,
             run_disposition_recovery_journey=args.run_disposition_recovery_journey,
+            upgrade_from_wheel_dir=args.upgrade_from_wheel_dir,
         )
     encoded = json.dumps(result, sort_keys=True, separators=(",", ":")).encode() + b"\n"
     if args.output:

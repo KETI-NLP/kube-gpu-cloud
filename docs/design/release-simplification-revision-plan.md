@@ -1,6 +1,14 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
-## v0.829 후속 현재 — TEST 전용 populated 조건과 실제062 복원 프로필 분리
+## v0.829 후속 현재 — 개인 upgrade driver 대신 기존 공식 설치 경로 재사용
+
+[구현·실제 한계·다음 개발/시험](installed-pilot-upgrade.md) · [검증](../evidence/installed-pilot-upgrade-2026-10-22.json).
+
+기존 verifier의 `--upgrade-from-wheel-dir`로 이전062/현재064를 각각 offline 설치하고 같은 DB의 공식 migrate/bootstrap/check·역할·Credit 중복 방지·구버전 거절·재시작을 수용했다. 별도 migrator/회계/권위 대신 기존 snapshot/verifier와 세션 잠금을 재사용한다. 잠금 밖 역할 provisioning red1을 보정했으며 전체 CLI 단일 transaction이나 actual 운영 DB 수용으로 확대하지 않는다. 고정 진단 단계만 공개하고 DSN/argv/원문 stderr는 출력하지 않는다.
+
+관련10파일226수집/call/통과(신규36)/678phase/347.887초/exit0·전체0, 별도 공식 installed CLI 전환1회·역할5/경쟁2/LOCAL TLS76·source3946/874payload·서버wheel1+기존6/정적8·보호 자료/감사90이다. 이번 actual 호출/변경/rollout0·마지막 실제062/image5947e17/867 보존이다. 다음은 최신 backup 보호→실제 owner migrate/check·API-only 공급/CAS·같은 설치 LWS reader 여정이며, P1 실제 S1/GPU/비영 정산·다중노드와 P3 고정 장애/custody/RPO-RTO/최종 전수는 남는다. 완료 archive/같은 승인 반복·DB35/Unknown 우회0·첫 배포판 미완료다.
+
+## v0.829 후속 이력 — TEST 전용 populated 조건과 실제062 복원 프로필 분리
 
 [최소 구현·실제 경계·다음 시험](restore-database-upgrade.md) · [검증](../evidence/restore-database-upgrade-062-2026-10-22.json).
 
