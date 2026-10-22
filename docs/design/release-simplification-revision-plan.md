@@ -1,6 +1,14 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
-## v0.829 후속 현재 — R4 기존 공급 이력을 재사용한 실제 runtime 전환
+## v0.829 후속 현재 — R4 기존 역할 복원의 직접 catalog 대조·개인 호출 제거
+
+[구현·실제 결과·다음 개발/시험](pilot-database-privilege-audit.md) · [검증](../evidence/pilot-database-privilege-audit-2026-10-23.json).
+
+기존 역할/backup/격리 복원/재시작을 재사용해 owner·ACL·default ACL을 직접 대조하고 공식 CLI를 연결했다. 새 회계/권위나 운영 DB 수리0이다. DB 자체 ACL만 새 자기 fixture에 복원하고 object/default ACL 차이는 거절한다. PGHOSTADDR/PGSERVICE의 접속 우회와 전역 /tmp TEST의 타 작업 오인을 분리했다. 관련 고유189통과(주186+TLS 보완3)/원시192수집/전체0·실제 current catalog/보존본 로컬 복원·재시작/역할5/149지문 일치·원래 제품/Credit/Unknown 보존이다.
+
+운영 password/membership·외부 원문/key/epoch/custody/RPO-RTO와 GPU 수용으로 확대하지 않는다. 다음은 P1 원래 적격 복구/구체 위험 분리→실제 LWS/GPU 비영 중앙 정산·다중노드/P2 live, P3 고정 규모/동시/in-flight·운영 공동 복구·최종 전수/RC다. 완료 공급/이번 로컬 복원을 반복하지 않으며 **첫 배포판 미완료**다.
+
+## v0.829 후속 이력 — R4 기존 공급 이력을 재사용한 실제 runtime 전환
 
 [계약·실제 결과·다음 개발/시험](pilot-access-runtime-transition.md) · [검증](../evidence/pilot-access-runtime-transition-2026-10-23.json).
 

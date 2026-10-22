@@ -1,6 +1,12 @@
 # GPT-5.6-Sol High 개발 인계서
 
-## v0.829 후속 현재 — reader/runtime 이력 결속·실제 전환 수용
+## v0.829 후속 현재 — 현재 catalog/실제 사본 로컬 복원 대조
+
+[구현·실제 결과·다음 개발/시험](../../design/pilot-database-privilege-audit.md) · [검증](../../evidence/pilot-database-privilege-audit-2026-10-23.json).
+
+소유권/ACL/기본 ACL 직접 비교와 공식 capture/restore CLI를 연결했다. 관련 고유189수집/189통과(신규42)/전체0이며 원시192수집/주3TLS skip·동일 소스 보완3통과를 구분한다. 실제 현재 catalog와 보존064 사본의 로컬 복원/재시작·역할5/149지문 일치·원래 DB/Credit/Unknown/제품 보존을 수용했다. managed 복구·password/membership·key/epoch·RPO/RTO·GPU 정산 수용은 아니다. 다음 P1 적격 원래 복구/구체 위험 분리→실제 LWS/GPU/다중노드/P2 live와 P3 운영 공동 복구/동시/in-flight/최종 전수가 남으며 **첫 배포판 미완료**다.
+
+## v0.829 후속 이력 — reader/runtime 이력 결속·실제 전환 수용
 
 [구현·실제 결과·다음 개발/시험](../../design/pilot-access-runtime-transition.md) · [검증](../../evidence/pilot-access-runtime-transition-2026-10-23.json).
 

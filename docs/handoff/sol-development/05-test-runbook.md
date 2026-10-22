@@ -1,6 +1,16 @@
 # 05 — 개발·시험·빌드·증거 기록 실행 안내
 
-## v0.829 후속 현재 — runtime 전환·관련444/실제 dry-run5·CAS5
+## v0.829 후속 현재 — catalog/로컬 복원·관련 고유189
+
+[공식 CLI·범위·실제 입력/로컬 구분](../../design/pilot-database-privilege-audit.md) · [검증](../../evidence/pilot-database-privilege-audit-2026-10-23.json).
+
+최종7파일 고유189수집/189통과(신규42/기존147)다. `/tmp/gp-privilege-audit.oPRxwgxb/final-complete`는189수집/186통과/3TLS skip·JUnit525.545초, `final-tls`는 같은 소스의 해당3수집/3통과·14.564초다. 원시 수집192·통과189·skip기록3/미검증0·576phase·두 pytest/driver exit0·경고 각2/2종·source4025 동일이다. 두 시간을 단일 wall time으로 쓰지 않는다. 전체 프로젝트0·새 /tmp fixture pidfile0·35DB 접촉0이다.
+
+catalog drift/기본 ACL 누락·입력/SQL/역할/ambient routing 거절·경쟁·실제 SIGTERM/자기 경로 정리/새 process·재시작 전후 거절을 시험했다. 전역 /tmp TEST1 실패와 중단/초기 SQL·recorder 후보는 합산0이며 원래 기록을 보존한다. 별도 실제는 current catalog TLS READ ONLY와 기존064 사본의 새 /tmp CLI 복원/재시작·역할5/149지문 일치다. 감사294 SHA `24c1affbcc51cc420ca9fa3ac3861a575149998baa11193aa194cbdf7fa24ad0`·직전903/31/도구161/877 payload 보존이다.
+
+다음은 P1 원래 적격 복구/구체 위험 분리·실제 LWS/GPU 비영 중앙 정산·다중노드/P2 live와 P3 운영 자격/외부 공동 복구·고정 규모/동시/in-flight/custody/RPO-RTO·최종 전체 회귀/RC다. 완료 image 전환·이번 로컬 catalog 복원을 반복하지 않는다.
+
+## v0.829 후속 이력 — runtime 전환·관련444/실제 dry-run5·CAS5
 
 [공식 명령·계약·시험/미완료 구분](../../design/pilot-access-runtime-transition.md) · [검증](../../evidence/pilot-access-runtime-transition-2026-10-23.json).
 

@@ -1,6 +1,16 @@
 # 06 — 환경·보존·실제 시험·장애 복구 인계
 
-## v0.829 후속 현재 — 실제 제품 image 전환·새 완료 부모 보존
+## v0.829 후속 현재 — 현재 권한 snapshot·실제 사본 로컬 복원 보존
+
+[공식 명령·현재 pin·미완료 조건](../../design/pilot-database-privilege-audit.md) · [검증](../../evidence/pilot-database-privilege-audit-2026-10-23.json).
+
+제품580/image f542c21e/완료 runtime 부모32e2fe5c/head8ca52004는 보존했다. 현재 catalog를 기존 owner 자격으로 TLS READ ONLY 수집하고, 이전 보존064 manifest d24909d8/dump14770355를 공식 CLI로 새 /tmp DB에 복원했다. 재시작 뒤 owner/ACL/default ACL·역할5·149지문 일치와 원래 catalog/DB UID06a7eb90·제품 UID/spec/Ready4·Secret/source/Unknown 보존을 확인했다. 운영 DB/권한/host/GPU·새 live dump/자격 사본/원문 반출0이다.
+
+catalog `/tmp/gp-privilege-audit.oPRxwgxb/current-privileges.json` SHA `91c138f369b023eaa9e1b36e58e36a72259e6569ee6e65a3810235124d8c97f4`, 최종 로컬 receipt는 같은 root의 `actual-local-hardened-restore.json`이다. DB1/schema3/관계150/열1189/루틴54/type1/default ACL3을 비교했다. 이 현재 정책을 옛 dump와 같은 MVCC 시점의 증거로 쓰지 않는다. 전역 password/membership/TLS 자격·외부 source/key 복원·운영 activation은 미수용이다.
+
+PGHOSTADDR/PGSERVICE가 있으면 도구는 접속/새 fixture 생성 전에 거절한다. 실패 intent를 지우거나 재채택하지 않고 새 output/새 fixture로 재시도한다. 자기 fixture만 정리하며 다른 /tmp 경로를 전역 비교/삭제하지 않는다. 관련 고유189통과(주186+TLS3)/원시192수집/전체0·감사294/직전903/31 보존이다. 다음 P1 적격 원래 복구/구체 위험 분리→LWS/GPU/비영 정산·P2 live와 P3 운영 자격/외부 공동 복구/custody/RPO-RTO·동시/in-flight/최종 전수/RC가 남으며 **첫 배포판 미완료**다.
+
+## v0.829 후속 이력 — 실제 제품 image 전환·새 완료 부모 보존
 
 [전환·복구 명령·현재 pin·미완료 조건](../../design/pilot-access-runtime-transition.md) · [검증](../../evidence/pilot-access-runtime-transition-2026-10-23.json).
 

@@ -2,9 +2,13 @@
 
 ## 현재 상태
 
-최신 [reader 이력 결속 runtime 전환](docs/design/pilot-access-runtime-transition.md)은 기존 자격·불변 이력을 보존하며 실제 같은 pilot 제품4개를 복구 image로 전환했다. 관련 **444수집/call/통과**(신규31)·전체0·실제 dry-run5/CAS5·Ready4/동일 head 재검증 CAS0이다. DB149객체·역할5·DB/PVC·Secret 비release/Credit/Unknown은 전후 같다. [검증](docs/evidence/pilot-access-runtime-transition-2026-10-23.json).
+최신 [권한 catalog/실제 사본 로컬 복원 대조](docs/design/pilot-database-privilege-audit.md)는 owner·ACL·기본 ACL과 공식 CLI를 기존 복구 경로에 연결했다. 관련 **고유189수집/189통과**(신규42)·전체0이며 원시192수집=주189(186통과/3TLS skip)+같은 소스 보완3통과다. 실제 current catalog와 보존064 사본의 로컬 복원/재시작·역할5/149지문 일치·원래 제품/Credit/Unknown 보존을 수용했다. [검증](docs/evidence/pilot-database-privilege-audit-2026-10-23.json).
 
-다음은 P1 원래 적격 물리 복구/구체 위험 분리→실제 LWS/GPU 비영 중앙 정산·다중노드/P2 live 사용자 여정과 필요한 공식 bounded reader 재공급, P3 운영 공동 복구/동시/in-flight/최종 전수다. 완료 image 공급/이번 전환을 반복하지 않으며 **첫 배포판은 미완료**다.
+다음은 P1 원래 적격 물리 복구/구체 위험 분리→실제 LWS/GPU 비영 중앙 정산·다중노드/P2 live 사용자 여정과 P3 운영 자격/외부 공동 복구/custody/RPO-RTO·동시/in-flight/최종 전수다. 완료 image 전환/이번 로컬 복원을 반복하지 않으며 **첫 배포판은 미완료**다.
+
+## 직전 reader 이력 결속 runtime 전환 이력
+
+[실제 제품4개 image 전환](docs/design/pilot-access-runtime-transition.md)은 관련444통과/전체0·strict dry-run5/CAS5·Ready4/동일 head 재검증 CAS0을 수용했다. 실제 image f542c21e와 원래 DB/Unknown은 이번에도 보존했다.
 
 ## 직전 API-only projection 준비 보정 이력
 

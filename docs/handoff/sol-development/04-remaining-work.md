@@ -1,6 +1,14 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
-## v0.829 후속 현재 — runtime 전환 완료·P1/P2 live 및 P3 수용 잔여
+## v0.829 후속 현재 — P3 catalog/로컬 복원 보완·P1/P2 live 및 운영 수용 잔여
+
+[구현·실제 입력/로컬 수용·다음 개발/시험](../../design/pilot-database-privilege-audit.md) · [검증](../../evidence/pilot-database-privilege-audit-2026-10-23.json).
+
+원본/복원본 owner·ACL·기본 ACL 대조/공식 CLI와 자기 fixture만의 DB ACL 복원을 구현했다. 관련 고유189수집/189통과(신규42)/전체0·실제 현재 catalog와 보존064 사본의 로컬 복원/재시작·역할5/149지문 일치다. 주186통과/3TLS skip 뒤 같은 고정 소스 보완3통과이며 원시 수집192·미검증0을 구분한다. 원래 DB·제품·Credit/Unknown·source/key·host/GPU 쓰기0이다.
+
+다음 필수는 P1 원래 적격 물리 복구 또는 구체 공유 위험 분리→실제 LWS/GPU 비영 중앙 정산·지원 다중노드/P2 live 사용자 여정이다. 과거 signed Close/FD/Unknown을 새 source/tenant/SQL로 우회하지 않는다. source365 지정 반출 승인/같은 과거235 공동 복구와 P3 운영 password/membership·외부 key/epoch·custody/RPO-RTO·고정 규모/동시/in-flight·최종 안정 전체 회귀/runbook/RC는 남는다. 완료 image 전환·이번 catalog 로컬 복원을 반복하지 않으며 **첫 배포판 미완료**다.
+
+## v0.829 후속 이력 — runtime 전환 완료·P1/P2 live 및 P3 수용 잔여
 
 [계약·실제 전환·다음 개발/시험](../../design/pilot-access-runtime-transition.md) · [검증](../../evidence/pilot-access-runtime-transition-2026-10-23.json).
 

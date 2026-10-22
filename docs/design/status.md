@@ -1,4 +1,14 @@
-# v0.829 후속 현재 — reader 이력 결속·실제 runtime 전환 수용
+# v0.829 후속 현재 — 실제 권한 catalog·보존본 로컬 복원/재시작 대조
+
+[계약·실제 입력/로컬 실행·다음 개발/시험](pilot-database-privilege-audit.md) · [검증](../evidence/pilot-database-privilege-audit-2026-10-23.json).
+
+P3-V2의 기존 유효 권한 검사 공백을 원본/복원본 owner·ACL·default ACL 직접 대조와 공식 CLI로 보완했다. 명시된 새 /tmp fixture에만 DB 자체 ACL을 복원하며 object/default ACL 자동 수리·새 회계/권위0이다. 외부 PGHOSTADDR/PGSERVICE의 접속 우회도 생성/접속 전에 거절한다. 관련 **고유189수집/189통과**(신규42/기존147)·전체0이다. 원시 수집192=주189(186통과/3TLS skip)+같은 소스 보완3통과이며 미검증 잔여0·원래 두 프로세스 exit0다.
+
+실제 pilot TLS READ ONLY catalog는 관계150/열1189/루틴54/기본 ACL3이다. 기존 실제064 사본을 새 /tmp DB에 복원하고 로컬 재시작 뒤 catalog·역할5·149객체 지문 일치를 수용했다. 원래 DB/Credit/Unknown·공유 Secret/source·제품 UID/spec/Ready4·runtime parent/head는 전후 같다. 운영 DB 복구·비밀번호/전역 membership·외부 key/epoch·RPO/RTO·GPU 수용이 아니며 live dump/제품/DB/host/RBAC/GPU/원문 반출0이다. 기존877 payload/image f542c21e 유지·재build/import0다.
+
+다음은 P1 원래 적격 물리 복구/구체 공유 위험 분리→실제 LWS/GPU 비영 중앙 정산·다중노드/P2 live 여정이다. source365 지정 반출/과거235 공동 복구와 P3 운영 자격/외부 원문·key/epoch 회수/custody/RPO-RTO·지원 규모/동시/in-flight·최종 전수/runbook/RC는 남는다. 완료 image 전환/이번 catalog 로컬 복원을 반복하지 않으며 **첫 배포판 미완료**다.
+
+# v0.829 후속 이력 — reader 이력 결속·실제 runtime 전환 수용
 
 [계약·실제 전환·실패/재개·다음 개발/시험](pilot-access-runtime-transition.md) · [검증](../evidence/pilot-access-runtime-transition-2026-10-23.json).
 
