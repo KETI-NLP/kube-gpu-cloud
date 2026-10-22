@@ -1,4 +1,16 @@
-# v0.829 후속 현재 — 최신 실제062 백업·동일 snapshot 격리 복원 수용
+# v0.829 후속 현재 — DDL 전 owner 검사·이전062/현재064 설치 전환 보정
+
+[계약·재현/경쟁/재시작·설치물·다음 개발/시험](pilot-migration-owner.md) · [검증](../evidence/pilot-migration-owner-2026-10-22.json).
+
+기존 pilot migrate가 owner 거절 전063/064 DDL을 먼저 적용하는 로컬 실패1개를 재현·보정했다. 같은 기존 잠금/connection으로 현재/session DB-owner·5role flags·정확한 migration prefix를 DDL 전에 검사하고 기존 DDL/역할 설정을 연결한다. GRANT 직전 재검사·정상 부분 prefix/명시 재시작은 유지하며 전체 transaction/worker quiescence를 주장하지 않는다. 일반 migrator AST·기존 GRANT/REVOKE SQL14개·중앙 회계/권위/SQL은 그대로다.
+
+이전062 설치에 현재 전용 모듈을 요구하던 offline upgrade probe도 보정했다. 현재40개 `PROBE` 코드/같은 wheel 바이트 검사는 그대로고 이전 branch만 원래 wheel과 대조한 고정39개·정확한 old SQL001..062 검증을 쓴다. 자동 fallback/현재 gate 축소0이다. 실제 새 offline 설치물의 공식 upgrade verifier exit0·LOCAL TLS72·역할5/동시 migrate2·Credit 중복0·전후 보존·계획 DB 재시작을 수용했다. 실제 managed DB/제품/GPU 전환은 아니다.
+
+최종 관련11파일 **359수집/359 call/359통과**(신규49·기존310)·1077phase·JUnit380.244초·실패/오류/skip0·경고2·원래 pytest/driver exit0·고정 source3965 동일·새 시험 fixture pidfile0이다. 전체 프로젝트 수집/실행0·초기 실패/중간 통과 합산0·정적8 exit0·서버wheel1+기존6/875payload·새 offline 제품7/의존31/CLI27/import40·도구161/직전191/신규174 private 참조 보존이다. 이번 actual 재조회/DDL/새 dump/host/RBAC/제품/Unknown/DB35 접촉·image build/import/rollout0이며 마지막 실제062/image5947e17/867과 개발064/875를 구분한다.
+
+**다음 개발·시험:** 보정 wheel 실제 image 공급·전환 시점 보호/쓰기 영향/원복·기존 승인 대조→같은 pilot062→064 owner migrate/check·역할 보존이다. 동시에 공식 API-only 준비의 `restricted-reader-v1` 한정을 중앙 LWS `restricted-serving-reader-v1` 공급으로 연결하고 키/epoch/namespace·현재성/CAS·실패/재시작을 검증한다. 이어 같은 설치 중앙 provider·사용자 요청/승인/발급/조회/거절/철회·제품 재시작이다. 완료 backup/owner/import 보정 반복·가짜 agent/source/tenant/Unknown 우회0이다. P1 실제 LWS root chain/실행·원래 S1/독립 물리 증거/GPU/비영 정산·지원 다중노드, P3 고정 장애/외부 custody/RPO-RTO·최종 안정 전체 회귀와 **첫 배포판/RC는 미완료**다.
+
+# v0.829 후속 이력 — 최신 실제062 백업·동일 snapshot 격리 복원 수용
 
 [실제 범위·전송 실패/복구·결과·다음 개발/시험](pilot-current062-backup-restore.md) · [검증](../evidence/pilot-current062-backup-restore-2026-10-22.json).
 

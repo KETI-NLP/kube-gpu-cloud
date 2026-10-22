@@ -19,7 +19,7 @@ MODULES = {
 
 # Closed release-critical imports only: never auto-import __main__ or discover
 # arbitrary plugins. Importing these providers must not open host/GPU/DB ports.
-RUNTIME_MODULES = tuple(
+SCHEMA062_RUNTIME_MODULES = tuple(
     "gpu_platform_agent." + name
     for name in (
         "runtime_gpu_host_runtime",
@@ -63,8 +63,16 @@ RUNTIME_MODULES = tuple(
     "gpu_platform_evidence.runtime_rm_imported_sgt",
     "gpu_platform_evidence.runtime_rm_imported_resource_graph",
     "gpu_platform_evidence.runtime_rm_export_private",
-    "gpu_platform.entrypoints.database_backup_capture",
 )
+RUNTIME_MODULES = SCHEMA062_RUNTIME_MODULES + ("gpu_platform.entrypoints.database_backup_capture",)
+
+
+def _runtime_modules(source_schema_version=None):
+    if source_schema_version is None:
+        return RUNTIME_MODULES
+    if type(source_schema_version) is int and source_schema_version == 62:
+        return SCHEMA062_RUNTIME_MODULES
+    raise ValueError("unsupported historical release import profile")
 
 
 ENTRY_POINTS = {
@@ -131,7 +139,7 @@ print(json.dumps({'probe': probe, 'payload': payload, 'release': release, 'pytho
 """
 
 
-PROBE = r"""
+_PROBE = r"""
 import hashlib
 import importlib
 import importlib.metadata
@@ -194,10 +202,13 @@ print(
         sort_keys=True,
     )
 )
-""".replace("__RUNTIME_MODULES__", repr(RUNTIME_MODULES))
+"""
+PROBE = _PROBE.replace("__RUNTIME_MODULES__", repr(RUNTIME_MODULES))
+SCHEMA062_PROBE = _PROBE.replace("__RUNTIME_MODULES__", repr(SCHEMA062_RUNTIME_MODULES))
 
 
-def _validate_probe(probe, manifest, dependency_manifest=None):
+def _validate_probe(probe, manifest, dependency_manifest=None, *, source_schema_version=None):
+    modules = _runtime_modules(source_schema_version)
     if not isinstance(probe, dict) or set(probe) != {
         "packages",
         "entry_points",
@@ -206,7 +217,7 @@ def _validate_probe(probe, manifest, dependency_manifest=None):
     }:
         raise ValueError("invalid release install probe")
     imports = probe["runtime_imports"]
-    if not isinstance(imports, dict) or set(imports) != set(RUNTIME_MODULES):
+    if not isinstance(imports, dict) or set(imports) != set(modules):
         raise ValueError("installed release runtime module set changed")
     for name, item in imports.items():
         if (

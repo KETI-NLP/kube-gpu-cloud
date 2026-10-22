@@ -27,7 +27,9 @@ def inputs(tmp_path, monkeypatch):
         (directory / "schema.sql").write_bytes(b"-- immutable\n")
         for name in audit.RUNTIME_MODULES:
             if name.split(".")[0] == module:
-                (directory / (name.split(".")[1] + ".py")).write_bytes(b"# runtime\n")
+                target = directory.parent / (name.replace(".", "/") + ".py")
+                target.parent.mkdir(parents=True, exist_ok=True)
+                target.write_bytes(b"# runtime\n")
         with zipfile.ZipFile(
             wheels / (package.replace("-", "_") + "-0.1.0-py3-none-any.whl"), "w"
         ) as archive:

@@ -1,6 +1,16 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
-## v0.829 후속 현재 — 최신 실제062 data-only 수집/복원 수용·운영 전환은 잔여
+## v0.829 후속 현재 — owner/이전 import 보정 수용·같은 pilot 적용과 중앙 reader 공급 잔여
+
+[계약·실패/경쟁/재시작·다음 개발/시험](../../design/pilot-migration-owner.md) · [검증](../../evidence/pilot-migration-owner-2026-10-22.json).
+
+owner 거절 전 DDL 진행 결함과 이전062에 현재 전용 import를 요구하던 문제를 보정했다. 기존 단일 잠금/회계·SQL 재사용·현재40개/이전 고정39개·prefix 재개를 유지한다. 최종359수집/call/통과·전체0·실제 offline 공식062→064/역할5/TLS72·동시 migrate2·Credit 중복0/계획 DB 재시작을 수용했다. 같은 pilot의 실제 migration/rollout은 이번 미실행이며 최신 backup 수용을 지우거나 과거 소스 통과를 새 소스로 채택하지 않는다.
+
+**다음 개발·시험:** 보정 wheel 실제 image 공급·전환 시점 현재성/backup·쓰기 영향/원복·기존 승인 대조→같은 pilot062→064 owner migrate/check·역할 보존이다. 독립 로컬 착수점은 공식 `pilot_api_access_inputs.prepare`의 기존 `restricted-reader-v1` 한정을 중앙 LWS `restricted-serving-reader-v1` 준비로 연결하는 것이다. 원래 키/epoch·현재 namespace/신원·CAS/실패/재시작을 유지한 뒤 같은 설치 중앙 provider·사용자 요청/승인/발급/조회/거절/철회·제품 재시작을 검증한다.
+
+P1 실제 LWS root UID chain/사용자 실행·원래 source-S1/Raw/archive/headACK/현재성·독립 물리 증거/GPU/LWS 비영 중앙 정산·지원 다중노드와 P3 고정 동시/in-flight 장애·외부 custody/실제 RPO-RTO·최종 안정 전체 회귀는 남는다. 실제 cluster/DB/host/Unknown/DB35 접촉·변경0·완료 backup/보정 반복·가짜 agent/source/tenant 우회0·첫 배포판/RC 미완료다.
+
+## v0.829 후속 이력 — 최신 실제062 data-only 수집/복원 수용·운영 전환은 잔여
 
 [실제 범위·실패/복구·보존·다음 개발/시험](../../design/pilot-current062-backup-restore.md) · [검증](../../evidence/pilot-current062-backup-restore-2026-10-22.json).
 

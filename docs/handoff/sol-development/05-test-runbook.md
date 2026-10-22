@@ -1,6 +1,14 @@
 # 05 — 개발·시험·빌드·증거 기록 실행 안내
 
-## v0.829 후속 현재 — 실제062 최신 백업/격리 복원과 관련53 회귀
+## v0.829 후속 현재 — owner 선검사·고정 이전 import·최종359 관련 회귀
+
+[계약·실행/실패·다음 시험](../../design/pilot-migration-owner.md) · [검증](../../evidence/pilot-migration-owner-2026-10-22.json).
+
+최종11파일359수집/359 call/359통과(신규 owner30/import19·기존310)·1077phase·JUnit380.244초·실패/오류/skip0·경고2·원래 pytest/driver exit0이다. source3965 고정·새 /tmp/g98t.ZKfzHM2q fixture pidfile0·전체 수집/실행0이다. owner 선검사/잠금 대기 중 권한 변경·DDL와GRANT 사이 경합·정상 prefix/동시3·실제 child exit73/별도 새 process·LOCAL TLS CLI/변조 거절을 검증했다. 기존 역할/062복원/설치/자격/백업/current import/image fixture 회귀를 포함하며 합성 image는 실제 image 수용이 아니다.
+
+초기 red1실패·후보27·중간290통과·첫 installed probe 실패·import 후보33통과/36setup 오류 두 번·보정69통과는 최종 수에 합산하지 않는다. 정적8·서버wheel1+기존6/875payload·별도 fresh offline 공식 CLI062→064/TLS72/역할5/동시2·Credit 중복0·계획 DB 재시작을 확인했다. 현재40개 probe/일반 migrator AST·GRANT SQL14개는 그대로다. 실제 pilot/DB35 변경·접촉0이다. 다음은 같은 pilot064 적용/owner-check와 공식 API-only 중앙 reader 공급·키/epoch/CAS·사용자 발급/조회/거절/철회·제품 재시작, P1/P3·최종 전체 회귀다.
+
+## v0.829 후속 이력 — 실제062 최신 백업/격리 복원과 관련53 회귀
 
 [실제 실행·실패/복구·재현 경계·다음 시험](../../design/pilot-current062-backup-restore.md) · [검증](../../evidence/pilot-current062-backup-restore-2026-10-22.json).
 

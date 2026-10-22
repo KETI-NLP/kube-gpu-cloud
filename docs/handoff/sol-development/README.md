@@ -1,6 +1,14 @@
 # GPT-5.6-Sol High 개발 인계서
 
-## v0.829 후속 현재 — 최신 실제062 백업·새 /tmp 복원 일치
+## v0.829 후속 현재 — owner 선검사·이전/현재 offline 설치 전환 보정
+
+[계약·실패/경쟁/재시작·다음 개발/시험](../../design/pilot-migration-owner.md) · [검증](../../evidence/pilot-migration-owner-2026-10-22.json).
+
+잘못된 owner 거절 전에 DDL이 적용되는 로컬 실패를 재현·보정했다. 기존 단일 잠금 세션으로 현재/session owner·role flags·journal prefix 선검사→기존 DDL→owner 재검사/역할 설정을 연결했다. 현재40개 검사를 유지하고 이전062는 원래39개 import/동일 wheel 바이트를 검증한다. 최종 관련359수집/call/통과·전체0·정적8·서버wheel1+기존6/875payload·실제 offline 공식062→064/역할5/TLS72/동시2·Credit 중복0·DB 재시작이다. 실제 pilot/DB35/host/Unknown 변경·접촉0·직전191/신규174 보존이다.
+
+다음은 보정 image/같은 pilot064 owner/check 적용과 공식 API-only 중앙 LWS reader 공급·키/epoch/namespace/CAS·실패/재시작, 같은 설치 사용자 요청/승인/발급/조회/거절/철회다. 완료 backup/보정 반복·가짜 agent/source/tenant/Unknown 우회0·P1/P3·최종 전체 회귀·첫 배포판/RC 미완료다.
+
+## v0.829 후속 이력 — 최신 실제062 백업·새 /tmp 복원 일치
 
 [실제 범위·실패/복구·보존·다음 개발/시험](../../design/pilot-current062-backup-restore.md) · [검증](../../evidence/pilot-current062-backup-restore-2026-10-22.json).
 

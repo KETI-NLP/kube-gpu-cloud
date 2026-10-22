@@ -28,7 +28,7 @@ from gpu_platform.adapters.postgres.bootstrap import create_tokens, seed
 from gpu_platform.adapters.postgres.database import (
     Database,
     migrate,
-    provision_pilot_roles,
+    migrate_pilot,
     verify_pilot_role,
 )
 from gpu_platform.adapters.postgres.release_authority import PostgresReleaseFactProvider
@@ -259,8 +259,7 @@ def main():
         if config.get("profile") != "pilot":
             parser.error("The migration command requires the explicit pilot profile")
         try:
-            migrate(config["database_url"])
-            provision_pilot_roles(config["database_url"], config["database_principals"])
+            migrate_pilot(config["database_url"], config["database_principals"])
             for role in PROCESS_ROLES[1:]:
                 role_config = load(args.config, role)
                 verify_pilot_role(role_config["database_url"], config["database_principals"], role)

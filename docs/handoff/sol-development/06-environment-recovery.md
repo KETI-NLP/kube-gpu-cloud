@@ -1,6 +1,16 @@
 # 06 — 환경·보존·실제 시험·장애 복구 인계
 
-## v0.829 후속 현재 — 실제062 새 백업 보존·격리 복원 완료
+## v0.829 후속 현재 — owner 선검사·부분 prefix/명시 재시작·보정 wheel 보존
+
+[계약·실패/경쟁/재시작·다음 개발/시험](../../design/pilot-migration-owner.md) · [검증](../../evidence/pilot-migration-owner-2026-10-22.json).
+
+기존 `gpu-platform-server migrate --config PRIVATE_CONFIG`를 쓴다. 현재/session DB-owner·5role flags·설치 SQL의 정확한 연속 prefix를 DDL 전에 검사하고 기존 하나의 advisory-lock 세션으로 DDL/역할 설정을 수행한다. SQL 파일별 transaction이므로 실패 뒤 유효063/064 prefix가 남을 수 있다. 원래 journal/Unknown을 SQL로 지우거나 init/새 DB/새 tenant로 우회하지 않고 현재 owner를 대조한 명시 재실행으로 기존 멱등 경로를 검증한다. 전체 transaction·runtime quiescence·운영 rollback/restore activation으로 해석하지 않는다.
+
+최종 wheel은 `/tmp/gp-owner-migrate.bA3NGJxU/release/wheels-final`의7개다. server658565bytes/SHA `376272814db956c44e88a834ba8efc0544df2a301b186927269e2e7a95858d83`·기존6개 동일·875payload/현재40개 import, 이전062 branch만 원래39개/같은 wheel 바이트 검증이다. 공식 offline installed 전환 exit0·TLS72/역할5/동시2·Credit 중복0·계획 DB 재시작은 로컬 증거다. 실제 pilot image 반입/DB migration·host/RBAC/Unknown/DB35 접촉0이다. 마지막 실제062/image5947e17/867을 유지하며 보존 백업을 덮어쓰지 않았다.
+
+private 감사174참조/SHA·정확한 경로와 초기 실패는 연결 설계/검증에 있다. 직전 실제 backup 감사191/SQL001..064/lock/원본11/동결45/도구161 보존이다. 다음은 현재성/쓰기 영향/원복·기존 승인 대조 후 같은 pilot064 owner/check·API-only 중앙 reader 공급/키·epoch/CAS·사용자 여정이다. P1/P3·외부 custody/RPO-RTO·최종 전체 회귀·첫 배포판/RC는 미완료다.
+
+## v0.829 후속 이력 — 실제062 새 백업 보존·격리 복원 완료
 
 [실제 범위·실패/복구·보존·다음 작업](../../design/pilot-current062-backup-restore.md) · [검증](../../evidence/pilot-current062-backup-restore-2026-10-22.json).
 

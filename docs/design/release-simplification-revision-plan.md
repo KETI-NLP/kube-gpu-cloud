@@ -1,6 +1,14 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
-## v0.829 후속 현재 — 최신 실제062 data-only 백업/복원 수용
+## v0.829 후속 현재 — 정상 upgrade를 막는 owner 검사 순서·이전 import 계약 보정
+
+[계약·재현/경쟁/재시작·설치물·다음 개발/시험](pilot-migration-owner.md) · [검증](../evidence/pilot-migration-owner-2026-10-22.json).
+
+owner 거절이 DDL 뒤에 발생하는 실패를 재현하고 기존 잠금/검사/SQL 재사용으로 앞당겼다. 정상 prefix 재개·파일별 transaction은 유지한다. 현재40개 검사는 그대로이며 이전062에는 확인된 고정39개 import를 적용해 불필요한 현재 모듈 요구를 제거했다. 새 상태 권위/회계/force/지원 범위 확대가 아니다. 최종359통과·전체0·정적8·별도 offline 공식062→064/역할5·TLS72·Credit 중복0/DB 재시작을 수용했다.
+
+다음은 같은 pilot 실제064 적용·owner/check와 공식 API-only `restricted-serving-reader-v1` 준비/키·epoch·namespace·CAS·재시작 연결, 같은 설치 사용자 여정이다. 이번 실제 cluster/DB/host/Unknown/DB35 변경·접촉0이다. P1 실제 GPU/독립 증거/비영 정산·다중노드와 P3 최종 수용·첫 배포판은 남는다. 완료 backup/이 보정 반복이나 새 agent/source/tenant 우회0이다.
+
+## v0.829 후속 이력 — 최신 실제062 data-only 백업/복원 수용
 
 [실제 범위·전송 실패/복구·결과·다음 개발/시험](pilot-current062-backup-restore.md) · [검증](../evidence/pilot-current062-backup-restore-2026-10-22.json).
 

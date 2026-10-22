@@ -182,27 +182,29 @@ def migration_connection(dsn):
 
 def migrate(dsn: str):
     with migration_connection(dsn) as c:
-        c.execute(
-            "CREATE TABLE IF NOT EXISTS public.schema_migrations(name text PRIMARY KEY, checksum text NOT NULL)"
-        )
-        source = files("gpu_platform.adapters.postgres").joinpath("migrations")
-        for path in sorted(source.iterdir(), key=lambda p: p.name):
-            if not path.name.endswith(".sql"):
-                continue
-            body = path.read_text()
-            digest = hashlib.sha256(body.encode()).hexdigest()
-            old = c.execute(
-                "SELECT checksum FROM public.schema_migrations WHERE name=%s", (path.name,)
-            ).fetchone()
-            if old:
-                if old[0] != digest:
-                    raise RuntimeError("Migration checksum mismatch: " + path.name)
-                continue
-            with c.transaction():
-                c.execute(body)
-                c.execute(
-                    "INSERT INTO public.schema_migrations VALUES (%s,%s)", (path.name, digest)
-                )
+        _migrate_connection(c)
+
+
+def _migrate_connection(c):
+    c.execute(
+        "CREATE TABLE IF NOT EXISTS public.schema_migrations(name text PRIMARY KEY, checksum text NOT NULL)"
+    )
+    source = files("gpu_platform.adapters.postgres").joinpath("migrations")
+    for path in sorted(source.iterdir(), key=lambda p: p.name):
+        if not path.name.endswith(".sql"):
+            continue
+        body = path.read_text()
+        digest = hashlib.sha256(body.encode()).hexdigest()
+        old = c.execute(
+            "SELECT checksum FROM public.schema_migrations WHERE name=%s", (path.name,)
+        ).fetchone()
+        if old:
+            if old[0] != digest:
+                raise RuntimeError("Migration checksum mismatch: " + path.name)
+            continue
+        with c.transaction():
+            c.execute(body)
+            c.execute("INSERT INTO public.schema_migrations VALUES (%s,%s)", (path.name, digest))
 
 
 def expected_migrations():
@@ -334,8 +336,7 @@ def verify_pilot_role(dsn: str, principals: dict[str, str], role: str):
         return count
 
 
-def provision_pilot_roles(dsn: str, principals: dict[str, str]):
-    runtime = {key: value for key, value in principals.items() if key != "migration"}
+def _pilot_principals(principals):
     if set(principals) != {
         "migration",
         "api",
@@ -344,66 +345,102 @@ def provision_pilot_roles(dsn: str, principals: dict[str, str]):
         "serving-scope-worker",
     } or len(set(principals.values())) != len(principals):
         raise ValueError("exact distinct pilot database principals required")
-    # Reuse the migrator's session lock: concurrent migration CLIs must not
-    # interleave catalog GRANT/REVOKE/default-privilege updates with each other
-    # or DDL. Owner/current-role checks below still precede every mutation.
+
+
+def _pilot_owner(connection, principals):
+    roles = connection.execute(
+        "SELECT rolname,rolsuper,rolinherit,rolcreaterole,rolcreatedb,rolcanlogin,rolreplication,rolbypassrls "
+        "FROM pg_roles WHERE rolname=ANY(%s)",
+        (list(principals.values()),),
+    ).fetchall()
+    if {row[0] for row in roles} != set(principals.values()) or any(
+        row[1] or not row[2] or row[3] or row[4] or not row[5] or row[6] or row[7] for row in roles
+    ):
+        raise ValueError("unprivileged login pilot database principals must exist")
+    current = connection.execute(
+        "SELECT current_database(),current_user,session_user,pg_get_userbyid(datdba) "
+        "FROM pg_database WHERE datname=current_database()"
+    ).fetchone()
+    if current is None:
+        raise RuntimeError("database identity unavailable")
+    database, current_user, session_user, owner = current
+    if (
+        current_user != principals["migration"]
+        or session_user != current_user
+        or owner != current_user
+    ):
+        raise ValueError("migration credential must be the current database owner")
+    return database
+
+
+def _pilot_migration_prefix(connection):
+    if connection.execute("SELECT to_regclass('public.schema_migrations')").fetchone()[0] is None:
+        return
+    rows = connection.execute("SELECT name,checksum FROM public.schema_migrations").fetchall()
+    expected = expected_migrations()
+    prefix = {name: expected[name] for name in sorted(expected)[: len(rows)]}
+    if len(prefix) != len(rows) or dict(rows) != prefix:
+        raise ValueError("pilot database migrations must be an exact installed prefix")
+
+
+def migrate_pilot(dsn: str, principals: dict[str, str]):
+    """Authorize before DDL, then reuse one migration lock through role setup.
+
+    SQL files retain their own transactions; this is not all-or-nothing upgrade
+    or runtime quiescence. A valid completed prefix can be explicitly resumed.
+    """
+    _pilot_principals(principals)
     with migration_connection(dsn) as connection:
-        roles = connection.execute(
-            "SELECT rolname,rolsuper,rolinherit,rolcreaterole,rolcreatedb,rolcanlogin,rolreplication,rolbypassrls "
-            "FROM pg_roles WHERE rolname=ANY(%s)",
-            (list(principals.values()),),
-        ).fetchall()
-        if {row[0] for row in roles} != set(principals.values()) or any(
-            row[1] or not row[2] or row[3] or row[4] or not row[5] or row[6] or row[7]
-            for row in roles
+        _pilot_owner(connection, principals)
+        _pilot_migration_prefix(connection)
+        _migrate_connection(connection)
+        _provision_pilot_roles(connection, principals)
+
+
+def provision_pilot_roles(dsn: str, principals: dict[str, str]):
+    _pilot_principals(principals)
+    with migration_connection(dsn) as connection:
+        _provision_pilot_roles(connection, principals)
+
+
+def _provision_pilot_roles(connection, principals):
+    database = _pilot_owner(connection, principals)
+    runtime = {key: value for key, value in principals.items() if key != "migration"}
+    migration = sql.Identifier(principals["migration"])
+    connection.execute("REVOKE ALL ON SCHEMA control FROM PUBLIC")
+    connection.execute("REVOKE ALL ON ALL TABLES IN SCHEMA control FROM PUBLIC")
+    connection.execute("REVOKE ALL ON ALL SEQUENCES IN SCHEMA control FROM PUBLIC")
+    connection.execute("REVOKE ALL ON ALL FUNCTIONS IN SCHEMA control FROM PUBLIC")
+    connection.execute("REVOKE CREATE ON SCHEMA public FROM PUBLIC")
+    connection.execute("REVOKE ALL ON public.schema_migrations FROM PUBLIC")
+    for principal in runtime.values():
+        role = sql.Identifier(principal)
+        connection.execute(
+            sql.SQL("GRANT CONNECT ON DATABASE {} TO {}").format(sql.Identifier(database), role)
+        )
+        connection.execute(sql.SQL("GRANT USAGE ON SCHEMA control TO {}").format(role))
+        connection.execute(
+            sql.SQL(
+                "GRANT SELECT,INSERT,UPDATE,DELETE ON ALL TABLES IN SCHEMA control TO {}"
+            ).format(role)
+        )
+        connection.execute(
+            sql.SQL("GRANT USAGE,SELECT,UPDATE ON ALL SEQUENCES IN SCHEMA control TO {}").format(
+                role
+            )
+        )
+        connection.execute(
+            sql.SQL("GRANT EXECUTE ON ALL FUNCTIONS IN SCHEMA control TO {}").format(role)
+        )
+        connection.execute(sql.SQL("GRANT SELECT ON public.schema_migrations TO {}").format(role))
+        for kind, privilege in (
+            ("TABLES", "SELECT,INSERT,UPDATE,DELETE"),
+            ("SEQUENCES", "USAGE,SELECT,UPDATE"),
+            ("FUNCTIONS", "EXECUTE"),
         ):
-            raise ValueError("unprivileged login pilot database principals must exist")
-        current = connection.execute(
-            "SELECT current_database(),current_user,pg_get_userbyid(datdba) "
-            "FROM pg_database WHERE datname=current_database()"
-        ).fetchone()
-        if current is None:
-            raise RuntimeError("database identity unavailable")
-        database, current_user, owner = current
-        if current_user != principals["migration"] or owner != principals["migration"]:
-            raise ValueError("migration credential must be the current database owner")
-        migration = sql.Identifier(principals["migration"])
-        connection.execute("REVOKE ALL ON SCHEMA control FROM PUBLIC")
-        connection.execute("REVOKE ALL ON ALL TABLES IN SCHEMA control FROM PUBLIC")
-        connection.execute("REVOKE ALL ON ALL SEQUENCES IN SCHEMA control FROM PUBLIC")
-        connection.execute("REVOKE ALL ON ALL FUNCTIONS IN SCHEMA control FROM PUBLIC")
-        connection.execute("REVOKE CREATE ON SCHEMA public FROM PUBLIC")
-        connection.execute("REVOKE ALL ON public.schema_migrations FROM PUBLIC")
-        for principal in runtime.values():
-            role = sql.Identifier(principal)
-            connection.execute(
-                sql.SQL("GRANT CONNECT ON DATABASE {} TO {}").format(sql.Identifier(database), role)
-            )
-            connection.execute(sql.SQL("GRANT USAGE ON SCHEMA control TO {}").format(role))
             connection.execute(
                 sql.SQL(
-                    "GRANT SELECT,INSERT,UPDATE,DELETE ON ALL TABLES IN SCHEMA control TO {}"
-                ).format(role)
+                    "ALTER DEFAULT PRIVILEGES FOR ROLE {} IN SCHEMA control GRANT {} ON {} TO {}"
+                ).format(migration, sql.SQL(privilege), sql.SQL(kind), role)
             )
-            connection.execute(
-                sql.SQL(
-                    "GRANT USAGE,SELECT,UPDATE ON ALL SEQUENCES IN SCHEMA control TO {}"
-                ).format(role)
-            )
-            connection.execute(
-                sql.SQL("GRANT EXECUTE ON ALL FUNCTIONS IN SCHEMA control TO {}").format(role)
-            )
-            connection.execute(
-                sql.SQL("GRANT SELECT ON public.schema_migrations TO {}").format(role)
-            )
-            for kind, privilege in (
-                ("TABLES", "SELECT,INSERT,UPDATE,DELETE"),
-                ("SEQUENCES", "USAGE,SELECT,UPDATE"),
-                ("FUNCTIONS", "EXECUTE"),
-            ):
-                connection.execute(
-                    sql.SQL(
-                        "ALTER DEFAULT PRIVILEGES FOR ROLE {} IN SCHEMA control GRANT {} ON {} TO {}"
-                    ).format(migration, sql.SQL(privilege), sql.SQL(kind), role)
-                )
-            connection.execute(sql.SQL("REVOKE ALL ON SCHEMA fake_runtime FROM {}").format(role))
+        connection.execute(sql.SQL("REVOKE ALL ON SCHEMA fake_runtime FROM {}").format(role))

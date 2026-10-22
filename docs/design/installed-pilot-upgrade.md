@@ -1,5 +1,15 @@
 # 설치된 schema062→064의 공식 offline upgrade journey
 
+## 후속 현재 — owner 선검사·이전39/현재40 import·동일 잠금 세션
+
+[상세 계약·현재 결과·다음 작업](pilot-migration-owner.md) · [검증](../evidence/pilot-migration-owner-2026-10-22.json).
+
+pilot migrate는 이제 현재/session DB-owner·5role flags·정확한 연속 journal prefix를 첫 DDL 전에 검사하고, 하나의 기존 advisory-lock connection에서 DDL→owner 재검사→역할 설정을 수행한다. 일반 migrator/GRANT SQL은 그대로며 SQL 파일별 transaction·부분 prefix 재개를 보존한다. whole-upgrade transaction/worker quiescence/restore activation은 아니다.
+
+이전062 wheel에는 새 capture 모듈이 없으므로 이전 branch에만 원래 고정39개 import·동일 wheel 바이트 검증을 적용한다. 현재40개 PROBE 코드/검증과 이전 설치의 exact SQL001..062 검증은 유지한다. 최신 고정 source359 관련 통과·전체0·새 offline 실제 공식 CLI 전환 exit0/LOCAL TLS72·역할5/동시 migrate2·기존 Credit 중복0·계획 DB 재시작을 확인했다. 실제 pilot064 적용/사용자 접근 여정·P1/P3는 잔여다.
+
+## 기존 구현·검증 이력
+
 2026-10-22, v0.829 후속·기준 commit `d5a1735`. [검증](../evidence/installed-pilot-upgrade-2026-10-22.json) · [현재 상태](status.md) · [필수 잔여](../handoff/sol-development/04-remaining-work.md).
 
 ## 구현·경쟁 보정

@@ -27,8 +27,12 @@ from gpu_platform.entrypoints.release_install_probe import (
 from gpu_platform.entrypoints.release_install_probe import (
     MODULES,
     PROBE,
-    RUNTIME_MODULES,
     RUNTIME_PROBE,
+    SCHEMA062_PROBE,
+    _runtime_modules,
+)
+from gpu_platform.entrypoints.release_install_probe import (
+    RUNTIME_MODULES as RUNTIME_MODULES,
 )
 from gpu_platform.entrypoints.release_install_probe import (
     _validate_probe as _validate_probe,
@@ -84,9 +88,9 @@ def _runtime_payload(wheel_dir, project_root):
     return payload
 
 
-def _validate_runtime_wheel_imports(probe, wheel_dir):
+def _validate_runtime_wheel_imports(probe, wheel_dir, *, source_schema_version=None):
     """Actual imported bytes must match the SAME bounded product wheel set."""
-    expected = {name.replace(".", "/") + ".py" for name in RUNTIME_MODULES}
+    expected = {name.replace(".", "/") + ".py" for name in _runtime_modules(source_schema_version)}
     hashes = {}
     for path in sorted(Path(wheel_dir).glob("*.whl")):
         with zipfile.ZipFile(path) as archive:
@@ -430,13 +434,15 @@ def _install_previous_release(
         [uv, "pip", "install", "--offline", "--no-deps", "--python", installed_python, *wheels],
         env=env,
     )
-    raw = _run([installed_python, "-c", PROBE, json.dumps(MODULES, sort_keys=True), ""], env=env)
+    raw = _run(
+        [installed_python, "-c", SCHEMA062_PROBE, json.dumps(MODULES, sort_keys=True), ""], env=env
+    )
     try:
         probe = json.loads(raw)
     except (UnicodeDecodeError, json.JSONDecodeError):
         raise ValueError("invalid previous release install probe output") from None
-    entries = _validate_probe(probe, manifest, dependency_manifest)
-    _validate_runtime_wheel_imports(probe, staged)
+    entries = _validate_probe(probe, manifest, dependency_manifest, source_schema_version=62)
+    _validate_runtime_wheel_imports(probe, staged, source_schema_version=62)
     _run([uv, "pip", "check", "--python", installed_python], env=env)
     for entry in entries:
         executable = environment / "bin" / entry

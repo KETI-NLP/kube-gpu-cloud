@@ -2,6 +2,12 @@
 
 ## 현재 상태
 
+최신 [pilot owner/이전 import 보정](docs/design/pilot-migration-owner.md)은 DDL 전 현재/session DB-owner 검사와 기존 단일 잠금의 DDL/역할 설정을 연결했다. 현재40개 검사를 유지하면서 이전062의 고정39개 import를 분리했고 실제 offline 공식 CLI의062→064/분리역할5·동시 migrate2·Credit 중복0·계획 DB 재시작을 수용했다. 관련 **359수집/call/통과**·전체0·실제 pilot 변경0이다. [검증](docs/evidence/pilot-migration-owner-2026-10-22.json).
+
+다음은 같은 pilot의 보정 image/064 적용·owner/check와 중앙 LWS용 API-only reader 공급·사용자 발급/조회/철회/재시작이다. 실제 GPU/독립 증거/비영 정산·다중노드·P3 최종 수용·첫 배포판은 미완료다.
+
+## 직전 실제062 백업·복원 이력
+
 최신 [실제062 백업·격리 복원](docs/design/pilot-current062-backup-restore.md)은 승인된 pilot의 READ ONLY 동일 snapshot dump **1,389,834bytes**를 새 /tmp DB에 복원해149지문·원장/Credit/Unknown과 계획 재시작 일치를 확인했다. 최초 전달 실패의 부분 파일은 보존하고 같은 승인 목적지 내부 새 출력/기존 SSH·verify-full TLS로 완료했다. 관련 기존2파일 **53수집/call/통과**·전체0·원본 DB/worker/Unknown 변경0·보존35DB 접촉0이다. [검증](docs/evidence/pilot-current062-backup-restore-2026-10-22.json).
 
 다음은 전환 시점 보호/영향 대조→같은 pilot062→064 owner migrate/check→공식 API-only 공급/CAS·중앙 사용자 접근 여정이다. 실제 GPU/비영 정산·지원 다중노드·외부 custody/RPO-RTO·최종 전체 회귀와 첫 배포판은 미완료다.

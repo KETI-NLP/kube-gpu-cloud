@@ -33,7 +33,9 @@ def installed(tmp_path):
             + "".join(f"{entry} = {module}:main\n" for entry in sorted(p.ENTRY_POINTS[package]))
         )
     for name in p.RUNTIME_MODULES:
-        (root / (name.replace(".", "/") + ".py")).write_text("# TEST imported runtime\n")
+        path = root / (name.replace(".", "/") + ".py")
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text("# TEST imported runtime\n")
     return root
 
 
