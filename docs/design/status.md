@@ -1,4 +1,12 @@
-# v0.829 후속 현재 — 실제064 사본의 로컬 역할·소유권/ACL 복원
+# v0.829 후속 현재 — 읽기 전용 관측 archive 복구 검사·실제 사본0행 구분
+
+[계약·서명/DB 결속·실제 조사/로컬 시험·다음 개발/시험](restore-observation-archive-audit.md) · [검증](../evidence/restore-observation-archive-audit-2026-10-23.json).
+
+기존 archive adapter에 생성/수리/put 금지 read-only 모드와 공식 `verify-restored-observation-archive` CLI를 추가했다. 한 READ ONLY DB snapshot 대조→기존 `stored`의 서명/등록/batch/receipt 검증→Hot 동등성·마지막 marker/input 대조이며 별도 회계기0다. Hot이 있어도 외부 사본 누락은 거절하고 pending/empty는 양성으로 세지 않는다. 실제064/과거062 완료 사본 metadata의 관측6table은 각각0행이어서 실제 외부 원문 복구 수용은 아니다. host journal 부재도 증명하지 않았다.
+
+최신7파일 **164수집/164 call/164통과**(신규25/기존139)·492phase·JUnit385.234초·실패/오류/skip0·경고2·원래 exit0·source4007 동일/새 PG 종료다. 후보37 합산0·전체 수집/실행0·감사29+외부6/직전31/이전426+14 보존이다. 생산 source3/TEST2이며 SQL/lock/wheel/image 변경0·실제 image85c34049는 새 모드/CLI 미포함이다. 클러스터/보존35DB/Unknown 변경0다. 다음은 원래 source/archive/key reference·최신 epoch/철회/미결 명령과 DB 계보 공동 복구, P1 적격 원래 복구/구체 위험 분리→실제 LWS/GPU 비영 정산·다중노드/P2 live 여정, 검토된 공급 반영·P3 동시/in-flight/custody/RPO-RTO·최종 전수/RC다. **첫 배포판 미완료**다.
+
+# v0.829 후속 이력 — 실제064 사본의 로컬 역할·소유권/ACL 복원
 
 [계약·한계·실패/경쟁/재시작·다음 개발/시험](local-database-role-restore.md) · [검증](../evidence/local-database-role-restore-2026-10-23.json).
 

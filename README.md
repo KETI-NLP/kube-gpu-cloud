@@ -2,6 +2,12 @@
 
 ## 현재 상태
 
+최신 [관측 archive 복구 검사](docs/design/restore-observation-archive-audit.md)는 생성/수리/쓰기 없는 archive 모드와 공식 CLI에서 기존 DB·서명·등록/receipt 결속을 대조한다. 관련 **164수집/call/통과**(신규25)·전체0다. 실제064/과거062 사본의 관측 행은0이며 외부 원문 복구 성공이 아니다. 새 source는 실제 image 미포함이다. [검증](docs/evidence/restore-observation-archive-audit-2026-10-23.json).
+
+다음은 원래 실제 원문·키 reference/epoch·철회와 DB 계보 공동 복구, P1 물리 위험 분리·실제 LWS/GPU 비영 정산/P2 live 여정, 검토 공급·P3 장애/custody/RPO-RTO·최종 전수/RC다. **첫 배포판 미완료**다.
+
+## 직전 로컬 역할 복원 이력
+
 최신 [실제064 사본의 로컬 역할 복원](docs/design/local-database-role-restore.md)은 새 `/tmp` DB의 소유권/ACL 포함 복원과 기존 역할5·149객체 지문을 실제 로컬 재시작 후까지 검증했다. 관련 **147수집/call/통과**(신규19)·전체0다. 클러스터·원래 DB/Unknown·제품 활성화 변경0이며 운영 DB·외부 원문/키 공동 복구·RPO/RTO 수용은 아니다. [검증](docs/evidence/local-database-role-restore-2026-10-23.json).
 
 다음은 P1 원래 적격 복구/구체 위험 분리→실제 LWS/GPU 비영 정산·다중노드/P2 live 전체 여정과 P3 외부 원문·키/epoch·철회 공동 복구·동시/in-flight·custody/RPO-RTO·최종 전체 회귀/RC다. **첫 배포판은 미완료다.**

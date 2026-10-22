@@ -1,6 +1,14 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
-## v0.829 후속 현재 — 실제064 사본의 로컬 역할 복원·운영 공동 복구 잔여
+## v0.829 후속 현재 — archive 복구 검사 구현·실제 원문 공동 복구 잔여
+
+[구현·실제 사본0행/로컬 양성 구분·다음 개발/시험](../../design/restore-observation-archive-audit.md) · [검증](../../evidence/restore-observation-archive-audit-2026-10-23.json).
+
+P3-V2의 read-only archive 모드/공식 CLI·기존 DB/서명/등록/receipt 결속 검사와 관련164통과(신규25)를 완료했다. 실제064/과거062 사본의 관측6table은0행이며 원래 host journal 부재·외부 복구 양성은 아니다. 새 source3/TEST2는 실제 image85c34049 미포함·전체0다. 완료 로컬 역할 복원/DB 정상 재시작/이번 로컬 archive 검사를 반복하지 않는다.
+
+다음은 원래 source journal/archive/key reference·현재 epoch/철회/미결 명령의 실제 보존본과 DB 계보 대조·독립 공동 복구다. 없는 원문을 새 서명으로 만들지 않는다. P1 원래 적격 물리 복구/구체 위험 분리→실제 source-S1/raw/headACK/current·독립 allocation/end/fence/FD-VMA·같은 LWS/GPU 비영 중앙 정산·다중노드/P2 live 전체 여정, 검토된 공급 반영·P3 지원 범위/동시·in-flight/운영 자격/custody/RPO-RTO·최종 전수/runbook/RC는 남는다. 과거 Unknown/tenant 차단을 새 source/tenant/SQL로 우회하지 않으며 첫 배포판 미완료다.
+
+## v0.829 후속 이력 — 실제064 사본의 로컬 역할 복원·운영 공동 복구 잔여
 
 [계약·실제 입력/로컬 실행·다음 개발/시험](../../design/local-database-role-restore.md) · [검증](../../evidence/local-database-role-restore-2026-10-23.json).
 

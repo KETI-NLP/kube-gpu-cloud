@@ -471,6 +471,13 @@ def main():
     verify_database_parser.add_argument("--database-credential", type=Path, required=True)
     verify_database_parser.add_argument("--snapshot", type=Path, required=True)
     verify_database_parser.add_argument("--snapshot-sha256", required=True)
+    archive_audit_parser = subparsers.add_parser("verify-restored-observation-archive")
+    archive_audit_parser.add_argument("--database-credential", type=Path, required=True)
+    archive_audit_parser.add_argument("--snapshot", type=Path, required=True)
+    archive_audit_parser.add_argument("--snapshot-sha256", required=True)
+    archive_audit_parser.add_argument("--archive-root", type=Path, required=True)
+    archive_audit_parser.add_argument("--store-id", required=True)
+    archive_audit_parser.add_argument("--max-objects", type=int, default=10000)
     upgrade_snapshot_parser = subparsers.add_parser("restore-database-upgrade-snapshot")
     upgrade_snapshot_parser.add_argument("--database-credential", type=Path, required=True)
     upgrade_snapshot_parser.add_argument("--output", type=Path, required=True)
@@ -795,6 +802,19 @@ def main():
                 result = verify_restore_quarantine_bundle(args.directory, args.bundle_sha256)
             else:
                 result = restore_process_gate(args.directory, args.bundle_sha256, args.process)
+        elif args.command == "verify-restored-observation-archive":
+            from gpu_platform.entrypoints.restore_observation_archive import (
+                verify_restored_observation_archive,
+            )
+
+            result = verify_restored_observation_archive(
+                args.database_credential,
+                args.snapshot,
+                args.snapshot_sha256,
+                args.archive_root,
+                args.store_id,
+                max_objects=args.max_objects,
+            )
         elif args.command in {"restore-database-snapshot", "verify-restored-database"}:
             from gpu_platform.entrypoints.restore_database_audit import (
                 database_snapshot,

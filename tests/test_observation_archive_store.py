@@ -1,6 +1,7 @@
 import hashlib
 import os
 from concurrent.futures import ThreadPoolExecutor
+from pathlib import Path
 from uuid import uuid4
 
 import pytest
@@ -21,6 +22,48 @@ def test_store_atomic_dedup_restart_and_identity(tmp_path):
     assert (root / keys[0]).stat().st_mode & 0o777 == 0o600
     with pytest.raises(ValueError, match="Identity"):
         LocalObservationArchive(root, str(uuid4()))
+
+
+def test_read_only_open_get_and_put_never_initialize_or_write(tmp_path, monkeypatch):
+    ident = str(uuid4())
+    source = LocalObservationArchive(tmp_path / "archive", ident)
+    key = source.put(b"retained")
+    before = {p.name: (p.read_bytes(), p.stat().st_mtime_ns) for p in source.root.iterdir()}
+    with monkeypatch.context() as patch:
+
+        def no_write(*args, **kwargs):
+            pytest.fail("read-only open/get must not write")
+
+        patch.setattr(Path, "mkdir", no_write)
+        patch.setattr(os, "fsync", no_write)
+        reader = LocalObservationArchive(source.root, ident, read_only=True)
+        assert reader.get(key) == b"retained"
+        with pytest.raises(ValueError, match="ArchiveReadOnly"):
+            reader.put(b"new")
+    assert before == {p.name: (p.read_bytes(), p.stat().st_mtime_ns) for p in source.root.iterdir()}
+
+
+@pytest.mark.parametrize("kind", ["root", "marker", "identity"])
+def test_read_only_open_never_creates_or_repairs_missing_identity(tmp_path, kind):
+    ident = str(uuid4())
+    root = tmp_path / "archive"
+    if kind != "root":
+        LocalObservationArchive(root, ident)
+        if kind == "marker":
+            (root / "store-id").unlink()
+        else:
+            ident = str(uuid4())
+    before = sorted(p.name for p in root.iterdir()) if root.exists() else None
+    with pytest.raises((OSError, ValueError)):
+        LocalObservationArchive(root, ident, read_only=True)
+    assert before == (sorted(p.name for p in root.iterdir()) if root.exists() else None)
+
+
+@pytest.mark.parametrize("value", [None, 1, "true"])
+def test_read_only_flag_is_explicit_before_any_filesystem_IO(tmp_path, value):
+    with pytest.raises(ValueError, match="ArchiveReadOnlyFlagInvalid"):
+        LocalObservationArchive(tmp_path / "absent", str(uuid4()), read_only=value)
+    assert not (tmp_path / "absent").exists()
 
 
 @pytest.mark.parametrize(

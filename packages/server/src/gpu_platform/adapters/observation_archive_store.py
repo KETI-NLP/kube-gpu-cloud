@@ -11,11 +11,20 @@ MAX_OBJECT = 131072
 
 
 class LocalObservationArchive:
-    def __init__(self, root, store_id):
+    def __init__(self, root, store_id, *, read_only=False):
+        if type(read_only) is not bool:
+            raise ValueError("ArchiveReadOnlyFlagInvalid")
+        self.read_only = read_only
         self.root = Path(root).absolute()
         self.store_id = str(UUID(store_id))
         if any(p.is_symlink() for p in (self.root, *self.root.parents)):
             raise ValueError("ArchiveSymlink")
+        if read_only:
+            # Verification must not create a missing root or repair its identity.
+            self._directory()
+            if self._read("store-id", 36) != self.store_id.encode():
+                raise ValueError("ArchiveStoreIdentityMismatch")
+            return
         self.root.mkdir(parents=True, mode=0o700, exist_ok=True)
         self._directory()
         marker = self.root / "store-id"
@@ -78,6 +87,8 @@ class LocalObservationArchive:
         return data
 
     def put(self, content: bytes) -> str:
+        if self.read_only:
+            raise ValueError("ArchiveReadOnly")
         if not content or len(content) > MAX_OBJECT:
             raise ValueError("ArchiveObjectTooLarge")
         self._directory()

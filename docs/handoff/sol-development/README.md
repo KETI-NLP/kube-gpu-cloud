@@ -1,6 +1,12 @@
 # GPT-5.6-Sol High 개발 인계서
 
-## v0.829 후속 현재 — 실제064 사본의 로컬 역할/ACL 복원·관련147
+## v0.829 후속 현재 — 관측 archive 읽기 전용 복구 CLI·관련164
+
+[계약·실제0행/로컬 서명 양성·다음 개발/시험](../../design/restore-observation-archive-audit.md) · [검증](../../evidence/restore-observation-archive-audit-2026-10-23.json).
+
+archive 생성/수리/put 금지 모드와 공식 CLI에서 기존 DB snapshot·archive 서명/등록/receipt 결속을 재사용했다. 관련164수집/call/통과(신규25)·source4007 동일/fixture 종료·전체0·감사29+외부6/직전31 보존이다. 실제 사본064/과거062는 관측6table0행이므로 외부 원문 복구 양성이 아니다. 현재 image85c34049는 새 source 미포함·클러스터/보존35DB/Unknown 변경0다. 다음은 실제 원래 원문/key reference와 DB 계보 공동 복구, P1 적격 복구/구체 위험 분리→LWS/GPU 비영 정산·다중노드/P2 live 여정·검토 공급·P3 장애/custody/RPO-RTO·최종 전수/RC다. 첫 배포판 미완료다.
+
+## v0.829 후속 이력 — 실제064 사본의 로컬 역할/ACL 복원·관련147
 
 [계약·입력/실행 구분·다음 개발/시험](../../design/local-database-role-restore.md) · [검증](../../evidence/local-database-role-restore-2026-10-23.json).
 

@@ -1,6 +1,14 @@
 # 06 — 환경·보존·실제 시험·장애 복구 인계
 
-## v0.829 후속 현재 — 실제 사본의 격리 역할 복원·운영 환경 변경0
+## v0.829 후속 현재 — 실제 사본0행·원문을 만들지 않는 복구 검사
+
+[안전 경계·공식 검사/미수용 조건·다음 개발/시험](../../design/restore-observation-archive-audit.md) · [검증](../../evidence/restore-observation-archive-audit-2026-10-23.json).
+
+이번 live cluster/host/권한/원래 DB 변경0이다. 실제064 manifest d24909d8/snapshot f1de0f85와 과거062 완료 state7d5dfe7d/file951ae992·dump7bc468b1/receipt를 읽었다. 두 사본의 관측6table0행은 원래 source journal/key 부재나 외부 복원 성공이 아니다. 같은 실제 DB를 새로 dump/restore하거나 원문/키를 생성하지 않았다. protected host/source 자료는 보존한다.
+
+복구 검사에는 새 CLI와 `LocalObservationArchive(read_only=True)`를 사용해 존재하는 root/store-id만 읽는다. marker가 없으면 정상 생성자로 수리하지 말고 보존본 계보를 확인한다. pending intent도 재생/확정하지 않는다. 실제 image85c34049는 새 source 미포함이며 공급/실제 CLI 수용은 후속이다. private 감사 `/tmp/gp-archive-audit.uBGZuqjf/audit-result.json` SHA `caa5f701e51ac3947dca1f98789ee8992804198f5f256eee258a620f76d65e42`/29raw+외부6·직전31/이전426+14 보존·관련164/전체0다. 새 PG는 종료됐다. 다음은 원래 실제 원문/키 reference·epoch/철회/미결 명령과 DB 계보 공동 복구, P1/P2 실제 실행/비영 정산·검토 공급·P3 in-flight/custody/RPO-RTO·최종 전수/RC다. 보존35DB·Unknown은 건드리지 않는다.
+
+## v0.829 후속 이력 — 실제 사본의 격리 역할 복원·운영 환경 변경0
 
 [복원 계약·미수용 조건·다음 개발/시험](../../design/local-database-role-restore.md) · [검증](../../evidence/local-database-role-restore-2026-10-23.json).
 

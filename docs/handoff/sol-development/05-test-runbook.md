@@ -1,6 +1,14 @@
 # 05 — 개발·시험·빌드·증거 기록 실행 안내
 
-## v0.829 후속 현재 — 역할/소유권·ACL 로컬 복원·관련147
+## v0.829 후속 현재 — 관측 archive read-only/복구 CLI·관련164
+
+[계약·공식 CLI·실패/경쟁/새 process·증거 구분](../../design/restore-observation-archive-audit.md) · [검증](../../evidence/restore-observation-archive-audit-2026-10-23.json).
+
+최신7파일164수집/164 call/164통과(신규25=새TEST18+store확장7/기존139)·492phase·JUnit385.234초·실패/오류/skip0·경고2·원래 pytest/driver exit0다. `/tmp/gp-archive-audit.uBGZuqjf/final/command.json`·collection/phases/JUnit/source4007 동일·새 `/tmp/garct.4pvbZxq2` pidfile0을 대조했다. 후보37은 합산하지 않는다. 전체 수집/실행0이다.
+
+양성은 새 `/tmp` DB의 합성 서명 Hot/RawPurged·실제 dump/restore와 독립 archive 복사본·동시3 read/새 CLI process다. 누락/변조·DB/input/marker drift·Hot 불일치·budget·pending/empty 비양성·생성/수리/쓰기 금지와 기존 archive/store/audit/external/capture/배포를 회귀했다. 별도 실제 조사는 보존된064/과거062 metadata·dump hash의0행 확인이며 실제 archive 복구 성공이 아니다. 새 CLI는 개발 source에만 있고 실제 image는 미포함이다. 다음은 실제 원문/key 공동 복구·P1 LWS/GPU 비영 정산/P2 live 여정·검토 공급·P3 장애/custody/RPO-RTO/최종 전수다.
+
+## v0.829 후속 이력 — 역할/소유권·ACL 로컬 복원·관련147
 
 [계약·실패/경쟁/재시작·실제 입력과 로컬 검증](../../design/local-database-role-restore.md) · [검증](../../evidence/local-database-role-restore-2026-10-23.json).
 
