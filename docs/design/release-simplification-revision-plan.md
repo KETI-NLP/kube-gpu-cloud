@@ -1,6 +1,14 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
-## v0.829 후속 현재 — R4 기존 역할 복원의 직접 catalog 대조·개인 호출 제거
+## v0.829 후속 현재 — P1 원인/실제 영향 확정·우회 작업 반복 금지
+
+[실측·회귀·재개 결정·다음 개발/시험](p1-current-admission-boundary.md) · [검증](../evidence/p1-current-admission-boundary-2026-10-23.json).
+
+현재 두 GPU 노드는 정상이며 Unknown1/180µCredit의 tenant 전체 차단이 실제 원인이다. 예산 추가/다른 프로젝트도 해결하지 못함을 신규4/관련20통과·전체0으로 고정했다. 실제 중앙 raw/usage/정산0·원래 DB/제품 보존·mutation0이다. workstation1 비종료62/PVC Pod6·Spark 비종료14이므로 유지보수·재진입 차단·수용 대상 변경의 실제 영향을 먼저 확정해야 한다. 노드 GPU 요청0을 물리 반환으로 쓰지 않는다.
+
+다음은 원래 적격 signed 복구 입력 또는 구체 위험 분리 운영 결정이며, 또 새 설치/tenant·보조 검증기/공급 반복으로 대체하지 않는다. 그 뒤 예약 전 S1/custody와 동일 실행의 실제 LWS/GPU 비영 정산·다중노드/P2 live→P3 최종 수용 순서를 유지한다. 이번은 회귀/진단 증분이지 차단 해제·첫 배포판 완료가 아니다.
+
+## v0.829 후속 이력 — R4 기존 역할 복원의 직접 catalog 대조·개인 호출 제거
 
 [구현·실제 결과·다음 개발/시험](pilot-database-privilege-audit.md) · [검증](../evidence/pilot-database-privilege-audit-2026-10-23.json).
 

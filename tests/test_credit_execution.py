@@ -181,6 +181,82 @@ def test_unknown_and_expired_holds_block_new_work_without_refund(h, submit, monk
     )
 
 
+@pytest.mark.parametrize("other_project", [False, True])
+@pytest.mark.parametrize("unconsumed", [180, 630000])
+def test_unknown_exposure_survives_topup_and_project_change(h, submit, other_project, unconsumed):
+    """Local policy fixture: a small Unknown is not a spendable budget deficit."""
+    setup(h)
+    first = prepared(h, submit)
+    scheduler = Scheduler(h.db.uow, h.runtime)
+    assert scheduler.admit(first)
+    assert h.worker.once()
+    # Synthetic loss, never a live release or physical-return claim.
+    query(
+        h,
+        "UPDATE control.credit_holds SET state='Unknown',unconsumed_microcredits=%s",
+        (unconsumed,),
+    )
+    assert grant(h, key="topup", revision=1, amount="3000000").status_code == 200
+    target = h.other_project if other_project else h.project
+    if other_project:
+        query(
+            h,
+            "INSERT INTO control.memberships VALUES (%s,%s,%s,'researcher')",
+            (TENANT, target, ALICE),
+        )
+        query(
+            h,
+            "INSERT INTO control.credit_rate_bindings SELECT tenant_id,%s,kind,version_id,tier,classes,cleanup_margin_ms,revision FROM control.credit_rate_bindings WHERE project_id=%s",
+            (target, h.project),
+        )
+        for scope in ("project", "team"):
+            budget(h, scope, target)
+        response = h.client.post(
+            "/api/v1/credit/grants",
+            json={
+                "project_id": target,
+                "amount_microcredits": "3000000",
+                "source": "test",
+                "reason": "separate project does not erase tenant exposure",
+            },
+            headers=headers(h, "other-grant"),
+        )
+        assert response.status_code == 200, response.text
+    waiting = prepared(h, submit, "waiting-after-topup", project_id=target)
+    tables = (
+        "credit_holds",
+        "credit_hold_budgets",
+        "credit_snapshots",
+        "credit_postings",
+        "credit_grants",
+        "reservations",
+        "grants",
+    )
+
+    def accounting():
+        return {
+            table: query(
+                h, f"SELECT to_jsonb(t) AS row FROM control.{table} t ORDER BY to_jsonb(t)::text"
+            )
+            for table in tables
+        }
+
+    before = accounting()
+    for _ in range(2):
+        assert not scheduler.admit(waiting)
+        assert (
+            query(
+                h, "SELECT wait_reason FROM control.attempts WHERE id=%s", (waiting["attempt_id"],)
+            )[0]["wait_reason"]
+            == "CreditExposureUncertain"
+        )
+        assert accounting() == before
+    assert hold(h)["state"] == "Unknown"
+    assert hold(h)["unconsumed_microcredits"] == unconsumed
+    assert balance(h)["exposure_blocked"]
+    assert balance(h)["available_microcredits"] is None
+
+
 def test_admission_audit_failure_rolls_back_all_reservations(h, submit, monkeypatch):
     setup(h)
     w = prepared(h, submit)
