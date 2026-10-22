@@ -13,7 +13,11 @@ from gpu_platform.adapters.cluster_signer import LocalClusterSigner
 from gpu_platform.adapters.fake_runtime import DurableFakeRuntime
 from gpu_platform.adapters.gateway_tls import GatewayTLS
 from gpu_platform.adapters.native_watch import NativeWatch
-from gpu_platform.adapters.object_provider import KubernetesObjectProvider, ProviderConfig
+from gpu_platform.adapters.object_provider import (
+    KubernetesObjectProvider,
+    ProviderConfig,
+    load_reader_provider,
+)
 from gpu_platform.adapters.observation_archive_store import LocalObservationArchive
 from gpu_platform.adapters.oidc import OidcConfig, OidcVerifier
 from gpu_platform.adapters.pod_logs import PodLogs
@@ -107,7 +111,7 @@ def build(config, enable_access_issuer=True):
         else None
     )
     provider = (
-        KubernetesObjectProvider(ProviderConfig.load(config["reader_provider"]))
+        load_reader_provider(config["reader_provider"])
         if enable_access_issuer and config.get("reader_provider")
         else None
     )

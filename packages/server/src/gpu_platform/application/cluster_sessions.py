@@ -5,7 +5,7 @@ import hashlib
 from gpu_platform.application.access_leases import AccessLeaseService
 from gpu_platform.application.service import Service
 from gpu_platform.domain.models import Problem
-from gpu_platform.modules.identity.cluster_ports import CLUSTER_AUDIENCE
+from gpu_platform.modules.identity.cluster_ports import CLUSTER_AUDIENCE, reader_matches
 
 
 class ClusterSessionService:
@@ -21,7 +21,10 @@ class ClusterSessionService:
         return self.signer.binding(), self.provider.descriptor()
 
     def current(self, u, lease):
-        if lease.get("serving_group_id") is not None:
+        if lease.get("serving_group_id") is not None and (
+            self.provider is None
+            or self.provider.descriptor().get("contract") != "restricted-serving-reader-v1"
+        ):
             raise Problem(
                 "ServingClusterReaderUnavailable",
                 503,
@@ -35,10 +38,7 @@ class ClusterSessionService:
             or provider["state"] != "Active"
             or not provider["proof"]
             or not u.reader_providers.valid(provider, binding)
-            or any(
-                str(lease[k]) != binding[k]
-                for k in ("agent_id", "source_id", "cluster_uid", "namespace", "namespace_uid")
-            )
+            or not reader_matches(lease, binding)
         ):
             raise Problem(
                 "ReaderProviderInactive", 503, "현재 실행 범위의 활성 provider가 필요합니다."
@@ -151,9 +151,11 @@ class ClusterSessionService:
             if proof != {
                 "identity": "Matched",
                 "scope": "Matched",
-                "permission_checks": {"restricted-reader-v1": 19, "restricted-watch-v2": 23}[
-                    contract
-                ],
+                "permission_checks": {
+                    "restricted-reader-v1": 19,
+                    "restricted-watch-v2": 23,
+                    "restricted-serving-reader-v1": 34,
+                }[contract],
                 "permission_contract": contract,
                 "actual_negative_requests": False,
             }:

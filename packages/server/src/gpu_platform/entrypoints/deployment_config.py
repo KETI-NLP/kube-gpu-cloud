@@ -17,7 +17,7 @@ from psycopg.conninfo import conninfo_to_dict
 from gpu_platform.adapters.oidc import OidcConfig
 
 PILOT_CONTRACT = "gpu-platform-pilot-deployment/v1"
-SCHEMA_VERSION = 63
+SCHEMA_VERSION = 64
 SHA256 = re.compile(r"[0-9a-f]{64}")
 PROCESS_ROLES = (
     "migration",
@@ -351,7 +351,7 @@ def _scope_provisioner(path):
 def _private_adapter(path, kind):
     from gpu_platform.adapters.access_signer import LocalAccessSigner
     from gpu_platform.adapters.cluster_signer import LocalClusterSigner
-    from gpu_platform.adapters.object_provider import KubernetesObjectProvider, ProviderConfig
+    from gpu_platform.adapters.object_provider import load_reader_provider
 
     value = _private_json(path)
     if kind == "access_issuer":
@@ -359,7 +359,7 @@ def _private_adapter(path, kind):
     elif kind == "cluster_issuer":
         LocalClusterSigner.load(value)
     else:
-        provider = KubernetesObjectProvider(ProviderConfig.load(value))
+        provider = load_reader_provider(value)
         if (kind == "log_provider") != (provider.config.contract == "restricted-log-v1"):
             raise ValueError("reader and log provider contracts must remain distinct")
     return value
@@ -368,7 +368,11 @@ def _private_adapter(path, kind):
 def _validate_api_adapters(values):
     from gpu_platform.adapters.access_signer import LocalAccessSigner
     from gpu_platform.adapters.cluster_signer import LocalClusterSigner
-    from gpu_platform.adapters.object_provider import KubernetesObjectProvider, ProviderConfig
+    from gpu_platform.adapters.object_provider import (
+        KubernetesObjectProvider,
+        ProviderConfig,
+        load_reader_provider,
+    )
     from gpu_platform.application.cluster_sessions import validate_cluster_signers
 
     access = LocalAccessSigner.load(values["access_issuer"]) if "access_issuer" in values else None
@@ -377,9 +381,7 @@ def _validate_api_adapters(values):
     )
     validate_cluster_signers(access, cluster)
     reader = (
-        KubernetesObjectProvider(ProviderConfig.load(values["reader_provider"]))
-        if "reader_provider" in values
-        else None
+        load_reader_provider(values["reader_provider"]) if "reader_provider" in values else None
     )
     log = (
         KubernetesObjectProvider(ProviderConfig.load(values["log_provider"]))

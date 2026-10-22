@@ -1,6 +1,14 @@
 # GPT-5.6-Sol High 개발 인계서
 
-## v0.829 후속 현재 — 중앙 LWS 접근 대상의 기존 승인/진단 연결
+## v0.829 후속 현재 — 중앙 LWS 전용 native reader 로컬 수용
+
+[계약·구현·다음 개발/시험](../../design/serving-access-reader.md) · [검증](../../evidence/serving-access-reader-2026-10-22.json) · [필수 잔여](04-remaining-work.md).
+
+정확한 group/namespace UID·전용 신원/SSAR34·현재 graph를 기존 provider/승인·세션·단기 자격·API TLS에 연결했다. 가짜 agent/source·새 회계·반환 권위0이며 Pending metadata 진단만 한다. SQL064/874payload·wheel2재빌드/기존5·새 offline CLI27, 관련31파일1038수집/call/통과·신규35/3114phase/1738.444초/exit0·전체0·보호 자료/감사116이다. 실제 로컬 API/CLI/kubectl·재시작/철회는 합성 upstream이며 실제 Kubernetes/GPU 수용이 아니다. 마지막 actual062/image5947e17/867은 보존·이번 재조회/DDL/RBAC/rollout0이다.
+
+다음은 현재 대상/기존 승인·backup 목적지 상태 대조→실제062→064 전환/복구·owner migrate/check·API-only 공급/CAS·같은 설치의 실제 UID chain·공식 발급/실조회/거절/철회·재시작 수용이다. P1 실제 S1/GPU/비영 정산·다중노드와 P3 고정 규모/장애/최신 backup/custody/RPO-RTO/최종 전체 회귀·첫 배포판/RC는 미완료다. 기존 승인/완료 작업 반복·DB35/Unknown 우회0이다.
+
+## v0.829 후속 이력 — 중앙 LWS 접근 대상의 기존 승인/진단 연결
 
 [계약·구현·다음 개발/시험](../../design/serving-access-targets.md) · [검증](../../evidence/serving-access-targets-2026-10-22.json) · [필수 잔여](04-remaining-work.md).
 

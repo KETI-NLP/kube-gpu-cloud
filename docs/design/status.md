@@ -1,4 +1,14 @@
-# v0.829 후속 현재 — 중앙 사용자 LWS 접근 대상·기존 승인/기록 조회 연결
+# v0.829 후속 현재 — 중앙 LWS 전용 reader/native gateway 로컬 수용 완료
+
+[계약·구현·범위·다음 개발/시험](serving-access-reader.md) · [검증](../evidence/serving-access-reader-2026-10-22.json).
+
+전용 access-serving-reader의 SSR/SSAR34와 현재 LWS/StatefulSet/Pod UID chain을 기존 provider/epoch/CAS/불변 이력·승인/세션/단기 자격·API TLS gateway에 연결했다. 정확한 group/namespace UID·두 graph·응답 전후 권한/신원/파일을 검사하고 metadata만 공개한다. Pending도 진단하며 native get/list 외 watch/log/exec/쓰기는 열지 않는다. 임의 namespace 접두사는 제거했고 등록된 대상/UID·reserved namespace를 검사한다. SQL064는 기존 provider의 배타적 중앙 대상만 추가한다. 가짜 agent/source·새 상태 권위/회계·GPU 반환 추정0이다. RBAC5개는 미설치 제안이며 SSAR 음성29는 실제 금지 요청 실행 증거가 아니다.
+
+생산24/TEST8/OpenAPI·**최종 관련31파일1038수집/실제 call1038/통과1038(신규35·기존1003)·3114phase·1738.444초·실패/오류/skip0·경고2·원래 pytest/driver exit0**다. 새 /tmp PG·실제 loopback TLS/API/CLI/kubectl·재시작/철회/epoch·이전 승인/복구/설치/역할/watch 회귀를 검증했다. 전체 프로젝트 수집/실행0·후보/실패/smoke 합산0이다. source3941 전후 동일·874payload/재빌드wheel2+기존5/새 offline 제품7·의존31·CLI27, SQL001..063/lock/원본11/동결45/직전140·감사116 보존이다. 개발064와 마지막 실제062/image5947e17/867을 구별하며 이번 실제 재조회/DDL/RBAC/host/GPU/Unknown/rollout0이다. **실제 pilot native LWS 수용·첫 배포판/RC는 미완료**다.
+
+**다음 개발·시험:** 같은 pilot 현재 주체/UID·기존 승인·민감 backup 목적지 상태를 대조하고 실제062→064 전환/복구·DB-owner migrate→check·API-only 공급/공식 CAS를 검증한다. 전용 신원/권한·실제 LWS/StatefulSet/Pod chain과 같은 설치 공식 API/CLI 요청/승인/발급/실조회/비소유자·주소/CA·교체 거절/철회·재시작 수용이 필요하다. 로컬35·053→064 TEST를 실제062의 수용으로 치환하지 않는다. P1 원래 source-S1/GPU/LWS 비영 중앙 정산·지원 다중노드와 P3 고정 규모/동시·in-flight 장애/최신 backup/custody/복구·RPO-RTO/최종 안정 전체 회귀도 남는다. 완료 작업·같은 승인 반복/새 source-tenant/SQL/timeout Unknown 우회0·DB35 보존이다.
+
+# v0.829 후속 이력 — 중앙 사용자 LWS 접근 대상·기존 승인/기록 조회 연결
 
 [계약·구현·다음 개발/시험](serving-access-targets.md) · [검증](../evidence/serving-access-targets-2026-10-22.json).
 

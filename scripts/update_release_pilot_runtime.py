@@ -1,6 +1,6 @@
 """CAS-roll the four pilot product deployments to one offline-imported image.
 
-Only the release manifest and schema061/062→063 (or unchanged063) config fields in the existing Secret
+Only the release manifest and schema061/062/063→064 (or unchanged064) config fields in the existing Secret
 are changed. Database, OIDC, API TLS, cursor, catalog and scope material is preserved
 byte-for-byte. Every Deployment keeps its UID and is replaced with its current
 resourceVersion. A rerun reconciles an already-applied Secret or Deployment after
@@ -131,7 +131,7 @@ def prepare_secret(
     release = config.get("release")
     check(
         config.get("contract") == "gpu-platform-pilot-deployment/v1"
-        and config.get("schema_version") in {61, 62, 63}
+        and config.get("schema_version") in {61, 62, 63, 64}
         and isinstance(release, dict)
         and release.get("manifest_file") == "/runtime/release.json"
         and release.get("manifest_sha256") == hashlib.sha256(current_manifest_raw).hexdigest()
@@ -144,15 +144,15 @@ def prepare_secret(
         "desired"
         if current_sha256 == candidate_sha256
         and current_manifest == candidate
-        and config["schema_version"] == 63
+        and config["schema_version"] == 64
         else "original"
         if current_sha256 == expected_current_release_sha256
-        and config["schema_version"] in {61, 62, 63}
+        and config["schema_version"] in {61, 62, 63, 64}
         else None
     )
     check(state is not None, "PilotSecretReleaseDrift")
     merged_config = copy.deepcopy(config)
-    merged_config["schema_version"] = 63
+    merged_config["schema_version"] = 64
     merged_config["release"].update(
         {
             "manifest_sha256": candidate_sha256,
@@ -178,7 +178,7 @@ def prepare_secret(
     }
     return request, {
         "state": state,
-        "schema_upgrade_required": config["schema_version"] != 63,
+        "schema_upgrade_required": config["schema_version"] != 64,
         "database_migration_performed": False,
         "secret_uid": secret_uid,
         "resource_version": metadata["resourceVersion"],

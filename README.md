@@ -2,6 +2,12 @@
 
 ## 현재 상태
 
+최신 [중앙 LWS 전용 reader·세션·native gateway](docs/design/serving-access-reader.md)는 전용 읽기 신원과 현재 UID chain을 기존 provider/승인·세션·단기 자격·API TLS에 연결했다. Pending 실행도 metadata만 진단하며 가짜 agent/source·회계·물리 반환 권위는 만들지 않는다. 관련31파일 **1038수집/1038실행/1038통과**(신규35)·전체 회귀0이다. 실제 로컬 TLS API/CLI·kubectl·재시작/철회와 새 /tmp DB 설치/복구를 검증했다. 개발064/874 payload·client/server wheel2+기존5/새 offline CLI27이고, 실제 재조회/DDL/RBAC/rollout0·마지막 실제062/image5947e17/867은 보존했다. [검증](docs/evidence/serving-access-reader-2026-10-22.json).
+
+다음은 같은 pilot의 현재 주체/UID·기존 승인·backup 목적지 상태를 대조한 실제062→064 전환/복구·DB-owner migrate/check·API-only 공급/CAS와 실제 LWS reader·공식 발급/조회/거절/철회·재시작 수용이다. P1 원래 S1/GPU/비영 중앙 정산·다중노드와 P3 고정 규모/장애/최신 backup/custody/RPO-RTO·최종 전체 회귀도 남는다. 첫 배포판/RC는 미완료다. [최신 status](docs/design/status.md)와 [필수 잔여](docs/handoff/sol-development/04-remaining-work.md)를 우선하며 아래 다음 작업은 기록 당시 이력이다.
+
+### 이전 구현·실제 수용 이력
+
 최신 [중앙 사용자 LWS 접근 대상 연결](docs/design/serving-access-targets.md)은 가짜 agent/source 없이 기존 승인·현재 권한·CAS/감사·local probe와 기록된 LWS/Pod UID 진단을 연결했다. 개발 schema063/전체871 payload·서버 wheel1 재빌드/기존6재사용·새 offline CLI27, 관련21파일790수집/call/통과(신규31)/2370phase·전체0이다. 실제 재조회/DB DDL/rollout0·마지막 실제 schema062/image5947e17/867은 보존하며 **native LWS reader는 미완료**다. 다음은 전용 GET-only 신원의 LWS/StatefulSet/Pod 현재 UID chain·native gateway와 같은 설치의 공식 API/CLI 발급/실제 조회/거절/철회·재시작 수용이다. [검증](docs/evidence/serving-access-targets-2026-10-22.json). P1 실제 S1/GPU/비영 정산·다중노드와 P3/최종 전체 회귀·첫 배포판/RC는 미완료다.
 
 직전 [API 접근 자격 공급·runtime 비밀 격리](docs/design/pilot-api-access-inputs.md)는 기존 bundle/신원을 보존한 private 사본과 역할별 Secret 마운트를 구현했다. 관련8파일463수집/실행/통과(신규41)·전체0·실제 변경0이며 초기 관리자 Job의 full mount는 유지한다. 당시 wheel7/868 payload는 동일해 재빌드하지 않았다. [검증](docs/evidence/pilot-api-access-inputs-2026-10-22.json).

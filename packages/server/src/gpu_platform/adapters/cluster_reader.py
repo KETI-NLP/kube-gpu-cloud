@@ -22,6 +22,21 @@ def read_cluster_snapshot(service, credential, lease_id, attempt_id, resource):
             return result
 
     _, binding = service.configured()
+    if binding.get("contract") == "restricted-serving-reader-v1":
+        from gpu_platform.adapters.serving_access_reader import TYPES, RestrictedServingReader
+
+        if resource not in TYPES:
+            raise Problem(
+                "UnsupportedObjectResource", 400, "LWS/StatefulSet/Pod 요약만 지원합니다."
+            )
+        service.provider.verify()
+        current()
+        result = RestrictedServingReader(binding, Upstream(), Authority()).read(
+            credential, lease_id, attempt_id, resource
+        )
+        service.provider.verify()
+        current()
+        return result
     result = RestrictedObjectReader(
         ObjectBinding(
             **{k: binding[k] for k in ("source_id", "cluster_uid", "namespace", "namespace_uid")}

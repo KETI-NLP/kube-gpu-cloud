@@ -25,6 +25,26 @@ SSR = "/apis/authentication.k8s.io/v1/selfsubjectreviews"
 SSAR = "/apis/authorization.k8s.io/v1/selfsubjectaccessreviews"
 
 
+def fixed_server(value):
+    url = urlsplit(value)
+    if (
+        url.scheme != "https"
+        or not url.hostname
+        or url.username
+        or url.password
+        or url.path
+        or url.query
+        or url.fragment
+        or "%" in url.hostname
+    ):
+        raise ValueError("fixed HTTPS origin required")
+    address = ipaddress.ip_address(url.hostname)
+    host = f"[{address}]" if address.version == 6 else str(address)
+    if url.port == 0:
+        raise ValueError("invalid HTTPS port")
+    return f"https://{host}:{url.port or 443}"
+
+
 def private_read(path, limit, private=True, *, pinned_public=False):
     fd = os.open(Path(path), os.O_RDONLY | os.O_NOFOLLOW | os.O_NONBLOCK)
     try:
@@ -79,23 +99,7 @@ class ProviderConfig:
         contract = data.get("contract", "restricted-reader-v1")
         if contract not in {"restricted-reader-v1", "restricted-watch-v2", "restricted-log-v1"}:
             raise ValueError("invalid reader contract")
-        url = urlsplit(data["server"])
-        if (
-            url.scheme != "https"
-            or not url.hostname
-            or url.username
-            or url.password
-            or url.path
-            or url.query
-            or url.fragment
-            or "%" in url.hostname
-        ):
-            raise ValueError("fixed HTTPS origin required")
-        address = ipaddress.ip_address(url.hostname)  # No ambient DNS resolution/rebinding.
-        host = f"[{address}]" if address.version == 6 else str(address)
-        if url.port == 0:
-            raise ValueError("invalid HTTPS port")
-        server = f"https://{host}:{url.port or 443}"
+        server = fixed_server(data["server"])
         binding = ObjectBinding(
             **{k: data[k] for k in ("source_id", "cluster_uid", "namespace", "namespace_uid")}
         )
@@ -276,7 +280,7 @@ class KubernetesObjectProvider:
                     "kind": "SelfSubjectAccessReview",
                     "spec": {"resourceAttributes": attrs},
                 }
-                for attrs, _ in permissions(self.config.binding.namespace, self.config.contract)
+                for attrs, _ in self.permission_checks()
             )
         if not allowed:
             raise Problem(
@@ -364,7 +368,7 @@ class KubernetesObjectProvider:
                 )
                 if meta.get("uid") != uid or meta.get("deletionTimestamp"):
                     raise ValueError("namespace identity mismatch")
-            for attrs, allowed in permissions(ns, self.config.contract):
+            for attrs, allowed in self.permission_checks():
                 status = (
                     await self.exchange(
                         "POST",
@@ -385,7 +389,7 @@ class KubernetesObjectProvider:
             return {
                 "identity": "Matched",
                 "scope": "Matched",
-                "permission_checks": len(permissions(ns, self.config.contract)),
+                "permission_checks": len(self.permission_checks()),
                 "permission_contract": self.config.contract,
                 "actual_negative_requests": False,
             }
@@ -408,3 +412,14 @@ class KubernetesObjectProvider:
             "restricted-watch-v2": "access-watcher",
             "restricted-log-v1": "access-logger",
         }[self.config.contract]
+
+    def permission_checks(self):
+        return permissions(self.config.binding.namespace, self.config.contract)
+
+
+def load_reader_provider(values):
+    if values.get("contract") == "restricted-serving-reader-v1":
+        from gpu_platform.adapters.serving_access_provider import ServingObjectProvider
+
+        return ServingObjectProvider.load(values)
+    return KubernetesObjectProvider(ProviderConfig.load(values))

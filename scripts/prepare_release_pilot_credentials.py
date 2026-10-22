@@ -329,7 +329,7 @@ def prepare(
         check(
             config.get("contract") == "gpu-platform-pilot-deployment/v1"
             and config.get("profile") == "pilot"
-            and config.get("schema_version") == 63
+            and config.get("schema_version") == 64
             and config["database"]["dsn_files"]
             == {role: f"/runtime/{role}.dsn" for role in PROCESS_ROLES}
             and config.get("cursor_secret_file") == "/runtime/cursor.secret",

@@ -52,6 +52,12 @@ def _table_state(connection, *, legacy_access_targets=False):
             ).fetchone():
                 raise ValueError("new access targets were created during legacy restore upgrade")
             projection = "(to_jsonb(t)-'serving_group_id'-'serving_lws_uid')"
+        elif legacy_access_targets and name == "control.reader_providers":
+            if connection.execute(
+                "SELECT 1 FROM control.reader_providers WHERE serving_group_id IS NOT NULL LIMIT 1"
+            ).fetchone():
+                raise ValueError("new reader targets were created during legacy restore upgrade")
+            projection = "(to_jsonb(t)-'serving_group_id')"
         rows = connection.execute(
             sql.SQL(
                 "SELECT {projection}::text AS body FROM {schema}.{table} AS t ORDER BY {projection}::text"

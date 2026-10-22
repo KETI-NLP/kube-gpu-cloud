@@ -82,7 +82,7 @@ def load_bundle(directory, expected_sha256):
     require(hashlib.sha256(raw).hexdigest() == expected_sha256, "BundleChanged")
     receipt = unique_json(raw)
     require(
-        receipt.get("contract") == CONTRACT and receipt.get("schema_version") == 63, "BundleInvalid"
+        receipt.get("contract") == CONTRACT and receipt.get("schema_version") == 64, "BundleInvalid"
     )
     namespace = receipt.get("namespace")
     require(

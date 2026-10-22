@@ -3,6 +3,7 @@
 from gpu_platform.application.access_leases import AccessLeaseService
 from gpu_platform.application.service import Service
 from gpu_platform.domain.models import Problem
+from gpu_platform.modules.identity.cluster_ports import reader_matches
 
 
 class ReaderProviderService:
@@ -81,6 +82,14 @@ class ReaderProviderService:
         proof, error = None, None
         try:
             proof = self.provider.verify()
+            if binding.get("contract") == "restricted-serving-reader-v1" and proof != dict(
+                identity="Matched",
+                scope="Matched",
+                permission_checks=34,
+                permission_contract="restricted-serving-reader-v1",
+                actual_negative_requests=False,
+            ):
+                raise ValueError("exact serving reader verification required")
         except Exception:
             error = "ProviderVerificationFailed"
         with self.uow() as u:
@@ -147,10 +156,7 @@ class ReaderProviderService:
                 not row
                 or row["state"] != "Active"
                 or not u.reader_providers.valid(row, binding)
-                or any(
-                    str(lease[k]) != binding[k]
-                    for k in ("agent_id", "source_id", "cluster_uid", "namespace", "namespace_uid")
-                )
+                or not reader_matches(lease, binding)
             ):
                 raise Problem(
                     "ReaderProviderInactive", 503, "현재 실행 범위의 활성 provider가 필요합니다."

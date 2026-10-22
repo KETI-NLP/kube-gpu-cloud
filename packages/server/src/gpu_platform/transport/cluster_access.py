@@ -121,7 +121,7 @@ def register_cluster_access(app, service, run, token, key, signer, provider, rea
     def snapshot(
         lease_id: UUID,
         attempt_id: UUID,
-        resource: Literal["jobs", "pods"],
+        resource: Literal["jobs", "pods", "leaderworkersets", "statefulsets"],
         request: Request,
         authorization: str | None = Header(default=None),
     ):

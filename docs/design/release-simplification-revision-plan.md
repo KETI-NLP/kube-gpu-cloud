@@ -1,6 +1,14 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
-## v0.829 후속 현재 — 가짜 agent 없는 중앙 LWS 접근 대상 연결
+## v0.829 후속 현재 — 기존 수명에 연결한 전용 LWS native reader
+
+[구현·경계·다음 개발/시험](serving-access-reader.md) · [검증](../evidence/serving-access-reader-2026-10-22.json).
+
+새 상태 권위나 회계기 대신 기존 provider/epoch/CAS/불변 이력·승인/세션/단기 자격/API TLS를 재사용했다. 전용 신원·SSAR34·현재 LWS/StatefulSet/Pod UID chain·응답 전후 권한을 검증하고 metadata만 공개한다. 임의 namespace 접두사는 제거하되 등록된 중앙 target·정확한 UID와 reserved namespace 경계는 유지한다. Pending 진단을 admission/할당·반환 권위로 승격하지 않는다. SQL064는 기존 provider의 배타적 대상만 추가하며 가짜 agent/source0이다. 미설치 RBAC5·SSAR 음성표는 실제 grant나 금지 요청 수용이 아니다.
+
+관련31파일1038수집/call/통과(신규35)/3114phase/1738.444초/exit0·전체0, source3941/874payload·wheel2재빌드+기존5/새 offline CLI27·보호 자료/감사116이다. 실제 로컬 API/CLI/kubectl·재시작/철회·역사053→064 TEST와 마지막 실제062/image5947e17/867을 구별한다. actual 재조회/DDL/RBAC/host/GPU/rollout0이다. 다음은 현재 대상/기존 승인·backup 목적지 상태→실제062→064 전환/복구·owner migrate/check·공식 공급/CAS·같은 설치의 실제 reader/UID chain·API/CLI 발급/실조회/거절/철회·재시작이다. P1 실제 S1/GPU/비영 정산·다중노드와 P3 고정 규모/장애/최신 backup/custody/RPO-RTO·최종 안정 전체 회귀·첫 배포판/RC는 미완료다. 완료 작업/같은 승인 반복·DB35/Unknown 우회0이다.
+
+## v0.829 후속 이력 — 가짜 agent 없는 중앙 LWS 접근 대상 연결
 
 [구현·경계·다음 개발/시험](serving-access-targets.md) · [검증](../evidence/serving-access-targets-2026-10-22.json).
 

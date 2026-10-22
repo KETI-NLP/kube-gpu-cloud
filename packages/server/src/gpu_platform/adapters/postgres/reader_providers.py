@@ -14,6 +14,32 @@ class ReaderProviders:
         ).fetchone()
 
     def target(self, tenant_id, binding):
+        if binding.get("contract") == "restricted-serving-reader-v1":
+            from gpu_platform.adapters.postgres.serving_access_targets import target
+
+            group = target(
+                self.c,
+                tenant_id,
+                binding["project_id"],
+                binding["serving_group_id"],
+                binding["serving_lws_uid"],
+            )
+            if any(
+                str(group["binding"][k]) != binding[k]
+                for k in ("cluster_uid", "namespace", "namespace_uid")
+            ):
+                raise Problem("ProviderTargetMismatch", 409, "중앙 LWS provider 대상이 다릅니다.")
+            return {
+                k: binding[k]
+                for k in (
+                    "project_id",
+                    "serving_group_id",
+                    "serving_lws_uid",
+                    "cluster_uid",
+                    "namespace",
+                    "namespace_uid",
+                )
+            }
         row = self.c.execute(
             "SELECT a.project_id,a.revision AS agent_revision,a.source_id,a.cluster_uid,a.namespace,s.namespace_uid "
             "FROM control.agents a JOIN control.inventory_scopes s ON s.agent_id=a.id "
@@ -67,15 +93,16 @@ class ReaderProviders:
             "SELECT revision FROM control.principals WHERE id=%s", (actor.id,)
         ).fetchone()
         row = self.c.execute(
-            "INSERT INTO control.reader_providers(tenant_id,id,agent_id,epoch,config_hash,binding,target,state,revision,actor_id,actor_revision,started_at,expires_at) "
-            "VALUES (%s,%s,%s,%s,%s,%s,%s,'Checking',%s,%s,%s,statement_timestamp(),statement_timestamp()+interval '300 seconds') "
-            "ON CONFLICT(tenant_id,id) DO UPDATE SET agent_id=EXCLUDED.agent_id,epoch=EXCLUDED.epoch,config_hash=EXCLUDED.config_hash,"
+            "INSERT INTO control.reader_providers(tenant_id,id,agent_id,serving_group_id,epoch,config_hash,binding,target,state,revision,actor_id,actor_revision,started_at,expires_at) "
+            "VALUES (%s,%s,%s,%s,%s,%s,%s,%s,'Checking',%s,%s,%s,statement_timestamp(),statement_timestamp()+interval '300 seconds') "
+            "ON CONFLICT(tenant_id,id) DO UPDATE SET agent_id=EXCLUDED.agent_id,serving_group_id=EXCLUDED.serving_group_id,epoch=EXCLUDED.epoch,config_hash=EXCLUDED.config_hash,"
             "binding=EXCLUDED.binding,target=EXCLUDED.target,state='Checking',revision=EXCLUDED.revision,actor_id=EXCLUDED.actor_id,"
             "actor_revision=EXCLUDED.actor_revision,started_at=EXCLUDED.started_at,expires_at=EXCLUDED.expires_at,proof=NULL,error_code=NULL RETURNING *",
             (
                 actor.tenant_id,
                 binding["id"],
                 binding["agent_id"],
+                binding.get("serving_group_id"),
                 binding["epoch"],
                 binding["config_hash"],
                 Jsonb(binding),

@@ -24,6 +24,23 @@ def read_with_provider(service, token, lease_id, attempt_id, resource, object_ui
             return result
 
     binding = service.configured(True)
+    if binding.get("contract") == "restricted-serving-reader-v1":
+        from gpu_platform.adapters.serving_access_reader import RestrictedServingReader
+
+        if object_uid is not None:
+            raise Problem(
+                "UnsupportedObjectRequest", 400, "중앙 LWS는 제한 목록 조회만 지원합니다."
+            )
+        service.provider.verify()
+        if service.require(token, lease_id) != generation:
+            raise Problem("ReaderProviderChanged", 403, "조회 중 provider가 변경되었습니다.")
+        result = RestrictedServingReader(binding, Upstream(), Authority()).read(
+            token, lease_id, attempt_id, resource
+        )
+        service.provider.verify()
+        if service.require(token, lease_id) != generation:
+            raise Problem("ReaderProviderChanged", 403, "조회 중 provider가 변경되었습니다.")
+        return result
     return RestrictedObjectReader(
         ObjectBinding(
             **{k: binding[k] for k in ("source_id", "cluster_uid", "namespace", "namespace_uid")}

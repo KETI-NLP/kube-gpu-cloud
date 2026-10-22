@@ -663,8 +663,8 @@ class Client:
         )
 
     def cluster_snapshot(self, credential, lease_id, attempt_id, resource):
-        if resource not in {"jobs", "pods"}:
-            raise ValueError("Only jobs and pods snapshots are supported")
+        if resource not in {"jobs", "pods", "leaderworkersets", "statefulsets"}:
+            raise ValueError("Only restricted execution object snapshots are supported")
         return self.request(
             "GET",
             f"/api/v1/cluster-reader/{lease_id}/attempts/{attempt_id}/{resource}",

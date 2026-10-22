@@ -80,7 +80,7 @@ def attach(directory, expected_sha256, access_inputs, output_directory):
     # In particular, this operation does not create an agent for a central LWS.
     if (
         config["profile"] != "pilot"
-        or config["schema_version"] != 63
+        or config["schema_version"] != 64
         or config["api_tls"]["listen_port"] != 8443
         or hashlib.sha256(decode("api.crt")).hexdigest() != config["api_tls"]["certificate_sha256"]
     ):

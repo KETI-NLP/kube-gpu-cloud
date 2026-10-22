@@ -116,7 +116,7 @@ def prepare(
     check(
         config.get("contract") == "gpu-platform-pilot-deployment/v1"
         and config.get("profile") == "pilot"
-        and config.get("schema_version") == 63
+        and config.get("schema_version") == 64
         and config.get("observation_archive") in (None, archive),
         "ArchiveConfigDrift",
     )

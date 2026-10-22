@@ -318,20 +318,20 @@ def _validate(plan, migrated, bootstrap, replay, checked, probe, stable):
         plan.get("automatic_migration") is not False
         or plan.get("local_fixture_seed") is not False
         or plan.get("processes") != list(PROCESS_ROLES)
-        or migrated.get("schema_version") != 63
+        or migrated.get("schema_version") != 64
         or migrated.get("runtime_roles_verified") != 4
         or bootstrap.get("created") is not True
         or replay.get("created") is not False
         or bootstrap.get("plan_sha256") != replay.get("plan_sha256")
         or bootstrap.get("completed_at") != replay.get("completed_at")
         or checked.get("profile") != "pilot"
-        or checked.get("schema_version") != 63
+        or checked.get("schema_version") != 64
         or checked.get("database_roles_ready") != 5
         or set(roles) != set(PROCESS_ROLES)
         or not all(item.get("principal_matches") for item in roles.values())
         or not all(item.get("owner_matches") for item in roles.values())
         or not all(item.get("safe_login_flags") for item in roles.values())
-        or not all(item.get("schema_rows") == 63 for item in roles.values())
+        or not all(item.get("schema_rows") == 64 for item in roles.values())
         or migration.get("database_create") is not True
         or migration.get("control_create") is not True
         or any(item.get("database_create") is not False for item in runtime)
@@ -498,7 +498,7 @@ def verify_release_pilot_database_journey(
             "contract": "gpu-platform-pilot-deployment/v1",
             "profile": "pilot",
             "deployment_id": str(uuid4()),
-            "schema_version": 63,
+            "schema_version": 64,
             "auth_mode": "oidc-access-token",
             "oidc": {
                 "issuer": issuer,
@@ -601,7 +601,7 @@ def verify_release_pilot_database_journey(
             "test_only_tls_terminator": True,
             "installed_console_entry_points_only": True,
             "release_manifest_sha256": manifest_hash,
-            "migration_schema_version": 63,
+            "migration_schema_version": 64,
             "distinct_database_roles": len(PROCESS_ROLES),
             "migration_role_is_database_owner": True,
             "runtime_roles_unprivileged": True,

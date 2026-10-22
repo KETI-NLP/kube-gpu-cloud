@@ -18284,7 +18284,9 @@
             "schema": {
               "enum": [
                 "jobs",
-                "pods"
+                "pods",
+                "leaderworkersets",
+                "statefulsets"
               ],
               "title": "Resource",
               "type": "string"

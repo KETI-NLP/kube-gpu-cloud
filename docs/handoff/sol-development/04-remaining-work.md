@@ -1,6 +1,14 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
-## v0.829 후속 현재 — 중앙 LWS 승인/기록 target 완료·다음은 native reader
+## v0.829 후속 현재 — 중앙 LWS native reader 로컬 완료·다음은 동일 pilot 수용
+
+[구현·운영·경계](../../design/serving-access-reader.md) · [검증](../../evidence/serving-access-reader-2026-10-22.json).
+
+P2의 중앙 target→전용 reader/현재 UID chain→기존 provider/세션/단기 자격/native gateway 로컬 구현을 완료했다. 실제 loopback TLS/API/CLI/kubectl·process 재시작/철회·epoch/CAS·기존 접근/설치/복구/역할/watch를 관련31파일1038수집/call/통과(신규35)로 검증했다. 전체 수집/실행0·개발064/874payload·wheel2+기존5/offline CLI27·보호 자료 보존이다. 미설치 RBAC5/SSAR34는 실제 grant/금지 요청/할당·fence 권위가 아니다. 마지막실제062/image5947e17/867 보존·실제 조회/DDL/RBAC/rollout0이다.
+
+**다음 P2 실제 티켓:** 현재 주체/대상 UID·환경·기존 승인과 민감 backup 목적지 상태를 대조한다. 실제062→064 전환/복구·owner migrate/check·API-only 공급/CAS→전용 신원/권한·실제 LWS/StatefulSet/Pod chain·동일 설치 공식 API/CLI 요청/승인/발급/실조회/비소유자·주소/CA·교체 거절/철회·재시작을 수용한다. 한 provider의 명시 group pin을 모든 project의 실제 수용으로 확대하지 않는다. **P1/P3 필수:** 적격 원래 복구 또는 구체 공유 물리 위험 분리 경계의 원래 source-S1/GPU/LWS 비영 중앙 정산·지원 다중노드, 고정 규모·동시/in-flight 장애·최신 backup/custody/복구·RPO-RTO·최종 안정 전체 회귀다. 같은 승인/완료 작업 반복·새 tenant/source/SQL/timeout Unknown 우회0·DB35 보존·첫 배포판 미완료다.
+
+## v0.829 후속 이력 — 중앙 LWS 승인/기록 target 완료·다음은 native reader
 
 [구현·운영·경계](../../design/serving-access-targets.md) · [검증](../../evidence/serving-access-targets-2026-10-22.json).
 

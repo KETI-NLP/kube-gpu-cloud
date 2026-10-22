@@ -1,6 +1,16 @@
 # 06 — 환경·보존·실제 시험·장애 복구 인계
 
-## v0.829 후속 현재 — 개발schema063와 실제062를 분리한 LWS 접근 대상
+## v0.829 후속 현재 — 개발064 전용 reader·실제062 전환/복구 잔여
+
+[운영·복원·다음 검증](../../design/serving-access-reader.md) · [검증](../../evidence/serving-access-reader-2026-10-22.json) · [남은 작업](04-remaining-work.md).
+
+실제 클러스터/API/live DB 재조회·DDL·키/RBAC/host/GPU/Unknown/rollout0이다. 마지막 실제062/imageauthority-5947e17/867은 이번 재조회값이 아니다. 새 source064/874·wheel2+기존5/새 offline CLI27 및 실제 로컬 TLS API/CLI/kubectl·재시작/철회를 검증했지만 실제 설치 수용은 아니다. API-only 공급/worker 비밀 분리·issuer/server/CA pin과 현재 권한은 유지한다. 전용 access-serving-reader/SSAR34와 미설치5RBAC 제안을 실제 grant/물리 권위로 취급하지 않는다.
+
+실제 전환 전 현재 주체/UID·기존 승인·민감 backup 목적지 상태를 대조하고 **실제062→064 전환/복구·DB-owner migrate→check**와 공식 공급/CAS를 검증한다. updater는 설정만061/062/063/064→064로 표현하며 DB migration을 하지 않는다. 새 민감 dump 목적지 거절은 우회/재시도하지 않았고 기존 archive·원문·키·보존35DB는 보존했다. 053→064 TEST의11개 append·역사 reader 열 COPY/NULL 비교·기존 lease sequence 보존은 actual062 archive 수용이 아니다. 일반 감사는 새 열까지 hash한다.
+
+새 /tmp PG만 사용한 관련1038통과/전체0·소스3941 전후·보호SQL63/lock/원본11/동결45·직전140/감사116 보존·종료 pidfile0이다. 다음은 같은 설치 전용 신원/실제 UID chain·공식 API/CLI 발급/실조회/거절/철회·재시작과 P1 실제 source-S1/GPU/비영 정산·다중노드, P3 고정 규모/장애/최신 backup/custody/RPO-RTO·최종 전체 회귀다. 동일 승인/완료 작업 반복·DB35/Unknown 우회0·첫 배포판 미완료다.
+
+## v0.829 후속 이력 — 개발schema063와 실제062를 분리한 LWS 접근 대상
 
 [운영·복원·다음 검증](../../design/serving-access-targets.md) · [검증](../../evidence/serving-access-targets-2026-10-22.json) · [남은 작업](04-remaining-work.md).
 

@@ -45,7 +45,45 @@ def status_response(code, reason, message):
     )
 
 
-def discovery(path, watch=False):
+def discovery(path, watch=False, serving=False):
+    if serving:
+        groups: list[dict] = [
+            {
+                "name": g,
+                "versions": [{"groupVersion": g + "/v1", "version": "v1"}],
+                "preferredVersion": {"groupVersion": g + "/v1", "version": "v1"},
+            }
+            for g in ("apps", "leaderworkerset.x-k8s.io")
+        ]
+        if path == "apis":
+            return {"kind": "APIGroupList", "apiVersion": "v1", "groups": groups}
+        for group in groups:
+            if path == "apis/" + group["name"]:
+                return {"kind": "APIGroup", "apiVersion": "v1", **group}
+            if path == "apis/" + group["name"] + "/v1":
+                resource, kind = (
+                    ("statefulsets", "StatefulSet")
+                    if group["name"] == "apps"
+                    else ("leaderworkersets", "LeaderWorkerSet")
+                )
+                return {
+                    "kind": "APIResourceList",
+                    "apiVersion": "v1",
+                    "groupVersion": group["name"] + "/v1",
+                    "resources": [
+                        dict(
+                            name=resource,
+                            singularName=resource[:-1],
+                            namespaced=True,
+                            kind=kind,
+                            verbs=["get", "list"],
+                            shortNames=[],
+                        )
+                    ],
+                }
+        if path.startswith("apis/"):
+            return None
+        watch = False
     version = {"groupVersion": "batch/v1", "version": "v1"}
     group = {"name": "batch", "versions": [version], "preferredVersion": version}
     if path == "api":
@@ -171,18 +209,28 @@ def register_kubernetes_reader(app, manager, run, token, gateway, reader, watch_
             configured()
             credential = token(authorization)
             proof = manager.objects(credential, lease_id, attempt_id)
-            enabled = watch_factory is not None
-            value = discovery(path, enabled)
+            serving = proof.get("target_kind") == "serving-group"
+            enabled = watch_factory is not None and not serving
+            value = discovery(path, enabled, serving)
             validate_request(request, value is not None, enabled)
             if value is None:
                 match = re.fullmatch(
-                    r"(api/v1|apis/batch/v1)/namespaces/([a-z0-9-]+)/(pods|jobs)(?:/([a-z0-9.-]+))?",
+                    r"(api/v1|apis/batch/v1|apis/apps/v1|apis/leaderworkerset\.x-k8s\.io/v1)/namespaces/([a-z0-9-]+)/(pods|jobs|statefulsets|leaderworkersets)(?:/([a-z0-9.-]+))?",
                     path,
                 )
                 if not match:
                     raise Problem("NotFound", 404, "지원하지 않는 resource입니다.")
                 prefix, namespace, resource, name = match.groups()
-                if namespace != proof["namespace"] or (prefix == "api/v1") != (resource == "pods"):
+                resources = {"pods": "api/v1"}
+                resources.update(
+                    {
+                        "statefulsets": "apis/apps/v1",
+                        "leaderworkersets": "apis/leaderworkerset.x-k8s.io/v1",
+                    }
+                    if serving
+                    else {"jobs": "apis/batch/v1"}
+                )
+                if namespace != proof["namespace"] or resources.get(resource) != prefix:
                     raise Problem("NotFound", 404, "접근 가능한 resource가 없습니다.")
                 watching = request.query_params.get("watch") in {"true", "1"}
                 if enabled and not name:
@@ -230,9 +278,16 @@ def register_kubernetes_reader(app, manager, run, token, gateway, reader, watch_
                     limit = int(request.query_params.get("limit", "0"))
                     if limit and len(items) > limit:
                         raise Problem("RequestEntityTooLarge", 413, "chunk-size=0으로 요청하세요.")
+                    versions = {
+                        "pods": ("v1", "PodList"),
+                        "jobs": ("batch/v1", "JobList"),
+                        "statefulsets": ("apps/v1", "StatefulSetList"),
+                        "leaderworkersets": ("leaderworkerset.x-k8s.io/v1", "LeaderWorkerSetList"),
+                    }
+                    version, kind = versions[resource]
                     value = {
-                        "apiVersion": "v1" if resource == "pods" else "batch/v1",
-                        "kind": "PodList" if resource == "pods" else "JobList",
+                        "apiVersion": version,
+                        "kind": kind,
                         "metadata": {"resourceVersion": position} if position else {},
                         "items": items,
                     }

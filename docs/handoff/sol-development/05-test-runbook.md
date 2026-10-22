@@ -1,6 +1,16 @@
 # 05 — 개발·시험·빌드·증거 기록 실행 안내
 
-## v0.829 후속 현재 — 중앙 LWS 승인·UID 진단/설치063·복원 회귀
+## v0.829 후속 현재 — 전용 LWS reader·실제 로컬 TLS/API/CLI/kubectl 회귀
+
+[계약·상세 시험/범위](../../design/serving-access-reader.md) · [검증](../../evidence/serving-access-reader-2026-10-22.json).
+
+**최종31파일1038수집/실제 call1038/통과1038(신규35·기존1003)·3114phase·1738.444초·실패/오류/skip0·경고2·원래 pytest/driver exit0**다. 새 /tmp/g90t.0gwlYZWv PostgreSQL만 사용·종료 pidfile0·source3941 전후 동일을 대조했다. collection/모든phase/JUnit/원래 종료·파일 목록은 private 감사116참조로 봉인했다. 신규 test_serving_access_reader.py는 전용 SSR/SSAR34/권한 drift·owner/attempt/namespace/CA·2회 graph/변조/중복/페이지·응답 중 철회/회원/token·epoch/CAS/replay/재구성과 별도 TLS API process·CLI/kubectl·API 재시작/철회를 검증한다. upstream은 합성이고 실제 클러스터/GPU가 아니다. 전체 프로젝트 수집/실행0이다.
+
+candidate23수집/23setup오류(접두사 가정), candidate2 25통과, smoke는3수집/1call/1실패(요청 SIGTERM 종료 코드), smoke2 5통과/pytest0·driver1(OpenAPI 생성 중첩·API snapshot만 변경)은 최종에 합산하지 않는다. 고정 소스의 final이1038통과다. private build helper 최초 문법 실패는 빌드 시작 전 오류로 별도 보존했고 timeout만으로 process를 재시작하지 않았다. 정적9검사0은 서버15/클라이언트1·스크립트7의 두 진입 모드 scoped 검사이며 저장소 전체 typecheck는 아니다. client/server wheel2+기존5·874payload/RECORD/metadata·새 offline 제품7/의존31/CLI27/모듈39를 검증했다.
+
+다음 실제 시험은 현재 대상/승인·backup 상태 대조→실제062→064 전환/복구·owner migrate/check·공식 공급/CAS→같은 설치의 전용 reader/실제 UID chain·API/CLI 발급/실조회/거절/철회·재시작이다. 합성053→064/로컬 TLS를 actual062 수용으로 승격하지 않는다. P1/P3/최종 전체 회귀는 별도 필수다.
+
+## v0.829 후속 이력 — 중앙 LWS 승인·UID 진단/설치063·복원 회귀
 
 [계약·시험 상세](../../design/serving-access-targets.md) · [검증](../../evidence/serving-access-targets-2026-10-22.json).
 

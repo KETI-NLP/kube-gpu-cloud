@@ -17,16 +17,16 @@ def result_fixture():
         "local_fixture_seed": False,
         "processes": list(PROCESS_ROLES),
     }
-    migrated = {"schema_version": 63, "runtime_roles_verified": 4}
+    migrated = {"schema_version": 64, "runtime_roles_verified": 4}
     bootstrap = {"created": True, "plan_sha256": "a" * 64, "completed_at": "now"}
     replay = {"created": False, "plan_sha256": "a" * 64, "completed_at": "now"}
-    checked = {"profile": "pilot", "schema_version": 63, "database_roles_ready": 5}
+    checked = {"profile": "pilot", "schema_version": 64, "database_roles_ready": 5}
     roles = {
         role: {
             "principal_matches": True,
             "owner_matches": True,
             "safe_login_flags": True,
-            "schema_rows": 63,
+            "schema_rows": 64,
             "control_usage": True,
             "control_create": role == "migration",
             "fake_runtime_usage": False,
