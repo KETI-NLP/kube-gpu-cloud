@@ -1,6 +1,18 @@
 # 05 — 개발·시험·빌드·증거 기록 실행 안내
 
-## v0.829 후속 현재 — reader 공급 실패/경쟁/재시작과 실제 RBAC 수용
+## v0.829 후속 현재 — 실제 reader probe와201개 관련 회귀
+
+[계약·실제 결과·한계·다음 개발/시험](../../design/serving-reader-native-probe.md) · [검증](../../evidence/serving-reader-native-probe-2026-10-22.json).
+
+실행 파일은 신규 test_serving_reader_probe.py와 기존 test_serving_reader_supply/test_serving_reader_supply_restart/test_serving_access_reader/test_install_release_pilot_bundle/test_pilot_api_access_inputs/test_release_pilot_kubernetes_bundle.py다. 새22개는 binding/hash/SA UID·불완전 이력/lock 경쟁·인증/목록/중간 drift 거절·CLI 비밀 미출력과 LOCAL TLS를 포함한다. LOCAL TLS/합성 graph/새 /tmp DB와 실제 클러스터 SSR/SSAR/빈 목록은 다른 증거다. 새 공식 명령은 source 운영 스크립트이며 wheel entrypoint 추가가 아니다. 기존 wheel7/874payload/RECORD/metadata/deps·새 offline 제품7/의존31/CLI27/import39를 확인했다.
+
+전용 reader의 실제 native bearer 인증을 공식 probe 두 process로 검증했다. SSR4·SSAR136(각 round 허용5/거절29)·namespace GET8·bounded LIST4가 통과했고, 원래 공급 UID5개/정확 권한·11event/head는 유지됐다. TokenRequest1회/600초 probe 자격은 private 파일에만 공급한 뒤 파일을 제거했다(서버 철회/실제 만료 검증 주장은 없음). 목록은 StatefulSet0/Pod0, 별도 operator의 원래 이름 LWS GET도 부재다. 실제 금지 API 요청/모든 권한·LWS UID chain·중앙 provider 활성화/사용자 여정은 아직 미수용이다.
+
+최종 관련7파일 **201수집/201 call/201통과**(신규22·기존179)·603phase·JUnit249.990초·실패/오류/skip0·경고2·원래 pytest/driver exit0이다. source3955 전후 동일·새 `/tmp/g94t.69fQyova` fixture 종료 pidfile0을 확인했다. 전체 프로젝트 수집/실행0·후보22 합산0·정적7 exit0·874payload/기존wheel7 SHA 재사용·재빌드0·보호 SQL001..064/lock/원본11/동결45/직전117·감사72 보존이다.
+
+**다음 개발·시험:** 최신 backup 목적지 권한/custody·동일 시점 복구 보호→같은 pilot 실제062→064 owner migrate/check→공식 API-only 공급/CAS→중앙 provider/epoch·같은 설치 공식 API/CLI 요청/승인/발급/실조회·비소유자/CA/주소/UID 변경 거절/철회·제품 재시작이다. 실제 LWS root UID chain/사용자 실행도 필요하다. 기존 dump 거절 재시도/우회·완료 reader 공급/인증/OS/과거 archive 복원 반복0이다. P1 원래 source-S1/독립 물리 증거/GPU/LWS 비영 중앙 정산·다중노드와 P3 고정 동시/in-flight 장애/custody/RPO-RTO·최종 안정 전체 회귀는 남는다. DB35/Unknown 우회0·**첫 배포판/RC 미완료**다.
+
+## v0.829 후속 이력 — reader 공급 실패/경쟁/재시작과 실제 RBAC 수용
 
 [계약·운영·실제 경계·다음 개발/시험](../../design/serving-reader-supply.md) · [검증](../../evidence/serving-reader-supply-2026-10-22.json).
 

@@ -2,6 +2,12 @@
 
 ## 현재 상태
 
+최신 [전용 reader native 인증](docs/design/serving-reader-native-probe.md)은 실제 전용 단기 토큰으로 공식 probe 두 process의 SSR4/SSAR136/허용 목록4회와 원래 UID/권한·이력을 수용했다. 시험 token 파일은 제거했다. 빈 목록/별도 operator LWS 부재를 실제 LWS UID chain·중앙 활성화/사용자 여정·GPU 정산 수용으로 표시하지 않는다. 최종 관련7파일 **201수집/201 call/201통과**(신규22·기존179)·603phase·JUnit249.990초·실패/오류/skip0·경고2·원래 pytest/driver exit0이다. source3955 전후 동일·새 `/tmp/g94t.69fQyova` fixture 종료 pidfile0을 확인했다. 전체 프로젝트 수집/실행0·후보22 합산0·정적7 exit0·874payload/기존wheel7 SHA 재사용·재빌드0·보호 SQL001..064/lock/원본11/동결45/직전117·감사72 보존이다. [검증](docs/evidence/serving-reader-native-probe-2026-10-22.json).
+
+**다음 개발·시험:** 최신 backup 목적지 권한/custody·동일 시점 복구 보호→같은 pilot 실제062→064 owner migrate/check→공식 API-only 공급/CAS→중앙 provider/epoch·같은 설치 공식 API/CLI 요청/승인/발급/실조회·비소유자/CA/주소/UID 변경 거절/철회·제품 재시작이다. 실제 LWS root UID chain/사용자 실행도 필요하다. 기존 dump 거절 재시도/우회·완료 reader 공급/인증/OS/과거 archive 복원 반복0이다. P1 원래 source-S1/독립 물리 증거/GPU/LWS 비영 중앙 정산·다중노드와 P3 고정 동시/in-flight 장애/custody/RPO-RTO·최종 안정 전체 회귀는 남는다. DB35/Unknown 우회0·**첫 배포판/RC 미완료**다.
+
+## 직전 reader 공급 이력
+
 최신 [전용 LWS reader 공급](docs/design/serving-reader-supply.md)은 실제 개발 클러스터에 최소 권한 리소스5개를 생성·보존하고 같은 공식 apply 재실행의 중복0·선택 SAR34(허용5/거절29)를 확인했다. 토큰 인증·SSR/SSAR·실제 사용자 여정은 아직 미수용이다. 관련6파일 **179수집/179실행/179통과**(신규44·기존135)·537phase·252.118초·실패/오류/skip0·경고2·원래 pytest/driver exit0다. 전체 수집/실행0·후보41/3/107 합산0·정적8 exit0·874payload/서버wheel1+기존6·SQL001..064/lock/원본11/동결45/직전90·감사117 보존이다. [검증](docs/evidence/serving-reader-supply-2026-10-22.json).
 
 **다음 개발·시험:** 설치 완료 RBAC를 반복하지 않고 실제 SA UID·native endpoint/CA 결속→제한 토큰 공급·현재 신원/SSR+SSAR 검증을 독립 진행한다. 최신 민감 backup 목적지 권한/custody·동일 시점 복구 보호 후 실제062→064 owner migrate/check·공식 API-only 공급/CAS·같은 설치 공식 API/CLI 요청/승인/발급/조회/거절/철회·재시작을 수용한다. 기존 dump 거절 재시도/우회0이다. P1 원래 source-S1/GPU/LWS 비영 중앙 정산·다중노드, P3 고정 동시/in-flight 장애/custody/RPO-RTO·최종 안정 전체 회귀는 남는다. DB35/Unknown 우회0·**첫 배포판/RC 미완료**다.

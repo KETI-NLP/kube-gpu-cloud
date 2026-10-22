@@ -1,4 +1,16 @@
-# v0.829 후속 현재 — 전용 LWS reader 실제 최소 권한 공급·재실행 수용
+# v0.829 후속 현재 — 전용 reader 실제 native 인증·제한 조회 수용
+
+[계약·실제 결과·한계·다음 개발/시험](serving-reader-native-probe.md) · [검증](../evidence/serving-reader-native-probe-2026-10-22.json).
+
+전용 reader의 실제 native bearer 인증을 공식 probe 두 process로 검증했다. SSR4·SSAR136(각 round 허용5/거절29)·namespace GET8·bounded LIST4가 통과했고, 원래 공급 UID5개/정확 권한·11event/head는 유지됐다. TokenRequest1회/600초 probe 자격은 private 파일에만 공급한 뒤 파일을 제거했다(서버 철회/실제 만료 검증 주장은 없음). 목록은 StatefulSet0/Pod0, 별도 operator의 원래 이름 LWS GET도 부재다. 실제 금지 API 요청/모든 권한·LWS UID chain·중앙 provider 활성화/사용자 여정은 아직 미수용이다.
+
+제품 Deployment4 UID/image ref/Ready 보존·DB/Secret/기존 workload/host/GPU/Unknown/회계 변경0·live schema/이미지 payload/중앙 binding 재조회0·마지막 실제062/image5947e17/867이다. 부재나 probe 성공을 GPU 반환/fence/Unknown 해제로 해석하지 않는다.
+
+최종 관련7파일 **201수집/201 call/201통과**(신규22·기존179)·603phase·JUnit249.990초·실패/오류/skip0·경고2·원래 pytest/driver exit0이다. source3955 전후 동일·새 `/tmp/g94t.69fQyova` fixture 종료 pidfile0을 확인했다. 전체 프로젝트 수집/실행0·후보22 합산0·정적7 exit0·874payload/기존wheel7 SHA 재사용·재빌드0·보호 SQL001..064/lock/원본11/동결45/직전117·감사72 보존이다.
+
+**다음 개발·시험:** 최신 backup 목적지 권한/custody·동일 시점 복구 보호→같은 pilot 실제062→064 owner migrate/check→공식 API-only 공급/CAS→중앙 provider/epoch·같은 설치 공식 API/CLI 요청/승인/발급/실조회·비소유자/CA/주소/UID 변경 거절/철회·제품 재시작이다. 실제 LWS root UID chain/사용자 실행도 필요하다. 기존 dump 거절 재시도/우회·완료 reader 공급/인증/OS/과거 archive 복원 반복0이다. P1 원래 source-S1/독립 물리 증거/GPU/LWS 비영 중앙 정산·다중노드와 P3 고정 동시/in-flight 장애/custody/RPO-RTO·최종 안정 전체 회귀는 남는다. DB35/Unknown 우회0·**첫 배포판/RC 미완료**다.
+
+# v0.829 후속 이력 — 전용 LWS reader 실제 최소 권한 공급·재실행 수용
 
 [계약·운영·실제 경계·다음 개발/시험](serving-reader-supply.md) · [검증](../evidence/serving-reader-supply-2026-10-22.json).
 
