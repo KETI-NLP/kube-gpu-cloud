@@ -1,0 +1,166 @@
+{
+  "base_commit": "9b95bf2",
+  "source_schema": 64,
+  "last_known_actual_schema": 62,
+  "actual_cluster_requeried": true,
+  "actual_schema_requeried": false,
+  "production_files": 2,
+  "TEST_files": 2,
+  "source_files": 3951,
+  "payload_files": 874,
+  "related": {
+    "files": 6,
+    "collected": 179,
+    "executed": 179,
+    "passed": 179,
+    "new_cases": 44,
+    "existing_cases": 135,
+    "phases": 537,
+    "seconds": 252.118,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "pytest_exit": 0,
+    "driver_exit": 0
+  },
+  "TEST_warnings": 2,
+  "whole_project": {
+    "collected": 0,
+    "executed": 0
+  },
+  "actual": {
+    "preflight_commands": 11,
+    "official_server_dry_runs": 5,
+    "created_resources": [
+      {
+        "key": [
+          "ServiceAccount",
+          "gpu-platform-p-9a97c3d7-4a1527767237",
+          "access-serving-reader"
+        ],
+        "uid": "0ada8b79-d16f-419f-8ae9-685fb5c682b3"
+      },
+      {
+        "key": [
+          "Role",
+          "gpu-platform-p-9a97c3d7-4a1527767237",
+          "gp-access-reader-ccb707067b364c0ea22f82bac690c263"
+        ],
+        "uid": "509a8df6-cc2c-40a2-85bb-5a8aaa30071b"
+      },
+      {
+        "key": [
+          "RoleBinding",
+          "gpu-platform-p-9a97c3d7-4a1527767237",
+          "gp-access-reader-ccb707067b364c0ea22f82bac690c263"
+        ],
+        "uid": "9d960372-95fb-4983-b56e-1ac0513804b5"
+      },
+      {
+        "key": [
+          "ClusterRole",
+          "",
+          "gp-access-reader-ccb707067b364c0ea22f82bac690c263"
+        ],
+        "uid": "f0cca25a-2c39-4392-9440-4e1cd1f0c03f"
+      },
+      {
+        "key": [
+          "ClusterRoleBinding",
+          "",
+          "gp-access-reader-ccb707067b364c0ea22f82bac690c263"
+        ],
+        "uid": "f88849ef-0336-4cc5-ae69-ec57d2c3c80f"
+      }
+    ],
+    "apply_exit": 0,
+    "replay_exit": 0,
+    "replay_new_CREATE_intents": 0,
+    "retained_history_events": 11,
+    "retained_history_head": "0ef132fb0f3aa1e70b6f0da1caa7708626d89c5e9caff5f89799188aa3339eb8",
+    "selected_SAR_checks": 34,
+    "selected_SAR_positive": 5,
+    "selected_SAR_negative": 29,
+    "selected_SAR_all_match": true,
+    "reader_token_issued": false,
+    "reader_SSR_SSAR_or_native_authentication": false,
+    "actual_forbidden_resource_requests": false,
+    "all_effective_permissions_proven": false,
+    "central_binding_requeried": false,
+    "DB_Secret_workload_host_GPU_Unknown_or_accounting_changes": 0,
+    "product_Deployment_UIDs_image_refs_Ready4_preserved": true,
+    "runtime_payload_freshly_verified": false,
+    "live_schema_requeried": false,
+    "resources_retained": true
+  },
+  "preliminary": {
+    "candidate_passed": 41,
+    "process_candidate_passed": 3,
+    "candidate_related_passed": 107,
+    "not_summed": true,
+    "actual_dry_run_before_new_TEST_only_file": true
+  },
+  "static": {
+    "checks": {
+      "ruff": 0,
+      "format": 0,
+      "mypy-server": 0,
+      "mypy-script-module": 0,
+      "mypy-script-standalone": 0,
+      "design": 0,
+      "OpenAPI": 0,
+      "diff": 0
+    },
+    "server_files": 1,
+    "scripts": 1,
+    "whole_repository_typecheck": false
+  },
+  "offline": {
+    "rebuilt": [
+      "server"
+    ],
+    "exact_unchanged_wheels_reused": 6,
+    "whole_current_payload_files": 874,
+    "build_tools161_preserved": true,
+    "no_native_image_or_actual_rollout": true,
+    "smoke": {
+      "contract": "gpu-platform-release-install-smoke/v2",
+      "wheel_manifest_sha256": "859b95c7c7064ecf20b4cb6ff08589f19a1735d20161cd13b9423b03618f11bc",
+      "python_version": "3.12.3",
+      "architecture": "x86_64",
+      "product_wheels_installed": 7,
+      "product_modules_imported_from_fresh_environment": 7,
+      "release_runtime_modules_imported": 39,
+      "console_entry_points_executed": 27,
+      "offline_product_install": true,
+      "dependency_wheels_installed": 31,
+      "dependency_wheel_manifest_sha256": "a82857062aeb8c69270c56c0f14e388853ea1746626a2118de51d59b5b97925d",
+      "dependency_requirements_sha256": "a179bd0b322d42ee465e4ca37ec92cb2aae4ccf40978d87249c757339f958783",
+      "uv_lock_sha256": "f19e81dbed89e9337392736fd4bb0322f34c470755bd359e51253a4b9a1f1f91",
+      "third_party_dependencies_installed_from_wheelhouse": true,
+      "development_dependency_bridge_used": false,
+      "fresh_virtual_environment": true,
+      "live_cluster_contacted": false,
+      "managed_database_contacted": false,
+      "pilot_host_accepted": false,
+      "release_candidate_accepted": false
+    }
+  },
+  "SQL001_064_lock_original11_frozen45_previous90_preserved": true,
+  "first_release_complete": false,
+  "evidence_level": "Actual development cluster create-only reader RBAC and selected operator SAR; related local/synthetic tests and fresh offline installation. NOT reader-token authentication, native user journey, live schema upgrade, GPU or first-release acceptance.",
+  "private_audit": {
+    "path": "/tmp/gp-reader-supply.3R1wVpa9/audit-result.json",
+    "sha256": "9f2157c5166fb73cb365f409c74f5737842a73fbd7decd82e1f9cf3bd376c349",
+    "raw_references": 117
+  },
+  "server_wheel": {
+    "sha256": "6e9c53435186917ca7a1927176e7d4d34905e58bae3b38d7284b0496e50f79f4",
+    "bytes": 653106
+  },
+  "next": [
+    "Native endpoint/CA and actual SA UID binding; limited token authentication and reader SSR/SSAR, without secret output.",
+    "Independent latest-backup destination authority/custody and same-time restore protection; then actual062->064 owner migrate/check, official API-only supply/CAS and same-install reader user journey.",
+    "Original P1 source-S1/physical/GPU/LWS nonzero central settlement and multinode; fixed P3 faults/custody/RPO-RTO/final full regression."
+  ]
+}

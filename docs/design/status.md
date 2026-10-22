@@ -1,4 +1,14 @@
-# v0.829 후속 현재 — 공식 offline062→064 설치 전환·역할 경쟁 보정 수용
+# v0.829 후속 현재 — 전용 LWS reader 실제 최소 권한 공급·재실행 수용
+
+[계약·운영·실제 경계·다음 개발/시험](serving-reader-supply.md) · [검증](../evidence/serving-reader-supply-2026-10-22.json).
+
+공식 create-only 공급으로 전용 ServiceAccount/Role/RoleBinding/ClusterRole/ClusterRoleBinding **5개를 실제 생성·보존**했다. 기존 installer의 현재 권한/대상·불변 CREATE 이력/잠금을 재사용하고, 재실행 새 intent0·원래 UID/head를 확인했다. 선택 SubjectAccessReview34는 허용5/거절29 모두 일치했다. 토큰 발급/reader 인증·SSR/SSAR/모든 권한·실제 금지 요청 수용은 아니다. 제품 Deployment4의 UID/image ref/Ready 보존·DB/Secret/기존 workload/host/GPU/Unknown/회계 변경0이며 live schema/이미지 payload 재조회0·마지막 실제062/image5947e17/867이다.
+
+관련6파일 **179수집/179실행/179통과**(신규44·기존135)·537phase·252.118초·실패/오류/skip0·경고2·원래 pytest/driver exit0다. 전체 수집/실행0·후보41/3/107 합산0·정적8 exit0·874payload/서버wheel1+기존6·SQL001..064/lock/원본11/동결45/직전90·감사117 보존이다.
+
+**다음 개발·시험:** 설치 완료 RBAC를 반복하지 않고 실제 SA UID·native endpoint/CA 결속→제한 토큰 공급·현재 신원/SSR+SSAR 검증을 독립 진행한다. 최신 민감 backup 목적지 권한/custody·동일 시점 복구 보호 후 실제062→064 owner migrate/check·공식 API-only 공급/CAS·같은 설치 공식 API/CLI 요청/승인/발급/조회/거절/철회·재시작을 수용한다. 기존 dump 거절 재시도/우회0이다. P1 원래 source-S1/GPU/LWS 비영 중앙 정산·다중노드, P3 고정 동시/in-flight 장애/custody/RPO-RTO·최종 안정 전체 회귀는 남는다. DB35/Unknown 우회0·**첫 배포판/RC 미완료**다.
+
+# v0.829 후속 이력 — 공식 offline062→064 설치 전환·역할 경쟁 보정 수용
 
 [구현·운영·실제 경계·다음 개발/시험](installed-pilot-upgrade.md) · [검증](../evidence/installed-pilot-upgrade-2026-10-22.json).
 

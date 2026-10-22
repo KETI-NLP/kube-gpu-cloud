@@ -1,6 +1,16 @@
 # 05 — 개발·시험·빌드·증거 기록 실행 안내
 
-## v0.829 후속 현재 — 공식 두 설치물 upgrade·역할 경쟁/재시작 회귀
+## v0.829 후속 현재 — reader 공급 실패/경쟁/재시작과 실제 RBAC 수용
+
+[계약·운영·실제 경계·다음 개발/시험](../../design/serving-reader-supply.md) · [검증](../../evidence/serving-reader-supply-2026-10-22.json).
+
+실행 파일은 test_serving_reader_supply/test_serving_reader_supply_restart/test_serving_access_reader/test_install_release_pilot_bundle/test_pilot_api_access_inputs/test_release_pilot_kubernetes_bundle.py다. source3951 고정·새 /tmp/g93t.J5RlNMjS fixture 종료 pidfile0이다. 실제 process 중단3시험은 내구 합성 API store를 사용하며 실제 Kubernetes crash 수용이 아니다. 실제 preflight11·server dry-run5·공식 apply/replay exit0·독립 GET와 SAR34는 별도 증거다. 토큰 인증·SSR/SSAR은 실행하지 않았다. 새 offline 제품7/의존31/CLI27/import39·서버wheel653106bytes/SHA는 검증 자료에 기록했다.
+
+관련6파일 **179수집/179실행/179통과**(신규44·기존135)·537phase·252.118초·실패/오류/skip0·경고2·원래 pytest/driver exit0다. 전체 수집/실행0·후보41/3/107 합산0·정적8 exit0·874payload/서버wheel1+기존6·SQL001..064/lock/원본11/동결45/직전90·감사117 보존이다.
+
+**다음 개발·시험:** 설치 완료 RBAC를 반복하지 않고 실제 SA UID·native endpoint/CA 결속→제한 토큰 공급·현재 신원/SSR+SSAR 검증을 독립 진행한다. 최신 민감 backup 목적지 권한/custody·동일 시점 복구 보호 후 실제062→064 owner migrate/check·공식 API-only 공급/CAS·같은 설치 공식 API/CLI 요청/승인/발급/조회/거절/철회·재시작을 수용한다. 기존 dump 거절 재시도/우회0이다. P1 원래 source-S1/GPU/LWS 비영 중앙 정산·다중노드, P3 고정 동시/in-flight 장애/custody/RPO-RTO·최종 안정 전체 회귀는 남는다. DB35/Unknown 우회0·**첫 배포판/RC 미완료**다.
+
+## v0.829 후속 이력 — 공식 두 설치물 upgrade·역할 경쟁/재시작 회귀
 
 [계약·재현·실제/합성 경계](../../design/installed-pilot-upgrade.md) · [검증](../../evidence/installed-pilot-upgrade-2026-10-22.json).
 

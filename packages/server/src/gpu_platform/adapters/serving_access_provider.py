@@ -24,6 +24,21 @@ class ServingBinding:
     namespace: str
     namespace_uid: str
 
+    @classmethod
+    def load(cls, data):
+        fields = set(cls.__dataclass_fields__)
+        if not isinstance(data, dict) or set(data) != fields:
+            raise ValueError("exact central serving reader binding required")
+        for key in fields - {"namespace"}:
+            if not isinstance(data[key], str) or str(UUID(data[key])) != data[key]:
+                raise ValueError("canonical serving UID required")
+        if not isinstance(data["namespace"], str):
+            raise ValueError("serving namespace required")
+        name(data["namespace"])
+        if data["namespace"] in {"default", "kube-system", "kube-public", "kube-node-lease"}:
+            raise ValueError("reserved namespace cannot be a serving reader target")
+        return cls(**data)
+
 
 @dataclass(frozen=True)
 class ServingProviderConfig:
@@ -104,13 +119,10 @@ class ServingObjectProvider(KubernetesObjectProvider):
         }
         if set(data) != fields | other or data["contract"] != CONTRACT:
             raise ValueError("exact central serving reader configuration required")
-        for k in (fields - {"namespace"}) | {"id", "epoch", "service_account_uid"}:
+        for k in {"id", "epoch", "service_account_uid"}:
             if str(UUID(data[k])) != data[k]:
                 raise ValueError("canonical serving UID required")
-        binding = ServingBinding(**{k: data[k] for k in fields})
-        name(binding.namespace)
-        if binding.namespace in {"default", "kube-system", "kube-public", "kube-node-lease"}:
-            raise ValueError("reserved namespace cannot be a serving reader target")
+        binding = ServingBinding.load({k: data[k] for k in fields})
         if not re.fullmatch(r"[a-f0-9]{64}", data["ca_sha256"]):
             raise ValueError("invalid serving CA fingerprint")
         return cls(
@@ -168,6 +180,7 @@ class ServingObjectProvider(KubernetesObjectProvider):
 
 def rbac(binding):
     """Five uninstalled resources; proposal only, existing grants require current review."""
+    binding = ServingBinding.load(asdict(binding))
     ns = binding.namespace
     name = "gp-access-reader-" + UUID(binding.serving_group_id).hex
     rules = [
