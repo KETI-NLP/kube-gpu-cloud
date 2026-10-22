@@ -1,6 +1,16 @@
 # 06 — 환경·보존·실제 시험·장애 복구 인계
 
-## v0.829 후속 현재 — 새 reader 세대/부모 이력 보존·API 교체 후 철회 유지
+## v0.829 후속 현재 — 같은 공급 세대/새 API Pod·동일 MAC 철회 수용
+
+[실제 적용·복구·다음 개발/시험](../../design/pilot-same-mac-restart.md) · [검증](../../evidence/pilot-same-mac-restart-2026-10-22.json).
+
+같은064/image85c34049·generation17의 API Pod UID는 b6a74479이며 원래 Deployment/ReplicaSet UID·공급 plan20b36550/head2c701b90·이전/새 Secret/키/epoch·worker3/reader5/DB/PVC·금융18테이블은 보존한다. 원래 사용자/LWS 대상 진단 lease2bfb2c5a는 최종 Revoked다. 동일 메모리 MAC가 철회 직후/새 API에서 만료 전403, 신규 발급403이었다. 기존 lease871b592e를 재활성화하거나 그 과거 MAC를 복원하지 않았다. 원래 LWS 부재/ApiAbsent·예약 미해제는 그대로다.
+
+`/tmp/gp-mac-restart.rXOD4hpv/actual/journey/restart`의 원래 Pod UID/RV DeleteOptions intent와 공급 부모 이력을 보존한다. 기존 intent가 있거나 DELETE 응답/관찰 기한이 유실되면 재DELETE하지 말고 원래 UID·Deployment/ReplicaSet·현재 Ready를 읽기 전용으로 조정한다. timeout은 terminal이 아니며 자격 만료는 시험 미수용이지 product 실패/철회 성공이 아니다. 이번 확인13:38:00.174852Z는 MAC 만료13:38:39.371471Z 전이다. proof13:42:36Z/token14:14:59Z는 당시 값이며 현재성은 다시 확인한다.
+
+감사 `/tmp/gp-mac-restart.rXOD4hpv/audit-result.json` SHA `7f791aa53b0e4792e2294b8e45bddfecf943a60eb80fdae3855d8da6de1b7aac`/151참조·관련198/source3987/fixture 종료·직전223/도구161 보존이다. 임시 OIDC2파일 제거/소유 old/new/DB-read tunnel 종료·MAC 원문 파일0이다. 새 TokenRequest/키/Secret/host/RBAC/GPU/Unknown 변경·DB/worker 재시작·수동 SQL 쓰기0·DB35 접촉0이다. 중앙 reader proof/진단 접근 metadata·감사만 기존 API로 의도해 변경했다. 완료 attempt/옛 HEAD guard는 다시 실행하지 않는다. 다음은 P1 실제 물리 복구/LWS/GPU/정산·다중노드, P2 native/client-go, P3 DB/worker 장애/복구·최종 전체 회귀·첫 배포판이다.
+
+## v0.829 후속 이력 — 새 reader 세대/부모 이력 보존·API 교체 후 철회 유지
 
 [실제 적용·복구·다음 개발/시험](../../design/pilot-reader-generation.md) · [검증](../../evidence/pilot-reader-generation-2026-10-22.json).
 

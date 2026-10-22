@@ -1,6 +1,14 @@
 # 05 — 개발·시험·빌드·증거 기록 실행 안내
 
-## v0.829 후속 현재 — reader 세대 공급/실제 API 교체·관련295
+## v0.829 후속 현재 — 동일 MAC/API 재시작·관련198
+
+[계약·실패·실제 수용·다음 시험](../../design/pilot-same-mac-restart.md) · [검증](../../evidence/pilot-same-mac-restart-2026-10-22.json).
+
+최종7파일198수집/198 call/198통과(신규17/기존181)·594phase·JUnit633.707초·실패/오류/skip0·경고2·원래 pytest/driver exit0다. `/tmp/gp-mac-restart.rXOD4hpv/final/command.json`의 argv/collection/phases/JUnit·source3987 전후 동일·새 `/tmp/g109t.SIQFVsWM` fixture pidfile0을 보존한다. 전체 수집/실행0·후보17 합산0다. local kubectl wire fixture는 chunked 처리1/timeout query 예상2회 실패 후 정확한 UID/RV DeleteOptions 전송·exit0을 확인했으며 pytest/제품 실패와 구별한다.
+
+신규17은 같은 token/비밀 미저장·정확한403만 인정·만료/다른 오류/같은 Pod·image/Deployment drift 거절·intent 실패·정확 UID/RV·권한/응답 유실/관찰 timeout/재DELETE 금지·동시8 한 효과다. 기존 중앙 session/LWS 권한·graph·LOCAL TLS/DB 재구성·reader/공급 child 재시작 회귀를 포함한다. 별도 actual은 진단 lease의 만료 전 동일 MAC403→API Pod UID조건 교체→같은MAC403·새 발급403/Ready4/금융18테이블 보존이다. DB/worker 장애·GPU/실제 native/client-go는 남는다. 다음은 위 P1/P2/P3·최종 전체 회귀이며 새 DB 시험은 새 /tmp만 쓴다.
+
+## v0.829 후속 이력 — reader 세대 공급/실제 API 교체·관련295
 
 [계약·실패·실제 수용·다음 시험](../../design/pilot-reader-generation.md) · [검증](../../evidence/pilot-reader-generation-2026-10-22.json).
 

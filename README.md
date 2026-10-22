@@ -2,9 +2,9 @@
 
 ## 현재 상태
 
-최신 [bounded reader 세대 재공급](docs/design/pilot-reader-generation.md)은 이전 이력과 키를 보존한 새 immutable Secret/API 참조 CAS·Ready·중앙 verify/activate·멱등 재생을 실제 수용했다. API 교체 뒤에도 기존 Revoked lease는 신규 발급403이다. 공유 Secret/worker3/reader5/DB/PVC·금융18테이블은 보존했다. 관련 **295수집/call/통과**(신규24)·전체0이다. [검증](docs/evidence/pilot-reader-generation-2026-10-22.json).
+최신 [동일 MAC의 철회·API 재시작 검증](docs/design/pilot-same-mac-restart.md)은 원래 사용자/LWS 대상 진단 lease에서 같은 만료 전 자격의 철회 직후/새 API403·신규 발급403을 실제 수용했다. API Pod만 UID/RV 조건으로 교체했고 공급 이력/Secret/worker3/reader5/DB/PVC·금융18테이블은 보존했다. 관련 **198수집/call/통과**(신규17)·전체0이다. [검증](docs/evidence/pilot-same-mac-restart-2026-10-22.json).
 
-**실제 LWS/GPU 수용은 남았으며** 원래 LWS 부재/ApiAbsent는 GPU 반환/Unknown 해제가 아니다. 다음은 원래 적격 물리 복구/구체 위험 분리·LWS/GPU/정산, 실제 native/client-go·동일 MAC의 철회 후 재시작 거절과 P3 수용이다. bounded proof/token은 만료 후 현재성 재검증이 필요하다. P1/P2/P3·최종 전체 회귀·첫 배포판은 미완료다.
+**실제 LWS/GPU 수용은 남았으며** 원래 LWS 부재/ApiAbsent는 GPU 반환/Unknown 해제가 아니다. 다음은 원래 적격 물리 복구/구체 위험 분리·LWS/GPU/정산, 실제 native/client-go·CA/주소/UID 거절과 P3 DB/worker 장애·복구 수용이다. bounded proof/token은 현재성 재검증이 필요하다. P1/P2/P3·최종 전체 회귀·첫 배포판은 미완료다.
 
 ## 직전 같은 pilot 실제064 전환 이력
 

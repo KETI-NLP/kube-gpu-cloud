@@ -1,6 +1,14 @@
 # GPT-5.6-Sol High 개발 인계서
 
-## v0.829 후속 현재 — reader 세대 재공급·API 교체 후 기존 철회 유지
+## v0.829 후속 현재 — 동일 MAC의 만료 전 철회·API 재시작 거절 수용
+
+[계약·실제 결과·보존·다음 개발/시험](../../design/pilot-same-mac-restart.md) · [검증](../../evidence/pilot-same-mac-restart-2026-10-22.json).
+
+source 검증 함수/기존 SDK·중앙 감사·공급 guard/lock/intent로 동일 메모리 MAC의 철회 직후와 새 API에서403을 실제 수용했다. 마지막 확인은 만료보다약39.2초 빨랐다. 새 진단 lease2bfb2c5a는 원래 사용자/LWS 대상이며 최종 Revoked다. API Pod만 정확한 UID/RV로 한 번 교체했고 Deployment/ReplicaSet/image·공급 head/Secret/worker3/reader5/DB/PVC·금융18테이블을 보존했다. 관련7파일198수집/call/통과(신규17/기존181)·전체0·source3987/새 fixture 종료·직전223/신규151/도구161 보존이다.
+
+다음은 P1 원래 적격 물리 복구/구체 위험 분리→실제 LWS UID chain/GPU/비영 정산·다중노드, P2 native 요약·CA/주소/UID 거절·고정 origin/client-go, P3 DB/worker 장애·고정 동시/in-flight·외부 key/epoch 회수/custody/RPO-RTO·최종 전체 회귀다. 원래 native503/LWS 부재·ApiAbsent/예약 미해제는 실제 GPU 반환이 아니다. 완료 세대 공급/동일 MAC/API 재시작을 반복하지 않는다. 첫 배포판/RC 미완료다.
+
+## v0.829 후속 이력 — reader 세대 재공급·API 교체 후 기존 철회 유지
 
 [계약·실제 적용·실패/재시작·다음 개발/시험](../../design/pilot-reader-generation.md) · [검증](../../evidence/pilot-reader-generation-2026-10-22.json).
 

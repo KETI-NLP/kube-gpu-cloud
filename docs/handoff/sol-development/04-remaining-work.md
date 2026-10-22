@@ -1,6 +1,14 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
-## v0.829 후속 현재 — bounded reader 세대 공급 수용·실제 LWS/GPU·동일 MAC 재시작 잔여
+## v0.829 후속 현재 — 동일 MAC/API 재시작 수용·실제 LWS/GPU·native/client-go 잔여
+
+[구현·실제 수용·한계·다음 개발/시험](../../design/pilot-same-mac-restart.md) · [검증](../../evidence/pilot-same-mac-restart-2026-10-22.json).
+
+P2의 동일 만료 전 MAC 철회 직후/새 API403·현재 Revoked/신규 발급403을 실제 수용했다. source 재사용 함수·현재 공급 guard/내구 intent·Pod UID/RV DELETE1회이며 기존 Deployment spec/Secret·worker3/reader5/DB/PVC·금융18테이블을 보존했다. 원래 사용자/LWS 대상 진단 lease1개는 최종 Revoked다. 관련198통과(신규17)·전체0이다. 완료 세대 공급·이번 동일 자격/API 재시작을 반복하지 않는다.
+
+**다음 필수:** (1) P1 원래 적격 물리 복구 또는 구체 위험 분리→실제 LWS UID chain·GPU/LWS 비영 중앙 정산·지원 다중노드다. signed Close/보유 FD의 과거 공백을 새 서명/반복 검색으로 채우지 않는다. (2) P2 실제 native 요약 성공·CA/주소/UID 교체 거절·고정 origin/client-go다. 현재 native503/LWS 부재·ApiAbsent/예약 미해제를 새 tenant/source/SQL로 우회하지 않는다. (3) P3 고정 규모/동시/in-flight·DB/worker 장애·외부 key/epoch 회수/custody/RPO-RTO·최종 안정 전체 회귀/첫 배포판이다. API-only 재시작을 이 전체 장애/복구 수용으로 확대하지 않는다.
+
+## v0.829 후속 이력 — bounded reader 세대 공급 수용·실제 LWS/GPU·동일 MAC 재시작 잔여
 
 [구현·실제 수용·한계·다음 개발/시험](../../design/pilot-reader-generation.md) · [검증](../../evidence/pilot-reader-generation-2026-10-22.json).
 

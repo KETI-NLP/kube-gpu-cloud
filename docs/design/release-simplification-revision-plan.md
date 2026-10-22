@@ -1,6 +1,14 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
-## v0.829 후속 현재 — 기존 CREATE/CAS 재사용으로 reader 세대 재공급
+## v0.829 후속 현재 — 만료/장애와 철회 거절을 분리한 동일 MAC/API 재시작 수용
+
+[구현·실제 결과·다음 개발/시험](pilot-same-mac-restart.md) · [검증](../evidence/pilot-same-mac-restart-2026-10-22.json).
+
+새 권위/DB 우회 없이 기존 SDK/중앙 감사·공급 guard/lock/intent로 동일 메모리 MAC의 만료 전403을 철회 직후와 새 API에서 실제 검증했다. API Pod1개 UID/RV DELETE만 수행하고 Deployment spec/Secret/worker/DB·금융18테이블을 보존했다. 조건을 느슨하게 하지 않으며 401/만료·503·연결/TLS 실패는 성공이 아니다. 관련198통과/전체0·새 package/image/SQL0다. API-only 검증을 GPU/DB/worker 장애 수용으로 확대하지 않는다.
+
+다음은 P1 적격 물리 복구/구체 위험 분리와 실제 LWS/GPU/비영 정산·다중노드, P2 native/client-go·CA/주소/UID 거절과 P3 고정 장애/복구·최종 전체 회귀다. 완료 세대 공급·동일 MAC/API 재시작을 다시 개발하지 않는다. 첫 배포판/RC 미완료다.
+
+## v0.829 후속 이력 — 기존 CREATE/CAS 재사용으로 reader 세대 재공급
 
 [구현·실제 적용·경계·다음 개발/시험](pilot-reader-generation.md) · [검증](../evidence/pilot-reader-generation-2026-10-22.json).
 

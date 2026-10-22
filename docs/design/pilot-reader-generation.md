@@ -3,6 +3,8 @@
 2026-10-22 / 기준 `26ae0e5` / v0.829 후속 / schema064 유지.
 [현재 상태](status.md) · [검증](../evidence/pilot-reader-generation-2026-10-22.json) · [직전 실제 초기 공급](pilot-access-actual.md).
 
+후속 [동일 만료 전 MAC의 철회·API 재시작](pilot-same-mac-restart.md)·[검증](../evidence/pilot-same-mac-restart-2026-10-22.json)에서 같은 세대/키를 유지한 새 진단 lease의 실제403·API Pod 교체 후 동일 자격403을 수용했다. 아래 최초 세대 공급 당시 결과는 보존한다. 원래 오래된 MAC를 복원했다는 뜻은 아니며 native LWS/GPU/client-go 수용은 여전히 남는다.
+
 ## 구현 계약과 범위
 
 `scripts/rotate_pilot_access_supply.py`의 `gpu-platform-pilot-reader-generation/v1`은 **완료된 이전 plan/history → 새 immutable 접근 Secret1개 → 원래 API의 Secret 참조1곳 CAS → 별도 native verify**다. 기존 초기 공급의 현재 권한/대상 검사·CREATE 이력/단일 writer·내구 ReplaceIntent·멱등 재생을 재사용한다. 초기 계약은 호환 유지한다. 제품 package·SQL·중앙 회계/권위·image/wheel은 변경하지 않는다.

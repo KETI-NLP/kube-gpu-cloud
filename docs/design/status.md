@@ -1,4 +1,16 @@
-# v0.829 후속 현재 — reader 세대 실제 재공급·API 교체 후 철회 유지
+# v0.829 후속 현재 — 동일 만료 전 MAC의 철회·API 재시작 거절 실제 수용
+
+[구현·실제 범위·실패·다음 개발/시험](pilot-same-mac-restart.md) · [검증](../evidence/pilot-same-mac-restart-2026-10-22.json).
+
+기존 SDK/중앙 승인·세션·CAS·원자 감사와 공급 guard/lock/내구 intent를 재사용한 source 검증 함수를 추가했다. 같은 메모리 MAC를 발급→명시 철회→정확한403→API Pod **UID/RV 조건부 DELETE1회**→새 Ready/TLS 연결→같은 MAC403·신규 발급403으로 실제 수용했다. 마지막 확인은 만료보다약39.2초 빨랐다. 만료/401·연결/TLS 실패·다른403/Pod를 성공으로 취급하지 않는다. 원래 사용자/LWS 대상 진단 lease1개는 최종 Revoked이며 기존 lease/Unknown을 재활성화·해제하지 않았다.
+
+API Deployment/ReplicaSet/image85c34049·generation17은 같고 Pod UID만 b6a74479로 교체됐다. Ready4·공급 head/Secret·worker3/reader5 exact RBAC·원래 DB/container/restart/PVC·금융18테이블/원장/Credit을 보존했다. proof만 같은 epoch에서 갱신했고 키/TokenRequest/Secret/host/GPU 변경·DB/worker 재시작·수동 SQL 쓰기0이다. 중앙 reader/진단 접근 metadata·감사는 기존 API로 변경했다. 철회 전 native는503/LWS 부재로 실제 요약 성공이 아니다. API 교체는 GPU 물리 반환/fence·DB/worker 장애 수용이 아니다.
+
+최종7파일 **198수집/198 call/198통과**(신규17/기존181)·594phase·JUnit633.707초·실패/오류/skip0·경고2·원래 exit0·source3987 동일/새 fixture 종료다. 전체 수집/실행0·package/SQL/lock·image/wheel 변경0·후보17 합산0·local wire fixture3실패/보정 전달 성공은 별도다. 직전 감사223/도구161·신규151 보존·DB35 접촉/Unknown 강제 해제0이다.
+
+**다음 개발·시험:** P1 원래 적격 물리 복구 또는 구체 위험 분리→현재 LWS UID chain/GPU/비영 중앙 정산·다중노드, P2 실제 native 요약·CA/주소/UID 거절·고정 origin/client-go, P3 고정 규모/동시/in-flight·DB/worker 장애·외부 key/epoch 회수/custody/RPO-RTO·최종 안정 전체 회귀다. 완료 세대 공급/동일 MAC·API 재시작을 반복하지 않는다. **첫 배포판/RC는 미완료**다.
+
+# v0.829 후속 이력 — reader 세대 실제 재공급·API 교체 후 철회 유지
 
 [계약·실제 적용·실패/재시작·다음 개발/시험](pilot-reader-generation.md) · [검증](../evidence/pilot-reader-generation-2026-10-22.json).
 
