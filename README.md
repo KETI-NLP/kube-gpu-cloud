@@ -2,6 +2,12 @@
 
 ## 현재 상태
 
+최신 [같은 pilot 실제064 전환](docs/design/pilot-live064-upgrade.md)은 DB-owner/역할5·공식 migrate→원래 bootstrap `created=false`→check·기존148객체/원장/Credit/Unknown 보존→제품4 CAS/새 이미지 Ready4까지 수용했다. 임시4개는 원래 UID로 정리했고 DB/PVC·Secret 비release 자격은 보존했다. 관련 **348수집/call/통과**·전체0·제품/TEST 코드0·GPU/Unknown 강제 해제0이다. [검증](docs/evidence/pilot-live064-upgrade-2026-10-22.json).
+
+다음은 **같은 설치 API-only 초기 공급의 실제 CREATE/API CAS/verify → 중앙 reader/LWS·공식 사용자 API/CLI 발급/조회/거절/철회/재시작**이다. 완료 image/064 전환을 반복하지 않는다. P1 실제 GPU/독립 증거/비영 정산·다중노드와 P3 최종 수용·전체 회귀·첫 배포판은 남는다.
+
+## 직전 image 실제 공급 이력
+
 최신 [보정 schema064 image 실제 반입](docs/design/pilot-schema064-image.md)은 검증된875 payload image의 TLS/containerd ref·content·같은 ID CPU smoke를 수용했다. 임시5개는 원래 UID로 정리했고 제품4 UID/spec/Ready·기존 ref는 보존했다. 관련 **399수집/call/통과**·전체0·제품/TEST 코드0·실제 DB/제품 rollout/GPU·Unknown 변경0이다. [검증](docs/evidence/pilot-schema064-image-2026-10-22.json).
 
 다음은 **같은 pilot 실제062→064 owner migrate/check → 제품 CAS rollout → API-only 공급 실제 적용·사용자 API/CLI 여정**이다. image 반입은 DB064/실제 GPU·정산 수용이 아니며 P1/P3·최종 전체 회귀·첫 배포판은 남는다.

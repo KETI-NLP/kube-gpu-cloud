@@ -3,6 +3,8 @@
 2026-10-22 / 제품 build source `f1f40f35baf0a25617b5dc24801773f2d75ebc2a` / 개발 schema064.
 [현재 상태](status.md) · [검증](../evidence/pilot-schema064-image-2026-10-22.json) · [초기 API 공급](pilot-access-supply.md).
 
+후속 [같은 pilot 실제064 전환/제품4 CAS](pilot-live064-upgrade.md)·[검증](../evidence/pilot-live064-upgrade-2026-10-22.json)에서 실제 DB/제품을 이 image로 전환했다. 아래는 image 공급 **당시**의 범위와 제품062 보존 이력이다. 현재 다음 작업은 API-only 초기 공급/같은 설치 사용자 여정이며 완료 image/064 전환을 반복하지 않는다.
+
 ## 수용한 것과 남은 것
 
 **보정875 image의 로컬 검증→workstation1 실제 containerd 반입/ref·content 검증→동일 image CPU 실행→임시5개 UID 조건부 정리**를 완료했다. 실제 제품 Deployment4개는 원래 image `local-v0829-authority-5947e17`/UID/spec/Ready 그대로다. 실제 DB는 이번 조회하지 않았으며 마지막 확인 schema062와 개발064를 구분한다. DB migration/check·제품 rollout·중앙 reader 활성화·사용자 API/CLI·GPU/S1/정산·첫 배포판/RC 수용이 아니다.

@@ -1,6 +1,16 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
-## v0.829 후속 현재 — 보정 image 실제 반입/CPU 수용·같은 pilot062→064 잔여
+## v0.829 후속 현재 — 실제064/제품4 수용·다음 필수는 같은 설치 API-only 공급
+
+[실제 전환·명령·보존·다음 개발/시험](../../design/pilot-live064-upgrade.md) · [검증](../../evidence/pilot-live064-upgrade-2026-10-22.json).
+
+같은 pilot062→064 owner migrate·원래 bootstrap `created=false`·check/역할5와 제품4 CAS·새 image/Ready4를 수용했다. rollout 전 journal 외148객체/원장/Credit/Unknown 동일·원래 DB/PVC/Secret 비release 보존·임시4 UID/RV 정리다. 관련348수집/call/통과·전체0·제품/TEST 코드0·재build/import/새 dump0다. **완료 image 공급·같은 DB 전환을 다음 작업으로 반복하지 않는다.**
+
+**다음 실제 순서:** 원래 key/epoch/target·reader 신원/현재성→공식 API-only prepare/inspect→전용 immutable 접근 Secret CREATE/원래 API CAS→native verify→중앙 reader/provider·실제 LWS/StatefulSet/Pod UID chain·같은 설치 공식 사용자 API/CLI 요청/승인/발급/조회·비소유자/CA/주소/UID 변경 거절·철회·제품 재시작이다. 공유 Secret/worker3개에 새 접근 키를 공급하지 않는다. 원래 Unknown은 보존하고 새 tenant/source/SQL/timeout으로 우회하지 않는다.
+
+P1 원래 source-S1/독립 물리 증거/GPU/LWS 비영 중앙 정산·다중노드, P3 고정 규모/동시/in-flight 장애·key/epoch 회수·외부 custody/RPO-RTO·최종 안정 전체 회귀와 첫 배포판/RC는 남는다. Ready/404/Pod 종료/관측 누락/합성 fixture는 물리 반환이나 fence 권위가 아니다.
+
+## v0.829 후속 이력 — 보정 image 실제 반입/CPU 수용·같은 pilot062→064 잔여
 
 [실제 범위·보존·명령/다음 개발·시험](../../design/pilot-schema064-image.md) · [검증](../../evidence/pilot-schema064-image-2026-10-22.json).
 

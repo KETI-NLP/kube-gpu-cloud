@@ -1,6 +1,16 @@
 # 06 — 환경·보존·실제 시험·장애 복구 인계
 
-## v0.829 후속 현재 — 보정 image/ref/원문 보존·임시5 정리·같은 pilot DB 전환 잔여
+## v0.829 후속 현재 — 실제064/제품4 수용·원래DB/백업/이력 보존
+
+[실제 전환·복구 경계·다음 개발/시험](../../design/pilot-live064-upgrade.md) · [검증](../../evidence/pilot-live064-upgrade-2026-10-22.json).
+
+같은 pilot은 실제 schema064/image85c34049·원래 Deployment4 UID/Ready4다. 원래 postgres-0 UID/container/restart/PVC·공유 Secret 비release 자격을 보존했고 원래 bootstrap은 `created=false`였다. 현재149지문이 기존062 백업과 같아 새 dump를 만들지 않았으며, 승인된 기존 백업 root 내부 새 private child에만 전후 읽기 자료/자격을 두었다. rollout 전148객체/원장/Credit/Unknown·role flags가 같았고 risk blocker3은 남았다. 이번 성공 Job3/그 Pod·공개 ConfigMap1은 원래 UID/RV 정리·별도 부재다. image/계획/불변 이력/CAS intent/receipt는 보존했다.
+
+감사 `/tmp/gp-live064.9OU4lG8k/audit-result.json` SHA `2b69f6ad3706c61c328fdbcf7b4784b1545841947cc8a6bbd8c319c06da03745`/840참조·관련348통과/source3976/새 fixture 종료·직전 image133/백업191·도구161 보존이다. 종료된 adapter는 옛 HEAD/상태를 고정하므로 재실행하지 않는다. schema064에서 이전062 image로 무조건 되돌리거나 down-migrate/restore/SQL journal·Unknown을 편집하지 않는다. 현재 prefix/owner/자격/CAS를 보존하고 명시 forward repair·복구 접근을 판단한다. 실제 DB 재시작/운영 rollback·새 RBAC/host/GPU·보존35DB 접촉0이다.
+
+다음은 같은 설치 API-only 전용 Secret/원래 API CAS·reader/LWS·사용자 API/CLI 여정이다. 완료 image/064/backup/OS를 반복하지 않는다. P1/P3·최종 전체 회귀·첫 배포판/RC는 남는다.
+
+## v0.829 후속 이력 — 보정 image/ref/원문 보존·임시5 정리·같은 pilot DB 전환 잔여
 
 [실제 범위·image/manifest·다음 개발/시험](../../design/pilot-schema064-image.md) · [검증](../../evidence/pilot-schema064-image-2026-10-22.json).
 

@@ -1,0 +1,72 @@
+{
+  "base_commit": "fde31bc56b019d6efe6db7433c08902277864d33",
+  "product_build_source": "f1f40f35baf0a25617b5dc24801773f2d75ebc2a",
+  "source_files": 3976, "production_or_TEST_source_changes": 0,
+  "related": {
+    "files": 6, "collected": 348, "executed": 348, "passed": 348,
+    "phases": 1044, "seconds": 219.805, "failures": 0, "errors": 0,
+    "skipped": 0, "warnings": 2, "pytest_exit": 0, "driver_exit": 0
+  },
+  "whole_project": {"collected": 0, "executed": 0},
+  "actual": {
+    "namespace": "gpu-platform-pilot-release-v0580",
+    "source_schema": 62, "target_schema": 64,
+    "current_subject_cluster_namespace_node_UID_boot_checked": true,
+    "database_owner_and_five_unprivileged_LOGIN_roles": true,
+    "backup_fingerprints_current": 149, "new_dump": false,
+    "writer_quiescence": false, "other_session_activity_visibility_incomplete": true,
+    "lock_timeout_seconds": 5, "statement_timeout_seconds": 60,
+    "Job_deadline_seconds": 300, "automatic_Job_retry": false,
+    "public_ConfigMap_created": 1, "administrative_Jobs_created": 3,
+    "original_Secret_DB_and_bootstrap_reused": true,
+    "installed_migrate_exit": 0, "installed_bootstrap_exit": 0, "installed_check_exit": 0,
+    "bootstrap_created": false, "database_roles_ready": 5,
+    "preserved_object_count_excluding_migration_journal": 148,
+    "ledger_Credit_balance_graph_risks_Unknown_preserved_before_product_rollout": true,
+    "existing_risk_blockers_preserved": 3, "role_flags_before_after_equal": true,
+    "temporary_objects_cleaned_by_original_UID_RV": 4,
+    "associated_Job_Pods_absent": 3,
+    "server_dryrun_CAS_requests": 5, "dryrun_persistent_replaces": 0,
+    "actual_Secret_and_Deployment_CAS_replaces": 5,
+    "original_Deployment_UIDs_preserved": 4, "Ready_deployments": 4,
+    "current_containers": 7, "restart_counts": 0,
+    "Secret_UID_and_nonrelease_bytes_preserved": true,
+    "original_DB_Pod_container_restart_and_PVC_preserved": true,
+    "independent_readonly_postcheck": true,
+    "rollout_receipt_sha256": "ecc4af016243093fd79aa948ac9ecda15c2da3d7ab6b1875ad4cbf0287009dbe",
+    "read_only_preflight_adapter_failures_before_first_DDL": 3,
+    "these_failures_are_not_product_migration_or_pytest_failures": true,
+    "old_Pod_physical_termination_inferred": false,
+    "rollback_restore_activation_or_actual_DB_restart": false,
+    "new_RBAC_host_configuration_GPU_or_workload_changes": 0,
+    "API_access_supply_reader_activation_or_user_journey": false,
+    "source_S1_physical_GPU_nonzero_settlement_multinode_acceptance": false,
+    "Unknown_Credit_or_slot_forced_release": false,
+    "secret_credentials_printed_or_committed": false
+  },
+  "image": {
+    "reference": "gpu-platform-pilot-runtime:local-v0829-schema064-f1f40f3",
+    "config_id": "sha256:85c340494f6cab11123afa68af543319efe2c20515469c89e83a777bec19fa43",
+    "prior_imported_OCI_index_manifest": "sha256:da0c7231c0802a9d295a372d52fde183faa4f2057c393ac8c2132428ead7b56f",
+    "previously_verified_payload_files": 875,
+    "new_build_import_or_wheel_rebuild": false
+  },
+  "preservation": {
+    "source_before_after_identical": true, "TEST_fixture_pidfiles": 0,
+    "SQL001_064_uv_lock_original11_frozen45": true, "build_tool_pins": 161,
+    "previous_image_audit_references": 133, "previous_backup_audit_references": 191,
+    "preserved35DB_contact": false
+  },
+  "private_audit": {
+    "path": "/tmp/gp-live064.9OU4lG8k/audit-result.json",
+    "sha256": "2b69f6ad3706c61c328fdbcf7b4784b1545841947cc8a6bbd8c319c06da03745",
+    "raw_references": 840
+  },
+  "next_required": [
+    "same-pilot-official-API-only-access-supply-and-native-verify",
+    "central-reader-current-LWS-UID-chain-and-official-user-API-CLI-revoke-restart",
+    "P1-independent-physical-GPU-nonzero-settlement-multinode",
+    "P3-fixed-failures-key-epoch-recovery-custody-RPO-RTO-final-regression"
+  ],
+  "first_release_complete": false, "release_candidate_accepted": false
+}

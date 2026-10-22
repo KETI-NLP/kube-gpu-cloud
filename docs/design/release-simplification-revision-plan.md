@@ -1,6 +1,14 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
-## v0.829 후속 현재 — 보정 image 실제 반입 수용·완료 build/import 반복 없이 DB 전환
+## v0.829 후속 현재 — 원래 설치를 유지한 실제064·다음은 API-only 공급
+
+[실제 전환·영향·다음 개발/시험](pilot-live064-upgrade.md) · [검증](../evidence/pilot-live064-upgrade-2026-10-22.json).
+
+현재149지문이 복원 수용한 백업과 같아 새 dump를 만들지 않고, 기존 renderer/CREATE 이력·owner migrate/원래 bootstrap/check·updater CAS를 재사용해 같은 pilot 실제062→064와 제품4 Ready를 수용했다. 새 설치/tenant/회계·권위0·재build/import0·worker quiescence를 새 전제/완료 주장으로 만들지 않았다. Job3/공개 ConfigMap1은 원래 UID 정리·Secret 비release/DB/PVC/Unknown 보존·관련348통과/전체0이다.
+
+다음은 같은 설치 API-only 초기 공급 실제 CREATE/API CAS/verify·중앙 reader/LWS/사용자 API/CLI 여정이다. 완료 image/064/backup/OS/reader 인증은 반복하지 않는다. P1 물리 증거/GPU/비영 정산·다중노드, P3 장애/key·epoch 회수/custody/RPO-RTO·최종 전체 회귀·첫 배포판은 남는다.
+
+## v0.829 후속 이력 — 보정 image 실제 반입 수용·완료 build/import 반복 없이 DB 전환
 
 [실제 수용·경계·다음 개발/시험](pilot-schema064-image.md) · [검증](../evidence/pilot-schema064-image-2026-10-22.json).
 

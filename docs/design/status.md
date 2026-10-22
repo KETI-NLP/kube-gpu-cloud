@@ -1,4 +1,14 @@
-# v0.829 후속 현재 — 보정064 image 실제 반입·CPU 수용·다음은 같은 pilot DB 전환
+# v0.829 후속 현재 — 같은 pilot 실제064·원래 bootstrap·제품4 CAS 수용
+
+[실제 순서·보존·한계·다음 개발/시험](pilot-live064-upgrade.md) · [검증](../evidence/pilot-live064-upgrade-2026-10-22.json).
+
+같은 `gpu-platform-pilot-release-v0580`의 backup 현재149지문·DB-owner/비특권5역할을 확인하고 새 이미지의 공식 migrate→원래 bootstrap `created=false`→check로 실제062→064를 전환했다. rollout 전 journal 외148객체·원장/Credit/잔액/Unknown·역할 flags가 같았으며 기존 risk blocker3도 보존했다. 성공 Job3/ConfigMap1은 원래 UID/RV 정리·별도 부재다. server dry-run5/지속0 뒤 Secret1+원래 Deployment4 CAS5를 수행해 새 image85c34049·컨테이너7 restart0·Ready4를 수용했다. 별도 RO로 schema064/release·동일 Secret 비release bytes·원래 DB Pod/container/restart/PVC를 확인했다.
+
+관련 기존6파일 **348수집/348 call/348통과**·1044phase·JUnit219.805초·실패/오류/skip0·경고2·원래 pytest/driver exit0·source3976 동일/새 fixture 종료다. 전체 프로젝트 수집/실행0·제품/TEST 코드0·재build/import/새 dump0·SQL001..064/lock/원본11/동결45·도구161·직전 image133/백업191·감사840 보존이다. 사전 어댑터3실패는 첫 DDL 전 읽기 경로이며 제품 migration/pytest 실패가 아니다. worker quiescence/운영 rollback·DB 재시작·RBAC/host/GPU·Unknown/slot 강제 해제·보존35DB 접촉0이다. Ready는 GPU/사용자 수용이 아니다.
+
+**다음 개발·시험:** 완료 image/실제064 전환은 반복하지 않는다. 같은 pilot의 원래 key/epoch/target·신원을 대조→공식 API-only 초기 공급의 전용 immutable 접근 Secret CREATE/원래 API CAS/native verify→중앙 reader/LWS UID chain·같은 설치 공식 사용자 API/CLI 요청/승인/발급/조회·거절/철회/재시작이다. P1 원래 S1/독립 물리 증거/GPU/LWS 비영 중앙 정산·다중노드, P3 고정 장애·key/epoch 회수·custody/RPO-RTO·최종 안정 전체 회귀와 첫 배포판/RC는 남는다. 새 source/tenant/SQL/timeout Unknown 우회0이다.
+
+# v0.829 후속 이력 — 보정064 image 실제 반입·CPU 수용·다음은 같은 pilot DB 전환
 
 [실제 범위·image/manifest·시험·다음 개발/시험](pilot-schema064-image.md) · [검증](../evidence/pilot-schema064-image-2026-10-22.json).
 

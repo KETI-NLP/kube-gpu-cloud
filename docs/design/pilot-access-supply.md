@@ -3,7 +3,7 @@
 2026-10-22 / 기준 `dbab73a` / v0.829 후속 / 개발 schema064.
 [현재 상태](status.md) · [검증](../evidence/pilot-access-supply-2026-10-22.json).
 
-후속 [보정064 image 실제 반입/CPU 수용](pilot-schema064-image.md)·[검증](../evidence/pilot-schema064-image-2026-10-22.json)에서875 image 공급을 완료했다. 다음은 같은 pilot 실제062→064 owner/check·제품 rollout 후 이 공식 초기 공급의 실제 적용이다. 아래 구현/로컬 시험은 그대로 보존하며 당시 image 공급 잔여를 현재 미완료로 반복하지 않는다.
+후속 [같은 pilot 실제064 전환/제품4 CAS](pilot-live064-upgrade.md)·[검증](../evidence/pilot-live064-upgrade-2026-10-22.json)에서 owner migrate·원래 bootstrap/check·원장/Credit/Unknown 보존·새875 image/Ready4를 수용했다. 이제 다음 필수는 **이 공식 API-only 초기 공급의 실제 CREATE/API CAS/native verify와 같은 설치 사용자 여정**이다. 아래 구현/로컬 시험을 보존하며 완료 image 공급·실제064 전환을 반복하지 않는다.
 
 ## 구현과 설계 판단
 

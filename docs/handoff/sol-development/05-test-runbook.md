@@ -1,6 +1,14 @@
 # 05 — 개발·시험·빌드·증거 기록 실행 안내
 
-## v0.829 후속 현재 — 실제064 image 공급/CPU와 관련399 회귀
+## v0.829 후속 현재 — 실제064/제품 CAS와 관련348 회귀
+
+[실제 순서·시험·경계·다음 개발/시험](../../design/pilot-live064-upgrade.md) · [검증](../../evidence/pilot-live064-upgrade-2026-10-22.json).
+
+기존6파일348수집/348 call/348통과·1044phase·JUnit219.805초·실패/오류/skip0·경고2·원래 pytest/driver exit0다. `/tmp/gp-live064.9OU4lG8k/related/command.json`의 owner/기존 bootstrap/CREATE 이력/CAS/062복원/접근 공급 argv·collection/phases/JUnit을 보존한다. source3976 동일·새 `/tmp/g106t.eNJGHiTG` fixture pidfile0·전체 수집/실행0이다. 새 재현은 새 /tmp root/DB를 쓰며 보존35DB·종료된 출력/adapter를 재사용하지 않는다.
+
+실제 별도 수용은 현재 backup149지문/owner·공식 image migrate→원래 bootstrap `created=false`→check/역할5·rollout 전148객체/원장/Credit/Unknown 보존·dry-run5/지속0→실제CAS5/Ready4/컨테이너7 restart0·원래 UID 정리4/독립 RO다. 실제 장애 주입/DB 재시작/GPU/사용자 여정은 아니다. 사전 어댑터3실패는 DDL 전 읽기 경로이며 TEST 실패에 합산하지 않는다. 다음은 실제 API-only 공급/같은 설치 사용자 여정·P1/P3·최종 전체 회귀다.
+
+## v0.829 후속 이력 — 실제064 image 공급/CPU와 관련399 회귀
 
 [실제 명령·시험·해석 경계·다음 개발/시험](../../design/pilot-schema064-image.md) · [검증](../../evidence/pilot-schema064-image-2026-10-22.json).
 
