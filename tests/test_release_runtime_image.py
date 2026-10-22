@@ -123,8 +123,22 @@ def test_exact_image_has_only_offline_nonroot_readonly_checks_and_reopens(inputs
     assert first["runtime_dependencies"] == 1
     assert first["release_candidate_accepted"] is False
     assert first["live_cluster_contacted"] is False
-    assert len(calls) == 2 * (len(consoles) + 3)
-    assert {Path(command[-2]).name for command in calls if command[-1] == "--help"} == consoles
+    assert first["recovery_help_commands_executed"] == 3
+    assert len(calls) == 2 * (len(consoles) + 3 + 3)
+    assert {
+        Path(command[-2]).name
+        for command in calls
+        if command[-1] == "--help" and len(command) >= 3 and command[-3].endswith("sys.argv[1:])")
+    } == consoles
+    for executable, *arguments in audit.RECOVERY_HELP_COMMANDS:
+        target = "python3.12" if executable == "python" else executable
+        assert (
+            sum(
+                call[-len(arguments) - 1 :] == ["/usr/local/bin/" + target, *arguments]
+                for call in calls
+            )
+            == 2
+        )
     for command in calls:
         if command[1] != "run":
             continue
@@ -269,7 +283,7 @@ def test_payload_fingerprint_is_canonical(inputs):
     )
 
 
-@pytest.mark.parametrize("failed_call", [2, 3, 4])
+@pytest.mark.parametrize("failed_call", [2, 3, 4, 31, 32, 33])
 def test_manifest_permission_pip_or_cli_failure_cannot_be_a_success(inputs, failed_call):
     delegate, calls = runner_for(inputs[2])
 

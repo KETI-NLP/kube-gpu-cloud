@@ -1,6 +1,14 @@
 # 05 — 개발·시험·빌드·증거 기록 실행 안내
 
-## v0.829 후속 현재 — 원문 custody·관련179
+## v0.829 후속 현재 — 복구 offline 설치·관련195
+
+[구현·증거 구분·다음 개발/시험](../../design/recovery-offline-install.md) · [검증](../../evidence/recovery-offline-install-2026-10-23.json).
+
+최종6파일 **195수집/195 call/195통과**(신규12/기존183)·585phase·JUnit69.985초·실패/오류/skip0·경고2·원래 pytest/driver exit0·source4013 동일·새 PG 종료다. 후보118/보정 전194 합산0·전체 수집/실행0이다. Python symlink의 console 오판은 실제 offline 설치 실패에서 발견해 보정했고 console 경계는 완화하지 않았다.
+
+`/tmp/gp-recovery-offline.ywl0pnRx/final-fixed/command.json`·collection/phases/JUnit과 새 `/tmp/grot.19ik5ZD9` pidfile0을 대조했다. 신규12는 정확 help/실패·없는 dispatcher/Python symlink·image 하위3실패/import 누락·역사062 호환이며 기존 custody4경쟁자/exit73·archive/062복구를 회귀했다. 별도 실제 offline 설치와 합성 image runner 시험을 구별한다. 다음은 정확 반출 승인→같은 source 실제 custody/공동 복구·검토 image/CPU·P1/P2 live·P3 장애/최종 전수다.
+
+## v0.829 후속 이력 — 원문 custody·관련179
 
 [공식 CLI·실패/경쟁/새 process·실제 검사와 차단](../../design/observation-outbox-custody.md) · [검증](../../evidence/observation-outbox-custody-2026-10-23.json).
 

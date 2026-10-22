@@ -1,0 +1,91 @@
+{
+  "date": "2026-10-23",
+  "base_commit": "951847389aa1780a3e1194cd876aa8686115b40d",
+  "schema": 64,
+  "scope": "P2/P3 복구 CLI 독립 offline 설치 검증; 실제 원문 반출 미실행",
+  "related": {
+    "files": 6,
+    "collected": 195,
+    "executed": 195,
+    "passed": 195,
+    "new_cases": 12,
+    "existing_cases": 183,
+    "phases": 585,
+    "junit_seconds": 69.985,
+    "failed": 0,
+    "errors": 0,
+    "skipped": 0,
+    "warnings": 2,
+    "pytest_exit": 0,
+    "driver_exit": 0,
+    "source_files": 4013,
+    "source_unchanged": true
+  },
+  "whole_project": {
+    "collected": 0,
+    "executed": 0
+  },
+  "offline": {
+    "product_wheels": 7,
+    "dependencies": 31,
+    "imports": 42,
+    "console_help": 27,
+    "recovery_help": 3,
+    "payload_files": 877,
+    "rebuilt": 2,
+    "reused": 5,
+    "source_wheel_RECORD_metadata_equal": true,
+    "python": "3.12.3",
+    "architecture": "x86_64",
+    "dependency_bridge": false,
+    "independent_fresh_venv": true,
+    "image_build_or_deploy": false,
+    "pilot_runtime_or_RC_accepted": false
+  },
+  "historical_schema062": {
+    "runtime_imports": 39,
+    "console_help": 27,
+    "new_recovery_APIs_required": false
+  },
+  "excluded": {
+    "candidate_passed": 118,
+    "before_symlink_fix_passed": 194,
+    "offline_install_candidate_exit": 1,
+    "mypy_combined_exit": 2,
+    "counts_added_to_final": false
+  },
+  "actual": {
+    "fresh_original_helper_and_source_pins_equal": true,
+    "raw_export_executed": false,
+    "destination_created": false,
+    "auto_review_rejected_generic_approval": true,
+    "private_key_content_read": false,
+    "DB_GPU_Unknown_mutations": 0
+  },
+  "pending_exact_export": {
+    "source": "36538c09-0b09-4b98-8331-0a7a1e5b9255",
+    "registration_bytes": 871,
+    "outbox_bytes": 81920,
+    "destination": "/tmp/gp-pilot-backup.DvNr1xk7/current062-capture/source365-custody-cf78cd8",
+    "required": "두 파일과 이 목적지의 명시 승인",
+    "includes_private_key_or_bearer": false
+  },
+  "audit": {
+    "path": "/tmp/gp-recovery-offline.ywl0pnRx/audit-result.json",
+    "sha256": "c7d51a2f9ec1586a9f114d33d00336a0392c9a561c245997bb54191b04c9708f",
+    "raw_references": 146,
+    "external_references": 31,
+    "prior115_89_archive29_external6_preserved": true,
+    "tools_preserved": 161,
+    "original_wheels_preserved": 7,
+    "fixture_pidfiles": 0,
+    "preserved35DB_contact": false
+  },
+  "next": [
+    "실제 source365 custody와 같은 과거235 DB/archive/epoch/철회 계보 공동 복구",
+    "검토된 새 wheel의 image 공급/CPU 검증",
+    "P1 적격 원래 복구/구체 위험 분리→LWS/GPU 비영 중앙 정산·다중노드 및 P2 live 전체 여정",
+    "P3 in-flight/운영 공동 복구/custody/RPO-RTO·최종 전체 회귀/runbook/RC"
+  ],
+  "first_release_complete": false
+}

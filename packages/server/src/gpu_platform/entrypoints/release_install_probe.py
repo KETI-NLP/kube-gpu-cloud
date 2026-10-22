@@ -1,6 +1,6 @@
 """Existing release probes, without development-only packaging dependency.
 
-No authority, bridge, installation or accounting. CLI checks remain unchanged.
+No authority, bridge, installation or accounting. Only closed help/import probes.
 """
 
 import re
@@ -64,7 +64,19 @@ SCHEMA062_RUNTIME_MODULES = tuple(
     "gpu_platform_evidence.runtime_rm_imported_resource_graph",
     "gpu_platform_evidence.runtime_rm_export_private",
 )
-RUNTIME_MODULES = SCHEMA062_RUNTIME_MODULES + ("gpu_platform.entrypoints.database_backup_capture",)
+RUNTIME_MODULES = SCHEMA062_RUNTIME_MODULES + (
+    "gpu_platform.entrypoints.database_backup_capture",
+    "gpu_platform.entrypoints.restore_observation_archive",
+    "gpu_platform_agent.observation_outbox_backup",
+)
+
+# Current release only. Historical schema062 wheels do not contain these APIs.
+# Top-level --help does not parse nested commands or load module-only CLIs.
+RECOVERY_HELP_COMMANDS = (
+    ("gpu-platform-deploy", "verify-restored-observation-archive", "--help"),
+    ("python", "-m", "gpu_platform_agent.observation_outbox_backup", "capture", "--help"),
+    ("python", "-m", "gpu_platform_agent.observation_outbox_backup", "verify", "--help"),
+)
 
 
 def _runtime_modules(source_schema_version=None):

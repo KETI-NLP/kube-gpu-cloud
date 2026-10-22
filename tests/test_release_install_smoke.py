@@ -18,6 +18,7 @@ from scripts.verify_release_install import (
     _run,
     _stage_wheels,
     _validate_probe,
+    _verify_recovery_help,
     _write_new,
     verify_release_install,
 )
@@ -61,6 +62,81 @@ def test_release_entry_point_contract_matches_package_metadata():
         project = tomllib.loads(pyproject.read_text())["project"]
         declared[project["name"]] = set(project.get("scripts", {}))
     assert declared == ENTRY_POINTS
+
+
+@pytest.mark.parametrize("failed", [None, 0, 1, 2])
+def test_recovery_help_checks_each_exact_command_and_propagates_failure(
+    tmp_path, monkeypatch, failed
+):
+    from scripts import verify_release_install as module
+
+    commands = module.RECOVERY_HELP_COMMANDS
+    assert commands == (
+        ("gpu-platform-deploy", "verify-restored-observation-archive", "--help"),
+        ("python", "-m", "gpu_platform_agent.observation_outbox_backup", "capture", "--help"),
+        ("python", "-m", "gpu_platform_agent.observation_outbox_backup", "verify", "--help"),
+    )
+    bin_dir = tmp_path / "bin"
+    bin_dir.mkdir()
+    for executable in {item[0] for item in commands}:
+        path = bin_dir / executable
+        path.write_text("#!/bin/sh\nexit 0\n")
+        path.chmod(0o700)
+    calls = []
+    environment = {"TEST": "isolated"}
+
+    def run(command, *, env):
+        assert env == environment
+        index = len(calls)
+        calls.append(command)
+        assert command == [bin_dir / commands[index][0], *commands[index][1:]]
+        if index == failed:
+            raise ValueError("TEST subcommand unavailable")
+        return b""
+
+    monkeypatch.setattr(module, "_run", run)
+    if failed is None:
+        _verify_recovery_help(tmp_path, environment)
+        assert len(calls) == 3
+    else:
+        with pytest.raises(ValueError, match="subcommand unavailable"):
+            _verify_recovery_help(tmp_path, environment)
+        assert len(calls) == failed + 1
+
+
+def test_recovery_help_missing_dispatcher_fails_before_any_execution(tmp_path, monkeypatch):
+    from scripts import verify_release_install as module
+
+    def unexpected(*args, **kwargs):
+        pytest.fail("missing dispatcher executed")
+
+    monkeypatch.setattr(module, "_run", unexpected)
+    with pytest.raises((ValueError, FileNotFoundError)):
+        _verify_recovery_help(tmp_path, {})
+
+
+def test_recovery_help_uses_venv_python_symlink_not_console_file_validator(tmp_path, monkeypatch):
+    from scripts import verify_release_install as module
+
+    bin_dir = tmp_path / "bin"
+    bin_dir.mkdir()
+    python = bin_dir / "python"
+    python.symlink_to("reviewed-interpreter")
+    checked, calls = [], []
+
+    def console(path):
+        assert path == bin_dir / "gpu-platform-deploy"
+        checked.append(path)
+
+    def run(command, *, env):
+        calls.append(command)
+        return b""
+
+    monkeypatch.setattr(module, "_regular_executable", console)
+    monkeypatch.setattr(module, "_run", run)
+    _verify_recovery_help(tmp_path, {})
+    assert len(checked) == 1 and len(calls) == 3
+    assert all(command[0] == python for command in calls[1:])
 
 
 def test_probe_binds_exact_dependency_wheel_versions():

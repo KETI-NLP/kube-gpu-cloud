@@ -15,10 +15,10 @@ DB snapshot 일치만으로 외부 archive 파일의 존재·서명·등록/rece
 기존 owner-private root/identity를 읽어서 대조한다. `get`의 기존 digest·크기·no-follow·파일 권한 검사는
 유지하고 `put`은 쓰기 전에 거절한다. 기본값 false의 기존 운영 저장 동작은 그대로다.
 
-공식 server CLI에 `verify-restored-observation-archive`를 추가했다. 별도 회계기나 서명 검증기를 만들지 않는다.
+공식 deployment CLI에 `verify-restored-observation-archive`를 추가했다. 별도 회계기나 서명 검증기를 만들지 않는다.
 
 ```bash
-gpu-platform-server verify-restored-observation-archive \
+gpu-platform-deploy verify-restored-observation-archive \
   --database-credential /PRIVATE/candidate.dsn \
   --snapshot /PRIVATE/database-snapshot.json --snapshot-sha256 REVIEWED_SHA256 \
   --archive-root /PRIVATE/restored-archive --store-id REVIEWED_STORE_UUID \

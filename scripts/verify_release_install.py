@@ -27,6 +27,7 @@ from gpu_platform.entrypoints.release_install_probe import (
 from gpu_platform.entrypoints.release_install_probe import (
     MODULES,
     PROBE,
+    RECOVERY_HELP_COMMANDS,
     RUNTIME_PROBE,
     SCHEMA062_PROBE,
     _runtime_modules,
@@ -63,6 +64,16 @@ DEPENDENCY_EXPORT_ARGS = (
 RUNTIME_IMAGE_ID = re.compile(r"sha256:[a-f0-9]{64}\Z")
 RUNTIME_PYTHON = "3.12.14"
 RUNTIME_INSTALLERS = {"pip": "25.0.1"}
+
+
+def _verify_recovery_help(environment, command_env):
+    for executable, *arguments in RECOVERY_HELP_COMMANDS:
+        path = environment / "bin" / executable
+        # uv's interpreter is a symlink, not a generated console script. Use the
+        # same interpreter already used by the isolated import/dependency probe.
+        if executable != "python":
+            _regular_executable(path)
+        _run([path, *arguments], env=command_env)
 
 
 def _runtime_payload(wheel_dir, project_root):
@@ -226,6 +237,18 @@ def verify_release_runtime_image(wheel_dir, image_id, uv, project_root, *, runne
             ],
             runner,
         )
+    for executable, *arguments in RECOVERY_HELP_COMMANDS:
+        target = "python3.12" if executable == "python" else executable
+        _image_run(
+            [
+                *command,
+                "-c",
+                "import os,sys;os.execv(sys.argv[1],sys.argv[1:])",
+                "/usr/local/bin/" + target,
+                *arguments,
+            ],
+            runner,
+        )
     if (
         wheel_manifest(Path(wheel_dir)) != manifest
         or _runtime_payload(wheel_dir, project_root) != payload
@@ -248,6 +271,7 @@ def verify_release_runtime_image(wheel_dir, image_id, uv, project_root, *, runne
         "runtime_dependencies": len(dependencies["packages"]) - len(RUNTIME_INSTALLERS),
         "base_installers": RUNTIME_INSTALLERS.copy(),
         "console_entry_points_executed": len(entries),
+        "recovery_help_commands_executed": len(RECOVERY_HELP_COMMANDS),
         "release_runtime_modules_imported": len(result["probe"]["runtime_imports"]),
         "network": "none",
         "host_mounts": 0,
@@ -611,6 +635,7 @@ def verify_release_install(
             executable = environment / "bin" / entry
             _regular_executable(executable)
             _run([executable, "--help"], env=smoke_env)
+        _verify_recovery_help(environment, smoke_env)
         previous_environment = None
         if previous_directory is not None:
             previous_environment, previous_manifest = _install_previous_release(
@@ -699,6 +724,7 @@ def verify_release_install(
         "product_modules_imported_from_fresh_environment": len(probe["packages"]),
         "release_runtime_modules_imported": len(probe["runtime_imports"]),
         "console_entry_points_executed": len(entries),
+        "recovery_help_commands_executed": len(RECOVERY_HELP_COMMANDS),
         "offline_product_install": True,
         "dependency_wheels_installed": len(probe["dependencies"]),
         "dependency_wheel_manifest_sha256": (

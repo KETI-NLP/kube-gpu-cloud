@@ -67,6 +67,31 @@ def test_real_imports_are_exact_fresh_module_paths_and_wheel_comparable_hashes(i
         )
 
 
+@pytest.mark.parametrize(
+    "name",
+    [
+        "gpu_platform.entrypoints.restore_observation_archive",
+        "gpu_platform_agent.observation_outbox_backup",
+    ],
+)
+def test_current_recovery_module_missing_is_not_accepted(installed, name):
+    (installed / (name.replace(".", "/") + ".py")).unlink()
+    assert run(installed).returncode != 0
+
+
+def test_historical062_probe_does_not_require_current_recovery_modules(installed, monkeypatch):
+    for name in set(p.RUNTIME_MODULES) - set(p.SCHEMA062_RUNTIME_MODULES):
+        (installed / (name.replace(".", "/") + ".py")).unlink()
+    monkeypatch.setattr(p, "PROBE", p.SCHEMA062_PROBE)
+    row = run(installed)
+    assert row.returncode == 0, row.stderr
+    result = json.loads(row.stdout)
+    _, manifest = probe_fixture()
+    assert len(p._validate_probe(result, manifest, source_schema_version=62)) == 27
+    assert set(result["runtime_imports"]) == set(p.SCHEMA062_RUNTIME_MODULES)
+    assert len(result["runtime_imports"]) == 39
+
+
 @pytest.mark.parametrize("fault", ["missing", "dependency", "outside", "oversize"])
 def test_missing_unloadable_shadowed_or_unbounded_runtime_does_not_pass(installed, tmp_path, fault):
     name = "gpu_platform_agent.runtime_target_driver_preflight"

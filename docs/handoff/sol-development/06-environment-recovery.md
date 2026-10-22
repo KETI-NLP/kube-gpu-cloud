@@ -1,6 +1,16 @@
 # 06 — 환경·보존·실제 시험·장애 복구 인계
 
-## v0.829 후속 현재 — 원래 source 보존·반출은 미실행
+## v0.829 후속 현재 — 복구 offline wheel 보존·실제 반출 미실행
+
+[구현·증거 구분·다음 개발/시험](../../design/recovery-offline-install.md) · [검증](../../evidence/recovery-offline-install-2026-10-23.json).
+
+기존 설치/image 검사에 current42import·정확한 deploy dispatcher/하위 help3개를 연결했다. 실제 새 venv에 제품7/의존31을 offline 설치해42import/27console/3help·pip check를 수용했고, source/wheel877 payload·RECORD/metadata가 일치했다. agent/server2만 재빌드·다른5 재사용·옛06239/27 보존·새 image/실제 배포0다.
+
+현재 같은 helper/source365 pin은 일치했지만 일반 승인이 정확한 원문/목적지 승인으로 인정되지 않아 export는 자동 검토에서 실행 전 거절·목적지 미생성이다. 우회·키 내용 읽기·DB/GPU/Unknown/보존35DB 변경0다. 다음은 registration871B/outbox81920B의 지정 목적지 보존·독립 검증에 대한 명시 승인→같은 source 실제 custody/과거235 DB·archive·epoch/철회 공동 복구, 검토된 wheel의 image 반영·CPU 검증이다. P1 적격 원래 복구/구체 위험 분리→같은 LWS/GPU 비영 정산·다중노드/P2 live 여정, P3 장애/운영 공동 복구/custody/RPO-RTO·최종 전수/runbook/RC는 남는다. **첫 배포판 미완료**다.
+
+wheel은 `/tmp/gp-recovery-offline.ywl0pnRx/wheels-final`에 보존했다. 감사146/외부31 SHA `c7d51a2f9ec1586a9f114d33d00336a0392c9a561c245997bb54191b04c9708f`, 직전115/89·archive29/6·도구161/옛wheel7 보존·관련195/전체0다.
+
+## v0.829 후속 이력 — 원래 source 보존·반출은 미실행
 
 [현재 대상·공식 로컬 보존/미수용 조건·다음 개발/시험](../../design/observation-outbox-custody.md) · [검증](../../evidence/observation-outbox-custody-2026-10-23.json).
 
