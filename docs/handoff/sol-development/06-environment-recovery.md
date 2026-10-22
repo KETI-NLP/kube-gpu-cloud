@@ -1,6 +1,18 @@
 # 06 — 환경·보존·실제 시험·장애 복구 인계
 
-## v0.829 후속 현재 — worker3 새 Pod·동일 intent 읽기 재개
+## v0.829 후속 현재 — DB 새 UID/같은 PVC·worker restart2/870초 복구
+
+[현재 환경·같은 intent 조정·실제 범위·다음 개발/시험](../../design/pilot-database-restart.md) · [검증](../../evidence/pilot-database-restart-2026-10-23.json).
+
+같은064/image85c34049·API b6a74479·worker 일반1275e504/사용자f81fc94f/scope7a2c8d16·공급 plan20b36550/head2c701b90/Secret/reader5/Service/정책6은 유지다. **DB Pod acafc568는 역사이며 현재06a7eb90-61f7-4551-914d-e369a769847e**다. 같은 StatefulSet/spec/PVC·DB image·새 container/restart0이고, worker제품은 현재restart2/Ready다. 최초 기동0 검사를 복구의 과거 재시작 제거에 쓰지 않는다. 새870.55초/59표본의 추가 변화0을 확인했다.
+
+현재064 사본과 원문은 기존 승인 `/tmp/gp-pilot-backup.DvNr1xk7/current062-capture/current064-before-db-restart-400c14b`에0600/parent0700으로 보존한다. 과거062사본을 덮지 않았다. 새 `/tmp/gp-db-restart.iG3Qrf0C/restore-fixture`는149지문/계획 재시작 일치 후 종료됐고, 역할/ACL·제품/자격을 활성화하지 않았다. 전후/구간 종료149지문·역할5/원장/Credit/명령/Unknown 보존이며 소유 전송/observer는 종료됐다.
+
+원래 `/tmp/gp-db-restart.iG3Qrf0C/actual/restart/intent-postgres-pod-restart.json`을 유지한다. 직접 DELETE1회뿐이며 기존 intent에서는 observe 모드만 쓴다. API 부재·timeout·Pod별 자동 SA volume 이름으로 새 DELETE/RV rebase/물리 반환을 추정하지 않는다. 정확한 원래 StatefulSet spec/CA·token·mount/현재권한·동일 PVC 검사를 생략하지 않는다. 완료 어댑터는 당시 HEAD/source를 pin하므로 재실행하지 않는다.
+
+감사 `/tmp/gp-db-restart.iG3Qrf0C/audit-result.json` SHA `62432e283d387791e1ded86458e7ef9a796f73eaf006faefa079f5826a0ae83e`/426+외부14·직전165/도구161·최신370/fixture 종료다. HTTP중단 로그503 뒤 최종200은 별도 새TLS이고 RPO/RTO가 아니다. native reader token은 만료 상태/직접 재공급0이며 다음 reader 작업은 기존 공식 세대 절차가 필요하다. P1 실제 물리 복구/실행/정산·P2 전체 여정·P3 in-flight/운영 역할·외부 공동 복구/custody/RPO-RTO/전체 회귀는 남는다. DB35/host/GPU/새 권한·수동 DML/DDL·Unknown 강제 해제0이다.
+
+## v0.829 후속 이력 — worker3 새 Pod·동일 intent 읽기 재개
 
 [실제 범위·원래 intent 복구·다음 개발/시험](../../design/pilot-worker-recovery.md) · [검증](../../evidence/pilot-worker-recovery-2026-10-22.json).
 

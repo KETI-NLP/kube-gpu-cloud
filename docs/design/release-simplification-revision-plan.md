@@ -1,6 +1,14 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
-## v0.829 후속 현재 — 원래 intent 재사용 worker 복구·P1 차단 우회 없음
+## v0.829 후속 현재 — 실제 R3 분리·현재064/DB 복구·새870초
+
+[구현·실제 수용·보정·다음 개발/시험](pilot-database-restart.md) · [검증](../evidence/pilot-database-restart-2026-10-23.json).
+
+DB 정상 grace 재시작 뒤 Ready인 worker restart2를 최초 기동0으로 거절하는 실제 결함에 R3를 적용했다. 기본 최초 검사는 유지하고 복구만 정확한 현재 count/컨테이너ID·원래 UID/controller/spec/image·새870초/표본 gap≤30/추가 변화0을 검사했다. 불변 StatefulSet template와 정확한 자동 SA admission 대조로 Pod별 이름 차이도 분리했다. 원래 intent 재DELETE0·새 회계/상태 권위0이다.
+
+현재064 사본/격리 복원·종료 후149지문/역할5·API/worker/Secret/PVC·Unknown 보존·최신370통과/전체0다. 중단 로그503과 나중 TLS200의 공백·원래 부분 관찰을 숨기지 않는다. 실제 처리 중/GPU·전원상실/RPO-RTO·운영역할/외부공동 복구는 미수용이다. 다음 P1/P2 실제 실행/비영 정산·P3 지원 범위/동시/in-flight/custody/최종 전체 회귀/RC는 남으며 첫 배포판 미완료다. 완료한 정상 재시작/구간을 반복하지 않는다.
+
+## v0.829 후속 이력 — 원래 intent 재사용 worker 복구·P1 차단 우회 없음
 
 [구현·실제 결과·다음 개발/시험](pilot-worker-recovery.md) · [검증](../evidence/pilot-worker-recovery-2026-10-22.json).
 

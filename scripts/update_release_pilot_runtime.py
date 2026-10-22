@@ -454,6 +454,7 @@ def _ready_evidence(
     *,
     runner,
     expected_spec_sha256=None,
+    restart_counts=None,
 ):
     component = DEPLOYMENTS[name]
     path = f"/apis/apps/v1/namespaces/{namespace}/deployments/{name}"
@@ -524,6 +525,24 @@ def _ready_evidence(
         actual = [item.get("name") for item in observed]
         return len(actual) == len(expected) and set(actual) == set(expected)
 
+    if restart_counts is not None:
+        check(
+            isinstance(restart_counts, dict)
+            and set(restart_counts) == {"containers", "initContainers"}
+            and all(
+                isinstance(restart_counts[field], dict)
+                and set(restart_counts[field]) == {row["name"] for row in pod_spec.get(field, [])}
+                and all(
+                    type(count) is int and count >= 0 for count in restart_counts[field].values()
+                )
+                for field in ("containers", "initContainers")
+            ),
+            "PilotRecoveryRestartCountsInvalid",
+        )
+
+    def expected_restarts(field, row):
+        return 0 if restart_counts is None else restart_counts[field][row["name"]]
+
     if not (
         pod.get("status", {}).get("phase") == "Running"
         and statuses
@@ -531,19 +550,24 @@ def _ready_evidence(
         and complete("initContainers", init_statuses)
         and all(
             row.get("ready") is True
-            and row.get("restartCount") == 0
+            and row.get("restartCount") == expected_restarts("containers", row)
             and row.get("imageID") == image_id
+            and (
+                restart_counts is None
+                or "running" in row.get("state", {})
+                and bool(row.get("containerID"))
+            )
             for row in statuses
         )
         and all(
-            row.get("restartCount") == 0
+            row.get("restartCount") == expected_restarts("initContainers", row)
             and row.get("imageID") == image_id
             and row.get("state", {}).get("terminated", {}).get("exitCode") == 0
             for row in init_statuses
         )
     ):
         return None
-    return {
+    evidence = {
         "deployment_uid": uid,
         "replicaset_uid": replicaset["metadata"]["uid"],
         "pod_uid": pod["metadata"]["uid"],
@@ -552,6 +576,10 @@ def _ready_evidence(
         "restart_count": sum(row["restartCount"] for row in statuses + init_statuses),
         "image_id": image_id,
     }
+    if restart_counts is not None:
+        evidence["restart_counts"] = copy.deepcopy(restart_counts)
+        evidence["container_ids"] = {row["name"]: row["containerID"] for row in statuses}
+    return evidence
 
 
 def _write_receipt(path: Path, value: dict) -> None:

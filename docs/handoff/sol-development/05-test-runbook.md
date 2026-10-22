@@ -1,6 +1,14 @@
 # 05 — 개발·시험·빌드·증거 기록 실행 안내
 
-## v0.829 후속 현재 — idle worker 복구·최신 관련322
+## v0.829 후속 현재 — DB/R3 복구·최신 관련370
+
+[계약·실패/경쟁/재시작·실제 관찰·다음 시험](../../design/pilot-database-restart.md) · [검증](../../evidence/pilot-database-restart-2026-10-23.json).
+
+최신7파일370수집/370 call/370통과(신규53=새TEST50+기존runtime확장3/기존317)·1110phase·JUnit148.644초·실패/오류/skip0·경고2·원래 pytest/driver exit0다. `/tmp/gp-db-restart.iG3Qrf0C/final-stable/command.json`·collection/phases/JUnit/source3999 전후 동일·새 `/tmp/g112t.lyZvTogJ` fixture 종료를 보존한다. 후보23/이전127/141/369·139통과/1fixture 실패는 합산/최신으로 재사용하지 않는다. 전체 수집/실행0이다.
+
+새 시험은 DB UID/RV/backup/current·유실/변조/경쟁/intent, 정확 generated-SA template 동등성/권한 위반 거절, 최초0/복구count·완전한 sidecar/init 상태, clock/record 지연/공백/UID·image·추가restart/프로세스 변경 거절을 포함한다. LOCAL fixture와 actual 현재064 사본/격리 복원·한 번의 정상 DB 교체·중단HTTP503/별도TLS200·새870.55초59표본·종료149지문/역할5/명령/Unknown 보존을 구별한다. 다음 P1 실제 실행/비영 정산·P2 전체 여정·P3 in-flight/운영 공동 복구·최종 전체 회귀는 남는다. DB35는 쓰지 않는다.
+
+## v0.829 후속 이력 — idle worker 복구·최신 관련322
 
 [계약·실패/경쟁/재시작·실제 수용·다음 시험](../../design/pilot-worker-recovery.md) · [검증](../../evidence/pilot-worker-recovery-2026-10-22.json).
 

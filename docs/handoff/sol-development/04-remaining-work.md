@@ -1,6 +1,14 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
-## v0.829 후속 현재 — idle worker 복구 수용·실제 실행/장애 잔여
+## v0.829 후속 현재 — DB 정상 재시작/새870초 수용·실제 실행/운영 잔여
+
+[실제 수용·한계·다음 개발/시험](../../design/pilot-database-restart.md) · [검증](../../evidence/pilot-database-restart-2026-10-23.json).
+
+현재064 사본/격리 복원149지문·DB UID/RV 교체1회·worker restart2 이력 보존/R3 분리·새870.55초/59표본/추가 변화0·최종Ready4/TLS200을 수용했다. 관련370통과/전체0다. Idle·정상 grace이며 실제 in-flight/GPU/전원상실/RPO-RTO가 아니다. 완료 client-go/경계·API/idle worker·DB 정상 재시작/이번 구간을 반복하지 않는다.
+
+다음 필수: P1 적격 원래 물리 복구 또는 구체 공유 위험 분리→실제 source-S1/원문/headACK/current·독립 allocation/end/fence/FD-VMA·같은 LWS/GPU 비영 중앙 정산·지원 다중노드, P2 live 전체 사용자 여정이다. 과거 Gap/Unknown을 새 tenant/source/SQL로 우회하지 않는다. P3 지원 범위 고정·동시/in-flight·전원/DB/worker 장애·운영 역할/ACL 및 외부 artifact/key 공동 복구·custody/RPO-RTO·최종 안정 전체 회귀/runbook/RC는 남는다. 첫 배포판 미완료다.
+
+## v0.829 후속 이력 — idle worker 복구 수용·실제 실행/장애 잔여
 
 [구현·실제 수용·한계·다음 개발/시험](../../design/pilot-worker-recovery.md) · [검증](../../evidence/pilot-worker-recovery-2026-10-22.json).
 

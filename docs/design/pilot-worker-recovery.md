@@ -3,6 +3,8 @@
 2026-10-22 / 기준 `7224607` / v0.829 후속 / 실제 schema064·image85c34049 유지.
 [현재 상태](status.md) · [검증](../evidence/pilot-worker-recovery-2026-10-22.json) · [직전 접근 수용](pilot-client-go.md).
 
+후속 [DB 재시작·복구 관찰](pilot-database-restart.md)·[검증](../evidence/pilot-database-restart-2026-10-23.json)에서 원래 DB Pod를 같은 PVC의 새 UID06a7eb90으로 교체했다. API/worker Pod UID는 유지됐지만 worker 제품은 현재 restart2다. 아래 DB UID/container/restart 보존은 당시 기록이며 최신 상태와 구분한다.
+
 ## 범위와 현재 판단
 
 P1의 원래 실행은 종료됐고 signed Close/보유 FD가 없어 현재 복구 계약을 만족하지 않는다. 완료된 검색·OS·공급·접근 검증을 반복하거나 새 source/tenant/SQL로 과거 Unknown을 우회하지 않았다. 독립적으로 가능한 필수 P3의 **현재 idle worker3 순차 Pod 교체·복구**를 같은 설치에서 수용했다. 이것은 실제 in-flight 장애·GPU 반환·비영 정산·DB 장애·운영 RPO/RTO나 첫 배포판 전체 수용이 아니다.

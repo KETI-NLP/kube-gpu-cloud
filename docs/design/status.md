@@ -1,4 +1,14 @@
-# v0.829 후속 현재 — 실제 idle worker3 복구·원래 intent 읽기 전용 재개
+# v0.829 후속 현재 — 현재064 사본·DB 재시작·870초 복구 관찰
+
+[계약·실제 범위·실패/보정·다음 개발/시험](pilot-database-restart.md) · [검증](../evidence/pilot-database-restart-2026-10-23.json).
+
+같은 pilot의 현재064 READ ONLY capture/새 `/tmp` 복원·계획 재시작149지문 일치→원래 DB Pod UID/RV DELETE1회·같은 StatefulSet/spec/PVC/image·새 UID06a7eb90→별도 최종 TLS live/ready200을 수용했다. API/worker3 UID·공급 head/Secret·reader5/Service/정책6은 유지됐다. worker 제품은 DB시험 전후0→2/직전 exit1·PoolTimeout이며 현재 Ready다. 최초 기동0은 유지하고 복구만 실제 이름별 count/컨테이너ID를 대조했다. 마지막 검증 표본 기준의 **새870.55초/59표본·간격≤30초·추가 변화0**을 수용했고 종료 후 전체149지문·역할5/명령 상태/원장/Credit/Unknown·Ready4·TLS200도 일치했다.
+
+최신7파일 **370수집/370 call/370통과**(신규53/기존317)·1110phase·JUnit148.644초·실패/오류/skip0·경고2·원래 exit0·source3999 동일/새 fixture 종료다. 최초 DELETE127·generated-volume141 읽기조정·최종370 현재/새구간 검증을 구별한다. CA/서버 cert 대조 오류·복원 인자 누락·Pod별 자동 SA volume 이름·초기기동0 오판·관찰기 기록 지연 보정과 중단 원문을 보존했다. 부분/이전 시험 합산0·전체 수집/실행0·package/SQL/lock/image/wheel 변경0·감사426+외부14/직전165/도구161 보존이다.
+
+**Idle·정상 grace DB 재시작이며 처리 중/GPU/전원상실·운영 RPO/RTO 수용은 아니다.** HTTP63표본의503 세 번과 나중 새 TLS200 사이 공백을 연속 복구시간으로 쓰지 않는다. 현재 DB UID는06a7eb90이며 과거 acafc568는 역사다. 같은 PVC·Unknown은 보존했고 DB35/host/GPU/권한·수동 DML/DDL/강제 해제0이다. 다음은 P1 적격 원래 복구/구체 공유 위험 분리·실제 source-S1/LWS/GPU 비영 정산/다중노드·P2 live 전체 여정, P3 지원 범위/동시·in-flight·장애·운영역할/외부artifact 공동 복구/custody/RPO-RTO·최종 안정 전체 회귀/runbook/RC다. 완료 idle/API/DB 정상 재시작·이번870초 반복0·**첫 배포판 미완료**다.
+
+# v0.829 후속 이력 — 실제 idle worker3 복구·원래 intent 읽기 전용 재개
 
 [계약·실제 범위·실패/재시작·다음 개발/시험](pilot-worker-recovery.md) · [검증](../evidence/pilot-worker-recovery-2026-10-22.json).
 

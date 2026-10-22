@@ -1,6 +1,14 @@
 # GPT-5.6-Sol High 개발 인계서
 
-## v0.829 후속 현재 — 실제 idle worker3 복구·관련322
+## v0.829 후속 현재 — 실제 DB 재시작/복구·새870초·관련370
+
+[계약·실제 결과·실패/보정·다음 개발/시험](../../design/pilot-database-restart.md) · [검증](../../evidence/pilot-database-restart-2026-10-23.json).
+
+현재064 사본/새 `/tmp` 복원149지문 일치 후 DB UID/RV DELETE1회·같은 StatefulSet/PVC/spec/image·새 UID06a7eb90을 수용했다. API/worker UID·Secret/reader5/Service/정책6·149지문/역할5/명령/Unknown 보존이다. worker제품 restart2·PoolTimeout/exit1은 유지하고 최초 기동0과 분리한 새870.55초/59표본·추가 변화0·최종 TLS200을 검증했다. 최신370수집/call/통과(신규53/기존317)/전체0·source3999/fixture 종료·감사426+외부14/직전165/도구161 보존이다.
+
+Idle·정상 grace 시험이며 실제 처리 중/GPU·전원상실·운영 RPO/RTO/역할·외부 공동 복구 수용은 아니다. 원래 signed Close/FD·tenant 차단은 우회하지 않았다. 다음 P1 실제 source-S1/독립 권위/LWS/GPU 비영 정산·다중노드/P2 전체 여정, P3 지원 범위·동시/in-flight·장애/custody/RPO-RTO·최종 전체 회귀/RC가 남는다. 완료 DB 재시작/870초 반복0·첫 배포판 미완료다.
+
+## v0.829 후속 이력 — 실제 idle worker3 복구·관련322
 
 [구현·실제 결과·원래 intent 재개·다음 개발/시험](../../design/pilot-worker-recovery.md) · [검증](../../evidence/pilot-worker-recovery-2026-10-22.json).
 

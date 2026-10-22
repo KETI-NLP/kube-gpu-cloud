@@ -658,7 +658,10 @@ def test_rollout_final_receipt_rejects_concurrent_non_release_secret_change(tmp_
 
 
 @pytest.mark.parametrize("missing", ["init", "sidecar", None])
-def test_ready_evidence_requires_complete_controller_and_container_statuses(monkeypatch, missing):
+@pytest.mark.parametrize("recovery", [False, True])
+def test_ready_evidence_requires_complete_controller_and_container_statuses(
+    monkeypatch, missing, recovery
+):
     dep = deployment("runtime:new", release="v0.242", manifest_sha256="b" * 64)
     uid = dep["metadata"]["uid"]
     dep["metadata"]["generation"] = 2
@@ -720,6 +723,14 @@ def test_ready_evidence_requires_complete_controller_and_container_statuses(monk
         pod["status"]["initContainerStatuses"] = []
     elif missing == "sidecar":
         pod["status"]["containerStatuses"].pop()
+    options = {}
+    if recovery:
+        for row in pod["status"]["containerStatuses"]:
+            row.update(restartCount=2, containerID="TEST-" + row["name"], state={"running": {}})
+        options["restart_counts"] = {
+            "containers": {"api": 2, "sidecar": 2},
+            "initContainers": {"init": 0},
+        }
     values = iter([dep, {"items": [pod]}, rs])
     monkeypatch.setattr(runtime, "object_get", lambda *a, **kw: next(values))
     result = runtime._ready_evidence(
@@ -733,8 +744,27 @@ def test_ready_evidence_requires_complete_controller_and_container_statuses(monk
         "b" * 64,
         "node",
         runner=None,
+        **options,
     )
     assert (result is not None) == (missing is None)
+    if recovery and missing is None:
+        values = iter([dep, {"items": [pod]}, rs])
+        monkeypatch.setattr(runtime, "object_get", lambda *a, **kw: next(values))
+        assert (
+            runtime._ready_evidence(
+                [],
+                "pilot",
+                "gpu-platform-api",
+                uid,
+                "runtime:new",
+                "sha256:" + "a" * 64,
+                "v0.242",
+                "b" * 64,
+                "node",
+                runner=None,
+            )
+            is None
+        )
     if missing is None:
         expected = runtime._digest(dep["spec"])
         dep["spec"]["template"]["spec"]["containers"][0]["command"] = ["foreign-command"]
@@ -753,4 +783,5 @@ def test_ready_evidence_requires_complete_controller_and_container_statuses(monk
                 "node",
                 runner=None,
                 expected_spec_sha256=expected,
+                **options,
             )

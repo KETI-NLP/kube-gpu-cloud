@@ -2,9 +2,9 @@
 
 ## 현재 상태
 
-최신 [worker 복구 검증](docs/design/pilot-worker-recovery.md)은 같은 pilot의 실제 idle worker3을 UID/RV 조건으로 순차 교체하고 같은 intent의 읽기 전용 재개·Ready4·old UID3 부재를 수용했다. API/Secret/DB/PVC·금융18테이블·명령 상태 수는 보존했다. 관련 **322수집/call/통과**(신규23)·전체0이다. [검증](docs/evidence/pilot-worker-recovery-2026-10-22.json).
+최신 [DB 재시작·복구 검증](docs/design/pilot-database-restart.md)은 현재064 사본/격리 복원149지문·DB UID/RV 교체1회·TLS200과 새870초/59표본의 추가 재시작0을 수용했다. 기존 worker restart2는 지우지 않았고, API/worker UID·Secret/PVC·전체149지문/역할5·Credit/Unknown을 보존했다. 관련 **370수집/call/통과**·전체0이다. [검증](docs/evidence/pilot-database-restart-2026-10-23.json).
 
-**Idle worker 복구·직전 discovery는 실제 LWS/GPU·in-flight 장애 수용이 아니다.** 다음은 원래 적격 물리 복구/구체 위험 분리·LWS/GPU/정산·실제 native 요약과 P3 지원 범위/동시·DB/worker 장애·복구 수용이다. native token은 현재 만료돼 다음 조회에는 기존 공식 재공급이 필요하다. P1/P2/P3·최종 전체 회귀·첫 배포판은 미완료다.
+**Idle·정상 grace DB 재시작은 실제 LWS/GPU·in-flight/전원상실·운영 RPO/RTO 수용이 아니다.** 다음은 원래 적격 복구/구체 위험 분리·LWS/GPU/비영 정산·P2 전체 여정과 P3 지원 범위/동시·in-flight·공동 복구/custody/RPO-RTO다. native token은 만료 상태다. P1/P2/P3·최종 전체 회귀·첫 배포판은 미완료다.
 
 ## 직전 같은 pilot 실제064 전환 이력
 
