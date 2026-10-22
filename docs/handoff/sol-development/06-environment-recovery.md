@@ -1,6 +1,16 @@
 # 06 — 환경·보존·실제 시험·장애 복구 인계
 
-## v0.829 후속 현재 — 개발064 전용 reader·실제062 전환/복구 잔여
+## v0.829 후속 현재 — 기존 archive의064 전환 수용·live 전환과 분리
+
+[운영·복원 계약·결과](../../design/restore-database-upgrade.md) · [검증](../../evidence/restore-database-upgrade-062-2026-10-22.json) · [남은 작업](04-remaining-work.md).
+
+기존 승인 /tmp/gp625.27xsvzI5/maintenance-database.dump는719449bytes/0600/원래SHA 그대로다. 새0700 /tmp/gp-up62db.JMhvJC2U의 Unix-only PostgreSQL에만 원래 LOGIN 역할/owner/ACL 없이 복원했다. 공식 source62 snapshot→기존 migrator 동시2개→schema64/check→재실행/계획 재시작·변조 거절 뒤 journal 외148지문/원장/Credit/Unknown이 같았다. fixture 기본 read-only·migration 연결만 명시 owner override이며 최종 정상 종료/pidfile 없음/데이터 private 보존이다. API/worker/issuer·복구 자격/epoch를 활성화하지 않는다. 운영 분리 역할 수용이나 실제 비영 정산이 아니다.
+
+현재 RO11명령의 endpoint/CA/주체·namespace UID/노드 boot·제품Ready4/image5947e17이 일치했다. DB/Secret/exec·운영 DDL/host/GPU/Unknown/rollout0·live schema 재조회0·마지막 실제062/867이다. 과거 archive와 현재 source의 이전6지문 차이를 지우지 않으며 최신 backup 일치/RPO-RTO/custody를 주장하지 않는다. 새 민감 dump 목적지의 기존 자동 보안 거절은 재시도/우회하지 않았다.
+
+다음은 최신 backup/동일 시점 복구 보호→같은 pilot 실제062→064 DB-owner migrate/check·공식 API-only 공급/CAS·전용 reader 신원/실제 UID chain·API/CLI 발급/실조회/거절/철회·재시작이다. 관련135통과/전체0·보호 자료 보존이며 P1 실제 source-S1/GPU/비영 정산·다중노드와 P3 고정 장애/외부 custody/최종 전수·첫 배포판/RC는 미완료다. 완료 복원/같은 승인 반복·DB35 시작/접속/migrate/신호·Unknown SQL/timeout 해제0이다.
+
+## v0.829 후속 이력 — 개발064 전용 reader·실제062 전환/복구 잔여
 
 [운영·복원·다음 검증](../../design/serving-access-reader.md) · [검증](../../evidence/serving-access-reader-2026-10-22.json) · [남은 작업](04-remaining-work.md).
 

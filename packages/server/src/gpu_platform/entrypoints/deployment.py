@@ -474,6 +474,9 @@ def main():
     upgrade_snapshot_parser = subparsers.add_parser("restore-database-upgrade-snapshot")
     upgrade_snapshot_parser.add_argument("--database-credential", type=Path, required=True)
     upgrade_snapshot_parser.add_argument("--output", type=Path, required=True)
+    upgrade_snapshot_parser.add_argument(
+        "--source-schema-version", type=int, choices=(53, 62), default=53
+    )
     verify_upgrade_parser = subparsers.add_parser("verify-restored-database-upgrade")
     verify_upgrade_parser.add_argument("--database-credential", type=Path, required=True)
     verify_upgrade_parser.add_argument("--snapshot", type=Path, required=True)
@@ -805,7 +808,11 @@ def main():
             )
 
             if args.command == "restore-database-upgrade-snapshot":
-                result = historical_database_snapshot(args.database_credential, args.output)
+                result = historical_database_snapshot(
+                    args.database_credential,
+                    args.output,
+                    source_schema_version=args.source_schema_version,
+                )
             else:
                 result = verify_upgraded_database(
                     args.database_credential, args.snapshot, args.snapshot_sha256

@@ -1,4 +1,14 @@
-# v0.829 후속 현재 — 중앙 LWS 전용 reader/native gateway 로컬 수용 완료
+# v0.829 후속 현재 — 실제 기존062 백업의064 격리 전환·보존 검증 완료
+
+[계약·구현·실제 경계·다음 개발/시험](restore-database-upgrade.md) · [검증](../evidence/restore-database-upgrade-062-2026-10-22.json).
+
+053 TEST 전용 복원 도구에 명시적인062 프로필을 연결했다. 기본053/정확한 migration checksum/기존 migrator·회계·quarantine은 유지하며062의 정상0값을 합성 데이터로 채우지 않는다. 기존 승인 실제 archive를 새 /tmp DB에만 복원→동시 migrator2개→064·재실행·재시작·snapshot 변조 거절을 검증했다.149지문 중 journal 외148·원장/Credit/balance/Unknown risk 보존·최종 fixture 정상 종료다. 과거 백업이며 최신 source 일치·실제 분리 역할/restore activation·GPU/비영 정산 수용은 아니다.
+
+**관련9파일135수집/실제 call135/통과135(신규22·기존113)·405phase·341.533초·실패/오류/skip0·경고2·원래 pytest/driver exit0**다. 전체 수집/실행0·초기 계측 실패/후보26 합산0·정적6 exit0이다. source3944 고정·874payload/서버wheel1+기존6/새 offline CLI27·SQL001..064/lock/원본11/동결45/직전116·감사83 보존이다. 현재 실제 RO11명령은 endpoint/CA/주체/namespace/노드 boot·Ready 및 제품Ready4/image5947e17을 확인했다. DB/Secret/exec/DDL/RBAC/host/GPU/Unknown/rollout0·live schema 재조회0·마지막 실제062/867 보존이다. 최초 private checker의 이름 추정 실패는 별도 기록했다.
+
+**다음 개발·시험:** 최신 backup 목적지/custody·동일 시점 복구 보호→같은 pilot 실제062→064 DB-owner migrate/check·API-only 공급/CAS→전용 reader 현재 신원/권한·LWS UID chain·공식 API/CLI 발급/실조회/거절/철회·재시작이다. 기존 새 dump 목적지의 자동 보안 거절은 우회/재시도하지 않았다. P1 원래 source-S1/GPU/LWS 비영 중앙 정산·지원 다중노드, P3 고정 규모/동시·in-flight 장애·외부 custody/RPO-RTO·최종 안정 전체 회귀는 별도 남는다. 완료 복원/같은 승인 반복·DB35/Unknown 우회0·**첫 배포판/RC 미완료**다.
+
+# v0.829 후속 이력 — 중앙 LWS 전용 reader/native gateway 로컬 수용 완료
 
 [계약·구현·범위·다음 개발/시험](serving-access-reader.md) · [검증](../evidence/serving-access-reader-2026-10-22.json).
 

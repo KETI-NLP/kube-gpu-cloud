@@ -1,6 +1,12 @@
 # GPT-5.6-Sol High 개발 인계서
 
-## v0.829 후속 현재 — 중앙 LWS 전용 native reader 로컬 수용
+## v0.829 후속 현재 — 실제 기존062 백업의064 격리 upgrade 수용
+
+[구현·실제 경계·다음 개발/시험](../../design/restore-database-upgrade.md) · [검증](../../evidence/restore-database-upgrade-062-2026-10-22.json) · [필수 잔여](04-remaining-work.md).
+
+기존053 기본값/검증을 보존한 명시062 프로필로 실제 과거 archive를 새 /tmp DB에만 복원·064 전환했다. journal 외148지문·원장/Credit/Unknown·동시 migration/재실행/재시작 보존이다. 관련9파일135수집/call/통과(신규22)·405phase/exit0·전체0·874payload/서버wheel1+기존6/새 offline CLI27·보호 자료/감사83이다. 현재 RO11명령은 원래 주체/UID/boot·Ready4/image5947e17을 확인했고 DB/Secret/exec/DDL/rollout0·live schema 재조회0다. 다음은 최신 backup 보호→실제062→064 owner migrate/check·공식 공급/CAS·같은 설치의 LWS reader 발급/실조회/거절/철회·재시작이다. P1 실제 S1/GPU/비영 정산·다중노드와 P3/최종 전체 회귀·첫 배포판/RC는 미완료다.
+
+## v0.829 후속 이력 — 중앙 LWS 전용 native reader 로컬 수용
 
 [계약·구현·다음 개발/시험](../../design/serving-access-reader.md) · [검증](../../evidence/serving-access-reader-2026-10-22.json) · [필수 잔여](04-remaining-work.md).
 

@@ -1,6 +1,14 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
-## v0.829 후속 현재 — 중앙 LWS native reader 로컬 완료·다음은 동일 pilot 수용
+## v0.829 후속 현재 — 실제 기존 archive062→064 보존 수용·다음은 live 전환/여정
+
+[구현·실제 경계](../../design/restore-database-upgrade.md) · [검증](../../evidence/restore-database-upgrade-062-2026-10-22.json).
+
+명시062 복원 프로필을 기존053 도구에 연결했고, 실제 과거 백업을 새 /tmp DB에서064로 전환해 journal 외148지문·원장/Credit/Unknown·동시 migration/재실행/재시작을 검증했다. 관련9파일135수집/call/통과·신규22/405phase/exit0·전체0·874payload/서버wheel1+기존6/offline CLI27·보호 자료 보존이다. 현재 실제 RO11명령의 주체/UID/boot·제품Ready4/image5947e17은 일치했다. 운영 DB/Secret/exec/DDL/rollout0·live schema 재조회0·마지막 실제062다. 과거 archive라 최신 backup/복구 일치·분리 역할/activation/GPU/비영 정산 수용이 아니다.
+
+**다음 P2/P3 선행 티켓:** 최신 backup 목적지/custody·동일 시점 복구 보호 후 같은 pilot의 실제062→064 DB-owner migrate/check·API-only 공급/공식 CAS, 전용 reader 신원/권한·실제 LWS/StatefulSet/Pod UID chain·공식 API/CLI 요청/승인/발급/실조회/거절/철회·재시작이다. 새 민감 dump 목적지의 기존 자동 보안 거절은 우회/재시도하지 않는다. **P1/P3 필수 잔여:** 원래 적격 source-S1/GPU/LWS 비영 중앙 정산·지원 다중노드, 고정 규모/동시·in-flight 장애·외부 custody/RPO-RTO·최종 안정 전체 회귀다. 완료 archive 전환/같은 클러스터 승인 반복·DB35/Unknown/새 source-tenant/SQL/timeout 우회0·첫 배포판/RC 미완료다.
+
+## v0.829 후속 이력 — 중앙 LWS native reader 로컬 완료·다음은 동일 pilot 수용
 
 [구현·운영·경계](../../design/serving-access-reader.md) · [검증](../../evidence/serving-access-reader-2026-10-22.json).
 

@@ -65,13 +65,17 @@ def migrate_to_053(dsn):
         apply_migration(dsn, version)
 
 
-def copy_pre_054_data(source_dsn, target_dsn, dump):
+def copy_pre_054_data(source_dsn, target_dsn, dump, *, exclude_post_053=True):
     excluded = [
         "public.schema_migrations",
         "control.access_leases",
         "control.reader_providers",
-        *sorted(NEW_EMPTY_TABLES),
-        *(name.removeprefix("sequence:") for name in sorted(NEW_SEQUENCES)),
+        *(sorted(NEW_EMPTY_TABLES) if exclude_post_053 else []),
+        *(
+            [name.removeprefix("sequence:") for name in sorted(NEW_SEQUENCES)]
+            if exclude_post_053
+            else []
+        ),
     ]
     command = [
         str(pg_bin() / "pg_dump"),
@@ -98,7 +102,7 @@ def copy_pre_054_data(source_dsn, target_dsn, dump):
     )
     assert restored.returncode == 0, restored.stderr.decode()
     # This is constructed historical TEST data, not an old pilot archive. The
-    # current tables have new nullable columns absent in schema053. Copy only
+    # current tables have new nullable columns absent in schema053/062. Copy only
     # the actual historical column set, never turn a central target into an agent.
     with psycopg.connect(source_dsn) as source, psycopg.connect(target_dsn) as target:
         assert (

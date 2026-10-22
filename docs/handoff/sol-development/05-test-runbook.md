@@ -1,6 +1,16 @@
 # 05 — 개발·시험·빌드·증거 기록 실행 안내
 
-## v0.829 후속 현재 — 전용 LWS reader·실제 로컬 TLS/API/CLI/kubectl 회귀
+## v0.829 후속 현재 — 명시062 복원 upgrade·실제 기존 archive 보존
+
+[계약·시험 목록·실제/합성 경계](../../design/restore-database-upgrade.md) · [검증](../../evidence/restore-database-upgrade-062-2026-10-22.json).
+
+**최종9파일135수집/실제 call135/통과135(신규22·기존113)·405phase·JUnit341.533초·실패/오류/skip0·경고2·원래 pytest/driver exit0**다. 전체 수집/실행0이며 초기 계측 환경변수 assertion의 collection 전 exit1·후보26통과는 합산하지 않는다. tests/test_restore_database_upgrade_062.py·기존 upgrade/audit/quarantine/reconciliation/pilot_deployment/release_pilot_database_journey/pilot_restore_drill_handoff/isolated_restore_drill의9파일이다. 새 /tmp/g91t.qusgACyL fixture 종료 pidfile0·source3944 전후 동일을 확인했다.
+
+신규22는 지원 source 타입/버전·빈062/053 기본값·정확한 migration prefix·합성 비영 원장/hold/Unknown·full dump/restore·부분063 재개/동시 migration/멱등·sequence drift·rehashed snapshot의 프로필/권위 변조·CLI 비밀 미출력을 검증한다. 별도 실제 기존 백업은 새 /tmp/gp-up62db.JMhvJC2U에서062→064·148지문/회계/Unknown·재실행/계획 재시작을 검증하고 종료했다. 합성 TEST135와 실제 archive 수용을 합산하지 않는다. 과거 archive는 최신 backup 일치·실제 비영 정산·activation이 아니다.
+
+정적6 exit0·서버wheel1재빌드/기존6 SHA 보존·874payload/RECORD/metadata/deps·새 offline 제품7/의존31/CLI27/runtime import39를 확인했다. SQL001..064/lock/원본11/동결45/직전116·감사83 보존이다. 실제 RO 최종11명령은 주체/UID/boot·제품Ready4만 확인했고 DB/Secret/exec/변경0·live schema 재조회0다. 다음 시험은 최신 backup 보호와 실제062→064 owner migrate/check·공식 공급/CAS·LWS reader API/CLI 실조회/거절/철회·재시작, 이어 P1/P3 필수 수용과 최종 안정 전수다. DB35/Unknown 우회0이다.
+
+## v0.829 후속 이력 — 전용 LWS reader·실제 로컬 TLS/API/CLI/kubectl 회귀
 
 [계약·상세 시험/범위](../../design/serving-access-reader.md) · [검증](../../evidence/serving-access-reader-2026-10-22.json).
 

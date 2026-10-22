@@ -1,6 +1,14 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
-## v0.829 후속 현재 — 기존 수명에 연결한 전용 LWS native reader
+## v0.829 후속 현재 — TEST 전용 populated 조건과 실제062 복원 프로필 분리
+
+[최소 구현·실제 경계·다음 시험](restore-database-upgrade.md) · [검증](../evidence/restore-database-upgrade-062-2026-10-22.json).
+
+시험용 graph11범주를 실제 백업에 강요하지 않는다. 기존053 기본값/조건은 유지하고 정확한062 checksum 프로필만 명시 선택한다. 임의 버전/추정 fallback·새 migration/회계/권위 없이 기존 migrator와 table/sequence·원장/Credit/Unknown 보존 검사를 재사용한다. 실제 기존 archive의 새 /tmp062→064·동시 migration/재실행/계획 재시작과148지문 보존을 확인했다. quarantine·미활성화 경계는 유지하며 과거 archive를 최신backup/운영역할/RPO-RTO·비영 정산 수용으로 승격하지 않는다.
+
+관련9파일135수집/call/통과·신규22/405phase/341.533초/exit0·전체0·정적6·874payload/서버wheel1+기존6/offline CLI27이다. 현재 RO11명령의 주체/UID/boot·Ready4/image5947e17 일치·운영 DB/Secret/exec/DDL/rollout0·live schema 재조회0이다. 다음은 최신 backup 보호→실제062→064 owner migrate/check·공식 공급/CAS·같은 설치 실제 LWS reader 여정이다. P1 실제 S1/GPU/비영 정산·지원 다중노드와 P3 고정 장애/custody/RPO-RTO/최종 전수는 남는다. 완료 복원/같은 승인 반복·DB35/Unknown 우회0·첫 배포판/RC 미완료다.
+
+## v0.829 후속 이력 — 기존 수명에 연결한 전용 LWS native reader
 
 [구현·경계·다음 개발/시험](serving-access-reader.md) · [검증](../evidence/serving-access-reader-2026-10-22.json).
 

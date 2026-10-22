@@ -2,6 +2,12 @@
 
 ## 현재 상태
 
+최신 [schema062→064 복원 upgrade](docs/design/restore-database-upgrade.md)는 기존053 TEST 조건과 실제062 프로필을 분리했다. 승인된 실제 과거 백업을 새 /tmp DB에만 복원·064 전환하고 journal 외148지문·원장/Credit/Unknown·동시 migration/재실행/재시작 보존을 확인했다. 관련9파일 **135수집/135실행/135통과**(신규22)·전체 회귀0·874payload/서버wheel1+기존6/새 offline CLI27이다. 현재 실제 RO11명령의 주체/UID/boot·제품Ready4/image5947e17은 일치했고 DB/Secret/exec/DDL/rollout0·live schema 재조회0다. [검증](docs/evidence/restore-database-upgrade-062-2026-10-22.json).
+
+다음은 최신 backup/복구 보호→같은 pilot 실제062→064 owner migrate/check·API-only 공급/CAS·전용 LWS reader의 공식 발급/실조회/거절/철회·재시작이다. 과거 archive 전환은 최신 backup 일치·실제 비영 정산/activation이 아니다. P1 실제 S1/GPU/비영 중앙 정산·다중노드와 P3 고정 장애/custody/RPO-RTO·최종 전체 회귀가 남고 첫 배포판/RC는 미완료다. [최신 status](docs/design/status.md)와 [필수 잔여](docs/handoff/sol-development/04-remaining-work.md)를 우선한다.
+
+### 직전 구현 이력
+
 최신 [중앙 LWS 전용 reader·세션·native gateway](docs/design/serving-access-reader.md)는 전용 읽기 신원과 현재 UID chain을 기존 provider/승인·세션·단기 자격·API TLS에 연결했다. Pending 실행도 metadata만 진단하며 가짜 agent/source·회계·물리 반환 권위는 만들지 않는다. 관련31파일 **1038수집/1038실행/1038통과**(신규35)·전체 회귀0이다. 실제 로컬 TLS API/CLI·kubectl·재시작/철회와 새 /tmp DB 설치/복구를 검증했다. 개발064/874 payload·client/server wheel2+기존5/새 offline CLI27이고, 실제 재조회/DDL/RBAC/rollout0·마지막 실제062/image5947e17/867은 보존했다. [검증](docs/evidence/serving-access-reader-2026-10-22.json).
 
 다음은 같은 pilot의 현재 주체/UID·기존 승인·backup 목적지 상태를 대조한 실제062→064 전환/복구·DB-owner migrate/check·API-only 공급/CAS와 실제 LWS reader·공식 발급/조회/거절/철회·재시작 수용이다. P1 원래 S1/GPU/비영 중앙 정산·다중노드와 P3 고정 규모/장애/최신 backup/custody/RPO-RTO·최종 전체 회귀도 남는다. 첫 배포판/RC는 미완료다. [최신 status](docs/design/status.md)와 [필수 잔여](docs/handoff/sol-development/04-remaining-work.md)를 우선하며 아래 다음 작업은 기록 당시 이력이다.
