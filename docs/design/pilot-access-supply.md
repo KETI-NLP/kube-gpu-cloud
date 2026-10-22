@@ -3,7 +3,7 @@
 2026-10-22 / 기준 `dbab73a` / v0.829 후속 / 개발 schema064.
 [현재 상태](status.md) · [검증](../evidence/pilot-access-supply-2026-10-22.json).
 
-후속 [같은 pilot 실제064 전환/제품4 CAS](pilot-live064-upgrade.md)·[검증](../evidence/pilot-live064-upgrade-2026-10-22.json)에서 owner migrate·원래 bootstrap/check·원장/Credit/Unknown 보존·새875 image/Ready4를 수용했다. 이제 다음 필수는 **이 공식 API-only 초기 공급의 실제 CREATE/API CAS/native verify와 같은 설치 사용자 여정**이다. 아래 구현/로컬 시험을 보존하며 완료 image 공급·실제064 전환을 반복하지 않는다.
+후속 [같은 설치 실제 접근 공급/중앙 연결/제한 사용자 여정](pilot-access-actual.md)·[검증](../evidence/pilot-access-actual-2026-10-22.json)에서 전용 Secret/API CAS/native verify·issuer/reader·원래 lease 요청/승인/자격/철회/거절을 수용했다. 새 `prepare-live`는 원본 DB/TLS/bootstrap Secret을 파일로 내보내지 않는다. 현재 native 요약503/LWS 부재·제품 재시작·proof/token/epoch 재공급은 미수용이다. 아래 최초511/당시 환경을 보존하며 완료 image/064/초기 공급을 반복하지 않는다.
 
 ## 구현과 설계 판단
 
@@ -27,12 +27,11 @@ CAS 응답 유실 뒤 실제 desired spec/UID·원래 intent/hash-chain을 재�
 
 ## 공식 명령과 실행 순서
 
-아래는 형식만 보여주는 자리표시자다. 자격은 채팅/명령 출력에 붙이지 않는다. 같은 설치가 실제064/보정 image·분리 역할을 수용한 뒤 현재 target/snapshot을 읽기 전용으로 private 디렉터리에 수집한다. source Secret snapshot은 민감 자료이며 승인된 owner-private 목적지를 사용한다. Deployment 파일은 정확한 `apps/v1 DeploymentList` 또는 기존 `{"deployments": [...]}` 형식이다.
+아래는 형식만 보여주는 자리표시자다. 자격은 채팅/명령 출력에 붙이지 않는다. 같은 설치가 실제064/보정 image·분리 역할을 수용한 뒤 현재 target/접근 입력만 private 디렉터리에 준비하고 `prepare-live`로 원본을 메모리 조회한다. 호환 offline prepare의 source Secret snapshot은 민감 자료이며 이미 승인된 owner-private 목적지에서만 사용한다. 그때 Deployment 파일은 정확한 `apps/v1 DeploymentList` 또는 기존 `{"deployments": [...]}` 형식이다.
 
 ```bash
-python -m scripts.run_pilot_access_supply prepare \
-  --source-secret /tmp/private/source-secret.json \
-  --deployments /tmp/private/deployments.json --target /tmp/private/target.json \
+python -m scripts.run_pilot_access_supply prepare-live \
+  --kubeconfig /tmp/private/kubeconfig --target /tmp/private/target.json \
   --access-inputs /tmp/private/access-inputs.json --directory /tmp/private/new-supply
 
 python -m scripts.run_pilot_access_supply inspect \
@@ -40,7 +39,7 @@ python -m scripts.run_pilot_access_supply inspect \
   --access-inputs /tmp/private/access-inputs.json --kubeconfig /tmp/private/kubeconfig
 ```
 
-같은 pins로 `inspect` 대신 `apply`를 명시하면 두 효과를 수행한다. `verify`는 별도 현재 native Ready 확인이며 쓰지 않는다. 새로운 Secret 목적지·API mount 변경을 기존 승인과 대조하되 동일 범위의 승인을 반복 요청하지 않는다. DB-owner migration/관리자 bootstrap/check·실제 사용자 여정은 이 명령이 대신하지 않는다. 재시도는 원래 plan/이력을 그대로 쓴다. 다른 history로 foreign 객체를 채택하거나 원래 불명 기록/부분 Secret을 지우지 않는다.
+같은 pins로 `inspect` 대신 `apply`를 명시하면 두 효과를 수행한다. `verify`는 별도 현재 native Ready 확인이며 쓰지 않는다. `prepare-live`는 원본을 메모리에서 두 번 대조한다. 기존 private snapshot이 이미 승인돼 있는 offline `prepare --source-secret ... --deployments ...`도 호환 유지한다. 새로운 Secret 목적지·API mount 변경을 기존 승인과 대조하되 동일 범위의 승인을 반복 요청하지 않는다. DB-owner migration/관리자 bootstrap/check·실제 사용자 여정은 이 명령이 대신하지 않는다. 재시도는 원래 plan/이력을 그대로 쓴다. 다른 history로 foreign 객체를 채택하거나 원래 불명 기록/부분 Secret을 지우지 않는다.
 
 ## 실행한 시험과 실제 읽기 전용 확인
 

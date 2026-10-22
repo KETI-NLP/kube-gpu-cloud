@@ -1,6 +1,14 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
-## v0.829 후속 현재 — 실제064/제품4 수용·다음 필수는 같은 설치 API-only 공급
+## v0.829 후속 현재 — 초기 접근 공급/중앙 연결 완료·현재 LWS/GPU·재시작/자격 재공급 잔여
+
+[실제 수용·실패·구현·다음 개발/시험](../../design/pilot-access-actual.md) · [검증](../../evidence/pilot-access-actual-2026-10-22.json).
+
+같은064 설치에 prepare-live→전용 접근 Secret/API CAS/verify·동일 이력 재생·issuer/reader 중앙 연결·원래 사용자 lease 요청/승인/session/자격/기록/철회·발급403을 수용했다. 금융18테이블·원장/Credit/Unknown·공유 Secret/worker3/DB/PVC 보존·관련429통과/전체0다. **완료 image/DB064/초기 공급/issuer 생성을 반복하지 않는다.**
+
+**다음 필수:** (1) P1 원래 source-S1/독립 allocation/fence·물리 증거/원래 복구 또는 구체 공유 위험 분리→실제 LWS UID chain·GPU/LWS 비영 중앙 정산·지원 다중노드다. 현재 원래 LWS는 부재·그룹 ApiAbsent/예약 미해제이며 native 요약503이다. 과거 Recorded/404를 실제 실행·반환으로 승격하거나 새 tenant/source로 우회하지 않는다. (2) P2 실제 native 요약·CA/주소/UID 변조 거절·고정 origin/client-go·철회 후 제품 재시작/동일 자격 거절, 독립 가능한 bounded proof/token·epoch 공식 재공급의 실패/경쟁/재시작이다. reader proof300초/native token3600초이므로 최초-only immutable Secret을 임의 수정/재생성해 회전처럼 쓰지 않는다. (3) P3 고정 규모·동시/in-flight 장애·외부 key/epoch 회수/custody/RPO-RTO·최종 안정 전체 회귀/첫 배포판이다.
+
+## v0.829 후속 이력 — 실제064/제품4 수용·다음 필수는 같은 설치 API-only 공급
 
 [실제 전환·명령·보존·다음 개발/시험](../../design/pilot-live064-upgrade.md) · [검증](../../evidence/pilot-live064-upgrade-2026-10-22.json).
 

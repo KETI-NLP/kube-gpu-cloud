@@ -1,6 +1,16 @@
 # 06 — 환경·보존·실제 시험·장애 복구 인계
 
-## v0.829 후속 현재 — 실제064/제품4 수용·원래DB/백업/이력 보존
+## v0.829 후속 현재 — API-only 접근 Secret/이력·기한부 자격 보존·원래 실행 미해제
+
+[실제 수용·복구/만료 경계·다음 개발/시험](../../design/pilot-access-actual.md) · [검증](../../evidence/pilot-access-actual-2026-10-22.json).
+
+같은064/image85c34049 설치의 전용 immutable 접근 Secret UID18529736·원래 API CAS/Ready·동일 plan/head 재생을 보존한다. 공유 Secret UID/data·worker3 UID/spec·DB Pod/container/restart/PVC·reader5 UID/exact RBAC는 그대로다. 원래 user lease871b592e는 Revoked/신규 발급403이며 원래 group은 ApiAbsent/예약 미해제다. native 요약503을 반환/fence로 쓰지 않는다. 금융18테이블/원장/Credit은 기존062 백업과 동일하다.
+
+`/tmp/gp-access-actual.QsHxsExS`의 identity/plan/불변 history/CAS intent·원래 raw/실패를 보존한다. audit-result SHA `ceabc47a04020d24d5bed2cbf3eb7f53fd20d14113464a7f991e6bac26c8b899`/358참조·최종429/source3979/새 fixture 종료·직전840/도구161 보존이다. source DB/TLS/bootstrap Secret 파일 export0·임시 OIDC 파일7개 제거/소유 tunnel 종료·원래 reader/native 자격/key는 private 보존이다. reader proof300초·native token 만료 `2026-10-22T13:33:44+00:00`를 확인하고 후속 만료를 무한 Active로 오인하지 않는다. 현재 proof 재검증은 기존 공식 API를 쓰며 token/epoch 회전은 초기-only Secret operator의 임의 덮어쓰기/재생성으로 대체하지 않는다.
+
+완료 image/064/초기 공급/issuer 초기화·옛 HEAD guard/종료 attempt를 재실행하지 않는다. 다음은 원래 실행/물리 위험 복구·실제 LWS/GPU/정산, 제품 재시작과 native/current credential 재공급이다. SQL/Unknown·tenant 보호를 우회하지 않는다. P3/전체 회귀/첫 배포판은 미완료다.
+
+## v0.829 후속 이력 — 실제064/제품4 수용·원래DB/백업/이력 보존
 
 [실제 전환·복구 경계·다음 개발/시험](../../design/pilot-live064-upgrade.md) · [검증](../../evidence/pilot-live064-upgrade-2026-10-22.json).
 

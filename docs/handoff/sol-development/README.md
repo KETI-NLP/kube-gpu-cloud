@@ -1,6 +1,14 @@
 # GPT-5.6-Sol High 개발 인계서
 
-## v0.829 후속 현재 — 같은 pilot 실제064·제품4 CAS 완료
+## v0.829 후속 현재 — API-only 공급/중앙 연결·원래 사용자 lease 철회·native503 잔여
+
+[구현·실제 CLI/보존·다음 개발/시험](../../design/pilot-access-actual.md) · [검증](../../evidence/pilot-access-actual-2026-10-22.json).
+
+공식 prepare-live·전용 immutable Secret/API CAS/native verify·동일 이력 재생·issuer/reader 중앙 연결을 같은064 설치에 적용했다. 원래 사용자 lease1개 요청/승인/Active session/자격·과거 기록 조회/철회·신규 발급403을 확인했다. **현재 native 요약은503/원래 LWS GET 부재**다. 원래 그룹 ApiAbsent/예약 미해제·금융18테이블/원장/Credit 보존·Ready4/worker3/공유 Secret/DB/PVC 보존이다. 관련429수집/call/통과(신규15)·전체0·source3979/fixture 종료·직전840/감사358/도구161 보존이다.
+
+다음은 P1 원래 source/독립 물리 증거·복구 또는 구체 위험 분리→실제 LWS UID chain/GPU/비영 정산·다중노드, P2 native/client-go·철회 후 제품 재시작·300초 proof/1시간 token·epoch의 공식 재공급이다. 완료 image/064/초기 공급/issuer 초기 생성을 반복하거나 immutable Secret 재생성/새 tenant/source로 Unknown을 우회하지 않는다. P3·최종 전체 회귀·첫 배포판/RC는 미완료다.
+
+## v0.829 후속 이력 — 같은 pilot 실제064·제품4 CAS 완료
 
 [실제 순서·보존·다음 개발/시험](../../design/pilot-live064-upgrade.md) · [검증](../../evidence/pilot-live064-upgrade-2026-10-22.json).
 

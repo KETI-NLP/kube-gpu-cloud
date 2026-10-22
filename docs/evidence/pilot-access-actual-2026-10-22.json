@@ -1,0 +1,91 @@
+{
+  "base_commit": "9929ebf89b0d4952908263ed8909d48ad767047d",
+  "development_and_actual_schema": 64, "product_image_source": "f1f40f3",
+  "source_files": 3979, "source_operator_files_changed": 1,
+  "new_TEST_files": 1, "product_packages_changed": 0,
+  "related": {
+    "files": 9, "collected": 429, "executed": 429, "passed": 429,
+    "new_cases": 15, "existing_cases": 414, "phases": 1287,
+    "seconds": 101.921, "failures": 0, "errors": 0, "skipped": 0,
+    "warnings": 2, "pytest_exit": 0, "driver_exit": 0
+  },
+  "whole_project": {"collected": 0, "executed": 0},
+  "implementation": {
+    "official_prepare_live_reads_originals_in_memory": true,
+    "two_current_snapshots_and_target_input_recheck": true,
+    "original_DB_TLS_bootstrap_secret_files_exported": false,
+    "status_only_RV_drift_accepted": true,
+    "offline_prepare_compatible": true,
+    "existing_CREATE_CAS_history_and_accounting_reused": true
+  },
+  "actual": {
+    "same_pilot_current_UID_subject_boot_and_schema_verified": true,
+    "original_reader_UID_exact_RBAC_preserved": 5,
+    "TokenRequests": 1, "native_reader_token_TTL_seconds": 3600,
+    "native_reader_token_expiration": "2026-10-22T13:33:44+00:00",
+    "reader_ID_epoch_binding_preserved": true,
+    "initial_separate_CSPRNG_cluster_signer": true,
+    "native_reader_SSR": 2, "native_reader_SSAR": 68,
+    "native_namespace_GET": 4, "bounded_LIST": 2,
+    "StatefulSet_and_Pod_counts": [0, 0],
+    "immutable_access_Secret_created": 1,
+    "access_Secret_UID": "18529736-aa54-425c-883f-ec567e4e9906",
+    "API_CAS": 1, "workers3_UID_spec_and_shared_Secret_UID_data_preserved": true,
+    "apply_replay_same_Secret_UID_and_head": true,
+    "plan_sha256": "fe4e7c58746f4087aef84618a8cafc6758959dbef78b1b8213d4b14aad0d0558",
+    "event_head": "dd994031e4ac5f977b96b0e4f9ab50545aed69067f3c3fdfeeb14eea9fa5f627",
+    "first_native_verify_CLI_exit": 2, "final_native_verify_CLI_exit": 0,
+    "same_API_Pod_Ready_observed_without_effect_retry": true,
+    "Ready_products": 4, "independent_postcheck_GET_and_identity_commands": 21,
+    "DB_Pod_container_restart_and_PVC_preserved": true,
+    "official_API_TLS_me_GETs": 2, "official_CLI_config_shows": 2,
+    "nonadmin_config_shows_denied403": 2,
+    "official_cluster_issuer_activation_and_replay": true,
+    "official_reader_verify_activate_at_acceptance": true,
+    "reader_proof_TTL_seconds": 300, "indefinite_activation_or_rotation_accepted": false,
+    "same_original_user_lease": "871b592e-27ac-4f36-9f06-e980dd8019c7",
+    "official_CLI_request_approve_active_session_recorded_objects": true,
+    "owner_short_cluster_credential_issued_in_memory": true,
+    "official_CLI_revoke_same_lease": true, "lease_state": "Revoked",
+    "fresh_owner_and_nonowner_issuance_denied403": true,
+    "old_MAC_denial_after_revoke_separately_sealed": false,
+    "native_summary_succeeded": false,
+    "native_error": {"status": 503, "code": "ProviderUpstreamUnavailable"},
+    "original_named_LWS_current_API_absent": true,
+    "original_group_state": "ApiAbsent", "reservation_released": false,
+    "financial_reservation_quota_table_fingerprints_preserved": 18,
+    "ledger_Credit_balance_recomputed_equal_original062_backup": true,
+    "product_restart_after_revoke": false,
+    "new_lease_after_private_adapter_failure": false,
+    "manual_DB_edit_new_tenant_agent_source_or_accountant": false,
+    "RBAC_host_GPU_workload_Unknown_Credit_slot_forced_release": false,
+    "raw_credentials_printed_or_committed": false,
+    "ephemeral_product_token_files_removed": 7,
+    "owned_tunnels_stopped": true
+  },
+  "preliminary": {
+    "candidate15_not_summed": true, "invalid_TEST_filename_exit4_collected0": true,
+    "private_user_adapter_failures_preserved": 3,
+    "wrong_ApiError_field_credit_as_of_and_group_state_assumptions_not_product_repairs": true
+  },
+  "preservation": {
+    "source_before_after_identical": true, "new_tmp_fixture_pidfiles": 0,
+    "SQL001_064_uv_lock_original11_frozen45": true,
+    "build_tool_pins": 161, "previous_private_audit_references": 840,
+    "new_image_wheel_build_or_import": false, "existing_verified_payload_files": 875,
+    "preserved35DB_contact": false
+  },
+  "private_audit": {
+    "path": "/tmp/gp-access-actual.QsHxsExS/audit-result.json",
+    "sha256": "ceabc47a04020d24d5bed2cbf3eb7f53fd20d14113464a7f991e6bac26c8b899",
+    "raw_references": 358
+  },
+  "next_required": [
+    "P1-original-source-S1-independent-physical-recovery-live-LWS-GPU-nonzero-settlement-multinode",
+    "P2-live-UID-chain-native-summary-client-go-negative-and-revoke-product-restart",
+    "P2-bounded-reader-proof-token-epoch-official-resupply-failure-restart",
+    "P3-fixed-failures-key-epoch-custody-RPO-RTO-final-regression"
+  ],
+  "complete_same_install_user_journey": false,
+  "first_release_complete": false, "release_candidate_accepted": false
+}

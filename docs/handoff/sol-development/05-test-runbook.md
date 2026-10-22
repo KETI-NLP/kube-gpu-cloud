@@ -1,6 +1,14 @@
 # 05 — 개발·시험·빌드·증거 기록 실행 안내
 
-## v0.829 후속 현재 — 실제064/제품 CAS와 관련348 회귀
+## v0.829 후속 현재 — prepare-live/실제 공급·원래 사용자 제한 여정·관련429
+
+[계약·실행·초기 실패·다음 시험](../../design/pilot-access-actual.md) · [검증](../../evidence/pilot-access-actual-2026-10-22.json).
+
+최종9파일429수집/429 call/429통과(신규15/기존414)·1287phase·JUnit101.921초·실패/오류/skip0·경고2·원래 pytest/driver exit0다. `/tmp/gp-access-actual.QsHxsExS/final-corrected/command.json`의 고정 argv/collection/phases/JUnit을 보존한다. source3979 동일·새 `/tmp/g107t.iROMjWIG` fixture pidfile0·전체 수집/실행0다. 첫 파일명 오타 수집0/exit4와 후보15는 합산하지 않는다. ruff/format·script module/standalone scoped mypy0·제품 package/SQL·wheel/image 변경0이다.
+
+실제 별도 증거는 fresh reader 인증/권한·prepare-live/inspect/apply/verify·동일 plan/head 재생·Ready4·중앙 issuer/reader·원래 사용자 요청/승인/자격/기록/철회/403·금융18테이블 보존이다. 실제 native 요약503/LWS 부재·철회 후 제품 재시작·실제 UID chain/GPU/client-go는 미수용이다. 첫 verify exit2 뒤 같은 Pod Ready/공식 verify0·private 사용자 어댑터3실패를 보존한다. 다음은 위 미수용과 proof/token·epoch 재공급/실패·재시작·P1/P3/최종 전체 회귀다. 새 재현은 새 /tmp root/DB만 쓰며 보존35DB/종료 출력 재사용0다.
+
+## v0.829 후속 이력 — 실제064/제품 CAS와 관련348 회귀
 
 [실제 순서·시험·경계·다음 개발/시험](../../design/pilot-live064-upgrade.md) · [검증](../../evidence/pilot-live064-upgrade-2026-10-22.json).
 

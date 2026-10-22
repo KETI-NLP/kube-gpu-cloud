@@ -1,4 +1,16 @@
-# v0.829 후속 현재 — 같은 pilot 실제064·원래 bootstrap·제품4 CAS 수용
+# v0.829 후속 현재 — API-only 실제 공급·중앙 연결·사용자 철회 수용/현재 객체 조회는503
+
+[구현·실제 CLI/실패·보존·다음 개발/시험](pilot-access-actual.md) · [검증](../evidence/pilot-access-actual-2026-10-22.json).
+
+공식 `prepare-live`를 추가해 공유 DB/TLS/bootstrap Secret을 파일로 내보내지 않고 현재 입력을 두 번 메모리 대조한다. 같은 schema064 pilot의 **전용 immutable 접근 Secret1 CREATE+원래 API1 CAS/native verify**를 실제 적용·동일 plan/head 재생했고 Ready4·worker3 UID/spec/공유 Secret UID/data·reader5 exact RBAC·원래 DB/PVC를 보존했다. 원래 reader ID/epoch/binding과 SA는 유지했다. 최초 별도 cluster signer·reader TokenRequest1/3600초는 allocation/fence 권위가 아니다. 공식 TLS API/CLI 조회·비관리자403·issuer 활성화/멱등 재생·중앙 reader verify/activate를 수용했다. reader proof는300초/native token은13:33:44 UTC 만료이며 영구 활성·회전 수용이 아니다.
+
+같은 원래 user/group/attempt의 lease1개에서 공식 request→approve→Active session/단기 자격→과거 receipt 조회→Revoked와 이후 소유자/비소유자 신규 발급403을 확인했다. **현재 native 조회는503 ProviderUpstreamUnavailable**이고 원래 이름 LWS는 GET 부재다. 중앙 Recorded는 live 증거가 아니다. 원래 그룹은 `ApiAbsent`/reservation_released=false이며 Unknown 예약/hold를 해제하지 않았다. 기존 RO 비교기로 금융/예약/quota **18테이블·원장/Credit/잔액이 원래062 백업과 같음**을 확인했다. 새 tenant/agent/source·수동 DB 편집·새 GPU 실행0이다.
+
+최종9파일 **429수집/429 call/429통과**(신규15/기존414)·1287phase·JUnit101.921초·실패/오류/skip0·경고2·원래 pytest/driver exit0·source3979/새 fixture 종료다. 전체 수집/실행0·source operator1/TEST신규1·package/SQL/lock·wheel/image 변경0·도구161/직전840/감사358 보존이다. 파일명 오타 수집0/exit4·처음 verify exit2→같은 Pod Ready/공식 verify0·private 사용자 어댑터3실패는 별도 보존했다. 옛 MAC 철회 후 거절의 별도 봉인·철회 후 제품 재시작·실제 LWS UID chain/client-go/GPU/정산은 미수용이다. DB35 접촉·RBAC/host·Unknown/Credit/slot 강제 해제0이다.
+
+**다음 개발·시험:** 완료 image/064/초기 공급/issuer 생성을 반복하지 않는다. P1 원래 source-S1/독립 물리 권위·원래 복구 또는 구체 위험 분리→현재 LWS UID chain/GPU/비영 중앙 정산·다중노드를 수용해야 한다. P2는 실제 native 요약·CA/주소/UID 거절·고정 origin/client-go·철회 후 제품 재시작, 독립 가능한 bounded proof/token·epoch의 공식 재공급/실패·재시작이다. 초기-only immutable Secret을 임의 수정/재생성하거나 새 tenant/source로 Unknown을 우회하지 않는다. P3 장애/key·epoch 회수/custody/RPO-RTO·최종 안정 전체 회귀와 첫 배포판/RC는 남는다.
+
+# v0.829 후속 이력 — 같은 pilot 실제064·원래 bootstrap·제품4 CAS 수용
 
 [실제 순서·보존·한계·다음 개발/시험](pilot-live064-upgrade.md) · [검증](../evidence/pilot-live064-upgrade-2026-10-22.json).
 

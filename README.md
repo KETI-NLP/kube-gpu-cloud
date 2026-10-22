@@ -2,6 +2,12 @@
 
 ## 현재 상태
 
+최신 [API-only 실제 공급·제한 사용자 여정](docs/design/pilot-access-actual.md)은 전용 접근 Secret/API CAS·공식 verify·issuer/reader 중앙 연결·같은 사용자 lease 요청/승인/자격/철회와 발급403을 수용했다. 공유 Secret/worker3/DB/PVC·금융18테이블은 보존했다. 관련 **429수집/call/통과**(신규15)·전체0이다. [검증](docs/evidence/pilot-access-actual-2026-10-22.json).
+
+**실제 native 객체 조회는503**이며 원래 LWS가 없다. 과거 receipt/ApiAbsent는 GPU 반환/Unknown 해제가 아니다. 다음은 원래 source/독립 물리 증거·실제 LWS/GPU/정산과 사용자 native 조회·제품 재시작·bounded reader token/epoch 재공급 검증이다. P1/P2/P3·최종 전체 회귀·첫 배포판은 미완료다.
+
+## 직전 같은 pilot 실제064 전환 이력
+
 최신 [같은 pilot 실제064 전환](docs/design/pilot-live064-upgrade.md)은 DB-owner/역할5·공식 migrate→원래 bootstrap `created=false`→check·기존148객체/원장/Credit/Unknown 보존→제품4 CAS/새 이미지 Ready4까지 수용했다. 임시4개는 원래 UID로 정리했고 DB/PVC·Secret 비release 자격은 보존했다. 관련 **348수집/call/통과**·전체0·제품/TEST 코드0·GPU/Unknown 강제 해제0이다. [검증](docs/evidence/pilot-live064-upgrade-2026-10-22.json).
 
 다음은 **같은 설치 API-only 초기 공급의 실제 CREATE/API CAS/verify → 중앙 reader/LWS·공식 사용자 API/CLI 발급/조회/거절/철회/재시작**이다. 완료 image/064 전환을 반복하지 않는다. P1 실제 GPU/독립 증거/비영 정산·다중노드와 P3 최종 수용·전체 회귀·첫 배포판은 남는다.

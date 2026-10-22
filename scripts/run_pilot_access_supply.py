@@ -84,8 +84,8 @@ def access_materializer(command):
     return result
 
 
-def prepare_plan(source, deployments, target, access_inputs):
-    """Offline declared pins only; API admission/central activation remain separate."""
+def validate_target(target):
+    """Reject malformed scope before any live read or output creation."""
     check(isinstance(target, dict) and set(target) == TARGET_KEYS, "AccessSupplyTargetInvalid")
     for key in ("cluster_uid", "namespace_uid", "node_uid", "node_boot_id", "secret_uid"):
         check(str(UUID(target[key])) == target[key], "AccessSupplyTargetInvalid")
@@ -104,6 +104,11 @@ def prepare_plan(source, deployments, target, access_inputs):
         and set(target["runtime_image_id"][7:]) <= set("0123456789abcdef"),
         "AccessSupplyTargetInvalid",
     )
+
+
+def prepare_plan(source, deployments, target, access_inputs):
+    """Offline declared pins only; API admission/central activation remain separate."""
+    validate_target(target)
     meta = source.get("metadata", {})
     check(
         source.get("apiVersion") == "v1"
@@ -484,14 +489,43 @@ def load(path):
     return _unique_json(read_private(path, maximum=MAX_PRIVATE), "AccessSupplyPrivateInputInvalid")
 
 
+def prepare_live(kubeconfig, target, access_inputs, *, runner=subprocess.run):
+    """Read originals in memory; never persist their DB/TLS/bootstrap bytes."""
+    validate_target(target)
+    with AccessGuard(kubeconfig, dict(target=target), runner=runner) as api:
+        api.action = "inspect"
+
+        def current_plan():
+            api.current()
+            ns = target["namespace"]
+            source = KubectlGuard.get(api, f"/api/v1/namespaces/{ns}/secrets/{runtime.SECRET}")
+            rows = [
+                KubectlGuard.get(api, f"/apis/apps/v1/namespaces/{ns}/deployments/{name}")
+                for name in runtime.DEPLOYMENTS
+            ]
+            value = prepare_plan(source, rows, target, access_inputs)
+            api.current()
+            return value
+
+        value = current_plan()
+        check(current_plan() == value, "AccessSupplyInputChanged")
+        return value
+
+
 def run(args, *, runner=subprocess.run):
-    if args.action == "prepare":
-        value = prepare_plan(
-            load(args.source_secret),
-            _deployment_snapshots(load(args.deployments)),
-            load(args.target),
-            args.access_inputs,
+    if args.action in {"prepare", "prepare-live"}:
+        target = load(args.target)
+        value = (
+            prepare_live(args.kubeconfig, target, args.access_inputs, runner=runner)
+            if args.action == "prepare-live"
+            else prepare_plan(
+                load(args.source_secret),
+                _deployment_snapshots(load(args.deployments)),
+                target,
+                args.access_inputs,
+            )
         )
+        check(load(args.target) == target, "AccessSupplyTargetChanged")
         output = Path(args.directory)
         check(
             output.is_absolute()
@@ -527,7 +561,7 @@ def run(args, *, runner=subprocess.run):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("action", choices=("prepare", "inspect", "apply", "verify"))
+    parser.add_argument("action", choices=("prepare", "prepare-live", "inspect", "apply", "verify"))
     parser.add_argument("--access-inputs", required=True)
     for name in (
         "source-secret",
@@ -543,6 +577,8 @@ def main():
     required = (
         ("source_secret", "deployments", "target", "directory")
         if args.action == "prepare"
+        else ("target", "directory", "kubeconfig")
+        if args.action == "prepare-live"
         else ("plan", "expected_sha256", "kubeconfig")
     )
     if any(not getattr(args, name) for name in required):

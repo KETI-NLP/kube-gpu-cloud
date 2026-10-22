@@ -1,6 +1,14 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
-## v0.829 후속 현재 — 원래 설치를 유지한 실제064·다음은 API-only 공급
+## v0.829 후속 현재 — 원본 Secret export 제거·실제 API-only 공급/중앙 연결
+
+[구현·실제 여정·한계·다음 개발/시험](pilot-access-actual.md) · [검증](../evidence/pilot-access-actual-2026-10-22.json).
+
+`prepare-live`로 원래 DB/TLS/bootstrap Secret 사본을 만들지 않고 기존 현재 권한/prepare/CAS를 연결했다. 별도 상태 권위/회계 없이 같은 설치의 전용 Secret/API CAS·Ready·중앙 issuer/reader·원래 사용자 요청/승인/자격/철회/거절을 실제 수행했다. 금융18테이블/Unknown·공유 Secret/worker3/DB/PVC 보존·429관련 통과/전체0다. 최초-only 공급/새 키 생성을 반복하지 않는다.
+
+native 요약은503·원래 LWS는 부재이므로 실제 UID chain/GPU/사용자 완결을 주장하지 않는다. proof300초/token3600초도 무한 활성으로 취급하지 않는다. 다음은 P1 원래 복구/물리 위험 경계와 실제 LWS/GPU/정산, P2 native/client-go·철회 후 제품 재시작·현재 token/epoch 공식 재공급이다. 관측 부재/과거 receipt를 권위로 승격하거나 새 tenant/source로 우회하지 않는다. P3/최종 전체 회귀/첫 배포판은 남는다.
+
+## v0.829 후속 이력 — 원래 설치를 유지한 실제064·다음은 API-only 공급
 
 [실제 전환·영향·다음 개발/시험](pilot-live064-upgrade.md) · [검증](../evidence/pilot-live064-upgrade-2026-10-22.json).
 

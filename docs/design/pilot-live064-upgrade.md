@@ -3,6 +3,8 @@
 2026-10-22 / v0.829 후속 / 작업 기준 `fde31bc` / 제품 build source `f1f40f3`.
 [현재 상태](status.md) · [검증](../evidence/pilot-live064-upgrade-2026-10-22.json) · [직전 image 공급](pilot-schema064-image.md) · [다음 API-only 공급](pilot-access-supply.md).
 
+후속 [실제 API-only 공급/중앙 연결/제한 사용자 여정](pilot-access-actual.md)·[검증](../evidence/pilot-access-actual-2026-10-22.json)에서 초기 공급을 완료했다. 아래는 DB/제품 전환 당시 기록이다. 현재는 native 요약503/원래 LWS 부재·제품 재시작·bounded 자격 재공급이 남으며 완료064/초기 공급을 반복하지 않는다.
+
 ## 이번에 완료한 범위
 
 기존 `gpu-platform-pilot-release-v0580`의 **실제 DB062→064·설치 이미지의 공식 migrate→원래 bootstrap 멱등 재생→check·Secret/제품4 CAS rollout**을 수용했다. 새 설치·tenant·agent/source·권위/회계 경로를 만들지 않았다. 제품 Deployment4개의 UID와 DB/TLS/OIDC/bootstrap 등 비release 입력은 유지했다. 새 Pod/ReplicaSet에서 image config ID 일치·현재 컨테이너7개 restart0·Ready4를 확인했고 별도 읽기 검사도 통과했다.
