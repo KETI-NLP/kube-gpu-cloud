@@ -1,6 +1,14 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
-## v0.829 후속 현재 — API projection 보정·reader/runtime 전환 결속 잔여
+## v0.829 후속 현재 — runtime 전환 완료·P1/P2 live 및 P3 수용 잔여
+
+[계약·실제 전환·다음 개발/시험](../../design/pilot-access-runtime-transition.md) · [검증](../../evidence/pilot-access-runtime-transition-2026-10-23.json).
+
+완료 reader 이력의 parent/head/Secret UID에 image 전환을 결속했고 관련444(신규31)/전체0·실제 dry-run5/CAS5·새 Ready4·같은 head 재검증/CAS0을 수용했다. DB149객체/역할5·명령·원래 DB/PVC·Secret 비release·Credit/Unknown은 전후 같다. 새 현재 부모32e2fe5c/head8ca52004를 후속 공식 reader 세대에 사용하며, 옛 부모/이력 편집·조건 완화·새 회계기0이다. 완료 image 반입/전환을 다시 개발하지 않는다.
+
+다음 필수는 P1 원래 적격 물리 복구 또는 구체 공유 위험 분리→실제 LWS/GPU 비영 중앙 정산·지원 다중노드/P2 live 사용자 여정이다. 만료 reader는 필요 시 새 완료 부모에서 기존 bounded 세대 절차로 재공급한다. source365 지정 두 파일/목적지 명시 승인과 과거235 DB/archive/key·epoch/철회 공동 복구는 별개다. 과거 Close/FD/Unknown 공백을 새 source/tenant/SQL로 우회하지 않는다. P3 지원 규모 고정·동시/in-flight·운영 공동 복구/custody/RPO-RTO·최종 안정 전체 회귀/runbook/RC가 남으며 **첫 배포판 미완료**다.
+
+## v0.829 후속 이력 — API projection 보정·reader/runtime 전환 결속 잔여
 
 [실제 원인·보정/미실행 경계·다음 개발/시험](../../design/pilot-access-runtime-projection.md) · [검증](../../evidence/pilot-access-runtime-projection-2026-10-23.json).
 

@@ -2,9 +2,13 @@
 
 ## 현재 상태
 
-최신 [API-only projection 업그레이드 준비 보정](docs/design/pilot-access-runtime-projection.md)은 이미 설치된 자격 구문·Secret projection/mount를 정확히 보존한다. 관련 **413수집/call/통과**(신규24)·전체0이며 현재 클러스터 입력의4개 메모리 준비만 확인했다. 실제 CAS/제품·DB/GPU/Unknown 변경0이다. [검증](docs/evidence/pilot-access-runtime-projection-2026-10-23.json).
+최신 [reader 이력 결속 runtime 전환](docs/design/pilot-access-runtime-transition.md)은 기존 자격·불변 이력을 보존하며 실제 같은 pilot 제품4개를 복구 image로 전환했다. 관련 **444수집/call/통과**(신규31)·전체0·실제 dry-run5/CAS5·Ready4/동일 head 재검증 CAS0이다. DB149객체·역할5·DB/PVC·Secret 비release/Credit/Unknown은 전후 같다. [검증](docs/evidence/pilot-access-runtime-transition-2026-10-23.json).
 
-다음은 완료 reader 공급 parent/head/Secret UID와 runtime release 전환의 불변 이력 결속·실패/경쟁/재시작/후속 세대 검증이다. 연결 전 실제 rollout은 하지 않으며 P1/P2/P3와 **첫 배포판은 미완료**다.
+다음은 P1 원래 적격 물리 복구/구체 위험 분리→실제 LWS/GPU 비영 중앙 정산·다중노드/P2 live 사용자 여정과 필요한 공식 bounded reader 재공급, P3 운영 공동 복구/동시/in-flight/최종 전수다. 완료 image 공급/이번 전환을 반복하지 않으며 **첫 배포판은 미완료**다.
+
+## 직전 API-only projection 준비 보정 이력
+
+[정확한 자격 projection/mount 보존 보정](docs/design/pilot-access-runtime-projection.md)은 관련413(신규24)/전체0·현재 입력4개 메모리 준비를 확인한 직전 단계다. 실제 runtime 전환은 위 최신 기록을 따른다.
 
 ## 직전 복구 image 반입/CPU 이력
 

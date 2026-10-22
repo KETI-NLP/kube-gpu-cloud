@@ -1,0 +1,86 @@
+{
+  "date": "2026-10-23",
+  "base_commit": "56d43061c06b7eef76f4dba792928b45bcf289f7",
+  "schema": 64,
+  "scope": "완료 reader 이력을 보존한 동일 pilot image-only runtime 전환",
+  "changes": {
+    "scripts": 2,
+    "test_files": 1,
+    "new_cases": 31,
+    "new_authority_or_accounting": false,
+    "packaged_payload_unchanged": 877,
+    "new_wheel_image_build_or_import": false
+  },
+  "related": {
+    "files": 7,
+    "collected": 444,
+    "executed": 444,
+    "passed": 444,
+    "new_cases": 31,
+    "existing_cases": 413,
+    "phases": 1332,
+    "junit_seconds": 159.364,
+    "failed": 0,
+    "errors": 0,
+    "skipped": 0,
+    "warnings": 2,
+    "pytest_exit": 0,
+    "driver_exit": 0,
+    "source_files": 4021,
+    "source_unchanged": true
+  },
+  "whole_project": {"collected": 0, "executed": 0},
+  "excluded": {
+    "candidate22_not_added": true,
+    "candidate2": {"collected": 31, "passed": 30, "failed": 1, "fixture_auth_create_misclassification": true, "corrected_and_regressed": true},
+    "selected1_not_added": true
+  },
+  "actual": {
+    "current_subject_target_permissions_verified": true,
+    "parent_plan_sha256": "20b36550b751d0d20c626406bf7bbcf468ef5bfcdf76e39638e458aee1728931",
+    "parent_head": "2c701b906a17403a67555d350f41d72f0e1c74dfebf0825094ff83842ec77c22",
+    "plan_sha256": "32e2fe5c774f1f6ad0d69ef7c7654fb08cf94dc796de546804efb58d6c30b492",
+    "accepted_head": "8ca52004111ba5542e8ae1499ed81027cbbfdb99f3b721a2da6219a9222db5b8",
+    "reader_secret_uid": "70a62758-8c36-4ed1-bf29-f3c83ef0675a",
+    "server_dryruns": 5,
+    "CAS_replaces": 5,
+    "initial_apply_and_first_verify_not_ready_preserved": true,
+    "final_runtime_ready": 4,
+    "new_container_restarts": 0,
+    "readonly_replay_CAS": 0,
+    "readonly_replay_head_unchanged": true,
+    "image": "gpu-platform-pilot-runtime:local-v0829-recovery-c34b29e",
+    "image_id": "sha256:f542c21eda0bc6076c6260ce0a42ac3db3491f36cba4779a2ef7f756f1e5865e",
+    "DB_comparison": {
+      "TLS_verify_full_REPEATABLE_READ_READ_ONLY": true,
+      "objects_equal": 149,
+      "roles_equal": 5,
+      "command_state_counts_equal": true,
+      "snapshot_sha256": "6157d169ea4033f6582793d97d069c897548094b851dda39de1a6c6b06b6e9cb",
+      "original_DB_Pod_container_restart_PVC_preserved": true,
+      "shared_Secret_nonrelease_digest_equal": true,
+      "raw_DB_or_credentials_saved": false
+    },
+    "old_parent_and_reader_preserved": true,
+    "TokenRequest_CREATE_or_reader_activate": 0,
+    "DB_migrate_RBAC_host_GPU_Unknown_changes": false,
+    "source365_export": false,
+    "GPU_or_LWS_nonzero_accounting_or_RC_acceptance": false
+  },
+  "audit": {
+    "path": "/tmp/gp-runtime-link.IRMTHoZM/audit-result.json",
+    "sha256": "2b585dfc43899166772a0ec3271879c684181287b8cea5552677f30b3bff409b",
+    "raw_references": 903,
+    "prior78_152_reader223_preserved": true,
+    "tools161_preserved": true,
+    "fixture_pidfiles": 0,
+    "preserved35DB_contact": false
+  },
+  "next": [
+    "P1 원래 적격 물리 복구/구체 공유 위험 분리→실제 LWS/GPU 비영 중앙 정산·다중노드/P2 live 사용자 여정",
+    "필요한 bounded reader 재공급은 새 완료 runtime 부모에서 기존 공식 세대 경로로 진행",
+    "명시 승인 후 source365 실제 custody/같은 과거235 DB/archive/key·epoch/철회 공동 복구",
+    "P3 고정 규모·동시/in-flight·운영 복구/custody/RPO-RTO·최종 전수/runbook/RC"
+  ],
+  "first_release_complete": false
+}

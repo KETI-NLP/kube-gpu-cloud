@@ -30,16 +30,18 @@ from scripts.run_release_pilot_credential_operator import (  # noqa: E402
     _deployment,
     _directory,
     _fsync_directory,
+    _lock,
 )
 from scripts.update_release_pilot_secret import check  # noqa: E402
 
 CONTRACT = "gpu-platform-pilot-reader-generation/v1"
+RUNTIME_CONTRACT = "gpu-platform-pilot-access-runtime-transition/v1"
 
 
 def checked_plan(path, expected):
     value = supply.load(path)
     check(
-        value.get("contract") in {supply.CONTRACT, CONTRACT}
+        value.get("contract") in {supply.CONTRACT, CONTRACT, RUNTIME_CONTRACT}
         and value.get("plan_sha256")
         == expected
         == digest({k: v for k, v in value.items() if k != "plan_sha256"}),
@@ -49,12 +51,20 @@ def checked_plan(path, expected):
     return value
 
 
-def previous(path, expected):
+def previous(path, expected, *, _ancestors=()):
     """Require the original completed journal; never manufacture a parent session."""
     path = Path(path)
     check(path.name == "plan.private.json", "ReaderGenerationPreviousInvalid")
     directory = _directory(path.parent)
     value = checked_plan(path, expected)
+    check(
+        len(_ancestors) < 16 and expected not in _ancestors,
+        "ReaderGenerationPreviousDepth",
+    )
+    if value["contract"] == RUNTIME_CONTRACT:
+        from scripts.pilot_access_runtime_transition import completed
+
+        return completed(path, value, _ancestors=(*_ancestors, expected))
     read_private(directory / "install-history.sqlite", maximum=16 * supply.MAX_PRIVATE)
     lock_fd, _ = private_fd(directory / "install.lock", maximum=0, nonempty=False)
     os.close(lock_fd)
@@ -281,13 +291,14 @@ def run(args, *, runner=subprocess.run):
     check(
         Path(value["previous"]["plan_file"]).parent != directory, "ReaderGenerationPreviousInvalid"
     )
-    history = Installer(directory, dict(contract=CONTRACT, plan_sha256=value["plan_sha256"]))
-    try:
-        with GenerationGuard(args.kubeconfig, value, runner=runner) as api:
-            api.access_inputs, api.action = args.access_inputs, args.action
-            return supply.execute(api, history, value, action=args.action)
-    finally:
-        history.close()
+    with _lock(_directory(Path(value["previous"]["plan_file"]).parent)):
+        history = Installer(directory, dict(contract=CONTRACT, plan_sha256=value["plan_sha256"]))
+        try:
+            with GenerationGuard(args.kubeconfig, value, runner=runner) as api:
+                api.access_inputs, api.action = args.access_inputs, args.action
+                return supply.execute(api, history, value, action=args.action)
+        finally:
+            history.close()
 
 
 def main():

@@ -1,6 +1,14 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
-## v0.829 후속 현재 — R4 실제 API-only upgrade 준비 결함 보정
+## v0.829 후속 현재 — R4 기존 공급 이력을 재사용한 실제 runtime 전환
+
+[계약·실제 결과·다음 개발/시험](pilot-access-runtime-transition.md) · [검증](../evidence/pilot-access-runtime-transition-2026-10-23.json).
+
+새 자격/회계/권위를 만들거나 원래 공급의 정확한 source/spec 검사를 느슨하게 하지 않고, 완료 parent/head/Secret UID에 image-only 전환을 결속했다. 기존 Installer/lock/내구 intent/CAS/Ready를 재사용했고 후속 reader 세대가 새 완료 부모를 받아들이도록 연결했다. 관련444(신규31)/전체0·실제 dry-run5/CAS5·새 Ready4/재검증 CAS0·DB149객체/역할5·Secret 비release/Unknown 보존을 수용했다. 과거 원본 수정·반복 build/import·강제 재시작0이다.
+
+초기 NotReady는 성공으로 올리지 않고 같은 이력으로 검증을 재개했다. 완료 image 전환을 반복하지 않는다. 다음은 P1 원래 적격 물리 복구/구체 위험 분리·실제 LWS/GPU 비영 중앙 정산/다중노드/P2 live 여정, 필요한 공식 reader 재공급과 P3 동시/in-flight·운영 공동 복구/custody/RPO-RTO·최종 전수/RC다. 기존 signed Close/FD 공백·Unknown 차단을 새 source/tenant/SQL로 우회하지 않으며 **첫 배포판 미완료**다.
+
+## v0.829 후속 이력 — R4 실제 API-only upgrade 준비 결함 보정
 
 [실제 원인·보정/미실행 경계·다음 개발/시험](pilot-access-runtime-projection.md) · [검증](../evidence/pilot-access-runtime-projection-2026-10-23.json).
 

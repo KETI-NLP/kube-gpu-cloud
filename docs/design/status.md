@@ -1,4 +1,14 @@
-# v0.829 후속 현재 — API-only projection 업그레이드 준비 보정
+# v0.829 후속 현재 — reader 이력 결속·실제 runtime 전환 수용
+
+[계약·실제 전환·실패/재개·다음 개발/시험](pilot-access-runtime-transition.md) · [검증](../evidence/pilot-access-runtime-transition-2026-10-23.json).
+
+완료 reader parent/head/Secret UID를 보존하는 runtime 전환과 후속 세대 연결을 구현했다. 기존 Installer/lock/내구 intent·CAS/Ready를 재사용하며 새 회계/자격/권위0이다. 관련 **444수집/call/통과**(신규31)·전체0·실제 strict dry-run5/CAS5·새 image f542c21e/Ready4·동일 head 읽기 전용 재검증/CAS0을 수용했다. 초기 NotReady 두 결과를 숨기지 않고 같은 이력의 verify로 완료했으며 재CAS/강제 재시작0이다.
+
+전후 TLS READ ONLY 대조에서 DB149객체 지문·역할5/명령 상태·원래 DB/PVC·Secret 비release·Credit/Unknown은 보존됐다. 새 완료 부모는 `/tmp/gp-runtime-link.IRMTHoZM/live-plan/plan.private.json`/32e2fe5c·head8ca52004이며 이후 reader 세대는 이를 사용한다. 이전20b36550을 현재 직접 guard로 쓰거나 수정하지 않는다. 보존 token은 만료 상태이며 이번 전환이 재발급/활성화나 실제 LWS/GPU 수용은 아니다.
+
+다음은 P1 원래 적격 물리 복구/구체 공유 위험 분리→실제 LWS/GPU 비영 중앙 정산·다중노드/P2 live 여정과 필요한 공식 bounded reader 재공급이다. source365 지정 반출/과거235 공동 복구·P3 고정 규모·동시/in-flight·운영 복구/custody/RPO-RTO·최종 전수/runbook/RC는 남는다. 완료 image 공급/이번 전환을 반복하지 않으며 **첫 배포판 미완료**다.
+
+# v0.829 후속 이력 — API-only projection 업그레이드 준비 보정
 
 [실제 원인·보정/미실행 경계·다음 개발/시험](pilot-access-runtime-projection.md) · [검증](../evidence/pilot-access-runtime-projection-2026-10-23.json).
 

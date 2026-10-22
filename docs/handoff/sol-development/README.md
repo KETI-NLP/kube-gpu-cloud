@@ -1,6 +1,12 @@
 # GPT-5.6-Sol High 개발 인계서
 
-## v0.829 후속 현재 — API-only projection 업그레이드 준비·관련413
+## v0.829 후속 현재 — reader/runtime 이력 결속·실제 전환 수용
+
+[구현·실제 결과·다음 개발/시험](../../design/pilot-access-runtime-transition.md) · [검증](../../evidence/pilot-access-runtime-transition-2026-10-23.json).
+
+관련444수집/call/통과(신규31)/전체0·실제 strict dry-run5/CAS5·복구 image f542c21e/Ready4와 같은 완료 head 읽기 전용 재검증을 수용했다. DB149객체·역할5·명령 상태·DB/PVC·Secret 비release·Credit/Unknown은 같다. 새 완료 runtime 부모32e2fe5c/head8ca52004를 후속 reader 세대에 사용한다. 토큰 재발급/활성화·LWS/GPU 비영 정산·RC 수용은 아니다. 다음은 P1 원래 적격 복구/구체 위험 분리→실제 LWS/GPU/다중노드·P2 live 여정, 필요한 bounded reader 재공급 및 P3 운영 공동 복구/동시/in-flight/최종 전수다. **첫 배포판 미완료**다.
+
+## v0.829 후속 이력 — API-only projection 업그레이드 준비·관련413
 
 [실제 원인·보정/미실행 경계·다음 개발/시험](../../design/pilot-access-runtime-projection.md) · [검증](../../evidence/pilot-access-runtime-projection-2026-10-23.json).
 

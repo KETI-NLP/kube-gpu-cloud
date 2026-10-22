@@ -1,6 +1,16 @@
 # 06 — 환경·보존·실제 시험·장애 복구 인계
 
-## v0.829 후속 현재 — 현재 API-only 입력 준비 보정·제품 전환0
+## v0.829 후속 현재 — 실제 제품 image 전환·새 완료 부모 보존
+
+[전환·복구 명령·현재 pin·미완료 조건](../../design/pilot-access-runtime-transition.md) · [검증](../../evidence/pilot-access-runtime-transition-2026-10-23.json).
+
+제품 namespace580/원래 Deployment UID4개에서 image `gpu-platform-pilot-runtime:local-v0829-recovery-c34b29e`/config f542c21e로 실제 CAS5·Ready4를 수용했다. 새 API Pod a5e1d388·worker a8555727·user-serving400da52a·scope16880674, init/sidecar/제품 restart0이다. DB Pod06a7eb90/container·PVC/role5·149객체·Secret 비release/Unknown은 전후 동일하다. DB/host/RBAC/GPU 변경·원문 반출·새 자격/활성화0이다.
+
+현재 완료 부모는 `/tmp/gp-runtime-link.IRMTHoZM/live-plan/plan.private.json` SHA `32e2fe5c774f1f6ad0d69ef7c7654fb08cf94dc796de546804efb58d6c30b492`/head `8ca52004111ba5542e8ae1499ed81027cbbfdb99f3b721a2da6219a9222db5b8`이다. 부모 reader20b36550/head2c701b90/Secret UID70a62758는 과거 원본으로 보존한다. 이후 세대 공급은 새 완료 부모에서 시작하며 과거 직접 guard를 새 spec/image에 강제로 맞추지 않는다. current token은 만료됐고 필요 시 기존 공식 bounded 재공급 절차를 따른다.
+
+CAS 유실/중단은 같은 plan/journal/intent로만 읽기 재조정하고 RV 재기준화·history 삭제·blind rollout undo/강제 Pod 재시작·Unknown 해제를 하지 않는다. 이번에는 initial NotReady 후 추가 클러스터 쓰기 없이 verify 완료·동일 head 재검증했다. private 감사903/직전78/152/reader223 보존·관련444/전체0이다. 다음은 source365 명시 반출/과거235 공동 복구, P1 적격 복구/구체 위험 분리·실제 LWS/GPU/P2 live와 P3 운영 공동 복구/동시/in-flight/최종 전수다. **첫 배포판 미완료**다.
+
+## v0.829 후속 이력 — 현재 API-only 입력 준비 보정·제품 전환0
 
 [실제 원인·보정/미실행 경계·다음 개발/시험](../../design/pilot-access-runtime-projection.md) · [검증](../../evidence/pilot-access-runtime-projection-2026-10-23.json).
 

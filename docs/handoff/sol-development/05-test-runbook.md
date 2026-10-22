@@ -1,6 +1,16 @@
 # 05 — 개발·시험·빌드·증거 기록 실행 안내
 
-## v0.829 후속 현재 — API-only projection 준비·관련413
+## v0.829 후속 현재 — runtime 전환·관련444/실제 dry-run5·CAS5
+
+[공식 명령·계약·시험/미완료 구분](../../design/pilot-access-runtime-transition.md) · [검증](../../evidence/pilot-access-runtime-transition-2026-10-23.json).
+
+최종7파일444수집/444 call/444통과(신규31/기존413)·1332phase·JUnit159.364초·실패/오류/skip0·경고2·pytest/driver exit0·source4021 동일이다. 전체0·새 /tmp fixture pidfile0·DB35 접촉0이다. 명령/collection/phases/JUnit은 `/tmp/gp-runtime-link.IRMTHoZM/final`에 보존했다. candidate22·31중30통과/fixture1실패·선택1은 합산하지 않는다.
+
+현재 권한 재검사→부모/Secret UID 결속→strict 서버 dry-run5→정확한 UID/RV CAS5→같은 이력 verify/Ready4→같은 head 재검증/CAS0과 전후 TLS READ ONLY DB149객체·역할5·명령/Unknown 보존을 별도 실제 증거로 기록했다. apply/첫 verify NotReady는 완료가 아니며 원래 결과를 보존했다. 합성31의 유실10/경쟁/child exit73/후속 세대 시험은 실제 GPU·in-flight 수용이 아니다. 감사903 SHA `2b585dfc43899166772a0ec3271879c684181287b8cea5552677f30b3bff409b`·이전78/152/reader223/도구161/packaged877 보존이다.
+
+다음 시험은 P1 적격 원래 복구/구체 위험 분리 후 실제 LWS/GPU 비영 중앙 정산·다중노드/P2 live 여정과 P3 동시/in-flight·운영 공동 복구/custody/RPO-RTO·최종 전체 회귀/RC다. 완료 image 반입/전환을 반복하지 않는다.
+
+## v0.829 후속 이력 — API-only projection 준비·관련413
 
 [실제 원인·보정/미실행 경계·다음 개발/시험](../../design/pilot-access-runtime-projection.md) · [검증](../../evidence/pilot-access-runtime-projection-2026-10-23.json).
 
