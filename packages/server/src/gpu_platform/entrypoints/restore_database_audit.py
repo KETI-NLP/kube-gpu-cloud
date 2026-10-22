@@ -396,55 +396,58 @@ def _populated_operational_graph(graph, ledger, credit):
     )
 
 
+def _read(connection, *, require_populated_graph=False):
+    """Existing reconciliation over a caller-owned read-only snapshot transaction."""
+    if connection.execute("SHOW transaction_read_only").fetchone()["transaction_read_only"] != "on":
+        raise RuntimeError("restore audit transaction is not read-only")
+    migrations = verify_schema_connection(connection)
+    tables = _table_state(connection)
+    ledger = _ledger(connection)
+    credit = _credit(connection)
+    graph = _graph(connection)
+    risks = _risks(connection)
+    if require_populated_graph and not _populated_operational_graph(graph, ledger, credit):
+        raise ValueError("restore drill graph is incomplete")
+    integrity_blockers = []
+    if not ledger["ledger_recomputed"]:
+        integrity_blockers.append("ledger-reconciliation-mismatch")
+    if not credit["credit_recomputed"]:
+        integrity_blockers.append("credit-reconciliation-mismatch")
+    core = {
+        "schema_version": SCHEMA_VERSION,
+        "migration_count": migrations,
+        "tables": tables,
+        "ledger": ledger,
+        "credit": credit,
+        "graph": graph,
+        "restored_risks": risks,
+        "integrity_blockers": integrity_blockers,
+        "populated_graph_required": require_populated_graph,
+    }
+    return {
+        "contract": SNAPSHOT_CONTRACT,
+        **core,
+        "database_state_sha256": _sha(_canonical(core)),
+        "restore_quarantined": True,
+        "normal_process_start_allowed": False,
+        "credential_issuance_allowed": False,
+        "execution_dispatch_allowed": False,
+        "unknown_state_release_authorized": False,
+        "database_read_only": True,
+        "cluster_contacted": False,
+        "host_changed": False,
+        "support_accepted": False,
+    }
+
+
 def _audit(dsn, *, require_populated_graph):
     with psycopg.connect(dsn, row_factory=dict_row, connect_timeout=3) as connection:
         connection.execute("SET TRANSACTION ISOLATION LEVEL REPEATABLE READ READ ONLY")
-        # Session time zones must not turn identical restored timestamps into
-        # different canonical table or Credit balance fingerprints.
+        # Session time zones must not change canonical table/Credit fingerprints.
         connection.execute("SET LOCAL TimeZone='UTC'")
         connection.execute("SET LOCAL lock_timeout='2s'")
         connection.execute("SET LOCAL statement_timeout='20s'")
-        readonly = connection.execute("SHOW transaction_read_only").fetchone()
-        if readonly is None or readonly["transaction_read_only"] != "on":
-            raise RuntimeError("restore audit transaction is not read-only")
-        migrations = verify_schema_connection(connection)
-        tables = _table_state(connection)
-        ledger = _ledger(connection)
-        credit = _credit(connection)
-        graph = _graph(connection)
-        risks = _risks(connection)
-        if require_populated_graph and not _populated_operational_graph(graph, ledger, credit):
-            raise ValueError("restore drill graph is incomplete")
-        integrity_blockers = []
-        if not ledger["ledger_recomputed"]:
-            integrity_blockers.append("ledger-reconciliation-mismatch")
-        if not credit["credit_recomputed"]:
-            integrity_blockers.append("credit-reconciliation-mismatch")
-        core = {
-            "schema_version": SCHEMA_VERSION,
-            "migration_count": migrations,
-            "tables": tables,
-            "ledger": ledger,
-            "credit": credit,
-            "graph": graph,
-            "restored_risks": risks,
-            "integrity_blockers": integrity_blockers,
-            "populated_graph_required": require_populated_graph,
-        }
-        return {
-            "contract": SNAPSHOT_CONTRACT,
-            **core,
-            "database_state_sha256": _sha(_canonical(core)),
-            "restore_quarantined": True,
-            "normal_process_start_allowed": False,
-            "credential_issuance_allowed": False,
-            "execution_dispatch_allowed": False,
-            "unknown_state_release_authorized": False,
-            "database_read_only": True,
-            "cluster_contacted": False,
-            "host_changed": False,
-            "support_accepted": False,
-        }
+        return _read(connection, require_populated_graph=require_populated_graph)
 
 
 def _validate_snapshot(value):

@@ -1,6 +1,20 @@
 # 06 — 환경·보존·실제 시험·장애 복구 인계
 
-## v0.829 후속 현재 — native CA/원래 reader 이력과 시험 자격 수명
+## v0.829 후속 현재 — 공식 capture/verify·부분 출력 보존과 도구/TLS 경계
+
+[계약·실행·실제 한계·다음 개발/시험](../../design/database-backup-capture.md) · [검증](../../evidence/database-backup-capture-2026-10-22.json).
+
+승인된 source/private 목적지에 deploy capture-database-backup의 database-credential/pg-bin/source-schema-version/output을 명시한다. 기본 pilot은 verify-full/CA·password, local은 새 /tmp socket만 허용한다. 출력은 intent/dump/snapshot/빈 일반 empty.pgpass/최종 bundle.json의 owner-private5파일이다. verify-database-backup은 bundle SHA/파일·불허 flags를 검증하고 DB에 접속하지 않는다. 중단된 디렉터리를 삭제/덮어쓰기/자동 재시도하지 않으며 원래 process 종료 여부는 실제 handle로 확인한다. source062를 current064 custody/quarantine으로 바꾸거나 이 파일을 migration/Unknown 해제 권위로 사용하지 않는다.
+
+별도 새 offline 설치의 공식 recovery verifier도 exit0·역할5/schema064/LOCAL TLS36·같은 수집→기존 custody/quarantine→실제 격리 restore/재시작 일치·복구 단계 회계 변경0이었다. 외부 anchor/journal/ENOSPC는 합성이다. Ubuntu client/libpq16.15 두 archive는 keyring→cached InRelease→Packages→deb→native 파일3개를 대조해 /tmp에만 사용·패키지 설치0이다. 번들 도구의 TLS 미지원 때문에 TLS를 끄지 않았다.
+
+이번 actual cluster/API/live DB 재조회·새 민감 dump·실행 host/GPU/Unknown/rollout0이다. 개발 호스트의 공개 APT 자료/임시 도구 검증과 실제 pilot 수용을 구별한다. 기존 거절된 민감 목적지 export는 재시도/우회하지 않았다. 마지막 실제062/image5947e17/867과 개발064/875·LOCAL 테스트를 구별하며 actual custody/RPO-RTO/운영 복구 활성화는 미수용이다.
+
+최종 관련10파일 **176수집/176 call/176통과**(신규31·기존145)·528phase·JUnit377.582초·실패/오류/skip0·경고2·원래 pytest/driver exit0이다. source3959 전후 동일·새 `/tmp/g95t.IoiDcrub` fixture 종료 pidfile0을 확인했다. 전체 프로젝트 수집/실행0·후보/실패 합산0·정적8 exit0·875payload/서버wheel1+기존6·새 offline 제품7/의존31/CLI27/import40·SQL001..064/lock/원본11/동결45/도구161/직전72·감사396 보존이다.
+
+**다음 개발·시험:** 승인된 민감 목적지의 최신 실제062 수집→별도 새 /tmp 실제 restore·같은 snapshot의 원장/Credit/Unknown 비교·복구 보호→같은 pilot 실제062→064 owner migrate/check·공식 API-only 공급/CAS·중앙 provider/epoch·같은 설치 공식 사용자 요청/승인/발급/조회·거절/철회·제품 재시작이다. source062 snapshot은 기존 명시 upgrade 검증으로 다루고 current064 custody/quarantine 입력으로 가장하지 않는다. 실제 LWS root UID chain/실행, P1 원래 source-S1/독립 물리 증거/GPU/LWS 비영 중앙 정산·다중노드와 P3 고정 동시/in-flight 장애/외부 custody/RPO-RTO·최종 안정 전체 회귀는 남는다. 완료 reader 공급/인증·OS/과거 archive 복원 반복·DB35/Unknown/새 source-tenant/timeout 우회0·**첫 배포판/RC 미완료**다.
+
+## v0.829 후속 이력 — native CA/원래 reader 이력과 시험 자격 수명
 
 [계약·실제 결과·한계·다음 개발/시험](../../design/serving-reader-native-probe.md) · [검증](../../evidence/serving-reader-native-probe-2026-10-22.json).
 

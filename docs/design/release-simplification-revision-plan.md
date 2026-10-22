@@ -1,6 +1,22 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
-## v0.829 후속 현재 — 기존 provider/공급 이력을 재사용한 실제 reader 인증
+## v0.829 후속 현재 — 독립 snapshot/dump 경쟁을 기존 경로 재사용으로 제거
+
+[계약·실행·실제 한계·다음 개발/시험](database-backup-capture.md) · [검증](../evidence/database-backup-capture-2026-10-22.json).
+
+공식 `capture-database-backup`/`verify-database-backup`과 기존 recovery journey를 같은 exported MVCC snapshot에 연결했다. 기존 snapshot·원장/Credit/balance/risk 검사를 재사용하고 새 회계/권위/SQL은 없다. 명시062/current064만 허용·source/CA/도구 drift 거절·새 private 출력5파일/최종 manifest·동시 한 winner·불완전 출력 보존/비재시도다. sequence 전후 차이는 거절하지만 동결/실제 복원 일치·WAL/RPO로 추정하지 않는다.
+
+운영자가 별도 개인 dump driver를 조립하는 대신 기존 deploy CLI/공식 recovery journey를 사용한다. source profile와 최초 수집/실패 검증을 구분하고 민감 export 권한이나 정상 process 시작 조건을 낮추지 않는다.
+
+별도 새 offline 설치의 공식 recovery verifier도 exit0·역할5/schema064/LOCAL TLS36·같은 수집→기존 custody/quarantine→실제 격리 restore/재시작 일치·복구 단계 회계 변경0이었다. 외부 anchor/journal/ENOSPC는 합성이다. Ubuntu client/libpq16.15 두 archive는 keyring→cached InRelease→Packages→deb→native 파일3개를 대조해 /tmp에만 사용·패키지 설치0이다. 번들 도구의 TLS 미지원 때문에 TLS를 끄지 않았다.
+
+이번 actual cluster/API/live DB 재조회·새 민감 dump·실행 host/GPU/Unknown/rollout0이다. 개발 호스트의 공개 APT 자료/임시 도구 검증과 실제 pilot 수용을 구별한다. 기존 거절된 민감 목적지 export는 재시도/우회하지 않았다. 마지막 실제062/image5947e17/867과 개발064/875·LOCAL 테스트를 구별하며 actual custody/RPO-RTO/운영 복구 활성화는 미수용이다.
+
+최종 관련10파일 **176수집/176 call/176통과**(신규31·기존145)·528phase·JUnit377.582초·실패/오류/skip0·경고2·원래 pytest/driver exit0이다. source3959 전후 동일·새 `/tmp/g95t.IoiDcrub` fixture 종료 pidfile0을 확인했다. 전체 프로젝트 수집/실행0·후보/실패 합산0·정적8 exit0·875payload/서버wheel1+기존6·새 offline 제품7/의존31/CLI27/import40·SQL001..064/lock/원본11/동결45/도구161/직전72·감사396 보존이다.
+
+**다음 개발·시험:** 승인된 민감 목적지의 최신 실제062 수집→별도 새 /tmp 실제 restore·같은 snapshot의 원장/Credit/Unknown 비교·복구 보호→같은 pilot 실제062→064 owner migrate/check·공식 API-only 공급/CAS·중앙 provider/epoch·같은 설치 공식 사용자 요청/승인/발급/조회·거절/철회·제품 재시작이다. source062 snapshot은 기존 명시 upgrade 검증으로 다루고 current064 custody/quarantine 입력으로 가장하지 않는다. 실제 LWS root UID chain/실행, P1 원래 source-S1/독립 물리 증거/GPU/LWS 비영 중앙 정산·다중노드와 P3 고정 동시/in-flight 장애/외부 custody/RPO-RTO·최종 안정 전체 회귀는 남는다. 완료 reader 공급/인증·OS/과거 archive 복원 반복·DB35/Unknown/새 source-tenant/timeout 우회0·**첫 배포판/RC 미완료**다.
+
+## v0.829 후속 이력 — 기존 provider/공급 이력을 재사용한 실제 reader 인증
 
 [계약·실제 결과·한계·다음 개발/시험](serving-reader-native-probe.md) · [검증](../evidence/serving-reader-native-probe-2026-10-22.json).
 

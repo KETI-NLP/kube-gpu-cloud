@@ -703,6 +703,19 @@ def main():
     verify_backup_parser = subparsers.add_parser("verify-backup-custody-bundle")
     verify_backup_parser.add_argument("--directory", type=Path, required=True)
     verify_backup_parser.add_argument("--bundle-sha256", required=True)
+    capture_parser = subparsers.add_parser("capture-database-backup")
+    capture_parser.add_argument("--database-credential", type=Path, required=True)
+    capture_parser.add_argument("--pg-bin", type=Path, required=True)
+    capture_parser.add_argument("--output", type=Path, required=True)
+    capture_parser.add_argument(
+        "--source-schema-version", type=int, choices=(62, 64), required=True
+    )
+    capture_parser.add_argument("--profile", choices=("pilot", "local"), default="pilot")
+    capture_parser.add_argument("--max-dump-bytes", type=int, default=1024**3)
+    capture_parser.add_argument("--timeout-seconds", type=int, default=300)
+    verify_capture_parser = subparsers.add_parser("verify-database-backup")
+    verify_capture_parser.add_argument("--directory", type=Path, required=True)
+    verify_capture_parser.add_argument("--bundle-sha256", required=True)
     for name in ("restore-drill-handoff-plan", "restore-drill-handoff-bundle"):
         drill_parser = subparsers.add_parser(name)
         drill_parser.add_argument("--custody-directory", type=Path, required=True)
@@ -1125,6 +1138,24 @@ def main():
                     result = journal_acceptance_plan(*values)
                 else:
                     result = journal_acceptance_bundle(*values, args.output)
+        elif args.command in {"capture-database-backup", "verify-database-backup"}:
+            from gpu_platform.entrypoints.database_backup_capture import (
+                capture_database_backup,
+                verify_database_backup,
+            )
+
+            if args.command == "capture-database-backup":
+                result = capture_database_backup(
+                    args.database_credential,
+                    args.pg_bin,
+                    args.output,
+                    source_schema_version=args.source_schema_version,
+                    profile=args.profile,
+                    max_dump_bytes=args.max_dump_bytes,
+                    timeout_seconds=args.timeout_seconds,
+                )
+            else:
+                result = verify_database_backup(args.directory, args.bundle_sha256)
         elif args.command in {
             "backup-custody-plan",
             "backup-custody-bundle",

@@ -1,0 +1,258 @@
+{
+  "base_commit": "3d998ac",
+  "source_schema": 64,
+  "last_known_actual_schema": 62,
+  "actual_cluster_requeried": false,
+  "actual_schema_requeried": false,
+  "production_files": 5,
+  "TEST_files": 1,
+  "source_files": 3959,
+  "payload_files": 875,
+  "related": {
+    "files": 10,
+    "collected": 176,
+    "executed": 176,
+    "passed": 176,
+    "new_cases": 31,
+    "existing_cases": 145,
+    "phases": 528,
+    "seconds": 377.582,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "pytest_exit": 0,
+    "driver_exit": 0
+  },
+  "TEST_warnings": 2,
+  "whole_project": {
+    "collected": 0,
+    "executed": 0
+  },
+  "preliminary": {
+    "runs": {
+      "candidate": {
+        "collected": 24,
+        "executed": 24,
+        "passed": 13,
+        "failed": 11,
+        "original_terminal": {
+          "exit": 1,
+          "source_unchanged": true
+        }
+      },
+      "candidate2": {
+        "collected": 24,
+        "executed": 24,
+        "passed": 23,
+        "failed": 1,
+        "original_terminal": {
+          "exit": 1,
+          "source_unchanged": true
+        }
+      },
+      "tls-candidate": {
+        "collected": 1,
+        "executed": 1,
+        "passed": 1,
+        "failed": 0,
+        "original_terminal": {
+          "exit": 0,
+          "source_unchanged": true
+        }
+      },
+      "candidate3": {
+        "collected": 31,
+        "executed": 27,
+        "passed": 26,
+        "failed": 1,
+        "original_terminal": {
+          "exit": 1,
+          "source_unchanged": true
+        }
+      },
+      "candidate4": {
+        "collected": 32,
+        "executed": 32,
+        "passed": 32,
+        "failed": 0,
+        "original_terminal": {
+          "exit": 0,
+          "source_unchanged": true
+        }
+      }
+    },
+    "not_summed": true,
+    "candidate4_before_critical_import_list_addition": true
+  },
+  "static": {
+    "checks": {
+      "ruff": 0,
+      "format": 0,
+      "mypy-server": 0,
+      "mypy-script-module": 0,
+      "mypy-script-standalone": 0,
+      "design": 0,
+      "OpenAPI": 0,
+      "diff": 0
+    },
+    "server_files": 4,
+    "scripts": 1,
+    "whole_repository_typecheck": false
+  },
+  "offline": {
+    "rebuilt": [
+      "server"
+    ],
+    "exact_unchanged_wheels_reused": 6,
+    "whole_current_payload_files": 875,
+    "build_tools161_preserved": true,
+    "no_native_image_or_actual_rollout": true,
+    "smoke": {
+      "contract": "gpu-platform-release-install-smoke/v2",
+      "wheel_manifest_sha256": "bf7957111c95c6c6f24100a2b6673566b40e39b6023b64049a954e7fc166dd57",
+      "python_version": "3.12.3",
+      "architecture": "x86_64",
+      "product_wheels_installed": 7,
+      "product_modules_imported_from_fresh_environment": 7,
+      "release_runtime_modules_imported": 40,
+      "console_entry_points_executed": 27,
+      "offline_product_install": true,
+      "dependency_wheels_installed": 31,
+      "dependency_wheel_manifest_sha256": "a82857062aeb8c69270c56c0f14e388853ea1746626a2118de51d59b5b97925d",
+      "dependency_requirements_sha256": "a179bd0b322d42ee465e4ca37ec92cb2aae4ccf40978d87249c757339f958783",
+      "uv_lock_sha256": "f19e81dbed89e9337392736fd4bb0322f34c470755bd359e51253a4b9a1f1f91",
+      "third_party_dependencies_installed_from_wheelhouse": true,
+      "development_dependency_bridge_used": false,
+      "fresh_virtual_environment": true,
+      "live_cluster_contacted": false,
+      "managed_database_contacted": false,
+      "pilot_host_accepted": false,
+      "release_candidate_accepted": false
+    }
+  },
+  "installed_recovery": {
+    "official_CLI_exit": 0,
+    "fresh_offline_products7_dependencies31_CLI27_imports40": true,
+    "roles5": true,
+    "source_schema64": true,
+    "LOCAL_TLS_connections": 36,
+    "shared_capture_then_existing_custody_quarantine_restore_restart_equal": true,
+    "existing_capture_is_not_declared_WAL_RPO_RTO_or_external_custody": true,
+    "external_fixture_anchors_synthetic": true,
+    "actual_cluster_managed_DB_GPU_or_production_accounting_mutations": 0,
+    "source_and_wheels_preserved": true,
+    "recovery": {
+      "accounting_mutations": 0,
+      "actual_custom_pg_dump_created": true,
+      "actual_local_pg_restore_executed": true,
+      "actual_rpo_validated": false,
+      "actual_rto_validated": false,
+      "backup_custody_bundle_sha256": "27a93830cc672f09f6caeb251336c58f8744f367563d8f8dc12b3f62599eee57",
+      "candidate_database_equals_snapshot": true,
+      "candidate_restart_handoff_reverified": true,
+      "cluster_contacted": false,
+      "contract": "gpu-platform-release-pilot-recovery-journey/v1",
+      "credential_issuance_allowed": false,
+      "current_authority_validated": false,
+      "current_host_service_health_bound": true,
+      "database_dump_transport": "local-fixture-unix-socket",
+      "database_snapshot_read_only": true,
+      "execution_dispatch_allowed": false,
+      "external_adapter_contacts": 0,
+      "external_artifact_semantics_validated": false,
+      "gpu_physical_return_validated": false,
+      "interrupted_bundle_rejected_and_preserved": true,
+      "journal_bundle_sha256": "846f56d30ef7190b0bda4066d20dfc1dc25a171c785842683b73bda550215277",
+      "managed_database_contacted": false,
+      "normal_process_start_allowed": false,
+      "off_host_custody_validated": false,
+      "preserved_database_contacted": false,
+      "real_host_journal_validated": false,
+      "reconciliation_bundle_created": false,
+      "reconciliation_bundle_rejected": true,
+      "reconciliation_bundle_sha256": null,
+      "reconciliation_pending_risk_count": null,
+      "reconciliation_precondition_rejected": true,
+      "reconciliation_process_gate_closed": false,
+      "reconciliation_restart_reverified": false,
+      "restore_handoff_bundle_sha256": "2f76fc06618a23c89583a25ba0fd37ac537317104f32c313c5040108b9a36f26",
+      "restore_quarantine_bundle_sha256": "f99573b40a98ea6ebff5527c92192aafe569a90b14ecaa77c1c0d4bb306a2397",
+      "restore_quarantined": true,
+      "support_accepted": false,
+      "synthetic_enospc_observation": true,
+      "synthetic_external_artifacts_and_anchors": true,
+      "synthetic_journal_export": true,
+      "unknown_state_release_authorized": false
+    }
+  },
+  "vendor_tools": {
+    "cached_Ubuntu_InRelease_signature_verified": true,
+    "InRelease_sha256": "7a6d1b6756bb66180243c47aabe173127fbed974a96966154cd79806a24c5eb1",
+    "trusted_Ubuntu_keyring_sha256": "80a36b0a6de2f69f49d2df75ef473ccde121e9e190b9ea01d20a4f63778d5c31",
+    "signed_Packages_sha256": "3ccb53a3671784f19112d436a3abe91fbc2ad95a5a96aafa9dc5119be98a3069",
+    "archives": [
+      {
+        "package": "libpq5",
+        "version": "16.15-0ubuntu0.24.04.1",
+        "architecture": "amd64",
+        "filename": "pool/main/p/postgresql-16/libpq5_16.15-0ubuntu0.24.04.1_amd64.deb",
+        "sha256": "3f96dd36bcd7841172c1ead4965da20a193bb9ccf9a93a3f5a3ac7f56369dbb1",
+        "bytes": 151262
+      },
+      {
+        "package": "postgresql-client-16",
+        "version": "16.15-0ubuntu0.24.04.1",
+        "architecture": "amd64",
+        "filename": "pool/main/p/postgresql-16/postgresql-client-16_16.15-0ubuntu0.24.04.1_amd64.deb",
+        "sha256": "4796f72e1a7270ad8c17b1ecb025cd453f692b42c10aaf89f6b476da61761eac",
+        "bytes": 1301302
+      }
+    ],
+    "extracted_native_members": [
+      {
+        "file": "usr/lib/x86_64-linux-gnu/libpq.so.5.16",
+        "sha256": "b4ba0da9e51354cf40a599e787f0942c98fc268cf29b51806c62770d8f2a2a71",
+        "bytes": 354488
+      },
+      {
+        "file": "usr/lib/postgresql/16/bin/pg_dump",
+        "sha256": "5abfee921d2efd952aa91912b033285820575df17840bb1faf69f8f9b0431e8d",
+        "bytes": 442928
+      },
+      {
+        "file": "usr/lib/postgresql/16/bin/pg_restore",
+        "sha256": "eb91db5f9ce7a1e4d8a72a9319544f5944ef00b6741c948b85e0a2ed532f9ad4",
+        "bytes": 192320
+      }
+    ],
+    "packages_installed": 0,
+    "host_package_or_cluster_changes": 0,
+    "temporary_TEST_wrappers": true,
+    "latest_repository_freshness_or_support_claimed": false
+  },
+  "actual": {
+    "cluster_API_DB_or_host_GPU_requeried": false,
+    "new_live_dump_exports": 0,
+    "resource_mutations": 0,
+    "Unknown_or_accounting_changes": 0,
+    "host_packages_installed": 0,
+    "new_sensitive_destination_denial_retried_or_bypassed": false
+  },
+  "SQL001_064_lock_original11_frozen45_tools161_previous72_preserved": true,
+  "first_release_complete": false,
+  "evidence_level": "New tmp PostgreSQL MVCC capture/concurrent writer and non-MVCC sequence rejection, actual local dump/restore and LOCAL TLS. Separately genuinely installed offline official recovery CLI. NOT actual pilot/managed DB export, source physical authority, off-host custody, RPO/RTO or first release acceptance.",
+  "private_audit": {
+    "path": "/tmp/gp-backup-capture.TZ6sPLrH/audit-result.json",
+    "sha256": "79f9aab0ebaa38f9dc9670da0cff16b558b63a4c25ee0a8826c82b936348ed5b",
+    "raw_references": 396
+  },
+  "server_wheel": {
+    "sha256": "e1ad2d48b6d7507a82bad3b37be9b92c0d21083772fdf69d8eb72fc2a9ee8c61",
+    "bytes": 658203
+  },
+  "next": [
+    "Approved sensitive destination for latest actual062 capture; isolated actual restore and same-snapshot central ledger/Credit/Unknown comparison, keeping external custody distinct.",
+    "Actual same-pilot062->064 DB-owner migrate/check, official API-only supply/CAS and central provider/epoch; same-install official user issue/read/deny/revoke/product restart, actual LWS root UID chain.",
+    "Original P1 source-S1/physical authority/GPU/LWS nonzero central settlement/multinode; fixed P3 faults/external custody/RPO-RTO/final full regression."
+  ]
+}

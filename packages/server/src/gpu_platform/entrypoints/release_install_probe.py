@@ -63,6 +63,7 @@ RUNTIME_MODULES = tuple(
     "gpu_platform_evidence.runtime_rm_imported_sgt",
     "gpu_platform_evidence.runtime_rm_imported_resource_graph",
     "gpu_platform_evidence.runtime_rm_export_private",
+    "gpu_platform.entrypoints.database_backup_capture",
 )
 
 

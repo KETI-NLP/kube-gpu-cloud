@@ -9,6 +9,7 @@ import argparse
 import hashlib
 import json
 import os
+import shutil
 import subprocess
 import tempfile
 from datetime import UTC, datetime, timedelta
@@ -16,6 +17,7 @@ from pathlib import Path
 from uuid import uuid4
 
 import psycopg
+from gpu_platform.entrypoints.database_backup_capture import capture_database_backup
 from gpu_platform.entrypoints.deployment import SERVICE_COMMANDS
 from gpu_platform.entrypoints.deployment_backup import (
     SPEC_CONTRACT,
@@ -281,8 +283,35 @@ def _pg_environment(credential: Path, source_socket: Path):
         "PGSSLMODE": "disable",
         "PGGSSENCMODE": "disable",
     }
-    env.update({names[key]: value for key, value in values.items() if key in names})
+    env.update(
+        {
+            names[key]: str(value)
+            for key, value in values.items()
+            if key in names and value is not None
+        }
+    )
     return env
+
+
+def _fixture_backup_tools(root, binaries):
+    """Private copies of bundled TEST tools; never chmod/hardlink the uv cache."""
+    directory = root / "backup-tools" / "pgserver" / "pginstall" / "bin"
+    directory.mkdir(mode=0o700, parents=True)
+    for name in ("pg_dump", "pg_restore"):
+        source, target = binaries / name, directory / name
+        before = hashlib.sha256(source.read_bytes()).hexdigest()
+        shutil.copyfile(source, target)
+        target.chmod(0o700)
+        if hashlib.sha256(target.read_bytes()).hexdigest() != before:
+            raise ValueError("fixture backup tool changed")
+    libraries = binaries.parent.parent.parent / "pgserver.libs"
+    if libraries.is_dir():
+        destination = directory.parent.parent.parent / "pgserver.libs"
+        shutil.copytree(libraries, destination)
+        for path in destination.rglob("*"):
+            if path.is_file():
+                path.chmod(0o700)
+    return directory
 
 
 def _backup(
@@ -297,19 +326,31 @@ def _backup(
 ):
     _stage("database-snapshot")
     source_credential = Path(source_credential)
-    snapshot = root / "database-snapshot.json"
-    snapshot_result = database_snapshot(
-        source_credential,
-        snapshot,
+    # Preserve the existing explicit local-fixture socket transport, but export
+    # the reconciliation and pg_dump from ONE read-only MVCC snapshot.
+    parsed = conninfo_to_dict(source_credential.read_text())
+    local_credential = _private(
+        root / "backup-source.dsn",
+        psycopg.conninfo.make_conninfo(
+            host=str(source_socket),
+            port=5432,
+            dbname=parsed["dbname"],
+            user=parsed["user"],
+            password=parsed["password"],
+            sslmode="disable",
+        ),
+    )
+    capture_directory = root / "database-backup"
+    snapshot_result = capture_database_backup(
+        local_credential,
+        _fixture_backup_tools(root, binaries),
+        capture_directory,
+        source_schema_version=schema_version,
+        profile="local",
         require_populated_graph=require_populated_graph,
     )
-    dump = root / "database.dump"
-    _stage("database-dump")
-    _run(
-        [binaries / "pg_dump", "--format=custom", "--file", dump],
-        env=_pg_environment(source_credential, source_socket),
-    )
-    dump.chmod(0o600)
+    snapshot = capture_directory / "database-snapshot.json"
+    dump = capture_directory / "database.dump"
     # Bind the custody manifest to the exact read-only state snapshot.  The
     # migration role intentionally lacks WAL-monitoring privileges, so this is
     # not presented as a provider WAL/LSN recovery point.
@@ -666,7 +707,18 @@ def _recovery(root, target, config, bundle, bundle_sha256, binaries, source_sock
         source_socket,
         require_populated_graph=False,
     )
-    chain = _restore_chain(root, *backup, binaries, expect_reconciliation=False)
+    credential, snapshot, snapshot_result, dump, spec, current = backup
+    chain = _restore_chain(
+        root,
+        credential,
+        snapshot,
+        snapshot_result,
+        dump,
+        spec,
+        current,
+        binaries,
+        expect_reconciliation=False,
+    )
     return {
         "contract": CONTRACT,
         "current_host_service_health_bound": True,
