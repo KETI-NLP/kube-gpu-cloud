@@ -2,6 +2,12 @@
 
 ## 현재 상태
 
+최신 [중앙 LWS reader의 API-only 입력 연결](docs/design/pilot-serving-access-inputs.md)은 기존 provider factory로 원래 target·키/epoch·DB/TLS/bootstrap을 보존해 준비한다. drift/경쟁/실제 child 중단·새 CLI 재시작·LOCAL API 발급/조회/철회·재시작을 검증했다. 관련 **467수집/call/통과**(신규24)·전체0·정적7·기존wheel7/875payload·실제 pilot 변경0이다. [검증](docs/evidence/pilot-serving-access-inputs-2026-10-22.json).
+
+다음은 **기존 installed Secret/API 초기 access CAS**와 worker projection 선행·응답 유실/경쟁 시험, 같은 pilot064 owner/check·보정 image 공급·실제 중앙 사용자 여정이다. 준비·합성 LWS/LOCAL TLS는 실제 적용/GPU 수용이 아니다. P1/P3·최종 전체 회귀·첫 배포판은 미완료다.
+
+## 직전 owner/import 보정 이력
+
 최신 [pilot owner/이전 import 보정](docs/design/pilot-migration-owner.md)은 DDL 전 현재/session DB-owner 검사와 기존 단일 잠금의 DDL/역할 설정을 연결했다. 현재40개 검사를 유지하면서 이전062의 고정39개 import를 분리했고 실제 offline 공식 CLI의062→064/분리역할5·동시 migrate2·Credit 중복0·계획 DB 재시작을 수용했다. 관련 **359수집/call/통과**·전체0·실제 pilot 변경0이다. [검증](docs/evidence/pilot-migration-owner-2026-10-22.json).
 
 다음은 같은 pilot의 보정 image/064 적용·owner/check와 중앙 LWS용 API-only reader 공급·사용자 발급/조회/철회/재시작이다. 실제 GPU/독립 증거/비영 정산·다중노드·P3 최종 수용·첫 배포판은 미완료다.

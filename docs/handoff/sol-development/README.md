@@ -1,6 +1,14 @@
 # GPT-5.6-Sol High 개발 인계서
 
-## v0.829 후속 현재 — owner 선검사·이전/현재 offline 설치 전환 보정
+## v0.829 후속 현재 — 중앙 reader의 API-only 준비 수용·실제 설치 공급은 잔여
+
+[계약·로컬/실제 경계·다음 개발/시험](../../design/pilot-serving-access-inputs.md) · [검증](../../evidence/pilot-serving-access-inputs-2026-10-22.json).
+
+기존 provider factory로 중앙 `restricted-serving-reader-v1` 입력을 연결했다. 원래 target/키/epoch·DB/TLS/bootstrap 보존·API-only·drift/경쟁/중단·새 CLI 재시작·LOCAL API3회 재구성/철회 거절이다. 최종467수집/call/통과(신규24)·전체0·정적7·기존wheel7/875payload·새 offline CLI27/import40·source3968/fixture 종료·직전174/감사81 보존이다. 실제 cluster/DB/host/GPU/Unknown/DB35 접촉·변경0이다.
+
+다음은 installed 초기 access Secret/API CAS·worker projection 선행/응답 유실/경쟁·재시작, 같은 pilot064 owner/check·보정 image 공급·실제 LWS chain/공식 API/CLI 사용자 여정이다. 준비나 합성 LWS/LOCAL TLS를 실제 수용으로 확대하지 않는다. 완료 준비/backup/reader 인증 반복·가짜 agent/source/tenant/Unknown 우회0·P1/P3·최종 전체 회귀·첫 배포판/RC 미완료다.
+
+## v0.829 후속 이력 — owner 선검사·이전/현재 offline 설치 전환 보정
 
 [계약·실패/경쟁/재시작·다음 개발/시험](../../design/pilot-migration-owner.md) · [검증](../../evidence/pilot-migration-owner-2026-10-22.json).
 

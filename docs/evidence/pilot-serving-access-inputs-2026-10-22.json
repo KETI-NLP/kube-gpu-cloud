@@ -1,0 +1,74 @@
+{
+  "base_commit": "5aada06",
+  "development_schema": 64,
+  "last_known_actual_schema": 62,
+  "production_scripts": 2,
+  "TEST_files": 1,
+  "new_authority_or_accounting_or_SQL": 0,
+  "source_files": 3968,
+  "related": {
+    "files": 8, "collected": 467, "executed": 467, "passed": 467,
+    "new_cases": 24, "existing_cases": 443, "phases": 1401,
+    "seconds": 487.221, "failures": 0, "errors": 0, "skipped": 0,
+    "warnings": 2, "pytest_exit": 0, "driver_exit": 0
+  },
+  "whole_project": {"collected": 0, "executed": 0},
+  "preliminary": {
+    "red": {"collected": 1, "executed": 1, "failed": 1, "exit": 1},
+    "candidate": {"collected": 64, "executed": 64, "passed": 62, "failed": 2, "exit": 1},
+    "candidate2": {"collected": 24, "executed": 23, "passed": 23, "setup_errors": 1, "exit": 1},
+    "candidate3": {"collected": 24, "executed": 24, "passed": 24, "exit": 0},
+    "not_summed": true
+  },
+  "proof": {
+    "initial_bundle_staging_only": true,
+    "exact_rendered_materializer_executed": true,
+    "runtime_access_files_API_only": true,
+    "admin_jobs_existing_full_mount_unchanged": true,
+    "deployment_UID_resourceVersion_CAS_request_only": true,
+    "input_drift_cases": 7,
+    "same_destination_contenders": 8,
+    "single_winner": true,
+    "real_child_exit73_and_new_CLI_process_restart": true,
+    "local_TLS_new_tmp_DB_and_synthetic_LWS_graph": true,
+    "API_constructions": 3,
+    "owner_mint_and_restricted_pending_pod_read": true,
+    "nonowner_denied": true,
+    "revoked_before_and_after_restart": true,
+    "central_accounting_snapshot_preserved": true,
+    "original_staged_bootstrap_not_applied_to_DB": true,
+    "runtime_full_pilot_config_acceptance": false,
+    "real_pilot_Secret_or_API_rollout": false,
+    "source_drift_recheck_not_atomic_filesystem_snapshot": true
+  },
+  "static": {"ruff": 0, "format": 0, "mypy_module": 0, "mypy_standalone": 0, "design": 0, "OpenAPI": 0, "diff": 0},
+  "offline": {
+    "rebuilt_wheels": 0, "unchanged_wheels_reused": 7, "payload_files": 875,
+    "RECORD_metadata_dependencies_entry_points_exact": true,
+    "fresh_products": 7, "dependencies": 31, "console_entry_points": 27, "runtime_imports": 40,
+    "complete_offline_install": true, "development_dependency_bridge_used": false
+  },
+  "preservation": {
+    "source_before_after_identical": true, "TEST_fixture_pidfiles": 0,
+    "SQL001_through064_lock_original11_frozen45": true,
+    "previous_private_audit_references": 174, "build_tool_pins": 161
+  },
+  "actual_cluster_API_DB_or_host_contacts": 0,
+  "actual_Secret_RBAC_GPU_or_Unknown_mutations": 0,
+  "actual_image_build_import_or_rollout": false,
+  "preserved35DB_contact": false,
+  "private_audit": {
+    "path": "/tmp/gp-serving-stage.PtjVlNyy/audit-result.json",
+    "sha256": "aca2f8b2e90a131826998537cc7eafaf1f8b71cc17a3588e1bd1fa34ab4fcb32",
+    "raw_references": 81
+  },
+  "next_required": [
+    "existing-installed-Secret-access-CAS-with-worker-projection-before-key-publication",
+    "same-pilot062-to064-owner-migrate-check-and-pinned-image-supply",
+    "same-install-central-provider-and-real-LWS-chain-official-API-CLI-revoke-restart",
+    "P1-original-S1-independent-physical-GPU-nonzero-settlement-and-multinode",
+    "P3-fixed-failures-external-custody-RPO-RTO-final-stable-whole-regression"
+  ],
+  "first_release_complete": false,
+  "release_candidate_accepted": false
+}

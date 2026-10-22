@@ -1,6 +1,16 @@
 # 05 — 개발·시험·빌드·증거 기록 실행 안내
 
-## v0.829 후속 현재 — owner 선검사·고정 이전 import·최종359 관련 회귀
+## v0.829 후속 현재 — 중앙 reader 입력·실제 materializer/LOCAL API·최종467 관련 회귀
+
+[계약·실패·실행 명령·다음 시험](../../design/pilot-serving-access-inputs.md) · [검증](../../evidence/pilot-serving-access-inputs-2026-10-22.json).
+
+최종8파일467수집/call/통과(신규24·기존443)·1401phase·JUnit487.221초·실패/오류/skip0·경고2·원래 pytest/driver exit0이다. 새 /tmp/g99t.Rv28bIL4 DB/LOCAL TLS·합성 중앙 LWS graph, source3968 전후 동일·fixture pidfile0·전체0이다. `/tmp/gp-serving-stage.PtjVlNyy/final/command.json`의 실제 argv/collection/phases/JUnit/terminal을 보존했다. 새 재현은 새 private root/새 /tmp DB를 쓴다. DB35·기존 출력 재사용0이다.
+
+원래 bytes/descriptor·선택 probe/4역할 shell·기존 UID/resourceVersion CAS 요청, drift7/입력 범위·동시8/실제 child exit73/새 CLI 재시작, materialized signer/reader의 실제 API3회 재구성·소유자 발급/제한 Pending 조회·비소유자403·철회/재시작403·중앙 회계 snapshot 보존이다. LOCAL gateway fixture·CAS 요청은 full pilot config/apiserver 실제 CAS·GPU/LWS 수용이 아니다. 초기 red1·후보62통과/2실패·23통과/1setup 오류·후보24통과 합산0·정적7·기존wheel7/875payload·새 offline 제품7/의존31/CLI27/import40이다.
+
+다음 시험은 installed 초기 access CAS의 worker projection 선행/Secret→API·UID/응답 유실/경쟁/중단, 같은 pilot064 owner/check·보정 image·실제 LWS chain/API/CLI 발급·조회/거절/철회/제품 재시작이다. P1/P3·최종 전체 회귀·첫 배포판/RC 미완료다.
+
+## v0.829 후속 이력 — owner 선검사·고정 이전 import·최종359 관련 회귀
 
 [계약·실행/실패·다음 시험](../../design/pilot-migration-owner.md) · [검증](../../evidence/pilot-migration-owner-2026-10-22.json).
 

@@ -1,6 +1,14 @@
 # 06 — 환경·보존·실제 시험·장애 복구 인계
 
-## v0.829 후속 현재 — owner 선검사·부분 prefix/명시 재시작·보정 wheel 보존
+## v0.829 후속 현재 — 중앙 reader 입력 사본·부분 출력 보존과 installed CAS 잔여
+
+[계약·경계·다음 개발/시험](../../design/pilot-serving-access-inputs.md) · [검증](../../evidence/pilot-serving-access-inputs-2026-10-22.json).
+
+기존 prepare CLI에 중앙 reader 입력을 공급하되 기존 bundle/bootstrap/DB/TLS/OIDC·키/epoch를 재생성하지 않는다. 새 /tmp 사본만 create-only·입력/원본 재검사·receipt 마지막 발행이다. drift/중단 출력은 지우거나 덮어쓰지 않고 별도 새 출력에서 재시작한다. 준비 성공은 실제 권한/활성화·installed Secret/API 적용이 아니다. worker full mount가 남은 공유 Secret에 접근 키를 먼저 추가하지 않는다. 역할별 projection 선행·Secret/API CAS/UID·응답 유실/경쟁을 기존 updater/불변 이력으로 연결하는 것이 다음 티켓이다.
+
+최종467수집/call/통과·새 /tmp DB 종료/LOCAL TLS/합성 LWS graph·실제 materializer/API3회 재구성/철회 거절·전체0이다. private `/tmp/gp-serving-stage.PtjVlNyy/audit-result.json` SHA `aca2f8b2e90a131826998537cc7eafaf1f8b71cc17a3588e1bd1fa34ab4fcb32`/81참조·직전174/도구161/보호 SQL001..064/lock/원본11/동결45 보존이다. 제품 package 변경·wheel 재빌드0·기존7/875payload·새 offline CLI27/import40이다. 실제 DB/host/GPU/Unknown/DB35·rollout 접촉/변경0·마지막 실제062/image5947e17/867이다. 같은 pilot064 owner/check·보정 image 공급·실제 사용자 여정과 P1/P3·첫 배포판/RC는 남는다.
+
+## v0.829 후속 이력 — owner 선검사·부분 prefix/명시 재시작·보정 wheel 보존
 
 [계약·실패/경쟁/재시작·다음 개발/시험](../../design/pilot-migration-owner.md) · [검증](../../evidence/pilot-migration-owner-2026-10-22.json).
 

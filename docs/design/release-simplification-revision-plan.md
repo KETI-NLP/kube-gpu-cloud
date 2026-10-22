@@ -1,6 +1,14 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
-## v0.829 후속 현재 — 정상 upgrade를 막는 owner 검사 순서·이전 import 계약 보정
+## v0.829 후속 현재 — 기존 중앙 reader 재사용으로 설치 준비의 불필요한 agent 한정 제거
+
+[계약·로컬 검증·다음 개발/시험](pilot-serving-access-inputs.md) · [검증](../evidence/pilot-serving-access-inputs-2026-10-22.json).
+
+새 계층/회계기 대신 기존 provider factory에 공식 입력 준비를 연결했다. 중앙 LWS target에 가짜 agent/source를 요구하지 않고 원래 key/epoch·DB/TLS/bootstrap을 보존한다. 준비 성공은 실제 권한·LWS/GPU 수용이 아니며 API-only/현재성·CAS 경계를 줄이지 않는다. 입력 drift7/단일 생성 winner/실제 child 중단·새 CLI 재시작·LOCAL API3회 재구성/철회 후 거절을 확인했다. 최종467통과·전체0·정적7·wheel 재빌드0/875payload다.
+
+다음은 installed 초기 Secret/API 공급 CAS다. worker full mount에 새 접근 키가 노출되지 않도록 projection 선행과 Secret→API 순서·원래 UID/응답 유실/경쟁을 기존 이력으로 처리한다. 같은 pilot064 owner/check·보정 image 공급과 실제 중앙 사용자 여정도 남는다. 완료 준비/backup 반복·선택 기능 확장0·P1/P3·최종 전체 회귀·첫 배포판/RC 미완료다.
+
+## v0.829 후속 이력 — 정상 upgrade를 막는 owner 검사 순서·이전 import 계약 보정
 
 [계약·재현/경쟁/재시작·설치물·다음 개발/시험](pilot-migration-owner.md) · [검증](../evidence/pilot-migration-owner-2026-10-22.json).
 

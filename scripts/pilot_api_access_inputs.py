@@ -1,11 +1,13 @@
 """Stage existing private access adapters; no key generation, API calls or activation."""
 
+import hashlib
 import json
 from pathlib import Path
 
 from gpu_platform.adapters.access_signer import LocalAccessSigner
 from gpu_platform.adapters.cluster_signer import LocalClusterSigner
-from gpu_platform.adapters.object_provider import KubernetesObjectProvider, ProviderConfig
+from gpu_platform.adapters.object_provider import load_reader_provider
+from gpu_platform.adapters.serving_access_provider import CONTRACT as SERVING_READER
 from gpu_platform.application.cluster_sessions import validate_cluster_signers
 from gpu_platform.entrypoints.deployment_config import _json, _private_bytes, _public_bytes
 from gpu_platform_contracts.access_gateway import gateway_origin
@@ -68,8 +70,9 @@ def prepare(path, origin, *, cluster_uid, namespace=None, namespace_uid=None):
         LocalAccessSigner.load(documents["access_issuer"]) if "access_issuer" in documents else None
     )
     validate_cluster_signers(probe, cluster)
-    reader = ProviderConfig.load(documents["reader_provider"])
-    if reader.contract != "restricted-reader-v1" or any(
+    provider = load_reader_provider(documents["reader_provider"])
+    reader = provider.config
+    if reader.contract not in {"restricted-reader-v1", SERVING_READER} or any(
         value is not None and str(getattr(reader.binding, key)) != str(value)
         for key, value in (
             ("cluster_uid", cluster_uid),
@@ -78,7 +81,6 @@ def prepare(path, origin, *, cluster_uid, namespace=None, namespace_uid=None):
         )
     ):
         raise ValueError("dedicated summary reader must match the declared execution namespace")
-    provider = KubernetesObjectProvider(reader)
     provider.current()
     provider_descriptor = provider.descriptor()
     files = {
@@ -128,6 +130,15 @@ def prepare(path, origin, *, cluster_uid, namespace=None, namespace_uid=None):
             input_files=len(files),
             reader_contract=reader.contract,
             reader_service_account=provider_descriptor["service_account_name"],
+            reader_config_hash=provider_descriptor["config_hash"],
+            input_sha256=hashlib.sha256(
+                json.dumps(
+                    {str(source): hashlib.sha256(raw).hexdigest() for source, raw in pins.items()},
+                    sort_keys=True,
+                    separators=(",", ":"),
+                ).encode()
+            ).hexdigest(),
+            serving_LWS_target_supported=reader.contract == SERVING_READER,
             actual_target_registration_or_RBAC_verified=False,
             key_generation=False,
             issuer_or_provider_activated=False,

@@ -75,7 +75,7 @@ def attach(directory, expected_sha256, access_inputs, output_directory):
     )
     if summary is None:
         raise ValueError("explicit existing access input spec required")
-    # Agent/source/namespace are declared inputs, never an offline authorization.
+    # Agent or central LWS target/namespace are declared inputs, not authorization.
     # Existing central activation checks must resolve the real registered target.
     # In particular, this operation does not create an agent for a central LWS.
     if (
@@ -134,7 +134,7 @@ def attach(directory, expected_sha256, access_inputs, output_directory):
     result["access_inputs"] = {
         **summary,
         "original_bootstrap_agent_and_source_preserved": True,
-        "serving_LWS_target_supported": False,
+        "serving_LWS_target_supported": summary["serving_LWS_target_supported"],
         "runtime_API_only_private_material": True,
         "source_bundle_sha256": expected_sha256,
     }
@@ -149,6 +149,12 @@ def attach(directory, expected_sha256, access_inputs, output_directory):
     load_bundle(root, expected_sha256)
     if any(read_private(root / name, maximum=65536) != raw for name, raw in extras.items()):
         raise ValueError("original login/key bytes changed during publication")
+    if prepare(access_inputs, origin, cluster_uid=original["cluster_uid"]) != (
+        additions,
+        files,
+        summary,
+    ):
+        raise ValueError("access input changed during publication")
     raw = _canonical(result)
     digest = hashlib.sha256(raw).hexdigest()
     _write_new(output / "receipt.json", raw, 0o600)
@@ -165,7 +171,7 @@ def attach(directory, expected_sha256, access_inputs, output_directory):
         original_bootstrap_DB_TLS_OIDC_material_preserved=True,
         runtime_API_only_private_material=True,
         actual_apply_or_activation=False,
-        serving_LWS_target_supported=False,
+        serving_LWS_target_supported=summary["serving_LWS_target_supported"],
     )
 
 

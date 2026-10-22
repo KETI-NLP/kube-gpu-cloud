@@ -1,6 +1,16 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
-## v0.829 후속 현재 — owner/이전 import 보정 수용·같은 pilot 적용과 중앙 reader 공급 잔여
+## v0.829 후속 현재 — 중앙 reader 준비 수용·설치된 Secret/API의 초기 CAS 공급 잔여
+
+[계약·검증 경계·다음 개발/시험](../../design/pilot-serving-access-inputs.md) · [검증](../../evidence/pilot-serving-access-inputs-2026-10-22.json).
+
+`restricted-serving-reader-v1`의 공식 API-only 준비를 기존 provider factory에 연결했다. 키/epoch/target·원래 bootstrap/DB/TLS/OIDC 보존·발행 중 drift/경쟁/중단·기존 CAS 요청 보존과 LOCAL API3회 재구성/철회 거절을 수용했다. 최종467수집/call/통과(신규24)·전체0·정적7·기존wheel7/875payload·새 offline CLI27/import40이다. 합성 LWS graph·새 /tmp DB/LOCAL TLS이며 실제 Secret/API rollout·중앙 활성화/LWS/GPU 수용은 아니다. DB35/실제 DB·host/Unknown 접촉·변경0이다.
+
+**다음 구현·시험:** 기존 설치 초기 access CAS를 현재 주체/UID/resourceVersion·원래 이력/updater로 연결한다. worker3개 full mount가 남으면 공유 Secret에 접근 키를 먼저 넣지 말고 역할별 projection 선행·API만5/선택7파일을 받는 순서를 검증한다. 키/DB/TLS/catalog 보존·응답 유실 replay·drift/foreign·경쟁/중단/재시작이 필수다. 이어 같은 pilot 보정 image 공급·전환 시점 보호/영향/기존 승인 대조→062→064 owner/check·같은 설치 provider/실제 LWS chain·공식 API/CLI 발급/조회/거절/철회·제품 재시작이다. 완료 준비·backup·reader 인증 반복0이다.
+
+P1 원래 source-S1/독립 물리 증거/GPU/LWS 비영 중앙 정산·지원 다중노드, P3 고정 동시/in-flight 장애·외부 custody/실제 RPO-RTO·최종 안정 전체 회귀는 남는다. fixture/404/Pod 종료/ACK·새 agent/source/tenant로 Unknown을 해제하지 않는다. 첫 배포판/RC 미완료다.
+
+## v0.829 후속 이력 — owner/이전 import 보정 수용·같은 pilot 적용과 중앙 reader 공급 잔여
 
 [계약·실패/경쟁/재시작·다음 개발/시험](../../design/pilot-migration-owner.md) · [검증](../../evidence/pilot-migration-owner-2026-10-22.json).
 

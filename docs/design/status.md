@@ -1,4 +1,14 @@
-# v0.829 후속 현재 — DDL 전 owner 검사·이전062/현재064 설치 전환 보정
+# v0.829 후속 현재 — 중앙 LWS reader의 API-only 입력 연결·관련467 회귀 수용
+
+[계약·실행/실패·실제 경계·다음 개발/시험](pilot-serving-access-inputs.md) · [검증](../evidence/pilot-serving-access-inputs-2026-10-22.json).
+
+공식 준비 경로의 legacy reader 한정을 기존 provider factory로 연결해 `restricted-serving-reader-v1`도 공급한다. 원래 key/epoch·target/descriptor·bootstrap/DB/TLS/OIDC를 보존하고 가짜 agent/source·발급·RBAC·중앙 활성화는 만들지 않는다. API-only5/선택7파일·worker3개 자기 DSN·기존 관리자 Job full mount 경계 유지, 발행 전 전체 입력 재검사·drift7/동시8/실제 child 중단·새 CLI 재시작을 검증했다. 준비는 실제 공급/권한 수용이 아니다.
+
+최종8파일 **467수집/467 call/467통과**(신규24·기존443)·1401phase·JUnit487.221초·실패/오류/skip0·경고2·원래 pytest/driver exit0이다. LOCAL TLS/새 /tmp DB·합성 LWS graph에서 materialized signer/reader→실제 API3회 재구성·소유자 발급/제한 Pending 조회·비소유자 거절·철회/재시작 후 거절·중앙 회계 snapshot 보존을 확인했다. full pilot config/실제 LWS 수용이 아니다. 전체 프로젝트 수집/실행0·후보 합산0·source3968 전후 동일/fixture pidfile0·정적7·기존wheel7 재사용/875payload·새 offline 제품7/의존31/CLI27/import40·직전174/도구161/감사81 보존이다. 실제 cluster/DB/host/GPU/Unknown/DB35 접촉·변경/rollout0·마지막 실제062/image5947e17/867과 개발064/875는 구별한다.
+
+**다음 개발·시험:** 기존 설치의 초기 access Secret/API CAS를 기존 updater/불변 이력으로 연결하고 응답 유실·drift·경쟁/중단을 시험한다. worker full mount가 남으면 공유 Secret의 접근 키 발행 전에 역할별 projection을 선행한다. 병행해 같은 pilot 보정 image·현재성/쓰기 영향/원복·기존 승인 대조→062→064 owner migrate/check·역할 보존→중앙 provider/실제 LWS chain·공식 API/CLI 발급/조회/거절/철회·제품 재시작이다. 완료 준비/backup/reader 인증 반복이나 새 tenant/source로 Unknown 우회0이다. P1 실제 독립 증거/GPU/비영 중앙 정산·다중노드, P3 고정 장애/custody/RPO-RTO·최종 안정 전체 회귀와 **첫 배포판/RC는 미완료**다.
+
+# v0.829 후속 이력 — DDL 전 owner 검사·이전062/현재064 설치 전환 보정
 
 [계약·재현/경쟁/재시작·설치물·다음 개발/시험](pilot-migration-owner.md) · [검증](../evidence/pilot-migration-owner-2026-10-22.json).
 

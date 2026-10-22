@@ -1,5 +1,15 @@
 # P2 — 기존 pilot 접근 자격 공급과 runtime 비밀 격리
 
+## 현재064 — 중앙 LWS reader 준비 연결 수용
+
+[현재 계약·실행 증거·다음 개발/시험](pilot-serving-access-inputs.md) · [검증](../evidence/pilot-serving-access-inputs-2026-10-22.json).
+
+기존 provider factory로 legacy `restricted-reader-v1`와 중앙 `restricted-serving-reader-v1`를 모두 준비한다. 중앙 binding은 project/group/LWS UID·cluster/namespace UID이며 agent/source를 추가하지 않는다. 원래 key/epoch/descriptor·API-only5/선택7파일·원래 DB/TLS/OIDC/bootstrap·관리자 Job full mount를 유지한다. 복사 뒤 전체 입력 재독·원문 hash 결속으로 token/key/CA/epoch/UID/의미 같은 JSON 공백 drift를 거절한다. receipt는 마지막 발행·부분 출력/같은 목적지 비재시도다. 실제 등록/RBAC/활성화·API 발급은 준비 명령의 권한이 아니다.
+
+최종 관련467수집/call/통과(신규24)·LOCAL TLS/새 /tmp DB·합성 LWS graph의 실제 materializer→API3회 재구성/철회 거절을 수용했다. 실제 installed Secret의 초기 access CAS/rollout은 아직 미구현이다. worker full mount가 남은 공유 Secret에 키를 먼저 넣지 않도록 projection 선행·Secret→API 적용 순서/UID·응답 유실·경쟁/재시작이 다음 티켓이다. 이미 설치된 namespace에 새 bundle을 재설치하지 않는다. 아래 schema062 기록은 당시 수용 이력이며 현재의 legacy-only 한정으로 읽지 않는다.
+
+## schema062 당시 이력
+
 2026-10-22 / 기준d3335f1 / v0.829 후속 / schema062.
 [현재 상태](status.md) · [검증](../evidence/pilot-api-access-inputs-2026-10-22.json).
 
