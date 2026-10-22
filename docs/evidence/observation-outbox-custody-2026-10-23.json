@@ -1,0 +1,56 @@
+{
+  "date": "2026-10-23",
+  "base_commit": "cf78cd8f2b5270db5453106cba43e7746524fe69",
+  "schema_version": 64,
+  "related": {
+    "files": 6, "collected": 179, "executed_calls": 179, "passed": 179,
+    "new_cases": 22, "existing_cases": 157, "phases_passed": 537,
+    "junit_seconds": 153.226, "failures": 0, "errors": 0, "skipped": 0,
+    "warnings": 2, "pytest_exit": 0, "driver_exit": 0,
+    "source_files": 4013, "source_unchanged_during_test": true
+  },
+  "whole_project": {"collected": 0, "executed": 0},
+  "excluded_candidates": [{"passed": 2, "failed": 14, "exit": 1}, {"passed": 17, "exit": 0}, {"passed": 177, "exit": 0}],
+  "static_checks": {"ruff_exit": 0, "format_exit": 0, "mypy_exit": 0, "design_exit": 0, "OpenAPI_check_exit": 0, "diff_check_exit": 0, "requirement_rows": 268, "original_document_hashes_checked": 11, "local_links_checked": 7412},
+  "actual_original_node_inspection": {
+    "source_id": "36538c09-0b09-4b98-8331-0a7a1e5b9255",
+    "session_id": "82757bc8-19ff-4b40-adfe-989be38c3e30",
+    "product_lineage": "gpu-platform-pilot-release-v0235",
+    "original_outbox_sha256": "38f50348d886fc60c91743c93fdf2bb9f42c0de17febf6150072fdba1c56faaf",
+    "retained": 16, "acknowledged": 16, "archive_witness_count": 16,
+    "terminal_Gap_LocalClose_preserved": true,
+    "private_key_content_read": false,
+    "raw_or_envelope_or_key_exported": false,
+    "source_mutations": 0,
+    "current_central_registration_or_archive_semantics_accepted": false,
+    "GPU_or_accounting_authority": false
+  },
+  "actual_transfer": {
+    "auto_review_rejected": true,
+    "command_started": false,
+    "destination_created": false,
+    "registration_bytes": 871, "outbox_bytes": 81920,
+    "destination": "/tmp/gp-pilot-backup.DvNr1xk7/current062-capture/source365-custody-cf78cd8",
+    "missing_authority": "Explicit human approval of this raw/ACK payload and destination",
+    "workaround_attempted": false,
+    "actual_custody_capture_accepted": false
+  },
+  "local_only": {
+    "capture_verify_CLI": true, "original_signature_and_ACK_verifier_reused": true,
+    "concurrent_writers": 4, "abrupt_child_exit": 73,
+    "partial_adoption_or_overwrite": false, "private_key_copied": false,
+    "current_registration_validated": false, "writer_quiescence_proven": false,
+    "central_database_binding_accepted": false, "external_joint_recovery_accepted": false,
+    "unknown_state_release_authorized": false, "normal_process_start_allowed": false
+  },
+  "audit": {
+    "path": "/tmp/gp-source-custody.Ifw1LflE/audit-strict-result.json",
+    "sha256": "641f1735c394c109f103dce1b607a92b75d52678cc5f29583e357b701dc34eee",
+    "raw_references": 115, "earlier89_prior29_external6_preserved": true
+  },
+  "preserved35DB_contact": false,
+  "SQL_lock_original11_frozen_material_changed": false,
+  "new_custody_code_deployed": false,
+  "first_release_complete": false,
+  "next": ["Explicit raw/ACK export authorization and fresh same-source custody capture/verify", "Same historical DB/archive/key-reference/epoch/revocation joint recovery", "P1 real LWS/GPU settlement, P2 live journey, reviewed supply and P3 full RC acceptance"]
+}

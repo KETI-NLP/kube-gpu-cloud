@@ -1,4 +1,12 @@
-# v0.829 후속 현재 — 읽기 전용 관측 archive 복구 검사·실제 사본0행 구분
+# v0.829 후속 현재 — 원래 source 노드 내부 재검증·로컬 custody CLI
+
+[계약·실제/로컬/차단 구분·다음 개발/시험](observation-outbox-custody.md) · [검증](../evidence/observation-outbox-custody-2026-10-23.json).
+
+현재 대상/권한·기존 RO helper를 재검사하고 과거235 source365를 노드 안에서 기존 검증기로 읽어 원문16/ACK16/witness 개수16·원래 SHA38f50348·Gap/LocalClose 보존을 확인했다. raw/key 반출·source/GPU/DB/권한 변경0이다. registration871B/outbox81920B의 로컬 반출은 구체 payload/목적지 승인 부재로 자동 검토 거절·명령 미실행/목적지 미생성이며 우회하지 않았다. 과거235 원문을 현재580/064의0행이나 새 LWS 권위로 옮기지 않았다.
+
+독립 로컬 `observation_outbox_backup capture|verify`는 기존 서명/ACK 검사·원래 byte/hash/inode 비교와 O_EXCL/fsync 사본/키 없는 재검증을 구현했다. source/key/서명/회계·network/ACK 쓰기0다. canonical receipt 타입 경계 보정 뒤 최신6파일 **179수집/179 call/179통과**(신규22/기존157)·537phase·JUnit153.226초·실패/오류/skip0·경고2·원래 exit0·source4013 동일/새 PG 종료다. 후보2/14실패·중간17/이전177 합산0·전체0·감사115/이전89/직전29+외부6 보존·생산1/TEST1 추가/실제 image 미포함이다. 다음은 명시 반출 승인 후 같은 source의 실제 custody·과거 DB/archive/epoch/철회 계보 공동 복구, P1 적격 복구/구체 위험 분리→실제 LWS/GPU 비영 정산·다중노드/P2 live 여정·검토 공급·P3 장애/custody/RPO-RTO/최종 전수/RC다. **첫 배포판 미완료**다.
+
+# v0.829 후속 이력 — 읽기 전용 관측 archive 복구 검사·실제 사본0행 구분
 
 [계약·서명/DB 결속·실제 조사/로컬 시험·다음 개발/시험](restore-observation-archive-audit.md) · [검증](../evidence/restore-observation-archive-audit-2026-10-23.json).
 

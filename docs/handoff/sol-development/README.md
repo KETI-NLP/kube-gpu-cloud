@@ -1,6 +1,12 @@
 # GPT-5.6-Sol High 개발 인계서
 
-## v0.829 후속 현재 — 관측 archive 읽기 전용 복구 CLI·관련164
+## v0.829 후속 현재 — 원래 source 노드 내부 검증·custody CLI·관련179
+
+[계약·실제/로컬/차단 구분·다음 개발/시험](../../design/observation-outbox-custody.md) · [검증](../../evidence/observation-outbox-custody-2026-10-23.json).
+
+실제 과거235 source365의 노드 내부16원문/16ACK/16witness·원래 digest/Gap 보존을 확인했다. raw/key 반출0이며 실제 copy는 구체 payload·목적지 승인 부재로 안전 검토 거절·미실행이다. 독립 로컬 custody capture/verify와 canonical 타입 경계를 포함한 관련179수집/call/통과(신규22)·source4013 동일/새 PG 종료·전체0·감사115/이전89/직전29+외부6 보존이다. 새 생산1/TEST1은 실제 image 미포함이다. 다음은 명시 승인→실제 같은 source custody/과거 DB/archive/epoch/철회 계보 공동 복구, P1 적격 복구/위험 분리·LWS/GPU 비영 정산/P2 live 여정·검토 공급·P3 장애/custody/RPO-RTO/최종 전수다. 첫 배포판 미완료다.
+
+## v0.829 후속 이력 — 관측 archive 읽기 전용 복구 CLI·관련164
 
 [계약·실제0행/로컬 서명 양성·다음 개발/시험](../../design/restore-observation-archive-audit.md) · [검증](../../evidence/restore-observation-archive-audit-2026-10-23.json).
 

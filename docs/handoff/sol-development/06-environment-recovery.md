@@ -1,6 +1,14 @@
 # 06 — 환경·보존·실제 시험·장애 복구 인계
 
-## v0.829 후속 현재 — 실제 사본0행·원문을 만들지 않는 복구 검사
+## v0.829 후속 현재 — 원래 source 보존·반출은 미실행
+
+[현재 대상·공식 로컬 보존/미수용 조건·다음 개발/시험](../../design/observation-outbox-custody.md) · [검증](../../evidence/observation-outbox-custody-2026-10-23.json).
+
+workstation1 UID/boot·기존 helper96d9acc1/같은 image/container/restart1·RO host root·현재 exec를 확인했다. `/var/lib/gpu-platform/boundary-observer/36538c09-0b09-4b98-8331-0a7a1e5b9255`의 owner10001/private key-reference metadata·registration/outbox pin은 같고 기존 노드 내부 검사에서 원문16/ACK16/witness16·SHA38f50348/Gap이 보존됐다. private key는 lstat만 했고 raw/envelope/key 반출0다. 이는 과거235 계보이며 현재580에 채택하지 않았다.
+
+실제 반출 대상 두 파일/목적지의 명시 승인 부재로 copy는 자동 거절·명령 미실행이다. `/tmp/gp-pilot-backup.DvNr1xk7/current062-capture/source365-custody-cf78cd8`도 미생성이다. 다른 도구/목적지로 우회하지 않는다. 승인 뒤 현재 pin/hash/권한부터 재검사하며 옛 guard를 새 HEAD에 강제로 맞춰 재사용하지 않는다. private 감사 `/tmp/gp-source-custody.Ifw1LflE/audit-strict-result.json` SHA `641f1735c394c109f103dce1b607a92b75d52678cc5f29583e357b701dc34eee`/115자료·이전89/직전29/외부6 보존·관련179/전체0·새 PG 종료다. 기존 DB/host 설정/GPU/권한·Unknown·보존35DB 변경0이다. 다음은 실제 같은 source custody→과거 DB/archive/epoch/철회 공동 복구, P1/P2 실제 실행·비영 정산과 검토 공급·P3 장애/custody/RPO-RTO·최종 전수/RC다.
+
+## v0.829 후속 이력 — 실제 사본0행·원문을 만들지 않는 복구 검사
 
 [안전 경계·공식 검사/미수용 조건·다음 개발/시험](../../design/restore-observation-archive-audit.md) · [검증](../../evidence/restore-observation-archive-audit-2026-10-23.json).
 

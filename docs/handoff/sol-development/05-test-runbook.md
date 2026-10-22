@@ -1,6 +1,14 @@
 # 05 — 개발·시험·빌드·증거 기록 실행 안내
 
-## v0.829 후속 현재 — 관측 archive read-only/복구 CLI·관련164
+## v0.829 후속 현재 — 원문 custody·관련179
+
+[공식 CLI·실패/경쟁/새 process·실제 검사와 차단](../../design/observation-outbox-custody.md) · [검증](../../evidence/observation-outbox-custody-2026-10-23.json).
+
+최신6파일179수집/179 call/179통과(신규22/기존157)·537phase·JUnit153.226초·실패/오류/skip0·경고2·원래 pytest/driver exit0다. `/tmp/gp-source-custody.Ifw1LflE/final-strict/command.json`·collection/phases/JUnit/source4013 동일·새 `/tmp/gsc-test.9KQ06nXC` pidfile0을 대조했다. 후보2통과/14실패는 bytes/text decoder 혼동을 strict bytes decoder로 보정했고 중간17/이전177도 최종에 합산하지 않았다. 전체0이다.
+
+신규22는 합성 서명/ACK·Gap 보존·원래 파일 불변·키 없는 새 CLI,4경쟁자 하나의 출력, 실제 child exit73/partial 거절/새 capture, ENOSPC/fsync/drift·변조/sidecar/hardlink/입력·경로 겹침/FIFO 교체 및 false/0·정수/float canonical receipt 교체 거절이다. 별도 actual은 노드 내부16/16/16·digest/Gap 검증만이며 raw/key 반출이나 실제 custody 성공이 아니다. 실제 복사 명령은 안전 검토 거절로 실행되지 않았다. 다음은 명시 승인·실제 같은 source custody/계보 공동 복구·P1/P2 여정·검토 공급·P3 장애/전수다.
+
+## v0.829 후속 이력 — 관측 archive read-only/복구 CLI·관련164
 
 [계약·공식 CLI·실패/경쟁/새 process·증거 구분](../../design/restore-observation-archive-audit.md) · [검증](../../evidence/restore-observation-archive-audit-2026-10-23.json).
 

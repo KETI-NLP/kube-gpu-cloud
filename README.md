@@ -2,6 +2,12 @@
 
 ## 현재 상태
 
+최신 [원래 outbox 보존 CLI](docs/design/observation-outbox-custody.md)는 기존 서명/ACK 검증과 원본 불변·독립 사본/키 없는 재검증을 재사용한다. 관련 **179수집/call/통과**(신규22)·전체0다. 실제 노드 내부 원문16/ACK16/witness16·Gap/digest 보존은 확인했지만, 민감 원문 반출은 명시 payload/목적지 승인 부재로 자동 거절·미실행이다. 새 CLI는 실제 image 미포함이다. [검증](docs/evidence/observation-outbox-custody-2026-10-23.json).
+
+다음은 명시 승인 후 실제 같은 source custody/과거 DB·archive·epoch/철회 계보 공동 복구, P1 위험 분리·실제 LWS/GPU 비영 정산/P2 live 여정, 검토 공급·P3 장애/custody/RPO-RTO·최종 전수/RC다. **첫 배포판 미완료**다.
+
+## 직전 archive 복구 검사 이력
+
 최신 [관측 archive 복구 검사](docs/design/restore-observation-archive-audit.md)는 생성/수리/쓰기 없는 archive 모드와 공식 CLI에서 기존 DB·서명·등록/receipt 결속을 대조한다. 관련 **164수집/call/통과**(신규25)·전체0다. 실제064/과거062 사본의 관측 행은0이며 외부 원문 복구 성공이 아니다. 새 source는 실제 image 미포함이다. [검증](docs/evidence/restore-observation-archive-audit-2026-10-23.json).
 
 다음은 원래 실제 원문·키 reference/epoch·철회와 DB 계보 공동 복구, P1 물리 위험 분리·실제 LWS/GPU 비영 정산/P2 live 여정, 검토 공급·P3 장애/custody/RPO-RTO·최종 전수/RC다. **첫 배포판 미완료**다.

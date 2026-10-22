@@ -1,6 +1,14 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
-## v0.829 후속 현재 — archive 복구 검사 구현·실제 원문 공동 복구 잔여
+## v0.829 후속 현재 — 원래 source 보존 확인·실제 반출 승인 잔여
+
+[계약·진척·차단·다음 개발/시험](../../design/observation-outbox-custody.md) · [검증](../../evidence/observation-outbox-custody-2026-10-23.json).
+
+source365의 실제 노드 내부 서명/ACK/head 검사와 원문16/ACK16/witness 개수16·원래 digest/Gap 보존을 확인했다. raw/key 반출0이며 실제 복사는 자동 검토에서 구체 payload/목적지 승인 부재로 미실행이다. 로컬 custody capture/verify·실패/4경쟁자/exit73/새process·canonical JSON 타입 경계는 관련179통과(신규22)/전체0다. 새 생산 source1/TEST1은 실제 image 미포함이다.
+
+다음은 registration871B/outbox81920B의 승인 목적지 보존에 대한 명시 승인→현재 재검사·실제 custody 수용이다. 과거235 DB/archive·키reference/epoch·철회/미결 명령과 같은 계보로 공동 복구한다. 현재580/0640행이나 새 source/tenant/SQL로 우회하지 않는다. P1 적격 원래 물리 복구/구체 위험 분리→같은 LWS/GPU 비영 중앙 정산·다중노드/P2 live 전체 여정, 검토 공급·P3 지원 범위/동시·in-flight·운영 자격/custody/RPO-RTO·최종 전수/runbook/RC는 남는다. 첫 배포판 미완료다.
+
+## v0.829 후속 이력 — archive 복구 검사 구현·실제 원문 공동 복구 잔여
 
 [구현·실제 사본0행/로컬 양성 구분·다음 개발/시험](../../design/restore-observation-archive-audit.md) · [검증](../../evidence/restore-observation-archive-audit-2026-10-23.json).
 
