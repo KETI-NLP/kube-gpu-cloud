@@ -145,3 +145,41 @@ def test_same_COMMIT_backing_aliases_keep_original_holder_and_Gap_boundaries(
         assert seen == [h.last_user_task_view]
         s["port"]["live"] = False
         assert h.retain(expected_head="0" * 64) == raw and h.last_user_task_view is seen[0]
+
+
+@pytest.mark.parametrize("lose_after_selection", [False, True])
+def test_same_COMMIT_callback_graph_preserves_original_backings_holder_and_Gap(
+    window, monkeypatch, lose_after_selection
+):
+    import test_user_backing_selection as backings
+    from test_user_resource_selection import material
+
+    monkeypatch.setattr(backings, "material", material)
+    original = selection.select
+    seen = []
+
+    def observe(*args, **kwargs):
+        view = original(*args, **kwargs)
+        (linked,) = view.backing_observations
+        assert {row.kind for row in linked.resources} == {
+            "system-pages",
+            "contiguous-pages",
+            "import",
+            "SGT",
+            "DMA",
+        }
+        original_graph = args[0].files.buffers.graph
+        assert all(
+            link.original is row
+            for link, row in zip(view.resource_observations, original_graph.resources, strict=True)
+        )
+        assert any(link.native_invocation_selected is None for link in view.resource_observations)
+        assert not view.physical_authority and not linked.backing_identity_verified
+        seen.append(view)
+        return view
+
+    monkeypatch.setattr(selection, "select", observe)
+    test_same_COMMIT_backing_aliases_keep_original_holder_and_Gap_boundaries(
+        window, monkeypatch, lose_after_selection
+    )
+    assert len(seen) == 1

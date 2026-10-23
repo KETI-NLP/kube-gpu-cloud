@@ -1,6 +1,12 @@
 # GPT-5.6-Sol High 개발 인계서
 
-## v0.829 후속 현재 — 사용자 Root/reference·기존 backing 의무 연결
+## v0.829 후속 현재 — 원래 callback graph·사용자 backing 연결
+
+[구현·실패/재시작·다음 개발/시험](../../design/original-user-resource-selection.md) · [증거](../../evidence/original-user-resource-selection-2026-10-23.json).
+
+기존 page/import/SGT/DMA graph와 backing 의무를 같은 원래 native reference origin으로 연결했다. 외부 alias·task-only/미결속/실패·Raw/Gap/기존 회계 보존·관련292수집/실행/통과(신규34)/전체0·새 /tmp fixture 정리·새 원문의 로컬 API/archive/ACK/비영 hold 보호를 검증했다. 실제 cluster/GPU/제품/Unknown 변경·TLS/mTLS 전송0이다. 다음은 원래 getter/birth/file/exporter·외부 FD/VMA/위임/지연 수명 연결과 누락/재사용/현재성/재시작 시험, 독립 backing/GSP/end/fence·승인된 위험 분리다. 실제 LWS/GPU 비영 정산·다중노드/P2 live·P3 운영/최종 전수/RC와 **첫 배포판은 미완료**다.
+
+## v0.829 후속 이력 — 사용자 Root/reference·기존 backing 의무 연결
 
 [구현·실패/재시작·다음 개발/시험](../../design/original-user-backing-selection.md) · [증거](../../evidence/original-user-backing-selection-2026-10-23.json).
 

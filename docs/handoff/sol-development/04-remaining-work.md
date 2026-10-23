@@ -1,6 +1,14 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
-## v0.829 후속 현재 — backing 의무 연결 완료·다음 원래 callback graph
+## v0.829 후속 현재 — callback graph 연결 완료·다음 외부 FD/VMA 수명
+
+[구현·경계·실패/경쟁/재시작·다음 작업](../../design/original-user-resource-selection.md) · [검증](../../evidence/original-user-resource-selection-2026-10-23.json).
+
+원래 page/import/SGT/DMA callback을 정밀 reference origin과 기존 backing에 연결했다. 외부 alias·task-only/미결속/실패·원래 parent/반환 flag·Raw/Gap/기존 회계를 보존한다. 새 원문의 로컬 API/archive/ACK·비영 hold 보호를 포함해 관련292수집/실행/통과(신규34)/전체0·새 /tmp fixture 정리·초기/중간 후보 합산0·실제 cluster/제품/Unknown 변경0다. 실제 TLS/mTLS 전송·GPU 비영 정산/반환 backend 수용은 아니다.
+
+다음 P1-O3/R2는 원래 DMA-BUF getter/birth/file/exporter 수명과 callback/backing 연결, 외부 FD/VMA/위임/지연 완료 보완이다. 알려진/미관측 birth·서로 다른 반환·외부 alias/FD 전달·재사용/누락/실패·현재성/holder 상실·재시작을 시험한다. 실제 수집은 현재 환경/공개 ABI/관측 가능성과 추가 hook/host 영향을 기존 승인 범위와 대조한다. 이어 독립 backing/GSP completion/end/fence·물리/제어/예산 분리→실제 LWS/GPU 비영 중앙 정산·지원 다중노드/P2 live→P3 운영 공동 복구/동시·in-flight·최종 전수/runbook/RC다. 완료 Root/backing/callback 연결·미지원 hook/ALL/서비스 중지·동일 방향 재승인·새 tenant/SQL 우회를 반복하지 않으며 첫 배포판 미완료다.
+
+## v0.829 후속 이력 — backing 의무 연결 완료·다음 원래 callback graph
 
 [구현·경계·실패/경쟁/재시작·다음 작업](../../design/original-user-backing-selection.md) · [검증](../../evidence/original-user-backing-selection-2026-10-23.json).
 

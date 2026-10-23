@@ -1,6 +1,14 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
-## v0.829 후속 현재 — 기존 backing 의무 재사용·외부 alias 보존
+## v0.829 후속 현재 — 기존 callback graph/의무 재사용·외부 수명 잔여
+
+[구현·실패/경쟁/재시작·다음 개발/시험](original-user-resource-selection.md) · [검증](../evidence/original-user-resource-selection-2026-10-23.json).
+
+기존 page/import/SGT/DMA graph와 정밀 reference/BackingObligation을 같은 원래 invocation/generation으로 연결했다. 외부 alias·task-only/미결속/실패를 버리지 않고 원래 객체·COMMIT/current/holder·Raw/Gap·archive/ACK/기존 회계를 유지한다. 관련292통과(신규34)/전체0·새 원문의 로컬 API/archive/ACK/비영 hold 보호·실제 cluster/제품/Unknown 변경0·새 source/hook/권위0다. 실제 TLS/mTLS 전송·GPU 정산/반환 수용으로 세지 않는다.
+
+다음 P1은 원래 getter/birth/file/exporter 수명과 외부 FD/VMA/위임/지연 완료 연결·누락/재사용/실패/현재성/재시작 및 적격 실제 수집 지점 확인이다. 이어 독립 backing/GSP completion/end/fence·승인된 물리/제어/예산 분리→실제 LWS/GPU 비영 중앙 정산·다중노드/P2 live→P3 운영 공동 복구/동시·in-flight·최종 전수/runbook/RC다. 완료 callback 연결·미지원 hook/ALL/서비스 중지·동일 방향 재승인·새 tenant/SQL 우회를 반복하지 않으며 첫 배포판 미완료다.
+
+## v0.829 후속 이력 — 기존 backing 의무 재사용·외부 alias 보존
 
 [구현·실패/경쟁/재시작·다음 개발/시험](original-user-backing-selection.md) · [검증](../evidence/original-user-backing-selection-2026-10-23.json).
 

@@ -101,6 +101,53 @@ def test_original_S1_Raw_publisher_API_and_archive_keep_exact_Root_frames(delive
     assert not root.firmware_completion_verified and not root.physical_authority
     assert "typed-firmware-root-free-response-unresolved" in root.unresolved
     history.close(reason="Planned", expected_head=history.recorder.journal.state()["head"])
+    _roundtrip(s, h, tmp_path, original)
+
+
+@pytest.mark.parametrize("installed", [False, True], indirect=True)
+def test_callback_graph_same_Raw_API_archive_ACK_keep_nonzero_Credit(
+    delivery, h, tmp_path, monkeypatch, submit
+):
+    import derived_user_window_fixtures as materials
+    from gpu_platform.application.scheduler import Scheduler
+    from test_credit_execution import setup as credit_setup
+    from test_quota_accounting import prepared as credit_prepared
+    from test_user_resource_selection import material
+
+    original_material = materials.material
+    monkeypatch.setattr(
+        materials,
+        "material",
+        lambda mode, scope: (
+            material(scope) if mode == ROOT_FREE_MODE else original_material(mode, scope)
+        ),
+    )
+    s = delivery
+    history = s["history"]
+    assert invoke(s, "start")["native_invoked"]
+    history.retain(expected_head=history.recorder.journal.state()["head"])
+    view = history.last_user_task_view
+    (backing,) = view.backing_observations
+    assert {row.kind for row in backing.resources} == {
+        "system-pages",
+        "contiguous-pages",
+        "import",
+        "SGT",
+        "DMA",
+    }
+    assert any(link.native_invocation_selected is None for link in view.resource_observations)
+    assert any(link.native_invocation_selected is False for link in view.resource_observations)
+    assert not view.accounting_eligible and not view.physical_authority
+    original = history.recorder._entry(ROOT_FREE_MODE)["raw"]
+    history.close(reason="Planned", expected_head=history.recorder.journal.state()["head"])
+    credit_setup(h)
+    assert Scheduler(h.db.uow, h.runtime).admit(
+        credit_prepared(h, submit, "callback-window-credit")
+    )
+    _roundtrip(s, h, tmp_path, original, nonzero=True)
+
+
+def _roundtrip(s, h, tmp_path, original, *, nonzero=False):
     s["publisher"].copy()
     retained = [json.loads(row[0]) for row in s["box"].c.execute("SELECT raw FROM batches")]
     rows = sorted(
@@ -113,6 +160,8 @@ def test_original_S1_Raw_publisher_API_and_archive_keep_exact_Root_frames(delive
     remote = ArchiveRemote(h, registered)
     tables = ("ledger", "credit_holds", "reservations", "quota_buckets")
     before = {table: query(h, f"SELECT * FROM control.{table}") for table in tables}
+    if nonzero:
+        assert before["credit_holds"][0]["initial_microcredits"] > 0
     assert s["box"].flush(remote, verify_archives=True)["acknowledged"] == len(retained)
     stored = [
         json.loads(bytes(row["raw"]))

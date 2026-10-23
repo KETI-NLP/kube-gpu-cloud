@@ -5,9 +5,11 @@ invoker/client is foreign or before the user cut. Failed/unbound native work
 remains unresolved; filtering cannot manufacture complete GPU inventory.
 """
 
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
 
 from gpu_platform_agent import rm_allocation_inventory as allocation
+from gpu_platform_agent import rm_native_graph_decode as graph
+from gpu_platform_agent.rm_native_graph_program import KINDS
 from gpu_platform_agent.rm_root_free_decode import RootObservation
 from gpu_platform_agent.runtime_rm_cleanup_probe import check
 
@@ -26,10 +28,99 @@ class Reference:
 class Backing:
     obligation: allocation.BackingObligation = field(repr=False)
     references: tuple[Reference, ...] = field(repr=False)
+    resources: tuple[graph.TaskResource, ...] = field(default=(), repr=False)
     complete_alias_history: bool = field(default=False, init=False)
     backing_identity_verified: bool = field(default=False, init=False)
     physical_authority: bool = field(default=False, init=False)
     accounting_eligible: bool = field(default=False, init=False)
+
+
+@dataclass(frozen=True, repr=False)
+class ResourceLink:
+    original: graph.TaskResource = field(repr=False)
+    invoking_task_generation: tuple[str, int] | None
+    native_invocation_selected: bool | None
+    backing_origin: tuple[str, int] | None
+    backing_selected: bool
+    unresolved: tuple[str, ...]
+    complete_FD_VMA_history: bool = field(default=False, init=False)
+    backing_identity_verified: bool = field(default=False, init=False)
+    physical_authority: bool = field(default=False, init=False)
+    accounting_eligible: bool = field(default=False, init=False)
+
+
+def _resources(inventory, allocations, selected, backings):
+    """Use only the graph INSIDE this original decoded task/file lineage.
+
+    Native-created resources and their typed children retain the same original
+    reference origin, including foreign aliases. Task-only/preexisting/failed
+    work remains in the full view; never fill missing native edges by task/PID.
+    """
+    observed = inventory.files.buffers.graph
+    check(type(observed) is graph.RoutedInventory)
+    check(observed.allocations.native == allocations.native)
+    owned = allocations.references
+    epoch = owned.capture_epoch
+    bindings = {i.invocation: i.task_generation for i in inventory.tasks.invocations}
+    tasks = {t.generation for t in inventory.tasks.tasks}
+    origins = {b.origin_generation for b in allocations.backing_obligations}
+    references = {(epoch, r[0]): (epoch, r[3]) for r in owned.references}
+    chosen = {b.obligation.origin_generation for b in backings}
+    parents: dict[tuple[str, tuple[str, int]], graph.TaskResource] = {}
+    links = []
+    for row in observed.resources:
+        check(type(row) is graph.TaskResource and row.kind in KINDS)
+        check(row.generation[0] == epoch and 1 <= row.generation[1] <= 1024)
+        check(type(row.native_release_observed) is bool)
+        key = row.kind, row.generation
+        check(key not in parents)
+        if row.parent_kind is None:
+            check(row.parent_generation is None)
+            if row.kind in {"SGT", "DMA"}:
+                check(row.invocation is row.task_generation is None)
+        else:
+            allowed = {"SGT": {"import"}, "DMA": {"system-pages", "contiguous-pages", "SGT"}}
+            check(row.parent_kind in allowed.get(row.kind, set()))
+            parent = parents.get((row.parent_kind, row.parent_generation))
+            check(parent is not None)
+            assert parent is not None
+            check(
+                row.invocation == parent.invocation
+                and row.task_generation == parent.task_generation
+            )
+        parents[key] = row
+        origin = None
+        extra = []
+        if row.invocation is None:
+            check(row.task_generation is None or row.task_generation in tasks)
+            task, picked = row.task_generation, None
+            extra.append("resource-has-no-original-native-invocation")
+        else:
+            check(row.invocation in bindings and row.task_generation is None)
+            task, picked = bindings[row.invocation], row.invocation in selected
+            reference_origin = references.get(row.invocation)
+            if reference_origin is None:
+                extra.append("resource-has-no-established-native-reference")
+            elif reference_origin not in origins:
+                extra.append("native-reference-has-no-classified-backing-obligation")
+            else:
+                origin = reference_origin
+        links.append(
+            ResourceLink(row, task, picked, origin, origin in chosen, (*row.unresolved, *extra))
+        )
+    # Empty/missing callbacks never retire or discharge an original obligation.
+    result = tuple(
+        replace(
+            b,
+            resources=tuple(
+                link.original
+                for link in links
+                if link.backing_origin == b.obligation.origin_generation
+            ),
+        )
+        for b in backings
+    )
+    return result, tuple(links)
 
 
 def derive(inventory, allocations, roots, selected, count):
@@ -84,4 +175,5 @@ def derive(inventory, allocations, roots, selected, count):
     attempts = tuple(d for d in allocations.descriptors if d.invocation in selected)
     # Keep the WHOLE native unresolved list. A failed/unbound invocation may
     # have no reference/origin; absence of an obligation is not clean release.
-    return tuple(result), attempts, owned.unresolved
+    backings, resources = _resources(inventory, allocations, selected, result)
+    return backings, attempts, owned.unresolved, resources

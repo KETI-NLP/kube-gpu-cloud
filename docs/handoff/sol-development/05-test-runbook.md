@@ -1,6 +1,14 @@
 # 05 — 개발·시험·빌드·증거 기록 실행 안내
 
-## v0.829 후속 현재 — 원래 사용자 backing/alias·관련302
+## v0.829 후속 현재 — 원래 callback/backing·관련292
+
+[구현·증거 수준·다음 개발/시험](../../design/original-user-resource-selection.md) · [검증](../../evidence/original-user-resource-selection-2026-10-23.json).
+
+`/tmp/gp-user-resources-final.SptpDWtU` 관련11파일(전체10+별도 parametrized 함수1/4case) **292수집/292실행/292통과**(신규34/기존258)·876phase·JUnit1209.501초·실패/오류/skip0·기존 Starlette 경고2·원래 pytest/driver exit0다. source4049 전후 동일·새 /tmp PostgreSQL fixture teardown 성공/pidfile0·감사9e498844/raw729/초기11/중간116·직전647/도구161 보존이다. 초기55수집/2통과/1기대값 실패/52미실행·중간55통과·별도6개 비pytest probe는 보존/합산0·전체 프로젝트 수집/실행0·35DB 접촉0이다. 외부 import를 사용자 import로 요구한 TEST만 고쳤으며 제품 선별/gate 완화0다.
+
+신규28은 다섯 callback kind·다중/외부 alias·cut/반환/지연/누락/실패·task-only/미결속·정밀 policy·잘못된 원문/typed graph·4독자/새 process다. 신규4는 설치 fixture 두 모드의 같은 COMMIT/holder 상실 Raw/Gap 보존이며 신규2는 새 원문의 로컬 API(TestClient)/archive/ACK·비영 Credit hold 보호다. kernel/GPU/OCI/source/privileged-current·holder 상태는 TEST 어댑터이며 실제 TLS/mTLS 네트워크·pilot GPU 정산 수용0이다. 다음은 원래 getter/birth/file/exporter와 외부 FD/VMA/위임/지연 수명의 연결·재사용/현재성/재시작 및 적격 실제 관측 지점, 독립 backing/GSP/end/fence·위험 분리다.
+
+## v0.829 후속 이력 — 원래 사용자 backing/alias·관련302
 
 [구현·증거 수준·다음 개발/시험](../../design/original-user-backing-selection.md) · [검증](../../evidence/original-user-backing-selection-2026-10-23.json).
 

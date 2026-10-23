@@ -1,4 +1,12 @@
-# v0.829 후속 현재 — 사용자 Root/reference·기존 backing 의무 연결·관련302
+# v0.829 후속 현재 — 원래 callback graph·사용자 backing 연결·관련292
+
+[구현·경계·실패/경쟁/재시작·다음 개발/시험](original-user-resource-selection.md) · [검증](../evidence/original-user-resource-selection-2026-10-23.json).
+
+같은 원래 native reference origin의 page/import/SGT/DMA callback을 기존 backing 의무에 연결했다. 원래 객체/parent stamp·외부 alias·task-only/미결속/실패 관측을 보존하고, callback 반환이나 누락을 전체 FD/VMA/물리 반환으로 올리지 않는다. 새 원문의 로컬 API(TestClient)/archive/ACK와 비영 Credit hold 보존·기존 COMMIT/current/holder·Raw/Gap/legacy UserView·중앙 회계 경로를 회귀했다. 관련11파일(전체10+함수1) **292수집/292실행/292통과**(신규34)·전체0·source4049 동일·원래 exit0·새 /tmp fixture teardown 성공이다. 초기55/2통과/1기대값 실패·중간55/별도6 probe 보존/합산0·실제 cluster/제품/Unknown 변경0·실제 TLS/mTLS 전송0·새 source/hook/권위0다.
+
+다음 P1-O3/R2는 원래 DMA-BUF getter/birth/file/exporter 수명 연결·외부 FD/VMA/위임/지연 완료와 누락/재사용/현재성/재시작 시험 및 적격 실제 수집 지점 확인이다. 이어 독립 backing/GSP completion/end/fence·승인된 물리/제어/예산 분리→실제 LWS/GPU 비영 중앙 정산·지원 다중노드/P2 live→P3 운영 공동 복구/동시·in-flight·최종 전수/runbook/RC다. 완료 callback 선별·미지원 hook/ALL/서비스 중지·방향 재승인·Unknown 우회 반복0이며 **첫 배포판 미완료**다.
+
+# v0.829 후속 이력 — 사용자 Root/reference·기존 backing 의무 연결·관련302
 
 [구현·실패/경쟁/재시작·다음 개발/시험](original-user-backing-selection.md) · [검증](../evidence/original-user-backing-selection-2026-10-23.json).
 

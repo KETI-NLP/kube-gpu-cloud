@@ -1,0 +1,81 @@
+{
+  "base_commit": "c13f58835ed281ccff540b342e4c4b1c98cde890",
+  "schema": 64,
+  "scope": "P1-O3/R2-A: same original page/import/SGT/DMA callback graph to existing user backing obligations",
+  "implementation": {
+    "modified_agent_modules": 2,
+    "new_TEST_files": 1,
+    "extended_existing_TEST_files": 2,
+    "original_internal_RoutedInventory_and_same_native_batch_content_required": true,
+    "original_kind_epoch_generation_parent_invocation_task_preserved": true,
+    "copied_policy_refined_reference_origin_not_legacy_replay": true,
+    "original_callback_objects_and_backing_obligations_reused": true,
+    "whole_graph_retained_including_task_only_unbound_failed_and_foreign": true,
+    "missing_native_edge_is_None_not_false_user_membership": true,
+    "external_import_not_reclassified_as_user_import": true,
+    "parent_or_all_callback_returns_not_FD_VMA_or_physical_closure": true,
+    "same_COMMIT_between_existing_holder_cut_rechecks": true,
+    "holder_loss_keeps_Raw_Gap_without_new_view": true,
+    "legacy_UserView_type_and_fields_unchanged": true,
+    "new_sensor_source_hooks_scope_wire_API_SQL_accountant_or_gate": false
+  },
+  "related": {
+    "files": 11,
+    "whole_files": 10,
+    "additional_parametrized_functions": 1,
+    "collected": 292,
+    "executed": 292,
+    "passed": 292,
+    "new": 34,
+    "new_original_Raw_TEST_cases": 28,
+    "new_S1_TEST_cases": 4,
+    "new_API_archive_nonzero_hold_preservation_TEST_cases": 2,
+    "existing": 258,
+    "phases": 876,
+    "junit_seconds": 1209.501,
+    "failed": 0,
+    "errors": 0,
+    "skipped": 0,
+    "warnings": 2,
+    "original_pytest_exit": 0,
+    "original_driver_exit": 0,
+    "source_files_unchanged": 4049,
+    "fresh_tmp_PostgreSQL_teardown_passed_and_pidfiles_zero": true,
+    "synthetic_kernel_GPU_OCI_source_boundary_and_privileged_current_holder_adapter": true,
+    "actual_local_S1_implementation_outbox_DB_API_TestClient_archive_threads_and_new_decoder_process": true,
+    "real_TLS_mTLS_network_transport_runs": 0,
+    "nonzero_hold_preservation_is_not_same_execution_GPU_settlement_acceptance": true,
+    "actual_pilot_physical_or_accounting_authority": false
+  },
+  "excluded_candidates": {
+    "first": {
+      "collected": 55,
+      "passed": 2,
+      "failed": 1,
+      "not_executed": 52,
+      "reason": "TEST wrongly required foreign import in selected user's own import list; preserve original foreign observation/backing relation without changing user-call selection"
+    },
+    "intermediate": {"collected": 55, "passed": 55},
+    "separate_malformed_Raw_probe_cases_not_pytest_collection": 6,
+    "original_records_preserved_and_not_added": true
+  },
+  "whole": {"collected": 0, "executed": 0},
+  "actual_cluster": {
+    "runs_or_mutations": 0,
+    "old_unsupported_hooks_ALL_or_service_quiesce_retried": 0,
+    "DB149_Unknown180_requeried": false,
+    "new_wheel_image_install_or_rollout": 0,
+    "physical_or_fence_or_accounting_authority": false
+  },
+  "audit": {
+    "path": "/tmp/gp-user-resources-final.SptpDWtU/audit-result.json",
+    "sha256": "9e49884404142fe4e7d0d29ee1aaef6edaf698e3c7b679ec9a225fa85c2de409",
+    "raw_references": 729,
+    "initial_candidate_references": 11,
+    "intermediate_candidate_references": 116,
+    "prior647_and_tools161_preserved": true
+  },
+  "next": "Original DMA-BUF getter/birth/file/exporter lifetime connection and external FD-VMA/delegation/deferred closure with failure/currentness/restart tests and qualified live capture sites; independent backing/GSP/end/fence and approved physical/control/budget isolation, actual nonzero LWS/GPU accounting/multinode/P2 live and P3 recovery/full regression/RC remain",
+  "GB10_release_backend_accepted": false,
+  "first_release_complete": false
+}
