@@ -1,6 +1,16 @@
 # 05 — 개발·시험·빌드·증거 기록 실행 안내
 
-## v0.829 후속 현재 — 공개 VMA ABI·관련378·실제 선언/미실행 분리
+## v0.829 후속 현재 — 실제 ABI 코드 검증 완료·초기 mmap 로컬 구현·관련499
+
+[구현·실제/로컬 경계·다음 개발/시험](../../design/original-vma-mmap-attempts.md) · [검증](../../evidence/original-vma-mmap-attempts-2026-10-23.json).
+
+사용자가 승인한 정확14,599byte/SHA709c34cd 코드의 기존 Spark helper 자기 메모리 검증을 완료했다. current 권한/UID/boot 전후·공개 VMA/file/mm/ops 타입·고정 module pin 검사29명령 모두exit0다. 이전 거절/pending 요청은 이력으로 보존하며 현재 승인 대기가 아니다. 새 hook/BPF/perf/VMA 표본·GPU/설치/서비스/제품/DB/Unknown 변경0·source365 반출0이다.
+
+원래 live file/NVFP 전체 stamp·held file/mm 신원과 기존 native admission/seal/Gap를 재사용한 초기 mmap entry/성공·실패 반환 바이트코드 및 pointer 없는 행 판독기를 로컬 구현했다. 실패/pending/외부 작업자·NULL/opaque-private는 미확인으로 보존하고 CAS/한도/재사용/현재성 실패를 Gap로 남긴다. loader/capture/wire/source/중앙 회계 변경0이다. 관련17개 전체 TEST 파일 **499수집/499실행/499통과**(신규74/기존425)·1497phase·JUnit100.775초·source4062 동일·DB 시험0·전체0·후보41/직전378 합산0이다.
+
+다음 P1-O3/R2는 원래 VMA open/close paired generation·clone/외부 이력과 fork/FD 전달/주소 재사용·NUMA/peer_io/지연·실패/CAS/holder-current/재시작 시험이다. 같은 opaque pointer만으로 backing을 채택하지 않는다. 이어 같은 native seal/Raw COMMIT/사용자 backing 연결·실제 loader 적격성→독립 backing/GSP completion/end/fence·위험 분리→동일 실제 LWS/GPU 비영 중앙 정산·지원 다중노드/P2 같은 설치 여정→P3 운영 공동 복구/동시·in-flight·최종 전수/runbook/RC다. 완료 ABI 승인·driver/서비스/미지원 hook·SQL Unknown 우회를 반복하지 않으며 **첫 배포판 미완료**다.
+
+## v0.829 후속 이력 — 공개 VMA ABI·관련378·실제 선언/미실행 분리
 
 [구현·실제 선언/미실행 경계·다음 개발/시험](../../design/public-vma-abi-precondition.md) · [검증](../../evidence/public-vma-abi-precondition-2026-10-23.json).
 

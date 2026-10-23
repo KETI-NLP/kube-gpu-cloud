@@ -1,5 +1,7 @@
 # 공개 VMA ABI 사전조건과 실제 선언 확인
 
+후속 현재: 사용자가 정확한 코드/목적지를 승인한 뒤 동일 production 코드의 실제 Spark 메모리 검사29명령/exit0을 완료했다. 아래 pending/거절 내용은 당시 이력이며 현재 승인 대기가 아니다. 로컬 초기 mmap 구현·관련499와 남은 open/close/COMMIT 작업은 [후속 설계](original-vma-mmap-attempts.md)·[검증](../evidence/original-vma-mmap-attempts-2026-10-23.json)을 우선한다. 실제 새 hook/VMA 표본·GPU/DB 변경0·첫 배포판 미완료다.
+
 2026-10-23 KST · 기준 `34504a4` · v0.829 후속 · schema064. [검증](../evidence/public-vma-abi-precondition-2026-10-23.json).
 
 P1-O3/R2의 VMA 수집 선행조건을 구현하고 실제 공개 선언·현재 module pin을 확인했다. 이것은 VMA 수집기 완성이나 사용자 실행의 전체 FD/VMA·물리 반환/fence·회계 수용이 아니다. **첫 배포판은 미완료**다. 기존 [사용자 import/backing 연결](original-user-import-backing-lifetimes.md)·[v0.793 SCM 양상](original-user-import-lifetimes.md)은 보존·재사용하며 반복 관측으로 대체하지 않는다.
