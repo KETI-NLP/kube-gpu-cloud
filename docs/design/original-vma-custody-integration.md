@@ -2,6 +2,8 @@
 
 2026-10-23 KST · 기준 `74370f0` · v0.829 후속 · schema064. [검증](../evidence/original-vma-custody-integration-2026-10-23.json).
 
+후속: [미부착 VMA verifier 실제 검증](unattached-vma-verifier-qualification.md)에서 새 여섯 프로그램의 실제 커널 수용과 빈 의존 map14개/소유 정리를 확인했다. 본 단계의 로컬408 결과를 소급 변경하지 않으며, 전체 원래 capture의 부착·실제 VMA 표본·원래 source/S1 수용은 여전히 별도다.
+
 P1-O3/R2의 [초기 mmap·callback 세대](original-vma-callback-generations.md)를 기존 Root/native 수집·S1·사용자 뷰·중앙 원문 전송에 연결했다. **로컬 수집 포트/합성 커널·로컬 S1·TestClient 검증이며 실제 kernel verifier/attach·VMA 표본·TLS/mTLS/GPU·물리 반환/fence·같은 실제 LWS 비영 정산 수용은 아니다. 첫 배포판은 미완료다.** 제품 image build/import/rollout·실제 cluster 작업0이다.
 
 ## 명시적 새 프로파일, 옛 원문과 기본 경로 유지

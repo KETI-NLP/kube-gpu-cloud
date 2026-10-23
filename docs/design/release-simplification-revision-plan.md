@@ -1,6 +1,16 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
-## v0.829 후속 현재 — 같은 native seal·VMA Raw COMMIT/사용자 연결·고유408
+## v0.829 후속 현재 — 실제 미부착 VMA verifier6·관련490
+
+[구현·실제/로컬 경계·다음 개발/시험](unattached-vma-verifier-qualification.md) · [검증](../evidence/unattached-vma-verifier-qualification-2026-10-23.json).
+
+같은 Spark helper의 현재 권한/node/UID/boot·compiled/loaded module을 전후 확인해 빈 private 의존 map14개와 새 VMA 프로그램6개의 **실제 kernel verifier 수용·소유 FD 정리**를 완료했다. 고정40,843byte/SHA5112d919 코드·29명령 모두exit0다. 합성 Scope의 미부착 시험이며 hook/perf/link/pin·실제 VMA 표본·GPU 호출0, 제품 설치/호스트 파일/서비스/DB/Unknown 변경0·source365 반출0이다. 원래 source/S1·실제 capture·독립 allocation/end/fence·정산 수용이 아니다.
+
+production builder를 재사용한 운영자 전용 고정 시험과 실패/현재성/소유 정리를 구현했다. 코드 안정 뒤9개 전체 TEST 파일 **490수집/490실행/490통과**(신규49/기존441)·1470phase·JUnit113.826초·source4083 동일·원래 pytest/driver exit0·실패/오류/skip0·경고2다. DB/새 PG·전체 프로젝트 수집/실행0·후보49/직전 결과 합산0이다. 초기 plugin 환경 누락·수집 전exit1은 보존했다.
+
+다음 P1-O3/R2는 고정 제품 산출물의 전체 원래 parent48link와 추가6hook loader/부착·**arm 이후 원래 성공 file birth에서 실제 자기 VMA 표본→동일 native seal/Raw COMMIT/current·miss/소유 정리** 수용이다. 이전에 열린 actor FD를 나중에 채택하지 않고 필요 공급은 기존 불변 설치/CAS를 쓴다. 이번 미부착 검사를 반복하거나 GPU 반환으로 승격하지 않는다. 이어 독립 allocation/backing·GSP end/fence·위험 분리→동일 실제 LWS/GPU 비영 중앙 정산·지원 다중노드/P2 같은 설치 여정→P3 운영 공동 복구/동시·in-flight·최종 전수/runbook/RC다. **첫 배포판 미완료**다.
+
+## v0.829 후속 이력 — 같은 native seal·VMA Raw COMMIT/사용자 연결·고유408
 
 [구현·실제/로컬 경계·다음 개발/시험](original-vma-custody-integration.md) · [검증](../evidence/original-vma-custody-integration-2026-10-23.json).
 

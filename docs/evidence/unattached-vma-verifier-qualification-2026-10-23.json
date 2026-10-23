@@ -1,0 +1,72 @@
+{
+  "base_commit": "0be7cba5355cbe475157a72294bac3a4937d2c07",
+  "schema": 64,
+  "scope": "P1-O3/R2 actual unattached production VMA bytecode verifier and private dependency map qualification; not actual capture, custody or release acceptance",
+  "implementation": {
+    "new_operator_script": "scripts/runtime_vma_verifier_probe.py",
+    "existing_production_instruction_builders_reused": true,
+    "fixed_synthetic_scope_not_original_execution_evidence": true,
+    "UAPI_commands": [0, 5, 15],
+    "new_observer_source_API_CLI_SQL_or_accountant": false,
+    "cleanup_before_post_create_current_check": true,
+    "reverse_owned_cleanup_without_current_permission": true,
+    "failed_close_not_retried_or_reported_as_success": true
+  },
+  "actual": {
+    "root": "/tmp/gp-vma-verifier-actual.KExwljzB",
+    "remote_code_bytes": 40843,
+    "remote_code_sha256": "5112d91975de43765ec0d172db16174e94028c4b7cd4f2d06c1d283f585e003f",
+    "plan_sha256": "15f0e92cd0065236f5df94a9f7273fbe7affb4e27a3617c7b30713dcc7051a4b",
+    "helper_uid": "5a209c69-1b17-49fe-bf2c-6e3d564e8750",
+    "boot": "740756ad-e5bb-4547-8f43-85c3dba85604",
+    "kernel": "7.0.0-1019-nvidia",
+    "driver": "580.178.04",
+    "guard_and_execution_commands_all_exit0": 29,
+    "remote_exit": 0,
+    "stdout_bytes": 694,
+    "stderr_bytes": 0,
+    "empty_private_maps_qualified": 14,
+    "unattached_programs_accepted": ["mmap:return", "mmap:entry", "close:return", "close:entry", "open:return", "open:entry"],
+    "owned_map14_program6_FDs_closed": true,
+    "attached_hooks_perf_links_pins": 0,
+    "VMA_samples_GPU_calls": 0,
+    "product_install_cluster_objects_RBAC_host_files_services_DB_Unknown_mutations": 0,
+    "source365_export": 0,
+    "qualified_actual_original_native_capture": false
+  },
+  "related": {
+    "whole_files": 9,
+    "collected": 490,
+    "executed": 490,
+    "passed": 490,
+    "new": 49,
+    "existing": 441,
+    "phases": 1470,
+    "junit_seconds": 113.826,
+    "failed": 0,
+    "errors": 0,
+    "skipped": 0,
+    "warnings": 2,
+    "original_pytest_exit": 0,
+    "original_driver_exit": 0,
+    "source_files_unchanged": 4083,
+    "database_tests_or_new_PostgreSQL": 0
+  },
+  "whole": {"collected": 0, "executed": 0},
+  "excluded_candidates": {
+    "initial_missing_native_cache_environment_before_collection": {"collected": 0, "executed": 0, "exit": 1},
+    "candidate": {"collected": 49, "passed": 49, "added_to_final": false},
+    "prior_test_results_added_to_final": false
+  },
+  "audit": {
+    "path": "/tmp/gp-vma-verifier-final.Dc8KPtId/audit-result.json",
+    "sha256": "2d83510b92275a4dd041075abe5a465264b75da80fef98db4c215507ece5858c",
+    "raw_references": 20,
+    "actual_references": 38,
+    "candidate_references": 5,
+    "prior_audit_and_tools161_preserved": true
+  },
+  "physical_fence_or_accounting_authority": false,
+  "first_release_complete": false,
+  "next": "Fixed product artifact and original whole capture loader/6 VMA hooks plus post-arm original file birth and actual own VMA sample, same native seal/Raw COMMIT; then independent allocation/end/fence, actual P1 LWS/GPU settlement, P2 same-install journey and P3 operations/full RC"
+}
