@@ -36,6 +36,23 @@ ABI 추가 검토에서 [NVIDIA 공개 header](https://github.com/NVIDIA/go-nvml
 
 대상은 `test_runtime_rm_client_probe.py`, `test_runtime_first_driver_probe.py`, `test_runtime_gpu_driver.py`, `test_runtime_gpu_physical_fact.py`다. metadata cleanup·current 상실/응답 유실·격리 child/재시작·32경쟁자·잘못된 원문/물리 fact 거절을 기존 시험으로 회귀한다. emulator/TEST ELF/로컬 CPU/DB 양성을 실제 GPU authority로 합산하지 않는다. 전체 수집/실행0이다. 감사253참조와 직전78/도구161을 봉인·보존했고 SQL001..064/uv.lock·원본11/동결45·역사적 서명을 유지한다.
 
+## 후속 — 현재 root NVML ALL 기능 대조
+
+`2fcf0e6` 뒤 서비스 중지를 반복하지 않고 기존 양 노드 root helper에서 **ALL mode3만** 새로 읽었다. 현재 source의 `_Process`32바이트/`_Detail`24바이트 선언을 AST로 추출·SHA 대조하고, 실제 단일 root 소유/비쓰기 ELF 파일 hash·node/helper/container/boot/current 권한을 전후 검사했다. 자기 NVML init/shutdown만 수행했으며 새 GPU job·hook·source·DB/서비스 변경0이다. 생산의 original-native preflight/전체 권위 수용과는 별도 진단이다.
+
+| 현재 root 진단 | ALL 응답 | 목록/의미 |
+| --- | ---: | --- |
+| workstation1 / TITAN RTX / 610.43.02 | 0 | 4행·used/protected memory0, 독립 end/인프라 소유권/fence 수용은 아님 |
+| Spark / GB10 / 580.178.04 | 2 | Invalid Argument, 목록은 null이며 빈 목록으로 만들지 않음 |
+
+두 호출 모두 init/driver/count/handle/shutdown은0이고 driver/library hash와 boot를 확인했다. 따라서 현재 WS1의 ALL 기능은 읽을 수 있지만 Spark는 root에서도 같은 요청을 거절한다. 이는 [v629](spark-official-update-compatibility-v0629.md)의 차이를 최신580.178.04/root에서 재확인한 것이지 새 제품 기능 구현이나 과거 결과를 신규로 합산한 것이 아니다. GPU/driver/아키텍처가 동시에 달라 어느 한 요인의 완전한 인과 실험도 아니다.
+
+정확한 [580.178.04 공개 헤더](https://github.com/NVIDIA/nvidia-settings/blob/580.178.04/src/nvml.h)는 해당 mode를 compute/graphics/MPS로 설명하고 ALL enum을 선언하지 않는다. [최신 NVIDIA 헤더](https://github.com/NVIDIA/go-nvml/blob/main/pkg/nvml/nvml.h)는 ALL=3을 선언한다. main은 조회 시점 자료이며 해당580의 지원 증거가 아니다. 이 차이는 호환성 문제라는 해석을 뒷받침하지만, 공식 스택 외 driver 강제 교체·mode0/1/2 합집합·RM 결과 승격을 허용하지 않는다.
+
+초기 private 진단은 동적 class의 전역 `U` 이름 오류로 **NVML 초기화 전에 exit1**이었다. 그 기록45참조를 보존하고 새 진단 경로에서 class namespace/ELF byte 표기만 바로잡았다. 생산/TEST/검사 조건 변경0이며 최종 양 process exit0과 Spark API status2를 구분한다. 최종81참조·직전253/도구161을 보존했다. 이번 후속 pytest 수집/실행/통과0/0/0·직전160 재실행0이다. DB를 다시 읽지 않았으므로 위149지문/Unknown 대조는 직전 실제 검사 이력이다.
+
+현재 `physical_declaration`/`OriginalGPUReleaseSources`는 RM-only profile을 명시적으로 거절한다. 빠진 flag를 켜는 것으로 해결할 수 없다. 다음에는 **(A) 원래 적격 복구 입력 또는 이전 실행 재진입·물리/제어/예산 위험 분리를 갖춘 새 실행의 수용 범위**, **(B) GB10에서 현재 ALL을 대신할 완전성 입증 경로 또는 그 기능이 실제 지원되는 실행 범위**를 구분해야 한다. 둘 중 하나만 해결해 다른 조건도 충족됐다고 할 수 없다. A 없이 새 tenant/설치를 만들거나 B 없이 RM 진단을 반환 source에 연결하지 않는다.
+
 ## 다음 개발·시험
 
 **완료한 gdm/Ollama 승인·중지·원복과 이번 RM 진단을 다시 승인 대기/동일 반복 작업으로 등록하지 않는다.** 또 다른 driver 업그레이드나 전체 노드 재부팅을 다음 작업으로 추정하지 않는다.

@@ -1,6 +1,12 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
-## v0.829 후속 현재 — 승인된 두 서비스 quiesce/원복 실측·재승인 반복 해소
+## v0.829 후속 현재 — 원래 복구/수용 범위와 GB10 증거 호환성 분리
+
+[현재 root 대조·경계·다음 조건](spark-headless-quiesce-acceptance.md) · [검증](../evidence/spark-headless-quiesce-acceptance-2026-10-23.json).
+
+현재 root에서 WS1/610의 ALL0·4행/memory0과 Spark/580.178의 ALL2를 같은 ABI로 재확인했다. 서비스 중지/driver 교체 반복·생산/TEST/DB/source 변경0·pytest0/직전160 합산0이다. (A) 원래 적격 입력 또는 구체 위험 분리/새 수용 범위와 (B) GB10의 완전성 입증 경로/지원 실행 범위는 별개 조건이다. 부분 RM profile 승격·새 설치·SQL로 둘을 덮지 않는다. 이 재확인을 새 구현이나 물리 반환 수용으로 세지 않으며 첫 배포판은 미완료다.
+
+## v0.829 후속 이력 — 승인된 두 서비스 quiesce/원복 실측·재승인 반복 해소
 
 [실제 수용·경계·다음 개발/시험](spark-headless-quiesce-acceptance.md) · [검증](../evidence/spark-headless-quiesce-acceptance-2026-10-23.json).
 

@@ -1,6 +1,14 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
-## v0.829 후속 현재 — Spark 정상 quiesce/원복 완료·P1 독립 증거 잔여
+## v0.829 후속 현재 — 현재 root ALL 기능과 독립 수용 조건 구분
+
+[현재 root 기능 대조·실패/의미·다음 조건](../../design/spark-headless-quiesce-acceptance.md) · [검증](../../evidence/spark-headless-quiesce-acceptance-2026-10-23.json).
+
+실제 root/ABI32·24/ALL3만의 새 진단은 WS1/610 ALL0·4행/memory0, Spark/580.178 ALL2/목록null이다. 양쪽 metadata 종료0·서비스 중지 반복/GPU job/DB/source 변경0·이번 pytest0/직전160 합산0다. v629 기능 차이의 현재 재확인이며 생산 구현/전체 반환·fence/정산 수용이 아니다.
+
+다음은 (A) 원래 적격 입력 또는 이전 실행 재진입·물리/제어/예산 분리와 새 수용 범위, (B) GB10의 완전성 입증 가능한 독립 반환 경로/지원 실행 범위다. 두 조건을 서로 대체하지 않고 RM-only 거절을 flag 제거로 우회하지 않는다. 같은 실행의 전향적 S1/custody·실제 LWS/GPU 비영 중앙 정산·지원 다중노드/P2 live·P3 운영 복구/최종 전수/RC는 남는다. 첫 배포판 미완료다.
+
+## v0.829 후속 이력 — Spark 정상 quiesce/원복 완료·P1 독립 증거 잔여
 
 [실제 결과·의미/한계·다음 개발/시험](../../design/spark-headless-quiesce-acceptance.md) · [검증](../../evidence/spark-headless-quiesce-acceptance-2026-10-23.json).
 

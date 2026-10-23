@@ -1,4 +1,12 @@
-# v0.829 후속 현재 — 승인된 Spark quiesce·RM 진단·원복 완료
+# v0.829 후속 현재 — root ALL 기능 대조·독립 증거/수용 범위 잔여
+
+[현재 root 기능 대조·실패 보존·다음 조건](spark-headless-quiesce-acceptance.md) · [검증](../evidence/spark-headless-quiesce-acceptance-2026-10-23.json).
+
+서비스 중지를 반복하지 않은 실제 root/같은 ABI ALL3 진단에서 WS1/610.43.02는0·4행/계측 memory0, Spark/580.178.04는2/Invalid Argument·목록null이다. 양쪽 자기 metadata 종료0·현재 node/helper/container/boot/권한 확인·서비스/GPU job/source/DB 변경0이다. v629 차이의 최신 재확인이며 새 구현/물리 반환/fence·전체 P1 수용이 아니다. 이번 pytest0·직전160 재실행0·DB149지문/Unknown 검사는 직전 이력과 구분한다.
+
+다음은 (A) 원래 적격 복구 또는 구체 위험 분리·새 실행 수용 범위, (B) GB10의 완전성 입증 가능한 독립 증거 경로/지원 실행 범위를 분리해 해결하는 것이다. WS1 ALL 성공만으로 A/B·멀티노드 정산이 충족되지 않는다. RM-only를 source에 허용하거나 새 tenant/설치·SQL로 Unknown을 우회하지 않는다. 서비스 승인/driver 준비를 반복하지 않으며 첫 배포판은 미완료다.
+
+# v0.829 후속 이력 — 승인된 Spark quiesce·RM 진단·원복 완료
 
 [실제 중지/진단/원복·회귀·다음 개발/시험](spark-headless-quiesce-acceptance.md) · [검증](../evidence/spark-headless-quiesce-acceptance-2026-10-23.json).
 

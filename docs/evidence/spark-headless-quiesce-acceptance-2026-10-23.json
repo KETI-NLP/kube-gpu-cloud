@@ -63,6 +63,28 @@
     "raw_references": 253,
     "prior78_and_tools161_preserved": true
   },
+  "root_ALL_followup": {
+    "base_commit": "2fcf0e68148c6b175679711a015992680730abe8",
+    "mode": 3,
+    "Process_bytes": 32,
+    "Detail_bytes": 24,
+    "workstation1": {"driver": "610.43.02", "status": 0, "rows": 4, "nonzero_memory_rows": 0},
+    "spark": {"driver": "580.178.04", "status": 2, "rows": null},
+    "both_metadata_sessions_closed": true,
+    "current_node_boot_helper_container_and_exec_permissions_verified": true,
+    "service_stop_start_GPU_job_hook_source_DB_or_epoch_changes": 0,
+    "physical_or_fence_or_accounting_authority": false,
+    "production_TEST_changes": 0,
+    "pytest": {"collected": 0, "executed": 0, "passed": 0, "prior160_not_rerun": true},
+    "initial_private_runner_failure_before_NVML_initialization": true,
+    "audit": {
+      "path": "/tmp/gp-nvml-all-fixed.ZznHfUGg/audit-result.json",
+      "sha256": "732497a2bbf8f5f10bf867bb637534cd8e5963c7105f78e1a55b817c4f7ab41c",
+      "raw_references": 81,
+      "failed_raw_references": 45,
+      "prior253_and_tools161_preserved": true
+    }
+  },
   "remaining": "P1 independent allocation/inventory/end/fence and prospective S1/custody, eligible original recovery or concrete risk-isolated acceptance scope; actual nonzero LWS/GPU accounting/multinode, P2 live journey, P3 operational recovery/RC/full regression",
   "first_release_complete": false
 }
