@@ -1,6 +1,12 @@
 # 05 — 개발·시험·빌드·증거 기록 실행 안내
 
-## v0.829 후속 현재 — 실제 복구/원복 검증·새 pytest0
+## v0.829 후속 현재 — FIRST stdin·관련157 및 실제 수집
+
+[5전체파일·실패 이력·원래 terminal](../../design/first-input-stdin-transport.md) · [검증](../../evidence/first-input-stdin-transport-2026-10-23.json).
+기존 root-owned devsafe Python으로 최종157수집/157실행/157통과·471phase·JUnit62.101초·원래 pytest/driver exit0·skip/오류0·경고2다. 신규22/기존135이며 TEST 코드의 실제 로컬 stdin/child와 파일 경쟁/FD 정리·startup/current 회귀다. 최초확대157수집/call131/129통과/2실패/26setup 오류를 보존했고 제품 한도107바이트는 유지해 임시 소켓117→92바이트의 basetemp만 수정한 같은157개를 재검증했다. 후보48/과거 수를 더하지 않는다. source4119 동일·정적검사 통과·전체 프로젝트 수집/실행0·DB/새PG0이다.
+실제 새 boot 수집은966바이트 launcher/12030바이트 stdin·collector/driver exit0·37명령exit0이다. 전체 진단 로그149명령 중146exit0/3exit1과 별도 minimal3exit0을 pytest에 더하지 않는다. 최초 두 wrapper의 raw stderr 미보존 한계·후속 정확한 import-only argv의 nginx414 원문을 구분한다. actual source/S1/GPU/정산 양성 시험은 아니다. 다음 같은 원래 실행창/source/Raw/ACK·독립 증거/비영 GPU 정산과 P2/P3 필수 수용이 남는다.
+
+## v0.829 후속 이력 — 실제 복구/원복 검증·새 pytest0
 
 [원래 terminal·CAS·저장소 경계](../../design/spark-recovery-and-operand-restore.md) · [검증](../../evidence/spark-recovery-and-operand-restore-2026-10-23.json).
 실제 원복driver exit0·145기록+patch2=147명령exit0·원래3라벨 CAS1/서버dry-run1·operand3 Ready·서비스4와 core4/parent/Secret 전후 보존이다. 최초 healthy 전제 driver는 storage degraded에서 **쓰기 전 exit1**·로컬 wrapper는 cluster 호출 전 실패로 보존했다. 앞선 진단 포함driver209명령/별도조회6명령 exit0과 driver 실패를 구분한다.265참조 감사·source4116 동일·신규 pytest 수집0/실행0/통과0·전체/DB/새PG0·이전427 재실행/합산0이다. 두 volume RW2/attached는 전체 health·무결성/RPO/RTO 수용이 아니다. 다음 새 boot current/source·P1 실제 실행/정산과 P3 storage/복구 시험이 남는다.

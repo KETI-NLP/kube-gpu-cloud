@@ -1,4 +1,12 @@
-# v0.829 후속 현재 — Spark 새 boot 복구·GPU operand3 원복 완료
+# v0.829 후속 현재 — FIRST 읽기 수집 전송 보정·실제 새 boot 검증
+
+[구현·실패 원인·실제/로컬 경계·다음 개발/시험](first-input-stdin-transport.md) · [검증](../evidence/first-input-stdin-transport-2026-10-23.json).
+
+긴 exec 인자의 nginx414를 raw 진단으로 확인하고 기존 수집기에 **짧은 expected-SHA 고정 launcher+stdin**을 구현했다. 기존 current/소유/boot/manifest·원래 종료값 검사는 유지하고 nginx/RBAC/host 설정은 변경하지 않았다. 실제 새 boot1c87abbf에서966바이트 launcher/12030바이트 stdin·collector/driver exit0·37명령exit0으로 ARM890 payload890/manifest·PID1/kubelet metadata·core4/parent/Secret/helper 전후 보존을 확인했다. native root는 없음이며 **live original FD custody·source/S1/Raw/ACK/GPU/정산 수용은 아니다**. 외부 변경/DB/Unknown·추가 reset0이다.
+
+관련5전체파일 **157수집/157실행/157통과**(신규22)·471phase·JUnit62.101초·원래 pytest/driver exit0·정적검사 통과·source4119 동일이다. 최초157의129통과/2실패/26setup 오류는 TEST 임시 소켓117>107바이트 때문이며 같은 파일/nodeid·제품/TEST 그대로 basetemp만 줄여92바이트로 통과했다. 실패 이력/후보48을 합산하지 않는다. 감사214참조·전체 프로젝트/DB0이다. 다음 **P1-O3/R2**는 정상 admission/원래 FD 보유 실행창과 실제 source·같은 실행의 VMA/clone/S1/Raw/archive/headACK/재전송/current·독립 증거/비영 GPU 중앙 정산/다중노드다. 옛 owner/Unknown 우회·reset 반복0을 유지한다. 동일P2 및 P3 storage degraded/복구/최종 전수/RC가 남으며 **첫 배포판 미완료**다.
+
+# v0.829 후속 이력 — Spark 새 boot 복구·GPU operand3 원복 완료
 
 [실제 원복·저장소 경계·다음 개발/시험](spark-recovery-and-operand-restore.md) · [검증](../evidence/spark-recovery-and-operand-restore-2026-10-23.json).
 

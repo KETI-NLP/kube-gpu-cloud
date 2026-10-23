@@ -1,6 +1,11 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
-## v0.829 후속 현재 — 원래 operand 원복과 전체 저장소 수용 분리
+## v0.829 후속 현재 — 수집 전송 제약 보정·권위 조건 유지
+
+[계약·실제 검증·다음 개발/시험](first-input-stdin-transport.md) · [검증](../evidence/first-input-stdin-transport-2026-10-23.json).
+긴 공개 코드를 exec URL에 넣던 전송 결함은 expected SHA를 고정한 짧은 launcher/stdin으로 해결했다. nginx/권한/host 변경·중앙 image/capsule 재설치·새 회계기는0이다. 시험 임시 경로117바이트도 제품 소켓 한도107을 완화하지 않고 basetemp만 줄였다. 같은5전체파일157통과·실제 ARM890 새 boot 읽기 수집 exit0을 확보했지만 원래 live FD/source/S1/GPU 정산 권위로 올리지 않는다. 다음 P1 정상 admission/원래 실행창의 실제 source·독립 증거/정산→동일P2→P3 storage/복구/최종 전수/RC이며 첫 배포판 미완료다.
+
+## v0.829 후속 이력 — 원래 operand 원복과 전체 저장소 수용 분리
 
 [실제 원복·경계·다음 개발/시험](spark-recovery-and-operand-restore.md) · [검증](../evidence/spark-recovery-and-operand-restore-2026-10-23.json).
 새 boot에서 GPU identity query·서비스/current·중앙 제품을 확인하고, 기존 승인된 세 라벨만 CAS로 원복해 operand3 Ready를 수용했다. 원복에 불필요한 모든 volume healthy 전제는 실제 attached/running/RW2 가용 상태와 구분했으며 **degraded/설정3의 전체 건강·무결성/RPO/RTO를 수용하지 않았다**. 스토리지 쓰기/replica 축소·새 권위/회계기·추가 reset0이다. 접근 차단은 해소됐지만 옛 reset 결과/receipt는 새 boot의 source/fence가 아니다. 다음 원래 current/source·전향 실행창의 P1 실제 연결/정산→동일P2→P3 storage scheduling/복구·최종 전수/RC다. 새 pytest/전체/DB0·첫 배포판 미완료다.

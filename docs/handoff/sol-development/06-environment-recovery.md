@@ -1,6 +1,11 @@
 # 06 — 환경·보존·실제 시험·장애 복구 인계
 
-## v0.829 후속 현재 — 새 boot 복구·원래 operand3 원복 완료
+## v0.829 후속 현재 — 새 boot 설치 파일 읽기 대조·전송 경로 보정
+
+[실제 읽기·환경/권위 경계](../../design/first-input-stdin-transport.md) · [검증](../../evidence/first-input-stdin-transport-2026-10-23.json).
+새 boot1c87abbf에서 기존 helper/현재 exec 권한과 ARM890 prefix의 manifest/payload890·현재 PID1/kubelet·core4/parent/Secret 전후 보존을 읽기 확인했다. 긴 exec 코드의 nginx414는966바이트 SHA 고정 launcher/stdin으로 해결했으며 nginx/RBAC/host/PVC/DB/설치 변경0이다. `state/native-runc` 없음은 owner/FD가 아니며 옛 receipt·원래 Close/물리 반환/fence를 재구성하지 않는다. 설치 clone 보정/ARM891 공급0·source365 반출0·보존35DB 접근0·SQL001..064/lock/원본/동결/Raw·Gap·Unknown 변경0이다. 직전 storage RW2/degraded는 전체 건강·무결성 미수용으로 유지한다. 다음 정상 admission 가능한 원래 FD 보유/source 실행창과 P1 실제 연결·P3 storage/복구 검증이다.
+
+## v0.829 후속 이력 — 새 boot 복구·원래 operand3 원복 완료
 
 [현재 복구·실제/미수용 경계](../../design/spark-recovery-and-operand-restore.md) · [검증](../../evidence/spark-recovery-and-operand-restore-2026-10-23.json).
 기존 SSH/같은 Spark UID·Ready True·실제 새 boot1c87abbf에서 GPU580.178.04 identity query와 서비스4 active를 확인했다. 직접 reboot/reset·서비스 restart 없이 원래3라벨 CAS 원복/새 operand3 Ready·core4/parent/Secret 보존을 검증했다. 옛 reset 결과는 여전히 미확정이며 옛 boot/프로세스/서명 receipt를 새 boot에 채택하지 않는다. root binary SHA는 같지만 설치 prefix 전체 재검증/새 clone 코드 공급은 하지 않았다.

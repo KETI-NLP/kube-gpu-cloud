@@ -7,6 +7,7 @@ The subsequent ORIGINAL live frame must independently recheck and retain FDs.
 """
 
 import hashlib
+import inspect
 import json
 import os
 import stat
@@ -19,7 +20,69 @@ from gpu_platform_agent.runtime_cri_peer import KernelProcessHandle, ShimIdentit
 from gpu_platform_agent.runtime_daemon_process import runtime_handler_options
 from gpu_platform_agent.scoped_runc import directory_identity, file_identity, opened, path_parts
 from gpu_platform_agent.strict_json import decode_json
+from gpu_platform_evidence import canonical
 from gpu_platform_evidence.node_observation import sha, uuid
+
+MAX_PACKET = 2 * 1024**2
+
+
+def _source():
+    return inspect.getsource(sys.modules[__name__])
+
+
+def inputs(value):
+    """Detached read-only declaration, no file/process/credential effects."""
+    check(type(value) is dict and set(value) == {"prefix", "manifest_sha256", "boot_id"})
+    check(type(value["prefix"]) is str)
+    path_parts(value["prefix"])
+    sha(value["manifest_sha256"])
+    uuid(value["boot_id"])
+    prefix = Path(value["prefix"])
+    check(prefix.parent == Path("/var/lib/gpu-platform"))
+    check(prefix.name.startswith("runtime-pilot-") and len(prefix.name) <= 128)
+    return dict(value)
+
+
+def packet(value):
+    """Public current collector + declaration over stdin, never exec URL argv.
+
+    The caller retains its existing current/helper checks and original process.
+    No subprocess, credential, host file, source or execution owner is created.
+    """
+    value = inputs(value)
+    code = _source()
+    header = dict(code=code, sha256=hashlib.sha256(code.encode()).hexdigest())
+    body = canonical(value) + b"\n"
+    check(len(body) <= 4096)
+    wire = canonical(header) + b"\n" + body
+    check(len(wire) <= MAX_PACKET)
+    return wire
+
+
+def launcher():
+    """Short fixed carrier; SHA pins current collector, not untrusted wire code.
+
+    Source integrity is NOT authenticated source/S1 or execution authority.
+    Forward main's original 0/1 status; a clean carrier exit is not acceptance.
+    """
+    expected = hashlib.sha256(_source().encode()).hexdigest()
+    return f"""import hashlib,json,sys
+try:
+ raw=sys.stdin.buffer.readline({MAX_PACKET + 1})
+ if not raw.endswith(b'\\n') or len(raw)>{MAX_PACKET}:raise ValueError()
+ v=json.loads(raw[:-1])
+ if type(v)is not dict or set(v)!={{'code','sha256'}} or type(v['code'])is not str:raise ValueError()
+ if json.dumps(v,sort_keys=True,separators=(',',':'),ensure_ascii=True,allow_nan=False).encode()+b'\\n'!=raw:raise ValueError()
+ if v['sha256']!='{expected}' or hashlib.sha256(v['code'].encode()).hexdigest()!='{expected}':raise ValueError()
+ ns={{'__name__':'official_readonly_FIRST_input_collector'}}
+ exec(compile(v['code'],'<official-readonly-FIRST-input-collector>','exec'),ns)
+ status=ns['main']()
+ if type(status)is not int or status not in (0,1):raise ValueError()
+except Exception:
+ print('{{"error":"PreReservationTransportRejected"}}',flush=True)
+ raise SystemExit(1)
+raise SystemExit(status)
+"""
 
 
 def check(value):
@@ -111,14 +174,8 @@ def directory(path):
 
 
 def capture(value):
-    check(type(value) is dict and set(value) == {"prefix", "manifest_sha256", "boot_id"})
-    check(type(value["prefix"]) is str)
-    path_parts(value["prefix"])
-    sha(value["manifest_sha256"])
-    uuid(value["boot_id"])
+    value = inputs(value)
     prefix = Path(value["prefix"])
-    check(prefix.parent == Path("/var/lib/gpu-platform"))
-    check(prefix.name.startswith("runtime-pilot-") and len(prefix.name) <= 128)
     check(sys.prefix == str(prefix / "python") and os.getuid() == os.getgid() == 0)
     check(Path("/proc/sys/kernel/random/boot_id").read_text().strip() == value["boot_id"])
     manifest_path = prefix / "manifest.json"

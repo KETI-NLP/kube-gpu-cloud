@@ -1,6 +1,11 @@
 # GPT-5.6-Sol High 개발 인계서
 
-## v0.829 후속 현재 — Spark 새 boot 복구·operand3 원복
+## v0.829 후속 현재 — FIRST 수집 전송 보정·새 boot metadata 검증
+
+[구현·실제/로컬 증거·다음 개발/시험](../../design/first-input-stdin-transport.md) · [검증](../../evidence/first-input-stdin-transport-2026-10-23.json).
+긴 exec 인자의 nginx414를 짧은 expected-SHA 고정 stdin으로 보정했고 실제 새 boot ARM890 payload890/current metadata·core4/parent/helper 보존을 확인했다. 관련5전체파일157수집/실행/통과(신규22)·최초 실패와 소켓 경로 보정은 별도 기록했다. 전체/DB/외부 변경0·live original FD/source/S1/Raw/ACK/GPU/정산 권위는 아니다. 다음 P1 정상 admission/원래 실행창의 같은 source·독립 증거/비영 GPU 중앙 정산/다중노드→동일P2→P3 storage/복구/최종 전수/RC이며 첫 배포판 미완료다.
+
+## v0.829 후속 이력 — Spark 새 boot 복구·operand3 원복
 
 [현재 실제 원복·저장소 경계·다음 개발/시험](../../design/spark-recovery-and-operand-restore.md) · [검증](../../evidence/spark-recovery-and-operand-restore-2026-10-23.json).
 같은 Spark UID/새 boot·Ready/SSH·GPU identity query/서비스4 active를 확인하고 원래3라벨 CAS/새 operand3 Ready를 수용했다. core4/parent/Secret은 전후 같으며 추가 reset/reboot·서비스/DB/PVC 변경0이다. 두 volume은 attached·RW2지만 설정3 대비 degraded·디스크 scheduling 실패이고 무결성/전체 건강 수용은 아니다. 새 pytest/전체/DB0·이전427 합산0이다. 다음 새 boot의 원래 current/source·전향 실행창→P1 같은 실행의 VMA/clone/S1/Raw/archive/headACK·독립 증거/정산/다중노드→동일P2→P3 storage/복구/최종 전수/RC다. 첫 배포판 미완료다.

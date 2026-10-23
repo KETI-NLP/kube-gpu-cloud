@@ -1,6 +1,12 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
-## v0.829 후속 현재 — 접근/operand 원복 완료·다음 새 boot current/source
+## v0.829 후속 현재 — 새 boot 수집 전송 보정 완료·P1 실제 실행창 잔여
+
+[구현·실제 검증·다음 개발/시험](../../design/first-input-stdin-transport.md) · [검증](../../evidence/first-input-stdin-transport-2026-10-23.json).
+기존 읽기 수집의 긴 exec 인자 nginx414를 짧은 SHA 고정 stdin으로 보정했다. 실제 ARM890 payload890/new boot metadata·core4/parent/helper 보존·37명령exit0, 관련5전체파일157수집/실행/통과(신규22)를 수용했다. 최초129통과/2실패/26setup 오류는 시험 소켓117바이트로 실패했으며 제품 한도107을 유지하고 basetemp만 줄여 같은157개를 통과했다. 전체/DB/외부 변경0·native root 없음·원래 live FD/source/S1/Raw/ACK/GPU 정산 수용은 아니다.
+다음 **P1-O3/R2**는 새 boot operator/source와 정상 admission 가능한 원래 FD 보유 실행창→같은 실행 VMA/clone/S1/Raw/archive/headACK/재전송/current·독립 allocation/end/fence/비영 GPU 중앙 정산/다중노드다. 옛 owner 재구성/Unknown 우회·추가 reset은 하지 않는다. 동일P2→P3 storage scheduling/복구/무결성/최종 전수/RC는 남으며 첫 배포판 미완료다.
+
+## v0.829 후속 이력 — 접근/operand 원복 완료·다음 새 boot current/source
 
 [실제 원복·남은 저장소 조건](../../design/spark-recovery-and-operand-restore.md) · [검증](../../evidence/spark-recovery-and-operand-restore-2026-10-23.json).
 같은 Spark UID/새 boot1c87abbf·Ready/SSH·GPU identity query·서비스4 active를 확인했다. 세 GPU 라벨의 원래 값 CAS1/새 operand3 Ready·core4/parent/Secret 보존을 수용했다. 추가 reset/reboot·서비스/DB/PVC/source 변경0·이번 pytest/전체/DB0이다. 두 volume은 attached·RW2지만 설정3 대비 degraded·디스크 scheduling 실패이며 무결성/전체 건강 수용은 아니다.

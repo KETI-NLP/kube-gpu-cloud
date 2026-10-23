@@ -2,7 +2,7 @@
 
 ## 현재 상태
 
-최신 [Spark 새 boot 복구·GPU operand 원복](docs/design/spark-recovery-and-operand-restore.md)에서 Ready/SSH·GPU identity query·서비스4 active와 원래3라벨 CAS/operand3 Ready·core4 보존을 확인했다. 두 storage volume은 attached·RW2지만 설정3 대비 degraded다. 추가 reset·서비스/DB/PVC 변경0·이번 pytest/전체/DB0이며 옛 reset 성공/authority로 승격하지 않는다. 다음 새 boot current/source·P1 실제 실행/정산→동일P2→P3 storage/복구/최종 전수/RC이며 상세는 [status](docs/design/status.md)를 따른다. **첫 배포판 미완료**다.
+최신 [FIRST 읽기 수집 전송 보정](docs/design/first-input-stdin-transport.md)은 긴 exec 인자의 nginx414를 짧은 SHA 고정 stdin으로 해결했다. 실제 새 boot ARM890 payload890/current metadata·core4/parent/helper 보존과 관련5전체파일 **157수집/157실행/157통과**(신규22)를 확인했다. 전체/DB/외부 변경0·source/S1/GPU 정산 권위는 아니다. [직전 Spark 원복](docs/design/spark-recovery-and-operand-restore.md)의 storage RW2/degraded·옛 reset 미수용은 유지한다. 다음 P1 원래 실행창/source·독립 증거/실제 GPU 정산→동일P2→P3 storage/복구/최종 전수/RC이며 [status](docs/design/status.md)를 따른다. **첫 배포판 미완료**다.
 
 앞선 [권한 catalog/실제 사본 로컬 복원 대조](docs/design/pilot-database-privilege-audit.md)는 owner·ACL·기본 ACL과 공식 CLI를 기존 복구 경로에 연결했다. 관련 **고유189수집/189통과**(신규42)·전체0이며 원시192수집=주189(186통과/3TLS skip)+같은 소스 보완3통과다. 실제 current catalog와 보존064 사본의 로컬 복원/재시작·역할5/149지문 일치·원래 제품/Credit/Unknown 보존을 수용했다. [검증](docs/evidence/pilot-database-privilege-audit-2026-10-23.json).
 
