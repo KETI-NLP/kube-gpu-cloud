@@ -2,6 +2,11 @@
 
 ## 현재 상태
 
+[현재 중앙 전환·다음 개발/시험](docs/design/context-central-runtime-rollout.md) · [검증](docs/evidence/context-central-runtime-rollout-2026-10-24.json).
+공식5CAS로 제품4개를 context 이미지에 전환했고 새 Pod4개·역할/PID1·TLS health·설치15모듈을 검증했다. 실제 DB149객체/원장/Credit/Unknown fingerprint와 비release/OIDC/reader/parent 보존·완료 이력 재검증 CAS0이다. 관련5전체파일324수집/실행/통과·972phase/원래exit0·새/tmpPG1 정리이며 전체전수0/과거합산0이다. 다음은 실행측 문맥 공급과 같은 실제 source/S1/독립 물리 증거/GPU 비영정산·다중노드→동일P2/P3/최종전수/RC이며 **첫 배포판 미완료**다.
+
+직전 노드 공급 시점의 기록:
+
 [현재 실제 공급·다음 개발/시험](docs/design/context-central-node-import.md) · [검증](docs/evidence/context-central-node-import-2026-10-24.json).
 기존 schema064·runtime4역할 읽기 검증과 새 image의 workstation1 반입·공식 CPU marker/image 검증·임시 UID5개 정리를 완료했다. 관련6전체파일351수집/실행/통과·1053phase·원래exit0·새/tmpPG 정리이며 전체전수0/이전312 합산0이다. 제품4개·DB/Secret/parent는 기존 상태다. 다음 P1-O3/R2는 새 current guard의 공식4개 CAS 전환/API·worker·보존 검증이며 migrate/bootstrap 반복0이다. 실제 독립 물리 권위·같은 source/S1/GPU 비영정산/다중노드→동일P2/P3/최종전수/RC는 남아 **첫 배포판 미완료**다.
 

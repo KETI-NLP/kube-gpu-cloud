@@ -1,6 +1,16 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
-## v0.829 후속 현재 — 실제 노드 image·CPU 수용 / 관련351 통과
+## v0.829 후속 현재 — 중앙4개 CAS 전환·DB149 보존 / 관련324 통과
+
+[실제 전환·경계·다음 개발/시험](context-central-runtime-rollout.md) · [검증](../evidence/context-central-runtime-rollout-2026-10-24.json).
+
+공식 내구 전이로 Secret1+제품4개 UID/RV CAS5건을 적용했다. 새 Pod4개·실행7/init7컨테이너의 정확 image/restart0·자기 DB역할4개/PID1·API TLS health2·설치15모듈/39형식을 수용했다. 실제 DB149객체·원장/Credit/Unknown/graph/역할/명령 fingerprint 전후동일·원래 OIDC/reader/비release/옛 parent 보존·재검증 같은 완료head/CAS0이다. 새 BPF/source/S1/GPU/정산 수용은 아니다.
+
+관련 **5전체파일324수집/324실행/324통과**·972phase·원래exit0/JUnit183.279초/source4182동일·새/tmpPG1 정리/잔여0이다. API역할의 전체snapshot 거절·사후 adapter 잠금/상속view 실패를 보존하고 권한/Guard 완화0·전체전수0·이전351/312 합산0이다.
+
+다음 **P1-O3/R2**는 실행측 정확 문맥 공급/current·적격 독립 allocation/backing/end/fence와 같은 실제 source/S1/Raw/archive/headACK/유실·재전송·재시작/비영GPU 중앙정산·다중노드다. 완료한 중앙반입/4CAS/064 migrate/bootstrap/uncordon/RW3는 반복하지 않는다. 별도 비장착 BPF scope 승인은 미수신·우회0이며 이후에도 새 HEAD/current·동일packet이 필요하다. 동일P2→P3 무결성/공동복구/RPO-RTO/동시/in-flight/최종전수/RC는 남고 **첫 배포판 미완료**다.
+
+## v0.829 후속 이력 — 실제 노드 image·CPU 수용 / 관련351 통과
 
 [실제 공급·경계·다음 개발/시험](context-central-node-import.md) · [검증](../evidence/context-central-node-import-2026-10-24.json).
 기존 schema064·runtime4역할/5역할 ACL을 읽기 검증했고 새 image를 workstation1에 반입했다. 공식 CPU smoke의 marker/새 image ID·exit0/restart0과 임시 UID5개 부재를 수용했다. artifact ACK는 source/S1 ACK나 물리 권위가 아니다. 제품4개는 기존 이미지·Secret/DB/parent 보존·롤아웃0이다.
