@@ -1,5 +1,7 @@
 # 원래 VMA open/close 세대와 주소 재사용 관측
 
+후속 현재: [같은 native seal·Raw COMMIT 통합](original-vma-custody-integration.md)·[검증](../evidence/original-vma-custody-integration-2026-10-23.json)에서 명시35frame/54link 프로파일·원래 사용자 뷰·기존 API/archive/ACK를 연결하고 고유408을 수용했다(주408+보강API2 원시410). 아래 로컬 callback 구현은 이력이며 다음은 실제 loader/verifier/최소 표본 적격성이다. 실제 물리/회계·첫 배포판 수용은 남는다.
+
 2026-10-23 KST · 기준 `6fc5323` · v0.829 후속 · schema064. [검증](../evidence/original-vma-callback-generations-2026-10-23.json).
 
 P1-O3/R2의 [초기 mmap](original-vma-mmap-attempts.md)에 공개 VMA open/close paired 바이트코드·원래 객체 판독과 닫힌 주소의 새 세대 게시를 로컬 구현했다. **실제 loader/attach·VMA 표본·전체 FD/VMA/backing·물리 반환/fence·실제 GPU 정산 수용은 아니다. 첫 배포판은 미완료다.** 직전 실제 ABI 코드 검증을 반복하지 않았고 이번 실제 cluster 작업은0이다.

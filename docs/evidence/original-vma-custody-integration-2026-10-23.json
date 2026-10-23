@@ -1,0 +1,51 @@
+{
+  "base_commit": "74370f0454b1bb3c94cb07ed1af636eff6f9add3",
+  "schema": 64,
+  "scope": "P1-O3/R2 same native seal, explicit VMA profile, post-COMMIT decoding and original user objects; local TEST ports, not actual GPU acceptance",
+  "profile": "runtime-original-rm-vma-custody-1024/v1",
+  "mode": "rm-native-task-vma-custody-1024",
+  "contract": {"frames": 35, "frame_bytes": 351632, "links": 54, "old_profiles_and_default_unchanged": true},
+  "implementation": {
+    "new_agent_modules": 3,
+    "modified_product_modules": 6,
+    "new_TEST_files": 6,
+    "modified_TEST_files": 3,
+    "exact_original_Root_capture_composed_same_native_and_file_maps": true,
+    "same_original_journal_and_post_Raw_COMMIT_interpretation": true,
+    "original_user_object_identity_and_holder_loss_Raw_Gap_preserved": true,
+    "NVFP_not_joined_to_DMA_BUF_or_backing_by_ordinal": true,
+    "new_source_accountant_API_or_SQL": false
+  },
+  "related": {
+    "files": 19, "whole_files": 17, "selected_functions": 2,
+    "collected": 408, "executed": 408, "passed": 408,
+    "new": 69, "existing": 339, "phases": 1224,
+    "junit_seconds": 1123.698, "failed": 0, "errors": 0, "skipped": 0, "warnings": 2,
+    "original_pytest_exit": 0, "original_driver_exit": 0,
+    "source_files_unchanged": 4079, "database_tests_executed": 2, "fixture_pidfiles": 0
+  },
+  "current_acceptance": {
+    "primary_unmodified_cases": 406, "supplement_current_API_cases": 2, "unique_cases": 408,
+    "production_source_unchanged_between_runs": true,
+    "only_changed_TEST_file": "tests/test_vma_custody_delivery.py",
+    "strengthened_nonzero_hold_assertion": true, "supplement_seconds": 50.374
+  },
+  "raw_tests": {"collected": 410, "executed": 410, "passed": 410, "database_tests_executed": 4},
+  "whole": {"collected": 0, "executed": 0},
+  "local_API_archive_ACK_keyless_restart_tests_unique": 2,
+  "nonzero_hold_is_separate_synthetic_execution_not_same_GPU_settlement": true,
+  "candidate_results_not_added": {"collection_error_calls0": 1, "pure45_passed": true, "sandbox16_collected_calls0_setup_error": 1, "diagnostic1_collected_calls0_setup_error": 1, "host_context18_passed": true},
+  "actual_cluster_operations": 0,
+  "actual_BPF_perf_hooks_VMA_samples_GPU_calls_old_DB_Unknown_mutations": 0,
+  "actual_TLS_mTLS_GPU_acceptance": false,
+  "audit": {
+    "path": "/tmp/gpvcf.wQvXtLlw/audit-result.json",
+    "sha256": "c044a48955f3aabd2fd3f1398f2e7a8a955de12d11917838e5bd5218cc5e34a8",
+    "raw_references": 570, "supplement_references": 67,
+    "candidate_references": [9, 9, 19, 21, 457],
+    "prior_audit_actual37_and_tools161_preserved": true
+  },
+  "physical_fence_or_accounting_authority": false,
+  "first_release_complete": false,
+  "next": "Actual qualification of the explicit loader/maps/verifier/six hooks/minimal own VMA samples after current environment and approval-impact comparison; independent backing/end/fence, actual P1 GPU settlement, P2 same-install journey, P3 operations/full RC"
+}

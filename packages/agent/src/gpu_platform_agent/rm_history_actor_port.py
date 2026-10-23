@@ -44,6 +44,7 @@ from gpu_platform_agent.rm_task_lineage_capture import (
 )
 from gpu_platform_agent.rm_unix_file_capture import _UnixFileCapture
 from gpu_platform_agent.rm_unix_registration_capture import _RegistrationCapture
+from gpu_platform_agent.rm_vma_custody_capture import _VMACapture
 from gpu_platform_agent.runtime_rm_cleanup_probe import check
 from gpu_platform_agent.runtime_rm_root_lifecycle_probe import _compiled_profile
 
@@ -100,6 +101,7 @@ class _ActorHistory(_ActorOrigin):
             | _NativeGraphCapture
             | _BufferCapture
             | _TaskCapture
+            | _VMACapture
             | None
         ) = None
 
@@ -135,6 +137,7 @@ class _ActorHistory(_ActorOrigin):
                     | type[_NativeGraphCapture]
                     | type[_BufferCapture]
                     | type[_TaskCapture]
+                    | type[_VMACapture]
                 ) = _HistoryTrace
                 if type(payload) is tuple:
                     check(
@@ -169,6 +172,7 @@ class _ActorHistory(_ActorOrigin):
                             contract.CLOSE_SPAN_MODE,
                             contract.OUTER_CLOSE_MODE,
                             contract.ROOT_FREE_MODE,
+                            contract.VMA_CUSTODY_MODE,
                         }
                     )
                     factory = (
@@ -226,6 +230,8 @@ class _ActorHistory(_ActorOrigin):
                         factory = _OuterCloseCapture
                     if payload[0] == contract.ROOT_FREE_MODE:
                         factory = _RootFreeCapture
+                    if payload[0] == contract.VMA_CUSTODY_MODE:
+                        factory = _VMACapture
                     payload = payload[1]
                 check(type(payload) is Scope)
                 check(
@@ -259,7 +265,10 @@ class _ActorHistory(_ActorOrigin):
                     _CloseSpanCapture,
                     _OuterCloseCapture,
                     _RootFreeCapture,
+                    _VMACapture,
                 }:
+                    if type(self.trace) is _VMACapture:
+                        return self.trace.boundary(init_pid=payload)
                     return cast(_TaskLineageCapture, self.trace).boundary(init_pid=payload)
                 check(payload is None)
                 check(type(self.trace) is _TaskFileCapture)

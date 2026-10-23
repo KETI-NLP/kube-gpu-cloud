@@ -146,6 +146,7 @@ def window(linked, monkeypatch, request):
             m.contract.CLOSE_SPAN_MODE: "_CloseSpanCapture",
             m.contract.OUTER_CLOSE_MODE: "_OuterCloseCapture",
             m.contract.ROOT_FREE_MODE: "_RootFreeCapture",
+            m.contract.VMA_CUSTODY_MODE: "_VMACapture",
         }[mode]
         if derived
         else "_LargeTaskLineageCapture"

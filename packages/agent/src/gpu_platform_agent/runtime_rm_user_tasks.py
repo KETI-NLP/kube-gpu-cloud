@@ -3,7 +3,7 @@
 from dataclasses import dataclass, field
 from typing import TYPE_CHECKING
 
-from gpu_platform_evidence.runtime_gsp_diagnostic import ROOT_FREE_MODE
+from gpu_platform_evidence.runtime_gsp_diagnostic import ROOT_FREE_MODE, VMA_CUSTODY_MODE
 from gpu_platform_evidence.runtime_task_process_window import (
     DERIVED_LINEAGE_PROFILE,
     LARGE_LINEAGE_PROFILE,
@@ -54,6 +54,11 @@ class RootUserView(UserView):
     native_unresolved: tuple[tuple[int, str], ...] = field(default=(), repr=False)
     resource_observations: tuple["ResourceLink", ...] = field(default=(), repr=False)
     import_observations: tuple["ImportLink", ...] = field(default=(), repr=False)
+
+
+@dataclass(frozen=True, repr=False)
+class VMAUserView(RootUserView):
+    vma_observations: tuple = field(default=(), repr=False)
 
 
 def _roots(inventory, selected, root_inventory):
@@ -114,7 +119,7 @@ def _import_lifetimes(inventory, imports):
     return tuple(result)
 
 
-def select(inventory, cut, process, process_sha256, *, root_inventory=None):
+def select(inventory, cut, process, process_sha256, *, root_inventory=None, vma_inventory=None):
     """Internal pure derivation; caller MUST hold original pidfd throughout read."""
     check(type(inventory) in {combined.Inventory, lineage.Inventory, lineage.LargeInventory})
     window(cut)
@@ -168,7 +173,7 @@ def select(inventory, cut, process, process_sha256, *, root_inventory=None):
         imports,
         _import_lifetimes(inventory, imports),
     )
-    if cut["mode"] == ROOT_FREE_MODE:
+    if cut["mode"] in {ROOT_FREE_MODE, VMA_CUSTODY_MODE}:
         # The explicitly declared Root mode cannot silently drop its original
         # typed provenance or accept an independently reconstructed lineage.
         roots = _roots(inventory, selected, root_inventory)
@@ -178,8 +183,12 @@ def select(inventory, cut, process, process_sha256, *, root_inventory=None):
         backings, attempts, unresolved, resources, observed_imports = derive(
             inventory, policy.allocations, root_inventory.roots, selected, count
         )
-        return RootUserView(
-            *values, roots, backings, attempts, unresolved, resources, observed_imports
-        )
-    check(root_inventory is None)
+        all_values = (*values, roots, backings, attempts, unresolved, resources, observed_imports)
+        if cut["mode"] == VMA_CUSTODY_MODE:
+            from gpu_platform_agent.runtime_rm_user_vmas import derive as vma_derive
+
+            return VMAUserView(*all_values, vma_derive(vma_inventory, root_inventory, roots))
+        check(vma_inventory is None)
+        return RootUserView(*all_values)
+    check(root_inventory is vma_inventory is None)
     return UserView(*values)

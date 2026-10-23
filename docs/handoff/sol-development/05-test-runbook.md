@@ -1,6 +1,16 @@
 # 05 — 개발·시험·빌드·증거 기록 실행 안내
 
-## v0.829 후속 현재 — 원래 VMA callback 세대·주소 재사용 로컬 구현·관련921
+## v0.829 후속 현재 — 같은 native seal·VMA Raw COMMIT/사용자 연결·고유408
+
+[구현·실제/로컬 경계·다음 개발/시험](../../design/original-vma-custody-integration.md) · [검증](../../evidence/original-vma-custody-integration-2026-10-23.json).
+
+기존의 정확한 Root 수집기/native/file maps를 합성하는 명시 VMA 프로파일을 연결했다. 기본/옛 profile은 유지하며 같은 S1 arm/seal/read·Raw COMMIT 뒤 해석·원래 사용자 객체와 기존 API/archive/head/ACK·키 없는 재전송을 재사용한다.35frame/351,632byte·54link이고 새 source/회계기/API/SQL0이다. clone 부모/backing·전체 FD/VMA·물리/회계 권위는 부여하지 않는다.
+
+주 회귀19대상(전체17파일·기존 함수2/4case)408수집/408통과 뒤 제품 코드 변경 없이 API TEST의 비영 hold 비교만 보강해2수집/2통과했다. 최신 수용은 변경 없는406+최신API2=**고유408통과**(신규69/기존339), 원시410수집/410실행/410통과·전체 프로젝트0이다. 주1224phase/1123.698초·보강6phase/50.374초·각 source4079 동일/원래 exit0·실패/오류/skip0·경고 각2·새 /tmp PG 정리다. 비영 hold는 별도 합성 실행 보호이며 실제 같은 GPU 정산이 아니다. 초기 수집 오류/샌드박스 소유자 setup 거절·후보45/18은 보존/합산0이다.
+
+실제 cluster·BPF/perf/hook/VMA/GPU·옛 DB/Unknown 변경0·실제 TLS/mTLS0다. 다음 P1-O3/R2는 현재 환경/권한·추가6hook/10map 영향과 기존 승인 범위를 대조한 실제 loader/map/verifier·최소 자기 VMA 표본 적격성이다. 필요 제품 공급은 기존 고정 산출물/CAS 경로로 하고 로컬 통과를 옛 pilot 수용으로 바꾸지 않는다. 이어 독립 allocation/backing·GSP completion/end/fence·위험 분리→동일 실제 LWS/GPU 비영 중앙 정산·지원 다중노드/P2 같은 설치 여정→P3 운영 공동 복구/동시·in-flight·최종 전수/runbook/RC다. 완료 ABI·로컬 COMMIT 연결·driver/서비스/미지원 hook 재시도·SQL/새 tenant Unknown 우회를 반복하지 않으며 **첫 배포판 미완료**다.
+
+## v0.829 후속 이력 — 원래 VMA callback 세대·주소 재사용 로컬 구현·관련921
 
 [구현·실패/경쟁/재시작 경계·다음 개발/시험](../../design/original-vma-callback-generations.md) · [검증](../../evidence/original-vma-callback-generations-2026-10-23.json).
 

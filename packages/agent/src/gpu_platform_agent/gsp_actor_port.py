@@ -21,6 +21,7 @@ if TYPE_CHECKING:
     from gpu_platform_agent.rm_import_invocation_capture import _ImportCapture
     from gpu_platform_agent.rm_native_graph_capture import _NativeGraphCapture
     from gpu_platform_agent.rm_task_generations_capture import _TaskCapture
+    from gpu_platform_agent.rm_vma_custody_capture import _VMACapture
 
 
 class _OriginPort:
@@ -61,6 +62,7 @@ class _ActorOrigin:
             | _NativeGraphCapture
             | _BufferCapture
             | _TaskCapture
+            | _VMACapture
             | None
         ) = None
         self.attempted = self.installed = self.failed = False

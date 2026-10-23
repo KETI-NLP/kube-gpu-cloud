@@ -40,6 +40,7 @@ from gpu_platform_agent import rm_task_lineage_decode as task_lineage
 from gpu_platform_agent import rm_task_page_decode as task_pages
 from gpu_platform_agent import rm_unix_file_decode as unix_files
 from gpu_platform_agent import rm_unix_registration_decode as unix_registration
+from gpu_platform_agent import rm_vma_custody_decode as vma_custody
 from gpu_platform_agent.gsp_queue_incarnation_trace import _IncarnationTrace
 from gpu_platform_agent.gsp_queue_trace import _QueueTrace
 from gpu_platform_agent.gsp_queue_window_trace import _QueueWindowTrace
@@ -73,6 +74,7 @@ from gpu_platform_agent.rm_task_lineage_capture import (
 )
 from gpu_platform_agent.rm_unix_file_capture import _UnixFileCapture
 from gpu_platform_agent.rm_unix_registration_capture import _RegistrationCapture
+from gpu_platform_agent.rm_vma_custody_capture import _VMACapture
 from gpu_platform_agent.runtime_gsp_origin import OriginalGSPOriginCapture
 from gpu_platform_agent.runtime_gsp_raw import check, closed
 from gpu_platform_agent.runtime_rm_cleanup_probe import _context
@@ -107,6 +109,7 @@ CONTROL_QUEUE_COMPACT_PROFILE = "runtime-original-rm-control-queue-1024/v2"
 CLOSE_SPAN_PROFILE = "runtime-original-rm-private-close-span-1024/v1"
 OUTER_CLOSE_PROFILE = "runtime-original-rm-private-close-span-1024/v2"
 ROOT_FREE_PROFILE = "runtime-original-rm-root-free-1024/v1"
+VMA_CUSTODY_PROFILE = "runtime-original-rm-vma-custody-1024/v1"
 PROFILES = {
     PROFILE: contract.HISTORY_MODE,
     JOINT_PROFILE: contract.JOINT_MODE,
@@ -137,6 +140,7 @@ PROFILES = {
     CLOSE_SPAN_PROFILE: contract.CLOSE_SPAN_MODE,
     OUTER_CLOSE_PROFILE: contract.OUTER_CLOSE_MODE,
     ROOT_FREE_PROFILE: contract.ROOT_FREE_MODE,
+    VMA_CUSTODY_PROFILE: contract.VMA_CUSTODY_MODE,
 }
 
 
@@ -175,6 +179,7 @@ class OriginalRMHistoryCapture(OriginalGSPOriginCapture):
         self.last_close_spans = None
         self.last_outer_closes = None
         self.last_root_free = None
+        self.last_vma_custody = None
         self.user_window_pin = self.user_holder = None
         super().__init__(capture)
 
@@ -192,6 +197,8 @@ class OriginalRMHistoryCapture(OriginalGSPOriginCapture):
         return self.recorder.dispatch_scope(mode=self.MODE)
 
     def _trace_factory(self):
+        if self.MODE == contract.VMA_CUSTODY_MODE:
+            return _VMACapture
         if self.MODE == contract.ROOT_FREE_MODE:
             return _RootFreeCapture
         if self.MODE == contract.OUTER_CLOSE_MODE:
@@ -430,7 +437,12 @@ class OriginalRMHistoryCapture(OriginalGSPOriginCapture):
                 digest(state["gpu_process"]),
                 **(
                     {"root_inventory": self.last_root_free}
-                    if self.MODE == contract.ROOT_FREE_MODE
+                    if self.MODE in {contract.ROOT_FREE_MODE, contract.VMA_CUSTODY_MODE}
+                    else {}
+                ),
+                **(
+                    {"vma_inventory": self.last_vma_custody}
+                    if self.MODE == contract.VMA_CUSTODY_MODE
                     else {}
                 ),
             )
@@ -462,8 +474,15 @@ class OriginalRMHistoryCapture(OriginalGSPOriginCapture):
                     contract.CLOSE_SPAN_MODE,
                     contract.OUTER_CLOSE_MODE,
                     contract.ROOT_FREE_MODE,
+                    contract.VMA_CUSTODY_MODE,
                 }:
-                    if self.MODE == contract.ROOT_FREE_MODE:
+                    if self.MODE == contract.VMA_CUSTODY_MODE:
+                        self.last_vma_custody = vma_custody.decode(
+                            projection, self.scope, current=self._dispatch_scope
+                        )
+                        self.last_root_free = self.last_vma_custody.original
+                        self.last_client_context = self.last_root_free.original
+                    elif self.MODE == contract.ROOT_FREE_MODE:
                         self.last_root_free = root_free.decode(
                             projection, self.scope, current=self._dispatch_scope
                         )

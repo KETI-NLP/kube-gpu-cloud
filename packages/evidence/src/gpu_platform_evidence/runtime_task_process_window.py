@@ -19,6 +19,7 @@ from gpu_platform_evidence.runtime_gsp_diagnostic import (
     TASK_PAGE_MODE,
     UNIX_FILE_MODE,
     UNIX_REGISTRATION_MODE,
+    VMA_CUSTODY_MODE,
 )
 
 PROFILE = "original-task-process-window/v1"
@@ -38,6 +39,7 @@ DERIVED_MODES = frozenset(
         CLOSE_SPAN_MODE,
         OUTER_CLOSE_MODE,
         ROOT_FREE_MODE,
+        VMA_CUSTODY_MODE,
         FIRMWARE_CONTROL_MODE,
         CONTROL_COPY_MODE,
         CONTROL_QUEUE_MODE,

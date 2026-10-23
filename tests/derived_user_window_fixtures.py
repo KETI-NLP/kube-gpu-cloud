@@ -18,6 +18,7 @@ MATERIALS = {
     wire.CLOSE_SPAN_MODE: "test_rm_close_span_decode",
     wire.OUTER_CLOSE_MODE: "test_rm_outer_close_decode",
     wire.ROOT_FREE_MODE: "test_rm_root_free_decode",
+    wire.VMA_CUSTODY_MODE: "test_rm_vma_custody_decode",
 }
 
 

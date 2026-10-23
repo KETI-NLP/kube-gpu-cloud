@@ -17,6 +17,23 @@ from test_observation_ingest import registration
 
 
 def coverage(mode=gsp.JOINT_MODE):
+    if mode == gsp.VMA_CUSTODY_MODE:
+        names = [
+            f"vma-{event}:{kind}"
+            for event in ("mmap", "close", "open")
+            for kind in ("return", "entry")
+        ]
+        return coverage(gsp.ROOT_FREE_MODE) + [
+            dict(
+                kind=kind,
+                link_id=3000000 + i,
+                program_id=4000000 + i,
+                program_tag="d" * 16,
+                kernel_probe_missed=0,
+                BPF_recursion_missed=0,
+            )
+            for i, kind in enumerate(names)
+        ]
     if mode == gsp.ROOT_FREE_MODE:
         names = [
             "close-span:destroy-return",
