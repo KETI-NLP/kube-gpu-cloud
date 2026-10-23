@@ -1,6 +1,16 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
-## v0.829 후속 현재 — 최신 VMA ARM 고정 설치888·실제 비활성 수용
+## v0.829 후속 현재 — 실제54link loader·API 미지원 확인·CPU888 후보
+
+[실제/후보 경계·다음 개발/시험](../../design/vma-loader-and-central-parser-candidate.md) · [검증](../../evidence/vma-loader-and-central-parser-candidate-2026-10-23.json).
+
+설치된 정확한 VMA 생산 수집기의 **실제54link·miss0·추가FD255의 소유 정리/원래 FD 집합 복귀**를 수용했다. 기존 helper/권한/node/boot·888개 설치 SHA 전후 확인·29명령 모두exit0다. 미등록 합성 Scope labels의 **unarmed component** 검증이며 arm/seal/sample·VMA/GPU·원래 source/S1/Raw COMMIT·정산 수용0이다. planned close를 관측 연속성이나 물리 반환으로 바꾸지 않는다.
+
+실제 API product 컨테이너의 기존 recovery-c34b29e parser는 VMA mode/상수가 없다. Pod/이미지/spec/restart 전후 동일·33명령exit0의 설치 parser 조회이며 실제 새 관측 HTTP 전송0이다. 초기 api 이름 가정 wrapper는 exec 전exit1/15read로 보존했다. 같은 payload888/wheel7을 재사용한 CPU 후보 `local-v0829-vma-2398b1e`(local config9443c83b)에서 offline/비특권/RO·의존31/CLI27/import42/핵심14·새 mode 등록을 확인했다. gzip132,145,979byte/SHAa61a235b·기존이미지38 보존·**node import/제품 rollout0**이다. 신규 pytest/전체/DB 시험·새 PG0·이전490 재실행/합산0·DB/Unknown/Credit/slot·source365 반출0이다.
+
+다음 P1-O3/R2는 **현재 공식 dry-run→같은 CPU 후보 WS1 반입/ref-content→공식 CAS rollout/분리 DSN·TLS·제품 보존**, 이어 원래 arm 이후 성공 file birth/적격 RM mapping context의 실제 자기 VMA 성공·실패/callback→같은 native seal/Raw COMMIT·source/head/ACK/재전송/current다. 단순 devctl mmap 실패·이전 FD 채택이나 완료 loader/설치 반복으로 대신하지 않는다. 이후 독립 allocation/backing·GSP end/fence·위험 분리→같은 실제 LWS/GPU 비영 중앙 정산·지원 다중노드/P2 동일 설치→P3 운영 공동 복구/동시·in-flight·최종 전수/runbook/RC다. **첫 배포판 미완료**다.
+
+## v0.829 후속 이력 — 최신 VMA ARM 고정 설치888·실제 비활성 수용
 
 [공급·실제/로컬 경계·다음 개발/시험](../../design/vma-custody-immutable-arm-install.md) · [검증](../../evidence/vma-custody-immutable-arm-install-2026-10-23.json).
 

@@ -2,6 +2,8 @@
 
 2026-10-23 KST · 제품 source `8967759` · v0.829 후속 · schema064. [검증](../evidence/vma-custody-immutable-arm-install-2026-10-23.json).
 
+후속: [실제54link loader와 중앙 parser 후보](vma-loader-and-central-parser-candidate.md)에서 unarmed 전체 부착/소유 정리를 완료하고 현재 API 미지원 확인·같은 payload CPU image를 준비했다. 본 비활성 설치 결과를 실제 VMA/S1나 제품 rollout으로 소급하지 않는다.
+
 [실제 미부착 verifier6 수용](unattached-vma-verifier-qualification.md) 다음, 최신 VMA 수집 코드를 **기존 공식 capsule/불변 설치 경로**로 Spark에 공급했다. 개발 소스 파일을 기존 환경에 덮어쓰거나 메모리 module 교체로 제품 설치를 대신하지 않았다. 설치는 비활성이며 daemon·hook·GPU·source/S1를 시작하지 않았다. **첫 팀 사용 배포판은 미완료다.**
 
 ## 같은 고정 소스의 offline 산출물
