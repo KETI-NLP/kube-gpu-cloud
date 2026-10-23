@@ -3,7 +3,11 @@
 from dataclasses import dataclass, field
 from typing import TYPE_CHECKING
 
-from gpu_platform_evidence.runtime_gsp_diagnostic import ROOT_FREE_MODE, VMA_CUSTODY_MODE
+from gpu_platform_evidence.runtime_gsp_diagnostic import (
+    ROOT_FREE_MODE,
+    VMA_CUSTODY_MODE,
+    VMA_JOINT_MODE,
+)
 from gpu_platform_evidence.runtime_task_process_window import (
     DERIVED_LINEAGE_PROFILE,
     LARGE_LINEAGE_PROFILE,
@@ -59,6 +63,15 @@ class RootUserView(UserView):
 @dataclass(frozen=True, repr=False)
 class VMAUserView(RootUserView):
     vma_observations: tuple = field(default=(), repr=False)
+    mmap_unresolved: tuple = field(default=(), repr=False)
+    callback_unresolved: tuple = field(default=(), repr=False)
+
+
+@dataclass(frozen=True, repr=False)
+class JointVMAUserView(RootUserView):
+    vma_observations: tuple = field(default=(), repr=False)
+    mmap_unresolved: tuple = field(default=(), repr=False)
+    joint_unresolved: tuple = field(default=(), repr=False)
 
 
 def _roots(inventory, selected, root_inventory):
@@ -173,7 +186,7 @@ def select(inventory, cut, process, process_sha256, *, root_inventory=None, vma_
         imports,
         _import_lifetimes(inventory, imports),
     )
-    if cut["mode"] in {ROOT_FREE_MODE, VMA_CUSTODY_MODE}:
+    if cut["mode"] in {ROOT_FREE_MODE, VMA_CUSTODY_MODE, VMA_JOINT_MODE}:
         # The explicitly declared Root mode cannot silently drop its original
         # typed provenance or accept an independently reconstructed lineage.
         roots = _roots(inventory, selected, root_inventory)
@@ -184,10 +197,26 @@ def select(inventory, cut, process, process_sha256, *, root_inventory=None, vma_
             inventory, policy.allocations, root_inventory.roots, selected, count
         )
         all_values = (*values, roots, backings, attempts, unresolved, resources, observed_imports)
-        if cut["mode"] == VMA_CUSTODY_MODE:
+        if cut["mode"] in {VMA_CUSTODY_MODE, VMA_JOINT_MODE}:
+            from gpu_platform_agent import rm_vma_custody_decode as vma
             from gpu_platform_agent.runtime_rm_user_vmas import derive as vma_derive
 
-            return VMAUserView(*all_values, vma_derive(vma_inventory, root_inventory, roots))
+            expected = vma.JointInventory if cut["mode"] == VMA_JOINT_MODE else vma.Inventory
+            check(type(vma_inventory) is expected)
+            observations = vma_derive(vma_inventory, root_inventory, roots)
+            if cut["mode"] == VMA_JOINT_MODE:
+                return JointVMAUserView(
+                    *all_values,
+                    observations,
+                    vma_inventory.mmaps.unresolved,
+                    vma_inventory.joint.joint_unresolved,
+                )
+            return VMAUserView(
+                *all_values,
+                observations,
+                vma_inventory.mmaps.unresolved,
+                vma_inventory.callbacks.unresolved,
+            )
         check(vma_inventory is None)
         return RootUserView(*all_values)
     check(root_inventory is vma_inventory is None)

@@ -1,6 +1,12 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
-## v0.829 후속 현재 — 필수 보정의 공급까지 완료·다음 적격 backend
+## v0.829 후속 현재 — 기존 S1 재사용 joint 후보·완료 기준 유지
+
+[계약·실제/로컬 경계·다음 개발/시험](original-vma-joint-s1.md) · [검증](../evidence/original-vma-joint-s1-2026-10-24.json).
+필요한 복제/객체 수명 구성요소를 기존 Root/file/native actor·S1/Raw COMMIT/user cut과 중앙 API/archive에 연결했다. 새 source/회계기/복구 상태 권위를 만들지 않았고 기존35frame을 수정하지 않고 새37frame을 명시한다. 원래 불확실성/Gap·현재성·비영 Credit hold는 유지한다. 로컬406+최종57/중복 없는463과 정적29/15·새/tmp PG 정리는 수용했지만 실제 source/물리 backend/클러스터 수용은 아니다.
+main 원래495/4132SHA를 보존하는 별도 같은 Git 후보이며 미병합이다. 원래terminal→감사/문서/커밋→기존15시험을 보존한 병합/combined검증을 먼저 한다. 이어 P1-O3/R2 적격 독립 backing/allocation/end/fence·정확한 산출물/실제 source·비영GPU 정산·다중노드→동일P2→P3 공동 복구/RPO-RTO/최종 전수/RC를 유지한다. 이 부분 graph나 완료된 공급/metadata 재검사를 더 늘려 목표를 대체하지 않는다. Unknown 우회나 모든 과거Unknown=0 조건 추가0이다.
+
+## v0.829 후속 이력 — 필수 보정의 공급까지 완료·다음 적격 backend
 
 [실제 공급/사전 거절/실패 이력](nvml-architecture-gate-actual-install.md) · [검증](../evidence/nvml-architecture-gate-actual-install-2026-10-23.json).
 개발 소스에만 있던 gate를 공식 산출물로 양 노드의 새 비활성 prefix에 단회 공급했다. 같은 CLI27/payload891·정리 후 inode/기존 환경 보존·TITAN actual arch6/ALL 전 거절을 수용했고 새 observer/진단 profile/중앙 회계기는 만들지 않았다. 초기 검증기/실행 문맥 실패는 보존하며 순수 guard나 helper metadata를 실제 반환/정산 양성으로 올리지 않는다. 원래 두 volume healthy/RW3·이번 pytest/전체/DB0·직전406 합산0이다.

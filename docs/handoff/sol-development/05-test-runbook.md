@@ -1,6 +1,13 @@
 # 05 — 개발·시험·빌드·증거 기록 실행 안내
 
-## v0.829 후속 현재 — 실제 양 노드 설치·TITAN 사전 거절/원래 UID 정리
+## v0.829 후속 현재 — joint VMA/S1 로컬 회귀·원래 main 실행 보존
+
+[시험 계약·실패 이력](../../design/original-vma-joint-s1.md) · [검증](../../evidence/original-vma-joint-s1-2026-10-24.json).
+기존 devsafe Python `/tmp/gp374.rfGGli80/devsafe/bin/python`과 `/tmp/gp-vma-dup.tajEnoK9/run.py`로 고정 후보를 시험했다. candidate11은11파일402통과/1206phase/220.020초, candidate12는 S1 1파일4통과/12phase/633.248초이며 같은4142파일 SHA다. 이후 FIRST script/해당TEST/transport TEST를 보강하고 정적 보정까지 완료한 candidate15는3파일57통과/171phase/91.901초·4143SHA다. core14제품/12TEST SHA는 같지만 두 전체 source가 같다고 하지 않는다. 중복 없는463/신규211·각 원래 exit0/경고2·Ruff/format29/mypy15 통과·전체 프로젝트0이다.
+candidate09의369통과/3실패·candidate10 중단의 call완료278(274통과/4실패)·타입9오류·예비 실행은 합산하지 않는다. 최종PG1/사전2는 새/tmp Unix-socket fixture만 사용했고 모두 정리됐다. 실제 TLS/GPU/설치·보존35DB0이며 S1 journal의 로컬 SQLite는 별개다.
+main 원래495/session47095/PID3890102는 재시작하지 않는다. 실제 terminal/모든 phase/source-after를 먼저 확인하고 `/tmp/gvu.eGvGJLqI/audit.py`는 원래exit0 뒤 한 번만 실행한다. 그 전 main파일/HEAD/문서 변경 금지다. 그 보정 커밋 후 후보를 합쳐 기존 신규15개를 포함한 combined source를 검증한다. 이후 실제 backend/source/GPU·P2/P3/최종 전수 수용이 남는다.
+
+## v0.829 후속 이력 — 실제 양 노드 설치·TITAN 사전 거절/원래 UID 정리
 
 [집계/실제 경계/실패 이력](../../design/nvml-architecture-gate-actual-install.md) · [검증](../../evidence/nvml-architecture-gate-actual-install-2026-10-23.json).
 공식 단회 설치 각exit0·CLI27/payload891·artifact45/critical import16·native3/config dump·FD 없는 예상exit2·정리 후 같은 inode를 수용했다. 순수 guard 각2허용/7거절·실제 TITAN FIRST arch6/ALL 전 거절/metadata 종료는 수용, GPU/source/S1/정산 양성은 미수용이다. Spark NVML/ALL0이며 알려진 실패를 반복하지 않는다. 초기 검증기 실패3개/닫힌 진단 exit0의 실패 보고/저장소 첫 읽기driver exit1을 보존했다. cluster875exit0/3exit1·하위30exit0/3exit1·초기pipeline2exit1/최종finish2exit0을 구분한다.

@@ -25,14 +25,25 @@ class Observation:
 
 
 def derive(observed, root, selected):
-    check(type(observed) is vma.Inventory and observed.original is root)
-    check(observed.callbacks.original is observed.mmaps)
+    check(type(observed) in {vma.Inventory, vma.JointInventory} and observed.original is root)
+    lanes: tuple[tuple[str, tuple], ...]
+    if type(observed) is vma.Inventory:
+        check(observed.callbacks.original is observed.mmaps)
+        lanes = (("callback", observed.callbacks.callbacks),)
+    else:
+        check(observed.joint.original is observed.mmaps)
+        check(observed.joint.mmap_unresolved is observed.mmaps.unresolved)
+        lanes = (
+            ("callback", observed.joint.callbacks),
+            ("dup", observed.joint.duplications),
+            ("free", observed.joint.retirements),
+        )
     check(observed.mmaps.files is root.original.original.files)
     check(type(selected) is tuple and all(any(s is r for r in root.roots) for s in selected))
     result = []
     for kind, values in (
         ("mmap", observed.mmaps.attempts),
-        ("callback", observed.callbacks.callbacks),
+        *lanes,
     ):
         for row in values:
             check(any(row.original_file is f for f in observed.mmaps.files))

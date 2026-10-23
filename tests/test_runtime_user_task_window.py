@@ -61,7 +61,8 @@ def window(linked, monkeypatch, request):
     control = dict(fault=None, after_read=lambda: None, boundaries=0)
 
     class Trace:
-        def __init__(self, current, scope):
+        def __init__(self, current, scope, *, joint=False):
+            assert joint is (mode == m.contract.VMA_JOINT_MODE)
             self.current, self.scope, self.tid = current, scope, threading.get_native_id()
             self.baseline_coverage = coverage(mode)
             self.arm_attempted = self.seal_attempted = self.sample_attempted = False
@@ -147,6 +148,7 @@ def window(linked, monkeypatch, request):
             m.contract.OUTER_CLOSE_MODE: "_OuterCloseCapture",
             m.contract.ROOT_FREE_MODE: "_RootFreeCapture",
             m.contract.VMA_CUSTODY_MODE: "_VMACapture",
+            m.contract.VMA_JOINT_MODE: "_VMACapture",
         }[mode]
         if derived
         else "_LargeTaskLineageCapture"

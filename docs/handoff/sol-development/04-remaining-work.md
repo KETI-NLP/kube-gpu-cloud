@@ -1,6 +1,13 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
-## v0.829 후속 현재 — 보정 공급 완료·적격 독립 backend 잔여
+## v0.829 후속 현재 — joint S1 로컬 후보·main 회귀와 필수 backend 잔여
+
+[구현·시험/미수용/다음 작업](../../design/original-vma-joint-s1.md) · [검증](../../evidence/original-vma-joint-s1-2026-10-24.json).
+별도 같은 Git 후보에서37frame/58link의 원래 mmap/dup/open/close/free를 같은 native seal·S1/Raw COMMIT·user view에 연결했다. 기존35frame/회계·원래 불확실성·Gap/current를 유지했다. 로컬406+최종57은 중복 없는463사례/신규211이며 제품/TEST SHA 동등성과 FIRST script 변경을 구분한다. 로컬 API/archive/ACK·유실/재전송·keyless restart·철회/부분 chunk·동시 중복·비영 hold 보호와 새/tmp PG 정리를 수용했다. 실제 공급/source/GPU/물리 backend·전체 회귀 수용은0이다.
+
+**먼저 main 원래495 terminal/phase/source-after→감사/문서/커밋→후보 병합과 기존15시험을 보존한 combined 검증**이다. main 실행 중에는3파일/HEAD/4132SHA를 바꾸지 않는다. 이어 P1-O3/R2 적격 독립 backing/allocation·공유/위임/pool/deferred/GSP/end/fence를 닫는다. 새 node-global4지점/ABI/current/비용과 기존 승인 대조·정확한 공식 산출물/중앙 parser 공급 후 같은 실제 source/S1/Raw/archive/headACK/current·비영 GPU 정산·다중노드→동일P2→P3 복구/RPO-RTO/최종 전수/RC다. helper/진단/부분 census를 추가해 종료 조건을 대체하지 않으며 Unknown 우회0·첫 배포판 미완료다.
+
+## v0.829 후속 이력 — 보정 공급 완료·적격 독립 backend 잔여
 
 [실제 양 노드 설치/검사/실패](../../design/nvml-architecture-gate-actual-install.md) · [검증](../../evidence/nvml-architecture-gate-actual-install-2026-10-23.json).
 e7ab293 gate를 양 노드 새 비활성 prefix75d7d814에 단회 설치했다. 각 CLI27/artifact45/payload891 SHA·정리 후 inode·기존29/30설치/제품5개를 보존했고 임시UID4개를 정리했다. 실제 TITAN arch6은 원래 helper의 committed FIRST에서 ALL 전 거절/metadata 종료·외부exit0이다. Spark NVML/ALL0·새 source/중앙image 전환0이다. 초기 검사 참조 오류2개·AMD pre-arch/검증기 KeyError/원래 NVML status 미수집과 storage JSON 필드 오류도 이력으로 보존한다. 원래 두 volume은 재검사에서도 healthy/RW3다.875명령exit0/3exit1·하위30exit0/3exit1·최종finish2exit0·이번 pytest/전체/DB0·직전406 재실행/합산0이다.

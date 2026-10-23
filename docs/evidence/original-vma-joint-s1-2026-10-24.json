@@ -1,0 +1,112 @@
+{
+  "date": "2026-10-24",
+  "source_base_commit": "ab27618c84ad1e5c9a9505ab50dcc6ada0fc8d10",
+  "development_version": "v0.829",
+  "DB_schema": "064",
+  "evidence_level": "LOCAL original S1/actor/journal and fresh tmp PostgreSQL API/archive; synthetic kernel/OCI/registered sources",
+  "worktree": "/tmp/gp-vma-dup.tajEnoK9/worktree",
+  "merged_to_primary": false,
+  "new_code_installed": false,
+  "physical_backend_accepted": false,
+  "first_release_complete": false,
+  "mode": {
+    "new_profile": "runtime-original-rm-vma-joint-custody-1024/v1",
+    "new_mode": "rm-native-task-vma-joint-custody-1024",
+    "new_frames": 37,
+    "new_raw_bytes": 355856,
+    "new_links": 58,
+    "old_frames": 35,
+    "old_raw_bytes": 351632,
+    "old_links": 54,
+    "old_four_callback_bytecode_goldens_unchanged": true,
+    "separate_mmap_and_joint_clocks_never_numerically_joined": true,
+    "original_Unresolved_tuples_preserved": true,
+    "original_Raw_COMMIT_precedes_typed_view": true,
+    "new_source_or_accountant_or_checkpoint": false
+  },
+  "tests": {
+    "core": {
+      "whole_files": 12,
+      "collected": 406,
+      "executed": 406,
+      "passed": 406,
+      "new_cases": 181,
+      "phases": 1218,
+      "original_sessions": [37699, 65636],
+      "JUnit_seconds": ["220.020", "633.248"],
+      "warnings_per_original_execution": 2,
+      "pytest_and_driver_exit": 0,
+      "source_files_stable": 4142
+    },
+    "final_official_frontend_transport_delivery": {
+      "whole_files": 3,
+      "collected": 57,
+      "executed": 57,
+      "passed": 57,
+      "new_cases": 30,
+      "phases": 171,
+      "original_session": 82380,
+      "original_PID": 3941905,
+      "JUnit_seconds": "91.901",
+      "warnings": 2,
+      "pytest_and_driver_exit": 0,
+      "source_files_stable": 4143
+    },
+    "cohort_relationship": "After core: FIRST script and its TEST plus transport TEST changed; delivery TEST added. All 14 core product-module and 12 core TEST SHAs remain identical. Full repository source equality is NOT claimed.",
+    "disjoint_whole_files": 15,
+    "unique_collected_executed_passed": 463,
+    "new_cases": 211,
+    "failed_errors_skipped_in_accepted_executions": 0,
+    "whole_project_collected_executed": 0,
+    "ruff_and_format_files": 29,
+    "mypy_product_modules": 15,
+    "statics_passed": true,
+    "final_fresh_tmp_PostgreSQL_fixture_runs": 1,
+    "preliminary_fresh_tmp_PostgreSQL_fixture_runs": 2,
+    "all_three_fixtures_cleaned": true,
+    "local_SQLite_S1_journals_are_not_PostgreSQL": true,
+    "previous_failed_interrupted_or_preliminary_passes_added": false
+  },
+  "failure_history": {
+    "candidate09": {"collected": 372, "passed": 369, "failed": 3, "exit": 1},
+    "candidate10": {"collected": 406, "call_completed": 278, "passed": 274, "failed": 4, "next_call_interrupted": true, "exit": 2},
+    "initial_static_errors": 9,
+    "corrections": "Update manual loader fixture pins/capture identity; use existing explicit enter/finally-close API; disambiguate typed local variables and tuple signatures; fix import ordering. No weakened authority/current/ABI gates."
+  },
+  "prospective_hook_impact_not_performed": {
+    "new_node_global_sites": ["vm_area_dup:entry", "vm_area_dup:return", "vm_area_free:entry", "vm_area_free:return"],
+    "old_extra_map_value_bytes": 13888,
+    "new_extra_map_value_bytes": 38016,
+    "additional_value_bytes": 24128,
+    "additional_trace_state_value_bytes": 128,
+    "kernel_overhead_not_included": true,
+    "actual_verifier_or_CPU_cost_measured": false,
+    "actual_new_BPF_load_or_hook_attach": 0
+  },
+  "primary_preservation": {
+    "path": "/home/san/backup/gpu_platform/platform",
+    "original_session": 47095,
+    "original_PID": 3890102,
+    "collected": 495,
+    "terminal_completion_not_assumed": true,
+    "source_SHA_count_unchanged": 4132,
+    "intended_pending_files": 3,
+    "next": "Observe original terminal/source-after/all phases; run its audit before docs/commit; then merge this candidate and verify combined source while retaining original 15 new cases."
+  },
+  "boundaries": {
+    "actual_cluster_host_GPU_or_service_changes": 0,
+    "actual_cluster_DB_changes": 0,
+    "preserved35DB_access_start_or_migrate": 0,
+    "SQL001_through_064_uv_lock_original11_frozen45_changes": 0,
+    "historical_signed_Raw_or_Gap_changes": 0,
+    "Unknown_Credit_slot_changes_outside_synthetic_tests": 0,
+    "source365_key_or_raw_export": 0,
+    "actual_source_restart_or_GPU_settlement_acceptance": false,
+    "cordon_release_and_RW3": "Already accepted in b36196cc; not repeated or upgraded to data integrity/RPO-RTO proof."
+  },
+  "audits": [
+    {"path": "/tmp/gp-vma-dup.tajEnoK9/audit-integration-result.json", "sha256": "2a1ba664f83940bb7681f6d83fffe19a6f0df0851d7c8672a6f79e0528f1d40b", "references": 68},
+    {"path": "/tmp/gp-vma-dup.tajEnoK9/audit-final-result.json", "sha256": "6c3e7e50e2479dbec97983036b93f437912593ef5f7dfcae937b90a10ce81ec1", "references": 50}
+  ],
+  "next_required_ticket": "P1-O3/R2 eligible independent allocation/backing/end/fence; exact offline frontend/central parser supply and actual same-run source/S1/Raw/archive/headACK/retransmit/restart/current/nonzero central GPU settlement and multinode; same-install P2; P3 recovery/RPO-RTO/final whole regression/RC"
+}

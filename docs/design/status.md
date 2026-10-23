@@ -1,4 +1,16 @@
-# v0.829 후속 현재 — 적격성 gate 양 노드 설치·TITAN 사전 거절 수용
+# v0.829 후속 현재 — joint VMA/S1 로컬 후보·main 원래 회귀 보존
+
+[계약·로컬/실제 경계·다음 개발과 시험](original-vma-joint-s1.md) · [검증](../evidence/original-vma-joint-s1-2026-10-24.json).
+
+같은 Git의 별도 후보 `codex/vma-joint-s1-20261024`에서 원래 mmap·복제·open/close·객체 해제를 같은 native seal/S1/Raw COMMIT·제한 user view에 연결했다. 기존 Root/file/actor·중앙 경로를 재사용하며 새 source/회계기0이다. 새37frame/58link를 명시하고 기존35frame/54link와 callback4개 bytecode 골든을 유지한다. 두 원래 unresolved tuple·CAS/현재성/소유 정리·Raw/Gap를 보존하고 모든 물리/정산 flags는 false다. 공식 FIRST 사전 ABI·template/v3 ALL 경계도 유지했다.
+
+로컬12전체파일406수집/실행/통과 후 FIRST/transport 보강·최종3전체파일57수집/실행/통과로 중복 없는15파일463사례(신규211)다. 앞선14제품/12TEST SHA는 같으며 두 전체 source가 같다고 하지 않는다. 원래3실행 exit0·Ruff/format29/mypy15 통과·각 경고2·실패/중단/예비 실행 합산0·전체 프로젝트0이다. 로컬 API/archive/headACK·유실/재전송/keyless outbox 재시작·부분 철회/동시 멱등성과 비영 hold 보존을 검증했고 최종 새/tmp PG1/사전2 fixture는 모두 정리됐다. 실제 cluster/host/GPU/hook/설치·보존35DB0이다.
+
+**main 미병합**이다. main의 원래495 회귀(session47095/PID3890102)와4132파일 SHA·보정3파일/신규15개 시험을 그대로 유지했다. 그 terminal/모든 phase·source-after를 확인하고 원래 감사→문서/커밋 후 이 후보를 합쳐 combined source를 검증한다. 후보 clean/커밋은 main clean/전체 회귀 완료가 아니다. 실제 workstation2 uncordon·원래 두 volume RW3는 완료 이력이며 다시 실행하지 않았다.
+
+다음 **P1-O3/R2 적격 독립 allocation/backing/end/fence backend**는 계속 필수다. 이 joint graph는 필요 구성요소이지 부분 census/quiet를 물리 권위로 바꾸는 우회가 아니다. 정확한 offline/중앙 parser 공급·현재 UID/boot/권한·신규 node-global4지점 영향/ABI 대조 후 같은 실제 source/S1/Raw/archive/headACK/재전송·재시작/current·비영 GPU 중앙 정산·다중노드→동일P2→P3 실제 공동 복구/무결성/RPO-RTO/최종 전수/RC다. SQL001..064/lock/원본11/동결45·역사 Raw/Gap·Unknown/Credit/slot·source365를 보존하며 **첫 배포판 미완료**다.
+
+# v0.829 후속 이력 — 적격성 gate 양 노드 설치·TITAN 사전 거절 수용
 
 [실제 공급/실패 이력/다음 개발·시험](nvml-architecture-gate-actual-install.md) · [검증](../evidence/nvml-architecture-gate-actual-install-2026-10-23.json).
 

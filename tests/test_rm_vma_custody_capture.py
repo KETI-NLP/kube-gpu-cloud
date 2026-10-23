@@ -13,7 +13,7 @@ from test_joint_history_transport import coverage
 from test_rm_task_page_origins import tracescope
 
 
-def fake(monkeypatch, fault=None):
+def fake(monkeypatch, fault=None, *, joint=False):
     events = []
     state = bytearray(328)
     struct.pack_into("<Q", state, 8, 2)
@@ -72,7 +72,7 @@ def fake(monkeypatch, fault=None):
                 shared,
                 capture.native,
             )
-            self.extra = (40, 41, 42, 43, 44, 45) if event == "mmap" else None
+            self.extra = tuple(range(40, 50 if joint else 46)) if event == "mmap" else None
 
         def __enter__(self):
             events.append(self.event + "-enter")
@@ -89,11 +89,13 @@ def fake(monkeypatch, fault=None):
             self.capture._owned()
 
         def _coverage_rows(self):
-            event = {"mmap": 0, "close": 2, "open": 4}[self.event]
+            event = {"mmap": 0, "close": 2, "open": 4, "dup": 6, "free": 8}[self.event]
             return [
                 dict(row, kind=kind)
                 for row, kind in zip(
-                    coverage(wire.VMA_CUSTODY_MODE)[48 + event : 50 + event],
+                    coverage(wire.VMA_JOINT_MODE if joint else wire.VMA_CUSTODY_MODE)[
+                        48 + event : 50 + event
+                    ],
                     ("return", "entry"),
                     strict=True,
                 )
@@ -112,14 +114,15 @@ def fake(monkeypatch, fault=None):
     monkeypatch.setattr(m, "_RootFreeCapture", Root)
     monkeypatch.setattr(m, "_VMATrace", Trace)
 
-    def abi(current):
+    def abi(current, **kw):
+        assert kw == (dict(joint=True) if joint else {})
         events.append("ABI")
         if fault == "ABI":
             raise ValueError("TEST ABI")
         return m.LAYOUT
 
     monkeypatch.setattr(m, "public_layout", abi)
-    value = m._VMACapture(lambda: None, tracescope())
+    value = m._VMACapture(lambda: None, tracescope(), joint=joint)
     return value, events, state
 
 
@@ -232,6 +235,7 @@ def test_closed_identity_and_original_owner_not_replaceable(monkeypatch, fault):
 def test_builder_routes_same_original_native_file_maps_and_shared_callback_frame(event):
     t = object.__new__(m._VMATrace)
     t.event = event
+    t.capture = SimpleNamespace(joint=False)
     t.threads_fd = 39
     t.native = SimpleNamespace(
         scope=tracescope(),
@@ -261,7 +265,17 @@ def test_trace_refresh_checks_original_native_owner_CPUs_and_map_pins(monkeypatc
     t.native = SimpleNamespace(owner=t.owner, cpus=t.cpus, _fresh=lambda: None)
     t.capture = SimpleNamespace(native=t.native, _owned=lambda: None)
     t.event, t.shared = "mmap", None
-    t.pin = t.capture, t.native, t.event, t.shared, t.owner, t.cpus
+    t.THREAD_VALUE_BYTES, t.KERNEL_MODULE = 48, "nvidia"
+    t.pin = (
+        t.capture,
+        t.native,
+        t.event,
+        t.shared,
+        t.owner,
+        t.cpus,
+        t.THREAD_VALUE_BYTES,
+        t.KERNEL_MODULE,
+    )
     t.maps_pin = ((1, 101),)
     t._identities = lambda: ((1, 102 if fault == "map-id" else 101),)
     monkeypatch.setattr(m._UVMTrace, "_fresh", lambda _: None)

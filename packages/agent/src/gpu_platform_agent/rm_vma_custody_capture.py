@@ -13,6 +13,7 @@ import threading
 from contextlib import ExitStack
 
 from gpu_platform_evidence.runtime_gsp_diagnostic import VMA_CUSTODY_MODE as MODE
+from gpu_platform_evidence.runtime_gsp_diagnostic import VMA_JOINT_MODE
 
 from gpu_platform_agent import rm_vma_callback_program as callbacks
 from gpu_platform_agent import rm_vma_mmap_program as mmap
@@ -22,6 +23,25 @@ from gpu_platform_agent.runtime_rm_vma_layout import LAYOUT, public_layout
 from gpu_platform_agent.runtime_uvm_lifecycle_probe import _UVMTrace
 
 EXTRA_SHAPES = (*mmap.SHAPES[1:], *callbacks.SHAPES)
+EVENTS = ("mmap", "close", "open")
+JOINT_EVENTS = (*EVENTS, "dup", "free")
+
+
+def _extra_shapes(joint):
+    if not joint:
+        return EXTRA_SHAPES
+    from gpu_platform_agent import rm_vma_dup_program as dup
+    from gpu_platform_agent import rm_vma_free_program as free
+
+    return (
+        dup.SHARED_MAPPING_SHAPE,
+        *mmap.SHAPES[2:],
+        *callbacks.JOINT_SHAPES,
+        dup.SHAPES[0],
+        dup.SHAPES[2],
+        free.SHAPES[0],
+        free.SHAPES[2],
+    )
 
 
 class _VMATrace(_UVMTrace):
@@ -32,7 +52,7 @@ class _VMATrace(_UVMTrace):
 
     def __init__(self, capture, event, shared=None):
         check(type(self) is _VMATrace and type(capture) is _VMACapture)
-        check(event in {"mmap", "close", "open"})
+        check(event in capture.events)
         check((event == "mmap") == (shared is None))
         if shared is not None:
             check(
@@ -41,15 +61,33 @@ class _VMATrace(_UVMTrace):
         self.capture, self.native, self.event, self.shared = capture, capture.native, event, shared
         self.extra: tuple[int, ...] | None = None
         self.maps_pin = None
-        self.THREAD_VALUE_BYTES = 48 if event == "mmap" else 88
+        self.THREAD_VALUE_BYTES = 48 if event == "mmap" else 96 if event == "free" else 88
+        self.KERNEL_MODULE = "" if event in {"dup", "free"} else "nvidia"
         super().__init__(capture.inner._current, thread_bound=True)
-        self.pin = capture, self.native, event, shared, self.owner, self.cpus
+        self.pin = (
+            capture,
+            self.native,
+            event,
+            shared,
+            self.owner,
+            self.cpus,
+            self.THREAD_VALUE_BYTES,
+            self.KERNEL_MODULE,
+        )
 
     def kinds(self):
         return ("return", "entry")
 
     def function(self, kind):
         check(kind in self.kinds())
+        if self.event == "dup":
+            from gpu_platform_agent.rm_vma_dup_program import SYMBOL
+
+            return SYMBOL
+        if self.event == "free":
+            from gpu_platform_agent.rm_vma_free_program import SYMBOL
+
+            return SYMBOL
         return mmap.SYMBOL if self.event == "mmap" else callbacks.SYMBOLS[self.event]
 
     def create_threads_map(self):
@@ -58,7 +96,8 @@ class _VMATrace(_UVMTrace):
         self.shared._fresh()
         check(self.shared.extra is not None)
         assert self.shared.extra is not None
-        return self.shared.extra[3]  # ONE shared paired frame; owned by mmap trace
+        index = 6 if self.event == "dup" else 8 if self.event == "free" else 3
+        return self.shared.extra[index]  # owned once by the original mmap trace
 
     def _identity(self, fd, shape):
         data = c.create_string_buffer(88)
@@ -73,14 +112,15 @@ class _VMATrace(_UVMTrace):
             (self.threads_fd, (1, 8, self.THREAD_VALUE_BYTES, 64, 0)),
         ]
         if self.extra is not None:
-            values.extend(zip(self.extra, EXTRA_SHAPES, strict=True))
+            values.extend(zip(self.extra, self.capture.extra_shapes, strict=True))
         return tuple(self._identity(fd, shape) for fd, shape in values)
 
     def extra_maps(self):
         check(self.extra is self.maps_pin is None)
         if self.event == "mmap":
             self.extra = tuple(
-                self._keep(self._bpf(0, struct.pack("=5I", *shape))) for shape in EXTRA_SHAPES
+                self._keep(self._bpf(0, struct.pack("=5I", *shape)))
+                for shape in self.capture.extra_shapes
             )
         self.maps_pin = self._identities()
 
@@ -89,7 +129,22 @@ class _VMATrace(_UVMTrace):
         self.capture._owned()
         self.native._fresh()
         check(
-            self.pin == (self.capture, self.native, self.event, self.shared, self.owner, self.cpus)
+            self.pin
+            == (
+                self.capture,
+                self.native,
+                self.event,
+                self.shared,
+                self.owner,
+                self.cpus,
+                self.THREAD_VALUE_BYTES,
+                self.KERNEL_MODULE,
+            )
+        )
+        check(self.KERNEL_MODULE == ("" if self.event in {"dup", "free"} else "nvidia"))
+        check(
+            self.THREAD_VALUE_BYTES
+            == (48 if self.event == "mmap" else 96 if self.event == "free" else 88)
         )
         check(
             self.capture.native is self.native
@@ -109,12 +164,32 @@ class _VMATrace(_UVMTrace):
         shared = self if self.event == "mmap" else self.shared
         check(type(shared) is _VMATrace and shared.extra is not None)
         assert shared is not None and shared.extra is not None
-        objects, mc, mr, threads, cc, cr = shared.extra
+        objects, mc, mr, threads, cc, cr = shared.extra[:6]
         common = n.scope, (n.map_fd, n.records_fd, n.active_fd), n.file_maps, n.task_binding[2]
         if self.event == "mmap":
             return mmap.instructions(self.threads_fd, objects, mc, mr, *common, kind == "return")
+        if self.event == "dup":
+            from gpu_platform_agent import rm_vma_dup_program as dup
+
+            return dup.instructions(
+                shared.extra[6], cc, shared.extra[7], objects, *common, kind == "return"
+            )
+        if self.event == "free":
+            from gpu_platform_agent import rm_vma_free_program as free
+
+            return free.instructions(
+                shared.extra[8],
+                cc,
+                shared.extra[9],
+                objects,
+                n.scope,
+                (n.map_fd, n.records_fd, n.active_fd),
+                n.task_binding[2],
+                kind == "return",
+            )
+        options = dict(joint=True, duplicate_rows=shared.extra[7]) if self.capture.joint else {}
         return callbacks.instructions(
-            threads, cc, cr, objects, *common, self.event, kind == "return"
+            threads, cc, cr, objects, *common, self.event, kind == "return", **options
         )
 
     def read(self, fd, index, size):
@@ -126,8 +201,12 @@ class _VMATrace(_UVMTrace):
 class _VMACapture:
     MODE = MODE
 
-    def __init__(self, current, scope):
-        check(type(self) is _VMACapture)
+    def __init__(self, current, scope, *, joint=False):
+        check(type(self) is _VMACapture and type(joint) is bool)
+        self.joint = joint
+        self.MODE = VMA_JOINT_MODE if joint else MODE
+        self.events = JOINT_EVENTS if joint else EVENTS
+        self.extra_shapes = _extra_shapes(joint)
         self.upstream, self.scope, self.owner = (
             current,
             scope,
@@ -135,7 +214,17 @@ class _VMACapture:
         )
         self.inner = _RootFreeCapture(current, scope)
         self.native = self.inner.native
-        self.pin = current, scope, self.owner, self.inner, self.native
+        self.pin = (
+            current,
+            scope,
+            self.owner,
+            self.inner,
+            self.native,
+            joint,
+            self.MODE,
+            self.events,
+            self.extra_shapes,
+        )
         self.stack = ExitStack()
         self.traces: tuple[_VMATrace, ...] = ()
         self.traces_pin: tuple[_VMATrace, ...] = ()
@@ -143,9 +232,25 @@ class _VMACapture:
         self.close_result = None
 
     def _owned(self):
-        check(type(self) is _VMACapture and self.MODE == MODE)
+        check(type(self) is _VMACapture and type(self.joint) is bool)
+        check(self.MODE == (VMA_JOINT_MODE if self.joint else MODE))
+        check(self.events == (JOINT_EVENTS if self.joint else EVENTS))
+        check(self.extra_shapes == _extra_shapes(self.joint))
         check(self.owner == (os.getpid(), threading.get_native_id()))
-        check(self.pin == (self.upstream, self.scope, self.owner, self.inner, self.native))
+        check(
+            self.pin
+            == (
+                self.upstream,
+                self.scope,
+                self.owner,
+                self.inner,
+                self.native,
+                self.joint,
+                self.MODE,
+                self.events,
+                self.extra_shapes,
+            )
+        )
         check(type(self.inner) is _RootFreeCapture and self.inner.native is self.native)
         self.inner._owned()
 
@@ -154,11 +259,15 @@ class _VMACapture:
         check(not self.started and not self.closed)
         self.started = True
         try:
-            check(public_layout(self.upstream) == LAYOUT)  # BEFORE any new map/attach
+            if self.joint:
+                check(public_layout(self.upstream, joint=True) == LAYOUT)
+            else:
+                check(public_layout(self.upstream) == LAYOUT)
+            # Both preconditions run BEFORE any new map/attach.
             self.stack.callback(self.inner.close)
             self.inner.__enter__()
             values: list[_VMATrace] = []
-            for event in ("mmap", "close", "open"):
+            for event in self.events:
                 trace = _VMATrace(self, event, None if event == "mmap" else values[0])
                 self.stack.callback(trace.close)
                 trace.__enter__()
@@ -183,8 +292,12 @@ class _VMACapture:
 
     def _fresh(self):
         self._owned()
-        check(not self.closed and self.traces is self.traces_pin and len(self.traces) == 3)
-        check(tuple(t.event for t in self.traces) == ("mmap", "close", "open"))
+        check(
+            not self.closed
+            and self.traces is self.traces_pin
+            and len(self.traces) == len(self.events)
+        )
+        check(tuple(t.event for t in self.traces) == self.events)
         for trace in self.traces:
             trace._fresh()
 
@@ -212,24 +325,30 @@ class _VMACapture:
         )
         t = self.traces[0]
         assert t.extra is not None
-        _, mc, mr, _, cc, cr = t.extra
-        before = (t.read(mc, 0, 32), t.read(cc, 0, 32))
+        _, mc, mr, _, cc, cr = t.extra[:6]
+        joint_bytes = 96 if self.joint else 32
+        before = (t.read(mc, 0, 32), t.read(cc, 0, joint_bytes))
         raw, _ = self.inner.sample()
-        tables = (
+        tables: tuple[bytes, ...] = (
             b"".join(t.read(mr, i, 32) for i in range(64)),
             b"".join(t.read(cr, i, 32) for i in range(64)),
         )
-        after = (t.read(mc, 0, 32), t.read(cc, 0, 32))
+        if self.joint:
+            tables += tuple(
+                b"".join(t.read(fd, i, 32) for i in range(64)) for fd in (t.extra[7], t.extra[9])
+            )
+        after = (t.read(mc, 0, 32), t.read(cc, 0, joint_bytes))
         status = dict(raw["status"])
         status["stable"] = status["stable"] and before == after and self.native._map() == native
         return dict(
-            mode=MODE,
+            mode=self.MODE,
             frames=(
                 *raw["frames"],
                 before[0] + after[0],
                 tables[0],
                 before[1] + after[1],
                 tables[1],
+                *(tables[2:] if self.joint else ()),
             ),
             status=status,
         ), self.final_links()

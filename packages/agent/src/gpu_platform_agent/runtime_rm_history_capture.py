@@ -110,6 +110,7 @@ CLOSE_SPAN_PROFILE = "runtime-original-rm-private-close-span-1024/v1"
 OUTER_CLOSE_PROFILE = "runtime-original-rm-private-close-span-1024/v2"
 ROOT_FREE_PROFILE = "runtime-original-rm-root-free-1024/v1"
 VMA_CUSTODY_PROFILE = "runtime-original-rm-vma-custody-1024/v1"
+VMA_JOINT_PROFILE = "runtime-original-rm-vma-joint-custody-1024/v1"
 PROFILES = {
     PROFILE: contract.HISTORY_MODE,
     JOINT_PROFILE: contract.JOINT_MODE,
@@ -141,6 +142,7 @@ PROFILES = {
     OUTER_CLOSE_PROFILE: contract.OUTER_CLOSE_MODE,
     ROOT_FREE_PROFILE: contract.ROOT_FREE_MODE,
     VMA_CUSTODY_PROFILE: contract.VMA_CUSTODY_MODE,
+    VMA_JOINT_PROFILE: contract.VMA_JOINT_MODE,
 }
 
 
@@ -197,7 +199,7 @@ class OriginalRMHistoryCapture(OriginalGSPOriginCapture):
         return self.recorder.dispatch_scope(mode=self.MODE)
 
     def _trace_factory(self):
-        if self.MODE == contract.VMA_CUSTODY_MODE:
+        if self.MODE in {contract.VMA_CUSTODY_MODE, contract.VMA_JOINT_MODE}:
             return _VMACapture
         if self.MODE == contract.ROOT_FREE_MODE:
             return _RootFreeCapture
@@ -284,7 +286,11 @@ class OriginalRMHistoryCapture(OriginalGSPOriginCapture):
                     self.trace = port
                     port.install(self.scope, self._current, mode=self.MODE)
                 else:
-                    self.trace = self._trace_factory()(original, self.scope)
+                    self.trace = (
+                        _VMACapture(original, self.scope, joint=True)
+                        if self.MODE == contract.VMA_JOINT_MODE
+                        else self._trace_factory()(original, self.scope)
+                    )
                     self.trace.__enter__()
                 r.ready(
                     self.MODE, self.trace.baseline_coverage, expected_head=r.journal.state()["head"]
@@ -437,12 +443,13 @@ class OriginalRMHistoryCapture(OriginalGSPOriginCapture):
                 digest(state["gpu_process"]),
                 **(
                     {"root_inventory": self.last_root_free}
-                    if self.MODE in {contract.ROOT_FREE_MODE, contract.VMA_CUSTODY_MODE}
+                    if self.MODE
+                    in {contract.ROOT_FREE_MODE, contract.VMA_CUSTODY_MODE, contract.VMA_JOINT_MODE}
                     else {}
                 ),
                 **(
                     {"vma_inventory": self.last_vma_custody}
-                    if self.MODE == contract.VMA_CUSTODY_MODE
+                    if self.MODE in {contract.VMA_CUSTODY_MODE, contract.VMA_JOINT_MODE}
                     else {}
                 ),
             )
@@ -475,9 +482,15 @@ class OriginalRMHistoryCapture(OriginalGSPOriginCapture):
                     contract.OUTER_CLOSE_MODE,
                     contract.ROOT_FREE_MODE,
                     contract.VMA_CUSTODY_MODE,
+                    contract.VMA_JOINT_MODE,
                 }:
-                    if self.MODE == contract.VMA_CUSTODY_MODE:
-                        self.last_vma_custody = vma_custody.decode(
+                    if self.MODE in {contract.VMA_CUSTODY_MODE, contract.VMA_JOINT_MODE}:
+                        vma_decoder = (
+                            vma_custody.decode_joint
+                            if self.MODE == contract.VMA_JOINT_MODE
+                            else vma_custody.decode
+                        )
+                        self.last_vma_custody = vma_decoder(
                             projection, self.scope, current=self._dispatch_scope
                         )
                         self.last_root_free = self.last_vma_custody.original

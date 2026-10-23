@@ -17,10 +17,14 @@ from test_observation_ingest import registration
 
 
 def coverage(mode=gsp.JOINT_MODE):
-    if mode == gsp.VMA_CUSTODY_MODE:
+    if mode in {gsp.VMA_CUSTODY_MODE, gsp.VMA_JOINT_MODE}:
         names = [
             f"vma-{event}:{kind}"
-            for event in ("mmap", "close", "open")
+            for event in (
+                ("mmap", "close", "open", "dup", "free")
+                if mode == gsp.VMA_JOINT_MODE
+                else ("mmap", "close", "open")
+            )
             for kind in ("return", "entry")
         ]
         return coverage(gsp.ROOT_FREE_MODE) + [
