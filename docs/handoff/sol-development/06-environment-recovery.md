@@ -1,6 +1,18 @@
 # 06 — 환경·보존·실제 시험·장애 복구 인계
 
-## v0.829 후속 현재 — 자기 CPU VMA 실제 성공·소유 정리 수용
+## v0.829 후속 현재 — 원래 실행창 현재 조회·clone 수명 로컬 구현
+
+[계약·현재/로컬 경계·다음 개발/시험](../../design/owned-vma-clone-lifetime.md) · [검증](../../evidence/owned-vma-clone-lifetime-2026-10-23.json).
+
+완료 parent/Secret/reader SA·core4 UID/spec/Ready와 원래 binding의 현재 API를 읽기 확인했다. reader 만료·LWS 부재·해당 namespace StatefulSet0/Pod0이며52명령exit0·외부 변경0이다. 이는 native/S1 owner 부재·물리 반환/fence의 증거가 아니다. 원래 보유 객체/Close를 확보하지 않고 옛 S1 재구성·arm·TokenRequest/Secret/CAS·Unknown 우회를 하지 않았다. 논리 plan identity0a63e6d2와 file SHA f69f6ecf를 구분한다.
+
+독립적으로 필요한 고정 clone/open 수명 제공자를 구현했다. 기존 자기 Mapping의 단회 fork·원래 pidfd/pipe 신원·Ready 뒤 부모 정리/자식 생존→원래 exit86/단회 wait를 사용한다. 초기/직전 thread·현재성 전후 mapping/부모 close·foreign PID/TID/FD교체·유실 효과/새 wrapper 재시도를 거절하고, 자기 child 강제 정리는 실패로 남긴다. 명시 clone=True·기본 False·자식의 명시 GPU ioctl/데이터 접근·새 source/회계기/SQL/API0이다. 실제 callback/backing/물리/정산 flags는 false다.
+
+최종5개 전체 TEST 파일 **270수집/270실행/270통과**(신규39/기존231)·810phase·JUnit1.726초·원래 pytest/driver exit0·실패/오류/skip0·경고2·정적검사 통과다. IPC 정리를 mapping admission과 분리하고 원래 fork receipt만 wait하도록 보강했다. 실제 로컬 fork/IPC/pidfd와 TEST mapping이며 실제 GPU clone/source-S1 수용이 아니다. 보정 전9파일393통과·후보124/138/145/중간268은 별도 보존/합산0·전체 프로젝트0·DB fixture0·source4106/도구161 동일이다. **새 clone 코드 미설치·이번 실제 GPU/관측 작업0**이다.
+
+다음 **P1-O3/R2**는 유효한 원래 보유 객체/독립 allocation/fence 또는 구체 위험 분리·정확한 새 산출물로 prospective 실행창을 확보한 뒤 **arm 후 새 file birth·mmap/clone/open/close→같은 사용자/source/epoch/holder·native seal/Raw COMMIT/archive/head/ACK/유실/재전송/current**다. 단독 helper/만료 reader 갱신을 source 수용으로 대신하지 않는다. 적격 backing/GSP end/fence·같은 LWS/GPU 비영 정산/다중노드·P2 동일 설치·P3 복구/in-flight/최종 전수/RC가 남으며 **첫 배포판 미완료**다. 보존35DB/SQL/lock/원본·동결/Raw/Gap·Unknown/Credit/slot·source365를 보존했다.
+
+## v0.829 후속 이력 — 자기 CPU VMA 실제 성공·소유 정리 수용
 
 [실제/로컬 경계·다음 개발/시험](../../design/owned-rm-map-direct-actual.md) · [검증](../../evidence/owned-rm-map-direct-actual-2026-10-23.json).
 

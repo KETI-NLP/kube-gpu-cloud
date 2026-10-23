@@ -1,0 +1,87 @@
+{
+  "base_commit": "0ae5067599c1818c8e895793f77e13f172890c46",
+  "release": "v0.829",
+  "schema": 64,
+  "scope": "P1-O3/R2 current original-window prerequisites and LOCAL owned fork lifetime provider, not actual GPU clone/source/S1/callback/accounting acceptance",
+  "actual_readonly_prerequisites": {
+    "core4_Ready_and_parent_UID_spec_preserved": true,
+    "reader_expired": true,
+    "reader_expiry": "2026-10-22T14:14:59+00:00",
+    "original_binding_LWS_API_absent": true,
+    "binding_namespace_StatefulSets": 0,
+    "binding_namespace_Pods": 0,
+    "original_native_or_S1_owner_absence_proven": false,
+    "physical_return_or_fence_inferred": false,
+    "TokenRequest_Secret_CAS_source365_export_DB_GPU_or_business_changes": 0,
+    "cluster_commands_exit0": 52,
+    "preflight_wrapper_failures_preserved": 2,
+    "parent_semantic_plan_sha256": "0a63e6d2d1ecc9b0736fc3c933c0321beeb663c83abd361c50b2e286b14b5d21",
+    "parent_file_sha256": "f69f6ecf1c958a0d3ce627e1833c5cd8a5a8eb7ac4bbccdc4b1725d2e452a799"
+  },
+  "local_contract": {
+    "exact_existing_OwnRMUserMapping_only": true,
+    "no_caller_PID_FD_command_address_or_workload_callback": true,
+    "single_thread_admission_and_immediate_prefork_recheck": true,
+    "parent_mapping_live_before_and_after_pre_ready_current_checks": true,
+    "original_mapping_attempt_consumed_before_pipe_fork_and_new_wrapper_retry_denied": true,
+    "original_fork_child_pidfd_pipe_identity_only": true,
+    "negative_or_invalid_fork_PID_never_used_for_wait": true,
+    "parent_cleanup_while_original_child_alive_then_exit86_single_wait": true,
+    "child_explicit_GPU_ioctl_or_data_access": false,
+    "kernel_callback_backing_or_physical_accounting_authority": false,
+    "current_loss_still_cleans_original_owned_resources": true,
+    "IPC_cleanup_independent_of_mapping_callback_admission": true,
+    "changed_display_PID_never_reaps_another_child_original_fork_receipt_only": true,
+    "forced_original_pidfd_cleanup_is_failure_not_timeout_release": true,
+    "probe_clone_opt_in_default": false,
+    "installed_or_actual_driver_GPU_clone_tested": false,
+    "new_source_wire_API_SQL_or_accountant": false
+  },
+  "final_related_tests": {
+    "whole_TEST_files": 5,
+    "collected": 270,
+    "executed": 270,
+    "passed": 270,
+    "new_cases": 39,
+    "existing_cases": 231,
+    "phases": 810,
+    "junit_seconds": 1.726,
+    "original_pytest_exit": 0,
+    "original_driver_exit": 0,
+    "failures_errors_skips": 0,
+    "warnings": 2,
+    "source4106_tools161_unchanged": true,
+    "real_LOCAL_fork_pipe_pidfd_TEST_mapping_only": true,
+    "DB_fixture_or_cluster_GPU_operations": 0
+  },
+  "retained_pre_hardening_regression_not_added": {
+    "whole_TEST_files": 9,
+    "collected": 393,
+    "executed": 393,
+    "passed": 393,
+    "phases": 1179,
+    "junit_seconds": 626.956,
+    "original_pytest_and_driver_exit": 0,
+    "includes_original_LOCAL_S1_callback_holder_regression_not_actual_source_acceptance": true
+  },
+  "candidates_not_added": {"first_collected": 124, "first_passed": 123, "first_failed": 1, "other_passed": [138, 145, 268]},
+  "whole_project": {"collected": 0, "executed": 0},
+  "static_validation": {"ruff_files": 5, "format_files": 5, "mypy_modules": 3, "all_final_exits": 0},
+  "actual_read_audit": {
+    "path": "/tmp/gp-vma-original-s1.n3rtkhSK/audit-result.json",
+    "sha256": "65f19fa38e23f6ec701571ca7c9afda63b1f0d69fb1269b55b63411144240e51",
+    "references": 59
+  },
+  "implementation_audit": {
+    "path": "/tmp/gp-vma-clone.AiSQjwGN/audit-owned-cleanup.json",
+    "sha256": "cc907ed60f54a8aa84fa13be673455d105ba8be0bd8f52a257ef6b6c11a24282",
+    "references": 94
+  },
+  "preservation": {
+    "SQL001_064_uv_lock_original11_frozen45_signed_Raw_Gap_preserved": true,
+    "preserved35DB_started_contacted_migrated": false,
+    "Unknown_Credit_slot_or_original_source_rewritten": false
+  },
+  "first_release_or_RC_complete": false,
+  "next": "P1-O3/R2 qualify current original custody/allocation/fence or concrete risk separation and exact new artifact; prospective original armed task/file mmap/clone/open/close and same user/source/epoch/holder native seal/Raw COMMIT/archive/head/ACK/current, then actual LWS/GPU accounting/multinode and P2/P3; do not reconstitute old owner from API absence or repeat standalone proof as source acceptance"
+}

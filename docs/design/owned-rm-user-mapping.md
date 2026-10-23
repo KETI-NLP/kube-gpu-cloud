@@ -3,7 +3,17 @@
 2026-10-23 KST · 기준 `e5c5ff6` · v0.829 후속 · schema064.
 [검증](../evidence/owned-rm-user-mapping-2026-10-23.json) · [현재 상태](status.md).
 
-## 후속 현재: 보정 설치본의 실제 VMA/소유 정리 성공
+## 후속 현재: clone 수명 로컬 제공자와 원래 실행창 사전조건
+
+[현재 계약·실제/로컬 경계·다음 개발/시험](owned-vma-clone-lifetime.md)과
+[검증](../evidence/owned-vma-clone-lifetime-2026-10-23.json)을 함께 본다.
+같은 자기 Mapping에 단회 clone 시도를 결속하고 probe의 명시 clone=True로 부모 정리 뒤
+원래 자식 생존/exit86·소유 pidfd/IPC 정리를 검증할 수 있게 했다. 기본 단일 VMA는 유지한다.
+최종 관련270통과는 TEST mapping/실제 로컬 fork·IPC이며 **새 코드 미설치·실제 GPU clone0**이다.
+원래 binding의 API 부재/reader 만료를 native 종료나 source-S1 복구 권위로 바꾸지 않는다.
+아래 실제71baa2e 단일 VMA 성공은 유지하되 이번 clone 코드/원래 사용자 수용으로 relabel하지 않는다.
+
+## 후속 이력: 보정 설치본의 실제 VMA/소유 정리 성공
 
 [실제 수용·증거 경계·다음 개발/시험](owned-rm-map-direct-actual.md)과
 [검증](../evidence/owned-rm-map-direct-actual-2026-10-23.json)을 우선한다.

@@ -102,6 +102,7 @@ class OwnRMUserMapping:
         self._root = self._unmap = self._mapping = self._uncertain_mapping = None
         self._unmap_intent = None
         self.started = self.closed = self.cleanup_failed = False
+        self._clone_attempted = False  # One prospective clone; no new-wrapper retry.
         self.context_attempted = self.context_verified = self.mapped = False
         self.unprepared_attempted = self.unprepared_rejected = False
         self.VMA_close_completed = self.RM_unmap_completed = False

@@ -61,3 +61,58 @@ def test_revocation_never_returns_report_and_owned_cleanup_survives(port, stage)
         m.probe(boot_id="TEST-boot", gpu_uuid="TEST-GPU", current=current)
     if stage != "before":
         assert s.closed
+
+
+@pytest.mark.parametrize("value", [None, 0, 1, "yes", [], {}])
+def test_clone_opt_in_requires_explicit_bool_before_any_context_or_GPU_port(port, value):
+    s, current = port
+    with pytest.raises(ValueError):
+        m.probe(boot_id="TEST-boot", gpu_uuid="TEST-GPU", current=current, clone=value)
+    assert not s.events and not s.closed
+
+
+def test_clone_closes_parent_while_original_alias_is_held_then_checks_final_current(
+    port, monkeypatch
+):
+    from gpu_platform_agent import runtime_rm_vma_clone as clone
+
+    s, current = port
+    old = m.OwnRMUserMapping
+
+    class Parent(old):
+        def close(self):
+            s.closed = True
+            s.events.append("parent-close")
+
+    class Alias:
+        def __init__(self, parent):
+            assert type(parent) is Parent
+            self.parent = parent
+            self.closed = False
+
+        def __enter__(self):
+            s.events.append("alias-held")
+            return self
+
+        def parent_closed(self):
+            assert s.closed and not self.closed
+            s.events.append("parent-closed-alias-held")
+
+        def __exit__(self, *_):
+            self.closed = True
+            s.events.append("alias-close")
+
+        def report(self):
+            assert self.closed and s.events[-2:] == ["current", "loaded"]
+            return dict(complete_FD_VMA_or_physical_or_accounting_authority=False)
+
+    monkeypatch.setattr(m, "OwnRMUserMapping", Parent)
+    monkeypatch.setattr(clone, "OwnedVMAClone", Alias)
+    result = m.probe(boot_id="TEST-boot", gpu_uuid="TEST-GPU", current=current, clone=True)
+    assert result["clone"]["complete_FD_VMA_or_physical_or_accounting_authority"] is False
+    events = [
+        e
+        for e in s.events
+        if e in {"alias-held", "parent-close", "parent-closed-alias-held", "alias-close"}
+    ]
+    assert events == ["alias-held", "parent-close", "parent-closed-alias-held", "alias-close"]
