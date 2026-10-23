@@ -1,6 +1,14 @@
 # 05 — 개발·시험·빌드·증거 기록 실행 안내
 
-## v0.829 후속 현재 — 원래 사용자 Root/cut·관련209
+## v0.829 후속 현재 — 원래 사용자 backing/alias·관련302
+
+[구현·증거 수준·다음 개발/시험](../../design/original-user-backing-selection.md) · [검증](../../evidence/original-user-backing-selection-2026-10-23.json).
+
+`/tmp/gp-user-backings-final.stiU8EX4` 관련10파일(전체9+별도 기존 parametrized 함수3/8case) **302수집/302실행/302통과**(신규33/기존269)·906phase·JUnit1150.775초·실패/오류/skip0·기존 Starlette 경고2·원래 pytest/driver exit0다. source4046 전후 동일·새 /tmp PostgreSQL fixture teardown 성공/pidfile0·감사187249c5/raw647/초기11/중간116·직전1185/도구161 보존이다. 초기54수집/14통과/1합성 callback 누락 실패/39미실행 및 중간56통과는 보존/합산0·전체 프로젝트 수집/실행0·35DB 접촉0이다. 제품 검사를 완화하지 않고 누락된0x71 import callback을 거절하며 별개의 명시 NVOS02 route를 시험했다.
+
+신규29는 원래 의무/alias·exporter Free/모두 퇴역·각 cut·동일 PID/handle/다른 thread·descriptor 부재/실패·정밀 policy/descriptor·변조/다른 batch·4독자/새 process다. 신규4는 두 설치 모드의 같은 COMMIT backing 양성/종료 후 알려진 원문 재사용·선별 직후 holder 상실 Raw/Gap 보존/새 뷰 없음이다. 기존 allocation/backing/policy/OS route·Root/derived cut/import 수명·로컬 API/mTLS/archive/응답/ACK 유실·동시/철회/keyless restart/Credit 보존도 회귀했다. kernel/GPU/OCI/source/counter boundary는 합성·actual pilot 수용0이다. 다음은 원래 page/import/SGT/DMA callback graph 연결/미결속·지연/현재성·재시작과 독립 FD-VMA/GSP/end/fence·위험 분리다.
+
+## v0.829 후속 이력 — 원래 사용자 Root/cut·관련209
 
 [구현·증거 수준·다음 개발/시험](../../design/original-user-root-selection.md) · [검증](../../evidence/original-user-root-selection-2026-10-23.json).
 

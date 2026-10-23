@@ -1,0 +1,77 @@
+{
+  "base_commit": "28ec42b4ab31422677468f582b84aad4775ae490",
+  "schema": 64,
+  "scope": "P1-O3/R2-A: same original user Root/reference to existing backing obligations",
+  "implementation": {
+    "new_agent_modules": 1,
+    "modified_agent_modules": 1,
+    "new_TEST_files": 1,
+    "extended_existing_TEST_files": 1,
+    "same_original_Root_lineage_and_native_batch_required": true,
+    "existing_copied_policy_refined_replay_not_legacy": true,
+    "original_backing_obligation_and_reference_objects_reused": true,
+    "all_observed_same_origin_foreign_preexisting_transitive_aliases_retained": true,
+    "reference_task_selection_and_client_Root_context_not_ownership": true,
+    "failed_descriptor_attempt_and_whole_native_unresolved_retained": true,
+    "native_retirement_never_discharges_external_backing_obligation": true,
+    "legacy_UserView_type_and_fields_unchanged": true,
+    "same_COMMIT_between_original_holder_cut_rechecks": true,
+    "holder_loss_keeps_Raw_Gap_without_new_view": true,
+    "new_sensor_source_hooks_scope_wire_API_SQL_accountant_or_gate": false
+  },
+  "related": {
+    "files": 10,
+    "whole_files": 9,
+    "additional_parametrized_functions": 3,
+    "collected": 302,
+    "executed": 302,
+    "passed": 302,
+    "new": 33,
+    "new_original_Raw_TEST_cases": 29,
+    "new_two_mode_S1_TEST_cases": 4,
+    "existing": 269,
+    "phases": 906,
+    "junit_seconds": 1150.775,
+    "failed": 0,
+    "errors": 0,
+    "skipped": 0,
+    "warnings": 2,
+    "original_pytest_exit": 0,
+    "original_driver_exit": 0,
+    "source_files_unchanged": 4046,
+    "fresh_tmp_PostgreSQL_teardown_passed_and_pidfiles_zero": true,
+    "synthetic_kernel_GPU_OCI_source_and_after_cut_boundary": true,
+    "actual_local_S1_holder_API_mTLS_archive_threads_and_new_decoder_process": true,
+    "actual_pilot_physical_or_accounting_authority": false
+  },
+  "excluded_candidates": {
+    "first": {
+      "collected": 54,
+      "passed": 14,
+      "failed": 1,
+      "not_executed": 39,
+      "reason": "Synthetic class0071 ordinary constructor lacked required original import callback; keep strict rejection and separately test explicit NVOS02 virtual registration, never reinterpret actual Raw"
+    },
+    "intermediate": {"collected": 56, "passed": 56},
+    "original_records_preserved_and_not_added": true
+  },
+  "whole": {"collected": 0, "executed": 0},
+  "actual_cluster": {
+    "runs_or_mutations": 0,
+    "old_unsupported_hooks_ALL_or_service_quiesce_retried": 0,
+    "DB149_Unknown180_requeried": false,
+    "new_wheel_image_install_or_rollout": 0,
+    "physical_or_fence_or_accounting_authority": false
+  },
+  "audit": {
+    "path": "/tmp/gp-user-backings-final.stiU8EX4/audit-result.json",
+    "sha256": "187249c5248baf5304e2efc495082497e1f2694a2f08f1ee194f2e1e50a850ce",
+    "raw_references": 647,
+    "initial_candidate_references": 11,
+    "intermediate_candidate_references": 116,
+    "prior1185_and_tools161_preserved": true
+  },
+  "next": "Same original native invocation/generation to existing system/contiguous pages, import, SGT and DMA callback graph without adopting task-only/unbound resources; then independent backing/FD-VMA/GSP/end/fence and approved physical/control/budget isolation, actual nonzero LWS/GPU accounting/multinode/P2 live and P3 recovery/full regression/RC",
+  "GB10_release_backend_accepted": false,
+  "first_release_complete": false
+}

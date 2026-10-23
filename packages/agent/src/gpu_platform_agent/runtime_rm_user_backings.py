@@ -1,0 +1,87 @@
+"""Same-Raw user/reference links, never ownership, backing identity or release.
+
+Keep the existing obligation and ALL its observed aliases, even when their
+invoker/client is foreign or before the user cut. Failed/unbound native work
+remains unresolved; filtering cannot manufacture complete GPU inventory.
+"""
+
+from dataclasses import dataclass, field
+
+from gpu_platform_agent import rm_allocation_inventory as allocation
+from gpu_platform_agent.rm_root_free_decode import RootObservation
+from gpu_platform_agent.runtime_rm_cleanup_probe import check
+
+
+@dataclass(frozen=True, repr=False)
+class Reference:
+    original: tuple[int, int, int, int, int, int, int | None]
+    invoking_task_generation: tuple[str, int]
+    client_Root: RootObservation | None = field(repr=False)
+    invocation_selected: bool
+    created_before_cut: bool
+    client_created_before_cut: bool
+
+
+@dataclass(frozen=True, repr=False)
+class Backing:
+    obligation: allocation.BackingObligation = field(repr=False)
+    references: tuple[Reference, ...] = field(repr=False)
+    complete_alias_history: bool = field(default=False, init=False)
+    backing_identity_verified: bool = field(default=False, init=False)
+    physical_authority: bool = field(default=False, init=False)
+    accounting_eligible: bool = field(default=False, init=False)
+
+
+def derive(inventory, allocations, roots, selected, count):
+    """Internal: caller already checked the original Root/lineage graph identity.
+
+    Use its copied-policy refined replay, not the legacy compatibility replay
+    or a separately decoded batch. Never query a PID/handle or rebuild a source.
+    """
+    check(type(allocations) is allocation.Inventory)
+    check(allocations.native is inventory.tasks.allocations.native)
+    owned = allocations.references
+    epoch = owned.capture_epoch
+    bindings = {i.invocation: i.task_generation for i in inventory.tasks.invocations}
+    check(len(bindings) == len(allocations.native.calls))
+    check(set(bindings) == {c.token for c in allocations.native.calls})
+    check(selected <= bindings.keys())
+    root_map = {r.invocation: r for r in roots}
+    check(len(root_map) == len(roots))
+    clients = {(epoch, c[0]) for c in owned.clients}
+    selected_clients = clients & selected & root_map.keys()
+    refs = owned.references
+    check(len({r[0] for r in refs}) == len(refs))
+    seeds = {r[3] for r in refs if (epoch, r[0]) in selected or (epoch, r[1]) in selected_clients}
+    check(
+        len({b.origin_generation for b in allocations.backing_obligations})
+        == len(allocations.backing_obligations)
+    )
+    result = []
+    for obligation in allocations.backing_obligations:
+        check(obligation.origin_generation[0] == epoch)
+        aliases = tuple(r for r in refs if r[3] == obligation.origin_generation[1])
+        check(tuple((r[0], r[5], r[6]) for r in aliases) == obligation.reference_intervals)
+        check(all(r[4] == obligation.class_id for r in aliases))
+        if obligation.origin_generation[1] not in seeds:
+            continue
+        linked = []
+        for ref in aliases:
+            token = (epoch, ref[0])
+            client = (epoch, ref[1])
+            check(token in bindings and client in clients)
+            linked.append(
+                Reference(
+                    ref,
+                    bindings[token],
+                    root_map.get(client),
+                    token in selected,
+                    ref[0] <= count,
+                    ref[1] <= count,
+                )
+            )
+        result.append(Backing(obligation, tuple(linked)))
+    attempts = tuple(d for d in allocations.descriptors if d.invocation in selected)
+    # Keep the WHOLE native unresolved list. A failed/unbound invocation may
+    # have no reference/origin; absence of an obligation is not clean release.
+    return tuple(result), attempts, owned.unresolved

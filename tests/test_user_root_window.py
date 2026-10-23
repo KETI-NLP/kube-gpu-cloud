@@ -92,3 +92,56 @@ def test_new_Start_never_reconstructs_Root_user_scope_after_original_binding_los
     )
 
     test_new_Start_rechecks_original_holder_and_window_without_new_adoption(window, fault)
+
+
+@pytest.mark.parametrize("lose_after_selection", [False, True])
+def test_same_COMMIT_backing_aliases_keep_original_holder_and_Gap_boundaries(
+    window, monkeypatch, lose_after_selection
+):
+    import derived_user_window_fixtures as materials
+    from test_user_backing_selection import material
+
+    initial_cut(monkeypatch)
+    original_material = materials.material
+    monkeypatch.setattr(
+        materials,
+        "material",
+        lambda mode, scope: (
+            material(scope) if mode == ROOT_FREE_MODE else original_material(mode, scope)
+        ),
+    )
+    s, h = window, window["history"]
+    assert invoke(s, "create")["native_invoked"]
+    assert invoke(s, "start")["native_invoked"]
+    original = selection.select
+    seen = []
+
+    def selected(*args, **kwargs):
+        view = original(*args, **kwargs)
+        (linked,) = view.backing_observations
+        assert len(linked.references) == 3
+        assert [r.invocation_selected for r in linked.references] == [True, False, True]
+        assert (
+            linked.obligation
+            is h.last_root_free.original.original.original.original.allocations.backing_obligations[
+                0
+            ]
+        )
+        seen.append(view)
+        if lose_after_selection:
+            s["port"]["live"] = False
+        return view
+
+    monkeypatch.setattr(selection, "select", selected)
+    if lose_after_selection:
+        with pytest.raises(GSPRawRejected):
+            h.retain(expected_head=h.recorder.journal.state()["head"])
+        entry = h.recorder._entry(h.MODE)
+        assert seen and h.last_user_task_view is None and "raw" in entry
+        assert entry["end"]["reason"] == "Gap" and entry["cleanup"]["resources_closed"]
+        assert not h.recorder.journal.state()["release_verified"]
+    else:
+        raw = h.retain(expected_head=h.recorder.journal.state()["head"])
+        assert seen == [h.last_user_task_view]
+        s["port"]["live"] = False
+        assert h.retain(expected_head="0" * 64) == raw and h.last_user_task_view is seen[0]

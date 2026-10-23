@@ -16,7 +16,9 @@ from gpu_platform_agent import rm_task_lineage_decode as lineage
 from gpu_platform_agent.runtime_rm_cleanup_probe import check
 
 if TYPE_CHECKING:
+    from gpu_platform_agent.rm_allocation_inventory import Descriptor
     from gpu_platform_agent.rm_root_free_decode import RootObservation
+    from gpu_platform_agent.runtime_rm_user_backings import Backing
 
 
 @dataclass(frozen=True, repr=False)
@@ -47,6 +49,9 @@ class RootUserView(UserView):
     """Observed after-cut Root calls, NOT live-client or resource ownership."""
 
     root_observations: tuple["RootObservation", ...] = field(default=(), repr=False)
+    backing_observations: tuple["Backing", ...] = field(default=(), repr=False)
+    allocation_attempts: tuple["Descriptor", ...] = field(default=(), repr=False)
+    native_unresolved: tuple[tuple[int, str], ...] = field(default=(), repr=False)
 
 
 def _roots(inventory, selected, root_inventory):
@@ -164,6 +169,13 @@ def select(inventory, cut, process, process_sha256, *, root_inventory=None):
     if cut["mode"] == ROOT_FREE_MODE:
         # The explicitly declared Root mode cannot silently drop its original
         # typed provenance or accept an independently reconstructed lineage.
-        return RootUserView(*values, _roots(inventory, selected, root_inventory))
+        roots = _roots(inventory, selected, root_inventory)
+        from gpu_platform_agent.runtime_rm_user_backings import derive
+
+        policy = root_inventory.original.original.original.original
+        backings, attempts, unresolved = derive(
+            inventory, policy.allocations, root_inventory.roots, selected, count
+        )
+        return RootUserView(*values, roots, backings, attempts, unresolved)
     check(root_inventory is None)
     return UserView(*values)

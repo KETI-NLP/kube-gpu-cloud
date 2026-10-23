@@ -1,6 +1,14 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
-## v0.829 후속 현재 — 기존 원래 사용자 cut/Root 연결 완료
+## v0.829 후속 현재 — 기존 backing 의무 재사용·외부 alias 보존
+
+[구현·실패/경쟁/재시작·다음 개발/시험](original-user-backing-selection.md) · [검증](../evidence/original-user-backing-selection-2026-10-23.json).
+
+기존 원래 Root/cut과 정밀 copied-policy replay의 BackingObligation을 재사용해 사용자 뷰를 연결했다. 외부/pre-cut/전이 alias·실패 descriptor·전체 native unresolved를 버리지 않고 legacy UserView/원문/Gap·COMMIT/current/holder·archive/ACK/Credit를 유지한다. 새 source/hook/권한/API/SQL/회계/권위0·관련302통과(신규33)/전체0·실제 cluster/제품 변경0다. 초기 합성 callback 누락 실패는 보존하고 제품 검사를 약화시키지 않았다.
+
+다음 P1은 같은 원래 invocation/generation과 기존 system/contiguous-pages·import/SGT/DMA callback graph 연결/미결속·외부 alias·다중 resource·퇴역/지연·현재성·재시작 시험이다. 이어 독립 backing/전체 FD-VMA·GSP completion/end/fence·승인된 물리/제어/예산 분리→실제 LWS/GPU 비영 중앙 정산·다중노드/P2 live→P3 운영 공동 복구/동시·in-flight·최종 전수/runbook/RC다. 완료 Root/backing 선별·미지원 hook/ALL/서비스 중지·동일 방향 재승인·새 tenant/SQL 우회를 반복하지 않으며 첫 배포판 미완료다.
+
+## v0.829 후속 이력 — 기존 원래 사용자 cut/Root 연결 완료
 
 [구현·실패/재시작·다음 개발/시험](original-user-root-selection.md) · [검증](../evidence/original-user-root-selection-2026-10-23.json).
 

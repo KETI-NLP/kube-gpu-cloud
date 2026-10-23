@@ -1,6 +1,14 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
-## v0.829 후속 현재 — 사용자 Root 선별 완료·다음 backing 의무 연결
+## v0.829 후속 현재 — backing 의무 연결 완료·다음 원래 callback graph
+
+[구현·경계·실패/경쟁/재시작·다음 작업](../../design/original-user-backing-selection.md) · [검증](../../evidence/original-user-backing-selection-2026-10-23.json).
+
+원래 사용자 Root/reference를 기존 정밀 policy replay의 BackingObligation에 연결했다. 외부/이전 cut/전이 alias·실패 descriptor·전체 native unresolved를 보존하고 새로운 회계/물리 gate를 만들지 않는다. 관련302수집/실행/통과(신규33)/전체0·초기54/14통과/1합성 callback 누락 실패·중간56 보존/합산0·새 /tmp fixture 정리·실제 cluster/제품/Unknown 변경0다. GB10 물리 반환 backend 수용은 아니다.
+
+다음 P1-O3/R2-A는 같은 원래 native invocation/generation과 기존 system/contiguous-pages·import/SGT/DMA callback graph를 backing 의무에 연결하는 구현/시험이다. task-only/미결속 resource를 task/시간만으로 채택하지 않고 외부 alias·다중 resource·부모 퇴역/지연·누락/실패·다른 capture·현재성/holder 상실·재시작을 검증한다. 이어 독립 backing/전체 FD-VMA·GSP completion/end/fence·승인된 물리/제어/예산 분리→실제 LWS/GPU 비영 중앙 정산·지원 다중노드/P2 live→P3 운영 공동 복구/동시·in-flight·최종 전수/runbook/RC다. 완료 Root/backing 선별·미지원 hook/ALL/서비스 중지·동일 방향 승인 질문·새 tenant/SQL 우회로 대체하지 않으며 첫 배포판 미완료다.
+
+## v0.829 후속 이력 — 사용자 Root 선별 완료·다음 backing 의무 연결
 
 [구현·경계·실패/재시작·다음 작업](../../design/original-user-root-selection.md) · [검증](../../evidence/original-user-root-selection-2026-10-23.json).
 
