@@ -32,7 +32,11 @@ from gpu_platform_agent.runtime_rm_client_probe import (
 from gpu_platform_agent.runtime_rm_shared_probe import BYTES, _allocate, _register_fd
 
 U, Q = c.c_uint32, c.c_uint64
-CACHE_DEFAULT = 6 << 23  # escape.c overwrites ONLY these caching bits.
+CACHE_DEFAULT = 6 << 23  # escape.c initializes the caching type before MapMemory.
+# nvos.h MAPPING bits16:15, DIRECT=1; mapping_cpu.c memMap_IMPL sets
+# DIRECT after successful own sysmem memdescMap. Require the exact response,
+# not a mask accepting arbitrary flags or the old incomplete cache-only value.
+SYSMEM_MAP_FLAGS = CACHE_DEFAULT | (1 << 15)
 
 
 class Map(c.Structure):
@@ -200,7 +204,7 @@ class OwnRMUserMapping:
             _call(self.control_fd, 0x4E, value)
             p = value.params
             actual = (p.root, p.device, p.memory, p.offset, p.length, p.status, p.flags, value.fd)
-            expected = (self._root, 0x1001, 0x1003, 0, BYTES, 0, CACHE_DEFAULT, self.map_fd)
+            expected = (self._root, 0x1001, 0x1003, 0, BYTES, 0, SYSMEM_MAP_FLAGS, self.map_fd)
             fields = ("root", "device", "memory", "offset", "length", "status", "flags", "fd")
             changed = tuple(
                 name

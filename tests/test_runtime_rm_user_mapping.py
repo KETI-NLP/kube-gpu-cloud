@@ -168,7 +168,7 @@ def owned(monkeypatch):
             ) == (0x9000, 0x1001, 0x1003, 0, m.BYTES, 0, m.BAD, 0, 19)
             if s.fault == "map-loss":
                 raise OSError
-            p.address, p.status, p.flags = TOKEN, 0, m.CACHE_DEFAULT
+            p.address, p.status, p.flags = TOKEN, 0, m.SYSMEM_MAP_FLAGS
             if s.fault == "copyout-loss":
                 raise OSError
             if s.fault in {
@@ -184,6 +184,8 @@ def owned(monkeypatch):
                 setattr(p, key, getattr(p, key) + 1)
             if s.fault == "map-fd":
                 value.fd = 99
+            if s.fault and s.fault.startswith("map-output-bit-"):
+                p.flags ^= 1 << int(s.fault.removeprefix("map-output-bit-"))
         else:
             assert number == 0x4F and type(value) is m.Unmap
             assert (value.root, value.device, value.memory, value.address, value.flags) == (
@@ -191,7 +193,7 @@ def owned(monkeypatch):
                 0x1001,
                 0x1003,
                 TOKEN,
-                m.CACHE_DEFAULT,
+                m.SYSMEM_MAP_FLAGS,
             )
             assert obj._unmap is None
             if s.fault == "unmap-loss":
@@ -251,6 +253,7 @@ def owned(monkeypatch):
 
 
 def test_exact_unix_ABI_sizes_offsets_and_escape_numbers():
+    assert m.CACHE_DEFAULT == 0x03000000 and m.SYSMEM_MAP_FLAGS == 0x03008000
     assert m.abi() == dict(
         Map=48, MapFD=56, Unmap=32, map_ioctl=0x4E, unmap_ioctl=0x4F, bytes=16384
     )
@@ -361,7 +364,7 @@ def test_map_readback_diagnostic_is_bounded_public_fields_and_keeps_rejection(ow
     with pytest.raises(ValueError) as error:
         obj.__enter__()
     status = 1 if field == "status" else 0
-    flags = m.CACHE_DEFAULT + (field == "flags")
+    flags = m.SYSMEM_MAP_FLAGS + (field == "flags")
     message = f"OwnRMMapReadbackRejected:status={status:08x}:flags={flags:08x}:fields={field}"
     assert error.value.args == (message,)
     assert str(error.value) == message and vars(error.value) == {}
@@ -372,6 +375,21 @@ def test_map_readback_diagnostic_is_bounded_public_fields_and_keeps_rejection(ow
     previous = list(s.events)
     obj.close()
     assert s.events == previous
+    with pytest.raises(ValueError):
+        obj.report()
+
+
+@pytest.mark.parametrize("bit", range(32))
+def test_sysmem_DIRECT_response_requires_every_bit_not_an_allowlist_mask(owned, bit):
+    obj, s = owned
+    s.fault = "map-output-bit-" + str(bit)
+    with pytest.raises(ValueError, match="OwnRMMapReadbackRejected:.*fields=flags$"):
+        obj.__enter__()
+    assert obj.closed and not obj.cleanup_failed and not obj.mapped
+    assert s.calls == [0x4E, 0x29] and not s.maps and s.closed == [19, 18, 17]
+    before = list(s.events)
+    obj.close()
+    assert s.events == before
     with pytest.raises(ValueError):
         obj.report()
 

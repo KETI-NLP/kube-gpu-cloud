@@ -1,4 +1,14 @@
-# v0.829 후속 현재 — ARM890 실제 설치·Map readback 거절·진단 관련199
+# v0.829 후속 현재 — 실제 DIRECT 응답 원인 확정·정확값 보정·관련231
+
+[공개 ABI·보정 계약](owned-rm-user-mapping.md) · [검증](../evidence/owned-rm-map-direct-response-2026-10-23.json).
+
+a6c32b5 진단의 공식 ARM890 설치/CLI27/import16·UID2정리·같은 inode 재개방·기존27설치/제품5개 보존을 확인했다. 설치 진단1회는 status0/flags03008000·불일치 flags만으로 거절(exit1), FD3복귀/current를 확인했다. NVIDIA580.178.04 nvos.h와 mapping_cpu.c의 성공 sysmem DIRECT(bit15) 설정을 대조해 cache DEFAULT만 기대한 기존 검사의 결함을 확정했다. 성공 VMA/원래 source/S1/정산 수용은 아니다.
+
+응답 기대값을 정확한03008000으로 보정했고 임의 mask/다른값 허용·재시도·회계 변경은 없다. 최종4개 전체 TEST 파일231수집/231실행/231통과(신규32/기존199)·693phase·원래 pytest/driver exit0·source4099/도구161 동일·정적검사 통과·전체0·DB fixture/cluster 시험0이다. 이전199/734 합산0이다. **DIRECT 보정은 아직 미설치**다.
+
+다음 P1-O3/R2는 보정 고정 산출물 공급·실제 자기 VMA 성공/소유 정리→원래 post-arm file birth/callback·별도 clone/open/alias·같은 사용자/source/holder·seal/Raw COMMIT/archive/head/ACK/current다. 이어 독립 backing/GSP end/fence·LWS/GPU 비영 정산/다중노드·P2/P3가 남으며 첫 배포판 미완료다.
+
+# v0.829 후속 이력 — ARM890 실제 설치·Map readback 거절·진단 관련199
 
 [실제/로컬 경계·미완료 조건·다음 개발/시험](owned-rm-map-install-readback.md) · [검증](../evidence/owned-rm-map-install-readback-2026-10-23.json).
 

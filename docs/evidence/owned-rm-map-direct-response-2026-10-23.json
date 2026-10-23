@@ -1,0 +1,70 @@
+{
+  "base_commit": "a6c32b5a061655c15269f35e8cb2c9fe40a8e4c3",
+  "release": "v0.829",
+  "schema": 64,
+  "actual_diagnostic_install": {
+    "package_payload_files": 890,
+    "source_files": 4099,
+    "prefix": "/var/lib/gpu-platform/runtime-pilot-7a7468de1ff158d76ce24c382c397d4f",
+    "prefix_device_inode": [66306, 14296400],
+    "capsule_sha256": "b29380fa10b2dbd72439dd13ec1453ff3531b56942142911e054614b92482953",
+    "manifest_sha256": "f184bce657ffdc799e40a9e465c3c54b9709ef8c604cb81dcdcf11e55233fcde",
+    "ARM_CLI": 27,
+    "critical_imports": 16,
+    "temporary_original_UID_objects_deleted_and_absent": 2,
+    "old27_prefixes_parent_and_preinstall_product5_UID_spec_images_Ready_preserved": true,
+    "pipeline_and_post_cleanup_original_outer_exit": 0,
+    "self_probe_attempts": 1,
+    "self_probe_outer_exit": 1,
+    "public_status": "OwnRMMapReadbackRejected:status=00000000:flags=03008000:fields=flags",
+    "original_FD_set3_restored_and_current_after": true,
+    "qualified_positive_mmap_called": false,
+    "BPF_perf_hooks_source_S1_Raw_compute_fence_settlement": false
+  },
+  "cause": "Vendor memMap_IMPL sysmem success sets nvos.h MAPPING_DIRECT bit15; prior exact response gate incorrectly expected cache-only03000000",
+  "local_fix": {
+    "input_flags_unchanged": 0,
+    "required_exact_response_flags": "03008000",
+    "arbitrary_mask_or_fallback_or_retry": false,
+    "original_return_flags_retained_for_own_Unmap": true,
+    "installed": false
+  },
+  "final_related_tests": {
+    "whole_TEST_files": 4,
+    "collected": 231,
+    "executed": 231,
+    "passed": 231,
+    "new_bit_mutation_cases": 32,
+    "existing_cases": 199,
+    "phases": 693,
+    "junit_seconds": 1.085,
+    "original_pytest_exit": 0,
+    "original_driver_exit": 0,
+    "failures_errors_skips": 0,
+    "warnings": 2,
+    "source4099_and_tools161_unchanged_during_final": true,
+    "DB_fixture_or_cluster_operations": 0,
+    "previous199_734_added": false
+  },
+  "whole_project": {"collected": 0, "executed": 0},
+  "static_validation": {"ruff_files": 2, "format_files": 2, "mypy_modules": 1, "all_final_exits": 0},
+  "installation_audit": {
+    "path": "/tmp/gp-map-diag-capsule.Dt14Fhcz/audit-result.json",
+    "sha256": "ff3a61e61283afac7d1c829e28a9efd6535ec5b2a3525cd4e20c6f4408e71427",
+    "references": 420,
+    "cluster_commands_exit0": 271
+  },
+  "local_audit": {
+    "path": "/tmp/gp-map-direct.p7vdQEv0/audit-result.json",
+    "sha256": "acf18b26f83967b48ee2daab5a44dfa4a4d96f1e4d8d4f2388dbde6998eb000c",
+    "references": 22
+  },
+  "preservation": {
+    "SQL001_064_uv_lock_original11_frozen45_signed_Raw_Gap_preserved": true,
+    "preserved35DB_started_contacted_migrated": false,
+    "business_DB_Unknown_Credit_slot_or_source365_export_changes": false,
+    "new_RBAC_driver_services_or_GPU_compute_changes": false
+  },
+  "first_release_or_RC_complete": false,
+  "next": "Supply exact DIRECT fix and qualify actual own VMA/cleanup, then original post-arm task/file/callback and user/source/epoch/holder same S1 Raw COMMIT/archive/head/ACK/current plus clone/open/alias; independent backing/GSP end/fence, actual same LWS/GPU nonzero accounting, P2/P3 remain"
+}

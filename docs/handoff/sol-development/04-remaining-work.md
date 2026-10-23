@@ -1,6 +1,14 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
-## v0.829 후속 현재 — ARM890 설치 완료·실제 Map 거절·다음 원인 확정
+## v0.829 후속 현재 — DIRECT 원인 확정·정확 응답값 보정·다음 실제 수용
+
+[계약](../../design/owned-rm-user-mapping.md) · [검증](../../evidence/owned-rm-map-direct-response-2026-10-23.json).
+
+진단 산출물 a6c32b5의 실제 단회 응답 status0/flags03008000·불일치 flags만과 NVIDIA 공개 sysmem DIRECT bit15 분기를 대조했다. 원인은 cache DEFAULT만 기대한 검사이며 gate를 임의 mask로 풀지 않고 정확03008000으로 보정했다. 관련4전체파일231수집/231실행/231통과(신규32)·정적검사 통과·전체0·이전199/734 합산0이다. 실제 진단 설치/원래 UID2정리·기존27prefix/제품5개 보존은 확인했고 **보정 소스는 미설치**다.
+
+다음 P1-O3/R2는 정확한 보정 공급·실제 자기 VMA/정리 수용→원래 post-arm file birth/close·clone/open/alias·같은 사용자/source/epoch/holder·S1/Raw COMMIT/archive/head/ACK/current다. 독립 backing/GSP end/fence·같은 LWS/GPU 비영 정산/다중노드·P2 동일 설치·P3 복구/전수/RC가 남으며 첫 배포판 미완료다.
+
+## v0.829 후속 이력 — ARM890 설치 완료·실제 Map 거절·다음 원인 확정
 
 [계약·실제/로컬 경계·다음 개발/시험](../../design/owned-rm-map-install-readback.md) · [검증](../../evidence/owned-rm-map-install-readback-2026-10-23.json).
 

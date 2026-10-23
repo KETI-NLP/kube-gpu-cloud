@@ -3,7 +3,24 @@
 2026-10-23 KST · 기준 `e5c5ff6` · v0.829 후속 · schema064.
 [검증](../evidence/owned-rm-user-mapping-2026-10-23.json) · [현재 상태](status.md).
 
-## 후속 현재: 실제 ARM 공급·Map 응답 거절·진단 보강
+## 후속 현재: sysmem DIRECT 응답의 정확값 보정
+
+[보정 검증](../evidence/owned-rm-map-direct-response-2026-10-23.json).
+실제 a6c32b5 진단1회의 status0/flags03008000·불일치 flags만을 확인했다.
+[nvos.h](https://github.com/NVIDIA/open-gpu-kernel-modules/blob/580.178.04/src/common/sdk/nvidia/inc/nvos.h)는
+MAPPING16:15/DIRECT1을 정의하고, [mapping_cpu.c](https://github.com/NVIDIA/open-gpu-kernel-modules/blob/580.178.04/src/nvidia/src/kernel/rmapi/mapping_cpu.c)의
+memMap_IMPL sysmem 성공 분기는 DIRECT를 설정한다. escape.c의 cache DEFAULT 초기화만 보고
+최종 응답도 cache-only로 기대한 것이 결함이었다. 기존 실제 실패 값은 덮어쓰지 않는다.
+
+입력 flags0은 유지하고 응답은 **CACHE_DEFAULT | (1<<15) = 03008000**과 정확히 같아야 한다.
+임의 mask·reflected/cache-only/다른 caching·unknown bit 허용은 없다. 원래 반환 flags를 Unmap에
+그대로 결속하며 address/handle을 출력하지 않는다. 최종 관련4전체파일231수집/231실행/231통과
+(신규32/기존199)·693phase·JUnit1.085초·원래 exit0·정적검사 통과다.32개 각 bit 변경 모두 거절·
+소유 정리·재시도/report 차단을 시험했다. 실제 진단 공급/정리는 완료했지만 **보정은 아직 미설치**다.
+다음은 정확한 공급·실제 VMA/소유 정리→원래 post-arm/source/S1/Raw·별도 clone/open 연결이며
+단독 helper가 물리 반환/정산 권위가 되는 것은 아니다. 아래 cache-only/미확정 서술은 이전 이력이다.
+
+## 후속 이력: 실제 ARM 공급·Map 응답 거절·진단 보강
 
 [후속 계약·실제 결과·다음 개발/시험](owned-rm-map-install-readback.md)과
 [검증](../evidence/owned-rm-map-install-readback-2026-10-23.json)을 우선한다.
