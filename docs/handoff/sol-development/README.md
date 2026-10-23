@@ -1,6 +1,11 @@
 # GPT-5.6-Sol High 개발 인계서
 
-## v0.829 후속 현재 — 원래 joint VMA/S1 로컬 후보·main 미병합
+## v0.829 후속 현재 — joint ABI 실제 수용·main 원래 회귀 유지
+
+[실제/로컬 경계·다음 개발/시험](../../design/original-vma-joint-s1.md) · [검증](../../evidence/original-vma-joint-abi-2026-10-24.json).
+f25339f5 공개 검사 코드13,974byte를 같은 승인 Spark helper 자기 메모리에서 실행해 두 builtin 원형·정확 module/current를 실제 수용했다.28명령/원래 driver exit0·파일/hook/GPU/운영DB/Unknown/source 변경0·pytest/전체0·직전463 재실행/합산0이다. 후보 미설치/main 미병합이며 원래495/4132SHA를 유지한다. 다음 원래terminal/감사/보정 커밋→후보 병합/combined 검증·P1-O3/R2 적격 독립 backend와 실제 같은 source/S1/ACK/정산/다중노드→동일P2/P3다. 공개 ABI를 물리 권위로 올리지 않으며 첫 배포판 미완료다.
+
+## v0.829 후속 이력 — 원래 joint VMA/S1 로컬 후보·main 미병합
 
 [계약·검증·다음 개발/시험](../../design/original-vma-joint-s1.md) · [검증](../../evidence/original-vma-joint-s1-2026-10-24.json).
 같은 Git 별도 후보에서 원래 복제/open/close/free generation·native seal/Raw COMMIT/user view와 공식 FIRST 사전검사를 구현했다. 로컬406+최종57=중복 없는463사례(신규211), 서로 다른 전체 source와 같은 core제품14/TEST12 SHA를 구분한다. 원래 exit0·정적29/15 통과·새/tmp PG 정리·실패 이력 보존·실제 설치/host/hook/GPU/보존35DB/전체0이다.

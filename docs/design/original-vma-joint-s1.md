@@ -3,6 +3,27 @@
 2026-10-24 · 기준 ab27618c / v0.829 / schema064.
 [검증](../evidence/original-vma-joint-s1-2026-10-24.json).
 
+## 후속 실제 — 양 builtin 원형·동일 module/current 사전조건 수용
+
+[실제 증거](../evidence/original-vma-joint-abi-2026-10-24.json).
+f25339f5의 공개 검사 함수·상수만 기존 승인 Spark helper의 자기 Python 메모리에 전달했다.
+13,974byte/SHA44928ea8이며 유일한 내부 declaration import만 같은 추출 함수로 해석했다.
+패키지 설치/덮어쓰기·BPF/map/hook·GPU/NVML/ioctl·운영DB·source/key/raw 전송은0이다.
+
+현재 subject/cluster/namespace·원래 node/helper UID·boot1c87abbf/restart3·parent/Secret/core4를
+전후 확인했고 **28명령 exit0·원래 session10064/driver exit0**이다. 실제
+`public_layout(current,joint=True)`가 vma/file/mm/ops 타입과 두 builtin 원형을 검증했다.
+커널7.0.0-1019·driver580.178.04·root-owned RO on-disk module SHAb6ec4003와 loaded
+build5a0ca94e/srcversionB9F87D2C66AEAE721A6DFF6도 전후 같았다. free 원형의 실제 직접
+검증 공백은 이 증분에서 해소됐다. 원본 BTF·kernel 주소·private 구조체 offset은 반출하지 않았다.
+
+이는 실제 사전조건이지 커널 verifier/attach·관측 표본/source/S1·allocation/end/fence/정산 수용은
+아니다. 이번 pytest 수집/실행/통과/전체0·앞선463 재실행/합산0이며 main4132SHA/원래495와
+후보4145SHA를 보존했다. 감사 `/tmp/gp-joint-abi.82tRPzMc/audit-result.json` SHA
+`7fb028d9df0fc676587d41e321fbd12469d90fc24e6d3009b28937bf32fe109f`는38참조를 결속한다.
+원래495 종료/감사·보정 커밋/후보 병합과 combined 검증, 적격 독립 backend·정확한 공급/실제
+source와 같은 실행 정산·다중노드/P2/P3는 여전히 다음 필수 범위다.
+
 ## 현재 수용과 미병합 경계
 
 같은 Git의 별도 작업 트리 `/tmp/gp-vma-dup.tajEnoK9/worktree`에서 필요한 로컬 구현과
@@ -51,9 +72,9 @@ v2/부분 census로 fallback하지 않는다. preflight는 Begin/Ready나 물리
 
 기존 bounded BTF reader에서 builtin `vm_area_dup(vma*)→vma*`,
 `vm_area_free(vma*)→void` 원형과 정확 builtin 이름·원래 module/current를 확인한다.
-동명 module 함수/이름 존재만으로 허용하지 않는다. 별도의 기존 read-only ABI 이력에서는
-dup 원형만 확인됐고 free 원형의 실제 직접 검증은 아직 남는다. 공개 선언은 exact vendor
-body나 backing/allocation/fence 증명이 아니다.
+동명 module 함수/이름 존재만으로 허용하지 않는다. 직전 read-only 이력은 dup만 확인했지만
+위 후속 실제 검사에서 free를 포함한 생산 사전조건을 검증했다. 실제 효과 직전의 새 current/ABI
+재검사는 그대로이며, 공개 선언은 exact vendor body나 backing/allocation/fence 증명이 아니다.
 
 순수 builder 계산에서 extra map 값 상한은13888→38016byte(증가24128), 추가 trace 상태는
 128byte다. hash key/metadata/allocator·perf/link·program/JIT overhead는 포함하지 않았다.

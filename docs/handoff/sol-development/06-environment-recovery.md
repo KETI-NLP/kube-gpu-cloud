@@ -1,6 +1,11 @@
 # 06 — 환경·보존·실제 시험·장애 복구 인계
 
-## v0.829 후속 현재 — 같은 Git의 joint 후보·실제 환경 무변경
+## v0.829 후속 현재 — 기존 helper RO 검사·환경과 원래 회귀 보존
+
+[실제 사전조건/영향·다음 작업](../../design/original-vma-joint-s1.md) · [검증](../../evidence/original-vma-joint-abi-2026-10-24.json).
+같은 승인 Spark UID3b7cf6ae/helperUID5a209c69·boot1c87abbf/restart3·kernel7.0.0-1019/driver580.178.04·parent/Secret/core4와 현재권한을 전후 대조했다. 새 목적지/권한 없이 공개 검사만 자기 Python 메모리에서 실행했고 host파일/서비스·BPF/map/hook·GPU/NVML·운영DB/Unknown/source키/원문 변경0이다. dup/free BTF 원형과 moduleSHAb6ec4003/build5a0ca94e를 실제 수용했지만 새 후보 설치·source/S1/물리권위는 아니다. 이번 pytest/전체/PG0·보존35DB0·후보/main SHA 보존이다. workstation2/RW3 조치는 반복하지 않았다. main 원래495 terminal/감사/커밋 뒤 후보를 합쳐 검증하고 적격 독립 backend와 실제 같은 source/GPU 정산/다중노드/P2/P3를 이어간다.
+
+## v0.829 후속 이력 — 같은 Git의 joint 후보·실제 환경 무변경
 
 [후보/영향/미완료·다음 작업](../../design/original-vma-joint-s1.md) · [검증](../../evidence/original-vma-joint-s1-2026-10-24.json).
 후보 작업 트리는 `/tmp/gp-vma-dup.tajEnoK9/worktree`, 로컬 브랜치는 `codex/vma-joint-s1-20261024`다. 새 프로젝트/agent/git init·실제 node/helper·클러스터/driver/서비스·BPF load/hook·운영DB 변경0이다. 새 source365 key/raw 반출·Unknown/Credit/slot·역사 서명 Raw/Gap 변경0·SQL001..064/lock/원본11/동결45/보존35DB를 보존했다. 로컬 API/archive 시험의 최종PG1/사전2는 새/tmp Unix-socket fixture만 쓰고 모두 정리했다.

@@ -1,6 +1,11 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
-## v0.829 후속 현재 — 기존 S1 재사용 joint 후보·완료 기준 유지
+## v0.829 후속 현재 — 실제 joint ABI 공백 해소·같은 종료 기준
+
+[실제 사전조건/미수용·다음 작업](original-vma-joint-s1.md) · [검증](../evidence/original-vma-joint-abi-2026-10-24.json).
+로컬 후보를 단순 성공표시하지 않고 같은 승인 Spark helper 자기 메모리에서 공개 생산 사전조건을 실행했다. 두 builtin 원형·정확 module/current의 실제 공백은28명령exit0으로 해소했고 새 설치/권한/observer/GPU/DB 변경0·pytest/전체0·과거463 합산0이다. 공개 ABI 성공을 complete FD/VMA·backing/allocation/end/fence나 GPU 정산으로 확대하지 않는다. main 원래495를 유지한 뒤 원래감사/보정 커밋·후보 병합/combined 검증을 잇는다. P1 적격 독립 backend/같은 실제 source와 정산·다중노드→동일P2/P3 전체 종료 기준은 그대로다.
+
+## v0.829 후속 이력 — 기존 S1 재사용 joint 후보·완료 기준 유지
 
 [계약·실제/로컬 경계·다음 개발/시험](original-vma-joint-s1.md) · [검증](../evidence/original-vma-joint-s1-2026-10-24.json).
 필요한 복제/객체 수명 구성요소를 기존 Root/file/native actor·S1/Raw COMMIT/user cut과 중앙 API/archive에 연결했다. 새 source/회계기/복구 상태 권위를 만들지 않았고 기존35frame을 수정하지 않고 새37frame을 명시한다. 원래 불확실성/Gap·현재성·비영 Credit hold는 유지한다. 로컬406+최종57/중복 없는463과 정적29/15·새/tmp PG 정리는 수용했지만 실제 source/물리 backend/클러스터 수용은 아니다.

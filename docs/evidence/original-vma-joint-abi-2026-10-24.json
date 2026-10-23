@@ -1,0 +1,68 @@
+{
+  "date": "2026-10-24",
+  "source_commit": "f25339f53f1acc68199e8854dff09098b5e8e65e",
+  "evidence_level": "ACTUAL same approved Spark helper, committed public precondition code in self Python memory; NOT installed source/S1 or physical authority",
+  "original_session": 10064,
+  "driver_exit": 0,
+  "actual_cluster_commands_exit0": 28,
+  "actual_readonly_helper_memory_execs": 1,
+  "public_code": {
+    "bytes": 13974,
+    "sha256": "44928ea8780eeb4842adee129addd65cd7a04e758535019007e4c99dc1700416",
+    "selection": "Only committed check, public BTF reader/declarations/public_layout and compiled/loaded module pin functions/constants from four modules",
+    "resolved_import": "The sole internal _declarations import resolves to the same extracted committed function, without installing/overwriting a package"
+  },
+  "current": {
+    "node": "spark-6bd6",
+    "node_uid": "3b7cf6ae-2634-45f6-9296-55f72f24035e",
+    "boot": "1c87abbf-9d3a-4f78-b1d1-1a8e79b0b525",
+    "helper": "gpu-operator/nvidia-container-toolkit-daemonset-jg55w",
+    "helper_uid": "5a209c69-1b17-49fe-bf2c-6e3d564e8750",
+    "helper_restartCount": 3,
+    "kernel": "7.0.0-1019-nvidia",
+    "driver": "580.178.04",
+    "module_sha256": "b6ec4003f5cebfde5d45c21d94c0929a98bca89a28dd4ca326de32447da47719",
+    "module_build_id": "5a0ca94ed7552d0098a416f0e07bab6246e70155",
+    "module_srcversion": "B9F87D2C66AEAE721A6DFF6",
+    "current_subject_UID_boot_helper_state_parent_Secret_core4_before_after": true,
+    "new_host_permissions_or_destination": false
+  },
+  "verified": {
+    "public_VMA_layout": [192, 16, 72, 88, 96, 128, 0, 8, 184, 24],
+    "vm_area_dup_exact_builtin_single_VMA_pointer_input_and_pointer_return": true,
+    "vm_area_free_exact_builtin_single_VMA_pointer_input_and_void_return": true,
+    "public_BTF_root_owned_readonly_bounded_original_FD_before_after": true,
+    "exact_loaded_and_on_disk_module_pin": true,
+    "public_layout_joint_true_executed": true,
+    "physical_backing_or_allocation_end_fence": false
+  },
+  "preservation": {
+    "candidate_source_SHA_count": 4145,
+    "candidate_clean_before_after": true,
+    "primary_source_SHA_count_preserved": 4132,
+    "primary_original_495_session": 47095,
+    "primary_terminal_not_assumed": true,
+    "raw_BTF_kernel_addresses_private_offsets_or_credentials_exported": false,
+    "source365_key_or_raw_exported": false,
+    "actual_install_host_file_service_BPF_map_hook_GPU_NVML_ioctl_or_DB_changes": 0,
+    "Unknown_Credit_slot_changes": 0,
+    "SQL001_through_064_uv_lock_original11_frozen45_historical_Raw_Gap_changes": 0,
+    "preserved35DB_access_start_or_migrate": 0
+  },
+  "tests_this_increment": {
+    "pytest_collected": 0,
+    "pytest_executed": 0,
+    "pytest_passed": 0,
+    "whole_project_tests": 0,
+    "earlier_463_added_or_reexecuted": false
+  },
+  "audit": {
+    "path": "/tmp/gp-joint-abi.82tRPzMc/audit-result.json",
+    "sha256": "7fb028d9df0fc676587d41e321fbd12469d90fc24e6d3009b28937bf32fe109f",
+    "references": 38
+  },
+  "next": "Finish original primary495 terminal/audit/commit, merge joint candidate retaining original15 cases and verify combined source; eligible independent P1-O3/R2 backing/allocation/delegation/deferred/GSP/end/fence and exact new-mode supply/current/impact/live source/S1/Raw/archive/headACK/nonzero GPU settlement/multinode, then same-install P2/P3",
+  "new_code_installed": false,
+  "physical_backend_accepted": false,
+  "first_release_complete": false
+}

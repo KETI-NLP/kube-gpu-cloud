@@ -1,6 +1,11 @@
 # 05 — 개발·시험·빌드·증거 기록 실행 안내
 
-## v0.829 후속 현재 — joint VMA/S1 로컬 회귀·원래 main 실행 보존
+## v0.829 후속 현재 — joint 사전조건 실제 검증·pytest 신규0
+
+[정확 코드/결과·미수용·다음 작업](../../design/original-vma-joint-s1.md) · [검증](../../evidence/original-vma-joint-abi-2026-10-24.json).
+원래 session10064·`/tmp/gp-joint-abi.82tRPzMc/read.py`/driver exit0·28명령 모두exit0이다. 공개 코드13,974byte SHA44928ea8은4모듈의 함수/상수만 추출하고 유일한 declaration import를 같은 함수로 해석한다. 실제 public_layout(joint=True)의 BTF·loaded/on-disk module/current를 확인했고 임의 offset/표본/키/원문은 반출하지 않았다. 감사7fb028d9/38참조·후보4145/main4132SHA가 같다. 이번 pytest 수집/실행/통과·전체/PG0·직전463 합산0·BPF/hook/GPU/설치0이다. main 원래495를 그대로 관찰하고 원래exit0/감사 전에는 main파일/HEAD/문서를 수정하지 않는다. 실제 source/S1/물리/정산/첫배포 수용은 아니다.
+
+## v0.829 후속 이력 — joint VMA/S1 로컬 회귀·원래 main 실행 보존
 
 [시험 계약·실패 이력](../../design/original-vma-joint-s1.md) · [검증](../../evidence/original-vma-joint-s1-2026-10-24.json).
 기존 devsafe Python `/tmp/gp374.rfGGli80/devsafe/bin/python`과 `/tmp/gp-vma-dup.tajEnoK9/run.py`로 고정 후보를 시험했다. candidate11은11파일402통과/1206phase/220.020초, candidate12는 S1 1파일4통과/12phase/633.248초이며 같은4142파일 SHA다. 이후 FIRST script/해당TEST/transport TEST를 보강하고 정적 보정까지 완료한 candidate15는3파일57통과/171phase/91.901초·4143SHA다. core14제품/12TEST SHA는 같지만 두 전체 source가 같다고 하지 않는다. 중복 없는463/신규211·각 원래 exit0/경고2·Ruff/format29/mypy15 통과·전체 프로젝트0이다.

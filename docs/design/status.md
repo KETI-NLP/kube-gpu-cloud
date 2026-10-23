@@ -1,4 +1,9 @@
-# v0.829 후속 현재 — joint VMA/S1 로컬 후보·main 원래 회귀 보존
+# v0.829 후속 현재 — joint 공개 ABI 실제 수용·main 원래 회귀 보존
+
+[실제 사전조건/미수용·다음 개발/시험](original-vma-joint-s1.md) · [검증](../evidence/original-vma-joint-abi-2026-10-24.json).
+검증된 후보 f25339f5의 공개 코드13,974byte/SHA44928ea8만 기존 승인 Spark helper 자기 메모리에서 실행했다. 같은 UID/boot1c87abbf/restart3·권한·parent/Secret/core4 전후·실제 public_layout(joint=True)의 dup/free 두 builtin 인자/반환형과 정확 compiled/loaded module/current를 수용했다.28명령/원래 driver exit0·source4145/main4132 SHA 보존이다. BPF/map/hook·GPU/NVML/ioctl·host파일/서비스/운영DB·source/key/raw/Unknown 변경0·이번pytest/전체0·직전463 재실행/합산0이다. 이는 verifier/attach·실제source/S1·물리 반환/fence·중앙 정산 수용이 아니다. 원래495 terminal/감사/보정 커밋→후보 병합/combined 검증과 P1-O3/R2 적격 독립 backend·실제 같은 실행 정산/다중노드→동일P2/P3가 남는다. 첫 배포판 미완료다.
+
+# v0.829 후속 이력 — joint VMA/S1 로컬 후보·main 원래 회귀 보존
 
 [계약·로컬/실제 경계·다음 개발과 시험](original-vma-joint-s1.md) · [검증](../evidence/original-vma-joint-s1-2026-10-24.json).
 
