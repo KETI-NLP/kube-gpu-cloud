@@ -1,6 +1,16 @@
 # 05 — 개발·시험·빌드·증거 기록 실행 안내
 
-## v0.829 후속 현재 — 실제54link loader·API 미지원 확인·CPU888 후보
+## v0.829 후속 현재 — 공급/CAS/VMA API 관련537·실제 이미지 수용
+
+[정확한 실행 계약·원래 증거·다음 개발/시험](../../design/vma-central-runtime-rollout.md) · [검증](../../evidence/vma-central-runtime-rollout-2026-10-23.json).
+
+고정 source4089의 8파일402건(1206phase·JUnit256.200초)과 별도7파일135건(405phase·54.946초)은 **고유537수집/537실행/537통과**다. 각 원래 pytest/driver exit0·source 전후 동일·실패/오류/skip0·각 경고2·새 /tmp PostgreSQL fixture 정리다. 전체 프로젝트 수집/실행0·과거490/408 합산0이다. TEST 목록/collection/phase/JUnit·실패를 보존한 감사1004참조는 `/tmp/gp-vma-rollout.xq4gjZOX/audit-result.json`이다.
+
+실제 TLS/import/ref-content·CPU smoke/임시5 UID 정리·공식 dry-run5/CAS5/core4 Ready·새 API VMA parser 조회·DB149객체/역할5/DSN/TLS/PVC·비release 설정/OIDC 보존·같은 완료 head 재조회를 수용했다. 첫 Running verifier 거절/Ready=false와 private import 전 오류·정리 종료 전 읽기 실패는 성공으로 고치지 않았다. 새 Raw HTTP/S1·실제 VMA/GPU/정산·최종 전체 회귀/RC와 구분한다.
+
+다음 시험은 적격 공개 RM map-memory ABI와 소유 정리·실패/경쟁/재시작 로컬 구현, 원래 post-arm file birth의 실제 자기 VMA 성공/실패/callback→같은 native seal/Raw COMMIT·source/head/ACK/재전송/current다. 기존 열린 FD 채택이나 합성 fixture로 대체하지 않으며 완료 공급을 반복하지 않는다.
+
+## v0.829 후속 이력 — 실제54link loader·API 미지원 확인·CPU888 후보
 
 [실제/후보 경계·다음 개발/시험](../../design/vma-loader-and-central-parser-candidate.md) · [검증](../../evidence/vma-loader-and-central-parser-candidate-2026-10-23.json).
 

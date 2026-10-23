@@ -1,6 +1,16 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
-## v0.829 후속 현재 — 실제54link loader·API 미지원 확인·CPU888 후보
+## v0.829 후속 현재 — 중앙 VMA 이미지 공급 완료·다음 실제 VMA/S1
+
+[계약·현재 parent·검증/미완료 구분](../../design/vma-central-runtime-rollout.md) · [검증](../../evidence/vma-central-runtime-rollout-2026-10-23.json).
+
+P1-O3/R2의 CPU888 후보 반입/ref-content/CPU smoke/임시5 UID 정리·공식 image-only CAS5·core4 Ready/restart0·실제 API VMA parser 등록을 수용했다. 기존 reader UID·분리 DB/TLS·DB149객체/역할5·명령 상태/PVC·비release Secret·OIDC가 전후 같다. 관련15파일537수집/537실행/537통과·source4089 동일·전체0·새 /tmp PG만 사용했다. 실제 VMA/source/S1/Raw COMMIT/GPU 정산 수용은 아니다.
+
+**다음 미완료:** 원래 arm 이후 성공 file birth·적격 RM map-memory ABI/소유 정리 구현과 실패/경쟁/재시작 시험 → 실제 자기 VMA 성공/실패·callback을 같은 seal/Raw COMMIT·원래 source/head/ACK/재전송/current에 연결한다. 단순 mmap 실패·이전 FD 채택·합성 source·Unknown 우회로 대신하지 않는다. 완료된 공급/loader/설치를 반복하지 않는다. 이후 독립 backing/GSP end/fence·위험 분리→같은 LWS/GPU 비영 중앙 정산·지원 다중노드→P2 동일 설치 사용자 여정→P3 공동 복구/동시·in-flight·최종 전수/runbook/RC다. 첫 배포판 미완료다.
+
+후속 현재 parent는 `/tmp/gp-vma-rollout.xq4gjZOX/live-plan/plan.private.json`/0a63e6d2·완료 head026a3f42다. reader token은 재발급/활성화하지 않았다. 세부 실패·보존·원래 receipt는 위 검증을 사용한다.
+
+## v0.829 후속 이력 — 실제54link loader·API 미지원 확인·CPU888 후보
 
 [실제/후보 경계·다음 개발/시험](../../design/vma-loader-and-central-parser-candidate.md) · [검증](../../evidence/vma-loader-and-central-parser-candidate-2026-10-23.json).
 

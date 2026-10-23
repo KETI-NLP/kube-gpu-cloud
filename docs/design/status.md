@@ -1,4 +1,14 @@
-# v0.829 후속 현재 — 실제54link loader·API 미지원 확인·CPU888 후보
+# v0.829 후속 현재 — VMA 중앙 이미지 실제 반입·CAS 수용·관련537
+
+[공급 계약·현재 parent·실제/로컬 경계·다음 개발/시험](vma-central-runtime-rollout.md) · [검증](../evidence/vma-central-runtime-rollout-2026-10-23.json).
+
+기존 CPU888 후보의 정확한 archive를 공식 TLS/import/ref-content·비root CPU smoke로 실제 반입하고, 임시5개를 원래 UID로 정리했다. 완료 공급 이력에서 image-only CAS5를 수행해 core4 새 이미지 Ready/restart0·기존 OIDC 포함5 Ready를 수용했다. 실제 API 설치 parser의 VMA mode/상수·source SHA가 같다. DB149객체·역할5·명령 상태·DB/PVC·비release Secret·OIDC UID/spec가 전후 동일하다. 새 reader 발급/활성화·DB migrate·Unknown/Credit/slot·GPU·source365 반출0이다.
+
+고정 source4089의 관련15파일 **537수집/537실행/537통과**(8파일402+7파일135, 중복0)·원래 pytest/driver exit0·source 동일·새 /tmp PG fixture 정리다. 전체 프로젝트 수집/실행0·기존490/408 합산0이다. 초기 Running verifier 거절·private import 전 오류/조기 읽기 실패·첫 Ready=false는 보존했고 재반입/재CAS로 숨기지 않았다. 현재 parent는 `/tmp/gp-vma-rollout.xq4gjZOX/live-plan/plan.private.json`/0a63e6d2·완료 head026a3f42다.
+
+다음 **P1-O3/R2**는 원래 arm 이후 성공 file birth·적격 RM map-memory ABI/소유 정리 구현과 실패/경쟁/재시작 시험, 실제 자기 VMA 성공/실패·callback→같은 native seal/Raw COMMIT·source/head/ACK/재전송/current 수용이다. 완료 image 공급/loader/설치를 반복하지 않는다. 이어 독립 backing/GSP end/fence·위험 분리→같은 실제 LWS/GPU 비영 중앙 정산·지원 다중노드→P2 동일 설치 사용자 여정→P3 공동 복구/동시·in-flight·최종 전수/runbook/RC다. **첫 배포판 미완료**다.
+
+# v0.829 후속 이력 — 실제54link loader·API 미지원 확인·CPU888 후보
 
 [실제/후보 경계·다음 개발/시험](vma-loader-and-central-parser-candidate.md) · [검증](../evidence/vma-loader-and-central-parser-candidate-2026-10-23.json).
 

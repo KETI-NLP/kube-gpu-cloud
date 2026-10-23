@@ -1,6 +1,14 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
-## v0.829 후속 현재 — 실제54link loader·API 미지원 확인·CPU888 후보
+## v0.829 후속 현재 — VMA 중앙 이미지 실제 반입·CAS 수용
+
+[현재 계약·공급 parent·다음 개발/시험](vma-central-runtime-rollout.md) · [검증](../evidence/vma-central-runtime-rollout-2026-10-23.json).
+
+이미 준비한 같은 CPU888 산출물을 기존 공식 TLS/ref-content/CPU smoke/UID 정리와 parent 결속 CAS로 실제 공급했다. core4 새 이미지 Ready/restart0·기존OIDC 포함5 Ready, 실제 API VMA parser 등록을 확인했다. 분리 DSN/TLS·DB149객체/역할5·명령 상태/DB/PVC·비release Secret·기존 OIDC와 reader UID를 보존했다. 새 기능/회계기·reader 발급/활성화·DB migrate·Unknown 우회0이다.
+
+관련15파일537수집/537실행/537통과·source4089 동일·새 /tmp fixture 정리·전체 프로젝트0이다. 다음은 **원래 post-arm 성공 file birth·적격 RM map-memory/소유 정리의 구현/실패·경쟁·재시작과 실제 VMA→같은 seal/Raw COMMIT·source/head/ACK/current**다. 완료 공급/loader 반복이나 합성 fixture의 실제 권위 승격으로 대신하지 않는다. 이후 독립 backing/GSP end/fence→같은 LWS/GPU 비영 중앙 정산/다중노드→P2 동일 설치→P3 복구·in-flight·최종 전수/RC 순서를 유지하며 첫 배포판 미완료다.
+
+## v0.829 후속 이력 — 실제54link loader·API 미지원 확인·CPU888 후보
 
 [실제/후보 경계·다음 개발/시험](vma-loader-and-central-parser-candidate.md) · [검증](../evidence/vma-loader-and-central-parser-candidate-2026-10-23.json).
 

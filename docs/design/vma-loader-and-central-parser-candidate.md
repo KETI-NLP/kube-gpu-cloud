@@ -2,6 +2,8 @@
 
 2026-10-23 KST · 기준 `2398b1e` · v0.829 후속 · schema064. [검증](../evidence/vma-loader-and-central-parser-candidate-2026-10-23.json).
 
+후속: [같은 CPU 후보의 실제 반입·공식 CAS·중앙 parser 수용](vma-central-runtime-rollout.md)을 완료했다. 아래의 API 미지원/rollout0은 이 후보 준비 단계의 역사적 결과이며 현재 상태가 아니다. 실제 VMA/source/S1·Raw COMMIT·GPU 정산으로 소급하지 않는다.
+
 [고정 ARM 설치](vma-custody-immutable-arm-install.md) 다음, **설치된 생산 수집기 전체의 unarmed 부착/소유 정리**를 실제 수용했다. 이어 현재 API 컨테이너에 새 VMA mode 등록이 없음을 확인하고 같은 payload의 offline CPU 후보를 준비했다. **실제 VMA 표본·원래 source/S1·중앙 Raw COMMIT·GPU/정산·첫 배포판은 미완료다.**
 
 ## 원래 생산 수집기54link 실제 검증

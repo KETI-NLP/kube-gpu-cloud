@@ -1,6 +1,14 @@
 # 06 — 환경·보존·실제 시험·장애 복구 인계
 
-## v0.829 후속 현재 — 현재 권한 snapshot·실제 사본 로컬 복원 보존
+## v0.829 후속 현재 — VMA 중앙 runtime 공급 이력과 복구 기준 보존
+
+[공식 계약·현재 plan/head·실제/미완료 경계](../../design/vma-central-runtime-rollout.md) · [검증](../../evidence/vma-central-runtime-rollout-2026-10-23.json).
+
+현재 core4 image는 `gpu-platform-pilot-runtime:local-v0829-vma-2398b1e`, config ID9443c83b다. 같은 pilot의 공식 공급/CAS 이력을 이어가며 기존 reader UID/Secret·분리 DB/TLS·DB149객체/역할5·명령 상태/DB/PVC·비release Secret·OIDC UID/spec를 보존했다. 임시 import/CPU smoke5개만 원래 UID로 정리했고 image·manifest/journal/receipt를 보존했다. 보존35DB 접속/시작·DB migrate·새 reader/TokenRequest/활성화·host 서비스/GPU·Unknown/Credit/slot 변경0이다.
+
+후속 현재 parent는 `/tmp/gp-vma-rollout.xq4gjZOX/live-plan/plan.private.json`, SHA `0a63e6d2d1ecc9b0736fc3c933c0321beeb663c83abd361c50b2e286b14b5d21`, head `026a3f427e946042f12e016d02d60eaf66abdcb9d8ff87f18cdba0c4bf079e41`다. 직전32e2fe5c/8ca52004 이력은 보존한다. 옛 plan/source/spec를 현재 상태로 편집하거나 만료 reader token을 새 활성 자격으로 취급하지 않는다. 실제 새 Raw/S1·VMA/GPU/정산·in-flight 공동 복구/최종 전수/RC는 여전히 미완료다.
+
+## v0.829 후속 이력 — 현재 권한 snapshot·실제 사본 로컬 복원 보존
 
 [공식 명령·현재 pin·미완료 조건](../../design/pilot-database-privilege-audit.md) · [검증](../../evidence/pilot-database-privilege-audit-2026-10-23.json).
 

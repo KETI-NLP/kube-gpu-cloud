@@ -1,6 +1,14 @@
 # GPT-5.6-Sol High 개발 인계서
 
-## v0.829 후속 현재 — 실제54link loader·API 미지원 확인·CPU888 후보
+## v0.829 후속 현재 — VMA 중앙 이미지 실제 공급·CAS·관련537
+
+[현재 계약·공급 parent·미완료 조건/다음 개발·시험](../../design/vma-central-runtime-rollout.md) · [검증](../../evidence/vma-central-runtime-rollout-2026-10-23.json).
+
+같은 CPU888 후보의 공식 TLS 반입/ref-content·CPU smoke·임시5 UID 정리와 parent 결속 image-only CAS5를 완료했다. core4 새 이미지 Ready/restart0·기존OIDC 포함5 Ready·실제 API VMA parser 등록, DB149객체/역할5·명령 상태/DB/PVC·비release Secret/분리 DSN/TLS·reader UID 보존을 확인했다. 관련15파일537수집/537실행/537통과·source4089 동일·새 /tmp fixture 정리·전체 프로젝트0이다. 새 reader 발급/활성화·Unknown/Credit/slot·GPU·source365 반출0이며 실제 VMA/S1/Raw COMMIT/정산 수용은 아니다.
+
+현재 parent는 `/tmp/gp-vma-rollout.xq4gjZOX/live-plan/plan.private.json`/0a63e6d2·완료 head026a3f42다. 다음 P1-O3/R2는 적격 공개 RM map-memory/소유 정리 구현과 실패·경쟁·재시작, 원래 post-arm file birth의 실제 자기 VMA 성공/실패/callback→같은 seal/Raw COMMIT·source/head/ACK/current다. 완료 공급/loader를 반복하지 않는다. 이후 독립 backing/GSP end/fence→같은 LWS/GPU 비영 중앙 정산·다중노드→P2 동일 설치→P3 복구·in-flight·최종 전수/RC다. **첫 배포판 미완료**다.
+
+## v0.829 후속 이력 — 실제54link loader·API 미지원 확인·CPU888 후보
 
 [실제/후보 경계·다음 개발/시험](../../design/vma-loader-and-central-parser-candidate.md) · [검증](../../evidence/vma-loader-and-central-parser-candidate-2026-10-23.json).
 
