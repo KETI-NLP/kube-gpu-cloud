@@ -1,6 +1,11 @@
 # 05 — 개발·시험·빌드·증거 기록 실행 안내
 
-## v0.829 후속 현재 — clone 효과 전 거절·최종 관련427
+## v0.829 후속 현재 — 실제 복구/원복 검증·새 pytest0
+
+[원래 terminal·CAS·저장소 경계](../../design/spark-recovery-and-operand-restore.md) · [검증](../../evidence/spark-recovery-and-operand-restore-2026-10-23.json).
+실제 원복driver exit0·145기록+patch2=147명령exit0·원래3라벨 CAS1/서버dry-run1·operand3 Ready·서비스4와 core4/parent/Secret 전후 보존이다. 최초 healthy 전제 driver는 storage degraded에서 **쓰기 전 exit1**·로컬 wrapper는 cluster 호출 전 실패로 보존했다. 앞선 진단 포함driver209명령/별도조회6명령 exit0과 driver 실패를 구분한다.265참조 감사·source4116 동일·신규 pytest 수집0/실행0/통과0·전체/DB/새PG0·이전427 재실행/합산0이다. 두 volume RW2/attached는 전체 health·무결성/RPO/RTO 수용이 아니다. 다음 새 boot current/source·P1 실제 실행/정산과 P3 storage/복구 시험이 남는다.
+
+## v0.829 후속 이력 — clone 효과 전 거절·최종 관련427
 
 [실패·경쟁·기본 경로·정적검사](../../design/vma-clone-effect-free-preflight.md) · [검증](../../evidence/vma-clone-effect-free-preflight-2026-10-23.json).
 보정 전3수집/3실행/3실패를 보존했다. 코드/형식 안정화 뒤7전체파일427수집/427실행/427통과·신규6·1281phase·JUnit4.848초·원래 pytest/driver exit0·실패/오류/skip0·경고2다. Ruff/format4파일·mypy2모듈·diff 검사 통과·source4113 동일이다. 중간48/과거151·303·270 합산0·전체 프로젝트0·DB/새PG0이며 로컬 자기 fork/pidfd/TEST mapping을 실제 GPU/S1로 올리지 않는다. Spark metadata1회는 여전히 Unknown·외부 변경/추가 reset0·새 코드 미설치다. 다음 현장 복구/영향·원복 시험 후 P1 실제 source/Raw/ACK·정산→동일P2→P3다.

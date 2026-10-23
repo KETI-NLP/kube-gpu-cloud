@@ -1,6 +1,12 @@
 # 06 — 환경·보존·실제 시험·장애 복구 인계
 
-## v0.829 후속 현재 — Spark 현장 복구 필요·operand3 중지 상태
+## v0.829 후속 현재 — 새 boot 복구·원래 operand3 원복 완료
+
+[현재 복구·실제/미수용 경계](../../design/spark-recovery-and-operand-restore.md) · [검증](../../evidence/spark-recovery-and-operand-restore-2026-10-23.json).
+기존 SSH/같은 Spark UID·Ready True·실제 새 boot1c87abbf에서 GPU580.178.04 identity query와 서비스4 active를 확인했다. 직접 reboot/reset·서비스 restart 없이 원래3라벨 CAS 원복/새 operand3 Ready·core4/parent/Secret 보존을 검증했다. 옛 reset 결과는 여전히 미확정이며 옛 boot/프로세스/서명 receipt를 새 boot에 채택하지 않는다. root binary SHA는 같지만 설치 prefix 전체 재검증/새 clone 코드 공급은 하지 않았다.
+DB/archive volume은 기존 UID·Bound·workstation1 attached·각 RW2이지만 degraded(설정3), Scheduled=False 디스크 가용 실패 조건이다. replica/디스크/PVC/DB 직접 변경0·무결성/RPO/RTO 미수용이다. 보존35DB/SQL/lock/원본·동결·역사 원문·Unknown을 변경하지 않았고 source365 반출0·새 PG/ARM891 설치0이다. 다음은 새 boot current/source·전향 실행창의 P1 실제 연결과 P3 storage scheduling/복구 수용이다.
+
+## v0.829 후속 이력 — Spark 현장 복구 필요·operand3 중지 상태
 
 [정확 대상·미원복 상태·복구 순서](../../design/spark-gpu-reset-interruption.md) · [검증](../../evidence/spark-gpu-reset-interruption-2026-10-23.json).
 승인된 공식 reset1회 intent 뒤 실제 terminal 없이 Spark Ready Unknown·10.1.92.13 SSH timeout이다. 자동 reboot·직접 sysfs/bus reset·driver 교체·추가 reset은 하지 않는다. 현장 화면/전원·복구 결과를 사용자에게 요청했다. gdm/Ollama/persistenced는 마지막 확인에서 inactive이며 restart 미확인이다. device-plugin/GFD/DCGM exporter의 원래 true 라벨3개는 현재 false·원복 미시도다. root-owned 원래 명령·UID/RV·운영 이력은 `/tmp/gp-spark-reset.iMNJsIQl`에 보존했다.

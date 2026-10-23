@@ -1,5 +1,7 @@
 # Spark 단회 GPU reset 시험의 접속 단절과 복구 인계
 
+후속 현재: [새 boot 접근 복구·원래 GPU operand3 원복](spark-recovery-and-operand-restore.md)을 확인했다. 아래는 원래 단절/미확보 terminal 이력이며, 후속 복구를 reset 성공/반환 권위로 바꾸지 않는다.
+
 2026-10-23 KST · 기준 `7d630d3`/4111파일 · v0.829 후속 · schema064.
 [검증](../evidence/spark-gpu-reset-interruption-2026-10-23.json) · [현재 상태](status.md).
 

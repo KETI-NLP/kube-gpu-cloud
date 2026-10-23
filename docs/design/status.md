@@ -1,4 +1,14 @@
-# v0.829 후속 현재 — Spark 복구 대기·clone 효과 전 거절 보정
+# v0.829 후속 현재 — Spark 새 boot 복구·GPU operand3 원복 완료
+
+[실제 원복·저장소 경계·다음 개발/시험](spark-recovery-and-operand-restore.md) · [검증](../evidence/spark-recovery-and-operand-restore-2026-10-23.json).
+
+사용자의 복구 알림 후 기존 SSH와 같은 node UID/Ready True·실제 새 boot1c87abbf를 확인했다. kernel7.0.0/GB10·580.178.04·원래 GPU UUID/nvidia-smi SHA와 공개 identity query exit0, gdm/Ollama/persistenced/RKE2 새 invocation의 active/NeedDaemonReload=no를 확인했다. **서비스 재시작·추가 reset·자동 reboot0**이다. 기존 승인 원복으로 세 라벨만 false→원래true UID/RV/full labels CAS1(서버dry-run1)하고 새 device-plugin/GFD/DCGM exporter3개 Ready를 수용했다. 중앙 core4 원래 UID/spec/Ready·parent/Secret은 전후 같다. 접근 차단은 해소됐으나 옛 reset 결과/authority는 미수용이다.
+
+두 제품 PVC/volume은 기존 UID로 Bound·workstation1 attached·각 engine running/RW2이지만 **설정3 대비 degraded**다. Scheduled=False의 디스크 가용 실패 조건은10월12일 전환 기록이며 이번 reset의 인과/발생 시점으로 단정하지 않는다. replica/디스크/PVC/DB 직접 변경0·데이터 무결성/RPO/RTO 수용0이다. 원복 뒤 제품 Pod6/Rancher6/Longhorn26(Spark4) Ready는 API 상태다. 성공driver147명령exit0·쓰기 전 healthy 거절driver exit1/로컬 wrapper 실패를 구분했다.265참조 감사·source4116 동일·신규 pytest 수집/실행/통과0·전체/DB0·직전427 합산0·새 코드/ARM891 설치0이다.
+
+다음 **P1-O3/R2**는 새 boot의 원래 current/source·실제 operator 입력/정확 산출물을 대조해 전향적 실행창을 확보하고 같은 실행/source/epoch/holder·post-arm VMA/clone→S1/Raw/archive/headACK/재전송/current·적격 독립 증거와 GPU 비영 중앙 정산/다중노드를 실제 수용하는 것이다. 옛 S1/handle/Unknown을 재구성·우회하거나 reset을 반복하지 않는다. 동일P2와 P3 storage scheduling/지원 범위·복구/무결성/최종 전수/RC는 남으며 **첫 배포판 미완료**다.
+
+# v0.829 후속 이력 — Spark 복구 대기·clone 효과 전 거절 보정
 
 [계약·실패 재현·관련427·다음 개발/시험](vma-clone-effect-free-preflight.md) · [검증](../evidence/vma-clone-effect-free-preflight-2026-10-23.json).
 

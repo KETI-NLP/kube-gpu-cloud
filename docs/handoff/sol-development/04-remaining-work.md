@@ -1,6 +1,12 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
-## v0.829 후속 현재 — Spark 복구 우선·clone 매핑 전 보정 완료
+## v0.829 후속 현재 — 접근/operand 원복 완료·다음 새 boot current/source
+
+[실제 원복·남은 저장소 조건](../../design/spark-recovery-and-operand-restore.md) · [검증](../../evidence/spark-recovery-and-operand-restore-2026-10-23.json).
+같은 Spark UID/새 boot1c87abbf·Ready/SSH·GPU identity query·서비스4 active를 확인했다. 세 GPU 라벨의 원래 값 CAS1/새 operand3 Ready·core4/parent/Secret 보존을 수용했다. 추가 reset/reboot·서비스/DB/PVC/source 변경0·이번 pytest/전체/DB0이다. 두 volume은 attached·RW2지만 설정3 대비 degraded·디스크 scheduling 실패이며 무결성/전체 건강 수용은 아니다.
+다음 **P1-O3/R2**는 새 boot의 원래 current/source·실제 operator 입력/정확 산출물→유효한 전향적 실행창·같은 실행의 post-arm VMA/clone/S1/Raw/archive/headACK/재전송/current·적격 독립 증거/GPU 비영 중앙 정산/다중노드다. 옛 handle/source/Unknown 우회나 reset 반복은 하지 않는다. 동일P2→P3 storage scheduling/지원 범위·복구/최종 전수/RC는 남으며 첫 배포판 미완료다.
+
+## v0.829 후속 이력 — Spark 복구 우선·clone 매핑 전 보정 완료
 
 [계약·관련427·다음 작업](../../design/vma-clone-effect-free-preflight.md) · [검증](../../evidence/vma-clone-effect-free-preflight-2026-10-23.json).
 후속 [접근 재검사](../../evidence/spark-recovery-access-recheck-2026-10-23.json)는 같은 UID/Ready Unknown·SSH `No route to host`/255다. 동일 장애3회 반복·직전 독립 로컬 보정 완료 뒤 현재 필수 실제 경로는 현장 복구 결과/기존 SSH 회복에 차단됐다. 이번 제품 변경/신규 pytest/전체/DB0이며 완료한 공급/로컬 시험 반복이나 새 source/Unknown 우회로 대체하지 않는다.

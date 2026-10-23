@@ -1,6 +1,11 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
-## v0.829 후속 현재 — 불필요 clone 매핑 효과 선행 제거·복구 우선 유지
+## v0.829 후속 현재 — 원래 operand 원복과 전체 저장소 수용 분리
+
+[실제 원복·경계·다음 개발/시험](spark-recovery-and-operand-restore.md) · [검증](../evidence/spark-recovery-and-operand-restore-2026-10-23.json).
+새 boot에서 GPU identity query·서비스/current·중앙 제품을 확인하고, 기존 승인된 세 라벨만 CAS로 원복해 operand3 Ready를 수용했다. 원복에 불필요한 모든 volume healthy 전제는 실제 attached/running/RW2 가용 상태와 구분했으며 **degraded/설정3의 전체 건강·무결성/RPO/RTO를 수용하지 않았다**. 스토리지 쓰기/replica 축소·새 권위/회계기·추가 reset0이다. 접근 차단은 해소됐지만 옛 reset 결과/receipt는 새 boot의 source/fence가 아니다. 다음 원래 current/source·전향 실행창의 P1 실제 연결/정산→동일P2→P3 storage scheduling/복구·최종 전수/RC다. 새 pytest/전체/DB0·첫 배포판 미완료다.
+
+## v0.829 후속 이력 — 불필요 clone 매핑 효과 선행 제거·복구 우선 유지
 
 [계약·관련427·다음 복구/개발/시험](vma-clone-effect-free-preflight.md) · [검증](../evidence/vma-clone-effect-free-preflight-2026-10-23.json).
 clone을 할 수 없는 호출자가 먼저 GPU 매핑을 만들던 순서를 보정했다. 기존 thread/pidfd API 조건을 명시 clone의 매핑 전에 재사용하고 실제 fork 직전 current/소유 검사와 재검사는 낮추지 않는다. 기본 경로·새 권위/회계기0·7전체파일427통과·신규6·전체/DB/실제GPU0·미설치다. Spark는 Ready Unknown·현장 복구/원복 미확인이므로 추가 reset 없이 복구/영향/원래 라벨 CAS를 우선하고 이후 P1 실제 source/S1/Raw/ACK·정산→동일P2→P3를 잇는다. 첫 배포판 미완료다.

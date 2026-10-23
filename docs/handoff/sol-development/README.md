@@ -1,6 +1,11 @@
 # GPT-5.6-Sol High 개발 인계서
 
-## v0.829 후속 현재 — Spark reset 단절·현장 복구 인계
+## v0.829 후속 현재 — Spark 새 boot 복구·operand3 원복
+
+[현재 실제 원복·저장소 경계·다음 개발/시험](../../design/spark-recovery-and-operand-restore.md) · [검증](../../evidence/spark-recovery-and-operand-restore-2026-10-23.json).
+같은 Spark UID/새 boot·Ready/SSH·GPU identity query/서비스4 active를 확인하고 원래3라벨 CAS/새 operand3 Ready를 수용했다. core4/parent/Secret은 전후 같으며 추가 reset/reboot·서비스/DB/PVC 변경0이다. 두 volume은 attached·RW2지만 설정3 대비 degraded·디스크 scheduling 실패이고 무결성/전체 건강 수용은 아니다. 새 pytest/전체/DB0·이전427 합산0이다. 다음 새 boot의 원래 current/source·전향 실행창→P1 같은 실행의 VMA/clone/S1/Raw/archive/headACK·독립 증거/정산/다중노드→동일P2→P3 storage/복구/최종 전수/RC다. 첫 배포판 미완료다.
+
+## v0.829 후속 이력 — Spark reset 단절·현장 복구 인계
 
 [최신 결과·미원복 상태·다음 복구/개발/시험](../../design/spark-gpu-reset-interruption.md) · [검증](../../evidence/spark-gpu-reset-interruption-2026-10-23.json).
 사용자 승인된 공식 GPU reset1회 시도에서 terminal/health/원복 없이 스트림이 끊겼고 Spark Ready Unknown·SSH timeout이다. 전송 exit0은 성공이 아니며 driver exit1이다. operand 라벨3개 false·서비스 restart 미확인·현장 확인 요청 상태다. 추가 reset/자동 reboot/직접 sysfs·bus/driver 변경0·중앙 core4/parent/Secret은 사후 API에서 유지됐다. 우선 현장 복구·실제 boot/GPU/서비스/스토리지 영향·원래 라벨 CAS 원복/Ready를 검증하고 P1 source/S1/Raw/ACK·독립 증거/정산→동일P2→P3를 잇는다. 신규 pytest/전체/DB0·첫 배포판 미완료다.
