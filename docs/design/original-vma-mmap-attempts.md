@@ -1,5 +1,7 @@
 # 원래 file 세대에 결속한 초기 mmap 관측
 
+후속 현재: [VMA callback 세대](original-vma-callback-generations.md)·[검증](../evidence/original-vma-callback-generations-2026-10-23.json)에서 로컬 open/close paired 관측과 퇴역 슬롯의 새 mmap/open 세대 CAS를 구현하고 관련921을 통과했다. 아래 원래 초기 구현·승인/실제 ABI 기록은 이력으로 보존한다. 다음은 같은 native seal·Raw COMMIT·사용자 backing 통합이며 실제 loader/수집·물리/회계 수용은 남는다.
+
 2026-10-23 KST · 기준 `d7fc4e3` · v0.829 후속 · schema064. [검증](../evidence/original-vma-mmap-attempts-2026-10-23.json).
 
 P1-O3/R2의 공개 ABI 직접 검증을 승인된 실제 Spark에서 완료하고, 초기 mmap 진입/반환 바이트코드와 안전 행 판독기를 로컬 구현했다. **실제 수집기 설치·VMA 표본·전체 FD/VMA 수명·물리 반환/fence·실제 GPU 정산 수용은 아니다. 첫 배포판은 미완료다.** 기존 [ABI 사전조건](public-vma-abi-precondition.md), 원래 file/NVFP 세대·native admission/seal/Gap를 재사용하며 별도 회계기를 추가하지 않는다.

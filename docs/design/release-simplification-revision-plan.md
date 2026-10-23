@@ -1,6 +1,16 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
-## v0.829 후속 현재 — 실제 ABI 코드 검증 완료·초기 mmap 로컬 구현·관련499
+## v0.829 후속 현재 — 원래 VMA callback 세대·주소 재사용 로컬 구현·관련921
+
+[구현·실패/경쟁/재시작 경계·다음 개발/시험](original-vma-callback-generations.md) · [검증](../evidence/original-vma-callback-generations-2026-10-23.json).
+
+원래 file/NVFP·VMA의 open/close paired 관측과 같은 native admission/seal/Gap·전체 stamp CAS를 재사용했다. open은 부모/backing 미확인의 독립 세대이며 mmap/open/미결속 close를 구분한다. close 반환은 저장한 원래 세대만 완료하고 VMA를 재역참조하지 않는다. 앞선 close 반환 뒤에만 퇴역 주소를 새 mmap/open 세대로 예약/CAS 게시하며 원래 행은 보존한다. 알려진 VMA의 변경 file을 다른 file로 무시하던 새 후보의 검사 순서도 보정했다.
+
+고정 source4068의 관련25개 전체 TEST 파일 **921수집/921실행/921통과**(신규111/기존810)·2763phase·JUnit148.823초·실패/오류/skip0·경고2·원래 pytest/driver exit0다. 초기61수집/13통과/1실패/47미실행(TEST frame 겹침), 보정 중61수집/34통과/1실패/26미실행(변경 file 읽기 순서), 후보61/160통과는 보존/합산0이다. 전체 프로젝트 수집/실행0·DB 시험/새 PG0·실제 cluster 작업0이다. 직전 실제 ABI 검증 이력은 보존하되 이번 실제 hook/BPF/VMA/GPU 수용으로 쓰지 않는다. 새 loader/capture/wire/source/API/SQL/중앙 회계 변경0·Unknown 변경0이다.
+
+다음 P1-O3/R2는 같은 원래 native capture의 arm/seal/read·current/holder·Raw COMMIT에 mmap/callback 표를 통합하고 기존 사용자 backing 뷰에 원래 객체 신원으로 연결하는 것이다. 부분 read·누락/경쟁·응답 유실·holder/current 상실·재시작에서 Raw/Gap 보존을 시험하며 opaque pointer로 clone/backing을 추정하지 않는다. 이어 실제 loader 적격성/승인 범위 대조→독립 allocation/backing·GSP completion/end/fence·위험 분리→동일 실제 LWS/GPU 비영 중앙 정산·지원 다중노드/P2 같은 설치 여정→P3 운영 공동 복구/동시·in-flight·최종 전수/runbook/RC다. 완료 ABI·driver/서비스/미지원 hook·SQL/새 tenant Unknown 우회를 반복하지 않으며 **첫 배포판 미완료**다.
+
+## v0.829 후속 이력 — 실제 ABI 코드 검증 완료·초기 mmap 로컬 구현·관련499
 
 [구현·실제/로컬 경계·다음 개발/시험](original-vma-mmap-attempts.md) · [검증](../evidence/original-vma-mmap-attempts-2026-10-23.json).
 

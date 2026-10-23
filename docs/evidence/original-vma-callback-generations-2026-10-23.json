@@ -1,0 +1,62 @@
+{
+  "base_commit": "6fc53235179e104f310669a3956a09daf16d65ff",
+  "schema": 64,
+  "scope": "P1-O3/R2 local paired VMA callback generations and retired-address reuse; no live sensor or physical acceptance",
+  "implementation": {
+    "new_agent_modules": 2,
+    "modified_agent_modules": 1,
+    "new_TEST_files": 2,
+    "modified_TEST_files": 1,
+    "same_native_admission_seal_Gap_and_whole_stamp_CAS": true,
+    "initial_mmap_open_and_unbound_origins_distinct": true,
+    "open_parent_or_backing_not_inferred_from_opaque_private_pointer": true,
+    "known_VMA_public_identity_checked_before_following_changed_file": true,
+    "close_return_uses_saved_original_stamp_without_VMA_dereference": true,
+    "retired_slot_reservation_before_new_identity_publication": true,
+    "original_append_only_rows_preserved": true,
+    "new_loader_capture_wire_source_API_SQL_or_accountant": false
+  },
+  "related": {
+    "files": 25,
+    "whole_files": 25,
+    "collected": 921,
+    "executed": 921,
+    "passed": 921,
+    "new": 111,
+    "existing": 810,
+    "phases": 2763,
+    "junit_seconds": 148.823,
+    "failed": 0,
+    "errors": 0,
+    "skipped": 0,
+    "warnings": 2,
+    "original_pytest_exit": 0,
+    "original_driver_exit": 0,
+    "source_files_unchanged": 4068,
+    "database_tests_executed": 0,
+    "fixture_pidfiles": 0
+  },
+  "whole": {"collected": 0, "executed": 0},
+  "new_TESTs": {"program": 68, "decode": 43, "new_process_safe_accept_reject": 2},
+  "candidate_history_not_added_to_final": [
+    {"collected": 61, "executed": 14, "passed": 13, "failed": 1, "unexecuted": 47, "cause": "TEST wide hash frame overlap"},
+    {"collected": 61, "executed": 35, "passed": 34, "failed": 1, "unexecuted": 26, "cause": "new candidate known VMA changed-file check order"},
+    {"collected": 61, "executed": 61, "passed": 61, "failed": 0, "unexecuted": 0},
+    {"collected": 160, "executed": 160, "passed": 160, "failed": 0, "unexecuted": 0}
+  ],
+  "prior499_not_added": true,
+  "actual_cluster_operations": 0,
+  "actual_BPF_perf_hooks_VMA_samples_GPU_calls_DB_Unknown_mutations": 0,
+  "prior_actual_ABI_qualification_preserved_not_reexecuted": true,
+  "audit": {
+    "path": "/tmp/gp-vma-callback-final.GMkPU7jh/audit-result.json",
+    "sha256": "3890639553d04a1cbd4691f0dce49014cb9cb5d1951775c625230bd1fabf1ba8",
+    "raw_references": 26,
+    "candidate_roots": 4,
+    "candidate_references_each": 9,
+    "prior_audit_actual37_candidate9_and_tools161_preserved": true
+  },
+  "physical_fence_or_accounting_authority": false,
+  "first_release_complete": false,
+  "next": "Same native capture arm/seal/read/current/holder and Raw COMMIT integration, original user backing linkage, failure/loss/restart tests; actual loader qualification; then actual P1 GPU settlement, P2 same-install journey and P3 operations/full RC"
+}

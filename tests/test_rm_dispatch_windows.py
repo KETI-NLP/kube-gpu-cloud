@@ -247,7 +247,10 @@ class VM(Memory):
                         )
                         if value == 0:
                             self.storage["next_active"] += 1
-                            base = self.ACTIVE + 0x100000 + self.storage["next_active"] * 64
+                            stride = getattr(self, "task_hash_stride", 64)
+                            if hasattr(self, "task_hash_stride"):
+                                assert stride >= width and stride % 64 == 0
+                            base = self.ACTIVE + 0x100000 + self.storage["next_active"] * stride
                             self.write(base, self.read(regs[3], width))
                             table[key] = base
                         regs[0], regs[1:6] = value & mask, [0] * 5
