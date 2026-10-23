@@ -1,0 +1,49 @@
+{
+  "source_commit": "8eb70ff",
+  "date": "2026-10-23",
+  "recorded_UTC": "2026-10-23T10:45:46Z",
+  "schema": 64,
+  "scope": "Read-only recovery-access revalidation; no verified live original reset handle and no hardware mutation",
+  "source_files_before_documentation": 4115,
+  "previous_goal_turn": "progress: clone effect-free preflight implemented and related427 executed/passed at 8eb70ff",
+  "same_host_access_blocker_observed_in_consecutive_goal_turns": 3,
+  "current": {
+    "node_metadata_GET_commands": 1,
+    "node_metadata_GET_exit": 0,
+    "same_Spark_UID": "3b7cf6ae-2634-45f6-9296-55f72f24035e",
+    "reported_boot_not_host_liveness_proof": "740756ad-e5bb-4547-8f43-85c3dba85604",
+    "Ready": "Unknown",
+    "lastHeartbeatTime": "2026-10-23T10:31:02Z",
+    "lastTransitionTime": "2026-10-23T10:31:59Z",
+    "SSH_original_session": 56559,
+    "SSH_exit": 255,
+    "SSH_result": "10.1.92.13:22 No route to host",
+    "onsite_screen_power_or_recovery_result_received": false,
+    "GPU_health_services_operand_restore_verified": false,
+    "original_remote_reset_completion_or_live_handle_verified": false,
+    "remote_process_termination_or_physical_return_inferred": false
+  },
+  "alternatives": {
+    "repeat_GPU_reset_or_direct_sysfs_bus_reset": "Not authorized as a retry; do not execute",
+    "automatic_reboot": "Excluded from approved scope",
+    "old_helper_PID_or_new_boot_receipt_adoption": "Not original custody or recovery proof",
+    "old_Unknown_or_new_project_source_bypass": "Prohibited; not recovery",
+    "rebuild_or_retest_completed_local_components": "Does not restore required actual host acceptance",
+    "independent_clone_local_change": "Completed at 8eb70ff; no further evidenced local defect selected",
+    "P2_P3_final_acceptance": "Same-install actual GPU/source/settlement and recovery evidence remain unmet; cannot relabel local tests as acceptance",
+    "remaining_unblock_input": "Onsite Spark screen/power state and recovery result, or restored existing SSH access"
+  },
+  "private_observation": {
+    "path": "/tmp/gp-spark-recovery-check.l3cu6wQi/observed.json",
+    "sha256": "e0272fd247b1f5cd05ae50bc7791db9c8a4768ec0bbe1ff3b7eb8d7160a8c86c"
+  },
+  "new_pytest": {"collected": 0, "executed": 0, "passed": 0},
+  "prior427_not_rerun_or_added": true,
+  "whole_project": {"collected": 0, "executed": 0},
+  "DB_tests_or_new_PostgreSQL": 0,
+  "product_code_or_SQL_lock_changes": 0,
+  "actual_cluster_host_mutations_or_reset_retries": 0,
+  "source365_export_or_accounting_authority": false,
+  "next": "Receive onsite recovery result or regain existing SSH; inspect actual boot/driver/GPU/services/RKE2/storage/product, then exact original node-label CAS/operand Ready. Resume full P1 actual same-source and independent evidence/settlement, same-install P2 and P3 after recovery.",
+  "first_release_complete": false
+}

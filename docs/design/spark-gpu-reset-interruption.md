@@ -3,6 +3,17 @@
 2026-10-23 KST · 기준 `7d630d3`/4111파일 · v0.829 후속 · schema064.
 [검증](../evidence/spark-gpu-reset-interruption-2026-10-23.json) · [현재 상태](status.md).
 
+## 후속 접근 재검사 — 현장 복구 결과 필요
+
+기준 `8eb70ff`의 [재검사](../evidence/spark-recovery-access-recheck-2026-10-23.json)는 같은 node UID·
+Ready Unknown·마지막 heartbeat10:31:02Z, 기존 SSH `No route to host`/exit255다.
+현장 결과나 원래 reset의 종료/현재 살아 있는 handle을 확보하지 못했다. 따라서 검증된 live
+process를 기다리는 상태라고 하지도, 원격 프로세스가 종료됐다고 단정하지도 않는다.
+같은 접근 장애가3개 연속 goal 회차에 반복됐고 독립 clone 보정은 직전427건 로컬 검증까지 완료했다.
+추가 reset/자동 reboot·새 PID/boot 채택·Unknown 우회·완료한 build 반복을 대안으로 쓰지 않는다.
+현장 화면/전원·복구 결과 또는 기존 SSH 접근 회복이 다음 실제 복구/원복 검증의 필요한 입력이다.
+이번 node GET1/SSH1 외 외부 변경0·새 pytest/전체/DB0·직전427 재실행0이다.
+
 ## 실제 결과 — 수용 실패, 반환값 미확보
 
 사용자가 명시 승인한 Spark 전용 GPU 유지보수 범위에서 NVIDIA 공식 reset을 **1회 시도**했다.

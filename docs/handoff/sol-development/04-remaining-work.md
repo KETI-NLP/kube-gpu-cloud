@@ -3,6 +3,7 @@
 ## v0.829 후속 현재 — Spark 복구 우선·clone 매핑 전 보정 완료
 
 [계약·관련427·다음 작업](../../design/vma-clone-effect-free-preflight.md) · [검증](../../evidence/vma-clone-effect-free-preflight-2026-10-23.json).
+후속 [접근 재검사](../../evidence/spark-recovery-access-recheck-2026-10-23.json)는 같은 UID/Ready Unknown·SSH `No route to host`/255다. 동일 장애3회 반복·직전 독립 로컬 보정 완료 뒤 현재 필수 실제 경로는 현장 복구 결과/기존 SSH 회복에 차단됐다. 이번 제품 변경/신규 pytest/전체/DB0이며 완료한 공급/로컬 시험 반복이나 새 source/Unknown 우회로 대체하지 않는다.
 실제 node metadata1회에서도 Spark Ready Unknown·현장 복구/서비스·라벨 원복 미확인이다. 외부 변경/추가 reset0이며 복구가 우선이다. 독립 로컬에서는 clone=True의 thread/pidfd API 거절을 GPU 매핑 전으로 옮기고 실제 fork 직전 재검사를 유지했다.7전체파일427수집/실행/통과·신규6·전체/DB/실제GPU0·미설치다. 기존 ARM891 후보는 이 보정을 포함하지 않는다.
 다음은 **현장 복구·GPU/서비스/RKE2/스토리지/제품 영향 확인·원래3라벨 CAS/operand Ready**, 이후 P1-O3/R2 원래 실행창/독립 증거·위험 분리→같은 source/S1/Raw/archive/headACK→GPU 비영 정산/다중노드→동일P2→P3/최종 전수/RC다. Unknown 우회/옛 receipt 채택0·첫 배포판 미완료다.
 

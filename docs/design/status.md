@@ -2,6 +2,8 @@
 
 [계약·실패 재현·관련427·다음 개발/시험](vma-clone-effect-free-preflight.md) · [검증](../evidence/vma-clone-effect-free-preflight-2026-10-23.json).
 
+**후속 접근 재검사(10:45:46 UTC 기록):** 같은 Spark UID·Ready Unknown·마지막 heartbeat10:31:02Z이며 기존 SSH도 `No route to host`/exit255다. [접근 차단 감사](../evidence/spark-recovery-access-recheck-2026-10-23.json). 원래 reset 종료/live handle·현장 복구 결과는 확인되지 않았다. 같은 접근 장애가3개 연속 goal 회차에 반복됐고 독립 clone 보정은 직전 완료했다. 다음 필수 실제 작업은 현장 화면/전원·복구 결과 또는 기존 SSH 회복 없이는 진행할 수 없다. 추가 reset·자동 reboot·옛 receipt/Unknown 우회0·이번 새 pytest/전체/DB0·과거427 재실행/합산0이다. 목표 범위/완료 조건은 줄이지 않는다.
+
 Spark node metadata1회에서 여전히 Ready Unknown·마지막 heartbeat10:31:02Z다. 현장 결과·GPU/서비스/operand 원복은 미확인이며 reset 재시도·자동 reboot·외부 변경0이다. 아래 장애 상태와 복구 우선순위를 유지한다.
 
 독립적으로 `clone=True`가 단일 스레드/pidfd API 부재를 GPU 매핑 **뒤** 거절하던3개 TEST 실패를 재현·보정했다. 기존 조건을 매핑 전에 재사용하고 alias 진입·실제 fork 직전에도 재검사한다. 기본 clone=False·원래 current/소유 정리·시도 소비/재시도 차단·권위 false는 유지한다. 안정화 후7전체파일 **427수집/427실행/427통과**(신규6)·1281phase·JUnit4.848초·원래 pytest/driver exit0·정적검사 통과·source4113 동일이다. 중간48/과거151·303 합산0·전체0·DB0·실제 GPU0·새 코드 미설치·기존 ARM891 후보는 이 보정 미포함이다.
