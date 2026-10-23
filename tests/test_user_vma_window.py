@@ -31,9 +31,18 @@ pytestmark = [
 
 
 @pytest.mark.parametrize("lose_holder", [False, True])
+@pytest.mark.parametrize("pending", [False, True])
 def test_original_user_backing_view_gets_same_VMA_objects_and_holder_loss_keeps_Raw(
-    window, monkeypatch, lose_holder
+    window, monkeypatch, lose_holder, pending
 ):
+    import derived_user_window_fixtures as materials
+    from test_rm_vma_custody_decode import material
+
+    def raw_material(mode, scope=None):
+        assert mode == VMA_CUSTODY_MODE
+        return material(scope, pending=pending)
+
+    monkeypatch.setattr(materials, "material", raw_material)
     original = history._VMACapture.boundary
     monkeypatch.setattr(
         history._VMACapture,
@@ -51,6 +60,12 @@ def test_original_user_backing_view_gets_same_VMA_objects_and_holder_loss_keeps_
         assert type(view) is selection.VMAUserView and view.vma_observations
         assert view.vma_observations[0].original is h.last_vma_custody.mmaps.attempts[0]
         assert view.vma_observations[0].selected_root_observations[0] is view.root_observations[0]
+        assert view.vma_mmap_unresolved is h.last_vma_custody.mmaps.unresolved
+        assert view.vma_callback_unresolved is h.last_vma_custody.callbacks.unresolved
+        if pending:
+            assert any(
+                reason == "callback-return-unobserved" for _, reason in view.vma_callback_unresolved
+            )
         assert not view.physical_authority and not view.accounting_eligible
         seen.append(view)
         if lose_holder:

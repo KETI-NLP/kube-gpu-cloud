@@ -1,4 +1,9 @@
-# v0.829 후속 현재 — 적격성 gate 양 노드 설치·TITAN 사전 거절 수용
+# v0.829 후속 현재 — 사용자 VMA 불확실성 보존·관련495 통과
+
+[계약·실제/로컬 경계·다음 개발/시험](vma-user-uncertainty-preservation.md) · [검증](../evidence/vma-user-uncertainty-preservation-2026-10-24.json).
+원래 mmap/callback unresolved 두 tuple을 빈 cut/누락에도 사용자 view에 그대로 보존한다. 보정 전11실패 재현→12전체파일495수집/실행/통과(신규15)·1485phase·원래exit0/source4132 동일·정적3/1 통과다. 별도28명령 실제 ABI는 사전조건이며 source/S1/GPU/물리 수용이 아니다. 전체/PG/실제 변경0·합성SQLite 사용·과거406/475 합산0이다. 다음 joint/ABI/순수 해석 후보 병합과 combined검증→P1-O3/R2 실제 독립 backend/같은 source GPU 정산·다중노드→동일P2/P3다. 첫 배포판 미완료다.
+
+# v0.829 후속 이력 — 적격성 gate 양 노드 설치·TITAN 사전 거절 수용
 
 [실제 공급/실패 이력/다음 개발·시험](nvml-architecture-gate-actual-install.md) · [검증](../evidence/nvml-architecture-gate-actual-install-2026-10-23.json).
 

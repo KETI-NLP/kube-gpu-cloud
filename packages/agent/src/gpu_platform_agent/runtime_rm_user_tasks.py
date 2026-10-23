@@ -59,6 +59,11 @@ class RootUserView(UserView):
 @dataclass(frozen=True, repr=False)
 class VMAUserView(RootUserView):
     vma_observations: tuple = field(default=(), repr=False)
+    # Keep the two ORIGINAL decoder domains, including evidence with no
+    # observation row (e.g. missing mmap) or no selected user Root. Their
+    # ordinal/clock spaces are distinct; never flatten, filter or join them.
+    vma_mmap_unresolved: tuple = field(default=(), repr=False)
+    vma_callback_unresolved: tuple = field(default=(), repr=False)
 
 
 def _roots(inventory, selected, root_inventory):
@@ -187,7 +192,13 @@ def select(inventory, cut, process, process_sha256, *, root_inventory=None, vma_
         if cut["mode"] == VMA_CUSTODY_MODE:
             from gpu_platform_agent.runtime_rm_user_vmas import derive as vma_derive
 
-            return VMAUserView(*all_values, vma_derive(vma_inventory, root_inventory, roots))
+            observations = vma_derive(vma_inventory, root_inventory, roots)
+            return VMAUserView(
+                *all_values,
+                observations,
+                vma_inventory.mmaps.unresolved,
+                vma_inventory.callbacks.unresolved,
+            )
         check(vma_inventory is None)
         return RootUserView(*all_values)
     check(root_inventory is vma_inventory is None)
