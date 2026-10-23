@@ -3,6 +3,8 @@
 2026-10-23 KST · 기준 `6ca6747` · 제품 산출물 source `2398b1e` · v0.829 후속 · schema064.
 [검증](../evidence/vma-central-runtime-rollout-2026-10-23.json) · [현재 상태](status.md).
 
+후속: [자기 RM sysmem CPU VMA 생성·정리](owned-rm-user-mapping.md)의 제공자2모듈과 최종 관련734를 로컬 구현/검증했다. 두 모듈은 본 CPU/ARM888에 미설치이며 실제 mmap/S1 수용으로 소급하지 않는다. 다음은 정확한 ARM 공급과 원래 post-arm 새 file birth의 실제 검증이다.
+
 ## 완료 범위
 
 [직전 CPU 후보](vma-loader-and-central-parser-candidate.md)를 다시 빌드하지 않고 같은 archive로

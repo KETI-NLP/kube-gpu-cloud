@@ -1,6 +1,14 @@
 # 06 — 환경·보존·실제 시험·장애 복구 인계
 
-## v0.829 후속 현재 — VMA 중앙 runtime 공급 이력과 복구 기준 보존
+## v0.829 후속 현재 — 새 RM VMA 제공자는 로컬만·실제 환경 변경0
+
+[고정 계약·실제 공급 전 영향 대조·다음 개발/시험](../../design/owned-rm-user-mapping.md) · [검증](../../evidence/owned-rm-user-mapping-2026-10-23.json).
+
+새 자기 sysmem16KiB CPU VMA/정리 제공자2모듈은 최종 관련734통과의 개발 소스이며 아직 wheel/capsule 설치·실제 cluster/driver/mmap/GPU 실행0이다. 기존 CPU888/9443 image·ARM888 설치·완료 공급 parent 0a63e6d2/head026a3f42는 직전 실제 수용 기록이지 이번 새 코드의 실제 검증이 아니다. 보존35DB 접속/시작·실제 DB/Unknown/Credit/slot·RBAC/host/서비스/driver 변경0·source365 반출0이다.
+
+다음 실제 단계 전 현재 helper/namespace/node UID·boot·권한·정확한 kernel/module profile과 기존 승인 범위를 다시 대조한다. 새 효과는 자기 새 FD/root/16KiB sysmem의 READ-only CPU VMA 생성/정리이며 데이터 접근·GPU VA/channel/compute/reset·노드 설정은 없다. 실제 callback/같은 source의 Raw COMMIT와 별개이며 close/exit/fixture를 물리 반환으로 올리지 않는다. 고정 ARM payload/전체 frontend manifest로 공급하고 과거 설치에 파일을 덮어쓰거나 옛 native를 새 cohort로 relabel하지 않는다.
+
+## v0.829 후속 이력 — VMA 중앙 runtime 공급 이력과 복구 기준 보존
 
 [공식 계약·현재 plan/head·실제/미완료 경계](../../design/vma-central-runtime-rollout.md) · [검증](../../evidence/vma-central-runtime-rollout-2026-10-23.json).
 

@@ -1,0 +1,80 @@
+{
+  "base_commit": "e5c5ff652cbfa13eb21370119df68b0d8fe2343d",
+  "release": "v0.829",
+  "schema": 64,
+  "scope": "P1-O3/R2 LOCAL fixed own16KiB sysmem CPU VMA provider and owned cleanup, not actual source/S1/VMA/GPU/fence/settlement acceptance",
+  "new_product_modules": [
+    "packages/agent/src/gpu_platform_agent/runtime_rm_user_mapping.py",
+    "packages/agent/src/gpu_platform_agent/runtime_rm_vma_probe.py"
+  ],
+  "new_TEST_files": 2,
+  "contract": {
+    "vendor_profile": "NVIDIA580.178.04 ARM exact existing compiled/loaded module profile",
+    "Map_parameters_bytes": 48,
+    "Unix_Map_with_FD_bytes": 56,
+    "Unmap_bytes": 32,
+    "Linux_map_ioctl": 78,
+    "Linux_unmap_ioctl": 79,
+    "RM_function_33_34_not_used_as_Linux_ioctl": true,
+    "own_sysmem_bytes": 16384,
+    "fresh_owned_control_GPU_and_mapping_FDs": 3,
+    "fixed_unprepared_mmap_known_EINVAL_then_qualified_RM_context_and_positive_mmap": true,
+    "expected_negative_failure_is_not_unknown_retry": true,
+    "READ_only_SHARED_offset0_no_data_access": true,
+    "no_caller_FD_handle_address_length_flags_or_bytecode_input": true,
+    "RM_private_token_not_userspace_address_or_exported": true,
+    "consume_before_cleanup_IO_and_no_retry_adoption": true,
+    "current_loss_still_cleans_original_owned_resources": true,
+    "foreign_PID_TID_or_replaced_FD_or_tampered_Unmap_body_rejected": true,
+    "existing_NO_MAP_default_source_capture_S1_wire_API_SQL_and_accounting_unchanged": true,
+    "new_source_hook_GPU_VA_channel_compute_reset_or_fence_authority": false,
+    "fork_clone_or_actual_vma_open_callback_exercised": false
+  },
+  "final_related_tests": {
+    "source_files_unchanged": 4095,
+    "whole_TEST_files": 18,
+    "collected": 734,
+    "executed": 734,
+    "passed": 734,
+    "new_cases": 70,
+    "existing_cases": 664,
+    "phases": 2202,
+    "junit_seconds": 856.233,
+    "original_pytest_exit": 0,
+    "original_driver_exit": 0,
+    "failures_errors_skips": 0,
+    "warnings": 2,
+    "fresh_tmp_PostgreSQL_fixture_only_and_directories_removed": true,
+    "synthetic_kernel_ioctl_VMA_ports_not_actual_driver_acceptance": true,
+    "local_S1_TestClient_archive_ACK_not_actual_TLS_mTLS_GPU": true,
+    "candidate54_66_70_or_previous537_added": false
+  },
+  "whole_project": {"collected": 0, "executed": 0},
+  "validation": {"ruff_files": 4, "format_files": 4, "mypy_modules": 2, "all_final_exits": 0},
+  "retained_prototype_static_type_diagnostic_fixed_before_final": true,
+  "actual_cluster_driver_hook_mmap_GPU_calls": 0,
+  "new_code_wheel_capsule_build_install_or_runtime_rollout": 0,
+  "actual_new_source_Raw_S1_COMMIT_or_accounting_accepted": false,
+  "latest_actual_CPU_image_acceptance_not_requeried_this_increment": {
+    "reference": "gpu-platform-pilot-runtime:local-v0829-vma-2398b1e",
+    "config_id": "sha256:9443c83beb80eadce394db98521ad827d7d9f96c7442d4ef00e6cc3b55ea3d76",
+    "package_payload": 888,
+    "new_two_modules_not_installed_in_that_image_or_ARM888": true,
+    "completed_runtime_parent_plan_sha256": "0a63e6d2d1ecc9b0736fc3c933c0321beeb663c83abd361c50b2e286b14b5d21",
+    "completed_runtime_parent_head": "026a3f427e946042f12e016d02d60eaf66abdcb9d8ff87f18cdba0c4bf079e41"
+  },
+  "preservation": {
+    "existing_tracked_source_changes_before_docs": 0,
+    "cached_tools161_unchanged": true,
+    "SQL001_064_uv_lock_original11_frozen45_signed_Raw_Gap_preserved": true,
+    "preserved35DB_started_or_contacted": false,
+    "actual_DB_Unknown_Credit_slot_RBAC_host_driver_changes_or_source365_export": 0
+  },
+  "audit": {
+    "path": "/tmp/gp-rm-map.26tZYMda/audit-result.json",
+    "sha256": "8114c36d11da1273f23de2bc7f0403ade1b1ff6f173a284eb11d70b2f0441de9",
+    "private_references": 59
+  },
+  "first_release_or_RC_complete": false,
+  "next": "P1-O3/R2 exact-source ARM offline supply and installed own mmap failure/success/close qualification under original armed observer, then original user/source/epoch/holder and same native seal/Raw COMMIT/archive/head/ACK/retransmit/current plus clone/open lifetimes; independent backing/GSP end/fence and same LWS/GPU nonzero accounting, P2 same installation and P3 recovery/full regression/RC remain required"
+}

@@ -1,6 +1,14 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
-## v0.829 후속 현재 — VMA 중앙 이미지 실제 반입·CAS 수용
+## v0.829 후속 현재 — 같은 RM/정리 경로의 고정 CPU VMA 제공자
+
+[계약·실제/로컬 경계·다음 개발/시험](owned-rm-user-mapping.md) · [검증](../evidence/owned-rm-user-mapping-2026-10-23.json).
+
+임의 FD/주소/flags나 새 상태 권위를 추가하지 않고 기존 client/NO_MAP 할당/정확한 ARM profile을 재사용한 자기16KiB sysmem VMA 제공자2모듈을 구현했다. 알려진 문맥 없는 거절 뒤에만 정식 문맥의 성공 매핑을 시도하며, 현재성 상실에도 원래 소유 자원만 정리한다. ambiguous 효과는 재실행하지 않고 물리/정산 권위는 false다. 관련18파일734수집/734실행/734통과·신규70·source4095 동일·새 /tmp fixture 정리·전체 프로젝트0이다.
+
+새 모듈의 실제 공급/driver/GPU 실행0이며 현재 실제 CPU/ARM888을 새 코드 수용으로 relabel하지 않는다. 다음은 정확한 ARM 공급·원래 post-arm file birth의 실제 mmap 거절/성공/release→같은 S1/Raw COMMIT·source/head/ACK/current와 별도 clone/open 수명이다. 완료한 중앙 mode 지원/CAS를 반복하거나 단순 mmap 실패·합성 helper·새 source로 실제 사용자/과거 Gap을 대체하지 않는다. 이후 독립 증거·같은 LWS/GPU 정산/다중노드→P2 동일 설치→P3 복구·최종 전수/RC 순서를 유지한다.
+
+## v0.829 후속 이력 — VMA 중앙 이미지 실제 반입·CAS 수용
 
 [현재 계약·공급 parent·다음 개발/시험](vma-central-runtime-rollout.md) · [검증](../evidence/vma-central-runtime-rollout-2026-10-23.json).
 

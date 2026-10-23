@@ -1,4 +1,14 @@
-# v0.829 후속 현재 — VMA 중앙 이미지 실제 반입·CAS 수용·관련537
+# v0.829 후속 현재 — 자기 RM CPU VMA 생성/정리 로컬 구현·관련734
+
+[계약·실제/로컬 경계·다음 개발/시험](owned-rm-user-mapping.md) · [검증](../evidence/owned-rm-user-mapping-2026-10-23.json).
+
+기존 client/FD 등록·16KiB NO_MAP 할당·정확한 ARM driver profile을 재사용해 자기 새 FD/root/sysmem을 **모두 직접 생성**하는 고정 CPU VMA 경로를 구현했다. 문맥 없는 새 FD의 알려진 EINVAL 거절→정식 NVOS33/Unix56byte/ioctl4E 문맥→READ-only mmap→원래 token Unmap/ioctl4F·VMA/FD/root 정리이며 각 단계는 단회다. 응답 유실·현재성 상실·재진입·foreign PID/TID·변경 FD/정리 intent에서 재시도/채택/성공 보고를 차단한다. 기존 NO_MAP 기본값·source/S1/wire/API/SQL/회계 변경0이다.
+
+코드 안정 뒤 고정 source4095의18개 전체 TEST 파일 **734수집/734실행/734통과**(신규70/기존664)·2202phase·JUnit856.233초·실패/오류/skip0·경고2·원래 pytest/driver exit0·새 /tmp PG fixture 정리다. Ruff/format4파일·mypy2모듈도 통과했다. 전체 프로젝트0·후보54/66/70·직전537 합산0이다. **새 두 모듈의 실제 설치·cluster/driver/mmap/GPU 호출0**이며 실제 source/S1/Raw COMMIT/정산 수용이 아니다. 최근 실제 공급은 아래 e5c5ff6의CPU888/9443 이미지와 ARM888이며 새 모듈은 미설치다.
+
+다음 **P1-O3/R2**는 두 모듈을 포함한 정확한 ARM 산출물의 공식 offline 공급→원래 arm 이후 알려진 작업자의 새 file birth에서 고정 mmap 거절/성공·release를 실제 검증하고 같은 source/epoch/holder·native seal/Raw COMMIT·archive/head/ACK/재전송/current에 연결하는 것이다. 초기 mmap과 복제의 open callback을 구분하고 clone/외부 alias 수명도 남긴다. 중앙35frame/mode는 이미 지원하므로 CPU rollout을 자동 반복하지 않는다. 이어 독립 backing/GSP end/fence→같은 실제 LWS/GPU 비영 중앙 정산/다중노드→P2 동일 설치→P3 복구·in-flight·최종 전수/RC다. **첫 배포판 미완료**다.
+
+# v0.829 후속 이력 — VMA 중앙 이미지 실제 반입·CAS 수용·관련537
 
 [공급 계약·현재 parent·실제/로컬 경계·다음 개발/시험](vma-central-runtime-rollout.md) · [검증](../evidence/vma-central-runtime-rollout-2026-10-23.json).
 

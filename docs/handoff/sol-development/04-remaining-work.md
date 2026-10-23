@@ -1,6 +1,16 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
-## v0.829 후속 현재 — 중앙 VMA 이미지 공급 완료·다음 실제 VMA/S1
+## v0.829 후속 현재 — RM mmap/소유 정리 구현 완료·다음 고정 ARM/실제 S1
+
+[계약·실제/로컬 경계·다음 개발/시험](../../design/owned-rm-user-mapping.md) · [검증](../../evidence/owned-rm-user-mapping-2026-10-23.json).
+
+자기 새 FD/root/sysmem16KiB의 고정 EINVAL negative→정식 NVOS33/Unix56/4E 문맥→READ-only mmap→원래 token의32byte/4F Unmap·VMA/FD/root 정리 경로와 운영자 제공자를 구현했다. 기존 client/NO_MAP/정확한 driver profile을 재사용하고 새 source/wire/SQL/회계 권위를 만들지 않았다. 관련18파일734수집/734실행/734통과(신규70/기존664)·source4095 동일·새 /tmp fixture 정리·전체0이다. 실제 공급/driver/mmap/GPU 실행0이며 CPU/ARM888은 이 두 모듈을 포함하지 않는다.
+
+**다음 P1-O3/R2:** 새 모듈을 포함한 정확한 ARM 산출물의 공식 offline 설치→원래 arm 후 알려진 작업자의 새 file birth·mmap 거절/성공·release를 실제 검증→같은 사용자/holder/source/epoch·native seal/Raw COMMIT·archive/head/ACK/재전송/current에 결속한다. 초기 mmap 성공을 clone/open callback 수용으로 올리지 않고 실제 clone/외부 alias도 별도 남긴다. 중앙35frame/mode는 이미 지원하므로 CPU rollout을 자동 반복하지 않는다. helper/합성 source·기존 FD 채택·Unknown/과거 Gap 우회0이다.
+
+이어 독립 allocation/backing·GSP end/fence·승인된 위험 분리→같은 실제 LWS/GPU 비영 중앙 정산/지원 다중노드→P2 동일 설치 사용자 여정→P3 공동 복구/동시·in-flight·최종 전수/runbook/RC다. **첫 배포판 미완료**다.
+
+## v0.829 후속 이력 — 중앙 VMA 이미지 공급 완료·다음 실제 VMA/S1
 
 [계약·현재 parent·검증/미완료 구분](../../design/vma-central-runtime-rollout.md) · [검증](../../evidence/vma-central-runtime-rollout-2026-10-23.json).
 

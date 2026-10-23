@@ -1,6 +1,14 @@
 # 05 — 개발·시험·빌드·증거 기록 실행 안내
 
-## v0.829 후속 현재 — 공급/CAS/VMA API 관련537·실제 이미지 수용
+## v0.829 후속 현재 — 자기 RM CPU VMA 제공자·최종 관련734
+
+[고정 계약·실행/증거 경계·다음 개발/시험](../../design/owned-rm-user-mapping.md) · [검증](../../evidence/owned-rm-user-mapping-2026-10-23.json).
+
+안정된 source4095의18개 전체 TEST 파일 **734수집/734실행/734통과**(신규70/기존664)·2202phase·JUnit856.233초·원래 pytest/driver exit0·전후 source 동일·실패/오류/skip0·경고2다. fixture는 새 /tmp PostgreSQL만 사용/정리했다. 전체 프로젝트0·후보54/66/70·직전537 합산0이다. 원래 collection/phase/JUnit/terminal과 정적검사·도구161은 `/tmp/gp-rm-map.26tZYMda/audit-result.json`의59참조로 대조한다. 장시간 사례도 같은 원래 pytest에서 기다렸으며 재실행하지 않았다.
+
+새 ioctl/VMA 포트는 합성이다. 기존 로컬 S1/Raw COMMIT·API TestClient/archive/ACK 회귀를 실제 TLS/mTLS/source/GPU 정산으로 세지 않는다. 새 제공자2모듈의 실제 wheel/capsule 설치·cluster/driver/mmap 호출0이다. 다음은 정확한 ARM offline 공급 후 원래 post-arm 새 file birth의 mmap 거절/성공/release→같은 source/holder/seal/COMMIT/ACK/current 및 별도 clone/open 수명의 실제 시험이다. FD/주소 채택·재시도·물리 반환 추정으로 대신하지 않는다.
+
+## v0.829 후속 이력 — 공급/CAS/VMA API 관련537·실제 이미지 수용
 
 [정확한 실행 계약·원래 증거·다음 개발/시험](../../design/vma-central-runtime-rollout.md) · [검증](../../evidence/vma-central-runtime-rollout-2026-10-23.json).
 

@@ -1,6 +1,14 @@
 # GPT-5.6-Sol High 개발 인계서
 
-## v0.829 후속 현재 — VMA 중앙 이미지 실제 공급·CAS·관련537
+## v0.829 후속 현재 — 자기 RM mmap/정리 제공자 로컬 구현·관련734
+
+[계약·실제/로컬 경계·다음 개발/시험](../../design/owned-rm-user-mapping.md) · [검증](../../evidence/owned-rm-user-mapping-2026-10-23.json).
+
+기존 client/NO_MAP 할당·정확한 ARM driver profile을 재사용한 자기16KiB sysmem의 고정 mmap 거절→정식 RM 문맥→READ-only mmap·원래 token/FD/root 정리를 구현했다. 현재성 상실·재진입·응답 유실·foreign PID/TID·변경 FD/정리 body에서 재시도/채택/성공 보고를 막는다. 최종18파일734수집/734실행/734통과(신규70)·source4095 동일·새 /tmp fixture 정리·정적검사 통과·전체 프로젝트0이다. 기존 source/wire/API/SQL/회계 변경0이다.
+
+새 두 모듈은 **미설치/실제 driver·GPU 실행0**이다. 최근 실제 CPU/ARM888 공급 결과와 구분한다. 다음 P1-O3/R2는 정확한 ARM 산출물의 공식 offline 공급→원래 post-arm file birth의 실제 mmap 거절/성공/release→같은 사용자/source/holder·seal/Raw COMMIT/archive/head/ACK/current와 별도 clone/open 수명이다. 중앙 mode/CAS 반복·helper 권위 승격·과거 Gap/Unknown 우회0이다. 이어 독립 backing/GSP end/fence→같은 실제 LWS/GPU 비영 정산/다중노드→P2 동일 설치→P3 복구·in-flight·최종 전수/RC까지 남아 있으며 첫 배포판 미완료다.
+
+## v0.829 후속 이력 — VMA 중앙 이미지 실제 공급·CAS·관련537
 
 [현재 계약·공급 parent·미완료 조건/다음 개발·시험](../../design/vma-central-runtime-rollout.md) · [검증](../../evidence/vma-central-runtime-rollout-2026-10-23.json).
 
