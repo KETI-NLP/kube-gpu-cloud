@@ -1,4 +1,14 @@
-# v0.829 후속 현재 — 원래 callback graph·사용자 backing 연결·관련292
+# v0.829 후속 현재 — 원래 import/file 수명 연결·관련281·실제 VMA 지점 조회
+
+[구현·경계·실패/경쟁/재시작·다음 작업](original-user-import-backing-lifetimes.md) · [검증](../evidence/original-user-import-backing-lifetimes-2026-10-23.json).
+
+같은 원래 DMA-BUF getter/birth/file/exporter 객체를 기존 사용자 backing 의무와 연결했다. 외부/pre-cut/실패·미관측 birth를 보존하며 같은 file을 공유해도 native origin 의무는 합치지 않는다. file/exporter/callback 반환을 전체 FD/VMA·위임·물리 반환으로 승격하지 않고 기존 COMMIT/current/holder·Raw/Gap·중앙 회계를 유지한다. 관련 **281수집/281실행/281통과**(신규40)/전체0·source4052 동일·새 /tmp fixture 정리·후보66 합산0이다. 새 원문의 로컬 API(TestClient)/archive/ACK·비영 hold 보호를 검증했으며 실제 TLS/mTLS/GPU 정산 수용은 아니다.
+
+실제 Spark의 기존 승인 helper·현재 권한·node/boot를 전후 대조한 읽기 조회에서 공개 VMA 함수3개는 정확한 목록 항목이 있고 내부2개는 없다. BPF/perf·VMA 표본·GPU ioctl·권한/서비스/노드/DB/Unknown 변경0이며 현재 ABI/BTF/attach·전체 반환 검증이 아니다.
+
+다음 P1-O3/R2는 목록에서 확인한 공개 VMA 세 지점의 실제 ABI/BTF 적격성과 초기 mmap·peer_io·NUMA·지연 해제 분기 계약을 확정하고 원래 generation 수집/연결을 구현·시험하는 것이다. FD 전달/재사용·누락/실패·CAS/현재성/holder 상실·재시작을 검증한다. 이어 독립 backing/GSP completion/end/fence·승인된 물리/제어/예산 분리→같은 실제 사용자 LWS/GPU 비영 중앙 정산·지원 다중노드/P2 live→P3 운영 공동 복구/동시·in-flight·최종 전수/runbook/RC다. 완료 getter/file 연결·미지원 hook/ALL/서비스 중지·방향 재승인·새 tenant/SQL Unknown 우회를 반복하지 않으며 첫 배포판은 미완료다.
+
+# v0.829 후속 이력 — 원래 callback graph·사용자 backing 연결·관련292
 
 [구현·경계·실패/경쟁/재시작·다음 개발/시험](original-user-resource-selection.md) · [검증](../evidence/original-user-resource-selection-2026-10-23.json).
 

@@ -147,6 +147,34 @@ def test_callback_graph_same_Raw_API_archive_ACK_keep_nonzero_Credit(
     _roundtrip(s, h, tmp_path, original, nonzero=True)
 
 
+@pytest.mark.parametrize("installed", [False, True], indirect=True)
+def test_known_file_lifetimes_same_Raw_API_archive_ACK_keep_nonzero_Credit(
+    delivery, h, tmp_path, monkeypatch, submit
+):
+    import test_user_resource_selection as resources
+    from gpu_platform_agent import runtime_rm_user_tasks as selection
+    from test_user_import_links import material
+
+    monkeypatch.setattr(resources, "material", material)
+    original = selection.select
+    seen = []
+
+    def observe(*args, **kwargs):
+        view = original(*args, **kwargs)
+        (link,) = view.import_observations
+        assert link.lifetime is not None and link.lifetime.file is args[0].files.files[0]
+        assert link.lifetime.exporter is args[0].files.buffers.buffers[0]
+        assert not link.complete_FD_VMA_history and not view.physical_authority
+        seen.append(view)
+        return view
+
+    monkeypatch.setattr(selection, "select", observe)
+    test_callback_graph_same_Raw_API_archive_ACK_keep_nonzero_Credit(
+        delivery, h, tmp_path, monkeypatch, submit
+    )
+    assert len(seen) == 1
+
+
 def _roundtrip(s, h, tmp_path, original, *, nonzero=False):
     s["publisher"].copy()
     retained = [json.loads(row[0]) for row in s["box"].c.execute("SELECT raw FROM batches")]

@@ -1,0 +1,113 @@
+{
+  "base_commit": "b882d6533cc4af2fed0ee5c1a68f214d3daa582e",
+  "schema": 64,
+  "scope": "P1-O3/R2: 원래 DMA-BUF getter/birth/file/exporter 수명과 기존 사용자 backing 연결",
+  "implementation": {
+    "modified_agent_modules": 2,
+    "new_TEST_files": 1,
+    "extended_existing_TEST_files": 2,
+    "original_internal_Birth_File_Buffer_Import_getter_objects_preserved": true,
+    "generation_epoch_task_creator_uniqueness_and_callback_relation_checked_before_filter": true,
+    "unknown_getter_not_repaired_by_later_birth_or_callbacks": true,
+    "shared_file_lifetime_does_not_merge_native_backing_origins": true,
+    "new_file_generation_kept_distinct": true,
+    "copied_policy_refined_reference_origin_reused": true,
+    "foreign_pre_cut_and_failed_import_observations_preserved_not_adopted_as_user_imports": true,
+    "separate_file_and_exporter_returns_not_FD_VMA_delegation_or_physical_closure": true,
+    "same_COMMIT_between_existing_holder_cut_rechecks": true,
+    "holder_loss_keeps_Raw_Gap_without_new_view": true,
+    "legacy_UserView_type_and_fields_unchanged": true,
+    "new_sensor_source_hooks_scope_wire_API_SQL_accountant_or_gate": false
+  },
+  "related": {
+    "files": 11,
+    "whole_files": 10,
+    "additional_parametrized_functions": 1,
+    "per_file": {
+      "tests/test_user_import_links.py": 34,
+      "tests/test_user_resource_selection.py": 28,
+      "tests/test_user_backing_selection.py": 29,
+      "tests/test_user_root_selection.py": 25,
+      "tests/test_rm_task_file_custody.py": 19,
+      "tests/test_rm_buffer_custody.py": 35,
+      "tests/test_rm_file_custody.py": 27,
+      "tests/test_user_import_lifetimes.py": 16,
+      "tests/test_root_free_delivery.py": 15,
+      "tests/test_derived_user_window_contract.py": 49,
+      "tests/test_user_root_window.py": 4
+    },
+    "collected": 281,
+    "executed": 281,
+    "passed": 281,
+    "new": 40,
+    "existing": 241,
+    "phases": 843,
+    "new_original_Raw_TEST_cases": 34,
+    "new_S1_TEST_cases": 4,
+    "new_API_archive_nonzero_hold_preservation_TEST_cases": 2,
+    "junit_seconds": 1918.756,
+    "failed": 0,
+    "errors": 0,
+    "skipped": 0,
+    "warnings": 2,
+    "original_pytest_exit": 0,
+    "original_driver_exit": 0,
+    "source_files_unchanged": 4052,
+    "fixture_teardown_passed": true,
+    "fixture_pidfiles": 0
+  },
+  "evidence_levels": {
+    "synthetic_kernel_GPU_OCI_source_boundary_and_privileged_current_holder_adapter": true,
+    "actual_local_implementation_outbox_DB_API_TestClient_archive_threads_and_new_process": true,
+    "real_TLS_mTLS_network_transport_runs": 0,
+    "nonzero_hold_is_separate_synthetic_execution_not_same_actual_GPU_settlement": true,
+    "actual_pilot_physical_or_accounting_authority": false
+  },
+  "excluded_candidate": {
+    "collected": 66,
+    "executed": 66,
+    "passed": 66,
+    "failed": 0,
+    "original_records_preserved_and_not_added": true
+  },
+  "whole": {
+    "collected": 0,
+    "executed": 0
+  },
+  "actual_cluster": {
+    "kind": "현재 환경과 기존 승인 helper에서 고정 함수명의 읽기 전용 목록 조회",
+    "boot": "740756ad-e5bb-4547-8f43-85c3dba85604",
+    "driver": "580.178.04",
+    "original_commands": 29,
+    "original_remote_exit": 0,
+    "same_cluster_node_helper_UID_spec_image_container_restart_and_exec_permission_checked_before_after": true,
+    "exact_nvidia_module_entries": {
+      "nvidia_mmap": 1,
+      "nvidia_vma_open": 1,
+      "nvidia_vma_release": 1,
+      "nvidia_mmap_sysmem": 0,
+      "nv_alloc_release": 0
+    },
+    "missing_exact_entries_not_claimed_missing_functions_or_permission_denial": true,
+    "current_kernel_ABI_BTF_layout_or_attach_success_verified": false,
+    "VMA_sampling_runs": 0,
+    "BPF_perf_created": 0,
+    "GPU_calls": 0,
+    "new_permissions_Pods_services_driver_node_DB_Unknown_mutations": 0,
+    "old_unsupported_client_hooks_ALL_or_quiesce_retried": 0,
+    "DB149_Unknown180_requeried": false,
+    "new_product_install_or_rollout": 0,
+    "physical_or_fence_or_accounting_authority": false
+  },
+  "audit": {
+    "path": "/tmp/gp-user-imports-final.tbLWXunf/audit-result.json",
+    "sha256": "3a5d4401027a97da40e1548a837a87076844da6f539a802a468142105e6573a5",
+    "raw_references": 916,
+    "candidate_references": 116,
+    "actual_references": 35,
+    "prior729_and_tools161_preserved": true
+  },
+  "next": "다음 P1-O3/R2는 목록에서 확인한 공개 VMA 세 지점의 실제 ABI/BTF 적격성과 초기 mmap·peer_io·NUMA·지연 해제 분기 계약을 확정하고 원래 generation 수집/연결을 구현·시험하는 것이다. FD 전달/재사용·누락/실패·CAS/현재성/holder 상실·재시작을 검증한다. 이어 독립 backing/GSP completion/end/fence·승인된 물리/제어/예산 분리→같은 실제 사용자 LWS/GPU 비영 중앙 정산·지원 다중노드/P2 live→P3 운영 공동 복구/동시·in-flight·최종 전수/runbook/RC다. 완료 getter/file 연결·미지원 hook/ALL/서비스 중지·방향 재승인·새 tenant/SQL Unknown 우회를 반복하지 않으며 첫 배포판은 미완료다.",
+  "GB10_release_backend_accepted": false,
+  "first_release_complete": false
+}

@@ -183,3 +183,33 @@ def test_same_COMMIT_callback_graph_preserves_original_backings_holder_and_Gap(
         window, monkeypatch, lose_after_selection
     )
     assert len(seen) == 1
+
+
+@pytest.mark.parametrize("lose_after_selection", [False, True])
+def test_same_COMMIT_import_lifetimes_keep_original_records_holder_and_Gap(
+    window, monkeypatch, lose_after_selection
+):
+    import test_user_resource_selection as resources
+    from test_user_import_links import material
+
+    monkeypatch.setattr(resources, "material", material)
+    original = selection.select
+    seen = []
+
+    def observe(*args, **kwargs):
+        view = original(*args, **kwargs)
+        (link,) = view.import_observations
+        assert link.lifetime is not None
+        assert link.original is args[0].imports[0]
+        assert link.lifetime.file is args[0].files.files[0]
+        assert link.lifetime.exporter is args[0].files.buffers.buffers[0]
+        assert view.backing_observations[0].import_observations == (link,)
+        assert not link.complete_FD_VMA_history and not view.accounting_eligible
+        seen.append(view)
+        return view
+
+    monkeypatch.setattr(selection, "select", observe)
+    test_same_COMMIT_callback_graph_preserves_original_backings_holder_and_Gap(
+        window, monkeypatch, lose_after_selection
+    )
+    assert len(seen) == 1

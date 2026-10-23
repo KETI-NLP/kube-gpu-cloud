@@ -1,6 +1,16 @@
 # 05 — 개발·시험·빌드·증거 기록 실행 안내
 
-## v0.829 후속 현재 — 원래 callback/backing·관련292
+## v0.829 후속 현재 — 원래 import/file 수명·관련281·실제 읽기 조회
+
+[구현·경계·실패/경쟁/재시작·다음 작업](../../design/original-user-import-backing-lifetimes.md) · [검증](../../evidence/original-user-import-backing-lifetimes-2026-10-23.json).
+
+`/tmp/gp-user-imports-final.tbLWXunf` 관련11파일(전체10+별도 parametrized 함수1/4case) **281수집/281실행/281통과**(신규40/기존241)·843phase·JUnit1918.756초·실패/오류/skip0·기존 Starlette 경고2·원래 pytest/driver exit0다. source4052 전후 동일·새 /tmp PostgreSQL fixture teardown 성공/pidfile0·감사3a5d4401/raw916/후보116/실제 조회35자료·직전729/도구161 보존이다. 후보66통과는 보존/합산0·전체 프로젝트 수집/실행0·35DB 접촉0이다.
+
+신규34는 원래 getter/birth/file/exporter·외부/pre-cut/실패·늦은 birth 채택 거절·공유 file/별도 origin·새 generation·변조/누락/중복·4독자/새 process다. 신규4는 같은 COMMIT/current/holder 상실 Raw/Gap 보존이며 신규2는 새 원문의 로컬 API(TestClient)/archive/ACK·별도 합성 실행의 비영 hold 보호다. kernel/GPU/OCI/source/current/holder 어댑터는 TEST·실제 TLS/mTLS 전송/실제 GPU 정산0이다. 실제 Spark에서는 기존 helper/현재 권한·node/boot를 전후 확인한 함수 목록 조회29명령/exit0만 수행했다. 공개 VMA3개 항목 존재/내부2개 항목 없음·BPF/perf/표본/GPU ioctl/변경0·현재 ABI/BTF/attach/전체 반환 미검증이다.
+
+다음 P1-O3/R2는 목록에서 확인한 공개 VMA 세 지점의 실제 ABI/BTF 적격성과 초기 mmap·peer_io·NUMA·지연 해제 분기 계약을 확정하고 원래 generation 수집/연결을 구현·시험하는 것이다. FD 전달/재사용·누락/실패·CAS/현재성/holder 상실·재시작을 검증한다. 이어 독립 backing/GSP completion/end/fence·승인된 물리/제어/예산 분리→같은 실제 사용자 LWS/GPU 비영 중앙 정산·지원 다중노드/P2 live→P3 운영 공동 복구/동시·in-flight·최종 전수/runbook/RC다. 완료 getter/file 연결·미지원 hook/ALL/서비스 중지·방향 재승인·새 tenant/SQL Unknown 우회를 반복하지 않으며 첫 배포판은 미완료다.
+
+## v0.829 후속 이력 — 원래 callback/backing·관련292
 
 [구현·증거 수준·다음 개발/시험](../../design/original-user-resource-selection.md) · [검증](../../evidence/original-user-resource-selection-2026-10-23.json).
 

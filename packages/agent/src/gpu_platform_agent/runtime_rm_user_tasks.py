@@ -18,7 +18,7 @@ from gpu_platform_agent.runtime_rm_cleanup_probe import check
 if TYPE_CHECKING:
     from gpu_platform_agent.rm_allocation_inventory import Descriptor
     from gpu_platform_agent.rm_root_free_decode import RootObservation
-    from gpu_platform_agent.runtime_rm_user_backings import Backing, ResourceLink
+    from gpu_platform_agent.runtime_rm_user_backings import Backing, ImportLink, ResourceLink
 
 
 @dataclass(frozen=True, repr=False)
@@ -53,6 +53,7 @@ class RootUserView(UserView):
     allocation_attempts: tuple["Descriptor", ...] = field(default=(), repr=False)
     native_unresolved: tuple[tuple[int, str], ...] = field(default=(), repr=False)
     resource_observations: tuple["ResourceLink", ...] = field(default=(), repr=False)
+    import_observations: tuple["ImportLink", ...] = field(default=(), repr=False)
 
 
 def _roots(inventory, selected, root_inventory):
@@ -174,9 +175,11 @@ def select(inventory, cut, process, process_sha256, *, root_inventory=None):
         from gpu_platform_agent.runtime_rm_user_backings import derive
 
         policy = root_inventory.original.original.original.original
-        backings, attempts, unresolved, resources = derive(
+        backings, attempts, unresolved, resources, observed_imports = derive(
             inventory, policy.allocations, root_inventory.roots, selected, count
         )
-        return RootUserView(*values, roots, backings, attempts, unresolved, resources)
+        return RootUserView(
+            *values, roots, backings, attempts, unresolved, resources, observed_imports
+        )
     check(root_inventory is None)
     return UserView(*values)
