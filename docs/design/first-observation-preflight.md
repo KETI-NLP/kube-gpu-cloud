@@ -1,5 +1,7 @@
 # P1-O3/R2-A — 공식 관측 준비 v2와 반환 준비 v3의 선행조건 분리
 
+현재 후속: [공식 VMA 진입 보정](first-vma-observation-preflight.md)에서 v2의 기존 VMA 선택과 예약 전 공개 ABI/current를 연결했다. 관련13전체파일303통과·새 코드 미설치·실제 source/GPU 수용0이다. 아래 Root-Free 단독 허용 설명은 당시 이력이며, 반환용 v3의 필수 ALL/비전환 경계는 유지한다.
+
 2026-10-22 / 기준 `c8eca07` / 개발 v0.829 후속 / schema062.
 [현재 상태](status.md) · [검증](../evidence/first-observation-preflight-2026-10-22.json).
 

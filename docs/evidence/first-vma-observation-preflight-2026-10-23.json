@@ -1,0 +1,63 @@
+{
+  "base_commit": "6b470172300ca40e1e09f6d87b5cbfb8d495afed",
+  "date": "2026-10-23",
+  "schema": 64,
+  "ticket": "P1-O3/R2 official VMA observation template and pre-reservation public ABI wiring",
+  "level": "LOCAL full TEST operator template and metadata ports; original local journal, process and synthetic native/VMA regression. NOT actual pilot source or GPU acceptance",
+  "implementation": {
+    "production_script_changed": "scripts/runtime_first_driver_probe.py",
+    "changed_functions": ["_capture_preflight", "probe_template"],
+    "existing_v2_accepts_only_explicit_Root_Free_or_VMA_history": true,
+    "existing_full_compiler_scope_current_and_v2_mixed_input_rejection_preserved": true,
+    "VMA_uses_original_context_and_exact_existing_public_layout_before_reserve": true,
+    "original_target_report_copied_not_mutated": true,
+    "fresh_invocation_rechecks_no_cached_readiness": true,
+    "v3_mandatory_ALL_no_fallback_and_low_level_child_AST_unchanged": true,
+    "new_profile_API_SQL_source_or_accountant": false
+  },
+  "related": {
+    "whole_TEST_files": 13,
+    "collected": 303,
+    "executed": 303,
+    "passed": 303,
+    "new": 20,
+    "existing": 283,
+    "phases": 909,
+    "junit_seconds": 606.504,
+    "original_pytest_exit": 0,
+    "original_driver_exit": 0,
+    "failures": 0,
+    "errors": 0,
+    "skips": 0,
+    "warnings": 2,
+    "source_files_unchanged_during_tests": 4107,
+    "static_checks_passed": ["ruff", "format", "mypy", "design_and_original11", "diff"],
+    "database_tests": 0,
+    "PostgreSQL_fixtures": 0
+  },
+  "preserved_failures_not_added": {
+    "baseline": {"collected": 1, "executed": 1, "passed": 0, "failed": 1, "exit": 1},
+    "candidate": {"collected": 76, "executed": 76, "passed": 76, "exit": 0},
+    "wrong_interpreter": {"collected": 303, "executed": 287, "passed": 287, "setup_errors": 16, "exit": 1},
+    "wrong_interpreter_cause": "user-owned development Python rejected by original kernel executable custody; repeated with existing root-owned devsafe Python, no guard weakening or chown",
+    "initial_format_and_mypy_failures_preserved": true,
+    "mypy_fix_before_final_retest": "explicit assertion after existing non-None guard, before original context/ABI"
+  },
+  "audit": {
+    "path": "/tmp/gp-vma-preflight.mQsaBTJu/audit-result.json",
+    "sha256": "ef0ff32abcd3da22da64bb3ff27ced4a68e1593a09f8c487e521ddd24e4fa3d0",
+    "raw_references": 61,
+    "collection_phase_JUnit_original_terminal_source_AST_matched": true
+  },
+  "actual": {
+    "cluster_host_GPU_or_source_operations": 0,
+    "new_code_installed": false,
+    "source365_export": false,
+    "preserved35DB_access": false,
+    "Unknown_Credit_slot_or_accounting_mutations": false
+  },
+  "whole_project": {"collected": 0, "executed": 0},
+  "SQL001_064_lock_original11_frozen45_historical_signed_Raw_Gap_preserved": true,
+  "next": "Exact official frontend/artifact and actual operator inputs in a valid original prospective window with qualified independent allocation/fence or concrete risk separation; same user/source/epoch/holder, post-arm file birth/VMA/clone, native seal/Raw COMMIT/archive/head/ACK/loss/retransmission/current; actual LWS/GPU settlement/multinode then same-install P2 and P3 RC",
+  "first_release_complete": false
+}

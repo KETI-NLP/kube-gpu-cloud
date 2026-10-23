@@ -1,6 +1,12 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
-## v0.829 후속 현재 — 원래 실행창 현재 조회·clone 수명 로컬 구현
+## v0.829 후속 현재 — 공식 VMA 진입 보정·다음 실제 연결
+
+[계약·관련303·실패 이력](../../design/first-vma-observation-preflight.md) · [검증](../../evidence/first-vma-observation-preflight-2026-10-23.json).
+공식 v2의 Root-Free 단독 허용 결함을 보정하고 기존 VMA 공개 ABI/current를 예약 전에 검사한다. v3 ALL/중앙 회계·Unknown 경계는 유지한다.13전체파일303수집/실행/통과·신규20·전체0·DB0·실제 cluster/GPU/source 작업0·새 코드 미설치다.
+다음 **P1-O3/R2**는 정확한 frontend/산출물·실제 operator 입력과 유효한 원래 보유 실행창/적격 독립 증거 또는 구체 위험 분리→post-arm file birth/VMA/clone·같은 사용자/source/epoch/holder·seal/Raw/archive/headACK/유실/재전송/current의 실제 수용이다. 단독 helper/만료 reader를 대체 증거로 쓰지 않는다. 이어 적격 반환/fence·LWS/GPU 비영 정산/다중노드→동일P2→P3 복구·최종 전수/RC이며 **첫 배포판 미완료**다.
+
+## v0.829 후속 이력 — 원래 실행창 현재 조회·clone 수명 로컬 구현
 
 [계약·현재/로컬 경계·다음 개발/시험](../../design/owned-vma-clone-lifetime.md) · [검증](../../evidence/owned-vma-clone-lifetime-2026-10-23.json).
 

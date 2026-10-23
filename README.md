@@ -2,7 +2,9 @@
 
 ## 현재 상태
 
-최신 [권한 catalog/실제 사본 로컬 복원 대조](docs/design/pilot-database-privilege-audit.md)는 owner·ACL·기본 ACL과 공식 CLI를 기존 복구 경로에 연결했다. 관련 **고유189수집/189통과**(신규42)·전체0이며 원시192수집=주189(186통과/3TLS skip)+같은 소스 보완3통과다. 실제 current catalog와 보존064 사본의 로컬 복원/재시작·역할5/149지문 일치·원래 제품/Credit/Unknown 보존을 수용했다. [검증](docs/evidence/pilot-database-privilege-audit-2026-10-23.json).
+최신 [공식 VMA 진입 보정](docs/design/first-vma-observation-preflight.md)은 기존 VMA 관측을 공식 v2에 연결하고 공개 ABI/current를 예약 전에 검사한다. 관련13전체파일 **303수집/303실행/303통과**·정적검사 통과·전체0·실제 cluster/GPU/source 작업0·새 코드 미설치다. 다음은 원래 실행창/적격 독립 증거·위험 분리와 정확한 산출물의 실제 source/S1/Raw/ACK 연결이다. 전체 현재 상태는 [status](docs/design/status.md)를 따른다. **첫 배포판 미완료**다.
+
+앞선 [권한 catalog/실제 사본 로컬 복원 대조](docs/design/pilot-database-privilege-audit.md)는 owner·ACL·기본 ACL과 공식 CLI를 기존 복구 경로에 연결했다. 관련 **고유189수집/189통과**(신규42)·전체0이며 원시192수집=주189(186통과/3TLS skip)+같은 소스 보완3통과다. 실제 current catalog와 보존064 사본의 로컬 복원/재시작·역할5/149지문 일치·원래 제품/Credit/Unknown 보존을 수용했다. [검증](docs/evidence/pilot-database-privilege-audit-2026-10-23.json).
 
 다음은 P1 원래 적격 물리 복구/구체 위험 분리→실제 LWS/GPU 비영 중앙 정산·다중노드/P2 live 사용자 여정과 P3 운영 자격/외부 공동 복구/custody/RPO-RTO·동시/in-flight/최종 전수다. 완료 image 전환/이번 로컬 복원을 반복하지 않으며 **첫 배포판은 미완료**다.
 

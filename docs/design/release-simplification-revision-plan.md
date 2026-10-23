@@ -1,6 +1,11 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
-## v0.829 후속 현재 — 원래 실행창 현재 조회·clone 수명 로컬 구현
+## v0.829 후속 현재 — 이미 지원한 VMA의 공식 진입 연결
+
+[계약·관련303·다음 개발/시험](first-vma-observation-preflight.md) · [검증](../evidence/first-vma-observation-preflight-2026-10-23.json).
+공식 v2가 하위에서 지원한 VMA를 거절하는 불필요한 연결 조건을 보정했다. 관측에 필요한 공개 ABI/current는 예약 전에 검사하고, 반환용 v3 ALL·원래 권한/CAS/회계 조건은 유지한다. 새 profile/회계기0·13전체파일303통과·전체0·실제 작업0·미설치다. 다음은 유효한 원래 window/적격 독립 증거·구체 위험 분리→같은 사용자/source/S1/Raw/ACK 실제 연결과 GPU 정산이며, 완료 metadata/helper 검사를 반복하지 않는다. 동일P2→P3/최종 전수/RC와 **첫 배포판 미완료**를 유지한다.
+
+## v0.829 후속 이력 — 원래 실행창 현재 조회·clone 수명 로컬 구현
 
 [계약·현재/로컬 경계·다음 개발/시험](owned-vma-clone-lifetime.md) · [검증](../evidence/owned-vma-clone-lifetime-2026-10-23.json).
 

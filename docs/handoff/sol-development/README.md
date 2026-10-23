@@ -1,6 +1,11 @@
 # GPT-5.6-Sol High 개발 인계서
 
-## v0.829 후속 현재 — 원래 실행창 현재 조회·clone 수명 로컬 구현
+## v0.829 후속 현재 — 공식 VMA 진입 결함 보정
+
+[최신 계약·관련303·다음 개발/시험](../../design/first-vma-observation-preflight.md) · [검증](../../evidence/first-vma-observation-preflight-2026-10-23.json).
+공식 v2에 기존 VMA 선택과 예약 전 공개 ABI/current 검사를 연결했다.13전체파일303수집/실행/통과·정적검사 통과·전체0·새 코드 미설치·실제 cluster/GPU/source 작업0이다. 다음은 유효한 원래 실행창/적격 독립 증거·위험 분리와 정확한 산출물의 실제 source/S1/Raw/ACK 연결이며, GPU 정산/다중노드·동일P2·P3/RC는 남는다. **첫 배포판 미완료**다.
+
+## v0.829 후속 이력 — 원래 실행창 현재 조회·clone 수명 로컬 구현
 
 [계약·현재/로컬 경계·다음 개발/시험](../../design/owned-vma-clone-lifetime.md) · [검증](../../evidence/owned-vma-clone-lifetime-2026-10-23.json).
 

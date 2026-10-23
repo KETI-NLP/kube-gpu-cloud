@@ -1,4 +1,12 @@
-# v0.829 후속 현재 — 원래 실행창 현재 조회·clone 수명 로컬 구현
+# v0.829 후속 현재 — 공식 VMA 진입 결함 보정·관련303
+
+[계약·실패 이력·다음 개발/시험](first-vma-observation-preflight.md) · [검증](../evidence/first-vma-observation-preflight-2026-10-23.json).
+
+하위 VMA 지원과 달리 공식 v2 사전검사가 Root-Free만 허용하던 실패를 재현·보정했다. 기존 VMA 선택과 원래 공개 ABI/current 검사를 예약 전에 연결하고 v2 반환 입력 혼합 거절·v3 필수 ALL/비전환·중앙 회계는 유지했다. 최종13전체파일 **303수집/303실행/303통과**(신규20),909phase·JUnit606.504초·원래 exit0·정적검사 통과·source4107 동일이다. 일반 Python 회차의287통과/16 setup 오류는 별도 보존하고 기존 devsafe Python으로 재검증했다. 전체 프로젝트0·DB 시험0·실제 cluster/GPU/source 작업0·새 코드 미설치다.
+
+다음 P1-O3/R2는 정확한 공식 frontend/산출물·실제 operator 입력과 유효한 원래 실행창/독립 증거·위험 분리→같은 사용자/source/S1/Raw/archive/headACK의 실제 연결이다. 이어 적격 backing/GSP end/fence·실제 LWS/GPU 비영 정산/다중노드→동일 설치 P2→P3 복구/동시/in-flight/최종 전수/RC다. Unknown·보존35DB·SQL/lock·원본/동결·서명 Raw/Gap을 보존했고 **첫 배포판 미완료**다.
+
+# v0.829 후속 이력 — 원래 실행창 현재 조회·clone 수명 로컬 구현
 
 [계약·현재/로컬 경계·다음 개발/시험](owned-vma-clone-lifetime.md) · [검증](../evidence/owned-vma-clone-lifetime-2026-10-23.json).
 

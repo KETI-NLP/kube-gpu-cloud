@@ -78,6 +78,22 @@ def _capture_preflight(execution, expected_scope, current):
             profile=execution["target_driver_observation"],
             current=current,
         )
+    from gpu_platform_agent.runtime_rm_history_capture import VMA_CUSTODY_PROFILE
+
+    if execution.get("rm_history_observation") == VMA_CUSTODY_PROFILE:
+        from gpu_platform_agent.runtime_rm_cleanup_probe import _context
+        from gpu_platform_agent.runtime_rm_vma_layout import LAYOUT, public_layout
+
+        check(capture is not None and diagnostic is not None)
+        assert capture is not None
+        original, _, _ = _context(expected_scope["boot_id"], current, driver=True)
+        check(public_layout(original) == LAYOUT)
+        original()
+        # Readability only. The original capture repeats this before maps/hooks;
+        # neither these public offsets nor this report authenticate a source.
+        capture = capture | dict(
+            rm_history_observation=VMA_CUSTODY_PROFILE, rm_vma_public_layout=list(LAYOUT)
+        )
     return capture, diagnostic
 
 
@@ -93,7 +109,7 @@ def probe_template(document, expected_scope, current):
         RELEASE_PROFILE,
     )
     from gpu_platform_agent.runtime_member_compile import prepare_template
-    from gpu_platform_agent.runtime_rm_history_capture import ROOT_FREE_PROFILE
+    from gpu_platform_agent.runtime_rm_history_capture import ROOT_FREE_PROFILE, VMA_CUSTODY_PROFILE
     from gpu_platform_evidence import digest
     from gpu_platform_evidence.allocation_lifecycle import NodeScope
 
@@ -113,7 +129,10 @@ def probe_template(document, expected_scope, current):
     # rejects them). Only the explicitly selected original observation is read.
     from gpu_platform_agent.runtime_gsp_origin import opt_in
 
-    check(opt_in(execution) and execution.get("rm_history_observation") == ROOT_FREE_PROFILE)
+    check(
+        opt_in(execution)
+        and execution.get("rm_history_observation") in {ROOT_FREE_PROFILE, VMA_CUSTODY_PROFILE}
+    )
     capture, diagnostic = _capture_preflight(execution, expected_scope, current)
     check(capture is not None and diagnostic is not None and current() is None)
     return dict(
