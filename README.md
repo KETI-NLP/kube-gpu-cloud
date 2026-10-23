@@ -2,6 +2,13 @@
 
 ## 현재 상태
 
+[구현·실제 경계·다음 개발과 시험](docs/design/context-unattached-verifier.md) · [검증](docs/evidence/context-unattached-verifier-2026-10-24.json).
+기존6/10 plan을 보존한 명시 context27map/14program을 구현했다. 관련6전체파일287수집/실행/통과(신규75)·861phase·원래exit0/JUnit47.240초/경고2/source4176동일·정적2/1 통과·전체프로젝트전수/DB0이다. 모든map/load실패·현재성/변조·동시2/4·cold 재시작 거절을 검증했으며 예비/이전473 합산0이다.
+실제 현재권한/UID/boot·parent/Secret/core5 조회27명령exit0 뒤, 공개91074byte 코드의 자기메모리 비장착 BPF 실행은 자동검토가 별도 승인 범위로 판단해 프로세스 생성 전 거절했다. 원격BPF실행/새hook/GPU/설치/운영DB/source 변경0·정확범위 승인 요청·우회0이다. 다음은 승인 후 새HEAD/current/동일packet 단회 검증이며 독립적인 정확offline/중앙39 준비는 계속한다. P1 적격 독립allocation/backing/공유·위임/deferred/GSP/end/fence·같은 실제 source/S1/Raw/headACK/비영GPU정산·다중노드→동일P2→P3 무결성/복구/RPO-RTO/최종전수/RC는 필수 잔여다. Unknown/Credit/source365/보존35DB·SQL001..064/lock/원본11/동결45·역사Raw/Gap 보존·첫 배포판 미완료다. 아래 진행/미공급 표기는 시점 이력이다.
+
+이전 기록:
+
+
 최신 [mapping-context S1·사용자·중앙 전달 통합](docs/design/mapping-context-s1-integration.md)은 기존 원문/회계 경로에 명시39frame/62link를 연결했고 관련18전체파일 **473수집/473실행/473통과**(새형식194)·1419phase·정적34/15·새/tmpPG 정리를 검증했다. 원래254/219 실행의 TEST3필드 차이를 기록했고 병합 후 비문서2225입력 SHA가 수용된 코드와 같다. 실제 새설치/클러스터/GPU/물리권위/정산 수용0·전체프로젝트전수0이며 **첫 배포판 미완료**다. 다음은 P1-O3/R2 명시context verifier·정확공급/current·같은실제source 연결과 적격 독립backend/비영GPU정산·다중노드→동일P2→P3 복구/무결성/RPO-RTO/최종전수/RC다. [최신 상태](docs/design/status.md)를 따른다.
 
 이전 검증 기록(아래 미병합/진행 중 표기는 해당 시점의 이력):

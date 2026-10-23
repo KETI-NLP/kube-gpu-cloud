@@ -1,4 +1,10 @@
-# v0.829 후속 현재 — mapping-context S1·사용자·중앙 전달 통합·관련473 통과
+# v0.829 후속 현재 — context verifier287·현재성27 확인·실제 BPF 승인 대기
+
+[구현·실제 경계·다음 개발과 시험](context-unattached-verifier.md) · [검증](../evidence/context-unattached-verifier-2026-10-24.json).
+기존6/10 plan을 보존한 명시 context27map/14program을 구현했다. 관련6전체파일287수집/실행/통과(신규75)·861phase·원래exit0/JUnit47.240초/경고2/source4176동일·정적2/1 통과·전체프로젝트전수/DB0이다. 모든map/load실패·현재성/변조·동시2/4·cold 재시작 거절을 검증했으며 예비/이전473 합산0이다.
+실제 현재권한/UID/boot·parent/Secret/core5 조회27명령exit0 뒤, 공개91074byte 코드의 자기메모리 비장착 BPF 실행은 자동검토가 별도 승인 범위로 판단해 프로세스 생성 전 거절했다. 원격BPF실행/새hook/GPU/설치/운영DB/source 변경0·정확범위 승인 요청·우회0이다. 다음은 승인 후 새HEAD/current/동일packet 단회 검증이며 독립적인 정확offline/중앙39 준비는 계속한다. P1 적격 독립allocation/backing/공유·위임/deferred/GSP/end/fence·같은 실제 source/S1/Raw/headACK/비영GPU정산·다중노드→동일P2→P3 무결성/복구/RPO-RTO/최종전수/RC는 필수 잔여다. Unknown/Credit/source365/보존35DB·SQL001..064/lock/원본11/동결45·역사Raw/Gap 보존·첫 배포판 미완료다. 아래 진행/미공급 표기는 시점 이력이다.
+
+# v0.829 후속 이력 — mapping-context S1·사용자·중앙 전달 통합·관련473 통과
 
 [구현·실제/로컬 경계·다음 개발과 시험](mapping-context-s1-integration.md) · [검증](../evidence/mapping-context-s1-integration-2026-10-24.json).
 원래 b40eb0bb 객체 보정을 보존해 후보63ff9ab3를 통합했다. 기존 capture/mmap/native seal·S1/Raw COMMIT/actor/user/API/archive/headACK를 재사용하고 새 명시39frame/358992byte/62link를 연결했다. 기존35/37·54/58·bytecode/공식verifier 골든·unresolved·현재성/CAS/Gap·중앙 Credit은 유지한다. 18전체파일473수집/실행/통과(새형식194)/1419phase·두 원래exit0·정적34/15·새/tmpPG 정리/잔여0이다. 12파일254와6파일219 사이 TEST3필드만 다르고 제품15/앞12TEST SHA는 같으며 전체source동일·단일명령473으로 주장하지 않는다. 실패87중2/기존102중6/verifier117중2·예비166/146·main454는 보존/합산0이다.

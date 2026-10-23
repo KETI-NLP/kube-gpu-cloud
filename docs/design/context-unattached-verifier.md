@@ -1,0 +1,69 @@
+# 생성 문맥 verifier의 명시 계획·실패·소유 정리
+
+2026-10-24 · v0.829 / schema064 · 기준 cda893c3.
+[검증](../evidence/context-unattached-verifier-2026-10-24.json).
+
+## 구현
+
+기존 `scripts/runtime_vma_verifier_probe.py`에 `joint=True, mapping_context=True`를
+명시한 전용 profile `unattached-production-vma-context-verifier/v1`을 추가했다.
+기존6/10-program plan SHA는 각각15f0e92c/ab74b7e2로 그대로다. False 기본값을 유지하고
+context만 켜서 joint로 자동 승격하거나 bool 아닌 값을 받아들이지 않는다.
+
+새 plan은 **27개 map·14개 프로그램**이다. 원래 joint18 map에서 mmap thread를56byte로
+선택하고 context4 map, 원래 task incarnation2 map, typed resource3 map을 더한다.
+실제 생산 `_VMATrace.instructions`의 각 bytecode와 동일한지 검증한다. 다른8개 joint
+프로그램은 그대로이고 mmap2개만 context 선택을 추가한다. 세대/task/file/native map은
+각각 별도 symbol이며 pseudo-map-FD immediate만 소유 FD로 재배치한다.
+
+기존 qualifier의 전체 사전 검증·고정 snapshot·현재성·소유 정리를 재사용한다.
+UAPI는 map create(0), program load(5), info(15)뿐이다. map 갱신·attach/perf/link·pin·
+arm·GPU 호출·host 파일/서비스/설치·source/key·DB/Unknown을 변경하지 않는다.
+프로그램은 비장착이며 합성 scope는 실제 source/S1/allocation/fence 권위가 아니다.
+임시 FD41개, map value 용량359944byte를 명시하되 kernel/JIT/CPU 부가 비용은 미측정이다.
+
+## 로컬 시험
+
+안정된 소스4176 SHA의6전체파일 **287수집/287실행/287통과**(신규75)·861phase·
+원래session45163/PID4035357·pytest/driver exit0/JUnit47.240초/경고2다.
+모든27 map 실패·14 load 실패, 현재성 상실, 전체 plan/원래 task/resource shape 변조,
+효과 중 caller 변조·snapshot 보존, 동시2/4독자의 독립 backend/결과, cold subprocess의
+과거 qualification 채택 거절과 기존 plan 골든·생산 bytecode/capture를 검증했다.
+Ruff/format2파일·mypy1모듈·diff 통과·전체프로젝트전수/PG/SQLite0이다.
+
+예비190/중간287과 직전473을 합산하지 않는다. 최초 타입 검사에서 star tuple의 인자 수
+추론 오류1건이 있었고, 같은4개 인자를 명시해 해결한 뒤 최종287을 다시 실행했다.
+이 보정은 권한/ABI/현재성/메모리 shape 검사를 완화하지 않았다.
+문서 전 감사 `/tmp/gp-context-verifier.MSNyv7P3/audit-result.json` SHA
+`d7405a28fb3e3cf0505549b61b8e5704f829484ced96cf922902a61a2484eb6a`/85참조가
+원래 source/phase/JUnit/terminal·실패 전 단계와 현재성 조회를 결속한다.
+
+## 실제 현재성 확인과 실행 전 차단
+
+기존 승인 Spark helper의 현재 사용자25cp2·namespace/node/helper UID·boot1c87abbf/
+restart3·hostPID/기존 privileged/RO host root·parent head026a3f42/Secret·제품5개 Ready1을
+전후 확인했다. 기존 공급의 `rotation.previous`/Secret accepted 검사를 메모리에서만
+사용했고 source365의 키/원문을 읽거나 내보내지 않았다. **27개 기록 명령exit0·preflight
+원래session71117/PID4035843/driver exit0**이며 자격 원문은 출력·저장하지 않았다.
+
+이후 공개 코드91074byte/SHA b24267a731bf3319470e96d034999f6b917627da9079efcaea55a3e8e38f6919를
+같은 helper 자기 메모리로 보내27map/14비장착 load와 원래 FD 집합 복귀를 확인하려던
+단계는 **자동 보안 검토가 프로세스 생성 전에 거절**했다. 검토는 이전14599byte 순수 메모리
+검사 승인과 이번 kernel BPF 효과를 별도 범위로 판단했다. 원격 verify 프로세스/실제 BPF
+결과 파일이 없으며 **실제 map/program 생성0·GPU/설치/DB 변경0**이다. 실행 거절을
+verifier 실패 errno로 바꾸거나 우회하지 않았다. 정확한 코드·목적지·효과 범위로 사용자
+승인을 요청했으며 수신 전 실제 수용을 주장하지 않는다.
+
+## 다음 개발·시험
+
+구체 BPF 범위 승인 후 새HEAD의 소스/권한/UID/boot·parent/Secret/core5를 다시 대조하고
+동일 고정 packet을 단회 실행한다. 이전 HEAD용 일회 guard를 재실행하지 않는다.
+실제 거절/불명확 결과는 그대로 남기고 성공 시에도 비장착 qualification과 원래 source/
+S1·물리 반환/fence·GPU 정산은 구분한다. 승인 대기 중 독립적인 공식 offline/중앙39
+산출물 준비·검증은 계속할 수 있다.
+
+P1-O3/R2의 적격 독립 allocation/backing/공유·위임/deferred/GSP/end/fence, 실제 같은
+사용자/source/S1/Raw/archive/headACK/유실·재전송·재시작/current·비영GPU 중앙 정산과
+다중노드→동일P2→P3 무결성/공동복구/RPO-RTO/최종전수/RC는 계속 필수다.
+SQL001..064/lock/원본11/동결45·보존35DB·역사Raw/Gap/Unknown·Credit·slot/source365를
+보존했고 새 source/회계기/timeout·SQL·새project 우회0·**첫 배포판 미완료**다.

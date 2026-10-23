@@ -1,0 +1,19 @@
+{
+  "date": "2026-10-24",
+  "base_commit": "cda893c333a42aaf59aac9daf532ebc0f2f025d4",
+  "development_version": "v0.829",
+  "DB_schema": "064",
+  "implementation": {"profile": "unattached-production-vma-context-verifier/v1", "maps": 27, "programs": 14, "temporary_owned_FDs": 41, "map_value_capacity_bytes": 359944, "kernel_JIT_CPU_overhead_measured": false, "old6_plan_sha256": "15f0e92cd0065236f5df94a9f7273fbe7affb4e27a3617c7b30713dcc7051a4b", "old10_plan_sha256": "ab74b7e29a561cf8e13895a9df123fa53702d0a3ba3074e9a833461e05b31bd1", "context_plan_sha256": "3348eb84ce6afe997dec4fa8fe511f9459e5b17d222eefeb892a0e6a62fe124b", "production_instruction_bytes_compared": true, "BPF_UAPI_whitelist": [0, 5, 15], "new_source_or_accountant": false},
+  "local_tests": {"whole_files": 6, "collected": 287, "executed": 287, "passed": 287, "new_cases": 75, "phases": 861, "original_session": 45163, "original_PID": 4035357, "pytest_driver_exit": 0, "JUnit_seconds": "47.240", "warnings": 2, "source4176_SHA_equal_before_after": true, "Ruff_format_files": 2, "mypy_modules": 1, "statics_passed": true, "whole_project_collected_executed": 0, "new_tmp_PostgreSQL_or_SQLite_fixtures": 0, "all_map_and_load_failures_current_mutation_concurrent2_4_and_cold_process_covered": true, "preliminary190_intermediate287_previous473_added": false},
+  "failure_history": {"initial_mypy_star_tuple_argument_count_inference_error": 1, "four_explicit_arguments_same_instruction_plan": true, "final287_rerun_after_correction": true, "product_guard_relaxed": false},
+  "audit": {"root": "/tmp/gp-context-verifier.MSNyv7P3", "file": "audit-result.json", "sha256": "d7405a28fb3e3cf0505549b61b8e5704f829484ced96cf922902a61a2484eb6a", "references": 85, "before_document_changes": true, "not_reused_as_current_guard_after_commit": true},
+  "actual_preflight": {"original_session": 71117, "original_PID": 4035843, "driver_exit": 0, "commands_exit0": 27, "current_subject_namespace_node_helper_UID_boot_restart_parent_Secret_core5_checked": true, "node": "spark-6bd6", "boot": "1c87abbf-9d3a-4f78-b1d1-1a8e79b0b525", "helper_UID": "5a209c69-1b17-49fe-bf2c-6e3d564e8750", "Secret_values_compared_only_in_memory": true, "external_mutations": 0},
+  "actual_BPF_step": {"remote_code_bytes": 91074, "remote_code_sha256": "b24267a731bf3319470e96d034999f6b917627da9079efcaea55a3e8e38f6919", "auto_review_rejected_before_process_creation": true, "reason": "Reviewer treated prior14599-byte memory-only approval and new BPF map/program effects as distinct scopes", "verify_process_started": false, "actual_map_or_program_creations": 0, "actual_verifier_accepted": false, "human_approval_requested_for_exact_code_destination_and_unattached_BPF_scope": true, "rejection_bypassed": false},
+  "actual_new_attached_hooks_GPU_installation_DB_source_key_or_Unknown_changes": 0,
+  "actual_original_source_S1_physical_or_accounting_accepted": false,
+  "preserved35DB_access_start_migrate": 0,
+  "SQL001_064_uv_lock_original11_frozen45_historical_signed_changes": 0,
+  "source365_key_or_raw_read_export": 0,
+  "next": "Exact BPF scope approval then fresh-HEAD/current checks and same-packet single unattached qualification; independently prepare exact offline/central39 supply; P1 actual original source/S1/Raw/headACK, qualified independent backing/end/fence and nonzero GPU central accounting/multinode, same-install P2, P3 recovery/integrity/RPO-RTO/final regression/RC",
+  "first_release_complete": false
+}

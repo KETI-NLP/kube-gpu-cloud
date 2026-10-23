@@ -1,6 +1,7 @@
 """Trusted-operator, unattached VMA bytecode qualification; never an observer.
 
-Build the explicit six-program VMA or ten-program JOINT plan locally. The fixed packet creates private,
+Build explicit six/ten/fourteen-program VMA/JOINT/context plans locally.
+The fixed packet creates private,
 zero-initialized maps and loads programs, but NEVER attaches, arms, updates,
 pins, samples a VMA, opens a GPU, or enrolls a source. Synthetic scope labels
 are deliberately NOT original execution/custody evidence. No public API/CLI
@@ -17,6 +18,7 @@ import struct
 import threading
 
 from gpu_platform_agent import rm_dispatch_windows as windows
+from gpu_platform_agent import rm_mapping_context_program as context
 from gpu_platform_agent import rm_unix_file_program as files
 from gpu_platform_agent import rm_vma_callback_program as callbacks
 from gpu_platform_agent import rm_vma_dup_program as dup
@@ -35,6 +37,7 @@ from gpu_platform_agent.runtime_rm_root_lifecycle_probe import (
 
 PROFILE = "unattached-production-vma-verifier/v1"
 JOINT_PROFILE = "unattached-production-vma-joint-verifier/v1"
+CONTEXT_PROFILE = "unattached-production-vma-context-verifier/v1"
 MAP_SHAPES = (
     (2, 4, windows.STATE_BYTES, 1, 0),
     (2, 4, windows.RECORD_BYTES, _ClientContextNative.CAPACITY, 0),
@@ -55,6 +58,14 @@ JOINT_MAP_SHAPES = (
     free.SHAPES[0],
     free.SHAPES[2],
 )
+CONTEXT_MAP_SHAPES = (
+    *JOINT_MAP_SHAPES[:7],
+    (1, 8, 56, 64, 0),
+    *JOINT_MAP_SHAPES[8:],
+    *context.SHAPES,
+    *_ClientContextNative.MAP_SHAPES[:2],
+    *((1, 8, 8, 1024, 0),) * 3,
+)
 
 
 def check(value):
@@ -67,7 +78,9 @@ def canonical(value):
 
 
 def _spec(profile):
-    check(type(profile) is str and profile in {PROFILE, JOINT_PROFILE})
+    check(type(profile) is str and profile in {PROFILE, JOINT_PROFILE, CONTEXT_PROFILE})
+    if profile == CONTEXT_PROFILE:
+        return CONTEXT_MAP_SHAPES, ("mmap", "close", "open", "dup", "free", "setter", "resolver")
     return (
         (JOINT_MAP_SHAPES, ("mmap", "close", "open", "dup", "free"))
         if profile == JOINT_PROFILE
@@ -75,10 +88,10 @@ def _spec(profile):
     )
 
 
-def plan(*, joint=False):
+def plan(*, joint=False, mapping_context=False):
     """No kernel IO. Fixed synthetic labels; real production instruction builders."""
-    check(type(joint) is bool)
-    profile = JOINT_PROFILE if joint else PROFILE
+    check(type(joint) is type(mapping_context) is bool and (not mapping_context or joint))
+    profile = CONTEXT_PROFILE if mapping_context else JOINT_PROFILE if joint else PROFILE
     shapes, events = _spec(profile)
     labels = tuple(f"00000000-0000-0000-0000-{i:012d}" for i in range(1, 7))
     scope = windows.Scope(
@@ -92,7 +105,22 @@ def plan(*, joint=False):
         for returning in (True, False):
             common = scope, native, private, bindings
             if event == "mmap":
-                raw = mmap.instructions(mt, objects, mc, mr, *common, returning)
+                options = dict(context_objects=symbolic[19]) if mapping_context else {}
+                raw = mmap.instructions(mt, objects, mc, mr, *common, returning, **options)
+            elif event in {"setter", "resolver"}:
+                raw = context.instructions(
+                    symbolic[18],
+                    symbolic[19],
+                    symbolic[20],
+                    symbolic[21],
+                    scope,
+                    native,
+                    tuple(symbolic[24:27]),
+                    private,
+                    (symbolic[22], symbolic[23], bindings),
+                    event,
+                    returning,
+                )
             elif event == "dup":
                 raw = dup.instructions(symbolic[14], cc, symbolic[15], objects, *common, returning)
             elif event == "free":
@@ -306,18 +334,21 @@ def qualify(value, current):
     )
 
 
-def packet(boot_id, *, joint=False):
+def packet(boot_id, *, joint=False, mapping_context=False):
     """Freeze the exact code/plan for review BEFORE transmission; no remote IO."""
     from uuid import UUID
 
-    check(type(joint) is bool and type(boot_id) is str and str(UUID(boot_id)) == boot_id)
-    value = plan(joint=joint)
+    check(type(joint) is type(mapping_context) is bool and (not mapping_context or joint))
+    check(type(boot_id) is str and str(UUID(boot_id)) == boot_id)
+    value = plan(joint=joint, mapping_context=mapping_context)
     imports = "import ctypes as c,hashlib,json,os,platform,stat,struct,threading\nfrom pathlib import Path\n"
     constants = dict(
         PROFILE=PROFILE,
         JOINT_PROFILE=JOINT_PROFILE,
+        CONTEXT_PROFILE=CONTEXT_PROFILE,
         MAP_SHAPES=MAP_SHAPES,
         JOINT_MAP_SHAPES=JOINT_MAP_SHAPES,
+        CONTEXT_MAP_SHAPES=CONTEXT_MAP_SHAPES,
         KERNEL=KERNEL,
         MODULE_SHA256=MODULE_SHA256,
         BUILD_ID=BUILD_ID,

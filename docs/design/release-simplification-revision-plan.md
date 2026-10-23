@@ -1,6 +1,12 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
-## v0.829 후속 현재 — 기존 S1/회계 재사용 mapping 통합473
+## v0.829 후속 현재 — context verifier287·현재성27 확인·실제 BPF 승인 대기
+
+[구현·실제 경계·다음 개발과 시험](context-unattached-verifier.md) · [검증](../evidence/context-unattached-verifier-2026-10-24.json).
+기존6/10 plan을 보존한 명시 context27map/14program을 구현했다. 관련6전체파일287수집/실행/통과(신규75)·861phase·원래exit0/JUnit47.240초/경고2/source4176동일·정적2/1 통과·전체프로젝트전수/DB0이다. 모든map/load실패·현재성/변조·동시2/4·cold 재시작 거절을 검증했으며 예비/이전473 합산0이다.
+실제 현재권한/UID/boot·parent/Secret/core5 조회27명령exit0 뒤, 공개91074byte 코드의 자기메모리 비장착 BPF 실행은 자동검토가 별도 승인 범위로 판단해 프로세스 생성 전 거절했다. 원격BPF실행/새hook/GPU/설치/운영DB/source 변경0·정확범위 승인 요청·우회0이다. 다음은 승인 후 새HEAD/current/동일packet 단회 검증이며 독립적인 정확offline/중앙39 준비는 계속한다. P1 적격 독립allocation/backing/공유·위임/deferred/GSP/end/fence·같은 실제 source/S1/Raw/headACK/비영GPU정산·다중노드→동일P2→P3 무결성/복구/RPO-RTO/최종전수/RC는 필수 잔여다. Unknown/Credit/source365/보존35DB·SQL001..064/lock/원본11/동결45·역사Raw/Gap 보존·첫 배포판 미완료다. 아래 진행/미공급 표기는 시점 이력이다.
+
+## v0.829 후속 이력 — 기존 S1/회계 재사용 mapping 통합473
 
 [계약·실제 경계·다음 개발과 시험](mapping-context-s1-integration.md) · [검증](../evidence/mapping-context-s1-integration-2026-10-24.json).
 새 source/회계기나 물리 권위 대신 기존 capture/mmap·원래resource/task/file·native seal/S1/COMMIT/user/중앙전달을 재사용했다. 원래값 동등성 문제는 b40eb0bb로 보정했고 후보63ff9ab3/관련473통과·정적34/15·전용tmpPG 정리를 통합했다. 이전35/37/bytecode/verifier 골든·unknown/current/원문·Credit 보호는 유지한다. 두 TEST 가정과 수동모형3곳을 고치되 제품 guard를 완화하지 않았다. 실제 설치/클러스터/GPU/물리/정산수용0·전체전수0이며 목표를 진단/census/loader 성공으로 축소하지 않는다.
