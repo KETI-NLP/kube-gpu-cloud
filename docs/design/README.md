@@ -2,7 +2,9 @@
 
 **현재 개발을 이어갈 때:** 이 파일의 아래 버전 설명은 이력이다. [최신 상태](status.md)와 [상세 인계서](../handoff/sol-development/README.md)를 먼저 읽는다. 인계 기준은 `bae0e6a` / v0.93 / schema053이고, 최신 구현은 status 상단과 `git log -1`을 따른다.
 
-v0.829 후속: [새 boot FIRST 읽기 수집의 짧은 SHA 고정 stdin 전송](first-input-stdin-transport.md). nginx414 전송 보정·관련157통과와 실제 ARM890 metadata 수집을 source/S1/정산 권위와 구분한다. 최신 잔여는 status 상단을 따른다.
+v0.829 후속: [DB/archive 세 번째 복제본 배치 진단](longhorn-replica-placement-diagnosis.md). 기존 control-plane/etcd cordon·현재 Longhorn 정책과 필요한 지원 범위 판단을 구분한다. 외부 변경0이며 최신 잔여는 status 상단을 따른다.
+
+직전: [새 boot FIRST 읽기 수집의 짧은 SHA 고정 stdin 전송](first-input-stdin-transport.md). nginx414 전송 보정·관련157통과와 실제 ARM890 metadata 수집을 source/S1/정산 권위와 구분한다.
 
 v0.741: [원래 FD actor와 공식 GSP 선언/설치 연결](gsp-original-actor-install.md). 요청별 rendezvous와 S1/권한 호출자를 분리하고, 예약 전 호환성·durable Open 후 설치·명시적 원문 읽기·terminal 정리를 연결한다. 실제 ARM/전체 GPU/정산 수용과 최신 시험 수는 status 상단을 따른다.
 

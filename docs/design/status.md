@@ -1,4 +1,12 @@
-# v0.829 후속 현재 — FIRST 읽기 수집 전송 보정·실제 새 boot 검증
+# v0.829 후속 현재 — DB/archive 복제 장애의 cordon 원인 확인
+
+[실제 원인·변경 영향·다음 개발/시험](longhorn-replica-placement-diagnosis.md) · [검증](../evidence/longhorn-replica-placement-diagnosis-2026-10-23.json).
+
+기존 두 volume은 원래 UID·각 running/RW2지만 설정3/degraded다. 세 번째 Longhorn 노드 `workstation2`는 Ready·disk 여유/Ready/Schedulable이지만 **control-plane/etcd·오래된 Kubernetes cordon**이며 현재 cordon 제외=true/node soft anti-affinity=false가 세 번째 배치를 막는다. v1.12.0 공식 정책과 대조했고 디스크 꽉 참/새 GPU 필요로 해석하지 않는다. cordon의 운영 의도는 사용자에게 질의했다. uncordon은 일반 Pod 배치도 열며 Longhorn 전역 제외 해제는 다른 volume/etcd I/O까지 영향을 준다. replica3→2 지원 범위를 임의 수용하거나 cordon/설정을 변경하지 않았다.
+
+실제 GET-only **55+37=92명령 exit0·두 driver exit0**·core4 UID/spec/Ready1·parent/Secret 전후 보존·source4121 동일이다. 최초 system Python import 실패는 외부 호출0이다. 이번 제품 코드/pytest 수집·실행·통과/전체/DB0·직전157 재실행/합산0·DB/PVC/host/GPU/Unknown 쓰기0이다.102참조 감사와 문서 검증을 기록했다. P1 중앙 admission/Credit은 이번 새 조회하지 않았다. 다음은 cordon 의도/정확 저장소 지원 범위를 확인한 조치와 replica/DB/archive 무결성 재검증, **P1-O3/R2 원래 실행/source/S1/Raw/headACK·독립 증거/비영 GPU 중앙 정산·다중노드→동일P2→P3 복구/최종 전수/RC**다. 첫 배포판 미완료다.
+
+# v0.829 후속 이력 — FIRST 읽기 수집 전송 보정·실제 새 boot 검증
 
 [구현·실패 원인·실제/로컬 경계·다음 개발/시험](first-input-stdin-transport.md) · [검증](../evidence/first-input-stdin-transport-2026-10-23.json).
 

@@ -1,6 +1,11 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
-## v0.829 후속 현재 — 수집 전송 제약 보정·권위 조건 유지
+## v0.829 후속 현재 — 저장소 제약의 실제 원인과 지원 범위 분리
+
+[진단·미실행 대안의 영향](longhorn-replica-placement-diagnosis.md) · [검증](../evidence/longhorn-replica-placement-diagnosis-2026-10-23.json).
+3 replica 대비2개인 장애는 디스크 부족이 아니라 기존 control-plane/etcd cordon과 현재 Longhorn 배치 정책의 제약으로 확인했다. 더 높은 GPU/새 observer 권한을 요구할 문제가 아니다. 그렇다고 control-plane uncordon·클러스터 전역 정책·replica3→2를 임의 적용하지 않는다. cordon 의도와 명시 지원 범위를 먼저 확인하며 기존 두 volume 가용성을 전체 건강/무결성으로 올리지 않는다. 실제92명령exit0·코드/pytest/전체/DB/외부 변경0이다. P1 실제 연결/정산·동일P2·P3 복구/최종 회귀/RC 잔여를 이 진단으로 축소하지 않는다.
+
+## v0.829 후속 이력 — 수집 전송 제약 보정·권위 조건 유지
 
 [계약·실제 검증·다음 개발/시험](first-input-stdin-transport.md) · [검증](../evidence/first-input-stdin-transport-2026-10-23.json).
 긴 공개 코드를 exec URL에 넣던 전송 결함은 expected SHA를 고정한 짧은 launcher/stdin으로 해결했다. nginx/권한/host 변경·중앙 image/capsule 재설치·새 회계기는0이다. 시험 임시 경로117바이트도 제품 소켓 한도107을 완화하지 않고 basetemp만 줄였다. 같은5전체파일157통과·실제 ARM890 새 boot 읽기 수집 exit0을 확보했지만 원래 live FD/source/S1/GPU 정산 권위로 올리지 않는다. 다음 P1 정상 admission/원래 실행창의 실제 source·독립 증거/정산→동일P2→P3 storage/복구/최종 전수/RC이며 첫 배포판 미완료다.

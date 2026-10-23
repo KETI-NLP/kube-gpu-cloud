@@ -1,6 +1,11 @@
 # 06 — 환경·보존·실제 시험·장애 복구 인계
 
-## v0.829 후속 현재 — 새 boot 설치 파일 읽기 대조·전송 경로 보정
+## v0.829 후속 현재 — workstation2 기존 cordon·복제 배치 경계
+
+[정확 node/volume·원인·조치 영향](../../design/longhorn-replica-placement-diagnosis.md) · [검증](../../evidence/longhorn-replica-placement-diagnosis-2026-10-23.json).
+workstation2의 Kubernetes UIDac30ad63/Longhorn UIDb33f4731·control-plane/etcd·Ready지만 spec.unschedulable=true/NoSchedule은6월11일 기록이다. disk 여유/allowScheduling/Ready가 있어도 cordon 제외=true와 node anti-affinity가 세 번째 replica를 막는다. 사용자에게 기존 의도를 질의했고 cordon/taint/Longhorn 전역/replica 수·디스크·host·DB/PVC 변경0이다. uncordon은 일반 Pod, 전역 정책 변경은 다른 volume와 etcd I/O에도 영향이 있으므로 두 PVC만의 원복으로 취급하지 않는다. 두 volume RW2/degraded·무결성 미수용·보존35DB 접근0·원본/lock/서명 원문/Unknown 보존이다. 이번 admission/current Credit 재조회0이다.
+
+## v0.829 후속 이력 — 새 boot 설치 파일 읽기 대조·전송 경로 보정
 
 [실제 읽기·환경/권위 경계](../../design/first-input-stdin-transport.md) · [검증](../../evidence/first-input-stdin-transport-2026-10-23.json).
 새 boot1c87abbf에서 기존 helper/현재 exec 권한과 ARM890 prefix의 manifest/payload890·현재 PID1/kubelet·core4/parent/Secret 전후 보존을 읽기 확인했다. 긴 exec 코드의 nginx414는966바이트 SHA 고정 launcher/stdin으로 해결했으며 nginx/RBAC/host/PVC/DB/설치 변경0이다. `state/native-runc` 없음은 owner/FD가 아니며 옛 receipt·원래 Close/물리 반환/fence를 재구성하지 않는다. 설치 clone 보정/ARM891 공급0·source365 반출0·보존35DB 접근0·SQL001..064/lock/원본/동결/Raw·Gap·Unknown 변경0이다. 직전 storage RW2/degraded는 전체 건강·무결성 미수용으로 유지한다. 다음 정상 admission 가능한 원래 FD 보유/source 실행창과 P1 실제 연결·P3 storage/복구 검증이다.

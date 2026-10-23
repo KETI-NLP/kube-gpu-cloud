@@ -1,6 +1,11 @@
 # 05 — 개발·시험·빌드·증거 기록 실행 안내
 
-## v0.829 후속 현재 — FIRST stdin·관련157 및 실제 수집
+## v0.829 후속 현재 — 실제 저장소 배치 진단·문서 검증
+
+[현재 API 증거·집계·다음 검증](../../design/longhorn-replica-placement-diagnosis.md) · [검증](../../evidence/longhorn-replica-placement-diagnosis-2026-10-23.json).
+기존 Python의 GET-only driver55/37=92명령 모두exit0·원래 driver2개exit0·제품/parent 보존·source4121 동일이다. 최초 시스템Python httpx import 실패는 외부 호출0으로 별도 기록했다. 이번 신규 pytest 수집0/실행0/통과0·전체0·DB/새PG0이며 직전157은 재실행/합산하지 않는다. 실제 replica4개 running/두 engine RW2·노드/디스크/설정과 문서 JSON/링크·102참조 감사 SHA·변경 경계를 검증한다. 재빌드·DB/archive 데이터 무결성/RPO-RTO 수용은0이다. 다음 허용 조치 뒤 원래 volume/replica·DB/archive 기능/복구와 P1 같은 실행 source/정산 시험이 남는다.
+
+## v0.829 후속 이력 — FIRST stdin·관련157 및 실제 수집
 
 [5전체파일·실패 이력·원래 terminal](../../design/first-input-stdin-transport.md) · [검증](../../evidence/first-input-stdin-transport-2026-10-23.json).
 기존 root-owned devsafe Python으로 최종157수집/157실행/157통과·471phase·JUnit62.101초·원래 pytest/driver exit0·skip/오류0·경고2다. 신규22/기존135이며 TEST 코드의 실제 로컬 stdin/child와 파일 경쟁/FD 정리·startup/current 회귀다. 최초확대157수집/call131/129통과/2실패/26setup 오류를 보존했고 제품 한도107바이트는 유지해 임시 소켓117→92바이트의 basetemp만 수정한 같은157개를 재검증했다. 후보48/과거 수를 더하지 않는다. source4119 동일·정적검사 통과·전체 프로젝트 수집/실행0·DB/새PG0이다.

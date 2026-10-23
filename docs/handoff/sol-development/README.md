@@ -1,6 +1,11 @@
 # GPT-5.6-Sol High 개발 인계서
 
-## v0.829 후속 현재 — FIRST 수집 전송 보정·새 boot metadata 검증
+## v0.829 후속 현재 — 실제 storage 배치 원인 확인
+
+[원인·변경 영향·다음 개발/시험](../../design/longhorn-replica-placement-diagnosis.md) · [검증](../../evidence/longhorn-replica-placement-diagnosis-2026-10-23.json).
+기존 DB/archive 설정3/RW2는 control-plane/etcd workstation2의 오래된 cordon과 Longhorn 현재 정책으로 세 번째 후보가 제외되기 때문이다. 디스크 부족/새 GPU 요구로 해석하지 않는다. 실제92명령exit0·core4/parent 보존·코드/pytest/전체/DB/외부 변경0이다. cordon 의도를 질의했고 uncordon/전역 정책/replica 축소는 자동 적용하지 않았다. 다음 저장소 지원/영향 확인과 복제·무결성 검증, P1 원래 source/S1/Raw/headACK·독립 증거/실제GPU 정산/다중노드→동일P2→P3 복구/최종 회귀/RC는 남으며 첫 배포판 미완료다.
+
+## v0.829 후속 이력 — FIRST 수집 전송 보정·새 boot metadata 검증
 
 [구현·실제/로컬 증거·다음 개발/시험](../../design/first-input-stdin-transport.md) · [검증](../../evidence/first-input-stdin-transport-2026-10-23.json).
 긴 exec 인자의 nginx414를 짧은 expected-SHA 고정 stdin으로 보정했고 실제 새 boot ARM890 payload890/current metadata·core4/parent/helper 보존을 확인했다. 관련5전체파일157수집/실행/통과(신규22)·최초 실패와 소켓 경로 보정은 별도 기록했다. 전체/DB/외부 변경0·live original FD/source/S1/Raw/ACK/GPU/정산 권위는 아니다. 다음 P1 정상 admission/원래 실행창의 같은 source·독립 증거/비영 GPU 중앙 정산/다중노드→동일P2→P3 storage/복구/최종 전수/RC이며 첫 배포판 미완료다.
