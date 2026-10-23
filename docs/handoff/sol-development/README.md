@@ -1,6 +1,11 @@
 # GPT-5.6-Sol High 개발 인계서
 
-## v0.829 후속 현재 — joint ABI 실제 수용·main 원래 회귀 유지
+## v0.829 후속 현재 — joint 순수 해석149 통과·병합 대기
+
+[계약·실패/계측·다음 개발/시험](../../design/joint-vma-pure-decode-scope.md) · [검증](../../evidence/joint-vma-pure-decode-scope-2026-10-24.json).
+전후 실제 권한 재검사·PID/thread/프레임을 유지한 보정과 같은4147SHA의7파일149수집/실행/통과(신규17)·447phase·정적2/1을 수용했다. 실제 변경/전체/PG0·과거463 합산0이다. 단일 로컬 계측211.108→122.600초는 실제 pilot 성능이 아니다. main 원래495 감사/커밋→후보 병합/combined 검증과 실제 독립 backend·같은 source/GPU 정산·다중노드/P2/P3는 남는다. 첫 배포판 미완료다.
+
+## v0.829 후속 이력 — joint ABI 실제 수용·main 원래 회귀 유지
 
 [실제/로컬 경계·다음 개발/시험](../../design/original-vma-joint-s1.md) · [검증](../../evidence/original-vma-joint-abi-2026-10-24.json).
 f25339f5 공개 검사 코드13,974byte를 같은 승인 Spark helper 자기 메모리에서 실행해 두 builtin 원형·정확 module/current를 실제 수용했다.28명령/원래 driver exit0·파일/hook/GPU/운영DB/Unknown/source 변경0·pytest/전체0·직전463 재실행/합산0이다. 후보 미설치/main 미병합이며 원래495/4132SHA를 유지한다. 다음 원래terminal/감사/보정 커밋→후보 병합/combined 검증·P1-O3/R2 적격 독립 backend와 실제 같은 source/S1/ACK/정산/다중노드→동일P2/P3다. 공개 ABI를 물리 권위로 올리지 않으며 첫 배포판 미완료다.

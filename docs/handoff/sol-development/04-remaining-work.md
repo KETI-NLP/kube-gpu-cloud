@@ -1,6 +1,11 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
-## v0.829 후속 현재 — 실제 joint ABI 공백 해소·main/독립 backend 잔여
+## v0.829 후속 현재 — 순수 해석149 통과·원래 회귀/병합 후 실제 P1
+
+[계약·증거 수준·다음 개발/시험](../../design/joint-vma-pure-decode-scope.md) · [검증](../../evidence/joint-vma-pure-decode-scope-2026-10-24.json).
+전후 실제 권한 검사·PID/thread/수명을 유지한 순수 해석 보정과149통과/신규17은 로컬 완료다. main 원래495 감사/보정 커밋→후보 병합/기존15시험 보존·combined 검증이 먼저다. dup/free 공개 ABI 단독 검사 반복0이다. P1-O3/R2 적격 독립 backing/allocation/end/fence·정확 새 공급/현재 영향 대조·같은 실제 source/S1/Raw/archive/headACK/재전송/재시작/current·비영 GPU 정산/다중노드→동일P2→P3 복구/RPO-RTO/전수/RC는 남는다. 부분 관측/Unknown 우회0·첫 배포판 미완료다.
+
+## v0.829 후속 이력 — 실제 joint ABI 공백 해소·main/독립 backend 잔여
 
 [실제 사전조건/미수용·다음 개발/시험](../../design/original-vma-joint-s1.md) · [검증](../../evidence/original-vma-joint-abi-2026-10-24.json).
 기존 승인 Spark helper 자기 메모리에서 committed public_layout(joint=True)를 단회 실행해 dup/free 두 builtin 원형·compiled/loaded module·current를 실제 검증했다.28명령/driver exit0·파일/권한/observer/GPU/DB/source 변경0·pytest/전체0·앞선463 합산0이다. free 원형 직접 검증은 완료했으므로 독립 사전 검사만 반복하지 않는다. 먼저 main 원래495 terminal/감사/보정 커밋→후보 병합/기존15시험 보존·combined 검증이다. P1-O3/R2 적격 backing/allocation/위임/deferred/GSP/end/fence·정확한 새 모드 공급/현재성과4지점 영향 대조·같은 실제 source/S1/Raw/headACK/비영GPU 정산·다중노드→동일P2→P3 복구/전수/RC는 계속 남는다.

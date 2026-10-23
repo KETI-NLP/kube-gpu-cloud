@@ -1,6 +1,11 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
-## v0.829 후속 현재 — 실제 joint ABI 공백 해소·같은 종료 기준
+## v0.829 후속 현재 — 순수 해석 보정·종료 기준 유지
+
+[계약·실패/계측·다음 개발/시험](joint-vma-pure-decode-scope.md) · [검증](../evidence/joint-vma-pure-decode-scope-2026-10-24.json).
+불필요한 반복 읽기는 순수 해석의 live 전후 경계 안에서만 제거했다. cache/권한 완화/물리권위 추가0·로컬149통과/신규17이다. main 원래495 감사/커밋→후보 병합/combined 검증이 먼저고 실제 독립 backend·같은 source/GPU 정산/다중노드→동일P2/P3 종료 기준은 줄이지 않는다. 단일 계측 성능·ABI 성공을 실제 수용으로 올리지 않으며 첫 배포판 미완료다.
+
+## v0.829 후속 이력 — 실제 joint ABI 공백 해소·같은 종료 기준
 
 [실제 사전조건/미수용·다음 작업](original-vma-joint-s1.md) · [검증](../evidence/original-vma-joint-abi-2026-10-24.json).
 로컬 후보를 단순 성공표시하지 않고 같은 승인 Spark helper 자기 메모리에서 공개 생산 사전조건을 실행했다. 두 builtin 원형·정확 module/current의 실제 공백은28명령exit0으로 해소했고 새 설치/권한/observer/GPU/DB 변경0·pytest/전체0·과거463 합산0이다. 공개 ABI 성공을 complete FD/VMA·backing/allocation/end/fence나 GPU 정산으로 확대하지 않는다. main 원래495를 유지한 뒤 원래감사/보정 커밋·후보 병합/combined 검증을 잇는다. P1 적격 독립 backend/같은 실제 source와 정산·다중노드→동일P2/P3 전체 종료 기준은 그대로다.

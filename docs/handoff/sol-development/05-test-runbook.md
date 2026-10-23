@@ -1,6 +1,11 @@
 # 05 — 개발·시험·빌드·증거 기록 실행 안내
 
-## v0.829 후속 현재 — joint 사전조건 실제 검증·pytest 신규0
+## v0.829 후속 현재 — 동일 source 순수 해석/S1 149 통과
+
+[정확 실행/실패·다음 작업](../../design/joint-vma-pure-decode-scope.md) · [검증](../../evidence/joint-vma-pure-decode-scope-2026-10-24.json).
+candidate16/session55720은6파일145/435phase/JUnit247.435초, S1/session86308은1파일4/12phase/JUnit446.028초·같은4147SHA/각exit0/경고2다.7전체파일149수집/실행/통과·신규17·Ruff/format2/mypy1 통과다. 동기 cProfile 한 사례211.108→122.600초는 로컬 계측만이다. 최초 비동기 stack 진단1수집/call완료0/통과0/SIGSEGV(-11)는 원인 미확정/재시도0이다. 감사8abce7c1/46참조·과거463/사전profile 합산0·전체/PG0·S1SQLite는 사용했다. main 원래495 terminal/source-after/감사 전 main변경 금지, 이후 보정 커밋·후보 병합과 combined 검증이다.
+
+## v0.829 후속 이력 — joint 사전조건 실제 검증·pytest 신규0
 
 [정확 코드/결과·미수용·다음 작업](../../design/original-vma-joint-s1.md) · [검증](../../evidence/original-vma-joint-abi-2026-10-24.json).
 원래 session10064·`/tmp/gp-joint-abi.82tRPzMc/read.py`/driver exit0·28명령 모두exit0이다. 공개 코드13,974byte SHA44928ea8은4모듈의 함수/상수만 추출하고 유일한 declaration import를 같은 함수로 해석한다. 실제 public_layout(joint=True)의 BTF·loaded/on-disk module/current를 확인했고 임의 offset/표본/키/원문은 반출하지 않았다. 감사7fb028d9/38참조·후보4145/main4132SHA가 같다. 이번 pytest 수집/실행/통과·전체/PG0·직전463 합산0·BPF/hook/GPU/설치0이다. main 원래495를 그대로 관찰하고 원래exit0/감사 전에는 main파일/HEAD/문서를 수정하지 않는다. 실제 source/S1/물리/정산/첫배포 수용은 아니다.

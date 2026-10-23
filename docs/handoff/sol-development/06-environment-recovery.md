@@ -1,6 +1,11 @@
 # 06 — 환경·보존·실제 시험·장애 복구 인계
 
-## v0.829 후속 현재 — 기존 helper RO 검사·환경과 원래 회귀 보존
+## v0.829 후속 현재 — 순수 해석 실패 경계·환경 보존
+
+[보정/시험·다음 단계](../../design/joint-vma-pure-decode-scope.md) · [검증](../../evidence/joint-vma-pure-decode-scope-2026-10-24.json).
+실제 cluster/host/GPU/BPF/PG 쓰기 없이 순수 decode_joint만 보정했다. 전후 live current/PID/thread/수명·원래Raw/불확실성을 유지한다. 로컬149통과·계측 SIGSEGV 원인 미확정/재시도0이다. 보존35DB/SQL001..064/lock/원본11/동결45·source365/Unknown/Credit/slot 보존이다. workstation2 uncordon/RW3·실제 dup/free ABI는 완료 이력으로 반복하지 않는다. main 원래495 감사 전 main변경0·이후 병합/combined검증 및 실제 backend/source/GPU/P2/P3는 남는다.
+
+## v0.829 후속 이력 — 기존 helper RO 검사·환경과 원래 회귀 보존
 
 [실제 사전조건/영향·다음 작업](../../design/original-vma-joint-s1.md) · [검증](../../evidence/original-vma-joint-abi-2026-10-24.json).
 같은 승인 Spark UID3b7cf6ae/helperUID5a209c69·boot1c87abbf/restart3·kernel7.0.0-1019/driver580.178.04·parent/Secret/core4와 현재권한을 전후 대조했다. 새 목적지/권한 없이 공개 검사만 자기 Python 메모리에서 실행했고 host파일/서비스·BPF/map/hook·GPU/NVML·운영DB/Unknown/source키/원문 변경0이다. dup/free BTF 원형과 moduleSHAb6ec4003/build5a0ca94e를 실제 수용했지만 새 후보 설치·source/S1/물리권위는 아니다. 이번 pytest/전체/PG0·보존35DB0·후보/main SHA 보존이다. workstation2/RW3 조치는 반복하지 않았다. main 원래495 terminal/감사/커밋 뒤 후보를 합쳐 검증하고 적격 독립 backend와 실제 같은 source/GPU 정산/다중노드/P2/P3를 이어간다.

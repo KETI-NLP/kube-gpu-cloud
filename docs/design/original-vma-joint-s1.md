@@ -3,6 +3,13 @@
 2026-10-24 · 기준 ab27618c / v0.829 / schema064.
 [검증](../evidence/original-vma-joint-s1-2026-10-24.json).
 
+## 후속 로컬 — 순수 해석 현재성 경계·관련149
+
+[보정·계측/실패·다음 작업](joint-vma-pure-decode-scope.md) · [검증](../evidence/joint-vma-pure-decode-scope-2026-10-24.json).
+순수 decode_joint만 실제 current 전후 검사로 감싸고 namespace는 같은 PID/thread/활성 프레임에
+한정했다. cache/외부 효과/권위 추가0·7전체파일149수집/실행/통과·신규17·과거463 합산0이다.
+실제 공급/source/S1/GPU/물리 수용과 main 병합은 별개다.
+
 ## 후속 실제 — 양 builtin 원형·동일 module/current 사전조건 수용
 
 [실제 증거](../evidence/original-vma-joint-abi-2026-10-24.json).

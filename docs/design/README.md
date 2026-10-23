@@ -1,5 +1,7 @@
 # 공용 GPU 플랫폼 상세 설계 — v0.72
 
+최신 후속: [joint 순수 해석 현재성·관련149](joint-vma-pure-decode-scope.md) · [검증](../evidence/joint-vma-pure-decode-scope-2026-10-24.json). 실제 전후 권한 재검사와 PID/thread/수명을 유지한 로컬149통과/신규17이다. 실제 변경/전체/PG0·이전463 합산0·main 병합/실제 P1/P2/P3·첫 배포판은 미완료다. 아래 현재 표제는 해당 시점 이력이다.
+
 **현재 개발을 이어갈 때:** 이 파일의 아래 버전 설명은 이력이다. [최신 상태](status.md)와 [상세 인계서](../handoff/sol-development/README.md)를 먼저 읽는다. 인계 기준은 `bae0e6a` / v0.93 / schema053이고, 최신 구현은 status 상단과 `git log -1`을 따른다.
 
 v0.829 후속 현재: [원래 joint VMA/S1 후보와 실제 ABI 사전조건](original-vma-joint-s1.md) · [실제 검증](../evidence/original-vma-joint-abi-2026-10-24.json). 같은 승인 Spark helper 자기 메모리에서 dup/free 원형·정확 module/current를28명령exit0으로 수용했다. 설치/hook/GPU/DB/source 변경·이번pytest/전체0·이전463 합산0이다. main 원래495/4132SHA를 유지하고 원래terminal/감사/보정 커밋→후보 병합/combined검증을 잇는다. 실제 source/정산·적격 독립 backend/다중노드/P2/P3·첫 배포판은 미완료다.

@@ -1,4 +1,9 @@
-# v0.829 후속 현재 — joint 공개 ABI 실제 수용·main 원래 회귀 보존
+# v0.829 후속 현재 — joint 순수 해석 보정·관련149 통과
+
+[계약·실패 이력·다음 개발/시험](joint-vma-pure-decode-scope.md) · [검증](../evidence/joint-vma-pure-decode-scope-2026-10-24.json).
+Raw COMMIT 뒤 순수 decode_joint의 중복 현재성 읽기를 정리했다. 전후 실제 권한 검사·PID/thread/프레임 수명·원래 불확실성·native/발행 경계를 유지하며 cache/회계기 추가0이다. 같은4147SHA의7전체파일149수집/실행/통과(신규17)·447phase·원래 두 실행exit0·정적2/1 통과다. 단일 로컬 계측211.108→122.600초/검사68→6은 실제 pilot 성능이 아니다. 비동기 계측 SIGSEGV 원인 미확정/통과0·과거463 합산0·전체/PG/실제 변경0이다. main 원래495 감사/보정 커밋→후보 병합/combined 검증·P1-O3/R2 실제 독립 backend/같은 source GPU 정산·다중노드/P2/P3가 남는다. 첫 배포판 미완료다.
+
+# v0.829 후속 이력 — joint 공개 ABI 실제 수용·main 원래 회귀 보존
 
 [실제 사전조건/미수용·다음 개발/시험](original-vma-joint-s1.md) · [검증](../evidence/original-vma-joint-abi-2026-10-24.json).
 검증된 후보 f25339f5의 공개 코드13,974byte/SHA44928ea8만 기존 승인 Spark helper 자기 메모리에서 실행했다. 같은 UID/boot1c87abbf/restart3·권한·parent/Secret/core4 전후·실제 public_layout(joint=True)의 dup/free 두 builtin 인자/반환형과 정확 compiled/loaded module/current를 수용했다.28명령/원래 driver exit0·source4145/main4132 SHA 보존이다. BPF/map/hook·GPU/NVML/ioctl·host파일/서비스/운영DB·source/key/raw/Unknown 변경0·이번pytest/전체0·직전463 재실행/합산0이다. 이는 verifier/attach·실제source/S1·물리 반환/fence·중앙 정산 수용이 아니다. 원래495 terminal/감사/보정 커밋→후보 병합/combined 검증과 P1-O3/R2 적격 독립 backend·실제 같은 실행 정산/다중노드→동일P2/P3가 남는다. 첫 배포판 미완료다.
