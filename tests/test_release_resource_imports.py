@@ -28,11 +28,13 @@ V6_MODULES = (
 
 
 def test_v5_closure_preserves_original_33_and_adds_only_closed_four():
-    assert len(V4_MODULES) == 5 and set(V4_MODULES) <= set(p.RUNTIME_MODULES)
-    assert len(p.RUNTIME_MODULES) == len(set(p.RUNTIME_MODULES)) == 39
-    assert len(set(p.RUNTIME_MODULES) - set(V5_MODULES) - set(V6_MODULES)) == 33
-    assert set(V5_MODULES) <= set(p.RUNTIME_MODULES)
-    assert set(prior.V3_MODULES) <= set(p.RUNTIME_MODULES)
+    historical = p.SCHEMA062_RUNTIME_MODULES
+    assert len(V4_MODULES) == 5 and set(V4_MODULES) <= set(historical)
+    assert len(historical) == len(set(historical)) == 39
+    assert len(p.RUNTIME_MODULES) == len(set(p.RUNTIME_MODULES)) == 42
+    assert len(set(historical) - set(V5_MODULES) - set(V6_MODULES)) == 33
+    assert set(V5_MODULES) <= set(historical)
+    assert set(prior.V3_MODULES) <= set(historical)
 
 
 @pytest.mark.parametrize("name", V4_MODULES + V5_MODULES + V6_MODULES)
