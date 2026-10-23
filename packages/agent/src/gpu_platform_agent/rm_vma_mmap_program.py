@@ -16,11 +16,32 @@ SYMBOL = b"nvidia_mmap\0"
 SHAPES = ((1, 8, 48, LIMIT, 0), (1, 8, 64, LIMIT, 0), (2, 4, 32, 1, 0), (2, 4, 32, LIMIT, 0))
 
 
-def instructions(threads, objects, counters, rows, scope, native, files, bindings, returning):
+def instructions(
+    threads,
+    objects,
+    counters,
+    rows,
+    scope,
+    native,
+    files,
+    bindings,
+    returning,
+    *,
+    context_objects=None,
+):
     check(type(returning) is bool)
     check(type(native) is tuple and len(native) == 3)
     check(type(files) is tuple and len(files) == 3)
-    owned = (threads, objects, counters, rows, *native, *files, bindings)
+    owned = (
+        threads,
+        objects,
+        counters,
+        rows,
+        *native,
+        *files,
+        bindings,
+        *((context_objects,) if context_objects is not None else ()),
+    )
     check(all(type(fd) is int and 0 <= fd < 2**31 for fd in owned))
     check(len(owned) == len(set(owned)))
     file_objects, _, _ = files
@@ -57,6 +78,41 @@ def instructions(threads, objects, counters, rows, scope, native, files, binding
         e(0x79, dst=2, src=10, off=right)
         b(0x5D, "error", dst=1, src=2)
 
+    def context_check():
+        # Prospective identity selected at mmap ENTRY, never adopted later.
+        if returning:
+            e(0x79, dst=1, src=10, off=-80)
+            b(0x15, "context-checked", dst=1, imm=0)
+        else:
+            e(0x7A, dst=10, off=-80, imm=0)
+        lookup(context_objects, -104)
+        b(0x15, "error" if returning else "context-checked", dst=0, imm=0)
+        e(0xBF, dst=8, src=0)
+        e(0x61, dst=1, src=8)
+        b(0x55, "error" if returning else "context-checked", dst=1, imm=3)
+        e(0x79, dst=1, src=8, off=40)
+        e(0x79, dst=2, src=10, off=-96)
+        b(0x5D, "error" if returning else "context-checked", dst=1, src=2)
+        e(0x79, dst=1, src=8, off=32)
+        e(0x79, dst=2, src=10, off=-120)
+        b(0x5D, "error", dst=1, src=2)
+        e(0x79, dst=1, src=8)
+        if returning:
+            e(0x79, dst=2, src=10, off=-80)
+            b(0x5D, "error", dst=1, src=2)
+        else:
+            e(0x7B, dst=10, src=1, off=-80)
+        e(0x77, dst=1, imm=32)
+        e(0x07, dst=1, imm=-1)
+        b(0x35, "error", dst=1, imm=LIMIT)
+        p.guard("error")
+        e(0x79, dst=0, src=10, off=-80)
+        e(0xBF, dst=1, src=0)
+        e(0xDB, dst=8, src=1, imm=0xF1)
+        e(0x79, dst=2, src=10, off=-80)
+        b(0x5D, "error", dst=0, src=2)
+        p.label("context-checked")
+
     lookup(counters, -4)
     b(0x15, "error", dst=0, imm=0)
     e(0xBF, dst=7, src=0)
@@ -64,7 +120,7 @@ def instructions(threads, objects, counters, rows, scope, native, files, binding
     if returning:
         # No frame after restart/unselected entry: never adopt a late return.
         b(0x15, "exit", dst=0, imm=0)
-        for offset in range(0, 48, 8):
+        for offset in range(0, 56 if context_objects is not None else 48, 8):
             e(0x79, dst=1, src=0, off=offset)
             e(0x7B, dst=10, src=1, off=-128 + offset)
     else:
@@ -89,6 +145,8 @@ def instructions(threads, objects, counters, rows, scope, native, files, binding
         read(-112, 16, -88)
         e(0x79, dst=3, src=10, off=-88)
         pointer(3)
+        if context_objects is not None:
+            context_check()
         lookup(objects, -112)
         b(0x15, "mapping-address-available", dst=0, imm=0)
         e(0x61, dst=1, src=0)
@@ -117,6 +175,9 @@ def instructions(threads, objects, counters, rows, scope, native, files, binding
         b(0x5D, "error", dst=1, src=2)
         e(0x61, dst=1, src=6)  # original int return, no firmware status inference
         e(0x63, dst=10, src=1, off=-48)
+        if context_objects is not None:
+            context_check()
+            e(0x61, dst=1, src=10, off=-48)
         b(0x55, "failed", dst=1, imm=0)
         # Successful mmap can install ops/private data; entry values are not
         # expected to match them. file/mm and original NVFP stamp MUST match.
@@ -197,6 +258,10 @@ def instructions(threads, objects, counters, rows, scope, native, files, binding
         e(0x63, dst=9, src=1)
         e(0xB7, dst=8, imm=1)
     p.guard("error")
+    if context_objects is not None:
+        e(0x79, dst=1, src=10, off=-80)
+        e(0x77, dst=1, imm=32)
+        e(0x63, dst=9, src=1, off=28 if returning else 24)
     e(0xB7, imm=1 if returning else 0)
     e(0xC3, dst=9, src=8, off=4, imm=0xF1)
     b(0x55, "error", dst=0, imm=1 if returning else 0)

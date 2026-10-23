@@ -1,4 +1,11 @@
-# v0.829 후속 현재 — 원래 resource 객체 결속 보정·관련454 통과
+# v0.829 후속 현재 — mapping-context S1·사용자·중앙 전달 통합·관련473 통과
+
+[구현·실제/로컬 경계·다음 개발과 시험](mapping-context-s1-integration.md) · [검증](../evidence/mapping-context-s1-integration-2026-10-24.json).
+원래 b40eb0bb 객체 보정을 보존해 후보63ff9ab3를 통합했다. 기존 capture/mmap/native seal·S1/Raw COMMIT/actor/user/API/archive/headACK를 재사용하고 새 명시39frame/358992byte/62link를 연결했다. 기존35/37·54/58·bytecode/공식verifier 골든·unresolved·현재성/CAS/Gap·중앙 Credit은 유지한다. 18전체파일473수집/실행/통과(새형식194)/1419phase·두 원래exit0·정적34/15·새/tmpPG 정리/잔여0이다. 12파일254와6파일219 사이 TEST3필드만 다르고 제품15/앞12TEST SHA는 같으며 전체source동일·단일명령473으로 주장하지 않는다. 실패87중2/기존102중6/verifier117중2·예비166/146·main454는 보존/합산0이다.
+병합 뒤 비문서2225입력 SHA와 새profile의 순수import/39형식 일치를 확인했다. 새 실제 cluster/BPF/GPU/설치/운영DB 변경0·전체프로젝트전수0·새39 중앙image공급/실제source-S1/물리/정산수용0이다. workstation2 uncordon/원래 DB·archive healthy/RW3는 완료 이력으로 반복0이다.
+다음 **P1-O3/R2**는 생성 생산자의 공식 명시 context verifier/소유 정리·실패 시험과 정확 offline/중앙39 공급/current·4지점 영향 대조, 실제 원래source/S1/Raw/archive/headACK/재전송·재시작 연결이다. 적격 독립 backing/allocation/공유·위임/deferred/GSP/end/fence·비영GPU 중앙정산/다중노드는 계속 필수이며 진단/loader 성공으로 대체하지 않는다. 이어 동일P2→P3 공동복구/무결성/RPO-RTO/최종전수/RC다. Unknown·Credit·source365·보존35DB/SQL/lock/원본·동결을 보존하며 **첫 배포판 미완료**다. 아래 미병합/진행 중 표기는 시점 이력이다.
+
+# v0.829 후속 이력 — 원래 resource 객체 결속 보정·관련454 통과
 
 [구현·실제/후보 경계·다음 개발과 시험](original-resource-decode-identity.md) · [검증](../evidence/original-resource-decode-identity-2026-10-24.json).
 같은 Raw의 task/buffer graph가 원래 allocation/native 객체를 공유하도록 보정했다. 전체 prefix 재검사 뒤 identity를 공유하며 별도 동등 객체 채택은 거절한다. 신규20·22전체파일454수집/실행/통과·1362phase·원래exit0/JUnit5712.061초/경고7·source4157동일·정적4/3·새/tmpPG 정리/잔여0이다. 보정 전4실패·TEST projection6실패를 보존하며 예비108/20·이전586 합산0·전체 프로젝트 전수0이다.

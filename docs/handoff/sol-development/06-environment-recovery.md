@@ -1,6 +1,12 @@
 # 06 — 환경·보존·실제 시험·장애 복구 인계
 
-## v0.829 후속 현재 — main454 보정·추가 실제 변경 없음
+## v0.829 후속 현재 — mapping 통합473·실제 환경은 보존
+
+[구현·실제 경계·다음 개발/시험](../../design/mapping-context-s1-integration.md) · [검증](../../evidence/mapping-context-s1-integration-2026-10-24.json).
+같은Git 후보63ff9ab3의 로컬S1/user/중앙 전달·473통과/정적34/15/전용tmpPG 정리를 수용해 b40eb0bb 위에 통합했다. 새39 parser/생산자의 실제 설치·BPF/4지점 장착·GPU/NVML/ioctl/서비스/권한/운영DB/PVC/source 변경0이며 기존설치894/중앙image는 그대로다. 실제 end/fence/정산을 수용한 것이 아니다. 다음효과전에는 새current/UID/boot/권한/정확산출물과 setter/resolver4지점·추가value13856/mmapthread512/trace128byte·미측정kernel/CPU영향을 기존승인과 대조한다.
+workstation2 uncordon/원래 DB·archive healthy/RW3는 완료 이력으로 중복변경0·무결성/RPO-RTO 수용과 구분한다. 보존35DB 접근/시작/migrate0·SQL001..064/lock/원본11/동결45·역사Raw/Gap/Unknown·Credit·slot/source365 보존·키/원문반출0이다. 로컬증거는 `/tmp/gp-context-integration.eESKkhrR`에 있고 문서 전감사/두원래terminal·실패를 보존한다. P1 적격독립backend/실제같은source/GPU정산/다중노드→동일P2/P3/최종전수/RC는 여전히 필수다.
+
+## v0.829 후속 이력 — main454 보정·추가 실제 변경 없음
 
 [실제/로컬 경계·후보·다음 개발/시험](../../design/original-resource-decode-identity.md) · [검증](../../evidence/original-resource-decode-identity-2026-10-24.json).
 원래454/1362phase/exit0/4157SHA동일·새/tmpPG 정리·정적4/3 뒤 main 보정을 기록했다. 별도 실제 읽기3조회108명령exit0·공개module3184byte/796명령 분석이며 새BPF/GPU/NVML/ioctl/서비스/권한/설치/DB/PVC 변경0이다. 기존 승인 helper의 UID/boot1c87abbf/restart3/module/parent·Secret/core5를 대조했지만 이것은 원래source/S1·물리/정산 수용이 아니다.

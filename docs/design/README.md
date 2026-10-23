@@ -1,5 +1,7 @@
 # 공용 GPU 플랫폼 상세 설계 — v0.72
 
+현재 후속: [mapping-context S1/user/중앙 전달473 통합](mapping-context-s1-integration.md) · [검증](../evidence/mapping-context-s1-integration-2026-10-24.json). 기존 native/S1/Raw/user/API/archive/ACK·중앙Credit을 재사용한39frame/62link이며 관련18전체파일473통과·정적34/15·새tmpPG 정리·병합 비문서2225입력SHA 일치를 수용했다. 실제 신규설치/source/GPU/물리/정산·전체전수0이다. 다음 공식context verifier/정확공급/current·적격독립backend·같은실제source/GPU정산·다중노드→동일P2/P3/최종전수/RC이며 첫 배포판 미완료다. 아래 현재/미병합/진행 중 표기는 시점 이력이다.
+
 현재 후속: [원래 resource 객체 보정·관련454](original-resource-decode-identity.md) · [검증](../evidence/original-resource-decode-identity-2026-10-24.json). 원래allocation/native 공유·전체prefix 재검사/동등 복사 거절·신규20/454통과·정적4/3/새tmpPG 정리를 수용했다. 별도full39 후보146/통합예비166/추가87사례85통과/TEST 가정2실패 후 최종 coherent 회귀 중는 미병합·미설치다. 다음 coherent 통합·P1 적격 독립 backend/실제 같은 source/GPU 정산/다중노드→동일P2/P3/최종전수/RC이며 첫 배포판 미완료다. 아래 현재 표기는 시점 이력이다.
 
 현재 후속: [joint VMA/S1 main 통합·관련514 통과](joint-vma-main-integration.md) · [검증](../evidence/joint-vma-main-integration-2026-10-24.json). 원래495 감사/커밋·후보 병합과 통합source514통과/정적32/15/새/tmpPG1 정리를 완료했다.894입력은 확인했으나 실제 공급/적격 독립 backend·같은 source/GPU 정산/다중노드·P2/P3·최종 전수/RC는 남는다. 첫 배포판 미완료이며 아래 현재/미병합 표기는 시점 이력이다.

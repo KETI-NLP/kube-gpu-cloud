@@ -1,6 +1,11 @@
 # 03 — 코드·시험 수정 위치 지도
 
-## v0.829 후속 현재 — 같은 Raw의 원래 allocation/native 객체 결속
+## v0.829 후속 현재 — mapping-context를 원래 S1/user/중앙 경로에 통합
+
+[계약·실제 경계·다음 개발과 시험](../../design/mapping-context-s1-integration.md) · [검증](../../evidence/mapping-context-s1-integration-2026-10-24.json).
+`rm_mapping_context_program/decode/custody_decode`3모듈은 원래 생성 세대·held-file resolver·같은 Root/joint full39 해석을 담당한다. 기존 `rm_vma_custody_capture`/`rm_vma_mmap_program`에 명시선택을 추가하고 `runtime_rm_history_capture`/`rm_history_actor_port`/`runtime_rm_user_tasks/user_vmas`에서 같은 COMMIT/원래객체/current/Gap를 재사용한다. evidence `runtime_gsp_diagnostic`/`runtime_task_process_window`와 FIRST에39frame/62link 선택만 추가하며 SQL/API/회계기 추가0이다. 신규형식194/관련473통과·정적34/15·소스대조 뒤 통합했고 실제 설치/권위 수용은 아니다. 다음은 기존 `scripts/runtime_vma_verifier_probe.py`의 명시 context plan/실패·소유정리, 정확공급/실제source 연결과 P1 적격독립backend/GPU정산·다중노드/P2/P3다.
+
+## v0.829 후속 이력 — 같은 Raw의 원래 allocation/native 객체 결속
 
 [계약·후보/실제 경계·다음 개발/시험](../../design/original-resource-decode-identity.md) · [검증](../../evidence/original-resource-decode-identity-2026-10-24.json).
 `rm_native_graph_decode.decode`는 enclosing allocation의 전체 새 prefix를 대조한 뒤 같은 객체를 재사용하고, `rm_buffer_custody_decode`가 원래 task 객체를 전달한다. `runtime_rm_user_backings._resources`는 원래 allocation/native identity를 요구한다. 새 wire/SQL/회계기0·신규20/관련454통과·정적4/3다. 별도 `/tmp/gp-context-integration.eESKkhrR/HANDOFF.md`의 mapping-context S1/중앙 통합은 미병합 후보이며 main 코드 존재/수용과 구분한다. 다음은 coherent 통합 회귀/병합과 P1 독립 물리 backend·실제 같은 source 정산·다중노드/P2/P3다.

@@ -1,6 +1,7 @@
 """Official VMA preparation with TEST metadata ports; no host/source authority."""
 
 import pytest
+from gpu_platform_agent import rm_vma_custody_capture as custody
 from gpu_platform_agent import runtime_rm_cleanup_probe as context
 from gpu_platform_agent import runtime_rm_history_capture as history
 from gpu_platform_agent import runtime_rm_vma_layout as layout
@@ -16,7 +17,9 @@ from scripts import runtime_first_driver_probe as module
 from scripts import runtime_original_native_frame as frame
 
 
-@pytest.fixture(params=[history.VMA_CUSTODY_PROFILE, history.VMA_JOINT_PROFILE])
+@pytest.fixture(
+    params=[history.VMA_CUSTODY_PROFILE, history.VMA_JOINT_PROFILE, history.VMA_CONTEXT_PROFILE]
+)
 def vma(planned, monkeypatch, request):
     doc, scope, current, events, controls = planned
     doc["execution"]["rm_history_observation"] = request.param
@@ -34,7 +37,11 @@ def vma(planned, monkeypatch, request):
         return original, 100, 100  # TEST ownership only, not an actual host PID.
 
     def public(callback, **kwargs):
-        assert kwargs == (dict(joint=True) if request.param == history.VMA_JOINT_PROFILE else {})
+        assert kwargs == (
+            dict(joint=True)
+            if request.param in {history.VMA_JOINT_PROFILE, history.VMA_CONTEXT_PROFILE}
+            else {}
+        )
         assert callback is original
         original()
         events.append("vma-layout")
@@ -46,6 +53,16 @@ def vma(planned, monkeypatch, request):
 
     monkeypatch.setattr(context, "_context", bound)
     monkeypatch.setattr(layout, "public_layout", public)
+
+    def mapping_abi(callback):
+        assert request.param == history.VMA_CONTEXT_PROFILE and callback is original
+        assert "vma-layout" in events
+        original()
+        events.append("mapping-ABI")
+        if controls["fault"] == "mapping-ABI":
+            raise ValueError("TEST unsupported mapping ABI")
+
+    monkeypatch.setattr(custody, "_context_abi", mapping_abi)
     return planned
 
 

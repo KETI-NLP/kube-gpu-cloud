@@ -1,6 +1,12 @@
 # 05 — 개발·시험·빌드·증거 기록 실행 안내
 
-## v0.829 후속 현재 — 원래454 종료·source/phase/임시PG 감사 완료
+## v0.829 후속 현재 — 통합 관련473·두 원래 실행과 TEST 전용 차이
+
+[계약·실패·다음 개발과 시험](../../design/mapping-context-s1-integration.md) · [검증](../../evidence/mapping-context-s1-integration-2026-10-24.json).
+`/tmp/gp-context-integration.eESKkhrR/final` 원래session28689/PID4024485는12전체파일254/762phase/exit0/JUnit792.246초/경고2다. `legacy-fixed` 원래session90676/PID4028401은6전체파일219/657phase/exit0/JUnit224.551초/경고2다. 중복 없는473수집/실행/통과·새형식194이며 각source4171은 자기 전후 동일하다. 두 실행 사이 수동TEST3파일에 mapping_context=False만 추가했고 제품15/앞12TEST SHA는 같지만 전체source동일/단일명령473은 아니다. Ruff/format34/mypy15/diff·전용새/tmpPG 정리/잔여0·별도합성SQLite·전체프로젝트전수0다.
+첫87의85통과/TEST가정2실패·기존102의96통과/수동모형6실패·verifier117의115통과/모형2실패·단일재현1실패를 보존했다. 예비166/146/main454 합산0다. 문서 전 단회감사 cbdc30638de15b67d33638b232d72c9b677582ba65be9907bbf044f9166b3d5c/108참조·후보63ff9ab3 검토/커밋 뒤 main의 비문서2225입력SHA/순수profile import를 대조했다. 새HEAD에서 옛감사를 현재성guard로 재실행하지 않는다. 다음 공식context verifier 실패/소유정리·정확공급/current·실제 같은 source 정산/다중노드/P2/P3/최종전수가 남는다.
+
+## v0.829 후속 이력 — 원래454 종료·source/phase/임시PG 감사 완료
 
 [정확 계약·실패/후보 경계·다음 개발/시험](../../design/original-resource-decode-identity.md) · [검증](../../evidence/original-resource-decode-identity-2026-10-24.json).
 `/tmp/gp-resource-identity.qdJs0hpH/final` 원래session40598/PID3990017은22전체파일454수집/실행/통과(신규20)·1362phase·pytest/driver exit0/JUnit5712.061초/경고7·source4157SHA동일이다. 정적Ruff/format4/mypy3/diff 통과·새/tmpPG teardown/디렉터리잔여0·합성S1 SQLite 별개·전체 프로젝트 전수0다. 최초4실패·TEST projection14통과/6실패·보완20/예비108·이전586 합산0이다.

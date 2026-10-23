@@ -1,6 +1,12 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
-## v0.829 후속 현재 — 원래 객체 보정454 완료·mapping 통합 검증 중
+## v0.829 후속 현재 — mapping-context 로컬 통합473 완료·다음 실제 생산자 검증
+
+[계약·실제 경계·다음 개발과 시험](../../design/mapping-context-s1-integration.md) · [검증](../../evidence/mapping-context-s1-integration-2026-10-24.json).
+원래 객체 보정 b40eb0bb와 후보63ff9ab3를 통합해 명시39frame/62link를 기존 S1/COMMIT/user/API/archive/headACK에 연결했다. 신규형식194/관련473수집·실행·통과·1419phase·정적34/15·새/tmpPG 정리다. 254+219는 중복 없는18전체파일이지만 두source의 TEST3필드 차이를 명시하고 main454/예비166/146/실패를 합산하지 않는다. 기존35/37/골든/현재성/불변Raw/중앙Credit 유지·새실제/GPU/설치0·첫 배포판 미완료다.
+다음 개발·시험은 **P1-O3/R2 공식 context verifier의 명시plan/기존골든/모든 map·load 실패·현재성/소유 정리**, 정확 offline/중앙39 공급과 현재 권한/UID/boot·setter/resolver4지점 영향 대조·같은 실제 원래source/S1/Raw/archive/headACK/유실·재전송·재시작이다. 적격 독립 allocation/backing/공유·위임/deferred/GSP/end/fence와 같은 실제 LWS/GPU 비영 정산·다중노드는 계속 필수다. P1→동일P2→P3 무결성/공동복구/RPO-RTO/동시·in-flight/최종전수/RC 순서다. 완료 cordon/복제 질의·단독 metadata/기존설치를 반복하거나 물리 권위로 올리지 않는다.
+
+## v0.829 후속 이력 — 원래 객체 보정454 완료·mapping 통합 검증 중
 
 [계약·증거 경계·다음 개발과 시험](../../design/original-resource-decode-identity.md) · [검증](../../evidence/original-resource-decode-identity-2026-10-24.json).
 원래 allocation/native 공유와 동등 복사 거절은 신규20/관련454통과·원래terminal0/1362phase/4157SHA동일·정적4/3·새/tmpPG 정리로 완료했다. 별도 공개ELF/함수3조회108exit0과 owned capture/full39 후보146통과는 main454/실제 물리 권위에 합산하지 않는다. 같은 Git 통합 후보는 예비166통과 후 추가87사례85통과/TEST 가정2실패·원래exit1로 끝났다. 두 가정을 고친 최종 coherent 회귀 중이며 미병합·미설치다.

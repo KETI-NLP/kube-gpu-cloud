@@ -17,6 +17,23 @@ from test_observation_ingest import registration
 
 
 def coverage(mode=gsp.JOINT_MODE):
+    if mode == gsp.VMA_CONTEXT_MODE:
+        names = [
+            f"vma-{event}:{kind}"
+            for event in ("setter", "resolver")
+            for kind in ("return", "entry")
+        ]
+        return coverage(gsp.VMA_JOINT_MODE) + [
+            dict(
+                kind=kind,
+                link_id=5000000 + i,
+                program_id=6000000 + i,
+                program_tag="e" * 16,
+                kernel_probe_missed=0,
+                BPF_recursion_missed=0,
+            )
+            for i, kind in enumerate(names)
+        ]
     if mode in {gsp.VMA_CUSTODY_MODE, gsp.VMA_JOINT_MODE}:
         names = [
             f"vma-{event}:{kind}"

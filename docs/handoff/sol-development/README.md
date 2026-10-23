@@ -1,6 +1,11 @@
 # GPT-5.6-Sol High 개발 인계서
 
-## v0.829 후속 현재 — 원래 resource 객체 보정454 완료·후보 통합 중
+## v0.829 후속 현재 — mapping-context S1/user/중앙 전달473 통합
+
+[최신 구현·경계·다음 개발과 시험](../../design/mapping-context-s1-integration.md) · [검증](../../evidence/mapping-context-s1-integration-2026-10-24.json).
+b40eb0bb 보정 위에 후보63ff9ab3를 통합했다. 기존 capture/native seal/S1/Raw COMMIT/user/API/archive/headACK·중앙Credit을 재사용한 명시39frame/62link다. 중복 없는18전체파일473수집/실행/통과(새형식194)/1419phase·정적34/15·새/tmpPG 정리·비문서2225입력의 main SHA일치를 확인했다. 두 실행254/219 사이 TEST3필드 차이를 구분하고 예비/실패/main454는 합산하지 않는다. 실제 새설치/source-S1/물리/정산 수용0·전체프로젝트전수0다. 다음 P1-O3/R2 공식context verifier/정확공급·현재영향대조/같은실제source 연결·적격 독립backend/비영GPU정산·다중노드→동일P2→P3 무결성/복구/RPO-RTO/최종전수/RC다. 완료cordon/복제질의를 반복하지 않으며 **첫 배포판 미완료**다. 아래 미병합/진행 중 표기는 시점 이력이다.
+
+## v0.829 후속 이력 — 원래 resource 객체 보정454 완료·후보 통합 중
 
 [최신 구현·실제/로컬 경계·다음 개발/시험](../../design/original-resource-decode-identity.md) · [검증](../../evidence/original-resource-decode-identity-2026-10-24.json).
 동일 Raw의 원래 task/allocation/native 결속을 보정했고 신규20/관련454수집·실행·통과/1362phase/원래exit0/source4157동일·정적4/3·새/tmpPG 정리를 수용했다. 별도 실제 공개코드3조회108exit0·full39 capture 후보146통과와 같은 Git 통합 예비166/추가87사례85통과/TEST 가정2실패 후 최종 coherent 회귀 중은 main454에 합산하지 않는다. 후보는 미병합·미설치이며 실제 source/S1/물리권위/비영GPU정산·다중노드 수용이 아니다. workstation2 uncordon/원래 두 volume RW3는 이미 완료해 반복 변경0이다. 다음 P1-O3/R2 coherent 통합 회귀/병합→적격 독립 backend·정확 공급/current·같은실제실행 원문/headACK/정산·다중노드→동일P2→P3 복구/무결성/RPO-RTO/최종전수/RC이며 **첫 배포판 미완료**다.

@@ -1,0 +1,38 @@
+{
+  "date": "2026-10-24",
+  "development_version": "v0.829",
+  "DB_schema": "064",
+  "source_base_commit": "b8d5a3cc",
+  "original_identity_fix": "b40eb0bb",
+  "integrated_candidate_commit": "63ff9ab371ae179a2743ffe1ed26a322d9c7b3db",
+  "merged_to_primary": true,
+  "post_merge_review": {"root": "/tmp/gp-context-integration.eESKkhrR", "file": "post-merge-review-result.json", "non_document_SHA_inputs_matched": 2225, "pure_main_profile_import_frames_bytes": [39, 358992], "merge_conflicts": 0, "product_or_TEST_changed_after_accepted_cohorts": false},
+  "evidence_level": "LOCAL original S1/actor/journal, fresh tmp PostgreSQL API/archive; synthetic kernel/OCI/source inputs",
+  "mode": {"profile": "runtime-original-rm-vma-context-1024/v1", "name": "rm-native-task-vma-context-1024", "frames": 39, "raw_bytes": 358992, "links": 62, "old35_37_54_58_preserved": true, "old_mmap_bytecode_and_official_verifier_plans_preserved": true},
+  "contracts": {"original_typed_resource_maps_reused": 3, "resource_map_value_bytes": 8, "new_private_context_maps": 4, "new_context_value_capacity_bytes": 13856, "additional_mmap_thread_capacity_bytes": 512, "additional_trace_state_bytes": 128, "kernel_overhead_or_CPU_cost_measured": false, "file_dereference_only_while_original_fget_held": true, "no_file_dereference_after_put": true, "entry_selected_context_rechecked_on_return": true, "old_Raw_relabel_or_late_FD_pointer_adoption": false, "original_Raw_COMMIT_precedes_user_view": true, "original_unresolved_domains_preserved": true},
+  "tests": {
+    "accepted": [
+      {"stage": "final", "whole_files": 12, "collected": 254, "executed": 254, "passed": 254, "phases": 762, "original_session": 28689, "original_PID": 4024485, "JUnit_seconds": "792.246", "warnings": 2, "pytest_driver_exit": 0},
+      {"stage": "legacy-fixed", "whole_files": 6, "collected": 219, "executed": 219, "passed": 219, "phases": 657, "original_session": 90676, "original_PID": 4028401, "JUnit_seconds": "224.551", "warnings": 2, "pytest_driver_exit": 0}
+    ],
+    "unique_whole_files": 18, "collected": 473, "executed": 473, "passed": 473, "new_mode_cases": 194, "phases": 1419,
+    "each_source4171_before_after_equal": true,
+    "two_cohort_full_repository_SHA_equal": false,
+    "two_cohort_difference": ["tests/test_rm_vma_custody_capture.py", "tests/test_runtime_vma_verifier_probe.py", "tests/test_runtime_vma_joint_verifier_probe.py"],
+    "all15_product_and_first12_TEST_SHA_equal": true,
+    "Ruff_format_files": 34, "mypy_product_modules": 15, "statics_passed": true, "own_fresh_tmp_PostgreSQL_cleaned": true, "remaining_own_tmp_PG_directories": 0,
+    "local_SQLite_S1_distinct_from_PG": true, "whole_project_collected_executed": 0, "previous146_166_main454_added": false,
+    "existing_isolated_subprocess_tests_are_legacy_not_actual_new_profile_restart": true
+  },
+  "failure_history": {"path_first": {"collected": 87, "passed": 85, "failed": 2, "exit": 1}, "wire_reproduction": {"collected": 1, "failed": 1, "exit": 1}, "legacy": {"collected": 102, "passed": 96, "failed": 6, "exit": 1}, "verifier_regression": {"collected": 117, "passed": 115, "failed": 2, "exit": 1}, "TEST_assumptions_and_manual_missing_field_corrected_without_product_guard_relaxation": true, "original_records_preserved": true, "failed_or_preliminary_results_added": false},
+  "audit": {"root": "/tmp/gp-context-integration.eESKkhrR", "file": "audit-result.json", "sha256": "cbdc30638de15b67d33638b232d72c9b677582ba65be9907bbf044f9166b3d5c", "references": 108, "before_document_changes": true, "not_reused_as_current_guard_after_commit": true},
+  "actual_cluster_host_GPU_BPF_or_installation_changes": 0,
+  "central_image_new39_parser_supplied": false,
+  "actual_original_source_S1_or_physical_authority_or_GPU_settlement_accepted": false,
+  "preserved35DB_access_start_migrate": 0,
+  "SQL001_064_lock_original11_frozen45_historical_signed_changes": 0,
+  "source365_key_or_raw_read_export": 0,
+  "Unknown_Credit_slot_manual_release_new_source_or_accountant": 0,
+  "next": "P1-O3/R2 explicit context verifier and owned cleanup qualification, exact offline/central supply/current and hook-impact checks, original actual source/S1/Raw/archive/headACK/replay/restart/current, independent allocation/backing/shared/deferred/GSP/end/fence, same actual user GPU accounting and multinode, same-install P2, P3 recovery/integrity/RPO-RTO/final whole regression/RC",
+  "first_release_complete": false
+}
