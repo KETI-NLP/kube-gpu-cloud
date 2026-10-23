@@ -1,6 +1,11 @@
 # 03 — 코드·시험 수정 위치 지도
 
-## v0.829 후속 현재 — ARM897 비활성 설치·정리 완료 / 관련260 통과
+## v0.829 후속 현재 — 정확 Raw 복구 회귀의 수정 위치
+
+[신규 시험](../../../tests/test_mapping_context_raw_recovery.py) · [계약/결과/다음 작업](../../design/context-raw-cold-recovery.md) · [검증](../../evidence/context-raw-cold-recovery-2026-10-24.json).
+기존 ObservationOutbox/ObservationRemote·API/archive·공식 CLI를 그대로 사용한다. Raw 해시/offset 선택·loopback HTTP 응답 유실·두 cold CLI GET barrier·철회/archive 실패·비영 hold 보존의10사례만 추가했다. 제품/SQL/lock/새 회계기 변경0·관련6전체파일62통과·실제 source/S1/물리/GPU 정산은 P1-O3/R2 필수 잔여다.
+
+## v0.829 후속 이력 — ARM897 비활성 설치·정리 완료 / 관련260 통과
 
 [실제 설치·경계·다음 개발/시험](../../design/context-arm-inactive-install.md) · [검증](../../evidence/context-arm-inactive-install-2026-10-24.json).
 

@@ -1,0 +1,105 @@
+{
+  "date": "2026-10-24",
+  "development_version": "v0.829",
+  "DB_schema": "064",
+  "base_commit": "38de10aa49bcb1f73cf752e4c142a8b0107ebb45",
+  "scope": "Synthetic native39 with actual local HTTP/API/PostgreSQL/SQLite/archive and fresh official keyless CLI processes; not actual source/S1/GPU/allocation/fence acceptance",
+  "implementation": {
+    "new_test_file": "tests/test_mapping_context_raw_recovery.py",
+    "new_cases": 10,
+    "production_changes": 0,
+    "existing_outbox_archive_CLI_and_central_accounting_reused": true,
+    "new_queue_accountant_source_or_signing_key_persistence": false,
+    "same_payload_897_rebuilt_reinstalled_or_rolled_out": false
+  },
+  "Raw_identity": {
+    "mode": "rm-native-task-vma-context-1024",
+    "frames": 39,
+    "frame_bytes": 358992,
+    "synthetic_signed_record_bytes": 489297,
+    "Raw_fragments": 60,
+    "all_transport_batches": 67,
+    "fragment_bytes": 8192,
+    "selection": "Canonical native Raw hash, exact length, contiguous offsets and byte reassembly, never hardcoded transport sequence",
+    "observed_first_middle_last_sequences": [5, 35, 64],
+    "previous_sequence4_is_first_Raw": false
+  },
+  "positive_recovery": {
+    "cases": 6,
+    "positions": ["first", "middle", "last"],
+    "fresh_CLI_processes_per_case": [1, 2],
+    "two_processes_rendezvous_on_lost_receipt_GET": true,
+    "actual_HTTP_Accepted_commit_before_caller_OSError": true,
+    "actual_TCP_disconnect_injected": false,
+    "local_ACK_one_fragment_behind_central_head_before_recovery": true,
+    "first_middle_partial_Raw_absent_last_Raw_present_but_End_Cleanup_absent": true,
+    "original_observer_native_private_keys_passed_to_CLI": false,
+    "target_fragment_total_POSTs": 1,
+    "concurrent_subsequent_POSTs_use_existing_central_idempotency": true,
+    "sum_new_ACKs_equals_remaining_batches": true,
+    "local_raw_envelope_old_ACK_bytes_preserved": true,
+    "all_archives_verified_exported_and_original_native_signature_rechecked": true,
+    "final_cold_CLI_delivered_and_POSTs": 0,
+    "final_central_batch_receipts_immutable": true,
+    "physical_and_accounting_flags": false
+  },
+  "negative_recovery": {
+    "cases": 4,
+    "positions": ["first", "last"],
+    "source_revoked_via_existing_management_API_CAS_HTTP": 401,
+    "verified_archive_temporarily_unavailable_HTTP": 503,
+    "failure_ACK_advance_POSTs_quarantine": 0,
+    "all_raw_envelope_old_ACK_and_central_receipts_preserved": true,
+    "same_archive_file_restored_in_finally_then_same_outbox_recovery_succeeds": true,
+    "revoked_source_reenrolled_or_new_credentials_used": false
+  },
+  "accounting": {
+    "all_10_cases_use_official_fixture_admission_with_nonzero_initial_Credit_hold": true,
+    "full_rows_unchanged": ["ledger", "credit_holds", "reservations", "quota_buckets"],
+    "ACK_partial_Raw_End_revocation_or_503_releases_hold_or_quota": false
+  },
+  "related_tests": {
+    "whole_files": 6,
+    "collected": 62,
+    "executed": 62,
+    "passed": 62,
+    "phases": 186,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "source_files": 4187,
+    "all_cohorts_same_SHA_before_after_and_between": true,
+    "cohorts_overlap_or_single_command_claimed": false,
+    "cohorts": [
+      {"name": "new-boundaries", "private_stage": "initial", "whole_files": 1, "collected": 10, "executed": 10, "passed": 10, "phases": 30, "original_session": 16154, "original_PID": 4128449, "original_birth": "921516499", "original_pytest_and_driver_exit": 0, "JUnit_seconds": "376.895", "deprecation_warnings": 2},
+      {"name": "compatibility", "whole_files": 5, "collected": 52, "executed": 52, "passed": 52, "phases": 156, "original_session": 89768, "original_PID": 4129104, "original_birth": "921523156", "original_pytest_and_driver_exit": 0, "JUnit_seconds": "227.069", "deprecation_warnings": 2}
+    ],
+    "Ruff_format_files": 1,
+    "new_product_mypy_or_whole_project_regression": 0,
+    "earlier_260_324_473_added": false
+  },
+  "local_environment": {
+    "temporary_root": "/tmp/gpraw.RlCc1WZr",
+    "PostgreSQL_instances": 2,
+    "instances_stopped_and_directories_removed": true,
+    "final_remaining_PostgreSQL_fixture_directories": 0,
+    "retained_35DB_access_start_migrate": 0,
+    "actual_cluster_host_BPF_GPU_source365_key_raw_or_operating_DB_access": 0
+  },
+  "preservation": {
+    "SQL001_064_uv_lock_original11_frozen_and_historical_signed_bytes_changes": 0,
+    "actual_Unknown_Credit_slot_or_installed_payload_changes": 0,
+    "new_reset_reboot_uncordon_replication_migration_bootstrap_or_CAS": 0
+  },
+  "audit": {
+    "path": "/tmp/gp-context-raw-loss.9v1Dy06Z/audit-result.json",
+    "sha256": "b2e0eb11911d024ba34e6ac1af086ca274a4cf3d0d3313ef53c417c141775235",
+    "references": 24,
+    "before_document_changes": true
+  },
+  "specific_unattached_BPF_scope_human_approval_received": false,
+  "actual_source_S1_physical_fence_nonzero_GPU_accounting_or_multinode_acceptance": false,
+  "next": "P1-O3/R2 qualified independent allocation/backing/end/fence plus same actual execution/source/S1/Raw/archive/headACK/loss/replay/restart/current and central nonzero GPU accounting/multinode, then same-install P2 and P3 integrity/recovery/RPO-RTO/final regression/RC. No repeated completed supply/install/uncordon/RW3 or local Raw-loss matrix.",
+  "release_candidate_promoted": false,
+  "first_release_complete": false
+}

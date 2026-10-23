@@ -1,4 +1,14 @@
-# v0.829 후속 현재 — ARM897 비활성 설치·정리 완료 / 관련260 통과
+# v0.829 후속 현재 — 정확 Raw 조각 cold 복구·관련62 통과(로컬)
+
+[계약·검증 수준·다음 개발/시험](context-raw-cold-recovery.md) · [검증](../evidence/context-raw-cold-recovery-2026-10-24.json).
+
+새39 형식의 첫/중간/마지막 Raw를 원래 서명 해시·offset으로 지정해 실제 로컬 HTTP commit 후 응답 유실·키 없는 공식 CLI1/2의 cold 복구를 검증했다. 두 CLI의 같은 영수증 GET 경쟁·기존 commit 조각 재POST0·원문/서명/ACK/archive 보존·401/503 거절·archive 복구 후 재개·비영 Credit hold/원장/예약/quota 불변이다. 응답 유실은 caller 주입이며 실제 TCP 단절 시험은 아니다. 제품/회계기/queue 추가0이다.
+
+같은4187 SHA의 **6전체파일62수집/62실행/62통과(신규10)**·186phase다. 겹치지 않는 두 원래 실행10/52·각exit0·JUnit376.895/227.069초·정적1·새/tmpPG2 정리/잔여0이다. 단일 명령/전체 프로젝트 전수/이전260·324·473 합산0이며 실제 cluster/source/S1/GPU/물리/정산 수용0이다.
+
+다음 **P1-O3/R2**는 적격 독립 allocation/backing/end/fence와 같은 실제 원래 실행창/source/S1/Raw/archive/headACK·유실/재전송/재시작/current·사용자 LWS 비영GPU 중앙 정산/다중노드다. 별도 비장착 BPF scope 승인은 미수신·우회0이다. 완료 ARM897/중앙 반입·CAS/064/uncordon/RW3·이번 로컬 유실 행렬은 반복하지 않는다. 이후 동일P2→P3 무결성/공동복구/RPO-RTO/최종전수/RC이며 **첫 배포판 미완료**다.
+
+# v0.829 후속 이력 — ARM897 비활성 설치·정리 완료 / 관련260 통과
 
 [실제 설치·경계·다음 개발/시험](context-arm-inactive-install.md) · [검증](../evidence/context-arm-inactive-install-2026-10-24.json).
 

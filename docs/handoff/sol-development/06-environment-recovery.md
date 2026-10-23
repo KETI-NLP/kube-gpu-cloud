@@ -1,6 +1,11 @@
 # 06 — 환경·보존·실제 시험·장애 복구 인계
 
-## v0.829 후속 현재 — ARM897 비활성 설치·정리 완료 / 관련260 통과
+## v0.829 후속 현재 — Raw ACK 유실의 로컬 복구 경계
+
+[복구 계약·실제/로컬 구분·다음 개발/시험](../../design/context-raw-cold-recovery.md) · [검증](../../evidence/context-raw-cold-recovery-2026-10-24.json).
+commit 후 ACK 유실은 원래 outbox·자격·영수증 조회로 재개한다. source 철회401/archive503을 빈 영수증·정상 ACK·물리 반환으로 해석하지 않는다. 로컬10사례에서 원문/ACK/비영 hold를 보존했고 archive의 같은 파일을 복구한 뒤 재개했다. 관련62통과·새/tmpPG2 최종 정리이며 실제 설치/서비스/DB/source365·Unknown 변경0이다. workstation2 uncordon/RW3는 완료 이력으로 반복하지 않는다. P1 실제 독립 권위/같은 사용자 GPU 정산→동일P2/P3/최종전수/RC는 미완료다.
+
+## v0.829 후속 이력 — ARM897 비활성 설치·정리 완료 / 관련260 통과
 
 [실제 설치·경계·다음 개발/시험](../../design/context-arm-inactive-install.md) · [검증](../../evidence/context-arm-inactive-install-2026-10-24.json).
 

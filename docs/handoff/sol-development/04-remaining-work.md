@@ -1,6 +1,14 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
-## v0.829 후속 현재 — ARM897 비활성 설치·정리 완료 / 관련260 통과
+## v0.829 후속 현재 — Raw cold 복구의 로컬 잔여 경계 완료
+
+[계약·실제/로컬 경계·다음 개발/시험](../../design/context-raw-cold-recovery.md) · [검증](../../evidence/context-raw-cold-recovery-2026-10-24.json).
+
+기존 sequence4 가정을 보완해 원래 Raw 해시/offset의 첫·중간·마지막 ACK 유실을 선택한다. 실제 로컬 HTTP/API/PG/archive·키 없는 공식 새 CLI1/2 경쟁·현재 철회401/archive503·복구 재개와 비영 원장/Credit/예약/quota 보존을 신규10사례로 수용했다. 같은4187 SHA/겹치지 않는6전체파일62수집·실행·통과/186phase·원래 두exit0·새/tmpPG2 정리다. 제품 변경0·실제 source/S1/GPU 수용/전체전수/과거합산0이다.
+
+**다음 필수 P1-O3/R2:** 적격 독립 allocation/backing/공유·위임/deferred/GSP/end/fence 생산자와 실제 원래 실행창/current·같은 source/S1/Raw/archive/headACK/재전송·재시작·같은 사용자 LWS 비영GPU 중앙 정산/다중노드다. 별도 비장착 BPF scope 승인은 미수신·우회0이며 새 HEAD/current·동일 packet 검증이 필요하다. 완료한 설치/중앙 전환/064/uncordon/RW3·이번 로컬 행렬은 반복하지 않는다. 이어 동일P2→P3 공동복구/무결성/RPO-RTO/동시·in-flight/최종 전체 회귀/RC·**첫 배포판 미완료**다.
+
+## v0.829 후속 이력 — ARM897 비활성 설치·정리 완료 / 관련260 통과
 
 [실제 설치·경계·다음 개발/시험](../../design/context-arm-inactive-install.md) · [검증](../../evidence/context-arm-inactive-install-2026-10-24.json).
 

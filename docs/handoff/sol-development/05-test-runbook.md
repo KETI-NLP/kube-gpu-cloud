@@ -1,6 +1,26 @@
 # 05 — 개발·시험·빌드·증거 기록 실행 안내
 
-## v0.829 후속 현재 — ARM897 비활성 설치·정리 완료 / 관련260 통과
+## v0.829 후속 현재 — 정확 Raw 유실·cold CLI 복구 시험
+
+[계약·재현 경계·결과](../../design/context-raw-cold-recovery.md) · [검증](../../evidence/context-raw-cold-recovery-2026-10-24.json).
+
+새 [전용 시험](../../../tests/test_mapping_context_raw_recovery.py)은 합성 native39/실제 로컬 HTTP·API·새/tmpPG·archive·새 CLI 프로세스를 사용한다. 첫/중간/마지막 × CLI1/2의6사례와 첫/마지막 × 철회401/archive503의4사례다. 실제 TCP 단절/클러스터/GPU 시험은 아니다. 비영 hold를 만들고 원장/예약/quota를 전후 비교한다.
+
+개발 Python3.12·기존 package PYTHONPATH 환경에서 새 짧은 /tmp를 지정해 재현한다. 기존 보존 DB나 이전 fixture 경로는 사용하지 않는다.
+
+```bash
+context_test_tmp=$(mktemp -d /tmp/gpraw-accept.XXXXXXXX)
+TMPDIR="$context_test_tmp" KUBECONFIG="$context_test_tmp/disabled" \
+  DOCKER_HOST="unix://$context_test_tmp/disabled.sock" PYTHONDONTWRITEBYTECODE=1 \
+  python -m pytest -q tests/test_mapping_context_raw_recovery.py \
+  tests/test_mapping_context_wire.py tests/test_mapping_context_delivery.py \
+  tests/test_rm_history_ingest.py tests/test_observation_archive_outbox.py \
+  tests/test_observation_outbox_concurrency.py
+```
+
+이번 실제 결과는 같은4187 SHA에서 겹치지 않는 두 원래 명령10/52·총6전체파일62수집/실행/통과·186phase·각exit0·JUnit376.895/227.069초·경고각2다. 정적1·새/tmpPG2 정리/잔여0·전체전수0·과거합산0이다. 다음 시험은 P1-O3/R2 실제 독립 물리 증거/같은 source-S1·비영GPU 중앙 정산/다중노드→동일P2→P3/최종전수/RC다.
+
+## v0.829 후속 이력 — ARM897 비활성 설치·정리 완료 / 관련260 통과
 
 [실제 설치·경계·다음 개발/시험](../../design/context-arm-inactive-install.md) · [검증](../../evidence/context-arm-inactive-install-2026-10-24.json).
 

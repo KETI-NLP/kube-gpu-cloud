@@ -1,6 +1,11 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
-## v0.829 후속 현재 — ARM897 비활성 설치·정리 완료 / 관련260 통과
+## v0.829 후속 현재 — 기존 경로의 정확 Raw 복구 경계 수용
+
+[계약·로컬/실제 경계·다음 개발/시험](context-raw-cold-recovery.md) · [검증](../evidence/context-raw-cold-recovery-2026-10-24.json).
+새 queue/회계기/설치 확대 없이 기존 outbox·archive·공식 CLI의 실제 로컬 복구10사례를 보강했다. 관련6전체파일62수집·실행·통과/186phase·동일4187 SHA·새/tmpPG2 정리이며 제품 변경/실제 source-S1/GPU/전체전수0이다. 완료 공급·중앙 CAS·064·uncordon/RW3/이번 로컬 행렬을 반복하지 않는다. P1 적격 독립 물리 증거와 같은 사용자 비영GPU 정산·다중노드→동일P2→P3 공동복구/무결성/RPO-RTO/최종전수/RC라는 종료 기준은 그대로다. **첫 배포판 미완료**다.
+
+## v0.829 후속 이력 — ARM897 비활성 설치·정리 완료 / 관련260 통과
 
 [실제 설치·경계·다음 개발/시험](context-arm-inactive-install.md) · [검증](../evidence/context-arm-inactive-install-2026-10-24.json).
 
