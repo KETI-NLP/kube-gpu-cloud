@@ -1,4 +1,16 @@
-# v0.829 후속 현재 — 자기 RM CPU VMA 생성/정리 로컬 구현·관련734
+# v0.829 후속 현재 — ARM890 실제 설치·Map readback 거절·진단 관련199
+
+[실제/로컬 경계·미완료 조건·다음 개발/시험](owned-rm-map-install-readback.md) · [검증](../evidence/owned-rm-map-install-readback-2026-10-23.json).
+
+source9fd8b72/4097·wheel7/의존31·전체 frontend 결속 ARM native3의 공식 offline capsule을 새 불변 prefix에 단회 설치했다. payload890 SHA/import16·ARM CLI27/native smoke·AMD 새 venv CLI27을 확인했고 임시 Pod/정책2개만 원래 UID로 삭제했다. 같은 새 inode 재개방·기존26개 설치/parent 보존·설치 전→검사 후 제품5개 UID/spec/image 동일/Ready5를 확인했다.
+
+설치 제품의 실제 자기16KiB 검사1회는 문맥 없는 EINVAL 뒤 **Map 응답 equality gate에서 거절(exit1)**했다. positive mmap/실제 callback·S1/Raw COMMIT·물리 반환/정산 수용0이다. 소유 정리 뒤 원래 FD 집합3→3·현재성 보존은 확인했지만 불일치 필드/status는 기존 generic error에 없어 원인 미확정이다. 조건을 풀거나 반복하지 않고 공개 status/flags·고정 필드명만 남기는 로컬 진단을 추가했다. 새 진단은 미설치다.
+
+최종4개 전체 TEST 파일 **199수집/199실행/199통과**(신규8/기존191)·597phase·원래 pytest/driver exit0·실패/오류/skip0·경고2·Ruff/format/mypy 통과다. 전체 프로젝트 수집/실행0·직전734/형식 전199 합산0·DB fixture/실제 DB 시험0이다. 실제 설치 감사342참조/cluster256명령exit0과 probe 외부exit1을 구분한다. 보존35DB/SQL/lock/원본·동결/Raw/Gap·Unknown/Credit/slot·source365를 보존했다.
+
+다음 **P1-O3/R2**는 정확한 진단 산출물 공급·공개 readback/status 확정과 근거 있는 보정/실패 회귀→원래 post-arm 새 file birth의 성공 VMA/close·별도 clone/open/외부 alias→같은 사용자/holder/source/epoch·seal/Raw COMMIT/archive/head/ACK/재전송/current다. 완료 중앙 mode/CPU rollout을 반복하지 않는다. 이어 독립 backing/GSP end/fence→같은 실제 LWS/GPU 비영 정산/다중노드→P2 동일 설치→P3 복구·in-flight·최종 전수/RC이며 **첫 배포판 미완료**다.
+
+# v0.829 후속 이력 — 자기 RM CPU VMA 생성/정리 로컬 구현·관련734
 
 [계약·실제/로컬 경계·다음 개발/시험](owned-rm-user-mapping.md) · [검증](../evidence/owned-rm-user-mapping-2026-10-23.json).
 

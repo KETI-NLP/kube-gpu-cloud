@@ -199,10 +199,22 @@ class OwnRMUserMapping:
             value = MapFD(Map(self._root, 0x1001, 0x1003, 0, BYTES, 0, BAD, 0), self.map_fd)
             _call(self.control_fd, 0x4E, value)
             p = value.params
-            check(
-                (p.root, p.device, p.memory, p.offset, p.length, p.status, p.flags, value.fd)
-                == (self._root, 0x1001, 0x1003, 0, BYTES, 0, CACHE_DEFAULT, self.map_fd)
+            actual = (p.root, p.device, p.memory, p.offset, p.length, p.status, p.flags, value.fd)
+            expected = (self._root, 0x1001, 0x1003, 0, BYTES, 0, CACHE_DEFAULT, self.map_fd)
+            fields = ("root", "device", "memory", "offset", "length", "status", "flags", "fd")
+            changed = tuple(
+                name
+                for name, got, want in zip(fields, actual, expected, strict=True)
+                if got != want
             )
+            if changed:
+                # Only public status/flags and fixed field NAMES. Never expose
+                # actual/expected handles, FDs, offsets, lengths or RM token.
+                # This diagnostic must not weaken the gate or retry the ioctl.
+                raise ValueError(
+                    f"OwnRMMapReadbackRejected:status={p.status:08x}:flags={p.flags:08x}:"
+                    f"fields={','.join(changed)}"
+                )
             # The RM token is private, NOT the later userspace mmap address.
             self._unmap = Unmap(self._root, 0x1001, 0x1003, p.address, BAD, p.flags)
             self._unmap_intent = bytes(self._unmap)

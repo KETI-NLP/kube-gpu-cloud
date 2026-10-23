@@ -1,6 +1,14 @@
 # GPT-5.6-Sol High 개발 인계서
 
-## v0.829 후속 현재 — 자기 RM mmap/정리 제공자 로컬 구현·관련734
+## v0.829 후속 현재 — ARM890 실제 설치·Map 거절·진단 관련199
+
+[계약·실제/로컬 경계·다음 개발/시험](../../design/owned-rm-map-install-readback.md) · [검증](../../evidence/owned-rm-map-install-readback-2026-10-23.json).
+
+9fd8b72의 공식 ARM capsule/payload890을 새 불변 prefix에 설치해 SHA/import16/CLI27·native smoke를 확인했고 임시2개 UID 정리·기존26설치/parent·설치 전후 제품5개 Ready/UID/spec/image 보존을 확인했다. 실제 자기16KiB 검사1회는 Map readback gate에서 exit1로 거절됐다. positive mmap/원래 source/S1/Raw COMMIT·정산 수용이 아니다. FD3복귀·현재성은 확인했지만 원인은 미확정이다.
+
+안전 조건을 유지한 공개 status/flags·고정 필드명 진단을 로컬 보강했다. 최종4파일199수집/199실행/199통과(신규8)·정적검사 통과·전체 프로젝트0·DB fixture0이며 직전734 합산0이다. **진단 변경은 미설치**다. 다음 P1-O3/R2는 정확한 진단 공급/원인 확정·보정→원래 post-arm file birth의 실제 성공 VMA/close·별도 clone/open→같은 사용자/source/holder·S1/Raw/ACK/current다. 이어 독립 backing/GSP end/fence·LWS/GPU 비영 정산/다중노드·P2/P3가 남으며 첫 배포판 미완료다.
+
+## v0.829 후속 이력 — 자기 RM mmap/정리 제공자 로컬 구현·관련734
 
 [계약·실제/로컬 경계·다음 개발/시험](../../design/owned-rm-user-mapping.md) · [검증](../../evidence/owned-rm-user-mapping-2026-10-23.json).
 

@@ -1,0 +1,101 @@
+{
+  "artifact_base_commit": "9fd8b72df3a1430e8462c6b4a27f7b61722e37cc",
+  "release": "v0.829",
+  "schema": 64,
+  "scope": "P1-O3/R2 actual immutable ARM890 supply, single rejected installed RM map readback, and LOCAL sanitized diagnostic; not actual successful VMA/source/S1/fence/accounting acceptance",
+  "actual_supply": {
+    "source_files": 4097,
+    "package_payload_files": 890,
+    "product_wheels": 7,
+    "dependency_wheels": 31,
+    "offline_ARM_native_builds": 3,
+    "whole_frontend_manifest_pinned": true,
+    "capsule_bytes": 138567680,
+    "capsule_sha256": "8288c31d077edcfa98becef8914ba48732ee8656c090fb89bf90758044d25206",
+    "manifest_sha256": "c52eed03a5dc8d9b1eab222e85ad7ad37f2a267a20cf523468eaaa17c2223c4c",
+    "installation_prefix": "/var/lib/gpu-platform/runtime-pilot-d046e69cbbac5881b5a74c7e7022614d",
+    "prefix_device_inode": [66306, 14289773],
+    "ARM_CLI_commands": 27,
+    "ARM_critical_imports": 16,
+    "AMD_fresh_offline_CLI_commands": 27,
+    "native_version_commands": 3,
+    "config_dump_exit": 0,
+    "frontend_missing_authority_FD_expected_exit": 2,
+    "temporary_original_UID_Pod_policy_deleted_and_absent": 2,
+    "old26_manifests_and_parent_preserved": true,
+    "post_cleanup_same_prefix_reopened_and_payload_verified": true,
+    "daemon_source_key_or_observer_started": false
+  },
+  "actual_installed_probe": {
+    "attempts": 1,
+    "success": false,
+    "known_unprepared_EINVAL_reached": true,
+    "map_response_gate_line": 202,
+    "error_type": "ValueError",
+    "different_field_names_status_and_flags_not_captured": true,
+    "cause_proven": false,
+    "qualified_positive_mmap_attempted": false,
+    "original_FD_set_restored": true,
+    "FD_counts_before_after": [3, 3],
+    "current_UID_boot_authorization_and_prior_host_entries_verified_after": true,
+    "outer_exit": 1,
+    "new_BPF_perf_hooks_arm_seal_source_S1_Raw_COMMIT_compute_fence_or_settlement": false
+  },
+  "product_preservation": {
+    "preinstall_snapshot_saved": true,
+    "core4_plus_existing_OIDC_Ready": 5,
+    "preinstall_to_post_probe_UID_spec_images_equal": true,
+    "business_DB_Unknown_Credit_slot_changes": 0,
+    "actual_DB_catalog_not_requeried_this_increment": true,
+    "source365_credentials_or_observations_exported": false
+  },
+  "local_diagnostic_change": {
+    "public_status_flags_and_fixed_mismatch_field_names_only": true,
+    "handle_FD_offset_length_values_or_RM_address_in_message_args_attributes": false,
+    "equality_gate_cleanup_current_identity_and_single_attempt_preserved": true,
+    "installed": false,
+    "installed_artifact_not_relabelled_as_latest_diagnostic_code": true
+  },
+  "final_related_tests": {
+    "whole_TEST_files": 4,
+    "collected": 199,
+    "executed": 199,
+    "passed": 199,
+    "new_cases": 8,
+    "existing_cases": 191,
+    "phases": 597,
+    "junit_seconds": 0.994,
+    "original_pytest_exit": 0,
+    "original_driver_exit": 0,
+    "failures_errors_skips": 0,
+    "warnings": 2,
+    "source4097_unchanged_during_final": true,
+    "tools161_unchanged": true,
+    "DB_fixture_or_live_cluster_operations": 0,
+    "previous734_or_preformat_candidate199_added": false
+  },
+  "whole_project": {"collected": 0, "executed": 0},
+  "validation": {"ruff_files": 2, "format_files": 2, "mypy_modules": 1, "all_final_exits": 0},
+  "retained_nonfinal_diagnostics": ["cleanup-status read-only wrapper missing import", "wrong Ruff executable path exit127", "preformat format check exit1"],
+  "installation_audit": {
+    "path": "/tmp/gp-own-map-capsule.Eg1EU1xk/audit-result.json",
+    "sha256": "93d798872cb8d530bf555d2f2a2e6c537039e32f255ddda2946c158e5e4921ce",
+    "references": 342,
+    "cluster_commands_exit0": 256,
+    "probe_outer_exit_separately_failed": true,
+    "post_cleanup_original_outer_terminal_unavailable_exit_not_claimed": true
+  },
+  "local_audit": {
+    "path": "/tmp/gp-map-readback.zzokzQJ6/audit-result.json",
+    "sha256": "82420f005bd119e6b21c6b3d4ac6539d55d993c1daba2f3ec94bc54ccdb472f4",
+    "references": 34
+  },
+  "preservation": {
+    "SQL001_064_uv_lock_original11_frozen45_signed_Raw_Gap_preserved": true,
+    "preserved35DB_started_contacted_or_migrated": false,
+    "new_RBAC_services_driver_or_node_configuration_changes": false,
+    "central_usage_release_ledger_Credit_or_new_accountant_changes": false
+  },
+  "first_release_or_RC_complete": false,
+  "next": "P1-O3/R2 exact diagnostic artifact supply and public readback/status qualification without gate relaxation; original post-arm task/file birth and successful VMA/close plus clone/open/alias under same user/source/epoch/holder seal/Raw COMMIT/archive/head/ACK/current; independent backing/GSP end/fence, same actual LWS/GPU nonzero accounting, P2 same installation and P3 recovery/full regression/RC remain"
+}

@@ -1,6 +1,14 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
-## v0.829 후속 현재 — RM mmap/소유 정리 구현 완료·다음 고정 ARM/실제 S1
+## v0.829 후속 현재 — ARM890 설치 완료·실제 Map 거절·다음 원인 확정
+
+[계약·실제/로컬 경계·다음 개발/시험](../../design/owned-rm-map-install-readback.md) · [검증](../../evidence/owned-rm-map-install-readback-2026-10-23.json).
+
+9fd8b72의 정확한 ARM890 공식 설치/CLI27/import16·UID 정리·같은 prefix 재개방·기존26설치/제품5개 보존은 완료했다. 자기16KiB 실제 단회 검사는 EINVAL negative 이후 Map response gate에서 거절(exit1)됐고 positive mmap/원래 callback/source/S1/정산은 미수용이다. 현재성·FD3복귀는 확인했다. 불일치 필드/status는 기존 오류에 없어 원인 미확정이며, 공개 필드만 남기는 로컬 진단·관련199수집/199실행/199통과(신규8)·정적검사를 완료했다. 전체0·직전734 합산0·새 진단 미설치다.
+
+**다음 P1-O3/R2:** 진단 변경의 정확한 공급→공개 readback/status 확정·근거 있는 보정/실패·경쟁·정리 시험→원래 post-arm 알려진 작업자의 새 file birth·성공 VMA/close·별도 clone/open/외부 alias→같은 사용자/holder/source/epoch·native seal/Raw COMMIT/archive/head/ACK/재전송/current다. 완료 중앙 mode/CPU CAS·단순 실패 반복·helper의 LWS 권위 승격·과거 Gap/Unknown 우회로 대체하지 않는다. 이후 독립 backing/GSP end/fence→같은 LWS/GPU 비영 정산/다중노드→P2 동일 설치→P3 복구/in-flight/최종 전수/RC가 남으며 **첫 배포판 미완료**다.
+
+## v0.829 후속 이력 — RM mmap/소유 정리 구현 완료·다음 고정 ARM/실제 S1
 
 [계약·실제/로컬 경계·다음 개발/시험](../../design/owned-rm-user-mapping.md) · [검증](../../evidence/owned-rm-user-mapping-2026-10-23.json).
 

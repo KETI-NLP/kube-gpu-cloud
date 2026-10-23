@@ -1,6 +1,16 @@
 # 05 — 개발·시험·빌드·증거 기록 실행 안내
 
-## v0.829 후속 현재 — 자기 RM CPU VMA 제공자·최종 관련734
+## v0.829 후속 현재 — 실제 ARM890/Map 거절·진단 최종 관련199
+
+[계약·실제 실패/로컬 경계·다음 개발/시험](../../design/owned-rm-map-install-readback.md) · [검증](../../evidence/owned-rm-map-install-readback-2026-10-23.json).
+
+실제9fd8b72 ARM890 공급은 CLI27/import16/native3·config dump/예상 FD거절·UID2정리·같은 prefix 재개방·설치 전후 제품5개 보존을 확인했다. 단회 자기16KiB 검사는 Map readback gate에서 외부exit1로 실패했으며 FD3복귀/current는 확인했다. cluster256명령exit0을 전체 probe 성공으로 보고하지 않는다. post-cleanup 원래 외부 terminal은 재획득하지 못했으므로 그 exit0을 주장하지 않고 receipt/하위26명령/객체부재·설치 재개방만 사용했다. 같은 phase 재실행0이다.
+
+로컬 비민감 진단 최종 시험은4개 전체 TEST 파일199수집/199실행/199통과(신규8/기존191),597phase·JUnit0.994초·원래 pytest/driver exit0·실패/오류/skip0·경고2다. Ruff/format2·mypy1·diff 통과·전후source4097/도구161 동일·DB fixture/cluster 시험0이다. 전체 프로젝트 수집/실행0·형식 전199/직전734 합산0이다. 설치 감사342참조와 로컬 감사34참조를 위 검증의 SHA로 확인한다. 초기 import wrapper/잘못된 Ruff 경로127/format check1은 보존했다.
+
+진단 변경은 미설치이고 실제 불일치 필드/status는 미확정이다. 다음은 정확한 공급·공개 원인 확정/보정→원래 post-arm 새 file birth의 성공 VMA/close·clone/open·같은 사용자/source/holder·S1/Raw/ACK/current다. close/FD복귀·합성 시험·helper를 물리/정산 권위로 쓰지 않는다. 첫 배포판 미완료다.
+
+## v0.829 후속 이력 — 자기 RM CPU VMA 제공자·최종 관련734
 
 [고정 계약·실행/증거 경계·다음 개발/시험](../../design/owned-rm-user-mapping.md) · [검증](../../evidence/owned-rm-user-mapping-2026-10-23.json).
 

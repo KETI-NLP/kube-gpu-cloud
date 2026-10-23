@@ -1,6 +1,16 @@
 # 06 — 환경·보존·실제 시험·장애 복구 인계
 
-## v0.829 후속 현재 — 새 RM VMA 제공자는 로컬만·실제 환경 변경0
+## v0.829 후속 현재 — ARM890 불변 설치 보존·실제 readback 거절
+
+[실제 설치·소유 정리·다음 개발/시험](../../design/owned-rm-map-install-readback.md) · [검증](../../evidence/owned-rm-map-install-readback-2026-10-23.json).
+
+현재 새 설치는 `/var/lib/gpu-platform/runtime-pilot-d046e69cbbac5881b5a74c7e7022614d`/9fd8b72 ARM890이다. 기존26설치·parent와 source/자격/원문을 보존했고 임시 Pod/정책2개만 원래 UID로 삭제했다. 같은 device66306/inode14289773·manifest c52eed03·payload890을 재개방 검증했다. 제품5개는 실제 설치 전→검사 후 UID/spec/image 동일·Ready5다. 중앙CPU888/config9443·parent0a63e6d2/head026a3f42는 변경하지 않았다.
+
+현재 Spark/helper UID/boot/권한·정확한 driver profile을 전후 확인한 자기16KiB 검사1회가 Map readback gate에서 거절(exit1)됐다. 원래 FD3복귀는 확인했지만 positive mmap·Raw/S1·물리 반환/정산으로 해석하지 않는다. 기존 generic 오류에 실제 status/불일치 필드가 없어 원인은 미확정이다. 공개 status/flags·필드명만 남기는 로컬 진단을 추가했고 관련199통과·전체0이며 **아직 설치하지 않았다**. 동일 개수 payload를 새 SHA로 relabel하거나 불변 prefix에 덮어쓰지 않는다.
+
+다음은 진단 변경의 정확한 공급/공개 원인 확정·보정 뒤 원래 post-arm VMA/close/clone과 같은 source/S1/Raw/ACK/current다. hook/서비스/driver/RBAC/노드 설정·DB/Unknown/Credit/slot 변경0·보존35DB 접속/시작0·source365 반출0이다. API 부재나 FD복귀로 Unknown을 풀지 않는다. stage/산출물은 보존됐으며 임시 API 객체 삭제는 prefix 삭제가 아니다.
+
+## v0.829 후속 이력 — 새 RM VMA 제공자는 로컬만·실제 환경 변경0
 
 [고정 계약·실제 공급 전 영향 대조·다음 개발/시험](../../design/owned-rm-user-mapping.md) · [검증](../../evidence/owned-rm-user-mapping-2026-10-23.json).
 

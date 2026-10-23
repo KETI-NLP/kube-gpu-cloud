@@ -1,6 +1,14 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
-## v0.829 후속 현재 — 같은 RM/정리 경로의 고정 CPU VMA 제공자
+## v0.829 후속 현재 — 기존 공식 공급 재사용·실제 거절 원인 분리
+
+[계약·실제 결과·다음 개발/시험](owned-rm-map-install-readback.md) · [검증](../evidence/owned-rm-map-install-readback-2026-10-23.json).
+
+새 회계기/권위를 만들지 않고9fd8b72 ARM890을 기존 공식 offline 설치·UID 정리 경로로 공급했다. 실제 단회 자기 매핑은 Map readback gate에서 거절됐고 positive mmap/정산은 수용하지 않았다. 현재성·FD3복귀·제품5개와 기존26prefix 보존을 확인했다. 불일치의 원인을 추정해 gate를 풀지 않고 비민감 필드 진단만 로컬 추가했다. 관련199수집/199실행/199통과(신규8)·전체0·직전734 합산0·진단 미설치다.
+
+다음은 정확한 진단 공급·공개 readback/status 확정/보정→원래 post-arm 성공 VMA/close·clone/open과 같은 source/S1/Raw/ACK/current다. 완료 중앙 mode/CPU rollout 반복·단순 실패/FD close를 실제 반환으로 승격하지 않는다. 독립 backing/GSP end/fence·실제 LWS/GPU 비영 정산/다중노드·P2 동일 설치·P3 복구/최종 전수/RC 순서와 첫 배포판 미완료를 유지한다.
+
+## v0.829 후속 이력 — 같은 RM/정리 경로의 고정 CPU VMA 제공자
 
 [계약·실제/로컬 경계·다음 개발/시험](owned-rm-user-mapping.md) · [검증](../evidence/owned-rm-user-mapping-2026-10-23.json).
 

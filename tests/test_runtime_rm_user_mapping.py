@@ -353,6 +353,30 @@ def test_failure_or_current_loss_never_retries_or_adopts_handles(owned, fault):
 
 
 @pytest.mark.parametrize(
+    "field", ["root", "device", "memory", "offset", "length", "status", "flags", "fd"]
+)
+def test_map_readback_diagnostic_is_bounded_public_fields_and_keeps_rejection(owned, field):
+    obj, s = owned
+    s.fault = "map-" + field
+    with pytest.raises(ValueError) as error:
+        obj.__enter__()
+    status = 1 if field == "status" else 0
+    flags = m.CACHE_DEFAULT + (field == "flags")
+    message = f"OwnRMMapReadbackRejected:status={status:08x}:flags={flags:08x}:fields={field}"
+    assert error.value.args == (message,)
+    assert str(error.value) == message and vars(error.value) == {}
+    assert not any(str(private) in message for private in (TOKEN, 0x9000, 0x1001, 0x1003))
+    assert obj.closed and not obj.cleanup_failed
+    assert not obj.context_verified and not obj.mapped and not s.maps
+    assert s.calls == [0x4E, 0x29] and s.closed == [19, 18, 17]
+    previous = list(s.events)
+    obj.close()
+    assert s.events == previous
+    with pytest.raises(ValueError):
+        obj.report()
+
+
+@pytest.mark.parametrize(
     "fault",
     [
         "munmap-loss",

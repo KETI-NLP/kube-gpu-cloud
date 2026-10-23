@@ -3,7 +3,17 @@
 2026-10-23 KST · 기준 `e5c5ff6` · v0.829 후속 · schema064.
 [검증](../evidence/owned-rm-user-mapping-2026-10-23.json) · [현재 상태](status.md).
 
-## 완료 범위와 실제/로컬 경계
+## 후속 현재: 실제 ARM 공급·Map 응답 거절·진단 보강
+
+[후속 계약·실제 결과·다음 개발/시험](owned-rm-map-install-readback.md)과
+[검증](../evidence/owned-rm-map-install-readback-2026-10-23.json)을 우선한다.
+9fd8b72 ARM890은 실제 비활성 설치됐으며 단회 probe는 Map 응답 검증에서 거절했다.
+FD3복귀·현재성/제품5개/기존26설치 보존을 확인했지만 positive mmap/원래 S1/정산은 미수용이다.
+공개 status/flags·고정 불일치 필드명만 남기는 로컬 진단의 최종 관련199통과(신규8)이며
+수용 조건·단회/정리 경계는 유지했다. 진단 변경은 미설치이고 실제 불일치 값/원인은 미확정이다.
+아래734 및 미설치 서술은 직전 로컬 구현 시점의 이력이며 후속 실제 결과로 대체하지 않는다.
+
+## 직전9fd8b72 로컬 구현의 완료 범위와 경계
 
 기존 `_Session`·고정16KiB NO_MAP sysmem 할당·FD 등록·공개 GET·정확한 ARM driver profile을
 재사용하는 `runtime_rm_user_mapping.OwnRMUserMapping`과
