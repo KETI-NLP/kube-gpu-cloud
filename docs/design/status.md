@@ -1,4 +1,14 @@
-# v0.829 후속 현재 — 공식 VMA 진입 결함 보정·관련303
+# v0.829 후속 현재 — ARM891 offline 후보·공식 startup 봉인 검증
+
+[산출물·공급 경계·다음 개발/시험](vma-offline-startup-candidate.md) · [검증](../evidence/vma-offline-startup-candidate-2026-10-23.json).
+
+source207a1cd/4109·payload891/wheel7/의존31·ARM native3의 공식 v6 후보를 조립하고45artifact SHA·whole frontend·lock export를 대조했다. 새 AMD venv CLI27/import42·별도 fresh VMA/clone import6도 확인했다. 사전검사 스크립트는 host capsule이 아니라 공식 startup packet에 현재 코드/SHA로 봉인됨을 확인했다. 코드-only TEST packet은 전송하지 않았다.
+
+기존5전체파일 **151수집/151실행/151통과**,453phase·JUnit13.624초·원래 exit0·실패/오류/skip0·신규0·직전303 합산0·전체 프로젝트0·DB 시험0이다. 감사147참조·source/도구161/upstream1409 보존이다. **후보 미설치·실제 ARM/cluster/GPU/source/S1/Raw/ACK 작업0**이며 기존 ARM890/중앙CPU888을 바꾸지 않았다.
+
+다음 P1-O3/R2는 완료 후보/봉인 반복이 아니라 실제 operator 입력·현재 권한·유효한 원래 실행창/적격 독립 증거 또는 구체 위험 분리를 대조하고, 필요한 ARM891 단회 공급·현재 startup packet→같은 사용자/source/epoch/holder·post-arm file birth/VMA/clone·seal/Raw/archive/headACK/유실/재전송/current를 실제 수용하는 것이다. 적격 반환/fence·LWS/GPU 비영 정산/다중노드·동일P2·P3 복구/동시/in-flight/최종 전수/RC는 남으며 **첫 배포판 미완료**다.
+
+# v0.829 후속 이력 — 공식 VMA 진입 결함 보정·관련303
 
 [계약·실패 이력·다음 개발/시험](first-vma-observation-preflight.md) · [검증](../evidence/first-vma-observation-preflight-2026-10-23.json).
 

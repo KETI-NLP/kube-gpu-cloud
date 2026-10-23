@@ -1,6 +1,11 @@
 # 05 — 개발·시험·빌드·증거 기록 실행 안내
 
-## v0.829 후속 현재 — 공식 VMA 사전검사 관련 회귀
+## v0.829 후속 현재 — 고정 후보/공식 startup 관련151
+
+[실행 범위·산출물·감사](../../design/vma-offline-startup-candidate.md) · [검증](../../evidence/vma-offline-startup-candidate-2026-10-23.json).
+기존5전체 TEST 파일151수집/151실행/151통과·453phase·JUnit13.624초·원래 pytest/driver exit0·실패/오류/skip0·경고2·신규0·직전303 합산0·전체0·DB 시험0이다. source4109 동일이다. 공식 offline ARM891 후보45artifact·wheel7/의존31 SHA와 AMD CLI27/import42·추가 fresh import6을 별도 검증했다. CLI/import를 pytest 수에 더하지 않는다. 코드-only packet 전송/실제 ARM·cluster·source/S1·GPU0이다. 다음은 같은 원래 실행창의 실제 source/Raw/archive/headACK/재전송/current이며 이 후보 검증을 실제 수용으로 쓰지 않는다.
+
+## v0.829 후속 이력 — 공식 VMA 사전검사 관련 회귀
 
 [시험 대상·실패/재시작 경계·감사](../../design/first-vma-observation-preflight.md) · [검증](../../evidence/first-vma-observation-preflight-2026-10-23.json).
 최종13전체파일303수집/303실행/303통과·신규20·909phase·JUnit606.504초·원래 pytest/driver exit0·정적5검사 통과다. source4107 전후 동일·전체 프로젝트0·DB 시험/새 PG0이다. 수정 전1실패·후보76통과·일반 Python의287통과/16 setup 오류는 합산하지 않는다. 기존 root-owned devsafe Python을 사용했으며 소유자 검사 완화/chown0이다. 실제 host/GPU/source0·미설치이므로 다음은 정확한 산출물/원래 실행창에서 같은 source/S1/Raw/archive/headACK·유실/재전송/current의 실제 시험이다.

@@ -1,6 +1,11 @@
 # GPT-5.6-Sol High 개발 인계서
 
-## v0.829 후속 현재 — 공식 VMA 진입 결함 보정
+## v0.829 후속 현재 — ARM891 offline 후보와 startup 봉인
+
+[최신 산출물·151건·다음 개발/시험](../../design/vma-offline-startup-candidate.md) · [검증](../../evidence/vma-offline-startup-candidate-2026-10-23.json).
+공식 ARM891 후보/whole frontend·AMD offline CLI27·추가 import6·startup 봉인 관련151수집/실행/통과다. 사전검사 코드는 host capsule이 아니라 공식 packet에 현재 코드/SHA로 전달한다. 후보 미설치·실제 ARM/source/S1/GPU0이며 다음은 실제 operator 입력/원래 실행창·독립 증거/위험 분리와 같은 source/Raw/ACK 실제 연결이다. GPU 정산·다중노드/동일P2/P3·**첫 배포판은 미완료**다.
+
+## v0.829 후속 이력 — 공식 VMA 진입 결함 보정
 
 [최신 계약·관련303·다음 개발/시험](../../design/first-vma-observation-preflight.md) · [검증](../../evidence/first-vma-observation-preflight-2026-10-23.json).
 공식 v2에 기존 VMA 선택과 예약 전 공개 ABI/current 검사를 연결했다.13전체파일303수집/실행/통과·정적검사 통과·전체0·새 코드 미설치·실제 cluster/GPU/source 작업0이다. 다음은 유효한 원래 실행창/적격 독립 증거·위험 분리와 정확한 산출물의 실제 source/S1/Raw/ACK 연결이며, GPU 정산/다중노드·동일P2·P3/RC는 남는다. **첫 배포판 미완료**다.

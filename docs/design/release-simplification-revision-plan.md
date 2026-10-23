@@ -1,6 +1,11 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
-## v0.829 후속 현재 — 이미 지원한 VMA의 공식 진입 연결
+## v0.829 후속 현재 — 공급 위치 구분·불필요 재배포 방지
+
+[후보·151건·다음 개발/시험](vma-offline-startup-candidate.md) · [검증](../evidence/vma-offline-startup-candidate-2026-10-23.json).
+공식 사전검사 보정은 startup packet의 현재 소스/SHA 봉인으로 전달하며 host capsule/중앙 image 재배포와 구분한다. 미공급 clone을 포함한 ARM891 후보는 기존 공식 offline 경로로 조립·AMD 설치/CLI27·startup151통과를 검증했지만 실제 설치/source 수용은 아니다. 완료 공급을 반복하지 않고 유효한 원래 window/독립 증거·위험 분리와 같은 source/S1/Raw/ACK 실제 연결을 다음으로 유지한다. 새 권위/회계기·Unknown 우회0·**첫 배포판 미완료**다.
+
+## v0.829 후속 이력 — 이미 지원한 VMA의 공식 진입 연결
 
 [계약·관련303·다음 개발/시험](first-vma-observation-preflight.md) · [검증](../evidence/first-vma-observation-preflight-2026-10-23.json).
 공식 v2가 하위에서 지원한 VMA를 거절하는 불필요한 연결 조건을 보정했다. 관측에 필요한 공개 ABI/current는 예약 전에 검사하고, 반환용 v3 ALL·원래 권한/CAS/회계 조건은 유지한다. 새 profile/회계기0·13전체파일303통과·전체0·실제 작업0·미설치다. 다음은 유효한 원래 window/적격 독립 증거·구체 위험 분리→같은 사용자/source/S1/Raw/ACK 실제 연결과 GPU 정산이며, 완료 metadata/helper 검사를 반복하지 않는다. 동일P2→P3/최종 전수/RC와 **첫 배포판 미완료**를 유지한다.

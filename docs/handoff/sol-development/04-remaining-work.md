@@ -1,6 +1,12 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
-## v0.829 후속 현재 — 공식 VMA 진입 보정·다음 실제 연결
+## v0.829 후속 현재 — 후보891/봉인 준비 완료·다음 실제 원래 실행창
+
+[산출물·151건 회귀·다음 개발/시험](../../design/vma-offline-startup-candidate.md) · [검증](../../evidence/vma-offline-startup-candidate-2026-10-23.json).
+ARM891/wheel7/의존31/whole frontend 후보와 AMD CLI27·추가 import6·공식 startup 봉인 회귀151수집/실행/통과를 완료했다. 이전303 합산0·전체0·후보 미설치·실제 ARM/source/S1/GPU 작업0이다. 사전검사 소스는 host 설치가 아니라 현재 startup packet에 봉인한다.
+다음 **P1-O3/R2**는 실제 operator 입력·유효한 원래 보유 window/적격 독립 증거·구체 위험 분리 대조→필요한 ARM891 단회 공급·공식 packet→같은 사용자/source/holder·post-arm VMA/clone·native seal/Raw/archive/headACK/재전송/current의 실제 수용이다. 완료 후보 조립/단독 helper/만료 reader를 반복하지 않는다. 실제 GPU 정산/다중노드→동일P2→P3 복구/최종 전수/RC는 남으며 **첫 배포판 미완료**다.
+
+## v0.829 후속 이력 — 공식 VMA 진입 보정·다음 실제 연결
 
 [계약·관련303·실패 이력](../../design/first-vma-observation-preflight.md) · [검증](../../evidence/first-vma-observation-preflight-2026-10-23.json).
 공식 v2의 Root-Free 단독 허용 결함을 보정하고 기존 VMA 공개 ABI/current를 예약 전에 검사한다. v3 ALL/중앙 회계·Unknown 경계는 유지한다.13전체파일303수집/실행/통과·신규20·전체0·DB0·실제 cluster/GPU/source 작업0·새 코드 미설치다.

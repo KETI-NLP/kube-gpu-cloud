@@ -1,6 +1,11 @@
 # 06 — 환경·보존·실제 시험·장애 복구 인계
 
-## v0.829 후속 현재 — 공식 VMA 진입 보정·환경 경계
+## v0.829 후속 현재 — 후보891은 개발 호스트 /tmp에만 보존
+
+[정확 산출물·현재/실제 경계](../../design/vma-offline-startup-candidate.md) · [검증](../../evidence/vma-offline-startup-candidate-2026-10-23.json).
+고정 ARM891 후보는 `/tmp/gp-vma-frontier.8oapBQmT/capsule-arm64/inputs.tar`에 있고 실제 host에는 설치하지 않았다. 후보 prefix0671e649는 계산값일 뿐 생성/채택하지 않았다. 공식 startup은 현재 probe 소스를 packet으로 봉인하므로 이 보정만을 위한 중앙/host 재설치는 불필요하다. source4109/도구161/upstream1409·보존35DB/SQL/lock/원본·동결/서명 Raw/Gap·Unknown을 보존했고 실제 cluster/GPU/source365 반출0이다. 다음 실제 입력/window·독립 증거/위험 분리와 단회 공급을 현재 권한/영향 범위로 대조한다.
+
+## v0.829 후속 이력 — 공식 VMA 진입 보정·환경 경계
 
 [현재 구현·보존·다음 실제 조건](../../design/first-vma-observation-preflight.md) · [검증](../../evidence/first-vma-observation-preflight-2026-10-23.json).
 관련303통과는 로컬 TEST metadata/native/VMA와 원래 로컬 journal 회귀다. 기존 root-owned devsafe Python을 사용했고 production 소유자/current 검사를 낮추거나 실행파일을 chown하지 않았다. 실제 cluster/host/GPU/source·DB·Unknown/Credit/slot 변경0·새 코드 미설치·source365 반출0이다. 보존35DB/SQL001..064/uv.lock/원본11/동결45·기존 서명 Raw/Gap을 유지했다. 다음 실제 작업은 현재 권한·유효한 원래 실행창/적격 독립 증거·위험 분리와 정확한 산출물을 대조하며, 옛 S1 재구성/만료 reader 갱신으로 대신하지 않는다.

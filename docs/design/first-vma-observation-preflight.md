@@ -1,5 +1,7 @@
 # 공식 VMA 관측 진입과 예약 전 공개 ABI 검사
 
+후속 현재: [ARM891 offline 후보·startup 봉인](vma-offline-startup-candidate.md)에서 정확한 후보와 공식 packet 전달 경계를 검증했다. 사전검사 스크립트는 host capsule의 설치 파일이 아니라 현재 코드/SHA로 startup packet에 봉인한다. 아래 구현/303시험은 유지하며 실제 operator packet 전송·source/S1/GPU 수용은 여전히 미완료다.
+
 2026-10-23 KST · 기준 `6b47017` · v0.829 후속 · schema064.
 [검증](../evidence/first-vma-observation-preflight-2026-10-23.json) ·
 [기존 v2/v3 분리](first-observation-preflight.md) · [현재 상태](status.md).
@@ -58,7 +60,7 @@ chown하지 않고 기존 root-owned devsafe Python으로 위303건을 다시 �
 SHA `ef0ff32abcd3da22da64bb3ff27ced4a68e1593a09f8c487e521ddd24e4fa3d0`는
 61개 원문 참조와 collection/JUnit/phase/원래 종료코드·source/AST 대조를 결속한다.
 보존35DB·SQL001..064·uv.lock·원본11/동결45·기존 서명 Raw/Gap·Unknown/Credit/slot을 보존했다.
-실제 cluster/host/GPU/source 작업·source365 반출0이며 **새 사전검사 코드 미설치**다.
+실제 cluster/host/GPU/source 작업·source365 반출0이며 **보정 코드를 담은 실제 startup packet 전송 미수행**이다.
 
 ## 다음 필수 개발·시험
 
