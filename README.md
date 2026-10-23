@@ -2,7 +2,7 @@
 
 ## 현재 상태
 
-최신 [ARM891 offline 후보·startup 봉인](docs/design/vma-offline-startup-candidate.md)은 wheel7/의존31·whole frontend 후보와 AMD CLI27/추가 import6·startup 관련 **151수집/151실행/151통과**를 검증했다. 사전검사 소스는 host capsule이 아니라 공식 packet에 봉인한다. 후보 미설치·실제 source/S1/GPU 작업0이며 다음은 유효한 원래 실행창/독립 증거·위험 분리와 같은 source/Raw/ACK 실제 연결이다. 전체 현재 상태는 [status](docs/design/status.md)를 따른다. **첫 배포판 미완료**다.
+최신 [Spark GPU reset 단절·복구 인계](docs/design/spark-gpu-reset-interruption.md): 사용자 승인된 reset1회 시도 후 실제 terminal 없이 Spark Ready Unknown·SSH timeout이다. 서비스/operand 원복 미확인·현장 확인 요청 상태이며 추가 reset·자동 reboot는 하지 않았다. 중앙 core4/parent/Secret은 사후 API 조회에서 유지됐다. 먼저 현장 복구·GPU/서비스/스토리지 영향·원래 operand 라벨 원복을 검증한다. 이후 P1 실제 source/S1/Raw/ACK·독립 증거/정산→동일P2→P3를 잇는다. 이번 pytest/전체/DB0이며 상세는 [status](docs/design/status.md)를 따른다. **첫 배포판 미완료**다.
 
 앞선 [권한 catalog/실제 사본 로컬 복원 대조](docs/design/pilot-database-privilege-audit.md)는 owner·ACL·기본 ACL과 공식 CLI를 기존 복구 경로에 연결했다. 관련 **고유189수집/189통과**(신규42)·전체0이며 원시192수집=주189(186통과/3TLS skip)+같은 소스 보완3통과다. 실제 current catalog와 보존064 사본의 로컬 복원/재시작·역할5/149지문 일치·원래 제품/Credit/Unknown 보존을 수용했다. [검증](docs/evidence/pilot-database-privilege-audit-2026-10-23.json).
 

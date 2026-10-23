@@ -1,6 +1,12 @@
 # 05 — 개발·시험·빌드·증거 기록 실행 안내
 
-## v0.829 후속 현재 — 고정 후보/공식 startup 관련151
+## v0.829 후속 현재 — Spark reset 수용 실패·전송 exit0 오인 금지
+
+[실제 결과·원래 terminal·다음 시험](../../design/spark-gpu-reset-interruption.md) · [검증](../../evidence/spark-gpu-reset-interruption-2026-10-23.json).
+4개 driver의 run218+별도exec1=219 cluster 명령 exit0·단회 reset intent1이지만 reset/health/restore terminal0개, 실제 driver exit1·SSH255다. stop3개 성공 뒤 Spark Ready Unknown이므로 backend 수용 실패·결과 미확정이다.251참조 감사·운영 script2개 문법 검사는 pytest가 아니다. **이번 pytest 수집0/실행0/통과0·전체0·DB/새PG0·과거151/303 합산0**이다. source4111은 문서 갱신 전까지 동일했다.
+현장 복구 뒤 실제 boot/driver/건강·서비스/스토리지/중앙 제품과 원래 라벨 원복/operand Ready를 먼저 검증한다. reset 재시도·새 boot의 옛 receipt 채택·Unknown 해제 금지다. 다음 P1 실제 source/S1/Raw/ACK·적격 독립 증거/GPU 정산→동일P2→P3/최종 전수/RC는 남는다.
+
+## v0.829 후속 이력 — 고정 후보/공식 startup 관련151
 
 [실행 범위·산출물·감사](../../design/vma-offline-startup-candidate.md) · [검증](../../evidence/vma-offline-startup-candidate-2026-10-23.json).
 기존5전체 TEST 파일151수집/151실행/151통과·453phase·JUnit13.624초·원래 pytest/driver exit0·실패/오류/skip0·경고2·신규0·직전303 합산0·전체0·DB 시험0이다. source4109 동일이다. 공식 offline ARM891 후보45artifact·wheel7/의존31 SHA와 AMD CLI27/import42·추가 fresh import6을 별도 검증했다. CLI/import를 pytest 수에 더하지 않는다. 코드-only packet 전송/실제 ARM·cluster·source/S1·GPU0이다. 다음은 같은 원래 실행창의 실제 source/Raw/archive/headACK/재전송/current이며 이 후보 검증을 실제 수용으로 쓰지 않는다.

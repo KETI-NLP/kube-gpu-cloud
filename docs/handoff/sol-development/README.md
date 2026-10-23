@@ -1,6 +1,11 @@
 # GPT-5.6-Sol High 개발 인계서
 
-## v0.829 후속 현재 — ARM891 offline 후보와 startup 봉인
+## v0.829 후속 현재 — Spark reset 단절·현장 복구 인계
+
+[최신 결과·미원복 상태·다음 복구/개발/시험](../../design/spark-gpu-reset-interruption.md) · [검증](../../evidence/spark-gpu-reset-interruption-2026-10-23.json).
+사용자 승인된 공식 GPU reset1회 시도에서 terminal/health/원복 없이 스트림이 끊겼고 Spark Ready Unknown·SSH timeout이다. 전송 exit0은 성공이 아니며 driver exit1이다. operand 라벨3개 false·서비스 restart 미확인·현장 확인 요청 상태다. 추가 reset/자동 reboot/직접 sysfs·bus/driver 변경0·중앙 core4/parent/Secret은 사후 API에서 유지됐다. 우선 현장 복구·실제 boot/GPU/서비스/스토리지 영향·원래 라벨 CAS 원복/Ready를 검증하고 P1 source/S1/Raw/ACK·독립 증거/정산→동일P2→P3를 잇는다. 신규 pytest/전체/DB0·첫 배포판 미완료다.
+
+## v0.829 후속 이력 — ARM891 offline 후보와 startup 봉인
 
 [최신 산출물·151건·다음 개발/시험](../../design/vma-offline-startup-candidate.md) · [검증](../../evidence/vma-offline-startup-candidate-2026-10-23.json).
 공식 ARM891 후보/whole frontend·AMD offline CLI27·추가 import6·startup 봉인 관련151수집/실행/통과다. 사전검사 코드는 host capsule이 아니라 공식 packet에 현재 코드/SHA로 전달한다. 후보 미설치·실제 ARM/source/S1/GPU0이며 다음은 실제 operator 입력/원래 실행창·독립 증거/위험 분리와 같은 source/Raw/ACK 실제 연결이다. GPU 정산·다중노드/동일P2/P3·**첫 배포판은 미완료**다.

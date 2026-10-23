@@ -1,6 +1,12 @@
 # 06 — 환경·보존·실제 시험·장애 복구 인계
 
-## v0.829 후속 현재 — 후보891은 개발 호스트 /tmp에만 보존
+## v0.829 후속 현재 — Spark 현장 복구 필요·operand3 중지 상태
+
+[정확 대상·미원복 상태·복구 순서](../../design/spark-gpu-reset-interruption.md) · [검증](../../evidence/spark-gpu-reset-interruption-2026-10-23.json).
+승인된 공식 reset1회 intent 뒤 실제 terminal 없이 Spark Ready Unknown·10.1.92.13 SSH timeout이다. 자동 reboot·직접 sysfs/bus reset·driver 교체·추가 reset은 하지 않는다. 현장 화면/전원·복구 결과를 사용자에게 요청했다. gdm/Ollama/persistenced는 마지막 확인에서 inactive이며 restart 미확인이다. device-plugin/GFD/DCGM exporter의 원래 true 라벨3개는 현재 false·원복 미시도다. root-owned 원래 명령·UID/RV·운영 이력은 `/tmp/gp-spark-reset.iMNJsIQl`에 보존했다.
+접근 복구 후 실제 boot/driver/GPU·RKE2/스토리지/제품 영향을 확인하고 필요한 서비스 원복과 원래 라벨 CAS/operand3 Ready를 검증한다. 과거 reported boot·Pod 부재·새 부팅을 원래 handle/물리 반환/fence로 쓰지 않는다. 중앙 core4/parent/Secret 사후 API 보존은 확인했지만 DB/volume 무결성 수용은 아니다. 보존35DB/SQL/lock·역사 원문 변경0·source365 반출0·새 DB/ARM891 설치0이다.
+
+## v0.829 후속 이력 — 후보891은 개발 호스트 /tmp에만 보존
 
 [정확 산출물·현재/실제 경계](../../design/vma-offline-startup-candidate.md) · [검증](../../evidence/vma-offline-startup-candidate-2026-10-23.json).
 고정 ARM891 후보는 `/tmp/gp-vma-frontier.8oapBQmT/capsule-arm64/inputs.tar`에 있고 실제 host에는 설치하지 않았다. 후보 prefix0671e649는 계산값일 뿐 생성/채택하지 않았다. 공식 startup은 현재 probe 소스를 packet으로 봉인하므로 이 보정만을 위한 중앙/host 재설치는 불필요하다. source4109/도구161/upstream1409·보존35DB/SQL/lock/원본·동결/서명 Raw/Gap·Unknown을 보존했고 실제 cluster/GPU/source365 반출0이다. 다음 실제 입력/window·독립 증거/위험 분리와 단회 공급을 현재 권한/영향 범위로 대조한다.

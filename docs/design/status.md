@@ -1,4 +1,14 @@
-# v0.829 후속 현재 — ARM891 offline 후보·공식 startup 봉인 검증
+# v0.829 후속 현재 — Spark 단회 reset 중 접속 단절·현장 복구 필요
+
+[실제 결과·미원복 상태·복구 순서](spark-gpu-reset-interruption.md) · [검증](../evidence/spark-gpu-reset-interruption-2026-10-23.json).
+
+사용자 승인 범위에서 Spark의 GPU operand3 라벨을 UID/RV CAS로 중지하고 gdm/Ollama/persistenced stop3개 exit0·inactive를 확인한 뒤 공식 GPU reset1회를 시도했다. **reset 반환값·health·서비스 원복 terminal 없이 스트림이 끊겼고 Spark Ready Unknown·SSH timeout/exit255**다. 전송 exit0을 성공으로 쓰지 않아 유지보수 driver는 exit1이다. kernel panic/전원/재부팅 원인은 미확정이며 현장 확인을 요청했다. reset 재시도·자동 reboot·직접 sysfs/bus reset·driver 변경0이다.
+
+세 operand 라벨은 마지막 조회에서 false·서비스/operand 원복 미확인이다. 중앙 core4 원래 UID/spec/Ready1·parent/Secret은 사후 API 조회에서 유지됐다. Rancher는 외부6 Ready·Longhorn은 외부22 Ready/Spark4 stale 가능이며 데이터/volume/DB 무결성 수용은 아니다.4개 driver의 run218+별도exec1=219명령 exit0과 실제 유지보수 실패를 구분한다. **신규 pytest 수집0/실행0/통과0·전체0·DB0**,251참조 감사·작업 전후 source4111 동일이다. DB/PVC·Unknown/Credit·source 직접 쓰기0·source365 반출0·ARM891 설치0이다.
+
+다음은 **현장 Spark 복구→실제 boot/driver/GPU·서비스/RKE2/스토리지/제품 확인→원래 세 라벨 CAS 원복/operand Ready**다. 이 reset backend는 미수용이며 옛 Unknown 해제/fence로 쓰지 않는다. 복구 뒤 P1-O3/R2 원래 실행창·독립 증거/위험 분리→같은 source/S1/Raw/archive/headACK·GPU 비영 정산/다중노드→동일P2→P3/최종 전수/RC를 잇는다. **첫 배포판 미완료**다.
+
+# v0.829 후속 이력 — ARM891 offline 후보·공식 startup 봉인 검증
 
 [산출물·공급 경계·다음 개발/시험](vma-offline-startup-candidate.md) · [검증](../evidence/vma-offline-startup-candidate-2026-10-23.json).
 

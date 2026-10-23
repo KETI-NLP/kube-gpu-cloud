@@ -1,6 +1,11 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
-## v0.829 후속 현재 — 공급 위치 구분·불필요 재배포 방지
+## v0.829 후속 현재 — 실제 reset backend 미수용·복구 우선
+
+[실제 실패·다음 복구/개발/시험](spark-gpu-reset-interruption.md) · [검증](../evidence/spark-gpu-reset-interruption-2026-10-23.json).
+승인된 Spark 한정 operand3/서비스3 중지 뒤 공식 reset1회에서 반환·health·원복 terminal을 얻지 못했다. Ready Unknown·SSH timeout이며 전송 exit0을 성공으로 쓰지 않고 driver exit1로 거절했다. 추가 reset/sysfs/bus/자동 reboot·회계/Unknown 변경0이다. 해당 backend를 제품 권위로 구현/활성화하거나 같은 시험을 반복하지 않는다. 현장 복구→실제 GPU/서비스/스토리지/제품 확인·원래 라벨 CAS 원복이 우선이다. 이후 기존 P1 원래 실행창/source-S1-Raw-ACK·독립 증거/GPU 정산→동일P2→P3를 잇는다. 신규 pytest/전체/DB0·**첫 배포판 미완료**다.
+
+## v0.829 후속 이력 — 공급 위치 구분·불필요 재배포 방지
 
 [후보·151건·다음 개발/시험](vma-offline-startup-candidate.md) · [검증](../evidence/vma-offline-startup-candidate-2026-10-23.json).
 공식 사전검사 보정은 startup packet의 현재 소스/SHA 봉인으로 전달하며 host capsule/중앙 image 재배포와 구분한다. 미공급 clone을 포함한 ARM891 후보는 기존 공식 offline 경로로 조립·AMD 설치/CLI27·startup151통과를 검증했지만 실제 설치/source 수용은 아니다. 완료 공급을 반복하지 않고 유효한 원래 window/독립 증거·위험 분리와 같은 source/S1/Raw/ACK 실제 연결을 다음으로 유지한다. 새 권위/회계기·Unknown 우회0·**첫 배포판 미완료**다.

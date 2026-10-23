@@ -1,6 +1,12 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
-## v0.829 후속 현재 — 후보891/봉인 준비 완료·다음 실제 원래 실행창
+## v0.829 후속 현재 — Spark reset 단절·복구 우선
+
+[실제 실패·복구 순서](../../design/spark-gpu-reset-interruption.md) · [검증](../../evidence/spark-gpu-reset-interruption-2026-10-23.json).
+승인된 operand3 라벨 CAS/서비스3 stop 뒤 공식 reset1회에서 terminal 없이 스트림이 끝났다. Spark Ready Unknown·SSH timeout이며 reset 성공/실패 반환값·서비스/operand 원복은 미확인이다. 전송 exit0과 driver exit1을 구분하며 추가 reset/자동 reboot0·중앙 core4 UID/spec/Ready/parent/Secret은 사후 조회에서 유지됐다. 라벨3개는 false다. 신규 pytest/전체/DB0·제품 코드 변경0이다.
+다음은 **현장 복구→실제 boot/driver/GPU·서비스/RKE2/스토리지/제품 영향 확인→원래 라벨 CAS 원복/3개 Ready**다. 이후 P1-O3/R2의 원래 실행창/적격 독립 증거·위험 분리→같은 source/S1/Raw/archive/headACK/재전송/current→실제 GPU 정산/다중노드→동일P2→P3 복구/전수/RC다. 재부팅/접속 단절을 fence·옛 Unknown 해제로 쓰지 않는다. **첫 배포판 미완료**다.
+
+## v0.829 후속 이력 — 후보891/봉인 준비 완료·다음 실제 원래 실행창
 
 [산출물·151건 회귀·다음 개발/시험](../../design/vma-offline-startup-candidate.md) · [검증](../../evidence/vma-offline-startup-candidate-2026-10-23.json).
 ARM891/wheel7/의존31/whole frontend 후보와 AMD CLI27·추가 import6·공식 startup 봉인 회귀151수집/실행/통과를 완료했다. 이전303 합산0·전체0·후보 미설치·실제 ARM/source/S1/GPU 작업0이다. 사전검사 소스는 host 설치가 아니라 현재 startup packet에 봉인한다.
