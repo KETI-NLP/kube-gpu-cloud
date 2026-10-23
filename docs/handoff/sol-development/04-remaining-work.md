@@ -1,6 +1,13 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
-## v0.829 후속 현재 — 897파일 offline·중앙 image 준비 / 관련312 통과
+## v0.829 후속 현재 — 실제 노드 image·CPU 수용 / 관련351 통과
+
+[실제 공급·경계·다음 개발/시험](../../design/context-central-node-import.md) · [검증](../../evidence/context-central-node-import-2026-10-24.json).
+기존 schema064·runtime4역할/5역할 ACL을 읽기 검증했고 새 image를 workstation1에 반입했다. 공식 CPU smoke의 marker/새 image ID·exit0/restart0과 임시 UID5개 부재를 수용했다. artifact ACK는 source/S1 ACK나 물리 권위가 아니다. 제품4개는 기존 이미지·Secret/DB/parent 보존·롤아웃0이다.
+관련 **6전체파일351수집/351실행/351통과**·1053phase·원래exit0/JUnit327.034초·source4180동일·새/tmpPG 정리/잔여0이다. 초기 adapter 역할1실패·즉시부재 가정2실패·추가빈정리 거절을 보존하며 전체전수0/이전312 합산0이다.
+다음 **P1-O3/R2**는 새 current guard의 공식 Secret+제품4개 CAS 전환·Ready/image/API/worker·보존 검증이다. 이미064인 migrate/bootstrap·완료한 uncordon/RW3/반입을 반복하지 않는다. 별도 비장착 BPF 승인은 미수신·우회0이다. 적격 독립 backing/end/fence와 같은 실제 source/S1/Raw/headACK/비영GPU 중앙정산/다중노드→동일P2→P3 복구/무결성/RPO-RTO/최종전수/RC가 남고 **첫 배포판 미완료**다.
+
+## v0.829 후속 이력 — 897파일 offline·중앙 image 준비 / 관련312 통과
 
 [공급 계약·실제 경계·다음 개발과 시험](../../design/context-offline-central-supply.md) · [검증](../../evidence/context-offline-central-supply-2026-10-24.json).
 

@@ -2,6 +2,11 @@
 
 ## 현재 상태
 
+[현재 실제 공급·다음 개발/시험](docs/design/context-central-node-import.md) · [검증](docs/evidence/context-central-node-import-2026-10-24.json).
+기존 schema064·runtime4역할 읽기 검증과 새 image의 workstation1 반입·공식 CPU marker/image 검증·임시 UID5개 정리를 완료했다. 관련6전체파일351수집/실행/통과·1053phase·원래exit0·새/tmpPG 정리이며 전체전수0/이전312 합산0이다. 제품4개·DB/Secret/parent는 기존 상태다. 다음 P1-O3/R2는 새 current guard의 공식4개 CAS 전환/API·worker·보존 검증이며 migrate/bootstrap 반복0이다. 실제 독립 물리 권위·같은 source/S1/GPU 비영정산/다중노드→동일P2/P3/최종전수/RC는 남아 **첫 배포판 미완료**다.
+
+직전 공급 준비 시점의 기록:
+
 [공급 계약·실제 경계·다음 개발과 시험](docs/design/context-offline-central-supply.md) · [검증](docs/evidence/context-offline-central-supply-2026-10-24.json).
 
 동일 제품897파일을 wheel7·AMD/ARM native 각3개·공식 V6 캡슐과 새 중앙 후보 image에 공급했다. AMD 새 offline 환경과 격리 image에서 각각 CLI27/import42/복구help3을 검증했고 image의 문맥15모듈 SHA·39frame 형식도 확인했다. 실행 클러스터 반입·설치·롤아웃·새 BPF/source/GPU/DB 변경은0이다.
