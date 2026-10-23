@@ -1,4 +1,12 @@
-# v0.829 후속 현재 — root ALL 기능 대조·독립 증거/수용 범위 잔여
+# v0.829 후속 현재 — 승인 방향 착수·GB10 client 후보 구현/실제 미적격
+
+[구현·실제 지점 확인·분리 설계·다음 개발/시험](gb10-locked-client-candidate.md) · [검증](../evidence/gb10-locked-client-candidate-2026-10-23.json).
+
+기존 pilot 보존·위험 분리 새 수용/GB10 독립 backend 방향 승인을 반영했다. 원래 RM 순회의 필터 전 client 건수 후보를 구현했고 관련7파일 **321수집/321실행/321통과**(신규104)·전체0·source4035 동일·새 /tmp fixture teardown 성공이다. 초기95/runner 수집269·실행0/오류2는 합산0·원래 기록 보존이다. 실제 Spark의 후보 세 함수는 trace 가능 목록 일치0개로, hook/BPF/perf·새 census/GPU ioctl0·권한/서비스/DB/Unknown 변경0이다. 로컬 구현을 현재 GB10 반환 backend 수용으로 세지 않는다.
+
+다음은 P1-O3/R2의 **이미 검증된 공개 wrapper 범위에서** 원래 client/객체/backing/FD-VMA·GSP/end/fence 수집 지점을 선정·연결하고, 승인된 새 대상의 물리/제어/예산 분리를 구체화하는 것이다. 미지원 세 hook·같은 ALL/서비스 중지·방향 승인 요청을 반복하지 않는다. 새 namespace/DB부터 만들어 Unknown을 우회하지 않는다. 실제 LWS/GPU 비영 중앙 정산·지원 다중노드/P2 live→P3 운영 공동 복구/동시·in-flight·최종 전수/runbook/RC와 **첫 배포판은 미완료**다.
+
+# v0.829 후속 이력 — root ALL 기능 대조·독립 증거/수용 범위 잔여
 
 [현재 root 기능 대조·실패 보존·다음 조건](spark-headless-quiesce-acceptance.md) · [검증](../evidence/spark-headless-quiesce-acceptance-2026-10-23.json).
 

@@ -1,6 +1,14 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
-## v0.829 후속 현재 — 현재 root ALL 기능과 독립 수용 조건 구분
+## v0.829 후속 현재 — 승인 방향 구현·미지원 hook 제외·다음 P1
+
+[구현/분리 설계·실제 미적격·다음 개발/시험](../../design/gb10-locked-client-candidate.md) · [검증](../../evidence/gb10-locked-client-candidate-2026-10-23.json).
+
+위험 분리 새 수용/GB10 독립 backend 방향은 승인됐다. 필터 전 client 순회 건수 후보2모듈·관련321수집/실행/통과(신규104)·전체0을 완료했다. 실제 Spark의 후보 세 함수는 trace 가능 목록 일치0으로 현재 loader 미적격·hook/BPF/perf/census/GPU ioctl0이다. 기존 pilot/DB/PVC/Unknown·원문·기존 RM-only 거절은 보존하며 반환 backend 완료가 아니다.
+
+다음 P1-O3/R2는 이미 검증된 공개 wrapper의 원래 client/객체/backing/FD-VMA·GSP/end/fence 경로 선정/연결과 구체 물리/제어/예산 분리다. 미지원 세 함수 attach·같은 root ALL/서비스 중지·방향 승인 질문을 반복하지 않는다. 실제 분리 전에 새 namespace/DB/tenant/LWS를 만들지 않으며 과거 hold를 해제하지 않는다. 이후 실제 동일 LWS/GPU 비영 중앙 정산·다중노드/P2 live→P3 운영 공동 복구/동시·in-flight·최종 전수/runbook/RC다. 첫 배포판 미완료다.
+
+## v0.829 후속 이력 — 현재 root ALL 기능과 독립 수용 조건 구분
 
 [현재 root 기능 대조·실패/의미·다음 조건](../../design/spark-headless-quiesce-acceptance.md) · [검증](../../evidence/spark-headless-quiesce-acceptance-2026-10-23.json).
 

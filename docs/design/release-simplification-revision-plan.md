@@ -1,6 +1,12 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
-## v0.829 후속 현재 — 원래 복구/수용 범위와 GB10 증거 호환성 분리
+## v0.829 후속 현재 — 승인 방향 구현 착수·실제 미적격을 숨기지 않음
+
+[후보 구현·실제 지점 적격성·분리 설계·다음 작업](gb10-locked-client-candidate.md) · [검증](../evidence/gb10-locked-client-candidate-2026-10-23.json).
+
+기존 pilot 보존·위험 분리 새 수용/GB10 독립 backend 방향 승인은 완료됐다. 기존 owned FD/current/miss/정리와 RM probe를 재사용한 bounded client 순회 건수 후보·관련321통과(신규104)/전체0다. 실제 Spark 후보 세 함수는 trace 가능 목록 일치0이므로 설치/실행하지 않았다. 조건을 더 추가하거나 미지원 지점을 강행하지 않으며 이 후보를 반환 backend 완료로 표시하지 않는다. 물리/제어/예산 분리와 원래 공개 wrapper의 client/객체/backing/FD-VMA·GSP/end/fence 경로 연결을 다음 P1 작업으로 유지한다. 동일 방향 재승인·ALL/서비스 중지·새 설치 우회 반복0·첫 배포판 미완료다.
+
+## v0.829 후속 이력 — 원래 복구/수용 범위와 GB10 증거 호환성 분리
 
 [현재 root 대조·경계·다음 조건](spark-headless-quiesce-acceptance.md) · [검증](../evidence/spark-headless-quiesce-acceptance-2026-10-23.json).
 

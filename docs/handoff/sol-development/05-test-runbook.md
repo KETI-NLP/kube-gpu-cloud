@@ -1,6 +1,14 @@
 # 05 — 개발·시험·빌드·증거 기록 실행 안내
 
-## v0.829 후속 현재 — catalog/로컬 복원·관련 고유189
+## v0.829 후속 현재 — GB10 순회 후보·관련321/실제 지점 미적격
+
+[구현·한계·다음 개발/시험](../../design/gb10-locked-client-candidate.md) · [검증](../../evidence/gb10-locked-client-candidate-2026-10-23.json).
+
+관련7파일321수집/321실행/321통과(신규104/기존217)·963phase·JUnit245.241초·실패/오류/skip0·경고2·원래 pytest/driver exit0다. `/tmp/gp-rm-locked-fixed.XfgDkmF7`의 command/collection/phases/JUnit/source4035 전후 일치·새 /tmp fixture teardown 성공/pidfile0·감사79ca1418/raw1478/직전81·도구161 보존을 대조했다. 초기95는 합산0이다. 앞선 `-I` runner의 scripts 경로 누락은269수집/실행0·수집 오류2/exit2로 보존했고 경로만 보정한 새 runner에서 수용했다. 전체 프로젝트 수집/실행0·35DB 접촉0이다.
+
+새104는 바이트코드/syscall·재시작 모델과 실제 로컬 thread/fork 시험이며 native kernel verifier/GPU 수용이 아니다. 실제 Spark 확인은 root/현재 boot/driver/namespace/helper/권한과 후보 세 함수의 trace 가능 목록0개뿐이다. hook/BPF/perf/census/GPU ioctl0·DB149/Unknown180 이번 재조회0이다. 다음은 미지원 세 함수를 제외한 공개 wrapper 기반 원래 client/객체/backing/FD-VMA·GSP/end/fence 선정/연결과 구체 위험 분리→실제 P1/P2/P3 수용이다.
+
+## v0.829 후속 이력 — catalog/로컬 복원·관련 고유189
 
 [공식 CLI·범위·실제 입력/로컬 구분](../../design/pilot-database-privilege-audit.md) · [검증](../../evidence/pilot-database-privilege-audit-2026-10-23.json).
 

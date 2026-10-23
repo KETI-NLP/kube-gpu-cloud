@@ -1,0 +1,84 @@
+{
+  "base_commit": "3fb92078800fef21c3682612df881a28006dd650",
+  "schema": 64,
+  "scope": "approved risk-isolated prospective acceptance and independent GB10 evidence direction; bounded collector candidate and actual read-only hook eligibility",
+  "implementation": {
+    "new_agent_modules": 2,
+    "new_TEST_files": 2,
+    "fixed_own_thread_hooks_in_candidate": 5,
+    "ephemeral_maps_in_candidate": 3,
+    "owned_observation_FDs_in_candidate": 18,
+    "max_sweeps": 8,
+    "max_completed_clients_per_sweep": 256,
+    "max_pointer_cell_read_bytes_including_rejected_overflow": 16448,
+    "client_contents_or_pointer_export": false,
+    "client_or_cell_duplicates_rejected": true,
+    "cross_sweep_pointer_lifetime_identity_claimed": false,
+    "new_accountant_or_journal_or_SQL_or_CLI": false,
+    "existing_RM_only_physical_denial_preserved": true,
+    "complete_GPU_inventory_or_source_or_physical_authority": false,
+    "runtime_or_release_source_integration": false
+  },
+  "actual": {
+    "current_node_boot_helper_spec_image_container_and_exec_permissions_checked": true,
+    "boot": "740756ad-e5bb-4547-8f43-85c3dba85604",
+    "driver": "580.178.04",
+    "root_ARM64_initial_PID_namespace_checked": true,
+    "available_filter_functions_exact_matches": {
+      "gpuGetProcWithObject_IMPL": 0,
+      "serverutilGetFirstClientUnderLock": 0,
+      "serverutilGetNextClientUnderLock": 0
+    },
+    "loader_eligibility_met": false,
+    "function_nonexistence_or_actual_attach_denial_claimed": false,
+    "actual_BPF_perf_or_hook_installations": 0,
+    "native_census_runs": 0,
+    "GPU_ioctls": 0,
+    "new_host_RBAC_CAP_mount_Pod_DB_or_Unknown_changes": 0,
+    "prior_DB149_Unknown180_not_requeried_this_turn": true,
+    "wheel_image_build_import_or_rollout": 0,
+    "physical_or_fence_or_accounting_authority": false,
+    "preflight_exit": 0
+  },
+  "related": {
+    "files": 7,
+    "collected": 321,
+    "executed": 321,
+    "passed": 321,
+    "new": 104,
+    "existing": 217,
+    "phases": 963,
+    "junit_seconds": 245.241,
+    "failed": 0,
+    "errors": 0,
+    "skipped": 0,
+    "warnings": 2,
+    "original_pytest_exit": 0,
+    "original_driver_exit": 0,
+    "source_files_unchanged": 4035,
+    "fresh_tmp_PostgreSQL_teardown_passed_and_pidfiles_zero": true,
+    "native_kernel_verifier_or_GPU_acceptance_claimed": false
+  },
+  "excluded_runs": {
+    "candidate95_not_added": true,
+    "initial_scripts_import_collection_error": {
+      "collected": 269,
+      "executed": 0,
+      "collection_errors": 2,
+      "exit": 2,
+      "raw_preserved": true
+    }
+  },
+  "whole": {"collected": 0, "executed": 0},
+  "audit": {
+    "path": "/tmp/gp-rm-locked-fixed.XfgDkmF7/audit-result.json",
+    "sha256": "79ca14185f13a0583096b212b36cb36bb7479e4ecc040fabbdbd6329317f8dc7",
+    "raw_references": 1478,
+    "initial_failed_references": 13,
+    "candidate_references": 5,
+    "prior81_and_tools161_preserved": true
+  },
+  "next": "P1-O3/R2: exclude these unsupported hooks from actual Spark path; qualify an original public-wrapper client/object/backing/FD-VMA and independent fence path; concretize physical/control/budget isolation before new acceptance; then nonzero actual LWS/GPU accounting/multinode, P2 live journey and P3 operational recovery/full regression/RC",
+  "GB10_release_backend_accepted": false,
+  "first_release_complete": false
+}

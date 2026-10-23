@@ -1,6 +1,12 @@
 # GPT-5.6-Sol High 개발 인계서
 
-## v0.829 후속 현재 — 현재 catalog/실제 사본 로컬 복원 대조
+## v0.829 후속 현재 — 승인 방향 착수·GB10 후보 구현/실제 미적격
+
+[구현·분리 설계·실제 경계·다음 개발/시험](../../design/gb10-locked-client-candidate.md) · [검증](../../evidence/gb10-locked-client-candidate-2026-10-23.json).
+
+기존 pilot 보존/위험 분리 새 수용과 GB10 독립 backend 방향은 승인됐다. bounded client 순회 건수 후보2모듈·관련321수집/실행/통과(신규104)/전체0다. 실제 Spark 후보 세 함수는 trace 가능 목록 일치0으로 hook/실행하지 않았다. 새 권한·DB·Unknown·기존 물리 gate 변경0·현재 GB10 반환 backend 수용은 아니다. 다음은 미지원 세 함수를 제외한 원래 공개 wrapper의 client/객체/backing/FD-VMA·GSP/end/fence 연결과 물리/제어/예산 분리다. 같은 방향 승인·ALL/서비스 중지를 반복하지 않는다. 실제 LWS/GPU 비영 정산·다중노드/P2 live·P3 운영/최종 전수/RC와 **첫 배포판은 미완료**다.
+
+## v0.829 후속 이력 — 현재 catalog/실제 사본 로컬 복원 대조
 
 [구현·실제 결과·다음 개발/시험](../../design/pilot-database-privilege-audit.md) · [검증](../../evidence/pilot-database-privilege-audit-2026-10-23.json).
 
