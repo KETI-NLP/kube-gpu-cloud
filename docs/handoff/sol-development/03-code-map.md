@@ -1,6 +1,12 @@
 # 03 — 코드·시험 수정 위치 지도
 
-## v0.829 후속 현재 — 정확 Raw 복구 회귀의 수정 위치
+## v0.829 후속 현재 — 원래 사용자 mapping 계보의 수정 위치
+
+[계약/증거/다음 작업](../../design/mapping-context-user-ancestry.md) · [검증](../../evidence/mapping-context-user-ancestry-2026-10-24.json).
+
+[계보 helper](../../../packages/agent/src/gpu_platform_agent/runtime_rm_user_vmas.py)의 MappingAncestry/mapping_ancestry는 같은 inventory의 원래 객체만 최대256행 안에서 따라간다. [기존 사용자 선택](../../../packages/agent/src/gpu_platform_agent/runtime_rm_user_tasks.py)의 MappingContextUserView에만 같은 호출의 resource 참조를 추가한다. [신규38시험](../../../tests/test_mapping_context_ancestry.py)과 [기존 S1/COMMIT 시험](../../../tests/test_user_mapping_context_window.py)을 보강했고 관련209통과·wire/native/SQL/lock/회계기 변경0이다. 실제 독립 backend/같은 source-S1/GPU정산은 P1-O3/R2 필수 잔여다.
+
+## v0.829 후속 이력 — 정확 Raw 복구 회귀의 수정 위치
 
 [신규 시험](../../../tests/test_mapping_context_raw_recovery.py) · [계약/결과/다음 작업](../../design/context-raw-cold-recovery.md) · [검증](../../evidence/context-raw-cold-recovery-2026-10-24.json).
 기존 ObservationOutbox/ObservationRemote·API/archive·공식 CLI를 그대로 사용한다. Raw 해시/offset 선택·loopback HTTP 응답 유실·두 cold CLI GET barrier·철회/archive 실패·비영 hold 보존의10사례만 추가했다. 제품/SQL/lock/새 회계기 변경0·관련6전체파일62통과·실제 source/S1/물리/GPU 정산은 P1-O3/R2 필수 잔여다.

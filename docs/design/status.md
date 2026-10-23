@@ -1,4 +1,14 @@
-# v0.829 후속 현재 — 정확 Raw 조각 cold 복구·관련62 통과(로컬)
+# v0.829 후속 현재 — 사용자 mmap·자식 VMA 계보 연결·관련209 통과(로컬)
+
+[구현·증거 경계·다음 개발/시험](mapping-context-user-ancestry.md) · [검증](../evidence/mapping-context-user-ancestry-2026-10-24.json).
+
+기존 Raw COMMIT/user 선택 경로에서 같은 원래 mmap·joint 부모·문맥과 같은 호출의 ResourceLink를 연결했다. 다른 decode의 동등 객체/원래 부모 재연결/cycle은 거절하고, 미확인 부모·문맥·NULL·pending·free와 기존 unresolved를 보존한다. 새로운 source/회계기·물리 권위0이다.
+
+같은4190 SHA의 겹치지 않는 **12전체파일209수집/209실행/209통과(신규38)**·627phase·원래 두exit0이다. 순수 해석193과 로컬 S1/held-user/기존35·37 호환16을 구분한다. context S1 fixture의 joint 표는 비어 있으므로 자식 계보 합성시험을 실제 자식 kernel capture로 합치지 않는다. 정적4/타입2 통과·전체 프로젝트 전수/새PG/실제 cluster/source-S1/GPU 수용0이다.
+
+현재897 payload 중 제품2모듈만 기존37a3a524 설치물과 다르며 새 빌드/공급/설치/롤아웃0이다. 다음 **P1-O3/R2**는 적격 독립 allocation/backing/공유·위임/deferred/GSP/end/fence·같은 실제 사용자/source/S1/Raw/archive/headACK/유실·재전송·재시작/current·비영GPU 중앙정산/다중노드다. 별도 비장착 BPF scope 승인은 미수신·우회0이다. 완료 uncordon/RW3/공급·중앙 전환/Raw 유실 행렬 반복0이며 동일P2→P3 무결성/공동복구/RPO-RTO/최종전수/RC·**첫 배포판 미완료**다.
+
+# v0.829 후속 이력 — 정확 Raw 조각 cold 복구·관련62 통과(로컬)
 
 [계약·검증 수준·다음 개발/시험](context-raw-cold-recovery.md) · [검증](../evidence/context-raw-cold-recovery-2026-10-24.json).
 

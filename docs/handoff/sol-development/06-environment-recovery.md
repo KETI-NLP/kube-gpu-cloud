@@ -1,6 +1,12 @@
 # 06 — 환경·보존·실제 시험·장애 복구 인계
 
-## v0.829 후속 현재 — Raw ACK 유실의 로컬 복구 경계
+## v0.829 후속 현재 — 사용자 계보 재해석과 실제 복구의 경계
+
+[구현·검증 수준·다음 개발/시험](../../design/mapping-context-user-ancestry.md) · [검증](../../evidence/mapping-context-user-ancestry-2026-10-24.json).
+
+cold Python2개는 같은 합성 Raw를 각각 원래 객체 graph로 재해석했다. 과거 객체/cache를 현재 source·권위로 채택하지 않는다. 로컬 S1 holder 상실 시 view를 거절하고 Raw/Gap을 보존했으며 관련209통과·전체전수/새PG/실제 cluster/source365/Unknown 변경0이다. 개발897 payload 중2모듈은 기존 설치물과 다르며 새 설치/롤아웃0이다. workstation2 uncordon/원래 두 volume healthy/RW3는 이미 완료한 이력으로 반복하지 않는다. 실제 P1 독립 backend·같은 사용자 GPU 정산/다중노드→동일P2/P3 공동복구·무결성/RPO-RTO/최종전수/RC는 미완료다.
+
+## v0.829 후속 이력 — Raw ACK 유실의 로컬 복구 경계
 
 [복구 계약·실제/로컬 구분·다음 개발/시험](../../design/context-raw-cold-recovery.md) · [검증](../../evidence/context-raw-cold-recovery-2026-10-24.json).
 commit 후 ACK 유실은 원래 outbox·자격·영수증 조회로 재개한다. source 철회401/archive503을 빈 영수증·정상 ACK·물리 반환으로 해석하지 않는다. 로컬10사례에서 원문/ACK/비영 hold를 보존했고 archive의 같은 파일을 복구한 뒤 재개했다. 관련62통과·새/tmpPG2 최종 정리이며 실제 설치/서비스/DB/source365·Unknown 변경0이다. workstation2 uncordon/RW3는 완료 이력으로 반복하지 않는다. P1 실제 독립 권위/같은 사용자 GPU 정산→동일P2/P3/최종전수/RC는 미완료다.

@@ -1,0 +1,113 @@
+{
+  "schema_version": 1,
+  "date": "2026-10-24",
+  "base_commit": "83cab2e17dafa0f6860160943c3ef58aec9b533f",
+  "development_version": "v0.829",
+  "database_schema": "064",
+  "scope": "local-original-mapping-user-ancestry",
+  "design": "docs/design/mapping-context-user-ancestry.md",
+  "audit": {
+    "path": "/tmp/gp-mapping-ancestry.4HoH1CFY/audit-result.json",
+    "sha256": "ab28e9fb37dfdce3f969ccb693825f28b4b4815176d12a899dbc3a7c6f53e4ef",
+    "references": 89,
+    "before_document_changes": true
+  },
+  "implementation": {
+    "product_files": 2,
+    "TEST_files": 2,
+    "same_original_mmap_joint_context_and_same_call_ResourceLink": true,
+    "no_independent_clock_comparison": true,
+    "missing_parent_or_context_not_inferred": true,
+    "pending_null_public_free_not_installation_or_physical_fence": true,
+    "scratch_nodes_maximum": 256,
+    "wire_native_bytecode_SQL_lock_changes": 0,
+    "new_source_queue_or_accounting_engine": 0
+  },
+  "related_tests": {
+    "whole_files": 12,
+    "collected": 209,
+    "executed": 209,
+    "passed": 209,
+    "phases": 627,
+    "new_cases": 38,
+    "source_files": 4190,
+    "SHA_same_before_after_and_between": true,
+    "disjoint_whole_file_cohorts": true,
+    "whole_project_regression": 0,
+    "local_PostgreSQL_fixtures": 0,
+    "cohorts": [
+      {
+        "name": "final-pure",
+        "whole_files": 9,
+        "collected": 193,
+        "executed": 193,
+        "passed": 193,
+        "phases": 579,
+        "JUnit_seconds": "586.788",
+        "original_exit": 0,
+        "original_PID": 7,
+        "original_birth": "921618149",
+        "original_session": 82892,
+        "PID_namespace": "sandbox"
+      },
+      {
+        "name": "final-held",
+        "whole_files": 3,
+        "collected": 16,
+        "executed": 16,
+        "passed": 16,
+        "phases": 48,
+        "JUnit_seconds": "3548.236",
+        "original_exit": 0,
+        "original_PID": 4137007,
+        "original_birth": "921618480",
+        "original_session": 8823,
+        "PID_namespace": "host"
+      }
+    ],
+    "static": {
+      "Ruff_files": 4,
+      "format_files": 4,
+      "mypy_product_files": 2,
+      "mypy_follow_imports": "silent"
+    },
+    "prior_candidate_or_historical_passes_added": false,
+    "context_S1_fixture_joint_tables_empty": true,
+    "child_ancestry_synthetic_parser_tests_not_real_child_capture": true,
+    "cold_two_Python_readers_not_actual_source_restart": true
+  },
+  "preserved_failure_history": {
+    "red": "TEST Scope comparison assertion failed; original logs retained",
+    "red-view": "TEST decode Scope DiagnosticError; corrected to original context Scope",
+    "red-ancestry": "missing mapping_ancestry AttributeError reproduced",
+    "candidate": "33 passed before extra cases and origin guards; not added",
+    "red-owned-edge": "one preliminary pass also rejected another missing secondary edge; not isolated rewiring proof",
+    "red-origin": "DID NOT RAISE reproduced after preserving other original edges; exact origin and secondary-target validation then added"
+  },
+  "payload": {
+    "files": 897,
+    "current_sha256": "0fabe6c62c719aeba1e3a5a79f38f6e110455cb9d8bfc7f8c2d0c423d7c20a7e",
+    "changed_from_inactive_installation": [
+      "gpu_platform_agent/runtime_rm_user_tasks.py",
+      "gpu_platform_agent/runtime_rm_user_vmas.py"
+    ],
+    "new_build_supply_installation_rollout": 0,
+    "inactive_installation_prefix": "/var/lib/gpu-platform/runtime-pilot-37a3a524663d409016754c4ec9b604b7",
+    "current_development_ancestry_not_installed": true
+  },
+  "boundaries": {
+    "actual_cluster_BPF_GPU_calls": 0,
+    "source365_key_or_raw_access": 0,
+    "preserved35DB_access": 0,
+    "Unknown_Credit_slot_changes": 0,
+    "timeout_SQL_or_new_project_bypass": false,
+    "SQL001_through_064_uv_lock_original11_frozen45_historical_raw_preserved": true,
+    "prior_uncordon_RW3_not_repeated": true,
+    "pending_context_unattached_BPF_scope_not_received": true,
+    "actual_DB149_fingerprints_not_requeried": true
+  },
+  "next_ticket": "P1-O3/R2: qualified independent allocation/backing/shared/deferred/GSP/end/fence; same actual user/source/S1/Raw/archive/headACK/loss/replay/restart/current and nonzero central GPU settlement/multinode; then same-install P2 and P3 recovery/integrity/RPO-RTO/final regression/RC",
+  "first_release_complete": false,
+  "release_candidate_promoted": false,
+  "actual_source_S1_physical_fence_nonzero_GPU_accounting_or_multinode_acceptance": false
+}

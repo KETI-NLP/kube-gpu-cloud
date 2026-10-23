@@ -83,6 +83,7 @@ class MappingContextUserView(JointVMAUserView):
     mapping_contexts: tuple = field(default=(), repr=False)
     mapping_links: tuple = field(default=(), repr=False)
     context_unresolved: tuple = field(default=(), repr=False)
+    mapping_ancestry: tuple = field(default=(), repr=False)
 
 
 def _roots(inventory, selected, root_inventory):
@@ -212,6 +213,7 @@ def select(inventory, cut, process, process_sha256, *, root_inventory=None, vma_
             from gpu_platform_agent import rm_mapping_context_custody_decode as context
             from gpu_platform_agent import rm_vma_custody_decode as vma
             from gpu_platform_agent.runtime_rm_user_vmas import derive as vma_derive
+            from gpu_platform_agent.runtime_rm_user_vmas import mapping_ancestry
 
             expected = (
                 context.Inventory
@@ -231,6 +233,7 @@ def select(inventory, cut, process, process_sha256, *, root_inventory=None, vma_
                     vma_inventory.mapping.original_contexts.attempts,
                     vma_inventory.mapping.links,
                     vma_inventory.mapping.original_contexts.unresolved,
+                    mapping_ancestry(vma_inventory, observations, resources),
                 )
             if cut["mode"] == VMA_JOINT_MODE:
                 return JointVMAUserView(

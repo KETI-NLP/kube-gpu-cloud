@@ -1,6 +1,12 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
-## v0.829 후속 현재 — 기존 경로의 정확 Raw 복구 경계 수용
+## v0.829 후속 현재 — 기존 사용자 경로의 원래 계보 연결
+
+[구현·검증 수준·다음 개발/시험](mapping-context-user-ancestry.md) · [검증](../evidence/mapping-context-user-ancestry-2026-10-24.json).
+
+새 source/회계기 대신 기존 Raw COMMIT·사용자 ResourceLink를 재사용한 제품2모듈 보정이다. 같은4190 SHA·두 원래 실행193/16·관련209통과/신규38·전체전수0이다. 부분 계보/공개 free를 allocation/backing/end/fence로 승격하지 않는다. 새 설치/실제 source-S1/GPU정산0·완료 uncordon/RW3·단독 공급/Raw 행렬 반복0이다. P1 적격 독립 backend·같은 사용자 비영GPU 정산/다중노드→동일P2→P3 공동복구/무결성/RPO-RTO/최종전수/RC 종료 기준을 유지하며 **첫 배포판 미완료**다.
+
+## v0.829 후속 이력 — 기존 경로의 정확 Raw 복구 경계 수용
 
 [계약·로컬/실제 경계·다음 개발/시험](context-raw-cold-recovery.md) · [검증](../evidence/context-raw-cold-recovery-2026-10-24.json).
 새 queue/회계기/설치 확대 없이 기존 outbox·archive·공식 CLI의 실제 로컬 복구10사례를 보강했다. 관련6전체파일62수집·실행·통과/186phase·동일4187 SHA·새/tmpPG2 정리이며 제품 변경/실제 source-S1/GPU/전체전수0이다. 완료 공급·중앙 CAS·064·uncordon/RW3/이번 로컬 행렬을 반복하지 않는다. P1 적격 독립 물리 증거와 같은 사용자 비영GPU 정산·다중노드→동일P2→P3 공동복구/무결성/RPO-RTO/최종전수/RC라는 종료 기준은 그대로다. **첫 배포판 미완료**다.

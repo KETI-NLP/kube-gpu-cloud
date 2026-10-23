@@ -1,6 +1,14 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
-## v0.829 후속 현재 — Raw cold 복구의 로컬 잔여 경계 완료
+## v0.829 후속 현재 — 사용자 원래 mapping 계보 연결 완료(로컬)
+
+[구현·증거 수준·다음 개발/시험](../../design/mapping-context-user-ancestry.md) · [검증](../../evidence/mapping-context-user-ancestry-2026-10-24.json).
+
+같은 원래 mmap·joint 부모·문맥·ResourceLink 연결과 외부 동등 객체/재연결/cycle 거절을 구현했다. 신규38/관련209수집·실행·통과·같은4190 SHA/원래 두exit0이며 합성/로컬 수준이다. context S1의 빈 joint 표를 실제 자식 수용으로 바꾸지 않는다. 제품2모듈은 기존 설치와 다르고 새 빌드/공급/설치/롤아웃0이다.
+
+**다음 필수 P1-O3/R2:** 적격 독립 allocation/backing/공유·위임/deferred/GSP/end/fence 생산자·실제 원래 실행창/current·같은 사용자/source/S1/Raw/archive/headACK/유실·재전송·재시작·비영GPU 중앙정산/다중노드다. 별도 context 비장착 BPF scope는 승인 미수신·우회0·승인 후 새 HEAD/current/동일packet 대조가 필요하다. 부분 계보/quiet/free·새 source/프로젝트/SQL/timeout으로 대체하지 않는다. 완료 uncordon/RW3/단독 공급·중앙 전환/로컬 Raw 행렬 반복0이며 동일P2→P3 공동복구/무결성/RPO-RTO/동시·in-flight/최종전수/RC·**첫 배포판 미완료**다.
+
+## v0.829 후속 이력 — Raw cold 복구의 로컬 잔여 경계 완료
 
 [계약·실제/로컬 경계·다음 개발/시험](../../design/context-raw-cold-recovery.md) · [검증](../../evidence/context-raw-cold-recovery-2026-10-24.json).
 

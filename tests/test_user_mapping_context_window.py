@@ -51,6 +51,12 @@ def test_original_COMMIT_precedes_context_user_view_and_holder_loss_keeps_Raw(
         assert type(view) is users.MappingContextUserView
         assert view.mapping_contexts is h.last_vma_custody.mapping.original_contexts.attempts
         assert view.mapping_links is h.last_vma_custody.mapping.links
+        assert len(view.mapping_ancestry) == len(view.vma_observations)
+        assert all(
+            a.original_observation is o
+            for a, o in zip(view.mapping_ancestry, view.vma_observations, strict=True)
+        )
+        assert not any(a.physical_authority or a.accounting_eligible for a in view.mapping_ancestry)
         assert not view.physical_authority and not view.accounting_eligible
         seen.append(view)
         if lose_holder:

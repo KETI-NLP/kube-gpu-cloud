@@ -1,6 +1,12 @@
 # GPT-5.6-Sol High 개발 인계서
 
-## v0.829 후속 현재 — 정확 Raw cold 복구·관련62 통과(로컬)
+## v0.829 후속 현재 — 사용자 mmap·자식 VMA 계보 연결·관련209 통과
+
+[최신 구현·증거 경계·다음 개발/시험](../../design/mapping-context-user-ancestry.md) · [검증](../../evidence/mapping-context-user-ancestry-2026-10-24.json).
+
+제품2모듈에서 같은 원래 mmap·joint 부모·문맥·사용자 ResourceLink를 연결했다. 신규38/관련12전체파일209수집·실행·통과/627phase·같은4190 SHA/두 원래exit0·정적4/타입2다. 합성 자식 계보와 로컬 S1 직접 mmap을 실제 source/자식 kernel capture·GPU 반환/정산으로 혼합하지 않는다. 기존설치와2모듈 차이·새 공급/설치0·전체전수0이다. 다음 P1-O3/R2 적격 독립 backend/같은 사용자 비영GPU 정산·다중노드→동일P2/P3/최종전수/RC이며 **첫 배포판 미완료**다. 완료 uncordon/RW3·단독 공급/Raw 행렬은 반복하지 않는다.
+
+## v0.829 후속 이력 — 정확 Raw cold 복구·관련62 통과(로컬)
 
 [최신 계약·증거 수준·다음 개발/시험](../../design/context-raw-cold-recovery.md) · [검증](../../evidence/context-raw-cold-recovery-2026-10-24.json).
 신규10/관련6전체파일62수집·실행·통과·186phase·동일4187 SHA/원래 두exit0·새/tmpPG2 정리다. 첫/중간/마지막 Raw 응답 유실·키 없는 CLI1/2 경쟁·철회401/archive503·회계 보존을 검증했으며 제품 변경/실제 source-S1/GPU/전체전수/과거합산0이다. P1-O3/R2 실제 독립 권위/같은 사용자 비영GPU 정산·다중노드→동일P2/P3·최종전수/RC가 남는다. 완료 설치·중앙 전환·uncordon/RW3는 반복하지 않으며 **첫 배포판 미완료**다.

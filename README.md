@@ -2,6 +2,12 @@
 
 ## 현재 상태
 
+[사용자 mmap·자식 VMA 계보 연결](docs/design/mapping-context-user-ancestry.md) · [검증](docs/evidence/mapping-context-user-ancestry-2026-10-24.json).
+
+기존 Raw COMMIT/user 선택 경로에서 같은 원래 mmap·문맥·resource 객체를 연결했다. 신규38/관련12전체파일209수집·실행·통과이며 같은4190 SHA의 두 실행193/16을 구분한다. 합성/로컬 시험이며 실제 source-S1/GPU/물리·정산/전체전수 수용은 아니다. 제품2모듈만 변경했고 새 설치/롤아웃0이다. 다음 P1-O3/R2 실제 독립 allocation/backing/end/fence·같은 사용자 비영GPU 정산/다중노드→동일P2/P3/최종전수/RC이며 **첫 배포판 미완료**다.
+
+직전 Raw 복구 시점의 기록:
+
 [정확 Raw cold 복구·다음 개발/시험](docs/design/context-raw-cold-recovery.md) · [검증](docs/evidence/context-raw-cold-recovery-2026-10-24.json).
 신규10/관련6전체파일62수집·실행·통과·동일소스/원래exit0·새/tmpPG2 정리다. 실제 로컬 HTTP·키 없는 CLI1/2 복구·철회/archive 장애와 회계 보존이며 제품 변경/실제 source-S1/GPU 수용/전체전수0이다. 다음 P1-O3/R2 실제 독립 권위·같은 사용자 비영GPU 정산/다중노드→동일P2/P3/최종전수/RC·**첫 배포판 미완료**다.
 

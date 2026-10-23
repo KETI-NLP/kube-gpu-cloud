@@ -1,6 +1,29 @@
 # 05 — 개발·시험·빌드·증거 기록 실행 안내
 
-## v0.829 후속 현재 — 정확 Raw 유실·cold CLI 복구 시험
+## v0.829 후속 현재 — 사용자 원래 mmap·자식 계보 관련 시험
+
+[계약·결과·한계](../../design/mapping-context-user-ancestry.md) · [검증](../../evidence/mapping-context-user-ancestry-2026-10-24.json).
+
+신규 [38사례](../../../tests/test_mapping_context_ancestry.py)는 합성39의 원래 부모/문맥/resource identity·미확인/NULL/pending/free·주소 재사용·독립 clock·동시2/cold2독자를 검증한다. 기존 context S1의 joint 표는 비어 있어 실제 자식 capture가 아니다. 개발 Python3.12/package PYTHONPATH·새 짧은 /tmp·클러스터/컨테이너 runtime 비활성 환경에서 다음 두 관련 범위를 실행한다. 이전 실행을 재현용 명령과 혼동해 자동 재시작하지 않는다.
+
+```bash
+ancestry_test_tmp=$(mktemp -d /tmp/gpanc-accept.XXXXXXXX)
+export TMPDIR="$ancestry_test_tmp"
+export KUBECONFIG="$ancestry_test_tmp/disabled"
+export DOCKER_HOST="unix://$ancestry_test_tmp/disabled.sock"
+export PYTHONDONTWRITEBYTECODE=1
+python -m pytest -q --basetemp "$ancestry_test_tmp/p" tests/test_mapping_context_ancestry.py \
+  tests/test_mapping_context_user.py tests/test_rm_mapping_context_custody.py \
+  tests/test_rm_mapping_context_links.py tests/test_rm_vma_joint_custody.py \
+  tests/test_user_resource_selection.py tests/test_user_backing_selection.py \
+  tests/test_user_root_selection.py tests/test_mapping_context_wire.py
+python -m pytest -q --basetemp "$ancestry_test_tmp/h" tests/test_user_mapping_context_window.py \
+  tests/test_user_vma_joint_window.py tests/test_user_vma_window.py
+```
+
+실제 결과는 같은4190 SHA의 겹치지 않는193/16·총12전체파일209수집/실행/통과·627phase·각 원래exit0이다. Ruff/format4·mypy 제품2 통과·전체전수/PG fixture/실제cluster/source-S1/GPU0·이전33/62/260 합산0이다. 다음 실제 시험은 P1-O3/R2 적격 독립 backend·같은 사용자 비영GPU 정산/다중노드→동일P2→P3/최종전수/RC다.
+
+## v0.829 후속 이력 — 정확 Raw 유실·cold CLI 복구 시험
 
 [계약·재현 경계·결과](../../design/context-raw-cold-recovery.md) · [검증](../../evidence/context-raw-cold-recovery-2026-10-24.json).
 

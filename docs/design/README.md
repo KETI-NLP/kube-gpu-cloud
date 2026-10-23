@@ -1,5 +1,11 @@
 # 공용 GPU 플랫폼 상세 설계 — v0.72
 
+[사용자 mmap·자식 VMA 계보 연결](mapping-context-user-ancestry.md) · [검증](../evidence/mapping-context-user-ancestry-2026-10-24.json).
+
+원래 mmap·joint 부모·문맥·같은 select의 ResourceLink를 identity로 연결한다. 외부 동등 객체/부모 재연결/cycle을 거절하고 미확인 부모·문맥/NULL·pending·free를 물리 권위로 올리지 않는다. 신규38/관련209통과·같은4190 SHA/두 원래exit0·전체전수0·실제 설치/source-S1/GPU정산0이다. 다음 P1-O3/R2 실제 독립 backend/같은 사용자 GPU 정산·다중노드→동일P2/P3/최종전수/RC·**첫 배포판 미완료**다.
+
+직전 Raw 복구 시점의 기록:
+
 [정확 Raw cold 복구·다음 개발/시험](context-raw-cold-recovery.md) · [검증](../evidence/context-raw-cold-recovery-2026-10-24.json).
 신규10/관련6전체파일62수집·실행·통과·동일소스/원래exit0·새/tmpPG2 정리다. 실제 로컬 HTTP·키 없는 CLI1/2 복구·철회/archive 장애와 회계 보존이며 제품 변경/실제 source-S1/GPU 수용/전체전수0이다. 다음 P1-O3/R2 실제 독립 권위·같은 사용자 비영GPU 정산/다중노드→동일P2/P3/최종전수/RC·**첫 배포판 미완료**다.
 
