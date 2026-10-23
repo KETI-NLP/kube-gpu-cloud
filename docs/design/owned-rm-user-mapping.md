@@ -3,7 +3,18 @@
 2026-10-23 KST · 기준 `e5c5ff6` · v0.829 후속 · schema064.
 [검증](../evidence/owned-rm-user-mapping-2026-10-23.json) · [현재 상태](status.md).
 
-## 후속 현재: sysmem DIRECT 응답의 정확값 보정
+## 후속 현재: 보정 설치본의 실제 VMA/소유 정리 성공
+
+[실제 수용·증거 경계·다음 개발/시험](owned-rm-map-direct-actual.md)과
+[검증](../evidence/owned-rm-map-direct-actual-2026-10-23.json)을 우선한다.
+정확 응답03008000 보정71baa2e를 공식 ARM890 새 prefix514251c6에 설치해 단회 실제
+EINVAL→READ-only mmap→VMA close/원래 token Unmap/root Free/FD 정리·원래 FD3복귀를 수용했다.
+기존28설치/parent·제품5개와 현재성은 보존했다. 아래231시험의 제품/TEST SHA가 설치본과 같다.
+단독 helper의 syscall 결과이며 원래 post-arm source/S1/Raw COMMIT/callback/clone·물리 반환/
+정산 수용은 아니다. 다음은 같은 원래 사용자/source/epoch/holder의 관측/원문 연결이다.
+아래 미설치 서술은 보정 직후 checkpoint의 이력이며 최신 실제 설치로 relabel하지 않는다.
+
+## 후속 이력: sysmem DIRECT 응답의 정확값 보정
 
 [보정 검증](../evidence/owned-rm-map-direct-response-2026-10-23.json).
 실제 a6c32b5 진단1회의 status0/flags03008000·불일치 flags만을 확인했다.

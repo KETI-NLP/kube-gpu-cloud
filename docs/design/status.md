@@ -1,4 +1,16 @@
-# v0.829 후속 현재 — 실제 DIRECT 응답 원인 확정·정확값 보정·관련231
+# v0.829 후속 현재 — 자기 CPU VMA 실제 성공·소유 정리 수용
+
+[실제/로컬 경계·다음 개발/시험](owned-rm-map-direct-actual.md) · [검증](../evidence/owned-rm-map-direct-actual-2026-10-23.json).
+
+실제 진단 status0/flags03008000·불일치 flags만과 NVIDIA sysmem DIRECT bit15 분기를 대조해 cache-only 기대값을 정확03008000으로 보정했다. 임의 mask·다른값 허용·재시도·회계 변경0이다. 보정71baa2e/source4100·ARM890 공식 offline 설치/CLI27/import16·native smoke·임시UID2정리·같은 inode 재개방·기존28설치/제품5개 UID/spec/image/Ready 보존을 확인했다. 별도 앞선 진단 임시2개도 정리했고 각 prefix/산출물은 보존했다.
+
+설치 제품의 단회 **실제 EINVAL negative→정식 문맥/READ-only mmap→VMA close·원래 token Unmap·자기 root/FD 정리**가 외부exit0으로 성공했고 원래 FD 집합3→3·현재성을 확인했다. 새 hook/BPF/perf·arm/seal/source/S1/Raw COMMIT·실제 callback/clone·GPU 연산/물리 반환/정산 수용은 아니다.
+
+보정 코드 최종4전체파일231수집/231실행/231통과(신규32/기존199)·693phase·원래 pytest/driver exit0·정적검사 통과다. 시험 중4099소스/도구161 동일, 문서 checkpoint 후4100 산출물의 제품/TEST SHA가 최종 시험과 같다. 이후 제품 변경/추가 pytest0·전체 프로젝트0·DB fixture0·이전199/734 합산0이다. 진단/성공 감사 각420참조·각 cluster271명령exit0과 probe 외부exit1/0을 구분한다.
+
+다음 **P1-O3/R2**는 완료 공급/단독 probe 반복이 아니라 **원래 arm 뒤 알려진 작업자의 새 file birth·실제 성공 VMA/close·별도 clone/open/alias→같은 사용자/source/epoch/holder·native seal/Raw COMMIT/archive/head/ACK/재전송/current**다. 이어 독립 backing/GSP end/fence→같은 실제 LWS/GPU 비영 정산/다중노드→P2 동일 설치→P3 공동 복구/in-flight/최종 전수/RC가 남는다. 보존35DB/SQL/lock/원본·동결/Raw/Gap·Unknown/Credit/slot·source365 보존·첫 배포판 미완료다.
+
+# v0.829 후속 이력 — 실제 DIRECT 응답 원인 확정·정확값 보정·관련231
 
 [공개 ABI·보정 계약](owned-rm-user-mapping.md) · [검증](../evidence/owned-rm-map-direct-response-2026-10-23.json).
 
