@@ -1,6 +1,14 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
-## v0.829 후속 현재 — 원래 Root 계보 연결·다음 UserView 선별
+## v0.829 후속 현재 — 사용자 Root 선별 완료·다음 backing 의무 연결
+
+[구현·경계·실패/재시작·다음 작업](../../design/original-user-root-selection.md) · [검증](../../evidence/original-user-root-selection-2026-10-23.json).
+
+원래 pidfd/cut·동일 decoded Raw/lineage의 cut 이후 Root 선별과 legacy UserView 보존을 구현했다. helper/이전 cut·같은 PID/source birth·다른 decode는 채택하지 않는다. 선별 직후 holder 상실의 Raw/Gap 보존/새 뷰 없음·종료 뒤 알려진 원문 재사용/새 Start 거절을 포함해 관련209수집/실행/통과(신규35)/전체0다. 초기73 합산0·새 /tmp fixture 정리·실제 cluster/제품/Unknown 변경0·GB10 물리 backend 미수용이다.
+
+다음 P1-O3/R2-A는 같은 원래 Root/client generation과 allocation/reference를 기존 BackingObligation에 연결하는 구현/시험이다. pre-existing/외부 import·공유/export alias를 지우지 않고 descriptor 누락/실패·숫자 handle/PID 재사용·다른 capture·순서/중복·holder 상실·새 process를 검증한다. 이어 독립 backing/전체 FD-VMA·GSP completion/end/fence·승인된 대상의 물리/제어/예산 분리→실제 LWS/GPU 비영 중앙 정산·지원 다중노드/P2 live→P3 운영 공동 복구/동시·in-flight·최종 전수/runbook/RC다. 완료 Root 선별/미지원 hook/ALL/서비스 중지·동일 방향 승인 질문·새 tenant/SQL 우회로 대체하지 않으며 첫 배포판 미완료다.
+
+## v0.829 후속 이력 — 원래 Root 계보 연결·다음 UserView 선별
 
 [구현·경계·실제 시험·다음 작업](../../design/original-root-lineage.md) · [검증](../../evidence/original-root-lineage-2026-10-23.json).
 

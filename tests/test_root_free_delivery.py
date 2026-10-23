@@ -88,6 +88,9 @@ def test_original_S1_Raw_publisher_API_and_archive_keep_exact_Root_frames(delive
     original = history.recorder._entry(ROOT_FREE_MODE)["raw"]
     assert history.last_root_free and history.last_user_task_view
     root = history.last_root_free.roots[0]
+    # This original Root is before the prospective user cut. Retain its Raw
+    # provenance, but do not adopt it into the selected user's Root view.
+    assert history.last_user_task_view.root_observations == ()
     assert root.lineage is not None
     assert root.lineage.source.private_generation == root.source_private_generation
     assert root.lineage.stored_OS_info.private_generation == root.client_private_generation

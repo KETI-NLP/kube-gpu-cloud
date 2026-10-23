@@ -1,4 +1,12 @@
-# v0.829 후속 현재 — 원래 Root/task/file/reference 파생 연결·관련124
+# v0.829 후속 현재 — 원래 사용자 cut 이후 Root 선별·관련209
+
+[구현·실패/재시작·다음 개발/시험](original-user-root-selection.md) · [검증](../evidence/original-user-root-selection-2026-10-23.json).
+
+원래 pidfd/process cut·동일 decoded Raw/lineage 객체의 cut 이후 Root만 사용자 뷰에 연결했다. 다른 mode의 기존 UserView 형식은 보존하며 helper/이전 cut·동일 PID/source birth·독립 decode 채택을 거절한다. 선별 직후 holder 상실 시 새 뷰 없이 COMMIT Raw/Gap 보존·종료 뒤 알려진 뷰/Raw 재사용·새 Start 거절을 검증했다. 관련9파일(전체8+기존 함수1) **209수집/209실행/209통과**(신규35)·전체0·source4042 동일·원래 exit0·새 /tmp fixture teardown 성공이다. 초기73 합산0·실제 cluster/제품 변경0·새 hook/wire/API/SQL/회계/권위0다.
+
+다음 P1-O3/R2-A는 선별한 원래 Root/client generation과 같은 Raw의 allocation/reference를 기존 BackingObligation에 연결하고 pre-existing/외부 import·공유/export alias·descriptor 누락/실패·다른 capture/holder 상실/재시작을 시험한다. 이어 독립 backing/전체 FD-VMA·GSP completion/end/fence·승인된 물리/제어/예산 분리→실제 LWS/GPU 비영 중앙 정산·지원 다중노드/P2 live→P3 운영 공동 복구/동시·in-flight·최종 전수/runbook/RC다. RM-only 승격·Unknown 우회·미지원 hook/ALL/완료 서비스 중지·방향 재승인 반복0이며 **첫 배포판 미완료**다.
+
+# v0.829 후속 이력 — 원래 Root/task/file/reference 파생 연결·관련124
 
 [구현·관측 경계·실패 보존·다음 개발/시험](original-root-lineage.md) · [검증](../evidence/original-root-lineage-2026-10-23.json).
 

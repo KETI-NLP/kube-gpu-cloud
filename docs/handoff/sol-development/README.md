@@ -1,6 +1,12 @@
 # GPT-5.6-Sol High 개발 인계서
 
-## v0.829 후속 현재 — 원래 Root/task/file/reference 연결
+## v0.829 후속 현재 — 원래 사용자 cut 이후 Root 연결
+
+[구현·실패/재시작·다음 개발/시험](../../design/original-user-root-selection.md) · [증거](../../evidence/original-user-root-selection-2026-10-23.json).
+
+원래 pidfd/cut·동일 decoded Raw/lineage의 cut 이후 Root만 사용자 뷰에 선별했다. helper/같은 PID/source birth·다른 decode 채택 거절·legacy UserView 보존·holder 상실 시 Raw/Gap 보존/새 뷰 없음·알려진 원문 재사용/새 Start 거절을 검증했다. 관련209수집/실행/통과(신규35)/전체0·새 /tmp fixture 정리·실제 cluster/제품/Unknown 변경0·새 hook/회계/권위0다. 다음은 원래 Root/client와 기존 allocation/reference/BackingObligation 연결·외부/공유 alias/실패/재시작 시험, 이어 독립 backing/FD-VMA/GSP/end/fence·승인된 물리/제어/예산 분리다. 실제 LWS/GPU 비영 정산·다중노드/P2 live·P3 운영/최종 전수/RC와 **첫 배포판은 미완료**다.
+
+## v0.829 후속 이력 — 원래 Root/task/file/reference 연결
 
 [구현·검증·다음 개발/시험](../../design/original-root-lineage.md) · [증거](../../evidence/original-root-lineage-2026-10-23.json).
 

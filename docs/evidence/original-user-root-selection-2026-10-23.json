@@ -1,0 +1,68 @@
+{
+  "base_commit": "7208adf296c79252b0f1d18e5cb39241404ca574",
+  "schema": 64,
+  "scope": "P1-O3/R2-A: original held-user process cut and same decoded Root graph selection",
+  "implementation": {
+    "modified_agent_modules": 2,
+    "new_TEST_files": 2,
+    "extended_existing_TEST_files": 2,
+    "RootUserView_only_for_declared_ROOT_FREE_MODE": true,
+    "legacy_exact_UserView_type_and_fields_preserved": true,
+    "same_original_decoded_graph_identity_required": true,
+    "after_cut_invocation_task_selection_only": true,
+    "numeric_PID_handle_source_birth_or_foreign_decode_adoption": false,
+    "missing_duplicate_or_changed_projection_rejected_before_filter": true,
+    "original_Root_objects_unresolved_and_false_authority_preserved": true,
+    "same_COMMIT_between_original_holder_cut_rechecks": true,
+    "holder_loss_after_selection_keeps_Raw_Gap_without_new_view": true,
+    "cached_view_after_exit_is_not_fresh_authority_or_rearm": true,
+    "new_hooks_source_reads_wire_API_SQL_accountant_or_gate": false
+  },
+  "related": {
+    "files": 9,
+    "whole_files": 8,
+    "additional_parametrized_function": 1,
+    "collected": 209,
+    "executed": 209,
+    "passed": 209,
+    "new": 35,
+    "existing": 174,
+    "phases": 627,
+    "junit_seconds": 1179.537,
+    "failed": 0,
+    "errors": 0,
+    "skipped": 0,
+    "warnings": 3,
+    "original_pytest_exit": 0,
+    "original_driver_exit": 0,
+    "source_files_unchanged": 4042,
+    "fresh_tmp_PostgreSQL_teardown_passed_and_pidfiles_zero": true,
+    "synthetic_kernel_GPU_OCI_and_source": true,
+    "synthetic_after_cut_boundary_before_Create_not_changed_COMMIT": true,
+    "actual_local_S1_holder_API_mTLS_archive_threads_and_new_decoder_process": true,
+    "actual_pilot_physical_or_accounting_authority": false
+  },
+  "excluded_candidate": {
+    "collected": 73,
+    "passed": 73,
+    "original_records_preserved_and_not_added": true
+  },
+  "whole": {"collected": 0, "executed": 0},
+  "actual_cluster": {
+    "runs_or_mutations": 0,
+    "old_unsupported_hooks_ALL_or_service_quiesce_retried": 0,
+    "DB149_Unknown180_requeried": false,
+    "new_wheel_image_install_or_rollout": 0,
+    "physical_or_fence_or_accounting_authority": false
+  },
+  "audit": {
+    "path": "/tmp/gp-user-roots-final.QA2m1Nql/audit-result.json",
+    "sha256": "76f0df22dca7a2eaea4eb8e23a32f6904ac356878f50bb18c176599374dd56d0",
+    "raw_references": 1185,
+    "initial_candidate_references": 5,
+    "prior1689_and_tools161_preserved": true
+  },
+  "next": "Same-original selected Root/client generation to existing allocation/reference/backing obligations, retaining foreign/preexisting/shared/exported aliases and unresolved lifetimes; then independent backing/FD-VMA/GSP/end/fence and approved physical/control/budget isolation, actual nonzero LWS/GPU accounting/multinode/P2 live and P3 recovery/full regression/RC",
+  "GB10_release_backend_accepted": false,
+  "first_release_complete": false
+}

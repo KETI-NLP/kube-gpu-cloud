@@ -1,6 +1,14 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
-## v0.829 후속 현재 — 새 관측기 없이 기존 S1 계보 연결
+## v0.829 후속 현재 — 기존 원래 사용자 cut/Root 연결 완료
+
+[구현·실패/재시작·다음 개발/시험](original-user-root-selection.md) · [검증](../evidence/original-user-root-selection-2026-10-23.json).
+
+새 관측기/권한 없이 기존 원래 pidfd/cut·동일 decoded Raw/lineage의 cut 이후 Root를 사용자 뷰에 연결했다. 다른 mode 형식·원문/Gap·기존 COMMIT/현재성/CAS·archive/ACK/Credit 보존·관련209통과(신규35)/전체0·실제 cluster/제품 변경0다. source birth/PID/다른 decode로 helper를 채택하지 않고, 선별 도중 holder 상실 시 새 뷰를 남기지 않는다. 완료한 Root 선별을 다시 다음 작업으로 반복하지 않는다.
+
+다음 P1은 원래 Root/client와 기존 allocation/reference/BackingObligation 연결 및 pre-existing/외부·공유/export alias·실패/재시작 시험이다. 이어 완전성 입증 가능한 backing/전체 FD-VMA·GSP completion/end/fence·승인된 물리/제어/예산 분리→실제 LWS/GPU 비영 중앙 정산·다중노드/P2 live→P3 운영 공동 복구/동시·in-flight·최종 전수/runbook/RC다. 새 tenant/SQL 우회·부분 RM 권위 승격·미지원 hook/ALL/완료 서비스 중지·동일 방향 재승인 반복0이며 첫 배포판 미완료다.
+
+## v0.829 후속 이력 — 새 관측기 없이 기존 S1 계보 연결
 
 [구현·의미·다음 개발/시험](original-root-lineage.md) · [검증](../evidence/original-root-lineage-2026-10-23.json).
 

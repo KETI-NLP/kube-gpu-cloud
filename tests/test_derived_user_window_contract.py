@@ -54,6 +54,7 @@ def test_derived_committed_lineage_keeps_exact_root_and_all_unselected_Raw(mode)
     scope = tracescope()
     raw = material(mode, scope)
     before = deepcopy(raw)
+    roots = None
     if mode == wire.PAGE_GUARD_MODE:
         combined = lineage.decode(
             dict(raw, mode=wire.TASK_LINEAGE_LARGE_MODE, frames=raw["frames"][:20]),
@@ -76,15 +77,17 @@ def test_derived_committed_lineage_keeps_exact_root_and_all_unselected_Raw(mode)
             wire.ROOT_FREE_MODE: history.root_free,
         }[mode]
         value = module.decode(raw, scope, current=lambda: scope)
+        if mode == wire.ROOT_FREE_MODE:
+            roots = value
         while type(value) is not history.task_pages.Inventory:
             value = value.original
         combined = value.lineage
-    selected = select(combined, cut(mode), dict(pid=200), "a" * 64)
+    selected = select(combined, cut(mode), dict(pid=200), "a" * 64, root_inventory=roots)
     assert selected.invocations and all(t[1] > 2 for t in selected.invocations)
     assert not selected.physical_authority and not selected.accounting_eligible
     assert raw == before
     with pytest.raises(ValueError):
-        select(combined, cut(mode), dict(pid=201), "a" * 64)
+        select(combined, cut(mode), dict(pid=201), "a" * 64, root_inventory=roots)
 
 
 @pytest.mark.parametrize("mode", sorted(MATERIALS))

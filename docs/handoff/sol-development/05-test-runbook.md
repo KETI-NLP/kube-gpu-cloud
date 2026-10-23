@@ -1,6 +1,14 @@
 # 05 — 개발·시험·빌드·증거 기록 실행 안내
 
-## v0.829 후속 현재 — 원래 Root 계보·관련124
+## v0.829 후속 현재 — 원래 사용자 Root/cut·관련209
+
+[구현·증거 수준·다음 개발/시험](../../design/original-user-root-selection.md) · [검증](../../evidence/original-user-root-selection-2026-10-23.json).
+
+`/tmp/gp-user-roots-final.QA2m1Nql` 관련9파일(전체8+별도 기존 parametrized 함수1/2case) **209수집/209실행/209통과**(신규35/기존174)·627phase·JUnit1179.537초·실패/오류/skip0·경고3(Starlette2/멀티스레드 fork1)·원래 pytest/driver exit0다. source4042 전후 동일·새 /tmp PostgreSQL fixture teardown 성공/pidfile0·감사76f0df22/raw1185/초기 후보5·직전1689/도구161 보존이다. 초기 후보73통과는 합산0·전체 프로젝트 수집/실행0·35DB 접촉0이다.
+
+신규25는 원래 task/cut·helper/동일 PID/source birth·다른 decode/epoch·projection 누락/중복/변조·legacy 형식·4동시 독자·새 process다. 신규10은 두 설치 모드의 합성 cut 이후 Root 양성·종료 뒤 알려진 뷰/Raw·선별 직후 holder 상실 시 Raw/Gap 보존/새 뷰 없음·새 Start의 holder/cut/boundary 거절이다. 기존 S1/현재성/CAS/fork·로컬 API/mTLS/archive/ACK/Credit도 회귀했다. kernel/GPU/OCI/source와 Create 전 counter0 boundary는 TEST 합성이며 실제 pilot 수용0이다. 다음은 같은 원래 Root/client와 기존 BackingObligation 연결/외부·공유 alias/실패·재시작 시험, 독립 backing/FD-VMA/GSP/end/fence·위험 분리다.
+
+## v0.829 후속 이력 — 원래 Root 계보·관련124
 
 [구현·시험 의미·다음 작업](../../design/original-root-lineage.md) · [검증](../../evidence/original-root-lineage-2026-10-23.json).
 

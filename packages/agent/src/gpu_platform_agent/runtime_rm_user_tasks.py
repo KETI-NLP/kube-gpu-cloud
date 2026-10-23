@@ -1,7 +1,9 @@
 """After-cut calls of an originally held process, not a PID snapshot adoption."""
 
 from dataclasses import dataclass, field
+from typing import TYPE_CHECKING
 
+from gpu_platform_evidence.runtime_gsp_diagnostic import ROOT_FREE_MODE
 from gpu_platform_evidence.runtime_task_process_window import (
     DERIVED_LINEAGE_PROFILE,
     LARGE_LINEAGE_PROFILE,
@@ -12,6 +14,9 @@ from gpu_platform_evidence.runtime_task_process_window import (
 from gpu_platform_agent import rm_task_file_decode as combined
 from gpu_platform_agent import rm_task_lineage_decode as lineage
 from gpu_platform_agent.runtime_rm_cleanup_probe import check
+
+if TYPE_CHECKING:
+    from gpu_platform_agent.rm_root_free_decode import RootObservation
 
 
 @dataclass(frozen=True, repr=False)
@@ -37,6 +42,48 @@ class UserView:
     accounting_eligible: bool = field(default=False, init=False)
 
 
+@dataclass(frozen=True, repr=False)
+class RootUserView(UserView):
+    """Observed after-cut Root calls, NOT live-client or resource ownership."""
+
+    root_observations: tuple["RootObservation", ...] = field(default=(), repr=False)
+
+
+def _roots(inventory, selected, root_inventory):
+    from gpu_platform_agent import rm_root_free_decode as roots
+
+    check(type(root_inventory) is roots.Inventory)
+    # An equal second decode (even of identical bytes) is not the original
+    # typed lineage passed through this retain. Equal epoch/ordinal/PID labels
+    # alone cannot adopt another decode into this original graph.
+    context = root_inventory.original
+    policy = context.original.original.original
+    check(policy.original.lineage is inventory)
+    check(type(root_inventory.roots) is tuple)
+    check(all(type(r) is roots.RootObservation for r in root_inventory.roots))
+    original_roots = {r.invocation: r for r in context.roots}
+    expected = set(original_roots)
+    check(len(expected) == len(context.roots) == len(root_inventory.roots))
+    check({r.invocation for r in root_inventory.roots} == expected)
+    bindings = {i.invocation: i.task_generation for i in inventory.tasks.invocations}
+    result = []
+    for root in root_inventory.roots:
+        check(type(root) is roots.RootObservation and type(root.lineage) is roots.RootLineage)
+        check(root.lineage.invoking_task_generation == bindings[root.invocation])
+        original = original_roots[root.invocation]
+        check(root.source_private_generation == original.source_private_generation)
+        check(root.client_private_generation == original.clientOSInfo_private_generation)
+        check(
+            root.lineage.invoking_task_start_boottime_ns == original.invoking_task_start_boottime_ns
+        )
+        if root.invocation in selected:
+            # Keep the original observation object, including missing/failed
+            # retirement and every unresolved reason. Never manufacture a Root
+            # from an imported file, cached ProcID or a matching Root handle.
+            result.append(root)
+    return tuple(result)
+
+
 def _import_lifetimes(inventory, imports):
     # Do not join by numeric FD/inode/ordinal alone or by the importing task.
     # A selected user may import another task's observed original file. Missing
@@ -60,7 +107,7 @@ def _import_lifetimes(inventory, imports):
     return tuple(result)
 
 
-def select(inventory, cut, process, process_sha256):
+def select(inventory, cut, process, process_sha256, *, root_inventory=None):
     """Internal pure derivation; caller MUST hold original pidfd throughout read."""
     check(type(inventory) in {combined.Inventory, lineage.Inventory, lineage.LargeInventory})
     window(cut)
@@ -107,10 +154,16 @@ def select(inventory, cut, process, process_sha256):
     bindings = tuple(i for i in inventory.tasks.invocations if i.invocation in selected)
     check(len(bindings) == len(selected))
     imports = tuple(i for i in inventory.imports if i.invocation in selected)
-    return UserView(
+    values = (
         process_sha256,
         tuple(i.invocation for i in bindings),
         tuple(sorted({i.task_generation for i in bindings})),
         imports,
         _import_lifetimes(inventory, imports),
     )
+    if cut["mode"] == ROOT_FREE_MODE:
+        # The explicitly declared Root mode cannot silently drop its original
+        # typed provenance or accept an independently reconstructed lineage.
+        return RootUserView(*values, _roots(inventory, selected, root_inventory))
+    check(root_inventory is None)
+    return UserView(*values)

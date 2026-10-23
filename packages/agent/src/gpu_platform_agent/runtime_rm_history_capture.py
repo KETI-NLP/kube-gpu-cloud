@@ -428,6 +428,11 @@ class OriginalRMHistoryCapture(OriginalGSPOriginCapture):
                 bound["task_window"],
                 state["gpu_process"]["process"],
                 digest(state["gpu_process"]),
+                **(
+                    {"root_inventory": self.last_root_free}
+                    if self.MODE == contract.ROOT_FREE_MODE
+                    else {}
+                ),
             )
             self.check_process_window(reader, bound["task_window"], live_window=False)
             self.last_user_task_view = view
