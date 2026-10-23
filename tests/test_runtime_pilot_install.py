@@ -52,14 +52,15 @@ def test_original_release_probe_base_and_reviewed_import_extension_AST_preserved
         [
             "git",
             "show",
-            "7b63306:packages/server/src/gpu_platform/entrypoints/release_install_probe.py",
+            "5aada06:packages/server/src/gpu_platform/entrypoints/release_install_probe.py",
         ],
         cwd=repo,
     ).decode()
     before, extension, actual = map(declarations, (original, reviewed, current))
     # v657 deliberately added bounded fresh runtime imports and receipt checks;
-    # v675 extended only their closed list. Do not roll those guards back to the
-    # pre-import probe just to satisfy the historical move-only assertion.
+    # v675 extended only their closed list; 5aada06 then made the old062 profile
+    # explicit without changing the package/dependency checks. Keep that reviewed
+    # schema-aware template/validator, not the older move-only function shape.
     for name in names:
         expected = extension[name] if name in {"PROBE", "_validate_probe"} else before[name]
         assert actual[name] == expected, name
@@ -85,6 +86,13 @@ def test_runtime_import_extension_is_additive_to_original_package_and_dependency
             if isinstance(n, ast.FunctionDef) and n.name == "_validate_probe"
         )
     )
+    assert [argument.arg for argument in validator.args.kwonlyargs] == ["source_schema_version"]
+    assert [ast.unparse(value) for value in validator.args.kw_defaults] == ["None"]
+    assert ast.unparse(validator.body.pop(0)) == (
+        "modules = _runtime_modules(source_schema_version)"
+    )
+    validator.args.kwonlyargs = []
+    validator.args.kw_defaults = []
     allowed_keys = validator.body[0].test.values[1].comparators[0]
     assert isinstance(allowed_keys, ast.Set)
     assert [n.value for n in allowed_keys.elts].count("runtime_imports") == 1
@@ -92,6 +100,9 @@ def test_runtime_import_extension_is_additive_to_original_package_and_dependency
     assert isinstance(validator.body[1], ast.Assign)
     assert ast.unparse(validator.body[1]) == "imports = probe['runtime_imports']"
     assert isinstance(validator.body[2], ast.If) and isinstance(validator.body[3], ast.For)
+    assert ast.unparse(validator.body[2].test) == (
+        "not isinstance(imports, dict) or set(imports) != set(modules)"
+    )
     validator.body[1:4] = []
     assert ast.dump(validator) == ast.dump(before_validator)
 

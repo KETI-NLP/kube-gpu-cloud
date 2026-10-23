@@ -2,6 +2,11 @@
 
 ## 현재 상태
 
+[현재 ARM897 설치·다음 개발/시험](docs/design/context-arm-inactive-install.md) · [검증](docs/evidence/context-arm-inactive-install-2026-10-24.json).
+공식 ARM897 새 비활성 설치·CLI27/15모듈·소유UID2개 정리/같은inode·기존32manifest/core5/중앙4Pod 보존을 수용했다. 최종6전체파일260수집/실행/통과·780phase/원래exit0·TEST1 보정이며 전체전수0/과거합산0·재설치/새BPF/source/GPU/정산 권위0이다. 다음은 P1 독립 물리 증거와 같은 실제 source/S1/비영GPU 정산·다중노드→동일P2/P3/최종전수/RC이며 **첫 배포판 미완료**다.
+
+직전 중앙 전환 시점의 기록:
+
 [현재 중앙 전환·다음 개발/시험](docs/design/context-central-runtime-rollout.md) · [검증](docs/evidence/context-central-runtime-rollout-2026-10-24.json).
 공식5CAS로 제품4개를 context 이미지에 전환했고 새 Pod4개·역할/PID1·TLS health·설치15모듈을 검증했다. 실제 DB149객체/원장/Credit/Unknown fingerprint와 비release/OIDC/reader/parent 보존·완료 이력 재검증 CAS0이다. 관련5전체파일324수집/실행/통과·972phase/원래exit0·새/tmpPG1 정리이며 전체전수0/과거합산0이다. 다음은 실행측 문맥 공급과 같은 실제 source/S1/독립 물리 증거/GPU 비영정산·다중노드→동일P2/P3/최종전수/RC이며 **첫 배포판 미완료**다.
 

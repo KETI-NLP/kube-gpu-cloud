@@ -1,6 +1,16 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
-## v0.829 후속 현재 — 중앙4개 CAS 전환·DB149 보존 / 관련324 통과
+## v0.829 후속 현재 — ARM897 비활성 설치·정리 완료 / 관련260 통과
+
+[실제 설치·경계·다음 개발/시험](context-arm-inactive-install.md) · [검증](../evidence/context-arm-inactive-install-2026-10-24.json).
+
+기존 승인 범위의 Spark 새prefix37a3a524에 공식 ARM897을 단회 비활성 설치했다. CLI27·전체artifact/payload SHA·설치15모듈/39형식·native버전/config·권위FD 없는 frontend 예상exit2를 수용했다. 임시 UID2개 부재·정리 전후 같은inode/빈stage·기존32manifest/parent항목·core5/원래 중앙4Pod/컨테이너 영수증을 보존했다. 새 BPF/장착/arm/source/키/daemon/GPU/DB 변경0이다.
+
+최종 **6전체파일260수집/260실행/260통과**·780phase·원래exit0/JUnit23.226초·정적1파일 통과다. 초기178중2실패는 명시 old062 AST 계약을 반영하도록 TEST1만 보정했다. 추가readback namespace 오류/exit1·안전진단도 보존하고 정확 namespace로 전체검사를 통과했다. 각4184 SHA 전후동일·cohort 사이 TEST1차이/제품897·native·installer·lock동일·재설치0/전체전수0/과거합산0이다.
+
+다음 **P1-O3/R2**는 적격 독립 allocation/backing/end/fence·실제 원래 실행창과 같은 source/S1/Raw/archive/headACK/유실·재전송·재시작/current·비영GPU 중앙정산/다중노드다. 별도 비장착 BPF scope 승인은 미수신·우회0·수신 후 새 HEAD/current·동일packet이 필요하다. 완료한 ARM897/중앙반입/4CAS/064/uncordon/RW3 반복0이며 동일P2→P3 무결성/공동복구/RPO-RTO/최종전수/RC가 남아 **첫 배포판 미완료**다.
+
+## v0.829 후속 이력 — 중앙4개 CAS 전환·DB149 보존 / 관련324 통과
 
 [실제 전환·경계·다음 개발/시험](context-central-runtime-rollout.md) · [검증](../evidence/context-central-runtime-rollout-2026-10-24.json).
 
