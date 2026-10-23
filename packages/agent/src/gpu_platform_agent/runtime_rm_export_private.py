@@ -17,7 +17,13 @@ from gpu_platform_agent.runtime_rm_root_lifecycle_probe import _compiled_profile
 
 
 def _layout(
-    raw, *, file_identity=False, task_identity=False, unix_file_identity=False, vma_identity=False
+    raw,
+    *,
+    file_identity=False,
+    task_identity=False,
+    unix_file_identity=False,
+    vma_identity=False,
+    vma_joint=False,
 ):
     """Bounded public BTF declaration, not object/private-memory introspection."""
     check(
@@ -28,6 +34,7 @@ def _layout(
         is bool
         and sum((file_identity, task_identity, unix_file_identity, vma_identity)) <= 1
     )
+    check(type(vma_joint) is bool and (not vma_joint or vma_identity))
     check(type(raw) is bytes and 24 <= len(raw) <= 64 * 1024**2)
     magic, version, flags, header, offset, size, strings, string_size = struct.unpack_from(
         "<HBBIIIII", raw
@@ -197,7 +204,7 @@ def _layout(
         from gpu_platform_agent.runtime_rm_vma_layout import _declarations
 
         check(position == end)
-        return _declarations(vma_records, types, prototypes)
+        return _declarations(vma_records, types, prototypes, joint=vma_joint)
     check(position == end and len(found) == 1)
     if unix_file_identity:
         check(file_type in types and types[file_type][:2] == (2, 0))
@@ -226,6 +233,7 @@ def _public_layout(
     task_identity=False,
     unix_file_identity=False,
     vma_identity=False,
+    vma_joint=False,
 ):
     check(
         type(file_identity)
@@ -235,6 +243,7 @@ def _public_layout(
         is bool
         and sum((file_identity, task_identity, unix_file_identity, vma_identity)) <= 1
     )
+    check(type(vma_joint) is bool and (not vma_joint or vma_identity))
     check(current() is None)
     fd = os.open("/sys/kernel/btf/vmlinux", os.O_RDONLY | os.O_CLOEXEC | os.O_NOFOLLOW)
     try:
@@ -256,6 +265,8 @@ def _public_layout(
             kwargs["unix_file_identity"] = True
         if vma_identity:
             kwargs["vma_identity"] = True
+        if vma_joint:
+            kwargs["vma_joint"] = True
         value = _layout(bytes(data), **kwargs)
     finally:
         os.close(fd)

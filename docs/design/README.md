@@ -1,8 +1,16 @@
 # 공용 GPU 플랫폼 상세 설계 — v0.72
 
+현재 후속: [joint VMA/S1 main 통합·관련514 통과](joint-vma-main-integration.md) · [검증](../evidence/joint-vma-main-integration-2026-10-24.json). 원래495 감사/커밋·후보 병합과 통합source514통과/정적32/15/새/tmpPG1 정리를 완료했다.894입력은 확인했으나 실제 공급/적격 독립 backend·같은 source/GPU 정산/다중노드·P2/P3·최종 전수/RC는 남는다. 첫 배포판 미완료이며 아래 현재/미병합 표기는 시점 이력이다.
+
+최신 후속: [joint 순수 해석 현재성·관련149](joint-vma-pure-decode-scope.md) · [검증](../evidence/joint-vma-pure-decode-scope-2026-10-24.json). 실제 전후 권한 재검사와 PID/thread/수명을 유지한 로컬149통과/신규17이다. 실제 변경/전체/PG0·이전463 합산0·main 병합/실제 P1/P2/P3·첫 배포판은 미완료다. 아래 현재 표제는 해당 시점 이력이다.
+
 **현재 개발을 이어갈 때:** 이 파일의 아래 버전 설명은 이력이다. [최신 상태](status.md)와 [상세 인계서](../handoff/sol-development/README.md)를 먼저 읽는다. 인계 기준은 `bae0e6a` / v0.93 / schema053이고, 최신 구현은 status 상단과 `git log -1`을 따른다.
 
-v0.829 후속 현재: [적격성 gate 양 노드 실제 설치·TITAN ALL 전 거절](nvml-architecture-gate-actual-install.md). 각 CLI27/payload891·같은 inode 재개방/임시UID4개 정리·원래 환경/RW3 보존을 수용했다. 초기 검증 실패를 보존하며 이번 pytest/전체/DB0·직전406 합산0이다. 다음은 현재 GPU/driver의 적격 독립 반환 backend이며 완료 공급/단독 진단을 반복하지 않는다.
+v0.829 후속 현재: [원래 joint VMA/S1 후보와 실제 ABI 사전조건](original-vma-joint-s1.md) · [실제 검증](../evidence/original-vma-joint-abi-2026-10-24.json). 같은 승인 Spark helper 자기 메모리에서 dup/free 원형·정확 module/current를28명령exit0으로 수용했다. 설치/hook/GPU/DB/source 변경·이번pytest/전체0·이전463 합산0이다. main 원래495/4132SHA를 유지하고 원래terminal/감사/보정 커밋→후보 병합/combined검증을 잇는다. 실제 source/정산·적격 독립 backend/다중노드/P2/P3·첫 배포판은 미완료다.
+
+직전 로컬 후보: [원래 joint VMA/S1 로컬 구현·main 미병합](original-vma-joint-s1.md). 기존 actor·Raw COMMIT·user cut·중앙 archive/ACK를 재사용한 복제/객체 해제 구성요소와 FIRST 사전검사를 구현했고 로컬406+최종57/중복 없는463·정적29/15·새/tmp PG 정리를 수용했다. 실제 공급/source/GPU/독립 backend·전체 회귀/첫 배포판은 미완료다.
+
+직전 실제 공급: [적격성 gate 양 노드 실제 설치·TITAN ALL 전 거절](nvml-architecture-gate-actual-install.md). 각 CLI27/payload891·같은 inode 재개방/임시UID4개 정리·원래 환경/RW3 보존을 수용했다. 초기 검증 실패를 보존하며 당시 pytest/전체/DB0·직전406 합산0이다. 다음은 현재 GPU/driver의 적격 독립 반환 backend이며 완료 공급/단독 진단을 반복하지 않는다.
 
 직전 구현 이력: [NVML 반환 backend의 아키텍처 적격성 누락 보정](nvml-physical-architecture-eligibility.md).4실패 재현→관련406통과·당시 metadata/미설치 상태를 기록한다. [실제 clone](owned-vma-clone-actual.md)·[RW3 복구](longhorn-replica-placement-diagnosis.md)는 각각 그 증거 수준의 이력이다.
 

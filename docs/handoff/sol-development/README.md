@@ -1,6 +1,27 @@
 # GPT-5.6-Sol High 개발 인계서
 
-## v0.829 후속 현재 — gate 양 노드 공급·실제 TITAN 사전 거절 완료
+## v0.829 후속 현재 — joint VMA/S1 main 통합·514 통과
+
+[완료 구현·미완료/다음 개발과 시험](../../design/joint-vma-main-integration.md) · [검증](../../evidence/joint-vma-main-integration-2026-10-24.json).
+원래495 감사/커밋과 후보 병합을 완료하고 기존15시험/필드명·원래 불확실성을 보존한18전체파일514수집/실행/통과를 수용했다.1542phase/source4151동일/원래exit0·정적32/15·새/tmpPG1 정리·과거합산0·전체전수/실제변경/설치0이다.894공급 입력 대조는 빌드/설치 성공이 아니다. 다음 P1-O3/R2 적격 독립 backend·정확 공급/현재 영향 대조·같은 실제 source/S1/ACK/비영GPU 정산/다중노드→동일P2→P3 복구/최종 전수/RC다. 첫 배포판 미완료이며 아래 미병합/원래회귀 대기는 시점 이력이다.
+
+## v0.829 후속 이력 — joint 순수 해석149 통과·병합 대기
+
+[계약·실패/계측·다음 개발/시험](../../design/joint-vma-pure-decode-scope.md) · [검증](../../evidence/joint-vma-pure-decode-scope-2026-10-24.json).
+전후 실제 권한 재검사·PID/thread/프레임을 유지한 보정과 같은4147SHA의7파일149수집/실행/통과(신규17)·447phase·정적2/1을 수용했다. 실제 변경/전체/PG0·과거463 합산0이다. 단일 로컬 계측211.108→122.600초는 실제 pilot 성능이 아니다. main 원래495 감사/커밋→후보 병합/combined 검증과 실제 독립 backend·같은 source/GPU 정산·다중노드/P2/P3는 남는다. 첫 배포판 미완료다.
+
+## v0.829 후속 이력 — joint ABI 실제 수용·main 원래 회귀 유지
+
+[실제/로컬 경계·다음 개발/시험](../../design/original-vma-joint-s1.md) · [검증](../../evidence/original-vma-joint-abi-2026-10-24.json).
+f25339f5 공개 검사 코드13,974byte를 같은 승인 Spark helper 자기 메모리에서 실행해 두 builtin 원형·정확 module/current를 실제 수용했다.28명령/원래 driver exit0·파일/hook/GPU/운영DB/Unknown/source 변경0·pytest/전체0·직전463 재실행/합산0이다. 후보 미설치/main 미병합이며 원래495/4132SHA를 유지한다. 다음 원래terminal/감사/보정 커밋→후보 병합/combined 검증·P1-O3/R2 적격 독립 backend와 실제 같은 source/S1/ACK/정산/다중노드→동일P2/P3다. 공개 ABI를 물리 권위로 올리지 않으며 첫 배포판 미완료다.
+
+## v0.829 후속 이력 — 원래 joint VMA/S1 로컬 후보·main 미병합
+
+[계약·검증·다음 개발/시험](../../design/original-vma-joint-s1.md) · [검증](../../evidence/original-vma-joint-s1-2026-10-24.json).
+같은 Git 별도 후보에서 원래 복제/open/close/free generation·native seal/Raw COMMIT/user view와 공식 FIRST 사전검사를 구현했다. 로컬406+최종57=중복 없는463사례(신규211), 서로 다른 전체 source와 같은 core제품14/TEST12 SHA를 구분한다. 원래 exit0·정적29/15 통과·새/tmp PG 정리·실패 이력 보존·실제 설치/host/hook/GPU/보존35DB/전체0이다.
+main의 원래495(session47095/PID3890102)는4132파일/보정3파일 그대로 실행 중이며 이 후보는 미병합이다. terminal 확인/원래감사/문서·커밋 뒤 기존15시험을 잃지 않고 합쳐 검증한다. 다음 P1-O3/R2 적격 독립 backing/allocation/end/fence·정확한 공급과 실제 같은 source/S1/Raw/headACK/current·비영GPU 정산·다중노드→동일P2→P3 복구/RPO-RTO/최종 전체 회귀/RC다. workstation2 uncordon/RW3는 완료 이력이며 반복하지 않는다. 첫 배포판 미완료다.
+
+## v0.829 후속 이력 — gate 양 노드 공급·실제 TITAN 사전 거절 완료
 
 [실제 설치/초기 실패/다음 개발·시험](../../design/nvml-architecture-gate-actual-install.md) · [검증](../../evidence/nvml-architecture-gate-actual-install-2026-10-23.json).
 e7ab293을 양 노드 새 비활성 prefix75d7d814에 단회 설치했다. 각 CLI27/artifact45/payload891·정리 후 같은 inode·제품5개/기존29·30설치 보존·임시UID4개 정리를 확인했다. 실제 TITAN은 committed FIRST에서 arch6/ALL 전 거절·원래 metadata 종료/외부exit0, Spark NVML/ALL0이다. 원래 두 volume healthy/RW3·workstation2 uncordon도 재확인했다.875명령exit0/3exit1·하위30exit0/3exit1·초기검사/저장소driver 실패 보존·최종finish2exit0·이번 pytest/전체/DB0·직전406 재실행/합산0이다.

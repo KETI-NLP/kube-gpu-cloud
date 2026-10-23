@@ -16,10 +16,10 @@ from scripts import runtime_first_driver_probe as module
 from scripts import runtime_original_native_frame as frame
 
 
-@pytest.fixture
-def vma(planned, monkeypatch):
+@pytest.fixture(params=[history.VMA_CUSTODY_PROFILE, history.VMA_JOINT_PROFILE])
+def vma(planned, monkeypatch, request):
     doc, scope, current, events, controls = planned
-    doc["execution"]["rm_history_observation"] = history.VMA_CUSTODY_PROFILE
+    doc["execution"]["rm_history_observation"] = request.param
 
     def original():
         events.append("vma-current")
@@ -33,7 +33,8 @@ def vma(planned, monkeypatch):
         original()
         return original, 100, 100  # TEST ownership only, not an actual host PID.
 
-    def public(callback):
+    def public(callback, **kwargs):
+        assert kwargs == (dict(joint=True) if request.param == history.VMA_JOINT_PROFILE else {})
         assert callback is original
         original()
         events.append("vma-layout")
@@ -56,7 +57,8 @@ def test_official_VMA_template_reaches_exact_public_ABI_before_any_reservation(v
     assert events.index("target") < events.index("vma-context") < events.index("vma-layout")
     assert result["target_driver_preflight"]["rm_vma_public_layout"] == list(layout.LAYOUT)
     assert (
-        result["target_driver_preflight"]["rm_history_observation"] == history.VMA_CUSTODY_PROFILE
+        result["target_driver_preflight"]["rm_history_observation"]
+        == doc["execution"]["rm_history_observation"]
     )
     assert result["driver_query_required"] is False and "ALL_mode" not in result
     for key in (
@@ -143,7 +145,8 @@ def test_official_source_assembly_preserves_VMA_without_reading_unrelated_releas
     assert canonical(bound) == canonical(doc["execution"]) and bound is not doc["execution"]
     doc["execution"] = bound
     assert (
-        run(vma)["target_driver_preflight"]["rm_history_observation"] == history.VMA_CUSTODY_PROFILE
+        run(vma)["target_driver_preflight"]["rm_history_observation"]
+        == doc["execution"]["rm_history_observation"]
     )
     assert canonical(doc) == before
 

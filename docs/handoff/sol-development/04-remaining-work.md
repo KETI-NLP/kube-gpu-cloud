@@ -1,6 +1,28 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
-## v0.829 후속 현재 — 보정 공급 완료·적격 독립 backend 잔여
+## v0.829 후속 현재 — main 통합514 완료·다음 실제 P1-O3/R2
+
+[완료 범위·다음 개발과 시험](../../design/joint-vma-main-integration.md) · [검증](../../evidence/joint-vma-main-integration-2026-10-24.json).
+원래495 감사/커밋과 후보 병합·기존15시험 보존/통합source18파일514수집/실행/통과를 완료했다. 따라서 옛 원래회귀 대기/병합 티켓은 반복하지 않는다. 정적32/15·새/tmpPG1 정리·실제 변경/전수0·894입력 대조는 그 증거 수준만 수용한다. 다음 개발은 P1-O3/R2 적격 독립 backing/allocation/위임/pool/deferred/GSP/end/fence backend다. 다음 시험은 정확894공급/현재 권한·UID·boot/4지점 영향 대조 뒤 같은 실제 사용자/source/S1/Raw/archive/headACK/재전송/재시작/current·비영 중앙 GPU 정산/다중노드→동일P2→P3 복구/RPO-RTO/최종 전수/RC다. 첫 배포판 미완료다. 아래 미병합 표기는 시점 이력이다.
+
+## v0.829 후속 이력 — 순수 해석149 통과·원래 회귀/병합 후 실제 P1
+
+[계약·증거 수준·다음 개발/시험](../../design/joint-vma-pure-decode-scope.md) · [검증](../../evidence/joint-vma-pure-decode-scope-2026-10-24.json).
+전후 실제 권한 검사·PID/thread/수명을 유지한 순수 해석 보정과149통과/신규17은 로컬 완료다. main 원래495 감사/보정 커밋→후보 병합/기존15시험 보존·combined 검증이 먼저다. dup/free 공개 ABI 단독 검사 반복0이다. P1-O3/R2 적격 독립 backing/allocation/end/fence·정확 새 공급/현재 영향 대조·같은 실제 source/S1/Raw/archive/headACK/재전송/재시작/current·비영 GPU 정산/다중노드→동일P2→P3 복구/RPO-RTO/전수/RC는 남는다. 부분 관측/Unknown 우회0·첫 배포판 미완료다.
+
+## v0.829 후속 이력 — 실제 joint ABI 공백 해소·main/독립 backend 잔여
+
+[실제 사전조건/미수용·다음 개발/시험](../../design/original-vma-joint-s1.md) · [검증](../../evidence/original-vma-joint-abi-2026-10-24.json).
+기존 승인 Spark helper 자기 메모리에서 committed public_layout(joint=True)를 단회 실행해 dup/free 두 builtin 원형·compiled/loaded module·current를 실제 검증했다.28명령/driver exit0·파일/권한/observer/GPU/DB/source 변경0·pytest/전체0·앞선463 합산0이다. free 원형 직접 검증은 완료했으므로 독립 사전 검사만 반복하지 않는다. 먼저 main 원래495 terminal/감사/보정 커밋→후보 병합/기존15시험 보존·combined 검증이다. P1-O3/R2 적격 backing/allocation/위임/deferred/GSP/end/fence·정확한 새 모드 공급/현재성과4지점 영향 대조·같은 실제 source/S1/Raw/headACK/비영GPU 정산·다중노드→동일P2→P3 복구/전수/RC는 계속 남는다.
+
+## v0.829 후속 이력 — joint S1 로컬 후보·main 회귀와 필수 backend 잔여
+
+[구현·시험/미수용/다음 작업](../../design/original-vma-joint-s1.md) · [검증](../../evidence/original-vma-joint-s1-2026-10-24.json).
+별도 같은 Git 후보에서37frame/58link의 원래 mmap/dup/open/close/free를 같은 native seal·S1/Raw COMMIT·user view에 연결했다. 기존35frame/회계·원래 불확실성·Gap/current를 유지했다. 로컬406+최종57은 중복 없는463사례/신규211이며 제품/TEST SHA 동등성과 FIRST script 변경을 구분한다. 로컬 API/archive/ACK·유실/재전송·keyless restart·철회/부분 chunk·동시 중복·비영 hold 보호와 새/tmp PG 정리를 수용했다. 실제 공급/source/GPU/물리 backend·전체 회귀 수용은0이다.
+
+**먼저 main 원래495 terminal/phase/source-after→감사/문서/커밋→후보 병합과 기존15시험을 보존한 combined 검증**이다. main 실행 중에는3파일/HEAD/4132SHA를 바꾸지 않는다. 이어 P1-O3/R2 적격 독립 backing/allocation·공유/위임/pool/deferred/GSP/end/fence를 닫는다. 새 node-global4지점/ABI/current/비용과 기존 승인 대조·정확한 공식 산출물/중앙 parser 공급 후 같은 실제 source/S1/Raw/archive/headACK/current·비영 GPU 정산·다중노드→동일P2→P3 복구/RPO-RTO/최종 전수/RC다. helper/진단/부분 census를 추가해 종료 조건을 대체하지 않으며 Unknown 우회0·첫 배포판 미완료다.
+
+## v0.829 후속 이력 — 보정 공급 완료·적격 독립 backend 잔여
 
 [실제 양 노드 설치/검사/실패](../../design/nvml-architecture-gate-actual-install.md) · [검증](../../evidence/nvml-architecture-gate-actual-install-2026-10-23.json).
 e7ab293 gate를 양 노드 새 비활성 prefix75d7d814에 단회 설치했다. 각 CLI27/artifact45/payload891 SHA·정리 후 inode·기존29/30설치/제품5개를 보존했고 임시UID4개를 정리했다. 실제 TITAN arch6은 원래 helper의 committed FIRST에서 ALL 전 거절/metadata 종료·외부exit0이다. Spark NVML/ALL0·새 source/중앙image 전환0이다. 초기 검사 참조 오류2개·AMD pre-arch/검증기 KeyError/원래 NVML status 미수집과 storage JSON 필드 오류도 이력으로 보존한다. 원래 두 volume은 재검사에서도 healthy/RW3다.875명령exit0/3exit1·하위30exit0/3exit1·최종finish2exit0·이번 pytest/전체/DB0·직전406 재실행/합산0이다.

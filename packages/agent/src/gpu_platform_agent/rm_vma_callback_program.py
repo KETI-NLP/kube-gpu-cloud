@@ -14,6 +14,7 @@ from gpu_platform_agent.runtime_rm_cleanup_probe import check
 LIMIT, OPEN_BASE = 64, 65536
 SYMBOLS = {"open": b"nvidia_vma_open\0", "close": b"nvidia_vma_release\0"}
 SHAPES = ((1, 8, 88, LIMIT, 0), (2, 4, 32, 1, 0), (2, 4, 32, LIMIT, 0))
+JOINT_SHAPES = ((1, 8, 88, LIMIT, 0), (2, 4, 96, 1, 0), (2, 4, 32, LIMIT, 0))
 
 
 class _VMAProgram(_BoundImportProgram):
@@ -42,9 +43,11 @@ class _VMAProgram(_BoundImportProgram):
         self.emit(0x79, dst=2, src=10, off=right)
         self.branch(0x5D, "error", dst=1, src=2)
 
-    def match(self, *, identity=True):
+    def match(self, *, identity=True, skip_mm=False):
         # r8 is the ORIGINAL private map slot; whole stamp is CASed separately.
         for offset in range(8, 64 if identity else 56, 8):
+            if skip_mm and offset == 16:
+                continue
             self.emit(0x79, dst=1, src=8, off=offset)
             self.emit(0x79, dst=2, src=10, off=-208 + offset)
             self.branch(0x5D, "error", dst=1, src=2)
@@ -98,11 +101,31 @@ class _VMAProgram(_BoundImportProgram):
 
 
 def instructions(
-    threads, counters, rows, mappings, scope, native, files, bindings, event, returning
+    threads,
+    counters,
+    rows,
+    mappings,
+    scope,
+    native,
+    files,
+    bindings,
+    event,
+    returning,
+    *,
+    joint=False,
+    duplicate_rows=None,
 ):
     check(type(event) is str and event in SYMBOLS and type(returning) is bool)
     check(type(native) is type(files) is tuple and len(native) == len(files) == 3)
-    validate((scope, *native, bindings), (threads, counters, rows, mappings, *files))
+    check(type(joint) is bool and (duplicate_rows is not None if joint else duplicate_rows is None))
+    validate(
+        (scope, *native, bindings),
+        (threads, counters, rows, mappings, *files, *((duplicate_rows,) if joint else ())),
+    )
+    if joint:
+        from gpu_platform_agent.rm_vma_dup_program import DUP_BASE
+
+    unbound = 3 if joint else 2
     p = _VMAProgram((scope, *native, bindings))
     e, b = p.emit, p.branch
     kind = 1 if event == "open" else 2
@@ -143,7 +166,19 @@ def instructions(
         e(0x61, dst=1, src=8)
         b(0x15, "public-mapping-checked", dst=1, imm=27)
         if event == "open":
-            b(0x05, "error")
+            if joint:
+                b(0x55, "error", dst=1, imm=5)
+                e(0x79, dst=1, src=8, off=56)
+                b(0x55, "error", dst=1, imm=2)
+                e(0x79, dst=1, src=8, off=16)
+                b(0x55, "error", dst=1, imm=0)
+                for offset in (8, 40, 48):
+                    e(0x79, dst=1, src=8, off=offset)
+                    e(0x79, dst=2, src=10, off=-208 + offset)
+                    b(0x5D, "error", dst=1, src=2)
+                e(0x7A, dst=10, off=-40, imm=2)
+            else:
+                b(0x05, "error")
         else:
             b(0x55, "error", dst=1, imm=3)
             for offset in (8, 16, 40, 48):
@@ -166,14 +201,44 @@ def instructions(
         p.lookup(mappings, -216)
         e(0xBF, dst=8, src=0)
         if event == "open":
+            if joint:
+                e(0x79, dst=1, src=10, off=-40)
+                b(0x55, "independent-open", dst=1, imm=2)
+                b(0x15, "error", dst=8, imm=0)
+                e(0x61, dst=1, src=8)
+                b(0x55, "error", dst=1, imm=5)
+                e(0x79, dst=1, src=8)
+                e(0x7B, dst=10, src=1, off=-208)
+                e(0x7A, dst=10, off=-152, imm=2)
+                p.match(skip_mm=True)
+                e(0x79, dst=1, src=8, off=16)
+                b(0x55, "error", dst=1, imm=0)
+                e(0x79, dst=1, src=10, off=-208)
+                e(0x77, dst=1, imm=32)
+                e(0x07, dst=1, imm=-DUP_BASE - 1)
+                b(0x35, "error", dst=1, imm=LIMIT)
+                e(0x63, dst=10, src=1, off=-56)
+                p.lookup(duplicate_rows, -56)
+                b(0x15, "error", dst=0, imm=0)
+                for offset, value in ((4, 3), (24, 2)):
+                    e(0x61, dst=1, src=0, off=offset)
+                    b(0x55, "error", dst=1, imm=value)
+                e(0x61, dst=1, src=0)
+                e(0x79, dst=2, src=10, off=-176)
+                e(0x77, dst=2, imm=32)
+                b(0x5D, "error", dst=1, src=2)
+                b(0x05, "open-origin-selected")
+                p.label("independent-open")
             b(0x15, "available", dst=8, imm=0)
             e(0x61, dst=1, src=8)
             b(0x55, "error", dst=1, imm=27)
             p.label("available")
             e(0x7A, dst=10, off=-152, imm=1)  # independent open; no parent guessed
+            if joint:
+                p.label("open-origin-selected")
         else:
             e(0x7A, dst=10, off=-208, imm=0)
-            e(0x7A, dst=10, off=-152, imm=2)  # unknown close stays unbound
+            e(0x7A, dst=10, off=-152, imm=unbound)  # unknown close stays unbound
             b(0x15, "selected", dst=8, imm=0)
             e(0x61, dst=1, src=8)
             b(0x15, "selected", dst=1, imm=27)
@@ -182,7 +247,7 @@ def instructions(
             e(0x7B, dst=10, src=1, off=-208)
             p.match(identity=False)
             e(0x79, dst=1, src=8, off=56)
-            b(0x25, "error", dst=1, imm=1)
+            b(0x25, "error", dst=1, imm=2 if joint else 1)
             e(0x7B, dst=10, src=1, off=-152)
             p.label("selected")
         e(0xB7, dst=1, imm=1)
@@ -207,6 +272,20 @@ def instructions(
     if not returning:
         p.original_file(files[0])
         if event == "open":
+            if joint:
+                e(0x79, dst=1, src=10, off=-152)
+                b(0x55, "reserve-independent-open", dst=1, imm=2)
+                p.lookup(mappings, -216)
+                b(0x15, "error", dst=0, imm=0)
+                e(0xBF, dst=8, src=0)
+                p.match(skip_mm=True)
+                e(0x79, dst=1, src=8, off=16)
+                b(0x55, "error", dst=1, imm=0)
+                p.stamp(5, 9)
+                e(0x79, dst=1, src=10, off=-192)
+                e(0x7B, dst=8, src=1, off=16)  # bind actual child mm ONLY after CAS
+                b(0x05, "reserved")
+                p.label("reserve-independent-open")
             # Reserve the new generation before publishing fields. Reuse ONLY
             # after the exact previous callback-return stamp27, never timeout.
             e(0x79, dst=1, src=10, off=-224)
@@ -239,7 +318,7 @@ def instructions(
             p.label("reserved")
         else:
             e(0x79, dst=1, src=10, off=-152)
-            b(0x15, "unbound-entry", dst=1, imm=2)
+            b(0x15, "unbound-entry", dst=1, imm=unbound)
             p.lookup(mappings, -216)
             b(0x15, "error", dst=0, imm=0)
             e(0xBF, dst=8, src=0)
@@ -259,7 +338,12 @@ def instructions(
     e(0x79, dst=1, src=10, off=-208)
     e(0x77, dst=1, imm=32)
     e(0x79, dst=2, src=10, off=-152)
-    b(0x15, "origin-unbound", dst=2, imm=2)
+    if joint:
+        b(0x55, "origin-not-dup", dst=2, imm=2)
+        e(0x07, dst=1, imm=-DUP_BASE)
+        b(0x05, "origin-initial")
+        p.label("origin-not-dup")
+    b(0x15, "origin-unbound", dst=2, imm=unbound)
     b(0x55, "origin-initial", dst=2, imm=1)
     e(0x07, dst=1, imm=-OPEN_BASE)
     p.label("origin-initial")
@@ -278,12 +362,21 @@ def instructions(
         e(0x61, dst=1, src=9, off=16)
         b(0x55, "error", dst=1, imm=kind)
         e(0x79, dst=1, src=10, off=-152)
-        b(0x15, "unbound-return", dst=1, imm=2)
+        b(0x15, "unbound-return", dst=1, imm=unbound)
         p.lookup(mappings, -216)
         b(0x15, "error", dst=0, imm=0)
         e(0xBF, dst=8, src=0)
         p.match()
-        p.stamp(1 if event == "open" else 7, 3 if event == "open" else 27)
+        if joint and event == "open":
+            e(0x79, dst=1, src=10, off=-152)
+            b(0x55, "independent-open-return", dst=1, imm=2)
+            p.stamp(9, 3)
+            b(0x05, "open-returned")
+            p.label("independent-open-return")
+            p.stamp(1, 3)
+            p.label("open-returned")
+        else:
+            p.stamp(1 if event == "open" else 7, 3 if event == "open" else 19 if joint else 27)
         p.label("unbound-return")
     else:
         for offset, saved in ((0, -64), (20, -152), (24, -60)):
@@ -304,7 +397,7 @@ def instructions(
     b(0x55, "error", dst=0, imm=1 if returning else 0)
     e(0xB7, dst=1, imm=1)
     e(0xDB, dst=7, src=1, off=8, imm=1)
-    b(0x35, "error", dst=1, imm=LIMIT * 2)
+    b(0x35, "error", dst=1, imm=LIMIT * (6 if joint else 2))
     e(0x07, dst=1, imm=1)
     e(0x63, dst=9, src=1, off=12 if returning else 8)
     p.map(threads)

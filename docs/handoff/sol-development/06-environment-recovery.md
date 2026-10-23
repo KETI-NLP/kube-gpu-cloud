@@ -1,6 +1,28 @@
 # 06 — 환경·보존·실제 시험·장애 복구 인계
 
-## v0.829 후속 현재 — 양 노드 새 gate 비활성 설치·원래 환경 보존
+## v0.829 후속 현재 — main 통합 완료·실제 환경 변경 없음
+
+[통합/보존·다음 개발/시험](../../design/joint-vma-main-integration.md) · [검증](../../evidence/joint-vma-main-integration-2026-10-24.json).
+원래495 감사/커밋 뒤 후보를 통합했고 같은4151SHA의514통과·정적32/15·새/tmpPG1 정리/잔여0을 수용했다. 이번 cluster/host/GPU/BPF/권한/설치 변경0·전수0이며894payload 입력은 빌드/설치 증거가 아니다. workstation2 uncordon/원래DB·archive RW3와 공개ABI는 완료 이력으로 반복하지 않았다. 보존35DB/SQL001..064/lock/원본11/동결45·역사Raw/Gap/source365/Unknown/Credit/slot 보존이다. 다음 실제 효과 전에는 현재 환경/권한/UID/boot/정확894산출물과 node-global4지점 영향을 기존 승인과 대조하고, 같은 사용자/source/GPU 정산·다중노드/P2/P3를 검증한다. 아래 미병합 표기는 이력이다.
+
+## v0.829 후속 이력 — 순수 해석 실패 경계·환경 보존
+
+[보정/시험·다음 단계](../../design/joint-vma-pure-decode-scope.md) · [검증](../../evidence/joint-vma-pure-decode-scope-2026-10-24.json).
+실제 cluster/host/GPU/BPF/PG 쓰기 없이 순수 decode_joint만 보정했다. 전후 live current/PID/thread/수명·원래Raw/불확실성을 유지한다. 로컬149통과·계측 SIGSEGV 원인 미확정/재시도0이다. 보존35DB/SQL001..064/lock/원본11/동결45·source365/Unknown/Credit/slot 보존이다. workstation2 uncordon/RW3·실제 dup/free ABI는 완료 이력으로 반복하지 않는다. main 원래495 감사 전 main변경0·이후 병합/combined검증 및 실제 backend/source/GPU/P2/P3는 남는다.
+
+## v0.829 후속 이력 — 기존 helper RO 검사·환경과 원래 회귀 보존
+
+[실제 사전조건/영향·다음 작업](../../design/original-vma-joint-s1.md) · [검증](../../evidence/original-vma-joint-abi-2026-10-24.json).
+같은 승인 Spark UID3b7cf6ae/helperUID5a209c69·boot1c87abbf/restart3·kernel7.0.0-1019/driver580.178.04·parent/Secret/core4와 현재권한을 전후 대조했다. 새 목적지/권한 없이 공개 검사만 자기 Python 메모리에서 실행했고 host파일/서비스·BPF/map/hook·GPU/NVML·운영DB/Unknown/source키/원문 변경0이다. dup/free BTF 원형과 moduleSHAb6ec4003/build5a0ca94e를 실제 수용했지만 새 후보 설치·source/S1/물리권위는 아니다. 이번 pytest/전체/PG0·보존35DB0·후보/main SHA 보존이다. workstation2/RW3 조치는 반복하지 않았다. main 원래495 terminal/감사/커밋 뒤 후보를 합쳐 검증하고 적격 독립 backend와 실제 같은 source/GPU 정산/다중노드/P2/P3를 이어간다.
+
+## v0.829 후속 이력 — 같은 Git의 joint 후보·실제 환경 무변경
+
+[후보/영향/미완료·다음 작업](../../design/original-vma-joint-s1.md) · [검증](../../evidence/original-vma-joint-s1-2026-10-24.json).
+후보 작업 트리는 `/tmp/gp-vma-dup.tajEnoK9/worktree`, 로컬 브랜치는 `codex/vma-joint-s1-20261024`다. 새 프로젝트/agent/git init·실제 node/helper·클러스터/driver/서비스·BPF load/hook·운영DB 변경0이다. 새 source365 key/raw 반출·Unknown/Credit/slot·역사 서명 Raw/Gap 변경0·SQL001..064/lock/원본11/동결45/보존35DB를 보존했다. 로컬 API/archive 시험의 최종PG1/사전2는 새/tmp Unix-socket fixture만 쓰고 모두 정리했다.
+main은 원래495 회귀가 고정한4132SHA/보정3파일·HEAD를 유지하므로 후보 미병합이다. 원래terminal/감사 후 그 보정 커밋→후보 병합/기존15시험 보존·combined검증을 먼저 한다. 후보의 clean은 main clean이 아니다. `/tmp` 산출물을 임의 삭제하지 않는다.
+실제 workstation2 uncordon·원래 DB/archive healthy/RW3는 이전 수용 그대로이며 이번 변경/재검사0이다. 새 joint 모드 실제 공급·원래 source·전향 실행창은 아직 수용 전이다. 신규 node-global dup/free4지점의 map값 증가24128byte/추가 trace128byte와 별도 커널 overhead·ABI/현재권한/UID/boot를 기존 승인과 대조해야 하며 이를 GPU backing/end/fence 권위로 취급하지 않는다. 적격 독립 backend/같은 GPU 정산·다중노드/P2/P3가 남는다.
+
+## v0.829 후속 이력 — 양 노드 새 gate 비활성 설치·원래 환경 보존
 
 [정확 산출물/영향/실패와 정리](../../design/nvml-architecture-gate-actual-install.md) · [검증](../../evidence/nvml-architecture-gate-actual-install-2026-10-23.json).
 현재 e7ab293 산출물은 양 노드 각각 prefix75d7d814에 **실제 설치**됐다. AMD capsule d672d289/manifest d9d4a2a3/device64512/inode2401297, ARM capsule4032cc5c/manifest6372f80b/device66306/inode11796482다. 각 root0700·artifact45/payload891 SHA·같은 inode 재개방을 확인했다. 기존 workstation29/Spark30설치/parent·중앙 제품5개/core4/완료parent/reader Secret을 보존했고 중앙image/source binding/primary 설정·daemon/source/key/hook0이다. 임시 Pod/정책4개 원래UID 삭제/부재·emptyDir 전송 복사본 제거, 로컬 capsule/installer 및 새 prefix·빈 stage는 보존했다.

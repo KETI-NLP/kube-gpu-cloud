@@ -54,8 +54,9 @@ CLOSE_SPAN_MODE = "rm-native-task-private-close-span-1024"
 OUTER_CLOSE_MODE = "rm-native-task-private-close-span-1024-v2"
 ROOT_FREE_MODE = "rm-native-task-root-free-1024"
 VMA_CUSTODY_MODE = "rm-native-task-vma-custody-1024"
+VMA_JOINT_MODE = "rm-native-task-vma-joint-custody-1024"
 CLOSE_SPAN_MODES = frozenset({CLOSE_SPAN_MODE, OUTER_CLOSE_MODE})
-LINK_CHUNK_MODES = frozenset({*CLOSE_SPAN_MODES, ROOT_FREE_MODE, VMA_CUSTODY_MODE})
+LINK_CHUNK_MODES = frozenset({*CLOSE_SPAN_MODES, ROOT_FREE_MODE, VMA_CUSTODY_MODE, VMA_JOINT_MODE})
 CONTROL_QUEUE_MODES = frozenset({CONTROL_QUEUE_MODE, CONTROL_QUEUE_COMPACT_MODE})
 BASE64_MODES = frozenset({CONTROL_COPY_MODE, *LINK_CHUNK_MODES, *CONTROL_QUEUE_MODES})
 LARGE_CHUNK_MODES = frozenset(
@@ -75,6 +76,7 @@ LARGE_CHUNK_MODES = frozenset(
         OUTER_CLOSE_MODE,
         ROOT_FREE_MODE,
         VMA_CUSTODY_MODE,
+        VMA_JOINT_MODE,
     }
 )
 CHUNK_MODES = frozenset(
@@ -109,6 +111,7 @@ CHUNK_MODES = frozenset(
         OUTER_CLOSE_MODE,
         ROOT_FREE_MODE,
         VMA_CUSTODY_MODE,
+        VMA_JOINT_MODE,
     }
 )
 FALSE = "accounting_eligible release_verified execution_enabled physical_authority original_source_authenticated generation_established all_target_GPU_resources_proven"
@@ -120,6 +123,8 @@ def record_id(binding, kind, value):
 
 
 def frame_sizes(mode):
+    if mode == VMA_JOINT_MODE:
+        return (*frame_sizes(ROOT_FREE_MODE), 64, 2048, 192, 2048, 2048, 2048)
     if mode == VMA_CUSTODY_MODE:
         return (*frame_sizes(ROOT_FREE_MODE), 64, 2048, 64, 2048)
     if mode == ROOT_FREE_MODE:
@@ -190,29 +195,31 @@ def frame_sizes(mode):
 
 
 def links(rows, prior=None, *, mode=None):
-    if mode == VMA_CUSTODY_MODE:
-        require(type(rows) is list and len(rows) == 54 and all(type(r) is dict for r in rows))
+    if mode in {VMA_CUSTODY_MODE, VMA_JOINT_MODE}:
+        count = 58 if mode == VMA_JOINT_MODE else 54
+        require(type(rows) is list and len(rows) == count and all(type(r) is dict for r in rows))
         require(
             prior is None
             or type(prior) is list
-            and len(prior) == 54
+            and len(prior) == count
             and all(type(r) is dict for r in prior)
         )
         links(rows[:48], None if prior is None else prior[:48], mode=ROOT_FREE_MODE)
-        names = [
-            f"vma-{event}:{kind}"
-            for event in ("mmap", "close", "open")
-            for kind in ("return", "entry")
-        ]
+        events = (
+            ("mmap", "close", "open", "dup", "free")
+            if mode == VMA_JOINT_MODE
+            else ("mmap", "close", "open")
+        )
+        names = [f"vma-{event}:{kind}" for event in events for kind in ("return", "entry")]
         require([r.get("kind") for r in rows[48:]] == names)
         require(prior is None or [r.get("kind") for r in prior[48:]] == names)
-        for i in range(48, 54):
+        for i in range(48, count):
             links(
                 [dict(rows[i], kind="completion")],
                 None if prior is None else [dict(prior[i], kind="completion")],
                 mode=HISTORY_MODE,
             )
-        require(len({r["program_id"] for r in rows}) == len({r["link_id"] for r in rows}) == 54)
+        require(len({r["program_id"] for r in rows}) == len({r["link_id"] for r in rows}) == count)
         return
     if mode == ROOT_FREE_MODE:
         require(type(rows) is list and len(rows) == 48 and all(type(r) is dict for r in rows))

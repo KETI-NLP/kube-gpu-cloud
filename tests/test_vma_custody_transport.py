@@ -1,39 +1,37 @@
 """Existing signed Raw/chunks/head rules, new declared frames, no authority."""
 
 import pytest
+from derived_user_window_fixtures import material
 from gpu_platform_evidence import canonical
 from gpu_platform_evidence import gsp_observation as observation
 from gpu_platform_evidence import gsp_observation_chunks as chunks
 from gpu_platform_evidence import runtime_gsp_diagnostic as wire
 from test_joint_history_transport import coverage, joint
 from test_observation_ingest import registration
-from test_rm_vma_custody_decode import material
+
+pytestmark = pytest.mark.parametrize("mode", [wire.VMA_CUSTODY_MODE, wire.VMA_JOINT_MODE])
 
 
 @pytest.mark.parametrize("malformed", [False, True])
-def test_existing_Raw_bounds_keep_all_new_frames_and_false_flags(malformed):
+def test_existing_Raw_bounds_keep_all_new_frames_and_false_flags(malformed, mode):
     _, reg = registration()
-    raw = material()
-    fs = (
-        tuple(b"\xff" * n for n in wire.frame_sizes(wire.VMA_CUSTODY_MODE))
-        if malformed
-        else raw["frames"]
-    )
-    rows, bundle, _ = joint(reg, material=fs, mode=wire.VMA_CUSTODY_MODE)
+    raw = material(mode)
+    fs = tuple(b"\xff" * n for n in wire.frame_sizes(mode)) if malformed else raw["frames"]
+    rows, bundle, _ = joint(reg, material=fs, mode=mode)
     assert len(canonical(bundle["records"][3])) <= chunks.LARGE_RECORD_BYTES == 524288
     assert rows[0]["schema"] == observation.LINK_CHUNK_SCHEMA
     parsed = observation.prefix(rows, reg)
-    assert wire.decode_frames(wire.VMA_CUSTODY_MODE, parsed["raw"]["frames"]) == fs
+    assert wire.decode_frames(mode, parsed["raw"]["frames"]) == fs
     assert all(parsed["raw"][name] is False for name in wire.FALSE.split())
 
 
 @pytest.mark.parametrize(
     "fault", ["old-frames", "missing-link", "duplicate-link", "changed-link", "missing-frame"]
 )
-def test_old_or_partial_source_never_relabelled_and_link_change_rejected(fault):
-    raw = material()
+def test_old_or_partial_source_never_relabelled_and_link_change_rejected(fault, mode):
+    raw = material(mode)
     fs = raw["frames"]
-    links = coverage(wire.VMA_CUSTODY_MODE)
+    links = coverage(mode)
     if fault == "old-frames":
         fs = fs[:-4]
     elif fault == "missing-frame":
@@ -45,5 +43,5 @@ def test_old_or_partial_source_never_relabelled_and_link_change_rejected(fault):
     else:
         links[-1]["kind"] = "vma-open:other"
     with pytest.raises(ValueError):
-        wire.links(links, mode=wire.VMA_CUSTODY_MODE)
-        wire.encode_frames(wire.VMA_CUSTODY_MODE, fs)
+        wire.links(links, mode=mode)
+        wire.encode_frames(mode, fs)

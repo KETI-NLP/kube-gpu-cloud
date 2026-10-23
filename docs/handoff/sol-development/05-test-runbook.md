@@ -1,6 +1,28 @@
 # 05 — 개발·시험·빌드·증거 기록 실행 안내
 
-## v0.829 후속 현재 — 실제 양 노드 설치·TITAN 사전 거절/원래 UID 정리
+## v0.829 후속 현재 — main 통합18파일514 실제 통과
+
+[정확 실행·실패/실제 경계·다음 작업](../../design/joint-vma-main-integration.md) · [검증](../../evidence/joint-vma-main-integration-2026-10-24.json).
+devsafe Python과 `/tmp/gp-combined.zxrMed24/run.py`의 원래session83433/PID3957418은18파일514수집/실행/통과·1542phase·exit0/JUnit1852.772초/경고2/source4151전후 동일이다. 원래 VMA S1 전체8/joint전체4·기존신규15·scope신규17·전송/ACK/동시/Credit을 포함한다. Ruff/format32/mypy15/diff 통과·새/tmpPG1 종료/정리·합성SQLite 별개·전체 프로젝트 전수0이다. 종료 후 문서 변경 전에 단회 감사27369485/31참조를 완료했다. 관찰 권한 검토 시간 초과1회는 읽기 전용 단회 재시도로 해소·시험 재시작0이다. 과거495/463/149 합산0·실제 GPU/설치0이다. 다음은 적격 backend 실패/경쟁/재시작과 실제 같은 source/GPU·P2/P3 검증이며 아래 대기/미병합 지시는 시점 이력이다.
+
+## v0.829 후속 이력 — 동일 source 순수 해석/S1 149 통과
+
+[정확 실행/실패·다음 작업](../../design/joint-vma-pure-decode-scope.md) · [검증](../../evidence/joint-vma-pure-decode-scope-2026-10-24.json).
+candidate16/session55720은6파일145/435phase/JUnit247.435초, S1/session86308은1파일4/12phase/JUnit446.028초·같은4147SHA/각exit0/경고2다.7전체파일149수집/실행/통과·신규17·Ruff/format2/mypy1 통과다. 동기 cProfile 한 사례211.108→122.600초는 로컬 계측만이다. 최초 비동기 stack 진단1수집/call완료0/통과0/SIGSEGV(-11)는 원인 미확정/재시도0이다. 감사8abce7c1/46참조·과거463/사전profile 합산0·전체/PG0·S1SQLite는 사용했다. main 원래495 terminal/source-after/감사 전 main변경 금지, 이후 보정 커밋·후보 병합과 combined 검증이다.
+
+## v0.829 후속 이력 — joint 사전조건 실제 검증·pytest 신규0
+
+[정확 코드/결과·미수용·다음 작업](../../design/original-vma-joint-s1.md) · [검증](../../evidence/original-vma-joint-abi-2026-10-24.json).
+원래 session10064·`/tmp/gp-joint-abi.82tRPzMc/read.py`/driver exit0·28명령 모두exit0이다. 공개 코드13,974byte SHA44928ea8은4모듈의 함수/상수만 추출하고 유일한 declaration import를 같은 함수로 해석한다. 실제 public_layout(joint=True)의 BTF·loaded/on-disk module/current를 확인했고 임의 offset/표본/키/원문은 반출하지 않았다. 감사7fb028d9/38참조·후보4145/main4132SHA가 같다. 이번 pytest 수집/실행/통과·전체/PG0·직전463 합산0·BPF/hook/GPU/설치0이다. main 원래495를 그대로 관찰하고 원래exit0/감사 전에는 main파일/HEAD/문서를 수정하지 않는다. 실제 source/S1/물리/정산/첫배포 수용은 아니다.
+
+## v0.829 후속 이력 — joint VMA/S1 로컬 회귀·원래 main 실행 보존
+
+[시험 계약·실패 이력](../../design/original-vma-joint-s1.md) · [검증](../../evidence/original-vma-joint-s1-2026-10-24.json).
+기존 devsafe Python `/tmp/gp374.rfGGli80/devsafe/bin/python`과 `/tmp/gp-vma-dup.tajEnoK9/run.py`로 고정 후보를 시험했다. candidate11은11파일402통과/1206phase/220.020초, candidate12는 S1 1파일4통과/12phase/633.248초이며 같은4142파일 SHA다. 이후 FIRST script/해당TEST/transport TEST를 보강하고 정적 보정까지 완료한 candidate15는3파일57통과/171phase/91.901초·4143SHA다. core14제품/12TEST SHA는 같지만 두 전체 source가 같다고 하지 않는다. 중복 없는463/신규211·각 원래 exit0/경고2·Ruff/format29/mypy15 통과·전체 프로젝트0이다.
+candidate09의369통과/3실패·candidate10 중단의 call완료278(274통과/4실패)·타입9오류·예비 실행은 합산하지 않는다. 최종PG1/사전2는 새/tmp Unix-socket fixture만 사용했고 모두 정리됐다. 실제 TLS/GPU/설치·보존35DB0이며 S1 journal의 로컬 SQLite는 별개다.
+main 원래495/session47095/PID3890102는 재시작하지 않는다. 실제 terminal/모든 phase/source-after를 먼저 확인하고 `/tmp/gvu.eGvGJLqI/audit.py`는 원래exit0 뒤 한 번만 실행한다. 그 전 main파일/HEAD/문서 변경 금지다. 그 보정 커밋 후 후보를 합쳐 기존 신규15개를 포함한 combined source를 검증한다. 이후 실제 backend/source/GPU·P2/P3/최종 전수 수용이 남는다.
+
+## v0.829 후속 이력 — 실제 양 노드 설치·TITAN 사전 거절/원래 UID 정리
 
 [집계/실제 경계/실패 이력](../../design/nvml-architecture-gate-actual-install.md) · [검증](../../evidence/nvml-architecture-gate-actual-install-2026-10-23.json).
 공식 단회 설치 각exit0·CLI27/payload891·artifact45/critical import16·native3/config dump·FD 없는 예상exit2·정리 후 같은 inode를 수용했다. 순수 guard 각2허용/7거절·실제 TITAN FIRST arch6/ALL 전 거절/metadata 종료는 수용, GPU/source/S1/정산 양성은 미수용이다. Spark NVML/ALL0이며 알려진 실패를 반복하지 않는다. 초기 검증기 실패3개/닫힌 진단 exit0의 실패 보고/저장소 첫 읽기driver exit1을 보존했다. cluster875exit0/3exit1·하위30exit0/3exit1·초기pipeline2exit1/최종finish2exit0을 구분한다.

@@ -1,5 +1,7 @@
 # 사용자 VMA view의 원래 불확실성 보존
 
+후속 현재: [joint 후보의 main 통합·관련514 통과](joint-vma-main-integration.md). 이 보정0707f77d와 원래 신규15개를 보존한 통합 source를 검증했다. 아래 후보 병합 대기는 시점 이력이며 실제 GPU/P2/P3 완료를 뜻하지 않는다.
+
 2026-10-24 · 기준 ab27618c / v0.829 / schema064.
 [검증](../evidence/vma-user-uncertainty-preservation-2026-10-24.json).
 

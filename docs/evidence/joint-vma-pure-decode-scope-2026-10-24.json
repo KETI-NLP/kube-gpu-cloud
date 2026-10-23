@@ -1,0 +1,32 @@
+{
+  "date": "2026-10-24",
+  "source_HEAD": "7fdad77d",
+  "evidence_level": "LOCAL pure decoder and synthetic original S1; not actual pilot authority",
+  "source_files": 4147,
+  "source_before_after_equal": true,
+  "whole_files": 7,
+  "collected": 149,
+  "executed": 149,
+  "passed": 149,
+  "new_cases": 17,
+  "phases_passed": 447,
+  "runs": [
+    {"session": 55720, "files": 6, "collected": 145, "passed": 145, "phases": 435, "JUnit_seconds": "247.435", "warnings": 2, "exit": 0},
+    {"session": 86308, "files": 1, "collected": 4, "passed": 4, "phases": 12, "JUnit_seconds": "446.028", "warnings": 2, "exit": 0}
+  ],
+  "statics": {"ruff_check_files": 2, "ruff_format_files": 2, "mypy_modules": 1, "passed": true},
+  "contract": "Fresh live current before and after pure decode; namespace guarded by active same PID/thread frame; finally expires; no permission/signature/journal-state cache or native effect inside",
+  "matched_single_local_profile": {"before_call_seconds": 211.1076675672084, "after_call_seconds": 122.60041924752295, "before_dispatch_scope_calls": 68, "after_dispatch_scope_calls": 6, "general_or_actual_pilot_performance_claim": false, "historical_profile_pass_added": false},
+  "failed_asynchronous_diagnostic": {"collected": 1, "completed_calls": 0, "passed": 0, "signal": 11, "shell_exit": 245, "cause": "undetermined; not assigned to product/GPU", "repeated": false},
+  "audit": {"path": "/tmp/gp-s1-after.04ffHyfJ/audit-result.json", "sha256": "8abce7c1b5c3689f98d821ea2cc05fc1c9d40ca88ca80bab640beb70fc6b3d8e", "references": 46},
+  "whole_project_tests": 0,
+  "PostgreSQL_tests": 0,
+  "synthetic_S1_SQLite_used": true,
+  "actual_cluster_GPU_BPF_host_changes": 0,
+  "old463_added": false,
+  "merged_to_primary": false,
+  "new_code_installed": false,
+  "physical_backend_accepted": false,
+  "first_release_complete": false,
+  "next": "original main495 audit/commit then joint+ABI+pure-decode merge and combined validation preserving original15 tests; eligible independent physical backend/exact supply/live same-run source+GPU settlement/multinode; same-install P2/P3"
+}

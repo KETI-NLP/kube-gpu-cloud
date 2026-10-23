@@ -1,7 +1,37 @@
-# v0.829 후속 현재 — 사용자 VMA 불확실성 보존·관련495 통과
+# v0.829 후속 현재 — joint VMA/S1 main 통합·관련514 통과
+
+[완료 구현·실제/로컬 경계·다음 개발/시험](joint-vma-main-integration.md) · [검증](../evidence/joint-vma-main-integration-2026-10-24.json).
+원래495 감사/0707f77d 커밋 후 joint/실제ABI/순수 해석 후보를 통합했다. 기존 VMA 필드명·원래 두 unresolved tuple·신규15시험과 별도 joint view를 보존했다. 같은4151SHA의18전체파일514수집/실행/통과·1542phase·원래exit0/JUnit1852.772초/경고2·Ruff/format32/mypy15·새/tmpPG1 정리/잔여0이다. 과거495/463/149 합산0·전체 프로젝트 전수0·새 실제 변경/설치0이다. 공식894payload 입력/SHA0400295b는 확인했지만 새 캡슐/중앙 image 공급은 미완료다. 다음 P1-O3/R2 적격 독립 backend·정확 공급/현재 영향 대조·같은 실제 source/S1/ACK/비영 GPU 정산/다중노드→동일P2→P3 복구/최종 전수/RC다. 첫 배포판 미완료다. 아래 미병합/실행 중 표기는 해당 시점 이력이다.
+
+# v0.829 후속 이력 — 원래495 완료·joint 후보 통합 검증 착수
+
+원래495/1485phase/exit0/source4132 감사 뒤 0707f77d를 커밋하고 후보 f25339f5/7fdad77d/2e2608f0을 통합한다. 기존 VMAUserView의 vma_mmap_unresolved/vma_callback_unresolved 이름과 신규15시험을 유지하며 별도 JointVMAUserView와 순수 해석 전후 live 검사를 함께 보존했다. 아래495·463·149는 각 source의 이력이지 통합 source의 통과 수가 아니다. combined 시험은 아직 완료로 보고하지 않는다. 실제 source/GPU/적격 독립 backend·P2/P3·첫 배포판은 미완료다.
+
+# v0.829 후속 이력 — 사용자 VMA 불확실성 보존·관련495 통과
 
 [계약·실제/로컬 경계·다음 개발/시험](vma-user-uncertainty-preservation.md) · [검증](../evidence/vma-user-uncertainty-preservation-2026-10-24.json).
 원래 mmap/callback unresolved 두 tuple을 빈 cut/누락에도 사용자 view에 그대로 보존한다. 보정 전11실패 재현→12전체파일495수집/실행/통과(신규15)·1485phase·원래exit0/source4132 동일·정적3/1 통과다. 별도28명령 실제 ABI는 사전조건이며 source/S1/GPU/물리 수용이 아니다. 전체/PG/실제 변경0·합성SQLite 사용·과거406/475 합산0이다. 다음 joint/ABI/순수 해석 후보 병합과 combined검증→P1-O3/R2 실제 독립 backend/같은 source GPU 정산·다중노드→동일P2/P3다. 첫 배포판 미완료다.
+# v0.829 후속 이력 — joint 순수 해석 보정·관련149 통과
+
+[계약·실패 이력·다음 개발/시험](joint-vma-pure-decode-scope.md) · [검증](../evidence/joint-vma-pure-decode-scope-2026-10-24.json).
+Raw COMMIT 뒤 순수 decode_joint의 중복 현재성 읽기를 정리했다. 전후 실제 권한 검사·PID/thread/프레임 수명·원래 불확실성·native/발행 경계를 유지하며 cache/회계기 추가0이다. 같은4147SHA의7전체파일149수집/실행/통과(신규17)·447phase·원래 두 실행exit0·정적2/1 통과다. 단일 로컬 계측211.108→122.600초/검사68→6은 실제 pilot 성능이 아니다. 비동기 계측 SIGSEGV 원인 미확정/통과0·과거463 합산0·전체/PG/실제 변경0이다. main 원래495 감사/보정 커밋→후보 병합/combined 검증·P1-O3/R2 실제 독립 backend/같은 source GPU 정산·다중노드/P2/P3가 남는다. 첫 배포판 미완료다.
+
+# v0.829 후속 이력 — joint 공개 ABI 실제 수용·main 원래 회귀 보존
+
+[실제 사전조건/미수용·다음 개발/시험](original-vma-joint-s1.md) · [검증](../evidence/original-vma-joint-abi-2026-10-24.json).
+검증된 후보 f25339f5의 공개 코드13,974byte/SHA44928ea8만 기존 승인 Spark helper 자기 메모리에서 실행했다. 같은 UID/boot1c87abbf/restart3·권한·parent/Secret/core4 전후·실제 public_layout(joint=True)의 dup/free 두 builtin 인자/반환형과 정확 compiled/loaded module/current를 수용했다.28명령/원래 driver exit0·source4145/main4132 SHA 보존이다. BPF/map/hook·GPU/NVML/ioctl·host파일/서비스/운영DB·source/key/raw/Unknown 변경0·이번pytest/전체0·직전463 재실행/합산0이다. 이는 verifier/attach·실제source/S1·물리 반환/fence·중앙 정산 수용이 아니다. 원래495 terminal/감사/보정 커밋→후보 병합/combined 검증과 P1-O3/R2 적격 독립 backend·실제 같은 실행 정산/다중노드→동일P2/P3가 남는다. 첫 배포판 미완료다.
+
+# v0.829 후속 이력 — joint VMA/S1 로컬 후보·main 원래 회귀 보존
+
+[계약·로컬/실제 경계·다음 개발과 시험](original-vma-joint-s1.md) · [검증](../evidence/original-vma-joint-s1-2026-10-24.json).
+
+같은 Git의 별도 후보 `codex/vma-joint-s1-20261024`에서 원래 mmap·복제·open/close·객체 해제를 같은 native seal/S1/Raw COMMIT·제한 user view에 연결했다. 기존 Root/file/actor·중앙 경로를 재사용하며 새 source/회계기0이다. 새37frame/58link를 명시하고 기존35frame/54link와 callback4개 bytecode 골든을 유지한다. 두 원래 unresolved tuple·CAS/현재성/소유 정리·Raw/Gap를 보존하고 모든 물리/정산 flags는 false다. 공식 FIRST 사전 ABI·template/v3 ALL 경계도 유지했다.
+
+로컬12전체파일406수집/실행/통과 후 FIRST/transport 보강·최종3전체파일57수집/실행/통과로 중복 없는15파일463사례(신규211)다. 앞선14제품/12TEST SHA는 같으며 두 전체 source가 같다고 하지 않는다. 원래3실행 exit0·Ruff/format29/mypy15 통과·각 경고2·실패/중단/예비 실행 합산0·전체 프로젝트0이다. 로컬 API/archive/headACK·유실/재전송/keyless outbox 재시작·부분 철회/동시 멱등성과 비영 hold 보존을 검증했고 최종 새/tmp PG1/사전2 fixture는 모두 정리됐다. 실제 cluster/host/GPU/hook/설치·보존35DB0이다.
+
+**main 미병합**이다. main의 원래495 회귀(session47095/PID3890102)와4132파일 SHA·보정3파일/신규15개 시험을 그대로 유지했다. 그 terminal/모든 phase·source-after를 확인하고 원래 감사→문서/커밋 후 이 후보를 합쳐 combined source를 검증한다. 후보 clean/커밋은 main clean/전체 회귀 완료가 아니다. 실제 workstation2 uncordon·원래 두 volume RW3는 완료 이력이며 다시 실행하지 않았다.
+
+다음 **P1-O3/R2 적격 독립 allocation/backing/end/fence backend**는 계속 필수다. 이 joint graph는 필요 구성요소이지 부분 census/quiet를 물리 권위로 바꾸는 우회가 아니다. 정확한 offline/중앙 parser 공급·현재 UID/boot/권한·신규 node-global4지점 영향/ABI 대조 후 같은 실제 source/S1/Raw/archive/headACK/재전송·재시작/current·비영 GPU 중앙 정산·다중노드→동일P2→P3 실제 공동 복구/무결성/RPO-RTO/최종 전수/RC다. SQL001..064/lock/원본11/동결45·역사 Raw/Gap·Unknown/Credit/slot·source365를 보존하며 **첫 배포판 미완료**다.
 
 # v0.829 후속 이력 — 적격성 gate 양 노드 설치·TITAN 사전 거절 수용
 
