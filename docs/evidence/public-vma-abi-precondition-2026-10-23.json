@@ -1,0 +1,112 @@
+{
+  "base_commit": "34504a4cbd58c94711365c927c63850f6b56a179",
+  "schema": 64,
+  "scope": "P1-O3/R2 공개 VMA ABI 사전조건 구현과 실제 선언 확인; 실제 수집/전체 수용 아님",
+  "implementation": {
+    "modified_agent_modules": 1,
+    "new_agent_modules": 1,
+    "new_TEST_files": 1,
+    "shared_bounded_BTF_reader_and_compiled_loaded_module_pin_reused": true,
+    "exact_public_struct_fields_pointer_targets_const_and_callback_prototypes_required": true,
+    "legacy_BTF_modes_default_kwargs_unchanged": true,
+    "failed_currentness_or_missing_function_no_cache_or_fallback": true,
+    "private_driver_dereference_BPF_sensor_source_wire_API_SQL_or_accountant_added": false
+  },
+  "related": {
+    "files": 12,
+    "whole_files": 12,
+    "collected": 378,
+    "executed": 378,
+    "passed": 378,
+    "per_file": {
+      "tests/test_rm_vma_layout.py": 64,
+      "tests/test_runtime_export_public_abi.py": 46,
+      "tests/test_file_custody_layout.py": 9,
+      "tests/test_rm_unix_file_layout.py": 11,
+      "tests/test_task_generations_layout.py": 9,
+      "tests/test_runtime_rm_root_lifecycle_probe.py": 88,
+      "tests/test_buffer_custody_capture.py": 11,
+      "tests/test_rm_file_custody.py": 27,
+      "tests/test_rm_task_file_custody.py": 19,
+      "tests/test_rm_unix_file_program.py": 40,
+      "tests/test_rm_unix_file_decode.py": 28,
+      "tests/test_rm_task_generations.py": 26
+    },
+    "new": 64,
+    "existing": 314,
+    "phases": 1134,
+    "junit_seconds": 33.611,
+    "failed": 0,
+    "errors": 0,
+    "skipped": 0,
+    "warnings": 2,
+    "original_pytest_exit": 0,
+    "original_driver_exit": 0,
+    "source_files_unchanged": 4056,
+    "database_tests_executed": 0,
+    "fixture_pidfiles": 0
+  },
+  "whole": {
+    "collected": 0,
+    "executed": 0
+  },
+  "excluded": {
+    "candidate61_passed_not_added": true,
+    "prior281_not_current_regression": true,
+    "remote_diagnostic_failures": 2,
+    "local_wrapper_assertion": 1,
+    "auto_review_code_transfer_rejections_not_executed": 2
+  },
+  "actual_declarations": {
+    "root": "/tmp/gp-vma-layout-ascii.ohZsS6m1",
+    "commands": 29,
+    "remote_exit": 0,
+    "boot": "740756ad-e5bb-4547-8f43-85c3dba85604",
+    "kernel": "7.0.0-1019-nvidia",
+    "driver": "580.178.04",
+    "module_sha256": "b6ec4003f5cebfde5d45c21d94c0929a98bca89a28dd4ca326de32447da47719",
+    "build_id": "5a0ca94ed7552d0098a416f0e07bab6246e70155",
+    "srcversion": "B9F87D2C66AEAE721A6DFF6",
+    "vmlinux_BTF_bytes": 8235576,
+    "vmlinux_BTF_sha256": "89a05ad03e17cb1d654812491b29d4bf9d99839f04c948f60217868d30412cb0",
+    "module_BTF_present": false,
+    "guard_before_and_after_same_cluster_node_boot_helper_exec": true,
+    "new_production_function_direct_acceptance": false,
+    "previous_three_function_availability_not_repeated_here": true,
+    "VMA_samples": 0,
+    "BPF_perf_created": 0,
+    "GPU_calls": 0,
+    "cluster_mutations": 0,
+    "DB149_Unknown180_requeried": false,
+    "physical_fence_or_accounting_authority": false
+  },
+  "unexecuted_code_transfer": {
+    "bytes": 14599,
+    "sha256": "709c34cd959cc144209cd8b582488d7213456cd9570ce38e20e12b64c8e853f9",
+    "source_pins": {
+      "runtime_rm_root_lifecycle_probe.py": "244a31943fb5818b2177ab920d80dfd60c860a5558f6dc83faba38d5391fe84a",
+      "runtime_rm_export_private.py": "e4dea910ef77cf592f17ab5bb1b6dd025252bc2b8e80d7dc081177bc5389e5d3",
+      "runtime_rm_vma_layout.py": "efb575f3b3274a6da28f817993bca8dceed97991168c8636c890b5d12421c40c"
+    },
+    "status": "specific_payload_authorization_pending",
+    "auto_review_rejections": 2,
+    "remote_executions": 0,
+    "destination": "gpu-operator/nvidia-container-toolkit-daemonset-jg55w; UID 5a209c69-1b17-49fe-bf2c-6e3d564e8750; spark-6bd6 self Python memory",
+    "new_install_hook_BPF_GPU_DB_Unknown_changes": 0,
+    "credentials_keys_observation_raw_user_data_exported": false
+  },
+  "audit": {
+    "path": "/tmp/gp-vma-abi-final.bch4lzLL/audit-result.json",
+    "sha256": "9c43120fbad8ad2b520baba2c9d9d7fe4d58cbbc646e35ae5703daeee94f7e37",
+    "raw_references": 28,
+    "actual_references": 35,
+    "failed_references": {
+      "/tmp/gp-vma-layout.ikKZFjTB": 34,
+      "/tmp/gp-vma-layout-fixed.20Z0HWoJ": 35
+    },
+    "unexecuted_request_references": 2,
+    "prior916_and_tools161_preserved": true
+  },
+  "next": "다음 P1-O3/R2는 승인 대기 중인 정확 코드/목적지의 자기 메모리 검증과 별개로, 원래 mmap 진입/성공 반환·open/close의 paired frame·VMA generation·원래 file/NVFP stamp 결속 수집기를 구현하는 것이다. 최초 mmap은 open과 별개로 관측하고 peer_io/private NULL·NUMA/지연 해제는 미확인으로 보존한다. FD 전달/재사용·동시/CAS·누락/오류·holder/current 상실·재시작을 시험한다. 이후 독립 backing/GSP completion/end/fence·승인된 물리/제어/예산 분리→동일 실제 LWS/GPU 비영 중앙 정산·지원 다중노드/P2 live→P3 운영 공동 복구/동시·in-flight·최종 전수/runbook/RC다. 완료된 SCM 양상/Root/backing/getter·미지원 내부 hook/ALL·서비스 중지·driver 교체·같은 방향 재승인·Unknown 우회를 반복하지 않으며 첫 배포판은 미완료다.",
+  "first_release_complete": false
+}

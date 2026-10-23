@@ -16,11 +16,17 @@ from gpu_platform_agent.runtime_rm_resource_graph import _Export
 from gpu_platform_agent.runtime_rm_root_lifecycle_probe import _compiled_profile
 
 
-def _layout(raw, *, file_identity=False, task_identity=False, unix_file_identity=False):
+def _layout(
+    raw, *, file_identity=False, task_identity=False, unix_file_identity=False, vma_identity=False
+):
     """Bounded public BTF declaration, not object/private-memory introspection."""
     check(
-        type(file_identity) is type(task_identity) is type(unix_file_identity) is bool
-        and sum((file_identity, task_identity, unix_file_identity)) <= 1
+        type(file_identity)
+        is type(task_identity)
+        is type(unix_file_identity)
+        is type(vma_identity)
+        is bool
+        and sum((file_identity, task_identity, unix_file_identity, vma_identity)) <= 1
     )
     check(type(raw) is bytes and 24 <= len(raw) <= 64 * 1024**2)
     magic, version, flags, header, offset, size, strings, string_size = struct.unpack_from(
@@ -42,6 +48,8 @@ def _layout(raw, *, file_identity=False, task_identity=False, unix_file_identity
     types = {}
     file_type = None
     task_types: list[tuple[int, int]] = []
+    vma_records = {}
+    prototypes = {}
     # Fixed Linux BTF kinds; no unknown-kind skip or type-layout guess.
     units = {
         1: 4,
@@ -71,8 +79,32 @@ def _layout(raw, *, file_identity=False, task_identity=False, unix_file_identity
         check(kind in units)
         extra = units[kind] * (length if kind in {4, 5, 6, 13, 15, 19} else 1)
         check(position + 12 + extra <= end)
-        if file_identity or task_identity or unix_file_identity:
+        if file_identity or task_identity or unix_file_identity or vma_identity:
             types[count + 1] = (kind, amount, name(label))
+        if vma_identity:
+            if kind == 13:
+                prototypes[count + 1] = tuple(
+                    struct.unpack_from("<II", raw, position + 12 + i * 8)[1] for i in range(length)
+                )
+            if kind == 4 and name(label) in {
+                b"vm_area_struct",
+                b"vm_operations_struct",
+                b"file",
+                b"mm_struct",
+            }:
+                label_name = name(label)
+                check(info >> 31 == 0 and label_name not in vma_records)
+                members = [
+                    struct.unpack_from("<III", raw, position + 12 + i * 12) for i in range(length)
+                ]
+                vma_records[label_name] = (
+                    count + 1,
+                    amount,
+                    tuple((name(n), typ, bits) for n, typ, bits in members),
+                )
+            position += 12 + extra
+            count += 1
+            continue
         if unix_file_identity:
             if kind == 4 and name(label) == b"file":
                 check(info >> 31 == 0 and amount == 184)
@@ -161,6 +193,11 @@ def _layout(raw, *, file_identity=False, task_identity=False, unix_file_identity
             found.append((56, 16, 48))
         position += 12 + extra
         count += 1
+    if vma_identity:
+        from gpu_platform_agent.runtime_rm_vma_layout import _declarations
+
+        check(position == end)
+        return _declarations(vma_records, types, prototypes)
     check(position == end and len(found) == 1)
     if unix_file_identity:
         check(file_type in types and types[file_type][:2] == (2, 0))
@@ -182,10 +219,21 @@ def _layout(raw, *, file_identity=False, task_identity=False, unix_file_identity
     return found[0]
 
 
-def _public_layout(current, *, file_identity=False, task_identity=False, unix_file_identity=False):
+def _public_layout(
+    current,
+    *,
+    file_identity=False,
+    task_identity=False,
+    unix_file_identity=False,
+    vma_identity=False,
+):
     check(
-        type(file_identity) is type(task_identity) is type(unix_file_identity) is bool
-        and sum((file_identity, task_identity, unix_file_identity)) <= 1
+        type(file_identity)
+        is type(task_identity)
+        is type(unix_file_identity)
+        is type(vma_identity)
+        is bool
+        and sum((file_identity, task_identity, unix_file_identity, vma_identity)) <= 1
     )
     check(current() is None)
     fd = os.open("/sys/kernel/btf/vmlinux", os.O_RDONLY | os.O_CLOEXEC | os.O_NOFOLLOW)
@@ -206,6 +254,8 @@ def _public_layout(current, *, file_identity=False, task_identity=False, unix_fi
         kwargs = dict(file_identity=file_identity, task_identity=task_identity)
         if unix_file_identity:
             kwargs["unix_file_identity"] = True
+        if vma_identity:
+            kwargs["vma_identity"] = True
         value = _layout(bytes(data), **kwargs)
     finally:
         os.close(fd)

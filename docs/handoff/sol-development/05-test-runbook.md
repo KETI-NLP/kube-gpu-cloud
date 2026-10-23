@@ -1,6 +1,16 @@
 # 05 — 개발·시험·빌드·증거 기록 실행 안내
 
-## v0.829 후속 현재 — 원래 import/file 수명·관련281·실제 읽기 조회
+## v0.829 후속 현재 — 공개 VMA ABI·관련378·실제 선언/미실행 분리
+
+[구현·실제 선언/미실행 경계·다음 개발/시험](../../design/public-vma-abi-precondition.md) · [검증](../../evidence/public-vma-abi-precondition-2026-10-23.json).
+
+`/tmp/gp-vma-abi-final.bch4lzLL` 관련12개 전체 TEST 파일 **378수집/378실행/378통과**(신규64/기존314)·1134phase·JUnit33.611초·실패/오류/skip0·경고2·원래 pytest/driver exit0·source4056 전후 동일이다. DB 시험/새 PostgreSQL0·보존35DB 기동/접속/변경0·전체 프로젝트 수집/실행0·후보61/직전281 합산0이다. 감사9c43120f/local raw28/실제35/실패34·35/미실행 코드 요청2참조·직전916/도구161 보존이다.
+
+신규64는 정확한 구조/offset/target type/const/void callback·누락/중복/오류·mode 분리·로컬 FD current/신원/정리·build/BTF/함수 순서·4독자/새 process다. kernel/BTF/권한/함수 목록은 TEST 어댑터다. 실제 Spark의 고정 module pin·공개 BTF8,235,576byte/89a05ad0·VMA192/file88/private96·module BTF 부재는 별도 조회 exit0/29명령으로 확인했다. 첫 remote2회는 문자열/import 오류로 수집 전 exit1·로컬 assertion1도 보존했다. 새 production 코드의 직접 메모리 검증은 자동 검토 반출 거절2회/명령 실행0·구체 SHA/목적지 승인 대기다. VMA 표본/attach·GPU 호출·설치·DB/Unknown 변경0이며 실제 수집/전체 반환 수용이 아니다.
+
+다음 P1-O3/R2는 승인 대기 중인 정확 코드/목적지의 자기 메모리 검증과 별개로, 원래 mmap 진입/성공 반환·open/close의 paired frame·VMA generation·원래 file/NVFP stamp 결속 수집기를 구현하는 것이다. 최초 mmap은 open과 별개로 관측하고 peer_io/private NULL·NUMA/지연 해제는 미확인으로 보존한다. FD 전달/재사용·동시/CAS·누락/오류·holder/current 상실·재시작을 시험한다. 이후 독립 backing/GSP completion/end/fence·승인된 물리/제어/예산 분리→동일 실제 LWS/GPU 비영 중앙 정산·지원 다중노드/P2 live→P3 운영 공동 복구/동시·in-flight·최종 전수/runbook/RC다. 완료된 SCM 양상/Root/backing/getter·미지원 내부 hook/ALL·서비스 중지·driver 교체·같은 방향 재승인·Unknown 우회를 반복하지 않으며 첫 배포판은 미완료다.
+
+## v0.829 후속 이력 — 원래 import/file 수명·관련281·실제 읽기 조회
 
 [구현·경계·실패/경쟁/재시작·다음 작업](../../design/original-user-import-backing-lifetimes.md) · [검증](../../evidence/original-user-import-backing-lifetimes-2026-10-23.json).
 

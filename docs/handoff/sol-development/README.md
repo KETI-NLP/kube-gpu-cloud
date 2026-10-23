@@ -1,6 +1,16 @@
 # GPT-5.6-Sol High 개발 인계서
 
-## v0.829 후속 현재 — 원래 import/file 수명 연결·실제 VMA 지점 조회
+## v0.829 후속 현재 — 공개 VMA ABI 로컬 구현·실제 선언 확인
+
+[구현·실제 선언/미실행 경계·다음 개발/시험](../../design/public-vma-abi-precondition.md) · [검증](../../evidence/public-vma-abi-precondition-2026-10-23.json).
+
+기존 bounded 공개 BTF 판독기와 compiled/loaded module pin을 재사용해 VMA192·file/mm/ops pointer·const·void open/close 타입·세 공개 함수 존재를 검사하는 내부 사전조건을 구현했다. 기본 export/file/task/Unix 모드·Raw/source/중앙 회계·물리 gate는 유지한다. 관련 **378수집/378실행/378통과**(신규64)/전체0·source4056 동일·DB 시험0·후보61/직전281 합산0이다.
+
+실제 Spark의 현재 권한/UID/boot 전후 확인 뒤 module SHA/build·공개 BTF 선언을 조회했다(exit0/29명령). NVIDIA module BTF는 없으므로 private offset은 추정하지 않는다. 이 선언 조회와 새 production 코드 직접 검증은 다르다. 후자는 자동 검토의 구체 소스 반출 승인 부족으로2회 거절/실행0·14,599byte/SHA709c34cd·기존 Spark helper 자기 메모리 목적지 승인 대기다. 우회하지 않았으며 로컬 수집기 구현은 계속 가능하다. VMA 표본/hook/BPF/GPU 호출·권한/서비스/driver/DB/Unknown 변경0이다.
+
+다음 P1-O3/R2는 승인 대기 중인 정확 코드/목적지의 자기 메모리 검증과 별개로, 원래 mmap 진입/성공 반환·open/close의 paired frame·VMA generation·원래 file/NVFP stamp 결속 수집기를 구현하는 것이다. 최초 mmap은 open과 별개로 관측하고 peer_io/private NULL·NUMA/지연 해제는 미확인으로 보존한다. FD 전달/재사용·동시/CAS·누락/오류·holder/current 상실·재시작을 시험한다. 이후 독립 backing/GSP completion/end/fence·승인된 물리/제어/예산 분리→동일 실제 LWS/GPU 비영 중앙 정산·지원 다중노드/P2 live→P3 운영 공동 복구/동시·in-flight·최종 전수/runbook/RC다. 완료된 SCM 양상/Root/backing/getter·미지원 내부 hook/ALL·서비스 중지·driver 교체·같은 방향 재승인·Unknown 우회를 반복하지 않으며 첫 배포판은 미완료다.
+
+## v0.829 후속 이력 — 원래 import/file 수명 연결·실제 VMA 지점 조회
 
 [구현·경계·실패/경쟁/재시작·다음 작업](../../design/original-user-import-backing-lifetimes.md) · [검증](../../evidence/original-user-import-backing-lifetimes-2026-10-23.json).
 
