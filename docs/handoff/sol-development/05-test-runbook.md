@@ -1,6 +1,12 @@
 # 05 — 개발·시험·빌드·증거 기록 실행 안내
 
-## v0.829 후속 현재 — 실제 RW3 복구·관련9전체파일475
+## v0.829 후속 현재 — 설치 제품의 실제 clone·이번 pytest0
+
+[원래 종료값·검사 범위·다음 시험](../../design/owned-vma-clone-actual.md) · [검증](../../evidence/owned-vma-clone-actual-2026-10-23.json).
+실제 설치/단회clone/사후storage389명령+사후API14=403명령exit0·원래15개 하위job terminal/pipeline/사후driver exit0이다. ARM CLI27/import16·native 버전3/config dump/expected missing-FD exit2·45artifact/891payload SHA와 같은 prefix inode 재개방을 확인했다. probe 외부exit0·부모 정리 후 자식 생존/exit86·FD3→3는 실제 자기 CPU VMA 검사이며 callback/source/S1/물리/정산 수용이 아니다.
+**이번 pytest 수집0/실행0/통과0·전체0·DB/새PG0**이다. 원래475 시험과 현재 제품/scripts/TEST/lock SHA 동등성만 확인했고 재실행/합산하지 않는다. 문서 전 source4126 동일·524참조 감사·제품5개/parent/Secret·storage RW3/Unknown180/quota2/2 보존을 검증했다. 다음 P1 같은 실행 post-arm callback/S1/Raw/archive/headACK/유실·재전송·재시작/current·적격독립증거/비영GPU 정산·다중노드→동일P2→P3 복구/최종 전체 회귀/RC다.
+
+## v0.829 후속 이력 — 실제 RW3 복구·관련9전체파일475
 
 [저장소 명령/실패 이력](../../design/longhorn-replica-placement-diagnosis.md) · [P1 후보/시험](../../design/p1-current-admission-and-corrected-candidate.md).
 관련9전체파일475수집/475실행/475통과·신규0·1425phase·JUnit8.497초·원래pytest/driver exit0·실패/오류/skip0·경고2다. 전체 프로젝트/DB/실제GPU-S1 시험0·과거157/427 합산0이다. offline891/45artifact SHA/whole frontend/lock export·fresh AMD CLI27/import42/help3+별도6import를 검증했지만 ARM 설치/실행은0이다.

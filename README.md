@@ -2,6 +2,10 @@
 
 ## 현재 상태
 
+최신 [ARM891 실제 설치/자기 CPU VMA clone](docs/design/owned-vma-clone-actual.md)은 부모 VMA·RM 자원 정리 뒤 원래 자식 생존→release/exit86·FD3→3를 실제 수용했다. 기존29개 설치/제품5개/parent·Unknown180/quota2/2·DB/archive healthy/RW3를 유지했다. 임시 Pod/정책2개만 원래UID로 정리했고 중앙image/source/키/hook·GPU reset/compute는 바꾸거나 시작하지 않았다. 이번 pytest 수집/실행/통과·전체/DB는0이며 직전475는 재실행/합산하지 않는다. 다음 P1 원래 source/FD 창과 같은 실행 callback/S1/Raw/headACK·독립증거/비영 GPU 정산·다중노드→동일P2→P3 복구/최종 전체 회귀/RC다. [최신 상태](docs/design/status.md)를 따르며 **첫 배포판 미완료**다.
+
+직전 기록:
+
 최신 [실제 DB/archive 복제 복구](docs/design/longhorn-replica-placement-diagnosis.md)는 사용자의 cordon 불필요 확인 후 workstation2 단일 필드 CAS1회로 원래 두 volume을 **healthy/RW3·각3노드**로 복구했다. 설정3/전역 정책·원래UID/core4/parent/Secret·Unknown180/quota2/2를 유지했다. [보정 포함 offline 후보/관련475](docs/design/p1-current-admission-and-corrected-candidate.md)는 475수집/475실행/475통과·fresh AMD CLI/import까지 완료했지만 실제 설치/GPU-S1/전체/DB 시험은0이다. 다음 P1 원래 source/FD 실행창·독립 증거/같은 실행 Raw/headACK·비영 GPU 정산/다중노드→동일P2→P3 실제 무결성/공동 복구/RPO-RTO/최종 전체 회귀/RC이며 [status](docs/design/status.md)를 따른다. healthy metadata를 위 수용으로 치환하지 않으며 **첫 배포판 미완료**다.
 
 앞선 [권한 catalog/실제 사본 로컬 복원 대조](docs/design/pilot-database-privilege-audit.md)는 owner·ACL·기본 ACL과 공식 CLI를 기존 복구 경로에 연결했다. 관련 **고유189수집/189통과**(신규42)·전체0이며 원시192수집=주189(186통과/3TLS skip)+같은 소스 보완3통과다. 실제 current catalog와 보존064 사본의 로컬 복원/재시작·역할5/149지문 일치·원래 제품/Credit/Unknown 보존을 수용했다. [검증](docs/evidence/pilot-database-privilege-audit-2026-10-23.json).

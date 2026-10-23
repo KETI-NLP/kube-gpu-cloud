@@ -1,4 +1,16 @@
-# v0.829 후속 현재 — 원래 DB/archive healthy/RW3 복구·보정 후보/관련475
+# v0.829 후속 현재 — ARM891 실제 설치·부모 정리 후 clone 생존/exit86 수용
+
+[실제 설치/단회 검사·다음 개발/시험](owned-vma-clone-actual.md) · [검증](../evidence/owned-vma-clone-actual-2026-10-23.json).
+
+기존 승인 Spark V6/hostPID·CAP·RO root/RW parent 범위와 현재 권한·같은 node/helper UID·새 boot1c87abbf/restart3·완료 parent/Secret/core4를 대조했다. 직전8f6d1f7 후보(SHA34d6d91f/manifest2993f992·payload891)를 새 불변 prefix9f9ca35e에 공식 비활성 **단회 설치**했다. artifact45/payload891 SHA·ARM CLI27/import16·native 버전3/config dump/authority FD 없는 예상exit2·같은 inode 재개방을 수용했다. 기존29개 prefix/parent 보존·임시 Pod/deny-network policy2개 원래UID 정리/부재·빈 stage를 확인했고 중앙image/daemon/source/키/hook은 바꾸거나 시작하지 않았다.
+
+설치 제품의 명시 clone=True **실제 단회** 검사에서 자기16KiB READ-only CPU VMA→원래 fork/Ready→부모 VMA/Unmap/root/FD 정리 뒤에도 원래 자식 생존→release/exit86/단회wait·FD3→3/current 복귀가 외부exit0으로 끝났다. 원래 observer actor를 fork하지 않았고 NVIDIA callback/backing·원래 source/S1/Raw/archive/ACK·GPU compute/물리 반환/fence/정산 수용은 아니다. 제품5개 UID/spec/image/Ready와 원래 DB/archive UID/engine·healthy/RW3는 사후에도 같다. 실제 API GET7/터널-15에서 ExecutionUnknown rev6·Credit held180µC/charged0/exposureblocked·6scope quota2/2도 유지됐다.
+
+이번389+사후API14=403명령exit0·원래15개 하위terminal/pipeline/사후driver exit0·524참조 감사·문서 전 source4126 동일이다. **이번 pytest 수집0/실행0/통과0·전체0·DB/새PG0**이다. 직전475의 제품/TEST SHA 동등성만 확인했고 재실행/합산하지 않았다. SQL001..064/lock/원본11/동결45/역사 Raw·Gap/보존35DB·Unknown/Credit/slot·source365 보존이다.
+
+다음 **P1-O3/R2**는 완료 설치/자기 clone 반복이 아니라 정상 admission 가능한 원래 source/FD 보유 전향 실행창·독립 증거/구체 위험 분리→이번 설치본의 같은 사용자/source/epoch/holder·post-arm VMA/clone callback→S1/native seal/Raw COMMIT/archive/headACK/유실·재전송·재시작/current·적격 allocation/end/fence/비영 GPU 중앙 정산/다중노드다. timeout/SQL/새 프로젝트로 보호를 우회하거나 모든 역사Unknown=0을 새 종료 조건으로 추가하지 않는다. 동일 설치P2→P3 실제 무결성/공동 복구/RPO-RTO/동시·in-flight/최종 전체 회귀/RC가 남으며 **첫 배포판 미완료**다.
+
+# v0.829 후속 이력 — 원래 DB/archive healthy/RW3 복구·보정 후보/관련475
 
 [실제 복구·실패 이력·영향 범위](longhorn-replica-placement-diagnosis.md) · [복구 검증](../evidence/longhorn-third-replica-restoration-2026-10-23.json) · [P1 현재 admission·보정 후보](p1-current-admission-and-corrected-candidate.md) · [관련 시험/후보 검증](../evidence/p1-current-admission-and-corrected-candidate-2026-10-23.json).
 

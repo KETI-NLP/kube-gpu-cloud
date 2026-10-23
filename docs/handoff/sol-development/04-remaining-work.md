@@ -1,6 +1,12 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
-## v0.829 후속 현재 — 세 번째 복제본 복구 완료·P1 실제 연결 잔여
+## v0.829 후속 현재 — ARM891 설치/실제 clone 완료·다음 원래 source 연결
+
+[실제 설치/검사/잔여](../../design/owned-vma-clone-actual.md) · [검증](../../evidence/owned-vma-clone-actual-2026-10-23.json).
+보정 후보891을 기존 승인 범위의 새 prefix9f9ca35e에 공식 단회 비활성 설치했다. ARM CLI27/artifact45/payload891 SHA·원래29개 prefix 보존·임시UID2정리·제품5개 보존을 확인했다. 실제 자기16KiB CPU VMA clone은 부모 Unmap/root/FD 정리 뒤 자식 생존→release/exit86·FD3→3·외부exit0이다. 현재 source/S1/callback/physical/정산 수용과 구분하며 완료 설치/자기 probe는 반복하지 않는다.
+사후 원래 두 volume healthy/RW3·API GET7/Unknown180/quota2/2 유지·403명령exit0·524참조·이번 pytest/전체/DB0이다. 직전475는 코드 SHA 같음만 검증했고 새 통과로 더하지 않는다. 다음 **P1-O3/R2** 정상 admission/원래 source·FD 창·독립 증거/구체 위험 분리→같은 실행 post-arm VMA/clone callback/S1/Raw/archive/headACK/유실·재전송·재시작/current·적격 allocation/end/fence/비영 GPU 중앙 정산·다중노드→동일P2→P3 실제 무결성/공동 복구/RPO-RTO/최종 전체 회귀/RC다. **첫 배포판 미완료**다.
+
+## v0.829 후속 이력 — 세 번째 복제본 복구 완료·P1 실제 연결 잔여
 
 [실제 복구](../../design/longhorn-replica-placement-diagnosis.md) · [검증](../../evidence/longhorn-third-replica-restoration-2026-10-23.json) · [P1 현재 계약/보정 후보·475](../../design/p1-current-admission-and-corrected-candidate.md).
 사용자의 cordon 불필요 답변에 따라 단일 필드 UID/RV CAS1회로 workstation2를 uncordon했고 원래 DB/archive가 각각 healthy/ScheduledTrue/RW3·3노드다. 전역 정책/replica3 유지·원래 UID/core4/parent/Secret 보존·사후GET7에서 Unknown180/quota2/2 유지다. cordon 의도 질의/해당 배치 장애는 완료했으며 반복하지 않는다. 원래 dry-run 기본false 생략 거절 이력과 성공138명령·전체 저장소184명령exit0은 검증에 분리했다.

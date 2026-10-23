@@ -1,6 +1,12 @@
 # 06 — 환경·보존·실제 시험·장애 복구 인계
 
-## v0.829 후속 현재 — workstation2 uncordon·원래 두 volume 복제 복구
+## v0.829 후속 현재 — 새 boot ARM891 비활성 설치·원래 환경 보존
+
+[정확 대상·설치/정리/실제 clone 경계](../../design/owned-vma-clone-actual.md) · [검증](../../evidence/owned-vma-clone-actual-2026-10-23.json).
+같은 Spark node/helper UID·boot1c87abbf/restart3·현재 권한/승인 hostPID·CAP·RO root/RW parent·완료 parent/Secret/core4를 대조했다. 후보 SHA34d6d91f/manifest2993f992의 prefix9f9ca35e는 이제 **실제 설치**됐다(device66306/inode11665410). 기존29개 prefix/parent와 중앙image/generation19를 유지했고 새 daemon/source/키/hook0이다. 임시 Pod/정책2개 원래UID 삭제/부재·빈 stage·동일 inode 재개방을 확인했다.
+실제 자기 clone에서 부모 정리 후 자식 생존→exit86/FD3→3를 수용했지만 원래 actor/source/callback/GPU 반환/fence는 아니다. 추가reset/reboot/driver·서비스/DB/Unknown 변경0·source365 반출0·보존35DB/SQL001..064/lock/원본/동결/서명 원문 보존이다. 사후 원래 두 volume healthy/RW3·제품5개/Unknown180/quota2/2를 확인했다. 다음 P1 원래source FD 창/독립증거·같은 실행 Raw/ACK/GPU 정산·다중노드→동일P2→P3 실제 무결성/공동 복구/RPO-RTO/최종 전체 회귀/RC다.
+
+## v0.829 후속 이력 — workstation2 uncordon·원래 두 volume 복제 복구
 
 [실제 변경/원래UID/실패 이력](../../design/longhorn-replica-placement-diagnosis.md) · [검증](../../evidence/longhorn-third-replica-restoration-2026-10-23.json).
 사용자가 cordon 불필요를 확인했고 node UIDac30ad63/current권한/Ready/RV/fullspec CAS로 unschedulable 한 필드만 해제했다. 일반 Pod scheduling도 열리며 Longhorn이 기존disk에 자동 block 복사했다. direct taint/host/DB SQL/PVC/전역 정책/replica 수 변경0·설정3 유지다. 원래 DB/archive UID/spec·engine·기존4replica와 core4/parent/Secret·control-plane Pod UID/상태를 보존해 healthy/RW3/각3노드를 확인했다. 사후API 읽기에서도 Unknown180/quota2/2는 유지됐다. 옛 cordon 질의/해당 degraded 상태는 이력이지 현재 장애가 아니다.

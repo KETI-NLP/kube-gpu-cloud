@@ -1,6 +1,12 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
-## v0.829 후속 현재 — 확인된 cordon만 해제·3복제 기준 유지
+## v0.829 후속 현재 — 준비된 후보의 실제 clone 수용·반복 공급 금지
+
+[실제 설치/수명 검증](owned-vma-clone-actual.md) · [검증](../evidence/owned-vma-clone-actual-2026-10-23.json).
+직전 검증 후보의 제품/TEST SHA가 현재와 같으므로 native/wheel/475 시험을 반복하지 않고 정확 ARM891을 승인된 새 prefix에 단회 설치했다. 실제 부모 VMA/Unmap/root/FD 정리 뒤 자식 생존→exit86·FD 복귀를 수용했다. 기존29개 prefix/제품/parent·Unknown180/quota2/2·storage RW3를 보존했고 source/S1/물리권위는 생성하지 않았다.403명령exit0·이번 pytest/전체/DB0이며 이전475를 새 실행으로 표시하지 않는다.
+다음은 완료 설치/자기 probe 반복 대신 정상 admission/원래 source FD 창·독립 증거/위험 분리→같은 실행 callback/S1/Raw/ACK/current·실제 GPU 중앙 정산·다중노드다. tenant 보호를 새 프로젝트/timeout/SQL로 우회하거나 모든 과거 Unknown=0을 새 완료 조건으로 만들지 않는다. 동일P2와 P3 실제 공동 복구/RPO-RTO/최종 전체 회귀/RC를 유지한다.
+
+## v0.829 후속 이력 — 확인된 cordon만 해제·3복제 기준 유지
 
 [실제 복구·영향](longhorn-replica-placement-diagnosis.md) · [검증](../evidence/longhorn-third-replica-restoration-2026-10-23.json) · [P1 현재 계약/보정 후보·475](p1-current-admission-and-corrected-candidate.md).
 사용자의 cordon 불필요 답변 후 workstation2 단일 필드 CAS1회로 기존 두 volume healthy/RW3를 복구했다. replica3→2/전역 정책 변경·새 권한 확대 대신 원래 설정/UID를 유지했다. 일반 Pod scheduling 및 자동 block 복사 영향은 실제 범위로 기록했다. 최초 dry-run의 false 생략 비교 실패는 live0이며 이력 보존·생략 boolean만 정규화했다. 사후API/Unknown180/quota2/2 보호는 유지됐다.

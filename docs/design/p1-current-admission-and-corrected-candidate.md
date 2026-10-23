@@ -1,5 +1,9 @@
 # P1 현재 admission 대조와 clone 보정 포함 offline 후보
 
+**후속 실제 상태:** [정확 후보의 ARM891 단회 설치/실제 clone](owned-vma-clone-actual.md)를 완료했다.
+아래 “미설치/계산 prefix”는 이 문서 작성 당시 이력이며 현재는 prefix9f9ca35e가 실제로 존재한다.
+기존 검증 JSON을 소급 수정하거나 설치를 source/S1·정산 수용으로 올리지 않는다.
+
 2026-10-23 · 기준 `8f6d1f7f09c8d2a818e650b5df28e09b444bfe45` · v0.829 후속 · schema064.
 [검증](../evidence/p1-current-admission-and-corrected-candidate-2026-10-23.json) · [현재 상태](status.md).
 

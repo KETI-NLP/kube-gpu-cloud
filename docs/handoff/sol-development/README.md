@@ -1,6 +1,12 @@
 # GPT-5.6-Sol High 개발 인계서
 
-## v0.829 후속 현재 — 원래 두 volume healthy/RW3·보정 후보 준비
+## v0.829 후속 현재 — 실제 ARM891 설치·clone 수명 수용
+
+[실제/미수용/다음 개발·시험](../../design/owned-vma-clone-actual.md) · [검증](../../evidence/owned-vma-clone-actual-2026-10-23.json).
+정확 후보891을 승인된 새 prefix에 공식 단회 설치하고 ARM CLI27·45artifact/891payload SHA·기존29개 prefix 보존·임시UID2정리·제품5개 보존을 수용했다. 실제 자기 CPU VMA clone은 부모 정리 뒤 자식 생존→exit86/FD3→3·외부exit0이다. source/S1/callback/GPU 반환·정산 권위는 아니다. 사후 원래 storage healthy/RW3와 API Unknown180/quota2/2를 유지했다.403명령exit0·이번pytest/전체/DB0·과거475 합산0이다.
+다음 P1-O3/R2 정상 admission/원래source FD 실행창·독립 증거/위험 분리→같은 실행 callback/S1/Raw/headACK/재전송·재시작/current·비영GPU 정산/다중노드→동일P2→P3 복구/최종 전체 회귀/RC다. 완료 공급/자기 probe는 반복하지 않으며 **첫 배포판 미완료**다.
+
+## v0.829 후속 이력 — 원래 두 volume healthy/RW3·보정 후보 준비
 
 [실제 복구/검증](../../design/longhorn-replica-placement-diagnosis.md) · [P1 현재 계약·475/475·후보](../../design/p1-current-admission-and-corrected-candidate.md).
 사용자가 기존 cordon 불필요를 확인했고 workstation2 단일 필드 CAS1회 뒤 원래 DB/archive가 healthy/RW3·각3노드로 복구됐다. 설정3/전역 정책·UID/core4/parent/Secret 유지·사후GET7에서 Unknown180/quota2/2 보호 유지다. 해당 cordon 질의/배치 장애는 해소됐지만 데이터/archive 전체 무결성/RPO-RTO 수용은 아니다.

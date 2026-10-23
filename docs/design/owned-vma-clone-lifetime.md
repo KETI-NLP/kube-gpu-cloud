@@ -1,5 +1,8 @@
 # 원래 실행창 사전조건과 자기 VMA clone 수명 제공자
 
+**후속:** [설치 제품의 실제 자기 CPU VMA clone 수명 검증](owned-vma-clone-actual.md)을 완료했다.
+아래의 실제 미검증/미설치는 구현 시점 이력이며 원래 source/S1/callback·물리 권위는 여전히 미수용이다.
+
 2026-10-23 KST · 기준 `0ae5067` · v0.829 후속 · schema064.
 [검증](../evidence/owned-vma-clone-lifetime-2026-10-23.json) · [직전 실제 단일 VMA](owned-rm-map-direct-actual.md).
 
