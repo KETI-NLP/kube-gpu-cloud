@@ -1,6 +1,12 @@
 # 05 — 개발·시험·빌드·증거 기록 실행 안내
 
-## v0.829 후속 현재 — 적격성 실패 재현4·관련11전체파일406
+## v0.829 후속 현재 — 실제 양 노드 설치·TITAN 사전 거절/원래 UID 정리
+
+[집계/실제 경계/실패 이력](../../design/nvml-architecture-gate-actual-install.md) · [검증](../../evidence/nvml-architecture-gate-actual-install-2026-10-23.json).
+공식 단회 설치 각exit0·CLI27/payload891·artifact45/critical import16·native3/config dump·FD 없는 예상exit2·정리 후 같은 inode를 수용했다. 순수 guard 각2허용/7거절·실제 TITAN FIRST arch6/ALL 전 거절/metadata 종료는 수용, GPU/source/S1/정산 양성은 미수용이다. Spark NVML/ALL0이며 알려진 실패를 반복하지 않는다. 초기 검증기 실패3개/닫힌 진단 exit0의 실패 보고/저장소 첫 읽기driver exit1을 보존했다. cluster875exit0/3exit1·하위30exit0/3exit1·초기pipeline2exit1/최종finish2exit0을 구분한다.
+**이번 pytest 수집0/실행0/통과0·전체0·DB0**이다. 직전406의 제품/scripts/TEST SHA 동일성만 확인했고 통과를 더하지 않았다. source4130/도구161/upstream1409·감사1163참조 재검토를 완료했다. 다음 시험은 P1-O3/R2 적격 독립 backend의 실패/경쟁/재시작 및 같은 원래 실행 Raw/ACK/물리/비영GPU 정산·다중노드→동일P2→P3 실제 복구/RPO-RTO/최종 전수/RC다.
+
+## v0.829 후속 이력 — 적격성 실패 재현4·관련11전체파일406
 
 [집계/실제·TEST 경계](../../design/nvml-physical-architecture-eligibility.md) · [검증](../../evidence/nvml-physical-architecture-eligibility-2026-10-23.json).
 생산 보정 전4수집/4실행/4실패를 보존했다. 안정 후11전체파일406수집/406실행/406통과·신규46·1218phase·JUnit347.236초·원래pytest/driver exit0·실패/오류/skip0·경고3다. 감사 최초 경고2 집계는 stdout3으로 별도 검토 감사에서 고쳤고 원본/시험을 덮어쓰거나 재실행하지 않았다. architecture 조건/미기입/전후 변경/권한 상실·원래 session/FD/fresh exec·v2/v3/physical/preclose/중앙 raw를 회귀했다.

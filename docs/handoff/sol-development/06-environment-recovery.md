@@ -1,6 +1,12 @@
 # 06 — 환경·보존·실제 시험·장애 복구 인계
 
-## v0.829 후속 현재 — 두 GPU metadata·새 반환 gate는 개발 소스만
+## v0.829 후속 현재 — 양 노드 새 gate 비활성 설치·원래 환경 보존
+
+[정확 산출물/영향/실패와 정리](../../design/nvml-architecture-gate-actual-install.md) · [검증](../../evidence/nvml-architecture-gate-actual-install-2026-10-23.json).
+현재 e7ab293 산출물은 양 노드 각각 prefix75d7d814에 **실제 설치**됐다. AMD capsule d672d289/manifest d9d4a2a3/device64512/inode2401297, ARM capsule4032cc5c/manifest6372f80b/device66306/inode11796482다. 각 root0700·artifact45/payload891 SHA·같은 inode 재개방을 확인했다. 기존 workstation29/Spark30설치/parent·중앙 제품5개/core4/완료parent/reader Secret을 보존했고 중앙image/source binding/primary 설정·daemon/source/key/hook0이다. 임시 Pod/정책4개 원래UID 삭제/부재·emptyDir 전송 복사본 제거, 로컬 capsule/installer 및 새 prefix·빈 stage는 보존했다.
+TITAN 실제 arch6은 원래 privileged RO helper에서 ALL 전 거절/metadata 종료했고 비privileged 설치 Pod 실패를 원인 확정/권한 요구로 바꾸지 않았다. Spark NVML/ALL·compute/reset/driver/서비스·reboot0이다. workstation2 Ready/uncordon 및 원래 DB/archive UID/spec·engine/replica의 healthy/RW3를 GET-only 재확인했다. 이번 DB/보존35DB 접근·Unknown/Credit/slot 변경·source365 반출0이며 새 Credit 잔액 조회0이다. 다음은 적격 독립 backend/원래 source 실행창·같은 GPU 정산/다중노드→동일P2→P3 실제 무결성/공동 복구/RPO-RTO/최종 전수/RC다.
+
+## v0.829 후속 이력 — 두 GPU metadata·새 반환 gate는 개발 소스만
 
 [정확 현재 조건/실제 경계](../../design/nvml-physical-architecture-eligibility.md) · [검증](../../evidence/nvml-physical-architecture-eligibility-2026-10-23.json).
 기존 승인 두 helper의 현재 node/helper UID/boot/spec/status·권한과 완료 parent/Secret/core4를 대조해 NVML version/count/architecture만 읽었다. Spark580.178.04 arch10/library73708070·TITAN610.43.02 arch6/library2dc828b3·metadata session 종료/원래 driver exit0·38명령exit0이다. ALL 재호출/새 실행·compute/reset·source key/raw 반출·host/배포/운영DB 변경0이며 이번 Credit 잔액 재조회0이다.

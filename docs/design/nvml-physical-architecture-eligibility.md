@@ -3,6 +3,8 @@
 2026-10-23 · 기준 `b4a6b0f20794c20b33b5a85439a6d033ba41fd16` · v0.829 후속 · schema064.
 [검증](../evidence/nvml-physical-architecture-eligibility-2026-10-23.json) · [현재 상태](status.md).
 
+**후속 현재:** 이 문서의 아래 미설치는 구현 당시 이력이다. [양 노드 gate 실제 설치/검증](nvml-architecture-gate-actual-install.md)에서 새 비활성 prefix75d7d814·실제 TITAN 사전 거절/임시UID 정리까지 수용했다. 중앙image/source 바인딩은 그대로이며 적격 독립 물리 backend와 P1 실제 정산/다중노드는 여전히 미완료다.
+
 ## 같은 진단을 반복하지 않고 확인한 필수 공백
 
 직전의 실제 CPU VMA clone 성공은 부모와 자식 수명을 구분한 것이지 완전한 GPU 반환 backend가 아니다.

@@ -1,6 +1,12 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
-## v0.829 후속 현재 — NVML 적용 범위 누락 보정·필수 backend 우선
+## v0.829 후속 현재 — 보정 공급 완료·적격 독립 backend 잔여
+
+[실제 양 노드 설치/검사/실패](../../design/nvml-architecture-gate-actual-install.md) · [검증](../../evidence/nvml-architecture-gate-actual-install-2026-10-23.json).
+e7ab293 gate를 양 노드 새 비활성 prefix75d7d814에 단회 설치했다. 각 CLI27/artifact45/payload891 SHA·정리 후 inode·기존29/30설치/제품5개를 보존했고 임시UID4개를 정리했다. 실제 TITAN arch6은 원래 helper의 committed FIRST에서 ALL 전 거절/metadata 종료·외부exit0이다. Spark NVML/ALL0·새 source/중앙image 전환0이다. 초기 검사 참조 오류2개·AMD pre-arch/검증기 KeyError/원래 NVML status 미수집과 storage JSON 필드 오류도 이력으로 보존한다. 원래 두 volume은 재검사에서도 healthy/RW3다.875명령exit0/3exit1·하위30exit0/3exit1·최종finish2exit0·이번 pytest/전체/DB0·직전406 재실행/합산0이다.
+다음 **P1-O3/R2**는 완료 공급/순수 guard를 반복하지 않고 현재 두 GPU/driver의 적격 독립 반환 backend를 확정·구현하고 실패/경쟁/재시작 시험하는 것이다. RM quiet/부분 목록/Pod 종료/새 source/추가 reset으로 치환하지 않는다. 이후 정상 admission/원래 source FD 창→같은 실행 S1/Raw/archive/headACK/유실·재전송·재시작/current·적격 allocation/end/fence/비영 GPU 중앙 정산·다중노드→동일P2→P3 실제 무결성/공동 복구/RPO-RTO/최종 전체 회귀/RC다. 목표 축소/Unknown 우회0·**첫 배포판 미완료**다.
+
+## v0.829 후속 이력 — NVML 적용 범위 누락 보정·필수 backend 우선
 
 [현재 driver/device 적격성·406 회귀·다음 개발/시험](../../design/nvml-physical-architecture-eligibility.md) · [검증](../../evidence/nvml-physical-architecture-eligibility-2026-10-23.json).
 실제 metadata에서 Spark arch10/R580·TITAN arch6/R610을 확인했다(38명령exit0/ALL 재호출0). API 성공만으로 문서 적용 범위 밖 GPU를 완전한 반환 inventory로 채택하던 누락을 FIRST v3/실제 생산자에서 보정했다.9/10 전후 동일성·current/함수 신원·미기입/오류 거절을 추가하고 진단/v2·중앙 회계를 유지했다. 보정 전4실패→안정 후11전체파일406수집/실행/통과(신규46/경고3)·새/tmp PG 정리·정적 통과다. 새 guard 미설치·전체0·과거475 합산0·새 사용자/source/정산 수용0이다.

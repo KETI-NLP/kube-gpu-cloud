@@ -1,4 +1,16 @@
-# v0.829 후속 현재 — NVML 반환 적격성 누락 보정·관련406
+# v0.829 후속 현재 — 적격성 gate 양 노드 설치·TITAN 사전 거절 수용
+
+[실제 공급/실패 이력/다음 개발·시험](nvml-architecture-gate-actual-install.md) · [검증](../evidence/nvml-architecture-gate-actual-install-2026-10-23.json).
+
+e7ab293의 필수 보정을 양 노드의 새 prefix75d7d814에 공식 offline **단회 비활성 설치**했다. 각 CLI27·artifact45/payload891 SHA·critical import16·native3/config dump/FD 없는 예상exit2와 정리 후 같은 inode readback을 수용했다. 기존 workstation29/Spark30 설치와 제품5개 UID/spec/image/Ready·완료 parent/Secret/core4를 보존했다. 새 daemon/source/key/hook·중앙image 전환0이다.
+
+두 설치본의 순수 guard2허용/7거절을 확인했고, TITAN의 원래 privileged RO helper에서는 committed FIRST가 실제 architecture6을 **ALL 호출 전 거절**·metadata session 종료/외부exit0으로 끝났다. Spark NVML/ALL 재호출0·GPU compute/reset/driver 변경0이다. 처음 검사 모듈 참조 오류2개 및 AMD 설치 Pod의 pre-architecture 실패/검증기 KeyError를 보존했다. 후자의 원래 NVML status/원인은 미확정이며 helper 성공과 혼합하지 않는다. 임시 Pod/정책4개는 원래UID 조건 삭제/부재·전송 복사본 제거, 영구 prefix/로컬 산출물은 보존했다.
+
+workstation2는 이미 uncordon·Ready이며 원래 DB/archive가 각각 같은 UID/spec·engine/replica로 **healthy/RW3·3노드**다. 이번 추가 cordon/복제 설정 변경0·데이터 무결성/RPO-RTO 수용0이다. 실제 cluster 명령875exit0/3exit1·하위 terminal30exit0/3exit1·최종 finish2개exit0·감사1163참조/도구161/source4130 보존이다. **이번 pytest 수집0/실행0/통과0·전체/DB0**, 직전406은 제품/TEST SHA 동일성만 확인했고 재실행/합산0이다. 새 Credit/Unknown 잔액 조회0·SQL001..064/lock/원본11/동결45/보존35DB·역사 Raw/Gap·Unknown/Credit/slot/source365 보존이다.
+
+다음 **P1-O3/R2**는 완료 설치/단독 검사를 반복하지 않고 **현재 driver/device의 적격 독립 반환 backend 확정·구현·실패/경쟁/재시작 검증**이다. Spark exact R580 ALL 한계·TITAN의 현 NVML v1 부적격·RM census의 실제 import 보유 중0 이력을 partial/quiet/권한 추가/reset으로 덮지 않는다. 이후 정상 admission/원래source FD 창의 같은 실행 S1/Raw/archive/headACK/유실·재전송·재시작/current·독립 end/fence/비영 GPU 중앙 정산·다중노드→동일P2→P3 실제 무결성/공동 복구/RPO-RTO/최종 전체 회귀/RC다. 목표 축소/Unknown 우회 없이 **첫 배포판 미완료**다.
+
+# v0.829 후속 이력 — NVML 반환 적격성 누락 보정·관련406
 
 [필수 backend 공백·구현/실제 경계·다음 개발/시험](nvml-physical-architecture-eligibility.md) · [검증](../evidence/nvml-physical-architecture-eligibility-2026-10-23.json).
 

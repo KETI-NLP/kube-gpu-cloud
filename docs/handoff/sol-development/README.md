@@ -1,6 +1,12 @@
 # GPT-5.6-Sol High 개발 인계서
 
-## v0.829 후속 현재 — NVML 아키텍처 적격성 누락 보정
+## v0.829 후속 현재 — gate 양 노드 공급·실제 TITAN 사전 거절 완료
+
+[실제 설치/초기 실패/다음 개발·시험](../../design/nvml-architecture-gate-actual-install.md) · [검증](../../evidence/nvml-architecture-gate-actual-install-2026-10-23.json).
+e7ab293을 양 노드 새 비활성 prefix75d7d814에 단회 설치했다. 각 CLI27/artifact45/payload891·정리 후 같은 inode·제품5개/기존29·30설치 보존·임시UID4개 정리를 확인했다. 실제 TITAN은 committed FIRST에서 arch6/ALL 전 거절·원래 metadata 종료/외부exit0, Spark NVML/ALL0이다. 원래 두 volume healthy/RW3·workstation2 uncordon도 재확인했다.875명령exit0/3exit1·하위30exit0/3exit1·초기검사/저장소driver 실패 보존·최종finish2exit0·이번 pytest/전체/DB0·직전406 재실행/합산0이다.
+다음 P1-O3/R2는 완료 설치/순수 probe 반복이 아니라 현재 driver/device의 적격 독립 반환 backend 계약·구현·실패/경쟁/재시작 시험이다. 이후 정상 admission/원래 source FD 창·같은 실행 S1/Raw/archive/headACK/current·독립 end/fence/비영 GPU 중앙 정산·다중노드→동일P2→P3 실제 무결성/공동 복구/RPO-RTO/최종 전수/RC다. Unknown·Credit 보호/보존35DB 경계를 유지하며 **첫 배포판 미완료**다.
+
+## v0.829 후속 이력 — NVML 아키텍처 적격성 누락 보정
 
 [실제 조건·406 회귀·남은 backend](../../design/nvml-physical-architecture-eligibility.md) · [검증](../../evidence/nvml-physical-architecture-eligibility-2026-10-23.json).
 FIRST v3/생산자가 API 적용 범위를 검사하지 않던 누락을 architecture9/10·ALL 전후/current/함수 신원 검사로 보정했다. 보정 전4실패·안정 후11전체파일406수집/실행/통과(신규46)·정적/새/tmp PG 정리를 확인했다. 실제 metadata38명령exit0·Spark arch10/R580·TITAN arch6/R610이며 이번 ALL/새 GPU/source/S1/정산 수용0·새 guard 미설치·전체0이다.

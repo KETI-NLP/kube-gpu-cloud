@@ -1,6 +1,12 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
-## v0.829 후속 현재 — 단독 진단 확대 대신 필수 반환 backend의 적격성
+## v0.829 후속 현재 — 필수 보정의 공급까지 완료·다음 적격 backend
+
+[실제 공급/사전 거절/실패 이력](nvml-architecture-gate-actual-install.md) · [검증](../evidence/nvml-architecture-gate-actual-install-2026-10-23.json).
+개발 소스에만 있던 gate를 공식 산출물로 양 노드의 새 비활성 prefix에 단회 공급했다. 같은 CLI27/payload891·정리 후 inode/기존 환경 보존·TITAN actual arch6/ALL 전 거절을 수용했고 새 observer/진단 profile/중앙 회계기는 만들지 않았다. 초기 검증기/실행 문맥 실패는 보존하며 순수 guard나 helper metadata를 실제 반환/정산 양성으로 올리지 않는다. 원래 두 volume healthy/RW3·이번 pytest/전체/DB0·직전406 합산0이다.
+다음 우선순위 **P1-O3/R2 적격 독립 반환 backend**는 그대로다. 완료 설치/단독 VMA 반복보다 현재 driver/device의 allocation/end/fence·공유/위임·FD/VMA·지연 완료를 닫는 계약·생산자·실패/경쟁/재시작 검증이 필요하다. 현재 두 GPU/다중노드 목표는 유지하고 partial/quiet/reset/Unknown 우회로 종료 조건을 바꾸지 않는다. 이어 같은 실행 source/S1/Raw/ACK·실제 비영GPU 정산·동일P2→P3 공동 복구/최종 회귀/RC다.
+
+## v0.829 후속 이력 — 단독 진단 확대 대신 필수 반환 backend의 적격성
 
 [실제 현재 조건·누락 보정·다음 작업](nvml-physical-architecture-eligibility.md) · [검증](../evidence/nvml-physical-architecture-eligibility-2026-10-23.json).
 API 적용 범위 밖 GPU의 ALL 호출 성공을 완전한 반환 적격성으로 쓰지 않도록 FIRST v3/생산자에 architecture9/10·전후 동일성/current 검사를 넣었다.4실패 재현 뒤 관련406/406(신규46)·정적/새/tmp PG 정리·실제 metadata38명령exit0을 수용했다. 새 guard는 미설치이며 v2/RM 진단·wire/중앙 회계·Unknown 보호는 그대로다.
