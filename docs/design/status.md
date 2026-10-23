@@ -1,4 +1,14 @@
-# v0.829 후속 현재 — DB/archive 복제 장애의 cordon 원인 확인
+# v0.829 후속 현재 — 원래 DB/archive healthy/RW3 복구·보정 후보/관련475
+
+[실제 복구·실패 이력·영향 범위](longhorn-replica-placement-diagnosis.md) · [복구 검증](../evidence/longhorn-third-replica-restoration-2026-10-23.json) · [P1 현재 admission·보정 후보](p1-current-admission-and-corrected-candidate.md) · [관련 시험/후보 검증](../evidence/p1-current-admission-and-corrected-candidate-2026-10-23.json).
+
+사용자의 “cordon 유지할 필요 없음” 확인 후 workstation2(control-plane/etcd)의 unschedulable 한 필드만 UID/RV/full-spec CAS1회로 해제했다. 일반 Pod 배치도 열리며 Longhorn의 자동 block 복사 영향은 실제 발생했다. 원래 DB/archive PVC/PV/volume·engine·기존4replica UID를 유지한 채 각각 **ScheduledTrue/healthy/RW3·서로 다른3노드**다. replica3·전역 정책·anti-affinity는 그대로이고 core4/parent/Secret·control-plane 기존 Pod UID/상태도 같다. 최초 dry-run exit0 뒤 기본false 생략을 로컬 wrapper가 거절(exit1/live0)한 이력을 보존했고 생략 boolean만 정규화했다. 합계 dry-run2/liveCAS1·저장소 묶음184명령exit0·성공driver exit0이다. 사후 실제 API GET7에서도 원래 API/Unknown revision6·Credit held180µC/charged0/exposure_blocked=true·6scope quota2/2가 같다. **이전 cordon 질의와 해당 두 volume의 배치 장애는 해소**됐다.
+
+새 중앙 GET13/명령28exit0은 원래 group ApiAbsent/knownUID·sources0/latest report없음/releasefalse와 만료된 Ready scope를 확인했다. cleanup-only UID 복구는 이 group에 적용되지 않으며 stop/timeout/SQL/새 프로젝트로 Unknown을 풀지 않는다. 기존207a 후보에 빠진 clone 효과 전 거절 보정을 포함한 **payload891 공식 offline 후보**를 준비했다.45artifact/whole frontend/lock export·fresh AMD CLI27/import42/help3·별도6import 검증,9전체파일 **475수집/475실행/475통과**(신규0/1425phase/원래exit0)다. 후보 SHA34d6d91f·manifest2993f992는 /tmp에만 있고 **실제 ARM 설치/GPU/source/S1 양성 수용0**이다. 과거 시험 합산/전체 프로젝트/DB시험0·문서 전 source4123 동일·감사187/229참조다.
+
+다음 **P1-O3/R2**는 정상 admission 가능한 원래 source/FD 전향 실행창·독립 증거/구체 위험 분리→필요한 정확 후보 단회 공급→같은 실행 VMA/clone/S1/Raw/archive/headACK/재전송/current·적격 allocation/end/fence/비영 GPU 중앙 정산·다중노드다. 이어 동일P2→P3 실제 데이터/archive 무결성·공동 backup/복구/RPO-RTO·동시/in-flight/최종 전체 회귀/RC가 남는다. healthy/RW3·API 읽기를 위 수용이나 옛 reset/fence로 올리지 않는다. 모든 역사 Unknown=0이라는 새 종료 조건도 추가하지 않는다. **첫 배포판 미완료**다.
+
+# v0.829 후속 이력 — DB/archive 복제 장애의 cordon 원인 확인
 
 [실제 원인·변경 영향·다음 개발/시험](longhorn-replica-placement-diagnosis.md) · [검증](../evidence/longhorn-replica-placement-diagnosis-2026-10-23.json).
 

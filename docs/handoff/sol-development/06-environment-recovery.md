@@ -1,6 +1,12 @@
 # 06 — 환경·보존·실제 시험·장애 복구 인계
 
-## v0.829 후속 현재 — workstation2 기존 cordon·복제 배치 경계
+## v0.829 후속 현재 — workstation2 uncordon·원래 두 volume 복제 복구
+
+[실제 변경/원래UID/실패 이력](../../design/longhorn-replica-placement-diagnosis.md) · [검증](../../evidence/longhorn-third-replica-restoration-2026-10-23.json).
+사용자가 cordon 불필요를 확인했고 node UIDac30ad63/current권한/Ready/RV/fullspec CAS로 unschedulable 한 필드만 해제했다. 일반 Pod scheduling도 열리며 Longhorn이 기존disk에 자동 block 복사했다. direct taint/host/DB SQL/PVC/전역 정책/replica 수 변경0·설정3 유지다. 원래 DB/archive UID/spec·engine·기존4replica와 core4/parent/Secret·control-plane Pod UID/상태를 보존해 healthy/RW3/각3노드를 확인했다. 사후API 읽기에서도 Unknown180/quota2/2는 유지됐다. 옛 cordon 질의/해당 degraded 상태는 이력이지 현재 장애가 아니다.
+[최신 보정 offline 후보](../../design/p1-current-admission-and-corrected-candidate.md)는 /tmp/gpf.VIDipszx/capsule-arm64/inputs.tar(SHA34d6d91f/manifest2993f992)이고 계산prefix9f9ca35e는 host에 생성하지 않았다. 실제 ARM890/중앙image는 그대로다. source365 반출/추가reset/GPU/Unknown 쓰기0·보존35DB/SQL001..064/lock/원본/동결/서명 원문 보존이다. 실제 데이터/archive end-to-end·backup/복구/RPO-RTO와 P1 원래source/FD 창·독립 증거/비영GPU 정산→동일P2/P3는 남는다.
+
+## v0.829 후속 이력 — workstation2 기존 cordon·복제 배치 경계
 
 [정확 node/volume·원인·조치 영향](../../design/longhorn-replica-placement-diagnosis.md) · [검증](../../evidence/longhorn-replica-placement-diagnosis-2026-10-23.json).
 workstation2의 Kubernetes UIDac30ad63/Longhorn UIDb33f4731·control-plane/etcd·Ready지만 spec.unschedulable=true/NoSchedule은6월11일 기록이다. disk 여유/allowScheduling/Ready가 있어도 cordon 제외=true와 node anti-affinity가 세 번째 replica를 막는다. 사용자에게 기존 의도를 질의했고 cordon/taint/Longhorn 전역/replica 수·디스크·host·DB/PVC 변경0이다. uncordon은 일반 Pod, 전역 정책 변경은 다른 volume와 etcd I/O에도 영향이 있으므로 두 PVC만의 원복으로 취급하지 않는다. 두 volume RW2/degraded·무결성 미수용·보존35DB 접근0·원본/lock/서명 원문/Unknown 보존이다. 이번 admission/current Credit 재조회0이다.

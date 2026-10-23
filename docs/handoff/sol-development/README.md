@@ -1,6 +1,12 @@
 # GPT-5.6-Sol High 개발 인계서
 
-## v0.829 후속 현재 — 실제 storage 배치 원인 확인
+## v0.829 후속 현재 — 원래 두 volume healthy/RW3·보정 후보 준비
+
+[실제 복구/검증](../../design/longhorn-replica-placement-diagnosis.md) · [P1 현재 계약·475/475·후보](../../design/p1-current-admission-and-corrected-candidate.md).
+사용자가 기존 cordon 불필요를 확인했고 workstation2 단일 필드 CAS1회 뒤 원래 DB/archive가 healthy/RW3·각3노드로 복구됐다. 설정3/전역 정책·UID/core4/parent/Secret 유지·사후GET7에서 Unknown180/quota2/2 보호 유지다. 해당 cordon 질의/배치 장애는 해소됐지만 데이터/archive 전체 무결성/RPO-RTO 수용은 아니다.
+최신 clone 보정 포함 offline891·fresh AMD CLI27/import42+별도6·관련9전체파일475수집/실행/통과는 준비 완료·실제 설치/GPU/S1/전체/DB0이다. 다음 P1-O3/R2 정상 admission/원래 source·FD 창·독립 증거/구체 위험 분리→같은 실행 S1/Raw/headACK/current·비영 GPU 정산/다중노드→동일P2→P3 공동 복구/최종 전체 회귀/RC다. **첫 배포판 미완료**이며 과거 실패/수집 수를 새 통과 수에 합산하지 않는다.
+
+## v0.829 후속 이력 — 실제 storage 배치 원인 확인
 
 [원인·변경 영향·다음 개발/시험](../../design/longhorn-replica-placement-diagnosis.md) · [검증](../../evidence/longhorn-replica-placement-diagnosis-2026-10-23.json).
 기존 DB/archive 설정3/RW2는 control-plane/etcd workstation2의 오래된 cordon과 Longhorn 현재 정책으로 세 번째 후보가 제외되기 때문이다. 디스크 부족/새 GPU 요구로 해석하지 않는다. 실제92명령exit0·core4/parent 보존·코드/pytest/전체/DB/외부 변경0이다. cordon 의도를 질의했고 uncordon/전역 정책/replica 축소는 자동 적용하지 않았다. 다음 저장소 지원/영향 확인과 복제·무결성 검증, P1 원래 source/S1/Raw/headACK·독립 증거/실제GPU 정산/다중노드→동일P2→P3 복구/최종 회귀/RC는 남으며 첫 배포판 미완료다.

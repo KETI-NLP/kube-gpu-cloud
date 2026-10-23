@@ -1,4 +1,51 @@
-# DB/archive 세 번째 복제본의 현재 배치 장애
+# DB/archive 세 번째 복제본 배치 장애와 실제 복구
+
+## 현재 — 사용자 의도 확인 후 원래 두 volume healthy/RW3 복구
+
+2026-10-23 · 기준 `8f6d1f7f09c8d2a818e650b5df28e09b444bfe45` · schema064.
+[복구 검증](../evidence/longhorn-third-replica-restoration-2026-10-23.json) ·
+[중앙 admission/보정 후보·관련475](p1-current-admission-and-corrected-candidate.md).
+
+사용자가 workstation2 cordon은 **“유지할 필요 없음”**이라고 답했다. 일반 Pod의 control-plane/etcd
+배치도 열릴 수 있음을 고지하고 현재 권한·node UID/Ready·전체 spec/taint/RV·원래 volume/engine/replica·
+core4/parent/Secret을 다시 확인했다. `spec.unschedulable: true→false` **한 필드만 UID/RV/full-spec
+JSON Patch CAS1회**로 바꿨다. 직접 taint 편집·Longhorn 전역 설정/anti-affinity·replica 수 변경은0이다.
+
+최초 server dry-run은 exit0이었지만 로컬 wrapper가 API의 기본 false 필드 생략을 exact dict 불일치로
+거절했다(driver exit1). live intent/patch 전 중단이므로 그 실행의 live 효과0이다. 실패를 보존한 뒤
+새 current 검사로 다시 시작했고 **생략된 boolean false만** 정규화했다. 존재하는 비boolean 값·다른 spec
+변경은 거절한다. 성공 경로의 dry-run/live 원문은 검증 전에 보존했다. 두 실행 합계 server dry-run2·
+live CAS1이며 결과 유실을 이유로 live 효과를 재발행하지 않았다. 원래 unschedulable taint의
+node-controller 제거만 관찰에서 허용했고 직접 제거하지 않았다.
+
+13개 실제 관찰에서 세 번째 replica starting/WO1 중간 상태를 보존한 뒤 다음을 수용했다.
+
+- `postgres-data`와 `observation-archive`: 원래 PVC/PV/volume UID·volume spec·active engine UID 보존,
+  **Scheduled=True/healthy/engine running·각 RW3**. 원래 설정 replica3는 그대로다.
+- 각 volume은 workstation1/workstation2/Spark의 서로 다른3노드에 running replica가 있다.
+  원래4개 replica UID/failedAt 없음이 유지됐고 workstation2에2개가 자동 추가됐다.
+  새 DB replica UID `bbd7cce3-3b9c-441e-989a-eb37f9de35b3`, archive UID
+  `e11367f0-f8ce-427f-ba44-8e3e175bd2ef`다.
+- control-plane의 기존 kube-system Pod UID/상태가 전후 같고 core4 UID/spec/Ready1·완료 parent/Secret도 같다.
+  완료 helm Pod의 Succeeded와 실행 Pod Ready를 구분했다. etcd/host 서비스·DB SQL·PVC 직접 변경은0이다.
+- Longhorn이 등록된 workstation2 disk에 DB/archive block을 **실제로 복사**했다.
+  따라서 “물리 storage 쓰기0”으로 표현하지 않는다. general Pod scheduling을 다시 연 영향도 두 PVC에
+  한정된 권한으로 축소하지 않는다. 모든 다른 volume의 health를 검증했다고 주장하지 않는다.
+
+성공 driver는 기록136+patch2=**138명령 exit0·driver exit0**이다. 최초31+dry-run1=32명령 exit0과
+그 wrapper exit1, 사후14명령 exit0/driver exit0을 구분하면 저장소 묶음 총184명령 exit0이다.
+사후 실제 API GET7/원래 터널 종료-15·원래 API UID/generation19/Ready를 확인했다.
+`2026-10-23T11:48:21.662675Z`의 Credit held180µC/charged0/exposure_blocked=true,
+ExecutionUnknown/revision6·quota6scope reserved2/cap2는 전후 같다. timeout/SQL/새 tenant 우회는0이다.
+source4123 SHA는 문서 갱신 전까지 동일했다. 저장소 전용 신규 pytest0이며 별도 관련475와 합산하지 않는다.
+감사229참조/SHA는 복구 검증에 기록했다. 보존35DB/SQL001..064/lock/원본11/동결45/역사 원문은 보존했다.
+
+**해소된 항목:** 기존 cordon 의도 질의와 원래 두 volume의 설정3 대비 RW2/degraded 배치 장애.
+**남은 항목:** healthy/RW3 및 실제 API DB 읽기는 데이터 전체 무결성·archive end-to-end·공동 backup/복구·
+RPO-RTO·GPU 물리 반환/fence 수용이 아니다. P1-O3/R2 원래 source/S1/Raw/headACK/current·독립 증거/
+비영 GPU 중앙 정산·다중노드→동일P2→P3 복구/최종 전수/RC가 남는다. 옛 reset backend도 미수용이다.
+
+## 이전 진단 — 변경 전 이력(현재 cordon/복제 상태 아님)
 
 2026-10-23 KST · 기준 `0d64ac3ecb7984749fb158c3fb6668c89b043a71` · v0.829 후속 · schema064.
 [검증](../evidence/longhorn-replica-placement-diagnosis-2026-10-23.json) · [현재 상태](status.md).

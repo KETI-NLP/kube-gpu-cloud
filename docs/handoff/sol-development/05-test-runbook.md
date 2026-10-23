@@ -1,6 +1,12 @@
 # 05 — 개발·시험·빌드·증거 기록 실행 안내
 
-## v0.829 후속 현재 — 실제 저장소 배치 진단·문서 검증
+## v0.829 후속 현재 — 실제 RW3 복구·관련9전체파일475
+
+[저장소 명령/실패 이력](../../design/longhorn-replica-placement-diagnosis.md) · [P1 후보/시험](../../design/p1-current-admission-and-corrected-candidate.md).
+관련9전체파일475수집/475실행/475통과·신규0·1425phase·JUnit8.497초·원래pytest/driver exit0·실패/오류/skip0·경고2다. 전체 프로젝트/DB/실제GPU-S1 시험0·과거157/427 합산0이다. offline891/45artifact SHA/whole frontend/lock export·fresh AMD CLI27/import42/help3+별도6import를 검증했지만 ARM 설치/실행은0이다.
+실제 저장소는 최초32명령exit0/로컬driver exit1(live0)와 보정 성공138명령exit0/driver0·사후14명령exit0/driver0를 구분한다. dry-run2/liveCAS1·13관찰의 WO1→healthy/RW3/3노드·원래UID/spec·control-plane Pod/core4/parent 보존·사후AppGET7/터널-15/Unknown180/quota2/2를 확인했다. 사전 중앙GET13/Kube28은 별도다. 감사187/229참조·source4123은 문서 편집 전 동일했다. 저장소 전용 신규pytest0·메타데이터/실제API 읽기는 전체 무결성·backup/복구/RPO-RTO·물리권위 시험이 아니다. 다음 P1 실제 같은 실행 source/S1/Raw/ACK/GPU 정산·다중노드→동일P2→P3/최종 전체 회귀/RC다.
+
+## v0.829 후속 이력 — 실제 저장소 배치 진단·문서 검증
 
 [현재 API 증거·집계·다음 검증](../../design/longhorn-replica-placement-diagnosis.md) · [검증](../../evidence/longhorn-replica-placement-diagnosis-2026-10-23.json).
 기존 Python의 GET-only driver55/37=92명령 모두exit0·원래 driver2개exit0·제품/parent 보존·source4121 동일이다. 최초 시스템Python httpx import 실패는 외부 호출0으로 별도 기록했다. 이번 신규 pytest 수집0/실행0/통과0·전체0·DB/새PG0이며 직전157은 재실행/합산하지 않는다. 실제 replica4개 running/두 engine RW2·노드/디스크/설정과 문서 JSON/링크·102참조 감사 SHA·변경 경계를 검증한다. 재빌드·DB/archive 데이터 무결성/RPO-RTO 수용은0이다. 다음 허용 조치 뒤 원래 volume/replica·DB/archive 기능/복구와 P1 같은 실행 source/정산 시험이 남는다.

@@ -1,6 +1,12 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
-## v0.829 후속 현재 — 저장소 제약의 실제 원인과 지원 범위 분리
+## v0.829 후속 현재 — 확인된 cordon만 해제·3복제 기준 유지
+
+[실제 복구·영향](longhorn-replica-placement-diagnosis.md) · [검증](../evidence/longhorn-third-replica-restoration-2026-10-23.json) · [P1 현재 계약/보정 후보·475](p1-current-admission-and-corrected-candidate.md).
+사용자의 cordon 불필요 답변 후 workstation2 단일 필드 CAS1회로 기존 두 volume healthy/RW3를 복구했다. replica3→2/전역 정책 변경·새 권한 확대 대신 원래 설정/UID를 유지했다. 일반 Pod scheduling 및 자동 block 복사 영향은 실제 범위로 기록했다. 최초 dry-run의 false 생략 비교 실패는 live0이며 이력 보존·생략 boolean만 정규화했다. 사후API/Unknown180/quota2/2 보호는 유지됐다.
+실제 group ApiAbsent/knownUID에 cleanup-only 복구를 잘못 적용하거나 새 프로젝트로 tenant 보호를 회피하지 않는다. 오래된 후보에 빠진 clone 보정을 포함한 offline891·관련475/475는 준비됐지만 미설치다. 모든 역사 Unknown=0을 새 배포 조건으로 추가하지 않는다. 다음 P1 같은 원래 source/S1/Raw/ACK·독립 증거/비영 GPU 정산·다중노드→동일P2→P3 실제 무결성/공동 복구/RPO-RTO/최종 전체 회귀/RC를 유지한다. healthy metadata를 그 수용으로 치환하지 않는다.
+
+## v0.829 후속 이력 — 저장소 제약의 실제 원인과 지원 범위 분리
 
 [진단·미실행 대안의 영향](longhorn-replica-placement-diagnosis.md) · [검증](../evidence/longhorn-replica-placement-diagnosis-2026-10-23.json).
 3 replica 대비2개인 장애는 디스크 부족이 아니라 기존 control-plane/etcd cordon과 현재 Longhorn 배치 정책의 제약으로 확인했다. 더 높은 GPU/새 observer 권한을 요구할 문제가 아니다. 그렇다고 control-plane uncordon·클러스터 전역 정책·replica3→2를 임의 적용하지 않는다. cordon 의도와 명시 지원 범위를 먼저 확인하며 기존 두 volume 가용성을 전체 건강/무결성으로 올리지 않는다. 실제92명령exit0·코드/pytest/전체/DB/외부 변경0이다. P1 실제 연결/정산·동일P2·P3 복구/최종 회귀/RC 잔여를 이 진단으로 축소하지 않는다.

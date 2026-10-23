@@ -2,7 +2,7 @@
 
 ## 현재 상태
 
-최신 [DB/archive 복제 배치 진단](docs/design/longhorn-replica-placement-diagnosis.md)에서 설정3/RW2/degraded의 세 번째 후보가 기존 control-plane/etcd workstation2의 cordon·현재 Longhorn 정책 때문에 제외됨을 확인했다. 실제92명령exit0·코드/pytest/전체/DB/외부 변경0이다. cordon 의도를 질의했고 uncordon/전역 정책/replica 수를 자동 변경하지 않았다. 직전 [FIRST 전송 보정/157통과](docs/design/first-input-stdin-transport.md)는 별도 이력이다. 다음 P1 원래 실행창/source·독립 증거/실제 GPU 정산→동일P2→P3 storage 지원/복구/최종 전수/RC이며 [status](docs/design/status.md)를 따른다. **첫 배포판 미완료**다.
+최신 [실제 DB/archive 복제 복구](docs/design/longhorn-replica-placement-diagnosis.md)는 사용자의 cordon 불필요 확인 후 workstation2 단일 필드 CAS1회로 원래 두 volume을 **healthy/RW3·각3노드**로 복구했다. 설정3/전역 정책·원래UID/core4/parent/Secret·Unknown180/quota2/2를 유지했다. [보정 포함 offline 후보/관련475](docs/design/p1-current-admission-and-corrected-candidate.md)는 475수집/475실행/475통과·fresh AMD CLI/import까지 완료했지만 실제 설치/GPU-S1/전체/DB 시험은0이다. 다음 P1 원래 source/FD 실행창·독립 증거/같은 실행 Raw/headACK·비영 GPU 정산/다중노드→동일P2→P3 실제 무결성/공동 복구/RPO-RTO/최종 전체 회귀/RC이며 [status](docs/design/status.md)를 따른다. healthy metadata를 위 수용으로 치환하지 않으며 **첫 배포판 미완료**다.
 
 앞선 [권한 catalog/실제 사본 로컬 복원 대조](docs/design/pilot-database-privilege-audit.md)는 owner·ACL·기본 ACL과 공식 CLI를 기존 복구 경로에 연결했다. 관련 **고유189수집/189통과**(신규42)·전체0이며 원시192수집=주189(186통과/3TLS skip)+같은 소스 보완3통과다. 실제 current catalog와 보존064 사본의 로컬 복원/재시작·역할5/149지문 일치·원래 제품/Credit/Unknown 보존을 수용했다. [검증](docs/evidence/pilot-database-privilege-audit-2026-10-23.json).
 

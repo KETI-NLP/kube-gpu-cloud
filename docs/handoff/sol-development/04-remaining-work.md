@@ -1,6 +1,12 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
-## v0.829 후속 현재 — archive/DB 복제 배치 원인 확인·지원 영향 판단 필요
+## v0.829 후속 현재 — 세 번째 복제본 복구 완료·P1 실제 연결 잔여
+
+[실제 복구](../../design/longhorn-replica-placement-diagnosis.md) · [검증](../../evidence/longhorn-third-replica-restoration-2026-10-23.json) · [P1 현재 계약/보정 후보·475](../../design/p1-current-admission-and-corrected-candidate.md).
+사용자의 cordon 불필요 답변에 따라 단일 필드 UID/RV CAS1회로 workstation2를 uncordon했고 원래 DB/archive가 각각 healthy/ScheduledTrue/RW3·3노드다. 전역 정책/replica3 유지·원래 UID/core4/parent/Secret 보존·사후GET7에서 Unknown180/quota2/2 유지다. cordon 의도 질의/해당 배치 장애는 완료했으며 반복하지 않는다. 원래 dry-run 기본false 생략 거절 이력과 성공138명령·전체 저장소184명령exit0은 검증에 분리했다.
+최신 clone 보정을 포함한 offline 후보891·관련9전체파일475수집/실행/통과(신규0)·AMD CLI/import는 완료, 실제 설치/GPU/S1/전체/DB0이다. 다음 **P1-O3/R2**는 현재 정상 admission·원래 source/FD 보유 전향 실행창·독립 증거/구체 위험 분리→같은 실행 VMA/clone/S1/Raw/archive/headACK/재전송/current·적격 물리 증거/비영 GPU 중앙 정산·다중노드다. 새 프로젝트/timeout/SQL 우회나 모든 역사 Unknown=0의 새 종료 조건은 추가하지 않는다. 이어 동일P2→P3 실제 데이터/archive·backup/복구/RPO-RTO·동시/in-flight/최종 전체 회귀/RC다. **첫 배포판 미완료**다.
+
+## v0.829 후속 이력 — archive/DB 복제 배치 원인 확인·지원 영향 판단 필요
 
 [실제 원인·변경 경계·다음 개발/시험](../../design/longhorn-replica-placement-diagnosis.md) · [검증](../../evidence/longhorn-replica-placement-diagnosis-2026-10-23.json).
 두 원래 volume의 설정3/RW2/degraded는 세 번째 노드workstation2(control-plane/etcd)의 오래된 cordon·cordon 제외=true·node soft anti-affinity=false 조합과 일치한다. disk 여유/Ready 상태를 확인했지만 재빌드/무결성 수용은 아니다. 실제92명령exit0·core4/parent/Secret 보존·외부 변경/pytest/전체/DB0·직전157 합산0이다. cordon 의도를 질의했고 uncordon·전역 Longhorn 정책·replica3→2 지원 범위는 자동 변경하지 않았다.
