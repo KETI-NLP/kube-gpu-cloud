@@ -235,7 +235,7 @@ def test_closed_identity_and_original_owner_not_replaceable(monkeypatch, fault):
 def test_builder_routes_same_original_native_file_maps_and_shared_callback_frame(event):
     t = object.__new__(m._VMATrace)
     t.event = event
-    t.capture = SimpleNamespace(joint=False)
+    t.capture = SimpleNamespace(joint=False, mapping_context=False)
     t.threads_fd = 39
     t.native = SimpleNamespace(
         scope=tracescope(),
@@ -263,7 +263,7 @@ def test_trace_refresh_checks_original_native_owner_CPUs_and_map_pins(monkeypatc
     t = object.__new__(m._VMATrace)
     t.owner, t.cpus = (os.getpid(), threading.get_native_id()), (0, 1)
     t.native = SimpleNamespace(owner=t.owner, cpus=t.cpus, _fresh=lambda: None)
-    t.capture = SimpleNamespace(native=t.native, _owned=lambda: None)
+    t.capture = SimpleNamespace(native=t.native, _owned=lambda: None, mapping_context=False)
     t.event, t.shared = "mmap", None
     t.THREAD_VALUE_BYTES, t.KERNEL_MODULE = 48, "nvidia"
     t.pin = (

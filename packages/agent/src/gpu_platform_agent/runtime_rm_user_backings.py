@@ -88,7 +88,8 @@ def _resources(inventory, allocations, selected, backings):
     """
     observed = inventory.files.buffers.graph
     check(type(observed) is graph.RoutedInventory)
-    check(observed.allocations.native == allocations.native)
+    check(observed.allocations is inventory.tasks.allocations)
+    check(observed.allocations.native is allocations.native)
     owned = allocations.references
     epoch = owned.capture_epoch
     bindings = {i.invocation: i.task_generation for i in inventory.tasks.invocations}

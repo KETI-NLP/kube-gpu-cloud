@@ -47,7 +47,7 @@ def test_plan_uses_exact_production_capture_builders_and_actual_map_shapes():
         107,
         tuple(range(108, 114)),
     )
-    owner.capture = SimpleNamespace(joint=False)
+    owner.capture = SimpleNamespace(joint=False, mapping_context=False)
     for p in value["programs"]:
         event, kind = p["name"].split(":")
         trace = owner if event == "mmap" else object.__new__(capture._VMATrace)

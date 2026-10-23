@@ -28,6 +28,7 @@ from gpu_platform_agent import rm_firmware_control_decode as firmware_control
 from gpu_platform_agent import rm_gsp_call_decode as joint
 from gpu_platform_agent import rm_gsp_rpc_lifetimes as rpc_lifetimes
 from gpu_platform_agent import rm_import_invocation_decode as imports
+from gpu_platform_agent import rm_mapping_context_custody_decode as mapping_custody
 from gpu_platform_agent import rm_native_graph_decode as native_graph
 from gpu_platform_agent import rm_outer_close_decode as outer_close
 from gpu_platform_agent import rm_page_guard_decode as page_guards
@@ -111,6 +112,7 @@ OUTER_CLOSE_PROFILE = "runtime-original-rm-private-close-span-1024/v2"
 ROOT_FREE_PROFILE = "runtime-original-rm-root-free-1024/v1"
 VMA_CUSTODY_PROFILE = "runtime-original-rm-vma-custody-1024/v1"
 VMA_JOINT_PROFILE = "runtime-original-rm-vma-joint-custody-1024/v1"
+VMA_CONTEXT_PROFILE = "runtime-original-rm-vma-context-1024/v1"
 PROFILES = {
     PROFILE: contract.HISTORY_MODE,
     JOINT_PROFILE: contract.JOINT_MODE,
@@ -143,6 +145,7 @@ PROFILES = {
     ROOT_FREE_PROFILE: contract.ROOT_FREE_MODE,
     VMA_CUSTODY_PROFILE: contract.VMA_CUSTODY_MODE,
     VMA_JOINT_PROFILE: contract.VMA_JOINT_MODE,
+    VMA_CONTEXT_PROFILE: contract.VMA_CONTEXT_MODE,
 }
 
 
@@ -199,7 +202,11 @@ class OriginalRMHistoryCapture(OriginalGSPOriginCapture):
         return self.recorder.dispatch_scope(mode=self.MODE)
 
     def _trace_factory(self):
-        if self.MODE in {contract.VMA_CUSTODY_MODE, contract.VMA_JOINT_MODE}:
+        if self.MODE in {
+            contract.VMA_CUSTODY_MODE,
+            contract.VMA_JOINT_MODE,
+            contract.VMA_CONTEXT_MODE,
+        }:
             return _VMACapture
         if self.MODE == contract.ROOT_FREE_MODE:
             return _RootFreeCapture
@@ -287,7 +294,9 @@ class OriginalRMHistoryCapture(OriginalGSPOriginCapture):
                     port.install(self.scope, self._current, mode=self.MODE)
                 else:
                     self.trace = (
-                        _VMACapture(original, self.scope, joint=True)
+                        _VMACapture(original, self.scope, joint=True, mapping_context=True)
+                        if self.MODE == contract.VMA_CONTEXT_MODE
+                        else _VMACapture(original, self.scope, joint=True)
                         if self.MODE == contract.VMA_JOINT_MODE
                         else self._trace_factory()(original, self.scope)
                     )
@@ -444,12 +453,22 @@ class OriginalRMHistoryCapture(OriginalGSPOriginCapture):
                 **(
                     {"root_inventory": self.last_root_free}
                     if self.MODE
-                    in {contract.ROOT_FREE_MODE, contract.VMA_CUSTODY_MODE, contract.VMA_JOINT_MODE}
+                    in {
+                        contract.ROOT_FREE_MODE,
+                        contract.VMA_CUSTODY_MODE,
+                        contract.VMA_JOINT_MODE,
+                        contract.VMA_CONTEXT_MODE,
+                    }
                     else {}
                 ),
                 **(
                     {"vma_inventory": self.last_vma_custody}
-                    if self.MODE in {contract.VMA_CUSTODY_MODE, contract.VMA_JOINT_MODE}
+                    if self.MODE
+                    in {
+                        contract.VMA_CUSTODY_MODE,
+                        contract.VMA_JOINT_MODE,
+                        contract.VMA_CONTEXT_MODE,
+                    }
                     else {}
                 ),
             )
@@ -483,10 +502,17 @@ class OriginalRMHistoryCapture(OriginalGSPOriginCapture):
                     contract.ROOT_FREE_MODE,
                     contract.VMA_CUSTODY_MODE,
                     contract.VMA_JOINT_MODE,
+                    contract.VMA_CONTEXT_MODE,
                 }:
-                    if self.MODE in {contract.VMA_CUSTODY_MODE, contract.VMA_JOINT_MODE}:
+                    if self.MODE in {
+                        contract.VMA_CUSTODY_MODE,
+                        contract.VMA_JOINT_MODE,
+                        contract.VMA_CONTEXT_MODE,
+                    }:
                         vma_decoder = (
-                            vma_custody.decode_joint
+                            mapping_custody.decode
+                            if self.MODE == contract.VMA_CONTEXT_MODE
+                            else vma_custody.decode_joint
                             if self.MODE == contract.VMA_JOINT_MODE
                             else vma_custody.decode
                         )

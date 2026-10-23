@@ -20,6 +20,7 @@ MATERIALS = {
     wire.ROOT_FREE_MODE: "test_rm_root_free_decode",
     wire.VMA_CUSTODY_MODE: "test_rm_vma_custody_decode",
     wire.VMA_JOINT_MODE: "test_rm_vma_joint_custody",
+    wire.VMA_CONTEXT_MODE: "mapping_context_fixtures",
 }
 
 

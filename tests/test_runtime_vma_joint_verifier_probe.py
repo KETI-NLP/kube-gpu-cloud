@@ -42,7 +42,7 @@ def test_joint_plan_is_exact_production_ten_programs_and_eighteen_private_maps()
         107,
         tuple(range(108, 118)),
     )
-    owner.capture = SimpleNamespace(joint=True)
+    owner.capture = SimpleNamespace(joint=True, mapping_context=False)
     for row in value["programs"]:
         event, kind = row["name"].split(":")
         trace = owner if event == "mmap" else object.__new__(capture._VMATrace)

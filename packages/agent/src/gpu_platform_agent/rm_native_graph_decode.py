@@ -49,7 +49,7 @@ class RoutedInventory(Inventory):
     os_descriptors: tuple[os_routes.Route, ...] = field(repr=False)
 
 
-def decode(projection, scope, *, current, _capacity=256, _task_origins=None):
+def decode(projection, scope, *, current, _capacity=256, _task_origins=None, _allocations=None):
     from gpu_platform_agent.rm_typed_capacity import frames as layouts
 
     sizes = layouts("graph", _capacity)
@@ -67,6 +67,13 @@ def decode(projection, scope, *, current, _capacity=256, _task_origins=None):
         current=current,
         _capacity=_capacity,
     )
+    if _allocations is not None:
+        # The enclosing SAME-Raw task decoder owns this object. Validate the
+        # entire native/descriptor prefix before sharing it; never substitute
+        # a merely equal second batch downstream as original object custody.
+        # This local parse comparison authenticates neither source nor COMMIT.
+        check(type(_allocations) is allocation.Inventory and _allocations == native)
+        native = _allocations
     resources = []
     if _task_origins is not None:
         from gpu_platform_agent.rm_task_generations_decode import Inventory as Tasks
@@ -74,7 +81,7 @@ def decode(projection, scope, *, current, _capacity=256, _task_origins=None):
         check(
             _capacity == 1024
             and type(_task_origins) is Tasks
-            and _task_origins.allocations == native
+            and _task_origins.allocations is native
         )
     # Only the explicit task-page lane has the corrected exact public route.
     # Old modes/Raw/Gap are not silently reinterpreted or re-signed.

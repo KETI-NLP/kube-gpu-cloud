@@ -132,6 +132,7 @@ class _ActorHistory(_ActorOrigin):
             if operation == "install":
                 check(self.attempted and not self.installed)
                 vma_joint = False
+                vma_context = False
                 factory: (
                     type[_HistoryTrace]
                     | type[_ImportCapture]
@@ -175,6 +176,7 @@ class _ActorHistory(_ActorOrigin):
                             contract.ROOT_FREE_MODE,
                             contract.VMA_CUSTODY_MODE,
                             contract.VMA_JOINT_MODE,
+                            contract.VMA_CONTEXT_MODE,
                         }
                     )
                     factory = (
@@ -232,9 +234,17 @@ class _ActorHistory(_ActorOrigin):
                         factory = _OuterCloseCapture
                     if payload[0] == contract.ROOT_FREE_MODE:
                         factory = _RootFreeCapture
-                    if payload[0] in {contract.VMA_CUSTODY_MODE, contract.VMA_JOINT_MODE}:
+                    if payload[0] in {
+                        contract.VMA_CUSTODY_MODE,
+                        contract.VMA_JOINT_MODE,
+                        contract.VMA_CONTEXT_MODE,
+                    }:
                         factory = _VMACapture
-                        vma_joint = payload[0] == contract.VMA_JOINT_MODE
+                        vma_context = payload[0] == contract.VMA_CONTEXT_MODE
+                        vma_joint = payload[0] in {
+                            contract.VMA_JOINT_MODE,
+                            contract.VMA_CONTEXT_MODE,
+                        }
                     payload = payload[1]
                 check(type(payload) is Scope)
                 check(
@@ -243,7 +253,9 @@ class _ActorHistory(_ActorOrigin):
                 )
                 self.installed = True
                 self.trace = (
-                    _VMACapture(self._current, payload, joint=True)
+                    _VMACapture(self._current, payload, joint=True, mapping_context=True)
+                    if vma_context
+                    else _VMACapture(self._current, payload, joint=True)
                     if vma_joint
                     else factory(self._current, payload)
                 )

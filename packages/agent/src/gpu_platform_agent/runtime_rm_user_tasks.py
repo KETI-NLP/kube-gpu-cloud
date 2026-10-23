@@ -5,6 +5,7 @@ from typing import TYPE_CHECKING
 
 from gpu_platform_evidence.runtime_gsp_diagnostic import (
     ROOT_FREE_MODE,
+    VMA_CONTEXT_MODE,
     VMA_CUSTODY_MODE,
     VMA_JOINT_MODE,
 )
@@ -75,6 +76,13 @@ class JointVMAUserView(RootUserView):
     vma_observations: tuple = field(default=(), repr=False)
     mmap_unresolved: tuple = field(default=(), repr=False)
     joint_unresolved: tuple = field(default=(), repr=False)
+
+
+@dataclass(frozen=True, repr=False)
+class MappingContextUserView(JointVMAUserView):
+    mapping_contexts: tuple = field(default=(), repr=False)
+    mapping_links: tuple = field(default=(), repr=False)
+    context_unresolved: tuple = field(default=(), repr=False)
 
 
 def _roots(inventory, selected, root_inventory):
@@ -189,7 +197,7 @@ def select(inventory, cut, process, process_sha256, *, root_inventory=None, vma_
         imports,
         _import_lifetimes(inventory, imports),
     )
-    if cut["mode"] in {ROOT_FREE_MODE, VMA_CUSTODY_MODE, VMA_JOINT_MODE}:
+    if cut["mode"] in {ROOT_FREE_MODE, VMA_CUSTODY_MODE, VMA_JOINT_MODE, VMA_CONTEXT_MODE}:
         # The explicitly declared Root mode cannot silently drop its original
         # typed provenance or accept an independently reconstructed lineage.
         roots = _roots(inventory, selected, root_inventory)
@@ -200,13 +208,30 @@ def select(inventory, cut, process, process_sha256, *, root_inventory=None, vma_
             inventory, policy.allocations, root_inventory.roots, selected, count
         )
         all_values = (*values, roots, backings, attempts, unresolved, resources, observed_imports)
-        if cut["mode"] in {VMA_CUSTODY_MODE, VMA_JOINT_MODE}:
+        if cut["mode"] in {VMA_CUSTODY_MODE, VMA_JOINT_MODE, VMA_CONTEXT_MODE}:
+            from gpu_platform_agent import rm_mapping_context_custody_decode as context
             from gpu_platform_agent import rm_vma_custody_decode as vma
             from gpu_platform_agent.runtime_rm_user_vmas import derive as vma_derive
 
-            expected = vma.JointInventory if cut["mode"] == VMA_JOINT_MODE else vma.Inventory
+            expected = (
+                context.Inventory
+                if cut["mode"] == VMA_CONTEXT_MODE
+                else vma.JointInventory
+                if cut["mode"] == VMA_JOINT_MODE
+                else vma.Inventory
+            )
             check(type(vma_inventory) is expected)
             observations = vma_derive(vma_inventory, root_inventory, roots)
+            if cut["mode"] == VMA_CONTEXT_MODE:
+                return MappingContextUserView(
+                    *all_values,
+                    observations,
+                    vma_inventory.mmaps.unresolved,
+                    vma_inventory.joint.joint_unresolved,
+                    vma_inventory.mapping.original_contexts.attempts,
+                    vma_inventory.mapping.links,
+                    vma_inventory.mapping.original_contexts.unresolved,
+                )
             if cut["mode"] == VMA_JOINT_MODE:
                 return JointVMAUserView(
                     *all_values,

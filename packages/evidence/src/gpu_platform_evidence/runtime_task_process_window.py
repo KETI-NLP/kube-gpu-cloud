@@ -19,6 +19,7 @@ from gpu_platform_evidence.runtime_gsp_diagnostic import (
     TASK_PAGE_MODE,
     UNIX_FILE_MODE,
     UNIX_REGISTRATION_MODE,
+    VMA_CONTEXT_MODE,
     VMA_CUSTODY_MODE,
     VMA_JOINT_MODE,
 )
@@ -42,6 +43,7 @@ DERIVED_MODES = frozenset(
         ROOT_FREE_MODE,
         VMA_CUSTODY_MODE,
         VMA_JOINT_MODE,
+        VMA_CONTEXT_MODE,
         FIRMWARE_CONTROL_MODE,
         CONTROL_COPY_MODE,
         CONTROL_QUEUE_MODE,
