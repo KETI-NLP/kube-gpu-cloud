@@ -1,6 +1,12 @@
 # 05 — 개발·시험·빌드·증거 기록 실행 안내
 
-## v0.829 후속 현재 — 관련586과 실제894 설치/unarmed58 분리 수용
+## v0.829 후속 현재 — 원래454 종료·source/phase/임시PG 감사 완료
+
+[정확 계약·실패/후보 경계·다음 개발/시험](../../design/original-resource-decode-identity.md) · [검증](../../evidence/original-resource-decode-identity-2026-10-24.json).
+`/tmp/gp-resource-identity.qdJs0hpH/final` 원래session40598/PID3990017은22전체파일454수집/실행/통과(신규20)·1362phase·pytest/driver exit0/JUnit5712.061초/경고7·source4157SHA동일이다. 정적Ruff/format4/mypy3/diff 통과·새/tmpPG teardown/디렉터리잔여0·합성S1 SQLite 별개·전체 프로젝트 전수0다. 최초4실패·TEST projection14통과/6실패·보완20/예비108·이전586 합산0이다.
+문서 전 단회감사 c2df0a60181a350a8efa5e23ea2ab523098c0c64fb1da6d29cc14c2b32e610bd/74참조를 완료했다. 문서/HEAD 변경 뒤 현재성guard로 재실행하지 않는다. 별도 미병합 후보146과 통합 예비166/추가87사례85통과·TEST 가정2실패/exit1은 main454에 더하지 않는다. 두 TEST 가정을 보정한 최종 coherent 회귀는 진행 중이며 실제 P1/P2/P3/최종 전수가 남는다.
+
+## v0.829 후속 이력 — 관련586과 실제894 설치/unarmed58 분리 수용
 
 [정확 계약·실패·다음 개발/시험](../../design/joint-vma-verifier-and-offline-install.md) · [검증](../../evidence/joint-vma-verifier-and-offline-install-2026-10-24.json).
 `/tmp/gpj-test.ELJ9MFGO/final` 원래session48175/PID3973510은12전체파일586수집/실행/통과(신규68)·1758phase·exit0/JUnit23.157초/경고2/source4154동일이다. Ruff/format3/mypy1/diff 통과·전체전수/PG/SQLite0·보정전2실패/예비117/이전514 합산0이다. 모든map18/load10실패·current/변조·cold프로세스·기존plan골든을 포함한다. 공식 빌드는clean4153/도구161·package/native/lock은 최종source와 같다.

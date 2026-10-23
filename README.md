@@ -2,6 +2,10 @@
 
 ## 현재 상태
 
+최신 [원래 resource 객체 결속 보정](docs/design/original-resource-decode-identity.md)은 관련22전체파일 **454수집/454실행/454통과**(신규20)/1362phase/원래exit0·정적4/3·새/tmpPG 정리로 검증했다. 별도 공개 ELF/로컬 full39 후보146·통합 예비166은 main 통과 수나 실제 물리 권위에 합산하지 않는다. 새 명시 형식의 S1/COMMIT/user/API/archive/headACK 통합은 추가87사례85통과/TEST 가정2실패 후 최종 coherent 회귀 중이며 미병합·미설치다. workstation2 uncordon/원래 DB·archive RW3는 이미 완료했다. 다음 P1-O3/R2 coherent 통합→적격 독립 backend·같은실제 source/GPU 비영 정산/다중노드→동일P2→P3/최종전수/RC이며 **첫 배포판 미완료**다. [최신 상태](docs/design/status.md)를 따른다.
+
+직전 검증:
+
 최신 [joint verifier·공식894 공급/실제 Spark 비활성 검증](docs/design/joint-vma-verifier-and-offline-install.md)은 관련12전체파일 **586수집/586실행/586통과**(신규68)·정적3/1, 공식AMD/ARM offline 빌드, Spark 새prefix 단회 비활성 설치, 실제verifier10개/whole58link unarmed·정리/FD복귀를 수용했다. 기존31설치/제품5개를 보존했고 임시Pod/정책은 원래UID로 정리했다. 최초preflight/로그충돌실패는 보존·재설치0이다. 전체전수/DB·실제source-S1/GPU실행/물리반환/정산/중앙image전환0이며 **첫 배포판 미완료**다. 다음은 P1-O3/R2 적격독립backing/allocation/end/fence 생산자와 실패/경쟁/재시작, 정확중앙37frame공급/current CAS·같은실제사용자/source/Raw/headACK/비영GPU정산/다중노드→동일P2→P3 공동복구/무결성/RPO-RTO/최종전수/RC다. [최신 상태](docs/design/status.md)를 따른다.
 
 직전 기록:

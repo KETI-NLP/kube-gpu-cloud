@@ -1,6 +1,12 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
-## v0.829 후속 현재 — joint894 공급/unarmed58 완료·다음 독립 P1-O3/R2
+## v0.829 후속 현재 — 원래 객체 보정454 완료·mapping 통합 검증 중
+
+[계약·증거 경계·다음 개발과 시험](../../design/original-resource-decode-identity.md) · [검증](../../evidence/original-resource-decode-identity-2026-10-24.json).
+원래 allocation/native 공유와 동등 복사 거절은 신규20/관련454통과·원래terminal0/1362phase/4157SHA동일·정적4/3·새/tmpPG 정리로 완료했다. 별도 공개ELF/함수3조회108exit0과 owned capture/full39 후보146통과는 main454/실제 물리 권위에 합산하지 않는다. 같은 Git 통합 후보는 예비166통과 후 추가87사례85통과/TEST 가정2실패·원래exit1로 끝났다. 두 가정을 고친 최종 coherent 회귀 중이며 미병합·미설치다.
+다음 개발·시험은 **P1-O3/R2 mapping-context coherent 통합**(기존35/37 골든/형식·S1/COMMIT/보유 객체/current/Gap·API/archive/headACK/유실·재송/재시작·비영 Credit 보존)→적격 독립 backing/allocation/공유·위임/deferred/GSP/end/fence다. 완료 metadata/단독 설치/cordon 질의는 반복하지 않는다. 실제 정확 공급·같은 source/사용자 GPU 정산/다중노드→동일P2→P3 복구/무결성/RPO-RTO/최종전수/RC가 필수 잔여다. **첫 배포판 미완료**다.
+
+## v0.829 후속 이력 — joint894 공급/unarmed58 완료·다음 독립 P1-O3/R2
 
 [완료 경계·다음 개발과 시험](../../design/joint-vma-verifier-and-offline-install.md) · [검증](../../evidence/joint-vma-verifier-and-offline-install-2026-10-24.json).
 joint verifier18map/10program·snapshot/변조/current/소유 정리와586수집/실행/통과(신규68)·정적3/1을 완료했다. 공식AMD/ARM894·Spark 단회 비활성 설치/CLI27/import19/native smoke·실제 verifier10/unarmed58/miss0/FD복귀·임시UID정리/기존31설치 보존도 완료다. 최초preflight/로그충돌은 보존·재설치0·전체/DB0·이전514 합산0이다. 완료 ABI/단독 verifier/설치/장착을 다음 티켓으로 반복하지 않는다.

@@ -1,6 +1,11 @@
 # GPT-5.6-Sol High 개발 인계서
 
-## v0.829 후속 현재 — 관련586·정확894 공급·Spark unarmed58 완료
+## v0.829 후속 현재 — 원래 resource 객체 보정454 완료·후보 통합 중
+
+[최신 구현·실제/로컬 경계·다음 개발/시험](../../design/original-resource-decode-identity.md) · [검증](../../evidence/original-resource-decode-identity-2026-10-24.json).
+동일 Raw의 원래 task/allocation/native 결속을 보정했고 신규20/관련454수집·실행·통과/1362phase/원래exit0/source4157동일·정적4/3·새/tmpPG 정리를 수용했다. 별도 실제 공개코드3조회108exit0·full39 capture 후보146통과와 같은 Git 통합 예비166/추가87사례85통과/TEST 가정2실패 후 최종 coherent 회귀 중은 main454에 합산하지 않는다. 후보는 미병합·미설치이며 실제 source/S1/물리권위/비영GPU정산·다중노드 수용이 아니다. workstation2 uncordon/원래 두 volume RW3는 이미 완료해 반복 변경0이다. 다음 P1-O3/R2 coherent 통합 회귀/병합→적격 독립 backend·정확 공급/current·같은실제실행 원문/headACK/정산·다중노드→동일P2→P3 복구/무결성/RPO-RTO/최종전수/RC이며 **첫 배포판 미완료**다.
+
+## v0.829 후속 이력 — 관련586·정확894 공급·Spark unarmed58 완료
 
 [구현·증거 경계·다음 개발과 시험](../../design/joint-vma-verifier-and-offline-install.md) · [검증](../../evidence/joint-vma-verifier-and-offline-install-2026-10-24.json).
 기존operator에 명시joint18map/10program·snapshot/변조/current/소유정리를 추가했고12전체파일586수집/실행/통과(신규68)/1758phase/원래exit0/source4154동일·정적3/1이다. 공식AMD/ARM894·AMD offline CLI27/import42·Spark 단회 비활성 설치/CLI27/import19/native smoke·실제verifier10/whole58unarmed/miss0/FD복귀·사후inode/원래UID정리를 수용했다. 기존31설치/제품5개/parent·Secret 보존·최초preflight/로그충돌실패 보존·재설치0·감사638참조다. 전체전수/DB/실제source-S1/GPU실행/물리권위/정산/중앙image전환0·이전514합산0이다. 다음 P1-O3/R2 적격독립backend 실패/경쟁/재시작·정확중앙37frame공급/current CAS·같은실제source/Raw/headACK/비영GPU정산/다중노드→동일P2→P3 공동복구/RPO-RTO/최종전수/RC다. 첫 배포판 미완료며 아래 미공급은 시점 이력이다.

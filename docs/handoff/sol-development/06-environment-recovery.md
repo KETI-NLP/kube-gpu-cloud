@@ -1,6 +1,12 @@
 # 06 — 환경·보존·실제 시험·장애 복구 인계
 
-## v0.829 후속 현재 — Spark 새894 비활성 설치·임시58 정리 완료
+## v0.829 후속 현재 — main454 보정·추가 실제 변경 없음
+
+[실제/로컬 경계·후보·다음 개발/시험](../../design/original-resource-decode-identity.md) · [검증](../../evidence/original-resource-decode-identity-2026-10-24.json).
+원래454/1362phase/exit0/4157SHA동일·새/tmpPG 정리·정적4/3 뒤 main 보정을 기록했다. 별도 실제 읽기3조회108명령exit0·공개module3184byte/796명령 분석이며 새BPF/GPU/NVML/ioctl/서비스/권한/설치/DB/PVC 변경0이다. 기존 승인 helper의 UID/boot1c87abbf/restart3/module/parent·Secret/core5를 대조했지만 이것은 원래source/S1·물리/정산 수용이 아니다.
+workstation2 cordon 유지 불필요 답변은 이미 처리해 원래 DB/archive healthy/RW3·3노드이며 중복 uncordon/복제 정책 변경0이다. 무결성/RPO-RTO 수용과 구분한다. 공개 후보 백업은 ignored `.local/development-candidates/context-capture-v0829-b2790516/`이고 새 모드 coherent 통합은 `/tmp/gp-context-integration.eESKkhrR/HANDOFF.md`를 따른다. source365키/원문 읽기·반출0·보존35DB 접근/시작/migrate0·SQL001..064/lock/원본11/동결45/역사Raw·Gap/Unknown·Credit·slot 보존이다. 다음 실제 효과 전 새current/권한/UID/boot/정확 산출물과 setter/resolver4지점·map/CPU영향을 기존 승인과 대조한다. P1 실제 정산/다중노드→동일P2/P3/최종전수/RC는 남는다.
+
+## v0.829 후속 이력 — Spark 새894 비활성 설치·임시58 정리 완료
 
 [실제 영향·실패/복구·다음 개발/시험](../../design/joint-vma-verifier-and-offline-install.md) · [검증](../../evidence/joint-vma-verifier-and-offline-install-2026-10-24.json).
 현재권한·같은Spark/helperUID·boot1c87abbf/restart3/kernel7.0.0-1019/driver580.178.04·module·parent/Secret/core5를 전후 대조하고 기존승인 hostPID/AppArmor Unconfined/CAP3/RO root/정확RW parent 범위로 공식ARM894를 새prefix0400295b에 단회 비활성 설치했다. 임시PodUID68504c27/정책UID0e5a0172는 원래UID 조건부 정리/부재·prefix와 빈stage 보존이다. 두 inode일치는 모두 정리 후 관측이며 정리 전 pin은 없다. 기존31설치/제품5개 UID/spec/image/Ready/parent는 유지했다.

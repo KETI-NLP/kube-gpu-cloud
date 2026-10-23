@@ -1,6 +1,11 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
-## v0.829 후속 현재 — 정확894 공급/unarmed58 완료·종료 기준 유지
+## v0.829 후속 현재 — 원래 객체 보정454·필수 생성 경로 통합 중
+
+[구현·증거 경계·다음 개발/시험](original-resource-decode-identity.md) · [검증](../evidence/original-resource-decode-identity-2026-10-24.json).
+중복 해석 객체의 동등성을 원래 custody로 취급하지 않도록 보정하고454통과/신규20·정적4/3·원래terminal0/4157SHA/새tmpPG 정리를 수용했다. 실제 metadata/공개ELF와 별도146 capture 후보·통합 예비166/추가87사례85통과/TEST 가정2실패 후 최종 coherent 회귀 중는 실제 물리/정산 양성이나 main454 합산으로 바꾸지 않는다. 신규 source/회계기/SQL·Unknown 우회0이다. 다음 coherent 통합은 기존35/37과 S1/COMMIT/현재성/실패·재시작·중앙 Credit 보존을 검증한다. 이어 P1 적격 독립 allocation/backing/공유·위임/deferred/GSP/end/fence·정확 공급·같은 실제 사용자/source 정산/다중노드→동일P2→P3/최종전수/RC 종료 기준은 그대로다. 완료 cordon/복제 질의와 단독 metadata/설치를 반복하지 않으며 **첫 배포판 미완료**다.
+
+## v0.829 후속 이력 — 정확894 공급/unarmed58 완료·종료 기준 유지
 
 [구현·실제/로컬 경계·다음 개발/시험](joint-vma-verifier-and-offline-install.md) · [검증](../evidence/joint-vma-verifier-and-offline-install-2026-10-24.json).
 새 observer/회계기 없이 기존 operator joint18/10·snapshot/변조/current를 보강하고586통과/신규68·정적3/1을 수용했다. 공식AMD/ARM894·Spark 단회 비활성 설치·실제 verifier10/unarmed58·소유 정리/FD복귀는 완료했으므로 단독 공급/장착을 반복하지 않는다. 최초preflight/로그충돌은 보존·재설치0이다. 실제 source/S1/물리backend/비영GPU정산·다중노드/중앙37frame전환은 미완료다. 다음 P1-O3/R2 적격 독립 backing/allocation/공유·위임/pool/deferred/GSP/end/fence와 실패/경쟁/재시작·정확중앙공급/current CAS·같은실제실행 Raw/headACK/정산→동일P2→P3 공동복구/RPO-RTO/최종전수/RC 종료 기준을 유지한다. Unknown 우회/목표 축소/모든 역사Unknown=0 조건 추가0·첫 배포판 미완료다.

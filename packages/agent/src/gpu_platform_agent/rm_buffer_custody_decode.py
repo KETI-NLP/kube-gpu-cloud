@@ -69,17 +69,20 @@ def decode(projection, scope, *, current, _tasks=None, _capacity=256, _task_page
             for raw in frames[8:13]
         ],
     )
+    if _tasks is not None:
+        from gpu_platform_agent.rm_task_generations_decode import Inventory as Tasks
+
+        check(type(_tasks) is Tasks)
     original = native_graph.decode(
         dict(mode=native_graph.MODE, frames=expanded, status=projection["status"]),
         scope,
         current=current,
         _capacity=_capacity,
         _task_origins=_tasks if _task_pages else None,
+        _allocations=None if _tasks is None else _tasks.allocations,
     )
     if _tasks is not None:
-        from gpu_platform_agent.rm_task_generations_decode import Inventory as Tasks
-
-        check(type(_tasks) is Tasks and _tasks.allocations == original.allocations)
+        check(_tasks.allocations is original.allocations)
     count = struct.unpack_from("<Q", frames[13], 384)[0]
     check(count <= program.LIMIT)
     headers = []

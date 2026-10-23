@@ -1,4 +1,11 @@
-# v0.829 후속 현재 — joint verifier586·공식894 공급·Spark unarmed58 완료
+# v0.829 후속 현재 — 원래 resource 객체 결속 보정·관련454 통과
+
+[구현·실제/후보 경계·다음 개발과 시험](original-resource-decode-identity.md) · [검증](../evidence/original-resource-decode-identity-2026-10-24.json).
+같은 Raw의 task/buffer graph가 원래 allocation/native 객체를 공유하도록 보정했다. 전체 prefix 재검사 뒤 identity를 공유하며 별도 동등 객체 채택은 거절한다. 신규20·22전체파일454수집/실행/통과·1362phase·원래exit0/JUnit5712.061초/경고7·source4157동일·정적4/3·새/tmpPG 정리/잔여0이다. 보정 전4실패·TEST projection6실패를 보존하며 예비108/20·이전586 합산0·전체 프로젝트 전수0이다.
+별도 실제 읽기3조회108명령exit0·공개ELF3184byte/796명령 분석과 미병합 owned capture/full39 후보146통과를 구분한다. 같은 Git의 새 명시 profile/62link·S1/Raw/user/중앙 전달 통합은 예비166통과 뒤 추가87사례85통과/TEST 가정2실패로 끝났다. 두 가정을 고친 최종 coherent 회귀는 진행 중이며 통합·설치·물리/정산 수용은 아직0이다. workstation2 uncordon/원래두volume healthy/RW3는 이미 완료해 중복 변경0이다.
+다음 P1-O3/R2는 후보 coherent 검증/병합→적격 독립 backing/allocation/공유·위임/deferred/GSP/end/fence와 정확 공급/current·같은실제 source/S1/Raw/archive/headACK/비영GPU정산/다중노드→동일P2→P3 복구/무결성/RPO-RTO/최종전수/RC다. Unknown·Credit·source365·보존35DB/SQL/lock/원본·동결을 보존하며 **첫 배포판 미완료**다. 아래 현재/미공급 표기는 시점 이력이다.
+
+# v0.829 후속 이력 — joint verifier586·공식894 공급·Spark unarmed58 완료
 
 [구현·실제/로컬 경계·실패·다음 개발/시험](joint-vma-verifier-and-offline-install.md) · [검증](../evidence/joint-vma-verifier-and-offline-install-2026-10-24.json).
 기존 operator에 joint18map/10program·고정 snapshot/변조/current/소유 정리를 구현했다. 12전체파일586수집/실행/통과(신규68)·1758phase·원래exit0/JUnit23.157초/경고2/source4154동일·정적3/1 통과다. 공식AMD/ARM V6·894payload·AMD fresh offline CLI27/import42를 빌드했고 같은 package/native/lock의 ARM을 Spark 새prefix0400295b에 단회 비활성 설치했다. 실제 verifier10개 수용·whole58link unarmed/miss0/추가FD273→원래집합 복귀·CLI27/import19/native smoke·정리 후 두 inode일치를 확인했다. 임시UID2개 부재·기존31설치/제품5개/parent·Secret 보존이다. 최초preflight/로그충돌 실패와 미기록읽기1건은 보존·재설치0·실제기록419명령418성공/1실패·finish exit0·감사638참조다. 이전514/예비117 합산0·전체전수/PG/SQLite0·GPU실행/source-S1/물리권위/정산/중앙image전환0이다. 다음 P1-O3/R2 적격 독립backend 실패/경쟁/재시작·정확중앙37frame공급/current CAS·같은실제source/S1/Raw/headACK/비영GPU정산/다중노드→동일P2→P3 공동복구/무결성/RPO-RTO/최종전수/RC다. 첫 배포판 미완료며 아래 미공급 표기는 시점 이력이다.

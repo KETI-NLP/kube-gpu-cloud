@@ -1,5 +1,10 @@
 # 03 — 코드·시험 수정 위치 지도
 
+## v0.829 후속 현재 — 같은 Raw의 원래 allocation/native 객체 결속
+
+[계약·후보/실제 경계·다음 개발/시험](../../design/original-resource-decode-identity.md) · [검증](../../evidence/original-resource-decode-identity-2026-10-24.json).
+`rm_native_graph_decode.decode`는 enclosing allocation의 전체 새 prefix를 대조한 뒤 같은 객체를 재사용하고, `rm_buffer_custody_decode`가 원래 task 객체를 전달한다. `runtime_rm_user_backings._resources`는 원래 allocation/native identity를 요구한다. 새 wire/SQL/회계기0·신규20/관련454통과·정적4/3다. 별도 `/tmp/gp-context-integration.eESKkhrR/HANDOFF.md`의 mapping-context S1/중앙 통합은 미병합 후보이며 main 코드 존재/수용과 구분한다. 다음은 coherent 통합 회귀/병합과 P1 독립 물리 backend·실제 같은 source 정산·다중노드/P2/P3다.
+
 ## v0.829 후속 현재 — pilot authority 선택의 기존 중앙 경로 고정
 
 [계약](../../design/pilot-authority-default.md) · [검증](../../evidence/pilot-authority-default-2026-10-22.json).
