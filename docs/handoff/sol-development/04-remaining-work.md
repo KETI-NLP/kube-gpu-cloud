@@ -1,6 +1,14 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
-## v0.829 후속 현재 — P1 차단·유지보수 범위 축소 근거 확인
+## v0.829 후속 현재 — Spark 정상 quiesce/원복 완료·P1 독립 증거 잔여
+
+[실제 결과·의미/한계·다음 개발/시험](../../design/spark-headless-quiesce-acceptance.md) · [검증](../../evidence/spark-headless-quiesce-acceptance-2026-10-23.json).
+
+즉시 중지 가능 답변→기존 승인 helper에서 gdm/Ollama만 stop→graphics2/0·현재 RM client4/memory0/자기 metadata 정리→start/active2·graphics2 원복을 수용했다. RKE2/runtime/스토리지·DB/PVC·재부팅/driver/reset/원문 반출0·제품4/DB149지문·Unknown1/180·중앙 정산0 보존이다. 관련160수집/실행/통과·신규0·전체0·현재 source4029 동일/원래 exit0/새 PG 종료다.
+
+서비스 중지 승인/원복과 RM 진단을 다시 대기·동일 반복 작업으로 등록하지 않는다. 다음은 P1-O3/R2 독립 allocation/inventory/end/fence·host FD/VMA/전향적 S1-custody의 실제 적격성과 원래 복구 또는 구체 위험 분리/수용 범위 결정이다. RM memory0은 전체 물리 반환·fence/NVML ALL·Unknown 해제가 아니다. 이후 같은 실제 LWS/GPU 비영 중앙 정산·다중노드/P2 live→P3 운영 공동 복구/동시·in-flight·최종 전체 회귀/runbook/RC이며 **첫 배포판 미완료**다.
+
+## v0.829 후속 이력 — P1 차단·유지보수 범위 축소 근거 확인
 
 [실측·회귀·두 노드 영향·다음 개발/시험](../../design/p1-current-admission-boundary.md) · [검증](../../evidence/p1-current-admission-boundary-2026-10-23.json).
 

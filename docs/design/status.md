@@ -1,4 +1,14 @@
-# v0.829 후속 현재 — P1 차단·실제 유지보수 영향 확인
+# v0.829 후속 현재 — 승인된 Spark quiesce·RM 진단·원복 완료
+
+[실제 중지/진단/원복·회귀·다음 개발/시험](spark-headless-quiesce-acceptance.md) · [검증](../evidence/spark-headless-quiesce-acceptance-2026-10-23.json).
+
+사용자의 지금 중지 가능 답변에 따라 기존 승인 root helper에서 gdm/Ollama만 정상 stop1회→graphics2/0·기존 RM user-client4/memory0·자기 metadata 정리→정상 start1회/graphics2/active2 원복을 수용했다. 새 권한/Pod·RKE2/runtime/storage/DB·drain/재부팅/driver/reset 변경0이다. 제품4·DB UID·Rancher4/Longhorn6 상태 및 TLS READ ONLY DB149지문/Unknown1·180µCredit/중앙 정산0을 보존했다.
+
+현재 고정 source4029의 관련4파일 **160수집/160실행/160통과**·신규0·전체0·원래 pytest/driver exit0·새 PG 종료다. compute/graphics0·RM memory0은 kernel/backing/FD-VMA 전체 inventory·물리 반환/fence가 아니며 NVML ALL 재수용·기존 Unknown 해제0이다. 완료한 서비스 승인/중지/원복을 다시 대기나 반복 작업으로 만들지 않는다.
+
+다음은 P1-O3/R2의 독립 allocation/inventory/end/fence·전향적 S1/custody와 원래 적격 복구 또는 구체 위험 분리/수용 범위 결정이다. 그 뒤 동일 실제 LWS/GPU 비영 중앙 정산·다중노드/P2 live→P3 운영 공동 복구/동시·in-flight·최종 전수/runbook/RC다. 새 tenant/설치·소급 서명·SQL로 Unknown을 우회하지 않으며 **첫 배포판 미완료**다.
+
+# v0.829 후속 이력 — P1 차단·실제 유지보수 영향 확인
 
 [원인·두 노드 영향·재개 결정·다음 개발/시험](p1-current-admission-boundary.md) · [검증](../evidence/p1-current-admission-boundary-2026-10-23.json).
 

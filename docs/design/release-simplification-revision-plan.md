@@ -1,6 +1,14 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
-## v0.829 후속 현재 — P1 원인/실제 영향 확정·우회 작업 반복 금지
+## v0.829 후속 현재 — 승인된 두 서비스 quiesce/원복 실측·재승인 반복 해소
+
+[실제 수용·경계·다음 개발/시험](spark-headless-quiesce-acceptance.md) · [검증](../evidence/spark-headless-quiesce-acceptance-2026-10-23.json).
+
+Spark gdm/Ollama만 정상 중지→graphics2/0·기존 RM client4/memory0·자기 session 정리→정상 원복/graphics2를 실제 수용했다. node drain/reboot·driver/reset·runtime/storage/DB·새 권한/Pod/회계0·제품/DB149지문/Unknown1·180 보존·관련160통과/전체0다. 이 완료 승인을 다시 묻거나 같은 진단/driver 준비를 반복하지 않는다.
+
+다음 P1-O3/R2는 독립 allocation/inventory/end/fence·전향적 S1/custody 및 원래 적격 입력 또는 구체 위험 분리/수용 범위 결정이다. 이번 제한 진단을 전체 반환·미래 실행 차단·기존 Unknown 복구로 확대하지 않고, 같은 실제 LWS/GPU 비영 정산·다중노드/P2 live→P3 최종 수용 순서를 유지한다. 첫 배포판은 미완료다.
+
+## v0.829 후속 이력 — P1 원인/실제 영향 확정·우회 작업 반복 금지
 
 [실측·회귀·재개 결정·다음 개발/시험](p1-current-admission-boundary.md) · [검증](../evidence/p1-current-admission-boundary-2026-10-23.json).
 
