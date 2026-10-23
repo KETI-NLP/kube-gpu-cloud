@@ -1,6 +1,6 @@
 """Trusted-operator, unattached VMA bytecode qualification; never an observer.
 
-Build the SIX production programs locally. The fixed packet creates private,
+Build the explicit six-program VMA or ten-program JOINT plan locally. The fixed packet creates private,
 zero-initialized maps and loads programs, but NEVER attaches, arms, updates,
 pins, samples a VMA, opens a GPU, or enrolls a source. Synthetic scope labels
 are deliberately NOT original execution/custody evidence. No public API/CLI
@@ -19,6 +19,8 @@ import threading
 from gpu_platform_agent import rm_dispatch_windows as windows
 from gpu_platform_agent import rm_unix_file_program as files
 from gpu_platform_agent import rm_vma_callback_program as callbacks
+from gpu_platform_agent import rm_vma_dup_program as dup
+from gpu_platform_agent import rm_vma_free_program as free
 from gpu_platform_agent import rm_vma_mmap_program as mmap
 from gpu_platform_agent.rm_client_context_capture import _ClientContextNative
 from gpu_platform_agent.runtime_rm_root_lifecycle_probe import (
@@ -32,6 +34,7 @@ from gpu_platform_agent.runtime_rm_root_lifecycle_probe import (
 )
 
 PROFILE = "unattached-production-vma-verifier/v1"
+JOINT_PROFILE = "unattached-production-vma-joint-verifier/v1"
 MAP_SHAPES = (
     (2, 4, windows.STATE_BYTES, 1, 0),
     (2, 4, windows.RECORD_BYTES, _ClientContextNative.CAPACITY, 0),
@@ -40,6 +43,17 @@ MAP_SHAPES = (
     _ClientContextNative.MAP_SHAPES[2],
     *mmap.SHAPES,
     *callbacks.SHAPES,
+)
+JOINT_MAP_SHAPES = (
+    *MAP_SHAPES[:7],
+    mmap.SHAPES[0],
+    dup.SHARED_MAPPING_SHAPE,
+    *mmap.SHAPES[2:],
+    *callbacks.JOINT_SHAPES,
+    dup.SHAPES[0],
+    dup.SHAPES[2],
+    free.SHAPES[0],
+    free.SHAPES[2],
 )
 
 
@@ -52,21 +66,44 @@ def canonical(value):
     return json.dumps(value, sort_keys=True, separators=(",", ":"), ensure_ascii=False).encode()
 
 
-def plan():
+def _spec(profile):
+    check(type(profile) is str and profile in {PROFILE, JOINT_PROFILE})
+    return (
+        (JOINT_MAP_SHAPES, ("mmap", "close", "open", "dup", "free"))
+        if profile == JOINT_PROFILE
+        else (MAP_SHAPES, ("mmap", "close", "open"))
+    )
+
+
+def plan(*, joint=False):
     """No kernel IO. Fixed synthetic labels; real production instruction builders."""
-    scope = windows.Scope(*(f"00000000-0000-0000-0000-{i:012d}" for i in range(1, 7)), 1, 1, 1, 1)
-    symbolic = tuple(range(100, 100 + len(MAP_SHAPES)))
+    check(type(joint) is bool)
+    profile = JOINT_PROFILE if joint else PROFILE
+    shapes, events = _spec(profile)
+    labels = tuple(f"00000000-0000-0000-0000-{i:012d}" for i in range(1, 7))
+    scope = windows.Scope(
+        labels[0], labels[1], labels[2], labels[3], labels[4], labels[5], 1, 1, 1, 1
+    )
+    symbolic = tuple(range(100, 100 + len(shapes)))
     native, private, bindings = symbolic[:3], symbolic[3:6], symbolic[6]
-    mt, objects, mc, mr, ct, cc, cr = symbolic[7:]
+    mt, objects, mc, mr, ct, cc, cr = symbolic[7:14]
     programs = []
-    for event in ("mmap", "close", "open"):
+    for event in events:
         for returning in (True, False):
             common = scope, native, private, bindings
-            raw = (
-                mmap.instructions(mt, objects, mc, mr, *common, returning)
-                if event == "mmap"
-                else callbacks.instructions(ct, cc, cr, objects, *common, event, returning)
-            )
+            if event == "mmap":
+                raw = mmap.instructions(mt, objects, mc, mr, *common, returning)
+            elif event == "dup":
+                raw = dup.instructions(symbolic[14], cc, symbolic[15], objects, *common, returning)
+            elif event == "free":
+                raw = free.instructions(
+                    symbolic[16], cc, symbolic[17], objects, scope, native, bindings, returning
+                )
+            else:
+                options = dict(joint=True, duplicate_rows=symbolic[15]) if joint else {}
+                raw = callbacks.instructions(
+                    ct, cc, cr, objects, *common, event, returning, **options
+                )
             programs.append(
                 dict(
                     name=event + (":return" if returning else ":entry"),
@@ -75,11 +112,10 @@ def plan():
                 )
             )
     return dict(
-        profile=PROFILE,
+        profile=profile,
         synthetic_scope=True,
         maps=[
-            dict(symbol=fd, shape=list(shape))
-            for fd, shape in zip(symbolic, MAP_SHAPES, strict=True)
+            dict(symbol=fd, shape=list(shape)) for fd, shape in zip(symbolic, shapes, strict=True)
         ],
         programs=programs,
     )
@@ -186,52 +222,82 @@ class _Verifier:
 
 def qualify(value, current):
     """Private trusted packet only; load denial is evidence, never retry/attach."""
-    check(value["profile"] == PROFILE and value["synthetic_scope"] is True)
-    check(len(value["maps"]) == 14 and len(value["programs"]) == 6)
+    check(type(value) is dict and set(value) == {"profile", "synthetic_scope", "maps", "programs"})
+    profile = value["profile"]
+    shapes, events = _spec(profile)
+    check(value["synthetic_scope"] is True)
+    check(type(value["maps"]) is type(value["programs"]) is list)
+    check(len(value["maps"]) == len(shapes) and len(value["programs"]) == len(events) * 2)
+    check(all(type(row) is dict and set(row) == {"symbol", "shape"} for row in value["maps"]))
+    check(
+        all(
+            type(row["symbol"]) is int
+            and type(row["shape"]) is list
+            and len(row["shape"]) == 5
+            and all(type(v) is int for v in row["shape"])
+            for row in value["maps"]
+        )
+    )
+    check(
+        all(
+            type(row) is dict
+            and set(row) == {"name", "instructions", "sha256"}
+            and all(type(v) is str for v in row.values())
+            for row in value["programs"]
+        )
+    )
     check(
         tuple(p["name"] for p in value["programs"])
-        == tuple(e + ":" + k for e in ("mmap", "close", "open") for k in ("return", "entry"))
+        == tuple(e + ":" + k for e in events for k in ("return", "entry"))
     )
     # Validate ALL instruction hashes and relocations BEFORE any map creation.
     symbolic = {row["symbol"]: row["symbol"] for row in value["maps"]}
-    check(tuple(symbolic) == tuple(range(100, 114)))
-    check(tuple(tuple(row["shape"]) for row in value["maps"]) == MAP_SHAPES)
+    check(tuple(symbolic) == tuple(range(100, 100 + len(shapes))))
+    check(tuple(tuple(row["shape"]) for row in value["maps"]) == shapes)
     raws = []
     for p in value["programs"]:
         raw = bytes.fromhex(p["instructions"])
         check(hashlib.sha256(raw).hexdigest() == p["sha256"])
         check(relocate(raw, symbolic) == raw)
         raws.append(raw)
+    # No mutable caller plan is consumed after kernel IO starts. The approved
+    # local snapshot drives every effect/report; observed mutation denies it.
+    frozen = canonical(value)
+    maps = tuple((row["symbol"], tuple(row["shape"])) for row in value["maps"])
+    programs = tuple(zip((p["name"] for p in value["programs"]), raws, strict=True))
     backend = _Verifier(current)
     rows, owned = [], {}
     failure = None
     try:
         try:
-            for row in value["maps"]:
-                owned[row["symbol"]] = backend.map(row["shape"])
+            for symbol, shape in maps:
+                check(canonical(value) == frozen)
+                owned[symbol] = backend.map(shape)
         except OSError as error:
             failure = dict(stage="map-create-or-info", errno=error.errno)
         if failure is None:
-            for p, raw in zip(value["programs"], raws, strict=True):
+            for name, raw in programs:
+                check(canonical(value) == frozen)
                 relocated = relocate(raw, owned)
                 try:
                     backend.load(relocated)
                 except OSError as error:
-                    rows.append(dict(name=p["name"], accepted=False, errno=error.errno))
+                    rows.append(dict(name=name, accepted=False, errno=error.errno))
                     failure = dict(stage="program-load", errno=error.errno)
                     break  # No blind retry; preserve exact failed program's identity.
-                rows.append(dict(name=p["name"], accepted=True, errno=0))
+                rows.append(dict(name=name, accepted=True, errno=0))
         check(current() is None)
+        check(canonical(value) == frozen)
     finally:
         backend.close()  # No current permission requirement for own cleanup.
     return dict(
-        profile=PROFILE,
-        plan_sha256=hashlib.sha256(canonical(value)).hexdigest(),
+        profile=profile,
+        plan_sha256=hashlib.sha256(frozen).hexdigest(),
         synthetic_scope=True,
         maps_qualified=len(owned),
         failure=failure,
         programs=rows,
-        verifier_accepted=len(rows) == 6 and all(r["accepted"] for r in rows),
+        verifier_accepted=len(rows) == len(programs) and all(r["accepted"] for r in rows),
         owned_FDs_closed=backend.close_ok is True,
         attached_hooks=0,
         VMA_samples=0,
@@ -240,15 +306,18 @@ def qualify(value, current):
     )
 
 
-def packet(boot_id):
+def packet(boot_id, *, joint=False):
     """Freeze the exact code/plan for review BEFORE transmission; no remote IO."""
     from uuid import UUID
 
-    check(type(boot_id) is str and str(UUID(boot_id)) == boot_id)
+    check(type(joint) is bool and type(boot_id) is str and str(UUID(boot_id)) == boot_id)
+    value = plan(joint=joint)
     imports = "import ctypes as c,hashlib,json,os,platform,stat,struct,threading\nfrom pathlib import Path\n"
     constants = dict(
         PROFILE=PROFILE,
+        JOINT_PROFILE=JOINT_PROFILE,
         MAP_SHAPES=MAP_SHAPES,
+        JOINT_MAP_SHAPES=JOINT_MAP_SHAPES,
         KERNEL=KERNEL,
         MODULE_SHA256=MODULE_SHA256,
         BUILD_ID=BUILD_ID,
@@ -261,6 +330,7 @@ def packet(boot_id):
         for v in (
             check,
             canonical,
+            _spec,
             relocate,
             _Verifier,
             qualify,
@@ -268,7 +338,7 @@ def packet(boot_id):
             _loaded_profile,
         )
     )
-    code += "\nPLAN=" + repr(plan()) + "\nBOOT=" + repr(boot_id) + "\n"
+    code += "\nPLAN=" + repr(value) + "\nBOOT=" + repr(boot_id) + "\n"
     code += """
 def main():
     def current():
@@ -288,5 +358,5 @@ def main():
         code=code,
         sha256=hashlib.sha256(code.encode()).hexdigest(),
         bytes=len(code.encode()),
-        plan_sha256=hashlib.sha256(canonical(plan())).hexdigest(),
+        plan_sha256=hashlib.sha256(canonical(value)).hexdigest(),
     )

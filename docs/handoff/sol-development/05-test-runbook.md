@@ -1,6 +1,12 @@
 # 05 — 개발·시험·빌드·증거 기록 실행 안내
 
-## v0.829 후속 현재 — main 통합18파일514 실제 통과
+## v0.829 후속 현재 — 관련586과 실제894 설치/unarmed58 분리 수용
+
+[정확 계약·실패·다음 개발/시험](../../design/joint-vma-verifier-and-offline-install.md) · [검증](../../evidence/joint-vma-verifier-and-offline-install-2026-10-24.json).
+`/tmp/gpj-test.ELJ9MFGO/final` 원래session48175/PID3973510은12전체파일586수집/실행/통과(신규68)·1758phase·exit0/JUnit23.157초/경고2/source4154동일이다. Ruff/format3/mypy1/diff 통과·전체전수/PG/SQLite0·보정전2실패/예비117/이전514 합산0이다. 모든map18/load10실패·current/변조·cold프로세스·기존plan골든을 포함한다. 공식 빌드는clean4153/도구161·package/native/lock은 최종source와 같다.
+실제 Spark verifier18/10과 ARM894 단회 비활성 설치/CLI27/import19/native3/configdump/FD없는예상exit2·unarmed58/miss0/추가FD273→원래집합·두 사후inode일치는 별도 증거다. 원래source/S1/물리/정산양성0이다. 실제419기록명령418성공/1실패·미기록configview1건·로그충돌verify exit1/최종finish exit0을 보존한다. 문서 전 감사 `/tmp/gpj-actual.eolNkYAe/audit-result.json` SHA d755bf84/638참조는 새HEAD에서 현재성guard로 재실행하지 않는다. 다음 독립backend 실패/경쟁/재시작·같은실제source/GPU정산/다중노드·동일P2/P3와 최종전수를 수행한다.
+
+## v0.829 후속 이력 — main 통합18파일514 실제 통과
 
 [정확 실행·실패/실제 경계·다음 작업](../../design/joint-vma-main-integration.md) · [검증](../../evidence/joint-vma-main-integration-2026-10-24.json).
 devsafe Python과 `/tmp/gp-combined.zxrMed24/run.py`의 원래session83433/PID3957418은18파일514수집/실행/통과·1542phase·exit0/JUnit1852.772초/경고2/source4151전후 동일이다. 원래 VMA S1 전체8/joint전체4·기존신규15·scope신규17·전송/ACK/동시/Credit을 포함한다. Ruff/format32/mypy15/diff 통과·새/tmpPG1 종료/정리·합성SQLite 별개·전체 프로젝트 전수0이다. 종료 후 문서 변경 전에 단회 감사27369485/31참조를 완료했다. 관찰 권한 검토 시간 초과1회는 읽기 전용 단회 재시도로 해소·시험 재시작0이다. 과거495/463/149 합산0·실제 GPU/설치0이다. 다음은 적격 backend 실패/경쟁/재시작과 실제 같은 source/GPU·P2/P3 검증이며 아래 대기/미병합 지시는 시점 이력이다.

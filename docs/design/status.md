@@ -1,4 +1,9 @@
-# v0.829 후속 현재 — joint VMA/S1 main 통합·관련514 통과
+# v0.829 후속 현재 — joint verifier586·공식894 공급·Spark unarmed58 완료
+
+[구현·실제/로컬 경계·실패·다음 개발/시험](joint-vma-verifier-and-offline-install.md) · [검증](../evidence/joint-vma-verifier-and-offline-install-2026-10-24.json).
+기존 operator에 joint18map/10program·고정 snapshot/변조/current/소유 정리를 구현했다. 12전체파일586수집/실행/통과(신규68)·1758phase·원래exit0/JUnit23.157초/경고2/source4154동일·정적3/1 통과다. 공식AMD/ARM V6·894payload·AMD fresh offline CLI27/import42를 빌드했고 같은 package/native/lock의 ARM을 Spark 새prefix0400295b에 단회 비활성 설치했다. 실제 verifier10개 수용·whole58link unarmed/miss0/추가FD273→원래집합 복귀·CLI27/import19/native smoke·정리 후 두 inode일치를 확인했다. 임시UID2개 부재·기존31설치/제품5개/parent·Secret 보존이다. 최초preflight/로그충돌 실패와 미기록읽기1건은 보존·재설치0·실제기록419명령418성공/1실패·finish exit0·감사638참조다. 이전514/예비117 합산0·전체전수/PG/SQLite0·GPU실행/source-S1/물리권위/정산/중앙image전환0이다. 다음 P1-O3/R2 적격 독립backend 실패/경쟁/재시작·정확중앙37frame공급/current CAS·같은실제source/S1/Raw/headACK/비영GPU정산/다중노드→동일P2→P3 공동복구/무결성/RPO-RTO/최종전수/RC다. 첫 배포판 미완료며 아래 미공급 표기는 시점 이력이다.
+
+# v0.829 후속 이력 — joint VMA/S1 main 통합·관련514 통과
 
 [완료 구현·실제/로컬 경계·다음 개발/시험](joint-vma-main-integration.md) · [검증](../evidence/joint-vma-main-integration-2026-10-24.json).
 원래495 감사/0707f77d 커밋 후 joint/실제ABI/순수 해석 후보를 통합했다. 기존 VMA 필드명·원래 두 unresolved tuple·신규15시험과 별도 joint view를 보존했다. 같은4151SHA의18전체파일514수집/실행/통과·1542phase·원래exit0/JUnit1852.772초/경고2·Ruff/format32/mypy15·새/tmpPG1 정리/잔여0이다. 과거495/463/149 합산0·전체 프로젝트 전수0·새 실제 변경/설치0이다. 공식894payload 입력/SHA0400295b는 확인했지만 새 캡슐/중앙 image 공급은 미완료다. 다음 P1-O3/R2 적격 독립 backend·정확 공급/현재 영향 대조·같은 실제 source/S1/ACK/비영 GPU 정산/다중노드→동일P2→P3 복구/최종 전수/RC다. 첫 배포판 미완료다. 아래 미병합/실행 중 표기는 해당 시점 이력이다.

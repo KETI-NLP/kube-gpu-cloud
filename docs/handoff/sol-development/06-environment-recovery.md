@@ -1,6 +1,13 @@
 # 06 — 환경·보존·실제 시험·장애 복구 인계
 
-## v0.829 후속 현재 — main 통합 완료·실제 환경 변경 없음
+## v0.829 후속 현재 — Spark 새894 비활성 설치·임시58 정리 완료
+
+[실제 영향·실패/복구·다음 개발/시험](../../design/joint-vma-verifier-and-offline-install.md) · [검증](../../evidence/joint-vma-verifier-and-offline-install-2026-10-24.json).
+현재권한·같은Spark/helperUID·boot1c87abbf/restart3/kernel7.0.0-1019/driver580.178.04·module·parent/Secret/core5를 전후 대조하고 기존승인 hostPID/AppArmor Unconfined/CAP3/RO root/정확RW parent 범위로 공식ARM894를 새prefix0400295b에 단회 비활성 설치했다. 임시PodUID68504c27/정책UID0e5a0172는 원래UID 조건부 정리/부재·prefix와 빈stage 보존이다. 두 inode일치는 모두 정리 후 관측이며 정리 전 pin은 없다. 기존31설치/제품5개 UID/spec/image/Ready/parent는 유지했다.
+실제18map/10program unattached 수용 뒤 설치prefix whole58을 unarmed로 장착/검증/정리·원래FD집합 복귀했다. 신규node-global4지점·추가value24128+trace128byte는 기존승인과 대조했고 총kernel/perf/JIT/CPU비용 측정은 아니다. source/key/daemon·GPUcompute/NVML/ioctl/reset·driver/service/node/RBAC/DB/PVC/Unknown/Credit/slot 변경0·중앙image전환0이다. 최초빈이름/O_EXCL로그충돌을 보존하고 기존helper 사후읽기로 마쳤으며 재설치/loader재시도0이다. SQL001..064/lock/원본11/동결45/보존35DB·역사Raw/Gap/source365 보존·source365키/원문 읽기/반출0이다. workstation2 uncordon/RW3는 완료이력으로 반복하지 않았다.
+다음 효과 전에는 새current/UID/boot와 정확중앙37frame공급/CAS·독립backend 영향을 대조한다. P1 같은원래source/S1/Raw/headACK/적격end/fence/비영GPU정산/다중노드→동일P2→P3 공동복구/무결성/RPO-RTO/최종전수/RC는 미완료다. unarmed/새boot를 물리반환·fence·과거Unknown해제로 사용하지 않는다.
+
+## v0.829 후속 이력 — main 통합 완료·실제 환경 변경 없음
 
 [통합/보존·다음 개발/시험](../../design/joint-vma-main-integration.md) · [검증](../../evidence/joint-vma-main-integration-2026-10-24.json).
 원래495 감사/커밋 뒤 후보를 통합했고 같은4151SHA의514통과·정적32/15·새/tmpPG1 정리/잔여0을 수용했다. 이번 cluster/host/GPU/BPF/권한/설치 변경0·전수0이며894payload 입력은 빌드/설치 증거가 아니다. workstation2 uncordon/원래DB·archive RW3와 공개ABI는 완료 이력으로 반복하지 않았다. 보존35DB/SQL001..064/lock/원본11/동결45·역사Raw/Gap/source365/Unknown/Credit/slot 보존이다. 다음 실제 효과 전에는 현재 환경/권한/UID/boot/정확894산출물과 node-global4지점 영향을 기존 승인과 대조하고, 같은 사용자/source/GPU 정산·다중노드/P2/P3를 검증한다. 아래 미병합 표기는 이력이다.

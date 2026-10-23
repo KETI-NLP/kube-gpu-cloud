@@ -1,6 +1,11 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
-## v0.829 후속 현재 — main 통합514 완료·실제 종료 기준 유지
+## v0.829 후속 현재 — 정확894 공급/unarmed58 완료·종료 기준 유지
+
+[구현·실제/로컬 경계·다음 개발/시험](joint-vma-verifier-and-offline-install.md) · [검증](../evidence/joint-vma-verifier-and-offline-install-2026-10-24.json).
+새 observer/회계기 없이 기존 operator joint18/10·snapshot/변조/current를 보강하고586통과/신규68·정적3/1을 수용했다. 공식AMD/ARM894·Spark 단회 비활성 설치·실제 verifier10/unarmed58·소유 정리/FD복귀는 완료했으므로 단독 공급/장착을 반복하지 않는다. 최초preflight/로그충돌은 보존·재설치0이다. 실제 source/S1/물리backend/비영GPU정산·다중노드/중앙37frame전환은 미완료다. 다음 P1-O3/R2 적격 독립 backing/allocation/공유·위임/pool/deferred/GSP/end/fence와 실패/경쟁/재시작·정확중앙공급/current CAS·같은실제실행 Raw/headACK/정산→동일P2→P3 공동복구/RPO-RTO/최종전수/RC 종료 기준을 유지한다. Unknown 우회/목표 축소/모든 역사Unknown=0 조건 추가0·첫 배포판 미완료다.
+
+## v0.829 후속 이력 — main 통합514 완료·실제 종료 기준 유지
 
 [통합 구현·경계·다음 개발/시험](joint-vma-main-integration.md) · [검증](../evidence/joint-vma-main-integration-2026-10-24.json).
 원래495/후보 분리 대기를 끝내고 기존 불확실성/15시험을 보존한 통합514통과·정적32/15·새/tmpPG 정리를 수용했다. 과거 통과 수 합산이나 로컬/ABI/894입력의 실제 권위 승격0이다. 다음 P1-O3/R2 적격 독립 backend·정확 공급/현재 영향 대조·같은 실제 source/GPU 정산·다중노드→동일P2/P3의 첫 배포판 종료 기준은 줄이지 않는다. 아래 병합 대기는 시점 이력이다.

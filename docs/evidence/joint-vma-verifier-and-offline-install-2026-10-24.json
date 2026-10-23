@@ -1,0 +1,87 @@
+{
+  "date": "2026-10-24",
+  "base_commit": "2381aecf7bdf33040854f80237b4c1453872312f",
+  "evidence_level": "LOCAL regression and actual Spark unattached verifier, inactive ARM installation, whole58 unarmed attach/cleanup; NOT actual source/S1/physical/accounting acceptance",
+  "source_files_during_final_tests": 4154,
+  "source_before_after_equal": true,
+  "local_tests": {
+    "whole_files": 12, "collected": 586, "executed": 586, "passed": 586,
+    "new_cases": 68, "failed": 0, "errors": 0, "skipped": 0,
+    "passed_phases": 1758, "JUnit_seconds": "23.157", "warnings": 2,
+    "original_session": 48175, "original_PID": 3973510,
+    "pytest_exit": 0, "driver_exit": 0, "before_collected_executed_failed": 2,
+    "intermediate117_and_prior514_added": false,
+    "initial_static_errors": 2, "pytest_started_by_initial_static_command": false,
+    "whole_project_tests": 0, "PostgreSQL_or_SQLite_fixtures": 0
+  },
+  "statics": {"ruff_check_files": 3, "ruff_format_files": 3, "mypy_modules": 1, "diff_check": true, "passed": true},
+  "operator_contract": {
+    "default_maps": 14, "default_programs": 6,
+    "default_plan_sha256": "15f0e92cd0065236f5df94a9f7273fbe7affb4e27a3617c7b30713dcc7051a4b",
+    "joint_maps": 18, "joint_programs": 10,
+    "closed_plan_and_immutable_effect_snapshot": true,
+    "new_public_API_CLI_observer_or_accountant": false
+  },
+  "official_build": {
+    "source_files": 4153, "source_changed_during_build": false,
+    "later_changes_only_operator_and_tests": true,
+    "current_package_native_lock_equal_to_final_test_source": true,
+    "build_tools_pinned": 161, "product_wheels": 7, "dependency_wheels": 31,
+    "payload_files": 894, "artifact_files_plus_manifest": 46,
+    "credentials_or_keys_included": 0, "native_ELF_artifacts": 6,
+    "payload_sha256": "0400295be08939c0e6cb0d407b1bbf7fc3802e2c0b2bae0c15922a9230a5e60e",
+    "uv_lock_sha256": "f19e81dbed89e9337392736fd4bb0322f34c470755bd359e51253a4b9a1f1f91",
+    "AMD": {"bytes": 144046080, "sha256": "61584d87150f43e72be7fde8d13383d7cd1c94a6267fb445043a4aa85801b275", "manifest_sha256": "ae5ab61c2c36d5f62984095c8ceabb8c99cd0776e16a2aeea97ffb73d785df4f"},
+    "ARM": {"bytes": 138577920, "sha256": "35c5352400f2ea133dbe119a27924e2e16901ba6ffe96701658a9b78d8ab0c78", "manifest_sha256": "b2f048eacd1d3947029d83610f9d0b13b271cd97c4bed26182819144d47a784e"},
+    "AMD_fresh_offline_smoke": {"CLI": 27, "top_level_imports": 7, "runtime_imports": 42, "recovery_help": 3, "development_dependency_bridge": false},
+    "AMD_host_installation": 0
+  },
+  "actual_Spark": {
+    "boot": "1c87abbf-9d3a-4f78-b1d1-1a8e79b0b525",
+    "kernel": "7.0.0-1019-nvidia", "driver": "580.178.04",
+    "helper_UID": "5a209c69-1b17-49fe-bf2c-6e3d564e8750", "helper_restarts": 3,
+    "current_authorization_UID_boot_module_parent_Secret_core5_rechecked": true,
+    "unattached_verifier": {
+      "remote_bytes": 67310, "remote_sha256": "9a95254ed17cd295ac2f69032f7797034faa68fc18eb5a6ba1a7be3dada0a88c",
+      "plan_sha256": "ab74b7e29a561cf8e13895a9df123fa53702d0a3ba3074e9a833461e05b31bd1",
+      "maps": 18, "programs_accepted_errno0": 10, "owned_FDs_closed": true,
+      "attached_hooks": 0, "GPU_calls": 0, "map_value_capacity_bytes_not_total_memory": 310760
+    },
+    "inactive_install": {
+      "attempts": 1, "payload_files": 894, "CLI": 27, "critical_imports": 19,
+      "native_version_commands": 3, "config_dump_exit": 0, "frontend_missing_FD_expected_exit": 2,
+      "prefix": "/var/lib/gpu-platform/runtime-pilot-0400295be08939c0e6cb0d407b1bbf7f",
+      "two_readbacks_both_after_UID_cleanup": true, "same_inode": 11803068, "prefix_owner": 0, "prefix_mode": "0700",
+      "temporary_Pod_UID": "68504c27-d624-4936-8ff9-383d16dd904f",
+      "temporary_NetworkPolicy_UID": "0e5a0172-5171-4033-b7de-f6358787aa16",
+      "temporary_objects_absent": true, "empty_stage_and_prefix_preserved": true,
+      "old_prefixes_preserved": 31, "new_daemon_source_keys_created": false
+    },
+    "whole_loader": {
+      "installed_payload_only": true, "links_verified": 58, "kernel_and_BPF_misses": 0,
+      "retained_extra_FDs_when_ready": 273, "armed": false,
+      "capture_closed": true, "original_FD_set_restored": true,
+      "new_node_global_sites": 4, "additional_shared_map_value_bytes": 24128, "additional_trace_value_bytes": 128,
+      "keys_allocator_perf_JIT_CPU_overhead_measured": false,
+      "synthetic_unqualified_scope": true, "VMA_samples": 0, "GPU_calls": 0,
+      "actual_source_S1_Raw_published": false, "previous54_profile_rerun": false
+    },
+    "recorded_commands": {"total": 419, "exit0": 418, "exit1": 1, "additional_config_view_outcome_unrecorded": 1},
+    "child_terminals": {"total": 19, "exit0": 18, "exit1": 1},
+    "initial_preflight_empty_name_failure_preserved": true,
+    "install_verify_O_EXCL_log_collision_preserved": true,
+    "remote_readback_not_executed_before_collision": true,
+    "reinstallation_or_second_loader_attempt": false,
+    "finish_terminal_exit": 0, "core5_UID_spec_image_Ready_preserved": true,
+    "central_image_rollout": 0, "GPU_compute_reset_driver_service_or_node_changes": 0,
+    "DB_PVC_RBAC_Unknown_Credit_slot_changes": 0
+  },
+  "audit": {"path": "/tmp/gpj-actual.eolNkYAe/audit-result.json", "sha256": "d755bf84d450f10cb6026a2915b399e7be247e83106edabba56558739692270a", "references": 638},
+  "preserved35DB_access_start_or_migrate": 0,
+  "SQL001_to_064_lock_original11_frozen45_historical_Raw_Gap_preserved": true,
+  "source365_key_or_raw_read_export": false,
+  "physical_backend_accepted": false, "same_actual_user_nonzero_GPU_settlement_accepted": false,
+  "actual_multinode_GPU_accepted": false, "P2_same_install_and_P3_RC_accepted": false,
+  "first_release_complete": false,
+  "next": "P1-O3/R2 eligible independent backing/allocation/shared/delegation/pool/deferred/GSP/end/fence producer and failure/race/restart tests; exact894 central37 parser supply/current CAS; same actual user/source/S1/Raw/archive/headACK/retransmission/restart/current/nonzero central GPU settlement/multinode; same-install P2 then P3 recovery/RPO-RTO/full regression/RC"
+}

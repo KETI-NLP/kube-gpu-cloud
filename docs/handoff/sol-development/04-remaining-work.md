@@ -1,6 +1,12 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
-## v0.829 후속 현재 — main 통합514 완료·다음 실제 P1-O3/R2
+## v0.829 후속 현재 — joint894 공급/unarmed58 완료·다음 독립 P1-O3/R2
+
+[완료 경계·다음 개발과 시험](../../design/joint-vma-verifier-and-offline-install.md) · [검증](../../evidence/joint-vma-verifier-and-offline-install-2026-10-24.json).
+joint verifier18map/10program·snapshot/변조/current/소유 정리와586수집/실행/통과(신규68)·정적3/1을 완료했다. 공식AMD/ARM894·Spark 단회 비활성 설치/CLI27/import19/native smoke·실제 verifier10/unarmed58/miss0/FD복귀·임시UID정리/기존31설치 보존도 완료다. 최초preflight/로그충돌은 보존·재설치0·전체/DB0·이전514 합산0이다. 완료 ABI/단독 verifier/설치/장착을 다음 티켓으로 반복하지 않는다.
+다음 개발은 **P1-O3/R2 적격 독립 backing/allocation/공유·위임/pool/deferred/GSP/end/fence 생산자**다. 다음 시험은 그 실패/경쟁/재시작과 정확894 중앙37frame공급/current CAS·정상 admission/원래 source FD 창에서 같은실제사용자/source/S1/Raw/archive/headACK/유실·재전송/재시작/current·적격end/fence·비영중앙GPU정산/다중노드다. 이어 동일P2→P3 공동복구/무결성/RPO-RTO/최종전수/RC다. 현재 중앙image미전환·실제source/S1/물리/정산수용0·첫 배포판 미완료며 아래 미공급/병합 대기는 시점 이력이다.
+
+## v0.829 후속 이력 — main 통합514 완료·다음 실제 P1-O3/R2
 
 [완료 범위·다음 개발과 시험](../../design/joint-vma-main-integration.md) · [검증](../../evidence/joint-vma-main-integration-2026-10-24.json).
 원래495 감사/커밋과 후보 병합·기존15시험 보존/통합source18파일514수집/실행/통과를 완료했다. 따라서 옛 원래회귀 대기/병합 티켓은 반복하지 않는다. 정적32/15·새/tmpPG1 정리·실제 변경/전수0·894입력 대조는 그 증거 수준만 수용한다. 다음 개발은 P1-O3/R2 적격 독립 backing/allocation/위임/pool/deferred/GSP/end/fence backend다. 다음 시험은 정확894공급/현재 권한·UID·boot/4지점 영향 대조 뒤 같은 실제 사용자/source/S1/Raw/archive/headACK/재전송/재시작/current·비영 중앙 GPU 정산/다중노드→동일P2→P3 복구/RPO-RTO/최종 전수/RC다. 첫 배포판 미완료다. 아래 미병합 표기는 시점 이력이다.

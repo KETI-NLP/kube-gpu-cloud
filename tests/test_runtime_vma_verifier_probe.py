@@ -47,11 +47,13 @@ def test_plan_uses_exact_production_capture_builders_and_actual_map_shapes():
         107,
         tuple(range(108, 114)),
     )
+    owner.capture = SimpleNamespace(joint=False)
     for p in value["programs"]:
         event, kind = p["name"].split(":")
         trace = owner if event == "mmap" else object.__new__(capture._VMATrace)
         if event != "mmap":
             trace.event, trace.native, trace.shared = event, native, owner
+            trace.capture = owner.capture
         assert bytes.fromhex(p["instructions"]) == trace.instructions(kind)
         assert hashlib.sha256(bytes.fromhex(p["instructions"])).hexdigest() == p["sha256"]
 
