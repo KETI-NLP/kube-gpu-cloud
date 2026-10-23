@@ -183,6 +183,43 @@ def test_multi_threaded_observer_is_never_forked(port, monkeypatch):
         worker.join()
 
 
+@pytest.mark.parametrize("missing", ["pidfd-open", "pidfd-signal"])
+def test_lost_pidfd_support_after_admission_rejected_before_original_fork(
+    port, monkeypatch, missing
+):
+    mapping, _ = port
+    before = descriptors()
+    holder = []
+    original = mapping.current
+
+    def current():
+        original()
+        if holder and holder[0].started:
+            if missing == "pidfd-open":
+                proxy(monkeypatch, pidfd_open=None, fork=lambda: pytest.fail("must not fork"))
+            else:
+                monkeypatch.setattr(
+                    m,
+                    "signal",
+                    SimpleNamespace(
+                        **{n: getattr(signal, n) for n in dir(signal)} | {"pidfd_send_signal": None}
+                    ),
+                )
+                proxy(monkeypatch, fork=lambda: pytest.fail("must not fork"))
+
+    mapping.current = current
+    alias = m.OwnedVMAClone(mapping)
+    holder.append(alias)
+    with pytest.raises(ValueError):
+        alias.__enter__()
+    assert alias.closed and alias.pid is None and not alias.reaped and not alias.cleanup_failed
+    assert mapping._clone_attempted and descriptors() == before
+    with pytest.raises(ValueError):
+        alias.report()
+    with pytest.raises(ValueError):
+        m.OwnedVMAClone(mapping)
+
+
 def test_inherited_object_in_foreign_process_cannot_close_or_adopt_original_mapping(port):
     mapping, _ = port
     alias = m.OwnedVMAClone(mapping)

@@ -1,6 +1,11 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
-## v0.829 후속 현재 — 실제 reset backend 미수용·복구 우선
+## v0.829 후속 현재 — 불필요 clone 매핑 효과 선행 제거·복구 우선 유지
+
+[계약·관련427·다음 복구/개발/시험](vma-clone-effect-free-preflight.md) · [검증](../evidence/vma-clone-effect-free-preflight-2026-10-23.json).
+clone을 할 수 없는 호출자가 먼저 GPU 매핑을 만들던 순서를 보정했다. 기존 thread/pidfd API 조건을 명시 clone의 매핑 전에 재사용하고 실제 fork 직전 current/소유 검사와 재검사는 낮추지 않는다. 기본 경로·새 권위/회계기0·7전체파일427통과·신규6·전체/DB/실제GPU0·미설치다. Spark는 Ready Unknown·현장 복구/원복 미확인이므로 추가 reset 없이 복구/영향/원래 라벨 CAS를 우선하고 이후 P1 실제 source/S1/Raw/ACK·정산→동일P2→P3를 잇는다. 첫 배포판 미완료다.
+
+## v0.829 후속 이력 — 실제 reset backend 미수용·복구 우선
 
 [실제 실패·다음 복구/개발/시험](spark-gpu-reset-interruption.md) · [검증](../evidence/spark-gpu-reset-interruption-2026-10-23.json).
 승인된 Spark 한정 operand3/서비스3 중지 뒤 공식 reset1회에서 반환·health·원복 terminal을 얻지 못했다. Ready Unknown·SSH timeout이며 전송 exit0을 성공으로 쓰지 않고 driver exit1로 거절했다. 추가 reset/sysfs/bus/자동 reboot·회계/Unknown 변경0이다. 해당 backend를 제품 권위로 구현/활성화하거나 같은 시험을 반복하지 않는다. 현장 복구→실제 GPU/서비스/스토리지/제품 확인·원래 라벨 CAS 원복이 우선이다. 이후 기존 P1 원래 실행창/source-S1-Raw-ACK·독립 증거/GPU 정산→동일P2→P3를 잇는다. 신규 pytest/전체/DB0·**첫 배포판 미완료**다.

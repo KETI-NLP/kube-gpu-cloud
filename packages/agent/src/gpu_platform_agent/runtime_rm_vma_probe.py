@@ -13,6 +13,10 @@ from gpu_platform_agent.runtime_rm_user_mapping import OwnRMUserMapping
 
 def probe(*, boot_id, gpu_uuid, current, clone=False):
     check(type(clone) is bool)
+    if clone:
+        from gpu_platform_agent.runtime_rm_vma_clone import preflight
+
+        preflight()  # Reject incompatible callers BEFORE any GPU mapping effects.
     original, _, _ = _context(boot_id, current, driver=True, thread_bound=True)
     _compiled_profile(original)
 

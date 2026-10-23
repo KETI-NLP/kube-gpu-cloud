@@ -1,4 +1,14 @@
-# v0.829 후속 현재 — Spark 단회 reset 중 접속 단절·현장 복구 필요
+# v0.829 후속 현재 — Spark 복구 대기·clone 효과 전 거절 보정
+
+[계약·실패 재현·관련427·다음 개발/시험](vma-clone-effect-free-preflight.md) · [검증](../evidence/vma-clone-effect-free-preflight-2026-10-23.json).
+
+Spark node metadata1회에서 여전히 Ready Unknown·마지막 heartbeat10:31:02Z다. 현장 결과·GPU/서비스/operand 원복은 미확인이며 reset 재시도·자동 reboot·외부 변경0이다. 아래 장애 상태와 복구 우선순위를 유지한다.
+
+독립적으로 `clone=True`가 단일 스레드/pidfd API 부재를 GPU 매핑 **뒤** 거절하던3개 TEST 실패를 재현·보정했다. 기존 조건을 매핑 전에 재사용하고 alias 진입·실제 fork 직전에도 재검사한다. 기본 clone=False·원래 current/소유 정리·시도 소비/재시도 차단·권위 false는 유지한다. 안정화 후7전체파일 **427수집/427실행/427통과**(신규6)·1281phase·JUnit4.848초·원래 pytest/driver exit0·정적검사 통과·source4113 동일이다. 중간48/과거151·303 합산0·전체0·DB0·실제 GPU0·새 코드 미설치·기존 ARM891 후보는 이 보정 미포함이다.
+
+다음은 **현장 Spark 복구→실제 boot/driver/GPU·서비스/RKE2/스토리지/제품 확인→원래 세 라벨 CAS 원복/operand Ready**다. 이후 P1-O3/R2 원래 실행창·독립 증거/위험 분리→같은 source/S1/Raw/archive/headACK·실제 GPU 비영 정산/다중노드→동일P2→P3/최종 전수/RC다. **첫 배포판 미완료**다.
+
+# v0.829 후속 이력 — Spark 단회 reset 중 접속 단절·현장 복구 필요
 
 [실제 결과·미원복 상태·복구 순서](spark-gpu-reset-interruption.md) · [검증](../evidence/spark-gpu-reset-interruption-2026-10-23.json).
 

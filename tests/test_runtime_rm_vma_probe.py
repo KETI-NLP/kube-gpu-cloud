@@ -53,6 +53,17 @@ def test_existing_pinned_context_then_exact_owned_mapping_and_final_current(port
     assert s.closed and s.events.count("compiled") == 1 and s.events.count("loaded") == 4
 
 
+def test_default_mapping_does_not_require_or_execute_clone_preflight(port, monkeypatch):
+    from gpu_platform_agent import runtime_rm_vma_clone as clone
+
+    s, current = port
+    monkeypatch.setattr(clone, "preflight", lambda: pytest.fail("default never clones"))
+    assert m.probe(boot_id="TEST-boot", gpu_uuid="TEST-GPU", current=current) == {
+        "whole_return_or_fence_or_accounting_authority": False
+    }
+    assert s.closed and s.events.count("compiled") == 1
+
+
 @pytest.mark.parametrize("stage", ["before", "active", "after"])
 def test_revocation_never_returns_report_and_owned_cleanup_survives(port, stage):
     s, current = port
@@ -116,3 +127,44 @@ def test_clone_closes_parent_while_original_alias_is_held_then_checks_final_curr
         if e in {"alias-held", "parent-close", "parent-closed-alias-held", "alias-close"}
     ]
     assert events == ["alias-held", "parent-close", "parent-closed-alias-held", "alias-close"]
+
+
+@pytest.mark.parametrize("unsupported", ["threaded", "pidfd-open", "pidfd-signal"])
+def test_clone_environment_rejected_before_context_or_owned_GPU_mapping(
+    port, monkeypatch, unsupported
+):
+    import os
+    import signal
+    import threading
+
+    from gpu_platform_agent import runtime_rm_vma_clone as clone
+
+    s, current = port
+    release = threading.Event()
+    worker = None
+    if unsupported == "threaded":
+        worker = threading.Thread(target=release.wait)
+        worker.start()
+    elif unsupported == "pidfd-open":
+        monkeypatch.setattr(
+            clone,
+            "os",
+            SimpleNamespace(**{n: getattr(os, n) for n in dir(os)} | {"pidfd_open": None}),
+        )
+    else:
+        monkeypatch.setattr(
+            clone,
+            "signal",
+            SimpleNamespace(
+                **{n: getattr(signal, n) for n in dir(signal)} | {"pidfd_send_signal": None}
+            ),
+        )
+    try:
+        with pytest.raises(ValueError):
+            m.probe(boot_id="TEST-boot", gpu_uuid="TEST-GPU", current=current, clone=True)
+        assert s.events == []
+        assert not s.active and not s.closed
+    finally:
+        release.set()
+        if worker is not None:
+            worker.join()

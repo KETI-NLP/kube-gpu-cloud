@@ -1,6 +1,11 @@
 # 05 — 개발·시험·빌드·증거 기록 실행 안내
 
-## v0.829 후속 현재 — Spark reset 수용 실패·전송 exit0 오인 금지
+## v0.829 후속 현재 — clone 효과 전 거절·최종 관련427
+
+[실패·경쟁·기본 경로·정적검사](../../design/vma-clone-effect-free-preflight.md) · [검증](../../evidence/vma-clone-effect-free-preflight-2026-10-23.json).
+보정 전3수집/3실행/3실패를 보존했다. 코드/형식 안정화 뒤7전체파일427수집/427실행/427통과·신규6·1281phase·JUnit4.848초·원래 pytest/driver exit0·실패/오류/skip0·경고2다. Ruff/format4파일·mypy2모듈·diff 검사 통과·source4113 동일이다. 중간48/과거151·303·270 합산0·전체 프로젝트0·DB/새PG0이며 로컬 자기 fork/pidfd/TEST mapping을 실제 GPU/S1로 올리지 않는다. Spark metadata1회는 여전히 Unknown·외부 변경/추가 reset0·새 코드 미설치다. 다음 현장 복구/영향·원복 시험 후 P1 실제 source/Raw/ACK·정산→동일P2→P3다.
+
+## v0.829 후속 이력 — Spark reset 수용 실패·전송 exit0 오인 금지
 
 [실제 결과·원래 terminal·다음 시험](../../design/spark-gpu-reset-interruption.md) · [검증](../../evidence/spark-gpu-reset-interruption-2026-10-23.json).
 4개 driver의 run218+별도exec1=219 cluster 명령 exit0·단회 reset intent1이지만 reset/health/restore terminal0개, 실제 driver exit1·SSH255다. stop3개 성공 뒤 Spark Ready Unknown이므로 backend 수용 실패·결과 미확정이다.251참조 감사·운영 script2개 문법 검사는 pytest가 아니다. **이번 pytest 수집0/실행0/통과0·전체0·DB/새PG0·과거151/303 합산0**이다. source4111은 문서 갱신 전까지 동일했다.

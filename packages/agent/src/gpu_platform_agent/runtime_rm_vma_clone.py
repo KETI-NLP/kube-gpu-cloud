@@ -21,6 +21,17 @@ EXIT = 86
 TIMEOUT_MS = 2000
 
 
+def preflight():
+    """Read-only compatibility before mapping, repeated at the original fork.
+
+    This does not reserve or authenticate a source, and cannot make a later
+    fork safe after the process gains another thread or loses pidfd support.
+    """
+    check(len(list(Path("/proc/self/task").iterdir())) == 1)
+    check(callable(getattr(os, "pidfd_open", None)))
+    check(callable(getattr(signal, "pidfd_send_signal", None)))
+
+
 class OwnedVMAClone:
     def __init__(self, mapping):
         check(type(mapping) is OwnRMUserMapping)
@@ -121,8 +132,7 @@ class OwnedVMAClone:
         self.mapping._fresh()
         check(self.mapping._clone_attempted is False)
         # Do not fork an actor/observer's multi-threaded process or its locks.
-        check(len(list(Path("/proc/self/task").iterdir())) == 1)
-        check(callable(os.pidfd_open) and callable(signal.pidfd_send_signal))
+        preflight()
         self.mapping._clone_attempted = True  # Consume before pipe/fork effects.
         self.started = True
         try:
@@ -136,7 +146,7 @@ class OwnedVMAClone:
                 self._keep(prefix + "_write", write, pipe=True)
                 self._fresh()
             self._fresh()
-            check(len(list(Path("/proc/self/task").iterdir())) == 1)
+            preflight()
             pid = os.fork()  # Started is consumed: never retry unknown fork.
             if pid == 0:
                 if self.mapping.closed or self.mapping._mapping is not self.original_mapping:

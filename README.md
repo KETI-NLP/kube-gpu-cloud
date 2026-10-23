@@ -2,7 +2,7 @@
 
 ## 현재 상태
 
-최신 [Spark GPU reset 단절·복구 인계](docs/design/spark-gpu-reset-interruption.md): 사용자 승인된 reset1회 시도 후 실제 terminal 없이 Spark Ready Unknown·SSH timeout이다. 서비스/operand 원복 미확인·현장 확인 요청 상태이며 추가 reset·자동 reboot는 하지 않았다. 중앙 core4/parent/Secret은 사후 API 조회에서 유지됐다. 먼저 현장 복구·GPU/서비스/스토리지 영향·원래 operand 라벨 원복을 검증한다. 이후 P1 실제 source/S1/Raw/ACK·독립 증거/정산→동일P2→P3를 잇는다. 이번 pytest/전체/DB0이며 상세는 [status](docs/design/status.md)를 따른다. **첫 배포판 미완료**다.
+최신 [clone 매핑 전 호환성 보정](docs/design/vma-clone-effect-free-preflight.md)은 관련7전체파일 **427수집/427실행/427통과**·신규6이며 실제 GPU/DB/전체 시험은0·미설치다. [Spark reset 후 장애](docs/design/spark-gpu-reset-interruption.md)는 여전히 Ready Unknown·현장 복구/서비스·operand 원복 미확인이다. 추가 reset 없이 복구·영향 확인·원래 라벨 CAS를 우선하고 이후 P1 실제 source/S1/Raw/ACK·정산→동일P2→P3를 잇는다. 상세는 [status](docs/design/status.md)를 따른다. **첫 배포판 미완료**다.
 
 앞선 [권한 catalog/실제 사본 로컬 복원 대조](docs/design/pilot-database-privilege-audit.md)는 owner·ACL·기본 ACL과 공식 CLI를 기존 복구 경로에 연결했다. 관련 **고유189수집/189통과**(신규42)·전체0이며 원시192수집=주189(186통과/3TLS skip)+같은 소스 보완3통과다. 실제 current catalog와 보존064 사본의 로컬 복원/재시작·역할5/149지문 일치·원래 제품/Credit/Unknown 보존을 수용했다. [검증](docs/evidence/pilot-database-privilege-audit-2026-10-23.json).
 

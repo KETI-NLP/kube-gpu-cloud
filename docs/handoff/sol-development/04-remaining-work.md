@@ -1,6 +1,12 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
-## v0.829 후속 현재 — Spark reset 단절·복구 우선
+## v0.829 후속 현재 — Spark 복구 우선·clone 매핑 전 보정 완료
+
+[계약·관련427·다음 작업](../../design/vma-clone-effect-free-preflight.md) · [검증](../../evidence/vma-clone-effect-free-preflight-2026-10-23.json).
+실제 node metadata1회에서도 Spark Ready Unknown·현장 복구/서비스·라벨 원복 미확인이다. 외부 변경/추가 reset0이며 복구가 우선이다. 독립 로컬에서는 clone=True의 thread/pidfd API 거절을 GPU 매핑 전으로 옮기고 실제 fork 직전 재검사를 유지했다.7전체파일427수집/실행/통과·신규6·전체/DB/실제GPU0·미설치다. 기존 ARM891 후보는 이 보정을 포함하지 않는다.
+다음은 **현장 복구·GPU/서비스/RKE2/스토리지/제품 영향 확인·원래3라벨 CAS/operand Ready**, 이후 P1-O3/R2 원래 실행창/독립 증거·위험 분리→같은 source/S1/Raw/archive/headACK→GPU 비영 정산/다중노드→동일P2→P3/최종 전수/RC다. Unknown 우회/옛 receipt 채택0·첫 배포판 미완료다.
+
+## v0.829 후속 이력 — Spark reset 단절·복구 우선
 
 [실제 실패·복구 순서](../../design/spark-gpu-reset-interruption.md) · [검증](../../evidence/spark-gpu-reset-interruption-2026-10-23.json).
 승인된 operand3 라벨 CAS/서비스3 stop 뒤 공식 reset1회에서 terminal 없이 스트림이 끝났다. Spark Ready Unknown·SSH timeout이며 reset 성공/실패 반환값·서비스/operand 원복은 미확인이다. 전송 exit0과 driver exit1을 구분하며 추가 reset/자동 reboot0·중앙 core4 UID/spec/Ready/parent/Secret은 사후 조회에서 유지됐다. 라벨3개는 false다. 신규 pytest/전체/DB0·제품 코드 변경0이다.

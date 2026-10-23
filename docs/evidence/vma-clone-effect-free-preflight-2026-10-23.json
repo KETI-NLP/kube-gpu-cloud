@@ -1,0 +1,61 @@
+{
+  "source_commit": "85bceab",
+  "date": "2026-10-23",
+  "schema": 64,
+  "scope": "Reject incompatible explicit clone callers before GPU mapping; repeat original compatibility immediately before fork; local qualification only",
+  "source_files_unchanged_during_final_tests": 4113,
+  "implementation": {
+    "shared_readonly_clone_preflight": true,
+    "explicit_clone_preflight_before_context_and_mapping": true,
+    "default_clone_false_unchanged": true,
+    "recheck_at_original_alias_admission_and_immediately_before_fork": true,
+    "late_pidfd_API_loss_rejected_without_fork_and_original_IPC_cleaned": true,
+    "preflight_is_not_kernel_pidfd_permission_or_source_authority": true,
+    "new_profile_CLI_SQL_source_or_accounting_engine": false
+  },
+  "baseline": {"collected": 3, "executed": 3, "failed": 3, "original_pytest_exit": 1, "original_driver_exit": 1},
+  "candidate": {"collected": 48, "executed": 48, "passed": 48, "not_added_to_final": true},
+  "related": {
+    "whole_TEST_files": 7,
+    "collected": 427,
+    "executed": 427,
+    "passed": 427,
+    "new_cases": 6,
+    "phases": 1281,
+    "junit_seconds": 4.848,
+    "original_pytest_exit": 0,
+    "original_driver_exit": 0,
+    "failures": 0,
+    "errors": 0,
+    "skips": 0,
+    "warnings": 2,
+    "real_local_self_fork_pipe_pidfd_with_TEST_mapping": true,
+    "actual_GPU_VMA_or_source_S1_acceptance": false,
+    "prior151_303_270_or_candidate_counts_not_added": true
+  },
+  "static": {"ruff_files": 4, "format_files": 4, "mypy_modules": 2, "diff_check": true, "all_exit0": true},
+  "audit": {
+    "path": "/tmp/gp-clone-preflight.eligNq48/audit-result.json",
+    "sha256": "e804b6c1f8db2ef85caf7d84ac87049a7341649832db7134b99d23f397f5190f",
+    "raw_references": 43
+  },
+  "actual_environment": {
+    "node_metadata_GET_commands": 1,
+    "same_Spark_node_UID_verified": true,
+    "Ready": "Unknown",
+    "last_heartbeat_UTC": "2026-10-23T10:31:02Z",
+    "reported_old_boot_is_not_live_host_or_recovery_proof": true,
+    "onsite_recovery_result_received": false,
+    "GPU_health_or_service_operand_restore_verified": false,
+    "GPU_calls_reset_retries_or_cluster_mutations": 0,
+    "ARM891_candidate_or_new_code_installed": false,
+    "previous_fixed_ARM891_does_not_contain_this_change": true
+  },
+  "whole_project": {"collected": 0, "executed": 0},
+  "DB_tests_or_new_PostgreSQL": 0,
+  "source365_export": false,
+  "preserved35DB_SQL001_064_lock_original11_frozen45_signed_Raw_Gap_unchanged": true,
+  "physical_return_fence_or_accounting_authority": false,
+  "next": "Onsite Spark recovery; actual boot/driver/GPU/services/storage/product verification and original label CAS/operand Ready. Then exact prospective original window/same-source-S1-Raw-ACK/VMA-clone and qualified independent evidence, GPU settlement/multinode, same-install P2 and P3 RC.",
+  "first_release_complete": false
+}
