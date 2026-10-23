@@ -1,6 +1,16 @@
 # GPT-5.6-Sol High 개발 인계서
 
-## v0.829 후속 현재 — 실제 미부착 VMA verifier6·관련490
+## v0.829 후속 현재 — 최신 VMA ARM 고정 설치888·실제 비활성 수용
+
+[공급·실제/로컬 경계·다음 개발/시험](../../design/vma-custody-immutable-arm-install.md) · [검증](../../evidence/vma-custody-immutable-arm-install-2026-10-23.json).
+
+고정 source8967759/4085파일의 wheel7·ARM native3·payload888·의존31을 offline 조립하고 공식 v6 capsule(138,557,440byte/SHA1fead56e)을 새 불변 prefix `runtime-pilot-f292f3f987ed5e5822a5e3df61fd3dbf`에 단회 비활성 설치했다. ARM CLI27·설치 핵심14모듈 SHA/35frame 등록·native 버전3/config dump·FD 없는 frontend 거절을 실제 확인했다. 임시 Pod/정책은 원래 UID로 정리하고 같은 새 inode/manifest/payload를 다시 열었으며 기존25설치/parent를 보존했다. 제품 core4+기존OIDC5개 Ready·설치 후→정리 후 UID/spec/image가 같다. **원래 capture/hook/VMA/GPU/source-S1/정산 수용은 아니다.** 기존 CPU image는 recovery-c34b29e 그대로다.
+
+새 AMD venv offline smoke도 통과했다. 신규 pytest/전체/DB 시험·새 PG0, 이전490 재실행/합산0이다. 초기 공용 uv cache 읽기전용 조립exit1은 전용/tmp cache를 쓴 새 driver로 해결했고 native/wheel 재빌드0다. 과거 전체 Deployment4 가정의 조회 wrapper exit1도 보존했으며 설치 전 snapshot은 저장되지 않았으므로 사후 비교로 소급 증명하지 않는다. DB/Unknown/Credit/slot·source365 반출0이다.
+
+다음 P1-O3/R2는 **이 설치물의 전체 원래 parent48link/추가6hook loader·부착→arm 이후 원래 성공 file birth의 실제 자기 VMA 표본→동일 seal/Raw COMMIT/current·miss/소유 정리**다. 기존 열린 FD의 뒤늦은 채택·이번 설치/미부착 verifier 반복으로 대신하지 않는다. 중앙 수용 전 기존 CPU API의 새 profile 지원과 같은 source 공식 image/CAS 공급 필요성을 대조한다. 이어 독립 allocation/backing·GSP end/fence·위험 분리→같은 실제 LWS/GPU 비영 중앙 정산·지원 다중노드/P2 같은 설치 여정→P3 운영 공동 복구/동시·in-flight·최종 전수/runbook/RC다. **첫 배포판 미완료**다.
+
+## v0.829 후속 이력 — 실제 미부착 VMA verifier6·관련490
 
 [구현·실제/로컬 경계·다음 개발/시험](../../design/unattached-vma-verifier-qualification.md) · [검증](../../evidence/unattached-vma-verifier-qualification-2026-10-23.json).
 

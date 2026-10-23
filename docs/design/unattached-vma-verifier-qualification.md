@@ -2,6 +2,8 @@
 
 2026-10-23 KST · 기준 `0be7cba` · v0.829 후속 · schema064. [검증](../evidence/unattached-vma-verifier-qualification-2026-10-23.json).
 
+후속: [같은 최신 VMA 코드의 고정 ARM 비활성 설치](vma-custody-immutable-arm-install.md)를 완료했다. 이번 여섯 미부착 프로그램 수용을 재실행/재집계하지 않으며, 실제 capture 부착·VMA 표본·source/S1와 중앙 정산은 여전히 다음 단계다.
+
 P1-O3/R2의 다음 실제 loader 적격성 중 **새 VMA 여섯 프로그램의 실제 커널 verifier/의존 map 형식**을 확인했다. 합성 커널 TEST만의 통과에서 진전했지만, hook 부착·실제 VMA 표본·원래 실행의 source/S1·GPU 반환/fence·같은 LWS 비영 정산 수용은 아니다. **첫 팀 사용 배포판은 미완료다.** 완료된14,599byte ABI 검증을 반복하지 않았다.
 
 ## 구현·고정 입력과 영향 범위
