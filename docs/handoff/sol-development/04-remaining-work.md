@@ -1,6 +1,14 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
-## v0.829 후속 현재 — 승인 방향 구현·미지원 hook 제외·다음 P1
+## v0.829 후속 현재 — 원래 Root 계보 연결·다음 UserView 선별
+
+[구현·경계·실제 시험·다음 작업](../../design/original-root-lineage.md) · [검증](../../evidence/original-root-lineage-2026-10-23.json).
+
+원래 S1의 task/private-file/native-client/reference 연결을 기존 COMMIT 뒤 decoder에 구현했다. 관련124수집/실행/통과(신규18)/전체0·초기35/1기대값 실패 보존/합산0·새 /tmp fixture 정리다. 원래 Raw/signature/Gap·독립 native/private/firmware 관측·false 권위는 유지한다. 실제 cluster/제품/Unknown 변경0·GB10 반환 backend 수용이 아니다.
+
+다음 P1-O3/R2-A는 기존 원래 pidfd/process cut의 UserView에 동일 decoded Raw/lineage 객체와 cut 이후 invocation으로 Root 관측을 선별 연결하고 이전/helper·다른 batch/capture·동일 PID·holder 상실을 거절하는 시험이다. 그 뒤 backing/전체 FD-VMA·GSP completion/독립 end/fence 및 승인된 새 대상의 물리/제어/예산 분리→실제 LWS/GPU 비영 중앙 정산·지원 다중노드/P2 live→P3 운영 공동 복구/동시·in-flight·최종 전수/runbook/RC다. 새 설치/tenant/SQL·미지원 hook/ALL/서비스 중지 반복·승인 재질문으로 대체하지 않으며 첫 배포판 미완료다.
+
+## v0.829 후속 이력 — 승인 방향 구현·미지원 hook 제외·다음 P1
 
 [구현/분리 설계·실제 미적격·다음 개발/시험](../../design/gb10-locked-client-candidate.md) · [검증](../../evidence/gb10-locked-client-candidate-2026-10-23.json).
 

@@ -88,6 +88,10 @@ def test_original_S1_Raw_publisher_API_and_archive_keep_exact_Root_frames(delive
     original = history.recorder._entry(ROOT_FREE_MODE)["raw"]
     assert history.last_root_free and history.last_user_task_view
     root = history.last_root_free.roots[0]
+    assert root.lineage is not None
+    assert root.lineage.source.private_generation == root.source_private_generation
+    assert root.lineage.stored_OS_info.private_generation == root.client_private_generation
+    assert not root.lineage.process_birth_verified and not root.lineage.physical_authority
     assert root.matched_responses[0] is history.last_root_free.copies[1]
     assert root.typed_response_observed and root.expected_consumer_observed
     assert root.successful_consumed_response_observed

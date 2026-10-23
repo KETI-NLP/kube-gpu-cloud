@@ -1,0 +1,66 @@
+{
+  "base_commit": "40fc9ce8a330010a2ddf3d6e09dc6b5b1d4c41dc",
+  "schema": 64,
+  "scope": "P1-O3/R2-A: same original committed Root-Free Raw task/private-file/native-reference provenance",
+  "implementation": {
+    "modified_agent_modules": 1,
+    "new_TEST_files": 1,
+    "extended_existing_S1_delivery_TEST_files": 2,
+    "new_native_hooks_sensor_reads_or_scope_grants": 0,
+    "new_wire_profile_API_SQL_or_accountant": false,
+    "same_Raw_invocation_epoch_generations_only": true,
+    "numeric_PID_handle_or_cross_batch_join": false,
+    "wake_initiator_chain_is_not_Unix_inheritance_proof": true,
+    "unknown_OS_info_birth_kept_None": true,
+    "native_private_and_firmware_clock_domains_preserved": true,
+    "existing_unresolved_reasons_and_false_authority_preserved": true,
+    "original_Raw_signature_timestamp_transport_unchanged": true,
+    "S1_COMMIT_before_derived_view": true
+  },
+  "related": {
+    "files": 7,
+    "collected": 124,
+    "executed": 124,
+    "passed": 124,
+    "new": 18,
+    "existing": 106,
+    "phases": 372,
+    "junit_seconds": 893.263,
+    "failed": 0,
+    "errors": 0,
+    "skipped": 0,
+    "warnings": 4,
+    "original_pytest_exit": 0,
+    "original_driver_exit": 0,
+    "source_files_unchanged": 4038,
+    "fresh_tmp_PostgreSQL_teardown_passed_and_pidfiles_zero": true,
+    "synthetic_kernel_GPU_OCI_and_source": true,
+    "actual_local_API_mTLS_archive_and_new_decoder_process": true,
+    "actual_pilot_physical_or_accounting_authority": false
+  },
+  "excluded_candidate": {
+    "collected": 35,
+    "passed": 34,
+    "failed": 1,
+    "reason": "TEST expected no native retirement although its original synthetic Raw contained explicit native Free; expectation corrected without weakening decoder",
+    "original_records_preserved_and_not_added": true
+  },
+  "whole": {"collected": 0, "executed": 0},
+  "actual_cluster": {
+    "runs_or_mutations": 0,
+    "old_unsupported_hooks_retried": 0,
+    "DB149_Unknown180_requeried": false,
+    "new_wheel_image_install_or_rollout": 0,
+    "physical_or_fence_or_accounting_authority": false
+  },
+  "audit": {
+    "path": "/tmp/gp-root-lineage-final.k33nYbsf/audit-result.json",
+    "sha256": "e963d1f5dab3ea2a4bb5a5290625175202847f47e1eeee858cd39dbfdee0153a",
+    "raw_references": 1689,
+    "initial_failed_references": 5,
+    "prior1478_and_tools161_preserved": true
+  },
+  "next": "Same-original pidfd/process-cut UserView Root selection with decoded-Raw identity and after-cut invocation checks; then independent backing/FD-VMA/GSP/end/fence and approved physical/control/budget isolation, actual nonzero LWS/GPU accounting/multinode/P2 live and P3 recovery/full regression/RC",
+  "GB10_release_backend_accepted": false,
+  "first_release_complete": false
+}

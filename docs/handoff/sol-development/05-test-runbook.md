@@ -1,6 +1,14 @@
 # 05 — 개발·시험·빌드·증거 기록 실행 안내
 
-## v0.829 후속 현재 — GB10 순회 후보·관련321/실제 지점 미적격
+## v0.829 후속 현재 — 원래 Root 계보·관련124
+
+[구현·시험 의미·다음 작업](../../design/original-root-lineage.md) · [검증](../../evidence/original-root-lineage-2026-10-23.json).
+
+`/tmp/gp-root-lineage-final.k33nYbsf` 관련7파일124수집/124실행/124통과(신규18/기존106)·372phase·JUnit893.263초·실패/오류/skip0·경고4(Starlette2/멀티스레드 fork2)·원래 pytest/driver exit0다. source4038 전후 일치·새 /tmp fixture teardown 성공/pidfile0·감사e963d1f5/raw1689/직전1478·도구161 보존이다. 초기35수집/34통과/1시험 기대값 실패는 보존/합산0이다. 해당 합성 Raw에 실제로 있던 native Free interval을 Unix close와 혼동한 기대값만 고쳤으며 제품 gate 완화0다. 전체 프로젝트 수집/실행0·35DB 접촉0이다.
+
+새18은 task/wake-chain·file/epoch 분리·동일 TGID의 다른 thread·unknown/없는 close·각 clock/권위 분리와 실제 새 process 해석이다. 기존 S1/로컬 API/mTLS/archive·CAS/응답/ACK 유실·동시 중복·철회·키 없는 재시작/Credit 보존도 회귀했다. GPU/kernel/source는 합성이며 actual pilot 수용0이다. 다음은 원래 process cut UserView에 동일 decoded Raw/cut 이후 Root만 연결하는 실패/재시작 시험과 독립 backing/FD-VMA/GSP/end/fence·구체 위험 분리다.
+
+## v0.829 후속 이력 — GB10 순회 후보·관련321/실제 지점 미적격
 
 [구현·한계·다음 개발/시험](../../design/gb10-locked-client-candidate.md) · [검증](../../evidence/gb10-locked-client-candidate-2026-10-23.json).
 

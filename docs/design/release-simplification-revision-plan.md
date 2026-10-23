@@ -1,6 +1,12 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
-## v0.829 후속 현재 — 승인 방향 구현 착수·실제 미적격을 숨기지 않음
+## v0.829 후속 현재 — 새 관측기 없이 기존 S1 계보 연결
+
+[구현·의미·다음 개발/시험](original-root-lineage.md) · [검증](../evidence/original-root-lineage-2026-10-23.json).
+
+원래 Root/task/private-file/native-reference를 같은 Raw에서 파생 연결했다. 새 hook/원문/profile/API/SQL/회계·전역 gate0·기존 S1 COMMIT/전송/archive/ACK/Credit 경로 재사용·관련124통과(신규18)/전체0다. native Free와 Unix close/firmware 완료를 혼동한 초기 기대값 실패를 보존하고 각각 분리했다. 실제 GPU 수용으로 표시하지 않는다. 다음은 원래 pidfd/process cut UserView의 동일 Raw/cut 이후 Root 선별과 독립 backing/FD-VMA/GSP/end/fence·승인된 물리/제어/예산 분리다. 미지원 hook/ALL/서비스 중지·동일 방향 승인 요청을 반복하지 않으며 첫 배포판 미완료다.
+
+## v0.829 후속 이력 — 승인 방향 구현 착수·실제 미적격을 숨기지 않음
 
 [후보 구현·실제 지점 적격성·분리 설계·다음 작업](gb10-locked-client-candidate.md) · [검증](../evidence/gb10-locked-client-candidate-2026-10-23.json).
 

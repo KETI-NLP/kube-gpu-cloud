@@ -16,6 +16,38 @@ from gpu_platform_agent.runtime_rm_cleanup_probe import check
 
 
 @dataclass(frozen=True, repr=False)
+class FileLineage:
+    private_generation: tuple[str, int]
+    birth_task_generation: tuple[str, int]
+    birth_task_start_boottime_ns: int
+    relation_to_invoking_task: str
+    private_cleanup_return_observed: bool
+
+
+@dataclass(frozen=True, repr=False)
+class RootLineage:
+    """Same Raw's observed edges, NOT Unix inheritance/delegation closure.
+
+    Task lineage, private-file cleanup and native reference retirement have
+    different clocks. Never compare those counters or equate native retirement
+    with a matched firmware response, backing release or a physical return.
+    """
+
+    invoking_task_generation: tuple[str, int]
+    invoking_task_start_boottime_ns: int
+    source: FileLineage | None
+    stored_OS_info: FileLineage | None
+    native_client_interval: tuple[int, int | None] | None
+    native_reference_generations: tuple[tuple[str, int], ...]
+    native_retirement_unobserved: tuple[tuple[str, int], ...]
+    process_birth_verified: bool = field(default=False, init=False)
+    complete_Unix_FD_lifetime: bool = field(default=False, init=False)
+    firmware_completion_verified: bool = field(default=False, init=False)
+    physical_authority: bool = field(default=False, init=False)
+    accounting_eligible: bool = field(default=False, init=False)
+
+
+@dataclass(frozen=True, repr=False)
 class RootObservation(outer.RootBinding):
     """Same Raw's matched RX observations, not complete Root/firmware retirement.
 
@@ -24,6 +56,7 @@ class RootObservation(outer.RootBinding):
     """
 
     matched_responses: tuple[free.Observation, ...] = field(default=(), repr=False)
+    lineage: RootLineage | None = field(default=None, repr=False)
 
     @property
     def typed_response_observed(self) -> bool:
@@ -39,6 +72,75 @@ class RootObservation(outer.RootBinding):
             row.expected_consumer_observed and row.rpc_result == row.parameter_status == 0
             for row in self.matched_responses
         )
+
+
+def _lineages(context_inventory):
+    """Derive only from the context decoder's original successful replay.
+
+    No PID/handle joins, caller Root labels, previous batch or restart state.
+    The same private generation is the same node for both observed routes;
+    different files born in the same task remain distinct generations.
+    """
+    check(type(context_inventory) is context.Inventory)
+    policy = context_inventory.original.original.original
+    lineage = policy.original.lineage
+    tasks = {t.generation: t for t in lineage.tasks.tasks}
+    files = {f.generation: f for f in context_inventory.original.files}
+    refs = policy.allocations.references
+
+    def ancestors(generation):
+        epoch, n = generation
+        result: set[tuple[str, int]] = set()
+        for _ in range(len(tasks)):
+            parent = lineage.initiators[n - 1]
+            check(type(parent) is int and 0 <= parent < n)
+            if parent == 0:
+                return result
+            n = parent
+            result.add((epoch, n))
+        check(False)
+
+    result = {}
+    for root in context_inventory.roots:
+        invoker = root.invoking_task_generation
+        check(tasks[invoker].start_boottime_ns == root.invoking_task_start_boottime_ns)
+        invoker_ancestors = ancestors(invoker)
+        # Cache within this Root only: relationship is relative to its invoker.
+        bound_files = {}
+        for token in (root.source_private_generation, root.clientOSInfo_private_generation):
+            if token is None or token in bound_files:
+                continue
+            original = files[token]
+            born = original.birth_task_generation
+            relation = (
+                "same-observed-task"
+                if born == invoker
+                else "on-invoker-wake-initiator-chain"
+                if born in invoker_ancestors
+                else "invoker-on-file-birth-wake-initiator-chain"
+                if invoker in ancestors(born)
+                else "other-observed-task"
+            )
+            bound_files[token] = FileLineage(
+                token,
+                born,
+                tasks[born].start_boottime_ns,
+                relation,
+                original.cleanup_returned is not None,
+            )
+        client = [c for c in refs.clients if c[0] == root.invocation[1]]
+        check(len(client) <= 1)
+        owned = tuple(r for r in refs.references if r[1] == root.invocation[1])
+        result[root.invocation] = RootLineage(
+            invoker,
+            root.invoking_task_start_boottime_ns,
+            bound_files.get(root.source_private_generation),
+            bound_files.get(root.clientOSInfo_private_generation),
+            None if not client else (client[0][1], client[0][2]),
+            tuple((root.invocation[0], r[0]) for r in owned),
+            tuple((root.invocation[0], r[0]) for r in owned if r[6] is None),
+        )
+    return result
 
 
 @dataclass(frozen=True, repr=False)
@@ -71,6 +173,7 @@ def decode(projection, scope, *, current):
     close_spans, missing_inner = inner.tables(fs[24], fs[25], files, scope, current=current)
     outer_spans, missing_outer = outer.tables(fs[26], fs[27], files, scope, current=current)
     bindings = outer.bindings(outer_spans, original)
+    lineages = _lineages(original)
     copies, receipts, unresolved = free.records(
         fs[28:], scope, original, outer_spans, close_spans, current=current
     )
@@ -91,6 +194,7 @@ def decode(projection, scope, *, current):
                 and row.private_generation
                 in {binding.source_private_generation, binding.client_private_generation}
             ),
+            lineages[binding.invocation],
         )
         for binding in bindings
     )

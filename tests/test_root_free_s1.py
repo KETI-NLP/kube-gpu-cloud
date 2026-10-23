@@ -70,6 +70,13 @@ def test_Root_Free_decodes_only_same_original_COMMIT_with_real_dispatch_current(
     raw = s.retain(expected_head=s.recorder.journal.state()["head"])
     assert s.last_root_free.copies[1].expected_consumer_observed
     root = s.last_root_free.roots[0]
+    assert root.lineage is not None
+    assert (
+        root.lineage.invoking_task_generation
+        == s.last_client_context.roots[0].invoking_task_generation
+    )
+    assert root.lineage.source.private_generation == root.source_private_generation
+    assert not root.lineage.physical_authority
     assert root.matched_responses[0] is s.last_root_free.copies[1]
     assert root.successful_consumed_response_observed
     assert not root.firmware_completion_verified and not root.physical_authority
@@ -82,6 +89,7 @@ def test_Root_Free_decodes_only_same_original_COMMIT_with_real_dispatch_current(
     prior = list(sensor[1])
     assert s.retain(expected_head="0" * 64) == raw and sensor[1] == prior
     assert len(seen) == 2
+    assert seen[0].roots[0].lineage == seen[1].roots[0].lineage
     s.close(reason="Planned", expected_head=s.recorder.journal.state()["head"])
 
 

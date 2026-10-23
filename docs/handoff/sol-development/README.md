@@ -1,6 +1,12 @@
 # GPT-5.6-Sol High 개발 인계서
 
-## v0.829 후속 현재 — 승인 방향 착수·GB10 후보 구현/실제 미적격
+## v0.829 후속 현재 — 원래 Root/task/file/reference 연결
+
+[구현·검증·다음 개발/시험](../../design/original-root-lineage.md) · [증거](../../evidence/original-root-lineage-2026-10-23.json).
+
+한 원래 S1 Raw의 Root/task/private-file/native reference를 기존 COMMIT 뒤 decoder에 파생 연결했다. 새 hook/Raw/profile/API/SQL/회계/권위0·원문/Gap·native/private/firmware 관측 분리·관련124수집/실행/통과(신규18)/전체0다. 새 /tmp fixture 정리·실제 cluster/제품/Unknown 변경0·GB10 반환 backend 미수용이다. 다음은 원래 pidfd/process cut UserView의 동일 Raw/cut 이후 Root 선별과 backing/전체 FD-VMA·GSP completion/독립 end/fence 및 승인된 물리/제어/예산 분리다. 실제 LWS/GPU 비영 정산·다중노드/P2 live·P3 운영/최종 전수/RC와 **첫 배포판은 미완료**다.
+
+## v0.829 후속 이력 — 승인 방향 착수·GB10 후보 구현/실제 미적격
 
 [구현·분리 설계·실제 경계·다음 개발/시험](../../design/gb10-locked-client-candidate.md) · [검증](../../evidence/gb10-locked-client-candidate-2026-10-23.json).
 

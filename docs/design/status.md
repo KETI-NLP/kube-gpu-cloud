@@ -1,4 +1,12 @@
-# v0.829 후속 현재 — 승인 방향 착수·GB10 client 후보 구현/실제 미적격
+# v0.829 후속 현재 — 원래 Root/task/file/reference 파생 연결·관련124
+
+[구현·관측 경계·실패 보존·다음 개발/시험](original-root-lineage.md) · [검증](../evidence/original-root-lineage-2026-10-23.json).
+
+같은 원래 S1 Raw의 Root 호출/task·source/stored OS-info private birth·native client/reference interval을 연결했다. 새 hook/수집·wire/API/SQL/회계/권위0·원문/서명/Gap 보존·기존 COMMIT 뒤 decoder 경로 재사용이다. native Free·private cleanup·firmware 응답을 합치지 않는다. 관련7파일 **124수집/124실행/124통과**(신규18)·전체0·source4038 동일·원래 exit0·새 /tmp fixture teardown 성공이다. 초기35/34통과/1기대값 실패는 보존/합산0·실제 cluster/제품 변경0·GB10 반환 backend 수용은 아니다.
+
+다음 P1-O3/R2-A는 기존 원래 pidfd/process cut의 UserView에 **동일 decoded Raw/lineage 객체·cut 이후 Root invocation**만 선별 연결하고 helper/이전 cut·다른 batch/capture·동일 PID·holder 상실 거절을 시험한다. 이어 backing/전체 FD-VMA·GSP completion/독립 end/fence와 승인된 대상의 물리/제어/예산 분리→실제 LWS/GPU 비영 정산·지원 다중노드/P2 live→P3 운영 복구/동시·in-flight·최종 전수/runbook/RC다. 미지원 hook/ALL/서비스 중지·동일 방향 재승인을 반복하지 않으며 **첫 배포판 미완료**다.
+
+# v0.829 후속 이력 — 승인 방향 착수·GB10 client 후보 구현/실제 미적격
 
 [구현·실제 지점 확인·분리 설계·다음 개발/시험](gb10-locked-client-candidate.md) · [검증](../evidence/gb10-locked-client-candidate-2026-10-23.json).
 
