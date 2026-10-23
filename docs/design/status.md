@@ -1,4 +1,16 @@
-# v0.829 후속 현재 — ARM891 실제 설치·부모 정리 후 clone 생존/exit86 수용
+# v0.829 후속 현재 — NVML 반환 적격성 누락 보정·관련406
+
+[필수 backend 공백·구현/실제 경계·다음 개발/시험](nvml-physical-architecture-eligibility.md) · [검증](../evidence/nvml-physical-architecture-eligibility-2026-10-23.json).
+
+공식 process-detail API의 Hopper 이후 적용 범위를 확인하지 않던 누락을 보정했다. 현 NVML v1 backend는 정확 int9/10만 적격 후보로 두고 원래 library/함수/ABI·같은 handle의 ALL 전후 architecture/current를 재검사한다. 미지원/unknown/출력 미기입·변경/권한 상실은 같은 session 정리 뒤 거절한다. API 실패는 기존 닫힌 숫자 status만 전달하며 v2 관측/RM 진단·wire/SQL/API/기존 중앙 usage/release·원장/Credit은 유지한다. **이 보정은 아직 개발 소스에만 있고 실제 ARM891/중앙image에는 미설치**다.
+
+실제38명령exit0·원래 읽기session exit0에서 Spark580.178.04/architecture10과 TITAN610.43.02/architecture6, 현재 UID/boot/helper·parent/Secret/core4를 확인했다. Spark library SHA73708070은 기존 ALL3 입력 거절 분석과 같다. 이번 ALL 재호출/새 실행·compute/reset·source/S1/Raw·host/DB 쓰기0이며 새 Credit 잔액 조회0이다. TITAN의 과거 ALL 호출 성공만으로 이 backend의 완전한 반환 적격성을 인정하지 않는다. 이것은 TITAN 학습 자체의 불가능이나 H200만의 필수 지정이 아니다. 현재 두 GPU로 NVML v1 반환 경로가 완결됐다고 할 수 없고, 단독 VMA 진단을 더 늘려도 이를 대신하지 못한다.
+
+보정 전4수집/4실행/4실패를 재현했고, 안정화 후11전체파일 **406수집/406실행/406통과**(신규46/1218phase/원래exit0·JUnit347.236초·경고3)다. 실제 로컬 exec/TEST NVML·현재성/전후 변경·기존 preclose/physical/중앙 raw 경계를 회귀했으며 양성은 TEST다. 새 /tmp PG fixture의 teardown·디렉터리 잔여0, Ruff6/format6/mypy3/diff 통과·시험 중 source4128 동일·검토 감사89참조다. 전체 프로젝트 수집/실행0·과거475/초기4 합산0·보존35DB/SQL001..064/lock/원본11/동결45/역사 원문/Unknown·Credit·slot/source365 보존이다.
+
+다음 **P1-O3/R2**의 우선순위는 현재 driver/device의 **적격 독립 반환 backend**다. 공급자가 보장하는 경로 또는 allocation/end/fence·공유/위임·FD/VMA·지연 완료까지 닫는 동등한 생산자를 확정·구현·검증해야 한다. 부분 목록 합집합·RM quiet·추가 reset·권한 재요구로 치환하지 않는다. 현재 두 GPU/실제 다중노드 목표를 줄이지 않는다. 그 뒤 보정 포함 공식 산출물·정상 admission/원래 source·FD 창에서 같은 실행 S1/Raw/archive/headACK/유실·재전송·재시작/current·적격 물리 증거/비영 GPU 중앙 정산·다중노드→동일P2→P3 실제 무결성/공동 복구/RPO-RTO/최종 전체 회귀/RC다. Unknown을 SQL/timeout/새 프로젝트로 우회하지 않으며 **첫 배포판 미완료**다.
+
+# v0.829 후속 이력 — ARM891 실제 설치·부모 정리 후 clone 생존/exit86 수용
 
 [실제 설치/단회 검사·다음 개발/시험](owned-vma-clone-actual.md) · [검증](../evidence/owned-vma-clone-actual-2026-10-23.json).
 

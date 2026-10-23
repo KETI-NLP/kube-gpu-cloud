@@ -1,6 +1,12 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
-## v0.829 후속 현재 — ARM891 설치/실제 clone 완료·다음 원래 source 연결
+## v0.829 후속 현재 — NVML 적용 범위 누락 보정·필수 backend 우선
+
+[현재 driver/device 적격성·406 회귀·다음 개발/시험](../../design/nvml-physical-architecture-eligibility.md) · [검증](../../evidence/nvml-physical-architecture-eligibility-2026-10-23.json).
+실제 metadata에서 Spark arch10/R580·TITAN arch6/R610을 확인했다(38명령exit0/ALL 재호출0). API 성공만으로 문서 적용 범위 밖 GPU를 완전한 반환 inventory로 채택하던 누락을 FIRST v3/실제 생산자에서 보정했다.9/10 전후 동일성·current/함수 신원·미기입/오류 거절을 추가하고 진단/v2·중앙 회계를 유지했다. 보정 전4실패→안정 후11전체파일406수집/실행/통과(신규46/경고3)·새/tmp PG 정리·정적 통과다. 새 guard 미설치·전체0·과거475 합산0·새 사용자/source/정산 수용0이다.
+다음 **P1-O3/R2**는 단독 VMA/공급 반복보다 **현재 driver/device에 적격인 독립 반환 backend**의 확정·구현·검증이다. Spark의 기존 exact R580 ALL3 거절·TITAN의 현 NVML v1 미적격을 권한/추가 reset/부분 목록/RM quiet로 덮지 않는다. 현재 두 GPU/실제 다중노드 목표는 줄이지 않는다. 그 뒤 보정 포함 공식 산출물·정상 admission/원래 source FD 창→같은 실행 S1/Raw/archive/headACK/유실·재전송·재시작/current·적격 end/fence/비영 GPU 중앙 정산·다중노드→동일P2→P3 복구/최종 전체 회귀/RC다. Unknown 우회/모든 역사Unknown=0의 새 종료 조건0·**첫 배포판 미완료**다.
+
+## v0.829 후속 이력 — ARM891 설치/실제 clone 완료·다음 원래 source 연결
 
 [실제 설치/검사/잔여](../../design/owned-vma-clone-actual.md) · [검증](../../evidence/owned-vma-clone-actual-2026-10-23.json).
 보정 후보891을 기존 승인 범위의 새 prefix9f9ca35e에 공식 단회 비활성 설치했다. ARM CLI27/artifact45/payload891 SHA·원래29개 prefix 보존·임시UID2정리·제품5개 보존을 확인했다. 실제 자기16KiB CPU VMA clone은 부모 Unmap/root/FD 정리 뒤 자식 생존→release/exit86·FD3→3·외부exit0이다. 현재 source/S1/callback/physical/정산 수용과 구분하며 완료 설치/자기 probe는 반복하지 않는다.

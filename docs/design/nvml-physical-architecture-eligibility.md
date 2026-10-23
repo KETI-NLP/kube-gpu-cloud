@@ -1,0 +1,99 @@
+# NVML 반환 backend의 아키텍처 적격성 누락 보정
+
+2026-10-23 · 기준 `b4a6b0f20794c20b33b5a85439a6d033ba41fd16` · v0.829 후속 · schema064.
+[검증](../evidence/nvml-physical-architecture-eligibility-2026-10-23.json) · [현재 상태](status.md).
+
+## 같은 진단을 반복하지 않고 확인한 필수 공백
+
+직전의 실제 CPU VMA clone 성공은 부모와 자식 수명을 구분한 것이지 완전한 GPU 반환 backend가 아니다.
+현재 backend의 필수 API 전제를 대조하다가 **아키텍처 적격성 검사 누락**을 확인했다.
+[NVIDIA process-detail API 문서](https://docs.nvidia.com/deploy/nvml-api/latest/api/group__nvmlDeviceQueries.html#nvmlDeviceGetRunningProcessDetailList)는
+Hopper 이후의 fully supported device를 적용 대상으로 설명한다. 이전에 보관한
+[정확 R580 header](https://github.com/NVIDIA/nvidia-settings/blob/580.178.04/src/nvml.h)에도 같은 조건이 있고,
+Turing=6/Hopper=9/Blackwell=10 상수를 확인했다. 현재 코드는 mode3 호출 성공만 확인하고 이 전제를
+검사하지 않았다. **문서 범위 밖의 실제 호출 성공은 완전한 inventory 적격성 증명이 아니다.**
+
+이는 모든 Turing GPU의 학습이 불가능하다는 판단이나 제품의 지원 목표를 자동 축소하는 변경이 아니다.
+현재 NVML v1 반환 backend를 무엇으로 수용할 수 있는지의 경계다. Hopper/H200 하나를 필수 장비로
+새로 지정한 것도 아니다. Blackwell도 적격 후보지만 아키텍처만 맞는다고 ALL/API·현재성·독립 end/fence가
+확보되지는 않는다. 새로운 진단 profile을 추가하거나 RM 진단을 물리 권위로 승격하지 않는다.
+
+## 실제 현재 메타데이터 — ALL 재호출 없음
+
+같은 승인 두 노드의 현재 subject/cluster/namespace·node UID/boot·helper UID/spec/container 상태·exec
+권한과 완료 parent/Secret/core4를 대조했다. 설치된 root-owned NVML 파일 신원/SHA를 확인하고 별도
+helper exec에서 version/count/architecture만 읽어 원래 metadata session을 닫고 종료했다.
+
+| 현재 노드 | 실제 driver | 실제 architecture | 현재 NVML v1 판단 |
+| --- | --- | --- | --- |
+| Spark/GB10 | 580.178.04 | 10/Blackwell | 아키텍처 후보. 정확 library의 기존 ALL3 거절은 여전히 별도 미해결 |
+| workstation1/TITAN RTX | 610.43.02 | 6/Turing | 해당 API의 입증된 적용 범위 밖. 과거 ALL readable을 release 적격성으로 채택하지 않음 |
+
+Spark의 실제 library SHA `7370807084c21b4a71a8a3b8a4877547975800c1ef1a933b31b3e0ed9e01c53b`는
+[기존 exact R580 입력 분기 증거](current-arm-r580-mode-diagnosis.md)와 같다. 그 증거는 같은 bytes의
+mode>2 거절을 분석한 것이며, 이번에 ALL을 다시 호출하거나 새 동적 branch trace를 얻은 것은 아니다.
+TITAN library SHA는 `2dc828b3f5027f98e05c7607c1d8129d11bd28de4c2091c5cd7e32dbc21ec172`다.
+실제38명령/원래 session35364 exit0·전후 source4128 동일이다. 새 source/S1/Raw·관측 key/export·
+사용자 GPU 실행/compute/reset·host/배포/DB 변경0이며 NVML 내부 metadata 초기화 효과를 GPU 반환으로
+해석하지 않는다. 이번 중앙 Credit 잔액은 새로 조회하지 않았다. 직전 Unknown180/quota2/2는 마지막
+확인 이력이며 이번 작업에서 이를 변경하거나 새 사용자 실행을 발행하지 않았다.
+
+[현재 Spark 공식 release 표](https://docs.nvidia.com/dgx/dgx-spark/release-notes.html)는
+DGX OS7.6.0/driver580.178.04/kernel7.0.0-1019를 제시한다.
+[공식 update 안내](https://docs.nvidia.com/dgx/dgx-spark/os-and-component-update.html)는 Dashboard를
+권장 경로로 설명한다. [별도 datacenter archive](https://developer.nvidia.com/datacenter-driver-archive)의
+580.196.07 등 존재만으로 Spark 호환성/ALL 지원을 추정하지 않는다. OS 재업그레이드·수동610 교체·
+apt purge·서비스 중지/reset을 실행하거나 이 문서의 명령을 작업 승인으로 해석하지 않는다.
+
+## 구현 계약
+
+- `gpu_platform_evidence.runtime_gpu_driver.physical_architecture`가 **정확한 int9/10**만 이 backend의
+  현재 적격 후보로 허용한다. bool/문자열/음수/unknown/future ordinal을 변환·범위 비교로 채택하지 않는다.
+- `OriginalGPUDriverInventory`가 고정된 `nvmlDeviceGetArchitecture` 함수/ABI를 원래 library/FD/함수
+  신원 검사에 포함한다. 같은 handle의 ALL 전후 architecture를 읽고 적격성·동일성을 확인한 후에만
+  inventory를 반환한다. 성공해도 출력 포인터를 쓰지 않은 경우는 sentinel로 거절한다.
+- 공식 FIRST v3 사전검사도 ALL 전후 같은 검사를 수행하며 첫 architecture 읽기 뒤 current를 재검사해
+  철회 후 ALL 호출을 막는다. API 실패는 기존 고정 operation/숫자 status로만 전달한다.
+  fresh exec의 기존 정리/응답 한도·원래 child 회수·권한/FD 검사는 그대로다.
+- RM 진단과 v2 관측 전용 경로에는 이 NVML 전제를 덧붙이지 않는다. 진단을 release로 쓰지 못하는
+  기존 경계는 유지한다. inventory/preclose/Raw의 wire shape·SQL/API·usage/release·원장/Credit 변경0이다.
+  보존 raw replay에 현재 architecture를 삽입하거나 과거 서명을 재작성하지 않는다.
+
+## 실패·경쟁·재시작 시험과 검토
+
+생산 보정 전 TEST ELF에서 legacy6/8의 ALL 성공을 잘못 수용하는 **4수집/4실행/4실패**를 재현했다.
+보정/형식 안정화 뒤 관련11개 전체 파일 **406수집/406실행/406통과**(신규46),1218phase,
+JUnit347.236초·원래 pytest/driver exit0·실패/오류/skip0·경고3이다. 최초 감사의 경고2 집계 누락은
+stdout의 실제3으로 별도 검토 감사에서 고쳤고 원본 감사/시험을 덮어쓰거나 재실행하지 않았다.
+미지원/unknown/future ID·출력 미기입·API error·함수 교체·전후 architecture 변경·현재 권한 상실·
+새 호출 재검사·실제 로컬 exec/FD 정리와 기존 v2/v3/physical/preclose/중앙 raw 거절 경계를 회귀했다.
+
+실행 파일은 `test_runtime_gpu_driver`, `test_runtime_first_driver_probe`, `test_runtime_first_driver_process`,
+`test_first_release_required_boundaries`, `test_runtime_first_observation_preflight`,
+`test_runtime_first_vma_preflight`, `test_runtime_gpu_preclose_driver`, `test_runtime_gpu_preclose_contract`,
+`test_runtime_gpu_physical_fact`, `test_runtime_gpu_host_execution`, `test_runtime_gpu_host_execution_stages`의
+11개 전체 `.py` TEST 파일이다. 로컬 C/NVML·kernel/physical 양성은 TEST이며 실제 GPU 반환이 아니다.
+API/PG 회귀는 기존 conftest의 새 `/tmp` session fixture를 사용했고 teardown이 통과했으며 해당
+fresh PG 디렉터리 잔여0을 확인했다. 원래 PG PID를 별도 관측했다고 주장하지 않는다.
+보존35DB 접근/시작/migrate0·전체 프로젝트 수집/실행0·과거475 합산0이다.
+Ruff6파일/format-check6파일·mypy3모듈·diff가 통과했고 최종 시험 중 source4128 SHA가 동일했다.
+검토 감사89참조/SHA는 연결된 증거에 기록했다.
+마무리 검토에서 그89개 참조의 바이트/SHA·추가 상대 링크20개·JSON/diff를 검증했다.
+최종 시험 manifest4128파일 중 문서8개만 이후 달라졌고 제품/TEST 포함 나머지4120개는 같으며,
+새2파일도 설계/증거뿐이다. 문서 편집 뒤 시험을 재실행하거나 새 통과 수를 더하지 않았다.
+
+## 미완료 조건과 다음 개발·시험
+
+**새 gate는 개발 소스에만 있고 실제 ARM891/중앙image에는 아직 설치되지 않았다.** 해당 설치를 새
+적격성 검사 통과로 표시하지 않는다. 무엇보다 현재 두 GPU를 기존 NVML v1만으로 수용하는 경로는
+충족되지 않았다. 추가 Kubernetes 권한·reader 갱신·단독 VMA 진단 반복으로 이 공백을 닫을 수 없다.
+
+다음 **P1-O3/R2 필수 backend 적격성**은 현재 driver/device에 대해 공급자가 보장하는 경로 또는
+allocation/end/fence·공유/위임·FD/VMA·지연 완료를 모두 닫는 동등한 독립 생산자를 확정·구현·검증하는
+것이다. 단순 부분 목록 합집합·RM quiet·reset 재시도·API 부재로 대체하지 않는다. 현재 두 GPU 지원과
+실제 다중노드 목표를 삭제하거나 CPU만의 첫 배포판으로 축소하지 않는다.
+그 다음 정상 admission/원래 source·FD 전향 실행창에서 보정 포함 공식 산출물·같은 실행 S1/Raw/
+archive/headACK/유실·재전송·재시작/current·적격 물리 증거/비영 GPU 중앙 정산·다중노드를 수용해야 한다.
+Unknown을 timeout/SQL/새 프로젝트로 우회하지 않고 모든 역사 Unknown=0도 새 종료 조건으로 삼지 않는다.
+동일 설치P2·P3 실제 무결성/공동 복구/RPO-RTO·동시/in-flight/최종 전체 회귀/RC는 남는다.
+**첫 배포판 미완료**다.

@@ -19,6 +19,7 @@ import time
 from gpu_platform_agent.runtime_gpu_driver import _Detail, _library_sha256, _Process
 from gpu_platform_agent.scoped_runc import opened
 from gpu_platform_evidence import canonical
+from gpu_platform_evidence.runtime_gpu_driver import physical_architecture
 from gpu_platform_evidence.runtime_gpu_driver import physical_declaration as declaration
 
 PROFILE = "gpu-platform-first-nvml-all-readability/v1"
@@ -30,6 +31,7 @@ NVML_CALLS = frozenset(
         "nvmlSystemGetDriverVersion",
         "nvmlDeviceGetCount_v2",
         "nvmlDeviceGetHandleByIndex_v2",
+        "nvmlDeviceGetArchitecture",
         "nvmlDeviceGetRunningProcessDetailList",
     }
 )
@@ -352,6 +354,7 @@ def probe(value, expected_scope, current):
             ("nvmlSystemGetDriverVersion", (ctypes.c_char_p, U)),
             ("nvmlDeviceGetCount_v2", (P(U),)),
             ("nvmlDeviceGetHandleByIndex_v2", (U, P(H))),
+            ("nvmlDeviceGetArchitecture", (H, P(U))),
             ("nvmlDeviceGetRunningProcessDetailList", (H, P(_Detail))),
         ]
         functions = {}
@@ -384,6 +387,13 @@ def probe(value, expected_scope, current):
                     functions["nvmlDeviceGetHandleByIndex_v2"](index, ctypes.byref(handle)),
                 )
                 check(handle.value)
+                architecture = U(2**32 - 1)
+                nvml_ok(
+                    "nvmlDeviceGetArchitecture",
+                    functions["nvmlDeviceGetArchitecture"](handle, ctypes.byref(architecture)),
+                )
+                physical_architecture(architecture.value)
+                original()  # Revocation during the eligibility query cannot authorize ALL.
                 array = (_Process * 4096)()
                 body = _Detail(ctypes.sizeof(_Detail) | (1 << 24), 3, 4096, array)
                 nvml_ok(
@@ -396,6 +406,15 @@ def probe(value, expected_scope, current):
                     and body.count <= 4096
                 )
                 check(ctypes.addressof(body.processes.contents) == ctypes.addressof(array))
+                after_architecture = U(2**32 - 1)
+                nvml_ok(
+                    "nvmlDeviceGetArchitecture",
+                    functions["nvmlDeviceGetArchitecture"](
+                        handle, ctypes.byref(after_architecture)
+                    ),
+                )
+                physical_architecture(after_architecture.value)
+                check(after_architecture.value == architecture.value)
                 original()
             after = U()
             nvml_ok(

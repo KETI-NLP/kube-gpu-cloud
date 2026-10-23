@@ -1,6 +1,12 @@
 # GPT-5.6-Sol High 개발 인계서
 
-## v0.829 후속 현재 — 실제 ARM891 설치·clone 수명 수용
+## v0.829 후속 현재 — NVML 아키텍처 적격성 누락 보정
+
+[실제 조건·406 회귀·남은 backend](../../design/nvml-physical-architecture-eligibility.md) · [검증](../../evidence/nvml-physical-architecture-eligibility-2026-10-23.json).
+FIRST v3/생산자가 API 적용 범위를 검사하지 않던 누락을 architecture9/10·ALL 전후/current/함수 신원 검사로 보정했다. 보정 전4실패·안정 후11전체파일406수집/실행/통과(신규46)·정적/새/tmp PG 정리를 확인했다. 실제 metadata38명령exit0·Spark arch10/R580·TITAN arch6/R610이며 이번 ALL/새 GPU/source/S1/정산 수용0·새 guard 미설치·전체0이다.
+다음 P1-O3/R2는 현재 driver/device의 적격 독립 반환 backend 확정·구현·검증이다. 단독 VMA/공급 반복·부분 census·권한 추가/추가reset으로 대체하지 않는다. 현재 두 GPU/다중노드 목표를 유지한 채 이후 원래 source FD 창·같은 실행 Raw/ACK/current·비영 GPU 중앙 정산→동일P2→P3 복구/최종 전체 회귀/RC를 잇는다. **첫 배포판 미완료**다.
+
+## v0.829 후속 이력 — 실제 ARM891 설치·clone 수명 수용
 
 [실제/미수용/다음 개발·시험](../../design/owned-vma-clone-actual.md) · [검증](../../evidence/owned-vma-clone-actual-2026-10-23.json).
 정확 후보891을 승인된 새 prefix에 공식 단회 설치하고 ARM CLI27·45artifact/891payload SHA·기존29개 prefix 보존·임시UID2정리·제품5개 보존을 수용했다. 실제 자기 CPU VMA clone은 부모 정리 뒤 자식 생존→exit86/FD3→3·외부exit0이다. source/S1/callback/GPU 반환·정산 권위는 아니다. 사후 원래 storage healthy/RW3와 API Unknown180/quota2/2를 유지했다.403명령exit0·이번pytest/전체/DB0·과거475 합산0이다.

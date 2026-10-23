@@ -14,6 +14,77 @@ from test_runtime_gpu_infrastructure import SCOPE
 from scripts import runtime_first_driver_probe as module
 
 
+@pytest.mark.parametrize("architecture", [0, 1, 6, 7, 8, 11, 0xFFFFFFFF])
+def test_successful_ALL_on_older_architecture_never_returns_prereserve_ready(probe, architecture):
+    declared, current, lib, _, _ = probe
+    lib.TEST_architecture(architecture, architecture, 0)
+    with pytest.raises(ValueError):
+        module.probe(declared, SCOPE, current)
+    assert lib.TEST_starts() == lib.TEST_stops() == 1
+    assert lib.TEST_details() == 0
+
+
+@pytest.mark.parametrize("architecture", [9, 10])
+def test_qualified_architecture_only_returns_readability_not_authority(probe, architecture):
+    declared, current, lib, _, _ = probe
+    lib.TEST_architecture(architecture, architecture, 0)
+    result = module.probe(declared, SCOPE, current)
+    assert result["metadata_session_closed"] and result["ALL_mode"] == 3
+    assert not result["quiescence_verified"]
+    assert not result["physical_or_execution_or_accounting_authority"]
+    assert lib.TEST_arch_reads() == 2 and lib.TEST_details() == 1
+
+
+@pytest.mark.parametrize("status", [2, 3, 4])
+def test_architecture_error_keeps_exact_API_status_and_no_ALL(probe, status):
+    declared, current, lib, _, _ = probe
+    lib.TEST_architecture(9, 9, status)
+    with pytest.raises(module.NVMLCallRejected) as caught:
+        module.probe(declared, SCOPE, current)
+    assert caught.value.operation == "nvmlDeviceGetArchitecture" and caught.value.status == status
+    assert lib.TEST_details() == 0 and lib.TEST_starts() == lib.TEST_stops() == 1
+
+
+def test_architecture_success_without_write_never_returns_ready(probe):
+    declared, current, lib, _, _ = probe
+    lib.TEST_set(22, os.getpid())
+    with pytest.raises(ValueError):
+        module.probe(declared, SCOPE, current)
+    assert lib.TEST_details() == 0 and lib.TEST_starts() == lib.TEST_stops() == 1
+
+
+@pytest.mark.parametrize("after", [6, 10, 0xFFFFFFFF])
+def test_architecture_drift_after_ALL_never_returns_ready(probe, after):
+    declared, current, lib, _, _ = probe
+    lib.TEST_architecture(9, after, 0)
+    with pytest.raises(ValueError):
+        module.probe(declared, SCOPE, current)
+    assert lib.TEST_arch_reads() == 2 and lib.TEST_details() == 1
+    assert lib.TEST_starts() == lib.TEST_stops() == 1
+
+
+def test_current_revoked_by_architecture_read_stops_before_ALL(probe):
+    declared, current, lib, controls, _ = probe
+
+    def revoke():
+        if lib.TEST_arch_reads():
+            controls["lost"] = True
+        current()
+
+    with pytest.raises(OSError, match="TEST-original-current-lost"):
+        module.probe(declared, SCOPE, revoke)
+    assert lib.TEST_details() == 0 and lib.TEST_starts() == lib.TEST_stops() == 1
+
+
+def test_new_invocation_rechecks_architecture_not_prior_readability(probe):
+    declared, current, lib, _, _ = probe
+    assert module.probe(declared, SCOPE, current)["metadata_session_closed"]
+    lib.TEST_architecture(6, 6, 0)
+    with pytest.raises(ValueError):
+        module.probe(declared, SCOPE, current)
+    assert lib.TEST_details() == 0 and lib.TEST_starts() == lib.TEST_stops() == 2
+
+
 def test_execution_without_capture_keeps_legacy_ALL_shape(probe):
     declared, current, _, _, _ = probe
     result = module.probe_execution({"driver": declared}, SCOPE, current)

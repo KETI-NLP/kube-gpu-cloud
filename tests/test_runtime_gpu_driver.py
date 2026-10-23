@@ -36,7 +36,11 @@ C = r"""
 typedef struct {unsigned pid; unsigned long long used; unsigned gi,ci; unsigned long long protected;} Proc;
 typedef struct {unsigned version,mode,count; Proc *processes;} Detail;
 static unsigned fault=0, starts=0, stops=0, observer=0;
+static unsigned arch=9, arch_after=9, arch_status=0, arch_reads=0, details=0;
 void TEST_set(unsigned value,unsigned pid){fault=value;observer=pid;}
+void TEST_architecture(unsigned before,unsigned after,unsigned status){arch=before;arch_after=after;arch_status=status;arch_reads=0;details=0;}
+unsigned TEST_arch_reads(void){return arch_reads;}
+unsigned TEST_details(void){return details;}
 unsigned TEST_starts(void){return starts;}
 unsigned TEST_stops(void){return stops;}
 int nvmlInit_v2(void){starts++;return fault==1?1:0;}
@@ -46,8 +50,16 @@ int nvmlDeviceGetCount_v2(unsigned *n){*n=fault==3?2:1;return 0;}
 int nvmlDeviceGetHandleByIndex_v2(unsigned n,void **h){(void)n;*h=(void *)(uintptr_t)(fault==4?0:1);return 0;}
 int nvmlDeviceGetUUID(void *h,char *b,unsigned n){(void)h;strncpy(b,fault==5?"GPU-00000000-0000-0000-0000-000000000002":"GPU-00000000-0000-0000-0000-000000000001",n);return 0;}
 int nvmlDeviceGetMinorNumber(void *h,unsigned *n){(void)h;*n=fault==6?1:0;return 0;}
+int nvmlDeviceGetArchitecture(void *h,unsigned *n){
+ (void)h;arch_reads++;
+ if(fault==21)return 3;
+ if(arch_status)return arch_status;
+ if(fault==22)return 0; /* TEST success without writing the output pointer. */
+ *n=arch_reads==1?arch:arch_after;
+ return 0;
+}
 int nvmlDeviceGetRunningProcessDetailList(void *h,Detail *d){
- (void)h;
+ (void)h;details++;
  if(d->mode!=3 || d->version!=(24u|(1u<<24)) || d->count!=4096 || !d->processes)return 90;
  if(fault==7)return 13;
  if(fault==18)return 2; /* TEST legacy driver rejects ALL, not an empty list. */
@@ -80,6 +92,7 @@ def backend(tmp_path, monkeypatch):
     native = ctypes.CDLL(str(binary))
     binary.chmod(0o644)
     native.TEST_set.argtypes = [ctypes.c_uint, ctypes.c_uint]
+    native.TEST_architecture.argtypes = [ctypes.c_uint, ctypes.c_uint, ctypes.c_uint]
     native.TEST_set(0, os.getpid())
     owner = object.__new__(OriginalDaemonCreator)
     owner.scope = NodeScope(**SCOPE)
@@ -199,6 +212,87 @@ def test_original_full_ALL_abi_and_serialized_32_queries_no_claim_or_accounting(
     assert native.TEST_starts() == native.TEST_stops() == 32
     assert owner.gpu_driver_inventory is driver
     assert not hasattr(owner, "gpu_claims")
+
+
+@pytest.mark.parametrize("architecture", [0, 1, 6, 7, 8, 11, 0xFFFFFFFF])
+def test_successful_ALL_on_older_architecture_is_not_complete_release_inventory(
+    backend, architecture
+):
+    driver, native, *_ = backend
+    native.TEST_architecture(architecture, architecture, 0)
+    with pytest.raises(module.GPUDriverError):
+        driver.quiescent()
+    assert native.TEST_starts() == native.TEST_stops() == 1
+    assert native.TEST_details() == 0
+
+
+@pytest.mark.parametrize("architecture", [9, 10])
+def test_qualified_architecture_is_necessary_but_not_itself_release_authority(
+    backend, architecture
+):
+    driver, native, *_ = backend
+    native.TEST_architecture(architecture, architecture, 0)
+    row = driver.quiescent()
+    assert row["profile"] == contract.INVENTORY and row["mode"] == 3
+    assert native.TEST_arch_reads() == 2 and native.TEST_details() == 1
+    assert native.TEST_starts() == native.TEST_stops() == 1
+
+
+@pytest.mark.parametrize("architecture", [True, False, None, "9", -1, 2**32])
+def test_architecture_contract_never_coerces_untrusted_ID(architecture):
+    with pytest.raises(ValueError):
+        contract.physical_architecture(architecture)
+
+
+@pytest.mark.parametrize("status", [2, 3, 4])
+def test_architecture_query_error_denies_before_ALL_and_closes_same_session(backend, status):
+    driver, native, *_ = backend
+    native.TEST_architecture(9, 9, status)
+    with pytest.raises(module.GPUDriverError):
+        driver.quiescent()
+    assert native.TEST_details() == 0
+    assert native.TEST_starts() == native.TEST_stops() == 1
+
+
+def test_architecture_success_without_output_is_unknown_not_zero_or_qualified(backend):
+    driver, native, *_ = backend
+    native.TEST_set(22, os.getpid())
+    with pytest.raises(module.GPUDriverError):
+        driver.quiescent()
+    assert native.TEST_details() == 0
+    assert native.TEST_starts() == native.TEST_stops() == 1
+
+
+@pytest.mark.parametrize("after", [6, 10, 0xFFFFFFFF])
+def test_changed_architecture_after_ALL_cannot_publish_inventory(backend, after):
+    driver, native, *_ = backend
+    native.TEST_architecture(9, after, 0)
+    with pytest.raises(module.GPUDriverError):
+        driver.quiescent()
+    assert native.TEST_arch_reads() == 2 and native.TEST_details() == 1
+    assert native.TEST_starts() == native.TEST_stops() == 1
+
+
+def test_current_loss_after_architecture_cannot_call_ALL(backend, monkeypatch):
+    driver, native, *_ = backend
+
+    def revoke():
+        if native.TEST_arch_reads():
+            raise OSError("TEST architecture current revoked")
+
+    monkeypatch.setattr(driver.admission, "observer_current", revoke)
+    with pytest.raises(module.GPUDriverError):
+        driver.quiescent()
+    assert native.TEST_details() == 0
+    assert native.TEST_starts() == native.TEST_stops() == 1
+
+
+def test_replaced_architecture_function_denied_before_metadata_session(backend):
+    driver, native, *_ = backend
+    driver.functions["nvmlDeviceGetArchitecture"] = object()
+    with pytest.raises(module.GPUDriverError):
+        driver.quiescent()
+    assert native.TEST_starts() == native.TEST_stops() == 0
 
 
 @pytest.mark.parametrize("fault", range(1, 17))

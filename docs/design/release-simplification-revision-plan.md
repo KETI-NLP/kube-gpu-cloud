@@ -1,6 +1,12 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
-## v0.829 후속 현재 — 준비된 후보의 실제 clone 수용·반복 공급 금지
+## v0.829 후속 현재 — 단독 진단 확대 대신 필수 반환 backend의 적격성
+
+[실제 현재 조건·누락 보정·다음 작업](nvml-physical-architecture-eligibility.md) · [검증](../evidence/nvml-physical-architecture-eligibility-2026-10-23.json).
+API 적용 범위 밖 GPU의 ALL 호출 성공을 완전한 반환 적격성으로 쓰지 않도록 FIRST v3/생산자에 architecture9/10·전후 동일성/current 검사를 넣었다.4실패 재현 뒤 관련406/406(신규46)·정적/새/tmp PG 정리·실제 metadata38명령exit0을 수용했다. 새 guard는 미설치이며 v2/RM 진단·wire/중앙 회계·Unknown 보호는 그대로다.
+실제 Spark는 arch10이나 같은 R580 library의 ALL3 거절이 남고, TITAN은 arch6으로 현재 NVML v1의 입증 적용 범위 밖이다. 따라서 **P1-O3/R2 적격 독립 반환 backend 확정·구현·검증**을 같은 단독 VMA 진단/재설치보다 앞세운다. 현재 두 GPU/다중노드 목표를 삭제하거나 문서 지원 범위를 녹색화하지 않는다. 부분 census·quiet·새 source/프로젝트·추가 reset으로 우회하지 않는다. 이후 같은 실행 source/S1/Raw/ACK·독립 증거/실제 비영GPU 정산·다중노드→동일P2→P3 복구/최종 전체 회귀/RC를 유지한다.
+
+## v0.829 후속 이력 — 준비된 후보의 실제 clone 수용·반복 공급 금지
 
 [실제 설치/수명 검증](owned-vma-clone-actual.md) · [검증](../evidence/owned-vma-clone-actual-2026-10-23.json).
 직전 검증 후보의 제품/TEST SHA가 현재와 같으므로 native/wheel/475 시험을 반복하지 않고 정확 ARM891을 승인된 새 prefix에 단회 설치했다. 실제 부모 VMA/Unmap/root/FD 정리 뒤 자식 생존→exit86·FD 복귀를 수용했다. 기존29개 prefix/제품/parent·Unknown180/quota2/2·storage RW3를 보존했고 source/S1/물리권위는 생성하지 않았다.403명령exit0·이번 pytest/전체/DB0이며 이전475를 새 실행으로 표시하지 않는다.

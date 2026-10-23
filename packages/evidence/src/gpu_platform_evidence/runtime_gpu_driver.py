@@ -11,6 +11,18 @@ INVENTORY = "runtime-gpu-driver-all-inventory/v1"
 PRECLOSE = "runtime-gpu-preclose-driver-witness/v1"
 
 
+def physical_architecture(value):
+    """Fresh ALL backend eligibility, not replayed physical/return authority.
+
+    NVML documents the process-detail API for Hopper or newer fully supported
+    devices. A successful call on an older GPU is NOT complete coverage. This
+    backend qualifies the pinned SDK's Hopper=9/Blackwell=10 only; unknown or
+    future IDs need explicit qualification, not an ordinal >= comparison.
+    RM diagnostics and retained wire formats are unchanged.
+    """
+    require(type(value) is int and value in {9, 10})
+
+
 def declaration(value):
     from gpu_platform_evidence import runtime_rm_driver as rm
 

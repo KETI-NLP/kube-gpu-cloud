@@ -144,6 +144,7 @@ class OriginalGPUDriverInventory:
                     ("nvmlDeviceGetHandleByIndex_v2", (U, P(H))),
                     ("nvmlDeviceGetUUID", (H, ctypes.c_char_p, U)),
                     ("nvmlDeviceGetMinorNumber", (H, P(U))),
+                    ("nvmlDeviceGetArchitecture", (H, P(U))),
                     ("nvmlDeviceGetRunningProcessDetailList", (H, P(_Detail))),
                 ]
                 self.functions = {}
@@ -328,7 +329,22 @@ class OriginalGPUDriverInventory:
                     )
                     check(self._call("nvmlDeviceGetUUID", handle, identity, 96) == 0)
                     check(self._call("nvmlDeviceGetMinorNumber", handle, ctypes.byref(minor)) == 0)
+                    architecture = U(2**32 - 1)
+                    check(
+                        self._call("nvmlDeviceGetArchitecture", handle, ctypes.byref(architecture))
+                        == 0
+                    )
+                    contract.physical_architecture(architecture.value)
                     processes = self._processes(handle)
+                    after_architecture = U(2**32 - 1)
+                    check(
+                        self._call(
+                            "nvmlDeviceGetArchitecture", handle, ctypes.byref(after_architecture)
+                        )
+                        == 0
+                    )
+                    contract.physical_architecture(after_architecture.value)
+                    check(after_architecture.value == architecture.value)
                     devices.append(
                         dict(
                             uuid=identity.value.decode("ascii"),

@@ -1,6 +1,12 @@
 # 06 — 환경·보존·실제 시험·장애 복구 인계
 
-## v0.829 후속 현재 — 새 boot ARM891 비활성 설치·원래 환경 보존
+## v0.829 후속 현재 — 두 GPU metadata·새 반환 gate는 개발 소스만
+
+[정확 현재 조건/실제 경계](../../design/nvml-physical-architecture-eligibility.md) · [검증](../../evidence/nvml-physical-architecture-eligibility-2026-10-23.json).
+기존 승인 두 helper의 현재 node/helper UID/boot/spec/status·권한과 완료 parent/Secret/core4를 대조해 NVML version/count/architecture만 읽었다. Spark580.178.04 arch10/library73708070·TITAN610.43.02 arch6/library2dc828b3·metadata session 종료/원래 driver exit0·38명령exit0이다. ALL 재호출/새 실행·compute/reset·source key/raw 반출·host/배포/운영DB 변경0이며 이번 Credit 잔액 재조회0이다.
+새 architecture9/10·ALL 전후/current gate는 개발 소스에만 있다. 기존 실제 ARM891 prefix9f9ca35e/중앙image를 새 검사 통과로 표시하지 않는다. Spark의 같은 exact R580 ALL 한계와 TITAN의 현 NVML v1 적용 범위 밖 조건은 더 높은 권한/자동 OS 교체/추가 reset으로 해결됐다고 하지 않는다. 다음 적격 독립 backend와 정상 admission/원래source FD 창·같은 실행 정산/다중노드를 먼저 수용한다. 보존35DB/SQL001..064/lock/원본·동결·역사 Raw·Gap/Unknown/Credit/slot/source365는 그대로다.
+
+## v0.829 후속 이력 — 새 boot ARM891 비활성 설치·원래 환경 보존
 
 [정확 대상·설치/정리/실제 clone 경계](../../design/owned-vma-clone-actual.md) · [검증](../../evidence/owned-vma-clone-actual-2026-10-23.json).
 같은 Spark node/helper UID·boot1c87abbf/restart3·현재 권한/승인 hostPID·CAP·RO root/RW parent·완료 parent/Secret/core4를 대조했다. 후보 SHA34d6d91f/manifest2993f992의 prefix9f9ca35e는 이제 **실제 설치**됐다(device66306/inode11665410). 기존29개 prefix/parent와 중앙image/generation19를 유지했고 새 daemon/source/키/hook0이다. 임시 Pod/정책2개 원래UID 삭제/부재·빈 stage·동일 inode 재개방을 확인했다.

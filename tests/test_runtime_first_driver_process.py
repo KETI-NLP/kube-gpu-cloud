@@ -96,10 +96,27 @@ def test_actual_exec_retained_native_FD_does_not_enter_original_process(fixture,
     assert len(calls) >= 5 and set(calls) == {os.getpid()}
 
 
+@pytest.mark.parametrize("architecture", [6, 8, 0xFFFFFFFF])
+def test_unsupported_architecture_in_fresh_exec_never_returns_ready_or_parent_FDs(
+    fixture, architecture
+):
+    value, source = fixture
+    source += "\nTEST_original_probe=probe\ndef probe(*args):\n"
+    source += '    with opened(args[0]["library"],directory=False) as fd:\n'
+    source += '        lib=ctypes.CDLL(f"/proc/self/fd/{fd}")\n'
+    source += f"        lib.TEST_architecture({architecture},{architecture},0)\n"
+    source += "        return TEST_original_probe(*args)\n"
+    before = fds()
+    with pytest.raises(ValueError, match="FirstDriverALLReadabilityRejected"):
+        module.probe_isolated(value, SCOPE, lambda: None, source=source)
+    assert fds() == before
+
+
 @pytest.mark.parametrize(
     "fault,operation,status",
     [
         (1, "nvmlInit_v2", 1),
+        (21, "nvmlDeviceGetArchitecture", 3),
         (18, "nvmlDeviceGetRunningProcessDetailList", 2),
         (19, "nvmlDeviceGetRunningProcessDetailList", 3),
         (20, "nvmlDeviceGetRunningProcessDetailList", 4),

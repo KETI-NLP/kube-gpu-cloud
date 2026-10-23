@@ -1,6 +1,12 @@
 # 05 — 개발·시험·빌드·증거 기록 실행 안내
 
-## v0.829 후속 현재 — 설치 제품의 실제 clone·이번 pytest0
+## v0.829 후속 현재 — 적격성 실패 재현4·관련11전체파일406
+
+[집계/실제·TEST 경계](../../design/nvml-physical-architecture-eligibility.md) · [검증](../../evidence/nvml-physical-architecture-eligibility-2026-10-23.json).
+생산 보정 전4수집/4실행/4실패를 보존했다. 안정 후11전체파일406수집/406실행/406통과·신규46·1218phase·JUnit347.236초·원래pytest/driver exit0·실패/오류/skip0·경고3다. 감사 최초 경고2 집계는 stdout3으로 별도 검토 감사에서 고쳤고 원본/시험을 덮어쓰거나 재실행하지 않았다. architecture 조건/미기입/전후 변경/권한 상실·원래 session/FD/fresh exec·v2/v3/physical/preclose/중앙 raw를 회귀했다.
+새 /tmp PG session fixture를 쓰는 로컬 API 회귀의 teardown·디렉터리 잔여0을 확인했고 PG PID를 따로 관측했다고 주장하지 않는다. Ruff6/format6/mypy3/diff 통과·시험 중 source4128 동일·검토 감사89참조다. 실제 metadata38명령exit0은 ALL 재시험/실제 반환·정산 수용이 아니다. 새 guard 미설치·전체 프로젝트0·과거475/초기4 합산0·보존35DB 접근0이다. 다음 P1 적격 backend/원래 같은 실행 source/정산·다중노드→동일P2→P3/최종 전체 회귀/RC다.
+
+## v0.829 후속 이력 — 설치 제품의 실제 clone·이번 pytest0
 
 [원래 종료값·검사 범위·다음 시험](../../design/owned-vma-clone-actual.md) · [검증](../../evidence/owned-vma-clone-actual-2026-10-23.json).
 실제 설치/단회clone/사후storage389명령+사후API14=403명령exit0·원래15개 하위job terminal/pipeline/사후driver exit0이다. ARM CLI27/import16·native 버전3/config dump/expected missing-FD exit2·45artifact/891payload SHA와 같은 prefix inode 재개방을 확인했다. probe 외부exit0·부모 정리 후 자식 생존/exit86·FD3→3는 실제 자기 CPU VMA 검사이며 callback/source/S1/물리/정산 수용이 아니다.
