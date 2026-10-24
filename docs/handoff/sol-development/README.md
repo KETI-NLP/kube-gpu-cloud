@@ -1,6 +1,12 @@
 # GPT-5.6-Sol High 개발 인계서
 
-## v0.829 후속 현재 — 사용자 mmap·자식 VMA 계보 연결·관련209 통과
+## v0.829 후속 현재 — 최신 계보 offline·로컬 image 준비 / 관련312 통과
+
+[최신 산출물·실제/로컬 구분·다음 개발/시험](../../design/mapping-ancestry-offline-supply.md) · [검증](../../evidence/mapping-ancestry-offline-supply-2026-10-24.json).
+
+현재897/wheel7·두 V6·로컬 중앙 image를 준비하고 AMD/image의 CLI27/import42/help3·설치 SHA·합성8조합을 검증했다. related7전체파일312수집·실행·통과/936phase·같은4192 SHA/원래exit0·초기 cache 실패2 보존·기존40image 보존이다. ARM 실행/노드 반입/설치/롤아웃/실제 source-S1/GPU정산/전체전수0·이전209 합산0이다. 다음 P1-O3/R2 실제 독립 backend/같은 사용자 비영GPU 정산·다중노드/정확 current 공급→동일P2/P3/최종전수/RC이며 **첫 배포판 미완료**다.
+
+## v0.829 후속 이력 — 사용자 mmap·자식 VMA 계보 연결·관련209 통과
 
 [최신 구현·증거 경계·다음 개발/시험](../../design/mapping-context-user-ancestry.md) · [검증](../../evidence/mapping-context-user-ancestry-2026-10-24.json).
 

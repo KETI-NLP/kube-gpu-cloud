@@ -1,6 +1,14 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
-## v0.829 후속 현재 — 사용자 원래 mapping 계보 연결 완료(로컬)
+## v0.829 후속 현재 — 최신 계보의 공급 준비 완료(개발 호스트)
+
+[완료 산출물·증거 수준·다음 개발/시험](../../design/mapping-ancestry-offline-supply.md) · [검증](../../evidence/mapping-ancestry-offline-supply-2026-10-24.json).
+
+현재897/제품2모듈 차이를 포함한 wheel7·AMD/ARM V6·새 local image를 준비했다. 새 AMD 환경/로컬 image의 CLI27/import42/help3·897파일/15모듈 SHA·합성8조합과 관련312수집·실행·통과/같은4192 SHA를 수용했다. ARM 실행·실제 노드 공급/설치/롤아웃/source-S1/GPU정산 수용은0이다. 초기 cache 실패2를 보존했고 이전209/과거312 합산0이다.
+
+**다음 필수 P1-O3/R2:** 적격 독립 allocation/backing/공유·위임/deferred/GSP/end/fence 생산자·실제 원래 실행창/current·같은 사용자/source/S1/Raw/archive/headACK/유실·재전송·재시작·비영GPU 중앙정산/다중노드와 정확 새 산출물의 현재 권한/UID/boot/parent/Secret/DB역할·영향 대조/공급 수용이다. 별도27map/14program 비장착 BPF scope는 승인 미수신·우회0이다. 완료된 옛 단독 설치/uncordon/RW3/Raw 행렬은 반복하지 않으며 동일P2→P3 공동복구/무결성/RPO-RTO/동시·in-flight/최종전수/RC·**첫 배포판 미완료**다.
+
+## v0.829 후속 이력 — 사용자 원래 mapping 계보 연결 완료(로컬)
 
 [구현·증거 수준·다음 개발/시험](../../design/mapping-context-user-ancestry.md) · [검증](../../evidence/mapping-context-user-ancestry-2026-10-24.json).
 

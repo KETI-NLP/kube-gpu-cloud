@@ -1,6 +1,30 @@
 # 05 — 개발·시험·빌드·증거 기록 실행 안내
 
-## v0.829 후속 현재 — 사용자 원래 mmap·자식 계보 관련 시험
+## v0.829 후속 현재 — 최신 offline·로컬 image의 관련 수용
+
+[공식 검증 경로·산출물·실패 이력](../../design/mapping-ancestry-offline-supply.md) · [검증](../../evidence/mapping-ancestry-offline-supply-2026-10-24.json).
+
+공식 verify_release_install은 새 wheel-only 환경에서 CLI27/import42/복구help3·pip check를 수행한다. verify_release_runtime_image는 network none/read-only/nonroot/cap-drop/host mount0의 정확 image config ID에서 같은 기본 수용과 전체897파일을 검사한다. 추가 설치15모듈 SHA·계보 필드·합성8조합은 실제 source/S1/GPU 수용이 아니다.
+
+개발 Python3.12·기존 package PYTHONPATH·현재 offline Go cache에서 다음 관련7전체파일을 새 짧은 /tmp로 실행한다. cache/기존 output을 덮어쓰지 않고 frozen export를 유지한다. 현재 환경에 아래 cache가 없다면 별도 준비해야 하며 자동 network fallback으로 통과시키지 않는다.
+
+```bash
+supply_test_tmp=$(mktemp -d /tmp/gpo.XXXXXXXX)
+TMPDIR="$supply_test_tmp" UV_CACHE_DIR="$supply_test_tmp/uv-cache" \
+  KUBECONFIG="$supply_test_tmp/disabled" DOCKER_HOST="unix://$supply_test_tmp/disabled.sock" \
+  GPU_PLATFORM_NATIVE_GO_MODCACHE=/tmp/gp313.SOURCE/go-mod \
+  GPU_PLATFORM_NATIVE_GO_BUILD_CACHE=/tmp/gp652.ZWnY7bx4/go-build \
+  PYTHONDONTWRITEBYTECODE=1 PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 \
+  python -m pytest -q -p no:cacheprovider --basetemp="$supply_test_tmp/p" \
+  tests/test_release_install_smoke.py tests/test_release_runtime_imports.py \
+  tests/test_release_generation_imports.py tests/test_runtime_pilot_inputs.py \
+  tests/test_release_previous_imports.py tests/test_release_resource_imports.py \
+  tests/test_mapping_context_wire.py
+```
+
+이번 원래 session39866/PID4163225는 312수집/312실행/312통과·936phase·exit0/JUnit49.688초·같은4192 SHA다. 빌드 cache 실패2는 pytest 실패가 아니며 원문 보존·작업용 /tmp cache만 보정했다. 합성8조합/직전209/과거312를 합산하지 않는다. 새PG/SQLite/전체전수/실제 노드·GPU·source-S1 수용0·첫 배포판 미완료다.
+
+## v0.829 후속 이력 — 사용자 원래 mmap·자식 계보 관련 시험
 
 [계약·결과·한계](../../design/mapping-context-user-ancestry.md) · [검증](../../evidence/mapping-context-user-ancestry-2026-10-24.json).
 

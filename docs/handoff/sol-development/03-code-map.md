@@ -1,6 +1,12 @@
 # 03 — 코드·시험 수정 위치 지도
 
-## v0.829 후속 현재 — 원래 사용자 mapping 계보의 수정 위치
+## v0.829 후속 현재 — 최신 계보 공급 준비의 기존 코드 경로
+
+[산출물·검증·다음 작업](../../design/mapping-ancestry-offline-supply.md) · [검증](../../evidence/mapping-ancestry-offline-supply-2026-10-24.json).
+
+제품/TEST 수정0이다. 기존 [native pair](../../../scripts/build_runtime_daemon_overlay.py)·[V6 생성](../../../scripts/prepare_runtime_pilot_inputs.py)·[전체 입력/설치 검사](../../../scripts/install_runtime_pilot_inputs.py)·[wheel/image 수용](../../../scripts/verify_release_install.py)을 그대로 사용한다. 현재897 payload·새 content prefix/캡슐/image SHA와 원래312통과를 결속했다. 개발 TEST helper의 공개 합성8조합을 설치 모듈에서 해석한 것은 실제 source/S1/물리 권위가 아니다. 실제 공급과 P1-O3/R2 적격 backend/같은 사용자 GPU정산은 필수 잔여다.
+
+## v0.829 후속 이력 — 원래 사용자 mapping 계보의 수정 위치
 
 [계약/증거/다음 작업](../../design/mapping-context-user-ancestry.md) · [검증](../../evidence/mapping-context-user-ancestry-2026-10-24.json).
 

@@ -1,6 +1,12 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
-## v0.829 후속 현재 — 기존 사용자 경로의 원래 계보 연결
+## v0.829 후속 현재 — 변경된 payload만 새 공급물로 준비
+
+[산출물·경계·다음 개발/시험](mapping-ancestry-offline-supply.md) · [검증](../evidence/mapping-ancestry-offline-supply-2026-10-24.json).
+
+이미 설치한37a3a524를 다시 실행하지 않고 달라진2모듈/현재897의 새 wheel7·두 V6·로컬 image를 공식 경로로 준비했다. nativeELF6은 동일·새 manifest 결속·기존40image 보존이며 related312통과/같은4192 SHA·초기 cache 실패2/task tmp 보정을 구분한다. 새 제품/TEST/회계기/SQL0·실제 노드 공급/설치/source-S1/GPU정산/전체전수0이다. 준비를 실제 수용으로 올리지 않고 P1 적격 독립 backend/같은 사용자 정산·다중노드/정확 current 공급→동일P2→P3 공동복구/무결성/RPO-RTO/최종전수/RC 종료 기준을 유지한다. **첫 배포판 미완료**다.
+
+## v0.829 후속 이력 — 기존 사용자 경로의 원래 계보 연결
 
 [구현·검증 수준·다음 개발/시험](mapping-context-user-ancestry.md) · [검증](../evidence/mapping-context-user-ancestry-2026-10-24.json).
 

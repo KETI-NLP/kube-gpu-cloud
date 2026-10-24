@@ -1,5 +1,11 @@
 # 공용 GPU 플랫폼 상세 설계 — v0.72
 
+[최신 계보 offline·로컬 image 준비](mapping-ancestry-offline-supply.md) · [검증](../evidence/mapping-ancestry-offline-supply-2026-10-24.json).
+
+제품2모듈을 포함한 현재897·wheel7/두 V6/새 로컬 image를 준비했다. related312통과·같은4192 SHA·실제 설치897/15모듈 SHA·합성8조합/CLI27/import42/help3을 로컬 검증했다. 초기 cache 실패2는 보존했고 nativeELF6은 이전과 동일·기존40image 보존이다. 클러스터 반입/설치/실제 source-S1/GPU정산/전체전수0·P1 실제 독립 backend/같은 사용자 정산·다중노드→동일P2/P3/최종전수/RC·**첫 배포판 미완료**다.
+
+직전 로컬 계보 구현 시점의 기록:
+
 [사용자 mmap·자식 VMA 계보 연결](mapping-context-user-ancestry.md) · [검증](../evidence/mapping-context-user-ancestry-2026-10-24.json).
 
 원래 mmap·joint 부모·문맥·같은 select의 ResourceLink를 identity로 연결한다. 외부 동등 객체/부모 재연결/cycle을 거절하고 미확인 부모·문맥/NULL·pending·free를 물리 권위로 올리지 않는다. 신규38/관련209통과·같은4190 SHA/두 원래exit0·전체전수0·실제 설치/source-S1/GPU정산0이다. 다음 P1-O3/R2 실제 독립 backend/같은 사용자 GPU 정산·다중노드→동일P2/P3/최종전수/RC·**첫 배포판 미완료**다.

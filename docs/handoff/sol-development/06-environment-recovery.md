@@ -1,6 +1,12 @@
 # 06 — 환경·보존·실제 시험·장애 복구 인계
 
-## v0.829 후속 현재 — 사용자 계보 재해석과 실제 복구의 경계
+## v0.829 후속 현재 — 최신 준비 산출물과 실행 호스트를 분리
+
+[산출물 경로·SHA·실제/로컬 경계](../../design/mapping-ancestry-offline-supply.md) · [검증](../../evidence/mapping-ancestry-offline-supply-2026-10-24.json).
+
+새 /tmp의 AMD/ARM V6·local image gzip을 보존했다. 새 content prefix0fabe6c6은 **실제 노드에 생성하지 않았고**, 기존37a3a524/중앙 pilot 설치·DB/source365/Unknown을 변경하지 않았다. 로컬 Docker의 기존40image ID도 보존했다. 기본 uv HOME cache 읽기 전용 실패2는 원문을 유지하고 task /tmp cache에서 새 accepted 실행으로 수용했다. 부분 output 채택/기존 archive 덮어쓰기/권한 확대0이다. 관련312통과는 실제 source 재시작·GPU 반환/정산·P3 복구 수용이 아니다. P1 실제 독립 backend/같은 사용자 비영GPU정산·다중노드/정확 current 공급→동일P2/P3/최종전수/RC·첫 배포판 미완료다.
+
+## v0.829 후속 이력 — 사용자 계보 재해석과 실제 복구의 경계
 
 [구현·검증 수준·다음 개발/시험](../../design/mapping-context-user-ancestry.md) · [검증](../../evidence/mapping-context-user-ancestry-2026-10-24.json).
 

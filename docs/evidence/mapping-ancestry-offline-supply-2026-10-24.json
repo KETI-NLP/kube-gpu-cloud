@@ -1,0 +1,152 @@
+{
+  "date": "2026-10-24",
+  "development_version": "v0.829",
+  "DB_schema": "064",
+  "build_commit": "071cff31aa6ef47692a9e5c5505f889818e107aa",
+  "scope": "Development-host new exact offline capsules, isolated central image, installed synthetic ancestry; not actual pilot acceptance",
+  "source": {
+    "files": 4192,
+    "before_after_build_and_tests_same_SHA": true,
+    "product_payload_files": 897,
+    "payload_sha256": "0fabe6c62c719aeba1e3a5a79f38f6e110455cb9d8bfc7f8c2d0c423d7c20a7e",
+    "changed_from_inactive37a3a524": [
+      "gpu_platform_agent/runtime_rm_user_tasks.py",
+      "gpu_platform_agent/runtime_rm_user_vmas.py"
+    ],
+    "new_product_or_TEST_edits": 0,
+    "build_tools161_upstream1409_preserved": true
+  },
+  "offline": {
+    "product_wheels": 7,
+    "native_builds": 6,
+    "native_ELF_bytes_changed": 0,
+    "whole_pair_manifest_binds_current_payload": true,
+    "content_prefix": "/var/lib/gpu-platform/runtime-pilot-0fabe6c62c719aeba1e3a5a79f38f6e1",
+    "actual_host_prefix_created": false,
+    "artifacts_per_capsule_excluding_manifest": 45,
+    "dependency_wheels_per_architecture": 31,
+    "AMD64": {
+      "contract": "gpu-platform-runtime-pilot-offline-input-capsule/v6",
+      "architecture": "amd64",
+      "capsule_sha256": "6c7b33b8ef3512b53969919160ba727f404ffe111fe8cc9b0b589e6a01210437",
+      "capsule_bytes": 144066560,
+      "manifest_sha256": "f3d72b71407ec05580d205af16ce66556c6613763f7eb894296e6892cf602246",
+      "regular_files": 46,
+      "product_wheels": 7,
+      "dependency_wheels": 31,
+      "current_source_wheel_payload_files": 897,
+      "credentials_keys_included": 0,
+      "actual_host_installation": false,
+      "execution_allocation_fence_GPU_authority": false
+    },
+    "ARM64": {
+      "contract": "gpu-platform-runtime-pilot-offline-input-capsule/v6",
+      "architecture": "arm64",
+      "capsule_sha256": "f20f6195b627908da9db529c8f534dbb28043b40a9d0772cf693f414b0eb957b",
+      "capsule_bytes": 138588160,
+      "manifest_sha256": "78f1acb5c6009fc03ae7324f90ae295030110aa3b22878a675cebacec8327f36",
+      "regular_files": 46,
+      "product_wheels": 7,
+      "dependency_wheels": 31,
+      "current_source_wheel_payload_files": 897,
+      "credentials_keys_included": 0,
+      "actual_host_installation": false,
+      "execution_allocation_fence_GPU_authority": false
+    },
+    "AMD64_python": "3.12.3",
+    "AMD64_fresh_offline_CLI": 27,
+    "AMD64_runtime_imports": 42,
+    "AMD64_recovery_help": 3,
+    "AMD64_pip_check": true,
+    "ARM64_executed": false,
+    "development_dependency_bridge": false,
+    "minimum_glibc": {
+      "AMD64": [
+        2,
+        34
+      ],
+      "ARM64": [
+        2,
+        27
+      ]
+    }
+  },
+  "installed_extra": {
+    "payload_files_hashed": 897,
+    "changed_modules_import_paths_and_SHA": 2,
+    "unique_synthetic_cases": 8,
+    "cold_Python_readers": 2,
+    "actual_source_restart": false,
+    "fixture_generation": "development TEST helpers",
+    "reader_imports": "isolated fresh installed wheels only",
+    "false_authority_and_original_identity_preserved": true
+  },
+  "local_central_image": {
+    "reference": "gpu-platform-pilot-runtime:local-v0829-ancestry-0fabe6c62c71",
+    "config_id": "sha256:3912a4e088763fe3515b360f3df760c506c61dc0cf8868f1ea760643eddffa4f",
+    "registry_digest": false,
+    "gzip": {
+      "bytes": 132271080,
+      "sha256": "3f63df080d2213b043c90fdccd5b6b97f73de5a0b1ec831fa4e873ee154a7636"
+    },
+    "archive_path": "/tmp/gp-ancestry-offline.qSqdXi5S/image-current/runtime.tar.gz",
+    "previous_local_image_IDs_preserved": 40,
+    "python": "3.12.14",
+    "CLI": 27,
+    "runtime_imports": 42,
+    "recovery_help": 3,
+    "pip_check": true,
+    "installed_modules_SHA": 15,
+    "mapping_ancestry_present": true,
+    "public_synthetic_cases": 8,
+    "frames": 39,
+    "frame_bytes": 358992,
+    "declared_links_not_attached": 62,
+    "old35_37_preserved": true,
+    "nonroot_readonly_capdropALL_no_new_privileges_network_none_no_host_mounts": true,
+    "cluster_import_or_rollout": false
+  },
+  "related_tests": {
+    "whole_files": 7,
+    "collected": 312,
+    "executed": 312,
+    "passed": 312,
+    "phases": 936,
+    "original_session": 39866,
+    "original_PID": 4163225,
+    "original_birth": "922021887",
+    "pytest_driver_exit": 0,
+    "JUnit_seconds": "49.688",
+    "warnings": 2,
+    "whole_project_collected_executed": 0,
+    "previous209_or_older312_results_added": false,
+    "extra_synthetic_cases_added_to_pytest": false,
+    "new_Ruff_mypy_or_product_TEST_edits": 0,
+    "new_PostgreSQL_or_SQLite_fixtures": 0
+  },
+  "failure_history": {
+    "initial_capsule_drivers_exit1": 2,
+    "diagnostic_uv_exit": 2,
+    "reason": "read-only HOME cache; frozen export before capsule/config output",
+    "diagnostic_stdout_bytes": 0,
+    "failure_logs_retained": true,
+    "accepted_new_drivers_used_task_tmp_cache": true,
+    "completed_wheels_or_native_rebuilt_after_cache_failure": false,
+    "source_hash_or_install_guards_relaxed": false,
+    "existing_jobs_signaled_or_reprioritized": false,
+    "new_build_recipes_only_remove_nice19_line": true
+  },
+  "audit": {
+    "path": "/tmp/gp-ancestry-offline.qSqdXi5S/audit-result.json",
+    "sha256": "f66cc1f0500aeead960afb26d876e2f0068dd42d3163bfcb117130affde02724",
+    "references": 776,
+    "before_document_changes": true
+  },
+  "actual_cluster_BPF_GPU_DB_source_key_or_Unknown_changes": 0,
+  "source365_key_raw_access_or_preserved35DB_access_start_migrate": 0,
+  "SQL001_064_uv_lock_original11_frozen45_historical_signed_changes": 0,
+  "pending_specific_context_unattached_BPF_scope_approval_received": false,
+  "next": "P1-O3/R2 qualified independent allocation/backing/shared/deferred/GSP/end/fence and same actual user/source/S1/Raw/archive/headACK/loss/replay/restart/current/nonzero GPU central settlement/multinode; exact current artifact supply with fresh impact/custody checks; same-install P2 then P3 recovery/integrity/RPO-RTO/final regression/RC",
+  "release_candidate_promoted": false,
+  "first_release_complete": false
+}

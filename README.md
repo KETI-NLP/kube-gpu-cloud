@@ -2,6 +2,12 @@
 
 ## 현재 상태
 
+[최신 계보 offline·로컬 image 준비](docs/design/mapping-ancestry-offline-supply.md) · [검증](docs/evidence/mapping-ancestry-offline-supply-2026-10-24.json).
+
+현재897 payload의 wheel7·AMD/ARM V6·로컬 중앙 image를 준비했다. AMD 새 환경/로컬 image 각각 CLI27/import42/복구help3·설치897 SHA와 합성8조합을 검증했고 관련7전체파일312수집·실행·통과/936phase/원래exit0이다. 기존40image 보존·새 실제 노드 설치/롤아웃/source-S1/GPU정산 수용/전체전수0이다. 다음 P1-O3/R2 실제 독립 backend·같은 사용자 비영GPU 정산/다중노드·정확 공급/current→동일P2/P3/최종전수/RC이며 **첫 배포판 미완료**다.
+
+직전 로컬 계보 구현 시점의 기록:
+
 [사용자 mmap·자식 VMA 계보 연결](docs/design/mapping-context-user-ancestry.md) · [검증](docs/evidence/mapping-context-user-ancestry-2026-10-24.json).
 
 기존 Raw COMMIT/user 선택 경로에서 같은 원래 mmap·문맥·resource 객체를 연결했다. 신규38/관련12전체파일209수집·실행·통과이며 같은4190 SHA의 두 실행193/16을 구분한다. 합성/로컬 시험이며 실제 source-S1/GPU/물리·정산/전체전수 수용은 아니다. 제품2모듈만 변경했고 새 설치/롤아웃0이다. 다음 P1-O3/R2 실제 독립 allocation/backing/end/fence·같은 사용자 비영GPU 정산/다중노드→동일P2/P3/최종전수/RC이며 **첫 배포판 미완료**다.

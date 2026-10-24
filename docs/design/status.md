@@ -1,4 +1,14 @@
-# v0.829 후속 현재 — 사용자 mmap·자식 VMA 계보 연결·관련209 통과(로컬)
+# v0.829 후속 현재 — 최신 계보 offline·로컬 image 준비 / 관련312 통과
+
+[산출물·설치 검증·다음 개발/시험](mapping-ancestry-offline-supply.md) · [검증](../evidence/mapping-ancestry-offline-supply-2026-10-24.json).
+
+현재897 payload(기존 설치와 제품2모듈 차이)의 wheel7·AMD/ARM V6·새 로컬 중앙 image를 준비했다. native6 ELF는 이전과 바이트 동일하며 pair manifest는 최신 입력을 묶는다. 두 캡슐의 artifact45+manifest1·의존31/lock과 모든 설치897 SHA를 확인했다. AMD 새 wheel-only 환경과 local image 각각 CLI27/import42/복구help3·pip check, 별도15모듈/39frame·새 계보 필드/false flags를 수용했다. 공개 합성8조합은 새 독자2와 image에서 확인했지만 실제 source 재시작/S1/child capture가 아니다.
+
+같은4192 SHA의 **7전체파일312수집/312실행/312통과**·936phase·원래exit0/JUnit49.688초·전체전수0·새PG/SQLite0이다. 초기 uv 기본cache 실패2는 보존하고 task /tmp cache로만 보정했다. 이전209/과거312·별도 합성8조합을 pytest 수에 합산하지 않는다. 기존 local image40개 ID를 보존했고 새 노드 반입/설치/제품롤아웃/실제BPF/source-S1/GPU정산 수용0이다.
+
+새 local tag/config ID·캡슐/압축 SHA는 위 검증에 고정했다. 다음 **P1-O3/R2**는 적격 독립 allocation/backing/공유·위임/deferred/GSP/end/fence·같은 실제 사용자/source/S1/Raw/archive/headACK/유실·재전송·재시작/current·비영GPU 중앙정산/다중노드와 정확 산출물의 현재 영향/공급 수용이다. 별도27map/14program 비장착 BPF scope 승인은 미수신·우회0이다. 완료 uncordon/RW3·옛 단독 설치·Raw 유실 행렬을 반복하지 않으며 동일P2→P3 무결성/공동복구/RPO-RTO/최종전수/RC·**첫 배포판 미완료**다.
+
+# v0.829 후속 이력 — 사용자 mmap·자식 VMA 계보 연결·관련209 통과(로컬)
 
 [구현·증거 경계·다음 개발/시험](mapping-context-user-ancestry.md) · [검증](../evidence/mapping-context-user-ancestry-2026-10-24.json).
 
