@@ -3,7 +3,57 @@
 2026-10-24 · v0.829 / schema064 · 기준 cda893c3.
 [검증](../evidence/context-unattached-verifier-2026-10-24.json).
 
-## 후속 현재 — 직접 승인 후 단회 실제 거절·소유 정리
+## 후속 현재 — 도달 불가 점프 보정과 실제14개 수락
+
+[보정 검증](../evidence/context-verifier-cfg-correction-2026-10-24.json) · 기준83e91025/4203 SHA.
+생산 `rm_mapping_context_program.instructions`의 resolver 분기 끝에 있던 무조건 exit 점프와
+공통 epilogue의 무조건 exit 점프가 연속 생성됐다. 두 번째 명령은 어떤 CFG 경로에서도
+도달할 수 없었다. 과거 실제 packet의 RETURN SHA7ec5fd29/300명령은289번,
+ENTRY SHA3eb8ecf0/218명령은207번이 도달 불가임을 정확 바이트 재구성으로 확인했다.
+[Linux verifier 문서](https://docs.kernel.org/bpf/verifier.html)는 CFG 검사에서
+도달 불가 명령을 거절한다고 설명한다. kernel 로그로 이전 errno의 문구를 읽은 것은 아니며,
+아래 통제된 최소 변경과 같은 Spark의 실제 수락으로 해당 거절의 해소를 확인했다.
+
+제품 보정은 resolver 분기 끝 점프 한 줄 제거뿐이다. 두 resolver는299/217명령이 되고
+공통 exit·오류/native seal/current/CAS·관측 실패 이력은 유지한다. 다른12개 program은
+이전 실제 수락 입력과 바이트 동일하며 27개 map shape·6/10 plan 골든도 같다.
+`runtime_vma_verifier_probe.py`·loader/권한/정리/wrapper는 변경하지 않았다.
+모든6/10/14 plan의 명령 경계/도달성30사례·과거 두 정확 SHA와 도달 불가 재현2·
+12개 바이트 보존1·잘못된 분기/LDIMM64 후반/종료 부재 거절3을 신규36사례로 추가했다.
+
+안정된4203 SHA의7전체파일 **323수집/323실행/323통과**·969phase·원래pytest/driver exit0·
+JUnit13.488초/경고2다. 기존 모든 map/load 실패·현재성/변조·동시/독립 backend·cold
+재시작 거절·생산 capture/합성 VM도 같은 실행에 포함했다. Ruff/check·format2파일,
+mypy1모듈·diff 총4명령 통과·전체프로젝트전수/새PG/SQLite0·과거287 합산0이다.
+
+새 packet은91042byte/SHA `8b9b82e71b49260c5975b6a67b042f5749de83feaa068371bc539a38edb7b20e`,
+plan SHA `4cf62d2a6f210a3268654b01f58555554c96e95a6bd6fbc2f8373f92a06b6d63`다.
+기존91074byte packet과 달라진 것은 두 resolver 계획의 bytecode/해시이며 코드 본문·wrapper는
+같다. 승인된27map/14비장착·최대FD41·UAPI0/5/15·기존 helper·자기FD 정리 범위와
+대조한 뒤 새current/UID/boot/parent/Secret/core5 guard로 보정 packet을 단회 실행했다.
+원래 실패 packet을 자동 재시도하거나 다른 대상/권한으로 우회하지 않았다.
+
+**실제27개 map create/info·14개 program load 모두 수락**했고 failure=null이다.
+모든 자기 FD 역순 close·원래집합4→4, 같은 Spark UID/boot1c87abbf/helper UID/restart3·
+core5 UID/spec/Ready·완료parent eb9bc8be/reader·공용Secret 메모리 일치를 전후 확인했다.
+사전29·실행/사후30의59명령exit0이며 원래 driver2개exit0이다. 장착/arm/update/pin·
+VMA표본·GPU호출·host설치/서비스/노드·DB·source365/키/원문 변경0이다.
+추가64KiB verifier 로그 기능은 구현 검토 중 이 최소 원인을 찾아 **채택/원격 실행하지 않았다**.
+
+감사 `/tmp/gp-context-cfg.XoXDHMBG/audit-result.json` SHA
+`9b9f8b4f029d1f9a4c86a135c7142fae44e5c54b5f52a49264b8de2f5835e29d`/100참조는
+원래 실패 감사/94참조 보존과 새 source/phase/JUnit/current/packet/terminal을 결속한다.
+이 일회83e91025 guard는 문서 커밋 뒤 재생하지 않는다.
+
+다음은 변경 제품1모듈을 담은 정확 offline/ARM·중앙 공급물 준비·검증/현재 영향 대조·공식
+공급 수용이다. 기존0fabe6c6/중앙3912a4e0에는 이 보정이 아직 없다. 그 뒤 같은 실제
+source/S1/Raw/archive/headACK·유실/재전송/재시작/current와 적격 독립 allocation/backing/
+공유·위임/deferred/GSP/end/fence·비영GPU 중앙정산/다중노드→동일P2/P3·최종회귀/RC다.
+비장착 수락을 장착 권한·실제 source나 물리 반환/fence·정산으로 승격하지 않으며
+SQL001..064/lock/원본11/동결45·보존35DB·역사Raw/Gap·Unknown/Credit/slot을 보존한다.
+첫 배포판은 미완료다. 아래 거절·추가 진단 계획은 보정 전의 이력이다.
+
+## 후속 이력 — 직접 승인 후 단회 실제 거절·소유 정리
 
 [실제 결과](../evidence/context-verifier-actual-2026-10-24.json)는 사용자 메시지
 “Spark map 27개·프로그램 14개 비장착 검증 범위 승인할테니까 제발 계속 진행해줘...”를

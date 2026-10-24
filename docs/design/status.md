@@ -1,4 +1,14 @@
-# v0.829 후속 현재 — Spark 비장착 실제 실행: resolver RETURN 거절·정리 완료
+# v0.829 후속 현재 — resolver 중복 점프 보정·Spark 27map/14program 실제 수락
+
+[원인·보정·다음 개발/시험](context-unattached-verifier.md) · [검증](../evidence/context-verifier-cfg-correction-2026-10-24.json).
+
+생성기의 resolver 공통 epilogue 앞 중복 무조건 점프를 제거했다. 과거 RETURN/ENTRY bytecode를 정확 SHA로 재구성하면 각각289/207번 명령이 도달 불가이며, 최소 보정 뒤 모든 명령에 도달한다. 나머지12개 program·27map·6/10 plan·loader/current/FD 정리·wire/회계 경로는 그대로다. 같은 승인 효과 범위로 새91042byte/SHA8b9b82e7 packet을 재대조해 단회 실행했고 **실제 Spark가27map/14개 비장착 program 모두 수락**했다. 자기FD close/원래4→4·UID/boot/helper/core5·parent/reader/공용Secret 전후 동일·59명령exit0이다. 추가 로그/주소 수집·장착/arm·GPU/설치/DB/source365 변경0이다.
+
+안정된4203 SHA의 **7전체파일323수집/323실행/323통과(신규36)**·969phase·원래pytest/driver exit0/JUnit13.488초·정적4명령 통과다. 이전287 합산/전체전수/새PG0이다. 직전errno22 실패와 자기FD 정리 증거는 보존했고 이번 실제 수락과 구분한다. 이 최소 보정으로 거절이 해소돼 추가 verifier 로그 기능은 채택하지 않았다.
+
+**다음 P1-O3/R2:** 변경 제품1모듈을 포함하는 정확 offline/ARM·중앙 공급물의 준비·검증/현재 영향 대조·공식 공급 수용이 필요하다. 기존 설치0fabe6c6/중앙3912a4e0에는 아직 이 보정이 없으며 완료한 옛 공급을 재실적으로 합산하지 않는다. 이어 같은 실제 실행창/source/S1/Raw/archive/headACK·유실/재전송/재시작/current와 적격 독립 allocation/backing/공유·위임/deferred/GSP/end/fence·비영GPU 중앙정산/다중노드→동일P2→P3 무결성/공동복구/RPO-RTO/최종전수/RC다. 비장착 수락은 장착 승인·물리 권위가 아니며 **첫 배포판 미완료**다.
+
+# v0.829 후속 이력 — Spark 비장착 실제 실행: resolver RETURN 거절·정리 완료
 
 [실제 결과·다음 개발/시험](context-unattached-verifier.md) · [검증](../evidence/context-verifier-actual-2026-10-24.json).
 

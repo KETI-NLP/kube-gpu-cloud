@@ -1,6 +1,14 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
-## v0.829 후속 현재 — 최신 중앙4개 CAS·DB149 보존 / 관련324 통과
+## v0.829 후속 현재 — 실제 resolver 거절을 최소 CFG 보정으로 해소
+
+[원인·구현·다음 개발/시험](context-unattached-verifier.md) · [검증](../evidence/context-verifier-cfg-correction-2026-10-24.json).
+
+직전 실제errno22 뒤 생성기의 중복 exit 점프 한 줄을 제거해 도달 불가 두 명령을 없앴다. 새 진단/log 기능·권한/driver 변경 없이 같은 범위의 실제27map/14비장착 load를 수락했다. 다른12개 program/27map·6/10 plan·현재성/FD정리·중앙 회계는 유지하며 과거 실패 원문도 보존한다. 같은4203 SHA의7전체파일323수집·실행·통과(신규36)/969phase·정적4명령·전후current/Secret/core5 보존이다. 실제source/S1/물리 반환/fence/비영GPU정산·전체전수는 아니다.
+
+다음은 변경1모듈의 정확 offline/ARM·중앙 공급물 준비·검증/현재 영향 대조·공식 수용이다. 기존0fabe6c6/중앙3912a4e0는 보정 전으로 구분하고 옛 설치/CAS를 진행 실적으로 반복하지 않는다. P1 적격 독립 backend와 같은 실제 사용자 정산/다중노드→동일P2→P3 공동복구/무결성/RPO-RTO/최종전수/RC라는 종료 기준은 그대로다. 비장착 성공을 장착 권한·물리 권위로 올리지 않으며 **첫 배포판 미완료**다.
+
+## v0.829 후속 이력 — 최신 중앙4개 CAS·DB149 보존 / 관련324 통과
 
 [최신 실제 전환·보존·다음 개발/시험](mapping-ancestry-central-runtime-rollout.md) · [검증](../evidence/mapping-ancestry-central-runtime-rollout-2026-10-24.json).
 

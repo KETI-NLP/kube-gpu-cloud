@@ -1,6 +1,14 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
-## v0.829 후속 현재 — 실제 비장착 검증의 resolver RETURN 실패 보정
+## v0.829 후속 현재 — resolver CFG 보정·실제27map/14program 수락
+
+[원인·구현·증거 경계](../../design/context-unattached-verifier.md) · [검증](../../evidence/context-verifier-cfg-correction-2026-10-24.json).
+
+제품1모듈의 중복 exit 점프 한 줄을 제거했다. 과거 두 resolver의 정확 SHA/도달 불가289·207을 재현하고 다른12개/27map·6/10 plan·loader/current/정리를 보존했다. 같은4203 SHA의7전체파일323수집·실행·통과(신규36)/969phase·정적4명령이다. 새91042byte/SHA8b9b82e7 보정 packet을 같은 승인 효과 범위/새current로 단회 실행해 실제 Spark의27map/14비장착 load 전부 수락·자기FD4→4·current/core5/parent/Secret 보존을 확인했다. 과거errno22는 보존하며 추가 로그/권한/driver/장착/GPU/설치/DB 변경0이다.
+
+**다음 필수 P1-O3/R2:** 이 변경1모듈이 포함된 정확 offline/ARM·중앙 산출물 준비·검증→현재 영향/권한/UID/boot/parent 대조→공식 공급 수용이다. 기존 설치0fabe6c6/중앙3912a4e0에는 아직 보정이 없으므로 옛 설치 완료를 최신 소스 수용으로 부르지 않는다. 이후 같은 실제 실행/source/S1/Raw/archive/headACK/유실·재전송·재시작/current와 적격 독립 allocation/backing/공유·위임/deferred/GSP/end/fence·비영GPU 중앙정산/다중노드→동일P2→P3 실제 무결성/공동복구/RPO-RTO/최종전수/RC를 완결한다. 장착/arm은 비장착 성공과 별개 범위이며 물리 권위를 추정하지 않는다. **첫 배포판 미완료**다.
+
+## v0.829 후속 이력 — 실제 비장착 검증의 resolver RETURN 실패 보정
 
 [실제 결과·구현 경계](../../design/context-unattached-verifier.md) · [검증](../../evidence/context-verifier-actual-2026-10-24.json).
 

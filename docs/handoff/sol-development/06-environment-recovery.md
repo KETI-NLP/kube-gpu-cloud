@@ -1,6 +1,23 @@
 # 06 — 환경·보존·실제 시험·장애 복구 인계
 
-## 현재 재개 경계 — 비장착 실제 거절 후 자기 FD 정리 완료
+## 현재 재개 경계 — CFG 보정의 실제 비장착 수락·설치본과 분리
+
+[보정 결과](../../evidence/context-verifier-cfg-correction-2026-10-24.json)와
+[원인·다음 개발/시험](../../design/context-unattached-verifier.md)을 먼저 확인한다.
+같은 승인 효과 범위로 두 resolver의 중복 점프만 제거한 새91042byte/SHA8b9b82e7을
+기존 Spark helper 자기 메모리에서 단회 검증했다. 실제27map/14program 수락·모든 자기FD
+close/원래4→4·같은 UID/boot/helper/core5/parent/reader·공용Secret 전후 동일이다.
+장착/arm·GPU/host설치/서비스/노드/DB/source365 변경0으로 별도 host 원복은 없다.
+원래errno22 packet/감사와 새 수락 증거는 모두 보존한다. 추가 verifier 로그는 수집하지 않았다.
+
+현재 설치prefix0fabe6c6/중앙3912a4e0는 이 제품1모듈 보정 전이다. 새 정확 offline/ARM·
+중앙 공급·설치 검증/현재 영향 대조가 다음이며, 원격 메모리 검증을 영구 설치/실제 source
+수용으로 부르지 않는다. /tmp/gp-context-cfg.XoXDHMBG의83e91025 guard는 문서 커밋 뒤
+재생하지 않는다. source/S1·적격 독립 backing/end/fence·같은 사용자 비영GPU 정산/
+다중노드→동일P2/P3·최종전수/RC는 미완료이며 보존35DB·SQL001..064/lock/원본11/
+동결45·역사Raw/Gap·Unknown/Credit/slot을 유지한다.
+
+## 이력 — 비장착 실제 거절 후 자기 FD 정리 완료
 
 [실제 검증](../../evidence/context-verifier-actual-2026-10-24.json)과
 [정확 결과·다음 진단](../../design/context-unattached-verifier.md)을 먼저 확인한다.

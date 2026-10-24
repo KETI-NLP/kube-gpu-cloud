@@ -193,7 +193,9 @@ def instructions(
             e(0xDB, dst=9, src=1, off=88, imm=0xF1)
             b(0x55, "error", dst=0, imm=1)
             clock(24)
-        b(0x05, "exit")
+        # Fall through to the common exit jump below. An extra unconditional
+        # jump here made that common instruction unreachable in BOTH resolver
+        # programs; the kernel CFG verifier rejects it before type checking.
     elif not returning:
         p.guard("error")
         e(0xB7, imm=0)
