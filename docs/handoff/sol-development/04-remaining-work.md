@@ -1,6 +1,12 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
-## v0.829 후속 현재 — 같은 native seal의39+3 진단 수집기 / 관련500 통과
+## v0.829 후속 현재 — 실제 ARM C16·비장착4 verifier 수용 / 관련532 통과
+
+[범위·사전조건 보정·다음 개발/시험](../../design/rm-client-retirement-arm-qualification.md) · [검증](../../evidence/rm-client-retirement-arm-qualification-2026-10-24.json).
+
+같은 Spark/helper/current의 공개 ARM C16·양성0/음성3×1, 비장착 map9/program4 실제 verifier·소유 FD13 복귀와 제품 사전조건4함수를 수용했다. ftrace 목록만으로 kprobe 불가능을 판단하던 가정은 새 closed 경로에서 고정 build·정확한 symbol/blacklist 검사로 바꾸고 다른 profile은 보존했다. 실제4link 등록/표본/GPU/source/DB 수용은 아니다. 동일4250 SHA·17전체파일532수집/실행/통과(신규32)·1596phase·원래exit0·정적4통과·예비/과거 합산0이다. 실제 기록82/81 exit0/1 exit1·설치/62/전수0이며 다음은 새4link 단회 비활성 등록/miss/정리→같은 실제42 source/S1/headACK·target GSP/독립 backing/end/fence·중앙 비영GPU/다중노드→동일P2/P3/최종전수/RC다. Unknown 우회0·첫 배포판 미완료다.
+
+## v0.829 후속 이력 — 같은 native seal의39+3 진단 수집기 / 관련500 통과
 
 [구현·실제 경계·다음 개발/시험](../../design/rm-client-retirement-collector.md) · [검증](../../evidence/rm-client-retirement-collector-2026-10-24.json).
 

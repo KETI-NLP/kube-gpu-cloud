@@ -300,25 +300,27 @@ class _UVMTrace(_Trace):
         self._owned()
         check(self.current() is None and _cpus() == self.cpus)
 
+    def validate_functions(self):
+        """Original exact ftrace policy; only closed derived profiles override."""
+        expected: dict[str, list[list[str]]] = {
+            self.function(kind)[:-1].decode(): [] for kind in self.kinds()
+        }
+        with Path("/sys/kernel/tracing/available_filter_functions").open() as stream:
+            for index, line in enumerate(stream):
+                check(index < 2_000_000 and len(line) < 4096)
+                fields = line.split()
+                if fields and fields[0] in expected:
+                    expected[fields[0]].append(fields[1:])
+        module = ["[" + self.KERNEL_MODULE + "]"] if self.KERNEL_MODULE else []
+        check(all(value == [module] for value in expected.values()))
+
     def __enter__(self):
         self._owned()
         check(not self.started)
         self.started = True
         try:
             self._fresh()
-            expected: dict[str, list[list[str]]] = {
-                self.function(kind)[:-1].decode(): [] for kind in self.kinds()
-            }
-            with Path("/sys/kernel/tracing/available_filter_functions").open() as stream:
-                for index, line in enumerate(stream):
-                    check(index < 2_000_000 and len(line) < 4096)
-                    fields = line.split()
-                    if fields and fields[0] in expected:
-                        expected[fields[0]].append(fields[1:])
-            # Empty module selects core-kernel symbols exactly, not any module.
-            # Existing NVIDIA/UVM profiles retain their exact module check.
-            module = ["[" + self.KERNEL_MODULE + "]"] if self.KERNEL_MODULE else []
-            check(all(value == [module] for value in expected.values()))
+            self.validate_functions()
             pmu = int(Path("/sys/bus/event_source/devices/kprobe/type").read_text())
             check(0 < pmu < 2**31)
             check(

@@ -2,8 +2,8 @@
 
 Compose the EXACT original39 VMA/context capture. New global hooks share its
 native admission/seal, never own/close/reopen its FDs. New maps are born here.
-The compiled/loaded build precondition is not new parameter-ABI or live BPF
-acceptance; those qualification steps remain required before actual use.
+The compiled/loaded build and pinned public parameter contract do not prove
+successful probe registration, source custody or physical return.
 """
 
 import ctypes as c
@@ -14,6 +14,7 @@ import threading
 from contextlib import ExitStack
 from pathlib import Path
 
+from gpu_platform_agent import rm_client_retirement_abi as abi
 from gpu_platform_agent import rm_client_retirement_context_decode as decoder
 from gpu_platform_agent import rm_client_retirement_program as program
 from gpu_platform_agent import rm_dispatch_completion as completion
@@ -26,22 +27,12 @@ from gpu_platform_agent.runtime_uvm_lifecycle_probe import _UVMTrace
 
 
 def _abi(current):
-    """Exact old compiled/loaded build + new public symbols, BEFORE effects.
-
-    This is a build/symbol precondition, not a substitute for qualifying the
-    new parameter offsets against the compiled public ARM64 declarations.
-    """
+    """Pinned compiled/loaded build and exact public kprobe sites BEFORE effects."""
     check(current() is None and platform.machine() == "aarch64")
     before = _compiled_profile(current)
     check(Path("/sys/module/nvidia/version").read_text().strip() == "580.178.04")
-    found: dict[str, list[list[str]]] = {s[:-1].decode(): [] for s in program.SYMBOLS}
-    with Path("/sys/kernel/tracing/available_filter_functions").open() as stream:
-        for i, line in enumerate(stream):
-            check(i < 2_000_000 and len(line) < 4096)
-            fields = line.split()
-            if fields and fields[0] in found:
-                found[fields[0]].append(fields[1:])
-    check(all(rows == [["[nvidia]"]] for rows in found.values()))
+    check(tuple(s[:-1].decode() for s in program.SYMBOLS) == abi.FUNCTIONS)
+    abi.kprobe_sites(current)
     check(current() is None and _compiled_profile(current) == before)
 
 
@@ -120,8 +111,11 @@ class _ClientRetirementTrace(_UVMTrace):
         self._fresh()
         check(not self.started and not self.read_attempted)
         self._snapshot(armed=0, initial=True)
-        _abi(self.current)
         return super().__enter__()
+
+    def validate_functions(self):
+        check(type(self) is _ClientRetirementTrace)
+        _abi(self.current)  # local override only; all existing policies unchanged
 
     def kinds(self):
         return program.KINDS

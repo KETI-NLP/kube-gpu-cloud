@@ -1,6 +1,12 @@
 # 06 — 환경·보존·실제 시험·장애 복구 인계
 
-## v0.829 후속 현재 — 같은 native seal의39+3 진단 수집기 / 관련500 통과
+## v0.829 후속 현재 — 실제 ARM C16·비장착4 verifier 수용 / 관련532 통과
+
+[현재 환경·실제 효과·다음 개발/시험](../../design/rm-client-retirement-arm-qualification.md) · [검증](../../evidence/rm-client-retirement-arm-qualification-2026-10-24.json).
+
+현재 Spark/helper UID/boot/spec/image/권한·ARM GCC13·580.178.04/7.0.0-1019/loaded build를 전후 확인했다. ARM 공개 C16·비장착 map9/program4 실제 verifier·자기 FD13 복귀와 읽기 전용 제품 사전조건4함수를 수용했고 새 hook/arm/GPU/source/DB/설정 변경은0이다. 실제 기록82/81 exit0/1 exit1·로컬17전체파일532수집/실행/통과(신규32)·1596phase·원래exit0이며 예비/과거 합산0이다. 기존 ftrace 정책은 보존하고 새 client 경로만 정확한 symbol/blacklist로 구분했다. SQL64/lock/원본11/동결/역사 Raw/Gap/35DB·원래 prefix3d7913d9/중앙9b591ea4를 보존했으며 공급/설치/완료62/전수 반복0이다. 다음은 새4link 단회 비활성 등록/miss/정리→같은 실제42 source/S1/headACK/current·target GSP/독립 backing/end/fence→비영GPU 중앙 정산/다중노드·동일P2/P3/최종전수/RC이며 첫 배포판은 미완료다.
+
+## v0.829 후속 이력 — 같은 native seal의39+3 진단 수집기 / 관련500 통과
 
 [진단 구현·실제 경계·다음 개발/시험](../../design/rm-client-retirement-collector.md) · [검증](../../evidence/rm-client-retirement-collector-2026-10-24.json).
 

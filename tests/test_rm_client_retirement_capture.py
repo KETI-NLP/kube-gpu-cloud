@@ -412,9 +412,9 @@ def test_precondition_or_partial_install_failure_cleans_only_started_layers(monk
     "listing",
     [
         "",
-        "serverAllocClient [nvidia]\n",
-        "serverAllocClient [other]\nserverFreeResourceTree [nvidia]\n",
-        "serverAllocClient [nvidia]\nserverAllocClient [nvidia]\nserverFreeResourceTree [nvidia]\n",
+        "ffff000050000000 T serverAllocClient [nvidia]\n",
+        "ffff000050000000 T serverAllocClient [other]\nffff000050000100 T serverFreeResourceTree [nvidia]\n",
+        "ffff000050000000 T serverAllocClient [nvidia]\nffff000050000000 T serverAllocClient [nvidia]\nffff000050000100 T serverFreeResourceTree [nvidia]\n",
     ],
 )
 def test_build_symbol_precondition_not_a_fallback_or_new_ABI_qualification(monkeypatch, listing):
@@ -428,6 +428,17 @@ def test_build_symbol_precondition_not_a_fallback_or_new_ABI_qualification(monke
             read_text=lambda: "580.178.04", open=lambda: io.StringIO(listing)
         ),
     )
+    monkeypatch.setattr(
+        m.abi,
+        "Path",
+        lambda name: SimpleNamespace(
+            open=lambda: io.StringIO(
+                listing
+                if name.endswith("kallsyms")
+                else "0xffff000040000000-0xffff000040000100 other\n"
+            )
+        ),
+    )
     with pytest.raises(ValueError):
         m._abi(lambda: None)
     assert seen == ["compiled"]
@@ -438,7 +449,7 @@ def test_failed_pre_attach_precondition_consumes_entry_but_never_closes_parent(m
     monkeypatch.setattr(m, "_abi", lambda _: (_ for _ in ()).throw(ValueError("TEST ABI")))
     with pytest.raises(ValueError):
         t.__enter__()
-    assert t.entry_attempted and not t.started and not t.fds
+    assert t.entry_attempted and t.started and t.closed and not t.fds
     with pytest.raises(ValueError):
         t.__enter__()
     t.close()

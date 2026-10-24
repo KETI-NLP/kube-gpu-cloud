@@ -8,6 +8,12 @@ physical release, reference retirement or accounting authority is emitted.
 import struct
 
 from gpu_platform_agent.rm_client_context_program import root
+from gpu_platform_agent.rm_client_retirement_abi import (
+    ALLOC_HEADER_BYTES,
+    FREE_FLAGS_OFFSET,
+    FREE_HEADER_BYTES,
+    FREE_STATUS_OFFSET,
+)
 from gpu_platform_agent.rm_client_retirement_decode import ATTEMPT_LIMIT, BIRTH_LIMIT
 from gpu_platform_agent.rm_dispatch_windows import Scope
 from gpu_platform_agent.rm_import_invocation_program import _BoundImportProgram
@@ -128,7 +134,7 @@ def instructions(scope, native, maps, kind):
     def free_inputs(entry):
         # Re-read target together with flags; a racing prefix read must not
         # combine one original client with a different request's flags.
-        read(-128, 20)
+        read(-128, FREE_HEADER_BYTES)
         for at, saved in ((-128, -224), (-124, -220)):
             e(0x61, dst=1, src=10, off=at)
             e(0x61, dst=2, src=10, off=saved)
@@ -143,7 +149,7 @@ def instructions(scope, native, maps, kind):
             else:
                 e(0x61, dst=2, src=10, off=saved)
                 b(0x5D, "error", dst=1, src=2)
-        read(-152, 8, 32)
+        read(-152, 8, FREE_FLAGS_OFFSET)
         if entry:
             for at, saved in ((-152, -192), (-148, -196)):
                 e(0x61, dst=1, src=10, off=at)
@@ -196,7 +202,7 @@ def instructions(scope, native, maps, kind):
                 e(0x79, dst=1, src=0, off=at)
                 e(0x79, dst=2, src=10, off=-256 + at)
                 b(0x5D, "error", dst=1, src=2)
-            read(-128, 16)
+            read(-128, ALLOC_HEADER_BYTES)
             # Parent/class immutable; requested resource is INOUT.
             e(0x61, dst=1, src=10, off=-124)
             b(0x55, "error", dst=1, imm=0)
@@ -225,7 +231,7 @@ def instructions(scope, native, maps, kind):
                 b(0x5D, "error", dst=1, src=2)
             original_claim()
             free_inputs(False)
-            read(-152, 4, 48)  # parameter status is distinct from x0 status
+            read(-152, 4, FREE_STATUS_OFFSET)  # parameter status is distinct from x0 status
         public_row()
         p.guard("error")
         e(0xB7, imm=1)
@@ -245,7 +251,7 @@ def instructions(scope, native, maps, kind):
             p.label("foreign-birth-return")
             e(0x61, dst=1, src=6)
             b(0x55, "foreign-birth-pop", dst=1, imm=0)
-            read(-128, 16)
+            read(-128, ALLOC_HEADER_BYTES)
             e(0x61, dst=1, src=10, off=-128)
             b(0x15, "error", dst=1, imm=0)
             e(0x63, dst=10, src=1, off=-224)
@@ -275,7 +281,7 @@ def instructions(scope, native, maps, kind):
         e(0x7B, dst=10, src=1, off=-232)
         if birth:
             native_root(True)
-            read(-128, 16)
+            read(-128, ALLOC_HEADER_BYTES)
             for at, value in ((-128, 0), (-124, 0), (-116, 0x41)):
                 e(0x61, dst=1, src=10, off=at)
                 b(0x55, "error", dst=1, imm=value)

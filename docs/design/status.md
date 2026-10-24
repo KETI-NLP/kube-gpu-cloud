@@ -1,4 +1,14 @@
-# v0.829 후속 현재 — 같은 native seal의39+3 진단 수집기 / 관련500 통과
+# v0.829 후속 현재 — 실제 ARM C16·비장착4 verifier 수용 / 관련532 통과
+
+[실제 범위·ftrace 사전조건 보정·다음 개발/시험](rm-client-retirement-arm-qualification.md) · [검증](../evidence/rm-client-retirement-arm-qualification-2026-10-24.json).
+
+같은 Spark/helper/current에서 공개 C16조건 양성0/음성3×1, **비장착 map9/program4의 실제 verifier 통과·자기 FD13 복귀**, 제품 읽기 사전조건4함수 실행을 수용했다. ftrace 목록에 없던 두 함수는 실제 text symbol로 존재하고 blacklist768에도 없었다. 목록 부재를 kprobe 불가능으로 확정하던 가정을 새 closed 경로에 한해 정확한 build/symbol/금지목록 검사로 보정했고 기존 profile 정책은 유지했다. 실제 perf/link/arm/표본/GPU/source/DB·physical 수용은 아니다.
+
+동일4250 SHA·17전체파일 **532수집/532실행/532통과(신규32)**·1596phase·JUnit136.168초·원래exit0·정적4통과다. 예비 누락파일 exit4·255의254통과/1실패와 초기 기본 경계 인증 조회1실패는 보존·합산0이다. 실제5단계 각16명령·총기록82/81 exit0/1 exit1·완료62/설치/rollout/전수 반복0·보호 자료 보존이다.
+
+**다음 P1-O3/R2:** 새 public4link의 현재 영향/기존 승인 대조·단회 비활성 실제 등록/miss/자기 정리→같은 실제 사용자/source/epoch/holder의42 S1/Raw/archive/headACK/current·target GSP/독립 backing/end/fence→기존 중앙 비영GPU/다중노드다. 동일P2/P3·최종전수/RC·첫 배포판은 미완료이며 Unknown/옛 Gap 우회0이다.
+
+# v0.829 후속 이력 — 같은 native seal의39+3 진단 수집기 / 관련500 통과
 
 [구현·소유권/단회 읽기·다음 개발/시험](rm-client-retirement-collector.md) · [검증](../evidence/rm-client-retirement-collector-2026-10-24.json).
 
