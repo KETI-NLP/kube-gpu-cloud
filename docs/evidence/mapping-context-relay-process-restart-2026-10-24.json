@@ -1,0 +1,162 @@
+{
+  "verification_commit": "9967f2bf10af90b9d3191bae54375a24eb802ba7",
+  "source_files_before_after_each_run_same_SHA": 4224,
+  "product_TEST_existing_tracked_changes": 0,
+  "new_TEST_files": 1,
+  "related": {
+    "whole_files": 6,
+    "collected": 71,
+    "executed": 71,
+    "passed": 71,
+    "phases": 213,
+    "new_cases": 6,
+    "nodeid_overlap": 0,
+    "partition_sizes": [
+      1,
+      18,
+      18,
+      17,
+      17
+    ],
+    "single_command": false,
+    "runs": {
+      "candidate": {
+        "collected": 1,
+        "executed": 1,
+        "passed": 1,
+        "phases": 3,
+        "JUnit_seconds": 127.08,
+        "warnings": 2,
+        "process": {
+          "pid": 159210,
+          "birth": "924848550"
+        },
+        "exit": 0
+      },
+      "related-1": {
+        "collected": 18,
+        "executed": 18,
+        "passed": 18,
+        "phases": 54,
+        "JUnit_seconds": 561.254,
+        "warnings": 2,
+        "process": {
+          "pid": 160457,
+          "birth": "924863409"
+        },
+        "exit": 0
+      },
+      "related-2": {
+        "collected": 18,
+        "executed": 18,
+        "passed": 18,
+        "phases": 54,
+        "JUnit_seconds": 403.742,
+        "warnings": 2,
+        "process": {
+          "pid": 160458,
+          "birth": "924863410"
+        },
+        "exit": 0
+      },
+      "related-3": {
+        "collected": 17,
+        "executed": 17,
+        "passed": 17,
+        "phases": 51,
+        "JUnit_seconds": 423.017,
+        "warnings": 2,
+        "process": {
+          "pid": 160459,
+          "birth": "924863413"
+        },
+        "exit": 0
+      },
+      "related-4": {
+        "collected": 17,
+        "executed": 17,
+        "passed": 17,
+        "phases": 51,
+        "JUnit_seconds": 448.754,
+        "warnings": 2,
+        "process": {
+          "pid": 160460,
+          "birth": "924863428"
+        },
+        "exit": 0
+      }
+    },
+    "original_worker_exits": [
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "whole_project_regression": false,
+    "earlier85_or495_added": false
+  },
+  "local_scope": {
+    "actual_fresh_CLI_exec_SIGKILL_loopback_pinned_TLS_API_new_PG_SQLite_archive": true,
+    "original_kernel_OCI_current_and_user_S1_positives_are_TEST": true,
+    "live_source_capture_or_GPU_or_physical_accounting_acceptance": false,
+    "only_own_relay_children_killed": true
+  },
+  "static": [
+    {
+      "command": [
+        "/tmp/gp374.rfGGli80/devsafe/bin/python",
+        "-B",
+        "-m",
+        "ruff",
+        "check",
+        "tests/test_mapping_context_process_restart.py"
+      ],
+      "exit": 0
+    },
+    {
+      "command": [
+        "/tmp/gp374.rfGGli80/devsafe/bin/python",
+        "-B",
+        "-m",
+        "ruff",
+        "format",
+        "--check",
+        "tests/test_mapping_context_process_restart.py"
+      ],
+      "exit": 0
+    },
+    {
+      "command": [
+        "git",
+        "diff",
+        "--check"
+      ],
+      "exit": 0
+    },
+    {
+      "command": "compile new TEST source without writing bytecode",
+      "exit": 0
+    }
+  ],
+  "fresh_tmp_roots": [
+    "/tmp/gpsp.hctqah2h",
+    "/tmp/gpsp.oi5_80gq",
+    "/tmp/gpsp.oht9aij5",
+    "/tmp/gpsp.vzo3xjjh",
+    "/tmp/gpsp.huuvoe5y"
+  ],
+  "fresh_tmp_PG_residue": 0,
+  "payload_files": 897,
+  "payload_sha256": "b310209f1cbcc31105401cfbfa53e6a288eb1064af1b4fe42047df5ea79a0845",
+  "prior_supply_audit685_refs_preserved": true,
+  "actual_cluster_BPF_source_keys_DB149_or_preserved35DB_access": 0,
+  "production_Unknown_Credit_slot_writes": 0,
+  "first_release_complete": false,
+  "audit": {
+    "path": "/tmp/gp-s1-process.lahuHGyO/audit-result.json",
+    "sha256": "52046db1cec296849889dceaf8a1c9c29b459ce62f2e1a141ad0bfc95d26835c",
+    "references": 115
+  },
+  "next_ticket": "P1-O3/R2 actual qualified independent allocation/backing/GSP/end/fence and same original user/source/epoch/holder S1/Raw/headACK/retransmit/restart/current, central nonzero GPU accounting/multinode; same-install P2 and P3/final regression/RC"
+}

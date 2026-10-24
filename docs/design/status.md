@@ -1,4 +1,14 @@
-# v0.829 후속 현재 — history 보정본 offline 공급·Spark 비활성 설치 수용 / 관련495 통과
+# v0.829 후속 현재 — 같은 S1 조각의 relay 강제종료·새 CLI/TLS 복구 수용(로컬)
+
+[새 프로세스 검증·경계·다음 개발/시험](mapping-context-relay-process-restart.md) · [검증](../evidence/mapping-context-relay-process-restart-2026-10-24.json).
+
+새 TEST1파일/6사례로 중앙의 중간 Raw 조각 COMMIT 직후 자기 relay 자식만 SIGKILL하고, signing key/관측 FD 없는 새 공식 CLI 두 개의 경쟁 재전송·lookup-before-retry·archive byte 복원·비영 Credit/원장 불변을 검증했다. source 철회 뒤 새 CLI는401, 잘못된 CA pin은 네트워크 전 거절되며 local ACK/원문과 중앙 prefix가 보존된다. 직접/설치 actor의 kernel/OCI/current/사용자 S1 양성은 TEST이고, TLS bridge는 실제 local socket→TEST proxy→실제 API TestClient/새/tmpPG다. 실제 pilot/source/GPU·물리/정산 수용은 아니다.
+
+동일4224파일 SHA의 중복 없는1+18+18+17+17 분할로 **6전체파일71수집/71실행/71통과(신규6)**·213phase·원래pytest5/driver5 exit0을 확인했다. 앞서 시작한 단일1은 같은 소스로 나머지70과 중복 없이 포함했고 예비/과거85·495를 더하지 않았다. 전체 프로젝트 수집/전수 실행0·정적4 통과·새/tmpPG 정상 teardown/잔여0이다. 제품897/b310209f·기존TEST·wire·SQL64/lock 변경0이므로 공급/설치/중앙CAS/62를 반복하지 않았다.
+
+**다음 필수 P1-O3/R2:** 같은 실제 사용자/source/epoch/holder 실행창의 원래 S1/Raw/archive/headACK/유실·재전송·재시작/current와 적격 독립 allocation/backing/공유·위임/deferred/GSP/end/fence를 연결·검증한다. relay exec 복구를 원래 센서/holder 복구로 확대하지 않는다. 독립 backend 적격성 없이 새 LWS/Unknown을 만들거나 옛 Gap을 소급 증명하지 않는다. 기존 중앙 비영GPU 정산/다중노드→동일P2 공식 API/CLI/worker 여정→P3 무결성/공동복구/RPO-RTO/동시·in-flight/최종전수/RC가 필수 잔여이며 **첫 배포판 미완료**다.
+
+# v0.829 후속 이력 — history 보정본 offline 공급·Spark 비활성 설치 수용 / 관련495 통과
 
 [공급·실제 설치·경계·다음 개발/시험](history-retry-offline-inactive-acceptance.md) · [검증](../evidence/history-retry-offline-inactive-acceptance-2026-10-24.json).
 

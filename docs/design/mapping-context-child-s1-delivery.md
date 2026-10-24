@@ -8,6 +8,10 @@
 이 TEST에는 종료 후 재호출 뒤에도 원래 VMA/context/resource 객체 관계를 유지하는 검사를
 추가했다. 아래 제품 변경0/당시8+63 결과는 그 소스의 이력이며 새 보정 설치 증거가 아니다.
 
+## 새 relay 프로세스 복구 후속 — 2026-10-24
+
+[프로세스 강제종료·CLI/TLS 재개](mapping-context-relay-process-restart.md)에서 아래 같은-process outbox reopen과 구분되는 실제 exec/SIGKILL/동시 relay·철회/CA 거절을 신규6/관련71통과로 검증했다. 원래 kernel/source/S1·독립 backing/end/fence·사용자 GPU 정산은 여전히 미완료이며 제품/기존TEST/공급/설치 변경은 없다.
+
 ## 보완한 검증 공백
 
 [기존 계보 검증](mapping-context-user-ancestry.md)은 합성 full39 자식 계보와 로컬 S1의 직접
