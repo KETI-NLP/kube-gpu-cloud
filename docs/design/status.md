@@ -1,4 +1,14 @@
-# v0.829 후속 현재 — outbox CLI 보정본 실제 ARM 비활성 수용 / 관련511 통과
+# v0.829 후속 현재 — prefix 현재성의 동시 격리 재검사 / 관련238종 최종 통과
+
+[결함·보정·검증 수준·다음 개발/시험](observation-prefix-current-quarantine.md) · [검증](../evidence/observation-prefix-current-quarantine-2026-10-24.json).
+
+공유 prefix 현재성 함수가 중앙 조회 중 다른 relay의 내구 격리를 놓치는 경쟁8건을 로컬로 재현하고, 마지막 quarantine/원문/ACK/tail을 하나의 새 읽기 snapshot으로 재확인하도록 제품1모듈을 보정했다. 원격 I/O 중 lock0·로컬 원문/ACK/회계 쓰기0·상위 publisher 재검사는 유지한다. 실제 pilot 실행 허용 사고나 독립 physical/fence 수용으로 주장하지 않는다.
+
+같은 4232파일 SHA의 **10전체파일 고유238종 최종 통과(신규12)**다. 첫238수집/232call/231통과/1실패/6setup오류·exit1 뒤 시험 child umask만077→022로 맞춰 실패·미실행7종을7수집/실행/통과·exit0으로 확인했다. 실제 합계245수집/239call/238통과/1실패/6setup오류이며 단일 all-pass나 과거511 합산이 아니다. red10실패/샌드박스setup10오류도 별도 보존, 전체 프로젝트 전수0이다. 두 GPU 노드의 현재 메타데이터만 조회했고 새 arm/sample/GPU/source/DB/클러스터 변경0이다. 보정은 개발 소스이며 직전3d7913d9/중앙9b591ea4에 공급한 것으로 표시하지 않는다.
+
+**다음 P1-O3/R2:** 보정 currentness의 실제 실행측 결속과 원래 실제 user/source/S1/Raw/archive/headACK/복구·적격 독립 backing/GSP/end/fence·기존 중앙 비영GPU 정산/다중노드 검증이다. 완료 비활성 설치/62 반복·Unknown/옛 Gap 우회0이며 동일 P2→P3/최종전수/RC는 계속 필수로 **첫 배포판 미완료**다.
+
+# v0.829 후속 이력 — outbox CLI 보정본 실제 ARM 비활성 수용 / 관련511 통과
 
 [공급·설치된 CLI 검증·경계·다음 개발/시험](outbox-cli-offline-inactive-acceptance.md) · [검증](../evidence/outbox-cli-offline-inactive-acceptance-2026-10-24.json).
 

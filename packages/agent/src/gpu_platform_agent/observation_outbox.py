@@ -618,9 +618,9 @@ class ObservationOutbox:
         check(
             type(head_hash) is str and re.fullmatch("[a-f0-9]{64}", head_hash), "InvalidReadyPrefix"
         )
-        check(not self.c.execute("SELECT 1 FROM quarantine").fetchone(), "OutboxQuarantined")
         self.c.execute("BEGIN")
         try:
+            check(not self.c.execute("SELECT 1 FROM quarantine").fetchone(), "OutboxQuarantined")
             self.validate()
             rows = self.c.execute(
                 "SELECT seq,raw FROM batches WHERE session=? ORDER BY seq", (session,)
@@ -682,12 +682,21 @@ class ObservationOutbox:
         after = remote.get_session(session)
         after_current = current(after)
         ready = not pending and after_current
-        self.validate()  # same immutable prefix, including new concurrent callbacks
-        tail = self.c.execute(
-            "SELECT raw FROM batches WHERE session=? ORDER BY seq DESC LIMIT 1", (session,)
-        ).fetchone()
-        check(tail is not None, "InvalidReadyPrefix")
-        ready = ready and decode_retained_json(tail[0])["kind"] != "Gap"
+        # A relay can quarantine the store while the authenticated central reads
+        # are in flight. Recheck local rejection and tail in ONE fresh snapshot;
+        # successful head/ACK reads must not revive that rejected source. Do not
+        # hold this snapshot over network I/O or write/repair any local state.
+        self.c.execute("BEGIN")
+        try:
+            check(not self.c.execute("SELECT 1 FROM quarantine").fetchone(), "OutboxQuarantined")
+            self.validate()  # same immutable prefix, including new concurrent callbacks
+            tail = self.c.execute(
+                "SELECT raw FROM batches WHERE session=? ORDER BY seq DESC LIMIT 1", (session,)
+            ).fetchone()
+            check(tail is not None, "InvalidReadyPrefix")
+            ready = ready and decode_retained_json(tail[0])["kind"] != "Gap"
+        finally:
+            self.c.rollback()
         return dict(
             synchronized_prefix_current=bool(ready),
             source_id=identity["source_id"],

@@ -1,0 +1,149 @@
+{
+  "date": "2026-10-24",
+  "baseline": "96cc116e28c0d7a23578967126d6778f4435ed2a",
+  "source_files": 4232,
+  "product_file": "packages/agent/src/gpu_platform_agent/observation_outbox.py",
+  "product_sha256": "575ea3371c07995fe29f14ef4a9f8ad5a7c09b768b1b7ae8880b178307ac8760",
+  "local_red": {
+    "collected": 10,
+    "executed": 10,
+    "passed": 0,
+    "failed": 10,
+    "errors": 0,
+    "skipped": 0,
+    "phases": 30,
+    "JUnit_seconds": 35.998,
+    "exit": 1,
+    "whole_files": 1
+  },
+  "related": {
+    "unique_cases": 238,
+    "accepted_unique_cases": 238,
+    "accepted_phases": 714,
+    "whole_files": 10,
+    "actual_collections": 245,
+    "actual_calls": 239,
+    "actual_passed": 238,
+    "actual_failed": 1,
+    "setup_errors": 6,
+    "runs": {
+      "initial_related": {
+        "collected": 238,
+        "executed": 232,
+        "passed": 231,
+        "failed": 1,
+        "errors": 6,
+        "skipped": 0,
+        "phases": 708,
+        "JUnit_seconds": 277.981,
+        "exit": 1,
+        "whole_files": 10
+      },
+      "confirmation": {
+        "collected": 7,
+        "executed": 7,
+        "passed": 7,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0,
+        "phases": 21,
+        "JUnit_seconds": 732.905,
+        "exit": 0,
+        "whole_files": 2
+      }
+    },
+    "product_or_test_changes_between_runs": false,
+    "child_umask_initial": "077",
+    "child_umask_confirmation": "022",
+    "private_stage_directory_mode": "0700",
+    "single_all_passed_command": false
+  },
+  "new_cases": 12,
+  "audit": {
+    "path": "/tmp/gp-prefix-current.TkyvtbIz/audit-result.json",
+    "sha256": "1d77c1d615014436c4c96e03412462a47230aafd3b781676a06f659d95d98f9b",
+    "references": 43
+  },
+  "local_SQLite_thread_writers": 4,
+  "local_new_process_writers": 4,
+  "post_quarantine_keyless_reopen": "same TEST process, new connection",
+  "raw_ACK_archive_and_accounting_unchanged": true,
+  "snapshot_checks_before_and_after_remote_I_O": true,
+  "actual_current_metadata": {
+    "current_metadata_only": true,
+    "subject": "user-25cp2",
+    "nodes": [
+      {
+        "name": "workstation1",
+        "uid": "cc37d04e-4cc6-4613-b278-7b1f5ee6bea2",
+        "boot": "b75565e4-29cf-4559-a17b-90371d0f177d",
+        "architecture": "amd64",
+        "ready": "True",
+        "unschedulable": false,
+        "GPU_capacity": "1"
+      },
+      {
+        "name": "spark-6bd6",
+        "uid": "3b7cf6ae-2634-45f6-9296-55f72f24035e",
+        "boot": "1c87abbf-9d3a-4f78-b1d1-1a8e79b0b525",
+        "architecture": "arm64",
+        "ready": "True",
+        "unschedulable": false,
+        "GPU_capacity": "1"
+      }
+    ],
+    "calls": [
+      {
+        "operation": [
+          "config",
+          "view",
+          "--raw"
+        ],
+        "exit": 0
+      },
+      {
+        "operation": [
+          "auth",
+          "whoami",
+          "-o"
+        ],
+        "exit": 0
+      },
+      {
+        "operation": [
+          "get",
+          "namespace",
+          "kube-system"
+        ],
+        "exit": 0
+      },
+      {
+        "operation": [
+          "get",
+          "node",
+          "workstation1"
+        ],
+        "exit": 0
+      },
+      {
+        "operation": [
+          "get",
+          "node",
+          "spark-6bd6"
+        ],
+        "exit": 0
+      }
+    ],
+    "node_host_or_service_writes": 0,
+    "BPF_GPU_source_DB_actions": 0
+  },
+  "initial_sandbox_fixture_setup_errors": 10,
+  "initial_sandbox_product_assertions": 0,
+  "static_commands_exit0": 4,
+  "whole_project_regression": false,
+  "installed_prefix_and_central_runtime_not_updated": true,
+  "new_arm_sample_GPU_source_or_DB_actions": false,
+  "protected_SQL64_lock_original11_frozen_and_history_preserved": true,
+  "first_release_complete": false,
+  "next_ticket": "P1-O3/R2 real original source/S1/headACK/recovery and independent allocation/backing/GSP/end/fence, nonzero central GPU accounting/multinode; same-install P2/P3/final regression/RC"
+}
