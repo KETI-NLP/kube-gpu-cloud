@@ -1,6 +1,14 @@
 # GPT-5.6-Sol High 개발 인계서
 
-## v0.829 후속 현재 — 최신 계보 ARM 비활성 설치·정리
+## v0.829 후속 현재 — 최신 중앙 이미지 실제 반입·CPU 수용 / 관련351 통과
+
+[최신 실제 반입·경계·다음 개발/시험](../../design/mapping-ancestry-central-node-import.md) · [검증](../../evidence/mapping-ancestry-central-node-import-2026-10-24.json).
+
+새 중앙image3912a4e0를 workstation1에 공식 TLS/journal로 반입했고 ref/content·CPU marker/image/exit0/restart0을 확인했다. 자기 역할4개의 schema064/owner/기대5역할 ACL 읽기 검증·임시UID5개 정리·원래 제품4개/DB Pod/OIDC/parent/Secret 보존이다. 같은4196 SHA의 **8전체파일351수집/351실행/351통과**·1053phase·원래exit0/JUnit35.571초이며 초기 sandbox340통과/11실패·보조 코드/로그 충돌·아직실행중 반입 거절은 보존/합산0이다. 제품/TEST/SQL/새PG/전체전수0·제품롤아웃/새BPF/source-S1/GPU정산 수용0이다.
+
+다음 **P1-O3/R2 공급 단계**는 새 current 권한/UID/parent/Secret/역할·영향 대조와 공식 Secret+제품4개 CAS·실제 image/Ready/API·worker/기존 데이터 보존 검증이다. 완료 반입/CPU/Spark 설치/uncordon/RW3 반복0이다. 적격 독립 allocation/backing/end/fence·같은 실제 사용자/source/S1/Raw/archive/headACK/유실·재전송·재시작/current·비영GPU 중앙정산/다중노드→동일P2/P3 무결성/공동복구/RPO-RTO/동시·in-flight/최종전수/RC는 필수 잔여다. 별도27map/14program 비장착 BPF scope 승인 미수신·우회0·**첫 배포판 미완료**다.
+
+## v0.829 후속 이력 — 최신 계보 ARM 비활성 설치·정리
 
 [실제 수용·미완료·다음 개발/시험](../../design/mapping-ancestry-arm-inactive-install.md) · [검증](../../evidence/mapping-ancestry-arm-inactive-install-2026-10-24.json).
 
