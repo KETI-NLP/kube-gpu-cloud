@@ -1,4 +1,14 @@
-# v0.829 후속 현재 — prefix 현재성의 동시 격리 재검사 / 관련238종 최종 통과
+# v0.829 후속 현재 — 클라이언트별 지연 정리 해석 후보 / 관련154 통과
+
+[구현·정적 근거·수용 경계·다음 개발/시험](rm-client-retirement-candidate.md) · [검증](../evidence/rm-client-retirement-candidate-2026-10-24.json).
+
+공개580의 클라이언트별 높은 우선순위/나머지 두 단계와 개별 반환 미전파를 대조하고, 원래 Root provenance에 birth/free 요청 flag·두 status·pending/중첩을 구분하는 로컬 후보1모듈/신규43사례를 구현했다. **기존31+후보3의34frame은 로컬 시험 계약이며 native producer·S1 accepted mode·독립 반환 backend가 아니다.** 전체 트리 호출0도 reference/firmware/physical 권위로 승격하지 않는다.
+
+같은4236 SHA·6전체파일 **154수집/154실행/154통과**·462phase·원래exit0·정적4통과다. 초기42통과는 가산0·mypy 주석2보완 뒤 최종 실행이다. 공개 archive/module SHA·소스4/ELF symbol3을 대조했지만 loaded ABI/probe 지원·새 실제 cluster/GPU/source/DB 시험·공급/설치/62/전체전수는0이다. 보호 SQL64/lock/원본11/동결/역사 Raw·35DB를 보존했다.
+
+**다음 P1-O3/R2:** 원래 server/client birth 신원을 다른 지연 worker의 target별 free/GSP까지 유지하는 producer와 실패/경쟁/재사용/누락 시험이다. 실제 수용은 기존39-frame VMA/context를 보존한 전향적 source/S1/Raw/archive/headACK/복구·적격 독립 backing/end/fence·기존 중앙 비영GPU 정산/다중노드까지 필요하다. 새 probe/arm 효과는 기존 승인과 대조하며 완료62/설치 반복·Unknown/옛 Gap 우회0이다. 동일P2→P3/최종전수/RC를 포함해 **첫 배포판 미완료**다.
+
+# v0.829 후속 이력 — prefix 현재성의 동시 격리 재검사 / 관련238종 최종 통과
 
 [결함·보정·검증 수준·다음 개발/시험](observation-prefix-current-quarantine.md) · [검증](../evidence/observation-prefix-current-quarantine-2026-10-24.json).
 

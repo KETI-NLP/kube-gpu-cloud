@@ -1,6 +1,12 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
-## v0.829 후속 현재 — prefix 현재성의 동시 격리 재검사 / 관련238종 최종 통과
+## v0.829 후속 현재 — 클라이언트별 지연 정리 해석 후보 / 관련154 통과
+
+[구현·증거 수준·다음 개발/시험](rm-client-retirement-candidate.md) · [검증](../evidence/rm-client-retirement-candidate-2026-10-24.json).
+
+로컬 후보1모듈은 원래 Root와 client birth/free의 세 요청 flag·두 status·누락/중첩을 구분하며 전체 트리 호출0도 반환 권위로 쓰지 않는다. 같은4236 SHA의6전체파일154수집/실행/통과(신규43)·462phase·원래exit0·정적4통과다. 예비42 합산0·실제 producer/S1·새 cluster/GPU/DB·공급/설치/62/전수0이다. 다음 P1-O3/R2는 원래 server/client 생성 신원→지연 worker의 target free/GSP producer·실패/경쟁/재사용·기존39 VMA/context 보존·실제 source/S1/headACK/복구·적격 독립 backing/end/fence·중앙 비영GPU 정산/다중노드다. 동일P2→P3/최종전수/RC·첫 배포판은 미완료이며 Unknown/옛 Gap을 우회하지 않는다.
+
+## v0.829 후속 이력 — prefix 현재성의 동시 격리 재검사 / 관련238종 최종 통과
 
 [결함·보정·검증 수준·다음 개발/시험](observation-prefix-current-quarantine.md) · [검증](../evidence/observation-prefix-current-quarantine-2026-10-24.json).
 

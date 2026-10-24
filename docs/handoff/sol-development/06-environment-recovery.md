@@ -1,6 +1,12 @@
 # 06 — 환경·보존·실제 시험·장애 복구 인계
 
-## v0.829 후속 현재 — prefix 현재성의 동시 격리 재검사 / 관련238종 최종 통과
+## v0.829 후속 현재 — 클라이언트별 지연 정리 해석 후보 / 관련154 통과
+
+[정적 입력·로컬 계약·실제 경계](../../design/rm-client-retirement-candidate.md) · [검증](../../evidence/rm-client-retirement-candidate-2026-10-24.json).
+
+새 지연 정리 후보는 로컬 해석1모듈/신규43·관련154수집/실행/통과이며 실제 producer/S1/physical backend·공급/설치 수용이 아니다. 공개 archive/module SHA와 소스4개/정의symbol3개만 새로 대조했고 이번 cluster/host/GPU/source/DB 작업은0이다. 원래 prefix3d7913d9/중앙9b591ea4 및 옛 Raw/Gap을 보존한다. 다음 P1-O3/R2는 원래 client 생성 신원과 지연 worker/target GSP의 연결·기존39 VMA/context 보존·같은 source/S1/Raw/headACK/복구와 독립 backing/end/fence다. 완료62/설치/미지원ALL/reset 반복·Unknown/35DB 우회0이며 비영GPU 정산/다중노드/P2/P3/최종전수/RC는 필수 잔여다.
+
+## v0.829 후속 이력 — prefix 현재성의 동시 격리 재검사 / 관련238종 최종 통과
 
 [결함·보정·검증 수준·다음 개발/시험](../../design/observation-prefix-current-quarantine.md) · [검증](../../evidence/observation-prefix-current-quarantine-2026-10-24.json).
 
