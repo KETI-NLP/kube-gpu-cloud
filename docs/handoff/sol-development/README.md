@@ -1,6 +1,16 @@
 # GPT-5.6-Sol High 개발 인계서
 
-## v0.829 후속 현재 — CLI 재개에서 원래 outbox 생성·보정 차단 / 관련168 통과
+## v0.829 후속 현재 — outbox CLI 보정본 실제 ARM 비활성 수용 / 관련511 통과
+
+[공급·설치된 CLI 검증·경계·다음 개발/시험](../../design/outbox-cli-offline-inactive-acceptance.md) · [검증](../../evidence/outbox-cli-offline-inactive-acceptance-2026-10-24.json).
+
+공식 wheel7·AMD/ARM V6의 최신897/3d7913d9를 준비하고 Spark 새prefix에 단회 비활성 설치했다. 설치된 ARM outbox CLI의16사례(누락/불완전10거절·정상6성공), 전체897 SHA/CLI27/import15·자기 TEST 파일/FD 정리와 UID 정리 뒤 같은inode14816890/빈stage를 수용했다. 기존36manifest/150parent항목·core5/중앙4Pod/완료parent/Secret 보존이다. agent wheel1개만 변경·다른wheel6/native6 동일이므로 중앙 image 빌드/반입/CAS·62 재장착0이다.
+
+같은4229 SHA에서 겹치지 않는364+147=**12전체파일511수집/511실행/511통과**·1533phase·각원래pytest/driver exit0이다. 이전168 결과를 더하지 않았고 그 중 CLI16은 이번 관련 범위에서 새로 실행했다. 전체전수/신규TEST/제품수정0이다. AMD fresh wheel-only의 두 cold reader에서도 CLI16씩 검증했다. 초기 보조 검사3실패(PID1 namespace 과잉조회·TEST origin 라벨·자기 SQLite 연결 정리)는 원문 보존·제품 guard 변경 없이 수정했다. 실제 기록456명령/13driver exit0이며 source/S1·GPU/물리/정산 수용이나 운영DB149 재조회는 아니다.
+
+**다음 필수 P1-O3/R2:** 같은 실제 사용자/source/epoch/holder 실행창의 S1/Raw COMMIT/archive/headACK·유실/재전송·키 없는 재시작/current와 적격 독립 allocation/backing/공유·위임/deferred/GSP/end/fence를 연결·검증한다. 이번 비활성 CLI 설치를 운영 relay 전환·원래 source/센서 복구로 확대하지 않는다. 독립 backend 적격성 없이 새 LWS/Unknown을 만들거나 옛 Gap을 소급 증명하지 않는다. 기존 중앙 usage/release·원장·Credit의 비영GPU 정산/다중노드→동일P2 공식 API/CLI/worker 사용자여정→P3 무결성/공동복구/RPO-RTO/동시·in-flight/최종전수/RC가 필수 잔여이며 **첫 배포판 미완료**다. 완료 공급/설치/62/CAS는 반복하지 않는다.
+
+## v0.829 후속 이력 — CLI 재개에서 원래 outbox 생성·보정 차단 / 관련168 통과
 
 [결함·보정·검증 수준·다음 개발/시험](../../design/observation-outbox-cli-existing-recovery.md) · [검증](../../evidence/observation-outbox-cli-existing-recovery-2026-10-24.json).
 

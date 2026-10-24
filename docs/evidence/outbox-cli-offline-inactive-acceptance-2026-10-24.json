@@ -1,0 +1,149 @@
+{
+  "date": "2026-10-24",
+  "verification_commit": "f1ee56f46d9c447cc4b6d9dfe5ce40c33415dd7b",
+  "source_files_before_after_build_tests_actual_same_SHA": 4229,
+  "audit": {
+    "path": "/tmp/gp-cli-supply.R2gMvD4M/audit-result.json",
+    "sha256": "a1a768be57bb4f2d3aaadac117758d9c35cf2741d45e8e7c685ddc8e83129ec7",
+    "references": 742
+  },
+  "payload_files": 897,
+  "payload_sha256": "3d7913d95a3d395b6b5c6e9b461614fc86f7aa4e6c3fbe0cc822810f56627f98",
+  "content_prefix": "/var/lib/gpu-platform/runtime-pilot-3d7913d95a3d395b6b5c6e9b461614fc",
+  "changed_wheel_only_agent": true,
+  "unchanged_other_wheels": 6,
+  "native6_same_old_SHA": true,
+  "capsule_reports_phase": "Immutable build-time reports before actual ARM installation; installation is recorded separately",
+  "capsules": {
+    "amd64": {
+      "contract": "gpu-platform-runtime-pilot-offline-input-capsule/v6",
+      "architecture": "amd64",
+      "capsule_sha256": "6abd092bc2f7fc7c3cda2a0695c48c8f8b42a3ddc4db8adf37908d38cb57343f",
+      "capsule_bytes": 144066560,
+      "manifest_sha256": "5eb1acea87b2ea03d24cfe2e1db4c4cc41004d6418cee6da92860e07cdf94316",
+      "regular_files": 46,
+      "product_wheels": 7,
+      "dependency_wheels": 31,
+      "current_source_wheel_payload_files": 897,
+      "credentials_keys_included": 0,
+      "actual_host_installation": false,
+      "execution_allocation_fence_GPU_authority": false
+    },
+    "arm64": {
+      "contract": "gpu-platform-runtime-pilot-offline-input-capsule/v6",
+      "architecture": "arm64",
+      "capsule_sha256": "6f429a4d4361e6e8eb6ae5ef636c9750c2b9b8817d23480ac499886cb644b0f2",
+      "capsule_bytes": 138588160,
+      "manifest_sha256": "9f3ce161308cd8db6d42b6dd286cfeac8c14c7f9faf5cf4ee5b58c5916961abe",
+      "regular_files": 46,
+      "product_wheels": 7,
+      "dependency_wheels": 31,
+      "current_source_wheel_payload_files": 897,
+      "credentials_keys_included": 0,
+      "actual_host_installation": false,
+      "execution_allocation_fence_GPU_authority": false
+    }
+  },
+  "related": {
+    "whole_files": 12,
+    "collected": 511,
+    "executed": 511,
+    "passed": 511,
+    "phases": 1533,
+    "new_cases": 0,
+    "nodeid_overlap": 0,
+    "single_command": false,
+    "runs": {
+      "related": {
+        "whole_files": 9,
+        "collected": 364,
+        "executed": 364,
+        "passed": 364,
+        "phases": 1092,
+        "JUnit_seconds": 42.748,
+        "warnings": 2,
+        "process": {
+          "pid": 182531,
+          "birth": "925044883"
+        },
+        "exit": 0
+      },
+      "install-related": {
+        "whole_files": 3,
+        "collected": 147,
+        "executed": 147,
+        "passed": 147,
+        "phases": 441,
+        "JUnit_seconds": 11.924,
+        "warnings": 2,
+        "process": {
+          "pid": 182574,
+          "birth": "925045116"
+        },
+        "exit": 0
+      }
+    },
+    "whole_project_regression": false,
+    "previous168_result_added": false,
+    "previous168_whole_set_reexecuted": false,
+    "overlapping_CLI16_executed_fresh": true
+  },
+  "actual_recorded_commands": {
+    "recorded": 456,
+    "exit0": 456,
+    "preflight_and_operation_drivers_exit0": 13
+  },
+  "actual": {
+    "ARM_host_installation_completed": true,
+    "inactive_install_only": true,
+    "installation_attempts": 1,
+    "prefix_pin": {
+      "device": 66306,
+      "inode": 14816890,
+      "owner": 0,
+      "mode": 16832
+    },
+    "installed_payload_SHA_files": 897,
+    "CLI_console_entry_points": 27,
+    "critical_imports": 15,
+    "installed_CLI_cases": 16,
+    "expected_rejections": 10,
+    "normal_existing_cases": 6,
+    "private_Pod_loopback_TEST_GETs": 2,
+    "fixture_files_removed_and_FDs_restored": true,
+    "source_S1_GPU_or_physical_accounting_acceptance": false
+  },
+  "cleanup": {
+    "pod_UID": "784512db-8ccb-42cf-aa60-6bd14b6d232d",
+    "policy_UID": "53815a01-c321-4f57-9b98-6ad7c6a732ca",
+    "original_UID_preconditions": true,
+    "both_API_absent": true,
+    "new_prefix_and_original_capsules_retained": true,
+    "post_UID_reopened_same_inode_full_SHA": true,
+    "retained_stage_empty": true
+  },
+  "preservation": {
+    "old_manifest_count": 36,
+    "old_parent_child_count": 150,
+    "old_metadata_digest_equal": true,
+    "old_all_payload_bytes_rehashed": false,
+    "core5_and_runtime4_receipts_equal": true,
+    "reader_shared_Secret_memory_only_match": true,
+    "parent_head": "3771f9d5e1099be290ef64697c0ad5d3de9d209cdbe2352669c12f2bc6031cda",
+    "DB149_or_balance_queried": false
+  },
+  "local_installed_cold_readers": 2,
+  "installed_CLI_cases_per_local_reader": 16,
+  "initial_installed_probe_failures_preserved": [
+    "local-unnecessary-PID1-namespace",
+    "TEST-Configure-origin-label",
+    "TEST-SQLite-connection-not-explicitly-closed"
+  ],
+  "product_TEST_SQL_lock_changes": 0,
+  "central_image_build_import_or_CAS": false,
+  "new_attach_arm_sample_GPU_calls_production_source_keys_or_daemon": false,
+  "Unknown_Credit_slot_writes_or_preserved35DB_access": false,
+  "whole_project_regression": false,
+  "next_ticket": "P1-O3/R2 actual qualified independent allocation/backing/GSP/end/fence and same original user/source/epoch/holder S1/Raw/headACK/retransmit/restart/current, nonzero central GPU accounting/multinode; same-install P2 and P3 recovery/final regression/RC",
+  "first_release_complete": false
+}

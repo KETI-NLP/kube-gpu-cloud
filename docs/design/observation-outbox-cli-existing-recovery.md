@@ -3,6 +3,10 @@
 2026-10-24 · v0.829/schema064 · 기준 `6c9444cff41f8da2d4315448d0d02aac06fe955b`.
 [검증](../evidence/observation-outbox-cli-existing-recovery-2026-10-24.json) · [현재 상태](status.md).
 
+## 공식 공급 후속 수용 — 2026-10-24
+
+[offline·Spark 비활성 설치](outbox-cli-offline-inactive-acceptance.md)에서 새3d7913d9/897을 새prefix에 공급하고 설치된 CLI16과 관련511통과를 수용했다. 아래 미공급 문장은 당시 이력이다. 중앙9b591ea4/CAS·62는 그대로이며 운영relay 전환·실제 원래 source/S1·독립 backing/end/fence·GPU 비영 정산은 계속 미완료다.
+
 ## 확인한 결함과 최소 보정
 
 공식 outbox CLI의 status/flush가 원래 저장소를 생성 가능한 mode로 열어 누락·빈 DB·scope/선택 archive schema 유실을 빈 정상 상태로 보정하는 결함을 실제 CLI red10으로 재현했다. 기존 existing_only 경로를 사용해 저장소/원문/등록/schema를 생성·수리하지 않고 로컬 실패를 중앙 통신 전에 거절하도록 제품1모듈만 보정했다. 상대 CLI 경로와 명시적 writer bootstrap·정상 빈 outbox는 유지했다. 새 권위·wire·schema·회계기·physical gate는 없다.
