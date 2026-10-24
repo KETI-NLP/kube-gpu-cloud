@@ -1,6 +1,16 @@
 # 03 — 코드·시험 수정 위치 지도
 
-## v0.829 후속 현재 — 진단41 공식 설치 선언·offline907·로컬 이미지 / 관련562 통과
+## v0.829 후속 현재 — 진단41 최신 V6·중앙 archive 공급 / 관련311 통과
+
+[공식 공급·실제 artifact 실패/경쟁/재시작·다음 개발/시험](../../design/release-storage-offline-supply.md) · [검증](../../evidence/release-storage-offline-supply-2026-10-24.json).
+
+제품 코드 수정0이며 기존 [native builder](../../../scripts/build_runtime_daemon_overlay.py)·[capsule prepare](../../../scripts/prepare_runtime_pilot_inputs.py)·[byte installer](../../../scripts/install_runtime_pilot_inputs.py)·[공식 설치 검사](../../../scripts/verify_release_install.py)를 그대로 사용했다. 같은907 payload의 AMD64/ARM64 native pair·V6 캡슐2개·중앙 image archive를 준비했다. native6 ELF와 native 입력38개는 이전과 동일하며 전체 Python 입력만 최신으로 결속했다. wheel7·정확 image ID는 동일 source bytes를 검증해 재사용했다. AMD 새 offline 환경의 CLI27/import51/복구help3/pip check와 두 캡슐의 manifest1/artifact45·전체907을 수용했다. **개발 호스트 공급 준비이며 실제 host 설치/ARM 실행/GPU/source 권위/RC 수용은 아니다.**
+
+제품/scripts/TEST/SQL/lock 변경0·같은4291 SHA·6전체파일 **311수집/311실행/311통과**·933phase·원래exit0이다. 최초311의309통과/소켓 경로 setup오류2는 짧은 새/tmp fixture에서 전체 재실행해 해결·가산0이다. 별도 실제 캡슐 복사본16사례/새 child18개는 바이트 staging2·예상 거절16이며 pytest 수에 합산하지 않는다. 경쟁·완료/partial 재시작 미채택·pin/내부 변조/잘림 거절·원래46파일 보존을 확인했다. 감사370참조·직전321·SQL64/lock/원본11/동결45/35DB·Unknown/Credit/slot 보존이다.
+
+**다음 P1-O3/R2 실제 단계:** 정확한 pending 공개 전달물/목적지 승인 경계→새 current/UID/boot/권한·영향 읽기→새64 단회 link/miss/map-ID/FD 복귀다. 현재907 공식 실제 공급/설치·같은 실제 user/source/S1/Raw/headACK/재전송/재시작/current·적격 독립 GSP/backing/end/fence·기존 중앙 비영GPU/다중노드→같은P2/P3/고정 RC 최종전수는 필수 잔여다. 거절된 원격 전달을 설치로 우회하거나 옛897/동결 packet을 최신 수용으로 올리지 않는다. 이번 실제 cluster/BPF/GPU/DB·새PG/전체 전수·완료62/notrace4/reset 반복0·**첫 배포판 미완료**다.
+
+## v0.829 후속 이력 — 진단41 공식 설치 선언·offline907·로컬 이미지 / 관련562 통과
 
 [구현·실제 설치/이미지·실패 이력·다음 개발/시험](../../design/release-storage-diagnostic-install.md) · [검증](../../evidence/release-storage-diagnostic-install-2026-10-24.json).
 

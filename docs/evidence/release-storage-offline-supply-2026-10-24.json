@@ -1,0 +1,343 @@
+{
+  "date": "2026-10-24",
+  "post_document_review": {
+    "path": "/tmp/gp-storage-supply.TiSTdyaZ/review-result.json",
+    "sha256": "dadb43d21587c83d763a46aa1f7bac9b498c84eaf0a959a6736ae55a4e129557",
+    "reviewed_files": 9,
+    "audit_references": 370,
+    "durable_delivery_files": 4,
+    "requirement_rows": 268,
+    "original_handoff_hashes": 11,
+    "relative_links": 8174,
+    "passed": true
+  },
+  "durable_public_delivery": {
+    "path": "/tmp/gp-storage-supply.TiSTdyaZ/delivery-result.json",
+    "sha256": "ef96950ad9198bbb6566fb5ea4615710a603847f338dba78e9500901ff2cb65b",
+    "result": {
+      "passed": true,
+      "destination": "/home/san/backup/gpu_platform/platform/.local/storage41-offline-a1ea3c2237a1",
+      "directory_mode": "0700",
+      "file_mode": "0600",
+      "existing_files_overwritten": false,
+      "original_source_artifacts_preserved": true,
+      "fsync_completed": true,
+      "files": {
+        "/home/san/backup/gpu_platform/platform/.local/storage41-offline-a1ea3c2237a1/amd64-inputs.tar": {
+          "bytes": 144097280,
+          "sha256": "e5e780e451716a43ff3c5f44d310cb19d2403569343c025bf04a13f7850188d1"
+        },
+        "/home/san/backup/gpu_platform/platform/.local/storage41-offline-a1ea3c2237a1/arm64-inputs.tar": {
+          "bytes": 138618880,
+          "sha256": "9d5a829c0ceb65c28db728156e0f3617a1f971cfd119c7c072ec8bcfeb6a5d5c"
+        },
+        "/home/san/backup/gpu_platform/platform/.local/storage41-offline-a1ea3c2237a1/delivery.json": {
+          "bytes": 965,
+          "sha256": "5d01110ab443c23818e2a40cfe4e17f955899fa019b1bdad1d642388ca349027"
+        },
+        "/home/san/backup/gpu_platform/platform/.local/storage41-offline-a1ea3c2237a1/runtime.tar.gz": {
+          "bytes": 132389374,
+          "sha256": "bc4d6ed50349a8fa5a08cd4ccb605325844f645e42b5c0d7bfcd84fe35957c93"
+        }
+      },
+      "metadata": {
+        "metadata_only": true,
+        "date": "2026-10-24",
+        "source_commit": "df647e1d",
+        "package_payload_SHA256": "a1ea3c2237a1906c726755b482ee444292619384045a651792cde7222a40f33f",
+        "files": {
+          "amd64-inputs.tar": {
+            "bytes": 144097280,
+            "sha256": "e5e780e451716a43ff3c5f44d310cb19d2403569343c025bf04a13f7850188d1"
+          },
+          "arm64-inputs.tar": {
+            "bytes": 138618880,
+            "sha256": "9d5a829c0ceb65c28db728156e0f3617a1f971cfd119c7c072ec8bcfeb6a5d5c"
+          },
+          "runtime.tar.gz": {
+            "bytes": 132389374,
+            "sha256": "bc4d6ed50349a8fa5a08cd4ccb605325844f645e42b5c0d7bfcd84fe35957c93"
+          }
+        },
+        "central_image_config_id": "sha256:76e777a875c15f9922a79d2d42efce52d9000a96d07c723296cdf3d09a02d4ba",
+        "image_config_id_is_not_registry_digest": true,
+        "credentials_keys_or_database_data_included": false,
+        "actual_pilot_installed": false,
+        "execution_allocation_fence_or_accounting_authority": false,
+        "release_candidate_accepted": false
+      },
+      "actual_host_installation": false,
+      "new_secret_or_DB_data": false,
+      "first_release_complete": false
+    }
+  },
+  "baseline": "df647e1d",
+  "schema": "064",
+  "product_scripts_TEST_SQL_and_lock_changes": 0,
+  "related": {
+    "whole_files": 6,
+    "collected": 311,
+    "executed": 311,
+    "passed": 311,
+    "phases": 933,
+    "JUnit_seconds": 27.383,
+    "exit": 0
+  },
+  "accepted": {
+    "stage": "accepted",
+    "collected": 311,
+    "executed": 311,
+    "setup": {
+      "passed": 311
+    },
+    "call": {
+      "passed": 311
+    },
+    "teardown": {
+      "passed": 311
+    },
+    "JUnit_seconds": 27.383,
+    "terminal": {
+      "exit": 0,
+      "source_unchanged": true,
+      "new_tmp_PG_pidfiles": []
+    }
+  },
+  "stable_source_files": 4291,
+  "pytest_wall_seconds": 29.66,
+  "warnings": 2,
+  "initial": {
+    "stage": "related",
+    "collected": 311,
+    "executed": 309,
+    "setup": {
+      "passed": 309,
+      "failed": 2
+    },
+    "call": {
+      "passed": 309
+    },
+    "teardown": {
+      "passed": 311
+    },
+    "JUnit_seconds": 15.962,
+    "terminal": {
+      "exit": 1,
+      "source_unchanged": true,
+      "new_tmp_PG_pidfiles": []
+    }
+  },
+  "initial_added_to_final": false,
+  "official_functions": [
+    "build_runtime_daemon_overlay.generate",
+    "build_runtime_daemon_overlay.build_pair",
+    "prepare_runtime_pilot_inputs.prepare_runtime_pilot_inputs",
+    "install_runtime_pilot_inputs.install_files",
+    "verify_release_install.verify_release_install"
+  ],
+  "product_wheels_reused_after_exact_current_payload_check": 7,
+  "native_builds": 6,
+  "native_ELF_bytes_unchanged": true,
+  "native_inputs_count": 38,
+  "upstream1409_preserved": true,
+  "build_tools161_preserved": true,
+  "capsules": [
+    {
+      "commit": "df647e1d",
+      "architecture": "amd64",
+      "capsule": {
+        "contract": "gpu-platform-runtime-pilot-offline-input-capsule/v6",
+        "architecture": "amd64",
+        "capsule_sha256": "e5e780e451716a43ff3c5f44d310cb19d2403569343c025bf04a13f7850188d1",
+        "capsule_bytes": 144097280,
+        "manifest_sha256": "5cd9a42fdf4c98036884a57030be981f20af6ad1e5af0f4a7fdc159064127bd4",
+        "regular_files": 46,
+        "product_wheels": 7,
+        "dependency_wheels": 31,
+        "current_source_wheel_payload_files": 907,
+        "credentials_keys_included": 0,
+        "actual_host_installation": false,
+        "execution_allocation_fence_GPU_authority": false
+      },
+      "files_verified": 45,
+      "payload_files": 907,
+      "dependency_wheels": 31,
+      "minimum_glibc": [
+        2,
+        34
+      ],
+      "current_lock_export_equal": true,
+      "fresh_offline_wheel_smoke": {
+        "contract": "gpu-platform-release-install-smoke/v2",
+        "wheel_manifest_sha256": "e7b939391987b63ee63be5a72d4836da1d4a36b7b05a00c7dbcc9653da66dc43",
+        "python_version": "3.12.3",
+        "architecture": "x86_64",
+        "product_wheels_installed": 7,
+        "product_modules_imported_from_fresh_environment": 7,
+        "release_runtime_modules_imported": 51,
+        "storage_diagnostic": {
+          "accounting_eligible": false,
+          "capture_profile": "runtime-original-rm-client-storage-context-candidate-1024/v1",
+          "capture_profile_registered": true,
+          "declared_frame_bytes": 361104,
+          "declared_frame_count": 41,
+          "declared_links": 64,
+          "declared_storage_row_bytes": 32,
+          "declared_storage_rows": 64,
+          "host_GPU_or_DB_IO": false,
+          "legacy_frame_counts": [
+            35,
+            37,
+            39
+          ],
+          "mode": "rm-native-client-storage-context-candidate-1024",
+          "native_invoked": false,
+          "original_source_authenticated": false,
+          "physical_authority": false,
+          "profile": "release-storage-diagnostic-declarations/v1",
+          "rejected_mode": "rm-native-client-retirement-context-candidate-1024",
+          "sensor_started": false,
+          "window_profile": "original-task-process-window/v4",
+          "window_registered": true
+        },
+        "console_entry_points_executed": 27,
+        "recovery_help_commands_executed": 3,
+        "offline_product_install": true,
+        "dependency_wheels_installed": 31,
+        "dependency_wheel_manifest_sha256": "a82857062aeb8c69270c56c0f14e388853ea1746626a2118de51d59b5b97925d",
+        "dependency_requirements_sha256": "a179bd0b322d42ee465e4ca37ec92cb2aae4ccf40978d87249c757339f958783",
+        "uv_lock_sha256": "f19e81dbed89e9337392736fd4bb0322f34c470755bd359e51253a4b9a1f1f91",
+        "third_party_dependencies_installed_from_wheelhouse": true,
+        "development_dependency_bridge_used": false,
+        "fresh_virtual_environment": true,
+        "live_cluster_contacted": false,
+        "managed_database_contacted": false,
+        "pilot_host_accepted": false,
+        "release_candidate_accepted": false
+      },
+      "host_installation": 0,
+      "ARM_execution": 0,
+      "actual_GPU_source_authority": false,
+      "release_candidate_promoted": false
+    },
+    {
+      "commit": "df647e1d",
+      "architecture": "arm64",
+      "capsule": {
+        "contract": "gpu-platform-runtime-pilot-offline-input-capsule/v6",
+        "architecture": "arm64",
+        "capsule_sha256": "9d5a829c0ceb65c28db728156e0f3617a1f971cfd119c7c072ec8bcfeb6a5d5c",
+        "capsule_bytes": 138618880,
+        "manifest_sha256": "3f63b88c1b75044bb325d385826d8afa120fe16b141c83e770c850093c842454",
+        "regular_files": 46,
+        "product_wheels": 7,
+        "dependency_wheels": 31,
+        "current_source_wheel_payload_files": 907,
+        "credentials_keys_included": 0,
+        "actual_host_installation": false,
+        "execution_allocation_fence_GPU_authority": false
+      },
+      "files_verified": 45,
+      "payload_files": 907,
+      "dependency_wheels": 31,
+      "minimum_glibc": [
+        2,
+        27
+      ],
+      "current_lock_export_equal": true,
+      "fresh_offline_wheel_smoke": null,
+      "host_installation": 0,
+      "ARM_execution": 0,
+      "actual_GPU_source_authority": false,
+      "release_candidate_promoted": false
+    }
+  ],
+  "central_image_export": {
+    "commit": "df647e1d",
+    "tag": "gpu-platform-pilot-runtime:local-v0829-storage41-a1ea3c2237a1",
+    "local_config_id": "sha256:76e777a875c15f9922a79d2d42efce52d9000a96d07c723296cdf3d09a02d4ba",
+    "registry_digest": false,
+    "existing_image_reused_without_rebuild": true,
+    "whole_payload907_verified_by_previous_audit321": true,
+    "archive": {
+      "/tmp/gp-storage-supply.TiSTdyaZ/central-image/runtime.tar": {
+        "bytes": 315492352,
+        "sha256": "2da80cf380bf6b6dfc1138cb284bbe84c3722bbe473bfb5b340c4db061a8f253"
+      },
+      "/tmp/gp-storage-supply.TiSTdyaZ/central-image/runtime.tar.gz": {
+        "bytes": 132389374,
+        "sha256": "bc4d6ed50349a8fa5a08cd4ccb605325844f645e42b5c0d7bfcd84fe35957c93"
+      }
+    },
+    "compression_roundtrip_equal": true,
+    "payload_SHA256": "a1ea3c2237a1906c726755b482ee444292619384045a651792cde7222a40f33f",
+    "node_import": false,
+    "product_rollout": false,
+    "source_unchanged": true,
+    "first_release_complete": false
+  },
+  "actual_artifact_byte_staging": {
+    "passed": true,
+    "commit": "df647e1d",
+    "architectures": [
+      {
+        "architecture": "amd64",
+        "byte_stage_cases": 8,
+        "child_processes": 9,
+        "successful_race_winners": 1,
+        "expected_rejections": 8,
+        "completed_and_partial_restart_never_adopted": true,
+        "wrong_pin_embedded_tamper_and_truncation_rejected": true,
+        "source_capsule_and_staged_files46_preserved": true,
+        "host_installation": false,
+        "ARM_or_GPU_execution": false
+      },
+      {
+        "architecture": "arm64",
+        "byte_stage_cases": 8,
+        "child_processes": 9,
+        "successful_race_winners": 1,
+        "expected_rejections": 8,
+        "completed_and_partial_restart_never_adopted": true,
+        "wrong_pin_embedded_tamper_and_truncation_rejected": true,
+        "source_capsule_and_staged_files46_preserved": true,
+        "host_installation": false,
+        "ARM_or_GPU_execution": false
+      }
+    ],
+    "total_byte_stage_cases": 16,
+    "total_child_processes": 18,
+    "successful_byte_stages": 2,
+    "expected_rejections": 16,
+    "original_capsules_preserved": true,
+    "product_test_source_changed": false,
+    "pytest_cases_added": 0,
+    "source_keys_DB_or_cluster_access": false,
+    "host_installation": false,
+    "first_release_complete": false
+  },
+  "actual_artifact_cases_added_to_pytest": 0,
+  "prior_audit321": {
+    "path": "/tmp/gp-storage-install.jxvTZNAH/audit-result.json",
+    "sha256": "23e52dc0653d4a1c4bd634b0ede5b7f5c0ed2eb0a2a016a51b6839c1072b53df",
+    "references": 321
+  },
+  "payload_SHA256": "a1ea3c2237a1906c726755b482ee444292619384045a651792cde7222a40f33f",
+  "installation_prefix": "/var/lib/gpu-platform/runtime-pilot-a1ea3c2237a1906c726755b482ee4442",
+  "audit": {
+    "path": "/tmp/gp-storage-supply.TiSTdyaZ/audit-result.json",
+    "sha256": "83087c5a5747654fe67997f368aa5039a0d907b8878bd72f39add28b8121fee1",
+    "references": 370
+  },
+  "new_Ruff_or_mypy_runs": 0,
+  "whole_project_collected": 0,
+  "whole_project_executed": 0,
+  "new_PG_fixtures": 0,
+  "actual_cluster_GPU_DB_source_or_host_installation": 0,
+  "ARM_execution": 0,
+  "actual64_attached": 0,
+  "old62_notrace4_reset_repeated": 0,
+  "remote_denied_packet_retried": false,
+  "next": "P1-O3/R2: exact pending public packet/destination approval followed by fresh target/current/UID/boot/authority preflight and one inactive64 link/miss/map-ID/FD restoration. Current907 official pilot supply/installation, actual same user/source/S1/Raw/headACK/retransmission/restart/current, independent qualified GSP/backing/end/fence and existing central nonzero GPU/multinode; same P2/P3 fixed-scope final regression/RC.",
+  "first_release_complete": false
+}
