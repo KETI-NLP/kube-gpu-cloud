@@ -1,6 +1,16 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
-## v0.829 후속 현재 — P1 실제 비장착 BPF 범위 승인 대기
+## v0.829 후속 현재 — 실제 비장착 검증의 resolver RETURN 실패 보정
+
+[실제 결과·구현 경계](../../design/context-unattached-verifier.md) · [검증](../../evidence/context-verifier-actual-2026-10-24.json).
+
+직접 승인 뒤 새7950576b/4201 guard와 동일 고정 packet을 단회 실행했다. map27개·앞12개 load는 실제 수락, `resolver:return`은 errno22 거절, 마지막 entry는 미시도다. 자기FD 정리/원래4→4·current/parent/Secret/core5 보존이다. 관련6전체파일287수집·실행·통과/861phase·전체전수0이며 실제 전체 qualification은 실패다. 이전 승인 미수신 차단은 해소됐고 새 hook/arm/GPU/설치/DB/source365/Unknown 변경0이다.
+
+**다음 필수 P1-O3/R2:** verifier 원문/주소를 외부로 내보내지 않는 제한 메모리 진단을 준비하고, 원인 확정→최소 bytecode 보정→실패/경쟁/재시작 로컬 회귀→정확 새 packet/영향·현재 권한/UID/boot/parent 대조→비장착 실제 검증으로 이어간다. 현재 errno만으로 거절 원인을 확정하지 않으며 같은 실패 packet 자동 재시도·장착·권한/driver/reset 변경으로 대체하지 않는다. 변경 packet은 승인된 고정 바이트와 구분해 범위를 대조한다.
+
+적격 독립 allocation/backing/공유·위임/deferred/GSP/end/fence·같은 실제 사용자/source/S1/Raw/archive/headACK/유실·재전송·재시작/current·비영GPU 중앙정산/다중노드→동일P2→P3 무결성/공동복구/RPO-RTO/최종전수/RC는 계속 필수다. **첫 배포판 미완료**이며 아래 승인 대기·공급 기록은 각 시점의 이력이다.
+
+## v0.829 후속 이력 — P1 실제 비장착 BPF 범위 승인 대기
 
 [실행 범위·차단·재개 조건](../../design/context-unattached-verifier.md) · [새 사전 검사 증거](../../evidence/context-verifier-current-preflight-2026-10-24.json).
 

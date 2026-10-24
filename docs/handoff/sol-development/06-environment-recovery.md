@@ -1,6 +1,22 @@
 # 06 — 환경·보존·실제 시험·장애 복구 인계
 
-## 현재 재개 경계 — 비장착 BPF 직접 승인 대기
+## 현재 재개 경계 — 비장착 실제 거절 후 자기 FD 정리 완료
+
+[실제 검증](../../evidence/context-verifier-actual-2026-10-24.json)과
+[정확 결과·다음 진단](../../design/context-unattached-verifier.md)을 먼저 확인한다.
+직접 사용자 승인으로 기존91074byte packet을 단회 실행했고 map27개/앞12개 load 수락 후
+`resolver:return` errno22에서 중단했다. `resolver:entry`는 미시도이며, 자기FD close와 원래4→4,
+같은 Spark/helper UID·boot·core5/완료parent·reader/공용Secret 메모리 일치를 전후 확인했다.
+장착/arm/update/pin·GPU호출/reset·서비스/노드/설치/DB/source365 변경이 없어 이 단계에
+별도 host 원복은 필요하지 않다. 실패/정리 결과와 원래 packet·terminal은 보존한다.
+
+/tmp/gp-context-actual.47aVu5CB의7950576b용 일회 guard는 이 문서 커밋 뒤 재생하지 않는다.
+errno만으로 원인을 단정하지 않으며 제한된 verifier 진단과 원인 기반 보정이 다음 작업이다.
+변경된 packet은 기존 승인 바이트와 구분하고 범위/current를 새로 대조한다. 승인이나 부분 load
+수락도 source/S1·물리 반환/fence·GPU 정산·후속 장착 권위가 아니다. 보존35DB와
+SQL001..064/uv.lock/원본11/동결45·역사Raw/Gap·Unknown/Credit/slot을 유지한다.
+
+## 이력 — 비장착 BPF 직접 승인 대기
 
 [새 사전 검사](../../evidence/context-verifier-current-preflight-2026-10-24.json)와
 [정확 범위·재개 조건](../../design/context-unattached-verifier.md)을 먼저 확인한다.

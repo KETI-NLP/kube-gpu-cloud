@@ -3,7 +3,42 @@
 2026-10-24 · v0.829 / schema064 · 기준 cda893c3.
 [검증](../evidence/context-unattached-verifier-2026-10-24.json).
 
-## 후속 현재 — 실행 승인 대기와 새 현재성 검사
+## 후속 현재 — 직접 승인 후 단회 실제 거절·소유 정리
+
+[실제 결과](../evidence/context-verifier-actual-2026-10-24.json)는 사용자 메시지
+“Spark map 27개·프로그램 14개 비장착 검증 범위 승인할테니까 제발 계속 진행해줘...”를
+받아 새7950576b/4201 SHA·현재 권한/UID/boot/parent guard에서 수행한 검증이다.
+기존 공개91074byte/SHA b24267a731bf3319470e96d034999f6b917627da9079efcaea55a3e8e38f6919를
+바이트 그대로 사용했다. 과거 거절·미수신 기록은 아래 이력이며 현재 승인 차단으로 반복하지 않는다.
+
+실제 Spark kernel은27개 map create/info와 다음12개 비장착 load를 수락했다:
+mmap/close/open/dup/free/setter 각각 RETURN·ENTRY다. **13번째 `resolver:return`의
+program-load는 EINVAL(22)**이며 즉시 중단해 `resolver:entry`는 시도하지 않았다.
+전체 qualification은 false다. errno 외 kernel verifier 로그는 수집하지 않았으므로 원인은
+미확정이며 bytecode·ABI·권한·driver 등 특정 원인이나 해결책을 이 결과만으로 단정하지 않는다.
+
+모든 자기 FD를 역순 close했고 wrapper가 원래FD집합4→4 동일을 확인했다.
+새 current guard 전후 Spark UID/boot1c87abbf·helper UID/restart3/기존privileged/ROhost·
+제품5개 UID/spec/Ready·완료parent eb9bc8be·reader와 공용Secret 메모리 일치를 보존했다.
+Secret 응답/자격은 로그에 저장하지 않았다. 기록59명령exit0(사전29·실행/사후30)은
+검증 수행/정리 성공이지 거절된 프로그램의 수락으로 해석하지 않는다.
+장착/arm/update/pin·VMA표본·GPU호출·설치/서비스/노드/DB·source365키/원문 변경0이다.
+
+같은4201 SHA의6전체파일 **287수집/287실행/287통과**·861phase·원래pytest/driver exit0·
+JUnit13.777초/경고2를 확인했다. 이전287·324와 합산하지 않으며 전체프로젝트전수/새PG/SQLite0이다.
+기존 생성 코드·계약을 재검사했지만 errno만으로 원인이 확정되지 않아 추측에 의한 제품 보정은
+하지 않았다. 실제 입력과 로컬 시험의 source 전후 일치를 감사94참조로 고정했다:
+`/tmp/gp-context-actual.47aVu5CB/audit-result.json`, SHA
+`8ea16949d793498bf44afd28aa731038e461c8cdbcf4c393e3b0b922791c7ebb`.
+
+다음 개발·시험은 verifier 원문/주소를 내보내지 않는 bounded 메모리 진단의 계약/로컬 시험,
+원인에 근거한 `resolver:return` 최소 보정·실패/경쟁/재시작 회귀와 새 정확 packet/current
+비장착 검증이다. 변경 packet의 SHA/영향은 기존 고정 승인과 구분해 대조한다. 실패 packet의
+자동 재시도·장착·GPU reset/driver 교체·완료 설치/CAS 반복으로 우회하지 않는다.
+그 뒤에도 P1-O3/R2 적격 독립 backing/end/fence·같은 실제 source/S1/Raw/headACK/
+비영GPU 정산/다중노드→동일P2/P3·최종회귀/RC는 계속 필수이며 첫 배포판은 미완료다.
+
+## 후속 이력 — 실행 승인 대기와 새 현재성 검사
 
 [새 읽기 전용 증거](../evidence/context-verifier-current-preflight-2026-10-24.json)는
 최신 중앙 전환 뒤 e9f5b934/4200 SHA에서 Spark 신원·reader/core5 조회27개와
@@ -77,7 +112,7 @@ restart3·hostPID/기존 privileged/RO host root·parent head026a3f42/Secret·�
 verifier 실패 errno로 바꾸거나 우회하지 않았다. 정확한 코드·목적지·효과 범위로 사용자
 승인을 요청했으며 수신 전 실제 수용을 주장하지 않는다.
 
-## 다음 개발·시험
+## 최초 계획 이력 — 다음 개발·시험
 
 구체 BPF 범위 승인 후 새HEAD의 소스/권한/UID/boot·parent/Secret/core5를 다시 대조하고
 동일 고정 packet을 단회 실행한다. 이전 HEAD용 일회 guard를 재실행하지 않는다.

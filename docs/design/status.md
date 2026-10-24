@@ -1,4 +1,14 @@
-# v0.829 후속 현재 — P1 실제 비장착 BPF 범위 승인 대기
+# v0.829 후속 현재 — Spark 비장착 실제 실행: resolver RETURN 거절·정리 완료
+
+[실제 결과·다음 개발/시험](context-unattached-verifier.md) · [검증](../evidence/context-verifier-actual-2026-10-24.json).
+
+사용자의27map/14비장착 program 직접 승인을 받아 기존91074byte/SHA b24267a7 packet을 새7950576b/4201 SHA guard로 단회 실행했다. 실제 map27개 create/info와 앞12개 program load는 수락됐지만 **13번째 `resolver:return`이 EINVAL(22)로 거절**됐다. 마지막 `resolver:entry`는 실행하지 않았다. 모든 자기 FD close·원래FD집합4→4·Spark UID/boot/기존 helper/core5·완료parent/reader·공용Secret 메모리 일치를 전후 확인했다. 기록59명령exit0은 실행·정리 성공이지 전체 qualification 성공이 아니다. hook/arm/update/pin·VMA표본·GPU호출·설치·DB/source365/키/원문 변경0이다.
+
+같은4201 SHA의 **6전체파일287수집/287실행/287통과**·861phase·원래pytest/driver exit0이며 전체전수/새PG/이전결과합산0이다. 로컬 합성 VM 시험은 실제 커널 거절을 대체하지 않는다. 이전 승인 미수신 차단은 해소됐고 **현재 남은 문제는 실제 program-load 실패**다. errno만 수집했으므로 원인은 미확정이며 권한 부족·드라이버 결함·AMD/ARM 원인으로 단정하지 않는다.
+
+다음 **P1-O3/R2** 개발·시험은 원문/주소를 내보내지 않는 bounded verifier 진단, `resolver:return` 원인에 근거한 bytecode 보정과 실패/경쟁/재시작 회귀, 새 packet 영향·SHA 대조 및 새 current의 비장착 수용이다. 실패 packet 재시도/장착으로 우회하거나 완료 설치/CAS를 반복하지 않는다. 이후 적격 독립 backing/end/fence·같은 실제 사용자/source/S1/Raw/headACK/비영GPU 중앙정산·다중노드→동일P2/P3·최종회귀/RC는 필수 잔여이며 **첫 배포판 미완료**다.
+
+# v0.829 후속 이력 — P1 실제 비장착 BPF 범위 승인 대기
 
 [실행 범위·차단·재개 조건](context-unattached-verifier.md) · [새 사전 검사 증거](../evidence/context-verifier-current-preflight-2026-10-24.json).
 
