@@ -1,4 +1,14 @@
-# v0.829 후속 현재 — 실제 실행창 전 context ABI·설치897 확인 / 추가4지점 응답 대기
+# v0.829 후속 현재 — 자식 계보의 로컬 S1·중앙 전달71 통과 / 실제4지점 응답 대기
+
+[로컬 범위·실제 경계·다음 개발/시험](mapping-context-child-s1-delivery.md) · [검증](../evidence/mapping-context-child-s1-delivery-2026-10-24.json).
+
+기존 S1 fixture의 빈 joint 표 공백을 새 TEST1파일로 보완했다. 직접/설치 actor 각각 손자 계보·COMMIT 뒤 holder 상실·잘못된 부모 거절/원문 보존·같은 S1 중간Raw 조각의 로컬API ACK 유실→키 없는 outbox 재개/archive 재조립/Credit 불변을 신규8사례로 수용했다. 제품897/bytecode/wire/SQL/회계기 변경0·공급/CAS 반복0이다. API는 in-process TestClient·keyless reopen은 같은 OS process이며 실제 kernel/GPU/source 수용이 아니다.
+
+같은4215 SHA의 겹치지 않는 두 원래 실행8+63=**5전체파일71수집/71실행/71통과**·213phase·각exit0/JUnit537.240·87.232초·새/tmpPG2 정리/잔여0·정적3 통과다. 단일명령71/과거실적 합산/전체전수/새실제DB149 조회0이다.
+
+**다음 P1-O3/R2:** 추가 setter/resolver4지점의 공개4425byte/SHA b013debe·45초 unarmed62 응답은 미수신·실제시도0이다. 응답 후 새HEAD/current/정확 설치·코드로 단회 검증한다. 이어 같은 실제 사용자/source/S1/Raw/archive/headACK/복구·적격 독립 allocation/backing/공유·위임/deferred/GSP/end/fence·비영GPU 중앙정산/다중노드→동일P2→P3 무결성/공동복구/RPO-RTO/동시/최종전수/RC가 필수다. 완료 사전검사/옛58/비장착/설치/CAS 반복·Unknown 우회0·**첫 배포판 미완료**다.
+
+# v0.829 후속 이력 — 실제 실행창 전 context ABI·설치897 확인 / 추가4지점 응답 대기
 
 [실제 읽기·변경 효과·다음 개발/시험](context-unarmed62-preflight.md) · [검증](../evidence/context-unarmed62-preflight-2026-10-24.json).
 

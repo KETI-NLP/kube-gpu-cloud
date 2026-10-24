@@ -1,6 +1,19 @@
 # 06 — 환경·보존·실제 시험·장애 복구 인계
 
-## 현재 재개 경계 — Spark897/context ABI 읽기수용·추가4지점 미장착
+## 현재 재개 경계 — 제품897 유지·로컬 자식 S1 수용·추가4지점 미장착
+
+[실제/로컬 경계·다음 개발/시험](../../design/mapping-context-child-s1-delivery.md) · [검증](../../evidence/mapping-context-child-s1-delivery-2026-10-24.json).
+
+새 TEST1파일 외 제품897·중앙9b591ea4·Spark prefix209b6e2e·완료plan64cea37b/head3771f9d5는
+바뀌지 않았다. 이번 실제 cluster/current·DB149 재조회0이며 과거30읽기/DB149를 새실적으로
+반복하지 않는다. 로컬 같은 S1 자식 계보71통과는 실제 source/GPU/물리/정산 권위가 아니다.
+두 새/tmpPG fixture는 정상 정리됐고 원래 signed Raw/Gap·보존35DB/SQL/lock/동결 자료는 보존한다.
+추가4지점 공개4425byte/SHA b013debe/45초 unarmed62 응답은 미수신·실제시도0이다.
+응답 후 새HEAD/current/정확한 같은 설치·코드로 진행하고 완료 사전검사/옛58/비장착/설치/CAS는
+반복하지 않는다. 새 TEST는 제품 공급물 재빌드 이유가 아니며 1a561958의 일회 TEST driver도
+문서커밋 뒤 최신 소스 시험으로 재라벨하지 않는다. Unknown/Credit/slot·역사 Gap 보호는 같다.
+
+## 이력 — Spark897/context ABI 읽기수용·추가4지점 미장착
 
 [정확범위·다음개발/시험](../../design/context-unarmed62-preflight.md) · [검증](../../evidence/context-unarmed62-preflight-2026-10-24.json).
 

@@ -1,6 +1,14 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
-## v0.829 후속 현재 — 실행창 전 읽기수용·추가4지점 응답 대기
+## v0.829 후속 현재 — 자식 계보의 로컬 S1·전달 공백 수용 / 실제4지점 응답 대기
+
+[구현·검증 수준·다음 개발/시험](../../design/mapping-context-child-s1-delivery.md) · [검증](../../evidence/mapping-context-child-s1-delivery-2026-10-24.json).
+
+새 TEST1파일/8사례로 직접·설치 actor의 같은 COMMIT 뒤 자식/손자 계보·holder 상실/잘못된 부모의 Raw/Gap 보존·동일 S1 중간Raw 조각 ACK 유실/키 없는 재개/archive 재조립·비영 Credit/예약/quota/원장 불변을 수용했다. 같은4215 SHA의 겹치지 않는8+63=5전체파일71수집·실행·통과/213phase·새/tmpPG2 정리·정적3 통과다. 제품/SQL/wire 변경·공급/CAS 반복/실제 cluster/GPU/source·DB149조회/전체전수0이다.
+
+**다음 P1-O3/R2:** 추가 setter/resolver4지점·공개4425byte/SHA b013debe/45초 unarmed62 응답은 미수신·시도0이다. 응답→새HEAD/current/같은 정확 설치·코드→단회 검증·원래 소유 정리다. 같은 실제 사용자/source/epoch/holder 실행창/S1/Raw/archive/headACK/유실·재전송·재시작/current·적격독립 backing/end/fence·비영GPU 중앙정산/다중노드→동일P2 공식여정/제한자격/복구→P3 실제무결성/공동복구/RPO-RTO/동시/최종전수/RC를 유지한다. 완료 사전검사/옛58/비장착/설치/CAS 반복·새tenant/source/SQL/timeout Unknown 우회0·**첫 배포판 미완료**다.
+
+## v0.829 후속 이력 — 실행창 전 읽기수용·추가4지점 응답 대기
 
 [실제범위·다음개발/시험](../../design/context-unarmed62-preflight.md) · [검증](../../evidence/context-unarmed62-preflight-2026-10-24.json).
 

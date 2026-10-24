@@ -1,0 +1,20 @@
+{
+  "date": "2026-10-24",
+  "verification_commit": "1a561958731c38472f4e9df4c6c54feb56d15cdc",
+  "source_files_before_each_after_each_and_between_same_SHA": 4215,
+  "scope": "LOCAL same S1 Raw COMMIT child/grandchild user ancestry and middle-Raw-fragment API ACK loss, keyless same-process outbox reopen/archive/accounting preservation; kernel/OCI/GPU positives TEST",
+  "audit": {"path": "/tmp/gp-context-children.rJ8SCGQn/audit-result.json", "sha256": "f13b5aabce9901567efd6cf0191f5ac89f903bd8d88bd906ee28a8c8a08e31ae", "references": 33},
+  "changes": {"TEST_files_added": 1, "product_SQL_lock_wire_bytecode_profile_changes": 0, "new_state_authority_or_accountant": false, "build_install_import_or_rollout_repeated": false},
+  "runs": {"new_S1": {"whole_files": 1, "collected": 8, "executed": 8, "passed": 8, "phase_reports": 24, "JUnit_seconds": "537.240", "original_session": 84724, "original_PID": 103137, "pytest_exit": 0, "driver_exit": 0, "warnings": 2}, "compatibility": {"whole_files": 4, "collected": 63, "executed": 63, "passed": 63, "phase_reports": 189, "JUnit_seconds": "87.232", "original_session": 30000, "original_PID": 104217, "pytest_exit": 0, "driver_exit": 0, "warnings": 2}},
+  "related": {"whole_files": 5, "collected": 71, "executed": 71, "passed": 71, "new_cases": 8, "phase_reports": 213, "nodeid_overlap": 0, "single_command": false, "previous_results_added": false, "whole_project_collection_or_execution": false},
+  "coverage": {"direct_and_installed_TEST_actor_modes": 2, "new_case_families_each_mode": 4, "same_original_child_grandchild_context_resource_objects_after_COMMIT": true, "holder_loss_after_select_Raw_Gap_cleanup_no_view": true, "invalid_parent_rejected_after_COMMIT_exact_Raw_preserved": true, "same_S1_middle_Raw_fragment_commit_reply_lost": true, "missing_partial_Raw_verified": true, "receipt_lookup_no_duplicate_target_POST": true, "keyless_outbox_reopen_same_OS_process": true, "fresh_network_HTTP_TLS_or_cold_relay_OS_process": false, "all_GSP_rows_archive_verify_export_exact_Raw_End_journal": true, "nonzero_Credit_hold_reservation_quota_ledger_preserved": true, "physical_accounting_complete_lifetime_flags": false},
+  "fixtures": {"new_tmp_PostgreSQL_session_fixtures": 2, "fixture_directory_pidfile_residue": 0, "local_S1_and_outbox_SQLite": true, "kernel_GPU_OCI_positive_ports": "TEST", "API_transport": "in-process TestClient"},
+  "static": {"Ruff_check_format_and_diff_commands": 3, "exit0": 3, "new_mypy_runs": 0},
+  "actual_cluster_host_GPU_source_S1_physical_or_settlement_acceptance": false,
+  "actual_DB149_requery": false,
+  "source365_key_raw_or_preserved35DB_access": false,
+  "pending_unarmed62_approval_response_received": false,
+  "pending_unarmed62_attempts": 0,
+  "next_ticket": "Explicit response for exact additional setter/resolver4 node-global points; fresh current/installed-code checks and one unarmed62 qualification, then same actual user/source/S1/Raw/headACK/recovery and independent backing/end/fence/nonzero central GPU settlement/multinode; same-install P2 and actual P3 recovery/RC",
+  "first_release_complete": false
+}

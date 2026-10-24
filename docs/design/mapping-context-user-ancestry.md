@@ -3,6 +3,9 @@
 2026-10-24 · 개발v0.829/schema064 · 기준 `83cab2e17dafa0f6860160943c3ef58aec9b533f`.
 [검증](../evidence/mapping-context-user-ancestry-2026-10-24.json) · [현재 상태](status.md).
 
+후속 [같은 S1 자식 Raw·사용자·중앙 전달 회귀](mapping-context-child-s1-delivery.md)가
+아래 빈 joint S1 fixture의 로컬 검증 공백을 보완했다. 실제 자식 kernel/source 수용은 아니다.
+
 ## 필요한 연결과 구현
 
 기존39 형식은 직접 mmap→원래 setter 문맥/typed resource와 joint VMA의 복제·open·

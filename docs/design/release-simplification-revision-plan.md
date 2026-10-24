@@ -1,6 +1,14 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
-## v0.829 후속 현재 — 다음 실제효과를 새4지점으로 한정
+## v0.829 후속 현재 — 승인 대기와 독립 로컬 S1 자식 검증을 분리
+
+[로컬 수용·다음 개발/시험](mapping-context-child-s1-delivery.md) · [검증](../evidence/mapping-context-child-s1-delivery-2026-10-24.json).
+
+추가4지점 응답 대기 중 제품을 재설치하거나 같은 사전검사를 반복하지 않았다. 문서에 남은 빈 joint S1 fixture 공백을 TEST1파일로 보완해, 같은 S1 자식 Raw/사용자 선택·holder 상실/잘못된 부모 보존·중간Raw 조각 ACK 유실/키 없는 재개/archive/Credit 불변을 신규8사례로 확인했다. 같은4215 SHA/중복 없는8+63=71수집·실행·통과/213phase·새/tmpPG2 정리·정적3이다. 제품/회계기/SQL/공급/CAS 변경0·새 실제수용/전체전수0이다.
+
+직접/설치 actor 양성과 API는 로컬 TEST이며 keyless reopen도 같은 OS process다. 실제62link 응답→새current/단회검증·같은 실제 source/S1/독립 backing/end/fence·비영GPU 중앙정산/다중노드→동일P2→P3/RC가 남는다. 선택 기능·새tenant/source/Unknown 해제로 종료조건을 바꾸지 않으며 **첫 배포판 미완료**다.
+
+## v0.829 후속 이력 — 다음 실제효과를 새4지점으로 한정
 
 [실제읽기·효과대조·다음개발/시험](context-unarmed62-preflight.md) · [검증](../evidence/context-unarmed62-preflight-2026-10-24.json).
 
