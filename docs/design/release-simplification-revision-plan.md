@@ -1,6 +1,18 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
-## v0.829 후속 현재 — 진단41 최신 V6·중앙 archive 공급 / 관련311 통과
+## v0.829 후속 현재 — 최신907·23모듈 전달물 보정 / 실제64 범위 확인 대기
+
+[현재 읽기·고정 전달물·로컬 검증·필요한 실제 범위](client-storage-current-packet-approval.md) · [검증](../evidence/client-storage-current-packet-2026-10-24.json).
+
+읽기7명령은 exit0이며 현재 subject/namespace3·Spark UID/boot/Ready·helper UID/spec/image/재시작3이 동결 시점과 같다. K8s상 Ready이며 GPU/host/prefix 재검증은 아니다. 옛 transport는 b21d3b12/906/15 agent-only를 강제해 최신 코드에서 실행 불가였다. 이를 보존하고 현재907의 정확한 공개23파일 allowlist로 로컬 전달물만 보정했다. host 차이는 수량/폐쇄 목록뿐이고 동일 finder AST·qualifier는 그대로다. **새 전송·원격 exec·probe/GPU/source/DB 작업0**이다.
+
+새 고정 wire는 preflight208688byte/SHA a9f758fd…391b3d8, qualify208686byte/SHA 5a36f916…cfd3a5이며 전체 SHA·23파일·목적지는 연결 문서에 있다. 검증 구간45초는 앞뒤 hash/import/readback을 포함한 전체 exec wall 상한이 아니다. 실제 기존897 wheel을 새 /tmp에 설치하고 동일 finder+23 overlay의 새 독자4개에서 정상2회/기대 거절2회를 검증·설치897과 FD집합을 보존했다. 이는 source/S1/physical 권위가 아니다.
+
+같은4293 SHA·10전체파일 **375수집/375실행/375통과**·1125phase·원래exit0·경고2다. 최초 CPU 누락 wire의 ImportError 분류 오류는 TEST helper만 보정했고 초기2/이전311·562는 가산0이다. 제품/scripts/TEST/SQL/lock 변경0·새PG/전수/Ruff/mypy0·감사77참조·옛63/동결45/원본11/35DB·Unknown/Credit/slot 보존이다.
+
+**다음 필수 실제 단계:** 위 최신23 두 전달물의 동일 helper root-memory 전달·unarmed64 단회 범위 확인→승인된 원문 그대로 최신 current/UID/boot/exec 권한·source907/code/hash/prefix 검사→사전 읽기 성공 시 새64/miss/map-ID/소유 FD 복귀다. 62 승인이나 옛15 packet을 확대·우회하지 않는다. 독립 로컬 S1/TLS/최신 공급·이번 준비를 완료했지만 실제 단계 승인은 미수신이다. 실제 user/source/S1/headACK/재시작/current·적격 완전 allocation/backing/end/fence·중앙 비영GPU/다중노드→같은P2/P3/고정 RC 최종전수는 필수 잔여이며 **첫 배포판 미완료**다.
+
+## v0.829 후속 이력 — 진단41 최신 V6·중앙 archive 공급 / 관련311 통과
 
 [공식 공급·실제 artifact 실패/경쟁/재시작·다음 개발/시험](release-storage-offline-supply.md) · [검증](../evidence/release-storage-offline-supply-2026-10-24.json).
 
