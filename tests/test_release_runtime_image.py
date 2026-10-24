@@ -9,6 +9,7 @@ from pathlib import Path
 from types import SimpleNamespace
 
 import pytest
+from gpu_platform.entrypoints.release_storage_diagnostic_probe import expected
 
 from scripts import verify_release_install as audit
 
@@ -43,6 +44,7 @@ def inputs(tmp_path, monkeypatch):
     monkeypatch.setattr(audit, "_run", lambda command: REQUIREMENTS)
     manifest = audit.wheel_manifest(wheels)
     probe = {
+        "storage_diagnostic": expected(),
         "packages": {
             package: {"version": "0.1.0", "module": module, "module_file": module + "/__init__.py"}
             for package, module in audit.MODULES.items()
@@ -118,6 +120,7 @@ def test_exact_image_has_only_offline_nonroot_readonly_checks_and_reopens(inputs
     assert first == verify(inputs, runner)
     assert first["source_wheel_installed_payload_files"] == 14 + len(audit.RUNTIME_MODULES)
     assert first["release_runtime_modules_imported"] == len(audit.RUNTIME_MODULES)
+    assert first["storage_diagnostic"] == expected()
     consoles = {name for entries in audit.ENTRY_POINTS.values() for name in entries}
     assert first["console_entry_points_executed"] == len(consoles)
     assert first["runtime_dependencies"] == 1

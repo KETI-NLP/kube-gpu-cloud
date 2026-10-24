@@ -8,6 +8,7 @@ from pathlib import Path
 
 import pytest
 from gpu_platform.entrypoints.release_install_probe import RUNTIME_MODULES
+from gpu_platform.entrypoints.release_storage_diagnostic_probe import expected
 
 from scripts.verify_release_install import (
     ENTRY_POINTS,
@@ -35,6 +36,7 @@ def fixture():
     }
     entry_points = {package: sorted(entries) for package, entries in ENTRY_POINTS.items()}
     probe = {
+        "storage_diagnostic": expected(),
         "packages": packages,
         "entry_points": entry_points,
         "dependencies": {},

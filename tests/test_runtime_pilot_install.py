@@ -31,7 +31,7 @@ def test_original_release_probe_base_and_reviewed_import_extension_AST_preserved
         ["git", "show", "8c4a68f:scripts/verify_release_install.py"], cwd=repo
     ).decode()
     current = Path(release_install_probe.__file__).read_text()
-    names = {"MODULES", "ENTRY_POINTS", "PROBE", "RUNTIME_PROBE", "_validate_probe"}
+    names = {"MODULES", "ENTRY_POINTS", "RUNTIME_PROBE"}
 
     def declarations(raw):
         value = {}
@@ -57,13 +57,27 @@ def test_original_release_probe_base_and_reviewed_import_extension_AST_preserved
         cwd=repo,
     ).decode()
     before, extension, actual = map(declarations, (original, reviewed, current))
-    # v657 deliberately added bounded fresh runtime imports and receipt checks;
-    # v675 extended only their closed list; 5aada06 then made the old062 profile
-    # explicit without changing the package/dependency checks. Keep that reviewed
-    # schema-aware template/validator, not the older move-only function shape.
+    # Package, entrypoint and full-payload checks remain byte-for-byte AST equal.
+    # Current-only declarations are a reviewed additive change below; the old
+    # schema062 generated probe itself must remain EXACTLY the historical bytes.
     for name in names:
-        expected = extension[name] if name in {"PROBE", "_validate_probe"} else before[name]
-        assert actual[name] == expected, name
+        assert actual[name] == extension[name] == before[name], name
+    namespace = {}
+    exec(compile(reviewed, "reviewed-schema062-probe", "exec"), namespace)
+    assert release_install_probe.SCHEMA062_PROBE == namespace["SCHEMA062_PROBE"]
+    assert release_install_probe.SCHEMA062_RUNTIME_MODULES == namespace["SCHEMA062_RUNTIME_MODULES"]
+    expected = namespace["_PROBE"].replace(
+        "__RUNTIME_MODULES__", repr(release_install_probe.RUNTIME_MODULES)
+    )
+    expected = expected.replace(
+        "\ndependencies = {}\n",
+        "\nfrom gpu_platform.entrypoints.release_storage_diagnostic_probe import inspect\n"
+        "storage_diagnostic = inspect()\ndependencies = {}\n",
+    ).replace(
+        '"runtime_imports": runtime_imports}',
+        "\"runtime_imports\": runtime_imports, 'storage_diagnostic': storage_diagnostic}",
+    )
+    assert release_install_probe.PROBE == expected
 
 
 def test_runtime_import_extension_is_additive_to_original_package_and_dependency_checks():
@@ -94,6 +108,12 @@ def test_runtime_import_extension_is_additive_to_original_package_and_dependency
     validator.args.kwonlyargs = []
     validator.args.kw_defaults = []
     allowed_keys = validator.body[0].test.values[1].comparators[0]
+    assert isinstance(allowed_keys, ast.BinOp) and isinstance(allowed_keys.op, ast.BitOr)
+    assert ast.unparse(allowed_keys.right) == (
+        "{'storage_diagnostic'} if source_schema_version is None else set()"
+    )
+    validator.body[0].test.values[1].comparators[0] = allowed_keys.left
+    allowed_keys = allowed_keys.left
     assert isinstance(allowed_keys, ast.Set)
     assert [n.value for n in allowed_keys.elts].count("runtime_imports") == 1
     allowed_keys.elts = [n for n in allowed_keys.elts if n.value != "runtime_imports"]
@@ -103,6 +123,12 @@ def test_runtime_import_extension_is_additive_to_original_package_and_dependency
     assert ast.unparse(validator.body[2].test) == (
         "not isinstance(imports, dict) or set(imports) != set(modules)"
     )
+    assert ast.unparse(validator.body[4]) == (
+        "if source_schema_version is None:\n"
+        "    from gpu_platform.entrypoints.release_storage_diagnostic_probe import validate\n"
+        "    validate(probe['storage_diagnostic'])"
+    )
+    del validator.body[4]
     validator.body[1:4] = []
     assert ast.dump(validator) == ast.dump(before_validator)
 
@@ -117,8 +143,12 @@ def test_runtime_import_extension_is_additive_to_original_package_and_dependency
     assert ast.unparse(probe.body.pop(0)) == "import hashlib"
     index = next(i for i, n in enumerate(probe.body) if ast.unparse(n) == "runtime_imports = {}")
     assert isinstance(probe.body[index + 1], ast.For)
-    assert ast.unparse(probe.body[index + 2]) == "dependencies = {}"
-    del probe.body[index : index + 2]
+    assert ast.unparse(probe.body[index + 2]) == (
+        "from gpu_platform.entrypoints.release_storage_diagnostic_probe import inspect"
+    )
+    assert ast.unparse(probe.body[index + 3]) == "storage_diagnostic = inspect()"
+    assert ast.unparse(probe.body[index + 4]) == "dependencies = {}"
+    del probe.body[index : index + 4]
     reports = [
         n
         for n in ast.walk(probe)
@@ -129,6 +159,9 @@ def test_runtime_import_extension_is_additive_to_original_package_and_dependency
     report = reports[0]
     index = next(i for i, k in enumerate(report.keys) if k.value == "runtime_imports")
     assert ast.unparse(report.values[index]) == "runtime_imports"
+    del report.keys[index], report.values[index]
+    index = next(i for i, k in enumerate(report.keys) if k.value == "storage_diagnostic")
+    assert ast.unparse(report.values[index]) == "storage_diagnostic"
     del report.keys[index], report.values[index]
     assert ast.dump(probe) == ast.dump(ast.parse(before_probe))
 

@@ -1,4 +1,16 @@
-# v0.829 후속 현재 — 같은 사용자41 S1의 TLS relay 종료·복구 / 관련22 통과
+# v0.829 후속 현재 — 진단41 공식 설치 선언·offline907·로컬 이미지 / 관련562 통과
+
+[구현·실제 설치/이미지·실패 이력·다음 개발/시험](release-storage-diagnostic-install.md) · [검증](../evidence/release-storage-diagnostic-install-2026-10-24.json).
+
+현재 공식 필수 import를42→51로 확장하고 명시41 mode/profile/v4 window·frame/무권위 선언을 실제 설치 코드에서 검사한다. 과거 schema062의39 import·생성 probe 전체 bytes/출력 계약과 기존 패키지/의존성/전체 payload 검사는 보존했다. 새 source/회계기/권위 경로는 없으며 등록된 개발 profile을 실제 source/GPU 권위로 올리지 않는다.
+
+제품2모듈/scripts1/TEST8 변경·같은4289 SHA·10전체파일 **562수집/562실행/562통과(신규114)**·1686phase·원래exit0·정적4통과다. 새 wheel7/고정 의존31의 실제 offline 환경에서 CLI27/import51/복구help3/pip check·전체907 설치 바이트·cold 독자 정상→변조 거절→복구를 검증했다. 같은907 로컬 후보 image도 network none/nonroot/read-only/cap-drop/host mount0에서 공식 검사를 통과했고 기존 image42개는 보존했다. 실제 클러스터/ARM/GPU/source/DB/노드 설치·RC 승격/전수0이다.
+
+초기 KINDS 검사1실패와 AST 추가 범위2실패·예비114/2는 보존·최종 가산0이다. 제품2모듈 mypy는 통과했으나 scripts의 기존 no-redef2개는 기준점에도 동일 재현됐으며 통과로 보고하지 않는다. 감사321참조·이전63/51/97/42참조·SQL64/lock/원본11/동결45/35DB·Unknown/Credit/slot 보존이다.
+
+**다음 P1-O3/R2 공급 준비:** 최신907 payload로 기존 native pair/V6 manifest·AMD/ARM 캡슐·중앙 archive를 결속하고 공식 offline/설치 실패·재시작을 검증한다. 별도 정확한 승인 범위의 실제64 단회 link/miss/map-ID/FD 복귀와 같은 실제 user/source/S1/Raw/headACK/current/재시작·적격 독립 GSP/backing/end/fence·기존 중앙 비영GPU/다중노드→같은P2/P3/고정 RC 최종전수는 필수 잔여다. 옛897 설치/동결 packet을 최신 전체 release로 올리지 않으며 거절된 원격 재시도·완료62/notrace4/reset 반복0·**첫 배포판 미완료**다.
+
+# v0.829 후속 이력 — 같은 사용자41 S1의 TLS relay 종료·복구 / 관련22 통과
 
 [계약·로컬 복구·초기 반례·다음 개발/시험](client-storage-tls-recovery.md) · [검증](../evidence/client-storage-tls-recovery-2026-10-24.json).
 

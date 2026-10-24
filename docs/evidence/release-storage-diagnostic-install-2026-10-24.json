@@ -1,0 +1,477 @@
+{
+  "date": "2026-10-24",
+  "post_document_review": {
+    "path": "/tmp/gp-storage-install.jxvTZNAH/review-result.json",
+    "sha256": "d1cc2158d17876d4c2717ffce915034b8787366f330e8d68911dea8716330a2f",
+    "reviewed_files": 20,
+    "audit_references": 321,
+    "requirement_rows": 268,
+    "original_handoff_hashes": 11,
+    "relative_links": 8156,
+    "passed": true
+  },
+  "baseline": "e4ad6d59",
+  "schema": "064",
+  "product_modules_changed": 2,
+  "scripts_changed": 1,
+  "TEST_files_changed": 8,
+  "related": {
+    "whole_files": 10,
+    "collected": 562,
+    "executed": 562,
+    "passed": 562,
+    "new_cases": 114,
+    "phases": 1686,
+    "JUnit_seconds": 25.576,
+    "exit": 0
+  },
+  "stable_source_files": 4289,
+  "accepted": {
+    "stage": "accepted",
+    "collected": 562,
+    "setup": {
+      "passed": 562
+    },
+    "call": {
+      "passed": 562
+    },
+    "teardown": {
+      "passed": 562
+    },
+    "JUnit_seconds": 25.576,
+    "terminal": {
+      "exit": 0,
+      "source_unchanged": true,
+      "new_tmp_PG_pidfiles": []
+    }
+  },
+  "pytest_wall_seconds": 28.16,
+  "warnings": 2,
+  "static_commands_exit0": 4,
+  "mypy_product_modules_passed": 2,
+  "script_mypy_existing_no_redef_errors": 2,
+  "script_mypy_same_errors_reproduced_from_baseline": true,
+  "preliminary": [
+    {
+      "stage": "initial",
+      "collected": 422,
+      "setup": {
+        "passed": 422
+      },
+      "call": {
+        "failed": 1,
+        "passed": 421
+      },
+      "teardown": {
+        "passed": 422
+      },
+      "JUnit_seconds": 20.375,
+      "terminal": {
+        "exit": 1,
+        "source_unchanged": true,
+        "new_tmp_PG_pidfiles": []
+      }
+    },
+    {
+      "stage": "declarations",
+      "collected": 114,
+      "setup": {
+        "passed": 114
+      },
+      "call": {
+        "passed": 114
+      },
+      "teardown": {
+        "passed": 114
+      },
+      "JUnit_seconds": 3.518,
+      "terminal": {
+        "exit": 0,
+        "source_unchanged": true,
+        "new_tmp_PG_pidfiles": []
+      }
+    },
+    {
+      "stage": "final",
+      "collected": 562,
+      "setup": {
+        "passed": 562
+      },
+      "call": {
+        "passed": 560,
+        "failed": 2
+      },
+      "teardown": {
+        "passed": 562
+      },
+      "JUnit_seconds": 26.054,
+      "terminal": {
+        "exit": 1,
+        "source_unchanged": true,
+        "new_tmp_PG_pidfiles": []
+      }
+    },
+    {
+      "stage": "AST-fixed",
+      "collected": 2,
+      "setup": {
+        "passed": 2
+      },
+      "call": {
+        "passed": 2
+      },
+      "teardown": {
+        "passed": 2
+      },
+      "JUnit_seconds": 0.041,
+      "terminal": {
+        "exit": 0,
+        "source_unchanged": true,
+        "new_tmp_PG_pidfiles": []
+      }
+    }
+  ],
+  "preliminary_added_to_final": false,
+  "proof": {
+    "passed": true,
+    "baseline": "e4ad6d59",
+    "old_schema062_probe_bytes_identical": true,
+    "old39_and_existing42_prefix_preserved": true,
+    "original_package_dependency_and_payload_checks_preserved": true,
+    "SQL001_064_and_lock_preserved": true,
+    "frozen45_preserved": true,
+    "prior_audits_verified": {
+      "/tmp/gp-storage-links.WEurZdb8/audit-result.json": {
+        "references": 63,
+        "sha256": "adb90347351e85c7869b90d83570fbcbcb392cc362d93a173309c52c764ed551"
+      },
+      "/tmp/gp-storage-wire.KLotRHmj/audit-result.json": {
+        "references": 51,
+        "sha256": "a440df5012b7c8328cbb9ac729f942483476139c9afa051a7b8f70a15419a5c6"
+      },
+      "/tmp/gp-storage-user.kNLuFgkA/audit-result.json": {
+        "references": 97,
+        "sha256": "a2c9b6eebd96f1d1546ac0451f6c2cb797caa99caa1ff8f24e9abfb80174a80b"
+      },
+      "/tmp/gp-storage-tls.HxIOeaNJ/audit-result.json": {
+        "references": 42,
+        "sha256": "6dd430a9ef00c1b31220c0586e00d9fd814271a3db448b9cbb4e5cef219f9d98"
+      }
+    },
+    "installed_build_vs_final_only_test_AST_delta": [
+      "tests/test_runtime_pilot_install.py"
+    ],
+    "stable_final_source_files": 4289,
+    "changed_python_files": [
+      "packages/server/src/gpu_platform/entrypoints/release_install_probe.py",
+      "packages/server/src/gpu_platform/entrypoints/release_storage_diagnostic_probe.py",
+      "scripts/verify_release_install.py",
+      "tests/test_release_generation_imports.py",
+      "tests/test_release_install_smoke.py",
+      "tests/test_release_previous_imports.py",
+      "tests/test_release_resource_imports.py",
+      "tests/test_release_runtime_image.py",
+      "tests/test_release_runtime_imports.py",
+      "tests/test_release_storage_diagnostic_probe.py",
+      "tests/test_runtime_pilot_install.py"
+    ],
+    "static_passed": [
+      {
+        "argv": [
+          ".venv/bin/ruff",
+          "check",
+          "packages/server/src/gpu_platform/entrypoints/release_install_probe.py",
+          "packages/server/src/gpu_platform/entrypoints/release_storage_diagnostic_probe.py",
+          "scripts/verify_release_install.py",
+          "tests/test_release_generation_imports.py",
+          "tests/test_release_install_smoke.py",
+          "tests/test_release_previous_imports.py",
+          "tests/test_release_resource_imports.py",
+          "tests/test_release_runtime_image.py",
+          "tests/test_release_runtime_imports.py",
+          "tests/test_release_storage_diagnostic_probe.py",
+          "tests/test_runtime_pilot_install.py"
+        ],
+        "exit": 0,
+        "stdout": "All checks passed!\n",
+        "stderr": ""
+      },
+      {
+        "argv": [
+          ".venv/bin/ruff",
+          "format",
+          "--check",
+          "packages/server/src/gpu_platform/entrypoints/release_install_probe.py",
+          "packages/server/src/gpu_platform/entrypoints/release_storage_diagnostic_probe.py",
+          "scripts/verify_release_install.py",
+          "tests/test_release_generation_imports.py",
+          "tests/test_release_install_smoke.py",
+          "tests/test_release_previous_imports.py",
+          "tests/test_release_resource_imports.py",
+          "tests/test_release_runtime_image.py",
+          "tests/test_release_runtime_imports.py",
+          "tests/test_release_storage_diagnostic_probe.py",
+          "tests/test_runtime_pilot_install.py"
+        ],
+        "exit": 0,
+        "stdout": "11 files already formatted\n",
+        "stderr": ""
+      },
+      {
+        "argv": [
+          ".venv/bin/mypy",
+          "--follow-imports=silent",
+          "packages/server/src/gpu_platform/entrypoints/release_storage_diagnostic_probe.py",
+          "packages/server/src/gpu_platform/entrypoints/release_install_probe.py"
+        ],
+        "exit": 0,
+        "stdout": "Success: no issues found in 2 source files\n",
+        "stderr": ""
+      },
+      {
+        "argv": [
+          "git",
+          "diff",
+          "--check"
+        ],
+        "exit": 0,
+        "stdout": "",
+        "stderr": ""
+      }
+    ],
+    "existing_script_mypy_diagnostics_baseline_equal": [
+      {
+        "argv": [
+          ".venv/bin/mypy",
+          "--follow-imports=silent",
+          "--explicit-package-bases",
+          "scripts/verify_release_install.py"
+        ],
+        "exit": 1,
+        "stdout": "scripts/verify_release_install.py:661: error: Name \"verify_release_user_journey\" already defined (possibly by an import)  [no-redef]\nscripts/verify_release_install.py:689: error: Name \"verify_release_pilot_database_journey\" already defined (possibly by an import)  [no-redef]\nFound 2 errors in 1 file (checked 1 source file)\n",
+        "stderr": ""
+      },
+      {
+        "argv": [
+          ".venv/bin/mypy",
+          "--follow-imports=silent",
+          "--explicit-package-bases",
+          "/tmp/gp-storage-install.jxvTZNAH/baseline/verify_release_install.py"
+        ],
+        "exit": 1,
+        "stdout": "/tmp/gp-storage-install.jxvTZNAH/baseline/verify_release_install.py:660: error: Name \"verify_release_user_journey\" already defined (possibly by an import)  [no-redef]\n/tmp/gp-storage-install.jxvTZNAH/baseline/verify_release_install.py:688: error: Name \"verify_release_pilot_database_journey\" already defined (possibly by an import)  [no-redef]\nFound 2 errors in 1 file (checked 1 source file)\n",
+        "stderr": ""
+      }
+    ],
+    "actual_cluster_BPF_GPU_DB_or_source_actions": 0,
+    "prior_remote_rejection_not_retried": true,
+    "first_release_complete": false
+  },
+  "offline_build_and_install": {
+    "passed": true,
+    "product_wheels": 7,
+    "dependency_wheels": 31,
+    "payload_files": 907,
+    "tools161_preserved": true,
+    "source_unchanged": true,
+    "wheels": {
+      "gpu_platform_agent-0.1.0-py3-none-any.whl": {
+        "bytes": 1212152,
+        "sha256": "69bca2832c7671f1ce7a5756f9d2ab594aea0cd90341437aa66b5f3ad1dbf3de"
+      },
+      "gpu_platform_cli-0.1.0-py3-none-any.whl": {
+        "bytes": 26600,
+        "sha256": "fef9ab4907ad432e5985845a88268d813eb774d260fedbd738a569f5d034629f"
+      },
+      "gpu_platform_client-0.1.0-py3-none-any.whl": {
+        "bytes": 13752,
+        "sha256": "7b555c4c9f581797d709a67272635cbc3e262f08c03143b1d971681546fa8e6c"
+      },
+      "gpu_platform_contracts-0.1.0-py3-none-any.whl": {
+        "bytes": 37995,
+        "sha256": "8f96093d15b160e4f141d94579ce8e1c59015349cd92c5c996404d6b3e8d9ec9"
+      },
+      "gpu_platform_evidence-0.1.0-py3-none-any.whl": {
+        "bytes": 188853,
+        "sha256": "4761aaa8530f90f61920e931c8f5016a98b64fb2851b99efe68257ea69fb9c13"
+      },
+      "gpu_platform_server-0.1.0-py3-none-any.whl": {
+        "bytes": 663383,
+        "sha256": "6e605a1b6d733642c4284708f224f70f2043cc62d70750185df9d1dde982446a"
+      },
+      "gpu_platform_training_sdk-0.1.0-py3-none-any.whl": {
+        "bytes": 14507,
+        "sha256": "7fd8abe298776a4f67c68bbce9e8aebf632f5a66d093f3fbc1e6c763a27bc939"
+      }
+    },
+    "official": {
+      "architecture": "x86_64",
+      "console_entry_points_executed": 27,
+      "contract": "gpu-platform-release-install-smoke/v2",
+      "dependency_requirements_sha256": "a179bd0b322d42ee465e4ca37ec92cb2aae4ccf40978d87249c757339f958783",
+      "dependency_wheel_manifest_sha256": "a82857062aeb8c69270c56c0f14e388853ea1746626a2118de51d59b5b97925d",
+      "dependency_wheels_installed": 31,
+      "development_dependency_bridge_used": false,
+      "fresh_virtual_environment": true,
+      "live_cluster_contacted": false,
+      "managed_database_contacted": false,
+      "offline_product_install": true,
+      "pilot_host_accepted": false,
+      "product_modules_imported_from_fresh_environment": 7,
+      "product_wheels_installed": 7,
+      "python_version": "3.12.3",
+      "recovery_help_commands_executed": 3,
+      "release_candidate_accepted": false,
+      "release_runtime_modules_imported": 51,
+      "storage_diagnostic": {
+        "accounting_eligible": false,
+        "capture_profile": "runtime-original-rm-client-storage-context-candidate-1024/v1",
+        "capture_profile_registered": true,
+        "declared_frame_bytes": 361104,
+        "declared_frame_count": 41,
+        "declared_links": 64,
+        "declared_storage_row_bytes": 32,
+        "declared_storage_rows": 64,
+        "host_GPU_or_DB_IO": false,
+        "legacy_frame_counts": [
+          35,
+          37,
+          39
+        ],
+        "mode": "rm-native-client-storage-context-candidate-1024",
+        "native_invoked": false,
+        "original_source_authenticated": false,
+        "physical_authority": false,
+        "profile": "release-storage-diagnostic-declarations/v1",
+        "rejected_mode": "rm-native-client-retirement-context-candidate-1024",
+        "sensor_started": false,
+        "window_profile": "original-task-process-window/v4",
+        "window_registered": true
+      },
+      "third_party_dependencies_installed_from_wheelhouse": true,
+      "uv_lock_sha256": "f19e81dbed89e9337392736fd4bb0322f34c470755bd359e51253a4b9a1f1f91",
+      "wheel_manifest_sha256": "e7b939391987b63ee63be5a72d4836da1d4a36b7b05a00c7dbcc9653da66dc43"
+    },
+    "installed": {
+      "installed_payload_files": 907,
+      "runtime_imports": 51,
+      "cold_processes": 3,
+      "positive": 2,
+      "expected_negative": 1,
+      "original_bytes_restored": true,
+      "storage_diagnostic": {
+        "accounting_eligible": false,
+        "capture_profile": "runtime-original-rm-client-storage-context-candidate-1024/v1",
+        "capture_profile_registered": true,
+        "declared_frame_bytes": 361104,
+        "declared_frame_count": 41,
+        "declared_links": 64,
+        "declared_storage_row_bytes": 32,
+        "declared_storage_rows": 64,
+        "host_GPU_or_DB_IO": false,
+        "legacy_frame_counts": [
+          35,
+          37,
+          39
+        ],
+        "mode": "rm-native-client-storage-context-candidate-1024",
+        "native_invoked": false,
+        "original_source_authenticated": false,
+        "physical_authority": false,
+        "profile": "release-storage-diagnostic-declarations/v1",
+        "rejected_mode": "rm-native-client-retirement-context-candidate-1024",
+        "sensor_started": false,
+        "window_profile": "original-task-process-window/v4",
+        "window_registered": true
+      },
+      "native_capture_or_GPU_authority": false,
+      "source_or_DB_access": false
+    },
+    "actual_cluster_BPF_GPU_DB_actions": 0,
+    "development_dependency_bridge_used": false,
+    "first_release_complete": false
+  },
+  "local_exact_image": {
+    "passed": true,
+    "config_id": "sha256:76e777a875c15f9922a79d2d42efce52d9000a96d07c723296cdf3d09a02d4ba",
+    "registry_digest": false,
+    "tag": "gpu-platform-pilot-runtime:local-v0829-storage41-a1ea3c2237a1",
+    "source_revision": "e4ad6d59+storage41-a1ea3c2237a1",
+    "payload_SHA256": "a1ea3c2237a1906c726755b482ee444292619384045a651792cde7222a40f33f",
+    "payload_files": 907,
+    "previous_images_preserved": 42,
+    "smoke": {
+      "contract": "gpu-platform-release-runtime-image-smoke/v1",
+      "image_config_id": "sha256:76e777a875c15f9922a79d2d42efce52d9000a96d07c723296cdf3d09a02d4ba",
+      "python_version": "3.12.14",
+      "architecture": "amd64",
+      "product_wheels": 7,
+      "source_wheel_installed_payload_files": 907,
+      "payload_sha256": "a1ea3c2237a1906c726755b482ee444292619384045a651792cde7222a40f33f",
+      "product_wheel_manifest_sha256": "99aa8e707e785631abab1f1074ef29bfe66d5cf03bcd81371b052d1c1109ce10",
+      "uv_lock_sha256": "f19e81dbed89e9337392736fd4bb0322f34c470755bd359e51253a4b9a1f1f91",
+      "dependency_requirements_sha256": "a179bd0b322d42ee465e4ca37ec92cb2aae4ccf40978d87249c757339f958783",
+      "runtime_dependencies": 31,
+      "base_installers": {
+        "pip": "25.0.1"
+      },
+      "console_entry_points_executed": 27,
+      "recovery_help_commands_executed": 3,
+      "release_runtime_modules_imported": 51,
+      "storage_diagnostic": {
+        "accounting_eligible": false,
+        "capture_profile": "runtime-original-rm-client-storage-context-candidate-1024/v1",
+        "capture_profile_registered": true,
+        "declared_frame_bytes": 361104,
+        "declared_frame_count": 41,
+        "declared_links": 64,
+        "declared_storage_row_bytes": 32,
+        "declared_storage_rows": 64,
+        "host_GPU_or_DB_IO": false,
+        "legacy_frame_counts": [
+          35,
+          37,
+          39
+        ],
+        "mode": "rm-native-client-storage-context-candidate-1024",
+        "native_invoked": false,
+        "original_source_authenticated": false,
+        "physical_authority": false,
+        "profile": "release-storage-diagnostic-declarations/v1",
+        "rejected_mode": "rm-native-client-retirement-context-candidate-1024",
+        "sensor_started": false,
+        "window_profile": "original-task-process-window/v4",
+        "window_registered": true
+      },
+      "network": "none",
+      "host_mounts": 0,
+      "read_only_rootfs": true,
+      "pip_check_passed": true,
+      "live_cluster_contacted": false,
+      "managed_database_contacted": false,
+      "pilot_host_accepted": false,
+      "release_candidate_accepted": false
+    },
+    "source_unchanged": true,
+    "actual_cluster_GPU_or_DB_actions": 0,
+    "host_mounts": 0,
+    "pull": false,
+    "network": "none",
+    "archive_exported": false,
+    "first_release_complete": false
+  },
+  "audit": {
+    "path": "/tmp/gp-storage-install.jxvTZNAH/audit-result.json",
+    "sha256": "23e52dc0653d4a1c4bd634b0ede5b7f5c0ed2eb0a2a016a51b6839c1072b53df",
+    "references": 321
+  },
+  "whole_project_collected": 0,
+  "whole_project_executed": 0,
+  "new_PG_fixtures": 0,
+  "actual_cluster_GPU_DB_source_or_install_actions": 0,
+  "actual64_attached": 0,
+  "old62_notrace4_reset_repeated": 0,
+  "new_authority_or_accountant": false,
+  "next": "P1-O3/R2: 최신907 payload로 기존 native pair/V6 공급 manifest·AMD/ARM 캡슐 및 중앙 archive를 결속하고 공식 offline/설치 실패·재시작 시험; 별도 정확한 승인 범위의 실제64 단회 link/miss/map-ID/FD 복귀와 같은 실제 사용자/source/S1/Raw/headACK/current/재시작, 적격 독립 GSP/backing/end/fence·기존 중앙 비영GPU/다중노드; 같은P2/P3/고정 RC 최종전수",
+  "first_release_complete": false
+}

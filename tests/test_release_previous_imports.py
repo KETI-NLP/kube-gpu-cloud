@@ -18,11 +18,21 @@ CURRENT_ONLY = (
     CAPTURE,
     "gpu_platform.entrypoints.restore_observation_archive",
     "gpu_platform_agent.observation_outbox_backup",
+    "gpu_platform.entrypoints.release_storage_diagnostic_probe",
+    "gpu_platform_agent.rm_client_storage_capture",
+    "gpu_platform_agent.rm_client_storage_decode",
+    "gpu_platform_agent.rm_client_storage_program",
+    "gpu_platform_agent.rm_client_storage_trace",
+    "gpu_platform_agent.runtime_rm_history_capture",
+    "gpu_platform_agent.runtime_rm_user_tasks",
+    "gpu_platform_evidence.runtime_gsp_diagnostic",
+    "gpu_platform_evidence.runtime_task_process_window",
 )
 
 
 def previous():
     result, manifest = probe_fixture()
+    result.pop("storage_diagnostic")
     for name in CURRENT_ONLY:
         result["runtime_imports"].pop(name)
     return result, manifest
@@ -30,13 +40,13 @@ def previous():
 
 def test_closed_old_profile_does_not_relax_current_imports():
     result, manifest = previous()
-    assert len(p.RUNTIME_MODULES) == 42 and len(p.SCHEMA062_RUNTIME_MODULES) == 39
+    assert len(p.RUNTIME_MODULES) == 51 and len(p.SCHEMA062_RUNTIME_MODULES) == 39
     assert p.RUNTIME_MODULES == p.SCHEMA062_RUNTIME_MODULES + CURRENT_ONLY
     assert len(p._validate_probe(result, manifest, source_schema_version=62)) == 27
-    with pytest.raises(ValueError, match="runtime module set changed"):
+    with pytest.raises(ValueError, match="invalid release install probe"):
         p._validate_probe(result, manifest)
     current, _ = probe_fixture()
-    with pytest.raises(ValueError, match="runtime module set changed"):
+    with pytest.raises(ValueError, match="invalid release install probe"):
         p._validate_probe(current, manifest, source_schema_version=62)
 
 

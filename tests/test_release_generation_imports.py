@@ -7,6 +7,7 @@ import zipfile
 import pytest
 import test_release_runtime_imports as f
 from gpu_platform.entrypoints import release_install_probe as p
+from test_release_previous_imports import CURRENT_ONLY
 
 from scripts import verify_release_install as verifier
 
@@ -36,12 +37,8 @@ def test_v3_dependency_set_is_closed_unique_and_not_cli_or_plugin_discovery():
     historical = p.SCHEMA062_RUNTIME_MODULES
     assert len(historical) == len(set(historical)) == 39
     assert p._runtime_modules(62) == historical
-    assert p.RUNTIME_MODULES == historical + (
-        "gpu_platform.entrypoints.database_backup_capture",
-        "gpu_platform.entrypoints.restore_observation_archive",
-        "gpu_platform_agent.observation_outbox_backup",
-    )
-    assert len(p.RUNTIME_MODULES) == len(set(p.RUNTIME_MODULES)) == 42
+    assert p.RUNTIME_MODULES == historical + CURRENT_ONLY
+    assert len(p.RUNTIME_MODULES) == len(set(p.RUNTIME_MODULES)) == 51
     assert p._runtime_modules() == p.RUNTIME_MODULES
     assert len(V3_MODULES) == 13 and set(V3_MODULES) <= set(p.RUNTIME_MODULES)
     assert all("__main__" not in name and "plugin" not in name for name in p.RUNTIME_MODULES)

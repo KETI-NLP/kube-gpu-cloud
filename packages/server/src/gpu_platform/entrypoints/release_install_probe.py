@@ -68,6 +68,15 @@ RUNTIME_MODULES = SCHEMA062_RUNTIME_MODULES + (
     "gpu_platform.entrypoints.database_backup_capture",
     "gpu_platform.entrypoints.restore_observation_archive",
     "gpu_platform_agent.observation_outbox_backup",
+    "gpu_platform.entrypoints.release_storage_diagnostic_probe",
+    "gpu_platform_agent.rm_client_storage_capture",
+    "gpu_platform_agent.rm_client_storage_decode",
+    "gpu_platform_agent.rm_client_storage_program",
+    "gpu_platform_agent.rm_client_storage_trace",
+    "gpu_platform_agent.runtime_rm_history_capture",
+    "gpu_platform_agent.runtime_rm_user_tasks",
+    "gpu_platform_evidence.runtime_gsp_diagnostic",
+    "gpu_platform_evidence.runtime_task_process_window",
 )
 
 # Current release only. Historical schema062 wheels do not contain these APIs.
@@ -198,6 +207,7 @@ for name in __RUNTIME_MODULES__:
     if len(raw) > 1024 * 1024:
         raise SystemExit("ReleaseRuntimeModuleTooLarge:" + name)
     runtime_imports[name] = {'module_file': relative, 'sha256': hashlib.sha256(raw).hexdigest()}
+__CURRENT_DECLARATIONS__
 dependencies = {}
 for root in roots:
     for distribution in importlib.metadata.distributions(path=[str(root)]):
@@ -210,13 +220,24 @@ for root in roots:
 print(
     json.dumps(
         {"packages": packages, "entry_points": entry_points, "dependencies": dependencies,
-         "runtime_imports": runtime_imports},
+         "runtime_imports": runtime_imports__CURRENT_FIELDS__},
         sort_keys=True,
     )
 )
 """
-PROBE = _PROBE.replace("__RUNTIME_MODULES__", repr(RUNTIME_MODULES))
-SCHEMA062_PROBE = _PROBE.replace("__RUNTIME_MODULES__", repr(SCHEMA062_RUNTIME_MODULES))
+PROBE = (
+    _PROBE.replace("__RUNTIME_MODULES__", repr(RUNTIME_MODULES))
+    .replace(
+        "__CURRENT_DECLARATIONS__",
+        "from gpu_platform.entrypoints.release_storage_diagnostic_probe import inspect\nstorage_diagnostic = inspect()",
+    )
+    .replace("__CURRENT_FIELDS__", ", 'storage_diagnostic': storage_diagnostic")
+)
+SCHEMA062_PROBE = (
+    _PROBE.replace("__RUNTIME_MODULES__", repr(SCHEMA062_RUNTIME_MODULES))
+    .replace("__CURRENT_DECLARATIONS__\n", "")
+    .replace("__CURRENT_FIELDS__", "")
+)
 
 
 def _validate_probe(probe, manifest, dependency_manifest=None, *, source_schema_version=None):
@@ -226,7 +247,7 @@ def _validate_probe(probe, manifest, dependency_manifest=None, *, source_schema_
         "entry_points",
         "dependencies",
         "runtime_imports",
-    }:
+    } | ({"storage_diagnostic"} if source_schema_version is None else set()):
         raise ValueError("invalid release install probe")
     imports = probe["runtime_imports"]
     if not isinstance(imports, dict) or set(imports) != set(modules):
@@ -240,6 +261,10 @@ def _validate_probe(probe, manifest, dependency_manifest=None, *, source_schema_
             or re.fullmatch("[0-9a-f]{64}", item["sha256"]) is None
         ):
             raise ValueError("installed release runtime module changed")
+    if source_schema_version is None:
+        from gpu_platform.entrypoints.release_storage_diagnostic_probe import validate
+
+        validate(probe["storage_diagnostic"])
     packages = probe["packages"]
     entry_points = probe["entry_points"]
     if not isinstance(packages, dict) or set(packages) != set(RELEASE_PACKAGES):

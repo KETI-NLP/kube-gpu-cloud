@@ -8,6 +8,7 @@ import zipfile
 
 import pytest
 from gpu_platform.entrypoints import release_install_probe as p
+from gpu_platform.entrypoints.release_storage_diagnostic_probe import expected
 from test_release_install_smoke import fixture as probe_fixture
 from test_release_runtime_image import inputs as inputs
 
@@ -36,6 +37,11 @@ def installed(tmp_path):
         path = root / (name.replace(".", "/") + ".py")
         path.parent.mkdir(parents=True, exist_ok=True)
         path.write_text("# TEST imported runtime\n")
+    # TEST metadata fixture only. Actual declaration inspection is tested with
+    # real source and separately in a fresh wheel-only installation.
+    (root / "gpu_platform/entrypoints/release_storage_diagnostic_probe.py").write_text(
+        "def inspect():\n    return " + repr(expected()) + "\n"
+    )
     return root
 
 
