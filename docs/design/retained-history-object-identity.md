@@ -3,6 +3,10 @@
 2026-10-24 · 개발 v0.829 / schema064 · 기준 `ba6c78a023c37fae5e322d3ab2baf1ef810ac88b`.
 [검증](../evidence/retained-history-object-identity-2026-10-24.json) · [현재 상태](status.md).
 
+## 공급 후속 수용 — 2026-10-24
+
+[공식 offline·실제 Spark 비활성 설치](history-retry-offline-inactive-acceptance.md)에서 최신 b310209f/897을 새 prefix에 공급했다. 아래 미공급·다음 공급 문장은 이 문서 작성 시점의 이력이다. 다른wheel6/native6은 동일해 중앙 CAS/62 재장착0이며 관련495 통과·설치 후 전체SHA/정리 후 inode 일치를 확인했다. 실제 원래 source/S1·독립 backing/end/fence·비영GPU 정산/다중노드와 동일P2/P3는 여전히 미완료다.
+
 ## 확인한 결함과 범위
 
 P1-O3/R2의 실제 사용자/source 실행창을 연결하기 전에, 이미 COMMIT한 Raw의 응답 유실·

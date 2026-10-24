@@ -1,4 +1,14 @@
-# v0.829 후속 현재 — S1 Raw 재호출의 해석 객체 혼합 보정 / 관련85 통과
+# v0.829 후속 현재 — history 보정본 offline 공급·Spark 비활성 설치 수용 / 관련495 통과
+
+[공급·실제 설치·경계·다음 개발/시험](history-retry-offline-inactive-acceptance.md) · [검증](../evidence/history-retry-offline-inactive-acceptance-2026-10-24.json).
+
+달라진 agent wheel1개와 최신897/b310209f 결속의 공식 AMD/ARM V6를 준비하고 Spark 새prefix에 단회 비활성 설치했다. 다른wheel6/native6은 이전 SHA와 같아 중앙 image 빌드/반입/CAS·62 재장착0이다. 설치897 전체SHA/CLI27/import15·정리 뒤 같은inode11829457·빈stage·기존35manifest/148parent항목·core5/중앙4Pod/완료parent/Secret 보존을 확인했다. 임시 Pod·정책2개만 원래 UID 조건으로 제거하고 새prefix/원본 capsule은 보존했다.
+
+같은4221 SHA에서 겹치지 않는 두 원래 실행348+147=**11전체파일495수집/495실행/495통과**·1485phase·각pytest/driver exit0이다. 단일명령/전체전수·신규TEST·새PG0·이전85 합산/재실행0이다. 새 AMD wheel-only 두 cold reader의 실제 설치 history `retain()` 합성8조합과 Spark 설치 helper의 TEST identity3은 실제 원래 S1/사용자/GPU/정산 증거가 아니다. 최초 로컬 검사기의 fixture bytes 변이 TypeError를 보존하고 공개 입력 deep copy만 보정해 두 새 reader로 검증했다. 기록416명령/12driver exit0·새 arm/sample/GPU/source/DB149조회/Unknown·Credit·slot 변경0이다.
+
+**다음 필수 P1-O3/R2:** 같은 실제 사용자/source/epoch/holder 실행창의 S1/Raw COMMIT/archive/headACK·유실/재전송·키 없는 재시작/current와 적격 독립 allocation/backing/공유·위임/deferred/GSP/end/fence를 연결·검증한다. 독립 backend 자격 없이 새 LWS/Unknown을 만들거나 과거 Gap을 소급 증명하지 않는다. 기존 중앙 usage/release·원장·Credit의 비영GPU 정산/다중노드→동일P2 공식 API/CLI/worker 사용자여정→P3 무결성/공동복구/RPO-RTO/동시·in-flight/최종전수/RC는 필수 잔여다. 완료 공급/설치/62/중앙 CAS를 반복하지 않으며 **첫 배포판 미완료**다.
+
+# v0.829 후속 이력 — S1 Raw 재호출의 해석 객체 혼합 보정 / 관련85 통과
 
 [결함·구현·공급 경계·다음 개발/시험](retained-history-object-identity.md) · [검증](../evidence/retained-history-object-identity-2026-10-24.json).
 
