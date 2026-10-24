@@ -1,4 +1,14 @@
-# v0.829 후속 현재 — perf notrace 실제 원인 확인·생성 전 거절 보정 / 관련558 통과
+# v0.829 후속 현재 — 원래 getter→client 저장소 수명 producer / 관련647 통과
+
+[구현·실제/로컬 경계·다음 개발/시험](rm-client-storage-carrier.md) · [검증](../evidence/rm-client-storage-carrier-2026-10-24.json).
+
+보호 함수 재시도 대신 기존 선택된 getter의 동일 callback에서 원래 client 신원을 저장하고 `os_free_mem` entry/return을 다른 worker에서도 결속하는 비장착 producer를 구현했다. 기존 getter4 기본 bytecode는 동일하며, sticky 신원/중첩 frame/CAS·오류·누락을 보존하고 pointer/PID/handle을 새 public row로 내보내지 않는다. **저장소 관측이지 full tree/ref/GSP/physical/정산 권위가 아니며 정상 주소 재사용 CAS·소유 collector·공식 source/S1 연결은 미완료**다.
+
+동일4256 SHA·19전체파일 **647수집/647실행/647통과(신규53)**·1941phase·JUnit141.656초·원래exit0·정적4통과다. 초기 TEST counter 이름 충돌34의20실패/14통과·예비34/83은 보존·합산0이다. 같은 Spark/helper/current/build/config에서 합성 map12/program6 **실제 비장착 verifier 통과·자기 FD18 복귀**/16명령exit0을 확인했다. 실제 perf/link/arm/표본/GPU/source/DB·설치/62/notrace4/reset 반복·전수0이다.
+
+**다음 P1-O3/R2:** 양성 storage 세대 재사용 CAS/불변 이력·경쟁/누락→원래39의 동일 map ID/owner/current/seal collector·새 명시 계약→actual 비활성 link/miss/정리다. 이어 같은 실제 사용자/source/S1/Raw/archive/headACK/current·target deferred GSP/독립 backing/end/fence·기존 중앙 비영GPU/다중노드→동일P2/P3/최종전수/RC는 모두 필수다. Unknown/옛 Gap 우회0·첫 배포판 미완료다.
+
+# v0.829 후속 이력 — perf notrace 실제 원인 확인·생성 전 거절 보정 / 관련558 통과
 
 [실제 실패·보정·다음 개발/시험](rm-client-retirement-perf-policy.md) · [검증](../evidence/rm-client-retirement-perf-policy-2026-10-24.json).
 

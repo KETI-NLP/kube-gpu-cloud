@@ -1,6 +1,12 @@
 # GPT-5.6-Sol High 개발 인계서
 
-## v0.829 후속 현재 — perf notrace 실제 원인 확인·생성 전 거절 보정 / 관련558 통과
+## v0.829 후속 현재 — 원래 getter→client 저장소 수명 producer / 관련647 통과
+
+[현재 구현·검증 수준과 다음 필수 개발/시험](../../design/rm-client-storage-carrier.md) · [검증](../../evidence/rm-client-storage-carrier-2026-10-24.json).
+
+기존 getter의 동일 원래 신원을 다른 worker의 OS free entry/return에 결속하는 비장착 producer를 구현했다. 기본 bytes·private 신원/중첩/CAS/누락은 유지하고 저장소 관측을 physical/회계로 올리지 않는다. 동일4256 SHA·19전체파일647수집/실행/통과(신규53)·1941phase·원래exit0·예비/과거 합산0, 실제 같은 Spark map12/program6 비장착 verifier/FD18 복귀·16명령exit0다. 정상 storage 세대 재사용/소유 collector·source/S1/GPU/DB/정산·실제 장착/설치는 미완료다. 다음은 세대 CAS/불변 이력→같은39 collector/명시 계약·비활성 link/miss/정리→적격 Raw/headACK/current·deferred GSP/독립 backing/end/fence·비영GPU/다중노드·동일P2/P3/최종전수/RC다. Unknown/옛 Gap 우회0·첫 배포판 미완료다.
+
+## v0.829 후속 이력 — perf notrace 실제 원인 확인·생성 전 거절 보정 / 관련558 통과
 
 [현재 실제/로컬 경계와 다음 개발·시험](../../design/rm-client-retirement-perf-policy.md) · [검증](../../evidence/rm-client-retirement-perf-policy-2026-10-24.json).
 

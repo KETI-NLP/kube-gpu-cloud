@@ -1,6 +1,12 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
-## v0.829 후속 현재 — perf notrace 실제 원인 확인·생성 전 거절 보정 / 관련558 통과
+## v0.829 후속 현재 — 원래 getter→client 저장소 수명 producer / 관련647 통과
+
+[계약·검증·다음 개발/시험](rm-client-storage-carrier.md) · [검증](../evidence/rm-client-storage-carrier-2026-10-24.json).
+
+기존 getter 동일 callback의 원래 신원을 OS free entry/return에 결속하는 비장착 producer를 구현했다. 기본 getter4 bytes 보존·sticky 신원/중첩/CAS/누락 유지이며 저장소 반환을 full tree/ref/GSP/physical 권위로 올리지 않는다. 동일4256 SHA·19전체파일647수집/실행/통과(신규53)·1941phase·원래exit0·정적4통과·초기34 실패/예비34·83 합산0이다. 같은 Spark의 map12/program6 실제 비장착 verifier/FD18 복귀·16명령exit0이며 실제 장착/사용자/source/DB/설치/62/notrace4/reset/전수0이다. 다음은 정상 storage 세대 재사용 CAS/불변 이력·경쟁→소유39 collector/새 명시 계약·비활성 actual link/miss/정리→적격 source/S1/headACK/current·deferred GSP/독립 backing/end/fence·중앙 비영GPU/다중노드→동일P2/P3/최종전수/RC다. Unknown 우회0·첫 배포판 미완료다.
+
+## v0.829 후속 이력 — perf notrace 실제 원인 확인·생성 전 거절 보정 / 관련558 통과
 
 [실제 실패·보정·다음 개발/시험](rm-client-retirement-perf-policy.md) · [검증](../evidence/rm-client-retirement-perf-policy-2026-10-24.json).
 

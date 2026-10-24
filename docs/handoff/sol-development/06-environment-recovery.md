@@ -1,6 +1,12 @@
 # 06 — 환경·보존·실제 시험·장애 복구 인계
 
-## v0.829 후속 현재 — perf notrace 실제 원인 확인·생성 전 거절 보정 / 관련558 통과
+## v0.829 후속 현재 — 원래 getter→client 저장소 수명 producer / 관련647 통과
+
+[현재 환경·검증 영향·다음 개발/시험](../../design/rm-client-storage-carrier.md) · [검증](../../evidence/rm-client-storage-carrier-2026-10-24.json).
+
+같은 Spark/helper UID/boot/spec/image/권한·compiled/loaded build/config의 map12/program6 비장착 verifier 통과·자기 FD18 복귀/16명령exit0을 확인했다. native/task/file/Scope/callsite 입력은 합성이며 실제 장착/arm/GPU/source/DB/설정/설치0이다. 기존 getter bytes를 유지한 새 opt-in 저장소 producer는 동일4256 SHA·19전체파일647수집/실행/통과(신규53)·1941phase·원래exit0·초기/예비 합산0이다. 현재 주소 재사용은 sticky 거절이므로 최종 수용으로 표시하지 않는다. SQL64/lock/원본11/동결45/역사 Raw/Gap/35DB·prefix3d7913d9/중앙9b591ea4를 보존했다. 다음은 양성 세대 CAS/불변 이력·경쟁→소유39 collector/새 계약·비활성 link/miss/정리→적격 source/S1/headACK/current·deferred GSP/독립 backing/end/fence·비영GPU/다중노드·동일P2/P3/최종전수/RC다. 62/notrace4/reset/전수 반복0·첫 배포판 미완료다.
+
+## v0.829 후속 이력 — perf notrace 실제 원인 확인·생성 전 거절 보정 / 관련558 통과
 
 [현재 환경·실제 효과·다음 개발/시험](../../design/rm-client-retirement-perf-policy.md) · [검증](../../evidence/rm-client-retirement-perf-policy-2026-10-24.json).
 

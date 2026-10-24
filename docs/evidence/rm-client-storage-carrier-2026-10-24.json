@@ -1,0 +1,22 @@
+{
+  "date": "2026-10-24",
+  "baseline": "521a954e",
+  "schema": "064",
+  "implementation": {"new_bytecode_module": 1, "new_test_file": 1, "original_getter_opt_in": true, "default_four_getter_bytecodes_unchanged": true, "maps": 5, "capacity": 64, "nested_depth": 8, "public_row_bytes": 32, "clock_limit": 192, "current_pointer_reuse_policy": "sticky NOEXIST rejection; normal positive-generation reuse remains required"},
+  "related": {"whole_files": 19, "collected": 647, "executed": 647, "passed": 647, "new_cases": 53, "phases": 1941, "JUnit_seconds": 141.656, "warnings": 2, "exit": 0},
+  "stable_source_files": 4256,
+  "preparatory34_failed_passed": [20, 14],
+  "preparatory_passed_not_added": [34, 83],
+  "static_commands_exit0": 4,
+  "actual_nonattached_verifier": {"maps": 12, "programs": 6, "loaded": 6, "instructions": [203, 204, 322, 247, 264, 263], "own_FDs_closed": 18, "own_FDs_restored": true, "synthetic_scope_maps_and_callsite_constants": true, "same_compiled_loaded_build_config_and_identity_verified": true, "existing_ftrace_carriers_checked": 3, "commands": 16, "exit0": 16},
+  "public_archive_SHA_revalidated_and_source_files_compared": 4,
+  "actual_perf_link_arm_sample_GPU_source_DB_or_install": false,
+  "actual_owned_collector_source_S1_or_new_frame_contract_integrated": false,
+  "full_RM_tree_references_firmware_physical_or_accounting_authority": false,
+  "new_authority_journal_accountant_SQL_or_old_Raw_backfill": false,
+  "kernel_protection_bypass_rollout_reset_old62_or_failed_notrace4_repeat": false,
+  "whole_project_regression": false,
+  "audit": {"path": "/tmp/gp-client-storage.C9KOMyDz/audit-result.json", "sha256": "c36dc9702ec6f4df9351379edce504302d123542046673e7ae18a84166c6a9f6", "references": 64},
+  "next": "P1-O3/R2 positive storage-generation reuse CAS/immutable history and race tests, same owned39 collector/new explicit contract, inactive actual link/miss/cleanup acceptance; qualified source/S1/Raw/headACK/current, deferred GSP and independent backing/end/fence, central nonzero GPU/multinode, same P2/P3 and final regression",
+  "first_release_complete": false
+}

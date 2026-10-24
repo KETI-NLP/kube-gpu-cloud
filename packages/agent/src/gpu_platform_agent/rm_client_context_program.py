@@ -57,12 +57,16 @@ def selected(p, objects):
     p.label("context-OS-selected")
 
 
-def instructions(scope, native, tasks, objects, kind, returns):
+def instructions(scope, native, tasks, objects, kind, returns, *, storage_binding=None):
     check(kind in KINDS and type(returns) is tuple and len(returns) == 2)
     check(all(type(v) is int and 2**32 <= v < 2**64 and v % 4 == 0 for v in returns))
     owned = (*native, *tasks, objects)
     check(all(type(f) is int and 0 <= f < 2**31 for f in owned))
     check(len(set(owned)) == len(owned))
+    if storage_binding is not None:
+        from gpu_platform_agent.rm_client_storage_program import binding
+
+        binding(storage_binding, owned, size=3)
     p = _BoundImportProgram((scope, *native, tasks[2]))
     e, b = p.emit, p.branch
     returning, name = kind.endswith("return"), kind.startswith("name")
@@ -192,6 +196,10 @@ def instructions(scope, native, tasks, objects, kind, returns):
         e(0xC3, dst=8, src=1, off=chosen, imm=0xF1)
         e(0x61, dst=1, src=10, off=-24)
         b(0x5D, "error", dst=0, src=1)
+        if name and storage_binding is not None:
+            from gpu_platform_agent.rm_client_storage_program import publish
+
+            publish(p, storage_binding)
         p.label("context-pop")
         e(0xB7, dst=1, imm=-1)
         e(0xC3, dst=8, src=1, off=depth)
