@@ -1,6 +1,16 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
-## v0.829 후속 현재 — 양성 저장소 세대 CAS·불변 이력 / 관련675 통과
+## v0.829 후속 현재 — 같은39의 저장소 collector·명시41 해석 / 관련868 통과
+
+[계약·로컬 검증·다음 개발/시험](../../design/rm-client-storage-collector.md) · [검증](../../evidence/rm-client-storage-collector-2026-10-24.json).
+
+같은 원래39의 native에 저장소6 map/free2와 단일 getter의 opt-in binding을 연결하고 명시 로컬41 frame/같은 Root parse를 구현했다. owner/map-ID/current/seal/read-once·부분 실패/역순 정리·fork/thread·새 인스턴스 미채택·누락/세대 interval을 시험했다. 소유 정리는 권한 상실 뒤에도 가능하다. 저장소 관측이며 source/S1/physical/정산 권위는 아니다.
+
+동일4267 SHA·27전체파일 **868수집/868실행/868통과(신규110)**·2604phase·JUnit189.215초·원래exit0·정적4통과다. 초기 TEST 필드명32setup오류/정리 기대1실패·예비/조기 감사는 보존·합산0이다. 이번 새 실제 cluster/BPF/GPU/source/DB/설치·새PG·전수0이며 SQL64/lock/원본11/동결45/35DB·원래 prefix/중앙·Unknown/Credit/slot 보존이다.
+
+**다음 P1-O3/R2:** 같은 current/승인·추가 free2 영향 대조→새 경로 실제 비활성 link/miss/자기 정리→전향적 같은 사용자/source/S1/Raw/archive/headACK/재전송·재시작/current·deferred GSP/독립 backing/end/fence·기존 중앙 비영GPU/다중노드다. 동일P2/P3/최종전수/RC는 필수 잔여이며 완료62/notrace4/reset 반복·Unknown/옛 Gap 우회0·**첫 배포판 미완료**다.
+
+## v0.829 후속 이력 — 양성 저장소 세대 CAS·불변 이력 / 관련675 통과
 
 [계약·검증·다음 개발/시험](../../design/rm-client-storage-generations.md) · [검증](../../evidence/rm-client-storage-generations-2026-10-24.json).
 

@@ -271,9 +271,11 @@ class _VMATrace(_UVMTrace):
 class _VMACapture:
     MODE = MODE
 
-    def __init__(self, current, scope, *, joint=False, mapping_context=False):
+    def __init__(self, current, scope, *, joint=False, mapping_context=False, client_storage=False):
         check(type(self) is _VMACapture and type(joint) is type(mapping_context) is bool)
         check(not mapping_context or joint)
+        check(type(client_storage) is bool and (not client_storage or mapping_context))
+        self.client_storage = client_storage
         self.joint, self.mapping_context = joint, mapping_context
         self.MODE = _mode(joint, mapping_context)
         self.events = _events(joint, mapping_context)
@@ -283,7 +285,11 @@ class _VMACapture:
             scope,
             (os.getpid(), threading.get_native_id()),
         )
-        self.inner = _RootFreeCapture(current, scope)
+        self.inner = (
+            _RootFreeCapture(current, scope, client_storage=True)
+            if client_storage
+            else _RootFreeCapture(current, scope)
+        )
         self.native = self.inner.native
         self.pin = (
             current,
@@ -296,6 +302,7 @@ class _VMACapture:
             self.events,
             self.extra_shapes,
             mapping_context,
+            client_storage,
         )
         self.resource_pin: tuple[
             tuple[_ResourceTrace, int, tuple[int, int], tuple[int, ...]], ...
@@ -310,6 +317,9 @@ class _VMACapture:
     def _owned(self):
         check(type(self) is _VMACapture and type(self.joint) is type(self.mapping_context) is bool)
         check(not self.mapping_context or self.joint)
+        check(
+            type(self.client_storage) is bool and (not self.client_storage or self.mapping_context)
+        )
         check(self.MODE == _mode(self.joint, self.mapping_context))
         check(self.events == _events(self.joint, self.mapping_context))
         check(self.extra_shapes == _extra_shapes(self.joint, self.mapping_context))
@@ -327,10 +337,13 @@ class _VMACapture:
                 self.events,
                 self.extra_shapes,
                 self.mapping_context,
+                self.client_storage,
             )
         )
         check(type(self.inner) is _RootFreeCapture and self.inner.native is self.native)
         self.inner._owned()
+        if self.client_storage:
+            check(self.inner.client_storage is True)
         if self.resource_pin:
             check(self._resource_descriptors() == self.resource_pin)
 
@@ -409,6 +422,8 @@ class _VMACapture:
 
     def _fresh(self):
         self._owned()
+        if self.client_storage:
+            self.inner._storage_current()
         check(
             not self.closed
             and self.traces is self.traces_pin

@@ -1,6 +1,14 @@
 # 03 — 코드·시험 수정 위치 지도
 
-## v0.829 후속 현재 — 최신 중앙4개 CAS·DB149 보존 / 관련324 통과
+## v0.829 후속 현재 — 저장소 collector/41 해석의 코드·시험
+
+[계약·시험·다음 작업](../../design/rm-client-storage-collector.md) · [검증](../../evidence/rm-client-storage-collector-2026-10-24.json).
+
+수정 시작점은 agent의 [storage trace](../../../packages/agent/src/gpu_platform_agent/rm_client_storage_trace.py), [41 수집기](../../../packages/agent/src/gpu_platform_agent/rm_client_storage_capture.py), [같은 Root 해석](../../../packages/agent/src/gpu_platform_agent/rm_client_storage_decode.py)다. 기존 client-context→Root-free→VMA capture의 기본 false opt-in으로 연결하고 단일 getter를 유지한다. 새 TEST는 [trace](../../../tests/test_rm_client_storage_trace.py)·[조합](../../../tests/test_rm_client_storage_capture.py)·[해석](../../../tests/test_rm_client_storage_decode.py) 세 전체 파일/110사례다.
+
+이번 관련27전체파일868수집/실행/통과·2604phase·정적4통과이며 전체전수나 실제 source/장착/GPU/회계 수용은 아니다. 공식 wire/S1/CLI registry·schema064·중앙 회계·기존 공급물은 바꾸지 않았다. 다음 P1-O3/R2는 새 경로 실제 비활성 link/miss/소유 정리와 전향적41의 기존 source/S1/Raw/archive/headACK/현재성/재시작 계약 통합이다. 적격 독립 GSP/backing/end/fence·비영GPU/다중노드·동일P2/P3/최종전수/RC는 필수 잔여다. 완료62/notrace4/reset 반복·Unknown 우회0·첫 배포판 미완료다.
+
+## v0.829 후속 이력 — 최신 중앙4개 CAS·DB149 보존 / 관련324 통과
 
 [최신 실제 전환·보존·다음 개발/시험](../../design/mapping-ancestry-central-runtime-rollout.md) · [검증](../../evidence/mapping-ancestry-central-runtime-rollout-2026-10-24.json).
 

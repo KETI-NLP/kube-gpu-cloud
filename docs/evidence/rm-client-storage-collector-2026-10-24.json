@@ -1,0 +1,76 @@
+{
+  "date": "2026-10-24",
+  "baseline": "c7606de7",
+  "schema": "064",
+  "implementation": {
+    "local_owned_collector_integrated": true,
+    "same_original39_preserved": true,
+    "original_getter_replaced_not_duplicated": true,
+    "new_owned_maps": 6,
+    "new_global_links": 2,
+    "new_owned_FDs": 12,
+    "frames": 41,
+    "frame_bytes": 361104,
+    "private_pointer_maps_exported": false,
+    "same_Root_parse": 1,
+    "registered_as_wire_source_S1_profile": false,
+    "cleanup_requires_live_authorization": false
+  },
+  "related": {
+    "whole_files": 27,
+    "collected": 868,
+    "executed": 868,
+    "passed": 868,
+    "new_cases": 110,
+    "phases": 2604,
+    "JUnit_seconds": 189.215,
+    "warnings": 2,
+    "exit": 0
+  },
+  "pytest_wall_seconds": 195.49,
+  "stable_source_files": 4267,
+  "protected_prior_tracked_files_byte_compared": 4258,
+  "new_cases": {
+    "trace": 59,
+    "composition": 18,
+    "decode": 33
+  },
+  "preparatory_passed_not_added": [
+    129,
+    49,
+    108,
+    17,
+    77
+  ],
+  "initial_decode": {
+    "collected": 33,
+    "passed": 1,
+    "setup_errors": 32,
+    "test_field_name_corrected": true
+  },
+  "initial_composition": {
+    "collected": 16,
+    "passed": 15,
+    "failed": 1,
+    "test_cleanup_expectation_corrected": true
+  },
+  "premature_audit_before_terminal": {
+    "exit": 1,
+    "original_pytest_restarted": false
+  },
+  "static_commands_exit0": 4,
+  "actual_cluster_host_source_GPU_DB_or_install": false,
+  "actual_sensor_restart_or_kernel_concurrency": false,
+  "accepted_source_S1_or_physical_accounting_profile": false,
+  "new_authority_journal_accountant_SQL_or_old_Raw_backfill": false,
+  "old62_failed_notrace4_or_reset_repeat": false,
+  "new_tmp_PostgreSQL": 0,
+  "whole_project_regression": false,
+  "audit": {
+    "path": "/tmp/gp-storage-collector.feibb2OD/audit-result.json",
+    "sha256": "03033dd445630ae4dbef88972abbdbb38105364da04405e87f02fe3738f02c1d",
+    "references": 77
+  },
+  "next": "P1-O3/R2 current identity/approval/effect comparison and actual inactive same-stack storage link/miss/owned cleanup, prospective same-user/source/S1/Raw/archive/headACK/restart/current; qualified deferred GSP and independent backing/end/fence; central nonzero GPU/multinode; same P2/P3 and final regression/RC",
+  "first_release_complete": false
+}

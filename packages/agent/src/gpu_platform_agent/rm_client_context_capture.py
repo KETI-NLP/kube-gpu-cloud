@@ -115,9 +115,16 @@ class _ClientContextCapture(_UnixFileCapture):
     MODE = MODE
 
     def _context_trace_type(self):
+        if self.client_storage:
+            from gpu_platform_agent.rm_client_storage_trace import _StorageGetterTrace
+
+            return _StorageGetterTrace
         return _ClientTrace
 
-    def __init__(self, current, scope):
+    def __init__(self, current, scope, *, client_storage=False):
+        check(type(client_storage) is bool)
+        self.client_storage = self.storage_option_pin = client_storage
+        self.storage_trace = self.storage_trace_pin = None
         self.context_trace: _ClientTrace | None = None
         self.context_trace_pin: _ClientTrace | None = None
         super().__init__(current, scope)
@@ -133,8 +140,18 @@ class _ClientContextCapture(_UnixFileCapture):
 
     def __enter__(self):
         try:
+            self._storage_current()
             super().__enter__()
-            trace = self._context_trace_type()(self.native)
+            if self.client_storage:
+                from gpu_platform_agent.rm_client_storage_trace import _ClientStorageTrace
+
+                storage = _ClientStorageTrace(self.native)
+                self.stack.callback(storage.close)
+                storage.__enter__()
+                self.storage_trace = self.storage_trace_pin = storage
+                trace = self._context_trace_type()(self.native, storage)
+            else:
+                trace = self._context_trace_type()(self.native)
             self.stack.callback(trace.close)
             trace.__enter__()
             self.context_trace = self.context_trace_pin = trace
@@ -144,7 +161,21 @@ class _ClientContextCapture(_UnixFileCapture):
             self.close()
             raise
 
+    def _storage_current(self):
+        self._owned()
+        check(type(self.client_storage) is bool and self.client_storage is self.storage_option_pin)
+        check(self.storage_trace is self.storage_trace_pin)
+        if not self.client_storage:
+            check(self.storage_trace is None)
+        elif self.storage_trace is not None:
+            from gpu_platform_agent.rm_client_storage_trace import _ClientStorageTrace
+
+            check(type(self.storage_trace) is _ClientStorageTrace)
+            check(self.storage_trace.native is self.native)
+            self.storage_trace._fresh()
+
     def final_links(self):
+        self._storage_current()
         rows = super().final_links()
         check(self.context_trace is self.context_trace_pin)
         if self.context_trace is not None:
@@ -156,9 +187,16 @@ class _ClientContextCapture(_UnixFileCapture):
                 dict(r, kind="client-process:" + r["kind"])
                 for r in self.context_trace._coverage_rows()
             ]
+        if self.storage_trace is not None:
+            rows += [
+                dict(r, kind="client-storage:" + r["kind"])
+                for r in self.storage_trace._coverage_rows()
+            ]
         return rows
 
     def arm(self):
+        self._storage_current()
+        check(not self.client_storage or self.storage_trace is not None)
         check(type(self.context_trace) is self._context_trace_type())
         check(self.context_trace is self.context_trace_pin)
         assert self.context_trace is not None
@@ -166,6 +204,8 @@ class _ClientContextCapture(_UnixFileCapture):
         super().arm()
 
     def sample(self):
+        self._storage_current()
+        check(not self.client_storage or self.storage_trace is not None)
         check(type(self.context_trace) is self._context_trace_type())
         check(self.context_trace is self.context_trace_pin)
         assert self.context_trace is not None

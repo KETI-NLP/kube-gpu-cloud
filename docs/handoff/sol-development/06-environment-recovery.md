@@ -1,6 +1,14 @@
 # 06 — 환경·보존·실제 시험·장애 복구 인계
 
-## v0.829 후속 현재 — 양성 저장소 세대 CAS·불변 이력 / 관련675 통과
+## v0.829 후속 현재 — 같은39의 저장소 collector·명시41 해석 / 관련868 통과
+
+[계약·로컬 검증·다음 개발/시험](../../design/rm-client-storage-collector.md) · [검증](../../evidence/rm-client-storage-collector-2026-10-24.json).
+
+이번은 개발 소스의 로컬 진단41 collector/해석과 TEST syscall·VM·실제 로컬 fork/thread 시험이다. 원격 cluster/host/BPF/arm/GPU/source/DB/설치 변경·새PG는0이며 기존 Spark prefix3d7913d9/중앙9b591ea4에는 새 구현을 공급하지 않았다. 권한 상실 뒤 자기 정리·중복 close가 유지되도록 보정했다. 동일4267 SHA·27전체파일868수집/실행/통과(신규110)·2604phase·원래exit0·예비/초기 실패 합산0이다.
+
+SQL64/lock/원본11/동결45/역사 Raw/Gap/35DB·Unknown/Credit/slot을 보존했다. 다음은 같은 helper/UID/boot/current/build/config·추가 free2 영향/승인 대조와 새 비활성 실제 link/miss/정리·원래 FD 복귀다. 이어 적격 source/S1/headACK/current·deferred GSP/독립 backing/end/fence·비영GPU/다중노드·동일P2/P3/최종전수/RC가 남는다. 옛62/notrace4/reset 반복0·첫 배포판 미완료다.
+
+## v0.829 후속 이력 — 양성 저장소 세대 CAS·불변 이력 / 관련675 통과
 
 [현재 환경·실제 영향·다음 개발/시험](../../design/rm-client-storage-generations.md) · [검증](../../evidence/rm-client-storage-generations-2026-10-24.json).
 

@@ -1,6 +1,14 @@
 # GPT-5.6-Sol High 개발 인계서
 
-## v0.829 후속 현재 — 양성 저장소 세대 CAS·불변 이력 / 관련675 통과
+## v0.829 후속 현재 — 같은39의 저장소 collector·명시41 해석 / 관련868 통과
+
+[계약·로컬 검증·다음 개발/시험](../../design/rm-client-storage-collector.md) · [검증](../../evidence/rm-client-storage-collector-2026-10-24.json).
+
+같은 원래39의 단일 getter/6-map 저장소·free2를 소유 collector와 새 로컬41 해석에 연결했다. 같은 Root parse·map-ID/current/seal/read-once·실패/정리·fork/thread·새 인스턴스 미채택을 시험했다. 동일4267 SHA·27전체파일868수집/실행/통과(신규110)·2604phase·원래exit0·정적4통과이며 예비/초기 실패는 합산0이다. 실제 새 장착/source/S1/GPU/정산·설치·전수 수용은 아니다.
+
+다음 P1-O3/R2는 추가 free2의 현재 승인/영향 대조·새 비활성 실제 link/miss/정리→같은 실제 source/S1/Raw/headACK/재시작/current·적격 deferred GSP/독립 backing/end/fence·비영GPU/다중노드·동일P2/P3/최종전수/RC다. 62/notrace4/reset 반복·Unknown/옛 Gap 우회0·첫 배포판 미완료다.
+
+## v0.829 후속 이력 — 양성 저장소 세대 CAS·불변 이력 / 관련675 통과
 
 [현재 구현·검증과 다음 필수 개발/시험](../../design/rm-client-storage-generations.md) · [검증](../../evidence/rm-client-storage-generations-2026-10-24.json).
 

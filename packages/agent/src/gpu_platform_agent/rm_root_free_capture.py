@@ -131,12 +131,15 @@ class _RootFreeTrace(_ControlCopyTrace):
 class _RootFreeCapture(_ClientContextCapture):
     MODE = MODE
 
-    def __init__(self, current, scope):
+    def __init__(self, current, scope, *, client_storage=False):
         self.close_trace = self.close_pin = self.outer_trace = self.outer_pin = None
         self.free_trace = self.free_pin = None
         self.root_read_attempted = False
         self.targets = self.receipt_targets = None
-        super().__init__(current, scope)
+        if client_storage is not False:
+            super().__init__(current, scope, client_storage=client_storage)
+        else:
+            super().__init__(current, scope)
 
     def _prepare(self):
         super()._prepare()
