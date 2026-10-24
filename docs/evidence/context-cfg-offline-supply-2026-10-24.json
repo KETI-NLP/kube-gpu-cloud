@@ -1,0 +1,22 @@
+{
+  "date": "2026-10-24",
+  "build_and_test_commit": "cd861b7d682873e03ba621d106c4da0cf1172909",
+  "source_files_before_after_build_and_tests_same_SHA": 4204,
+  "scope": "Exact corrected offline/ARM/central supply preparation on the development host; not actual cluster installation or P1 physical/accounting acceptance",
+  "audit": {"path": "/tmp/gp-cfg-offline.h8CZitV1/audit-result.json", "sha256": "ba8169d3abe9287495b67676273089d554dbf81098aff69d17a99fa6c1d1c1fa", "references": 781},
+  "payload": {"files": 897, "canonical_sha256": "209b6e2e78c767b983c755770918c93e602b49292012b2a48b42899b9b9b9bdb", "content_prefix": "/var/lib/gpu-platform/runtime-pilot-209b6e2e78c767b983c755770918c93e", "changed_from_installed_payload": ["gpu_platform_agent/rm_mapping_context_program.py"], "product_wheels": 7, "dependency_wheels_per_architecture": 31, "native_ELFs_byte_identical_to_prior": 6, "build_tools_preserved": 161, "upstream_files_preserved": 1409},
+  "capsules": {
+    "amd64": {"path": "/tmp/gp-cfg-offline.h8CZitV1/capsule-amd64/inputs.tar", "bytes": 144066560, "sha256": "c6902dc6d12f788dc3c4405071f5d1e34084c346ff0488d4d351b81fac014fe8", "manifest_sha256": "4391a46dc8da1042b316d206879b9682a1dfdf84529decb4d89a4edcaff1acde", "verified_artifacts_plus_manifest": 46, "payload_files": 897, "minimum_glibc": [2, 34]},
+    "arm64": {"path": "/tmp/gp-cfg-offline.h8CZitV1/capsule-arm64/inputs.tar", "bytes": 138588160, "sha256": "8f22444109688e14c7993a7be274eead35d9ba1d55e2d0ac97ed27e04ba5bbbf", "manifest_sha256": "b8807dc1371ae5f0cfc6ae5dfdb8f867fc576b3948b1d5ddfc274db73f33566d", "verified_artifacts_plus_manifest": 46, "payload_files": 897, "minimum_glibc": [2, 27], "ARM_execution": false}
+  },
+  "local_image": {"reference": "gpu-platform-pilot-runtime:local-v0829-cfg-209b6e2e78c7", "config_id": "sha256:9b591ea4f01f0491919dd6dbfc6840fbc780d7cab95bc523b81b819cbbc43746", "registry_digest": false, "gzip_path": "/tmp/gp-cfg-offline.h8CZitV1/image-current/runtime.tar.gz", "gzip_bytes": 132261901, "gzip_sha256": "b71af17bb18f5a0efda9733d86b4c130259379b3993f0a156d0251e5918cdcb4", "tar_roundtrip_verified": true, "previous_image_IDs_preserved": 41, "pull": false, "network": "none", "credentials_used": false, "smoke_nonroot_readonly_capdrop_no_new_privileges": true, "host_mounts": 0},
+  "installed_validation": {"official_CLI_commands": 27, "official_runtime_imports": 42, "recovery_help_commands": 3, "pip_check": true, "all_payload_SHA_verified": 897, "fresh_wheel_only_cold_readers": 2, "unique_public_synthetic_ancestry_cases": 8, "synthetic_cases_are_not_pytest_counts_or_actual_source_restart": true, "central_closed_module_imports_SHA_verified": 15, "corrected_resolver_instruction_counts": [299, 217], "corrected_resolver_SHA_and_all_CFG_instructions_reachable_in_wheel_and_image": true, "development_dependency_bridge_used": false, "frame_count": 39, "frame_bytes": 358992, "old35_37_retained": true, "declared_links_not_attached": 62},
+  "related_tests": {"whole_files": 8, "collected": 348, "executed": 348, "passed": 348, "phase_reports": 1044, "JUnit_seconds": "22.904", "original_pytest_exit": 0, "original_driver_exit": 0, "warnings": 2, "whole_project_regression": false, "previous_results_added": false, "new_PostgreSQL_or_SQLite_fixtures": 0},
+  "new_product_TEST_SQL_or_lock_changes": 0,
+  "new_static_Ruff_mypy_runs": 0,
+  "actual_cluster_GPU_BPF_source_DB_host_install_changes": 0,
+  "source365_key_raw_or_preserved35DB_access": false,
+  "release_candidate_promoted": false,
+  "next_ticket": "P1-O3/R2 current-bound exact corrected ARM inactive installation and cleanup, official central image import/CPU/roles/data-preserving CAS; then same-run source/S1/Raw/headACK/recovery plus independent qualified allocation/backing/end/fence and nonzero GPU accounting/multinode, same-install P2 and P3 recovery/RC",
+  "first_release_complete": false
+}

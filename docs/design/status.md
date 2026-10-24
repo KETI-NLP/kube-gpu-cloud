@@ -1,4 +1,14 @@
-# v0.829 후속 현재 — resolver 중복 점프 보정·Spark 27map/14program 실제 수락
+# v0.829 후속 현재 — CFG 보정본 offline·중앙 공급 준비 / 관련348 통과
+
+[산출물·검증 수준·다음 개발/시험](context-cfg-offline-supply.md) · [검증](../evidence/context-cfg-offline-supply-2026-10-24.json).
+
+기존 설치와 제품1모듈이 다른 현재897 payload209b6e2e의 공식wheel7·AMD/ARM V6·새 로컬 중앙image9b591ea4를 준비했다. 각 artifact45+manifest1/전체897/의존31·lock을 검증했고 nativeELF6은 이전과 바이트 동일하다. 새AMD wheel-only cold독자2와 중앙image 각각 보정resolver299/217명령의 정확SHA/도달성·설치바이트를 확인했다. 공식CLI27/import42/help3·pip check와 공개합성8조합/false권위를 구분하며 기존local image41개를 보존했다.
+
+빌드/시험의 같은4204 SHA에서 **8전체파일348수집/348실행/348통과**·1044phase·원래exit0/JUnit22.904초다. 이전323 합산/전체전수/새PG0·새제품/TEST/SQL 수정0이다. 이번은 개발호스트 공급 준비이며 ARM실행·새host설치/클러스터반입/제품전환·BPF/source-S1/GPU/DB 수용0이다.
+
+다음 **P1-O3/R2 공급 수용**은 이 정확한 ARM 캡슐의 새prefix209b6e2e 비활성 설치·보정CFG/설치897/native/CLI·자기UID 정리, 새 중앙image의 공식 반입/CPU/역할·보존/CAS다. 새HEAD/current 권한/UID/boot·원래parent/Secret·변경 영향을 먼저 대조한다. 기존0fabe6c6/중앙3912a4e0는 아직 보정 전이고 완료 옛 설치/CAS 반복0이다. 같은 실제 사용자/source/S1/Raw/headACK/복구와 적격 독립 backing/end/fence·비영GPU 중앙정산/다중노드→동일P2/P3·최종전수/RC는 계속 필수이며 **첫 배포판 미완료**다.
+
+# v0.829 후속 이력 — resolver 중복 점프 보정·Spark 27map/14program 실제 수락
 
 [원인·보정·다음 개발/시험](context-unattached-verifier.md) · [검증](../evidence/context-verifier-cfg-correction-2026-10-24.json).
 

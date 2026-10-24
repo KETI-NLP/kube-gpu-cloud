@@ -1,6 +1,14 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
-## v0.829 후속 현재 — 실제 resolver 거절을 최소 CFG 보정으로 해소
+## v0.829 후속 현재 — 달라진1모듈만 최신 공급물로 결속
+
+[공급 준비·경계·다음 개발/시험](context-cfg-offline-supply.md) · [검증](../evidence/context-cfg-offline-supply-2026-10-24.json).
+
+기존 설치0fabe6c6를 반복하지 않고 보정1모듈을 담은897/209b6e2e의 공식wheel7·두V6·새로컬image9b591ea4를 준비했다. native6개 바이트는 같고 최신manifest 결속·새AMD설치/중앙image의 보정CFG 검증·기존41image 보존을 수용했다. 같은4204 SHA/관련348수집·실행·통과/1044phase이며 새제품·TEST/회계기·SQL 변경0·실제새host설치/반입/롤아웃/source-S1/GPU정산/전체전수0이다.
+
+다음은 현재 영향/권한/UID/boot/parent 대조 후 정확 ARM 새prefix 비활성 설치·자기UID 정리와 새 중앙image의 공식 반입/CPU/역할·데이터 보존/CAS 수용이다. P1 적격 독립 backend와 같은 실제 사용자 정산/다중노드→동일P2→P3 실제 공동복구/무결성/RPO-RTO/최종전수/RC 종료 기준은 유지한다. 준비를 실제 수용이나 물리 권위로 올리지 않으며 **첫 배포판 미완료**다.
+
+## v0.829 후속 이력 — 실제 resolver 거절을 최소 CFG 보정으로 해소
 
 [원인·구현·다음 개발/시험](context-unattached-verifier.md) · [검증](../evidence/context-verifier-cfg-correction-2026-10-24.json).
 

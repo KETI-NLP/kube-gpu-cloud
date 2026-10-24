@@ -1,6 +1,19 @@
 # 06 — 환경·보존·실제 시험·장애 복구 인계
 
-## 현재 재개 경계 — CFG 보정의 실제 비장착 수락·설치본과 분리
+## 현재 재개 경계 — 새 공급물 보존·실제 설치본은 보정 전
+
+[산출물·다음 실제 공급 조건](../../design/context-cfg-offline-supply.md) · [검증](../../evidence/context-cfg-offline-supply-2026-10-24.json).
+
+/tmp/gp-cfg-offline.h8CZitV1의 AMD/ARM V6·중앙tar/gzip·원래감사/terminal을 보존한다.
+새prefix209b6e2e는 실행 호스트에 생성하지 않았으며 기존0fabe6c6/중앙3912a4e0·DB/
+source365/Unknown을 변경하지 않았다. 개발호스트 기존image41개도 보존했다.
+새AMD wheel-only/중앙image의 보정CFG299/217·전체897 SHA·관련348통과는 실제ARM/
+source-S1·GPU 반환/정산·P3 복구 수용이 아니다. 이 cd861b7d용 빌드 guard는 문서 커밋 뒤
+재생하지 않는다. 다음 실제 ARM 설치/공식 중앙반입은 새HEAD/current·권한/UID/boot/
+parent/Secret·기존 설치 영향과 정확 산출물 해시를 대조한다. 보존35DB·SQL001..064/lock/
+원본11/동결45·역사Raw/Gap·Unknown/Credit/slot을 유지하며 첫 배포판은 미완료다.
+
+## 이력 — CFG 보정의 실제 비장착 수락·설치본과 분리
 
 [보정 결과](../../evidence/context-verifier-cfg-correction-2026-10-24.json)와
 [원인·다음 개발/시험](../../design/context-unattached-verifier.md)을 먼저 확인한다.

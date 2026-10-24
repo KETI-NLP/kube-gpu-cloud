@@ -1,6 +1,14 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
-## v0.829 후속 현재 — resolver CFG 보정·실제27map/14program 수락
+## v0.829 후속 현재 — CFG 보정 공급물 준비·실제 공급 수용 남음
+
+[산출물·검증 경계·다음 작업](../../design/context-cfg-offline-supply.md) · [검증](../../evidence/context-cfg-offline-supply-2026-10-24.json).
+
+제품1모듈이 달라진 최신897/209b6e2e의 공식wheel7·AMD/ARM V6·로컬중앙image9b591ea4를 준비했다. nativeELF6은 동일·최신manifest/전체897 결속·AMD새설치/중앙image 보정CFG2개 수용·기존image41개 보존이다. 같은4204 SHA/8전체파일348수집·실행·통과/1044phase·전체전수/새PG/새제품·TEST수정0이다. ARM실행·실제새host설치/클러스터반입/제품전환/source-S1/GPU정산0이다.
+
+**다음 필수 P1-O3/R2:** 새HEAD/current 권한·UID·boot/parent/Secret·기존 설치·영향 대조 후 정확 ARM 캡슐의 새prefix209b6e2e 비활성 설치·보정CFG/전체897/CLI/native·자기UID 정리를 수용한다. 새 중앙image는 공식 반입/CPU/역할·데이터 보존/CAS가 남는다. 기존0fabe6c6/중앙3912a4e0는 보정 전이며 완료 옛 공급을 반복하지 않는다. 이후 같은 실제 사용자/source/S1/Raw/archive/headACK/유실·재전송·재시작/current와 적격 독립 allocation/backing/공유·위임/deferred/GSP/end/fence·비영GPU 중앙정산/다중노드→동일P2→P3 무결성/공동복구/RPO-RTO/최종전수/RC다. **첫 배포판 미완료**다.
+
+## v0.829 후속 이력 — resolver CFG 보정·실제27map/14program 수락
 
 [원인·구현·증거 경계](../../design/context-unattached-verifier.md) · [검증](../../evidence/context-verifier-cfg-correction-2026-10-24.json).
 

@@ -3,6 +3,10 @@
 2026-10-24 · v0.829 / schema064 · 기준 cda893c3.
 [검증](../evidence/context-unattached-verifier-2026-10-24.json).
 
+후속 [정확 CFG 보정 공급물 준비](context-cfg-offline-supply.md)는 완료했다.
+새897/209b6e2e·중앙image9b591ea4는 개발호스트 준비/로컬 검증이며 실제 ARM 설치·
+클러스터 반입/중앙 전환은 아직0이다. 아래 보정 뒤의 공급 준비 계획은 이 후속 자료를 우선한다.
+
 ## 후속 현재 — 도달 불가 점프 보정과 실제14개 수락
 
 [보정 검증](../evidence/context-verifier-cfg-correction-2026-10-24.json) · 기준83e91025/4203 SHA.
