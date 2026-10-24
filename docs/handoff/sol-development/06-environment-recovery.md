@@ -1,6 +1,14 @@
 # 06 — 환경·보존·실제 시험·장애 복구 인계
 
-## v0.829 후속 현재 — 같은39의 저장소 collector·명시41 해석 / 관련868 통과
+## v0.829 후속 현재 — 비활성64 고정 검증 함수 / 관련375 통과·실제 장착0
+
+[구현·검증·전달 승인 경계·다음 작업](../../design/client-storage-inactive-qualification.md) · [검증](../../evidence/client-storage-inactive-qualification-2026-10-24.json).
+
+현재 같은 Spark/helper UID/boot/Ready/spec/image/restart·커널7.0.0-1019-nvidia/driver580.178.04·compiler stat 읽기16명령이 통과했다. 초기 sandbox subject 조회 실패까지 보존해 실제 전체18명령/17 exit0/1 exit1이다. 새15모듈의 root 메모리 전달은 자동 검토가 프로세스 생성 전 차단했고 원격 전달/장착/arm/표본·GPU/source/DB/설치 변경0이다. 원격 전체897 prefix와 새 compiled ABI는 이번에 재검사한 것으로 표시하지 않는다.
+
+로컬 고정 검증 함수/실패·cold-process 시험은 동일4271 SHA·10전체파일375수집/실행/통과(신규34)·1125phase·원래exit0이며 예비33/34·직전868 합산0이다. SQL64/lock/원본11/동결45/역사 Raw/35DB/Unknown·Credit·slot 보존·새PG0이다. 다음은 문서의 정확한173473/173471byte 전달물·같은 helper/목적지 승인→새 current/읽기 사전 검사·단회 비활성64/miss/정리→원래 source/S1/headACK/복구·적격 독립 GSP/backing/end/fence·비영GPU/다중노드·동일P2/P3/최종전수/RC다. 완료62/notrace4/reset 반복0·첫 배포판 미완료다.
+
+## v0.829 후속 이력 — 같은39의 저장소 collector·명시41 해석 / 관련868 통과
 
 [계약·로컬 검증·다음 개발/시험](../../design/rm-client-storage-collector.md) · [검증](../../evidence/rm-client-storage-collector-2026-10-24.json).
 

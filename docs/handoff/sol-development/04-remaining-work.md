@@ -1,6 +1,16 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
-## v0.829 후속 현재 — 같은39의 저장소 collector·명시41 해석 / 관련868 통과
+## v0.829 후속 현재 — 비활성64 고정 검증 함수 / 관련375 통과·실제 장착0
+
+[구현·검증·전달 승인 경계·다음 작업](../../design/client-storage-inactive-qualification.md) · [검증](../../evidence/client-storage-inactive-qualification-2026-10-24.json).
+
+새 고정 내부 함수는 실제 같은39/storage 수집기를1회 열고64link metadata/native arm0·miss·FD 복귀를 검사·정리하며 arm/sample/GPU/source/DB를 호출하지 않는다. 같은4271 SHA·10전체파일 **375수집/375실행/375통과(신규34)**·1125phase·JUnit21.614초·원래exit0·정적4통과다. 예비33/34·직전868은 합산0이며 실제 로컬 cold process도 이전 양성 metadata를 scope/권한으로 채택하지 못한다.
+
+같은 Spark/helper/UID/boot/kernel/driver의 읽기 확인16명령은 통과했다. 최초 sandbox subject 조회1실패를 포함한 실제 기록은18명령/17 exit0/1 exit1이다. **새15모듈을 원격 root 메모리에 전달하는 단계는 전체 payload/목적지의 명시 승인 확인 부족으로 자동 검토가 프로세스 생성 전 거절**했다. 우회/재시도·원격 코드 전달/새 장착0이며 기존62 단회 승인을 확대하지 않았다. 상세 문서의173473/173471byte 두 전달물과 SHA/동일 helper·45초·무설치/비활성 경계를 고정했다.
+
+**다음 P1-O3/R2:** 정확한 전달물/목적지 승인→새 current/같은 코드·사전 읽기→새64 단회 비활성 link/miss/자기 정리·FD 복귀다. 같은 실제 source/S1/Raw/archive/headACK/재시작/current·deferred GSP/독립 backing/end/fence·기존 중앙 비영GPU/다중노드·동일P2/P3/최종전수/RC는 필수 잔여다. 보존35DB/SQL64/lock/원본11/동결45/역사 Raw/Unknown·Credit·slot 유지·새PG/설치/62/notrace4/reset 반복0·첫 배포판 미완료다.
+
+## v0.829 후속 이력 — 같은39의 저장소 collector·명시41 해석 / 관련868 통과
 
 [계약·로컬 검증·다음 개발/시험](../../design/rm-client-storage-collector.md) · [검증](../../evidence/rm-client-storage-collector-2026-10-24.json).
 

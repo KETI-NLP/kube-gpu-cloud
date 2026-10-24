@@ -1,6 +1,14 @@
 # 03 — 코드·시험 수정 위치 지도
 
-## v0.829 후속 현재 — 저장소 collector/41 해석의 코드·시험
+## v0.829 후속 현재 — 고정 비활성64 검증 함수와 전달 경계
+
+[검증 함수](../../../scripts/runtime_client_storage_qualification.py) · [신규34 시험](../../../tests/test_runtime_client_storage_qualification.py) · [계약·현재 승인 차이](../../design/client-storage-inactive-qualification.md) · [검증](../../evidence/client-storage-inactive-qualification-2026-10-24.json).
+
+기존 같은39/storage capture1회를 사용해64 metadata/native arm0/miss와 자기 FD 복귀를 확인한다. arm/seal/sample/boundary/source/DB 경로는 호출하지 않는다. 같은4271 SHA·관련10전체파일375수집/실행/통과·1125phase·원래exit0·정적4통과다. 원격15모듈 전달은 자동 검토가 명시 payload/목적지 승인 확인 부족으로 생성 전 차단했으며 실제 새 장착0·우회0이다.
+
+다음 P1-O3/R2는 상세 문서의 두 고정 전달물과 같은 helper/비활성45초 범위 승인→새 current/사전 검사·단회64/miss/자기 정리다. 이어 전향적 같은 source/S1/Raw/headACK/복구·적격 독립 GSP/backing/end/fence·기존 중앙 비영GPU/다중노드·동일P2/P3/최종전수/RC가 남는다. 새 권위/회계기·완료62/notrace4/reset 반복·Unknown 우회0·첫 배포판 미완료다.
+
+## v0.829 후속 이력 — 저장소 collector/41 해석의 코드·시험
 
 [계약·시험·다음 작업](../../design/rm-client-storage-collector.md) · [검증](../../evidence/rm-client-storage-collector-2026-10-24.json).
 

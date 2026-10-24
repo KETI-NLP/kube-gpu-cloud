@@ -1,6 +1,14 @@
 # GPT-5.6-Sol High 개발 인계서
 
-## v0.829 후속 현재 — 같은39의 저장소 collector·명시41 해석 / 관련868 통과
+## v0.829 후속 현재 — 비활성64 고정 검증 함수 / 관련375 통과·실제 장착0
+
+[구현·검증·전달 승인 경계·다음 작업](../../design/client-storage-inactive-qualification.md) · [검증](../../evidence/client-storage-inactive-qualification-2026-10-24.json).
+
+고정 검증 함수1모듈/TEST1파일을 추가해 같은4271 SHA·10전체파일375수집/실행/통과(신규34)·1125phase·원래exit0·정적4통과다. 실제 읽기 환경 확인16명령은 통과했고, 초기 sandbox 실패를 포함한 전체 실제 기록은18/17 exit0/1 exit1이다. 새15모듈의 원격 root 메모리 전달은 전체 payload/목적지 명시 승인 확인 부족으로 자동 검토가 프로세스 생성 전에 거절했다. 실제 전달/새64 장착은0회이며 완료62 승인을 확대하거나 우회하지 않았다.
+
+다음은 상세 문서의 고정 두 전달물/같은 helper·45초·비활성/무설치 범위 승인→새 current/사전 검사·단회64 link/miss/소유 정리다. 같은 실제 source/S1/headACK/복구·독립 GSP/backing/end/fence·비영GPU/다중노드·동일P2/P3/최종전수/RC는 필수 잔여다. 예비/과거 합산·Unknown/옛 Gap 우회·62/notrace4/reset 반복0·첫 배포판 미완료다.
+
+## v0.829 후속 이력 — 같은39의 저장소 collector·명시41 해석 / 관련868 통과
 
 [계약·로컬 검증·다음 개발/시험](../../design/rm-client-storage-collector.md) · [검증](../../evidence/rm-client-storage-collector-2026-10-24.json).
 

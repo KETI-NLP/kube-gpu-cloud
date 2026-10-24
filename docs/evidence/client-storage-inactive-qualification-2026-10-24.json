@@ -1,0 +1,87 @@
+{
+  "date": "2026-10-24",
+  "baseline": "b21d3b12",
+  "schema": "064",
+  "implementation": {
+    "fixed_internal_qualification_module": true,
+    "original_same39_storage_capture_not_synthetic_loader": true,
+    "expected_links": 64,
+    "original_getter_not_duplicated": true,
+    "additional_storage_maps": 6,
+    "additional_global_links": 2,
+    "additional_owned_FDs_expected": 12,
+    "arm_seal_sample_boundary_calls": 0,
+    "source_or_accounting_authority": false
+  },
+  "related": {
+    "whole_files": 10,
+    "collected": 375,
+    "executed": 375,
+    "passed": 375,
+    "new_cases": 34,
+    "phases": 1125,
+    "JUnit_seconds": 21.614,
+    "warnings": 2,
+    "exit": 0
+  },
+  "pytest_wall_seconds": 24.63,
+  "stable_source_files": 4271,
+  "preparatory_passed_not_added": [
+    33,
+    34
+  ],
+  "static_commands_exit0": 4,
+  "actual_environment": {
+    "recorded_commands": 18,
+    "exit0": 17,
+    "exit1": 1,
+    "readonly_successful_guard_commands": 16,
+    "subject": "user-25cp2",
+    "node": "spark-6bd6",
+    "kernel": "7.0.0-1019-nvidia",
+    "driver": "580.178.04",
+    "prefix_payload_897_or_new_compiled_ABI_reverified_this_turn": false
+  },
+  "remote_transfer": {
+    "blocked_by_auto_review": true,
+    "reason": "complete changed 15-module source payload and root destination require explicit approval",
+    "process_created": false,
+    "attempts": 0,
+    "bypassed_or_retried": false
+  },
+  "pending": {
+    "modules": 15,
+    "current_payload_files": 906,
+    "unchanged_installed_payload_files": 897,
+    "preflight": {
+      "wire_bytes": 173473,
+      "wire_sha256": "0212f5fbcc29cc9bafc7a89cb8b08195e433d59b1ea6dfd29d7fe79425839eea"
+    },
+    "qualification": {
+      "wire_bytes": 173471,
+      "wire_sha256": "4d4294ef9dbc041d897fea008c4e60b2fe4892db2673deb1a4f680a26778d5e6"
+    },
+    "host_code_sha256": "2aab2b88a784baea1d43a84617a3d0e5e95f58b3007631994881596540b26b31",
+    "qualification_code_sha256": "053be93f33d8fb2c83b5d44829a6bbd6ac231640ead7641811a054818fc1f248",
+    "helper": "gpu-operator/nvidia-container-toolkit-daemonset-jg55w",
+    "helper_uid": "5a209c69-1b17-49fe-bf2c-6e3d564e8750",
+    "boot": "1c87abbf-9d3a-4f78-b1d1-1a8e79b0b525",
+    "qualification_attempts_authorized": 0,
+    "approval_received": false,
+    "bounded_probe_seconds": 45
+  },
+  "actual_remote_new_code_or_attached_collector": false,
+  "actual_sensor_restart_or_kernel_concurrency": false,
+  "actual_GPU_source_DB_install_or_node_changes": false,
+  "new_tmp_PostgreSQL": 0,
+  "old62_failed_notrace4_or_reset_repeat": false,
+  "new_authority_accountant_SQL_or_old_Raw_backfill": false,
+  "whole_project_regression": false,
+  "audit": {
+    "path": "/tmp/gp-storage-links.WEurZdb8/audit-result.json",
+    "sha256": "adb90347351e85c7869b90d83570fbcbcb392cc362d93a173309c52c764ed551",
+    "references": 63
+  },
+  "next": "P1-O3/R2 exact payload/destination approval, current identity and same frozen payload guard, one inactive new64 link/miss/owned cleanup; same-user/source/S1/Raw/archive/headACK/restart/current, independent GSP/backing/end/fence and central nonzero GPU/multinode; same P2/P3 and final regression/RC",
+  "first_release_complete": false
+}
