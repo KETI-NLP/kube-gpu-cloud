@@ -17,6 +17,7 @@ BLACKLIST = "0xffff000040000000-0xffff000040000100 unrelated\n"
 
 def metadata(monkeypatch, symbols=SYMBOLS, blacklist=BLACKLIST, current=lambda: None):
     reads = []
+    monkeypatch.setattr(m, "_perf_sites", lambda: False)
 
     def path(name):
         assert name in {"/proc/kallsyms", "/sys/kernel/debug/kprobes/blacklist"}
@@ -31,7 +32,12 @@ def metadata(monkeypatch, symbols=SYMBOLS, blacklist=BLACKLIST, current=lambda: 
 
 def test_ftrace_absence_is_not_kprobe_denial_and_addresses_never_escape(monkeypatch):
     value, reads = metadata(monkeypatch)
-    assert value == dict(functions=m.FUNCTIONS, blacklist_rows=1, registration_proven=False)
+    assert value == dict(
+        functions=m.FUNCTIONS,
+        blacklist_rows=1,
+        perf_notrace_protected=False,
+        registration_proven=False,
+    )
     assert len(reads) == 2 and "ffff" not in repr(value)
     assert tuple(s[:-1].decode() for s in program.SYMBOLS) == m.FUNCTIONS
 
@@ -199,3 +205,85 @@ def test_only_closed_client_trace_overrides_default_ftrace_policy(monkeypatch):
 
     with pytest.raises(ValueError):
         object.__new__(Other).validate_functions()
+
+
+@pytest.mark.parametrize("dynamic", [True, False])
+@pytest.mark.parametrize("notrace", [True, False])
+def test_perf_notrace_policy_is_not_core_kprobe_blacklist(dynamic, notrace):
+    text = "\n".join(
+        key + "=y" if value else "# " + key + " is not set"
+        for key, value in (
+            ("CONFIG_DYNAMIC_FTRACE", dynamic),
+            ("CONFIG_KPROBE_EVENTS_ON_NOTRACE", notrace),
+        )
+    )
+    assert m._perf_notrace_policy(text) is (dynamic and not notrace)
+
+
+@pytest.mark.parametrize(
+    "text",
+    [
+        "",
+        "CONFIG_DYNAMIC_FTRACE=y\n",
+        "CONFIG_DYNAMIC_FTRACE=y\nCONFIG_KPROBE_EVENTS_ON_NOTRACE=m\n",
+        "CONFIG_DYNAMIC_FTRACE=y\nCONFIG_DYNAMIC_FTRACE=n\nCONFIG_KPROBE_EVENTS_ON_NOTRACE=y\n",
+        "CONFIG_DYNAMIC_FTRACE=y\nCONFIG_KPROBE_EVENTS_ON_NOTRACE=y \n",
+        "CONFIG_DYNAMIC_FTRACE=\nCONFIG_KPROBE_EVENTS_ON_NOTRACE=y\n",
+    ],
+)
+def test_missing_ambiguous_or_unknown_config_is_not_permission(text):
+    with pytest.raises(ValueError):
+        m._perf_notrace_policy(text)
+
+
+@pytest.mark.parametrize(
+    "listing,accepted",
+    [
+        ("", False),
+        ("serverAllocClient [nvidia]\n", False),
+        ("serverAllocClient [other]\nserverFreeResourceTree [nvidia]\n", False),
+        (
+            "serverAllocClient [nvidia]\nserverAllocClient [nvidia]\nserverFreeResourceTree [nvidia]\n",
+            False,
+        ),
+        ("serverAllocClient [nvidia]\nserverFreeResourceTree [nvidia]\n", True),
+    ],
+)
+def test_protected_perf_requires_exact_ftrace_sites_before_private_address_reads(
+    monkeypatch, listing, accepted
+):
+    def verified(path, digest):
+        assert (path, digest) == (m.PERF_CONFIG, m.PERF_CONFIG_SHA256)
+        return "CONFIG_DYNAMIC_FTRACE=y\n# CONFIG_KPROBE_EVENTS_ON_NOTRACE is not set\n"
+
+    def path(name):
+        assert name == "/sys/kernel/tracing/available_filter_functions"
+        return SimpleNamespace(open=lambda: io.StringIO(listing))
+
+    monkeypatch.setattr(m, "_verified", verified)
+    monkeypatch.setattr(m, "Path", path)
+    if accepted:
+        assert m._perf_sites() is True
+    else:
+        with pytest.raises(ValueError, match="^RMClientPerfNotraceProtected$"):
+            m.kprobe_sites(lambda: None)
+
+
+def test_unprotected_perf_still_needs_pinned_config_but_no_ftrace_lookup(monkeypatch):
+    def verified(path, digest):
+        assert (path, digest) == (m.PERF_CONFIG, m.PERF_CONFIG_SHA256)
+        return "CONFIG_DYNAMIC_FTRACE=y\nCONFIG_KPROBE_EVENTS_ON_NOTRACE=y\n"
+
+    monkeypatch.setattr(m, "_verified", verified)
+    monkeypatch.setattr(m, "Path", lambda _: pytest.fail("unneeded ftrace lookup"))
+    assert m._perf_sites() is False
+
+
+def test_config_hash_failure_not_replaced_by_symbol_or_old_listing(monkeypatch):
+    def reject(path, digest):
+        raise ValueError("TEST changed config")
+
+    monkeypatch.setattr(m, "_verified", reject)
+    monkeypatch.setattr(m, "Path", lambda _: pytest.fail("lookup after config rejection"))
+    with pytest.raises(ValueError, match="TEST changed config"):
+        m.kprobe_sites(lambda: None)

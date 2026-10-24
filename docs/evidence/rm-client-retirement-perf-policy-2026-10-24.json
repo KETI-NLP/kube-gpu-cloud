@@ -1,0 +1,22 @@
+{
+  "date": "2026-10-24",
+  "baseline": "121f236e",
+  "schema": "064",
+  "related": {"whole_files": 17, "collected": 558, "executed": 558, "passed": 558, "new_cases": 26, "phases": 1674, "JUnit_seconds": 129.607, "warnings": 2, "exit": 0},
+  "stable_source_files": 4252,
+  "static_commands_exit0": 4,
+  "preparatory_collections_not_added": [8, 202, 203],
+  "actual_registration": {"planned_links": 4, "maps_created": 9, "programs_loaded_before_stop": 1, "failed_stage": "perf-open", "errno": 22, "links_created": 0, "coverage_not_reached": true, "elapsed_seconds": 0.177, "own_FDs_closed": 10, "own_FDs_restored": true, "same_boot_and_identity": true, "target_residual_kprobes": 0, "synthetic_zero_native_maps": true, "no_update_or_arm_path": true},
+  "actual_kernel_policy": {"CONFIG_DYNAMIC_FTRACE": "y", "CONFIG_KPROBE_EVENTS_ON_NOTRACE": false, "config_sha256": "2f1e5c968baa001a34c47bf95dcf2b0b83e0cc93228c809637ef8035c5f50e23", "exact_notrace_refusal_message_count": 1, "raw_logs_or_addresses_exported": false},
+  "corrected_product_preflight": {"public_functions": 7, "sha256": "a9c4a567f6b4b761dc7b4a779aa483ba95a507f12df677e301f14ad32c1dc0f1", "rejected_before_BPF": true, "reason": "RMClientPerfNotraceProtected", "own_FDs_restored": true, "installed": false},
+  "candidate_ftrace_names_checked": 13,
+  "existing_OS_carriers_listed": 7,
+  "actual_external_command_records_exit0_exit1": [90, 89, 1],
+  "actual_four_links_miss_JIT_or_66link_acceptance": false,
+  "actual_original_source_S1_Raw_GPU_DB_Unknown_or_accounting_work": false,
+  "kernel_protection_bypass_build_install_rollout_reset_or_old62_repeat": false,
+  "old_Raw_backfill_SQL_lock_change_or_whole_project_regression": false,
+  "audit": {"path": "/tmp/gp-client-links.frCswYAZ/audit-result.json", "sha256": "8636631ae85b406b3a5f152b26e55839f132cb49b9cf7d044ce90678d512e5b0", "references": 146},
+  "next": "P1-O3/R2 same original client generation through existing traceable OS carriers and pinned public/compiled callsites, failure/race/reuse/gap tests; qualified source/S1/Raw/headACK/current, independent backing/end/fence, central nonzero GPU/multinode, same P2/P3 and final regression",
+  "first_release_complete": false
+}

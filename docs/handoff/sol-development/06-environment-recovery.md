@@ -1,6 +1,12 @@
 # 06 — 환경·보존·실제 시험·장애 복구 인계
 
-## v0.829 후속 현재 — 실제 ARM C16·비장착4 verifier 수용 / 관련532 통과
+## v0.829 후속 현재 — perf notrace 실제 원인 확인·생성 전 거절 보정 / 관련558 통과
+
+[현재 환경·실제 효과·다음 개발/시험](../../design/rm-client-retirement-perf-policy.md) · [검증](../../evidence/rm-client-retirement-perf-policy-2026-10-24.json).
+
+같은 Spark/helper UID/boot/spec/image/권한의 새4 등록은 perf EINVAL22/link0·자기 FD10 정리·잔존 probe0이다. 현재 kernel config의 DYNAMIC_FTRACE=y/ON_NOTRACE=n과 정확한 거절 메시지를 확인해 보정했다. 고정 config SHA로 전체39 생성 전 거절을 같은 helper에서 실행했고 kernel/driver/서비스/설정·보호 해제/설치/62/reset 반복0이다. 동일4252 SHA·17전체파일558수집/실행/통과(신규26)·1674phase·원래exit0·예비/과거 합산0, 실제90/89 exit0/1 read-only helper 실패는 별도 보존이다. SQL64/lock/원본11/동결45/역사 Raw/Gap/35DB와 prefix3d7913d9/중앙9b591ea4는 그대로다. 다음은 기존 OS carrier7의 원래 client generation·지연 target free/GSP producer/실패·경쟁·재사용·누락→적격 source/S1/headACK/current·독립 backing/end/fence·중앙 비영GPU/다중노드·동일P2/P3/최종전수/RC이며 첫 배포판 미완료다.
+
+## v0.829 후속 이력 — 실제 ARM C16·비장착4 verifier 수용 / 관련532 통과
 
 [현재 환경·실제 효과·다음 개발/시험](../../design/rm-client-retirement-arm-qualification.md) · [검증](../../evidence/rm-client-retirement-arm-qualification-2026-10-24.json).
 

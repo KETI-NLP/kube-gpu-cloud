@@ -386,6 +386,25 @@ def test_sealed_original_native_map_does_not_admit_or_mutate_late_events(stage):
     assert v.get(v.STATE + 32) == 0
 
 
+@pytest.mark.parametrize("kind", m.KINDS)
+@pytest.mark.parametrize("state", ["zero-map", "same-scope-unarmed"])
+def test_inactive_registration_guard_has_no_parameter_reads_or_map_mutations(kind, state):
+    # The standalone registration qualification uses its OWN zero native maps,
+    # not an original user/source. No live activation or authority is implied.
+    from gpu_platform_agent.rm_dispatch_windows import STATE_BYTES, initial_state
+
+    v = VM()
+    v.write(v.STATE, bytes(STATE_BYTES) if state == "zero-map" else initial_state(v.scope))
+    before = (v.read(v.STATE, STATE_BYTES), v.counts(), v.birth_row(), v.attempt())
+    private = {fd: dict(v.task_hashes[fd][0]) for fd in (62, 63, 64)}
+    v.helpers.clear()
+    v.reads.clear()
+    assert v.event_client(kind) == 0
+    assert v.helpers == [1] and v.reads == []  # native lookup ONLY, before any argument read
+    assert (v.read(v.STATE, STATE_BYTES), v.counts(), v.birth_row(), v.attempt()) == before
+    assert {fd: v.task_hashes[fd][0] for fd in private} == private
+
+
 def test_generated_extra_frames_conform_to_local_decoder_without_new_authority():
     # Original 31 frames remain a SYNTHETIC decoder fixture. Only the NEW
     # three frames below come from this generated-bytecode VM; no live join.

@@ -1,6 +1,12 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
-## v0.829 후속 현재 — 실제 ARM C16·비장착4 verifier 수용 / 관련532 통과
+## v0.829 후속 현재 — perf notrace 실제 원인 확인·생성 전 거절 보정 / 관련558 통과
+
+[실제 실패·보정·다음 개발/시험](../../design/rm-client-retirement-perf-policy.md) · [검증](../../evidence/rm-client-retirement-perf-policy-2026-10-24.json).
+
+새4 등록은 perf EINVAL22/link0으로 중단·자기 FD10 정리·잔존 probe0이다. 현재 config/거절 메시지로 perf notrace 보호를 확인했고 직전 ftrace 판단의 누락을 고정 config SHA·생성 전 거절로 보정했다. 동일4252 SHA·17전체파일558수집/실행/통과(신규26)·1674phase·원래exit0·정적4통과·예비/과거 합산0이다. 실제90/89 exit0/1 read-only helper 실패는 별도 보존하며 등록/physical 수용이 아니다. 다음 P1-O3/R2는 같은4 재시도 대신 기존 OS carrier7/공개 compiled callsite의 같은 client generation·target deferred free/GSP producer와 실패/경쟁/재사용/누락→적격 source/S1/Raw/headACK/current·독립 backing/end/fence·기존 중앙 비영GPU/다중노드→동일P2/P3/최종전수/RC다. 보호 해제/Unknown/옛 Gap 우회0·첫 배포판 미완료다.
+
+## v0.829 후속 이력 — 실제 ARM C16·비장착4 verifier 수용 / 관련532 통과
 
 [범위·사전조건 보정·다음 개발/시험](../../design/rm-client-retirement-arm-qualification.md) · [검증](../../evidence/rm-client-retirement-arm-qualification-2026-10-24.json).
 

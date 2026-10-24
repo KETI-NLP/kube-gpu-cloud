@@ -43,16 +43,53 @@ FREE_FLAGS_OFFSET, FREE_STATUS_OFFSET = dict(FREE_FIELDS)["freeFlags"], dict(FRE
 ASSERTIONS = 16
 COMPILER_ARGS = ("-std=c11", "-Werror", "-nostdinc", "-fsyntax-only", "-x", "c", "-")
 FUNCTIONS = ("serverAllocClient", "serverFreeResourceTree")
+PERF_CONFIG = "/boot/config-7.0.0-1019-nvidia"
+PERF_CONFIG_SHA256 = "2f1e5c968baa001a34c47bf95dcf2b0b83e0cc93228c809637ef8035c5f50e23"
+
+
+def _perf_notrace_policy(text):
+    """Perf events have an additional notrace policy beyond core kprobes.
+
+    Parse only hash-pinned config in production. Missing/ambiguous policy is
+    NOT permission. No caller flag, address/offset or kernel setting fallback.
+    """
+    values = {}
+    for key in ("CONFIG_DYNAMIC_FTRACE", "CONFIG_KPROBE_EVENTS_ON_NOTRACE"):
+        rows = [
+            row
+            for row in text.splitlines()
+            if row.startswith(key + "=") or row == "# " + key + " is not set"
+        ]
+        check(len(rows) == 1 and rows[0] in {key + "=y", key + "=n", "# " + key + " is not set"})
+        values[key] = rows[0] == key + "=y"
+    return values["CONFIG_DYNAMIC_FTRACE"] and not values["CONFIG_KPROBE_EVENTS_ON_NOTRACE"]
+
+
+def _perf_sites():
+    protected = _perf_notrace_policy(_verified(PERF_CONFIG, PERF_CONFIG_SHA256))
+    if protected:
+        found: dict[str, list[list[str]]] = {name: [] for name in FUNCTIONS}
+        with Path("/sys/kernel/tracing/available_filter_functions").open() as stream:
+            for i, line in enumerate(stream):
+                check(i < 2_000_000 and len(line) < 4096)
+                fields = line.split()
+                if fields and fields[0] in found:
+                    found[fields[0]].append(fields[1:])
+        if not all(rows == [["[nvidia]"]] for rows in found.values()):
+            raise ValueError("RMClientPerfNotraceProtected")
+    return protected
 
 
 def kprobe_sites(current):
     """Private address/blacklist preflight, NOT successful probe registration.
 
-    These PUBLIC functions need not be in ftrace's available_filter_functions.
+    Core kprobes and perf-event policy are separate. Respect BOTH, including
+    ftrace membership when the pinned kernel protects notrace functions.
     Exact compiled/loaded build pin is the caller's additional prerequisite.
     Never return addresses or let caller choose another function/offset.
     """
     check(current() is None)
+    protected = _perf_sites()
     found: dict[str, list[int]] = {name: [] for name in FUNCTIONS}
     with Path("/proc/kallsyms").open() as stream:
         for i, line in enumerate(stream):
@@ -77,7 +114,12 @@ def kprobe_sites(current):
             check(not any(start <= address < end for rows in found.values() for address in rows))
             count += 1
     check(count > 0 and current() is None)
-    return dict(functions=FUNCTIONS, blacklist_rows=count, registration_proven=False)
+    return dict(
+        functions=FUNCTIONS,
+        blacklist_rows=count,
+        perf_notrace_protected=protected,
+        registration_proven=False,
+    )
 
 
 def _verified(path, digest):

@@ -3,6 +3,8 @@
 2026-10-24 · v0.829 후속 / schema064 · 기준 `ae193e7114ccc2bb7d7a888f6222f22bef9b4b38`.
 [검증](../evidence/rm-client-retirement-arm-qualification-2026-10-24.json) · [수집기](rm-client-retirement-collector.md) · [현재 상태](status.md).
 
+후속 [실제 perf 등록/정책 보정](rm-client-retirement-perf-policy.md)에서 이 kernel의 notrace 보호·EINVAL22를 확인했다. 아래는 당시 ARM/비장착 범위의 이력이며, ftrace 제한 제거 판단에는 perf 정책 조건이 빠져 있었다. 등록 성공이나 현재 source 수용으로 해석하지 않는다.
+
 ## 실제 대상·효과와 결과
 
 현재 Rancher subject·cluster/system/product namespace UID·Spark node/helper UID·boot·Ready·helper spec/image/restart와 기존 hostPID/read-only host root 권한을 전후 대조했다. 대상은 기존 `spark-6bd6`/`gpu-operator` helper다. driver580.178.04·kernel7.0.0-1019-nvidia·공개 배포 module SHA/loaded build ID·srcversion과 ARM GCC13도 확인했다. 새 kubeconfig/RBAC/Pod/Secret/PVC·mount·노드 설정·서비스·OS/driver 변경은 없다. 비밀 값·커널 주소·관측 원문을 출력/커밋하지 않았다.

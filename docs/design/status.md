@@ -1,4 +1,14 @@
-# v0.829 후속 현재 — 실제 ARM C16·비장착4 verifier 수용 / 관련532 통과
+# v0.829 후속 현재 — perf notrace 실제 원인 확인·생성 전 거절 보정 / 관련558 통과
+
+[실제 실패·보정·다음 개발/시험](rm-client-retirement-perf-policy.md) · [검증](../evidence/rm-client-retirement-perf-policy-2026-10-24.json).
+
+같은 Spark/helper의 새 public4 등록은 첫 return의 **perf EINVAL22·link0**으로 중단했다. 소유 map9/program1/FD10을 정리·FD/UID/boot 복귀·잔존 probe0을 확인했다. 실제 config와 notrace 거절 메시지로 원인을 확인했으며 RBAC/노드/GPU 모델 문제로 추정하지 않는다. 직전의 ftrace 제한 제거 판단에 **perf notrace 보호 조건이 빠졌음**을 바로잡고, 고정 config SHA·정확한 목록 검사로 전체39의 생성 전 거절을 구현·같은 helper에서 확인했다. 보호 해제/주소·offset 우회/설치/62 반복0이다.
+
+동일4252 SHA·17전체파일 **558수집/558실행/558통과(신규26)**·1674phase·JUnit129.607초·원래exit0·정적4통과다. 예비8/202/203·과거 수는 합산0, 실제90명령/89 exit0/1 read-only helper 실패는 별도 기록했다. 실제4link/miss/JIT·원래 source/S1/Raw/GPU/DB/정산·전수 수용은 아니다.
+
+**다음 P1-O3/R2:** 같은 notrace4 재시도 대신 추적 가능한 기존 OS carrier7과 공개/compiled callsite에서 원래 client 생성 신원→지연 worker target free/GSP의 등가 계약·producer·실패/경쟁/재사용/누락을 구현한다. 원래39 보존·새3의0 채움/단순 PID join 금지, 적격 producer 뒤 같은 실제 source/S1/Raw/archive/headACK/current·독립 backing/end/fence·기존 중앙 비영GPU/다중노드→동일P2/P3/최종전수/RC는 모두 필수 잔여다. Unknown/옛 Gap 우회0·첫 배포판 미완료다.
+
+# v0.829 후속 이력 — 실제 ARM C16·비장착4 verifier 수용 / 관련532 통과
 
 [실제 범위·ftrace 사전조건 보정·다음 개발/시험](rm-client-retirement-arm-qualification.md) · [검증](../evidence/rm-client-retirement-arm-qualification-2026-10-24.json).
 

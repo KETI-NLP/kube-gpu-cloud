@@ -408,6 +408,34 @@ def test_precondition_or_partial_install_failure_cleans_only_started_layers(monk
         v.__enter__()
 
 
+def test_actual_perf_notrace_policy_rejects_before_even_original39_side_effects(monkeypatch):
+    original = m._abi
+    v, events = composed(monkeypatch)
+    monkeypatch.setattr(m, "_abi", original)
+    checked = []
+    monkeypatch.setattr(m, "_compiled_profile", lambda _: checked.append("compiled"))
+    monkeypatch.setattr(m.platform, "machine", lambda: "aarch64")
+    monkeypatch.setattr(m, "Path", lambda _: SimpleNamespace(read_text=lambda: "580.178.04"))
+    monkeypatch.setattr(
+        m.abi,
+        "_verified",
+        lambda path, digest: (
+            "CONFIG_DYNAMIC_FTRACE=y\n# CONFIG_KPROBE_EVENTS_ON_NOTRACE is not set\n"
+        ),
+    )
+
+    def path(name):
+        assert name == "/sys/kernel/tracing/available_filter_functions"
+        return SimpleNamespace(open=lambda: io.StringIO(""))
+
+    monkeypatch.setattr(m.abi, "Path", path)
+    with pytest.raises(ValueError, match="^RMClientPerfNotraceProtected$"):
+        v.__enter__()
+    assert checked == ["compiled"] and events == [] and v.closed
+    with pytest.raises(ValueError):
+        v.__enter__()
+
+
 @pytest.mark.parametrize(
     "listing",
     [
@@ -439,6 +467,7 @@ def test_build_symbol_precondition_not_a_fallback_or_new_ABI_qualification(monke
             )
         ),
     )
+    monkeypatch.setattr(m.abi, "_perf_sites", lambda: False)
     with pytest.raises(ValueError):
         m._abi(lambda: None)
     assert seen == ["compiled"]

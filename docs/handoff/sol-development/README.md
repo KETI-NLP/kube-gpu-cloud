@@ -1,6 +1,12 @@
 # GPT-5.6-Sol High 개발 인계서
 
-## v0.829 후속 현재 — 실제 ARM C16·비장착4 verifier 수용 / 관련532 통과
+## v0.829 후속 현재 — perf notrace 실제 원인 확인·생성 전 거절 보정 / 관련558 통과
+
+[현재 실제/로컬 경계와 다음 개발·시험](../../design/rm-client-retirement-perf-policy.md) · [검증](../../evidence/rm-client-retirement-perf-policy-2026-10-24.json).
+
+Spark 새4 등록은 perf EINVAL22/link0·자기 FD10 정리/잔존0이다. 현재 config/notrace 거절로 직전 사전조건의 누락을 확인해 고정 config SHA·전체39 생성 전 거절로 보정했다. 동일4252 SHA·17전체파일558수집/실행/통과(신규26)·1674phase·원래exit0·예비/과거 합산0이며 실제 등록/source/S1/GPU/DB/정산 수용은 아니다. 다음은 동일4 반복 대신 기존 OS carrier7의 같은 client generation·지연 worker target free/GSP 계약/producer·실패/경쟁/재사용/누락→적격 Raw/headACK/current·독립 backing/end/fence·중앙 비영GPU/다중노드·동일P2/P3/최종전수/RC다. 보호 해제/Unknown/옛 Gap 우회0·첫 배포판 미완료다.
+
+## v0.829 후속 이력 — 실제 ARM C16·비장착4 verifier 수용 / 관련532 통과
 
 [현재 실제/로컬 경계와 다음 필수 개발·시험](../../design/rm-client-retirement-arm-qualification.md) · [검증](../../evidence/rm-client-retirement-arm-qualification-2026-10-24.json).
 
