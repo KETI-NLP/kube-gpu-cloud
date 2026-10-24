@@ -1,6 +1,23 @@
 # 06 — 환경·보존·실제 시험·장애 복구 인계
 
-## 현재 재개 경계 — 새 공급물 보존·실제 설치본은 보정 전
+## 현재 재개 경계 — 보정 ARM 새prefix 보존·임시UID 정리 완료
+
+[실제 설치·정리](../../design/context-cfg-arm-inactive-install.md) · [검증](../../evidence/context-cfg-arm-inactive-install-2026-10-24.json).
+
+Spark의 새prefix209b6e2e/ARM897은 비활성 설치 상태로 보존한다. 자기 Pod/정책 원래UID2개를
+조건부 정리/부재 확인했고 ephemeral 업로드 복사본만 제거했다. 원본캡슐·installer는 개발호스트,
+새prefix/빈stage는 Spark에 남는다. RO helper의 재개방에서 같은device66306/inode11822858/
+root0700·전체SHA/보정CFG·기존34manifest/146parent항목·core5/중앙4Pod/parent/Secret을
+확인했다. source365키/원문·보존35DB 접근·새BPF/장착/daemon/GPU/DB/Unknown 변경0이다.
+관련296통과는 실제source-S1/물리/GPU정산·P3 복구 수용이 아니다.
+
+/tmp/gp-cfg-arm.nIlDIxQr의9de40ab3 guard는 문서 커밋 뒤 재생하지 않는다. 다음 중앙9b591ea4
+공식반입/CPU·역할/보존/CAS는 새HEAD/current와 원래parent/Secret·현재 영향을 대조한다.
+중앙3912a4e0는 아직 보정 전이며 완료 설치/uncordon/RW3·비장착 검증을 반복하지 않는다.
+SQL001..064/lock/원본11/동결45·역사Raw/Gap·Unknown/Credit/slot 보호와 P1→동일P2→P3/
+최종전수/RC 종료 기준을 유지한다.
+
+## 이력 — 새 공급물 보존·실제 설치본은 보정 전
 
 [산출물·다음 실제 공급 조건](../../design/context-cfg-offline-supply.md) · [검증](../../evidence/context-cfg-offline-supply-2026-10-24.json).
 

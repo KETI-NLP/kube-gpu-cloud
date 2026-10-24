@@ -1,0 +1,20 @@
+{
+  "date": "2026-10-24",
+  "verification_commit": "9de40ab3ffe8dc102c4f1949eebb70a6b1cffdf6",
+  "source_files_before_tests_after_actual_same_SHA": 4206,
+  "scope": "One official inactive ARM installation of the corrected CFG capsule in the same approved Spark privilege/mount scope, installed CPU validation and original-UID cleanup",
+  "audit": {"path": "/tmp/gp-cfg-arm.nIlDIxQr/audit-result.json", "sha256": "76f7c0d63f5fbfe75c3723b28aeb8f616eb8f8b9d48608ed6d13b6082ee4b5d0", "references": 529},
+  "inputs": {"ARM_capsule_bytes": 138588160, "ARM_capsule_sha256": "8f22444109688e14c7993a7be274eead35d9ba1d55e2d0ac97ed27e04ba5bbbf", "manifest_sha256": "b8807dc1371ae5f0cfc6ae5dfdb8f867fc576b3948b1d5ddfc274db73f33566d", "installer_sha256": "e5e33a476caaebe0cff7f2b9ab868cda0f94fd7c049a2e4909b4b204d8c182a4", "payload_sha256": "209b6e2e78c767b983c755770918c93e602b49292012b2a48b42899b9b9b9bdb"},
+  "actual": {"node": "spark-6bd6", "node_UID": "3b7cf6ae-2634-45f6-9296-55f72f24035e", "boot": "1c87abbf-9d3a-4f78-b1d1-1a8e79b0b525", "driver": "580.178.04", "installation_attempts": 1, "prefix": "/var/lib/gpu-platform/runtime-pilot-209b6e2e78c767b983c755770918c93e", "prefix_pin": {"device": 66306, "inode": 11822858, "owner": 0, "mode": 16832}, "CLI_commands": 27, "artifact_files_plus_manifest": 46, "payload_files_SHA_verified": 897, "critical_installed_imports": 15, "corrected_resolver_instruction_counts": [299, 217], "corrected_resolver_SHA_and_CFG_reachable": true, "context_frames": 39, "context_bytes": 358992, "old35_37_retained": true, "declared_links_not_attached": 62, "native_version_commands_exit0": 3, "config_dump_exit": 0, "frontend_without_authority_FD_expected_exit": 2, "python_version": "3.12.3", "daemon_or_keys_source_hooks_GPU_started": false},
+  "cleanup": {"pod_UID": "6a19791a-2a87-4b3a-a368-341371d9fcbf", "policy_UID": "cacc0537-9cd3-4f3a-8a4d-681d17c53989", "original_UID_preconditions": true, "both_API_absent": true, "new_prefix_preserved": true, "same_prefix_inode_before_after_cleanup": true, "all_payload_SHA_and_CFG_reopened_after_cleanup": true, "only_ephemeral_upload_copies_removed": true, "original_capsule_and_installer_preserved": true, "retained_stage_empty": true},
+  "preservation": {"old_manifest_count": 34, "old_parent_child_count": 146, "old_metadata_and_manifest_digests_equal": true, "old_all_payload_bytes_rehashed": false, "core5_UID_spec_generation_Ready_equal": true, "original_runtime4_Pod_container_receipts_equal": true, "parent_head": "eb9bc8bea3432b49df527aa58b94b00c4cc0496a99cec00d4c2e84b16deafb0f", "reader_shared_Secret_memory_only_match": true, "raw_secrets_credentials_exported": false, "DB_fingerprint_or_balance_queried": false},
+  "related_tests": {"whole_files": 7, "collected": 296, "executed": 296, "passed": 296, "phase_reports": 888, "JUnit_seconds": "13.683", "original_pytest_exit": 0, "original_driver_exit": 0, "warnings": 2, "whole_project_regression": false, "previous_results_added": false, "new_PostgreSQL_or_SQLite_fixtures": 0},
+  "actual_recorded_commands": {"recorded": 422, "exit0": 422, "failed": 0, "original_operation_terminals_exit0": 12, "preflight_driver_exit": 0},
+  "new_product_TEST_SQL_lock_changes": 0,
+  "new_Ruff_mypy_runs": 0,
+  "new_BPF_attachment_source_S1_GPU_or_accounting_acceptance": false,
+  "source365_key_raw_or_preserved35DB_access": false,
+  "central_image_import_or_rollout": false,
+  "next_ticket": "P1-O3/R2: corrected central image current permission/UID/parent/Secret/roles/impact checks, official node import/CPU then preserving CAS/Ready/API/worker; qualified independent allocation/backing/end/fence plus same-run source/S1/Raw/headACK/recovery and nonzero GPU accounting/multinode, same-install P2 and P3 recovery/RC remain mandatory",
+  "first_release_complete": false
+}

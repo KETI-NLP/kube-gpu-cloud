@@ -1,6 +1,14 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
-## v0.829 후속 현재 — 달라진1모듈만 최신 공급물로 결속
+## v0.829 후속 현재 — 정확 CFG 보정본의 ARM 단회 수용
+
+[실제 수용·다음 개발/시험](context-cfg-arm-inactive-install.md) · [검증](../evidence/context-cfg-arm-inactive-install-2026-10-24.json).
+
+보정1모듈을 포함한897/209b6e2e를 같은 공식installer로 Spark 새prefix에 단회 비활성 설치했다. 보정CFG/전체SHA/CLI/native·자기UID2개 정리·기존34manifest/core5/중앙4Pod 보존을 수용했다. 같은4206 SHA/관련296수집·실행·통과·제품/TEST/회계기/SQL 추가0이며 새BPF/source-S1/GPU정산/전체전수0이다.
+
+다음은 새중앙image9b591ea4의 current/영향 대조와 공식반입/CPU·데이터 보존/CAS 수용이다. 완료ARM/비장착/옛공급을 반복하지 않고 P1 적격독립backend/같은 사용자 정산·다중노드→동일P2→P3 실제 공동복구/무결성/RPO-RTO/최종전수/RC 종료 기준을 유지한다. **첫 배포판 미완료**다.
+
+## v0.829 후속 이력 — 달라진1모듈만 최신 공급물로 결속
 
 [공급 준비·경계·다음 개발/시험](context-cfg-offline-supply.md) · [검증](../evidence/context-cfg-offline-supply-2026-10-24.json).
 

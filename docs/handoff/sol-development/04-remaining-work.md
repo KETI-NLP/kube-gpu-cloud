@@ -1,6 +1,14 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
-## v0.829 후속 현재 — CFG 보정 공급물 준비·실제 공급 수용 남음
+## v0.829 후속 현재 — CFG 보정 ARM 비활성 설치 수용·중앙 공급 남음
+
+[실제 설치·경계·다음 작업](../../design/context-cfg-arm-inactive-install.md) · [검증](../../evidence/context-cfg-arm-inactive-install-2026-10-24.json).
+
+Spark 새prefix209b6e2e의 ARM897/CLI27/전체SHA·보정resolver299/217·native CPU를 수용했다. 임시UID2개 정리 후 같은inode/빈stage·기존34manifest/146parent항목·core5/원래중앙4Pod/parent/Secret 보존이다. 같은4206 SHA/7전체파일296수집·실행·통과/888phase·실제422명령exit0·전체전수/새PG/제품·TEST수정0이다. 실제source-S1/물리/GPU정산 수용0이다.
+
+**다음 필수 P1-O3/R2:** 새중앙image9b591ea4의 current권한/UID/parent/Secret/역할·영향 대조, 공식 노드반입/CPU·데이터 보존/CAS/Ready/API·worker 수용이다. 중앙4개는 아직3912a4e0이며 완료ARM 설치/비장착/옛공급을 반복하지 않는다. 이어 적격 독립 allocation/backing/공유·위임/deferred/GSP/end/fence·같은 실제 사용자/source/S1/Raw/archive/headACK/유실·재전송·재시작/current·비영GPU 중앙정산/다중노드→동일P2→P3 실제 무결성/공동복구/RPO-RTO/최종전수/RC다. **첫 배포판 미완료**다.
+
+## v0.829 후속 이력 — CFG 보정 공급물 준비·실제 공급 수용 남음
 
 [산출물·검증 경계·다음 작업](../../design/context-cfg-offline-supply.md) · [검증](../../evidence/context-cfg-offline-supply-2026-10-24.json).
 

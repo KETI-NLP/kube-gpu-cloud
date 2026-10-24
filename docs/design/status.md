@@ -1,4 +1,14 @@
-# v0.829 후속 현재 — CFG 보정본 offline·중앙 공급 준비 / 관련348 통과
+# v0.829 후속 현재 — CFG 보정본 실제 ARM 비활성 설치·정리 / 관련296 통과
+
+[실제 설치·경계·다음 개발/시험](context-cfg-arm-inactive-install.md) · [검증](../evidence/context-cfg-arm-inactive-install-2026-10-24.json).
+
+정확 ARM897/209b6e2e를 Spark 새prefix에 공식 단회 비활성 설치했다. CLI27·전체artifact/payload SHA·핵심15 import와 보정resolver299/217의 정확SHA/도달성·native CPU 검사를 수용했다. 임시 원래UID2개를 정리하고 같은inode/빈stage·기존34manifest/146parent항목·core5/원래중앙4Pod·parent/Secret 보존을 확인했다. 외부422명령exit0·새BPF/장착/source-S1/GPU/DB/Unknown 변경0이다.
+
+같은4206 SHA의 **7전체파일296수집/296실행/296통과**·888phase·원래exit0/JUnit13.683초·전체전수/새PG/새제품·TEST수정0이다. 이전348/323/260 합산0이며 실제 ARM의 비활성 설치/CPU 수용과 실제 source/물리/GPU정산을 구분한다.
+
+다음 **P1-O3/R2 공급 수용**은 새중앙image9b591ea4의 current 권한/UID/parent/Secret/역할·영향 대조→공식반입/CPU→데이터 보존/CAS/Ready/API·worker다. 중앙4개는 아직3912a4e0·완료ARM/비장착/옛공급 반복0이다. 같은 실제 사용자/source/S1/Raw/headACK/복구와 적격 독립 backing/end/fence·비영GPU 중앙정산/다중노드→동일P2/P3·최종전수/RC가 남아 **첫 배포판 미완료**다.
+
+# v0.829 후속 이력 — CFG 보정본 offline·중앙 공급 준비 / 관련348 통과
 
 [산출물·검증 수준·다음 개발/시험](context-cfg-offline-supply.md) · [검증](../evidence/context-cfg-offline-supply-2026-10-24.json).
 

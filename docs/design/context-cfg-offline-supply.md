@@ -3,6 +3,9 @@
 2026-10-24 · 개발v0.829/schema064 · 빌드 기준 `cd861b7d682873e03ba621d106c4da0cf1172909`.
 [검증](../evidence/context-cfg-offline-supply-2026-10-24.json) · [현재 상태](status.md).
 
+후속 [실제 ARM 비활성 설치·정리](context-cfg-arm-inactive-install.md)는 완료했다.
+중앙image의 공식 노드반입/전환은 아직 남는다. 아래 미설치/다음 ARM 계획은 준비 시점의 이력이다.
+
 ## 변경과 완료 범위
 
 [CFG 보정](context-unattached-verifier.md)의 제품1모듈
