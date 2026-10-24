@@ -1,6 +1,16 @@
 # 03 — 코드·시험 수정 위치 지도
 
-## v0.829 후속 현재 — 진단41의 같은 actor·사용자 구간 / 관련497 통과
+## v0.829 후속 현재 — 같은 사용자41 S1의 TLS relay 종료·복구 / 관련22 통과
+
+[계약·수용 경계·다음 작업](../../design/client-storage-tls-recovery.md) · [검증](../../evidence/client-storage-tls-recovery-2026-10-24.json).
+
+제품 수정0이다. [새8사례](../../../tests/test_client_storage_process_restart.py)는 같은 원래 사용자41 Root/child/storage graph와 S1을 [기존 실제 TLS/CLI 종료 시험](../../../tests/test_mapping_context_process_restart.py)에 연결한다. [기존 ancestry 검사](../../../tests/test_mapping_context_child_s1_delivery.py)는 기본39 타입을 유지하면서 명시41 타입도 검사한다. Raw COMMIT 전에만 새 합성 child lane을 구성하며 저장된 Raw·외부 decode graph는 이식하지 않는다.
+
+첫 relay부터 --verify-archives를 명시하고, 중간 Raw 중앙 COMMIT 후 정확한 TEST relay Popen 자식만 SIGKILL한다. keyless 새 CLI2 경쟁/정상 재개·철회401·CA pin 거절·원문 유실503/동일 원문 복원에서 원래 서명/ACK/receipt/비영 Credit을 보존했다. 같은4285 SHA·관련3전체파일22수집/실행/통과(신규8)·66phase·두 원래exit0·정적3통과다. 초기 옵션 누락1실패·예비1·이전497은 보존·합산0이고 실제 pilot/GPU/source/물리·정산 수용은 아니다.
+
+다음은 [공식 설치 probe](../../../packages/server/src/gpu_platform/entrypoints/release_install_probe.py)의 최신 storage/history/사용자 구간 import·41 profile/mode/frame/무권위 검사를 보완하고 schema062 과거 계약을 보존하는 것이다. 새 offline wheel-only/정확 payload·별도 정확한 승인 범위의 실제64·실제 source/S1/headACK/current/재시작·독립 GSP/backing/end/fence·비영GPU/다중노드→같은P2/P3/최종전수/RC가 남는다. 동결 packet을 최신 전체 release로 올리지 않으며 원격 재시도/62/notrace4/reset 반복0·첫 배포판 미완료다.
+
+## v0.829 후속 이력 — 진단41의 같은 actor·사용자 구간 / 관련497 통과
 
 [계약·시험·다음 작업](../../design/client-storage-user-window.md) · [검증](../../evidence/client-storage-user-window-2026-10-24.json).
 

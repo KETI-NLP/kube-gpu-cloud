@@ -1,6 +1,18 @@
 # 05 — 개발·시험·빌드·증거 기록 실행 안내
 
-## v0.829 후속 현재 — 진단41의 같은 actor·사용자 구간 / 관련497 통과
+## v0.829 후속 현재 — 같은 사용자41 S1의 TLS relay 종료·복구 / 관련22 통과
+
+[복구 계약·초기 반례·다음 개발/시험](../../design/client-storage-tls-recovery.md) · [검증](../../evidence/client-storage-tls-recovery-2026-10-24.json).
+
+고정 TEST3파일의 최종 실행은 `/tmp/gp-storage-tls.HxIOeaNJ/new`의 신규 전체파일8과 legacy의 기존2전체파일14다. 같은4285 source SHA·**3전체파일22수집/22실행/22통과(신규8)**·66 setup/call/teardown 통과·두 pytest/driver exit0·실패/오류/skip0이다. JUnit 합계1729.480초는 병렬 전체 경과 시간이 아니며 pytest wall은700.82/1031.07초다. 경고는 각 실행 기존 FastAPI/Starlette2개다. Ruff check/format·diff 정적3통과이며 제품 변경/새 mypy0·전체 프로젝트 전수/최종 RC가 아니다.
+
+초기2는1통과/1실패·exit1이었다. 기본 ACK 전달 CLI에는 archive 원문 read-back 옵션이 없어 원문 유실 때도 메타데이터 ACK가 진행됐다. 이를 현재 archive 원문 수용이나 물리/정산 권위로 쓰지 않는다. 제품 계약을 풀거나 기본값을 바꾸지 않고, 수용 시험의 공식 CLI는 첫 relay부터 기존 --verify-archives를 명시했다. 수정 확인1은 예비·가산0이며 코드 고정 후 최종22를 다시 수용했다. 원본42참조 감사가 collection/report/JUnit/PID/birth/terminal/source SHA·초기 반례·최종 실행을 결속한다.
+
+원래 Read/Raw COMMIT 전에만 새 합성 child lane을 같은41 표본에 구성한다. 중간 Raw의 실제 중앙 COMMIT 후 응답 전에 정확한 TEST relay 자식만 종료한다. native/OCI/GPU/source는 TEST이며 사용자/GPU/observer/DB·host 서비스 종료나 실제 센서 재시작은 아니다. 부모 SQLite 연결은 exec 전에 닫으며 새 CLI는 signing key/capture/holder 없이 원래 public registration·시험 transport token·pinned CA만 사용한다. source 철회401·잘못된 CA·원문 유실503은 기존 Raw/ACK/receipt/비영 hold를 보존한다. 일시 이동한 archive는 새/tmp fixture의 확인된 원문 한 파일뿐이며 finally에서 같은 bytes로 원복한다.
+
+환경 whitelist/offline Python·loopback TLS·새/tmp PostgreSQL 클래스 fixture만 사용했고 정상 teardown/잔여 pidfile0이다. 보존35DB/.local main·SQL64/lock·원본11/동결45·역사 Raw/Gap·실제 Unknown/Credit/slot·기존 설치물은 변경하지 않는다. 다음은 공식 최신 release import/41 계약·schema062 과거 계약 보존과 offline wheel-only/정확 payload 시험이다. 별도 정확한 승인 범위의 실제64/miss/map-ID/FD 복귀·실제 같은 source/S1/headACK/current/재시작·독립 GSP/backing/end/fence·비영GPU/다중노드→같은P2/P3/최종전수/RC는 남는다. 거절된 원격 전달·62/notrace4/reset 반복0·첫 배포판 미완료다.
+
+## v0.829 후속 이력 — 진단41의 같은 actor·사용자 구간 / 관련497 통과
 
 [실행 계약·실패 이력·다음 개발/시험](../../design/client-storage-user-window.md) · [검증](../../evidence/client-storage-user-window-2026-10-24.json).
 

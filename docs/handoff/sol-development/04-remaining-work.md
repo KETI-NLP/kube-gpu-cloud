@@ -1,6 +1,16 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
-## v0.829 후속 현재 — 진단41의 같은 actor·사용자 구간 / 관련497 통과
+## v0.829 후속 현재 — 같은 사용자41 S1의 TLS relay 종료·복구 / 관련22 통과
+
+[계약·로컬 복구·초기 반례·다음 개발/시험](../../design/client-storage-tls-recovery.md) · [검증](../../evidence/client-storage-tls-recovery-2026-10-24.json).
+
+같은 held-user41 S1의 원래 Root/child mapping/storage graph에서 실제 로컬 TLS relay를 중간 Raw의 중앙 COMMIT 뒤 SIGKILL하고 새 keyless 공식 CLI2개의 경쟁·복구를 수용했다. source 철회401·잘못된 CA pin·archive 원문 유실503/동일 원문 복구를 직접/actor 두 경로8사례로 검증했다. Raw/서명·원래 S1·중앙 receipt·비영 Credit/예약/quota/원장은 보존했다. **native/OCI/GPU/source 입력은 TEST이며 실제 pilot·센서/GPU 재시작·물리/정산 권위는 아니다.**
+
+TEST3파일만 변경·제품/scripts/SQL/lock 변경0이다. 같은4285 SHA·3전체파일 **22수집/22실행/22통과(신규8)**·66phase·두 원래exit0·정적3통과·새/tmpPG 정상 종료/잔여0이다. 초기2의1통과/1실패는 기본 ACK 전달 CLI에 archive read-back 옵션을 빠뜨린 TEST 준비 오류였다. 제품 기본값을 바꾸지 않고 첫 relay부터 기존 `--verify-archives`를 명시해 수정 확인1과 최종22를 분리했다. 초기/예비1·이전497은 합산0이고 과거 ACK를 현재 archive 원문/권위로 올리지 않는다. 동결 감사63/51/97참조·원본11/동결45/35DB·Unknown/Credit/slot 보존·실제 원격/BPF/GPU/source/설치·완료62/notrace4/reset 반복0이다.
+
+**다음 P1-O3/R2 공급 준비:** 현재 공식 driver 중심42 import probe에서 빠진 새 storage/history/사용자 구간의 설치 import·명시41 profile/mode/frame/무권위 검사를 최신 경로에 결속하고 schema062 과거 계약은 보존한다. 새 offline wheel-only/정확 payload 검증→별도 정확한 승인 범위의 실제64 단회 link/miss/FD 복귀·최신 공식 공급·같은 실제 user/source/S1/Raw/headACK/재시작/current·qualified 독립 GSP/backing/end/fence·기존 중앙 비영GPU/다중노드→같은P2/P3/고정 RC 최종전수는 필수 잔여다. 동결 packet은 최신 전체 release 증거가 아니며 첫 배포판은 미완료다.
+
+## v0.829 후속 이력 — 진단41의 같은 actor·사용자 구간 / 관련497 통과
 
 [계약·로컬 검증·실패 이력·다음 개발/시험](../../design/client-storage-user-window.md) · [검증](../../evidence/client-storage-user-window-2026-10-24.json).
 

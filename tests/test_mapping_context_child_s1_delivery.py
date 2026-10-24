@@ -92,9 +92,11 @@ def child_window(window, child_tables, monkeypatch):
     return window | dict(child_control=control)
 
 
-def assert_ancestry(capture, view, duplications):
+def assert_ancestry(
+    capture, view, duplications, *, expected_view_type=users.MappingContextUserView
+):
     observed = capture.last_vma_custody
-    assert type(view) is users.MappingContextUserView
+    assert type(view) is expected_view_type
     assert len(observed.joint.duplications) == duplications > 0
     assert len(view.mapping_ancestry) == len(view.vma_observations) > duplications
     original_link = observed.mapping.links[0]

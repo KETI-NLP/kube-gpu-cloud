@@ -167,6 +167,7 @@ def test_S1_middle_fragment_COMMIT_process_death_keyless_TLS_restart(
             pin,
             "--connect-address",
             "127.0.0.1",
+            "--verify-archives",  # This acceptance requires CURRENT archive read-back, not metadata ACK alone.
         ]
         environment = {
             k: v
@@ -243,6 +244,31 @@ def test_S1_middle_fragment_COMMIT_process_death_keyless_TLS_restart(
             )
             assert current(h, sid).json()["state"] == "RevokedOrSuperseded"
         else:
+            if recovery == "archive-unavailable":
+                proof = verify(h, (obs, rows, store), middle)
+                original = store.root / proof["object_hash"]
+                moved = tmp_path / "TEST-temporarily-unavailable-middle-Raw-archive"
+                original.rename(moved)  # Only this fresh fixture's known archive object.
+                try:
+                    count = len(requests)
+                    denied = launch(argv)
+                    out, err = denied.communicate(timeout=45)
+                    assert denied.returncode != 0 and b"Observation HTTP 503" in err and not out
+                    assert local() == (status, acknowledgements)
+                    assert not any(method == "POST" for method, *_ in requests[count:])
+                    assert (
+                        query(
+                            h,
+                            "SELECT * FROM control.observation_batches WHERE session_id=%s ORDER BY sequence",
+                            (sid,),
+                        )
+                        == receipt_before
+                    )
+                    assert {
+                        t: query(h, f"SELECT * FROM control.{t} ORDER BY 1") for t in tables
+                    } == before
+                finally:
+                    moved.rename(original)  # Restore the same original bytes, not a new object.
             if recovery == "bad-CA":
                 bad = list(argv)
                 bad[bad.index("--ca-sha256") + 1] = "f" * 64
@@ -280,7 +306,7 @@ def test_S1_middle_fragment_COMMIT_process_death_keyless_TLS_restart(
             recovered = gsp_observation.prefix(restored, registration)
             assert canonical(recovered["raw"]) == canonical(raw)
             assert recovered["end"]["reason"] == "Planned"
-            verified = finish(launch([*argv, "--verify-archives"]))
+            verified = finish(launch(argv))  # Archive read-back was required from the first relay.
             assert verified["delivered"] == 0 and verified["acknowledged"] == len(saved)
             assert lost_posts == [200] and local()[0]["acknowledged"] == len(saved)
         assert recorder.journal.bundle() == bundle

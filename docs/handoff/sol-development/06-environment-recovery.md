@@ -1,6 +1,14 @@
 # 06 — 환경·보존·실제 시험·장애 복구 인계
 
-## v0.829 후속 현재 — 진단41의 같은 actor·사용자 구간 / 관련497 통과
+## v0.829 후속 현재 — 같은 사용자41 S1의 TLS relay 종료·복구 / 관련22 통과
+
+[복구 계약·검증 수준·다음 작업](../../design/client-storage-tls-recovery.md) · [검증](../../evidence/client-storage-tls-recovery-2026-10-24.json).
+
+같은 사용자41 S1의 실제 로컬 TLS/relay SIGKILL·새 keyless CLI 경쟁/복구·철회401·CA pin 거절·archive 유실503/동일 원문 복원을 두 소유 경로8사례로 수용했다. native/OCI/GPU/source 입력은 TEST다. TEST3파일만 변경·제품/scripts/SQL/lock 변경0이며 같은4285 SHA·3전체파일22수집/실행/통과(신규8)·66phase·두 원래exit0·정적3통과·새/tmpPG 정상 종료/잔여0이다. 기본 ACK 모드에 원문 재검증 옵션이 없던 초기1실패는 보존했고 기존 --verify-archives를 첫 relay부터 명시했다. 예비/이전497 합산0·ACK의 물리/정산 권위 승격0이다.
+
+실제 cluster/BPF/GPU/source/설치·원래 DB 작업0·동결 감사63/51/97참조/원본11/동결45/35DB·역사 Raw/Gap/Unknown/Credit/slot 보존이다. 다음은 최신 release import/41 profile/mode/frame/무권위 검사·schema062 과거 계약 보존과 offline wheel-only/정확 payload 수용이다. 별도 정확한 승인 범위의 실제64 단회/miss/map-ID/FD 복귀·최신 공식 공급·실제 같은 user/source/S1/headACK/current/재시작·독립 GSP/backing/end/fence·비영GPU/다중노드→같은P2/P3/최종전수/RC는 남는다. 동결 packet의 최신 전체 release 승격·거절된 원격 재시도·62/notrace4/reset 반복0·첫 배포판 미완료다.
+
+## v0.829 후속 이력 — 진단41의 같은 actor·사용자 구간 / 관련497 통과
 
 [구현·검증 경계·다음 개발/시험](../../design/client-storage-user-window.md) · [검증](../../evidence/client-storage-user-window-2026-10-24.json).
 

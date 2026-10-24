@@ -1,0 +1,148 @@
+{
+  "date": "2026-10-24",
+  "baseline": "3a46f800",
+  "schema": "064",
+  "product_changes": 0,
+  "TEST_files_changed": 3,
+  "related": {
+    "whole_files": 3,
+    "collected": 22,
+    "executed": 22,
+    "passed": 22,
+    "new_cases": 8,
+    "phases": 66,
+    "JUnit_seconds": 1729.48,
+    "exit": 0
+  },
+  "stable_source_files": 4285,
+  "final_stages": [
+    {
+      "stage": "new",
+      "collected": 8,
+      "setup": {
+        "passed": 8
+      },
+      "call": {
+        "passed": 8
+      },
+      "teardown": {
+        "passed": 8
+      },
+      "JUnit_seconds": 699.688,
+      "terminal": {
+        "exit": 0,
+        "source_unchanged": true,
+        "new_tmp_PG_pidfiles": []
+      }
+    },
+    {
+      "stage": "legacy",
+      "collected": 14,
+      "setup": {
+        "passed": 14
+      },
+      "call": {
+        "passed": 14
+      },
+      "teardown": {
+        "passed": 14
+      },
+      "JUnit_seconds": 1029.792,
+      "terminal": {
+        "exit": 0,
+        "source_unchanged": true,
+        "new_tmp_PG_pidfiles": []
+      }
+    }
+  ],
+  "pytest_wall_seconds": {
+    "new": 700.82,
+    "legacy": 1031.07
+  },
+  "warnings": {
+    "new": 2,
+    "legacy": 2
+  },
+  "static_commands_exit0": 3,
+  "first_relay_requires_explicit_verify_archives": true,
+  "actual_local_TLS_exec_SIGKILL_API_archive_and_PG": true,
+  "same_original_held_user41_cases": 8,
+  "native_OCI_GPU_and_source_inputs_synthetic": true,
+  "initial_metadata_ACK_not_current_archive_proof": true,
+  "preliminary": [
+    {
+      "stage": "initial",
+      "collected": 2,
+      "setup": {
+        "passed": 2
+      },
+      "call": {
+        "passed": 1,
+        "failed": 1
+      },
+      "teardown": {
+        "passed": 2
+      },
+      "JUnit_seconds": 163.265,
+      "terminal": {
+        "exit": 1,
+        "source_unchanged": true,
+        "new_tmp_PG_pidfiles": []
+      }
+    },
+    {
+      "stage": "archive-fixed",
+      "collected": 1,
+      "setup": {
+        "passed": 1
+      },
+      "call": {
+        "passed": 1
+      },
+      "teardown": {
+        "passed": 1
+      },
+      "JUnit_seconds": 90.032,
+      "terminal": {
+        "exit": 0,
+        "source_unchanged": true,
+        "new_tmp_PG_pidfiles": []
+      }
+    }
+  ],
+  "preliminary_added_to_final": false,
+  "proof": {
+    "passed": true,
+    "baseline": "3a46f800",
+    "product_scripts_SQL_and_lock_unchanged": true,
+    "prior_frozen_audits_verified": {
+      "/tmp/gp-storage-links.WEurZdb8/audit-result.json": {
+        "references": 63,
+        "sha256": "adb90347351e85c7869b90d83570fbcbcb392cc362d93a173309c52c764ed551"
+      },
+      "/tmp/gp-storage-wire.KLotRHmj/audit-result.json": {
+        "references": 51,
+        "sha256": "a440df5012b7c8328cbb9ac729f942483476139c9afa051a7b8f70a15419a5c6"
+      },
+      "/tmp/gp-storage-user.kNLuFgkA/audit-result.json": {
+        "references": 97,
+        "sha256": "a2c9b6eebd96f1d1546ac0451f6c2cb797caa99caa1ff8f24e9abfb80174a80b"
+      }
+    },
+    "prior_497_not_relabelled_as_current_regression": true,
+    "prior_remote_rejection_not_retried": true,
+    "frozen_packet_not_latest_whole_release": true,
+    "actual_cluster_BPF_GPU_source_install_actions": 0,
+    "first_release_complete": false
+  },
+  "actual_cluster_BPF_GPU_source_install_verified": false,
+  "new_authority_accountant_or_SQL": false,
+  "whole_project_regression": false,
+  "audit": {
+    "path": "/tmp/gp-storage-tls.HxIOeaNJ/audit-result.json",
+    "sha256": "6dd430a9ef00c1b31220c0586e00d9fd814271a3db448b9cbb4e5cef219f9d98",
+    "references": 42
+  },
+  "next": "Current-only official release import/41 profile/mode/frame/all-false contract verification with schema062 profile preserved; fresh offline wheel-only and exact payload supply; separately exact approved actual64 inactive link/miss/map-ID/FD restoration and actual same user/source/S1/Raw/headACK/current/restart; independent qualified GSP/backing/end/fence, central nonzero GPU/multinode and same P2/P3 final regression/RC",
+  "first_release_complete": false
+}
