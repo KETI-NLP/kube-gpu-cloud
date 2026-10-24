@@ -1,4 +1,12 @@
-# v0.829 후속 현재 — 최신 중앙4개 CAS·DB149 보존 / 관련324 통과
+# v0.829 후속 현재 — P1 실제 비장착 BPF 범위 승인 대기
+
+[실행 범위·차단·재개 조건](context-unattached-verifier.md) · [새 사전 검사 증거](../evidence/context-verifier-current-preflight-2026-10-24.json).
+
+최신 e9f5b934/4200 SHA에서 실제 읽기66개 exit0과 고정 공개 packet의 로컬 compile/SHA 일치를 확인했다. 새 pytest/원격 BPF/map/program/장착/GPU/DB/설치 변경0이다. 별도27map/14비장착 program·자기FD41개 정리의 직접 승인 응답은 아직 없다. 같은 조건이 최근 세 목표 턴에 이어져 다음 실제 단계는 외부 승인 차단이다. 자동 계속 메시지를 승인으로 해석하거나 완료 설치/CAS/같은 사전 검사를 반복하지 않는다.
+
+승인 후 같은 packet에 새 HEAD/current 권한·UID·boot·parent guard를 묶어 단회 검증한다. 이 일회 guard는 문서 커밋 뒤 재생하지 않는다. 성공도 물리 authority/source-S1/GPU 정산이나 후속 attach/arm 승인으로 승격하지 않는다. P1-O3/R2 독립 backing/end/fence·같은 실제 실행 정산/다중노드→동일P2/P3·최종 회귀/RC는 필수 잔여이며 **첫 배포판 미완료**다.
+
+# v0.829 후속 이력 — 최신 중앙4개 CAS·DB149 보존 / 관련324 통과
 
 [최신 실제 전환·보존·다음 개발/시험](mapping-ancestry-central-runtime-rollout.md) · [검증](../evidence/mapping-ancestry-central-runtime-rollout-2026-10-24.json).
 

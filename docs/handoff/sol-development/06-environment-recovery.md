@@ -1,5 +1,14 @@
 # 06 — 환경·보존·실제 시험·장애 복구 인계
 
+## 현재 재개 경계 — 비장착 BPF 직접 승인 대기
+
+[새 사전 검사](../../evidence/context-verifier-current-preflight-2026-10-24.json)와
+[정확 범위·재개 조건](../../design/context-unattached-verifier.md)을 먼저 확인한다.
+66개 조회는 읽기 증거이고 실제 BPF 결과가 아니다. 별도 범위 승인 전 kernel 동작/다른 helper
+우회·새 설치·source/키 회전·GPU reset을 하지 않는다. 승인이 오면 새 HEAD/current guard를
+만들며 /tmp/gp-context-current.3ujqKVwh의 e9f5b934용 guard를 재생하지 않는다.
+승인 자체도 source/S1·allocation/fence·GPU 정산·후속 장착 권위가 아니다.
+
 ## v0.829 후속 현재 — 최신 중앙4개 CAS·DB149 보존 / 관련324 통과
 
 [최신 실제 전환·보존·다음 개발/시험](../../design/mapping-ancestry-central-runtime-rollout.md) · [검증](../../evidence/mapping-ancestry-central-runtime-rollout-2026-10-24.json).

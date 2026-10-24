@@ -1,6 +1,14 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
-## v0.829 후속 현재 — 최신 중앙4개 CAS·DB149 보존 / 관련324 통과
+## v0.829 후속 현재 — P1 실제 비장착 BPF 범위 승인 대기
+
+[실행 범위·차단·재개 조건](../../design/context-unattached-verifier.md) · [새 사전 검사 증거](../../evidence/context-verifier-current-preflight-2026-10-24.json).
+
+새4200 SHA의 읽기66명령과 고정 packet compile/SHA 일치를 확인했지만 별도27map/14비장착 program·자기FD41개 정리의 직접 사용자 승인은 미수신이다. 원격 BPF/GPU/설치/DB 변경·새 pytest0이다. 같은 조건이 최근 세 목표 턴에 이어졌으며 현재 승인 안에서 추가 필수 구현 공백은 확인하지 못했다. 완료 공급/CAS·같은 사전 검사 반복이나 자동 계속 메시지의 승인 해석으로 대체하지 않는다.
+
+다음 실제 단계는 명시 승인 후 새 HEAD/current 권한·UID·boot·parent와 같은 고정 packet의 단회 qualification이다. old guard 재생/다른 경로 우회0이다. 성공해도 P1-O3/R2 적격 독립 backing/end/fence·같은 실제 사용자/source/S1/Raw/headACK/비영GPU 정산·다중노드 수용은 별도 필수다. 동일P2/P3·최종 회귀/RC까지 **첫 배포판 미완료**이며 이 상태는 목표 축소·완료 선언이 아니다.
+
+## v0.829 후속 이력 — 최신 중앙4개 CAS·DB149 보존 / 관련324 통과
 
 [최신 실제 전환·보존·다음 개발/시험](../../design/mapping-ancestry-central-runtime-rollout.md) · [검증](../../evidence/mapping-ancestry-central-runtime-rollout-2026-10-24.json).
 

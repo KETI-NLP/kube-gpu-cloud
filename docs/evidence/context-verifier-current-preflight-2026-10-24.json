@@ -1,0 +1,20 @@
+{
+  "date": "2026-10-24",
+  "verification_commit": "e9f5b934513a3473355fd229fdaab5b7f882588f",
+  "source_files_before_after_same_SHA": 4200,
+  "scope": "Fresh read-only current identity and fixed packet comparison; no actual kernel qualification",
+  "audit": {"path": "/tmp/gp-context-current.3ujqKVwh/audit-result.json", "sha256": "54f6345eaf7b22b1c1a702d954f8b51703962cbbaa0c1b5929902273c19c8c01", "references": 81},
+  "actual_read_only": {"Spark_identity_reader_core5_commands": 27, "shared_Secret_and_original_runtime4_receipt_commands": 39, "recorded_exit0": 66, "parent_head": "eb9bc8bea3432b49df527aa58b94b00c4cc0496a99cec00d4c2e84b16deafb0f", "raw_Secret_or_credentials_saved": false},
+  "packet": {"bytes": 91074, "sha256": "b24267a731bf3319470e96d034999f6b917627da9079efcaea55a3e8e38f6919", "plan_sha256": "3348eb84ce6afe997dec4fa8fe511f9459e5b17d222eefeb892a0e6a62fe124b", "maps": 27, "unattached_programs": 14, "temporary_FDs": 41, "map_value_capacity_bytes": 359944, "extra_kernel_JIT_overhead_measured": false, "local_compile_and_same_fixed_bytes_verified": true},
+  "specific_human_approval_received": false,
+  "automatic_goal_continuation_is_not_approval": true,
+  "remote_BPF_execution_or_map_program_creation": 0,
+  "attached_hooks_GPU_DB_host_install_or_Unknown_changes": 0,
+  "source365_key_raw_or_preserved35DB_access": false,
+  "new_pytest_runs": 0,
+  "new_product_TEST_SQL_lock_changes": 0,
+  "blocker": "The separately denied kernel BPF scope still lacks a direct human approval response; no bypass or repeated install/preflight",
+  "resume": "After explicit approval, bind a new current-HEAD guard to the same fixed packet and recheck target/permission/UID/boot/parent before one qualification; do not replay the old guard",
+  "qualification_is_not_physical_release_source_S1_or_GPU_accounting_acceptance": true,
+  "first_release_complete": false
+}

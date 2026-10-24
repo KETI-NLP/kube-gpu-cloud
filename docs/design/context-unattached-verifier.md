@@ -3,6 +3,29 @@
 2026-10-24 · v0.829 / schema064 · 기준 cda893c3.
 [검증](../evidence/context-unattached-verifier-2026-10-24.json).
 
+## 후속 현재 — 실행 승인 대기와 새 현재성 검사
+
+[새 읽기 전용 증거](../evidence/context-verifier-current-preflight-2026-10-24.json)는
+최신 중앙 전환 뒤 e9f5b934/4200 SHA에서 Spark 신원·reader/core5 조회27개와
+새 완료 parent/공용 Secret 메모리 비교·원래 중앙4개 영수증 조회39개, 총66개 exit0을 기록한다.
+고정 공개 코드91074byte/SHA b24267a731bf3319470e96d034999f6b917627da9079efcaea55a3e8e38f6919의
+로컬 compile·바이트 일치만 확인했다. 이번 새 pytest/원격 BPF/map/program 생성은0이다.
+과거287통과를 새 시험 결과로 합산하지 않는다.
+
+별도27map/14비장착 program·자기FD41개 정리 범위의 직접 사용자 승인 응답은 아직 없다.
+최근 중앙 전환 턴→새 사전 검사 턴→재검토 턴에도 같은 조건이 이어졌으며,
+자동 목표 계속 메시지를 승인으로 해석하거나 다른 설치/helper로 우회하지 않는다.
+현재 승인 범위에서 새 필수 구현 공백을 확인하지 못했으므로, 완료한 공급/CAS·같은 사전 검사를
+진행 실적으로 반복하지 않고 외부 승인 차단으로 기록한다. 기술적으로 가능한 모든 backend를
+소진했다거나 승인만으로 첫 배포판이 완성된다는 뜻은 아니다.
+
+승인 후에는 같은 packet·목적지·효과 범위에 새 HEAD/current guard를 묶어 단회 검증한다.
+이 문서 갱신으로 HEAD가 바뀌면 /tmp/gp-context-current.3ujqKVwh의 일회 guard를 재생하지 않는다.
+성공해도 attach/arm/source 권위 승인이 아니며 P1 독립 backing/end/fence·같은 실제
+source/S1/Raw/headACK/GPU 정산·다중노드와 동일P2/P3·최종 회귀/RC는 계속 미완료다.
+
+아래 최초 현재성/승인 대기 기록은 당시 이력이다.
+
 ## 구현
 
 기존 `scripts/runtime_vma_verifier_probe.py`에 `joint=True, mapping_context=True`를
