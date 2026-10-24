@@ -120,6 +120,16 @@ class VM(Memory):
             and self.CONTEXT <= address <= self.CONTEXT + 272 - size
         )
 
+    def task_key(self, fd, address):
+        # Optional TEST-only composite map ABI. Existing one/two-word fixtures
+        # retain their exact keys; new private depth frames need three words.
+        words = getattr(self, "task_key_words", {}).get(fd)
+        if words is not None:
+            return tuple(self.get(address + i * 8) for i in range(words))
+        if fd in getattr(self, "incarnation_keys", ()):
+            return self.get(address), self.get(address + 8)
+        return self.get(address)
+
     def run(self, code, worker):
         regs, pc, steps, mask = [0] * 11, 0, 0, 2**64 - 1
         regs[1], regs[10] = self.CONTEXT, self.STACK
@@ -218,11 +228,7 @@ class VM(Memory):
                         assert index < count
                         value = base + index * width
                     elif regs[1] in getattr(self, "task_hashes", {}):
-                        key = (
-                            (self.get(regs[2]), self.get(regs[2] + 8))
-                            if regs[1] in getattr(self, "incarnation_keys", ())
-                            else self.get(regs[2])
-                        )
+                        key = self.task_key(regs[1], regs[2])
                         value = self.task_hashes[regs[1]][0].get(key, 0)
                     else:
                         assert regs[1] == 19
@@ -231,11 +237,7 @@ class VM(Memory):
                     if regs[1] in getattr(self, "task_hashes", {}):
                         assert regs[4] == 1
                         table, width = self.task_hashes[regs[1]]
-                        key = (
-                            (self.get(regs[2]), self.get(regs[2] + 8))
-                            if regs[1] in getattr(self, "incarnation_keys", ())
-                            else self.get(regs[2])
-                        )
+                        key = self.task_key(regs[1], regs[2])
                         value = (
                             -12
                             if self.insert_failure
@@ -275,7 +277,7 @@ class VM(Memory):
                 elif imm == 3:
                     if regs[1] in getattr(self, "task_hashes", {}):
                         table, _ = self.task_hashes[regs[1]]
-                        key = self.get(regs[2])
+                        key = self.task_key(regs[1], regs[2])
                         value = -2 if self.delete_failure or key not in table else 0
                         if value == 0:
                             table.pop(key)

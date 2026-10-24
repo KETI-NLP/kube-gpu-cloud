@@ -1,6 +1,12 @@
 # GPT-5.6-Sol High 개발 인계서
 
-## v0.829 후속 현재 — 클라이언트별 지연 정리 해석 후보 / 관련154 통과
+## v0.829 후속 현재 — 원래 client 신원의 지연 worker 수집 bytecode / 관련540 통과
+
+[현재 구현과 다음 필수 개발·시험](../../design/rm-client-retirement-bytecode.md) · [검증](../../evidence/rm-client-retirement-bytecode-2026-10-24.json).
+
+새 비장착 bytecode1모듈/신규72·관련14전체파일540수집/실행/통과·1620phase·원래exit0이다. 원래 Root 요청/server/client 신원을 지연 worker까지 유지하고 범위 밖 재사용·중첩·두 status를 구분한다. 실제 ABI/verifier/collector·source/S1/42frame·physical/backend 수용은 아니다. 초기 실패/58/67/535는 합산0·새 cluster/BPF/GPU/DB/설치/62/전수0이다. 다음 P1-O3/R2는 소유 map/FD·단회 seal/read·실패/재시작 collector와 기존39+3의 같은 사용자/source/Raw/headACK/current·target GSP/독립 backing/end/fence다. 기존 중앙 비영GPU 정산/다중노드→동일P2/P3/최종전수/RC는 필수 잔여·첫 배포판 미완료이며 Unknown/옛 Gap을 우회하지 않는다.
+
+## v0.829 후속 이력 — 클라이언트별 지연 정리 해석 후보 / 관련154 통과
 
 [현재 후보와 다음 필수 구현·시험](../../design/rm-client-retirement-candidate.md) · [검증](../../evidence/rm-client-retirement-candidate-2026-10-24.json).
 

@@ -1,6 +1,12 @@
 # 06 — 환경·보존·실제 시험·장애 복구 인계
 
-## v0.829 후속 현재 — 클라이언트별 지연 정리 해석 후보 / 관련154 통과
+## v0.829 후속 현재 — 원래 client 신원의 지연 worker 수집 bytecode / 관련540 통과
+
+[로컬 구현·실제 경계·다음 개발/시험](../../design/rm-client-retirement-bytecode.md) · [검증](../../evidence/rm-client-retirement-bytecode-2026-10-24.json).
+
+새 생성기는 비장착4프로그램/6map shape의 로컬 후보이며 실제 노드/FD/map/BPF/source/DB 작업은0이다. 동일4240 SHA·14전체파일540수집/실행/통과(신규72)·1620phase·원래exit0이며 초기 실패/58/67/535를 보존·합산하지 않았다. 공개 archive/module/source/symbol 대조는 loaded ABI/verifier 수용이 아니다. 원래 prefix3d7913d9/중앙9b591ea4·SQL64/lock/원본11/동결·역사 Raw/Gap/35DB를 보존했고 공급/설치/62/reset 반복0이다. 다음 P1-O3/R2는 새 소유 map/FD·단회 읽기·부분 실패/fork/restart/current collector, 기존39+3의 실제 같은 사용자/source/S1/headACK·target GSP·독립 backing/end/fence다. 이어 비영GPU 중앙 정산/다중노드·동일P2/P3/최종전수/RC가 남으며 첫 배포판은 미완료다.
+
+## v0.829 후속 이력 — 클라이언트별 지연 정리 해석 후보 / 관련154 통과
 
 [정적 입력·로컬 계약·실제 경계](../../design/rm-client-retirement-candidate.md) · [검증](../../evidence/rm-client-retirement-candidate-2026-10-24.json).
 

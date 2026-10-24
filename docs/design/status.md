@@ -1,4 +1,14 @@
-# v0.829 후속 현재 — 클라이언트별 지연 정리 해석 후보 / 관련154 통과
+# v0.829 후속 현재 — 원래 client 신원의 지연 worker 수집 bytecode / 관련540 통과
+
+[구현·재사용/경쟁 경계·다음 개발/시험](rm-client-retirement-bytecode.md) · [검증](../evidence/rm-client-retirement-bytecode-2026-10-24.json).
+
+원래 native Root 요청·generation에서 server/client 생성 신원을 NOEXIST로 보유해 다른 지연 worker의 target free를 연결하는 **비장착 bytecode1모듈/4프로그램 후보**를 구현했다. 중첩 반환·두 status·입력 변경·범위 밖 키 재사용을 구분하고 free0에도 binding/회계 권위를 해제하지 않는다. 실제 collector/ABI/커널 verifier·S1/source/42frame 통합 수용은 아니다.
+
+동일4240 SHA의14전체파일 **540수집/540실행/540통과(신규72)**·1620phase·JUnit88.300초·원래exit0·정적4통과다. 초기41의28실패/13통과→다음41의1실패/40통과·58/67/535는 보존·합산0이며, 요청 resource 불일치 재현·대조5사례 추가 뒤 최종을 재실행했다. 전체 프로젝트 수집/전수·새 cluster/BPF/GPU/source/DB·공급/설치/62 반복0·보호 자료 보존이다.
+
+**다음 P1-O3/R2:** qualified ABI·새 소유 map/FD·단회 seal/read collector wrapper의 실패/재시작→기존39 VMA/context+새3의 전향적 같은 사용자/source/S1/Raw/archive/headACK/current와 target GSP·독립 backing/end/fence→기존 중앙 비영GPU 정산/다중노드다. 동일P2→P3/최종전수/RC가 필수이며 Unknown/옛 Gap 우회0·**첫 배포판 미완료**다.
+
+# v0.829 후속 이력 — 클라이언트별 지연 정리 해석 후보 / 관련154 통과
 
 [구현·정적 근거·수용 경계·다음 개발/시험](rm-client-retirement-candidate.md) · [검증](../evidence/rm-client-retirement-candidate-2026-10-24.json).
 
