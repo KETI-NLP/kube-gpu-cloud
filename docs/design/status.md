@@ -1,4 +1,14 @@
-# v0.829 후속 현재 — 비활성64 고정 검증 함수 / 관련375 통과·실제 장착0
+# v0.829 후속 현재 — 진단41의 기존 S1·중앙 전달 / 관련265 통과
+
+[계약·로컬 검증·다음 개발/시험](client-storage-s1-delivery.md) · [검증](../evidence/client-storage-s1-delivery-2026-10-24.json).
+
+기존 공용 진단 계약1모듈에 명시41 frame/361104byte·getter 뒤 free2를 포함한64link를 추가했다. 기존 source/S1/CAS·Raw COMMIT·publisher/outbox·API·archive/headACK를 재사용하고 같은 원문·서명·Root parse·응답 유실·재전송·current 철회·비영 Credit 불변을 로컬로 검증했다. **live capture profile/actor·CLI는 활성화하지 않았으며 실제 source/GPU/물리·정산 수용은 아니다.**
+
+동일4278 SHA·14전체파일 **265수집/265실행/265통과(신규41)**·795phase·JUnit534.703초·원래exit0·경고3·정적4통과다. 새/tmpPG 정상 teardown/잔여0·기존34 mode bytes/검사 결과 동일이다. 제한 환경 최초34의16통과/18setup오류와 예비35/2/5·이전 수는 보존·합산0이다. 원격15-module packet/component bytes·이전 감사63참조는 보존했고 승인 미수신/실제 전달0이다. 그 동결 packet에는 이번 wire가 없으므로 최신 전체 release 증거로 승격하지 않는다.
+
+**다음 P1-O3/R2:** closed41 profile/actor/typed-retain·같은 held-user/current/CAS/Root·실패·재시작 로컬 구현, 별도 승인 범위의 단회 실제64/miss/소유 정리→최신 wire 공식 공급·같은 실제 source/S1/Raw/headACK/복구·qualified GSP/독립 backing/end/fence·중앙 비영GPU/다중노드다. 동일P2/P3/최종전수/RC 유지·SQL64/lock/원본11/동결45/35DB·Unknown/Credit/slot 보존·62/notrace4/reset/원격작업0·첫 배포판 미완료다.
+
+# v0.829 후속 이력 — 비활성64 고정 검증 함수 / 관련375 통과·실제 장착0
 
 [구현·검증·전달 승인 경계·다음 작업](client-storage-inactive-qualification.md) · [검증](../evidence/client-storage-inactive-qualification-2026-10-24.json).
 

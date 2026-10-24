@@ -1,0 +1,81 @@
+{
+  "date": "2026-10-24",
+  "baseline": "cc817561",
+  "schema": "064",
+  "implementation": {
+    "product_modules_changed": 1,
+    "explicit_transport_mode": "rm-native-client-storage-context-candidate-1024",
+    "frames": 41,
+    "frame_bytes": 361104,
+    "links": 64,
+    "free_link_indices": [
+      41,
+      42
+    ],
+    "same_original_getter": true,
+    "existing_S1_journal_outbox_API_archive_and_accounting_reused": true,
+    "global_limits_raised": false
+  },
+  "related": {
+    "whole_files": 14,
+    "collected": 265,
+    "executed": 265,
+    "passed": 265,
+    "new_cases": 41,
+    "phases": 795,
+    "JUnit_seconds": 534.703,
+    "warnings": 3,
+    "exit": 0
+  },
+  "pytest_wall_seconds": 538.31,
+  "stable_source_files": 4278,
+  "new_cases": {
+    "wire": 16,
+    "S1": 14,
+    "API_delivery": 6,
+    "cold_CLI": 5
+  },
+  "local_integration": {
+    "same_original_S1_to_API_archive_head_ACK_cases": 2,
+    "actual_local_HTTP_and_keyless_CLI_cases": 5,
+    "native_kernel_user_actor_and_GPU_inputs_synthetic": true,
+    "nonzero_Credit_hold_ledger_reservations_and_quota_unchanged": true,
+    "Raw_COMMIT_before_interpretation": true,
+    "reply_loss_does_not_resample": true
+  },
+  "initial_restricted": {
+    "collected": 34,
+    "executed": 16,
+    "passed": 16,
+    "setup_errors": 18,
+    "exit": 1
+  },
+  "preparatory_passed_not_added": [
+    35,
+    2,
+    5
+  ],
+  "preparatory_source_chain_snapshot_changed_while_TEST_added": true,
+  "final_source_unchanged": true,
+  "final_new_tmp_PG_normal_teardown_and_no_pidfiles": true,
+  "static_commands_exit0": 4,
+  "compatibility": {
+    "legacy_modes_byte_compared": 34,
+    "frozen_prior_15_module_and_qualification_unchanged": true,
+    "frozen_prior_audit_refs_verified": 63,
+    "frozen_prior_packet_includes_new_transport": false,
+    "frozen_prior_packet_not_latest_whole_release_proof": true,
+    "approval_not_received_and_no_replay": true
+  },
+  "live_profile_or_CLI_activated": false,
+  "actual_cluster_BPF_GPU_source_or_install_verified": false,
+  "new_authority_accountant_SQL_or_Raw_backfill": false,
+  "whole_project_regression": false,
+  "audit": {
+    "path": "/tmp/gp-storage-wire.KLotRHmj/audit-result.json",
+    "sha256": "a440df5012b7c8328cbb9ac729f942483476139c9afa051a7b8f70a15419a5c6",
+    "references": 51
+  },
+  "next": "P1-O3/R2 closed41 capture profile/actor/typed-retain and held-user current/CAS/same-Root failure/restart tests; separately frozen approved component actual64 inactive links/miss/map-ID/owned cleanup; latest-wire official supply and actual same user/source/S1/Raw/headACK/recovery/current; qualified independent GSP/backing/end/fence and central nonzero GPU/multinode; same P2/P3 and final regression/RC",
+  "first_release_complete": false
+}

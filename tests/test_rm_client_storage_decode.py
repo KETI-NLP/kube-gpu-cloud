@@ -235,7 +235,6 @@ def test_current_checks_bracket_entire_parse_and_namespace_expires(material, mon
             callback()
 
 
-def test_not_implicitly_registered_as_wire_source_or_accounting_profile():
+def test_transport_contract_does_not_register_live_source_or_accounting_profile():
     assert m.MODE not in history.PROFILES.values()
-    with pytest.raises(ValueError):
-        wire.frame_sizes(m.MODE)
+    assert m.MODE == wire.CLIENT_STORAGE_MODE and wire.frame_sizes(m.MODE) == m.FRAME_SIZES

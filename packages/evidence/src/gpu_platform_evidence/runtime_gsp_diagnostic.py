@@ -56,9 +56,17 @@ ROOT_FREE_MODE = "rm-native-task-root-free-1024"
 VMA_CUSTODY_MODE = "rm-native-task-vma-custody-1024"
 VMA_JOINT_MODE = "rm-native-task-vma-joint-custody-1024"
 VMA_CONTEXT_MODE = "rm-native-task-vma-context-1024"
+CLIENT_STORAGE_MODE = "rm-native-client-storage-context-candidate-1024"
 CLOSE_SPAN_MODES = frozenset({CLOSE_SPAN_MODE, OUTER_CLOSE_MODE})
 LINK_CHUNK_MODES = frozenset(
-    {*CLOSE_SPAN_MODES, ROOT_FREE_MODE, VMA_CUSTODY_MODE, VMA_JOINT_MODE, VMA_CONTEXT_MODE}
+    {
+        *CLOSE_SPAN_MODES,
+        ROOT_FREE_MODE,
+        VMA_CUSTODY_MODE,
+        VMA_JOINT_MODE,
+        VMA_CONTEXT_MODE,
+        CLIENT_STORAGE_MODE,
+    }
 )
 CONTROL_QUEUE_MODES = frozenset({CONTROL_QUEUE_MODE, CONTROL_QUEUE_COMPACT_MODE})
 BASE64_MODES = frozenset({CONTROL_COPY_MODE, *LINK_CHUNK_MODES, *CONTROL_QUEUE_MODES})
@@ -81,6 +89,7 @@ LARGE_CHUNK_MODES = frozenset(
         VMA_CUSTODY_MODE,
         VMA_JOINT_MODE,
         VMA_CONTEXT_MODE,
+        CLIENT_STORAGE_MODE,
     }
 )
 CHUNK_MODES = frozenset(
@@ -117,6 +126,7 @@ CHUNK_MODES = frozenset(
         VMA_CUSTODY_MODE,
         VMA_JOINT_MODE,
         VMA_CONTEXT_MODE,
+        CLIENT_STORAGE_MODE,
     }
 )
 FALSE = "accounting_eligible release_verified execution_enabled physical_authority original_source_authenticated generation_established all_target_GPU_resources_proven"
@@ -128,6 +138,8 @@ def record_id(binding, kind, value):
 
 
 def frame_sizes(mode):
+    if mode == CLIENT_STORAGE_MODE:
+        return (*frame_sizes(VMA_CONTEXT_MODE), 64, 2048)
     if mode == VMA_CONTEXT_MODE:
         return (*frame_sizes(VMA_JOINT_MODE), 64, 3072)
     if mode == VMA_JOINT_MODE:
@@ -202,6 +214,32 @@ def frame_sizes(mode):
 
 
 def links(rows, prior=None, *, mode=None):
+    if mode == CLIENT_STORAGE_MODE:
+        require(type(rows) is list and len(rows) == 64 and all(type(r) is dict for r in rows))
+        require(
+            prior is None
+            or type(prior) is list
+            and len(prior) == 64
+            and all(type(r) is dict for r in prior)
+        )
+        # Same getter4, then free2, then the original Root/VMA suffix. This is
+        # NOT an old62 relabel, appended old Raw or alternate physical profile.
+        kinds = ["client-storage:free-return", "client-storage:free-entry"]
+        require([r.get("kind") for r in rows[41:43]] == kinds)
+        require(prior is None or [r.get("kind") for r in prior[41:43]] == kinds)
+        links(
+            rows[:41] + rows[43:],
+            None if prior is None else prior[:41] + prior[43:],
+            mode=VMA_CONTEXT_MODE,
+        )
+        for i in (41, 42):
+            links(
+                [dict(rows[i], kind="completion")],
+                None if prior is None else [dict(prior[i], kind="completion")],
+                mode=HISTORY_MODE,
+            )
+        require(len({r["program_id"] for r in rows}) == len({r["link_id"] for r in rows}) == 64)
+        return
     if mode == VMA_CONTEXT_MODE:
         require(type(rows) is list and len(rows) == 62 and all(type(r) is dict for r in rows))
         require(

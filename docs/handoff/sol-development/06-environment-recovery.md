@@ -1,6 +1,14 @@
 # 06 — 환경·보존·실제 시험·장애 복구 인계
 
-## v0.829 후속 현재 — 비활성64 고정 검증 함수 / 관련375 통과·실제 장착0
+## v0.829 후속 현재 — 진단41의 기존 S1·중앙 전달 / 관련265 통과
+
+[구현·검증 수준·다음 작업](../../design/client-storage-s1-delivery.md) · [검증](../../evidence/client-storage-s1-delivery-2026-10-24.json).
+
+명시41 frame/64link를 기존 S1·Raw journal·outbox·API·archive/headACK에 연결했다. 같은 원문/서명·응답 유실/재전송·현재성 철회·비영 Credit 불변을 로컬로 검증했다. 동일4278 SHA·14전체파일265수집/실행/통과(신규41)·795phase·원래exit0·정적4통과다. 새/tmp PostgreSQL 정상 종료/잔여0이며 최초34의16통과/18setup오류·예비35/2/5·이전 수는 보존·합산0이다. 기존35DB/SQL64/lock/원본11/동결45·Unknown/Credit/slot은 보존했다.
+
+live41 profile/actor·CLI는 아직 비활성이고 이번 실제 원격/BPF/GPU/source/설치 작업0이다. 동결15-module packet/qualification·이전 감사63참조는 보존했고 승인 미수신/전달0이다. 이 packet에는 새 wire가 없어 최신 전체 release 증거가 아니다. 다음은 closed41 profile/actor/typed-retain·같은 held-user/current/CAS/Root·실패/재시작 로컬 결속, 별도 정확한 승인 범위의 실제64 단회 비활성/miss/FD 정리다. 실제 source/S1/headACK/복구·독립 GSP/backing/end/fence·비영GPU/다중노드→동일P2/P3/최종전수/RC는 필수 잔여다. 완료62/notrace4/reset 반복0·첫 배포판 미완료다.
+
+## v0.829 후속 이력 — 비활성64 고정 검증 함수 / 관련375 통과·실제 장착0
 
 [구현·검증·전달 승인 경계·다음 작업](../../design/client-storage-inactive-qualification.md) · [검증](../../evidence/client-storage-inactive-qualification-2026-10-24.json).
 

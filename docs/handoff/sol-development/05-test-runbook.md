@@ -1,6 +1,18 @@
 # 05 — 개발·시험·빌드·증거 기록 실행 안내
 
-## v0.829 후속 현재 — 최신 중앙4개 CAS·DB149 보존 / 관련324 통과
+## v0.829 후속 현재 — 진단41의 기존 S1·중앙 전달 / 관련265 통과
+
+[계약·검증 경계·다음 개발/시험](../../design/client-storage-s1-delivery.md) · [검증](../../evidence/client-storage-s1-delivery-2026-10-24.json).
+
+신규4전체파일은 test_client_storage_wire.py(16)·test_client_storage_s1.py(14)·test_client_storage_delivery.py(6)·test_client_storage_cli_recovery.py(5)다. 최종 관련14전체파일 목록·원래 collection/phase/JUnit/exit·초기 실패·source SHA·정적 검사는 `/tmp/gp-storage-wire.KLotRHmj`의 final/records 및 audit-result.json(51참조)에 결속했다. **265수집/265실행/265통과(신규41)**·795phase·JUnit534.703초·원래exit0·경고3·정적4통과·동일4278 SHA다. 전체 프로젝트 전수/최종 RC는 아니다.
+
+새 짧은/tmp fixture와 전용 TMPDIR·환경 whitelist·offline Python/package 경로를 사용했다. PostgreSQL fixture는 local_postgres.py의 클래스만 새/tmp 경로에 생성하며 Unix socket만 사용한다. 기존 .local 또는 보존35DB를 사용하는 main을 실행하지 않는다. 최초 제한 sandbox34는16통과/18setup오류·exit1이었다. 로컬 socket 허용 실행35·후속 연속2·cold CLI5는 예비로 보존·가산0이며 연속2 실행 중 새 TEST 파일 추가로 snapshot이 달랐던 사실도 보존한다. 코드 고정 후14파일 전체를 다시 실행해 setup/call/teardown795 통과·새PG 정상 종료/잔여 pidfile0·source 전후 동일을 확인했다. 원래 진행 중 handle을 재시작하거나 과거 수를 더하지 않았다.
+
+같은 합성 S1의 원래 Raw COMMIT→publisher/outbox→실제 로컬 API/PG/archive/headACK, 응답 유실 뒤 keyless 복구·새 CLI2 경쟁·철회401/archive503·비영 Credit 보존 시험이다. native/actor/사용자/GPU 입력은 TEST이고 실제 센서/클러스터 재시작이 아니다. live41 profile/actor·CLI 활성화 및 원격/BPF/GPU/source/설치0이다. 기존34 mode bytes/metadata 검사 결과 동일·SQL64/lock/원본11/동결45/35DB 보존이다.
+
+다음 P1-O3/R2 시험은 closed41 profile/actor/typed-retain·같은 held-user/current/CAS/Root·실패/재시작 로컬 결속이다. 별도 정확한 승인 범위의 실제64 단회 비활성/miss/map-ID/FD 복귀와 최신 wire 공식 공급·같은 실제 source/S1/Raw/headACK/복구/current·독립 GSP/backing/end/fence·비영GPU/다중노드→동일P2/P3/최종전수/RC가 남는다. 동결15-module packet에는 새 wire가 없고 전달/재시도0이다. 완료62/notrace4/reset·Unknown/옛 Gap 우회0·첫 배포판 미완료다.
+
+## v0.829 후속 이력 — 최신 중앙4개 CAS·DB149 보존 / 관련324 통과
 
 [최신 실제 전환·보존·다음 개발/시험](../../design/mapping-ancestry-central-runtime-rollout.md) · [검증](../../evidence/mapping-ancestry-central-runtime-rollout-2026-10-24.json).
 

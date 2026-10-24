@@ -1,6 +1,16 @@
 # 03 — 코드·시험 수정 위치 지도
 
-## v0.829 후속 현재 — 고정 비활성64 검증 함수와 전달 경계
+## v0.829 후속 현재 — 진단41의 기존 S1·중앙 전달 / 관련265 통과
+
+[계약·다음 개발/시험](../../design/client-storage-s1-delivery.md) · [검증](../../evidence/client-storage-s1-delivery-2026-10-24.json).
+
+제품 수정은 [공용 진단 계약](../../../packages/evidence/src/gpu_platform_evidence/runtime_gsp_diagnostic.py)1모듈이다. 명시41 frame/361104byte와 getter 뒤 free2를 포함한64link를 기존 고정 크기·서명/fragment 상한·기존62 validator에 결속한다. 새 source/journal/table/회계기·전역 상한 확대는 없다.
+
+[fixture](../../../tests/client_storage_fixtures.py) · [wire16](../../../tests/test_client_storage_wire.py) · [S1 14](../../../tests/test_client_storage_s1.py) · [API6](../../../tests/test_client_storage_delivery.py) · [cold CLI5](../../../tests/test_client_storage_cli_recovery.py)가 기존 journal/publisher/outbox/API/archive 경로를 시험한다. 같은 원문/Root·Raw COMMIT 응답 유실·중간 fragment 재전송·keyless CLI2 경쟁·current 철회·비영 Credit 보존을 확인했다. 동일4278 SHA·14전체파일265수집/실행/통과(신규41)·795phase·원래exit0·정적4통과이며 초기/예비 합산0이다. live profile/actor·CLI 활성화 및 실제 원격/BPF/GPU/source/설치 시험은 아니다.
+
+다음 P1-O3/R2는 closed41 profile/actor/typed-retain·같은 held-user/current/CAS/Root·실패/재시작 로컬 결속이다. 별도 동결15-module packet의 정확한 승인/단회 실제64·miss/FD 정리, 최신 wire 공식 공급·실제 같은 source/S1/headACK/current·독립 GSP/backing/end/fence·비영GPU/다중노드·동일P2/P3/최종전수/RC는 남는다. 동결 packet에는 새 wire가 없고 전달0이다. SQL64/lock/원본11/동결45/35DB·Unknown/Credit/slot 보존·첫 배포판 미완료다.
+
+## v0.829 후속 이력 — 고정 비활성64 검증 함수와 전달 경계
 
 [검증 함수](../../../scripts/runtime_client_storage_qualification.py) · [신규34 시험](../../../tests/test_runtime_client_storage_qualification.py) · [계약·현재 승인 차이](../../design/client-storage-inactive-qualification.md) · [검증](../../evidence/client-storage-inactive-qualification-2026-10-24.json).
 
