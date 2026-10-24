@@ -1,6 +1,14 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
-## v0.829 후속 현재 — 공식 제품전환·DB149 보존 수용
+## v0.829 후속 현재 — 다음 실제효과를 새4지점으로 한정
+
+[실제읽기·효과대조·다음개발/시험](context-unarmed62-preflight.md) · [검증](../evidence/context-unarmed62-preflight-2026-10-24.json).
+
+완료한 중앙4개 전환을 반복하지 않고 같은 Spark 설치897/공개context ABI·새완료parent/current를 읽기30명령으로 수용했다. 새observer/회계기 대신 기존 `_VMACapture`의 명시context 선택을 사용하도록 공개4425byte/SHA b013debe·45초unarmed62를 준비했다. 기존58+setter/resolver4지점은 비장착 승인/옛 다른4hook과 구분해 직접응답 요청·미수신이며 실제장착0이다. 로컬compile2/AST·shape산술·새pytest/전수/PG0·DB149재조회0이다.
+
+응답 후 새HEAD/current/정확코드·설치로 단회 실행하며 완료 사전검사/옛58/비장착/설치/CAS를 반복하지 않는다. 실제 같은 사용자/source/S1/Raw/headACK/복구·독립backing/end/fence·비영GPU 중앙정산/다중노드→동일P2→P3/RC 조건은 그대로다. 추가reset/권한우회·Unknown해제·선택기능 확대0·**첫 배포판 미완료**다.
+
+## v0.829 후속 이력 — 공식 제품전환·DB149 보존 수용
 
 [실제 전환·경계·다음 개발/시험](context-cfg-central-runtime-rollout.md) · [검증](../evidence/context-cfg-central-runtime-rollout-2026-10-24.json).
 

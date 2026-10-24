@@ -1,6 +1,19 @@
 # 06 — 환경·보존·실제 시험·장애 복구 인계
 
-## 현재 재개 경계 — 보정 중앙4개 Ready·새 완료parent와 DB149 보존
+## 현재 재개 경계 — Spark897/context ABI 읽기수용·추가4지점 미장착
+
+[정확범위·다음개발/시험](../../design/context-unarmed62-preflight.md) · [검증](../../evidence/context-unarmed62-preflight-2026-10-24.json).
+
+새완료plan64cea37b/head3771f9d5·중앙9b591ea4는그대로다. 같은Spark/helper/current와
+prefix209b6e2e/device66306/inode11822858/0700·전체897 SHA·공개context ABI/loaded build·
+자기FD복귀를읽기30명령으로확인했다. source365 host키/원문/보존35DB·DB149조회0이다.
+옛58/비장착은재실행하지않았다. 새62는setter/resolver4지점의node-global추가장착으로
+직접응답요청·미수신/실제시도0이다. 공개4425byte/SHA b013debe/45초unarmed·소유정리·
+arm/sample/GPU/source/DB변경0을고정했으며옛V6의다른4hook승인으로대체하지않는다.
+응답후에도새HEAD/current/같은코드·설치를대조하고c7dd0a50의/tmp일회guard는재생하지않는다.
+완료사전검사/설치/CAS반복·reset재시도/새tenant/SQL/timeoutUnknown우회는하지않는다.
+
+## 이력 — 보정 중앙4개 Ready·새 완료parent와 DB149 보존
 
 [실제 전환·다음 개발/시험](../../design/context-cfg-central-runtime-rollout.md) · [검증](../../evidence/context-cfg-central-runtime-rollout-2026-10-24.json).
 

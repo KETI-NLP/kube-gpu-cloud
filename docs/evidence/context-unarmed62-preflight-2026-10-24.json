@@ -1,0 +1,17 @@
+{
+  "date": "2026-10-24",
+  "verification_commit": "c7dd0a50147dccedc7ea39a96eb47842155d99a3",
+  "source_files_before_after_actual_same_SHA": 4212,
+  "scope": "Fresh actual read-only Spark installed897/public joint-context ABI/current-parent checks, exact local pending unarmed62 packet; no attachment attempt",
+  "audit": {"path": "/tmp/gp-context-next.NTKJrN5b/audit-result.json", "sha256": "019fbcf180e06928797eff768397071c728c0c559aa85a7a293071cf4710ccc2", "references": 50},
+  "actual": {"recorded_commands": 30, "exit0": 30, "original_driver_exit": 0, "node": "spark-6bd6", "node_UID": "3b7cf6ae-2634-45f6-9296-55f72f24035e", "boot": "1c87abbf-9d3a-4f78-b1d1-1a8e79b0b525", "helper_namespace": "gpu-operator", "helper": "nvidia-container-toolkit-daemonset-jg55w", "helper_UID": "5a209c69-1b17-49fe-bf2c-6e3d564e8750", "helper_restart": 3, "installed_payload_files_SHA_verified": 897, "prefix_pin": {"device": 66306, "inode": 11822858, "uid": 0, "mode": 448}, "manifest_sha256": "b8807dc1371ae5f0cfc6ae5dfdb8f867fc576b3948b1d5ddfc274db73f33566d", "public_joint_VMA_and_context_ABI_verified": true, "compiled_loaded_build_verified": true, "original_FD_set_restored": true, "parent_head": "3771f9d5e1099be290ef64697c0ad5d3de9d209cdbe2352669c12f2bc6031cda", "core5_Ready_UID_spec_reader_shared_Secret_current_preserved": true},
+  "pending": {"code_bytes": 4425, "code_sha256": "b013debe1372942293c671784645b8f2f9b93da5f1965442df21e0624fc08c32", "old_links": 58, "planned_links": 62, "additional_global_points": [{"symbol": "nv_add_mapping_context_to_file", "kinds": ["return", "entry"]}, {"symbol": "nv_get_file_private", "kinds": ["return", "entry"]}], "bounded_seconds": 45, "new_shared_map_value_capacity_bytes": 13856, "mmap_thread_value_increase_bytes": 512, "trace_state_value_bytes": 128, "kernel_allocator_keys_perf_JIT_CPU_cost_unmeasured": true, "direct_additional_4_point_attachment_approval_requested": true, "approval_response_received_at_this_record": false, "actual_unarmed62_attempts": 0, "arm_seal_sample_GPU_source_DB_effects": false},
+  "local_validation": {"compile_checked_public_packets": 2, "AST_no_arm_seal_sample_boundary": true, "readonly_no_capture_create_or_enter": true, "extra_point_and_shape_arithmetic_verified": true, "new_pytest_collected_executed_passed": 0, "whole_project_collection_execution": 0, "new_PostgreSQL_or_SQLite_fixtures": 0, "previous_test_results_added": false},
+  "actual_DB149_fingerprints_requeried": false,
+  "actual_BPF_GPU_source_or_DB_effects": 0,
+  "new_product_TEST_SQL_lock_changes": 0,
+  "source365_host_key_raw_or_preserved35DB_access": false,
+  "Unknown_Credit_slot_writes": false,
+  "next_ticket": "Explicit response for exact additional setter/resolver4 node-global points, then fresh current/source/parent/installed-code checks and one unarmed62 qualification; same actual user/source/S1/Raw/headACK/recovery, independent allocation/end/fence, nonzero central GPU settlement/multinode, same-install P2 and actual P3 recovery/RC remain required",
+  "first_release_complete": false
+}

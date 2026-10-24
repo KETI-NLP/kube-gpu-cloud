@@ -3,9 +3,10 @@
 2026-10-24 · v0.829 / schema064 · 기준 cda893c3.
 [검증](../evidence/context-unattached-verifier-2026-10-24.json).
 
-후속 [정확 CFG 보정 공급물 준비](context-cfg-offline-supply.md)는 완료했다.
-새897/209b6e2e·중앙image9b591ea4는 개발호스트 준비/로컬 검증이며 실제 ARM 설치·
-클러스터 반입/중앙 전환은 아직0이다. 아래 보정 뒤의 공급 준비 계획은 이 후속 자료를 우선한다.
+후속 [보정 ARM 설치](context-cfg-arm-inactive-install.md)·[중앙4개 전환](context-cfg-central-runtime-rollout.md)은 완료했다.
+다음 [실행창 전 실제읽기·추가4지점 영향](context-unarmed62-preflight.md)은897/209b6e2e와
+새완료parent를사용한다. 비장착14개 수락은 장착/arm·실제source·물리 권위의 승인이 아니다.
+아래 보정 뒤 공급 준비·당시 승인 대기는 각 시점의 이력이다.
 
 ## 후속 현재 — 도달 불가 점프 보정과 실제14개 수락
 

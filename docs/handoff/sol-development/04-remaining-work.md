@@ -1,6 +1,14 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
-## v0.829 후속 현재 — CFG 제품CAS·DB149 보존 수용 / 실제 동일실행 증거 남음
+## v0.829 후속 현재 — 실행창 전 읽기수용·추가4지점 응답 대기
+
+[실제범위·다음개발/시험](../../design/context-unarmed62-preflight.md) · [검증](../../evidence/context-unarmed62-preflight-2026-10-24.json).
+
+실제30읽기명령exit0으로 새parent/current·제품4/OIDC/Secret·Spark 설치897 SHA/inode·공개joint/context ABI/loaded build·자기FD복귀를 확인했다. 중앙9b591ea4/CAS는직전완료·이번DB149재조회/새BPF/GPU/source/DB변경0이다. 다음62link는기존58+새setter/resolver4지점의실제장착이므로27map/14비장착 승인과구분해직접응답요청·미수신/실제시도0이다. 공개4425byte/SHA b013debe/45초unarmed정확범위와shape비용을봉인했다. 같은4212 SHA/compile2·AST/산술·새pytest/전수/PG0이다.
+
+**다음필수 P1-O3/R2:** 해당응답→새HEAD/current/정확설치·코드→단회unarmed62·원래소유정리다. 이성공도실제사용자/source/epoch/holder 실행창/S1/Raw/archive/headACK/유실·재전송·재시작/current·적격독립allocation/backing/공유·위임/deferred/GSP/end/fence·비영GPU중앙정산/다중노드를대신하지않는다. 동일P2공식여정/제한자격/복구→P3실제무결성/공동복구/RPO-RTO/동시/최종전수/RC가남는다. 완료사전검사/옛58/비장착/설치/CAS반복·새tenant/source/SQL/timeoutUnknown우회0·**첫배포판미완료**다.
+
+## v0.829 후속 이력 — CFG 제품CAS·DB149 보존 수용 / 실제 동일실행 증거 남음
 
 [실제 범위·다음 개발/시험](../../design/context-cfg-central-runtime-rollout.md) · [검증](../../evidence/context-cfg-central-runtime-rollout-2026-10-24.json).
 

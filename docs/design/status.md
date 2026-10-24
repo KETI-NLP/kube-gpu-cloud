@@ -1,4 +1,14 @@
-# v0.829 후속 현재 — CFG 중앙4개 실제 전환·DB149 보존 / 관련324 통과
+# v0.829 후속 현재 — 실제 실행창 전 context ABI·설치897 확인 / 추가4지점 응답 대기
+
+[실제 읽기·변경 효과·다음 개발/시험](context-unarmed62-preflight.md) · [검증](../evidence/context-unarmed62-preflight-2026-10-24.json).
+
+새완료parent64cea37b/head3771f9d5와 Spark/helper/current·reader/shared Secret·제품4/OIDC UID/spec/Ready를 대조했다. 같은prefix209b6e2e/inode11822858·설치897 SHA·실제loaded/compiled580·공개joint VMA/context ABI·자기FD복귀를 읽기30명령exit0으로 수용했다. 새BPF/GPU/source/DB변경0·DB149재조회0·중앙9b591ea4 전환은 직전완료 이력이다.
+
+다음62link는 기존58에 setter/resolver entry/return4지점을 실제node-global 장착한다. 승인된27map/14program 비장착이나 옛V6의다른4hook과 효과가 달라 직접응답을 요청했다. 공개4425byte/SHA b013debe·45초 unarmed/소유정리·arm/sample/GPU/source/DB변경0의정확범위를 봉인했고 실제시도0·응답미수신이다. 같은4212 SHA/로컬compile2·AST/shape산술 확인·새pytest/전체전수/새PG0이며 과거324/351합산0이다.
+
+**다음 P1-O3/R2:** 해당응답 후 새HEAD/current/설치·고정코드 대조→단회unarmed62다. 성공도 원래실행창/source/S1·독립allocation/backing/공유·위임/deferred/GSP/end/fence·같은사용자비영GPU 중앙정산/다중노드의권위가 아니다. 이어 동일P2→P3 무결성/공동복구/RPO-RTO/동시/최종전수/RC가 필수다. 대기중 완료사전검사/비장착/58/설치/CAS 반복이나 승인우회0·**첫 배포판 미완료**다.
+
+# v0.829 후속 이력 — CFG 중앙4개 실제 전환·DB149 보존 / 관련324 통과
 
 [실제 전환·검증 수준·다음 개발/시험](context-cfg-central-runtime-rollout.md) · [검증](../evidence/context-cfg-central-runtime-rollout-2026-10-24.json).
 
