@@ -1,6 +1,12 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
-## v0.829 후속 현재 — 변경된 payload만 새 공급물로 준비
+## v0.829 후속 현재 — 정확 새 ARM 비활성 설치 수용
+
+[실제 수용·미완료·다음 개발/시험](mapping-ancestry-arm-inactive-install.md) · [검증](../evidence/mapping-ancestry-arm-inactive-install-2026-10-24.json).
+
+기존 승인·동일 공식installer로 새prefix0fabe6c6/ARM897을 단회 설치하고 임시UID2개를 정리했다. 제품/TEST/회계기/SQL 추가0·기존33manifest/core5/원래 중앙4Pod 보존·관련260수집·실행·통과/같은4194 SHA다. 새중앙image 반입/전환·source-S1/물리/GPU정산·전체전수0이다. 완료 설치/uncordon/RW3/Raw 행렬을 반복하지 않고 P1 적격독립backend/같은 사용자 정산·다중노드/정확중앙공급→동일P2→P3 공동복구/무결성/RPO-RTO/최종전수/RC 종료 기준을 유지한다. **첫 배포판 미완료**다.
+
+## v0.829 후속 이력 — 변경된 payload만 새 공급물로 준비
 
 [산출물·경계·다음 개발/시험](mapping-ancestry-offline-supply.md) · [검증](../evidence/mapping-ancestry-offline-supply-2026-10-24.json).
 

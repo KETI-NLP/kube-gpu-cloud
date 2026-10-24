@@ -2,6 +2,12 @@
 
 ## 현재 상태
 
+[최신 계보 ARM 비활성 설치·정리](docs/design/mapping-ancestry-arm-inactive-install.md) · [검증](docs/evidence/mapping-ancestry-arm-inactive-install-2026-10-24.json).
+
+Spark 새prefix0fabe6c6/897payload·CLI27/핵심15 import·전체SHA·임시UID2정리/같은inode·기존33manifest/core5/중앙4Pod 보존을 수용했다. 관련6전체파일260수집·실행·통과/780phase·같은4194 SHA/원래exit0이다. 실제 source-S1/GPU정산·새 중앙image반입/전환·전체전수0이며 다음 P1-O3/R2 적격독립backend/같은 사용자 비영GPU정산·다중노드/정확중앙공급→동일P2/P3·최종전수/RC·**첫 배포판 미완료**다.
+
+직전 공급 준비 시점의 기록:
+
 [최신 계보 offline·로컬 image 준비](docs/design/mapping-ancestry-offline-supply.md) · [검증](docs/evidence/mapping-ancestry-offline-supply-2026-10-24.json).
 
 현재897 payload의 wheel7·AMD/ARM V6·로컬 중앙 image를 준비했다. AMD 새 환경/로컬 image 각각 CLI27/import42/복구help3·설치897 SHA와 합성8조합을 검증했고 관련7전체파일312수집·실행·통과/936phase/원래exit0이다. 기존40image 보존·새 실제 노드 설치/롤아웃/source-S1/GPU정산 수용/전체전수0이다. 다음 P1-O3/R2 실제 독립 backend·같은 사용자 비영GPU 정산/다중노드·정확 공급/current→동일P2/P3/최종전수/RC이며 **첫 배포판 미완료**다.

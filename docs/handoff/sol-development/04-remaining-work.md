@@ -1,6 +1,14 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
-## v0.829 후속 현재 — 최신 계보의 공급 준비 완료(개발 호스트)
+## v0.829 후속 현재 — 최신 계보 ARM 비활성 설치 완료
+
+[실제 수용·미완료·다음 개발/시험](../../design/mapping-ancestry-arm-inactive-install.md) · [검증](../../evidence/mapping-ancestry-arm-inactive-install-2026-10-24.json).
+
+Spark 새prefix0fabe6c6의 ARM897/CLI27/전체SHA·정리 후 같은inode·기존33manifest/core5/중앙4Pod 보존을 수용했다. 같은4194 SHA/관련260수집·실행·통과·원래exit0·전체전수0이다. 새 중앙image3912a4e0의 실제 노드 반입/전환과 실제 source-S1/물리/GPU정산 수용은0이다.
+
+**다음 필수 P1-O3/R2:** 적격 독립 allocation/backing/공유·위임/deferred/GSP/end/fence·같은 실제 사용자/source/S1/Raw/archive/headACK/유실·재전송·재시작/current·비영GPU 중앙정산/다중노드다. 정확 새 중앙산출물 current 권한/UID/parent/Secret/DB역할·영향 대조/공식반입/CPU/CAS/보존도 남는다. 별도27map/14program 비장착 BPF scope 승인 미수신·우회0이다. 완료 설치/uncordon/RW3/Raw 행렬은 반복하지 않는다. 동일P2→P3 무결성/공동복구/RPO-RTO/동시·in-flight/최종전수/RC·**첫 배포판 미완료**다.
+
+## v0.829 후속 이력 — 최신 계보의 공급 준비 완료(개발 호스트)
 
 [완료 산출물·증거 수준·다음 개발/시험](../../design/mapping-ancestry-offline-supply.md) · [검증](../../evidence/mapping-ancestry-offline-supply-2026-10-24.json).
 

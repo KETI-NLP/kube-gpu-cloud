@@ -1,6 +1,14 @@
 # 05 — 개발·시험·빌드·증거 기록 실행 안내
 
-## v0.829 후속 현재 — 최신 offline·로컬 image의 관련 수용
+## v0.829 후속 현재 — 실제 ARM 비활성 설치의 관련 수용
+
+[원래 시험·실제 결과·증거 경계](../../design/mapping-ancestry-arm-inactive-install.md) · [검증](../../evidence/mapping-ancestry-arm-inactive-install-2026-10-24.json).
+
+원래 session93865/PID4172841의6전체파일260수집·실행·통과/780phase/exit0/JUnit26.663초·같은4194 SHA다. 범위는 test_runtime_pilot_inputs.py·test_runtime_pilot_install.py·test_runtime_pilot_content_install.py·test_runtime_original_installer_startup.py·test_release_install_smoke.py·test_release_previous_imports.py다. 새/tmp 전용 fixture·offline/외부runtime 비활성 환경이며 새PG/SQLite/전체전수/이전결과합산0이다. 실제 ARM CLI27/전체897 SHA/핵심15 import/native CPU 검사는 pytest 수와 분리한다.
+
+단회 설치/cleanup 완료 스크립트를 재실행하지 않는다. 새 실제 작업은 새HEAD/current·권한/UID/boot/parent/Secret/영향 대조·새 증거 디렉터리를 사용하고, 원래 프로세스가 실행 중이면 같은 handle만 추적한다. 세션4218 소멸 뒤 원래 terminal exit0을 검증했으며 재설치0이다. P1 실제독립backend/같은 사용자 비영GPU정산·다중노드/정확중앙공급→동일P2/P3/최종전수/RC가 남는다.
+
+## v0.829 후속 이력 — 최신 offline·로컬 image의 관련 수용
 
 [공식 검증 경로·산출물·실패 이력](../../design/mapping-ancestry-offline-supply.md) · [검증](../../evidence/mapping-ancestry-offline-supply-2026-10-24.json).
 

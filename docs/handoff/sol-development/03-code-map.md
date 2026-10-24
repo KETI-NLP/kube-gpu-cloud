@@ -1,6 +1,12 @@
 # 03 — 코드·시험 수정 위치 지도
 
-## v0.829 후속 현재 — 최신 계보 공급 준비의 기존 코드 경로
+## v0.829 후속 현재 — 최신 계보 ARM의 기존 공식 설치 경로
+
+[실제 수용·경계·다음 개발/시험](../../design/mapping-ancestry-arm-inactive-install.md) · [검증](../../evidence/mapping-ancestry-arm-inactive-install-2026-10-24.json).
+
+제품/TEST 수정0이다. 기존 [공식 installer](../../../scripts/install_runtime_pilot_inputs.py)의 동일 SHA를 그대로 사용해 새prefix0fabe6c6에 ARM897을 단회 비활성 설치했다. CLI27/핵심15 import·전체SHA·정리 후 같은inode/기존33manifest·중앙4Pod 보존·관련260통과다. 임시 실행/감사는 /tmp/gp-ancestry-arm.OOJfOjFN에 보존했다. 설치/CPU 검사를 새BPF/source-S1/물리/GPU정산 권위로 승격하지 않으며 P1-O3/R2/정확중앙공급→동일P2/P3는 필수 잔여다.
+
+## v0.829 후속 이력 — 최신 계보 공급 준비의 기존 코드 경로
 
 [산출물·검증·다음 작업](../../design/mapping-ancestry-offline-supply.md) · [검증](../../evidence/mapping-ancestry-offline-supply-2026-10-24.json).
 

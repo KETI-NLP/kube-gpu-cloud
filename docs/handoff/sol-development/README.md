@@ -1,6 +1,12 @@
 # GPT-5.6-Sol High 개발 인계서
 
-## v0.829 후속 현재 — 최신 계보 offline·로컬 image 준비 / 관련312 통과
+## v0.829 후속 현재 — 최신 계보 ARM 비활성 설치·정리
+
+[실제 수용·미완료·다음 개발/시험](../../design/mapping-ancestry-arm-inactive-install.md) · [검증](../../evidence/mapping-ancestry-arm-inactive-install-2026-10-24.json).
+
+Spark 새prefix0fabe6c6의 ARM897/CLI27/핵심15 import·전체SHA와 임시UID2정리/같은inode·기존33manifest/core5/원래 중앙4Pod 보존을 수용했다. 같은4194 SHA/관련6전체파일260수집·실행·통과/780phase/원래exit0·제품/TEST/PG/전체전수0이다. 이전312/209/과거260 합산0이다. 실제 source-S1/독립 물리 권위/GPU정산·새 중앙image반입/전환은0이며 다음 P1-O3/R2 실제독립backend/같은 사용자 비영GPU정산·다중노드/정확중앙공급→동일P2/P3/최종전수/RC·**첫 배포판 미완료**다. workstation2 uncordon/RW3는 완료 이력으로 반복하지 않는다.
+
+## v0.829 후속 이력 — 최신 계보 offline·로컬 image 준비 / 관련312 통과
 
 [최신 산출물·실제/로컬 구분·다음 개발/시험](../../design/mapping-ancestry-offline-supply.md) · [검증](../../evidence/mapping-ancestry-offline-supply-2026-10-24.json).
 

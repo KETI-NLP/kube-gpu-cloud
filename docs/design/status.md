@@ -1,4 +1,14 @@
-# v0.829 후속 현재 — 최신 계보 offline·로컬 image 준비 / 관련312 통과
+# v0.829 후속 현재 — 최신 계보 ARM 비활성 설치·정리 / 관련260 통과
+
+[실제 설치·검증 경계·다음 개발/시험](mapping-ancestry-arm-inactive-install.md) · [검증](../evidence/mapping-ancestry-arm-inactive-install-2026-10-24.json).
+
+Spark 새prefix0fabe6c6에 공식 ARM897을 단회 비활성 설치했다. CLI27·artifact45/전체897 SHA·핵심15 import·native CPU 검사를 수용했고 임시UID2개 정리 후 같은inode/빈stage·기존33manifest/144parent항목·core5/원래 중앙4Pod·parent/Secret을 보존했다. 외부422명령exit0·새 BPF/source/S1/GPU/DB/Unknown 변경0이다. workstation2 uncordon/RW3는 완료 이력으로 중복 변경0이다.
+
+같은4194 SHA의 **6전체파일260수집/260실행/260통과**·780phase·원래exit0/JUnit26.663초·새제품/TEST/PG/전체전수0이다. 이전312/209/과거260 합산0이다. 새 중앙image3912a4e0 노드 반입/전환은0·실제 독립 allocation/backing/end/fence/사용자 GPU 정산 수용도0이다.
+
+다음 **P1-O3/R2** 적격 독립 backend·같은 실제 사용자/source/S1/Raw/archive/headACK/유실·재전송·재시작/current·비영GPU 중앙정산/다중노드와 정확 중앙 산출물 current/영향 대조·공식 반입/CPU 수용/CAS/보존 검증이다. 별도27map/14program 비장착 BPF scope 승인 미수신·우회0이다. 완료 설치/uncordon/RW3/Raw 행렬 반복0이며 동일P2→P3 무결성/공동복구/RPO-RTO/동시·in-flight/최종전수/RC·**첫 배포판 미완료**다.
+
+# v0.829 후속 이력 — 최신 계보 offline·로컬 image 준비 / 관련312 통과
 
 [산출물·설치 검증·다음 개발/시험](mapping-ancestry-offline-supply.md) · [검증](../evidence/mapping-ancestry-offline-supply-2026-10-24.json).
 

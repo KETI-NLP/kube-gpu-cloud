@@ -1,6 +1,12 @@
 # 06 — 환경·보존·실제 시험·장애 복구 인계
 
-## v0.829 후속 현재 — 최신 준비 산출물과 실행 호스트를 분리
+## v0.829 후속 현재 — 최신 ARM 비활성 설치와 소유 UID 정리
+
+[설치·정리·실제 경계·다음 개발/시험](../../design/mapping-ancestry-arm-inactive-install.md) · [검증](../../evidence/mapping-ancestry-arm-inactive-install-2026-10-24.json).
+
+Spark 새prefix0fabe6c6/ARM897은 설치된 상태로 보존한다. 임시 Pod/정책 원래UID2개는 조건부 정리/부재 확인했고 ephemeral 업로드 복사본만 제거했다. 로컬 원본캡슐·installer는 보존하며 빈stage/동일설치inode·전체SHA·기존33manifest/144parent항목·core5/원래 중앙4Pod·parent/Secret을 확인했다. 새 daemon/source/BPF/GPU/DB/Unknown 변경0·source365/보존35DB 접근0이다. 같은4194 SHA/관련260통과·전체전수0이며 새중앙image 반입/전환·P1 실제GPU/정산·P2/P3 복구/최종전수/RC는 미완료다. workstation2 cordon 불필요 답변은 확인했지만 uncordon/RW3는 이미 완료해 중복 변경하지 않는다.
+
+## v0.829 후속 이력 — 최신 준비 산출물과 실행 호스트를 분리
 
 [산출물 경로·SHA·실제/로컬 경계](../../design/mapping-ancestry-offline-supply.md) · [검증](../../evidence/mapping-ancestry-offline-supply-2026-10-24.json).
 

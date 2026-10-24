@@ -1,5 +1,11 @@
 # 공용 GPU 플랫폼 상세 설계 — v0.72
 
+[최신 계보 ARM 비활성 설치·정리](mapping-ancestry-arm-inactive-install.md) · [검증](../evidence/mapping-ancestry-arm-inactive-install-2026-10-24.json).
+
+새prefix0fabe6c6의 실제 ARM897/CLI27/핵심15 import·전체SHA와 임시UID2정리/같은inode·기존33manifest/core5/중앙4Pod 보존을 수용했다. 같은4194 SHA/관련260수집·실행·통과·전체전수0이다. 실제 source-S1/물리/GPU정산·새 중앙image반입/전환0·다음 P1-O3/R2 실제독립backend/같은 사용자 정산·다중노드/정확중앙공급→동일P2/P3/최종전수/RC·**첫 배포판 미완료**다.
+
+직전 공급 준비 시점의 기록:
+
 [최신 계보 offline·로컬 image 준비](mapping-ancestry-offline-supply.md) · [검증](../evidence/mapping-ancestry-offline-supply-2026-10-24.json).
 
 제품2모듈을 포함한 현재897·wheel7/두 V6/새 로컬 image를 준비했다. related312통과·같은4192 SHA·실제 설치897/15모듈 SHA·합성8조합/CLI27/import42/help3을 로컬 검증했다. 초기 cache 실패2는 보존했고 nativeELF6은 이전과 동일·기존40image 보존이다. 클러스터 반입/설치/실제 source-S1/GPU정산/전체전수0·P1 실제 독립 backend/같은 사용자 정산·다중노드→동일P2/P3/최종전수/RC·**첫 배포판 미완료**다.
