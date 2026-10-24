@@ -1,6 +1,12 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
-## v0.829 후속 현재 — 원래 getter→client 저장소 수명 producer / 관련647 통과
+## v0.829 후속 현재 — 양성 저장소 세대 CAS·불변 이력 / 관련675 통과
+
+[계약·검증·다음 개발/시험](../../design/rm-client-storage-generations.md) · [검증](../../evidence/rm-client-storage-generations-2026-10-24.json).
+
+양성 birth/free-return·원래 신원/이전 행·현재성/세대 CAS로 정상 주소 재사용을 허용하고 private/public 이력을 불변 보존했다. 진행 중/Gap/경쟁 패배·stale return은 새 세대를 완료하지 못하며 full RM/GSP/physical·회계 권위는 없다. 동일4259 SHA·20전체파일675수집/실행/통과(신규28)·2025phase·원래exit0·정적4통과·예비53/81/보조1 합산0이다. 같은 Spark map13/program6 실제 비장착 verifier/FD19 복귀·16명령exit0이며 실제 장착/source/DB/설치/62/notrace4/reset/전수0이다. 다음 P1-O3/R2는 소유39의6-map collector/명시 frame·같은 Root parse/실패·정리·재시작·현재성→비활성 actual link/miss/정리→적격 source/S1/headACK/current·deferred GSP/독립 backing/end/fence·중앙 비영GPU/다중노드·동일P2/P3/최종전수/RC다. Unknown/옛 Gap 우회0·첫 배포판 미완료다.
+
+## v0.829 후속 이력 — 원래 getter→client 저장소 수명 producer / 관련647 통과
 
 [계약·검증·다음 개발/시험](../../design/rm-client-storage-carrier.md) · [검증](../../evidence/rm-client-storage-carrier-2026-10-24.json).
 

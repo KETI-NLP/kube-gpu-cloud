@@ -1,4 +1,14 @@
-# v0.829 후속 현재 — 원래 getter→client 저장소 수명 producer / 관련647 통과
+# v0.829 후속 현재 — 양성 저장소 세대 CAS·불변 이력 / 관련675 통과
+
+[계약·실제/로컬 검증·다음 개발/시험](rm-client-storage-generations.md) · [검증](../evidence/rm-client-storage-generations-2026-10-24.json).
+
+저장소 producer의 영구 주소 거절을 양성 birth/free-return·이전 public 행·원래 신원·현재성·generation CAS로 보완했다. current master와 immutable private history/public predecessor를 분리해 정상2~64세대 재사용에도 옛 행을 보존하며, 진행 중/Gap/경쟁 패배·옛 return의 새 세대 완료는 거절한다. 기존 getter 기본4 bytes는 동일하다. **저장소 관측이며 RM ref/GSP/physical·정산 권위나 collector/source/S1 통합은 아니다.**
+
+동일4259 SHA·20전체파일 **675수집/675실행/675통과(신규28)**·2025phase·JUnit138.314초·원래exit0·정적4통과다. 예비53/81·보조ordinal1·과거 수는 합산0이다. 같은 Spark/helper/current/build/config에서 합성 map13/program6 **실제 비장착 verifier 통과·자기 FD19 복귀**/16명령exit0을 확인했다. 실제 perf/link/arm/표본/GPU/source/DB·설치/62/notrace4/reset 반복·전수0이다.
+
+**다음 P1-O3/R2:** 같은 원래39의 owner/map ID/current/seal/read-once collector에6 map·getter binding/free2와 새 명시 frame/같은 Root parse를 연결하고 부분 실패/정리/재시작·현재성→actual 비활성 link/miss/정리를 수용한다. 이어 같은 실제 사용자/source/S1/Raw/archive/headACK/current·deferred GSP/독립 backing/end/fence·중앙 비영GPU/다중노드→동일P2/P3/최종전수/RC는 모두 필수다. Unknown/옛 Gap 우회0·첫 배포판 미완료다.
+
+# v0.829 후속 이력 — 원래 getter→client 저장소 수명 producer / 관련647 통과
 
 [구현·실제/로컬 경계·다음 개발/시험](rm-client-storage-carrier.md) · [검증](../evidence/rm-client-storage-carrier-2026-10-24.json).
 

@@ -1,6 +1,12 @@
 # 06 — 환경·보존·실제 시험·장애 복구 인계
 
-## v0.829 후속 현재 — 원래 getter→client 저장소 수명 producer / 관련647 통과
+## v0.829 후속 현재 — 양성 저장소 세대 CAS·불변 이력 / 관련675 통과
+
+[현재 환경·실제 영향·다음 개발/시험](../../design/rm-client-storage-generations.md) · [검증](../../evidence/rm-client-storage-generations-2026-10-24.json).
+
+같은 Spark/helper UID/boot/spec/image/권한·compiled/loaded build/config의 map13/program6 비장착 verifier 통과·자기 FD19 복귀/16명령exit0을 확인했다. 입력 native/task/file/Scope/callsite는 합성이며 실제 장착/arm/GPU/source/DB/설정/설치0이다. 양성 storage 세대 CAS/불변 이력은 동일4259 SHA·20전체파일675수집/실행/통과(신규28)·2025phase·원래exit0·예비/보조 합산0이며 기존 getter4 기본bytes도 보존했다. SQL64/lock/원본11/동결45/역사 Raw/Gap/35DB·prefix3d7913d9/중앙9b591ea4는 그대로다. 다음은 같은39 collector/명시 frame/소유·정리·재시작·현재성→비활성 actual link/miss/정리→적격 source/S1/headACK/current·deferred GSP/독립 backing/end/fence·비영GPU/다중노드·동일P2/P3/최종전수/RC다. 62/notrace4/reset/전수 반복0·첫 배포판 미완료다.
+
+## v0.829 후속 이력 — 원래 getter→client 저장소 수명 producer / 관련647 통과
 
 [현재 환경·검증 영향·다음 개발/시험](../../design/rm-client-storage-carrier.md) · [검증](../../evidence/rm-client-storage-carrier-2026-10-24.json).
 

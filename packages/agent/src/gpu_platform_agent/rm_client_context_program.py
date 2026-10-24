@@ -66,7 +66,7 @@ def instructions(scope, native, tasks, objects, kind, returns, *, storage_bindin
     if storage_binding is not None:
         from gpu_platform_agent.rm_client_storage_program import binding
 
-        binding(storage_binding, owned, size=3)
+        binding(storage_binding, owned, size=4)
     p = _BoundImportProgram((scope, *native, tasks[2]))
     e, b = p.emit, p.branch
     returning, name = kind.endswith("return"), kind.startswith("name")
