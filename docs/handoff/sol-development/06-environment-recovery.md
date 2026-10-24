@@ -1,6 +1,14 @@
 # 06 — 환경·보존·실제 시험·장애 복구 인계
 
-## v0.829 후속 현재 — 최신 중앙 이미지 실제 반입·CPU 수용 / 관련351 통과
+## v0.829 후속 현재 — 최신 중앙4개 CAS·DB149 보존 / 관련324 통과
+
+[최신 실제 전환·보존·다음 개발/시험](../../design/mapping-ancestry-central-runtime-rollout.md) · [검증](../../evidence/mapping-ancestry-central-runtime-rollout-2026-10-24.json).
+
+공식 dry-run5 뒤 Secret1+중앙4개 CAS5를 적용했고 새Pod4개·실행7/init7컨테이너의 정확image3912a4e0/Ready/restart0을 수용했다. API pinned TLS health2·자기역할/ACL/PID1 4개·설치15모듈 SHA/계보·DB149객체/원장/Credit/Unknown 전후fingerprint 동일·비release/reader/옛parent 보존이다. 같은4198 SHA의 **5전체파일324수집/324실행/324통과**·972phase·원래exit0/JUnit83.822초·새/tmpPG1 정리/잔여0이며 전체전수/이전결과합산0이다. 초기Ready대기/CAS0·보존보조잠금/로그충돌은 보존했고 최종직렬검사 통과·추가CAS0이다. 새BPF/source-S1/실제GPU정산 수용0이다.
+
+다음 **P1-O3/R2**는 적격 독립 allocation/backing/공유·위임/deferred/GSP/end/fence·같은 실제 사용자/source/S1/Raw/archive/headACK/유실·재전송·재시작/current·비영GPU 중앙정산/다중노드다. 완료한 최신 중앙반입/CAS·Spark 설치·064/uncordon/RW3는 반복하지 않는다. 별도27map/14program 비장착 BPF scope 승인 미수신·우회0이다. 동일P2 공식사용자여정/제한자격/복구→P3 무결성/공동복구/RPO-RTO/동시·in-flight/최종전수/RC·**첫 배포판 미완료**다.
+
+## v0.829 후속 이력 — 최신 중앙 이미지 실제 반입·CPU 수용 / 관련351 통과
 
 [최신 실제 반입·경계·다음 개발/시험](../../design/mapping-ancestry-central-node-import.md) · [검증](../../evidence/mapping-ancestry-central-node-import-2026-10-24.json).
 
