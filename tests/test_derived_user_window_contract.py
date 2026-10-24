@@ -17,7 +17,7 @@ def cut(mode):
 
 @pytest.mark.parametrize("mode", sorted(MATERIALS))
 def test_every_explicit_derived_mode_has_a_closed_v4_root_and_same_1024_256_limits(mode):
-    assert set(MATERIALS) == m.DERIVED_MODES and len(m.DERIVED_MODES) == 13
+    assert set(MATERIALS) == m.DERIVED_MODES and len(m.DERIVED_MODES) == 17
     assert m.WINDOW_PROFILES[mode] == m.DERIVED_LINEAGE_PROFILE
     assert mode in m.DESCENDANT_MODES
     value = cut(mode)
@@ -54,7 +54,7 @@ def test_derived_committed_lineage_keeps_exact_root_and_all_unselected_Raw(mode)
     scope = tracescope()
     raw = material(mode, scope)
     before = deepcopy(raw)
-    roots = None
+    roots = vmas = storage = None
     if mode == wire.PAGE_GUARD_MODE:
         combined = lineage.decode(
             dict(raw, mode=wire.TASK_LINEAGE_LARGE_MODE, frames=raw["frames"][:20]),
@@ -75,19 +75,44 @@ def test_derived_committed_lineage_keeps_exact_root_and_all_unselected_Raw(mode)
             wire.CLOSE_SPAN_MODE: history.close_span,
             wire.OUTER_CLOSE_MODE: history.outer_close,
             wire.ROOT_FREE_MODE: history.root_free,
+            wire.VMA_CUSTODY_MODE: history.vma_custody,
+            wire.VMA_JOINT_MODE: history.vma_custody,
+            wire.VMA_CONTEXT_MODE: history.mapping_custody,
+            wire.CLIENT_STORAGE_MODE: history.client_storage,
         }[mode]
-        value = module.decode(raw, scope, current=lambda: scope)
+        decode = module.decode_joint if mode == wire.VMA_JOINT_MODE else module.decode
+        value = decode(raw, scope, current=lambda: scope)
         if mode == wire.ROOT_FREE_MODE:
             roots = value
+        elif mode == wire.CLIENT_STORAGE_MODE:
+            storage, vmas, roots = value, value.original, value.original.original
+        elif mode in {wire.VMA_CUSTODY_MODE, wire.VMA_JOINT_MODE, wire.VMA_CONTEXT_MODE}:
+            vmas, roots = value, value.original
         while type(value) is not history.task_pages.Inventory:
             value = value.original
         combined = value.lineage
-    selected = select(combined, cut(mode), dict(pid=200), "a" * 64, root_inventory=roots)
+    selected = select(
+        combined,
+        cut(mode),
+        dict(pid=200),
+        "a" * 64,
+        root_inventory=roots,
+        vma_inventory=vmas,
+        storage_inventory=storage,
+    )
     assert selected.invocations and all(t[1] > 2 for t in selected.invocations)
     assert not selected.physical_authority and not selected.accounting_eligible
     assert raw == before
     with pytest.raises(ValueError):
-        select(combined, cut(mode), dict(pid=201), "a" * 64, root_inventory=roots)
+        select(
+            combined,
+            cut(mode),
+            dict(pid=201),
+            "a" * 64,
+            root_inventory=roots,
+            vma_inventory=vmas,
+            storage_inventory=storage,
+        )
 
 
 @pytest.mark.parametrize("mode", sorted(MATERIALS))

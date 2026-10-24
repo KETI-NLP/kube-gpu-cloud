@@ -1,0 +1,273 @@
+{
+  "date": "2026-10-24",
+  "baseline": "f918f697",
+  "schema": "064",
+  "explicit_diagnostic_profile_connected": true,
+  "profile": "runtime-original-rm-client-storage-context-candidate-1024/v1",
+  "mode": "rm-native-client-storage-context-candidate-1024",
+  "product_modules_changed": 7,
+  "related": {
+    "whole_files": 19,
+    "collected": 497,
+    "executed": 497,
+    "passed": 497,
+    "new_cases": 76,
+    "phases": 1491,
+    "JUnit_seconds": 3058.083,
+    "exit": 0
+  },
+  "stable_source_files": 4282,
+  "final_stages": [
+    {
+      "stage": "core-fixed",
+      "collected": 53,
+      "setup": {
+        "passed": 53
+      },
+      "call": {
+        "passed": 53
+      },
+      "teardown": {
+        "passed": 53
+      },
+      "JUnit_seconds": 1532.292,
+      "terminal": {
+        "exit": 0,
+        "source_unchanged": true,
+        "new_tmp_PG_pidfiles": []
+      }
+    },
+    {
+      "stage": "regress-fixed",
+      "collected": 444,
+      "setup": {
+        "passed": 444
+      },
+      "call": {
+        "passed": 444
+      },
+      "teardown": {
+        "passed": 444
+      },
+      "JUnit_seconds": 1525.791,
+      "terminal": {
+        "exit": 0,
+        "source_unchanged": true,
+        "new_tmp_PG_pidfiles": []
+      }
+    }
+  ],
+  "pytest_wall_seconds": {
+    "core": 1533.73,
+    "regress": 1530.71
+  },
+  "warnings": {
+    "core": 3,
+    "regress": 4
+  },
+  "static_commands_exit0": 4,
+  "new_cases": {
+    "user_selection": 13,
+    "user_actor_S1": 40,
+    "preflight_profile": 20,
+    "derived_mode": 3
+  },
+  "same_original_user_S1_API_archive_head_ACK_keyless_recovery_cases": 2,
+  "native_OCI_and_GPU_inputs_synthetic": true,
+  "preliminary": [
+    {
+      "stage": "first",
+      "collected": 31,
+      "setup": {
+        "passed": 13,
+        "failed": 18
+      },
+      "call": {
+        "passed": 13
+      },
+      "teardown": {
+        "passed": 31
+      },
+      "JUnit_seconds": 29.353,
+      "terminal": {
+        "exit": 1,
+        "source_unchanged": false,
+        "new_tmp_PG_pidfiles": []
+      }
+    },
+    {
+      "stage": "local-enabled",
+      "collected": 31,
+      "setup": {
+        "passed": 31
+      },
+      "call": {
+        "passed": 31
+      },
+      "teardown": {
+        "passed": 31
+      },
+      "JUnit_seconds": 858.608,
+      "terminal": {
+        "exit": 0,
+        "source_unchanged": false,
+        "new_tmp_PG_pidfiles": []
+      }
+    },
+    {
+      "stage": "new-paths",
+      "collected": 18,
+      "setup": {
+        "passed": 18
+      },
+      "call": {
+        "passed": 16,
+        "failed": 2
+      },
+      "teardown": {
+        "passed": 18
+      },
+      "JUnit_seconds": 557.475,
+      "terminal": {
+        "exit": 1,
+        "source_unchanged": false,
+        "new_tmp_PG_pidfiles": []
+      }
+    },
+    {
+      "stage": "preflight",
+      "collected": 80,
+      "setup": {
+        "passed": 80
+      },
+      "call": {
+        "passed": 80
+      },
+      "teardown": {
+        "passed": 80
+      },
+      "JUnit_seconds": 2.854,
+      "terminal": {
+        "exit": 0,
+        "source_unchanged": true,
+        "new_tmp_PG_pidfiles": []
+      }
+    },
+    {
+      "stage": "derived",
+      "collected": 61,
+      "setup": {
+        "passed": 61
+      },
+      "call": {
+        "passed": 61
+      },
+      "teardown": {
+        "passed": 61
+      },
+      "JUnit_seconds": 19.044,
+      "terminal": {
+        "exit": 0,
+        "source_unchanged": true,
+        "new_tmp_PG_pidfiles": []
+      }
+    },
+    {
+      "stage": "core",
+      "collected": 53,
+      "setup": {
+        "passed": 53
+      },
+      "call": {
+        "passed": 51,
+        "failed": 2
+      },
+      "teardown": {
+        "passed": 53
+      },
+      "JUnit_seconds": 1480.254,
+      "terminal": {
+        "exit": 1,
+        "source_unchanged": false,
+        "new_tmp_PG_pidfiles": []
+      }
+    },
+    {
+      "stage": "regress",
+      "collected": 444,
+      "setup": {
+        "passed": 444
+      },
+      "call": {
+        "passed": 444
+      },
+      "teardown": {
+        "passed": 444
+      },
+      "JUnit_seconds": 1523.129,
+      "terminal": {
+        "exit": 0,
+        "source_unchanged": false,
+        "new_tmp_PG_pidfiles": []
+      }
+    },
+    {
+      "stage": "same-user-fixed",
+      "collected": 2,
+      "setup": {
+        "passed": 2
+      },
+      "call": {
+        "passed": 2
+      },
+      "teardown": {
+        "passed": 2
+      },
+      "JUnit_seconds": 163.002,
+      "terminal": {
+        "exit": 0,
+        "source_unchanged": true,
+        "new_tmp_PG_pidfiles": []
+      }
+    }
+  ],
+  "preliminary_added_to_final": false,
+  "proof": {
+    "passed": true,
+    "baseline": "f918f697",
+    "wire_bytes_unchanged": true,
+    "previous_capture_profiles_preserved": 32,
+    "previous_held_window_modes_preserved": 19,
+    "only_explicit_storage_profile_and_window_added": true,
+    "legacy_v1_process_with_unbound41_payload_preserved_not_upgraded": true,
+    "frozen_prior_audits_verified": {
+      "/tmp/gp-storage-links.WEurZdb8/audit-result.json": {
+        "references": 63,
+        "sha256": "adb90347351e85c7869b90d83570fbcbcb392cc362d93a173309c52c764ed551"
+      },
+      "/tmp/gp-storage-wire.KLotRHmj/audit-result.json": {
+        "references": 51,
+        "sha256": "a440df5012b7c8328cbb9ac729f942483476139c9afa051a7b8f70a15419a5c6"
+      }
+    },
+    "frozen_overlay_source_differences": [
+      "gpu_platform_agent/rm_client_storage_capture.py"
+    ],
+    "qualifier_bytes_unchanged": true,
+    "frozen_packet_not_latest_release": true,
+    "original_decoder_authority_flags_unmodified": true,
+    "actual_cluster_BPF_GPU_source_install_actions": 0,
+    "previous_remote_rejection_not_retried": true,
+    "first_release_complete": false
+  },
+  "actual_cluster_BPF_GPU_source_install_verified": false,
+  "new_authority_accountant_or_SQL": false,
+  "whole_project_regression": false,
+  "audit": {
+    "path": "/tmp/gp-storage-user.kNLuFgkA/audit-result.json",
+    "sha256": "a2c9b6eebd96f1d1546ac0451f6c2cb797caa99caa1ff8f24e9abfb80174a80b",
+    "references": 97
+  },
+  "next": "P1-O3/R2 same-held-user41 S1 middle Raw COMMIT actual relay death and keyless concurrent TLS CLI/revocation/archive recovery; separately exact approved actual64 inactive links/miss/map-ID/owned FD restoration; latest official supply and actual same user/source/S1/Raw/headACK/current/restart; qualified independent GSP/backing/end/fence and central nonzero GPU/multinode; same P2/P3 and final regression/RC",
+  "first_release_complete": false
+}

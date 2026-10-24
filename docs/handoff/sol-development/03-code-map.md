@@ -1,6 +1,16 @@
 # 03 — 코드·시험 수정 위치 지도
 
-## v0.829 후속 현재 — 진단41의 기존 S1·중앙 전달 / 관련265 통과
+## v0.829 후속 현재 — 진단41의 같은 actor·사용자 구간 / 관련497 통과
+
+[계약·시험·다음 작업](../../design/client-storage-user-window.md) · [검증](../../evidence/client-storage-user-window-2026-10-24.json).
+
+[기존 history](../../../packages/agent/src/gpu_platform_agent/runtime_rm_history_capture.py)·[actor](../../../packages/agent/src/gpu_platform_agent/rm_history_actor_port.py)·[사용자 선택](../../../packages/agent/src/gpu_platform_agent/runtime_rm_user_tasks.py)에 명시41 프로파일/factory·Raw COMMIT 뒤 같은 Root graph·새 진단 user view를 연결했다. [구간 계약](../../../packages/evidence/src/gpu_platform_evidence/runtime_task_process_window.py)과 [공식 사전 검사](../../../scripts/runtime_first_driver_probe.py)도 같은 명시 opt-in을 사용한다. 기본/기존 모드·wire bytes·옛 v1 의미·중앙 회계 경로는 보존한다.
+
+[선택13](../../../tests/test_client_storage_user.py)·[원래 S1/actor 사용자40](../../../tests/test_client_storage_user_window.py)·[사전 검사 추가20](../../../tests/test_runtime_first_vma_preflight.py)·[구간 추가3](../../../tests/test_derived_user_window_contract.py)를 포함한19전체파일497수집/실행/통과(신규76)·동일4282 SHA·1491phase·두 원래exit0·정적4통과다. 초기 setup/binding 준비 오류와 수정 중 예비 결과는 보존·합산0이며 최종 두 실행은 코드 고정 뒤 다시 수용했다. 실제 source/GPU/물리·정산 수용은 아니다.
+
+다음 P1-O3/R2는 같은 사용자41 TLS 중간 COMMIT 뒤 실제 relay 종료·새 keyless CLI 경쟁/철회·archive 복구, 별도 정확한 승인 범위의 단회 실제64/miss/map-ID/FD 복귀다. 이어 최신 공식 공급·같은 실제 user/source/S1/headACK/재시작/current·qualified 독립 GSP/backing/end/fence·비영GPU/다중노드·동일P2/P3/최종전수/RC가 남는다. 동결 packet을 최신 전체 release로 재라벨하지 않으며 실제 재전달0·새 권위/회계기/SQL0·35DB/Unknown/Credit/slot 보존·첫 배포판 미완료다.
+
+## v0.829 후속 이력 — 진단41의 기존 S1·중앙 전달 / 관련265 통과
 
 [계약·다음 개발/시험](../../design/client-storage-s1-delivery.md) · [검증](../../evidence/client-storage-s1-delivery-2026-10-24.json).
 

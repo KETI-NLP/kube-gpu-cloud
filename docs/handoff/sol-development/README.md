@@ -1,6 +1,14 @@
 # GPT-5.6-Sol High 개발 인계서
 
-## v0.829 후속 현재 — 진단41의 기존 S1·중앙 전달 / 관련265 통과
+## v0.829 후속 현재 — 진단41의 같은 actor·사용자 구간 / 관련497 통과
+
+[구현·검증 경계·다음 개발/시험](../../design/client-storage-user-window.md) · [검증](../../evidence/client-storage-user-window-2026-10-24.json).
+
+명시41 진단 프로파일을 기존 같은 actor·Raw COMMIT 뒤 같은 Root graph/typed-retain·held-user 구간·공식 사전 검사에 연결했다. 같은 사용자 S1의 API/archive/headACK·중간 Raw 응답 유실/keyless 복구와 비영 Credit 보존은 로컬 수용이다. 최종 같은4282 SHA·19전체파일497수집/실행/통과(신규76)·1491phase·두 원래exit0·정적4통과이며 새/tmpPG 정상 종료/잔여0이다. 초기 setup 오류·Create 뒤 binding TEST 준비 오류의 두 실행·source가 달랐던 예비 결과는 보존·합산0이다. SQL64/lock/원본11/동결45/35DB·Unknown/Credit/slot은 보존했다.
+
+이번 실제 cluster/BPF/arm/GPU/source/설치·DB/노드 변경0이다. 동결 packet/qualifier·감사63/51참조는 보존했고 승인 미수신/재전달0이다. 그 packet은 최신 wire/profile/actor 전체 release 증거가 아니다. 다음은 같은 사용자41 TLS 중간 COMMIT 뒤 실제 relay 종료·새 keyless CLI 경쟁/철회·archive 복구, 별도 정확한 승인 범위의 단회 실제64/miss/map-ID/FD 복귀다. 최신 공식 공급·같은 실제 source/S1/headACK/재시작/current·독립 GSP/backing/end/fence·중앙 비영GPU/다중노드→동일P2/P3/최종전수/RC는 남는다. 완료62/notrace4/reset 반복0·첫 배포판 미완료다.
+
+## v0.829 후속 이력 — 진단41의 기존 S1·중앙 전달 / 관련265 통과
 
 [구현·검증 수준·다음 작업](../../design/client-storage-s1-delivery.md) · [검증](../../evidence/client-storage-s1-delivery-2026-10-24.json).
 

@@ -1,6 +1,16 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
-## v0.829 후속 현재 — 진단41의 기존 S1·중앙 전달 / 관련265 통과
+## v0.829 후속 현재 — 진단41의 같은 actor·사용자 구간 / 관련497 통과
+
+[계약·로컬 검증·실패 이력·다음 개발/시험](../../design/client-storage-user-window.md) · [검증](../../evidence/client-storage-user-window-2026-10-24.json).
+
+명시41 진단 프로파일을 기존 같은 actor·Raw COMMIT 뒤 동일 Root/typed-retain·원래 held-user cut·공식 VMA/mapping ABI 사전 검사에 연결했다. 새 user view는 원래 선택된 Root의 저장소 행/누락만 유지하며 기존 current/CAS·멱등성·불변 Raw/Gap·소유 정리를 재사용한다. 기존32 profile/19 window 매핑·wire bytes·옛 v1 payload 의미는 보존했다. **개발 소스의 진단 연결이며 실제 source/GPU/물리·정산 수용은 아니다.**
+
+수정 뒤 같은4282 SHA·19전체파일 **497수집/497실행/497통과(신규76)**·1491phase·두 원래exit0·정적4통과다. 새/tmpPG 정상 teardown/잔여0이다. 최초31의13통과/18setup오류와 Create 뒤 binding을 시도한 TEST 준비 오류2사례의 두 실행 실패, 예비31/80/61/444/2는 보존·합산0이다. 제품 검사를 풀지 않고 binding 순서를 수정해 전체 관련을 다시 수용했다. 앞 동결 감사63/전달 감사51참조도 보존·재검증했고 실제 원격 재시도0이다. 동결 packet은 최신 wire/profile/actor 전체 release 증거가 아니다.
+
+**다음 P1-O3/R2:** 같은 사용자41 S1의 TLS 중간 Raw COMMIT 뒤 실제 relay 종료·새 keyless CLI 경쟁/철회·archive 복구 연속 시험, 별도 정확한 승인 범위의 단회 실제64/miss/map-ID/자기 FD 복귀→최신 공식 공급·같은 실제 user/source/S1/Raw/headACK/재시작/current·qualified 독립 GSP/backing/end/fence·기존 중앙 비영GPU/다중노드다. 동일P2/P3/고정 RC 최종전수는 필수 잔여다. SQL64/lock/원본11/동결45/35DB·Unknown/Credit/slot 보존·실제 cluster/BPF/GPU/source/설치·완료62/notrace4/reset 반복0·첫 배포판 미완료다.
+
+## v0.829 후속 이력 — 진단41의 기존 S1·중앙 전달 / 관련265 통과
 
 [계약·로컬 검증·다음 개발/시험](../../design/client-storage-s1-delivery.md) · [검증](../../evidence/client-storage-s1-delivery-2026-10-24.json).
 

@@ -22,7 +22,8 @@ def test_explicit41_uses_existing_bounded_signed_chunks_and_never_activates_capt
     assert MODE == decoder.MODE and wire.frame_sizes(MODE) == decoder.FRAME_SIZES
     assert len(raw["frames"]) == 41 and sum(map(len, raw["frames"])) == 361104
     assert wire.decode_frames(MODE, wire.encode_frames(MODE, raw["frames"])) == raw["frames"]
-    assert MODE not in history.PROFILES.values()
+    assert history.PROFILES[history.CLIENT_STORAGE_PROFILE] == MODE
+    assert MODE not in history.PROFILES  # Raw mode is not a profile or an authority grant.
     observer, reg = registration()
     rows, bundle, _ = joint(reg, material=raw["frames"], mode=MODE)
     assert all(

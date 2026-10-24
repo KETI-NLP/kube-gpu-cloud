@@ -20,6 +20,7 @@ from gpu_platform_agent import gsp_reply_recognition as recognition
 from gpu_platform_agent import rm_allocation_inventory as allocation_inventory
 from gpu_platform_agent import rm_buffer_custody_decode as buffer_custody
 from gpu_platform_agent import rm_client_context_decode as client_context
+from gpu_platform_agent import rm_client_storage_decode as client_storage
 from gpu_platform_agent import rm_close_span_decode as close_span
 from gpu_platform_agent import rm_control_copy_decode as control_copies
 from gpu_platform_agent import rm_control_queue_decode as control_queue
@@ -51,6 +52,7 @@ from gpu_platform_agent.gsp_reply_recognition_trace import _RecognitionTrace
 from gpu_platform_agent.rm_allocation_descriptor_trace import _AllocationTrace
 from gpu_platform_agent.rm_buffer_custody_capture import _BufferCapture
 from gpu_platform_agent.rm_client_context_capture import _ClientContextCapture
+from gpu_platform_agent.rm_client_storage_capture import _ClientStorageCapture
 from gpu_platform_agent.rm_close_span_capture import _CloseSpanCapture, _OuterCloseCapture
 from gpu_platform_agent.rm_control_copy_capture import _ControlCopyCapture
 from gpu_platform_agent.rm_control_queue_capture import (
@@ -114,6 +116,7 @@ ROOT_FREE_PROFILE = "runtime-original-rm-root-free-1024/v1"
 VMA_CUSTODY_PROFILE = "runtime-original-rm-vma-custody-1024/v1"
 VMA_JOINT_PROFILE = "runtime-original-rm-vma-joint-custody-1024/v1"
 VMA_CONTEXT_PROFILE = "runtime-original-rm-vma-context-1024/v1"
+CLIENT_STORAGE_PROFILE = "runtime-original-rm-client-storage-context-candidate-1024/v1"
 PROFILES = {
     PROFILE: contract.HISTORY_MODE,
     JOINT_PROFILE: contract.JOINT_MODE,
@@ -147,6 +150,7 @@ PROFILES = {
     VMA_CUSTODY_PROFILE: contract.VMA_CUSTODY_MODE,
     VMA_JOINT_PROFILE: contract.VMA_JOINT_MODE,
     VMA_CONTEXT_PROFILE: contract.VMA_CONTEXT_MODE,
+    CLIENT_STORAGE_PROFILE: contract.CLIENT_STORAGE_MODE,
 }
 
 
@@ -186,6 +190,7 @@ class OriginalRMHistoryCapture(OriginalGSPOriginCapture):
         self.last_outer_closes = None
         self.last_root_free = None
         self.last_vma_custody = None
+        self.last_client_storage = None  # Same Raw/Root graph; never physical retirement.
         self.user_window_pin = self.user_holder = None
         self._retained_decode = None  # Same-owner object graph, never recovered authority.
         super().__init__(capture)
@@ -204,6 +209,8 @@ class OriginalRMHistoryCapture(OriginalGSPOriginCapture):
         return self.recorder.dispatch_scope(mode=self.MODE)
 
     def _trace_factory(self):
+        if self.MODE == contract.CLIENT_STORAGE_MODE:
+            return _ClientStorageCapture
         if self.MODE in {
             contract.VMA_CUSTODY_MODE,
             contract.VMA_JOINT_MODE,
@@ -460,6 +467,7 @@ class OriginalRMHistoryCapture(OriginalGSPOriginCapture):
                         contract.VMA_CUSTODY_MODE,
                         contract.VMA_JOINT_MODE,
                         contract.VMA_CONTEXT_MODE,
+                        contract.CLIENT_STORAGE_MODE,
                     }
                     else {}
                 ),
@@ -470,7 +478,13 @@ class OriginalRMHistoryCapture(OriginalGSPOriginCapture):
                         contract.VMA_CUSTODY_MODE,
                         contract.VMA_JOINT_MODE,
                         contract.VMA_CONTEXT_MODE,
+                        contract.CLIENT_STORAGE_MODE,
                     }
+                    else {}
+                ),
+                **(
+                    {"storage_inventory": self.last_client_storage}
+                    if self.MODE == contract.CLIENT_STORAGE_MODE
                     else {}
                 ),
             )
@@ -536,8 +550,16 @@ class OriginalRMHistoryCapture(OriginalGSPOriginCapture):
                     contract.VMA_CUSTODY_MODE,
                     contract.VMA_JOINT_MODE,
                     contract.VMA_CONTEXT_MODE,
+                    contract.CLIENT_STORAGE_MODE,
                 }:
-                    if self.MODE in {
+                    if self.MODE == contract.CLIENT_STORAGE_MODE:
+                        self.last_client_storage = client_storage.decode(
+                            projection, self.scope, current=self._dispatch_scope
+                        )
+                        self.last_vma_custody = self.last_client_storage.original
+                        self.last_root_free = self.last_vma_custody.original
+                        self.last_client_context = self.last_root_free.original
+                    elif self.MODE in {
                         contract.VMA_CUSTODY_MODE,
                         contract.VMA_JOINT_MODE,
                         contract.VMA_CONTEXT_MODE,

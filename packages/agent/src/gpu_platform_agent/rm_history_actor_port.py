@@ -19,6 +19,7 @@ from gpu_platform_agent.gsp_reply_recognition_trace import _RecognitionTrace
 from gpu_platform_agent.rm_allocation_descriptor_trace import _AllocationTrace
 from gpu_platform_agent.rm_buffer_custody_capture import _BufferCapture
 from gpu_platform_agent.rm_client_context_capture import _ClientContextCapture
+from gpu_platform_agent.rm_client_storage_capture import _ClientStorageCapture
 from gpu_platform_agent.rm_close_span_capture import _CloseSpanCapture, _OuterCloseCapture
 from gpu_platform_agent.rm_control_copy_capture import _ControlCopyCapture
 from gpu_platform_agent.rm_control_queue_capture import (
@@ -102,6 +103,7 @@ class _ActorHistory(_ActorOrigin):
             | _BufferCapture
             | _TaskCapture
             | _VMACapture
+            | _ClientStorageCapture
             | None
         ) = None
 
@@ -140,6 +142,7 @@ class _ActorHistory(_ActorOrigin):
                     | type[_BufferCapture]
                     | type[_TaskCapture]
                     | type[_VMACapture]
+                    | type[_ClientStorageCapture]
                 ) = _HistoryTrace
                 if type(payload) is tuple:
                     check(
@@ -177,6 +180,7 @@ class _ActorHistory(_ActorOrigin):
                             contract.VMA_CUSTODY_MODE,
                             contract.VMA_JOINT_MODE,
                             contract.VMA_CONTEXT_MODE,
+                            contract.CLIENT_STORAGE_MODE,
                         }
                     )
                     factory = (
@@ -220,6 +224,8 @@ class _ActorHistory(_ActorOrigin):
                         factory = _UnixFileCapture
                     if payload[0] == contract.CLIENT_CONTEXT_MODE:
                         factory = _ClientContextCapture
+                    if payload[0] == contract.CLIENT_STORAGE_MODE:
+                        factory = _ClientStorageCapture
                     if payload[0] == contract.FIRMWARE_CONTROL_MODE:
                         factory = _FirmwareControlCapture
                     if payload[0] == contract.CONTROL_COPY_MODE:
@@ -285,9 +291,12 @@ class _ActorHistory(_ActorOrigin):
                     _OuterCloseCapture,
                     _RootFreeCapture,
                     _VMACapture,
+                    _ClientStorageCapture,
                 }:
-                    if type(self.trace) is _VMACapture:
-                        return self.trace.boundary(init_pid=payload)
+                    if type(self.trace) in {_VMACapture, _ClientStorageCapture}:
+                        return cast(_VMACapture | _ClientStorageCapture, self.trace).boundary(
+                            init_pid=payload
+                        )
                     return cast(_TaskLineageCapture, self.trace).boundary(init_pid=payload)
                 check(payload is None)
                 check(type(self.trace) is _TaskFileCapture)

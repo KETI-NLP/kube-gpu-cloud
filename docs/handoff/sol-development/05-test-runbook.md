@@ -1,6 +1,18 @@
 # 05 — 개발·시험·빌드·증거 기록 실행 안내
 
-## v0.829 후속 현재 — 진단41의 기존 S1·중앙 전달 / 관련265 통과
+## v0.829 후속 현재 — 진단41의 같은 actor·사용자 구간 / 관련497 통과
+
+[실행 계약·실패 이력·다음 개발/시험](../../design/client-storage-user-window.md) · [검증](../../evidence/client-storage-user-window-2026-10-24.json).
+
+원본 `/tmp/gp-storage-user.kNLuFgkA`의 core-fixed(신규2전체파일53)와 regress-fixed(기존17전체파일444)를 사용한다. 실제 argv/PID/birth·collection·report·JUnit·terminal·소스 전후 SHA는 감사97참조에 고정했다. 같은4282 SHA의 **19전체파일497수집/497실행/497통과(신규76)**·1491phase·두 pytest/driver exit0·실패/오류/skip0·정적4통과다. JUnit 합계3058.083초는 병렬 실행 전체 경과 시간이 아니며 각 pytest wall은1533.73/1530.71초다. 경고 core3/regress4는 기존 FastAPI/Starlette와 실제 fork deprecation이다. 전체 프로젝트 전수/최종 RC가 아니다.
+
+최초 제한 환경31은13실행/13통과·18setup오류였다. local-enabled31·preflight80·derived61, 새 경로18의16통과/2실패, 수정 중core53의51통과/2실패와regress444통과, binding 수정 확인2는 모두 예비·가산0이다. 전달 목적지를 Create 뒤에 바인딩한 TEST 준비 오류를 제품 계약이 거절했으며 순서를 고친 뒤 코드 고정·전체 관련 재실행으로 수용했다. 준비 중 파일 수정으로 source 전후가 달랐던 결과를 최신 전체 소스 통과로 쓰지 않는다.
+
+환경 whitelist·offline Python 경로·전용 새/tmp/TMPDIR·socket 허용 로컬 fixture만 사용한다. 기존35DB/.local main은 시작/접근/migrate/신호하지 않는다. 새 PostgreSQL은 클래스 fixture로만 생성했고 모든 최종 setup/call/teardown 및 정상 종료·잔여 pidfile0을 확인했다. 기존 실제 pilot image/prefix·source/key·DB/PVC·worker/노드/서비스 변경은0이다. native/OCI/GPU는 TEST이며 실제 커널/센서 재시작이나 물리·정산 수용은 아니다.
+
+같은 사용자 S1의 실제 로컬 API/archive/headACK·Raw 응답 유실/keyless outbox 복구·비영 Credit 보존은 두 사례다. 관련 cold CLI5는 실제 새 relay 프로세스 검증이며 같은 사용자 actor 재시작으로 확대하지 않는다. 다음은 그 사용자41의 TLS 중간 COMMIT 뒤 실제 relay 종료·새 keyless CLI 경쟁/철회·archive 복구 연속 시험과 별도 정확한 승인 범위의 실제64 단회 비활성/miss/map-ID/FD 복귀다. 최신 공식 공급·실제 같은 source/S1/headACK/current·독립 GSP/backing/end/fence·비영GPU/다중노드→동일P2/P3/최종전수/RC는 남는다. 완료62/notrace4/reset 반복·Unknown 우회0·첫 배포판 미완료다.
+
+## v0.829 후속 이력 — 진단41의 기존 S1·중앙 전달 / 관련265 통과
 
 [계약·검증 경계·다음 개발/시험](../../design/client-storage-s1-delivery.md) · [검증](../../evidence/client-storage-s1-delivery-2026-10-24.json).
 

@@ -18,7 +18,12 @@ from scripts import runtime_original_native_frame as frame
 
 
 @pytest.fixture(
-    params=[history.VMA_CUSTODY_PROFILE, history.VMA_JOINT_PROFILE, history.VMA_CONTEXT_PROFILE]
+    params=[
+        history.VMA_CUSTODY_PROFILE,
+        history.VMA_JOINT_PROFILE,
+        history.VMA_CONTEXT_PROFILE,
+        history.CLIENT_STORAGE_PROFILE,
+    ]
 )
 def vma(planned, monkeypatch, request):
     doc, scope, current, events, controls = planned
@@ -39,7 +44,12 @@ def vma(planned, monkeypatch, request):
     def public(callback, **kwargs):
         assert kwargs == (
             dict(joint=True)
-            if request.param in {history.VMA_JOINT_PROFILE, history.VMA_CONTEXT_PROFILE}
+            if request.param
+            in {
+                history.VMA_JOINT_PROFILE,
+                history.VMA_CONTEXT_PROFILE,
+                history.CLIENT_STORAGE_PROFILE,
+            }
             else {}
         )
         assert callback is original
@@ -55,7 +65,8 @@ def vma(planned, monkeypatch, request):
     monkeypatch.setattr(layout, "public_layout", public)
 
     def mapping_abi(callback):
-        assert request.param == history.VMA_CONTEXT_PROFILE and callback is original
+        assert request.param in {history.VMA_CONTEXT_PROFILE, history.CLIENT_STORAGE_PROFILE}
+        assert callback is original
         assert "vma-layout" in events
         original()
         events.append("mapping-ABI")

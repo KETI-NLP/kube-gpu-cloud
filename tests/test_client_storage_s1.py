@@ -63,7 +63,8 @@ def test_same_original_S1_scope_COMMIT_before_parse_never_registers_live_capture
     assert value.storage[0].original_Root is value.original.original.roots[0]
     assert all(retained[name] is False for name in wire.FALSE.split())
     assert not value.physical_authority and not value.accounting_eligible
-    assert MODE not in live.PROFILES.values()
+    assert live.PROFILES[live.CLIENT_STORAGE_PROFILE] == MODE
+    assert MODE not in live.PROFILES
     with pytest.raises(GSPRawRejected):
         live.OriginalRMHistoryCapture(raw[1], profile=MODE)
     assert journal.journal.bundle() == original

@@ -235,6 +235,7 @@ def test_current_checks_bracket_entire_parse_and_namespace_expires(material, mon
             callback()
 
 
-def test_transport_contract_does_not_register_live_source_or_accounting_profile():
-    assert m.MODE not in history.PROFILES.values()
+def test_transport_contract_has_explicit_diagnostic_profile_not_authority():
+    assert history.PROFILES[history.CLIENT_STORAGE_PROFILE] == m.MODE
+    assert m.MODE not in history.PROFILES
     assert m.MODE == wire.CLIENT_STORAGE_MODE and wire.frame_sizes(m.MODE) == m.FRAME_SIZES

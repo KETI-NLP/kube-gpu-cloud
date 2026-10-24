@@ -18,6 +18,7 @@ FAILED = object()
 
 if TYPE_CHECKING:
     from gpu_platform_agent.rm_buffer_custody_capture import _BufferCapture
+    from gpu_platform_agent.rm_client_storage_capture import _ClientStorageCapture
     from gpu_platform_agent.rm_import_invocation_capture import _ImportCapture
     from gpu_platform_agent.rm_native_graph_capture import _NativeGraphCapture
     from gpu_platform_agent.rm_task_generations_capture import _TaskCapture
@@ -63,6 +64,7 @@ class _ActorOrigin:
             | _BufferCapture
             | _TaskCapture
             | _VMACapture
+            | _ClientStorageCapture
             | None
         ) = None
         self.attempted = self.installed = self.failed = False

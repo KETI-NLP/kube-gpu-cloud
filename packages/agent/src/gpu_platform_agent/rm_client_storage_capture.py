@@ -1,6 +1,6 @@
 """Local diagnostic41: SAME original39 capture, opt-in getter and free2.
 
-Not a wire/source/S1/physical profile. The original inner stack owns all new
+Diagnostic only, not source/physical authority. The original inner stack owns all new
 FDs and cleans partial installs. No additional getter observer or historical join.
 """
 

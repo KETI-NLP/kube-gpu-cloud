@@ -81,22 +81,32 @@ def _capture_preflight(execution, expected_scope, current):
             current=current,
         )
     from gpu_platform_agent.runtime_rm_history_capture import (
+        CLIENT_STORAGE_PROFILE,
         VMA_CONTEXT_PROFILE,
         VMA_CUSTODY_PROFILE,
         VMA_JOINT_PROFILE,
     )
 
     profile = execution.get("rm_history_observation")
-    if profile in {VMA_CUSTODY_PROFILE, VMA_JOINT_PROFILE, VMA_CONTEXT_PROFILE}:
+    if profile in {
+        VMA_CUSTODY_PROFILE,
+        VMA_JOINT_PROFILE,
+        VMA_CONTEXT_PROFILE,
+        CLIENT_STORAGE_PROFILE,
+    }:
         from gpu_platform_agent.runtime_rm_cleanup_probe import _context
         from gpu_platform_agent.runtime_rm_vma_layout import LAYOUT, public_layout
 
         check(capture is not None and diagnostic is not None)
         assert capture is not None
         original, _, _ = _context(expected_scope["boot_id"], current, driver=True)
-        kwargs = dict(joint=True) if profile in {VMA_JOINT_PROFILE, VMA_CONTEXT_PROFILE} else {}
+        kwargs = (
+            dict(joint=True)
+            if profile in {VMA_JOINT_PROFILE, VMA_CONTEXT_PROFILE, CLIENT_STORAGE_PROFILE}
+            else {}
+        )
         check(public_layout(original, **kwargs) == LAYOUT)
-        if profile == VMA_CONTEXT_PROFILE:
+        if profile in {VMA_CONTEXT_PROFILE, CLIENT_STORAGE_PROFILE}:
             from gpu_platform_agent.rm_vma_custody_capture import _context_abi
 
             _context_abi(original)
@@ -120,6 +130,7 @@ def probe_template(document, expected_scope, current):
     )
     from gpu_platform_agent.runtime_member_compile import prepare_template
     from gpu_platform_agent.runtime_rm_history_capture import (
+        CLIENT_STORAGE_PROFILE,
         ROOT_FREE_PROFILE,
         VMA_CONTEXT_PROFILE,
         VMA_CUSTODY_PROFILE,
@@ -147,7 +158,13 @@ def probe_template(document, expected_scope, current):
     check(
         opt_in(execution)
         and execution.get("rm_history_observation")
-        in {ROOT_FREE_PROFILE, VMA_CUSTODY_PROFILE, VMA_JOINT_PROFILE, VMA_CONTEXT_PROFILE}
+        in {
+            ROOT_FREE_PROFILE,
+            VMA_CUSTODY_PROFILE,
+            VMA_JOINT_PROFILE,
+            VMA_CONTEXT_PROFILE,
+            CLIENT_STORAGE_PROFILE,
+        }
     )
     capture, diagnostic = _capture_preflight(execution, expected_scope, current)
     check(capture is not None and diagnostic is not None and current() is None)

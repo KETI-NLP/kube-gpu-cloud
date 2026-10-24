@@ -4,6 +4,7 @@ from dataclasses import dataclass, field
 from typing import TYPE_CHECKING
 
 from gpu_platform_evidence.runtime_gsp_diagnostic import (
+    CLIENT_STORAGE_MODE,
     ROOT_FREE_MODE,
     VMA_CONTEXT_MODE,
     VMA_CUSTODY_MODE,
@@ -86,6 +87,14 @@ class MappingContextUserView(JointVMAUserView):
     mapping_ancestry: tuple = field(default=(), repr=False)
 
 
+@dataclass(frozen=True, repr=False)
+class ClientStorageUserView(MappingContextUserView):
+    # Exact original objects, selected only through their held-user Root.
+    # Missing storage does not establish retirement or a complete resource set.
+    client_storage: tuple = field(default=(), repr=False)
+    storage_unobserved_roots: tuple = field(default=(), repr=False)
+
+
 def _roots(inventory, selected, root_inventory):
     from gpu_platform_agent import rm_root_free_decode as roots
 
@@ -144,10 +153,20 @@ def _import_lifetimes(inventory, imports):
     return tuple(result)
 
 
-def select(inventory, cut, process, process_sha256, *, root_inventory=None, vma_inventory=None):
+def select(
+    inventory,
+    cut,
+    process,
+    process_sha256,
+    *,
+    root_inventory=None,
+    vma_inventory=None,
+    storage_inventory=None,
+):
     """Internal pure derivation; caller MUST hold original pidfd throughout read."""
     check(type(inventory) in {combined.Inventory, lineage.Inventory, lineage.LargeInventory})
     window(cut)
+    check(cut["mode"] == CLIENT_STORAGE_MODE or storage_inventory is None)
     descendant_mode = cut["profile"] in {
         LINEAGE_PROFILE,
         LARGE_LINEAGE_PROFILE,
@@ -198,7 +217,13 @@ def select(inventory, cut, process, process_sha256, *, root_inventory=None, vma_
         imports,
         _import_lifetimes(inventory, imports),
     )
-    if cut["mode"] in {ROOT_FREE_MODE, VMA_CUSTODY_MODE, VMA_JOINT_MODE, VMA_CONTEXT_MODE}:
+    if cut["mode"] in {
+        ROOT_FREE_MODE,
+        VMA_CUSTODY_MODE,
+        VMA_JOINT_MODE,
+        VMA_CONTEXT_MODE,
+        CLIENT_STORAGE_MODE,
+    }:
         # The explicitly declared Root mode cannot silently drop its original
         # typed provenance or accept an independently reconstructed lineage.
         roots = _roots(inventory, selected, root_inventory)
@@ -209,7 +234,7 @@ def select(inventory, cut, process, process_sha256, *, root_inventory=None, vma_
             inventory, policy.allocations, root_inventory.roots, selected, count
         )
         all_values = (*values, roots, backings, attempts, unresolved, resources, observed_imports)
-        if cut["mode"] in {VMA_CUSTODY_MODE, VMA_JOINT_MODE, VMA_CONTEXT_MODE}:
+        if cut["mode"] in {VMA_CUSTODY_MODE, VMA_JOINT_MODE, VMA_CONTEXT_MODE, CLIENT_STORAGE_MODE}:
             from gpu_platform_agent import rm_mapping_context_custody_decode as context
             from gpu_platform_agent import rm_vma_custody_decode as vma
             from gpu_platform_agent.runtime_rm_user_vmas import derive as vma_derive
@@ -217,15 +242,15 @@ def select(inventory, cut, process, process_sha256, *, root_inventory=None, vma_
 
             expected = (
                 context.Inventory
-                if cut["mode"] == VMA_CONTEXT_MODE
+                if cut["mode"] in {VMA_CONTEXT_MODE, CLIENT_STORAGE_MODE}
                 else vma.JointInventory
                 if cut["mode"] == VMA_JOINT_MODE
                 else vma.Inventory
             )
             check(type(vma_inventory) is expected)
             observations = vma_derive(vma_inventory, root_inventory, roots)
-            if cut["mode"] == VMA_CONTEXT_MODE:
-                return MappingContextUserView(
+            if cut["mode"] in {VMA_CONTEXT_MODE, CLIENT_STORAGE_MODE}:
+                mapping_values = (
                     *all_values,
                     observations,
                     vma_inventory.mmaps.unresolved,
@@ -235,6 +260,30 @@ def select(inventory, cut, process, process_sha256, *, root_inventory=None, vma_
                     vma_inventory.mapping.original_contexts.unresolved,
                     mapping_ancestry(vma_inventory, observations, resources),
                 )
+                if cut["mode"] == CLIENT_STORAGE_MODE:
+                    from gpu_platform_agent import rm_client_storage_decode as storage
+
+                    check(type(storage_inventory) is storage.Inventory)
+                    check(storage_inventory.original is vma_inventory)
+                    check(type(storage_inventory.storage) is tuple)
+                    check(type(storage_inventory.unobserved_roots) is tuple)
+                    root_ids = {id(r) for r in root_inventory.roots}
+                    check(all(type(r) is storage.Storage for r in storage_inventory.storage))
+                    check(all(id(r.original_Root) in root_ids for r in storage_inventory.storage))
+                    check(all(id(r) in root_ids for r in storage_inventory.unobserved_roots))
+                    selected_ids = {id(r) for r in roots}
+                    return ClientStorageUserView(
+                        *mapping_values,
+                        tuple(
+                            r
+                            for r in storage_inventory.storage
+                            if id(r.original_Root) in selected_ids
+                        ),
+                        tuple(
+                            r for r in storage_inventory.unobserved_roots if id(r) in selected_ids
+                        ),
+                    )
+                return MappingContextUserView(*mapping_values)
             if cut["mode"] == VMA_JOINT_MODE:
                 return JointVMAUserView(
                     *all_values,

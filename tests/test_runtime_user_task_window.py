@@ -151,6 +151,7 @@ def window(linked, monkeypatch, request):
             m.contract.VMA_CUSTODY_MODE: "_VMACapture",
             m.contract.VMA_JOINT_MODE: "_VMACapture",
             m.contract.VMA_CONTEXT_MODE: "_VMACapture",
+            m.contract.CLIENT_STORAGE_MODE: "_ClientStorageCapture",
         }[mode]
         if derived
         else "_LargeTaskLineageCapture"

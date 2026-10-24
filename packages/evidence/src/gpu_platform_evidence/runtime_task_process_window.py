@@ -4,6 +4,7 @@ from gpu_platform_evidence import digest
 from gpu_platform_evidence.node_observation import require, sha, shape
 from gpu_platform_evidence.runtime_gsp_diagnostic import (
     CLIENT_CONTEXT_MODE,
+    CLIENT_STORAGE_MODE,
     CLOSE_SPAN_MODE,
     CONTROL_COPY_MODE,
     CONTROL_QUEUE_COMPACT_MODE,
@@ -38,6 +39,7 @@ DERIVED_MODES = frozenset(
         UNIX_REGISTRATION_MODE,
         UNIX_FILE_MODE,
         CLIENT_CONTEXT_MODE,
+        CLIENT_STORAGE_MODE,
         CLOSE_SPAN_MODE,
         OUTER_CLOSE_MODE,
         ROOT_FREE_MODE,
