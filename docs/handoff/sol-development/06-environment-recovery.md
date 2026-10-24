@@ -1,6 +1,23 @@
 # 06 — 환경·보존·실제 시험·장애 복구 인계
 
-## 현재 재개 경계 — 보정 ARM 새prefix 보존·임시UID 정리 완료
+## 현재 재개 경계 — 새 중앙image 노드 보존·임시UID5개 정리 완료
+
+[실제 반입·정리·다음 공급](../../design/context-cfg-central-node-import.md) · [검증](../../evidence/context-cfg-central-node-import-2026-10-24.json).
+
+새9b591ea4 ref/content는 workstation1에 반입·CPU 수용된 상태로 보존한다. 임시import4개와
+smoke1개는 원래UID/내구intent로 정리·API 부재/unknown delete0을 확인했다. 임시Secret/
+ConfigMap/정책/Pod만 제거했으며 새node image·옛ref/로컬tar/gzip/저널은 보존·prune0이다.
+임시자원 재사용/대체UID 삭제0·artifact ACK/API404의 물리 권위 해석0이다. 임시TLS/pilot
+자격은 전용/tmp0700·파일0600의 기존목적지에만 보관하고 원문/자격을 출력·커밋하지 않았다.
+
+전후 중앙4개/DB Pod/OIDC/parent/reader/shared Secret·현재신원은 원래snapshot과 같고
+중앙4개는3912a4e0/CAS0이다. DB fingerprint/잔액은 조회하지 않았다. 관련351통과는
+source-S1/물리/GPU정산·P3복구 수용이 아니다. /tmp/gp-cfg-central.WMYlKtRZ의bb35001a
+guard는 문서 커밋 뒤 재생하지 않는다. 다음 제품CAS/DB보존은 새HEAD/current/역할·영향을
+대조하고 완료반입/CPU/ARM/비장착/064/uncordon/RW3는 반복하지 않는다. 보존35DB·SQL001..064/
+lock/원본11/동결45·역사Raw/Gap·Unknown/Credit/slot 보호와 P1→동일P2→P3/최종전수/RC를 유지한다.
+
+## 이력 — 보정 ARM 새prefix 보존·임시UID 정리 완료
 
 [실제 설치·정리](../../design/context-cfg-arm-inactive-install.md) · [검증](../../evidence/context-cfg-arm-inactive-install-2026-10-24.json).
 

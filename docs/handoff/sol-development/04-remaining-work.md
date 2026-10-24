@@ -1,6 +1,14 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
-## v0.829 후속 현재 — CFG 보정 ARM 비활성 설치 수용·중앙 공급 남음
+## v0.829 후속 현재 — CFG 중앙image 반입·CPU 수용 / 제품 CAS 남음
+
+[실제 범위·다음 개발/시험](../../design/context-cfg-central-node-import.md) · [검증](../../evidence/context-cfg-central-node-import-2026-10-24.json).
+
+새중앙image9b591ea4의 실제노드ref/content·CPU marker/image/exit0/restart0·역할4개 schema064/owner/기대5역할ACL·임시UID5개정리·원래중앙4개/DB Pod/OIDC/parent/Secret 보존을 수용했다. 같은4208 SHA/8전체파일351수집·실행·통과/1053phase·전체전수/새PG/제품·TEST수정0이다. 실제source-S1/물리/GPU정산 수용0·중앙4개는3912a4e0/CAS0이다.
+
+**다음 필수 P1-O3/R2:** 새HEAD/current 권한·UID·parent/Secret/역할·영향 대조, 공식Secret+중앙4개 CAS 전환·실제image/Ready/API·worker·DB fingerprint/원장/Credit/Unknown 보존이다. 완료반입/CPU/ARM/비장착/064/uncordon/RW3를 반복하지 않는다. 이어 적격독립 allocation/backing/공유·위임/deferred/GSP/end/fence·같은 실제 사용자/source/S1/Raw/archive/headACK/유실·재전송·재시작/current·비영GPU 중앙정산/다중노드→동일P2→P3 무결성/공동복구/RPO-RTO/최종전수/RC다. **첫 배포판 미완료**다.
+
+## v0.829 후속 이력 — CFG 보정 ARM 비활성 설치 수용·중앙 공급 남음
 
 [실제 설치·경계·다음 작업](../../design/context-cfg-arm-inactive-install.md) · [검증](../../evidence/context-cfg-arm-inactive-install-2026-10-24.json).
 

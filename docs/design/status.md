@@ -1,4 +1,14 @@
-# v0.829 후속 현재 — CFG 보정본 실제 ARM 비활성 설치·정리 / 관련296 통과
+# v0.829 후속 현재 — CFG 중앙image 실제 반입·CPU 수용 / 관련351 통과
+
+[실제 반입·보존·다음 개발/시험](context-cfg-central-node-import.md) · [검증](../evidence/context-cfg-central-node-import-2026-10-24.json).
+
+새중앙image9b591ea4를 workstation1에 공식TLS/journal로 반입하고 ref/content·정확CPU marker/image·Succeeded/exit0/restart0을 수용했다. 제품4개는 자기DSN으로 schema064/owner/5역할ACL 읽기 검증·임시원래UID5개 정리/부재·원래중앙4개/DB Pod/OIDC/parent/Secret 보존이다. 중앙4개는 아직3912a4e0·Secret/Deployment CAS0이다. artifact ACK를 source/S1·물리/정산 권위로 올리지 않는다.
+
+같은4208 SHA의 **8전체파일351수집/351실행/351통과**·1053phase·원래exit0/JUnit34.992초·초기실패/전체전수/새PG/새제품·TEST수정0이다. 기록metadata/role289명령exit0·별도전송journal이며 모든GET 완전로그로 주장하지 않는다. 이번 새BPF/source-S1/GPU정산 수용0이다.
+
+다음 **P1-O3/R2 공급 수용**은 새HEAD/current 권한/UID/parent/Secret/역할·영향 대조와 공식Secret+중앙4개 CAS 전환·실제image/Ready/API·worker·DB fingerprint/원장/Credit/Unknown 보존이다. 완료반입/CPU/ARM/비장착/064/uncordon/RW3 반복0이다. 적격독립 backing/end/fence·같은 실제사용자/source/S1/Raw/headACK/복구·비영GPU 중앙정산/다중노드→동일P2/P3·최종전수/RC는 계속 남아 **첫 배포판 미완료**다.
+
+# v0.829 후속 이력 — CFG 보정본 실제 ARM 비활성 설치·정리 / 관련296 통과
 
 [실제 설치·경계·다음 개발/시험](context-cfg-arm-inactive-install.md) · [검증](../evidence/context-cfg-arm-inactive-install-2026-10-24.json).
 

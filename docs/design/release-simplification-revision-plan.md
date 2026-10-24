@@ -1,6 +1,14 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
-## v0.829 후속 현재 — 정확 CFG 보정본의 ARM 단회 수용
+## v0.829 후속 현재 — 공식 반입·CPU 수용 후 제품 전환 대기
+
+[실제 반입·경계·다음 개발/시험](context-cfg-central-node-import.md) · [검증](../evidence/context-cfg-central-node-import-2026-10-24.json).
+
+새공급기/회계기 없이 공식TLS/내구journal/node검증·CPU smoke로 정확image9b591ea4를 반입했다. 자기역할4개/064·원래UID5개정리·기존중앙4개/DB Pod/OIDC/parent/Secret을 보존했다. 같은4208 SHA/관련351수집·실행·통과/1053phase·초기실패0이며 제품/TEST/SQL 추가0·제품롤아웃/source-S1/GPU정산/전체전수0이다.
+
+다음은 current/영향 대조 후 공식Secret+중앙4개 CAS·image/Ready/API·worker·DB 데이터/원장/Credit/Unknown 보존 수용이다. 완료반입/CPU/ARM/비장착/064/uncordon/RW3 반복0과 P1 실제독립backend/같은사용자 GPU정산·다중노드→동일P2→P3 무결성/공동복구/RPO-RTO/최종전수/RC 종료 기준을 유지한다. **첫 배포판 미완료**다.
+
+## v0.829 후속 이력 — 정확 CFG 보정본의 ARM 단회 수용
 
 [실제 수용·다음 개발/시험](context-cfg-arm-inactive-install.md) · [검증](../evidence/context-cfg-arm-inactive-install-2026-10-24.json).
 

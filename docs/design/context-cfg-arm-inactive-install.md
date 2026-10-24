@@ -3,6 +3,9 @@
 2026-10-24 · 개발v0.829/schema064 · 검증 기준 `9de40ab3ffe8dc102c4f1949eebb70a6b1cffdf6`.
 [검증](../evidence/context-cfg-arm-inactive-install-2026-10-24.json) · [현재 상태](status.md).
 
+후속 [중앙image 실제반입·CPU 수용](context-cfg-central-node-import.md)은 완료했다.
+제품4개 CAS 전환은 아직 남으며 아래 반입 계획은 이 설치 시점의 이력이다.
+
 ## 완료 범위와 실제 영향
 
 [준비한 정확 ARM 캡슐](context-cfg-offline-supply.md)을 Spark의 새 content prefix에 공식
