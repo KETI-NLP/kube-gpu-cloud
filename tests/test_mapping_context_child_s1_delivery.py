@@ -146,6 +146,9 @@ def test_grandchildren_keep_original_graph_after_S1_COMMIT_and_known_Raw_after_e
     s["port"]["live"] = False
     monkeypatch.setattr(h, "_sample", lambda: pytest.fail("known Raw must not resample"))
     assert h.retain(expected_head="0" * 64) == raw and h.last_user_task_view is view
+    assert_ancestry(h, view, 2)
+    assert view.mapping_contexts is h.last_vma_custody.mapping.original_contexts.attempts
+    assert view.mapping_links is h.last_vma_custody.mapping.links
     assert h.recorder.journal.bundle() == committed
 
 

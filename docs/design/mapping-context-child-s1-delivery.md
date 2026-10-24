@@ -3,6 +3,11 @@
 2026-10-24 · 개발v0.829/schema064 · 기준 `1a561958731c38472f4e9df4c6c54feb56d15cdc`.
 [검증](../evidence/mapping-context-child-s1-delivery-2026-10-24.json) · [현재 상태](status.md).
 
+후속 [같은 Raw 재호출 객체 보존 보정](retained-history-object-identity.md)은 아래 시험이
+확인하지 않은 capture의 재호출 후 typed 그래프 identity 혼합을 발견·보정했다.
+이 TEST에는 종료 후 재호출 뒤에도 원래 VMA/context/resource 객체 관계를 유지하는 검사를
+추가했다. 아래 제품 변경0/당시8+63 결과는 그 소스의 이력이며 새 보정 설치 증거가 아니다.
+
 ## 보완한 검증 공백
 
 [기존 계보 검증](mapping-context-user-ancestry.md)은 합성 full39 자식 계보와 로컬 S1의 직접

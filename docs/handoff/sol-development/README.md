@@ -1,6 +1,21 @@
 # GPT-5.6-Sol High 개발 인계서
 
-## v0.829 후속 현재 — Spark 62link 실제 비활성 수용 / 관련133 통과
+## v0.829 후속 현재 — Raw 재호출의 그래프 혼합 보정 / 관련85 통과
+
+[구현·공급 상태·다음 개발/시험](../../design/retained-history-object-identity.md) · [검증](../../evidence/retained-history-object-identity-2026-10-24.json).
+
+같은 Raw를 재해석하며 사용자/typed 그래프가 갈라지는 결함을 history1모듈에서 보정했다.
+권한/current·scope·원문/객체 identity 검사는 유지하고 새 권위·wire·회계기는 없다.
+같은4219 SHA/5전체파일85수집·실행·통과(신규16)/255phase·4분할원래exit0·새/tmpPG2
+정상 정리·정적4 통과다. 초기 setup오류/red/중단 후보는 보존·합산0·전체전수/새실제작업0이다.
+새897 payload b310209f는 아직 미공급이며 설치209b6e2e/중앙9b591ea4/완료parent는 그대로다.
+
+다음 P1-O3/R2는 실행측 보정 공급/호환 수용이며, 중앙 parser/wire·장착 코드 불변을 대조해
+중앙 CAS/완료62를 자동 반복하지 않는다. 같은 실제 사용자/source/S1·독립 backing/end/fence·
+비영GPU 정산/다중노드→동일P2→P3/최종전수/RC는 계속 필수다. 최신 status/남은 티켓을 우선한다.
+**첫 배포판 미완료**다.
+
+## v0.829 후속 이력 — Spark 62link 실제 비활성 수용 / 관련133 통과
 
 [현재 실제 범위·다음 개발/시험](../../design/context-unarmed62-actual.md) · [검증](../../evidence/context-unarmed62-actual-2026-10-24.json).
 

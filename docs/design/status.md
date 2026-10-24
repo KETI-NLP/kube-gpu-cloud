@@ -1,4 +1,14 @@
-# v0.829 후속 현재 — Spark 62link 실제 비활성 수용 / 관련133 통과
+# v0.829 후속 현재 — S1 Raw 재호출의 해석 객체 혼합 보정 / 관련85 통과
+
+[결함·구현·공급 경계·다음 개발/시험](retained-history-object-identity.md) · [검증](../evidence/retained-history-object-identity-2026-10-24.json).
+
+같은 COMMIT Raw를 재해석하면서 사용자 뷰는 첫 그래프, capture의 typed 뷰는 새 그래프로 바뀌는 결함을 직접/설치 actor red2로 재현했다. history 제품1모듈에서 첫 정상 해석의 Raw digest/원래 객체 관계만 보존하고, 매 재호출의 권한/current·scope·Raw·객체 identity 검사는 유지했다. 재해석/센서 재읽기·권위 cache·새 회계기·wire/SQL 변경0이다.
+
+같은4219 SHA의 **5전체파일85수집/85실행/85통과(신규16)**·255phase·중복 없는4분할·원래worker4/coordinator exit0·새/tmpPG2 정상 정리·정적4 통과다. 초기 setup2오류·red2실패·중단 후보85수집/11call(8통과/3TEST가정 실패)/pytest2·driver1/teardown KeyError를 보존·합산0이다. 전체전수/이번 실제 cluster/GPU/source/DB149 작업0이다.
+
+현재897 중 history1모듈만 기존 공급물과 다르며 새 payload b310209f는 아직 미공급이다. 직전 실제 unarmed62는 설치209b6e2e의 이력이며 이번 보정 설치 증거가 아니다. **다음 P1-O3/R2:** 실행측 보정 공급물/설치 호환성을 영향에 맞게 수용한다. 중앙 parser/wire·장착 코드가 같으므로 중앙 CAS/완료62를 자동 반복하지 않는다. 같은 실제 사용자/source/S1/Raw/headACK/복구·독립 backing/GSP/end/fence·기존 중앙 비영GPU 정산/다중노드→동일P2→P3/최종전수/RC가 필수 잔여이며 **첫 배포판 미완료**다.
+
+# v0.829 후속 이력 — Spark 62link 실제 비활성 수용 / 관련133 통과
 
 [실제 결과·경계·다음 개발/시험](context-unarmed62-actual.md) · [검증](../evidence/context-unarmed62-actual-2026-10-24.json).
 

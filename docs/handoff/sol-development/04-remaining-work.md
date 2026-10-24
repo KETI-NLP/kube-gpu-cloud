@@ -1,6 +1,14 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
-## v0.829 후속 현재 — 실제62link 비활성 수용 / 다음은 같은 사용자 실행창
+## v0.829 후속 현재 — 같은 Raw 재호출의 객체 혼합 보정·실행측 미공급
+
+[구현·실패·다음 개발/시험](../../design/retained-history-object-identity.md) · [검증](../../evidence/retained-history-object-identity-2026-10-24.json).
+
+history1모듈에서 같은 Raw의 첫 정상 decode 그래프를 유지하도록 보정했다. current/권한·scope·Raw hash·원래 객체 재검사는 계속 수행하며, partial/fork/restart는 pin을 채택할 수 없다. red2 뒤 같은4219 SHA/5전체파일85수집·실행·통과(신규16)/255phase·4원래분할exit0·새/tmpPG2 정상 정리·정적4 통과다. 초기 setup오류/중단 후보는 보존·합산0·전체전수/이번 실제 cluster/source/GPU/DB149 작업0이다.
+
+**다음 필수 P1-O3/R2:** payload897 중 달라진 history1모듈의 실행측 공식 공급물/설치 호환성을 수용한다. 새 b310209f는 미공급이며 기존209b6e2e/중앙9b591ea4에 보정이 있다고 주장하지 않는다. 중앙 parser/wire·장착 코드 불변과 배포 결속을 대조해 중앙 CAS/완료62/58을 자동 반복하지 않는다. 이어 같은 실제 사용자/source/epoch/holder의 S1/Raw/archive/headACK/유실·재전송·재시작/current·적격 독립 backing/GSP/end/fence·비영GPU 중앙정산/다중노드→동일P2→P3/최종전수/RC를 수용한다. Unknown 우회0·**첫 배포판 미완료**다.
+
+## v0.829 후속 이력 — 실제62link 비활성 수용 / 다음은 같은 사용자 실행창
 
 [실제 결과·다음 개발/시험](../../design/context-unarmed62-actual.md) · [검증](../../evidence/context-unarmed62-actual-2026-10-24.json).
 

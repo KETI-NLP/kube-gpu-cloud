@@ -1,6 +1,23 @@
 # 06 — 환경·보존·실제 시험·장애 복구 인계
 
-## 현재 재개 경계 — 실제62link 단회 종료·소유FD 정리 완료
+## 현재 재개 경계 — history 재호출 보정은 개발 소스에만 존재
+
+[원래 객체 보존·다음 개발/시험](../../design/retained-history-object-identity.md) · [검증](../../evidence/retained-history-object-identity-2026-10-24.json).
+
+개발897 중 history1모듈만 기존 설치209b6e2e와 다르고 새 payload는 b310209f다.
+중앙9b591ea4/완료plan64cea37b/head3771f9d5·실제62link 수용은 직전 이력으로 유지한다.
+이번 실제 cluster/GPU/source/DB149 작업·설치/반입/CAS0이며 개발 보정을 설치된 것으로
+표시하지 않는다. 실행측 공식 공급/호환 수용이 다음이고 중앙 parser/wire·장착 코드가 같아
+중앙 CAS/완료62를 자동 반복하지 않는다. 같은 실제 사용자/source/S1·독립 end/fence·정산은 미완료다.
+
+원래 capture 안의 decode pin은 이미 성공한 Raw와 객체 관계뿐이다. 새로운 process가 복구하거나
+원래 holder/current/관측 창을 채택할 수 없다. 첫 사용자 뷰의 live-holder guard와 기존 불확실한
+Raw 처리·Owned cleanup은 그대로다. 감사 `/tmp/gp-retained-graph.seK6IVpS/audit-reviewed.json`/
+133참조와 같은4219 SHA/85통과·새/tmpPG2 정상 teardown/잔여0를 보존했다. 초기 오류/중단
+원문도 유지하며 이 ba6c78a0용 시험 driver는 커밋 뒤 최신 소스 시험으로 재생/재라벨하지 않는다.
+SQL64/lock/원본11/동결45·역사 Raw/Gap/보존35DB·source365·Unknown/Credit/slot 보호를 유지한다.
+
+## 이력 — 실제62link 단회 종료·소유FD 정리 완료
 
 [실제 결과·다음 개발/시험](../../design/context-unarmed62-actual.md) · [검증](../../evidence/context-unarmed62-actual-2026-10-24.json).
 

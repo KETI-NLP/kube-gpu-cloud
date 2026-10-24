@@ -1,6 +1,14 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
-## v0.829 후속 현재 — 승인된 실제62link 단회 수용·기존 경로 유지
+## v0.829 후속 현재 — 재전송의 원래 그래프 보존·영향에 맞는 공급
+
+[보정·검증 수준·다음 개발/시험](retained-history-object-identity.md) · [검증](../evidence/retained-history-object-identity-2026-10-24.json).
+
+같은 Raw 재호출의 사용자/typed 그래프 혼합을 red2로 확인하고 기존 history1모듈만 보정했다. 새 권위/cache 저장소·센서/회계기 대신 이미 검증한 객체 관계를 보존하며 current/권한/원문 재검사를 유지한다. 같은4219 SHA/관련85수집·실행·통과(신규16)/255phase·새/tmpPG2 종료·정적4 통과·전체전수/새실제작업0이다. 초기 실패/중단은 별도 보존했다.
+
+다음은 달라진 history의 실행측 공식 공급/호환 수용이다. 새 payload b310209f는 미공급이며 중앙 parser/wire·장착 코드는 같다. 배포 결속과 실제 영향을 대조해 불필요한 중앙 CAS나 완료62 재장착을 자동 반복하지 않는다. 같은 실제 source/S1/사용자·독립 backing/end/fence·기존 중앙 비영GPU 정산/다중노드→동일P2→P3/최종전수/RC 종료조건은 유지하고 **첫 배포판 미완료**다.
+
+## v0.829 후속 이력 — 승인된 실제62link 단회 수용·기존 경로 유지
 
 [실제 효과·결과·다음 개발/시험](context-unarmed62-actual.md) · [검증](../evidence/context-unarmed62-actual-2026-10-24.json).
 

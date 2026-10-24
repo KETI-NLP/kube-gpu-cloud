@@ -4,6 +4,8 @@
 import json
 import multiprocessing
 import threading
+from concurrent.futures import ThreadPoolExecutor
+from copy import deepcopy
 
 import pytest
 from gpu_platform_agent import rm_history_actor_port as actor_port
@@ -148,6 +150,133 @@ def test_begin_ready_Read_seal_Raw_before_decode_same_owner_no_grant(sensor, mon
     )
     if s.threaded:
         assert {tid for _, tid in sensor[1]} == {s.actor.thread.native_id}
+
+
+def test_known_Raw_retry_preserves_original_decoded_graph(sensor):
+    s = start(sensor)
+    raw = s.retain(expected_head=s.recorder.journal.state()["head"])
+    original = s.last_diagnostic, s.last_resource_inventory
+    bundle = s.recorder.journal.bundle()
+    assert s.retain(expected_head="0" * 64) == raw
+    assert s.last_diagnostic is original[0]
+    assert s.last_resource_inventory is original[1]
+    assert s.recorder.journal.bundle() == bundle
+    assert [name for name, _ in sensor[1]].count("sample") == 1
+
+
+def test_known_Raw_never_calls_decoder_again_and_serializes_owned_readers(sensor, monkeypatch):
+    s = start(sensor)
+    raw = s.retain(expected_head=s.recorder.journal.state()["head"])
+    original = s.last_diagnostic, s.last_resource_inventory
+    monkeypatch.setattr(m.lineage, "decode", lambda *a, **kw: pytest.fail("no second decode"))
+    if s.threaded:
+        with ThreadPoolExecutor(max_workers=2) as pool:
+            answers = list(pool.map(lambda _: s.retain(expected_head="0" * 64), range(2)))
+    else:
+        answers = [s.retain(expected_head="0" * 64) for _ in range(2)]
+    assert answers == [raw, raw]
+    assert s.last_diagnostic is original[0] and s.last_resource_inventory is original[1]
+
+
+@pytest.mark.parametrize("field", ["last_diagnostic", "last_resource_inventory"])
+def test_known_Raw_rejects_changed_or_equal_foreign_view_without_repair(sensor, field):
+    s = start(sensor)
+    raw = s.retain(expected_head=s.recorder.journal.state()["head"])
+    original = getattr(s, field)
+    replacement = deepcopy(original) if original is not None else object()
+    if original is not None:
+        assert replacement == original
+    assert replacement is not original
+    setattr(s, field, replacement)
+    before = list(sensor[1])
+    with pytest.raises(GSPRawRejected):
+        s.retain(expected_head="0" * 64)
+    assert getattr(s, field) is replacement  # Reject, never adopt or repair the graph.
+    entry = s.recorder._entry(s.MODE)
+    assert entry["raw"] == raw and entry["end"]["reason"] == "Gap"
+    assert entry["cleanup"]["resources_closed"] and s.closed
+    assert [name for name, _ in sensor[1]].count("sample") == 1
+    assert [name for name, _ in before].count("sample") == 1
+
+
+def test_known_Raw_does_not_cache_current_permission(sensor, monkeypatch):
+    s = start(sensor)
+    raw = s.retain(expected_head=s.recorder.journal.state()["head"])
+    original = s.last_diagnostic, s.last_resource_inventory
+
+    def revoked():
+        raise ValueError("TEST current permission revoked after a successful decode")
+
+    with monkeypatch.context() as patch:
+        patch.setattr(s.recorder.capture, "original_current", revoked)
+        with pytest.raises(GSPRawRejected):
+            s.retain(expected_head="0" * 64)
+    assert s.recorder._entry(s.MODE)["raw"] == raw
+    assert s.last_diagnostic is original[0] and s.last_resource_inventory is original[1]
+    assert [name for name, _ in sensor[1]].count("sample") == 1
+    # Inherited ambiguous-Raw handling may retain the original owner. Explicit
+    # Owned cleanup, not this denied read or timeout, closes its resources.
+    s.close(reason="Gap", expected_head=s.recorder.journal.state()["head"])
+    assert s.closed and s.close_result
+
+
+def test_known_decode_pin_is_not_created_when_parser_fails_after_COMMIT(sensor, monkeypatch):
+    s = start(sensor)
+
+    def failed(*args, **kwargs):
+        raise ValueError("TEST committed Raw, failed semantic decode")
+
+    monkeypatch.setattr(m.lineage, "decode", failed)
+    with pytest.raises(GSPRawRejected):
+        s.retain(expected_head=s.recorder.journal.state()["head"])
+    entry = s.recorder._entry(s.MODE)
+    assert "raw" in entry and entry["end"]["reason"] == "Gap"
+    assert s._retained_decode is None and entry["cleanup"]["resources_closed"]
+
+
+def test_known_decode_rejects_changed_Raw_port_without_reparsing_or_rewriting_S1(
+    sensor, monkeypatch
+):
+    s = start(sensor)
+    raw = s.retain(expected_head=s.recorder.journal.state()["head"])
+    pin = s._retained_decode
+    changed = deepcopy(raw)
+    changed["current_after_read"] = False
+    # Explicit TEST corruption of the parent return port, not a journal edit.
+    monkeypatch.setattr(m.OriginalGSPOriginCapture, "retain", lambda *a, **kw: changed)
+    monkeypatch.setattr(m.lineage, "decode", lambda *a, **kw: pytest.fail("no second decode"))
+    with pytest.raises(GSPRawRejected):
+        s.retain(expected_head="0" * 64)
+    entry = s.recorder._entry(s.MODE)
+    assert entry["raw"] == raw and entry["end"]["reason"] == "Gap"
+    assert s._retained_decode is pin and entry["cleanup"]["resources_closed"]
+
+
+def test_successful_decode_in_fork_cannot_adopt_parent_graph_or_touch_owned_capture(sensor):
+    s = start(sensor)
+    raw = s.retain(expected_head=s.recorder.journal.state()["head"])
+    pin = s._retained_decode
+    before = s.recorder.journal.bundle(), list(sensor[1])
+    receiver, sender = multiprocessing.get_context("fork").Pipe(duplex=False)
+
+    def work():
+        try:
+            s.retain(expected_head="0" * 64)
+        except GSPRawRejected:
+            sender.send(True)
+
+    child = multiprocessing.get_context("fork").Process(target=work)
+    child.start()
+    try:
+        assert receiver.poll(3) and receiver.recv() is True
+        child.join(3)
+        assert child.exitcode == 0
+    finally:
+        receiver.close()
+        sender.close()
+    assert s._retained_decode is pin and not s.closed
+    assert (s.recorder.journal.bundle(), sensor[1]) == before
+    assert s.retain(expected_head="0" * 64) == raw
 
 
 @pytest.mark.parametrize(

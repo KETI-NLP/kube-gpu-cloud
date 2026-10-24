@@ -8,6 +8,7 @@ cannot replace complete GPU inventory, independent end/fence or accounting.
 from typing import cast
 from uuid import uuid4
 
+from gpu_platform_evidence import digest
 from gpu_platform_evidence import runtime_gsp_diagnostic as contract
 from gpu_platform_evidence import runtime_task_process_window as process_windows
 
@@ -186,6 +187,7 @@ class OriginalRMHistoryCapture(OriginalGSPOriginCapture):
         self.last_root_free = None
         self.last_vma_custody = None
         self.user_window_pin = self.user_holder = None
+        self._retained_decode = None  # Same-owner object graph, never recovered authority.
         super().__init__(capture)
 
     def __repr__(self):
@@ -475,6 +477,28 @@ class OriginalRMHistoryCapture(OriginalGSPOriginCapture):
             self.check_process_window(reader, bound["task_window"], live_window=False)
             self.last_user_task_view = view
 
+    def _decoded_views(self):
+        # All typed views from ONE successful decode. Do not silently replace a
+        # component on retry while keeping a user's references to the first graph.
+        return tuple(
+            (name, value) for name, value in vars(self).items() if name.startswith("last_")
+        )
+
+    def _check_retained_decode(self, raw_sha256):
+        check(self._retained_decode is not None)
+        assert self._retained_decode is not None
+        original_sha256, original_views = self._retained_decode
+        current_views = self._decoded_views()
+        check(raw_sha256 == original_sha256 and len(current_views) == len(original_views))
+        check(
+            all(
+                name == original_name and value is original
+                for (name, value), (original_name, original) in zip(
+                    current_views, original_views, strict=True
+                )
+            )
+        )
+
     @closed
     def retain(self, *, expected_head):
         # Let the inherited path distinguish stale CAS / uncertain Raw COMMIT
@@ -486,6 +510,15 @@ class OriginalRMHistoryCapture(OriginalGSPOriginCapture):
                 self._current()
                 check(self.scope is not None and self.scope == self._dispatch_scope())
                 assert self.scope is not None
+                raw_sha256 = digest(value)
+                if self._retained_decode is not None:
+                    # The inherited journal still checks current scope, Raw and
+                    # immutable Gap/owner-loss BEFORE this same-object shortcut.
+                    # No holder restoration, new read, decode or authority cache.
+                    self._check_retained_decode(raw_sha256)
+                    self._current()
+                    self._check_retained_decode(raw_sha256)
+                    return value
                 projection = dict(
                     mode=self.MODE,
                     frames=contract.decode_frames(self.MODE, value["frames"]),
@@ -713,6 +746,9 @@ class OriginalRMHistoryCapture(OriginalGSPOriginCapture):
                         self.last_diagnostic, self.scope.capture_epoch
                     )
                 self._current()
+                # Publish only after every parser, original held-user check and
+                # final current succeeds. Partial/uncertain decode has no pin.
+                self._retained_decode = raw_sha256, self._decoded_views()
                 return value  # EXACT retained raw; no private handles in public output.
         except Exception:
             self._finish("Gap")  # Raw stays immutable; cleanup before failed admission.
