@@ -1,6 +1,12 @@
 # GPT-5.6-Sol High 개발 인계서
 
-## v0.829 후속 현재 — 원래 client 신원의 지연 worker 수집 bytecode / 관련540 통과
+## v0.829 후속 현재 — 같은 native seal의39+3 진단 수집기 / 관련500 통과
+
+[현재 구현과 다음 필수 개발·시험](../../design/rm-client-retirement-collector.md) · [검증](../../evidence/rm-client-retirement-collector-2026-10-24.json).
+
+새 collector/해석2모듈은 기존39를 보존해 명시42를 단회 수집·해석하고 같은 원래 Root 객체·소유 map/FD/current를 유지한다. 동일4246 SHA·16전체파일500수집/실행/통과(신규86)·1500phase·원래exit0이며 예비/과거 합산0이다. 공개 native LP64 C14조건·실제 fork/thread의 TEST FD 거절은 실제 ARM ABI/BPF/source 수용이 아니다. 실제 cluster/GPU/DB·설치/62/전수0이다. 다음 P1-O3/R2는 ARM/compiled parameter 적격성·새4지점 비활성 실제 verifier/소유 정리→전향42 S1/Raw/headACK/current·target GSP/독립 backing/end/fence→중앙 비영GPU/다중노드·동일P2/P3/최종전수/RC다. Unknown/옛 Gap 우회0·첫 배포판 미완료다.
+
+## v0.829 후속 이력 — 원래 client 신원의 지연 worker 수집 bytecode / 관련540 통과
 
 [현재 구현과 다음 필수 개발·시험](../../design/rm-client-retirement-bytecode.md) · [검증](../../evidence/rm-client-retirement-bytecode-2026-10-24.json).
 

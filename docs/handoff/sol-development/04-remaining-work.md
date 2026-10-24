@@ -1,6 +1,12 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
-## v0.829 후속 현재 — 원래 client 신원의 지연 worker 수집 bytecode / 관련540 통과
+## v0.829 후속 현재 — 같은 native seal의39+3 진단 수집기 / 관련500 통과
+
+[구현·실제 경계·다음 개발/시험](../../design/rm-client-retirement-collector.md) · [검증](../../evidence/rm-client-retirement-collector-2026-10-24.json).
+
+기존39를 유지한 진단42 collector/해석2모듈과 원래34 내부 helper를 연결했다. 소유 map/FD·단회 읽기/부분 실패/fork/thread·같은 Root 객체를 고정하며 실제 S1/source/physical 활성화는 아니다. 동일4246 SHA·16전체파일500수집/실행/통과(신규86)·1500phase·원래exit0·정적4통과다. 최초 수집 오류2/실행0·예비82/129·C 보조 alias 오류는 보존·합산0이며 공개9파일/native LP6414조건은 ARM 수용이 아니다. 새 실제 BPF/GPU/cluster/DB·공급/설치/62/전수0이다. 다음 P1-O3/R2는 parameter ARM/compiled 적격성·새4지점 실제 비활성 verifier/소유 정리→전향42 S1/Raw/headACK/current·target GSP/독립 backing/end/fence·중앙 비영GPU/다중노드→동일P2/P3/최종전수/RC다. Unknown 우회0·첫 배포판 미완료다.
+
+## v0.829 후속 이력 — 원래 client 신원의 지연 worker 수집 bytecode / 관련540 통과
 
 [구현·검증 경계·다음 개발/시험](../../design/rm-client-retirement-bytecode.md) · [검증](../../evidence/rm-client-retirement-bytecode-2026-10-24.json).
 

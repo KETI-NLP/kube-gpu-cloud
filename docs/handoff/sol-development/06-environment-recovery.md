@@ -1,6 +1,12 @@
 # 06 — 환경·보존·실제 시험·장애 복구 인계
 
-## v0.829 후속 현재 — 원래 client 신원의 지연 worker 수집 bytecode / 관련540 통과
+## v0.829 후속 현재 — 같은 native seal의39+3 진단 수집기 / 관련500 통과
+
+[진단 구현·실제 경계·다음 개발/시험](../../design/rm-client-retirement-collector.md) · [검증](../../evidence/rm-client-retirement-collector-2026-10-24.json).
+
+이번 수집기는 원래39+새3·공통 native seal/owner/map-ID를 보존하는 로컬 진단 구현이다. 동일4246 SHA·16전체파일500수집/실행/통과(신규86)·1500phase·원래exit0이며 최초 수집 오류2/실행0·예비82/129는 합산0이다. 공개9파일/native LP6414조건과 실제 fork/thread 위의 TEST FD 거절만 검증했고 실제 ARM ABI/BPF/perf/GPU/cluster/source/DB·새PG 작업0이다. SQL64/lock/원본11/동결/역사 Raw/Gap/35DB·원래 prefix3d7913d9/중앙9b591ea4 보존·공급/설치/62/reset 반복0이다. 다음은 ARM/compiled parameter 적격성·새4지점 실제 비활성 verifier/소유 정리, 전향42 source/S1/headACK/current·target GSP/독립 backing/end/fence·기존 중앙 비영GPU/다중노드→동일P2/P3/최종전수/RC이며 첫 배포판은 미완료다.
+
+## v0.829 후속 이력 — 원래 client 신원의 지연 worker 수집 bytecode / 관련540 통과
 
 [로컬 구현·실제 경계·다음 개발/시험](../../design/rm-client-retirement-bytecode.md) · [검증](../../evidence/rm-client-retirement-bytecode-2026-10-24.json).
 

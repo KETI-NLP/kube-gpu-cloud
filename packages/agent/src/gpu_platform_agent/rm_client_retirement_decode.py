@@ -106,7 +106,15 @@ def decode(projection, scope, *, current):
         scope,
         current=current,
     )
-    head, birth_raw, attempt_raw = frames[-3:]
+    return _tables(original, frames[-3:], scope, current=current)
+
+
+def _tables(original, frames, scope, *, current):
+    """Internal SAME-parse composition; never adopt an independently cached Root."""
+    check(type(original) is roots.Inventory)
+    check(type(frames) is tuple and all(type(f) is bytes for f in frames))
+    check(tuple(map(len, frames)) == FRAME_SIZES[-3:])
+    head, birth_raw, attempt_raw = frames
     check(head[:32] == head[32:])
     birth_count, attempt_count, clock, reserved = struct.unpack_from("<4Q", head)
     check(birth_count <= BIRTH_LIMIT and attempt_count <= ATTEMPT_LIMIT and reserved == 0)

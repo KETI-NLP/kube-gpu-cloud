@@ -1,4 +1,14 @@
-# v0.829 후속 현재 — 원래 client 신원의 지연 worker 수집 bytecode / 관련540 통과
+# v0.829 후속 현재 — 같은 native seal의39+3 진단 수집기 / 관련500 통과
+
+[구현·소유권/단회 읽기·다음 개발/시험](rm-client-retirement-collector.md) · [검증](../evidence/rm-client-retirement-collector-2026-10-24.json).
+
+기존39 VMA/context를 유지하고 client birth/free3을 같은 원래 native seal로 읽는 진단 collector와 명시42 해석기를 구현했다. 새 map/원래 native의 FD/ID·owner/current 결속·부분 실패 자기 정리·fork/thread 거절·단회 읽기와 **한 번 해석한 동일 Root 객체**를 유지한다. 공식 S1/source/wire·physical backend는 아직 활성화하지 않았다.
+
+동일4246 SHA의16전체파일 **500수집/500실행/500통과(신규86)**·1500phase·JUnit133.883초·원래exit0·정적4통과다. 최초 수집 오류2/실행0과 예비82/129를 보존·합산0이며 공개9파일 대조/native LP64 C14조건은 ARM/실제 loaded ABI 수용이 아니다. 실제 BPF/perf/GPU/cluster/source/DB·공급/설치/완료62 반복·전체전수0이다.
+
+**다음 P1-O3/R2:** 새 parameter의 ARM/compiled 적격성·현재 대상/영향 대조와 새4지점의 실제 비활성 verifier/map-ID/link/miss/소유 정리→전향적42 source/S1/Raw/archive/headACK/current·target GSP/독립 backing/end/fence→기존 중앙 비영GPU 정산/다중노드다. 동일P2/P3·최종전수/RC는 필수 잔여이며 Unknown/옛 Gap 우회0·**첫 배포판 미완료**다.
+
+# v0.829 후속 이력 — 원래 client 신원의 지연 worker 수집 bytecode / 관련540 통과
 
 [구현·재사용/경쟁 경계·다음 개발/시험](rm-client-retirement-bytecode.md) · [검증](../evidence/rm-client-retirement-bytecode-2026-10-24.json).
 
