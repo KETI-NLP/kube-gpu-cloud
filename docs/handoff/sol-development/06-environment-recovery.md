@@ -1,6 +1,25 @@
 # 06 — 환경·보존·실제 시험·장애 복구 인계
 
-## 현재 재개 경계 — 제품897 유지·로컬 자식 S1 수용·추가4지점 미장착
+## 현재 재개 경계 — 실제62link 단회 종료·소유FD 정리 완료
+
+[실제 결과·다음 개발/시험](../../design/context-unarmed62-actual.md) · [검증](../../evidence/context-unarmed62-actual-2026-10-24.json).
+
+사용자의 추가4지점 포함 직접 응답으로 같은 Spark/helper/prefix의 unarmed62를 단회 검증했다.
+62개 수용·miss0·자기 추가FD291개 정리/원래FD집합 복귀·원래driver 종료/exit0이다.
+전후 boot1c87abbf/helper UID/restart3·설치897/inode11822858/ABI·제품4/OIDC·완료
+plan64cea37b/head3771f9d5·reader/shared Secret은 같다. 새 host 파일/pin/daemon·서비스/
+노드/driver/reset·source/키/원문·DB149/보존35DB 접근이나 Unknown/Credit/slot 쓰기0이다.
+따라서 이번 효과에 대한 별도 host 원복은 없고 기존 설치·parent는 그대로 보존한다.
+
+감사 `/tmp/gp-context62-actual.vKNyw3AZ/audit-result.json`/108참조에 승인 고정 코드4425byte/
+SHA b013debe·원래 PID/birth/session·63명령·실제 결과와 같은4217 SHA/관련133통과가 결속돼 있다.
+이 e61f1b74용 일회 guard는 문서 커밋 뒤 재생하지 않는다. 단회 승인은 소진됐으며 과거 pending
+false 파일·승인 대기/실패/Raw/Gap은 이력 그대로다. 62 성공을 source 활성화/표본·실제사용자/
+물리 반환/fence·정산 권위로 승격하지 않는다. 다음은 기존 source/epoch/holder의 같은 실행과
+독립 backing/end/fence·S1/Raw/headACK/복구·비영GPU 중앙정산/다중노드→동일P2/P3다.
+완료62/58/비장착/설치/CAS 반복·Unknown 우회0·SQL64/lock/원본11/동결45 보존을 유지한다.
+
+## 이력 — 제품897 유지·로컬 자식 S1 수용·당시 추가4지점 미장착
 
 [실제/로컬 경계·다음 개발/시험](../../design/mapping-context-child-s1-delivery.md) · [검증](../../evidence/mapping-context-child-s1-delivery-2026-10-24.json).
 

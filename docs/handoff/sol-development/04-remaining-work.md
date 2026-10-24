@@ -1,6 +1,14 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
-## v0.829 후속 현재 — 자식 계보의 로컬 S1·전달 공백 수용 / 실제4지점 응답 대기
+## v0.829 후속 현재 — 실제62link 비활성 수용 / 다음은 같은 사용자 실행창
+
+[실제 결과·다음 개발/시험](../../design/context-unarmed62-actual.md) · [검증](../../evidence/context-unarmed62-actual-2026-10-24.json).
+
+추가 setter/resolver4지점 직접 승인 뒤 고정4425byte/SHA b013debe로 실제62link 단회 검증을 수용했다. miss0·추가FD291개 소유 정리/원래집합 복귀·같은 설치897/ABI·Spark/helper/core5/parent/Secret 보존·63명령/driver2개 exit0이다. 같은4217 SHA/관련3전체파일133수집·실행·통과/399phase·신규TEST/제품수정/새PG/전체전수0이다. arm/sample/GPU/source/DB변경0으로 실제 사용자·물리·정산 수용은 아니다. 이전 승인 대기는 해소됐고 완료62/58/비장착/설치/CAS를 반복하지 않는다.
+
+**다음 필수 P1-O3/R2:** 기존 source/epoch/holder의 같은 실제 사용자 실행 신원·현재 권한을 공식 S1/Raw COMMIT/archive/headACK/유실·재전송·키 없는 재시작/current에 연결한다. 적격 독립 allocation/backing/공유·위임/deferred/GSP/end/fence 출처를 같은 실행에서 검증한 뒤 기존 중앙 usage/release·원장·Credit의 비영GPU 정산/다중노드를 수용한다. 이번 단회 unarmed 응답을 arm/표본/source 활성화 승인으로 확대하지 않는다. 동일P2 공식여정/제한자격/복구→P3 실제무결성/공동복구/RPO-RTO/동시/최종전수/RC는 필수 잔여이며 **첫 배포판 미완료**다.
+
+## v0.829 후속 이력 — 자식 계보의 로컬 S1·전달 공백 수용 / 당시 실제4지점 응답 대기
 
 [구현·검증 수준·다음 개발/시험](../../design/mapping-context-child-s1-delivery.md) · [검증](../../evidence/mapping-context-child-s1-delivery-2026-10-24.json).
 

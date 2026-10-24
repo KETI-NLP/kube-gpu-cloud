@@ -1,0 +1,21 @@
+{
+  "date": "2026-10-24",
+  "verification_commit": "e61f1b7415a86faa2f13af104713ecc87e561621",
+  "source_files_before_after_each_actual_and_related_same_SHA": 4217,
+  "scope": "One directly approved actual unarmed62 attachment qualification in the same Spark helper and installed prefix; no arm/sample/user GPU/source/DB activation",
+  "audit": {"path": "/tmp/gp-context62-actual.vKNyw3AZ/audit-result.json", "sha256": "3d6eb116f5a1a25a5aa55690eea4deb901dbcd9e33a2cae7d2574fbd254244a0", "references": 108},
+  "approval": {"direct_human_reply": "추가 4지점 포함 비활성 62link 단회 검증 승인", "received": true, "authorized_attempts": 1, "code_bytes": 4425, "code_sha256": "b013debe1372942293c671784645b8f2f9b93da5f1965442df21e0624fc08c32", "bounded_seconds": 45, "historical_pending_file_unchanged": true, "does_not_authorize_arm_sample_user_GPU_or_source_activation": true},
+  "actual": {"attempts": 1, "qualified": true, "links": 62, "additional_global_points": [{"symbol": "nv_add_mapping_context_to_file", "kinds": ["return", "entry"]}, {"symbol": "nv_get_file_private", "kinds": ["return", "entry"]}], "all_kernel_probe_and_BPF_recursion_missed_zero": true, "retained_extra_FDs_when_ready": 291, "capture_closed": true, "capture_close_success": true, "original_descriptor_set_restored": true, "failures": [], "armed": false, "VMA_samples": 0, "GPU_calls": 0, "synthetic_unqualified_scope": true, "source_S1_or_accounting_authority": false, "recorded_commands": 63, "commands_exit0": 63, "preflight_commands": 30, "execution_and_post_commands": 33, "original_driver_exits": [0, 0], "preflight_session": 66604, "preflight_PID": 126540, "preflight_birth": 924290423, "execution_session": 82681, "execution_PID": 127114, "execution_birth": 924292257, "node": "spark-6bd6", "node_UID": "3b7cf6ae-2634-45f6-9296-55f72f24035e", "boot": "1c87abbf-9d3a-4f78-b1d1-1a8e79b0b525", "helper_UID": "5a209c69-1b17-49fe-bf2c-6e3d564e8750", "helper_restart": 3, "installed_payload_files_SHA_verified_before_after": 897, "prefix": "/var/lib/gpu-platform/runtime-pilot-209b6e2e78c767b983c755770918c93e", "prefix_pin": {"device": 66306, "inode": 11822858, "uid": 0, "mode": 448}, "manifest_sha256": "b8807dc1371ae5f0cfc6ae5dfdb8f867fc576b3948b1d5ddfc274db73f33566d", "kernel": "7.0.0-1019-nvidia", "driver": "580.178.04", "compiled_loaded_build_and_public_ABI_verified_before_after": true, "parent_head": "3771f9d5e1099be290ef64697c0ad5d3de9d209cdbe2352669c12f2bc6031cda", "core5_Ready_UID_spec_reader_shared_Secret_current_preserved": true},
+  "related": {"whole_files": 3, "files": {"tests/test_rm_mapping_context_capture.py": 32, "tests/test_runtime_vma_context_verifier_probe.py": 75, "tests/test_rm_vma_custody_capture.py": 26}, "collected": 133, "executed": 133, "passed": 133, "phase_reports": 399, "new_cases": 0, "JUnit_seconds": 16.608, "warnings": 2, "original_session": 89503, "original_PID": 16, "original_birth": 924293855, "pytest_exit": 0, "driver_exit": 0, "whole_project_collection_or_execution": false, "previous_results_added": false, "actual_kernel_failure_or_restart_injection": false, "new_PostgreSQL_fixtures": 0, "new_tmp_PostgreSQL_residue": 0},
+  "local_validation": {"fixed_public_packet_compile": 2, "AST_one_enter_no_arm_seal_sample_boundary": true, "approved_code_byte_identical": true},
+  "actual_BPF_attachment_occurred": true,
+  "new_product_TEST_SQL_lock_changes": 0,
+  "rebuild_reinstall_import_CAS_or_repeat58_attempts": 0,
+  "actual_DB149_fingerprints_requeried": false,
+  "source365_host_key_raw_or_preserved35DB_access": false,
+  "Unknown_Credit_slot_writes": false,
+  "host_files_pins_daemons_services_node_driver_reset_changes": false,
+  "actual_user_source_S1_or_physical_or_settlement_acceptance": false,
+  "next_ticket": "P1-O3/R2 same actual user/source/epoch/holder execution window, signed S1 Raw/archive/headACK loss/retransmission/keyless restart/current, independently qualified allocation/backing/shared/delegated/deferred/GSP/end/fence, nonzero central GPU settlement and multinode; then same-install P2 and actual P3 recovery/regression/RC",
+  "first_release_complete": false
+}

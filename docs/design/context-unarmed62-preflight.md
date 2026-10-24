@@ -3,6 +3,10 @@
 2026-10-24 · 개발v0.829/schema064 · 기준 `c7dd0a50147dccedc7ea39a96eb47842155d99a3`.
 [검증](../evidence/context-unarmed62-preflight-2026-10-24.json) · [현재 상태](status.md).
 
+후속 [실제62link 단회 비활성 검증](context-unarmed62-actual.md)은 직접 응답을 받은 뒤
+새 e61f1b74/4217 SHA/current로 통과했다. 아래 승인 미수신·시도0은 이 사전 검사의 이력이며
+현재 차단이 아니다. 실제 arm/표본/source 활성화·물리/정산 수용으로 확대하지 않는다.
+
 ## 이번 진전과 미실행 경계
 
 [보정 중앙4개 전환](context-cfg-central-runtime-rollout.md)은 완료된 상태로 유지한다.

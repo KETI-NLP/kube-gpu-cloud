@@ -1,6 +1,14 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
-## v0.829 후속 현재 — 승인 대기와 독립 로컬 S1 자식 검증을 분리
+## v0.829 후속 현재 — 승인된 실제62link 단회 수용·기존 경로 유지
+
+[실제 효과·결과·다음 개발/시험](context-unarmed62-actual.md) · [검증](../evidence/context-unarmed62-actual-2026-10-24.json).
+
+추가4지점 응답을 받은 뒤 기존 `_VMACapture`와 설치897/중앙9b591ea4를 그대로 사용해 실제 unarmed62를 한 번 수용했다. miss0·소유 추가FD291개 정리/원래집합 복귀·current/설치/ABI/core5/parent/Secret 전후 보존·63명령 exit0이다. 같은4217 SHA/3전체파일133수집·실행·통과/399phase·새PG/신규TEST/제품수정/전체전수0이다. 별도 observer/회계기·재빌드/재설치/반입/CAS·옛58 반복은 없다.
+
+승인 미수신 차단은 해소됐지만 단회 unarmed는 arm/표본/source 활성화·물리 권위가 아니다. 다음 P1-O3/R2의 같은 실제 사용자/source/epoch/holder 실행창/S1/Raw/archive/headACK/복구·독립 backing/end/fence·기존 중앙 비영GPU 정산/다중노드→동일P2→P3/최종전수/RC 조건을 유지한다. 완료62를 다시 진척으로 반복하거나 새tenant/source/Unknown 해제로 종료조건을 바꾸지 않으며 **첫 배포판 미완료**다.
+
+## v0.829 후속 이력 — 승인 대기와 독립 로컬 S1 자식 검증을 분리
 
 [로컬 수용·다음 개발/시험](mapping-context-child-s1-delivery.md) · [검증](../evidence/mapping-context-child-s1-delivery-2026-10-24.json).
 

@@ -4,8 +4,9 @@
 [검증](../evidence/context-unattached-verifier-2026-10-24.json).
 
 후속 [보정 ARM 설치](context-cfg-arm-inactive-install.md)·[중앙4개 전환](context-cfg-central-runtime-rollout.md)은 완료했다.
-다음 [실행창 전 실제읽기·추가4지점 영향](context-unarmed62-preflight.md)은897/209b6e2e와
-새완료parent를사용한다. 비장착14개 수락은 장착/arm·실제source·물리 권위의 승인이 아니다.
+후속 [실행창 전 실제읽기·추가4지점 영향](context-unarmed62-preflight.md)에 이어 직접 응답을 받아
+[실제62link 단회 비활성 검증](context-unarmed62-actual.md)도 수용했다. 같은897/209b6e2e와
+새완료parent를 사용하며 arm/표본/source·물리/정산 권위는 별도다.
 아래 보정 뒤 공급 준비·당시 승인 대기는 각 시점의 이력이다.
 
 ## 후속 현재 — 도달 불가 점프 보정과 실제14개 수락

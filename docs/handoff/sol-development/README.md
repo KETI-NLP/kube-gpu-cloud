@@ -1,6 +1,22 @@
 # GPT-5.6-Sol High 개발 인계서
 
-## v0.829 후속 현재 — 최신 중앙4개 CAS·DB149 보존 / 관련324 통과
+## v0.829 후속 현재 — Spark 62link 실제 비활성 수용 / 관련133 통과
+
+[현재 실제 범위·다음 개발/시험](../../design/context-unarmed62-actual.md) · [검증](../../evidence/context-unarmed62-actual-2026-10-24.json).
+
+중앙4개는 보정 image9b591ea4/완료plan64cea37b/head3771f9d5, Spark는 prefix209b6e2e/설치897이다.
+추가4지점 직접 승인 뒤 고정4425byte/SHA b013debe로 실제62link 단회 검증에 통과했다.
+miss0·자기FD291개 정리/원래집합 복귀·전후 current/설치/ABI/core5/Secret 보존·63명령exit0이다.
+같은4217 SHA/관련3전체파일133수집·실행·통과/399phase·새PG/제품수정/전체전수0이다.
+arm/sample/GPU/source/DB변경0이며 이전 승인 미수신은 현재 차단이 아닌 이력이다.
+
+다음 P1-O3/R2의 같은 실제 사용자/source/epoch/holder 실행창/S1/Raw/archive/headACK/복구·
+적격 독립 backing/end/fence·기존 중앙 비영GPU 정산/다중노드→동일P2→P3/최종전수/RC는 남는다.
+단회 unarmed를 arm/표본/source 활성화 승인으로 확대하거나 완료62/58/설치/CAS를 반복하지 않는다.
+과거 기록의 다음 작업보다 [최신 상태](../../design/status.md)와 [남은 티켓](04-remaining-work.md)을 우선한다.
+**첫 배포판 미완료**다.
+
+## v0.829 후속 이력 — 최신 중앙4개 CAS·DB149 보존 / 관련324 통과
 
 [최신 실제 전환·보존·다음 개발/시험](../../design/mapping-ancestry-central-runtime-rollout.md) · [검증](../../evidence/mapping-ancestry-central-runtime-rollout-2026-10-24.json).
 
