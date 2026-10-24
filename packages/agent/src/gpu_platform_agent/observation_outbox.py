@@ -738,7 +738,10 @@ def main():
             ca_sha256=a.ca_sha256,
             connect_address=a.connect_address,
         )
-    box = ObservationOutbox(a.directory, registered)
+    # Administrative status/relay reopens the ORIGINAL store. Only the writer
+    # bootstrap may create storage/schema/scope; absence is not an empty tail.
+    # Preserve relative CLI paths without resolving/adopting a replacement.
+    box = ObservationOutbox(a.directory.absolute(), registered, existing_only=True)
     try:
         if a.action == "status":
             result = box.status()

@@ -1,0 +1,169 @@
+{
+  "verification_commit": "6c9444cff41f8da2d4315448d0d02aac06fe955b",
+  "source_files_before_after_all_stable_runs_same_SHA": 4227,
+  "product_changed_modules": [
+    "gpu_platform_agent/observation_outbox.py"
+  ],
+  "new_TEST_files": 1,
+  "related": {
+    "whole_files": 9,
+    "collected": 168,
+    "executed": 168,
+    "passed": 168,
+    "new_cases": 16,
+    "phases": 504,
+    "nodeid_overlap": 0,
+    "single_command": false,
+    "runs": {
+      "final-1": {
+        "collected": 42,
+        "executed": 42,
+        "passed": 42,
+        "phases": 126,
+        "JUnit_seconds": 400.799,
+        "warnings": 2,
+        "process": {
+          "pid": 172033,
+          "birth": "924970332"
+        },
+        "original_pytest_and_driver_exit": 0,
+        "selection": "file"
+      },
+      "final-2": {
+        "collected": 42,
+        "executed": 42,
+        "passed": 42,
+        "phases": 126,
+        "JUnit_seconds": 566.626,
+        "warnings": 2,
+        "process": {
+          "pid": 171261,
+          "birth": "924958832"
+        },
+        "original_pytest_and_driver_exit": 0,
+        "selection": "argv"
+      },
+      "final-3": {
+        "collected": 42,
+        "executed": 42,
+        "passed": 42,
+        "phases": 126,
+        "JUnit_seconds": 531.897,
+        "warnings": 2,
+        "process": {
+          "pid": 171262,
+          "birth": "924958832"
+        },
+        "original_pytest_and_driver_exit": 0,
+        "selection": "argv"
+      },
+      "final-4": {
+        "collected": 42,
+        "executed": 42,
+        "passed": 42,
+        "phases": 126,
+        "JUnit_seconds": 394.288,
+        "warnings": 2,
+        "process": {
+          "pid": 172034,
+          "birth": "924970349"
+        },
+        "original_pytest_and_driver_exit": 0,
+        "selection": "file"
+      }
+    },
+    "whole_project_regression": false,
+    "earlier71_or495_added": false,
+    "unit16_added": false
+  },
+  "initial": {
+    "red_collected": 16,
+    "red_executed": 16,
+    "red_failed": 10,
+    "red_passed": 6,
+    "red_exit": 1,
+    "unit16_passed": true,
+    "original_coordinator_exit": 1,
+    "long_argv_two_unstarted_parts": [
+      1,
+      4
+    ],
+    "same_selection_recovered_by_file": [
+      1,
+      4
+    ],
+    "original_running_parts_restarted": false
+  },
+  "payload": {
+    "payload_files": 897,
+    "old_sha256": "b310209f1cbcc31105401cfbfa53e6a288eb1064af1b4fe42047df5ea79a0845",
+    "new_sha256": "3d7913d95a3d395b6b5c6e9b461614fc86f7aa4e6c3fbe0cc822810f56627f98",
+    "changed_modules": [
+      "gpu_platform_agent/observation_outbox.py"
+    ],
+    "only_CLI_reopen_changed": true,
+    "new_wheel_image_host_install_or_CAS": false
+  },
+  "static": [
+    {
+      "command": [
+        "/tmp/gp374.rfGGli80/devsafe/bin/python",
+        "-B",
+        "-m",
+        "ruff",
+        "check",
+        "packages/agent/src/gpu_platform_agent/observation_outbox.py",
+        "tests/test_observation_outbox_cli_existing.py"
+      ],
+      "exit": 0
+    },
+    {
+      "command": [
+        "/tmp/gp374.rfGGli80/devsafe/bin/python",
+        "-B",
+        "-m",
+        "ruff",
+        "format",
+        "--check",
+        "packages/agent/src/gpu_platform_agent/observation_outbox.py",
+        "tests/test_observation_outbox_cli_existing.py"
+      ],
+      "exit": 0
+    },
+    {
+      "command": [
+        "/tmp/gp374.rfGGli80/devsafe/bin/python",
+        "-B",
+        "-m",
+        "mypy",
+        "--follow-imports=silent",
+        "packages/agent/src/gpu_platform_agent/observation_outbox.py"
+      ],
+      "exit": 0
+    },
+    {
+      "command": [
+        "git",
+        "diff",
+        "--check"
+      ],
+      "exit": 0
+    },
+    {
+      "command": "compile two changed source files without writing bytecode",
+      "exit": 0
+    }
+  ],
+  "fresh_tmp_PG_residue": 0,
+  "actual_cluster_BPF_source_key_DB149_or_preserved35DB_access": 0,
+  "production_Unknown_Credit_slot_writes": 0,
+  "wheel_image_host_supply_or_CAS": false,
+  "prior_relay_audit115_refs_preserved": true,
+  "first_release_complete": false,
+  "audit": {
+    "path": "/tmp/gp-outbox-cli.Jm5gUWD9/audit-result.json",
+    "sha256": "8471e7b8afd1dd1e099ac7f5cf37e54e033021714da9617829f32a0365ceb6d1",
+    "references": 118
+  },
+  "next_ticket": "Exact changed outbox CLI execution-side/relay supply compatibility, then P1-O3/R2 actual same user/source/epoch/holder S1 and independent backing/GSP/end/fence, nonzero central GPU accounting/multinode; same-install P2 and P3/final regression/RC"
+}

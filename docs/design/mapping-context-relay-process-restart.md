@@ -3,6 +3,10 @@
 2026-10-24 · v0.829/schema064 · 기준 `9967f2bf10af90b9d3191bae54375a24eb802ba7`.
 [검증](../evidence/mapping-context-relay-process-restart-2026-10-24.json) · [현재 상태](status.md).
 
+## 복구 CLI 후속 보정 — 2026-10-24
+
+[원래 outbox만 재개하는 CLI](observation-outbox-cli-existing-recovery.md)에서 누락/불완전 저장소의 암묵적 생성·보정 결함을 수정했다. 아래71은 당시 소스의 이력이고, 같은6전체파일71개도 새 소스의 관련9전체파일168개 안에서 다시 실행했다. 새 실제 source/GPU 권위나 보유 관측자 복구를 뜻하지 않으며, 새3d7913d9 공급은 아직 남는다.
+
 ## 남아 있던 검증 공백과 변경
 
 [기존 자식 S1 전달](mapping-context-child-s1-delivery.md)은 중간 Raw 조각의 중앙 COMMIT/응답 유실 뒤 같은 OS process에서 `ObservationOutbox`를 닫았다가 열었다. 이는 실제 relay process 소멸 뒤의 CLI 초기화·파일 재개·TLS/현재 자격 검사를 증명하지 않았다. 새 [시험](../../tests/test_mapping_context_process_restart.py)은 기존 child fixture/공식 publisher·outbox/CLI·TLS/중앙 API·archive를 재사용하며 별도 recovery worker/source/journal/회계기를 추가하지 않는다. 제품과 기존 TEST는 바꾸지 않았다.

@@ -1,6 +1,16 @@
 # GPT-5.6-Sol High 개발 인계서
 
-## v0.829 후속 현재 — 같은 S1 조각의 relay 강제종료·새 CLI/TLS 복구 수용(로컬)
+## v0.829 후속 현재 — CLI 재개에서 원래 outbox 생성·보정 차단 / 관련168 통과
+
+[결함·보정·검증 수준·다음 개발/시험](../../design/observation-outbox-cli-existing-recovery.md) · [검증](../../evidence/observation-outbox-cli-existing-recovery-2026-10-24.json).
+
+공식 outbox CLI의 status/flush가 원래 저장소를 생성 가능한 mode로 열어 누락·빈 DB·scope/선택 archive schema 유실을 빈 정상 상태로 보정하는 결함을 실제 CLI red10으로 재현했다. 기존 existing_only 경로를 사용해 저장소/원문/등록/schema를 생성·수리하지 않고 로컬 실패를 중앙 통신 전에 거절하도록 제품1모듈만 보정했다. 상대 CLI 경로와 명시적 writer bootstrap·정상 빈 outbox는 유지했다. 새 권위·wire·schema·회계기·physical gate는 없다.
+
+고정4227파일 SHA의 **9전체파일168수집/168실행/168통과(신규16)**·504phase·중복 없는42×4·원래pytest/driver4 exit0·정적5 통과다. 긴 ID의 OS argv 제한으로 미기동한 분할1/4만 같은 ID를 파일로 선택했고 이미 실행 중인2/3은 재시작하지 않았다. 원래 coordinator exit1/E2BIG·red16중10실패/6통과·예비16통과를 보존하고 최종 수에 가산하지 않았다. 전체전수0·새/tmpPG 정상 teardown/잔여0·실제 cluster/GPU/source/DB149 작업0이다.
+
+**다음 개발·시험:** payload897 중 outbox CLI1모듈만 달라진 새3d7913d9의 공식 실행측/relay 공급·설치 호환성을 영향에 맞게 수용한다. 기존 Spark b310209f/중앙9b591ea4는 보정 전이며 중앙 parser/wire·회계/장착 코드는 같아 CAS/62를 자동 반복하지 않는다. 필수 P1-O3/R2의 같은 실제 사용자/source/epoch/holder S1/Raw/archive/headACK/복구·적격 독립 allocation/backing/공유·위임/deferred/GSP/end/fence·기존 중앙 비영GPU 정산/다중노드→동일P2 공식 사용자여정→P3 무결성/공동복구/RPO-RTO/동시·in-flight/최종전수/RC가 남는다. Unknown/옛 Gap 우회0·**첫 배포판 미완료**다.
+
+## v0.829 후속 이력 — 같은 S1 조각의 relay 강제종료·새 CLI/TLS 복구 수용(로컬)
 
 [새 프로세스 검증·경계·다음 개발/시험](../../design/mapping-context-relay-process-restart.md) · [검증](../../evidence/mapping-context-relay-process-restart-2026-10-24.json).
 
