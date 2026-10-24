@@ -1,6 +1,14 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
-## v0.829 후속 현재 — 공식 반입·CPU 수용 후 제품 전환 대기
+## v0.829 후속 현재 — 공식 제품전환·DB149 보존 수용
+
+[실제 전환·경계·다음 개발/시험](context-cfg-central-runtime-rollout.md) · [검증](../evidence/context-cfg-central-runtime-rollout-2026-10-24.json).
+
+기존공식journal/current/CAS/Ready를 재사용해 보정image9b591ea4의Secret1+Deployment4 CAS5·실제Ready/멱등CAS0·자기역할4개/API TLS2/설치CFG·DB149/원장/Credit/Unknown fingerprint 보존을 수용했다. 초기Ready대기는 같은전환의관찰로 처리·재적용/수동Pod재생성0이다. 같은4210 SHA/관련324수집·실행·통과/972phase·새/tmpPG1종료이며 새제품·TEST·회계기/전체전수0이다.
+
+완료보정공급/ARM/반입/CPU/CAS/비장착/064/uncordon/RW3를 반복하지 않는다. 다음은 같은 실제사용자/source/epoch/holder 실행창과 적격독립 allocation/backing/공유·위임/deferred/GSP/end/fence·S1/Raw/headACK/복구·비영GPU 중앙정산/다중노드다. 새완료plan64cea37b/head3771f9d5로 현재성을 대조하고 추가효과를 기존승인과 비교한다. 동일P2→P3 실제무결성/공동복구/RPO-RTO/동시/최종전수/RC 종료기준을 유지하며 **첫 배포판 미완료**다.
+
+## v0.829 후속 이력 — 공식 반입·CPU 수용 후 제품 전환 대기
 
 [실제 반입·경계·다음 개발/시험](context-cfg-central-node-import.md) · [검증](../evidence/context-cfg-central-node-import-2026-10-24.json).
 

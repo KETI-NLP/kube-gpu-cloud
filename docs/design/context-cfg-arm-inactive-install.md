@@ -4,7 +4,8 @@
 [검증](../evidence/context-cfg-arm-inactive-install-2026-10-24.json) · [현재 상태](status.md).
 
 후속 [중앙image 실제반입·CPU 수용](context-cfg-central-node-import.md)은 완료했다.
-제품4개 CAS 전환은 아직 남으며 아래 반입 계획은 이 설치 시점의 이력이다.
+이후 [제품4개 CAS·DB149 보존](context-cfg-central-runtime-rollout.md)도 완료했다.
+아래 반입/전환 계획은 이 설치 시점의 이력이다.
 
 ## 완료 범위와 실제 영향
 

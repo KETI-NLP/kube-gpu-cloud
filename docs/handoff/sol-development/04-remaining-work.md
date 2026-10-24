@@ -1,6 +1,14 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
-## v0.829 후속 현재 — CFG 중앙image 반입·CPU 수용 / 제품 CAS 남음
+## v0.829 후속 현재 — CFG 제품CAS·DB149 보존 수용 / 실제 동일실행 증거 남음
+
+[실제 범위·다음 개발/시험](../../design/context-cfg-central-runtime-rollout.md) · [검증](../../evidence/context-cfg-central-runtime-rollout-2026-10-24.json).
+
+공식Secret1+Deployment4 CAS5로 새image9b591ea4/Pod4/실행·init7·7·Ready/restart0·재검증CAS0을 수용했다. 자기역할4개·API TLS2·설치15모듈/보정CFG299·217·DB149/원장/Credit/Unknown/역할/명령 fingerprint 전후동일과DB/OIDC/reader/비release/옛parent 보존이다. 새plan64cea37b/head3771f9d5가 current 기준이다. 같은4210 SHA/5전체파일324수집·실행·통과/972phase·새/tmpPG1종료·전체전수/새제품·TEST수정0이다.
+
+**다음 필수 P1-O3/R2:** 현GPU/driver에서 같은 실제사용자/source/epoch/holder 실행창과 적격독립 allocation/backing/공유·위임/deferred/GSP/end/fence 연결·검증이다. 같은S1/Raw COMMIT/archive/headACK/유실·재전송·재시작/current·비영GPU 중앙정산/다중노드→동일P2 공식 사용자여정·제한자격·복구→P3 실제무결성/공동복구/RPO-RTO/동시/최종전수/RC를 수용한다. 완료보정공급/ARM/반입/CPU/CAS/비장착/064/uncordon/RW3 반복0·새source/tenant/SQL/timeout으로Unknown우회0이다. **첫 배포판 미완료**다.
+
+## v0.829 후속 이력 — CFG 중앙image 반입·CPU 수용 / 제품 CAS 남음
 
 [실제 범위·다음 개발/시험](../../design/context-cfg-central-node-import.md) · [검증](../../evidence/context-cfg-central-node-import-2026-10-24.json).
 

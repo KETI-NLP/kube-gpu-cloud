@@ -1,6 +1,25 @@
 # 06 — 환경·보존·실제 시험·장애 복구 인계
 
-## 현재 재개 경계 — 새 중앙image 노드 보존·임시UID5개 정리 완료
+## 현재 재개 경계 — 보정 중앙4개 Ready·새 완료parent와 DB149 보존
+
+[실제 전환·다음 개발/시험](../../design/context-cfg-central-runtime-rollout.md) · [검증](../../evidence/context-cfg-central-runtime-rollout-2026-10-24.json).
+
+중앙4개는9b591ea4/새Pod4·실행/init7·7·Ready/restart0이며 공식CAS5/재검증CAS0이다.
+새완료plan `/tmp/gp-cfg-rollout.6EyBHYIw/live-plan/plan.private.json`의논리SHA
+`64cea37b8177058cf339ce37346a543787514e01a26a87d30678490432f7a7ea`, 완료head
+`3771f9d5e1099be290ef64697c0ad5d3de9d209cdbe2352669c12f2bc6031cda`와 같은디렉터리
+runtime-ready.private.json을 다음current 기준으로 사용한다. 옛완료parent/head는 보존한다.
+`rotation.previous`가 반환한 상속view를 strict Guard에 넘기지 말고 `checked_plan`의 원래
+plan을 사용한다. 읽기감사/보존검사도 Installer잠금을 공유하므로 직렬화·고유로그명을 유지한다.
+
+실제DB149객체/원장/Credit/Unknown/역할/명령 fingerprint 전후동일·대기명령0·원래DB Pod/
+OIDC/immutable reader/비release 보존이다. 자기터널2개는 종료했고 DB 쓰기·Unknown해제0이다.
+관련324통과는 실제 GPU·source/S1·물리정산·P2사용자여정/P3복구 수용이 아니다.
+4210 SHA 기준의/tmp 일회guard는 문서커밋 뒤 재생하지 않는다. 새HEAD/current/승인영향 대조로
+같은실행의독립증거/중앙정산을 진행하며 완료공급/CAS/ARM/064/uncordon/RW3는 반복하지 않는다.
+보존35DB·SQL001..064/lock/원본11/동결45/역사Raw·Gap/Unknown·Credit·slot 보호를 유지한다.
+
+## 이력 — 새 중앙image 노드 보존·임시UID5개 정리 완료
 
 [실제 반입·정리·다음 공급](../../design/context-cfg-central-node-import.md) · [검증](../../evidence/context-cfg-central-node-import-2026-10-24.json).
 

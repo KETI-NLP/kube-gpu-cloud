@@ -1,4 +1,14 @@
-# v0.829 후속 현재 — CFG 중앙image 실제 반입·CPU 수용 / 관련351 통과
+# v0.829 후속 현재 — CFG 중앙4개 실제 전환·DB149 보존 / 관련324 통과
+
+[실제 전환·검증 수준·다음 개발/시험](context-cfg-central-runtime-rollout.md) · [검증](../evidence/context-cfg-central-runtime-rollout-2026-10-24.json).
+
+정확image9b591ea4를 공식Secret1+Deployment4 CAS5건으로 전환했다. 최초Ready false 뒤 같은전환을 관찰해 새Pod4/실행·init7·7의 정확ID·Ready/restart0·멱등verify CAS0을 수용했다. 자기역할4개/schema064/owner/ACL/PID1·실제API TLS2/설치15모듈/보정CFG299·217을 확인했다. 실제DB149객체/원장/Credit/Unknown·역할/명령 fingerprint 전후동일·대기명령0·DB/OIDC/reader/비release/옛parent 보존이다. 새완료plan64cea37b/head3771f9d5를 다음current 기준으로 사용한다.
+
+같은4210 SHA의 **5전체파일324수집/324실행/324통과**·972phase·원래exit0/JUnit91.981초·새/tmpPG1/정상teardown·전체전수/새제품·TEST·SQL수정0이다. 이전351/과거324 합산0·이번새BPF/source-S1/GPU정산 수용0이다. 정상rollout/자기역할 검사는 실제worker 작업·장애주입 수용이 아니다.
+
+다음 **P1-O3/R2**는 현GPU/driver의 같은 실제사용자/source/epoch/holder 실행창과 적격독립 allocation/backing/공유·위임/deferred/GSP/end/fence 연결·검증이다. 같은S1/Raw/archive/headACK/유실·재전송·재시작/current·비영GPU 중앙정산/다중노드→동일P2→P3 무결성/공동복구/RPO-RTO/동시/최종전수/RC는 계속 남는다. 완료보정공급/ARM/반입/CPU/CAS/비장착/064/uncordon/RW3는 반복하지 않으며 **첫 배포판 미완료**다.
+
+# v0.829 후속 이력 — CFG 중앙image 실제 반입·CPU 수용 / 관련351 통과
 
 [실제 반입·보존·다음 개발/시험](context-cfg-central-node-import.md) · [검증](../evidence/context-cfg-central-node-import-2026-10-24.json).
 

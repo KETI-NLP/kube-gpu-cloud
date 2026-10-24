@@ -3,6 +3,9 @@
 2026-10-24 · 개발 v0.829 / schema064 · 검증 기준 `d49f2aad421601354559647503ffdb9dd0346cca`.
 [검증](../evidence/mapping-ancestry-central-runtime-rollout-2026-10-24.json) · [현재 상태](status.md).
 
+후속 [CFG 보정 이미지의 실제 전환](context-cfg-central-runtime-rollout.md)이 완료됐다.
+아래3912a4e0/eb9bc8be는 당시 수용 이력이며 다음current는 후속완료parent/head다.
+
 ## 실제 변경
 
 [직전 반입](mapping-ancestry-central-node-import.md)한 정확 이미지를 기존 pilot

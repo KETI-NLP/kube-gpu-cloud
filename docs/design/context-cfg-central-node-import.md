@@ -3,6 +3,9 @@
 2026-10-24 · 개발v0.829/schema064 · 검증 기준 `bb35001abf88d1b511af2b2bdf4bb8142c8416e8`.
 [검증](../evidence/context-cfg-central-node-import-2026-10-24.json) · [현재 상태](status.md).
 
+후속 [공식 중앙4개 CAS·DB149 보존](context-cfg-central-runtime-rollout.md)도 완료했다.
+아래3912a4e0/CAS0과 다음전환 계획은 반입 시점 이력이며 새current는 후속완료parent다.
+
 ## 완료 범위와 현재성·역할
 
 [준비한 정확 이미지](context-cfg-offline-supply.md)를 기존 공식 secure-import/TLS/내구 journal/
