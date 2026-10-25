@@ -31,6 +31,7 @@ OPERATIONS = frozenset(
         "allocation-close",
         "allocation-close-retired",
         "rm-history-finish-exited",
+        "observation-flush",
         "claim-release",
         "release-deadline",
         "release-deadline-recover",
@@ -89,6 +90,32 @@ def result_valid(result, request):
     check(result.get("target_sha256") == request["target_sha256"])
     check(result.get("operation") == request["operation"])
     check(type(result.get("native_invoked")) is bool)
+    if request["operation"] == "observation-flush":
+        check(
+            set(result)
+            == {
+                "target_sha256",
+                "operation",
+                "native_invoked",
+                "sessions",
+                "retained",
+                "delivered",
+                "allocation_authority_verified",
+                "independent_deadline_verified",
+                "physical_release_verified",
+                "settlement_authorized",
+                "accounting_eligible",
+                "release_verified",
+                "execution_enabled",
+            }
+        )
+        check(result["native_invoked"] is False)
+        check(
+            all(
+                type(result[k]) is int and result[k] >= 0
+                for k in ("sessions", "retained", "delivered")
+            )
+        )
     if request["operation"] == "rm-history-finish-exited":
         from gpu_platform_evidence.runtime_gsp_diagnostic import CLIENT_STORAGE_MODE
 
@@ -186,6 +213,18 @@ class RuntimeControlServer:
         self.node, self.context, self.authorize = node, context, authorize
         self.target_sha256, self.custody_sha256 = node.target_sha256, node.custody_sha256
 
+    def _admit(self, channel, identity, request, issuer):
+        # Caller holds original metadata THEN journal lease. Repeated after
+        # unlocked delivery: CA membership/cached admission is not current scope.
+        check(self.node.handler.authority.gpu_allocation_issuer is issuer)
+        check(peer(channel, server=True) == identity)
+        check(self.node.target_sha256 == self.target_sha256)
+        check(self.node.custody_sha256 == self.custody_sha256)
+        check(
+            self.authorize(identity, self.target_sha256, self.custody_sha256, request["operation"])
+            is None
+        )
+
     def handle(self, connection):
         """Own/close an ALREADY accepted TCP socket; never bind an address here.
 
@@ -208,24 +247,25 @@ class RuntimeControlServer:
                     check(request["custody_sha256"] == self.custody_sha256)
                     # Same lifetime-owned journal/lease, not a transport journal.
                     issuer = self.node.handler.authority.gpu_allocation_issuer
+                    result = None
+                    if request["operation"] == "observation-flush":
+                        with (
+                            self.node._creator_metadata(),
+                            self.node.handler.authority.lease(
+                                self.node.handler.native.target, "state"
+                            ),
+                        ):
+                            self._admit(channel, identity, request, issuer)
+                        # This operation rechecks its original graph/current on
+                        # both sides of IO and never holds those locks remotely.
+                        result = self.node.dispatch(request)
                     with (
                         self.node._creator_metadata(),
                         self.node.handler.authority.lease(self.node.handler.native.target, "state"),
                     ):
-                        check(self.node.handler.authority.gpu_allocation_issuer is issuer)
-                        check(peer(channel, server=True) == identity)
-                        check(self.node.target_sha256 == self.target_sha256)
-                        check(self.node.custody_sha256 == self.custody_sha256)
-                        check(
-                            self.authorize(
-                                identity,
-                                self.target_sha256,
-                                self.custody_sha256,
-                                request["operation"],
-                            )
-                            is None
-                        )
-                        result = self.node.dispatch(request)
+                        self._admit(channel, identity, request, issuer)
+                        if request["operation"] != "observation-flush":
+                            result = self.node.dispatch(request)
                         result_valid(result, request)
                         # Response timeout is NOT a native operation deadline.
                         # Retain dispatch result even if this send cannot finish.

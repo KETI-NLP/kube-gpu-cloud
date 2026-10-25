@@ -1,6 +1,14 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
-## v0.829 후속 현재 — 기존 private controller의 명시 종료 관측
+## v0.829 후속 현재 — 기존 관측 전송의 인증 제어 연결
+
+[구현·검증·미완료](observation-controller-delivery.md) · [검증](../evidence/observation-controller-delivery-2026-10-25.json).
+
+원래 actor의 내부 relay.flush를 기존 private controller 명령으로 연결했다. 새 source/센서/회계기나 정리 전제조건 대신 같은 outbox/headACK/archive를 재사용하고 중앙 전송 중 원래 잠금을 해제했다. 전후 graph/current·현재 peer 인가를 재검사하며 ACK/Hot·ArchiveVerified·물리 반환을 구분한다. 원문·자격은 응답하지 않고 권위 flag는 모두 false다.
+
+제품2/TEST1 변경·같은4316 SHA·6전체파일158수집/실행/통과(신규29)·정적검사 통과·새/tmpPG2/잔여0다. 초기 TEST 정리5오류·archive 기대값1실패/옛129통과는 별도 보존했다. 로컬 mTLS/S1/API·archive intent/verify/export·keyless/비영 hold 불변이며 실제 cluster/GPU/source/listener/설치·전수0·미배포다. 다음 필수는 같은 실제 daemon/controller/user/source/S1과 적격 exact580 physical composite·중앙 비영GPU/LWS/다중노드→동일P2/P3/RC·최종전수다. 완료 actual64/공급/반입/CAS·ALL/reset 반복으로 대체하지 않으며 첫 배포판 미완료다.
+
+## v0.829 후속 이력 — 기존 private controller의 명시 종료 관측
 
 [구현·검증·미완료](exited-history-controller.md) · [검증](../evidence/exited-history-controller-2026-10-25.json).
 

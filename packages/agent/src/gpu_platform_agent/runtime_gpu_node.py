@@ -78,6 +78,59 @@ class GPUNode:
             self.handler.authority, self.handler.native.target
         ).flush()
 
+    def _observation_capture(self, request):
+        """Caller holds original metadata/lease; never enroll or restore a source."""
+        from gpu_platform_agent.runtime_gpu_allocation import OriginalGPUAllocationIssuer
+        from gpu_platform_agent.runtime_gsp_observer import OriginalGSPObserverRelay
+        from gpu_platform_agent.runtime_gsp_origin import OriginalGSPOriginCapture
+        from gpu_platform_agent.runtime_target_driver import OriginalTargetDriverLifecycle
+
+        self._binding(request["target_sha256"], request["custody_sha256"])
+        issuer = self.handler.authority.gpu_allocation_issuer
+        check(type(issuer) is OriginalGPUAllocationIssuer and issuer.node is self)
+        capture = issuer.driver_lifecycle
+        check(type(capture) is OriginalTargetDriverLifecycle)
+        check(capture.issuer is issuer and capture.threaded)
+        capture._binding()
+        relay, origin = capture.gsp_relay, capture.gsp_origin
+        check(type(relay) is OriginalGSPObserverRelay and relay is capture.gsp_relay_pin)
+        check(type(origin) is OriginalGSPOriginCapture and origin is capture.gsp_origin_pin)
+        assert relay is not None and origin is not None
+        check(relay.recorder is origin.recorder and relay.bound is not None)
+        relay._owned()
+        return issuer, capture, relay
+
+    def _flush_observations(self, request):
+        h = self.handler
+        with self._creator_metadata(), h.authority.lease(h.native.target, "state"):
+            issuer, capture, relay = self._observation_capture(request)
+        # Existing copy/head/ACK/archive transport, with NO creator/journal
+        # lease across network IO. Permission loss cannot cancel committed
+        # uploads/ACKs or authorize replacement, settlement or another source.
+        result = capture.relay_gsp_origin(flush=True)
+        with self._creator_metadata(), h.authority.lease(h.native.target, "state"):
+            current = self._observation_capture(request)
+            check(all(a is b for a, b in zip(current, (issuer, capture, relay), strict=True)))
+            check(result["physical_authority"] is False)
+            return {
+                "target_sha256": self.target_sha256,
+                "operation": request["operation"],
+                "native_invoked": False,
+                **{name: result[name] for name in ("sessions", "retained", "delivered")},
+                **{
+                    name: False
+                    for name in (
+                        "allocation_authority_verified",
+                        "independent_deadline_verified",
+                        "physical_release_verified",
+                        "settlement_authorized",
+                        "accounting_eligible",
+                        "release_verified",
+                        "execution_enabled",
+                    )
+                },
+            }
+
     def dispatch(self, request):
         """Internal controller port, NOT a public unauthenticated endpoint.
 
@@ -104,6 +157,7 @@ class GPUNode:
                     "allocation-close",
                     "allocation-close-retired",
                     "rm-history-finish-exited",
+                    "observation-flush",
                     "claim-release",
                     "release-deadline",
                     "release-deadline-recover",
@@ -124,6 +178,8 @@ class GPUNode:
                 }
             )
             h = self.handler
+            if op == "observation-flush":
+                return self._flush_observations(request)
             with self._creator_metadata(), h.authority.lease(h.native.target, "state"):
                 self._binding(request["target_sha256"], request["custody_sha256"])
                 if op == "rm-history-finish-exited":

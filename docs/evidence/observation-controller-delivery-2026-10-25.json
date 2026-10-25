@@ -1,0 +1,167 @@
+{
+  "SQL64_lock_original11_frozen45_preserved": true,
+  "actual_cluster_GPU_source_listener_install_or_rollout_operations": 0,
+  "baseline": "7c4e81856dc585fd99fd68179c087be1235d38ef",
+  "controller_authorization_rechecked_after_IO": true,
+  "date": "2026-10-25",
+  "earlier": {
+    "focus": {
+      "call_failed": 1,
+      "collected": 29,
+      "executed": 29,
+      "exit": 1,
+      "passed": 28,
+      "phases": 87,
+      "setup_errors": 0,
+      "teardown_errors": 0,
+      "wall_seconds": 237.09196566045284
+    },
+    "regression": {
+      "call_failed": 0,
+      "collected": 129,
+      "executed": 129,
+      "exit": 0,
+      "passed": 129,
+      "phases": 387,
+      "setup_errors": 0,
+      "teardown_errors": 0,
+      "wall_seconds": 289.1745321750641
+    },
+    "results_added_to_final": false,
+    "smoke": {
+      "call_failed": 0,
+      "collected": 20,
+      "executed": 20,
+      "exit": 1,
+      "passed": 20,
+      "phases": 60,
+      "setup_errors": 0,
+      "teardown_errors": 5,
+      "wall_seconds": 63.420792328193784
+    }
+  },
+  "existing_relay_head_ACK_archive_path": true,
+  "final_fresh_tmp_postgres_fixtures": 2,
+  "first_release_complete": false,
+  "fixture_residue_pidfiles": 0,
+  "installed907_payload_remains_prior_release": true,
+  "new_sensor_mode_source_journal_accounting_or_physical_authority": 0,
+  "observation_network_outside_creator_and_journal_locks": true,
+  "operation": "observation-flush",
+  "original_graph_and_current_rechecked_after_IO": true,
+  "passed": true,
+  "preserve35_DB_access": 0,
+  "related": {
+    "collected": 158,
+    "executed": 158,
+    "exits": [
+      0,
+      0
+    ],
+    "groups": {
+      "final-a": {
+        "call_failed": 0,
+        "collected": 29,
+        "executed": 29,
+        "exit": 0,
+        "passed": 29,
+        "phases": 87,
+        "setup_errors": 0,
+        "teardown_errors": 0,
+        "wall_seconds": 250.56714584119618
+      },
+      "final-b": {
+        "call_failed": 0,
+        "collected": 129,
+        "executed": 129,
+        "exit": 0,
+        "passed": 129,
+        "phases": 387,
+        "setup_errors": 0,
+        "teardown_errors": 0,
+        "wall_seconds": 293.5836757309735
+      }
+    },
+    "new": 29,
+    "original_processes": 2,
+    "passed": 158,
+    "phases": 474,
+    "whole_files": 6
+  },
+  "response_counts_only_all_authority_flags_false": true,
+  "schema": "064",
+  "source_sha256": {
+    "packages/agent/src/gpu_platform_agent/runtime_control_transport.py": "b283f711eaaa08ff58d68b03ef095b03be9b6acd2884b441c816ea02c6c42a9f",
+    "packages/agent/src/gpu_platform_agent/runtime_gpu_node.py": "82e1159caf829874b7985ec04556b4df0485bfa5fbeb652bb002f5bdc2fec25e",
+    "tests/test_runtime_observation_control.py": "8ffe49e3ec7e3a65ae7200ded673ac4b8dbd3622aa5d64803c36a17320ca6fdd"
+  },
+  "source_unchanged": true,
+  "stable_source_files": 4316,
+  "static": [
+    {
+      "argv": [
+        ".venv/bin/ruff",
+        "check",
+        "packages/agent/src/gpu_platform_agent/runtime_gpu_node.py",
+        "packages/agent/src/gpu_platform_agent/runtime_control_transport.py",
+        "tests/test_runtime_observation_control.py"
+      ],
+      "exit": 0,
+      "stderr": "",
+      "stdout": "All checks passed!\n"
+    },
+    {
+      "argv": [
+        ".venv/bin/ruff",
+        "format",
+        "--check",
+        "packages/agent/src/gpu_platform_agent/runtime_gpu_node.py",
+        "packages/agent/src/gpu_platform_agent/runtime_control_transport.py",
+        "tests/test_runtime_observation_control.py"
+      ],
+      "exit": 0,
+      "stderr": "",
+      "stdout": "3 files already formatted\n"
+    },
+    {
+      "argv": [
+        ".venv/bin/mypy",
+        "--follow-imports=silent",
+        "packages/agent/src/gpu_platform_agent/runtime_gpu_node.py",
+        "packages/agent/src/gpu_platform_agent/runtime_control_transport.py"
+      ],
+      "exit": 0,
+      "stderr": "",
+      "stdout": "Success: no issues found in 2 source files\n"
+    },
+    {
+      "argv": [
+        "git",
+        "diff",
+        "--check"
+      ],
+      "exit": 0,
+      "stderr": "",
+      "stdout": ""
+    }
+  ],
+  "whole_project_collection_or_execution": 0,
+  "classification": "Local implementation/integration only; actual daemon/listener/source/GPU/pilot acceptance is incomplete.",
+  "audit": {
+    "path": "/tmp/gp-observation-control.sXKZbJs5/audit-result.json",
+    "sha256": "b7a642ebcf8f11357a310f16fd7f017ed1cdb24af5fb5c3dd075ec3bfe79a90b",
+    "references": 53
+  },
+  "earlier_description": [
+    "Smoke: 20 calls passed but five TEST teardown errors; a forbidden-IO monkeypatch outlived the intended request and blocked normal owned local copy during fixture cleanup. Scoped the TEST patch only.",
+    "Focus: 28/29 calls passed; the terminal archive test incorrectly expected a verification bundle from Hot/ACK alone. Corrected the TEST to call existing operator intent/verify/export APIs and compare every original batch, then replay verified archive witnesses. No product changes.",
+    "The old 129-case regression passed before that TEST-only archive correction. It was rerun, and only the final 29+129 runs on the same 4316-file source are counted."
+  ],
+  "test_scope": [
+    "New whole file29: actual local mTLS pre/post admission, network lock release verified by another worker, lost controller reply, concurrent durable ACK, controller/source revocation, original graph/current loss before and after IO, exact metadata response.",
+    "Terminal mode41 original Raw is sent through GPUNode.dispatch and real local API/archive/PG with an explicit TEST transport adapter, central middle COMMIT reply loss, existing keyless outbox reopen, operator archive intent/verify/export and immutable nonzero ledger/Credit hold/reservation/quota.",
+    "Existing whole files: controller45, GPUNode20, official observer19, original GSP recovery30, original disposable CPU pidfd15. No actual GPU/OCI/cgroup/BPF authority; kernel inputs remain explicit TEST ports."
+  ],
+  "response_semantics": "Only original target/operation/native_invoked=False, nonnegative sessions/retained/delivered counters and seven false authority flags. Counters are snapshot/delta metadata, not proof of a current complete source prefix, verified physical release or settlement. No raw, credentials, provider/path/epoch/PID/timeout request input.",
+  "next_ticket": "P1-O3/R2: retain and authenticate the same actual daemon/controller/user/source/S1 lifetime through terminal Raw and central archive/headACK/recovery/current, plus qualified exact580 allocation/backing/firmware/end/fence; then central nonzero actual GPU/LWS and supported multinode, same P2 official journey/recovery, P3 scoped RC and final full regression. Do not repeat completed actual64/supply/import/CAS or ALL/reset for symbolic progress."
+}

@@ -1,6 +1,16 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
-## v0.829 후속 현재 — 인증된 원래 history 종료 제어
+## v0.829 후속 현재 — 인증된 관측 중앙 전송
+
+[구현·검증·다음 조건](../../design/observation-controller-delivery.md) · [검증](../../evidence/observation-controller-delivery-2026-10-25.json).
+
+P1-O3/R2의 기존 private controller에 `observation-flush`를 연결했다. 같은 원래 capture·사전 bound outbox/headACK/archive를 사용하고 전송 중 creator/journal 잠금을 놓으며 전후 graph/current·현재 peer 인가를 재검사한다. counts 응답은 전체 최신 prefix·archive 검증·물리 권위가 아니며 새 source/센서/mode/회계/SQL·state/Delete gate는0이다.
+
+같은4316 SHA·6전체파일158수집/실행/통과(신규29)·474phase·원래exit0/0·정적검사 통과다. 초기 TEST 정리5오류·예비archive 기대값1실패/옛129통과는 별도 보존·가산0이다. 로컬 mTLS/S1/API·archive intent/verify/export·keyless/비영 hold 불변·새/tmpPG2/잔여0·감사53참조·보존35DB/SQL64/lock/원본11/동결45 유지다. 실제 cluster/GPU/source/listener/설치/전환·전수0·제품 미배포다.
+
+**다음 개발·시험:** 같은 실제 원래 daemon/controller/user/source/S1 lifetime의 명시 종료 Raw→중앙 archive/headACK·유실/재전송/재시작/current와 적격 exact580 allocation/backing/공유·위임/지연/firmware·독립 end/fence composite를 수용한다. API class/TEST adapter는 실제 배치가 아니다. 기존 중앙 실제 비영GPU/LWS·지원 다중노드→동일P2 공식여정/복구→고정P3/RC·최종전수는 필수다. 완료 actual64/공급/반입/CAS·ALL/reset 반복·oldGap/Unknown 우회0이며 첫 배포판 미완료다.
+
+## v0.829 후속 이력 — 인증된 원래 history 종료 제어
 
 [구현·검증·다음 조건](../../design/exited-history-controller.md) · [검증](../../evidence/exited-history-controller-2026-10-25.json).
 

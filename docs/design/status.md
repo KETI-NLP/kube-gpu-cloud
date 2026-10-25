@@ -1,4 +1,14 @@
-# v0.829 후속 현재 — 인증된 원래 history 종료 제어 / 실제 backend 잔여
+# v0.829 후속 현재 — 인증된 관측 중앙 전송 / 실제 daemon·GPU 잔여
+
+[구현·실패 이력·다음 개발/시험](observation-controller-delivery.md) · [검증](../evidence/observation-controller-delivery-2026-10-25.json).
+
+기존 private mTLS/controller의 `observation-flush`를 같은 원래 threaded capture·사전 bound relay의 outbox/headACK/archive 전송에 연결했다. 중앙 전송은 creator metadata/journal 잠금 밖에서 수행하고 전후 원래 graph/current·현재 controller 인가를 재검사한다. 응답은 counts와 일곱 false 권위 flag뿐이며 ACK/Hot·ArchiveVerified·물리 반환은 별개다. 새 source/센서/mode/journal/회계/SQL·state/Delete gate는0이다.
+
+같은4316 SHA·관련6전체파일 **158수집/158실행/158통과(신규29)**·474phase·원래exit0/0·정적검사 통과다. 초기 call20통과/TEST teardown5오류, 예비28/29의archive 기대값1실패와 옛129통과는 별도 보존·가산0이다. 실제 로컬 mTLS/S1/SQLite/API·새/tmpPG2/잔여0·archive intent/verify/export·keyless·비영 hold 불변이며 GPU/OCI/cgroup/BPF 입력은 TEST다. 감사53참조·SQL64/lock/원본11/동결45/35DB 유지·실제 cluster/GPU/source/listener/DB/설치/전환·전수0·제품 미배포다.
+
+**다음 P1-O3/R2:** 같은 실제 원래 daemon/controller/user/source/S1 lifetime의 종료 Raw→중앙 archive/headACK·유실/재전송/재시작/current와 적격 exact580 allocation/backing/firmware/end/fence composite를 수용한다. class/API·TEST 전송을 실제 배치로 승격하지 않는다. 기존 중앙 실제 비영GPU/LWS·지원 다중노드→동일P2 공식여정/복구→고정P3/RC·최종전수는 필수 잔여다. 완료 actual64/공급/반입/CAS·ALL/reset 반복·oldGap/Unknown 우회0이며 **첫 배포판 미완료**다.
+
+# v0.829 후속 이력 — 인증된 원래 history 종료 제어 / 실제 backend 잔여
 
 [구현·실패 이력·다음 개발/시험](exited-history-controller.md) · [검증](../evidence/exited-history-controller-2026-10-25.json).
 

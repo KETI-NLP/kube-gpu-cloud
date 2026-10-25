@@ -1,6 +1,14 @@
 # GPT-5.6-Sol High 개발 인계서
 
-## v0.829 후속 현재 — 인증된 원래 history 종료 제어
+## v0.829 후속 현재 — 인증된 관측 중앙 전송
+
+[최신 구현·실패 이력·다음 티켓](../../design/observation-controller-delivery.md) · [검증](../../evidence/observation-controller-delivery-2026-10-25.json).
+
+기존 private controller에 같은 원래 capture·bound outbox의 명시 중앙 전송을 연결했다. 전송 중 creator/journal 잠금 해제·전후 graph/current/peer 재검사·기존 headACK/archive/멱등 경로이며 응답은 counts·false 권위뿐이다. 같은4316 SHA·6전체파일158수집/실행/통과(신규29)·정적검사 통과·새/tmpPG2/잔여0·감사53참조다. 초기 TEST 정리/기대값 실패는 별도 보존했다. 실제 cluster/GPU/source/listener/설치·전수0·미배포이며 ACK/Hot·archive 검증·반환은 구분한다.
+
+다음은 같은 실제 daemon/controller/user/source/S1 lifetime의 종료 Raw/archive/headACK/current·재시작과 적격 allocation/backing/firmware/end/fence, 기존 중앙 실제 비영GPU/LWS·다중노드→동일P2/P3/RC·최종전수다. 완료 probe/공급/반입/CAS·ALL/reset을 반복하지 않으며 첫 배포판 미완료다.
+
+## v0.829 후속 이력 — 인증된 원래 history 종료 제어
 
 [최신 구현·실패 이력·다음 티켓](../../design/exited-history-controller.md) · [검증](../../evidence/exited-history-controller-2026-10-25.json).
 
