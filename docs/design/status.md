@@ -1,4 +1,14 @@
-# v0.829 후속 현재 — 기존64 단회 활성·자기 공유 할당 원문 경로
+# v0.829 후속 현재 — 단회 활성 전달물·내구 원문 인수 준비
+
+[고정 입력·실패 시험·다음 실제 단계](client-storage-active-window.md) · [검증](../evidence/client-storage-active-packet-2026-10-26.json).
+
+실제909를 재설치하지 않는 공개130,678바이트 전달물과 두 해석기-only 메모리 overlay를 고정했다. 원문 인수는 기존 exclusive writer/파일 fsync→원래 dirfd/디렉터리 fsync→전체 재읽기 대조 뒤 strict JSON/기존 decoder 순서다. 부분 기록·경로 교체·현재 권한 상실·경쟁/재시작 시 옛 파일 채택/덮어쓰기/삭제·빈 성공 승격0이며 물리/source/S1 권위false다.
+
+고정4351 repo SHA·별도10임시 입력·**외부 임시 TEST1파일 33수집/33실행/33통과**·99phase·원래exit0·정적검사·감사33참조다. 최초26의23/3 TEST 예외 기대 오류는 별도 보존/가산0·원래 strict JSON을 완화하지 않았다. 직전223은 코드 SHA/감사만 대조했으며 이번에 가산/재실행했다고 하지 않는다. 제품/scripts/tests 변경0·새PG/35DB 접근·실제 cluster/host/GPU/source/DB/설치/전환·전체전수0·SQL64/lock/원본11/동결45 유지다.
+
+**다음 P1-O3/R2:** 별도 확인 중인 활성 범위 확정→현재 대상/권한/UID/boot/설치물·영향 대조→고정 packet1회→private/tmp 원문 내구 보존→기존 해석·실패/미관측 판정이다. 준비 당시 승인false/시도0은 보존하고 과거 비활성 권한을 확대하지 않는다. 실제 user/source/S1/ACK·재전송/재시작/current와 적격 전체 allocation/backing/위임·FD/VMA/지연/firmware/독립 end/fence·중앙 비영GPU/LWS/다중노드→동일P2/P3/RC·최종전수는 남는다. 완료검사/ALL/reset 반복·Unknown 우회 없이 **첫 배포판 미완료**다.
+
+# v0.829 후속 이력 — 기존64 단회 활성·자기 공유 할당 원문 경로
 
 [구현·실패 시험·다음 실제 작업](client-storage-active-window.md) · [검증](../evidence/client-storage-active-window-2026-10-26.json).
 

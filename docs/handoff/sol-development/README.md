@@ -1,6 +1,14 @@
 # GPT-5.6-Sol High 개발 인계서
 
-## v0.829 후속 현재 — 기존64 자기 공유 할당 원문 경로
+## v0.829 후속 현재 — 고정 활성 전달물·내구 원문 인수 준비
+
+[최신 고정 입력·실패 시험·다음 실제 작업](../../design/client-storage-active-window.md) · [검증](../../evidence/client-storage-active-packet-2026-10-26.json).
+
+실제909를 보존하는 공개130,678바이트 입력/제품2모듈-only 메모리 overlay와 개발 host의 파일/디렉터리 fsync·재읽기 이후 해석을 고정했다. 외부 임시 TEST1파일33수집/실행/통과·99phase·원래exit0·정적검사·감사33참조다. 최초23/3 오류는 보존/가산0·직전223도 가산0·제품/scripts/tests 변경0이다. 실제 전송/host/GPU/source/DB/설치/전환·전체전수·새PG/35DB 접근0·SQL64/lock/원본11/동결45 유지다.
+
+다음은 별도 확인 중인 활성 범위 확정→현재 대상/권한/영향 대조→고정 입력1회→private/tmp 전체 원문 보존/해석이다. synthetic 자기 자료를 실제 사용자/S1/물리 권위로 승격하지 않는다. 실제 source/정산·적격 backend·비영GPU/LWS/다중노드→동일P2/P3/RC·최종전수는 필수이며 첫 배포판 미완료다.
+
+## v0.829 후속 이력 — 기존64 자기 공유 할당 원문 경로
 
 [최신 계약·구현·다음 실제 작업](../../design/client-storage-active-window.md) · [검증](../../evidence/client-storage-active-window-2026-10-26.json).
 

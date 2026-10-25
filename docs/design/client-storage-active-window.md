@@ -1,5 +1,53 @@
 # 같은 64-link의 자기 공유 할당 단회 원문 수집
 
+## 현재 — 고정 전달물·개발 호스트 내구 원문 인수 준비
+
+2026-10-26 · 기준 `255e032c` · [별도 검증](../evidence/client-storage-active-packet-2026-10-26.json).
+
+실제909 prefix를 다시 설치하지 않고 원래 설치물909/파일45·root stat/manifest SHA를 실행 전후 검사하는
+**130,678바이트**의 공개 단회 전달물을 고정했다. SHA256은
+`88add4931362ffdf7008a1b26a4b629f50be32c3cb71e2b12fa4295758b367e2`다.
+원래 bootstrap launcher를 재사용하며 두 해석기(`rm_outer_close_decode`, `rm_root_free_decode`)만
+설치물 대비 메모리 overlay로 허용한다. 기존 비활성 qualifier의 coverage 함수와 고정 활성 수집 script도
+같은 새 Python 프로세스의 메모리에서만 읽는다. 설치/서비스/노드/DB·source/키 변경 경로는 없다.
+이 해시와 whitelist를 이번에 Spark에서 검증했다는 뜻은 아니다. **전송/활성/GPU 시도0**이다.
+
+원문 목적지는 개발 호스트의 owner-private/tmp뿐이다. 기존 `_write_new`의 O_EXCL/NOFOLLOW/
+파일 fsync를 재사용하고 원래 directory FD에 상대 기록 → 디렉터리 fsync → 같은 파일의 전체 재읽기
+바이트 대조를 마친 뒤에만 strict JSON/41-frame/기존 의미 decoder를 호출한다.
+상위 symlink/`..`·비공개가 아닌 경로·부분 write/fsync/readback 오류는 해석하지 않는다.
+기존/부분 파일은 덮어쓰기·삭제·재시작 채택하지 않는다. 권한 상실·해석 거절 뒤에도 이미 받은 바이트는 남는다.
+이것은 시험 응답 파일이며 제품 S1/새 journal·Source 신원·물리/fence/회계 권위가 아니다.
+
+응답은 준비 당시 고정한 cluster/node/boot 및 **synthetic** source/execution/capture UUID와 결속한다.
+실제 자기 cgroup inode/level은 host의 원래 own-scope 검사와 응답의 제한된 Scope 형식으로 확인할 항목이며,
+이 응답이나 임의 UUID를 실제 등록 Source/사용자 holder의 인증 원문으로 승격하지 않는다.
+원문이 있어도 미관측/invalid semantics·원격 실패를 빈 성공 inventory로 처리하지 않는다.
+`decoded=True`도 기존 diagnostic Inventory의 모든 physical/source/accounting=false 경계를 유지한다.
+
+고정4351 repo파일 SHA와 별도 고정10개 임시 입력에서 **외부 임시 TEST 모듈1개 33수집/33실행/33통과**,
+99phase·원래pytest exit0·경고2·6.49초/부모7.236초다. 기존 고정 collect의 TEST host/ioctl 포트에서
+실제 report→원문 파일→기존 decoder를 연결했고, 전체 host 전달물의 개발 prefix 거절도 검사했다.
+실제 Spark/BPF/GPU 양성은 없다. 파일/디렉터리 fsync 순서·재읽기·부분 기록·경로 교체·현재 권한 상실·
+O_EXCL 경쟁·두 cold process의 옛 부분 파일 거절을 포함한다.
+최초26의23통과/3실패는 strict JSON의 기존 `ProtocolError`를 TEST에서 `ValueError`로 기대한 오류다.
+명시 예외를 보정하고 readback 경계를 보강한 뒤 최종33을 재실행했으며 초기 결과는 별도 보존/가산0이다.
+초기 receiver와 현재 receiver SHA를 따로 보존했다. 공개 전달물 자체는 재생성하지 않았다.
+
+감사 `/tmp/gp-active64-packet.5WzUhuNe/audit-result.json` SHA
+`1ea8286b9a7b1245c828c2d2964a6f5e8cd4f76560dd4f551670dafb23a969b3`/33참조다.
+기존 제품/scripts/tests는 변경하지 않았고 직전223의 코드 해시·감사29참조도 재검사했다.
+직전223을 이번33에 가산하거나 전체 프로젝트 회귀로 보고하지 않는다.
+새PG/35DB 접근·실제 cluster/host/DB/설치/전환0·SQL64/lock/원본11/동결45 보존이다.
+
+**다음:** 별도 확인 중인 활성 범위가 확정되면 현재 대상/UID/boot/권한·설치물/영향을 먼저 대조하고
+고정 전달물1회 → 전체 원문 내구 보존 → 기존 해석·실패/미관측 판정으로 이어간다.
+원격 terminal 확인 전 같은 packet을 재전송하거나 timeout을 프로세스/자원 종료로 해석하지 않는다.
+준비 기록의 `approval_received=false`/시도0과 과거 비활성 기록은 수정하지 않고 이후 실제 권한/시도를 별도 기록한다.
+이 구성요소 시험 뒤에도 아래 필수 실제 user/source/S1·적격 backend/중앙 정산·P2/P3/RC 조건은 남는다.
+
+## 이전 구현·시험 — 고정 수집 함수
+
 2026-10-26 · v0.829 후속/schema064 · 기준 `764e6686`.
 [검증](../evidence/client-storage-active-window-2026-10-26.json) ·
 [고정 실행 함수](../../scripts/runtime_client_storage_window.py).

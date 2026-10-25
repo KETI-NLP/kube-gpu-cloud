@@ -1,6 +1,14 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
-## v0.829 후속 현재 — 새 센서 없이 기존64 자기 할당 원문 수집
+## v0.829 후속 현재 — 재설치 없이 고정 전달물·내구 원문 인수
+
+[고정 입력·실패 시험·다음 실제 작업](client-storage-active-window.md) · [검증](../evidence/client-storage-active-packet-2026-10-26.json).
+
+완료 actual64/909 설치를 반복하지 않고 공개130,678바이트 단회 입력을 고정했다. 제품2해석기만 메모리 overlay하고 host에 추가 파일을 설치하지 않는 설계다. 개발 host의 원문은 기존 exclusive writer·파일/디렉터리 fsync·전체 재읽기 이후에만 해석한다. 별도 source/journal/회계·물리 권위는 만들지 않는다.
+
+고정4351 repo SHA/10임시 입력·외부 임시 TEST1파일33수집/실행/통과·99phase·원래exit0·정적검사·감사33참조다. 초기23/3 TEST 오류와 직전223은 별도/가산0·제품/scripts/tests 변경0·실제 효과/전수·새PG/35DB 접근0·보존자료 유지다. 다음은 활성 범위 확정/현재 환경·영향 확인→고정 입력 단회→private/tmp 원문 보존/해석이다. 필수 실제 user/source/S1·적격 backend/중앙 정산·다중노드→동일P2/P3/RC·최종전수를 유지하며 선택 센서/권한 조건을 추가하지 않는다. 첫 배포판 미완료다.
+
+## v0.829 후속 이력 — 새 센서 없이 기존64 자기 할당 원문 수집
 
 [계약·구현·검증·다음 실제 작업](client-storage-active-window.md) · [검증](../evidence/client-storage-active-window-2026-10-26.json).
 

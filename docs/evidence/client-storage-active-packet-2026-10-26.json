@@ -1,0 +1,44 @@
+{
+  "date": "2026-10-26",
+  "baseline": "255e032c7fc8cc41f342959e65811ceddef1a278",
+  "development": "v0.829 follow-up",
+  "schema": "064",
+  "scope": "Frozen public active64 packet and local private durable-response intake; no actual transmission or hardware execution",
+  "stable_repository_source_files": 4351,
+  "packet": {
+    "path": "/tmp/gp-active64-packet.5WzUhuNe/wire.public",
+    "bytes": 130678,
+    "sha256": "88add4931362ffdf7008a1b26a4b629f50be32c3cb71e2b12fa4295758b367e2",
+    "host_sha256": "79d70d2a2f856873abcf281d8ef4a8c248edffa565779bd804bbf05db7907a59",
+    "current_intake_sha256": "6df3cee9d5c9b837d9a4480f089a625bb6f8bcbfb9906a61226dcbf8d7f1716e",
+    "overlay_modules": ["gpu_platform_agent/rm_outer_close_decode.py", "gpu_platform_agent/rm_root_free_decode.py"],
+    "installed_payload_files": 909,
+    "actual_send_attempts": 0,
+    "approval_received": false
+  },
+  "local_tests": {
+    "scope": "one external temporary pytest module; NOT project regression",
+    "collected": 33, "executed": 33, "passed": 33, "phases": 99,
+    "exit": 0, "warnings": 2, "pytest_seconds": 6.49, "parent_seconds": 7.2360087223351
+  },
+  "initial": {
+    "collected": 26, "executed": 26, "passed": 23, "failed": 3, "exit": 1,
+    "cause": "TEST expected ValueError rather than existing strict JSON ProtocolError; explicit exception correction and added readback tests",
+    "included_in_final_pass_count": false
+  },
+  "audit": {
+    "path": "/tmp/gp-active64-packet.5WzUhuNe/audit-result.json",
+    "sha256": "1ea8286b9a7b1245c828c2d2964a6f5e8cd4f76560dd4f551670dafb23a969b3",
+    "references": 33
+  },
+  "repository_product_or_scripts_or_tests_changes": 0,
+  "previous223_added_to_current_pass_count": false,
+  "actual_cluster_or_host_or_GPU_or_source_or_DB_or_install_or_rollout_operations": 0,
+  "whole_project_collection_or_execution": 0,
+  "fresh_tmp_postgres": 0,
+  "preserved35_DB_access": 0,
+  "SQL64_lock_original11_frozen45_preserved": true,
+  "physical_authority": false,
+  "source_S1_or_accounting_authority": false,
+  "first_release_complete": false
+}
