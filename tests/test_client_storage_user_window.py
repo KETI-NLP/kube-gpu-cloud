@@ -4,6 +4,7 @@
 import multiprocessing
 from concurrent.futures import ThreadPoolExecutor
 from copy import deepcopy
+from dataclasses import replace
 from uuid import uuid4
 
 import pytest
@@ -215,6 +216,11 @@ def test_same_held_user_S1_API_head_ACK_lost_reply_keyless_recovery_no_settlemen
     raw = capture.retain(expected_head=recorder.journal.state()["head"])
     view, observed = capture.last_user_task_view, capture.last_client_storage
     assert view.client_storage[0] is observed.storage[0]
+    assert len(view.backing_storage) == len(view.backing_observations)
+    assert all(
+        link.backing is original and not link.physical_authority
+        for link, original in zip(view.backing_storage, view.backing_observations, strict=True)
+    )
     capture.close(reason="Planned", expected_head=recorder.journal.state()["head"])
     bundle = recorder.journal.bundle()
     native_raw = next(r for r in bundle["records"] if r["body"]["kind"] == "GSPDiagnosticRaw")
@@ -271,7 +277,9 @@ def test_same_held_user_S1_API_head_ACK_lost_reply_keyless_recovery_no_settlemen
         box.close()
 
 
-@pytest.mark.parametrize("fault", [None, "holder", "semantic", "view-replacement", "commit-reply"])
+@pytest.mark.parametrize(
+    "fault", [None, "holder", "semantic", "storage-coverage", "view-replacement", "commit-reply"]
+)
 def test_original41_profile_actor_Raw_before_decode_same_view_and_immutable_Gap(
     window, monkeypatch, fault
 ):
@@ -295,6 +303,11 @@ def test_original41_profile_actor_Raw_before_decode_same_view_and_immutable_Gap(
             s["port"]["live"] = False
         if fault == "semantic":
             raise ValueError("TEST invalid semantic tail after COMMIT")
+        if fault == "storage-coverage":
+            value = replace(
+                value,
+                unobserved_roots=(*value.unobserved_roots, value.storage[0].original_Root),
+            )
         return value
 
     monkeypatch.setattr(history.client_storage, "decode", decode)
@@ -310,7 +323,7 @@ def test_original41_profile_actor_Raw_before_decode_same_view_and_immutable_Gap(
 
     monkeypatch.setattr(recorder.journal, "append", commit)
     expected = recorder.journal.state()["head"]
-    if fault in {"holder", "semantic", "commit-reply"}:
+    if fault in {"holder", "semantic", "storage-coverage", "commit-reply"}:
         with pytest.raises(GSPRawRejected):
             capture.retain(expected_head=expected)
         entry = deepcopy(recorder._entry(capture.MODE))

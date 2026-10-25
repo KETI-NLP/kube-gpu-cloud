@@ -1,4 +1,14 @@
-# v0.829 후속 현재 — release source 자격 전 inventory 검사 / 실제 backend 잔여
+# v0.829 후속 현재 — 모든 backing alias의 저장소 수명 연결 / 실제 backend 잔여
+
+[구현·실패 이력·다음 개발/시험](client-storage-backing-links.md) · [검증](../evidence/client-storage-backing-links-2026-10-25.json).
+
+기존 backing의 전체 foreign/pre-cut/전이 alias를 같은41 Raw의 원래 Root·저장소 수명에 명시적으로 연결했다. 미관측·진입·반환·native 종료는 별개로 보존하고, 다른 decode/숫자 handle 재사용으로 이전 저장소를 채택하지 않는다. Raw COMMIT 뒤 불일치는 Gap으로 남긴다. 새 센서/mode/wire/source/권위/회계/SQL은0이며 physical gate는 유지한다.
+
+같은4307 SHA·7전체파일 **183수집/183실행/183통과(신규33)**·549phase·원래exit0·경고3·정적검사 통과다. 초기 cold TEST 경로1실패/예비29는 별도·가산0이다. 최종 새/tmpPG1/잔여0·감사18참조·원본11/동결45/SQL64/lock/35DB 유지다. 실제metadata14/14 exit0으로 두 GPU node Ready·Spark helper 신원을 대조했으나 exec/센서/GPU/source/DB/설치/전환·전체전수0이다. 이번 및 직전 readiness 제품 수정은 아직 이전907 배포본에 반영하지 않았다.
+
+**다음 P1-O3/R2:** 같은 실제 user/source/epoch/holder·S1/Raw/archive/headACK/재전송·재시작/current와 적격 exact580 allocation/backing/firmware/end/fence composite를 결합한다. 링크/free-return/ACK를 물리·정산 권위로 올리거나 완료 actual64/공급/설치/CAS·ALL/reset을 반복하지 않는다. 실제 비영GPU/LWS·지원 다중노드→동일P2 공식여정/복구→P3/RC/최종전수는 필수 잔여이며 **첫 팀 배포판 미완료**다.
+
+# v0.829 후속 이력 — release source 자격 전 inventory 검사 / 실제 backend 잔여
 
 [구현·실패 이력·다음 개발/시험](release-source-inventory-readiness.md) · [검증](../evidence/release-source-inventory-readiness-2026-10-25.json).
 

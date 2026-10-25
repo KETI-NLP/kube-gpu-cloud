@@ -6,6 +6,7 @@ remains unresolved; filtering cannot manufacture complete GPU inventory.
 """
 
 from dataclasses import dataclass, field, replace
+from typing import TYPE_CHECKING
 
 from gpu_platform_agent import rm_allocation_inventory as allocation
 from gpu_platform_agent import rm_buffer_custody_decode as buffer
@@ -15,6 +16,9 @@ from gpu_platform_agent import rm_task_file_decode as combined
 from gpu_platform_agent.rm_native_graph_program import KINDS
 from gpu_platform_agent.rm_root_free_decode import RootObservation
 from gpu_platform_agent.runtime_rm_cleanup_probe import check
+
+if TYPE_CHECKING:
+    from gpu_platform_agent.rm_client_storage_decode import Storage
 
 
 @dataclass(frozen=True, repr=False)
@@ -63,6 +67,75 @@ class Backing:
     backing_identity_verified: bool = field(default=False, init=False)
     physical_authority: bool = field(default=False, init=False)
     accounting_eligible: bool = field(default=False, init=False)
+
+
+@dataclass(frozen=True, repr=False)
+class ReferenceStorage:
+    reference: Reference = field(repr=False)
+    storage: "Storage | None" = field(repr=False)
+    unresolved: tuple[str, ...]
+    physical_authority: bool = field(default=False, init=False)
+    accounting_eligible: bool = field(default=False, init=False)
+
+
+@dataclass(frozen=True, repr=False)
+class BackingStorage:
+    backing: Backing = field(repr=False)
+    references: tuple[ReferenceStorage, ...] = field(repr=False)
+    physical_authority: bool = field(default=False, init=False)
+    accounting_eligible: bool = field(default=False, init=False)
+
+
+def storage_lifetimes(inventory, root_inventory, backings):
+    """Keep ALL alias Roots, not just Roots selected by the invoking user.
+
+    Only exact objects of this one decoded graph can link. Native reference
+    retirement and client storage free are separate observations, neither a
+    physical/backing/delegation/firmware completion witness. Missing Roots or
+    storage remain explicit; another decode or a matching label cannot fill it.
+    """
+    from gpu_platform_agent import rm_client_storage_decode as storage
+    from gpu_platform_agent import rm_root_free_decode as roots
+
+    check(type(inventory) is storage.Inventory and type(root_inventory) is roots.Inventory)
+    check(inventory.original.original is root_inventory)
+    check(type(root_inventory.roots) is type(inventory.storage) is tuple)
+    check(type(inventory.unobserved_roots) is type(backings) is tuple)
+    originals = {id(r): r for r in root_inventory.roots}
+    check(len(originals) == len(root_inventory.roots))
+    check(all(type(r) is roots.RootObservation for r in originals.values()))
+    observed = {}
+    for row in inventory.storage:
+        check(type(row) is storage.Storage)
+        key = id(row.original_Root)
+        check(key in originals and key not in observed)
+        observed[key] = row
+    missing = {id(r) for r in inventory.unobserved_roots}
+    check(len(missing) == len(inventory.unobserved_roots))
+    check(not missing.intersection(observed) and missing | observed.keys() == originals.keys())
+    check(all(type(b) is Backing for b in backings))
+    origins = [b.obligation.origin_generation for b in backings]
+    check(len(origins) == len(set(origins)))
+    result = []
+    references = set()
+    for backing in backings:
+        check(type(backing.references) is tuple)
+        linked = []
+        for ref in backing.references:
+            check(type(ref) is Reference and id(ref) not in references)
+            references.add(id(ref))
+            root = ref.client_Root
+            row = None
+            if root is None:
+                issues = ("native-client-root-unobserved",)
+            else:
+                check(id(root) in originals)
+                check(root.invocation == (backing.obligation.origin_generation[0], ref.original[1]))
+                row = observed.get(id(root))
+                issues = ("client-storage-birth-unobserved",) if row is None else row.unresolved
+            linked.append(ReferenceStorage(ref, row, issues))
+        result.append(BackingStorage(backing, tuple(linked)))
+    return tuple(result)
 
 
 @dataclass(frozen=True, repr=False)

@@ -1,6 +1,14 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
-## v0.829 후속 현재 — release source 자격 전 inventory 검사
+## v0.829 후속 현재 — 전체 backing alias의 저장소 수명 연결
+
+[구현·검증·남은 조건](client-storage-backing-links.md) · [검증](../evidence/client-storage-backing-links-2026-10-25.json).
+
+기존 전체 backing 참조와 같은 Raw의 원래 Root/저장소를 연결해 foreign·pre-cut alias의 미완료 상태를 유지한다. 새 probe/mode/권위/회계기는 없다. 제품2/TEST2 변경·7전체파일183수집/실행/통과(신규33)·Raw COMMIT 뒤 Gap/복구·정적검사 통과다. 실제metadata14/14 exit0은 환경 읽기일 뿐 GPU/source/DB/설치·정산 수용이 아니며 제품은 미배포다.
+
+다음 P1-O3/R2는 원래 실제 user/source/S1/current와 exact580 allocation/backing/firmware/end/fence의 적격 composite다. 이 링크나 free-return을 physical로 올리지 않고 새 선택 수집기를 늘리지 않는다. 기존 중앙 비영GPU/LWS·지원 다중노드→같은P2/P3/RC/최종전수는 필수 잔여이며 첫 배포판 미완료다.
+
+## v0.829 후속 이력 — release source 자격 전 inventory 검사
 
 [구현·시험·남은 조건](release-source-inventory-readiness.md) · [검증](../evidence/release-source-inventory-readiness-2026-10-25.json).
 

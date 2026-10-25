@@ -1,6 +1,16 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
-## v0.829 후속 현재 — release source 자격 전 inventory 검사 / 실제 backend 잔여
+## v0.829 후속 현재 — 전체 backing alias와 저장소 수명 연결
+
+[구현·시험·다음 조건](../../design/client-storage-backing-links.md) · [검증](../../evidence/client-storage-backing-links-2026-10-25.json).
+
+P1-O3/R2의 전체 alias→원래 Root/저장소 연결을 로컬 구현했다. 사용자 Root만 필터한 목록으로 foreign/pre-cut alias의 미완료 상태를 숨기지 않는다. 동일 Raw 객체·전체 coverage·누락/중복/handle 재사용·Raw COMMIT 뒤 Gap·동시독자/새 interpreter를 검증했다. 새 mode/source/권위/회계·physical gate 변경0이다.
+
+7전체파일183수집/실행/통과(신규33)·549phase·원래exit0·경고3·최종 새/tmpPG1/잔여0·정적검사 통과다. 초기 cold TEST1실패는 경로 전달을 고쳤고 예비 결과는 가산0이다. 실제metadata14/14 exit0·두 node Ready·helper 신원 대조이며 실제 exec/GPU/source/DB/설치/전환·전체전수0이다. SQL64/lock/원본11/동결45/35DB·Unknown/Credit/slot 유지·제품 수정은 아직 미배포다.
+
+**다음 개발·시험:** 같은 실제 user/source/S1/current와 exact580의 allocation/backing/공유·위임/지연/firmware·독립 end/fence composite를 닫아야 한다. 관측 링크/free-return을 적격 backend로 승격하지 않는다. 기존 중앙 실제 비영GPU/LWS·지원 다중노드→동일P2 공식여정/복구→고정P3/RC/최종전수는 필수다. 새 선택 probe/mode·완료 actual64/공급/설치/CAS·ALL/reset 반복·oldGap/Unknown 우회0을 유지하며 첫 배포판은 미완료다.
+
+## v0.829 후속 이력 — release source 자격 전 inventory 검사 / 실제 backend 잔여
 
 [구현·실패 이력·다음 개발/시험](../../design/release-source-inventory-readiness.md) · [검증](../../evidence/release-source-inventory-readiness-2026-10-25.json).
 

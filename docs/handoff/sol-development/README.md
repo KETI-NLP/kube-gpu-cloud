@@ -1,6 +1,12 @@
 # GPT-5.6-Sol High 개발 인계서
 
-## v0.829 후속 현재 — release source 자격 전 inventory 검사
+## v0.829 후속 현재 — 전체 backing alias의 저장소 수명 연결
+
+[최신 구현·실패 이력·다음 티켓](../../design/client-storage-backing-links.md) · [검증](../../evidence/client-storage-backing-links-2026-10-25.json).
+
+기존 모든 backing alias와 같은 Raw의 원래 Root/저장소 수명을 연결했다. 7전체파일183수집/실행/통과(신규33)·정적검사 통과·초기 TEST 경로 실패 보존이다. 실제metadata14/14 exit0·두 node Ready/helper 대조이며 실제GPU/source/DB/설치/전환·전수0·제품 미배포다. 다음은 같은 P1-O3/R2의 실제 source/S1/current·적격 exact580 allocation/backing/firmware/end/fence composite→기존 중앙 비영GPU/다중노드→동일P2/P3/RC다. **첫 팀 배포판 미완료**다.
+
+## v0.829 후속 이력 — release source 자격 전 inventory 검사
 
 [최신 구현·실패 이력·다음 티켓](../../design/release-source-inventory-readiness.md) · [검증](../../evidence/release-source-inventory-readiness-2026-10-25.json).
 

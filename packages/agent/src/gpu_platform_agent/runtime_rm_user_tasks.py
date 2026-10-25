@@ -24,7 +24,12 @@ from gpu_platform_agent.runtime_rm_cleanup_probe import check
 if TYPE_CHECKING:
     from gpu_platform_agent.rm_allocation_inventory import Descriptor
     from gpu_platform_agent.rm_root_free_decode import RootObservation
-    from gpu_platform_agent.runtime_rm_user_backings import Backing, ImportLink, ResourceLink
+    from gpu_platform_agent.runtime_rm_user_backings import (
+        Backing,
+        BackingStorage,
+        ImportLink,
+        ResourceLink,
+    )
 
 
 @dataclass(frozen=True, repr=False)
@@ -93,6 +98,9 @@ class ClientStorageUserView(MappingContextUserView):
     # Missing storage does not establish retirement or a complete resource set.
     client_storage: tuple = field(default=(), repr=False)
     storage_unobserved_roots: tuple = field(default=(), repr=False)
+    # Full backing aliases may belong to foreign/pre-cut Roots. Keep their
+    # original storage as well; filtering user Roots cannot discharge an alias.
+    backing_storage: tuple["BackingStorage", ...] = field(default=(), repr=False)
 
 
 def _roots(inventory, selected, root_inventory):
@@ -262,6 +270,7 @@ def select(
                 )
                 if cut["mode"] == CLIENT_STORAGE_MODE:
                     from gpu_platform_agent import rm_client_storage_decode as storage
+                    from gpu_platform_agent.runtime_rm_user_backings import storage_lifetimes
 
                     check(type(storage_inventory) is storage.Inventory)
                     check(storage_inventory.original is vma_inventory)
@@ -282,6 +291,7 @@ def select(
                         tuple(
                             r for r in storage_inventory.unobserved_roots if id(r) in selected_ids
                         ),
+                        storage_lifetimes(storage_inventory, root_inventory, backings),
                     )
                 return MappingContextUserView(*mapping_values)
             if cut["mode"] == VMA_JOINT_MODE:
