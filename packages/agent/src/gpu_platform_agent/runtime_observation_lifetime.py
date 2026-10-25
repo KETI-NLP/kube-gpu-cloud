@@ -17,7 +17,7 @@ from contextlib import ExitStack
 from gpu_platform_evidence import canonical
 from gpu_platform_evidence.node_observation import sha, shape
 
-from gpu_platform_agent.runtime_control_transport import check, context_valid
+from gpu_platform_agent.runtime_control_transport import OBSERVATION_REFERENCE, check, context_valid
 from gpu_platform_agent.runtime_daemon_process import _sealed_config
 from gpu_platform_agent.scoped_runc import file_bytes, opened, path_parts
 
@@ -176,7 +176,10 @@ class OriginalObservationLifetime:
             def authorize(peer, target, custody, operation):
                 self._listener_current()
                 check(peer == self.value["peer_sha256"])
-                check(operation in {"rm-history-finish-exited", "observation-flush"})
+                check(
+                    operation
+                    in {OBSERVATION_REFERENCE, "rm-history-finish-exited", "observation-flush"}
+                )
                 check(node.handler.authority.current_reader is permissions)
                 check(permissions.remote is remote and permissions.peer_sha256 == original_peer)
                 # Explicit installer delegation to the SAME current operator.

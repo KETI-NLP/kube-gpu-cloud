@@ -21,8 +21,19 @@ PROFILE = "gpu-platform-runtime-control-mtls/v1"
 REQUEST_LIMIT = 1024
 RESPONSE_LIMIT = 65536
 IO_SECONDS = 10
+OBSERVATION_REFERENCE = "observation-reference"
+OBSERVATION_AUTHORITY_FLAGS = (
+    "allocation_authority_verified",
+    "independent_deadline_verified",
+    "physical_release_verified",
+    "settlement_authorized",
+    "accounting_eligible",
+    "release_verified",
+    "execution_enabled",
+)
 OPERATIONS = frozenset(
     {
+        OBSERVATION_REFERENCE,
         "deadline-anchor",
         "deadline-timer",
         "device-allow",
@@ -75,6 +86,11 @@ def context_valid(context, *, server):
 
 
 def request_valid(request):
+    if type(request) is dict and request.get("operation") == OBSERVATION_REFERENCE:
+        # Authenticated metadata of THIS retained Node only, never a selector,
+        # owner/FD adoption or permission to enumerate/reconstruct another Node.
+        check(set(request) == {"operation"})
+        return
     fields = {"operation", "target_sha256", "custody_sha256"}
     if type(request) is dict and request.get("operation") == "claim-release":
         fields.add("settlement_id")
@@ -87,6 +103,22 @@ def request_valid(request):
 
 def result_valid(result, request):
     check(type(result) is dict)
+    if request["operation"] == OBSERVATION_REFERENCE:
+        check(
+            set(result)
+            == {
+                "operation",
+                "target_sha256",
+                "custody_sha256",
+                "native_invoked",
+                *OBSERVATION_AUTHORITY_FLAGS,
+            }
+        )
+        check(result["operation"] == OBSERVATION_REFERENCE and result["native_invoked"] is False)
+        sha(result["target_sha256"])
+        sha(result["custody_sha256"])
+        check(all(result[k] is False for k in OBSERVATION_AUTHORITY_FLAGS))
+        return
     check(result.get("target_sha256") == request["target_sha256"])
     check(result.get("operation") == request["operation"])
     check(type(result.get("native_invoked")) is bool)
@@ -146,15 +178,7 @@ def result_valid(result, request):
         check(result.get("settlement_id") == request["settlement_id"])
         check(result.get("claim_release_recorded") is True and result["native_invoked"] is False)
         sha(result.get("intent_sha256"))
-    for field in (
-        "allocation_authority_verified",
-        "independent_deadline_verified",
-        "physical_release_verified",
-        "settlement_authorized",
-        "accounting_eligible",
-        "release_verified",
-        "execution_enabled",
-    ):
+    for field in OBSERVATION_AUTHORITY_FLAGS:
         if field in result:
             check(result[field] is False)
 
@@ -243,8 +267,10 @@ class RuntimeControlServer:
                     check(value["profile"] == PROFILE)
                     request = value["request"]
                     request_valid(request)
-                    check(request["target_sha256"] == self.target_sha256)
-                    check(request["custody_sha256"] == self.custody_sha256)
+                    reference = request["operation"] == OBSERVATION_REFERENCE
+                    if not reference:
+                        check(request["target_sha256"] == self.target_sha256)
+                        check(request["custody_sha256"] == self.custody_sha256)
                     # Same lifetime-owned journal/lease, not a transport journal.
                     issuer = self.node.handler.authority.gpu_allocation_issuer
                     result = None
@@ -264,7 +290,18 @@ class RuntimeControlServer:
                         self.node.handler.authority.lease(self.node.handler.native.target, "state"),
                     ):
                         self._admit(channel, identity, request, issuer)
-                        if request["operation"] != "observation-flush":
+                        if reference:
+                            result = dict(
+                                operation=OBSERVATION_REFERENCE,
+                                target_sha256=self.target_sha256,
+                                custody_sha256=self.custody_sha256,
+                                native_invoked=False,
+                                **{k: False for k in OBSERVATION_AUTHORITY_FLAGS},
+                            )
+                            # Metadata is not an authority receipt. A current
+                            # loss after the snapshot must also deny the reply.
+                            self._admit(channel, identity, request, issuer)
+                        elif request["operation"] != "observation-flush":
                             result = self.node.dispatch(request)
                         result_valid(result, request)
                         # Response timeout is NOT a native operation deadline.

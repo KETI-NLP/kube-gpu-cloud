@@ -1,6 +1,14 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
-## v0.829 후속 현재 — 기존 primary/pipe로 관측 입력과 명령 연결
+## v0.829 후속 현재 — 같은 첫 Node의 해시를 기존 제어 경로에서 조회
+
+[구현·검증·미완료](observation-original-binding.md) · [검증](../evidence/observation-original-binding-2026-10-25.json).
+
+별도 discovery/전달기 대신 기존 mTLS·현재 state 위임·원래 primary/pipe를 재사용해, 추측한 target/custody 해시 없이 기존 관측 명령을 호출한다. selector/FD 채택·새 listener/자격 발급/source/센서/회계/SQL·정리 gate는0이다. 공개 해시는 권위가 아니며 매 후속 명령에서 원래 graph/current를 다시 검사한다.
+
+제품5/TEST2 변경·같은4337 SHA·13전체파일362수집/실행/통과(신규43)·정적검사·새/tmpPG2/잔여0·감사56참조다. 중간의 불투명 종료 응답1실패는 보존하고 제품 timeout을 넓히지 않은 명시 유실/완료/Planned 재조회 계약으로 검증했다. 로컬 Raw/ACK 양성·root/host/GPU 인가는 TEST·실제 metadata/권한8조회/8 exit0·exec/GPU/DB/설치/전수0·미배포다. 다음 필수는 갱신 공식 설치물의 실제 같은 Node/user/source/S1과 적격 exact580 physical composite·중앙 비영GPU/LWS/다중노드→동일P2/P3/RC·최종전수이며 완료 actual64/동일공급/반입/CAS·ALL/reset 반복으로 대체하지 않는다. 첫 배포판 미완료다.
+
+## v0.829 후속 이력 — 기존 primary/pipe로 관측 입력과 명령 연결
 
 [구현·검증·미완료](observation-primary-frame.md) · [검증](../evidence/observation-primary-frame-2026-10-25.json).
 

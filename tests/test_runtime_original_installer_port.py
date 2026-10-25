@@ -32,12 +32,16 @@ for line in sys.stdin:
  if op=='start':answer.update(native_ready=False,original_FD_metadata={})
  if op=='observation':
   request=packet['request']
-  result=dict(target_sha256=request['target_sha256'],operation=request['operation'],native_invoked=False,sessions=1,retained=2,delivered=2)
+  result=dict(target_sha256=request.get('target_sha256','a'*64),operation=request['operation'],native_invoked=False,sessions=1,retained=2,delivered=2)
+  if request['operation']=='observation-reference':result=dict(target_sha256='a'*64,custody_sha256='b'*64,operation=request['operation'],native_invoked=False)
   result.update({key:False for key in ['allocation_authority_verified','independent_deadline_verified','physical_release_verified','settlement_authorized','accounting_eligible','release_verified','execution_enabled']})
   answer.update(request_sha256=hashlib.sha256(json.dumps(request,sort_keys=True,separators=(',',':')).encode()).hexdigest(),result=result)
   if mode=='observation-binding':answer['request_sha256']='e'*64
   if mode=='observation-target':result['target_sha256']='e'*64
   if mode=='observation-authority':result['release_verified']=True
+  if mode=='observation-reference-custody':result['custody_sha256']='invalid'
+  if mode=='observation-reference-extra':result['source_path']='/TEST/not-a-selector'
+  if mode=='observation-reference-native':result['native_invoked']=True
  if op in {'observe-frontend','stop'}:answer.update(original_child_exited=True)
  if op in {'restore','restore-ready'}:answer.update(transition={})
  if op=='close':answer.update(original_frame_closed=True,no_runtime_attempt=True,restored_ready_checked=False)
@@ -143,6 +147,62 @@ def test_observation_reply_is_bound_to_original_request_and_can_repeat_known_met
         assert answer["result"]["release_verified"] is False
         assert port.pending is port.pending_observation is None
     port.close()
+
+
+def test_same_original_pipe_reference_can_supply_two_hashes_for_observation_command(factory):
+    port, _ = factory()
+    reference = port.observation({"operation": "observation-reference"})["result"]
+    flush = {k: reference[k] for k in ("target_sha256", "custody_sha256")}
+    flush["operation"] = "observation-flush"
+    assert port.observation(flush)["result"]["delivered"] == 2
+    assert port.pending is port.pending_observation is None
+    port.close()
+
+
+@pytest.mark.parametrize(
+    "mode",
+    [
+        "observation-binding",
+        "observation-authority",
+        "observation-reference-custody",
+        "observation-reference-extra",
+        "observation-reference-native",
+    ],
+)
+def test_reference_reply_cannot_smuggle_authority_or_unbound_bytes(factory, mode):
+    port, _ = factory(mode)
+    with pytest.raises(ValueError):
+        port.observation({"operation": "observation-reference"})
+    assert port.transport_rejected and port.pending == "observation"
+    assert port.pending_observation is not None
+
+
+def test_reference_timeout_consumes_same_late_reply_without_resending_or_new_owner(factory):
+    port, _ = factory("delay", timeout=0.02)
+    with pytest.raises(TimeoutError):
+        port.observation({"operation": "observation-reference"})
+    held = port.pending_observation
+    port.timeout = 2
+    answer = port.receive_pending()
+    assert answer["result"]["custody_sha256"] == "b" * 64 and held is not None
+    assert port.pending is port.pending_observation is None
+    port.close()
+
+
+def test_reference_selector_denied_before_original_pipe_write(factory):
+    port, _ = factory()
+    with pytest.raises(ValueError):
+        port.observation(dict(operation="observation-reference", target_sha256="a" * 64))
+    assert port.pending is port.pending_observation is None
+    port.close()
+
+
+def test_reference_failed_reply_is_not_a_metadata_receipt_or_automatic_retry(factory):
+    port, child = factory("failed")
+    with pytest.raises(ValueError, match="OriginalInstallerOperationRejected"):
+        port.observation({"operation": "observation-reference"})
+    assert not port.transport_rejected and port.pending is port.pending_observation is None
+    assert child.poll() is None and not port.effects
 
 
 @pytest.mark.parametrize(

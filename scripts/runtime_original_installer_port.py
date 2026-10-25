@@ -248,7 +248,7 @@ class OriginalInstallerPort:
         return answer
 
     def observation(self, request):
-        """Two fixed original observation operations; no retry or authority.
+        """Original binding metadata and two observation effects; no auto retry/authority.
 
         A timeout retains this SAME reference and pending response. A failed
         reply does not imply no Raw/ACK commit. Reconcile the original journal.

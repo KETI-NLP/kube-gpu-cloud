@@ -1,6 +1,14 @@
 # GPT-5.6-Sol High 개발 인계서
 
-## v0.829 후속 현재 — 원래 primary 관측 입력·명령 연결
+## v0.829 후속 현재 — 원래 첫 Node의 관측 해시 조회
+
+[최신 구현·실패 이력·다음 티켓](../../design/observation-original-binding.md) · [검증](../../evidence/observation-original-binding-2026-10-25.json).
+
+기존 mTLS/현재 위임·원래 primary/pipe로 단일 Node의 두 해시를 읽어 관측 명령에 연결했다. selector·FD 채택·새 listener/자격 발급/source/회계는0이다. 같은4337 SHA·13전체파일362수집/실행/통과(신규43)·정적검사·새/tmpPG2/잔여0·감사56참조이며 중간1실패는 별도 보존·가산0이다. 로컬 종료 Raw/응답 유실/동일 재조회/ACK 양성·root/host/GPU 인가는 TEST·실제 metadata8조회/8 exit0·실제 exec/DB/GPU/설치·전수0·미배포다. SQL64/lock/원본11/동결45/35DB 유지다.
+
+다음은 갱신 공식 설치물/현재 승인 범위의 실제 primary/daemon/Node/user/source/S1과 적격 exact580 physical composite, 중앙 실제 비영GPU/LWS·다중노드→동일P2/P3/RC·최종전수다. 완료 probe/동일공급/반입/CAS·ALL/reset 반복·Unknown 우회0이며 첫 배포판 미완료다.
+
+## v0.829 후속 이력 — 원래 primary 관측 입력·명령 연결
 
 [최신 구현·실패 이력·다음 티켓](../../design/observation-primary-frame.md) · [검증](../../evidence/observation-primary-frame-2026-10-25.json).
 

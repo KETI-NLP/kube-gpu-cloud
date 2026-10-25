@@ -324,7 +324,10 @@ class OriginalGPUHostService:
         connections. No listener, new credentials, extra execution operations,
         discovery, native replay or global cleanup gate is installed here.
         """
-        from gpu_platform_agent.runtime_control_transport import RuntimeControlServer
+        from gpu_platform_agent.runtime_control_transport import (
+            OBSERVATION_REFERENCE,
+            RuntimeControlServer,
+        )
 
         check(self.pid == os.getpid() and callable(authorize))
         with self.lease.owner.metadata:
@@ -333,7 +336,10 @@ class OriginalGPUHostService:
         def current_peer(peer, target, custody, operation):
             # RuntimeControlServer already holds SAME creator metadata -> S1.
             # Never borrow service.lock/execution.lock in this callback.
-            check(operation in {"rm-history-finish-exited", "observation-flush"})
+            check(
+                operation
+                in {OBSERVATION_REFERENCE, "rm-history-finish-exited", "observation-flush"}
+            )
             current_node, current = self._observation_node()
             check(
                 current_node is node and all(a is b for a, b in zip(current, original, strict=True))

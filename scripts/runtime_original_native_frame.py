@@ -49,7 +49,9 @@ from gpu_platform_evidence import canonical, digest
 from gpu_platform_evidence.allocation_lifecycle import NodeScope
 
 OBSERVATION_TLS = "gpu-platform-original-installer-observation-tls/v1"
-OBSERVATION_OPERATIONS = frozenset({"rm-history-finish-exited", "observation-flush"})
+OBSERVATION_OPERATIONS = frozenset(
+    {"observation-reference", "rm-history-finish-exited", "observation-flush"}
+)
 
 
 def observation_tls_inputs(value):

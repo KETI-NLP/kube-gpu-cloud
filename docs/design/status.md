@@ -1,4 +1,14 @@
-# v0.829 후속 현재 — 원래 primary 관측 입력·명령 연결
+# v0.829 후속 현재 — 원래 첫 Node의 관측 해시 조회
+
+[구현·실패 이력·다음 개발/시험](observation-original-binding.md) · [검증](../evidence/observation-original-binding-2026-10-25.json).
+
+기존 단일 Node mTLS/현재 state 위임과 원래 primary/pipe에서 target/custody 해시만 읽도록 연결했다. caller selector·Node/FD 재구성·native/센서/Raw/outbox 효과 없이 조회 전후 같은 graph/issuer/권한을 확인하며, hash/응답은 실행·물리·정산 권위가 아니다. 새 listener/자격 발급/source/센서/회계/SQL·정리 gate는0이다.
+
+같은4337 SHA·13전체파일 **362수집/362실행/362통과(신규43)**·1086phase·원래exit0/0·정적검사·새/tmpPG2/잔여0·감사56참조다. 예비82·중간85/276통과·종료 응답 기대값1실패는 별도 보존·가산0이다. 로컬 해시→Planned Raw/응답 유실/동일 재조회→ACK 양성·root/host/GPU/종료 인가는 TEST다. 실제 metadata/권한8조회/8 exit0·같은 UID/boot·세 node Ready이나 실제 exec/GPU/DB/설치/전환·전체전수0·미배포이며 SQL64/lock/원본11/동결45/35DB 유지다.
+
+**다음 P1-O3/R2:** 갱신 공식 설치물/현재 승인 범위로 실제 같은 primary/daemon/Node/user/source/S1 해시→종료 Raw/archive/headACK·유실/재전송/재시작/current와 적격 exact580 allocation/backing/firmware/독립 end/fence를 수용한다. 중앙 실제 비영GPU/LWS·지원 다중노드→동일P2 여정/복구→고정P3/RC·최종전수는 필수다. 완료 actual64/동일공급/반입/CAS·ALL/reset 반복·oldGap/Unknown 우회0이며 **첫 배포판 미완료**다.
+
+# v0.829 후속 이력 — 원래 primary 관측 입력·명령 연결
 
 [구현·실패 이력·다음 개발/시험](observation-primary-frame.md) · [검증](../evidence/observation-primary-frame-2026-10-25.json).
 
