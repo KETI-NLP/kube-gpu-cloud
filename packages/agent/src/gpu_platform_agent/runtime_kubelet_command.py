@@ -200,6 +200,9 @@ def _first_resources(value, custody, primary, kubelet_handle=None):
         )
         with sealed_binary(value["frontend"]["binary"], value["frontend"]["binary_sha256"]):
             pass
+        from gpu_platform_agent.runtime_observation_lifetime import retain_installation
+
+        observation = retain_installation(stack, startup["execution"], custody)
 
         def current():
             custody.current()
@@ -208,6 +211,8 @@ def _first_resources(value, custody, primary, kubelet_handle=None):
             if kubelet_handle is not None:
                 check(kubelet_handle.inspect() == held.inspect())
             check(pin == (None if primary is None else primary_pin(primary)))
+            if observation is not None:
+                observation.current()
             parent.matches(fd)
             with opened(directory, directory=True) as fresh:
                 parent.matches(fresh)

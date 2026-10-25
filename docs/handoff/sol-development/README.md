@@ -1,6 +1,14 @@
 # GPT-5.6-Sol High 개발 인계서
 
-## v0.829 후속 현재 — 원래 daemon 관측 제어 수명
+## v0.829 후속 현재 — 공식 관측 FD/TLS handoff·시작/정리 경쟁 보정
+
+[최신 구현·실패 이력·다음 티켓](../../design/observation-installer-handoff.md) · [검증](../../evidence/observation-installer-handoff-2026-10-25.json).
+
+기존 preflight/custody·gated child에 동일 관측 listener duplicate/TLS를 연결하고 실제 start/close 경쟁을 기존 lock으로 보정했다. 새 listener 생성/자격/source/회계·정리 권한 조건은0이다. 같은4331 SHA·10전체파일304수집/실행/통과(신규13)·정적검사·새/tmpPG1/잔여0·감사58참조다. 초기 실패·이전303통과·경쟁 재현은 별도 보존·가산0이며 로컬 child metadata/Native 음성·실제 cluster/설치·전수0·미배포다.
+
+다음은 실제 primary frame의 승인 listener/TLS 입력 공급·원래 daemon/Node/user/source/S1 종료 Raw/archive/headACK/current·유실/재시작과 적격 exact580 physical composite, 기존 중앙 실제 비영GPU/LWS·다중노드→동일P2/P3/RC·최종전수다. 완료 probe/공급/반입/CAS·ALL/reset을 반복하지 않으며 첫 배포판 미완료다.
+
+## v0.829 후속 이력 — 원래 daemon 관측 제어 수명
 
 [최신 구현·실패 이력·다음 티켓](../../design/observation-daemon-lifetime.md) · [검증](../../evidence/observation-daemon-lifetime-2026-10-25.json).
 

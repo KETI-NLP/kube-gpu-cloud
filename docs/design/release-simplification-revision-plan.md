@@ -1,6 +1,14 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
-## v0.829 후속 현재 — 기존 daemon 수명과 관측 제어 연결
+## v0.829 후속 현재 — 공식 설치의 관측 FD 전달과 정리 경쟁 보정
+
+[구현·검증·미완료](observation-installer-handoff.md) · [검증](../evidence/observation-installer-handoff-2026-10-25.json).
+
+기존 first-start preflight/custody와 gated child를 재사용해 동일 listener duplicate/TLS를 전달한다. spawn 중 close가 FD를 버리던 경쟁을 재현하고 기존 start/stop lock을 정리에도 사용했다. 새 상태/권위·Ready/자격 정리 gate·listener 생성/키 발급/source/센서/회계/SQL은0이다. 관측 TLS 경로만 중복 보존을 막고 기존 custody/current와 파일 정체성은 유지한다.
+
+제품3/TEST1 변경·같은4331 SHA·10전체파일304수집/실행/통과(신규13)·정적검사·새/tmpPG1/잔여0·감사58참조다. 초기 TEST 기대값2실패·이전303통과·실제 경쟁1실패는 보존·최종 가산0이다. 실제 로컬 gated child metadata·Native/host 진입 음성이며 실제 cluster/source/설치·전수0·미배포다. 다음 필수는 실제 primary 입력 공급·원래 daemon/Node/user/source/S1과 적격 exact580 physical composite·중앙 비영GPU/LWS/다중노드→동일P2/P3/RC·최종전수다. 완료 actual64/공급/반입/CAS·ALL/reset 반복으로 대체하지 않으며 첫 배포판 미완료다.
+
+## v0.829 후속 이력 — 기존 daemon 수명과 관측 제어 연결
 
 [구현·검증·미완료](observation-daemon-lifetime.md) · [검증](../evidence/observation-daemon-lifetime-2026-10-25.json).
 

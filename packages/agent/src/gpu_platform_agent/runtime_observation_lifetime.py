@@ -71,6 +71,38 @@ def _context(value):
         return context
 
 
+def retain_installation(stack, execution, custody):
+    """Existing first-start custody + duplicate, never a new listener/source.
+
+    Caller has already checked original installer/primary/kubelet identities.
+    The caller's ExitStack retains partial setup BEFORE opening any new FD.
+    TLS paths stay in its existing custody, including across the child gate.
+    """
+    if "observation_control" not in execution:
+        return None
+    from gpu_platform_agent.runtime_host_owned_command import _Custody
+
+    check(type(stack) is ExitStack and type(custody) is _Custody)
+    value = inputs(execution["observation_control"])
+    custody.current()
+    for name in ("ca", "certificate", "key"):
+        declared = value[name]
+        known = [row for row in custody.files if row[0] == declared["path"]]
+        if known:
+            # current() freshly checks these SAME files. Repeated preflight
+            # must not accumulate three more held descriptors on every check.
+            check(all(row[5] == declared["sha256"] for row in known))
+        else:
+            raw = custody.retain(declared["path"], 65536)
+            check(hashlib.sha256(raw).hexdigest() == declared["sha256"])
+    retained = OriginalObservationLifetime(value)
+    stack.callback(retained.close)
+    retained.open()
+    custody.current()
+    retained.current()
+    return retained
+
+
 class OriginalObservationLifetime:
     """Retain before partial startup; drain BEFORE execution/service cleanup.
 

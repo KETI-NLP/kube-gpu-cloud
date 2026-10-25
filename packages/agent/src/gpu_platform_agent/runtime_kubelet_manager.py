@@ -23,6 +23,7 @@ from gpu_platform_agent.runtime_cri_peer import KernelProcessHandle, ShimIdentit
 from gpu_platform_agent.runtime_gpu_host_plan import identity
 from gpu_platform_agent.runtime_host_owned_command import _Custody
 from gpu_platform_agent.runtime_kubelet_command import (
+    HOST_PROFILE,
     WHOLE_BOUND_PROFILE,
     check_first_inputs,
     inputs,
@@ -30,6 +31,7 @@ from gpu_platform_agent.runtime_kubelet_command import (
 from gpu_platform_agent.runtime_kubelet_fd_custody import OriginalFrontendCustodian, check
 from gpu_platform_agent.runtime_kubelet_frontend import envelope, primary_pin
 from gpu_platform_agent.runtime_member_resolution import resolve_startup
+from gpu_platform_agent.runtime_observation_lifetime import retain_installation
 from gpu_platform_agent.runtime_sandbox_rpc import DaemonGRPCSocketPin
 from gpu_platform_agent.scoped_runc import DirectoryPin, file_identity, opened, path_parts
 
@@ -150,8 +152,15 @@ class OriginalKubeletManager:
         self.child = self.raw_pidfd = self.publisher = self.receiver = self.control = None
         self.control_pin = None
         self.origin = primary_pin(primary)
-        self.policy = self._policy()
-        self.current()
+        self.observation = None
+        try:
+            startup = inputs(value)[1]
+            self.observation = retain_installation(self.stack, startup["execution"], custody)
+            self.policy = self._policy()
+            self.current()
+        except Exception:
+            self.stack.close()  # No child/effect yet; owned duplicates only.
+            raise
 
     def _policy(self):
         return (
@@ -168,6 +177,7 @@ class OriginalKubeletManager:
             self.pid,
             self.lock,
             self.stack,
+            self.observation,
         )
 
     @property
@@ -180,6 +190,8 @@ class OriginalKubeletManager:
         self.custody.current()
         check(self.kubelet.inspect() == identity(self.value["kubelet"]["identity"]))
         check(primary_pin(self.primary) == self.origin)
+        if self.observation is not None:
+            self.observation.current()
         with opened(self.directory, directory=True) as fd:
             self.parent.matches(fd)
             if self.control_pin is not None:
@@ -264,7 +276,8 @@ class OriginalKubeletManager:
                         self.kubelet.fd,
                         self.primary[0].fileno(),
                         self.primary[1].fd,
-                    ),
+                    )
+                    + (() if self.observation is None else (self.observation.listener.fileno(),)),
                     close_fds=True,
                 )
                 self.spawned_child = self.child
@@ -308,6 +321,15 @@ class OriginalKubeletManager:
                     manager_fd=self.custody.handle.fd,
                     manager_identity=asdict(manager),
                 )
+                if self.observation is not None:
+                    # Relocate ONLY the descriptor number to our held duplicate.
+                    # Same socket/declared identity/TLS/peer; no discovery or grant.
+                    startup = value["startup"]
+                    if startup["profile"] == HOST_PROFILE:
+                        startup = startup["startup"]
+                    control = startup["execution"]["observation_control"]
+                    check(canonical(control) == self.observation.raw)
+                    control["listener"]["fd"] = self.observation.listener.fileno()
                 self._private_inputs(inputs(value)[0])
                 self.current()
                 assert self.child.stdin is not None
@@ -385,14 +407,18 @@ class OriginalKubeletManager:
 
     def close(self):
         check(self.pid == os.getpid())
-        if self.closed:
-            return
-        check(self.child is None or self.observe())  # Never discard live/uncertain child custody.
-        if self.child is not None:
-            self.child.stdin.close()
-        if self.resources is not None:
-            self.resources.close()
-        self.stack.close()
-        if self.raw_pidfd is not None:
-            os.close(self.raw_pidfd)
-        self.closed = True  # Metadata leaves intentionally preserved, no borrowed FD close.
+        # Serialize with the EXISTING start/stop lock, including the interval
+        # before Popen has published self.child. No credential/Ready gate is
+        # added to cleanup; a live/uncertain child still keeps original custody.
+        with self.lock:
+            if self.closed:
+                return
+            check(self.child is None or self.observe())
+            if self.child is not None:
+                self.child.stdin.close()
+            if self.resources is not None:
+                self.resources.close()
+            self.stack.close()
+            if self.raw_pidfd is not None:
+                os.close(self.raw_pidfd)
+            self.closed = True  # Metadata leaves preserved, no borrowed FD close.

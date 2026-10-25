@@ -1,6 +1,14 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
-## v0.829 후속 현재 — 원래 daemon 관측 제어 수명
+## v0.829 후속 현재 — 공식 관측 FD/TLS handoff·시작/정리 경쟁 보정
+
+[구현·실패 이력·다음 조건](../../design/observation-installer-handoff.md) · [검증](../../evidence/observation-installer-handoff-2026-10-25.json).
+
+기존 first-start preflight/custody와 manager gated child에 원래 관측 duplicate/TLS를 연결했다. FD 번호만 이전하고 현재 TLS 경로·동일 정책/source/peer를 유지한다. 실제 start/close 경쟁을 재현·기존 lock으로 보정했으며 새 bind/listen/자격/source/센서/회계/SQL·정리 권한 조건은0이다. 같은4331 SHA·10전체파일304수집/실행/통과(신규13)·정적검사·새/tmpPG1/잔여0·감사58참조다. 초기 TEST2실패·이전303통과·경쟁 재현1실패는 별도 보존·가산0이며 SQL64/lock/원본11/동결45/35DB 유지다. 로컬 child metadata이고 Native/host 진입은 음성·실제 cluster/설치·전수0·미배포다.
+
+**다음 개발·시험:** 실제 primary installer frame의 승인 listener/TLS/명시 위임 입력 공급과 원래 daemon/첫 Node/user/source/S1의 종료 Raw/archive/headACK·유실/재전송/재시작/current를 fresh actual로 수용한다. 적격 exact580 allocation/backing/공유·위임/지연/firmware·독립 end/fence, 기존 중앙 실제 비영GPU/LWS·지원 다중노드→동일P2 공식여정/복구→고정P3/RC·최종전수는 필수다. FD 전달·TEST·native 거절을 물리 권위로 올리지 않고 완료 actual64/공급/반입/CAS·ALL/reset 반복·oldGap/Unknown 우회0이며 첫 배포판 미완료다.
+
+## v0.829 후속 이력 — 원래 daemon 관측 제어 수명
 
 [구현·실패 이력·다음 조건](../../design/observation-daemon-lifetime.md) · [검증](../../evidence/observation-daemon-lifetime-2026-10-25.json).
 

@@ -1,4 +1,14 @@
-# v0.829 후속 현재 — 원래 daemon 관측 제어 수명 / 실제 설치·GPU 잔여
+# v0.829 후속 현재 — 공식 관측 FD/TLS handoff·시작/정리 경쟁 보정
+
+[구현·실패 이력·다음 개발/시험](observation-installer-handoff.md) · [검증](../evidence/observation-installer-handoff-2026-10-25.json).
+
+기존 first-start custody/preflight와 gated manager child에 원래 관측 listener duplicate/TLS를 연결했다. private child 입력의 FD 번호만 바꾸고 동일 정책/peer/source를 유지하며 TLS 교체·누락 FD를 기존 gate에서 거절한다. spawn 중 close가 FD를 버리던 경쟁을 재현해 기존 start/stop lock으로 직렬화했다. 새 bind/listen·자격/source/센서/회계/SQL·정리 권한 조건은0이다.
+
+같은4331 SHA·10전체파일 **304수집/304실행/304통과(신규13)**·912phase·원래exit0/0·정적검사·새/tmpPG1/잔여0·감사58참조다. 초기 TEST 기대값2실패·이전 소스303통과·실제 경쟁 재현1실패는 별도 보존·최종 가산0이다. 실제 로컬 FD/TLS/pidfd/Go/gated child지만 Native/S1과 host 진입은 거절/음성이며 긍정 host/GPU·실행 포트는 TEST다. 실제 cluster 읽기/설치/전환·전수0·미배포·SQL64/lock/원본11/동결45/35DB 유지다.
+
+**다음 P1-O3/R2:** 실제 primary frame에 승인된 listener/TLS/명시 위임 입력을 공급해 같은 원래 daemon/첫 Node/user/source/S1 종료 Raw/archive/headACK·유실/재전송/재시작/current와 적격 exact580 allocation/backing/firmware/독립 end/fence를 fresh actual로 수용한다. 기존 중앙 실제 비영GPU/LWS·지원 다중노드→동일P2 공식여정/복구→고정P3/RC·최종전수는 필수다. 완료 actual64/공급/반입/CAS·ALL/reset 반복·oldGap/Unknown 우회0이며 **첫 배포판 미완료**다.
+
+# v0.829 후속 이력 — 원래 daemon 관측 제어 수명 / 실제 설치·GPU 잔여
 
 [구현·실패 이력·다음 개발/시험](observation-daemon-lifetime.md) · [검증](../evidence/observation-daemon-lifetime-2026-10-25.json).
 
