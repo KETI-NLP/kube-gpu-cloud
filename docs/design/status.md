@@ -1,4 +1,14 @@
-# v0.829 후속 현재 — 단회 활성 전달물·내구 원문 인수 준비
+# v0.829 후속 현재 — vendor API 버전 대조 / 준비된 실제 단계 유지
+
+[전체 공개 원본 대조·정정·잔여](nvml-physical-architecture-eligibility.md) · [검증](../evidence/nvml-contract-version-review-2026-10-26.json).
+
+최신 문서의 cgroup 메모리 한도 API를 현재580 backend의 대체 후보로 조사했다. 전체 header 대조에서580.178.04에는 없고615.71.09/고정 main에는 있음을 확인했다. 웹 find의615 일치 없음과 최초 checker의580 enum 존재 기대를 잘못 채택한 초기 판단2건은 원본/실패를 보존하고 정정했다. header/한도0은 binary 지원·전체 backing/firmware·지속 fence가 아니므로 fallback/setter/드라이버 교체·실제 ALL/reset을 추가하지 않았다.
+
+고정4352 repo SHA·공개 원본8개·정적 감사13참조/문서 검증이다. 제품/scripts/tests 변경0·pytest/전수0·실제 cluster/host/GPU/source/DB/설치/전환·새PG/35DB 접근0·SQL64/lock/원본11/동결45와 고정 active64 packet 유지다. 과거223/33을 이번 통과 수로 가산하지 않는다.
+
+**다음 P1-O3/R2:** 별도 확인 중인 활성 범위 확정→현재 대상/UID/boot/권한·영향 대조→이미 고정된 자기 할당 packet1회→private/tmp 전체 원문 보존→기존 해석·실패 판정이다. 새 API로 우회하지 않는다. 적격 전체 physical composite·실제 user/source/S1/ACK·재전송/재시작/current·중앙 비영GPU/LWS/다중노드→동일P2/P3/RC·최종전수는 필수 잔여이며 **첫 배포판 미완료**다.
+
+# v0.829 후속 이력 — 단회 활성 전달물·내구 원문 인수 준비
 
 [고정 입력·실패 시험·다음 실제 단계](client-storage-active-window.md) · [검증](../evidence/client-storage-active-packet-2026-10-26.json).
 

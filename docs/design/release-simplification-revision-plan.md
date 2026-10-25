@@ -1,6 +1,14 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
-## v0.829 후속 현재 — 재설치 없이 고정 전달물·내구 원문 인수
+## v0.829 후속 현재 — 현재 계약에 없는 API를 추가하지 않음
+
+[전체 공개 원본 대조·초기 오류 정정·잔여](nvml-physical-architecture-eligibility.md) · [검증](../evidence/nvml-contract-version-review-2026-10-26.json).
+
+최신 cgroup 한도 API를 조사했으나 현재580 고정 header에는 없고615/고정 main에는 있다. 웹 find 부재와 checker의 잘못된 기대2건은 전체 원본으로 정정·원본/실패를 보존했다. 한도값/새 header가 현재 전체 backing/firmware·지속 fence를 증명하지 않으므로 새 선택 probe/fallback/setter·driver 교체를 추가하지 않는다.
+
+고정4352 repo SHA·공개 원본8개·정적 감사13참조/문서 검증·제품/scripts/tests 변경/pytest/전수/실제 효과/새PG/35DB 접근0·보존 자료 유지다. 다음은 별도 활성 범위 확정/현재 대상·영향 대조→준비된 고정 packet 단회→private/tmp 원문 보존/기존 해석이다. 필수 실제 user/source/S1·적격 backend/중앙 정산·다중노드→동일P2/P3/RC·최종전수는 유지하며 첫 배포판 미완료다.
+
+## v0.829 후속 이력 — 재설치 없이 고정 전달물·내구 원문 인수
 
 [고정 입력·실패 시험·다음 실제 작업](client-storage-active-window.md) · [검증](../evidence/client-storage-active-packet-2026-10-26.json).
 

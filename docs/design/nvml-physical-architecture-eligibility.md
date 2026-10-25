@@ -1,5 +1,62 @@
 # NVML 반환 backend의 아키텍처 적격성 누락 보정
 
+## 현재 보충 — 공개 API의 버전 차이와 cgroup 한도 후보 배제
+
+2026-10-26 · 기준 `19757ad1` · [정적 검증](../evidence/nvml-contract-version-review-2026-10-26.json).
+
+현재 backend를 막는 조건을 다시 대조하며 최신 문서의 cgroup 메모리 한도 API가 대체 경로인지 조사했다.
+새 observer/setter/backend를 구현하거나 실제 ALL/reset을 재호출하지 않았다.
+전체 공개 header를 내려받아 다음 차이를 확인했다. 함수 이름이 같아도 지원하는 mode는 버전별로 다르다.
+
+| 확인한 공개 header | 명시 ALL enum3 | GetMemoryLimits_v1 | SetMemoryLimits_v1 |
+| --- | --- | --- | --- |
+| 580.178.04 | 없음 | 없음 | 없음 |
+| 615.71.09 | 있음 | 있음 | 있음 |
+| 개발 main의 고정 commit ac85dc0b | 있음 | 있음 | 있음 |
+
+[고정580](https://github.com/NVIDIA/nvidia-settings/blob/580.178.04/src/nvml.h),
+[고정615](https://github.com/NVIDIA/nvidia-settings/blob/615.71.09/src/nvml.h),
+[main 파일의 마지막 변경 commit](https://github.com/NVIDIA/nvidia-settings/blob/ac85dc0b7dc4b6dd4fdcd734ccf8146581b3a160/src/nvml.h)을
+각각 전체 bytes/SHA로 보존했다. main commit 시각은2026-10-07이며 main을 R580 계약으로 사용하지 않는다.
+580의 기존 실제 library ALL 거절은 [기존 동일 bytes의 입력 분기 증거](current-arm-r580-mode-diagnosis.md)이며
+이번에 실제 installed library/export·runtime/GPU 지지를 새로 확인한 것은 아니다.
+
+한도 API는 지정 cgroup의 제한/사용량용이며 setter는 관리 권한을 요구한다.
+615 header는 cgroup 제거 시 한도도 사라진다고 설명한다. 이 getter의0이나 setter 성공만으로
+완전한 allocation/backing·공유/위임·지연/firmware 또는 지속적인 fence를 증명할 수 없다.
+현재580의 고정 공개 ABI에도 없으므로 기존 physical 경로에 fallback/setter를 넣지 않는다.
+이는 영구적으로 모든 GPU에서 사용할 수 없다는 단정이 아니라 **현재 수용 근거가 부족한 후보의 배제**다.
+
+[Spark 공식 release 표](https://docs.nvidia.com/dgx/dgx-spark/release-notes.html)는 여전히
+OS7.6.0/driver580.178.04/kernel7.0.0-1019이고,
+[공식 OS 안내](https://docs.nvidia.com/dgx/dgx-os-7-user-guide/additional_software.html)는 Spark에580 open 계열을 지정한다.
+[별도580.196.07 notes](https://docs.nvidia.com/datacenter/tesla/tesla-release-notes-580-196-07/index.html)의 존재를
+Spark 호환성/ALL 수정 입증으로 사용하지 않는다. notes에서 해당 함수의 명시 수정 설명을 찾지 못했다는 것은
+그 binary가 반드시 미지원이라는 증명도 아니다. 문서 안의 apt/purge/reboot 예시는 실행하지 않았다.
+
+### 초기 판단의 정정과 실제 수행 수준
+
+웹 find가615 header에 일치 없음이라고 반환해 main에만 한도 API가 있다고 설명한 것은 잘못이었다.
+보존한615 전체 원본에서 두 선언을 확인해 바로 정정했다. 최초 임시 checker의
+580 ALL enum 존재 기대와 두 번째 checker의615 API 부재 기대가 각각 AssertionError로 중단됐으며
+두 원본과 실패 원인을 보존했다. 제품 검사/decoder/권한을 완화한 것이 아니다.
+웹 검색 결과 부재를 전체 파일의 부재 근거로 사용하지 않는다.
+
+최초 공개 다운로드3개는 sandbox DNS 실패(exit6)·파일 수신0이며, 제한된 공개 다운로드를 별도 허용 실행해
+문서/metadata/header8개를 보존했다. 고정4352 repo파일 SHA·문서 정적 대조 감사13참조이며
+**pytest 수집/실행/통과0**, actual cluster/host/GPU/source/DB/설치/전환0·새PG/35DB 접근0이다.
+감사 `/tmp/gp-nvml-contract.m7SuyQas/audit-result.json` SHA
+`f260d8ef2d312288f8e630c6a94b8a819256265990c747e8c770a5026b246fd8`다.
+직전 고정 active64 packet/감사33참조와 SQL64/lock/원본11/동결45를 재검사했으며 제품/scripts/tests 변경0이다.
+과거223/33 통과를 이번 시험으로 가산하지 않는다.
+
+**다음 실제 단계는 변경하지 않는다:** 별도 확인 중인 활성 범위 확정 → 현재 대상/UID/boot/권한·영향 대조 →
+이미 고정된 active64 자기 할당 packet1회 → private/tmp 전체 원문 내구 보존 → 기존 해석기의 실패/미관측 판정이다.
+새 한도 API/드라이버 교체로 우회하지 않는다. 이 단회 자료도 적격 전체 physical composite나 실제 사용자/source/S1/
+중앙 비영GPU/LWS 정산·다중노드, 동일P2/P3/RC·최종전수를 대체하지 않는다. 첫 배포판은 미완료다.
+
+## 이전 구현·실제 검증 이력
+
 2026-10-23 · 기준 `b4a6b0f20794c20b33b5a85439a6d033ba41fd16` · v0.829 후속 · schema064.
 [검증](../evidence/nvml-physical-architecture-eligibility-2026-10-23.json) · [현재 상태](status.md).
 

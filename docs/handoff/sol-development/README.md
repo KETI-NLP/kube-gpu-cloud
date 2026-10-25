@@ -1,6 +1,14 @@
 # GPT-5.6-Sol High 개발 인계서
 
-## v0.829 후속 현재 — 고정 활성 전달물·내구 원문 인수 준비
+## v0.829 후속 현재 — vendor API 버전 대조 / 실제 단계 유지
+
+[최신 공개 원본·정정·다음 조건](../../design/nvml-physical-architecture-eligibility.md) · [검증](../../evidence/nvml-contract-version-review-2026-10-26.json).
+
+전체 header에서 cgroup 한도 API는580.178.04에 없고615.71.09/고정 main에는 있음을 확인했다. 웹 find 부재와 초기 checker의 잘못된 기대2건을 원본/실패 보존 후 정정했다. 최신 문서/한도값을 현재 binary의 전체 반환/fence 권위로 승격하거나 새 fallback/setter·driver 교체를 추가하지 않았다.
+
+고정4352 repo SHA·공개 원본8개·정적 감사13참조/문서 검증·제품/scripts/tests 변경/pytest/전수/실제 효과/새PG/35DB 접근0·보존 자료 유지다. 다음은 별도 활성 범위 확정/현재 영향 확인→기존 고정 packet 단회→private/tmp 원문 보존/해석이다. 실제 user/source/S1·적격 backend/중앙 정산/다중노드→동일P2/P3/RC·최종전수는 남으며 첫 배포판 미완료다.
+
+## v0.829 후속 이력 — 고정 활성 전달물·내구 원문 인수 준비
 
 [최신 고정 입력·실패 시험·다음 실제 작업](../../design/client-storage-active-window.md) · [검증](../../evidence/client-storage-active-packet-2026-10-26.json).
 
