@@ -1,6 +1,16 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
-## v0.829 후속 현재 — Spark 실제 비활성64 단회 통과 / P1 물리 backend·사용자 수용 잔여
+## v0.829 후속 현재 — 최신907 Spark 비활성 설치·ARM import51 수용 / 실제 GPU·중앙 여정 잔여
+
+[실제 설치·보존·실패 이력·다음 개발/시험](../../design/storage41-arm-inactive-install.md) · [검증](../../evidence/storage41-arm-inactive-install-2026-10-25.json).
+
+기존 V6 전달/새경로 설치 승인과 installer/native/의존성 동일·공개 변경23을 대조해 최신907을 Spark 새 불변prefix에 **단회 비활성 설치**했다. CLI27·설치된 import51/41frame 선언·전체907/46파일 SHA·ARM CPU 점검·FD복귀와 UID 정리 뒤 같은inode14823489를 수용했다. 기존37manifest/152parent항목·중앙5 Deployment/parent/Secret은 보존했다. 자기 임시Pod/정책만 UID조건으로 삭제·부재 확인했으며 daemon·capture/arm/GPU/source/DB·중앙롤아웃0이다.
+
+같은4297 SHA·6전체파일 최종 **311수집/311실행/311통과**·933phase·원래exit0·경고2다. 최초 캐시 환경/소켓 제약의30실패·279통과·setup오류2, 준비 KeyError와 별도 readback1실패를 보존·가산0이다. 임시 시험/읽기 보조 코드만 보정했으며 제품/scripts/tests/SQL/lock 변경0·실제389명령/388 exit0/1 exit1·감사485참조·옛370/742/71·SQL64/lock/원본11/동결45/35DB·Unknown/Credit/slot 보존이다.
+
+**다음 P1-O3/R2:** 최신907 ARM 비활성 설치와 actual64는 완료했으므로 반복하지 않는다. 적격 exact580 physical backend의 완전 allocation/backing/end/fence, 같은 실제 user/source/S1/Raw/archive/headACK/유실·재전송·재시작/current 및 필요한 중앙907 전환의 CAS/데이터·역할 보존을 수용한다. 기존 중앙 실제 비영GPU/LWS·지원 다중노드→같은P2 공식 여정/복구→고정P3/RC 최종전수는 필수 잔여다. 이번 설치 component를 전체P2·물리/정산 권위로 올리지 않으며 **첫 배포판 미완료**다.
+
+## v0.829 후속 이력 — Spark 실제 비활성64 단회 통과 / 당시 P1 물리 backend·사용자 수용 잔여
 
 [Spark 실제 단회 검증·실패 이력·다음 개발/시험](../../design/client-storage-actual64.md) · [검증](../../evidence/client-storage-actual64-2026-10-25.json).
 

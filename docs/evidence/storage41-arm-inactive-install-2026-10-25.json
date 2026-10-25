@@ -1,0 +1,327 @@
+{
+  "contract": "gpu-platform-storage41-arm-inactive-install-evidence/v1",
+  "audit": {
+    "path": "/tmp/gp-storage-actual.Wq6a2jmU/audit-result.json",
+    "sha256": "dda44200bef756604fc0a58b19e3ca6ef6b2643d38888f6ff537390e5d636e00",
+    "references": 485
+  },
+  "passed": true,
+  "baseline": "191cc856d409eb76e631bd8c0f014d62a3c640d0",
+  "client_date": "2026-10-25",
+  "schema": "064",
+  "stable_source_files": 4297,
+  "scope_comparison": {
+    "current907_matches_capsule": true,
+    "changed_modules23_match_approved_public_code": true,
+    "installer_native_uv_pause_dependency_requirements_unchanged": true,
+    "old_prefix_preserved": true,
+    "new_prefix": "/var/lib/gpu-platform/runtime-pilot-a1ea3c2237a1906c726755b482ee4442",
+    "capsule": {
+      "contract": "gpu-platform-runtime-pilot-offline-input-capsule/v6",
+      "architecture": "arm64",
+      "capsule_sha256": "9d5a829c0ceb65c28db728156e0f3617a1f971cfd119c7c072ec8bcfeb6a5d5c",
+      "capsule_bytes": 138618880,
+      "manifest_sha256": "3f63b88c1b75044bb325d385826d8afa120fe16b141c83e770c850093c842454",
+      "regular_files": 46,
+      "product_wheels": 7,
+      "dependency_wheels": 31,
+      "current_source_wheel_payload_files": 907,
+      "credentials_keys_included": 0,
+      "actual_host_installation": false,
+      "execution_allocation_fence_GPU_authority": false
+    },
+    "existing_install_approval": "Spark V6 capsule delivery and new immutable prefix installation; existing hostPID/AppArmor/capabilities/RO host/RW exact platform parent",
+    "planned_effects": "One deny-all installer Pod and policy; offline upload into own emptyDir; one fresh907 prefix; CPU-only installed51/CLI27 verification; original UID cleanup",
+    "hooks_arm_GPU_source_keys_DB_service_or_node_changes": false,
+    "original35DB_untouched": true
+  },
+  "actual_install": {
+    "console_entry_points": 27,
+    "daemon_started": false,
+    "fresh_wheel_only_original_image_verified": true,
+    "payload_files": 907,
+    "source_native_allocation_fence_rights_created": false
+  },
+  "actual_installed_before_cleanup": {
+    "prefix": "/var/lib/gpu-platform/runtime-pilot-a1ea3c2237a1906c726755b482ee4442",
+    "prefix_pin": {
+      "device": 66306,
+      "inode": 14823489,
+      "owner": 0,
+      "mode": 16832
+    },
+    "manifest_sha256": "3f63b88c1b75044bb325d385826d8afa120fe16b141c83e770c850093c842454",
+    "payload_sha256": "a1ea3c2237a1906c726755b482ee444292619384045a651792cde7222a40f33f",
+    "payload_files": 907,
+    "regular_files": 46,
+    "installed_imports": 51,
+    "storage_declarations": {
+      "profile": "release-storage-diagnostic-declarations/v1",
+      "mode": "rm-native-client-storage-context-candidate-1024",
+      "capture_profile": "runtime-original-rm-client-storage-context-candidate-1024/v1",
+      "window_profile": "original-task-process-window/v4",
+      "declared_frame_count": 41,
+      "declared_frame_bytes": 361104,
+      "declared_links": 64,
+      "declared_storage_rows": 64,
+      "declared_storage_row_bytes": 32,
+      "legacy_frame_counts": [
+        35,
+        37,
+        39
+      ],
+      "rejected_mode": "rm-native-client-retirement-context-candidate-1024",
+      "capture_profile_registered": true,
+      "window_registered": true,
+      "original_source_authenticated": false,
+      "sensor_started": false,
+      "native_invoked": false,
+      "host_GPU_or_DB_IO": false,
+      "physical_authority": false,
+      "accounting_eligible": false
+    },
+    "FD_set_restored": true,
+    "original_source_S1": false,
+    "actual_sensor_started": false,
+    "after_UID_cleanup": false,
+    "stage_present": true,
+    "retained_stage_empty": false,
+    "GPU_DB_keys_daemon_hooks_or_settings_changed": false
+  },
+  "actual_installed_after_cleanup": {
+    "prefix": "/var/lib/gpu-platform/runtime-pilot-a1ea3c2237a1906c726755b482ee4442",
+    "prefix_pin": {
+      "device": 66306,
+      "inode": 14823489,
+      "owner": 0,
+      "mode": 16832
+    },
+    "manifest_sha256": "3f63b88c1b75044bb325d385826d8afa120fe16b141c83e770c850093c842454",
+    "payload_sha256": "a1ea3c2237a1906c726755b482ee444292619384045a651792cde7222a40f33f",
+    "payload_files": 907,
+    "regular_files": 46,
+    "installed_imports": 51,
+    "storage_declarations": {
+      "profile": "release-storage-diagnostic-declarations/v1",
+      "mode": "rm-native-client-storage-context-candidate-1024",
+      "capture_profile": "runtime-original-rm-client-storage-context-candidate-1024/v1",
+      "window_profile": "original-task-process-window/v4",
+      "declared_frame_count": 41,
+      "declared_frame_bytes": 361104,
+      "declared_links": 64,
+      "declared_storage_rows": 64,
+      "declared_storage_row_bytes": 32,
+      "legacy_frame_counts": [
+        35,
+        37,
+        39
+      ],
+      "rejected_mode": "rm-native-client-retirement-context-candidate-1024",
+      "capture_profile_registered": true,
+      "window_registered": true,
+      "original_source_authenticated": false,
+      "sensor_started": false,
+      "native_invoked": false,
+      "host_GPU_or_DB_IO": false,
+      "physical_authority": false,
+      "accounting_eligible": false
+    },
+    "FD_set_restored": true,
+    "original_source_S1": false,
+    "actual_sensor_started": false,
+    "after_UID_cleanup": true,
+    "stage_present": true,
+    "retained_stage_empty": true,
+    "GPU_DB_keys_daemon_hooks_or_settings_changed": false
+  },
+  "actual_native_CPU": {
+    "versions": {
+      "containerd": {
+        "actual_exit": 0,
+        "stdout_sha256": "b4b9e5c5593fe09847bfc0fe228bcb731c14b66702cfc33b74d5069b04087e5c"
+      },
+      "containerd-shim-gpu-platform-v1": {
+        "actual_exit": 0,
+        "stdout_sha256": "c7c1f3f73e728da10c5f61dfbccddf350222f96115c95a424b4612a04b19518d"
+      },
+      "uv": {
+        "actual_exit": 0,
+        "stdout_sha256": "39dbb6cf9eaefb365f61786e09c509b6bca2f5de065ddc15a822d12f555697b1"
+      }
+    },
+    "frontend_missing_FD_rejection_exit": 2,
+    "config_dump_exit": 0,
+    "python_version": "3.12.3",
+    "daemon_started": false,
+    "new_layout_keys_source_hooks_GPU_or_DB": false
+  },
+  "current_preflight": {
+    "identity": {
+      "image": "nvcr.io/nvidia/k8s/container-toolkit:v1.19.1",
+      "image_id": "nvcr.io/nvidia/k8s/container-toolkit@sha256:c927adbc9b7755c5cb90022fdcc5c1295f5fe5fe1f38200a2dc65e85632b029c",
+      "helper_uid": "5a209c69-1b17-49fe-bf2c-6e3d564e8750",
+      "helper_spec_sha256": "1b8d701152242f7117f7856e83790cfd7692affe67dbbb07566168b285426c38",
+      "boot": "1c87abbf-9d3a-4f78-b1d1-1a8e79b0b525",
+      "core5": {
+        "gpu-platform-api": {
+          "uid": "5d19d560-6efe-41eb-9497-25458ad4f6b6",
+          "generation": 22,
+          "spec_sha256": "939172b54c5302c869f5c3826a6bdbebba70ab3a31a9f695c42d7bddc70565ed",
+          "ready": 1
+        },
+        "gpu-platform-serving-scope-worker": {
+          "uid": "cf6795b6-2251-4bd5-ac77-b2b39c22ca44",
+          "generation": 24,
+          "spec_sha256": "7a156f5246c1ea2be41435efb4a1d1deff813918fe659f638b37a7034bcda9fa",
+          "ready": 1
+        },
+        "gpu-platform-user-serving-worker": {
+          "uid": "49558fc0-e830-4702-9b0e-8a16ad2bc352",
+          "generation": 20,
+          "spec_sha256": "e298f935c26d5fe49d53d42bf26b6ec4c74750a2da0a7d77b2fb3f3a409b0c4f",
+          "ready": 1
+        },
+        "gpu-platform-worker": {
+          "uid": "d53585df-55fd-44d7-a280-e9a9412b7e7e",
+          "generation": 20,
+          "spec_sha256": "3bef74cce5c0c7318ff4a67145a67a2e9a0f0d82102b59356c108a33d1097f21",
+          "ready": 1
+        },
+        "pilot-oidc": {
+          "uid": "235710f5-6013-4e57-aa64-d7c514951173",
+          "generation": 1,
+          "spec_sha256": "3abe2f29f4bd61636b45382d6681611052a0d11eea7f9e54bee9ab7c91ba598e",
+          "ready": 1
+        }
+      },
+      "parent_head": "3771f9d5e1099be290ef64697c0ad5d3de9d209cdbe2352669c12f2bc6031cda"
+    },
+    "host": {
+      "boot": "1c87abbf-9d3a-4f78-b1d1-1a8e79b0b525",
+      "driver": "580.178.04",
+      "parent_pin": [
+        66306,
+        11010780,
+        0,
+        16877
+      ],
+      "old_parent_children_digest": "f8dfb54567766dc33752f43863a16f3d81d8c88d6c899e0155a6543873513b92",
+      "old_parent_children": 152,
+      "old_manifests_digest": "feabd6f840a7adc8226767d73e910f38286d1cf17ec0c14b7409791f1b567e7a",
+      "old_manifests": 37,
+      "prefix_present": false,
+      "stage_present": false,
+      "python_sha256": "c86f21d0da9290ece2d7d49a3f7ed52aed59cb029abdf0ea25c79634f6cbe960"
+    },
+    "source": "191cc856d409eb76e631bd8c0f014d62a3c640d0",
+    "new_prefix": "/var/lib/gpu-platform/runtime-pilot-a1ea3c2237a1906c726755b482ee4442",
+    "approved_security": {
+      "privileged": false,
+      "allowPrivilegeEscalation": false,
+      "readOnlyRootFilesystem": true,
+      "appArmorProfile": {
+        "type": "Unconfined"
+      },
+      "seccompProfile": {
+        "type": "RuntimeDefault"
+      },
+      "capabilities": {
+        "drop": [
+          "ALL"
+        ],
+        "add": [
+          "SYS_CHROOT",
+          "SYS_PTRACE",
+          "SYS_ADMIN"
+        ]
+      }
+    },
+    "new_hook_or_GPU_or_DB": false
+  },
+  "actual_commands": {
+    "total": 389,
+    "exit0": 388,
+    "exit1": 1,
+    "failed": [
+      {
+        "path": "/tmp/gp-storage-actual.Wq6a2jmU/readback-before-command-024.json",
+        "actual_exit": 1,
+        "stderr_bytes": 647
+      }
+    ]
+  },
+  "actual_operation_drivers": {
+    "count": 8,
+    "exit0": 8
+  },
+  "direct_processes": {
+    "preflight_exit0": 1,
+    "readback_exit0": 2,
+    "initial_readback_exit1": 1
+  },
+  "related": {
+    "whole_files": 6,
+    "collected": 311,
+    "executed": 311,
+    "passed": 311,
+    "phases": 933,
+    "exit": 0,
+    "warnings": 2,
+    "JUnit_seconds": 26.212,
+    "pytest_wall_seconds": 28.27,
+    "driver_wall_seconds": 29.595
+  },
+  "initial_related": {
+    "collected": 311,
+    "executed": 309,
+    "passed": 279,
+    "failed": 30,
+    "setup_errors": 2,
+    "exit": 1,
+    "reason": "Missing explicit pinned Go mod-cache/pair environment and restricted AF_UNIX bind",
+    "not_added_to_final": true
+  },
+  "initial_auxiliary": {
+    "prepare_KeyError_refs": true,
+    "readback_wrong_MODULES_dictionary_instead_of_RUNTIME_MODULES": true,
+    "remote_readback_stderr_content_not_retained": true,
+    "product_guard_or_installed_bytes_changed": false,
+    "not_added_to_final": true
+  },
+  "old37_manifests_and152_parent_metadata_preserved": true,
+  "old_all_payloads_not_rehashed": true,
+  "core5_parent_shared_and_reader_secrets_preserved": true,
+  "actual_temp_UID_cleanup": {
+    "pod": "a848f5ea-3bb9-4cd9-aa4b-9ba1c6241102",
+    "policy": "73e0ac95-e747-4013-8fb2-c698d843d06c",
+    "both_absent_verified_in_after_readback": true,
+    "prefix_and_empty_stage_preserved": true
+  },
+  "preserved_old742_supply370_actual64_71_references": true,
+  "frozen45": true,
+  "product_scripts_tests_SQL_lock_changes": 0,
+  "new_PG_fixtures": 0,
+  "central_image_rollout": 0,
+  "new_capture_arm_GPU_source_keys_DB_service_or_node_changes": 0,
+  "old62_notrace4_reset_repeated": 0,
+  "whole_project_collected": 0,
+  "whole_project_executed": 0,
+  "first_release_complete": false,
+  "original11_hashes_preserved": true,
+  "current_runtime_distinction": {
+    "development_payload_files": 907,
+    "new_inactive_ARM_payload_files": 907,
+    "central_runtime_rollout": false,
+    "original_source_or_sensor_started": false,
+    "actual_GPU_or_physical_or_accounting_acceptance": false,
+    "whole_P2_or_RC_acceptance": false
+  },
+  "next_ticket": "P1-O3/R2: complete qualified exact580 allocation/backing/end/fence and same original user/source/S1/currentness/retransmission/restart, current907 central CAS/data-preserving transition where needed; existing nonzero GPU/LWS settlement/multinode then same P2/P3 final RC",
+  "completed_do_not_repeat": [
+    "current907 ARM inactive installation",
+    "actual unarmed64",
+    "old62",
+    "protected notrace4",
+    "GPU reset"
+  ]
+}
