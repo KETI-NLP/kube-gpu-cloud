@@ -1,6 +1,14 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
-## v0.829 후속 현재 — 공식 관측 FD/TLS handoff·시작/정리 경쟁 보정
+## v0.829 후속 현재 — 원래 primary 관측 입력·명령 연결
+
+[구현·실패 이력·다음 조건](../../design/observation-primary-frame.md) · [검증](../../evidence/observation-primary-frame-2026-10-25.json).
+
+공식 private TLS 입력과 기존 tmpfs/custody에 고정 loopback 임시 listener를 결속하고 원래 pipe에서 종료 원문·중앙 전송만 명시 요청한다. 요청 SHA·false 권위 flags·전후 current·응답 유실 뒤 같은 pending을 유지한다. 새 외부 endpoint 선택/자격 발급/source/센서/회계/SQL·정리 gate는0이다. 같은4334 SHA·12전체파일319수집/실행/통과(신규34)·정적검사·새/tmpPG2/잔여0·감사52참조이며 예비/중간 정적1실패는 별도·가산0이다. 로컬 TLS/Node/S1/API/ACK 양성·root/host/GPU 인가는 TEST·완전 root frame/실제 cluster/설치/전수0·미배포다. SQL64/lock/원본11/동결45/35DB 유지다.
+
+**다음 개발·시험:** 갱신 공식 설치물/현재 승인 범위로 같은 실제 primary/daemon/Node/user/source/S1 종료 Raw/archive/headACK·유실/재전송/재시작/current를 fresh actual 수용하고 적격 exact580 allocation/backing/공유·위임/지연/firmware·독립 end/fence를 검증한다. 중앙 실제 비영GPU/LWS·지원 다중노드→동일P2 여정/복구→고정P3/RC·최종전수는 필수이며 완료 actual64/공급/반입/CAS·ALL/reset 반복·oldGap/Unknown 우회0·첫 배포판 미완료다.
+
+## v0.829 후속 이력 — 공식 관측 FD/TLS handoff·시작/정리 경쟁 보정
 
 [구현·실패 이력·다음 조건](../../design/observation-installer-handoff.md) · [검증](../../evidence/observation-installer-handoff-2026-10-25.json).
 

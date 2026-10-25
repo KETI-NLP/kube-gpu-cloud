@@ -44,6 +44,8 @@ def packet(inputs):
         and "driver_probe_code" not in value
         and "driver_probe_sha256" not in value
     )
+    if "observation_tls" in value:
+        native.observation_tls_inputs(value["observation_tls"])
     code = inspect.getsource(native)
     value["first_driver_code"] = inspect.getsource(driver)
     value["first_driver_sha256"] = hashlib.sha256(value["first_driver_code"].encode()).hexdigest()

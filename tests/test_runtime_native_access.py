@@ -300,7 +300,7 @@ def test_revocation_before_admission_prevents_central_reserve_on_same_ports(
     assert seq.originals == ports and len(calls) == int(late)
 
 
-def test_initial_and_poll_use_same_native_review_policy_before_runtime_effects():
+def test_initial_poll_and_observation_use_same_native_review_policy():
     tree = ast.parse(inspect.getsource(native._main))
     reviews = [
         n
@@ -309,8 +309,25 @@ def test_initial_and_poll_use_same_native_review_policy_before_runtime_effects()
         and isinstance(n.func, ast.Name)
         and n.func.id == "review_native_access"
     ]
-    assert len(reviews) == 2
+    assert len(reviews) == 3
     assert all(
         [ast.unparse(a) for a in n.args] == ["upstream", "v['executor_subject']", "checks", "gets"]
         for n in reviews
     )
+    observation = next(
+        n
+        for n in ast.walk(tree)
+        if isinstance(n, ast.FunctionDef) and n.name == "observation_current"
+    )
+    assert sum(n in reviews for n in ast.walk(observation)) == 1
+    code = ast.unparse(observation)
+    assert "original_driver.manager.current()" in code and "observation.current()" in code
+    assert "kubelet.inspect()" not in code  # The pre-activation kubelet has been replaced.
+    dispatch = next(
+        n
+        for n in ast.walk(tree)
+        if isinstance(n, ast.Call)
+        and isinstance(n.func, ast.Name)
+        and n.func.id == "dispatch_original_observation"
+    )
+    assert ast.unparse(dispatch.args[-1]) == "observation_current"

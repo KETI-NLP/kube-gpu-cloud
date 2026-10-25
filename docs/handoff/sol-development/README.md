@@ -1,6 +1,14 @@
 # GPT-5.6-Sol High 개발 인계서
 
-## v0.829 후속 현재 — 공식 관측 FD/TLS handoff·시작/정리 경쟁 보정
+## v0.829 후속 현재 — 원래 primary 관측 입력·명령 연결
+
+[최신 구현·실패 이력·다음 티켓](../../design/observation-primary-frame.md) · [검증](../../evidence/observation-primary-frame-2026-10-25.json).
+
+공식 비공개 TLS 입력→기존 tmpfs/custody→고정 loopback listener와 원래 pipe의 두 관측 명령을 연결했다. 같은4334 SHA·12전체파일319수집/실행/통과(신규34)·정적검사·새/tmpPG2/잔여0·감사52참조다. 중간 정적 기대값1실패는 별도·최종 가산0이며 실제 로컬 TLS/Node/S1/API/ACK를 완전 root frame/실제 pilot/GPU로 올리지 않는다. 실제 cluster/설치·전체전수0·미배포·SQL64/lock/원본11/동결45/35DB 유지다.
+
+다음은 갱신 공식 설치물/현재 승인 범위의 실제 primary/daemon/Node/user/source/S1 종료 Raw/archive/headACK/current·유실/재시작과 적격 exact580 physical composite, 중앙 실제 비영GPU/LWS·다중노드→동일P2/P3/RC·최종전수다. 완료 probe/공급/반입/CAS·ALL/reset 반복·Unknown 우회0이며 첫 배포판 미완료다.
+
+## v0.829 후속 이력 — 공식 관측 FD/TLS handoff·시작/정리 경쟁 보정
 
 [최신 구현·실패 이력·다음 티켓](../../design/observation-installer-handoff.md) · [검증](../../evidence/observation-installer-handoff-2026-10-25.json).
 

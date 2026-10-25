@@ -1,0 +1,124 @@
+{
+  "date": "2026-10-25",
+  "baseline": "d36885422c81a801fe7963ffb74c5843cf043126",
+  "schema": "064",
+  "design": "docs/design/observation-primary-frame.md",
+  "audit": {
+    "path": "/tmp/gp-frame.zV2Yx1fb/audit-result.json",
+    "sha256": "5986b8d61e3381ca088baa06d1034f1c7df3c33b3c597b42ce944432b4d540d5",
+    "references": 52
+  },
+  "related": {
+    "collected": 319,
+    "executed": 319,
+    "exits": [
+      0,
+      0
+    ],
+    "groups": {
+      "stable-focus": {
+        "collected": 69,
+        "executed": 69,
+        "exit": 0,
+        "passed": 69,
+        "phases": 207,
+        "wall_seconds": 37.17642897181213
+      },
+      "stable-regression": {
+        "collected": 250,
+        "executed": 250,
+        "exit": 0,
+        "passed": 250,
+        "phases": 750,
+        "wall_seconds": 227.30426609888673
+      }
+    },
+    "new": 34,
+    "original_processes": 2,
+    "passed": 319,
+    "phases": 957,
+    "whole_files": 12
+  },
+  "stable_source_files": 4334,
+  "source_unchanged": true,
+  "source_sha256": {
+    "packages/agent/src/gpu_platform_agent/runtime_observation_lifetime.py": "ce60df3967557dd867ac74e3572dbfabe1af35797a0051a145ca032099b692ba",
+    "scripts/runtime_original_installer_port.py": "a108862da5596c91082fe3784949b9415c2c96b2894a42b835322ba90decf8d0",
+    "scripts/runtime_original_installer_startup.py": "dcffc8ca9c08d0a4a5710984d5327c6de317c1995681cca4ff8faf2fa1981636",
+    "scripts/runtime_original_native_frame.py": "4047d824c7a1cb362e40f9f04e9e8430668ba2c73b2827b06136096eefb2096f",
+    "tests/test_runtime_native_access.py": "bfee3c5fcd45f8db37d0494f43c9dddfaf59c03b3a1987e1058b2fd2c506804b",
+    "tests/test_runtime_original_installer_port.py": "2ba4eacf95a46bec760a30b604808059e07bbef94355e594c55cd4a780a3cd25",
+    "tests/test_runtime_original_observation_frame.py": "e0f0e50c4a641ce1fe3ce7deb08ff448ac4af692344bee775e740c2d831c7b43"
+  },
+  "history": {
+    "final-focus": {
+      "call_failed": 0,
+      "call_passed": 69,
+      "collected": 69,
+      "exit": 0,
+      "included_in_final_pass_count": false,
+      "setup_or_teardown_errors": 0
+    },
+    "final-regression": {
+      "call_failed": 1,
+      "call_passed": 249,
+      "collected": 250,
+      "exit": 1,
+      "included_in_final_pass_count": false,
+      "setup_or_teardown_errors": 0
+    },
+    "preliminary": {
+      "call_failed": 0,
+      "call_passed": 65,
+      "collected": 65,
+      "exit": 0,
+      "included_in_final_pass_count": false,
+      "setup_or_teardown_errors": 0
+    }
+  },
+  "final_fresh_tmp_postgres_fixtures": 2,
+  "fixture_residue_pidfiles": 0,
+  "new_listener": "opt-in IPv4 loopback ephemeral port only; local tests, not deployed",
+  "new_credential_issuance_or_source_or_sensor_or_accountant": 0,
+  "actual_cluster_or_GPU_or_source_or_listener_install_or_rollout_operations": 0,
+  "preserve35_DB_access": 0,
+  "SQL64_lock_original11_frozen45_preserved": true,
+  "whole_project_collection_or_execution": 0,
+  "installed907_modified_by_this_increment": false,
+  "first_release_complete": false,
+  "static": {
+    "ruff_check": 0,
+    "ruff_format_check": 0,
+    "mypy_product_files": 4,
+    "mypy_exit": 0,
+    "diff_check": 0
+  },
+  "process_records": [
+    "/tmp/gp-frame.zV2Yx1fb/stable-focus/process.json",
+    "/tmp/gp-frame.zV2Yx1fb/stable-focus/terminal.json",
+    "/tmp/gp-frame.zV2Yx1fb/stable-focus/collection.json",
+    "/tmp/gp-frame.zV2Yx1fb/stable-focus/phases.jsonl",
+    "/tmp/gp-frame.zV2Yx1fb/stable-focus/junit.xml",
+    "/tmp/gp-frame.zV2Yx1fb/stable-regression/process.json",
+    "/tmp/gp-frame.zV2Yx1fb/stable-regression/terminal.json",
+    "/tmp/gp-frame.zV2Yx1fb/stable-regression/collection.json",
+    "/tmp/gp-frame.zV2Yx1fb/stable-regression/phases.jsonl",
+    "/tmp/gp-frame.zV2Yx1fb/stable-regression/junit.xml"
+  ],
+  "local_positive": "Original frame supply helpers with real loopback TLS/Node/S1/API/ACK; native root/host/GPU/controller authorization are TEST ports",
+  "complete_root_primary_frame_or_actual_pilot_acceptance": false,
+  "closed_private_TLS_input_and_fixed_loopback_only": true,
+  "existing_private_tmpfs_writer_custody_and_ExitStack_reused": true,
+  "original_pipe_two_observation_commands_only": true,
+  "pre_and_post_dispatch_current_with_same_live_manager": true,
+  "immutable_pending_request_hash_and_result_binding": true,
+  "timeout_keeps_same_pending_reply_without_resend": true,
+  "post_ACK_revocation_refuses_success_without_undo": true,
+  "partial_failure_retains_private_files_and_closes_owned_FDs": true,
+  "remaining": [
+    "Fresh actual same primary daemon/Node/user/source/S1 terminal Raw/archive/headACK/loss/retransmission/restart/current acceptance after updated official package and current scope checks",
+    "Qualified exact580 complete allocation/backing/firmware/independent end/fence composite",
+    "Existing central nonzero GPU/LWS settlement and supported multinode training/inference",
+    "Same P2 offline/TLS/separate-role API/CLI/worker journeys/recovery; fixed P3/RC/full regression"
+  ]
+}

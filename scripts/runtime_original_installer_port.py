@@ -13,7 +13,7 @@ import time
 
 from gpu_platform_agent.runtime_gpu_host_plan import identity
 from gpu_platform_agent.strict_json import decode_json
-from gpu_platform_evidence import canonical
+from gpu_platform_evidence import canonical, digest
 
 
 def check(value):
@@ -38,6 +38,7 @@ class OriginalInstallerPort:
         self.close_attempted = False
         self.closed_info = None
         self.transport_rejected = False
+        self.pending_observation = None
 
     def _policy(self):
         return (
@@ -100,6 +101,15 @@ class OriginalInstallerPort:
             else:
                 check("failed" not in answer)
                 self._validate_answer(operation, answer)
+                if operation == "observation":
+                    from gpu_platform_agent.runtime_control_transport import result_valid
+
+                    check(type(self.pending_observation) is bytes)
+                    request = decode_json(
+                        self.pending_observation, "original observation reference"
+                    )
+                    check(answer["request_sha256"] == digest(request))
+                    result_valid(answer["result"], request)
         except TimeoutError:
             raise  # partial bytes and the same pending request remain recoverable
         except Exception:
@@ -108,6 +118,7 @@ class OriginalInstallerPort:
             self.transport_rejected = True
             raise
         self.pending = None  # only an exact validated response consumes this request
+        self.pending_observation = None
         if answer.get("failed") is True:
             raise ValueError("OriginalInstallerOperationRejected")
         if operation == "close":
@@ -142,6 +153,8 @@ class OriginalInstallerPort:
             )
         elif operation == "observe-frontend":
             check(type(answer.get("original_child_exited")) is bool)
+        elif operation == "observation":
+            check(type(answer.get("request_sha256")) is str and type(answer.get("result")) is dict)
         elif operation == "stop":
             check(answer.get("original_child_exited") is True)
         elif operation in {"restore", "restore-ready"}:
@@ -233,6 +246,20 @@ class OriginalInstallerPort:
         answer = self._call("observe-frontend")
         check(type(answer.get("original_child_exited")) is bool)
         return answer
+
+    def observation(self, request):
+        """Two fixed original observation operations; no retry or authority.
+
+        A timeout retains this SAME reference and pending response. A failed
+        reply does not imply no Raw/ACK commit. Reconcile the original journal.
+        """
+        from scripts.runtime_original_native_frame import observation_request
+
+        self._owner()
+        check(self.pending is None)
+        request = observation_request(request)
+        self.pending_observation = canonical(request)
+        return self._call("observation", request=request)
 
     def stop(self):
         answer = self._once("stop")

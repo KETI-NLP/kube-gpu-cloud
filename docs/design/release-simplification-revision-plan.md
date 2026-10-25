@@ -1,6 +1,14 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
-## v0.829 후속 현재 — 공식 설치의 관측 FD 전달과 정리 경쟁 보정
+## v0.829 후속 현재 — 기존 primary/pipe로 관측 입력과 명령 연결
+
+[구현·검증·미완료](observation-primary-frame.md) · [검증](../evidence/observation-primary-frame-2026-10-25.json).
+
+별도 runner/전달기를 만들지 않고 공식 private bootstrap 입력·tmpfs writer/custody·원래 pipe와 기존 TLS/Node 제어기를 재사용했다. 선택 입력일 때 loopback 임시 포트만 열며 종료 원문/중앙 전송 두 명령·전후 current·같은 pending 응답을 유지한다. 새 외부 endpoint 선택/키 발급/source/센서/회계/SQL·Ready/자격 정리 gate는0이다.
+
+제품4/TEST3 변경·같은4334 SHA·12전체파일319수집/실행/통과(신규34)·정적검사·새/tmpPG2/잔여0·감사52참조다. 중간 AST 기대값1실패는 별도 보존·가산0이다. 로컬 TLS/Node/S1/API/ACK 양성·root/host/GPU 인가는 TEST·완전 root frame/실제 cluster/설치·전수0·미배포다. 다음 필수는 갱신 공식 설치물의 실제 primary/daemon/Node/user/source/S1과 적격 exact580 physical composite·중앙 비영GPU/LWS/다중노드→동일P2/P3/RC·최종전수다. 완료 actual64/공급/반입/CAS·ALL/reset 반복으로 대체하지 않으며 첫 배포판 미완료다.
+
+## v0.829 후속 이력 — 공식 설치의 관측 FD 전달과 정리 경쟁 보정
 
 [구현·검증·미완료](observation-installer-handoff.md) · [검증](../evidence/observation-installer-handoff-2026-10-25.json).
 

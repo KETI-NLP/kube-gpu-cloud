@@ -15,7 +15,7 @@ from gpu_platform_agent.runtime_cri_peer import ShimIdentity
 from scripts.runtime_original_installer_port import OriginalInstallerPort
 
 PEER = """
-import json,sys,time
+import json,sys,time,hashlib
 mode=sys.argv[1]
 sys.stdout.buffer.write(b'TEST-PipeReady\\n');sys.stdout.buffer.flush()
 if mode=='no-read':time.sleep(60)
@@ -30,6 +30,14 @@ for line in sys.stdin:
  if op=='activate':answer.update(exit_code=0)
  if op=='observe-activation':answer.update(transition=dict(original_process_exited=True))
  if op=='start':answer.update(native_ready=False,original_FD_metadata={})
+ if op=='observation':
+  request=packet['request']
+  result=dict(target_sha256=request['target_sha256'],operation=request['operation'],native_invoked=False,sessions=1,retained=2,delivered=2)
+  result.update({key:False for key in ['allocation_authority_verified','independent_deadline_verified','physical_release_verified','settlement_authorized','accounting_eligible','release_verified','execution_enabled']})
+  answer.update(request_sha256=hashlib.sha256(json.dumps(request,sort_keys=True,separators=(',',':')).encode()).hexdigest(),result=result)
+  if mode=='observation-binding':answer['request_sha256']='e'*64
+  if mode=='observation-target':result['target_sha256']='e'*64
+  if mode=='observation-authority':result['release_verified']=True
  if op in {'observe-frontend','stop'}:answer.update(original_child_exited=True)
  if op in {'restore','restore-ready'}:answer.update(transition={})
  if op=='close':answer.update(original_frame_closed=True,no_runtime_attempt=True,restored_ready_checked=False)
@@ -124,6 +132,60 @@ def test_same_original_pipe_sequence_retains_followup_and_caller_owns_terminal(f
     assert port.observe_closed() == closed
     with pytest.raises(ValueError):
         port.current()
+
+
+def test_observation_reply_is_bound_to_original_request_and_can_repeat_known_metadata(factory):
+    port, _ = factory()
+    request = dict(operation="observation-flush", target_sha256="a" * 64, custody_sha256="b" * 64)
+    for _ in range(2):
+        answer = port.observation(request)
+        assert answer["result"]["native_invoked"] is False
+        assert answer["result"]["release_verified"] is False
+        assert port.pending is port.pending_observation is None
+    port.close()
+
+
+@pytest.mark.parametrize(
+    "mode", ["observation-binding", "observation-target", "observation-authority"]
+)
+def test_observation_wrong_reference_or_positive_authority_poison_same_transport(factory, mode):
+    port, child = factory(mode)
+    request = dict(operation="observation-flush", target_sha256="a" * 64, custody_sha256="b" * 64)
+    with pytest.raises(ValueError):
+        port.observation(request)
+    assert (
+        port.transport_rejected
+        and port.pending == "observation"
+        and port.pending_observation is not None
+    )
+    assert child.poll() is None
+    with pytest.raises(ValueError):
+        port.current()
+
+
+@pytest.mark.parametrize("operation", ["create", "delete", "release-fence"])
+def test_observation_cannot_write_native_operation_to_original_pipe(factory, operation):
+    port, _ = factory()
+    with pytest.raises(ValueError):
+        port.observation(dict(operation=operation, target_sha256="a" * 64, custody_sha256="b" * 64))
+    assert port.pending is port.pending_observation is None
+    port.close()
+
+
+def test_observation_timeout_retains_detached_reference_and_receives_same_late_reply(factory):
+    port, _ = factory("delay", timeout=0.03)
+    request = dict(operation="observation-flush", target_sha256="a" * 64, custody_sha256="b" * 64)
+    with pytest.raises(TimeoutError):
+        port.observation(request)
+    expected = port.pending_observation
+    request["target_sha256"] = "c" * 64
+    with pytest.raises(ValueError):
+        port.observation(request)
+    assert port.pending_observation == expected
+    time.sleep(0.2)
+    answer = port.receive_pending()
+    assert answer["result"]["target_sha256"] == "a" * 64
+    assert port.pending is port.pending_observation is None
 
 
 def test_observation_timeout_keeps_original_pending_request_and_repolls_same_handle(factory):

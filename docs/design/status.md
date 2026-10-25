@@ -1,4 +1,14 @@
-# v0.829 후속 현재 — 공식 관측 FD/TLS handoff·시작/정리 경쟁 보정
+# v0.829 후속 현재 — 원래 primary 관측 입력·명령 연결
+
+[구현·실패 이력·다음 개발/시험](observation-primary-frame.md) · [검증](../evidence/observation-primary-frame-2026-10-25.json).
+
+공식 primary의 비공개 TLS 입력→기존 tmpfs writer/custody→고정 loopback 임시 listener→동일 daemon/첫 Node 전달과 원래 pipe의 종료 원문/중앙 전송 두 명령을 연결했다. 요청 SHA·결과/false 권위 결속·같은 pending 응답 보존과 전후 현재성을 유지한다. 새 외부 interface/port 선택·자격 발급/source/센서/회계/SQL·정리 권한 조건은0이다.
+
+같은4334 SHA·12전체파일 **319수집/319실행/319통과(신규34)**·957phase·원래exit0/0·정적검사·새/tmpPG2/잔여0·감사52참조다. 예비65·중간69/249통과·정적 기대값1실패는 별도 보존·최종 가산0이다. 로컬 TLS/Node/S1/API/ACK 양성이며 root/host/GPU 인가 포트는 TEST다. 완전 root frame/실제 pilot 수용·실제 cluster 읽기/설치/전환·전체전수0·미배포이며 SQL64/lock/원본11/동결45/35DB 유지다.
+
+**다음 P1-O3/R2:** 갱신한 공식 설치물/현재 승인 범위로 같은 실제 primary/daemon/첫 Node/user/source/S1 종료 Raw/archive/headACK·유실/재전송/재시작/current와 적격 exact580 allocation/backing/firmware/독립 end/fence를 fresh actual로 수용한다. 중앙 실제 비영GPU/LWS·지원 다중노드→동일P2 여정/복구→고정P3/RC·최종전수는 필수다. 완료 actual64/공급/반입/CAS·ALL/reset 반복·oldGap/Unknown 우회0이며 **첫 배포판 미완료**다.
+
+# v0.829 후속 이력 — 공식 관측 FD/TLS handoff·시작/정리 경쟁 보정
 
 [구현·실패 이력·다음 개발/시험](observation-installer-handoff.md) · [검증](../evidence/observation-installer-handoff-2026-10-25.json).
 

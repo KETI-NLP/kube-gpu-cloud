@@ -48,6 +48,142 @@ from gpu_platform_agent.systemd_private_manager import PrivateManagerPolicy, Pri
 from gpu_platform_evidence import canonical, digest
 from gpu_platform_evidence.allocation_lifecycle import NodeScope
 
+OBSERVATION_TLS = "gpu-platform-original-installer-observation-tls/v1"
+OBSERVATION_OPERATIONS = frozenset({"rm-history-finish-exited", "observation-flush"})
+
+
+def observation_tls_inputs(value):
+    """Pure private bootstrap material, not certificate issuance or source authority."""
+    from cryptography import x509
+    from cryptography.hazmat.primitives.serialization import Encoding
+    from gpu_platform_evidence.node_observation import sha, shape
+
+    value = json.loads(canonical(value))
+    shape(
+        value,
+        "profile ca_hex server_certificate_hex server_key_hex controller_certificate_hex controller_key_hex server_sha256 peer_sha256 hostname workers",
+    )
+    stage_check(value["profile"] == OBSERVATION_TLS)
+    stage_check(type(value["workers"]) is int and 1 <= value["workers"] <= 32)
+    host = value["hostname"]
+    stage_check(type(host) is str and 0 < len(host) <= 253)
+    stage_check(not any(c.isspace() or c in "/\\\0" for c in host))
+    for name in (
+        "ca",
+        "server_certificate",
+        "server_key",
+        "controller_certificate",
+        "controller_key",
+    ):
+        raw = value[name + "_hex"]
+        stage_check(type(raw) is str and 0 < len(raw) <= 131072)
+        stage_check(bytes.fromhex(raw).hex() == raw)
+    for role, pin in (("server", "server_sha256"), ("controller", "peer_sha256")):
+        sha(value[pin])
+        cert = x509.load_pem_x509_certificate(bytes.fromhex(value[role + "_certificate_hex"]))
+        stage_check(hashlib.sha256(cert.public_bytes(Encoding.DER)).hexdigest() == value[pin])
+    return value
+
+
+def observation_request(value):
+    from gpu_platform_agent.runtime_control_transport import REQUEST_LIMIT, request_valid
+
+    value = json.loads(canonical(value))
+    request_valid(value)
+    stage_check(
+        value["operation"] in OBSERVATION_OPERATIONS and len(canonical(value)) <= REQUEST_LIMIT
+    )
+    return value
+
+
+def bind_original_observation(execution, tls, *, stage, write, stack, custody, current):
+    """Same private frame: opt-in loopback only, exact TLS, existing client/owner.
+
+    No default grant/provider, external address, certificate/source issuance or
+    accounting. The original stack retains partial files/FDs before any effect.
+    """
+    from gpu_platform_agent.runtime_control_transport import RuntimeControlClient
+    from gpu_platform_agent.runtime_gsp_origin import opt_in
+    from gpu_platform_agent.runtime_observation_lifetime import (
+        PROFILE,
+        _context,
+        retain_installation,
+    )
+    from gpu_platform_agent.runtime_rm_history_capture import CLIENT_STORAGE_PROFILE
+    from gpu_platform_agent.scoped_runc import path_parts
+
+    value = json.loads(canonical(execution))
+    stage_check("observation_control" not in value)
+    if tls is None:
+        return value, None, None
+    tls = observation_tls_inputs(tls)
+    stage_check(opt_in(value) and "gsp_observer" in value)
+    stage_check(value.get("rm_history_observation") == CLIENT_STORAGE_PROFILE)
+    path_parts(str(stage))
+    stage_check(type(stack) is ExitStack and callable(write) and callable(current))
+    stage_check(current() is None)
+    files = {}
+    for name in (
+        "ca",
+        "server_certificate",
+        "server_key",
+        "controller_certificate",
+        "controller_key",
+    ):
+        leaf = "observation-" + name + ".pem"
+        raw = bytes.fromhex(tls[name + "_hex"])
+        write(leaf, raw)  # Existing tmpfs dirfd/O_EXCL/fsync/current writer.
+        files[name] = dict(path=str(Path(stage) / leaf), sha256=hashlib.sha256(raw).hexdigest())
+        stage_check(current() is None)
+    client_files = dict(
+        ca=files["ca"], certificate=files["controller_certificate"], key=files["controller_key"]
+    )
+    for declared in client_files.values():
+        stage_check(
+            hashlib.sha256(custody.retain(declared["path"], 65536)).hexdigest()
+            == declared["sha256"]
+        )
+    client_context = _context(client_files, server=False)
+    # Reject either key/certificate mismatch before exposing even loopback.
+    _context(dict(ca=files["ca"], certificate=files["server_certificate"], key=files["server_key"]))
+    listener = stack.enter_context(socket.socket(socket.AF_INET, socket.SOCK_STREAM))
+    stage_check(current() is None)
+    listener.bind(("127.0.0.1", 0))  # Never a caller-selected external interface/port.
+    listener.listen(8)
+    listener.setblocking(False)
+    info = os.fstat(listener.fileno())
+    value["observation_control"] = dict(
+        profile=PROFILE,
+        listener=dict(
+            fd=listener.fileno(),
+            device=info.st_dev,
+            inode=info.st_ino,
+            address=list(listener.getsockname()),
+        ),
+        ca=files["ca"],
+        certificate=files["server_certificate"],
+        key=files["server_key"],
+        peer_sha256=tls["peer_sha256"],
+        workers=tls["workers"],
+    )
+    retained = retain_installation(stack, value, custody)
+    client = RuntimeControlClient(
+        listener.getsockname(), tls["hostname"], tls["server_sha256"], client_context
+    )
+    stage_check(current() is None)
+    return value, client, retained
+
+
+def dispatch_original_observation(client, request, current):
+    from gpu_platform_agent.runtime_control_transport import RuntimeControlClient, result_valid
+
+    request = observation_request(request)
+    stage_check(type(client) is RuntimeControlClient and callable(current) and current() is None)
+    result = client.dispatch(request)
+    stage_check(current() is None)  # Failure cannot undo committed Raw/ACK or grant release.
+    result_valid(result, request)
+    return dict(request_sha256=digest(request), result=result)
+
 
 def bind_original_assets(execution, selected):
     """Bind explicit independent asset selection, not template-prefix guesses.
@@ -483,6 +619,28 @@ def _main(v, stage_fd, stage_pin):
         ]:
             gets.append(dict(path=path, uid=want))
         review_native_access(upstream, v["executor_subject"], checks, gets)
+
+        def current():
+            custody.current()
+            view.current()
+            kubelet.inspect()
+            assert primary_pin(primary) == origin
+            manager_port._current()
+            assert (
+                manager_port.channel is manager_port.original_channel
+                and manager_port.peer is manager_port.original_peer
+                and manager_port.bus is manager_port.original_bus
+            )
+            assert (
+                upstream.request(
+                    "POST",
+                    "/apis/authentication.k8s.io/v1/selfsubjectreviews",
+                    dict(apiVersion="authentication.k8s.io/v1", kind="SelfSubjectReview"),
+                )["status"]["userInfo"]["username"]
+                == v["executor_subject"]
+            )
+            custody.current()
+
         document = v["template"]
         old = Path(document["prefix"])
         document = json.loads(
@@ -507,6 +665,15 @@ def _main(v, stage_fd, stage_pin):
         execution["allocation_plan"]["allocation_id"] = str(uuid4())
         execution = bind_original_assets(execution, x)
         execution = bind_original_release_sources(execution, x["source_inputs"])
+        execution, observation_client, observation = bind_original_observation(
+            execution,
+            v.pop("observation_tls", None),
+            stage=stage,
+            write=write,
+            stack=stack,
+            custody=custody,
+            current=current,
+        )
         document["execution"] = execution
         native_root = prefix / "state/native-runc"
         with opened(str(native_root), directory=True) as existing:
@@ -573,27 +740,6 @@ def _main(v, stage_fd, stage_pin):
             GETs=gets,
             stage=str(stage),
         )
-
-        def current():
-            custody.current()
-            view.current()
-            kubelet.inspect()
-            assert primary_pin(primary) == origin
-            manager_port._current()
-            assert (
-                manager_port.channel is manager_port.original_channel
-                and manager_port.peer is manager_port.original_peer
-                and manager_port.bus is manager_port.original_bus
-            )
-            assert (
-                upstream.request(
-                    "POST",
-                    "/apis/authentication.k8s.io/v1/selfsubjectreviews",
-                    dict(apiVersion="authentication.k8s.io/v1", kind="SelfSubjectReview"),
-                )["status"]["userInfo"]["username"]
-                == v["executor_subject"]
-            )
-            custody.current()
 
         probe_code = v.pop("driver_probe_code")
         probe_namespace: dict[str, Any] = {
@@ -720,6 +866,8 @@ def _main(v, stage_fd, stage_pin):
                     assert set(command) == (
                         {"operation", "member"}
                         if op == "bind"
+                        else {"operation", "request"}
+                        if op == "observation"
                         else {"operation", "identity"}
                         if op in {"start", "restore", "restore-ready"}
                         else {"operation"}
@@ -812,6 +960,31 @@ def _main(v, stage_fd, stage_pin):
                     elif op == "observe-frontend":
                         assert driver is not None
                         answer(op, original_child_exited=driver.observe_frontend())
+                    elif op == "observation":
+                        assert driver is not None and driver.start_attempted
+                        assert observation_client is not None and observation is not None
+
+                        def observation_current(original_driver=driver):
+                            # Owned live frame, not the old kubelet/NewAdmission
+                            # bootstrap after checked route activation.
+                            review_native_access(upstream, v["executor_subject"], checks, gets)
+                            custody.current()
+                            view.current()
+                            manager_port._current()
+                            assert primary_pin(primary) == origin
+                            assert (
+                                original_driver.manager is not None
+                                and not original_driver.manager.observe()
+                            )
+                            original_driver.manager.current()
+                            observation.current()
+
+                        answer(
+                            op,
+                            **dispatch_original_observation(
+                                observation_client, command["request"], observation_current
+                            ),
+                        )
                     elif op == "stop":
                         assert driver is not None
                         answer(op, original_child_exited=driver.stop_frontend())

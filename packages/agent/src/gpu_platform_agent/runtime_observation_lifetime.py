@@ -48,7 +48,7 @@ def inputs(value):
     return value
 
 
-def _context(value):
+def _context(value, *, server=True):
     # Load the exact hash-checked private bytes through sealed FDs, never a
     # second mutable pathname lookup or a temporary plaintext key on disk.
     with ExitStack() as stack:
@@ -59,15 +59,17 @@ def _context(value):
                 raw = file_bytes(fd, 65536)
             check(hashlib.sha256(raw).hexdigest() == declared["sha256"])
             descriptors[name] = stack.enter_context(_sealed_config(raw))
-        context = ssl.SSLContext(ssl.PROTOCOL_TLS_SERVER)
+        check(type(server) is bool)
+        context = ssl.SSLContext(ssl.PROTOCOL_TLS_SERVER if server else ssl.PROTOCOL_TLS_CLIENT)
         context.minimum_version = ssl.TLSVersion.TLSv1_3
         context.verify_mode = ssl.CERT_REQUIRED
-        context.num_tickets = 0
+        if server:
+            context.num_tickets = 0
         paths = {name: "/proc/self/fd/" + str(fd) for name, fd in descriptors.items()}
         context.load_verify_locations(paths["ca"])
         # An encrypted key is rejected without an interactive password prompt.
         context.load_cert_chain(paths["certificate"], paths["key"], password=lambda: b"")
-        context_valid(context, server=True)
+        context_valid(context, server=server)
         return context
 
 
