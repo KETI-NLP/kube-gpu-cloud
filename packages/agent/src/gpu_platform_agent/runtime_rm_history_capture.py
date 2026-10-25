@@ -5,6 +5,9 @@ accountant. Decode only after Raw COMMIT. All history remains diagnostic and
 cannot replace complete GPU inventory, independent end/fence or accounting.
 """
 
+import os
+import threading
+from contextlib import ExitStack
 from typing import cast
 from uuid import uuid4
 
@@ -193,6 +196,7 @@ class OriginalRMHistoryCapture(OriginalGSPOriginCapture):
         self.last_client_storage = None  # Same Raw/Root graph; never physical retirement.
         self.user_window_pin = self.user_holder = None
         self._retained_decode = None  # Same-owner object graph, never recovered authority.
+        self._exited_attempt = self._retaining_exited = None
         super().__init__(capture)
 
     def __repr__(self):
@@ -398,13 +402,7 @@ class OriginalRMHistoryCapture(OriginalGSPOriginCapture):
         from gpu_platform_evidence import canonical
 
         self._current()
-        process_windows.window(value)
-        check(
-            self.MODE in process_windows.WINDOW_PROFILES
-            and value["mode"] == self.MODE
-            and value["profile"] == process_windows.WINDOW_PROFILES[self.MODE]
-            and self.user_window_pin == canonical(value)
-        )
+        self._check_window(value)
         self.check_user_holder(reader)
         assert self.user_holder is not None
         state, held = self.recorder.capture._process_custody(reader)
@@ -424,6 +422,107 @@ class OriginalRMHistoryCapture(OriginalGSPOriginCapture):
                 check(now["origin_task"] == value["origin_task"])
         held.inspect()
         self._current()
+
+    def _check_window(self, value):
+        from gpu_platform_evidence import canonical
+
+        process_windows.window(value)
+        check(
+            self.MODE in process_windows.WINDOW_PROFILES
+            and value["mode"] == self.MODE
+            and value["profile"] == process_windows.WINDOW_PROFILES[self.MODE]
+            and self.user_window_pin == canonical(value)
+        )
+
+    def _check_exited_window(self, reader, value):
+        from gpu_platform_evidence import canonical
+
+        from gpu_platform_agent.runtime_sandbox_process import (
+            OriginalNativeCurrentReader,
+            SandboxProcessCustody,
+        )
+
+        self._exited_current()
+        self._check_window(value)
+        self.check_user_holder(reader)
+        check(type(reader) is OriginalNativeCurrentReader)
+        reader._check()
+        r = self.recorder
+        check(reader.authority is r.authority and reader.native is r.capture.node.handler.native)
+        state, held = r.journal.state(), reader.custody
+        check(type(held) is SandboxProcessCustody)
+        check(state["operations"]["create"]["process_observation_required"] is True)
+        check(held.original.record() == state["gpu_process"])
+        check(self.user_holder == (reader, held, canonical(state["gpu_process"])))
+        check(held.observe_state() == "Exited")
+        try:
+            reader._base(r.target, "state")
+        except BaseException:
+            self._lose_exited_scope()
+            raise
+        self._exited_current()
+        check(held.observe_state() == "Exited")
+
+    def _lose_exited_scope(self):
+        # Sticky BEFORE uncertain End admission; restoring permissions cannot
+        # turn an already observed loss into continuous diagnostic custody.
+        self.recorder._scope_lost(self.MODE)
+        self._finish("ScopeLost")  # Local original FDs close before signed I/O.
+
+    def _exited_current(self):
+        try:
+            self._current()
+        except BaseException:
+            self._lose_exited_scope()
+            raise
+
+    def _check_decoding_window(self, reader, value):
+        if self._retaining_exited is None:
+            self.check_process_window(reader, value, live_window=False)
+        else:
+            check(self._retaining_exited == (os.getpid(), threading.get_ident()))
+            check(self._exited_attempt == (self.user_holder, self.user_window_pin))
+            self._check_exited_window(reader, value)
+
+    @closed
+    def retain_exited(self, *, expected_head):
+        """Explicit mode41 terminal sampling; no live-error fallback or authority.
+
+        Requires the original Create cut, pidfd and still-held cgroup. No new
+        holder may adopt an old Read/Raw. An uncertain COMMIT can replay only
+        this same attempt, using the existing one-shot journal path.
+        """
+        self._owned()  # BEFORE inherited locks in a fork/foreign thread.
+        check(self.started and not self.closed)
+        check(self.MODE == contract.CLIENT_STORAGE_MODE)
+        r = self.recorder
+        with r.owner.metadata, ExitStack() as lease:
+            try:
+                lease.enter_context(r.authority.lease(r.target, "state"))
+                self._current()
+            except BaseException:
+                self._lose_exited_scope()
+                raise
+            check(self._retaining_exited is None)
+            if self._retained_decode is not None:
+                check(self._exited_attempt is not None)  # Never relabel a live decode.
+                return self.retain(expected_head=expected_head)  # Metadata replay only.
+            if self._exited_attempt is None:
+                r._cas(expected_head)  # Stale callers do not inspect/consume/close custody.
+                entry = r._entry(self.MODE)
+                check(entry is not None and "ready" in entry)
+                check(not any(k in entry for k in ("read", "raw", "end")))
+            check(self.user_holder is not None)
+            bound = r.journal.state()["gpu_driver_process"]
+            self._check_exited_window(r.authority.gpu_native_reader, bound["task_window"])
+            if self._exited_attempt is None:
+                self._exited_attempt = self.user_holder, self.user_window_pin
+            check(self._exited_attempt == (self.user_holder, self.user_window_pin))
+            self._retaining_exited = os.getpid(), threading.get_ident()
+            try:
+                return self.retain(expected_head=expected_head)
+            finally:
+                self._retaining_exited = None
 
     def _retain_task_result(self, combined):
         """Same committed derived lineage and ORIGINAL held-user cut only.
@@ -453,7 +552,7 @@ class OriginalRMHistoryCapture(OriginalGSPOriginCapture):
             from gpu_platform_agent.runtime_rm_user_tasks import select
 
             reader = r.authority.gpu_native_reader
-            self.check_process_window(reader, bound["task_window"], live_window=False)
+            self._check_decoding_window(reader, bound["task_window"])
             view = select(
                 combined,
                 bound["task_window"],
@@ -488,7 +587,7 @@ class OriginalRMHistoryCapture(OriginalGSPOriginCapture):
                     else {}
                 ),
             )
-            self.check_process_window(reader, bound["task_window"], live_window=False)
+            self._check_decoding_window(reader, bound["task_window"])
             self.last_user_task_view = view
 
     def _decoded_views(self):
@@ -515,6 +614,9 @@ class OriginalRMHistoryCapture(OriginalGSPOriginCapture):
 
     @closed
     def retain(self, *, expected_head):
+        self._owned()
+        if self._exited_attempt is not None and self._retained_decode is None:
+            check(self._retaining_exited == (os.getpid(), threading.get_ident()))
         # Let the inherited path distinguish stale CAS / uncertain Raw COMMIT
         # BEFORE semantic checks. Only a fully committed Raw reaches us below.
         value = super().retain(expected_head=expected_head)

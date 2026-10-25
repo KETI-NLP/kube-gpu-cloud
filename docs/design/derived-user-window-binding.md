@@ -74,6 +74,10 @@ cut이 없는 기존 파생 진단의 명시 typed 결과는 유지하되 공통
 원래 pidfd의 양성 Exited 시험으로 집계하지 않는다. GPU 물리 반환·독립 end/fence는
 별도 적격 증거가 필요하다.
 
+후속 mode41의 [명시 종료 원문 보존](exited-client-storage-retention.md)은 원래 pidfd의
+양성 Exited와 보유 cgroup/current를 사용한다. 이 문서의 기존 기본 live 경로와 과거
+검증 결과는 유지하며, 단순 holder 손실을 종료로 해석하는 변경은 아니다.
+
 사용자 뷰와 모든 provenance의 physical/accounting/전체 FD-VMA·delegation/complete
 inventory 권위는 false다. Core19·기존 중앙 usage/release·원장·Credit·Unknown·호출
 slot을 변경하지 않는다. NVML ALL의 기존 거절과 RM 진단의 물리 승격 금지는 그대로다.

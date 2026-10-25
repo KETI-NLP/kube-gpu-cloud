@@ -1,4 +1,14 @@
-# v0.829 후속 현재 — 모든 backing alias의 저장소 수명 연결 / 실제 backend 잔여
+# v0.829 후속 현재 — 원래 pidfd 종료 뒤 원문 보존 / 실제 backend 잔여
+
+[구현·실패 이력·다음 개발/시험](exited-client-storage-retention.md) · [검증](../evidence/exited-client-storage-retention-2026-10-25.json).
+
+선택된 기존 mode41에 원래 pidfd의 양성 Exited·같은 cgroup/holder/cut/current를 사용하는 명시 종료 수집을 구현했다. 일반 live/Create/Start 검사는 유지하고, 소멸/404를 Exited나 물리 반환으로 추정하지 않는다. 같은 one-shot Raw/S1·archive/headACK·키 없는 복구를 사용하며 새 mode/source/회계/SQL·physical gate 변경0이다. 권한 상실은 원래 ScopeLost와 소유 FD 정리로 유지한다.
+
+8전체파일205수집/실행은 **203통과·2 TEST fork 준비 실패**였다. 제품 SHA는 그대로 두고 TEST 함수1개를 보정한 최종 검증은 **17수집/17실행/17통과**·51phase·원래exit0이다. 최신 소스 전체205통과로 합산하지 않는다. 기존57/93 묶음 exit0·초기/중단/임시 overlay 실패 이력·4310 SHA·감사83참조를 분리 보존했다. 정적검사 통과·새/tmpPG2/잔여0·SQL64/lock/원본11/동결45/35DB 유지다. 실제 cluster/GPU/source/DB/설치/전환·전체전수0이며 제품 수정은 미배포다.
+
+**다음 P1-O3/R2:** 같은 실제 user/source/S1·명시 종료 Raw/archive/headACK/재전송·재시작/current와 적격 exact580 allocation/backing/firmware/end/fence composite를 결합한다. Exited/링크/free-return/ACK를 물리·정산 권위로 올리거나 완료 actual64/공급/설치/CAS·ALL/reset을 반복하지 않는다. 실제 비영GPU/LWS·지원 다중노드→동일P2 공식여정/복구→P3/RC/최종전수는 필수 잔여이며 **첫 배포판 미완료**다.
+
+# v0.829 후속 이력 — 모든 backing alias의 저장소 수명 연결 / 실제 backend 잔여
 
 [구현·실패 이력·다음 개발/시험](client-storage-backing-links.md) · [검증](../evidence/client-storage-backing-links-2026-10-25.json).
 

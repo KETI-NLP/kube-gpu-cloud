@@ -1,6 +1,16 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
-## v0.829 후속 현재 — 전체 backing alias의 저장소 수명 연결
+## v0.829 후속 현재 — 생성/live와 명시 종료 관측의 조건 분리
+
+[구현·검증·남은 조건](exited-client-storage-retention.md) · [검증](../evidence/exited-client-storage-retention-2026-10-25.json).
+
+기존 mode41의 최초 종료 관측이 사용자 init의 live 검사를 요구하던 누락을 보완했다. 원래 pidfd의 양성 Exited와 같은 cgroup/cut/current를 사용하는 명시 경로이며 일반 live/Create/Start는 그대로다. 소멸/404·진단·ACK를 물리 반환/정산 권위로 바꾸지 않고 새 센서/mode/회계기를 추가하지 않았다. 같은 S1/Raw·archive/headACK·재시작과 ScopeLost/소유 FD 정리를 유지한다.
+
+제품3/TEST3 변경·8전체파일205실행203통과/2 TEST fork 준비 실패·제품 SHA 동일 TEST 함수1개 보정 뒤 최종17수집/실행/통과·정적검사 통과다. 서로 다른 TEST 소스를 최신 전체205통과로 합산하지 않는다. 실제 cluster/GPU/source/DB/설치·전환·전체전수0이며 제품은 미배포다.
+
+다음은 같은 P1-O3/R2의 실제 source/S1/current·명시 종료 원문과 적격 exact580 allocation/backing/firmware/end/fence, 기존 중앙 비영GPU/LWS·다중노드→동일P2/P3/RC·최종전수다. 생성 조건을 종료/복구에 잘못 강제하는 결함만 분리하며 physical gate·Unknown/Credit/slot을 완화하지 않는다. 완료 actual64/공급/설치/CAS·ALL/reset을 반복하지 않으며 첫 배포판 미완료다.
+
+## v0.829 후속 이력 — 전체 backing alias의 저장소 수명 연결
 
 [구현·검증·남은 조건](client-storage-backing-links.md) · [검증](../evidence/client-storage-backing-links-2026-10-25.json).
 

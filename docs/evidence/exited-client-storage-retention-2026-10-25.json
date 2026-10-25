@@ -1,0 +1,159 @@
+{
+  "Create_Start_live_gates_preserved": true,
+  "SQL64_lock_original11_frozen45_preserved": true,
+  "actual_cluster_GPU_source_install_or_rollout_operations": 0,
+  "actual_disposable_CPU_pidfd_tests": 15,
+  "baseline": "325b41bacc6424492c0caf2b65c45847c2aba70a",
+  "central_nonzero_hold_unchanged": true,
+  "changed_product_modules": 3,
+  "changed_test_files": 3,
+  "date": "2026-10-25",
+  "earlier": {
+    "TEST_only_fork_overlay": {
+      "collected": 2,
+      "executed": 2,
+      "exit": 0,
+      "failed": 0,
+      "junit_case_seconds": 37.1,
+      "passed": 2,
+      "phases": 6,
+      "wall_seconds": 39.41821503825486
+    },
+    "focus": {
+      "collected": 6,
+      "executed": 6,
+      "exit": 0,
+      "failed": 0,
+      "junit_case_seconds": 142.993,
+      "passed": 6,
+      "phases": 18,
+      "wall_seconds": 145.25745195522904
+    },
+    "interrupted": {
+      "call_failed": 2,
+      "call_passed": 20,
+      "collected": 201,
+      "exit": 1,
+      "reports": 66
+    },
+    "probe": {
+      "collected": 1,
+      "executed": 1,
+      "exit": 1,
+      "failed": 1,
+      "junit_case_seconds": 25.802,
+      "passed": 0,
+      "phases": 3,
+      "wall_seconds": 29.046472188085318
+    },
+    "smoke": {
+      "collected": 19,
+      "executed": 19,
+      "exit": 1,
+      "failed": 2,
+      "junit_case_seconds": 102.574,
+      "passed": 17,
+      "phases": 57,
+      "wall_seconds": 105.01406821422279
+    }
+  },
+  "final_fresh_tmp_postgres_fixtures": 2,
+  "first_release_complete": false,
+  "fixture_residue_pidfiles": 0,
+  "installed907_payload_remains_prior_release": true,
+  "new_mode_wire_source_accounting_or_authority": 0,
+  "no_Read_Raw_adoption": true,
+  "no_live_failure_fallback": true,
+  "original_Raw_archive_ACK_recovery": true,
+  "original_positive_exit_only": true,
+  "preserve35_DB_access": 0,
+  "related": {
+    "final_focused": {
+      "collected": 17,
+      "executed": 17,
+      "exit": 0,
+      "failed": 0,
+      "junit_case_seconds": 37.018,
+      "passed": 17,
+      "phases": 51,
+      "wall_seconds": 39.61661710962653
+    },
+    "latest_source_full205_pass_claim": false,
+    "only_changed_test_path": "tests/test_exited_client_storage_window.py",
+    "product_source_identical": true,
+    "repository_source_identical": false,
+    "results_added_together": false,
+    "whole_file_run": {
+      "collected": 205,
+      "executed": 205,
+      "failed": 2,
+      "groups": {
+        "a": {
+          "collected": 55,
+          "executed": 55,
+          "exit": 1,
+          "failed": 2,
+          "junit_case_seconds": 1008.83,
+          "passed": 53,
+          "phases": 165,
+          "wall_seconds": 1011.6310911308974
+        },
+        "b": {
+          "collected": 57,
+          "executed": 57,
+          "exit": 0,
+          "failed": 0,
+          "junit_case_seconds": 2065.123,
+          "passed": 57,
+          "phases": 171,
+          "wall_seconds": 2067.934039078653
+        },
+        "c": {
+          "collected": 93,
+          "executed": 93,
+          "exit": 0,
+          "failed": 0,
+          "junit_case_seconds": 528.793,
+          "passed": 93,
+          "phases": 279,
+          "wall_seconds": 531.8172682113945
+        }
+      },
+      "passed": 203,
+      "phases": 615,
+      "whole_files": 8
+    }
+  },
+  "schema": "064",
+  "source_sha256": {
+    "packages/agent/src/gpu_platform_agent/runtime_rm_history_capture.py": "030205e2e3fe763dcac66d5a71722d2536e350813c151715bd97a72a414efed7",
+    "packages/agent/src/gpu_platform_agent/runtime_sandbox_process.py": "641481b3b5432da12efd69147b354f06e31003a3da4a35950cd6d7e15676ba1a",
+    "packages/agent/src/gpu_platform_agent/runtime_target_driver.py": "e8d6de4fbd82d60807c6033db5512a642868c641397fc74c5977d5feaac63d14",
+    "tests/test_client_storage_user_window.py": "a45f2c4aeb2360748d5face352a41a461c6ad2890e69ecfedded5ac5bc657621",
+    "tests/test_exited_client_storage_window.py": "6d3f8336d1769f5a03c6f0880f0f1569d0ff9eec284f3058d712a1607af80ef9",
+    "tests/test_original_pidfd_diagnostic.py": "57b74f2cedcad38653ca77ec5bba3faf5ebf8780e68aef1bad8a23a84a26c71d"
+  },
+  "stable_source_files": 4310,
+  "static": {
+    "ruff_files": 6,
+    "mypy_product_files": 3,
+    "checks_passed": true
+  },
+  "synthetic_GPU_cgroup_OCI_input": true,
+  "whole_project_collection_or_execution": 0,
+  "classification": "Local original-pidfd terminal mode41 retention; not physical GPU backend qualification",
+  "audit": {
+    "path": "/tmp/gp-exit-window.ioF8LDBz/audit-result.json",
+    "sha256": "fa548d0e40d46d4c6439893115bd26a6b52642c905505fd871a9a95588f38daf",
+    "references": 83
+  },
+  "failure_explanations": {
+    "smoke": "Prospective TEST cut excluded the storage invocation; product filtering preserved and TEST cut moved before Create.",
+    "probe": "Synthetic Held.inspect raises OSError; fix TEST expectation without changing real live inspection.",
+    "interrupted": "201 collected, only22 calls completed (20 passed/2 failed); verified own pytest interrupted for TEST correction, with pytest tmp_path teardown KeyError retained. Not a completed run.",
+    "whole_file_run": "Fork TEST helper read journal head in the child before invoking the guarded API, waiting on the inherited parent metadata lock. Product guards were not reached. Fix TEST parent head capture and verify history and outer lifecycle PID guards separately.",
+    "candidate": "Temporary TEST-only fork function overlay2 passed; excluded from repository-source pass claims.",
+    "final": "Only one TEST function changed after whole-file run. Final17 uses repository code without overlay and includes both fixed fork cases plus15 actual disposable CPU pidfd cases. Product SHA is identical; not one latest-source205-pass run."
+  },
+  "next_ticket": "P1-O3/R2: qualified exact580 allocation/backing/firmware/end/fence and same actual user/source/S1/archive/headACK/current, then nonzero central GPU/LWS settlement/multinode and same P2/P3/RC"
+}

@@ -279,6 +279,7 @@ class SandboxProcessCustody:
             self.pin = original, self.owner_pid
             self.process = _InitHandle(original.process)
             self.group = CgroupHandle(original.process.cgroup, original.cgroup)
+            self.handles_pin = self.process, self.group
             self.inspect()
         except Exception:
             self.close()
@@ -294,6 +295,27 @@ class SandboxProcessCustody:
         self.process.inspect()
         self.group.inspect()
         self.process.inspect()
+
+    def observe_state(self):
+        """Original pidfd state with the SAME still-held cgroup; diagnostic only.
+
+        This does not restore custody, infer exit from failed live inspection,
+        or permit Start. A deleted/replaced cgroup is not an Exited positive.
+        """
+        try:
+            check((self.original, self.owner_pid) == self.pin and self.owner_pid == os.getpid())
+            check(type(self.process) is _InitHandle and type(self.group) is CgroupHandle)
+            check(self.process is self.handles_pin[0] and self.group is self.handles_pin[1])
+            assert self.process is not None and self.group is not None
+            check(self.process.original == self.original.process)
+            check(self.group.original == self.original.cgroup)
+            state = self.process.observe_state()
+            check(state in {"Live", "Exited"})
+            self.group.inspect()
+            check(self.process.observe_state() == state)
+            return state
+        except Exception:
+            raise SandboxProcessError() from None
 
     def close(self):
         for name in ("process", "group"):

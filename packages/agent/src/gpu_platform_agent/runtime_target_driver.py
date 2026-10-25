@@ -809,6 +809,19 @@ class OriginalTargetDriverLifecycle:
             self.relay_gsp_origin()  # SAME S1/outbox includes both diagnostic modes.
         return result
 
+    def retain_exited_rm_history(self, *, expected_head):
+        """Explicit original pidfd-exit observation, never Close/fence/return."""
+        from gpu_platform_agent.runtime_rm_history_capture import OriginalRMHistoryCapture
+
+        check(os.getpid() == self.pid and self.rm_history is self.rm_history_pin)
+        check(type(self.rm_history) is OriginalRMHistoryCapture)
+        assert self.rm_history is not None
+        check(self.rm_history.recorder.capture is self)
+        result = self.rm_history.retain_exited(expected_head=expected_head)
+        if self.gsp_relay is not None:
+            self.relay_gsp_origin()
+        return result
+
     def close(self):
         check(os.getpid() == self.pid)
         check(self.threaded is self.threaded_pin)

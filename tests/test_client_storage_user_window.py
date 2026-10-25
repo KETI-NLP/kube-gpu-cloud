@@ -180,6 +180,10 @@ def test_inherited_capture_and_new_instance_cannot_recover_parent_typed_authorit
 def test_same_held_user_S1_API_head_ACK_lost_reply_keyless_recovery_no_settlement(
     window, h, submit, tmp_path, monkeypatch
 ):
+    storage_delivery(window, h, submit, tmp_path, monkeypatch)
+
+
+def storage_delivery(window, h, submit, tmp_path, monkeypatch, *, retain_raw=None):
     from conftest import query
     from gpu_platform.adapters.observation_archive_store import LocalObservationArchive
     from gpu_platform.application.scheduler import Scheduler
@@ -213,7 +217,11 @@ def test_same_held_user_S1_API_head_ACK_lost_reply_keyless_recovery_no_settlemen
     # effects; a post-Create binding must not retrofit another source policy.
     invoke(window, "create")
     invoke(window, "start")
-    raw = capture.retain(expected_head=recorder.journal.state()["head"])
+    raw = (
+        capture.retain(expected_head=recorder.journal.state()["head"])
+        if retain_raw is None
+        else retain_raw()
+    )
     view, observed = capture.last_user_task_view, capture.last_client_storage
     assert view.client_storage[0] is observed.storage[0]
     assert len(view.backing_storage) == len(view.backing_observations)

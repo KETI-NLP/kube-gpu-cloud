@@ -1,6 +1,14 @@
 # GPT-5.6-Sol High 개발 인계서
 
-## v0.829 후속 현재 — 전체 backing alias의 저장소 수명 연결
+## v0.829 후속 현재 — 원래 pidfd 종료 뒤 원문 보존
+
+[최신 구현·실패 이력·다음 티켓](../../design/exited-client-storage-retention.md) · [검증](../../evidence/exited-client-storage-retention-2026-10-25.json).
+
+기존 mode41에 같은 원래 holder/cgroup·양성 pidfd Exited·Create cut/current의 명시 종료 수집을 추가했다. 일반 live/Create/Start와 물리·회계 경계는 그대로다. 8전체파일205실행은203통과·2 TEST fork 준비 오류였고, 제품 SHA 동일·TEST 함수1개 보정 후 최종17수집/실행/통과·원래exit0이다. 최신 소스 전체205통과로 합산하지 않는다. 실패/중단/임시 overlay·감사83참조·새/tmpPG2/잔여0·정적검사·보존 경계를 기록했다. 실제 cluster/GPU/source/DB/설치/전환·전수0·제품 미배포다.
+
+다음은 P1-O3/R2의 같은 실제 user/source/S1·종료 Raw/headACK/current/재시작과 적격 allocation/backing/firmware/end/fence 결합, 기존 중앙 실제 비영GPU/LWS·다중노드→동일P2/P3/RC·최종전수다. Exited를 GPU 반환으로 승격하거나 완료 probe/공급/설치/CAS·ALL/reset을 반복하지 않는다. 첫 배포판 미완료다.
+
+## v0.829 후속 이력 — 전체 backing alias의 저장소 수명 연결
 
 [최신 구현·실패 이력·다음 티켓](../../design/client-storage-backing-links.md) · [검증](../../evidence/client-storage-backing-links-2026-10-25.json).
 

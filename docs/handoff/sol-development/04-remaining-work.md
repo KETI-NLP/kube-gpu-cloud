@@ -1,6 +1,16 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
-## v0.829 후속 현재 — 전체 backing alias와 저장소 수명 연결
+## v0.829 후속 현재 — 원래 pidfd 종료 뒤 mode41 원문 보존
+
+[구현·시험·다음 조건](../../design/exited-client-storage-retention.md) · [검증](../../evidence/exited-client-storage-retention-2026-10-25.json).
+
+P1-O3/R2의 최초 종료 관측을 명시 경로로 보완했다. 같은 원래 pidfd/보유 cgroup·Create cut·source/current를 확인하고 기존 S1/Raw·archive/headACK를 사용한다. live 실패/소멸을 종료로 바꾸거나 새 holder로 Read/Raw를 채택하지 않는다. Create/Start·Unknown/Credit/slot·physical gate는 유지하며 새 mode/source/회계/SQL은0이다.
+
+8전체파일205수집/실행은203통과·2 TEST fork 준비 실패다. 제품 SHA 동일·TEST 함수1개 보정 뒤 최종17수집/실행/통과·51phase·원래exit0·정적검사 통과다. 최신 소스 전체205통과로 합산하지 않는다. 초기/중단/임시 overlay를 분리 보존했고 새/tmpPG2/잔여0·감사83참조·보존35DB/SQL64/lock/원본11/동결45 유지다. 실제 cluster/GPU/source/DB/설치/전환·전체전수0·제품 미배포다.
+
+**다음 개발·시험:** 같은 실제 user/source/S1의 실행 전 관측과 명시 종료 Raw/archive/headACK·유실/재전송/재시작/current를 적격 exact580 allocation/backing/공유·위임/지연/firmware·독립 end/fence에 결합한다. Exited/진단 링크/free-return을 권위로 승격하지 않는다. 기존 중앙 실제 비영GPU/LWS·지원 다중노드→동일P2 공식여정/복구→고정P3/RC·최종전수는 필수다. 새 선택 probe·완료 actual64/공급/설치/CAS·ALL/reset 반복·oldGap/Unknown 우회0을 유지하며 첫 배포판 미완료다.
+
+## v0.829 후속 이력 — 전체 backing alias와 저장소 수명 연결
 
 [구현·시험·다음 조건](../../design/client-storage-backing-links.md) · [검증](../../evidence/client-storage-backing-links-2026-10-25.json).
 

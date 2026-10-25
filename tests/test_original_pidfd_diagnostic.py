@@ -4,6 +4,7 @@ import os
 import select
 import subprocess
 from dataclasses import replace
+from types import SimpleNamespace
 
 import pytest
 from gpu_platform_agent import runtime_sandbox_process as p
@@ -124,3 +125,51 @@ def test_fork_cannot_observe_original_parent_handle():
         finally:
             process.terminate()
             process.wait(timeout=3)
+
+
+@pytest.mark.parametrize("fault", [None, "group", "replacement", "owner", "transition"])
+def test_custody_observation_keeps_actual_pidfd_and_TEST_cgroup(monkeypatch, fault):
+    # Real disposable child and pidfd. The cgroup is an explicit TEST port,
+    # not a native sandbox, actual GPU or independent End/fence proof.
+    with child() as process:
+        try:
+            identity = p.NativeProcessIdentity.inspect_kernel(process.pid)
+            with p._InitHandle(identity) as held:
+                original_group = p.CgroupIdentity(1, 2, 0, 0, 0o40755)
+
+                class Group:
+                    original = original_group
+
+                    def inspect(self):
+                        if fault == "group":
+                            raise PermissionError()
+                        if fault == "transition" and process.poll() is None:
+                            process.terminate()
+                            process.wait(timeout=3)
+                        return self.original
+
+                monkeypatch.setattr(p, "CgroupHandle", Group)
+                custody = p.SandboxProcessCustody.__new__(p.SandboxProcessCustody)
+                custody.original = SimpleNamespace(process=identity, cgroup=original_group)
+                custody.owner_pid = os.getpid()
+                custody.pin = custody.original, custody.owner_pid
+                custody.process, custody.group = held, Group()
+                custody.handles_pin = custody.process, custody.group
+                if fault == "replacement":
+                    custody.group = Group()
+                elif fault == "owner":
+                    custody.owner_pid = -1
+                if fault is not None:
+                    with pytest.raises(p.SandboxProcessError):
+                        custody.observe_state()
+                else:
+                    assert custody.observe_state() == "Live"
+                    process.terminate()
+                    process.wait(timeout=3)
+                    assert custody.observe_state() == "Exited"
+                    with pytest.raises(p.SandboxProcessError):
+                        custody.inspect()
+        finally:
+            if process.poll() is None:
+                process.terminate()
+                process.wait(timeout=3)
