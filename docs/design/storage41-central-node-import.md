@@ -1,5 +1,7 @@
 # 최신907 중앙 이미지의 workstation1 반입·CPU 수용
 
+후속 [실제 중앙4개 CAS·DB149 전후 보존·설치907/역할/TLS 수용](storage41-central-runtime-rollout.md)도 완료했다. 아래 중앙9b591ea4/CAS0과 다음전환 계획은 반입 시점 이력이다. 새 current는 후속 완료parent이며, 완료한 반입/전환을 다시 실행하지 않는다.
+
 2026-10-25 · 개발v0.829 후속/schema064 · 기준 `854365c9`.
 [검증](../evidence/storage41-central-node-import-2026-10-25.json) · [현재 상태](status.md) ·
 [기존 공급물](release-storage-offline-supply.md) · [완료 ARM 비활성 설치](storage41-arm-inactive-install.md).

@@ -1,6 +1,18 @@
 # 06 — 환경·보존·실제 시험·장애 복구 인계
 
-## v0.829 후속 현재 — 최신907 중앙 node 반입·CPU 수용 / 실제 중앙 CAS·GPU 여정 잔여
+## v0.829 후속 현재 — 최신907 중앙4개 CAS·DB149 보존 수용 / 실제 source·GPU 잔여
+
+[실제 전환·보존·새 current·다음 개발/시험](../../design/storage41-central-runtime-rollout.md) · [검증](../../evidence/storage41-central-runtime-rollout-2026-10-25.json).
+
+공식 prepare-live→dry-run→공용 Secret1+기존 Deployment4 CAS5→Ready/replay로 **실제 중앙4개를907/76e777a8로 전환**했다. 새Pod4/실행7·init7의 정확ID/restart0·새4역할 자기DSN/PID1·API TLS1.3 health2·설치51모듈/전체907SHA/41frame 선언/FD복귀를 수용했다. 실제DB149 객체의 전후 snapshot·테이블/sequence·원장·Credit·Unknown/graph·역할·명령 fingerprint는 동일하고 전환전 대기명령0이다. migrate/bootstrap/GRANT·source/키/GPU/host/RBAC 변경0이다.
+
+새 current parent는 /tmp/gp-storage-rollout.2UZi4Sng/live-plan/plan.private.json, plan fdfa7ba3…681ed44/head810f4fa8…c8ddb4다. 옛64cea37b/3771f9d5는 보존 이력이지 새live current guard가 아니다. 최초apply의 Readyfalse를 완료로 추정하지 않고 같은전환을관측해 공식Ready를기록했으며 replay 추가CAS0이다. 기존Deployment UID·OIDC·비release/reader 자격·옛parent 보존이다.
+
+같은4301 SHA·5전체파일 **324수집/324실행/324통과**·972phase·원래exit0·경고2·초기실패0이다. 실제943명령/943 exit0·감사1042참조·새/tmpPG fixture1/잔여pidfile0·제품/scripts/tests/SQL/lock 변경0·전체전수0·원본11/동결45/보존35DB·역사Raw/Gap/Unknown/Credit/slot 보존이다. 정상전환/역할·CPU 선언을 실제GPU/정산·전체P2/RC로 올리지 않는다.
+
+**다음 P1-O3/R2:** 완료한 최신907 공급/ARM설치/반입/CPU/CAS/DB보존/actual64를 반복하지 않고 새current로 같은 실제 user/source/epoch/holder 실행 전 S1/Raw/archive/headACK/유실·재전송·재시작/current와 적격 exact580 allocation/backing/end/fence를 닫는다. 기존 중앙 실제 비영GPU/LWS·지원 다중노드→같은P2 공식여정/복구→고정P3/RC 최종전수는 필수 잔여이며 **첫 배포판 미완료**다.
+
+## v0.829 후속 이력 — 최신907 중앙 node 반입·CPU 수용 / 당시 실제 중앙 CAS·GPU 여정 잔여
 
 [실제 반입·보존·실패 이력·다음 개발/시험](../../design/storage41-central-node-import.md) · [검증](../../evidence/storage41-central-node-import-2026-10-25.json).
 
