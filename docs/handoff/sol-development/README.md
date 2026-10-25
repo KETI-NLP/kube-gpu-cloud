@@ -1,6 +1,16 @@
 # GPT-5.6-Sol High 개발 인계서
 
-## v0.829 후속 현재 — 최신907·23모듈 전달물 보정 / 실제64 범위 확인 대기
+## v0.829 후속 현재 — Spark 실제 비활성64 단회 통과 / P1 물리 backend·사용자 수용 잔여
+
+[Spark 실제 단회 검증·실패 이력·다음 개발/시험](../../design/client-storage-actual64.md) · [검증](../../evidence/client-storage-actual64-2026-10-25.json).
+
+승인된 최신23모듈의 고정 원문으로 사전 읽기1회와 **새 비활성64link1회가 실제 Spark에서 통과**했다. 전후 subject/namespace·node/helper UID/boot/spec/image/권한·기존897 설치물 보존,64 ID/tag·miss0·비활성 guard·자기 전체 FD303개 정리/원래 집합 복귀를 확인했다. 총32명령/32 exit0·원격 exec2이며 arm/표본/GPU/source/DB/설치·노드 변경0이다. synthetic scope이며 물리/정산 권위가 아니다.
+
+관련10전체파일 최종 **375수집/375실행/375통과**·1125phase·원래exit0·경고2다. 최초 기록기 Path.open 모킹 충돌은286 call 통과 뒤 INTERNALERROR/exit1이었다. 임시 기록기만 고쳐 새 전체 실행했으며 초기/이전 결과는 가산0·실제 Spark 반복0이다. 제품/scripts/tests/SQL/lock 변경0·같은4295 SHA·감사71참조·옛77/63·동결45/원본11/35DB·Unknown/Credit/slot 보존이다.
+
+**다음 P1-O3/R2:** 비활성64 항목은 완료했으므로 반복하지 않는다. 최신907 공식 실제 설치와 같은 실제 user/source/S1/Raw/archive/headACK/응답 유실·재전송·재시작/current, 특히 아직 해결되지 않은 적격 exact580 physical backend의 완전 allocation/backing/end/fence를 닫고 기존 중앙 비영GPU/LWS·지원 다중노드→같은P2/P3/고정 RC 최종전수로 간다. 추가 선택 hook 확장·NVML ALL/reset 반복으로 미루지 않는다. **첫 배포판 미완료**다.
+
+## v0.829 후속 이력 — 최신907·23모듈 전달물 보정 / 당시 실제64 범위 확인 대기
 
 [현재 읽기·고정 전달물·로컬 검증·필요한 실제 범위](../../design/client-storage-current-packet-approval.md) · [검증](../../evidence/client-storage-current-packet-2026-10-24.json).
 

@@ -1,0 +1,696 @@
+{
+  "contract": "gpu-platform-client-storage-actual-unarmed64-evidence/v1",
+  "client_date": "2026-10-25",
+  "baseline": "32cc730b",
+  "development_version": "v0.829 follow-up",
+  "schema": "064",
+  "scope": "Existing Spark helper, approved exact public23 memory-only preflight once then new unarmed64 once",
+  "audit": {
+    "path": "/tmp/gp-approved64.Lqla1GAp/audit-result.json",
+    "sha256": "c018c199e2c6036371b07d8f44e8e14ed75fb043b2e3592fdffe5a76296b7320",
+    "references": 71
+  },
+  "approval": {
+    "explicit_user_approval_received": true,
+    "record": "/tmp/gp-approved64.Lqla1GAp/approval.json",
+    "old_pending_and_rejection_records_unchanged": true,
+    "old15_not_transmitted": true,
+    "wire_regenerated": false
+  },
+  "source": {
+    "current_payload_files": 907,
+    "installed_payload_files": 897,
+    "allowed_memory_overlay_modules": 23,
+    "actually_imported_overlay_modules": 10,
+    "qualification_sha256": "053be93f33d8fb2c83b5d44829a6bbd6ac231640ead7641811a054818fc1f248",
+    "host_bytes": 7510,
+    "host_sha256": "32714a324e30e6ad803583d62cf375b9deefd5a5a41a961759b2346205fe387e",
+    "stable_tracked_files": 4295,
+    "product_scripts_tests_SQL_lock_changes": 0
+  },
+  "packets": [
+    {
+      "action": "preflight",
+      "bytes": 208688,
+      "sha256": "a9f758fd3e06cf88d6a5bd58400d820620d8d30fcd42ad62ed19d8dd0391b3d8",
+      "attempts": 1,
+      "actual_exit": 0,
+      "accepted": true,
+      "inner_seconds": 1.103,
+      "exec_wall_seconds": 1.56,
+      "stdout_sha256": "7f0ea98afcbc786923bb3eb1f77b5c6ff3d51f34af6337d136e64c6921b914a2",
+      "stderr_bytes": 0
+    },
+    {
+      "action": "qualify",
+      "bytes": 208686,
+      "sha256": "5a36f916b4c8a4c011efc5dc47b62688266e2901cf9275860300676b13cfd3a5",
+      "attempts": 1,
+      "actual_exit": 0,
+      "accepted": true,
+      "inner_seconds": 17.806,
+      "exec_wall_seconds": 18.226,
+      "stdout_sha256": "d0e4018e04ec78a575af190ecfbda7ab736498946be5466232cacfaccc0b91d6",
+      "stderr_bytes": 0
+    }
+  ],
+  "current_target": {
+    "subject": "user-25cp2",
+    "namespace": "gpu-operator",
+    "helper": "nvidia-container-toolkit-daemonset-jg55w",
+    "container": "nvidia-container-toolkit-ctr",
+    "helper_uid": "5a209c69-1b17-49fe-bf2c-6e3d564e8750",
+    "node": "spark-6bd6",
+    "node_uid": "3b7cf6ae-2634-45f6-9296-55f72f24035e",
+    "boot": "1c87abbf-9d3a-4f78-b1d1-1a8e79b0b525",
+    "kernel": "7.0.0-1019-nvidia",
+    "driver": "580.178.04",
+    "architecture": "arm64",
+    "namespace_node_helper_identity_currentness_and_exec_rights_rechecked_before_each": true,
+    "identity_preserved_after_each": true,
+    "prefix_and_installed897_verified_before_and_after_each": true
+  },
+  "actual_commands": {
+    "total": 32,
+    "actual_exit0": 32,
+    "resource_GET": 20,
+    "remote_exec": 2,
+    "remote_retries": 0
+  },
+  "actual_unarmed64": {
+    "profile": "own-client-storage-context-unarmed-qualification/v1",
+    "qualified": true,
+    "synthetic_unqualified_scope": true,
+    "links": 64,
+    "link_metadata": [
+      {
+        "kind": "call-exit",
+        "link_id": 121,
+        "program_id": 718,
+        "program_tag": "8d1f81740e3d1e7b",
+        "kernel_probe_missed": 0,
+        "BPF_recursion_missed": 0
+      },
+      {
+        "kind": "call-entry",
+        "link_id": 122,
+        "program_id": 719,
+        "program_tag": "188b53bdb770738b",
+        "kernel_probe_missed": 0,
+        "BPF_recursion_missed": 0
+      },
+      {
+        "kind": "system-pages:destroy-return",
+        "link_id": 123,
+        "program_id": 720,
+        "program_tag": "8945782bf0590700",
+        "kernel_probe_missed": 0,
+        "BPF_recursion_missed": 0
+      },
+      {
+        "kind": "system-pages:destroy-entry",
+        "link_id": 124,
+        "program_id": 721,
+        "program_tag": "66f6039bd0010fa2",
+        "kernel_probe_missed": 0,
+        "BPF_recursion_missed": 0
+      },
+      {
+        "kind": "system-pages:create-return",
+        "link_id": 125,
+        "program_id": 722,
+        "program_tag": "c41b3947f9377b32",
+        "kernel_probe_missed": 0,
+        "BPF_recursion_missed": 0
+      },
+      {
+        "kind": "system-pages:create-entry",
+        "link_id": 126,
+        "program_id": 723,
+        "program_tag": "2ae3fd1d210abff7",
+        "kernel_probe_missed": 0,
+        "BPF_recursion_missed": 0
+      },
+      {
+        "kind": "contiguous-pages:destroy-return",
+        "link_id": 127,
+        "program_id": 724,
+        "program_tag": "8945782bf0590700",
+        "kernel_probe_missed": 0,
+        "BPF_recursion_missed": 0
+      },
+      {
+        "kind": "contiguous-pages:destroy-entry",
+        "link_id": 128,
+        "program_id": 725,
+        "program_tag": "66f6039bd0010fa2",
+        "kernel_probe_missed": 0,
+        "BPF_recursion_missed": 0
+      },
+      {
+        "kind": "contiguous-pages:create-return",
+        "link_id": 129,
+        "program_id": 726,
+        "program_tag": "c41b3947f9377b32",
+        "kernel_probe_missed": 0,
+        "BPF_recursion_missed": 0
+      },
+      {
+        "kind": "contiguous-pages:create-entry",
+        "link_id": 130,
+        "program_id": 727,
+        "program_tag": "2ae3fd1d210abff7",
+        "kernel_probe_missed": 0,
+        "BPF_recursion_missed": 0
+      },
+      {
+        "kind": "import:destroy-return",
+        "link_id": 131,
+        "program_id": 728,
+        "program_tag": "41e307dd4ca519b3",
+        "kernel_probe_missed": 0,
+        "BPF_recursion_missed": 0
+      },
+      {
+        "kind": "import:destroy-entry",
+        "link_id": 132,
+        "program_id": 729,
+        "program_tag": "c20fc00bb4859dd2",
+        "kernel_probe_missed": 0,
+        "BPF_recursion_missed": 0
+      },
+      {
+        "kind": "import:create-return",
+        "link_id": 133,
+        "program_id": 730,
+        "program_tag": "297395e343224733",
+        "kernel_probe_missed": 0,
+        "BPF_recursion_missed": 0
+      },
+      {
+        "kind": "import:create-entry",
+        "link_id": 134,
+        "program_id": 731,
+        "program_tag": "1ac4d01580740034",
+        "kernel_probe_missed": 0,
+        "BPF_recursion_missed": 0
+      },
+      {
+        "kind": "SGT:destroy-return",
+        "link_id": 135,
+        "program_id": 732,
+        "program_tag": "41e307dd4ca519b3",
+        "kernel_probe_missed": 0,
+        "BPF_recursion_missed": 0
+      },
+      {
+        "kind": "SGT:destroy-entry",
+        "link_id": 136,
+        "program_id": 733,
+        "program_tag": "79b19c1a74d9924c",
+        "kernel_probe_missed": 0,
+        "BPF_recursion_missed": 0
+      },
+      {
+        "kind": "SGT:create-return",
+        "link_id": 137,
+        "program_id": 734,
+        "program_tag": "ce87afe7b628f937",
+        "kernel_probe_missed": 0,
+        "BPF_recursion_missed": 0
+      },
+      {
+        "kind": "SGT:create-entry",
+        "link_id": 138,
+        "program_id": 735,
+        "program_tag": "75503113cc209444",
+        "kernel_probe_missed": 0,
+        "BPF_recursion_missed": 0
+      },
+      {
+        "kind": "DMA:destroy-return",
+        "link_id": 139,
+        "program_id": 736,
+        "program_tag": "d6bcf713bdb10aa3",
+        "kernel_probe_missed": 0,
+        "BPF_recursion_missed": 0
+      },
+      {
+        "kind": "DMA:destroy-entry",
+        "link_id": 140,
+        "program_id": 737,
+        "program_tag": "eb21d03b1d6c1273",
+        "kernel_probe_missed": 0,
+        "BPF_recursion_missed": 0
+      },
+      {
+        "kind": "DMA:create-return",
+        "link_id": 141,
+        "program_id": 738,
+        "program_tag": "a320d6c52de56344",
+        "kernel_probe_missed": 0,
+        "BPF_recursion_missed": 0
+      },
+      {
+        "kind": "DMA:create-entry",
+        "link_id": 142,
+        "program_id": 739,
+        "program_tag": "36ec6e806e22ea92",
+        "kernel_probe_missed": 0,
+        "BPF_recursion_missed": 0
+      },
+      {
+        "kind": "buffer-birth:create-return",
+        "link_id": 143,
+        "program_id": 740,
+        "program_tag": "1c218612756f3914",
+        "kernel_probe_missed": 0,
+        "BPF_recursion_missed": 0
+      },
+      {
+        "kind": "buffer-birth:create-entry",
+        "link_id": 144,
+        "program_id": 741,
+        "program_tag": "86c34aff5a56df8e",
+        "kernel_probe_missed": 0,
+        "BPF_recursion_missed": 0
+      },
+      {
+        "kind": "buffer-get:create-return",
+        "link_id": 145,
+        "program_id": 742,
+        "program_tag": "bcbe53373b14ddd2",
+        "kernel_probe_missed": 0,
+        "BPF_recursion_missed": 0
+      },
+      {
+        "kind": "buffer-get:create-entry",
+        "link_id": 146,
+        "program_id": 743,
+        "program_tag": "e06d834d3460f488",
+        "kernel_probe_missed": 0,
+        "BPF_recursion_missed": 0
+      },
+      {
+        "kind": "buffer-release:destroy-return",
+        "link_id": 147,
+        "program_id": 744,
+        "program_tag": "876d34695ad7f86e",
+        "kernel_probe_missed": 0,
+        "BPF_recursion_missed": 0
+      },
+      {
+        "kind": "buffer-release:destroy-entry",
+        "link_id": 148,
+        "program_id": 745,
+        "program_tag": "0a837347773ffde3",
+        "kernel_probe_missed": 0,
+        "BPF_recursion_missed": 0
+      },
+      {
+        "kind": "buffer-file-release:destroy-return",
+        "link_id": 149,
+        "program_id": 746,
+        "program_tag": "49bd4d1c5beef73b",
+        "kernel_probe_missed": 0,
+        "BPF_recursion_missed": 0
+      },
+      {
+        "kind": "buffer-file-release:destroy-entry",
+        "link_id": 150,
+        "program_id": 747,
+        "program_tag": "b090c0a309890ac5",
+        "kernel_probe_missed": 0,
+        "BPF_recursion_missed": 0
+      },
+      {
+        "kind": "task-birth",
+        "link_id": 151,
+        "program_id": 748,
+        "program_tag": "9ee6af4dc095361d",
+        "kernel_probe_missed": 0,
+        "BPF_recursion_missed": 0
+      },
+      {
+        "kind": "policy-copy-return",
+        "link_id": 152,
+        "program_id": 749,
+        "program_tag": "8b24636c17d02325",
+        "kernel_probe_missed": 0,
+        "BPF_recursion_missed": 0
+      },
+      {
+        "kind": "policy-copy-entry",
+        "link_id": 153,
+        "program_id": 750,
+        "program_tag": "4f298502cde6b813",
+        "kernel_probe_missed": 0,
+        "BPF_recursion_missed": 0
+      },
+      {
+        "kind": "unix-file-free:destroy-return",
+        "link_id": 154,
+        "program_id": 751,
+        "program_tag": "c2cea4ce21c66e01",
+        "kernel_probe_missed": 0,
+        "BPF_recursion_missed": 0
+      },
+      {
+        "kind": "unix-file-free:destroy-entry",
+        "link_id": 155,
+        "program_id": 752,
+        "program_tag": "3ebb6adbffb80e8d",
+        "kernel_probe_missed": 0,
+        "BPF_recursion_missed": 0
+      },
+      {
+        "kind": "unix-file-open:open-return",
+        "link_id": 156,
+        "program_id": 753,
+        "program_tag": "58da7c18ec71c6cc",
+        "kernel_probe_missed": 0,
+        "BPF_recursion_missed": 0
+      },
+      {
+        "kind": "unix-file-open:open-entry",
+        "link_id": 157,
+        "program_id": 754,
+        "program_tag": "b77b89d3be3757c1",
+        "kernel_probe_missed": 0,
+        "BPF_recursion_missed": 0
+      },
+      {
+        "kind": "client-process:pid-return",
+        "link_id": 160,
+        "program_id": 757,
+        "program_tag": "4e4905b184406428",
+        "kernel_probe_missed": 0,
+        "BPF_recursion_missed": 0
+      },
+      {
+        "kind": "client-process:pid-entry",
+        "link_id": 161,
+        "program_id": 758,
+        "program_tag": "011602db188b9d14",
+        "kernel_probe_missed": 0,
+        "BPF_recursion_missed": 0
+      },
+      {
+        "kind": "client-process:name-return",
+        "link_id": 162,
+        "program_id": 759,
+        "program_tag": "65ea070c026e660b",
+        "kernel_probe_missed": 0,
+        "BPF_recursion_missed": 0
+      },
+      {
+        "kind": "client-process:name-entry",
+        "link_id": 163,
+        "program_id": 760,
+        "program_tag": "54d63c26de14df08",
+        "kernel_probe_missed": 0,
+        "BPF_recursion_missed": 0
+      },
+      {
+        "kind": "client-storage:free-return",
+        "link_id": 158,
+        "program_id": 755,
+        "program_tag": "c3b88f5f1acaf9b1",
+        "kernel_probe_missed": 0,
+        "BPF_recursion_missed": 0
+      },
+      {
+        "kind": "client-storage:free-entry",
+        "link_id": 159,
+        "program_id": 756,
+        "program_tag": "feedc085d49cfa99",
+        "kernel_probe_missed": 0,
+        "BPF_recursion_missed": 0
+      },
+      {
+        "kind": "close-span:destroy-return",
+        "link_id": 164,
+        "program_id": 761,
+        "program_tag": "b06e65d06ebac508",
+        "kernel_probe_missed": 0,
+        "BPF_recursion_missed": 0
+      },
+      {
+        "kind": "close-span:destroy-entry",
+        "link_id": 165,
+        "program_id": 762,
+        "program_tag": "b6af49e059a7af89",
+        "kernel_probe_missed": 0,
+        "BPF_recursion_missed": 0
+      },
+      {
+        "kind": "file-close:destroy-return",
+        "link_id": 166,
+        "program_id": 763,
+        "program_tag": "fbb597f76b8370fb",
+        "kernel_probe_missed": 0,
+        "BPF_recursion_missed": 0
+      },
+      {
+        "kind": "file-close:destroy-entry",
+        "link_id": 167,
+        "program_id": 764,
+        "program_tag": "4b7327e0e3d05309",
+        "kernel_probe_missed": 0,
+        "BPF_recursion_missed": 0
+      },
+      {
+        "kind": "root-free:return",
+        "link_id": 168,
+        "program_id": 765,
+        "program_tag": "b6487bf088c1c4c0",
+        "kernel_probe_missed": 0,
+        "BPF_recursion_missed": 0
+      },
+      {
+        "kind": "root-free:entry",
+        "link_id": 169,
+        "program_id": 766,
+        "program_tag": "0066df7621adf10a",
+        "kernel_probe_missed": 0,
+        "BPF_recursion_missed": 0
+      },
+      {
+        "kind": "root-free:receipt",
+        "link_id": 170,
+        "program_id": 767,
+        "program_tag": "59db51241c47282f",
+        "kernel_probe_missed": 0,
+        "BPF_recursion_missed": 0
+      },
+      {
+        "kind": "vma-mmap:return",
+        "link_id": 171,
+        "program_id": 768,
+        "program_tag": "97d0bafe16287bd9",
+        "kernel_probe_missed": 0,
+        "BPF_recursion_missed": 0
+      },
+      {
+        "kind": "vma-mmap:entry",
+        "link_id": 172,
+        "program_id": 769,
+        "program_tag": "2493888303407c93",
+        "kernel_probe_missed": 0,
+        "BPF_recursion_missed": 0
+      },
+      {
+        "kind": "vma-close:return",
+        "link_id": 173,
+        "program_id": 770,
+        "program_tag": "c807084b94089fbb",
+        "kernel_probe_missed": 0,
+        "BPF_recursion_missed": 0
+      },
+      {
+        "kind": "vma-close:entry",
+        "link_id": 174,
+        "program_id": 771,
+        "program_tag": "c89ccbfdd45a92c3",
+        "kernel_probe_missed": 0,
+        "BPF_recursion_missed": 0
+      },
+      {
+        "kind": "vma-open:return",
+        "link_id": 175,
+        "program_id": 772,
+        "program_tag": "bb0402766f760e28",
+        "kernel_probe_missed": 0,
+        "BPF_recursion_missed": 0
+      },
+      {
+        "kind": "vma-open:entry",
+        "link_id": 176,
+        "program_id": 773,
+        "program_tag": "b682bf8c7b04aaa1",
+        "kernel_probe_missed": 0,
+        "BPF_recursion_missed": 0
+      },
+      {
+        "kind": "vma-dup:return",
+        "link_id": 177,
+        "program_id": 774,
+        "program_tag": "edbcc21f089fb243",
+        "kernel_probe_missed": 0,
+        "BPF_recursion_missed": 0
+      },
+      {
+        "kind": "vma-dup:entry",
+        "link_id": 178,
+        "program_id": 775,
+        "program_tag": "8a1310064c20f319",
+        "kernel_probe_missed": 0,
+        "BPF_recursion_missed": 0
+      },
+      {
+        "kind": "vma-free:return",
+        "link_id": 179,
+        "program_id": 776,
+        "program_tag": "de7b0b0a57bac098",
+        "kernel_probe_missed": 0,
+        "BPF_recursion_missed": 0
+      },
+      {
+        "kind": "vma-free:entry",
+        "link_id": 180,
+        "program_id": 777,
+        "program_tag": "7e28eb8471e46d66",
+        "kernel_probe_missed": 0,
+        "BPF_recursion_missed": 0
+      },
+      {
+        "kind": "vma-setter:return",
+        "link_id": 181,
+        "program_id": 778,
+        "program_tag": "a787e9313ce227d5",
+        "kernel_probe_missed": 0,
+        "BPF_recursion_missed": 0
+      },
+      {
+        "kind": "vma-setter:entry",
+        "link_id": 182,
+        "program_id": 779,
+        "program_tag": "392e99bdfa171dce",
+        "kernel_probe_missed": 0,
+        "BPF_recursion_missed": 0
+      },
+      {
+        "kind": "vma-resolver:return",
+        "link_id": 183,
+        "program_id": 780,
+        "program_tag": "e8f6dfc1485f1739",
+        "kernel_probe_missed": 0,
+        "BPF_recursion_missed": 0
+      },
+      {
+        "kind": "vma-resolver:entry",
+        "link_id": 184,
+        "program_id": 781,
+        "program_tag": "546578bfe2b43532",
+        "kernel_probe_missed": 0,
+        "BPF_recursion_missed": 0
+      }
+    ],
+    "unique_link_IDs": 64,
+    "unique_program_IDs": 64,
+    "metadata_and_tags_verified_twice": true,
+    "kernel_probe_missed": 0,
+    "BPF_recursion_missed": 0,
+    "owned_map_shape_and_ID_checks_passed": true,
+    "map_ID_list_exported": false,
+    "native_epoch_stamp_and_unarmed_guard_checks_passed": true,
+    "observed_total_capture_extra_FDs": 303,
+    "expected_storage_only_delta12_directly_measured": false,
+    "capture_closed": true,
+    "capture_close_success": true,
+    "original_FD_number_device_inode_mode_set_restored": true,
+    "failures": [],
+    "armed": false,
+    "samples": 0,
+    "GPU_calls": 0,
+    "source_S1_or_physical_or_accounting_authority": false
+  },
+  "related": {
+    "whole_files": 10,
+    "collected": 375,
+    "executed": 375,
+    "passed": 375,
+    "phases": 1125,
+    "actual_exit": 0,
+    "warnings": 2,
+    "failed": 0,
+    "errors": 0,
+    "skipped": 0,
+    "JUnit_seconds": 22.97,
+    "pytest_wall_seconds": 27.39,
+    "driver_wall_seconds": 33.236,
+    "new_tests": 0,
+    "source_unchanged": true,
+    "syscall_capture_and_FD_ports": "TEST, not actual kernel acceptance"
+  },
+  "initial_regression": {
+    "collected": 375,
+    "recorded_call_passes": 286,
+    "complete_executed_count_not_claimed": true,
+    "exit": 1,
+    "reason": "Local recorder Path.open collided with intentional test monkeypatch",
+    "fix": "Temporary recorder only uses builtin open; product/tests unchanged",
+    "whole10_rerun_in_fresh_directory": true,
+    "not_added_to_final": true,
+    "remote_probe_repeated": false
+  },
+  "metadata_only_replay": {
+    "positive": 1,
+    "expected_rejections": 5,
+    "cases": [
+      "missing-link",
+      "duplicate-ID",
+      "kernel-miss",
+      "recursion-miss",
+      "invalid-tag"
+    ],
+    "not_added_to_pytest": true,
+    "no_kernel_or_GPU_calls": true
+  },
+  "preserved": {
+    "prior77_and63_audit_references": true,
+    "frozen45": true,
+    "original11": true,
+    "SQL001_through064": true,
+    "uv_lock": true,
+    "preserved35DB_untouched": true,
+    "original_prefix_and897": true,
+    "raw_gap_unknown_credit_slots_unchanged": true
+  },
+  "non_actions": {
+    "host_installation": 0,
+    "arm_seal_sample": 0,
+    "GPU_calls": 0,
+    "source_or_key_changes": 0,
+    "DB_changes": 0,
+    "new_PG_fixtures": 0,
+    "old62_or_notrace4_or_reset_repeated": 0,
+    "service_or_node_changes": 0,
+    "new_Ruff_or_mypy_runs": 0,
+    "whole_project_collected": 0,
+    "whole_project_executed": 0,
+    "latest907_ARM_release_acceptance": false,
+    "central_release_rollout": false,
+    "RC_acceptance": false
+  },
+  "next_ticket": "P1-O3/R2: exact580 complete physical backend + same original user/source/S1 and current907 official install, then existing central GPU/LWS nonzero settlement and supported multinode; same P2/P3 final RC",
+  "remaining": [
+    "Unarmed64 is complete; do not repeat it or ask the same approval again",
+    "Exact580 complete allocation/backing/end/fence remains unresolved; existing NVML ALL rejection is unchanged",
+    "Real same-user/source/epoch/holder pre-effect durable S1/Raw/archive/headACK/lost-response/retransmission/keyless-restart/currentness acceptance",
+    "Existing central nonzero GPU/LWS usage/release/ledger/Credit and supported actual multinode",
+    "Same P2 official offline/TLS/separate DB roles/migrate-owner bootstrap-check/API-CLI-worker/recovery",
+    "P3 operation/failure/recovery/fixed RC/final full regression"
+  ],
+  "first_release_complete": false
+}

@@ -1,5 +1,7 @@
 # 최신 진단64 전달물 보정과 실제 단계 승인 경계
 
+2026-10-25 갱신: 이 문서의 준비/승인 대기 기록은 아래 날짜의 이력이다. 이후 사용자가 이23모듈·두 정확한 전달물·목적지 범위를 승인했고 [실제 사전 읽기1회와 비활성64link1회](client-storage-actual64.md)가 통과했다. 아래 pending 원문은 수정하지 않으며 같은 승인/단회 검사를 다시 요구·실행하지 않는다. source/S1·GPU/물리/정산 수용은 별개로 미완료다.
+
 2026-10-24 · 개발v0.829 후속/schema064 · 기준 `6584fbcc`.
 [검증](../evidence/client-storage-current-packet-2026-10-24.json) · [현재 상태](status.md) ·
 [원래 고정 검증 함수](client-storage-inactive-qualification.md).
