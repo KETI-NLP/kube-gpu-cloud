@@ -1,4 +1,14 @@
-# v0.829 후속 현재 — 인증된 관측 중앙 전송 / 실제 daemon·GPU 잔여
+# v0.829 후속 현재 — 원래 서비스와 관측 제어 결속 / 실제 배치·GPU 잔여
+
+[구현·실패 이력·다음 개발/시험](service-observation-control.md) · [검증](../evidence/service-observation-control-2026-10-25.json).
+
+원래 GPU 서비스의 첫 Create→plan/assembly/member/source/control/first/bound/issuer/Node 객체만 기존 private controller에 결속했다. 인가 전후 같은 graph/current를 재검사하고 수집·전송 두 명령만 허용한다. 요청자가 Node/CID/경로를 고르거나 새 listener/자격/daemon flag·source/센서/회계/SQL·정리 gate를 만들지 않는다. service/execution 잠금 없이 기존 creator→journal 순서·잠금 밖 관측 전송을 유지한다.
+
+같은4319 SHA·관련6전체파일 **146수집/146실행/146통과(신규14)**·438phase·원래exit0/0·정적검사 통과다. 초기 call13통과/Go setup20오류는 캐시 지정을 보정해 전체 재실행·별도 보존/가산0이다. offline readonly build·Go 모듈 검증 exit0·새/tmpPG2/잔여0·감사38참조·SQL64/lock/원본11/동결45/35DB 유지다. 로컬 TLS/Node/S1/API와 Go pre-Create 음성은 실제지만 **긍정 host/service graph와 GPU 입력은 TEST**다. 실제 cluster/GPU/source/listener/DB/설치/전환·전수0·제품 미배포다.
+
+**다음 P1-O3/R2:** 실제 설치의 같은 원래 서비스 accept/scheduler·TLS/current-peer·첫 Node lifetime과 user/source/S1의 종료 Raw→archive/headACK·유실/재전송/재시작/current, 적격 exact580 allocation/backing/firmware/end/fence를 수용한다. class factory/TEST graph는 실제 배치가 아니다. 기존 중앙 실제 비영GPU/LWS·지원 다중노드→동일P2 공식여정/복구→고정P3/RC·최종전수는 필수다. 완료 actual64/공급/반입/CAS·ALL/reset 반복·oldGap/Unknown 우회0이며 **첫 배포판 미완료**다.
+
+# v0.829 후속 이력 — 인증된 관측 중앙 전송 / 실제 daemon·GPU 잔여
 
 [구현·실패 이력·다음 개발/시험](observation-controller-delivery.md) · [검증](../evidence/observation-controller-delivery-2026-10-25.json).
 

@@ -1,6 +1,14 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
-## v0.829 후속 현재 — 기존 관측 전송의 인증 제어 연결
+## v0.829 후속 현재 — 첫 Create의 원래 Node와 관측 제어 결속
+
+[구현·검증·미완료](service-observation-control.md) · [검증](../evidence/service-observation-control-2026-10-25.json).
+
+원래 GPU 서비스가 보존한 첫 Create graph/Node만 기존 controller에 연결한다. 요청 경로/CID로 새 provider/holder를 발견·채택하지 않고 인가 전후 같은 graph/current를 재검사한다. 수집·전송 두 명령만 허용하며 새 listener/자격/센서/회계기·정리 전제조건은 없다. service/execution mutex 대신 기존 creator→journal 순서와 잠금 밖 전송을 유지한다.
+
+제품1/TEST3 변경·같은4319 SHA·6전체파일146수집/실행/통과(신규14)·정적검사 통과·새/tmpPG2/잔여0다. 초기 Go setup20오류/call13통과를 보존하고 캐시 지정 뒤 전체 재실행했다. 긍정 host/service graph는 TEST·실제 cluster/GPU/source/listener/설치·전수0·미배포다. 다음 필수는 같은 실제 설치의 원래 서비스 accept/scheduler·TLS/current-peer·첫 Node/user/source/S1과 적격 exact580 physical composite·중앙 비영GPU/LWS/다중노드→동일P2/P3/RC·최종전수다. 완료 actual64/공급/반입/CAS·ALL/reset 반복으로 대체하지 않으며 첫 배포판 미완료다.
+
+## v0.829 후속 이력 — 기존 관측 전송의 인증 제어 연결
 
 [구현·검증·미완료](observation-controller-delivery.md) · [검증](../evidence/observation-controller-delivery-2026-10-25.json).
 

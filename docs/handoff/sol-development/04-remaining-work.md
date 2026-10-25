@@ -1,6 +1,14 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
-## v0.829 후속 현재 — 인증된 관측 중앙 전송
+## v0.829 후속 현재 — 원래 서비스와 관측 제어 결속
+
+[구현·검증·다음 조건](../../design/service-observation-control.md) · [검증](../../evidence/service-observation-control-2026-10-25.json).
+
+P1-O3/R2의 원래 GPU 서비스에서 첫 Create의 보존 Node만 기존 controller에 결속한다. 같은 원래 graph/current를 인가 전후 검사하고 명시 수집·전송만 허용한다. CID/경로 선택·새 listener/자격/센서/회계/SQL·state/Delete gate는0이다. 같은4319 SHA·6전체파일146수집/실행/통과(신규14)·정적검사 통과·새/tmpPG2/잔여0·감사38참조다. 초기 Go setup20오류/call13통과는 기존 잠긴 cache 지정 뒤 전체 재실행·가산0이다. 긍정 service graph는 TEST·실제 cluster/GPU/source/listener/설치/전환·전수0·미배포이며 SQL64/lock/원본11/동결45/35DB 유지다.
+
+**다음 개발·시험:** 같은 실제 설치의 원래 서비스 accept/scheduler·TLS/current-peer 인가·첫 Node lifetime에 user/source/S1의 종료 Raw/archive/headACK·유실/재전송/재시작/current와 적격 exact580 allocation/backing/공유·위임/지연/firmware·독립 end/fence composite를 수용한다. class/TEST graph를 실제 배치로 승격하지 않는다. 기존 중앙 실제 비영GPU/LWS·지원 다중노드→동일P2 공식여정/복구→고정P3/RC·최종전수는 필수다. 완료 actual64/공급/반입/CAS·ALL/reset 반복·oldGap/Unknown 우회0이며 첫 배포판 미완료다.
+
+## v0.829 후속 이력 — 인증된 관측 중앙 전송
 
 [구현·검증·다음 조건](../../design/observation-controller-delivery.md) · [검증](../../evidence/observation-controller-delivery-2026-10-25.json).
 

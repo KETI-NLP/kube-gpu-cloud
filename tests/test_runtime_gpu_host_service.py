@@ -79,6 +79,19 @@ def test_same_service_four_original_listeners_real_enrollment_and_record(planned
         obj.stop_worker()
 
 
+def test_observation_control_cannot_adopt_a_Node_before_original_Create(planned):
+    with setup(planned) as (obj, (_, _, records, *_), _, _):
+        obj.start()
+        before = {name: Path(port[1]).stat().st_ino for name, port in obj.ports.items()}
+        assert begin(obj, planned, records) == {"rejected": False}
+        assert obj.plan.member.control is None
+        with pytest.raises(ValueError):
+            obj.observation_control(None, authorize=lambda *_: None)
+        assert obj.plan.member.control is None
+        assert before == {name: Path(port[1]).stat().st_ino for name, port in obj.ports.items()}
+        assert set(obj.ports) == {"native", "launch", "source", "enroll"}
+
+
 def test_same_worker_restart_retains_all_originals_and_immutable_records(planned):
     with setup(planned) as (obj, (_, _, records, *_), _, seen):
         obj.start()

@@ -269,6 +269,81 @@ class OriginalGPUHostService:
             peer_gid=pin.group,
         )
 
+    def _observation_node(self):
+        """Resolve only the retained first-Create graph; no CID/path adoption."""
+        from gpu_platform_agent.runtime_cri_control import PreCreateControl
+        from gpu_platform_agent.runtime_cri_peer import CRIFirstCreateAuthorizer, CRIShimAuthorizer
+        from gpu_platform_agent.runtime_daemon_supply import (
+            OriginalDaemonMember,
+            OriginalDaemonOwner,
+        )
+        from gpu_platform_agent.runtime_gpu_allocation import OriginalGPUAllocationIssuer
+        from gpu_platform_agent.runtime_gpu_node import GPUNode
+
+        self.current()  # No service/execution lock: creator metadata comes first.
+        check(self.installed and self.plan is not None and self.assembly is not None)
+        check(self.owner is not None and self.owner.plan is self.plan)
+        plan, assembly = self.plan, self.assembly
+        assert plan is not None and assembly is not None
+        check(type(plan) is OriginalDaemonMemberPlan)
+        check(type(assembly) is OriginalGPUHostMemberAssembly)
+        member = plan.member
+        check(type(member) is OriginalDaemonMember and assembly.member is member)
+        assert member is not None
+        check(plan.target is member.target and assembly.lease is self.lease)
+        check(plan.source is assembly.source and plan.source is not None)
+        assert member is not None and plan.source is not None
+        check(type(plan.source) is OriginalDaemonOwner)
+        check(plan.source.member is member and plan.creation_lease is self.lease)
+        check(member.factory["creation_lease"] is self.lease)
+        control = member.control
+        check(type(control) is PreCreateControl and control.target is member.target)
+        control._current()
+        first = control.first
+        check(type(first) is CRIFirstCreateAuthorizer and first.target is member.target)
+        first._current()
+        check(first.creation_lease is self.lease and first.bound is not None)
+        node = first.node
+        check(
+            type(node) is GPUNode
+            and node.handler.native.target.container_id == member.target.container_id
+        )
+        check(
+            type(first.bound) is CRIShimAuthorizer
+            and first.bound.permissions is node.handler.authority.current_reader
+        )
+        issuer = node.handler.authority.gpu_allocation_issuer
+        check(type(issuer) is OriginalGPUAllocationIssuer and issuer.creation_lease is self.lease)
+        check(issuer.node is node and issuer.creation_lease.owner is self.runtime.owner)
+        return node, (plan, assembly, member, plan.source, control, first, first.bound, issuer)
+
+    def observation_control(self, context, *, authorize):
+        """Bind existing private mTLS to this service's ORIGINAL retained Node.
+
+        Installation supplies TLS/current-peer authorization and owns accepted
+        connections. No listener, new credentials, extra execution operations,
+        discovery, native replay or global cleanup gate is installed here.
+        """
+        from gpu_platform_agent.runtime_control_transport import RuntimeControlServer
+
+        check(self.pid == os.getpid() and callable(authorize))
+        with self.lease.owner.metadata:
+            node, original = self._observation_node()
+
+        def current_peer(peer, target, custody, operation):
+            # RuntimeControlServer already holds SAME creator metadata -> S1.
+            # Never borrow service.lock/execution.lock in this callback.
+            check(operation in {"rm-history-finish-exited", "observation-flush"})
+            current_node, current = self._observation_node()
+            check(
+                current_node is node and all(a is b for a, b in zip(current, original, strict=True))
+            )
+            check(authorize(peer, target, custody, operation) is None)
+            after_node, after = self._observation_node()
+            check(after_node is node and all(a is b for a, b in zip(after, original, strict=True)))
+
+        return RuntimeControlServer(node, context, authorize=current_peer)
+
     def _serve(self):
         try:
             assert self.owner is not None

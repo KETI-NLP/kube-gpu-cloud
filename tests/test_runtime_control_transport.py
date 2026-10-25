@@ -101,7 +101,7 @@ def contexts(certificates, *, client="controller"):
 
 
 @contextmanager
-def endpoint(n, certificates, *, client="controller", authorize=None):
+def endpoint(n, certificates, *, client="controller", authorize=None, server_factory=None):
     server_context, client_context = contexts(certificates, client=client)
     calls = []
 
@@ -114,7 +114,11 @@ def endpoint(n, certificates, *, client="controller", authorize=None):
             raise ValueError("denied")
         assert target_sha == n.target_sha256 and custody_sha == n.custody_sha256
 
-    server = control.RuntimeControlServer(n, server_context, authorize=authorized)
+    server = (
+        control.RuntimeControlServer(n, server_context, authorize=authorized)
+        if server_factory is None
+        else server_factory(server_context, authorize=authorized)
+    )
     listener = socket.socket()
     listener.bind(("127.0.0.1", 0))
     listener.listen(32)

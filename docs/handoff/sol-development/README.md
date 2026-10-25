@@ -1,6 +1,14 @@
 # GPT-5.6-Sol High 개발 인계서
 
-## v0.829 후속 현재 — 인증된 관측 중앙 전송
+## v0.829 후속 현재 — 원래 서비스와 관측 제어 결속
+
+[최신 구현·실패 이력·다음 티켓](../../design/service-observation-control.md) · [검증](../../evidence/service-observation-control-2026-10-25.json).
+
+원래 GPU 서비스의 첫 Create에서 보존한 같은 Node만 private controller에 결속하고, 인가 전후 graph/current·수집/전송 두 명령을 검사한다. 새 listener/자격·CID/경로 선택·정리 gate는 없다. 같은4319 SHA·6전체파일146수집/실행/통과(신규14)·정적검사 통과·새/tmpPG2/잔여0·감사38참조다. 초기 Go setup20오류/call13통과는 offline cache 지정 뒤 전체 재실행·가산0이다. 긍정 service graph는 TEST이며 실제 cluster/GPU/source/listener/설치·전수0·미배포다.
+
+다음은 같은 실제 설치의 원래 서비스 accept/scheduler·TLS/current-peer·첫 Node/user/source/S1 종료 Raw/archive/headACK/current·재시작과 적격 allocation/backing/firmware/end/fence, 기존 중앙 실제 비영GPU/LWS·다중노드→동일P2/P3/RC·최종전수다. 완료 probe/공급/반입/CAS·ALL/reset을 반복하지 않으며 첫 배포판 미완료다.
+
+## v0.829 후속 이력 — 인증된 관측 중앙 전송
 
 [최신 구현·실패 이력·다음 티켓](../../design/observation-controller-delivery.md) · [검증](../../evidence/observation-controller-delivery-2026-10-25.json).
 
