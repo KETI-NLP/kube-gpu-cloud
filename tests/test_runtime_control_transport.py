@@ -156,6 +156,34 @@ def endpoint(n, certificates, *, client="controller", authorize=None):
             assert not thread.is_alive()
 
 
+def test_controller_borrows_creator_metadata_before_journal_without_owner_lock_inversion(
+    prepared, certificates, monkeypatch
+):
+    # Explicit TEST metadata lock port; this node fixture has no creator/issuer.
+    # The original-issuer path is covered by terminal-history integration.
+    with nodes.reopened(prepared) as n:
+        metadata, entering = threading.RLock(), threading.Event()
+
+        @contextmanager
+        def borrowed(node):
+            assert node is n
+            entering.set()
+            with metadata:
+                yield
+
+        monkeypatch.setattr(type(n), "_creator_metadata", borrowed)
+        with endpoint(n, certificates) as (client, _, calls, _), ThreadPoolExecutor(1) as pool:
+            with metadata:
+                call = pool.submit(client.dispatch, nodes.request(n, "create"))
+                assert entering.wait(3)
+                acquired = n.handler.authority.mutex.acquire(timeout=1)
+                if acquired:
+                    n.handler.authority.mutex.release()
+                assert acquired
+            assert call.result(timeout=10)["native_invoked"] is True
+            assert len(calls) == 1
+
+
 def test_real_mutual_TLS_controller_reuses_original_GPU_handler(prepared, certificates):
     with nodes.reopened(prepared) as n, endpoint(n, certificates) as (caller, _, calls, _):
         created = caller.dispatch(nodes.request(n, "create"))

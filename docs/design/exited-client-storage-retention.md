@@ -3,6 +3,10 @@
 2026-10-25 · v0.829 후속 / schema064 · 기준 `325b41ba`.
 [검증 기록](../evidence/exited-client-storage-retention-2026-10-25.json) · [직전 전체 alias 연결](client-storage-backing-links.md).
 
+후속 [인증된 history 종료 제어](exited-history-controller.md)는 기존 private controller에서
+이 원래 수집 경로·Planned End/Cleanup·bound outbox copy를 명시적으로 요청한다.
+아래 구현 당시 시험과 실제 수용 수준은 그대로 보존한다.
+
 ## 보완한 종료 경로
 
 기존 사용자 관측의 최초 해석은 원래 init의 live 검사를 요구했다. 사용자 프로그램이

@@ -1,4 +1,14 @@
-# v0.829 후속 현재 — 원래 pidfd 종료 뒤 원문 보존 / 실제 backend 잔여
+# v0.829 후속 현재 — 인증된 원래 history 종료 제어 / 실제 backend 잔여
+
+[구현·실패 이력·다음 개발/시험](exited-history-controller.md) · [검증](../evidence/exited-history-controller-2026-10-25.json).
+
+기존 private mTLS/controller에 `rm-history-finish-exited`를 연결했다. 원래 mode41·양성 pidfd Exited·Create cut/current·사전 bound relay만 사용해 기존 Raw→Planned End/Cleanup→로컬 내구 copy를 완결한다. COMMIT된 Planned만 metadata 재조회하고 미기록 End/Gap/ScopeLost를 승격하지 않는다. 응답은 해시/metadata·일곱 false 권위 flag뿐이며 중앙 ACK·GPU 반환이 아니다. controller 잠금은 creator metadata→journal로 맞추고 issuer pin을 재검사한다. state/Delete에 새 수집 gate·센서/mode/source/회계/SQL은0이다.
+
+같은4313 SHA·5전체파일+선택2 **130수집/130실행/130통과(신규30)**·390phase·원래exit0/0·정적검사 통과다. 초기 TEST 예외 기대값1실패·예비16은 분리 보존했다. 실제 로컬 mTLS/S1/outbox/API/archive/headACK·복구·비영 hold 불변이며 GPU/OCI/cgroup/BPF 양성은 TEST다. 새/tmpPG2/잔여0·감사41참조·SQL64/lock/원본11/동결45/35DB 보존이다. 실제 cluster/GPU/source/DB/listener·설치/전환·전수0·제품 미배포다.
+
+**다음 P1-O3/R2:** 같은 실제 원래 daemon/controller·user/source/S1의 명령/종료 Raw·archive/headACK·유실/재전송/재시작/current와 적격 exact580 allocation/backing/firmware/end/fence를 결합한다. Planned/복사/해시를 물리·정산 권위로 올리거나 완료 actual64/공급/설치/CAS·ALL/reset을 반복하지 않는다. 기존 중앙 실제 비영GPU/LWS·지원 다중노드→동일P2 공식여정/복구→P3/RC·최종전수는 필수 잔여이며 **첫 배포판 미완료**다.
+
+# v0.829 후속 이력 — 원래 pidfd 종료 뒤 원문 보존 / 실제 backend 잔여
 
 [구현·실패 이력·다음 개발/시험](exited-client-storage-retention.md) · [검증](../evidence/exited-client-storage-retention-2026-10-25.json).
 

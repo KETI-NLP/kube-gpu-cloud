@@ -822,6 +822,72 @@ class OriginalTargetDriverLifecycle:
             self.relay_gsp_origin()
         return result
 
+    def finish_exited_rm_history(self):
+        """Explicit original controller boundary, never a native cleanup gate.
+
+        Close only the selected mode41 interval and durably copy the SAME S1
+        to its prebound observer. No new sensor/source, caller paths, network
+        flush, physical fact, or implicit work inside Delete/state polling.
+        """
+        from gpu_platform_evidence.runtime_gsp_diagnostic import CLIENT_STORAGE_MODE
+
+        from gpu_platform_agent.runtime_gsp_observer import OriginalGSPObserverRelay
+        from gpu_platform_agent.runtime_gsp_origin import OriginalGSPOriginCapture
+
+        check(os.getpid() == self.pid)
+        check(self.threaded or threading.get_native_id() == self.pid)
+        with self.owner.metadata, self.authority.lease(self.target, "state"):
+            self._binding()
+            history = self._task_history()
+            check(history is not None and history.MODE == CLIENT_STORAGE_MODE)
+            check(type(self.gsp_relay) is OriginalGSPObserverRelay)
+            check(self.gsp_relay is self.gsp_relay_pin)
+            check(type(self.gsp_origin) is OriginalGSPOriginCapture)
+            check(self.gsp_origin is self.gsp_origin_pin)
+            assert self.gsp_relay is not None and self.gsp_origin is not None
+            check(self.gsp_relay.recorder is self.gsp_origin.recorder)
+            check(self.gsp_relay.bound is not None)
+            self.gsp_relay._owned()
+            r = history.recorder
+            if history.closed:
+                # Only an already committed Planned interval. An uncertain or
+                # unrecorded End/GAP cannot be relabelled by a later request.
+                check(history._exited_attempt is not None and history.close_result is True)
+                entry = r._entry(history.MODE)
+                check(entry is not None and entry.get("end", {}).get("reason") == "Planned")
+                check(entry["end"]["resources_closed"] is True)
+                value = r.retain(history.MODE, None, expected_head=r.journal.state()["head"])
+                history._check_retained_decode(digest(value))
+            else:
+                value = history.retain_exited(expected_head=r.journal.state()["head"])
+            history.close(reason="Planned", expected_head=r.journal.state()["head"])
+            self.relay_gsp_origin()  # Local durable copy, including End/Cleanup.
+            self._binding()
+            check(self._task_history() is history)
+            ended = r._entry(history.MODE)
+            check(ended is not None and ended.get("end", {}).get("reason") == "Planned")
+            check(ended["end"]["resources_closed"] is True)
+            check(ended.get("cleanup", {}).get("resources_closed") is True)
+            return dict(
+                target_sha256=self.target.sha256,
+                mode=history.MODE,
+                raw_payload_sha256=digest(value),
+                history_closed=True,
+                observation_copied=True,
+                **{
+                    name: False
+                    for name in (
+                        "allocation_authority_verified",
+                        "independent_deadline_verified",
+                        "physical_release_verified",
+                        "settlement_authorized",
+                        "accounting_eligible",
+                        "release_verified",
+                        "execution_enabled",
+                    )
+                },
+            )
+
     def close(self):
         check(os.getpid() == self.pid)
         check(self.threaded is self.threaded_pin)

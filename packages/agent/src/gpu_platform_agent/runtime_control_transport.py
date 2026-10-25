@@ -30,6 +30,7 @@ OPERATIONS = frozenset(
         "allocation-observe",
         "allocation-close",
         "allocation-close-retired",
+        "rm-history-finish-exited",
         "claim-release",
         "release-deadline",
         "release-deadline-recover",
@@ -88,6 +89,31 @@ def result_valid(result, request):
     check(result.get("target_sha256") == request["target_sha256"])
     check(result.get("operation") == request["operation"])
     check(type(result.get("native_invoked")) is bool)
+    if request["operation"] == "rm-history-finish-exited":
+        from gpu_platform_evidence.runtime_gsp_diagnostic import CLIENT_STORAGE_MODE
+
+        check(
+            set(result)
+            == {
+                "target_sha256",
+                "operation",
+                "native_invoked",
+                "mode",
+                "raw_payload_sha256",
+                "history_closed",
+                "observation_copied",
+                "allocation_authority_verified",
+                "independent_deadline_verified",
+                "physical_release_verified",
+                "settlement_authorized",
+                "accounting_eligible",
+                "release_verified",
+                "execution_enabled",
+            }
+        )
+        check(result["native_invoked"] is False and result["mode"] == CLIENT_STORAGE_MODE)
+        check(result["history_closed"] is result["observation_copied"] is True)
+        sha(result["raw_payload_sha256"])
     if request["operation"] == "claim-release":
         check(result.get("profile") == "runtime-gpu-claim-release/v1")
         check(result.get("settlement_id") == request["settlement_id"])
@@ -181,9 +207,12 @@ class RuntimeControlServer:
                     check(request["target_sha256"] == self.target_sha256)
                     check(request["custody_sha256"] == self.custody_sha256)
                     # Same lifetime-owned journal/lease, not a transport journal.
-                    with self.node.handler.authority.lease(
-                        self.node.handler.native.target, "state"
+                    issuer = self.node.handler.authority.gpu_allocation_issuer
+                    with (
+                        self.node._creator_metadata(),
+                        self.node.handler.authority.lease(self.node.handler.native.target, "state"),
                     ):
+                        check(self.node.handler.authority.gpu_allocation_issuer is issuer)
                         check(peer(channel, server=True) == identity)
                         check(self.node.target_sha256 == self.target_sha256)
                         check(self.node.custody_sha256 == self.custody_sha256)

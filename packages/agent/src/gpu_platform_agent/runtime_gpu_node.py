@@ -103,6 +103,7 @@ class GPUNode:
                     "allocation-observe",
                     "allocation-close",
                     "allocation-close-retired",
+                    "rm-history-finish-exited",
                     "claim-release",
                     "release-deadline",
                     "release-deadline-recover",
@@ -125,6 +126,23 @@ class GPUNode:
             h = self.handler
             with self._creator_metadata(), h.authority.lease(h.native.target, "state"):
                 self._binding(request["target_sha256"], request["custody_sha256"])
+                if op == "rm-history-finish-exited":
+                    from gpu_platform_agent.runtime_gpu_allocation import (
+                        OriginalGPUAllocationIssuer,
+                    )
+                    from gpu_platform_agent.runtime_target_driver import (
+                        OriginalTargetDriverLifecycle,
+                    )
+
+                    issuer = h.authority.gpu_allocation_issuer
+                    check(type(issuer) is OriginalGPUAllocationIssuer and issuer.node is self)
+                    capture = issuer.driver_lifecycle
+                    check(type(capture) is OriginalTargetDriverLifecycle)
+                    check(capture.issuer is issuer and capture.threaded)
+                    return capture.finish_exited_rm_history() | {
+                        "operation": op,
+                        "native_invoked": False,
+                    }
                 if op == "claim-release":
                     from gpu_platform_agent.runtime_gpu_allocation import (
                         OriginalGPUAllocationIssuer,

@@ -1,6 +1,14 @@
 # GPT-5.6-Sol High 개발 인계서
 
-## v0.829 후속 현재 — 원래 pidfd 종료 뒤 원문 보존
+## v0.829 후속 현재 — 인증된 원래 history 종료 제어
+
+[최신 구현·실패 이력·다음 티켓](../../design/exited-history-controller.md) · [검증](../../evidence/exited-history-controller-2026-10-25.json).
+
+기존 private mTLS/controller에 원래 mode41 종료·Planned End/Cleanup·로컬 내구 copy를 연결했다. 같은 owner/cut/current·bound relay만 사용하고 미기록 End/Gap/ScopeLost를 승격하지 않는다. 해시/metadata 응답은 중앙 ACK·GPU 반환이 아니며 native Delete에 새 gate를 두지 않는다. 같은4313 SHA의5전체파일+선택2에서130수집/실행/통과(신규30)·정적검사 통과·새/tmpPG2/잔여0이다. 초기 TEST 실패·감사41참조를 분리 기록했다. 실제 cluster/GPU/source/listener/설치·전수0·미배포다.
+
+다음은 P1-O3/R2의 같은 실제 daemon/controller/user/source/S1·종료 Raw/headACK/current/재시작과 적격 allocation/backing/firmware/end/fence, 기존 중앙 실제 비영GPU/LWS·다중노드→동일P2/P3/RC·최종전수다. 완료 probe/공급/설치/CAS·ALL/reset을 반복하지 않으며 첫 배포판 미완료다.
+
+## v0.829 후속 이력 — 원래 pidfd 종료 뒤 원문 보존
 
 [최신 구현·실패 이력·다음 티켓](../../design/exited-client-storage-retention.md) · [검증](../../evidence/exited-client-storage-retention-2026-10-25.json).
 

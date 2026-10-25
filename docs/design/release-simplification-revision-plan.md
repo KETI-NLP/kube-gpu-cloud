@@ -1,6 +1,14 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
-## v0.829 후속 현재 — 생성/live와 명시 종료 관측의 조건 분리
+## v0.829 후속 현재 — 기존 private controller의 명시 종료 관측
+
+[구현·검증·미완료](exited-history-controller.md) · [검증](../evidence/exited-history-controller-2026-10-25.json).
+
+내부 원래 actor 함수에만 있던 mode41 종료 수집을 기존 인증 controller 명령으로 연결했다. 새 provider/센서/회계기 대신 원래 source/S1·Planned End/Cleanup·bound outbox를 사용한다. metadata→journal 잠금 순서를 고치고 미기록 End/Gap/ScopeLost 승격을 막았다. 원문/자격은 응답하지 않고 모든 권위 flag는 false이며 state/Delete에 새 필수 조건을 더하지 않았다.
+
+제품3/TEST3 변경·같은4313 SHA·5전체파일+선택2의130수집/실행/통과(신규30)·초기 TEST 기대값 실패 보존·정적검사 통과다. 실제 로컬 mTLS/S1·API/archive/headACK·keyless/비영 hold 불변이고 실제 cluster/GPU/source/listener/설치·전수0·제품 미배포다. 실제 원래 daemon/controller/user 수용과 적격 exact580 physical composite·중앙 비영GPU/LWS/다중노드→동일P2/P3/RC·최종전수는 남는다. 완료 actual64/공급/설치/CAS·ALL/reset을 반복하지 않으며 첫 배포판 미완료다.
+
+## v0.829 후속 이력 — 생성/live와 명시 종료 관측의 조건 분리
 
 [구현·검증·남은 조건](exited-client-storage-retention.md) · [검증](../evidence/exited-client-storage-retention-2026-10-25.json).
 

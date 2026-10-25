@@ -1,6 +1,16 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
-## v0.829 후속 현재 — 원래 pidfd 종료 뒤 mode41 원문 보존
+## v0.829 후속 현재 — 인증된 원래 history 종료 제어
+
+[구현·검증·다음 조건](../../design/exited-history-controller.md) · [검증](../../evidence/exited-history-controller-2026-10-25.json).
+
+P1-O3/R2의 기존 private mTLS/controller에서 원래 mode41 Raw·Planned End/Cleanup·사전 bound outbox copy를 명시적으로 요청할 수 있다. requester가 source/경로/키/FD/provider/timeout을 선택하지 못하며 결과는 해시/metadata와 false 권위 flag뿐이다. creator metadata→journal 잠금 순서·issuer pin·원래 current를 유지한다. 미기록 End/Gap/ScopeLost 미승격·native Delete 비결합이며 새 센서/mode/source/회계/SQL은0이다.
+
+같은4313 SHA·5전체파일+선택2의130수집/실행/통과(신규30)·390phase·원래exit0/0·정적검사 통과다. 초기 TEST 기대값1실패/예비16은 별도다. 로컬 mTLS·S1·API/archive/headACK·keyless/비영 hold 불변이며 GPU 양성은 TEST다. 새/tmpPG2/잔여0·감사41참조·보존35DB/SQL64/lock/원본11/동결45 유지·실제 cluster/GPU/source/DB/listener/설치/전환·전수0·제품 미배포다.
+
+**다음 개발·시험:** 같은 실제 원래 daemon/controller/user/source/S1의 명령→종료 Raw→archive/headACK·재전송/재시작/current 및 적격 exact580 allocation/backing/공유·위임/지연/firmware·독립 end/fence composite를 수용한다. 관측 종료/복사를 반환 권위로 삼지 않는다. 기존 중앙 실제 비영GPU/LWS·지원 다중노드→동일P2 공식여정/복구→고정P3/RC·최종전수는 필수다. 완료 actual64/공급/설치/CAS·ALL/reset·oldGap/Unknown 우회0을 유지하며 첫 배포판 미완료다.
+
+## v0.829 후속 이력 — 원래 pidfd 종료 뒤 mode41 원문 보존
 
 [구현·시험·다음 조건](../../design/exited-client-storage-retention.md) · [검증](../../evidence/exited-client-storage-retention-2026-10-25.json).
 

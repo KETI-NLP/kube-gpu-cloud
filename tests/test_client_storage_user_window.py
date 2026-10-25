@@ -183,7 +183,7 @@ def test_same_held_user_S1_API_head_ACK_lost_reply_keyless_recovery_no_settlemen
     storage_delivery(window, h, submit, tmp_path, monkeypatch)
 
 
-def storage_delivery(window, h, submit, tmp_path, monkeypatch, *, retain_raw=None):
+def storage_delivery(window, h, submit, tmp_path, monkeypatch, *, retain_raw=None, bound_box=None):
     from conftest import query
     from gpu_platform.adapters.observation_archive_store import LocalObservationArchive
     from gpu_platform.application.scheduler import Scheduler
@@ -207,7 +207,7 @@ def storage_delivery(window, h, submit, tmp_path, monkeypatch, *, retain_raw=Non
         "boundary",
         lambda self, **kw: original(self, **kw) | dict(native_calls=0, native_clock=0),
     )
-    box = box_for((recorder,), tmp_path)
+    box = bound_box if bound_box is not None else box_for((recorder,), tmp_path)
     publisher = OriginalGSPObservationPublisher(recorder, box)
     publisher.bind(
         dict(server="http://127.0.0.1", ca_sha256=None),
