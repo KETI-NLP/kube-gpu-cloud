@@ -1,6 +1,14 @@
 # GPT-5.6-Sol High 개발 인계서
 
-## v0.829 후속 현재 — 같은 Root의 원래 파일·close 관측 결속
+## v0.829 후속 현재 — 기존64 자기 공유 할당 원문 경로
+
+[최신 계약·구현·다음 실제 작업](../../design/client-storage-active-window.md) · [검증](../../evidence/client-storage-active-window-2026-10-26.json).
+
+기존 같은64 수집기의 고정 자기 Root2/16KiB 할당·복제·해제/FD 종료 단회 경로를 구현했다. 모호한 Free/close 재시도0·남은 자기 정리 지속·내구 Raw 전 decode0·새 hook/mode/source/회계/SQL0·물리/S1 권위false다. 고정4349 SHA·6전체파일223수집/실행/통과(신규34)·669phase·원래exit0·정적검사·감사29참조이며 초기192/4와 중간223은 별도 보존·가산0이다. 실제 효과/전수·새PG/35DB 접근0·미배포·SQL64/lock/원본11/동결45 유지다.
+
+다음은 활성 범위/실제 current 대조→같은64 단회 자기 할당 원문→private/tmp 보존→기존 해석기의 실패/미관측 판정이다. 적격 physical composite·실제 user/source/S1·비영GPU/LWS/다중노드→동일P2/P3/RC·최종전수는 남으며 첫 배포판 미완료다. 기존 비활성/Raw/ACK를 실행·반환 권위로 확대하지 않는다.
+
+## v0.829 후속 이력 — 같은 Root의 원래 파일·close 관측 결속
 
 [최신 구현·실패 대조·다음 티켓](../../design/original-root-lineage.md) · [검증](../../evidence/root-file-close-links-2026-10-25.json).
 

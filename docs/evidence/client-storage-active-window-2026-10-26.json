@@ -1,0 +1,25 @@
+{
+  "date": "2026-10-26",
+  "baseline": "764e6686da2f23214fb5fa227aeb244f135c6b7b",
+  "development": "v0.829 follow-up",
+  "schema": "064",
+  "scope": "Fixed trusted-operator single active64 own shared-allocation raw collection, locally implemented/tested; NOT actually executed on Spark or a new source/physical backend.",
+  "source_files": 4349,
+  "source_sha256": {
+    "scripts/runtime_client_storage_window.py": "38993f65022c13c7ba9b2deeab50b04fc7addc5897b933df87f636247a5e1254",
+    "tests/test_runtime_client_storage_window.py": "aa4412bc5ee9f1148e0a6bda456392031e85617e3c4948a1fd61de768d484648"
+  },
+  "related": {"whole_files": 6, "collected": 223, "executed": 223, "passed": 223, "new": 34, "phases": 669, "exit": 0, "warnings": 2, "pytest_seconds": 108.90, "parent_seconds": 110.36651854775846},
+  "initial": {"collected": 196, "executed": 196, "passed": 192, "failed": 4, "exit": 1, "included_in_final_pass_count": false, "cause": "TEST fake Session omitted fd; corrected TEST and strengthened cleanup assertions"},
+  "intermediate": {"collected": 223, "passed": 223, "exit": 0, "included_in_final_pass_count": false, "superseded_reason": "Review separated raw collection from decode; caller must durably retain full raw before existing pure decoder"},
+  "audit": {"path": "/tmp/gp-storage-window-raw.yZTOK4K6/audit-result.json", "sha256": "a9ad69252af26a383e550f2767dff39a3fc9cad67121d786ea18257f70331edb", "references": 29},
+  "actual_cluster_or_host_or_GPU_or_source_or_DB_or_install_operations": 0,
+  "whole_project_collection_or_execution": 0,
+  "fresh_tmp_postgres": 0,
+  "preserved35_DB_access": 0,
+  "SQL64_lock_original11_frozen45_preserved": true,
+  "new_hook_or_capture_mode_or_source_or_accountant_or_SQL": 0,
+  "physical_authority": false,
+  "source_S1_or_accounting_authority": false,
+  "first_release_complete": false
+}

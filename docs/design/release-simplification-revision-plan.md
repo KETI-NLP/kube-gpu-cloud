@@ -1,6 +1,14 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
-## v0.829 후속 현재 — 추가 센서 없이 기존 원문 안의 파일·close 연결
+## v0.829 후속 현재 — 새 센서 없이 기존64 자기 할당 원문 수집
+
+[계약·구현·검증·다음 실제 작업](client-storage-active-window.md) · [검증](../evidence/client-storage-active-window-2026-10-26.json).
+
+이미 완료한 비활성64 검사를 되풀이하지 않고 같은 collector/고정 저수준 ABI의 자기 Root2·16KiB 공유 할당/복제/해제·FD 종료 단회 경로를 구현했다. 새 hook/mode/source/회계/SQL0·재시도0·남은 자기 정리 지속이다. 검토에서 조기 decode를 제거해 호출자가 전체 Raw를 내구 보존한 뒤 기존 decoder를 사용하도록 분리했고 별도 host journal은 만들지 않았다.
+
+고정4349 SHA·6전체파일223수집/실행/통과(신규34)·669phase·원래exit0·정적검사·감사29참조다. 초기192/4 TEST 실패·중간223통과는 보존·가산0이며 최종 전체를 재실행했다. 실제 효과/전수·새PG/35DB 접근0·미배포·보존 자료 유지다. 다음은 활성 범위/current 대조→단회 자기 원문/비공개 보존/해석이며 물리/S1 권위가 아니다. 필수 적격 backend·실제 user/source/정산·다중노드→동일P2/P3/RC·최종전수까지 완료 기준을 유지한다. Unknown 우회·ALL/reset 반복·선택 센서 확장0·첫 배포판 미완료다.
+
+## v0.829 후속 이력 — 추가 센서 없이 기존 원문 안의 파일·close 연결
 
 [구현·검증·잔여](original-root-lineage.md) · [검증](../evidence/root-file-close-links-2026-10-25.json).
 

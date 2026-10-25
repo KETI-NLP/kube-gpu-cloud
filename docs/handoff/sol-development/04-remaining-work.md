@@ -1,6 +1,16 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
-## v0.829 후속 현재 — 같은 Root의 원래 파일·close 관측 결속
+## v0.829 후속 현재 — 기존64 단회 활성·자기 공유 할당 원문 경로
+
+[계약·구현·실패 시험·다음 실제 작업](../../design/client-storage-active-window.md) · [검증](../../evidence/client-storage-active-window-2026-10-26.json).
+
+같은64 수집기와 기존 저수준 ABI로 고정 Root2/16KiB 공유 할당·복제·해제/FD 종료를 단회 관측하는 운영자 경로를 구현했다. 새 hook/mode/source/회계/SQL은0이다. 자기 의무 정리는 권한 상실 뒤에도 수행하고 모호한 Free/close는 재시도하지 않는다. 내구 원문 보존 전 decode0·항상 synthetic/unqualified/물리·S1/회계 권위false다.
+
+고정4349 SHA·6전체파일223수집/실행/통과(신규34)·669phase·원래exit0·정적검사·감사29참조다. 초기192/4 TEST 실패와 중간223통과는 별도 보존·가산0이다. 동시8/cold2 포함·양성 host/ioctl/BPF는 TEST이며 새PG/35DB 접근·실제 효과·전수0·미배포다. SQL64/lock/원본11/동결45/Unknown/Credit/slot 유지다.
+
+**다음 개발·시험:** 활성 범위와 현재 대상/UID/boot/권한을 대조→같은64 자기 할당 단회→개발 host private/tmp 원문 보존→기존 decoder로 원래 Root/storage/공유·Free/close·미관측/실패 경계를 판정한다. 비활성 승인을 활성으로 확대하거나 이를 실제 사용자/S1/물리 정산으로 올리지 않는다. 적격 전체 allocation/backing/위임·FD/VMA/지연/firmware/end/fence·실제 user/source/S1/ACK·재전송/재시작/current·중앙 비영GPU/LWS/지원 다중노드→동일P2 여정/복구→P3/RC·최종전수가 필수 잔여이며 첫 배포판 미완료다. ALL/reset 반복·Unknown 우회0이다.
+
+## v0.829 후속 이력 — 같은 Root의 원래 파일·close 관측 결속
 
 [구현·대조·다음 조건](../../design/original-root-lineage.md) · [검증](../../evidence/root-file-close-links-2026-10-25.json).
 

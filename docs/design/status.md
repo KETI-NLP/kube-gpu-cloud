@@ -1,4 +1,14 @@
-# v0.829 후속 현재 — 같은 Root의 원래 파일·close 관측 결속
+# v0.829 후속 현재 — 기존64 단회 활성·자기 공유 할당 원문 경로
+
+[구현·실패 시험·다음 실제 작업](client-storage-active-window.md) · [검증](../evidence/client-storage-active-window-2026-10-26.json).
+
+기존 같은64 수집기에 arm→자기 Root2/16KiB sysmem/복제→Free/FD close→seal/read1회를 고정했다. 실패해도 남은 자기 정리는 계속하고 모호한 Free/close는 재시도하지 않는다. Raw는 비공개 반환하며 내구 보존 전 decode하지 않는다. 새 hook/mode/source/회계/SQL은0이고 이 진단은 사용자/S1·firmware/물리 권위가 아니다.
+
+고정4349 SHA·6전체파일 **223수집/223실행/223통과(신규34)**·669phase·원래exit0·정적검사·감사29참조다. 초기196의192통과/4 TEST 실패와 중간223통과는 보존·가산0이며 최종 분리된 소스로 전체6파일을 재실행했다. 동시8구간/cold2는 수에 포함·양성 host/ioctl/BPF는 TEST다. 새PG/35DB 접근·실제 cluster/host/GPU/source/제품DB/설치/전환·전체전수0이다. 실제909/SQL64/lock/원본11/동결45/Unknown/Credit/slot 유지다.
+
+**다음 P1-O3/R2:** 활성 범위/실제 현재 환경 대조→같은64 자기 할당 단회→개발 호스트 private/tmp 원문 보존→기존 해석기의 원래 Root/storage·공유/해제 및 실패 판정이다. 기존 비활성 승인을 활성으로 확대하지 않는다. 적격 전체 allocation/backing/위임·FD/VMA/지연/firmware/독립 end/fence·실제 user/source/S1/archive/headACK·재전송/재시작/current·중앙 비영GPU/LWS/다중노드→동일P2/P3/RC·최종전수는 남는다. 완료검사/ALL/reset 반복·Unknown 우회 없이 **첫 배포판 미완료**다.
+
+# v0.829 후속 이력 — 같은 Root의 원래 파일·close 관측 결속
 
 [구현·실패 대조·다음 시험](original-root-lineage.md) · [검증](../evidence/root-file-close-links-2026-10-25.json).
 
