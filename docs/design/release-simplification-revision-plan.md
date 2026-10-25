@@ -1,6 +1,14 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
-## v0.829 후속 현재 — 기존 scheduler 재사용과 원래 관측 제어 drain
+## v0.829 후속 현재 — 기존 daemon 수명과 관측 제어 연결
+
+[구현·검증·미완료](observation-daemon-lifetime.md) · [검증](../evidence/observation-daemon-lifetime-2026-10-25.json).
+
+기존 실행의 선택 private 입력과 첫 Create Node에 상속 listener/TLS를 연결했다. 인증서 DER/CRI actor를 혼동하지 않고 원래 pre-Create 중앙 reader/remote/current를 재사용하며 main 정상/실패/finally에서 관측 accepted 작업부터 drain한다. 새 listener 생성/자격/source/센서/회계/SQL·state/Delete gate 없이 기존 경로를 유지한다.
+
+제품5/TEST1 변경·같은4328 SHA·13전체파일350수집/실행/통과(신규26)·정적검사·새/tmpPG2/잔여0·감사82참조다. 초기 nonblocking 결함과 TEST 중첩 reader 실패를 보존하고 보정했다. 긍정 host/GPU/controller scope·main host 포트는 TEST·실제 cluster/source/listener/설치·전수0·미배포다. 다음 필수는 공식 FD handoff/TLS 입력과 실제 원래 daemon/Node/user/source/S1·적격 exact580 physical composite·중앙 비영GPU/LWS/다중노드→동일P2/P3/RC·최종전수다. 완료 actual64/공급/반입/CAS·ALL/reset 반복으로 대체하지 않으며 첫 배포판 미완료다.
+
+## v0.829 후속 이력 — 기존 scheduler 재사용과 원래 관측 제어 drain
 
 [구현·검증·미완료](observation-control-owner.md) · [검증](../evidence/observation-control-owner-2026-10-25.json).
 

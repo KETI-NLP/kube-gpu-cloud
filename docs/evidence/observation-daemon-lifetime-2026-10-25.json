@@ -1,0 +1,98 @@
+{
+  "date": "2026-10-25",
+  "baseline": "0258753c8654d2400167be0671aecb2f0bf3b9a5",
+  "schema": "064",
+  "design": "docs/design/observation-daemon-lifetime.md",
+  "audit": {
+    "path": "/tmp/gp-lifetime.2hMB2kwh/audit-result.json",
+    "sha256": "4ed2e9583ddf47324ee6b30c5d99ab9f45767f16fc55fb82134968857cce66de",
+    "references": 82
+  },
+  "related": {
+    "whole_files": 13,
+    "collected": 350,
+    "executed": 350,
+    "passed": 350,
+    "new": 26,
+    "phases": 1050,
+    "original_processes": 2,
+    "exits": [0, 0],
+    "groups": {
+      "final-focus": {
+        "collected": 26, "executed": 26, "passed": 26, "phases": 78,
+        "exit": 0, "wall_seconds": 15.85645386017859
+      },
+      "regression": {
+        "collected": 324, "executed": 324, "passed": 324, "phases": 972,
+        "exit": 0, "wall_seconds": 764.18220410496
+      }
+    }
+  },
+  "stable_source_files": 4328,
+  "source_unchanged": true,
+  "source_sha256": {
+    "packages/agent/src/gpu_platform_agent/runtime_gpu_host_execution.py": "4376ed6f7ac2754c2e85afcea7fefde41ab7928399b8ac614c20f6a673664e31",
+    "packages/agent/src/gpu_platform_agent/runtime_gpu_host_runtime.py": "445be8daa9234440e5ed45c0b75ce54412d83780a6c3ae478346e519dc8e955d",
+    "packages/agent/src/gpu_platform_agent/runtime_gsp_origin.py": "e7e3864cc327c46ac8f301606c9329f6c72f87d995c1e205b95b9614953d2a72",
+    "packages/agent/src/gpu_platform_agent/runtime_member_resolution.py": "a6837a112d76858a7441ef065a88aff505a73928404e548a4494aa0d8cfebd8b",
+    "packages/agent/src/gpu_platform_agent/runtime_observation_lifetime.py": "8836a6950dac97fbb02fb1bc38f83d3dcaf944e958c53fdabb102d10cdbef051",
+    "tests/test_runtime_observation_lifetime.py": "81cbbe7901f8b8c7bd47462328525581f86a57760c11d5c346cd084f5d93420c"
+  },
+  "process_records": [
+    "/tmp/gp-lifetime.2hMB2kwh/final-focus/process.json",
+    "/tmp/gp-lifetime.2hMB2kwh/final-focus/terminal.json",
+    "/tmp/gp-lifetime.2hMB2kwh/regression/process.json",
+    "/tmp/gp-lifetime.2hMB2kwh/regression/terminal.json"
+  ],
+  "initial_history": {
+    "diagnostic": {
+      "call_failed": 1, "call_passed": 0, "collected": 1, "exit": 1,
+      "included_in_final_pass_count": false, "setup_or_teardown_errors": 0, "source_unchanged": true
+    },
+    "diagnostic2": {
+      "call_failed": 1, "call_passed": 0, "collected": 1, "exit": 1,
+      "included_in_final_pass_count": false, "setup_or_teardown_errors": 0, "source_unchanged": true
+    },
+    "focus": {
+      "call_failed": 1, "call_passed": 24, "collected": 25, "exit": 1,
+      "included_in_final_pass_count": false, "setup_or_teardown_errors": 0, "source_unchanged": true
+    },
+    "preliminary": {
+      "call_failed": 1, "call_passed": 12, "collected": 13, "exit": 1,
+      "included_in_final_pass_count": false, "setup_or_teardown_errors": 1, "source_unchanged": true
+    },
+    "second": {
+      "call_failed": 1, "call_passed": 20, "collected": 21, "exit": 1,
+      "included_in_final_pass_count": false, "setup_or_teardown_errors": 0, "source_unchanged": true
+    },
+    "third": {
+      "call_failed": 1, "call_passed": 20, "collected": 21, "exit": 1,
+      "included_in_final_pass_count": false, "setup_or_teardown_errors": 0, "source_unchanged": true
+    }
+  },
+  "early_orchestration_error": "Nonexistent TMPDIR rejected before pytest; corrected to actual mktemp result",
+  "static": {"ruff_check": 0, "ruff_format_check": 0, "mypy_product_files": 5, "mypy_exit": 0, "diff_check": 0},
+  "final_fresh_tmp_postgres_fixtures": 2,
+  "fixture_residue_pidfiles": 0,
+  "own_listener_duplicates_only": true,
+  "existing_nonblocking_OFD_flags_preserved": true,
+  "original_preCreate_permission_reader_retained": true,
+  "controller_scope_callback_is_TEST": true,
+  "real_local_TLS_Node_S1_outbox_API_archive": true,
+  "positive_host_kernel_GPU_inputs_are_TEST": true,
+  "main_normal_and_failure_drain_order_TEST_host_ports": true,
+  "actual_cluster_or_GPU_or_source_or_listener_install_or_rollout_operations": 0,
+  "preserve35_DB_access": 0,
+  "whole_project_collection_or_execution": 0,
+  "SQL64_lock_original11_frozen45_preserved": true,
+  "new_accountant_or_source_or_sensor_or_native_authority": 0,
+  "installed907_modified_by_this_increment": false,
+  "first_release_complete": false,
+  "remaining": [
+    "Official installation FD handoff and approved TLS/controller inputs; actual original daemon/Node/user/source/S1 lifetime",
+    "Actual terminal Raw/archive/headACK/loss/retransmission/restart/current acceptance",
+    "Qualified exact580 complete allocation/backing/firmware/independent end/fence composite",
+    "Existing central nonzero GPU/LWS settlement and supported multinode training/inference",
+    "Same P2 offline/TLS/separate-role API/CLI/worker journeys/recovery; fixed P3/RC/full regression"
+  ]
+}

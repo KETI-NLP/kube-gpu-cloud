@@ -1,4 +1,14 @@
-# v0.829 후속 현재 — 관측 제어의 제한 수락·drain / 실제 배치·GPU 잔여
+# v0.829 후속 현재 — 원래 daemon 관측 제어 수명 / 실제 설치·GPU 잔여
+
+[구현·실패 이력·다음 개발/시험](observation-daemon-lifetime.md) · [검증](../evidence/observation-daemon-lifetime-2026-10-25.json).
+
+선택 private 설치 입력으로 상속 listener/TLS를 원래 execution→첫 Create Node→기존 수락기에 연결했다. 인증서 DER와 CRI actor 신원을 구분해 동일 pre-Create 중앙 reader/remote의 현재 운영자 권한을 재사용한다. main 정상/실패/finally와 execution close는 관측 accepted 작업을 서비스·daemon·host보다 먼저 drain한다. 새 bind/listen·자격/source/센서/회계/SQL·정리 gate는0이며 drain/ACK는 물리 반환이 아니다.
+
+같은4328 SHA·13전체파일 **350수집/350실행/350통과(신규26)**·1050phase·원래exit0/0·정적검사 통과·새/tmpPG2/잔여0·감사82참조다. 초기6실행 call실패6/정리오류1과 pytest 전 TMPDIR 오류를 별도 보존·가산0으로 기록했다. 실제 로컬 FD/TLS/Node/S1/API/archive지만 긍정 host/kernel/GPU/controller scope·main host 포트는 TEST다. 실제 cluster 읽기/exec/DB/source/listener/설치/전환·전수0·미배포이며 SQL64/lock/원본11/동결45/35DB 유지다.
+
+**다음 P1-O3/R2:** 같은 실제 primary 설치의 공식 FD handoff·TLS/명시 위임 입력과 원래 daemon/첫 Node/user/source/S1의 종료 Raw/archive/headACK·유실/재전송/재시작/current, 적격 exact580 allocation/backing/firmware/독립 end/fence를 수용한다. 기존 중앙 실제 비영GPU/LWS·지원 다중노드→동일P2 공식여정/복구→고정P3/RC·최종전수는 필수다. 완료 actual64/공급/반입/CAS·ALL/reset 반복·oldGap/Unknown 우회0이며 **첫 배포판 미완료**다.
+
+# v0.829 후속 이력 — 관측 제어의 제한 수락·drain / 실제 배치·GPU 잔여
 
 [구현·실제 읽기·다음 개발/시험](observation-control-owner.md) · [검증](../evidence/observation-control-owner-2026-10-25.json).
 

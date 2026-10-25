@@ -405,7 +405,8 @@ def inputs(value):
             + (" target_driver_observation" if "target_driver_observation" in value else "")
             + (" gsp_origin_observation" if "gsp_origin_observation" in value else "")
             + (" rm_history_observation" if "rm_history_observation" in value else "")
-            + (" gsp_observer" if "gsp_observer" in value else ""),
+            + (" gsp_observer" if "gsp_observer" in value else "")
+            + (" observation_control" if "observation_control" in value else ""),
             # Driver and source identities are trusted startup inputs, never RPC facts.
         )
         check(value["profile"] in {PROFILE, INFRASTRUCTURE_PROFILE, RELEASE_PROFILE})
@@ -507,6 +508,7 @@ class OriginalGPUHostExecution:
         self.materialized_request = self.materialized_template = None
         self.materialized_sandbox = self.pending_sandbox = None
         self.cri_capture = None
+        self.observation = None
         self.termination_mount = None
         self.stage = self.stage_pin = "new"
         self.kubelet_ingress = None
@@ -539,6 +541,14 @@ class OriginalGPUHostExecution:
             self.runtime, self.target = runtime, _target(self.value)
             check(runtime.host.plan.scope == self.target.scope)
             runtime.bind_execution(self)  # Retain before source/image/connection IO.
+            if "observation_control" in self.value:
+                from gpu_platform_agent.runtime_observation_lifetime import (
+                    OriginalObservationLifetime,
+                )
+
+                self.observation = OriginalObservationLifetime(self.value["observation_control"])
+                self._retain("observation", self.observation)  # BEFORE FD/TLS/partial startup.
+                self.observation.open()
             self.source = RuntimeAllocationSource(self.value["source"])
             self._retain("source", self.source)
             check(self.source.box.registered["registration"]["scope"] == asdict(self.target.scope))
@@ -613,6 +623,8 @@ class OriginalGPUHostExecution:
                     check(not service.errors)
                     if service.thread is not None:
                         check(service.thread.is_alive())
+            if self.observation is not None:
+                self.observation.current()
             self._local()
         except Exception:
             raise GPUHostExecutionError() from None
@@ -1103,6 +1115,8 @@ class OriginalGPUHostExecution:
         self._retain("created_id", self.created_id)
         self.current()
         self._stage("created")
+        if self.observation is not None:
+            self.observation.start(self.gpu, self.remote)  # SAME first Node, no new Create.
         return self.created_id
 
     def _start_container(self, received_request=None):
@@ -1264,6 +1278,16 @@ class OriginalGPUHostExecution:
             settlement_authorized=False,
         )
 
+    def drain_observation(self):
+        """Also used by main's failure/finally paths BEFORE daemon/host cleanup."""
+        from gpu_platform_agent.runtime_observation_lifetime import OriginalObservationLifetime
+
+        check(self.pid == os.getpid())
+        for name, original in self.resources_pin:
+            if name == "observation":
+                assert isinstance(original, OriginalObservationLifetime)
+                original.close()  # SAME retained partial owner, never a replacement.
+
     def close(self):
         """Drain same workers then close metadata only; never stop native/daemon."""
         check(self.pid == os.getpid())
@@ -1271,6 +1295,7 @@ class OriginalGPUHostExecution:
             check(self.closed is self.closed_pin)
             if self.closed:
                 return
+            self.drain_observation()
             self._resources_current()
             for service in (self.gpu, self.sandbox):
                 if service is not None:

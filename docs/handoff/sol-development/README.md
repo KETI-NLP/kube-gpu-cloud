@@ -1,6 +1,14 @@
 # GPT-5.6-Sol High 개발 인계서
 
-## v0.829 후속 현재 — 관측 제어의 제한 수락·drain
+## v0.829 후속 현재 — 원래 daemon 관측 제어 수명
+
+[최신 구현·실패 이력·다음 티켓](../../design/observation-daemon-lifetime.md) · [검증](../../evidence/observation-daemon-lifetime-2026-10-25.json).
+
+선택 private 상속 FD/TLS를 원래 execution/첫 Create Node에 연결하고 동일 중앙 reader/remote/current로 명시 위임을 검사한다. main 정상/실패/finally가 관측 작업을 서비스·daemon보다 먼저 drain하며 새 bind/listen/자격/회계·정리 gate는0이다. 같은4328 SHA·13전체파일350수집/실행/통과(신규26)·정적검사·새/tmpPG2/잔여0·감사82참조다. 초기 실패는 별도 보존했고 긍정 host/GPU/controller scope·main host 포트는 TEST·실제 cluster/설치·전수0·미배포다.
+
+다음은 실제 primary 설치의 FD handoff/TLS 입력·원래 daemon/Node/user/source/S1 종료 Raw/archive/headACK/current·유실/재시작과 적격 exact580 physical composite, 기존 중앙 실제 비영GPU/LWS·다중노드→동일P2/P3/RC·최종전수다. 완료 probe/공급/반입/CAS·ALL/reset을 반복하지 않으며 첫 배포판 미완료다.
+
+## v0.829 후속 이력 — 관측 제어의 제한 수락·drain
 
 [최신 구현·실제 읽기·다음 티켓](../../design/observation-control-owner.md) · [검증](../../evidence/observation-control-owner-2026-10-25.json).
 

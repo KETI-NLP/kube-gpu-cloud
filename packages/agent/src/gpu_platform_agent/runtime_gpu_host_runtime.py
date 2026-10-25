@@ -996,6 +996,8 @@ def main(argv=None):
         runtime.close()
         return 0
     except Exception as error:
+        if runtime is not None and runtime.execution is not None:
+            runtime.execution.drain_observation()
         if runtime is not None:
             # Retain BEFORE owned abort mutates lifecycle. This is diagnostic
             # metadata, never a release fact or a substitute for original S1.
@@ -1032,6 +1034,8 @@ def main(argv=None):
         return 1
     finally:
         try:
+            if execution is not None:
+                execution.drain_observation()
             for sig, old in previous.items():
                 signal.signal(sig, old)
             if execution is not None and not execution.closed:

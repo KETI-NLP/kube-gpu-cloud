@@ -26,7 +26,11 @@ PROFILE = "runtime-original-gsp-allocation-origin/v1"
 def opt_in(value):
     """Closed installation option, not an RPC provider or an authority bit."""
     if "gsp_origin_observation" not in value:
-        check("gsp_observer" not in value and "rm_history_observation" not in value)
+        check(
+            "gsp_observer" not in value
+            and "rm_history_observation" not in value
+            and "observation_control" not in value
+        )
         return False
     from gpu_platform_evidence.runtime_target_driver import PROFILES
 
@@ -46,6 +50,15 @@ def opt_in(value):
 
         check(type(value["rm_history_observation"]) is str)
         check(value["rm_history_observation"] in HISTORY_PROFILES)
+    if "observation_control" in value:
+        from gpu_platform_agent.runtime_observation_lifetime import inputs as control_inputs
+        from gpu_platform_agent.runtime_rm_history_capture import CLIENT_STORAGE_PROFILE
+
+        check(
+            "gsp_observer" in value
+            and value.get("rm_history_observation") == CLIENT_STORAGE_PROFILE
+        )
+        control_inputs(value["observation_control"])
     return True
 
 
