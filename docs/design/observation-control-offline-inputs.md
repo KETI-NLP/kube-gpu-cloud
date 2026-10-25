@@ -1,0 +1,93 @@
+# 관측 제어 최신909의 offline 설치 입력
+
+2026-10-25 · v0.829 후속 / schema064 · 기준 `138a8756`.
+[검증](../evidence/observation-control-offline-inputs-2026-10-25.json) · [직전 Node 해시 연결](observation-original-binding.md).
+
+## 공급한 바이트와 범위
+
+기존907 이후 변경한 관측 수명/제어/해시와 backing/current 보정은 기존 설치에 없었다.
+현재 전체 payload는 **909파일**, 기존907 대비 추가/변경18개이며 모두 agent 모듈이다.
+동일907 설치/actual64를 반복하거나 기존 prefix를 고치지 않고, 현재 코드에 맞는 새
+official V6 offline 입력을 만들었다. 제품/scripts/TEST/SQL/uv.lock 수정은0이다.
+
+전체 payload SHA는 `ea75fd26c5e200728375176cea6c747324d9edcf06fc3fa27a483dc8f80c3369`다.
+계획된 새 prefix는 `/var/lib/gpu-platform/runtime-pilot-ea75fd26c5e200728375176cea6c7473`이며,
+이번에 실제 host에 생성하지 않았다. 기존907 설치/중앙 실행을 최신909라고 재라벨하지 않는다.
+
+| 공개 설치 입력 | bytes | SHA256 |
+| --- | ---: | --- |
+| AMD64 V6 inputs.tar | 144107520 | `9eda80594c1038481494dc1fa135269163d38d37b2ac0c1e3e98b7f65a6cc39a` |
+| ARM64 V6 inputs.tar | 138639360 | `7027dc91151dd5dd2a7640b7c8840a1212ccefdc25ad21d765f568f926665256` |
+
+배포용 두 archive와 metadata는
+[비공개 모드의 로컬 delivery](../../.local/observation-control-offline-ea75fd26c5e2/delivery.json)에
+새로 보존했다. directory0700·파일0600·O_EXCL/nofollow·복사 전후 원본 pin/hash와 파일/
+directory fsync를 확인했다. 기존 보관본 덮어쓰기·삭제0이며 자격/키/DB 데이터 포함0이다.
+개발 호스트 `/tmp` 파일시스템의 관측 여유는 약8.5GB였다. 실행 클러스터 Spark의 용량
+측정이 아니며 공간 확보를 위해 기존 자료를 임의 삭제하지 않았다.
+
+기존 고정 build tool161개와 upstream1409개를 대조하고 새 wheel7개를 만들었다.
+공식 `generate/build_pair`로 AMD64/ARM64 native 각3개를 생성했고 **6개 ELF bytes와
+native 입력은 기존과 동일**하다. 전체 Python 입력 결속만909로 바뀌었다. 새 hook,
+센서 모드, GPU 호출이나 physical backend를 추가한 빌드가 아니다.
+
+공식 prepare/install_files에서 캡슐별 manifest1+artifact45의 새 /tmp 바이트 staging을
+검증했다. native3·uv·pause image·제품 wheel7·고정 dependency31·requirements가 포함되며
+현재 uv.lock export와 전체 wheel/source payload가 일치한다. AMD 최소 glibc2.34·ARM2.27은
+입력 분석 결과이지 새 OS/GPU 지원 수용이 아니다. ARM 바이너리 실행은0이다.
+
+## 실제 offline 설치·실패/경쟁/재시작 시험
+
+새 wheel-only Python3.12.3 환경에서 공식 CLI27·import51·복구help3·pip check·41 선언을
+수용했다. 개발 dependency bridge/네트워크/클러스터/외부DB 없이 제품7/고정 dependency31을
+설치했다. 별도 새 persistent 환경은 전체909 SHA·추가 관측 모듈3개 경로/SHA와 순수 해시
+조회 계약을 확인했다. selector/양성 권위 flag14종도 거절했다. 이 값들은 **TEST 선언**이며
+실제 Node 해시나 controller 인가 receipt가 아니다.
+
+별도 환경의 cold process3개는 정상2/의도한 선언 변조 거절1이며 원래 파일을 복원·해시
+확인했다. 실제 OS/host/source를 열지 않았고 mTLS/첫 Node/사용자/GPU를 실행하지 않았다.
+검증한 같은 wheel의 official CLI smoke를 캡슐에서 다시 실행한 것으로 중복 보고하지 않는다.
+
+실제 새 캡슐 복사본의 아키텍처별8사례는 동시 destination 경쟁·완료/부분 설치의 새
+프로세스 재채택 거절·두 번째 write 뒤 주입 실패·틀린 pin·전송 변조·수정 tar pin을 주어도
+내부 hash 불일치·entry 잘림을 확인했다. 원래 두 캡슐과 staged46파일의 pin/bytes는 보존했다.
+총 **16사례/child18개/바이트 staging 성공2/예상 거절16**이며 pytest 수에 합산하지 않는다.
+host installer/root 설치나 실제 장애 복구·RPO/RTO 수용으로 올리지 않는다.
+
+첫 wheel 준비 helper는 사전 검증한 `build-tool-pins.json`을 다시 배타적으로 생성하려다
+`FileExistsError`/exit1로 **wheel 생성 전** 종료했다. 원래 실패/소스/pin을 보존하고 별도의
+보정 helper에서 기존 pin을 대조하도록 했다. 이후 build/install·native·capsule2·복사본 시험·
+delivery의 원래 작업6개는 모두exit0이다. 실패 기록을 덮어쓰거나 성공으로 계산하지 않았다.
+
+## 관련 회귀·감사·보존
+
+같은4339 source SHA·관련 **6개 전체 파일 311수집/311실행/311통과**·933phase·
+원래 pytest exit0·경고2다. JUnit 합27.362초/pytest29.67초/부모wall31.5628초를 구분했다.
+현재 새 AMD pair의 실제 로컬 CPU IPC를 포함하지만 권위/OS/센서의 긍정 입력은 TEST다.
+이전362/311 통과와 위16사례를 이번311에 합산하지 않는다. 전체 프로젝트 수집/전수0이다.
+
+감사427참조는 wheel/native/두 캡슐/전체 staging·로컬 delivery·각 original child PID/birth/
+exit·소스/collection/phase/JUnit·실패/경쟁/재시작을 결속한다. 직전 Node 해시 감사56참조도
+검증했다. build tool161·원본11·동결45·SQL001..064/uv.lock을 대조했으며 보존35DB 접근0이다.
+새PG fixture0·잔여 postmaster.pid0·새Ruff/mypy0이다. 문서 검증은 별도로 수행한다.
+
+실제 cluster 조회/exec·host 설치·새 BPF/센서/source/키·GPU·DB·중앙 image 빌드/반입/
+rollout은0이다. **909 ARM 실행/실제 pilot/GPU 정산/전체P2/RC 수용은 미완료**다.
+
+## 다음 필수 개발·시험
+
+P1-O3/R2: 새909 캡슐의 실제 Spark 새 불변 prefix 설치/재개방과 같은 원래 primary/daemon/
+첫 Node/user/source/S1의 해시→명시 종료 Raw→archive/headACK·응답 유실/재전송·키 없는
+재시작/current 수용을 진행한다. 이번의 payload 검증을 실제 실행 증거로 대체하지 않는다.
+
+현재 마지막 완료parent는 `/tmp/gp-storage-rollout.2UZi4Sng/live-plan/plan.private.json`의
+fdfa7ba3…681ed44/head810f4fa8…c8ddb4다. 옛907 설치용 private guard는 더 이전 parent와
+API desired/worker original view를 사용하므로 그대로 재생하지 않는다. 공식 completed
+runtime의 현재 desired view/Secret·UID/boot·prefix 부재·영향을 fresh 검사하는 경로로
+실제 설치를 진행해야 한다. 기존 hostPID/AppArmor/CAP·RO host/RW exact platform parent
+승인과 달라지는 영향은 대조하고 기존907/역사 원문을 보존한다.
+
+적격 exact580의 완전 allocation/backing/공유·위임/지연/firmware·독립 end/fence와 기존
+중앙 실제 비영GPU/LWS 정산·지원 다중노드→동일P2 공식 여정/복구→고정P3/RC·최종 전체
+회귀는 필수 잔여다. 완료 actual64/동일907 공급·설치/CAS·ALL/reset 반복·oldGap/Unknown
+우회0이며 **첫 팀 배포판 미완료**다.

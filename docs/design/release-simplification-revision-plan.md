@@ -1,6 +1,14 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
-## v0.829 후속 현재 — 같은 첫 Node의 해시를 기존 제어 경로에서 조회
+## v0.829 후속 현재 — 변경된909 코드만 새 공식 offline 입력에 결속
+
+[공급·검증·미완료](observation-control-offline-inputs.md) · [검증](../evidence/observation-control-offline-inputs-2026-10-25.json).
+
+완료907 설치를 반복하거나 기존 prefix를 수정하지 않고, 이후 agent18개 변경을909 새 wheel7/양 아키텍처 V6 캡슐에 결속했다. native6 ELF bytes/고정 dependency31·도구161/upstream1409는 동일하며 새 installer/센서/권위·회계·SQL·호스트 변경은0이다. 같은 wheel의 CLI smoke를 캡슐 준비에서 중복 실행/보고하지 않았다.
+
+같은4339 SHA·6전체파일311수집/실행/통과·캡슐 복사본16사례(child18) 별도·감사427참조다. 최초 helper의 기존 pin 중복 생성 실패는 보존하고 새 helper에서 pin 대조로 보정했다. 실제 cluster/ARM/host 설치/GPU/source/DB/중앙 image·전수0이며 제품/scripts/TEST 수정0·새PG0/잔여0이다. 다음은 현재 완료parent/desired view 검증 경로→909 실제 Spark 새 prefix 설치·동일 Node/user/source/S1과 적격 exact580 physical composite·중앙 비영GPU/LWS/다중노드→동일P2/P3/RC·최종전수이며 첫 배포판 미완료다.
+
+## v0.829 후속 이력 — 같은 첫 Node의 해시를 기존 제어 경로에서 조회
 
 [구현·검증·미완료](observation-original-binding.md) · [검증](../evidence/observation-original-binding-2026-10-25.json).
 

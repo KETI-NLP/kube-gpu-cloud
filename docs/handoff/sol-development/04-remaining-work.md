@@ -1,6 +1,14 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
-## v0.829 후속 현재 — 원래 첫 Node의 관측 해시 조회
+## v0.829 후속 현재 — 관측 제어 최신909 offline 설치 입력
+
+[공급·실패 이력·다음 조건](../../design/observation-control-offline-inputs.md) · [검증](../../evidence/observation-control-offline-inputs-2026-10-25.json).
+
+기존907 이후 agent18개 변경을 포함한909 wheel7·AMD/ARM V6 캡슐/전체 staging·로컬 불변 보관본을 생성했다. native6 ELF bytes와 dependency31/도구161/upstream1409를 보존했다. 새 wheel-only CLI27/import51/복구help3·관측 모듈3/14거절 계약·실제 캡슐 복사본 실패/경쟁/재시작16사례(child18)를 검증했다. 같은4339 SHA·6전체파일311수집/실행/통과·감사427참조·새PG0/잔여0이며 pin 중복 helper1실패는 보존·pytest 가산0이다. 제품/scripts/TEST/SQL/lock 수정·실제 cluster/ARM/host 설치/GPU/DB/전수0·미배포·원본11/동결45/35DB 유지다.
+
+**다음 개발·시험:** 공식 current completed-parent/desired view·Secret/UID/boot·영향 대조→909 Spark 새 prefix 설치/재개방→같은 실제 primary/Node/user/source/S1 해시/종료 Raw/archive/headACK·유실/재전송/재시작/current를 수용한다. 적격 exact580 allocation/backing/firmware/독립 end/fence·중앙 실제 비영GPU/LWS·지원 다중노드→동일P2 여정/복구→고정P3/RC·최종전수는 필수다. 완료 actual64/동일907 설치/CAS·ALL/reset 반복·oldGap/Unknown 우회0이며 첫 배포판 미완료다.
+
+## v0.829 후속 이력 — 원래 첫 Node의 관측 해시 조회
 
 [구현·실패 이력·다음 조건](../../design/observation-original-binding.md) · [검증](../../evidence/observation-original-binding-2026-10-25.json).
 

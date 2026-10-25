@@ -1,6 +1,14 @@
 # GPT-5.6-Sol High 개발 인계서
 
-## v0.829 후속 현재 — 원래 첫 Node의 관측 해시 조회
+## v0.829 후속 현재 — 관측 제어 최신909 offline 설치 입력
+
+[최신 공급·실패 이력·다음 티켓](../../design/observation-control-offline-inputs.md) · [검증](../../evidence/observation-control-offline-inputs-2026-10-25.json).
+
+현재909/agent18개 변경의 wheel7·양 아키텍처 V6 캡슐·전체 staging·로컬 불변 보관본을 생성했다. 고정 native6 bytes/dependency31·원본11/동결45/SQL64/lock/35DB 유지다. 같은4339 SHA·6전체파일311수집/실행/통과·캡슐 복사본16사례 별도·감사427참조이며 최초 pin 중복 helper1실패를 보존했다. 실제 cluster/ARM/host 설치/GPU/DB·전체전수0·미배포다.
+
+다음은 공식 current completed-parent/desired view와 현재 승인 범위를 검사한909 Spark 새 prefix 설치·실제 같은 Node/user/source/S1과 적격 exact580 physical composite, 중앙 실제 비영GPU/LWS·다중노드→동일P2/P3/RC·최종전수다. 완료 actual64/동일907 설치/CAS·ALL/reset 반복·Unknown 우회0이며 첫 배포판 미완료다.
+
+## v0.829 후속 이력 — 원래 첫 Node의 관측 해시 조회
 
 [최신 구현·실패 이력·다음 티켓](../../design/observation-original-binding.md) · [검증](../../evidence/observation-original-binding-2026-10-25.json).
 

@@ -1,4 +1,14 @@
-# v0.829 후속 현재 — 원래 첫 Node의 관측 해시 조회
+# v0.829 후속 현재 — 관측 제어 최신909 offline 설치 입력
+
+[공급·실패 이력·다음 개발/시험](observation-control-offline-inputs.md) · [검증](../evidence/observation-control-offline-inputs-2026-10-25.json).
+
+기존907 이후 agent18개 변경을 포함한 최신909의 새 wheel7·양 아키텍처 V6 캡슐/전체 staging·로컬 불변 보관본을 만들었다. native6 ELF bytes/고정 dependency31·도구161/upstream1409는 보존하고 Python payload 결속만 갱신했다. 새 wheel-only CLI27/import51/복구help3·관측3모듈/14거절 계약과 캡슐 실패·경쟁·재시작16사례(child18)를 수용했다. 후자는 pytest에 가산하지 않는다.
+
+같은4339 SHA·6전체파일 **311수집/311실행/311통과**·933phase·원래exit0·경고2·새PG0/잔여0·감사427참조다. 최초 pin 중복 생성 helper1실패는 wheel 생성 전 실패로 보존했다. 제품/scripts/TEST/SQL/lock 수정0·문서 검증 별도·원본11/동결45/35DB 유지다. 실제 cluster/ARM/host 설치/GPU/source/DB/중앙 image/전환·전수0이며 실제 마지막907에909를 설치했다고 보고하지 않는다.
+
+**다음 P1-O3/R2:** 현재 완료parent/desired view·Secret/UID/boot·영향을 공식 경로로 검증해909 Spark 새 prefix 설치/재개방, 같은 실제 Node/user/source/S1 해시→종료 Raw/archive/headACK·유실/재전송/재시작/current와 적격 exact580 physical composite를 수용한다. 중앙 실제 비영GPU/LWS·지원 다중노드→동일P2 여정/복구→고정P3/RC·최종전수는 필수다. 완료 actual64/동일907 공급·설치/CAS·ALL/reset 반복·oldGap/Unknown 우회0이며 **첫 배포판 미완료**다.
+
+# v0.829 후속 이력 — 원래 첫 Node의 관측 해시 조회
 
 [구현·실패 이력·다음 개발/시험](observation-original-binding.md) · [검증](../evidence/observation-original-binding-2026-10-25.json).
 
