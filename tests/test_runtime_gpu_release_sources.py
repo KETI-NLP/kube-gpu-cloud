@@ -150,7 +150,9 @@ def test_three_original_sources_bind_after_Open_and_do_not_mint_on_install(
         assert all(s.box.status()["retained"] == 0 for s in registry.sources.values())
         registry.bind(physical.node, physical.policy["bootstrap_sha256"])
         registry.bind(physical.node, physical.policy["bootstrap_sha256"])
-        assert len(registry.nodes) == 1 and not samples
+        # One fresh capability inventory precedes release credential IO. It is
+        # not a physical sample/fact, and bind/rebind never repeats that query.
+        assert len(registry.nodes) == 1 and samples == ["TEST ALL driver query"]
         for capability, cls, slot in module.CLASSES:
             issuer = getattr(physical.authority, slot)
             assert type(issuer) is cls and issuer.source is registry.sources[capability]

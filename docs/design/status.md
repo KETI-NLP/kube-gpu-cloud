@@ -1,4 +1,14 @@
-# v0.829 후속 현재 — 최신907 중앙4개 CAS·DB149 보존 수용 / 실제 source·GPU 잔여
+# v0.829 후속 현재 — release source 자격 전 inventory 검사 / 실제 backend 잔여
+
+[구현·실패 이력·다음 개발/시험](release-source-inventory-readiness.md) · [검증](../evidence/release-source-inventory-readiness-2026-10-25.json).
+
+제품1모듈에서 기존 complete inventory 조회를 세 release source 자격 열기 앞으로 옮겼다. 동일 owner lock·현재 권한/slot 재검사·부분 설치 보존을 유지한다. 비영 관측은 시작을 막지 않고, 조회 성공을 캐시/pre-Close witness/physical/정산 권위로 쓰지 않는다. RM 진단 승격·새 profile/회계/SQL 변경0이다. 전체 예약/claim 이전 preflight는 아니며 기존 claim/Unknown 해제0이다.
+
+같은4304 SHA·8전체파일 **309수집/309실행/309통과(신규34)**·927phase·원래exit0·경고2·Ruff3/mypy제품1 통과다. 초기 조회0회 기대값1실패와 시험 parent0775의3실패/97setup오류를 보존하고 새0700 fixture에서 검증했다. 최종 새/tmpPG1/잔여pidfile0·감사35참조·원본11/동결45/SQL64/lock/보존35DB 유지다. 전체 프로젝트 전수0·실제 cluster/GPU/source/설치/전환0이다. 중앙907은 직전 배포본이며 이번 제품 수정은 아직 배포하지 않았다.
+
+**다음 P1-O3/R2:** 적격 exact580 allocation/backing/end/fence backend와 같은 원래 실제 user/source/epoch/holder의 실행 전 S1/Raw/archive/headACK/재전송·재시작/current를 닫는다. 이 조기 거절 가드를 backend 완성으로 표시하거나 완료한 actual64/공급/설치/CAS·ALL/reset을 반복하지 않는다. 실제 비영GPU/LWS·지원 다중노드→동일P2 공식여정/복구→P3/RC/최종전수는 필수 잔여이며 **첫 배포판 미완료**다.
+
+# v0.829 후속 이력 — 최신907 중앙4개 CAS·DB149 보존 수용 / 실제 source·GPU 잔여
 
 [실제 전환·보존·새 current·다음 개발/시험](storage41-central-runtime-rollout.md) · [검증](../evidence/storage41-central-runtime-rollout-2026-10-25.json).
 

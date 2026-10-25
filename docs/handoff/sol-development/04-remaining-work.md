@@ -1,6 +1,16 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
-## v0.829 후속 현재 — 최신907 중앙4개 CAS·DB149 보존 수용 / 실제 source·GPU 잔여
+## v0.829 후속 현재 — release source 자격 전 inventory 검사 / 실제 backend 잔여
+
+[구현·실패 이력·다음 개발/시험](../../design/release-source-inventory-readiness.md) · [검증](../../evidence/release-source-inventory-readiness-2026-10-25.json).
+
+P1-O3/R2의 조기 거절 순서 보완을 완료했다. 기존 concrete inventory 조회와 현재 권한/slot 재검사를 세 release source 자격 열기 전에 수행한다. 비영 관측을 거절하지 않고 성공을 물리/정산 증거로 저장하지 않는다. 기존 예약/claim 이전 전체 preflight 또는 exact580 지원 backend 완성은 아니다. 부분 source 보존·기존 Close/physical 재검사·RM 진단 거절·중앙 회계는 유지한다.
+
+8전체파일309수집/실행/통과(신규34)·927phase·원래exit0·경고2·최종 새/tmpPG1/잔여0·정적검사 통과다. 최초 TEST 기대값1실패와 parent0775의3실패/97setup오류는 별도 보존했다. SQL64/lock/원본11/동결45/35DB·Unknown/Credit/slot 유지·실제 cluster/GPU/source/설치/전환·전체전수0이다. 제품 변경은 아직 직전907 배포본에 반영하지 않았다.
+
+**다음 개발·시험:** 같은 P1-O3/R2의 적격 exact580 allocation/backing/end/fence backend·원래 실제 user/source/S1/Raw/archive/headACK/유실·재전송·재시작/current → 기존 중앙 실제 비영GPU/LWS·지원 다중노드 → 동일P2 공식여정/복구 → 고정P3/RC/최종전수다. 완료 actual64/공급/설치/CAS와 ALL/reset을 반복하거나 oldGap/Unknown을 우회하지 않는다. 첫 배포판 미완료다.
+
+## v0.829 후속 이력 — 최신907 중앙4개 CAS·DB149 보존 수용 / 실제 source·GPU 잔여
 
 [실제 전환·보존·새 current·다음 개발/시험](../../design/storage41-central-runtime-rollout.md) · [검증](../../evidence/storage41-central-runtime-rollout-2026-10-25.json).
 

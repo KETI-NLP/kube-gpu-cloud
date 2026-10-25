@@ -1,6 +1,14 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
-## v0.829 후속 현재 — 최신907 중앙4개 CAS·DB149 보존 수용 / 실제 source·GPU 잔여
+## v0.829 후속 현재 — release source 자격 전 inventory 검사
+
+[구현·시험·남은 조건](release-source-inventory-readiness.md) · [검증](../evidence/release-source-inventory-readiness-2026-10-25.json).
+
+기존 필수 inventory 조회를 source 세 자격 열기 앞으로 옮겨 지원 불가·현재성 상실을 일찍 거절한다. 새 조건/권위/회계기는 없고 비영 관측 허용·원래 claim 보존·Close/physical의 새 조회는 유지한다. 제품1/TEST2 변경·8전체파일309수집/실행/통과(신규34)·초기 실패 보존·정적검사 통과다. 실제 cluster/GPU/source/설치/전환·전체전수0이며 직전907 배포본은 변경하지 않았다.
+
+다음 P1-O3/R2는 적격 exact580 backend와 원래 실제 source/S1/Raw/headACK/current·재시작 수용이다. 완료 probe/공급/설치/CAS·ALL/reset 반복으로 대체하지 않는다. 기존 중앙 비영GPU/LWS·지원 다중노드→동일P2/P3/RC/최종전수는 필수 잔여다. 첫 배포판 미완료다.
+
+## v0.829 후속 이력 — 최신907 중앙4개 CAS·DB149 보존 수용 / 실제 source·GPU 잔여
 
 [실제 전환·보존·새 current·다음 개발/시험](storage41-central-runtime-rollout.md) · [검증](../evidence/storage41-central-runtime-rollout-2026-10-25.json).
 

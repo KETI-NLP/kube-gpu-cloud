@@ -60,6 +60,14 @@ class OriginalGPUReleaseSources:
         self.pin = owner, driver, self.pid, self.raw
         with owner.metadata:
             check(owner.gpu_release_sources is None)
+            # Verify the EXISTING complete inventory backend before opening any
+            # release credential/outbox. current() alone only pins identity; it
+            # cannot detect an unsupported ALL query/architecture. This sample
+            # is NOT quiescence, a pre-Close witness or cached release authority.
+            # Call the concrete provider, never an instance-supplied callback.
+            OriginalGPUDriverInventory.inventory(driver)
+            driver.current()
+            check(owner.gpu_release_sources is None and owner.gpu_driver_inventory is driver)
             owner.gpu_release_sources = self  # Retain partial originals before credential IO.
             value = json.loads(self.raw)
             for capability, _, _ in CLASSES:

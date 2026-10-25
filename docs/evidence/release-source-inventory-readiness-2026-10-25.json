@@ -1,0 +1,65 @@
+{
+  "date": "2026-10-25",
+  "baseline": "f99db05ec4da3d5c0a9ffcc21fa1deb7f0654dba",
+  "schema": "064",
+  "scope": "Local release-source startup inventory ordering; not a new physical backend",
+  "changed_product_modules": 1,
+  "changed_test_files": 2,
+  "changed_wire_profiles": 0,
+  "source_sha256": {
+    "packages/agent/src/gpu_platform_agent/runtime_gpu_release_sources.py": "4ab7d5b1d9a6e937676b7b05b0288be910dbda89eb57576616086169e11169ee",
+    "tests/test_runtime_gpu_release_readiness.py": "ec3fbfeb35180b0e9d39cf8d4152ff34a5206a349dca2e569d952e30b3a67b66",
+    "tests/test_runtime_gpu_release_sources.py": "bc86d8f1e239332491771d98c169c45532c8ba49962037ce827ff1eea61edabe"
+  },
+  "stable_source_files": 4304,
+  "related": {
+    "whole_files": 8,
+    "collected": 309,
+    "executed": 309,
+    "passed": 309,
+    "new": 34,
+    "phases": 927,
+    "exit": 0,
+    "warnings": 2,
+    "pytest_wall_seconds": 249.57,
+    "junit_case_seconds": 247.392
+  },
+  "initial_whole_run": {
+    "collected": 309,
+    "passed": 308,
+    "failed": 1,
+    "exit": 1,
+    "cause": "Existing TEST expected no startup inventory query; corrected to one before release credential IO"
+  },
+  "intermediate_whole_run": {
+    "collected": 309,
+    "call_executed": 212,
+    "passed": 209,
+    "failed": 3,
+    "setup_errors": 97,
+    "exit": 1,
+    "cause": "Harness ancestor mode0775; fresh short0700 fixture fixes the environment without relaxing product checks"
+  },
+  "console_only_preliminary_setup_errors": 32,
+  "console_only_preliminary_passes": 32,
+  "initial_results_added_to_final": false,
+  "source_unchanged_during_each_whole_run": true,
+  "final_fresh_tmp_postgres_session_fixtures": 1,
+  "fixture_residue_pidfiles": 0,
+  "static": {"ruff_files": 3, "mypy_product_files": 1, "diff_check": true},
+  "SQL64_lock_frozen45_preserved": true,
+  "actual_cluster_operations": 0,
+  "GPU_operations": 0,
+  "preserve35_DB_access": 0,
+  "runtime_install_or_rollout": 0,
+  "installed907_payload_remains_prior_release": true,
+  "new_authority_accountant_or_wire_profile": false,
+  "actual_source_or_physical_settlement_acceptance": false,
+  "audit": {
+    "path": "/tmp/gp-release-readiness.xX1FRQ4P/audit-result.json",
+    "sha256": "55ec04ca3d9a4ca7b3e060c719ba27268646351c8fb624576a7173ebda799bf1",
+    "references": 35
+  },
+  "next_ticket": "P1-O3/R2: qualified exact580 backend and same actual user/source/S1 continuity, then nonzero GPU settlement/multinode and P2/P3/RC",
+  "first_release_complete": false
+}

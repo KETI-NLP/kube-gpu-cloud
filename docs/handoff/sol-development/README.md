@@ -1,6 +1,12 @@
 # GPT-5.6-Sol High 개발 인계서
 
-## v0.829 후속 현재 — 최신907 중앙4개 CAS·DB149 보존 수용 / 실제 source·GPU 잔여
+## v0.829 후속 현재 — release source 자격 전 inventory 검사
+
+[최신 구현·실패 이력·다음 티켓](../../design/release-source-inventory-readiness.md) · [검증](../../evidence/release-source-inventory-readiness-2026-10-25.json).
+
+기존 inventory 조회를 세 release source 자격 열기 전으로 이동했다. 8전체파일309수집/실행/통과(신규34)·정적검사 통과·초기 실패 보존이다. 실제 cluster/GPU/source/설치/전환·전체전수0이며 이번 제품 수정은 직전907 배포본에 아직 반영하지 않았다. 다음은 같은 P1-O3/R2의 적격 exact580 backend·원래 실제 source/S1/headACK/current·재시작→기존 중앙 비영GPU/다중노드→동일P2/P3/RC다. **첫 배포판 미완료**다.
+
+## v0.829 후속 이력 — 최신907 중앙4개 CAS·DB149 보존 수용 / 실제 source·GPU 잔여
 
 [실제 전환·보존·새 current·다음 개발/시험](../../design/storage41-central-runtime-rollout.md) · [검증](../../evidence/storage41-central-runtime-rollout-2026-10-25.json).
 
