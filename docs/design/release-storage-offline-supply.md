@@ -1,5 +1,7 @@
 # 진단41 최신 V6 offline 설치물과 중앙 archive 공급
 
+2026-10-25 추가: 같은 중앙 archive의 [workstation1 실제 반입·node ref/content·CPU canary·원래UID5개 정리](storage41-central-node-import.md)도 완료했다. 실제 중앙4개는 아직 기존 이미지이며 Secret/Deployment CAS·DB 전후 fingerprint·GPU/정산/전체P2/RC 수용은 다음 별도 단계다. 완료한 archive/반입을 반복하지 않는다.
+
 2026-10-25 후속: 아래는 공급 준비 시점의 기록이다. 이후 같은 ARM 캡슐의 [최신907 Spark 비활성 설치·설치된 import51/CLI27·UID 정리 뒤 재개방](storage41-arm-inactive-install.md)을 실제 완료했다. 중앙 archive 롤아웃·원래 source/GPU/정산·전체P2/RC 수용은 여전히 별개이며, 완료한 공급/설치를 다음 작업으로 반복하지 않는다.
 
 2026-10-24 · 개발v0.829 후속/schema064 · 소스 기준 `df647e1d`.

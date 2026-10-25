@@ -1,6 +1,16 @@
 # GPT-5.6-Sol High 개발 인계서
 
-## v0.829 후속 현재 — 최신907 Spark 비활성 설치·ARM import51 수용 / 실제 GPU·중앙 여정 잔여
+## v0.829 후속 현재 — 최신907 중앙 node 반입·CPU 수용 / 실제 중앙 CAS·GPU 여정 잔여
+
+[실제 반입·보존·실패 이력·다음 개발/시험](../../design/storage41-central-node-import.md) · [검증](../../evidence/storage41-central-node-import-2026-10-25.json).
+
+같은4299 source/907의 준비된 이미지76e777a8을 기존 승인 TLS·공식 secure-import journal로 workstation1에 반입했다. 다운로드1회/내구ACK·원래server exit0·같은import Pod Succeeded·node ref/content·정확 CPU canary image ID/marker/Succeeded/exit0/restart0을 수용하고 원래UID5개를 정리·부재 확인했다. 기존 중앙4개/DB/OIDC/parent/reader/shared Secret·node신원은 전후 같다. **중앙 실행은 여전히 기존9b591ea4이며 Secret/Deployment CAS0**·GPU/source/DB쓰기/새권한/host설정0이다.
+
+관련8전체파일 **351수집/351실행/351통과**·1053phase·원래exit0·경고2다. 최초 제한환경의subject읽기1실패는 journal생성 전 실패로 보존하고 같은attempt로 허용환경에서 최초생성했다. 반입후 자기파일조회1거절도 별도 기록·재전송0이다. metadata/역할257기록/256 exit0/1 exit1·감사453참조·옛370/485/496·제품/scripts/tests/SQL/lock 변경0·새PG/전체전수0·원본11/동결45/35DB·Unknown/Credit/slot 보존이다.
+
+**다음 P1-O3/R2 중앙 단계:** 완료한 ARM설치/반입/CPU/actual64를 반복하지 않고 같은 공식prepare-live→dry-run→Secret1+Deployment4 CAS→정확 실행ID/Ready/멱등 완료·실제DB 전후 fingerprint/원장·Credit·Unknown·역할 보존을 수용한다. 적격 exact580 physical backend·같은 실제 user/source/S1/Raw/headACK/재시작/current·비영GPU/LWS/지원 다중노드→같은P2/P3·고정RC 최종전수는 그대로 필수다. **첫 배포판 미완료**다.
+
+## v0.829 후속 이력 — 최신907 Spark 비활성 설치·ARM import51 수용 / 당시 실제 GPU·중앙 여정 잔여
 
 [실제 설치·보존·실패 이력·다음 개발/시험](../../design/storage41-arm-inactive-install.md) · [검증](../../evidence/storage41-arm-inactive-install-2026-10-25.json).
 
