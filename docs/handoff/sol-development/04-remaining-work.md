@@ -1,6 +1,14 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
-## v0.829 후속 현재 — 최신909 실제 Spark 비활성 설치·독립 재개방
+## v0.829 후속 현재 — 원래 관측 TLS의 listener 전 상호 검증
+
+[구현·다음 조건](../../design/observation-primary-frame.md) · [검증](../../evidence/observation-tls-preflight-2026-10-25.json).
+
+형식/키/pin은 맞지만 CA·hostname·만료·인증서 용도가 잘못된5입력이 listener 생성까지 진행하던 결함을 재현·수정했다. 기존 양쪽 context로 네트워크 없는 실제 MemoryBIO handshake·정확한 DER·current를 검사하며 새 provider/자격/source/권위·회계·정리 조건은 없다. 코드 고정4344 SHA·14전체파일377수집/실행/통과(신규15)·1131phase·정적검사·새/tmpPG2/잔여0·감사49참조다. 재현5실패·예비5/15통과는 최종 가산0이다. 실제 cluster/host/GPU/source/DB/설치/전환·전수0·909/SQL64/lock/원본11/동결45/35DB 유지다.
+
+**다음 개발·시험:** 같은 실제 원래 primary/daemon/첫 Node/user/source/S1의 Raw/archive/headACK·유실/재전송/재시작/current와 적격 exact580의 완전 allocation/backing/공유·지연/firmware·독립 end/fence를 수용한다. 로컬 TLS 검사를 실제 root frame/GPU 수용으로 올리지 않는다. 중앙 비영GPU/LWS 정산·지원 다중노드→동일P2 공식 여정/복구→고정P3/RC·최종전수는 필수다. 완료909 설치/actual64/CAS·ALL/reset 반복·Unknown 우회 없이 첫 배포판 미완료를 유지한다.
+
+## v0.829 후속 이력 — 최신909 실제 Spark 비활성 설치·독립 재개방
 
 [실제 설치·보존·다음 조건](../../design/observation-control-arm-inactive-install.md) · [검증](../../evidence/observation-control-arm-inactive-install-2026-10-25.json).
 

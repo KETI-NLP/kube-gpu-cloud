@@ -1,6 +1,14 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
-## v0.829 후속 현재 — 새 guard 없이 기존 완료parent 검증으로909 실제 설치
+## v0.829 후속 현재 — 기존 TLS 실패를 효과 전에 발견
+
+[구현·검증·잔여](observation-primary-frame.md) · [검증](../evidence/observation-tls-preflight-2026-10-25.json).
+
+새 인증서 provider나 더 좁은 CA/수명 조건을 추가하지 않고, 기존 TLS가 실제 요청에서 수행할 검증을 같은 context의 메모리 handshake로 앞당겼다. 잘못된 CA/hostname·만료·용도5건을 listener 전에 거절하며 실제 요청의 current/mTLS 위임은 유지한다. 새 네트워크·자격/source/센서/회계·SQL·정리 gate는0이다. 불완전 staging은 기존 소유권대로 보존하며 timeout/환불/재시도를 만들지 않는다.
+
+같은4344 snapshot·14전체파일377수집/실행/통과(신규15)·정적검사·새/tmpPG2/잔여0·감사49참조다. 초기5실패와 예비5/15통과는 별도 보존·가산0이다. 실제909/중앙 image는 그대로이며 새 actual/전체전수0이다. 다음은 같은 실제 원래 Node/source/S1와 적격 physical backend·중앙 비영GPU/LWS/다중노드→동일P2/P3/RC·최종전수이며 첫 배포판 미완료다.
+
+## v0.829 후속 이력 — 새 guard 없이 기존 완료parent 검증으로909 실제 설치
 
 [실제 설치·검증·미완료](observation-control-arm-inactive-install.md) · [검증](../evidence/observation-control-arm-inactive-install-2026-10-25.json).
 

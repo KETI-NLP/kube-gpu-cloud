@@ -1,4 +1,14 @@
-# v0.829 후속 현재 — 최신909 실제 Spark 비활성 설치·독립 재개방
+# v0.829 후속 현재 — 원래 관측 TLS의 listener 전 상호 검증
+
+[구현·한계·다음 시험](observation-primary-frame.md) · [검증](../evidence/observation-tls-preflight-2026-10-25.json).
+
+형식·키·DER pin 검사를 통과한 잘못된 CA/hostname·만료 controller·서버/클라이언트 용도 교체가 listener 생성까지 진행하던5건을 재현했다. 기존 sealed-FD로 읽은 양쪽 TLS context의 실제 OpenSSL 검증을 MemoryBIO에서 먼저 완료하도록 보정했다. 양쪽 handshake·DER pin·전후/진행 중 current를 확인하며 새 네트워크/자격 발급/source/권위·회계·SQL 조건은 없다. 성공을 저장하거나 실제 요청의 현재 인가를 대체하지 않는다.
+
+코드 고정4344파일 snapshot에서 **14전체파일 377수집/377실행/377통과(신규15)**·1131phase·원래pytest exit0/0·정적검사 통과다. 동시32쌍·새 interpreter3회의 검사는 pytest 사례 안에 포함되며 별도 가산하지 않는다. 새/tmpPG2·잔여pidfile0·감사49참조이며 재현5실패/예비5·15통과는 별도 보존했다. 실제 cluster/host/GPU/source/DB/설치/전환·전체전수0, 기존 실제909 설치물 유지·SQL64/lock/원본11/동결45/35DB 보존이다.
+
+**다음 P1-O3/R2:** 같은 실제 primary/daemon/첫 Node/user/source/S1의 종료 Raw/archive/headACK·유실/재전송/재시작/current와 적격 exact580 allocation/backing/공유·지연/firmware·독립 end/fence를 수용한다. 이번 로컬 TLS 검사로 실제 root frame/source/GPU 수용을 주장하지 않는다. 중앙 실제 비영GPU/LWS·지원 다중노드→동일P2 공식 여정/복구→고정P3/RC·최종전수가 남으며 **첫 배포판 미완료**다. 완료909 설치/actual64/CAS·ALL/reset 반복·Unknown 우회0이다.
+
+# v0.829 후속 이력 — 최신909 실제 Spark 비활성 설치·독립 재개방
 
 [실제 설치·보존·다음 개발/시험](observation-control-arm-inactive-install.md) · [검증](../evidence/observation-control-arm-inactive-install-2026-10-25.json).
 

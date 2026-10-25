@@ -10,6 +10,7 @@ import hashlib
 import json
 import os
 import socket
+import ssl
 import stat
 import struct
 import sys
@@ -98,6 +99,49 @@ def observation_request(value):
     return value
 
 
+def observation_tls_preflight(server, client, tls, *, current):
+    """Exercise the SAME TLS policy in memory before a listener/native effect.
+
+    Loading a chain only checks the local key. Both peers must complete their
+    normal OpenSSL trust/purpose/time/hostname checks, including TLS1.3's late
+    client-certificate verification. This is compatibility, never a grant.
+    """
+    from gpu_platform_agent.runtime_control_transport import context_valid
+
+    stage_check(current() is None)
+    context_valid(server, server=True)
+    context_valid(client, server=False)
+    server_in, server_out, client_in, client_out = (ssl.MemoryBIO() for _ in range(4))
+    peers = (
+        server.wrap_bio(server_in, server_out, server_side=True),
+        client.wrap_bio(client_in, client_out, server_hostname=tls["hostname"]),
+    )
+    done = [False, False]
+    while not all(done):
+        transferred = 0
+        for index, (outgoing, incoming) in enumerate(
+            ((server_out, client_in), (client_out, server_in))
+        ):
+            stage_check(current() is None)
+            if not done[index]:
+                try:
+                    peers[index].do_handshake()
+                    done[index] = True
+                except ssl.SSLWantReadError:
+                    pass
+            raw = outgoing.read()
+            if raw:
+                incoming.write(raw)
+                transferred += len(raw)
+        # No network/worker exists to make progress later; never wait or retry
+        # a stalled pair into listener creation, native execution or admission.
+        stage_check(all(done) or transferred > 0)
+    for peer, pin in zip(peers, (tls["peer_sha256"], tls["server_sha256"]), strict=True):
+        stage_check(peer.version() == "TLSv1.3")
+        stage_check(hashlib.sha256(peer.getpeercert(binary_form=True)).hexdigest() == pin)
+    stage_check(current() is None)
+
+
 def bind_original_observation(execution, tls, *, stage, write, stack, custody, current):
     """Same private frame: opt-in loopback only, exact TLS, existing client/owner.
 
@@ -146,8 +190,10 @@ def bind_original_observation(execution, tls, *, stage, write, stack, custody, c
             == declared["sha256"]
         )
     client_context = _context(client_files, server=False)
-    # Reject either key/certificate mismatch before exposing even loopback.
-    _context(dict(ca=files["ca"], certificate=files["server_certificate"], key=files["server_key"]))
+    server_context = _context(
+        dict(ca=files["ca"], certificate=files["server_certificate"], key=files["server_key"])
+    )
+    observation_tls_preflight(server_context, client_context, tls, current=current)
     listener = stack.enter_context(socket.socket(socket.AF_INET, socket.SOCK_STREAM))
     stage_check(current() is None)
     listener.bind(("127.0.0.1", 0))  # Never a caller-selected external interface/port.

@@ -1,6 +1,14 @@
 # GPT-5.6-Sol High 개발 인계서
 
-## v0.829 후속 현재 — 최신909 실제 Spark 비활성 설치·독립 재개방
+## v0.829 후속 현재 — 원래 관측 TLS의 listener 전 상호 검증
+
+[최신 구현·한계·다음 티켓](../../design/observation-primary-frame.md) · [검증](../../evidence/observation-tls-preflight-2026-10-25.json).
+
+잘못된 CA/hostname·만료·인증서 용도5입력이 listener까지 진행하던 결함을 재현하고 기존 TLS context의 양방향 MemoryBIO handshake로 기동 전에 거절했다. 새 자격 발급/source/권위·회계/정리 조건 없이 같은 current와 DER pin을 유지한다. 같은4344 snapshot·14전체파일377수집/실행/통과(신규15)·정적검사·새/tmpPG2/잔여0·감사49참조다. 재현/예비는 별도 보존·최종 가산0이며 실제 cluster/host/GPU/source/DB/설치·전수0·909/SQL64/lock/원본11/동결45/35DB 유지다.
+
+다음은 실제 같은 원래 Node/user/source/S1·적격 exact580 physical composite·중앙 비영GPU/LWS·지원 다중노드→동일P2/P3/RC·최종전수다. TLS preflight는 실행 권한/실제 GPU 수용이 아니며 완료 설치/actual64/CAS·ALL/reset 반복·Unknown 우회0·첫 배포판 미완료다.
+
+## v0.829 후속 이력 — 최신909 실제 Spark 비활성 설치·독립 재개방
 
 [최신 실제 설치·보존·다음 티켓](../../design/observation-control-arm-inactive-install.md) · [검증](../../evidence/observation-control-arm-inactive-install-2026-10-25.json).
 

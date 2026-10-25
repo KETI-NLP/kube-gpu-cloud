@@ -1,4 +1,73 @@
-# 원래 primary 설치 프레임의 관측 입력·명령 연결
+# 원래 관측 TLS의 listener 전 상호 검증
+
+2026-10-25 · v0.829 후속 / schema064 · 기준 `80c5f3a7`.
+[검증](../evidence/observation-tls-preflight-2026-10-25.json).
+
+## 발견한 실패와 보정
+
+기존 private 입력은 canonical hex/DER pin을 검사하고 sealed FD로 키와 인증서를
+SSLContext에 읽었다. 그러나 `load_cert_chain` 성공은 상대방의 CA 신뢰·유효 기간·용도·
+hostname 검증 성공을 뜻하지 않는다. 실제 listener를 만들기 전까지 잘못된 hostname,
+다른 CA, 만료 controller, 서버/클라이언트 용도 교체 두 경우를 거절하지 못했다.
+새 로컬 재현5개가 모두 listener 생성 지점에서 실패했다. 실제 cluster에서 이 결함이
+과거 Unknown이나 장애를 일으켰다고 소급 확정하지 않는다.
+
+`bind_original_observation`은 기존 `_context`가 만든 같은 server/client context로
+`observation_tls_preflight`를 수행한 뒤에만 고정 loopback listener를 만든다.
+OpenSSL TLS1.3 MemoryBIO 양쪽의 handshake를 모두 완료하므로 클라이언트 쪽 handshake
+종료만 보고 뒤늦은 서버의 client-certificate 거절을 놓치지 않는다. 같은 CA 신뢰/용도/
+유효 기간/hostname 정책과 양쪽 정확한 DER pin을 검사한다. 새 CA 형식·인증서 수명·
+provider 조건이나 자격 발급 절차를 만들지 않는다.
+
+이 검사는 socket·network·FD·thread·application 요청을 만들지 않는다. 메모리 교환이
+진행되지 않으면 거절하고 기다림/재시도/자동 원복을 하지 않는다. 원래 current를 시작·
+진행 중·마지막에 재검사하며 성공 receipt나 권한 cache를 저장하지 않는다. 실제 요청의
+mTLS/현재 중앙 위임과 native/physical 검사는 그대로 필요하다. TLS의 미래 만료나
+기동 뒤 권한 상실을 사전 성공으로 면제하지 않는다.
+
+기존 순서에서 compatibility probe·S1 bootstrap journal·route 효과보다 앞이며,
+root frame의 앞선 환경 진입까지 없다는 뜻은 아니다. 잘못된 입력으로 생긴 private
+stage5개는 기존 경계대로 보존하고 자기 stack의 FD만 닫는다. 검사 실패가 자격 삭제,
+Unknown/Credit/slot 해제나 GPU 물리 반환 권한은 아니다.
+
+## 실제 실행한 시험과 범위
+
+코드를 고정한 같은4344파일 snapshot에서 **14개 전체 파일 377수집/377실행/377통과**, 신규15·
+1131개 setup/call/teardown 통과·원래 pytest2개 exit0이다. focus127의 pytest 시간230.71초/
+부모232.5008초, regression250의 pytest210.48초/부모212.3713초를 구분해 보존했다.
+경고는 각각2/4건이다. 전체 프로젝트 수집·전수는0이다.
+
+신규15는 위5개 거절, 네트워크/FD 없는 양성, 두 DER pin, 전/중/후 current 상실,
+양쪽 TLS 정책 약화 거절, 같은 context의 동시32쌍, 새 interpreter3회의 양성→만료 거절→
+양성 재검사를 포함한다. 동시 pair나 child 수를 pytest 통과 수에 추가하지 않는다.
+원래 frame/pipe/startup/custody/access·Node reference·Planned Raw·응답 유실/replay·
+S1/API ACK·관측 수락/정리 회귀도 실행했다. 양성 root/host/GPU/native/exit 권한 포트는
+TEST이며 **실제 root frame 기동·source·GPU 수용은 아니다**.
+
+수정 전5실패, 보정 예비5통과, 확장 예비15통과는 최종377에 가산하지 않는다.
+초기 Ruff의 fixture F811 두 건과 format 필요1파일은 대화 출력으로 확인·보정했으며
+별도 파일에 봉인했다고 주장하지 않는다. 최종 Ruff check/format·mypy·diff는 통과했다.
+새/tmpPG2개는 종료·잔여 postmaster.pid0이다. 감사49참조·원래 collection/phase/JUnit/
+PID/birth/exit/source SHA와 이전 실제909 감사의 참조를 대조했다. `/tmp` 보존을
+영구 backup/RPO 수용으로 표시하지 않는다.
+
+제품 package/native bytes 변경은0이며 embedded installer script1개·TEST1파일을
+보정했다. 기존 실제909 prefix/capsule·중앙 image는 수정하거나 재설치하지 않았다.
+이번 실제 cluster/host/GPU/source/DB/설치/전환은0이다. SQL001..064·uv.lock·원본11·
+동결45·보존35DB 및 역사 Raw/Gap/Unknown/Credit/slot을 유지한다.
+
+## 다음 필수 개발·시험
+
+P1-O3/R2: 실제 같은 primary/daemon/첫 Node/user/source/S1의 Raw/archive/headACK·
+유실/재전송/재시작/current를 수용한다. exact580의 완전 allocation/backing/공유·위임/
+지연/firmware·독립 end/fence의 적격 physical backend는 여전히 미수용이다. 이번 TLS
+검사나 관측 ACK·종료를 실제 실행 권한/반환/정산으로 승격하지 않는다. 완료909 설치/
+actual64/CAS·ALL/reset 재시도·oldGap/Unknown 우회도 하지 않는다.
+
+기존 중앙 실제 비영GPU/LWS 정산·지원 다중노드→동일P2 공식 offline/TLS/분리DB/API·CLI·
+worker/복구 여정→고정P3/RC·최종 전체 회귀는 필수 잔여이며 **첫 배포판 미완료**다.
+
+# 기존 구현 이력 — 원래 primary 설치 프레임의 관측 입력·명령 연결
 
 2026-10-25 · v0.829 후속 / schema064 · 기준 `d3688542`.
 [검증](../evidence/observation-primary-frame-2026-10-25.json) · [직전 FD handoff](observation-installer-handoff.md).
