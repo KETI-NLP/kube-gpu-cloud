@@ -1,6 +1,14 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
-## v0.829 후속 현재 — 변경된909 코드만 새 공식 offline 입력에 결속
+## v0.829 후속 현재 — 새 guard 없이 기존 완료parent 검증으로909 실제 설치
+
+[실제 설치·검증·미완료](observation-control-arm-inactive-install.md) · [검증](../evidence/observation-control-arm-inactive-install-2026-10-25.json).
+
+기존 `previous/completed/_views`가 현재 worker spec을 이미 반환함을 확인해 새 guard를 만들지 않았다. 최신 완료parent/pin과 검증된909 capsule을 기존 공식 installer에 연결해 실제 Spark 새 불변 prefix 설치/독립 재개방을 수용했다. 기존 승인된 security/mount·원래UID 정리만 사용하고 옛prefix·38manifest·parent/core5를 보존했다. 새 상태 권위/권한/회계·센서/키/GPU/DB·서비스/중앙 전환0이다.
+
+같은4341 SHA·6전체파일311수집/실행/통과·실제371명령/371 exit0·driver12 exit0·감사477참조·새PG0/잔여0이다. 최초 TMPDIR 오기는 pytest 생성 전 실패로 별도 보존했다. 제품/scripts/TEST/SQL/lock 수정0이며 declaration을 실제 Node/physical 권위로 올리지 않는다. 다음은 완료909 설치를 반복하지 않은 실제 원래 Node/user/source/S1과 적격 exact580 physical composite·중앙 비영GPU/LWS/다중노드→동일P2/P3/RC·최종전수이며 첫 배포판 미완료다.
+
+## v0.829 후속 이력 — 변경된909 코드만 새 공식 offline 입력에 결속
 
 [공급·검증·미완료](observation-control-offline-inputs.md) · [검증](../evidence/observation-control-offline-inputs-2026-10-25.json).
 

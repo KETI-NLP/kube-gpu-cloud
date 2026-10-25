@@ -1,6 +1,14 @@
 # GPT-5.6-Sol High 개발 인계서
 
-## v0.829 후속 현재 — 관측 제어 최신909 offline 설치 입력
+## v0.829 후속 현재 — 최신909 실제 Spark 비활성 설치·독립 재개방
+
+[최신 실제 설치·보존·다음 티켓](../../design/observation-control-arm-inactive-install.md) · [검증](../../evidence/observation-control-arm-inactive-install-2026-10-25.json).
+
+기존 공식 completed-parent 검증으로909 ARM을 실제 Spark 새 prefix에 단회 설치하고 전체909·CLI27/import51/관측3모듈·14거절 선언/FD를 자기UID 정리 뒤에도 독립 재개방했다. 기존38manifest/core5/parent·새prefix/원본은 보존했다. 실제 명령371/371 exit0·driver12 exit0·같은4341 SHA·6전체파일311수집/실행/통과·감사477참조·새PG0/잔여0이다. TMPDIR 오류는 pytest 전 실패로 별도·가산0이며 제품/scripts/TEST/SQL/lock 변경0·원본11/동결45/35DB 유지다.
+
+다음은 같은 실제 원래 Node/user/source/S1과 적격 exact580 physical composite·중앙 비영GPU/LWS·다중노드→동일P2/P3/RC·최종전수다. 완료909 설치/actual64/동일907 반입/CAS·ALL/reset 반복·Unknown 우회0이며 첫 배포판 미완료다.
+
+## v0.829 후속 이력 — 관측 제어 최신909 offline 설치 입력
 
 [최신 공급·실패 이력·다음 티켓](../../design/observation-control-offline-inputs.md) · [검증](../../evidence/observation-control-offline-inputs-2026-10-25.json).
 

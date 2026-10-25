@@ -1,6 +1,14 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
-## v0.829 후속 현재 — 관측 제어 최신909 offline 설치 입력
+## v0.829 후속 현재 — 최신909 실제 Spark 비활성 설치·독립 재개방
+
+[실제 설치·보존·다음 조건](../../design/observation-control-arm-inactive-install.md) · [검증](../../evidence/observation-control-arm-inactive-install-2026-10-25.json).
+
+현재 완료parent/기존 공식 view 검증으로909 ARM V6를 새 Spark prefix에 단회 설치했다. CLI27·전체909/artifact45·import51/관측3모듈·14거절 선언/FD를 설치 뒤와 자기UID 정리 뒤 별도 프로세스에서 검증했다. 기존38manifest/parent/core5·새prefix/원본을 보존하고 자기 Pod/정책2개만 UID 조건 정리했다. 실제 명령371/371 exit0·driver12 exit0·같은4341 SHA·6전체파일311수집/실행/통과·감사477참조다. TMPDIR 오류는 pytest 생성 전 수집/실행0으로 별도 보존·가산0·새PG0/잔여0이다. 제품/scripts/TEST/SQL/lock 수정0·센서/GPU/source/DB/서비스/중앙 전환·전수0·원본11/동결45/35DB 유지다.
+
+**다음 개발·시험:** 완료909 설치/공급을 반복하지 않고 실제 같은 primary/daemon/첫 Node/user/source/S1 해시/종료 Raw/archive/headACK·유실/재전송/재시작/current를 수용한다. 선언을 실제 source/physical 권위로 올리지 않는다. 적격 exact580 allocation/backing/firmware/독립 end/fence·중앙 실제 비영GPU/LWS·지원 다중노드→동일P2 여정/복구→고정P3/RC·최종전수는 필수다. 완료 actual64/동일907 반입/CAS·ALL/reset 반복·oldGap/Unknown 우회0이며 첫 배포판 미완료다.
+
+## v0.829 후속 이력 — 관측 제어 최신909 offline 설치 입력
 
 [공급·실패 이력·다음 조건](../../design/observation-control-offline-inputs.md) · [검증](../../evidence/observation-control-offline-inputs-2026-10-25.json).
 

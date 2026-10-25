@@ -1,4 +1,14 @@
-# v0.829 후속 현재 — 관측 제어 최신909 offline 설치 입력
+# v0.829 후속 현재 — 최신909 실제 Spark 비활성 설치·독립 재개방
+
+[실제 설치·보존·다음 개발/시험](observation-control-arm-inactive-install.md) · [검증](../evidence/observation-control-arm-inactive-install-2026-10-25.json).
+
+현재 완료parent/기존 공식 view 검증을 재사용해909 ARM V6를 Spark의 새 불변 prefix에 단회 설치했다. 실제 wheel-only CLI27·전체909/artifact45·import51/관측3모듈·14거절 선언·FD복귀를 설치 뒤와 원래UID 정리 뒤의 별도 프로세스에서 수용했다. 기존38 manifest/parent/reader/shared Secret·중앙5개를 대조하고 자기 Pod/정책2개만 UID 조건 정리·새prefix/원본 보존했다. 새 guard/권한/센서·GPU/source/DB/기존서비스·중앙 전환0이다.
+
+같은4341 SHA·6전체파일 **311수집/311실행/311통과**·933phase·원래exit0·경고2·새PG0/잔여0·감사477참조다. 최초 TMPDIR 오기는 pytest 생성 전 수집/실행0 실패로 보존·가산0이다. 실제 명령371/371 exit0·driver12 exit0과 pytest는 별도다. 제품/scripts/TEST/SQL/lock 수정0·원본11/동결45/35DB 유지다. 실제 ARM 설치/CPU는 수용했지만 선언은 실제 Node/TLS/source/GPU/물리/정산 권위가 아니며 전체전수0이다.
+
+**다음 P1-O3/R2:** 완료909 설치를 반복하지 않고 같은 실제 원래 primary/daemon/Node/user/source/S1 해시→종료 Raw/archive/headACK·유실/재전송/재시작/current와 적격 exact580 allocation/backing/firmware/독립 end/fence를 수용한다. 중앙 실제 비영GPU/LWS·지원 다중노드→동일P2 여정/복구→고정P3/RC·최종전수는 필수다. actual64/동일907 반입/CAS·ALL/reset 반복·oldGap/Unknown 우회0이며 **첫 배포판 미완료**다.
+
+# v0.829 후속 이력 — 관측 제어 최신909 offline 설치 입력
 
 [공급·실패 이력·다음 개발/시험](observation-control-offline-inputs.md) · [검증](../evidence/observation-control-offline-inputs-2026-10-25.json).
 
