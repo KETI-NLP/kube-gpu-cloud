@@ -43,7 +43,6 @@ class _ListenerOwner:
     """
 
     def __init__(self, listener, path, parent_pin, socket_pin, *, server, workers=4):
-        duplicate = None
         try:
             check(type(listener) is socket.socket and listener.family == socket.AF_UNIX)
             check(listener.getsockopt(socket.SOL_SOCKET, socket.SO_TYPE) == socket.SOCK_SEQPACKET)
@@ -54,6 +53,21 @@ class _ListenerOwner:
             check(type(parent_pin) is DirectoryPin and type(socket_pin) is SocketPin)
             check(type(workers) is int and 1 <= workers <= 32)
             self.path, self.parent_pin, self.socket_pin = path, parent_pin, socket_pin
+            self._path()
+            self._retain_listener(listener, server=server, workers=workers)
+        except Exception:
+            raise CRIOwnerError() from None
+
+    def _retain_listener(self, listener, *, server, workers):
+        """Shared bounded scheduler on an already validated, installation-owned FD.
+
+        A concrete transport validates its own family/address/pins BEFORE this
+        call and in _current. Never bind/listen, change shared flags or adopt an
+        endpoint here. The SAME registry excludes competing local accept loops.
+        """
+        duplicate = None
+        try:
+            check(type(workers) is int and 1 <= workers <= 32)
             self.owner_pid, self.workers = os.getpid(), workers
             self.server = server
             self.mutex, self.running = threading.RLock(), threading.Lock()
@@ -62,7 +76,6 @@ class _ListenerOwner:
             self.accept_ready = threading.Event()
             self.active = self.peak = self.completed = self.rejected = 0
             self.closed = False
-            self._path()
             duplicate = listener.dup()  # Only our duplicate closes; no shared FD flag changes.
             self.channel = duplicate
             self.listener_identity = self._identity(listener)

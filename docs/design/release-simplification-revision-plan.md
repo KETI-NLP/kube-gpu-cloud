@@ -1,6 +1,14 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
-## v0.829 후속 현재 — 첫 Create의 원래 Node와 관측 제어 결속
+## v0.829 후속 현재 — 기존 scheduler 재사용과 원래 관측 제어 drain
+
+[구현·검증·미완료](observation-control-owner.md) · [검증](../evidence/observation-control-owner-2026-10-25.json).
+
+별도 accept/drain 상태기를 만들지 않고 기존 `_ListenerOwner` scheduler/registry를 재사용했다. 원래 TCP listener의 duplicate와 같은 service/server/Node/TLS/인가만 사용하고 stop은 새 수락을 막되 accepted 작업은 취소하지 않는다. 새 bind/listen/자격/센서/회계·정리 전제조건은 없다. idle에 creator/journal 잠금을 더하지 않으며 매 요청 current와 잠금 밖 전송을 유지한다.
+
+제품3/TEST2 변경·같은4324 SHA·8전체파일210수집/실행/통과(신규16)·초기실패0·정적검사 통과·새/tmpPG2/잔여0다. 실제 metadata8읽기/8 exit0·같은 신원/boot·세 node Ready이며 실제 exec/GPU/DB/source/listener/설치·전수0·미배포다. 다음은 같은 실제 설치의 원래 listener/TLS/current-peer·main daemon lifecycle·첫 Node/user/source/S1과 적격 exact580 physical composite·중앙 비영GPU/LWS/다중노드→동일P2/P3/RC·최종전수다. TEST graph/drain을 물리로 승격하거나 완료 actual64/공급/반입/CAS·ALL/reset 반복으로 대체하지 않으며 첫 배포판 미완료다.
+
+## v0.829 후속 이력 — 첫 Create의 원래 Node와 관측 제어 결속
 
 [구현·검증·미완료](service-observation-control.md) · [검증](../evidence/service-observation-control-2026-10-25.json).
 

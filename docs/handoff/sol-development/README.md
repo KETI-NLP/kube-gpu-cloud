@@ -1,6 +1,14 @@
 # GPT-5.6-Sol High 개발 인계서
 
-## v0.829 후속 현재 — 원래 서비스와 관측 제어 결속
+## v0.829 후속 현재 — 관측 제어의 제한 수락·drain
+
+[최신 구현·실제 읽기·다음 티켓](../../design/observation-control-owner.md) · [검증](../../evidence/observation-control-owner-2026-10-25.json).
+
+기존 scheduler/registry로 원래 TCP listener의 duplicate·제한 수락·stop/drain을 연결했다. 새 bind/listen/자격/회계·정리 gate 없이 같은 server/Node/current를 유지하며 drain은 물리 증거가 아니다. 같은4324 SHA·8전체파일210수집/실행/통과(신규16)·정적검사 통과·새/tmpPG2/잔여0·감사28참조다. 실제 metadata/권한8읽기/8 exit0·같은 UID/boot/helper·세 node Ready이며 실제 exec/GPU/DB/source/listener/설치·전수0·미배포다. 긍정 service graph는 TEST다.
+
+다음은 같은 실제 설치의 원래 listener/TLS/current-peer·main daemon lifecycle·첫 Node/user/source/S1 종료 Raw/archive/headACK/current·재시작과 적격 allocation/backing/firmware/end/fence, 기존 중앙 실제 비영GPU/LWS·다중노드→동일P2/P3/RC·최종전수다. 완료 probe/공급/반입/CAS·ALL/reset을 반복하지 않으며 첫 배포판 미완료다.
+
+## v0.829 후속 이력 — 원래 서비스와 관측 제어 결속
 
 [최신 구현·실패 이력·다음 티켓](../../design/service-observation-control.md) · [검증](../../evidence/service-observation-control-2026-10-25.json).
 

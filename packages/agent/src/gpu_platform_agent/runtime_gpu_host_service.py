@@ -344,6 +344,19 @@ class OriginalGPUHostService:
 
         return RuntimeControlServer(node, context, authorize=current_peer)
 
+    def observation_owner(self, listener, context, *, authorize, workers=4):
+        """Use the existing bounded scheduler, retaining only a socket duplicate.
+
+        The installer owns the already-listening nonblocking TCP socket/TLS
+        context/current-peer scope and original service lifetime. Stop/drain
+        this owner before closing that service; never infer native/GPU return.
+        """
+        from gpu_platform_agent.runtime_control_owner import RuntimeControlOwner
+
+        return RuntimeControlOwner(
+            listener, self.observation_control(context, authorize=authorize), workers=workers
+        )
+
     def _serve(self):
         try:
             assert self.owner is not None

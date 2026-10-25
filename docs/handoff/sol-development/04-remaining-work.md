@@ -1,6 +1,14 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
-## v0.829 후속 현재 — 원래 서비스와 관측 제어 결속
+## v0.829 후속 현재 — 관측 제어의 제한 수락·drain
+
+[구현·검증·다음 조건](../../design/observation-control-owner.md) · [검증](../../evidence/observation-control-owner-2026-10-25.json).
+
+기존 공용 scheduler/registry로 이미 보유한 TCP listener의 duplicate·제한 worker·stop/drain을 연결했다. 원래 socket/server/Node/TLS/인가 신원을 검사하고 idle은 권한/source를 polling하지 않으며 매 요청 current를 유지한다. 새 bind/listen/자격/센서/회계/SQL·정리 gate는0이다. 같은4324 SHA·8전체파일210수집/실행/통과(신규16)·정적검사 통과·새/tmpPG2/잔여0·감사28참조다. 실제 metadata/권한8읽기/8 exit0·같은 신원/boot·세 node Ready이며 원격 exec/GPU/DB/source/listener/설치·전수0·미배포다. 긍정 service graph는 TEST·SQL64/lock/원본11/동결45/35DB 유지다.
+
+**다음 개발·시험:** 실제 같은 설치의 원래 listener/TLS/current-peer 입력·main daemon lifecycle에 owner를 연결해 같은 service/first Node/user/source/S1의 종료 Raw/archive/headACK·유실/재전송/재시작/current와 적격 exact580 allocation/backing/공유·위임/지연/firmware·독립 end/fence를 수용한다. class/TEST graph/drain을 실제 배치·물리 증거로 승격하지 않는다. 기존 중앙 실제 비영GPU/LWS·지원 다중노드→동일P2 공식여정/복구→고정P3/RC·최종전수는 필수다. 완료 actual64/공급/반입/CAS·ALL/reset 반복·oldGap/Unknown 우회0이며 첫 배포판 미완료다.
+
+## v0.829 후속 이력 — 원래 서비스와 관측 제어 결속
 
 [구현·검증·다음 조건](../../design/service-observation-control.md) · [검증](../../evidence/service-observation-control-2026-10-25.json).
 

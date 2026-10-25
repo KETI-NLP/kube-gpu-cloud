@@ -1,4 +1,14 @@
-# v0.829 후속 현재 — 원래 서비스와 관측 제어 결속 / 실제 배치·GPU 잔여
+# v0.829 후속 현재 — 관측 제어의 제한 수락·drain / 실제 배치·GPU 잔여
+
+[구현·실제 읽기·다음 개발/시험](observation-control-owner.md) · [검증](../evidence/observation-control-owner-2026-10-25.json).
+
+기존 `_ListenerOwner` scheduler/registry를 재사용해 이미 listen한 nonblocking TCP 소켓의 duplicate만 보유하는 관측 제어 owner를 연결했다. 원래 소켓/server/Node/TLS/authorize 신원을 대조하고 제한된 accepted 수·stop/drain·실행 중 close 거절·같은 owner 재시작을 유지한다. 새 bind/listen·자격/source/센서/journal/회계/SQL·정리 gate는0이다. idle은 transport만 검사하고 매 요청의 원래 current/mTLS를 유지하며 drain은 GPU 반환이 아니다.
+
+같은4324 SHA·8전체파일 **210수집/210실행/210통과(신규16)**·630phase·원래exit0/0·초기실패0·정적검사 통과다. 실제 로컬 TCP/mTLS/Node/Go/S1/API·새/tmpPG2/잔여0·감사28참조·SQL64/lock/원본11/동결45/35DB 유지다. 실제 metadata/권한8읽기/8 exit0·동일 UID/boot/helper·세 node Ready지만 host/module/GPU 수용은 아니다. 긍정 service graph/GPU 입력은 TEST·실제 exec/DB/source/listener/설치/전환·전수0·제품 미배포다.
+
+**다음 P1-O3/R2:** 같은 실제 설치의 원래 listener/TLS/current-peer 입력과 main daemon lifecycle에 owner를 연결하고, 같은 service/first Node/user/source/S1 종료 Raw/archive/headACK·유실/재전송/재시작/current 및 적격 exact580 allocation/backing/firmware/end/fence를 수용한다. 기존 중앙 실제 비영GPU/LWS·지원 다중노드→동일P2 공식여정/복구→고정P3/RC·최종전수는 필수다. 완료 actual64/공급/반입/CAS·ALL/reset 반복·oldGap/Unknown 우회0이며 **첫 배포판 미완료**다.
+
+# v0.829 후속 이력 — 원래 서비스와 관측 제어 결속 / 실제 배치·GPU 잔여
 
 [구현·실패 이력·다음 개발/시험](service-observation-control.md) · [검증](../evidence/service-observation-control-2026-10-25.json).
 
