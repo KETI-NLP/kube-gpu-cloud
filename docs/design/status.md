@@ -1,4 +1,16 @@
-# v0.829 후속 현재 — 원래 관측 TLS의 listener 전 상호 검증
+# v0.829 후속 현재 — 같은 Root의 원래 파일·close 관측 결속
+
+[구현·실패 대조·다음 시험](original-root-lineage.md) · [검증](../evidence/root-file-close-links-2026-10-25.json).
+
+기존 한 Raw의 `OuterClose`에 원래 `PrivateFile` 객체를 보존하고 Root source/OS-info 계보에 같은 close 객체를 연결했다. 다른 decode의 동등한 epoch/번호·복사본·중복을 채택하지 않으며, 진입/반환·비영 status·당시 private phase와 후속 정리를 분리한다. 새 hook/mode/wire/source/권위·회계/SQL은0이다. 한 파일의 관측을 전체 FD/VMA·backing/firmware·GPU 반환으로 승격하지 않는다.
+
+고정4346파일 SHA·**12전체파일 221수집/221실행/221통과(신규25)**·663phase·원래pytest3개 exit0·정적검사·새/tmpPG2/잔여pidfile0·감사104참조다. 첫 관련221의219통과/2실패는 직전 두 모듈에서도 재현된 S1 TEST의 decode2회 기대였다. TEST를 첫 graph 재사용/추가 효과 없음으로 보강한 뒤 같은 최종 소스 전체12파일을 재실행했다. 초기/중간/대조 결과는 별도·최종 가산0이다.
+
+실제 환경 확인8명령/8 exit0·세 node Ready·같은 UID/boot/Spark helper를 확인했다. 이는 metadata/label·조회 주체 확인이며 exec/GPU/source/제품DB/설치/전환·전체전수0이다. 초기 환경 helper의 YAML import 실패는 API 전0명령이며 기존 공식 JSON reader로 보정·의존성/lock 변경0이다. 실제909/중앙 image·SQL64/원본11/동결45/35DB와 역사 Unknown/Credit/slot은 유지한다.
+
+**다음 P1-O3/R2:** 이 결속을 원래 실제 user/source/S1의 Raw/archive/headACK·유실/재전송/재시작/current와 적격 exact580 allocation/backing/공유·위임/지연/firmware·독립 end/fence에 결합한다. 파일 close/Raw/ACK만으로 적격 backend나 정산을 만들지 않는다. 중앙 실제 비영GPU/LWS·지원 다중노드→동일P2 공식 여정/복구→고정P3/RC·최종전수는 남으며 **첫 배포판 미완료**다. 완료 설치/actual64/CAS·ALL/reset 반복·Unknown 우회0이다.
+
+# v0.829 후속 이력 — 원래 관측 TLS의 listener 전 상호 검증
 
 [구현·한계·다음 시험](observation-primary-frame.md) · [검증](../evidence/observation-tls-preflight-2026-10-25.json).
 

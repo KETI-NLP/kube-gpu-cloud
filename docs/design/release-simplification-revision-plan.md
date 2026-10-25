@@ -1,6 +1,16 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
-## v0.829 후속 현재 — 기존 TLS 실패를 효과 전에 발견
+## v0.829 후속 현재 — 추가 센서 없이 기존 원문 안의 파일·close 연결
+
+[구현·검증·잔여](original-root-lineage.md) · [검증](../evidence/root-file-close-links-2026-10-25.json).
+
+새 선택 probe/profile을 더하지 않고 기존 한 Raw의 원래 파일/close 객체를 Root source/OS-info와41 사용자 계보에 연결했다. 복사본/다른 decode·번호/중복을 원래 객체로 채택하지 않으며, private 정리와 파일 반환·firmware/물리 반환을 혼합하지 않는다. 새 권위·회계·SQL·실행/정리 gate는0이다.
+
+고정4346 SHA·12전체파일221수집/실행/통과(신규25)·정적검사·새/tmpPG2/잔여0·감사104참조다. 초기219/2실패는 직전 두 모듈에서도 재현된 TEST 기대값이며 제품 동작을 바꾸지 않고 효과 없는 첫 뷰 재사용 검사로 보강·최종 전부 재실행했다. 실제 metadata8명령/8 exit0은 GPU/exec/source 수용이 아니고 초기 helper 실패는 API 전0·공식 JSON reader 재사용/lock 변경0이다. 실제909·중앙 image 그대로·전체전수0이다.
+
+다음은 실제 원래 source/S1·적격 allocation/backing/firmware/end/fence·중앙 비영GPU/LWS/다중노드→동일P2/P3/RC·최종전수다. 완료 설치/actual64/CAS·ALL/reset 반복·Unknown 우회 없이 첫 배포판 미완료를 유지한다.
+
+## v0.829 후속 이력 — 기존 TLS 실패를 효과 전에 발견
 
 [구현·검증·잔여](observation-primary-frame.md) · [검증](../evidence/observation-tls-preflight-2026-10-25.json).
 

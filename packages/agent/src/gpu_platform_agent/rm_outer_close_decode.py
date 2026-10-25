@@ -14,7 +14,9 @@ from gpu_platform_evidence.runtime_gsp_diagnostic import (
     frame_sizes,
 )
 
+from gpu_platform_agent import rm_client_context_decode as client_context
 from gpu_platform_agent import rm_close_span_decode as parent
+from gpu_platform_agent.rm_unix_file_decode import PrivateFile
 from gpu_platform_agent.runtime_rm_cleanup_probe import check
 
 
@@ -25,6 +27,7 @@ class OuterClose:
     returned: int | None
     close_status: int | None
     private_phase_at_return: int | None
+    original_file: PrivateFile = field(repr=False)
     firmware_completion_verified: bool = field(default=False, init=False)
     complete_Unix_FD_lifetime: bool = field(default=False, init=False)
     physical_authority: bool = field(default=False, init=False)
@@ -106,7 +109,9 @@ def tables(head, raw, files, scope, *, current):
                 unresolved.append((file.generation, "original-file-close-status-nonzero"))
             if private != 27:
                 unresolved.append((file.generation, "private-free-not-returned-at-outer-return"))
-        spans.append(OuterClose(file.generation, entered, end or None, result, private or None))
+        spans.append(
+            OuterClose(file.generation, entered, end or None, result, private or None, file)
+        )
         events.extend(n for n in (entered, end) if n)
         unresolved.append((file.generation, "typed-firmware-root-free-response-unresolved"))
     check(len(spans) == count and sum(s.returned is not None for s in spans) == returned)
@@ -115,8 +120,27 @@ def tables(head, raw, files, scope, *, current):
     return tuple(spans), tuple(unresolved)
 
 
+def _original_spans(spans, context):
+    """Same decoded file objects, not equal epoch/ordinal labels from a replay."""
+    check(type(context) is client_context.Inventory and type(spans) is tuple)
+    check(type(context.original.files) is tuple)
+    check(all(type(f) is PrivateFile for f in context.original.files))
+    files = {f.generation: f for f in context.original.files}
+    check(len(files) == len(context.original.files))
+    by_file = {}
+    for span in spans:
+        check(type(span) is OuterClose and span.private_generation not in by_file)
+        check(
+            span.private_generation in files
+            and span.original_file is files[span.private_generation]
+        )
+        check(span.original_file.generation == span.private_generation)
+        by_file[span.private_generation] = span
+    return by_file
+
+
 def bindings(spans, context):
-    by_file = {s.private_generation: s for s in spans}
+    by_file = _original_spans(spans, context)
     roots = []
     for root in context.roots:
         source = by_file.get(root.source_private_generation)

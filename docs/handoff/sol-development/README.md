@@ -1,6 +1,14 @@
 # GPT-5.6-Sol High 개발 인계서
 
-## v0.829 후속 현재 — 원래 관측 TLS의 listener 전 상호 검증
+## v0.829 후속 현재 — 같은 Root의 원래 파일·close 관측 결속
+
+[최신 구현·실패 대조·다음 티켓](../../design/original-root-lineage.md) · [검증](../../evidence/root-file-close-links-2026-10-25.json).
+
+원래 한 Raw의 파일/close 객체를 Root·41 사용자 계보에 연결했다. 다른 decode/동등 번호·복사본·중복을 채택하지 않으며 당시 반환과 후속 정리는 별도다. 새 hook/mode/wire/source/권위·회계·SQL은0이다. 고정4346 SHA·12전체파일221수집/실행/통과(신규25)·정적검사·새/tmpPG2/잔여0·감사104참조다. 초기 관련219/2실패와 직전 두 모듈의 같은2실패를 보존했고, 오래된 TEST 기대를 원래 첫 뷰 재사용 검사로 보강한 뒤 최종 전체를 재실행했다. 초기/예비/대조는 가산0이다.
+
+실제 환경8명령/8 exit0·세 node Ready·동일UID/boot/helper지만 GPU/exec/source/제품DB/설치·전수0이다. YAML helper 실패는 API 전0·공식 reader로 보정했고 실제909/SQL64/lock/원본11/동결45/35DB를 유지한다. 다음은 같은 실제 user/source/S1·적격 physical composite·중앙 비영GPU/LWS/다중노드→동일P2/P3/RC·최종전수다. close/ACK로 물리 권위를 만들지 않으며 첫 배포판 미완료다.
+
+## v0.829 후속 이력 — 원래 관측 TLS의 listener 전 상호 검증
 
 [최신 구현·한계·다음 티켓](../../design/observation-primary-frame.md) · [검증](../../evidence/observation-tls-preflight-2026-10-25.json).
 

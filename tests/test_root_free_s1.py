@@ -76,6 +76,9 @@ def test_Root_Free_decodes_only_same_original_COMMIT_with_real_dispatch_current(
         == s.last_client_context.roots[0].invoking_task_generation
     )
     assert root.lineage.source.private_generation == root.source_private_generation
+    close = root.lineage.source.outer_close
+    assert any(close is span for span in s.last_root_free.outer_spans)
+    assert any(close.original_file is file for file in s.last_client_context.original.files)
     assert not root.lineage.physical_authority
     assert root.matched_responses[0] is s.last_root_free.copies[1]
     assert root.successful_consumed_response_observed
@@ -87,9 +90,18 @@ def test_Root_Free_decodes_only_same_original_COMMIT_with_real_dispatch_current(
         and not s.last_root_free.original_source_authenticated
     )
     prior = list(sensor[1])
+    original_views = s._decoded_views()
+    original_head = s.recorder.journal.state()["head"]
     assert s.retain(expected_head="0" * 64) == raw and sensor[1] == prior
-    assert len(seen) == 2
-    assert seen[0].roots[0].lineage == seen[1].roots[0].lineage
+    # Committed Raw replay keeps the FIRST graph, not an equal new decode.
+    assert len(seen) == 1 and s.last_root_free is seen[0]
+    assert s.recorder.journal.state()["head"] == original_head
+    assert all(
+        name == old_name and view is old_view
+        for (name, view), (old_name, old_view) in zip(
+            s._decoded_views(), original_views, strict=True
+        )
+    )
     s.close(reason="Planned", expected_head=s.recorder.journal.state()["head"])
 
 

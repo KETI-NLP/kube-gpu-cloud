@@ -1,6 +1,16 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
-## v0.829 후속 현재 — 원래 관측 TLS의 listener 전 상호 검증
+## v0.829 후속 현재 — 같은 Root의 원래 파일·close 관측 결속
+
+[구현·대조·다음 조건](../../design/original-root-lineage.md) · [검증](../../evidence/root-file-close-links-2026-10-25.json).
+
+같은 Raw의 원래 PrivateFile/close 객체를 Root source/OS-info와41 사용자 계보에 결속했다. 숫자/동등한 복사본·다른 decode·중복 채택을 거절하며 반환 status/당시 private phase/후속 정리를 혼합하지 않는다. 새 hook/mode/wire/source/센서/권위·회계/SQL·정리 gate0이다. 고정4346 SHA·12전체파일221수집/실행/통과(신규25)·663phase·원래exit0/0/0·정적검사·새/tmpPG2/잔여0·감사104참조다.
+
+첫 관련221의219통과/2실패는 직전 두 모듈에서도 같은 decode2회 TEST 기대 실패였다. TEST를 원래 첫 뷰/효과 없는 재사용 검사로 보강한 뒤 최종 전체를 재실행했다. 초기/예비/중간/대조는 가산0이다. 실제 metadata8명령/8 exit0·세 node Ready·같은 신원이지만 loaded module/exec/source/GPU 수용은 아니다. 초기 YAML import 실패는 API 전0이며 공식 JSON reader 재사용·lock 변경0이다. 실제909/SQL64/원본11/동결45/35DB·Unknown/Credit/slot 유지·실제 효과/전수0이다.
+
+**다음 개발·시험:** 실제 같은 원래 primary/daemon/Node/user/source/S1·Raw/archive/headACK·유실/재전송/재시작/current와 적격 exact580 allocation/backing/공유·위임/지연/firmware·독립 end/fence를 수용한다. 이번 파일 close 결속을 전체 FD/VMA/반환 권위로 올리지 않는다. 중앙 비영GPU/LWS 정산·지원 다중노드→동일P2 공식 설치/사용자 여정·복구→고정P3/RC·최종전수는 필수 잔여이며 첫 배포판 미완료다. 완료 설치/actual64/CAS·ALL/reset 반복·Unknown 우회0이다.
+
+## v0.829 후속 이력 — 원래 관측 TLS의 listener 전 상호 검증
 
 [구현·다음 조건](../../design/observation-primary-frame.md) · [검증](../../evidence/observation-tls-preflight-2026-10-25.json).
 

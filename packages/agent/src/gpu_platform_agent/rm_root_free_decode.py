@@ -22,6 +22,17 @@ class FileLineage:
     birth_task_start_boottime_ns: int
     relation_to_invoking_task: str
     private_cleanup_return_observed: bool
+    outer_close: outer.OuterClose | None = field(default=None, repr=False)
+
+    @property
+    def file_release_entry_observed(self) -> bool:
+        """One original file's observed release entry, not whole FD/VMA closure."""
+        return self.outer_close is not None
+
+    @property
+    def file_release_return_observed(self) -> bool:
+        # A return (even status zero) may precede deferred RM/private cleanup.
+        return self.outer_close is not None and self.outer_close.returned is not None
 
 
 @dataclass(frozen=True, repr=False)
@@ -74,7 +85,7 @@ class RootObservation(outer.RootBinding):
         )
 
 
-def _lineages(context_inventory):
+def _lineages(context_inventory, outer_spans):
     """Derive only from the context decoder's original successful replay.
 
     No PID/handle joins, caller Root labels, previous batch or restart state.
@@ -82,6 +93,7 @@ def _lineages(context_inventory):
     different files born in the same task remain distinct generations.
     """
     check(type(context_inventory) is context.Inventory)
+    by_file = outer._original_spans(outer_spans, context_inventory)
     policy = context_inventory.original.original.original
     lineage = policy.original.lineage
     tasks = {t.generation: t for t in lineage.tasks.tasks}
@@ -127,6 +139,7 @@ def _lineages(context_inventory):
                 tasks[born].start_boottime_ns,
                 relation,
                 original.cleanup_returned is not None,
+                by_file.get(token),
             )
         client = [c for c in refs.clients if c[0] == root.invocation[1]]
         check(len(client) <= 1)
@@ -173,7 +186,7 @@ def decode(projection, scope, *, current):
     close_spans, missing_inner = inner.tables(fs[24], fs[25], files, scope, current=current)
     outer_spans, missing_outer = outer.tables(fs[26], fs[27], files, scope, current=current)
     bindings = outer.bindings(outer_spans, original)
-    lineages = _lineages(original)
+    lineages = _lineages(original, outer_spans)
     copies, receipts, unresolved = free.records(
         fs[28:], scope, original, outer_spans, close_spans, current=current
     )

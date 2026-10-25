@@ -1,0 +1,389 @@
+{
+  "date": "2026-10-25",
+  "baseline": "b3ceb5b99cb632101101a6ebd8ff5c3f6df5df4f",
+  "development": "v0.829 follow-up",
+  "schema": "064",
+  "scope": "Existing same-Raw Root -> original PrivateFile -> nvidia_close observation link, including mode41 held-user graph. No new capture mode/probe/wire, source or physical backend.",
+  "related": {
+    "collected": 221,
+    "executed": 221,
+    "exits": [
+      0,
+      0,
+      0
+    ],
+    "groups": {
+      "final-focus": {
+        "collected": 84,
+        "executed": 84,
+        "exit": 0,
+        "junit_seconds": 111.562,
+        "original_process": {
+          "argv": [
+            "/tmp/gp374.rfGGli80/devsafe/bin/python",
+            "-B",
+            "-m",
+            "pytest",
+            "-q",
+            "--tb=short",
+            "-p",
+            "no:cacheprovider",
+            "-p",
+            "record",
+            "--basetemp=/tmp/gprff.COi5qpOd/pytest",
+            "--junitxml=/tmp/gp-root-file-close.pQHkf5tC/final-focus/junit.xml",
+            "-x",
+            "tests/test_rm_root_file_close.py",
+            "tests/test_rm_root_lineage.py",
+            "tests/test_rm_outer_close_decode.py",
+            "tests/test_rm_root_free_decode.py"
+          ],
+          "pid": 693059,
+          "start_ticks": "935949275"
+        },
+        "passed": 84,
+        "phases": 252,
+        "pytest_seconds": 111.56,
+        "wall_seconds": 112.9506652224809,
+        "warnings": 2
+      },
+      "final-regression": {
+        "collected": 54,
+        "executed": 54,
+        "exit": 0,
+        "junit_seconds": 891.151,
+        "original_process": {
+          "argv": [
+            "/tmp/gp374.rfGGli80/devsafe/bin/python",
+            "-B",
+            "-m",
+            "pytest",
+            "-q",
+            "--tb=short",
+            "-p",
+            "no:cacheprovider",
+            "-p",
+            "record",
+            "--basetemp=/tmp/gprfr.4d8KUhsF/pytest",
+            "--junitxml=/tmp/gp-root-file-close.pQHkf5tC/final-regression/junit.xml",
+            "-x",
+            "tests/test_root_free_s1.py",
+            "tests/test_rm_outer_close_capture.py",
+            "tests/test_rm_root_free_capture.py",
+            "tests/test_root_free_delivery.py"
+          ],
+          "pid": 693066,
+          "start_ticks": "935949589"
+        },
+        "passed": 54,
+        "phases": 162,
+        "pytest_seconds": 891.15,
+        "wall_seconds": 893.6979202106595,
+        "warnings": 3
+      },
+      "final-storage": {
+        "collected": 83,
+        "executed": 83,
+        "exit": 0,
+        "junit_seconds": 175.393,
+        "original_process": {
+          "argv": [
+            "/tmp/gp374.rfGGli80/devsafe/bin/python",
+            "-B",
+            "-m",
+            "pytest",
+            "-q",
+            "--tb=short",
+            "-p",
+            "no:cacheprovider",
+            "-p",
+            "record",
+            "--basetemp=/tmp/gprfs.6J4bDRRv/pytest",
+            "--junitxml=/tmp/gp-root-file-close.pQHkf5tC/final-storage/junit.xml",
+            "-x",
+            "tests/test_rm_client_storage_decode.py",
+            "tests/test_client_storage_user.py",
+            "tests/test_client_storage_backing_links.py",
+            "tests/test_client_storage_delivery.py"
+          ],
+          "pid": 693092,
+          "start_ticks": "935950134"
+        },
+        "passed": 83,
+        "phases": 249,
+        "pytest_seconds": 175.39,
+        "wall_seconds": 177.31029308214784,
+        "warnings": 2
+      }
+    },
+    "new": 25,
+    "original_processes": 3,
+    "passed": 221,
+    "phases": 663,
+    "whole_files": 12
+  },
+  "stable_source_files": 4346,
+  "source_sha256": {
+    "packages/agent/src/gpu_platform_agent/rm_outer_close_decode.py": "47a2ae98e7e9320478f284db327f72462f793ad40e58920a37549146034e4e2f",
+    "packages/agent/src/gpu_platform_agent/rm_root_free_decode.py": "f319bb94d03af9731131b37b985a8f8259aa49918826ad5929ce6f1fed3edf54",
+    "tests/test_rm_root_file_close.py": "3c1ebf8b9505dfed94747b0ee02fe02c1adf5e0578428d9cd840e959ec04627d",
+    "tests/test_root_free_s1.py": "d1580b7060448efc1af58c3d0a4e0ea53cbdf6f5d506f3c25a62ced50e316182"
+  },
+  "history": {
+    "baseline": {
+      "collected": 2,
+      "executed": 2,
+      "exit": 1,
+      "failed": 2,
+      "included_in_final_pass_count": false,
+      "passed": 0,
+      "setup_teardown_errors": 0
+    },
+    "correction": {
+      "collected": 5,
+      "executed": 5,
+      "exit": 0,
+      "failed": 0,
+      "included_in_final_pass_count": false,
+      "passed": 5,
+      "setup_teardown_errors": 0
+    },
+    "preliminary": {
+      "collected": 79,
+      "executed": 79,
+      "exit": 1,
+      "failed": 1,
+      "included_in_final_pass_count": false,
+      "passed": 78,
+      "setup_teardown_errors": 0
+    },
+    "reproduction": {
+      "collected": 1,
+      "executed": 1,
+      "exit": 1,
+      "failed": 1,
+      "included_in_final_pass_count": false,
+      "passed": 0,
+      "setup_teardown_errors": 0
+    },
+    "stable-focus": {
+      "collected": 84,
+      "executed": 84,
+      "exit": 0,
+      "failed": 0,
+      "included_in_final_pass_count": false,
+      "passed": 84,
+      "setup_teardown_errors": 0
+    },
+    "stable-regression": {
+      "collected": 54,
+      "executed": 54,
+      "exit": 1,
+      "failed": 2,
+      "included_in_final_pass_count": false,
+      "passed": 52,
+      "setup_teardown_errors": 0
+    },
+    "stable-storage": {
+      "collected": 83,
+      "executed": 83,
+      "exit": 0,
+      "failed": 0,
+      "included_in_final_pass_count": false,
+      "passed": 83,
+      "setup_teardown_errors": 0
+    }
+  },
+  "static": [
+    {
+      "argv": [
+        ".venv/bin/ruff",
+        "check",
+        "packages/agent/src/gpu_platform_agent/rm_outer_close_decode.py",
+        "packages/agent/src/gpu_platform_agent/rm_root_free_decode.py",
+        "tests/test_rm_root_file_close.py",
+        "tests/test_root_free_s1.py"
+      ],
+      "exit": 0,
+      "stderr": "",
+      "stdout": "All checks passed!\n"
+    },
+    {
+      "argv": [
+        ".venv/bin/ruff",
+        "format",
+        "--check",
+        "packages/agent/src/gpu_platform_agent/rm_outer_close_decode.py",
+        "packages/agent/src/gpu_platform_agent/rm_root_free_decode.py",
+        "tests/test_rm_root_file_close.py",
+        "tests/test_root_free_s1.py"
+      ],
+      "exit": 0,
+      "stderr": "",
+      "stdout": "4 files already formatted\n"
+    },
+    {
+      "argv": [
+        ".venv/bin/mypy",
+        "--follow-imports=silent",
+        "packages/agent/src/gpu_platform_agent/rm_outer_close_decode.py",
+        "packages/agent/src/gpu_platform_agent/rm_root_free_decode.py"
+      ],
+      "exit": 0,
+      "stderr": "",
+      "stdout": "Success: no issues found in 2 source files\n"
+    },
+    {
+      "argv": [
+        "git",
+        "diff",
+        "--check"
+      ],
+      "exit": 0,
+      "stderr": "",
+      "stdout": ""
+    }
+  ],
+  "static_public_source": {
+    "archive_sha256": "f30d4c20feda9f570a69084573a72423067e1e2d46c50ca58c391664872a9e01",
+    "control_and_deferred_routes_exist": true,
+    "file_operations_release_is_nvidia_close": true,
+    "member": "open-gpu-kernel-modules-580.178.04/kernel-open/nvidia/nv.c",
+    "member_sha256": "4f251e44dfd400d7611b57a029d0b38b6e8a67a30f4971085aad56029753aa40",
+    "no_loaded_kernel_or_runtime_qualification_claimed": true,
+    "sources": [
+      "https://github.com/NVIDIA/open-gpu-kernel-modules/blob/580.178.04/kernel-open/nvidia/nv.c",
+      "https://docs.kernel.org/filesystems/vfs.html"
+    ]
+  },
+  "actual_metadata": {
+    "command_count": 8,
+    "exits": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "helper": {
+      "container_ready": true,
+      "image_id": "nvcr.io/nvidia/k8s/container-toolkit@sha256:c927adbc9b7755c5cb90022fdcc5c1295f5fe5fe1f38200a2dc65e85632b029c",
+      "restart_count": 3,
+      "uid": "5a209c69-1b17-49fe-bf2c-6e3d564e8750"
+    },
+    "initial_import_failure": {
+      "cluster_commands": 0,
+      "correction": "Reuse the existing official bounded kubectl config-view JSON reader; no dependency or lock change.",
+      "credential_FD_opened": false,
+      "error_type": "ModuleNotFoundError",
+      "missing_module": "yaml",
+      "original_traceback_separately_file_recorded": false,
+      "reported_in_conversation": true
+    },
+    "limitations": "metadata/labels only; no loaded-module/inventory/root/source/current-credit/physical or exec acceptance",
+    "namespaces": {
+      "gpu-platform-pilot-release-v0580": "e34a1ccf-4afa-4200-ab54-66fa58582259",
+      "gpu-platform-pilot-system-v0201": "1d01e9a3-f032-4b42-bdb7-26fa31961818",
+      "kube-system": "6ed4093c-ef08-4bab-947c-d60283ac91d1"
+    },
+    "nodes": {
+      "spark-6bd6": {
+        "architecture": "arm64",
+        "boot_id": "1c87abbf-9d3a-4f78-b1d1-1a8e79b0b525",
+        "kernel_version": "7.0.0-1019-nvidia",
+        "ready": "True",
+        "reported_GPU_capacity": "1",
+        "reported_driver_label": "580.178.04",
+        "uid": "3b7cf6ae-2634-45f6-9296-55f72f24035e",
+        "unschedulable": false
+      },
+      "workstation1": {
+        "architecture": "amd64",
+        "boot_id": "b75565e4-29cf-4559-a17b-90371d0f177d",
+        "kernel_version": "6.8.0-134-generic",
+        "ready": "True",
+        "reported_GPU_capacity": "1",
+        "reported_driver_label": "610.43.02",
+        "uid": "cc37d04e-4cc6-4613-b278-7b1f5ee6bea2",
+        "unschedulable": false
+      },
+      "workstation2": {
+        "architecture": "amd64",
+        "boot_id": "8ad38e0d-3c6d-4fe6-96dd-515d025c6a64",
+        "kernel_version": "6.8.0-134-generic",
+        "ready": "True",
+        "reported_GPU_capacity": null,
+        "reported_driver_label": null,
+        "uid": "ac30ad63-82a6-4248-b35c-9f9a96446ba6",
+        "unschedulable": false
+      }
+    },
+    "subject": "user-25cp2"
+  },
+  "exact_prior_module_diagnostic": {
+    "commit": "b3ceb5b99cb632101101a6ebd8ff5c3f6df5df4f",
+    "exact_prior_modules_only": true,
+    "modules": {
+      "packages/agent/src/gpu_platform_agent/rm_outer_close_decode.py": "90317cded631355c1449a2ce984ef4db4a9872ae9a2002e847d8e5e4b89a32ec",
+      "packages/agent/src/gpu_platform_agent/rm_root_free_decode.py": "78de202b3864f2d7060f34cba3fa5634f8a33a6fa380d815b87f160e512738d2"
+    }
+  },
+  "intermediate_product_same": true,
+  "intermediate_to_final_changed_files": [
+    "tests/test_root_free_s1.py"
+  ],
+  "final_fresh_tmp_postgres_fixtures": 2,
+  "fixture_residue_pidfiles": 0,
+  "contract": [
+    "OuterClose retains the exact immutable PrivateFile from this decode; Root source/OS-info links retain the exact original close object.",
+    "Equal epoch/ordinal labels or copied objects from another decode, duplicates, unknown/null files and invalid collection types are rejected.",
+    "Entry, return, close status, private phase at that return and later private cleanup remain separate; independent clocks are not compared.",
+    "Missing distinct files/close records never borrow another source/OS-info file close or infer closure from private free.",
+    "Full Unix FD/VMA/delegation, firmware/whole backing, physical/accounting and original authenticated source flags remain false.",
+    "Decode remains after original Raw COMMIT/current; replay keeps first exact graph without sensor, decode, event or journal-head effects. Existing central usage/release, ledger and Credit unchanged."
+  ],
+  "coverage": {
+    "new_pytest_cases": 25,
+    "concurrent_decodes_in_one_case": 16,
+    "cold_interpreters_in_one_case": 2,
+    "real_local": [
+      "Root/user alias decode and original identity checks",
+      "S1/CAS/current/Raw commit and response-loss/replay",
+      "API/archive/headACK delivery and nonzero Credit preservation"
+    ],
+    "fixture_only": [
+      "positive kernel/GPU/native authority",
+      "root/host/source custody and physical producer"
+    ],
+    "whole_project_collection": 0,
+    "whole_project_execution": 0
+  },
+  "initial_failures": {
+    "missing_new_link_case": 1,
+    "synthetic_missing_close_with_orphan_firmware_record": 1,
+    "stale_S1_expectations_in_initial_full_related": 2,
+    "exact_prior_module_reproduction": 2,
+    "note": "Counts refer to separate runs preserved in history and are not added to final221. Product code stayed the same across initial221/final221; only existing S1 TEST was corrected/strengthened."
+  },
+  "audit": {
+    "path": "/tmp/gp-root-file-close.pQHkf5tC/audit-result.json",
+    "sha256": "457f5bb77ee9e7a854d0590320dfa6704f216680507b50ca117d360296369c66",
+    "references": 104
+  },
+  "actual_exec_or_host_change_or_GPU_or_source_or_DB_or_install_or_rollout_operations": 0,
+  "new_hook_or_mode_or_wire_or_source_or_accountant_or_SQL": 0,
+  "installed_actual909_modified": false,
+  "SQL64_lock_original11_frozen45_preserved": true,
+  "preserve35_DB_access": 0,
+  "remaining": [
+    "P1-O3/R2 original authenticated same actual primary/daemon/Node/user/source/S1 Raw/archive/headACK, loss/retransmission/restart/current",
+    "qualified exact580 complete allocation/backing/shared/delegated/deferred/firmware and independent end/fence composite",
+    "central nonzero GPU LWS usage/release/ledger/Credit settlement and supported multinode training/inference",
+    "same P2 official offline TLS/separated DB bootstrap/API CLI worker and recovery journey",
+    "fixed P3/RC deployment/operations/recovery acceptance and full regression"
+  ],
+  "first_release_complete": false
+}

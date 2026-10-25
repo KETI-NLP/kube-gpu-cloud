@@ -1,4 +1,94 @@
-# 같은 원래 S1의 Root·task·private file·native reference 연결
+# 같은 원래 Raw의 Root 파일·close 경로 결속
+
+2026-10-25 · v0.829 후속 / schema064 · 기준 `b3ceb5b9`.
+[검증](../evidence/root-file-close-links-2026-10-25.json).
+
+## 구현한 관측과 경계
+
+기존 Root 계보는 private-file 정리 여부를 보존하지만 같은 Raw의 outer close 객체를
+직접 보유하지 않았다. `OuterClose.original_file`에 같은 decoder가 만든 `PrivateFile`을
+보존하고 `FileLineage.outer_close`에서 그 원래 close 객체를 참조하도록 연결했다.
+Root source와 저장된 OS-info가 같으면 같은 계보 객체를 재사용한다. 서로 다른 파일의
+미관측/대기 중 close를 source의 반환이나 같은 task/epoch/번호로 채우지 않는다.
+
+기존 `outer.bindings`와 Root 계보 결합은 원래 파일 객체 신원을 검증한다. 같은 값의
+다른 decode/복사본, 중복, 알 수 없는/null 파일, tuple 아닌 입력은 거절한다. Raw를 다시
+해석한 새 객체는 자기 graph 안에서만 유효하며 이전 live custody를 복원하지 않는다.
+
+두 읽기 속성 `file_release_entry_observed`/`file_release_return_observed`는 해당 파일의
+관측만 나타낸다. close status와 반환 시점 private phase·나중 private cleanup을 따로
+유지하고 서로 다른 clock을 비교해 순서를 만들지 않는다. 비영 status의 반환이나
+후속 cleanup이 당시 오류/대기를 성공으로 바꾸지 않는다. `complete_Unix_FD_lifetime`,
+firmware/physical/accounting/source 인증 flag는 그대로 false이며 새로운 권한 입력이 아니다.
+
+[Linux VFS 문서](https://docs.kernel.org/filesystems/vfs.html)는 `release`를 열린 파일의
+마지막 참조가 닫힐 때의 callback으로 구분한다. 봉인된
+[정확580 `nv.c`](https://github.com/NVIDIA/open-gpu-kernel-modules/blob/580.178.04/kernel-open/nvidia/nv.c)의
+`nvidia_fops.release = nvidia_close`와 control/deferred 분기를 원본 archive bytes와 대조했다.
+archive SHA는 `f30d4c20feda9f570a69084573a72423067e1e2d46c50ca58c391664872a9e01`이다.
+이는 **정적 의미 확인**이며 현재 loaded module/원래 source 인증·모든 파일/외부 위임/FD-VMA·
+GSP·대상 backing의 완료나 독립 fence를 검증한 것이 아니다. 따라서 단일 close/return0을
+전체 GPU 반환으로 사용하지 않는다.
+
+기존 Raw COMMIT→decode/current·한 번 해석한 첫 graph 보존·41 held-user/전체 alias 경로를
+재사용했다. 새 hook/수집기/mode/wire/source/key/epoch·journal/회계기·SQL·native state/Delete·
+정리 gate는0이다. 과거 Raw/서명에 새 필드를 삽입하거나 옛 Gap/Unknown을 소급 해제하지 않는다.
+
+## 최종 시험과 실패 대조
+
+같은4346파일 snapshot의 **12전체파일 221수집/221실행/221통과(신규25)**·663phase·
+원래 pytest3개 exit0이다. focus84는 pytest111.56초/부모112.9507초, regression54는
+pytest891.15초/부모893.6979초, storage83은 pytest175.39초/부모177.3103초다. 경고2/3/2이며
+전체 프로젝트 수집/전수는0이다. 동시16개 decode와 새 interpreter2회의 검사는 사례 안에
+포함되고 pytest 수에 추가하지 않는다. 새/tmpPG2는 teardown 완료·해당 경로 잔여 pidfile0이다.
+
+신규25는 원래 객체, source/OS-info의 독립 대기·누락, 당시 private phase/비영 status,
+다른 decode/복사·중복·unknown/null 거절, false 권위 flag, 동시/새 interpreter, 41 사용자
+계보의 storage phase0/1/3/7을 검증한다. 기존 Root/capture/actor/S1/CAS/current/fork·Raw 응답
+유실/replay·API/archive/headACK·전체 alias·비영 Credit 보존 회귀를 포함한다. API/PG와
+로컬 S1은 실제 동작이지만 **긍정 kernel/GPU/root/host 인가는 TEST**이며 실제 pilot 수용이 아니다.
+
+초기 결과는 최종221에 가산하지 않는다.
+
+- 최초 새 연결1사례는 미구현 필드로1실패했다.
+- 예비79는78통과/1실패였다. TEST가 close를 지우고 그 close에 연결된 firmware copy를
+  남겨 기존 parser가 올바르게 거절했다. TEST의 고아 copy를 제거했으며 제품 검사를 풀지 않았다.
+- 보정 선택5통과 뒤 첫 관련 전체221은219통과/2실패였다. 기존 S1 TEST의 decode2회 기대를
+  현재 첫 graph cache가 거절했다. 별도 interpreter에 직전 커밋의 **정확한 두 decoder 모듈만**
+  로드해 같은2실패를 재현했다. 권한/fixture/native 동작을 완화한 overlay가 아니다.
+- 이후 제품2모듈 bytes는 그대로 두고 기존 S1 TEST 한 함수만 보강했다. Raw COMMIT 뒤
+  원래 파일/close 결속과 첫 graph 재사용·추가 decoder/센서/이벤트/journal head 효과 없음·
+  원래 객체 신원을 검사한다. 최종12전체파일을 같은 새 source snapshot에서 재실행했다.
+
+Ruff check/format4파일·mypy2모듈·diff와 공개 archive/member bytes, SQL001..064·uv.lock·
+원본11/동결45·직전 TLS 감사49참조를 대조했다. 현재 감사
+`/tmp/gp-root-file-close.pQHkf5tC/audit-result.json` SHA는
+`457f5bb77ee9e7a854d0590320dfa6704f216680507b50ca117d360296369c66`이며104참조다.
+collection/phase/JUnit/PID/birth/exit·전후 source·중간/직전 모듈 대조를 결속한다.
+`/tmp` 보존은 영구 backup/RPO 수용이 아니다.
+
+## 실제 환경과 미완료 조건
+
+기존 고정 CA/endpoint·원래 kubeconfig FD와 공식 bounded JSON reader로 실제 환경 확인
+8명령/8 exit0을 수행했다. subject/namespace·세 node UID/boot/Ready와 Spark helper UID/image/
+Ready/restart를 대조했다. label·metadata이지 loaded module/실행 권한·source·GPU 가용성·
+현재 Credit/정산의 증거가 아니다. 초기 helper는 YAML 모듈 부재로 API/자격 FD 전 실패했고,
+기존 공식 config-view JSON reader를 재사용해 보정했다. 의존성 설치/lock 수정·자격 출력/커밋은0이다.
+
+실제 exec/GPU/source/제품 DB/host·노드 변경·설치/중앙 전환은0이다. 실제909 prefix/capsule과
+중앙 image는 그대로이며 이번2모듈은 아직 배포하지 않았다. 보존35DB 접근·시작·migrate·
+신호 및 역사 Raw/Gap/Unknown/Credit/slot 변경도0이다.
+
+다음 **P1-O3/R2**는 이 관측을 같은 실제 원래 primary/daemon/Node/user/source/S1의
+Raw/archive/headACK·응답 유실/재전송/재시작/current, 적격 exact580 allocation/backing/
+공유·위임/지연/firmware와 독립 end/fence의 완전한 composite에 결합하는 것이다. 현재 NVML
+v1의 지원 공백이나 독립 물리 backend 미수용은 이 결속으로 해소되지 않는다. 단순 close/ACK·
+부분 목록·free0/합성 fixture로 권위를 만들거나 완료 설치/actual64/CAS·ALL/reset을 반복하지 않는다.
+
+중앙 실제 비영GPU/LWS 정산·지원 다중노드→동일P2 공식 offline/TLS/분리DB·API/CLI/worker/
+사용자 여정·복구→고정P3 운영/배포·복구/RC·최종 전체 회귀가 남으며 **첫 배포판 미완료**다.
+
+# 기존 구현 이력 — 같은 원래 S1의 Root·task·private file·native reference 연결
 
 2026-10-23 KST · 기준 `40fc9ce` · v0.829 후속 · schema064. [검증](../evidence/original-root-lineage-2026-10-23.json).
 
