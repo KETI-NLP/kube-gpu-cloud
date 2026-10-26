@@ -1,0 +1,33 @@
+{
+  "date": "2026-10-26",
+  "baseline": "c8f866233fdb20d224d527fadc61ad7ad4fd9177",
+  "development": "v0.829 follow-up",
+  "schema": "064",
+  "scope": "Same-source909 official offline inputs including fixed child workload; local wheel/CPU/byte validation, no actual host install",
+  "stable_source_files": 4356,
+  "source_unchanged": true,
+  "related": {"whole_files": 6, "collected": 311, "executed": 311, "passed": 311, "phases": 933, "exit": 0, "warnings": 2, "pytest_console_seconds": 28.17, "wall_seconds": 29.457903329283},
+  "initial": {"collected": 311, "executed": 309, "passed": 309, "setup_errors": 2, "phases": 931, "exit": 1, "cause": "sandbox denied local Unix socket bind; same source rerun with local IPC permission", "included_in_final_pass_count": false},
+  "payload_files": 909,
+  "payload_sha256": "711233cb5d9fb48061377ed9e96f5e18f1a2976a3e1d55c5d8920de9bb81181f",
+  "changed_public_modules": 3,
+  "installation_prefix": "/var/lib/gpu-platform/runtime-pilot-711233cb5d9fb48061377ed9e96f5e18",
+  "capsules": {
+    "amd64": {"bytes": 144107520, "sha256": "7aaaab0a2d96b3dab06fa757305e1e18b03af5a0de34c8b49e3f67a0e216f947", "manifest_sha256": "48ba83b591e5dde74f430f89ad3fd9c3e464c6e2a7f354dc9379096ac0d552aa", "files_verified": 45},
+    "arm64": {"bytes": 138639360, "sha256": "2fc229568d76bdf0e57039e2b32ebd9f4c035e6b2ebd70dae921586a3d831df1", "manifest_sha256": "25c5724ac1f666690eeb21a0608260b06802fab25e1e33cd27574743bb36fdce", "files_verified": 45}
+  },
+  "official": {"product_wheels_installed": 7, "dependency_wheels_installed": 31, "console_entry_points_executed": 27, "release_runtime_modules_imported": 51, "recovery_help_commands_executed": 3, "offline_product_install": true, "development_dependency_bridge_used": false, "pilot_host_accepted": false, "release_candidate_accepted": false},
+  "installed": {"installed_payload_files": 909, "fresh_exec_fixed_workload_imported": true, "observation_modules": 3, "malformed_contracts_rejected": 14, "original_bytes_restored": true, "native_capture_or_GPU_authority": false},
+  "artifact_matrix": {"total_byte_stage_cases": 16, "total_child_processes": 18, "successful_byte_stages": 2, "expected_rejections": 16, "pytest_cases_added": 0},
+  "delivery": ".local/client-storage-child-offline-711233cb5d9f/delivery.json",
+  "audit": {"path": "/tmp/gp-child-supply.afKhi50C/audit-result.json", "sha256": "e76afbd3a2b683b39dec29ea94b71d42ca644020fd422b46a2c62ede2c7f6c37", "references": 428},
+  "native6_ELF_bytes_unchanged": true,
+  "build_tools161_upstream1409_preserved": true,
+  "product_scripts_tests_changed": 0,
+  "whole_project_collection_execution": 0,
+  "actual_cluster_host_GPU_BPF_source_DB_install_rollout": 0,
+  "fresh_tmp_postgres": 0,
+  "preserved35_DB_access": 0,
+  "SQL64_lock_original11_frozen45_preserved": true,
+  "first_release_complete": false
+}

@@ -1,5 +1,60 @@
 # 관측 제어 최신909의 offline 설치 입력
 
+## 현재 — 관측 실행 자식의 새 공통 함수 공급
+
+2026-10-26 · 기준 `c8f86623` · [검증](../evidence/client-storage-child-offline-2026-10-26.json).
+
+새 exec에서 사용할 `runtime_rm_shared_probe._fixed_workload`와 앞선 두 해석기 변경을 포함한
+현재909 전체를 새 제품 wheel7·양 아키텍처 V6에 결속했다. package 파일 수/고정 native6 ELF bytes·
+dependency31·build tool161/upstream1409는 그대로다. payload SHA는
+`711233cb5d9fb48061377ed9e96f5e18f1a2976a3e1d55c5d8920de9bb81181f`이며 계획된 새 불변 prefix는
+`/var/lib/gpu-platform/runtime-pilot-711233cb5d9fb48061377ed9e96f5e18`이다.
+이전 ea75fd 설치/payload를 수정·삭제하거나 최신 코드라고 재라벨하지 않았다. 실제 host 생성은0이다.
+
+| 새 공개 설치 입력 | bytes | SHA256 |
+| --- | ---: | --- |
+| AMD64 V6 inputs.tar | 144107520 | `7aaaab0a2d96b3dab06fa757305e1e18b03af5a0de34c8b49e3f67a0e216f947` |
+| ARM64 V6 inputs.tar | 138639360 | `2fc229568d76bdf0e57039e2b32ebd9f4c035e6b2ebd70dae921586a3d831df1` |
+
+공식 `generate/build_pair`·`prepare_runtime_pilot_inputs/install_files`로 현재 입력을 생성하고,
+캡슐별 manifest1+artifact45·전체909·고정 dependency31·현재 uv.lock export를 대조했다.
+기존 native6/uv/pause/requirements를 바꾸지 않았고 ARM binary 실행이나 GPU/BPF 호출은0이다.
+이 선언은 source/실행·물리/fence/회계 권위가 아니다.
+
+새 wheel-only Python3.12.3에서 CLI27·runtime import51·복구help3·pip check·전체909 SHA와
+추가 관측3모듈/14거절 계약을 검증했다. 새 shared 모듈은 별도 `-I` interpreter에서도 실제 설치 경로/
+같은 wheel SHA의 `_fixed_workload`를 import했다. 부모 메모리 overlay·개발 dependency bridge·
+네트워크/클러스터/외부 DB는 사용하지 않았다. 함수 import는 실제 Root 할당·자식 관측 수용이 아니다.
+
+공개 캡슐은 별도의
+[delivery](../../.local/client-storage-child-offline-711233cb5d9f/delivery.json)에 보관했다.
+0700 directory/0600 파일·O_EXCL/nofollow·복사 전후 pin/전체 hash·파일/디렉터리 fsync를 검사했고
+옛 보관본/원문/설치물 덮어쓰기·삭제0이다. capsule/metadata에 자격·키·DB 데이터는 없다.
+개발 host의 /tmp 여유는 작업 후 약6.1GB였으며 클러스터 저장소/장기 RPO 검증이 아니다.
+
+고정4356 repo SHA에서 관련6전체파일 **311수집/311실행/311통과**·933phase·원래exit0·경고2·
+pytest28.17초/부모29.4579초다. 최초311수집 중 실제 call309실행/309통과·setup 오류2는
+sandbox의 Unix socket bind 거절이었다. 제품/시험을 바꾸지 않고 fresh/tmp·로컬 IPC 권한으로
+전체6파일을 다시 실행했다. 초기/과거290은 최종 가산0이다.
+실제 공개 캡슐 복사본에서 경쟁/완료 재시작·부분 staging/재시작·잘못된 pin·전송/내부 손상·잘림을
+검증한16사례(child18/승자2/예상 거절16)는 pytest 수와 별도이며 기존 capsule/staging은 보존했다.
+
+감사428참조 `/tmp/gp-child-supply.afKhi50C/audit-result.json` SHA는
+`e76afbd3a2b683b39dec29ea94b71d42ca644020fd422b46a2c62ede2c7f6c37`이다.
+원래 PID/birth/exit·전후 source/collection/phase/JUnit·wheel/의존성/전체 staging/native/새 delivery와
+직전 자식 구현 감사47참조를 결속한다. 제품/scripts/TEST/SQL/lock 변경0·원본11/동결45 보존·
+새PG/보존35DB 접근·시작/migrate/신호0·전체 프로젝트 수집/전수0이다.
+실제 cluster/host/ARM/GPU/source/DB·설치/중앙 image/전환은0이다.
+
+**다음 P1-O3/R2:** 현재 승인 범위·subject/권한/UID/boot·완료parent/기존 설치 보존을 대조하고,
+ARM711233의 새 prefix 비활성 설치/독립 재개방/원래UID 정리→같은 원래 실행 자식의 실제 Raw/
+내구 보존/기존 의미 해석을 수용한다. 실제 시험은 새 코드/새 원문으로 수행하며 이전 거절을 고치지 않는다.
+선택 진단을 새 release gate로 만들지 않고 적격 전체 backend·실제 user/source/S1/headACK·
+재전송/재시작/current·중앙 비영GPU/LWS/지원 다중노드→동일P2/P3/RC·최종전수는 계속 필수다.
+**첫 배포판 미완료**다.
+
+## 이전 공급 — 관측 제어 변경
+
 2026-10-25 · v0.829 후속 / schema064 · 기준 `138a8756`.
 [검증](../evidence/observation-control-offline-inputs-2026-10-25.json) · [직전 Node 해시 연결](observation-original-binding.md).
 

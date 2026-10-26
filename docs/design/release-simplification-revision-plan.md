@@ -1,6 +1,14 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
-## v0.829 후속 현재 — 기존 자식 선택 계약에 실행을 맞춤
+## v0.829 후속 현재 — 새 exec가 실제 읽을 wheel을 공식 경로로 공급
+
+[공급·검증·잔여](observation-control-offline-inputs.md) · [검증](../evidence/client-storage-child-offline-2026-10-26.json).
+
+부모-only overlay를 새 exec에 있다고 가정하지 않고 새 shared 함수가 든 공식909 wheel7/V6 양 아키텍처를 생성했다. 동일 native ELF6/고정 dependency31/tool161/upstream1409를 재사용·검증하며 기존 설치/보관본을 고치거나 새 source/회계/권한 조건을 추가하지 않았다. wheel-only 검증과 새 프로세스 설치 함수 import·캡슐 실패/경쟁/재시작16사례를 수행했다.
+
+관련6전체파일311수집/실행/통과·고정4356 SHA·감사428참조다. 최초2 setup 오류는 sandbox IPC 권한 문제로 같은 소스를 재실행했고 초기/과거 결과는 가산0이다. 실제 설치/ARM/GPU/source/DB·전체전수/새PG/35DB 접근0이다. 다음은 현재 승인/대상·영향 대조와 새 ARM prefix 설치/재개방, 실제 원래 자식 관측이다. 선택 진단을 새 필수 gate로 늘리지 않으며 적격 backend/user/source/S1/정산·다중노드→동일P2/P3/RC·최종전수 조건은 유지한다.
+
+## v0.829 후속 이력 — 기존 자식 선택 계약에 실행을 맞춤
 
 [구현·시험·배포 잔여](client-storage-active-window.md) · [검증](../evidence/client-storage-observed-child-2026-10-26.json).
 

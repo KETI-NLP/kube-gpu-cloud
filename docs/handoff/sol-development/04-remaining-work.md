@@ -1,6 +1,16 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
-## v0.829 후속 현재 — 기존 initial-wake 실행 자식 연결
+## v0.829 후속 현재 — 관측 실행 자식의 새 공통 함수 offline 공급
+
+[공급·검증·다음 실제 작업](../../design/observation-control-offline-inputs.md) · [검증](../../evidence/client-storage-child-offline-2026-10-26.json).
+
+새 shared 함수를 포함한909 wheel7/양 아키텍처 V6·전체 staging·별도 로컬 보관본을 만들었다. native ELF6/고정 dependency31/tool161/upstream1409를 보존했고 wheel-only CLI27/import51/복구help3/전체909·14거절 선언과 새 exec의 설치된 함수 import를 검증했다. 실제 GPU/source/권위는 아니다.
+
+고정4356 SHA·관련6전체파일311수집/실행/통과·933phase·exit0·감사428참조다. 최초311수집/309실행·통과/2 socket setup 오류는 권한 조정 뒤 같은 소스로 재실행했고 초기/과거290 가산0이다. 캡슐 실패/경쟁/재시작16사례(child18)는 별도다. 제품/scripts/TEST 변경·실제 효과/전수/새PG/35DB 접근0·보존자료 유지다.
+
+**다음 개발·시험 P1-O3/R2:** 현재 승인·대상/권한/UID/boot·기존 완료parent/설치를 대조해 ARM711233 새 불변 prefix의 비활성 설치/독립 재개방/원래UID 정리, 이어 원래 자식의 실제 Raw/내구 보존/해석이다. 적격 전체 backend·실제 user/source/S1/headACK·유실/재전송/재시작/current·중앙 비영GPU/LWS/지원 다중노드→동일P2/P3/RC·최종전수는 미완료다. 같은 옛 공급/설치·ALL/reset 반복·Unknown 우회로 대체하지 않는다.
+
+## v0.829 후속 이력 — 기존 initial-wake 실행 자식 연결
 
 [계약·구현·시험·다음 실제 작업](../../design/client-storage-active-window.md) · [검증](../../evidence/client-storage-observed-child-2026-10-26.json).
 

@@ -1,4 +1,16 @@
-# v0.829 후속 현재 — 기존 initial-wake에 맞춘 고정 실행 자식 연결
+# v0.829 후속 현재 — 관측 실행 자식의 새 공통 함수 offline 공급
+
+[새 설치 입력·검증·다음 실제 작업](observation-control-offline-inputs.md) · [검증](../evidence/client-storage-child-offline-2026-10-26.json).
+
+고정 workload의 새 shared 함수를 포함한 현재909 wheel7·AMD/ARM V6 캡슐과 전체 staging을 생성했다. native ELF6/고정 dependency31·build tool161/upstream1409는 보존했다. 새 wheel-only Python에서 CLI27/import51/복구help3·전체909 SHA/관측3모듈·14거절 선언을 검증했고 별도 `-I` 프로세스가 새 함수를 실제 설치된 wheel에서 읽는 것도 확인했다. GPU/root/관측 양성이 아니며 부모 메모리 overlay에 의존하지 않는다.
+
+고정4356 SHA·관련6전체파일 **311수집/311실행/311통과**·933phase·exit0·pytest28.17초·감사428참조다. 최초311수집 중309실행/통과·2 setup 오류는 sandbox의 Unix socket bind 거절이었고, 같은 소스를 로컬 IPC 권한으로 전체 재실행했다. 초기/과거290은 최종 가산0이다. 캡슐 실패/경쟁/재시작16사례(child18)는 pytest와 별도다. 새 delivery0700/파일0600·exclusive/fsync/재읽기 보존이며 기존 자료 삭제/덮어쓰기0이다.
+
+제품/scripts/TEST 변경0·실제 cluster/host/GPU/BPF/source/DB/설치·전환0·전체전수/새PG/35DB 접근0·SQL64/lock/원본11/동결45 유지다. 새 prefix의 설치나 ARM 실행은 아직 수행하지 않았다.
+
+**다음 P1-O3/R2:** 검증된 새 ARM711233 입력으로 기존 승인 범위/현재 대상·권한·UID/boot·완료parent/기존 설치 보존을 대조→새 불변 prefix의 비활성 설치/독립 재개방/원래UID 정리→원래 실행 자식의 실제 Raw·내구 보존/기존 해석 수용이다. 선택 진단을 새 gate로 만들지 않으며 적격 전체 backend·실제 user/source/S1/headACK/재전송/재시작/current·중앙 비영GPU/LWS/지원 다중노드→동일P2/P3/RC·최종전수는 필수 잔여다. **첫 배포판 미완료**다.
+
+# v0.829 후속 이력 — 기존 initial-wake에 맞춘 고정 실행 자식 연결
 
 [구현·실패/경쟁/재시작 시험·다음 실제 작업](client-storage-active-window.md) · [검증](../evidence/client-storage-observed-child-2026-10-26.json).
 
