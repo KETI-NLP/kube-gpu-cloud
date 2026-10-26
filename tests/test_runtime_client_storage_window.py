@@ -82,7 +82,8 @@ def backend(monkeypatch, fault=None):
             if fault == "post-current":
                 state["current"] = False
 
-    def workload(gpu_uuid, current):
+    def workload(selected, gpu_uuid, current, capture, deadline):
+        assert selected is scope and deadline > 0
         assert gpu_uuid == GPU
         events.append("workload")
         current()
@@ -96,7 +97,7 @@ def backend(monkeypatch, fault=None):
 
     monkeypatch.setattr(m, "_guard", guard)
     monkeypatch.setattr(m, "_ClientStorageCapture", Capture)
-    monkeypatch.setattr(m, "_workload", workload)
+    monkeypatch.setattr(m, "_run_workload", workload)
     monkeypatch.setattr(m, "_descriptors", descriptors)
     return scope, events, state
 

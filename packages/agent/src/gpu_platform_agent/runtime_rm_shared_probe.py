@@ -148,6 +148,51 @@ def _close_once(session):
         check((value.root, value.parent, value.object) == (root, 0, root))
 
 
+def _fixed_workload(gpu_uuid, fresh):
+    """Fixed two-Root/16KiB self workload, without installing any observer.
+
+    The caller owns the original observed child and current checks. Cleanup
+    consumes each obligation before IO, without reauthorization or retry.
+    This function creates no source, journal or physical/accounting fact.
+    """
+    fd = gpu_fd = None
+    sessions: list[_Session] = []
+    errors = []
+    try:
+        fresh()
+        fd = _device("/dev/nvidiactl", 255)
+        source, destination = _Session(fd, fresh), _Session(fd, fresh)
+        sessions.extend((source, destination))
+        fresh()
+        gpu_fd = _device("/dev/nvidia0", 0)
+        _register_fd(gpu_fd, fd, fresh)
+        for session in sessions:
+            session.alloc(0, 0, 0x41, Root())
+            session.alloc(session.root, 0x1001, 0x80, Device(0, va_mode=2))
+            session.alloc(0x1001, 0x1002, 0x2080, Subdevice(0))
+            gid = Gid()
+            session.get(0x1002, 0x2080014A, gid)
+            check(gid.index == gid.flags == 0 and 0 < gid.length <= 256)
+            check(bytes(gid.data[: gid.length]).rstrip(b"\0").decode("ascii") == gpu_uuid)
+        _allocate(gpu_fd, source.root, fresh)
+        _duplicate(fd, source.root, destination.root, fresh)
+        fresh()
+    finally:
+        for session in sessions:
+            try:
+                _close_once(session)
+            except BaseException as error:
+                errors.append(error)
+        for owned in (gpu_fd, fd):
+            if owned is not None:
+                try:
+                    os.close(owned)
+                except BaseException as error:
+                    errors.append(error)
+        if errors:
+            raise ValueError("OwnAllocationCleanupFailed") from None
+
+
 def _device(path, minor):
     fd = os.open(path, os.O_RDWR | os.O_NOFOLLOW | os.O_CLOEXEC)
     try:

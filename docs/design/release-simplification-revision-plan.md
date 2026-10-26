@@ -1,6 +1,14 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
-## v0.829 후속 현재 — 실제 음성 원문으로 진단 실행 구성 보정
+## v0.829 후속 현재 — 기존 자식 선택 계약에 실행을 맞춤
+
+[구현·시험·배포 잔여](client-storage-active-window.md) · [검증](../evidence/client-storage-observed-child-2026-10-26.json).
+
+새 센서나 task 채택 예외 대신 arm 이후 원래 실행 자식의 기존 initial-wake/current/held boundary/양성 종료 계약을 사용하도록 고정 workload를 연결했다. 임의 command/provider 포트·부모 BPF/자격 FD 상속은 없으며 기존 저수준 workload/정리 본문을 shared 모듈로 이동해 동일성을 검증했다. 자기 정리는 새 권한 확인에 종속하지 않고, 원래 Raw/거절·source/물리 경계와 중앙 회계는 보존한다.
+
+고정4355 SHA·관련8전체파일290수집/실행/통과(신규40)·870phase·exit0·정적검사·감사47참조다. 최초49/1 TEST cgroup 구성 오류와 중간21/29/38은 보존/가산0·실제 효과/전체전수·새PG/35DB 접근0이다. 새 exec가 부모 overlay를 상속한다고 가정하지 않아 새 shared 함수의 공식 offline 설치물 갱신/CPU 검증이 다음이다. 이는 변경 코드 배포이지 완료된 옛 설치의 동일 반복이나 새 필수 진단 gate가 아니다. 적격 전체 backend·실제 user/source/S1/정산·다중노드→동일P2/P3/RC·최종전수 조건은 그대로며 첫 배포판 미완료다.
+
+## v0.829 후속 이력 — 실제 음성 원문으로 진단 실행 구성 보정
 
 [실제 결과·원인·다음 작업](client-storage-active-window.md) · [검증](../evidence/client-storage-active-actual-2026-10-26.json).
 

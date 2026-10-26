@@ -1,6 +1,14 @@
 # GPT-5.6-Sol High 개발 인계서
 
-## v0.829 후속 현재 — 활성64 실제 단회 / 원문 보존·해석 거절
+## v0.829 후속 현재 — 기존 initial-wake 실행 자식 연결
+
+[구현·실패/경쟁/재시작·다음 작업](../../design/client-storage-active-window.md) · [검증](../../evidence/client-storage-observed-child-2026-10-26.json).
+
+고정 workload를 같은64 arm 뒤 태어난 원래 자식으로 옮겼다. 원래 pidfd/Popen·current RPC·기존 held task/native boundary·양성 종료 뒤 Raw를 읽으며 부모 BPF/자격 FD 상속·사후 task 채택·새 센서/권위·회계/SQL은 없다. 기존 workload/정리 AST 동일·물리/S1/회계false다. 고정4355 SHA·관련8전체파일290수집/실행/통과(신규40)·870phase·exit0·정적검사·감사47참조다. 실제 로컬 CPU/FD/프로세스와 TEST GPU/root/boundary를 구분한다.
+
+최초49/1 TEST cgroup 구성 오류·중간21/29/38은 보존/가산0이다. 실제 cluster/GPU/BPF/DB/설치/전수·새PG/35DB 접근0·보존자료 유지·미배포다. 다음은 새 shared 함수가 든 공식 offline 설치물 갱신/검증과 현재 영향 대조 후 실제 원래 자식 관측 수용이다. 옛909/부모 overlay를 새 exec 코드로 가정하지 않는다. 적격 backend·실제 user/source/S1/중앙 정산/다중노드→동일P2/P3/RC·최종전수는 남으며 첫 배포판 미완료다.
+
+## v0.829 후속 이력 — 활성64 실제 단회 / 원문 보존·해석 거절
 
 [실제 결과·다음 수정/시험](../../design/client-storage-active-window.md) · [검증](../../evidence/client-storage-active-actual-2026-10-26.json).
 

@@ -1,6 +1,16 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
-## v0.829 후속 현재 — 활성64 실제 단회 / 원문 보존·해석 거절
+## v0.829 후속 현재 — 기존 initial-wake 실행 자식 연결
+
+[계약·구현·시험·다음 실제 작업](../../design/client-storage-active-window.md) · [검증](../../evidence/client-storage-observed-child-2026-10-26.json).
+
+같은64 arm 이후 고정 새 자식에서 기존 Root2/16KiB workload만 실행하도록 연결했다. 원래 pidfd/Popen·current RPC·기존 held task/native boundary·양성 종료/회수 뒤 seal/read하며 관측자/task 사후 채택·부모 BPF/자격 FD 상속·임의 source/command 입력은 없다. 기존 workload/정리의 AST 동일성과 물리/S1/회계false·내구 보존 전 decode0·권한 상실 뒤 자기 정리를 유지한다.
+
+고정4355 SHA·관련8전체파일290수집/실행/통과(신규40)·870phase·exit0·정적검사·감사47참조다. CPU child/socket/pidfd는 실제 로컬이며 GPU/root/cgroup/boundary 양성은 TEST다. 최초50의49/1 TEST cgroup 구성 오류와 중간21/29/38은 보존/가산0이다. 제품2/TEST2 변경·새 센서/mode/source/회계/SQL0·전수/실제 효과/새PG/35DB 접근0·보존자료 유지다. 직전 실제 Raw 거절은 변경하지 않았다.
+
+**다음 개발·시험 P1-O3/R2:** 새 shared 함수가 들어 있는 같은 소스의 공식 offline 설치물/CPU 검증→기존 설치 보존·현재 대상/권한/영향 대조→새 원래 자식의 실제 관측/Raw/해석 수용이다. 옛 설치물이나 부모-only overlay를 새 exec의 코드로 간주하지 않는다. 적격 전체 backend·실제 user/source/S1/headACK·유실/재전송/재시작/current·중앙 비영GPU/LWS/지원 다중노드→동일P2 여정/복구→P3/RC·최종전수는 미완료다. 선택 진단을 새 gate로 늘리거나 Unknown·ALL/reset으로 우회하지 않는다.
+
+## v0.829 후속 이력 — 활성64 실제 단회 / 원문 보존·해석 거절
 
 [실제 결과·구성 결함·다음 수정](../../design/client-storage-active-window.md) · [검증](../../evidence/client-storage-active-actual-2026-10-26.json).
 

@@ -1,6 +1,82 @@
 # 같은 64-link의 자기 공유 할당 단회 원문 수집
 
-## 현재 — 승인된 활성64 실제 단회·원문 보존 / 의미 해석 미수용
+## 현재 — 기존 initial-wake 계약에 맞춘 원래 실행 자식
+
+2026-10-26 · 기준 `fd2d64dd` · [검증](../evidence/client-storage-observed-child-2026-10-26.json).
+
+직전 실제 원문의 native/task/storage0을 정상 음성으로 처리하지 않고 실행 구성을 수정했다.
+같은 `_ClientStorageCapture`64 arm 이후 고정 새 Python 자식 하나를 시작한다. 기존 initial-wake가
+실제로 관측하는 자식 출생을 사용하며 관측자 행 삽입·PID 사후 발견/채택·새 hook/mode는 없다.
+자식은 같은 Root2/16KiB sysmem/duplicate/Free·FD close만 수행한다. 기존 `_workload` 본문을
+`runtime_rm_shared_probe._fixed_workload`로 이동했고 이름/qualifier/docstring을 제외한 AST 동일성을
+검사했다. 기존 shared 모듈의 나머지 AST와 부모 `_guard`도 그대로다. GPU 계산·mmap/VA·reset은 없다.
+
+### 원래 자식·권한·종료 계약
+
+부모가 같은 관측자의 PID/TID·boot/cgroup/현재 권한·45초 admission deadline을 보유한다.
+자식은 고정 `sys.executable -I -B -u -c CHILD`이며 외부 source/provider/command 입력을 받지 않는다.
+`close_fds=True`와 자기 SeqPacket FD 하나만 전달해 부모의 BPF/GPU/자격 FD를 상속하지 않는다.
+환경도 loader/Python 자격·경로 변수가 없는 기존 제한 항목만 사용한다.
+
+부모는 spawn한 Popen의 PID가 살아 있을 때 원래 pidfd를 열고 fdinfo PID·device/inode/mode를 결속한다.
+타인 pidfd·FD 교체·중복/불리언 순번·noncanonical/중복 key·추가 key·초과 크기/ancillary truncation은
+거절한다. 자식의 순번 있는 current 요청마다 부모의 같은 권한을 다시 확인하고 ACK하며,
+자식도 자기 PID/TID/부모·정확한 boot/driver/compiled/loaded profile·cgroup 신원을 검사한다.
+응답/완료를 cached permission이나 source/fence로 쓰지 않는다.
+
+자기 workload 정리가 끝난 자식을 private channel에서 보유한 채 기존 `capture.boundary(init_pid=...)`를
+호출한다. 전달 PID는 입력값이 아니라 그 Popen의 원래 PID이며 같은 pidfd를 계속 보유한다.
+실제 관측된 origin task/start 세대·해당 worker·비영 native 호출이 없으면 release하지 않는다.
+기존 boundary/current·살아 있는 자식을 재확인한 후 정상 exit를 요청한다. 완료 메시지/EOF만으로
+성공하지 않고 원래 Popen exit0/회수와 원래 pidfd의 양성 종료를 확인한 뒤에만 seal/read한다.
+이 종료도 GPU/firmware/전체 backing의 반환 증거는 아니다.
+
+권한 상실·deadline·메시지/자식 오류 시 채널을 먼저 닫아 자식의 `finally`가 원래 Free/FD 의무를
+수행하게 한다. 정리는 새 인가나 성공한 ACK를 요구하지 않는다. EOF 뒤 wait, 필요할 때 원래 pidfd의
+신원을 신호 직전에 검사해 TERM/KILL·회수한다. pidfd 생성/결속 실패의 경우에도 원래 미회수 Popen만
+사용하며 FD 교체를 새 대상/권위로 채택하지 않는다. timeout이나 kill 요청을 종료 성공으로 간주하지
+않고 정리 실패는 실패로 남긴다. 다른 PID/원래 자식을 새 프로세스에서 복원하거나 재실행하지 않는다.
+
+기존 Raw report/41 frame/mode·단회 arm/seal/read·coverage/FD 정리와 내구 보존 이후 해석은 그대로다.
+새 source/journal·키/epoch·원장/Credit 경로는 없고 모든 physical/S1/accounting flag는 false다.
+직전 실제 원문/거절을 새 코드로 고치거나 성공으로 재서명하지 않는다.
+
+### 실제 로컬 시험과 배포 상태
+
+고정4355 source에서 **관련8전체파일 290수집/290실행/290통과(신규40)**·870phase·exit0·경고2·
+pytest134.39초다. 실제 로컬 CPU exec/socket/pidfd·부모의 inheritable sentinel FD 비상속·
+held boundary 중 생존·양성 종료/회수·수집 호출의 arm→자식→boundary→exit→seal/read 순서를 검사했다.
+권한 상실 전/중·원래 task/native 누락·잘못된 worker/pidfd·FD 교체·추가 응답/비영 종료·512 순번 상한·
+메시지 손상·deadline/정리 실패와 새 프로세스2회·동시8개를 포함한다. 동시/cold 검사는 사례 내부이며
+시험 수에 가산하지 않는다. **GPU/root/cgroup/관측 boundary 양성은 TEST**이고 실제 BPF/GPU 수용은0이다.
+
+최초2파일50수집/실행의49통과/1실패는 TEST cgroup 경로/level/줄바꿈 구성이 맞지 않아 정상 자식도
+초기에 거절된 오류다. 그때의 소스와 결과를 보존했다. 가짜 경로를 실제 fixture scope에 맞추고 모든
+실패 사례가 의도한 단계까지 도달하는지도 검사했다. 이후 중간21/29/38통과를 보존하고 최종 코드를
+고정해 전체8파일을 다시 실행했다. 초기/중간/과거 통과는 최종290에 합산하지 않는다.
+
+제품2파일/TEST2파일 변경·ruff/format4파일·mypy2파일·문서/diff 검사다. 감사47참조는
+`/tmp/gp-active-child-audit.0ynqfXUr/audit-result.json`, SHA256
+`065953fcee8707941fc726777c3afec962a4fd8b2d907c2a61b20ac4e8917ee0`이다.
+collection/phase/JUnit/원래 PID/birth/exit·전후 source·초기/중간 결과·이전 실제 감사94참조를 결속한다.
+전체 프로젝트 수집/전수0·새PG0·보존35DB 접근/시작/migrate/신호0이다.
+SQL001..064/uv.lock·원본11·동결45와 직전 실제 원문을 대조·보존했다.
+
+이번 실제 cluster/host/GPU/BPF/source/DB·설치/중앙 전환은0이다. payload 파일 수는909이며 현재 SHA는
+`711233cb5d9fb48061377ed9e96f5e18f1a2976a3e1d55c5d8920de9bb81181f`다. 직전 ARM909 manifest와
+다른 agent 파일은 `rm_outer_close_decode`/`rm_root_free_decode`/`runtime_rm_shared_probe` 세 개다.
+이는 로컬 manifest 비교이지 현재 호스트를 새로 읽거나 설치한 결과가 아니다. 새 shared 함수는 옛909에
+없고 새 exec는 부모 overlay를 상속하지 않는다. 따라서 옛 prefix나 부모-only overlay를 그대로 써도
+된다고 가정하지 않으며 새 capsule 생성/설치 완료를 주장하지 않는다.
+
+**다음 P1-O3/R2:** 같은 소스의 공식 offline 설치물 갱신·CPU/내용 검증→기존 설치 보존/현재 대상·권한·
+영향 대조→원래 자식의 실제 Raw 내구 보존/기존 의미 해석 수용이다. 선택 진단을 새 필수 gate로 올리지
+않고 적격 전체 allocation/backing/위임·FD/VMA/지연/firmware·독립 end/fence와 실제 user/source/S1
+Raw/archive/headACK·유실/재전송/재시작/current·중앙 비영GPU/LWS/지원 다중노드를 수용한다.
+이어 동일P2 공식 offline/TLS/분리DB·API/CLI/worker 여정/복구→P3/RC·최종전수를 완료한다.
+Unknown 우회·ALL/reset 반복 없이 **첫 배포판 미완료**다.
+
+## 이전 실제 시험 — 승인된 활성64 단회·원문 보존 / 의미 해석 미수용
 
 2026-10-26 · 기준 `8212840f` · [검증](../evidence/client-storage-active-actual-2026-10-26.json).
 

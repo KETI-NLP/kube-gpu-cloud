@@ -1,4 +1,16 @@
-# v0.829 후속 현재 — 활성64 실제 단회 / 원문 보존·의미 해석 거절
+# v0.829 후속 현재 — 기존 initial-wake에 맞춘 고정 실행 자식 연결
+
+[구현·실패/경쟁/재시작 시험·다음 실제 작업](client-storage-active-window.md) · [검증](../evidence/client-storage-observed-child-2026-10-26.json).
+
+고정 Root2/16KiB workload를 관측자에서 직접 호출하던 구성을 수정했다. 같은64 arm 뒤 고정 새 Python 자식 하나만 시작하고, 원래 pidfd/Popen·순번 있는 current RPC·기존 held boundary의 실제 task/native 관측·양성 종료/회수를 확인한 뒤 seal/read한다. BPF/자격 FD는 상속하지 않으며 임의 코드·PID·provider 입력이나 관측자/task 사후 채택은 없다. workload/정리 본문은 기존 shared ABI 모듈로 이동했고 AST 동일성을 확인했다. 권한 상실 뒤 자기 정리·모호한 Free/close 소비/no retry·Raw 내구 보존 전 decode0·물리/S1/회계false는 유지한다.
+
+고정4355 SHA·관련8전체파일 **290수집/290실행/290통과(신규40)**·870phase·exit0·경고2·pytest134.39초·정적검사·감사47참조다. 실제 로컬 CPU exec/socket/pidfd·동시8/새 controller2회를 검사했지만 GPU/root/cgroup/관측 boundary 양성은 TEST다. 최초50의49/1 TEST cgroup 경로/level/줄바꿈 오류는 보존했고 실패 사례의 도달 단계도 보강했다. 중간21/29/38·과거 통과는 최종 가산0이다.
+
+제품2/TEST2 변경·새 source/센서/mode/회계/SQL0·전체 회귀 수집/실행0·실제 cluster/host/GPU/BPF/source/DB/설치·전환0·새PG/35DB 접근0·SQL64/lock/원본11/동결45 유지다. 직전 실제 원문의 거절은 그대로이며 이번 코드로 재해석해 성공으로 바꾸지 않는다. 현재 소스909와 직전 ARM909 manifest의 차이는 해석기2개와 새 workload 함수의 shared1개다. 새 capsule/실제 배포는 아직 없다.
+
+**다음 P1-O3/R2:** 새 shared 함수를 포함한 같은 소스의 공식 offline 설치물 갱신/검증→기존 설치를 보존한 현재 대상·권한·영향 대조→원래 실행 자식의 실제 Raw/내구 보존/기존 해석 수용이다. 새 exec는 부모 메모리 overlay를 상속하지 않으므로 옛909를 그대로 쓸 수 있다고 가정하지 않는다. 선택 진단을 새 필수 gate로 만들지 않으며 적격 전체 backend·실제 user/source/S1/headACK·유실/재전송/재시작/current·중앙 비영GPU/LWS/지원 다중노드→동일P2/P3/RC·최종전수는 필수 잔여다. **첫 배포판 미완료**다.
+
+# v0.829 후속 이력 — 활성64 실제 단회 / 원문 보존·의미 해석 거절
 
 [실제 결과·구성 결함·다음 수정](client-storage-active-window.md) · [검증](../evidence/client-storage-active-actual-2026-10-26.json).
 
