@@ -1,6 +1,14 @@
 # GPT-5.6-Sol High 개발 인계서
 
-## v0.829 후속 현재 — 실제 진단 bytes / 로컬 중앙 복구 구분
+## v0.829 후속 현재 — 실제 착수 차단을 먼저 해결
+
+[현재 원인·다음 순서](../../design/current-node-cohort.md) · [검증](../../evidence/actual-startup-current-blockers-2026-10-26.json).
+
+실제 GET24에서 Unknown6/held180·exposure blocked·6범위 GPU quota2/2·만료 Ready5와 group ApiAbsent/publisher0/usage 없음/link0/settlement0을 확인했다. 원래4 source revision3 등록은 조회되지만 이전 boot라 현재 host 실행 scope가 아니다. 권한을 더 받거나 source/만료만 갱신해 풀리는 문제가 아니다.
+
+다음은 적격 원래 종료/fence/backing에 의한 중앙 복구 또는 구체 공유 물리 위험 분리와 현재 실행 scope 확보다. 이후 전향적 source boot/epoch/CAS→실제 원래 primary/daemon/첫 Node/user/S1 Raw/archive/headACK·유실/재전송/재시작→기존 중앙 비영GPU/LWS/다중노드→동일P2/P3/RC·최종전수다. 반복 자기 진단·설치/TEST 서명/새 프로젝트·임의 해제로 대신하지 않는다. 고정4359 SHA·감사175참조·제품/TEST/pytest/전수/새PG/35DB 접근·실제 변경0·첫 배포판 미완료다.
+
+## v0.829 후속 이력 — 실제 진단 bytes / 로컬 중앙 복구 구분
 
 [범위·다음 작업](../../design/client-storage-active-window.md) · [검증](../../evidence/client-storage-content-central-2026-10-26.json).
 

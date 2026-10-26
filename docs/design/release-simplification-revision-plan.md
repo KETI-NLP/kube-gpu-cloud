@@ -1,6 +1,14 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
-## v0.829 후속 현재 — 새 전송기 없이 실제 bytes의 중앙 경로 대조
+## v0.829 후속 현재 — 실행 불가 상태에서 기동/회전을 반복하지 않음
+
+[실제 원인·선행 조건](current-node-cohort.md) · [검증](../evidence/actual-startup-current-blockers-2026-10-26.json).
+
+과거 실행 차단을 새 실제 GET24로 재검사했다. Unknown6/held180·exposure blocked·6범위 GPU2/2와 만료 Ready5·기존 group의 적격 중앙 연결 부재가 유지된다. 원래4 source는 중앙 등록과 일치하지만 이전 boot라 현재 host scope가 아니다. 모듈/권한·설치/자기 진단/로컬 전달이 부족해서 계속 실패한다는 판단과 구분한다.
+
+다음 단계는 실제 실행 가능한 scope와 원래 Unknown의 적격 복구 또는 구체 물리 위험 분리다. 이를 얻기 전에는 source/키 회전·scope 만료 갱신·새 owner를 열었다 닫는 시험을 반복하지 않는다. 기존 원장/Credit/Unknown 보호를 임의 해제하거나 새 프로젝트/TEST 서명으로 우회하지 않는다. 조건 확보 뒤 원래 source의 전향적 boot/epoch/CAS·실제 한 frame/S1·중앙 비영GPU/LWS/다중노드→동일P2/P3/RC·최종전수를 완료한다. 고정4359 SHA·감사175참조·제품/TEST/pytest/전수/새PG/35DB 접근·실제 변경0·첫 배포판 미완료다.
+
+## v0.829 후속 이력 — 새 전송기 없이 실제 bytes의 중앙 경로 대조
 
 [기존 실제 결과·후속 경계](client-storage-active-window.md) · [검증](../evidence/client-storage-content-central-2026-10-26.json).
 

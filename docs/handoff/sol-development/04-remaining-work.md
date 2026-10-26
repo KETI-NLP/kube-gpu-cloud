@@ -1,6 +1,16 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
-## v0.829 후속 현재 — 실제 진단 bytes의 격리 중앙 전송·복구
+## v0.829 후속 현재 — 실제 착수 전 중앙/boot 선행 차단
+
+[원인·순서](../../design/current-node-cohort.md) · [검증](../../evidence/actual-startup-current-blockers-2026-10-26.json).
+
+실제 GET24에서 Unknown revision6/held180·exposure blocked·6 quota 범위 GPU2/2, 만료 Ready5와 ApiAbsent group의 publisher0/usage 없음/link0/settlement0·assessment Ineligible을 확인했다. 원래4 source revision3은 인증 조회에 성공하지만 모두 이전 boot이며 현재 Spark boot와 다르다. API404/종료/등록 조회 성공·이전 로컬68batch 성공은 반환/실행 권한이 아니다.
+
+**다음 개발·시험 P1-O3/R2:** 원래 Unknown의 적격 종료/fence/backing 자료를 통한 기존 중앙 복구 또는 구체 공유 물리 위험 분리와 실행 가능한 현재 scope가 먼저다. 그 뒤 전향적 원래 source boot/epoch/CAS→하나의 실제 primary/daemon/첫 Node/user/S1 Raw/archive/headACK·유실/재전송/재시작/current→기존 중앙 비영GPU/LWS 정산·지원 다중노드→동일P2/P3/RC·최종전수다. source만 회전·만료만 갱신·새 프로젝트/SQL/timeout 해제·동일 진단/설치 반복으로 우회하지 않는다.
+
+고정4359 SHA·metadata 명령119성공/초기 catalog1실패·자기 tunnel2 종료·감사175참조·제품/TEST/pytest/전수/새PG/35DB 접근·실제 변경0이다. 초기 감사 lookup2/범용 catalog4개 기대 오류는 보존·원래4 ID로 보정했고 보존자료 유지·첫 배포판 미완료다.
+
+## v0.829 후속 이력 — 실제 진단 bytes의 격리 중앙 전송·복구
 
 [범위·다음 단계](../../design/client-storage-active-window.md) · [검증](../../evidence/client-storage-content-central-2026-10-26.json).
 

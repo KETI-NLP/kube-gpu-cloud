@@ -1,5 +1,41 @@
 # P1-O3/R2-A — 실제 기동 대상의 전체 소스 cohort 정합
 
+## 현재: 2026-10-26 실제 중앙/boot 선행 차단 재확인
+
+기준 `2fecf7c4` / schema064 · [검증](../evidence/actual-startup-current-blockers-2026-10-26.json).
+아래 10월22일 설치/prefix/boot/현재 API 결과는 당시 이력이다. 최신 소프트웨어 설치는
+[ARM711233](observation-control-arm-inactive-install.md)이며 새 설치가 실행 인가를 만들지는 않는다.
+
+같은 issuer/principal의 메모리 자격·기존 CA/TLS와 현재 API Pod UID/Ready를 확인하고
+scope/deployment/Credit/quota/정책/placement GET9·원래 group/계량/관측/settlement GET7을 읽었다.
+`2026-10-26T04:33:44.405583Z`에 Unknown revision6/held180µC/charged0/exposure blocked,
+pool/physical/team/principal/tenant/project 6범위 reserved_gpu=cap=2가 유지된다. Ready5는
+`2026-10-13T13:22:04.999225+00:00`에 만료됐다. group ApiAbsent·meter publisher0/latest usage 없음·
+관측 link0·settlement0·assessment Ineligible·usage/release projection null이다. API 부재를
+GPU 반환으로 채택하지 않았고 원래 증거를 새 진단/서명으로 소급 만들지 않았다.
+
+현재 Spark/helper UID·boot/driver·완료parent/Secret/중앙5/기존39 manifest를 읽기 전후 대조했다.
+공개된 원래4 source ID만 선택해 기존 인증 registration/session GET8을 읽었다. revision3/중앙 일치/
+session0이지만 등록 boot는 모두 `740756ad-e5bb-4547-8f43-85c3dba85604`로 현재
+`1c87abbf-9d3a-4f78-b1d1-1a8e79b0b525`와 다르다. **중앙 current_registration은 그 등록의
+조회 결과일 뿐 현재 host scope·실행/물리 권한이 아니다.** source만 회전해도 중앙 실행 차단은 남는다.
+
+최초 catalog는 다른 역사 source ID도 포함해4개 가정에서 원격exit1이었다. 예외 문자열 없이 타입/
+함수/줄번호로 거절을 확인한 뒤 원래4 ID로 한정해12개 역사 epoch 중 최신4를 읽었다.
+최초 로컬 감사 lookup2 오류도 외부 읽기 전에 발생했다. 초기 소스/원래 exit와 최종 결과를 보존했다.
+application GET24·Kubernetes/exec metadata 명령120 중119 exit0/초기1 exit1·원래 임시 tunnel2 종료·
+고정4359 SHA·감사175참조다. 제품/scripts/TEST/pytest/전수/새PG/35DB 접근·host/source/키/epoch/
+scope/Unknown/Credit/quota/slot/GPU/설치 변경0·SQL64/lock/원본11/동결45 유지다.
+
+선행 조건은 적격 원래 allocation/종료/fence·전체 backing 증거에 의한 기존 중앙 복구 또는
+실제 공유 물리 위험 분리와 현재 실행 scope다. 그 뒤 원래 source boot/epoch의 전향적 CAS와
+한 실제 primary/daemon/첫 Node/user/S1 Raw/archive/headACK·유실/재전송/재시작/current를 잇는다.
+추가 로컬 전달·동일 진단/설치·source 회전만 반복하거나 새 프로젝트/임의 SQL/timeout으로
+Unknown을 우회하지 않는다. 적격 backend·기존 중앙 비영GPU/LWS/지원 다중노드→동일P2/P3/RC·
+최종전수가 남으며 첫 배포판 미완료다.
+
+## 이전 cohort 이력
+
 2026-10-22 / 기준 `6e699ac` / 개발 v0.829 후속 / schema062.
 [현재 상태](status.md) · [검증](../evidence/current-node-cohort-2026-10-22.json).
 

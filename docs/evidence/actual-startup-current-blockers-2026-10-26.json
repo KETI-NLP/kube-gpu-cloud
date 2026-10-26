@@ -1,0 +1,14 @@
+{
+  "date": "2026-10-26", "baseline": "2fecf7c4a9e1b1ac1ba817fc5fe3ef112361e886", "development": "v0.829 follow-up", "schema": "064",
+  "scope": "Actual GET-only central startup/recovery and original4 source metadata, no admission or source rotation",
+  "stable_source_files": 4359, "source_unchanged": true, "as_of": "2026-10-26T04:33:44.405583Z",
+  "application_GETs": 24, "user_operator_GETs": 16, "source_registration_session_GETs": 8, "application_mutations": 0,
+  "central": {"deployment_state": "ExecutionUnknown", "deployment_revision": 6, "held_microcredits": "180", "charged_microcredits": "0", "exposure_blocked": true, "quota_scopes": 6, "reserved_gpu_and_cap_each": "2/2", "Ready_scope_revision": 5, "scope_expires_at": "2026-10-13T13:22:04.999225+00:00", "group_state": "ApiAbsent", "metering_source_count": 0, "latest_usage_present": false, "observation_link_count": 0, "settlement_count": 0, "assessment": "Ineligible", "usage_projection": null, "release_projection": null, "accounting_eligible": false, "release_verified": false},
+  "sources": {"original_IDs": 4, "historical_epochs_read": 12, "latest_revision_each": 3, "central_registration_matches_each": true, "central_session_count_each": 0, "registered_boot_each": "740756ad-e5bb-4547-8f43-85c3dba85604", "current_Spark_boot": "1c87abbf-9d3a-4f78-b1d1-1a8e79b0b525", "current_host_boot_matches_each": false, "private_key_token_or_source_raw_returned": false},
+  "commands": 120, "command_successes": 119, "command_failures": 1, "original_tunnels_closed": 2,
+  "failures": {"local_prepare_KeyError": 2, "remote_initial_catalog_exit": 1, "diagnostic_bounded_rejection": 1, "final_catalog_exact_original_source_IDs": true, "cause": "Audit reference lookup corrected before reads; parent catalog included unrelated historic source IDs, so readonly collector was restricted to published original4 IDs"},
+  "audit": {"path": "/tmp/gp-first-current.1OfMIVyA/audit-result.json", "sha256": "77d4b0648dc975151cdb565c1a1e98b318c5c8cb44cb1e0595a6202a804c29c6", "references": 175},
+  "product_scripts_tests_changed": 0, "pytest_collected_executed_passed": 0, "whole_project_collection_execution": 0, "fresh_tmp_postgres": 0, "preserved35_DB_access": 0,
+  "source_key_epoch_scope_credit_quota_Unknown_slot_or_GPU_changes": 0, "SQL64_lock_original11_frozen45_preserved": true, "first_release_complete": false,
+  "next": "Qualified original allocation/end/fence/backing evidence for existing central Unknown recovery OR concrete shared physical-risk separation and a current executable scope, BEFORE prospective original-source boot/epoch/CAS and one actual primary/daemon/first Node/user/S1. Same central nonzeroGPU/LWS/multinode then P2/P3/RC/final regression remain; no repeated diagnostic/install/local relay, source rotation alone, expired-scope renewal alone or new-project/SQL/timeout Unknown bypass."
+}

@@ -1,4 +1,18 @@
-# v0.829 후속 현재 — 실제 진단 bytes의 격리 중앙 전송·복구 대조
+# v0.829 후속 현재 — 실제 중앙 실행 차단·이전 boot source 확인
+
+[현재 원인·선행 조건](current-node-cohort.md) · [검증](../evidence/actual-startup-current-blockers-2026-10-26.json).
+
+`2026-10-26T04:33:44.405583Z`의 실제 같은 사용자/운영자 TLS GET9와 복구 GET7, 원래 Spark4 source의 인증 registration/session GET8을 완료했다. 현재 API/worker image는 `local-v0829-storage41-a1ea3c2237a1`이며 개발909 설치/원문 수용과 구분한다. 기존 deployment는 **ExecutionUnknown/revision6·held180µC/charged0·exposure blocked**, pool/physical/team/principal/tenant/project 6범위 모두 **GPU 예약2/상한2**다. Ready 표시는 revision5이나 scope 만료는 `2026-10-13T13:22:04.999225+00:00`이다. 새 admission을 시도하거나 만료만 갱신하지 않았다.
+
+원래 group은 ApiAbsent, meter publisher0/latest usage 없음·observation link0·settlement0·assessment Ineligible/usage·release projection null이다. API 부재를 GPU 반환으로 해석하지 않는다. 원래 allocation/종료/fence 원문의 부재를 새 source/현재 진단/TEST 서명으로 소급 채우지 않는다.
+
+원래4 source는 revision3 등록이 중앙과 일치하고 session0이지만 boot는 모두 `740756ad-e5bb-4547-8f43-85c3dba85604`다. 현재 Spark boot `1c87abbf-9d3a-4f78-b1d1-1a8e79b0b525`와 다르므로 현재 실행에 사용할 수 없다. **등록 GET 성공은 현재 host scope·실행/물리 권한이 아니다. source만 회전해도 위 Unknown/예산/물리 위험 차단은 해결되지 않는다.** 이 차단은 권한 부족·새 모듈 부재와 구별한다.
+
+같은4359 SHA·실제 application GET24·Kubernetes/exec metadata 명령120 중119 exit0/초기 catalog1 exit1·원래 임시 tunnel2 종료·감사175참조다. 초기 parent scan은 다른 역사 source ID까지 포함해4개 가정이 실패했고, 타입/줄번호 진단 후 공개된 원래4 ID로 한정했다. 로컬 감사 참조 lookup KeyError2는 외부 읽기 전 오류다. 제품/scripts/TEST 변경·pytest 수집/실행/통과·전수·새PG/35DB 접근0·실제 source/key/epoch/scope·Credit/quota/Unknown/slot·GPU/서비스/노드/설치 변경0·SQL64/lock/원본11/동결45 유지다.
+
+**다음 P1-O3/R2 선행:** 원래 Unknown의 적격 allocation/종료/fence·전체 backing 증거로 기존 중앙 복구를 수용하거나 **공유 물리 위험을 실제로 분리할 수 있는 검증 대상**을 확보해야 한다. 실행 가능한 현재 scope가 생긴 뒤 원래 source의 전향적 boot/epoch/CAS와 하나의 실제 primary/daemon/첫 Node/user/S1의 Raw/archive/headACK·유실/재전송/재시작/current를 수용한다. 같은 자기 진단/설치·추가 로컬 전달 시험·source 회전만 반복해 이 선행 조건을 대신하지 않는다. 기존 중앙 비영GPU/LWS 정산·지원 다중노드→동일P2/P3/RC·최종전수는 미완료이며 **첫 배포판 미완료**다.
+
+# v0.829 후속 이력 — 실제 진단 bytes의 격리 중앙 전송·복구 대조
 
 [기존 실제 수용·로컬 후속의 경계](client-storage-active-window.md) · [검증](../evidence/client-storage-content-central-2026-10-26.json).
 
