@@ -1,6 +1,40 @@
 # 같은 64-link의 자기 공유 할당 단회 원문 수집
 
-## 현재 — 원래 실행 자식의 실제 활성64·내구 원문 해석 수용
+## 현재 후속 — 실제 frame bytes의 격리 중앙 전달·복구 대조
+
+2026-10-26 · 기준 `fc76984f` · [검증](../evidence/client-storage-content-central-2026-10-26.json).
+
+아래 실제 응답732633byte/41frame·361104byte의 SHA/bytes를 유지한 채 기존 S1 `retain`/
+publisher/chunk/outbox/API/PG/archive 경로에 실제 내용을 전달했다. **S1의 생산자·root/kernel/
+native 권한 포트·원래 owner·등록 신원은 TEST**이고 새 `/tmp` PG/API만 사용했다. TEST journal의
+source와 실제 원문 scope가 다름을 명시 검사했으며 원래 capture scope를 재작성하거나 이 로컬
+서명을 실제 source 인증·소급 S1/Gap 증명으로 표시하지 않는다. 이 시험은 실제 설치/primary
+기동·사용자 LWS 실행 수용이 아니며 첫 배포판의 별도 새 gate도 아니다.
+
+기존 mode41 S1은 frame을 base64로 encode한다. 최초 외부 TEST는 hex 응답과 곧바로 비교해
+1수집/1실행/0통과/1실패(exit1)했다. 제품 wire를 바꾸지 않고 원래 `decode_frames`로 비교했다.
+초기 source/log/3phase/exit를 보존했다. 초기 assertion diff에는 counter header의 encoding 차이가
+표시됐고, 후속 검사는 generic check로 바꿔 실패해도 private frame/원문 비교값을 출력하지 않는다.
+
+최종 같은4358 repo SHA의 외부 임시 TEST1파일 **1수집/1실행/1통과**·3phase·exit0·경고2·
+pytest21.58초/부모22.464162409초다. 실제 bytes를 포함한68 batch의 원래 중앙 COMMIT 직후
+중간 응답1회 유실을 주입하고 기존 키 없는 outbox 재개로68 ACK를 확인했다. 전 batch의 명시적
+archive verify/export가68개 모두 원래 envelope와 일치했고 ACK 뒤 재upload0·내용 재표본0이다.
+원래 TEST S1 bundle/outbox bytes와 비영 Credit hold·원장/예약/quota를 불변 대조했다.
+과거601이나 초기 실패를 최종 통과 수에 가산하지 않았고 전체 프로젝트 수집/전수는0이다.
+
+새/tmpPG는 초기/최종2개 모두 종료·그 임시 범위의 postmaster.pid 잔여0이다. 보존35DB 접근0·
+SQL001..064/uv.lock/원본11/동결45·실제/옛 거절 원문 보존이다. 저장소 제품/scripts/TEST 변경0·
+실제 cluster/host/GPU/source/제품DB 변경0다. 감사28참조 SHA256
+`0f656942797d9bfa1202d3c358d898d379255b10c10ab14ac3dec3ae1278c4cc`다.
+
+다음 P1-O3/R2는 실제 원래 primary/daemon/첫 Node/user/source/S1의 현재 신원/위임으로
+해시 조회→종료 Raw→archive/headACK·유실/재전송/재시작/current를 수용하는 일이다.
+적격 전체 backing/위임·지연/firmware·독립 end/fence·기존 중앙 비영GPU/LWS 정산·지원 다중노드→
+동일P2/P3/RC·최종전수는 여전히 남는다. 같은 자기 진단/설치 반복이나 TEST 신원/서명으로
+대체하지 않고 물리/S1/회계false·첫 배포판 미완료를 유지한다.
+
+## 실제 수용 이력 — 원래 실행 자식의 활성64·내구 원문 해석
 
 2026-10-26 · 기준 `47d4e809` · [검증](../evidence/client-storage-observed-child-actual-2026-10-26.json) · [실제 새 설치](observation-control-arm-inactive-install.md).
 

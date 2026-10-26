@@ -1,0 +1,33 @@
+{
+  "date": "2026-10-26",
+  "baseline": "fc76984f68d8c6ebc0203fcf6c1c071bfa26a90e",
+  "development": "v0.829 follow-up",
+  "schema": "064",
+  "scope": "Pinned actual unqualified diagnostic CONTENT through simulated producer/S1 and existing local chunk/outbox/API/fresh tmp PG/archive; not actual pilot source/owner/user/S1 acceptance",
+  "source_files": 4358,
+  "source_unchanged": true,
+  "tests": {"collected": 1, "executed": 1, "passed": 1, "phases": 3, "exit": 0, "warnings": 2, "pytest_seconds": 21.58, "wall_seconds": 22.464162409305573},
+  "initial": {"collected": 1, "executed": 1, "passed": 0, "failed": 1, "exit": 1, "cause": "TEST expected hex, existing mode41 S1 encoding is base64; use original decode_frames, not change wire", "included_in_final_pass_count": false},
+  "integration": {
+    "passed": true,
+    "actual_content_sha256": "beab084a48676175d75d1d11debd591cf0aed3e1a82af6f6cae2fa2659c575d5",
+    "frames": 41, "frame_bytes": 361104,
+    "simulated_producer_and_S1": true, "actual_original_source_authenticated": false,
+    "batches": 68, "central_rows": 68, "archive_verified": 68,
+    "response_loss_after_COMMIT": 1, "keyless_restart": true,
+    "resampling": 0, "repeat_uploads_after_ACK": 0,
+    "nonzero_Credit_hold_preserved": true, "accounting_tables_unchanged": true,
+    "physical_authority": false, "source_S1_or_accounting_authority": false
+  },
+  "audit": {"path": "/tmp/gp-storage-central-raw-final.oF6BiYYW/audit-result.json", "sha256": "0f656942797d9bfa1202d3c358d898d379255b10c10ab14ac3dec3ae1278c4cc", "references": 28},
+  "fresh_tmp_postgres": 2,
+  "remaining_postmaster_pidfiles": 0,
+  "preserved35_DB_access": 0,
+  "product_scripts_tests_changed": 0,
+  "whole_project_collection_execution": 0,
+  "actual_cluster_source_host_GPU_DB_changes": 0,
+  "old_actual_raw_or_scope_modified": false,
+  "SQL64_lock_original11_frozen45_preserved": true,
+  "first_release_complete": false,
+  "next": "Actual original primary/daemon/first Node/user/source/S1 identity/current delegation and Raw/archive/headACK/loss/retransmission/restart/current, qualified whole backing/firmware/independent end/fence and existing central nonzeroGPU/LWS/multinode, then same P2/P3/RC/final whole regression. No repeated diagnostic/install, TEST retrospective source authentication or Unknown bypass."
+}

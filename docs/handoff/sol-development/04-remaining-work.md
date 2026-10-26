@@ -1,6 +1,16 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
-## v0.829 후속 현재 — ARM 설치·원래 자식의 실제 활성64 수용
+## v0.829 후속 현재 — 실제 진단 bytes의 격리 중앙 전송·복구
+
+[범위·다음 단계](../../design/client-storage-active-window.md) · [검증](../../evidence/client-storage-content-central-2026-10-26.json).
+
+직전 실제41frame/361104byte는 불변으로 두고 **TEST 생산자/S1·신원**의 기존 chunk/outbox→API/새/tmpPG/archive를 검증했다. 68batch·중앙 COMMIT 뒤 응답 유실1·키 없는 재개·68ACK/68archive/export 일치·ACK 뒤 재upload/재표본0·비영 Credit hold/원장/예약/quota 불변이다. 실제 pilot source/S1·물리/정산 수용이 아니다.
+
+고정4358 SHA·외부 임시1파일1수집/실행/통과·3phase·exit0·감사28참조·새/tmpPG2 종료/잔여0이다. 초기1실패는 mode41 base64를 hex로 기대한 TEST 오류로 보존했고 기존 decode_frames를 사용했다. 저장소 제품/scripts/TEST/실제 변경·전수/35DB 접근0·과거601 가산0·보존자료 유지다.
+
+**다음 개발·시험 P1-O3/R2:** 실제 원래 primary/daemon/첫 Node/user/source/S1 신원과 현재 위임으로 해시 조회→종료 Raw/archive/headACK·유실/재전송/재시작/current를 수용한다. TEST 신원/로컬 성공이나 같은 자기 진단·설치 반복으로 대체하지 않는다. 적격 전체 backend·기존 중앙 비영GPU/LWS 정산·지원 다중노드→동일P2/P3/RC·최종전수는 남으며 첫 배포판 미완료다.
+
+## v0.829 후속 이력 — ARM 설치·원래 자식의 실제 활성64 수용
 
 [실제 단회·다음 조건](../../design/client-storage-active-window.md) · [검증](../../evidence/client-storage-observed-child-actual-2026-10-26.json).
 

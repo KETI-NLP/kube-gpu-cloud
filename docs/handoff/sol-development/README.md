@@ -1,6 +1,14 @@
 # GPT-5.6-Sol High 개발 인계서
 
-## v0.829 후속 현재 — 새 ARM 설치·원래 자식의 실제 활성64
+## v0.829 후속 현재 — 실제 진단 bytes / 로컬 중앙 복구 구분
+
+[범위·다음 작업](../../design/client-storage-active-window.md) · [검증](../../evidence/client-storage-content-central-2026-10-26.json).
+
+실제41frame/361104byte를 수정하지 않고 TEST 생산자/S1·신원의 기존 chunk/outbox/API/새/tmpPG/archive를 검사했다. 68batch·중앙 COMMIT 후 응답 유실·키 없는 재개·68ACK/68archive/export 일치·재upload/재표본0·비영 Credit hold/원장/예약/quota 불변이다. 실제 pilot source·원래 user/S1·물리 정산 성공은 아니다.
+
+고정4358 SHA·외부 임시 TEST1수집/실행/통과·exit0·감사28참조·새/tmpPG2 종료/잔여0다. 초기 encoding 기대1실패와 과거601은 가산0·저장소 코드/TEST·실제 변경/전수/35DB 접근0·보존자료 유지다. 다음은 원래 primary/daemon/첫 Node/user/source/S1의 현재 신원/위임과 Raw/archive/headACK·유실/재전송/재시작/current다. 적격 backend·중앙 비영GPU/LWS·지원 다중노드→동일P2/P3/RC·최종전수까지 첫 배포판 미완료를 유지한다.
+
+## v0.829 후속 이력 — 새 ARM 설치·원래 자식의 실제 활성64
 
 [현재 결과·다음 작업](../../design/client-storage-active-window.md) · [설치·정리](../../design/observation-control-arm-inactive-install.md) · [검증](../../evidence/client-storage-observed-child-actual-2026-10-26.json).
 

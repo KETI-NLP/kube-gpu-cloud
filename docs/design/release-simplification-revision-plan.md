@@ -1,6 +1,14 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
-## v0.829 후속 현재 — 기존 센서·기존 해석기로 실제 원래 자식 수용
+## v0.829 후속 현재 — 새 전송기 없이 실제 bytes의 중앙 경로 대조
+
+[기존 실제 결과·후속 경계](client-storage-active-window.md) · [검증](../evidence/client-storage-content-central-2026-10-26.json).
+
+실제 미인증 원문을 운영 source로 재서명하지 않았다. 같은41frame bytes를 TEST S1/신원으로 기존 chunk/outbox/API/새/tmpPG/archive에 대조해68batch·COMMIT 응답 유실·키 없는 재시작·68archive 검증과 비영 Credit hold/원장/예약/quota 불변을 확인했다. 새 source/journal/회계 제품 경로·wire/제품 예외는 없다. TEST 신원은 실제 원래 user/source/S1·물리 반환/fence가 아니다.
+
+외부 임시1수집/실행/통과·고정4358 SHA·감사28참조·새/tmpPG2 종료다. 초기 TEST의 base64/hex 기대 오류1실패는 보존·가산0이며 제품/scripts/저장소 TEST 변경·실제 변경/전수/35DB 접근0이다. 다음은 실제 원래 primary/daemon/첫 Node/user/source/S1의 현재 신원/위임·Raw/archive/headACK·유실/재전송/재시작/current다. 같은 진단·설치 반복/TEST 소급 인증·선택 gate/Unknown 우회 없이 적격 backend·기존 중앙 정산/다중노드→동일P2/P3/RC·최종전수를 유지한다. 첫 배포판 미완료다.
+
+## v0.829 후속 이력 — 기존 센서·기존 해석기로 실제 원래 자식 수용
 
 [실제 단회·잔여](client-storage-active-window.md) · [검증](../evidence/client-storage-observed-child-actual-2026-10-26.json).
 

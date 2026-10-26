@@ -1,4 +1,16 @@
-# v0.829 후속 현재 — 새 ARM 설치·원래 자식 활성64 실제 원문 수용
+# v0.829 후속 현재 — 실제 진단 bytes의 격리 중앙 전송·복구 대조
+
+[기존 실제 수용·로컬 후속의 경계](client-storage-active-window.md) · [검증](../evidence/client-storage-content-central-2026-10-26.json).
+
+직전 Spark의 실제 응답732633byte/41frame·361104byte를 수정하지 않고 기존 S1→chunk/outbox→API/PG/archive 경로에 대조했다. **생산자/원래 owner/S1와 새 등록 신원은 로컬 TEST**이며 실제 pilot source 등록·재서명·소급 인증이 아니다. 실제 원문의 source/scope·과거 거절/Gap을 바꾸지 않았다. TEST journal의 신원이 실제 원문 scope와 다름을 명시 검사했고 모든 물리/S1/회계 권위false를 유지했다.
+
+기존68 batch의 중앙 COMMIT 직후 응답1회 유실→기존 키 없는 outbox 재개→68 ACK/68 archive 검증·export bytes 일치→ACK 뒤 재upload0/재표본0을 확인했다. 비영 Credit hold·원장/예약/quota는 불변이다. 같은4358 SHA의 외부 임시 TEST1파일 **1수집/1실행/1통과**·3phase·exit0·21.58초·감사28참조다. 초기1수집/1실행/0통과/1실패는 기존 mode41 S1의 base64를 hex로 기대한 TEST 오류였고, 기존 decode_frames로 고쳤다. wire/제품 코드는 변경하지 않았으며 초기/이전601을 최종 통과 수에 가산하지 않는다.
+
+제품/scripts/저장소 TEST 변경0·새/tmpPG2개 종료/잔여pidfile0·보존35DB 접근0·SQL64/lock/원본11/동결45 유지다. 이번 실제 cluster/host/GPU/source/제품DB 변경·전체 프로젝트 수집/전수0이다. 직전 실제 자기 진단은 아래 이력이며 이번 로컬 중앙/TEST 서명을 실제 사용자 LWS·source/S1·물리 정산으로 승격하지 않는다.
+
+**다음 P1-O3/R2:** 원래 primary installer/daemon/첫 Node의 실제 user/source/S1 신원·현재 위임 입력으로 해시 조회→종료 Raw→archive/headACK·유실/재전송/재시작/current를 수용한다. 같은 자기 진단·동일 설치 반복이나 TEST 신원으로 대체하지 않는다. 적격 전체 backing/firmware/독립 end/fence·기존 중앙 비영GPU/LWS 정산·지원 다중노드→동일P2/P3/RC·최종전수는 미완료다. **첫 배포판 미완료**다.
+
+# v0.829 후속 이력 — 새 ARM 설치·원래 자식 활성64 실제 원문 수용
 
 [실제 단회 결과·권위 경계·다음 작업](client-storage-active-window.md) · [설치·정리](observation-control-arm-inactive-install.md) · [검증](../evidence/client-storage-observed-child-actual-2026-10-26.json).
 
