@@ -1,6 +1,16 @@
 # GPT-5.6-Sol High 개발 인계서
 
-## v0.829 후속 현재 — 새 공통 함수의 offline 공급
+## v0.829 후속 현재 — 새 ARM 설치·원래 자식의 실제 활성64
+
+[현재 결과·다음 작업](../../design/client-storage-active-window.md) · [설치·정리](../../design/observation-control-arm-inactive-install.md) · [검증](../../evidence/client-storage-observed-child-actual-2026-10-26.json).
+
+ARM711233 새 불변 prefix의909/파일45·CLI27/import51/새 함수 import·native CPU·자기UID 정리 후 독립 재개방을 완료했다. 초기 재개방exit1/포장 오류의 로컬 재현은 보존했고 재설치하지 않았다. 승인된 같은64·Root2/16KiB를 post-arm 원래 자식에서1회 실행해 exit0·19.267초·miss0·capture/FD 복귀를 확인했다. private/tmp 응답732633byte를 내구 보존 후 기존 decoder가41frame/361104byte·Root/storage2·Free 진입/반환2·미관측 Root0으로 수용했다. typed firmware 응답0·미인증 source/전체 backing/end/fence 미해결·물리/S1/회계false다.
+
+고정4357 SHA·관련14전체파일601수집/실행/통과(설치311/활성290·중복0)·1803phase·각exit0·감사636참조다. 설치 명령394성공/1초기실패·활성90성공은 별도이며 과거/전체전수 가산0이다. 기존39 manifest/Raw/현재parent·중앙5·SQL64/lock/원본11/동결45/35DB 유지·제품/scripts/TEST 변경/새PG0이다.
+
+다음은 같은 진단/설치 반복이 아니라 실제 원래 user/source/S1의 Raw/archive/headACK·유실/재전송/재시작/current·적격 전체 backend와 기존 중앙 비영GPU/LWS 정산·지원 다중노드다. 이후 동일P2/P3/RC·최종전수를 완료하며 선택 gate/ALL/reset·Unknown 우회 없이 첫 배포판 미완료를 유지한다.
+
+## v0.829 후속 이력 — 새 공통 함수의 offline 공급
 
 [공급·검증·다음 실제 단계](../../design/observation-control-offline-inputs.md) · [검증](../../evidence/client-storage-child-offline-2026-10-26.json).
 

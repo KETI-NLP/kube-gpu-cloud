@@ -1,6 +1,18 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
-## v0.829 후속 현재 — 관측 실행 자식의 새 공통 함수 offline 공급
+## v0.829 후속 현재 — ARM 설치·원래 자식의 실제 활성64 수용
+
+[실제 단회·다음 조건](../../design/client-storage-active-window.md) · [검증](../../evidence/client-storage-observed-child-actual-2026-10-26.json).
+
+ARM711233 새 불변 prefix의909/파일45·CLI27/import51/새 함수 fresh import·native CPU·자기UID 정리 후 독립 재개방을 완료했다. 초기 원격 재개방1실패와 multiline 포장 오류의 로컬 재현/보정은 보존했고 재설치0이다. 기존39 manifest·현재parent/Secret/중앙5와 이전 Raw를 보존했다.
+
+승인된 같은64·Root2/16KiB를 원래 post-arm 자식에서1회 실행했다. exit0·19.267초·miss0/capture/FD 복귀·응답732633byte fsync/재읽기 뒤 기존 decoder 수용이다. 41frame/361104byte·native13/task1·Root/storage2·storage Free 진입/반환2·미관측 Root0이다. typed firmware 응답0·미인증 source/전체 backing/end/fence 미해결·물리/S1/회계false를 유지한다.
+
+같은4357 SHA·관련14전체파일 **601수집/601실행/601통과**(설치311/활성290, 중복0)·1803phase·각 exit0·감사636참조다. 설치395명령 중394 exit0/초기 재개방1 exit1, 활성90/90 exit0는 pytest와 별도다. 제품/scripts/TEST 변경·전체전수/새PG/35DB 접근0·보존자료 유지다.
+
+**다음 개발·시험 P1-O3/R2:** 같은 진단/설치를 반복하지 말고 실제 원래 user/source/S1의 Raw/archive/headACK·유실/재전송/재시작/current와 적격 전체 backing/위임·지연/firmware·독립 end/fence를 수용한다. 기존 중앙 usage/release·원장/Credit 실제 비영GPU/LWS·지원 다중노드→동일P2 여정/복구→P3/RC·최종전수는 미완료다. 선택 gate 추가·ALL/reset 반복·Unknown 우회0이며 첫 배포판 미완료다.
+
+## v0.829 후속 이력 — 관측 실행 자식의 새 공통 함수 offline 공급
 
 [공급·검증·다음 실제 작업](../../design/observation-control-offline-inputs.md) · [검증](../../evidence/client-storage-child-offline-2026-10-26.json).
 

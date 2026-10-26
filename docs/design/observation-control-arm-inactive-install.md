@@ -1,5 +1,40 @@
 # 최신909 관측 제어의 실제 Spark 비활성 설치
 
+## 현재 — 관측 실행 자식 함수를 포함한 ARM711233 단회 설치
+
+2026-10-26 · 기준 `47d4e809` · [검증](../evidence/client-storage-observed-child-actual-2026-10-26.json).
+
+현재 완료parent/기존 원래 Cluster guard·권한/subject/namespace/node/helper UID/boot·Secret/중앙5를
+대조하고 공식 ARM V6 `2fc229568d76bdf0e57039e2b32ebd9f4c035e6b2ebd70dae921586a3d831df1`
+(138639360byte)을 새 `/var/lib/gpu-platform/runtime-pilot-711233cb5d9fb48061377ed9e96f5e18`에
+단회 설치했다. manifest는 `25c5724ac1f666690eeb21a0608260b06802fab25e1e33cd27574743bb36fdce`,
+payload909는 `711233cb5d9fb48061377ed9e96f5e18f1a2976a3e1d55c5d8920de9bb81181f`다.
+prefix pin은 device66306/inode14955483/root/040700이다. 기존39 manifest SHA/parent 자식 metadata·
+원문·중앙5를 보존했으며 과거 모든 payload/제품DB를 전수 재읽은 것은 아니다.
+
+승인된 격리 namespace/hostPID/AppArmor/CAP·RO host/RW exact parent·자기 deny-all/Pod를
+재사용했다. 새 RBAC/PSA·hostNetwork/SA token/GPU request0·공개 파일만 O_EXCL/해시/fsync로 전달했다.
+공식 installer/native/uv/pause/고정 dependency31는 그대로다. CLI27/전체909/artifact45/import51·관측3모듈/
+14합성 거절 선언/FD 복귀, 별도 `-I` child가 설치된 새 `_fixed_workload`를 import하는 것을 확인했다.
+native CPU 버전/config dump는 exit0·보호FD 없는 frontend는 예상exit2이고 daemon/키/state 시작0이다.
+
+최초 재개방은 원격exit1이다. 기존 `def main`+indent 포장이 embedded multiline child Python도
+들여쓰기하는 문제를 로컬에서 IndentationError/AST 차이로 재현했다. 최초 원격 stderr 본문은 원래
+Class.call이 보존하지 않았으므로 원격 예외 종류까지 확정하지 않는다. 최초 소스/exit를 보존하고
+읽기 전용 probe에 dedent를 적용해 설치 뒤·UID 정리 뒤의 독립 재개방을 통과했다. 재설치0이다.
+
+자기 Pod `19dfe7b8-866d-484f-bbe7-94e8bb7cb4a2`와 정책
+`002bede0-feea-4657-abc6-c1a67ae3619e`만 현재 권한/nonce/UID precondition으로 정리했다.
+Pod 부재 뒤 정책을 삭제하고 두 부재를 GET 확인한 후 기존 helper의 별도 프로세스로 재개방했다.
+자기 emptyDir 전달 사본은 Pod와 함께 제거됐고 원본 capsule/새·옛 prefix·빈 stage는 보존했다.
+
+관련6전체파일311수집/실행/통과·933phase·exit0·pytest27.97초·고정4357 SHA다. 설치 명령395 중
+394 exit0/초기 재개방1 exit1을 분리한다. 새PG/35DB 접근·제품/scripts/TEST/SQL/lock 변경0이다.
+이 설치 자체는 관측/물리/S1 권위가 아니다. 이어 승인된 별도 같은64 활성1회 결과는
+[원래 자식 실제 원문](client-storage-active-window.md)에 기록했으며 같은 설치를 다시 하지 않는다.
+
+## 이력 — 이전909 비활성 설치
+
 2026-10-25 · v0.829 후속 / schema064 · 기준 `59c5d851`.
 [검증](../evidence/observation-control-arm-inactive-install-2026-10-25.json) · [검증된 설치 입력](observation-control-offline-inputs.md).
 

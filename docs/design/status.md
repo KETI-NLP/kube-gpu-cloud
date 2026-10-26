@@ -1,4 +1,16 @@
-# v0.829 후속 현재 — 관측 실행 자식의 새 공통 함수 offline 공급
+# v0.829 후속 현재 — 새 ARM 설치·원래 자식 활성64 실제 원문 수용
+
+[실제 단회 결과·권위 경계·다음 작업](client-storage-active-window.md) · [설치·정리](observation-control-arm-inactive-install.md) · [검증](../evidence/client-storage-observed-child-actual-2026-10-26.json).
+
+현재 승인/subject·namespace/node/helper UID/boot·완료parent/Secret/중앙5 spec을 대조해 ARM711233을 새 불변 prefix에 단회 설치했다. CLI27·전체909/artifact45·import51/새 자식 함수 import·native CPU 검증과 자기 Pod/정책의 UID 조건 정리 후 독립 재개방을 완료했다. 기존39 manifest/원문·중앙 경로는 보존했다. 초기 재개방 원격exit1은 보존했고 기존 main 포장의 multiline child 들여쓰기 오류를 로컬 재현/보정한 뒤 **재설치 없이** 읽기 전용 재개방이 통과했다. 초기 원격 stderr 본문은 원래 도구가 보존하지 않았으므로 로컬 재현과 구분한다.
+
+승인된 같은64/최대45초·고정 Root2/16KiB sysmem의 **새 원래 자식**을 Spark에서1회 실행했다. 원격exit0·19.267초·64 link/miss0·capture/FD 복귀·전후 신원/parent/중앙5 일치다. 응답732,633바이트를 private/tmp에서 파일·디렉터리 fsync/재읽기 뒤 기존 decoder로 수용했다. 41 frame/361,104바이트·native 호출13/관측 task1·Root/storage2·storage Free 진입/반환2·미관측 Root0이다. **typed firmware 응답0·source 미인증·전체 backing/end/fence 미해결**이며 물리/source/S1/회계 권위는 false다. 옛 거절 원문을 바꾸거나 빈 성공으로 처리하지 않았다.
+
+고정4357 SHA·설치 관련6전체파일 **311수집/311실행/311통과**(27.97초), 활성 관련8전체파일 **290수집/290실행/290통과**(133.56초)·중복 없는14파일601/601/601·1803phase·각 exit0다. 설치 명령395 중394 exit0/초기 재개방1 exit1, 활성 명령90/90 exit0·감사636참조다. 이전 통과/캡슐 사례는 가산0·전체 프로젝트 수집/전수0이다. 제품/scripts/TEST/SQL 변경0·새PG/35DB 접근0·SQL64/lock/원본11/동결45 유지다. 실제 센서 단회 활성/자기 할당과 소프트웨어 설치는 수행했으나 GPU 계산/mmap/reset·서비스/노드 설정·source/제품DB/Unknown/Credit/slot/중앙 전환은 변경하지 않았다.
+
+**다음 P1-O3/R2:** 같은 진단/설치를 반복하지 않고 실제 원래 user/source/S1에 연결된 Raw/archive/headACK·유실/재전송/재시작/current와 적격 전체 backing/위임·지연/firmware·독립 end/fence를 수용한다. 기존 중앙 usage/release·원장/Credit의 실제 비영GPU/LWS 정산·지원 다중노드→동일P2 설치/사용자 여정·복구→P3/RC·최종전수는 필수 잔여다. 선택 진단을 새 gate로 늘리거나 ALL/reset/Unknown 해제로 우회하지 않는다. **첫 배포판 미완료**다.
+
+# v0.829 후속 이력 — 관측 실행 자식의 새 공통 함수 offline 공급
 
 [새 설치 입력·검증·다음 실제 작업](observation-control-offline-inputs.md) · [검증](../evidence/client-storage-child-offline-2026-10-26.json).
 

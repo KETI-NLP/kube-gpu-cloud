@@ -1,6 +1,48 @@
 # 같은 64-link의 자기 공유 할당 단회 원문 수집
 
-## 현재 — 기존 initial-wake 계약에 맞춘 원래 실행 자식
+## 현재 — 원래 실행 자식의 실제 활성64·내구 원문 해석 수용
+
+2026-10-26 · 기준 `47d4e809` · [검증](../evidence/client-storage-observed-child-actual-2026-10-26.json) · [실제 새 설치](observation-control-arm-inactive-install.md).
+
+기존 승인된 같은64/최대45초 admission·고정 Root2/16KiB sysmem/duplicate/Free 범위에서 Spark의
+원래 post-arm 자식1회를 실행했다. 새711233 prefix의 전체909/artifact45·fresh exec 함수 import를
+독립 재개방까지 확인했으므로 부모 메모리 overlay가 새 exec에 존재한다고 가정하지 않았다.
+고정 public packet133422byte·기존 launcher/main adapter는 embedded CHILD 문자열을 그대로 보존한다.
+현재 subject/exec 권한·namespace/node/helper UID/boot·완료parent/Secret/중앙5·이전39 manifest를
+전후 검사했다. 새 source/키/DB/Unknown/Credit/slot·driver/서비스/노드 설정 변경0이다.
+
+실제 원격exit0·19.267240668초·64link의 두 miss counter0·실패목록0·capture close/원래 FD 복귀다.
+parent current RPC·원래 pidfd/Popen·관측된 task/native held boundary·원래 자식 exit/회수 뒤 seal/read를
+기존 코드 그대로 사용했다. 원래 실행 시도1회이며 관측 timeout을 재실행 권한으로 사용하지 않았다.
+원격 stderr0·stdout732633byte SHA256
+`beab084a48676175d75d1d11debd591cf0aed3e1a82af6f6cae2fa2659c575d5`를 개발 host
+0700 `/tmp/gp-observed-child-active.Uq5YIezG`의0600 원문으로 파일·디렉터리 fsync/재읽기했다.
+기존 exclusive intake의 별도0600 원문과 전체 bytes 일치 후에만 strict JSON/기존 decoder를 실행했다.
+원문·native 식별자/주소/자격은 출력·커밋하지 않았다.
+
+기존41frame/361104byte SHA256
+`b9c0c8ab5ad4bc9c3239bd5f459ecf87f8cdcae8897be81bf6d5eaa54b651b6c`가 수용됐다.
+같은 원문의 관측 native 호출13/task1·Root/storage2·storage Free 진입/반환2·미관측 Root0이다.
+Root와 storage는 한 decoder의 원래 객체로 연결했고 이전 거절 원문은 수정/재해석하지 않았다.
+**typed firmware 응답 Root0·미인증 source/producer custody·RM reference/firmware·독립 backing end/fence
+미해결**이다. storage Free 반환은 native reference retirement/firmware 응답/전체 FD·VMA·backing 종료가
+아니다. synthetic scope UUID는 실제 등록된 source/user가 아니며 source/S1/물리/회계 권위false다.
+진단은 실제 학습/추론·사용자 LWS·중앙 정산 또는 적격 전체 backend의 수용이 아니다.
+
+같은4357 repo SHA에서 설치 관련6전체파일311/311/311과 활성 관련8전체파일290/290/290을
+수집/실행/통과했다. 중복 없는14파일601·1803phase·각exit0·경고 각2이며 전수는0이다.
+자식/실패/권한 상실/FD 교체/모호한 종료/프로토콜·동시8/cold2는 기존 사례 안의 시험이다.
+양성 GPU/root/cgroup/boundary fixture와 위 실제 원문은 별도 증거다. 설치395명령 중394 exit0/
+초기 재개방1 exit1, 활성90/90 exit0는 pytest 수와 합산하지 않는다. 감사636참조 SHA256
+`d8970b2a22e082805fcd68471d00e1ff264bc07535faf1d789f99bb47fba89e0`다.
+제품/scripts/TEST 변경0·새PG/보존35DB 접근0·SQL001..064/uv.lock/원본11/동결45 유지다.
+
+다음 P1-O3/R2는 같은 자기 진단/설치 반복이 아니라 실제 원래 user/source/S1의 Raw/archive/headACK·
+유실/재전송/재시작/current와 적격 전체 backing/위임·지연/firmware·독립 end/fence의 수용이다.
+기존 중앙 usage/release·원장/Credit 실제 비영GPU/LWS·지원 다중노드→동일P2 설치/사용자 여정·복구→
+P3/RC·최종전수는 남는다. 선택 센서/gate·ALL/reset·Unknown 우회로 대체하지 않으며 첫 배포판 미완료다.
+
+## 이력 — 기존 initial-wake 계약에 맞춘 원래 실행 자식
 
 2026-10-26 · 기준 `fd2d64dd` · [검증](../evidence/client-storage-observed-child-2026-10-26.json).
 

@@ -1,6 +1,16 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
-## v0.829 후속 현재 — 새 exec가 실제 읽을 wheel을 공식 경로로 공급
+## v0.829 후속 현재 — 기존 센서·기존 해석기로 실제 원래 자식 수용
+
+[실제 단회·잔여](client-storage-active-window.md) · [검증](../evidence/client-storage-observed-child-actual-2026-10-26.json).
+
+새 shared 함수의 공식 ARM711233을 기존 설치 보존/현재parent·권한 대조 후 새 불변 prefix에 단회 설치했다. 자기UID 정리 후 독립 재개방과 승인된 같은64·Root2/16KiB 원래 자식1회를 완료했다. 초기 재개방 오류는 기존 wrapper의 multiline literal 들여쓰기를 로컬 재현/보정해 읽기 전용으로 해결했고 재설치·제품 예외·인가 완화0이다. 부모-only overlay·사후 task 채택·새 sensor/mode/권위/회계 경로는 없다.
+
+응답732633byte를 private/tmp fsync/재읽기한 뒤 기존 decoder로 Root/storage2·Free 진입/반환2를 읽었다. 원격exit0·19.267초·64link/miss0·capture/FD 복귀와 typed firmware0/미인증 source/미해결 전체 backing·end/fence를 함께 기록한다. 진단 성공은 물리/S1/정산 완료가 아니다. 관련14전체파일601수집/실행/통과·각exit0·감사636참조·전체전수/새PG/35DB 접근0이다.
+
+다음은 같은 진단이나 설치 반복이 아니라 실제 원래 user/source/S1의 Raw/archive/headACK·유실/재전송/재시작/current, 적격 전체 backend·기존 중앙 비영GPU/LWS 정산·지원 다중노드→동일P2/P3/RC·최종전수다. 기존 Unknown·Credit·slot을 임의 해제하거나 선택 진단을 새 필수 gate로 올리지 않는다. 첫 배포판 미완료다.
+
+## v0.829 후속 이력 — 새 exec가 실제 읽을 wheel을 공식 경로로 공급
 
 [공급·검증·잔여](observation-control-offline-inputs.md) · [검증](../evidence/client-storage-child-offline-2026-10-26.json).
 

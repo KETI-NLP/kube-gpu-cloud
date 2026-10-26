@@ -1,6 +1,19 @@
 # 관측 제어 최신909의 offline 설치 입력
 
-## 현재 — 관측 실행 자식의 새 공통 함수 공급
+## 현재 — 새 실행 자식의 공식 입력 실제 설치/단회 관측 완료
+
+2026-10-26 · [실제 ARM 설치/정리](observation-control-arm-inactive-install.md) ·
+[원래 자식 활성64 결과·다음 작업](client-storage-active-window.md) ·
+[검증](../evidence/client-storage-observed-child-actual-2026-10-26.json).
+
+아래 공급한711233 공식 ARM V6를 새 불변 prefix에 단회 설치하고 자기UID 정리 후 독립 재개방했다.
+새 exec 함수 import를 확인한 뒤 승인된 원래 자식1회의 원문을 내구 보존/기존 decoder로 수용했다.
+전체909/파일45·CLI27/import51와 Root/storage2/Free 진입·반환2는 서로 다른 설치/관측 증거다.
+같은 캡슐 공급/설치를 반복하지 않으며 다음은 실제 원래 user/source/S1·archive/headACK·
+유실/재전송/재시작/current와 적격 전체 backend·기존 중앙 정산/지원 다중노드→동일P2/P3/RC·최종전수다.
+source 미인증/typed firmware0·물리/S1/회계false·첫 배포판 미완료를 유지한다.
+
+## 이력 — 관측 실행 자식의 새 공통 함수 공급
 
 2026-10-26 · 기준 `c8f86623` · [검증](../evidence/client-storage-child-offline-2026-10-26.json).
 
