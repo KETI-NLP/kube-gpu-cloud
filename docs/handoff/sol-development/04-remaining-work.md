@@ -1,6 +1,16 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
-## v0.829 후속 현재 — vendor API 버전 대조 / 실제 단계 유지
+## v0.829 후속 현재 — 활성64 실제 단회 / 원문 보존·해석 거절
+
+[실제 결과·구성 결함·다음 수정](../../design/client-storage-active-window.md) · [검증](../../evidence/client-storage-active-actual-2026-10-26.json).
+
+명시 승인/현재 대상·권한·UID/boot·909/파일45 대조 뒤 Spark 같은64를1회 활성화했다. 원격exit0·19.208초·miss0·자기 정리/원래 FD 복귀·전후 신원 일치, private/tmp 응답732,632바이트·41 frame 361,104바이트를 fsync/재읽기 후 보존했다. 그러나 기존 의미 decoder는 DiagnosticError로 거절했다. native/task/storage birth0과 system-pages create-entry unclassified_guard1이며 빈 성공이나 물리/source/S1/정산으로 수용하지 않는다.
+
+이미 실행 중인 관측자 workload와 arm 이후 자식 initial-wake 선택 계약의 불일치를 확인했다. 정확한 generic guard 내부 분기는 미확정이다. 실행 전 main adapter만 보정하고 원래 host source/packet 값/launcher·준비 승인false/시도0은 보존했다. 외부 임시39/39/39와 관련6전체파일229/229/229(신규6)·exit0·감사94참조는 별도이며 초기38/1·227/2 TEST 오류/과거 통과는 가산0이다. 제품/scripts 변경0·TEST1파일 보강·전수/새PG/35DB 접근0·보존자료 유지·실제 재전송/설치/서비스/DB/Unknown/Credit/slot 변경0이다.
+
+**다음 개발·시험 P1-O3/R2:** 기존 원래 실행 자식/initial-wake·current·보유 종료/실패 정리 경로에 workload 수명을 연결하고 로컬 실패/경쟁/재시작을 검증한 뒤 실제 범위를 대조한다. 같은 잘못된 관측자 직접 실행 반복·task 사후 채택·새 센서/gate로 우회하지 않는다. 적격 전체 backend·실제 user/source/S1/headACK·유실/재전송/재시작/current·중앙 비영GPU/LWS/지원 다중노드→동일P2 여정/복구→P3/RC·최종전수는 미완료다.
+
+## v0.829 후속 이력 — vendor API 버전 대조 / 실제 단계 유지
 
 [전체 header 대조·정정·다음 조건](../../design/nvml-physical-architecture-eligibility.md) · [검증](../../evidence/nvml-contract-version-review-2026-10-26.json).
 

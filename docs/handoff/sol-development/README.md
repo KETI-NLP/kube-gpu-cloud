@@ -1,6 +1,14 @@
 # GPT-5.6-Sol High 개발 인계서
 
-## v0.829 후속 현재 — vendor API 버전 대조 / 실제 단계 유지
+## v0.829 후속 현재 — 활성64 실제 단회 / 원문 보존·해석 거절
+
+[실제 결과·다음 수정/시험](../../design/client-storage-active-window.md) · [검증](../../evidence/client-storage-active-actual-2026-10-26.json).
+
+승인/current 대조 뒤 Spark 같은64 활성·자기 Root2/16KiB 경로를1회 실행했다. 원격exit0·miss0·자기 capture/FD 정리·신원 일치와 private/tmp 전체 원문 fsync/재읽기는 확인했으나 의미 decoder는 거절했다. native/task/storage birth0·system-pages 진입 generic guard1이다. 관측자 자신과 arm 이후 태어난 실행 자식을 구분하지 않은 구성 결함이며 정확한 generic 분기는 미확정이다. 빈 성공·실제 사용자/S1/물리 정산으로 승격하지 않았다.
+
+main adapter 보정/원래 준비물 보존·외부 임시39수집/실행/통과·관련6전체파일229수집/실행/통과(신규6)·정적검사·감사94참조다. 초기38/1·227/2 TEST 기대 오류는 보존/가산0·제품/scripts 변경0·TEST1파일 보강·전체전수/새PG/35DB 접근0·보존자료 유지다. 다음은 기존 원래 실행 자식/initial-wake·current·종료/실패 정리 계약 연결과 로컬 실패/경쟁/재시작 검증이다. 같은 직접 실행 재시도·새 센서/gate0이며 적격 backend·실제 user/source/S1/중앙 정산/다중노드→동일P2/P3/RC·최종전수는 남는다. 첫 배포판 미완료다.
+
+## v0.829 후속 이력 — vendor API 버전 대조 / 실제 단계 유지
 
 [최신 공개 원본·정정·다음 조건](../../design/nvml-physical-architecture-eligibility.md) · [검증](../../evidence/nvml-contract-version-review-2026-10-26.json).
 

@@ -1,6 +1,16 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
-## v0.829 후속 현재 — 현재 계약에 없는 API를 추가하지 않음
+## v0.829 후속 현재 — 실제 음성 원문으로 진단 실행 구성 보정
+
+[실제 결과·원인·다음 작업](client-storage-active-window.md) · [검증](../evidence/client-storage-active-actual-2026-10-26.json).
+
+승인된 기존64/고정 자기 할당을 Spark에서1회 실행하고 전체 응답을 개발 host private/tmp에 내구 보존했다. 원격exit0/miss0/자기 정리 성공과 의미 decoder 거절을 분리했다. native/task/storage birth0·system-pages generic guard1을 빈 성공으로 덮지 않는다. 현재 관측자 자신에게 workload를 실행시킨 구성과 기존 arm 이후 initial-wake 자식 선택 계약이 맞지 않았다. generic guard의 정확한 내부 분기는 아직 확정하지 않는다.
+
+새 hook/mode/driver/setter·회계/SQL·설치 조건으로 대응하지 않는다. 다음 진단 수정은 기존 원래 실행 자식/current/보유 종료·실패 정리 경로를 재사용하는 것이며 같은 관측자 직접 실행을 반복하지 않는다. 선택 진단을 첫 배포판의 새 필수 gate로 올리지 않는다. 적격 전체 backend·실제 user/source/S1/중앙 정산·다중노드→동일P2/P3/RC·최종전수 조건은 그대로다.
+
+원래 준비물은 보존하고 전송 전 main adapter만 보정했다. 외부 임시39수집/실행/통과·관련6전체파일229수집/실행/통과(신규6)·exit0·감사94참조다. 초기 TEST 기대 오류는 보존/가산0·제품/scripts 변경0·TEST1파일 보강·전수/새PG/35DB 접근0·보존 자료 유지다. 실제1회 뒤 자동 재전송/서비스·DB/Unknown/Credit/slot 변경0·첫 배포판 미완료다.
+
+## v0.829 후속 이력 — 현재 계약에 없는 API를 추가하지 않음
 
 [전체 공개 원본 대조·초기 오류 정정·잔여](nvml-physical-architecture-eligibility.md) · [검증](../evidence/nvml-contract-version-review-2026-10-26.json).
 

@@ -1,6 +1,84 @@
 # 같은 64-link의 자기 공유 할당 단회 원문 수집
 
-## 현재 — 고정 전달물·개발 호스트 내구 원문 인수 준비
+## 현재 — 승인된 활성64 실제 단회·원문 보존 / 의미 해석 미수용
+
+2026-10-26 · 기준 `8212840f` · [검증](../evidence/client-storage-active-actual-2026-10-26.json).
+
+최신 사용자가 활성 수집/자기 할당 범위를 명시 승인했다. 같은 고정 CA/endpoint·원래 kubeconfig FD·
+subject/exec 권한·namespace/node/helper UID·boot/Ready·설치909/파일45·root stat/manifest를
+대조한 뒤 Spark에서 단회 실행했다. 자기 Root2/16KiB sysmem/duplicate/Free·FD close의 고정 경로이며
+GPU 계산·mmap/reset·서비스/노드 설정·source/제품DB/Unknown/Credit/slot 변경은 없다.
+기존 prefix/manifest/원문은 보존했고 새 설치/추가 hook/다른 실행·하드웨어 재시도는0이다.
+
+전송 전 local 검토에서 준비물의 최상위 실행 코드와 기존 launcher의 `main()` 호출 계약 불일치를 발견했다.
+원래 host source를 같은 global namespace에서 정확히 한 번 실행하는 main adapter만 보정했다.
+host source/packet 두 번째 줄/두 제품 해석기 overlay/launcher는 그대로다. 원래130,678바이트/SHA와
+준비 당시 승인false/시도0 기록은 수정하지 않았다. 실제 전송은 **131,295바이트**,
+SHA256 `a06b491fe098a5c3872b22b4217ad516eb23954f762911ae530d5544aff45038`의 별도 기록이다.
+로컬 안전 stub으로 기존 오류를 재현하고 adapter의 단회 실행/global 의미·두 번째 입력 소비·
+실제 host source의 개발 prefix 거절을 검증했다. 양성 host/BPF 포트 시험으로 보고하지 않는다.
+
+### 실제 결과와 해석 경계
+
+원격 실행은 **1회/exit0/19.208초**, stderr0이었다. arm/sample 시도·64 link/miss0,
+capture close 성공·원래 descriptor 집합 복귀·실행 전후 설치물/신원 일치를 확인했다.
+전체 응답 **732,632바이트**를 원격 stdout에서 개발 host0700 디렉터리/0600 파일로 직접 기록하고,
+원래 terminal 뒤 파일·디렉터리 fsync·기존 exclusive intake의 재읽기 바이트 대조 뒤에만 해석했다.
+응답 SHA256은 `12d4ef33dfec12f6c28465bbafe3a8adfeaaacf967df2d494ec63cd6942bc914`다.
+41 frame의 합은361,104바이트다. Raw는 `/tmp/gp-active64-actual.neiGBLY4/` 안에만 보존했고
+자격·관측 원문·kernel 주소를 문서/커밋으로 내보내지 않았다. `/tmp`는 영구 backup 수용이 아니다.
+
+`raw_window_collected=True`/내구 인수 성공이지만 **`decoded=False`/DiagnosticError**다.
+기존 decoder는 system-pages header error1을 `rm_native_graph_decode`에서 거절했다.
+기존 순수 page-guard 재생은 이를 create-entry **`unclassified_guard`1**로 계수한다.
+contiguous/import/SGT error0·DMA의 한 create/free 관측도 전체 chain을 수용하게 하지 않는다.
+native 호출0·initial-wake task0·storage birth/entry/return/clock 모두0이다.
+이 0들은 실제 자기 자원의 부재나 물리 반환을 뜻하지 않는다. Raw를 고치거나 부분 inventory로
+교체·재서명하지 않았으며 실제 등록 source/S1/physical/accounting 권위는 모두false다.
+
+### 확인한 구성 결함과 남은 원인 구분
+
+고정 workload는 arm 이전부터 실행 중인 **관측자 자신**에서 호출됐다. 반면 기존 `_InitialWakeTrace`
+및 `rm_dispatch_windows.current_task`는 arm 뒤 실제 initial-wake로 관측한 task/start 세대만 선택하고
+관측자를 새 사용자/task 행으로 채택하지 않는다. 따라서 이 workload 배치는 자기 Root를 기존 원래
+실행 자식의 관측으로 만들 수 없다. 원문 native/task0과 코드의 선택 계약이 이 불일치를 뒷받침한다.
+이는 드라이버/하드웨어/권한 실패라고 판정한 결과가 아니며, **진단 실행 구성의 결함**이다.
+다만 이 v2 generic guard1이 정확히 어느 내부 분기에서 발생했는지는 원문만으로 확정하지 않는다.
+실패한 native/task 결속을 fallback/사후 채택·부분 관측 무시로 수용하지 않는다.
+
+다음 수정은 기존 원래 실행 자식의 initial-wake·current·보유 종료/실패 정리 계약과 고정 workload를
+연결하고 로컬 실패/경쟁/재시작을 검증하는 것이다. 단순 재실행·관측자 행 삽입·PID 번호 재검색·
+새 센서/계정/권한 조건으로 해결하지 않는다. 이 운영자 진단은 적격 전체 backend 대신 요구되는
+새 release gate가 아니다. [첫 배포판 필수 경로](first-release-critical-path.md)를 유지한다.
+
+### 실제 시험·회귀·감사
+
+실제 실행 전 고정4353 repo SHA의 외부 임시2파일 **39수집/39실행/39통과**·117phase·exit0다.
+최초39의38통과/1실패는 동적 compile traceback에 source text를 기대한 TEST 오류였다.
+원래 prefix guard의 AST line을 대조하도록 보정했고 원본/결과를 보존·최종 가산0이다.
+
+이후 같은 원문의 error 형태를 **합성** fixture로 회귀하는 TEST6개를 기존 decoder TEST에 추가했다.
+진단표가 error와 일치해도 chain 거절 유지·counter 불일치의 더 앞선 거절·Raw 불변/권위false를 검사한다.
+실제 원문은 fixture에 복사하지 않았다. 관련6전체파일 **229수집/229실행/229통과(신규6)**·687phase·
+exit0·경고2·pytest109.82초다. 최초229의227통과/2실패는 TEST가 실제 더 앞선 counter 거절 대신
+뒤의 chain 예외를 기대한 오류였다. 제품 검사는 그대로 두고 명시 기대를 보정한 뒤 같은 전체6파일을
+재실행했다. 초기/과거223·33·실제28명령은 이번 통과 수에 가산하지 않는다.
+
+실제28명령/28 exit0에는 exec1과 설정/현재 subject·권한/identity 읽기가 포함된다.
+로컬 두 pytest 묶음과 별도다. 제품/scripts 변경0·TEST1파일 변경이며 ruff/format·diff·문서 검사를 수행한다.
+전체 프로젝트 수집/전수0·새PG0·보존35DB 접근/시작/migrate/신호0이다.
+SQL001..064/uv.lock·원본11/동결45를 대조했다. 감사94참조는
+`/tmp/gp-active64-actual.neiGBLY4/audit-result.json`, SHA256
+`d211f243b48cba63a64cd025999ce2f6dfb97f5e91a106081867cf930379b7e3`이다.
+원래 PID/birth/exit·phase/JUnit·전후 source·전송/승인/terminal·원문 SHA/정리/현재성과 초기 실패를 결속한다.
+
+**다음 P1-O3/R2:** 기존 원래 실행 자식 계약에 맞춘 로컬 수정/실패·경쟁·재시작 검증,
+적격 전체 allocation/backing/위임·FD/VMA/지연/firmware·독립 end/fence와 실제 user/source/S1
+Raw/archive/headACK·유실/재전송/재시작/current·중앙 비영GPU/LWS/지원 다중노드다.
+이어 동일P2 공식 offline/TLS/분리DB·API/CLI/worker 여정/복구→P3/RC·최종전수를 완료한다.
+같은 관측자 직접 실행·ALL/reset 반복·Unknown 우회 없이 **첫 배포판 미완료**다.
+
+## 이전 준비 — 고정 전달물·개발 호스트 내구 원문 인수
 
 2026-10-26 · 기준 `255e032c` · [별도 검증](../evidence/client-storage-active-packet-2026-10-26.json).
 

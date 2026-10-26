@@ -7,6 +7,7 @@ from dataclasses import fields, replace
 
 import pytest
 from gpu_platform_agent import rm_client_storage_decode as m
+from gpu_platform_agent import rm_page_guard_decode as page_guards
 from gpu_platform_agent import runtime_rm_history_capture as history
 from gpu_platform_evidence import runtime_gsp_diagnostic as wire
 from mapping_context_fixtures import material as original39
@@ -59,6 +60,61 @@ def test_one_original_Root_parse_and_producer_rows_do_not_erase_original39(mater
     assert value.original.mapping.original_mmaps is value.original.joint.original
     for obj in (value, storage, value.original):
         assert all(getattr(obj, f.name) is False for f in fields(obj) if not f.init)
+
+
+@pytest.mark.parametrize("resource", [0, 1])
+@pytest.mark.parametrize("count", [1, 2])
+def test_retained_guard_error_is_diagnostic_not_empty_storage_success(material, resource, count):
+    # Regression shape from actual active64: zero probe misses/clean Raw do NOT
+    # forgive a typed page create-entry rejection. Bytes here remain SYNTHETIC;
+    # the actual private response is neither copied into fixtures nor repaired.
+    scope, original = material
+    frames = list(original["frames"])
+    head = bytearray(frames[3 + resource][:64])
+    struct.pack_into("<Q", head, 48, count)
+    frames[3 + resource] = bytes(head) * 2
+    table = bytearray(frames[20 + resource])
+    struct.pack_into("<3Q", table, 14 * 24, count, 0, 0)
+    frames[20 + resource] = bytes(table)
+    raw = dict(original, frames=tuple(frames))
+    saved = deepcopy(raw)
+    report = page_guards.diagnose_native(
+        dict(raw, mode=wire.TASK_LINEAGE_LARGE_MODE, frames=raw["frames"][:20]),
+        raw["frames"][20:22],
+        scope,
+        current=lambda: scope,
+    )
+    row = report["resources"][resource]
+    assert row["original_errors"] == row["errors_accounted"] == count
+    assert row["sites"] == [dict(phase="create-entry", reason="unclassified_guard", count=count)]
+    assert report["typed_chain_rejection_preserved"] is True
+    assert report["physical_release_or_accounting_or_execution_authority"] is False
+    with pytest.raises(ValueError, match="rm-native-resource-chain"):
+        m.decode(raw, scope, current=lambda: scope)
+    assert raw == saved
+
+
+@pytest.mark.parametrize("resource", [0, 1])
+def test_guard_error_without_matching_diagnostic_cannot_be_forgiven(material, resource):
+    scope, original = material
+    frames = list(original["frames"])
+    head = bytearray(frames[3 + resource][:64])
+    struct.pack_into("<Q", head, 48, 1)
+    frames[3 + resource] = bytes(head) * 2
+    raw = dict(original, frames=tuple(frames))
+    saved = deepcopy(raw)
+    with pytest.raises(ValueError):
+        page_guards.diagnose_native(
+            dict(raw, mode=wire.TASK_LINEAGE_LARGE_MODE, frames=raw["frames"][:20]),
+            raw["frames"][20:22],
+            scope,
+            current=lambda: scope,
+        )
+    # Counter/table mismatch rejects in the earlier guard parser, before the
+    # native chain parser. Do not require that later parser to run or relax it.
+    with pytest.raises(ValueError, match="RMDestructorProbeRejected"):
+        m.decode(raw, scope, current=lambda: scope)
+    assert raw == saved
 
 
 @pytest.mark.parametrize("phase", [0, 1, 3, 7])
