@@ -1,4 +1,16 @@
-# v0.829 후속 현재 — 대용량 시험 ID 보정·실제 로컬 DB 종료 검증
+# v0.829 후속 현재 — 잔여5,099 검증 완료·실제 중앙 현재성 재확인
+
+[수정·잔여](release-simplification-revision-plan.md) · [로컬 검증](../evidence/remaining-development-regression-2026-10-27.json) · [실제 GET](../evidence/actual-startup-recheck-2026-10-27.json).
+
+기준cf139f67·고정4367 SHA에서 208모듈의 지정 잔여 **5,099수집/5,099실행/5,099통과**·15,297phase·80묶음 exit0·전체 원래 PID 종료를 확인했다. 각 모듈 전체 실행이라는 뜻은 아니다. 재시작/중복 실행·제품/scripts/TEST 변경0이며 기준60f의13,850개 통과를 합산하지 않는다. 새/tmp PG pidfile·정확한 신규 root에 일치하는 PG 프로세스0·감사1178참조다. 전체31,466은 마지막 전체 수집 수이며 **현재 전체 실행 수용은 아직 아니다**.
+
+느린 pin 경로의 별도 CPU 계측은180초에 의도적으로 중단했다. 실행 파일 재해시와 서명 이력 검증의 반복 비용을 확인했지만 계측 본문 통과0·정식 결과 가산0이다. cProfile 포장의 exit0를 pytest 성공으로 오해하지 않는다. 권한 검사/캐시/물리 권위·새 release gate를 바꾸지 않았다. 종료된 공개 ELF4개/63,583,619byte만 검증 보관본 링크로 전환했고 bytes 복구 경로를 보존했다. 실제 Raw/DB/키/정규native·동결 자료는 옮기지 않았다.
+
+`2026-10-27T07:20:13.536317Z`에 같은 issuer/principal·고정 TLS의 **실제 GET14개**와 대상/권한 metadata16명령을 모두 성공했다. Spark는 Kubernetes Ready/같은 boot지만, 중앙은 Unknown6/held180µC·self charged0·exposure blocked·6 quota GPU2/2·만료 Ready5다. 원래 group ApiAbsent·publisher/link/settlement0·assessment Ineligible/usage·release projection null도 같다. 읽은 값만 전날과 대조했으며 전체 DB 불변 증명·source 등록/host GPU 재검사·실제 물리 반환/S1/정산 수용은 아니다. 원래 임시 tunnel1 종료·감사33참조·변경 요청0이다.
+
+**다음 개발·시험:** 변경 없는 제품코드909/b0cb 후보를 고정해 현재 전체 회귀를 독립 진행한다. 배포수용 RC 판정으로 대신하지 않는다. 실제 [P1-O3/R2 선행](current-node-cohort.md)의 적격 원래 복구 또는 구체 물리 위험 분리와 적법한 현재 실행 scope/Credit/quota가 먼저이며, 원래 source/S1/headACK·유실/재전송·재시작/current·비영GPU/LWS/지원 다중노드→동일P2/P3/RC가 남는다. Ready/새 boot/API404·같은 진단/설치·source 회전·새 프로젝트/임의 해제로 우회하지 않는다. 보존35DB 접근0·SQL64/lock/원본11/동결45/909b0cb 유지·실제 GPU 호출/설치/회계 변경 요청0·**첫 배포판 미완료**다.
+
+# v0.829 후속 이력 — 대용량 시험 ID 보정·실제 로컬 DB 종료 검증
 
 [수정·잔여](release-simplification-revision-plan.md) · [검증](../evidence/bounded-test-identities-2026-10-27.json).
 

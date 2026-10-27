@@ -1,6 +1,16 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
-## v0.829 후속 현재 — 대용량 ID 보정 / 잔여5,099 개발 탐색
+## v0.829 후속 현재 — 잔여5,099 완료 / 전체 회귀·실제 P1 필수 잔여
+
+[현재 결과](../../design/status.md) · [로컬 검증](../../evidence/remaining-development-regression-2026-10-27.json) · [실제 GET](../../evidence/actual-startup-recheck-2026-10-27.json).
+
+지정5,099사례의 개발 탐색은 기준cf139f67·고정4367 SHA에서 수집/실행/통과5,099·15,297phase·80 exit0·원래 프로세스 종료·새/tmp PG 잔여0으로 완료했다. 208모듈 전체 실행이나 최신 전수 성공이 아니며 이전13,850과 계측0은 가산0이다. 제품/scripts/TEST 변경0이다.
+
+**다음 개발·시험:** 변경 없는 제품코드909/b0cb 후보의 현재 전체 회귀를 독립 수행한다. 전체31,466 수집 수를 통과 수로 쓰지 않는다. 실제 P1-O3/R2는10월27일 GET14/metadata16에서도 Unknown6·held180/exposure blocked·quota6범위2/2·만료 Ready5·정산 Ineligible이 유지됐다. 적격 원래 복구 또는 구체 물리 위험 분리와 적법한 현재 scope/tenant Credit/quota가 먼저다. 이후 원래 source/S1/headACK·유실/재전송/재시작/current·실제 비영GPU/LWS/지원 다중노드→동일P2/P3/RC를 수용한다.
+
+Spark Ready/새 boot/API404·진단/설치 반복·source 회전·새 프로젝트/임의 SQL/timeout으로 대신하지 않는다. 실제 source 등록/host GPU/전체 DB 재검증은 이번 범위가 아니다. 보존35DB·SQL64/lock/원본11/동결45/909b0cb 유지·명시 실제 변경 요청0·첫 배포판 미완료다.
+
+## v0.829 후속 이력 — 대용량 ID 보정 / 잔여5,099 개발 탐색
 
 [결과](../../design/status.md) · [수정계획](../../design/release-simplification-revision-plan.md) · [검증](../../evidence/bounded-test-identities-2026-10-27.json).
 

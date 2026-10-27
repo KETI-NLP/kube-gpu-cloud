@@ -1,6 +1,28 @@
 # P1-O3/R2-A — 실제 기동 대상의 전체 소스 cohort 정합
 
-## 현재: 2026-10-26 실제 중앙/boot 선행 차단 재확인
+## 현재: 2026-10-27 GET-only 중앙·Kubernetes boot 재확인
+
+기준 `cf139f67` / 개발 schema064 · [검증](../evidence/actual-startup-recheck-2026-10-27.json).
+
+`2026-10-27T07:20:13.536317Z`에 현재 subject/namespace/API Pod UID·Ready와 고정 TLS를 확인하고
+application GET14·metadata16명령을 모두 성공했다. 같은 issuer/principal의 메모리 자격만 사용했고
+전송 단계에서 GET 외 요청을 거절했다. 원래 임시 loopback tunnel1은 종료했다. API Deployment
+generation23/Pod UID·실행 image907과 Spark node UID/보고된 boot는 이전과 같다. Spark는
+Kubernetes상 Ready이지만 이 metadata가 GPU 물리 반환·재실행 차단을 증명하지는 않는다.
+
+Unknown6/held180µC·self charged0/exposure blocked·6 quota GPU2/2·만료 Ready5,
+ApiAbsent·publisher/link/settlement0·정산 Ineligible/usage·release projection null이 유지된다.
+조회한 공개 상태 값만 전날과 대조했으며 전체 DB snapshot/불변 증명은 수행하지 않았다.
+source 등록/session과 host GPU/driver·설치물은 이번에 다시 검사하지 않았다. 아래 원래4 source의
+등록 boot 정보는10월26일의 이력이지 이번에 새로 확인한 등록 결과가 아니다.
+
+감사33참조·같은4367 SHA·application 변경 요청/host·GPU/source/scope/RBAC·회계 변경 요청0·
+보존35DB 접근0이다. 다음은 적격 원래 복구 또는 실제 물리 위험 분리와 적법한 현재 scope 및
+tenant Credit/quota 보호다. source/만료만 바꾸거나 새 프로젝트로 우회하지 않는다. 이후 실제
+원래 source/S1/headACK·유실/재전송/재시작/current·비영GPU/LWS/다중노드→동일P2/P3/RC다.
+독립적인 로컬 전체 회귀는 병행하며 첫 배포판은 미완료다.
+
+## 이력: 2026-10-26 실제 중앙/boot 선행 차단 재확인
 
 기준 `2fecf7c4` / schema064 · [검증](../evidence/actual-startup-current-blockers-2026-10-26.json).
 아래 10월22일 설치/prefix/boot/현재 API 결과는 당시 이력이다. 최신 소프트웨어 설치는

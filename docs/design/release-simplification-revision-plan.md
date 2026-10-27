@@ -1,6 +1,16 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
-## v0.829 후속 현재 — 입력은 유지하고 시험 식별자만 축소
+## v0.829 후속 현재 — 잔여 개발 탐색 완료 / 전체 회귀와 실제 P1 분리
+
+[현재 결과](status.md) · [로컬](../evidence/remaining-development-regression-2026-10-27.json) · [실제 GET](../evidence/actual-startup-recheck-2026-10-27.json).
+
+고정4367 SHA·지정5,099수집/실행/통과·15,297phase·80 exit0·원래 실행 모두 종료·새/tmp PG 잔여0이다. 이전 소스13,850개와 별도 CPU 계측의0통과는 가산0이며 전체31,466 실행 수용은 아니다. 계측에서 반복 해시/서명 검증 비용을 확인했지만 권한 검사나 새로운 cache/권위/gate를 추가하지 않았다. 제품/scripts/TEST 변경0이다.
+
+현재성은 별도 실제 GET14/metadata16으로 갱신했다. Unknown6/held180·노출 차단·GPU6범위2/2·만료 scope와 적격 정산 증거 부재가 유지된다. Spark Ready/boot와 API 부재는 물리 반환 권위가 아니다. source 등록·host GPU·전체 DB snapshot을 다시 수용했다고 하지 않는다. 임시 tunnel1 종료·명시 변경 요청0이다.
+
+다음은 변경 없는909/b0cb 제품코드 후보의 전체 회귀를 독립 수행한다. 실제 P1 적격 원래 복구/물리 위험 분리·현재 실행 scope와 tenant Credit/quota 보호→실제 source/S1/headACK·유실/재전송/재시작/current·비영GPU/LWS/다중노드→동일P2/P3/RC는 별도 필수다. 선택 성능 기능·같은 실제 진단/설치나 Unknown 우회로 종료를 미루지 않는다. 보존35DB·SQL64/lock/원본11/동결45 유지·실제 source/회계/설치 변경 요청0·첫 배포판 미완료다.
+
+## v0.829 후속 이력 — 입력은 유지하고 시험 식별자만 축소
 
 [결과](status.md) · [검증](../evidence/bounded-test-identities-2026-10-27.json).
 

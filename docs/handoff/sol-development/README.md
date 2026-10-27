@@ -1,6 +1,14 @@
 # GPT-5.6-Sol High 개발 인계서
 
-## v0.829 후속 현재 — 대용량 표시 ID·로컬 DB 종료 회귀
+## v0.829 후속 현재 — 잔여5,099 검증 완료·실제 GET 갱신
+
+[현재 결과·다음 개발/시험](../../design/status.md) · [로컬 검증](../../evidence/remaining-development-regression-2026-10-27.json) · [실제 GET](../../evidence/actual-startup-recheck-2026-10-27.json).
+
+기준cf139f67·고정4367 SHA·지정5,099수집/실행/통과·15,297phase·80 exit0·원래 작업 모두 종료·새/tmp PG 잔여0·감사1178참조다. 이전13,850/계측0은 가산0·전체31,466 실행 수용은 아니다. 실제 GET14/metadata16에서 Unknown6/held180·GPU2/2·만료 scope·정산 Ineligible이 유지됐고 임시 연결도 종료했다. 이 읽기는 GPU/source/S1/정산·전체 DB 불변 증명이 아니다.
+
+다음은 변경 없는909/b0cb 후보의 전체 회귀와 적격 실제P1 선행→source/S1/headACK·비영GPU/LWS/다중노드→동일P2/P3/RC다. 권한 cache/새 gate·제품/TEST 변경0·명시 실제 변경 요청/35DB 접근0·보존자료 유지·첫 배포판 미완료다.
+
+## v0.829 후속 이력 — 대용량 표시 ID·로컬 DB 종료 회귀
 
 [현재 결과·다음 개발/시험](../../design/status.md) · [검증](../../evidence/bounded-test-identities-2026-10-27.json).
 

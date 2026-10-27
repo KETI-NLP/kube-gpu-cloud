@@ -1,6 +1,18 @@
 # 05 — 개발·시험·빌드·증거 기록 실행 안내
 
-## v0.829 후속 현재 — 대용량 ID·새/tmp PG 종료 순서 검증
+## v0.829 후속 현재 — 지정5,099 검증·현재 중앙 GET 별도 감사
+
+[결과·잔여](../../design/status.md) · [로컬](../../evidence/remaining-development-regression-2026-10-27.json) · [실제 GET](../../evidence/actual-startup-recheck-2026-10-27.json).
+
+원래 `/home/san/backup/gpu_platform/regression-bounded-current.mCAqsj60`의 80묶음을 재시작/중복 실행 없이 완료했다. 고정4367 SHA·지정5,099수집/실행/통과·15,297phase·각 exit0·벽시계6001.73초·최저/tmp free3,061,694,464byte다. 208모듈의 선택 사례이지 모두 whole-file 실행이 아니다. 같은 ID·모든 phase·JUnit·원래 PID 종료·새/tmp PG pidfile/정확한 신규 root의 PG 프로세스0·전후 소스를 감사1178참조로 대조했다. 이전13,850을 합산하지 않고 전체31,466 실행 수용은 별도로 남긴다.
+
+180초의 별도 cProfile은 KeyboardInterrupt로 닫았다. 포장 프로세스가 exit0라도 시험 본문 통과0이므로 성공으로 집계하지 않는다. 실행 파일 해시와 서명/현재성 반복 검증의 비용 분포만 기록했고 실제 생산 지연/물리 권위·새 cache/gate로 승격하지 않는다. 진단은 `/home/san/backup/gpu_platform/pin-cpu-profile.3jY3hb7N/profile-summary.json`의17참조이며 정식 통과에 가산0이다.
+
+실제 조회는 `/tmp/gp-actual-refresh.dq8pptAZ`에 따로 보관했다. 현재 subject/namespace/API Pod/노드 UID·Ready/boot와 고정 TLS를 확인하고 application GET14/metadata16명령을 모두 성공했다. GET 외 전송을 차단했고 같은 issuer의 메모리 자격만 사용했다. 원래 tunnel1 종료·감사33참조이며 조회한 상태 값만10월26일과 비교했다. 전체 DB snapshot/불변·source 등록/host GPU/실제 S1/정산 수용이 아니다. GET와 명령 수는 pytest 수에 더하지 않는다.
+
+종료된 공개 ELF4개/63,583,619byte는 검증된 보관본 링크와 copy-back 경로를 남겼다. 실제 Raw/DB/키·정규native/동결 자료는 옮기지 않았다. 다음은 같은 제품코드 후보를 고정한 전체 회귀다. 이미 끝난5,099를 재라벨해 전수 성공으로 쓰지 않으며 실제P1→동일P2/P3/RC는 별도로 남는다. 보존35DB 접근·실제 GPU 호출/명시 변경 요청0·보존자료 유지다.
+
+## v0.829 후속 이력 — 대용량 ID·새/tmp PG 종료 순서 검증
 
 [결과·잔여](../../design/status.md) · [검증](../../evidence/bounded-test-identities-2026-10-27.json).
 
