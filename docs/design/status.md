@@ -1,4 +1,16 @@
-# v0.829 후속 현재 — 로컬 복구 중단·현재 schema 검사 보정
+# v0.829 후속 현재 — 패스워드 없는 로컬 backup·복구 여정 검증
+
+[계약·잔여](release-simplification-revision-plan.md) · [검증](../evidence/local-backup-optional-password-2026-10-27.json).
+
+기존 `_backup`이 password 없는 Unix socket fixture DSN을 capture 전 `KeyError`로 거절하는 것을 재현했다. 해당 lookup 한 곳만 optional로 고쳤다. 명시한 빈 값/비밀번호는 그대로 전달하고 ambient 비밀번호를 만들어 넣지 않는다. 기존 local transport·정확한 snapshot/capture·개인 파일0600/O_EXCL·실패 뒤 덮어쓰기/재시도 거절은 같다. 이름 정규화가 아닌 **그 lookup 한 곳을 되돌린 전체 AST가 기존과 동일**함을 검사했고, 실제 pilot TLS나 역할·권한은 변경하지 않았다.
+
+고정4362 SHA·관련6전체파일 **107수집/107실행/107통과**·321phase·exit0·284.25초·신규3·정적5·감사46참조다. 신규3 안에 각 동시2요청의 한 작성자·capture 실패 뒤 재호출 거절을 포함하며 예비3통과는 가산0이다. 설치된 현재 환경의 API/CLI/worker·기존 중앙 local-simulated 회계→실제 새/tmp PostgreSQL dump/restore→재시작·닫힌 quarantine/disposition gate를 확인했다. **실제 GPU/독립 권위·provider RPO/RTO 또는 전체P2/P3 수용은 아니다.** 직전918은 d6e2d62c의 별도 소스 결과이며 이번107에 합산하지 않는다.
+
+**현재 전체31,466은 수집만 완료했고 최종 전수는 미수용**이다. 종료된 이전 TEST의 공개 ELF 복제본63개/1,046,798,097byte만 workspace의 private 보관소로 해시 검증 후 이동했다. 원래 경로는 보관본 링크이고 bytes 원위치 복사는 가능하지만 원래 inode 권위가 아니다. 실제 원문/DB/키·정식 native 입력/동결자료는 변경하지 않았다.
+
+제품 helper1/TEST1 변경·SQL64/lock/원본11/동결45 유지·보존35DB 접근0·실제 cluster/GPU/source/제품DB/Unknown/Credit/slot/설치·배포 변경0이다. **다음 개발·시험:** 보정한 환경·현재 입력으로 개발 기준 전체 회귀와 공식 offline 산출물을 검증한다. [날짜가 있는 실제 P1 선행](current-node-cohort.md)의 적격 원래 복구 또는 물리 위험 분리·현재 scope→원래 source/S1/headACK/재전송·실제 비영GPU/LWS/다중노드→동일P2/P3/RC·최종 전수는 남는다. 같은 actual64/설치·source 회전 반복이나 Unknown 우회로 대신하지 않으며 **첫 배포판 미완료**다.
+
+# v0.829 후속 이력 — 로컬 복구 중단·현재 schema 검사 보정
 
 [계약·잔여 범위](release-simplification-revision-plan.md) · [검증](../evidence/release-regression-recovery-2026-10-27.json).
 

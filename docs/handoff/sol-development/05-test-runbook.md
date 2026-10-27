@@ -1,6 +1,16 @@
 # 05 — 개발·시험·빌드·증거 기록 실행 안내
 
-## v0.829 후속 현재 — 복구 회귀와 전체 수집의 구분
+## v0.829 후속 현재 — local backup optional password와 실제 로컬 복구
+
+[결과·잔여](../../design/status.md) · [검증](../../evidence/local-backup-optional-password-2026-10-27.json).
+
+고정4362 SHA·관련6전체파일107수집/실행/통과·321phase·exit0·284.25초·경고2·정적5다. helper의 password lookup1곳 외 AST는 같다. 신규3은 absent/empty/explicit 자격에서 각 동시2·capture 실패 뒤 재호출 거절을 포함한다. 예비3과 직전 d6e2d62c의918은 이번 통과 수에 더하지 않는다. 설치된 현재 환경의 API/CLI/worker·기존 local-simulated 회계→실제 새/tmp dump/restore·재시작과 닫힌 quarantine/disposition gate를 검사했다. 실제 pilot/provider/GPU/외부 권위/RPO/RTO 수용이 아니다.
+
+현재 전체31,466은 collect-only/exit0이며 최종 전수 미수용이다. 전수 공간 준비로 종료된 이전 TEST의 공개 ELF 복제본63개/1,046,798,097byte를 `/home/san/backup/gpu_platform/regression-archive.P4dyV5JL`에 해시·private 보관했다. 원위치 링크와 원래 path/identity/SHA manifest가 있고 bytes 복사는 가능하다. 원래 inode/실행 권위로는 취급하지 않는다. 실제 원문·DB·키·정식 native 입력/동결자료는 이동/삭제하지 않았다. 기록은 `/tmp/gp-full-stable.quR09lKF/public-elf-archive-result.json`이다.
+
+다음은 아래 보정한 harness 조건으로 현재 소스의 전체 회귀·공식 offline 산출물 검증이다. 실제 P1 선행과 동일P2/P3/RC는 미완료·보존35DB 접근0·SQL64/lock/원본11/동결45 유지다.
+
+## v0.829 후속 이력 — 복구 회귀와 전체 수집의 구분
 
 [현재 수정·잔여](../../design/status.md) · [증거](../../evidence/release-regression-recovery-2026-10-27.json).
 

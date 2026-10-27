@@ -1,12 +1,83 @@
 """Installed recovery journey preserves synthetic/live and activation boundaries."""
 
 import platform
+from concurrent.futures import ThreadPoolExecutor
 
+import psycopg
 import pytest
 from test_release_pilot_host_journey import _environment
 
+from scripts import release_pilot_recovery_journey as recovery
 from scripts.release_pilot_database_journey import verify_release_pilot_database_journey
 from scripts.release_pilot_recovery_journey import CONTRACT, _validate
+
+
+@pytest.mark.parametrize(
+    "password", [None, "", "TEST-fixture-password"], ids=["absent", "empty", "explicit"]
+)
+def test_local_backup_preserves_explicit_credentials_and_one_attempt(
+    tmp_path, monkeypatch, password
+):
+    monkeypatch.setenv("PGPASSWORD", "TEST-ambient-password-never-copied")
+    socket = tmp_path / "socket"
+    source = recovery._private(
+        tmp_path / "source.dsn",
+        psycopg.conninfo.make_conninfo(
+            host=str(socket), dbname="TEST_fixture", user="postgres", password=password
+        ),
+    )
+    before = source.read_bytes()
+    binaries, staged = object(), []
+
+    class CaptureReached(Exception):
+        pass
+
+    monkeypatch.setattr(recovery, "_fixture_backup_tools", lambda *_: binaries)
+
+    def capture(path, tools, output, **kwargs):
+        assert tools is binaries and output == tmp_path / "database-backup"
+        assert kwargs == {
+            "source_schema_version": 64,
+            "profile": "local",
+            "require_populated_graph": True,
+        }
+        params = psycopg.conninfo.conninfo_to_dict(path.read_text())
+        assert params == {
+            "host": str(socket),
+            "port": "5432",
+            "dbname": "TEST_fixture",
+            "user": "postgres",
+            "sslmode": "disable",
+            **({} if password is None else {"password": password}),
+        }
+        assert path.stat().st_mode & 0o777 == 0o600
+        staged.append(path.read_bytes())
+        raise CaptureReached
+
+    monkeypatch.setattr(recovery, "capture_database_backup", capture)
+
+    def attempt(_):
+        try:
+            recovery._backup(
+                tmp_path,
+                source,
+                "TEST-deployment",
+                64,
+                tmp_path / "tools",
+                socket,
+                require_populated_graph=True,
+            )
+        except CaptureReached:
+            return "capture"
+        except FileExistsError:
+            return "existing"
+
+    with ThreadPoolExecutor(max_workers=2) as pool:
+        assert sorted(pool.map(attempt, range(2))) == ["capture", "existing"]
+    assert len(staged) == 1 and source.read_bytes() == before
+    # A failed capture never rewrites/adopts the staged credential or retries the dump.
+    assert attempt(None) == "existing" and len(staged) == 1
+    assert (tmp_path / "backup-source.dsn").read_bytes() == staged[0]
 
 
 def result_fixture():

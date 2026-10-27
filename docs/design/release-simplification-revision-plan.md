@@ -1,6 +1,16 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
-## v0.829 후속 현재 — 기존 복구 경로의 실패와 검증 환경을 분리
+## v0.829 후속 현재 — 기존 local backup 입력 결함 보정
+
+[검증](../evidence/local-backup-optional-password-2026-10-27.json).
+
+새 백업기나 회계기를 만들지 않았다. 기존 exported snapshot/capture 앞에서 password key를 무조건 요구하던 lookup 한 곳만 보정해 기존 Unix socket fixture를 받는다. explicit empty/password는 유지하고 ambient 자격은 복사하지 않는다. 기존 profile=local과 Unix transport·private/O_EXCL staging·capture 실패 뒤 덮어쓰기/재시도 거절을 그대로 검사한다. 실제 pilot TLS 요구나 정상 복구 gate를 완화한 것이 아니다.
+
+고정4362 SHA·관련6전체파일107수집/실행/통과·321phase·exit0·정적5·감사46참조다. 신규3의 동시2·실패 재호출은 사례 안에 포함·예비3/직전918 가산0이다. installed API/CLI/worker와 기존 local-simulated 회계가 채운 실제 새/tmp DB의 dump/restore·재시작을 검사했고, synthetic 외부 권위와 quarantine/disposition의 닫힌 gate를 유지했다. 실제 GPU·provider/RPO/RTO·지원 수용으로 승격하지 않는다.
+
+전체31,466 수집과 최종 전수 성공은 다르다. 다음은 현재 소스/입력의 개발 기준 전체 회귀와 공식 offline 산출물이다. 원래 P1의 적격 증거/물리 위험 분리와 source/S1·실제 GPU/LWS/다중노드→동일P2/P3/RC 선행·완료 조건은 유지한다. 코드/TEST2파일 외 실제 환경 변경0·35DB 접근0·보존자료 유지·첫 배포판 미완료다.
+
+## v0.829 후속 이력 — 기존 복구 경로의 실패와 검증 환경을 분리
 
 [검증](../evidence/release-regression-recovery-2026-10-27.json) · [시험 조건](../handoff/sol-development/05-test-runbook.md).
 

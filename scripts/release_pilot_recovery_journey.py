@@ -336,7 +336,7 @@ def _backup(
             port=5432,
             dbname=parsed["dbname"],
             user=parsed["user"],
-            password=parsed["password"],
+            password=parsed.get("password"),
             sslmode="disable",
         ),
     )

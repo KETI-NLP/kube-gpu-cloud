@@ -1,6 +1,14 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
-## v0.829 후속 현재 — 기존 복구·schema 검증 보정 / 전수 잔여
+## v0.829 후속 현재 — local backup 입력 보정 / 전체 회귀·실제 P1 잔여
+
+[구현·검증](../../design/status.md) · [증거](../../evidence/local-backup-optional-password-2026-10-27.json).
+
+기존 password 없는 Unix socket backup 거절은 보정했다. 신규3에서 명시 자격 보존·단일 staging·동시2/실패 재호출 거절, 관련6전체파일107수집/실행/통과에서 installed API/CLI/worker·기존 local-simulated 회계·실제 새/tmp dump/restore·재시작·닫힌 gate를 검증했다. 고정4362 SHA·321phase·exit0·정적5·감사46참조·예비3/직전918 가산0이다. 실제 GPU/독립 권위·provider RPO/RTO·전체P2/P3 수용은 아니다.
+
+**다음 개발·시험:** 현재 소스/입력의 전체 회귀와 공식 offline 산출물을 검증한다. 전체31,466 수집만으로 통과를 선언하지 않는다. 실제 P1-O3/R2의 원래 적격 증거/물리 위험 분리·현재 scope 선행과 source/S1/headACK·재전송/재시작·비영GPU/LWS·지원 다중노드→동일P2/P3/RC는 유지한다. 실제 환경/35DB 접근0·SQL64/lock/원본11/동결45·역사 Unknown/Credit/slot 보존이며 첫 배포판 미완료다.
+
+## v0.829 후속 이력 — 기존 복구·schema 검증 보정 / 전수 잔여
 
 [구현·검증](../../design/status.md) · [증거](../../evidence/release-regression-recovery-2026-10-27.json).
 

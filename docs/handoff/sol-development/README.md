@@ -1,6 +1,14 @@
 # GPT-5.6-Sol High 개발 인계서
 
-## v0.829 후속 현재 — 로컬 복구·현재 schema 회귀 보정
+## v0.829 후속 현재 — password 없는 local backup·복구 검증
+
+[현재 결과·다음 개발/시험](../../design/status.md) · [검증](../../evidence/local-backup-optional-password-2026-10-27.json).
+
+기존 local backup helper의 password 없는 Unix socket DSN 거절을 lookup1곳 보정으로 해소했다. explicit 자격·private/O_EXCL·단일 staging·실패 뒤 무재시도와 기존 snapshot/capture를 유지한다. 고정4362 SHA·관련6전체파일107수집/실행/통과·321phase·exit0·신규3·정적5·감사46참조다. 현재 환경의 installed API/CLI/worker→기존 local-simulated 회계→새/tmp PG dump/restore·재시작·닫힌 복구 gate를 검사했다. 실제 GPU/provider/권위·P2/P3 전체 수용은 아니다.
+
+전체31,466은 collect-only이며 최종 전수 미수용이다. 직전918과 예비3은 이번 pass에 가산0·제품 helper1/TEST1만 변경·실제 환경/35DB 접근0·보존자료 유지다. 다음은 현재 입력의 전체 회귀와 공식 offline 산출물, 그리고 적격 실제 P1→동일P2/P3/RC다. 같은 진단·설치나 Unknown 우회는 하지 않으며 첫 배포판 미완료다.
+
+## v0.829 후속 이력 — 로컬 복구·현재 schema 회귀 보정
 
 [현재 결과·다음 개발/시험](../../design/status.md) · [검증](../../evidence/release-regression-recovery-2026-10-27.json).
 
