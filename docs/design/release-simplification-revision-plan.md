@@ -1,6 +1,16 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
-## v0.829 후속 현재 — 보호 API 밖의 TEST 조회 보정 / 탐색 우선순위 유지
+## v0.829 후속 현재 — 개발 탐색 종료 / 인증과 권한 확대를 분리
+
+[최신 결과](status.md) · [개발 검증](../evidence/development-priority-regression-2026-10-27.json) · [실제 현재성 경계](current-node-cohort.md).
+
+기존24,009개 우선목록을 중복 재시작하지 않고 완료했다. 기준86467d3e·고정4370 SHA·24,009수집/실행/통과·72,027phase·392 exit0·정적5·감사5642참조·원래 작업 종료·정확한 새/tmp PG 잔여0이다. 옛 pass는 순서 결정에만 썼고 최신 통과에 가산0이다. 전체31,468 수집2회를 최종 전수 실행으로 바꾸지 않는다.
+
+실제 재조회는 Unauthorized에서 거절됐다. 추가 RBAC 승인·새 관리자 자격이나 인증 우회가 필요한 것으로 해석하지 않는다. 동일 자격의 별도 확인·마지막 첨부의 server/CA/token 일치를 확인했고 GET/tunnel0이다. 만료/철회/Rancher 측 원인은 아직 미확정이며 이전07:20Z 상태는 이력이다. 유효한 같은 개발 클러스터 자격으로 현재 대상/UID/TLS/권한을 다시 확인하는 것이 다음 실제 단계다.
+
+다음 로컬 작업은 후보 고정 전체31,468 회귀다. 실제 적격 원래 복구/물리 위험 분리·현재 scope/tenant Credit/quota→원래 source/S1/headACK·유실/재전송/재시작/current·실제 비영GPU/LWS/다중노드→동일P2/P3/RC는 그대로 필수다. 모든 역사 Unknown 강제 해제·같은 진단/설치 반복·source/새 프로젝트 우회로 대신하지 않는다. 종료된 공개 ELF/파생 cache만 복구 보관해 반복 용량 중단 위험을 줄였으며 권한 검사·제품 gate·회계 경로는 바꾸지 않았다. 제품/scripts/TEST 변경0·SQL64/lock/원본11/동결45/909b0cb·보존35DB 유지·첫 배포판 미완료다.
+
+## v0.829 후속 이력 — 보호 API 밖의 TEST 조회 보정 / 탐색 우선순위 유지
 
 [결과](status.md) · [계약](exited-client-storage-retention.md) · [검증](../evidence/terminal-cas-concurrency-2026-10-27.json).
 

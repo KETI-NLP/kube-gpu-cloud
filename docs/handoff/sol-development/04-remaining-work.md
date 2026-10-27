@@ -1,6 +1,16 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
-## v0.829 후속 현재 — 종료 동시 호출 회귀 수용 / 다음 탐색24,009
+## v0.829 후속 현재 — 개발 우선24,009 완료 / 전수·실제P1 잔여
+
+[최신 결과](../../design/status.md) · [개발 검증](../../evidence/development-priority-regression-2026-10-27.json) · [실제 현재성 경계](../../design/current-node-cohort.md).
+
+기준86467d3e·고정4370 SHA의24,009개 개발 탐색은 수집/실행/통과24,009·72,027phase·392 exit0·정적5·원래 작업 종료·새/tmp PG 잔여0으로 완료했다. 감사5642참조·옛 pass 가산0이다. 전체31,468 수집2회와 최종 전수 통과는 다르다. 같은 우선목록을 미완료 티켓으로 반복하지 않는다.
+
+**다음 로컬 검증:** 후보 소스를 고정해 전체31,468 회귀를 수행한다. **다음 실제P1-O3/R2:** 같은 개발 클러스터에서 인증 가능한 자격으로 대상/UID/TLS/권한을 재확인한다. 현재 재조회는 Unauthorized로 GET0/tunnel0이며 이전07:20Z 상태를 새 관측으로 표시하지 않는다. 더 높은 RBAC·인증 완화·다른 관리자 자격 우회로 해결했다고 하지 않는다.
+
+자격 복구 뒤에도 적격 원래 복구 또는 구체 물리 위험 분리·현재 scope/tenant Credit/quota가 필요하다. 이후 원래 source/S1/headACK·유실/재전송/재시작/current·실제 비영GPU/LWS/지원 다중노드→동일P2 공식 여정/복구→고정P3/RC를 수용한다. 모든 과거 Unknown의 강제 해제가 종료 조건은 아니며 새 프로젝트·timeout/임의 SQL·반복 진단/설치로 우회하지 않는다. 제품/scripts/TEST/실제 변경0·SQL64/lock/원본11/동결45/909b0cb·보존35DB 유지·첫 배포판 미완료다.
+
+## v0.829 후속 이력 — 종료 동시 호출 회귀 수용 / 당시 다음 탐색24,009
 
 [현재 결과](../../design/status.md) · [계약](../../design/exited-client-storage-retention.md) · [검증](../../evidence/terminal-cas-concurrency-2026-10-27.json).
 

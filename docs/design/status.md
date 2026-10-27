@@ -1,4 +1,16 @@
-# v0.829 후속 현재 — 종료 동시 호출 시험의 head 고정·관련162 통과
+# v0.829 후속 현재 — 개발 탐색24,009 완료·실제 재조회 인증 거절
+
+[개발 검증](../evidence/development-priority-regression-2026-10-27.json) · [실제 인증 거절](../evidence/actual-authentication-rejection-2026-10-27.json) · [현재 실제 선행](current-node-cohort.md).
+
+기준 `86467d3e`·고정4370 SHA에서 우선목록 **24,009수집/24,009실행/24,009통과**·72,027phase·392묶음 exit0·실패/오류/skip0·정적5를 확인했다. 원래 supervisor/pytest/launcher 모두 종료했고 정확한 새/tmp PG의 pidfile·프로세스 잔여0이다. 벽시계9090.29초·최저/tmp 여유1,811,312,640byte·감사5642참조다. 이전 소스의7,378/관련162 등은 가산0이다. 독립 전체 수집2회 각각31,468은 본문 실행0이며 **이번24,009를 최종 전수로 승격하지 않는다.** 최초 준비의 옛 JUnit 보조행 KeyError는 계획 단계0본문 실패로 보존했다.
+
+종료된 공개 ELF 복제본84개/1,398,159,624byte는 해시 검증 보관본 링크다. 종료된 TEST의 파생 Go 캐시2개/5,788파일/454,904,812byte도 tar의 모든 멤버 bytes를 독립 대조한 뒤/tmp 중복본만 제거했다. 원복은 bytes 복구이지 원래 inode 권위가 아니다. 공용 Go 캐시의 기존 링크·정규 native 입력·실제 Raw/DB/키·동결 자료는 옮기지 않았다. 보강 감사11참조가 원래 감사5642개·캐시5788파일·실제 인증 감사21참조를 다시 검증했다.
+
+`2026-10-27T13:06:03Z` 감사에서는 같은 kubeconfig의 `auth whoami`가 **Unauthorized**로 거절됐고 동일 자격의 별도 확인도 같았다. application GET0·임시 tunnel0이며 Node/boot·scope/Unknown/Credit/quota를 새로 확인하지 못했다. 마지막 성공한 실제 GET14는 `07:20:13.536317Z`의 이력이다. 마지막 사용자 제공 파일도 같은 server/CA/token이며 추가 자격은 사용하지 않았다. 만료·철회·Rancher 측 원인은 미구분이고, **더 높은 RBAC 권한이 필요하다는 증거가 아니다.** 새 ClusterRole/관리자 자격 우회·인증 완화는 하지 않았다.
+
+**다음 개발·시험:** 현재 후보를 고정한 전체31,468 회귀는 별도 필수다. 실제 단계는 같은 개발 클러스터에서 받아들여지는 자격을 확보해 현재 대상/UID/TLS/권한을 재확인한 뒤 잇는다. 그 자체로 기존 Unknown 보호나 물리 위험이 풀리는 것은 아니다. P1-O3/R2 적격 원래 복구 또는 실제 물리 위험 분리·현재 실행 scope/tenant Credit/quota→원래 source/S1/headACK·유실/재전송/재시작/current·비영GPU/LWS/지원 다중노드→동일P2/P3/RC가 남는다. 모든 과거 Unknown의 강제 해제를 완료 조건으로 삼지 않으며 같은 진단/설치·새 프로젝트/임의 해제로 우회하지 않는다. 제품/scripts/TEST 변경0·SQL64/lock/원본11/동결45/909b0cb 유지·보존35DB 접근/실제 변경 요청0·**첫 배포판 미완료**다.
+
+# v0.829 후속 이력 — 종료 동시 호출 시험의 head 고정·관련162 통과
 
 [계약](exited-client-storage-retention.md) · [검증](../evidence/terminal-cas-concurrency-2026-10-27.json) · [실제 P1 선행](current-node-cohort.md).
 

@@ -1,6 +1,20 @@
 # 05 — 개발·시험·빌드·증거 기록 실행 안내
 
-## v0.829 후속 현재 — 종료 동시 호출 head custody / 5전체파일162
+## v0.829 후속 현재 — 24,009 개발 탐색 종료 감사·인증 실패 분리
+
+[최신 결과](../../design/status.md) · [개발 검증](../../evidence/development-priority-regression-2026-10-27.json) · [실제 인증 거절](../../evidence/actual-authentication-rejection-2026-10-27.json).
+
+원본 `/home/san/backup/gpu_platform/regression-priority-fixed.BiUGjEjp`·기준86467d3e·고정4370 SHA다. 지정24,009 수집/실행/통과·72,027phase·392 exit0·실패/오류/skip0·정적5이며 원래 supervisor/pytest/launcher와 두 collection 작업 모두 종료했다. 전체 수집2회는 각각31,468개·ID/순서 동일·본문0이다. 옛7,378/관련162/집중6을 현재 통과에 더하지 않는다. wall9090.29초·최저/tmp free1,811,312,640byte·정확한 새/tmp PG pidfile/프로세스0·감사5642참조/SHA `2036747d42ee4e8b43422edec064e5e2f2cfc33a611b60aba86e222690b5753b`다.
+
+처음 준비 원본 `/home/san/backup/gpu_platform/regression-priority-current.Y6Bahyh4`의 옛 JUnit 보조행 KeyError는0본문 계획 실패로 보존했다. 보조행은 과거 duration의 순서 결정에서만 제외했고 실제 실패 시험/현재 node ID를 빼지 않았다. 원래 실행은 중복 재시작하지 않았다. fixture child022/private/tmp·고유 임시 이름·원래 open 기록기·current native pair·ambient kube/Docker 차단·offline Go를 유지했다.
+
+공개 ELF84개/1,398,159,624byte는 검증 보관본 링크다. 종료된 TEST 파생 Go 캐시2개/5,788파일/454,904,812byte는 파일별 SHA·tar 전체 멤버를 대조·fsync한 뒤/tmp 중복본만 제거했고 원래 cache 디렉터리는 비워 두었다. tar 원복은 bytes 복구이며 원래 inode 권위가 아니다. 공용 Go cache의 기존 링크·정규 native3개·실제 Raw/DB/키·동결자료는 옮기지 않았다. 보강 감사11참조/SHA `57dcc7e2bf3d40d0a3c77a970664328e7739dba823360b6c6f8e0e3beda00c16`는 원래5642참조·캐시5788파일·인증 감사21참조를 독립 검증했다.
+
+실제 재조회 원본은 `/tmp/gp-current-readonly.dRBsRa3w`다. metadata2명령은 config view exit0/auth whoami exit1이며 동일 자격의 별도 확인도 Unauthorized다. application GET0·tunnel0·원래 reader 종료·변경 요청0이다. 마지막 첨부는 같은 server/CA/token이고 다른 자격은 쓰지 않았다. 로컬 비교 도구의 초기2오류도 보존했으며 pytest 실패 수로 합산하지 않는다. 인증 감사21참조/SHA `f05adb2d8f5e837fba5285985cfacbaae3e6fc13aa3fac85d7f5d8deb33993ea`다. 만료/철회/Rancher 측 원인·더 높은 RBAC 필요를 확정하지 않는다.
+
+다음은 후보 고정 전체31,468 회귀와 유효한 자격 아래 현재 대상을 재검사한 실제P1→동일P2/P3/RC다. 지금24,009를 최종 전수/실제 GPU 수용으로 승격하지 않는다. 이번 제품/scripts/TEST·실제 변경/35DB 접근0·SQL64/lock/원본11/동결45/909b0cb 유지·첫 배포판 미완료다.
+
+## v0.829 후속 이력 — 종료 동시 호출 head custody / 5전체파일162
 
 [결과·잔여](../../design/status.md) · [검증](../../evidence/terminal-cas-concurrency-2026-10-27.json).
 

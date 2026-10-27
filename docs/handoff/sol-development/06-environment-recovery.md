@@ -1,6 +1,16 @@
 # 06 — 환경·보존·실제 시험·장애 복구 인계
 
-## v0.829 후속 현재 — 최신907 중앙4개 CAS·DB149 보존 수용 / 실제 source·GPU 잔여
+## v0.829 후속 현재 — 개발 탐색 종료·실제 인증 거절 / 과거 상태와 구분
+
+[현재 실제 조건](../../design/current-node-cohort.md) · [인증 거절](../../evidence/actual-authentication-rejection-2026-10-27.json) · [개발 검증](../../evidence/development-priority-regression-2026-10-27.json).
+
+10월27일13:06Z 감사에서 기존 kubeconfig의 auth whoami가 Unauthorized로 거절됐고 동일 자격의 별도 확인도 같았다. config view는 로컬 해석 성공일 뿐 인증 성공이 아니다. 마지막 사용자 첨부도 같은 server/CA/token이다. 다른 관리자/host 자격을 찾아 쓰거나 RBAC·인증 설정을 바꾸지 않았다. 만료/철회/Rancher 측 원인은 미구분이며 더 높은 권한 필요를 증명하지 않는다.
+
+이번 application GET/tunnel0·원래 reader 종료다. 아래 실제907/UID/Ready/boot·Unknown/Credit/quota는 이전 성공 조회의 이력이며 새 현재 상태가 아니다. 마지막 성공한 실제 GET14는 `2026-10-27T07:20:13.536317Z`다. 같은 개발 클러스터에서 받아들여지는 자격을 확보한 뒤 대상/UID/TLS/현재 권한을 다시 확인한다. 그 자체로 과거 Unknown·물리 위험·현재 실행 scope 보호가 해제되지 않는다.
+
+독립 로컬24,009 개발 탐색은 기준86467d3e·4370 SHA에서 전부 통과·392 exit0·원래 작업 종료·새/tmp PG 잔여0이다. 전수31,468은 별도 필수다. 공개 ELF 복제본84개와 종료된 파생 Go 캐시2개만 검증 보관했고 bytes 원복 경로를 남겼다. 실제 Raw/DB/키·공용 캐시·정규 native/보존35DB·동결자료는 옮기거나 시작하지 않았다. 실제 GPU/reset/서비스·source/회계·설치 변경0·첫 배포판 미완료다.
+
+## v0.829 후속 이력 — 최신907 중앙4개 CAS·DB149 보존 수용 / 실제 source·GPU 잔여
 
 [실제 전환·보존·새 current·다음 개발/시험](../../design/storage41-central-runtime-rollout.md) · [검증](../../evidence/storage41-central-runtime-rollout-2026-10-25.json).
 

@@ -1,0 +1,91 @@
+{
+  "date": "2026-10-27",
+  "baseline": "86467d3e17ab729468d52a376ea5bab706e4bf9a",
+  "development": "v0.829 follow-up",
+  "schema": "064",
+  "scope": "24,009-case development priority only; not full candidate or actual P1/P2/P3/RC acceptance",
+  "source_files_during_tests": 4370,
+  "source_unchanged_during_tests": true,
+  "product_scripts_tests_changed": 0,
+  "run_root": "/home/san/backup/gpu_platform/regression-priority-fixed.BiUGjEjp",
+  "plan_sha256": "9a9ddc4e487f8a53c618da0de4209baef5b8abe09e8538db39a6d84bd82546ed",
+  "priority": {
+    "planned": 24009,
+    "collected": 24009,
+    "executed": 24009,
+    "passed": 24009,
+    "setup_passed": 24009,
+    "call_passed": 24009,
+    "teardown_passed": 24009,
+    "phases": 72027,
+    "failures_errors_skips": 0,
+    "batches": 392,
+    "workers": 4,
+    "all_batch_exits": 0,
+    "wall_seconds": 9090.286654734984,
+    "minimum_tmp_free_bytes": 1811312640,
+    "stop_kind": null,
+    "prior_source_passes_added": 0,
+    "related_or_focus_passes_added": 0,
+    "all_original_processes_terminal": true,
+    "exact_new_tmp_postmaster_pidfiles": 0,
+    "exact_new_tmp_postgres_processes": 0
+  },
+  "full_collection": {
+    "runs": 2,
+    "per_run": 31468,
+    "ordered_unique_ids_identical": true,
+    "executed": 0,
+    "whole_project_execution_accepted": false
+  },
+  "static_checks": {
+    "passed": 5,
+    "scope": [
+      "Ruff check packages/scripts/tests",
+      "Ruff format check packages/scripts/tests",
+      "mypy all package src directories, not all scripts",
+      "OpenAPI check",
+      "design check"
+    ]
+  },
+  "initial_preparation_failure": {
+    "path": "/home/san/backup/gpu_platform/regression-priority-current.Y6Bahyh4/preparation-failure.json",
+    "sha256": "b983f5e316596c4124663a3f330dbe3c89b40252a668aee55af05bbcaed687f1",
+    "reason": "Old JUnit auxiliary row without classname caused a planning-only KeyError; ignored for old duration scheduling only",
+    "test_bodies_executed": 0,
+    "current_test_ids_or_failures_excluded": false
+  },
+  "audit": {
+    "path": "/home/san/backup/gpu_platform/regression-priority-fixed.BiUGjEjp/terminal-audit.json",
+    "sha256": "2036747d42ee4e8b43422edec064e5e2f2cfc33a611b60aba86e222690b5753b",
+    "references": 5642
+  },
+  "supplemental_audit": {
+    "path": "/home/san/backup/gpu_platform/regression-priority-fixed.BiUGjEjp/supplemental-audit.json",
+    "sha256": "57dcc7e2bf3d40d0a3c77a970664328e7739dba823360b6c6f8e0e3beda00c16",
+    "references": 11,
+    "base_audit_references_reverified": 5642,
+    "actual_auth_references_reverified": 21,
+    "canonical_native_amd64_files_verified": 3
+  },
+  "recoverable_public_artifacts": {
+    "ELF_files": 84,
+    "ELF_bytes": 1398159624,
+    "ELF_original_paths": "verified archive symlinks",
+    "terminated_fixture_Go_caches": 2,
+    "cache_files": 5788,
+    "cache_bytes": 454904812,
+    "cache_original_paths": "left as empty cache directories after verified durable tar archives",
+    "cache_all_tar_members_and_hashes_independently_verified": true,
+    "restore_recovers_bytes_not_original_inode_authority": true,
+    "original_shared_cache_canonical_native_actual_Raw_DB_keys_frozen_moved": false
+  },
+  "native_pair_sha256": "15ad1a112248ad3df33bc3c6512356a26f71f5cfc49eb7b19540f932bd194219",
+  "runtime_payload_909_sha256": "b0cb7807b9e9a7440b5bb133690a237305b4e4135e94758ce8d777718727f467",
+  "runtime_rebuilt_deployed_or_actual_diagnostic_repeated": false,
+  "actual_cluster_GPU_source_DB_Unknown_Credit_slot_operations": 0,
+  "preserved35_DB_access": 0,
+  "SQL64_uv_lock_original11_frozen45_preserved": true,
+  "first_release_complete": false,
+  "next": "Freeze and run the full 31,468-case candidate separately. Actual work needs accepted credentials for the same development cluster, current target/UID/TLS/rights checks, then qualified original recovery or concrete physical-risk separation and lawful scope/tenant Credit/quota before actual source/S1/headACK/loss/retransmission/restart/current, nonzero GPU/LWS/multinode and the same P2/P3/RC. No higher-RBAC inference, repeated diagnostic/install or Unknown bypass."
+}

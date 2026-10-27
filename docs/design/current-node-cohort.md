@@ -1,6 +1,28 @@
 # P1-O3/R2-A — 실제 기동 대상의 전체 소스 cohort 정합
 
-## 현재: 2026-10-27 GET-only 중앙·Kubernetes boot 재확인
+## 현재: 실제 재조회 인증 거절 / 더 높은 RBAC 필요는 미입증
+
+기준 `86467d3e` / 개발 schema064 · [검증](../evidence/actual-authentication-rejection-2026-10-27.json).
+
+`2026-10-27T13:06:03Z` 감사에서 같은 kubeconfig의 `auth whoami`가 Unauthorized로 거절된 것을
+확인했다. 앞선 로컬 config view exit0는 인증 성공이 아니다. 같은 자격의 별도 확인도 Unauthorized이며
+Forbidden/timeout/TLS 거절로 분류되지 않았다. 마지막 사용자 첨부는 같은 server/CA/token이다.
+만료·철회·Rancher 측 원인은 미구분이고 더 높은 RBAC 권한이 필요하다는 증거는 없다.
+새 ClusterRole·관리자 config 탐색·인증 완화 없이 받아들여지는 같은 개발 클러스터 자격이 필요하다.
+
+이번 application GET0·임시 tunnel0·원래 reader 종료·실제 변경 요청0이다. Node Ready/boot,
+scope/Unknown/Credit/quota와 source/host/GPU 상태를 새로 읽지 못했다. 아래07:20Z의 성공한 GET14와
+10월26일 source 등록 결과는 이력이며 현재 상태로 재라벨하지 않는다. 인증 감사21참조와 원문 아닌
+분류 결과만 보존했고 토큰/키/DSN·raw 오류 문자열은 출력·보관하지 않았다.
+
+자격 복구 후 현재 대상/UID/TLS/권한을 재검사한다. 자격이 유효해져도 과거 Unknown·물리 위험과
+현재 실행 scope/tenant Credit/quota 보호가 자동 해제되지 않는다. 적격 원래 복구 또는 실제 물리 위험
+분리→원래 source/S1/headACK·유실/재전송/재시작/current·실제 비영GPU/LWS/지원 다중노드→동일P2/P3/RC가
+남는다. 모든 과거 Unknown의 강제 해제를 완료 조건으로 삼지 않으며 source 회전/새 프로젝트/임의
+해제로 우회하지 않는다. 독립 로컬24,009 개발 탐색은 완료했지만 최종 전수31,468과 실제 수용은 남는다.
+보존35DB 접근·실제 GPU/reset/서비스/source/회계/설치 변경0·첫 배포판 미완료다.
+
+## 이력: 2026-10-27T07:20Z GET-only 중앙·Kubernetes boot 재확인
 
 기준 `cf139f67` / 개발 schema064 · [검증](../evidence/actual-startup-recheck-2026-10-27.json).
 

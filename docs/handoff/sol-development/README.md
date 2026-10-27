@@ -1,6 +1,14 @@
 # GPT-5.6-Sol High 개발 인계서
 
-## v0.829 후속 현재 — 종료 동시 호출 TEST 보정·관련162 수용
+## v0.829 후속 현재 — 개발 우선24,009 수용·실제 인증 거절
+
+[최신 결과·다음 개발/시험](../../design/status.md) · [개발 검증](../../evidence/development-priority-regression-2026-10-27.json) · [실제 인증 거절](../../evidence/actual-authentication-rejection-2026-10-27.json).
+
+기준86467d3e·고정4370 SHA·지정24,009수집/실행/통과·72,027phase·392 exit0·정적5·감사5642참조다. 원래 작업 모두 종료·정확한 새/tmp PG 잔여0이며 옛 소스 pass는 가산0이다. 전체31,468 독립 수집2회는 실행0·최종 전수 수용은 아니다. 종료된 공개 ELF84개와 파생 Go 캐시2개만 복구 가능하게 보관했고 실제 Raw/DB/키·정규 native/공용 캐시·보존자료는 그대로다.
+
+실제 재조회는 같은 kubeconfig의 Unauthorized에서 멈췄다. GET/tunnel0이며 마지막 실제 성공은10월27일07:20Z의 이력이다. 더 높은 RBAC 요구가 아니고 만료/철회/Rancher 측 원인도 미확정이다. 유효한 같은 개발 클러스터 자격으로 현재 대상을 재확인한 뒤 기존 실제P1 선행→source/S1/headACK·비영GPU/LWS/다중노드→동일P2/P3/RC를 잇는다. 후보 고정 전체31,468 회귀도 남는다. 실제 변경/35DB 접근·제품/scripts/TEST 변경0·909b0cb/보존자료 유지·첫 배포판 미완료다.
+
+## v0.829 후속 이력 — 종료 동시 호출 TEST 보정·관련162 수용
 
 [현재 결과·다음 개발/시험](../../design/status.md) · [검증](../../evidence/terminal-cas-concurrency-2026-10-27.json).
 
