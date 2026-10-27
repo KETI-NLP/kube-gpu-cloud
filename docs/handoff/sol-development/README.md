@@ -1,6 +1,14 @@
 # GPT-5.6-Sol High 개발 인계서
 
-## v0.829 후속 현재 — S1 원래 graph 재호출 시험 정합
+## v0.829 후속 현재 — 현재 복구 코드의 공식 offline 입력
+
+[현재 결과·다음 개발/시험](../../design/status.md) · [설치 입력](../../design/observation-control-offline-inputs.md) · [검증](../../evidence/recovery-offline-current-inputs-2026-10-27.json).
+
+기준21e184f7의909/b0cb wheel7·AMD64/ARM64 V6를 별도 생성·보관했다. 고정 native6·의존성/lock을 보존하고 CLI27/import51/복구help3·전체909/cold exec·14거절·캡슐45파일·손상/경쟁/재시작16사례를 검사했다. 고정4364 SHA·관련6전체파일311수집/실행/통과·933phase·exit0·정적5·감사573참조다. 직전626/옛311 가산0·제품/TEST 변경0·실제 host/ARM/GPU/source/DB/배포0이다.
+
+다음은 새 current native pair를 사용한 현재 전체 회귀다. 전체31,466은 아직 collect-only다. 실제 P1 적격 원래 복구/물리 위험 분리·현재 scope→source/S1/ACK·비영GPU/LWS/다중노드→동일P2/P3/RC는 유지한다. 종료된 공개98파일 bytes만 검증 보관·복구 경로를 남겼고 실제 Raw/키/DB/native6/동결자료·보존35DB는 그대로다. 첫 배포판 미완료다.
+
+## v0.829 후속 이력 — S1 원래 graph 재호출 시험 정합
 
 [현재 결과·다음 개발/시험](../../design/status.md) · [검증](../../evidence/s1-retained-graph-regression-2026-10-27.json).
 

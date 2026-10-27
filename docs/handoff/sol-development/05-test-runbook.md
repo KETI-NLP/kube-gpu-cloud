@@ -1,6 +1,16 @@
 # 05 — 개발·시험·빌드·증거 기록 실행 안내
 
-## v0.829 후속 현재 — S1 재호출 graph 정합 / 29파일 병렬 검증
+## v0.829 후속 현재 — current offline 입력·6파일 검증
+
+[결과·잔여](../../design/status.md) · [입력·해시](../../design/observation-control-offline-inputs.md) · [검증](../../evidence/recovery-offline-current-inputs-2026-10-27.json).
+
+고정4364 SHA·관련6전체파일311수집/실행/통과·933phase·exit0·pytest31.77초/parent33.36초·경고2·정적5·감사573참조다. 신규 시험/제품/TEST 변경0이며 직전626/옛311은 합산하지 않는다. wheel7/native6/양 V6·CLI27/import51/복구help3·전체909·cold exec/14거절과 bytes 원복을 검사했다. byte staging 실패/경쟁/재시작16사례(child18, 성공2/예상거절16)는 pytest 수와 별도다. ARM bytes/ELF는 ARM/GPU 실행이나 실제 설치가 아니다.
+
+다음 전체 회귀에는 `/tmp/gp-current-offline.bHAtU3Ym/native/pair-linux-amd64.json`의 새 current pair를 해시로 고정해 사용한다. 옛711233 pair를 현재 입력으로 가정하지 않는다. 전체31,466은 collect-only이며 전수 성공이 아니다. 종료된 공개98파일/1,078,599,739byte를 검증된 보관본 링크로 바꿨고 workspace의 archive manifest와 copy-back으로 bytes 복구가 가능하다. 실제 Raw/키/DB/정규native6·동결자료는 옮기지 않았다.
+
+새PG/보존35DB 접근·실제 cluster/host/GPU/source/Unknown/Credit/slot/배포0·SQL64/lock/원본11/동결45 유지다. 실제 P1 선행→동일P2/P3/RC까지 첫 배포판은 미완료다.
+
+## v0.829 후속 이력 — S1 재호출 graph 정합 / 29파일 병렬 검증
 
 [결과·잔여](../../design/status.md) · [검증](../../evidence/s1-retained-graph-regression-2026-10-27.json).
 

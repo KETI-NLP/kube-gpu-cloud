@@ -1,6 +1,14 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
-## v0.829 후속 현재 — 제품 조건 변경 없는 S1 재호출 시험 보강
+## v0.829 후속 현재 — 보정 코드를 실제 읽는 offline 입력 갱신
+
+[공급·검증](observation-control-offline-inputs.md) · [증거](../evidence/recovery-offline-current-inputs-2026-10-27.json).
+
+기존 설치를 현재 코드라고 재라벨하지 않았다. 새909/b0cb wheel7·V6 양 아키텍처와 전체 staging/새 Python 환경의 CLI27/import51/복구help3를 검증했고 native6/의존성/lock을 보존했다. 실패·경쟁·재시작16사례는 별도이며 새 센서/권위/회계/gate는 없다. source4364 고정·6전체파일311수집/실행/통과·933phase·exit0·정적5·감사573참조·제품/TEST 변경0이다. 직전626/옛311과 전체31,466 collect-only를 이번 통과 수에 합산하지 않는다.
+
+다음은 이 current native pair를 입력으로 현재 전체 회귀다. 실제 원래 적격 복구 또는 물리 위험 분리·현재 scope→source/S1/ACK·실제 비영GPU/LWS/다중노드→동일P2/P3/RC 조건은 같다. 실제 설치/관측 반복으로 우회하지 않는다. 새 private/tmp 검증 공개98파일 bytes만 workspace 보관·복구 경로를 남겼고 실제 Raw/키/DB/정규native·동결자료는 옮기지 않았다. 실제 환경/Unknown/Credit/slot·보존35DB 접근0·첫 배포판 미완료다.
+
+## v0.829 후속 이력 — 제품 조건 변경 없는 S1 재호출 시험 보강
 
 [검증](../evidence/s1-retained-graph-regression-2026-10-27.json).
 

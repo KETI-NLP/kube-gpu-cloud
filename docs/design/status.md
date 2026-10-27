@@ -1,4 +1,14 @@
-# v0.829 후속 현재 — S1 동일 원문 재호출 시험 정합
+# v0.829 후속 현재 — 복구 보정909의 공식 offline 입력 검증
+
+[설치 입력·해시](observation-control-offline-inputs.md) · [검증](../evidence/recovery-offline-current-inputs-2026-10-27.json).
+
+기준21e184f7의909/b0cb 전체를 wheel7·양 아키텍처 V6에 결속했다. 이전711233과 다른 agent3모듈은 앞선 복구/이름 충돌 보정이며 native6 ELF bytes·dependency31·tool161/upstream1409·SQL64/lock은 보존했다. 새 wheel-only 환경의 CLI27/import51/복구help3·전체909 SHA·새 exec import·선언14거절/TEST bytes 원복을 확인했다. 캡슐별45파일과 exclusive staging·손상/절단·경쟁/완료/부분 재시작16사례(child18, 성공2/예상거절16)를 별도로 검증했다. 실제 host/ARM 실행·GPU/source/권위·배포는0이다.
+
+고정4364 SHA·관련6전체파일 **311수집/311실행/311통과**·933phase·exit0·pytest31.77초·경고2·정적5·감사573참조다. 직전626/옛311은 가산0·제품/scripts/TEST 변경0이다. 현재 전체31,466 수집은 최종 전수 수용이 아니다. [새 로컬 delivery](../../.local/release-recovery-offline-b0cb7807b9e9/delivery.json)는0700/0600으로 별도 보관했고 기존 설치/자료를 덮어쓰지 않았다. 종료된 새 공개98파일/1,078,599,739byte만 검증된 workspace 보관본 링크로 전환해 bytes 복구 경로를 남겼다. 원래 inode 권위는 아니며 실제 Raw/DB/키·정규 native6·동결 자료는 이동하지 않았다.
+
+**다음 개발·시험:** 새 current native pair로 현재 개발 기준 전체 회귀를 실행한다. [마지막 실제 P1 선행](current-node-cohort.md)의 적격 원래 복구/물리 위험 분리·현재 scope와 source/S1/headACK·재전송/재시작·실제 비영GPU/LWS/지원 다중노드→동일P2/P3/RC는 유지한다. 현재 캡슐을 실제 설치했다고 하거나 같은 실제 진단/설치 반복으로 대신하지 않는다. 새PG/보존35DB 접근·실제 Unknown/Credit/quota/slot/환경 변경0·원본11/동결45 유지·**첫 배포판 미완료**다.
+
+# v0.829 후속 이력 — S1 동일 원문 재호출 시험 정합
 
 [계약·잔여](release-simplification-revision-plan.md) · [검증](../evidence/s1-retained-graph-regression-2026-10-27.json).
 

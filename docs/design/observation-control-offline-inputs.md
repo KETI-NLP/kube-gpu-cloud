@@ -1,6 +1,36 @@
 # 관측 제어 최신909의 offline 설치 입력
 
-## 현재 — 새 실행 자식의 공식 입력 실제 설치/단회 관측 완료
+## 현재 로컬 입력 — 복구 보정909/b0cb / 실제 설치 아님
+
+2026-10-27 · 기준 `21e184f7` · [검증](../evidence/recovery-offline-current-inputs-2026-10-27.json).
+
+현재909 payload SHA는 `b0cb7807b9e9a7440b5bb133690a237305b4e4135e94758ce8d777718727f467`이다.
+이전711233과 다른 것은 앞선 journal/두 import 이름 보정3개이며 새 wheel7에 결속했다.
+고정 native6 ELF bytes·dependency31·tool161/upstream1409와 uv.lock은 그대로다.
+새 prefix `/var/lib/gpu-platform/runtime-pilot-b0cb7807b9e9a7440b5bb133690a2373`는 캡슐 선언이며
+**실제 host에 생성/설치하지 않았다**. 아래711233의 실제 이력·기존 설치/키/원문을 수정하지 않았다.
+
+| 새 공개 입력 | bytes | SHA256 |
+| --- | ---: | --- |
+| AMD64 V6 inputs.tar | 144107520 | `b4e71737324d1b7436d5daf78b2fd488170463c60b7423a2b6702b76966592d4` |
+| ARM64 V6 inputs.tar | 138639360 | `03570f84c9f27cc57f94ce539f7044af3ea3127fffb04b96e6fe47292f7154c6` |
+
+[새 delivery](../../.local/release-recovery-offline-b0cb7807b9e9/delivery.json)의 일반 파일2개가 정규 전달본이다.
+새 wheel-only Python에서 CLI27/import51/복구help3·전체909 SHA·cold exec·14거절과 TEST bytes 원복을
+검사했고 캡슐별45파일/전체 staging·손상/경쟁/재시작16사례(child18)를 확인했다. ARM은 bytes/ELF
+검증이지 ARM 실행이 아니며 GPU/source/물리·회계 권위도 아니다. 관련6전체파일311수집/실행/통과·
+933phase·exit0·고정4364 SHA·정적5·감사573참조다. 직전626/옛311은 가산0이다.
+
+전수 공간 준비로 종료된 새 공개 캡슐2/TEST복제96, 총1,078,599,739byte의 원래/tmp 경로를
+검증 보관본 링크로 전환했다. copy-back으로 bytes 복구는 가능하나 원래 inode/실행 권위가 아니다.
+일반 파일 전달본과 `/home/san/backup/gpu_platform/offline-public-archive.Lr9eXFed/archive-manifest.json`
+매핑을 사용한다. 실제 Raw/DB/키·정규 native6·동결자료는 이동하지 않았다.
+
+다음은 새 current native pair의 전체 개발 회귀다. 실제 P1 선행·원래 user/source/S1/ACK/재시작·
+비영GPU/LWS/지원 다중노드→동일P2/P3/RC는 남으며 같은 실제 설치/관측 반복으로 대체하지 않는다.
+전체31,466은 수집만·제품/TEST/실제 변경과 보존35DB 접근0·첫 배포판 미완료다.
+
+## 실제 설치 이력 — 새 실행 자식의 공식 입력 실제 설치/단회 관측 완료
 
 2026-10-26 · [실제 ARM 설치/정리](observation-control-arm-inactive-install.md) ·
 [원래 자식 활성64 결과·다음 작업](client-storage-active-window.md) ·

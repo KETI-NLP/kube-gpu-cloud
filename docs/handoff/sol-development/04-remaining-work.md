@@ -1,6 +1,14 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
-## v0.829 후속 현재 — S1 재호출 시험 보강 / 현재 전수·설치물 잔여
+## v0.829 후속 현재 — current offline909/b0cb 수용 / 전수·실제 P1 잔여
+
+[결과](../../design/status.md) · [입력·해시](../../design/observation-control-offline-inputs.md) · [검증](../../evidence/recovery-offline-current-inputs-2026-10-27.json).
+
+현재 wheel7/양 아키텍처 V6와 새 환경의 CLI27/import51/복구help3·전체909·캡슐45파일·실패/경쟁/재시작16사례를 완료했다. 고정4364 SHA·6전체파일311수집/실행/통과·933phase·exit0·정적5·감사573참조·native6/고정 의존성 유지·실제 설치0이다. 직전626/옛311 가산0·제품/TEST/실제 환경/35DB 변경·접근0이다.
+
+**다음 개발·시험:** 새 current native pair로 전체 개발 회귀를 실행한다. 전체31,466 collect-only와 실제 통과를 구분한다. 실제 P1-O3/R2 적격 원래 복구/물리 위험 분리·현재 scope→source/S1/ACK·재전송/재시작·비영GPU/LWS/지원 다중노드→동일P2/P3/RC는 유지한다. 같은 실제 설치/진단·Unknown 우회로 대신하지 않으며 첫 배포판 미완료다.
+
+## v0.829 후속 이력 — S1 재호출 시험 보강 / 현재 전수·설치물 잔여
 
 [구현·검증](../../design/status.md) · [증거](../../evidence/s1-retained-graph-regression-2026-10-27.json).
 
