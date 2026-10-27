@@ -1,12 +1,18 @@
 # P1-O3/R2-A — 실제 기동 대상의 전체 소스 cohort 정합
 
+## 현재 재확인: 10월28일 KST / 동일 자격 Unauthorized
+
+[검증](../evidence/actual-authentication-recheck-2026-10-28.json). 기준9fb10e60·4373파일을 대조했다. UTC10월27일20:33:50의 인증1회는 exit1/Unauthorized이며 마지막 첨부도 같은 server/CA/token이다. endpoint/CA·static token의 로컬 대조 성공은 서버 인증 성공이 아니다. 만료/철회/Rancher 원인은 미확정·더 높은 RBAC 필요 미입증이다. 최초 로컬 첨부 비교의 파일 모드 거절은 네트워크0으로 보존했고 원본 모드/내용 변경0이다.
+
+SelfSubjectReview는 일시적 POST다. 영구 변경0·application GET0·tunnel0·새 pytest0·35DB 접근0이며 아래 Node/boot·중앙 실행/Unknown/Credit/quota 값은 새 현재 상태로 승격하지 않는다. 완료한 로컬31,468을 반복하지 않는다. 같은 개발 클러스터의 받아들여지는 자격→현재 대상/UID/TLS/권한→적격 원래 복구 또는 구체 물리 위험 분리·현재 scope/tenant Credit/quota→실제 원래 source/S1/headACK·유실/재전송/재시작/current·비영GPU/LWS/다중노드→동일P2/P3/RC가 남는다. 같은 거절 자격 재시도·관리자 config 탐색·GPU reset/Unknown 우회는 하지 않는다. 첫 배포판 미완료다.
+
 ## 로컬 검증 갱신: eade442a 전수31,468 / 실제 현재성은 갱신하지 않음
 
 [전수 검증](../evidence/full-development-regression-2026-10-28.json)에서 같은4372 SHA의 원래 exit0 20,738개와 재개10,730개를 중복 없이 수용했다. 용량 중단3묶음은 전부 재실행·중복13통과 제외·고유31,468개/94,404phase·새/tmp PG 잔여0이며 단일 무중단 전수 exit0는 아니다. 다른 소스 pass 가산0·실제 P1/P2/P3/RC 수용0이다. 아래 실제 인증/중앙/boot/source 이력은 이번 로컬 결과로 갱신되지 않는다.
 
 완료한 로컬 전수를 반복하지 않고 유효한 같은 개발 클러스터 자격과 현재 대상/UID/TLS/권한을 먼저 재확인한다. 그 뒤 적격 원래 복구 또는 구체 물리 위험 분리·현재 scope/tenant Credit/quota→원래 source/S1/headACK·유실/재전송/재시작/current·실제 비영GPU/LWS/지원 다중노드→동일P2/P3/RC가 남는다. 로컬 보관본/ACK·Ready·새 boot/404를 물리 반환/fence 권위로 사용하지 않는다. 실제 조회/변경·보존35DB 접근0·첫 배포판 미완료다.
 
-## 현재: 실제 재조회 인증 거절 / 더 높은 RBAC 필요는 미입증
+## 이력: 실제 재조회 인증 거절 / 더 높은 RBAC 필요는 미입증
 
 기준 `86467d3e` / 개발 schema064 · [검증](../evidence/actual-authentication-rejection-2026-10-27.json).
 

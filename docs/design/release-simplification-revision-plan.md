@@ -4,6 +4,8 @@
 
 [최신 결과](status.md) · [전수 검증](../evidence/full-development-regression-2026-10-28.json) · [실제 선행](current-node-cohort.md).
 
+10월28일 KST의 [실제 재확인](../evidence/actual-authentication-recheck-2026-10-28.json)은 같은 자격의 인증1회 Unauthorized다. 로컬 비교 오류는 네트워크0으로 보존·보정했고 영구 변경/application GET/새 pytest0이다. SelfSubjectReview POST와 GET을 구분한다. 더 높은 RBAC 필요나 만료/철회 원인은 미확정이며 받아들여지는 같은 클러스터 자격이 다음 외부 조건이다. 완료한 전수나 같은 거절 자격을 반복해 진척으로 표시하지 않고, 관리자 자격 우회·권한 완화·선택 기능 추가로 대체하지 않는다.
+
 eade442a·4372 SHA에서 고유31,468개/94,404phase·872 exit0묶음의 로컬 검증을 완료했다. 원래 exit0 20,738개와 명시 재개10,730개는 중복0이며, 용량 중단3묶음 전체를 재실행하고 이전 중복13통과를 제외했다. 다른 소스 pass를 승격하지 않았고 단일 무중단 전수 exit0라고 하지 않는다. 전체 수집4회는 본문0·정적5 각 시도·모든 원래 실행 종료·새/tmp PG 잔여0이다.
 
 제품 조건이 아닌 외부 실행기의 Go 파생 캐시 누적이 원인이었다. 공개 Go 작업만 private workspace GOTMPDIR로 분리하고, 큰 캐시 묶음 단독·종료 캐시의 전체 tar/파일 신원 검증·복구 가능한 중복본 제거를 적용했다. 보관기의 실패/경쟁/부분 중단/재시작 합성12검사는 제품 pytest에 더하지 않는다. 원래 중단/기록 부재를 보존하고 용량 기준·current/CAS/권한·원장/Credit·Gap/Unknown 보호는 낮추지 않았다. 새 상태 권위나 회계기·제품 gate는 없다.

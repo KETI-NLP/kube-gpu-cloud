@@ -1,4 +1,14 @@
-# v0.829 후속 현재 — 동일 고정 소스 전수31,468 검증·용량 중단/재개 보존
+# v0.829 후속 현재 — 실제 인증 1회 재확인 / 자격 복구 필요
+
+[실제 확인](../evidence/actual-authentication-recheck-2026-10-28.json) · [P1 선행](current-node-cohort.md).
+
+한국 시간10월28일05:33:50(UTC10월27일20:33:50)에 기준9fb10e60·4373파일을 대조하고 기존 자격으로 인증1회를 수행했다. 고정 endpoint/CA·static token 계약과 마지막 첨부의 server/CA/token 일치는 확인했지만 `auth whoami`는 exit1/Unauthorized다. Forbidden·timeout·TLS 오류가 아니며 만료/철회/Rancher 원인은 미확정·추가 RBAC 필요 미입증이다. 실행기 exit0는 인증 성공이 아니다. 기존 첨부의 파일 모드 때문에 중단한 최초 로컬 비교는 네트워크0으로 보존했고, 첨부는 권한/내용 변경 없이 메모리 비교만 했다.
+
+SelfSubjectReview는 일시적 POST이며 GET-only라고 부르지 않는다. 영구 Kubernetes/host/GPU/DB/source/회계 변경0·application GET0·tunnel0·새 pytest0·보존35DB 접근0이다. 따라서 Node/boot·scope/Unknown/Credit/quota의 현재성은 갱신하지 못했다. 아래 동일 소스 로컬31,468 완료는 반복하지 않았다.
+
+**다음 개발·시험:** 같은 개발 클러스터에서 받아들여지는 자격을 확보한 뒤 대상/UID/TLS/권한을 확인한다. 이어 적격 P1-O3/R2 원래 복구 또는 구체 물리 위험 분리·현재 scope/tenant Credit/quota→원래 source/S1/headACK·유실/재전송/재시작/current·실제 비영GPU/LWS/지원 다중노드→동일 설치P2→P3/RC다. 동일 거절 자격 반복·관리자 자격 우회 탐색·Unknown 임의 해제·반복 GPU reset은 하지 않는다. 독립 로컬 필수 검증은 아래와 같이 완료했으며 인증 복구 없는 실제 수용은 불가능하다. 제품/scripts/TEST·SQL64/lock/원본11/동결45/909b0cb 보존·**첫 배포판 미완료**다.
+
+# v0.829 후속 이력 — 동일 고정 소스 전수31,468 검증·용량 중단/재개 보존
 
 [전수 검증](../evidence/full-development-regression-2026-10-28.json) · [실제 인증 경계](current-node-cohort.md).
 

@@ -4,6 +4,8 @@
 
 [최신 결과](../../design/status.md) · [전수 검증](../../evidence/full-development-regression-2026-10-28.json) · [실제 선행](../../design/current-node-cohort.md).
 
+10월28일 KST의 [같은 자격 인증1회](../../evidence/actual-authentication-recheck-2026-10-28.json)도 Unauthorized다. 실행기 exit0와 내부 인증 exit1을 구분한다. 로컬 endpoint/CA·마지막 첨부 일치는 확인했지만 application GET0·영구 변경0이며 현재 Node/boot/scope/Unknown/Credit/quota는 미조회다. SelfSubjectReview는 일시적 POST다. 추가 RBAC 필요나 만료/철회 원인은 미입증이고 같은 거절 자격을 반복하지 않는다. 최초 첨부 비교의 네트워크0 로컬 거절도 보존했다.
+
 eade442a·4372 SHA의 로컬 고유31,468개/94,404phase 검증은 완료했다. 원래 exit0 20,738+재개10,730·중복0·872 exit0묶음·정적5 각 시도·새/tmp PG 잔여0이다. 용량 중단3묶음 전체 재실행과 중복13통과 제외를 명시하며 단일 무중단 전수로 재라벨하지 않는다. 이 로컬 전수나 이미 끝난24,009 우선목록을 미완료로 반복하지 않는다.
 
 **다음 실제 P1-O3/R2:** 같은 개발 클러스터에서 인증되는 자격으로 현재 대상/UID/TLS/권한을 다시 확인한다. 마지막 인증 거절은 Unauthorized이며 더 높은 RBAC 필요를 증명하지 않는다. 이어 적격 원래 복구 또는 구체 물리 위험 분리와 현재 scope/tenant Credit/quota→원래 source/S1/headACK·유실/재전송/재시작/current·실제 비영GPU/LWS/지원 다중노드→동일P2 공식 여정/복구→P3 배포/장애/복구/RC를 수용한다. 실제 후보 변경/RC에 필요한 최종 검증은 별도다.
