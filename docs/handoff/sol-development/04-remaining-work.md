@@ -1,6 +1,16 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
-## v0.829 후속 현재 — 개발 우선24,009 완료 / 전수·실제P1 잔여
+## v0.829 후속 현재 — 고정 소스 전수 완료 / 실제 P1→동일P2→P3/RC
+
+[최신 결과](../../design/status.md) · [전수 검증](../../evidence/full-development-regression-2026-10-28.json) · [실제 선행](../../design/current-node-cohort.md).
+
+eade442a·4372 SHA의 로컬 고유31,468개/94,404phase 검증은 완료했다. 원래 exit0 20,738+재개10,730·중복0·872 exit0묶음·정적5 각 시도·새/tmp PG 잔여0이다. 용량 중단3묶음 전체 재실행과 중복13통과 제외를 명시하며 단일 무중단 전수로 재라벨하지 않는다. 이 로컬 전수나 이미 끝난24,009 우선목록을 미완료로 반복하지 않는다.
+
+**다음 실제 P1-O3/R2:** 같은 개발 클러스터에서 인증되는 자격으로 현재 대상/UID/TLS/권한을 다시 확인한다. 마지막 인증 거절은 Unauthorized이며 더 높은 RBAC 필요를 증명하지 않는다. 이어 적격 원래 복구 또는 구체 물리 위험 분리와 현재 scope/tenant Credit/quota→원래 source/S1/headACK·유실/재전송/재시작/current·실제 비영GPU/LWS/지원 다중노드→동일P2 공식 여정/복구→P3 배포/장애/복구/RC를 수용한다. 실제 후보 변경/RC에 필요한 최종 검증은 별도다.
+
+새 source로 과거 Gap 소급 증명·Unknown 임의 해제·새 프로젝트 우회·반복 GPU reset/같은 진단은 하지 않는다. 제품/scripts/TEST 변경·실제 환경/회계 변경·35DB 접근0·보존자료/909b0cb 유지·첫 배포판 미완료다.
+
+## v0.829 후속 이력 — 개발 우선24,009 완료 / 전수·실제P1 잔여
 
 [최신 결과](../../design/status.md) · [개발 검증](../../evidence/development-priority-regression-2026-10-27.json) · [실제 현재성 경계](../../design/current-node-cohort.md).
 

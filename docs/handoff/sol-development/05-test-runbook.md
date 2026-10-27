@@ -1,6 +1,20 @@
 # 05 — 개발·시험·빌드·증거 기록 실행 안내
 
-## v0.829 후속 현재 — 24,009 개발 탐색 종료 감사·인증 실패 분리
+## v0.829 후속 현재 — 동일 소스 전수31,468 / 용량 중단·명시 재개 감사
+
+[결과·잔여](../../design/status.md) · [전수 검증](../../evidence/full-development-regression-2026-10-28.json).
+
+원래 실행 `/home/san/backup/gpu_platform/full-regression-current.G71AszKg`와 재개 `/home/san/backup/gpu_platform/full-regression-resume.EtQiyvp4`는 모두 eade442a·4372 SHA다. 첫 실행의/tmp 공간 중단20,870선택/20,751세 단계 통과·657묶음/3 exit2를 덮어쓰지 않았다. 원래 종료·새/tmp PG 잔여0을 감사한 뒤 **exit0 20,738개만** 수용하고 중단3묶음 전체를 포함한10,730개를 명시 재개했다. 재개10,730수집/실행/통과·32,190phase·218 exit0·wall970.76초·최저/tmp free1,972,396,032byte다.
+
+고유31,468개·수용94,404phase·872 exit0묶음·실패/오류/skip0이다. 전체 수집4회 각각31,468은 본문0이며 각 시도의 정적5가 통과했다. 시도별 선택 수 합31,600·원시 세 단계 통과 합31,481은 고유 통과 수가 아니다. 중단 시도의 중복13통과/39phase와 미완료 setup2를 제외했다. 원래 첫 phase 전 KeyboardInterrupt·기록 부재/FileNotFoundError를 제품 실패나 통과로 바꾸지 않는다.
+
+종료 감사3775참조와 통합 감사13,237참조/SHA `58278e5c5c5755bf275981348d4a9cc03fb8b13b06d8eafd451fc6fc1a88dc02`에서 같은 소스·수집 ID·모든 원래 PID 종료·새/tmp PG 잔여0·보관본을 대조했다. 단일 무중단 전수 exit0나 실제 P1/P2/P3/RC 수용은 아니다. 다른 소스24,009/이전 pass 가산0이다.
+
+외부 실행기는 공개 Go 작업 파일만 private workspace GOTMPDIR로 분리한다. DB/test TMPDIR은 새/tmp·child022·고유 임시 이름·기존 기록기·ambient kube/Docker 차단·offline 입력을 유지한다. 캐시 큰 묶음은 단독 실행하고, exit0/원래 PID 종료·같은 소스·정확 root·Go 캐시 파일명/신원 확인 후 tar 전체 멤버 bytes/SHA/mode·fsync를 검증한 뒤 중복본만 제거한다. 실패/경쟁/손상/부분 정리/재시작 합성12검사는 제품 pytest 가산0이다. 원래 실행/계획/도구는 보존하고 자동 재시도·공간 기준 완화는 하지 않는다.
+
+공개 ELF는 첫105/재개11개, 캐시는 첫4/재개5개·총26,046파일/2,047,071,654byte다. bytes는 보관 tar로 복구 가능하지만 원래 inode 권위는 아니다. 실제 Raw/DB/키·공용cache·정규native/동결자료·보존35DB는 이동/시작하지 않았다. 다음은 실제 인증 복구·현재 대상 재검사와 적격P1→동일P2/P3/RC다. 완료한 이 로컬 검증을 반복 티켓으로 남기지 않으며 첫 배포판 미완료다.
+
+## v0.829 후속 이력 — 24,009 개발 탐색 종료 감사·인증 실패 분리
 
 [최신 결과](../../design/status.md) · [개발 검증](../../evidence/development-priority-regression-2026-10-27.json) · [실제 인증 거절](../../evidence/actual-authentication-rejection-2026-10-27.json).
 

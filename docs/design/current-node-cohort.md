@@ -1,5 +1,11 @@
 # P1-O3/R2-A — 실제 기동 대상의 전체 소스 cohort 정합
 
+## 로컬 검증 갱신: eade442a 전수31,468 / 실제 현재성은 갱신하지 않음
+
+[전수 검증](../evidence/full-development-regression-2026-10-28.json)에서 같은4372 SHA의 원래 exit0 20,738개와 재개10,730개를 중복 없이 수용했다. 용량 중단3묶음은 전부 재실행·중복13통과 제외·고유31,468개/94,404phase·새/tmp PG 잔여0이며 단일 무중단 전수 exit0는 아니다. 다른 소스 pass 가산0·실제 P1/P2/P3/RC 수용0이다. 아래 실제 인증/중앙/boot/source 이력은 이번 로컬 결과로 갱신되지 않는다.
+
+완료한 로컬 전수를 반복하지 않고 유효한 같은 개발 클러스터 자격과 현재 대상/UID/TLS/권한을 먼저 재확인한다. 그 뒤 적격 원래 복구 또는 구체 물리 위험 분리·현재 scope/tenant Credit/quota→원래 source/S1/headACK·유실/재전송/재시작/current·실제 비영GPU/LWS/지원 다중노드→동일P2/P3/RC가 남는다. 로컬 보관본/ACK·Ready·새 boot/404를 물리 반환/fence 권위로 사용하지 않는다. 실제 조회/변경·보존35DB 접근0·첫 배포판 미완료다.
+
 ## 현재: 실제 재조회 인증 거절 / 더 높은 RBAC 필요는 미입증
 
 기준 `86467d3e` / 개발 schema064 · [검증](../evidence/actual-authentication-rejection-2026-10-27.json).
@@ -19,7 +25,7 @@ scope/Unknown/Credit/quota와 source/host/GPU 상태를 새로 읽지 못했다.
 현재 실행 scope/tenant Credit/quota 보호가 자동 해제되지 않는다. 적격 원래 복구 또는 실제 물리 위험
 분리→원래 source/S1/headACK·유실/재전송/재시작/current·실제 비영GPU/LWS/지원 다중노드→동일P2/P3/RC가
 남는다. 모든 과거 Unknown의 강제 해제를 완료 조건으로 삼지 않으며 source 회전/새 프로젝트/임의
-해제로 우회하지 않는다. 독립 로컬24,009 개발 탐색은 완료했지만 최종 전수31,468과 실제 수용은 남는다.
+해제로 우회하지 않는다. 로컬 고정 소스31,468 검증은 위와 같이 완료했지만 실제 수용은 남는다.
 보존35DB 접근·실제 GPU/reset/서비스/source/회계/설치 변경0·첫 배포판 미완료다.
 
 ## 이력: 2026-10-27T07:20Z GET-only 중앙·Kubernetes boot 재확인

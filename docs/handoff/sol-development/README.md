@@ -1,6 +1,16 @@
 # GPT-5.6-Sol High 개발 인계서
 
-## v0.829 후속 현재 — 개발 우선24,009 수용·실제 인증 거절
+## v0.829 후속 현재 — 고정 소스 전수31,468 검증 / 실제 P1 잔여
+
+[최신 결과·다음 개발/시험](../../design/status.md) · [전수 검증](../../evidence/full-development-regression-2026-10-28.json).
+
+기준eade442a·고정4372 SHA에서 원래 exit0 20,738개와 재개10,730개가 중복 없이 고유31,468개/94,404phase를 덮는다. 수용872 exit0묶음·정적5 각 시도·통합 감사13,237참조·새/tmp PG 잔여0이다. 첫 용량 중단657묶음/3 exit2와 겹친13통과는 보존·수용에서 제외했다. 단일 무중단 전수 실행은 아니며 다른 소스 pass 가산0이다. collect-only4회 각각31,468개는 본문0이다.
+
+외부 실행기만 GOTMPDIR workspace 분리·큰 캐시 묶음 단독·종료 캐시 검증 보관으로 보완했다. 합성12검사는 제품 pytest0개다. 제품/scripts/TEST·SQL64/lock/원본11/동결45/909b0cb·실제 Raw/DB/키는 그대로다. 공개 보관본은 bytes 복구이지 inode 권위가 아니다.
+
+다음은 유효한 같은 개발 클러스터 자격과 현재 대상 재검사→적격 실제P1 원래 복구/물리 위험 분리·현재 scope/tenant Credit/quota→source/S1/headACK·실제 비영GPU/LWS/다중노드→동일P2/P3/RC다. 완료한 로컬 전수를 과거 다음 작업으로 반복하지 않는다. 실제 인증·GPU 수용/배포·보존35DB 접근0·첫 배포판 미완료다.
+
+## v0.829 후속 이력 — 개발 우선24,009 수용·실제 인증 거절
 
 [최신 결과·다음 개발/시험](../../design/status.md) · [개발 검증](../../evidence/development-priority-regression-2026-10-27.json) · [실제 인증 거절](../../evidence/actual-authentication-rejection-2026-10-27.json).
 

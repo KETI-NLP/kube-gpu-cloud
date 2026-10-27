@@ -1,6 +1,16 @@
 # 06 — 환경·보존·실제 시험·장애 복구 인계
 
-## v0.829 후속 현재 — 개발 탐색 종료·실제 인증 거절 / 과거 상태와 구분
+## v0.829 후속 현재 — 로컬 전수 종료·자원 복구 / 실제 인증은 미복구
+
+[현재 결과](../../design/status.md) · [전수 검증](../../evidence/full-development-regression-2026-10-28.json) · [실제 선행](../../design/current-node-cohort.md).
+
+eade442a·4372 SHA의 로컬 고유31,468개는 원래 exit0 20,738+재개10,730·수용94,404phase·통합 감사13,237참조로 검증했다. 첫/tmp 용량 중단657묶음/3 exit2를 보존했고 원래 실행 모두 종료·새/tmp PG pidfile/프로세스 잔여0이다. 공개 파생 캐시4개의909,809,624byte를 전체 tar 멤버 대조 후 보관·중복본만 제거했지만 정리가 중단보다 늦었음을 기록한다. 재개는 공개 Go 작업만 workspace로 분리하고 종료 캐시를 묶음마다 검증 보관해 기준을 낮추지 않고 완료했다.
+
+공개 ELF116개와 캐시9개는 복구 가능하게 남겼다. 캐시 원래 디렉터리는 비어 있고 tar 추출은 bytes 복구일 뿐 inode/물리 권위가 아니다. 실제 Raw/Gap/DB/키·공용 Go cache·정규native·동결45/원본11/SQL64/lock은 그대로이며 보존35DB를 시작/조회/migrate하지 않았다. 제품/scripts/TEST 변경0이다.
+
+실제 인증은 새로 성공하지 않았다. 마지막 Unauthorized와 이전10월27일07:20Z GET14·907/UID/Ready/boot/Unknown/quota는 서로 다른 시점의 이력이다. 유효한 같은 개발 클러스터 자격→현재 대상/UID/TLS/권한 재검사→적격 원래 복구/물리 위험 분리·현재 scope/tenant 보호→실제P1→동일P2/P3/RC가 남는다. 로컬 통과/공간 복구·새 boot/404로 GPU 반환이나 Unknown 해제를 추정하지 않는다. 실제 변경/GPU reset0·첫 배포판 미완료다.
+
+## v0.829 후속 이력 — 개발 탐색 종료·실제 인증 거절 / 과거 상태와 구분
 
 [현재 실제 조건](../../design/current-node-cohort.md) · [인증 거절](../../evidence/actual-authentication-rejection-2026-10-27.json) · [개발 검증](../../evidence/development-priority-regression-2026-10-27.json).
 

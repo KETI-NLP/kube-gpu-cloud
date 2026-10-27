@@ -1,6 +1,16 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
-## v0.829 후속 현재 — 개발 탐색 종료 / 인증과 권한 확대를 분리
+## v0.829 후속 현재 — 동일 소스 전수 검증 / 반복 용량 중단 원인 보완
+
+[최신 결과](status.md) · [전수 검증](../evidence/full-development-regression-2026-10-28.json) · [실제 선행](current-node-cohort.md).
+
+eade442a·4372 SHA에서 고유31,468개/94,404phase·872 exit0묶음의 로컬 검증을 완료했다. 원래 exit0 20,738개와 명시 재개10,730개는 중복0이며, 용량 중단3묶음 전체를 재실행하고 이전 중복13통과를 제외했다. 다른 소스 pass를 승격하지 않았고 단일 무중단 전수 exit0라고 하지 않는다. 전체 수집4회는 본문0·정적5 각 시도·모든 원래 실행 종료·새/tmp PG 잔여0이다.
+
+제품 조건이 아닌 외부 실행기의 Go 파생 캐시 누적이 원인이었다. 공개 Go 작업만 private workspace GOTMPDIR로 분리하고, 큰 캐시 묶음 단독·종료 캐시의 전체 tar/파일 신원 검증·복구 가능한 중복본 제거를 적용했다. 보관기의 실패/경쟁/부분 중단/재시작 합성12검사는 제품 pytest에 더하지 않는다. 원래 중단/기록 부재를 보존하고 용량 기준·current/CAS/권한·원장/Credit·Gap/Unknown 보호는 낮추지 않았다. 새 상태 권위나 회계기·제품 gate는 없다.
+
+완료한 로컬 전수를 다시 현재 미완료로 반복하지 않는다. 다음은 유효한 같은 개발 클러스터 자격→현재 대상/UID/TLS/권한→적격 P1-O3/R2 복구 또는 구체 물리 위험 분리·현재 scope/tenant Credit/quota→원래 source/S1/headACK·실제 비영GPU/LWS/다중노드→동일P2/P3/RC다. 실제 RC/후보 변경 후 검증은 별도로 수행한다. 동일 진단/설치·새 프로젝트·Unknown 임의 해제로 우회하지 않는다. 제품/scripts/TEST·실제 변경/35DB 접근0·SQL64/lock/원본11/동결45/909b0cb 유지·첫 배포판 미완료다.
+
+## v0.829 후속 이력 — 개발 탐색 종료 / 인증과 권한 확대를 분리
 
 [최신 결과](status.md) · [개발 검증](../evidence/development-priority-regression-2026-10-27.json) · [실제 현재성 경계](current-node-cohort.md).
 
