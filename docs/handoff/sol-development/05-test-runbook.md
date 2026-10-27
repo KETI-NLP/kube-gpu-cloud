@@ -1,6 +1,23 @@
 # 05 — 개발·시험·빌드·증거 기록 실행 안내
 
-## v0.829 후속 현재 — 최신907 중앙4개 CAS·DB149 보존 수용 / 실제 source·GPU 잔여
+## v0.829 후속 현재 — 복구 회귀와 전체 수집의 구분
+
+[현재 수정·잔여](../../design/status.md) · [증거](../../evidence/release-regression-recovery-2026-10-27.json).
+
+고정4361 SHA에서 관련22전체파일918수집/실행/통과·2754phase·exit0·547.97초·경고3·정적5를 확인했다. 전체31,463은 collect-only/exit0이며 최종 전수 성공이 아니다. 초기 전수 시도의 오류·기록기 INTERNALERROR, 초기892의888통과/4 TEST 행 참조 오류와 이전 pass는 가산하지 않는다. 실제 GPU/제품DB/설치·보존35DB 접근0, SQL64/lock/원본11/동결45 유지다.
+
+시험 harness가 제품 조건을 바꾸지 않게 다음을 구분한다.
+
+- 결과 디렉터리는0700·로그0600으로 보호하되, fixture child의 umask는 정상022를 사용한다. 강제077은 명시한0755 디렉터리도0700으로 만들어 rootfs/원래 설치 권한 시험을 다른 입력으로 바꾼다. 제품 검사를 완화하지 않는다.
+- DB와 권한 검증 fixture는 새 private `/tmp`다. 그룹 쓰기 가능한 workspace 상위 경로는 기존 보안 검사가 거절한다. 짧은 경로로 Unix socket 길이도 보존한다.
+- pytest 기본 보존을 사용할 수 있다. 용량 때문에 성공 fixture를 정리할 때에는 같은 프로세스 안 경로가 재사용되지 않게 한다. 삭제 후 같은 이름의 fake NVML `.so`를 만들면 dlopen이 이전 라이브러리를 반환할 수 있다. 이번 기록기는 단조 증가 고유 임시 이름을 사용했다.
+- 기록기는 시험이 모킹할 `Path.open`/`builtins.open`과 분리된 원래 open 참조를 사용한다. 기록기 오류로 중단된 실행은 통과가 아니다. 원래 PID/종료와 모든 phase·JUnit·동일 시험 ID를 함께 검사한다.
+- 실제 자격과 외부 daemon 연결은 전달하지 않는다. 로컬 TLS 서버를 사용하는 kubectl 시험에는 `/usr/local/bin`이 필요하다. KUBECONFIG는 존재하지 않는 경로로 기본 차단하고 시험이 만든 명시적 설정만 사용한다.
+- 소스가 바뀌면 옛 payload pair를 현재 입력으로 가정하지 않는다. 이번 관련 실행은 고정 Go cache와 현재 native TEST 빌드를 사용했고, 기존 실제 설치/옛 pair/원문은 변경하지 않았다.
+
+다음은 기존 password 없는 Unix socket backup helper와 installed populated 회계/복구 여정이다. 로컬 중앙/원문/ACK·복구 성공을 실제 source/물리 반환/권위 또는 P1/P2/P3 전체 수용으로 승격하지 않는다. 마지막 실제 P1 조건은 [날짜가 있는 기록](../../design/current-node-cohort.md)을 참조한다.
+
+## v0.829 후속 실제 수용 이력 — 최신907 중앙4개 CAS·DB149 보존 수용 / 실제 source·GPU 잔여
 
 [실제 전환·보존·새 current·다음 개발/시험](../../design/storage41-central-runtime-rollout.md) · [검증](../../evidence/storage41-central-runtime-rollout-2026-10-25.json).
 

@@ -70,8 +70,11 @@ def test_original_context_COMMIT_before_decode_and_same_Raw_retry(sensor, monkey
     assert not s.last_policy_copy.policy_history.core_controls
     assert not s.last_client_context.complete_Unix_FD_lifetime
     before = list(sensor[1])
+    graph = s.last_control_copies
+    journal_before = s.recorder.journal.state()
     assert s.retain(expected_head="0" * 64) == value and sensor[1] == before
-    assert len(seen) == 2
+    assert len(seen) == 1 and seen[0] is graph and s.last_control_copies is graph
+    assert s.recorder.journal.state() == journal_before
     s.close(reason="Planned", expected_head=s.recorder.journal.state()["head"])
 
 

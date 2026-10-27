@@ -389,6 +389,45 @@ def test_tls_without_password_authentication_cannot_prove_rotated_login():
         )
 
 
+@pytest.mark.parametrize("fault", ["missing", "checksum", "unexpected"])
+def test_native_role_rejects_schema_drift_without_repair(
+    tls, tmp_path, database, database_server, fault
+):
+    with role_route(tls, tmp_path, database, database_server) as (parts, _inputs, kwargs, admin):
+        statement = "SELECT name,checksum FROM public.schema_migrations ORDER BY name"
+        original = admin.execute(statement).fetchall()
+        name, checksum = original[0]["name"], original[0]["checksum"]
+        if fault == "missing":
+            admin.execute("DELETE FROM public.schema_migrations WHERE name=%s", (name,))
+        elif fault == "checksum":
+            admin.execute(
+                "UPDATE public.schema_migrations SET checksum=%s WHERE name=%s", ("0" * 64, name)
+            )
+        else:
+            admin.execute(
+                "INSERT INTO public.schema_migrations VALUES ('999_TEST.sql',%s)", ("0" * 64,)
+            )
+        changed = admin.execute(statement).fetchall()
+        try:
+            assert changed != original
+            with pytest.raises(ValueError, match="CredentialChecksSchemaChanged"):
+                checks.role_positive_and_negative(kwargs, "api", parts[1]._payload)
+            assert admin.execute(statement).fetchall() == changed
+        finally:
+            if fault == "missing":
+                admin.execute(
+                    "INSERT INTO public.schema_migrations VALUES (%s,%s)", (name, checksum)
+                )
+            elif fault == "checksum":
+                admin.execute(
+                    "UPDATE public.schema_migrations SET checksum=%s WHERE name=%s",
+                    (checksum, name),
+                )
+            else:
+                admin.execute("DELETE FROM public.schema_migrations WHERE name='999_TEST.sql'")
+        assert admin.execute(statement).fetchall() == original
+
+
 def test_admin_and_role_routes_match_before_connection(tls, tmp_path):
     parts, inputs, _files = prepared(tls, tmp_path)
     args = args_for(parts, inputs, tmp_path)

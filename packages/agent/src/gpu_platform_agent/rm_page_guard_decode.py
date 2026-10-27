@@ -26,10 +26,10 @@ def diagnose_native(raw, guards, scope, *, current):
 
 
 def _diagnose(raw, guards, scope, *, current, native):
-    from gpu_platform_agent import rm_page_native_sites as sites
+    from gpu_platform_agent import rm_page_native_sites as native_sites
 
     entries, decoder, profile = (
-        (sites.ENTRIES, sites.decode_site, sites.PROFILE)
+        (native_sites.ENTRIES, native_sites.decode_site, native_sites.PROFILE)
         if native
         else (ENTRIES, decode_site, PROFILE)
     )

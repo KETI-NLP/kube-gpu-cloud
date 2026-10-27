@@ -1,6 +1,16 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
-## v0.829 후속 현재 — 실제 착수 전 중앙/boot 선행 차단
+## v0.829 후속 현재 — 기존 복구·schema 검증 보정 / 전수 잔여
+
+[구현·검증](../../design/status.md) · [증거](../../evidence/release-regression-recovery-2026-10-27.json).
+
+agent-local COMMIT 뒤 중단 예외 보존과 기존 역할 checker의 공통 schema064/hash 검증을 고쳤다. import 이름 충돌만 고친 두 모듈은 정규화 AST가 같으며, graph 재사용/drain/legacy 추가2열 null TEST 계약을 보강했다. 고정4361 SHA·관련22전체파일918수집/실행/통과·신규39·2754phase·exit0·정적5·감사338참조다. 초기892의888/4 TEST 오류·전수 환경/기록기 실패는 별도이며 과거 pass를 가산하지 않는다. 현재 전체31,463 수집과 최종 전수 통과는 다르다.
+
+**다음 개발·시험:** 기존 local populated backup helper의 password 없는 Unix socket DSN `KeyError` 보정과 installed API/CLI/worker·기존 회계→민감 dump/restore·닫힌 복구 gate다. 이후 현재 소스의 공식 설치물과 최종 전수를 고정한다. 실제 P1-O3/R2는 마지막 실제 GET24 기록의 적격 원래 증거/물리 위험 분리·현재 scope 선행을 유지하며 source/S1/headACK/재전송·실제 비영GPU/LWS·지원 다중노드→동일P2/P3/RC는 미완료다. 로컬 성공을 실제 수용으로 승격하지 않는다.
+
+SQL64/lock/원본11/동결45·보존35DB 보존, 실제 cluster/GPU/source/제품DB/Unknown/Credit/slot·배포 변경0이며 첫 배포판 미완료다.
+
+## v0.829 후속 이력 — 실제 착수 전 중앙/boot 선행 차단
 
 [원인·순서](../../design/current-node-cohort.md) · [검증](../../evidence/actual-startup-current-blockers-2026-10-26.json).
 

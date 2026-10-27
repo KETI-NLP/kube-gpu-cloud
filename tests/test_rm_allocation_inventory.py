@@ -2,6 +2,8 @@
 
 import struct
 from dataclasses import fields, replace
+from itertools import product
+from types import SimpleNamespace
 
 import pytest
 from gpu_platform_agent import rm_allocation_descriptor_program as p
@@ -12,6 +14,70 @@ from test_rm_dispatch_completion import alloc
 from test_rm_dispatch_windows import VM as NativeVM
 
 ROOT = 101
+
+
+@pytest.mark.parametrize("entry", [False, True])
+@pytest.mark.parametrize("flags", list(product([False, True], repeat=4)))
+def test_descriptor_branches_keep_distinct_signatures_and_copy_precedence(
+    monkeypatch, entry, flags
+):
+    from gpu_platform_agent import (
+        rm_firmware_control_program as firmware,
+    )
+    from gpu_platform_agent import (
+        rm_policy_copy_program as copy,
+    )
+    from gpu_platform_agent import (
+        rm_share_policy_program as share,
+    )
+    from gpu_platform_agent import (
+        rm_unix_registration_program as unix,
+    )
+
+    def ignore(*args, **kwargs):
+        pass
+
+    program = SimpleNamespace(
+        **{
+            name: ignore
+            for name in ("emit", "branch", "map", "address", "read", "constant", "label")
+        }
+    )
+    calls = []
+    active, generations = object(), object()
+
+    def unix_branch(owner, phase, descriptor, *, generations):
+        calls.append(("unix", owner, phase, descriptor, generations))
+
+    monkeypatch.setattr(unix, "descriptor_branch", unix_branch)
+    for name, module in (("firmware", firmware), ("copy", copy), ("share", share)):
+
+        def branch(owner, phase, *, branch_name=name):
+            calls.append((branch_name, owner, phase))
+
+        monkeypatch.setattr(module, "descriptor_branch", branch)
+    registration, control, policy_copy, share_policy = flags
+    p.capture(
+        program,
+        20,
+        entry,
+        unix_registration=registration,
+        firmware_control=control,
+        policy_copy=policy_copy,
+        share_policy=share_policy,
+        active_fd=active,
+        unix_files=generations,
+    )
+    expected = []
+    if registration:
+        expected.append(("unix", program, entry, active, generations))
+    if control:
+        expected.append(("firmware", program, entry))
+    if policy_copy:
+        expected.append(("copy", program, entry))
+    elif share_policy:
+        expected.append(("share", program, entry))
+    assert calls == expected
 
 
 def memory(*, pointer=0, limit=16383, fd=-1, status=0, klass=0x3E):

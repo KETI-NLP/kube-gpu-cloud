@@ -20,6 +20,7 @@ from contextlib import contextmanager
 
 import psycopg
 from gpu_platform.adapters.postgres.database import verify_schema_connection
+from gpu_platform.entrypoints.deployment_config import SCHEMA_VERSION
 from gpu_platform_agent.observation_remote import _LoopbackHTTPSConnection
 from gpu_platform_evidence import digest
 from psycopg import pq
@@ -204,7 +205,11 @@ def role_positive_and_negative(kwargs, role, rotation, *, connector=psycopg.conn
                     ),
                     "CredentialChecksRoleIdentityChanged",
                 )
-                check(verify_schema_connection(connection) == 62, "CredentialChecksSchemaChanged")
+                try:
+                    schema_version = verify_schema_connection(connection)
+                except RuntimeError:
+                    raise ValueError("CredentialChecksSchemaChanged") from None
+                check(schema_version == SCHEMA_VERSION, "CredentialChecksSchemaChanged")
                 acl = connection.execute(
                     "SELECT has_schema_privilege(current_user,'control','USAGE'),"
                     "has_schema_privilege(current_user,'control','CREATE'),"

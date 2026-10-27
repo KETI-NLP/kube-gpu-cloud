@@ -31,21 +31,29 @@ def capture(
     e(0x79, dst=1, src=9, off=56)
     b(0x55, "error", dst=1, imm=0 if entry else 1)
     if unix_registration:
-        from gpu_platform_agent.rm_unix_registration_program import descriptor_branch
+        from gpu_platform_agent.rm_unix_registration_program import (
+            descriptor_branch as unix_descriptor_branch,
+        )
 
-        descriptor_branch(p, entry, active_fd, generations=unix_files)
+        unix_descriptor_branch(p, entry, active_fd, generations=unix_files)
     if firmware_control:
-        from gpu_platform_agent.rm_firmware_control_program import descriptor_branch
+        from gpu_platform_agent.rm_firmware_control_program import (
+            descriptor_branch as firmware_descriptor_branch,
+        )
 
-        descriptor_branch(p, entry)
+        firmware_descriptor_branch(p, entry)
     if policy_copy:
-        from gpu_platform_agent.rm_policy_copy_program import descriptor_branch
+        from gpu_platform_agent.rm_policy_copy_program import (
+            descriptor_branch as copy_descriptor_branch,
+        )
 
-        descriptor_branch(p, entry)
+        copy_descriptor_branch(p, entry)
     elif share_policy:
-        from gpu_platform_agent.rm_share_policy_program import descriptor_branch
+        from gpu_platform_agent.rm_share_policy_program import (
+            descriptor_branch as share_descriptor_branch,
+        )
 
-        descriptor_branch(p, entry)
+        share_descriptor_branch(p, entry)
     for offset in (0, 8, 16):
         e(0x7A, dst=9, off=offset + (0 if entry else 24), imm=0)
     e(0x79, dst=1, src=10, off=-144)

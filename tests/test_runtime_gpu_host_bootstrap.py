@@ -644,6 +644,7 @@ def test_bootstrap_serve_same_frame_order_and_separate_owned_stop(
         def __init__(self, original, declared):
             original.execution = self
             self.closed = False
+            self.drained = False
             events.append("execution.construct")
 
         def start(self):
@@ -652,7 +653,13 @@ def test_bootstrap_serve_same_frame_order_and_separate_owned_stop(
         def status(self):
             return {"TEST_routing": True}
 
+        def drain_observation(self):
+            if not self.drained:
+                events.append("observation.drain")
+                self.drained = True
+
         def close(self):
+            self.drain_observation()
             self.closed = True
             events.append("execution.close")
 
@@ -662,6 +669,8 @@ def test_bootstrap_serve_same_frame_order_and_separate_owned_stop(
     assert runtime.main(["--serve-bootstrap", "/TEST/private.json"]) == 0
     assert "runtime.owned-stop" in events
     if execution_mode:
+        assert events.count("observation.drain") == 1
+        assert events.index("observation.drain") < events.index("execution.close")
         assert (
             events.index("execution.construct")
             < events.index("runtime.start")

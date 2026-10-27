@@ -1,6 +1,16 @@
 # GPT-5.6-Sol High 개발 인계서
 
-## v0.829 후속 현재 — 실제 착수 차단을 먼저 해결
+## v0.829 후속 현재 — 로컬 복구·현재 schema 회귀 보정
+
+[현재 결과·다음 개발/시험](../../design/status.md) · [검증](../../evidence/release-regression-recovery-2026-10-27.json).
+
+기존 agent SQLite의 COMMIT 직후 중단 예외 보존, 기존 역할 검증의 공통 schema064/hash 검사, 두 관측 모듈의 지역 이름 충돌을 고쳤다. 단일 작성자/재개·실패·schema 누락/변조/추가·원래 graph 재사용/관측 drain·SQL063 새 null 대상과 기존 열 보존을 확인했다. 새 회계기·물리/실행 권위·센서/SQL/의존성 변경은 없다.
+
+고정4361 SHA·관련22전체파일918수집/실행/통과·2754phase·exit0·정적5·감사338참조다. **전체31,463은 수집만이며 최종 전수 미수용**이다. 초기 전수의 환경/기록기 실패와 초기892의888통과/4 TEST 행 참조 오류는 보존·최종 가산0이다. 새/tmp PG/TLS/SQLite·CPU/native TEST이며 실제 GPU/제품DB/설치/회계·35DB 접근0·보존자료 유지다.
+
+다음은 기존 local populated backup helper의 password 없는 Unix socket DSN 거절을 보정하고 installed API/CLI/worker·기존 회계·dump/restore·닫힌 gate를 시험하는 일이다. 실제 P1 선행 조건은 아래 마지막 GET24 날짜와 구분해 유지한다. 원래 적격 복구/물리 위험 분리→source/S1/실제 비영GPU·다중노드→동일P2/P3/RC·최종 전수까지 **첫 배포판 미완료**다. 이미 완료한 actual64/설치 반복과 Unknown 우회는 하지 않는다.
+
+## v0.829 후속 이력 — 실제 착수 차단을 먼저 해결
 
 [현재 원인·다음 순서](../../design/current-node-cohort.md) · [검증](../../evidence/actual-startup-current-blockers-2026-10-26.json).
 

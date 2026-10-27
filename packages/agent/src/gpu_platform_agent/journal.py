@@ -170,7 +170,10 @@ class Journal:
             self.c.execute("COMMIT")
             return result
         except BaseException:
-            self.c.execute("ROLLBACK")
+            # COMMIT may finish before an interrupt reaches Python. Preserve
+            # that original failure, without retrying or rolling back no transaction.
+            if self.c.in_transaction:
+                self.c.execute("ROLLBACK")
             raise
 
     def _emit(self, command_id, state):

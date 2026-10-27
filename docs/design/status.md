@@ -1,4 +1,18 @@
-# v0.829 후속 현재 — 실제 중앙 실행 차단·이전 boot source 확인
+# v0.829 후속 현재 — 로컬 복구 중단·현재 schema 검사 보정
+
+[계약·잔여 범위](release-simplification-revision-plan.md) · [검증](../evidence/release-regression-recovery-2026-10-27.json).
+
+agent-local SQLite COMMIT가 끝난 직후 중단되었을 때 불필요한 ROLLBACK 오류가 원래 예외를 가리던 경로를 고쳤다. 활성 트랜잭션만 기존 ROLLBACK하고 재실행/성공 추정은 하지 않는다. 기존 journal·단일 작성자·불변 이력·재개를 사용하며 중앙 usage/release·원장/Credit 경로는 바꾸지 않았다. 역할 검사의 고정 schema062는 기존 정확한 migration/hash 검증과 공통 `SCHEMA_VERSION`을 사용하도록 고쳐 현재064를 수용하고 누락/변조/추가 이력은 거절한다. 물리 권위와 무관한 두 모듈의 지역 import 이름 충돌만 보정했고, 이름 정규화 후 AST 동일성을 검사했다.
+
+고정4361 SHA·관련22전체파일 **918수집/918실행/918통과**·2754phase·exit0·547.97초·신규39·정적5검사 통과·감사338참조다. 로컬 실제 SQLite/새/tmp PostgreSQL/TLS/SCRAM·CPU/native TEST이며 GPU/host/source 양성은 TEST다. 원래 graph 재사용·drain TEST 인터페이스·SQL063 추가 nullable 열의 기댓값도 보강했다. 초기892의888통과/4실패는 새 TEST가 dict row의 키를 값으로 잘못 사용한 원인과 연쇄 영향이며 보존·최종 가산0이다.
+
+**현재 전체31,463은 수집만 완료했고 최종 전수는 미수용이다.** 이전31,460 전수 시도에는 umask077에 따른 fixture 권한 차이, 정리된 경로의 dlopen 재사용, 누락된 kubectl PATH, 옛 payload pair 및 기록기/open 모킹 충돌이 섞였다. 원래 종료/실패를 보존했고 전체 성공으로 바꾸지 않았다. 최종 관련 실행은 private/tmp·정상 fixture umask022·중복 없는 임시 경로·원래 open 참조·현재 native 입력으로 수행했다. 제품 보안 검사를 완화하거나 실패 시험을 제외하지 않았다.
+
+제품4/TEST7파일 변경·SQL64/uv.lock/원본11/동결45 유지·보존35DB 접근0·실제 cluster/GPU/서비스/source/제품DB/Unknown/Credit/slot·배포 변경0이다. 현재 코드가 실제907 image나 기존909 설치물에 배포됐다는 뜻이 아니다.
+
+**다음 개발·시험:** 기존 로컬 populated backup/restore helper의 패스워드 없는 Unix socket DSN `KeyError`를 고치고 설치된 API/CLI/worker→기존 회계→dump/restore·닫힌 복구 gate를 재검증한다. P1 실제 선행 조건은 [마지막 실제 확인](current-node-cohort.md)(2026-10-26 GET24)과 구분해 유지한다. 적격 원래 종료/fence/backing 또는 구체 물리 위험 분리·현재 실행 scope→원래 source/S1/headACK·재전송/재시작→실제 비영GPU/LWS·다중노드→동일P2/P3/RC·최종 전수는 남으며 **첫 배포판 미완료**다.
+
+# v0.829 후속 이력 — 실제 중앙 실행 차단·이전 boot source 확인
 
 [현재 원인·선행 조건](current-node-cohort.md) · [검증](../evidence/actual-startup-current-blockers-2026-10-26.json).
 

@@ -255,7 +255,18 @@ def test_populated_report_history_and_checkpoint_survive_upgrade(postgres, sourc
                 1 if source_schema >= 20 else 0,
             )
             for table, rows in inventory_before.items():
-                assert c.execute(f"SELECT * FROM control.{table}").fetchall() == rows
+                cursor = c.execute(f"SELECT * FROM control.{table}")
+                upgraded = cursor.fetchall()
+                if table == "access_leases":
+                    # SQL063 adds nullable serving targets; every legacy agent
+                    # field stays exact and no serving authority is backfilled.
+                    assert [column.name for column in cursor.description][-2:] == [
+                        "serving_group_id",
+                        "serving_lws_uid",
+                    ]
+                    assert all(row[-2:] == (None, None) for row in upgraded)
+                    upgraded = [row[:-2] for row in upgraded]
+                assert upgraded == rows
             assert c.execute("SELECT count(*) FROM control.inventory_attempt_links").fetchone() == (
                 1 if source_schema >= 21 else 0,
             )

@@ -152,6 +152,7 @@ def test_original_cli_order_and_partial_failure_drain_without_replay(
             events.append("execution.construct")
             original.execution = self
             self.closed = False
+            self.drained = False
             frames.append(self)
             if failure == "constructor":
                 raise ValueError("TEST private credential")
@@ -167,8 +168,14 @@ def test_original_cli_order_and_partial_failure_drain_without_replay(
         def status(self):
             return {"execution_authority_verified": False}
 
+        def drain_observation(self):
+            if not self.drained:
+                events.append("observation.drain")
+                self.drained = True
+
         def close(self):
             if not self.closed:
+                self.drain_observation()
                 events.append("execution.close")
             self.closed = True
 
@@ -187,6 +194,8 @@ def test_original_cli_order_and_partial_failure_drain_without_replay(
         0 if failure is None else 1
     )
     assert len(frames) == len(runtimes) == 1 and frames[0].closed
+    assert events.count("observation.drain") == 1
+    assert events.index("observation.drain") < events.index("execution.close")
     assert events.index("execution.construct") < events.index("execution.close")
     if failure != "constructor":
         assert (

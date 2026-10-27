@@ -1,6 +1,18 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
-## v0.829 후속 현재 — 실행 불가 상태에서 기동/회전을 반복하지 않음
+## v0.829 후속 현재 — 기존 복구 경로의 실패와 검증 환경을 분리
+
+[검증](../evidence/release-regression-recovery-2026-10-27.json) · [시험 조건](../handoff/sol-development/05-test-runbook.md).
+
+중앙 회계기를 추가하지 않았다. agent-local journal은 COMMIT 뒤 이미 닫힌 트랜잭션에 ROLLBACK하지 않고 원래 실패를 호출자에게 돌려준다. COMMIT 전 실패/후 응답 상실, 동시 두 번째 작성자 거절, 같은 이력 재개와 명시적 재전달을 새4사례로 검증했다. 자동 재시도·물리 반환/정산 성공 추정은 없다. 실제 pilot 역할 검증 코드의 숫자062 고정은 기존 migration/hash 검증과 공통 release schema 상수로 바꾸고 누락/동일 개수 checksum 변조/추가 이력의 거절·비수정을 새3사례로 확인했다. 이 증거는 새/tmp의 TLS/SCRAM이며 실제 pilot 역할 변경/수용이 아니다.
+
+두 관측 모듈의 import 이름만 분리해 mypy8오류를 해소했다. 정규화 AST 동일·32개 CPU 분기 조합은 새 지원 profile/센서/권위가 아니다. 과거 TEST의 중복 decode 기대를 원래 graph/원문·journal 불변 검사로, 옛 행 길이 기대를 SQL063 추가 serving 대상2열 null+모든 기존 열 보존 검사로 대체했다. drain TEST 객체도 실제 인터페이스·정리 순서를 검사하도록 보강했다.
+
+고정4361 SHA·관련22전체파일918수집/실행/통과·2754phase·exit0·정적5·감사338참조다. 현재 전체31,463 수집은 전수 통과가 아니다. 초기 full 시도의 fixture/캐시/기록기 문제와 실제 코드/TEST 결함, 초기892의888/4 TEST 오류를 별도 보존했다. 현재 결과에 이전 pass를 가산하지 않는다. SQL64/lock/원본11/동결45/보존35DB·실제 Unknown/Credit/slot과 실제 설치/서비스/source는 그대로다.
+
+다음은 이미 재현한 기존 local backup helper의 password 없는 Unix socket 입력과 실제 로컬 installed 회계/복구 여정이다. 실제 P1 선행 차단은 아래 날짜의 기록이며 새 GET으로 갱신한 것이 아니다. 원래 적격 증거/물리 위험 분리 뒤 source boot/epoch/CAS·실제 user/S1·비영GPU/LWS·다중노드와 동일P2/P3/RC·최종 전수를 완료한다. 같은 실제 진단/설치·source 회전 반복이나 Unknown 임의 해제로 대신하지 않는다. **첫 배포판 미완료**다.
+
+## v0.829 후속 이력 — 실행 불가 상태에서 기동/회전을 반복하지 않음
 
 [실제 원인·선행 조건](current-node-cohort.md) · [검증](../evidence/actual-startup-current-blockers-2026-10-26.json).
 
