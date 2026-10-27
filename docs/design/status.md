@@ -1,4 +1,16 @@
-# v0.829 후속 현재 — joint 재호출 시험 보정·결정적 전체 수집
+# v0.829 후속 현재 — 대용량 시험 ID 보정·실제 로컬 DB 종료 검증
+
+[수정·잔여](release-simplification-revision-plan.md) · [검증](../evidence/bounded-test-identities-2026-10-27.json).
+
+개발 탐색에서 시험 본문은 통과했지만 1MiB 입력이 그대로 표시 ID/`PYTEST_CURRENT_TEST`에 들어가 세션 fixture의 `pg_ctl` 종료를 E2BIG로 막았다. 전체 수집에서 같은 형태의 긴 ID12개를 찾아 TEST11파일의 표시 이름만 `oversized`로 고쳤다. 새 `pytest.param`만 벗긴 AST가 기준과 정확히 같아 대용량 입력·본문·fixture·거절 조건은 보존한다. 제품/scripts 변경0·신규 시험0이다.
+
+고정4366 SHA·관련11전체파일 **572수집/572실행/572통과**·1716phase·3작업 exit0·정적5·감사99참조다. 별도로 기존 권한 철회 시험으로 실제 새/tmp PG를 시작하고 대용량 입력 시험을 마지막에 둔 **2수집/2실행/2통과**·6phase·exit0를 확인했다. 이2개는572에 더하지 않는다(대용량1개 중복). 최초2개 smoke는 PG fixture를 요청하지 않았으므로 DB 수용에서 제외했고, 감사의 누락 파일 오류와 수정된 검사 구성을 보존했다. 독립 전체 수집2회는 각각 **31,466개**·고유 ID/순서 동일·기준 대비 표시 ID12개만 변경이며 최대 ID는16,777,356→32,868byte다. **최종 전체 실행 수용은 아니다.**
+
+기준60f3344f의 탐색 완료는7,295+6,077+478=**13,850개**이며 마지막 재개는512선택/call479통과·teardown1오류에서 원래17프로세스가 모두 종료했다. 부분·중단·이전 소스 결과를 이번572나 최신 전수에 합산하지 않는다. 용량 중단2회와 초기 argv 계획 실패도 보존했다. 파생 Go cache17,585파일/2,062,901,109byte만 workspace에 전체 SHA 대조·복구 가능하게 옮기고 검증된/tmp 중복본을 제거했다. 원래 cache 경로는 링크이며 정상적인 Go 쓰기는 유지한다. 고정 tool/module cache·실제 Raw/DB/키·native 입력은 옮기지 않았고 offline CPU stdlib smoke exit0는 pytest0개다.
+
+**다음 개발·시험:** 표시 ID12개의 명시 매핑으로 남은 **5,099개 개발 탐색**을 잇는다. 기준60f의 완료는 순서 결정에만 사용하며 후보 고정 뒤 최종 전체 회귀는 필수다. 실제 P1의 [마지막 확인된 선행](current-node-cohort.md)→원래 source/S1/headACK·유실/재전송·재시작/current·비영GPU/LWS/지원 다중노드→동일P2/P3/RC도 남는다. 같은 actual64·설치 반복이나 Unknown 우회로 대신하지 않는다. 새/tmp PG 종료·오류 실행의 정확8개 임시 root에 일치하는 PG 프로세스0·보존35DB 접근0·실제 환경/회계/배포 변경0·SQL64/lock/원본11/동결45·현재909/b0cb 유지·**첫 배포판 미완료**다.
+
+# v0.829 후속 이력 — joint 재호출 시험 보정·결정적 전체 수집
 
 [수정·잔여](release-simplification-revision-plan.md) · [검증](../evidence/joint-replay-stable-collection-2026-10-27.json).
 

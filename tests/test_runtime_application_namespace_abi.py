@@ -86,7 +86,9 @@ def test_unsupported_namespace_fails_before_lookup(side, change):
     assert [r.SerializeToString(deterministic=True) for r in requests] == before
 
 
-@pytest.mark.parametrize("bad", [b"", b"\xff", "not-bytes", b"x" * 1048577])
+@pytest.mark.parametrize(
+    "bad", [b"", b"\xff", "not-bytes", pytest.param(b"x" * 1048577, id="oversized")]
+)
 def test_bad_wire_never_becomes_namespace_policy(bad):
     valid = wires()[0].SerializeToString(deterministic=True)
     with pytest.raises(ApplicationNamespaceABIError):

@@ -207,7 +207,7 @@ def test_two_workers_keep_current_on_original_thread_and_no_shared_native_sessio
         b'{"error":null,"error":null}',
         b'{"result":{"physical_or_execution_or_accounting_authority":true}}',
         b'{"error":{"operation":"SECRET","status":2}}',
-        b"!" * 65537,
+        pytest.param(b"!" * 65537, id="oversized"),
     ],
 )
 def test_malformed_child_has_no_result_retry_or_parent_FD_leak(fixture, monkeypatch, reply):

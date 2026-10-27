@@ -104,7 +104,7 @@ def test_wrong_identity_status_or_pid_rejected_without_raw_leak(setup, change, c
         b'{"id":"a","id":"b"}',
         b'{"other":NaN}',
         b'{"other":1e999}',
-        b" " * 65537,
+        pytest.param(b" " * 65537, id="oversized"),
     ],
 )
 def test_bounded_unique_finite_json_required(setup, raw):

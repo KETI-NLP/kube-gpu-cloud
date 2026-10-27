@@ -401,7 +401,7 @@ def test_registry_immutable_and_policy_not_required_for_structure():
         b'{"a":{"b":1,"b":2}}',
         b'{"a":NaN}',
         b"[]",
-        b"{}" + b" " * 262144,
+        pytest.param(b"{}" + b" " * 262144, id="oversized"),
         b"\xff",
         b"{",
     ],

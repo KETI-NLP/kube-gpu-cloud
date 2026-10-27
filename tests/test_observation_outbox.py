@@ -141,7 +141,7 @@ def test_closed_outbox_reports_per_session_durable_head_and_ack_prefix(tmp_path)
         b'{"items":[{"head_sequence":1e999}]}',
         b'{"items":\xff}',
         b'{"items":',
-        b'{"items":[]}' + b" " * HTTP_JSON_LIMIT,
+        pytest.param(b'{"items":[]}' + b" " * HTTP_JSON_LIMIT, id="oversized"),
     ],
 )
 def test_ambiguous_or_oversized_central_response_rejected(raw):
@@ -326,7 +326,7 @@ def test_private_token_path_swap_after_open_cannot_change_read_value(tmp_path, m
     [
         b'{"items":[],"items":[{}]}',
         b'{"items":[{"head_sequence":NaN}]}',
-        b'{"items":[]}' + b" " * HTTP_JSON_LIMIT,
+        pytest.param(b'{"items":[]}' + b" " * HTTP_JSON_LIMIT, id="oversized"),
     ],
 )
 def test_cli_bad_central_head_does_not_upload_or_ack(tmp_path, monkeypatch, raw):

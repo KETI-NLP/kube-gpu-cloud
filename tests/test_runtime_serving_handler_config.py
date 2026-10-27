@@ -117,7 +117,9 @@ def test_arbitrary_install_alias_is_not_added_to_fixed_allowlist(source, handler
         installer.runtime_config_policy(raw, source["kwargs"]["image_reference"], installer.PREFIX)
 
 
-@pytest.mark.parametrize("raw", [None, True, "TOML", b"", b"\xff", b"x" * (1048576 + 1)])
+@pytest.mark.parametrize(
+    "raw", [None, True, "TOML", b"", b"\xff", pytest.param(b"x" * (1048576 + 1), id="oversized")]
+)
 def test_bad_raw_never_becomes_startup_configuration(raw):
     with pytest.raises(DaemonProcessError):
         runtime_handler_config(raw, "/var/lib/gpu-platform/TEST", "gpu-platform-scoped")

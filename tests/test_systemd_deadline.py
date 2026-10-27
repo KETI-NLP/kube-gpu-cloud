@@ -231,7 +231,7 @@ def test_typed_transport_is_strict_not_coerced(signature, data):
         b"[]",
         b"{}",
         b"x",
-        b"x" * 65537,
+        pytest.param(b"x" * 65537, id="oversized"),
     ],
 )
 def test_bad_transport_rejected(raw):

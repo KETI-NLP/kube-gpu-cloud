@@ -56,7 +56,15 @@ def test_wrong_OCI_path_rejected_even_if_new_bytes_hash_is_known(scope, group):
 
 
 @pytest.mark.parametrize(
-    "raw", [b"[]", b"{}", b'{"linux":{},"linux":{}}', b'{"v":NaN}', b"x", b"x" * 1048577]
+    "raw",
+    [
+        b"[]",
+        b"{}",
+        b'{"linux":{},"linux":{}}',
+        b'{"v":NaN}',
+        b"x",
+        pytest.param(b"x" * 1048577, id="oversized"),
+    ],
 )
 def test_invalid_or_duplicate_OCI_spec_rejected(scope, raw):
     value, _ = scope

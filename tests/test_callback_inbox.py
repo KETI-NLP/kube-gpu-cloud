@@ -269,7 +269,9 @@ def test_revoked_registration_preserves_empty_journal_but_denies_effect(inbox_se
         assert inbox.snapshot()["sequence"] == 0
 
 
-@pytest.mark.parametrize("raw", [b"{}", b'{"secret":NaN}', b"null", b"x" * 65537])
+@pytest.mark.parametrize(
+    "raw", [b"{}", b'{"secret":NaN}', b"null", pytest.param(b"x" * 65537, id="oversized")]
+)
 def test_invalid_source_response_quarantines_without_cached_success(inbox_setup, raw):
     path, registration, request = inbox_setup
     source = Source(registration, path.parent)

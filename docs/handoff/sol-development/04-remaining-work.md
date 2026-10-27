@@ -1,6 +1,16 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
-## v0.829 후속 현재 — joint 회귀 보정 / 미완료 개발 탐색 우선
+## v0.829 후속 현재 — 대용량 ID 보정 / 잔여5,099 개발 탐색
+
+[결과](../../design/status.md) · [수정계획](../../design/release-simplification-revision-plan.md) · [검증](../../evidence/bounded-test-identities-2026-10-27.json).
+
+시험 본문이 아닌 자동 표시 ID/환경 변수의 크기가 PG 종료를 E2BIG로 막았다. TEST11파일의 표시 ID12개만 보정·입력/본문/fixture/거절 AST 동일·제품/scripts/신규 시험0이다. 고정4366 SHA·11전체파일572수집/실행/통과·1716phase·3 exit0·정적5·감사99참조다. 실제 새/tmp PG 선행→대용량 사례 마지막의 별도2개도 통과했고572에 가산0이다. 처음2개 CPU-only smoke/감사 오류는 DB 수용에서 제외했다.
+
+전체31,466 독립 수집2회의 고유 ID/순서는 동일·최대32,868byte이며 전체 실행 수용이 아니다. 기준60f의 개발 탐색 완료13,850과 용량 중단2회·마지막call479/teardown1오류·원래 종료를 보존한다. 이를 최신 소스 통과로 합산하지 않는다.
+
+**다음 개발·시험:** 표시 ID12개를 명시 매핑한 잔여5,099개 개발 탐색부터 이어가고 발견 결함을 보정한다. 최종 후보 고정 뒤 전체 회귀는 따로 완료한다. 실제 P1-O3/R2 적격 원래 복구/물리 위험 분리·현재 scope→원래 source/S1/headACK·유실/재전송·재시작/current·비영GPU/LWS/지원 다중노드→동일P2/P3/RC는 필수 잔여다. 같은 actual 진단/설치나 Unknown 우회로 대신하지 않는다. SQL64/lock/원본11/동결45/909b0cb·보존35DB 유지·실제 변경0·첫 배포판 미완료다.
+
+## v0.829 후속 이력 — joint 회귀 보정 / 미완료 개발 탐색 우선
 
 [결과](../../design/status.md) · [수정계획](../../design/release-simplification-revision-plan.md) · [검증](../../evidence/joint-replay-stable-collection-2026-10-27.json).
 

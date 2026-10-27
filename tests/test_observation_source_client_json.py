@@ -14,7 +14,7 @@ from gpu_platform_client.observations import ObservationSourceClient
         b'{"items":[{"sequence":1e999}]}',
         b'{"items":\xff}',
         b'{"items":',
-        b'{"items":[]}' + b" " * 131072,
+        pytest.param(b'{"items":[]}' + b" " * 131072, id="oversized"),
     ],
 )
 def test_source_client_rejects_ambiguous_or_oversized_head(raw):

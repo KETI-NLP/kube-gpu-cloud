@@ -1,6 +1,14 @@
 # GPT-5.6-Sol High 개발 인계서
 
-## v0.829 후속 현재 — joint 재호출 보정·안정된 수집 ID
+## v0.829 후속 현재 — 대용량 표시 ID·로컬 DB 종료 회귀
+
+[현재 결과·다음 개발/시험](../../design/status.md) · [검증](../../evidence/bounded-test-identities-2026-10-27.json).
+
+1MiB 입력의 표시 ID가 `PYTEST_CURRENT_TEST` 환경 한도를 넘어 PG fixture 종료를 막던 문제를 고쳤다. TEST11파일의 ID12개만 변경·대용량 입력/본문/fixture/거절 조건은 정규화 AST 동일·제품/scripts/신규 시험0이다. 고정4366 SHA·관련11전체파일572수집/실행/통과·1716phase·3 exit0·정적5·감사99참조다. 실제 새/tmp PG를 먼저 시작한 별도 종료 순서2개도 통과했으며572에 더하지 않는다. 초기 CPU-only2개/감사 오류는 별도 보존·DB 수용 아님이다.
+
+독립 전체 수집2회 각각31,466·ID/순서 동일·최대32,868byte지만 최종 전수는 미수용이다. 기준60f 탐색13,850개 완료·용량 중단2회/teardown1오류를 보존하고 새 소스 pass에 가산하지 않는다. 다음은 표시 ID 매핑을 통한 잔여5,099개 개발 탐색, 최종 후보 전체 회귀, 적격 실제P1→동일P2/P3/RC다. 파생 cache만 검증 보관·원래 경로 링크로 옮겼고 실제 Raw/DB/키/native·보존35DB/보존자료/Unknown/Credit/slot은 그대로다. 첫 배포판 미완료다.
+
+## v0.829 후속 이력 — joint 재호출 보정·안정된 수집 ID
 
 [현재 결과·다음 개발/시험](../../design/status.md) · [검증](../../evidence/joint-replay-stable-collection-2026-10-27.json).
 

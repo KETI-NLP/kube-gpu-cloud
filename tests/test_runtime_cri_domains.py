@@ -222,7 +222,7 @@ def test_large_ordinary_primary_unknown_fields_preserved_but_not_scope_approval(
         ("/debug.Service/Run", b""),
         (R + "StartContainer", b"\xff"),
         (R + "StartContainer", b"\x08\x01"),
-        (R + "StartContainer", b"x" * (policy.MAX_PRIMARY_WIRE + 1)),
+        pytest.param(R + "StartContainer", b"x" * (policy.MAX_PRIMARY_WIRE + 1), id="oversized"),
     ],
 )
 def test_invalid_service_wire_or_ambiguous_identity_fails_closed(scope, method, wire):

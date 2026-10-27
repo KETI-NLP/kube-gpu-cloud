@@ -1,6 +1,20 @@
 # 05 — 개발·시험·빌드·증거 기록 실행 안내
 
-## v0.829 후속 현재 — joint 재호출·결정적 수집 / 8전체파일
+## v0.829 후속 현재 — 대용량 ID·새/tmp PG 종료 순서 검증
+
+[결과·잔여](../../design/status.md) · [검증](../../evidence/bounded-test-identities-2026-10-27.json).
+
+대용량 bytes를 pytest 자동 표시 ID로 쓰면 `PYTEST_CURRENT_TEST`가 OS의 단일 환경 항목 한도를 넘는다. 본문에서 subprocess를 쓰지 않아도 마지막 사례에 연결된 세션 fixture의 `pg_ctl` 종료가 E2BIG로 실패할 수 있다. 입력을 줄이거나 환경/제품 권한 검사를 완화하지 말고 해당 값만 `pytest.param(원래_값, id="oversized")`로 표시한다. 이번11파일12개는 새 포장만 벗긴 전체 AST가 기준과 정확히 같다.
+
+고정4366 SHA·관련11전체파일 **572수집/실행/통과**·1716phase·3 exit0, 작업별231/305/36·pytest38.24/11.77/10.50초·각 경고2다. 별도 기존 h 기반 권한 철회 사례→대용량 raw 사례 순서의 **2수집/실행/통과**·6phase·5.64초·exit0는 실제 새/tmp PG의 setup/finalizer·종료 후 pidfile0을 확인했다. 이2개는572에 더하지 않는다(1개 중복). 최초2개 smoke는 CPU/custody만 요청했고 감사가 fixture 기록 부재를 발견했다. 초기 통과는 DB 수용으로 집계하지 않고 오류/후속 검사를 보존했다.
+
+독립 전체 수집2회 각각31,466·고유 ID/순서 동일·기준 대비 ID12개 외 변경0·최대16,777,356→32,868byte다. 최종 전수는 아니다. 기준60f 탐색13,850개 완료와 마지막512선택/call479통과·teardown1오류/원래17프로세스 종료를 보존하며 새 소스 수용에 가산0이다. 원본은 `/tmp/gp-bounded-ids.Ibj2CZin`, 중단 감사는 `/home/san/backup/gpu_platform/regression-batch-resume.gklK2SRk/stopped-audit.json`이다.
+
+용량 한계로 중단했던 원래 실행을 모두 종료한 뒤 파생 Go cache17,585파일/2,062,901,109byte를 workspace에 파일별 해시 대조·fsync 보관했다. 검증된/tmp 중복본만 제거하고 원래 경로 `/tmp/gp652.ZWnY7bx4/go-build`는 보관본 링크로 유지한다. 정상 cache 쓰기는 허용되며 불변 권위가 아니다. copy-back은 bytes 복구이지 원래 inode 권위 복구가 아니다. 실제 Raw/DB/키·고정 tool/module cache·정규native/동결 자료는 옮기지 않았다. 종료된 새 공개 ELF6개/111,679,931byte도 검증된 보관본 링크이며 실제 원문이 아니다. Go offline CPU stdlib smoke exit0는 pytest0개다.
+
+새 fixture는 private/tmp·child022·원래 open 기록기·고유 임시 이름·current native pair를 사용하고 GOPROXY/GOSUMDB off·GOTOOLCHAIN local·ambient KUBECONFIG/Docker 차단을 유지한다. 오류 실행의 정확8개 신규 root에 해당하는 PG 프로세스0이며 보존35DB 접근0이다. 다음은 명시 ID 매핑으로 잔여5,099개 개발 탐색→최종 후보 전체 회귀, 실제 적격P1→동일P2/P3/RC다. 제품/scripts/실제 변경0·보존자료 유지·첫 배포판 미완료다.
+
+## v0.829 후속 이력 — joint 재호출·결정적 수집 / 8전체파일
 
 [결과·잔여](../../design/status.md) · [검증](../../evidence/joint-replay-stable-collection-2026-10-27.json).
 
