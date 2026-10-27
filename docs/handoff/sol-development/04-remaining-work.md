@@ -1,6 +1,14 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
-## v0.829 후속 현재 — current offline909/b0cb 수용 / 전수·실제 P1 잔여
+## v0.829 후속 현재 — joint 회귀 보정 / 미완료 개발 탐색 우선
+
+[결과](../../design/status.md) · [수정계획](../../design/release-simplification-revision-plan.md) · [검증](../../evidence/joint-replay-stable-collection-2026-10-27.json).
+
+joint TEST의 낡은 중복 decode 기대2함수와 무작위 UUID11개 표시 ID를 보정했다. 제품/scripts/입력 값·거절/fixture 변경0·TEST6·신규0·고정4365 SHA·관련8전체파일466수집/실행/통과·1398phase·4 exit0·정적5다. 독립 전체 수집2회 각각31,466개가 순서와 고유 ID까지 동일하다. 직전 전수12,566 call통과/1실패와 중간/도구 준비 결과는 가산0·최종 전수 미수용이다.
+
+**다음 개발·시험:** 미완료573전체파일·18,949사례부터 개발 탐색을 이어간다. 이전 소스의 완료 파일은 순서 결정에만 사용하고 후보 고정 뒤 전체 회귀 수용은 따로 완료한다. 실제 P1-O3/R2의 적격 원래 복구/물리 위험 분리·현재 scope→원래 source/S1/headACK·재전송/재시작/current·비영GPU/LWS/지원 다중노드→동일P2/P3/RC도 남는다. 동일 actual 진단/설치나 Unknown 우회로 대신하지 않는다. 현재909/b0cb/SQL64/lock/원본11/동결45 유지·실제 환경/보존35DB 접근0·첫 배포판 미완료다.
+
+## v0.829 후속 이력 — current offline909/b0cb 수용 / 전수·실제 P1 잔여
 
 [결과](../../design/status.md) · [입력·해시](../../design/observation-control-offline-inputs.md) · [검증](../../evidence/recovery-offline-current-inputs-2026-10-27.json).
 

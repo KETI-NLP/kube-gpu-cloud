@@ -31,6 +31,7 @@ from test_runtime_gsp_raw import (  # noqa: F401
     target,
 )
 from test_runtime_rm_history_capture import (  # noqa: F401
+    assert_same_retained_retry,
     start,
     test_commit_uncertainty_never_reinstalls_rearms_reseals_or_resamples,
     test_missing_permission_cannot_prevent_owned_observer_FD_cleanup,
@@ -160,8 +161,8 @@ def test_original_actor_S1_joint_Raw_committed_before_decode_and_same_retry_no_g
     assert inventory["capture_epoch"] == s.scope.capture_epoch
     assert not inventory["backend_qualified"] and inventory["blockers"]
     assert "references" not in value and "backend_qualified" not in value
-    before = list(sensor[1])
-    assert s.retain(expected_head="0" * 64) == value and sensor[1] == before and len(calls) == 2
+    assert_same_retained_retry(sensor, value)
+    assert calls == [1]
     s.close(reason="Planned", expected_head=s.recorder.journal.state()["head"])
     entry = s.recorder._entry(s.MODE)
     assert entry["end"]["reason"] == "Planned" and entry["cleanup"]["resources_closed"]
@@ -197,10 +198,9 @@ def test_reference_inventory_only_after_original_Raw_COMMIT_and_retry_has_no_new
     monkeypatch.setattr(m.ownership, "replay", rebuild)
     raw = s.retain(expected_head=s.recorder.journal.state()["head"])
     inventory = s.last_resource_inventory.record()
-    before = list(sensor[1])
-    assert s.retain(expected_head="0" * 64) == raw
-    assert calls[0] == calls[1] and len(calls) == 2
-    assert s.last_resource_inventory.record() == inventory and sensor[1] == before
+    assert_same_retained_retry(sensor, raw)
+    assert calls == [s.recorder.journal.state()["head"]]
+    assert s.last_resource_inventory.record() == inventory
 
 
 def test_reference_inventory_failure_preserves_committed_Raw_and_closes_original_Gap(

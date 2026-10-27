@@ -1211,7 +1211,7 @@ def test_recovery_chain_source_or_receipt_drift_keeps_cleanup_blocked(tmp_path):
 @pytest.mark.parametrize(
     ("field", "value"),
     [
-        ("epoch", str(uuid4())),
+        pytest.param("epoch", str(uuid4()), id="epoch"),
         ("deadline", "2026-09-28T01:00:21+00:00"),
         ("ready_file", "/var/lib/gpu-platform/nri-s1/other/nri-runtime-ready.json"),
     ],

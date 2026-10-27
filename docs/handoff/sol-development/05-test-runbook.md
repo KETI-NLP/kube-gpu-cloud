@@ -1,6 +1,18 @@
 # 05 — 개발·시험·빌드·증거 기록 실행 안내
 
-## v0.829 후속 현재 — current offline 입력·6파일 검증
+## v0.829 후속 현재 — joint 재호출·결정적 수집 / 8전체파일
+
+[결과·잔여](../../design/status.md) · [검증](../../evidence/joint-replay-stable-collection-2026-10-27.json).
+
+고정4365 SHA·관련8전체파일466수집/실행/통과·1398phase·4 exit0·정적5다. 각 작업46/50/197/173통과, pytest349.36/369.05/187.16/2.86초·경고3/4/2/2이며 dependency deprecation과 의도적인 threaded fork 거절 시험 경고다. 독립 전체 수집2회의31,466 고유 ID/순서가 일치한다. UUID11개의 값은 계속 무작위이고 표시 ID만 고정했다. AST 정규화로 나머지 코드 불변을 검사했다.
+
+원래 전수는12,566 call통과/1실패 뒤 전부 종료했다. joint 양성2함수는 원래 COMMIT 뒤1회 해석과 stale/current head의 같은 원문·모든 graph 객체/저널/이벤트 불변을 검증하도록 고쳤다. 다른 실패/경쟁/재시작 함수는 그대로다. 중간96은 별도 소스이며 가산0이다. 최초 외부 harness 파일 `inspect.py`의 표준 모듈 가림은 수집 전 실패0시험으로 보존했고 `retrospective_inspection.py`로 이름을 바꿨다. PYTHONPATH에 놓는 외부 도구는 표준 모듈 이름을 사용하지 않는다.
+
+실행 원본 `/tmp/gp-replay-stable-ids.MOmT7yQk`에 phase/JUnit·전후 SHA·원래 PID/exit·감사·미완료 계획을 보관한다. fixture는 새 private/tmp, child umask022·고유 임시 이름·current native pair·ambient KUBECONFIG/Docker 차단을 유지했다. 새PG 종료 뒤 해당4개 임시 root의 postmaster.pid 잔여0이다. 보존35DB에는 접근하지 않았다.
+
+다음573전체파일/18,949사례는 미완료 개발 탐색이며 옛 통과를 최신 전수로 합산하지 않는다. 최종 후보 전체 회귀와 실제 P1→동일P2/P3/RC는 별도 필수다. 제품/scripts/실제 환경 변경0·현재909/b0cb 캡슐 재생성0·보존자료 유지·첫 배포판 미완료다.
+
+## v0.829 후속 이력 — current offline 입력·6파일 검증
 
 [결과·잔여](../../design/status.md) · [입력·해시](../../design/observation-control-offline-inputs.md) · [검증](../../evidence/recovery-offline-current-inputs-2026-10-27.json).
 

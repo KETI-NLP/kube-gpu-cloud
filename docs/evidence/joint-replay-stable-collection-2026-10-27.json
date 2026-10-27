@@ -1,0 +1,69 @@
+{
+  "date": "2026-10-27",
+  "baseline": "5b0943ef94b2d38fc35f89e6341ff2fc03c8a690",
+  "development": "v0.829 follow-up",
+  "schema": "064",
+  "scope": "TEST-only joint same-owner replay alignment and stable collection display IDs; local CPU/new tmp PostgreSQL, not actual GPU acceptance",
+  "stable_source_files": 4365,
+  "source_unchanged_during_tests": true,
+  "product_scripts_changed": 0,
+  "test_files_changed": 6,
+  "new_tests": 0,
+  "positive_functions_corrected": 2,
+  "direct_positive_cases": 4,
+  "UUID_display_ids_stabilized": 11,
+  "random_UUID_values_rejection_bodies_and_fixtures_preserved": true,
+  "normalized_AST_identical_except_two_positive_functions_and_helper_import": true,
+  "related": {
+    "whole_files": 8,
+    "collected": 466,
+    "executed": 466,
+    "passed": 466,
+    "phases": 1398,
+    "exit": 0,
+    "shards": [
+      {"passed": 46, "pytest_seconds": 349.36, "parent_seconds": 350.94883209466934, "warnings": 3},
+      {"passed": 50, "pytest_seconds": 369.05, "parent_seconds": 370.41463976353407, "warnings": 4},
+      {"passed": 197, "pytest_seconds": 187.16, "parent_seconds": 190.1470033377409, "warnings": 2},
+      {"passed": 173, "pytest_seconds": 2.86, "parent_seconds": 4.216936321929097, "warnings": 2}
+    ]
+  },
+  "deterministic_full_collection": {"independent_processes": 2, "each_collected": 31466, "ordered_unique_nodeids_equal": true},
+  "whole_project_full_suite_passed": false,
+  "prior_whole_interrupted": {
+    "root": "/tmp/gp-whole-b0cb.85NNtnVu",
+    "recorded_call_passed": 12566,
+    "recorded_call_failed": 1,
+    "all_original_runners_terminal": true,
+    "passes_added": false
+  },
+  "initial_harness_bootstrap": {"root": "/tmp/gp-joint-replay.HWu7ptqW", "failure": "External inspect.py shadowed Python stdlib inspect before collection", "collected_executed": 0, "renamed_to": "retrospective_inspection.py", "passes_added": false},
+  "intermediate_related": {"root": "/tmp/gp-joint-final.BiNZds13", "passed": 96, "before_display_ID_changes": true, "passes_added": false},
+  "contract": {
+    "Raw_COMMIT_before_exactly_one_original_decode": true,
+    "stale_and_current_head_keep_all_original_graph_identities": true,
+    "Raw_journal_and_sensor_events_unchanged": true,
+    "all_1030_test_modules_retain_len2_candidates_reviewed": 11,
+    "new_accountant_sensor_authority_gate": false,
+    "physical_return_fence_or_actual_S1_accepted": false
+  },
+  "static_checks": ["ruff check", "ruff format --check", "mypy packages", "OpenAPI --check", "check_design"],
+  "static_checks_exit": [0, 0, 0, 0, 0],
+  "audit": {"path": "/tmp/gp-replay-stable-ids.MOmT7yQk/audit-result.json", "sha256": "cef21d390b06068dc5f138bae2d68e9e1de38554e641aa3ec31b80ca869a931a", "references": 196},
+  "next_development_exploration": {
+    "plan": "/tmp/gp-replay-stable-ids.MOmT7yQk/remaining-plan.json",
+    "sha256": "a767b1950368dd352d4c269af14a4143a08b46ced4d0433bb993ce47838c1d76",
+    "whole_files": 573,
+    "cases": 18949,
+    "historical_passes_relabelled_as_current": false,
+    "final_current_candidate_full_regression_still_required": true
+  },
+  "offline_payload": {"files": 909, "sha256": "b0cb7807b9e9a7440b5bb133690a237305b4e4135e94758ce8d777718727f467", "unchanged": true, "capsules_rebuilt": false, "deployed": false},
+  "fresh_tmp_postgres_used": true,
+  "remaining_postmaster_pid_files_in_four_test_roots": 0,
+  "preserved35_database_access": 0,
+  "SQL64_uv_lock_original11_frozen45_preserved": true,
+  "actual_cluster_GPU_source_DB_Unknown_Credit_quota_slot_or_rollout_changes": 0,
+  "first_release_complete": false,
+  "next": "Explore unfinished whole files, fix discovered defects, then final candidate full regression. Qualified original P1 recovery or physical-risk separation/current scope, original source/S1/headACK/retransmission/restart/current, nonzero GPU/LWS/multinode and same P2/P3/RC remain."
+}

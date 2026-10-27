@@ -104,10 +104,10 @@ def test_complete_metadata_lifecycle_replay_and_no_credentials(h, managed):
 @pytest.mark.parametrize(
     "field,bad,status",
     [
-        ("source_id", str(uuid4()), 409),
-        ("namespace_uid", str(uuid4()), 409),
+        pytest.param("source_id", str(uuid4()), 409, id="source-id"),
+        pytest.param("namespace_uid", str(uuid4()), 409, id="namespace-uid"),
         ("cluster_uid", "other-cluster", 409),
-        ("project_id", str(uuid4()), 404),
+        pytest.param("project_id", str(uuid4()), 404, id="project-id"),
         ("ttl_seconds", 0, 422),
         ("ttl_seconds", 3601, 422),
         ("ttl_seconds", True, 422),

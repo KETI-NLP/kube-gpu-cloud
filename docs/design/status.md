@@ -1,4 +1,14 @@
-# v0.829 후속 현재 — 복구 보정909의 공식 offline 입력 검증
+# v0.829 후속 현재 — joint 재호출 시험 보정·결정적 전체 수집
+
+[수정·잔여](release-simplification-revision-plan.md) · [검증](../evidence/joint-replay-stable-collection-2026-10-27.json).
+
+직전 전체 회귀는 기록상 call **12,566통과/1실패**에서 원래 작업을 모두 종료했다. joint 이력 양성 시험에 남아 있던 두 번째 decode 기대2곳을 기존 공통 검증으로 보정했다. 첫 Raw COMMIT 뒤 해석1회와 stale/current head 재호출의 원문·저널·센서 이벤트 불변·모든 원래 graph 객체 동일성을 확인한다. 검색을 `*s1*`에 한정했던 앞선 보정의 누락이며 제품을 다시 해석하도록 바꾸지 않았다. 전체1030 TEST 모듈의 retain/len2 후보11함수도 대조했다.
+
+서로 다른 수집 프로세스에서 무작위 UUID가 시험 ID를 바꾸던11사례는 표시 ID만 고정했다. 무작위 입력 값·거절 본문·fixture는 보존하며 정규화 AST가 같다. TEST6파일 외 제품/scripts 변경0·신규 시험0이다. 고정4365 SHA·관련8전체파일 **466수집/466실행/466통과**·1398phase·4작업 exit0·정적5·감사196참조다. 독립 전체 수집2회는 각각 **31,466개, 순서와 고유 ID 동일**이다. 이전 전수·중간96·도구 준비 실패 결과는 이번 통과에 가산0이다. 최초 외부 도구의 `inspect.py`가 Python 표준 모듈을 가린 오류는 수집 전0시험에서 종료했고 이름을 고쳐 보존했다.
+
+**다음 개발·시험:** 미완료 파일573개·18,949사례를 먼저 탐색해 결함을 보정한다. 이전 소스의 완료 파일은 탐색 순서에만 사용하며 현재 소스 전체 통과로 재라벨하지 않는다. 후보 고정 뒤 최종 전체 회귀는 여전히 필수다. 실제 P1의 [마지막 확인된 선행](current-node-cohort.md)→원래 source/S1/headACK·재전송/재시작/current·비영GPU/LWS/지원 다중노드→동일P2/P3/RC도 남는다. 현재909/b0cb와 native 입력은 그대로여서 TEST 변경 때문에 캡슐을 재생성하지 않았다. 새/tmp PG 시험은 종료·잔여 postmaster.pid0, 보존35DB 접근0·실제 cluster/GPU/source/제품DB/Unknown/Credit/quota/slot/배포 변경0·SQL64/lock/원본11/동결45 유지·**첫 배포판 미완료**다.
+
+# v0.829 후속 이력 — 복구 보정909의 공식 offline 입력 검증
 
 [설치 입력·해시](observation-control-offline-inputs.md) · [검증](../evidence/recovery-offline-current-inputs-2026-10-27.json).
 

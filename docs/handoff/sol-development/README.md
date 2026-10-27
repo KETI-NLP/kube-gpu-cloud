@@ -1,6 +1,14 @@
 # GPT-5.6-Sol High 개발 인계서
 
-## v0.829 후속 현재 — 현재 복구 코드의 공식 offline 입력
+## v0.829 후속 현재 — joint 재호출 보정·안정된 수집 ID
+
+[현재 결과·다음 개발/시험](../../design/status.md) · [검증](../../evidence/joint-replay-stable-collection-2026-10-27.json).
+
+joint 양성2함수를 원래 graph 재사용 계약에 맞췄고 무작위 UUID11사례의 표시 ID만 고정했다. 무작위 값·거절·fixture와 나머지 함수는 AST 대조로 보존했다. TEST6 변경·제품/scripts/신규 시험0·고정4365 SHA·관련8전체파일466수집/실행/통과·1398phase·4 exit0·정적5·감사196참조다. 독립 전체 수집2회 각각31,466개가 순서/고유 ID까지 일치했다. 직전 전체12,566 call통과/1실패·중간96·도구 준비 실패는 별도 보존·가산0이다.
+
+다음은 미완료573파일/18,949사례의 개발 탐색과 발견 결함 보정이다. 옛 통과는 순서 결정에만 쓰며 후보 고정 후 최종 전체 회귀는 남는다. 실제 P1 적격 선행→source/S1/headACK·비영GPU/LWS/다중노드→동일P2/P3/RC도 미완료다. 현재909/b0cb·설치물 보존·실제 환경/Unknown/Credit/slot·보존35DB 접근0·첫 배포판 미완료다.
+
+## v0.829 후속 이력 — 현재 복구 코드의 공식 offline 입력
 
 [현재 결과·다음 개발/시험](../../design/status.md) · [설치 입력](../../design/observation-control-offline-inputs.md) · [검증](../../evidence/recovery-offline-current-inputs-2026-10-27.json).
 

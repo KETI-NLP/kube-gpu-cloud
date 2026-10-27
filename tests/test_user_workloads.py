@@ -287,8 +287,8 @@ def test_limits_compare_totals_inclusive_at_boundary(field, code):
 @pytest.mark.parametrize(
     "field,value,code",
     [
-        ("project_id", str(uuid4()), "PolicyScopeMismatch"),
-        ("pool_id", str(uuid4()), "PolicyScopeMismatch"),
+        pytest.param("project_id", str(uuid4()), "PolicyScopeMismatch", id="project-id"),
+        pytest.param("pool_id", str(uuid4()), "PolicyScopeMismatch", id="pool-id"),
         ("expires_at", NOW.isoformat(), "PolicyExpired"),
         ("allowed_adapters", [], "AdapterNotAllowed"),
         ("allowed_registries", ["ghcr.io.evil"], "ImageRegistryNotAllowed"),

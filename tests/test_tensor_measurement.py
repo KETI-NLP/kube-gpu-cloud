@@ -416,8 +416,8 @@ def test_signed_wrong_challenge_and_replay_rejected(field):
         ("restart_count", 1),
         ("image_sha256", "9" * 64),
         ("container_id", "other"),
-        ("pod_uid", str(uuid4())),
-        ("node_uid", str(uuid4())),
+        pytest.param("pod_uid", str(uuid4()), id="pod-uid"),
+        pytest.param("node_uid", str(uuid4()), id="node-uid"),
         ("rank", 1),
     ],
 )

@@ -158,9 +158,9 @@ def test_unrelated_zero_tail_does_not_block_current_target_or_prove_return(setup
 @pytest.mark.parametrize(
     "field,value",
     [
-        ("source_id", str(uuid4())),
-        ("epoch", str(uuid4())),
-        ("session_id", str(uuid4())),
+        pytest.param("source_id", str(uuid4()), id="source-id"),
+        pytest.param("epoch", str(uuid4()), id="epoch"),
+        pytest.param("session_id", str(uuid4()), id="session-id"),
         ("current_registration", False),
         ("current_registration", 1),
         ("state", "Gap"),
