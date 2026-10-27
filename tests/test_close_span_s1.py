@@ -24,7 +24,7 @@ from test_control_queue_s1 import (
     test_context_current_CAS_and_fork_boundaries,
 )
 from test_rm_close_span_decode import material
-from test_runtime_rm_history_capture import start
+from test_runtime_rm_history_capture import assert_same_retained_retry, start
 
 pytestmark = pytest.mark.parametrize("installed", [False, policy.V2], indirect=True)
 
@@ -70,8 +70,8 @@ def test_same_original_Raw_COMMIT_precedes_close_interpretation_and_retry(sensor
         not s.last_close_spans.physical_authority
         and not s.last_close_spans.firmware_completion_verified
     )
-    before = list(sensor[1])
-    assert s.retain(expected_head="0" * 64) == raw and sensor[1] == before and len(seen) == 2
+    assert_same_retained_retry(sensor, raw)
+    assert len(seen) == 1 and seen[0] is s.last_close_spans
     s.close(reason="Planned", expected_head=s.recorder.journal.state()["head"])
 
 

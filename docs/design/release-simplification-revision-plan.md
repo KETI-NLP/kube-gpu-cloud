@@ -1,6 +1,16 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
-## v0.829 후속 현재 — 기존 local backup 입력 결함 보정
+## v0.829 후속 현재 — 제품 조건 변경 없는 S1 재호출 시험 보강
+
+[검증](../evidence/s1-retained-graph-regression-2026-10-27.json).
+
+두 번째 decode를 기대하던24개 양성 함수를 기존 원래 graph 재사용 계약에 맞췄다. 공통 TEST helper로 stale/current head 재호출의 원문·저널·센서 이벤트 불변과 모든 graph 객체 동일성을 검사한다. 첫 decode의 COMMIT 이후 순서/정확1회와 기존 권한 철회·외부 graph/Raw 거절·fork·동시 reader·모호한 COMMIT·불변 Gap/정리는 유지한다. fixture/나머지 TEST 함수의 AST 동일·제품/scripts 변경0·신규 센서/회계/권위/gate0이다.
+
+고정4363 SHA·관련29전체파일626수집/실행/통과·1878phase·4 exit0·직접50사례·정적5·감사228참조다. 최초 전수의2실패와 중단, sandbox fixture 준비 실패, 병렬 분할 전 부분 실행은 별도·가산0이다. 전체31,466 수집은 전수 수용이 아니다. 경고는 작업별10/9/10/9이고 dependency deprecation/의도적인 threaded fork 거절 시험에서 나왔다.
+
+다음은 현재 소스의 전체 회귀·공식 offline909/b0cb 검증이다. 이전711233 대비 agent3파일 차이는 앞선 수정이며 새 캡슐/실제 배포는 아직 없다. 실제 P1의 적격 원래 복구/물리 위험 분리·현재 scope와 원래 source/S1·실제 비영GPU/LWS/다중노드→동일P2/P3/RC는 유지한다. 로컬 성공을 실제 수용으로 올리거나 같은 진단/설치·Unknown 우회로 대신하지 않는다. 보존자료/35DB·실제 환경 변경0·첫 배포판 미완료다.
+
+## v0.829 후속 이력 — 기존 local backup 입력 결함 보정
 
 [검증](../evidence/local-backup-optional-password-2026-10-27.json).
 

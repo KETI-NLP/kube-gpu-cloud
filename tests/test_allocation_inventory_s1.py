@@ -29,6 +29,7 @@ from test_runtime_gsp_raw import (  # noqa: F401
 )
 from test_runtime_joint_history_capture import sensor as original_sensor
 from test_runtime_rm_history_capture import (  # noqa: F401
+    assert_same_retained_retry,
     start,
     test_parent_fork_guard_before_inherited_owner_locks_and_actor_mailbox,
     test_revocation_after_read_keeps_original_Raw_ScopeLost_and_owned_cleanup,
@@ -110,9 +111,8 @@ def test_original_Raw_commit_before_descriptor_decode_exact_retry_and_existing_A
     assert obligations[0].observed_references_at(8) == ()
     assert "external-backing-identity-unresolved" in obligations[0].unresolved
     assert not s.last_allocation_inventory.physical_authority
-    before = list(sensor[1])
-    assert s.retain(expected_head="0" * 64) == raw and sensor[1] == before
-    assert checked[0] == checked[1]
+    assert_same_retained_retry(sensor, raw)
+    assert checked == [s.recorder.journal.state()["head"]]
     assert s.last_allocation_inventory.backing_obligations == obligations
     s.close(reason="Planned", expected_head=s.recorder.journal.state()["head"])
     box = box_for((s.recorder,), tmp_path)

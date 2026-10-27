@@ -1,6 +1,14 @@
 # GPT-5.6-Sol High 개발 인계서
 
-## v0.829 후속 현재 — password 없는 local backup·복구 검증
+## v0.829 후속 현재 — S1 원래 graph 재호출 시험 정합
+
+[현재 결과·다음 개발/시험](../../design/status.md) · [검증](../../evidence/s1-retained-graph-regression-2026-10-27.json).
+
+제품은 변경하지 않고 두 번째 decode를 기대하던24개 양성 함수를 보정했다. stale/current head 재호출에서 원문·저널·센서 이벤트와 모든 원래 graph 객체의 동일성을 검사한다. TEST25파일·신규0·나머지 함수/fixture AST 동일이며 기존 current/CAS·외부 graph/Raw 거절·fork/동시 호출·COMMIT/Gap/정리 시험을 유지했다. 고정4363 SHA·관련29전체파일626수집/실행/통과·1878phase·4 exit0·직접50사례·정적5·감사228참조다.
+
+전체31,466은 수집만이고 최종 전수 미수용이다. 최초 전수2실패/중단과 sandbox 준비 실패·분할 전 부분 실행/이전918·107은 최종 가산0이다. 실제 환경/GPU/source/제품DB/Unknown/Credit/slot·새PG/35DB 접근0·보존자료 유지다. 다음은 현재 전체 회귀와 공식 offline909/b0cb, 실제 적격 P1→동일P2/P3/RC다. 새 캡슐/배포는 아직0이며 첫 배포판 미완료다.
+
+## v0.829 후속 이력 — password 없는 local backup·복구 검증
 
 [현재 결과·다음 개발/시험](../../design/status.md) · [검증](../../evidence/local-backup-optional-password-2026-10-27.json).
 

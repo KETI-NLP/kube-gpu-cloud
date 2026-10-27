@@ -1,4 +1,16 @@
-# v0.829 후속 현재 — 패스워드 없는 로컬 backup·복구 여정 검증
+# v0.829 후속 현재 — S1 동일 원문 재호출 시험 정합
+
+[계약·잔여](release-simplification-revision-plan.md) · [검증](../evidence/s1-retained-graph-regression-2026-10-27.json).
+
+전수 초반에 allocation S1의 두 번째 decode를 기대하던 TEST 2실패를 확인하고 원래 실행들을 종료했다. 같은 낡은 기대가 있던 24개 양성 함수를 보정했다. 제품을 중복 해석으로 되돌리지 않았다. 공통 TEST 검증은 stale/current head 재호출 모두에서 원문·저널 상태·센서 이벤트와 모든 `last_*` 원래 graph 객체의 동일성을 확인한다. 첫 해석은 원문 COMMIT 뒤 정확히1회다. TEST25파일 외 제품/scripts 변경0·신규 시험0이며 fixture와 나머지 실패/경쟁/재시작 함수는 기준 AST와 같다.
+
+고정4363 SHA·관련29전체파일 **626수집/626실행/626통과**·중복 없는1878phase·4작업 exit0·직접 보강50사례·정적5·감사228참조다. current 권한 철회·동일 값 외부 graph/Raw 바꿔치기·fork·동시 reader·모호한 COMMIT·불변 Gap/정리 거절을 유지했다. 작업별 경고10/9/10/9는 기존 dependency deprecation과 의도적인 threaded fork 거절 시험의 Python 경고다. initial sandbox fixture 준비 실패와 병렬 분할 전 중단은 별도 보존·가산0이며 wrapping 예외만으로 sandbox 내부 원인을 확정하지 않는다.
+
+**전체31,466은 현재 소스 수집만이며 최종 전수 미수용**이다. 이전 전수의 기록상 call538통과/2실패와 중단·다른 소스의918/107을 이번626에 더하지 않는다. 로컬 CPU/native TEST·signed SQLite/outbox 경로이며 실제 GPU/source/S1·물리 반환/fence·정산 수용이 아니다. 새PG/보존35DB 접근·실제 환경/Unknown/Credit/quota/slot/배포 변경0·SQL64/lock/원본11/동결45 유지다.
+
+**다음 개발·시험:** 현재 소스 전체 회귀와 공식 offline909/`b0cb7807…`을 검증한다. 이전711233과 다른 것은 앞선 d6e2의 agent3모듈이며 새 캡슐 생성/실제 배포는 아직0이다. [날짜가 있는 실제 P1 선행](current-node-cohort.md)의 적격 원래 복구 또는 물리 위험 분리·현재 scope→원래 source/S1/headACK·재전송/재시작·실제 비영GPU/LWS/지원 다중노드→동일P2/P3/RC는 남는다. 같은 실제 진단/설치 반복·Unknown 우회 없이 **첫 배포판 미완료**를 유지한다.
+
+# v0.829 후속 이력 — 패스워드 없는 로컬 backup·복구 여정 검증
 
 [계약·잔여](release-simplification-revision-plan.md) · [검증](../evidence/local-backup-optional-password-2026-10-27.json).
 

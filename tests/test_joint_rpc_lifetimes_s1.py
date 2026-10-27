@@ -20,6 +20,7 @@ from test_runtime_gsp_raw import (
     target,
 )
 from test_runtime_joint_history_capture import sensor, start
+from test_runtime_rm_history_capture import assert_same_retained_retry
 
 pytestmark = pytest.mark.parametrize("installed", [False, V2], indirect=True)
 
@@ -38,13 +39,12 @@ def test_replay_only_after_original_Raw_commit_and_same_retry_does_not_resample(
 
     monkeypatch.setattr(m.rpc_lifetimes, "replay", checked)
     value = s.retain(expected_head=s.recorder.journal.state()["head"])
-    events = list(sensor[1])
     result = s.last_rpc_lifetimes
     assert result.unresolved and not result.observed_rpc_lifetimes_closed
     assert not result.physical_authority and not result.accounting_eligible
     assert len(s.last_diagnostic.copies) == 1  # Original raw/decode contract unchanged.
-    assert s.retain(expected_head="0" * 64) == value and sensor[1] == events
-    assert len(seen) == 2 and seen[0] == seen[1]
+    assert_same_retained_retry(sensor, value)
+    assert seen == [value]
     assert s.last_rpc_lifetimes == result
     s.close(reason="Planned", expected_head=s.recorder.journal.state()["head"])
 

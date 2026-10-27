@@ -26,6 +26,7 @@ from test_runtime_gsp_raw import (
 )
 from test_runtime_joint_history_capture import sensor as original_sensor
 from test_runtime_rm_history_capture import (
+    assert_same_retained_retry,
     start,
     test_commit_uncertainty_never_reinstalls_rearms_reseals_or_resamples,
     test_parent_fork_guard_before_inherited_owner_locks_and_actor_mailbox,
@@ -113,8 +114,8 @@ def test_complete_Raw_and_both_tables_before_diagnosis_same_retry_no_new_user_vi
     assert len(raw["frames"]) == 22
     assert s.last_page_guards["resources"][0]["errors_accounted"] == 0
     assert s.last_user_task_view is s.last_task_file_custody is None
-    before = list(sensor[1])
-    assert s.retain(expected_head="0" * 64) == raw and sensor[1] == before and len(calls) == 2
+    assert_same_retained_retry(sensor, raw)
+    assert calls == [1]
     s.close(reason="Planned", expected_head=s.recorder.journal.state()["head"])
 
 

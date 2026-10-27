@@ -128,6 +128,22 @@ def start(sensor):
     return s
 
 
+def assert_same_retained_retry(sensor, raw):
+    """Same-owner replay keeps every original graph, journal and sensor event."""
+    s, events, *_ = sensor
+    views = {name: value for name, value in vars(s).items() if name.startswith("last_")}
+    assert views and any(value is not None for value in views.values())
+    journal = s.recorder.journal.state()
+    before = list(events)
+    for expected_head in ("0" * 64, journal["head"]):
+        assert s.retain(expected_head=expected_head) == raw
+        assert events == before
+        assert s.recorder.journal.state() == journal
+        current = {name: value for name, value in vars(s).items() if name.startswith("last_")}
+        assert current.keys() == views.keys()
+        assert all(current[name] is value for name, value in views.items())
+
+
 def test_begin_ready_Read_seal_Raw_before_decode_same_owner_no_grant(sensor, monkeypatch):
     s = start(sensor)
     original = m.lineage.decode

@@ -1,6 +1,18 @@
 # 05 — 개발·시험·빌드·증거 기록 실행 안내
 
-## v0.829 후속 현재 — local backup optional password와 실제 로컬 복구
+## v0.829 후속 현재 — S1 재호출 graph 정합 / 29파일 병렬 검증
+
+[결과·잔여](../../design/status.md) · [검증](../../evidence/s1-retained-graph-regression-2026-10-27.json).
+
+고정4363 SHA·관련29전체파일626수집/실행/통과·중복 없는1878phase·4 exit0·직접 보강50사례·정적5·감사228참조다. 네 작업의 실제 통과는160/154/156/156이며 최대 parent1686.17초다. 경고10/9/10/9는 기존 dependency deprecation과 의도적인 threaded fork 거절 시험의 Python 경고로, 해당 시험은 통과했다. 제품/scripts 변경0·TEST25파일·신규0·fixture/나머지 함수 AST 동일이다.
+
+공통 TEST 검증은 첫 Raw COMMIT 뒤 정확1회 해석과, stale/current head 재호출에서 원문·저널 상태·센서 이벤트·모든 `last_*` 원래 graph 객체의 동일성을 검사한다. 기존 current 권한 철회·동일 값 외부 graph/Raw 거절·fork·동시 reader·모호한 COMMIT·sticky Gap/정리를 함께 실행했다. 물리/S1/회계 권위는 TEST에서 만들지 않는다.
+
+현재 전체31,466은 collect-only다. 이전 전수에서 call538통과/2실패 후 원래 프로세스를 모두 종료했다. sandbox에서 fixture 준비가 거절된 최초 실행과 병렬 분할 전 부분 실행도 보존·최종 가산0이다. wrapper 예외만으로 sandbox 내부 원인을 확정하지 않는다. 새 실행 전 PID/birth/원래 종료를 확인했고 소스/문서는 모든 작업이 끝날 때까지 고정했다. artifact0700/로그0600, fixture child022·단조 고유 임시 이름·원래 open 기록기·실제 KUBECONFIG 차단 조건은 아래와 같다.
+
+다음은 현재 전체 회귀와 공식 offline909/b0cb다. 이전711233과 agent3모듈이 다르며 새 캡슐/실제 배포는 아직 없다. 실제 GPU/source/제품DB·Unknown/Credit/quota/slot·새PG/보존35DB 접근0·SQL64/lock/원본11/동결45 유지다. 실제 P1 선행→동일P2/P3/RC까지 첫 배포판은 미완료다.
+
+## v0.829 후속 이력 — local backup optional password와 실제 로컬 복구
 
 [결과·잔여](../../design/status.md) · [검증](../../evidence/local-backup-optional-password-2026-10-27.json).
 

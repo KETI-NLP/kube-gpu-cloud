@@ -23,7 +23,7 @@ from test_policy_copy_s1 import (
     target,
 )
 from test_rm_client_context_decode import material
-from test_runtime_rm_history_capture import start
+from test_runtime_rm_history_capture import assert_same_retained_retry, start
 
 pytestmark = pytest.mark.parametrize("installed", [False, policy.V2], indirect=True)
 
@@ -67,9 +67,8 @@ def test_original_context_COMMIT_before_decode_and_same_Raw_retry(sensor, monkey
     assert len(s.last_client_context.roots) == 1 and s.last_user_task_view is None
     assert s.last_unix_files is s.last_client_context.original
     assert not s.last_client_context.complete_Unix_FD_lifetime
-    before = list(sensor[1])
-    assert s.retain(expected_head="0" * 64) == value and sensor[1] == before
-    assert len(seen) == 2
+    assert_same_retained_retry(sensor, value)
+    assert len(seen) == 1 and seen[0] is s.last_client_context
     s.close(reason="Planned", expected_head=s.recorder.journal.state()["head"])
 
 

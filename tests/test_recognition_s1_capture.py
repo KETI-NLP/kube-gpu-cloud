@@ -30,6 +30,7 @@ from test_runtime_gsp_raw import (  # noqa: F401
     target,
 )
 from test_runtime_rm_history_capture import (  # noqa: F401
+    assert_same_retained_retry,
     start,
     test_commit_uncertainty_never_reinstalls_rearms_reseals_or_resamples,
     test_missing_permission_cannot_prevent_owned_observer_FD_cleanup,
@@ -161,9 +162,8 @@ def test_original_Raw_before_recognition_same_retry_and_real_outbox_no_shadow_st
         for f in s.last_recognition.__dataclass_fields__.values()
         if not f.init
     )
-    before = list(sensor[1])
-    assert s.retain(expected_head="0" * 64) == value and sensor[1] == before
-    assert len(seen) == 2 and seen[0] == seen[1]
+    assert_same_retained_retry(sensor, value)
+    assert seen == [value]
     s.close(reason="Planned", expected_head=s.recorder.journal.state()["head"])
     entry = s.recorder._entry(s.MODE)
     assert entry["end"]["reason"] == "Planned" and entry["cleanup"]["resources_closed"]

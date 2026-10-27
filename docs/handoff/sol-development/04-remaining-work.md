@@ -1,6 +1,14 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
-## v0.829 후속 현재 — local backup 입력 보정 / 전체 회귀·실제 P1 잔여
+## v0.829 후속 현재 — S1 재호출 시험 보강 / 현재 전수·설치물 잔여
+
+[구현·검증](../../design/status.md) · [증거](../../evidence/s1-retained-graph-regression-2026-10-27.json).
+
+기존 원래 graph를 재사용하는 계약에 맞춰24개 양성 함수와 공통 TEST 검증을 보강했다. 원문 COMMIT 뒤1회 해석, stale/current head 재호출의 원문/저널/센서 불변·모든 graph 객체 동일성을 확인한다. 제품/scripts 변경0·TEST25·나머지 함수/fixture AST 동일·새 gate/권위/회계0이다. 고정4363 SHA·29전체파일626수집/실행/통과·1878phase·4 exit0·직접50·정적5·감사228참조다. 초기 전수2실패/중단·sandbox 준비 실패·분할 전 부분 실행·과거 pass는 가산0이다.
+
+**다음 개발·시험:** 현재 소스 전체 회귀와 공식 offline909/b0cb를 검증한다. 전체31,466 collect-only와 실제 통과를 구분하며 새 캡슐/실제 배포는 아직0이다. 실제 P1-O3/R2의 적격 원래 복구/물리 위험 분리·현재 scope→source/S1/headACK·재전송/재시작·비영GPU/LWS/지원 다중노드→동일P2/P3/RC는 유지한다. 실제 환경/Unknown/Credit/quota/slot·새PG/35DB 접근0·보존자료 유지·첫 배포판 미완료다.
+
+## v0.829 후속 이력 — local backup 입력 보정 / 전체 회귀·실제 P1 잔여
 
 [구현·검증](../../design/status.md) · [증거](../../evidence/local-backup-optional-password-2026-10-27.json).
 

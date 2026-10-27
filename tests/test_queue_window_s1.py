@@ -29,6 +29,7 @@ from test_runtime_gsp_raw import (  # noqa: F401
     target,
 )
 from test_runtime_rm_history_capture import (  # noqa: F401
+    assert_same_retained_retry,
     start,
     test_commit_uncertainty_never_reinstalls_rearms_reseals_or_resamples,
     test_missing_permission_cannot_prevent_owned_observer_FD_cleanup,
@@ -157,8 +158,8 @@ def test_original_S1_queue_ids_Raw_commit_before_interpretation_and_retry_no_res
         s.last_recognition is s.last_queues.recognition
         and s.last_rpc_lifetimes is s.last_queues.lifetimes
     )
-    before = list(sensor[1])
-    assert s.retain(expected_head="0" * 64) == value and sensor[1] == before and len(seen) == 2
+    assert_same_retained_retry(sensor, value)
+    assert seen == [value]
     s.close(reason="Planned", expected_head=s.recorder.journal.state()["head"])
     box = box_for((s.recorder,), tmp_path)
     try:

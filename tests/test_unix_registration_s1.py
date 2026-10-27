@@ -22,7 +22,7 @@ from test_policy_copy_s1 import (
     target,
 )
 from test_rm_unix_registration_decode import material
-from test_runtime_rm_history_capture import start
+from test_runtime_rm_history_capture import assert_same_retained_retry, start
 
 pytestmark = pytest.mark.parametrize("installed", [False, prior.V2], indirect=True)
 
@@ -63,9 +63,8 @@ def test_original_registration_COMMIT_before_semantics_no_FD_adoption(sensor, mo
     assert s.last_unix_registration.registrations and s.last_user_task_view is None
     item = s.last_unix_registration.registrations[0]
     assert not item.FD_generation_established and not item.physical_authority
-    before = list(sensor[1])
-    assert s.retain(expected_head="0" * 64) == value and sensor[1] == before
-    assert len(seen) == 2
+    assert_same_retained_retry(sensor, value)
+    assert len(seen) == 1 and seen[0] is s.last_unix_registration
     s.close(reason="Planned", expected_head=s.recorder.journal.state()["head"])
 
 

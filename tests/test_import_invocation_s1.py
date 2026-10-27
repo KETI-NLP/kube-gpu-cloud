@@ -24,6 +24,7 @@ from test_runtime_gsp_raw import (  # noqa: F401
 )
 from test_runtime_joint_history_capture import sensor as original_sensor
 from test_runtime_rm_history_capture import (  # noqa: F401
+    assert_same_retained_retry,
     start,
     test_parent_fork_guard_before_inherited_owner_locks_and_actor_mailbox,
     test_revocation_after_read_keeps_original_Raw_ScopeLost_and_owned_cleanup,
@@ -103,7 +104,8 @@ def test_original_import_binding_decode_only_after_S1_COMMIT_and_identical_retry
     observed = s.last_import_inventory
     assert len(observed.imports) == 1 and observed.imports[0].native_import_released
     assert not observed.backing_identity_verified and not observed.process_birth_verified
-    assert s.retain(expected_head="0" * 64) == raw and len(checked) == 2
+    assert_same_retained_retry(sensor, raw)
+    assert checked == [True]
     assert s.last_import_inventory == observed
     s.close(reason="Planned", expected_head=s.recorder.journal.state()["head"])
 
