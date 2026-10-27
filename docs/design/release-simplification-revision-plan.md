@@ -1,6 +1,16 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
-## v0.829 후속 현재 — 잔여 개발 탐색 완료 / 전체 회귀와 실제 P1 분리
+## v0.829 후속 현재 — 보호 API 밖의 TEST 조회 보정 / 탐색 우선순위 유지
+
+[결과](status.md) · [계약](exited-client-storage-retention.md) · [검증](../evidence/terminal-cas-concurrency-2026-10-27.json).
+
+전수7,471선택수집·call7,378통과/1실패와 원래178작업 종료를 보존했다. 동시 TEST의 worker별 무보호 head 조회를 사전 단일 head로 바꾸고 stale 선행 거절/정상 원래 owner 단일 Read·Raw2사례를 추가했다. 제품 CAS/권한/회계/게이트를 바꾸지 않는다. 비허용 thread 분기의 같은 helper 누락은 초기 집중5통과/1실패에서 발견해 보정했다.
+
+고정4369 SHA·5전체파일162수집/실행/통과·486phase·3 exit0·정적5다. 집중6/초기5/옛 전수 pass는 가산0이다. 독립31,468 수집2회는 기존 ID·순서 유지/신규2이며 최종 전수는 아니다. 다음은 옛 완료를 일정 순서에만 쓰는24,009개 개발 탐색 우선목록→후보 고정 전수다. 관련162와 옛 완료의 중복81을 명시하며 다른 소스 pass를 최신 수용으로 합산하지 않는다.
+
+실제 적격 P1 선행→원래 source/S1/headACK·실제 비영GPU/LWS/다중노드→동일P2/P3/RC는 그대로다. 완료한 actual64·설치를 반복하거나 source 회전/새 프로젝트/Unknown 임의 해제로 우회하지 않는다. 실제 변경/35DB 접근0·보존자료/909b0cb 유지·첫 배포판 미완료다.
+
+## v0.829 후속 이력 — 잔여 개발 탐색 완료 / 전체 회귀와 실제 P1 분리
 
 [현재 결과](status.md) · [로컬](../evidence/remaining-development-regression-2026-10-27.json) · [실제 GET](../evidence/actual-startup-recheck-2026-10-27.json).
 

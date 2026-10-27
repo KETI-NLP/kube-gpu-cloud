@@ -1,6 +1,14 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
-## v0.829 후속 현재 — 잔여5,099 완료 / 전체 회귀·실제 P1 필수 잔여
+## v0.829 후속 현재 — 종료 동시 호출 회귀 수용 / 다음 탐색24,009
+
+[현재 결과](../../design/status.md) · [계약](../../design/exited-client-storage-retention.md) · [검증](../../evidence/terminal-cas-concurrency-2026-10-27.json).
+
+고정4369 SHA·관련5전체파일162수집/실행/통과·486phase·3 exit0·정적5다. worker별 보호 API 밖 head 조회를 사전 고정으로 보정하고 stale 거절/정상 원래 owner의 단일 Read·Raw2사례를 추가했다. 제품 CAS/권한/회계 변경0이다. 첫 집중5통과/1실패·최종 집중6과 옛 전수7,378통과/1실패는 최종162에 합산하지 않는다. 원래 전수178작업과 이번 원래 작업 모두 종료·정확한 새/tmp PG 잔여0이다.
+
+**다음 개발·시험:**24,009개는 옛 완료를 순서 결정에만 쓰고 이번 관련162와의 중복81을 뺀 개발 탐색 우선목록이다. 최신 전수 미통과 수라는 뜻은 아니며 후보 고정31,468 전체 회귀는 별도 필수다. 실제 P1-O3/R2 적격 원래 복구/물리 위험 분리·현재 scope/Credit/quota→원래 source/S1/headACK·유실/재전송/재시작/current·실제 비영GPU/LWS/지원 다중노드→동일P2/P3/RC도 남는다. actual64·설치 반복/Unknown 우회는 하지 않는다. 실제 변경/35DB 접근0·SQL64/lock/원본11/동결45·909b0cb 유지·첫 배포판 미완료다.
+
+## v0.829 후속 이력 — 잔여5,099 완료 / 전체 회귀·실제 P1 필수 잔여
 
 [현재 결과](../../design/status.md) · [로컬 검증](../../evidence/remaining-development-regression-2026-10-27.json) · [실제 GET](../../evidence/actual-startup-recheck-2026-10-27.json).
 

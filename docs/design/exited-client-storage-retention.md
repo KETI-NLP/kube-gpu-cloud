@@ -3,6 +3,29 @@
 2026-10-25 · v0.829 후속 / schema064 · 기준 `325b41ba`.
 [검증 기록](../evidence/exited-client-storage-retention-2026-10-25.json) · [직전 전체 alias 연결](client-storage-backing-links.md).
 
+## 2026-10-27 후속 — 동시 호출 TEST의 head custody
+
+[최신 검증](../evidence/terminal-cas-concurrency-2026-10-27.json).
+
+첫 종료의 CAS-before-pidfd/Read와 현재 권한 재검사는 바꾸지 않았다. 전수의 actor 경쟁
+TEST가 worker마다 보호 API 밖에서 `journal.state()`를 조회한 뒤 head를 넘겼다. 공유 SQLite
+저널의 custody 밖 snapshot을 경쟁시키는 것과, 같은 사전 head로 보호 API를 경쟁시키는
+것은 다르다. 원래 실패는 GSPRawStale이며 정확한 내부 interleaving은 별도 계측하지 않았다.
+
+TEST의 허용 actor/비허용 thread 두 분기 모두 부모에서 head 하나를 고정한다. 기존 raw/actor의
+동시 첫 Read 계약과 같다. 새 TEST2사례는 barrier로 시작을 맞추되 stale 거절 뒤 정상 호출을
+진행한다. 이 순서는 시험 제어일 뿐 timeout 반환/권한이 아니다. stale 또는 비허용 thread는
+pidfd/Read/저널/종료 시도·원래 capture를 바꾸지 못하고, 정상 원래 owner는 Read/Raw 각1회와
+같은 뷰를 유지한다. COMMIT 뒤 stale head 재호출도 원문·뷰·관측 횟수가 불변이며 물리/회계
+권한은 false다. fixture·나머지12함수 AST는 같고 제품 모듈 변경0이다.
+
+집중6통과와 관련5전체파일162수집/실행/통과·486phase·3 exit0를 별도로 기록한다.
+집중6과 처음 보정 소스의5통과/1실패는162에 합산하지 않는다. 그 초기 실패는 비허용
+thread가 API 전에 helper의 무보호 저널 조회에서 ValueError를 낸 사례이며 두 분기 보정 후
+재검증했다. source4369 고정·정적5·원래 프로세스 모두 종료·정확한 새/tmp PG 잔여0이다.
+전체31,468은 두 번 동일한 수집 수이지 전수 통과가 아니다. 실제64 재실행·GPU/DB/source/
+Unknown/Credit 변경·보존35DB 접근은0이며 아래 구현 당시 이력과 실제 P1 잔여를 보존한다.
+
 후속 [인증된 history 종료 제어](exited-history-controller.md)는 기존 private controller에서
 이 원래 수집 경로·Planned End/Cleanup·bound outbox copy를 명시적으로 요청한다.
 아래 구현 당시 시험과 실제 수용 수준은 그대로 보존한다.

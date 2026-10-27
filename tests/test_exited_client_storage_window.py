@@ -7,12 +7,13 @@ No terminal diagnostic view is a GPU return/fence/accounting proof.
 import multiprocessing
 from concurrent.futures import ThreadPoolExecutor
 from dataclasses import replace
+from threading import Barrier, Event
 
 import pytest
 import test_runtime_user_task_window as f
 from gpu_platform_agent import runtime_rm_history_capture as m
 from gpu_platform_agent import runtime_sandbox_process as p
-from gpu_platform_agent.runtime_gsp_raw import GSPRawRejected
+from gpu_platform_agent.runtime_gsp_raw import GSPRawRejected, GSPRawStale
 from gpu_platform_evidence import runtime_gsp_diagnostic as wire
 from test_runtime_gpu_process_observation import invoke
 
@@ -138,7 +139,7 @@ def test_no_adoption_or_failed_inspection_exit_before_Read(exited, fault):
 def test_stale_terminal_CAS_has_no_pidfd_read_and_live_rejection_can_later_exit(exited):
     s, h = exited, exited["history"]
     before, reads = h.recorder.journal.bundle(), s["port"]["exit_reads"]
-    with pytest.raises(GSPRawRejected):
+    with pytest.raises(GSPRawStale):
         h.retain_exited(expected_head="0" * 64)
     assert s["port"]["exit_reads"] == reads and h.recorder.journal.bundle() == before
     with pytest.raises(GSPRawRejected):
@@ -316,20 +317,79 @@ def test_original_terminal_S1_archive_head_ACK_lost_reply_keyless_no_settlement(
 def test_actor_terminal_first_read_race_or_foreign_thread_rejects_without_resample(exited):
     s, h = exited, exited["history"]
     stop(s)
+    # Pin one pre-effect CAS head before foreign or permitted workers call the
+    # guarded API. The helper's unguarded journal snapshot is not a worker API.
+    expected_head = h.recorder.journal.state()["head"]
     if not h.threaded:
         before = h.recorder.journal.bundle()
         with ThreadPoolExecutor(max_workers=2) as pool:
-            futures = [pool.submit(retain, s) for _ in range(2)]
+            futures = [
+                pool.submit(s["capture"].retain_exited_rm_history, expected_head=expected_head)
+                for _ in range(2)
+            ]
             for future in futures:
                 with pytest.raises(GSPRawRejected):
                     future.result(timeout=10)
         assert h.recorder.journal.bundle() == before and h._exited_attempt is None
         return
     with ThreadPoolExecutor(max_workers=2) as pool:
-        results = list(pool.map(lambda _: retain(s), range(2)))
+        results = list(
+            pool.map(
+                lambda _: s["capture"].retain_exited_rm_history(expected_head=expected_head),
+                range(2),
+            )
+        )
     entry = h.recorder._entry(h.MODE)
     assert results == [entry["raw"], entry["raw"]]
     assert h.last_user_task_view is not None
     bodies = [r["body"] for r in h.recorder.journal.bundle()["records"]]
     assert sum(r["kind"] == "GSPDiagnosticRead" for r in bodies) == 1
     assert sum(r["kind"] == "GSPDiagnosticRaw" for r in bodies) == 1
+
+
+def test_terminal_stale_competitor_rejects_before_read_and_valid_owner_keeps_one_raw(exited):
+    s, h = exited, exited["history"]
+    stop(s)
+    expected_head = h.recorder.journal.state()["head"]
+    before, reads = h.recorder.journal.bundle(), s["port"]["exit_reads"]
+    started, rejected = Barrier(2), Event()
+
+    def stale():
+        started.wait(timeout=10)
+        try:
+            with pytest.raises(GSPRawStale if h.threaded else GSPRawRejected):
+                s["capture"].retain_exited_rm_history(expected_head="0" * 64)
+            assert h.recorder.journal.bundle() == before and s["port"]["exit_reads"] == reads
+            assert h._exited_attempt is h._retained_decode is h.last_user_task_view is None
+            assert not h.closed and h._retaining_exited is None
+        finally:
+            rejected.set()
+
+    def valid():
+        started.wait(timeout=10)
+        assert rejected.wait()  # Test ordering only; never an authorization timeout.
+        if not h.threaded:
+            with pytest.raises(GSPRawRejected):
+                s["capture"].retain_exited_rm_history(expected_head=expected_head)
+            return None
+        return s["capture"].retain_exited_rm_history(expected_head=expected_head)
+
+    with ThreadPoolExecutor(max_workers=2) as pool:
+        stale_result, valid_result = pool.submit(stale), pool.submit(valid)
+        assert stale_result.result() is None
+        raw = valid_result.result()
+    if not h.threaded:
+        assert raw is None and h.recorder.journal.bundle() == before
+        raw = s["capture"].retain_exited_rm_history(expected_head=expected_head)
+    entry = h.recorder._entry(h.MODE)
+    assert raw == entry["raw"]
+    bodies = [r["body"] for r in h.recorder.journal.bundle()["records"]]
+    assert sum(r["kind"] == "GSPDiagnosticRead" for r in bodies) == 1
+    assert sum(r["kind"] == "GSPDiagnosticRaw" for r in bodies) == 1
+    view = h.last_user_task_view
+    assert view is not None
+    before, reads = h.recorder.journal.bundle(), s["port"]["exit_reads"]
+    assert s["capture"].retain_exited_rm_history(expected_head="0" * 64) == raw
+    assert h.last_user_task_view is view and h.recorder.journal.bundle() == before
+    assert s["port"]["exit_reads"] == reads
+    assert not view.physical_authority and not view.accounting_eligible

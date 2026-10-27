@@ -1,4 +1,16 @@
-# v0.829 후속 현재 — 잔여5,099 검증 완료·실제 중앙 현재성 재확인
+# v0.829 후속 현재 — 종료 동시 호출 시험의 head 고정·관련162 통과
+
+[계약](exited-client-storage-retention.md) · [검증](../evidence/terminal-cas-concurrency-2026-10-27.json) · [실제 P1 선행](current-node-cohort.md).
+
+기준d6b4c1bf의 전수 시도는 31,466계획 중 7,471선택수집·call **7,378통과/1실패**에서 중단했다. 원래178작업 모두 종료·새/tmp PG 잔여0·감사2650참조를 보존한다. 중단/미실행과 옛 소스 통과를 최신 전수 성공으로 합산하지 않는다.
+
+실패한 TEST는 worker마다 보호 API 밖에서 같은 SQLite 저널의 head를 읽었다. 첫 CAS는 계속 엄격하게 거절한다. TEST1파일의 동시 호출 두 분기 모두 호출 전에 head 하나를 고정하고, 기존 stale 기대를 정확한 `GSPRawStale`로 강화했다. 새2사례는 stale 선행 거절에 pidfd/Read/원문/종료 시도 변화가 없고 정상 원래 owner가 Read/Raw 각1회·같은 뷰를 유지하는지 검증한다. 제품/scripts/fixture 변경0·나머지12함수 AST 동일이다. 원래 실패의 세부 interleaving을 계측해 증명했다고 하지 않는다.
+
+고정4369 SHA·관련5전체파일 **162수집/162실행/162통과**·486phase·3 exit0·정적5·감사102참조다. 별도 집중6통과는162에 가산0이다. 첫 집중 실행은 외부 thread 거절 분기에도 남아 있던 helper 조회에서 **5통과/1실패**했으며 원래 종료·실패를 보존한 뒤 두 분기를 고쳤다. 독립 전체 수집2회는 각각 **31,468개**, 순서/고유 ID 동일·기존 ID 제거0·신규2뿐이다. 이는 최종 전수 실행 수용이 아니다.
+
+**다음 개발·시험:** 옛 완료는 순서 결정에만 사용하고 이번 관련 실행과의 중복81개를 구분한 **24,009개 개발 탐색 우선목록**을 진행한다. 이후 후보 고정 전체31,468 회귀가 필수다. 실제 P1-O3/R2의 적격 원래 복구/물리 위험 분리·현재 실행 scope/Credit/quota→원래 source/S1/headACK·유실/재전송/재시작/current·비영GPU/LWS/지원 다중노드→동일P2/P3/RC는 그대로 남는다. 승인된 실제64는10월26일 단회 완료했으며 반복하지 않았다. 이번 실제 변경/35DB 접근0·SQL64/lock/원본11/동결45·909/b0cb 유지·중복 회계/권위/gate0·**첫 배포판 미완료**다.
+
+# v0.829 후속 이력 — 잔여5,099 검증 완료·실제 중앙 현재성 재확인
 
 [수정·잔여](release-simplification-revision-plan.md) · [로컬 검증](../evidence/remaining-development-regression-2026-10-27.json) · [실제 GET](../evidence/actual-startup-recheck-2026-10-27.json).
 

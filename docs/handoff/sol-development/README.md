@@ -1,6 +1,14 @@
 # GPT-5.6-Sol High 개발 인계서
 
-## v0.829 후속 현재 — 잔여5,099 검증 완료·실제 GET 갱신
+## v0.829 후속 현재 — 종료 동시 호출 TEST 보정·관련162 수용
+
+[현재 결과·다음 개발/시험](../../design/status.md) · [검증](../../evidence/terminal-cas-concurrency-2026-10-27.json).
+
+전수7,471선택수집/call7,378통과·1실패·원래178작업 종료를 보존했다. TEST1파일의 worker별 무보호 head 조회를 호출 전 고정으로 바꾸고 stale 선행 거절/정상 원래 owner 단일 Raw2사례를 추가했다. 제품/scripts/fixture 변경0·고정4369 SHA·5전체파일162수집/실행/통과·486phase·3 exit0·정적5·감사102참조다. 초기 집중5통과/1실패와 수정 후 집중6은162에 가산0이다.
+
+독립 전체 수집2회 각각31,468·동일 순서/ID·신규2이며 최종 전수는 아니다. 다음은24,009개 개발 탐색 우선목록→후보 고정 전수, 실제 적격P1→source/S1/headACK·비영GPU/LWS/다중노드→동일P2/P3/RC다. 옛 pass는 우선순위에만 사용한다. 실제 변경/35DB 접근0·새/tmp PG 잔여0·보존자료/909b0cb 유지·첫 배포판 미완료다.
+
+## v0.829 후속 이력 — 잔여5,099 검증 완료·실제 GET 갱신
 
 [현재 결과·다음 개발/시험](../../design/status.md) · [로컬 검증](../../evidence/remaining-development-regression-2026-10-27.json) · [실제 GET](../../evidence/actual-startup-recheck-2026-10-27.json).
 

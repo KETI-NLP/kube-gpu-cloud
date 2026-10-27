@@ -1,6 +1,20 @@
 # 05 — 개발·시험·빌드·증거 기록 실행 안내
 
-## v0.829 후속 현재 — 지정5,099 검증·현재 중앙 GET 별도 감사
+## v0.829 후속 현재 — 종료 동시 호출 head custody / 5전체파일162
+
+[결과·잔여](../../design/status.md) · [검증](../../evidence/terminal-cas-concurrency-2026-10-27.json).
+
+current native pair·고정4369 SHA에서5전체파일162수집/실행/통과·486phase, 세 묶음64/64/34·모두 exit0다. pytest2088.41/1449.81/171.95초·경고3/3/3이며 dependency deprecation과 의도적인 threaded fork 거절 경고다. 별도 집중6은151.77초/exit0·162에 가산0이다. Ruff/format/mypy/OpenAPI/design5도 통과했다.
+
+원본은 `/home/san/backup/gpu_platform/terminal-cas-fixed.BkIpGshq`이며 감사102참조·SHA `257662b56b9fa74f151cb254a7facb25025742d3f50b927d4e78ce0120d31711`이다. 원래 PID/birth 종료·정확한 신규/tmp root의 PG pidfile/프로세스0을 확인했다. collection2회 각각31,468개·순서/고유 ID 동일·기존 ID 제거0/신규2다. collect-only는 실행0이며 최종 전수 성공이 아니다.
+
+첫 보정 실행 `/home/san/backup/gpu_platform/terminal-cas-regression.OlszEVNa`의 집중6은5통과/1실패다. 비허용 thread가 보호 API 전에 helper의 저널 snapshot을 읽던 분기도 보정해야 했다. 해당 실행은 원래 종료·소스 고정·실패를 보존했고 최종 수용에서 제외했다. 기존 전수 `/home/san/backup/gpu_platform/full-regression-candidate.md3qWt36`은7,471선택수집·call7,378통과/1실패·정리 중단을 포함한 원래178작업 종료다. SIGINT 뒤 tmp_path finalizer 오류를 별도의 제품 실패나 통과로 세지 않는다. 원래 full 감사2650참조와 중단 기록을 덮어쓰지 않는다.
+
+동시 시험은 worker의 무보호 `.journal.state()` 호출이 아니라 사전 head 하나를 보호 API에 넘긴다. 새 stale 경쟁자는 Read/pidfd/원문·종료 시도 변화 없이 거절되고, 같은 원래 owner만 단일 Raw/뷰를 유지해야 한다. 기존 CAS/current를 느슨하게 하거나 실패 사례를 빼지 않는다. fixture child022·private/tmp·고유 tmp 이름·ambient kube/Docker 차단·offline Go 조건은 유지한다.
+
+다음은24,009개 개발 탐색 우선목록→후보 고정 전체31,468, 실제 적격P1→동일P2/P3/RC다. 옛 소스/집중 pass를 합산하지 않는다. 실제 변경/35DB 접근0·SQL64/lock/원본11/동결45·909b0cb 유지·첫 배포판 미완료다.
+
+## v0.829 후속 이력 — 지정5,099 검증·현재 중앙 GET 별도 감사
 
 [결과·잔여](../../design/status.md) · [로컬](../../evidence/remaining-development-regression-2026-10-27.json) · [실제 GET](../../evidence/actual-startup-recheck-2026-10-27.json).
 
