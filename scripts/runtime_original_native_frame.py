@@ -17,7 +17,7 @@ import sys
 from contextlib import ExitStack, contextmanager
 from dataclasses import asdict
 from pathlib import Path
-from typing import Any
+from typing import Any, NoReturn
 from uuid import UUID, uuid4
 
 from gpu_platform_agent.kubernetes_http import KubernetesHTTPS
@@ -394,6 +394,26 @@ def read_packet(stream, maximum):
     if type(value) is not dict:
         raise ValueError("OriginalNativePacketRejected")
     return value
+
+
+def _retain_after_input_loss(driver, retained) -> NoReturn:
+    """Fail-stop the SAME frontend once, then retain unresolved original custody.
+
+    Called only after the original command stream reaches EOF. A timeout or
+    denied command is not EOF. The existing manager owns the original pidfd
+    and its no-repeat stop flag; this is not native/GPU completion, route
+    restoration, central cancellation, source recovery or accounting authority.
+    Even a successful stop leaves the owning frame retained for explicit
+    recovery. A failed/uncertain stop must never unwind that frame.
+    """
+    from gpu_platform_agent.runtime_kubelet_command import _retain_uncertain_originals
+
+    try:
+        if driver.manager is not None:
+            driver.stop_frontend()
+    except BaseException:
+        pass  # No retry, kill, new lookup or credential-bearing error output.
+    _retain_uncertain_originals(retained)
 
 
 def review_native_access(upstream, subject, checks, gets):
@@ -1077,7 +1097,7 @@ def _main(v, stage_fd, stage_pin):
                     except BaseException:
                         pass
             if not closed and driver is not None and driver.activation_attempted:
-                _retain_uncertain_originals((driver, manager_port, view, custody, stack))
+                _retain_after_input_loss(driver, (driver, manager_port, view, custody, stack))
             if not closed:
                 raise RuntimeError("OriginalInstallerInputLostBeforeClose")
         except BaseException:

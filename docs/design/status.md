@@ -1,4 +1,12 @@
-# v0.829 후속 현재 — 복구 보정26f4 실제 Spark ARM 비활성 설치 완료
+# v0.829 후속 현재 — 설치 제어 EOF의 원래 frontend 중지 누락 보정
+
+[구현·한계](original-installer-eof-guardian.md) · [검증](../evidence/original-installer-eof-guardian-2026-10-28.json). 원래 프레임이 살아 있어도 입력 EOF에서 frontend stop 없이 custody만 보존하던 공백을 로컬9실패로 재현했다. 설치자1파일/helper1·기존 EOF 호출1곳에서 기존 소유 pidfd/단회 stop을 요청한 뒤 결과/중단과 무관하게 같은 FD/stack을 기존 retention에 보존한다. timeout/관측 누락은 EOF가 아니며 자동 restart/close/restore·중앙 취소/환급·새 권위는 없다. helper/단일 호출/typing import 외 AST는 같다.
+
+최종14전체파일 **389수집/389실행/389통과(신규16)**·실패/오류/skip0·경고2·JUnit488.783초·collection/JUnit exact·4400 SHA·새/tmp PG teardown/pidfile0·정적 검증·감사59참조다. 첫 관련328통과/22실패/39오류는 긴 시험 socket 경로였고 짧은 새/tmp에서 소스/389목록 동일 재실행했다. 초기 harness10실패·baseline9실패/1통과·집중13/16·대조2는 최종 가산0이다. 보호 검사 완화·새 전체 회귀0·SQL64/lock/원본11/동결45/35DB 유지다.
+
+package909/26f4는 그대로라 wheel/캡슐을 재빌드하지 않았다. 공식 packet이 새 프레임 소스를 내장하지만 실제 pilot 전송/host 기동·GPU/source/Unknown/Credit 변경0이다. **다음 개발·시험:** EOF 루프까지 도달한 살아 있는 프레임의 보정과 구분해, 원격 프레임 자체 소실/막힌 in-flight의 독립 guardian·내구 복구 및 적격 실제 allocation/end/fence를 구현·검증해야 한다. 같은 실행 source/S1/Raw/archive/headACK 장애/current·기존 비영GPU/LWS·지원 다중노드→동일P2/P3/고정RC·최종 전수는 남으며 첫 배포판 미완료다.
+
+# v0.829 후속 이력 — 복구 보정26f4 실제 Spark ARM 비활성 설치 완료
 
 [실제 설치 계약](raw-recovery-arm-inactive-install.md) · [검증](../evidence/raw-recovery-arm-inactive-install-2026-10-28.json). 기존 승인 범위·새 자격/현재 완료parent를 대조해 이미 만든 ARM V6를 새26f4 불변 prefix에 단회 설치했다. 마지막 실제711233 대비 모듈9/artifact3 변경·나머지42 동일이다. 전체909/CLI27·재개방2회/각import51·설치된 TEST 잠금/FD 정리8경우/source AST2를 수용했다. 이것은 실제 ARM CPU/설치 수용이지 원래 source/S1·GPU 반환/fence·정산 수용이 아니다.
 

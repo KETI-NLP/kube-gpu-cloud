@@ -1,6 +1,12 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
-## v0.829 후속 현재 — 복구 보정26f4 실제 ARM 설치 수용 / 발행 후 복구가 다음
+## v0.829 후속 현재 — EOF의 원래 frontend 중지 보정 / 전체 프레임 소실 복구 잔여
+
+[계약](../../design/original-installer-eof-guardian.md) · [검증](../../evidence/original-installer-eof-guardian-2026-10-28.json). 활성화된 원래 프레임의 제어 입력 EOF에서 기존 단회 frontend stop을 요청하고 성공/실패 모두 원래 custody를 보존하도록 설치자1파일을 보정했다. 신규16 포함 관련14파일389수집/실행/통과·실패/오류/skip0·4400 SHA·새/tmpPG 종료·감사59참조다. 긴 socket 경로의 초기328통과/22실패/39오류는 보존하고 소스/389목록 동일·짧은 새/tmp에서 재실행했다. 새 전체 회귀·실제 pilot/GPU/source/Unknown/Credit/35DB 접근·변경0이다. package909/26f4 불변으로 재빌드0이다.
+
+**다음 개발·시험:** 원격 프레임 자체 소실/막힌 in-flight 연산의 독립 guardian·내구 복구 및 적격 실제 allocation/end/fence→같은 실행 P1 source/S1/Raw/headACK 장애·재전송/재시작/current·기존 비영GPU/LWS/다중노드 정산→동일P2/P3/고정RC·최종 전수다. EOF 보정이나 기존 v620 준비 checkpoint를 이 전체 복구/물리 권위로 올리거나 다음 구현으로 반복하지 않는다. 첫 배포판 미완료다.
+
+## v0.829 후속 이력 — 복구 보정26f4 실제 ARM 설치 수용 / 발행 후 복구가 다음
 
 [실제 설치](../../design/raw-recovery-arm-inactive-install.md) · [검증](../../evidence/raw-recovery-arm-inactive-install-2026-10-28.json). 새26f4 prefix에 공식 V6 단회 설치·909/CLI27·재개방2/import51·installed TEST cleanup8/source AST2를 수용했다. 기존40 manifest/원문·중앙5 보존, 임시 Pod/정책 UID 조건부 정리/부재 뒤 같은 inode 독립 재개방 완료다. 명시 명령333/driver11 모두 exit0·4397 SHA·감사434참조·기존331 재사용/새pytest·PG·전수·35DB접근0이다. 중앙317·GPU/source/key/Unknown/Credit는 바꾸지 않았다.
 

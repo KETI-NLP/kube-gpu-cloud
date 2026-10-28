@@ -1,5 +1,11 @@
 # P1-O3/R2-A — 실제 기동 대상의 전체 소스 cohort 정합
 
+## 최신 로컬 복구 보정 — 입력 EOF의 원래 frontend 단회 stop
+
+[계약](original-installer-eof-guardian.md) · [검증](../evidence/original-installer-eof-guardian-2026-10-28.json). 설치자 프레임이 살아 있는 EOF 경로에 기존 frontend stop을 연결하고 결과와 무관하게 같은 FD/custody를 보존한다. 관련389수집/실행/통과(신규16)·4400 SHA·새/tmpPG 종료·감사59참조다. 첫 관련328/22실패/39오류는 길이 초과 fixture 경로를 짧은 새/tmp로 바로잡아 소스/389목록 동일 재실행했다. source/권한/회계 gate는 완화하지 않는다.
+
+실제 host/cluster/GPU/source/Unknown/Credit 변경·35DB 접근·전체 회귀0이다. package909/26f4 불변이며 아래 실제 ARM 설치/중앙317 이력을 새 guardian의 실제 수용으로 올리지 않는다. 원격 프레임 자체 소실·막힌 in-flight의 독립 guardian/내구 복구·적격 실제 allocation/end/fence와 같은 실행 P1/비영 정산/다중노드→동일P2/P3/RC는 남는다.
+
 ## 최신 실제 설치 — Spark ARM26f4 / 중앙317 유지
 
 [계약](raw-recovery-arm-inactive-install.md) · [검증](../evidence/raw-recovery-arm-inactive-install-2026-10-28.json). 현재 완료parent26dd5ee0/head6dfaeae9에서 새 ARM26f4 불변 prefix를 단회 설치·909/CLI27·installed TEST cleanup8/source AST2·재개방2/import51·UID 정리 뒤 같은 inode15074305를 수용했다. 기존40 manifest/중앙5/원문 보존·명시333명령/11driver 모두 exit0·4397 SHA·감사434참조다. 직전331은 같은 소스 재사용/새pytest·PG·전수·35DB접근0이며 실제 source/S1/GPU/정산 권위는 아니다. 중앙317·Unknown/Credit·node boot/서비스는 그대로다.

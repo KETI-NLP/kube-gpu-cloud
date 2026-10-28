@@ -1,6 +1,12 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
-## v0.829 후속 현재 — 보정 ARM 실제 공급 완료 / 이미 구현한 준비는 반복하지 않음
+## v0.829 후속 현재 — EOF 중지와 미확정 원래 custody 보존을 분리
+
+[계약](original-installer-eof-guardian.md) · [검증](../evidence/original-installer-eof-guardian-2026-10-28.json). 기존 EOF retention은 유지하면서 원래 frontend 단회 stop 요청만 먼저 연결했다. 중지 성공도 GPU 반환/정산이 아니며 실패/중단에는 같은 원래 FD/stack을 보존한다. 기존 stop의 현재 소유/pidfd/단회 검사와 중앙 회계 경로를 재사용하고 새 authority·저널·회계기를 만들지 않는다. 설치자1파일·신규16·관련389수집/실행/통과·초기/예비 가산0·실제 변경/35DB 접근0이다.
+
+반복 공급은 하지 않는다: package909/26f4는 불변이며 새 코드가 필요한 곳은 기존 공식 packet의 embedded 프레임이다. 실제 전송/host 기동0·전체 회귀0이다. 원격 프레임 자체 소실/막힌 in-flight·독립 실제 allocation/end/fence와 같은 실행 P1/비영 정산·다중노드→동일P2/P3/RC·최종 전수를 다음 필수로 유지한다. 단순 EOF/프로세스 종료를 반환 증거로 바꾸거나 v620 준비를 반복하지 않는다.
+
+## v0.829 후속 이력 — 보정 ARM 실제 공급 완료 / 이미 구현한 준비는 반복하지 않음
 
 [실제 설치](raw-recovery-arm-inactive-install.md) · [검증](../evidence/raw-recovery-arm-inactive-install-2026-10-28.json). 현재 공식26f4 ARM 입력을 재빌드하지 않고 기존 승인/현재parent·권한에 맞춰 새 prefix에 단회 설치했다. 설치909/CLI27·독립 재개방2·installed TEST cleanup8·UID 임시2객체 정리·기존40 manifest/중앙5 보존을 수용했다. 명시333명령/11driver exit0·4397 SHA·감사434참조·직전331 재사용/새pytest·PG·전수·35DB접근0이다. GPU/source/Unknown/Credit 변경0이며 이 설치를 실제 정산 수용으로 올리지 않는다.
 

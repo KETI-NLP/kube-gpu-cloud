@@ -1,0 +1,75 @@
+{
+  "date_KST": "2026-10-28",
+  "baseline": "342976b9",
+  "development": "v0.829 follow-up",
+  "schema": "064",
+  "evidence_level": "LOCAL real CPU/Popen/pipe/pidfd and fresh /tmp PG; native/root/GPU positives are TEST",
+  "implementation": {
+    "installer_files_changed": 1,
+    "new_helpers": 1,
+    "existing_EOF_call_sites_changed": 1,
+    "AST_outside_helper_single_call_and_NoReturn_import_unchanged": true,
+    "existing_owned_frontend_stop_no_repeat_pidfd_path_reused": true,
+    "success_failure_interrupt_always_preserve_same_original_custody": true,
+    "timeout_or_observation_loss_promoted_to_EOF": false,
+    "automatic_restart_close_route_restore_central_cancel_or_refund": false,
+    "new_PID_discovery_GPU_fence_or_accounting_authority": false
+  },
+  "tests": {
+    "files": 14,
+    "collected": 389,
+    "executed": 389,
+    "passed": 389,
+    "new_cases": 16,
+    "new_unit_contract_cases": 10,
+    "new_real_CPU_pipe_cases": 6,
+    "actual_sole_writer_process_loss_tested": true,
+    "failed": 0,
+    "errors": 0,
+    "skipped": 0,
+    "warnings": 2,
+    "JUnit_seconds": 488.783,
+    "literal_collection_JUnit_exact": true,
+    "same_source_and_389_collection_order_as_first_related_attempt": true,
+    "source_files_SHA_verified": 4400,
+    "fresh_tmp_PostgreSQL_pidfiles_after_teardown": 0,
+    "whole_project_regression_executed": 0,
+    "static_lint_format_target_type_diff_design": "passed"
+  },
+  "earlier_attempts_not_summed": {
+    "initial_harness_wrong_function_AST_selection_failures": 10,
+    "corrected_baseline_failed": 9,
+    "corrected_baseline_passed": 1,
+    "focused_passed": [13, 16],
+    "first_related_passed": 328,
+    "first_related_failed": 22,
+    "first_related_setup_errors": 39,
+    "fixture_cause": "Long /tmp socket paths exceeded existing 107-byte Unix socket limit",
+    "short_private_tmp_path_comparison_passed": 2,
+    "product_path_permission_or_interpreter_checks_relaxed": false,
+    "initial_type_check_import_context_corrected_with_source_MYPYPATH": true
+  },
+  "supply_and_preservation": {
+    "package909_sha256_unchanged": "26f4c9639c5a518a36d207848ff6977a9167052b22c02e53c66a30f1f6322e46",
+    "new_wheel_or_capsule_build": false,
+    "new_source_embedded_by_existing_official_packet_path": true,
+    "new_packet_actual_pilot_transmission_or_host_start": false,
+    "SQL64_uv_lock_original11_frozen45_preserved": true,
+    "actual_cluster_GPU_source_Unknown_Credit_changes": false,
+    "preserved35DB_access": false,
+    "actual_central_requeried": false
+  },
+  "audit": {
+    "path": "/tmp/gp-eof-guardian.pBmXUqrr/audit-result.json",
+    "sha256": "2fb194021241085789568abb704eb5299306448fe3e1863fb921221593b64b8e",
+    "references": 59
+  },
+  "not_proven": [
+    "Recovery after original remote frame SIGKILL or host loss",
+    "Independent watchdog for a blocked in-flight operation",
+    "Actual qualified GPU allocation/end/fence",
+    "Actual GPU/LWS/multinode settlement or same-install P2/P3/RC acceptance"
+  ],
+  "next": "P1-O3/R2 independent guardian/durable recovery for whole remote-frame loss or blocked in-flight work, and qualified actual allocation/end/fence; same-execution P1 source/S1/raw/headACK/current/nonzero settlement/multinode, then same-install P2/P3/fixed RC/final regression",
+  "first_release_complete": false
+}

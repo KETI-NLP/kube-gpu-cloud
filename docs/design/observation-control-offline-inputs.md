@@ -1,5 +1,9 @@
 # 관측 제어 최신909의 offline 설치 입력
 
+## 최신 설치자 보정과 공급 구분 — EOF guardian은 embedded 프레임
+
+[EOF 계약](original-installer-eof-guardian.md) · [검증](../evidence/original-installer-eof-guardian-2026-10-28.json). 설치자 `runtime_original_native_frame`의 EOF stop 연결만 바뀌었고 package909/26f4·native·별도 FIRST probe·uv.lock은 그대로다. wheel/캡슐을 재빌드하지 않는다. 공식 packet이 현재 프레임 소스를 내장하지만 이번 실제 전송/host 기동0이다. 아래 ARM 실제 설치와 중앙317의 이력을 이 guardian의 실제 GPU/복구 수용으로 올리지 않는다. 관련389수집/실행/통과는 로컬 CPU/새/tmp PG·신규16이며 전체 회귀/35DB 접근0이다.
+
 ## 현재 실제 ARM 적용: 복구 보정909/26f4c963 비활성 설치 완료
 
 [실제 계약](raw-recovery-arm-inactive-install.md) · [검증](../evidence/raw-recovery-arm-inactive-install-2026-10-28.json). 아래 공식 ARM 입력을 재빌드하지 않고 Spark 새26f4 prefix에 단회 설치했다. 전체909/CLI27·재개방2/각import51·installed TEST cleanup8/source AST2·UID 임시2객체 정리 뒤 같은 inode15074305를 수용했다. 기존40 manifest/원문·중앙5 유지·명시333명령/11driver exit0·4397 SHA·감사434참조·기존331 재사용/새pytest·PG·전수0이다. 실제 ARM CPU/설치와 GPU/source/S1/정산 권위는 구분한다. 실제 중앙은317ef965이며 AMD64 신규 host 설치는 이번에 하지 않았다. 아래 “실제 적용0”은 앞선 로컬 공급 당시 이력이다.
