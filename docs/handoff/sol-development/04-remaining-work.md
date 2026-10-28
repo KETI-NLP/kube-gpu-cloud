@@ -1,6 +1,14 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
-## v0.829 후속 현재 — 관리 배치 변경 제외 / P1-O2 조회 현재성 보정
+## v0.829 후속 현재 — 새 offline909/317ef965 및 installer umask 보정 수용
+
+[최신 결과](../../design/status.md) · [공급·검증](../../evidence/observation-snapshot-offline-2026-10-28.json) · [공식 입력](../../design/observation-control-offline-inputs.md).
+
+서버 스냅샷 보정1모듈을 새 wheel7/전체909·양 아키텍처 V6에 반영했고 console27/import51/복구help3·cold bytes·native6 동일을 확인했다. installer의 umask077 의존 결함은 새 inode의 FD fchmod/확인으로 고쳤다. 최종6파일316수집/실행/통과(신규5)·948phase·실패/오류/skip0이며 초기 pipeline/helper 오류·311 중1실패·옛66/311은 가산0이다. 정확 mode staging과16손상/경쟁/부분 재시작 사례는 실제 host/GPU 수용이 아니다. 새 전달본에는 보정 stdlib installer도 별도 pin한다.
+
+다음은 Rancher 이동 없이 적격 실제 P1 선행과 source/S1/Raw/headACK·유실/재전송/재시작/current·독립 allocation/end/fence·기존 중앙 비영GPU/LWS/지원 다중노드→동일P2 공식 사용자/복구→P3 고정 지원 범위/후보 최종 회귀/RC다. 완료한 공급/진단 반복·기존 Unknown/tenant Credit/quota/Gap 임의 해제로 대신하지 않는다. 실제 클러스터/새PG/35DB 접근0·SQL64/lock/원본11/동결45 유지·첫 배포판 미완료다.
+
+## v0.829 후속 이력 — 관리 배치 변경 제외 / P1-O2 조회 현재성 보정
 
 [최신 결과](../../design/status.md) · [조회 스냅샷 검증](../../evidence/observation-read-snapshot-2026-10-28.json) · [계약](../../design/user-serving-observation-links.md).
 

@@ -1,6 +1,12 @@
 # GPT-5.6-Sol High 개발 인계서
 
-## v0.829 후속 현재 — Rancher 이동 제외 / 관측 조회 일관성 보정
+## v0.829 후속 현재 — 최신 offline 공급 / umask 독립 installer
+
+[최신 결과·다음 개발/시험](../../design/status.md) · [검증](../../evidence/observation-snapshot-offline-2026-10-28.json) · [공식 입력](../../design/observation-control-offline-inputs.md).
+
+관측 조회 보정의 새909/317ef965 wheel7·양 아키텍처 V6와 별도 보정 installer를 공급했다. 새 환경 console27/import51/복구help3·현재 서버 bytes·native6 동일을 확인했다. umask077 설치 결함은 기존 전역 설정을 바꾸지 않고 새 inode FD의 exact mode로 고쳤다. 관련6전체파일316수집/실행/통과(신규5)·948phase와16별도 바이트 실패/경쟁/재시작을 수용했으며 초기 오류·옛66/311·전수31,468은 가산0이다. 실제 host/ARM/GPU/source·정산 수용은 아니다. Rancher 이동은 제외하고 실제 P1→동일P2 사용자/복구→P3 고정 범위/후보 최종 회귀/RC가 남는다.
+
+## v0.829 후속 이력 — Rancher 이동 제외 / 관측 조회 일관성 보정
 
 [최신 결과·다음 개발/시험](../../design/status.md) · [P1-O2 검증](../../evidence/observation-read-snapshot-2026-10-28.json) · [남은 필수](04-remaining-work.md).
 

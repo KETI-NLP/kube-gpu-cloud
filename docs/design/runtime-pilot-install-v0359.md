@@ -1,5 +1,13 @@
 # v0.359 — 전용 runtime offline 설치 bootstrap
 
+## v0.829 후속: caller umask와 독립적인 exact-mode 쓰기
+
+[검증](../evidence/observation-snapshot-offline-2026-10-28.json). 새316회귀의 선행311 실행에서 caller umask077이 선언0755 binary를0700으로 만들어 다음 exact-mode 검증을 실패시키는 실제 결함을 확인했다. `write`는 검토된0600/0755만 받고 새 O_EXCL/NOFOLLOW inode를0600으로 생성해 완전히 쓴 뒤 **동일 열린 FD**에 fchmod/실제 모드 확인/fsync를 적용한다. 전역 umask·이미 존재하는 경로나 다른 inode의 권한을 바꾸지 않는다. 부모0700·자료0600·바이너리0755·부분 출력 보존/채택 거절 계약은 그대로다.
+
+umask000/022/027/077은 별도 자식에서 검증해 시험 부모의 전역 설정을 바꾸지 않았다. fchmod 실패는 private partial manifest만 보존하고 완료 영수증/자동 재호출 채택 없이 거절한다. 같은6전체파일316수집/실행/통과(신규5)·948phase·손상/경쟁/재시작16별도 사례·새 현재 V6 모드 검증을 수용했다. 캡슐 바이트와 별도로 수정 installer SHA를 전달본에 고정했다. 실제 host/기존 설치·source/키/Unknown/Credit 변경은 없으며 아래 최초 v359의 실제 설치 이력은 현재 새 입력 수용이 아니다.
+
+## 최초 계약과 수용 이력
+
 2026-10-06 KST, 기준 `8c4a68f`, DB schema062.
 [검증](../evidence/runtime-pilot-install-v0359-2026-10-06.json).
 

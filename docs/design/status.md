@@ -1,4 +1,16 @@
-# v0.829 후속 현재 — Rancher 이동 제외 / P1-O2 관측 조회 스냅샷 보정
+# v0.829 후속 현재 — 관측 보정 offline909/317ef965 공급 / 설치 umask 결함 보정
+
+[공식 입력](observation-control-offline-inputs.md) · [설치 계약](runtime-pilot-install-v0359.md) · [검증](../evidence/observation-snapshot-offline-2026-10-28.json).
+
+기준14575822의 서버 관측 스냅샷 보정을 새 wheel7·dependency31·양 아키텍처 V6에 반영했다. 전체909 payload SHA는 `317ef965…`이고 이전b0cb 대비 제품 변경은 서버1모듈뿐이다. 새 환경의 console27/import51/복구help3·전체909 bytes·수정 서버의 isolated import와 snapshot2호출을 확인했다. 고정 native6 ELF bytes·tool161/upstream1409·SQL64/lock은 보존했으며 실제 host/ARM/GPU/source 수용은 아니다.
+
+추가 isolated 검사기의 local helper import 오류로 초기 pipeline exit1을 보존했다. stdlib-only 새 검사기로 고쳐 격리를 낮추거나 성공한 wheel/native를 재빌드하지 않았다. 최초 관련311의310통과/1실패는 실제 설치기의 umask077→binary0700 결함이었다. 새 파일만0600으로 생성→완전 write→같은 FD fchmod/확인→fsync로 정확한 선언0755/0600을 보장했다. 전역 umask/기존 inode·목적지 권한은 바꾸지 않는다. 네 umask/권한 설정 실패·부분 보존/재호출 거절5사례를 추가했다.
+
+최종6파일 **316수집/316실행/316통과(신규5)**·948phase·exit0·34.85초·실패/오류/skip0·정적5·감사134참조다. 새PG fixture/잔여0이며 이전66/옛311·초기310통과를 가산하지 않는다. 새 V6 각각45artifact+manifest와 정확한 bytes/mode를 검증하고 손상/경쟁/부분 재시작16사례(child18)를 별도 수용했다. 이 합성/바이트 검사는 실제 설치/권위가 아니다. 공개 캡슐2와 보정 stdlib installer를 별도0700/0600 전달 경로에 O_EXCL/SHA/fsync로 보존했으며 옛 입력/설치/원문은 유지한다.
+
+**다음 개발·시험:** Rancher는 이동하지 않는다. 실제 P1의 적격 source/독립 allocation/end/fence·현재 scope/Credit/quota 조건을 지키며 새 입력의 실제 source/S1/Raw/headACK·유실/재전송/재시작/current와 중앙 비영GPU/LWS/다중노드 정산을 잇는다. 동일P2 공식 사용자·복구→P3 고정 지원 범위/후보 최종 회귀/RC가 남는다. 과거 전수31,468을 현재 통과로 표시하거나 Unknown/Gap/held를 임의 해제하지 않는다. 새PG/35DB/실제 클러스터·GPU·회계 변경0·첫 배포판 미완료다.
+
+# v0.829 후속 이력 — Rancher 이동 제외 / P1-O2 관측 조회 스냅샷 보정
 
 사용자는 Rancher를 옮기지 않고 플랫폼 개발을 계속하도록 결정했다. **Rancher 이동·workstation1 유지보수 준비는 현재 필수 티켓에서 제외**한다. 이미 수집한 관리 배치 자료는 당시 이력일 뿐, 특정 노드 배치나 Rancher를 제품 설치/완료 조건으로 만들지 않는다. 실제 P1의 적격 source/독립 반환·fence·중앙 정산 요구는 별개로 유지한다.
 

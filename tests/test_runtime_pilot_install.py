@@ -313,6 +313,60 @@ def test_exact_regular_layout_private_output_no_native_or_python_start(inputs):
     assert not manifest["pilot_installed"] and not manifest["daemon_started"]
 
 
+@pytest.mark.parametrize("mask", [0o000, 0o022, 0o027, 0o077], ids=["000", "022", "027", "077"])
+def test_install_modes_do_not_depend_on_caller_umask(inputs, mask):
+    # umask is process-global: exercise each host policy only in its own child,
+    # never change permissions of an existing installation or the pytest parent.
+    code = """
+import json,os,stat,sys
+from pathlib import Path
+from scripts import install_runtime_pilot_inputs as installer
+os.umask(int(sys.argv[4]))
+root=Path(sys.argv[3])
+value=installer.install_files(sys.argv[1],sys.argv[2],root)
+assert stat.S_IMODE(root.stat().st_mode)==0o700
+assert stat.S_IMODE((root/'manifest.json').stat().st_mode)==0o600
+for name,item in value['files'].items():
+ assert stat.S_IMODE((root/name).stat().st_mode)==item['mode']
+assert not value['pilot_installed'] and not value['daemon_started']
+print(json.dumps(dict(exact_modes=True,host_installed=False)))
+"""
+    result = subprocess.run(
+        [
+            sys.executable,
+            "-B",
+            "-c",
+            code,
+            str(inputs["capsule"]),
+            inputs["pin"],
+            str(inputs["destination"]),
+            str(mask),
+        ],
+        capture_output=True,
+        text=True,
+        timeout=30,
+    )
+    assert result.returncode == 0, result.stderr
+    assert json.loads(result.stdout) == {"exact_modes": True, "host_installed": False}
+
+
+def test_mode_application_failure_retains_private_partial_without_receipt(inputs, monkeypatch):
+    def denied(*args):
+        raise OSError("TEST fchmod denied")
+
+    monkeypatch.setattr(module.os, "fchmod", denied)
+    with pytest.raises(module.InstallationError):
+        install(inputs)
+    destination = inputs["destination"]
+    assert stat.S_IMODE(destination.stat().st_mode) == 0o700
+    assert sorted(p.name for p in destination.iterdir()) == ["manifest.json"]
+    assert stat.S_IMODE((destination / "manifest.json").stat().st_mode) == 0o600
+    assert not (destination / "python").exists()
+    # A partial destination is retained, never adopted by an implicit retry.
+    with pytest.raises(module.InstallationError):
+        install(inputs)
+
+
 @pytest.mark.parametrize(
     "bad",
     [

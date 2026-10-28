@@ -447,8 +447,9 @@ def host_compatible(architecture):
 
 
 def write(fd, name, raw, mode):
+    check(type(mode) is int and mode in {0o600, 0o755})
     descriptor = os.open(
-        name, os.O_WRONLY | os.O_CREAT | os.O_EXCL | os.O_NOFOLLOW | os.O_CLOEXEC, mode, dir_fd=fd
+        name, os.O_WRONLY | os.O_CREAT | os.O_EXCL | os.O_NOFOLLOW | os.O_CLOEXEC, 0o600, dir_fd=fd
     )
     try:
         view = memoryview(raw)
@@ -456,6 +457,10 @@ def write(fd, name, raw, mode):
             size = os.write(descriptor, view)
             check(size > 0)
             view = view[size:]
+        # Apply the reviewed mode to our new inode, not a pathname that another
+        # writer could replace. Caller umask must not change manifest semantics.
+        os.fchmod(descriptor, mode)
+        check(stat.S_IMODE(os.fstat(descriptor).st_mode) == mode)
         os.fsync(descriptor)
     finally:
         os.close(descriptor)

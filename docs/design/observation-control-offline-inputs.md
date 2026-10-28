@@ -1,6 +1,20 @@
 # 관측 제어 최신909의 offline 설치 입력
 
-## 현재: P1-O2 서버 조회 보정 후 공식 입력 갱신 필요
+## 현재 로컬 입력: 서버 조회 보정909/317ef965 + umask 독립 installer
+
+[검증](../evidence/observation-snapshot-offline-2026-10-28.json) · [설치 계약](runtime-pilot-install-v0359.md). 기준14575822의 서버1모듈 변경을 새 wheel7/전체909·양 아키텍처 V6에 결속했다. payload SHA는 `317ef96563ddf67eba8c4fdd3b9ab34905577667c1bb2b9fef423d75a3fdd155`, 새 선언 prefix는 `/var/lib/gpu-platform/runtime-pilot-317ef96563ddf67eba8c4fdd3b9ab349`이며 **실제 host에 생성/설치하지 않았다**. 실제 API/ARM 설치 이력과 구분한다.
+
+| 공개 입력 | bytes | SHA256 |
+| --- | ---: | --- |
+| AMD64 V6 inputs.tar | 144107520 | `eabcf32e96a3c558f5666bc18c5ce6d3429841b0ad2067d397b289b58af33b92` |
+| ARM64 V6 inputs.tar | 138639360 | `68bdb646242b0f632090f33d6b48904695d48d31b645a11e712716a9e9d98164` |
+| 보정 stdlib installer | 56115 | `e6dfbe7c4e8e521b9959a2a8fed262afdd101a1ba4c33040f8d8440f8f89bc36` |
+
+[delivery](../../.local/release-observation-snapshot-offline-317ef96563dd/delivery.json)는 일반 tar2/installer1·metadata1을 별도0700/0600에 보존한다. package source commit14575822와 installer의 이번 reviewed worktree SHA를 구분한다. installer-only umask 보정은 package909/캡슐 bytes를 바꾸지 않아 재빌드하지 않았다. 이전b0cb/711233/원래 native·키·Raw는 덮어쓰지 않았다.
+
+새 환경 console27/import51/복구help3·전체909/수정 서버 isolated import·14거절/cold 변조 거절·원복, native6 ELF bytes 동일을 확인했다. 초기 보조 reader 오류/pipeline exit1·설치 umask 결함의311 중1실패는 보존했다. 최종6전체파일316수집/실행/통과(신규5)·948phase·정확 모드 staged2·손상/경쟁/부분 재시작16사례(child18)는 로컬 수용이며 실제 ARM 실행/GPU/source/정산이 아니다. 동일 입력/진단 반복 대신 실제 P1→동일P2/P3/고정RC 최종 회귀가 남으며 Rancher 이동은 요구하지 않는다.
+
+## 이력: P1-O2 서버 조회 보정 후 당시 공식 입력 갱신 필요
 
 [관측 조회 보정](user-serving-observation-links.md) · [검증](../evidence/observation-read-snapshot-2026-10-28.json). 사용자 관측 목록/원문/assessment의 기존 DB 스냅샷 재사용2곳이 제품 서버에 추가됐다. 관련4파일66통과는 개발 소스 시험이며 아래 offline909/b0cb와 실제 API image에 이 변경이 설치됐다는 증거가 아니다. 원래 wheel/capsule/native/서명/키는 보존한다. 현재 서버 변경을 포함한 공식 입력/새 환경 검사와 후보 고정 뒤 최종 전체 회귀가 남는다. Rancher 배치 변경은 이 공급 작업의 전제가 아니다.
 
