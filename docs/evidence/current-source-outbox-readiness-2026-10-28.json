@@ -1,0 +1,80 @@
+{
+  "date_KST": "2026-10-28",
+  "baseline": "24d385a5cdb2d6a62faac09d5757df2c78619149",
+  "development": "v0.829 follow-up",
+  "schema": "064",
+  "scope": "Actual read-only central source inventory and eight original named allocation/release outboxes; no source/S1, retransmission, physical or settlement acceptance",
+  "central": {
+    "checked_as_of_UTC": "2026-10-28 08:53:50.288342+00",
+    "observation_sources_sessions_batches_archives_links": 0,
+    "allocation_sources": 2,
+    "allocation_registration_history": 5,
+    "release_sources": 6,
+    "release_registration_history": 15,
+    "allocation_and_release_sessions_snapshots_facts_conflicts": 0,
+    "current_project_sources_revoked": 0,
+    "source_credentials_authentication_tested": false,
+    "DB149_fingerprints_equal_prior_completed_transition": true,
+    "transport": "Existing migration credential in memory, owned verify-full SSH tunnel, REPEATABLE READ READ ONLY; no DDL/DML",
+    "credentials_rows_Raw_or_dump_exported_saved_or_printed": false,
+    "owned_tunnel_terminal": true
+  },
+  "original_named_outboxes": {
+    "nodes": 2,
+    "outboxes": 8,
+    "each_retained_ACK_quarantine": 0,
+    "directory_pins_registration_digests_and_central_ID_epoch_build_boot_match": true,
+    "database_bytes_and_metadata_stable_before_after": true,
+    "WAL_SHM_journal_absent": true,
+    "read_method": "Existing helper read-only host root, stdlib-only host Python -I -B; pinned original directory/FD, SQLite mode=ro/immutable/query_only, scope digest and counts only",
+    "helper_UID_image_container_restart_node_UID_and_boot_checked_before_after": true,
+    "workstation1_sources_matching_current_boot": 4,
+    "workstation1_boot_id": "b75565e4-29cf-4559-a17b-90371d0f177d",
+    "Spark_sources_matching_current_boot": 0,
+    "Spark_registered_boot_id": "740756ad-e5bb-4547-8f43-85c3dba85604",
+    "Spark_current_boot_id": "1c87abbf-9d3a-4f78-b1d1-1a8e79b0b525",
+    "host_key_or_token_files_opened": false,
+    "Raw_or_ACK_rows_exported": false,
+    "writer_native_owner_bootstrap_repair_flush_register_or_ACK_write": false,
+    "global_host_or_archive_absence_proved": false,
+    "physical_return_fence_or_settlement_authority": false
+  },
+  "recorded_commands": {
+    "DB_transport_metadata": 26,
+    "host_metadata_and_exec": 16,
+    "host_execs": 2,
+    "all_exit0": true,
+    "identity_and_permission_review_POSTs_not_labelled_GET_only": true,
+    "all_underlying_transport_requests_counted": false
+  },
+  "verification": {
+    "source_SHA_files_before_after_equal": 4384,
+    "product_scripts_TEST_SQL_uv_lock_changes": 0,
+    "SQL64_original11_frozen45_preserved": true,
+    "new_pytest_collected": 0,
+    "new_pytest_executed": 0,
+    "new_pytest_passed": 0,
+    "new_tmp_PostgreSQL_fixtures": 0,
+    "full_project_regression": false,
+    "preserved35DB_contacted_started_migrated": false,
+    "GPU_BPF_node_service_Rancher_or_Unknown_Credit_changes": false
+  },
+  "initial_local_review": {
+    "exit": 1,
+    "error": "NameError: missing hashlib import in auxiliary review script",
+    "remote_commands_or_pytest": 0,
+    "corrected_without_repeating_actual_checks": true
+  },
+  "audit": {
+    "path": "/tmp/gp-current-source-read.yOD6yBya/audit-result.json",
+    "sha256": "f243ebe6dde9380cf6fa378cfd8ca3bec7b472340d9cf489077faee99354a51d",
+    "references": 62
+  },
+  "next": [
+    "P1-O3/R2 supported backend: actual allocation, complete backing termination and rerun fence; legal current execution conditions preserving original Unknown, tenant Credit and quota",
+    "Same execution P1-O2 source/S1/Raw/archive/headACK, response loss/retransmission/restart/currentness, existing central nonzero GPU/LWS settlement and supported multinode acceptance",
+    "Same-install P2 official user/recovery journey, P3 fixed support scope and frozen-candidate full regression/RC"
+  ],
+  "empty_flush_source_rotation_project_bypass_or_repeated_install_as_progress": false,
+  "first_release_complete": false
+}

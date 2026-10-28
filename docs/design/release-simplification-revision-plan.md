@@ -1,6 +1,12 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
-## v0.829 후속 현재 — 실제 중앙 전환 수용 / 같은 회귀 재실행 축소
+## v0.829 후속 현재 — 중앙/로컬 원문 부재의 증거 범위 분리
+
+[검증](../evidence/current-source-outbox-readiness-2026-10-28.json)에서 중앙 session/raw0만으로 노드 미전송 원문0을 추정하지 않고 원래 outbox8을 별도 읽기 전용 검사했다. 지정8개 각각 retained/ACK/quarantine0·원래 pin/등록 digest·전후 DB bytes 일치를 확인했다. 전역 원본 부재나 NeverAllocated 증명으로 확대하지 않는다. Spark 등록 boot 불일치는 새 epoch로 과거 Gap을 지울 이유가 아니다.
+
+실행할 자료가 없는 flush·같은 설치/GET 반복은 다음 구현에서 제외한다. P1-O3/R2의 실제 allocation·전체 backing 종료·재실행 차단 backend와 적법한 현재 실행 조건을 먼저 해결하고, 같은 실행의 P1-O2 내구 원문/재전송·비영 중앙 정산→동일P2→P3/RC를 수용한다. 이는 새 gate/회계기가 아니라 기존 필수 계약의 미수용 부분이다. Rancher 이동·GPU reset·Unknown/tenant 예산 우회0이다. 이번 제품/TEST 변경과 새 pytest/새PG0·DB26/host16명령 exit0·DB149 지문 직전 완료와 같음·보존자료 유지·첫 배포판 미완료다.
+
+## v0.829 후속 이력 — 실제 중앙 전환 수용 / 같은 회귀 재실행 축소
 
 [전환 결과](observation-snapshot-central-image.md) · [검증](../evidence/observation-snapshot-central-rollout-2026-10-28.json). 완료한 node 공급을 반복하지 않고 공식 공동 CAS5로 실제 중앙4의 설치909·역할/TLS·DB149 전후 보존·GET14를 수용했다. 제품/scripts/TEST 변경0·직전459통과와 bytes 동일을 확인해 재사용했으며 새 pytest/새PG/전체 회귀를 실행했다고 하지 않는다. 최종 RC 소스 고정 뒤 전수는 별도다.
 

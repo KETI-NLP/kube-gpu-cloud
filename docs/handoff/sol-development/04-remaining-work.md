@@ -1,6 +1,16 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
-## v0.829 후속 현재 — 실제 중앙909·DB149 보존 완료 / 실제P1이 다음
+## v0.829 후속 현재 — 원래 outbox8 실제 대조 완료 / P1 실행 증거가 선행
+
+[최신 상태](../../design/status.md) · [검증](../../evidence/current-source-outbox-readiness-2026-10-28.json) · [P1 조건](../../design/current-node-cohort.md).
+
+중앙 observation source/session/batch/archive/link0·allocation/release source8의 session/raw0과 원래 노드 outbox8의 retained/ACK/quarantine0을 각각 실제로 확인했다. 지정8개 밖의 원본 부재 증명은 아니다. workstation1 등록4는 현재 boot 일치, Spark 등록4는 현재 boot 불일치다. 새 epoch/프로젝트나 빈 flush로 과거 Gap/Unknown·현재 tenant Credit/quota를 우회하지 않는다. 같은909 공급·전환·진단을 반복하지 않는다.
+
+기록 DB26/host16명령 모두 exit0·읽기 전용 tunnel 종료·DB149 지문 직전 전환과 동일·4384 SHA/SQL64/lock/원본11/동결45 유지·35DB 접근0이다. 제품 변경/새 pytest 수집·실행·통과/새PG0이며 실제 source/S1/재전송/정산 수용은 아니다. 키·토큰을 여는 host writer·GPU/reset/Rancher 변경0이다.
+
+**바로 다음:** P1-O3/R2 지원 backend의 실제 allocation·전체 backing 종료·재실행 차단과 적법한 실행 조건을 해결한다. 이후 같은 실행의 P1-O2 source/S1/Raw/archive/headACK·유실/재전송/재시작/current→기존 중앙 비영GPU/LWS·지원 다중노드 정산→동일P2 공식 사용자/복구→P3 고정 범위/후보 최종 회귀/RC다. 현재 추가 RBAC/관리 이동 승인이 필요한 것으로 바꾸지 않으며 첫 배포판 미완료다.
+
+## v0.829 후속 이력 — 실제 중앙909·DB149 보존 완료 / 실제P1이 다음
 
 [최신 상태](../../design/status.md) · [공식 전환](../../design/observation-snapshot-central-image.md) · [검증](../../evidence/observation-snapshot-central-rollout-2026-10-28.json).
 

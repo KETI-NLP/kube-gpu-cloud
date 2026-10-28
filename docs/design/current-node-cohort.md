@@ -1,6 +1,16 @@
 # P1-O3/R2-A — 실제 기동 대상의 전체 소스 cohort 정합
 
-## 현재: 실제 중앙909 반영 / 적격 실제 source·실행 조건은 미충족
+## 현재: 원래 source8/outbox8 대조 / 원문 재전송으로 해소할 상태가 아님
+
+[실제 결과](../evidence/current-source-outbox-readiness-2026-10-28.json). 기준24d385a5의 중앙909를 유지한 채 기존 pilot DB를 REPEATABLE READ READ ONLY로 조회했다. UTC08:53:50에 observation source/session/batch/archive/link0, allocation source2/등록이력5·release source6/등록이력15, 각각 session/snapshot/fact0이다. DB149 지문은 직전 완료 전환과 같고 transport는 종료했다. 등록8개가 존재한다는 사실은 source 자격의 현재 인증·allocation/반환/fence 권위가 아니다.
+
+이어 현재 user-25cp2·kube-system UID·Node UID/boot·기존 toolkit helper UID/image/container/restart·read-only host root를 전후 검사했다. 두 helper에서 기존 `/usr/bin/python3 -I -B`의 stdlib만 사용해 명시된 outbox8개와 공개 등록을 읽었다. 원래 directory pin·등록 digest/중앙 ID/epoch/build/boot가 맞고 DB8의 metadata/bytes가 전후 같다. WAL/SHM/journal이 없음을 확인한 SQLite mode=ro/immutable/query_only의 count 조회에서 **각 retained/ACK/quarantine0**이다. key/token 파일·원문/receipt row export·source constructor/writer·native owner 재개·등록/flush/ACK 쓰기·GPU 호출0이다. DB transport의 기존 자격 사용과 host reader의 무자격 파일 조회를 구분한다.
+
+workstation1 source4는 현재 boot `b75565e4-29cf-4559-a17b-90371d0f177d`와 같고, Spark source4의 등록 boot `740756ad-e5bb-4547-8f43-85c3dba85604`는 현재 `1c87abbf-9d3a-4f78-b1d1-1a8e79b0b525`와 다르다. 이는 historical outbox를 읽은 결과이지 current 실행 gate를 완화한 것이 아니다. 같은 boot도 물리 반환 권위가 아니고 새 boot 등록도 과거 Gap/Unknown을 복구하지 않는다. 이8개 밖의 Raw/보관소를 전역 탐색하거나 부재를 주장하지 않는다.
+
+명시 DB26/host16명령 exit0·새 pytest 수집/실행/통과0·제품/scripts/TEST 변경0·새PG/35DB 접근0이다. 읽기 성공을 실제 relay/재시작/응답 유실·GPU/LWS 정산으로 승격하지 않는다. **다음 구현은 P1-O3/R2 지원 backend의 실제 allocation·전체 backing 종료·재실행 차단과 적법한 실행 조건 해결**이다. 이후 같은 실행의 P1-O2 source/S1/Raw/archive/headACK·재전송/재시작/current와 기존 비영 정산·지원 다중노드를 잇는다. 빈 outbox flush/같은 진단·추가 선택 hook·관리 이동을 반복하지 않고 동일P2/P3/RC는 미완료다.
+
+## 이력: 실제 중앙909 반영 / 적격 실제 source·실행 조건은 미충족
 
 [중앙 설치/전환](observation-snapshot-central-image.md) · [검증](../evidence/observation-snapshot-central-rollout-2026-10-28.json). 실제 중앙4는909/317ef965·b63bcf72…로 공식 전환됐고 역할/TLS·DB149 전후 지문을 보존했다. 호스트 native prefix·원래 source/키·GPU를 이번에 바꾸지 않았다. 새 current parent는26dd5ee0…/head6dfaeae9…이며 옛 fdfa7ba3… 이력은 보존한다. Rancher는 이동하지 않는다.
 

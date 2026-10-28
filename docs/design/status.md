@@ -1,4 +1,16 @@
-# v0.829 후속 현재 — 관측 보정 실제 중앙909 전환·DB149 보존 수용
+# v0.829 후속 현재 — 실제 source/outbox 대조 / 재전송 대기 원문 없음
+
+[실제 검증](../evidence/current-source-outbox-readiness-2026-10-28.json) · [남은 P1 조건](current-node-cohort.md). Rancher는 이동하지 않는다. 중앙909 전환은 완료 이력이며 반복하지 않는다.
+
+UTC08:53:50의 기존 pilot 읽기 전용 조회에서 NRI observation source/session/batch/archive/link는0, allocation source2/release source6의 session/snapshot/fact는0이다. 이어 지정된 두 노드의 원래 outbox8을 read-only mount·SQLite mode=ro/immutable/query_only로 확인했다. 각각 retained/ACK/quarantine0·등록 digest/디렉터리 pin 일치·DB bytes/metadata 전후 동일이다. 중앙0만으로 로컬0을 추정하지 않고 별도로 확인했으며 **이8개 밖의 호스트 원문/보관소 부재는 증명하지 않는다.**
+
+workstation1의4개는 등록 boot와 현재 boot가 같지만 allocation/종료/fence 권위는 아니다. Spark의4개는 등록 boot740756ad…와 현재1c87abbf…가 다르다. source만 새로 등록해도 원래 Gap/Unknown·tenant Credit/quota가 해결되지는 않는다. 빈 outbox flush·키/토큰 열기·writer/native owner 재개·재등록·GPU/reset·Rancher 변경0이다. DB 전송은 기존 자격을 메모리에서 사용했고 row/자격/원문을 출력·저장하지 않았다.
+
+기록한 DB 전송26명령·host metadata/exec16명령은 모두 exit0이며 읽기 전용 tunnel은 종료했다. source4384 SHA/SQL64/lock/원본11/동결45를 보존했고 DB149 지문은 직전 완료 전환의 값과 같다. **이번 제품 변경·pytest 수집/실행/통과·새PG·전체 회귀0**이며 실제 재전송/장애 주입/정산 수용이 아니다. 감사62참조·보존35DB 접근0이다.
+
+**다음 개발·시험:** P1-O3/R2의 실제 allocation·전체 backing 종료·재실행 차단을 증명할 지원 backend와 원래 Unknown을 보존하는 적법한 실행 조건을 해결한다. 그 뒤 같은 실행의 P1-O2 source/S1/Raw/archive/headACK·응답 유실/재전송/재시작/current→기존 중앙 비영GPU/LWS·지원 다중노드 정산을 수용한다. 비어 있는8개 재조회/flush나 같은 설치를 다음 구현으로 반복하지 않는다. 동일P2 공식 사용자/복구→P3 고정 범위/후보 최종 회귀/RC는 남으며 **첫 배포판 미완료**다.
+
+# v0.829 후속 이력 — 관측 보정 실제 중앙909 전환·DB149 보존 수용
 
 [공동 전환·설치 계약](observation-snapshot-central-image.md) · [실제 검증](../evidence/observation-snapshot-central-rollout-2026-10-28.json) · [남은 실제P1](current-node-cohort.md).
 
