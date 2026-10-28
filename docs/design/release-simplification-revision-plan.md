@@ -1,6 +1,12 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
-## v0.829 후속 현재 — 보정 소스의 실제 공급 범위를 분리
+## v0.829 후속 현재 — 보정 ARM 실제 공급 완료 / 이미 구현한 준비는 반복하지 않음
+
+[실제 설치](raw-recovery-arm-inactive-install.md) · [검증](../evidence/raw-recovery-arm-inactive-install-2026-10-28.json). 현재 공식26f4 ARM 입력을 재빌드하지 않고 기존 승인/현재parent·권한에 맞춰 새 prefix에 단회 설치했다. 설치909/CLI27·독립 재개방2·installed TEST cleanup8·UID 임시2객체 정리·기존40 manifest/중앙5 보존을 수용했다. 명시333명령/11driver exit0·4397 SHA·감사434참조·직전331 재사용/새pytest·PG·전수·35DB접근0이다. GPU/source/Unknown/Credit 변경0이며 이 설치를 실제 정산 수용으로 올리지 않는다.
+
+v620의 발행 전 S1 내구 metadata/checkpoint는 이미 구현돼 있다. 새로 만드는 계획으로 반복하지 않고 **발행 후/관측 준비 중 원래 owner 전체 소실의 guardian/내구 복구·적격 실제 allocation/end/fence**를 다음 필수로 유지한다. 같은 실행 P1 source/S1/Raw/headACK 장애/current·기존 비영GPU/LWS/다중노드→동일P2/P3/RC·최종 전수는 남는다. 완료 공급/진단 반복·Rancher 이동·Unknown 우회·선택 기능 확대 없이 첫 배포판 목표를 유지한다.
+
+## v0.829 후속 이력 — 보정 소스의 실제 공급 범위를 분리
 
 [입력](observation-control-offline-inputs.md) · [검증](../evidence/raw-recovery-offline-inputs-2026-10-28.json). 45efc383의 복구 보정을 새 offline909/26f4c963에 반영하고 새 설치 bytes/TEST8·캡슐 staging 실패/경쟁/재시작으로 검증했다. 같은 소스331은 재사용·새 pytest/새PG/전체 회귀0이며 실제 host/cluster·GPU/원래 source/S1 수용으로 올리지 않는다. 기존 산출물/원문/Unknown을 보존하고 완료 공급 반복 없이 적격 실제 backend·원래 복구/위험 격리·같은 실행 P1/비영GPU/LWS/다중노드→동일P2/P3/RC·최종 전수로 잇는다. Rancher 이동·Unknown 강제 해제·선택 확대는 없다.
 

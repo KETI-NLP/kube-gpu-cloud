@@ -1,6 +1,12 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
-## v0.829 후속 현재 — 불필요 실행 정리 / 실제 원인과 정산 기록 구분
+## v0.829 후속 현재 — 복구 보정26f4 실제 ARM 설치 수용 / 발행 후 복구가 다음
+
+[실제 설치](../../design/raw-recovery-arm-inactive-install.md) · [검증](../../evidence/raw-recovery-arm-inactive-install-2026-10-28.json). 새26f4 prefix에 공식 V6 단회 설치·909/CLI27·재개방2/import51·installed TEST cleanup8/source AST2를 수용했다. 기존40 manifest/원문·중앙5 보존, 임시 Pod/정책 UID 조건부 정리/부재 뒤 같은 inode 독립 재개방 완료다. 명시 명령333/driver11 모두 exit0·4397 SHA·감사434참조·기존331 재사용/새pytest·PG·전수·35DB접근0이다. 중앙317·GPU/source/key/Unknown/Credit는 바꾸지 않았다.
+
+**다음 개발·시험:** v620의 발행 전 S1 내구 metadata/checkpoint는 이미 구현됐으므로 신규 작업으로 반복하지 않는다. 남은 P1-O3/R2 **발행 후 원래 owner 전체 소실의 guardian/내구 복구·적격 실제 allocation/end/fence**→같은 실행 P1-O2 source/S1/Raw/headACK 유실·재전송/재시작/current·기존 비영GPU/LWS·지원 다중노드 정산→동일P2/P3/고정RC·최종 전수다. 설치/합성 TEST를 실제 GPU·정산으로 올리지 않으며 첫 배포판 미완료다.
+
+## v0.829 후속 이력 — 불필요 실행 정리 / 실제 원인과 정산 기록 구분
 
 [조치·원인](../../design/unneeded-work-and-stop-2026-10-28.md) · [검증](../../evidence/unneeded-work-and-stop-2026-10-28.json). 실제 LWS0·양 노드 compute목록0을 확인하고, 플랫폼 의존성이 아닌 Spark Ollama만 정상 stop1회/exit0·inactive/PID0으로 중지했다. enabled 설정·GUI/드라이버/RKE2/Docker/containerd·Rancher/DB/source/Unknown/Credit는 보존했다. 명시 명령33/exit0·4395 SHA·감사48참조·새pytest/PG/전수/35DB접근0이다. 과거 시험은 이미 종료됐으며 당시 health 내부 예외는 미기록이다. 중앙 발행과 S1/내구 복구 준비 사이 실패 구간을 단순 서비스 실행 문제로 바꾸지 않는다.
 

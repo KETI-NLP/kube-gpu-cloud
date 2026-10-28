@@ -1,6 +1,10 @@
 # 최신909 관측 제어의 실제 Spark 비활성 설치
 
-## 현재 — 관측 실행 자식 함수를 포함한 ARM711233 단회 설치
+## 현재 — 복구 보정 ARM26f4 실제 단회 설치
+
+2026-10-28 · 기준164e5456 · [계약](raw-recovery-arm-inactive-install.md) · [검증](../evidence/raw-recovery-arm-inactive-install-2026-10-28.json). 새 prefix는 `/var/lib/gpu-platform/runtime-pilot-26f4c9639c5a518a36d207848ff6977a`, manifest26ddcd67…·payload909/26f4c963…·pin device66306/inode15074305/root/040700이다. 기존40 manifest/원문 보존·공식 installer 단회·CLI27/909·재개방2/각import51·실제 installed TEST cleanup8/source AST2·UID 임시2개 정리/부재 뒤 독립 재개방을 수용했다. 명시333명령/11driver 모두 exit0·4397 SHA·감사434참조·기존331 재사용/새pytest·PG·전수0이다. 실제 중앙317/Unknown/Credit 유지·source/키/daemon/hook/GPU·35DB 접근0이다. 이후 같은 설치를 반복하거나 GPU 정산 수용으로 승격하지 않는다.
+
+## 이력 — 관측 실행 자식 함수를 포함한 ARM711233 단회 설치
 
 2026-10-26 · 기준 `47d4e809` · [검증](../evidence/client-storage-observed-child-actual-2026-10-26.json).
 

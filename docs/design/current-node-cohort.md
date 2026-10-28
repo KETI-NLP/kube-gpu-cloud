@@ -1,5 +1,11 @@
 # P1-O3/R2-A — 실제 기동 대상의 전체 소스 cohort 정합
 
+## 최신 실제 설치 — Spark ARM26f4 / 중앙317 유지
+
+[계약](raw-recovery-arm-inactive-install.md) · [검증](../evidence/raw-recovery-arm-inactive-install-2026-10-28.json). 현재 완료parent26dd5ee0/head6dfaeae9에서 새 ARM26f4 불변 prefix를 단회 설치·909/CLI27·installed TEST cleanup8/source AST2·재개방2/import51·UID 정리 뒤 같은 inode15074305를 수용했다. 기존40 manifest/중앙5/원문 보존·명시333명령/11driver 모두 exit0·4397 SHA·감사434참조다. 직전331은 같은 소스 재사용/새pytest·PG·전수·35DB접근0이며 실제 source/S1/GPU/정산 권위는 아니다. 중앙317·Unknown/Credit·node boot/서비스는 그대로다.
+
+발행 전 S1 metadata/checkpoint는 v620부터 구현돼 있다. 이를 미구현으로 반복하지 않고 발행 후 owner 전체 소실의 guardian/내구 복구·적격 실제 allocation/end/fence→같은 실행 P1/중앙 비영 정산·다중노드→동일P2/P3/RC를 진행해야 한다. 같은 설치·자기 진단·Rancher 이동은 다음 필수 구현을 대신하지 않는다.
+
 ## 최신 실제 운영 — 불필요 Ollama만 중지 / 과거 시험은 이미 종료
 
 [원인·조치](unneeded-work-and-stop-2026-10-28.md) · [검증](../evidence/unneeded-work-and-stop-2026-10-28.json). UTC12:49:03에 LWS0·두 GPU 노드 Pod84/GPU요청0·NVIDIA compute목록0이다. Spark의 별도 Ollama만 현재 unit/PID/역의존성 확인 뒤 정상 stop1회/exit0·inactive/PID0으로 중지했다. enabled 상태는 유지하며 이후 부팅에 다시 시작될 수 있다. gdm/persistenced/RKE2/Docker/containerd·node/helper 신원은 전후 같다. Rancher/GUI/GPU reset·DB/source/Unknown/Credit 변경0·보존35DB 접근0이다.

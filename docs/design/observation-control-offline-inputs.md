@@ -1,6 +1,10 @@
 # 관측 제어 최신909의 offline 설치 입력
 
-## 현재 로컬 공급: raw 복구 중단 보정909/26f4c963 / 실제 환경 적용0
+## 현재 실제 ARM 적용: 복구 보정909/26f4c963 비활성 설치 완료
+
+[실제 계약](raw-recovery-arm-inactive-install.md) · [검증](../evidence/raw-recovery-arm-inactive-install-2026-10-28.json). 아래 공식 ARM 입력을 재빌드하지 않고 Spark 새26f4 prefix에 단회 설치했다. 전체909/CLI27·재개방2/각import51·installed TEST cleanup8/source AST2·UID 임시2객체 정리 뒤 같은 inode15074305를 수용했다. 기존40 manifest/원문·중앙5 유지·명시333명령/11driver exit0·4397 SHA·감사434참조·기존331 재사용/새pytest·PG·전수0이다. 실제 ARM CPU/설치와 GPU/source/S1/정산 권위는 구분한다. 실제 중앙은317ef965이며 AMD64 신규 host 설치는 이번에 하지 않았다. 아래 “실제 적용0”은 앞선 로컬 공급 당시 이력이다.
+
+## 이력 로컬 공급: raw 복구 중단 보정909/26f4c963 / 당시 실제 환경 적용0
 
 [복구 계약](raw-recovery-interruption-cleanup.md) · [검증](../evidence/raw-recovery-offline-inputs-2026-10-28.json). 기준45efc383의 package909 SHA `26f4c9639c5a518a36d207848ff6977a9167052b22c02e53c66a30f1f6322e46`를 wheel7/양 아키텍처 V6에 결속했다. 이전5f35 대비 allocation/release source·recovery4모듈만 바뀌었다. 새 선언 prefix는 `/var/lib/gpu-platform/runtime-pilot-26f4c9639c5a518a36d207848ff6977a`이며 이번 실제 host 생성/설치는0이다.
 

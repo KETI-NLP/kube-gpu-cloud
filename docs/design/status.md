@@ -1,4 +1,12 @@
-# v0.829 후속 현재 — 불필요 실행 조사 / Spark Ollama 정상 중지
+# v0.829 후속 현재 — 복구 보정26f4 실제 Spark ARM 비활성 설치 완료
+
+[실제 설치 계약](raw-recovery-arm-inactive-install.md) · [검증](../evidence/raw-recovery-arm-inactive-install-2026-10-28.json). 기존 승인 범위·새 자격/현재 완료parent를 대조해 이미 만든 ARM V6를 새26f4 불변 prefix에 단회 설치했다. 마지막 실제711233 대비 모듈9/artifact3 변경·나머지42 동일이다. 전체909/CLI27·재개방2회/각import51·설치된 TEST 잠금/FD 정리8경우/source AST2를 수용했다. 이것은 실제 ARM CPU/설치 수용이지 원래 source/S1·GPU 반환/fence·정산 수용이 아니다.
+
+자기 Pod/정책은 nonce/현재권한/UID precondition으로 정리하고 부재 뒤 별도 helper 프로세스에서 같은 prefix inode15074305를 재검증했다. 기존40 manifest/parent metadata·중앙5 UID/spec/Ready/Secret digest·원문을 보존했다. 명시 명령333/exit0·driver11/exit0·4397 SHA·감사434참조다. 같은 소스의 기존331은 재사용·새 pytest 수집/실행/통과·새PG/전수·35DB 접근0이다. 실제 중앙317ef965·기존 Unknown/Credit 유지·GPU/hook/source/key/서비스 변경0이다.
+
+**다음 개발·시험:** 발행 전 S1 내구 metadata/checkpoint는 v620에 이미 구현됐으므로 반복하지 않는다. 남은 P1-O3/R2는 **발행 후/관측 준비 중 원래 owner 전체 소실의 guardian·내구 복구와 적격 실제 allocation/end/fence 생산 경로**다. 같은 실행 P1-O2 source/S1/Raw/archive/headACK 장애·재전송/재시작/current·기존 비영GPU/LWS·지원 다중노드→동일P2/P3/고정RC·최종 전수가 남는다. 같은 설치/진단·Rancher 이동·Unknown 강제 해제로 대체하지 않으며 첫 배포판 미완료다.
+
+# v0.829 후속 이력 — 불필요 실행 조사 / Spark Ollama 정상 중지
 
 [원인·조치](unneeded-work-and-stop-2026-10-28.md) · [실제 검증](../evidence/unneeded-work-and-stop-2026-10-28.json). UTC12:49:03의 전체 LWS0·두 GPU 노드 Pod84/GPU요청0·NVIDIA compute목록0을 확인했다. 과거 시험은 이미 중지됐고 ExecutionUnknown은 계속 실행 중이라는 뜻이 아니다. 당시 health 내부 예외는 미기록이므로 Ollama/AMD/Rancher를 원인으로 단정하지 않는다. 중앙 발행 뒤 S1 생성 전 실패·내구 복구 입력 공백을 기존 조사와 연결했다.
 
