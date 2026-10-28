@@ -1,6 +1,16 @@
 # P1-O3/R2-A — 실제 기동 대상의 전체 소스 cohort 정합
 
-## 현재: 새 kubeconfig 인증 복구 / 중앙 현재성 조회가 다음
+## 현재: 10월28일13:40 KST 중앙 GET14 / 적격 복구·실행 조건 미충족
+
+[검증](../evidence/actual-central-current-2026-10-28.json). 기준993fd17c·고정4375파일에서 새 자격/기존 issuer/principal·TLS로 제품 GET14/HTTP200·metadata16/exit0를 확인했다. 원래 reader와 임시 loopback tunnel1 종료·소스 불변·영구 변경/새 pytest/35DB 접근0이다. metadata 신원/권한 review는 일시적 POST이며 application GET과 구분한다.
+
+ExecutionUnknown6·held180/exposure blocked·6범위 GPU예약/상한2/2·만료 Ready5·원래 group ApiAbsent/기지 UID·publisher/link/settlement0·Ineligible/6 capability 누락·usage/release projection null이 유지된다. 대조한 공개 projection만10월27일07:20Z와 같으며 전체 DB 불변 증명·source 등록/host GPU 재검증은 아니다. masked available Credit을 미충전으로 추정하지 않는다. Ready/새 boot/ApiAbsent는 물리 권위가 아니다.
+
+기존 `UserServingRecoveryService.snapshot`은 Unknown/UID 없음인 취소 실행만 받는다. 관측된 ApiAbsent/기지 UID에 미조회 profile/desired를 허용적으로 가정해도 로컬 `UserServingRecoveryCleanupRequired`이며 실제 복구 요청·repository/catalog/DB 호출0이다. 가정은 실제 DB 사실이 아니고 cleanup-only API는 반환/예약 해제가 아니다.
+
+다음은 원래 allocation/end/fence·전체 backing의 적격 중앙 복구 또는 구체 물리 위험 분리와 현재 scope/tenant Credit/quota다. 이후 원래 source/S1/headACK·유실/재전송/재시작/current·실제 비영GPU/LWS/다중노드→동일P2/P3/RC를 수용한다. 인증/완료 전수/같은 진단·설치·source 회전을 반복하거나 Unknown을 임의 해제하지 않는다. 첫 배포판 미완료다.
+
+## 이력: 새 kubeconfig 인증 복구 / 당시 중앙 현재성 조회가 다음
 
 [검증](../evidence/replacement-credential-authentication-2026-10-28.json). 10월28일13:35 KST·기준18b4dbe0에서 같은 endpoint/CA·다른 토큰으로 기존 예상 principal 인증에 성공했다. 신원 review1·권한 review4·GET7·namespace UID3/Node UID2/API UID 일치·두 Node Ready·API generation23/Ready1이다. 원래 조회 종료·소스4374불변 대조를 확인했다. 원본 첨부·RBAC·host/GPU/DB/source/회계 변경0이며 옛 자격 거절 원인은 미확정이다.
 

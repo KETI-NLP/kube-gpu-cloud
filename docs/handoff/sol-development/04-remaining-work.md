@@ -1,14 +1,16 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
-## v0.829 후속 현재 — 인증 복구·고정 소스 전수 완료 / 실제 P1→동일P2→P3/RC
+## v0.829 후속 현재 — 중앙 현재성 갱신 / P1 적격 복구→동일P2→P3/RC
 
 [최신 결과](../../design/status.md) · [전수 검증](../../evidence/full-development-regression-2026-10-28.json) · [실제 선행](../../design/current-node-cohort.md).
+
+10월28일13:40 KST의 [중앙 GET14](../../evidence/actual-central-current-2026-10-28.json)는 전부 HTTP200·metadata16/exit0·임시 tunnel 종료다. 현재도 Unknown6/held180/exposure blocked·quota6범위2/2·만료 Ready5·ApiAbsent/기지 UID·관측/정산0·Ineligible이다. cleanup-only UID 복구의 현재 부적격을 기존 코드/로컬 계약으로 대조했으며 실제 복구 요청0이다. 영구 변경·새 pytest·35DB 접근0·전체 DB 불변/물리 권위 증명은 아니다. 아래13:35의 중앙 미조회는 당시 이력이다.
 
 10월28일13:35 KST의 [새 kubeconfig 검증](../../evidence/replacement-credential-authentication-2026-10-28.json)에서 같은 endpoint/CA·새 토큰·기존 principal 인증을 수용했다. 권한4·GET7·namespace UID3/Node UID2/API UID 일치·두 Node/API Ready다. 추가 RBAC·영구 변경·제품 API GET/tunnel0이며 중앙 scope/Unknown/Credit/quota/source는 아직 미조회다. 신원/권한 review의 일시적 POST를 GET과 구분한다. 옛 자격의 [Unauthorized 이력](../../evidence/actual-authentication-recheck-2026-10-28.json)은 보존하되 현재 차단으로 반복하지 않는다.
 
 eade442a·4372 SHA의 로컬 고유31,468개/94,404phase 검증은 완료했다. 원래 exit0 20,738+재개10,730·중복0·872 exit0묶음·정적5 각 시도·새/tmp PG 잔여0이다. 용량 중단3묶음 전체 재실행과 중복13통과 제외를 명시하며 단일 무중단 전수로 재라벨하지 않는다. 이 로컬 전수나 이미 끝난24,009 우선목록을 미완료로 반복하지 않는다.
 
-**다음 실제 P1-O3/R2:** 새 자격과 확인한 현재 대상/UID/TLS/권한으로 기존 GET-only 제품 API의 scope/Unknown/tenant Credit/quota를 재조회한다. 이어 적격 원래 복구 또는 구체 물리 위험 분리와 현재 scope/tenant Credit/quota→원래 source/S1/headACK·유실/재전송/재시작/current·실제 비영GPU/LWS/지원 다중노드→동일P2 공식 여정/복구→P3 배포/장애/복구/RC를 수용한다. 실제 후보 변경/RC에 필요한 최종 검증은 별도다.
+**다음 실제 P1-O3/R2:** 원래 allocation/end/fence·전체 backing의 적격 복구 또는 구체 물리 위험 분리와 적법한 현재 scope/tenant Credit/quota가 필요하다. 이어 원래 source/S1/headACK·유실/재전송/재시작/current·실제 비영GPU/LWS/지원 다중노드→동일P2 공식 여정/복구→P3 배포/장애/복구/RC를 수용한다. 해결된 인증·완료한 전수와 같은 진단/설치·source/scope 회전을 반복하지 않는다. 실제 후보 변경/RC에 필요한 최종 검증은 별도다.
 
 새 source로 과거 Gap 소급 증명·Unknown 임의 해제·새 프로젝트 우회·반복 GPU reset/같은 진단은 하지 않는다. 제품/scripts/TEST 변경·실제 환경/회계 변경·35DB 접근0·보존자료/909b0cb 유지·첫 배포판 미완료다.
 
