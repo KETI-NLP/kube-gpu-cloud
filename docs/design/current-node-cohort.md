@@ -1,6 +1,12 @@
 # P1-O3/R2-A — 실제 기동 대상의 전체 소스 cohort 정합
 
-## 현재 재확인: 10월28일 KST / 동일 자격 Unauthorized
+## 현재: 새 kubeconfig 인증 복구 / 중앙 현재성 조회가 다음
+
+[검증](../evidence/replacement-credential-authentication-2026-10-28.json). 10월28일13:35 KST·기준18b4dbe0에서 같은 endpoint/CA·다른 토큰으로 기존 예상 principal 인증에 성공했다. 신원 review1·권한 review4·GET7·namespace UID3/Node UID2/API UID 일치·두 Node Ready·API generation23/Ready1이다. 원래 조회 종료·소스4374불변 대조를 확인했다. 원본 첨부·RBAC·host/GPU/DB/source/회계 변경0이며 옛 자격 거절 원인은 미확정이다.
+
+해결된 인증 차단을 반복하지 않는다. 기존 GET-only 제품 API로 현재 scope/Unknown/tenant Credit/quota/source 연결을 재조회하는 것이 다음이다. 이번 application GET/tunnel0이라 아래 중앙 값은 이력이다. 보고 GPU 각1/Ready는 물리 반환/fence/정산 권위가 아니다. 적격 원래 복구 또는 구체 물리 위험 분리·현재 scope→원래 source/S1/headACK·재전송/재시작/current·실제 비영GPU/LWS/다중노드→동일P2/P3/RC는 남는다. 새 pytest/35DB 접근0·첫 배포판 미완료다.
+
+## 이력 재확인: 10월28일 KST / 당시 동일 자격 Unauthorized
 
 [검증](../evidence/actual-authentication-recheck-2026-10-28.json). 기준9fb10e60·4373파일을 대조했다. UTC10월27일20:33:50의 인증1회는 exit1/Unauthorized이며 마지막 첨부도 같은 server/CA/token이다. endpoint/CA·static token의 로컬 대조 성공은 서버 인증 성공이 아니다. 만료/철회/Rancher 원인은 미확정·더 높은 RBAC 필요 미입증이다. 최초 로컬 첨부 비교의 파일 모드 거절은 네트워크0으로 보존했고 원본 모드/내용 변경0이다.
 

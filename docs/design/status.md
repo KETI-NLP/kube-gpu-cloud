@@ -1,4 +1,14 @@
-# v0.829 후속 현재 — 실제 인증 1회 재확인 / 자격 복구 필요
+# v0.829 후속 현재 — 새 kubeconfig 인증 복구 / 실제 P1 중앙 조회가 다음
+
+[검증](../evidence/replacement-credential-authentication-2026-10-28.json) · [실제 선행](current-node-cohort.md).
+
+10월28일13:34~13:35 KST·기준18b4dbe0에서 사용자가 새로 제공한 kubeconfig로 인증을 복구했다. 같은 endpoint/CA·다른 토큰이며 `auth whoami` exit0·기존 예상 principal 일치다. 더 높은 권한을 추가하거나 기존 인증을 우회하지 않았다. 옛 토큰 거절 원인은 아직 미확정이다. 원본 첨부는 바꾸지 않고 private/tmp 0600 복사본으로만 요청했다.
+
+신원 review1·권한 review4·Kubernetes GET7을 성공했다. 기존 namespace UID3·Node UID2·API Deployment UID가 일치하고 workstation1/Spark Ready·각 보고 GPU1·API generation23/Ready1이다. 원래 조회 종료·소스4374파일 불변 대조를 확인했다. 제품 API GET/tunnel·영구 리소스/host/GPU/DB/source/회계 변경·새 pytest·35DB 접근0이다. **중앙 scope/Unknown/Credit/quota/source는 아직 새로 조회하지 않았으며 Ready/GPU 수량은 물리 반환/fence/정산 증거가 아니다.**
+
+**다음 개발·시험:** 해결된 인증 차단과 완료한 로컬31,468을 반복하지 않는다. 새 자격으로 기존 GET-only 제품 API의 현재 scope/Unknown/tenant Credit/quota를 재조회한 뒤 적격 P1-O3/R2 원래 복구 또는 구체 물리 위험 분리→원래 source/S1/headACK·유실/재전송/재시작/current·실제 비영GPU/LWS/지원 다중노드→동일 설치P2→P3/RC를 잇는다. Unknown 임의 해제·새 프로젝트 우회·반복 GPU reset0·SQL64/lock/원본11/동결45/909b0cb 보존·**첫 배포판 미완료**다.
+
+# v0.829 후속 이력 — 실제 인증 1회 재확인 / 당시 자격 복구 필요
 
 [실제 확인](../evidence/actual-authentication-recheck-2026-10-28.json) · [P1 선행](current-node-cohort.md).
 
