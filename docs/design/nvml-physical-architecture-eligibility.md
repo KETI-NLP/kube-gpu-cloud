@@ -1,5 +1,11 @@
 # NVML 반환 backend의 아키텍처 적격성 누락 보정
 
+## 현재 공급 보충 — 보정909/5f35f904 로컬 입력, 실제 backend 수용은 아님
+
+[공식 입력](observation-control-offline-inputs.md) · [검증](../evidence/nvml-required-output-offline-2026-10-28.json). 아래 필수 출력 보정은 새 wheel7/AMD64·ARM64 V6 및 별도 FIRST 소스에 반영됐다. 새 설치909 SHA·합성 미기입2거절/정상0·empty2수용·capsule bytes/mode/실패·경쟁·재시작을 확인했지만 실제 host/ARM/GPU/source/중앙은 바꾸지 않았다. 아래 미공급은 당시 이력이다. 제품/scripts/TEST가 같아 직전481을 재사용하며 새 pytest/새PG0이다.
+
+일반 DGX OS7 release 표의 다른 driver 버전이나 OS8 문서 존재를 Spark의 ALL 수정 근거로 사용하지 않는다. [OS8.1 upgrade 안내](https://docs.nvidia.com/dgx/dgx-os-8-user-guide/latest/upgrading-the-os.html)는 기술 미리보기·비생산용이고 OS7→8.1 업그레이드 미지원을 명시한다. 이번 upgrade/reimage·ALL/reset0이며 적격 실제 생산 경로·원래 source/S1·비영 중앙 정산·지원 다중노드→동일P2/P3/RC는 미완료다.
+
 ## 현재 보충 — 필수 native 메모리 출력의 미기입을0으로 채택하지 않음
 
 2026-10-28 · 기준5822c194 · [검증](../evidence/nvml-required-memory-output-2026-10-28.json). 아키텍처 gate와 별도로 반환 inventory/공식 FIRST의 필수 출력 검사를 보정했다. [공식 API](https://docs.nvidia.com/deploy/nvml-api/latest/api/group__nvmlDeviceQueries.html)는 반환 process의 used/protected memory 필드를 정의하지만, 이번 결함은 실제 driver의 오류가 아니라 **부분 응답 시 우리 reader의 초기값 해석**이다. TEST ELF가 success/count/PID/instance 및 한 메모리 필드만 쓰는 두 경우를 만들자 두 reader에서4개 기대 거절이 실패했다. 초기 정상 empty2통과와 구분한다.

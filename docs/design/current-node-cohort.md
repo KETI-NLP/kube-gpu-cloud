@@ -1,5 +1,9 @@
 # P1-O3/R2-A — 실제 기동 대상의 전체 소스 cohort 정합
 
+## 최신 공급 경계
+
+[검증](../evidence/nvml-required-output-offline-2026-10-28.json). 보정909/5f35f904는 양 아키텍처 로컬 capsule·별도 FIRST/installer로 공급됐다. 설치909 bytes/합성 memory 출력4경우·staging16사례/child18은 실제 host/GPU/source 수용이 아니다. 실제 중앙317ef965·원래 host/source8/outbox/Unknown은 그대로이며 이번 새 actual 조회/설치/회계 변경0이다. 직전481은 같은 제품/scripts/TEST SHA의 재사용·새 pytest/새PG0이다. 적격 실제 backend/적법한 실행 조건→같은 실행 P1/기존 비영 정산·다중노드→동일P2/P3/RC는 남는다.
+
 ## 개발 보정과 실제 cohort 분리
 
 [NVML 필수 출력 보정](nvml-physical-architecture-eligibility.md) · [검증](../evidence/nvml-required-memory-output-2026-10-28.json). 개발 source는 미기입 memory를0으로 오수용하지 않도록 바뀌었고 관련481수집/실행/통과다. TEST ELF/로컬 exec·새/tmp PG이며 실제 GPU/host/source 수용은 아니다. 개발909/5f35f904와 실제 중앙909/317ef965·원래 host prefix를 구분한다. 아래 source8/outbox8 결과를 새 source 인증·물리 권위로 바꾸지 않았고 이번 node/GPU/Unknown·Rancher 변경0이다. 다음은 적격 실제 backend/적법한 실행 조건→같은 실행 source/S1/Raw/headACK·기존 비영 정산·다중노드→동일P2/P3/RC다.

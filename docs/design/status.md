@@ -1,4 +1,16 @@
-# v0.829 후속 현재 — 반환용 NVML 미기입 메모리 출력 거절 / 관련481 통과
+# v0.829 후속 현재 — NVML 보정 offline909/5f35f904 공급 완료 / 실제 미설치
+
+[공급 계약·파일](observation-control-offline-inputs.md) · [검증](../evidence/nvml-required-output-offline-2026-10-28.json). 기준b543e6dd의 agent1모듈 보정을 wheel7/양 아키텍처 V6에 반영했고, package909 SHA는5f35f904…다. 별도 FIRST script도 SHA pin해 installer와 함께 전달한다. 기존317 입력/설치·원래 키/Raw는 보존한다.
+
+새 설치 환경의 전체909 bytes·CLI27/import51/복구help3와 설치된 필수 memory 출력의 합성4경우(미기입2거절·정상0/empty2수용)를 확인했다. native6을 새 공식 build로 재생성해 이전 ELF bytes와 같음을 확인했고 tool161/upstream1409를 보존했다. capsule 각각45artifact+manifest의 bytes/mode를 검증했다. 바이트 staging16사례/child18의 경쟁 단일 성공·완료/부분 재시작·손상/잘림 거절은 합성 로컬 검사이며 실제 host/ARM/GPU 실행이 아니다.
+
+제품/scripts/TEST bytes가 직전481수집/실행/통과·1443phase와 같음을 대조해 재사용했다. **이번 새 pytest 수집/실행/통과·새PG·전체 회귀0**이다. pipeline exit0/129.584초·4386 SHA/SQL64/lock/원본11/동결45·감사201참조·앞선 공급134/회귀37참조를 보존/대조했다. 별도0700/0600 전달5파일은 O_EXCL/SHA/fsync로 보존했다. 실제 중앙317ef965·host/source/Unknown/Credit/Rancher 변경·35DB 접근0이다.
+
+공식 DGX OS8.1은 기술 미리보기·OS7→8 업그레이드 미지원으로 설명돼 즉시 Spark 해결책으로 채택하지 않았다([공식 안내](https://docs.nvidia.com/dgx/dgx-os-8-user-guide/latest/upgrading-the-os.html)). 일반 DGX release 표나 문서 검색만으로 Spark의 ALL 지원/수정·새 host 설치를 수용하지 않는다.
+
+**다음 개발·시험:** 완료한 공급/같은 진단을 반복하지 않고 P1-O3/R2의 적격 실제 allocation·전체 backing 종료·재실행 차단 생산 경로와 적법한 실행 조건을 해결한다. 안정된 생산 경로와 이번 보정을 같은 원래 실행에 공급·결속해 source/S1/Raw/archive/headACK·유실/재전송/재시작/current·기존 비영GPU/LWS/지원 다중노드 정산→동일P2/P3/고정 후보 최종 회귀/RC를 수용한다. 실제 backend 공백·첫 배포판 미완료는 유지한다.
+
+# v0.829 후속 이력 — 반환용 NVML 미기입 메모리 출력 거절 / 관련481 통과
 
 [구현 계약](nvml-physical-architecture-eligibility.md) · [검증](../evidence/nvml-required-memory-output-2026-10-28.json). NVML 성공 응답에서 필수 used/protected memory 필드가 미기입이어도 ctypes 초기0을 정상 inventory/예약 전 readability로 받아들이던 결함을 TEST ELF로 재현했다(초기6실행 중4실패/2통과). 실제 NVIDIA driver가 이 오류를 냈다는 실측은 아니다.
 

@@ -1,6 +1,10 @@
 # GPT-5.6-Sol High 개발 인계서
 
-## v0.829 후속 현재 — NVML 필수 출력 보정481 통과 / 실제 backend 미수용 유지
+## v0.829 후속 현재 — 보정 offline909/5f35f904 공급 완료 / 실제 미설치
+
+[최신 상태·다음 개발/시험](../../design/status.md) · [공급 파일](../../design/observation-control-offline-inputs.md) · [증거](../../evidence/nvml-required-output-offline-2026-10-28.json). wheel7/양 아키텍처 V6·별도 FIRST/installer의 로컬 공급과 설치909 bytes/CLI27/import51/복구help3·출력 합성4경우·staging16사례/child18을 수용했다. native6/tool161/upstream1409·보존자료 유지·직전481은 같은 실행 소스의 재사용·새 pytest/새PG/actual host/GPU/중앙 변경0이다. 다음은 적격 실제 backend/원래 실행 P1·비영 정산·다중노드→동일P2/P3/고정RC이며 실제 중앙317/Unknown·35DB 보존·첫 배포판 미완료다.
+
+## v0.829 후속 이력 — NVML 필수 출력 보정481 통과 / 실제 backend 미수용 유지
 
 [최신 상태·다음 개발/시험](../../design/status.md) · [계약](../../design/nvml-physical-architecture-eligibility.md) · [증거](../../evidence/nvml-required-memory-output-2026-10-28.json). 미기입 native memory를 ctypes 초기0으로 채택하던 반환/예약 전 reader를 보정했다. 관련11전체파일481수집/실행/통과(신규15)이며 실제GPU 수용은 아니다. 개발909/5f35f904는 아직 미공급·실제 중앙317ef965/원래 source/Unknown 유지다. 다음은 적격 실제 backend→같은 실행 P1-O2/기존 비영GPU·다중노드 정산→동일P2/P3/고정 후보 공급·최종 회귀/RC이며 첫 배포판 미완료다.
 

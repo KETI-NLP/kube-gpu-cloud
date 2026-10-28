@@ -1,6 +1,12 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
-## v0.829 후속 현재 — NVML 미기입 출력 결함 보정 / 관련481 수용
+## v0.829 후속 현재 — 보정 offline5f35f904 공급 수용 / 실제 backend 미확보
+
+[최신 상태](../../design/status.md) · [공급 파일·계약](../../design/observation-control-offline-inputs.md) · [검증](../../evidence/nvml-required-output-offline-2026-10-28.json). 새 wheel7/양 아키텍처 V6·별도 FIRST 소스에 보정을 결속했다. 설치909 bytes/CLI27/import51/복구help3·합성 memory 출력4경우·capsule45artifact/mode·staging16사례/18child를 검증했다. native6 새 build의 ELF bytes·tool161/upstream1409·4386 SHA/보존자료를 유지했다. 직전481통과는 같은 제품/scripts/TEST bytes 대조 후 재사용·새 pytest/새PG/전체 회귀0이며 actual cluster/host/ARM/GPU/source/회계 변경0이다.
+
+**바로 다음:** P1-O3/R2의 적격 실제 allocation·전체 backing 종료·재실행 차단 생산 경로/적법한 실행 조건→그 안정된 경로와 이번 보정을 같은 원래 실행에 공급해 P1-O2 source/S1/Raw/archive/headACK·유실/재전송/재시작/current·기존 비영GPU/LWS·지원 다중노드→동일P2/P3/고정RC 최종 회귀다. 완료 공급이나 ALL/reset/빈 flush·새 프로젝트 우회를 반복하지 않는다. OS8.1 기술 미리보기/미지원 업그레이드로 대체하지 않으며 실제 중앙317/source/Unknown·35DB 보존·첫 배포판 미완료다.
+
+## v0.829 후속 이력 — NVML 미기입 출력 결함 보정 / 관련481 수용
 
 [최신 상태](../../design/status.md) · [계약](../../design/nvml-physical-architecture-eligibility.md) · [검증](../../evidence/nvml-required-memory-output-2026-10-28.json).
 

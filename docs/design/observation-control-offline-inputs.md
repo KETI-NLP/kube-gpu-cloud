@@ -1,6 +1,21 @@
 # 관측 제어 최신909의 offline 설치 입력
 
-## 개발 소스 후속: NVML 미기입 출력 보정909/5f35f904, 아직 미공급
+## 현재 로컬 공급: 필수 NVML 출력 보정909/5f35f904 / 실제 host·중앙 미설치
+
+[계약](nvml-physical-architecture-eligibility.md) · [검증](../evidence/nvml-required-output-offline-2026-10-28.json). 기준b543e6dd의 package909 SHA `5f35f9045a7dc5a20892ba50c9da49bc507b3fff3c2e154f28965f6025bafa0d`를 wheel7/AMD64·ARM64 V6에 결속했다. 이전317 대비 package 변경은 agent의 `runtime_gpu_driver.py`1개다. 별도 FIRST script는 capsule의46번째 artifact로 삽입하지 않고 delivery에서 SHA pin한다. 새 선언 prefix `/var/lib/gpu-platform/runtime-pilot-5f35f9045a7dc5a20892ba50c9da49bc`는 실제 host에 생성하지 않았다.
+
+| 공개 입력 | bytes | SHA256 |
+| --- | ---: | --- |
+| AMD64 V6 inputs.tar | 144107520 | `92dc641d40d6eb9b44c897face45425140fdca41c54a11e05fb4957d766c1039` |
+| ARM64 V6 inputs.tar | 138639360 | `9be742a2331078402003ef79b567bc72c2671b578799fbefe05997687da8bb3c` |
+| stdlib installer(기존 보정 유지) | 56115 | `e6dfbe7c4e8e521b9959a2a8fed262afdd101a1ba4c33040f8d8440f8f89bc36` |
+| FIRST 공개 소스 | 19073 | `8ca546e455b1b7aa3b2ba2671af581304c451003b95103b9e46e6080dc61ed41` |
+
+[delivery](../../.local/release-nvml-output-offline-5f35f9045a7d/delivery.json)는 일반 파일5개를 별도0700/0600에 O_EXCL·SHA/fsync로 보존한다. 기존 wheel/캡슐·native/서명·host 설치는 덮어쓰지 않았다. 새 설치909 bytes/CLI27/import51/복구help3·설치된 메모리 출력4경우와 별도 FIRST SHA/AST·같은 설치 agent import를 대조했다. native6 새 build는 이전 ELF bytes와 같고 tool161/upstream1409는 보존했다. 각 capsule45artifact+manifest의 SHA/bytes/mode와 staging16사례/child18의 경쟁·부분/완료 재시작·손상/잘림 거절을 확인했다. 이는 로컬 바이트/TEST 검사이지 실제 ARM/host 설치나 GPU authority가 아니다.
+
+제품/scripts/TEST bytes가 직전481/1443phase와 같아 재사용했으며 이번 새 pytest 수집/실행/통과·새PG·전체 회귀0이다. 감사201참조·기존 공급134/회귀37참조 대조·SQL64/lock/원본11/동결45·35DB 보존이다. 실제 중앙은 계속317ef965이고 Spark/TITAN의 적격 backend는 확보되지 않았다. 다음은 적격 실제 생산 경로·같은 실행 P1/기존 비영 정산·다중노드→동일P2/P3/고정RC이며 이 새 로컬 공급을 실제 수용으로 승격하지 않는다.
+
+## 이력 개발 소스 후속: NVML 미기입 출력 보정909/5f35f904, 당시 미공급
 
 [계약](nvml-physical-architecture-eligibility.md) · [시험](../evidence/nvml-required-memory-output-2026-10-28.json). agent의 필수 NVML memory 출력 초기값과 별도 FIRST script를 보정했다. 현재 package909 SHA는 `5f35f9045a7dc5a20892ba50c9da49bc507b3fff3c2e154f28965f6025bafa0d`이며 아래317ef965 wheel/캡슐·중앙 image에 이 보정이 들어 있다고 하지 않는다. 이번 새 build/import/host/중앙 설치0이다. 후보 안정화 후 보정 소스의 공식 공급/검증이 필요하고 아래 동일317 입력의 재빌드는 그 대체가 아니다. 실제 P1 backend/정산·동일P2/P3/RC는 미완료다.
 

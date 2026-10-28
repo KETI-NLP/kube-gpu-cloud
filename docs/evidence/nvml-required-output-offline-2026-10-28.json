@@ -1,0 +1,96 @@
+{
+  "date_KST": "2026-10-28",
+  "baseline": "b543e6dd41e9c6dab307d788ff5e2a38ff782076",
+  "development": "v0.829 follow-up",
+  "schema": "064",
+  "scope": "Offline corrected Python payload and paired AMD64/ARM64 V6 supply, fresh installed-byte/contract checks and local byte-staging failure/race/restart matrix; not actual host/GPU/source acceptance",
+  "payload": {
+    "files": 909,
+    "sha256": "5f35f9045a7dc5a20892ba50c9da49bc507b3fff3c2e154f28965f6025bafa0d",
+    "changed_from_317_package_modules": ["gpu_platform_agent/runtime_gpu_driver.py"],
+    "product_wheels": 7,
+    "dependency_wheels_installed": 31,
+    "standalone_FIRST_not_an_extra_capsule_artifact": true
+  },
+  "fresh_install": {
+    "whole_payload_SHA_verified": true,
+    "console_entry_points_executed": 27,
+    "runtime_modules_imported": 51,
+    "recovery_help_commands_executed": 3,
+    "development_dependency_bridge_used": false,
+    "installed_memory_output_TEST_cases": 4,
+    "unwritten_used_or_protected_rejected": 2,
+    "written_zero_or_empty_accepted": 2,
+    "FIRST_source_SHA_AST_and_same_installed_agent_import_verified": true,
+    "TEST_native_call_or_byte_checks_are_not_GPU_authority": true,
+    "cold_installed_storage_tamper_rejection_and_restoration_verified": true
+  },
+  "paired_supply": {
+    "architectures": ["amd64", "arm64"],
+    "official_native_builds": 6,
+    "all_native_ELF_bytes_equal_prior_builds": true,
+    "build_tool_files_preserved": 161,
+    "upstream_files_preserved": 1409,
+    "each_capsule_artifacts": 45,
+    "each_staged_files_including_manifest": 46,
+    "staged_declared_bytes_SHA_and_modes_verified": true,
+    "byte_staging_cases": 16,
+    "child_processes": 18,
+    "successful_race_winners": 2,
+    "expected_rejections": 16,
+    "completed_partial_restart_wrong_pin_corruption_and_truncation_rejected": true,
+    "ARM_ELF_execution_or_actual_host_installation": false
+  },
+  "delivery": {
+    "path": "/home/san/backup/gpu_platform/platform/.local/release-nvml-output-offline-5f35f9045a7d/delivery.json",
+    "files_including_metadata": 5,
+    "directory_mode": "0700",
+    "file_mode": "0600",
+    "O_EXCL_SHA_and_fsync_verified": true,
+    "files": {
+      "amd64-inputs.tar": {"bytes": 144107520, "sha256": "92dc641d40d6eb9b44c897face45425140fdca41c54a11e05fb4957d766c1039"},
+      "arm64-inputs.tar": {"bytes": 138639360, "sha256": "9be742a2331078402003ef79b567bc72c2671b578799fbefe05997687da8bb3c"},
+      "install_runtime_pilot_inputs.py": {"bytes": 56115, "sha256": "e6dfbe7c4e8e521b9959a2a8fed262afdd101a1ba4c33040f8d8440f8f89bc36"},
+      "runtime_first_driver_probe.py": {"bytes": 19073, "sha256": "8ca546e455b1b7aa3b2ba2671af581304c451003b95103b9e46e6080dc61ed41"}
+    },
+    "credentials_keys_or_database_data_included": false,
+    "existing_files_overwritten": false
+  },
+  "regression_boundary": {
+    "prior_collected_executed_passed": 481,
+    "prior_passed_phases": 1443,
+    "same_product_scripts_TEST_bytes_reverified": true,
+    "reused_not_new_test_run": true,
+    "new_pytest_collected": 0,
+    "new_pytest_executed": 0,
+    "new_pytest_passed": 0,
+    "new_PostgreSQL_fixtures": 0,
+    "full_project_regression": false
+  },
+  "preservation": {
+    "source_files_SHA_before_after_equal": 4386,
+    "SQL64_uv_lock_original11_frozen45_preserved": true,
+    "prior_supply_134_and_regression_37_audit_refs_reverified": true,
+    "preserved35DB_accessed_started_migrated": false,
+    "actual_cluster_host_GPU_source_key_Unknown_Credit_Rancher_changes": false,
+    "actual_central_package_still_317ef965": true
+  },
+  "pipeline": {"exit": 0, "seconds": 129.584, "automatic_retry": false},
+  "official_upgrade_review": {
+    "url": "https://docs.nvidia.com/dgx/dgx-os-8-user-guide/latest/upgrading-the-os.html",
+    "OS8_1_technical_preview_not_production_and_OS7_upgrade_not_supported": true,
+    "treated_as_Spark_ALL_support_or_executed_upgrade": false,
+    "public_web_review_not_actual_package_candidate_or_host_check": true
+  },
+  "audit": {
+    "path": "/tmp/gp-nvml-offline.sYkOBuAl/audit-result.json",
+    "sha256": "440b4a42071d8b0af9a67f4b18f2914a75358e5154f2e0f08338803371060a4d",
+    "references": 201
+  },
+  "next": [
+    "P1-O3/R2 eligible actual allocation, complete backing end and rerun fence producer, legal current execution conditions preserving original Unknown and tenant protections",
+    "Supply stable producer and corrected inputs to same original execution; P1-O2 source/S1/Raw/archive/headACK loss/retransmission/restart/currentness, existing nonzero GPU/LWS settlement and supported multinode acceptance",
+    "Same-install P2 journey/recovery, P3 fixed scope and frozen-candidate full regression/RC"
+  ],
+  "first_release_complete": false
+}

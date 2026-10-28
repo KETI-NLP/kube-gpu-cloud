@@ -1,6 +1,12 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
-## v0.829 후속 현재 — 반환 reader의 실제 코드 결함에 집중
+## v0.829 후속 현재 — 보정 소스의 공급 누락 해소 / 이미 통과한 관련 회귀 재사용
+
+[검증](../evidence/nvml-required-output-offline-2026-10-28.json). 제품 코드를 다시 바꾸거나 같은481을 반복 실행하지 않고 고정b543e6dd의 wheel7/전체909·양 아키텍처 V6와 별도 FIRST 공개 소스를 공급했다. 실제 설치된 Python bytes/미기입 거절4경우·native6 동일·staging16사례/child18로 산출물을 검증했다. 같은 제품/scripts/TEST SHA의 이전481/1443phase는 재사용임을 명시하고 새 pytest/새PG/전수0으로 기록한다.
+
+이번 로컬 공급은 실제 backend 지원 공백을 해결하지 않으며 host/source/중앙·Rancher/Unknown 변경0이다. OS8.1 기술 미리보기의 미지원 OS7 업그레이드를 즉시 해결책으로 쓰지 않는다. 다음은 적격 실제 생산 경로와 적법한 실행 조건·같은 실행 P1/비영 중앙 정산·다중노드→동일P2/P3/고정RC다. 변경 없는 옛 캡슐이나 추가 선택 진단을 반복 공급하지 않는다. 첫 배포판 미완료다.
+
+## v0.829 후속 이력 — 반환 reader의 실제 코드 결함에 집중
 
 [검증](../evidence/nvml-required-memory-output-2026-10-28.json). 같은 outbox/ALL 재조회 대신 생산 reader를 대조해 미기입 memory 출력이 초기0으로 수용되는 결함을 TEST ELF에서 재현했다. 기존 unavailable sentinel/숫자 계약을 재사용하고 FIRST의 보고된 필드 가용성도 확인하도록 보정했다. 실제 empty/비영 readability는 유지하며 새 센서/profile/상태 권위·회계기·fallback을 추가하지 않았다.
 
