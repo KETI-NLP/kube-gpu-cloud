@@ -1,0 +1,77 @@
+{
+  "date_KST": "2026-10-28",
+  "baseline": "a18a2deea210c7a599355280e087fadd18eab196",
+  "development": "v0.829 follow-up",
+  "schema": "064",
+  "actual_read": {
+    "as_of_UTC": "2026-10-28T12:49:03.059096+00:00",
+    "cluster_LWS_count": 0,
+    "original_LWS_UID_present": false,
+    "pods_on_two_GPU_nodes": 84,
+    "pods_with_nvidia_GPU_request_or_limit": 0,
+    "NVIDIA_compute_process_rows_per_node": [0, 0],
+    "NVIDIA_compute_queries_exit0": 2,
+    "NVIDIA_instant_utilization_per_node": [0, 0],
+    "Spark_memory_used_was_NA_not_zero": true,
+    "absence_is_not_return_or_fence_authority": true
+  },
+  "actual_stop": {
+    "node": "spark-6bd6",
+    "node_uid": "3b7cf6ae-2634-45f6-9296-55f72f24035e",
+    "boot_id": "1c87abbf-9d3a-4f78-b1d1-1a8e79b0b525",
+    "helper_uid": "5a209c69-1b17-49fe-bf2c-6e3d564e8750",
+    "unit": "ollama.service",
+    "FragmentPath": "/etc/systemd/system/ollama.service",
+    "before_main_PID": 2149,
+    "before_active_state": "active/running",
+    "RequiredBy_RequisiteOf_BoundBy_TriggeredBy_empty": true,
+    "WantedBy": "graphical.target",
+    "Restart": "always",
+    "normal_systemctl_stop_count": 1,
+    "stop_exit": 0,
+    "after_active_state": "inactive/dead",
+    "after_main_PID": 0,
+    "enable_state_before_and_after": "enabled",
+    "disable_mask_kill_reset_reboot": false,
+    "automatic_start_after_boot_not_prevented": true,
+    "model_files_deleted": false,
+    "protected_services_metadata_unchanged": [
+      "gdm.service", "nvidia-persistenced.service", "rke2-agent.service", "docker.service", "containerd.service"
+    ],
+    "Spark_graphics_rows_before_and_after": 2,
+    "accounting_release": false
+  },
+  "cause_boundaries": {
+    "old_test_already_stopped_and_LWS_deleted": true,
+    "ExecutionUnknown_does_not_mean_running": true,
+    "old_health_error": "CurrentDependenciesOrRanksUnverified",
+    "exact_original_inner_error_not_recorded": true,
+    "original_S1_creation_stage_not_reached": true,
+    "central_Create_preceded_durable_recovery_evidence": true,
+    "Ollama_AMD_or_Rancher_not_proven_original_root_cause": true,
+    "existing_current_guard_and_partial_stop_receipt_fixes_not_repeated": true
+  },
+  "verification": {
+    "explicit_Kubernetes_commands": 33,
+    "explicit_Kubernetes_commands_exit0": 33,
+    "inspection_commands": 18,
+    "stop_and_guard_commands": 15,
+    "identity_before_after_equal": true,
+    "source_files_SHA_verified_before_documentation": 4395,
+    "product_scripts_TEST_changes": 0,
+    "new_pytest_collected": 0,
+    "new_pytest_executed": 0,
+    "new_pytest_passed": 0,
+    "full_regression_executed": false,
+    "new_PostgreSQL_or_preserved35_access": false,
+    "DB_fingerprint_reread": false,
+    "DB_Credit_Unknown_quota_source_changes": false
+  },
+  "audit": {
+    "path": "/tmp/gp-unneeded-work.vp1QhYgT/audit.json",
+    "sha256": "41f9fda82f60a3194b18674664a140a1a44a9f4b73e1d721b0d728ea0798ba90",
+    "references": 48
+  },
+  "next": "P1-O3/R2 pre-issuance durable guardian/recovery inputs and qualified actual allocation/end/fence, same-execution P1-O2 source/S1/raw/archive/headACK loss/retransmission/restart/current and existing nonzero settlement/multinode, then same-installation P2/P3/fixed RC/final full regression",
+  "first_release_complete": false
+}

@@ -1,4 +1,12 @@
-# v0.829 후속 현재 — 복구 보정 offline909/26f4c963 공급 완료
+# v0.829 후속 현재 — 불필요 실행 조사 / Spark Ollama 정상 중지
+
+[원인·조치](unneeded-work-and-stop-2026-10-28.md) · [실제 검증](../evidence/unneeded-work-and-stop-2026-10-28.json). UTC12:49:03의 전체 LWS0·두 GPU 노드 Pod84/GPU요청0·NVIDIA compute목록0을 확인했다. 과거 시험은 이미 중지됐고 ExecutionUnknown은 계속 실행 중이라는 뜻이 아니다. 당시 health 내부 예외는 미기록이므로 Ollama/AMD/Rancher를 원인으로 단정하지 않는다. 중앙 발행 뒤 S1 생성 전 실패·내구 복구 입력 공백을 기존 조사와 연결했다.
+
+플랫폼 실행 의존성이 아닌 Spark Ollama만 현재 unit/PID/InvocationID/역의존성 확인 후 정상 stop1회/exit0·inactive/dead/PID0으로 중지했다. enabled 설정은 유지하므로 재부팅/명시 start로 다시 시작될 수 있다. gdm·persistenced·RKE2·Docker·containerd의 조회 metadata와 node/helper 신원은 전후 같다. Rancher 이동·GUI중지·GPU reset·DB/PVC/source/Unknown/Credit 변경0이다. compute 부재나 서비스 중지를 물리 반환/fence·정산으로 올리지 않는다.
+
+명시 Kubernetes 명령33/exit0·4395파일 SHA·SQL64/lock/원본11/동결자료·감사48참조다. 제품/scripts/TEST 변경·새 pytest 수집/실행/통과·새PG/전체 회귀·35DB 접근0이다. **다음 개발·시험:** P1-O3/R2 발행 전 내구 guardian/복구 입력 및 적격 실제 allocation/end/fence 생산 경로→같은 실행 P1-O2 source/S1/Raw/archive/headACK 장애·재전송/재시작/current·기존 비영GPU/LWS·지원 다중노드 정산→동일P2/P3/고정RC·최종 전수다. 같은 서비스 정지/진단·관리 이동을 반복하지 않으며 첫 배포판 미완료다.
+
+# v0.829 후속 이력 — 복구 보정 offline909/26f4c963 공급 완료
 
 [공식 입력·전달본](observation-control-offline-inputs.md) · [검증](../evidence/raw-recovery-offline-inputs-2026-10-28.json). 기준45efc383의4모듈 보정을 새 wheel7/양 아키텍처 V6에 반영했다. package909 SHA는26f4c963…이며 별도 FIRST/installer는 기존 SHA를 유지한다. 이전5f35/317 입력과 실제 설치/원문은 보존했다.
 

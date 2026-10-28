@@ -1,6 +1,12 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
-## v0.829 후속 현재 — 보정909/26f4c963 offline 공급 완료
+## v0.829 후속 현재 — 불필요 실행 정리 / 실제 원인과 정산 기록 구분
+
+[조치·원인](../../design/unneeded-work-and-stop-2026-10-28.md) · [검증](../../evidence/unneeded-work-and-stop-2026-10-28.json). 실제 LWS0·양 노드 compute목록0을 확인하고, 플랫폼 의존성이 아닌 Spark Ollama만 정상 stop1회/exit0·inactive/PID0으로 중지했다. enabled 설정·GUI/드라이버/RKE2/Docker/containerd·Rancher/DB/source/Unknown/Credit는 보존했다. 명시 명령33/exit0·4395 SHA·감사48참조·새pytest/PG/전수/35DB접근0이다. 과거 시험은 이미 종료됐으며 당시 health 내부 예외는 미기록이다. 중앙 발행과 S1/내구 복구 준비 사이 실패 구간을 단순 서비스 실행 문제로 바꾸지 않는다.
+
+**다음 개발·시험:** P1-O3/R2 발행 전 guardian/내구 복구 입력 및 적격 실제 allocation/end/fence→같은 실행 P1-O2 source/S1/Raw/headACK·유실/재전송/재시작/current·기존 비영GPU/LWS/지원 다중노드 정산→동일P2/P3/고정RC·최종 전수다. Ollama 중지·계산목록 부재를 물리 반환/정산으로 승격하지 않는다. 같은 서비스 중지·관리 이동을 반복하지 않으며 첫 배포판 미완료다.
+
+## v0.829 후속 이력 — 보정909/26f4c963 offline 공급 완료
 
 [입력·전달본](../../design/observation-control-offline-inputs.md) · [검증](../../evidence/raw-recovery-offline-inputs-2026-10-28.json). 새 wheel7/양 아키텍처 V6·별도 FIRST/installer를 공급했다. 설치909 bytes/CLI27/import51/복구help3·installed TEST cleanup8/source AST2·기존 cold/memory/FIRST·native6 동일·staging16사례/18child를 로컬 검증했다. 실제 host/ARM/GPU/source 수용은 아니다. 4394 SHA/보존자료·감사203참조·직전331 같은 소스 재사용·새 pytest/새PG/전체 회귀0·실제 변경/35DB 접근0이다.
 

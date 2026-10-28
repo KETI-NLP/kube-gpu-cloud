@@ -1,5 +1,11 @@
 # P1-O3/R2-A — 실제 기동 대상의 전체 소스 cohort 정합
 
+## 최신 실제 운영 — 불필요 Ollama만 중지 / 과거 시험은 이미 종료
+
+[원인·조치](unneeded-work-and-stop-2026-10-28.md) · [검증](../evidence/unneeded-work-and-stop-2026-10-28.json). UTC12:49:03에 LWS0·두 GPU 노드 Pod84/GPU요청0·NVIDIA compute목록0이다. Spark의 별도 Ollama만 현재 unit/PID/역의존성 확인 뒤 정상 stop1회/exit0·inactive/PID0으로 중지했다. enabled 상태는 유지하며 이후 부팅에 다시 시작될 수 있다. gdm/persistenced/RKE2/Docker/containerd·node/helper 신원은 전후 같다. Rancher/GUI/GPU reset·DB/source/Unknown/Credit 변경0·보존35DB 접근0이다.
+
+과거 시험이 계속 실행되는 문제가 아니라 중앙 Create 뒤 S1 생성 전 실패와 내구 복구 입력 공백이다. 당시 내부 health 예외는 미기록이므로 Ollama를 원인으로 단정하지 않는다. 명시 명령33/exit0·4395 SHA·감사48참조·새pytest/PG/전수0이며 물리 반환/fence 수용이 아니다. 다음은 발행 전 guardian/복구 입력과 적격 실제 allocation/end/fence→같은 실행 P1/중앙 비영 정산·다중노드→동일P2/P3/RC다. 같은 서비스 중지를 필수 작업으로 반복하지 않는다.
+
 ## 최신 공급 경계 — 복구 보정909/26f4c963
 
 [입력](observation-control-offline-inputs.md) · [검증](../evidence/raw-recovery-offline-inputs-2026-10-28.json). 보정4모듈을 새 wheel/V6에 공급했고 설치909/TEST cleanup8·source AST2/staging16사례·child18은 로컬 수용이다. 원래 source/S1/물리 권위나 actual ARM 실행이 아니다. 직전331은 같은 소스 재사용·새 pytest/새PG0이며 실제 node/host/central/GPU/source/Unknown 변경·35DB 접근0이다. 실제 적격 backend·원래 복구/위험 격리·현재 실행 조건과 같은 실행 P1/정산→동일P2/P3/RC는 남는다.
