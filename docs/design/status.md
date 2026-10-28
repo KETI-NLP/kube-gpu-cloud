@@ -1,4 +1,16 @@
-# v0.829 후속 현재 — 관측 보정 이미지 실제 노드 공급 / 중앙 전환이 다음
+# v0.829 후속 현재 — 관측 보정 실제 중앙909 전환·DB149 보존 수용
+
+[공동 전환·설치 계약](observation-snapshot-central-image.md) · [실제 검증](../evidence/observation-snapshot-central-rollout-2026-10-28.json) · [남은 실제P1](current-node-cohort.md).
+
+기존 완료 부모에서 새 공식 계획/서버 dry-run→공유 release Secret1/기존 Deployment4 CAS5→같은 rollout Ready/replay를 완료했다. 실제 중앙4개는 이제909/317ef965·정확 config ID b63bcf72…이고 새 Pod4/실행7·init7 모두 restart0이다. 설치51모듈/전체909 SHA·보정 모듈 snapshot2·자기 single DSN/PID1 역할4·예상5역할/ACL·pinned health2 HTTP200/TLS1.3을 수용했다. DB149객체/sequence·원장·Credit·Unknown/graph/risk/역할/명령의 전후 지문이 같다. DDL/DML/migrate·Rancher/GPU/source/Unknown 해제0이다.
+
+새 API의 실제 GET14도 전부 HTTP200이다. UTC08:39:54의 ExecutionUnknown revision6/held180/exposure blocked·6 quota2/2·만료 Ready5·ApiAbsent/기지 UID·publisher/link/settlement0·Ineligible은 유지된다. 읽기 조회와 CPU/Ready를 source/S1/물리·정산으로 올리지 않는다. 기록 명령943+신원 metadata16은 전부 exit0·운영 driver13개 exit0다. 병렬 검사 첫 driver1개의 로컬 history 잠금 errno11/원격0을 보존하고 원래 replay 종료 후 같은 검사만 순차 실행했다. 추가 CAS/restart/잠금 완화0이다.
+
+제품/scripts/TEST bytes가 직전459수집/실행/통과·1377phase와 같아 재사용했으며 **이번 새 pytest·새PG·전체 회귀0**이다. 현재4383 SHA/SQL64/lock/원본11/동결45·공급447참조 보존·실제 감사1072참조·보존35DB 접근0이다. 전수31,468이나 옛 pass를 새 실행으로 합산하지 않는다.
+
+**다음 개발·시험:** 새 완료 부모26dd5ee0…/head6dfaeae9…에서 원래 적격 source/S1/Raw/archive/headACK·유실/재전송/재시작/current와 독립 allocation/end/fence·기존 중앙 비영GPU/LWS/지원 다중노드 정산을 잇는다. 완료 node 공급/중앙 전환을 반복하지 않는다. 현재 Unknown/tenant Credit/quota·Gap을 보존하고 새 프로젝트/임의 SQL/timeout·추가 선택 hook/관리 이동으로 우회하지 않는다. 동일P2 공식 사용자/복구→P3 고정 지원 범위/후보 최종 회귀/RC는 남으며 **첫 배포판 미완료**다.
+
+# v0.829 후속 이력 — 관측 보정 이미지 실제 노드 공급 / 중앙 전환이 다음
 
 [배포 계약·다음 단계](observation-snapshot-central-image.md) · [실제/로컬 검증](../evidence/observation-snapshot-central-image-2026-10-28.json).
 

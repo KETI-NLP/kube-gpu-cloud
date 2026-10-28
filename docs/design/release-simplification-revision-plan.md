@@ -1,6 +1,12 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
-## v0.829 후속 현재 — 실제 이미지 공급과 중앙 공동 전환 분리
+## v0.829 후속 현재 — 실제 중앙 전환 수용 / 같은 회귀 재실행 축소
+
+[전환 결과](observation-snapshot-central-image.md) · [검증](../evidence/observation-snapshot-central-rollout-2026-10-28.json). 완료한 node 공급을 반복하지 않고 공식 공동 CAS5로 실제 중앙4의 설치909·역할/TLS·DB149 전후 보존·GET14를 수용했다. 제품/scripts/TEST 변경0·직전459통과와 bytes 동일을 확인해 재사용했으며 새 pytest/새PG/전체 회귀를 실행했다고 하지 않는다. 최종 RC 소스 고정 뒤 전수는 별도다.
+
+같은 local history를 병렬 읽은 첫 설치 verifier의 잠금 거절은 원격0이며 원래 replay 종료 후 순차 실행했다. 잠금/권한 검사를 낮추거나 새 계획/CAS/Pod를 만들지 않았다. 새 완료 부모를 계승하며 이제 같은 공급/전환 대신 실제 P1 source/S1/Raw/ACK·재시작/current·독립 allocation/end/fence·기존 비영 정산→동일P2→P3/RC를 진행한다. 새 API에서도 Unknown/held/quota·만료 scope/부적격이 유지돼 이 안전 경계를 우회하지 않는다. Rancher 이동·선택 진단 추가·35DB 접근0·첫 배포판 미완료다.
+
+## v0.829 후속 이력 — 실제 이미지 공급과 중앙 공동 전환 분리
 
 [계약·결과](observation-snapshot-central-image.md) · [검증](../evidence/observation-snapshot-central-image-2026-10-28.json). Rancher 이동 없이 새909/317ef965 image의 공식 Python3.12.14 검증→기존 승인 TLS import/ref-content→실제 CPU canary→원래 UID 정리를 완료했다. image122·원래 설치/이력은 보존했다. 관련12전체파일459수집/실행/통과·1377phase·초기 소켓/PG 오류와 옛 pass 가산0이며 실제 GPU/정산 수용은 아니다.
 

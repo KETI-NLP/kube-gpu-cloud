@@ -1,6 +1,12 @@
 # GPT-5.6-Sol High 개발 인계서
 
-## v0.829 후속 현재 — 관측 보정 이미지 실제 node 공급 완료
+## v0.829 후속 현재 — 관측 보정 실제 중앙909 전환 완료
+
+[최신 결과·다음 개발/시험](../../design/status.md) · [설치/공동 전환](../../design/observation-snapshot-central-image.md) · [실제 증거](../../evidence/observation-snapshot-central-rollout-2026-10-28.json).
+
+실제 중앙4를909/317ef965로 공식 CAS5/Ready/replay 전환하고 설치909/51모듈/snapshot2·역할4/TLS health2·DB149 지문 보존·새 API GET14를 수용했다. 현재 Unknown/held180·6 quota2/2·만료 scope·관측/정산 부적격은 유지된다. 새pytest/새PG/전체 회귀0이며 같은 제품/scripts/TEST bytes의 직전459결과를 재사용했다. 새 완료 부모26dd5ee0…/head6dfaeae9…를 계승하고 옛 부모는 보존한다. 같은 공급/중앙 전환 대신 실제 적격 source/S1/Raw/ACK·재전송/재시작/current·독립 allocation/end/fence·비영GPU/LWS/다중노드 정산→동일P2→P3/RC·최종 회귀가 남는다. Rancher 이동/Unknown 임의 해제·35DB 접근0·첫 배포판 미완료다.
+
+## v0.829 후속 이력 — 관측 보정 이미지 실제 node 공급 완료
 
 [최신 결과·다음 개발/시험](../../design/status.md) · [공동 배포 계약](../../design/observation-snapshot-central-image.md) · [실제/로컬 증거](../../evidence/observation-snapshot-central-image-2026-10-28.json).
 

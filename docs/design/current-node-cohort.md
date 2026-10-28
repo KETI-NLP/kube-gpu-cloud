@@ -1,6 +1,14 @@
 # P1-O3/R2-A — 실제 기동 대상의 전체 소스 cohort 정합
 
-## 현재: Rancher 이동 제외 / 플랫폼 관측 계약 보정
+## 현재: 실제 중앙909 반영 / 적격 실제 source·실행 조건은 미충족
+
+[중앙 설치/전환](observation-snapshot-central-image.md) · [검증](../evidence/observation-snapshot-central-rollout-2026-10-28.json). 실제 중앙4는909/317ef965·b63bcf72…로 공식 전환됐고 역할/TLS·DB149 전후 지문을 보존했다. 호스트 native prefix·원래 source/키·GPU를 이번에 바꾸지 않았다. 새 current parent는26dd5ee0…/head6dfaeae9…이며 옛 fdfa7ba3… 이력은 보존한다. Rancher는 이동하지 않는다.
+
+UTC08:39:54의 새 API GET14/HTTP200에서도 ExecutionUnknown revision6·held180/exposure blocked·6 quota2/2·만료 Ready5·ApiAbsent/기지 UID·publisher/link/settlement0·Ineligible/6 capability 누락·usage/release null이다. available Credit 마스킹을 잔액 부족으로 추정하지 않는다. 현재성 확인/909 조회 보정의 실제 사용과 적격 allocation/end/fence·GPU 정산을 구분한다. Ready/정상 upgrade·사용자 전원 사실·API 부재는 과거 Gap/Unknown 반환 권위가 아니다.
+
+같은 공급/전환을 반복하지 않고 원래 적격 source/S1/Raw/archive/headACK·유실/재전송/재시작/current와 독립 allocation/end/fence·기존 중앙 비영GPU/LWS/지원 다중노드 정산을 이어야 한다. 원래 Unknown/tenant Credit/quota·Gap 보존·별도 무권위 source/새 프로젝트/임의 SQL 우회0이다. 동일P2/P3/RC와 최종 전수는 미완료이며 보존35DB 접근0이다.
+
+## 이력: Rancher 이동 제외 / 플랫폼 관측 계약 보정
 
 사용자 결정으로 Rancher는 현 배치를 유지한다. 아래 CPU 관리 이동안은 실행하지 않은 이력이며, 승인 대기/필수 P1 선행으로 계속 반복하지 않는다. 노드 drain/전원·저장소 이동도 이번 개발에 포함하지 않는다. 여러 클러스터에 적용할 제품 계약과 이 개발 클러스터의 관리 배치를 구분한다.
 

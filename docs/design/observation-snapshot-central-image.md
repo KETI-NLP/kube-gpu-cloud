@@ -1,4 +1,62 @@
-# 관측 조회 보정 이미지 — 실제 노드 공급 완료 / 중앙 전환 전
+# 관측 조회 보정 이미지 — 실제 중앙909 전환·DB 보존 수용
+
+2026-10-28 · 기준 `04b55f17` · 개발 v0.829 후속/schema064.
+[실제 중앙 검증](../evidence/observation-snapshot-central-rollout-2026-10-28.json) · [현재 P1](current-node-cohort.md).
+
+## 현재: 같은 공식 공동 전환 완료
+
+아래 node 공급을 반복하지 않고 기존 완료 부모에서 `pilot_access_runtime_transition`의
+새 prepare-live→서버 dry-run→공유 Secret1/Deployment4 CAS5→원래 Ready→읽기 replay를 수행했다.
+변경은 release.json/config.release와 image/release marker뿐이다. 기존 Deployment UID4·
+DB/TLS/OIDC/catalog/scope·reader·비release 자격·역할별 DSN projection을 보존했다.
+schema064 migration/bootstrap·GRANT·DDL/DML·GPU/BPF/source/키/RBAC·Rancher 이동0이다.
+**실제 중앙4개가 이제909/317ef965·config ID b63bcf72…이며 이전907은 이력이다.**
+
+원래 apply는 CAS5 후 exit0/runtime_ready=false였다. status01은 같은 새 Pod4 Running 중
+serving-scope-worker만 아직 Ready0임을 확인했다. 재적용/Pod 삭제 없이 공식 verify-ready가
+새 Pod4·실행7/init7의 정확 ID/restart0·owner chain·Ready를 수용했다. replay도 같은 head/추가 CAS0이다.
+실제 worker 정상 upgrade 기동이며 GPU 작업 처리·worker 장애 주입 수용은 아니다.
+
+새 current parent는 `/tmp/gp-snapshot-rollout.DDEXeUW3/live-plan/plan.private.json`,
+SHA `26dd5ee05e83f3e5e0f3b95fd1fce59ca604de8e151660ef352c5d2924649cd9`,
+완료 head `6dfaeae98be8cda853e32b7bdd70118819fe566c1092fd4f75ab71fd24d87033`다.
+아래 fdfa7ba3…/810f4fa8… 부모는 보존하되 다음 current guard로 다시 실행하지 않는다.
+
+## 실제 설치·TLS·DB149·제품 GET
+
+새 Pod4 각각 자기 single DSN과 설치된 verifier로 PID1 역할/schema064·owner·예상5역할/ACL을 확인했다.
+API의 exact leaf-pin health2는 HTTP200/TLS1.3이고 설치51모듈·전체909 SHA가 공식 입력과 같다.
+추가로 실제 `serving_observations` import 경로/bytes와 snapshot 호출2를 확인했다.
+선언41frame 검사·자기 FD집합 복귀는 CPU 선언 검증이며 native/센서/source·GPU 권위가 아니다.
+
+전후 같은 pilot DB149객체·table/sequence·원장/Credit·graph·risk/Unknown·역할·명령 fingerprint가 같다.
+원래 DB Pod/CA·기존 migration 자격·소유 verify-full SSH 터널에서 REPEATABLE READ READ ONLY/
+UTC·lock2초/statement20초로 읽었고, Ready/Claimed/Issued 실행 명령0을 확인했다.
+행·DSN·dump 저장/출력0·소유 터널2개 종료·35DB 접근0이다. 실제 DB 복원/RPO-RTO 수용은 아니다.
+
+새 receipt의 API Pod UID `c133929d-2429-4086-ba99-05013419f591`로 기존 issuer/principal·
+고정 TLS GET-only 경로의 실제 제품 GET14가 모두 HTTP200이었다. 수정한 관측 links/assessment도 포함한다.
+UTC08:39:54 현재 ExecutionUnknown revision6/held180·self charged0/exposure blocked·6 quota2/2·
+만료 Ready scope5·ApiAbsent/기지 LWS UID·publisher/link/settlement0·Ineligible/6 capability 누락이 유지된다.
+masked available Credit을 미충전으로 해석하지 않았다. 원래 loopback tunnel은 종료했고 application 쓰기0이다.
+따라서 새 코드 설치/조회 수용과 실제 source/S1·독립 반환/fence·비영 정산 수용은 구분한다.
+
+## 검증 재사용·실패 이력·다음 작업
+
+제품/scripts/TEST가 직전459통과/1377phase와 같은 bytes임을 대조해 그 결과를 재사용했다.
+**이번 새 pytest 수집/실행/통과·새 PG fixture·전체 회귀는0**이다. 과거 결과를 새 통과로 가산하지 않았다.
+현재 source4383 전후 SHA·SQL64/lock/원본11/동결45·직전 공급447참조를 보존했다.
+실제 metadata/역할/전환943명령+제품 조회 신원 metadata16은 전부 exit0이며 전체 HTTP 요청 수는 아니다.
+운영 driver13개 exit0 외, 설치 verifier와 replay를 병렬로 실행한 첫 driver1개는 로컬 원래 Installer
+배타 잠금에서 errno11/exit1이었다. 원격 검사0·원래 replay 종료 확인 후 같은 verifier를 순차 실행했다.
+잠금 완화·새 계획/CAS/Pod 재시작0이며 실패는 보존했다. 실제 감사1072참조를 고정했다.
+
+다음은 새 current parent로 원래 적격 source/S1·내구 Raw/archive/headACK·유실/재전송/재시작/current와
+독립 allocation/end/fence·기존 중앙 비영GPU/LWS/지원 다중노드 정산을 잇는 것이다. 현재 Unknown/
+tenant Credit/quota·과거 Gap을 보존하며 같은 공급/전환·추가 선택 진단을 반복하지 않는다.
+동일P2 공식 사용자/복구→P3 고정 범위/후보 최종 회귀/RC는 남는다. **첫 배포판 미완료**다.
+
+# 이력 — 실제 노드 공급 완료 / 당시 중앙 전환 전
 
 2026-10-28 · 기준 `a5bde948` · 개발 v0.829 후속 · DB schema064.
 [검증](../evidence/observation-snapshot-central-image-2026-10-28.json) ·

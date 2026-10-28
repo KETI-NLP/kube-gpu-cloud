@@ -1,6 +1,14 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
-## v0.829 후속 현재 — 실제 중앙 이미지 공급 완료 / 공동 릴리스 전환이 다음
+## v0.829 후속 현재 — 실제 중앙909·DB149 보존 완료 / 실제P1이 다음
+
+[최신 상태](../../design/status.md) · [공식 전환](../../design/observation-snapshot-central-image.md) · [검증](../../evidence/observation-snapshot-central-rollout-2026-10-28.json).
+
+공유 release Secret1/기존 Deployment4 CAS5와 새 Pod4 Ready·원래 replay/추가CAS0·실제 설치909/317ef965·자기 역할4/TLS health2·DB149 전후 지문 보존을 수용했다. 실제 새 API GET14/HTTP200에서도 ExecutionUnknown revision6/held180·6 quota2/2·만료 scope·관측/정산 Ineligible이 유지된다. Rancher/host/GPU/source/회계 해제·schema migration0이다. 같은 제품/scripts/TEST bytes의 직전459결과는 재사용이며 이번 새 pytest/새PG/전체 회귀0이다. 로컬 잠금 초기1실패/원격0→같은 검사 순차 성공을 보존했다.
+
+**바로 다음:** 새 완료 부모26dd5ee0…/head6dfaeae9…를 사용해 원래 적격 source/S1/내구 Raw/archive/headACK·응답 유실/재전송/재시작/current와 독립 allocation/end/fence·기존 중앙 비영GPU/LWS/지원 다중노드 정산을 수용한다. 완료 공급/중앙 전환을 다시 실행하지 않는다. 원래 Unknown/tenant Credit/quota·Gap 보존·추가 선택 진단/관리 이동은 제외한다. 동일P2 공식 사용자/복구→P3 고정 범위/후보 최종 회귀/RC는 남는다. SQL64/lock/원본11/동결45 유지·35DB 접근0·첫 배포판 미완료다.
+
+## v0.829 후속 이력 — 실제 중앙 이미지 공급 완료 / 공동 릴리스 전환이 다음
 
 [최신 상태](../../design/status.md) · [계약](../../design/observation-snapshot-central-image.md) · [검증](../../evidence/observation-snapshot-central-image-2026-10-28.json).
 

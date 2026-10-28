@@ -1,6 +1,10 @@
 # 관측 제어 최신909의 offline 설치 입력
 
-## 현재 중앙 이미지 공급: 실제 node/CPU 수용, 제품 rollout 전
+## 현재 중앙 실행: 실제909/317ef965 전환·설치 검증 완료
+
+[실제 전환](observation-snapshot-central-image.md) · [검증](../evidence/observation-snapshot-central-rollout-2026-10-28.json). 아래 동일 입력을 재빌드/import하지 않고 기존 Secret1/Deployment4의 공식 공동 CAS5/Ready/replay로 중앙4에 반영했다. config ID b63bcf72…·실제 설치909/51모듈/snapshot2·역할/TLS·DB149 전후 지문 보존·GET14를 수용했다. 이전907은 이력이며 새 완료 부모26dd5ee0…/head6dfaeae9…가 current다. 아래 V6 host/ARM prefix를 새로 설치/활성화한 것은 아니다. 실제 적격P1/source/S1/비영GPU·정산→동일P2/P3/RC·최종 회귀는 남고 같은 공급/전환은 반복하지 않는다.
+
+## 이력 중앙 이미지 공급: 실제 node/CPU 수용, 당시 제품 rollout 전
 
 [공동 배포 계약](observation-snapshot-central-image.md) · [검증](../evidence/observation-snapshot-central-image-2026-10-28.json).
 
