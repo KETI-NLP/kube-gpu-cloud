@@ -1,6 +1,14 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
-## v0.829 후속 현재 — 원래 outbox8 실제 대조 완료 / P1 실행 증거가 선행
+## v0.829 후속 현재 — NVML 미기입 출력 결함 보정 / 관련481 수용
+
+[최신 상태](../../design/status.md) · [계약](../../design/nvml-physical-architecture-eligibility.md) · [검증](../../evidence/nvml-required-memory-output-2026-10-28.json).
+
+반환 inventory와 FIRST 사전검사가 success 응답의 미기입 used/protected 값을 ctypes 초기0으로 받아들이던 결함을 재현·보정했다. 필수 필드는 unavailable sentinel로 시작하고 보고된 행만 기존 가용성 계약으로 거절한다. 실제 empty/기록된0·비영 readability는 유지하며 ALL/current/독립 end/fence·기존 회계 경로는 바꾸지 않는다. 제품2/TEST3파일·관련11전체파일481수집/실행/통과(신규15)·1443phase·exit0·경고3·정적3·초기4실패/집중10 가산0·전수0이다. 새/tmp PG teardown/범위 pidfile0·SQL64/lock/원본11/동결45·보존35DB 유지다.
+
+개발909은5f35f904…이며 새 공급/실제 클러스터·GPU·source/Unknown 변경0이다. 실제 중앙317ef965와 현재 두 장비의 반환 backend 미수용은 그대로다. **바로 다음:** P1-O3/R2 적격 실제 allocation·전체 backing 종료·재실행 차단 생산 경로→같은 실행 P1-O2 source/S1/Raw/archive/headACK·유실/재전송/재시작/current·기존 비영GPU/LWS·지원 다중노드→동일P2/P3/고정 후보 공급·최종 회귀/RC다. 같은 진단/ALL/reset·빈 flush/새 프로젝트 우회로 대체하지 않으며 첫 배포판 미완료다.
+
+## v0.829 후속 이력 — 원래 outbox8 실제 대조 완료 / P1 실행 증거가 선행
 
 [최신 상태](../../design/status.md) · [검증](../../evidence/current-source-outbox-readiness-2026-10-28.json) · [P1 조건](../../design/current-node-cohort.md).
 

@@ -1,6 +1,18 @@
 # NVML 반환 backend의 아키텍처 적격성 누락 보정
 
-## 현재 보충 — 공개 API의 버전 차이와 cgroup 한도 후보 배제
+## 현재 보충 — 필수 native 메모리 출력의 미기입을0으로 채택하지 않음
+
+2026-10-28 · 기준5822c194 · [검증](../evidence/nvml-required-memory-output-2026-10-28.json). 아키텍처 gate와 별도로 반환 inventory/공식 FIRST의 필수 출력 검사를 보정했다. [공식 API](https://docs.nvidia.com/deploy/nvml-api/latest/api/group__nvmlDeviceQueries.html)는 반환 process의 used/protected memory 필드를 정의하지만, 이번 결함은 실제 driver의 오류가 아니라 **부분 응답 시 우리 reader의 초기값 해석**이다. TEST ELF가 success/count/PID/instance 및 한 메모리 필드만 쓰는 두 경우를 만들자 두 reader에서4개 기대 거절이 실패했다. 초기 정상 empty2통과와 구분한다.
+
+두 reader 모두 호출마다 새4096행의 `used`/`protected`를 기존 unavailable 값 `2**64-1`로 채운다. agent는 기존 `inventory()`의 숫자 계약으로 이 값을 거절한다. FIRST도 보고된 행의 가용성만 확인한다. 보고되지 않은 행의 sentinel을 검사해 실제 빈 목록을 거절하지 않으며, 완전히 기록된 비영 usage를 quiet로 요구하지 않는다. driver 성공·필드 가용성은 여전히 physical proof가 아니고 기존 current/architecture/ALL/kernel/end/fence는 유지한다. wire/API/schema·원문 replay·과거 서명은 바꾸지 않는다.
+
+관련11전체파일481수집/실행/통과(신규15)·1443phase·exit0·249.71초·기존 warning3·실패/오류/skip0이다. 신규는 미기입 두 필드/fresh·이전 정상 조회 뒤 재호출8개, 실제 empty2개, 비영 readability2개, 실제 로컬 child exec의 미기입 거절2/empty1개다. 기존 같은 session shutdown·권한 철회/32경쟁·응답 유실/immutable Close/physical 재시작도 회귀했다. C/NVML/root/kernel 양성은 TEST이며 실제 GPU authority/클러스터 수용이 아니다. 집중10/초기4실패·2통과는481에 더하지 않는다.
+
+정적3·제품 AST는 sentinel loop2/가용성 check1 외 동일·고정4385파일/SQL64/lock/원본11/동결45 보존·새/tmp PG teardown/그 범위 pidfile0·35DB 접근0이다. 감사37참조 SHA `441ff4df3a75a951867a21976e27b5ee166b8196fbb06a46b4828886d136a1bb`다. 개발 package909 SHA는5f35f904…로 바뀌었지만 새 wheel/캡슐·host/중앙 설치는0이다.
+
+공식 [Spark release 표](https://docs.nvidia.com/dgx/dgx-spark/release-notes.html)를 다시 확인해도 OS7.6.0/driver580.178.04다. 최신 API 문서의 Hopper 이상 조건은 TITAN 지원 근거가 아니며 이번 실제 ALL/driver 교체/reset0이다. 기존 RM/GSP의 부분/진단 결과를 새 반환 backend로 승격하지 않는다. 다음 P1-O3/R2는 적격 실제 생산 경로→같은 실행 source/S1/Raw/headACK·기존 비영GPU/LWS·다중노드 정산→동일P2/P3/RC이며 첫 배포판 미완료다.
+
+## 이력 보충 — 공개 API의 버전 차이와 cgroup 한도 후보 배제
 
 2026-10-26 · 기준 `19757ad1` · [정적 검증](../evidence/nvml-contract-version-review-2026-10-26.json).
 

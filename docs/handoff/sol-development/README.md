@@ -1,6 +1,10 @@
 # GPT-5.6-Sol High 개발 인계서
 
-## v0.829 후속 현재 — 실제 source/outbox8 대조 완료
+## v0.829 후속 현재 — NVML 필수 출력 보정481 통과 / 실제 backend 미수용 유지
+
+[최신 상태·다음 개발/시험](../../design/status.md) · [계약](../../design/nvml-physical-architecture-eligibility.md) · [증거](../../evidence/nvml-required-memory-output-2026-10-28.json). 미기입 native memory를 ctypes 초기0으로 채택하던 반환/예약 전 reader를 보정했다. 관련11전체파일481수집/실행/통과(신규15)이며 실제GPU 수용은 아니다. 개발909/5f35f904는 아직 미공급·실제 중앙317ef965/원래 source/Unknown 유지다. 다음은 적격 실제 backend→같은 실행 P1-O2/기존 비영GPU·다중노드 정산→동일P2/P3/고정 후보 공급·최종 회귀/RC이며 첫 배포판 미완료다.
+
+## v0.829 후속 이력 — 실제 source/outbox8 대조 완료
 
 [최신 결과·다음 개발/시험](../../design/status.md) · [실제 검증](../../evidence/current-source-outbox-readiness-2026-10-28.json). 중앙909 전환은 완료했다. 중앙 observation0·allocation/release session/raw0에 더해 원래 outbox8 각각 retained/ACK/quarantine0을 읽기 전용으로 확인했다. 이8개 밖의 원본 부재는 미증명이며 boot 일치도 물리 권위가 아니다. Spark 등록4는 현재 boot와 다르다. DB26/host16명령 exit0·DB149 지문 직전 완료와 같음·새 pytest/새PG/35DB 접근0이다. 빈 flush/새 epoch/같은 설치를 반복하지 않는다. 다음은 P1-O3/R2 지원 backend의 실제 allocation·전체 backing 종료·재실행 차단과 적법한 실행 조건→같은 실행 P1-O2/기존 비영 정산·다중노드→동일P2/P3/RC다. Rancher 이동/Unknown 임의 해제0·첫 배포판 미완료다.
 

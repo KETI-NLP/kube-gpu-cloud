@@ -1,5 +1,9 @@
 # P1-O3/R2-A — 실제 기동 대상의 전체 소스 cohort 정합
 
+## 개발 보정과 실제 cohort 분리
+
+[NVML 필수 출력 보정](nvml-physical-architecture-eligibility.md) · [검증](../evidence/nvml-required-memory-output-2026-10-28.json). 개발 source는 미기입 memory를0으로 오수용하지 않도록 바뀌었고 관련481수집/실행/통과다. TEST ELF/로컬 exec·새/tmp PG이며 실제 GPU/host/source 수용은 아니다. 개발909/5f35f904와 실제 중앙909/317ef965·원래 host prefix를 구분한다. 아래 source8/outbox8 결과를 새 source 인증·물리 권위로 바꾸지 않았고 이번 node/GPU/Unknown·Rancher 변경0이다. 다음은 적격 실제 backend/적법한 실행 조건→같은 실행 source/S1/Raw/headACK·기존 비영 정산·다중노드→동일P2/P3/RC다.
+
 ## 현재: 원래 source8/outbox8 대조 / 원문 재전송으로 해소할 상태가 아님
 
 [실제 결과](../evidence/current-source-outbox-readiness-2026-10-28.json). 기준24d385a5의 중앙909를 유지한 채 기존 pilot DB를 REPEATABLE READ READ ONLY로 조회했다. UTC08:53:50에 observation source/session/batch/archive/link0, allocation source2/등록이력5·release source6/등록이력15, 각각 session/snapshot/fact0이다. DB149 지문은 직전 완료 전환과 같고 transport는 종료했다. 등록8개가 존재한다는 사실은 source 자격의 현재 인증·allocation/반환/fence 권위가 아니다.

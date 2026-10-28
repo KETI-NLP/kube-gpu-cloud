@@ -65,6 +65,16 @@ int nvmlDeviceGetRunningProcessDetailList(void *h,Detail *d){
  if(fault==18)return 2; /* TEST legacy driver rejects ALL, not an empty list. */
  if(fault==19)return 3; /* TEST not supported, never try a partial mode. */
  if(fault==20)return 4; /* TEST no permission, distinct from invalid argument. */
+ if(fault==23 || fault==24){
+  /* TEST partial success: one required memory output is never written. */
+  d->count=1;
+  d->processes[0].pid=observer;
+  d->processes[0].gi=d->processes[0].ci=UINT32_MAX;
+  if(fault==23)d->processes[0].protected=0;
+  if(fault==24)d->processes[0].used=0;
+  return 0;
+ }
+ if(fault==25){d->count=0;return 0;} /* TEST genuine empty response. */
  d->count=fault==8?4097:(fault==9?2:1);
  d->processes[0]=(Proc){observer,0,UINT32_MAX,UINT32_MAX,0};
  d->processes[1]=d->processes[0];
@@ -212,6 +222,25 @@ def test_original_full_ALL_abi_and_serialized_32_queries_no_claim_or_accounting(
     assert native.TEST_starts() == native.TEST_stops() == 32
     assert owner.gpu_driver_inventory is driver
     assert not hasattr(owner, "gpu_claims")
+
+
+@pytest.mark.parametrize("fault", [23, 24], ids=["unwritten-used", "unwritten-protected"])
+@pytest.mark.parametrize("warm", [False, True], ids=["fresh", "after-complete-read"])
+def test_partial_memory_output_success_is_unknown_not_zero_inventory(backend, fault, warm):
+    driver, native, *_ = backend
+    if warm:
+        driver.quiescent()
+    native.TEST_set(fault, os.getpid())
+    with pytest.raises(module.GPUDriverError):
+        driver.inventory()
+    assert native.TEST_starts() == native.TEST_stops() == 1 + int(warm)
+
+
+def test_written_empty_ALL_response_does_not_require_unused_array_outputs(backend):
+    driver, native, *_ = backend
+    native.TEST_set(25, os.getpid())
+    assert driver.quiescent()["devices"][0]["processes"] == []
+    assert native.TEST_starts() == native.TEST_stops() == 1
 
 
 @pytest.mark.parametrize("architecture", [0, 1, 6, 7, 8, 11, 0xFFFFFFFF])

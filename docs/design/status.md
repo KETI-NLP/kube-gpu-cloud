@@ -1,4 +1,16 @@
-# v0.829 후속 현재 — 실제 source/outbox 대조 / 재전송 대기 원문 없음
+# v0.829 후속 현재 — 반환용 NVML 미기입 메모리 출력 거절 / 관련481 통과
+
+[구현 계약](nvml-physical-architecture-eligibility.md) · [검증](../evidence/nvml-required-memory-output-2026-10-28.json). NVML 성공 응답에서 필수 used/protected memory 필드가 미기입이어도 ctypes 초기0을 정상 inventory/예약 전 readability로 받아들이던 결함을 TEST ELF로 재현했다(초기6실행 중4실패/2통과). 실제 NVIDIA driver가 이 오류를 냈다는 실측은 아니다.
+
+제품2파일에서 매번 새4096행의 두 필드를 기존 unavailable sentinel UINT64_MAX로 초기화한다. 반환 inventory는 기존 계약으로 거절하고 공식 FIRST 사전검사도 보고된 행의 미기입/unavailable을 거절한다. 기록된0·진짜 빈 목록은 허용하고 비영 사용량도 readability만 허용한다. quiet/physical/권한 승격·부분 mode fallback·새 wire/schema/회계기는 없다.
+
+고정4385 SHA의 관련11전체파일 **481수집/481실행/481통과(신규15)**·1443phase·exit0·249.71초·기존 경고3·실패/오류/skip0이다. 집중10/초기결과/과거 pass는 가산0·전체 프로젝트 회귀0이다. fresh/warm 출력·원래 session 정리·실제 로컬 exec/자식 회수/FD·기존32경쟁/current 철회/응답 유실·Close/physical 계약을 회귀했다. root/GPU/kernel 양성은 TEST·PG는 새/tmp fixture만·teardown 통과/그 범위 pidfile 잔여0이다. 정적3·AST 허용 변경3곳·감사37참조·SQL64/lock/원본11/동결45 유지·35DB 접근0이다.
+
+개발 package909 SHA는 이제 `5f35f904…`이며 **새 wheel/캡슐/host/중앙 공급은 아직 하지 않았다.** 실제 중앙909/317ef965와 원래 source/Unknown·GPU·Rancher는 그대로다. 이 보정은 현재 Spark/TITAN의 backend 지원 공백을 해결하지 않는다.
+
+**다음 개발·시험:** P1-O3/R2의 현재 장비용 적격 allocation·전체 backing 종료·재실행 차단 생산 경로를 구현/검증한다. 같은 실행의 P1-O2 source/S1/Raw/archive/headACK·유실/재전송/재시작/current와 기존 중앙 비영GPU/LWS·지원 다중노드를 수용한 뒤 동일P2/P3/고정 후보 공급·최종 회귀/RC로 잇는다. 같은 ALL/reset·빈 outbox flush·관리 이동/Unknown 우회로 대신하지 않으며 첫 배포판 미완료다.
+
+# v0.829 후속 이력 — 실제 source/outbox 대조 / 재전송 대기 원문 없음
 
 [실제 검증](../evidence/current-source-outbox-readiness-2026-10-28.json) · [남은 P1 조건](current-node-cohort.md). Rancher는 이동하지 않는다. 중앙909 전환은 완료 이력이며 반복하지 않는다.
 

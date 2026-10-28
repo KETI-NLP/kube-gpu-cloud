@@ -1,0 +1,74 @@
+{
+  "date_KST": "2026-10-28",
+  "baseline": "5822c19483b98a7414ba5d5e5b8047cd7fbd17fc",
+  "development": "v0.829 follow-up",
+  "schema": "064",
+  "scope": "P1-O3/R2 required NVML memory output fail-closed correction in original inventory and FIRST prereservation reader; local TEST ELF/exec/PG, not actual GPU backend acceptance",
+  "defect": {
+    "NVML_success_with_one_required_memory_output_unwritten_was_accepted_as_default_zero": true,
+    "actual_NVIDIA_driver_partial_write_observed": false,
+    "reproduction": {"selected": 6, "executed": 6, "passed": 2, "failed": 4, "exit": 1},
+    "original_failure_artifacts_retained": true
+  },
+  "correction": {
+    "product_files": 2,
+    "TEST_files": 3,
+    "fresh_4096_rows_each_call_used_and_protected_initialized_UINT64_MAX": true,
+    "inventory_reuses_existing_unavailable_number_rejection": true,
+    "FIRST_checks_only_reported_memory_fields_for_availability_not_quiescence": true,
+    "written_zero_empty_list_and_complete_nonzero_readability_preserved": true,
+    "ALL_architecture_current_kernel_end_fence_and_original_session_cleanup_preserved": true,
+    "new_API_wire_profile_schema_accountant_fallback_or_authority": false,
+    "product_AST_delta": "Two sentinel initialization loops and one FIRST availability check only"
+  },
+  "related_regression": {
+    "whole_files": 11,
+    "collected": 481,
+    "executed": 481,
+    "passed": 481,
+    "new_cases": 15,
+    "phases_passed": 1443,
+    "exit": 0,
+    "pytest_seconds": 249.71,
+    "driver_wall_seconds": 251.206,
+    "warnings": 3,
+    "failures": 0,
+    "errors": 0,
+    "skips": 0,
+    "focused_after_passed_not_added_to_final": 10,
+    "initial_or_prior_passes_added_to_final": 0,
+    "covers": ["fresh and warm partial required fields", "written empty and busy readability", "actual local fresh child exec rejection and cleanup", "existing 32-way serialized inventory and fact races", "current revocation, original FD identity and session cleanup", "lost responses, immutable Close and physical fact recovery"],
+    "root_GPU_kernel_NVML_positive_ports": "TEST",
+    "full_project_collection_or_regression": false
+  },
+  "verification": {
+    "ruff_check_format_and_mypy_commands": 3,
+    "all_exit0": true,
+    "source_files_SHA_unchanged_during_final_tests": 4385,
+    "PostgreSQL_only_fresh_private_tmp_fixture": true,
+    "fixture_teardown_passed": true,
+    "final_tmp_postmaster_pidfiles": 0,
+    "separate_original_PG_PID_observation_claimed": false,
+    "SQL64_uv_lock_original11_frozen45_preserved": true,
+    "preserved35DB_accessed_started_migrated": false
+  },
+  "deployment_boundary": {
+    "current_development_package_files": 909,
+    "current_development_package_sha256": "5f35f9045a7dc5a20892ba50c9da49bc507b3fff3c2e154f28965f6025bafa0d",
+    "actual_central_package_sha256_unchanged": "317ef96563ddf67eba8c4fdd3b9ab34905577667c1bb2b9fef423d75a3fdd155",
+    "new_wheel_capsule_image_host_or_central_supply": false,
+    "actual_cluster_GPU_source_RBAC_Rancher_Unknown_Credit_or_slot_changes": false,
+    "Spark_or_TITAN_backend_support_gap_resolved": false
+  },
+  "audit": {
+    "path": "/tmp/gp-nvml-output.rUAQxuiO/audit-result.json",
+    "sha256": "441ff4df3a75a951867a21976e27b5ee166b8196fbb06a46b4828886d136a1bb",
+    "references": 37
+  },
+  "next": [
+    "P1-O3/R2 eligible actual allocation, complete backing termination and rerun fence producer for current devices; no partial inventory or reset fallback",
+    "Same-execution P1-O2 original source/S1/Raw/archive/headACK and loss/retransmission/restart/currentness; existing central nonzero GPU/LWS settlement and supported multinode acceptance",
+    "Stable candidate official corrected supply, same-install P2 journey/recovery and P3 fixed support scope, final full regression/RC"
+  ],
+  "first_release_complete": false
+}

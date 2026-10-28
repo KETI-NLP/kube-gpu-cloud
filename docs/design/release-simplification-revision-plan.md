@@ -1,6 +1,12 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
-## v0.829 후속 현재 — 중앙/로컬 원문 부재의 증거 범위 분리
+## v0.829 후속 현재 — 반환 reader의 실제 코드 결함에 집중
+
+[검증](../evidence/nvml-required-memory-output-2026-10-28.json). 같은 outbox/ALL 재조회 대신 생산 reader를 대조해 미기입 memory 출력이 초기0으로 수용되는 결함을 TEST ELF에서 재현했다. 기존 unavailable sentinel/숫자 계약을 재사용하고 FIRST의 보고된 필드 가용성도 확인하도록 보정했다. 실제 empty/비영 readability는 유지하며 새 센서/profile/상태 권위·회계기·fallback을 추가하지 않았다.
+
+관련11전체파일481수집/실행/통과(신규15)·초기4실패/집중10 가산0·실제GPU/새 공급/전수0이다. 개발909/5f35f904와 실제 중앙909/317ef965를 구분한다. 이 보정 자체를 현재 장비의 적격 backend 확보로 표시하지 않는다. 다음 P1-O3/R2 실제 생산 경로·같은 실행 P1-O2/비영 정산·다중노드→동일P2/P3/고정 후보 공급·최종 회귀/RC는 남으며 Unknown/tenant 보호·보존자료 유지·첫 배포판 미완료다.
+
+## v0.829 후속 이력 — 중앙/로컬 원문 부재의 증거 범위 분리
 
 [검증](../evidence/current-source-outbox-readiness-2026-10-28.json)에서 중앙 session/raw0만으로 노드 미전송 원문0을 추정하지 않고 원래 outbox8을 별도 읽기 전용 검사했다. 지정8개 각각 retained/ACK/quarantine0·원래 pin/등록 digest·전후 DB bytes 일치를 확인했다. 전역 원본 부재나 NeverAllocated 증명으로 확대하지 않는다. Spark 등록 boot 불일치는 새 epoch로 과거 Gap을 지울 이유가 아니다.
 

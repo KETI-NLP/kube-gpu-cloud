@@ -447,6 +447,9 @@ class OriginalGPUDriverInventory:
         # Fixed bounded array avoids a NULL/count-only "empty" conclusion and
         # allocation races. Insufficient size is failure, not partial success.
         array = (_Process * 4096)()
+        for process in array:
+            # Unwritten native output is unknown, never Python's default zero.
+            process.used = process.protected = 2**64 - 1
         body = _Detail(ctypes.sizeof(_Detail) | (1 << 24), 3, 4096, array)
         check(self._call("nvmlDeviceGetRunningProcessDetailList", handle, ctypes.byref(body)) == 0)
         check(

@@ -140,6 +140,34 @@ def test_closed_API_rejection_survives_exec_without_fallback_or_parent_FDs(
     assert fds() == before
 
 
+@pytest.mark.parametrize("fault", [23, 24], ids=["unwritten-used", "unwritten-protected"])
+def test_partial_memory_output_in_fresh_exec_is_rejected_and_original_child_reaped(fixture, fault):
+    value, source = fixture
+    source += "\nTEST_original_probe=probe\ndef probe(*args):\n"
+    source += '    with opened(args[0]["library"],directory=False) as fd:\n'
+    source += '        lib=ctypes.CDLL(f"/proc/self/fd/{fd}")\n'
+    source += f"        lib.TEST_set({fault},TEST_os.getpid())\n"
+    source += "        return TEST_original_probe(*args)\n"
+    before = fds()
+    with pytest.raises(ValueError, match="FirstDriverALLReadabilityRejected"):
+        module.probe_isolated(value, SCOPE, lambda: None, source=source)
+    assert fds() == before
+
+
+def test_written_empty_ALL_in_fresh_exec_remains_non_authoritative(fixture):
+    value, source = fixture
+    source += "\nTEST_original_probe=probe\ndef probe(*args):\n"
+    source += '    with opened(args[0]["library"],directory=False) as fd:\n'
+    source += '        lib=ctypes.CDLL(f"/proc/self/fd/{fd}")\n'
+    source += "        lib.TEST_set(25,TEST_os.getpid())\n"
+    source += "        return TEST_original_probe(*args)\n"
+    before = fds()
+    result = module.probe_isolated(value, SCOPE, lambda: None, source=source)
+    assert result["metadata_session_closed"] and not result["quiescence_verified"]
+    assert not result["physical_or_execution_or_accounting_authority"]
+    assert fds() == before
+
+
 @pytest.mark.parametrize("after", [0, 3, 7])
 def test_current_loss_never_accepts_result_and_reaps_only_original_child(fixture, after):
     value, source = fixture

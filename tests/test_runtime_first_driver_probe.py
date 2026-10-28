@@ -185,6 +185,37 @@ def test_all_readability_uses_existing_ABI_without_quiescence(probe):
     assert "processes" not in result
 
 
+@pytest.mark.parametrize("fault", [23, 24], ids=["unwritten-used", "unwritten-protected"])
+@pytest.mark.parametrize("warm", [False, True], ids=["fresh", "after-complete-read"])
+def test_partial_memory_output_success_cannot_pass_prereservation_probe(probe, fault, warm):
+    declaration, current, lib, _, _ = probe
+    if warm:
+        module.probe(declaration, SCOPE, current)
+    lib.TEST_set(fault, os.getpid())
+    with pytest.raises(ValueError):
+        module.probe(declaration, SCOPE, current)
+    assert lib.TEST_starts() == lib.TEST_stops() == 1 + int(warm)
+
+
+def test_written_empty_ALL_response_passes_readability_without_authority(probe):
+    declaration, current, lib, _, _ = probe
+    lib.TEST_set(25, os.getpid())
+    result = module.probe(declaration, SCOPE, current)
+    assert result["metadata_session_closed"] and not result["quiescence_verified"]
+    assert not result["physical_or_execution_or_accounting_authority"]
+    assert lib.TEST_starts() == lib.TEST_stops() == 1
+
+
+@pytest.mark.parametrize("fault", [11, 12], ids=["busy-used", "busy-protected"])
+def test_complete_nonzero_memory_is_readable_not_quiescence_or_authority(probe, fault):
+    declaration, current, lib, _, _ = probe
+    lib.TEST_set(fault, os.getpid())
+    result = module.probe(declaration, SCOPE, current)
+    assert result["metadata_session_closed"] and not result["quiescence_verified"]
+    assert not result["physical_or_execution_or_accounting_authority"]
+    assert lib.TEST_starts() == lib.TEST_stops() == 1
+
+
 @pytest.mark.parametrize("fault", [1, 2, 4, 7, 8, 14, 15, 16, 17, 18])
 def test_unsupported_partial_or_corrupt_query_never_falls_back_or_grants(probe, fault):
     declaration, current, lib, _, _ = probe

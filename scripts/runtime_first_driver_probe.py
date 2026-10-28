@@ -426,6 +426,8 @@ def probe(value, expected_scope, current):
                 physical_architecture(architecture.value)
                 original()  # Revocation during the eligibility query cannot authorize ALL.
                 array = (_Process * 4096)()
+                for process in array:
+                    process.used = process.protected = 2**64 - 1
                 body = _Detail(ctypes.sizeof(_Detail) | (1 << 24), 3, 4096, array)
                 nvml_ok(
                     "nvmlDeviceGetRunningProcessDetailList",
@@ -437,6 +439,10 @@ def probe(value, expected_scope, current):
                     and body.count <= 4096
                 )
                 check(ctypes.addressof(body.processes.contents) == ctypes.addressof(array))
+                # Availability, not quiescence: written nonzero usage is readable.
+                check(
+                    all(p.used < 2**64 - 1 and p.protected < 2**64 - 1 for p in array[: body.count])
+                )
                 after_architecture = U(2**32 - 1)
                 nvml_ok(
                     "nvmlDeviceGetArchitecture",
