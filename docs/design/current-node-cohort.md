@@ -1,5 +1,15 @@
 # P1-O3/R2-A — 실제 기동 대상의 전체 소스 cohort 정합
 
+## 현재 재개 조건 — 원래 복구 자료 또는 실제 독립 물리 제어/격리 경로
+
+[검증](../evidence/current-recovery-fence-access-2026-10-28.json). UTC09:55:55의 fresh GET8/HTTP200에서도 Unknown revision6/held180·tenant exposure blocked·6 quota2/2·ApiAbsent/UID-known·Ineligible가 유지된다. 기존 `CreditExecution.uncertain/prepare`는 이 상태에서 새 예약을 거절하며 generic signed recovery의 batch 제한을 사용자 LWS에 우회 적용할 수 없다. `UserServingRecoveryService.snapshot`의 Unknown/UID-null 조건에도 맞지 않는다. 논리 정리 자체가 GPU 반환/회계 해제 권위도 아니다.
+
+실제 현재 subject/namespace/node boot/helper UID/image/container/restart/RO host root를 전후 대조한 두 exec에서 지정 local IPMI 목록과 장치 노드가 모두 비어 있었다. 공개 DMI는 HP Z4 G4 Workstation·NVIDIA_DGX_Spark다. **이 OS-visible 인터페이스 부재는 외부 BMC/Redfish/관리형 PDU의 부재나 사용 불가 증명이 아니다.** 해당 외부 경로의 주소/자격을 탐색하거나 device/power API를 열지 않았다. node power/GPU/reset/서비스/source/DB 쓰기0이다.
+
+원래 committed Close/원문이나 살아 있던 native FD를 소급 생성할 수 없고, 알려진 원래 outbox8에 재전송 원문이 없다는 직전 결과도 새 source를 발급할 근거가 아니다. 5822c194/b543e6dd/432180e1에서도 같은 실제 barrier를 보고했고 마지막 독립 수정/공급은 완료했다. 현 경로에서 필요한 외부 입력은 (a) 원래 서명된 복구 자료의 위치, 또는 (b) 독립 물리 종료/fence·위험 격리를 검증할 수 있는 실제 제어 경로/대상이다. 특정 H200이나 추가 RBAC를 필수로 지정하지 않는다. 클러스터/기존 승인 범위는 유지하되 없는 원문·측정을 합성/운영자 추정/부재로 대체하지 않는다.
+
+재개 시 외부 입력의 정확한 UID/boot/device·출처/현재 권한·물리 의미/영향을 확인하고 적격 backend를 구현·실측해야 한다. 기존 중앙 usage/release·원장/Credit·CAS/불변 이력으로만 연결하며 Unknown/held·slot을 임의 해제하지 않는다. 이어 같은 실행 P1-O2/비영GPU/LWS·다중노드→동일P2/P3/RC·최종 회귀는 필수다. 이번 새 pytest/새PG0·보존35DB 접근0·첫 배포판 미완료다.
+
 ## 최신 공급 경계
 
 [검증](../evidence/nvml-required-output-offline-2026-10-28.json). 보정909/5f35f904는 양 아키텍처 로컬 capsule·별도 FIRST/installer로 공급됐다. 설치909 bytes/합성 memory 출력4경우·staging16사례/child18은 실제 host/GPU/source 수용이 아니다. 실제 중앙317ef965·원래 host/source8/outbox/Unknown은 그대로이며 이번 새 actual 조회/설치/회계 변경0이다. 직전481은 같은 제품/scripts/TEST SHA의 재사용·새 pytest/새PG0이다. 적격 실제 backend/적법한 실행 조건→같은 실행 P1/기존 비영 정산·다중노드→동일P2/P3/RC는 남는다.

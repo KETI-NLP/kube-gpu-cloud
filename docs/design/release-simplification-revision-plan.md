@@ -1,6 +1,12 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
-## v0.829 후속 현재 — 보정 소스의 공급 누락 해소 / 이미 통과한 관련 회귀 재사용
+## v0.829 후속 현재 — 실제 외부 barrier와 구현 진행을 구분
+
+[검증](../evidence/current-recovery-fence-access-2026-10-28.json). 새 API GET8에서도 Unknown/Credit/quota·LWS 부적격이 유지되고, 기존 복구 코드의 적용 범위로는 원래 누락된 signed 원문/live FD를 만들 수 없다. 두 node의 local IPMI interface/device 부재는 확인했지만 외부 BMC/PDU 부재를 추정하지 않는다. 전원/장치/네트워크·자격 탐색이나 변경은 하지 않았다.
+
+같은 barrier가5822c194/b543e6dd/432180e1 동안 유지됐고 독립 reader 보정/새 offline 공급은 마쳤다. 다른 쉬운 합성 검사/공급 반복을 실제 P1 진전으로 대체하지 않는다. 원래 복구 원문 또는 실제 독립 물리 종료/fence·격리 제어 경로가 재개 입력이다. 기존 목표/클러스터 승인 범위를 축소하거나 보호를 낮추지 않으며, 재개 후 적격 backend 구현·실측과 같은 실행 P1/비영 정산·다중노드→동일P2/P3/RC·최종 회귀를 이어야 한다. 이번 제품 변경/새 pytest/새PG0·보존35DB 유지·첫 배포판 미완료다.
+
+## v0.829 후속 이력 — 보정 소스의 공급 누락 해소 / 이미 통과한 관련 회귀 재사용
 
 [검증](../evidence/nvml-required-output-offline-2026-10-28.json). 제품 코드를 다시 바꾸거나 같은481을 반복 실행하지 않고 고정b543e6dd의 wheel7/전체909·양 아키텍처 V6와 별도 FIRST 공개 소스를 공급했다. 실제 설치된 Python bytes/미기입 거절4경우·native6 동일·staging16사례/child18로 산출물을 검증했다. 같은 제품/scripts/TEST SHA의 이전481/1443phase는 재사용임을 명시하고 새 pytest/새PG/전수0으로 기록한다.
 

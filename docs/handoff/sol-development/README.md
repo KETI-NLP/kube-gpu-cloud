@@ -1,6 +1,10 @@
 # GPT-5.6-Sol High 개발 인계서
 
-## v0.829 후속 현재 — 보정 offline909/5f35f904 공급 완료 / 실제 미설치
+## v0.829 후속 현재 — 실제 P1 재개 입력 필요
+
+[최신 상태·재개 후 개발/시험](../../design/status.md) · [현재 조건](../../design/current-node-cohort.md) · [실제 증거](../../evidence/current-recovery-fence-access-2026-10-28.json). 새 API GET8/200에서도 Unknown/Credit/quota·LWS 부적격은 유지된다. 현재 두 node의 local IPMI interface/device는 없지만 외부 BMC/PDU 부재는 미증명이다. 원래 signed 복구 원문의 위치 또는 실제 독립 물리 종료/fence·격리 제어 경로가 필요하다. 더 높은 kubeconfig/RBAC나 특정 GPU 모델 요구가 아니다. 알려진 독립 보정/5f35f904 공급은 완료했으며 반복 검사로 대신하지 않는다. 재개 후 적격 backend·같은 실행 P1/비영 정산·다중노드→동일P2/P3/RC·최종 회귀가 남고 목표는 그대로다. 새 pytest/새PG/35DB 접근·실제 변경0·첫 배포판 미완료다.
+
+## v0.829 후속 이력 — 보정 offline909/5f35f904 공급 완료 / 실제 미설치
 
 [최신 상태·다음 개발/시험](../../design/status.md) · [공급 파일](../../design/observation-control-offline-inputs.md) · [증거](../../evidence/nvml-required-output-offline-2026-10-28.json). wheel7/양 아키텍처 V6·별도 FIRST/installer의 로컬 공급과 설치909 bytes/CLI27/import51/복구help3·출력 합성4경우·staging16사례/child18을 수용했다. native6/tool161/upstream1409·보존자료 유지·직전481은 같은 실행 소스의 재사용·새 pytest/새PG/actual host/GPU/중앙 변경0이다. 다음은 적격 실제 backend/원래 실행 P1·비영 정산·다중노드→동일P2/P3/고정RC이며 실제 중앙317/Unknown·35DB 보존·첫 배포판 미완료다.
 

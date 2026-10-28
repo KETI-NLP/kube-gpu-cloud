@@ -1,4 +1,18 @@
-# v0.829 후속 현재 — NVML 보정 offline909/5f35f904 공급 완료 / 실제 미설치
+# v0.829 후속 현재 — 실제 P1 재개 입력 필요 / 같은 차단의 최종 재확인
+
+Rancher는 workstation1에 유지한다. workstation2로의 이동은 개발이나 배포 수용의 선행 조건이 아니다. 플랫폼의 클러스터별 제어 경로를 명시적으로 검증하되 특정 관리 서비스 배치나 GPU 모델을 보편적인 필수 조건으로 만들지 않는다.
+
+[실제 검증](../evidence/current-recovery-fence-access-2026-10-28.json) · [재개 조건](current-node-cohort.md). UTC09:55:55의 API GET8/HTTP200에서 ExecutionUnknown revision6·held180µC/exposure blocked·6 quota GPU2/2·ApiAbsent/기지 UID·Ineligible/전체 capability 누락을 재확인했다. masked available Credit을 잔액 부족으로 해석하지 않는다. 같은 issuer/CA/TLS·현재 권한/UID를 확인했고 임시 loopback tunnel은 종료했다.
+
+같은 두 toolkit helper의 RO host mount에서 공개 DMI 제품명과 지정 local IPMI 인터페이스/장치 경로 존재만 읽었다. workstation1은 HP Z4 G4, Spark는 NVIDIA_DGX_Spark로 보고됐고 두 노드 모두 local IPMI interface0/지정 device node0이다. **외부 BMC/PDU 자체의 부재는 증명하지 않았다.** 장치 open·전원 조회/조작·네트워크/자격 탐색·GPU/서비스/노드 설정 변경0이다. 기록한 host16/API 신원 metadata16명령 exit0·4387 SHA/보존자료 유지·감사47참조·새 pytest/새PG/직접DB/35DB 접근0이다.
+
+기존 Credit `uncertain()`은 tenant Unknown을 차단하고, generic signed recovery는 batch 전용이다. LWS UID 복구는 Unknown/UID-null 취소 실행의 정리 전용이므로 현재 ApiAbsent/UID-known에 적용되지 않으며 반환/환급 API가 아니다. 원래 committed Close·보유 native FD를 새 프로세스나 새 source로 만들 수 없다. 지정 원래 자료/outbox에서 재전송할 적격 원문을 찾지 못한 이전 결과는 유지하되 전역 원본 부재로 확대하지 않는다.
+
+5822c194→b543e6dd→432180e1의 구현/공급 증분 동안에도 같은 실제 barrier가 유지됐다. 현재 확인된 경로에서 더 진행하려면 **원래 서명된 복구 원문의 실제 위치** 또는 **독립적인 물리 종료·재실행 차단/위험 격리를 실제로 검증할 경로와 대상**이 필요하다. 더 높은 kubeconfig/RBAC를 요구하는 문제가 아니다. 이미 승인된 독립 설치/개발 범위는 취소하지 않으며, 같은 shared-risk namespace/tenant·부재/새 boot·합성 source로 이 입력을 대신하지 않는다. 추가 포장/같은 조회를 진척으로 반복하지 않는다.
+
+**재개 후 다음 개발·시험:** 제공된 원본/물리 제어 경로의 신원·권한·대상·실측 의미/원복 영향을 검증하고, 현재 장비의 적격 allocation/end/fence 생산 경로를 구현·검증한다. 같은 실행 P1-O2 source/S1/Raw/archive/headACK·유실/재전송/재시작/current·기존 비영GPU/LWS·지원 다중노드→동일P2/P3/고정 후보 실제 공급·최종 회귀/RC를 이어야 한다. backend 개발/실제 수용·첫 배포판은 여전히 미완료이며 목표 범위를 축소하지 않는다.
+
+# v0.829 후속 이력 — NVML 보정 offline909/5f35f904 공급 완료 / 실제 미설치
 
 [공급 계약·파일](observation-control-offline-inputs.md) · [검증](../evidence/nvml-required-output-offline-2026-10-28.json). 기준b543e6dd의 agent1모듈 보정을 wheel7/양 아키텍처 V6에 반영했고, package909 SHA는5f35f904…다. 별도 FIRST script도 SHA pin해 installer와 함께 전달한다. 기존317 입력/설치·원래 키/Raw는 보존한다.
 

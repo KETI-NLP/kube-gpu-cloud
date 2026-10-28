@@ -1,0 +1,76 @@
+{
+  "date_KST": "2026-10-28",
+  "baseline": "432180e191054bb022dde13f195aa00c083a0dfb",
+  "development": "v0.829 follow-up",
+  "schema": "064",
+  "scope": "Read-only recovery applicability, current API admission barrier and named OS-visible management interface inventory; no power/device control or new authority",
+  "Rancher_relocation_required": false,
+  "current_API": {
+    "checked_as_of_UTC": "2026-10-28T09:55:55.196958Z",
+    "GETs": 8,
+    "all_HTTP200": true,
+    "same_pinned_issuer_CA_TLS_and_current_principals": true,
+    "deployment": "ExecutionUnknown",
+    "deployment_revision": 6,
+    "held_microcredits": "180",
+    "charged_microcredits": "0",
+    "tenant_exposure_blocked": true,
+    "quota_scopes": 6,
+    "each_reserved_GPU_and_cap": "2/2",
+    "group": "ApiAbsent with known original LWS UID",
+    "assessment": "Ineligible",
+    "observed_capabilities": [],
+    "release_verified": false,
+    "masked_available_Credit_not_interpreted_as_insufficient_funds": true,
+    "owned_loopback_tunnel_terminal": true,
+    "application_non_GET_requests": 0
+  },
+  "host_metadata": {
+    "nodes": 2,
+    "original_helper_UID_image_container_restart_RO_host_root_and_node_boot_checked_before_after": true,
+    "workstation1_reported_product": "HP Z4 G4 Workstation",
+    "Spark_reported_product": "NVIDIA_DGX_Spark",
+    "each_local_sys_class_ipmi_interface_count": 0,
+    "each_present_named_device_nodes": 0,
+    "named_device_paths": ["/dev/ipmi0", "/dev/ipmi/0", "/dev/ipmidev/0"],
+    "device_open_power_state_query_power_change_network_or_credential_discovery": false,
+    "remote_BMC_Redfish_or_PDU_absence_proven": false,
+    "physical_return_or_rerun_fence_authority": false
+  },
+  "existing_recovery_applicability": {
+    "CreditExecution_uncertain_prepare_preserve_tenant_Unknown_barrier": true,
+    "generic_signed_recovery_requires_batch_coordinator": true,
+    "user_LWS_object_recovery_requires_Unknown_UID_null_cancellation_not_current_ApiAbsent_UID_known": true,
+    "logical_cleanup_is_not_physical_return_or_refund": true,
+    "missing_original_committed_Close_or_native_FDs_cannot_be_created_by_new_source": true,
+    "global_original_archive_absence_proven": false
+  },
+  "blocked_audit": {
+    "same_barrier_reported_in_prior_goal_turns": ["5822c194", "b543e6dd", "432180e1"],
+    "independent_required_reader_fix_and_offline_supply_completed": true,
+    "current_known_paths_cannot_supply_eligible_original_recovery_or_independent_physical_isolation_evidence": true,
+    "additional_RBAC_or_particular_H200_requirement": false,
+    "resume_input": ["Actual location of original signed recovery material", "Identified independent physical end/fence or risk-isolation control path and target with verifiable semantics"],
+    "software_backend_implementation_and_actual_P1_P2_P3_still_incomplete": true,
+    "goal_scope_reduced_or_protections_relaxed": false
+  },
+  "verification": {
+    "recorded_host_metadata_exec_commands_exit0": 16,
+    "recorded_API_identity_metadata_commands_exit0": 16,
+    "all_transport_HTTP_requests_counted": false,
+    "identity_and_permission_review_POSTs_not_labelled_GET_only": true,
+    "source_SHA_before_after_equal": 4387,
+    "SQL64_uv_lock_original11_frozen45_preserved": true,
+    "new_pytest_collected_executed_passed": 0,
+    "new_tmp_PostgreSQL": 0,
+    "direct_SQL_or_preserved35DB_access": false,
+    "product_scripts_TEST_or_business_state_changes": false
+  },
+  "audit": {
+    "path": "/tmp/gp-fence-access.DlkWhdvG/audit-result.json",
+    "sha256": "20bf56d68e944d90bd88415ef596ffe16c4b8b775d3feb67ac365c350e0775b7",
+    "references": 47
+  },
+  "next_after_resume": "Qualify supplied recovery/isolation identity, current authority, physical semantics and impact; implement/verify eligible allocation/end/fence producer, same-execution P1-O2 Raw/archive/headACK and nonzero GPU/LWS/multinode settlement, same-install P2 and P3/final frozen RC regression",
+  "first_release_complete": false
+}

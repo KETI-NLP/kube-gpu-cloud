@@ -1,6 +1,14 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
-## v0.829 후속 현재 — 보정 offline5f35f904 공급 수용 / 실제 backend 미확보
+## v0.829 후속 현재 — 실제 P1 차단 재확인 / 외부 재개 입력 필요
+
+[최신 상태](../../design/status.md) · [현재 조건](../../design/current-node-cohort.md) · [검증](../../evidence/current-recovery-fence-access-2026-10-28.json). fresh API GET8은 모두200이나 UTC09:55:55에도 ExecutionUnknown revision6/held180/exposure blocked·6 quota2/2·ApiAbsent/기지 UID·Ineligible다. UID 복구/일반 batch recovery로 사용자 LWS의 물리 반환/예약 해제를 대체할 수 없다. 실제 RO host 조회는 두 node의 local IPMI interface/device0만 확인했으며 외부 BMC/PDU 부재는 미증명이다. host16/API metadata16명령 exit0·tunnel 종료·새 pytest/새PG/직접DB/35DB 접근0·보존자료 유지다. Rancher는 workstation1에 유지하며 이동을 선행 조건으로 삼지 않는다.
+
+같은 barrier를 세 이전 증분5822c194/b543e6dd/432180e1에서도 보고했다. 알려진 독립 수정/새 offline 공급은 완료했으며 추가 포장/같은 GET·선택 진단을 미완료 구현으로 반복하지 않는다. **재개 입력:** 원래 signed 복구 원문의 실제 위치 또는 독립 물리 종료/fence·위험 격리를 실측할 제어 경로/대상. 추가 kubeconfig/RBAC·특정 H200 요구가 아니다. 새 source/project/tenant·없는 history 합성·SQL/timeout으로 Unknown을 우회하지 않는다.
+
+**재개 후 개발·시험:** 입력의 실제 의미/신원/영향을 검증→현재 장비용 적격 allocation/end/fence backend 구현·실측→같은 실행 P1-O2 source/S1/Raw/archive/headACK·유실/재전송/재시작/current·기존 비영GPU/LWS/지원 다중노드→동일P2/P3/실제 고정 후보 공급·최종 회귀/RC다. 첫 배포판 미완료·원래 목표 유지다.
+
+## v0.829 후속 이력 — 보정 offline5f35f904 공급 수용 / 실제 backend 미확보
 
 [최신 상태](../../design/status.md) · [공급 파일·계약](../../design/observation-control-offline-inputs.md) · [검증](../../evidence/nvml-required-output-offline-2026-10-28.json). 새 wheel7/양 아키텍처 V6·별도 FIRST 소스에 보정을 결속했다. 설치909 bytes/CLI27/import51/복구help3·합성 memory 출력4경우·capsule45artifact/mode·staging16사례/18child를 검증했다. native6 새 build의 ELF bytes·tool161/upstream1409·4386 SHA/보존자료를 유지했다. 직전481통과는 같은 제품/scripts/TEST bytes 대조 후 재사용·새 pytest/새PG/전체 회귀0이며 actual cluster/host/ARM/GPU/source/회계 변경0이다.
 
