@@ -1,6 +1,14 @@
 # P1-O3/R2-A — 실제 기동 대상의 전체 소스 cohort 정합
 
-## 현재: 원래 보관소 한정 조사 / Spark만 완전 전원 차단 / workstation1 영향
+## 현재: Rancher·Longhorn 배치와 CPU 관리 이동안 / 실제 변경0
+
+[검증·계획](../evidence/management-placement-feasibility-2026-10-28.json). 13:56~13:59 KST 명시 metadata26/exit0에서 Rancher4/Ready4와 Ready endpoint 전부 workstation1, workstation2 Ready/스케줄 가능/amd64·동일 digest cache metadata를 확인했다. metrics/cache는 최대 부하·content·실행 수용이 아니다. Longhorn6 healthy/각3RW·노드별 running replica6이어도 engine/attach는 workstation1이고 instance-manager PDB0이다. force drain하지 않으며 label/static Pod를 etcd quorum으로 간주하지 않는다.
+
+미실행 계획은 Rancher Deployment 직접2필드(기존 조건 보존 affinity→workstation2, 동일 실행 digest 고정)다. replica4/기존 RollingUpdate surge1/unavailable1 유지·합성 preview11통과·서버 dry-run/patch/새 pytest0이다. CPU 관리 배치의 대상·영향은 이전 Spark 유지보수와 달라 실행 범위 확인이 필요하다. 확인 뒤 fresh subject/RBAC/UID/specSHA/RV→dry-run/CAS→실제 Ready/endpoint/인증 TLS를 검증하고, 실패 시 actual post-state CAS로 affinity만 원복/digest 유지한다. 무중단·자동 rebase/외부 변경 덮어쓰기0이다.
+
+Spark만 전원 OFF/ON했다는 사실은 유지하며 workstation1/old release/fence로 확대하지 않는다. 이 안은 node drain/전원·저장소/DB/PVC·GPU/reset·Unknown/Credit·RBAC/Secret 변경을 포함하지 않고 물리 위험 분리 자체도 아니다. 해당 선행 해결 후 실제 source/S1/headACK·재전송/재시작/current·비영GPU/LWS/다중노드→동일P2/P3/RC가 남는다. Secret/DB 내용 조회·35DB 접근0·첫 배포판 미완료다.
+
+## 이력: 원래 보관소 한정 조사 / Spark만 완전 전원 차단 / workstation1 영향
 
 [검증](../evidence/original-archive-and-node-impact-2026-10-28.json). 사용자는 과거 복구의 완전 OFF/ON이 Spark만이었다고 확인했다. workstation1까지 추정하거나 정확한 시각/독립 hardware receipt·적격 old release/fence로 승격하지 않는다. Unknown/Credit/예약은 그대로다.
 

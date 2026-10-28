@@ -1,0 +1,73 @@
+{
+  "date_KST": "2026-10-28",
+  "baseline": "49de2812bd273b972acd8e53c2bb54682756738c",
+  "development": "v0.829 follow-up",
+  "schema": "064",
+  "as_of_UTC": "2026-10-28T04:59:43.642773+00:00",
+  "user_report": {
+    "full_power_off_on_was_Spark_only": true,
+    "workstation1_power_cycle_or_old_release_authority_not_inferred": true
+  },
+  "actual_metadata": {
+    "explicit_commands_exit0": 26,
+    "automatic_discovery_HTTP_count_not_asserted": true,
+    "identity_review_POST_is_not_GET": true,
+    "Rancher_Deployment_UID": "3bde7098-17d5-457d-af41-3a97c21bca06",
+    "Rancher_generation": 12,
+    "Rancher_spec_SHA256": "11225e9c79967eeaeb6572e9eba4ffdbcfa8d615d4458aba63913040f2757fb6",
+    "Rancher_replicas_and_Ready": 4,
+    "all_Ready_Rancher_endpoints_on": "workstation1",
+    "Rancher_PDB_present": false,
+    "existing_RollingUpdate": {"maxSurge": 1, "maxUnavailable": 1},
+    "workstation2_Ready_schedulable_amd64_no_taints": true,
+    "same_running_Rancher_digest_in_workstation2_image_cache_metadata": true,
+    "immutable_same_running_image": "docker.io/rancher/rancher@sha256:5d312a1b520fafb0f4650bc06ac9896158f65f41f4f2780a7af723e523987143",
+    "image_cache_metadata_is_not_content_verification_or_rollout_acceptance": true,
+    "metrics_snapshot": {
+      "workstation2_CPU_nanocores": 563163639,
+      "workstation2_memory_Ki": 5663160,
+      "Rancher_4_pods_CPU_nanocores_sum": 153938057,
+      "Rancher_4_pods_memory_Ki_sum": 3277748,
+      "not_reservation_peak_capacity_scheduler_fit_or_SLA": true
+    },
+    "Longhorn_healthy_volumes": 6,
+    "all_6_engines_attached_and_running_on": "workstation1",
+    "RW_replicas_each_volume": 3,
+    "running_nonfailed_replica_CRs_per_node": {"workstation1": 6, "workstation2": 6, "spark-6bd6": 6},
+    "workstation1_instance_manager_PDB_disruptionsAllowed": 0,
+    "no_lastBackup_reported_is_not_global_backup_absence": true,
+    "control_plane_labels_and_static_pods_not_independent_etcd_quorum_proof": true
+  },
+  "proposed_not_executed": {
+    "execution_authorized": false,
+    "target": "cattle-system/rancher Deployment",
+    "direct_changed_fields": ["spec.template.spec.affinity", "spec.template.spec.containers[0].image"],
+    "placement": "Append metadata.name In workstation2 to every existing required node-affinity branch; preserve all existing conditions and preferred pod anti-affinity",
+    "image": "Pin identical currently running amd64 digest, not an upgrade",
+    "replicas_4_and_existing_strategy_preserved": true,
+    "derived_rollout_creates_ReplicaSet_Pods_and_changes_endpoints": true,
+    "current_subject_RBAC_UID_full_spec_SHA_and_fresh_RV_required_before_CAS": true,
+    "snapshot_resourceVersion_not_reusable_authority": true,
+    "automatic_rebase_retry_or_foreign_spec_overwrite": false,
+    "verification": "Actual new Pod Ready, endpoints on workstation2, same image digest, pinned-CA authenticated TLS and current cluster UID before proceeding",
+    "rollback": "Restore only original affinity under actual post-apply UID/generation/full-spec/fresh-RV CAS; retain identical immutable image pin",
+    "zero_downtime_or_physical_risk_separation_not_promised": true,
+    "new_CPU_management_placement_not_covered_by_prior_Spark_maintenance_scope": true,
+    "server_dry_run": false,
+    "plan_path": "/tmp/gp-maintenance-feasibility.OB3f3DvK/management-placement-plan.json",
+    "plan_SHA256": "8f1aae843d51d62bb0d69cd9ae2fca58a35a64eed995664e8acc00c86be7efa2"
+  },
+  "local_synthetic_preview_checks_passed": 11,
+  "synthetic_checks_not_pytest_or_server_acceptance": true,
+  "new_pytest_collected_executed_passed": 0,
+  "Secret_or_DB_content_reads": 0,
+  "actual_resource_host_power_GPU_storage_or_accounting_changes": 0,
+  "preserved35_DB_access": 0,
+  "audit": {
+    "path": "/tmp/gp-maintenance-feasibility.OB3f3DvK/audit-result.json",
+    "sha256": "a8c4d214b63d05d59e688c35ca79afa67c6fe23892c0e8d6fac8f7e7e0f0cb3b",
+    "references": 8
+  },
+  "first_release_complete": false,
+  "next": "Obtain authority for this new management Deployment placement/image-pin change, then fresh guards and server dry-run, CAS rollout and actual Ready/endpoint/authenticated TLS verification with bounded rollback. Node drain/power, storage/DB/PVC, GPU reset, Unknown/Credit, RBAC/Secret changes are excluded. Healthy three-replica storage with PDB0 does not authorize force drain. Qualified original recovery or concrete physical-risk separation and current scope/Credit/quota remain prerequisites for actual source/S1/headACK/replay/restart/current, nonzero GPU/LWS/multinode, same-installation P2 and P3/RC. Do not repeat completed local regression or infer release from Spark-only power history."
+}

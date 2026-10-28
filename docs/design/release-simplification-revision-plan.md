@@ -4,6 +4,8 @@
 
 [최신 결과](status.md) · [전수 검증](../evidence/full-development-regression-2026-10-28.json) · [실제 선행](current-node-cohort.md).
 
+10월28일13:59 KST [metadata26/exit0](../evidence/management-placement-feasibility-2026-10-28.json)로 관리·저장소의 실제 단일 노드 집중을 확인했다. Rancher4/Ready endpoint 전부와 Longhorn6 engine이 workstation1에 있다. healthy3RW라도 instance-manager PDB0을 우회하지 않는다. 현재 구현/전수 재실행 대신 Rancher 하나의 affinity→CPU workstation2·동일 digest 고정, 직접2필드 안을 준비했다. replica4/기존 전략·node 조건 보존·합성 preview11통과·서버 dry-run/실제 변경/pytest0이다. cache/metrics를 실제 배치/무중단 보장으로 승격하지 않는다. 이전 Spark 승인과 다른 관리 변경 범위를 확인한 뒤 fresh guard/dry-run/CAS/실제 Ready·endpoint·인증 TLS·실패 시 affinity CAS 원복/digest 유지로 진행한다. node/전원·DB/PVC/저장소·GPU·Unknown/Credit·RBAC/Secret 변경은 포함하지 않으며 새 gate/회계/권위를 만들지 않는다. 이 관리 준비와 이후 물리 위험 분리·P1/P2/P3/RC 수용은 구분한다.
+
 10월28일 [원래 자료·전원 사실·영향](../evidence/original-archive-and-node-impact-2026-10-28.json)을 한정 확인했다. 고정 응답20/원래 metadata657은 누락 history를 복구하지 못했으며 전역 부재 증명도 아니다. 사용자 확인은 Spark만 완전 OFF/ON이고 workstation1/과거 release/fence로 확대하지 않는다. 현재 workstation1에는 Rancher4·pilot3 DB/API 등을 포함한 비종료 Pod63/PVC참조6이 있어 전원을 바로 조작하지 않는다. 별도 적격 원본 또는 보존·현재 가용성을 갖춘 구체 물리 위험 분리가 다음이다. 생성 discovery cache69의 상대 경로 오류는 복구 보관·명시 cache-dir로 보정했고 제품 gate/회계/원문을 바꾸지 않았다.
 
 10월28일13:40 KST의 [중앙 GET14](../evidence/actual-central-current-2026-10-28.json)에서 인증 다음 단계를 완료했다. metadata16/exit0·loopback tunnel 종료·영구 변경0이며 Unknown6/held180/exposure blocked·6 quota2/2·만료 Ready5·원래 관측/정산 부적격이 유지된다. cleanup-only UID 복구는 현재 ApiAbsent/기지 UID에 적용되지 않고 물리 반환/예약 해제도 아니다. 허용적 미조회 값을 가정한 로컬 계약 거절은 DB 사실/실제 복구 요청/pytest가 아니다. 아래 중앙 재조회 대기는 당시 이력이며 같은 GET/진단·설치 반복으로 대신하지 않는다.

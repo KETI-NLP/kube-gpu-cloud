@@ -4,6 +4,8 @@
 
 [최신 결과](../../design/status.md) · [전수 검증](../../evidence/full-development-regression-2026-10-28.json) · [실제 선행](../../design/current-node-cohort.md).
 
+10월28일13:59 KST의 [관리·저장소 배치 검증](../../evidence/management-placement-feasibility-2026-10-28.json): 명시 metadata26/exit0·Rancher4/endpoint 전부 workstation1·Longhorn6 healthy/각3RW/engine 전부 workstation1/PDB0이다. workstation2 Ready/동일 amd64 digest cache·metrics는 실제 content/부하 수용이 아니다. Rancher 하나의 affinity와 같은 digest 고정만 직접 바꾸는 CPU 배치안은 합성 preview11통과·서버 dry-run/patch/pytest0이며 새 관리 대상 변경 범위는 미승인이다. 범위 확인→fresh subject/RBAC/UID/specSHA/RV→dry-run/CAS→실제 Ready/endpoint/인증 TLS·실패 시 affinity CAS 원복/digest 유지가 바로 다음이다. node drain/전원·DB/PVC/저장소·GPU/reset·Unknown/Credit·RBAC/Secret 변경은 포함하지 않고 PDB를 우회하지 않는다. 관리 이동만으로 P1 물리 분리/정산을 수용하지 않는다.
+
 10월28일의 [원래 보관 자료·영향 확인](../../evidence/original-archive-and-node-impact-2026-10-28.json): 사용자는 완전 전원 OFF/ON은 Spark만이었다고 확인했다. gp615 한정 고정 응답20/metadata657 대조에서 적격 committed Close/fact를 찾지 못했으나 다른 보관소의 원본 부재는 미증명이다. workstation1은 비종료 Pod63/Rancher4/PVC참조6·pilot3 DB/API/LWS/Volcano가 있어 즉시 전원 조작하지 않는다. 생성 discovery cache69는 SHA 검증·복구 보관/명시 cache-dir로 바로잡았고 제품/자격/전원/회계 변경0이다. 다음은 별도 적격 원본 또는 현재 Rancher/control/storage 가용성을 보존하는 구체 물리 위험 분리·정확한 영향/기존 승인 대조다. 이 운영자 사실은 release/fence/Unknown 해제 권위가 아니다.
 
 10월28일13:40 KST의 [중앙 GET14](../../evidence/actual-central-current-2026-10-28.json)는 전부 HTTP200·metadata16/exit0·임시 tunnel 종료다. 현재도 Unknown6/held180/exposure blocked·quota6범위2/2·만료 Ready5·ApiAbsent/기지 UID·관측/정산0·Ineligible이다. cleanup-only UID 복구의 현재 부적격을 기존 코드/로컬 계약으로 대조했으며 실제 복구 요청0이다. 영구 변경·새 pytest·35DB 접근0·전체 DB 불변/물리 권위 증명은 아니다. 아래13:35의 중앙 미조회는 당시 이력이다.

@@ -1,4 +1,16 @@
-# v0.829 후속 현재 — 원래 보관 자료·Spark 전원 사실·workstation1 영향 확인
+# v0.829 후속 현재 — 관리·저장소 배치 확인 / CPU 관리 배치안 준비
+
+[실제 조회·미실행 계획](../evidence/management-placement-feasibility-2026-10-28.json) · [P1 선행](current-node-cohort.md).
+
+10월28일13:56~13:59 KST·기준49de2812에서 명시 metadata26명령이 exit0였다. 신원 review POST와 GET을 구분하며 자동 discovery HTTP 수는 주장하지 않는다. Rancher4개/Ready4와 Ready endpoint가 모두 workstation1에 있고 PDB는 없다. workstation2는 Ready·스케줄 가능·amd64이며 같은 실행 이미지 digest가 cache metadata에 있다. metrics 순간값·cache 목록은 예약/최대 부하/실제 image content·실행 수용이 아니다.
+
+Longhorn6볼륨은 healthy·각3RW이며 각 노드에 running/nonfailed replica CR6개가 있지만 engine/attach는 전부 workstation1이다. 해당 instance-manager PDB disruptionsAllowed0을 우회하지 않는다. 빈 lastBackup은 다른 백업의 부재 증명이 아니며 control-plane label/static Pod도 etcd quorum 증명이 아니다. Spark만 완전 OFF/ON했다는 사용자 사실을 workstation1이나 release/fence로 확대하지 않는다.
+
+준비한 **미실행** 변경은 같은 Rancher Deployment의 affinity와 동일 실행 digest 고정, 직접2필드다. 기존 node 조건/선호 anti-affinity·replica4·RollingUpdate(maxSurge1/maxUnavailable1)를 보존해 workstation2로 옮기는 계획이며 controller의 RS/Pod/endpoint 변경이 뒤따른다. 로컬 합성 preview11통과·pytest0·서버 dry-run/실제 patch0이다. 새 CPU 관리 배치는 앞선 Spark 유지보수와 대상/영향이 달라 실행 권한은 미확정이다.
+
+**다음 개발·시험:** 이 관리 변경 범위 확인 후 최신 subject/RBAC/UID/전체 spec SHA/fresh RV→서버 dry-run→CAS rollout→실제 Ready/endpoint/고정CA 인증 TLS를 검증한다. 실패 시 실제 적용 후 상태 CAS로 원래 affinity만 복구하고 같은 digest 고정은 유지한다. 자동 재시도/foreign overwrite·무중단 보장0이다. 노드 drain/전원·DB/PVC/저장소·GPU/reset·Unknown/Credit·RBAC/Secret 변경은 이번 안에 없다. 관리 배치 성공도 물리 위험 분리/P1 수용은 아니며 적격 원래 복구 또는 구체 분리→현재 scope/Credit/quota→실제 source/S1/headACK·재전송/재시작/current·비영GPU/LWS/다중노드→동일P2/P3/RC가 남는다. 새 Secret/DB 내용 조회·35DB 접근0·보존자료 유지·첫 배포판 미완료다.
+
+# v0.829 후속 이력 — 원래 보관 자료·Spark 전원 사실·workstation1 영향 확인
 
 [결과·범위](../evidence/original-archive-and-node-impact-2026-10-28.json) · [P1 선행](current-node-cohort.md).
 
