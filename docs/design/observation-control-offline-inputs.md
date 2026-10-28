@@ -1,5 +1,13 @@
 # 관측 제어 최신909의 offline 설치 입력
 
+## 현재 중앙 이미지 공급: 실제 node/CPU 수용, 제품 rollout 전
+
+[공동 배포 계약](observation-snapshot-central-image.md) · [검증](../evidence/observation-snapshot-central-image-2026-10-28.json).
+
+같은909/317ef965 wheel7을 Python3.12.14 중앙 image에 결속하고 전체909/CLI27/import51/복구help3를 검증했다. 참조는 `gpu-platform-pilot-runtime:local-v0829-snapshot-317ef96563dd`, config ID는 `sha256:b63bcf7244dc02fc92e258f935a3dcf745c80ee159acec0f77bc66175a56d3da`이며 registry digest가 아니다. [별도 image delivery](../../.local/release-observation-snapshot-image-317ef96563dd/delivery.json)의 gzip132421906byte SHA는 `7bf49eef7acd0adc1236c6eb38002597b3da855c197580aaa14a030d8e264722`다. 이전 입력/이미지122개는 유지했다.
+
+같은 승인 경로의 실제 node import/ref-content·CPU canary·원래 UID 정리는 완료했다. 관련12전체파일459수집/실행/통과·초기 오류/옛 pass 가산0이다. 아래 V6 host prefix·ARM 설치를 새로 수용한 것은 아니며 중앙은 아직 이전907이다. 다음은 같은 공급 반복이 아니라 기존 완료 부모에서 shared Secret1/기존 Deployment4의 공식 공동 CAS·설치909/TLS/역할/replay다. schema64 유지·Rancher 이동/GPU/source/Unknown 해제0·첫 배포판 미완료다.
+
 ## 현재 로컬 입력: 서버 조회 보정909/317ef965 + umask 독립 installer
 
 [검증](../evidence/observation-snapshot-offline-2026-10-28.json) · [설치 계약](runtime-pilot-install-v0359.md). 기준14575822의 서버1모듈 변경을 새 wheel7/전체909·양 아키텍처 V6에 결속했다. payload SHA는 `317ef96563ddf67eba8c4fdd3b9ab34905577667c1bb2b9fef423d75a3fdd155`, 새 선언 prefix는 `/var/lib/gpu-platform/runtime-pilot-317ef96563ddf67eba8c4fdd3b9ab349`이며 **실제 host에 생성/설치하지 않았다**. 실제 API/ARM 설치 이력과 구분한다.

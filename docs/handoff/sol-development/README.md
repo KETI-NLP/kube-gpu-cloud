@@ -1,6 +1,12 @@
 # GPT-5.6-Sol High 개발 인계서
 
-## v0.829 후속 현재 — 최신 offline 공급 / umask 독립 installer
+## v0.829 후속 현재 — 관측 보정 이미지 실제 node 공급 완료
+
+[최신 결과·다음 개발/시험](../../design/status.md) · [공동 배포 계약](../../design/observation-snapshot-central-image.md) · [실제/로컬 증거](../../evidence/observation-snapshot-central-image-2026-10-28.json).
+
+새909/317ef965 image의 Python3.12.14/전체 bytes/CLI27/import51/복구help3와 실제 동일 node의 TLS import/ref-content·CPU canary·원래 UID 정리를 완료했다. 관련12전체파일459수집/실행/통과·1377phase·exit0·초기 오류/옛 pass 가산0·새/tmp PG 잔여0이다. 중앙 실행은 여전히 이전907이다. 다음은 기존 완료 부모의 fresh guard/queue/읽기 전용 DB fingerprint→공유 Secret1/Deployment4 공식 CAS→설치909/TLS/역할/replay다. 같은 공급 반복·API-only 임의 manifest 변경·Rancher 이동은 하지 않는다. 실제 적격P1/GPU/정산→동일P2→P3/RC·최종 회귀는 미완료이며 보존35DB/Unknown·보존자료를 유지한다.
+
+## v0.829 후속 이력 — 최신 offline 공급 / umask 독립 installer
 
 [최신 결과·다음 개발/시험](../../design/status.md) · [검증](../../evidence/observation-snapshot-offline-2026-10-28.json) · [공식 입력](../../design/observation-control-offline-inputs.md).
 

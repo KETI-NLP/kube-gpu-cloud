@@ -1,4 +1,14 @@
-# v0.829 후속 현재 — 관측 보정 offline909/317ef965 공급 / 설치 umask 결함 보정
+# v0.829 후속 현재 — 관측 보정 이미지 실제 노드 공급 / 중앙 전환이 다음
+
+[배포 계약·다음 단계](observation-snapshot-central-image.md) · [실제/로컬 검증](../evidence/observation-snapshot-central-image-2026-10-28.json).
+
+현재909/317ef965를 새 중앙 runtime image로 만들고 Python3.12.14·전체909 bytes·CLI27/import51/복구help3를 공식 network-none/read-only/nonroot 조건에서 검증했다. 기존 local image122개를 보존했다. 같은 승인 endpoint/TLS·대상 UID/boot에서 실제 import/ref-content·CPU canary를 수용하고 임시5개를 원래 UID journal로 정리했다. GPU/host 설정·Rancher·source/Unknown·공유 Secret/Deployment 변경은0이다. **중앙 실행 이미지는 아직 이전907**이며 CPU 수용을 GPU/정산으로 올리지 않는다.
+
+관련12전체파일 **459수집/459실행/459통과**·1377phase·exit0·115.24초·경고2·실패/오류/skip0이다. 초기 call447통과/소켓 EPERM11실패·PG setup1오류와 보조 image 감사의 예상 count 보정은 보존·최종 가산0이다. 새/tmp PG 잔여0·고정4381 SHA/SQL64/lock/원본11/동결45 보존·이미지 감사228/실제 감사447참조다. 실제 자기 역할4의 읽기 전용 schema/ACL 검증·제품4/공유 Secret/OIDC/DB Pod metadata/부모 전후 같음은 전체 DB/잔액 불변 증명이 아니다. 전체 프로젝트 회귀는 이번에 실행하지 않았다.
+
+**다음 개발·시험:** 같은 공급을 반복하지 않고 기존 완료 부모에서 fresh 권한/UID/boot/spec·queue·읽기 전용 pilot DB149 fingerprint→공식 공동 릴리스 계획/서버 dry-run→공유 Secret1/기존 Deployment4 CAS→설치909/TLS/역할/Ready/원래 intent replay를 검증한다. API-only 임의 manifest 변경·schema migration은 하지 않는다. 이어 실제 P1 source/S1/Raw/headACK·유실/재전송/재시작/current·적격 독립 allocation/end/fence·기존 중앙 비영GPU/LWS/지원 다중노드 정산→동일P2 사용자/복구→P3 고정 범위/최종 회귀/RC다. Rancher 이동은 제외하며 보존35DB 접근0·첫 배포판 미완료다.
+
+# v0.829 후속 이력 — 관측 보정 offline909/317ef965 공급 / 설치 umask 결함 보정
 
 [공식 입력](observation-control-offline-inputs.md) · [설치 계약](runtime-pilot-install-v0359.md) · [검증](../evidence/observation-snapshot-offline-2026-10-28.json).
 

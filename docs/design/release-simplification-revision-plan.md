@@ -1,6 +1,12 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
-## v0.829 후속 현재 — 변경 소스의 공급 갱신 / 호스트 umask 설치 결함 해결
+## v0.829 후속 현재 — 실제 이미지 공급과 중앙 공동 전환 분리
+
+[계약·결과](observation-snapshot-central-image.md) · [검증](../evidence/observation-snapshot-central-image-2026-10-28.json). Rancher 이동 없이 새909/317ef965 image의 공식 Python3.12.14 검증→기존 승인 TLS import/ref-content→실제 CPU canary→원래 UID 정리를 완료했다. image122·원래 설치/이력은 보존했다. 관련12전체파일459수집/실행/통과·1377phase·초기 소켓/PG 오류와 옛 pass 가산0이며 실제 GPU/정산 수용은 아니다.
+
+공유 release Secret 계약 때문에 API 한 개만 바꾸는 임시 경로를 만들지 않는다. 중앙4는 아직 이전907이고 다음은 기존 완료 부모·queue/읽기 전용 DB149 보호를 갖춘 공식 공동 CAS/설치909/TLS/역할/replay다. 동일 import 반복·불필요한 migration/새 gate/선택 관리 작업은 추가하지 않는다. 실제 P1 독립 증거/중앙 비영 정산→동일P2→P3/고정RC 최종 회귀는 필수로 남는다. Unknown/tenant 예산·Gap 보존·35DB 접근0·첫 배포판 미완료다.
+
+## v0.829 후속 이력 — 변경 소스의 공급 갱신 / 호스트 umask 설치 결함 해결
 
 [검증](../evidence/observation-snapshot-offline-2026-10-28.json). 관측 조회 보정이 포함된 새909/317ef965 wheel7·V6 양 아키텍처를 만들고, 초기 보조 `-I` 검사기의 local helper 의존을 stdlib-only로 제거했다. 격리를 낮추거나 성공한 wheel/native를 다시 만들지 않았다. 이어 발견된 실제 installer의 caller umask077→0700 결함은 새 FD exact chmod로 보정했다. 특정 개발 호스트의 umask를 바꿔 통과시키지 않았다.
 

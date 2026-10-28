@@ -1,6 +1,14 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
-## v0.829 후속 현재 — 새 offline909/317ef965 및 installer umask 보정 수용
+## v0.829 후속 현재 — 실제 중앙 이미지 공급 완료 / 공동 릴리스 전환이 다음
+
+[최신 상태](../../design/status.md) · [계약](../../design/observation-snapshot-central-image.md) · [검증](../../evidence/observation-snapshot-central-image-2026-10-28.json).
+
+현재909/317ef965의 Python3.12.14 이미지 검증과 실제 동일 node TLS import/ref-content·CPU canary·원래 UID 임시5개 정리를 완료했다. 관련12전체파일459수집/실행/통과·1377phase·exit0이며 초기447통과/11실패/PG setup1오류·옛 결과는 가산0이다. 새/tmp PG 잔여0·SQL64/lock/원본11/동결45 유지·Rancher/GPU/source/회계 변경0이다. 실제 중앙은 이전907이고 shared Secret/Deployment CAS0·GPU 수용/첫 배포판 완료가 아니다.
+
+바로 다음은 **기존 완료 부모에서 새 공동 릴리스 전환**이다. fresh 권한/UID/boot/spec·실행 queue·기존 pilot DB149 읽기 전용 fingerprint→새 계획/서버 dry-run→공유 Secret1/기존 Deployment4 CAS→설치909/TLS/역할/Ready/replay를 수용한다. 같은 image import나 API-only 공유 manifest 변경·불필요한 schema migrate는 하지 않는다. 이후 적격 실제 P1 source/S1/Raw/headACK·응답 유실/재전송/재시작/current·독립 allocation/end/fence·기존 중앙 비영GPU/LWS/지원 다중노드 정산→동일P2 공식 사용자/복구→P3 고정 범위/후보 최종 회귀/RC가 남는다. Unknown/tenant Credit/quota·Gap 임의 해제와 Rancher 이동은 없다.
+
+## v0.829 후속 이력 — 새 offline909/317ef965 및 installer umask 보정 수용
 
 [최신 결과](../../design/status.md) · [공급·검증](../../evidence/observation-snapshot-offline-2026-10-28.json) · [공식 입력](../../design/observation-control-offline-inputs.md).
 
