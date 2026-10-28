@@ -1,0 +1,90 @@
+{
+  "date_KST": "2026-10-28",
+  "baseline": "45efc383f2b8ec19e0a60646757dff69436e14d0",
+  "development": "v0.829 follow-up",
+  "schema": "064",
+  "evidence_level": "LOCAL offline wheel install, installed TEST cleanup faults and paired capsule byte staging; not actual host/ARM/GPU acceptance",
+  "payload": {
+    "files": 909,
+    "sha256": "26f4c9639c5a518a36d207848ff6977a9167052b22c02e53c66a30f1f6322e46",
+    "changed_from_previous_offline": [
+      "gpu_platform_agent/runtime_allocation_recovery.py",
+      "gpu_platform_agent/runtime_allocation_source.py",
+      "gpu_platform_agent/runtime_release_recovery.py",
+      "gpu_platform_agent/runtime_release_source.py"
+    ],
+    "product_wheels": 7,
+    "dependency_wheels": 31
+  },
+  "fresh_install": {
+    "whole_payload_SHA_verified": true,
+    "console_entry_points_executed": 27,
+    "runtime_modules_imported": 51,
+    "recovery_help_commands_executed": 3,
+    "development_dependency_bridge_used": false,
+    "isolated_installed_recovery_TEST_cleanup_cases": 8,
+    "installed_source_constructor_AST_checks": 2,
+    "real_TEST_file_flock_and_FD_close": true,
+    "installed_prior_NVML_memory_output_TEST_cases": 4,
+    "cold_storage_tamper_rejection_and_restoration_verified": true,
+    "standalone_FIRST_SHA_AST_and_installed_agent_identity_verified": true,
+    "TEST_source_identity_or_physical_authority_asserted": false
+  },
+  "paired_supply": {
+    "architectures": ["amd64", "arm64"],
+    "official_native_builds": 6,
+    "all_native_ELF_bytes_equal_prior_builds": true,
+    "build_tool_files_preserved": 161,
+    "upstream_files_preserved": 1409,
+    "each_capsule_artifacts": 45,
+    "each_staged_files_including_manifest": 46,
+    "staged_bytes_SHA_modes_verified": true,
+    "byte_staging_cases": 16,
+    "child_processes": 18,
+    "successful_race_winners": 2,
+    "expected_rejections": 16,
+    "completed_partial_restart_wrong_pin_corruption_truncation_rejected": true,
+    "actual_host_installation_or_ARM_execution": false
+  },
+  "delivery": {
+    "path": "/home/san/backup/gpu_platform/platform/.local/release-raw-recovery-offline-26f4c9639c5a/delivery.json",
+    "files_including_metadata": 5,
+    "directory_mode": "0700",
+    "file_mode": "0600",
+    "O_EXCL_SHA_fsync_verified": true,
+    "files": {
+      "amd64-inputs.tar": {"bytes": 144107520, "sha256": "d2232271813ede584b58394ffadf4b835202bf6d50784286ba883c345267a058"},
+      "arm64-inputs.tar": {"bytes": 138639360, "sha256": "f1c4b9624d5a4d35f899b1ebf318c09cd444d7cb9bc22ac3f1fd4c417bb1ecc4"},
+      "install_runtime_pilot_inputs.py": {"bytes": 56115, "sha256": "e6dfbe7c4e8e521b9959a2a8fed262afdd101a1ba4c33040f8d8440f8f89bc36"},
+      "runtime_first_driver_probe.py": {"bytes": 19073, "sha256": "8ca546e455b1b7aa3b2ba2671af581304c451003b95103b9e46e6080dc61ed41"}
+    },
+    "FIRST_is_separate_source_not_a_46th_capsule_artifact": true,
+    "credentials_keys_or_database_data_included": false,
+    "old_artifacts_overwritten": false
+  },
+  "regression_boundary": {
+    "prior_related_collected_executed_passed": 331,
+    "same_product_scripts_TEST_bytes_reverified": true,
+    "reused_not_new_test_run": true,
+    "new_pytest_collected_executed_passed": 0,
+    "new_PostgreSQL_fixture": 0,
+    "full_project_regression_executed": 0
+  },
+  "preservation": {
+    "source_files_SHA_before_after_equal": 4394,
+    "SQL64_uv_lock_original11_frozen45": true,
+    "prior_supply_201_and_regression_51_audit_refs_reverified": true,
+    "preserved35DB_access": false,
+    "actual_cluster_host_GPU_source_Unknown_Credit_Rancher_changes": false,
+    "actual_current_central_requeried_this_increment": false,
+    "last_accepted_central_payload": "317ef96563dd"
+  },
+  "pipeline": {"exit": 0, "seconds": 58.536, "automatic_retry": false},
+  "audit": {
+    "path": "/tmp/gp-recovery-offline.or1feuE5/audit-result.json",
+    "sha256": "6d7844544c00c5156a649eff188cdda1b97bc4634bc9ce0f58e888a28e7d99a4",
+    "references": 203
+  },
+  "next": "Eligible actual allocation/end/fence and original recovery/isolation conditions; same-execution source/S1/Raw/archive/headACK and nonzero GPU/LWS/multinode settlement, same-install P2, P3/frozen RC/final regression",
+  "first_release_complete": false
+}

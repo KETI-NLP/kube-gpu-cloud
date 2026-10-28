@@ -1,6 +1,12 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
-## v0.829 후속 현재 — 원문 복구 중단의 잠금 해제 보정 완료
+## v0.829 후속 현재 — 보정909/26f4c963 offline 공급 완료
+
+[입력·전달본](../../design/observation-control-offline-inputs.md) · [검증](../../evidence/raw-recovery-offline-inputs-2026-10-28.json). 새 wheel7/양 아키텍처 V6·별도 FIRST/installer를 공급했다. 설치909 bytes/CLI27/import51/복구help3·installed TEST cleanup8/source AST2·기존 cold/memory/FIRST·native6 동일·staging16사례/18child를 로컬 검증했다. 실제 host/ARM/GPU/source 수용은 아니다. 4394 SHA/보존자료·감사203참조·직전331 같은 소스 재사용·새 pytest/새PG/전체 회귀0·실제 변경/35DB 접근0이다.
+
+**다음:** 적격 실제 allocation/end/fence·원래 복구/독립 위험 격리·현재 실행 조건→같은 실행 source/S1/Raw/headACK·유실/재전송/재시작/current·비영GPU/LWS·지원 다중노드 정산→동일P2/P3/고정RC·최종 전수다. 완료 입력의 재빌드/설치를 다음 구현으로 반복하지 않는다. Rancher 이동·Unknown 우회 없이 첫 배포판 미완료다.
+
+## v0.829 후속 이력 — 원문 복구 중단의 잠금 해제 보정 완료
 
 [계약](../../design/raw-recovery-interruption-cleanup.md) · [검증](../../evidence/raw-recovery-interruption-cleanup-2026-10-28.json). 기존 committed raw 복구의 생성자 중단/정리 실패가 자기 journal 잠금을 남기는 실제 로컬 결함을 보정했다. 관련6파일331수집/실행/통과(신규18)·실패/오류/skip0·현재 collection/JUnit exact·새/tmp PG 종료다. 원문/권한/headACK/회계·과거 Unknown을 바꾸거나 실제 GPU 권위를 만들지 않는다. 초기/예비 가산0·실제 변경/35DB 접근0·보존자료 유지다.
 

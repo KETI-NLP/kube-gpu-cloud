@@ -1,5 +1,9 @@
 # P1-O3/R2-A — 실제 기동 대상의 전체 소스 cohort 정합
 
+## 최신 공급 경계 — 복구 보정909/26f4c963
+
+[입력](observation-control-offline-inputs.md) · [검증](../evidence/raw-recovery-offline-inputs-2026-10-28.json). 보정4모듈을 새 wheel/V6에 공급했고 설치909/TEST cleanup8·source AST2/staging16사례·child18은 로컬 수용이다. 원래 source/S1/물리 권위나 actual ARM 실행이 아니다. 직전331은 같은 소스 재사용·새 pytest/새PG0이며 실제 node/host/central/GPU/source/Unknown 변경·35DB 접근0이다. 실제 적격 backend·원래 복구/위험 격리·현재 실행 조건과 같은 실행 P1/정산→동일P2/P3/RC는 남는다.
+
 ## 현재 로컬 보정 — 기존 raw 복구의 중단·정리 실패
 
 [계약](raw-recovery-interruption-cleanup.md) · [검증](../evidence/raw-recovery-interruption-cleanup-2026-10-28.json). 실제 로컬 journal 잠금 누수16경우를 보정하고 관련331수집/실행/통과(신규18)를 확인했다. source 정리 오류에도 자기 journal FD만 단회 해제하며 원문·권한·회계/Unknown은 그대로다. 새 개발909/26f4c963은 아직 wheel/캡슐/host에 미공급이다. 실제 node/boot/source/GPU/기존 Unknown 변경·35DB 접근0이며 아래 실제 복구 입력/적격 backend 조건을 대신하지 않는다.

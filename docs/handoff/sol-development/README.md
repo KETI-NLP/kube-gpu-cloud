@@ -1,6 +1,10 @@
 # GPT-5.6-Sol High 개발 인계서
 
-## v0.829 후속 현재 — raw 복구 중단·정리 실패 보정
+## v0.829 후속 현재 — 복구 보정 offline909/26f4c963 공급
+
+[최신 상태](../../design/status.md) · [입력·전달본](../../design/observation-control-offline-inputs.md) · [검증](../../evidence/raw-recovery-offline-inputs-2026-10-28.json). 새 wheel7/양 아키텍처 V6·FIRST/installer 공급과 설치909/보정 TEST8·staging16사례/child18을 확인했다. 실제 host/ARM/GPU/source 수용이 아니며 직전331은 같은 소스 재사용·새 pytest/새PG/전체 회귀0이다. 다음은 적격 실제 backend/원래 복구·위험 격리 조건과 같은 실행 P1/비영GPU/LWS/다중노드→동일P2/P3/RC·최종 전수다. 실제 변경·35DB 접근·Rancher 이동0·첫 배포판 미완료다.
+
+## v0.829 후속 이력 — raw 복구 중단·정리 실패 보정
 
 [최신 상태](../../design/status.md) · [계약](../../design/raw-recovery-interruption-cleanup.md) · [증거](../../evidence/raw-recovery-interruption-cleanup-2026-10-28.json). 생성자 중단/source 정리 오류에도 자기 journal 잠금을 해제하고 같은 원문으로 기존 복구를 다시 사용할 수 있게 했다. 관련331수집/실행/통과(신규18)·새/tmp PG 종료·실제 변경/35DB 접근0이다. 개발909/26f4c963은 아직 미공급이며 과거 Unknown/실제 물리 권위는 미해결이다. 다음은 공식 offline 공급·적격 실제 backend/부모 전체 상실 복구와 같은 실행 P1/비영GPU/LWS/다중노드→동일P2/P3/RC·최종 전수다. Rancher는 이동하지 않는다.
 

@@ -1,4 +1,14 @@
-# v0.829 후속 현재 — 원문 복구 중단/정리 실패의 잠금 누수 보정
+# v0.829 후속 현재 — 복구 보정 offline909/26f4c963 공급 완료
+
+[공식 입력·전달본](observation-control-offline-inputs.md) · [검증](../evidence/raw-recovery-offline-inputs-2026-10-28.json). 기준45efc383의4모듈 보정을 새 wheel7/양 아키텍처 V6에 반영했다. package909 SHA는26f4c963…이며 별도 FIRST/installer는 기존 SHA를 유지한다. 이전5f35/317 입력과 실제 설치/원문은 보존했다.
+
+새 설치909 bytes·CLI27/import51/복구help3·보정4모듈 SHA·실제 자기 file flock/FD를 쓰는 installed TEST8경우·source 생성자 AST2를 확인했다. cold storage 변조/원복·기존 memory 출력4경우·FIRST SHA/AST도 수용했다. 이 TEST fault injection은 원래 signed S1·source/물리/GPU 권위가 아니다. native6 새 build의 ELF bytes 동일·tool161/upstream1409·capsule45artifact+manifest mode/SHA를 확인했고, staging16사례/child18의 경쟁·부분/완료 재시작·손상/잘림 거절을 검증했다. ARM 실제 실행/host 설치는0이다.
+
+pipeline exit0/58.536초·4394 SHA/SQL64/lock/원본11/동결45·감사203참조·이전 공급201/회귀51참조를 대조했다. 같은 제품/scripts/TEST bytes의 직전331은 **재사용**이며 이번 새 pytest 수집/실행/통과·새PG·전체 회귀0이다. 전달5파일은 새0700/0600 경로에 O_EXCL/SHA/fsync로 보존했다. 실제 cluster/host/GPU/source/Unknown/Credit 변경·35DB 접근0이고 중앙을 새로 조회하지 않았다(최종 수용 이력317ef965).
+
+**다음 개발·시험:** 완료한 공급을 반복하지 않고 P1-O3/R2의 적격 실제 allocation/end/fence·원래 복구/독립 위험 격리와 현재 실행 조건을 해결한다. 이어 같은 실행 source/S1/Raw/archive/headACK·유실/재전송/재시작/current·기존 비영GPU/LWS·지원 다중노드 정산→동일P2/P3/고정RC·최종 전수를 수용해야 한다. Rancher 이동·Unknown 임의 해제는 없으며 첫 배포판 미완료다.
+
+# v0.829 후속 이력 — 원문 복구 중단/정리 실패의 잠금 누수 보정
 
 [계약](raw-recovery-interruption-cleanup.md) · [검증](../evidence/raw-recovery-interruption-cleanup-2026-10-28.json). 기존 allocation/release raw 복구 생성자가 KeyboardInterrupt/SystemExit를 정리하지 않고 source.close 실패도 journal writer 잠금을 남기는 결함을 실제 로컬 flock16실패로 재현했다. 4 agent모듈/5기존메서드에서 생성자 자기 자원 정리·원래 중단 전파·source 정리 finally의 FD 단회 해제·닫힌 recovery 재사용 거절을 보정했다. 원문·권한/headACK·중앙 회계/Unknown 판단은 바꾸지 않았다.
 

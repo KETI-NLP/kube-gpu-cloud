@@ -1,5 +1,7 @@
 # 원문 복구 중단·정리 실패의 자기 잠금 해제
 
+후속 [공식 offline 공급](observation-control-offline-inputs.md)과 [검증](../evidence/raw-recovery-offline-inputs-2026-10-28.json)은 909/26f4c963의 로컬 공급을 완료했다. 아래 “미공급”은 구현 증분 당시 이력이며 실제 host/GPU/원래 Unknown 복구 수용은 여전히 아니다.
+
 기준 `c8dba377` / 개발 v0.829 후속 / schema064. [검증](../evidence/raw-recovery-interruption-cleanup-2026-10-28.json). 부모 소실 뒤의 기존 committed Close/release raw 복구 경로를 조사하면서 발견한 로컬 자원 수명 결함이다. 새로운 guardian·물리 종료/fence backend를 완성한 것은 아니다.
 
 ## 재현과 수정

@@ -1,6 +1,23 @@
 # 관측 제어 최신909의 offline 설치 입력
 
-## 현재 로컬 공급: 필수 NVML 출력 보정909/5f35f904 / 실제 host·중앙 미설치
+## 현재 로컬 공급: raw 복구 중단 보정909/26f4c963 / 실제 환경 적용0
+
+[복구 계약](raw-recovery-interruption-cleanup.md) · [검증](../evidence/raw-recovery-offline-inputs-2026-10-28.json). 기준45efc383의 package909 SHA `26f4c9639c5a518a36d207848ff6977a9167052b22c02e53c66a30f1f6322e46`를 wheel7/양 아키텍처 V6에 결속했다. 이전5f35 대비 allocation/release source·recovery4모듈만 바뀌었다. 새 선언 prefix는 `/var/lib/gpu-platform/runtime-pilot-26f4c9639c5a518a36d207848ff6977a`이며 이번 실제 host 생성/설치는0이다.
+
+| 공개 입력 | bytes | SHA256 |
+| --- | ---: | --- |
+| AMD64 V6 inputs.tar | 144107520 | `d2232271813ede584b58394ffadf4b835202bf6d50784286ba883c345267a058` |
+| ARM64 V6 inputs.tar | 138639360 | `f1c4b9624d5a4d35f899b1ebf318c09cd444d7cb9bc22ac3f1fd4c417bb1ecc4` |
+| stdlib installer(변경 없음) | 56115 | `e6dfbe7c4e8e521b9959a2a8fed262afdd101a1ba4c33040f8d8440f8f89bc36` |
+| 별도 FIRST 공개 소스(변경 없음) | 19073 | `8ca546e455b1b7aa3b2ba2671af581304c451003b95103b9e46e6080dc61ed41` |
+
+[delivery](../../.local/release-raw-recovery-offline-26f4c9639c5a/delivery.json)는 별도0700/0600 파일5개를 O_EXCL/SHA/fsync로 보존한다. 이전 산출물/원문·키를 덮지 않는다. FIRST는 capsule45artifact 밖의 별도 pin이며46번째 artifact로 삽입하지 않는다. 새 설치 전체909 bytes/CLI27/import51/복구help3·cold storage 변조 거절/원복·기존 memory 출력4경우·FIRST SHA/AST·같은 설치 agent를 확인했다. 격리 installed interpreter의 보정4모듈 SHA·중단/정리 실패 TEST8경우와 source 생성자 AST2를 확인했다. 실제 file flock/FD close이지 signed 원본·GPU/물리 권위가 아니다.
+
+공식 native6 새 build의 ELF bytes는 이전과 같고 tool161/upstream1409를 유지했다. capsule별45artifact+manifest의 bytes/SHA/mode·staging16사례/child18(경쟁 성공2·예상 거절16)을 수용했다. ARM은 byte/ELF 검증이지 실행 수용이 아니다. pipeline exit0/58.536초·4394 SHA/보존자료·감사203참조·이전 공급201/관련회귀51참조를 대조했다. 같은 제품/scripts/TEST bytes의 직전331은 재사용이며 **새 pytest/새PG/전체 회귀0**이다. 실제 중앙은 이번 재조회하지 않았고 최종 수용 이력317ef965를 유지한다. 실제 host/cluster/GPU/source/Unknown/Credit 변경·35DB 접근0이다.
+
+다음은 완료 공급 반복이 아니라 실제 적격 allocation/end/fence·원래 복구/위험 격리 조건과 같은 실행 source/S1/Raw/archive/headACK·유실/재전송/재시작/current·비영GPU/LWS/다중노드→동일P2/P3/고정RC·최종 전수다. Rancher 이동이나 과거 Unknown 강제 해제를 선행 조건으로 만들지 않는다. 첫 배포판 미완료다.
+
+## 이력 로컬 공급: 필수 NVML 출력 보정909/5f35f904 / 실제 host·중앙 미설치
 
 [계약](nvml-physical-architecture-eligibility.md) · [검증](../evidence/nvml-required-output-offline-2026-10-28.json). 기준b543e6dd의 package909 SHA `5f35f9045a7dc5a20892ba50c9da49bc507b3fff3c2e154f28965f6025bafa0d`를 wheel7/AMD64·ARM64 V6에 결속했다. 이전317 대비 package 변경은 agent의 `runtime_gpu_driver.py`1개다. 별도 FIRST script는 capsule의46번째 artifact로 삽입하지 않고 delivery에서 SHA pin한다. 새 선언 prefix `/var/lib/gpu-platform/runtime-pilot-5f35f9045a7dc5a20892ba50c9da49bc`는 실제 host에 생성하지 않았다.
 

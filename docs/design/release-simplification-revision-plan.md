@@ -1,6 +1,10 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
-## v0.829 후속 현재 — 실패한 복구자의 자기 자원과 원문 권위를 분리
+## v0.829 후속 현재 — 보정 소스의 실제 공급 범위를 분리
+
+[입력](observation-control-offline-inputs.md) · [검증](../evidence/raw-recovery-offline-inputs-2026-10-28.json). 45efc383의 복구 보정을 새 offline909/26f4c963에 반영하고 새 설치 bytes/TEST8·캡슐 staging 실패/경쟁/재시작으로 검증했다. 같은 소스331은 재사용·새 pytest/새PG/전체 회귀0이며 실제 host/cluster·GPU/원래 source/S1 수용으로 올리지 않는다. 기존 산출물/원문/Unknown을 보존하고 완료 공급 반복 없이 적격 실제 backend·원래 복구/위험 격리·같은 실행 P1/비영GPU/LWS/다중노드→동일P2/P3/RC·최종 전수로 잇는다. Rancher 이동·Unknown 강제 해제·선택 확대는 없다.
+
+## v0.829 후속 이력 — 실패한 복구자의 자기 자원과 원문 권위를 분리
 
 [계약](raw-recovery-interruption-cleanup.md) · [검증](../evidence/raw-recovery-interruption-cleanup-2026-10-28.json). 기존 raw 복구의 생성자 중단/정리 오류가 다음 복구를 막는 잠금 누수를 4모듈/5메서드에서 보정했다. 자신의 FD·connection만 정리하고, 기존 signed 원문/권한/current·headACK·중앙 회계 검사는 유지한다. 정리 성공을 반환 권위로 올리거나 누락 원문을 만들지 않는다. 관련331수집/실행/통과(신규18)·초기/예비 가산0·실제 변경/35DB 접근0이다.
 
