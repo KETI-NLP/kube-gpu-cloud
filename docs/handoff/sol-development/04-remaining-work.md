@@ -1,6 +1,14 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
-## v0.829 후속 현재 — 중앙 현재성 갱신 / P1 적격 복구→동일P2→P3/RC
+## v0.829 후속 현재 — 관리 배치 변경 제외 / P1-O2 조회 현재성 보정
+
+[최신 결과](../../design/status.md) · [조회 스냅샷 검증](../../evidence/observation-read-snapshot-2026-10-28.json) · [계약](../../design/user-serving-observation-links.md).
+
+사용자 결정으로 Rancher는 이동하지 않는다. 아래 관리 이동 승인 대기는 이력으로 전환하고 개발 필수 선행에서 제외한다. 특정 Rancher 배치/노드 전원 조작은 제품 완료 요건이 아니다. 관측 목록/원문/assessment의 source/link·session·head·graph 조회를 인증 전에 기존 DB 스냅샷으로 결속하는 P1-O2 보정을 진행했다. 새 요청의 권한·철회·원문/회계 보호는 유지하고 실제 GPU/authority 수용으로 승격하지 않는다.
+
+관련4파일66수집/실행/통과(신규12)·실패/오류/skip0·exit0이며 별도 관련 수집66은 본문0이다. 초기 결함1실패/TEST 식별자 오류3실패와 보정 집중12는 별도 보존·최종 가산0이다. 다음 필수는 실제 source/S1/Raw/headACK·응답 유실/재전송/재시작/current와 적격 allocation/end/fence·기존 중앙 비영GPU/LWS/지원 다중노드→동일P2 사용자/복구→P3/후보 최종 회귀/RC다. 이전 소스의31,468 전수·offline909/b0cb를 이번 변경 후 통과/현재 공급으로 표시하지 않는다. Unknown/tenant Credit/quota·Gap 보존·SQL64/uv.lock/원본11/동결45 유지·35DB/실제 클러스터 변경0·첫 배포판 미완료다.
+
+## v0.829 후속 이력 — 중앙 현재성 갱신 / 당시 관리 배치 검토
 
 [최신 결과](../../design/status.md) · [전수 검증](../../evidence/full-development-regression-2026-10-28.json) · [실제 선행](../../design/current-node-cohort.md).
 

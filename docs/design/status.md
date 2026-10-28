@@ -1,4 +1,16 @@
-# v0.829 후속 현재 — 관리·저장소 배치 확인 / CPU 관리 배치안 준비
+# v0.829 후속 현재 — Rancher 이동 제외 / P1-O2 관측 조회 스냅샷 보정
+
+사용자는 Rancher를 옮기지 않고 플랫폼 개발을 계속하도록 결정했다. **Rancher 이동·workstation1 유지보수 준비는 현재 필수 티켓에서 제외**한다. 이미 수집한 관리 배치 자료는 당시 이력일 뿐, 특정 노드 배치나 Rancher를 제품 설치/완료 조건으로 만들지 않는다. 실제 P1의 적격 source/독립 반환·fence·중앙 정산 요구는 별개로 유지한다.
+
+[관측 조회 계약](user-serving-observation-links.md) · [검증 기록](../evidence/observation-read-snapshot-2026-10-28.json).
+
+source/link와 session을 여러 READ COMMITTED 조회로 읽어 동시 원자 철회 전후의 서로 다른 상태를 섞던 P1-O2 결함을 재현했다. 목록/원문 export와 assessment가 인증 첫 조회 전에 기존 `CreditManagement.read_snapshot()`을 재사용한다. source·head·전체 graph·그룹·승인 이력은 같은 DB 스냅샷으로 읽고 새 요청은 다시 현재 권한을 검사한다. 인증 row-lock 경쟁은 기존 UoW 재시도로 새 스냅샷에서 거절한다. SQL READ ONLY나 전역 현재성/물리 권위를 새로 주장하는 변경이 아니다.
+
+관련4파일 **66수집/66실행/66통과(신규12)**·exit0·138.06초·실패/오류/skip0·정적5·감사10참조·정확한 새/tmp PG pidfile/프로세스 잔여0이다. 별도 같은 관련 범위 수집66은 본문0이고 기존 관리 배치 합성 검사는 가산0이다. 최초 실제 결함1실패·집중9통과/TEST 사용자 식별자 오류3실패·보정 집중12통과는 최종66에 더하지 않는다. AST 대조상 제품 변경은 기존 snapshot 호출2곳뿐·SQL64/uv.lock 동일하다. 제품 API/SQL schema·회계/원문·클러스터 배치는 변경하지 않으며 실제 설치/배포 수용은 아니다. 이전 eade442a의 전수31,468과 offline909/b0cb·실제 API image는 이력이고 이번 제품 변경 후 전수/공급/설치 수용으로 표시하지 않는다.
+
+**다음 개발·시험:** Rancher 이동 없이 P1-O2 실제 source/S1/내구 Raw/headACK·유실/재전송/재시작/current와 P1-O3 적격 독립 allocation/end/fence·기존 중앙 비영GPU/LWS/다중노드 정산을 잇는다. 기존 Unknown/held·tenant quota/Credit와 과거 Gap은 보존하며 새 프로젝트/timeout/404로 우회하지 않는다. 이어 동일 설치 P2 공식 사용자·복구 여정→P3/지원 범위 고정/후보 최종 회귀/RC다. 특정 클러스터에 맞춘 선택 진단·관리 배치·지원 확대를 새 필수 조건으로 추가하지 않는다. 보존35DB 접근·실제 클러스터/GPU/회계 변경0·첫 배포판 미완료다.
+
+# v0.829 후속 이력 — 관리·저장소 배치 확인 / CPU 관리 배치안 준비
 
 [실제 조회·미실행 계획](../evidence/management-placement-feasibility-2026-10-28.json) · [P1 선행](current-node-cohort.md).
 

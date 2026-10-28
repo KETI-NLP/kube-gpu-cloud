@@ -82,6 +82,9 @@ class ServingObservationService(CreditService):
 
     def read(self, credential, deployment_id, *, link_id=None, after=None, limit=50):
         with self.uow() as u:
+            # Pin source/link/graph/head to one database view, before auth's
+            # first query. A new request still rechecks current permissions.
+            u.credit_management.read_snapshot()
             actor = self.actor(u, credential)
             deployment = u.serving.get(actor, deployment_id)
             self.project(u, actor, deployment["project_id"])
@@ -93,6 +96,7 @@ class ServingObservationService(CreditService):
 
     def assess(self, credential, deployment_id):
         with self.uow() as u:
+            u.credit_management.read_snapshot()
             actor = self.actor(u, credential)
             deployment = u.serving.get(actor, deployment_id)
             self.project(u, actor, deployment["project_id"])

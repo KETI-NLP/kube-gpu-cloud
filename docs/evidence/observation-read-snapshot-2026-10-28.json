@@ -1,0 +1,91 @@
+{
+  "date_KST": "2026-10-28",
+  "baseline": "1d1aa956b09f408cecdbdd3f400c731c6d0165d2",
+  "development": "v0.829 follow-up",
+  "schema": "064",
+  "evidence_level": "Local actual fresh /tmp PostgreSQL with synthetic NRI/LWS; not actual cluster/GPU/authority/settlement acceptance",
+  "user_decision": {
+    "keep_Rancher_current_placement": true,
+    "previous_CPU_management_move_not_an_active_ticket_or_approval_blocker": true,
+    "no_specific_Rancher_or_node_layout_as_product_requirement": true,
+    "physical_return_fence_and_central_accounting_boundaries_unchanged": true
+  },
+  "implementation": {
+    "module": "packages/server/src/gpu_platform/application/serving_observations.py",
+    "module_SHA256": "783eb8c5716547a3be50c58941f9b08a64d47cdf8bc5efdfdebb93e90f45ad64",
+    "test": "tests/test_user_serving_observation_snapshot.py",
+    "test_SHA256": "16c0887f91512ec69f6cf5ae5c871e8693cfe17d1e9501aa9c259eeb8fc3e724",
+    "change": "Reuse existing CreditManagement.read_snapshot before first authentication SELECT in read and assess",
+    "reason": "READ COMMITTED could mix pre-revocation source/link and post-commit session from one atomic concurrent writer, returning a state that never existed as a coherent database view",
+    "single_request_REPEATABLE_READ": true,
+    "new_request_rechecks_current_authority": true,
+    "auth_row_lock_race_uses_existing_Database_run_serialization_retry": true,
+    "SQL_READ_ONLY_not_claimed_authentication_uses_FOR_SHARE": true,
+    "physical_currentness_or_new_execution_grant_not_inferred": true,
+    "schema_SQL_API_shape_dependencies_unchanged": true,
+    "new_accounting_authority_sensor_or_gate": false
+  },
+  "initial_results_preserved_not_added_to_final": {
+    "pre_fix_reproduction": {"selected": 1, "executed": 1, "failed": 1, "expected_actual": "RecentReceipt versus torn Conflict"},
+    "first_focused": {"selected": 12, "executed": 12, "passed": 9, "failed": 3, "cause": "TEST-only revocation targeted nonexistent subject local-alice"},
+    "corrected_focused": {"selected": 12, "executed": 12, "passed": 12, "note": "Before final explicit one serialization retry/two auth calls assertions"},
+    "initial_ruff_import_order_corrected": true
+  },
+  "final_related": {
+    "files": 4,
+    "independent_collect_only": 66,
+    "collect_only_body_executions": 0,
+    "collected": 66,
+    "executed": 66,
+    "passed": 66,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "new_cases": 12,
+    "pytest_exit": 0,
+    "duration_seconds_pytest": 138.06,
+    "warnings": 2,
+    "warnings_kind": "Existing FastAPI/Starlette dependency deprecations",
+    "per_module": {
+      "tests.test_user_serving_observation_snapshot": 12,
+      "tests.test_user_serving_observations": 19,
+      "tests.test_serving_observation_bridge_usage": 31,
+      "tests.test_user_serving_unknown_recovery_audit": 4
+    },
+    "coverage": [
+      "Concurrent atomic source or link revocation plus session conflict for page/evidence/assessment",
+      "Fresh service/UoW sees the committed revocation, not a cached snapshot grant",
+      "Principal revocation after snapshot start forces exactly one serialization retry and fresh authentication rejection for all three API reads",
+      "Abandoned read rolls back and next request observes current revocation",
+      "Existing API/Python/CLI raw export, currentness, head/receipt provenance and immutable replay",
+      "Existing usage bridge rejects insufficient source evidence without creating accounting reports",
+      "Existing Unknown exposure, full holds/reservations/quota and central accounting remain protected"
+    ]
+  },
+  "test_artifacts_SHA256": {
+    "/tmp/gp-observation-snapshot.ByfHXNOd/before.xml": "d9e19a97891f1799fb663f786228db2f7a531dd98986b9b97351e118c380dde7",
+    "/tmp/gp-observation-snapshot.ByfHXNOd/focused.xml": "862a32ac187c0e06c06c51665db35071670d4d3e655f86b2595b622cd6b76bcb",
+    "/tmp/gp-observation-snapshot.ByfHXNOd/focused-corrected.xml": "e246a5fb48d6b701c0f9b5e60fe293220956dd161733527a64f9dddf720c06a0",
+    "/tmp/gp-observation-snapshot.ByfHXNOd/related.xml": "c88a209336445b2ad43614ca4131b3507ef40b914dd035484ae8bd2963fbd8e2"
+  },
+  "audit": {
+    "path": "/tmp/gp-observation-snapshot.ByfHXNOd/audit-result.json",
+    "sha256": "641616e398971f1a43a72d47d17801e5a42ed8ea1e3a3486e8517d654dca90d4",
+    "references": 10,
+    "unique_final_testcase_IDs": 66,
+    "AST_equal_to_baseline_after_removing_only_two_existing_snapshot_calls": true,
+    "SQL64_and_uv_lock_bytes_equal_to_baseline": true,
+    "static_commands_exit0": 5,
+    "static": ["ruff check changed Python", "ruff format --check changed Python", "check_design", "openapi --check", "git diff --check"],
+    "exact_new_fixture_PG_pidfiles_remaining": 0,
+    "exact_new_fixture_PG_processes_remaining": 0
+  },
+  "new_full_project_collection_or_execution": false,
+  "previous_eade442a_full_31468_is_historical_not_current_pass": true,
+  "previous_offline_909_b0cb_and_live_image_not_relabelled_as_new_source": true,
+  "new_offline_or_live_deployment": false,
+  "actual_cluster_host_GPU_or_accounting_mutations": 0,
+  "preserved35_DB_access": 0,
+  "first_release_complete": false,
+  "next": "Keep Rancher placement unchanged. Continue required actual source/S1/durable Raw/headACK/loss/replay/restart/currentness and qualified independent allocation/end/fence with existing central nonzero GPU/LWS/multinode accounting. Original Unknown/tenant Credit/quota/Gap remain protected. Then same-installation official P2 user/recovery journey and P3 fixed supported scope/final candidate regression/RC. Do not turn management placement, repeated diagnostics or optional compatibility expansion into release prerequisites."
+}

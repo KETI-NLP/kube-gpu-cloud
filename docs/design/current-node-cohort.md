@@ -1,6 +1,12 @@
 # P1-O3/R2-A — 실제 기동 대상의 전체 소스 cohort 정합
 
-## 현재: Rancher·Longhorn 배치와 CPU 관리 이동안 / 실제 변경0
+## 현재: Rancher 이동 제외 / 플랫폼 관측 계약 보정
+
+사용자 결정으로 Rancher는 현 배치를 유지한다. 아래 CPU 관리 이동안은 실행하지 않은 이력이며, 승인 대기/필수 P1 선행으로 계속 반복하지 않는다. 노드 drain/전원·저장소 이동도 이번 개발에 포함하지 않는다. 여러 클러스터에 적용할 제품 계약과 이 개발 클러스터의 관리 배치를 구분한다.
+
+[조회 스냅샷 검증](../evidence/observation-read-snapshot-2026-10-28.json)에서 동시 source/link 철회와 session 변경의 전후 혼합을 재현하고, 목록/원문/assessment의 기존 중앙 스냅샷 재사용·새 요청 권한 재검사·실패 롤백을 보정했다. 로컬 새/tmp PG·합성 NRI/LWS이며 실제 source/S1/물리/정산 수용이 아니다. 실제 P1-O3 적격 증거/현재 scope·Credit/quota 조건은 남지만 Rancher 이동은 대체 조건이 아니다. 과거 중앙 GET14/노드/boot 값은 새로 재검증하지 않았으며 Unknown 임의 해제·같은 진단 반복0이다.
+
+## 이력: Rancher·Longhorn 배치와 CPU 관리 이동안 / 실제 변경0
 
 기준477f9cb8 후속 순수 로컬 CAS 모형20수집/실행/통과·실패/오류/skip0이다. 응답 유실 뒤 old-looking GET도 재전송하지 않고 재시작 intent·전체 spec/UID/generation/RV 경쟁·affinity만 원복/digest 유지·재호출 거절을 확인했다. 원래 preview11/제품 pytest 가산0·외부 요청/실제 executor/변경0이다. 옛 전송 패턴은 재생하지 않았고 새 CPU 관리 변경 범위 확인→현재 권한/대상 guard와 실제 검증이 여전히 다음이다. 같은 준비/조회 반복으로 대신하지 않는다.
 

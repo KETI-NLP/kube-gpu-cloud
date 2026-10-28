@@ -1,5 +1,13 @@
 # 사용자 LWS 관측 source 연결과 내구 원문 현재성 — v0.94
 
+## v0.829 후속: 일관된 관측 조회 / 클러스터 관리 배치와 독립
+
+[검증](../evidence/observation-read-snapshot-2026-10-28.json). 목록·원문 export·assessment는 인증 첫 SELECT 전에 기존 `CreditManagement.read_snapshot()`의 REPEATABLE READ를 적용한다. source/link·session/head·그룹/graph를 같은 DB 스냅샷으로 읽어 원자 철회 전후를 혼합하지 않는다. 새 요청/새 service는 새 스냅샷이며 현재 인증 row-lock 경쟁은 기존 `Database.run`의 serialization retry 뒤 철회된 principal을 거절한다. 오래된 스냅샷을 실행/회계 권한으로 캐시하지 않는다.
+
+공통 snapshot은 SQL READ ONLY가 아니다(기존 인증 FOR SHARE 필요). 이 조회는 UoW 기본 rollback을 유지하며 링크/Raw/head·원장/Credit·감사/멱등성 이력에 쓰지 않는다. 평가 wall clock과 물리 GPU 현재성까지 한 시각으로 증명하는 계약도 아니다. 실제 NRI/클러스터 호환성·allocation/fence/정산 수용은 별도다. Rancher의 특정 노드 배치/이동을 이 계약의 전제로 삼지 않는다. 아래 v0.94의 당시 설치/미수용 설명은 이력이며 최신 status를 우선한다.
+
+## 최초 계약 이력
+
 2026-09-21, 기반 `e3c6277`, schema054. P1-O1의 source 결정을 고정하고 P1-O2의 독립적인
 로컬 구현을 완료한 계약이다. [기존 중앙 관측](observation-retention-contract.md),
 [현재성/보존](observation-review-contract.md), [사용자 추론 정산](user-serving-metering.md)을

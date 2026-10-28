@@ -1,6 +1,10 @@
 # 관측 제어 최신909의 offline 설치 입력
 
-## 현재 로컬 입력 — 복구 보정909/b0cb / 실제 설치 아님
+## 현재: P1-O2 서버 조회 보정 후 공식 입력 갱신 필요
+
+[관측 조회 보정](user-serving-observation-links.md) · [검증](../evidence/observation-read-snapshot-2026-10-28.json). 사용자 관측 목록/원문/assessment의 기존 DB 스냅샷 재사용2곳이 제품 서버에 추가됐다. 관련4파일66통과는 개발 소스 시험이며 아래 offline909/b0cb와 실제 API image에 이 변경이 설치됐다는 증거가 아니다. 원래 wheel/capsule/native/서명/키는 보존한다. 현재 서버 변경을 포함한 공식 입력/새 환경 검사와 후보 고정 뒤 최종 전체 회귀가 남는다. Rancher 배치 변경은 이 공급 작업의 전제가 아니다.
+
+## 이력 로컬 입력 — 복구 보정909/b0cb / 실제 설치 아님
 
 2026-10-27 · 기준 `21e184f7` · [검증](../evidence/recovery-offline-current-inputs-2026-10-27.json).
 
