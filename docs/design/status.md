@@ -1,4 +1,16 @@
-# v0.829 후속 현재 — 실제 중앙 GET14 완료 / P1 적격 복구·실행 조건 미충족
+# v0.829 후속 현재 — 원래 보관 자료·Spark 전원 사실·workstation1 영향 확인
+
+[결과·범위](../evidence/original-archive-and-node-impact-2026-10-28.json) · [P1 선행](current-node-cohort.md).
+
+사용자는 과거 멈춤 복구가 완전 전원 OFF/ON이며 **Spark만** 수행했다고 확인했다. workstation1도 같은 조치를 했다고 해석하지 않는다. 정확한 시각/독립 hardware receipt는 없으며 이 운영자 사실만으로 원래 물리 반환·새 재실행 fence·Unknown/Credit 해제를 승인하지 않는다.
+
+원래 gp615 보관 디렉터리657항목/정규545파일을 inventory하고 공개 증거에 고정된 응답20개의 bytes/SHA를 대조했다. 선택 응답의 committed Close/반환 fact marker와 journal/archive container 확장자 후보는0, 원래 Ready2는 명시 no-S1/runtime·권위false다. 키/자격 파일 열기0·원래 metadata 전후 동일이며 다른 보관소에도 원본이 없다는 증명은 아니다. v618의 옛 host journal 부재를 새 host 검증으로 재라벨하지 않았다.
+
+13:50:53 KST의 읽기 전용 영향 조회5명령/exit0에서 workstation1의 비종료 Pod63·Rancher Pod4·PVC 참조6·pilot0235/0457/0580의 DB/API·LWS/Volcano controller 배치를 확인했다. role label은 etcd membership/가용성 증명이 아니다. 첫 조회는 공개 discovery cache69파일이 상대 .kube에 생성돼 최종 소스 guard가 거절했다. 교차 FS rename 오류/dirty preflight도 보존하고, 생성 cache만 같은 FS 별도0700 위치로 SHA 검증·복구 가능하게 이동한 뒤 명시 private cache-dir로 완료했다. 자격/사용자 파일 이동·제품 변경0이다.
+
+**다음 개발·시험:** 별도 원래 signed 자료가 있으면 기존 복구 계약으로 검증한다. 그렇지 않으면 원래 pilot/Unknown/이력을 보존하는 **구체 물리 위험 분리**가 필요하며 workstation1 전원을 바로 조작하지 않는다. 먼저 현재 Rancher/control/storage 가용성과 정확한 영향·기존 승인 차이를 확인한다. 새 namespace/project나 Spark 전원 사실만으로 대신하지 않는다. 이후 실제 source/S1/headACK·유실/재전송/재시작/current·비영GPU/LWS/지원 다중노드→동일P2/P3/RC다. 이번 전원/reset/서비스/회계 변경·새 pytest·35DB 접근0·SQL64/lock/원본11/동결45 유지·**첫 배포판 미완료**다.
+
+# v0.829 후속 이력 — 실제 중앙 GET14 완료 / P1 적격 복구·실행 조건 미충족
 
 [실제 결과·계약 대조](../evidence/actual-central-current-2026-10-28.json) · [P1 선행](current-node-cohort.md).
 

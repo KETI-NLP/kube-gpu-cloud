@@ -1,0 +1,70 @@
+{
+  "date_KST": "2026-10-28",
+  "baseline": "332e3762f25f5370fa82252834cb1263fd33149a",
+  "development": "v0.829 follow-up",
+  "schema": "064",
+  "user_report": {
+    "Spark_recovery_was_full_power_off_then_on": true,
+    "user_clarified_this_was_Spark_only": true,
+    "workstation1_power_cycle_not_inferred": true,
+    "exact_time_or_independent_hardware_receipt_available": false,
+    "report_is_not_old_physical_release_or_new_launch_fence_authority": true
+  },
+  "bounded_original_archive": {
+    "directory": "/tmp/gp615.5UsRTz8Z",
+    "entries_inventoried": 657,
+    "regular_files": 545,
+    "explicitly_pinned_response_files_SHA_verified": 20,
+    "journal_or_archive_container_extension_candidates": 0,
+    "committed_Close_or_release_fact_record_marker_matches_in_selected_responses": 0,
+    "native_ready_receipts_explicitly_no_S1_runtime_and_no_physical_authority": 2,
+    "metadata_before_after_identical": true,
+    "credential_or_key_files_opened": 0,
+    "does_not_prove_original_missing_from_other_archives": true,
+    "does_not_prove_NeverAllocated_return_or_fence": true
+  },
+  "current_node_impact": {
+    "as_of_UTC": "2026-10-28T04:50:53.725661+00:00",
+    "explicit_metadata_commands_and_exit0": 5,
+    "automatic_discovery_HTTP_count_not_asserted": true,
+    "workstation1_nonterminal_pods": 63,
+    "Rancher_pods_on_workstation1": 4,
+    "pod_PVC_reference_count": 6,
+    "pilot_DB_and_API_namespaces_on_workstation1": [
+      "gpu-platform-pilot-release-v0235",
+      "gpu-platform-pilot-release-v0457",
+      "gpu-platform-pilot-release-v0580"
+    ],
+    "LWS_and_Volcano_controller_pods_on_workstation1": true,
+    "role_labels_not_independent_etcd_membership_or_availability_proof": true,
+    "power_off_or_maintenance_authorization_not_inferred": true
+  },
+  "local_helper_failure_preserved": {
+    "initial_metadata_commands_exit0": 5,
+    "initial_final_clean_source_guard_exit": 1,
+    "cause": "Implicit kubectl discovery cache path created relative .kube metadata",
+    "cross_device_rename_error_and_dirty_preflight_rejection_preserved": true,
+    "public_generated_cache_files_recoverably_moved_and_SHA_verified": 69,
+    "recoverable_destination": "/home/san/backup/gpu_platform/metadata-cache-recovery.6QDNJUgN/discovery",
+    "credential_or_user_files_moved": false,
+    "final_reader_uses_explicit_private_cache_directory": true,
+    "worktree_restored_clean_before_documentation": true
+  },
+  "product_or_archive_file_changes": 0,
+  "actual_power_reset_service_or_maintenance_operations": 0,
+  "actual_recovery_or_accounting_changes": 0,
+  "new_pytest_collected_executed_passed": 0,
+  "preserved35_DB_access": 0,
+  "audit": {
+    "path": "/tmp/gp-original-archive.pwDabohS/result.json",
+    "sha256": "1cce790aa0fc3c14824ab1ee54f9488b032e17ca5cdbc66a28e994aaafe02fd1",
+    "references": 22
+  },
+  "supplemental_audit": {
+    "path": "/tmp/gp-original-archive.pwDabohS/supplemental-audit.json",
+    "sha256": "cf1cbf12a96f9ecb100d40910740e5ded600167fcf9a915bc4737ca6e70cc7c0",
+    "references": 6
+  },
+  "first_release_complete": false,
+  "next": "Qualified original recovery if another original archive exists, otherwise concrete physical-risk separation preserving the original pilot/Unknown/history. Before any workstation1 maintenance, inspect current Rancher/control/storage availability and compare the exact affected targets/actions with existing authority. Do not power-cycle automatically, release old holds from the user report, repeat completed tests/diagnostics, or treat a new namespace/project as physical isolation. Actual source/S1, nonzero GPU/LWS/multinode and same-installation P2/P3/RC remain required."
+}

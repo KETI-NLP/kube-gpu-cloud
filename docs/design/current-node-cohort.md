@@ -1,6 +1,16 @@
 # P1-O3/R2-A — 실제 기동 대상의 전체 소스 cohort 정합
 
-## 현재: 10월28일13:40 KST 중앙 GET14 / 적격 복구·실행 조건 미충족
+## 현재: 원래 보관소 한정 조사 / Spark만 완전 전원 차단 / workstation1 영향
+
+[검증](../evidence/original-archive-and-node-impact-2026-10-28.json). 사용자는 과거 복구의 완전 OFF/ON이 Spark만이었다고 확인했다. workstation1까지 추정하거나 정확한 시각/독립 hardware receipt·적격 old release/fence로 승격하지 않는다. Unknown/Credit/예약은 그대로다.
+
+gp615 원래 디렉터리657항목/545정규·고정 응답20 bytes/SHA 대조에서 선택 응답 Close/fact marker0·journal/archive container 확장자 후보0·원래 Ready2의 no-S1/runtime/권위false를 확인했다. 원래 metadata 불변·키/자격 파일 열기0이며 전역 원본 부재나 NeverAllocated 증명이 아니다. 새 host journal 검증을 했다고 하지 않는다.
+
+13:50:53 KST 명시 metadata5/exit0의 workstation1 비종료 Pod63/Rancher4/PVC참조6와 pilot3 DB/API·LWS/Volcano 배치는 무계획 전원 차단의 영향이다. role label만으로 etcd/가용성을 확정하지 않는다. 보조 reader의 초기 상대 discovery cache/guard 실패·EXDEV·dirty preflight를 보존했고 생성 공개 cache69만 복구 가능하게 이동·SHA 확인·명시 cache-dir 보정 뒤 완료했다. 제품/자격/원문 변경·host 작업0이다.
+
+다음은 별도 적격 원본 또는 기존 pilot/Unknown을 보존하는 구체 물리 위험 분리다. workstation1 변경 전 현재 Rancher/control/storage 가용성과 정확한 대상·영향·승인 차이를 대조한다. Spark 전원 사실/새 namespace/project로 대신하지 않는다. 이후 실제 source/S1/headACK·비영GPU/LWS/다중노드→동일P2/P3/RC는 남는다. 새 pytest/35DB 접근0·첫 배포판 미완료다.
+
+## 이력: 10월28일13:40 KST 중앙 GET14 / 적격 복구·실행 조건 미충족
 
 [검증](../evidence/actual-central-current-2026-10-28.json). 기준993fd17c·고정4375파일에서 새 자격/기존 issuer/principal·TLS로 제품 GET14/HTTP200·metadata16/exit0를 확인했다. 원래 reader와 임시 loopback tunnel1 종료·소스 불변·영구 변경/새 pytest/35DB 접근0이다. metadata 신원/권한 review는 일시적 POST이며 application GET과 구분한다.
 
