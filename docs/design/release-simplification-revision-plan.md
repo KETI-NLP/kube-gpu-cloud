@@ -1,6 +1,12 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
-## v0.829 후속 현재 — 실제 외부 barrier와 구현 진행을 구분
+## v0.829 후속 현재 — 생성 성공과 취소 대상 수신 조건을 분리
+
+[계약](partial-admission-central-stop.md) · [검증](../evidence/partial-admission-central-stop-2026-10-28.json). 전체 admission 성공 receipt를 중앙 취소의 불필요한 전제조건으로 삼던 설치자 공백을 실제 로컬 API에서 재현하고 보정했다. prepare/group 수신의 조기 내구 기록으로 같은 sequence의 명시적 stop만 연결한다. 현재 권한/CAS/멱등성·중앙 Unissued 취소/Issued Unknown 회계는 그대로다. 별도 회계기·새 권위·과거 자료 소급·owner 재채택은 없다.
+
+중복 없는105+68의 관련173수집/실행/통과(신규18)·초기/예비 가산0·실제 변경/35DB 접근0이다. 실제 P1 barrier는 미해결이지만 이를 이유로 독립적인 필수 복구 공백 수정을 중단하지 않는다. 적격 실제 backend·부모 전체 상실 복구·같은 실행 P1/비영GPU/LWS·다중노드→동일P2/P3/RC·최종 전수는 여전히 필수다. Rancher 이동·완료 공급 반복·Unknown 강제 해제를 선행 조건으로 만들지 않는다.
+
+## v0.829 후속 이력 — 실제 외부 barrier와 구현 진행을 구분
 
 [검증](../evidence/current-recovery-fence-access-2026-10-28.json). 새 API GET8에서도 Unknown/Credit/quota·LWS 부적격이 유지되고, 기존 복구 코드의 적용 범위로는 원래 누락된 signed 원문/live FD를 만들 수 없다. 두 node의 local IPMI interface/device 부재는 확인했지만 외부 BMC/PDU 부재를 추정하지 않는다. 전원/장치/네트워크·자격 탐색이나 변경은 하지 않았다.
 

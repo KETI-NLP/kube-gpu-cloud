@@ -1,6 +1,10 @@
 # GPT-5.6-Sol High 개발 인계서
 
-## v0.829 후속 현재 — 실제 P1 재개 입력 필요
+## v0.829 후속 현재 — 부분 admission 중앙 stop 복구 보정
+
+[최신 상태](../../design/status.md) · [계약](../../design/partial-admission-central-stop.md) · [증거](../../evidence/partial-admission-central-stop-2026-10-28.json). prepare/group 수신 뒤 admission 실패에도 같은 sequence의 기존 중앙 취소를 사용할 수 있게 receipt를 조기 내구 보존한다. 관련173수집/실행/통과(신규18)·중복0·새/tmp PG 종료·실제 변경/35DB 접근0이다. 부분 receipt로 launch/새 owner 채택/Unknown 해제를 허용하지 않는다. 실제 적격 backend·부모 전체 상실 복구와 같은 실행 P1/비영GPU/LWS/다중노드→동일P2/P3/RC·최종 전수는 남는다. Rancher는 이동하지 않는다.
+
+## v0.829 후속 이력 — 실제 P1 재개 입력 필요
 
 [최신 상태·재개 후 개발/시험](../../design/status.md) · [현재 조건](../../design/current-node-cohort.md) · [실제 증거](../../evidence/current-recovery-fence-access-2026-10-28.json). 새 API GET8/200에서도 Unknown/Credit/quota·LWS 부적격은 유지된다. 현재 두 node의 local IPMI interface/device는 없지만 외부 BMC/PDU 부재는 미증명이다. 원래 signed 복구 원문의 위치 또는 실제 독립 물리 종료/fence·격리 제어 경로가 필요하다. 더 높은 kubeconfig/RBAC나 특정 GPU 모델 요구가 아니다. 알려진 독립 보정/5f35f904 공급은 완료했으며 반복 검사로 대신하지 않는다. 재개 후 적격 backend·같은 실행 P1/비영 정산·다중노드→동일P2/P3/RC·최종 회귀가 남고 목표는 그대로다. 새 pytest/새PG/35DB 접근·실제 변경0·첫 배포판 미완료다.
 

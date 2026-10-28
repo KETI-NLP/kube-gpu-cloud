@@ -1,5 +1,7 @@
 # v0.621 — 원래 실행 확인 실패와 중앙 stop 복구의 조건 분리
 
+후속 [부분 admission 보정](partial-admission-central-stop.md)은 prepare/group 수신 뒤 전체 admission 응답이 유실된 경우도 같은 sequence의 취소 전용 receipt로 연결한다. 아래 초기 구현의 “전체 admission 반환 필요” 제한은 그 범위에서 보정됐으며, 실제 group receipt 미수신·새 owner/FD 채택·물리 반환/과거 Unknown 해제 제한은 유지한다.
+
 기준 `7fdba73` / DB schema062. [v620 내구 준비](first-bootstrap-durable-journal-v0620.md)에 이어 P1-O3/R2의 발행 후 실패 경로를 기존 중앙 stop에 연결한다. 같은 TITAN RTX·GB10 두 노드를 사용하며 새 GPU/클러스터는 필수가 아니다.
 
 ## 구현 계약

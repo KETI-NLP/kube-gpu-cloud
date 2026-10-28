@@ -1,0 +1,58 @@
+{
+  "date_KST": "2026-10-28",
+  "baseline": "132e5fa2715f0395b6a317c7933b0958811ee009",
+  "development": "v0.829 follow-up",
+  "schema": "064",
+  "evidence_level": "LOCAL fresh /tmp PostgreSQL/API/worker and existing CPU pipe lifetimes; Kubernetes/native/GPU positive ports are TEST",
+  "scope": "Retain actual prepared-group receipt before later admission effects, for explicit existing central stop only",
+  "implementation": {
+    "installer_scripts_changed": ["scripts/admit_user_serving.py", "scripts/runtime_first_serving.py"],
+    "new_test_file": "tests/test_runtime_partial_admission_stop.py",
+    "existing_test_file_changed": "tests/test_admit_user_serving.py",
+    "actual_prepare_and_group_GET_identity_checked_before_receipt_callback": true,
+    "receipt_exclusive_fsync_before_memory_target_publication": true,
+    "partial_receipt_not_successful_admission_or_launch_authority": true,
+    "existing_current_authority_CAS_idempotency_atomic_accounting_audit_reused": true,
+    "Create_Unissued_cancel_release_vs_Issued_Unknown_retention_preserved": true,
+    "automatic_retry_new_owner_FD_adoption_or_missing_receipt_guessing": false,
+    "new_API_accountant_schema_or_product_package_change": false
+  },
+  "tests": {
+    "files": 5,
+    "disjoint_cohorts_passed": [105, 68],
+    "collected": 173,
+    "executed": 173,
+    "passed": 173,
+    "new_cases": 18,
+    "failed": 0,
+    "errors": 0,
+    "skipped": 0,
+    "literal_collection_JUnit_exact": true,
+    "duplicate_nodeids": 0,
+    "warnings_each_cohort": 2,
+    "new_tmp_PostgreSQL_only": true,
+    "teardown_remaining_postmaster_pidfiles": 0,
+    "full_project_regression_executed": 0,
+    "preliminary_results_not_summed": {
+      "fixture_policy_forwarding_before_product_reproduction": "2 failed",
+      "baseline_real_local_committed_start_response_loss_reproduction": "2 failed at existing stop target check",
+      "first_fix_focus": "18 passed, 1 TEST expectation failed: Stopping receipt precedes worker ExecutionUnknown"
+    },
+    "static_lint_format_type_diff_design": "passed",
+    "initial_mypy_module_resolution_error": "corrected invocation with --explicit-package-bases; not a product code failure"
+  },
+  "preservation": {
+    "SQL001_through_064_uv_lock_original11_frozen45": true,
+    "actual_cluster_host_GPU_source_old_Unknown_Credit_slot_changes": false,
+    "preserved35DB_access": false,
+    "central_actual_image_still": "909/317ef965",
+    "Rancher_relocation": false
+  },
+  "audit": {
+    "path": "/tmp/gp-partial-admission.0YXKSP12/audit-result.json",
+    "sha256": "7f2e9685701721f6fbe75324c0b37503ecbf4548fb05b15ea5fefd8c1b5ca9e9",
+    "references": 43
+  },
+  "remaining": "Actual qualified allocation/end/fence and whole-parent-loss recovery, same-execution P1 Raw/headACK/nonzero GPU/LWS/multinode settlement, same-install P2 and P3/RC/final regression",
+  "first_release_complete": false
+}

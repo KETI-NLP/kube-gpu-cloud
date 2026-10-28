@@ -1,6 +1,12 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
-## v0.829 후속 현재 — 실제 P1 차단 재확인 / 외부 재개 입력 필요
+## v0.829 후속 현재 — 부분 admission 중앙 취소 복구 보정 완료
+
+[최신 계약](../../design/partial-admission-central-stop.md) · [검증](../../evidence/partial-admission-central-stop-2026-10-28.json). 실제 prepare/group receipt 뒤 network/route/start 응답 유실로 전체 admission이 반환되지 않으면 기존 stop까지 막던 설치자 공백을 보정했다. 조기 내구 receipt는 같은 sequence의 명시적 중앙 취소에만 쓰며 기존 current 권한/CAS/멱등성/원자 회계·Unissued 취소와 Issued Unknown 보존을 그대로 따른다. 새 owner 채택·재실행·반환 권위가 아니다.
+
+관련5파일 **173수집/실행/통과(신규18)**·두 묶음105+68 중복0·초기/예비 결과 가산0·실패/오류/skip0·새/tmp PG 종료·35DB 접근0이다. 실제 클러스터/기존 Unknown/Credit/slot·SQL64/lock·원본11/동결45는 보존했다. 전체 프로젝트 회귀/실제GPU 수용0이다. 다음은 적격 실제 allocation/end/fence·부모 전체 상실 복구/현재 실행 조건→같은 실행 P1 source/S1/Raw/headACK/current·비영GPU/LWS/다중노드 정산→동일P2/P3/RC·최종 전수다. Rancher 이동·완료 공급 반복·Unknown 임의 해제는 하지 않는다.
+
+## v0.829 후속 이력 — 실제 P1 차단 재확인 / 외부 재개 입력 필요
 
 [최신 상태](../../design/status.md) · [현재 조건](../../design/current-node-cohort.md) · [검증](../../evidence/current-recovery-fence-access-2026-10-28.json). fresh API GET8은 모두200이나 UTC09:55:55에도 ExecutionUnknown revision6/held180/exposure blocked·6 quota2/2·ApiAbsent/기지 UID·Ineligible다. UID 복구/일반 batch recovery로 사용자 LWS의 물리 반환/예약 해제를 대체할 수 없다. 실제 RO host 조회는 두 node의 local IPMI interface/device0만 확인했으며 외부 BMC/PDU 부재는 미증명이다. host16/API metadata16명령 exit0·tunnel 종료·새 pytest/새PG/직접DB/35DB 접근0·보존자료 유지다. Rancher는 workstation1에 유지하며 이동을 선행 조건으로 삼지 않는다.
 

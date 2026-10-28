@@ -319,6 +319,30 @@ def test_non_callable_original_guard_rejected_before_http_or_output(journey):
     assert not journey.calls and not journey.network_calls and not journey.output.exists()
 
 
+def test_non_callable_prepared_group_receiver_rejected_before_http_or_output(journey):
+    with pytest.raises(ValueError):
+        journey.run(on_group_prepared={"cached_group_id": str(uuid4())})
+    assert not journey.calls and not journey.network_calls and not journey.output.exists()
+
+
+@pytest.mark.parametrize("returned", [False, True, {"admitted": True}])
+def test_prepared_group_receiver_must_only_retain_receipt_not_grant_execution(journey, returned):
+    receipts = []
+
+    def receive(target):
+        receipts.append(target)
+        return returned
+
+    with pytest.raises(ValueError):
+        journey.run(on_group_prepared=receive)
+    assert len(receipts) == 1
+    assert set(receipts[0]) == {"deployment_id", "group_id"}
+    assert receipts[0]["deployment_id"] == journey.case[0]["id"]
+    assert not any(method == "PATCH" for method, _ in journey.network_calls)
+    assert not any(method == "POST" and path.endswith(":start") for method, path in journey.calls)
+    assert not journey.case[4].once()
+
+
 @pytest.mark.parametrize("cached", [False, True, {"ready": True}])
 def test_original_guard_cannot_return_cached_readiness_as_a_grant(h, journey, cached):
     with pytest.raises(ValueError):

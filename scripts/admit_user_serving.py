@@ -303,14 +303,18 @@ def admit(
     policy_hashes,
     clock=None,
     before_effect=None,
+    on_group_prepared=None,
 ):
     """Four central mutations plus exact policy CAS; existing authority unchanged.
 
     The integrated original-owner driver supplies a read-only live-custody
     check before each effect, not a cached admission/physical authority grant.
     It cannot make a remote check and mutation atomic or repair prior Unknown.
+    on_group_prepared retains an actual central group receipt for explicit
+    cancellation even if a later admission response is lost; never launch authority.
     """
     check(before_effect is None or callable(before_effect))
+    check(on_group_prepared is None or callable(on_group_prepared))
     clock = clock or (lambda: datetime.now(UTC))
     deployment_id, profile_id = str(UUID(str(deployment_id))), str(UUID(str(profile_id)))
     check(type(revision) is int and revision > 0)
@@ -423,6 +427,11 @@ def admit(
         group = owner.serving_group(deployment_id)
         check(group["deployment_id"] == deployment_id and group["id"] == prepared["group_id"])
         save("actual-group", group)
+        if on_group_prepared is not None:
+            stage = "group-prepared"
+            check(
+                on_group_prepared({"deployment_id": deployment_id, "group_id": group["id"]}) is None
+            )
         route = bind_route(group, draft, policy, route_pins, now=clock())
         save("bound-route", route)
         stage = "network"

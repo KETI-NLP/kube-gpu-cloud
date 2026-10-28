@@ -1,5 +1,9 @@
 # P1-O3/R2-A — 실제 기동 대상의 전체 소스 cohort 정합
 
+## 현재 로컬 복구 보정 — 부분 admission receipt와 중앙 취소
+
+[계약](partial-admission-central-stop.md) · [검증](../evidence/partial-admission-central-stop-2026-10-28.json). 실제 prepare/group 수신 뒤 후속 admission 응답이 유실돼도 같은 sequence가 기존 중앙 stop을 요청할 수 있게 취소 전용 receipt를 먼저 내구 보존한다. 새 launch/source/물리 권위·과거 Unknown 해제는 아니다. 로컬 관련173수집/실행/통과(신규18)·두 묶음 중복0이며 실제 node/boot/helper/GPU/source/Credit 변경0이다. 아래 실제 외부 재개 조건은 이 로컬 공백 수정과 별개로 유지한다. 새 owner 채택·Unknown 우회·Rancher 이동은 없다.
+
 ## 현재 재개 조건 — 원래 복구 자료 또는 실제 독립 물리 제어/격리 경로
 
 [검증](../evidence/current-recovery-fence-access-2026-10-28.json). UTC09:55:55의 fresh GET8/HTTP200에서도 Unknown revision6/held180·tenant exposure blocked·6 quota2/2·ApiAbsent/UID-known·Ineligible가 유지된다. 기존 `CreditExecution.uncertain/prepare`는 이 상태에서 새 예약을 거절하며 generic signed recovery의 batch 제한을 사용자 LWS에 우회 적용할 수 없다. `UserServingRecoveryService.snapshot`의 Unknown/UID-null 조건에도 맞지 않는다. 논리 정리 자체가 GPU 반환/회계 해제 권위도 아니다.

@@ -82,6 +82,8 @@ class OriginalServingSequence:
         self.pods: list[dict[str, Any]] | None = None
         self.admission: dict[str, Any] | None = None
         self.admission_pin = None
+        self.recovery_target: dict[str, Any] | None = None
+        self.recovery_target_pin = None
         self.stop_attempted = False
         self.graph = None
         self.activated, self.started, self.restored = set(), set(), set()
@@ -152,6 +154,28 @@ class OriginalServingSequence:
         self._owner()
         check(self.phase == "prepared")
         self.phase = "admission-attempted"  # BEFORE any callback/remote effect
+
+        def retain_group(target):
+            self._owner()
+            check(self.phase == "admission-attempted" and self.recovery_target is None)
+            check(type(target) is dict and set(target) == {"deployment_id", "group_id"})
+            check(target["deployment_id"] == deployment_id)
+            uuid(target["deployment_id"])
+            uuid(target["group_id"])
+            retained = json.loads(canonical(target))
+            self._save(
+                "recovery-target",
+                dict(
+                    **retained,
+                    purpose="central-stop-only",
+                    physical_or_accounting_authority=False,
+                ),
+            )
+            # Publish only after the original receipt is durably retained.
+            # This is NOT a completed admission/Start receipt or a new owner.
+            self.recovery_target = retained
+            self.recovery_target_pin = canonical(retained)
+
         try:
             self._current()
             self.observer.preflight()  # real image/target/transport prerequisites BEFORE reserve
@@ -171,6 +195,7 @@ class OriginalServingSequence:
                 policy_hashes=policy_hashes,
                 clock=self.clock,
                 before_effect=self._current,
+                on_group_prepared=retain_group,
             )
             self._owner()
             check(
@@ -179,6 +204,10 @@ class OriginalServingSequence:
                 and self.admission["dispatch_confirmed"] is False
             )
             uuid(self.admission["group_id"])
+            target = {name: self.admission[name] for name in ("deployment_id", "group_id")}
+            if self.recovery_target is None:
+                retain_group(target)
+            check(canonical(target) == self.recovery_target_pin)
             self.admission_pin = canonical(self.admission)
             self.phase = "awaiting-members"
             self._save("admission-returned", self.admission)
@@ -208,8 +237,14 @@ class OriginalServingSequence:
 
     def _central_target(self, owner):
         self._owner()
-        check(self.admission is not None and canonical(self.admission) == self.admission_pin)
-        target = self.admission
+        check(
+            self.recovery_target is not None
+            and canonical(self.recovery_target) == self.recovery_target_pin
+        )
+        if self.admission is not None:
+            check(canonical(self.admission) == self.admission_pin)
+        target = self.recovery_target
+        assert target is not None
         group = owner.serving_group(target["deployment_id"])
         self._owner()
         check(
@@ -228,7 +263,9 @@ class OriginalServingSequence:
 
         Recovery authority is the API's current actor/CAS/idempotency, not a
         failed original poll. Lost response is read-only observable, no resend.
-        Missing admission receipt cannot be reconstructed from guessed IDs.
+        A retained actual prepared-group receipt suffices for cancellation
+        after a later admission response loss. Missing receipts are never guessed
+        or loaded into a new owner, and cannot enable observation/native launch.
         """
         self._owner()
         check(not self.stop_attempted and type(revision) is int and revision > 0)

@@ -1,4 +1,14 @@
-# v0.829 후속 현재 — 실제 P1 재개 입력 필요 / 같은 차단의 최종 재확인
+# v0.829 후속 현재 — 부분 admission 실패의 기존 중앙 stop 연결 보정
+
+[구현 계약](partial-admission-central-stop.md) · [검증](../evidence/partial-admission-central-stop-2026-10-28.json). 기존 시험은 이미 중지·LWS 삭제됐고 ExecutionUnknown은 반환·정산 미확정이라는 점을 재구분했다. 별도로 현재 통합 sequence가 prepare/group 수신 뒤 network/route/start에서 실패하면 전체 admission 성공 receipt가 없어 명시적 stop까지 막는 결함을 로컬 API 2경우에서 재현했다. actual group receipt를 기존 exclusive/fsync transcript에 조기 보존해 같은 살아 있는 sequence의 **중앙 취소에만** 연결했다. 새 owner 채택·admission 재발행·native launch·물리 반환 권위는 없다.
+
+관련 5전체파일을 중복 없는 두 묶음105+68로 실행해 **173수집/173실행/173통과(신규18)**·실패/오류/skip0·현재 collection/JUnit exact를 확인했다. current 권한·CAS·응답 유실·기록 실패·재시작과 기존 원래 수명/CPU Popen/pipe를 회귀했다. Create 미발행만 기존 원자 취소/해제, 발행됐으면 기존 Unknown 보존이다. 초기 fixture 인자 오류2실패/제품 결함 재현2실패·예비18통과/시험 상태 기대 오류1실패는 보존하고 가산하지 않는다. 정적 lint/format/type/diff/design 통과·새/tmp PG teardown/pidfile 잔여0·감사43참조다.
+
+실제 클러스터/host/GPU/source/기존 Unknown/Credit/slot·보존35DB 변경/접근0이다. 중앙 실제909/317ef965·SQL64/uv.lock/원본11/동결45 유지·이번 전체 프로젝트 회귀0이다. 설치자만 바뀌었으며 기존 reader package909/5f35f904 공급을 다시 실행하지 않았다. Rancher는 옮기지 않는다.
+
+**다음 개발·시험:** 부분 receipt 보정과 과거 Unknown 해제를 구분한다. P1-O3/R2 실제 적격 allocation/end/fence·부모 전체 소실 복구와 적법한 실행 조건은 미완료다. 이어 같은 실행 source/S1/Raw/archive/headACK·재전송/재시작/current·기존 비영GPU/LWS/지원 다중노드→동일P2→P3/고정RC·최종 전수를 수용해야 한다. 이번 로컬 취소 회귀를 실제 GPU/첫 배포판 완료로 올리지 않는다.
+
+# v0.829 후속 이력 — 실제 P1 재개 입력 필요 / 같은 차단의 최종 재확인
 
 Rancher는 workstation1에 유지한다. workstation2로의 이동은 개발이나 배포 수용의 선행 조건이 아니다. 플랫폼의 클러스터별 제어 경로를 명시적으로 검증하되 특정 관리 서비스 배치나 GPU 모델을 보편적인 필수 조건으로 만들지 않는다.
 
