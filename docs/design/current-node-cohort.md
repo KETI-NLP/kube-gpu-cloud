@@ -2,6 +2,8 @@
 
 ## 현재: Rancher·Longhorn 배치와 CPU 관리 이동안 / 실제 변경0
 
+기준477f9cb8 후속 순수 로컬 CAS 모형20수집/실행/통과·실패/오류/skip0이다. 응답 유실 뒤 old-looking GET도 재전송하지 않고 재시작 intent·전체 spec/UID/generation/RV 경쟁·affinity만 원복/digest 유지·재호출 거절을 확인했다. 원래 preview11/제품 pytest 가산0·외부 요청/실제 executor/변경0이다. 옛 전송 패턴은 재생하지 않았고 새 CPU 관리 변경 범위 확인→현재 권한/대상 guard와 실제 검증이 여전히 다음이다. 같은 준비/조회 반복으로 대신하지 않는다.
+
 [검증·계획](../evidence/management-placement-feasibility-2026-10-28.json). 13:56~13:59 KST 명시 metadata26/exit0에서 Rancher4/Ready4와 Ready endpoint 전부 workstation1, workstation2 Ready/스케줄 가능/amd64·동일 digest cache metadata를 확인했다. metrics/cache는 최대 부하·content·실행 수용이 아니다. Longhorn6 healthy/각3RW·노드별 running replica6이어도 engine/attach는 workstation1이고 instance-manager PDB0이다. force drain하지 않으며 label/static Pod를 etcd quorum으로 간주하지 않는다.
 
 미실행 계획은 Rancher Deployment 직접2필드(기존 조건 보존 affinity→workstation2, 동일 실행 digest 고정)다. replica4/기존 RollingUpdate surge1/unavailable1 유지·합성 preview11통과·서버 dry-run/patch/새 pytest0이다. CPU 관리 배치의 대상·영향은 이전 Spark 유지보수와 달라 실행 범위 확인이 필요하다. 확인 뒤 fresh subject/RBAC/UID/specSHA/RV→dry-run/CAS→실제 Ready/endpoint/인증 TLS를 검증하고, 실패 시 actual post-state CAS로 affinity만 원복/digest 유지한다. 무중단·자동 rebase/외부 변경 덮어쓰기0이다.

@@ -58,6 +58,30 @@
     "plan_SHA256": "8f1aae843d51d62bb0d69cd9ae2fca58a35a64eed995664e8acc00c86be7efa2"
   },
   "local_synthetic_preview_checks_passed": 11,
+  "local_followup_response_loss_restart_and_races": {
+    "baseline": "477f9cb859311595c2e053e265e0ce37f5f7343f",
+    "evidence_level": "Synthetic pure local CAS model, not an actual Deployment or transport executor",
+    "collected": 20,
+    "executed": 20,
+    "passed": 20,
+    "failures_errors_skipped": 0,
+    "separate_from_original_11_preview_and_product_pytest": true,
+    "uncertain_response_even_original_looking_GET_does_not_authorize_retry": true,
+    "restart_roundtrip_of_intent_is_not_new_effect_authority": true,
+    "full_spec_or_UID_generation_RV_race_rejects_effect_and_foreign_rollback": true,
+    "rollback_affinity_only_retains_identical_digest": true,
+    "historical_transport_patterns_inspected_not_replayed": true,
+    "fresh_credential_current_target_RBAC_and_explicit_scope_still_required": true,
+    "external_requests_and_cluster_mutations": 0,
+    "execution_authorized": false,
+    "references_SHA256": {
+      "/tmp/gp-maintenance-feasibility.OB3f3DvK/placement_cas_model.py": "110297282cfd6fb4aa993549a3c98f187a9aeed75d869036ff1ed887a7983723",
+      "/tmp/gp-maintenance-feasibility.OB3f3DvK/test_placement_cas_model.py": "7371e9c1ff12aa95cba5e6dd7e6943697a13e169ef7f08a9ccc4ed0520f4dfc5",
+      "/tmp/gp-maintenance-feasibility.OB3f3DvK/cas-model-tests.json": "437b4e172f6d1d1eef86d423a10f244094d6b84b9b4e03c74e7af60a47d6eb07",
+      "/tmp/gp624.llbb0rch/rancher-scale.py": "0c50f0a54721b7bd7a622c81bc29da95f81fe889ce20a35948e4f16b58910146",
+      "/tmp/gp624.llbb0rch/rancher-backend.py": "1046a62e36f928a4c414ca53e570ddddd6d7fff7a5ac312da97fb1d706fc09b0"
+    }
+  },
   "synthetic_checks_not_pytest_or_server_acceptance": true,
   "new_pytest_collected_executed_passed": 0,
   "Secret_or_DB_content_reads": 0,

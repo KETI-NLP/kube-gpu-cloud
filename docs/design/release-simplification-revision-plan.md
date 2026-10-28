@@ -4,6 +4,8 @@
 
 [최신 결과](status.md) · [전수 검증](../evidence/full-development-regression-2026-10-28.json) · [실제 선행](current-node-cohort.md).
 
+기준477f9cb8 후속은 새 제품 기능이 아닌 순수 local CAS 모형20사례를 수집/실행/통과했다. [검증](../evidence/management-placement-feasibility-2026-10-28.json)의 응답 유실/intent 재시작/전체 spec·UID·generation·RV 경쟁/affinity 원복·digest 유지/재호출 거절을 확인했고 old-looking GET도 자동 재전송 근거가 아니다. 외부 요청/실제 executor/서버 dry-run/변경·제품 pytest0이며 원래 preview11과 구분한다. 옛 transport 패턴은 읽기만 하고 재생하지 않았다. 이로써 독립 로컬 준비를 닫고, 이미 질문한 새 관리 배치 범위 확인 후 actual guard/rollout/접속 검증으로 잇는다. 추가 모형·반복 조회·문서만 누적해 종료를 미루지 않는다.
+
 10월28일13:59 KST [metadata26/exit0](../evidence/management-placement-feasibility-2026-10-28.json)로 관리·저장소의 실제 단일 노드 집중을 확인했다. Rancher4/Ready endpoint 전부와 Longhorn6 engine이 workstation1에 있다. healthy3RW라도 instance-manager PDB0을 우회하지 않는다. 현재 구현/전수 재실행 대신 Rancher 하나의 affinity→CPU workstation2·동일 digest 고정, 직접2필드 안을 준비했다. replica4/기존 전략·node 조건 보존·합성 preview11통과·서버 dry-run/실제 변경/pytest0이다. cache/metrics를 실제 배치/무중단 보장으로 승격하지 않는다. 이전 Spark 승인과 다른 관리 변경 범위를 확인한 뒤 fresh guard/dry-run/CAS/실제 Ready·endpoint·인증 TLS·실패 시 affinity CAS 원복/digest 유지로 진행한다. node/전원·DB/PVC/저장소·GPU·Unknown/Credit·RBAC/Secret 변경은 포함하지 않으며 새 gate/회계/권위를 만들지 않는다. 이 관리 준비와 이후 물리 위험 분리·P1/P2/P3/RC 수용은 구분한다.
 
 10월28일 [원래 자료·전원 사실·영향](../evidence/original-archive-and-node-impact-2026-10-28.json)을 한정 확인했다. 고정 응답20/원래 metadata657은 누락 history를 복구하지 못했으며 전역 부재 증명도 아니다. 사용자 확인은 Spark만 완전 OFF/ON이고 workstation1/과거 release/fence로 확대하지 않는다. 현재 workstation1에는 Rancher4·pilot3 DB/API 등을 포함한 비종료 Pod63/PVC참조6이 있어 전원을 바로 조작하지 않는다. 별도 적격 원본 또는 보존·현재 가용성을 갖춘 구체 물리 위험 분리가 다음이다. 생성 discovery cache69의 상대 경로 오류는 복구 보관·명시 cache-dir로 보정했고 제품 gate/회계/원문을 바꾸지 않았다.

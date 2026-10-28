@@ -2,6 +2,8 @@
 
 [실제 조회·미실행 계획](../evidence/management-placement-feasibility-2026-10-28.json) · [P1 선행](current-node-cohort.md).
 
+기준477f9cb8 후속은 외부 요청0의 순수 로컬 CAS 모형으로 응답 유실/재시작/경쟁20개를 수집·실행·통과했다(실패/오류/skip0). 원래 preview11/제품 pytest와 합산하지 않는다. 전체 spec·UID/generation/RV 변경 거절, intent 재독해, 동일 digest 유지/affinity만 원복, 이미 적용/원복한 재호출 거절을 확인했다. 응답 유실 뒤 old-looking GET도 자동 재전송 권위가 아니다. 옛 전송 패턴은 읽기만 했고 옛 writer/자격/intent는 재생하지 않았다. 실제 executor/서버 dry-run/변경 수용은 아니며 기존 관리 변경 범위 확인이 다음이다. 추가 로컬 모형이나 같은 조회 반복으로 대기 상태를 감추지 않는다.
+
 10월28일13:56~13:59 KST·기준49de2812에서 명시 metadata26명령이 exit0였다. 신원 review POST와 GET을 구분하며 자동 discovery HTTP 수는 주장하지 않는다. Rancher4개/Ready4와 Ready endpoint가 모두 workstation1에 있고 PDB는 없다. workstation2는 Ready·스케줄 가능·amd64이며 같은 실행 이미지 digest가 cache metadata에 있다. metrics 순간값·cache 목록은 예약/최대 부하/실제 image content·실행 수용이 아니다.
 
 Longhorn6볼륨은 healthy·각3RW이며 각 노드에 running/nonfailed replica CR6개가 있지만 engine/attach는 전부 workstation1이다. 해당 instance-manager PDB disruptionsAllowed0을 우회하지 않는다. 빈 lastBackup은 다른 백업의 부재 증명이 아니며 control-plane label/static Pod도 etcd quorum 증명이 아니다. Spark만 완전 OFF/ON했다는 사용자 사실을 workstation1이나 release/fence로 확대하지 않는다.
