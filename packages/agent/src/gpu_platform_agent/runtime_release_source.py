@@ -130,10 +130,15 @@ class RuntimeReleaseSource:
             )
             self.box = self._box = box
             self.current()
-        except Exception:
-            if box is not None:
-                box.close()
-            raise ReleaseSourceError() from None
+        except BaseException as error:
+            self.closed = True
+            try:
+                if box is not None:
+                    box.close()
+            finally:
+                if isinstance(error, Exception):
+                    raise ReleaseSourceError() from None
+                raise error
 
     def __repr__(self):
         return "RuntimeReleaseSource()"

@@ -164,10 +164,15 @@ class RuntimeAllocationSource:
             self._token = self.remote.token
             self._destination = (self.remote.kind, self.remote.server, self.remote.connect_address)
             self.current()
-        except Exception:
-            if box is not None:
-                box.close()
-            raise AllocationSourceError() from None
+        except BaseException as error:
+            self.closed = True
+            try:
+                if box is not None:
+                    box.close()
+            finally:
+                if isinstance(error, Exception):
+                    raise AllocationSourceError() from None
+                raise error
 
     def __repr__(self):
         return "RuntimeAllocationSource()"

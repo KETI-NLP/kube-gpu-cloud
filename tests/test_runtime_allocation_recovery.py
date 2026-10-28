@@ -26,6 +26,7 @@ from gpu_platform_agent.runtime_allocation_recovery import (
 from gpu_platform_agent.runtime_gpu_allocation import GPUAllocationError
 from gpu_platform_evidence import canonical, digest
 from gpu_platform_evidence import runtime_dispatch as contract
+from runtime_recovery_unwind_helpers import close_failure, construction_interruption
 from test_allocation_outbox import Remote
 from test_runtime_allocation_source import record
 
@@ -42,6 +43,42 @@ prepared = fixtures.prepared
 setup = fixtures.setup
 ended = fixtures.ended
 certificates = fixtures.certificates
+
+
+@pytest.mark.parametrize("stage", ["journal", "source", "prefix"])
+@pytest.mark.parametrize("error_type", [KeyboardInterrupt, SystemExit])
+def test_constructor_interrupt_releases_original_lock_and_source(
+    retained, monkeypatch, stage, error_type
+):
+    from gpu_platform_agent.runtime_allocation_source import RuntimeAllocationSource
+
+    construction_interruption(
+        RuntimeAllocationRawRecovery,
+        RuntimeAllocationSource,
+        retained[2],
+        stage,
+        error_type,
+        monkeypatch,
+    )
+
+
+@pytest.mark.parametrize("error_type", [OSError, KeyboardInterrupt])
+def test_source_close_failure_still_releases_original_lock_once(retained, monkeypatch, error_type):
+    close_failure(RuntimeAllocationRawRecovery, retained[2], error_type, monkeypatch)
+
+
+def test_primary_interrupt_survives_source_cleanup_failure(retained, monkeypatch):
+    from gpu_platform_agent.runtime_allocation_source import RuntimeAllocationSource
+
+    construction_interruption(
+        RuntimeAllocationRawRecovery,
+        RuntimeAllocationSource,
+        retained[2],
+        "prefix",
+        KeyboardInterrupt,
+        monkeypatch,
+        cleanup_failure=True,
+    )
 
 
 def declaration(setup, tmp_path):

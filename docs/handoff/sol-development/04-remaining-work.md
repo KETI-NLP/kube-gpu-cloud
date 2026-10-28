@@ -1,6 +1,12 @@
 # 04 — 남은 구현의 상세 티켓과 검증 기준
 
-## v0.829 후속 현재 — 부분 admission 중앙 취소 복구 보정 완료
+## v0.829 후속 현재 — 원문 복구 중단의 잠금 해제 보정 완료
+
+[계약](../../design/raw-recovery-interruption-cleanup.md) · [검증](../../evidence/raw-recovery-interruption-cleanup-2026-10-28.json). 기존 committed raw 복구의 생성자 중단/정리 실패가 자기 journal 잠금을 남기는 실제 로컬 결함을 보정했다. 관련6파일331수집/실행/통과(신규18)·실패/오류/skip0·현재 collection/JUnit exact·새/tmp PG 종료다. 원문/권한/headACK/회계·과거 Unknown을 바꾸거나 실제 GPU 권위를 만들지 않는다. 초기/예비 가산0·실제 변경/35DB 접근0·보존자료 유지다.
+
+**다음:** 새 개발909/26f4c963의 공식 offline 공급과 실제 적격 allocation/end/fence·부모 전체 상실 복구/현재 실행 조건을 해결한다. 이어 같은 실행 source/S1/Raw/headACK·재전송/재시작/current·비영GPU/LWS/지원 다중노드→동일P2/P3/RC·최종 전수가 필요하다. 옛 offline5f35f904/중앙317을 새 보정 수용으로 올리지 않는다. 전체 프로젝트 회귀0·Rancher 이동0·첫 배포판 미완료다.
+
+## v0.829 후속 이력 — 부분 admission 중앙 취소 복구 보정 완료
 
 [최신 계약](../../design/partial-admission-central-stop.md) · [검증](../../evidence/partial-admission-central-stop-2026-10-28.json). 실제 prepare/group receipt 뒤 network/route/start 응답 유실로 전체 admission이 반환되지 않으면 기존 stop까지 막던 설치자 공백을 보정했다. 조기 내구 receipt는 같은 sequence의 명시적 중앙 취소에만 쓰며 기존 current 권한/CAS/멱등성/원자 회계·Unissued 취소와 Issued Unknown 보존을 그대로 따른다. 새 owner 채택·재실행·반환 권위가 아니다.
 

@@ -18,6 +18,7 @@ from gpu_platform_agent import runtime_release_recovery as m
 from gpu_platform_agent.runtime_allocation_source_install import NAME
 from gpu_platform_evidence import canonical, digest
 from gpu_platform_evidence.boundary_events import signed
+from runtime_recovery_unwind_helpers import close_failure, construction_interruption
 from test_release_outbox import Remote
 from test_runtime_allocation_source_install import current as registered_response
 from test_user_serving_metering import metered_user  # noqa: F401
@@ -37,6 +38,42 @@ deadline_installed = fixtures.deadline_installed
 fence_installed = fixtures.fence_installed
 physical_installed = fixtures.installed
 ORIGINAL_RECEIPT = bootstrap.receipt
+
+
+@pytest.mark.parametrize("stage", ["journal", "source", "prefix"])
+@pytest.mark.parametrize("error_type", [KeyboardInterrupt, SystemExit])
+def test_constructor_interrupt_releases_original_lock_and_source(
+    retained, monkeypatch, stage, error_type
+):
+    from gpu_platform_agent.runtime_release_source import RuntimeReleaseSource
+
+    construction_interruption(
+        m.RuntimeReleaseRawRecovery,
+        RuntimeReleaseSource,
+        retained["value"],
+        stage,
+        error_type,
+        monkeypatch,
+    )
+
+
+@pytest.mark.parametrize("error_type", [OSError, KeyboardInterrupt])
+def test_source_close_failure_still_releases_original_lock_once(retained, monkeypatch, error_type):
+    close_failure(m.RuntimeReleaseRawRecovery, retained["value"], error_type, monkeypatch)
+
+
+def test_primary_interrupt_survives_source_cleanup_failure(retained, monkeypatch):
+    from gpu_platform_agent.runtime_release_source import RuntimeReleaseSource
+
+    construction_interruption(
+        m.RuntimeReleaseRawRecovery,
+        RuntimeReleaseSource,
+        retained["value"],
+        "prefix",
+        KeyboardInterrupt,
+        monkeypatch,
+        cleanup_failure=True,
+    )
 
 
 @pytest.fixture

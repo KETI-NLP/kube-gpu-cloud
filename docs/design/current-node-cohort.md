@@ -1,5 +1,9 @@
 # P1-O3/R2-A — 실제 기동 대상의 전체 소스 cohort 정합
 
+## 현재 로컬 보정 — 기존 raw 복구의 중단·정리 실패
+
+[계약](raw-recovery-interruption-cleanup.md) · [검증](../evidence/raw-recovery-interruption-cleanup-2026-10-28.json). 실제 로컬 journal 잠금 누수16경우를 보정하고 관련331수집/실행/통과(신규18)를 확인했다. source 정리 오류에도 자기 journal FD만 단회 해제하며 원문·권한·회계/Unknown은 그대로다. 새 개발909/26f4c963은 아직 wheel/캡슐/host에 미공급이다. 실제 node/boot/source/GPU/기존 Unknown 변경·35DB 접근0이며 아래 실제 복구 입력/적격 backend 조건을 대신하지 않는다.
+
 ## 현재 로컬 복구 보정 — 부분 admission receipt와 중앙 취소
 
 [계약](partial-admission-central-stop.md) · [검증](../evidence/partial-admission-central-stop-2026-10-28.json). 실제 prepare/group 수신 뒤 후속 admission 응답이 유실돼도 같은 sequence가 기존 중앙 stop을 요청할 수 있게 취소 전용 receipt를 먼저 내구 보존한다. 새 launch/source/물리 권위·과거 Unknown 해제는 아니다. 로컬 관련173수집/실행/통과(신규18)·두 묶음 중복0이며 실제 node/boot/helper/GPU/source/Credit 변경0이다. 아래 실제 외부 재개 조건은 이 로컬 공백 수정과 별개로 유지한다. 새 owner 채택·Unknown 우회·Rancher 이동은 없다.

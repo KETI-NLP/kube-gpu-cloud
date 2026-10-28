@@ -1,0 +1,64 @@
+{
+  "date_KST": "2026-10-28",
+  "baseline": "c8dba3773da80968e9272780e4568801c89a8188",
+  "development": "v0.829 follow-up",
+  "schema": "064",
+  "evidence_level": "LOCAL real S1/flock/SQLite/CPU lifetimes/TLS/API/fresh /tmp PG; GPU/native/root positives are TEST",
+  "implementation": {
+    "agent_modules_changed": 4,
+    "existing_methods_changed": 5,
+    "AST_outside_allowed_methods_unchanged": true,
+    "constructor_BaseException_cleanup_preserves_original_interrupt": true,
+    "closed_before_cleanup_and_journal_FD_released_even_if_source_close_fails": true,
+    "old_close_does_not_close_reused_FD_or_new_recovery_lock": true,
+    "new_authority_accountant_wire_SQL_or_original_raw_repair": false,
+    "all_async_signal_or_OS_cleanup_success_claimed": false
+  },
+  "reproduction": {
+    "baseline_real_lock_conflict_failures": 16,
+    "first_fixture_umask_setup_errors": 16,
+    "second_interpreter_group_writable_mode_setup_errors": 16,
+    "product_identity_or_image_checks_relaxed": false,
+    "shared_interpreter_chmod": false,
+    "existing_private_devsafe_python_used": true,
+    "focused_after_fix_passed_not_summed": 18,
+    "auxiliary_audit_first_failure": "set JSON serialization; empty first output preserved; separate v2 audit; no tests rerun"
+  },
+  "tests": {
+    "files": 6,
+    "collected": 331,
+    "executed": 331,
+    "passed": 331,
+    "new_cases": 18,
+    "failed": 0,
+    "errors": 0,
+    "skipped": 0,
+    "warnings": 2,
+    "JUnit_seconds": 394.781,
+    "literal_collection_JUnit_exact": true,
+    "source_files_before_after_equal": 4392,
+    "fresh_tmp_PostgreSQL_teardown_remaining_pidfiles": 0,
+    "full_project_regression_executed": 0,
+    "static_lint_format_type_diff_design": "passed"
+  },
+  "supply": {
+    "development_package_files": 909,
+    "development_payload_sha256": "26f4c9639c5a518a36d207848ff6977a9167052b22c02e53c66a30f1f6322e46",
+    "new_wheel_capsule_host_or_central_delivery": false,
+    "previous_offline_payload": "5f35f9045a7dc5a20892ba50c9da49bc507b3fff3c2e154f28965f6025bafa0d",
+    "actual_central_payload_last_accepted": "317ef96563dd"
+  },
+  "preservation": {
+    "SQL001_through_064_uv_lock_original11_frozen45": true,
+    "actual_cluster_GPU_source_old_Unknown_Credit_slot_changes": false,
+    "preserved35DB_access": false,
+    "Rancher_relocation": false
+  },
+  "audit": {
+    "path": "/tmp/gp-recovery-unwind.YNmfIRKb/audit-result-v2.json",
+    "sha256": "8805ea37bf501bd2e20904c632ba960a7ff4e4a252bfa60de756df725db18756",
+    "references": 51
+  },
+  "remaining": "Supply corrected offline payload; actual qualified allocation/end/fence and whole-parent-loss recovery, same-execution P1 GPU/LWS/multinode settlement, same-install P2 and P3/final RC regression",
+  "first_release_complete": false
+}

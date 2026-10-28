@@ -1,4 +1,14 @@
-# v0.829 후속 현재 — 부분 admission 실패의 기존 중앙 stop 연결 보정
+# v0.829 후속 현재 — 원문 복구 중단/정리 실패의 잠금 누수 보정
+
+[계약](raw-recovery-interruption-cleanup.md) · [검증](../evidence/raw-recovery-interruption-cleanup-2026-10-28.json). 기존 allocation/release raw 복구 생성자가 KeyboardInterrupt/SystemExit를 정리하지 않고 source.close 실패도 journal writer 잠금을 남기는 결함을 실제 로컬 flock16실패로 재현했다. 4 agent모듈/5기존메서드에서 생성자 자기 자원 정리·원래 중단 전파·source 정리 finally의 FD 단회 해제·닫힌 recovery 재사용 거절을 보정했다. 원문·권한/headACK·중앙 회계/Unknown 판단은 바꾸지 않았다.
+
+최종6전체파일 **331수집/331실행/331통과(신규18)**·실패/오류/skip0·경고2·JUnit394.781초·현재 collection/JUnit exact다. 4392파일 전후SHA·새/tmp PG teardown/pidfile0·lint/format/type/diff/design·생성자/close 외 AST·보존자료를 확인했다. 초기 umask/공용 Python mode 관련 setup error16+16·변경 전16실패·집중18·보조 감사 직렬화 실패는 보존하고 최종 가산0이다. 기존 private devsafe interpreter를 사용했고 공용 interpreter/제품 검사를 바꾸지 않았다.
+
+개발 package909은 이제 **26f4c963…**이며 새 wheel/캡슐/host/중앙 공급은 아직 하지 않았다. 이전 offline5f35f904·실제 중앙317ef965와 구분한다. 실제 클러스터/GPU/source/기존 Unknown·Credit·slot 변경/보존35DB 접근0·SQL64/uv.lock/원본11/동결45 유지·이번 전체 프로젝트 회귀0이다. 부모 소실 후 committed 원문의 복구 도구 보정이지 누락 원문 생성·독립 물리 반환/fence 수용이 아니다.
+
+**다음 개발·시험:** 보정 소스의 공식 offline 공급→실제 적격 allocation/end/fence·부모 전체 상실 복구/현재 실행 조건→같은 실행 P1 source/S1/Raw/archive/headACK·유실/재전송/재시작/current·기존 비영GPU/LWS/지원 다중노드 정산→동일P2/P3/고정RC·최종 전수다. Rancher 이동·Unknown 강제 해제는 없고 첫 배포판 미완료다.
+
+# v0.829 후속 이력 — 부분 admission 실패의 기존 중앙 stop 연결 보정
 
 [구현 계약](partial-admission-central-stop.md) · [검증](../evidence/partial-admission-central-stop-2026-10-28.json). 기존 시험은 이미 중지·LWS 삭제됐고 ExecutionUnknown은 반환·정산 미확정이라는 점을 재구분했다. 별도로 현재 통합 sequence가 prepare/group 수신 뒤 network/route/start에서 실패하면 전체 admission 성공 receipt가 없어 명시적 stop까지 막는 결함을 로컬 API 2경우에서 재현했다. actual group receipt를 기존 exclusive/fsync transcript에 조기 보존해 같은 살아 있는 sequence의 **중앙 취소에만** 연결했다. 새 owner 채택·admission 재발행·native launch·물리 반환 권위는 없다.
 

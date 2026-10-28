@@ -1,6 +1,12 @@
 # 공용 GPU 플랫폼 개발과 복구 절차 수정계획
 
-## v0.829 후속 현재 — 생성 성공과 취소 대상 수신 조건을 분리
+## v0.829 후속 현재 — 실패한 복구자의 자기 자원과 원문 권위를 분리
+
+[계약](raw-recovery-interruption-cleanup.md) · [검증](../evidence/raw-recovery-interruption-cleanup-2026-10-28.json). 기존 raw 복구의 생성자 중단/정리 오류가 다음 복구를 막는 잠금 누수를 4모듈/5메서드에서 보정했다. 자신의 FD·connection만 정리하고, 기존 signed 원문/권한/current·headACK·중앙 회계 검사는 유지한다. 정리 성공을 반환 권위로 올리거나 누락 원문을 만들지 않는다. 관련331수집/실행/통과(신규18)·초기/예비 가산0·실제 변경/35DB 접근0이다.
+
+개발909/26f4c963의 공식 공급과 실제 적격 backend/부모 전체 상실 복구·같은 실행 P1/정산·동일P2/P3/RC·최종 전수가 남는다. 기존 5f35f904 공급이나 이전 통과를 새 소스 수용으로 표시하지 않는다. Rancher 이동·Unknown 우회·선택 기능 확대 없이 원래 목표를 유지한다.
+
+## v0.829 후속 이력 — 생성 성공과 취소 대상 수신 조건을 분리
 
 [계약](partial-admission-central-stop.md) · [검증](../evidence/partial-admission-central-stop-2026-10-28.json). 전체 admission 성공 receipt를 중앙 취소의 불필요한 전제조건으로 삼던 설치자 공백을 실제 로컬 API에서 재현하고 보정했다. prepare/group 수신의 조기 내구 기록으로 같은 sequence의 명시적 stop만 연결한다. 현재 권한/CAS/멱등성·중앙 Unissued 취소/Issued Unknown 회계는 그대로다. 별도 회계기·새 권위·과거 자료 소급·owner 재채택은 없다.
 

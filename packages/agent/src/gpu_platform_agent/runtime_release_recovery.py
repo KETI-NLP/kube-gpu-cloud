@@ -149,9 +149,13 @@ class RuntimeReleaseRawRecovery(_OriginalRawJournal):
             check(self.source.box.registered == registered)
             self.current()
             self._prefix(state)
-        except Exception:
-            self.close()
-            raise ReleaseRecoveryError() from None
+        except BaseException as error:
+            try:
+                self.close()
+            finally:
+                if isinstance(error, Exception):
+                    raise ReleaseRecoveryError() from None
+                raise error
 
     def __repr__(self):
         return "RuntimeReleaseRawRecovery()"

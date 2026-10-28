@@ -229,11 +229,14 @@ class _OriginalRawJournal:
         check(self.pid == os.getpid())
         with self.mutex:
             if not self.closed:
-                if self.source is not None:
-                    self.source.close()
-                if self.lock_fd is not None:
-                    os.close(self.lock_fd)
                 self.closed = True
+                try:
+                    if self.source is not None:
+                        self.source.close()
+                finally:
+                    descriptor, self.lock_fd = self.lock_fd, None
+                    if descriptor is not None:
+                        os.close(descriptor)
 
 
 class RuntimeAllocationRawRecovery(_OriginalRawJournal):
@@ -256,9 +259,13 @@ class RuntimeAllocationRawRecovery(_OriginalRawJournal):
             self.registered = self.source.box.registered
             self.current()
             self._prefix(state)
-        except Exception:
-            self.close()
-            raise AllocationRecoveryError() from None
+        except BaseException as error:
+            try:
+                self.close()
+            finally:
+                if isinstance(error, Exception):
+                    raise AllocationRecoveryError() from None
+                raise error
 
     def __repr__(self):
         return "RuntimeAllocationRawRecovery()"
